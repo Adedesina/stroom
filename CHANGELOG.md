@@ -12,6 +12,7 @@
 - Extend and trim work on curved walls: a curve runs on along its own circle (same centre, same radius) to the next wall. Straight walls now land exactly on curved walls too (exact line-and-circle maths, not the drawn polyline).
 - Fixed: trimming a wall that crosses only one other wall, with both ends free, cut both ends to the same point and the wall disappeared. Now only the shorter end is trimmed.
 - Fixed: ghost-fork suggestions were scored without the lot line, so a move could look like it fixed a lot-line problem it didn't.
+- Fixed: the Render picture and the 2D sheet's title said "test shell" on every project; they now name the real site (or "no site yet") and the level.
 - 11 new browser tests (levels, slabs, the grip, spacing, curved extend and trim): 43 in all, every one passing.
 
 ## v0.7 · 2026-12-17 · editor baseline

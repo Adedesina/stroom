@@ -1,13 +1,20 @@
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
 import { drawSite, drawAttribution } from './siterender.js';
+import { hexStr, labMix, rgbaOf as rgba } from './style.js';
+import { wallPrisms } from './prisms.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
 // amber = sun, red = breaks a rule, green = clear. Selection is shown with a soft ink halo, not a colour.
 const TINT = { Bath: '#f1f1ef', 'Half bath': '#f1f1ef', Hall: '#efeeeb', Closet: '#e9e8e4' };
 const tintFor = (tag) => TINT[tag] || '#f8f7f5';
-const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', INK = '#111211', MUT = '#8a8b86', HALO = 'rgba(17,18,17,0.16)';
+let INK = '#111211';
+const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', MUT = '#8a8b86', HALO = 'rgba(17,18,17,0.16)';
+// Sheet mode (presentation drawing, like a printed floor-plan sheet): warm paper, ONE ink colour (looks.js) for poché and
+// monoline drawing, hatched living floors, tiled wet rooms. The ink is a choice; the method is the style.
+let SHEET = null, SHEETMODE = false, SHEETF = { hatch: 0, shadows: false }, GRAIN = null;
+const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: hexStr(L.paper), floor: hexStr(labMix(L.paper, 0xffffff, 0.3)), wet: hexStr(labMix(L.paper, L.accent, 0.12)), rule: rgba(L.deep, 0.24), soft: rgba(L.deep, 0.7), furn: hexStr(labMix(L.paper, 0xffffff, 0.55)) });
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 
 export function draw(cv, view, s, A, ui) {
@@ -16,6 +23,8 @@ export function draw(cv, view, s, A, ui) {
   if (cv.width !== Wpx * dpr || cv.height !== Hpx * dpr) { cv.width = Wpx * dpr; cv.height = Hpx * dpr; }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, Wpx, Hpx);
+  const SH = !!ui.sheet && !!ui.look; SHEETMODE = SH; SHEET = SH ? sheetPalette(ui.look) : null; if (SH) SHEETF = ui.look.F; INK = SH ? SHEET.ink : '#111211';
+  if (SH) { g.fillStyle = SHEET.paper; g.fillRect(0, 0, Wpx, Hpx); if (SHEETF.hatch > 0) paperGrain(g, Wpx, Hpx); }
   const S = view.scale, X = (x) => view.ox + x * S, Y = (y) => view.oy + y * S;
   const W = A.W, H = A.H;
   const isSel = (id) => (ui.selSet ? ui.selSet.has(id) : ui.sel === id), many = ui.selSet && ui.selSet.size > 1;
@@ -26,7 +35,7 @@ export function draw(cv, view, s, A, ui) {
   if (ui.siteGeo) drawSite(g, ui.siteGeo, X, Y, S, ui);
 
   // neighbour ghost
-  const nb = s.shell.neighbor;
+  const nb = SH ? null : s.shell.neighbor;
   if (nb) {
     g.save(); g.setLineDash([4, 4]); g.strokeStyle = '#b9b8b2'; g.lineWidth = 1;
     g.strokeRect(X(W), Y(0), 18 * S, H * S);
@@ -39,8 +48,15 @@ export function draw(cv, view, s, A, ui) {
 
   // rooms
   for (const rm of A.rooms) {
-    g.fillStyle = tintFor(rm.tag);
+    g.fillStyle = SH ? (/Bath/.test(rm.tag) ? SHEET.wet : SHEET.floor) : tintFor(rm.tag);
     fillCells(g, rm.cells, W, Xg, Yg, S);
+    if (SH && !/Bedroom|Closet/.test(rm.tag)) {   // wood boards in living areas, a tile grid in wet rooms
+      g.save(); g.beginPath(); for (const c of rm.cells) g.rect(Xg(c % W), Yg((c / W) | 0), S + 0.4, S + 0.4); g.clip();
+      g.strokeStyle = SHEET.rule; g.lineWidth = 0.8; const x0 = Xg(rm.minI), x1 = Xg(rm.maxI + 1), y0 = Yg(rm.minJ), y1 = Yg(rm.maxJ + 1);
+      if (/Bath/.test(rm.tag)) { const st = Math.max(5, S); for (let x = x0; x <= x1; x += st) line(g, x, y0, x, y1); for (let y = y0; y <= y1; y += st) line(g, x0, y, x1, y); }
+      else { const st = Math.max(4, S * 0.7); for (let x = x0; x <= x1; x += st) line(g, x, y0, x, y1); }
+      g.restore();
+    }
   }
 
   // tracing paper (levels): the level below, faint, so walls can be lined up with it; and the edge of the slab this
@@ -55,7 +71,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // daylight lens
-  if (ui.lens.daylight) {
+  if (!SH && ui.lens.daylight) {
     for (let c = 0; c < W * H; c++) {
       if (A.open && A.roomOf[c] < 0) continue;     // outside the building
       const d = A.day[c];
@@ -65,13 +81,14 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // sun lens: direct sun on the floor at the chosen moment
-  if (ui.lens.sun && A.sunCells) {
+  if (!SH && ui.lens.sun && A.sunCells) {
     g.fillStyle = 'rgba(224,162,58,0.55)';
     for (let c = 0; c < W * H; c++) if (A.sunCells[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
   }
 
   // grid
   g.lineWidth = 1;
+  if (!SH) {
   if (!A.open) {
     for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
     for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
@@ -80,9 +97,10 @@ export function draw(cv, view, s, A, ui) {
     for (let x = x0; x <= x1; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.025)'; line(g, X(x), 0, X(x), Hpx); }
     for (let y = y0; y <= y1; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.025)'; line(g, 0, Y(y), Wpx, Y(y)); }
   }
+  }
 
   // walk lens
-  if (ui.lens.walk && A.nav4) {
+  if (!SH && ui.lens.walk && A.nav4) {
     g.fillStyle = 'rgba(17,18,17,0.07)';
     for (let c = 0; c < W * H; c++) if (A.nav4.cover[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     g.fillStyle = 'rgba(210,74,58,0.5)';
@@ -94,7 +112,7 @@ export function draw(cv, view, s, A, ui) {
       g.stroke(); g.restore();
     }
   }
-  if (ui.lens.access && A.navWC) {
+  if (!SH && ui.lens.access && A.navWC) {
     g.fillStyle = 'rgba(17,18,17,0.07)';
     for (let c = 0; c < W * H; c++) if (A.navWC.cover[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     for (const rm of A.rooms) if (rm.turn && rm.turnAt) {
@@ -103,7 +121,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // clearance zones
-  if (ui.lens.clear) {
+  if (!SH && ui.lens.clear) {
     for (const p of A.furn) for (const z of p.zones) {
       if (z.hard) { g.fillStyle = z.state === 'hard' ? 'rgba(210,74,58,0.32)' : 'rgba(47,138,91,0.10)'; g.fillRect(...rect(z.hard)); }
       if (z.soft && z.state === 'soft') { g.fillStyle = 'rgba(224,162,58,0.28)'; g.fillRect(...rect(z.soft)); }
@@ -111,13 +129,13 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // door swings
-  for (const d of A.doors) if (d.valid && !s.doors[d.id]?.hide) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
+  for (const d of A.doors) if (!SH && d.valid && !s.doors[d.id]?.hide) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
 
   // furniture
   for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
 
   // sleepers: face and the way they look when sitting up
-  if (ui.lens.sun || A.furn.some((p) => p.face && ui.sel === p.f.id)) for (const p of A.furn) {
+  if (!SH && (ui.lens.sun || A.furn.some((p) => p.face && ui.sel === p.f.id))) for (const p of A.furn) {
     if (!p.face || (!ui.lens.sun && ui.sel !== p.f.id)) continue;
     const st = A.sunNow?.beds.find((b) => b.id === p.f.id);
     const fx = X(p.face.x), fy = Y(p.face.y), L = Math.max(18, S * 5);
@@ -127,6 +145,13 @@ export function draw(cv, view, s, A, ui) {
     g.beginPath(); g.arc(fx, fy, Math.max(4, S * 0.9), 0, Math.PI * 2); g.fill(); g.stroke();
   }
 
+  // long soft cast shadow of the walls across the floor (Illustration/Editorial with shadows on): many faint offsets, clipped to the rooms
+  if (SH && SHEETF.shadows) {
+    g.save(); g.beginPath(); for (const rm of A.rooms) for (const c of rm.cells) g.rect(X(c % W), Y((c / W) | 0), S + 0.4, S + 0.4); g.clip();
+    g.fillStyle = rgba(ui.look.deep, 0.024);
+    for (let k = 1; k <= 16; k++) { const o = (k / 16) * 7; g.beginPath(); for (const r of A.geo.plan) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x + o), Y(y + o)) : g.moveTo(X(x + o), Y(y + o)))); g.closePath(); } g.fill('evenodd'); }
+    g.restore();
+  }
   // walls: the solved geometry from walls.js, never strokes. Joined walls are one poché with no line between them;
   // a wall with a join turned off is filled on its own with its outline kept, so the seam stays visible.
   const geo = A.geo;
@@ -179,7 +204,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // sightlines
-  if (ui.lens.sight) for (const r of A.rays) {
+  if (!SH && ui.lens.sight) for (const r of A.rays) {
     g.save(); g.strokeStyle = r.seen ? RED : 'rgba(0,0,0,0.18)'; g.lineWidth = r.seen ? 2 : 1; g.setLineDash(r.seen ? [] : [3, 4]);
     line(g, X(r.x1), Y(r.y1), X(r.x2), Y(r.y2)); g.restore();
   }
@@ -192,7 +217,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // issue markers
-  for (const c of A.checks) {
+  for (const c of SH ? [] : A.checks) {
     if (c.tag === 'access' && !ui.lens.access) continue;
     const cx = X(c.at.x), cy = Y(c.at.y), hot = ui.flash === c.key;
     g.fillStyle = c.level === 'hard' ? RED : AMBER; g.beginPath(); g.arc(cx, cy, hot ? 9 : 6, 0, Math.PI * 2); g.fill();
@@ -200,7 +225,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // feasible band
-  if (ui.band) {
+  if (!SH && ui.band) {
     const b = ui.band, h = Math.max(6, S * 0.9);
     for (const c of b.cells) {
       g.fillStyle = c.cls === 'red' ? RED : c.cls === 'amber' ? AMBER : GREEN; g.globalAlpha = 0.85;
@@ -297,6 +322,23 @@ export function draw(cv, view, s, A, ui) {
   }
 
   if (ui.siteData) drawAttribution(g, ui.siteData, ui.attrAt || [Wpx - 14, Hpx - 64]);
+  // sheet chrome: title rules, room count and area, scale bar. Honest label: the real site, or no site yet.
+  if (SH) {
+    const m = 40, top = 88, bot = Hpx - 44;
+    g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, m, top + 14, Wpx - m, top + 14); line(g, m, bot - 14, Wpx - m, bot - 14);
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = SHEET.ink; g.font = `500 13px ${SANS}`; g.letterSpacing = '0.04em';
+    g.fillText((ui.siteData ? (ui.siteData.lot?.address || ui.siteData.query.matched) : 'NO SITE YET').toUpperCase().slice(0, 48), m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.gross)} SF`, Wpx - m, top);
+    g.font = `500 17px ${SANS}`; g.textAlign = 'left'; g.fillText(`${A.metrics.br} BED, ${A.metrics.ba} BATH`, m, bot + 6);
+    g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.soft; g.fillText(ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID', m, bot + 24);
+    // scale bar: 0, 5, 10 ft
+    const sx = Wpx - m - 10 * 2 * S, sy = bot + 4; g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, sx, sy, sx + 20 * S, sy);
+    g.textAlign = 'center'; g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.ink;
+    [0, 5, 10].forEach((ft) => { const xx = sx + ft * 2 * S; line(g, xx, sy - 5, xx, sy + 5); g.fillText(ft === 10 ? '10 FT' : String(ft), xx, sy + 18); });
+    g.letterSpacing = '0px';
+  }
+
+  // section A-A: cut at a line across the plan, drawn above the plan on the same scale (poché where cut, depth-faded beyond)
+  if (SH && ui.section) drawSection(g, A, ui.look, X, Y, S, (ui.secPct / 100) * A.H + (A.oy || 0), W);
 
   // drawing preview
   if (ui.draft) {
@@ -339,8 +381,10 @@ function dimLine(g, a, b, nrm, text, X, Y) {
 function drawFurn(g, p, X, Y, S, sel, bad) {
   const R = p.draw, x = X(R.x), y = Y(R.y), w = R.w * S, h = R.h * S;
   if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(x, y, w, h); }
-  g.fillStyle = '#fff'; g.strokeStyle = bad ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
-  g.fillRect(x, y, w, h); g.strokeRect(x, y, w, h);
+  g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.strokeStyle = bad && !SHEETMODE ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
+  g.fillRect(x, y, w, h);
+  if (SHEETMODE && SHEETF.hatch > 0 && w > 8 && h > 8) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = SHEET.rule; g.lineWidth = 0.7; for (let t = -h; t < w; t += 3.4) line(g, x + t, y + h, x + t + h, y); g.restore(); g.strokeStyle = bad && !SHEETMODE ? RED : INK; }
+  g.lineWidth = SHEETMODE ? 0.9 : g.lineWidth; g.strokeRect(x, y, w, h);
   // local frame to sketch details: u along width, v along depth (back at v=0)
   const r = p.rot, Wd = p.win / 6, Dd = p.din / 6;
   const P = (u0, v) => { const u = p.flip ? Wd - u0 : u0; const [a, b] = r === 0 ? [u, v] : r === 1 ? [Dd - v, u] : r === 2 ? [Wd - u, Dd - v] : [v, Wd - u]; return [x + a * S, y + b * S]; };
@@ -391,4 +435,60 @@ function label(g, t, x, y, size, color, weight = 400, family = SANS) {
   g.font = `${weight} ${size}px ${family}`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(t, x, y);
   g.letterSpacing = '0px';
+}
+
+// deterministic paper grain: a small seeded tile, so it never flickers between redraws
+function paperGrain(g, w, h) {
+  if (!GRAIN) { const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'); let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 2800; i++) { x.fillStyle = `rgba(60,50,40,${0.02 + r() * 0.05})`; x.fillRect(r() * 160, r() * 160, 1, 1); } GRAIN = g.createPattern(c, 'repeat'); }
+  g.fillStyle = GRAIN; g.fillRect(0, 0, w, h);
+}
+
+// Section drawn from the real wall solids: each 0.25-cell column of the plan is scanned for the walls it crosses.
+// Where the cut line passes through a solid it is filled ink (poché); solids beyond are pale and fade with distance.
+function drawSection(g, A, L, X, Y, S, c, W) {
+  const P = SHEET, ox = A.ox || 0, oy = A.oy || 0, base = Y(oy) - 3 * S, hy = (ft) => base - (ft / 0.5) * S;
+  const prisms = wallPrisms(A.geo, false), items = [], dx = 0.25, near = [];
+  let top = 0, x0 = 1e9, x1 = -1e9;
+  for (const rm of A.rooms) { x0 = Math.min(x0, rm.minI + ox); x1 = Math.max(x1, rm.maxI + 1 + ox); }
+  for (const pr of prisms) top = Math.max(top, pr.y1);
+  for (let x = ox; x < ox + W; x += dx) {
+    const xm = x + dx / 2; let best = null;
+    for (const pr of prisms) {
+      const ys = [];
+      for (const r of pr.rings) for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; if ((a[0] <= xm) !== (b[0] <= xm)) ys.push(a[1] + ((xm - a[0]) * (b[1] - a[1])) / (b[0] - a[0])); }
+      ys.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < ys.length; k += 2) {
+        if (ys[k] >= c) continue; const hit = ys[k + 1] > c, d = hit ? 0 : c - ys[k + 1];
+        items.push({ x0: x, x1: x + dx, y0: pr.y0, y1: pr.y1, d, cut: hit, part: pr.part });
+        if (pr.part !== 'glass' && (!best || d < best.d)) best = { d, y1: pr.y1 };
+      }
+    }
+    near.push({ x, ...(best || { d: -1, y1: 0 }) });
+  }
+  for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: 0, y1: p.def.h / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
+  items.sort((a, b) => b.d - a.d || (a.cut ? 1 : 0) - (b.cut ? 1 : 0));
+  const reach = Math.max(8, c);
+  g.save();
+  for (const it of items) {
+    const rx = X(it.x0), ry = hy(it.y1), rw = (it.x1 - it.x0) * S + 0.6, rh = hy(it.y0) - ry, fade = Math.min(1, it.d / reach);
+    if (it.part === 'glass') { g.fillStyle = rgba(L.accent, it.cut ? 0.22 : 0.1); g.fillRect(rx, ry, rw, rh); continue; }
+    if (it.cut) { g.fillStyle = it.part === 'furn' ? P.furn : P.ink; g.fillRect(rx, ry, rw, rh); if (it.part === 'furn') { g.strokeStyle = P.ink; g.lineWidth = 1; g.strokeRect(rx, ry, rw, rh); } continue; }
+    if (it.part === 'furn') { g.fillStyle = hexStr(labMix(L.paper, L.accent, 0.3 - 0.15 * fade)); g.fillRect(rx, ry, rw, rh); g.strokeStyle = rgba(L.deep, 0.5 - 0.25 * fade); g.lineWidth = 0.8; g.strokeRect(rx, ry, rw, rh); continue; }
+    g.fillStyle = hexStr(labMix(L.paper, L.deep, 0.15 - 0.1 * fade)); g.fillRect(rx, ry, rw, rh);
+    g.fillStyle = rgba(L.deep, 0.5 - 0.3 * fade); g.fillRect(rx, ry, rw, 0.9);   // head line, fainter with distance
+  }
+  // vertical edges where the nearest wall jumps in depth or height
+  g.lineWidth = 0.8;
+  for (let i = 1; i < near.length; i++) {
+    const a = near[i - 1], b = near[i]; if (a.d < 0 && b.d < 0) continue;
+    if (Math.abs(a.d - b.d) > 0.4 || Math.abs(a.y1 - b.y1) > 0.05) { const n = a.d >= 0 && (b.d < 0 || a.d < b.d) ? a : b; g.strokeStyle = rgba(L.deep, 0.45 - 0.25 * Math.min(1, Math.max(0, n.d) / reach)); line(g, X(b.x), hy(n.y1), X(b.x), base); }
+  }
+  // slab below, roof band above, ground line
+  g.fillStyle = P.ink; g.fillRect(X(x0), base, (x1 - x0) * S, 0.6 / 0.5 * S); g.fillRect(X(x0), hy(top) - 0.5 / 0.5 * S, (x1 - x0) * S, 0.5 / 0.5 * S);
+  g.strokeStyle = P.ink; g.lineWidth = 1.2; line(g, X(ox - 5), base, X(ox + W + 5), base);
+  g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('SECTION A–A', X(x0), hy(top) - 1.2 * S - 8); g.letterSpacing = '0px';
+  // the cut line on the plan
+  g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, X(ox - 2), Y(c), X(ox + W + 2), Y(c)); g.setLineDash([]);
+  for (const xx of [X(ox - 2), X(ox + W + 2)]) { g.beginPath(); g.moveTo(xx, Y(c)); g.lineTo(xx, Y(c) - 10); g.stroke(); label(g, 'A', xx, Y(c) - 20, 11, P.ink, 500, MONO); }
+  g.restore();
 }

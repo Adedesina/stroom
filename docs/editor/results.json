@@ -1,5 +1,5 @@
 {
- "run": "2026-12-17 15:07",
+ "run": "2026-12-17 15:18",
  "browser": "Google Chrome (Playwright, headless)",
  "results": [
   {
@@ -9,7 +9,7 @@
    "pass": true,
    "detail": "4 walls=True, every end meets the next exactly=True, rooms=1, start kept off-grid=(3.37, 2.610001), 3rd corner inferred as \"Perpendicular \u00b7 aligned \u00b7 180\u00b0 \u00b7 12\u2032\"",
    "shot": "docs/editor/shots/S01_rectangle.png",
-   "secs": 2.1
+   "secs": 4.5
   },
   {
    "id": "S02",
@@ -18,7 +18,7 @@
    "pass": true,
    "detail": "cos(angle between)=8.33e-09, starts at the midpoint=True, label \"Perpendicular \u00b7 300\u00b0 \u00b7 5\u2032\"",
    "shot": "docs/editor/shots/S02_perpendicular.png",
-   "secs": 0.7
+   "secs": 2.0
   },
   {
    "id": "S03",
@@ -27,7 +27,7 @@
    "pass": true,
    "detail": "guide shown=True, kind=track, end x=10 (acquired point x=10)",
    "shot": "docs/editor/shots/S03_alignment_guide.png",
-   "secs": 1.2
+   "secs": 2.9
   },
   {
    "id": "S04",
@@ -36,7 +36,7 @@
    "pass": true,
    "detail": "offset 90.0000 in and 90.0000 in at both ends (asked 90), ends square across=True",
    "shot": "docs/editor/shots/S04_offset.png",
-   "secs": 0.5
+   "secs": 1.9
   },
   {
    "id": "S05",
@@ -45,7 +45,7 @@
    "pass": true,
    "detail": "with Alt: kind=free, end (17.37, 6.81) = pointer (17.370000, 6.810000); start still snapped to the end",
    "shot": "docs/editor/shots/S05_snap_off.png",
-   "secs": 0.6
+   "secs": 2.2
   },
   {
    "id": "I01",
@@ -54,7 +54,7 @@
    "pass": true,
    "detail": "selected=['d1'], swing unchanged=True",
    "shot": "docs/editor/shots/I01_door_swing.png",
-   "secs": 0.5
+   "secs": 1.4
   },
   {
    "id": "I02",
@@ -63,7 +63,7 @@
    "pass": true,
    "detail": "selected=['n1']",
    "shot": "docs/editor/shots/I02_window.png",
-   "secs": 0.5
+   "secs": 1.9
   },
   {
    "id": "I03",
@@ -72,7 +72,7 @@
    "pass": true,
    "detail": "box shown=True, walls before/after=4/4, selected=['f1']",
    "shot": "docs/editor/shots/I03_box.png",
-   "secs": 0.7
+   "secs": 2.0
   },
   {
    "id": "I04",
@@ -81,7 +81,7 @@
    "pass": true,
    "detail": "selection=['d1', 'f1', 'n1', 'rE'], kept after moving away=True",
    "shot": "docs/editor/shots/I04_multi.png",
-   "secs": 0.9
+   "secs": 2.0
   },
   {
    "id": "I05",
@@ -90,7 +90,7 @@
    "pass": true,
    "detail": "first pick=['f1'], Tab=['rE'], Tab=['f1']",
    "shot": "docs/editor/shots/I05_cycle.png",
-   "secs": 0.5
+   "secs": 2.2
   },
   {
    "id": "I06",
@@ -99,7 +99,7 @@
    "pass": true,
    "detail": "end at (35.739256, -9.576305) = the inference shown (15\u00b0 \u00b7 18\u2032-6\u2033), joined wall followed, walls=4, tool=select, no drawing started",
    "shot": "docs/editor/shots/I06_handle.png",
-   "secs": 0.8
+   "secs": 1.8
   },
   {
    "id": "I07",
@@ -108,7 +108,7 @@
    "pass": true,
    "detail": "preview while drawing=True, walls 4->4 after Esc, furniture back at (6, 6) after Esc mid-drag",
    "shot": "docs/editor/shots/I07_escape.png",
-   "secs": 0.9
+   "secs": 3.7
   },
   {
    "id": "I08",
@@ -117,7 +117,7 @@
    "pass": true,
    "detail": "first wall 150.0000 in (typed 12'6 = 150), second 96.0000 in (typed 8 = 96), directions from the pointer",
    "shot": "docs/editor/shots/I08_typing.png",
-   "secs": 1.1
+   "secs": 2.7
   },
   {
    "id": "O01",
@@ -126,7 +126,7 @@
    "pass": true,
    "detail": "s 10 -> 22.041667; the cut moved with it; wall solid again where the door was=True",
    "shot": "docs/editor/shots/O01_door_drag.png",
-   "secs": 0.7
+   "secs": 2.4
   },
   {
    "id": "O02",
@@ -135,7 +135,7 @@
    "pass": true,
    "detail": "s 20 -> 6.041667; old place is wall again=True",
    "shot": "docs/editor/shots/O02_window_drag.png",
-   "secs": 0.6
+   "secs": 2.2
   },
   {
    "id": "O03",
@@ -144,7 +144,7 @@
    "pass": true,
    "detail": "host rN -> rE, valid=True",
    "shot": "docs/editor/shots/O03_rehost.png",
-   "secs": 0.7
+   "secs": 2.2
   },
   {
    "id": "O04",
@@ -153,7 +153,7 @@
    "pass": true,
    "detail": "wall moved by (6, 6)=True; window still hosted at s=14, valid=True, moved with it=True",
    "shot": "docs/editor/shots/O04_curved_host.png",
-   "secs": 0.7
+   "secs": 2.3
   },
   {
    "id": "O05",
@@ -162,7 +162,7 @@
    "pass": true,
    "detail": "door gone=True, wall solid where it was=True",
    "shot": "docs/editor/shots/O05_delete_door.png",
-   "secs": 0.7
+   "secs": 2.2
   },
   {
    "id": "F01",
@@ -171,7 +171,7 @@
    "pass": true,
    "detail": "rot 0 -> 1, centre (29, 17) -> (29, 17)",
    "shot": "docs/editor/shots/F01_rotate.png",
-   "secs": 0.5
+   "secs": 2.1
   },
   {
    "id": "F02",
@@ -180,16 +180,16 @@
    "pass": true,
    "detail": "swing/hinge 1,0 -> 1,1 in one click",
    "shot": "docs/editor/shots/F02_flip.png",
-   "secs": 0.5
+   "secs": 1.5
   },
   {
    "id": "F03",
    "test": "Duplicate and move furniture",
    "required": "Independent valid entity is created",
    "pass": true,
-   "detail": "copy fsrgbdw moved to (6, 8); original stayed (22, 14); copy problems=[]",
+   "detail": "copy frr3n54 moved to (6, 8); original stayed (22, 14); copy problems=[]",
    "shot": "docs/editor/shots/F03_duplicate.png",
-   "secs": 0.8
+   "secs": 2.2
   },
   {
    "id": "G01",
@@ -198,7 +198,7 @@
    "pass": true,
    "detail": "walls=2, curved=1, overlap area=1.78e-14 sq cells, joins=1",
    "shot": "docs/editor/shots/G01_straight_curve.png",
-   "secs": 1.1
+   "secs": 2.3
   },
   {
    "id": "G02",
@@ -207,7 +207,7 @@
    "pass": true,
    "detail": "2 curved walls=True, shared end, overlap area=1.07e-14",
    "shot": "docs/editor/shots/G02_two_curves.png",
-   "secs": 1.0
+   "secs": 2.4
   },
   {
    "id": "G03",
@@ -216,7 +216,7 @@
    "pass": true,
    "detail": "glass walls=['glass', 'glass'], glass door=True, glazing panels=3 (all valid), frame 1 in on side panel, rooms=['Bath', 'Shower']",
    "shot": "docs/editor/shots/G03_shower.png",
-   "secs": 1.4
+   "secs": 2.9
   },
   {
    "id": "G04",
@@ -228,7 +228,7 @@
     "docs/editor/shots/G04_curtain_plan.png",
     "docs/editor/shots/G04_curtain_3d.png"
    ],
-   "secs": 1.8
+   "secs": 5.5
   },
   {
    "id": "R01",
@@ -237,7 +237,7 @@
    "pass": true,
    "detail": "draw wall: ok; move furniture: ok; rotate furniture (R): ok; mirror furniture (M): ok; duplicate (Cmd+D): ok; flip door (click): ok; move door (drag): ok; move window (drag): ok; split wall (S): ok; offset wall (O): ok; group (Cmd+G): ok; lock (L): ok; glass wall (inspector): ok; delete (Delete): ok",
    "shot": "docs/editor/shots/R01_undo_redo.png",
-   "secs": 4.1
+   "secs": 5.7
   },
   {
    "id": "R02",
@@ -246,7 +246,7 @@
    "pass": true,
    "detail": "identical after reload=True; window hosted on rE; curtain wall kept; groups=1",
    "shot": "docs/editor/shots/R02_reopen.png",
-   "secs": 2.0
+   "secs": 3.0
   },
   {
    "id": "R03",
@@ -258,7 +258,7 @@
     "docs/editor/shots/R03_3d_before.png",
     "docs/editor/shots/R03_3d_after.png"
    ],
-   "secs": 3.0
+   "secs": 6.0
   },
   {
    "id": "R04",
@@ -267,7 +267,7 @@
    "pass": true,
    "detail": "1920x1080: inside=True, overlaps=none; 1440x900: inside=True, overlaps=none; 1280x720: inside=True, overlaps=none; 1120x700: inside=True, overlaps=none",
    "shot": "docs/editor/shots/R04_1120x700.png",
-   "secs": 1.3
+   "secs": 2.7
   },
   {
    "id": "R05",
@@ -276,7 +276,7 @@
    "pass": true,
    "detail": "tap selects=['f1'], one-finger drag moved the sofa to (26, 18), taps drew 1 wall, pinch zoom 12.0 -> 35.0 px/cell",
    "shot": "docs/editor/shots/R05_touch.png",
-   "secs": 1.3
+   "secs": 2.9
   },
   {
    "id": "L01",
@@ -285,7 +285,7 @@
    "pass": true,
    "detail": "Level 2 at 120 in: 4 outside walls, 1 window, 0 doors copied; delete+undo on Level 2: 3 -> 4 walls, Level 1 untouched=True; switched back=True",
    "shot": "docs/editor/shots/L01_add_level.png",
-   "secs": 0.8
+   "secs": 2.2
   },
   {
    "id": "L02",
@@ -297,7 +297,7 @@
     "docs/editor/shots/L02_cantilever_plan.png",
     "docs/editor/shots/L02_lower_extended.png"
    ],
-   "secs": 1.5
+   "secs": 6.9
   },
   {
    "id": "L03",
@@ -306,7 +306,7 @@
    "pass": true,
    "detail": "3D on=True; Level 1 walls top 9 ft = slab underside 9 ft; slab 9-10 ft; Level 2 walls 10 to 19 ft",
    "shot": "docs/editor/shots/L03_levels_3d.png",
-   "secs": 2.2
+   "secs": 3.9
   },
   {
    "id": "L04",
@@ -315,7 +315,7 @@
    "pass": true,
    "detail": "identical after reload=True; 2 levels; editing Level 2",
    "shot": null,
-   "secs": 0.4
+   "secs": 0.5
   },
   {
    "id": "T01",
@@ -324,7 +324,7 @@
    "pass": true,
    "detail": "live preview while dragging=True; Esc restored=True; after a drag to ~90\u00b0: (10, -10) -> (10, 10)",
    "shot": "docs/editor/shots/T01_rotate_grip.png",
-   "secs": 1.3
+   "secs": 3.3
   },
   {
    "id": "T02",
@@ -333,7 +333,7 @@
    "pass": true,
    "detail": "typed 30: wall now at 30.000\u00b0 about its middle",
    "shot": null,
-   "secs": 0.6
+   "secs": 0.8
   },
   {
    "id": "P01",
@@ -342,7 +342,7 @@
    "pass": true,
    "detail": "gaps 54 in | 54 in; marks shown while dragging: ['4\u2032-6\u2033 =', '4\u2032-6\u2033 =']",
    "shot": "docs/editor/shots/P01_equal_spacing.png",
-   "secs": 0.6
+   "secs": 3.3
   },
   {
    "id": "P02",
@@ -351,7 +351,7 @@
    "pass": true,
    "detail": "x positions [10, 25, 40] (gaps [54, 54] in)",
    "shot": "docs/editor/shots/P02_distribute.png",
-   "secs": 0.7
+   "secs": 2.1
   },
   {
    "id": "E01",
@@ -360,7 +360,7 @@
    "pass": true,
    "detail": "ends now (100, -29.508) and (100, 16.981) on the wall at x=100; radius 27.0000 -> 27.0000, centre kept",
    "shot": "docs/editor/shots/E01_extend_curve.png",
-   "secs": 0.4
+   "secs": 1.7
   },
   {
    "id": "E02",
@@ -369,7 +369,7 @@
    "pass": true,
    "detail": "start kept at (0, 0); end cut back to (34, -5.712) on the wall at x=34",
    "shot": "docs/editor/shots/E02_trim_curve.png",
-   "secs": 0.3
+   "secs": 2.0
   },
   {
    "id": "E03",
@@ -378,7 +378,7 @@
    "pass": true,
    "detail": "end now (12, -8.6854), 4.1e-07 cells off the curve",
    "shot": "docs/editor/shots/E03_extend_onto_curve.png",
-   "secs": 0.6
+   "secs": 2.0
   },
   {
    "id": "X01",
@@ -387,16 +387,16 @@
    "pass": true,
    "detail": "tests.html: 33 passing lines, 0 failing; tests-walls.html: 141 passing lines, 0 failing; tests-site.html: 45 passing lines, 0 failing",
    "shot": null,
-   "secs": 0.8
+   "secs": 5.3
   },
   {
    "id": "X02",
    "test": "Performance: inference and preview on a large plan",
    "required": "Pointer feedback well under a frame",
    "pass": true,
-   "detail": "480 walls: inference 0.23 ms per pointer position; drawing preview (solve + analyse + paint) median 4.8 ms per move",
+   "detail": "480 walls: inference 0.26 ms per pointer position; drawing preview (solve + analyse + paint) median 5.0 ms per move",
    "shot": null,
-   "secs": 1.2
+   "secs": 1.3
   }
  ]
 }

@@ -1,4 +1,5 @@
 import { OPEN_SITE, applyOp, cloneState, rid, wallRange, describeOp } from './model.js';
+import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
 import { CATALOG } from './catalog.js';
 import { RULES } from './rules.js';
@@ -54,7 +55,7 @@ siteC.compartments(project); lv.ensureLevels(project);
 const L = () => lv.storeOf(project, project.activeLevel);
 let siteSt = { data: null, place: { x: 0, y: 0 } }, siteKey = '';
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
-const ui = { hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
+const ui = { section: false, secPct: 50, look: null, sheet: false, hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
 // the selection is a set; ui.sel reads the one selected thing (null when none or several), so every single-entity
 // panel and drag keeps working, and writing ui.sel replaces the selection
 ui.selSet = new Set();
@@ -311,11 +312,12 @@ function fit() {
   }
   // fit into the open area between the floating panels (tray left, inspector right, bars top and bottom)
   const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28 + 56, R = parseFloat(css.getPropertyValue('--R')) + 28;
-  const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8;
+  const extra = ui.sheet && ui.section ? 24 : 0;
+  const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8 + extra;
   const aw = cv.clientWidth - L - R - pad * 2, ah = cv.clientHeight - top - bot - pad * 2;
   view.scale = Math.max(4, Math.min(aw / W, ah / H));
   view.ox = L + pad + (aw - W * view.scale) / 2 + 2 * view.scale;
-  view.oy = top + pad + (ah - H * view.scale) / 2 + 2 * view.scale;
+  view.oy = top + pad + (ah - H * view.scale) / 2 + 2 * view.scale + extra * view.scale;
 }
 const toCell = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - view.ox) / view.scale, y: (e.clientY - r.top - view.oy) / view.scale }; };
 
@@ -1502,14 +1504,42 @@ $('sunPlay').onclick = () => {
 };
 function toggle3D() {
   ui.in3d = !ui.in3d;
-  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('bWhole').hidden = !ui.in3d;
-  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bWhole').hidden = true; toast('3D is still loading, try again'); return; } } else v3d?.hide();
-  renderAll();
+  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('bWhole').hidden = !ui.in3d; $('bExp').hidden = !ui.in3d; showInk();
+  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bWhole').hidden = true; $('bExp').hidden = true; showInk(); toast('3D is still loading, try again'); return; } } else v3d?.hide();
+  renderAll(); showInk();
 }
 let create3DLazy = () => null;
 $('b3d').onclick = toggle3D;
 $('bCut').onclick = () => { ui.cut = !ui.cut; $('bCut').classList.toggle('on', ui.cut); renderAll(); };
 $('bWhole').onclick = () => { ui.whole = !ui.whole; $('bWhole').classList.toggle('on', ui.whole); renderAll(); };
+// drawing style: style + ink + paper + detail are independent choices (style.js); the 3D view and the 2D sheet share them
+let SS = loadStyle(); ui.look = buildLook(SS);
+const applyStyle = (patch) => { SS = { ...SS, ...patch }; ui.look = buildLook(SS); saveStyle(SS); v3d?.setStyle(SS); syncStyle(); renderAll(); };
+const fillSel = (id, order, table) => { $(id).innerHTML = order.map((k) => `<option value="${k}">${table[k].label}</option>`).join(''); };
+fillSel('stStyle', STYLE_ORDER, STYLES); fillSel('stDetail', DETAIL_ORDER, DETAILS);
+function syncStyle() {
+  const L = ui.look; $('stStyle').value = SS.style; $('stDetail').value = SS.detail; $('stInk').value = hexStr(L.accent); $('stPaper').value = hexStr(L.paper);
+  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
+}
+const showInk = () => { const on = ui.in3d || ui.sheet; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
+$('bStyle').onclick = () => { $('sty').hidden = !$('sty').hidden; $('bStyle').classList.toggle('on', !$('sty').hidden); };
+$('stStyle').onchange = (e) => applyStyle({ style: e.target.value });
+$('stDetail').onchange = (e) => applyStyle({ detail: e.target.value, hatch: null });
+$('stInk').oninput = (e) => applyStyle({ ink: parseInt(e.target.value.slice(1), 16) });
+$('stPaper').oninput = (e) => applyStyle({ paper: parseInt(e.target.value.slice(1), 16) });
+$('stLine').oninput = (e) => applyStyle({ lineScale: e.target.value / 100 });
+$('stHatch').oninput = (e) => applyStyle({ hatch: e.target.value / 100 });
+$('stShadow').onchange = (e) => applyStyle({ shadows: e.target.checked });
+$('stSecOn').onchange = (e) => { ui.section = e.target.checked; fit(); renderAll(); };
+$('stSec').oninput = (e) => { ui.secPct = +e.target.value; renderAll(); };
+$('stReset').onclick = () => applyStyle({ ...defaultStyle(), style: SS.style, detail: STYLES[SS.style].detail });
+$('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
+$('bSheet').onclick = () => {
+  ui.sheet = !ui.sheet; document.body.classList.toggle('sheet', ui.sheet); $('bSheet').classList.toggle('on', ui.sheet);
+  const r = document.documentElement.style; if (ui.sheet) { r.setProperty('--L', '0px'); r.setProperty('--R', '0px'); } else { r.removeProperty('--L'); r.removeProperty('--R'); }
+  placeLenses(); fit(); showInk(); renderAll();
+};
+$('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'stroom-plan.png'; a.click(); return; } if (!v3d) return; const a = document.createElement('a'); const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : 'no site yet'; a.href = v3d.exportPNG(`Stroom · ${where} · ${lv.activeLevel(project).name}`); a.download = 'stroom-render.png'; a.click(); };
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); paint(); };
