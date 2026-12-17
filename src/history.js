@@ -1,7 +1,7 @@
 // Spatial Git: branches of ops. State at any step = replay. Editing the past forks.
 import { baseState, applyOp, rid } from './model.js';
 
-const KEY = 'roomgraph.project.v1';
+const KEY = 'roomgraph.project.v1'; // storage key kept from the old name (roomgraph) so saved plans still open
 
 export function newProject(shell, ops = []) {
   return { v: 1, shell, current: 'main', head: ops.length,

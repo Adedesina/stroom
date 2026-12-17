@@ -1,4 +1,4 @@
-/* roomgraph redesign mockups (2026-12-16). Monochrome field; colour only where it means something:
+/* Stroom redesign mockups (2026-12-16). Monochrome field; colour only where it means something:
    amber = sun, red = breaks a rule / harms the occupant, green = clear. */
 :root{--bg:#ecebe8;--card:#f6f5f3;--ink:#111211;--mut:#8a8b86;--faint:#c9c8c3;--line:rgba(17,18,17,.1);
   --sun:#e0a23a;--red:#d24a3a;--green:#2f8a5b;

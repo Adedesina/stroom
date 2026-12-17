@@ -1,11 +1,12 @@
 # Changelog
 
 ## v0.2 · 2026-12-16 · the occupant layer
+- Named Stroom (working name: roomgraph).
 - North and location are part of the plan (versioned ops). Default location Columbus, Ohio; the shell stays a labelled test shell.
 - Sun lens: direct sun on the floor at any hour on 21 Dec, 20 Mar and 21 Jun, through the windows, blocked by walls and tall furniture. "Play the day".
 - Wake-up check: each bed knows the sleeper's face (sitting up) and gaze. Soft warning when the sun is in their eyes for 20+ min within an hour of waking; or, for someone who wants morning light, when the room gets none. Occupant rule, not code.
 - Ghost forks can turn a piece and set its back to the wall, so they find "turn the bed" fixes.
-- roomgraph has its own website: a front page, the planner at /app, and this updates page, built by tools/build_site.py and hosted on its own link.
+- Stroom has its own website: a front page, the planner at /app, and this updates page, built by tools/build_site.py and hosted on its own link.
 - Opening the planner from the front page is one smooth move: the big wordmark becomes the planner's small one.
 
 ## v0.1 (2026-12-16)

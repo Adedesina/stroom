@@ -479,7 +479,7 @@ $('bUndo').onclick = doUndo;
 $('bFit').onclick = () => { fit(); paint(); };
 $('bExport').onclick = () => {
   const blob = new Blob([JSON.stringify({ graph: state, project }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `roomgraph-${hist.branch(project).name.replace(/\W+/g, '-')}.json`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `stroom-${hist.branch(project).name.replace(/\W+/g, '-')}.json`; a.click();
 };
 $('bImport').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
@@ -488,7 +488,7 @@ $('file').onchange = async (e) => {
     const data = JSON.parse(await f.text()); const p = data.project || data;
     if (!p.branches || !p.shell || !p.branches.main) throw new Error('shape');
     project = p; ui.sel = null; recompute(); toast('Project imported');
-  } catch { toast("That file isn't a roomgraph project"); }
+  } catch { toast("That file isn't a Stroom project"); }
 };
 
 // ---------- misc ----------

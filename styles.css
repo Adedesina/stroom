@@ -82,7 +82,7 @@ a.brand { color: inherit; text-decoration: none; }
   .pcOnly p { color: var(--muted); max-width: 300px; } .pcOnly a { color: var(--ink); }
 }
 
-/* arriving from the roomgraph front page: the big wordmark lands here (cross-document view transition) */
+/* arriving from the Stroom front page: the big wordmark lands here (cross-document view transition) */
 @view-transition { navigation: auto; }
 .vt-word { view-transition-name: rg-word; }
 ::view-transition-old(root) { animation: .3s ease both rg-out; }

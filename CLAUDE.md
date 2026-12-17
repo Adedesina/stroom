@@ -1,4 +1,4 @@
-# roomgraph: build rules (read first, every session)
+# Stroom: build rules (read first, every session)
 
 A constraint-aware, version-controlled 2.5D residential space-planning engine.
 Thesis: **every wall knows why it is where it is.** Walls form rooms, furniture names rooms and
@@ -26,10 +26,10 @@ tests them, and every move is an event you can scrub, fork and compare.
 
 ## Run
 - No build step, no Node needed: plain ES modules, vendored Three.js in `vendor/`.
-- Serve: `python3 tools/serve.py` (no-cache dev server on 8795) (preview config "roomgraph").
+- Serve: `python3 tools/serve.py` (no-cache dev server on 8795) (preview config "stroom").
 - Tests: open `/tests.html`; every line must say PASS.
 
 ## Publish
-- roomgraph is its own website (not under astudios.dev). Source: `site/` (front page, `updates.html` template, `site.css`, favicon) plus the planner files.
+- Stroom is its own website (not under astudios.dev). Source: `site/` (front page, `updates.html` template, `site.css`, favicon) plus the planner files.
 - `python3 tools/build_site.py` builds `dist/`: `/` front page, `/updates/` (generated from CHANGELOG.md, so every release note there goes live), `/app/` planner.
 - Vercel runs that build on every push to `main` (vercel.json). Keep CHANGELOG.md current: it is the public updates page.

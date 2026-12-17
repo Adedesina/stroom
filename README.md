@@ -1,4 +1,4 @@
-# roomgraph
+# Stroom
 
 A constraint-aware, version-controlled 2.5D residential space planner: think The Sims crossed with Figma and Git.
 

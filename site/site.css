@@ -1,4 +1,4 @@
-/* roomgraph site. Base system shared with astudios.dev (copied 2026-12-16), then the roomgraph page. */
+/* Stroom site. Base system shared with astudios.dev (copied 2026-12-16), then the Stroom page. */
 /* BASE (2026-12-04, v2 "studio"): the shared design system for the front page and project pages.
    One grid, one type scale, quiet hairlines. classic.html and journal/ still use the older sheets.
 
@@ -87,7 +87,7 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}
 
-/* roomgraph homepage. Laid out at 1440 px and scaled as one piece below that, so a phone shows the laptop page smaller
+/* Stroom homepage. Laid out at 1440 px and scaled as one piece below that, so a phone shows the laptop page smaller
    (owner, 2026-12-06: phones shrink exactly, never restack). 1u = 1 px at 1440. */
 .rg main{--u:calc(min(100vw,1440px)/1440);padding:0 calc(var(--u)*56)}
 .rg .lbl{font-size:calc(var(--u)*12)}
@@ -143,7 +143,7 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
 .rg .note{margin-top:calc(var(--u)*50)}
 .rg .foot .up{grid-column:10/13;justify-self:end}
 
-/* ---------- roomgraph's own site (2026-12-16): wordmark instead of the studio mark ---------- */
+/* ---------- Stroom's own site (2026-12-16): wordmark instead of the studio mark ---------- */
 .word{font:600 19px/1 var(--sans);letter-spacing:-.03em}
 .word.sm{font-size:17px}
 .top .word{grid-column:1/4;justify-self:start}

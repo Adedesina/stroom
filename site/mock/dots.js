@@ -1,4 +1,4 @@
-// roomgraph mockups: a floor plan drawn as dots on the 6 in grid, and a dot-matrix wordmark.
+// Stroom mockups: a floor plan drawn as dots on the 6 in grid, and a dot-matrix wordmark.
 // The plan story loops: walls form -> bed drops in -> morning sun reaches the sleeper's eyes -> bed turns -> clear.
 // MOCKUP: the plan is the test shell, the sun patch is illustrative (the real sun lens lives in the planner).
 

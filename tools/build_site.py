@@ -1,4 +1,4 @@
-"""Build roomgraph's own website into dist/ (Vercel runs this; also fine locally).
+"""Build Stroom's own website into dist/ (Vercel runs this; also fine locally).
 
     python3 tools/build_site.py
 
@@ -70,7 +70,7 @@ def main():
         else:
             shutil.copyfile(src, app / name)
     page = app / "index.html"
-    page.write_text(page.read_text().replace('<a href="../">About roomgraph</a>', '<a href="/">About roomgraph</a>'))
+    page.write_text(page.read_text().replace('<a href="../">About Stroom</a>', '<a href="/">About Stroom</a>'))
     print("built", sum(1 for _ in OUT.rglob("*") if _.is_file()), "files into", OUT)
 
 
