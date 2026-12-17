@@ -43,8 +43,8 @@ function build(el) {
   if (w < 4 || h < 4) return;
   const cs = getComputedStyle(el), root = getComputedStyle(document.documentElement);
   const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, w / 2, h / 2);
-  const bezel = Math.min(num(root, '--glass-bezel', 14), Math.min(w, h) / 2);
-  const strength = num(root, '--glass-strength', 22); // max px the backdrop is shifted
+  const bezel = Math.min(num(root, '--glass-bezel', 22), Math.min(w, h) / 2);
+  const strength = num(root, '--glass-strength', 34); // max px the backdrop is shifted
   const blur = num(root, '--glass-blur', 1.5), sat = num(root, '--glass-sat', 1.6);
 
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
