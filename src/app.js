@@ -38,7 +38,7 @@ const $ = (id) => document.getElementById(id);
 const cv = $('plan');
 let project = hist.load() || hist.newProject(TEST_SHELL, sampleOps());
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
-const ui = { look: null, sheet: false, hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
+const ui = { section: false, secPct: 50, look: null, sheet: false, hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
 const view = { scale: 12, ox: 40, oy: 40 };
 const names = Object.fromEntries(Object.entries(CATALOG).map(([k, v]) => [k, v.name]));
 let v3d = null;
@@ -87,11 +87,12 @@ function scheduleForks() {
 function fit() {
   // fit into the open area between the floating panels (tray left, inspector right, bars top and bottom)
   const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28 + 56, R = parseFloat(css.getPropertyValue('--R')) + 28;
-  const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8;
+  const extra = ui.sheet && ui.section ? 24 : 0;
+  const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8 + extra;
   const aw = cv.clientWidth - L - R - pad * 2, ah = cv.clientHeight - top - bot - pad * 2;
   view.scale = Math.max(4, Math.min(aw / W, ah / H));
   view.ox = L + pad + (aw - W * view.scale) / 2 + 2 * view.scale;
-  view.oy = top + pad + (ah - H * view.scale) / 2 + 2 * view.scale;
+  view.oy = top + pad + (ah - H * view.scale) / 2 + 2 * view.scale + extra * view.scale;
 }
 const toCell = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - view.ox) / view.scale, y: (e.clientY - r.top - view.oy) / view.scale }; };
 
@@ -856,7 +857,7 @@ const fillSel = (id, order, table) => { $(id).innerHTML = order.map((k) => `<opt
 fillSel('stStyle', STYLE_ORDER, STYLES); fillSel('stDetail', DETAIL_ORDER, DETAILS);
 function syncStyle() {
   const L = ui.look; $('stStyle').value = SS.style; $('stDetail').value = SS.detail; $('stInk').value = hexStr(L.accent); $('stPaper').value = hexStr(L.paper);
-  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
+  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
 }
 const showInk = () => { const on = ui.in3d || ui.sheet; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
 $('bStyle').onclick = () => { $('sty').hidden = !$('sty').hidden; $('bStyle').classList.toggle('on', !$('sty').hidden); };
@@ -867,6 +868,8 @@ $('stPaper').oninput = (e) => applyStyle({ paper: parseInt(e.target.value.slice(
 $('stLine').oninput = (e) => applyStyle({ lineScale: e.target.value / 100 });
 $('stHatch').oninput = (e) => applyStyle({ hatch: e.target.value / 100 });
 $('stShadow').onchange = (e) => applyStyle({ shadows: e.target.checked });
+$('stSecOn').onchange = (e) => { ui.section = e.target.checked; fit(); renderAll(); };
+$('stSec').oninput = (e) => { ui.secPct = +e.target.value; renderAll(); };
 $('stReset').onclick = () => applyStyle({ ...defaultStyle(), style: SS.style, detail: STYLES[SS.style].detail });
 $('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
 $('bSheet').onclick = () => {
