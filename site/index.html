@@ -9,7 +9,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav glass">
   <a class="word" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#111211"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="13" y="13" width="38" height="38"/><path d="M33 13v15M33 40v11M13 33h12"/></g></svg><span class="vt-word">Stroom</span></a>
-  <nav aria-label="Stroom"><a href="#how">How it works</a><a href="/updates/">Updates</a><a href="#principles">Principles</a></nav>
+  <nav aria-label="Stroom"><a href="#system">The system</a><a href="#how">How it works</a><a href="/updates/">Updates</a><a href="#principles">Principles</a></nav>
   <a class="pill" href="/app/">Open the planner</a>
 </header>
 
@@ -21,18 +21,13 @@
   </div>
   <div class="under">
     <svg class="dotword" data-dots="FORK." role="img" aria-label="Fork."></svg>
-    <p>A training tool for planning homes. You draw the plan; it shows you how the plan works for the people who live in it, and why.</p>
+    <p>A training tool for planning homes. You draw the plan; it shows you how the plan works for the people who live in it, and why. Next: a marketplace where developers buy options and verified students are paid to draw them. <a href="#system">See the system ↓</a></p>
     <div class="steps" id="steps" aria-hidden="true"><b>walls</b><i></i><b>furnish</b><i></i><b>live a morning</b><i></i><b>sun in eyes</b><i></i><b>turn the bed</b><i></i><b>clear</b></div>
   </div>
   <div class="corner l">v0.6 · 17 Dec 2026<br>real sites · Columbus and Cincinnati, Ohio</div>
   <div class="corner r">Laptop or desktop<br><a href="#why">[ scroll ]</a></div>
 </section>
 
-<section class="band" aria-label="What Stroom reads">
-  <div class="card glass"><span class="lbl mut">01 · the reviewer</span><h3>Code is the floor. <em>Every plan has to pass it, and you see why it fails.</em></h3></div>
-  <div class="card glass"><span class="lbl mut">02 · the resident</span><h3>The person is the goal. <em>Sun, reach and routines, at any hour of the year.</em></h3></div>
-  <div class="card glass"><span class="lbl mut">03 · the story</span><h3>Every move is a step. <em>Scrub back, fork, and read the difference.</em></h3></div>
-</section>
 
 <section class="sec why" id="why">
   <span class="lbl mut">why</span>
@@ -42,6 +37,219 @@
     <p>That happened in my own bedroom. On paper it is a correct plan. In the morning it isn't.</p>
     <p>Stroom reads a plan twice: first as the reviewer, then as the person who lives there, at every hour of the year.</p>
   </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#111211" stroke-width=".7"/></pattern>
+  <pattern id="hatchL" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#111211" stroke-opacity=".35" stroke-width=".6"/></pattern>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#111211" stroke-width="1.2"/></marker>
+</defs></svg>
+
+<section class="sec sys" id="system">
+  <span class="lbl mut">the system · where Stroom is going</span>
+  <h2>One engine. A developer pays for options; verified students are paid to draw them.</h2>
+  <p class="lede">A developer drops a parcel and gets dozens of competing layouts, ranked on what they cost to build and how they feel to live in. Every layout is drawn by a person who passed a calibration, inside an editor that refuses broken plans. The way each plan was drawn becomes training data for spatial AI, and part of that licence revenue flows back to the people who drew it.</p>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 1000 440" role="img" aria-label="Diagram: a developer sends a parcel and brief to the Stroom engine and receives ranked layouts. The engine posts tasks to verified students and receives layouts and edit trajectories. Anonymised trajectories are licensed to AI and AEC labs; licence revenue returns to students as a royalty pool.">
+      <!-- developer -->
+      <g transform="translate(40 150)"><path class="l" d="M0 20 L90 0 L120 70 L30 110 L-10 70 Z"/><path class="l d t" d="M16 34 L84 18 L104 66 L34 94 L8 66 Z"/><path d="M16 34 L84 18 L104 66 L34 94 L8 66 Z" fill="url(#hatchL)"/></g>
+      <text x="40" y="288">Developer</text><text class="m" x="40" y="304">10–50 parcels a year</text>
+      <!-- engine -->
+      <rect class="l" x="390" y="130" width="220" height="150"/><rect x="390" y="130" width="220" height="150" fill="url(#hatchL)"/>
+      <rect x="418" y="160" width="164" height="90" fill="#f6f5f3" class="l"/>
+      <text x="500" y="200" text-anchor="middle">Stroom engine</text><text class="m" x="500" y="218" text-anchor="middle">one engine</text><text class="m" x="500" y="232" text-anchor="middle">two outputs</text>
+      <!-- students -->
+      <g transform="translate(390 350)"><rect class="l" width="220" height="60"/><line class="l t" x1="0" y1="20" x2="220" y2="20"/></g>
+      <text x="500" y="364" text-anchor="middle">Verified students</text><text class="m" x="500" y="394" text-anchor="middle">calibrated · paid per task</text>
+      <!-- labs -->
+      <g transform="translate(790 150)"><rect class="l" width="170" height="110"/><circle class="l" cx="85" cy="55" r="26"/><line class="l t" x1="59" y1="55" x2="111" y2="55"/><line class="l t" x1="85" y1="29" x2="85" y2="81"/></g>
+      <text x="875" y="286" text-anchor="middle">AI + AEC labs</text><text class="m" x="875" y="302" text-anchor="middle">licence the data</text>
+      <!-- flows -->
+      <path class="l" d="M175 190 H385" marker-end="url(#ah)"/><text class="m" x="280" y="182" text-anchor="middle">parcel + brief · fee</text>
+      <path class="l" d="M385 238 H175" marker-end="url(#ah)" stroke-dasharray="0"/><text class="m" x="280" y="256" text-anchor="middle">up to 50 ranked layouts</text><text class="m" x="280" y="270" text-anchor="middle">target: 48 hours</text>
+      <path class="l" d="M470 285 V345" marker-end="url(#ah)"/><text class="m" x="458" y="320" text-anchor="end">tasks as bounties</text>
+      <path class="l" d="M530 345 V285" marker-end="url(#ah)"/><text class="m" x="542" y="320">layouts + every edit</text>
+      <path class="l" d="M615 205 H785" marker-end="url(#ah)"/><text class="m" x="700" y="197" text-anchor="middle">anonymised trajectories</text>
+      <path class="l d" d="M945 265 V380 H615" marker-end="url(#ah)"/><text class="m" x="745" y="398" text-anchor="middle">licence revenue → royalty pool (contract)</text>
+    </svg>
+    <figcaption><b>Fig. 1</b> Money and data move in a loop. Developer fees pay for the drawing; the drawing becomes the dataset; part of the dataset's revenue returns to the people who drew it. Fee, speed and pay figures are targets, not yet a running service.</figcaption>
+  </figure>
+</section>
+
+<section class="sec sys" id="pipeline">
+  <span class="lbl mut">from parcel to unit</span>
+  <h2>A building is cut into containers, so a hundred people can draw it at once.</h2>
+  <p class="lede">The engine fixes what must not move (setbacks, entry doors, windows, plumbing stacks, cores) and hands each container to designers as a small, closed drawing problem. Upper floors show the pins from below, faint, like tracing paper.</p>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 1000 330" role="img" aria-label="Four drawings in sequence: a parcel with setbacks and the net buildable polygon; an orthogonal bar packed inside it; a floorplate with core, corridor and demising walls; and one unit interior with fixed pins.">
+      <!-- 01 parcel -->
+      <g transform="translate(10 20)">
+        <path class="l" d="M10 40 L200 24 L222 150 L60 176 L4 118 Z"/>
+        <path class="l d" d="M40 62 L180 50 L198 136 L72 154 L34 112 Z"/><path d="M40 62 L180 50 L198 136 L72 154 L34 112 Z" fill="url(#hatchL)"/>
+        <line class="l t" x1="10" y1="40" x2="40" y2="62"/><line class="l t" x1="200" y1="24" x2="180" y2="50"/>
+        <text x="0" y="206">01 · Site</text><text class="m" x="0" y="222">setbacks offset by code</text><text class="m" x="0" y="236">net buildable polygon</text>
+      </g>
+      <!-- 02 seed -->
+      <g transform="translate(262 20)">
+        <path class="l d t" d="M40 62 L180 50 L198 136 L72 154 L34 112 Z"/>
+        <path class="l" d="M52 70 H172 V112 H112 V142 H72 L52 112 Z"/><path d="M52 70 H172 V112 H112 V142 H72 L52 112 Z" fill="url(#hatch)" fill-opacity=".55"/>
+        <text x="0" y="206">02 · Seed</text><text class="m" x="0" y="222">orthogonal bar, L or pad</text><text class="m" x="0" y="236">packed in the boundary</text>
+      </g>
+      <!-- 03 floorplate -->
+      <g transform="translate(514 20)">
+        <rect class="l" x="0" y="50" width="230" height="110"/>
+        <line class="l t" x1="0" y1="96" x2="230" y2="96"/><line class="l t" x1="0" y1="114" x2="230" y2="114"/>
+        <g class="l t"><line x1="58" y1="50" x2="58" y2="96"/><line x1="116" y1="50" x2="116" y2="96"/><line x1="174" y1="50" x2="174" y2="96"/><line x1="58" y1="114" x2="58" y2="160"/><line x1="146" y1="114" x2="146" y2="160"/></g>
+        <rect x="96" y="96" width="40" height="18" fill="#111211"/><g class="l t"><line x1="170" y1="96" x2="170" y2="114"/><line x1="178" y1="96" x2="178" y2="114"/><line x1="186" y1="96" x2="186" y2="114"/><line x1="194" y1="96" x2="194" y2="114"/></g>
+        <text x="0" y="206">03 · Floorplate</text><text class="m" x="0" y="222">stair + lift core, corridor</text><text class="m" x="0" y="236">demising walls between units</text>
+      </g>
+      <!-- 04 unit -->
+      <g transform="translate(790 20)">
+        <rect x="0" y="40" width="190" height="130" fill="none" stroke="#111211" stroke-width="3.2"/>
+        <line class="l" x1="104" y1="40" x2="104" y2="104"/><line class="l" x1="104" y1="104" x2="190" y2="104"/>
+        <path class="l t" d="M104 150 A24 24 0 0 1 128 170" fill="none"/><line class="l t" x1="104" y1="150" x2="104" y2="170"/>
+        <rect class="l t" x="12" y="52" width="62" height="46"/><rect class="l t" x="116" y="116" width="62" height="26"/><circle class="l t" cx="150" cy="64" r="9"/>
+        <g class="p"><rect x="30" y="36" width="42" height="8" fill="#fff" stroke="#111211"/><circle cx="162" cy="106" r="0"/></g>
+        <circle cx="176" cy="54" r="6" fill="#f6f5f3" stroke="#111211" stroke-width="1.2"/><path class="l t" d="M172 50 L180 58 M180 50 L172 58"/>
+        <text x="0" y="206">04 · Unit</text><text class="m" x="0" y="222">interior fix, 1–5 minutes</text><text class="m" x="0" y="236">inside a locked shell</text>
+      </g>
+      <!-- brackets -->
+      <path class="l t" d="M10 270 H482 M10 264 V276 M482 264 V276"/><text class="m" x="246" y="294" text-anchor="middle">macro container · site demarcation</text>
+      <path class="l t" d="M514 270 H744 M514 264 V276 M744 264 V276"/><text class="m" x="629" y="294" text-anchor="middle">mid container</text>
+      <path class="l t" d="M790 270 H980 M790 264 V276 M980 264 V276"/><text class="m" x="885" y="294" text-anchor="middle">micro container</text>
+    </svg>
+    <figcaption><b>Fig. 2</b> Fixed interface pins pass down the hierarchy: <span class="pin pw">entry doors</span> <span class="pin ph">windows</span> <span class="pin pz">⊗ plumbing stacks</span> <span class="pin pc">■ cores</span>. Designers edit in 2D; the 2.5D massing is extruded for them.</figcaption>
+  </figure>
+</section>
+
+<section class="sec sys" id="tasks">
+  <span class="lbl mut">many hands, one container</span>
+  <h2>Everyone solves the same room. Then they fork each other.</h2>
+  <p class="lede">An open bounty board, no assignments. Claim a container and a short lock starts; walk away and it snaps back to the pool. Ignored geometry pays more until someone takes it. Four to fifty people draw the same container, and any layout can be forked, swapped or spliced. Every move keeps its parent, so credit follows the lineage.</p>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 1000 350" role="img" aria-label="Lineage diagram: one locked container is claimed by four designers A to D. E forks B. F splices B's wet core onto C's daylight plan. G forks E. Each node records its parent submission.">
+            <!-- root -->
+      <g transform="translate(20 130)"><rect x="0" y="0" width="74" height="60" fill="none" stroke="#111211" stroke-width="3"/><line class="l t" x1="40" y1="0" x2="40" y2="36"/><line class="l t" x1="40" y1="36" x2="74" y2="36"/></g>
+      <text x="20" y="214">Container locked</text><text class="m" x="20" y="230">pins fixed</text>
+      <circle class="l" cx="57" cy="108" r="12"/><path class="l t" d="M57 100 V108 L63 112"/><text class="m" x="76" y="112">claim · 3–5 min lock</text>
+      <!-- A-D -->
+      <g id="subs">
+        <g transform="translate(250 26)"><rect class="l" width="54" height="44" style="fill:#f6f5f3"/><line class="l t" x1="30" y1="0" x2="30" y2="26"/><line class="l t" x1="30" y1="26" x2="54" y2="26"/></g><text x="250" y="96">A</text>
+        <g transform="translate(250 108)"><rect class="l" width="54" height="44" style="fill:#f6f5f3"/><line class="l t" x1="30" y1="0" x2="30" y2="26"/><line class="l t" x1="30" y1="26" x2="54" y2="26"/></g><text x="250" y="178">B</text>
+        <g transform="translate(250 190)"><rect class="l" width="54" height="44" style="fill:#f6f5f3"/><line class="l t" x1="30" y1="0" x2="30" y2="26"/><line class="l t" x1="30" y1="26" x2="54" y2="26"/></g><text x="250" y="260">C</text>
+        <g transform="translate(250 272)"><rect class="l" width="54" height="44" style="fill:#f6f5f3"/><line class="l t" x1="30" y1="0" x2="30" y2="26"/><line class="l t" x1="30" y1="26" x2="54" y2="26"/></g><text x="250" y="342">D</text>
+      </g>
+      <path class="l t" d="M94 160 C170 160 170 48 246 48"/><path class="l t" d="M94 160 C170 160 170 130 246 130"/><path class="l t" d="M94 160 C170 160 170 212 246 212"/><path class="l t" d="M94 160 C170 160 170 294 246 294"/>
+            <!-- E fork of B -->
+      <g transform="translate(520 64)"><rect class="l" width="54" height="44" style="fill:#f6f5f3"/><line class="l t" x1="30" y1="0" x2="30" y2="26"/><line class="l t" x1="30" y1="26" x2="54" y2="26"/></g><text x="520" y="134">E</text><text class="m" x="578" y="82">fork of B</text>
+      <path class="l d" d="M304 130 C400 130 420 86 516 86" marker-end="url(#ah)"/>
+      <!-- F splice -->
+      <g transform="translate(520 176)"><rect class="l" width="54" height="44" style="fill:#f6f5f3"/><line class="l t" x1="30" y1="0" x2="30" y2="26"/><line class="l t" x1="30" y1="26" x2="54" y2="26"/></g><text x="520" y="246">F</text><text class="m" x="578" y="194">splice · B's wet core</text><text class="m" x="578" y="208">on C's daylight plan</text>
+      <path class="l d" d="M304 130 C410 130 430 198 516 198" marker-end="url(#ah)"/><path class="l d" d="M304 212 C410 212 430 214 516 214" marker-end="url(#ah)"/>
+      <!-- G fork of E -->
+      <g transform="translate(790 64)"><rect class="l" width="54" height="44" style="fill:#f6f5f3"/><line class="l t" x1="30" y1="0" x2="30" y2="26"/><line class="l t" x1="30" y1="26" x2="54" y2="26"/></g><text x="790" y="134">G</text><text class="m" x="848" y="82">fork of E</text>
+      <path class="l d" d="M574 86 H786" marker-end="url(#ah)"/>
+      <!-- ELO -->
+      <g transform="translate(790 176)"><line class="l t" x1="0" y1="64" x2="190" y2="64"/>
+        <rect x="6" y="30" width="22" height="34" fill="#111211" fill-opacity=".25"/><rect x="40" y="18" width="22" height="46" fill="#111211" fill-opacity=".25"/><rect x="74" y="40" width="22" height="24" fill="#111211" fill-opacity=".25"/><rect x="108" y="6" width="22" height="58" fill="#111211"/><rect x="142" y="24" width="22" height="40" fill="#111211" fill-opacity=".25"/></g>
+      <text class="m" x="790" y="262">layout ELO · blind votes</text>
+      <text class="m" x="520" y="330">every node stores parent_submission_id</text>
+    </svg>
+    <figcaption><b>Fig. 3</b> A lineage tree, not a leaderboard. When a forked layout wins, the credit is split back along the branches that built it.</figcaption>
+  </figure>
+</section>
+
+<section class="sec sys" id="checks">
+  <span class="lbl mut">how a plan is judged</span>
+  <h2>Physics first. Then economics. Then people.</h2>
+  <p class="lede">Quality has no single answer key, so three different judges look at every layout, and each judges something different.</p>
+  <div class="trip">
+    <figure class="fig">
+      <svg class="dg" viewBox="0 0 300 260" role="img" aria-label="A unit plan with a walking path 24 to 30 inches wide, a door swing arc and a furniture clearance zone.">
+        <rect x="10" y="30" width="280" height="170" fill="none" stroke="#111211" stroke-width="3.2"/><line class="l" x1="150" y1="30" x2="150" y2="110"/>
+        <path class="l t d" d="M150 110 A44 44 0 0 1 194 154"/><line class="l t" x1="150" y1="110" x2="150" y2="154"/>
+        <rect class="l t" x="24" y="44" width="82" height="64"/><rect x="24" y="108" width="82" height="22" fill="url(#hatchL)"/><rect class="l t d" x="24" y="108" width="82" height="22"/>
+        <path d="M60 192 V160 H130 V128" fill="none" stroke="#111211" stroke-width="12" stroke-opacity=".18" stroke-linecap="round" stroke-linejoin="round"/><path class="l d" d="M60 192 V160 H130 V128"/><circle cx="60" cy="192" r="3" fill="#111211"/>
+        <text x="10" y="230">Layer 1 · physics</text><text class="m" x="10" y="246">walk path · action zones · egress</text>
+      </svg>
+    </figure>
+    <figure class="fig">
+      <svg class="dg" viewBox="0 0 300 260" role="img" aria-label="A sightline from the entry door crossing the living room to a toilet, drawn in red, above six small gauge bars for the pro-forma metrics.">
+        <rect x="10" y="30" width="280" height="120" fill="none" stroke="#111211" stroke-width="3.2"/><line class="l" x1="190" y1="30" x2="190" y2="80"/>
+        <rect class="l t" x="204" y="40" width="22" height="26"/><circle class="l t" cx="215" cy="53" r="6"/>
+        <line x1="60" y1="150" x2="60" y2="140" stroke="#fff" stroke-width="4"/><path class="l t" d="M40 150 A22 22 0 0 0 62 128"/>
+        <line x1="60" y1="140" x2="215" y2="56" stroke="#d24a3a" stroke-width="1.6"/><circle cx="60" cy="140" r="3" fill="#d24a3a"/>
+        <text style="fill:#d24a3a" x="96" y="124">toilet seen from the entry</text>
+        <g transform="translate(10 172)">
+          <g class="l t"><line x1="0" y1="0" x2="0" y2="40"/></g>
+          <rect x="6" y="14" width="34" height="26" fill="#111211"/><rect x="50" y="8" width="34" height="32" fill="#111211" fill-opacity=".5"/><rect x="94" y="22" width="34" height="18" fill="#111211" fill-opacity=".5"/><rect x="138" y="4" width="34" height="36" fill="#111211" fill-opacity=".5"/><rect x="182" y="16" width="34" height="24" fill="#111211" fill-opacity=".5"/><rect x="226" y="10" width="34" height="30" fill="#111211" fill-opacity=".5"/>
+          <line class="l t" x1="0" y1="40" x2="270" y2="40"/>
+        </g>
+        <text x="10" y="236">Layer 2 · economics</text><text class="m" x="10" y="252">six pro-forma gauges, live</text>
+      </svg>
+    </figure>
+    <figure class="fig">
+      <svg class="dg" viewBox="0 0 300 260" role="img" aria-label="Two small plans labelled A and B side by side with the question which would you rather live in, above a vertical ELO ladder.">
+        <g transform="translate(10 34)"><rect x="0" y="0" width="120" height="90" fill="none" stroke="#111211" stroke-width="3"/><line class="l t" x1="70" y1="0" x2="70" y2="52"/><line class="l t" x1="70" y1="52" x2="120" y2="52"/><rect class="l t" x="10" y="10" width="40" height="30"/></g>
+        <g transform="translate(170 34)"><rect x="0" y="0" width="120" height="90" fill="none" stroke="#111211" stroke-width="3"/><line class="l t" x1="40" y1="0" x2="40" y2="60"/><line class="l t" x1="40" y1="60" x2="120" y2="60"/><rect class="l t" x="52" y="10" width="40" height="30"/></g>
+        <text x="64" y="150">A</text><text x="224" y="150">B</text><text class="m" x="150" y="172" text-anchor="middle">which would you rather live in? · 3 s</text>
+        <g class="l t"><line x1="40" y1="200" x2="260" y2="200"/></g><circle cx="90" cy="200" r="4" fill="#111211"/><circle cx="170" cy="200" r="4" fill="none" stroke="#111211"/><circle cx="236" cy="200" r="4" fill="#111211"/>
+        <text x="10" y="236">Layer 3 · people</text><text class="m" x="10" y="252">blind pairs · ELO · judge trust</text>
+      </svg>
+    </figure>
+  </div>
+  <p class="note">Judges are graded too. Known gold-standard pairs are slipped into about one vote in ten; accurate judges earn more weight, random clickers fade to nothing.</p>
+</section>
+
+<section class="sec sys" id="earn">
+  <span class="lbl mut">how students earn</span>
+  <h2>Pass the gauntlet, climb the stair.</h2>
+  <p class="lede">Entry is a 15-minute calibration on three deliberately broken plans, with no resume and no portfolio. About the top fifth unlock paid bounties. Because the editor enforces the rules, a graduate in Lagos can solve a parcel in Columbus. Harder geometry pays more and opens as the designer's rating rises.</p>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 1000 380" role="img" aria-label="Section of a stair: a gate at the foot labelled calibration, then three treads labelled tier 1 unit fix, tier 2 awkward geometry, tier 3 floorplates and site demarcation, with target pay per task. Below, a bar splits each payment into about 40 percent base and 60 percent rating bonus.">
+      <line class="l" x1="0" y1="300" x2="1000" y2="300"/>
+      <!-- gate -->
+      <g transform="translate(30 200)"><line class="l" x1="0" y1="100" x2="0" y2="0"/><line class="l" x1="70" y1="100" x2="70" y2="0"/><line class="l" x1="0" y1="0" x2="70" y2="0"/><path class="l t d" d="M70 100 A70 70 0 0 0 0 30"/></g>
+      <text x="30" y="324">Calibration</text><text class="m" x="30" y="340">15 min · 3 broken plans</text><text class="m" x="30" y="354">top 15–20% pass</text>
+      <!-- stair poche -->
+      <path d="M200 300 V250 H400 V200 H600 V150 H800 V100 H980 V300 Z" fill="#111211"/>
+      <text style="fill:#f6f5f3" x="216" y="278">Tier 1</text><text style="fill:#f6f5f3" x="416" y="278">Tier 2</text><text style="fill:#f6f5f3" x="616" y="278">Tier 3</text>
+      <!-- labels above treads -->
+      <text x="200" y="232">Unit fix</text><text class="m" x="200" y="216">partitions + furniture</text><text x="200" y="196" style="font-size:13px;letter-spacing:.02em;text-transform:none">$0.75–1.50</text>
+      <text x="400" y="182">Awkward geometry</text><text class="m" x="400" y="166">irregular polygons, tight multi-BR</text><text x="400" y="146" style="font-size:13px;letter-spacing:.02em;text-transform:none">$3–5</text>
+      <text x="600" y="132">Floorplates + sites</text><text class="m" x="600" y="116">cores, subdivision, access roads</text><text x="600" y="96" style="font-size:13px;letter-spacing:.02em;text-transform:none">$10–25+</text>
+      <path class="l t" d="M200 40 V90 M800 40 V90" opacity="0"/>
+      <!-- split bar -->
+      <g transform="translate(200 20)"><rect x="0" y="0" width="152" height="18" fill="none" stroke="#111211" stroke-width="1.2"/><rect x="152" y="0" width="228" height="18" fill="#111211"/>
+        <text x="0" y="-8" class="m">every payment, per task</text><text x="0" y="34" class="m">~40% base · passes physics</text><text x="380" y="34" class="m" text-anchor="end">~60% bonus · wins blind pairs</text></g>
+    </svg>
+    <figcaption><b>Fig. 4</b> Pay per completed task, in USD. These are planned target rates, not yet paid out. Beyond the task fee, contributors are meant to share in a contractual royalty on dataset licensing, weighted by tier, rating and fork lineage. It is a data royalty, not equity and not an investment.</figcaption>
+  </figure>
+</section>
+
+<section class="sec sys" id="firms">
+  <span class="lbl mut">where licensed architects come in</span>
+  <h2>The winning plan goes to a real architect, not a stamp.</h2>
+  <div class="split">
+    <p>Stroom's layouts are conceptual feasibility drawings. They are not architectural services, not code-compliant, and every export says <b>not for permitting or construction</b>. When a developer picks a winner and closes on the land, the structured plan hands off to a local architect of record, who takes full responsibility for design development, construction documents and permitting. Licensed reviewers also write the gold-standard benchmarks and redline the winners, which turns a student's draft into a senior-corrected training chain.</p>
+    <svg class="dg" viewBox="0 0 420 220" role="img" aria-label="Flow: winning plan as structured data flows to a local architect of record for design development, construction documents and permits. A licensed reviewer redlines the plan on the way.">
+      <rect class="l" x="10" y="80" width="110" height="60"/><text x="65" y="108" text-anchor="middle">Winning plan</text><text class="m" x="65" y="124" text-anchor="middle">structured data</text>
+      <path class="l" d="M120 110 H210" marker-end="url(#ah)"/>
+      <rect x="214" y="70" width="196" height="80" fill="none" stroke="#111211" stroke-width="3.2"/><text x="312" y="104" text-anchor="middle">Architect of record</text><text class="m" x="312" y="120" text-anchor="middle">DD · CD · permits</text><text class="m" x="312" y="134" text-anchor="middle">full responsibility</text>
+      <path class="l d" d="M65 80 V30 H312 V66" marker-end="url(#ah)"/><text class="m" x="188" y="22" text-anchor="middle">licensed reviewer · redline</text>
+      <text class="m" x="10" y="190">no referral fee · flat handoff fee</text>
+    </svg>
+  </div>
+</section>
+
+<section class="sec status" id="status">
+  <span class="lbl mut">where it stands</span>
+  <h2>The planner is real. The marketplace is the direction.</h2>
+  <table class="tbl">
+    <tr><td class="lbl">built</td><td>Real parcels and surroundings, walls, furniture and rooms; the walk path, clearance zones, sightlines, daylight and sun; every move as a step you can fork.</td></tr>
+    <tr><td class="lbl">next</td><td>Containers and fixed pins; the parcel brief; the pro-forma gauges on the designer's screen.</td></tr>
+    <tr><td class="lbl">exploring</td><td>The bounty board, blind ELO arena, calibration gauntlet, payouts, the data licence and the architect handoff.</td></tr>
+  </table>
 </section>
 
 <section class="sec" id="how">
