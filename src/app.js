@@ -1,4 +1,5 @@
 import { TEST_SHELL, sampleOps, applyOp, cloneState, rid, wallRange, describeOp } from './model.js';
+import { PRESETS, ORDER, mkLook, loadChoice, saveChoice, hexStr } from './looks.js';
 import { analyze } from './analyze.js';
 import { CATALOG } from './catalog.js';
 import { RULES } from './rules.js';
@@ -37,7 +38,7 @@ const $ = (id) => document.getElementById(id);
 const cv = $('plan');
 let project = hist.load() || hist.newProject(TEST_SHELL, sampleOps());
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
-const ui = { hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
+const ui = { look: null, sheet: false, hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
 const view = { scale: 12, ox: 40, oy: 40 };
 const names = Object.fromEntries(Object.entries(CATALOG).map(([k, v]) => [k, v.name]));
 let v3d = null;
@@ -841,17 +842,30 @@ $('sunPlay').onclick = () => {
 };
 function toggle3D() {
   ui.in3d = !ui.in3d;
-  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('rbar').hidden = !ui.in3d;
-  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('rbar').hidden = true; toast('3D is still loading, try again'); return; } } else v3d?.hide();
-  renderAll(); lookLabel();
+  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('bExp').hidden = !ui.in3d; showInk();
+  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bExp').hidden = true; showInk(); toast('3D is still loading, try again'); return; } } else v3d?.hide();
+  renderAll(); showInk();
 }
 let create3DLazy = () => null;
 $('b3d').onclick = toggle3D;
 $('bCut').onclick = () => { ui.cut = !ui.cut; $('bCut').classList.toggle('on', ui.cut); renderAll(); };
-const lookLabel = () => { $('bLook').textContent = 'Look · ' + (v3d?.lookLabel?.() || ''); };
-$('bLook').onclick = () => { v3d?.cycleLook(); lookLabel(); };
+// ink colour: one accent drives the 3D furniture and the 2D sheet; presets or any colour from the picker
+let inkChoice = loadChoice(); ui.look = mkLook(PRESETS[inkChoice.name]?.label || 'Custom', inkChoice.accent);
+const setInk = (name, hex) => {
+  inkChoice = { name, accent: hex ?? PRESETS[name].accent }; ui.look = mkLook(PRESETS[name]?.label || 'Custom', inkChoice.accent);
+  saveChoice(name, inkChoice.accent); v3d?.setAccent(name, inkChoice.accent); lookLabel(); renderAll();
+};
+const lookLabel = () => { $('bLook').textContent = 'Ink · ' + ui.look.label; $('inkPick').value = hexStr(ui.look.accent); };
+const showInk = () => { const on = ui.in3d || ui.sheet; $('bLook').hidden = !on; $('inkPick').hidden = !on; lookLabel(); };
+$('bLook').onclick = () => { const k = ORDER.indexOf(inkChoice.name); setInk(ORDER[(k + 1) % ORDER.length]); };
+$('inkPick').oninput = (e) => setInk('custom', parseInt(e.target.value.slice(1), 16));
 $('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
-$('bShot').onclick = () => { if (!v3d) return; const a = document.createElement('a'); a.href = v3d.exportPNG('Stroom · test shell'); a.download = 'stroom-render.png'; a.click(); };
+$('bSheet').onclick = () => {
+  ui.sheet = !ui.sheet; document.body.classList.toggle('sheet', ui.sheet); $('bSheet').classList.toggle('on', ui.sheet);
+  const r = document.documentElement.style; if (ui.sheet) { r.setProperty('--L', '0px'); r.setProperty('--R', '0px'); } else { r.removeProperty('--L'); r.removeProperty('--R'); }
+  placeLenses(); fit(); showInk(); renderAll();
+};
+$('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'stroom-plan.png'; a.click(); return; } if (!v3d) return; const a = document.createElement('a'); a.href = v3d.exportPNG('Stroom · test shell'); a.download = 'stroom-render.png'; a.click(); };
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); paint(); };

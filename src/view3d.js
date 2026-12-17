@@ -4,6 +4,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { ringArea } from './walls.js';
+import { PRESETS, ORDER, mkLook, loadChoice, saveChoice, hexStr } from './looks.js';
 
 const FT = 0.5;                    // cell -> ft
 const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
@@ -86,17 +87,7 @@ export function wallEdges(geo, prisms) {
   return segs;
 }
 
-// ---------- looks (study-model palettes) ----------
-// Reference language: pale massing, ONE strong colour for the subject, crisp ink outlines, soft cast shadows on a paper ground.
-// `wall` is the subject colour; `ink` draws the outlines; `sun`/`amb` set how strong the shadows read (contrast).
-export const LOOKS = {
-  cobalt:    { label: 'Cobalt',    bg: 0xecebe8, ground: 0xf4f3f0, wall: 0x1f3fbf, floor: 0xf7f6f3, furn: 0xe2e7f7, glass: 0xaebbe8, ink: 0x0c1330, sun: 1.7, amb: 1.9, shade: 0.34 },
-  crimson:   { label: 'Crimson',   bg: 0xecebe8, ground: 0xf4f3f0, wall: 0xc1213f, floor: 0xf7f6f3, furn: 0xf2e1e4, glass: 0xe3b9c1, ink: 0x1a0a0e, sun: 1.7, amb: 1.9, shade: 0.34 },
-  timber:    { label: 'Timber',    bg: 0xf3f0ea, ground: 0xfaf8f4, wall: 0xf2efe8, floor: 0xfbfaf6, furn: 0xa77d61, glass: 0xd9ddde, ink: 0x2a2320, sun: 1.6, amb: 2.0, shade: 0.28 },
-  blueprint: { label: 'Blueprint', bg: 0x213f88, ground: 0x2a4a9a, wall: 0x4a73c4, floor: 0x2f539f, furn: 0x6f93d8, glass: 0x8fb0e6, ink: 0xeaf1ff, sun: 1.1, amb: 2.0, shade: 0.5 },
-  mono:      { label: 'Mono',      bg: 0xecebe8, ground: 0xf4f3f0, wall: 0xffffff, floor: 0xf7f6f3, furn: 0xffffff, glass: 0xd8dcde, ink: 0x111211, sun: 1.6, amb: 1.95, shade: 0.3 },
-};
-export const LOOK_ORDER = ['cobalt', 'crimson', 'timber', 'blueprint', 'mono'];
+// ---------- looks: pale surfaces + one ink colour (see looks.js) ----------
 const GAP = 11;   // ft between layers when exploded
 
 const rgb = (hex) => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255];
@@ -140,13 +131,13 @@ export function create3D(el) {
   const gFloor = new THREE.Group(), gFurn = new THREE.Group(), gWall = new THREE.Group(), gGuide = new THREE.Group();
   scene.add(gFloor, gFurn, gWall, gGuide);
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
-  let look = LOOKS[localStorage.getItem('stroom.look')] ? localStorage.getItem('stroom.look') : 'cobalt';
+  let choice = loadChoice(), L0 = mkLook((PRESETS[choice.name] || { label: 'Custom' }).label, choice.accent);
   let last = null, running = false, framed = false, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
   let ex = 0, exV = 0, exTarget = 0;
   const lineMats = [];
   const lineMat = (hex) => {
     const m = new THREE.ShaderMaterial({
-      uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1.7 * PR }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
+      uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: L0.lw * PR }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
       vertexShader: `uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB;
         void main(){ vec4 a = projectionMatrix*modelViewMatrix*vec4(iA,1.0); vec4 b = projectionMatrix*modelViewMatrix*vec4(iB,1.0);
           vec2 na = a.xy/a.w, nb = b.xy/b.w; vec2 d = (nb-na)*uRes; float L = length(d); vec2 dir = L>1e-4 ? d/L : vec2(1.0,0.0); vec2 nrm = vec2(-dir.y, dir.x);
@@ -172,26 +163,26 @@ export function create3D(el) {
 
   function buildGuides() {
     clear(gGuide); if (ex < 0.01) return;
-    const L = LOOKS[look], top = 2 * GAP * ex + 8, pts = [];
+    const L = L0, top = 2 * GAP * ex + 8, pts = [];
     for (const x of [bounds.x0, bounds.x1]) for (const z of [bounds.z0, bounds.z1]) pts.push(x, 0, z, x, top, z);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-    const ln = new THREE.LineSegments(g, new THREE.LineDashedMaterial({ color: L.ink, dashSize: 0.7, gapSize: 0.6, transparent: true, opacity: Math.min(1, ex * 1.4) }));
+    const ln = new THREE.LineSegments(g, new THREE.LineDashedMaterial({ color: L.deep, dashSize: 0.7, gapSize: 0.6, transparent: true, opacity: Math.min(1, ex * 1.4) }));
     ln.computeLineDistances(); gGuide.add(ln);
   }
 
   function update(s, A, cut, sel) {
     last = [s, A, cut, sel];
-    const L = LOOKS[look];
+    const L = L0;
     for (const g of [gFloor, gFurn, gWall]) clear(g); lineMats.length = 0;
     const W = A.W, H = A.H;
-    renderer.setClearColor(L.bg); ground.material.color.setHex(look === 'blueprint' ? 0x0a1a45 : 0x1a1a18); ground.material.opacity = L.shade * 0.75;
-    hemi.intensity = L.amb * 1.5; hemi.groundColor.setHex(L.bg === 0x213f88 ? 0x1a3270 : 0xd8d4c8); key.intensity = L.sun * 1.7; fill.intensity = 1.7 * (1 - L.shade);
-    for (const l of labels) l.style.color = '#' + (look === 'blueprint' ? 'eaf1ff' : '3a3b38');
+    renderer.setClearColor(L.bg); ground.material.color.setHex(0x1a1a18); ground.material.opacity = L.shade * 0.75;
+    hemi.intensity = L.amb * 1.5; hemi.groundColor.setHex(0xd8d4c8); key.intensity = L.sun * 1.7; fill.intensity = 1.7 * (1 - L.shade);
+    for (const l of labels) l.style.color = hexStr(L.deep);
     // the sun lens, when on, becomes the key light; otherwise a fixed low light from the back-right so the shadows fall toward the camera
     const sn = A.sunNow, dir = sn && sn.up ? [sn.dx * Math.cos(sn.alt * Math.PI / 180), Math.sin(Math.max(8, sn.alt) * Math.PI / 180), sn.dy * Math.cos(sn.alt * Math.PI / 180)] : [0.5, 0.95, -0.4];
     const dl = Math.hypot(...dir); key.userData.dir = dir.map((v) => v / dl);
     const mk = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, ...o });
-    const wallM = mk(L.wall), selM = mk(new THREE.Color(L.wall).lerp(new THREE.Color(0xffffff), 0.4)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = mk(L.floor), wetM = mk(new THREE.Color(L.floor).lerp(new THREE.Color(L.wall), 0.08)), furnM = mk(L.furn);
+    const wallM = mk(L.wall), selM = mk(new THREE.Color(L.wall).lerp(new THREE.Color(L.accent), 0.28)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = mk(L.floor), wetM = mk(0xf3f1ec), furnM = mk(L.furn);
     const inkM = lineMat(L.ink);
     const wallSegs = [], furnSegs = [];
     // floors (flat, pale: the walls and furniture carry the colour)
@@ -209,7 +200,7 @@ export function create3D(el) {
     for (const pr of prisms) for (const g of prismGeometry(pr)) { const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.id === sel ? selM : wallM); mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh); }
     // section poché: when the walls are cut, the cut faces are solid ink, like a drawn section
     if (cut) {
-      const pocheM = new THREE.MeshBasicMaterial({ color: L.ink, side: THREE.DoubleSide });
+      const pocheM = new THREE.MeshBasicMaterial({ color: L.deep, side: THREE.DoubleSide });
       for (const pr of prisms) if (pr.part === 'wall') for (const { outer, holes } of shapesOf(pr.rings)) {
         const sh = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT)));
         for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT))));
@@ -272,23 +263,23 @@ export function create3D(el) {
     show(s, A, cut, sel) { resize(); update(s, A, cut, sel); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
-    look: () => look,
-    lookLabel: () => LOOKS[look].label,
-    setLook(name) { if (!LOOKS[name]) return look; look = name; localStorage.setItem('stroom.look', name); if (last) update(...last); return look; },
-    cycleLook() { return api.setLook(LOOK_ORDER[(LOOK_ORDER.indexOf(look) + 1) % LOOK_ORDER.length]); },
+    lookLabel: () => L0.label,
+    accent: () => L0.accent,
+    setAccent(name, hex) { choice = { name, accent: hex ?? PRESETS[name].accent }; L0 = mkLook(PRESETS[name]?.label || 'Custom', choice.accent); saveChoice(choice.name, choice.accent); if (last) update(...last); return L0; },
+    cycleLook() { const k = ORDER.indexOf(choice.name); return api.setAccent(ORDER[(k + 1) % ORDER.length]); },
     setExploded(on) { exTarget = on ? 1 : 0; },
     exploded: () => exTarget === 1,
     // a presentable PNG at 3x, with a small title line; the viewport is restored afterwards
     exportPNG(title = 'Stroom · test shell') {
       const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio();
       renderer.setPixelRatio(3); renderer.setSize(w, h, false);
-      const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); for (const m of lineMats) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = 1.7 * 3; }
+      const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); for (const m of lineMats) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = L0.lw * 3; }
       layout(); renderer.render(scene, camera);
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
-      x.fillStyle = look === 'blueprint' ? '#eaf1ff' : '#1a1a18'; x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);
+      x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);
       renderer.setPixelRatio(old); renderer.setSize(w, h, false);
-      renderer.getDrawingBufferSize(v); for (const m of lineMats) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = 1.7 * old; }
+      renderer.getDrawingBufferSize(v); for (const m of lineMats) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = L0.lw * old; }
       return c.toDataURL('image/png');
     },
   };

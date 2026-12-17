@@ -64,9 +64,11 @@
     <button id="sunPlay" class="ghostbtn">Play the day</button>
   </div>
 
-  <div class="float rbar" id="rbar" hidden aria-label="Render">
-    <button class="seg" id="bLook" title="Change the render look">Look</button>
-    <button class="seg" id="bExp" title="Exploded axonometric">Explode</button>
+  <div class="float rbar" id="rbar" aria-label="Render">
+    <button class="seg" id="bSheet" title="Presentation sheet (2D)">Sheet</button>
+    <button class="seg" id="bLook" hidden title="Next ink colour">Ink</button>
+    <input type="color" id="inkPick" hidden title="Pick any ink colour" aria-label="Ink colour">
+    <button class="seg" id="bExp" hidden title="Exploded axonometric">Explode</button>
     <button class="seg" id="bShot" title="Save a PNG render">Render</button>
   </div>
 

@@ -1,12 +1,18 @@
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
+import { hexStr, mix, rgba } from './looks.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
 // amber = sun, red = breaks a rule, green = clear. Selection is shown with a soft ink halo, not a colour.
 const TINT = { Bath: '#f1f1ef', 'Half bath': '#f1f1ef', Hall: '#efeeeb', Closet: '#e9e8e4' };
 const tintFor = (tag) => TINT[tag] || '#f8f7f5';
-const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', INK = '#111211', MUT = '#8a8b86', HALO = 'rgba(17,18,17,0.16)';
+let INK = '#111211';
+const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', MUT = '#8a8b86', HALO = 'rgba(17,18,17,0.16)';
+// Sheet mode (presentation drawing, like a printed floor-plan sheet): warm paper, ONE ink colour (looks.js) for poché and
+// monoline drawing, hatched living floors, tiled wet rooms. The ink is a choice; the method is the style.
+let SHEET = null, SHEETMODE = false;
+const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: '#e8e6e0', floor: '#efede7', wet: hexStr(mix(0xefede7, L.accent, 0.10)), rule: rgba(L.deep, 0.24), soft: rgba(L.deep, 0.7), furn: hexStr(mix(0xf6f5f1, L.accent, 0.12)) });
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 
 export function draw(cv, view, s, A, ui) {
@@ -15,12 +21,14 @@ export function draw(cv, view, s, A, ui) {
   if (cv.width !== Wpx * dpr || cv.height !== Hpx * dpr) { cv.width = Wpx * dpr; cv.height = Hpx * dpr; }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, Wpx, Hpx);
+  const SH = !!ui.sheet && !!ui.look; SHEETMODE = SH; SHEET = SH ? sheetPalette(ui.look) : null; INK = SH ? SHEET.ink : '#111211';
+  if (SH) { g.fillStyle = SHEET.paper; g.fillRect(0, 0, Wpx, Hpx); }
   const S = view.scale, X = (x) => view.ox + x * S, Y = (y) => view.oy + y * S;
   const W = A.W, H = A.H;
   const rect = (R) => [X(R.x), Y(R.y), R.w * S, R.h * S];
 
   // neighbour ghost
-  const nb = s.shell.neighbor;
+  const nb = SH ? null : s.shell.neighbor;
   if (nb) {
     g.save(); g.setLineDash([4, 4]); g.strokeStyle = '#b9b8b2'; g.lineWidth = 1;
     g.strokeRect(X(W), Y(0), 18 * S, H * S);
@@ -33,12 +41,19 @@ export function draw(cv, view, s, A, ui) {
 
   // rooms
   for (const rm of A.rooms) {
-    g.fillStyle = tintFor(rm.tag);
+    g.fillStyle = SH ? (/Bath/.test(rm.tag) ? SHEET.wet : SHEET.floor) : tintFor(rm.tag);
     fillCells(g, rm.cells, W, X, Y, S);
+    if (SH && !/Bedroom|Closet/.test(rm.tag)) {   // wood boards in living areas, a tile grid in wet rooms
+      g.save(); g.beginPath(); for (const c of rm.cells) g.rect(X(c % W), Y((c / W) | 0), S + 0.4, S + 0.4); g.clip();
+      g.strokeStyle = SHEET.rule; g.lineWidth = 0.8; const x0 = X(rm.minI), x1 = X(rm.maxI + 1), y0 = Y(rm.minJ), y1 = Y(rm.maxJ + 1);
+      if (/Bath/.test(rm.tag)) { const st = Math.max(5, S); for (let x = x0; x <= x1; x += st) line(g, x, y0, x, y1); for (let y = y0; y <= y1; y += st) line(g, x0, y, x1, y); }
+      else { const st = Math.max(4, S * 0.7); for (let x = x0; x <= x1; x += st) line(g, x, y0, x, y1); }
+      g.restore();
+    }
   }
 
   // daylight lens
-  if (ui.lens.daylight) {
+  if (!SH && ui.lens.daylight) {
     for (let c = 0; c < W * H; c++) {
       const d = A.day[c];
       g.fillStyle = d === Infinity ? 'rgba(17,18,17,0.42)' : heat(d);
@@ -47,18 +62,18 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // sun lens: direct sun on the floor at the chosen moment
-  if (ui.lens.sun && A.sunCells) {
+  if (!SH && ui.lens.sun && A.sunCells) {
     g.fillStyle = 'rgba(224,162,58,0.55)';
     for (let c = 0; c < W * H; c++) if (A.sunCells[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
   }
 
   // grid
   g.lineWidth = 1;
-  for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
-  for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
+  if (!SH) for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
+  if (!SH) for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
 
   // walk lens
-  if (ui.lens.walk && A.nav4) {
+  if (!SH && ui.lens.walk && A.nav4) {
     g.fillStyle = 'rgba(17,18,17,0.07)';
     for (let c = 0; c < W * H; c++) if (A.nav4.cover[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
     g.fillStyle = 'rgba(210,74,58,0.5)';
@@ -70,7 +85,7 @@ export function draw(cv, view, s, A, ui) {
       g.stroke(); g.restore();
     }
   }
-  if (ui.lens.access && A.navWC) {
+  if (!SH && ui.lens.access && A.navWC) {
     g.fillStyle = 'rgba(17,18,17,0.07)';
     for (let c = 0; c < W * H; c++) if (A.navWC.cover[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
     for (const rm of A.rooms) if (rm.turn && rm.turnAt) {
@@ -79,7 +94,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // clearance zones
-  if (ui.lens.clear) {
+  if (!SH && ui.lens.clear) {
     for (const p of A.furn) for (const z of p.zones) {
       if (z.hard) { g.fillStyle = z.state === 'hard' ? 'rgba(210,74,58,0.32)' : 'rgba(47,138,91,0.10)'; g.fillRect(...rect(z.hard)); }
       if (z.soft && z.state === 'soft') { g.fillStyle = 'rgba(224,162,58,0.28)'; g.fillRect(...rect(z.soft)); }
@@ -87,13 +102,13 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // door swings
-  for (const d of A.doors) if (d.valid) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
+  for (const d of A.doors) if (!SH && d.valid) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
 
   // furniture
   for (const p of A.furn) drawFurn(g, p, X, Y, S, ui.sel === p.f.id, A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
 
   // sleepers: face and the way they look when sitting up
-  if (ui.lens.sun || A.furn.some((p) => p.face && ui.sel === p.f.id)) for (const p of A.furn) {
+  if (!SH && (ui.lens.sun || A.furn.some((p) => p.face && ui.sel === p.f.id))) for (const p of A.furn) {
     if (!p.face || (!ui.lens.sun && ui.sel !== p.f.id)) continue;
     const st = A.sunNow?.beds.find((b) => b.id === p.f.id);
     const fx = X(p.face.x), fy = Y(p.face.y), L = Math.max(18, S * 5);
@@ -151,7 +166,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // sightlines
-  if (ui.lens.sight) for (const r of A.rays) {
+  if (!SH && ui.lens.sight) for (const r of A.rays) {
     g.save(); g.strokeStyle = r.seen ? RED : 'rgba(0,0,0,0.18)'; g.lineWidth = r.seen ? 2 : 1; g.setLineDash(r.seen ? [] : [3, 4]);
     line(g, X(r.x1), Y(r.y1), X(r.x2), Y(r.y2)); g.restore();
   }
@@ -164,7 +179,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // issue markers
-  for (const c of A.checks) {
+  for (const c of SH ? [] : A.checks) {
     if (c.tag === 'access' && !ui.lens.access) continue;
     const cx = X(c.at.x), cy = Y(c.at.y), hot = ui.flash === c.key;
     g.fillStyle = c.level === 'hard' ? RED : AMBER; g.beginPath(); g.arc(cx, cy, hot ? 9 : 6, 0, Math.PI * 2); g.fill();
@@ -172,7 +187,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // feasible band
-  if (ui.band) {
+  if (!SH && ui.band) {
     const b = ui.band, h = Math.max(6, S * 0.9);
     for (const c of b.cells) {
       g.fillStyle = c.cls === 'red' ? RED : c.cls === 'amber' ? AMBER : GREEN; g.globalAlpha = 0.85;
@@ -215,6 +230,21 @@ export function draw(cv, view, s, A, ui) {
     g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);
   }
 
+  // sheet chrome: title rules, room count and area, scale bar. Honest label: test shell, not a real site.
+  if (SH) {
+    const m = 40, top = 88, bot = Hpx - 44;
+    g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, m, top + 14, Wpx - m, top + 14); line(g, m, bot - 14, Wpx - m, bot - 14);
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = SHEET.ink; g.font = `500 13px ${SANS}`; g.letterSpacing = '0.04em';
+    g.fillText('TEST SHELL APARTMENT', m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.gross)} SF`, Wpx - m, top);
+    g.font = `500 17px ${SANS}`; g.textAlign = 'left'; g.fillText(`${A.metrics.br} BED, ${A.metrics.ba} BATH`, m, bot + 6);
+    g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.soft; g.fillText('NOT A REAL SITE · 6 IN GRID', m, bot + 24);
+    // scale bar: 0, 5, 10 ft
+    const sx = Wpx - m - 10 * 2 * S, sy = bot + 4; g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, sx, sy, sx + 20 * S, sy);
+    g.textAlign = 'center'; g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.ink;
+    [0, 5, 10].forEach((ft) => { const xx = sx + ft * 2 * S; line(g, xx, sy - 5, xx, sy + 5); g.fillText(ft === 10 ? '10 FT' : String(ft), xx, sy + 18); });
+    g.letterSpacing = '0px';
+  }
+
   // drawing preview
   if (ui.draft) {
     g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
@@ -255,7 +285,7 @@ function dimLine(g, a, b, nrm, text, X, Y) {
 function drawFurn(g, p, X, Y, S, sel, bad) {
   const R = p.draw, x = X(R.x), y = Y(R.y), w = R.w * S, h = R.h * S;
   if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(x, y, w, h); }
-  g.fillStyle = '#fff'; g.strokeStyle = bad ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
+  g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.strokeStyle = bad && !SHEETMODE ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
   g.fillRect(x, y, w, h); g.strokeRect(x, y, w, h);
   // local frame to sketch details: u along width, v along depth (back at v=0)
   const r = p.rot, Wd = p.def.w / 6, Dd = p.def.d / 6;

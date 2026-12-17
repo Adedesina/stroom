@@ -167,3 +167,10 @@ body.lensDown {
 /* render bar: look, explode, save PNG (3D only) */
 .rbar { right: calc(var(--R) + 28px); bottom: 74px; height: 48px; display: flex; align-items: center; gap: 2px; padding: 0 6px; }
 .rbar[hidden] { display: none; }
+
+/* sheet mode: only the drawing, the title bars and the render bar remain */
+body.sheet .tray, body.sheet .insp, body.sheet .tc, body.sheet .tools, body.sheet .time, body.sheet .sunbar { display: none; }
+body.sheet .help { display: none; }
+#inkPick { width: 28px; height: 28px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; margin: 0 4px; }
+#inkPick::-webkit-color-swatch-wrapper { padding: 0; } #inkPick::-webkit-color-swatch { border: 1px solid rgba(0,0,0,.18); border-radius: 50%; }
+#inkPick[hidden] { display: none; }
