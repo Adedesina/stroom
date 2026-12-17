@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>roomgraph tests</title>
+<style>body{font:14px/1.6 system-ui;margin:24px}.p{color:#13805e}.f{color:#c93b3a;font-weight:600}</style></head>
+<body><h1>roomgraph tests</h1><div id="out"></div>
+<script type="module">
+import { TEST_SHELL, sampleOps, baseState, applyOp, cloneState } from './src/model.js';
+import { analyze } from './src/analyze.js';
+import { feasibleBand, wallWhy, candidateMoves, score } from './src/suggest.js';
+import * as hist from './src/history.js';
+import { sunAt, SEASONS, DEFAULT_SITE, sunTimes } from './src/sun.js';
+import { turnToWall } from './src/suggest.js';
+const out = document.getElementById('out'); let fails = 0;
+const ok = (name, cond, extra = '') => { if (!cond) fails++; out.insertAdjacentHTML('beforeend', `<div class="${cond ? 'p' : 'f'}">${cond ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
+const build = (ops) => { const s = baseState(TEST_SHELL); ops.forEach((o) => applyOp(s, o)); return s; };
+
+const s = build(sampleOps()), A = analyze(s);
+const names = A.rooms.map((r) => r.name).sort();
+ok('sample has 4 rooms', A.rooms.length === 4, JSON.stringify(names));
+ok('header reads 2BR / 1BA', A.header === '2BR / 1BA', A.header);
+ok('bedroom 1 is 150 sf', Math.round(A.rooms.find((r) => r.name === 'Bedroom 1')?.area) === 150);
+ok('bath is tagged from the toilet', A.rooms.some((r) => r.tag === 'Bath'));
+ok('kitchen + sofa room is "Living + kitchen"', A.rooms.some((r) => r.tag === 'Living + kitchen'));
+ok('toilet is in view from the entry (planted flaw)', A.checks.some((c) => c.key.startsWith('sight:entry')));
+ok('bath is off the stack: 1 new riser', A.metrics.newRisers === 1, `risers=${A.metrics.newRisers}`);
+ok('every bed side is reachable', !A.checks.some((c) => c.key.startsWith('reach:f1') || c.key.startsWith('reach:f2')));
+ok('no hard problems in the sample', A.hard === 0, A.checks.filter((c) => c.level === 'hard').map((c) => c.msg).join(' | '));
+
+// a wall through the bed is caught
+const s2 = cloneState(s); applyOp(s2, { t: 'addWall', id: 'wx', x1: 8, y1: 0, x2: 8, y2: 25 });
+const A2 = analyze(s2);
+ok('wall through the bed is a hard problem', A2.checks.some((c) => c.key === 'fp:f1:wall'));
+ok('the new wall seals a room', A2.checks.some((c) => c.rule === 'roomDoor'));
+
+// sliding a wall stretches the walls that end on it
+const s3 = cloneState(s); applyOp(s3, { t: 'moveWall', id: 'wA', to: 26 });
+ok('slide stretches the T-joined wall', s3.walls.wB.x2 === 26 && s3.walls.wD.x1 === 26, JSON.stringify(s3.walls.wB));
+
+// bedroom loses its window
+const s4 = cloneState(s); applyOp(s4, { t: 'addWall', id: 'wy', x1: 0, y1: 4, x2: 24, y2: 4 });
+const A4 = analyze(s4);
+ok('a strip that cuts bed 1 off its window is flagged', A4.checks.some((c) => c.rule === 'bedroomWindow' || c.rule === 'roomDoor'));
+
+// feasible band
+const band = feasibleBand(s, 'wA');
+ok('band has green positions', band.cells.some((c) => c.cls === 'green'));
+ok('band has red positions (too close to a bed)', band.cells.some((c) => c.cls === 'red'));
+const why = wallWhy(band);
+ok('why explains at least one side', why && (why.minus.breaks.length + why.plus.breaks.length) > 0);
+
+// history: edit the past forks
+const p = hist.newProject(TEST_SHELL, sampleOps());
+p.head = 3; const forked = hist.commit(p, { t: 'addFurn', id: 'fz', type: 'sofa', x: 40, y: 10, rot: 0 });
+ok('editing the past creates a branch', !!forked && Object.keys(p.branches).length === 2);
+ok('main keeps all its steps', p.branches.main.ops.length === sampleOps().length);
+const t0 = performance.now(); for (let i = 0; i < 20; i++) analyze(s); const per = (performance.now() - t0) / 20;
+ok('analysis is fast enough for live dragging (< 16 ms)', per < 16, `${per.toFixed(1)} ms`);
+ok('candidate moves exist', candidateMoves(s).length > 50);
+const d = hist.diffSentences(A, A2);
+ok('diff writes sentences', d.some((t) => t.startsWith('New problem')), d.slice(0, 3).join(' / '));
+// ---- sun and the occupant layer ----
+const noon = sunAt({ ...DEFAULT_SITE, north: 0 }, SEASONS[0], 12 * 60 + 30);
+ok('Columbus, 21 Dec, 12:30 pm: sun about 26-27° up, due south', Math.abs(noon.alt - 26.6) < 1.5 && Math.abs(noon.az - 180) < 6, `alt ${noon.alt.toFixed(1)} az ${noon.az.toFixed(0)}`);
+const rise = sunTimes(DEFAULT_SITE, SEASONS[0]).rise;
+ok('Columbus, 21 Dec: sunrise near 7:50 am', Math.abs(rise - 470) < 10, `${rise} min`);
+const east = sunAt({ ...DEFAULT_SITE, north: 0 }, SEASONS[1], 8 * 60);
+ok('20 Mar, 8 am: the sun is east (plan points right with north up)', east.dx > 0.8, `dx ${east.dx.toFixed(2)}`);
+ok('sample turns north: plan up faces south', s.site.north === 180);
+ok('sample bed 2 has its back to the east window: no glare', !A.checks.some((c) => c.key === 'sun:f2:eyes'));
+const s5 = cloneState(s); s5.furn.f2.rot = 1; s5.furn.f2.x = 10;
+const A5 = analyze(s5);
+ok('bed turned to face the east window: sun in your eyes', A5.checks.some((c) => c.key === 'sun:f2:eyes'), A5.checks.filter((c) => c.rule === 'wakeGlare').map((c) => c.msg).join());
+const back = turnToWall(s5, s5.furn.f2, 3);
+const s6 = cloneState(s5); Object.assign(s6.furn.f2, back);
+ok('turn-and-back-to-wall puts the headboard on the window wall and clears the glare', back.x === 0 && !analyze(s6).checks.some((c) => c.key === 'sun:f2:eyes'), JSON.stringify(back));
+const s7 = cloneState(s); s7.furn.f1.sun = 'welcome';
+ok('an early riser in bedroom 1 (no morning sun) is told so', analyze(s7).checks.some((c) => c.key === 'sun:f1:none'));
+const s8 = cloneState(s); s8.furn.f2.sun = 'welcome';
+ok('an early riser in bedroom 2 (east window) is not', !analyze(s8).checks.some((c) => c.key === 'sun:f2:none'));
+const lens = analyze(s, { sun: { season: 1, minutes: 9 * 60 } });
+ok('sun lens lights floor cells on a March morning', lens.sunCells.some((v) => v), `${lens.sunCells.reduce((a, b) => a + b, 0)} cells`);
+const night = analyze(s, { sun: { season: 0, minutes: 5 * 60 } });
+ok('no sun on the floor before sunrise', !night.sunCells.some((v) => v));
+
+out.insertAdjacentHTML('afterbegin', `<h2 class="${fails ? 'f' : 'p'}">${fails ? fails + ' failing' : 'All passing'}</h2>`);
+window.__fails = fails;
+</script></body></html>

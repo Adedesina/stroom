@@ -1,0 +1,51 @@
+// Every number the engine judges with lives here, with its source and status.
+// hard = code minimum or physical limit (red). soft = planning guidance (amber).
+// Status stays "recalled, to verify" until checked against the source text.
+
+const RECALLED = 'recalled, to verify';
+const r = (o) => ({ status: RECALLED, ...o });
+
+export const RULES = {
+  bedSide:      r({ hard: 24, soft: 30, text: 'Walkway beside the bed', source: 'Residential planning guidance (Neufert, common practice)' }),
+  bedFoot:      r({ hard: 0,  soft: 24, text: 'Walkway at the foot of the bed', source: 'Residential planning guidance' }),
+  wcFront:      r({ hard: 21, soft: 30, text: 'Clear space in front of the toilet', source: 'IRC R307.1, Figure R307.1' }),
+  wcSide:       r({ hard: 5,  soft: 5,  text: 'Toilet 15 in from centre to a side obstruction', source: 'IRC R307.1' }),
+  lavFront:     r({ hard: 21, soft: 30, text: 'Clear space in front of the basin', source: 'IRC R307.1' }),
+  showerFront:  r({ hard: 24, soft: 30, text: 'Clear space at the shower entry', source: 'IRC R307.1' }),
+  tubFront:     r({ hard: 21, soft: 30, text: 'Clear space beside the tub', source: 'IRC R307.1' }),
+  counterFront: r({ hard: 36, soft: 42, text: 'Work aisle in front of the counter', source: 'NKBA kitchen planning guidelines' }),
+  fridgeFront:  r({ hard: 36, soft: 36, text: 'Room for the fridge door to swing', source: 'Typical 36 in fridge door' }),
+  tableChairs:  r({ hard: 30, soft: 36, text: 'Chair pull-out behind the table', source: 'Residential planning guidance' }),
+  sofaFront:    r({ hard: 18, soft: 30, text: 'Knee space and walkway in front of the sofa', source: 'Residential planning guidance' }),
+  storageFront: r({ hard: 30, soft: 36, text: 'Standing space to open the wardrobe', source: 'Residential planning guidance' }),
+  deskFront:    r({ hard: 30, soft: 36, text: 'Chair space at the desk', source: 'Residential planning guidance' }),
+
+  roomArea:     r({ value: 70, text: 'Habitable room at least 70 sf', source: 'IRC R304.1' }),
+  roomDim:      r({ value: 7, text: 'Habitable room fits 7 ft in every direction', source: 'IRC R304.2' }),
+  bedroomWindow:r({ text: 'Sleeping room needs an exterior window (escape and light)', source: 'IRC R310, R303.1' }),
+  livingWindow: r({ text: 'Living space should have an exterior window', source: 'IRC R303.1' }),
+  daylightDepth:r({ value: 20, text: 'Living spaces within about 20 ft of glass (2.5 x head height)', source: 'Daylighting rule of thumb' }),
+  roomDoor:     { text: 'Every room needs a way in', source: 'Physical', status: 'physical' },
+  doorSwing:    { text: 'Door swing must stay clear', source: 'Physical', status: 'physical' },
+  overlap:      { text: 'Furniture cannot overlap walls or other furniture', source: 'Physical', status: 'physical' },
+
+  body:         r({ value: 24, text: 'Adult walking width', source: 'Anthropometric planning guidance' }),
+  squeeze:      r({ value: 18, text: 'Sideways squeeze width', source: 'Anthropometric planning guidance' }),
+  wheelchair:   r({ value: 36, text: 'Wheelchair route 36 in clear', source: '2010 ADA Standards 403.5.1' }),
+  turning:      r({ value: 60, text: 'Wheelchair turning circle 60 in', source: '2010 ADA Standards 304.3.1' }),
+  stackReach:   r({ value: 6, text: 'Wet fixtures within about 6 ft of a stack can share it', source: 'Plumbing layout rule of thumb' }),
+  privacy:      { text: 'Toilet not in view from the front door or the sofa', source: 'Design judgement', status: 'design rule' },
+  bathPath:     { text: 'Route to the bath should not cut through the seating', source: 'Design judgement', status: 'design rule' },
+
+  // Occupant layer: soft, depends on who lives there. Never code.
+  windowSill:   { value: 30, text: 'Window sill height', source: 'Assumed typical residential window', status: 'assumed' },
+  windowHead:   { value: 84, text: 'Window head height', source: 'Assumed typical residential window', status: 'assumed' },
+  eyeInBed:     { value: 42, text: 'Eye height sitting up in bed', source: 'Assumed: 24 in mattress top + seated eye height', status: 'assumed' },
+  glareCone:    { value: 45, text: 'Sun counts as in your eyes within 45° of where you face', source: 'Design judgement', status: 'design rule' },
+  wakeGlare:    { value: 20, text: 'Direct sun in your eyes for 20 min or more around waking', source: 'Design judgement (occupant comfort), from the owner\'s own east-facing bedroom', status: 'occupant rule' },
+  morningSun:   { text: 'Someone who wants morning light gets direct sun in the room around waking', source: 'Design judgement (occupant preference)', status: 'occupant rule' },
+};
+
+export const CELL_IN = 6;          // one grid cell = 6 inches
+export const CELL_FT = CELL_IN / 12;
+export const cellsFor = (inches) => Math.ceil(inches / CELL_IN - 1e-9);

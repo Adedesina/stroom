@@ -1,0 +1,67 @@
+// Real-scale residential blocks. Sizes in inches (typical catalogue sizes).
+// Local frame: width along x, depth along y, back = top edge, front = bottom edge (rot 0).
+// rot 1..3 turn the piece 90 degrees clockwise each. Zones hang off a side and use a rule
+// from rules.js. reach: 'each' = that side must be reachable, 'any' = one of them, 'none'.
+import { RULES, cellsFor } from './rules.js';
+
+export const CATALOG = {
+  bed_queen: { name: 'Queen bed', group: 'Sleep', w: 60, d: 80, h: 24, tag: 'bed',
+    zones: [{ side: 'left', rule: 'bedSide', reach: 'each' }, { side: 'right', rule: 'bedSide', reach: 'each' }, { side: 'front', rule: 'bedFoot', reach: 'none' }] },
+  bed_twin: { name: 'Twin bed', group: 'Sleep', w: 39, d: 75, h: 24, tag: 'bed',
+    zones: [{ side: 'right', rule: 'bedSide', reach: 'each' }, { side: 'front', rule: 'bedFoot', reach: 'none' }] },
+  wardrobe: { name: 'Wardrobe', group: 'Sleep', w: 48, d: 24, h: 84, tag: 'storage',
+    zones: [{ side: 'front', rule: 'storageFront', reach: 'any' }] },
+  desk: { name: 'Desk', group: 'Sleep', w: 48, d: 24, h: 30, tag: 'desk',
+    zones: [{ side: 'front', rule: 'deskFront', reach: 'any' }] },
+
+  toilet: { name: 'Toilet', group: 'Bath', w: 20, d: 28, h: 30, tag: 'toilet', wet: true,
+    zones: [{ side: 'front', rule: 'wcFront', reach: 'any' }, { side: 'left', rule: 'wcSide', reach: 'none' }, { side: 'right', rule: 'wcSide', reach: 'none' }] },
+  vanity: { name: 'Vanity', group: 'Bath', w: 30, d: 21, h: 34, tag: 'vanity', wet: true,
+    zones: [{ side: 'front', rule: 'lavFront', reach: 'any' }] },
+  shower: { name: 'Shower', group: 'Bath', w: 36, d: 36, h: 80, tag: 'shower', wet: true,
+    zones: [{ side: 'front', rule: 'showerFront', reach: 'any' }] },
+  tub: { name: 'Bathtub', group: 'Bath', w: 60, d: 30, h: 20, tag: 'tub', wet: true,
+    zones: [{ side: 'front', rule: 'tubFront', reach: 'any' }] },
+
+  kitchen_run: { name: 'Kitchen counter 8 ft', group: 'Kitchen', w: 96, d: 24, h: 36, tag: 'kitchen', wet: true,
+    zones: [{ side: 'front', rule: 'counterFront', reach: 'any' }] },
+  fridge: { name: 'Fridge', group: 'Kitchen', w: 36, d: 30, h: 70, tag: 'kitchen',
+    zones: [{ side: 'front', rule: 'fridgeFront', reach: 'any' }] },
+  dining4: { name: 'Dining table for 4', group: 'Kitchen', w: 60, d: 36, h: 30, tag: 'dining',
+    zones: [{ side: 'front', rule: 'tableChairs', reach: 'any' }, { side: 'back', rule: 'tableChairs', reach: 'any' }] },
+
+  sofa: { name: 'Sofa', group: 'Living', w: 84, d: 36, h: 32, tag: 'sofa', seating: true,
+    zones: [{ side: 'front', rule: 'sofaFront', reach: 'any' }] },
+  armchair: { name: 'Armchair', group: 'Living', w: 32, d: 34, h: 32, tag: 'sofa', seating: true,
+    zones: [{ side: 'front', rule: 'sofaFront', reach: 'any' }] },
+};
+
+// Footprint and zones of a placed piece, in grid cells.
+export function place(f) {
+  const def = CATALOG[f.type];
+  const Wc = cellsFor(def.w), Dc = cellsFor(def.d), r = ((f.rot % 4) + 4) % 4;
+  const T = (px, py) => r === 0 ? [px, py] : r === 1 ? [Dc - py, px] : r === 2 ? [Wc - px, Dc - py] : [py, Wc - px];
+  const toWorld = (x, y, w, h) => {
+    const [ax, ay] = T(x, y), [bx, by] = T(x + w, y + h);
+    return { x: f.x + Math.min(ax, bx), y: f.y + Math.min(ay, by), w: Math.abs(bx - ax), h: Math.abs(by - ay) };
+  };
+  const local = (side, dep) => side === 'front' ? [0, Dc, Wc, dep] : side === 'back' ? [0, -dep, Wc, dep]
+    : side === 'left' ? [-dep, 0, dep, Dc] : [Wc, 0, dep, Dc];
+  const fp = toWorld(0, 0, Wc, Dc);
+  const zones = def.zones.map((z) => {
+    const rule = RULES[z.rule], hc = cellsFor(rule.hard), sc = cellsFor(rule.soft);
+    return { side: z.side, rule: z.rule, reach: z.reach, hardIn: rule.hard, softIn: rule.soft,
+      hard: hc > 0 ? toWorld(...local(z.side, hc)) : null,
+      soft: sc > hc ? toWorld(...local(z.side, sc)) : null };
+  });
+  // true-size drawing rectangle (inches -> cells), anchored like the footprint
+  const tw = def.w / 6, td = def.d / 6;
+  const draw = r % 2 ? { x: fp.x, y: fp.y, w: td, h: tw } : { x: fp.x, y: fp.y, w: tw, h: td };
+  // a bed knows where the sleeper's face is when sitting up, and which way they look
+  let face = null;
+  if (def.tag === 'bed') {
+    const [fx, fy] = T(Wc / 2, 3), [ox, oy] = T(0, 0), [gx, gy] = T(0, 1);
+    face = { x: f.x + fx, y: f.y + fy, gx: gx - ox, gy: gy - oy };
+  }
+  return { def, fp, zones, draw, rot: r, face, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
+}

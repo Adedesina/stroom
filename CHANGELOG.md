@@ -1,0 +1,32 @@
+# Changelog
+
+## v0.2 · 2026-12-16 · the occupant layer
+- North and location are part of the plan (versioned ops). Default location Columbus, Ohio; the shell stays a labelled test shell.
+- Sun lens: direct sun on the floor at any hour on 21 Dec, 20 Mar and 21 Jun, through the windows, blocked by walls and tall furniture. "Play the day".
+- Wake-up check: each bed knows the sleeper's face (sitting up) and gaze. Soft warning when the sun is in their eyes for 20+ min within an hour of waking; or, for someone who wants morning light, when the room gets none. Occupant rule, not code.
+- Ghost forks can turn a piece and set its back to the wall, so they find "turn the bed" fixes.
+- roomgraph has its own website: a front page, the planner at /app, and this updates page, built by tools/build_site.py and hosted on its own link.
+- Opening the planner from the front page is one smooth move: the big wordmark becomes the planner's small one.
+
+## v0.1 (2026-12-16)
+
+First working version:
+- Grid walls, doors and live rooms.
+- Furniture tagging.
+- Clearance zones.
+- Walking-body reach and squeeze spots.
+- Five lenses.
+- Feasible bands with "why is this wall here".
+- Ghost forks.
+- Op-log history with scrub, auto-fork, branch tree and sentence diff.
+- 3D cutaway.
+- JSON export and import.
+- Test shell with a sample two-bedroom layout.
+
+## Next
+
+- Day in the life: several occupants on a timed morning, with a queue heatmap.
+- Stamp-and-heal: drag a wet core from another branch onto the stack pin.
+- Level 1 / Level 2 tracing paper, with ghost stacks and columns.
+- Real parcel and setback envelope (site zoom level).
+- Verify every rule value against the code text.
