@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .geo import Local, centroid
 from .geocode import geocode
 from .net import SourceError
-from .sources import parcel_source_for, source_for_parcel_id, osm
+from .sources import parcel_source_for, source_for_parcel_id, osm, BY_KEY
 from .normalize import build, pave_layer
 from . import timezones
 
@@ -26,13 +26,14 @@ def _now():
     return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def lookup(q, radius=120):
+def lookup(q, radius=120, src_key=None):
     radius = max(40, min(MAX_R, int(radius)))
     q = (q or '').strip()
     if not q:
         raise LookupError_('Type an address, a parcel ID or "lat, lon".')
     warnings, sources = [], {}
-    src, lot = source_for_parcel_id(q), None
+    # a parcel picked on the map names its county: the ID alone can be ambiguous between counties
+    src, lot = (BY_KEY.get(src_key) if src_key else None) or source_for_parcel_id(q), None
 
     if src:                                  # a parcel ID in one of the counties we know
         feats = src.parcel_by_id(q)

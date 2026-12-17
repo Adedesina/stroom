@@ -44,7 +44,9 @@
     <button class="ic tool on" data-tool="select" title="Select and move (V). Click, Shift+click to add, drag on empty floor to box-select, Tab cycles overlapping things." aria-label="Select"><svg viewBox="0 0 20 20"><path d="M5 3l10 6-4.5 1.5L8.5 15z"/></svg><kbd>V</kbd></button>
     <button class="ic tool" data-tool="wall" title="Draw a wall (W). Click, click, click to chain walls; Esc, Enter or a double-click ends. Or drag for one wall. Snaps to ends, midpoints, crossings, centres, onto walls, square and parallel to walls, lined up with points you rest on, 15° angles and the grid. Type a length and Enter (12'6, 150&quot;, 3.2m, 10&lt;45). Shift locks the direction; Alt turns snapping off." aria-label="Wall"><svg viewBox="0 0 20 20"><path d="M3 15L15 3"/><path d="M5 17L17 5"/></svg><kbd>W</kbd></button>
     <button class="ic tool" data-tool="arc" title="Draw a curved wall (A). Started from a wall end it leaves tangent, with no kink; press A mid-chain for a tangent arc. Drag the diamond afterwards to change the curve." aria-label="Curved wall"><svg viewBox="0 0 20 20"><path d="M3 16C3 8 8 3 16 3"/><path d="M6 17C6 10 10 6 17 6"/></svg><kbd>A</kbd></button>
+    <button class="ic tool-ax" id="bAxes" title="Construction axes (G): line the grid and the angles up with a lot line, a wall, two points or an exact angle. The plan never moves." aria-label="Construction axes"><svg viewBox="0 0 20 20"><path d="M4 16L15 9"/><path d="M4 16L8 4"/><path d="M12.6 8.2L15 9l-1 2.3"/><path d="M6.4 5.6L8 4l1.3 1.9"/></svg><kbd>G</kbd></button>
   </div>
+  <div id="axesPop" class="float glass axes" hidden aria-label="Construction axes"></div>
 
   <nav id="levels" class="float levels" aria-label="Levels"></nav>
 
@@ -94,13 +96,14 @@
 
   <div class="help lbl mut">
     <span id="shellTag" class="shellTag"></span>
-    W wall, A arc: click, click, or type a length + Enter · Shift locks, Alt snaps off · box-select, Tab cycles · drag the circle above a selection to turn it · ⌘D M R S E O L · double-click a wall: door, Alt: window
+    W wall, A arc: click, click, or type a length + Enter · Shift locks, Alt snaps off · G axes · box-select, Tab cycles · drag the circle to turn · ⌘D M R S E O L · double-click a wall: door, Alt: window
   </div>
   <div id="toast" class="toast"></div>
   <div id="start" class="float glass start" hidden>
     <b>Start on a real site</b>
     <p>Type an address, a parcel ID or "lat, lon". Stroom finds the lot, the buildings around it and the streets, then you draw the building on it.</p>
     <div class="site-q"><input id="startQ" type="text" placeholder="e.g. 1972 N High St, Columbus, OH" aria-label="Address, parcel ID or lat, lon"><button id="startGo">Find</button></div>
+    <button id="startMap" class="start-map">Browse the map: see the lots, vacant land and where parcel data exists</button>
     <p id="startMsg" class="mut"></p>
   </div>
 

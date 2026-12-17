@@ -806,6 +806,285 @@ def e03(app):
     return ok, f'end now ({w["x2"]}, {w["y2"]:.4f}), {abs(math.dist((cx, cy), (w["x2"], w["y2"])) - R):.1e} cells off the curve', app.shot('E03_extend_onto_curve')
 
 
+# ---------- C: construction axes on a real, irregular lot (v0.9) ----------
+# The lot: Cook County parcel 17062010210000, 1546 N Honore St, Chicago (real public data, looked up through the app).
+# Its lines run at 91.03°, 181.13°, 319.52° and 49.31°: none is square to the plan, none is a 15° step.
+LOT_ID, LOT_SRC = '17062010210000', 'cook_il'
+# Wall ends are stored to a millionth of a cell (6 millionths of an inch), so a direction is exact to about 1e-7 rad on these
+# lengths; 1e-6 rad (0.00006°, 0.0012 in over 100 ft) is the bar. Any snapped-but-rounded angle would miss it by 1e-3 or more.
+EXACT = 1e-6
+
+HONORE_JS = """async ([id, src, scale]) => {
+  const rg = window.__rg, m = await import('/src/site.js');
+  const d = await m.lookupSite(id, 120, src);
+  m.siteCommit(rg.project, { t: 'loadSite', data: d, label: 'Site: real parcel (test)' }); rg.recompute();
+  const P = rg.ui.siteGeo.lot.P, cv = document.getElementById('plan');
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const v = rg.view; v.scale = scale; v.ox = cv.clientWidth / 2 - cx * scale; v.oy = cv.clientHeight / 2 - cy * scale; rg.recompute();
+  return { P, c: [cx, cy] };
+}"""
+GEOM = "JSON.stringify({ w: window.__rg.state.walls, site: window.__rg.project.compartments.site.ops.length, north: window.__rg.state.site.north, head: window.__rg.lv.storeOf(window.__rg.project, window.__rg.project.activeLevel).head })"
+LAST_END = "(() => { const w = Object.values(window.__rg.state.walls).filter(w => w.id !== 'seed').pop(); return [w.x2, w.y2]; })()"
+
+
+def honore(app, scale=4.5):
+    app.reset()
+    info = app.ev(HONORE_JS, [LOT_ID, LOT_SRC, scale])
+    app.ev('window.__rg.commit({ t: "delWall", id: "seed" })')     # the site is loaded: the start card's stand-in wall goes
+    return info
+
+
+def edge_dir(P, i):
+    a, b = P[i], P[(i + 1) % len(P)]; L = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+    return [(b[0] - a[0]) / L, (b[1] - a[1]) / L], a, b
+
+
+def pick_line(app, P, i):
+    """Open the axes panel (G), press 'Pick a line', click the middle of lot line i."""
+    app.key('g'); app.p.click('#axPick')
+    a, b = P[i], P[(i + 1) % len(P)]
+    app.click((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    return app.ev('({ axes: window.__rg.project.axes, a: window.__rg.ui.cs.a, deg: window.__rg.ax.readAngle(window.__rg.ui.cs), u: window.__rg.ui.cs.u })')
+
+
+def cross2(a, b): return a[0] * b[1] - a[1] * b[0]
+def dot2(a, b): return a[0] * b[0] + a[1] * b[1]
+def wdir(w):
+    L = wall_len(w); return [(w['x2'] - w['x1']) / L, (w['y2'] - w['y1']) / L]
+
+
+@test('C01', 'Align the grid to an arbitrarily rotated parcel edge', 'The axes take the edge’s exact angle, not a rounded one')
+def c01(app):
+    import math
+    info = honore(app); P = info['P']
+    r = pick_line(app, P, 2)
+    d, a, b = edge_dir(P, 2)
+    exact = math.atan2(d[1], d[0]) % (2 * math.pi)
+    shot = app.shot('C01_axes_on_lot_line')
+    ok = r['axes']['mode'] == 'site' and r['axes']['ref']['i'] == 2 and abs(r['a'] - exact) < 1e-12 and abs(r['deg'] % 15) > 0.5
+    return ok, f"mode {r['axes']['mode']}, line {r['axes']['ref']}; axes at {r['deg']}° (the lot line at {(-math.degrees(exact)) % 360:.6f}°), difference {abs(r['a'] - exact):.1e} rad; not a 15° step", shot
+
+
+@test('C02', 'Draw a wall parallel to that boundary', 'No angle typed: the wall lies along the lot line exactly')
+def c02(app):
+    info = honore(app); P = info['P']; pick_line(app, P, 2); app.key('Escape')
+    u, a, b = edge_dir(P, 2); c = info['c']
+    app.key('w')
+    s0 = [c[0] - 4, c[1] - 2]; app.click(*s0)
+    end = [s0[0] + u[0] * 22 + 0.25, s0[1] + u[1] * 22 - 0.2]           # roughly along, a little off
+    app.move(*end); lab = app.ev('window.__rg.ui.snap.label')
+    app.click(*end); app.key('Escape')
+    ws = walls(app.state()); w = ws[-1]; d = wdir(w)
+    shot = app.shot('C02_parallel_to_lot_line')
+    return len(ws) == 1 and abs(cross2(d, u)) < EXACT, f'label "{lab}"; |sin(angle to the lot line)| = {abs(cross2(d, u)):.1e}; length {wall_len(w) * CELL:.2f} in', shot
+
+
+@test('C03', 'Draw a wall perpendicular to the same boundary', 'Square to the lot line exactly')
+def c03(app):
+    info = honore(app); P = info['P']; pick_line(app, P, 2); app.key('Escape')
+    u, a, b = edge_dir(P, 2); v = [-u[1], u[0]]; c = info['c']
+    app.key('w'); s0 = [c[0] - 6, c[1] - 6]; app.click(*s0)
+    end = [s0[0] + v[0] * 18 + 0.2, s0[1] + v[1] * 18 + 0.25]
+    app.move(*end); lab = app.ev('window.__rg.ui.snap.label'); app.click(*end); app.key('Escape')
+    w = walls(app.state())[-1]; d = wdir(w)
+    return abs(dot2(d, u)) < EXACT, f'label "{lab}"; |cos(angle to the lot line)| = {abs(dot2(d, u)):.1e}', app.shot('C03_perpendicular')
+
+
+@test('C04', 'Construct a closed rectangle aligned with the parcel', 'Four walls, square corners, exact closure, one room')
+def c04(app):
+    info = honore(app); P = info['P']; pick_line(app, P, 2); app.key('Escape')
+    u, a, b = edge_dir(P, 2); v = [-u[1], u[0]]; c = info['c']
+    app.key('w'); o = [c[0] - 10, c[1] - 6]; app.click(*o)
+    q1 = [o[0] + u[0] * 24 + 0.2, o[1] + u[1] * 24 - 0.2]; app.click(*q1)
+    q1s = app.ev(LAST_END)
+    q2 = [q1s[0] + v[0] * 16 + 0.2, q1s[1] + v[1] * 16 + 0.2]; app.click(*q2)
+    q2s = app.ev(LAST_END)
+    q3 = [q2s[0] - u[0] * 24 - 0.15, q2s[1] - u[1] * 24 + 0.2]; app.move(*q3); app.click(*q3)
+    app.click(o[0] + 0.1, o[1] + 0.1)        # back to the start
+    app.key('Escape')
+    ws = walls(app.state()); rooms = app.ev('window.__rg.A.rooms.length')
+    sq = all(abs(dot2(wdir(ws[i]), wdir(ws[(i + 1) % 4]))) < EXACT for i in range(4)) if len(ws) == 4 else False
+    along = all(min(abs(cross2(wdir(w), u)), abs(dot2(wdir(w), u))) < EXACT for w in ws)
+    close = len(ws) == 4 and abs(ws[3]['x2'] - ws[0]['x1']) < EXACT and abs(ws[3]['y2'] - ws[0]['y1']) < EXACT
+    shot = app.shot('C04_rectangle_on_lot')
+    return len(ws) == 4 and sq and along and close and rooms >= 1, f'{len(ws)} walls; square corners={sq}; all along the lot line or square to it={along}; closed exactly={close}; rooms {rooms}; sides {", ".join(f"{wall_len(w) * CELL:.1f}" for w in ws)} in', shot
+
+
+@test('C05', 'Draw parallel to a second lot line with a different orientation', 'Lot lines take part in parallel inference whatever the axes')
+def c05(app):
+    import math
+    info = honore(app); P = info['P']; pick_line(app, P, 2); app.key('Escape')
+    u1, a, b = edge_dir(P, 1); c = info['c']
+    app.key('w'); s0 = [c[0] + 4, c[1] + 2]; app.click(*s0)
+    end = [s0[0] + u1[0] * 20 + 0.1, s0[1] + u1[1] * 20 + 0.12]
+    app.move(*end); lab0 = lab = app.ev('window.__rg.ui.snap.label')
+    tabs = 0
+    while 'Parallel to lot line' not in lab and 'Tab:' in lab and tabs < 4:   # directions a hair apart: Tab picks, as a person would
+        app.key('Tab'); tabs += 1; lab = app.ev('window.__rg.ui.snap.label')
+    app.p.mouse.down(); app.p.mouse.up(); app.key('Escape')
+    w = walls(app.state())[-1]; d = wdir(w)
+    rel = (math.degrees(math.atan2(-u1[1], u1[0])) - app.ev('window.__rg.ax.readAngle(window.__rg.ui.cs)')) % 360
+    return abs(cross2(d, u1)) < EXACT and 'lot line' in lab, f'second lot line at {rel:.4f}° to the axes; first offered "{lab0}"; after {tabs} Tab: "{lab}"; |sin(angle to it)| = {abs(cross2(d, u1)):.1e}', app.shot('C05_second_lot_line')
+
+
+@test('C06', 'Switch between global and local axes without modifying geometry', 'Walls, site, north and history unchanged')
+def c06(app):
+    info = honore(app); P = info['P']; c = info['c']
+    app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addWall', 'id': 'k1', 'x1': c[0] - 8, 'y1': c[1], 'x2': c[0] + 8.3, 'y2': c[1] + 3.1}])
+    before = app.ev(GEOM)
+    pick_line(app, P, 2)
+    seen = []
+    for m in ['global', 'north', 'site', 'building', 'custom', 'free', 'site', 'global']:
+        app.p.click(f'[data-ax="{m}"]')
+        seen.append((m, app.ev('window.__rg.ax.readAngle(window.__rg.ui.cs)')))
+        if app.ev(GEOM) != before:
+            return False, f'geometry changed after {m}', app.shot('C06_switch')
+    return True, 'walls, site, north and undo history unchanged after ' + ', '.join(f'{m} ({d}°)' for m, d in seen), app.shot('C06_switch')
+
+
+@test('C07', 'Disable angular snapping and draw freely', 'Alt: the end is the pointer; snapping off: any angle')
+def c07(app):
+    import math
+    info = honore(app); P = info['P']; pick_line(app, P, 2); app.key('Escape'); c = info['c']
+    app.key('w'); s0 = [c[0] - 3.37, c[1] - 2.61]
+    app.p.keyboard.down('Alt'); app.click(*s0); end = [s0[0] + 17.43, s0[1] + 5.29]; app.click(*end); app.p.keyboard.up('Alt'); app.key('Escape')
+    w = walls(app.state())[-1]
+    alt_ok = abs(w['x2'] - end[0]) < 0.02 and abs(w['y2'] - end[1]) < 0.02
+    # the panel's switch: angle snapping off, object snaps still on
+    if not app.p.is_visible('#axesPop'): app.p.click('#bAxes')
+    app.p.uncheck('#axSnap'); app.p.click('#bAxes')
+    app.key('w'); s1 = [c[0] - 3, c[1] + 10]; app.click(*s1); e1 = [s1[0] + 14.3, s1[1] - 2.9]; app.move(*e1); lab = app.ev('window.__rg.ui.snap.label'); app.click(*e1); app.key('Escape')
+    w2 = walls(app.state())[-1]
+    ang = math.degrees(math.atan2(-(w2['y2'] - w2['y1']), w2['x2'] - w2['x1']))
+    off_ok = abs(w2['x2'] - e1[0]) < 0.05 and abs(w2['y2'] - e1[1]) < 0.05
+    return alt_ok and off_ok, f'Alt: end ({w["x2"]:.3f}, {w["y2"]:.3f}) for the pointer at ({end[0]:.3f}, {end[1]:.3f}); angle snapping off: a wall at {ang:.3f}° ends at ({w2["x2"]:.3f}, {w2["y2"]:.3f}) for the pointer at ({e1[0]:.3f}, {e1[1]:.3f}), label "{lab}"', app.shot('C07_free')
+
+
+@test('C08', 'Accurate dimensions in 2D and 3D', 'Typed lengths and angles in the axes; the same lengths in 3D')
+def c08(app):
+    info = honore(app); P = info['P']; pick_line(app, P, 2); app.key('Escape')
+    u, a, b = edge_dir(P, 2); c = info['c']
+    app.key('w'); s0 = [c[0] - 8, c[1] - 4]; app.click(*s0)
+    app.move(s0[0] + u[0] * 10, s0[1] + u[1] * 10); app.type("20'"); app.key('Enter')
+    app.type("12'<90"); app.key('Enter'); app.key('Escape')
+    ws = walls(app.state()); L1, L2 = wall_len(ws[0]) * CELL, wall_len(ws[1]) * CELL
+    par = abs(cross2(wdir(ws[0]), u)); perp = abs(dot2(wdir(ws[1]), u))
+    app.ev(f'(() => {{ const rg = window.__rg; rg.ui.selSet.clear(); rg.ui.selSet.add("{ws[0]["id"]}"); rg.recompute({{ keepForks: true }}); }})()')
+    insp = app.ev('document.querySelector("#wLen")?.value || ""')
+    app.key('3'); app.p.wait_for_timeout(800)
+    ext = app.ev("""(async (id) => { const m = await import('/src/prisms.js'), rg = window.__rg, pr = m.wallPrisms(rg.A.geo, false, 108).filter(p => p.id === id && p.part === 'wall'), u = rg.ui.cs.u;
+      const pts = pr.flatMap(p => p.rings.flat()), t = pts.map(q => q[0] * u[0] + q[1] * u[1]); return { along: Math.max(...t) - Math.min(...t), top: pr[0].y1 }; })""" + f"('{ws[0]['id']}')")
+    shot = app.shot('C08_dimensions_3d'); app.key('3')
+    ok = abs(L1 - 240) < 1e-4 and abs(L2 - 144) < 1e-4 and par < EXACT and perp < EXACT and abs(ext['along'] * CELL - 240) < 4.6 and insp.startswith("20")
+    return ok, f'typed 20\' along the lot line: {L1:.6f} in (|sin| {par:.1e}); 12\'<90: {L2:.6f} in, square to it (|cos| {perp:.1e}); inspector reads "{insp}"; the 3D solid is {ext["along"] * CELL:.3f} in along the axes (with its corner joint), {ext["top"]:.2f} ft tall', shot
+
+
+@test('C09', 'Save and reopen with the axes', 'The axes preference and its line come back')
+def c09(app):
+    info = honore(app); P = info['P']; pick_line(app, P, 2)
+    app.p.select_option('#axStep', '22.5'); app.key('g')
+    before = app.ev('JSON.stringify({ p: window.__rg.project.axes, a: window.__rg.ui.cs.a })')
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A && window.__rg.ui.cs', timeout=20000)
+    after = app.ev('JSON.stringify({ p: window.__rg.project.axes, a: window.__rg.ui.cs.a })')
+    return before == after, f'before {before}; after reload {after}', app.shot('C09_reopen')
+
+
+@test('C10', 'North and environmental analysis unchanged', 'Axes never touch north, the site origin, the sun or the analysis')
+def c10(app):
+    import math
+    info = honore(app); P = info['P']
+    app.ev("(() => { const rg = window.__rg; rg.ui.lens.sun = true; rg.recompute({ keepForks: true }); })()")
+    snap = "JSON.stringify({ north: window.__rg.state.site.north, origin: window.__rg.ui.siteData.origin, lot: window.__rg.ui.siteGeo.lot.P, m: window.__rg.A.metrics, sun: window.__rg.A.sunNow || null, hard: window.__rg.A.hard, soft: window.__rg.A.soft })"
+    before = app.ev(snap)
+    pick_line(app, P, 2)
+    for m in ['north', 'building', 'custom', 'free', 'site']:
+        app.p.click(f'[data-ax="{m}"]')
+        if app.ev(snap) != before:
+            return False, f'changed after {m}', app.shot('C10_north')
+    na = app.ev("(() => { const rg = window.__rg; rg.chooseMode('north'); return { a: rg.ui.cs.a, north: rg.state.site.north || 0 }; })()")
+    exp = (-na['north'] * math.pi / 180) % (2 * math.pi)
+    return abs(na['a'] - exp) < 1e-12 and app.ev(snap) == before, f'north {na["north"]}°, the site origin, the lot line, the sun and the analysis identical across 6 axes changes; true-north axes at {na["a"]:.6f} rad', app.shot('C10_north')
+
+
+
+
+@test('C11', 'Turn a wall with the rotate grip onto the axes', 'The grip snaps square or parallel to the construction axes exactly')
+def c11(app):
+    import math
+    info = honore(app); P = info['P']; pick_line(app, P, 2); app.key('Escape'); app.key('v')
+    u, a, b = edge_dir(P, 2); c0 = info['c']
+    app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addWall', 'id': 'g1', 'x1': c0[0] - 10, 'y1': c0[1], 'x2': c0[0] + 10, 'y2': c0[1]}])
+    app.click(c0[0] + 3, c0[1])
+    g = app.ev('window.__rg.ui.grip'); c, at = g['c'], g['at']; R = ((at[0] - c[0]) ** 2 + (at[1] - c[1]) ** 2) ** 0.5
+    th = math.atan2(u[1], u[0]) + math.radians(1.2)          # about the axes' direction, 1.2° off
+    app.drag(at, (c[0] + 4 * R * math.cos(-math.pi / 2 + th), c[1] + 4 * R * math.sin(-math.pi / 2 + th)), steps=16)
+    w = app.state()['walls']['g1']; d = wdir(w)
+    return abs(cross2(d, u)) < EXACT, f'wall turned to {(-math.degrees(math.atan2(d[1], d[0]))) % 360:.5f}° (axes {app.ev("window.__rg.ax.readAngle(window.__rg.ui.cs)")}°); |sin(angle to the axes)| = {abs(cross2(d, u)):.1e}', app.shot('C11_grip_axes')
+
+
+# ---------- M: choosing a lot on the map (v0.9, live county and OpenStreetMap data) ----------
+def open_map_from_start(app):
+    app.reset(seed=False)
+    app.p.wait_for_selector('#startMap', state='visible', timeout=8000)
+    app.p.click('#startMap'); app.p.wait_for_selector('.lotmap', timeout=5000)
+    app.p.wait_for_function('window.__lotmap && window.__lotmap.S.cov.length', timeout=20000)
+
+
+VACANT_PT = """(() => { const M = window.__lotmap, W = innerWidth, H = innerHeight;
+  for (const p of M.S.lots.values()) { if (!p.vacant || p.area < 2e-8) continue;
+    const xs = p.ring.map(q => q[0]), ys = p.ring.map(q => q[1]), c = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+    if (M.lotAt(c[0], c[1])?.id !== p.id) continue; const s = M.toScr(c[0], c[1]);
+    if (s[0] > 480 && s[0] < W - 420 && s[1] > 200 && s[1] < H - 120) return { s, id: p.id }; }
+  return null; })()"""
+
+
+@test('M01', 'Search an address on the map and use its lot', 'Every match is listed; the lot at the address is chosen; it loads as the site')
+def m01(app):
+    open_map_from_start(app)
+    app.p.fill('#lmQ', '1972 N High St, Columbus, OH'); app.p.press('#lmQ', 'Enter')
+    app.p.wait_for_selector('#lmList button', timeout=30000)
+    labels = app.ev('[...document.querySelectorAll("#lmList button span")].map(x => x.textContent)')
+    app.p.click('#lmList button >> nth=0')
+    app.p.wait_for_function('window.__lotmap && window.__lotmap.S.sel', timeout=40000)
+    card = app.ev('document.getElementById("lmCard").innerText')
+    shot = app.shot('M01_map_lot')
+    app.p.click('#lmUse')
+    app.p.wait_for_function('!window.__lotmap && window.__rg.ui.siteData && window.__rg.ui.siteData.lot', timeout=90000)
+    lot = app.ev('window.__rg.ui.siteData.lot.id')
+    return lot == '010-030630' and '010-030630' in card, f'matches: {labels[:3]}; card: {card.splitlines()[0]}; loaded parcel {lot}', shot
+
+
+@test('M02', 'See vacant land and pick a vacant lot', 'Vacant lots are hatched, counted, and say why (county class), never "for sale"')
+def m02(app):
+    open_map_from_start(app)
+    app.ev('window.__lotmap.flyTo(41.8675, -87.692, 17.6)')
+    app.p.wait_for_function('window.__lotmap.S.lots.size > 100 && !window.__lotmap.S.busy', timeout=60000)
+    app.p.check('#lmVac')
+    stat = app.ev('document.getElementById("lmStatus").textContent')
+    pt = app.ev(VACANT_PT)
+    app.p.mouse.click(pt['s'][0], pt['s'][1]); app.p.wait_for_timeout(300)
+    card = app.ev('document.getElementById("lmCard").innerText')
+    shot = app.shot('M02_vacant_lots')
+    ok = 'Vacant land' in card and 'not a statement that it is for sale' in card.lower() and ' vacant' in stat
+    return ok, f'{stat} Clicked {pt["id"]}: {" / ".join(card.splitlines()[:2])}', shot
+
+
+@test('M03', 'Where parcel data exists, and a point anywhere else', 'Zoomed out the four counties show; elsewhere a point loads without a lot line')
+def m03(app):
+    open_map_from_start(app)
+    stat = app.ev('document.getElementById("lmStatus").textContent')
+    shot = app.shot('M03_coverage')
+    app.ev('window.__lotmap.flyTo(39.7392, -104.9903, 17)')         # Denver: no county parcel source yet
+    app.p.wait_for_function('Math.abs(window.__lotmap.S.z - 17) < 1e-6', timeout=10000)
+    app.p.mouse.click(app.ev('innerWidth / 2'), app.ev('innerHeight / 2'))
+    card = app.ev('document.getElementById("lmCard").innerText')
+    app.p.click('#lmUse')
+    app.p.wait_for_function('!window.__lotmap && window.__rg.ui.siteData', timeout=90000)
+    d = app.ev('({ lot: !!window.__rg.ui.siteData.lot, b: window.__rg.ui.siteData.summary.buildings })')
+    ok = all(c in stat for c in ['Franklin', 'Hamilton', 'Cook', 'Harris']) and 'no lot line' in card and not d['lot']
+    return ok, f'"{stat}"; Denver: {card.splitlines()[0]}; loaded with {d["b"]} buildings and no lot line', shot
+
+
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')
 def x01(app):
     out = []

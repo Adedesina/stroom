@@ -92,10 +92,18 @@ export function draw(cv, view, s, A, ui) {
   if (!A.open) {
     for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
     for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
+  } else if (S >= 2.5 && ui.cs && !ui.cs.plan) {   // the grid of the construction axes: 1 ft lines, 10 ft stronger, from their origin
+    const cs = ui.cs, inv = ([px, py]) => { const x = (px - view.ox) / S - cs.o[0], y = (py - view.oy) / S - cs.o[1]; return [x * cs.u[0] + y * cs.u[1], x * cs.v[0] + y * cs.v[1]]; };
+    const c = [inv([0, 0]), inv([Wpx, 0]), inv([0, Hpx]), inv([Wpx, Hpx])], lo = [Math.min(...c.map((q) => q[0])), Math.min(...c.map((q) => q[1]))], hi = [Math.max(...c.map((q) => q[0])), Math.max(...c.map((q) => q[1]))];
+    const P = (lx, ly) => [X(cs.o[0] + cs.u[0] * lx + cs.v[0] * ly), Y(cs.o[1] + cs.u[1] * lx + cs.v[1] * ly)];
+    const fade = cs.free ? 0.45 : 1;
+    for (let x = Math.floor(lo[0] / 2) * 2; x <= hi[0]; x += 2) { g.strokeStyle = `rgba(0,0,0,${(x % 20 === 0 ? 0.065 : 0.028) * fade})`; const a = P(x, lo[1]), b = P(x, hi[1]); line(g, a[0], a[1], b[0], b[1]); }
+    for (let y = Math.floor(lo[1] / 2) * 2; y <= hi[1]; y += 2) { g.strokeStyle = `rgba(0,0,0,${(y % 20 === 0 ? 0.065 : 0.028) * fade})`; const a = P(lo[0], y), b = P(hi[0], y); line(g, a[0], a[1], b[0], b[1]); }
   } else if (S >= 2.5) {     // on a real site the grid runs everywhere you can draw: 1 ft lines, 10 ft stronger
+    const fade = ui.cs?.free ? 0.45 : 1;
     const x0 = Math.floor(-view.ox / S / 2) * 2, x1 = Math.ceil((Wpx - view.ox) / S), y0 = Math.floor(-view.oy / S / 2) * 2, y1 = Math.ceil((Hpx - view.oy) / S);
-    for (let x = x0; x <= x1; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.025)'; line(g, X(x), 0, X(x), Hpx); }
-    for (let y = y0; y <= y1; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.025)'; line(g, 0, Y(y), Wpx, Y(y)); }
+    for (let x = x0; x <= x1; x += 2) { g.strokeStyle = `rgba(0,0,0,${(x % 20 === 0 ? 0.06 : 0.025) * fade})`; line(g, X(x), 0, X(x), Hpx); }
+    for (let y = y0; y <= y1; y += 2) { g.strokeStyle = `rgba(0,0,0,${(y % 20 === 0 ? 0.06 : 0.025) * fade})`; line(g, 0, Y(y), Wpx, Y(y)); }
   }
   }
 
@@ -240,6 +248,20 @@ export function draw(cv, view, s, A, ui) {
     ends.forEach((q, e) => { g.beginPath(); g.arc(X(q[0]), Y(q[1]), 5, 0, Math.PI * 2); g.fillStyle = selG.off[e] ? '#fff' : INK; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); });
     g.save(); g.translate(X(mid[0]), Y(mid[1])); g.rotate(Math.PI / 4); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.fillRect(-4, -4, 8, 8); g.strokeRect(-4, -4, 8, 8); g.restore();
   }
+  // construction axes: the line they follow (dash-dot), a small marker at their origin, and while picking, the line under the
+  // pointer or the first of two points
+  if (!SH && ui.cs && !ui.cs.plan) {
+    const cs = ui.cs;
+    if (cs.edge) { g.save(); g.setLineDash([10, 3, 2, 3]); g.strokeStyle = 'rgba(17,18,17,0.75)'; g.lineWidth = 2; line(g, X(cs.edge.a[0]), Y(cs.edge.a[1]), X(cs.edge.b[0]), Y(cs.edge.b[1])); g.restore(); }
+    const ox = X(cs.o[0]), oy = Y(cs.o[1]), L = 46;
+    g.save(); g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 1.5;
+    arrow(g, ox, oy, ox + cs.u[0] * L, oy + cs.u[1] * L); arrow(g, ox, oy, ox - cs.v[0] * L * 0.7, oy - cs.v[1] * L * 0.7);
+    g.beginPath(); g.arc(ox, oy, 3, 0, 7); g.fill();
+    label(g, 'X', ox + cs.u[0] * (L + 9), oy + cs.u[1] * (L + 9), 9, INK, 600, MONO); label(g, 'Y', ox - cs.v[0] * (L * 0.7 + 9), oy - cs.v[1] * (L * 0.7 + 9), 9, INK, 600, MONO);
+    g.restore();
+  }
+  if (ui.axesPick === 'edge' && ui.axesHover) { const e = ui.axesHover; g.save(); g.strokeStyle = 'rgba(17,18,17,0.9)'; g.lineWidth = 4; g.globalAlpha = 0.5; line(g, X(e.a[0]), Y(e.a[1]), X(e.b[0]), Y(e.b[1])); g.restore(); }
+  if (ui.axesPick === 'points' && ui.axesPts?.length && ui.snap) { const a = ui.axesPts[0]; g.save(); g.setLineDash([4, 4]); g.strokeStyle = INK; g.lineWidth = 1.2; line(g, X(a[0]), Y(a[1]), X(ui.snap.x), Y(ui.snap.y)); g.restore(); }
   // where the cursor snapped while drawing: square = an end, triangle = on a wall, x = a crossing, dot = the grid
   // acquired points (small plus signs) and the inference guides: dashed, running across the view like a drafting
   // tool's tracking lines; the marker says what was found: square = endpoint, triangle = midpoint, x = intersection,

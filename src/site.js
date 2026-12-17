@@ -76,8 +76,8 @@ export function siteGeometry(data, shell, place, north) {
   };
 }
 
-export async function lookupSite(q, r = 120) {
-  const res = await fetch(`/api/site?q=${encodeURIComponent(q)}&r=${r}`);
+export async function lookupSite(q, r = 120, src = null) {
+  const res = await fetch(`/api/site?q=${encodeURIComponent(q)}&r=${r}${src ? `&src=${encodeURIComponent(src)}` : ''}`);
   let body = null;
   try { body = await res.json(); } catch (e) { /* not JSON */ }
   if (!res.ok) throw new Error(body?.error || `The site lookup failed (${res.status}).`);

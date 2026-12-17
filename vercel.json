@@ -29,6 +29,17 @@
     "api/site.py": {
       "maxDuration": 60,
       "includeFiles": "sitekit/**"
+    },
+    "api/parcels.py": {
+      "maxDuration": 30,
+      "includeFiles": "sitekit/**"
+    },
+    "api/geocode.py": {
+      "maxDuration": 30,
+      "includeFiles": "sitekit/**"
+    },
+    "api/tile.py": {
+      "maxDuration": 15
     }
   }
 }

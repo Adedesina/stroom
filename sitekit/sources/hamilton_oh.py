@@ -28,9 +28,25 @@ SOURCES = {
     'address': {'name': 'CAGIS address locator', 'url': LOCATOR, 'licence': 'public record', 'accuracy': 'address points'},
 }
 
+# Vacant land in Ohio's land-use classification (the same codes statewide). Verified 17 Dec 2026 against Franklin County's
+# class descriptions (Hamilton publishes the codes only): 100 and 110 agricultural vacant land, 300 industrial vacant land, 400 commercial vacant land,
+# 500 residential vacant land.
+VACANT = {100, 110, 300, 400, 500}
+VACANT_BASIS = 'Ohio land-use class 100/110/300/400/500 (vacant land) on the county record'
+
+
+def is_vacant(code):
+    try:
+        return int(str(code).strip()) in VACANT
+    except (TypeError, ValueError):
+        return False
+
+
+BOX = (39.02, -84.83, 39.32, -84.25)     # (south, west, north, east): roughly the county, for the map and for points with no county code
+
 
 def covers(lat, lon):
-    return 39.02 <= lat <= 39.32 and -84.83 <= lon <= -84.25
+    return BOX[0] <= lat <= BOX[2] and BOX[1] <= lon <= BOX[3]
 
 
 def _q(layer, params):
@@ -57,7 +73,8 @@ def parcel(f):
     p = f['properties']
     addr = ' '.join(str(x) for x in (p.get('ADDRNO'), p.get('ADDRST'), p.get('ADDRSF')) if x)
     return {'geometry': f['geometry'], 'id': p.get('PARCELID'), 'address': addr or None, 'acres': None,
-            'use': f"class {p.get('CLASS')}" if p.get('CLASS') is not None else '', 'floors': None}
+            'use': f"class {p.get('CLASS')}" if p.get('CLASS') is not None else '', 'floors': None,
+            'vacant': is_vacant(p.get('CLASS')), 'vacant_basis': VACANT_BASIS}
 
 
 def parcel_at(lat, lon):
@@ -91,3 +108,8 @@ def context(bbox, layer_kind=None):
         s = {k: ex.submit(_q, url, {**_env(bbox), 'outFields': 'OBJECTID'}) for k, url in SURFACES.items()}
         surfaces = [{'geometry': f['geometry'], 'id': f"hc-{k}-{f['properties'].get('OBJECTID')}", 'kind': k} for k, fut in s.items() for f in fut.result()]
         return {'parcels': [parcel(f) for f in a.result()], 'buildings': [building(f) for f in b.result()], 'edges': [], 'surfaces': surfaces}
+
+
+def parcels_in(bbox):
+    from .arcgis import query, env
+    return [parcel(f) for f in query(PARCELS, {**env(bbox), 'outFields': PARCEL_FIELDS}, pages=3, page_size=1000)]

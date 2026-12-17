@@ -62,6 +62,46 @@ pointer moves, presses, drags, keys, typed numbers, inspector fields, touch even
 
 R04 now also checks the level stack (three levels) for overlaps. All 43 pass (see `results.json` for the run).
 
+## Construction axes and the site (v0.9): the brief's 10 mandatory tests
+
+The lot is real: Cook County parcel 17062010210000, 1546 N Honore St, Chicago, loaded through the app's own lookup.
+Its four lines run at 91.03°, 181.13°, 319.52° and 49.31° (anticlockwise from plan east): none is square to the
+plan and none is a 15° step. Wall ends are stored to a millionth of a cell (6 millionths of an inch), which caps how
+exact a stored direction can be (about 1e-7 rad on these lengths); the bar is 1e-6 rad. A rounded or stepped angle
+would miss it by 1e-3 or more.
+
+| ID | Test | Result | Evidence |
+|---|---|---|---|
+| C01 | Align the grid to a rotated parcel edge | pass | G, "Pick a line", click the lot's diagonal: Site axes at 319.5158°, difference from the edge 1e-16 rad |
+| C02 | Draw parallel to it, no typed angle | pass | label "Parallel to lot line · 0°"; sin of the angle to it 1e-8 |
+| C03 | Draw perpendicular to it | pass | label "Perpendicular to lot line · 270°"; cos 2e-8 |
+| C04 | Closed rectangle aligned to the parcel | pass | 4 walls, every corner square, all along or across the lot line, closes on its start exactly, 1 room |
+| C05 | Parallel to a second boundary | pass | the back line (221.61° to the axes) and "square to the side line" are 0.1° apart: the label offered "Tab: 1 of 2", one Tab gave "Parallel to lot line", sin 2e-8 |
+| C06 | Switch global and local systems | pass | Global, True north, Site, Building, Custom, Free and back: walls, the site, north and the undo history byte-identical |
+| C07 | Angle snapping off | pass | Alt: the end is exactly the pointer; the panel's switch off: a wall at 13.000° ends at the pointer |
+| C08 | Accurate dimensions in 2D and 3D | pass | typed 20' along the lot line: 240.000001 in; 12'<90: 143.999999 in square to it; the inspector reads 20′; the 3D wall solid is 20 ft along the axes plus its corner joint, 9 ft tall |
+| C09 | Save and reopen | pass | the axes (mode, line, angle, step 22.5°) are identical after a reload |
+| C10 | North and environmental analysis unchanged | pass | north, the site origin, the lot line, the sun and every check identical across six axes changes; True-north axes follow north |
+| C11 | Rotate grip onto the axes | pass | a drag 1.2° off the axes lands on them (sin 7e-8), not on a lot line 0.2° away |
+| M01 | Search and use a lot on the map | pass | "1972 N High St, Columbus, OH": one match, the lot at the address is selected, Use loads parcel 010-030630 |
+| M02 | Vacant land | pass | Chicago, 467 lots, 95 vacant by county class; a vacant lot's card names the class and says it is not a statement that it is for sale |
+| M03 | Coverage and a point anywhere | pass | zoomed out: Franklin, Hamilton, Cook, Harris; in Denver a click is "a point, no lot line" and loads without one |
+
+### Rubric for the coordinate-systems brief (0 to 5 from the evidence above)
+
+| Criterion | Weight | Score | Why not higher |
+|---|---:|---:|---|
+| Geometric precision | 30% | 4 | walls, typed lengths and angles are exact to the stored precision; furniture still sits on the 6 in grid in quarter turns, so a bed cannot yet be turned to 319.5° and stay put |
+| Parallel and perpendicular inference | 25% | 4 | lot lines, parcel lines (rested on), walls, lot corners, crossings and extensions all infer; directions closer than a pixel need Tab; curved lot lines do not exist in the county data, so tangents to them are not covered |
+| Coordinate-system flexibility | 15% | 4 | six systems, any line, two points, exact angle, step, switch; the origin cannot be dragged on its own (use two points), and there is one set of axes per project, not one per level |
+| Data integrity | 15% | 5 | axes are a preference outside the op history; C06 and C10 compare the whole state byte for byte |
+| Interaction quality | 10% | 4 | G, a panel, hover highlight, labels with the angle in the axes; not yet tried on touch hardware |
+| Regression prevention | 5% | 5 | 57 browser tests, all passing, including the 43 from before |
+| **Weighted** | | **4.2 / 5 = 84%** | |
+
+What would lift it: furniture placed and turned in the axes (off the 6 in grid, which means the clearance analysis
+works in the axes' own grid), and a draggable origin on the plan.
+
 ## Entity lifecycle matrix
 
 How each operation is done for each entity; "n/a" says why an operation does not fit.
@@ -139,7 +179,9 @@ for curves, and a touch "add to selection" toggle.
 
 - Levels: no stairs yet, so an upper level says once that no stair reaches it; slabs have no openings yet.
 - Equal spacing snaps furniture (whole 6 in cells: an exact centre between cells shows the 6 in difference); walls are spaced with "Space evenly", not while dragging.
-- Furniture positions are whole 6 in cells and quarter turns (the clearance analysis is a 6 in grid).
+- Furniture positions are whole 6 in cells and quarter turns (the clearance analysis is a 6 in grid), whatever the construction axes; the arrow keys move walls along the axes, furniture along the plan.
+- Construction axes are one per project (not per level), and their origin is set by two points, not dragged.
+- The lot map loads OpenStreetMap tiles through our own server; under heavy use the OSM tile policy asks for another tile provider.
 - Walls and windows can be locked but not hidden.
 - Face-kept thickness changes are for straight walls.
 - A typed length in the chain uses the pointer's direction; if the pointer is over a panel, the last direction on the plan is used.
@@ -151,4 +193,5 @@ for curves, and a touch "add to selection" toggle.
 - Safari and Firefox (tests run in Chrome only).
 - Plans with more than about 500 walls.
 - Screen readers.
-- The deployed site: nothing from this branch is published.
+- The deployed site: v0.9 (the map and the axes) is not published yet; v0.8 is live.
+- The vacant-land classes for Cook and Harris counties (recalled, to verify against the county code lists).

@@ -20,7 +20,8 @@ def respond(query):
     except ValueError:
         r = 120
     try:
-        return 200, json.dumps(lookup(q, r), separators=(',', ':')).encode(), 86400
+        src = (qs.get('src') or [''])[0][:40] or None
+        return 200, json.dumps(lookup(q, r, src), separators=(',', ':')).encode(), 86400
     except LookupError_ as e:
         return 404, json.dumps({'error': str(e)}).encode(), 0
     except SourceError as e:

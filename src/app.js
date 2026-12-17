@@ -12,6 +12,8 @@ import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions,
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
+import { openLotMap } from './lotmap.js';
+import * as ax from './axes.js';
 import { infer, atLength } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
@@ -68,6 +70,7 @@ let v3d = null;
 function recompute({ keepForks = false } = {}) {
   state = levelState(project.activeLevel);
   refreshSite();
+  refreshAxes();
   stack = levelStack();
   A = analyze(state, aopts());
   finishStack();
@@ -166,6 +169,89 @@ function wireLevelPanel() {
   if ($('lvDel')) $('lvDel').onclick = () => { if (!confirm(`Delete ${l.name} and everything drawn on it?`)) return; lv.removeLevel(project, l.id); lvCache.delete(l.id); ui.selSet.clear(); recompute(); renderLevels(); toast(`${l.name} deleted`); };
 }
 
+// ---------- construction axes (axes.js): a preference, never geometry ----------
+// ui.cs: the axes in force (resolved from the stored reference every time, so they follow the lot line or the wall)
+// ui.ctxLines: the site's lot and parcel lines as read-only lines for snapping; ui.refLines: lines the pointer rested on
+let ctxLinesFor = null;
+function refreshAxes() {
+  ui.cs = ax.resolve(ax.axesPref(project), { G: ui.siteGeo, state, north: state?.site?.north || 0 });
+  if (ctxLinesFor !== ui.siteGeo) {
+    ctxLinesFor = ui.siteGeo; ui.refLines = [];
+    const G = ui.siteGeo, L = [];
+    if (G?.lot) G.lot.P.forEach((a, i) => L.push({ id: `lot:${i}`, kind: 'lot', P: [a, G.lot.P[(i + 1) % G.lot.P.length]] }));
+    for (const pc of G?.parcels || []) pc.P.forEach((a, i) => L.push({ id: `pc:${pc.id}:${i}`, kind: 'parcel', P: [a, pc.P[(i + 1) % pc.P.length]] }));
+    ui.ctxLines = L.filter((l) => Math.hypot(l.P[1][0] - l.P[0][0], l.P[1][1] - l.P[0][1]) > 0.2);
+  }
+}
+function setAxes(patch, label) {
+  const P = ax.axesPref(project); Object.assign(P, patch);
+  refreshAxes(); hist.save(project); renderAxes(); paint();
+  if (label) toast(label);
+}
+// picking the axes on the plan: a line (lot, parcel or wall), or two points (with all the usual snapping)
+const axTol = () => 12 / view.scale * (lastPointerType === 'touch' ? 1.8 : 1);
+function axesHover(p) {
+  if (ui.axesPick === 'edge') { ui.axesHover = ax.nearestEdge([p.x, p.y], ax.edgesOf(ui.siteGeo, state), axTol()); cv.style.cursor = ui.axesHover ? 'pointer' : 'crosshair'; }
+  else { ui.snap = snapPoint(p, ui.axesPts?.[0] || null); cv.style.cursor = 'crosshair'; }
+  paint();
+}
+function axesClick(p) {
+  if (ui.axesPick === 'edge') {
+    const e = ax.nearestEdge([p.x, p.y], ax.edgesOf(ui.siteGeo, state), axTol());
+    if (!e) { toast('Click a lot line, a parcel line or a straight wall'); return; }
+    ui.axesPick = null; ui.axesHover = null;
+    const a = Math.atan2(e.b[1] - e.a[1], e.b[0] - e.a[0]);
+    setAxes({ mode: e.kind === 'wall' ? 'building' : 'site', ref: { kind: e.kind, id: e.id, i: e.i }, a, o: e.a });
+    toast(`Axes along ${e.kind === 'lot' ? 'the lot line' : e.kind === 'parcel' ? 'a parcel line' : 'the wall'}: ${ax.readAngle(ui.cs)}°. The plan did not move.`);
+    return;
+  }
+  const sn = snapPoint(p, ui.axesPts?.[0] || null), q = [sn.x, sn.y];
+  if (!ui.axesPts?.length) { ui.axesPts = [q]; toast('Now click the second point: the x axis runs from the first to it'); paint(); return; }
+  const o = ui.axesPts[0]; if (Math.hypot(q[0] - o[0], q[1] - o[1]) < 1e-6) return;
+  ui.axesPick = null; ui.axesPts = null; ui.snap = null;
+  setAxes({ mode: 'custom', ref: null, a: Math.atan2(q[1] - o[1], q[0] - o[0]), o });
+  toast(`Custom axes: ${ax.readAngle(ui.cs)}°. The plan did not move.`);
+}
+function longestLotEdge() {
+  const P = ui.siteGeo?.lot?.P; if (!P) return null;
+  let bi = 0, bl = -1; P.forEach((a, i) => { const b = P[(i + 1) % P.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > bl) { bl = l; bi = i; } });
+  return { kind: 'lot', id: ui.siteGeo.lot.id, i: bi };
+}
+function chooseMode(mode) {
+  ui.axesPick = null; ui.axesPts = null;
+  if (mode === 'site') {
+    const ref = ax.axesPref(project).ref?.kind === 'lot' || ax.axesPref(project).ref?.kind === 'parcel' ? ax.axesPref(project).ref : longestLotEdge();
+    if (!ref) { toast('There is no lot line yet: find a site first, or pick any line'); return; }
+    return setAxes({ mode, ref }, 'Axes along the lot line (the longest unless you pick another): the plan did not move');
+  }
+  if (mode === 'building') return setAxes({ mode, ref: null }, Object.values(state.walls).some((w) => !w.bulge) ? 'Axes along the main direction of the walls' : 'No straight walls yet: the axes stay where they were');
+  if (mode === 'custom') { const cs = ui.cs; return setAxes({ mode, ref: null, a: cs.a, o: cs.o }, 'Custom axes: type an angle, or pick two points'); }
+  setAxes({ mode, ref: null });
+}
+function toggleAxesPanel(on) { const el = $('axesPop'); el.hidden = on == null ? !el.hidden : !on; $('bAxes').classList.toggle('on', !el.hidden); if (!el.hidden) renderAxes(); }
+function renderAxes() {
+  const el = $('axesPop'); if (!el || el.hidden) { $('bAxes')?.classList.toggle('on', false); return; }
+  const P = ax.axesPref(project), cs = ui.cs;
+  el.innerHTML = `<div class="ax-h"><b>Construction axes</b><span class="mut">${esc(cs.name)} · ${ax.readAngle(cs)}°${cs.stale ? ' · its line is gone' : ''}</span></div>
+    <div class="ax-modes">${ax.MODES.map((m) => `<button data-ax="${m.id}" class="${P.mode === m.id ? 'on' : ''}" title="${esc(m.hint)}">${m.label}</button>`).join('')}</div>
+    <div class="ax-row"><button id="axPick" class="${ui.axesPick === 'edge' ? 'on' : ''}">${ui.axesPick === 'edge' ? 'Click a line…' : 'Pick a line'}</button><button id="axPts" class="${ui.axesPick === 'points' ? 'on' : ''}">${ui.axesPick === 'points' ? (ui.axesPts?.length ? 'Second point…' : 'First point…') : 'Two points'}</button></div>
+    <label class="ax-row">Angle<input id="axAngle" type="text" value="${ax.readAngle(cs)}" ${P.mode === 'free' ? 'disabled' : ''} aria-label="Axes angle in degrees, anticlockwise from plan east"><em>°</em></label>
+    <label class="ax-row">Angle step<select id="axStep">${ax.STEPS.map((x) => `<option value="${x}" ${+P.step === x ? 'selected' : ''}>${x}°</option>`).join('')}</select></label>
+    <label class="ax-row ax-chk"><input id="axSnap" type="checkbox" ${P.snap !== false ? 'checked' : ''} ${P.mode === 'free' ? 'disabled' : ''}> Angle snapping <small>(hold Alt to draw free for a moment)</small></label>
+    <p class="mut">The axes turn the grid, the wall tool's angles, the guides, typed angles (12'<30), the rotate grip and the arrow keys. They never move the plan, the site or north. Lot lines snap in every mode.</p>`;
+  el.querySelectorAll('[data-ax]').forEach((b) => b.onclick = () => chooseMode(b.dataset.ax));
+  $('axPick').onclick = () => { ui.axesPick = ui.axesPick === 'edge' ? null : 'edge'; ui.axesPts = null; ui.axesHover = null; setTool('select'); renderAxes(); paint(); };
+  $('axPts').onclick = () => { ui.axesPick = ui.axesPick === 'points' ? null : 'points'; ui.axesPts = null; setTool('select'); renderAxes(); paint(); };
+  const ang = $('axAngle');
+  ang.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') ang.blur(); };
+  ang.onchange = () => { const d = parseFloat(ang.value); if (!isFinite(d)) { renderAxes(); return; } setAxes({ mode: 'custom', ref: null, a: (-d * Math.PI) / 180, o: ui.cs.o }, `Axes at ${d}° exactly: the plan did not move`); };
+  $('axStep').onchange = (e) => setAxes({ step: +e.target.value });
+  $('axSnap').onchange = (e) => setAxes({ snap: e.target.checked });
+}
+
+// the lines whose directions take part in parallel / perpendicular: the lot's own lines and the ones rested on
+const lineDirs = () => (ui.ctxLines || []).filter((l) => l.kind === 'lot').concat(ui.refLines || []);
+
 // ---------- the site compartment ----------
 // Where the sun is comes from the looked-up site (its own lat/lon and time zone); which way the unit faces stays the unit's north.
 function siteAt() {
@@ -179,17 +265,25 @@ function refreshSite(place) {
   if (key !== siteKey) { siteKey = key; ui.siteGeo = siteSt.data ? siteC.siteGeometry(siteSt.data, state.shell, pl, north) : null; }
   ui.siteData = siteSt.data;
 }
-async function findSite(q) {
+async function findSite(q, src = null, { quiet = false } = {}) {
   q = (q || '').trim(); if (!q) return;
   ui.siteBusy = q; ui.siteErr = null; ui.sitePick = false; renderPanel();
   const msg = $('startMsg'), btn = $('startGo');
   if (msg) { msg.textContent = 'Looking up the lot, the buildings around it and the streets. This can take up to half a minute.'; btn.disabled = true; }
   try {
-    const d = await siteC.lookupSite(q, 120);
+    const d = await siteC.lookupSite(q, 120, src);
     siteC.siteCommit(project, { t: 'loadSite', data: d, label: `Site: ${d.lot ? (d.lot.address || d.lot.id) : d.query.matched}` });
     ui.siteBusy = null; ui.hover = null; ui.siteHover = null; recompute(); fitSite(); paint();
     toast(d.lot ? `Lot ${d.lot.id} loaded with ${d.summary.buildings} buildings around it` : `Loaded the surroundings of ${d.query.matched}`);
-  } catch (err) { ui.siteBusy = null; ui.siteErr = err.message; renderPanel(); if (msg) { msg.textContent = err.message; btn.disabled = false; } }
+  } catch (err) { ui.siteBusy = null; ui.siteErr = err.message; renderPanel(); if (msg) { msg.textContent = err.message; btn.disabled = false; } if (quiet) throw err; }
+}
+// the lot picker: a map of the lots, vacant land and where parcel data exists; picking a lot loads it as the site
+function openMap() {
+  const o = siteSt.data?.origin;
+  openLotMap({
+    at: o && o.lat != null ? { lat: o.lat, lon: o.lon } : null,
+    onPick: (pick) => pick.kind === 'parcel' ? findSite(pick.id, pick.src, { quiet: true }) : findSite(`${pick.lat.toFixed(6)}, ${pick.lon.toFixed(6)}`, null, { quiet: true }),
+  });
 }
 function siteOp(op) { siteC.siteCommit(project, op); recompute(); }
 function parcelAt(p) {
@@ -215,7 +309,7 @@ function fitSite() {
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
 }
 function current() { return preview || { s: state, A }; }
-function renderAll() { paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
+function renderAll() { renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
@@ -252,6 +346,22 @@ function turnSnap(d, raw) {
       if (e < 2.5 && (!best || e < best.e)) best = { e, deg: ((t + 540) % 360) - 180, label: k % 2 ? 'square to a wall' : 'parallel to a wall' };
     }
   }
+  // square or parallel to the lot lines (and the parcel lines rested on)
+  if (mine.length) for (const l of lineDirs()) {
+    const la = Math.atan2(l.P[1][1] - l.P[0][1], l.P[1][0] - l.P[0][0]) * 180 / Math.PI;
+    for (const w of mine) for (let k = -4; k <= 4; k++) {
+      const t = la - wallAngle(w) + k * 90, e = near(t, raw);
+      if (e < 2.5 && (!best || e < best.e)) best = { e, deg: ((t + 540) % 360) - 180, label: k % 2 ? 'square to a lot line' : 'parallel to a lot line' };
+    }
+  }
+  // square or parallel to the construction axes (when they are not the plan's own). The axes are the user's stated
+  // intent: a line within half a degree of them gives way to them (there is no Tab on the grip to choose)
+  let axB = null;
+  if (mine.length && ui.cs && !ui.cs.plan && !ui.cs.free) for (const w of mine) for (let k = -4; k <= 4; k++) {
+    const t = ax.degOf(ui.cs.a) - wallAngle(w) + k * 90, e = near(t, raw);
+    if (e < 2.5 && (!axB || e < axB.e)) axB = { e, deg: ((t + 540) % 360) - 180, label: k % 2 ? `square to the ${ui.cs.name.toLowerCase()} axes` : `along the ${ui.cs.name.toLowerCase()} axes` };
+  }
+  if (axB && (!best || axB.e < best.e || near(axB.deg, best.deg) < 0.5)) best = axB;
   if (best) return best;
   const step = Math.round(raw / 15) * 15;
   if (near(step, raw) < 2.5) return { deg: step, label: '' };
@@ -466,13 +576,19 @@ function cursorFor() {
 }
 function snapPoint(p, from = null, { free = false, skip = null, skipPt = null } = {}) {
   return infer(p, { geo: A.geo.walls, walls: state.walls, scale: view.scale, from, refs: ui.refs || [], lastLen: chain?.lastLen ?? null,
-    skip, skipPt, free: free || altDown, lock: lockDir && from ? { d: lockDir } : null, touch: lastPointerType === 'touch' });
+    skip, skipPt, free: free || altDown, lock: lockDir && from ? { d: lockDir } : null, touch: lastPointerType === 'touch',
+    cs: ui.cs, lines: ui.ctxLines, lineDirs: lineDirs(), dirPick: from ? ui.dirPick || 0 : 0 });
 }
 // points a drawing remembers (AutoCAD's acquired points, SketchUp's hovered inference points): every vertex of the
 // chain, and wall ends, midpoints and crossings the pointer rests on. Guides run through them.
 function acquire(pt) { if (!pt) return; const r = ui.refs || (ui.refs = []); if (r.some((q) => dist(q, pt) < 1e-6)) return; r.push(pt); if (r.length > 8) r.shift(); }
 let dwell = null;
 function noteHover(sn) {
+  if (sn && sn.kind === 'online') {     // resting on a parcel line acquires its direction (parallel, perpendicular, its extension)
+    const q = [sn.x, sn.y], ln = (ui.ctxLines || []).find((l) => closest(l.P, q).d < 1e-6);
+    if (ln && ln.kind === 'parcel' && !(ui.refLines || []).includes(ln)) { clearTimeout(dwell?.t); dwell = { pt: q, t: setTimeout(() => { ui.refLines = [...(ui.refLines || []), ln].slice(-3); paint(); }, 300) }; }
+    return;
+  }
   if (!sn || !['end', 'mid', 'cross', 'center'].includes(sn.kind)) { clearTimeout(dwell?.t); dwell = null; return; }
   const pt = [sn.x, sn.y]; if (dwell && dist(dwell.pt, pt) < 1e-6) return;
   clearTimeout(dwell?.t); dwell = { pt, t: setTimeout(() => { acquire(pt); paint(); }, 250) };
@@ -547,7 +663,8 @@ cv.addEventListener('pointerdown', (e) => {
   const p = toCell(e), start = { x: e.clientX, y: e.clientY };
   if (e.button === 2 && chain) { endChain(); return; }
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
-  if (ui.sitePick) { const pc = parcelAt(p); if (pc) findSite(pc.id); else toast('Click inside a parcel to use it as the lot'); return; }
+  if (ui.axesPick) { axesClick(p); return; }
+  if (ui.sitePick) { const pc = parcelAt(p), sk = Object.keys(siteSt.data?.sources || {}).find((k) => k.endsWith(':parcels'))?.split(':')[0] || null; if (pc) findSite(pc.id, sk); else toast('Click inside a parcel to use it as the lot'); return; }
   if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; setState('drag:site'); return; }
   if (L().head < hist.branch(L()).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
@@ -639,6 +756,7 @@ cv.addEventListener('pointermove', (e) => {
     ui.rounds = roundHandles(); paint(); return;
   }
   ui.numAt = [toCell(e).x, toCell(e).y];
+  if (!drag && ui.axesPick) { axesHover(toCell(e)); return; }
   if (!drag) {
     const p = toCell(e), h = ui.in3d ? null : hoverHint(p), was = ui.hover;
     ui.hover = h; if (!chain) setState(h ? 'hover' : 'idle'); cv.style.cursor = cursorFor();
@@ -755,10 +873,10 @@ function chainPreview(e) {
   if (nw.tangent) ui.snap = { ...b, label: (b.label ? b.label + ' · ' : '') + 'tangent' };
   previewOp(chain.op);
 }
-function endChain() { chain = null; ui.chain = null; preview = null; ui.snap = null; ui.refs = null; ui.numeric = null; lockDir = null; setState('idle'); recompute({ keepForks: true }); }
+function endChain() { ui.dirPick = 0; chain = null; ui.chain = null; preview = null; ui.snap = null; ui.refs = null; ui.numeric = null; lockDir = null; setState('idle'); recompute({ keepForks: true }); }
 // commit one wall of the chain ending at b; close the chain if it landed on a wall or back at its start
 function chainCommit(op, snapKind) {
-  const b = [op.x2, op.y2];
+  const b = [op.x2, op.y2]; ui.dirPick = 0;
   preview = null; commit(op); acquire(b);
   const done = snapKind === 'end' || snapKind === 'on' || snapKind === 'perp' || dist(b, chain.first) < JOIN_EPS;
   if (done) { endChain(); ui.selSet.clear(); ui.selSet.add(op.id); recompute({ keepForks: true }); return; }
@@ -939,7 +1057,7 @@ function applyNumeric() {
   if (!v) { toast('Type a length like 12, 12\'6, 150", 3.2m (add <45 for an angle)'); paint(); return; }
   if (kind === 'Length') {
     const from = chain ? chain.a : drag.a, toward = ui.snap ? [ui.snap.x, ui.snap.y] : [from[0] + 1, from[1]];
-    const b = atLength(from, toward, v.inches, v.angle);
+    const b = atLength(from, toward, v.inches, v.angle, ui.cs);
     if (chain) { const nw = newWallOp(chain.id, chain.a, b, ui.tool === 'arc', chain.into); chainCommit(nw.op, 'typed'); return; }
     const nw = newWallOp(drag.id, drag.a, b, ui.tool === 'arc', drag.into); drag = null; preview = null; ui.snap = null; ui.refs = null; setState('idle');
     ui.selSet.clear(); ui.selSet.add(nw.op.id); commit(nw.op); return;
@@ -963,6 +1081,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'Space' && ui.numeric == null) { spaceDown = true; e.preventDefault(); return; }
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
   if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; doUndo(); return; }
   if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn)].filter((id) => !entity(id).hide)); return; }
@@ -987,6 +1106,9 @@ window.addEventListener('keydown', (e) => {
     ui.cycle = null; selectIds([]); return;
   }
   if (e.key === 'Enter' && chain) { endChain(); return; }
+  if (e.key === 'Tab' && chain && ui.snap?.alt > 1) {   // while drawing: the next of several directions a hair apart
+    e.preventDefault(); ui.dirPick = (ui.dirPick || 0) + 1; if (lastMove) chainPreview(lastMove); return;
+  }
   if (e.key === 'Tab') {      // cycle what is under the pointer
     const c = ui.cycle; if (!c || c.list.length < 2) return;
     e.preventDefault(); c.i = (c.i + 1) % c.list.length; const top = c.list[c.i];
@@ -1002,12 +1124,18 @@ window.addEventListener('keydown', (e) => {
   if (k === 's' && ui.sel && state.walls[ui.sel]) { const w = state.walls[ui.sel], at = ui.numAt ? frame(w).along(ui.numAt) : null, F = frame(w); run(splitOp(state, ui.sel, at != null && at > 0.5 && at < F.L - 0.5 && closest(centerline(w), ui.numAt).d < 2 ? Math.round(at * 2) / 2 : null)); }
   if (k === 'o' && ui.sel && state.walls[ui.sel]) { ui.numPrompt = 'Offset'; ui.numeric = ''; toast('Type the offset distance, then Enter (negative for the other side)'); paint(); }
   if (k === 'l') toggleFlag('lock');
+  if (k === 'g' && !mod) { toggleAxesPanel(); return; }
   if (k === 'h') { if (e.shiftKey) showAll(); else toggleFlag('hide'); }
   if (e.key === '3') toggle3D();
   if (k === 'f') doFork();
   const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   if (arrows[e.key] && ui.selSet.size) {
     e.preventDefault(); const [dx, dy] = arrows[e.key];
+    const ids0 = selIds(), cs = ui.cs;
+    if (cs && !cs.plan && !cs.free && ids0.length && ids0.every((id) => state.walls[id])) {   // nudge along the construction axes
+      const m = [cs.u[0] * dx + cs.v[0] * dy, cs.u[1] * dx + cs.v[1] * dy].map((x) => Math.round(x * 1e6) / 1e6);
+      run(moveOp(state, ids0, m[0], m[1]), false); return;
+    }
     if (ui.selSet.size > 1) { run(moveOp(state, selIds(), dx, dy), false); return; }
     const f = state.furn[ui.sel], w = state.walls[ui.sel], od = state.doors[ui.sel] || state.wins[ui.sel];
     if (ui.sel && locked(state, ui.sel)) { toast('Locked. Press L to unlock it.'); return; }
@@ -1200,13 +1328,13 @@ function sitePanel() {
   const box = `<div class="row site-q"><input id="siteQ" type="text" placeholder="Address, parcel ID or lat, lon" value="${esc(busy || d?.query.text || '')}" ${busy ? 'disabled' : ''}><button id="siteGo" ${busy ? 'disabled' : ''}>${busy ? 'Looking…' : 'Find'}</button></div>`;
   if (busy) return box + '<p class="muted">Looking up the lot, the buildings around it and the streets. The county and OpenStreetMap can take up to half a minute.</p>';
   let h = box + (ui.siteErr ? `<p class="site-err">${esc(ui.siteErr)}</p>` : '');
-  if (!d) return h + '<p class="muted">Find a real lot. Franklin and Hamilton Counties, Ohio (Columbus, Cincinnati) have parcels, building heights and pavement; anywhere else gets buildings and streets from OpenStreetMap.</p>';
+  if (!d) return h + '<div class="row opts"><button id="siteMap">Browse the map</button></div><p class="muted">Find a real lot. Lots are on the map for Franklin and Hamilton Counties, Ohio (Columbus, Cincinnati, with building heights and pavement), Cook County, Illinois (Chicago) and Harris County, Texas (Houston); anywhere else gets buildings and streets from OpenStreetMap.</p>';
   const L = d.lot, hb = d.summary.heights || {};
   const hTxt = ['measured', 'estimated', 'tagged', 'storeys', 'assumed'].filter((k) => hb[k]).map((k) => `${hb[k]} ${k === 'storeys' ? 'from storeys' : k}`).join(' · ');
   h += L ? `<div class="site-lot"><b>Lot ${esc(L.id)}</b><span>${esc(L.address || '')}</span><span>${fmt(L.area_m2)} m² · ${fmt(L.area_m2 * 10.7639)} sf${L.stated_acres ? ` · ${L.stated_acres.toFixed(3)} ac on record` : ''}</span><span class="muted">${esc(L.use || '')} · ${esc(L.basis)}</span></div>`
          : `<div class="site-lot"><b>No lot line</b><span>${esc(d.query.matched || '')}</span></div>`;
   h += `<ul class="rooms"><li><span>Buildings</span><b>${d.summary.buildings}</b></li><li class="sub"><span>${hTxt}</span></li><li><span>Streets · walks</span><b>${d.summary.roads} · ${d.summary.walks}</b></li>${d.summary.surfaces ? `<li><span>Mapped pavement areas</span><b>${d.summary.surfaces}</b></li>` : ''}<li><span>Parcels</span><b>${d.summary.parcels}</b></li></ul>`;
-  h += `<div class="row opts site-act"><button id="siteFit">Fit the site</button><button id="siteMove" class="${ui.siteMove ? 'on' : ''}">${ui.siteMove ? 'Done moving' : 'Move the plan'}</button><button id="sitePick" class="${ui.sitePick ? 'on' : ''}">${ui.sitePick ? 'Click a parcel…' : 'Other lot'}</button><button id="siteClear">Remove</button></div>`;
+  h += `<div class="row opts site-act"><button id="siteFit">Fit the site</button><button id="siteMove" class="${ui.siteMove ? 'on' : ''}">${ui.siteMove ? 'Done moving' : 'Move the plan'}</button><button id="siteMap">Map</button><button id="sitePick" class="${ui.sitePick ? 'on' : ''}">${ui.sitePick ? 'Click a parcel…' : 'Next door'}</button><button id="siteClear">Remove</button></div>`;
   const notes = [...d.warnings, ...(ui.siteGeo?.notes || [])];
   if (notes.length) h += `<ul class="site-warn">${notes.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
   h += `<details class="site-src"><summary>Sources</summary><ul>${Object.values(d.sources).map((s) => `<li><b>${esc(s.name)}</b><small>${esc(s.licence)}${s.via ? ' · via ' + esc(s.via) : ''} · ${esc(s.accuracy)}</small></li>`).join('')}</ul><p class="muted">Heights: measured = county roof height; from storeys = storeys × ${d.assumptions.storey_m} m; assumed = no data (dashed outline, marked *). ${d.summary.surfaces ? 'Pavement, sidewalks and parking are the county’s mapped areas.' : 'Street widths are estimates' + (d.summary.pavement_edges ? '; the solid grey lines are the county’s real pavement edges.' : '.')}${d.origin.tz ? ` Sun: ${esc(d.origin.tz)} (${esc(d.origin.tz_basis || '')}).` : ''}</p></details>`;
@@ -1219,6 +1347,7 @@ function wireSitePanel() {
   q.onkeydown = (e) => { if (e.key === 'Enter') findSite(q.value); e.stopPropagation(); };
   const on = (id, f) => { if ($(id)) $(id).onclick = f; };
   on('siteFit', () => { fitSite(); paint(); });
+  on('siteMap', () => openMap());
   on('siteMove', () => { ui.siteMove = !ui.siteMove; ui.sitePick = false; renderPanel(); });
   on('sitePick', () => { ui.sitePick = !ui.sitePick; ui.siteMove = false; renderPanel(); paint(); });
   on('siteClear', () => { ui.siteMove = ui.sitePick = false; siteOp({ t: 'clearSite', label: 'Removed the site' }); fit(); paint(); });
@@ -1586,7 +1715,9 @@ recompute(); fit(); paint();
 {
   const go = () => { const v = $('startQ').value.trim(); if (v) findSite(v); };
   $('startGo').onclick = go;
+  $('startMap').onclick = () => openMap();
+  $('bAxes').onclick = () => toggleAxesPanel();
   $('startQ').onkeydown = (e) => { if (e.key === 'Enter') go(); e.stopPropagation(); };
 }
-window.__rg = { lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
+window.__rg = { openMap, ax, setAxes, chooseMode, toggleAxesPanel, refreshAxes, lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
   toScreen: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + view.ox + x * view.scale, r.top + view.oy + y * view.scale]; } };

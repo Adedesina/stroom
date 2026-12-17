@@ -55,3 +55,31 @@ def geocode(q):
     if errors:
         raise SourceError('; '.join(errors))
     return None
+
+
+def candidates(q, n=6):
+    """Up to n places that match the text, best first, each with where it is: the person chooses, nothing is guessed.
+    US addresses from the Census geocoder (exact address matches), then places from Nominatim (towns, streets, landmarks)."""
+    ll = parse_latlon(q)
+    if ll:
+        return [{'lat': ll[0], 'lon': ll[1], 'label': f'{ll[0]:.6f}, {ll[1]:.6f}', 'kind': 'coordinates', 'geocoder': 'typed coordinates'}]
+    out, errors = [], []
+    try:
+        d = get_json(CENSUS.replace('/geographies/', '/locations/'), {'address': q, 'benchmark': 'Public_AR_Current', 'format': 'json'}, timeout=15, retries=0)
+        for x in (d.get('result', {}).get('addressMatches') or [])[:n]:
+            out.append({'lat': x['coordinates']['y'], 'lon': x['coordinates']['x'], 'label': x['matchedAddress'], 'kind': 'address', 'geocoder': 'US Census Bureau geocoder'})
+    except SourceError as e:
+        errors.append(f'census: {e}')
+    if len(out) < n:
+        try:
+            d = get_json(NOMINATIM, {'q': q, 'format': 'jsonv2', 'limit': n, 'addressdetails': 0}, timeout=12, retries=0)
+            for x in d or []:
+                lat, lon = float(x['lat']), float(x['lon'])
+                if any(abs(lat - o['lat']) < 2e-4 and abs(lon - o['lon']) < 2e-4 for o in out):
+                    continue
+                out.append({'lat': lat, 'lon': lon, 'label': x.get('display_name'), 'kind': x.get('type') or 'place', 'geocoder': 'OpenStreetMap Nominatim'})
+        except SourceError as e:
+            errors.append(f'nominatim: {e}')
+    if not out and errors:
+        raise SourceError('; '.join(errors))
+    return out[:n]

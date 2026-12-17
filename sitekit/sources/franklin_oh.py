@@ -27,9 +27,25 @@ SOURCES = {
     'address': {'name': 'Franklin County LBRS address locator', 'url': LOCATOR, 'licence': 'public record', 'accuracy': 'address points on the building'},
 }
 
+# Vacant land in Ohio's land-use classification (the same codes statewide). Verified 17 Dec 2026 against Franklin County's
+# own class descriptions: 100 and 110 agricultural vacant land, 300 industrial vacant land, 400 commercial vacant land,
+# 500 residential vacant land.
+VACANT = {100, 110, 300, 400, 500}
+VACANT_BASIS = 'Ohio land-use class 100/110/300/400/500 (vacant land) on the county record'
+
+
+def is_vacant(code):
+    try:
+        return int(str(code).strip()) in VACANT
+    except (TypeError, ValueError):
+        return False
+
+
+BOX = (39.75, -83.26, 40.16, -82.75)     # (south, west, north, east): roughly the county, for the map and for points with no county code
+
 
 def covers(lat, lon):
-    return 39.75 <= lat <= 40.16 and -83.26 <= lon <= -82.75
+    return BOX[0] <= lat <= BOX[2] and BOX[1] <= lon <= BOX[3]
 
 
 def _q(layer, params):
@@ -65,7 +81,8 @@ def parcel_by_id(pid):
 def parcel(f):
     p = f['properties']
     return {'geometry': f['geometry'], 'id': p.get('PARCELID'), 'address': p.get('SITEADDRESS'), 'acres': p.get('ACRES'),
-            'use': f"{p.get('CLASSCD')} {(p.get('CLASSDSCRP') or '').title()}".strip(), 'floors': p.get('FLOORCOUNT')}
+            'use': f"{p.get('CLASSCD')} {(p.get('CLASSDSCRP') or '').title()}".strip(), 'floors': p.get('FLOORCOUNT'),
+            'vacant': is_vacant(p.get('CLASSCD')), 'vacant_basis': VACANT_BASIS}
 
 
 def building(f):
@@ -95,3 +112,9 @@ def context(bbox, layer_kind):
         c = ex.submit(_q, PAVEMENT, {**_env(bbox), 'outFields': 'OBJECTID,Layer,Type'})
         return {'parcels': [parcel(f) for f in a.result()], 'buildings': [building(f) for f in b.result()],
                 'edges': [edge(f, layer_kind) for f in c.result()], 'surfaces': []}
+
+
+def parcels_in(bbox):
+    """Every parcel in a box, light (for the map): the same common terms."""
+    from .arcgis import query, env
+    return [parcel(f) for f in query(PARCELS, {**env(bbox), 'outFields': PARCEL_FIELDS}, pages=3, page_size=1000)]

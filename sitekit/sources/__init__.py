@@ -2,9 +2,14 @@
 national parcel map in the US, so each place gets an adapter. Each adapter translates its own field names into the
 same common terms (see franklin_oh.py for the full set of functions), so normalize.py never sees a county's fields.
 OpenStreetMap is the worldwide fallback for buildings, roads and sidewalks. Add a county: write an adapter, list it here."""
-from . import franklin_oh, hamilton_oh
+from . import franklin_oh, hamilton_oh, cook_il, harris_tx
 
-PARCEL_SOURCES = [franklin_oh, hamilton_oh]
+PARCEL_SOURCES = [franklin_oh, hamilton_oh, cook_il, harris_tx]
+BY_KEY = {s.__name__.split('.')[-1]: s for s in PARCEL_SOURCES}
+
+
+def source_at(lat, lon):
+    return next((s for s in PARCEL_SOURCES if s.covers(lat, lon)), None)
 
 
 def parcel_source_for(fips, lat, lon):
