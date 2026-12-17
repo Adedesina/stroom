@@ -15,3 +15,12 @@ Not scheduled. Each line: the idea, why, where it would live.
   rounded rect (same convex-lens profile as the SVG map). In the planner nearly everything behind a panel is one of those canvases.
 - **Limits:** cannot bend plain page text/DOM (e.g. the front page header over scrolling content); those keep the look-alike.
   Needs a way to test in Safari (the owner uses Safari; the dev browser here is Chromium). Check `docs/reuse.md` first: does a library already do this?
+
+## Render language: "study model" (owner direction 2026-12-17; dot-matrix rejected)
+- References the owner sent: pale massing + ONE saturated subject colour, crisp ink outlines, soft cast shadows on paper (cobalt axon, crimson villa),
+  blueprint exploded axon, section axon with black poché and a teal-washed interior, warm white + timber process-strip (Lotus), plan with black poché,
+  long soft shadows and topographic contour lines, single-colour halftone print.
+- Built on branch `look/study-model` (NOT on main): looks (Cobalt, Crimson, Timber, Blueprint, Mono), ink outlines, soft shadows, black section poché on the 4 ft cut,
+  base slab, one-click exploded axon (floor / furniture / walls, dashed guides, labels), PNG render export.
+- Next: (1) 2D plan in the same language (black poché walls, soft shadows, contour-line paper); (2) process strip from branch history
+  ("01 Massing, 02 Dividing …" = Stroom's op steps); (3) section cut line with live section view; (4) contrast / colour controls; (5) entourage (people, trees).

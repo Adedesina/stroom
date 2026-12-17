@@ -26,6 +26,7 @@
     <i class="sep"></i>
     <button class="seg" id="b3d" title="2.5D cutaway (3)">3D</button>
     <button class="seg" id="bCut" hidden title="Cut walls at 4 ft">Cut at 4 ft</button>
+
   </div>
 
   <div class="float tr">
@@ -61,6 +62,25 @@
     <input id="sunT" type="range" min="300" max="1200" step="10" value="540" aria-label="Time of day">
     <b id="sunLab"></b><span id="sunInfo" class="mut"></span>
     <button id="sunPlay" class="ghostbtn">Play the day</button>
+  </div>
+
+  <div class="float sty" id="sty" hidden aria-label="Drawing style">
+  <label>Style<select id="stStyle"></select></label>
+  <label>Detail<select id="stDetail"></select></label>
+  <label>Ink<input type="color" id="stInk"></label>
+  <label>Paper<input type="color" id="stPaper"></label>
+  <label>Lines<input type="range" id="stLine" min="50" max="200"></label>
+  <label>Hatch<input type="range" id="stHatch" min="0" max="100"></label>
+  <label>Shadows<input type="checkbox" id="stShadow"></label>
+  <label id="stSecRow" hidden>Section<input type="checkbox" id="stSecOn"></label>
+  <label id="stSec2" hidden>Cut line<input type="range" id="stSec" min="5" max="95" value="50"></label>
+  <button class="seg" id="stReset">Reset</button>
+</div>
+<div class="float rbar" id="rbar" aria-label="Render">
+    <button class="seg" id="bSheet" title="Presentation sheet (2D)">Sheet</button>
+    <button class="seg" id="bStyle" hidden title="Drawing style, ink, paper, detail">Style</button>
+    <button class="seg" id="bExp" hidden title="Exploded axonometric">Explode</button>
+    <button class="seg" id="bShot" title="Save a PNG render">Render</button>
   </div>
 
   <div class="float time" aria-label="History">
