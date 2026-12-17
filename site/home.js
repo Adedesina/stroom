@@ -20,7 +20,8 @@ function place() {
 function chips(i, { hit }) {
   const show = { win: i >= 0, bed: i >= 1, sun: i >= 2 && i !== 4, eye: i === 3, fix: i >= 4 };
   for (const [k, c] of Object.entries(C)) c.style.opacity = show[k] ? 1 : 0;
-  C.eye.className = 'chip hot'; C.sun.className = 'chip sun'; C.fix.className = 'chip' + (i === 5 ? ' ok' : '');
+  // classList, not className: className would wipe the glass classes glass.js put on the chips
+  C.eye.classList.add('hot'); C.sun.classList.add('sun'); C.fix.classList.toggle('ok', i === 5);
   C.fix.textContent = i === 5 ? 'clear · sun behind the sleeper' : 'turn 180°, back to the wall';
 }
 place(); addEventListener('resize', place);
