@@ -61,6 +61,7 @@ def main():
             shutil.copytree(f, OUT / f.name, ignore=shutil.ignore_patterns(".DS_Store"))
         else:
             shutil.copyfile(f, OUT / f.name)
+    shutil.copyfile(ROOT / "src/glass.js", OUT / "glass.js")  # shared with the planner (src/glass.js)
     (OUT / "updates").mkdir()
     (OUT / "updates/index.html").write_text(updates_page())
     app = OUT / "app"

@@ -32,10 +32,17 @@
     <div id="status" class="st"><span id="unitHeader" class="unit"></span><span id="hud" class="hud"></span></div>
     <div class="acts">
       <button class="ic" id="bUndo" title="Undo (Cmd+Z)" aria-label="Undo"><svg viewBox="0 0 20 20"><path d="M7 5L3 9l4 4M3 9h9a5 5 0 0 1 0 10h-2"/></svg></button>
+      <button class="ic" id="bRedo" title="Redo (Shift+Cmd+Z)" aria-label="Redo"><svg viewBox="0 0 20 20"><path d="M13 5l4 4-4 4M17 9H8a5 5 0 0 0 0 10h2"/></svg></button>
       <button class="ic" id="bFit" title="Fit the plan" aria-label="Fit the plan"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
       <button class="ic" id="bImport" title="Open a Stroom file" aria-label="Open a Stroom file"><svg viewBox="0 0 20 20"><path d="M10 13V3M6 7l4-4 4 4M3 13v4h14v-4"/></svg></button><input id="file" type="file" accept=".json" hidden>
       <button class="pill" id="bExport" title="Download the design graph">Export</button>
     </div>
+  </div>
+
+  <div class="float tools" role="toolbar" aria-label="Tools">
+    <button class="ic tool on" data-tool="select" title="Select and move (V). Swipe across a room to split it." aria-label="Select"><svg viewBox="0 0 20 20"><path d="M5 3l10 6-4.5 1.5L8.5 15z"/></svg><kbd>V</kbd></button>
+    <button class="ic tool" data-tool="wall" title="Draw a wall (W). Click, click, click to chain walls; Esc, Enter or a double-click ends. Or drag for one wall. Snaps to ends, onto walls, 15° angles and the grid. Shift: no angle snap." aria-label="Wall"><svg viewBox="0 0 20 20"><path d="M3 15L15 3"/><path d="M5 17L17 5"/></svg><kbd>W</kbd></button>
+    <button class="ic tool" data-tool="arc" title="Draw a curved wall (A). Started from a wall end it leaves tangent, with no kink; press A mid-chain for a tangent arc. Drag the diamond afterwards to change the curve." aria-label="Curved wall"><svg viewBox="0 0 20 20"><path d="M3 16C3 8 8 3 16 3"/><path d="M6 17C6 10 10 6 17 6"/></svg><kbd>A</kbd></button>
   </div>
 
   <aside class="float tray" aria-label="Furniture">
@@ -65,11 +72,12 @@
 
   <div class="help lbl mut">
     <span class="shellTag">Test shell, not a real site · 32′ × 26′ · 6 in grid</span>
-    Swipe across a room to split it · drag walls and furniture · tap a door to flip it · double-click a wall for a door · R rotate · F fork · space-drag to pan
+    W wall, A curved wall: click, click to chain, Esc ends · drag an end to stretch · double-click a wall for a door, Alt for a window · drag doors along walls · R rotate · space-drag to pan
   </div>
   <div id="toast" class="toast"></div>
 
   <div class="pcOnly"><div><b>Stroom needs a computer</b><p>It's a planning tool you drive with a mouse and keyboard. Open this page on a laptop or desktop.</p><a href="/">About Stroom</a></div></div>
   <script type="module" src="src/app.js"></script>
+  <script type="module">import { glass } from "./src/glass.js"; document.querySelectorAll(".float").forEach(e => { e.classList.add("glass"); glass(e); });</script>
 </body>
 </html>

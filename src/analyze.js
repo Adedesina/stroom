@@ -3,26 +3,23 @@
 import { RULES, CELL_FT, cellsFor } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
+import { isAxis, centerline, solveWalls, pathLength, closest, wallT, shellWalls, JOIN_EPS } from './walls.js';
+import { openingGeom, doorShape, facetPiece, polyHitsRect } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 
 // ---------- doors ----------
 export function entryDoor(s) {
   const { w: W, h: H, entry: e } = s.shell;
   const m = { N: [false, 0, 1], S: [false, H, -1], W: [true, 0, 1], E: [true, W, -1] }[e.side];
-  return finishDoor({ id: 'entry', entry: true, v: m[0], c: m[1], lo: e.at, hi: e.at + e.width, swing: m[2], hinge: 0, width: e.width, valid: true });
+  const g = { id: 'entry', kind: 'entry', entry: true, v: m[0], c: m[1], lo: e.at, hi: e.at + e.width, swing: m[2], hinge: 0, width: e.width, valid: true };
+  const a = g.v ? [g.c, g.lo] : [g.lo, g.c], b = g.v ? [g.c, g.hi] : [g.hi, g.c];
+  g.P = [a, b]; g.mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; g.n = g.v ? [1, 0] : [0, 1];
+  return doorShape(g, a, b, g.v ? [g.swing, 0] : [0, g.swing]);
 }
 
-export function doorGeom(s, d) {
-  const w = s.walls[d.wall]; if (!w) return null;
-  const r = wallRange(w), lo = r.lo + d.at, hi = lo + d.width;
-  return finishDoor({ id: d.id, v: r.v, c: r.c, lo, hi, swing: d.swing, hinge: d.hinge, width: d.width, valid: d.at >= 0 && hi <= r.hi, wall: d.wall });
-}
-
-function finishDoor(g) {
-  const a = g.swing > 0 ? g.c : g.c - g.width;
-  g.swingRect = g.v ? { x: a, y: g.lo, w: g.width, h: g.hi - g.lo } : { x: g.lo, y: a, w: g.hi - g.lo, h: g.width };
-  return g;
-}
+// doors and windows on any wall (openings.js); null if the host wall is gone
+export const doorGeom = (s, d) => openingGeom(s, d, 'door');
+export const winGeom = (s, d) => openingGeom(s, d, 'window');
 
 // ---------- helpers ----------
 function prefix2(cols, rows, get) {
@@ -40,17 +37,6 @@ function prefix2(cols, rows, get) {
 const hits = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 const bbox = (a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; };
 
-// segment p->q crosses axis segment (strictly)
-function segCross(px, py, qx, qy, v, c, lo, hi) {
-  if (v) {
-    if ((px - c) * (qx - c) >= 0) return false;
-    const t = (c - px) / (qx - px), y = py + t * (qy - py);
-    return y > lo && y < hi;
-  }
-  if ((py - c) * (qy - c) >= 0) return false;
-  const t = (c - py) / (qy - py), x = px + t * (qx - px);
-  return x > lo && x < hi;
-}
 function segRect(px, py, qx, qy, R) {
   let t0 = 0, t1 = 1; const dx = qx - px, dy = qy - py;
   for (const [p, q] of [[-dx, px - R.x], [dx, R.x + R.w - px], [-dy, py - R.y], [dy, R.y + R.h - py]]) {
@@ -73,10 +59,62 @@ export function analyze(s, opts = {}) {
     else { if (c < 0 || c > H) return; hi = Math.min(W, hi); for (let i = lo; i < hi; i++) hE[c * W + i] = val; }
   };
   const walls = Object.values(s.walls);
-  for (const w of walls) { const r = wallRange(w); setSeg(r.v, r.c, r.lo, r.hi, 1); }
+  // square walls block the grid edges they sit on; angled and curved walls block every grid edge their path crosses
+  const block = (k, arr) => { if (arr[k] === 0) arr[k] = 1; };
+  const blockSeg = (a, b) => rasterSeg(a, b, block);
+  // An angled or curved wall facet a-b separates two neighbouring cells when their centres lie on opposite sides of it
+  // (a centre exactly on the line counts as the left side, so nothing leaks and no one-cell pockets are made) and the
+  // line between the centres meets the facet itself. Then the grid edge between those cells is set.
+  function rasterSeg(a, b, set) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; if (L2 < 1e-12) return;
+    const sd = (x, y) => dx * (y - a[1]) - dy * (x - a[0]), side = (v) => (v >= -1e-9 ? 1 : -1);
+    const cut = (px, py, qx, qy) => {
+      const sp = sd(px, py), sq = sd(qx, qy); if (side(sp) === side(sq)) return false;
+      const t = sp / (sp - sq), cx = px + (qx - px) * t, cy = py + (qy - py) * t, u = ((cx - a[0]) * dx + (cy - a[1]) * dy) / L2;
+      return u >= -1e-9 && u <= 1 + 1e-9;
+    };
+    const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+    for (let i = Math.max(1, Math.ceil(x0 - 0.5)); i <= Math.min(W - 1, Math.floor(x1 + 0.5)); i++)
+      for (let j = Math.max(0, Math.floor(y0 - 0.5)); j <= Math.min(H - 1, Math.floor(y1 + 0.5)); j++)
+        if (cut(i - 0.5, j + 0.5, i + 0.5, j + 0.5)) set(i * H + j, vE);
+    for (let j = Math.max(1, Math.ceil(y0 - 0.5)); j <= Math.min(H - 1, Math.floor(y1 + 0.5)); j++)
+      for (let i = Math.max(0, Math.floor(x0 - 0.5)); i <= Math.min(W - 1, Math.floor(x1 + 0.5)); i++)
+        if (cut(i + 0.5, j - 0.5, i + 0.5, j + 0.5)) set(j * W + i, hE);
+  }
+  for (const w of walls) {
+    if (isAxis(w)) { const r = wallRange(w); setSeg(r.v, r.c, r.lo, r.hi, 1); }
+    else { const P = reachJoins(w); for (let k = 1; k < P.length; k++) blockSeg(P[k - 1], P[k]); }
+  }
+  // An end drawn to another wall's face (inside its thickness) is run on to that wall's centreline, as walls.js does
+  // for the drawing, so no slot is left between them for a room to leak through.
+  function reachJoins(w) {
+    const P = centerline(w).map((q) => q.slice()), n = P.length;
+    const hosts = [...shellWalls(s.shell), ...walls].filter((o) => o.id !== w.id).map((o) => ({ P: centerline(o), t: wallT(o) }));
+    for (const e of [0, 1]) {
+      const p = e ? P[n - 1] : P[0], q = e ? P[n - 2] : P[1], L = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, d = [(p[0] - q[0]) / L, (p[1] - q[1]) / L];
+      let ext = 0;
+      for (const h of hosts) {
+        const c = closest(h.P, p); if (c.d > h.t / 2 + JOIN_EPS || c.d < 1e-9) continue;
+        const a0 = h.P[c.seg], b0 = h.P[c.seg + 1], ev = [b0[0] - a0[0], b0[1] - a0[1]], den = d[0] * ev[1] - d[1] * ev[0]; if (Math.abs(den) < 1e-9) continue;
+        const k = ((a0[0] - p[0]) * ev[1] - (a0[1] - p[1]) * ev[0]) / den;
+        if (k > 0 && k <= h.t / 2 + JOIN_EPS + 1e-6) ext = Math.max(ext, k);
+      }
+      if (ext) { p[0] += d[0] * ext; p[1] += d[1] * ext; }
+    }
+    return P;
+  }
   const doors = [entryDoor(s)];
   for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
-  for (const g of doors) if (g.valid) setSeg(g.v, g.c, g.lo, g.hi, 2);
+  const wins = [];
+  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
+  // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
+  // on an angled or curved wall every edge its stretch of the path crosses
+  const force = (k, arr) => { arr[k] = 2; };
+  for (const g of doors) {
+    if (!g.valid) continue;
+    if (g.v != null && g.c === Math.round(g.c)) { const lo = Math.round(g.lo), hi = Math.round(g.hi); setSeg(g.v, g.c, lo, Math.max(hi, lo + 1), 2); }
+    else for (let k = 1; k < g.Pg.length; k++) rasterSeg(g.Pg[k - 1], g.Pg[k], force);
+  }
 
   // ---- rooms by flood fill ----
   const roomOf = new Int16Array(N).fill(-1), rooms = [];
@@ -147,18 +185,21 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- door graph & sealed rooms ----
-  const cellAcross = (g, t) => {
-    // cells on both sides of door edge position t along the door
-    if (g.v) return [g.c - 1 >= 0 ? t * W + g.c - 1 : -1, g.c < W ? t * W + g.c : -1];
-    return [g.c - 1 >= 0 ? (g.c - 1) * W + t : -1, g.c < H ? g.c * W + t : -1];
-  };
+  // which rooms a door joins: the cells just either side of it, every half cell along it
+  const cellAt = (x, y) => { const i = Math.floor(x), j = Math.floor(y); return i >= 0 && j >= 0 && i < W && j < H ? j * W + i : -1; };
   const adj = rooms.map(() => new Set());
   let entryRoom = -1;
   for (const g of doors) {
     if (!g.valid) continue;
-    for (let t = g.lo; t < g.hi; t++) {
-      const [a, b] = cellAcross(g, t);
-      if (g.entry) { const inside = a >= 0 ? a : b; if (inside >= 0) entryRoom = roomOf[inside]; continue; }
+    if (g.entry) {
+      for (let t = g.lo; t < g.hi; t++) { const c = g.v ? cellAt(g.c === 0 ? 0.5 : g.c - 0.5, t + 0.5) : cellAt(t + 0.5, g.c === 0 ? 0.5 : g.c - 0.5); if (c >= 0) entryRoom = roomOf[c]; }
+      continue;
+    }
+    const L = pathLength(g.P), n = Math.max(2, Math.ceil(L * 2)), k = g.v != null ? 0.5 : Math.max(0.75, g.t / 2 + 0.5);
+    for (let i = 0; i <= n; i++) {
+      const u = Math.min(L - 0.25, Math.max(0.25, (L * i) / n)); let acc = 0, q = g.P[0];
+      for (let m = 1; m < g.P.length; m++) { const l = Math.hypot(g.P[m][0] - g.P[m - 1][0], g.P[m][1] - g.P[m - 1][1]); if (acc + l >= u) { const f = (u - acc) / (l || 1); q = [g.P[m - 1][0] + (g.P[m][0] - g.P[m - 1][0]) * f, g.P[m - 1][1] + (g.P[m][1] - g.P[m - 1][1]) * f]; break; } acc += l; }
+      const a = cellAt(q[0] + g.n[0] * k, q[1] + g.n[1] * k), b = cellAt(q[0] - g.n[0] * k, q[1] - g.n[1] * k);
       if (a >= 0 && b >= 0 && roomOf[a] !== roomOf[b]) { adj[roomOf[a]].add(roomOf[b]); adj[roomOf[b]].add(roomOf[a]); }
     }
   }
@@ -171,9 +212,8 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- clearance zones ----
-  const swingRects = doors.filter((g) => g.valid).map((g) => g.swingRect);
   furn.forEach((p, k) => {
-    for (const g of doors) if (g.valid && hits(p.fp, g.swingRect)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
@@ -257,16 +297,20 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- sightlines ----
-  const solids = [];
+  // walls block sight except where a door or a window is (glass is see-through, so it lets sun through too)
+  const gsolids = [];
   for (const w of walls) {
-    const r = wallRange(w);
-    const gaps = doors.filter((g) => g.valid && g.wall === w.id).map((g) => [g.lo, g.hi]).sort((a, b) => a[0] - b[0]);
-    let cur = r.lo;
-    for (const [a, b] of gaps) { if (a > cur) solids.push({ v: r.v, c: r.c, lo: cur, hi: a }); cur = Math.max(cur, b); }
-    if (cur < r.hi) solids.push({ v: r.v, c: r.c, lo: cur, hi: r.hi });
+    const P = centerline(w), L = pathLength(P);
+    const gaps = [...doors, ...wins].filter((g) => g.valid && g.wall === w.id).map((g) => [g.s0, g.s1]).sort((a, b) => a[0] - b[0]);
+    let cur = 0; const keep = [];
+    for (const [a, b] of gaps) { if (a > cur) keep.push([cur, a]); cur = Math.max(cur, b); }
+    if (cur < L) keep.push([cur, L]);
+    for (const [a, b] of keep) { const Q = facetPiece(P, a, b); for (let k = 1; k < Q.length; k++) gsolids.push([Q[k - 1], Q[k]]); }
   }
   const tall = furn.filter((p) => p.def.h >= 60).map((p) => p.fp);
-  const visible = (ax, ay, bx, by) => !solids.some((sg) => segCross(ax, ay, bx, by, sg.v, sg.c, sg.lo, sg.hi)) && !tall.some((R) => segRect(ax, ay, bx, by, R));
+  const crossG = (ax, ay, bx, by, [p, q]) => { const r = [bx - ax, by - ay], t2 = [q[0] - p[0], q[1] - p[1]], den = r[0] * t2[1] - r[1] * t2[0]; if (Math.abs(den) < 1e-12) return false;
+    const t = ((p[0] - ax) * t2[1] - (p[1] - ay) * t2[0]) / den, u = ((p[0] - ax) * r[1] - (p[1] - ay) * r[0]) / den; return t > 0 && t < 1 && u >= 0 && u <= 1; };
+  const visible = (ax, ay, bx, by) => !gsolids.some((g) => crossG(ax, ay, bx, by, g)) && !tall.some((R) => segRect(ax, ay, bx, by, R));
   const en = doors[0];
   const eye = en.v ? { x: en.c + (en.swing > 0 ? 1 : -1), y: (en.lo + en.hi) / 2 } : { x: (en.lo + en.hi) / 2, y: en.c + (en.swing > 0 ? 1 : -1) };
   const rays = [];
@@ -391,7 +435,8 @@ export function analyze(s, opts = {}) {
   labelRooms(rooms, roomOf, occ, W, H);
   const hard = checks.filter((c) => c.level === 'hard').length, soft = checks.length - hard;
   return {
-    W, H, vE, hE, roomOf, rooms, doors, furn, occ, checks, hard, soft, solids, rays, bathPath, pinch, day,
+    W, H, vE, hE, roomOf, rooms, doors, wins, furn, occ, checks, hard, soft, rays, bathPath, pinch, day,
+    get geo() { return this._geo || (this._geo = solveWalls(s, [...doors, ...wins])); },   // solved wall geometry, only when something draws it
     nav4, navWC, header, entryRoom, site, sunNow, sunCells,
     metrics: { gross, circulation, efficiency: (gross - circulation) / gross, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };

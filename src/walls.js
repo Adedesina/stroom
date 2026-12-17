@@ -1,0 +1,383 @@
+// walls.js: the wall junction engine (2026-12-17).
+//
+// Pipeline: authored wall (reference path + thickness + height + end settings)
+//   -> boundary (the path offset by half the thickness each side, square ends)
+//   -> junction detection (L where ends meet, T where an end meets a wall's body, X where two bodies cross)
+//   -> junction resolution (mitre or butt at L, trim at T and X; one wall always wins a shared area)
+//   -> evaluated geometry: one set of polygons per wall that never overlap another wall's, minus its openings.
+// The plan and the 3D view both draw from the evaluated geometry; the authored walls are never changed by it.
+//
+// Units: plan cells (1 cell = 6 in). Clipper2 (vendor/clipper2.js) does every boolean and offset in integers,
+// SCALE units per cell.
+import { Clipper, Path64, Paths64, Point64, FillRule, JoinType, EndType } from '../vendor/clipper2.js';
+
+export const CELL_IN = 6;
+export const SNAP_PX = 10;          // the cursor's snapping tolerance, in screen pixels (the app turns it into cells)
+export const GEO_EPS = 1e-3;        // numerical tolerance for geometry, in cells (0.006 in)
+export const JOIN_EPS = 0.02;       // a wall end within this of another wall (cells, ~1/8 in) is joined to it
+const AREA_EPS = 1e-4;              // polygons smaller than this (sq cells) are numerical slivers and are dropped
+const SCALE = 1e4;                  // Clipper integer units per cell
+export const DEF_T_IN = 4.5, SHELL_T_IN = 6, DEF_H_IN = 96;
+export const JOIN_MODES = ['auto', 'miter', 'butt', 'off'];
+
+export const wallT = (w) => (w.thick ?? DEF_T_IN) / CELL_IN;  // thickness in cells (w.thick is inches)
+export const wallH = (w) => w.height ?? DEF_H_IN;            // height in inches
+export const joinMode = (w, end) => (w.join && w.join[end]) || 'auto';
+export const isAxis = (w) => !w.bulge && (w.x1 === w.x2 || w.y1 === w.y2) && [w.x1, w.y1, w.x2, w.y2].every(Number.isInteger);
+
+// ---------- small vector helpers ----------
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
+const len = (a) => Math.hypot(a[0], a[1]), norm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l]; };
+const left = (d) => [-d[1], d[0]];
+export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+// ---------- reference path ----------
+// A straight wall is its two points. A curved wall is an arc through both ends whose sagitta (the bulge, in cells)
+// is measured to the left of start->end; it is faceted finely enough (<= 4 degrees a facet) for the plan and 3D.
+export function arcInfo(w) {
+  const a = [w.x1, w.y1], b = [w.x2, w.y2], s = w.bulge || 0, c = dist(a, b);
+  if (Math.abs(s) < GEO_EPS || c < GEO_EPS) return null;
+  const d = norm(sub(b, a)), n = left(d), half = c / 2, R = (half * half + s * s) / (2 * Math.abs(s));
+  const apex = add(mul(add(a, b), 0.5), mul(n, s)), ctr = sub(apex, mul(n, Math.sign(s) * R));
+  const a0 = Math.atan2(a[1] - ctr[1], a[0] - ctr[0]);
+  let a1 = Math.atan2(b[1] - ctr[1], b[0] - ctr[0]), am = Math.atan2(apex[1] - ctr[1], apex[0] - ctr[0]);
+  // sweep from a0 to a1 through the apex
+  const norm2 = (x) => ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  let sweep = norm2(a1 - a0); if (norm2(am - a0) > sweep) sweep -= 2 * Math.PI;
+  return { ctr, R, a0, sweep };
+}
+export function centerline(w) {
+  const A = arcInfo(w);
+  if (!A) return [[w.x1, w.y1], [w.x2, w.y2]];
+  const n = Math.max(6, Math.ceil(Math.abs(A.sweep) / (4 * Math.PI / 180))), pts = [];
+  // plus a point a hair from each end, so the end facets run along the true tangent: how the wall meets its neighbour
+  // (straight on, tangent, or at an angle) is then read exactly, and two tangent curves join without a kink
+  const f = [0, 1e-3, ...Array.from({ length: n - 1 }, (_, i) => (i + 1) / n), 1 - 1e-3, 1];
+  for (const u of f) { const t = A.a0 + A.sweep * u; pts.push([A.ctr[0] + A.R * Math.cos(t), A.ctr[1] + A.R * Math.sin(t)]); }
+  pts[0] = [w.x1, w.y1]; pts[pts.length - 1] = [w.x2, w.y2];
+  return pts;
+}
+// the point at fraction u (0..1, by length) along a path, and the closest point/fraction to p
+export function pathLength(P) { let L = 0; for (let i = 1; i < P.length; i++) L += dist(P[i - 1], P[i]); return L; }
+export function pointAt(P, u) {
+  let L = pathLength(P) * u;
+  for (let i = 1; i < P.length; i++) { const l = dist(P[i - 1], P[i]); if (L <= l || i === P.length - 1) return add(P[i - 1], mul(sub(P[i], P[i - 1]), l ? Math.min(1, L / l) : 0)); L -= l; }
+  return P[P.length - 1];
+}
+export function closest(P, p) {
+  let best = { d: Infinity, q: null, u: 0, seg: 0 }, acc = 0; const T = pathLength(P) || 1;
+  for (let i = 1; i < P.length; i++) {
+    const a = P[i - 1], b = P[i], ab = sub(b, a), l2 = dot(ab, ab), l = Math.sqrt(l2);
+    const t = l2 ? Math.max(0, Math.min(1, dot(sub(p, a), ab) / l2)) : 0, q = add(a, mul(ab, t)), d = dist(p, q);
+    if (d < best.d) best = { d, q, u: (acc + t * l) / T, seg: i - 1 };
+    acc += l;
+  }
+  return best;
+}
+// outward direction at an end (pointing out of the wall, past its end)
+function endDir(P, end) { return end ? norm(sub(P[P.length - 1], P[P.length - 2])) : norm(sub(P[0], P[1])); }
+
+// ---------- Clipper glue ----------
+const toPath = (ring) => { const p = new Path64(); for (const [x, y] of ring) p.push(new Point64(Math.round(x * SCALE), Math.round(y * SCALE))); return p; };
+const toPaths = (rings) => { const ps = new Paths64(); for (const r of rings) if (r.length > 2) ps.push(toPath(r)); return ps; };
+const fromPaths = (ps) => [...ps].map((p) => [...p].map((q) => [q.x / SCALE, q.y / SCALE])).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map((r) => tidyRing(r));
+export function ringArea(r) { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
+export const area = (rings) => rings.reduce((s, r) => s + ringArea(r), 0);     // outers and holes come with opposite signs
+// Union for the plan's poché: the walls' own exact outlines merged; shared faces and mitre edges vanish.
+export const union = (rings) => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero));
+// drop repeated points and points on a straight run (Clipper can leave both after a cut)
+export function tidyRing(r) {
+  let o = r.filter((q, i) => { const p = r[(i - 1 + r.length) % r.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-6; });
+  for (let again = true; again && o.length > 3;) {
+    again = false;
+    for (let i = 0; i < o.length; i++) {
+      const p = o[(i - 1 + o.length) % o.length], q = o[i], n = o[(i + 1) % o.length];
+      const c = (q[0] - p[0]) * (n[1] - q[1]) - (q[1] - p[1]) * (n[0] - q[0]), L = Math.hypot(n[0] - p[0], n[1] - p[1]) || 1;
+      if (Math.abs(c) / L < 1e-5) { o.splice(i, 1); again = true; break; }
+    }
+  }
+  return o;
+}
+export const difference = (a, b) => (b.length ? fromPaths(Clipper.Difference(toPaths(a), toPaths(b), FillRule.NonZero)) : a);
+export const intersect = (a, b) => fromPaths(Clipper.Intersect(toPaths(a), toPaths(b), FillRule.NonZero));
+const norm1 = (rings) => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero));   // orient + clean
+// An open path thickened by t with square (butt) ends: the wall's raw outline. Built directly, not with a general
+// offset: each face point sits on the bisector of the two facets it joins, pushed out by t/2 / cos(half the turn).
+// On an arc that is exactly the concentric face (radius R +- t/2), so a curved wall's faces are true curves with
+// no steps. A Clipper union then cleans the outline (and would remove any loop on a curve tighter than the wall).
+export function wallOutline(P, t) {
+  const n = P.length, L = [], R = [];
+  for (let i = 0; i < n; i++) {
+    const dIn = i > 0 ? norm(sub(P[i], P[i - 1])) : null, dOut = i < n - 1 ? norm(sub(P[i + 1], P[i])) : null;
+    let v;
+    if (!dIn) v = left(dOut); else if (!dOut) v = left(dIn);
+    else { const n1 = left(dIn), n2 = left(dOut), m = norm(add(n1, n2)); v = mul(m, 1 / Math.max(0.2, dot(m, n1))); }
+    L.push(add(P[i], mul(v, t / 2))); R.push(add(P[i], mul(v, -t / 2)));
+  }
+  return norm1([[...L, ...R.reverse()]]);
+}
+function thicken(P, t) { return wallOutline(P, t); }
+// the same with ends that reach past each end by half the thickness: the room a wall takes up at a junction
+function thickenSq(P, t) {
+  const Q = P.map((q) => q.slice()), n = Q.length;
+  Q[0] = add(Q[0], mul(endDir(P, 0), t / 2)); Q[n - 1] = add(Q[n - 1], mul(endDir(P, 1), t / 2));
+  return wallOutline(Q, t);
+}
+// What a join removes from a wall: the part on the far side of the cut line q1-q2 (away from point keep),
+// only within r of the junction at p, so a cut can never reach round a curved wall and nick it somewhere else.
+function cutAway(q1, q2, keep, p, r) {
+  const d = norm(sub(q2, q1)), n0 = left(d), n = dot(sub(keep, q1), n0) >= 0 ? mul(n0, -1) : n0, big = r * 4;
+  const a = add(q1, mul(d, -big)), b = add(q1, mul(d, big));
+  const far = [[a, b, add(b, mul(n, big)), add(a, mul(n, big))]];
+  const box = [[[p[0] - r, p[1] - r], [p[0] + r, p[1] - r], [p[0] + r, p[1] + r], [p[0] - r, p[1] + r]]];
+  return intersect(far, box);
+}
+function lineX(p, d, q, e) { const den = cross(d, e); if (Math.abs(den) < 1e-9) return null; const s = cross(sub(q, p), e) / den; return add(p, mul(d, s)); }
+function segX(a, b, c, d) {
+  const r = sub(b, a), s = sub(d, c), den = cross(r, s); if (Math.abs(den) < 1e-12) return null;
+  const t = cross(sub(c, a), s) / den, u = cross(sub(c, a), r) / den;
+  return t > 0 && t < 1 && u > 0 && u < 1 ? { p: add(a, mul(r, t)), t, u } : null;
+}
+
+// ---------- the shell as walls ----------
+// The four exterior walls of the test shell, centred on its outline (6 in thick, as drawn before), locked.
+export function shellWalls(shell) {
+  const W = shell.w, H = shell.h;
+  const mk = (id, x1, y1, x2, y2, side) => ({ id, x1, y1, x2, y2, thick: SHELL_T_IN, height: DEF_H_IN, shell: side });
+  return [mk('shell:N', 0, 0, W, 0, 'N'), mk('shell:E', W, 0, W, H, 'E'), mk('shell:S', W, H, 0, H, 'S'), mk('shell:W', 0, H, 0, 0, 'W')];
+}
+
+// ---------- solve ----------
+// Returns { walls: Map(id -> { w, P, t, h, rings, raw, ends: [junction|null, junction|null], openings }), joins: [...], plan: rings }
+export function solveWalls(s, doorGeoms = []) {
+  const items = [...shellWalls(s.shell), ...Object.values(s.walls)].map((w, order) => {
+    const P = centerline(w);
+    return { w, id: w.id, P, t: wallT(w), h: wallH(w), shell: !!w.shell, order, ext: [0, 0], cuts: [], ends: [null, null], cutBy: new Set() };
+  }).filter((it) => pathLength(it.P) > GEO_EPS);
+  const byId = new Map(items.map((it) => [it.id, it]));
+  // priority: the shell, then thicker walls, then older walls. The higher one wins any shared area.
+  const prio = (it) => (it.shell ? 1e6 : 0) + it.t * 1000 - it.order;
+  const joins = [];
+
+  // 1. detect: ends that meet ends (nodes), ends that land on a body (T), bodies that cross (X)
+  const endsAt = [];
+  for (const it of items) for (const e of [0, 1]) {
+    const m = joinMode(it.w, e);
+    endsAt.push({ it, e, p: e ? it.P[it.P.length - 1] : it.P[0], d: endDir(it.P, e), off: m === 'off', mode: m });
+  }
+  const used = new Set(), nodes = [];
+  for (const a of endsAt) {
+    if (a.off || used.has(a)) continue;
+    const grp = endsAt.filter((b) => !b.off && b.it !== a.it && dist(a.p, b.p) < JOIN_EPS);
+    if (!grp.length) continue;
+    const all = [a, ...grp.filter((b) => !used.has(b))]; all.forEach((b) => used.add(b)); nodes.push(all);
+  }
+  for (const node of nodes) {
+    // pick the pair to join end to end: the two ends whose walls run most nearly straight through (or the only two)
+    let pair = [node[0], node[1]], best = Infinity;
+    for (let i = 0; i < node.length; i++) for (let j = i + 1; j < node.length; j++) { const c = dot(node[i].d, node[j].d); if (c < best) { best = c; pair = [node[i], node[j]]; } }
+    resolveEndEnd(pair[0], pair[1], joins);
+    for (const o of node) if (!pair.includes(o)) { // the rest tee into the pair
+      o.it.ends[o.e] = { kind: 'T', with: [pair[0].it.id, pair[1].it.id] };
+      o.it.cutBy.add(pair[0].it.id); o.it.cutBy.add(pair[1].it.id);
+      joins.push({ kind: 'T', a: o.it.id, b: pair[0].it.id, at: o.p });
+    }
+  }
+  for (const a of endsAt) {
+    if (a.off || used.has(a)) continue;
+    // T: this end lands on (or within JOIN_EPS short of) another wall's reference path, away from its ends
+    let hit = null;
+    for (const h of items) {
+      if (h === a.it) continue;
+      const c = closest(h.P, a.p);
+      // allow ends drawn anywhere inside the host's thickness (they are pulled to its centreline)
+      if (c.d > h.t / 2 + JOIN_EPS) continue;
+      const nearEnd = (dist(c.q, h.P[0]) < JOIN_EPS && joinMode(h.w, 0) !== 'off') || (dist(c.q, h.P[h.P.length - 1]) < JOIN_EPS && joinMode(h.w, 1) !== 'off');
+      if (nearEnd && c.d < JOIN_EPS) continue;
+      if (!hit || c.d < hit.c.d) hit = { h, c };
+    }
+    if (!hit) continue;
+    const { h, c } = hit;
+    // run the end along its own direction to the host's centreline, so no gap is left before the host's face
+    const a0 = h.P[c.seg], b0 = h.P[c.seg + 1], x = lineX(a.p, a.d, a0, sub(b0, a0));
+    if (x) { const s = dot(sub(x, a.p), a.d); if (Math.abs(s) <= h.t / 2 + JOIN_EPS) a.it.ext[a.e] = Math.max(a.it.ext[a.e], s); }
+    a.it.cutBy.add(h.id); a.it.ends[a.e] = { kind: 'T', with: [h.id] };
+    joins.push({ kind: 'T', a: a.it.id, b: h.id, at: c.q });
+  }
+  // X: two reference paths that cross away from both walls' ends
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const A = items[i], B = items[j];
+    for (let p = 1; p < A.P.length; p++) for (let q = 1; q < B.P.length; q++) {
+      const x = segX(A.P[p - 1], A.P[p], B.P[q - 1], B.P[q]); if (!x) continue;
+      const nearEnds = [A.P[0], A.P[A.P.length - 1], B.P[0], B.P[B.P.length - 1]].some((e) => dist(e, x.p) < Math.max(A.t, B.t));
+      if (nearEnds) continue;
+      const [win, lose] = prio(A) >= prio(B) ? [A, B] : [B, A];
+      lose.cutBy.add(win.id); joins.push({ kind: 'X', a: lose.id, b: win.id, at: x.p });
+    }
+  }
+
+  function resolveEndEnd(a, b, out) {
+    const A = a.it, B = b.it, p = mul(add(a.p, b.p), 0.5), c = dot(a.d, b.d);
+    if (c < -Math.cos(3 * Math.PI / 180)) { // straight on: both stop on the line square to the wall at the shared point
+      const r = (A.t + B.t) * 2;
+      for (const x of [a, b]) x.it.cuts.push(cutAway(p, add(p, left(x.d)), sub(p, x.d), p, r));
+      A.ends[a.e] = { kind: 'I', with: [B.id] }; B.ends[b.e] = { kind: 'I', with: [A.id] };
+      out.push({ kind: 'I', a: A.id, b: B.id, at: p }); return;
+    }
+    const tA = A.t, tB = B.t, nA = left(a.d), nB = left(b.d);
+    // mitre: the faces of A meet the matching faces of B; the cut runs corner to corner
+    const q1 = lineX(add(p, mul(nA, tA / 2)), a.d, sub(p, mul(nB, tB / 2)), b.d);
+    const q2 = lineX(sub(p, mul(nA, tA / 2)), a.d, add(p, mul(nB, tB / 2)), b.d);
+    const sharp = Math.acos(Math.max(-1, Math.min(1, c))) < 20 * Math.PI / 180;   // walls folding back on each other
+    let mode = a.mode === 'butt' ? 'butt-a' : b.mode === 'butt' ? 'butt-b' : a.mode === 'miter' || b.mode === 'miter' ? 'miter' : 'auto';
+    if (mode === 'auto') mode = sharp || !q1 || !q2 ? 'butt' : 'miter';
+    if (mode === 'miter' && (!q1 || !q2 || sharp)) mode = 'butt';
+    if (mode === 'miter') {
+      const reach = Math.max(dot(sub(q1, p), a.d), dot(sub(q2, p), a.d), 0) + GEO_EPS, reachB = Math.max(dot(sub(q1, p), b.d), dot(sub(q2, p), b.d), 0) + GEO_EPS;
+      A.ext[a.e] = Math.max(A.ext[a.e], reach); B.ext[b.e] = Math.max(B.ext[b.e], reachB);
+      const r = Math.max(dist(p, q1), dist(p, q2)) + (tA + tB) * 2;
+      A.cuts.push(cutAway(q1, q2, sub(p, mul(a.d, r)), p, r)); B.cuts.push(cutAway(q1, q2, sub(p, mul(b.d, r)), p, r));
+      A.ends[a.e] = { kind: 'L', mode: 'miter', with: [B.id] }; B.ends[b.e] = { kind: 'L', mode: 'miter', with: [A.id] };
+      out.push({ kind: 'L', mode: 'miter', a: A.id, b: B.id, at: p }); return;
+    }
+    // butt: one wall runs through to the other's outside face, the other stops against it.
+    // Which one runs through: the end set to "butt" stops; otherwise the higher-priority wall runs through.
+    let [run, stop] = mode === 'butt-a' ? [b, a] : mode === 'butt-b' ? [a, b] : prio(A) >= prio(B) ? [a, b] : [b, a];
+    const R = run.it, S = stop.it, nS = left(stop.d);
+    // the outside face of the stopping wall: the face line on the side the running wall comes from
+    const side = dot(mul(run.d, -1), nS) >= 0 ? -1 : 1;
+    const face0 = add(p, mul(nS, side * S.t / 2));
+    R.ext[run.e] = Math.max(R.ext[run.e], (S.t + R.t) * 4);
+    const r = R.ext[run.e] + (S.t + R.t) * 2;
+    R.cuts.push(cutAway(face0, add(face0, stop.d), sub(p, mul(run.d, r)), p, r));
+    S.cutBy.add(R.id);
+    R.ends[run.e] = { kind: 'L', mode: 'butt', runs: true, with: [S.id] }; S.ends[stop.e] = { kind: 'L', mode: 'butt', runs: false, with: [R.id] };
+    out.push({ kind: 'L', mode: 'butt', a: S.id, b: R.id, at: p });
+  }
+
+  // 2. resolve: each wall's primary shape = its path, ends extended as the joins asked, cut by its mitre/butt lines
+  for (const it of items) {
+    const P = it.P.map((q) => q.slice()), n = P.length;
+    if (it.ext[0]) P[0] = add(P[0], mul(endDir(it.P, 0), it.ext[0]));
+    if (it.ext[1]) P[n - 1] = add(P[n - 1], mul(endDir(it.P, 1), it.ext[1]));
+    let g = thicken(P, it.t);
+    if (it.cuts.length) g = difference(g, it.cuts.flat());
+    it.primary = g;
+  }
+  // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
+  //    that sits right at a junction never leaves a notch in the joined wall's corner
+  const opens = [];
+  for (const d of doorGeoms) if (d.valid) opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze });
+  for (const wn of s.shell.windows) {
+    const W = s.shell.w, H = s.shell.h, c = { N: 0, S: H, W: 0, E: W }[wn.side], v = wn.side === 'W' || wn.side === 'E';
+    opens.push({ host: 'shell:' + wn.side, kind: 'window', v, c, lo: wn.a, hi: wn.b, panes: [v ? [[c, wn.a], [c, wn.b]] : [[wn.a, c], [wn.b, c]]] });
+  }
+  for (const it of items) it.openings = [];
+  for (const o of opens) {
+    const it = byId.get(o.host); if (!it) continue;
+    const k = it.t * 2, R = o.cut || (o.v ? [[o.c - k, o.lo], [o.c + k, o.lo], [o.c + k, o.hi], [o.c - k, o.hi]] : [[o.lo, o.c - k], [o.hi, o.c - k], [o.hi, o.c + k], [o.lo, o.c + k]]);
+    // an opening stops at the faces of the walls that meet its host: a door can't sit inside the wall it abuts
+    const met = joins.filter((j) => j.a === it.id || j.b === it.id).map((j) => (j.a === it.id ? j.b : j.a)).map((id) => byId.get(id)).filter(Boolean);
+    const cut = met.length ? difference([R], met.flatMap((m) => thickenSq(m.P, m.t))) : [R];
+    const rings = intersect(it.primary, cut);
+    // the glass (3D): a thin pane along each glazing line, inside the opening
+    const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, 0.25))).flat()), cut) : null;
+    it.openings.push({ ...o, rings, glass });
+    it.primary = difference(it.primary, cut);
+  }
+  // 4. no shared area: a wall gives up what a wall it joins into (or a stronger wall it overlaps) holds.
+  //    Every cut comes from a primary shape and "who wins" follows one order, so no area is ever left to nobody.
+  const bb = (rings) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const r of rings) for (const [x, y] of r) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1, y1]; };
+  for (const it of items) it.bb = bb(it.primary);
+  const near = (a, b) => a.bb[0] < b.bb[2] && b.bb[0] < a.bb[2] && a.bb[1] < b.bb[3] && b.bb[1] < a.bb[3];
+  for (const it of items) for (const o of items) {
+    if (o === it || it.cutBy.has(o.id) || o.cutBy.has(it.id) || !near(it, o)) continue;
+    if (prio(o) > prio(it) && intersect(it.primary, o.primary).length) it.cutBy.add(o.id);
+  }
+  for (const it of items) {
+    const clips = [...it.cutBy].flatMap((id) => byId.get(id)?.primary || []);
+    it.solid = clips.length ? difference(it.primary, clips) : norm1(it.primary);
+  }
+  weld(items);
+  // what fills an opening above a door or around a window (3D): the host's share of it, never another wall's
+  const nearBox = (rings, x) => { const b = bb(rings); return b[0] < x.bb[2] && x.bb[0] < b[2] && b[1] < x.bb[3] && x.bb[1] < b[3]; };
+  for (const it of items) for (const o of it.openings) {
+    const others = items.filter((x) => x !== it && nearBox(o.rings, x)).flatMap((x) => x.solid);
+    if (others.length) o.rings = difference(o.rings, others);
+  }
+  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, shell: it.shell, rings: it.solid, primary: it.primary, ends: it.ends, openings: it.openings, off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
+  // the plan's poché: walls that join are one continuous solid on paper (no line between them).
+  // A wall with an end set to "off" is kept apart, so its seam stays visible.
+  const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);
+  return { walls, joins, plan: union(joined.flatMap((x) => x.rings)), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
+}
+
+// Each wall is cut on its own, so at an angle two neighbours can land a rounding step (1e-4 cell) apart along the
+// face they share. Weld them: a corner within WELD of another wall's corner becomes that exact point, and a corner
+// lying on another wall's edge is inserted into that edge, so joined walls share their boundary point for point.
+const WELD = 5e-4;
+function weld(items) {
+  const rings = items.flatMap((it) => it.solid.map((r) => ({ it, r })));
+  // corners onto corners
+  const pts = rings.flatMap(({ it, r }) => r.map((p) => ({ it, p })));
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j]; if (a.it === b.it) continue;
+    if (Math.abs(a.p[0] - b.p[0]) < WELD && Math.abs(a.p[1] - b.p[1]) < WELD) { b.p[0] = a.p[0]; b.p[1] = a.p[1]; }
+  }
+  // corners onto edges (T-points): split the edge at the corner
+  for (const A of rings) for (const B of rings) {
+    if (A.it === B.it) continue;
+    for (const p of A.r) for (let k = 0; k < B.r.length; k++) {
+      const a = B.r[k], b = B.r[(k + 1) % B.r.length], ab = sub(b, a), L2 = dot(ab, ab); if (L2 < 1e-12) continue;
+      const t = dot(sub(p, a), ab) / L2; if (t <= 1e-6 || t >= 1 - 1e-6) continue;
+      const q = add(a, mul(ab, t)); if (dist(p, q) >= WELD) continue;
+      p[0] = q[0]; p[1] = q[1]; B.r.splice(k + 1, 0, [q[0], q[1]]); break;
+    }
+  }
+}
+
+// ---------- connectivity when a wall changes ----------
+// Before a wall moves, find what is attached to it: other walls' ends sitting on its ends (L) or on its body (T).
+export function attachments(s, id) {
+  const w = s.walls[id]; if (!w) return [];
+  const P = centerline(w), out = [];
+  const others = [...Object.values(s.walls)];
+  for (const o of others) {
+    if (o.id === id) continue;
+    for (const e of [0, 1]) {
+      if (joinMode(o, e) === 'off') continue;
+      const p = e ? [o.x2, o.y2] : [o.x1, o.y1];
+      for (const we of [0, 1]) if (joinMode(w, we) !== 'off' && dist(p, we ? P[P.length - 1] : P[0]) < JOIN_EPS) { out.push({ o: o.id, e, kind: 'end', we }); break; }
+      if (out.some((a) => a.o === o.id && a.e === e)) continue;
+      const c = closest(P, p);
+      if (c.d <= wallT(w) / 2 + JOIN_EPS) out.push({ o: o.id, e, kind: 'body', u: c.u });
+    }
+  }
+  return out;
+}
+// After it moved: ends on its ends follow them; ends on its body slide along their own wall to meet it again
+// (as an architect's tool stretches a partition when the wall it tees into moves). Doors and windows keep their
+// place in the room (model.js pins them before the move and finds them again after).
+export function carry(s, id, att, { keepParallel = false } = {}) {
+  const w = s.walls[id]; if (!w) return;
+  const P = centerline(w);
+  for (const a of att) {
+    const o = s.walls[a.o]; if (!o) continue;
+    const kx = a.e ? 'x2' : 'x1', ky = a.e ? 'y2' : 'y1', fx = a.e ? 'x1' : 'x2', fy = a.e ? 'y1' : 'y2';
+    let np;
+    if (a.kind === 'end') {
+      const target = a.we ? P[P.length - 1] : P[0];
+      const od = norm([o[kx] - o[fx], o[ky] - o[fy]]), wd = norm(sub(P[P.length - 1], P[0]));
+      if (keepParallel && Math.abs(cross(od, wd)) < 1e-6) continue;   // a wall running straight on from a slid wall stays put
+      np = target;
+    } else {
+      const from = [o[fx], o[fy]], d = norm(sub([o[kx], o[ky]], from));
+      let best = null;
+      for (let k = 1; k < P.length; k++) { const x = lineX(from, d, P[k - 1], sub(P[k], P[k - 1])); if (!x) continue; const c = closest([P[k - 1], P[k]], x); if (c.d < 1e-6 && (!best || dist(x, [o[kx], o[ky]]) < dist(best, [o[kx], o[ky]]))) best = x; }
+      np = best || pointAt(P, a.u);
+    }
+    const snap = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v);
+    o[kx] = snap(np[0]); o[ky] = snap(np[1]);
+  }
+}

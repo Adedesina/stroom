@@ -1,9 +1,90 @@
-// One-tap 2.5D cutaway: extrudes the same state into Three.js (1 unit = 1 ft).
+// One-tap 2.5D cutaway (1 unit = 1 ft). Walls are not boxes: each wall is its solved plan outline
+// (walls.js, the same polygons the plan draws) extruded to its own height. Joined walls touch face to face and
+// never overlap, so the 3D is a set of separate, clean solids that agree with the plan exactly.
 import * as THREE from '../vendor/three.module.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
+import { ringArea } from './walls.js';
 
-const FT = 0.5; // cell -> ft
-const WALL_H = 8, DOOR_H = 6.67, SILL = 2.5, HEAD = 7;
+const FT = 0.5;                    // cell -> ft
+const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
+
+// ---------- pure geometry (tested in tests-walls.html) ----------
+// Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
+export function shapesOf(rings) {
+  if (!rings.length) return [];
+  const big = rings.reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a));
+  const outSign = Math.sign(ringArea(big));
+  const outers = rings.filter((r) => Math.sign(ringArea(r)) === outSign).map((r) => ({ outer: r, holes: [] }));
+  for (const h of rings.filter((r) => Math.sign(ringArea(r)) !== outSign)) {
+    const host = outers.filter((o) => inside(h[0], o.outer)).sort((a, b) => Math.abs(ringArea(a.outer)) - Math.abs(ringArea(b.outer)))[0];
+    if (host) host.holes.push(h);
+  }
+  return outers;
+}
+function inside([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
+
+// Every solid piece to extrude: the walls, and the pieces that fill their openings (door heads, window sills and heads, glass)
+export function wallPrisms(geo, cut = false) {
+  const out = [];
+  for (const g of geo.walls.values()) {
+    const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
+    out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
+    for (const o of g.openings) {
+      const sill = (o.sill ?? SILL * 12) / 12, head = Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
+      const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[DOOR_H, g.h / 12, 'head']];
+      for (const [a, b, part] of pieces) { const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }
+    }
+  }
+  return out;
+}
+export function prismGeometry(pr) {
+  const geoms = [];
+  for (const { outer, holes } of shapesOf(pr.rings)) {
+    const sh = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT)));
+    for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT))));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: pr.y1 - pr.y0, bevelEnabled: false, curveSegments: 1 });
+    g.rotateX(-Math.PI / 2); g.translate(0, pr.y0, 0);
+    geoms.push(g);
+  }
+  return geoms;
+}
+// Outline edges without the seams between joined walls: top edges shared by two walls of the same height are inside
+// one continuous wall top, so they are skipped; vertical edges stand only at the corners of the plan outline.
+export function wallEdges(geo, prisms) {
+  const segs = [], key = (a, b, y) => { const k = (p) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`; const [m, n] = [k(a), k(b)].sort(); return `${m}|${n}|${y.toFixed(3)}`; };
+  const walls = prisms.filter((p) => p.part === 'wall');
+  const count = new Map();
+  for (const pr of walls) for (const r of pr.rings) for (let i = 0; i < r.length; i++) { const k = key(r[i], r[(i + 1) % r.length], pr.y1); count.set(k, (count.get(k) || 0) + 1); }
+  for (const pr of walls) for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
+    const a = r[i], b = r[(i + 1) % r.length];
+    if (count.get(key(a, b, pr.y1)) > 1) continue;
+    segs.push([a[0], pr.y1, a[1], b[0], pr.y1, b[1]]);
+  }
+  // plan outline (the union) at the floor, and verticals at its corners up to the tallest wall there
+  const topAt = (p) => Math.max(0, ...walls.filter((pr) => pr.rings.some((r) => r.some((q) => Math.abs(q[0] - p[0]) < 1e-3 && Math.abs(q[1] - p[1]) < 1e-3))).map((pr) => pr.y1));
+  const lowAt = (p) => Math.min(...walls.filter((pr) => pr.rings.some((r) => r.some((q) => Math.abs(q[0] - p[0]) < 1e-3 && Math.abs(q[1] - p[1]) < 1e-3))).map((pr) => pr.y1));
+  const outline = [...geo.plan, ...geo.apart.flatMap((g) => g.rings)];
+  const openV = new Map();   // opening corners: a jamb runs from the sill (or the floor) to the head
+  for (const pr of prisms) if (pr.part === 'sill' || pr.part === 'head') for (const r of pr.rings) for (const q of r) { const k = `${q[0].toFixed(3)},${q[1].toFixed(3)}`; const span = openV.get(k) || {}; span[pr.part] = pr; openV.set(k, span); }
+  for (const r of outline) for (let i = 0; i < r.length; i++) {
+    const a = r[i], b = r[(i + 1) % r.length];
+    segs.push([a[0], 0, a[1], b[0], 0, b[1]]);
+    const k = `${a[0].toFixed(3)},${a[1].toFixed(3)}`;
+    if (openV.has(k)) { const sp = openV.get(k), y0 = sp.sill ? sp.sill.y1 : 0, y1 = sp.head ? sp.head.y0 : (sp.sill ? HEAD : DOOR_H); if (y1 > y0) segs.push([a[0], y0, a[1], a[0], y1, a[1]]); continue; }
+    // a vertical only where the outline really turns: the facets of a curved wall (a few degrees each) stay smooth
+    const z = r[(i - 1 + r.length) % r.length], u = [a[0] - z[0], a[1] - z[1]], w = [b[0] - a[0], b[1] - a[1]];
+    const turn = Math.abs(Math.atan2(u[0] * w[1] - u[1] * w[0], u[0] * w[0] + u[1] * w[1]));
+    const lo = lowAt(a);
+    if (turn < 0.2 && lo >= topAt(a)) continue;
+    segs.push([a[0], 0, a[1], a[0], topAt(a), a[1]]); if (lo < topAt(a)) segs.push([a[0], lo, a[1], a[0], topAt(a), a[1]]);
+  }
+  // the soffits and sills of openings
+  for (const pr of prisms) if (pr.part !== 'wall' && pr.part !== 'glass') for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
+    const a = r[i], b = r[(i + 1) % r.length], y = pr.part === 'sill' ? pr.y1 : pr.y0;
+    segs.push([a[0], y, a[1], b[0], y, b[1]]);
+  }
+  return segs;
+}
 
 export function create3D(el) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -24,19 +105,19 @@ export function create3D(el) {
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
 
-  function update(s, A, cut) {
+  function update(s, A, cut, sel) {
     if (group) { scene.remove(group); group.traverse((o) => { o.geometry?.dispose(); }); }
     group = new THREE.Group(); scene.add(group);
-    const W = A.W, H = A.H, wallTop = cut ? 4 : WALL_H;
-    const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, ...o });
-    const wallM = mat(0xf2f0ea), capM = mat(0x2b2b28), glassM = mat(0xd8dcde, { transparent: true, opacity: 0.35 }), furnM = mat(0xffffff), wetM = mat(0xe9e8e4);
+    const W = A.W, H = A.H;
+    const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, side: THREE.DoubleSide, ...o });
+    const wallM = mat(0xf2f0ea), selM = mat(0xd9d8d3), glassM = mat(0xd8dcde, { transparent: true, opacity: 0.35 }), furnM = mat(0xffffff), wetM = mat(0xe9e8e4);
     const box = (x, z, w, d, y0, y1, m) => {
       if (w <= 0 || d <= 0 || y1 <= y0) return;
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, d), m); b.position.set(x + w / 2, (y0 + y1) / 2, z + d / 2); group.add(b);
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), new THREE.LineBasicMaterial({ color: 0x8a887f })); e.position.copy(b.position); group.add(e);
     };
     // floors
-    const tint = { Bath: 0xf1f1ef, "Half bath": 0xf1f1ef, Hall: 0xefeeeb, Closet: 0xe9e8e4 };
+    const tint = { Bath: 0xf1f1ef, 'Half bath': 0xf1f1ef, Hall: 0xefeeeb, Closet: 0xe9e8e4 };
     for (const rm of A.rooms) {
       const m = mat(tint[rm.tag] || 0xf8f7f5);
       const set = new Set(rm.cells), done = new Set();
@@ -46,25 +127,12 @@ export function create3D(el) {
         f.position.set(((c % W) + (e - c + 1) / 2) * FT, 0, (((c / W) | 0) + 0.5) * FT); group.add(f);
       }
     }
-    const t = 0.375; // wall thickness ft
-    const seg = (v, c, lo, hi, y0, y1, m = wallM) => v ? box(c * FT - t / 2, lo * FT, t, (hi - lo) * FT, y0, y1, m) : box(lo * FT, c * FT - t / 2, (hi - lo) * FT, t, y0, y1, m);
-    for (const sg of A.solids) seg(sg.v, sg.c, sg.lo, sg.hi, 0, wallTop);
-    for (const d of A.doors) if (d.valid && !cut) seg(d.v, d.c, d.lo, d.hi, DOOR_H, WALL_H);
-    // shell with window openings and the entry
-    const sides = { N: [false, 0, W], S: [false, H, W], W: [true, 0, H], E: [true, W, H] };
-    for (const [side, [v, c, len]] of Object.entries(sides)) {
-      const holes = s.shell.windows.filter((w) => w.side === side).map((w) => [w.a, w.b, 'win']);
-      if (s.shell.entry.side === side) holes.push([s.shell.entry.at, s.shell.entry.at + s.shell.entry.width, 'door']);
-      holes.sort((a, b) => a[0] - b[0]);
-      let cur = 0;
-      for (const [a, b, kind] of holes) {
-        seg(v, c, cur, a, 0, wallTop);
-        if (kind === 'win') { seg(v, c, a, b, 0, Math.min(SILL, wallTop)); if (!cut) { seg(v, c, a, b, HEAD, WALL_H); seg(v, c, a, b, SILL, HEAD, glassM); } else seg(v, c, a, b, SILL, wallTop, glassM); }
-        else if (!cut) seg(v, c, a, b, DOOR_H, WALL_H);
-        cur = b;
-      }
-      seg(v, c, cur, len, 0, wallTop);
-    }
+    // walls: the solved outlines, extruded
+    const prisms = wallPrisms(A.geo, cut);
+    for (const pr of prisms) for (const g of prismGeometry(pr)) group.add(new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.id === sel ? selM : wallM));
+    const pos = wallEdges(A.geo, prisms).flatMap(([x0, y0, z0, x1, y1, z1]) => [x0 * FT, y0, z0 * FT, x1 * FT, y1, z1 * FT]);
+    const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    group.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x55564f })));
     for (const p of A.furn) {
       const R = p.draw; box(R.x * FT, R.y * FT, R.w * FT, R.h * FT, 0, p.def.h / 12, p.def.wet ? wetM : furnM);
     }
@@ -73,12 +141,11 @@ export function create3D(el) {
       camera.position.set(W * FT * 0.5, Math.max(W, H) * FT * 1.5, H * FT * 2.3);
       framed = true;
     }
-    capM.dispose();
   }
 
   function loop() { if (!running) return; controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }
   return {
-    show(s, A, cut) { resize(); update(s, A, cut); if (!running) { running = true; loop(); } },
+    show(s, A, cut, sel) { resize(); update(s, A, cut, sel); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
   };

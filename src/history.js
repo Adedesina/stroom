@@ -21,6 +21,7 @@ export function commit(p, op) {
   if (p.head < branch(p).ops.length) forked = fork(p, `${branch(p).name} @ step ${p.head}`);
   branch(p).ops.push(op);
   p.head = branch(p).ops.length;
+  branch(p).redo = [];          // a new edit ends the redo trail
   return forked;
 }
 
@@ -36,7 +37,14 @@ export function switchTo(p, id) { p.current = id; p.head = p.branches[id].ops.le
 export function undo(p) {
   const b = branch(p);
   if (p.head < b.ops.length) { p.head = Math.max(0, p.head - 1); return; }
-  if (b.ops.length) { b.ops.pop(); p.head = b.ops.length; }
+  if (b.ops.length) { (b.redo ||= []).push(b.ops.pop()); p.head = b.ops.length; }
+}
+// Redo puts back what undo took off the tip of this branch (saved with the project, so it survives a reload).
+export function redo(p) {
+  const b = branch(p);
+  if (p.head < b.ops.length) { p.head++; return true; }
+  if (b.redo && b.redo.length) { b.ops.push(b.redo.pop()); p.head = b.ops.length; return true; }
+  return false;
 }
 
 export function removeBranch(p, id) {

@@ -1,11 +1,11 @@
 import { dotWord } from './dots.js';
 import { planStory } from './dotplan.js';
-import { glassAll } from './glass.js';
+import { glassAll, setSun } from './glass.js';
 for (const el of document.querySelectorAll('[data-dots]')) dotWord(el, el.dataset.dots);
 
 const stage = document.getElementById('stage');
 const steps = [...document.querySelectorAll('#steps b')];
-const story = planStory(document.getElementById('plan'), { onStep: (i, st) => { steps.forEach((b, j) => b.classList.toggle('on', j === i)); chips(i, st); } });
+const story = planStory(document.getElementById('plan'), { onStep: (i, st) => { setSun(i >= 2 && i !== 4 ? { dx: 1, dy: -0.2, alt: 8 } : null); steps.forEach((b, j) => b.classList.toggle('on', j === i)); chips(i, st); } });
 
 // chips with wires, PlayerZero-style annotations pinned to the plan
 const C = {};

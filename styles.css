@@ -121,12 +121,17 @@ input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 0; bord
 .toast.show { opacity: 1; }
 .sunbar:not([hidden]) ~ .toast { top: 136px; }
 
-/* narrower laptops: lenses drop below the top bar */
-@media (max-width: 1360px) {
-  .tc { top: 72px; left: calc(var(--L) + 28px + (100vw - var(--L) - var(--R) - 56px) / 2); }
-  .sunbar { top: 132px; } .toast { top: 132px; } .sunbar:not([hidden]) ~ .toast { top: 192px; }
+/* when the lenses would touch the status bar (measured in app.js), they drop below the top bar */
+/* it stays between the side panels: in a narrow window it wraps onto two rows rather than slide under them */
+body.lensDown {
+  .tc { top: 72px; left: calc(var(--L) + 28px + (100vw - var(--L) - var(--R) - 56px) / 2); max-width: calc(100vw - var(--L) - var(--R) - 72px);
+        height: auto; min-height: 48px; flex-wrap: wrap; justify-content: center; row-gap: 2px; padding: 6px; }
+  .tc .seg { height: 34px; }
+  .sunbar { top: var(--tcb, 132px); } .toast { top: var(--tcb, 132px); } .sunbar:not([hidden]) ~ .toast { top: calc(var(--tcb, 132px) + 60px); }
   .seg { padding: 0 9px; font-size: 12px; }
 }
+.insp .row.opts button { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.insp .row button.on, .insp .row.opts button.on { box-shadow: 0 0 0 1.5px var(--ink); }
 
 .pcOnly { display: none; }
 @media (max-width: 820px), (pointer: coarse) and (max-width: 1100px) {
@@ -145,3 +150,16 @@ input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 0; bord
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 .insp button.rot { width: 30px; padding: 0; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .insp button.rot svg { width: 15px; height: 15px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tool rail and wall inspector (v0.4) */
+.tools { left: calc(var(--L) + 28px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 6px; }
+.tools .tool { width: 40px; height: 40px; position: relative; }
+.tools .tool kbd { position: absolute; right: 3px; bottom: 2px; font: 8px var(--mono); color: var(--mut); }
+.tools .tool.on kbd { color: #bbb; }
+.tools .tool.on svg { fill: none; }
+.props { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 8px 0 4px; }
+.props label { display: flex; flex-direction: column; gap: 4px; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); position: relative; }
+.props input { width: 100%; font: 12px var(--mono); border: 0; border-radius: 8px; padding: 6px 22px 6px 7px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: var(--ink); }
+.props em { position: absolute; right: 7px; bottom: 7px; font-style: normal; text-transform: none; }
+.insp .ends li { padding-left: 0; display: flex; flex-direction: column; gap: 6px; }
+.insp .ends li span { font-size: 12px; }

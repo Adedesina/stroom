@@ -1,0 +1,251 @@
+// openings.js: doors and windows hosted on any wall: straight, angled or curved (2026-12-17).
+//
+// An opening is stored by distance along its wall's reference path (s, in cells from the wall's start point) and a
+// width (cells). Everything else is derived here: where it sits, the cut it makes (between two lines square to the
+// wall, so on a curve the jambs point at the arc's centre), the door leaf and swing, the window's glass, and where it
+// may go (the free stretches of the wall between the faces of the walls that meet it).
+//
+// Door fields: { id, wall, s, width, swing, hinge }  swing +1 opens to the wall's left (left of start -> end), -1 right;
+//              hinge 0 = hinged at the jamb nearer the wall's start, 1 = the far jamb.
+// Window fields: { id, wall, s, width, sill, head, glaze }  sill/head in inches; glaze 'curved' (follows the wall)
+//              or 'flat' (straight panes, each at most 36 in).
+import { arcInfo, centerline, closest, dist, wallT, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
+
+export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
+export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
+export const PANE_MAX = 36 / CELL_IN;   // a flat-glazed window is split into panes no wider than 36 in
+export const DEF_SILL = 30, DEF_HEAD = 84;
+
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
+const norm = (a) => { const l = Math.hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; };
+const left = (d) => [-d[1], d[0]];
+
+// ---------- the wall as a measured path ----------
+// frame(w): exact length L and, at any distance s along it, the point p, the direction of travel t and the left normal n.
+export function frame(w) {
+  const A = arcInfo(w), a = [w.x1, w.y1], b = [w.x2, w.y2];
+  if (!A) {
+    const L = dist(a, b), d = norm(sub(b, a));
+    return { w, L, arc: null, at: (s) => ({ p: add(a, mul(d, s)), t: d, n: left(d) }), along: (p) => dot(sub(p, a), d), off: (p) => Math.abs(cross(d, sub(p, a))) };
+  }
+  const sg = Math.sign(A.sweep), L = A.R * Math.abs(A.sweep), TAU = 2 * Math.PI;
+  const at = (s) => { const g = A.a0 + (sg * s) / A.R, t = [-Math.sin(g) * sg, Math.cos(g) * sg]; return { p: [A.ctr[0] + A.R * Math.cos(g), A.ctr[1] + A.R * Math.sin(g)], t, n: left(t) }; };
+  const along = (p) => {
+    let u = ((((Math.atan2(p[1] - A.ctr[1], p[0] - A.ctr[0]) - A.a0) * sg) % TAU) + TAU) % TAU;
+    if (u > Math.abs(A.sweep) + (TAU - Math.abs(A.sweep)) / 2) u -= TAU;   // just before the start reads negative
+    return u * A.R;
+  };
+  return { w, L, arc: A, at, along, off: (p) => Math.abs(dist(p, A.ctr) - A.R) };
+}
+// exact points from s0 to s1 (arcs in steps of at most 4 degrees)
+export function subPath(F, s0, s1) {
+  if (!F.arc) return [F.at(s0).p, F.at(s1).p];
+  const n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (4 * Math.PI / 180)));
+  return Array.from({ length: n + 1 }, (_, i) => F.at(s0 + ((s1 - s0) * i) / n).p);
+}
+// the cut an opening makes: the band from s0 to s1, reaching k each side of the path, ends square to the wall
+function band(F, s0, s1, k) {
+  const n = F.arc ? Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (4 * Math.PI / 180))) : 1, L = [], R = [];
+  const kIn = F.arc ? Math.min(k, F.arc.R * 0.98) : k;    // never past the centre of a tight curve
+  for (let i = 0; i <= n; i++) {
+    const f = F.at(s0 + ((s1 - s0) * i) / n);
+    // on an arc the side toward the centre is the inner face
+    const inL = F.arc ? Math.sign(F.arc.sweep) > 0 : false;
+    L.push(add(f.p, mul(f.n, inL ? kIn : k))); R.push(sub(f.p, mul(f.n, inL ? k : kIn)));
+  }
+  return [...L, ...R.reverse()];
+}
+// the same stretch on the faceted centreline the grid analysis uses
+export function facetPiece(P, s0, s1) {
+  const out = []; let acc = 0;
+  for (let i = 1; i < P.length; i++) {
+    const a = P[i - 1], b = P[i], l = dist(a, b), lo = acc, hi = acc + l; acc = hi;
+    if (hi < s0 || lo > s1 || l < 1e-12) continue;
+    const pa = lo >= s0 ? a : add(a, mul(sub(b, a), (s0 - lo) / l)), pb = hi <= s1 ? b : add(a, mul(sub(b, a), (s1 - lo) / l));
+    if (!out.length) out.push(pa); out.push(pb);
+  }
+  return out;
+}
+
+// ---------- where an opening may go ----------
+// The faces along a wall that an opening can't cross: at each end, the face of the wall it meets (or 0 for a free end);
+// along the body, the walls that tee into it (their thickness, widened for an angled meeting).
+export function faces(s, wallId) {
+  const w = s.walls[wallId]; if (!w) return null;
+  const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], body = [];
+  const others = [...shellWalls(s.shell), ...Object.values(s.walls)].filter((o) => o.id !== wallId);
+  const half = (o, dirO, sAt) => { const tg = F.at(Math.max(0, Math.min(L, sAt))).t, sin = Math.abs(cross(norm(dirO), tg)); return Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)); };
+  for (const o of others) {
+    const P = centerline(o), FO = frame(o);
+    // the other wall's ends on this wall
+    for (const e of [0, 1]) {
+      const p = e ? P[P.length - 1] : P[0];
+      if (F.off(p) > t / 2 + JOIN_EPS) continue;
+      const sa = F.along(p); if (sa < -JOIN_EPS || sa > L + JOIN_EPS) continue;
+      const dirO = FO.at(e ? FO.L : 0).t, hw = half(o, dirO, sa);
+      if (sa < JOIN_EPS) ends[0] = Math.max(ends[0], hw); else if (sa > L - JOIN_EPS) ends[1] = Math.max(ends[1], hw);
+      else body.push([sa - hw, sa + hw]);
+    }
+    // this wall's ends on the other wall (an L or a T into it)
+    for (const e of [0, 1]) {
+      const p = e ? F.at(L).p : F.at(0).p, c = closest(P, p);
+      if (c.d > wallT(o) / 2 + JOIN_EPS) continue;
+      const dirO = FO.at(Math.max(0, Math.min(FO.L, FO.along(p)))).t, sin = Math.abs(cross(dirO, F.at(e ? L : 0).t));
+      ends[e] = Math.max(ends[e], Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)));
+    }
+  }
+  return { F, L, ends, body: body.sort((a, b) => a[0] - b[0]) };
+}
+// The free stretches of a wall, face to face: [a, b] pairs (cells along the wall).
+export function stretches(s, wallId, skip = null) {
+  const fc = faces(s, wallId); if (!fc) return [];
+  const blocks = [...fc.body];
+  for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null) blocks.push([o.s, o.s + o.width]);
+  blocks.sort((a, b) => a[0] - b[0]);
+  const out = []; let cur = fc.ends[0];
+  for (const [a, b] of blocks) { if (a > cur) out.push([cur, a]); cur = Math.max(cur, b); }
+  if (fc.L - fc.ends[1] > cur) out.push([cur, fc.L - fc.ends[1]]);
+  return out.filter(([a, b]) => b - a > GEO_EPS);
+}
+// Place an opening of a given width so its middle is as near sc as the wall allows.
+// Snaps: to the middle of its free stretch (within tol), else to 2 in steps measured from the face before it.
+// Returns { s, a, b, dims: [to the face before, to the face after], centred } or null if it fits nowhere on this wall.
+export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false } = {}) {
+  const runs = stretches(s, wallId, skip).filter(([a, b]) => b - a - 2 * JAMB >= width - 1e-9);
+  if (!runs.length) return null;
+  const want = sc - width / 2;
+  const fit = (r) => Math.max(r[0] + JAMB, Math.min(r[1] - JAMB - width, want));
+  const r = runs.reduce((best, r) => (Math.abs(fit(r) - want) < Math.abs(fit(best) - want) ? r : best));
+  const lo = r[0] + JAMB, hi = r[1] - JAMB - width, mid = (r[0] + r[1] - width) / 2;
+  let x = fit(r), centred = false;
+  if (Math.abs(x - mid) <= tol) { x = mid; centred = true; }
+  else if (!free) { x = r[0] + Math.round((x - r[0]) / STEP) * STEP; x = Math.max(lo, Math.min(hi, x)); }
+  return { s: x, a: r[0], b: r[1], dims: [x - r[0], r[1] - x - width], centred };
+}
+
+// ---------- geometry for drawing, cutting and checking ----------
+// A door from its jambs: a = the jamb nearer the wall's start, b = the far one, side = the unit vector it opens toward.
+export function doorShape(g, a, b, side) {
+  const [hp, op] = g.hinge ? [b, a] : [a, b], leaf = dist(hp, op), c = norm(sub(op, hp));
+  let nc = left(c); if (dot(nc, side) < 0) nc = mul(nc, -1);
+  const tip = add(hp, mul(nc, leaf));
+  const a0 = Math.atan2(nc[1], nc[0]), a1 = Math.atan2(c[1], c[0]);
+  let da = a1 - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+  const arc = Array.from({ length: 13 }, (_, i) => { const t = a0 + (da * i) / 12; return [hp[0] + Math.cos(t) * leaf, hp[1] + Math.sin(t) * leaf]; });
+  g.hingeP = hp; g.otherP = op; g.tip = tip; g.arc = arc; g.leaf = leaf;
+  g.swingPoly = [hp, tip, add(op, mul(nc, leaf)), op];      // the square the leaf sweeps (kept clear of furniture)
+  const xs = g.swingPoly.map((q) => q[0]), ys = g.swingPoly.map((q) => q[1]);
+  g.swingRect = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+  return g;
+}
+
+export function openingGeom(s, o, kind) {
+  const w = s.walls[o.wall]; if (!w || o.s == null) return null;
+  const F = frame(w), t = wallT(w), s0 = o.s, s1 = o.s + o.width;
+  // valid: on the wall, and not across a wall that tees into it (its centreline). An opening that runs into a joined
+  // wall's thickness is allowed and simply stops at that wall's face (walls.js trims it), as plans always have.
+  const fc = faces(s, o.wall);
+  const valid = s0 >= -1e-6 && s1 <= F.L + 1e-6 && !fc.body.some(([a, b]) => { const c = (a + b) / 2; return s0 < c - 1e-6 && s1 > c + 1e-6; });
+  const mid = F.at((s0 + s1) / 2), A = F.at(s0).p, B = F.at(s1).p;
+  const g = { id: o.id, kind, wall: o.wall, s0, s1, width: o.width, valid, P: subPath(F, s0, s1), Pg: facetPiece(centerline(w), s0, s1), cut: band(F, s0, s1, t * 2), mid: mid.p, n: mid.n, t };
+  // on a square wall the grid analysis also gets the old axis form: v (vertical), c (the line), lo..hi (along it)
+  const ax = !w.bulge && (w.x1 === w.x2 || w.y1 === w.y2);
+  if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
+  if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; doorShape(g, A, B, mul(mid.n, o.swing >= 0 ? 1 : -1)); }
+  else {
+    g.sill = o.sill ?? DEF_SILL; g.head = o.head ?? DEF_HEAD; g.glaze = o.glaze || 'curved';
+    // the glass: one pane following the wall, or straight panes from jamb to jamb
+    if (g.glaze === 'flat' || !F.arc) { const n = F.arc ? Math.max(1, Math.ceil(o.width / PANE_MAX - 1e-9)) : 1; const pts = Array.from({ length: n + 1 }, (_, i) => F.at(s0 + (o.width * i) / n).p); g.panes = pts.slice(1).map((p, i) => [pts[i], p]); }
+    else g.panes = [g.P];
+  }
+  return g;
+}
+
+// ---------- reading old plans ----------
+// Doors used to be stored on square walls as 'at' (cells from the wall's low end) with swing along +x/+y and hinge at
+// the low end. Convert to distance from the wall's start, swing to the wall's left, hinge at the start-side jamb.
+export function fromAxisDoor(w, d) {
+  if (d.s != null || d.at == null || !w) return d;
+  const v = w.x1 === w.x2, start = v ? w.y1 : w.x1, end = v ? w.y2 : w.x2, fwd = end >= start, L = Math.abs(end - start);
+  const s = fwd ? d.at : L - d.at - d.width;
+  const dir = v ? [0, Math.sign(end - start)] : [Math.sign(end - start), 0], old = v ? [d.swing ?? 1, 0] : [0, d.swing ?? 1];
+  const out = { ...d, s, swing: dot(old, left(dir)) >= 0 ? 1 : -1, hinge: fwd ? (d.hinge ?? 0) : 1 - (d.hinge ?? 0) };
+  delete out.at; return out;
+}
+
+// ---------- tangents ----------
+// The bulge (sagitta, cells, + to the left) that makes an arc from a to b leave a in direction ta (or arrive at b
+// travelling in direction tb). Returns null if no arc can (the direction points back past the chord).
+export function tangentBulge(a, b, ta, tb = null) {
+  const c = dist(a, b); if (c < GEO_EPS) return null;
+  const d = norm(sub(b, a)), n = left(d);
+  const alpha = ta ? Math.atan2(dot(ta, n), dot(ta, d)) : Math.atan2(-dot(tb, n), dot(tb, d));
+  if (Math.abs(alpha) > Math.PI * 0.95) return null;
+  return (c / 2) * Math.tan(alpha / 2);
+}
+// a wall's direction of travel at its start (end 0) or end (end 1), exact on curves
+export function travelAt(w, end) { const F = frame(w); return F.at(end ? F.L : 0).t; }
+// Bulges that make wall w tangent to the walls joined at its ends: [{ end, bulge, with }]
+export function tangentOptions(s, w) {
+  const a = [w.x1, w.y1], b = [w.x2, w.y2], out = [];
+  for (const o of Object.values(s.walls)) {
+    if (o.id === w.id) continue;
+    for (const e of [0, 1]) {
+      const p = e ? [o.x2, o.y2] : [o.x1, o.y1];
+      // o's travel direction into the shared point, continued
+      const into = e ? travelAt(o, 1) : mul(travelAt(o, 0), -1);
+      if (dist(p, a) < JOIN_EPS) { const k = tangentBulge(a, b, into); if (k != null) out.push({ end: 0, bulge: k, with: o.id }); }
+      if (dist(p, b) < JOIN_EPS) { const k = tangentBulge(a, b, null, mul(into, -1)); if (k != null) out.push({ end: 1, bulge: k, with: o.id }); }
+    }
+  }
+  return out;
+}
+
+// ---------- round a corner ----------
+// Two walls meeting end to end at p (wall a's end ea, wall b's end eb). Pull each end back by T along its wall and
+// join them with an arc tangent to both. Returns the ops (as a batch) or null if the walls are too short or curved.
+export function filletOps(s, aId, ea, bId, eb, T, id) {
+  const A = s.walls[aId], B = s.walls[bId]; if (!A || !B || A.bulge || B.bulge || T <= GEO_EPS) return null;
+  const pa = ea ? [A.x2, A.y2] : [A.x1, A.y1], qa = ea ? [A.x1, A.y1] : [A.x2, A.y2];
+  const pb = eb ? [B.x2, B.y2] : [B.x1, B.y1], qb = eb ? [B.x1, B.y1] : [B.x2, B.y2];
+  if (dist(pa, pb) > JOIN_EPS) return null;
+  const ua = norm(sub(qa, pa)), ub = norm(sub(qb, pb));   // from the corner along each wall
+  if (Math.abs(cross(ua, ub)) < 0.05) return null;          // straight on: nothing to round
+  if (T > dist(pa, qa) - GEO_EPS || T > dist(pb, qb) - GEO_EPS) return null;
+  if (T > roomBeforeOpening(s, aId, ea) + 1e-9 || T > roomBeforeOpening(s, bId, eb) + 1e-9) return null;
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  const ta = add(pa, mul(ua, T)), tb = add(pb, mul(ub, T));
+  const bulge = tangentBulge(ta, tb, mul(ua, -1)); if (bulge == null) return null;
+  const set = (e, p) => (e ? { x2: r6(p[0]), y2: r6(p[1]) } : { x1: r6(p[0]), y1: r6(p[1]) });
+  const half = Math.acos(Math.max(-1, Math.min(1, dot(ua, ub)))) / 2, R = T * Math.tan(half);
+  return { R, ta, tb, op: { t: 'batch', label: `Rounded a corner, radius ${Math.round(R * CELL_IN)} in`, ops: [
+    { t: 'editWall', id: aId, set: set(ea, ta), carry: false },
+    { t: 'editWall', id: bId, set: set(eb, tb), carry: false },
+    { t: 'addWall', id, x1: r6(ta[0]), y1: r6(ta[1]), x2: r6(tb[0]), y2: r6(tb[1]), bulge, ...(A.thick != null ? { thick: A.thick } : {}), ...(A.height != null ? { height: A.height } : {}) },
+  ] } };
+}
+
+// How far a wall can be cut back from one end before it reaches a door or window (leaving the 2 in jamb).
+export function roomBeforeOpening(s, wallId, end) {
+  const w = s.walls[wallId]; if (!w) return 0;
+  const L = frame(w).L; let room = Infinity;
+  for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.s != null)
+    room = Math.min(room, end ? L - (o.s + o.width) - JAMB : o.s - JAMB);
+  return room;
+}
+// The largest corner a fillet can take before it would cut into either wall's doors or windows.
+export function filletLimit(s, aId, ea, bId, eb) { return Math.min(roomBeforeOpening(s, aId, ea), roomBeforeOpening(s, bId, eb)); }
+
+// convex polygon vs axis rectangle (separating axes)
+export function polyHitsRect(poly, R) {
+  const rp = [[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]];
+  const axes = [[1, 0], [0, 1]];
+  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; const e = sub(b, a); if (Math.hypot(e[0], e[1]) > 1e-9) axes.push(left(e)); }
+  for (const ax of axes) {
+    const pr = (pts) => { let lo = Infinity, hi = -Infinity; for (const q of pts) { const v = dot(q, ax); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; };
+    const [a0, a1] = pr(poly), [b0, b1] = pr(rp), tol = 1e-9 * Math.hypot(ax[0], ax[1]);
+    if (a1 <= b0 + tol || b1 <= a0 + tol) return false;
+  }
+  return true;
+}

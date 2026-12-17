@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stroom wall junction tests</title>
+<style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}
+#sheet canvas{display:block;margin:12px 0;max-width:100%}</style></head>
+<body><h1 style="font:600 18px sans-serif">Wall and opening acceptance tests (W01–W23)</h1><div id="sum"></div><div id="out"></div><div id="sheet"></div>
+<script type="module">
+// Every test builds a state from ops, solves it with the real engine (walls.js through analyze), and checks the
+// evaluated geometry with exact numbers: no overlap between walls, the junction outline, where trimmed ends land,
+// and that the 3D solids are the plan outlines extruded. Pictures are rendered with the app's own renderer.
+import { TEST_SHELL, baseState, applyOp, cloneState } from './src/model.js';
+import { analyze } from './src/analyze.js';
+import { draw } from './src/render.js';
+import { intersect, union, ringArea, arcInfo, centerline, closest, tidyRing } from './src/walls.js';
+import { wallPrisms, prismGeometry, wallEdges } from './src/view3d.js';
+import * as THREE from './vendor/three.module.js';
+import * as hist from './src/history.js';
+import { frame, placeOn, JAMB, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit } from './src/openings.js';
+
+const out = document.getElementById('out'); let fails = 0, passes = 0; const results = {};
+let cur = '';
+const sec = (id, title) => { cur = id; results[id] = results[id] ?? true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${title}</h2>`); };
+const ok = (name, cond, extra = '') => { cond ? passes++ : (fails++, results[cur] = false); out.insertAdjacentHTML('beforeend', `<div class="${cond ? 'p' : 'f'}">${cond ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
+const build = (ops) => { const s = baseState(TEST_SHELL); ops.forEach((o) => applyOp(s, o)); return s; };
+const W = (id, x1, y1, x2, y2, more = {}) => ({ t: 'addWall', id, x1, y1, x2, y2, ...more });
+const geoOf = (s) => analyze(s).geo;
+const near = (a, b, e = 1e-3) => Math.abs(a - b) <= e;
+// vertex count with collinear and duplicate points removed
+const clean = (r) => tidyRing(r);
+const verts = (rings) => rings.map((r) => clean(r).length);
+const ringsOf = (g, ids) => ids.flatMap((id) => g.walls.get(id).rings);
+const sumA = (rings) => rings.reduce((s, r) => s + ringArea(r), 0);
+function maxOverlap(g) { const ws = [...g.walls.values()]; let m = 0; for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++) { const x = intersect(ws[i].rings, ws[j].rings); m = Math.max(m, Math.abs(sumA(x))); } return m; }
+const hasV = (rings, x, y, e = 2e-3) => rings.some((r) => r.some((p) => near(p[0], x, e) && near(p[1], y, e)));
+const inPoly = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+const inside = (p, rings) => rings.reduce((n, r) => n + (inPoly(p, r) ? 1 : 0), 0) % 2 === 1;
+const hash = (g) => JSON.stringify([...g.walls.values()].map((w) => [w.id, w.rings.map((r) => r.map((p) => p.map((v) => v.toFixed(5))))]));
+const t4 = 0.75 / 2;   // half of a 4.5 in wall, in cells
+const common = (g, tag) => { const o = maxOverlap(g); ok(`${tag}: no two walls share any area`, o < 1e-6, `max overlap ${o.toExponential(1)} sq cells`); };
+const sheet = []; const pic = (label, s, x, y, scale = 30, sel = null) => sheet.push({ label, s, x, y, scale, sel });
+
+// ---------- W01 L ----------
+sec('W01', 'two perpendicular walls make a clean L');
+{ const s = build([W('a', 10, 10, 30, 10), W('b', 10, 10, 10, 30)]), g = geoOf(s), U = union(ringsOf(g, ['a', 'b']));
+  ok('one outline', U.length === 1, `rings=${U.length}`); ok('an L has 6 corners (no notch, no spur)', verts(U)[0] === 6, `corners=${verts(U)}`);
+  ok('outside corner is filled', hasV(U, 10 - t4, 10 - t4)); common(g, 'L');
+  ok('joined as an L, mitred', g.joins.some((j) => j.kind === 'L' && j.mode === 'miter'));
+  ok('both walls end on the same mitre line', hasV(g.walls.get('a').rings, 10 - t4, 10 - t4) && hasV(g.walls.get('b').rings, 10 - t4, 10 - t4) && hasV(g.walls.get('a').rings, 10 + t4, 10 + t4) && hasV(g.walls.get('b').rings, 10 + t4, 10 + t4));
+  pic('W01 L', s, 10, 10); }
+
+// ---------- W02 T ----------
+sec('W02', 'a partition against a wall makes a clean T');
+{ const s = build([W('h', 10, 10, 40, 10), W('p', 25, 10, 25, 30)]), g = geoOf(s), U = union(ringsOf(g, ['h', 'p']));
+  ok('one outline', U.length === 1); ok('a T has 8 corners', verts(U)[0] === 8, `corners=${verts(U)}`);
+  const ys = g.walls.get('p').rings.flat().map((p) => p[1]); ok('the partition stops exactly on the wall face', near(Math.min(...ys), 10 + t4, 1e-4), `min y ${Math.min(...ys).toFixed(4)} vs ${10 + t4}`);
+  ok('the wall runs through untouched (still a rectangle)', verts(g.walls.get('h').rings)[0] === 4); common(g, 'T');
+  ok('joined as a T', g.joins.some((j) => j.kind === 'T' && j.a === 'p' && j.b === 'h'));
+  // drawn short of the wall (the cursor stopped inside its thickness): still joins, still no gap
+  const s2 = build([W('h', 10, 10, 40, 10), W('p', 25, 10.3, 25, 30)]), g2 = geoOf(s2);
+  ok('an end stopped inside the wall still closes onto its face', near(Math.min(...g2.walls.get('p').rings.flat().map((p) => p[1])), 10 + t4, 1e-4));
+  pic('W02 T', s, 25, 10); }
+
+// ---------- W03 X ----------
+sec('W03', 'two crossing walls make a clean X');
+{ const s = build([W('a', 10, 20, 40, 20), W('b', 25, 5, 25, 35)]), g = geoOf(s), U = union(ringsOf(g, ['a', 'b']));
+  ok('one outline', U.length === 1); ok('a cross has 12 corners', verts(U)[0] === 12, `corners=${verts(U)}`);
+  ok('the older wall runs through, the other is split in two', g.walls.get('a').rings.length === 1 && g.walls.get('b').rings.length === 2); common(g, 'X');
+  ok('joined as an X', g.joins.some((j) => j.kind === 'X'));
+  ok('areas add up exactly (nothing lost, nothing doubled)', near(sumA(U), sumA(ringsOf(g, ['a', 'b'])), 1e-6));
+  pic('W03 X', s, 25, 20); }
+
+// ---------- W04 angles ----------
+sec('W04', 'walls at arbitrary angles resolve correctly');
+{ const a = 50 * Math.PI / 180, L = 14, ex = 10 + L * Math.cos(a), ey = 30 - L * Math.sin(a);
+  const s = build([W('a', 10, 30, 30, 30), W('b', 10, 30, ex, ey)]), g = geoOf(s), U = union(ringsOf(g, ['a', 'b']));
+  ok('50° corner: one outline with 6 corners', U.length === 1 && verts(U)[0] === 6, `corners=${verts(U)}`); common(g, '50° L');
+  ok('50° corner is mitred: both walls share the mitre edge', g.joins.some((j) => j.kind === 'L' && j.mode === 'miter'));
+  // a 35° partition teeing into a straight wall
+  const b2 = 35 * Math.PI / 180, s2 = build([W('h', 8, 12, 40, 12), W('p', 20, 12, 20 + 14 * Math.cos(b2), 12 + 14 * Math.sin(b2))]), g2 = geoOf(s2);
+  const ys = g2.walls.get('p').rings.flat().map((p) => p[1]);
+  ok('35° tee stops on the wall face along its whole width', ys.filter((y) => y < 12 + t4 + 1e-3).every((y) => near(y, 12 + t4, 1e-4)) && near(Math.min(...ys), 12 + t4, 1e-4));
+  ok('35° tee: one outline', union(ringsOf(g2, ['h', 'p'])).length === 1); common(g2, '35° T');
+  // an angled X
+  const s3 = build([W('a', 10, 40, 40, 40), W('b', 15, 30, 35, 48)]), g3 = geoOf(s3);
+  ok('angled cross: one outline, 12 corners', union(ringsOf(g3, ['a', 'b'])).length === 1 && verts(union(ringsOf(g3, ['a', 'b'])))[0] === 12); common(g3, 'angled X');
+  pic('W04 50° L', s, 12, 28); pic('W04 35° T', s2, 22, 14); }
+
+// ---------- W05 curved ----------
+sec('W05', 'a straight wall meets a curved wall');
+{ const s = build([W('arc', 10, 30, 40, 30, { bulge: -8 }), W('p', 25, 14, 25, 22)]), g = geoOf(s), A = arcInfo(s.walls.arc);
+  // the partition was drawn to the arc's centreline at its apex (25, 22): its end must follow the curved face
+  const P = centerline(s.walls.arc), c = closest(P, [25, 22]);
+  ok('the partition end was on the curve', c.d < 0.05, `d=${c.d.toFixed(4)}`);
+  // both faces of the curved wall are true curves: every corner of its outline (away from the junction and its two
+  // square ends) lies on radius R + t/2 or R - t/2, so the faces have no steps or saw teeth
+  const arcPts = g.walls.get('arc').rings.flat().filter((q) => Math.abs(q[0] - 25) > 1 && q[0] > 10.5 && q[0] < 39.5);
+  const offFace = arcPts.filter((q) => { const r = Math.hypot(q[0] - A.ctr[0], q[1] - A.ctr[1]); return !(near(r, A.R + t4, 2e-3) || near(r, A.R - t4, 2e-3)); });
+  ok('both faces of the curved wall are smooth concentric curves (no steps)', arcPts.length > 20 && offFace.length === 0, `${arcPts.length} corners, ${offFace.length} off the faces`);
+  const endPts = g.walls.get('p').rings.flat().filter((q) => q[1] > 20);
+  const rs = endPts.map((q) => Math.hypot(q[0] - A.ctr[0], q[1] - A.ctr[1]));
+  const faceR = A.R + t4, faceIn = A.R - t4;
+  ok('its end lies on the curved face (radius check)', rs.length >= 2 && rs.every((r) => near(r, faceR, 0.02) || near(r, faceIn, 0.02)), rs.map((r) => r.toFixed(3)).join(', ') + ` vs ${faceR.toFixed(3)}`);
+  ok('joined as a T on a curve', g.joins.some((j) => j.kind === 'T' && j.a === 'p' && j.b === 'arc')); common(g, 'curved T');
+  ok('one outline', union(ringsOf(g, ['arc', 'p'])).length === 1);
+  // a straight wall continuing a curved one at a corner
+  const s2 = build([W('arc', 10, 40, 30, 40, { bulge: -5 }), W('s', 30, 40, 30, 20)]), g2 = geoOf(s2);
+  ok('curve-to-straight corner: one outline', union(ringsOf(g2, ['arc', 's'])).length === 1); common(g2, 'curve-to-straight corner');
+  pic('W05 T on a curve', s, 25, 22); pic('W05 curve to straight', s2, 30, 40); }
+
+// ---------- W06 thickness ----------
+sec('W06', 'walls of different thickness join without gaps or overlaps');
+{ const s = build([W('a', 10, 10, 30, 10, { thick: 12 }), W('b', 10, 10, 10, 30)]), g = geoOf(s), U = union(ringsOf(g, ['a', 'b']));
+  ok('12 in meets 4.5 in at a corner: one outline, 6 corners', U.length === 1 && verts(U)[0] === 6, `corners=${verts(U)}`);
+  ok('outside corner at the outer faces of both', hasV(U, 10 - t4, 10 - 1)); common(g, '12/4.5 L');
+  const s2 = build([W('h', 10, 20, 40, 20), W('p', 25, 20, 25, 40, { thick: 12 })]), g2 = geoOf(s2);
+  ok('a thick partition still stops on the thin wall face', near(Math.min(...g2.walls.get('p').rings.flat().map((p) => p[1])), 20 + t4, 1e-4)); common(g2, '12 in tee');
+  const s3 = build([W('a', 10, 30, 40, 30, { thick: 8 }), W('b', 25, 22, 25, 38, { thick: 3 })]), g3 = geoOf(s3);
+  ok('8 in and 3 in crossing: one outline', union(ringsOf(g3, ['a', 'b'])).length === 1); common(g3, '8/3 X');
+  pic('W06 12 in + 4.5 in', s, 10, 10); }
+
+// ---------- W07 heights + 3D validity ----------
+function meshVolume(geom) {
+  const g = geom.index ? geom.toNonIndexed() : geom, p = g.attributes.position.array; let v = 0;
+  for (let i = 0; i < p.length; i += 9) v += (p[i] * (p[i + 4] * p[i + 8] - p[i + 5] * p[i + 7]) - p[i + 1] * (p[i + 3] * p[i + 8] - p[i + 5] * p[i + 6]) + p[i + 2] * (p[i + 3] * p[i + 7] - p[i + 4] * p[i + 6])) / 6;
+  return Math.abs(v);
+}
+function check3D(g, tag) {
+  const prisms = wallPrisms(g);
+  let bad = 0, worst = 0;
+  for (const pr of prisms) {
+    const geoms = prismGeometry(pr), vol = geoms.reduce((s, x) => s + meshVolume(x), 0), want = Math.abs(sumA(pr.rings)) * 0.25 * (pr.y1 - pr.y0);
+    const e = Math.abs(vol - want) / Math.max(1e-9, want); worst = Math.max(worst, e); if (e > 1e-4) bad++;
+  }
+  ok(`${tag}: every 3D solid is its plan outline extruded (closed, volume = area × height)`, bad === 0, `${prisms.length} solids, worst error ${(worst * 100).toFixed(4)}%`);
+  return prisms;
+}
+sec('W07', 'walls of different heights make valid 3D');
+{ const s = build([W('a', 10, 10, 30, 10, { height: 96 }), W('b', 10, 10, 10, 30, { height: 60 })]), g = geoOf(s);
+  const prisms = check3D(g, 'L 96/60 in');
+  ok('each wall stands at its own height', near(prisms.find((p) => p.id === 'a').y1, 8) && near(prisms.find((p) => p.id === 'b').y1, 5));
+  const edges = wallEdges(g, prisms), corner = edges.filter((e) => e[0] === e[3] && e[2] === e[5] && Math.abs(e[1] - e[4]) > 0);
+  ok('the taller wall shows its exposed end above the lower one', corner.some((e) => near(Math.min(e[1], e[4]), 5) && near(Math.max(e[1], e[4]), 8)));
+  common(g, 'L 96/60 in'); }
+
+// ---------- W08 closed room ----------
+sec('W08', 'a closed rectangular room');
+{ const s = build([W('n', 10, 10, 30, 10), W('e', 30, 10, 30, 25), W('s', 30, 25, 10, 25), W('w', 10, 25, 10, 10)]), g = geoOf(s), A = analyze(s), U = union(ringsOf(g, ['n', 'e', 's', 'w']));
+  ok('outline is a ring with a hole (2 loops)', U.length === 2); ok('four clean corners outside and in', verts(U).every((n) => n === 4), `corners=${verts(U)}`);
+  ok('four mitred corners', g.joins.filter((j) => j.kind === 'L' && j.mode === 'miter').length >= 4); common(g, 'room');
+  ok('the room is enclosed (found as a room)', A.rooms.some((r) => Math.round(r.area) === 75), A.rooms.map((r) => Math.round(r.area)).join(','));
+  pic('W08 room', s, 20, 17.5, 14); }
+
+// ---------- W09 move ----------
+sec('W09', 'moving a connected wall regenerates its junctions');
+{ const s = build([W('h', 10, 10, 40, 10), W('p', 25, 10, 25, 30), W('q', 10, 10, 10, 30)]);
+  applyOp(s, { t: 'editWall', id: 'h', set: { y1: 14, y2: 14 } });
+  ok('the partition followed the wall (its end is now on it)', s.walls.p.y1 === 14 && s.walls.p.x1 === 25, JSON.stringify(s.walls.p));
+  ok('the corner wall followed too', s.walls.q.y1 === 14 && s.walls.q.x1 === 10);
+  const g = geoOf(s); ok('still one clean outline after the move', union(ringsOf(g, ['h', 'p', 'q'])).length === 1); common(g, 'after move');
+  ok('the tee still stops on the moved face', near(Math.min(...g.walls.get('p').rings.flat().map((p) => p[1])), 14 + t4, 1e-4));
+  // turning a wall: the corner and the tee follow
+  const s2 = build([W('h', 10, 10, 40, 10), W('p', 25, 10, 25, 30), W('q', 10, 10, 10, 30)]);
+  applyOp(s2, { t: 'editWall', id: 'h', set: { x1: 10, y1: 10, x2: 40, y2: 16 } });
+  const g2 = geoOf(s2); ok('after turning the wall: one outline, no overlap', union(ringsOf(g2, ['h', 'p', 'q'])).length === 1 && maxOverlap(g2) < 1e-6);
+  ok('the tee slid along its own line to meet the turned wall', s2.walls.p.x1 === 25 && near(s2.walls.p.y1, 13, 1e-6), JSON.stringify(s2.walls.p));
+  // curving it: the tee follows the curve
+  const s3 = build([W('h', 10, 10, 40, 10), W('p', 25, 10, 25, 30)]); applyOp(s3, { t: 'editWall', id: 'h', set: { bulge: -4 } });
+  const g3 = geoOf(s3); ok('after curving the wall: the tee meets the curve, no overlap', g3.joins.some((j) => j.kind === 'T' && j.a === 'p') && maxOverlap(g3) < 1e-6 && union(ringsOf(g3, ['h', 'p'])).length === 1, JSON.stringify(s3.walls.p));
+  // the old slide (square walls) still stretches the walls joined to it
+  const s4 = build([W('v', 30, 0, 30, 52), W('k', 0, 20, 30, 20)]); applyOp(s4, { t: 'moveWall', id: 'v', to: 33 });
+  ok('sliding a square wall stretches the tee joined to it', s4.walls.k.x2 === 33);
+  pic('W09 moved + turned', s2, 20, 12); }
+
+// ---------- W10 delete ----------
+sec('W10', 'deleting a connected wall regenerates what is left');
+{ const s = build([W('h', 10, 10, 40, 10), W('p', 25, 10, 25, 30), W('q', 10, 10, 10, 30)]); applyOp(s, { t: 'delWall', id: 'h' });
+  const g = geoOf(s); ok('the tee is now a plain wall with square ends', verts(g.walls.get('p').rings)[0] === 4 && g.walls.get('p').ends.every((e) => !e));
+  ok('its end stays where it was (no jump)', s.walls.p.y1 === 10); common(g, 'after delete');
+  const ys = g.walls.get('p').rings.flat().map((q) => q[1]); ok('and its end is square at the old centreline', near(Math.min(...ys), 10, 1e-4)); }
+
+// ---------- W11 join off ----------
+sec('W11', 'turning joining off at one end keeps the walls apart');
+{ const s = build([W('a', 10, 10, 30, 10), W('b', 10, 10, 10, 30, { join: ['off', 'auto'] })]), g = geoOf(s);
+  ok('the end with joining off is square, not mitred or stretched', verts(g.walls.get('b').rings)[0] === 4 && !g.walls.get('b').ends[0]);
+  ok('the wall is drawn apart (its seam stays visible)', g.apart.some((x) => x.id === 'b')); common(g, 'join off');
+  ok('it does not follow when the other wall moves', (() => { const t = cloneState(s); applyOp(t, { t: 'editWall', id: 'a', set: { y1: 6, y2: 6 } }); return t.walls.b.y1 === 10; })());
+  ok('turned back on, it joins again', (() => { const t = cloneState(s); applyOp(t, { t: 'editWall', id: 'b', set: { join: ['auto', 'auto'] }, carry: false }); return geoOf(t).joins.some((j) => j.kind === 'L'); })());
+  pic('W11 join off', s, 10, 10, 30, 'b'); }
+
+// ---------- W12 2D = 3D ----------
+sec('W12', '2D and 3D come from the same geometry');
+{ const states = { sample: build((await import('./src/model.js')).sampleOps()), room: build([W('n', 10, 10, 30, 10), W('e', 30, 10, 30, 25), W('s', 30, 25, 10, 25), W('w', 10, 25, 10, 10)]), curved: build([W('arc', 10, 30, 40, 30, { bulge: -8 }), W('p', 25, 14, 25, 22)]) };
+  for (const [k, s] of Object.entries(states)) {
+    const g = geoOf(s), prisms = check3D(g, k);
+    let same = true;
+    for (const pr of prisms.filter((p) => p.part === 'wall')) for (const geom of prismGeometry(pr)) {
+      const p = geom.attributes.position.array;
+      for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i + 1]) < 1e-9 && !hasV(pr.rings, p[i] / 0.5, p[i + 2] / 0.5, 2e-3)) same = false;
+    }
+    ok(`${k}: the 3D footprint corners are exactly the plan corners`, same);
+    const w3 = prisms.filter((p) => p.part === 'wall'); ok(`${k}: one 3D solid set per wall, same walls as the plan`, new Set(w3.map((p) => p.id)).size === g.walls.size);
+  } }
+
+// ---------- W13 identity ----------
+sec('W13', 'joined walls stay separate, selectable walls');
+{ const s = build([W('h', 10, 10, 40, 10), W('p', 25, 10, 25, 30), W('q', 10, 10, 10, 30)]), g = geoOf(s);
+  ok('every authored wall has its own geometry', ['h', 'p', 'q'].every((id) => g.walls.get(id)?.rings.length));
+  const probes = [[25, 10], [25, 10.5], [10, 10], [9.7, 9.7], [10.2, 10.2], [25.3, 11]];
+  ok('every point inside the junctions belongs to exactly one wall', probes.every((pt) => ['h', 'p', 'q'].filter((id) => inside(pt, g.walls.get(id).rings)).length === 1), probes.map((pt) => ['h', 'p', 'q'].filter((id) => inside(pt, g.walls.get(id).rings)).join('')).join(' '));
+  ok('the authored walls are unchanged by joining (still straight lines, same ends)', s.walls.p.y1 === 10 && s.walls.q.x1 === 10 && !s.walls.h.joined); }
+
+// ---------- W14 undo / redo ----------
+sec('W14', 'undo and redo restore geometry and joins');
+{ const p = hist.newProject(TEST_SHELL, []), G = () => geoOf(hist.stateAt(p));
+  hist.commit(p, W('h', 10, 10, 40, 10)); hist.commit(p, W('p', 25, 10, 25, 30)); const before = hash(G());
+  hist.commit(p, { t: 'editWall', id: 'h', set: { y1: 14, y2: 14 } }); const after = hash(G());
+  hist.undo(p); ok('undo restores the geometry exactly', hash(G()) === before);
+  ok('undo restores the joined wall position', hist.stateAt(p).walls.p.y1 === 10);
+  hist.redo(p); ok('redo brings the move back exactly', hash(G()) === after && hist.stateAt(p).walls.p.y1 === 14);
+  hist.undo(p); hist.undo(p); ok('two undos remove the tee', !hist.stateAt(p).walls.p); hist.redo(p); hist.redo(p); ok('two redos rebuild it all', hash(G()) === after);
+  hist.undo(p); hist.commit(p, W('z', 5, 40, 20, 40)); ok('a new edit after undo ends the redo trail', !hist.redo(p)); }
+
+// ---------- W15 save / reopen ----------
+sec('W15', 'saving and reopening keeps every join');
+{ const p = hist.newProject(TEST_SHELL, [W('a', 10, 10, 30, 10), W('b', 10, 10, 10, 30, { thick: 8, height: 72 }), W('arc', 30, 10, 30, 40, { bulge: 5 }), W('c', 10, 20, 24, 20, { join: ['auto', 'off'] })]);
+  const g0 = geoOf(hist.stateAt(p)), text = JSON.stringify(p), p2 = JSON.parse(text), g1 = geoOf(hist.stateAt(p2));
+  ok('reopened geometry is identical', hash(g0) === hash(g1));
+  ok('reopened joins are identical', JSON.stringify(g0.joins) === JSON.stringify(g1.joins), `${g0.joins.length} joins`);
+  ok('thickness, height, curve and join settings survive', (() => { const w = hist.stateAt(p2).walls; return w.b.thick === 8 && w.b.height === 72 && w.arc.bulge === 5 && w.c.join[1] === 'off'; })());
+  const old = { v: 1, shell: TEST_SHELL, current: 'main', head: 1, branches: { main: { id: 'main', name: 'main', parent: null, forkAt: 0, ops: [{ t: 'addWall', id: 'w1', x1: 24, y1: 0, x2: 24, y2: 52 }], created: 0 } } };
+  ok('a project saved before this version still opens and joins', geoOf(hist.stateAt(old)).joins.filter((j) => j.kind === 'T').length === 2); }
+
+// ---------- W16 openings on any wall ----------
+sec('W16', 'doors and windows sit on curved and angled walls, cut square to the wall');
+{ const s = build([W('arc', 10, 40, 50, 40, { bulge: 8 }), { t: 'addDoor', id: 'd', wall: 'arc', s: 6, width: 5, swing: 1, hinge: 0 }, { t: 'addWin', id: 'n', wall: 'arc', s: 20, width: 10, glaze: 'curved' }]);
+  const A = analyze(s), g = A.geo, wg = g.walls.get('arc'), a = arcInfo(s.walls.arc), F = frame(s.walls.arc), t = 0.75;
+  ok('the door is valid and cut', A.doors.find((d) => d.id === 'd').valid && wg.openings.some((o) => o.kind === 'door' && o.rings.length));
+  // the jambs point at the arc's centre: the wall's corners at each jamb sit at R - t/2 and R + t/2 on the radial line
+  // (the faces between the curve's points are straight facets, so a jamb corner sits on the radial line within the
+  //  facet's sag of R +- t/2, under 0.2 in here)
+  const jamb = (sAt) => { const p = F.at(sAt).p, u = [(p[0] - a.ctr[0]) / a.R, (p[1] - a.ctr[1]) / a.R];
+    const on = wg.rings.flat().filter((q) => Math.abs(u[0] * (q[1] - a.ctr[1]) - u[1] * (q[0] - a.ctr[0])) < 5e-4 && (q[0] - a.ctr[0]) * u[0] + (q[1] - a.ctr[1]) * u[1] > 0).map((q) => Math.hypot(q[0] - a.ctr[0], q[1] - a.ctr[1]));
+    return [-1, 1].every((k) => on.some((r) => Math.abs(r - (a.R + k * t / 2)) < 0.03)); };
+  ok('door jambs are square to the curve (radial), both faces, both sides', jamb(6) && jamb(11));
+  ok('window jambs are radial too', jamb(20) && jamb(30));
+  const wn = wg.openings.find((o) => o.kind === 'window');
+  ok('curved glass: one pane that follows the wall', wn.panes.length === 1 && wn.panes[0].length > 3 && wn.glass.length > 0);
+  const s2 = cloneState(s); applyOp(s2, { t: 'setWin', id: 'n', set: { glaze: 'flat' } }); const wn2 = analyze(s2).geo.walls.get('arc').openings.find((o) => o.kind === 'window');
+  ok('flat panes: a 60 in window becomes two straight panes of 30 in', wn2.panes.length === 2 && wn2.panes.every((pn) => pn.length === 2 && near(Math.hypot(pn[1][0] - pn[0][0], pn[1][1] - pn[0][1]) * 6, 30, 0.6)));
+  ok('the opening areas add up: wall + door + window = the uncut wall', (() => { const s0 = build([W('arc', 10, 40, 50, 40, { bulge: 8 })]), full = Math.abs(sumA(analyze(s0).geo.walls.get('arc').rings)); const parts = Math.abs(sumA(wg.rings)) + wg.openings.reduce((x, o) => x + Math.abs(sumA(o.rings)), 0); return near(full, parts, 1e-3); })());
+  const s3 = build([W('ang', 10, 10, 40, 30), { t: 'addDoor', id: 'd2', wall: 'ang', s: 10, width: 6, swing: -1, hinge: 1 }]), g3 = analyze(s3);
+  ok('a door on an angled wall is valid and cut', g3.doors.find((d) => d.id === 'd2').valid && g3.geo.walls.get('ang').openings.length === 1);
+  ok('its leaf is square to the wall and as long as the opening', (() => { const d = g3.doors.find((x) => x.id === 'd2'), leaf = [d.tip[0] - d.hingeP[0], d.tip[1] - d.hingeP[1]], wd = [30, 20]; return near(leaf[0] * wd[0] + leaf[1] * wd[1], 0, 1e-6) && near(Math.hypot(...leaf), 6, 1e-6); })());
+  common(g, 'openings on a curve');
+  pic('W16 door + window, curve', s, 30, 45, 9, 'n'); }
+
+// ---------- W17 rooms through curved and angled walls ----------
+sec('W17', 'curved and angled walls close rooms; their doors connect them');
+{ const base = [W('a', 24, 0, 24, 20), W('arc', 24, 20, 64, 40, { bulge: 5 })];
+  const s = build([...base, { t: 'addDoor', id: 'd', wall: 'arc', s: 8, width: 5, swing: 1, hinge: 0 }]), A = analyze(s);
+  const r = (x, y) => A.roomOf[y * A.W + x];
+  ok('the curve closes a room (the corner where it leaves the square wall does not leak)', (() => { const A0 = analyze(build(base)); return A0.roomOf[5 * A0.W + 40] !== A0.roomOf[45 * A0.W + 40]; })());
+  ok('a curve running flat inside one row of cells still separates the rows', (() => { const A0 = analyze(build(base)); const x = 41; return A0.roomOf[33 * A0.W + x] !== A0.roomOf[36 * A0.W + x]; })());
+  ok('with its door, the room is reachable (no "no way in")', !A.checks.some((c) => c.rule === 'roomDoor'));
+  ok('without it, the room is flagged', analyze(build(base)).checks.some((c) => c.rule === 'roomDoor'));
+  const s2 = build([W('v', 30, 0, 30, 30), W('sl', 0, 40, 29.7, 20)]), A2 = analyze(s2);   // a slanted wall drawn to the face, not the centreline
+  ok('a slanted wall drawn to another wall\'s face leaves no slot between them', A2.roomOf[10 * A2.W + 5] !== A2.roomOf[45 * A2.W + 5]);
+  const s3 = build([...base, { t: 'addWin', id: 'n', wall: 'arc', s: 18, width: 8 }]), A3 = analyze(s3);
+  ok('a window does not let you walk through', A3.checks.some((c) => c.rule === 'roomDoor'));
+  pic('W17 curve closes a room', s, 40, 26, 6); }
+
+// ---------- W18 placing and dragging openings ----------
+sec('W18', 'openings slide along their wall, snap, keep clear of joined walls and each other');
+{ const s = build([W('h', 10, 20, 50, 20), W('t', 30, 20, 30, 40), W('l', 10, 15, 10, 20)]);
+  const pl = placeOn(s, 'h', 15, 5, {});
+  ok('placed by its middle, on the free stretch before the tee', pl && pl.s + 5 <= 30 - t4 - JAMB + 1e-9 && pl.s >= t4 + JAMB - 1e-9);
+  ok('measured from the face: the dimensions add up to the stretch', near(pl.dims[0] + 5 + pl.dims[1], pl.b - pl.a, 1e-9) && near(pl.a, t4, 1e-9) && near(pl.b, 20 - t4, 1e-9));
+  ok('moves in 2 in steps from the face', near(((pl.s - pl.a) * 6) % 2, 0, 1e-6) || near(((pl.s - pl.a) * 6) % 2, 2, 1e-6));
+  const c = placeOn(s, 'h', 10.1, 5, { tol: 0.5 });
+  ok('snaps to the middle of the clear stretch when close', c.centred && near(c.s, (c.a + c.b - 5) / 2, 1e-9), `s=${c.s.toFixed(3)}`);
+  const far = placeOn(s, 'h', 19.5, 5, {});
+  ok('dragged onto the tee, it stops 2 in short of the tee\'s face', near(far.s + 5, 20 - t4 - JAMB, 1e-9) || near(far.s, 20 + t4 + JAMB, 1e-9));
+  const s2 = cloneState(s); applyOp(s2, { t: 'addDoor', id: 'd', wall: 'h', s: 5, width: 5, swing: 1, hinge: 0 });
+  const nb = placeOn(s2, 'h', 7, 5, { skip: 'n' });
+  ok('it keeps 2 in from another opening', nb && (nb.s >= 10 + JAMB - 1e-9 || nb.s + 5 <= 5 - JAMB + 1e-9));
+  ok('no room on a short wall: refused', placeOn(s, 'l', 5, 5, {}) === null);
+  const app = cloneState(s2); applyOp(app, { t: 'setDoor', id: 'd', set: { wall: 't', s: 4 } }); const A = analyze(app);
+  ok('moved onto another wall: valid there, gone from the first', A.doors.find((x) => x.id === 'd').wall === 't' && A.geo.walls.get('h').openings.length === 0 && A.geo.walls.get('t').openings.length === 1); }
+
+// ---------- W19 old plans ----------
+sec('W19', 'doors saved the old way open in the same place');
+{ const s = build((await import('./src/model.js')).sampleOps()), A = analyze(s), d = (id) => A.doors.find((x) => x.id === id);
+  ok('sample door 1: same hinge and leaf as before (hinge 24,20 → leaf 19,20)', hasV([[d('d1').hingeP]], 24, 20) && hasV([[d('d1').tip]], 19, 20));
+  ok('sample door 3: hinge 29,20 → leaf 29,25', hasV([[d('d3').hingeP]], 29, 20) && hasV([[d('d3').tip]], 29, 25));
+  ok('same cuts as before: wA 20-25 and 27-32, wD 29-34', JSON.stringify(A.geo.walls.get('wA').openings.map((o) => [o.lo, o.hi])) === '[[20,25],[27,32]]' && JSON.stringify(A.geo.walls.get('wD').openings.map((o) => [o.lo, o.hi])) === '[[29,34]]');
+  const r = build([W('rev', 24, 52, 24, 0), { t: 'addDoor', id: 'x', wall: 'rev', at: 20, width: 5, swing: -1, hinge: 0 }]), dx = analyze(r).doors.find((x) => x.id === 'x');
+  ok('on a wall drawn the other way: same place, same swing side, same hinge', near(dx.lo, 20) && near(dx.hi, 25) && hasV([[dx.hingeP]], 24, 20) && hasV([[dx.tip]], 19, 20)); }
+
+// ---------- W20 openings keep their place ----------
+sec('W20', 'doors and windows stay put in the room when their wall changes');
+{ const s = build([W('h', 10, 20, 50, 20), { t: 'addDoor', id: 'd', wall: 'h', s: 20, width: 5, swing: 1, hinge: 0 }]);
+  const mid = (st) => analyze(st).doors.find((x) => x.id === 'd').mid;
+  const m0 = mid(s), s1 = cloneState(s); applyOp(s1, { t: 'editWall', id: 'h', set: { x1: 4 } });
+  ok('stretching the wall from its start leaves the door where it was', near(mid(s1)[0], m0[0], 1e-6) && near(mid(s1)[1], m0[1], 1e-6), `s ${s.doors.d.s} -> ${s1.doors.d.s}`);
+  const s2 = cloneState(s); applyOp(s2, { t: 'moveWall', id: 'h', to: 24 });
+  ok('sliding the wall carries the door with it', near(mid(s2)[0], m0[0], 1e-6) && near(mid(s2)[1], 24, 1e-6));
+  const s3 = cloneState(s); applyOp(s3, { t: 'editWall', id: 'h', set: { bulge: 6 } });
+  ok('curving the wall keeps the door at the same place along it (nearest point)', analyze(s3).doors.find((x) => x.id === 'd').valid && Math.abs(mid(s3)[0] - m0[0]) < 1.5); }
+
+// ---------- W21 tangent curves ----------
+sec('W21', 'a curve can leave a wall without a kink');
+{ const ang = (u, v) => Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))) * 180 / Math.PI;
+  const k = tangentBulge([30, 20], [40, 30], [1, 0]);
+  const s = build([W('st', 10, 20, 30, 20), W('arc', 30, 20, 40, 30, { bulge: k })]), g = geoOf(s);
+  ok('the tangent bulge makes the curve leave in the wall\'s direction', ang(travelAt(s.walls.st, 1), travelAt(s.walls.arc, 0)) < 1e-6, `bulge ${k.toFixed(4)}`);
+  ok('it is offered as the tangent snap', tangentOptions(s, { ...s.walls.arc, bulge: 1 }).some((o) => o.end === 0 && near(o.bulge, k, 1e-9)));
+  ok('the joint is read as straight on (no mitre)', g.walls.get('arc').ends[0]?.kind === 'I');
+  const U = union(ringsOf(g, ['st', 'arc']));
+  // the turn of the outline at the two face points of the joint (30, 20 -+ t/2)
+  const turnAt = (rings, x, y) => Math.max(0, ...rings.flatMap((r) => r.map((p, i) => { if (Math.hypot(p[0] - x, p[1] - y) > 0.01) return 0; const a = r[(i - 1 + r.length) % r.length], b = r[(i + 1) % r.length], u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]]; return ang(u.map((c) => c / Math.hypot(...u)), v.map((c) => c / Math.hypot(...v))); })));
+  const maxTurn = Math.max(turnAt(U, 30, 20 - t4), turnAt(U, 30, 20 + t4));
+  // a curve is drawn as straight facets of at most 4°, so "smooth" means no sharper than the curve's own facets
+  const kinkU = union(ringsOf(geoOf(build([W('st', 10, 20, 30, 20), W('arc', 30, 20, 40, 30, { bulge: 4 })])), ['st', 'arc']));
+  const kinkTurn = Math.max(turnAt(kinkU, 30, 20 - t4), turnAt(kinkU, 30, 20 + t4), ...kinkU.flatMap((r) => r.map((p) => (Math.hypot(p[0] - 30, p[1] - 20) < 0.6 ? turnAt(kinkU, p[0], p[1]) : 0))));
+  ok('both faces run on smoothly through the joint (no sharper than the curve\'s own 4° facets)', maxTurn <= 4, `${maxTurn.toFixed(2)}° here; a kinked joint turns ${kinkTurn.toFixed(0)}°`);
+  const kink = build([W('st', 10, 20, 30, 20), W('arc', 30, 20, 40, 30, { bulge: 4 })]);
+  ok('the same curve with another bulge is a kink, joined as a corner', geoOf(kink).walls.get('arc').ends[0]?.kind === 'L');
+  const k2 = tangentBulge([40, 30], [40, 44], travelAt(s.walls.arc, 1)), s2 = build([W('st', 10, 20, 30, 20), W('arc', 30, 20, 40, 30, { bulge: k }), W('arc2', 40, 30, 40, 44, { bulge: k2 })]);
+  ok('a second curve chained on is tangent too (S or C curves)', ang(travelAt(s2.walls.arc, 1), travelAt(s2.walls.arc2, 0)) < 1e-6 && geoOf(s2).walls.get('arc2').ends[0]?.kind === 'I');
+  common(g, 'tangent'); pic('W21 tangent curve', s2, 30, 30, 12); }
+
+// ---------- W22 round a corner ----------
+sec('W22', 'rounding a corner trims both walls and joins them with a tangent arc');
+{ const s = build([W('a', 10, 40, 10, 10), W('b', 10, 10, 40, 10)]);
+  const r = filletOps(s, 'a', 1, 'b', 0, 6, 'f'); const s2 = cloneState(s); applyOp(s2, r.op); const g = geoOf(s2), ai = arcInfo(s2.walls.f);
+  ok('both walls are cut back by the same length', s2.walls.a.y2 === 16 && s2.walls.b.x1 === 16);
+  ok('the arc has the radius asked for, centred inside the corner', near(ai.R, 6, 1e-6) && near(ai.ctr[0], 16, 1e-6) && near(ai.ctr[1], 16, 1e-6), `R ${ai.R.toFixed(4)}`);
+  ok('both joints are tangent (straight on)', g.walls.get('f').ends.every((e) => e?.kind === 'I'));
+  ok('one smooth outline', union(ringsOf(g, ['a', 'b', 'f'])).length === 1); common(g, 'fillet');
+  const s3 = build([W('a', 10, 40, 10, 10), W('b', 10, 10, 40, 10), { t: 'addDoor', id: 'd', wall: 'b', s: 2, width: 5, swing: 1, hinge: 0 }]);
+  ok('it stops short of a door: the limit is the door less 2 in', near(filletLimit(s3, 'a', 1, 'b', 0), 2 - JAMB, 1e-9) && filletOps(s3, 'a', 1, 'b', 0, 6, 'f') === null && !!filletOps(s3, 'a', 1, 'b', 0, 1.5, 'f'));
+  ok('a corner of a curved wall is not offered (curved walls are rounded with their curve)', filletOps(build([W('a', 10, 40, 10, 10, { bulge: 2 }), W('b', 10, 10, 40, 10)]), 'a', 1, 'b', 0, 3, 'f') === null);
+  pic('W22 rounded corner', s2, 18, 18, 14, 'f'); }
+
+// ---------- W23 3D of windows ----------
+sec('W23', 'windows in 3D: their own sill and head, thin glass along the curve or in flat panes');
+{ const s = build([W('arc', 10, 40, 50, 40, { bulge: 8 }), { t: 'addWin', id: 'n', wall: 'arc', s: 20, width: 10, sill: 24, head: 78 }]), g = geoOf(s), P = wallPrisms(g);
+  const sill = P.find((p) => p.id === 'arc' && p.part === 'sill'), head = P.find((p) => p.id === 'arc' && p.part === 'head'), glass = P.find((p) => p.id === 'arc' && p.part === 'glass');
+  ok('sill up to 24 in, head from 78 in', near(sill.y1, 2) && near(head.y0, 6.5));
+  ok('the glass is a thin pane inside the opening, not a block', Math.abs(sumA(glass.rings)) < Math.abs(sumA(sill.rings)) * 0.5 && Math.abs(sumA(intersect(glass.rings, sill.rings))) > Math.abs(sumA(glass.rings)) * 0.99);
+  const E = wallEdges(g, P);
+  ok('jamb edges run from the sill to the head', E.filter((e) => near(e[1], 2) && near(e[4], 6.5) && near(e[0], e[3]) && near(e[2], e[5])).length >= 4); }
+
+// ---------- performance ----------
+sec('PERF', 'fast enough to solve on every drag frame');
+{ const s = build((await import('./src/model.js')).sampleOps());
+  for (let i = 0; i < 15; i++) analyze(s).geo;   // warm up (the first runs are before the browser optimises the code)
+  const ts = []; for (let i = 0; i < 41; i++) { const t = performance.now(); analyze(s).geo; ts.push(performance.now() - t); } ts.sort((a, b) => a - b);
+  const ms = ts[20], p90 = ts[36];
+  ok('sample plan: analysis + wall solve per frame (median of 41, after warm-up)', ms < 16, `median ${ms.toFixed(1)} ms, 90th percentile ${p90.toFixed(1)} ms`);
+  const ops = []; for (let i = 0; i < 8; i++) { ops.push(W('v' + i, 6 + i * 7, 0, 6 + i * 7, 52)); ops.push(W('k' + i, 0, 5 + i * 6, 64, 5 + i * 6)); }
+  const s2 = build(ops); const t0 = performance.now(); const g2 = analyze(s2).geo; const ms2 = performance.now() - t0;
+  ok('16 walls, 64 crossings: solved', ms2 < 120, `${ms2.toFixed(0)} ms, ${g2.joins.length} joins`); common(g2, 'grid of 16'); }
+
+// ---------- picture sheet ----------
+{ const CW = 300, CH = 240, cols = 4, rows = Math.ceil(sheet.length / cols);
+  const outC = document.createElement('canvas'); outC.width = CW * cols; outC.height = (CH + 28) * rows;
+  const o = outC.getContext('2d'); o.fillStyle = '#ecebe8'; o.fillRect(0, 0, outC.width, outC.height);
+  const cv = document.createElement('canvas'); cv.style.cssText = `position:fixed;left:0;top:0;width:${CW}px;height:${CH}px;visibility:hidden`; document.body.append(cv);
+  sheet.forEach((it, i) => {
+    const A = analyze(it.s), ui = { sel: it.sel, lens: { clear: false, walk: false, daylight: false, sight: false, access: false, sun: false }, sun: { season: 0, minutes: 540 } };
+    draw(cv, { scale: it.scale, ox: CW / 2 - it.x * it.scale, oy: CH / 2 - it.y * it.scale }, it.s, A, ui);
+    const x = (i % cols) * CW, y = Math.floor(i / cols) * (CH + 28);
+    o.drawImage(cv, x, y, CW, CH); o.fillStyle = '#111211'; o.font = '13px ui-monospace, Menlo, monospace'; o.fillText('AFTER · ' + it.label, x + 10, y + CH + 19);
+    o.strokeStyle = '#c9c8c3'; o.strokeRect(x + .5, y + .5, CW - 1, CH - 1);
+  });
+  cv.remove(); document.getElementById('sheet').append(outC); window.__sheet = outC;
+}
+const ids = Object.keys(results);
+document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass: ${ids.map((k) => `${k} ${results[k] ? '✓' : '✗'}`).join(' · ')}</p>`;
+window.__wallTests = { passes, fails, results };
+</script></body></html>

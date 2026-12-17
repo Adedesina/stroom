@@ -1,6 +1,7 @@
 // Feasible bands, "why is this wall here", and ghost forks (nearby moves that score better).
 import { analyze } from './analyze.js';
 import { applyOp, cloneState, wallRange } from './model.js';
+import { isAxis } from './walls.js';
 import { CATALOG, place } from './catalog.js';
 
 export function score(A) {
@@ -54,6 +55,7 @@ export function wallWhy(band) {
 export function candidateMoves(s) {
   const moves = [];
   for (const w of Object.values(s.walls)) {
+    if (!isAxis(w)) continue;   // ghost forks slide square walls only
     const R = slideRange(s, w.id);
     for (let d = -6; d <= 6; d++) {
       const to = R.cur + d; if (!d || to < R.lo || to > R.hi) continue;
@@ -82,7 +84,7 @@ export function candidateMoves(s) {
 const BACK = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 function blocked(s, R) {
   if (R.x < 0 || R.y < 0 || R.x + R.w > s.shell.w || R.y + R.h > s.shell.h) return true;
-  return Object.values(s.walls).some((w) => { const r = wallRange(w); return r.v ? r.c > R.x && r.c < R.x + R.w && r.hi > R.y && r.lo < R.y + R.h : r.c > R.y && r.c < R.y + R.h && r.hi > R.x && r.lo < R.x + R.w; });
+  return Object.values(s.walls).filter(isAxis).some((w) => { const r = wallRange(w); return r.v ? r.c > R.x && r.c < R.x + R.w && r.hi > R.y && r.lo < R.y + R.h : r.c > R.y && r.c < R.y + R.h && r.hi > R.x && r.lo < R.x + R.w; });
 }
 // Turn about the centre, then slide backwards until the back meets a wall.
 export function turnToWall(s, f, rot) {

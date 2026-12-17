@@ -74,9 +74,48 @@ function build(el) {
   el.classList.add('glass-on');
 }
 
+// ---- shared look + cursor highlight (injected, so the front page and the planner use one source) ----
+const CSS = `
+.glass{background-color:rgba(246,245,243,.55);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:box-shadow .4s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.5),inset -1px 0 0 rgba(255,255,255,.25),
+    /* sun rim: the edge facing the sun glows, the far edge dims (offset along the sun's direction; see setSun) */
+    inset calc(var(--sdx,0) * -2.5px) calc(var(--sdy,0) * -2.5px) 0 0 rgba(var(--sun-c,255,205,120),var(--sun-a,0)),
+    inset calc(var(--sdx,0) * 2px) calc(var(--sdy,0) * 2px) 0 0 rgba(17,18,17,calc(var(--sun-a,0) * .1)),
+    0 10px 30px rgba(0,0,0,.07)}
+.glass.glass-on{background-color:rgba(246,245,243,.22)}
+.chip.glass{background-color:rgba(246,245,243,.4)}
+.glass[data-tint=hard]{background-color:rgba(210,74,58,.17)} /* breaks a rule */
+.glass[data-tint=soft]{background-color:rgba(224,162,58,.2)}  /* works, but worse */
+.glass{transition:box-shadow .4s,background-color .4s}
+.float.insp.glass,.float.tray.glass{background-color:rgba(246,245,243,.62)} /* text-heavy panels stay more opaque */
+/* faint light that follows the cursor: a soft white pool under the pointer, only visible within ~170px of it */
+.glass{background-image:radial-gradient(170px circle at var(--gx,-999px) var(--gy,-999px),rgba(255,255,255,var(--glass-light,.5)),rgba(255,255,255,0) 70%)}
+@media (prefers-reduced-motion:reduce){.glass{background-image:none}}`;
+let started = false, tracked = new Set(), raf = 0, px = 0, py = 0;
+function start() {
+  if (started) return; started = true;
+  const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
+  const paint = () => { raf = 0; for (const el of tracked) { if (!el.isConnected) { tracked.delete(el); continue; } const r = el.getBoundingClientRect();
+    el.style.setProperty('--gx', (px - r.left) + 'px'); el.style.setProperty('--gy', (py - r.top) + 'px'); } };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+}
+
 export function glass(el) {
+  start(); tracked.add(el);
   if (!SUPPORTED || el._glassWatch) return;
   const ro = new ResizeObserver(() => build(el)); ro.observe(el); el._glassWatch = ro;
   build(el);
 }
 export function glassAll(root = document) { root.querySelectorAll('.glass').forEach(glass); }
+
+// The sun lights the glass. dx, dy = unit direction TO the sun in screen space (x right, y down, as sunAt() gives);
+// alt = degrees above the horizon. Low sun is amber, high sun is near white. setSun(null) turns the rim off.
+export function setSun(sun) {
+  const r = document.documentElement.style;
+  if (!sun || sun.up === false) { r.setProperty('--sun-a', '0'); return; }
+  const warm = Math.max(0, Math.min(1, 1 - (sun.alt ?? 20) / 50));
+  r.setProperty('--sdx', sun.dx.toFixed(3)); r.setProperty('--sdy', sun.dy.toFixed(3));
+  r.setProperty('--sun-c', `255,${Math.round(245 - 40 * warm)},${Math.round(225 - 105 * warm)}`);
+  r.setProperty('--sun-a', (0.55 + 0.35 * (1 - warm)).toFixed(2));
+}

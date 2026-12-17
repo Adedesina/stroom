@@ -1,5 +1,6 @@
 // Canvas drawing of the plan, lenses, bands and previews.
-import { wallRange } from './model.js';
+import { pointAt } from './walls.js';
+export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
 // amber = sun, red = breaks a rule, green = clear. Selection is shown with a soft ink halo, not a colour.
@@ -86,7 +87,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // door swings
-  for (const d of A.doors) if (d.valid) { g.fillStyle = 'rgba(0,0,0,0.025)'; g.fillRect(...rect(d.swingRect)); }
+  for (const d of A.doors) if (d.valid) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
 
   // furniture
   for (const p of A.furn) drawFurn(g, p, X, Y, S, ui.sel === p.f.id, A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
@@ -102,27 +103,23 @@ export function draw(cv, view, s, A, ui) {
     g.beginPath(); g.arc(fx, fy, Math.max(4, S * 0.9), 0, Math.PI * 2); g.fill(); g.stroke();
   }
 
-  // walls (solids), shell, windows
-  g.lineCap = 'butt';
-  g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75);
-  const wl = Math.max(2.5, S * 0.75);
-  for (const sg of A.solids) {
-    const sel = ui.sel && s.walls[ui.sel] && wallMatches(s.walls[ui.sel], sg);
-    const seg = () => (sg.v ? line(g, X(sg.c), Y(sg.lo), X(sg.c), Y(sg.hi)) : line(g, X(sg.lo), Y(sg.c), X(sg.hi), Y(sg.c)));
-    if (sel) { g.strokeStyle = HALO; g.lineWidth = wl + 10; g.lineCap = 'round'; seg(); g.lineCap = 'butt'; g.lineWidth = wl; }
-    g.strokeStyle = INK; seg();
+  // walls: the solved geometry from walls.js, never strokes. Joined walls are one poché with no line between them;
+  // a wall with a join turned off is filled on its own with its outline kept, so the seam stays visible.
+  const geo = A.geo;
+  const ringPath = (rings) => { g.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
+  const selG = ui.sel && geo.walls.get(ui.sel);
+  if (selG) { ringPath(selG.rings); g.strokeStyle = HALO; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
+  g.fillStyle = INK; ringPath(geo.plan); g.fill('evenodd');
+  for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = INK; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
+  // windows: two glazing lines along each pane (following a curved wall, or straight panes)
+  for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
+    g.strokeStyle = INK; g.lineWidth = 1; const k = wg.t * 0.22;
+    for (const pn of o.panes) for (const side of [-1, 1]) { g.beginPath(); offsetLine(pn, k * side).forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
+    if (o.panes.length > 1) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], d = norm2(o.panes[i][1], o.panes[i - 1][0]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
   }
-  g.strokeStyle = INK; g.lineWidth = Math.max(4, S * 1.0);
+  for (const wn of A.wins || []) if (!wn.valid) { g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
+  for (const wn of A.wins || []) if (ui.sel === wn.id) { g.strokeStyle = HALO; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; }
   const en = A.doors[0];
-  shellEdge(g, X, Y, W, H, s.shell, en);
-  for (const win of s.shell.windows) {
-    const [x1, y1, x2, y2] = win.side === 'N' ? [win.a, 0, win.b, 0] : win.side === 'S' ? [win.a, H, win.b, H] : win.side === 'W' ? [0, win.a, 0, win.b] : [W, win.a, W, win.b];
-    g.strokeStyle = '#fff'; g.lineWidth = Math.max(4, S); line(g, X(x1), Y(y1), X(x2), Y(y2));
-    g.strokeStyle = INK; g.lineWidth = 1;
-    const o = Math.max(1.5, S * 0.3);
-    if (y1 === y2) { line(g, X(x1), Y(y1) - o, X(x2), Y(y2) - o); line(g, X(x1), Y(y1) + o, X(x2), Y(y2) + o); }
-    else { line(g, X(x1) - o, Y(y1), X(x2) - o, Y(y2)); line(g, X(x1) + o, Y(y1), X(x2) + o, Y(y2)); }
-  }
   for (const d of A.doors) drawDoor(g, d, X, Y, S, ui.sel === d.id);
   // entry arrow
   const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);
@@ -184,6 +181,40 @@ export function draw(cv, view, s, A, ui) {
     g.globalAlpha = 1;
   }
 
+  // the selected wall's handles: ends (filled = joined, ring = join off) and the middle (drag to curve it)
+  if (selG && !selG.shell) {
+    const P = selG.P, ends = [P[0], P[P.length - 1]], mid = midOf(selG);
+    ends.forEach((q, e) => { g.beginPath(); g.arc(X(q[0]), Y(q[1]), 5, 0, Math.PI * 2); g.fillStyle = selG.off[e] ? '#fff' : INK; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); });
+    g.save(); g.translate(X(mid[0]), Y(mid[1])); g.rotate(Math.PI / 4); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.fillRect(-4, -4, 8, 8); g.strokeRect(-4, -4, 8, 8); g.restore();
+  }
+  // where the cursor snapped while drawing: square = an end, triangle = on a wall, x = a crossing, dot = the grid
+  if (ui.snap) {
+    const x = X(ui.snap.x), y = Y(ui.snap.y); g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 1.5; g.beginPath();
+    if (ui.snap.kind === 'end') g.rect(x - 6, y - 6, 12, 12);
+    else if (ui.snap.kind === 'on') { g.moveTo(x, y - 7); g.lineTo(x + 7, y + 5); g.lineTo(x - 7, y + 5); g.closePath(); }
+    else if (ui.snap.kind === 'cross') { g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x + 6, y - 6); g.lineTo(x - 6, y + 6); }
+    else g.arc(x, y, 3, 0, Math.PI * 2);
+    g.stroke();
+    if (ui.snap.label) label(g, ui.snap.label, x, y - 16, 9, INK, 400, MONO);
+  }
+
+  // live dimensions while an opening is moved: jamb to the face of the nearest wall each side
+  if (ui.dims) for (const dm of ui.dims) dimLine(g, dm.a, dm.b, dm.n, dm.text, X, Y);
+  // round-a-corner handles on the selected wall's corners (a small quarter circle inside the corner)
+  if (ui.rounds) for (const r of ui.rounds) {
+    const x = X(r.at[0]), y = Y(r.at[1]); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(x, y, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
+    const ang = Math.atan2(r.d[1], r.d[0]); g.lineWidth = 1.2; g.beginPath(); g.arc(x - r.d[0] * 5, y - r.d[1] * 5, 6, ang - 0.75, ang + 0.75); g.stroke();   // a rounded corner, in little
+  }
+  // the chain being drawn: where the next wall starts
+  if (ui.chain) { const x = X(ui.chain[0]), y = Y(ui.chain[1]); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }
+  if (ui.hover) {
+    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${MONO}`; g.letterSpacing = '0.08em';
+    const w = g.measureText(ui.hover.text.toUpperCase()).width + 12; g.letterSpacing = '0px';
+    g.fillStyle = INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
+    g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);
+  }
+
   // drawing preview
   if (ui.draft) {
     g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
@@ -192,28 +223,33 @@ export function draw(cv, view, s, A, ui) {
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
-function wallMatches(w, sg) { const r = wallRange(w); return r.v === sg.v && r.c === sg.c && sg.lo >= r.lo && sg.hi <= r.hi; }
-
-function shellEdge(g, X, Y, W, H, shell, en) {
-  const gap = (side) => (shell.entry.side === side ? [en.lo, en.hi] : null);
-  const edge = (side, len, fn) => { const gp = gap(side); if (!gp) fn(0, len); else { fn(0, gp[0]); fn(gp[1], len); } };
-  edge('N', W, (a, b) => line(g, X(a), Y(0), X(b), Y(0)));
-  edge('S', W, (a, b) => line(g, X(a), Y(H), X(b), Y(H)));
-  edge('W', H, (a, b) => line(g, X(0), Y(a), X(0), Y(b)));
-  edge('E', H, (a, b) => line(g, X(W), Y(a), X(W), Y(b)));
-}
-
 function drawDoor(g, d, X, Y, S, sel) {
-  const hp = d.hinge ? d.hi : d.lo, other = d.hinge ? d.lo : d.hi;
-  const hx = d.v ? d.c : hp, hy = d.v ? hp : d.c;
-  const lx = d.v ? d.c + d.swing * d.width : hp, ly = d.v ? hp : d.c + d.swing * d.width;
-  const ox = d.v ? d.c : other, oy = d.v ? other : d.c;
-  if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(hx), Y(hy), X(lx), Y(ly)); g.lineCap = 'butt'; }
+  const h = d.hingeP, tip = d.tip;
+  if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }
   g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = 1.5;
-  line(g, X(hx), Y(hy), X(lx), Y(ly));
-  const a0 = Math.atan2(ly - hy, lx - hx), a1 = Math.atan2(oy - hy, ox - hx);
-  const ccw = ((a1 - a0 + Math.PI * 4) % (Math.PI * 2)) > Math.PI;
-  g.save(); g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); g.arc(X(hx), Y(hy), d.width * S, a0, a1, ccw); g.stroke(); g.restore();
+  line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1]));
+  g.save(); g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); d.arc.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.restore();
+}
+const norm2 = (a, b) => { const v = [a[0] - b[0], a[1] - b[1]], l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+// a polyline moved sideways by k (left of its direction); each corner on the bisector
+function offsetLine(P, k) {
+  return P.map((p, i) => {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], d = norm2(b, a);
+    return [p[0] - d[1] * k, p[1] + d[0] * k];
+  });
+}
+function poly(g, pts, X, Y) { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); }
+
+// A dimension along a wall: from a to b (plan points), drawn off to one side by `off` px, with its text.
+function dimLine(g, a, b, nrm, text, X, Y) {
+  const off = 16, ax = X(a[0]) + nrm[0] * off, ay = Y(a[1]) + nrm[1] * off, bx = X(b[0]) + nrm[0] * off, by = Y(b[1]) + nrm[1] * off;
+  g.save(); g.strokeStyle = INK; g.lineWidth = 1;
+  line(g, ax, ay, bx, by);
+  for (const [x, y] of [[ax, ay], [bx, by]]) line(g, x - nrm[0] * 5 - nrm[1] * 3, y - nrm[1] * 5 + nrm[0] * 3, x + nrm[0] * 5 + nrm[1] * 3, y + nrm[1] * 5 - nrm[0] * 3);
+  const mx = (ax + bx) / 2 + nrm[0] * 11, my = (ay + by) / 2 + nrm[1] * 11;
+  g.font = `400 10px ${MONO}`; const w = g.measureText(text).width + 8;
+  g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillRect(mx - w / 2, my - 7, w, 14);
+  g.restore(); label(g, text, mx, my, 10, INK, 500, MONO);
 }
 
 function drawFurn(g, p, X, Y, S, sel, bad) {
