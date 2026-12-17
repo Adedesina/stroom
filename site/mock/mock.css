@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .hero{position:relative;min-height:100vh;display:grid;grid-template-rows:auto auto auto;align-content:center;justify-items:center;padding:96px 40px 70px}
 .dotword{display:block;height:clamp(36px,5.2vh,56px);width:auto}
 .stagewrap{position:relative;width:min(1100px,100%);display:grid;place-items:center;margin:2vh 0 2vh}
-#plan{height:min(50vh,520px);aspect-ratio:760/560;display:block}
+#plan{height:min(54vh,560px);aspect-ratio:95/78;display:block}
 .chip{position:absolute;font:10px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;border:1px solid var(--faint);border-radius:20px;background:var(--bg);white-space:nowrap;transition:opacity .4s,border-color .3s,color .3s}
 .chip.hot{border-color:var(--red);color:var(--red)}.chip.ok{border-color:var(--green);color:var(--green)}.chip.sun{border-color:var(--sun);color:#a06a12}
 .wire{position:absolute;height:1px;background:var(--faint)}
@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 /* ---------- editor ---------- */
 body.ed{height:100vh;overflow:hidden}
 .canvas{position:fixed;inset:0;display:grid;place-items:center}
-.canvas canvas{width:min(980px,70vw);aspect-ratio:760/560}
+.canvas canvas{height:min(78vh,900px);aspect-ratio:95/78}
 .float{position:fixed;z-index:5;background:rgba(246,245,243,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;
   box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05)}
 .tl{top:14px;left:14px;height:48px;display:flex;align-items:center;gap:14px;padding:0 16px}
