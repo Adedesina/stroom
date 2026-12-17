@@ -92,17 +92,27 @@ export function create3D(el) {
   renderer.setClearColor(0xecebe8);
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 500);
+  // Orthographic: parallel projection, no perspective shrink, so a 10 ft wall measures the same near and far.
+  // The frustum is sized in feet (half-height `halfH`); zooming changes camera.zoom, never the position.
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
+  controls.enableDamping = true; controls.minZoom = 0.4; controls.maxZoom = 8;
+  let reach = 20;   // radius (ft) of the plan, set when the plan is framed
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d4c8, 1.6));
   const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-20, 40, -10); scene.add(sun);
   let group = null, running = false, framed = false;
 
+  let aspect = 1;
+  function fitFrustum(a) {
+    aspect = a;
+    const halfH = Math.max(reach * 1.15, reach * 1.3 / a);   // the whole plan fits whichever side is tighter
+    camera.left = -halfH * a; camera.right = halfH * a; camera.top = halfH; camera.bottom = -halfH;
+    camera.updateProjectionMatrix();
+  }
   function resize() {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
-    camera.aspect = w / h; camera.updateProjectionMatrix();
+    fitFrustum(w / h);
   }
 
   function update(s, A, cut, sel) {
@@ -138,7 +148,9 @@ export function create3D(el) {
     }
     if (!framed) {
       controls.target.set(W * FT / 2, 0, H * FT / 2);
-      camera.position.set(W * FT * 0.5, Math.max(W, H) * FT * 1.5, H * FT * 2.3);
+      reach = Math.hypot(W, H) * FT / 2 * 1.05; fitFrustum(aspect);
+      const d = reach * 3; camera.position.set(W * FT / 2 - d * 0.577, d * 0.577, H * FT / 2 + d * 0.577); // true isometric: equal angles to all three axes
+      camera.zoom = 1; camera.updateProjectionMatrix();
       framed = true;
     }
   }
