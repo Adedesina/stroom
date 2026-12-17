@@ -57,10 +57,13 @@ function scheduleForks() {
 
 // ---------- view ----------
 function fit() {
-  const pad = 70, W = state.shell.w + 20, H = state.shell.h + 8;
-  view.scale = Math.max(4, Math.min((cv.clientWidth - pad * 2) / W, (cv.clientHeight - pad * 2) / H));
-  view.ox = (cv.clientWidth - W * view.scale) / 2 + 2 * view.scale;
-  view.oy = (cv.clientHeight - H * view.scale) / 2 + 2 * view.scale;
+  // fit into the open area between the floating panels (tray left, inspector right, bars top and bottom)
+  const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28, R = parseFloat(css.getPropertyValue('--R')) + 28;
+  const top = innerWidth > 1360 ? 76 : 130, bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8;
+  const aw = cv.clientWidth - L - R - pad * 2, ah = cv.clientHeight - top - bot - pad * 2;
+  view.scale = Math.max(4, Math.min(aw / W, ah / H));
+  view.ox = L + pad + (aw - W * view.scale) / 2 + 2 * view.scale;
+  view.oy = top + pad + (ah - H * view.scale) / 2 + 2 * view.scale;
 }
 const toCell = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - view.ox) / view.scale, y: (e.clientY - r.top - view.oy) / view.scale }; };
 
@@ -273,14 +276,14 @@ function doFork() { const b = hist.fork(project); toast(`Forked: ${b.name}`); re
 function renderTop() {
   const a = current().A, m = a.metrics;
   $('unitHeader').textContent = a.header;
+  // dots carry meaning: red = problems (break a rule), amber = warnings, grey = none
   $('hud').innerHTML = [
-    ['Gross', `${Math.round(m.gross)} sf`],
-    ['Efficiency', `${Math.round(m.efficiency * 100)}%`],
-    ['Hall', `${Math.round(m.circulation)} sf`],
-    ['New risers', m.newRisers, m.newRisers ? 'amber' : 'green'],
-    ['Problems', a.hard, a.hard ? 'red' : 'green'],
-    ['Warnings', a.soft, a.soft ? 'amber' : ''],
-  ].map(([k, v, c]) => `<div class="m ${c || ''}"><span>${k}</span><b>${v}</b></div>`).join('');
+    [`${a.hard}`, a.hard ? 'red' : 'green', `${a.hard} problem${a.hard === 1 ? '' : 's'}: breaks a rule`],
+    [`${a.soft}`, a.soft ? 'amber' : '', `${a.soft} warning${a.soft === 1 ? '' : 's'}`],
+    [`${Math.round(m.gross)} sf`, '', 'Gross area'],
+    [`${Math.round(m.efficiency * 100)}%`, '', `Efficiency · hall ${Math.round(m.circulation)} sf`],
+    [`${m.newRisers} riser${m.newRisers === 1 ? '' : 's'}`, m.newRisers ? 'amber' : '', 'New plumbing risers'],
+  ].map(([v, c, t], i) => `<span title="${t}">${i < 2 || c ? `<i class="${c}"></i>` : ''}${v}</span>`).join('');
 }
 
 // ---------- right panel ----------
@@ -337,7 +340,7 @@ function renderPanel() {
   const issues = [...A.checks].filter((c) => c.tag !== 'access' || ui.lens.access).sort((a, b) => (a.level === 'hard' ? 0 : 1) - (b.level === 'hard' ? 0 : 1));
   const st = site();
   el.innerHTML = `<h3>Site</h3><div class="row"><select id="place" style="width:auto">${PLACES.map((pl, i) => `<option value="${i}" ${pl.place === st.place ? 'selected' : ''}>${pl.place}</option>`).join('')}</select>
-    <button id="nL" title="Turn north 45° anticlockwise">⟲</button><span class="lab">Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" title="Turn north 45° clockwise">⟳</button></div>
+    <button id="nL" class="rot" title="Turn north 45° anticlockwise" aria-label="Turn north 45° anticlockwise"><svg viewBox="0 0 20 20"><path d="M5 9a6 6 0 1 1 2 5M5 4v5h5"/></svg></button><span class="lab">Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" class="rot" title="Turn north 45° clockwise" aria-label="Turn north 45° clockwise"><svg viewBox="0 0 20 20"><path d="M15 9a6 6 0 1 0-2 5M15 4v5h-5"/></svg></button></div>
   <h3>Rooms</h3><ul class="rooms">${A.rooms.filter((r) => r.area >= 6).map((r) => `<li><span>${r.name}</span><b>${Math.round(r.area)} sf</b></li>`).join('')}</ul>
     <h3>Issues</h3>${issues.length ? `<ul class="issues">${issues.map((c) => `<li class="${c.level}" data-key="${c.key}">${esc(c.msg)}<small>${esc(RULES[c.rule]?.source || '')}${RULES[c.rule]?.status ? ' · ' + RULES[c.rule].status : ''}</small></li>`).join('')}</ul>` : '<p class="muted">No issues. Everything checks out.</p>'}`;
   $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
@@ -419,19 +422,24 @@ function renderTimeline() {
   const b = hist.branch(project), n = b.ops.length, h = project.head;
   const t = $('scrub'); t.max = n; t.value = h;
   const last = h > 0 ? describeOp(b.ops[h - 1], names) : 'Empty shell';
-  $('stepLabel').textContent = `${b.name} · step ${h} of ${n} · ${last}`;
+  $('stepLabel').textContent = `${h} / ${n} · ${last}`;
+  $('crumb').textContent = `test shell / ${b.name} · step ${h}`;
   $('pastHint').hidden = h >= n;
 }
 $('scrub').addEventListener('input', (e) => { project.head = +e.target.value; preview = null; recompute(); });
 $('play').addEventListener('click', () => {
-  if (playTimer) { clearInterval(playTimer); playTimer = null; $('play').textContent = 'Play'; return; }
+  if (playTimer) { stopPlay(); return; }
   if (project.head >= hist.branch(project).ops.length) project.head = 0;
-  $('play').textContent = 'Pause';
+  playIcon(true);
   playTimer = setInterval(() => {
-    if (project.head >= hist.branch(project).ops.length) { clearInterval(playTimer); playTimer = null; $('play').textContent = 'Play'; return; }
+    if (project.head >= hist.branch(project).ops.length) { stopPlay(); return; }
     project.head++; recompute();
   }, 450);
 });
+
+const PLAY = '<svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z"/></svg>', PAUSE = '<svg viewBox="0 0 20 20"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg>';
+function playIcon(on) { const b = $('play'); b.innerHTML = on ? PAUSE : PLAY; b.title = on ? 'Pause' : 'Play the story'; }
+function stopPlay() { clearInterval(playTimer); playTimer = null; playIcon(false); }
 
 // ---------- lenses & buttons ----------
 function setLens(k, on) { ui.lens[k] = on; document.querySelector(`[data-lens="${k}"]`)?.classList.toggle('on', on); recompute({ keepForks: true }); }

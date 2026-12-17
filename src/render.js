@@ -1,9 +1,12 @@
 // Canvas drawing of the plan, lenses, bands and previews.
 import { wallRange } from './model.js';
 
-const TINT = { Bedroom: '#EEEDFE', Bath: '#E6F1FB', 'Half bath': '#E6F1FB', Hall: '#F4F3EF', Closet: '#ECEAE3', Study: '#E1F5EE' };
-const tintFor = (tag) => TINT[tag] || (/Living|Kitchen|Dining/.test(tag) ? '#FBF3E4' : '#F4F3EF');
-const RED = '#E24B4A', AMBER = '#EF9F27', GREEN = '#1D9E75', BLUE = '#378ADD', INK = '#1d1d1b';
+// Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
+// amber = sun, red = breaks a rule, green = clear. Selection is shown with a soft ink halo, not a colour.
+const TINT = { Bath: '#f1f1ef', 'Half bath': '#f1f1ef', Hall: '#efeeeb', Closet: '#e9e8e4' };
+const tintFor = (tag) => TINT[tag] || '#f8f7f5';
+const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', INK = '#111211', MUT = '#8a8b86', HALO = 'rgba(17,18,17,0.16)';
+const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 
 export function draw(cv, view, s, A, ui) {
   const g = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
@@ -18,13 +21,13 @@ export function draw(cv, view, s, A, ui) {
   // neighbour ghost
   const nb = s.shell.neighbor;
   if (nb) {
-    g.save(); g.setLineDash([4, 4]); g.strokeStyle = '#b9b7ae'; g.lineWidth = 1;
+    g.save(); g.setLineDash([4, 4]); g.strokeStyle = '#b9b8b2'; g.lineWidth = 1;
     g.strokeRect(X(W), Y(0), 18 * S, H * S);
-    g.fillStyle = 'rgba(55,138,221,0.08)'; g.fillRect(X(W), Y(nb.wet.y0), 10 * S, (nb.wet.y1 - nb.wet.y0) * S);
+    g.fillStyle = 'rgba(17,18,17,0.04)'; g.fillRect(X(W), Y(nb.wet.y0), 10 * S, (nb.wet.y1 - nb.wet.y0) * S);
     g.strokeRect(X(W), Y(nb.wet.y0), 10 * S, (nb.wet.y1 - nb.wet.y0) * S);
     g.restore();
-    label(g, nb.name, X(W + 9), Y(4), 11, '#8a887f');
-    label(g, 'their bath', X(W + 5), Y((nb.wet.y0 + nb.wet.y1) / 2), 11, '#8a887f');
+    label(g, nb.name.toUpperCase(), X(W + 9), Y(4), 9, MUT, 400, MONO);
+    label(g, 'THEIR BATH', X(W + 5), Y((nb.wet.y0 + nb.wet.y1) / 2), 9, MUT, 400, MONO);
   }
 
   // rooms
@@ -37,48 +40,48 @@ export function draw(cv, view, s, A, ui) {
   if (ui.lens.daylight) {
     for (let c = 0; c < W * H; c++) {
       const d = A.day[c];
-      g.fillStyle = d === Infinity ? 'rgba(40,44,70,0.45)' : heat(d);
+      g.fillStyle = d === Infinity ? 'rgba(17,18,17,0.42)' : heat(d);
       g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
     }
   }
 
   // sun lens: direct sun on the floor at the chosen moment
   if (ui.lens.sun && A.sunCells) {
-    g.fillStyle = 'rgba(250,199,117,0.78)';
+    g.fillStyle = 'rgba(224,162,58,0.55)';
     for (let c = 0; c < W * H; c++) if (A.sunCells[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
   }
 
   // grid
   g.lineWidth = 1;
-  for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.10)' : 'rgba(0,0,0,0.04)'; line(g, X(x), Y(0), X(x), Y(H)); }
-  for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.10)' : 'rgba(0,0,0,0.04)'; line(g, X(0), Y(y), X(W), Y(y)); }
+  for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
+  for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
 
   // walk lens
   if (ui.lens.walk && A.nav4) {
-    g.fillStyle = 'rgba(55,138,221,0.10)';
+    g.fillStyle = 'rgba(17,18,17,0.07)';
     for (let c = 0; c < W * H; c++) if (A.nav4.cover[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
-    g.fillStyle = 'rgba(226,75,74,0.55)';
+    g.fillStyle = 'rgba(210,74,58,0.5)';
     for (let c = 0; c < W * H; c++) if (A.pinch[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
     if (A.bathPath) {
       const k = A.nav4.k / 2;
-      g.save(); g.strokeStyle = BLUE; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath();
+      g.save(); g.strokeStyle = INK; g.lineWidth = 1.5; g.setLineDash([6, 5]); g.beginPath();
       A.bathPath.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, X(p.i + k), Y(p.j + k)));
       g.stroke(); g.restore();
     }
   }
   if (ui.lens.access && A.navWC) {
-    g.fillStyle = 'rgba(127,119,221,0.14)';
+    g.fillStyle = 'rgba(17,18,17,0.07)';
     for (let c = 0; c < W * H; c++) if (A.navWC.cover[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
     for (const rm of A.rooms) if (rm.turn && rm.turnAt) {
-      g.strokeStyle = '#7F77DD'; g.lineWidth = 1.5; g.beginPath(); g.arc(X(rm.turnAt.x), Y(rm.turnAt.y), rm.turnAt.r * S, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(X(rm.turnAt.x), Y(rm.turnAt.y), rm.turnAt.r * S, 0, Math.PI * 2); g.stroke();
     }
   }
 
   // clearance zones
   if (ui.lens.clear) {
     for (const p of A.furn) for (const z of p.zones) {
-      if (z.hard) { g.fillStyle = z.state === 'hard' ? 'rgba(226,75,74,0.38)' : 'rgba(29,158,117,0.13)'; g.fillRect(...rect(z.hard)); }
-      if (z.soft && z.state === 'soft') { g.fillStyle = 'rgba(239,159,39,0.32)'; g.fillRect(...rect(z.soft)); }
+      if (z.hard) { g.fillStyle = z.state === 'hard' ? 'rgba(210,74,58,0.32)' : 'rgba(47,138,91,0.10)'; g.fillRect(...rect(z.hard)); }
+      if (z.soft && z.state === 'soft') { g.fillStyle = 'rgba(224,162,58,0.28)'; g.fillRect(...rect(z.soft)); }
     }
   }
 
@@ -95,17 +98,19 @@ export function draw(cv, view, s, A, ui) {
     const fx = X(p.face.x), fy = Y(p.face.y), L = Math.max(18, S * 5);
     if (st?.lit && A.sunNow) { g.save(); g.strokeStyle = AMBER; g.lineWidth = 2; g.setLineDash([5, 4]); const d = (st.d / 0.5) * S; line(g, fx, fy, fx + A.sunNow.dx * d, fy + A.sunNow.dy * d); g.restore(); }
     g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 1.5; arrow(g, fx, fy, fx + p.face.gx * L, fy + p.face.gy * L);
-    g.fillStyle = st?.eyes ? RED : st?.lit ? AMBER : '#F5C4B3'; g.strokeStyle = '#993C1D'; g.lineWidth = 1;
+    g.fillStyle = st?.eyes ? RED : st?.lit ? AMBER : '#fff'; g.strokeStyle = INK; g.lineWidth = 1;
     g.beginPath(); g.arc(fx, fy, Math.max(4, S * 0.9), 0, Math.PI * 2); g.fill(); g.stroke();
   }
 
   // walls (solids), shell, windows
   g.lineCap = 'butt';
   g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75);
+  const wl = Math.max(2.5, S * 0.75);
   for (const sg of A.solids) {
     const sel = ui.sel && s.walls[ui.sel] && wallMatches(s.walls[ui.sel], sg);
-    g.strokeStyle = sel ? BLUE : INK;
-    sg.v ? line(g, X(sg.c), Y(sg.lo), X(sg.c), Y(sg.hi)) : line(g, X(sg.lo), Y(sg.c), X(sg.hi), Y(sg.c));
+    const seg = () => (sg.v ? line(g, X(sg.c), Y(sg.lo), X(sg.c), Y(sg.hi)) : line(g, X(sg.lo), Y(sg.c), X(sg.hi), Y(sg.c)));
+    if (sel) { g.strokeStyle = HALO; g.lineWidth = wl + 10; g.lineCap = 'round'; seg(); g.lineCap = 'butt'; g.lineWidth = wl; }
+    g.strokeStyle = INK; seg();
   }
   g.strokeStyle = INK; g.lineWidth = Math.max(4, S * 1.0);
   const en = A.doors[0];
@@ -113,7 +118,7 @@ export function draw(cv, view, s, A, ui) {
   for (const win of s.shell.windows) {
     const [x1, y1, x2, y2] = win.side === 'N' ? [win.a, 0, win.b, 0] : win.side === 'S' ? [win.a, H, win.b, H] : win.side === 'W' ? [0, win.a, 0, win.b] : [W, win.a, W, win.b];
     g.strokeStyle = '#fff'; g.lineWidth = Math.max(4, S); line(g, X(x1), Y(y1), X(x2), Y(y2));
-    g.strokeStyle = BLUE; g.lineWidth = 1.5;
+    g.strokeStyle = INK; g.lineWidth = 1;
     const o = Math.max(1.5, S * 0.3);
     if (y1 === y2) { line(g, X(x1), Y(y1) - o, X(x2), Y(y2) - o); line(g, X(x1), Y(y1) + o, X(x2), Y(y2) + o); }
     else { line(g, X(x1) - o, Y(y1), X(x2) - o, Y(y2)); line(g, X(x1) + o, Y(y1), X(x2) + o, Y(y2)); }
@@ -122,12 +127,12 @@ export function draw(cv, view, s, A, ui) {
   // entry arrow
   const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);
   g.fillStyle = INK; g.beginPath(); g.moveTo(ex, ey + 8); g.lineTo(ex - 6, ey + 18); g.lineTo(ex + 6, ey + 18); g.closePath(); g.fill();
-  label(g, 'Entry', ex, ey + 30, 11, '#5f5e5a');
+  label(g, 'ENTRY', ex, ey + 30, 9, MUT, 400, MONO);
 
   // stacks
   for (const st of s.shell.stacks) {
     const cx = X(st.x), cy = Y(st.y), r = Math.max(5, S * 0.8);
-    g.fillStyle = '#fff'; g.strokeStyle = BLUE; g.lineWidth = 1.5;
+    g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1;
     g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill(); g.stroke();
     line(g, cx - r * 0.7, cy - r * 0.7, cx + r * 0.7, cy + r * 0.7); line(g, cx - r * 0.7, cy + r * 0.7, cx + r * 0.7, cy - r * 0.7);
   }
@@ -135,10 +140,10 @@ export function draw(cv, view, s, A, ui) {
   // north arrow (always) and the sun's direction (sun lens)
   if (A.site) {
     const cx = X(W + 9), cy = Y(H + 4), r = 15, a = (-(A.site.north || 0) * Math.PI) / 180;
-    g.strokeStyle = '#8a887f'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = MUT; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
     const nx = Math.sin(a), ny = -Math.cos(a);
     g.fillStyle = INK; g.beginPath(); g.moveTo(cx + nx * r, cy + ny * r); g.lineTo(cx - ny * 5, cy + nx * 5); g.lineTo(cx + ny * 5, cy - nx * 5); g.closePath(); g.fill();
-    label(g, 'N', cx + nx * (r + 9), cy + ny * (r + 9), 11, INK, 600);
+    label(g, 'N', cx + nx * (r + 9), cy + ny * (r + 9), 10, INK, 500, MONO);
     if (ui.lens.sun && A.sunNow && A.sunNow.up) {
       const R = Math.max(W, H) * 0.5 * S + 34, mx = X(W / 2), my = Y(H / 2);
       const sx = mx + A.sunNow.dx * R, sy = my + A.sunNow.dy * R;
@@ -158,7 +163,7 @@ export function draw(cv, view, s, A, ui) {
   for (const rm of A.rooms) {
     if (rm.area < 6) continue;
     label(g, rm.name, X(rm.label.x), Y(rm.label.y) - 7, 13, INK, 500);
-    label(g, `${Math.round(rm.area)} sf`, X(rm.label.x), Y(rm.label.y) + 9, 12, '#5f5e5a');
+    label(g, `${Math.round(rm.area)} SF`, X(rm.label.x), Y(rm.label.y) + 9, 10, MUT, 400, MONO);
   }
 
   // issue markers
@@ -166,7 +171,7 @@ export function draw(cv, view, s, A, ui) {
     if (c.tag === 'access' && !ui.lens.access) continue;
     const cx = X(c.at.x), cy = Y(c.at.y), hot = ui.flash === c.key;
     g.fillStyle = c.level === 'hard' ? RED : AMBER; g.beginPath(); g.arc(cx, cy, hot ? 9 : 6, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#fff'; g.font = '500 10px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', cx, cy + 0.5);
+    g.fillStyle = '#fff'; g.font = `500 10px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', cx, cy + 0.5);
   }
 
   // feasible band
@@ -181,7 +186,7 @@ export function draw(cv, view, s, A, ui) {
 
   // drawing preview
   if (ui.draft) {
-    g.save(); g.strokeStyle = BLUE; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
+    g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
     line(g, X(ui.draft.x1), Y(ui.draft.y1), X(ui.draft.x2), Y(ui.draft.y2)); g.restore();
   }
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
@@ -203,7 +208,8 @@ function drawDoor(g, d, X, Y, S, sel) {
   const hx = d.v ? d.c : hp, hy = d.v ? hp : d.c;
   const lx = d.v ? d.c + d.swing * d.width : hp, ly = d.v ? hp : d.c + d.swing * d.width;
   const ox = d.v ? d.c : other, oy = d.v ? other : d.c;
-  g.strokeStyle = !d.valid ? RED : sel ? BLUE : INK; g.lineWidth = 1.5;
+  if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(hx), Y(hy), X(lx), Y(ly)); g.lineCap = 'butt'; }
+  g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = 1.5;
   line(g, X(hx), Y(hy), X(lx), Y(ly));
   const a0 = Math.atan2(ly - hy, lx - hx), a1 = Math.atan2(oy - hy, ox - hx);
   const ccw = ((a1 - a0 + Math.PI * 4) % (Math.PI * 2)) > Math.PI;
@@ -212,7 +218,8 @@ function drawDoor(g, d, X, Y, S, sel) {
 
 function drawFurn(g, p, X, Y, S, sel, bad) {
   const R = p.draw, x = X(R.x), y = Y(R.y), w = R.w * S, h = R.h * S;
-  g.fillStyle = '#fff'; g.strokeStyle = bad ? RED : sel ? BLUE : '#3d3d3a'; g.lineWidth = sel ? 2 : 1.2;
+  if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(x, y, w, h); }
+  g.fillStyle = '#fff'; g.strokeStyle = bad ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
   g.fillRect(x, y, w, h); g.strokeRect(x, y, w, h);
   // local frame to sketch details: u along width, v along depth (back at v=0)
   const r = p.rot, Wd = p.def.w / 6, Dd = p.def.d / 6;
@@ -248,7 +255,7 @@ function fillCells(g, cells, W, X, Y, S) {
 
 function heat(d) {
   const t = Math.min(1, d / 26);
-  const a = [250, 199, 117], b = [55, 138, 221];
+  const a = [224, 162, 58], b = [120, 121, 116];
   const m = a.map((v, i) => Math.round(v + (b[i] - v) * t));
   return `rgba(${m[0]},${m[1]},${m[2]},0.45)`;
 }
@@ -259,7 +266,9 @@ function arrow(g, x1, y1, x2, y2) {
   g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - h * Math.cos(a - 0.45), y2 - h * Math.sin(a - 0.45)); g.lineTo(x2 - h * Math.cos(a + 0.45), y2 - h * Math.sin(a + 0.45)); g.closePath(); g.fill();
 }
 function line(g, x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
-function label(g, t, x, y, size, color, weight = 400) {
-  g.font = `${weight} ${size}px -apple-system, system-ui, sans-serif`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+function label(g, t, x, y, size, color, weight = 400, family = SANS) {
+  if (family === MONO) g.letterSpacing = '0.08em';
+  g.font = `${weight} ${size}px ${family}`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(t, x, y);
+  g.letterSpacing = '0px';
 }

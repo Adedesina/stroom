@@ -1,8 +1,14 @@
 # Changelog
 
+## v0.3 · 2026-12-17 · the new editor
+- The planner is rebuilt in the new design: the plan fills the screen and everything else floats on it. Lenses across the top, furniture on the left, the inspector (selection, ghost forks, branches) on the right, the story's steps along the bottom.
+- The plan is drawn the way architects read it: solid black walls, two-line glazing, door swings, near-white rooms. Colour only where it means something: amber is sun, red breaks a rule, green is clear.
+- A selected wall, door or piece gets a soft halo instead of turning blue.
+- The front page keeps its dot-drawn plan; the editor draws walls as walls.
+
 ## v0.2 · 2026-12-16 · the occupant layer
 - Named Stroom (working name: roomgraph).
-- New front page: a plan on an irregular lot draws itself (walls, a bed, the morning sun in the sleeper's eyes, the bed turned, clear), in plain black walls on a grey field. The updates page tells the story so far.
+- New front page: a plan drawn in dots builds itself (walls, a bed, the morning sun in the sleeper's eyes, the bed turned, clear) on a grey field. The updates page tells the story so far.
 - North and location are part of the plan (versioned ops). Default location Columbus, Ohio; the shell stays a labelled test shell.
 - Sun lens: direct sun on the floor at any hour on 21 Dec, 20 Mar and 21 Jun, through the windows, blocked by walls and tall furniture. "Play the day".
 - Wake-up check: each bed knows the sleeper's face (sitting up) and gaze. Soft warning when the sun is in their eyes for 20+ min within an hour of waking; or, for someone who wants morning light, when the room gets none. Occupant rule, not code.

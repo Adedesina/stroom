@@ -8,7 +8,7 @@ const WALL_H = 8, DOOR_H = 6.67, SILL = 2.5, HEAD = 7;
 export function create3D(el) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(window.devicePixelRatio || 1);
-  renderer.setClearColor(0xffffff);
+  renderer.setClearColor(0xecebe8);
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 500);
@@ -29,16 +29,16 @@ export function create3D(el) {
     group = new THREE.Group(); scene.add(group);
     const W = A.W, H = A.H, wallTop = cut ? 4 : WALL_H;
     const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, ...o });
-    const wallM = mat(0xf2f0ea), capM = mat(0x2b2b28), glassM = mat(0x9cc7ee, { transparent: true, opacity: 0.35 }), furnM = mat(0xffffff), wetM = mat(0xdcebf8);
+    const wallM = mat(0xf2f0ea), capM = mat(0x2b2b28), glassM = mat(0xd8dcde, { transparent: true, opacity: 0.35 }), furnM = mat(0xffffff), wetM = mat(0xe9e8e4);
     const box = (x, z, w, d, y0, y1, m) => {
       if (w <= 0 || d <= 0 || y1 <= y0) return;
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, d), m); b.position.set(x + w / 2, (y0 + y1) / 2, z + d / 2); group.add(b);
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), new THREE.LineBasicMaterial({ color: 0x8a887f })); e.position.copy(b.position); group.add(e);
     };
     // floors
-    const tint = { Bedroom: 0xeeedfe, Bath: 0xe6f1fb, 'Half bath': 0xe6f1fb, Hall: 0xf4f3ef, Closet: 0xeceae3 };
+    const tint = { Bath: 0xf1f1ef, "Half bath": 0xf1f1ef, Hall: 0xefeeeb, Closet: 0xe9e8e4 };
     for (const rm of A.rooms) {
-      const m = mat(tint[rm.tag] || 0xfbf3e4);
+      const m = mat(tint[rm.tag] || 0xf8f7f5);
       const set = new Set(rm.cells), done = new Set();
       for (const c of rm.cells) {
         if (done.has(c)) continue; let e = c; while (set.has(e + 1) && (e + 1) % W !== 0) { e++; done.add(e); } done.add(c);

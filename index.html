@@ -4,58 +4,72 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stroom</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="/"><span class="vt-word">Stroom</span> <span class="ver">v0.2</span></a>
-    <div id="unitHeader" class="unit"></div>
-    <div id="hud" class="hud"></div>
-    <div class="actions">
-      <button id="bUndo" title="Undo (Cmd+Z)">Undo</button>
-      <button id="b3d" title="2.5D cutaway (3)">3D</button>
-      <button id="bCut" hidden title="Cut walls at 4 ft">Cut at 4 ft</button>
-      <button id="bExport" title="Download the design graph">Export</button>
-      <button id="bImport">Import</button><input id="file" type="file" accept=".json" hidden>
-    </div>
+  <canvas id="plan" aria-label="The plan. Swipe across a room to split it, drag walls and furniture."></canvas>
+  <div id="view3d" hidden></div>
+
+  <header class="float tl">
+    <a class="word" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#111211"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="13" y="13" width="38" height="38"/><path d="M33 13v15M33 40v11M13 33h12"/></g></svg><span class="vt-word">Stroom</span></a>
+    <span id="crumb" class="crumb"></span>
   </header>
-  <main>
-    <aside id="tray" class="tray"></aside>
-    <section class="stage">
-      <div class="lenses">
-        <button data-lens="clear">Clearances</button>
-        <button data-lens="walk">Walk</button>
-        <button data-lens="daylight">Daylight</button>
-        <button data-lens="sight">Sightlines</button>
-        <button data-lens="access">Wheelchair</button>
-        <button data-lens="sun">Sun</button>
-        <button id="bFit">Fit</button>
-      </div>
-      <div id="sunbar" class="sunbar" hidden>
-        <span id="sunSeasons" class="seg"></span>
-        <input id="sunT" type="range" min="300" max="1200" step="10" value="540">
-        <b id="sunLab"></b><span id="sunInfo" class="muted"></span>
-        <button id="sunPlay">Play the day</button>
-      </div>
-      <canvas id="plan"></canvas>
-      <div id="view3d" hidden></div>
-      <div class="shellTag">Test shell, not a real site · 32′ × 26′ · 6 in grid</div>
-      <div class="help">Swipe across a room to split it · drag walls and furniture · tap a door to flip it · double-click a wall for a door · space-drag to pan</div>
-      <div id="toast" class="toast"></div>
-    </section>
-    <aside class="panel">
-      <div id="sel"></div>
-      <div id="forks"></div>
-      <div id="branches"></div>
-    </aside>
-  </main>
-  <footer class="timeline">
-    <button id="play">Play</button>
-    <input id="scrub" type="range" min="0" max="0" step="1" value="0">
-    <span id="stepLabel"></span>
-    <span id="pastHint" class="past" hidden>Viewing the past: your next edit forks a branch</span>
-  </footer>
-  <div class="pcOnly"><div><b>Stroom needs a computer</b><p>It's a planning tool you drive with a mouse and keyboard. Open this page on a laptop or desktop.</p><a href="../">About Stroom</a></div></div>
+
+  <div class="float tc" role="toolbar" aria-label="Lenses">
+    <button class="seg" data-lens="clear" title="Clearance zones around furniture">Clearances</button>
+    <button class="seg" data-lens="walk" title="Where you can walk, and pinch points">Walk</button>
+    <button class="seg" data-lens="daylight" title="Distance to the nearest window">Daylight</button>
+    <button class="seg" data-lens="sight" title="What the entry can see">Sightlines</button>
+    <button class="seg" data-lens="access" title="Wheelchair reach and turning circles">Wheelchair</button>
+    <button class="seg" data-lens="sun" title="Sun on the floor at a chosen moment"><span class="d sun"></span>Sun</button>
+    <i class="sep"></i>
+    <button class="seg" id="b3d" title="2.5D cutaway (3)">3D</button>
+    <button class="seg" id="bCut" hidden title="Cut walls at 4 ft">Cut at 4 ft</button>
+  </div>
+
+  <div class="float tr">
+    <div id="status" class="st"><span id="unitHeader" class="unit"></span><span id="hud" class="hud"></span></div>
+    <div class="acts">
+      <button class="ic" id="bUndo" title="Undo (Cmd+Z)" aria-label="Undo"><svg viewBox="0 0 20 20"><path d="M7 5L3 9l4 4M3 9h9a5 5 0 0 1 0 10h-2"/></svg></button>
+      <button class="ic" id="bFit" title="Fit the plan" aria-label="Fit the plan"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+      <button class="ic" id="bImport" title="Open a Stroom file" aria-label="Open a Stroom file"><svg viewBox="0 0 20 20"><path d="M10 13V3M6 7l4-4 4 4M3 13v4h14v-4"/></svg></button><input id="file" type="file" accept=".json" hidden>
+      <button class="pill" id="bExport" title="Download the design graph">Export</button>
+    </div>
+  </div>
+
+  <aside class="float tray" aria-label="Furniture">
+    <span class="lbl mut">furniture · drag onto the plan</span>
+    <div id="tray"></div>
+  </aside>
+
+  <aside class="float insp" aria-label="Inspector">
+    <div id="sel"></div>
+    <div id="forks"></div>
+    <div id="branches"></div>
+  </aside>
+
+  <div id="sunbar" class="float sunbar" hidden>
+    <span id="sunSeasons" class="segs"></span>
+    <input id="sunT" type="range" min="300" max="1200" step="10" value="540" aria-label="Time of day">
+    <b id="sunLab"></b><span id="sunInfo" class="mut"></span>
+    <button id="sunPlay" class="ghostbtn">Play the day</button>
+  </div>
+
+  <div class="float time" aria-label="History">
+    <button id="play" class="ic" title="Play the story" aria-label="Play the story"><svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z"/></svg></button>
+    <input id="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Step in the story">
+    <span id="stepLabel" class="steplbl"></span>
+    <span id="pastHint" class="past" hidden>Viewing the past · your next edit forks a branch</span>
+  </div>
+
+  <div class="help lbl mut">
+    <span class="shellTag">Test shell, not a real site · 32′ × 26′ · 6 in grid</span>
+    Swipe across a room to split it · drag walls and furniture · tap a door to flip it · double-click a wall for a door · R rotate · F fork · space-drag to pan
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <div class="pcOnly"><div><b>Stroom needs a computer</b><p>It's a planning tool you drive with a mouse and keyboard. Open this page on a laptop or desktop.</p><a href="/">About Stroom</a></div></div>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>
