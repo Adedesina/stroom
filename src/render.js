@@ -1,6 +1,6 @@
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
-import { hexStr, mix, rgba } from './looks.js';
+import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
@@ -12,7 +12,7 @@ const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', MUT = '#8a8b86', HA
 // Sheet mode (presentation drawing, like a printed floor-plan sheet): warm paper, ONE ink colour (looks.js) for poché and
 // monoline drawing, hatched living floors, tiled wet rooms. The ink is a choice; the method is the style.
 let SHEET = null, SHEETMODE = false;
-const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: '#e8e6e0', floor: '#efede7', wet: hexStr(mix(0xefede7, L.accent, 0.10)), rule: rgba(L.deep, 0.24), soft: rgba(L.deep, 0.7), furn: hexStr(mix(0xf6f5f1, L.accent, 0.12)) });
+const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: hexStr(L.paper), floor: hexStr(labMix(L.paper, 0xffffff, 0.3)), wet: hexStr(labMix(L.paper, L.accent, 0.12)), rule: rgba(L.deep, 0.24), soft: rgba(L.deep, 0.7), furn: hexStr(labMix(L.paper, 0xffffff, 0.55)) });
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 
 export function draw(cv, view, s, A, ui) {

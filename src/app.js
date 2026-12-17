@@ -1,5 +1,5 @@
 import { TEST_SHELL, sampleOps, applyOp, cloneState, rid, wallRange, describeOp } from './model.js';
-import { PRESETS, ORDER, mkLook, loadChoice, saveChoice, hexStr } from './looks.js';
+import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
 import { CATALOG } from './catalog.js';
 import { RULES } from './rules.js';
@@ -849,16 +849,25 @@ function toggle3D() {
 let create3DLazy = () => null;
 $('b3d').onclick = toggle3D;
 $('bCut').onclick = () => { ui.cut = !ui.cut; $('bCut').classList.toggle('on', ui.cut); renderAll(); };
-// ink colour: one accent drives the 3D furniture and the 2D sheet; presets or any colour from the picker
-let inkChoice = loadChoice(); ui.look = mkLook(PRESETS[inkChoice.name]?.label || 'Custom', inkChoice.accent);
-const setInk = (name, hex) => {
-  inkChoice = { name, accent: hex ?? PRESETS[name].accent }; ui.look = mkLook(PRESETS[name]?.label || 'Custom', inkChoice.accent);
-  saveChoice(name, inkChoice.accent); v3d?.setAccent(name, inkChoice.accent); lookLabel(); renderAll();
-};
-const lookLabel = () => { $('bLook').textContent = 'Ink · ' + ui.look.label; $('inkPick').value = hexStr(ui.look.accent); };
-const showInk = () => { const on = ui.in3d || ui.sheet; $('bLook').hidden = !on; $('inkPick').hidden = !on; lookLabel(); };
-$('bLook').onclick = () => { const k = ORDER.indexOf(inkChoice.name); setInk(ORDER[(k + 1) % ORDER.length]); };
-$('inkPick').oninput = (e) => setInk('custom', parseInt(e.target.value.slice(1), 16));
+// drawing style: style + ink + paper + detail are independent choices (style.js); the 3D view and the 2D sheet share them
+let SS = loadStyle(); ui.look = buildLook(SS);
+const applyStyle = (patch) => { SS = { ...SS, ...patch }; ui.look = buildLook(SS); saveStyle(SS); v3d?.setStyle(SS); syncStyle(); renderAll(); };
+const fillSel = (id, order, table) => { $(id).innerHTML = order.map((k) => `<option value="${k}">${table[k].label}</option>`).join(''); };
+fillSel('stStyle', STYLE_ORDER, STYLES); fillSel('stDetail', DETAIL_ORDER, DETAILS);
+function syncStyle() {
+  const L = ui.look; $('stStyle').value = SS.style; $('stDetail').value = SS.detail; $('stInk').value = hexStr(L.accent); $('stPaper').value = hexStr(L.paper);
+  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
+}
+const showInk = () => { const on = ui.in3d || ui.sheet; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
+$('bStyle').onclick = () => { $('sty').hidden = !$('sty').hidden; $('bStyle').classList.toggle('on', !$('sty').hidden); };
+$('stStyle').onchange = (e) => applyStyle({ style: e.target.value });
+$('stDetail').onchange = (e) => applyStyle({ detail: e.target.value, hatch: null });
+$('stInk').oninput = (e) => applyStyle({ ink: parseInt(e.target.value.slice(1), 16) });
+$('stPaper').oninput = (e) => applyStyle({ paper: parseInt(e.target.value.slice(1), 16) });
+$('stLine').oninput = (e) => applyStyle({ lineScale: e.target.value / 100 });
+$('stHatch').oninput = (e) => applyStyle({ hatch: e.target.value / 100 });
+$('stShadow').onchange = (e) => applyStyle({ shadows: e.target.checked });
+$('stReset').onclick = () => applyStyle({ ...defaultStyle(), style: SS.style, detail: STYLES[SS.style].detail });
 $('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
 $('bSheet').onclick = () => {
   ui.sheet = !ui.sheet; document.body.classList.toggle('sheet', ui.sheet); $('bSheet').classList.toggle('on', ui.sheet);

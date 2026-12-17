@@ -4,7 +4,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { ringArea } from './walls.js';
-import { PRESETS, ORDER, mkLook, loadChoice, saveChoice, hexStr } from './looks.js';
+import { buildLook, loadStyle, saveStyle, hexStr, LINE_PX, labMix } from './style.js';
 
 const FT = 0.5;                    // cell -> ft
 const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
@@ -59,7 +59,7 @@ export function wallEdges(geo, prisms) {
   for (const pr of walls) for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length];
     if (count.get(key(a, b, pr.y1)) > 1) continue;
-    segs.push([a[0], pr.y1, a[1], b[0], pr.y1, b[1]]);
+    segs.push([a[0], pr.y1, a[1], b[0], pr.y1, b[1], 'top']);
   }
   // plan outline (the union) at the floor, and verticals at its corners up to the tallest wall there
   const topAt = (p) => Math.max(0, ...walls.filter((pr) => pr.rings.some((r) => r.some((q) => Math.abs(q[0] - p[0]) < 1e-3 && Math.abs(q[1] - p[1]) < 1e-3))).map((pr) => pr.y1));
@@ -69,20 +69,20 @@ export function wallEdges(geo, prisms) {
   for (const pr of prisms) if (pr.part === 'sill' || pr.part === 'head') for (const r of pr.rings) for (const q of r) { const k = `${q[0].toFixed(3)},${q[1].toFixed(3)}`; const span = openV.get(k) || {}; span[pr.part] = pr; openV.set(k, span); }
   for (const r of outline) for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length];
-    segs.push([a[0], 0, a[1], b[0], 0, b[1]]);
+    segs.push([a[0], 0, a[1], b[0], 0, b[1], 'base']);
     const k = `${a[0].toFixed(3)},${a[1].toFixed(3)}`;
-    if (openV.has(k)) { const sp = openV.get(k), y0 = sp.sill ? sp.sill.y1 : 0, y1 = sp.head ? sp.head.y0 : (sp.sill ? HEAD : DOOR_H); if (y1 > y0) segs.push([a[0], y0, a[1], a[0], y1, a[1]]); continue; }
+    if (openV.has(k)) { const sp = openV.get(k), y0 = sp.sill ? sp.sill.y1 : 0, y1 = sp.head ? sp.head.y0 : (sp.sill ? HEAD : DOOR_H); if (y1 > y0) segs.push([a[0], y0, a[1], a[0], y1, a[1], 'opening']); continue; }
     // a vertical only where the outline really turns: the facets of a curved wall (a few degrees each) stay smooth
     const z = r[(i - 1 + r.length) % r.length], u = [a[0] - z[0], a[1] - z[1]], w = [b[0] - a[0], b[1] - a[1]];
     const turn = Math.abs(Math.atan2(u[0] * w[1] - u[1] * w[0], u[0] * w[0] + u[1] * w[1]));
     const lo = lowAt(a);
     if (turn < 0.2 && lo >= topAt(a)) continue;
-    segs.push([a[0], 0, a[1], a[0], topAt(a), a[1]]); if (lo < topAt(a)) segs.push([a[0], lo, a[1], a[0], topAt(a), a[1]]);
+    segs.push([a[0], 0, a[1], a[0], topAt(a), a[1], 'crease']); if (lo < topAt(a)) segs.push([a[0], lo, a[1], a[0], topAt(a), a[1], 'crease']);
   }
   // the soffits and sills of openings
   for (const pr of prisms) if (pr.part !== 'wall' && pr.part !== 'glass') for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length], y = pr.part === 'sill' ? pr.y1 : pr.y0;
-    segs.push([a[0], y, a[1], b[0], y, b[1]]);
+    segs.push([a[0], y, a[1], b[0], y, b[1], 'opening']);
   }
   return segs;
 }
@@ -131,13 +131,14 @@ export function create3D(el) {
   const gFloor = new THREE.Group(), gFurn = new THREE.Group(), gWall = new THREE.Group(), gGuide = new THREE.Group();
   scene.add(gFloor, gFurn, gWall, gGuide);
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
-  let choice = loadChoice(), L0 = mkLook((PRESETS[choice.name] || { label: 'Custom' }).label, choice.accent);
+  let S = loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
   let last = null, running = false, framed = false, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
   let ex = 0, exV = 0, exTarget = 0;
-  const lineMats = [];
-  const lineMat = (hex) => {
+  const lineMats = [], hatchU = { value: 0 }, spU = { value: 4.2 };
+  const labMixHex = (a, b, t) => labMix(a, b, t);
+  const lineMat = (hex, cls = 'crease') => {
     const m = new THREE.ShaderMaterial({
-      uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: L0.lw * PR }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
+      uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1 }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
       vertexShader: `uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB;
         void main(){ vec4 a = projectionMatrix*modelViewMatrix*vec4(iA,1.0); vec4 b = projectionMatrix*modelViewMatrix*vec4(iB,1.0);
           vec2 na = a.xy/a.w, nb = b.xy/b.w; vec2 d = (nb-na)*uRes; float L = length(d); vec2 dir = L>1e-4 ? d/L : vec2(1.0,0.0); vec2 nrm = vec2(-dir.y, dir.x);
@@ -145,8 +146,11 @@ export function create3D(el) {
           float z = mix(a.z/a.w, b.z/b.w, t) - 0.0004; gl_Position = vec4(px*2.0/uRes, z, 1.0); }`,
       fragmentShader: `uniform vec3 uColor; void main(){ gl_FragColor = vec4(uColor, 1.0); }`,
     });
+    m.userData.w = LINE_PX[cls];
     lineMats.push(m); return m;
   };
+  // stroke widths are px at a 1600 px wide drawing, scaled by the real output width: the hierarchy survives any screen or export size
+  const setWidths = () => { const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); const sc = (v.x / 1600) * L0.lw; for (const m of lineMats) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = Math.max(0.7, m.userData.w * sc); } };
 
   function fitFrustum(a) {
     aspect = a;
@@ -156,8 +160,7 @@ export function create3D(el) {
   function resize() {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
-    const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); for (const m of lineMats) m.uniforms.uRes.value.copy(v);
-    fitFrustum(w / h);
+    setWidths(); fitFrustum(w / h);
   }
   const clear = (g) => { for (const c of [...g.children]) { g.remove(c); c.geometry?.dispose(); if (c.material && !lineMats.includes(c.material)) c.material.dispose(); } };
 
@@ -172,19 +175,42 @@ export function create3D(el) {
 
   function update(s, A, cut, sel) {
     last = [s, A, cut, sel];
-    const L = L0;
+    const L = L0; applyQuality();
     for (const g of [gFloor, gFurn, gWall]) clear(g); lineMats.length = 0;
     const W = A.W, H = A.H;
-    renderer.setClearColor(L.bg); ground.material.color.setHex(0x1a1a18); ground.material.opacity = L.shade * 0.75;
+    renderer.setClearColor(L.bg); ground.material.color.setHex(L.dark ? 0x050a20 : 0x1a1a18); ground.material.opacity = L.shade * 0.75;
+    key.castShadow = L.F.shadows; ground.visible = L.F.shadows; if (key.shadow.mapSize.x !== L.F.shadowRes) { key.shadow.mapSize.set(L.F.shadowRes, L.F.shadowRes); key.shadow.map?.dispose(); key.shadow.map = null; }
     hemi.intensity = L.amb * 1.5; hemi.groundColor.setHex(0xd8d4c8); key.intensity = L.sun * 1.7; fill.intensity = 1.7 * (1 - L.shade);
     for (const l of labels) l.style.color = hexStr(L.deep);
     // the sun lens, when on, becomes the key light; otherwise a fixed low light from the back-right so the shadows fall toward the camera
     const sn = A.sunNow, dir = sn && sn.up ? [sn.dx * Math.cos(sn.alt * Math.PI / 180), Math.sin(Math.max(8, sn.alt) * Math.PI / 180), sn.dy * Math.cos(sn.alt * Math.PI / 180)] : [0.5, 0.95, -0.4];
     const dl = Math.hypot(...dir); key.userData.dir = dir.map((v) => v / dl);
     const mk = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, ...o });
-    const wallM = mk(L.wall), selM = mk(new THREE.Color(L.wall).lerp(new THREE.Color(L.accent), 0.28)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = mk(L.floor), wetM = mk(0xf3f1ec), furnM = mk(L.furn);
-    const inkM = lineMat(L.ink);
-    const wallSegs = [], furnSegs = [];
+    // tone shader: Lambert gives how lit a face is; the shader turns that into a tone between 'lit' and 'shade' of the paper/ink ramp
+    // (OKLab, from style.js), and in Illustration adds engraved hatching whose density follows the tone.
+    const toned = (light, dark, o = {}) => {
+      const m = mk(0xffffff, o), u = { uLight: { value: new THREE.Color(light) }, uDark: { value: new THREE.Color(dark) }, uInk: { value: new THREE.Color(L.lines.crease) }, uHatch: hatchU, uSp: spU, uRef: { value: 1.9 } };
+      m.onBeforeCompile = (sh) => {
+        Object.assign(sh.uniforms, u);
+        sh.fragmentShader = 'uniform vec3 uLight; uniform vec3 uDark; uniform vec3 uInk; uniform float uHatch; uniform float uSp; uniform float uRef;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+          float tl = dot(outgoingLight, vec3(0.3333)); float tk = clamp(1.0 - tl / uRef, 0.0, 1.0);
+          outgoingLight = mix(uLight, uDark, tk);
+          if (uHatch > 0.001) {
+            vec2 dir = normal.y > 0.6 ? vec2(0.0, 1.0) : (normal.x > 0.0 ? vec2(0.7071, -0.7071) : vec2(0.7071, 0.7071));
+            float t1 = dot(gl_FragCoord.xy, dir) / uSp, t2 = dot(gl_FragCoord.xy, vec2(-dir.y, dir.x)) / uSp;
+            float w1 = clamp((tk - 0.36) * 1.9, 0.0, 0.5), w2 = clamp((tk - 0.6) * 2.2, 0.0, 0.35);
+            float a1 = fwidth(t1) + 0.001, a2 = fwidth(t2) + 0.001;
+            float l1 = (1.0 - smoothstep(w1 - a1, w1 + a1, fract(t1))) * step(0.01, w1), l2 = (1.0 - smoothstep(w2 - a2, w2 + a2, fract(t2))) * step(0.01, w2);
+            outgoingLight = mix(outgoingLight, uInk, max(l1, l2) * uHatch * 0.5);
+          }
+          #include <opaque_fragment>`);
+      };
+      m.customProgramCacheKey = () => 'toned';
+      return m;
+    };
+    const wallM = toned(L.surfLit, L.surfShade), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
+    const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
+    const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [];
     // floors (flat, pale: the walls and furniture carry the colour)
     for (const rm of A.rooms) {
       const m = /Bath|Half bath/.test(rm.tag) ? wetM : floorM;
@@ -200,14 +226,14 @@ export function create3D(el) {
     for (const pr of prisms) for (const g of prismGeometry(pr)) { const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.id === sel ? selM : wallM); mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh); }
     // section poché: when the walls are cut, the cut faces are solid ink, like a drawn section
     if (cut) {
-      const pocheM = new THREE.MeshBasicMaterial({ color: L.deep, side: THREE.DoubleSide });
+      const pocheM = new THREE.MeshBasicMaterial({ color: L.poche, side: THREE.DoubleSide });
       for (const pr of prisms) if (pr.part === 'wall') for (const { outer, holes } of shapesOf(pr.rings)) {
         const sh = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT)));
         for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT))));
         const cap = new THREE.Mesh(new THREE.ShapeGeometry(sh), pocheM); cap.rotation.x = -Math.PI / 2; cap.position.y = pr.y1 + 0.02; gWall.add(cap);
       }
     }
-    for (const [x0, y0, z0, x1, y1, z1] of wallEdges(A.geo, prisms)) wallSegs.push(x0 * FT, y0, z0 * FT, x1 * FT, y1, z1 * FT);
+    for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(A.geo, prisms)) (wallCls[k === 'top' ? (cut ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0, z0 * FT, x1 * FT, y1, z1 * FT);
     for (const p of A.furn) {
       const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = p.def.h / 12;
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), p.def.wet ? wetM : furnM); b.position.set(x + w / 2, h / 2, z + d / 2); b.castShadow = true; b.receiveShadow = true; gFurn.add(b);
@@ -220,10 +246,10 @@ export function create3D(el) {
     // base slab (plinth) under the unit: gives the floor layer weight, and the exploded stack its bottom plate
     if (x1 > x0) {
       const sw = x1 - x0, sd = z1 - z0, slab = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.6, sd), floorM); slab.position.set(x0 + sw / 2, -0.32, z0 + sd / 2); slab.castShadow = true; slab.receiveShadow = true; gFloor.add(slab);
-      const sl = fatLines(boxSegs(x0, z0, sw, sd, -0.62, -0.02), inkM); if (sl) gFloor.add(sl);
+      const sl = fatLines(boxSegs(x0, z0, sw, sd, -0.62, -0.02), LM.silhouette); if (sl) gFloor.add(sl);
     }
-    const wl = fatLines(wallSegs, inkM); if (wl) gWall.add(wl);
-    const fl = fatLines(furnSegs, inkM); if (fl) gFurn.add(fl);
+    for (const c of Object.keys(wallCls)) { const wl = fatLines(wallCls[c], LM[c]); if (wl) gWall.add(wl); }
+    const fl = fatLines(furnSegs, LM.furniture); if (fl) gFurn.add(fl);
     if (!framed) {
       controls.target.set(W * FT / 2, 0, H * FT / 2);
       reach = Math.hypot(W, H) * FT / 2 * 1.05; fitFrustum(aspect);
@@ -233,8 +259,7 @@ export function create3D(el) {
       const sc = key.shadow.camera, r = reach * 1.8; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 1; sc.far = reach * 12; sc.updateProjectionMatrix();
       framed = true;
     }
-    for (const m of lineMats) { const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); m.uniforms.uRes.value.copy(v); }
-    buildGuides();
+    setWidths(); buildGuides();
   }
 
   const proj = new THREE.Vector3();
@@ -249,6 +274,14 @@ export function create3D(el) {
       l.style.left = ((proj.x * 0.5 + 0.5) * el.clientWidth + 8) + 'px'; l.style.top = ((-proj.y * 0.5 + 0.5) * el.clientHeight - 6) + 'px';
     });
   }
+  // adaptive quality: while the camera moves or the model is edited, drop to a light pass (no engraving, lower pixel ratio);
+  // a moment after it stops, the full presentation quality returns. Geometry and analysis are never reduced.
+  const applyQuality = () => {
+    const full = !moving; hatchU.value = full ? L0.F.hatch : 0; spU.value = 4.2 * (full ? PR : 1);
+    const want = full ? PR : 1; if (renderer.getPixelRatio() !== want) { renderer.setPixelRatio(want); resize(); }
+  };
+  const bump = () => { moving = true; applyQuality(); clearTimeout(calmT); calmT = setTimeout(() => { moving = false; applyQuality(); }, 220); };
+  controls.addEventListener('change', () => { if (!api.noAdapt) bump(); });
   function loop() {
     if (!running) return;
     // a lightly underdamped spring: the stack opens with a small settle, so it feels physical
@@ -263,23 +296,21 @@ export function create3D(el) {
     show(s, A, cut, sel) { resize(); update(s, A, cut, sel); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
-    lookLabel: () => L0.label,
-    accent: () => L0.accent,
-    setAccent(name, hex) { choice = { name, accent: hex ?? PRESETS[name].accent }; L0 = mkLook(PRESETS[name]?.label || 'Custom', choice.accent); saveChoice(choice.name, choice.accent); if (last) update(...last); return L0; },
-    cycleLook() { const k = ORDER.indexOf(choice.name); return api.setAccent(ORDER[(k + 1) % ORDER.length]); },
+    style: () => S,
+    look: () => L0,
+    setStyle(next) { S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },
+    bump,
     setExploded(on) { exTarget = on ? 1 : 0; },
     exploded: () => exTarget === 1,
     // a presentable PNG at 3x, with a small title line; the viewport is restored afterwards
     exportPNG(title = 'Stroom · test shell') {
-      const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio();
-      renderer.setPixelRatio(3); renderer.setSize(w, h, false);
-      const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); for (const m of lineMats) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = L0.lw * 3; }
+      const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio(), wasMoving = moving; moving = false; api.noAdapt = true;
+      renderer.setPixelRatio(3); renderer.setSize(w, h, false); hatchU.value = L0.F.hatch; spU.value = 4.2 * 3; setWidths();
       layout(); renderer.render(scene, camera);
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);
-      renderer.setPixelRatio(old); renderer.setSize(w, h, false);
-      renderer.getDrawingBufferSize(v); for (const m of lineMats) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = L0.lw * old; }
+      renderer.setPixelRatio(old); renderer.setSize(w, h, false); moving = wasMoving; api.noAdapt = false; applyQuality(); setWidths();
       return c.toDataURL('image/png');
     },
   };
