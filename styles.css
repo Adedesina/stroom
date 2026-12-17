@@ -163,3 +163,7 @@ body.lensDown {
 .props em { position: absolute; right: 7px; bottom: 7px; font-style: normal; text-transform: none; }
 .insp .ends li { padding-left: 0; display: flex; flex-direction: column; gap: 6px; }
 .insp .ends li span { font-size: 12px; }
+
+/* render bar: look, explode, save PNG (3D only) */
+.rbar { right: calc(var(--R) + 28px); bottom: 74px; height: 48px; display: flex; align-items: center; gap: 2px; padding: 0 6px; }
+.rbar[hidden] { display: none; }

@@ -841,13 +841,17 @@ $('sunPlay').onclick = () => {
 };
 function toggle3D() {
   ui.in3d = !ui.in3d;
-  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d;
-  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; toast('3D is still loading, try again'); return; } } else v3d?.hide();
-  renderAll();
+  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('rbar').hidden = !ui.in3d;
+  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('rbar').hidden = true; toast('3D is still loading, try again'); return; } } else v3d?.hide();
+  renderAll(); lookLabel();
 }
 let create3DLazy = () => null;
 $('b3d').onclick = toggle3D;
 $('bCut').onclick = () => { ui.cut = !ui.cut; $('bCut').classList.toggle('on', ui.cut); renderAll(); };
+const lookLabel = () => { $('bLook').textContent = 'Look · ' + (v3d?.lookLabel?.() || ''); };
+$('bLook').onclick = () => { v3d?.cycleLook(); lookLabel(); };
+$('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
+$('bShot').onclick = () => { if (!v3d) return; const a = document.createElement('a'); a.href = v3d.exportPNG('Stroom · test shell'); a.download = 'stroom-render.png'; a.click(); };
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); paint(); };
