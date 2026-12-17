@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/site.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav glass">
   <a class="word" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#111211"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="13" y="13" width="38" height="38"/><path d="M33 13v15M33 40v11M13 33h12"/></g></svg><span class="vt-word">Stroom</span></a>
   <nav aria-label="Stroom"><a href="#how">How it works</a><a href="/updates/">Updates</a><a href="#principles">Principles</a></nav>
   <a class="pill" href="/app/">Open the planner</a>
@@ -22,10 +22,9 @@
   <div class="under">
     <svg class="dotword" data-dots="FORK." role="img" aria-label="Fork."></svg>
     <p>A training tool for planning homes. You draw the plan; it shows you how the plan works for the people who live in it, and why.</p>
-    <a class="pill cta" href="/app/"><i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i><span>Open the planner</span></a>
     <div class="steps" id="steps" aria-hidden="true"><b>walls</b><i></i><b>furnish</b><i></i><b>live a morning</b><i></i><b>sun in eyes</b><i></i><b>turn the bed</b><i></i><b>clear</b></div>
   </div>
-  <div class="corner l">v0.3 · 17 Dec 2026<br>test shell · Columbus, Ohio</div>
+  <div class="corner l">v0.4 · 17 Dec 2026<br>test shell · Columbus, Ohio</div>
   <div class="corner r">Laptop or desktop<br><a href="#why">[ scroll ]</a></div>
 </section>
 
@@ -69,12 +68,13 @@
 </section>
 
 <section class="sec latest">
-  <div><span class="lbl mut">latest</span><h2>v0.3 · the new editor</h2>
-    <p>The planner rebuilt: the plan fills the screen, walls drawn as walls, panels floating on it. Before that, v0.2 added the sun and the wake-up check.</p></div>
-  <div class="go"><a class="pill" href="/updates/">Every update →</a><a class="pill ghostpill" href="/app/">Open the planner</a></div>
+  <div><span class="lbl mut">latest</span><h2>v0.4 · walls that join themselves</h2>
+    <p>Draw a wall and it joins the others: clean corners, tees and crossings at any angle, on curves, at any thickness, the same in plan and 3D. Before that, v0.3 rebuilt the editor.</p></div>
+  <div class="go"><a class="pill" href="/updates/">Every update →</a></div>
 </section>
 </main>
 
 <footer class="foot"><span class="word sm">Stroom</span><a class="lbl mut" href="https://astudios.dev">by adesina studios ↗</a><a class="lbl mut" href="#main">back to top ↑</a></footer>
 <script type="module" src="/home.js"></script>
+<script type="module">import {glassAll} from "/glass.js"; glassAll();</script>
 </body></html>

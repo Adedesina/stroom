@@ -1,5 +1,6 @@
 import { dotWord } from './dots.js';
 import { planStory } from './dotplan.js';
+import { glassAll } from './glass.js';
 for (const el of document.querySelectorAll('[data-dots]')) dotWord(el, el.dataset.dots);
 
 const stage = document.getElementById('stage');
@@ -8,7 +9,7 @@ const story = planStory(document.getElementById('plan'), { onStep: (i, st) => { 
 
 // chips with wires, PlayerZero-style annotations pinned to the plan
 const C = {};
-const mk = (id, text) => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = text; stage.append(c); C[id] = c; return c; };
+const mk = (id, text) => { const c = document.createElement('span'); c.className = 'chip glass'; c.textContent = text; stage.append(c); C[id] = c; return c; };
 mk('win', 'window · east'); mk('bed', 'queen bed'); mk('sun', 'sun · 07:10 · 20 mar'); mk('eye', 'sun in eyes · 50 min'); mk('fix', 'turn 180°, back to the wall');
 function place() {
   const r = stage.getBoundingClientRect(), cv = document.getElementById('plan').getBoundingClientRect();
@@ -23,3 +24,4 @@ function chips(i, { hit }) {
   C.fix.textContent = i === 5 ? 'clear · sun behind the sleeper' : 'turn 180°, back to the wall';
 }
 place(); addEventListener('resize', place);
+glassAll();
