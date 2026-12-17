@@ -1,7 +1,9 @@
 // Spatial Git: branches of ops. State at any step = replay. Editing the past forks.
 import { baseState, applyOp, rid } from './model.js';
 
-const KEY = 'roomgraph.project.v1'; // storage key kept from the old name (roomgraph) so saved plans still open
+// v2: projects on a real site. A v1 project (the made-up test shell) is left where it is in storage, untouched;
+// only its site lookup is carried over, so a site you found is not lost.
+const KEY = 'stroom.project.v2', OLD = 'roomgraph.project.v1';
 
 export function newProject(shell, ops = []) {
   return { v: 1, shell, current: 'main', head: ops.length,
@@ -66,6 +68,7 @@ export function tree(p) {
 
 export function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* storage full or blocked */ } }
 export function load() { try { const t = localStorage.getItem(KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
+export function loadOldSite() { try { const t = localStorage.getItem(OLD); const p = t && JSON.parse(t); return p && p.compartments && p.compartments.site || null; } catch (e) { return null; } }
 
 // Diff two analyses as plain sentences.
 export function diffSentences(A, B) {

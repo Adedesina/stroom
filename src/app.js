@@ -1,4 +1,4 @@
-import { TEST_SHELL, sampleOps, applyOp, cloneState, rid, wallRange, describeOp } from './model.js';
+import { OPEN_SITE, applyOp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { analyze } from './analyze.js';
 import { CATALOG } from './catalog.js';
 import { RULES } from './rules.js';
@@ -10,13 +10,14 @@ import { centerline, closest, dist, isAxis, wallT, wallH, pathLength, pointAt, S
 import { frame, placeOn, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
+import * as siteC from './site.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
 // no tint = nothing wrong. Never green: absence of a problem is not proof of a good plan (the soft rules are still marked recalled, to verify).
 const roomLevels = new WeakMap();
 function levelsOf(A) {
   let m = roomLevels.get(A); if (m) return m; m = new Map();
-  for (const c of A.checks) { if (!c.at) continue; const i = Math.floor(c.at.x), j = Math.floor(c.at.y); if (i < 0 || j < 0 || i >= A.W || j >= A.H) continue;
+  for (const c of A.checks) { if (!c.at) continue; const i = Math.floor(c.at.x) - A.ox, j = Math.floor(c.at.y) - A.oy; if (i < 0 || j < 0 || i >= A.W || j >= A.H) continue;
     const id = A.roomOf[j * A.W + i]; if (id < 0) continue; if (c.level === 'hard') m.set(id, 'hard'); else if (!m.has(id)) m.set(id, 'soft'); }
   roomLevels.set(A, m); return m;
 }
@@ -25,7 +26,7 @@ function tintBars(A) {
   for (const el of document.querySelectorAll('.tools, .time')) {
     const r = el.getBoundingClientRect(); let worst = '';
     for (let a = 0; a <= 8; a++) for (let b = 0; b <= 2; b++) {
-      const i = Math.floor((r.left + r.width * a / 8 - view.ox) / view.scale), j = Math.floor((r.top + r.height * b / 2 - view.oy) / view.scale);
+      const i = Math.floor((r.left + r.width * a / 8 - view.ox) / view.scale) - A.ox, j = Math.floor((r.top + r.height * b / 2 - view.oy) / view.scale) - A.oy;
       if (i < 0 || j < 0 || i >= A.W || j >= A.H) continue;
       const id = A.roomOf[j * A.W + i]; const l = id >= 0 ? lv.get(id) : ''; if (l === 'hard') worst = 'hard'; else if (l === 'soft' && !worst) worst = 'soft';
     }
@@ -35,7 +36,16 @@ function tintBars(A) {
 
 const $ = (id) => document.getElementById(id);
 const cv = $('plan');
-let project = hist.load() || hist.newProject(TEST_SHELL, sampleOps());
+// Every project starts on a real site: an empty lot, no template building. (A plan saved before v0.6 inside the
+// made-up test shell stays in storage untouched; only a site found there is carried over.)
+function newSiteProject() {
+  const p = hist.newProject(OPEN_SITE, []), old = hist.loadOldSite();
+  if (old) p.compartments = { site: old };
+  return p;
+}
+let project = hist.load() || newSiteProject();
+siteC.compartments(project);
+let siteSt = { data: null, place: { x: 0, y: 0 } }, siteKey = '';
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
 const ui = { hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
 const view = { scale: 12, ox: 40, oy: 40 };
@@ -45,6 +55,7 @@ let v3d = null;
 // ---------- core loop ----------
 function recompute({ keepForks = false } = {}) {
   state = hist.stateAt(project);
+  refreshSite();
   A = analyze(state, aopts());
   if (ui.sel && !state.walls[ui.sel] && !state.furn[ui.sel] && !state.doors[ui.sel] && !state.wins[ui.sel]) ui.sel = null;
   ui.band = ui.sel && state.walls[ui.sel] && isAxis(state.walls[ui.sel]) ? feasibleBand(state, ui.sel) : null;
@@ -54,10 +65,64 @@ function recompute({ keepForks = false } = {}) {
   renderAll();
 }
 
-function aopts() { return { access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null }; }
+function aopts() { return { access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null }; }
+
+// ---------- the site compartment ----------
+// Where the sun is comes from the looked-up site (its own lat/lon and time zone); which way the unit faces stays the unit's north.
+function siteAt() {
+  const d = siteSt.data; if (!d) return null;
+  return { lat: d.origin.lat, lon: d.origin.lon, place: d.lot?.address || d.query.matched, ...(d.origin.tz ? { tz: d.origin.tz } : {}) };
+}
+function refreshSite(place) {
+  siteSt = siteC.siteState(project);
+  const pl = place || siteSt.place, north = state?.site?.north || 0;
+  const key = siteSt.data ? `${siteSt.data.query.at}|${pl.x},${pl.y}|${north}|${state.shell.w},${state.shell.h}` : '';
+  if (key !== siteKey) { siteKey = key; ui.siteGeo = siteSt.data ? siteC.siteGeometry(siteSt.data, state.shell, pl, north) : null; }
+  ui.siteData = siteSt.data;
+}
+async function findSite(q) {
+  q = (q || '').trim(); if (!q) return;
+  ui.siteBusy = q; ui.siteErr = null; ui.sitePick = false; renderPanel();
+  const msg = $('startMsg'), btn = $('startGo');
+  if (msg) { msg.textContent = 'Looking up the lot, the buildings around it and the streets. This can take up to half a minute.'; btn.disabled = true; }
+  try {
+    const d = await siteC.lookupSite(q, 120);
+    siteC.siteCommit(project, { t: 'loadSite', data: d, label: `Site: ${d.lot ? (d.lot.address || d.lot.id) : d.query.matched}` });
+    ui.siteBusy = null; ui.hover = null; ui.siteHover = null; recompute(); fitSite(); paint();
+    toast(d.lot ? `Lot ${d.lot.id} loaded with ${d.summary.buildings} buildings around it` : `Loaded the surroundings of ${d.query.matched}`);
+  } catch (err) { ui.siteBusy = null; ui.siteErr = err.message; renderPanel(); if (msg) { msg.textContent = err.message; btn.disabled = false; } }
+}
+function siteOp(op) { siteC.siteCommit(project, op); recompute(); }
+function parcelAt(p) {
+  const G = ui.siteGeo; if (!G) return null;
+  const q = [p.x, p.y];
+  return G.parcels.find((x) => siteC.inRing(q, x.P)) || (G.lot && siteC.inRing(q, G.lot.P) ? G.lot : null);
+}
+function buildingAt(p) { const G = ui.siteGeo; if (!G) return null; const q = [p.x, p.y]; return G.buildings.find((b) => siteC.inRing(q, b.P)) || null; }
+// frame a box of plan cells in the open area between the panels
+function fitBox(x0, y0, x1, y1) {
+  const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28 + 56, R = parseFloat(css.getPropertyValue('--R')) + 28;
+  const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24;
+  const aw = cv.clientWidth - L - R - pad * 2, ah = cv.clientHeight - top - bot - pad * 2;
+  view.scale = Math.max(0.2, Math.min(aw / (x1 - x0), ah / (y1 - y0)));
+  view.ox = L + pad + (aw - (x1 - x0) * view.scale) / 2 - x0 * view.scale;
+  view.oy = top + pad + (ah - (y1 - y0) * view.scale) / 2 - y0 * view.scale;
+}
+function fitSite() {
+  const G = ui.siteGeo; if (!G) { fit(); return; }
+  const B = planBox(), pts = [...(G.lot ? G.lot.P : []), ...(B ? [[B[0], B[1]], [B[2], B[3]]] : [[0, 0], [state.shell.w, state.shell.h]])];
+  let x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0])), y0 = Math.min(...pts.map((p) => p[1])), y1 = Math.max(...pts.map((p) => p[1]));
+  const m = Math.max(x1 - x0, y1 - y0) * 0.6;      // show the street and the neighbours around the lot
+  fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
+}
 function current() { return preview || { s: state, A }; }
-function renderAll() { paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, ui.sel); }
-function paint() { const c = current(); draw(cv, view, c.s, c.A, ui); tintBars(c.A); }
+function renderAll() { paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, ui.sel, ui.siteGeo); }
+function paint() {
+  // the data credit sits in the open plan area, top right, clear of the panels
+  const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
+  ui.attrAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 40, (tc ? tc.getBoundingClientRect().bottom : 76) + 12];
+  ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118];
+  const c = current(); draw(cv, view, c.s, c.A, ui); tintBars(c.A); }
 
 function commit(op) {
   const forked = hist.commit(project, op);
@@ -83,7 +148,21 @@ function scheduleForks() {
 }
 
 // ---------- view ----------
+// the box around what is drawn (walls and furniture), in plan cells; null if nothing is
+function planBox() {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const at = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+  for (const w of Object.values(state.walls)) for (const p of centerline(w)) at(p[0], p[1]);
+  for (const f of A ? A.furn : []) { at(f.fp.x, f.fp.y); at(f.fp.x + f.fp.w, f.fp.y + f.fp.h); }
+  return x0 === Infinity ? null : [x0, y0, x1, y1];
+}
 function fit() {
+  if (state.shell.open) {      // a real site: frame what is drawn, else the lot, else a 32 ft square around the origin
+    const B = planBox();
+    if (B) { const m = Math.max(16, (B[2] - B[0]) * 0.15); fitBox(B[0] - m, B[1] - m, B[2] + m, B[3] + m); return; }
+    if (ui.siteGeo) { fitSite(); return; }
+    fitBox(-32, -32, 32, 32); return;
+  }
   // fit into the open area between the floating panels (tray left, inspector right, bars top and bottom)
   const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28 + 56, R = parseFloat(css.getPropertyValue('--R')) + 28;
   const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8;
@@ -166,7 +245,7 @@ function snapPoint(p, from = null, { free = false, skip = null } = {}) {
   return { x: Math.round(q[0]), y: Math.round(q[1]), kind: 'grid' };
 }
 const tidy = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Math.round(v * 1e6) / 1e6);
-const onShellEdge = (p) => { const W = state.shell.w, H = state.shell.h, t = 0.6; return (Math.abs(p.x) < t || Math.abs(p.x - W) < t || Math.abs(p.y) < t || Math.abs(p.y - H) < t) && p.x > -t && p.y > -t && p.x < W + t && p.y < H + t; };
+const onShellEdge = (p) => { if (state.shell.open) return false; const W = state.shell.w, H = state.shell.h, t = 0.6; return (Math.abs(p.x) < t || Math.abs(p.x - W) < t || Math.abs(p.y) < t || Math.abs(p.y - H) < t) && p.x > -t && p.y > -t && p.x < W + t && p.y < H + t; };
 
 // the direction of travel of a wall that ends at point a, continued past it (for a tangent arc); null if none
 function travelInto(a) {
@@ -251,6 +330,8 @@ cv.addEventListener('pointerdown', (e) => {
   const p = toCell(e), start = { x: e.clientX, y: e.clientY };
   if (e.button === 2 && chain) { endChain(); return; }
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; return; }
+  if (ui.sitePick) { const pc = parcelAt(p); if (pc) findSite(pc.id); else toast('Click inside a parcel to use it as the lot'); return; }
+  if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; return; }
   if (project.head < hist.branch(project).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
   if (ui.tool === 'wall' || ui.tool === 'arc') {
@@ -286,7 +367,24 @@ function hoverHint(p) {
   if (hd) return { x: p.x, y: p.y, text: hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
   const op = hitOpening(p);
   if (op) return { x: p.x, y: p.y, text: op.kind === 'door' ? 'drag to move · tap to flip' : 'drag to move' };
-  return null;
+  return siteHint(p);
+}
+// is the point inside the building (a room on a real site, the shell in a test)
+function inPlan(p) {
+  if (!state.shell.open) return p.x >= 0 && p.y >= 0 && p.x <= state.shell.w && p.y <= state.shell.h;
+  const i = Math.floor(p.x) - A.ox, j = Math.floor(p.y) - A.oy;
+  return i >= 0 && j >= 0 && i < A.W && j < A.H && A.roomOf[j * A.W + i] >= 0;
+}
+// the site under the cursor: a neighbour's height and where it comes from, or the parcel to pick
+const BASIS = { measured: 'measured (county)', estimated: 'county estimate', tagged: 'tagged (OpenStreetMap)', storeys: 'from storeys', assumed: 'assumed, no data' };
+function siteHint(p) {
+  if (!ui.siteGeo) { ui.siteHover = null; return null; }
+  if (ui.sitePick) { const pc = parcelAt(p); ui.siteHover = pc?.id || null; return pc ? { x: p.x, y: p.y, text: `use ${pc.id}${pc.address ? ' · ' + pc.address : ''}` } : null; }
+  if (ui.siteMove) { ui.siteHover = null; return { x: p.x, y: p.y, text: 'drag to move the plan on the lot' }; }
+  if (inPlan(p)) { ui.siteHover = null; return null; }
+  const b = buildingAt(p); ui.siteHover = b?.id || null;
+  if (!b) return null;
+  return { x: p.x, y: p.y, text: b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${BASIS[b.height.basis]}` };
 }
 cv.addEventListener('pointermove', (e) => {
   if (!drag) {
@@ -296,6 +394,11 @@ cv.addEventListener('pointermove', (e) => {
     if (ui.tool === 'wall' || ui.tool === 'arc') { ui.snap = snapPoint(p); paint(); return; }
     if (h || was) paint();
     return;
+  }
+  if (drag.mode === 'siteMove') {        // the site slides under the unit; the unit stays where it is on screen
+    const p = toCell(e), T = siteC.toPlan(state.shell, drag.place0, state.site.north || 0), a = T.back([drag.p0.x, drag.p0.y]), b = T.back([p.x, p.y]);
+    drag.place = { x: +(drag.place0.x - (b[0] - a[0])).toFixed(2), y: +(drag.place0.y - (b[1] - a[1])).toFixed(2) };
+    refreshSite(drag.place); paint(); return;
   }
   if (drag.mode === 'wallDraw') {
     const b = snapPoint(toCell(e), drag.a, { free: e.shiftKey || ui.tool === 'arc' }); ui.snap = b;
@@ -331,7 +434,7 @@ cv.addEventListener('pointermove', (e) => {
   }
   if (drag.mode === 'furn') {
     const x = Math.round(p.x - drag.dx), y = Math.round(p.y - drag.dy);
-    ui.deleting = p.x < -3 || p.y < -3 || p.x > W + 3 || p.y > H + 3; ui.sel = drag.id;
+    ui.deleting = !state.shell.open && (p.x < -3 || p.y < -3 || p.x > W + 3 || p.y > H + 3); ui.sel = drag.id;
     drag.op = { t: 'moveFurn', id: drag.id, type: drag.type, x, y, rot: drag.rot };
     previewOp(drag.op); return;
   }
@@ -386,6 +489,7 @@ cv.addEventListener('pointerup', (e) => {
   const d = drag; drag = null; if (!d) return;
   const del = ui.deleting; ui.deleting = false;
   if (d.mode === 'pan') return;
+  if (d.mode === 'siteMove') { if (d.place) siteOp({ t: 'placeUnit', x: d.place.x, y: d.place.y, label: 'Moved the plan on the lot' }); return; }
   if (d.mode === 'wallDraw') {
     const clicked = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) <= 4;
     if (clicked) {   // a click (no drag) starts a chain: each click ends one wall and starts the next; Esc, a double-click or a right-click ends it
@@ -438,7 +542,7 @@ cv.addEventListener('wheel', (e) => {
   const zoom = e.ctrlKey || (Math.abs(e.deltaY) >= 40 && e.deltaX === 0);
   if (zoom) {
     const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-    const k = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), ns = Math.max(3, Math.min(60, view.scale * k));
+    const k = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), ns = Math.max(ui.siteGeo ? 0.2 : 3, Math.min(60, view.scale * k));
     view.ox = mx - (mx - view.ox) * (ns / view.scale); view.oy = my - (my - view.oy) * (ns / view.scale); view.scale = ns;
   } else { view.ox -= e.deltaX; view.oy -= e.deltaY; }
   ui.rounds = roundHandles(); paint();
@@ -457,7 +561,11 @@ function tap(d, p) {
 }
 
 // A swipe across a room splits it: extend the new wall to the walls it meets.
-function extendToWalls(dr) {
+function extendToWalls(d0) {
+  const ox = A.ox, oy = A.oy, r = extendLocal({ x1: d0.x1 - ox, y1: d0.y1 - oy, x2: d0.x2 - ox, y2: d0.y2 - oy });
+  return { x1: r.x1 + ox, y1: r.y1 + oy, x2: r.x2 + ox, y2: r.y2 + oy };
+}
+function extendLocal(dr) {
   const W = A.W, H = A.H, { vE, hE } = A;
   if (dr.y1 === dr.y2) {
     const y = dr.y1; if (y <= 0 || y >= H) return dr;
@@ -497,14 +605,17 @@ function startNew(e, type) {
     if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 5) { placeFree(type); return; }
     preview = null;
     const W = state.shell.w, H = state.shell.h;
-    if (op && op.x > -2 && op.y > -2 && op.x < W && op.y < H) { ui.sel = op.id; commit(op); } else paint();
+    if (op && (state.shell.open || (op.x > -2 && op.y > -2 && op.x < W && op.y < H))) { ui.sel = op.id; commit(op); } else paint();
   };
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
 }
 function placeFree(type) {
   // tap on a tray item: drop it at the first spot near the middle where it fits
   const W = state.shell.w, H = state.shell.h, def = CATALOG[type];
-  const cx = Math.round(W / 2), cy = Math.round(H / 2), id = rid('f');
+  // the middle of the biggest room (a real site), or of the shell
+  const big = state.shell.open ? [...A.rooms].sort((a, b) => b.area - a.area)[0] : null;
+  if (state.shell.open && !big) { toast('Draw the walls of a room first, then furnish it'); return; }
+  const cx = big ? Math.round(big.label.x) : Math.round(W / 2), cy = big ? Math.round(big.label.y) : Math.round(H / 2), id = rid('f');
   for (let r = 0; r < 30; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
     const op = { t: 'addFurn', id, type, x: cx + dx - Math.round(def.w / 12), y: cy + dy - Math.round(def.d / 12), rot: 0 };
@@ -522,7 +633,7 @@ window.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); doRedo(); return; }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); return; }
   if (e.metaKey || e.ctrlKey) return;
-  if (e.key === 'Escape') { if (chain) { endChain(); return; } if (drag && drag.mode === 'wallDraw') { drag = null; preview = null; ui.snap = null; paint(); return; } ui.sel = null; recompute({ keepForks: true }); }
+  if (e.key === 'Escape') { if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; } if (chain) { endChain(); return; } if (drag && drag.mode === 'wallDraw') { drag = null; preview = null; ui.snap = null; paint(); return; } ui.sel = null; recompute({ keepForks: true }); }
   if (e.key === 'Enter' && chain) { endChain(); return; }
   if (e.key === 'v' || e.key === 'V') setTool('select');
   if (e.key === 'w' || e.key === 'W') setTool('wall');
@@ -656,7 +767,7 @@ function renderPanel() {
       </div>
       ${curved ? `<div class="row opts"><button id="gC" class="${o.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gF" class="${o.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>` : ''}
       <div class="row"><button id="bDelN">Delete</button></div>
-      <p class="hint">Drag the window along its wall, or onto another wall. Arrow keys nudge it 2 in.${curved ? ' Curved glass follows the wall; flat panes (36 in at most each) are cheaper to make.' : ''} A window in a drawn wall is glass inside the unit: it lets sight and sun through, but daylight depth still counts the shell's windows only.</p>`;
+      <p class="hint">Drag the window along its wall, or onto another wall. Arrow keys nudge it 2 in.${curved ? ' Curved glass follows the wall; flat panes (36 in at most each) are cheaper to make.' : ''} ${state.shell.open ? 'A window in an outside wall gives the room its window, daylight and sun; one in an inside wall lets sight and sun through.' : 'A window in a drawn wall is glass inside the unit: it lets sight and sun through, but daylight depth still counts the shell\'s windows only.'}</p>`;
     const num = (el, f) => { el.onchange = () => { const v = parseFloat(el.value); if (!isNaN(v)) f(v); }; el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); }; };
     num($('nW'), (v) => resizeOpening('window', id, Math.max(12, Math.min(240, v)) / CELL_IN));
     num($('nS'), (v) => commit({ t: 'setWin', id, set: { sill: Math.max(0, Math.min(o.head - 12, v)) }, label: `Window sill ${v} in` }));
@@ -668,17 +779,53 @@ function renderPanel() {
   // unit summary
   const issues = [...A.checks].filter((c) => c.tag !== 'access' || ui.lens.access).sort((a, b) => (a.level === 'hard' ? 0 : 1) - (b.level === 'hard' ? 0 : 1));
   const st = site();
-  el.innerHTML = `<h3>Site</h3><div class="row"><select id="place" style="width:auto">${PLACES.map((pl, i) => `<option value="${i}" ${pl.place === st.place ? 'selected' : ''}>${pl.place}</option>`).join('')}</select>
-    <button id="nL" class="rot" title="Turn north 45° anticlockwise" aria-label="Turn north 45° anticlockwise"><svg viewBox="0 0 20 20"><path d="M5 9a6 6 0 1 1 2 5M5 4v5h5"/></svg></button><span class="lab">Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" class="rot" title="Turn north 45° clockwise" aria-label="Turn north 45° clockwise"><svg viewBox="0 0 20 20"><path d="M15 9a6 6 0 1 0-2 5M15 4v5h-5"/></svg></button></div>
+  const sd = siteSt.data;
+  el.innerHTML = `<h3>Site</h3>${sitePanel()}
+    <div class="row">${sd || state.shell.open ? '' : `<select id="place" style="width:auto">${PLACES.map((pl, i) => `<option value="${i}" ${pl.place === st.place ? 'selected' : ''}>${pl.place}</option>`).join('')}</select>`}
+    <button id="nL" class="rot" title="Turn north 45° anticlockwise" aria-label="Turn north 45° anticlockwise"><svg viewBox="0 0 20 20"><path d="M5 9a6 6 0 1 1 2 5M5 4v5h5"/></svg></button><span class="lab">${sd ? 'Turn the plan · ' : ''}Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" class="rot" title="Turn north 45° clockwise" aria-label="Turn north 45° clockwise"><svg viewBox="0 0 20 20"><path d="M15 9a6 6 0 1 0-2 5M15 4v5h-5"/></svg></button></div>
   <h3>Rooms</h3><ul class="rooms">${A.rooms.filter((r) => r.area >= 6).map((r) => `<li><span>${r.name}</span><b>${Math.round(r.area)} sf</b></li>`).join('')}</ul>
     <h3>Issues</h3>${issues.length ? `<ul class="issues">${issues.map((c) => `<li class="${c.level}" data-key="${c.key}">${esc(c.msg)}<small>${esc(RULES[c.rule]?.source || '')}${RULES[c.rule]?.status ? ' · ' + RULES[c.rule].status : ''}</small></li>`).join('')}</ul>` : '<p class="muted">No issues. Everything checks out.</p>'}`;
-  $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
+  if ($('place')) $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
+  wireSitePanel();
   const turn = (d) => { const n = (((st.north + d) % 360) + 360) % 360; commit({ t: 'setSite', set: { north: n }, label: `Set north: plan up faces ${compass(n)}` }); };
   $('nL').onclick = () => turn(-45); $('nR').onclick = () => turn(45);
   el.querySelectorAll('.issues li').forEach((li) => li.addEventListener('click', () => {
     const c = A.checks.find((x) => x.key === li.dataset.key); ui.flash = c.key; if (c.furn) ui.sel = c.furn; renderPanel(); paint();
     setTimeout(() => { ui.flash = null; paint(); }, 1400);
   }));
+}
+
+// ---------- site panel ----------
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+function sitePanel() {
+  const d = siteSt.data, c = siteC.compartments(project).site, busy = ui.siteBusy;
+  const box = `<div class="row site-q"><input id="siteQ" type="text" placeholder="Address, parcel ID or lat, lon" value="${esc(busy || d?.query.text || '')}" ${busy ? 'disabled' : ''}><button id="siteGo" ${busy ? 'disabled' : ''}>${busy ? 'Looking…' : 'Find'}</button></div>`;
+  if (busy) return box + '<p class="muted">Looking up the lot, the buildings around it and the streets. The county and OpenStreetMap can take up to half a minute.</p>';
+  let h = box + (ui.siteErr ? `<p class="site-err">${esc(ui.siteErr)}</p>` : '');
+  if (!d) return h + '<p class="muted">Find a real lot. Franklin and Hamilton Counties, Ohio (Columbus, Cincinnati) have parcels, building heights and pavement; anywhere else gets buildings and streets from OpenStreetMap.</p>';
+  const L = d.lot, hb = d.summary.heights || {};
+  const hTxt = ['measured', 'estimated', 'tagged', 'storeys', 'assumed'].filter((k) => hb[k]).map((k) => `${hb[k]} ${k === 'storeys' ? 'from storeys' : k}`).join(' · ');
+  h += L ? `<div class="site-lot"><b>Lot ${esc(L.id)}</b><span>${esc(L.address || '')}</span><span>${fmt(L.area_m2)} m² · ${fmt(L.area_m2 * 10.7639)} sf${L.stated_acres ? ` · ${L.stated_acres.toFixed(3)} ac on record` : ''}</span><span class="muted">${esc(L.use || '')} · ${esc(L.basis)}</span></div>`
+         : `<div class="site-lot"><b>No lot line</b><span>${esc(d.query.matched || '')}</span></div>`;
+  h += `<ul class="rooms"><li><span>Buildings</span><b>${d.summary.buildings}</b></li><li class="sub"><span>${hTxt}</span></li><li><span>Streets · walks</span><b>${d.summary.roads} · ${d.summary.walks}</b></li>${d.summary.surfaces ? `<li><span>Mapped pavement areas</span><b>${d.summary.surfaces}</b></li>` : ''}<li><span>Parcels</span><b>${d.summary.parcels}</b></li></ul>`;
+  h += `<div class="row opts site-act"><button id="siteFit">Fit the site</button><button id="siteMove" class="${ui.siteMove ? 'on' : ''}">${ui.siteMove ? 'Done moving' : 'Move the plan'}</button><button id="sitePick" class="${ui.sitePick ? 'on' : ''}">${ui.sitePick ? 'Click a parcel…' : 'Other lot'}</button><button id="siteClear">Remove</button></div>`;
+  const notes = [...d.warnings, ...(ui.siteGeo?.notes || [])];
+  if (notes.length) h += `<ul class="site-warn">${notes.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
+  h += `<details class="site-src"><summary>Sources</summary><ul>${Object.values(d.sources).map((s) => `<li><b>${esc(s.name)}</b><small>${esc(s.licence)}${s.via ? ' · via ' + esc(s.via) : ''} · ${esc(s.accuracy)}</small></li>`).join('')}</ul><p class="muted">Heights: measured = county roof height; from storeys = storeys × ${d.assumptions.storey_m} m; assumed = no data (dashed outline, marked *). ${d.summary.surfaces ? 'Pavement, sidewalks and parking are the county’s mapped areas.' : 'Street widths are estimates' + (d.summary.pavement_edges ? '; the solid grey lines are the county’s real pavement edges.' : '.')}${d.origin.tz ? ` Sun: ${esc(d.origin.tz)} (${esc(d.origin.tz_basis || '')}).` : ''}</p></details>`;
+  if (c.ops.length) h += `<div class="row site-hist"><button id="siteUndo" ${c.head ? '' : 'disabled'} title="Undo a site change">↶</button><button id="siteRedo" ${c.head < c.ops.length ? '' : 'disabled'} title="Redo a site change">↷</button><span class="muted">Site step ${c.head} / ${c.ops.length}${c.head ? ' · ' + esc(c.ops[c.head - 1].label || '') : ''}</span></div>`;
+  return h;
+}
+function wireSitePanel() {
+  const q = $('siteQ'); if (!q) return;
+  $('siteGo').onclick = () => findSite(q.value);
+  q.onkeydown = (e) => { if (e.key === 'Enter') findSite(q.value); e.stopPropagation(); };
+  const on = (id, f) => { if ($(id)) $(id).onclick = f; };
+  on('siteFit', () => { fitSite(); paint(); });
+  on('siteMove', () => { ui.siteMove = !ui.siteMove; ui.sitePick = false; renderPanel(); });
+  on('sitePick', () => { ui.sitePick = !ui.sitePick; ui.siteMove = false; renderPanel(); paint(); });
+  on('siteClear', () => { ui.siteMove = ui.sitePick = false; siteOp({ t: 'clearSite', label: 'Removed the site' }); fit(); paint(); });
+  on('siteUndo', () => { siteC.siteUndo(project); recompute(); });
+  on('siteRedo', () => { siteC.siteRedo(project); recompute(); });
 }
 
 // The wall's own settings and how each of its ends is joined (read from the solved geometry).
@@ -760,7 +907,7 @@ function renderBranches() {
       return `<li class="${b.id === project.current ? 'cur' : ''}" data-b="${b.id}" style="padding-left:${8 + depth * 14}px">
         <span>${depth ? '└ ' : ''}${esc(b.name)}</span><small>${a.header} · ${a.hard} problems · ${Math.round(a.metrics.efficiency * 100)}%</small>
         ${b.id !== 'main' ? `<button class="x" data-del="${b.id}" aria-label="Delete branch">×</button>` : ''}</li>`; }).join('')}</ul>
-    <div class="row"><button id="bFork2">Fork here</button><button id="bBlank">Blank branch</button><button id="bSample">Sample</button></div>
+    <div class="row"><button id="bFork2">Fork here</button><button id="bBlank">Blank branch</button></div>
     <h3>Compare</h3><select id="cmp"><option value="">Compare this branch with…</option>${rows.filter(({ b }) => b.id !== project.current).map(({ b }) => `<option value="${b.id}" ${compareWith === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
     <ul id="diff" class="diff"></ul>`;
   el.querySelectorAll('.tree li').forEach((li) => li.addEventListener('click', (e) => {
@@ -768,8 +915,7 @@ function renderBranches() {
     hist.switchTo(project, li.dataset.b); ui.sel = null; recompute();
   }));
   $('bFork2').onclick = doFork;
-  $('bBlank').onclick = () => { project.head = 0; hist.fork(project, 'blank shell'); recompute(); toast('A blank branch from the empty shell. Your other branches are kept.'); };
-  $('bSample').onclick = () => { project.head = 0; const b = hist.fork(project, 'sample layout'); b.ops.push(...sampleOps()); project.head = b.ops.length; ui.sel = null; recompute(); toast('Sample layout loaded as a new branch'); };
+  $('bBlank').onclick = () => { project.head = 0; hist.fork(project, 'blank'); recompute(); toast('A blank branch: the empty lot. Your other branches are kept.'); };
   $('cmp').onchange = (e) => { compareWith = e.target.value; renderDiff(); };
   renderDiff();
 }
@@ -785,9 +931,13 @@ let playTimer = null;
 function renderTimeline() {
   const b = hist.branch(project), n = b.ops.length, h = project.head;
   const t = $('scrub'); t.max = n; t.value = h;
-  const last = h > 0 ? describeOp(b.ops[h - 1], names) : 'Empty shell';
+  const open = state.shell.open, d = siteSt.data, where = !open ? 'test shell' : d ? (d.lot ? `lot ${d.lot.id}` : d.query.matched) : 'no site yet';
+  const last = h > 0 ? describeOp(b.ops[h - 1], names) : open ? 'Empty lot' : 'Empty shell';
   $('stepLabel').textContent = `${h} / ${n} · ${last}`;
-  $('crumb').textContent = `test shell / ${b.name} · step ${h}`;
+  $('crumb').textContent = `${where} / ${b.name} · step ${h}`;
+  $('shellTag').textContent = !open ? 'Test shell, not a real site · 32′ × 26′ · 6 in grid' : d ? `${d.lot ? `Lot ${d.lot.id}${d.lot.address ? ' · ' + d.lot.address : ''}` : d.query.matched} · 6 in grid` : 'No site yet · 6 in grid';
+  // no plan without a real site: the start card until a site is found (or something is already drawn)
+  $('start').hidden = !open || !!d || b.ops.length > 0 || ui.in3d;
   $('pastHint').hidden = h >= n;
 }
 $('scrub').addEventListener('input', (e) => { project.head = +e.target.value; preview = null; recompute(); });
@@ -861,7 +1011,7 @@ $('file').onchange = async (e) => {
   try {
     const data = JSON.parse(await f.text()); const p = data.project || data;
     if (!p.branches || !p.shell || !p.branches.main) throw new Error('shape');
-    project = p; ui.sel = null; recompute(); toast('Project imported');
+    project = p; siteC.compartments(project); siteKey = ''; ui.sel = null; recompute(); toast('Project imported');
   } catch { toast("That file isn't a Stroom project"); }
 };
 
@@ -889,6 +1039,11 @@ import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d'))
 
 buildTray();
 state = hist.stateAt(project);
-fit();
-recompute();
+recompute(); fit(); paint();
+// the start card: find the site first
+{
+  const go = () => { const v = $('startQ').value.trim(); if (v) findSite(v); };
+  $('startGo').onclick = go;
+  $('startQ').onkeydown = (e) => { if (e.key === 'Enter') go(); e.stopPropagation(); };
+}
 window.__rg = { get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint };

@@ -163,3 +163,33 @@ body.lensDown {
 .props em { position: absolute; right: 7px; bottom: 7px; font-style: normal; text-transform: none; }
 .insp .ends li { padding-left: 0; display: flex; flex-direction: column; gap: 6px; }
 .insp .ends li span { font-size: 12px; }
+
+/* site panel (v0.6) */
+.insp .site-q { gap: 6px; }
+.insp .site-q input { flex: 1; min-width: 0; font: 400 12px var(--sans, inherit); padding: 7px 9px; border-radius: 8px; border: 0; box-shadow: 0 0 0 1px var(--line); background: #fff; color: var(--ink); }
+.insp .site-q input:focus { outline: none; box-shadow: 0 0 0 1.5px var(--ink); }
+.insp .site-lot { display: flex; flex-direction: column; gap: 2px; margin: 10px 0 6px; font-size: 12px; }
+.insp .site-lot b { font: 500 13px var(--sans, inherit); }
+.insp .site-err { font-size: 12px; color: var(--ink); background: rgba(17,18,17,.05); padding: 7px 9px; border-radius: 8px; }
+.insp .rooms li.sub span { font: 400 10.5px var(--mono); color: var(--mut); }
+.insp .site-act { flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.insp .site-warn { margin: 6px 0; padding-left: 14px; font-size: 11px; color: var(--mut); }
+.insp .site-src summary { cursor: pointer; font: 400 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin: 6px 0; }
+.insp .site-src ul { padding-left: 0; list-style: none; margin: 4px 0; }
+.insp .site-src li { display: flex; flex-direction: column; font-size: 11.5px; margin-bottom: 6px; }
+.insp .site-src li small { color: var(--mut); font-size: 10.5px; }
+.insp .site-src p { font-size: 10.5px; }
+.insp .site-hist { gap: 6px; align-items: center; font-size: 11px; }
+.insp .row button.rot, .insp .row.site-hist button { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.insp .site-hist button { width: 30px; padding: 0; }
+.insp .site-q button { background: var(--ink); color: #fff; box-shadow: none; }
+
+/* start: no plan without a real site */
+.start { position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(440px, 46vw); padding: 22px 24px; z-index: 6; display: grid; gap: 10px; }
+.start[hidden] { display: none; }
+.start b { font: 600 17px/1.2 var(--sans); }
+.start p { margin: 0; font-size: 13px; line-height: 1.5; }
+.start .site-q { display: flex; gap: 8px; }
+.start input { flex: 1; min-width: 0; }
+.start button { background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 0 14px; font: 500 13px var(--sans); cursor: pointer; }
+.start button[disabled] { opacity: .5; cursor: default; }

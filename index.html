@@ -71,10 +71,16 @@
   </div>
 
   <div class="help lbl mut">
-    <span class="shellTag">Test shell, not a real site · 32′ × 26′ · 6 in grid</span>
+    <span id="shellTag" class="shellTag"></span>
     W wall, A curved wall: click, click to chain, Esc ends · drag an end to stretch · double-click a wall for a door, Alt for a window · drag doors along walls · R rotate · space-drag to pan
   </div>
   <div id="toast" class="toast"></div>
+  <div id="start" class="float glass start" hidden>
+    <b>Start on a real site</b>
+    <p>Type an address, a parcel ID or "lat, lon". Stroom finds the lot, the buildings around it and the streets, then you draw the building on it.</p>
+    <div class="site-q"><input id="startQ" type="text" placeholder="e.g. 1972 N High St, Columbus, OH" aria-label="Address, parcel ID or lat, lon"><button id="startGo">Find</button></div>
+    <p id="startMsg" class="mut"></p>
+  </div>
 
   <div class="pcOnly"><div><b>Stroom needs a computer</b><p>It's a planning tool you drive with a mouse and keyboard. Open this page on a laptop or desktop.</p><a href="/">About Stroom</a></div></div>
   <script type="module" src="src/app.js"></script>

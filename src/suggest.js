@@ -1,5 +1,5 @@
 // Feasible bands, "why is this wall here", and ghost forks (nearby moves that score better).
-import { analyze } from './analyze.js';
+import { analyze, frameOf } from './analyze.js';
 import { applyOp, cloneState, wallRange } from './model.js';
 import { isAxis } from './walls.js';
 import { CATALOG, place } from './catalog.js';
@@ -11,7 +11,8 @@ export function score(A) {
 // Positions a wall can slide to without inverting the walls joined to it.
 export function slideRange(s, id) {
   const w = s.walls[id], r = wallRange(w);
-  let lo = 1, hi = (r.v ? s.shell.w : s.shell.h) - 1;
+  const F = frameOf(s), o = r.v ? F.ox : F.oy;
+  let lo = o + 1, hi = o + (r.v ? F.W : F.H) - 1;
   for (const o of Object.values(s.walls)) {
     if (o === w) continue;
     const or = wallRange(o);
@@ -83,7 +84,7 @@ export function candidateMoves(s) {
 
 const BACK = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 function blocked(s, R) {
-  if (R.x < 0 || R.y < 0 || R.x + R.w > s.shell.w || R.y + R.h > s.shell.h) return true;
+  if (!s.shell.open && (R.x < 0 || R.y < 0 || R.x + R.w > s.shell.w || R.y + R.h > s.shell.h)) return true;
   return Object.values(s.walls).filter(isAxis).some((w) => { const r = wallRange(w); return r.v ? r.c > R.x && r.c < R.x + R.w && r.hi > R.y && r.lo < R.y + R.h : r.c > R.y && r.c < R.y + R.h && r.hi > R.x && r.lo < R.x + R.w; });
 }
 // Turn about the centre, then slide backwards until the back meets a wall.

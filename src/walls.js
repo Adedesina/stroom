@@ -143,6 +143,7 @@ function segX(a, b, c, d) {
 // ---------- the shell as walls ----------
 // The four exterior walls of the test shell, centred on its outline (6 in thick, as drawn before), locked.
 export function shellWalls(shell) {
+  if (shell.open) return [];           // a real site: no shell, only the walls you draw
   const W = shell.w, H = shell.h;
   const mk = (id, x1, y1, x2, y2, side) => ({ id, x1, y1, x2, y2, thick: SHELL_T_IN, height: DEF_H_IN, shell: side });
   return [mk('shell:N', 0, 0, W, 0, 'N'), mk('shell:E', W, 0, W, H, 'E'), mk('shell:S', W, H, 0, H, 'S'), mk('shell:W', 0, H, 0, 0, 'W')];

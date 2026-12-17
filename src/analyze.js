@@ -22,13 +22,14 @@ export const doorGeom = (s, d) => openingGeom(s, d, 'door');
 export const winGeom = (s, d) => openingGeom(s, d, 'window');
 
 // ---------- helpers ----------
-function prefix2(cols, rows, get) {
+function prefix2(cols, rows, get, ox = 0, oy = 0) {
   const P = new Int32Array((cols + 1) * (rows + 1)), C = cols + 1;
   for (let r = 0; r < rows; r++) {
     let run = 0;
     for (let c = 0; c < cols; c++) { run += get(c, r); P[(r + 1) * C + c + 1] = P[r * C + c + 1] + run; }
   }
   return (c0, r0, c1, r1) => {
+    c0 -= ox; c1 -= ox; r0 -= oy; r1 -= oy;
     c0 = Math.max(0, c0); r0 = Math.max(0, r0); c1 = Math.min(cols, c1); r1 = Math.min(rows, r1);
     if (c1 <= c0 || r1 <= r0) return 0;
     return P[r1 * C + c1] - P[r0 * C + c1] - P[r1 * C + c0] + P[r0 * C + c0];
@@ -47,13 +48,30 @@ function segRect(px, py, qx, qy, R) {
   return t1 - t0 > 1e-6;
 }
 
+// ---------- the grid ----------
+// The analysis runs on a grid of 6 in cells. In a test shell the grid is the shell. On a real site there is no shell:
+// the building is whatever walls are drawn, and the grid is just big enough to hold them and the furniture, with room
+// around them for the outside. Plan coordinates never change; ox, oy say where the grid starts.
+const MARGIN = 16;
+export function frameOf(s) {
+  if (!s.shell.open) return { ox: 0, oy: 0, W: s.shell.w, H: s.shell.h };
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const at = (x, y, r = 0) => { x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); };
+  for (const w of Object.values(s.walls)) { const r = wallT(w) / 2 + 1; for (const p of centerline(w)) at(p[0], p[1], r); }
+  for (const f of Object.values(s.furn)) { const R = place(f).fp; at(R.x, R.y); at(R.x + R.w, R.y + R.h); }
+  if (x0 === Infinity) { x0 = -32; y0 = -26; x1 = 32; y1 = 26; }
+  const ox = Math.floor(x0) - MARGIN, oy = Math.floor(y0) - MARGIN;
+  return { ox, oy, W: Math.ceil(x1) + MARGIN - ox, H: Math.ceil(y1) + MARGIN - oy };
+}
+
 // ---------- main ----------
 export function analyze(s, opts = {}) {
-  const W = s.shell.w, H = s.shell.h, N = W * H;
+  const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
   const vE = new Uint8Array((W + 1) * H), hE = new Uint8Array((H + 1) * W);
   for (let j = 0; j < H; j++) { vE[j] = 1; vE[W * H + j] = 1; }
   for (let i = 0; i < W; i++) { hE[i] = 1; hE[H * W + i] = 1; }
   const setSeg = (v, c, lo, hi, val) => {
+    if (v) { c -= ox; lo -= oy; hi -= oy; } else { c -= oy; lo -= ox; hi -= ox; }
     lo = Math.max(0, lo);
     if (v) { if (c < 0 || c > W) return; hi = Math.min(H, hi); for (let j = lo; j < hi; j++) vE[c * H + j] = val; }
     else { if (c < 0 || c > H) return; hi = Math.min(W, hi); for (let i = lo; i < hi; i++) hE[c * W + i] = val; }
@@ -66,6 +84,7 @@ export function analyze(s, opts = {}) {
   // (a centre exactly on the line counts as the left side, so nothing leaks and no one-cell pockets are made) and the
   // line between the centres meets the facet itself. Then the grid edge between those cells is set.
   function rasterSeg(a, b, set) {
+    a = [a[0] - ox, a[1] - oy]; b = [b[0] - ox, b[1] - oy];
     const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; if (L2 < 1e-12) return;
     const sd = (x, y) => dx * (y - a[1]) - dy * (x - a[0]), side = (v) => (v >= -1e-9 ? 1 : -1);
     const cut = (px, py, qx, qy) => {
@@ -103,7 +122,7 @@ export function analyze(s, opts = {}) {
     }
     return P;
   }
-  const doors = [entryDoor(s)];
+  const doors = open ? [] : [entryDoor(s)];
   for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
   const wins = [];
   for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
@@ -132,7 +151,33 @@ export function analyze(s, opts = {}) {
     }
     rooms.push({ id, cells, area: cells.length * CELL_FT * CELL_FT, minI, maxI, minJ, maxJ, windowCells: [], furn: [], tag: '', name: '', label: null });
   }
+  // on a real site, any space that reaches the edge of the grid is outside, not a room
+  if (open) {
+    const keep = [], map = new Int16Array(rooms.length).fill(-1);
+    for (const rm of rooms) if (!(rm.minI === 0 || rm.minJ === 0 || rm.maxI === W - 1 || rm.maxJ === H - 1)) { map[rm.id] = keep.length; rm.id = keep.length; keep.push(rm); }
+    for (let c = 0; c < N; c++) roomOf[c] = map[roomOf[c]];
+    rooms.length = 0; rooms.push(...keep);
+  }
+  const cellAt = (x, y) => { const i = Math.floor(x) - ox, j = Math.floor(y) - oy; return i >= 0 && j >= 0 && i < W && j < H ? j * W + i : -1; };
+  const roomAt = (c) => (c >= 0 ? roomOf[c] : -1);
+  // Which rooms an opening joins: the cells just either side of it, every half cell along it.
+  // Calls back with (room on the n side, room on the other side, the point on the opening).
+  const across = (g, cb) => {
+    const L = pathLength(g.P), n = Math.max(2, Math.ceil(L * 2)), k = g.v != null ? 0.5 : Math.max(0.75, g.t / 2 + 0.5);
+    for (let i = 0; i <= n; i++) {
+      const u = Math.min(L - 0.25, Math.max(0.25, (L * i) / n)); let acc = 0, q = g.P[0];
+      for (let m = 1; m < g.P.length; m++) { const l = Math.hypot(g.P[m][0] - g.P[m - 1][0], g.P[m][1] - g.P[m - 1][1]); if (acc + l >= u) { const f = (u - acc) / (l || 1); q = [g.P[m - 1][0] + (g.P[m][0] - g.P[m - 1][0]) * f, g.P[m - 1][1] + (g.P[m][1] - g.P[m - 1][1]) * f]; break; } acc += l; }
+      const a = cellAt(q[0] + g.n[0] * k, q[1] + g.n[1] * k), b = cellAt(q[0] - g.n[0] * k, q[1] - g.n[1] * k);
+      cb(roomAt(a), roomAt(b), q, a, b);
+    }
+  };
   const windowPts = [];
+  // glass in an exterior wall (one side a room, the other outside) gives a room its window and its daylight
+  if (open) for (const g of wins) if (g.valid) across(g, (ra, rb, q, a, b) => {
+    if ((ra < 0) === (rb < 0)) return;
+    const r = ra >= 0 ? ra : rb, c = ra >= 0 ? a : b;
+    rooms[r].windowCells.push(c); windowPts.push({ room: r, x: q[0], y: q[1] });
+  });
   for (const win of s.shell.windows) for (let a = win.a; a < win.b; a++) {
     const [i, j, px, py] = win.side === 'N' ? [a, 0, a + 0.5, 0] : win.side === 'S' ? [a, H - 1, a + 0.5, H] : win.side === 'W' ? [0, a, 0, a + 0.5] : [W - 1, a, W, a + 0.5];
     const rm = rooms[roomOf[j * W + i]]; rm.windowCells.push(j * W + i); windowPts.push({ room: rm.id, x: px, y: py });
@@ -143,24 +188,24 @@ export function analyze(s, opts = {}) {
   const occ = new Int16Array(N).fill(-1);
   const checks = [];
   const add = (c) => checks.push(c);
-  const PV = prefix2(W + 1, H, (x, j) => (vE[x * H + j] === 1 ? 1 : 0));
-  const PH = prefix2(W, H + 1, (i, y) => (hE[y * W + i] === 1 ? 1 : 0));
+  const PV = prefix2(W + 1, H, (x, j) => (vE[x * H + j] === 1 ? 1 : 0), ox, oy);
+  const PH = prefix2(W, H + 1, (i, y) => (hE[y * W + i] === 1 ? 1 : 0), ox, oy);
   const wallInside = (R) => PV(R.x + 1, R.y, R.x + R.w, R.y + R.h) + PH(R.x, R.y + 1, R.x + R.w, R.y + R.h) > 0;
-  const inBounds = (R) => R.x >= 0 && R.y >= 0 && R.x + R.w <= W && R.y + R.h <= H;
+  const inBounds = (R) => R.x >= ox && R.y >= oy && R.x + R.w <= ox + W && R.y + R.h <= oy + H;
 
   furn.forEach((p, k) => {
     const R = p.fp; let clash = null;
-    for (let j = Math.max(0, R.y); j < Math.min(H, R.y + R.h); j++) for (let i = Math.max(0, R.x); i < Math.min(W, R.x + R.w); i++) {
+    for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) {
       const c = j * W + i; if (occ[c] >= 0 && clash == null) clash = occ[c]; else occ[c] = k;
     }
-    p.room = rooms[roomOf[Math.min(H - 1, Math.max(0, Math.floor(p.cy))) * W + Math.min(W - 1, Math.max(0, Math.floor(p.cx)))]];
+    p.room = rooms[roomOf[Math.min(H - 1, Math.max(0, Math.floor(p.cy) - oy)) * W + Math.min(W - 1, Math.max(0, Math.floor(p.cx) - ox))]];
     if (p.room) p.room.furn.push(p);
     const at = { x: p.cx, y: p.cy };
     if (!inBounds(R)) add({ key: `fp:${p.f.id}:out`, level: 'hard', rule: 'overlap', msg: `${p.def.name} sits outside the unit`, at, furn: p.f.id });
     else if (wallInside(R)) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} cuts through a wall`, at, furn: p.f.id });
     if (clash != null) add({ key: `fp:${p.f.id}:clash`, level: 'hard', rule: 'overlap', msg: `${p.def.name} overlaps ${furn[clash].def.name}`, at, furn: p.f.id });
   });
-  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 ? 1 : 0));
+  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 ? 1 : 0), ox, oy);
 
   // ---- room tags ----
   const has = (rm, tag) => rm.furn.some((p) => p.def.tag === tag);
@@ -185,30 +230,31 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- door graph & sealed rooms ----
-  // which rooms a door joins: the cells just either side of it, every half cell along it
-  const cellAt = (x, y) => { const i = Math.floor(x), j = Math.floor(y); return i >= 0 && j >= 0 && i < W && j < H ? j * W + i : -1; };
   const adj = rooms.map(() => new Set());
   let entryRoom = -1;
+  const front = [];          // on a real site: doors between a room and the outside, with the side they open into
   for (const g of doors) {
     if (!g.valid) continue;
     if (g.entry) {
       for (let t = g.lo; t < g.hi; t++) { const c = g.v ? cellAt(g.c === 0 ? 0.5 : g.c - 0.5, t + 0.5) : cellAt(t + 0.5, g.c === 0 ? 0.5 : g.c - 0.5); if (c >= 0) entryRoom = roomOf[c]; }
       continue;
     }
-    const L = pathLength(g.P), n = Math.max(2, Math.ceil(L * 2)), k = g.v != null ? 0.5 : Math.max(0.75, g.t / 2 + 0.5);
-    for (let i = 0; i <= n; i++) {
-      const u = Math.min(L - 0.25, Math.max(0.25, (L * i) / n)); let acc = 0, q = g.P[0];
-      for (let m = 1; m < g.P.length; m++) { const l = Math.hypot(g.P[m][0] - g.P[m - 1][0], g.P[m][1] - g.P[m - 1][1]); if (acc + l >= u) { const f = (u - acc) / (l || 1); q = [g.P[m - 1][0] + (g.P[m][0] - g.P[m - 1][0]) * f, g.P[m - 1][1] + (g.P[m][1] - g.P[m - 1][1]) * f]; break; } acc += l; }
-      const a = cellAt(q[0] + g.n[0] * k, q[1] + g.n[1] * k), b = cellAt(q[0] - g.n[0] * k, q[1] - g.n[1] * k);
-      if (a >= 0 && b >= 0 && roomOf[a] !== roomOf[b]) { adj[roomOf[a]].add(roomOf[b]); adj[roomOf[b]].add(roomOf[a]); }
-    }
+    let ext = null;
+    across(g, (ra, rb) => {
+      if (ra === rb) return;
+      if (ra >= 0 && rb >= 0) { adj[ra].add(rb); adj[rb].add(ra); }
+      else if (open && !ext) ext = { g, room: ra >= 0 ? ra : rb, inward: ra >= 0 ? 1 : -1 };
+    });
+    if (ext) { g.front = true; front.push(ext); }
   }
+  if (open && front.length) entryRoom = front[0].room;
   const linked = new Set(entryRoom >= 0 ? [entryRoom] : []);
+  for (const f of front) linked.add(f.room);
   const q = [...linked];
   while (q.length) { const r = q.shift(); for (const n of adj[r]) if (!linked.has(n)) { linked.add(n); q.push(n); } }
   for (const rm of rooms) {
-    rm.doorCount = adj[rm.id].size + (rm.id === entryRoom ? 1 : 0);
-    if (!linked.has(rm.id) && rm.area >= 4) add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: `${rm.name} has no way in`, at: centre(rm, W) });
+    rm.doorCount = adj[rm.id].size + (open ? front.filter((f) => f.room === rm.id).length : rm.id === entryRoom ? 1 : 0);
+    if (!linked.has(rm.id) && rm.area >= 4) add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
   }
 
   // ---- clearance zones ----
@@ -223,7 +269,7 @@ export function analyze(s, opts = {}) {
         else if (wallInside(bbox(R, p.fp))) why = 'a wall';
         else {
           for (let j = R.y; j < R.y + R.h && !why; j++) for (let i = R.x; i < R.x + R.w; i++) {
-            const o = occ[j * W + i]; if (o >= 0 && o !== k) { why = furn[o].def.name; break; }
+            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k) { why = furn[o].def.name; break; }
           }
         }
         if (why) {
@@ -237,13 +283,24 @@ export function analyze(s, opts = {}) {
   });
 
   // ---- walking body ----
-  const ctx = { W, H, PO, PV, PH };
-  const startsFor = (k) => startSquares(s, k);
+  const ctx = { W, H, PO, PV, PH, ox, oy };
+  // where a walking body starts: just inside the front door (a real site) or the shell's entry (a test shell)
+  const openStarts = (k) => {
+    const out = []; if (!front.length) return out;
+    const { g, inward } = front[0], L = pathLength(g.P), off = g.t / 2 + k / 2 + 0.25;
+    for (let u = 0.5; u < L; u += 0.5) {
+      const p = facetPiece(g.P, Math.max(0, u - 0.01), Math.min(L, u + 0.01))[0];
+      const cx = p[0] + g.n[0] * inward * off - ox, cy = p[1] + g.n[1] * inward * off - oy;
+      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) out.push([Math.round(cx - k / 2) + di, Math.round(cy - k / 2) + dj]);
+    }
+    return out;
+  };
+  const startsFor = (k) => (open ? openStarts(k) : startSquares(s, k));
   const nav4 = navigate(ctx, cellsFor(RULES.body.value), startsFor(cellsFor(RULES.body.value)));
   const nav3 = navigate(ctx, cellsFor(RULES.squeeze.value), startsFor(cellsFor(RULES.squeeze.value)));
   const covered = (nav, R) => {
     if (!nav) return false;
-    for (let j = Math.max(0, R.y); j < Math.min(H, R.y + R.h); j++) for (let i = Math.max(0, R.x); i < Math.min(W, R.x + R.w); i++) if (nav.cover[j * W + i]) return true;
+    for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) if (nav.cover[j * W + i]) return true;
     return false;
   };
   const reachRect = (p, z) => z.hard || z.soft || null;
@@ -259,6 +316,7 @@ export function analyze(s, opts = {}) {
         msg: squeeze ? `${p.def.name}${label}: only reachable sideways (under 24 in)` : `${p.def.name}${label}: a person can't reach it from the front door`,
         at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id });
     };
+    if (open && !front.length) continue;     // no way in yet: said once, on the rooms
     for (const z of each) test([z], ` (${z.side} side)`, z.side);
     test(any, '', 'any');
   }
@@ -267,14 +325,14 @@ export function analyze(s, opts = {}) {
 
   // ---- room rules ----
   for (const rm of rooms) {
-    const at = centre(rm, W);
+    const at = centre(rm, F);
     if (rm.tag === 'Bedroom') {
       if (!rm.windowCells.length) add({ key: `room:${rm.name}:window`, level: 'hard', rule: 'bedroomWindow', msg: `${rm.name} has no exterior window`, at });
       if (rm.area < RULES.roomArea.value) add({ key: `room:${rm.name}:area`, level: 'hard', rule: 'roomArea', msg: `${rm.name} is ${Math.round(rm.area)} sf (needs 70)`, at });
     }
     if (rm.habitable) {
       const side = cellsFor(RULES.roomDim.value * 12);
-      if (!fitsSquare(rm, roomOf, occ, W, H, side, false)) add({ key: `room:${rm.name}:dim`, level: rm.tag === 'Bedroom' ? 'hard' : 'soft', rule: 'roomDim', msg: `${rm.name} is narrower than 7 ft somewhere it matters`, at });
+      if (!fitsSquare(rm, roomOf, occ, F, side, false)) add({ key: `room:${rm.name}:dim`, level: rm.tag === 'Bedroom' ? 'hard' : 'soft', rule: 'roomDim', msg: `${rm.name} is narrower than 7 ft somewhere it matters`, at });
       if (!rm.windowCells.length && rm.tag !== 'Bedroom') add({ key: `room:${rm.name}:window`, level: 'soft', rule: 'livingWindow', msg: `${rm.name} has no window`, at });
     }
   }
@@ -286,14 +344,14 @@ export function analyze(s, opts = {}) {
     if (!pts.length) continue;
     let worst = 0, worstC = rm.cells[0];
     for (const c of rm.cells) {
-      const x = (c % W) + 0.5, y = ((c / W) | 0) + 0.5;
+      const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy;
       let best = Infinity;
       for (const p of pts) { const d = (x - p.x) ** 2 + (y - p.y) ** 2; if (d < best) best = d; }
       day[c] = Math.sqrt(best) * CELL_FT;
       if (day[c] > worst) { worst = day[c]; worstC = c; }
     }
     rm.daylightDepth = worst;
-    if (rm.habitable && worst > RULES.daylightDepth.value) add({ key: `room:${rm.name}:daylight`, level: 'soft', rule: 'daylightDepth', msg: `${rm.name} reaches ${Math.round(worst)} ft from the nearest glass`, at: { x: (worstC % W) + 0.5, y: ((worstC / W) | 0) + 0.5 } });
+    if (rm.habitable && worst > RULES.daylightDepth.value) add({ key: `room:${rm.name}:daylight`, level: 'soft', rule: 'daylightDepth', msg: `${rm.name} reaches ${Math.round(worst)} ft from the nearest glass`, at: { x: (worstC % W) + 0.5 + ox, y: ((worstC / W) | 0) + 0.5 + oy } });
   }
 
   // ---- sightlines ----
@@ -311,11 +369,13 @@ export function analyze(s, opts = {}) {
   const crossG = (ax, ay, bx, by, [p, q]) => { const r = [bx - ax, by - ay], t2 = [q[0] - p[0], q[1] - p[1]], den = r[0] * t2[1] - r[1] * t2[0]; if (Math.abs(den) < 1e-12) return false;
     const t = ((p[0] - ax) * t2[1] - (p[1] - ay) * t2[0]) / den, u = ((p[0] - ax) * r[1] - (p[1] - ay) * r[0]) / den; return t > 0 && t < 1 && u >= 0 && u <= 1; };
   const visible = (ax, ay, bx, by) => !gsolids.some((g) => crossG(ax, ay, bx, by, g)) && !tall.some((R) => segRect(ax, ay, bx, by, R));
-  const en = doors[0];
-  const eye = en.v ? { x: en.c + (en.swing > 0 ? 1 : -1), y: (en.lo + en.hi) / 2 } : { x: (en.lo + en.hi) / 2, y: en.c + (en.swing > 0 ? 1 : -1) };
+  const en = open ? (front[0] ? front[0].g : null) : doors[0];
+  const eye = !en ? null : open ? { x: en.mid[0] + en.n[0] * front[0].inward * (en.t / 2 + 1), y: en.mid[1] + en.n[1] * front[0].inward * (en.t / 2 + 1) }
+    : en.v ? { x: en.c + (en.swing > 0 ? 1 : -1), y: (en.lo + en.hi) / 2 } : { x: (en.lo + en.hi) / 2, y: en.c + (en.swing > 0 ? 1 : -1) };
+  const entryMark = !en ? null : open ? { x: en.mid[0] - en.n[0] * front[0].inward * (en.t / 2 + 2.5), y: en.mid[1] - en.n[1] * front[0].inward * (en.t / 2 + 2.5) } : null;
   const rays = [];
   const toilets = furn.filter((p) => p.def.tag === 'toilet');
-  const viewers = [{ name: 'the front door', x: eye.x, y: eye.y, key: 'entry' }];
+  const viewers = eye ? [{ name: 'the front door', x: eye.x, y: eye.y, key: 'entry' }] : [];
   for (const p of furn.filter((p) => p.def.tag === 'sofa' && p.def.w > 40)) {
     const z = p.zones.find((z) => z.side === 'front'); const R = z.hard || p.fp;
     viewers.push({ name: p.def.name.toLowerCase(), x: R.x + R.w / 2, y: R.y + R.h / 2, key: p.f.id });
@@ -327,11 +387,30 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- sun: the occupant layer ----
-  const site = s.site || DEFAULT_SITE;
+  const site = opts.at ? { ...(s.site || DEFAULT_SITE), ...opts.at } : (s.site || DEFAULT_SITE);   // a looked-up site sets where the sun is; the unit keeps its own north
   const sill = RULES.windowSill.value / 12, head = RULES.windowHead.value / 12, eyeH = RULES.eyeInBed.value / 12;
   const cone = Math.cos((RULES.glareCone.value * Math.PI) / 180);
   // From a plan point, follow the ray toward the sun to the shell. Returns feet to the glass, or -1.
+  // On a real site: walk toward the sun until the ray leaves the building; it must have gone out through glass
+  // (walls and doors are solid to the sun, tall furniture too). Returns feet to where it left, or -1.
+  const ssolids = [];
+  if (open) for (const w of walls) {
+    const P = centerline(w), L = pathLength(P);
+    const gaps = wins.filter((g) => g.valid && g.wall === w.id).map((g) => [g.s0, g.s1]).sort((a, b) => a[0] - b[0]);
+    let cur = 0; const keep = [];
+    for (const [a, b] of gaps) { if (a > cur) keep.push([cur, a]); cur = Math.max(cur, b); }
+    if (cur < L) keep.push([cur, L]);
+    for (const [a, b] of keep) { const Q = facetPiece(P, a, b); for (let k = 1; k < Q.length; k++) ssolids.push([Q[k - 1], Q[k]]); }
+  }
+  const toGlassOpen = (x, y, sun) => {
+    const L = Math.hypot(sun.dx, sun.dy) || 1, ux = sun.dx / L, uy = sun.dy / L;
+    let t = 0, ex = x, ey = y;
+    for (;;) { t += 0.5; ex = x + ux * t; ey = y + uy * t; if (roomAt(cellAt(ex, ey)) < 0) break; if (t > W + H) return -1; }
+    if (ssolids.some((g) => crossG(x, y, ex, ey, g)) || tall.some((R) => segRect(x, y, ex, ey, R))) return -1;
+    return Math.max(0, t - 0.5) * CELL_FT;
+  };
   const toGlass = (x, y, sun) => {
+    if (open) return toGlassOpen(x, y, sun);
     const { dx, dy } = sun; let t = Infinity, side = null;
     if (dx > 1e-6 && (W - x) / dx < t) { t = (W - x) / dx; side = 'E'; } else if (dx < -1e-6 && -x / dx < t) { t = -x / dx; side = 'W'; }
     if (dy > 1e-6 && (H - y) / dy < t) { t = (H - y) / dy; side = 'S'; } else if (dy < -1e-6 && -y / dy < t) { t = -y / dy; side = 'N'; }
@@ -361,7 +440,7 @@ export function analyze(s, opts = {}) {
         const sun = sunAt(site, se, m), r = sun.up ? faceSun(p.face, sun) : { lit: false, eyes: false };
         if (r.eyes) eyes += 10;
         let inRoom = r.lit;
-        if (!inRoom && sun.up && p.room) for (let k = 0; k < p.room.cells.length && !inRoom; k += 7) { const c = p.room.cells[k]; if (sunny((c % W) + 0.5, ((c / W) | 0) + 0.5, 0, sun) != null) inRoom = true; }
+        if (!inRoom && sun.up && p.room) for (let k = 0; k < p.room.cells.length && !inRoom; k += 7) { const c = p.room.cells[k]; if (sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun) != null) inRoom = true; }
         if (inRoom) roomLit += 10;
         slots.push({ m, up: sun.up, eyes: r.eyes, lit: r.lit, room: inRoom });
       }
@@ -380,7 +459,7 @@ export function analyze(s, opts = {}) {
     const se = SEASONS[opts.sun.season] || SEASONS[0];
     sunNow = { ...sunAt(site, se, opts.sun.minutes), season: se, minutes: opts.sun.minutes };
     sunCells = new Uint8Array(N);
-    if (sunNow.up) for (let c = 0; c < N; c++) if (sunny((c % W) + 0.5, ((c / W) | 0) + 0.5, 0, sunNow) != null) sunCells[c] = 1;
+    if (sunNow.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sunNow) != null) sunCells[c] = 1;
     sunNow.beds = furn.filter((p) => p.face).map((p) => ({ id: p.f.id, face: p.face, ...(sunNow.up ? faceSun(p.face, sunNow) : { lit: false, eyes: false }) }));
   }
 
@@ -409,13 +488,13 @@ export function analyze(s, opts = {}) {
     }
     const side = cellsFor(RULES.turning.value);
     for (const rm of rooms.filter((r) => /Bath|Bedroom|Kitchen|Living/.test(r.tag))) {
-      rm.turn = fitsSquare(rm, roomOf, occ, W, H, side, true);
-      if (!rm.turn) add({ key: `access:turn:${rm.name}`, level: 'soft', tag: 'access', rule: 'turning', msg: `${rm.name} has no 60 in turning circle`, at: centre(rm, W) });
+      rm.turn = fitsSquare(rm, roomOf, occ, F, side, true);
+      if (!rm.turn) add({ key: `access:turn:${rm.name}`, level: 'soft', tag: 'access', rule: 'turning', msg: `${rm.name} has no 60 in turning circle`, at: centre(rm, F) });
     }
   }
 
   // ---- metrics ----
-  const gross = N * CELL_FT * CELL_FT;
+  const gross = open ? rooms.reduce((a, r) => a + r.area, 0) : N * CELL_FT * CELL_FT;
   const circulation = rooms.filter((r) => r.tag === 'Hall').reduce((a, r) => a + r.area, 0);
   const reachFt = RULES.stackReach.value;
   const used = new Set(); let newRisers = 0;
@@ -430,25 +509,38 @@ export function analyze(s, opts = {}) {
   }
   const br = rooms.filter((r) => r.tag === 'Bedroom').length;
   const ba = rooms.filter((r) => r.tag === 'Bath').length + 0.5 * rooms.filter((r) => r.tag === 'Half bath').length;
-  const header = `${br ? br + 'BR' : 'Studio'} / ${ba}BA`;
+  const header = open && !rooms.length ? 'No rooms yet' : `${br ? br + 'BR' : 'Studio'} / ${ba}BA`;
 
-  labelRooms(rooms, roomOf, occ, W, H);
+  // ---- the lot line (a real site): every wall, faces included, stays on the lot ----
+  if (open && opts.lot && opts.lot.length > 2) {
+    const L = opts.lot, inLot = (p) => { let c = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const a = L[i], b = L[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+    for (const w of walls) {
+      const P = centerline(w), h = wallT(w) / 2; let out = null;
+      for (let k = 0; k < P.length && !out; k++) {
+        const a = P[Math.max(0, k - 1)], b = P[Math.min(P.length - 1, k + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
+        for (const sg of [1, -1]) { const q = [P[k][0] + nx * h * sg, P[k][1] + ny * h * sg]; if (!inLot(q)) { out = q; break; } }
+      }
+      if (out) add({ key: `lot:${w.id}`, level: 'hard', rule: 'lotLine', msg: 'A wall crosses the lot line', at: { x: out[0], y: out[1] } });
+    }
+  }
+  labelRooms(rooms, roomOf, occ, F);
   const hard = checks.filter((c) => c.level === 'hard').length, soft = checks.length - hard;
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, furn, occ, checks, hard, soft, rays, bathPath, pinch, day,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...doors, ...wins])); },   // solved wall geometry, only when something draws it
-    nav4, navWC, header, entryRoom, site, sunNow, sunCells,
-    metrics: { gross, circulation, efficiency: (gross - circulation) / gross, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
+    nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
+    metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };
 }
 
-function centre(rm, W) {
-  return { x: (rm.minI + rm.maxI + 1) / 2, y: (rm.minJ + rm.maxJ + 1) / 2 };
+function centre(rm, F) {
+  return { x: (rm.minI + rm.maxI + 1) / 2 + F.ox, y: (rm.minJ + rm.maxJ + 1) / 2 + F.oy };
 }
 
-function fitsSquare(rm, roomOf, occ, W, H, k, needFree) {
+function fitsSquare(rm, roomOf, occ, F, k, needFree) {
+  const W = F.W, H = F.H;
   const P = prefix2(W, H, (i, j) => (roomOf[j * W + i] === rm.id && (!needFree || occ[j * W + i] < 0) ? 1 : 0));
-  for (let j = rm.minJ; j + k <= rm.maxJ + 1; j++) for (let i = rm.minI; i + k <= rm.maxI + 1; i++) if (P(i, j, i + k, j + k) === k * k) { rm.turnAt = { x: i + k / 2, y: j + k / 2, r: k / 2 }; return true; }
+  for (let j = rm.minJ; j + k <= rm.maxJ + 1; j++) for (let i = rm.minI; i + k <= rm.maxI + 1; i++) if (P(i, j, i + k, j + k) === k * k) { rm.turnAt = { x: i + k / 2 + F.ox, y: j + k / 2 + F.oy, r: k / 2 }; return true; }
   return false;
 }
 
@@ -461,12 +553,12 @@ export function startSquares(s, k) {
 }
 
 export function navigate(ctx, k, starts) {
-  const { W, H, PO, PV, PH } = ctx;
+  const { W, H, PO, PV, PH, ox = 0, oy = 0 } = ctx;
   const PW = W - k + 1, PHh = H - k + 1;
   if (PW <= 0 || PHh <= 0) return null;
   const ok = new Uint8Array(PW * PHh);
   for (let j = 0; j < PHh; j++) for (let i = 0; i < PW; i++)
-    ok[j * PW + i] = PO(i, j, i + k, j + k) === 0 && PV(i + 1, j, i + k, j + k) === 0 && PH(i, j + 1, i + k, j + k) === 0 ? 1 : 0;
+    ok[j * PW + i] = PO(i + ox, j + oy, i + k + ox, j + k + oy) === 0 && PV(i + 1 + ox, j + oy, i + k + ox, j + k + oy) === 0 && PH(i + ox, j + 1 + oy, i + k + ox, j + k + oy) === 0 ? 1 : 0;
   const par = new Int32Array(PW * PHh).fill(-2), order = [];
   for (const [i, j] of starts) {
     if (i < 0 || j < 0 || i >= PW || j >= PHh) continue;
@@ -488,23 +580,24 @@ export function navigate(ctx, k, starts) {
     let run = 0;
     for (let i = 0; i < W; i++) { row[i] += diff[j * C + i]; run += row[i]; cover[j * W + i] = run > 0 ? 1 : 0; }
   }
-  return { k, PW, par, order, cover };
+  return { k, PW, par, order, cover, ox, oy };
 }
 
 export function pathTo(nav, R) {
-  const { k, PW, par, order } = nav;
+  const { k, PW, par, order, ox = 0, oy = 0 } = nav;
   for (const p of order) {
-    const i = p % PW, j = (p / PW) | 0;
+    const i = (p % PW) + ox, j = ((p / PW) | 0) + oy;
     if (i < R.x + R.w && i + k > R.x && j < R.y + R.h && j + k > R.y) {
       const path = []; let c = p;
-      while (c >= 0) { path.push({ i: c % PW, j: (c / PW) | 0 }); c = par[c]; }
+      while (c >= 0) { path.push({ i: (c % PW) + ox, j: ((c / PW) | 0) + oy }); c = par[c]; }
       return path.reverse();
     }
   }
   return null;
 }
 
-function labelRooms(rooms, roomOf, occ, W, H) {
+function labelRooms(rooms, roomOf, occ, F) {
+  const W = F.W, H = F.H;
   const N = W * H, dist = new Int16Array(N).fill(-1), q = [];
   for (let c = 0; c < N; c++) {
     const i = c % W, j = (c / W) | 0, r = roomOf[c];
@@ -519,6 +612,6 @@ function labelRooms(rooms, roomOf, occ, W, H) {
   for (const rm of rooms) {
     let best = -1e9, bc = rm.cells[0];
     for (const c of rm.cells) { const sc = dist[c] - (occ[c] >= 0 ? 50 : 0); if (sc > best) { best = sc; bc = c; } }
-    rm.label = { x: (bc % W) + 0.5, y: ((bc / W) | 0) + 0.5 };
+    rm.label = { x: (bc % W) + 0.5 + F.ox, y: ((bc / W) | 0) + 0.5 + F.oy };
   }
 }

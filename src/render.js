@@ -1,5 +1,6 @@
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
+import { drawSite, drawAttribution } from './siterender.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
@@ -17,7 +18,11 @@ export function draw(cv, view, s, A, ui) {
   g.clearRect(0, 0, Wpx, Hpx);
   const S = view.scale, X = (x) => view.ox + x * S, Y = (y) => view.oy + y * S;
   const W = A.W, H = A.H;
+  const Xg = (i) => X(i + (A.ox || 0)), Yg = (j) => Y(j + (A.oy || 0));      // grid cell -> screen (the grid starts at ox, oy)
   const rect = (R) => [X(R.x), Y(R.y), R.w * S, R.h * S];
+
+  // the site (a reference compartment): roads, sidewalks, parcels, neighbours, the lot line
+  if (ui.siteGeo) drawSite(g, ui.siteGeo, X, Y, S, ui);
 
   // neighbour ghost
   const nb = s.shell.neighbor;
@@ -34,35 +39,42 @@ export function draw(cv, view, s, A, ui) {
   // rooms
   for (const rm of A.rooms) {
     g.fillStyle = tintFor(rm.tag);
-    fillCells(g, rm.cells, W, X, Y, S);
+    fillCells(g, rm.cells, W, Xg, Yg, S);
   }
 
   // daylight lens
   if (ui.lens.daylight) {
     for (let c = 0; c < W * H; c++) {
+      if (A.open && A.roomOf[c] < 0) continue;     // outside the building
       const d = A.day[c];
       g.fillStyle = d === Infinity ? 'rgba(17,18,17,0.42)' : heat(d);
-      g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
+      g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     }
   }
 
   // sun lens: direct sun on the floor at the chosen moment
   if (ui.lens.sun && A.sunCells) {
     g.fillStyle = 'rgba(224,162,58,0.55)';
-    for (let c = 0; c < W * H; c++) if (A.sunCells[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
+    for (let c = 0; c < W * H; c++) if (A.sunCells[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
   }
 
   // grid
   g.lineWidth = 1;
-  for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
-  for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
+  if (!A.open) {
+    for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
+    for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
+  } else if (S >= 2.5) {     // on a real site the grid runs everywhere you can draw: 1 ft lines, 10 ft stronger
+    const x0 = Math.floor(-view.ox / S / 2) * 2, x1 = Math.ceil((Wpx - view.ox) / S), y0 = Math.floor(-view.oy / S / 2) * 2, y1 = Math.ceil((Hpx - view.oy) / S);
+    for (let x = x0; x <= x1; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.025)'; line(g, X(x), 0, X(x), Hpx); }
+    for (let y = y0; y <= y1; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.025)'; line(g, 0, Y(y), Wpx, Y(y)); }
+  }
 
   // walk lens
   if (ui.lens.walk && A.nav4) {
     g.fillStyle = 'rgba(17,18,17,0.07)';
-    for (let c = 0; c < W * H; c++) if (A.nav4.cover[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
+    for (let c = 0; c < W * H; c++) if (A.nav4.cover[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     g.fillStyle = 'rgba(210,74,58,0.5)';
-    for (let c = 0; c < W * H; c++) if (A.pinch[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
+    for (let c = 0; c < W * H; c++) if (A.pinch[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     if (A.bathPath) {
       const k = A.nav4.k / 2;
       g.save(); g.strokeStyle = INK; g.lineWidth = 1.5; g.setLineDash([6, 5]); g.beginPath();
@@ -72,7 +84,7 @@ export function draw(cv, view, s, A, ui) {
   }
   if (ui.lens.access && A.navWC) {
     g.fillStyle = 'rgba(17,18,17,0.07)';
-    for (let c = 0; c < W * H; c++) if (A.navWC.cover[c]) g.fillRect(X(c % W), Y((c / W) | 0), S + 0.5, S + 0.5);
+    for (let c = 0; c < W * H; c++) if (A.navWC.cover[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     for (const rm of A.rooms) if (rm.turn && rm.turnAt) {
       g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(X(rm.turnAt.x), Y(rm.turnAt.y), rm.turnAt.r * S, 0, Math.PI * 2); g.stroke();
     }
@@ -119,12 +131,14 @@ export function draw(cv, view, s, A, ui) {
   }
   for (const wn of A.wins || []) if (!wn.valid) { g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
   for (const wn of A.wins || []) if (ui.sel === wn.id) { g.strokeStyle = HALO; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; }
-  const en = A.doors[0];
+  const en = A.entry;
   for (const d of A.doors) drawDoor(g, d, X, Y, S, ui.sel === d.id);
-  // entry arrow
-  const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);
-  g.fillStyle = INK; g.beginPath(); g.moveTo(ex, ey + 8); g.lineTo(ex - 6, ey + 18); g.lineTo(ex + 6, ey + 18); g.closePath(); g.fill();
-  label(g, 'ENTRY', ex, ey + 30, 9, MUT, 400, MONO);
+  // entry: the shell's entry, or on a real site the first door to the outside
+  if (en && !A.open) {
+    const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);
+    g.fillStyle = INK; g.beginPath(); g.moveTo(ex, ey + 8); g.lineTo(ex - 6, ey + 18); g.lineTo(ex + 6, ey + 18); g.closePath(); g.fill();
+    label(g, 'ENTRY', ex, ey + 30, 9, MUT, 400, MONO);
+  } else if (en && A.entryMark) label(g, 'ENTRY', X(A.entryMark.x), Y(A.entryMark.y), 9, MUT, 400, MONO);
 
   // stacks
   for (const st of s.shell.stacks) {
@@ -136,13 +150,13 @@ export function draw(cv, view, s, A, ui) {
 
   // north arrow (always) and the sun's direction (sun lens)
   if (A.site) {
-    const cx = X(W + 9), cy = Y(H + 4), r = 15, a = (-(A.site.north || 0) * Math.PI) / 180;
+    const cx = A.open ? (ui.northAt ? ui.northAt[0] : Wpx - 120) : X(W + 9), cy = A.open ? (ui.northAt ? ui.northAt[1] : Hpx - 120) : Y(H + 4), r = 15, a = (-(A.site.north || 0) * Math.PI) / 180;
     g.strokeStyle = MUT; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
     const nx = Math.sin(a), ny = -Math.cos(a);
     g.fillStyle = INK; g.beginPath(); g.moveTo(cx + nx * r, cy + ny * r); g.lineTo(cx - ny * 5, cy + nx * 5); g.lineTo(cx + ny * 5, cy - nx * 5); g.closePath(); g.fill();
     label(g, 'N', cx + nx * (r + 9), cy + ny * (r + 9), 10, INK, 500, MONO);
     if (ui.lens.sun && A.sunNow && A.sunNow.up) {
-      const R = Math.max(W, H) * 0.5 * S + 34, mx = X(W / 2), my = Y(H / 2);
+      const R = Math.max(W, H) * 0.5 * S + 34, mx = Xg(W / 2), my = Yg(H / 2);
       const sx = mx + A.sunNow.dx * R, sy = my + A.sunNow.dy * R;
       g.fillStyle = AMBER; g.beginPath(); g.arc(sx, sy, 11, 0, Math.PI * 2); g.fill();
       g.strokeStyle = AMBER; g.lineWidth = 1.5;
@@ -214,6 +228,8 @@ export function draw(cv, view, s, A, ui) {
     g.fillStyle = INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
     g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);
   }
+
+  if (ui.siteData) drawAttribution(g, ui.siteData, ui.attrAt || [Wpx - 14, Hpx - 64]);
 
   // drawing preview
   if (ui.draft) {

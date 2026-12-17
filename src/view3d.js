@@ -94,7 +94,7 @@ export function create3D(el) {
   const scene = new THREE.Scene();
   // Orthographic: parallel projection, no perspective shrink, so a 10 ft wall measures the same near and far.
   // The frustum is sized in feet (half-height `halfH`); zooming changes camera.zoom, never the position.
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 8000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.minZoom = 0.4; controls.maxZoom = 8;
   let reach = 20;   // radius (ft) of the plan, set when the plan is framed
@@ -115,7 +115,7 @@ export function create3D(el) {
     fitFrustum(w / h);
   }
 
-  function update(s, A, cut, sel) {
+  function update(s, A, cut, sel, G) {
     if (group) { scene.remove(group); group.traverse((o) => { o.geometry?.dispose(); }); }
     group = new THREE.Group(); scene.add(group);
     const W = A.W, H = A.H;
@@ -134,7 +134,7 @@ export function create3D(el) {
       for (const c of rm.cells) {
         if (done.has(c)) continue; let e = c; while (set.has(e + 1) && (e + 1) % W !== 0) { e++; done.add(e); } done.add(c);
         const f = new THREE.Mesh(new THREE.PlaneGeometry((e - c + 1) * FT, FT), m); f.rotation.x = -Math.PI / 2;
-        f.position.set(((c % W) + (e - c + 1) / 2) * FT, 0, (((c / W) | 0) + 0.5) * FT); group.add(f);
+        f.position.set(((c % W) + (A.ox || 0) + (e - c + 1) / 2) * FT, 0, (((c / W) | 0) + (A.oy || 0) + 0.5) * FT); group.add(f);
       }
     }
     // walls: the solved outlines, extruded
@@ -146,18 +146,71 @@ export function create3D(el) {
     for (const p of A.furn) {
       const R = p.draw; box(R.x * FT, R.y * FT, R.w * FT, R.h * FT, 0, p.def.h / 12, p.def.wet ? wetM : furnM);
     }
+    if (G) addSite(G, mat);
+    controls.minZoom = G ? 0.03 : 0.4;
     if (!framed) {
-      controls.target.set(W * FT / 2, 0, H * FT / 2);
+      const cx0 = (A.ox || 0) + W / 2, cz0 = (A.oy || 0) + H / 2;
+      controls.target.set(cx0 * FT, 0, cz0 * FT);
       reach = Math.hypot(W, H) * FT / 2 * 1.05; fitFrustum(aspect);
-      const d = reach * 3; camera.position.set(W * FT / 2 - d * 0.577, d * 0.577, H * FT / 2 + d * 0.577); // true isometric: equal angles to all three axes
+      const d = reach * 3; camera.position.set(cx0 * FT - d * 0.577, d * 0.577, cz0 * FT + d * 0.577); // true isometric: equal angles to all three axes
       camera.zoom = 1; camera.updateProjectionMatrix();
       framed = true;
+    }
+    if (G) {
+      // orthographic: moving the camera back along its line changes nothing on screen, but keeps the whole site in
+      // front of it (otherwise the near half of the neighbourhood is cut off)
+      const need = G.radius * FT * 2.5, v = camera.position.clone().sub(controls.target), d = v.length();
+      if (d < need) camera.position.copy(controls.target).add(v.multiplyScalar(need / d));
+    }
+  }
+
+  // The site in 3D: ground, streets and walks as flat ribbons (estimated widths), the lot line, and the neighbours
+  // extruded to their heights. Heights that were assumed are see-through; buildings standing on the lot are ghosts
+  // (existing, to be replaced).
+  function addSite(G, mat) {
+    const M_FT = 1 / 0.3048, groundM = mat(0xe2e0da), roadM = mat(0xd3d1cb), walkM = mat(0xeceae6), bM = mat(0xdddbd5),
+      bGuessM = mat(0xdddbd5, { transparent: true, opacity: 0.5, depthWrite: false }), exM = mat(0xffffff, { transparent: true, opacity: 0.22, depthWrite: false });
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(G.radius * FT * 1.02, 72), groundM);
+    disc.rotation.x = -Math.PI / 2; disc.position.set(G.centre[0] * FT, -0.06, G.centre[1] * FT); group.add(disc);
+    const ribbon = (P, w, y, m) => {
+      const pos = [];
+      for (let i = 0; i < P.length - 1; i++) {
+        const [ax, ay] = P[i], [bx, by] = P[i + 1], L = Math.hypot(bx - ax, by - ay) || 1, nx = (-(by - ay) / L) * w / 2, ny = ((bx - ax) / L) * w / 2;
+        const q = [[ax + nx, ay + ny], [ax - nx, ay - ny], [bx - nx, by - ny], [bx + nx, by + ny]].map(([x, z]) => [x * FT, y, z * FT]);
+        pos.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]);
+      }
+      if (!pos.length) return;
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+      group.add(new THREE.Mesh(g, m));
+    };
+    const flat = (P, y, m) => {
+      const sh = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x * FT, -z * FT)));
+      const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.translate(0, y, 0); group.add(new THREE.Mesh(g, m));
+    };
+    for (const f of G.surfaces) flat(f.P, f.kind === 'sidewalk' ? -0.03 : -0.04, f.kind === 'sidewalk' ? walkM : roadM);
+    for (const r of G.roads) if (r.ribbon !== false) ribbon(r.P, r.w, -0.04, roadM);
+    for (const r of G.walks) if (r.ribbon !== false) ribbon(r.P, r.w, -0.03, walkM);
+    const lines = (rings, close, color, y) => {
+      const pos = [];
+      for (const P of rings) for (let i = 0; i < P.length - (close ? 0 : 1); i++) { const a = P[i], b = P[(i + 1) % P.length]; pos.push(a[0] * FT, y, a[1] * FT, b[0] * FT, y, b[1] * FT); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color })));
+    };
+    lines(G.parcels.map((p) => p.P), true, 0xbdbbb4, -0.01);
+    lines(G.edges.map((e) => e.P), false, 0xa09e97, -0.02);
+    if (G.lot) lines([G.lot.P], true, 0x111211, 0.02);
+    for (const b of G.buildings) {
+      const h = b.height_m * M_FT;
+      for (const geom of prismGeometry({ rings: [b.P], y0: 0, y1: h })) {
+        group.add(new THREE.Mesh(geom, b.onLot ? exM : b.height.basis === 'assumed' ? bGuessM : bM));
+        group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom, 25), new THREE.LineBasicMaterial({ color: b.onLot ? 0xb0aea7 : 0x96948d })));
+      }
     }
   }
 
   function loop() { if (!running) return; controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }
   return {
-    show(s, A, cut, sel) { resize(); update(s, A, cut, sel); if (!running) { running = true; loop(); } },
+    show(s, A, cut, sel, G) { resize(); update(s, A, cut, sel, G); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
   };

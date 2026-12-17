@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stroom site tests</title>
+<style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
+<body><h1 style="font:600 18px sans-serif">Site tests (S01–S10)</h1><div id="sum"></div><div id="out"></div>
+<script type="module">
+// LABELLED TEST DATA: the sites below are drawn by hand to pin down each rule; none of them is a real place.
+import { compartments, siteState, siteCommit, siteUndo, siteRedo, toPlan, siteGeometry, M_PER_CELL } from './src/site.js';
+import { TEST_SHELL, OPEN_SITE, sampleOps } from './src/model.js';
+import * as hist from './src/history.js';
+import { analyze, frameOf } from './src/analyze.js';
+
+const out = document.getElementById('out'); let fails = 0, passes = 0; const results = {}; let cur = '';
+const sec = (id, t) => { cur = id; results[id] = true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${t}</h2>`); };
+const ok = (name, c, extra = '') => { c ? passes++ : (fails++, results[cur] = false); out.insertAdjacentHTML('beforeend', `<div class="${c ? 'p' : 'f'}">${c ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
+const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e;
+const sq = (cx, cy, r) => [[cx - r, cy - r], [cx + r, cy - r], [cx + r, cy + r], [cx - r, cy + r]];
+const site = (extra = {}) => ({ format: 'stroom.site/1', query: { at: 't' + Math.random(), text: 'test' }, origin: { lat: 6.45, lon: 3.40, tz: 'Africa/Lagos' }, radius_m: 100,
+  lot: { id: 'TEST-LOT', outline: sq(0, 0, 10), area_m2: 400 }, parcels: [], buildings: [], surfaces: [], roads: [], walks: [], pavement_edges: [], sources: {}, warnings: [], summary: {}, ...extra });
+const cell = 1 / M_PER_CELL, cx = TEST_SHELL.w / 2, cy = TEST_SHELL.h / 2;
+
+sec('S01', 'site metres land in the right place on the plan, for any north');
+{ const T0 = toPlan(TEST_SHELL, { x: 0, y: 0 }, 0), e = T0([1, 0]), n = T0([0, 1]);
+  ok('north up: 1 m east is to the right, 1 m north is up', near(e[0], cx + cell) && near(e[1], cy) && near(n[0], cx) && near(n[1], cy - cell));
+  const T90 = toPlan(TEST_SHELL, { x: 0, y: 0 }, 90), e9 = T90([1, 0]);
+  ok('plan up faces east: east is up on the plan', near(e9[0], cx) && near(e9[1], cy - cell));
+  const T180 = toPlan(TEST_SHELL, { x: 0, y: 0 }, 180), n18 = T180([0, 1]);
+  ok('plan up faces south: north is down on the plan', near(n18[0], cx) && near(n18[1], cy + cell));
+  const Tp = toPlan(TEST_SHELL, { x: 5, y: -3 }, 37), q = Tp.back(Tp([12.3, -4.5]));
+  ok('placed and turned: plan -> site -> plan comes back exactly', near(q[0], 12.3, 1e-9) && near(q[1], -4.5, 1e-9));
+  ok('the unit centre sits on its place', near(Tp([5, -3])[0], cx) && near(Tp([5, -3])[1], cy)); }
+
+sec('S02', 'buildings and the lot line: on it, beyond it, across it');
+{ const d = site({ buildings: [
+    { id: 'on', outline: sq(0, 0, 3), height_m: 6, height: { basis: 'measured' }, area_m2: 36 },
+    { id: 'off', outline: sq(40, 0, 3), height_m: 6, height: { basis: 'measured' }, area_m2: 36 },
+    { id: 'across', name: 'Joined outline', outline: [[5, -2], [15, -2], [15, 2], [5, 2]], height_m: 9, height: { basis: 'measured' }, area_m2: 40 }] });
+  const G = siteGeometry(d, TEST_SHELL, { x: 0, y: 0 }, 0), by = (id) => G.buildings.filter((b) => b.id.startsWith(id));
+  ok('a building inside the lot is existing (to be replaced)', by('on').length === 1 && by('on')[0].onLot);
+  ok('a building beyond the lot is a neighbour', by('off').length === 1 && !by('off')[0].onLot);
+  const A = (P) => Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2) * M_PER_CELL * M_PER_CELL;
+  const parts = by('across'), onA = parts.filter((b) => b.onLot).reduce((s, b) => s + A(b.P), 0), offA = parts.filter((b) => !b.onLot).reduce((s, b) => s + A(b.P), 0);
+  ok('a building across the lot line is split at it: 20 m² on, 20 m² beyond', near(onA, 20, 0.05) && near(offA, 20, 0.05), `${onA.toFixed(2)} / ${offA.toFixed(2)}`);
+  ok('and the split is said out loud', G.notes.length === 1 && /crosses the lot line/.test(G.notes[0])); }
+
+sec('S03', 'the site is its own compartment, with its own history');
+{ const p = hist.newProject(TEST_SHELL, sampleOps()), planOps = hist.branch(p).ops.length;
+  const C = compartments(p);
+  ok('a project has a unit compartment and a site compartment', C['unit-1'].kind === 'unit' && C.site.kind === 'site' && C.site.access === 'reference');
+  siteCommit(p, { t: 'loadSite', data: site(), label: 'load' }); siteCommit(p, { t: 'placeUnit', x: 4, y: 2, label: 'move' });
+  ok('site changes do not touch the plan', hist.branch(p).ops.length === planOps && p.head === planOps);
+  ok('the site state replays from its own ops', siteState(p).place.x === 4 && siteState(p).data.lot.id === 'TEST-LOT');
+  siteUndo(p); ok('site undo takes back the move only', siteState(p).place.x === 0 && siteState(p).data);
+  siteRedo(p); ok('site redo puts it back', siteState(p).place.x === 4);
+  siteUndo(p); siteCommit(p, { t: 'clearSite', label: 'clear' }); ok('a new site change after undo ends the redo trail', p.compartments.site.ops.length === 2 && !siteState(p).data);
+  hist.commit(p, { t: 'setSite', set: { north: 90 }, label: 'turn' }); ok('plan edits leave the site alone', p.compartments.site.ops.length === 2);
+  for (let i = 0; i < 5; i++) siteCommit(p, { t: 'loadSite', data: site(), label: 'load ' + i });
+  ok('only the last three lookups keep their data (they are large)', p.compartments.site.ops.filter((o) => o.t === 'loadSite' && o.data).length === 3);
+  const back = JSON.parse(JSON.stringify(p)); ok('saved and reopened, the site is still there', siteState(back).data.lot.id === 'TEST-LOT'); }
+
+sec('S04', 'the sun follows the real site, the unit keeps its own north');
+{ const p = hist.newProject(TEST_SHELL, sampleOps()), s = hist.stateAt(p), sun = { season: 0, minutes: 720 };
+  const a = analyze(s, { sun }), b = analyze(s, { sun, at: { lat: 6.45, lon: 3.40, tz: 'Africa/Lagos', place: 'test' } });
+  ok('without a site: the plan\'s own place', a.site.lat === s.site.lat);
+  ok('with a site: its latitude and time zone', b.site.lat === 6.45 && b.site.tz === 'Africa/Lagos' && b.site.north === s.site.north);
+  ok('noon sun is much higher near the equator in December', b.sunNow.alt > a.sunNow.alt + 30, `${a.sunNow.alt.toFixed(1)}° vs ${b.sunNow.alt.toFixed(1)}°`); }
+
+sec('S05', 'an older site (before real pavement areas) still draws');
+{ const d = site(); delete d.surfaces; d.roads = [{ id: 'r', kind: 'road', line: [[-50, 20], [50, 20]], width_m: 8 }];
+  let G = null; try { G = siteGeometry(d, TEST_SHELL, { x: 0, y: 0 }, 0); } catch (e) { /* */ }
+  ok('no surfaces list: none drawn, roads at their widths', G && G.surfaces.length === 0 && G.roads[0].ribbon === undefined && near(G.roads[0].w, 8 / M_PER_CELL)); }
+
+// ---- building on a real site: no shell, the walls you draw are the building (labelled test geometry) ----
+const openState = (ops) => { const p = hist.newProject(OPEN_SITE, ops); return hist.stateAt(p); };
+// a 30 x 20 ft box (60 x 40 cells) drawn away from the origin, so the grid has to follow it
+const box = (x, y, w, h) => [
+  { t: 'addWall', id: 'n', x1: x, y1: y, x2: x + w, y2: y }, { t: 'addWall', id: 'e', x1: x + w, y1: y, x2: x + w, y2: y + h },
+  { t: 'addWall', id: 's', x1: x + w, y1: y + h, x2: x, y2: y + h }, { t: 'addWall', id: 'w', x1: x, y1: y + h, x2: x, y2: y }];
+const X0 = -70, Y0 = -45, BW = 60, BH = 40;
+
+sec('S06', 'a new project is an empty lot: no template building');
+{ const s = openState([]), A = analyze(s);
+  ok('no walls, no rooms, no problems', Object.keys(s.walls).length === 0 && A.rooms.length === 0 && A.checks.length === 0);
+  ok('the header says so', A.header === 'No rooms yet');
+  ok('plan up faces north on a new site', s.site.north === 0);
+  ok('the app never starts from the test shell', !OPEN_SITE.windows.length && !OPEN_SITE.stacks.length && OPEN_SITE.open); }
+
+sec('S07', 'four walls make a room; outside is not a room; a door to the outside is the entry');
+{ const A = analyze(openState(box(X0, Y0, BW, BH)));
+  ok('one room, inside the walls', A.rooms.length === 1, `rooms=${A.rooms.length}`);
+  ok('its area is the inside of the walls: 30 x 20 ft = 600 sf', near(A.rooms[0].area, 600, 0.5), `${A.rooms[0].area} sf`);
+  ok('its label sits inside it (plan coordinates, not grid)', A.rooms[0].label.x > X0 && A.rooms[0].label.x < X0 + BW && A.rooms[0].label.y > Y0 && A.rooms[0].label.y < Y0 + BH);
+  ok('the grid follows the drawing', A.ox < X0 && A.oy < Y0 && A.ox + A.W > X0 + BW && A.oy + A.H > Y0 + BH);
+  ok('no door yet: said once', A.checks.length === 1 && /no door to the outside/.test(A.checks[0].msg));
+  const B = analyze(openState([...box(X0, Y0, BW, BH), { t: 'addDoor', id: 'd1', wall: 's', s: 20, width: 6, swing: 1 }]));
+  ok('a door in an outside wall is the entry', B.entry && B.entry.id === 'd1' && B.front[0] === 'd1' && B.entryRoom === 0);
+  ok('and the room has a way in', !B.checks.some((c) => c.rule === 'roomDoor'));
+  const C = analyze(openState([...box(X0, Y0, BW, BH), { t: 'addWall', id: 'mid', x1: X0 + 30, y1: Y0, x2: X0 + 30, y2: Y0 + BH },
+    { t: 'addDoor', id: 'd1', wall: 's', s: 10, width: 6, swing: 1 }]));
+  ok('a wall across it makes two rooms; the one without a door is told', C.rooms.length === 2 && C.checks.filter((c) => c.rule === 'roomDoor').length === 1); }
+
+sec('S08', 'furniture, walking and the front door off the origin');
+{ const ops = [...box(X0, Y0, BW, BH), { t: 'addDoor', id: 'd1', wall: 's', s: 8, width: 6, swing: 1 }, { t: 'addFurn', id: 'bed', type: 'bed_queen', x: X0 + 30, y: Y0 + 4, rot: 0 }];
+  const A = analyze(openState(ops));
+  ok('a bed makes it a bedroom', A.rooms[0].tag === 'Bedroom');
+  ok('a person walks in from the front door and reaches the bed', !A.checks.some((c) => c.rule === 'body' || c.rule === 'squeeze'), A.checks.map((c) => c.msg).join(' | '));
+  ok('a bedroom with no window is told', A.checks.some((c) => c.rule === 'bedroomWindow')); }
+
+sec('S09', 'windows in outside walls: window, daylight and sun');
+{ const base = [...box(X0, Y0, BW, BH), { t: 'addDoor', id: 'd1', wall: 'w', s: 10, width: 6, swing: 1 }];
+  const south = analyze(openState([...base, { t: 'addWin', id: 'g', wall: 's', s: 20, width: 12 }]), { sun: { season: 0, minutes: 720 }, at: { lat: 39.96, lon: -83.0, tz: 'America/New_York' } });
+  ok('the room has its window', south.rooms[0].windowCells.length > 0);
+  const lit = south.sunCells.reduce((a, b) => a + b, 0);
+  ok('December noon: sun comes in through the south window', lit > 20, `${lit} cells`);
+  let outsideLit = 0; for (let c = 0; c < south.sunCells.length; c++) if (south.sunCells[c] && south.roomOf[c] < 0) outsideLit++;
+  ok('sun is only drawn inside', outsideLit === 0);
+  const north = analyze(openState([...base, { t: 'addWin', id: 'g', wall: 'n', s: 20, width: 12 }]), { sun: { season: 0, minutes: 720 }, at: { lat: 39.96, lon: -83.0, tz: 'America/New_York' } });
+  ok('the same window facing north: no sun', north.sunCells.reduce((a, b) => a + b, 0) === 0);
+  const day = south.rooms[0].daylightDepth; ok('daylight depth is measured from that glass', day > 0 && day < 30, `${day?.toFixed(1)} ft`); }
+
+sec('S10', 'the lot line');
+{ const ops = box(X0, Y0, BW, BH);
+  const big = [[X0 - 20, Y0 - 20], [X0 + BW + 20, Y0 - 20], [X0 + BW + 20, Y0 + BH + 20], [X0 - 20, Y0 + BH + 20]];
+  ok('a building inside its lot: fine', !analyze(openState(ops), { lot: big }).checks.some((c) => c.rule === 'lotLine'));
+  const tight = [[X0 - 20, Y0 - 20], [X0 + 40, Y0 - 20], [X0 + 40, Y0 + BH + 20], [X0 - 20, Y0 + BH + 20]];
+  const L = analyze(openState(ops), { lot: tight }).checks.filter((c) => c.rule === 'lotLine');
+  ok('walls past the lot line are each a problem', L.length === 3 && L.every((c) => c.level === 'hard'), `${L.length} walls`);
+  const edge = [[X0 + 0.2, Y0 - 20], [X0 + 80, Y0 - 20], [X0 + 80, Y0 + 80], [X0 + 0.2, Y0 + 80]];
+  ok('a wall centred on the lot line sticks out by half its thickness: told', analyze(openState(ops), { lot: edge }).checks.some((c) => c.key === 'lot:w')); }
+
+const ids = Object.keys(results);
+document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`;
+window.__siteTests = { passes, fails, results };
+</script></body></html>

@@ -9,6 +9,12 @@ import { frame, fromAxisDoor } from './openings.js';
 // setting per end (join: ['auto'|'miter'|'butt'|'off', ...]). Square walls on grid lines are the common case;
 // angled and curved walls are allowed. How walls meet is solved in walls.js, never stored here.
 
+// A real site has no shell: the building is the walls you draw on the lot. The plan's origin sits on the lot
+// (see site.js), and the analysis grid grows with the drawing (analyze.js, frameOf).
+export const OPEN_SITE = { name: 'Open site', open: true, w: 0, h: 0, windows: [], entry: null, stacks: [], neighbor: null };
+
+// LABELLED TEST DATA, used only by the test pages and by plans saved before v0.6: a made-up unit inside a fixed
+// shell. Never the starting point of the app.
 export const TEST_SHELL = {
   name: 'Test shell A (not a real site)',
   w: 64, h: 52,                                   // 32 ft x 26 ft = 832 sf
@@ -19,7 +25,7 @@ export const TEST_SHELL = {
 };
 
 export function baseState(shell) {
-  return { shell, site: { ...DEFAULT_SITE }, walls: {}, doors: {}, wins: {}, furn: {} };
+  return { shell, site: { ...DEFAULT_SITE, ...(shell.open ? { north: 0 } : {}) }, walls: {}, doors: {}, wins: {}, furn: {} };
 }
 
 export const rid = (p) => p + Math.random().toString(36).slice(2, 8);

@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.6 · 2026-12-17 · real sites
+- No more template building. Every project starts on a real site: find the lot first, then draw the building on it. The made-up test shell and the sample layout are gone from the app (they remain only in the labelled test pages).
+- The walls you draw are the building: rooms are what they enclose, outside is outside, and a door in an outside wall is the entry. A window in an outside wall gives its room a window, daylight and sun.
+- New check: a wall that crosses the lot line (faces included) is a problem.
+- Plans saved inside the old test shell are left untouched in the browser; a site found there is carried over.
+- Type an address, a parcel ID or "lat, lon" in the new Site panel. Stroom finds the lot and draws everything around it: neighbouring parcels, buildings at their real heights, streets, sidewalks and pavement, in plan and in 3D.
+- Every height says where it came from (measured by the county, counted storeys, tagged, or assumed). Assumed ones are dashed in plan and see-through in 3D. Hover a building to read it.
+- Parcels from Franklin County (Columbus) and Hamilton County (Cincinnati), Ohio. Anywhere else in the world: buildings and streets from OpenStreetMap, without a lot line.
+- Data from different sources is normalised into one format: county field names, misspelt layer names, OpenStreetMap tags and units all become the same terms. Where a county maps real pavement, sidewalks and parking, those are drawn instead of estimated street widths.
+- An existing building on the lot is drawn dashed (to be replaced); one that crosses the lot line is split at it.
+- Move the unit on the lot by dragging, pick another lot by clicking it, turn the unit to any direction. The sun uses the site's real latitude and time zone.
+- The plan sits on the lot; drag it with "Move the plan" and turn it with "Turn the plan".
+- The site is its own compartment with its own undo and redo, apart from the plan: the first step towards many people working on one building at once.
+- 3D no longer clips when the neighbourhood is in view.
+- New tests: tests-site.html (45 checks, including building on an open lot) and tests/test_sitekit.py. Sources and format: docs/site/FORMAT.md.
+
 ## v0.5 · 2026-12-17 · doors and windows on any wall, smooth curves
 - Doors and windows go on any wall: straight, angled or curved. Each is placed by its distance along the wall, so the hole is cut square to the wall (on a curve the jambs point at its centre).
 - Drag a door or window along its wall, or onto another wall. It snaps to the middle of the clear stretch and to 2 in steps, keeps 2 in from walls that join it and from other openings, and shows the distances to the nearest faces while you drag. Arrow keys nudge it 2 in.
