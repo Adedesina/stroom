@@ -1,0 +1,205 @@
+// edit.js: entity operations for any selection (2026-12-17).
+// Every function reads the state and returns { op } (one op, often a batch, so one undo step) or { error } with a
+// sentence for the person. Nothing here changes the state; app.js commits the op. The same functions serve the mouse,
+// the keyboard and the inspector, so every entity gets the same lifecycle (see docs/editor/RESULTS.md).
+import { rid } from './model.js';
+import { place } from './catalog.js';
+import { centerline, dist, wallT, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS } from './walls.js';
+import { frame, placeOn } from './openings.js';
+
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
+const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+const tidy = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Math.round(v * 1e6) / 1e6);
+
+export function kindOf(s, id) { return s.walls[id] ? 'wall' : s.doors[id] ? 'door' : s.wins[id] ? 'window' : s.furn[id] ? 'furniture' : null; }
+// the selection sorted by kind (a group counts as its members)
+export function parts(s, ids) {
+  const out = { walls: [], doors: [], wins: [], furn: [] };
+  for (const id of ids) { const k = kindOf(s, id); if (k === 'wall') out.walls.push(id); else if (k === 'door') out.doors.push(id); else if (k === 'window') out.wins.push(id); else if (k === 'furniture') out.furn.push(id); }
+  return out;
+}
+export function groupOf(s, id) { for (const [gid, ids] of Object.entries(s.groups || {})) if (ids.includes(id)) return gid; return null; }
+export function locked(s, id) { const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id]; return !!e?.lock; }
+
+// the box around a selection (cells): walls by their paths, furniture by its footprint, openings by their middle
+export function bounds(s, ids) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; const at = (p) => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); };
+  for (const id of ids) {
+    if (s.walls[id]) centerline(s.walls[id]).forEach(at);
+    else if (s.furn[id]) { const P = place(s.furn[id]); at([P.fp.x, P.fp.y]); at([P.fp.x + P.fp.w, P.fp.y + P.fp.h]); }
+    else { const o = s.doors[id] || s.wins[id]; if (o && s.walls[o.wall]) at(frame(s.walls[o.wall]).at(o.s + o.width / 2).p); }
+  }
+  return x0 === Infinity ? null : { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+}
+
+function refuseLocked(s, ids) { const L = ids.filter((id) => locked(s, id)); return L.length ? { error: `${L.length === 1 ? 'One item is' : L.length + ' items are'} locked. Unlock to change ${L.length === 1 ? 'it' : 'them'}.` } : null; }
+
+// ---------- move, turn, mirror ----------
+// Walls and furniture move by the map; doors and windows selected without their wall slide along it by the
+// part of the move that runs along the wall (they stay hosted).
+export function xformOp(s, ids, m, label) {
+  const bad = refuseLocked(s, ids); if (bad) return bad;
+  const P = parts(s, ids), ops = [];
+  if (P.walls.length || P.furn.length) ops.push({ t: 'xform', walls: P.walls, furn: P.furn, m });
+  const hosted = new Set(P.walls);
+  for (const id of [...P.doors, ...P.wins]) {
+    const o = s.doors[id] || s.wins[id]; if (hosted.has(o.wall)) continue;
+    const w = s.walls[o.wall], F = frame(w), c = F.at(o.s + o.width / 2).p, c2 = [m[0] * c[0] + m[2] * c[1] + m[4], m[1] * c[0] + m[3] * c[1] + m[5]];
+    const pl = placeOn(s, o.wall, F.along(c2), o.width, { skip: id, free: true });
+    if (!pl) return { error: 'The opening has no room to move there on its wall' };
+    ops.push({ t: s.doors[id] ? 'setDoor' : 'setWin', id, set: { s: tidy(pl.s) } });
+  }
+  if (!ops.length) return { error: 'Nothing to move' };
+  return { op: ops.length === 1 && ops[0].t === 'xform' ? { ...ops[0], label } : { t: 'batch', ops, label } };
+}
+export const moveOp = (s, ids, dx, dy) => xformOp(s, ids, [1, 0, 0, 1, tidy(dx), tidy(dy)], 'Moved ' + what(s, ids));
+export function rotateOp(s, ids, deg, about = null) {
+  const b = about || bounds(s, ids); if (!b) return { error: 'Nothing to turn' };
+  const cx = about ? about[0] : Math.round(b.cx * 2) / 2, cy = about ? about[1] : Math.round(b.cy * 2) / 2, a = (deg * Math.PI) / 180, c = tidy(Math.cos(a)), sn = tidy(Math.sin(a));
+  return xformOp(s, ids, [c, sn, -sn, c, tidy(cx - c * cx + sn * cy), tidy(cy - sn * cx - c * cy)], `Turned ${what(s, ids)} ${deg}°`);
+}
+// mirror left-right ('x': across a vertical line) or top-bottom ('y'), about the selection's middle
+export function mirrorOp(s, ids, axis = 'x') {
+  const b = bounds(s, ids); if (!b) return { error: 'Nothing to mirror' };
+  const P = parts(s, ids);
+  // a door alone mirrors in place: it swaps the hinge to the other jamb (the same as flipping its hinge)
+  if (!P.walls.length && !P.furn.length && P.doors.length) return { op: { t: 'batch', ops: P.doors.map((id) => ({ t: 'setDoor', id, set: { hinge: 1 - s.doors[id].hinge } })), label: 'Mirrored a door' } };
+  if (!P.walls.length && !P.furn.length) return { error: 'A window is the same either way round' };
+  const cx = Math.round(b.cx * 2) / 2, cy = Math.round(b.cy * 2) / 2;
+  const m = axis === 'x' ? [-1, 0, 0, 1, 2 * cx, 0] : [1, 0, 0, -1, 0, 2 * cy];
+  return xformOp(s, ids, m, `Mirrored ${what(s, ids)} ${axis === 'x' ? 'left to right' : 'top to bottom'}`);
+}
+
+// ---------- duplicate ----------
+// Copies walls (with the doors and windows on them), furniture, and openings selected alone (placed in the next free
+// spot along their own wall). Returns the op and the new ids, so the copies become the selection.
+export function duplicateOp(s, ids, dx = 4, dy = 4) {
+  const P = parts(s, ids), ops = [], map = {}, out = [];
+  for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
+  for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (map[o.wall]) {
+    const door = !!s.doors[o.id], nid = rid(door ? 'd' : 'n');
+    ops.push(door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, sill: o.sill, head: o.head, glaze: o.glaze });
+  }
+  for (const id of [...P.doors, ...P.wins]) {
+    const o = s.doors[id] || s.wins[id]; if (map[o.wall]) continue;
+    const door = !!s.doors[id], F = frame(s.walls[o.wall]);
+    // the next free spot after it, else before it
+    let pl = placeOn(s, o.wall, o.s + o.width * 1.5 + 4, o.width, { tol: 0 });
+    if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6) pl = placeOn(s, o.wall, o.s - o.width / 2 - 4, o.width, { tol: 0 });
+    if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6 || pl.s + o.width > F.L) return { error: `No room for another ${door ? 'door' : 'window'} this size on the wall` };
+    const nid = rid(door ? 'd' : 'n'); out.push(nid);
+    ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, sill: o.sill, head: o.head, glaze: o.glaze });
+  }
+  for (const id of P.furn) { const f = s.furn[id], nid = rid('f'); out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
+  if (!ops.length) return { error: 'Nothing to duplicate' };
+  return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out };
+}
+// the clipboard: a self-contained copy of a selection, pasted with its middle at a point
+export function copyOf(s, ids) {
+  const P = parts(s, ids), b = bounds(s, ids); if (!b) return null;
+  const walls = P.walls.map((id) => structuredClone(s.walls[id])), wset = new Set(P.walls);
+  const opens = [...Object.values(s.doors).map((o) => ({ ...o, door: true })), ...Object.values(s.wins)].filter((o) => wset.has(o.wall)).map((o) => structuredClone(o));
+  return { walls, opens, furn: P.furn.map((id) => structuredClone(s.furn[id])), cx: b.cx, cy: b.cy };
+}
+export function pasteOp(clip, at) {
+  const dx = Math.round(at[0] - clip.cx), dy = Math.round(at[1] - clip.cy), ops = [], map = {}, out = [];
+  for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = w; ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
+  for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, sill: o.sill, head: o.head, glaze: o.glaze }); }
+  for (const f of clip.furn) { const nid = rid('f'); out.push(nid); const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
+  return { op: { t: 'batch', ops, label: 'Pasted' }, ids: out };
+}
+
+// ---------- walls ----------
+export function splitOp(s, id, at = null) {
+  const w = s.walls[id]; if (!w) return { error: 'Pick a wall to split' };
+  if (w.lock) return { error: 'The wall is locked' };
+  const F = frame(w); at = at ?? F.L / 2;
+  if (at <= 0.5 || at >= F.L - 0.5) return { error: 'Split at least 3 in from either end' };
+  const o = [...Object.values(s.doors), ...Object.values(s.wins)].find((o) => o.wall === id && o.s < at - 1e-6 && o.s + o.width > at + 1e-6);
+  if (o) return { error: `That point is inside a ${s.doors[o.id] ? 'door' : 'window'}; split beside it` };
+  const ids = [rid('w'), rid('w')];
+  return { op: { t: 'splitWall', id, at: tidy(at), ids }, ids };
+}
+// extend (or trim) each free end of a straight wall to the nearest wall its line meets
+export function extendOp(s, id, mode = 'extend') {
+  const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
+  if (w.bulge) return { error: 'Only straight walls extend and trim; curve them after' };
+  const a = [w.x1, w.y1], b = [w.x2, w.y2], d = unit(sub(b, a)), L = dist(a, b), set = {};
+  const others = Object.values(s.walls).filter((o) => o.id !== id);
+  const hits = [];
+  for (const o of others) { const P = centerline(o); for (let k = 1; k < P.length; k++) { const sg = sub(P[k], P[k - 1]), den = cross(d, sg); if (Math.abs(den) < 1e-12) continue; const t = cross(sub(P[k - 1], a), sg) / den, u = cross(sub(P[k - 1], a), d) / den; if (u >= -1e-9 && u <= 1 + 1e-9) hits.push(t); } }
+  const free = (p) => !others.some((o) => dist([o.x1, o.y1], p) < JOIN_EPS || dist([o.x2, o.y2], p) < JOIN_EPS || centerlineNear(o, p));
+  for (const e of [0, 1]) {
+    const p = e ? b : a; if (!free(p)) continue;
+    let t = null;
+    if (mode === 'extend') { const c = e ? hits.filter((t) => t > L + GEO_EPS).sort((x, y) => x - y)[0] : hits.filter((t) => t < -GEO_EPS).sort((x, y) => y - x)[0]; t = c ?? null; }
+    else { const inside = hits.filter((t) => t > GEO_EPS && t < L - GEO_EPS).sort((x, y) => x - y); t = e ? inside[inside.length - 1] ?? null : inside[0] ?? null; }
+    if (t == null) continue;
+    const q = [tidy(a[0] + d[0] * t), tidy(a[1] + d[1] * t)];
+    if (e) { set.x2 = q[0]; set.y2 = q[1]; } else { set.x1 = q[0]; set.y1 = q[1]; }
+  }
+  if (!Object.keys(set).length) return { error: mode === 'extend' ? 'No wall ahead of a free end to extend to' : 'No free end runs past a wall to trim' };
+  return { op: { t: 'editWall', id, set, label: mode === 'extend' ? 'Extended a wall' : 'Trimmed a wall' } };
+}
+function centerlineNear(o, p) { const P = centerline(o); for (let k = 1; k < P.length; k++) { const a = P[k - 1], ab = sub(P[k], a), L2 = dot(ab, ab); if (L2 < 1e-12) continue; const t = Math.max(0, Math.min(1, dot(sub(p, a), ab) / L2)); if (dist(p, [a[0] + ab[0] * t, a[1] + ab[1] * t]) < wallT(o) / 2 + JOIN_EPS) return true; } return false; }
+// a parallel copy at a distance (cells, + = to the wall's left), straight or concentric for a curve
+export function offsetOp(s, id, d) {
+  const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
+  if (Math.abs(d) < GEO_EPS) return { error: 'Give a distance' };
+  const nid = rid('w'), { id: _, lock, hide, join, ...rest } = structuredClone(w);
+  const A = arcInfo(w);
+  if (!A) { const n = unit([-(w.y2 - w.y1), w.x2 - w.x1]); return { op: { t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + n[0] * d), y1: tidy(w.y1 + n[1] * d), x2: tidy(w.x2 + n[0] * d), y2: tidy(w.y2 + n[1] * d), label: 'Offset a wall' }, ids: [nid] }; }
+  // a curve: the same centre and sweep, the radius changed (the left side of a curve bowing left is its outside)
+  const R2 = A.R - Math.sign(w.bulge) * d; if (R2 <= 0.25) return { error: 'Too far: the copy would pass the curve’s centre' };
+  const p = (pt) => { const v = unit(sub(pt, A.ctr)); return [tidy(A.ctr[0] + v[0] * R2), tidy(A.ctr[1] + v[1] * R2)]; };
+  const a = p([w.x1, w.y1]), b = p([w.x2, w.y2]);
+  return { op: { t: 'addWall', id: nid, ...rest, x1: a[0], y1: a[1], x2: b[0], y2: b[1], bulge: tidy(Math.sign(w.bulge) * R2 * (1 - Math.cos(Math.abs(A.sweep) / 2))), label: 'Offset a curved wall' }, ids: [nid] };
+}
+// a new thickness, keeping the centre line, the left face or the right face where it is (straight walls)
+export function thickOp(s, id, inches, keep = 'center') {
+  const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
+  const min = w.kind === 'glass' ? 0.25 : 2, t = Math.max(min, Math.min(24, inches)), set = { thick: t };
+  if (keep !== 'center' && !w.bulge) {
+    const dT = (t - (w.thick ?? 4.5)) / CELL_IN / 2, n = unit([-(w.y2 - w.y1), w.x2 - w.x1]), k = keep === 'left' ? -dT : dT;
+    Object.assign(set, { x1: tidy(w.x1 + n[0] * k), y1: tidy(w.y1 + n[1] * k), x2: tidy(w.x2 + n[0] * k), y2: tidy(w.y2 + n[1] * k) });
+  }
+  return { op: { t: 'editWall', id, set, label: `Wall thickness ${t} in${keep !== 'center' ? ', ' + keep + ' face kept' : ''}` } };
+}
+// an exact length (inches) and/or angle (degrees anticlockwise from east), the start kept
+export function lengthAngleOp(s, id, { inches = null, angle = null }) {
+  const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
+  if (w.bulge) return { error: 'Set the length of a straight wall; curve it after' };
+  const a = [w.x1, w.y1], v = sub([w.x2, w.y2], a), L = inches != null ? inches / CELL_IN : Math.hypot(v[0], v[1]);
+  if (L < 0.5) return { error: 'A wall needs to be at least 3 in long' };
+  const ang = angle != null ? (-angle * Math.PI) / 180 : Math.atan2(v[1], v[0]);
+  return { op: { t: 'editWall', id, set: { x2: tidy(a[0] + Math.cos(ang) * L), y2: tidy(a[1] + Math.sin(ang) * L) }, label: 'Set a wall’s length and angle' } };
+}
+
+// ---------- furniture ----------
+// push a piece back against the nearest straight wall face, turned to face away from it
+export function alignToWallOp(s, A, id) {
+  const f = s.furn[id]; if (!f) return { error: 'Pick a piece of furniture' };
+  const P = place(f), c = [P.cx, P.cy];
+  let best = null;
+  for (const w of Object.values(s.walls)) {
+    if (w.bulge) continue;
+    const a = [w.x1, w.y1], ab = sub([w.x2, w.y2], a), L2 = dot(ab, ab); if (L2 < 1e-9) continue;
+    const t = Math.max(0, Math.min(1, dot(sub(c, a), ab) / L2)), q = [a[0] + ab[0] * t, a[1] + ab[1] * t], d = dist(c, q);
+    const dir = unit(ab); if (Math.abs(dir[0]) > 1e-6 && Math.abs(dir[1]) > 1e-6) continue;    // furniture turns in quarter turns: square walls only
+    if (!best || d < best.d) best = { w, q, d, dir };
+  }
+  if (!best) return { error: 'No square wall near enough to back onto' };
+  const side = Math.sign(cross(best.dir, sub(c, best.q))) || 1, n = [-best.dir[1] * side, best.dir[0] * side];   // from the wall into the room
+  const rot = [[0, 1], [-1, 0], [0, -1], [1, 0]].findIndex((v) => Math.abs(v[0] - n[0]) < 1e-6 && Math.abs(v[1] - n[1]) < 1e-6);
+  // the analysis reads walls as grid lines (their thickness is drawn over the floor), so a piece backs onto the line
+  const Q = place({ ...f, rot, x: 0, y: 0 }), fw = Q.fp.w, fh = Q.fp.h;
+  let x, y;
+  if (Math.abs(n[0]) > 0.5) { x = n[0] > 0 ? best.q[0] : best.q[0] - fw; y = P.cy - fh / 2; }
+  else { y = n[1] > 0 ? best.q[1] : best.q[1] - fh; x = P.cx - fw / 2; }
+  return { op: { t: 'moveFurn', id, type: f.type, x: Math.round(x - Q.fp.x), y: Math.round(y - Q.fp.y), rot, label: 'Backed onto the wall' } };
+}
+
+export function what(s, ids) {
+  if (ids.length === 1) { const k = kindOf(s, ids[0]); return k === 'furniture' ? 'a piece' : k ? 'a ' + k : 'an item'; }
+  return `${ids.length} items`;
+}

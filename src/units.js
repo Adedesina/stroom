@@ -1,0 +1,45 @@
+// units.js: typed lengths and angles (2026-12-17).
+// Lengths come back in inches. A bare number is feet, as in Revit's imperial templates:
+//   12      -> 12 ft          12'6  12'6"  12' 6 1/2"  -> feet and inches
+//   150"  150in              -> inches            3.2m  320cm  3200mm -> metric
+// A length can carry an angle after '<' (AutoCAD polar form): 12'6<30 = 12 ft 6 in at 30 degrees (anticlockwise from east).
+// Returns { inches, angle|null } or null if it can't be read.
+export function parseLength(text) {
+  const t = String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!t) return null;
+  const [lenPart, angPart] = t.split('<');
+  let angle = null;
+  if (angPart != null) { angle = parseFloat(angPart); if (!isFinite(angle)) return null; }
+  const inches = lengthInches(lenPart.trim());
+  if (inches == null || !isFinite(inches)) return null;
+  return { inches, angle };
+}
+function frac(s) {
+  // "6", "6.5", "6 1/2", "1/2"
+  s = s.trim(); if (!s) return 0;
+  const m = s.match(/^(\d+(?:\.\d+)?)?\s*(?:(\d+)\/(\d+))?$/);
+  if (!m || (!m[1] && !m[2])) return NaN;
+  return (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? +m[2] / +m[3] : 0);
+}
+function lengthInches(s) {
+  if (!s) return null;
+  const neg = s.startsWith('-'); if (neg) s = s.slice(1).trim();
+  let v = null, m;
+  if ((m = s.match(/^([\d.]+)\s*mm$/))) v = parseFloat(m[1]) / 25.4;
+  else if ((m = s.match(/^([\d.]+)\s*cm$/))) v = parseFloat(m[1]) / 2.54;
+  else if ((m = s.match(/^([\d.]+)\s*m$/))) v = parseFloat(m[1]) / 0.0254;
+  else if ((m = s.match(/^(.*?)\s*(?:"|in|inch|inches)$/)) && !/'|ft/.test(m[1])) v = frac(m[1]);
+  else if ((m = s.match(/^([\d.]+)\s*(?:'|ft|feet)\s*-?\s*(.*?)\s*(?:"|in)?$/))) v = parseFloat(m[1]) * 12 + frac(m[2]);
+  else if (/^[\d.]+$/.test(s)) v = parseFloat(s) * 12;
+  if (v == null || isNaN(v)) return null;
+  return neg ? -v : v;
+}
+// inches -> 12′-6½″ (to the nearest 1/8 in)
+export function fmtIn(inches) {
+  const neg = inches < 0; inches = Math.abs(Math.round(inches * 8) / 8);
+  let f = Math.floor(inches / 12), i = inches - f * 12;
+  if (i >= 12 - 1e-9) { f += 1; i = 0; }
+  const w = Math.floor(i + 1e-9), r = Math.round((i - w) * 8);
+  const fr = r ? ({ 1: '⅛', 2: '¼', 3: '⅜', 4: '½', 5: '⅝', 6: '¾', 7: '⅞' })[r] : '';
+  return (neg ? '−' : '') + (w || fr ? `${f}′-${w}${fr}″` : `${f}′`);
+}

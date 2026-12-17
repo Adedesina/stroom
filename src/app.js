@@ -7,10 +7,13 @@ import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { feasibleBand, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
 import { centerline, closest, dist, isAxis, wallT, wallH, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS } from './walls.js';
-import { frame, placeOn, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, STEP } from './openings.js';
+import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
+import { infer, atLength } from './infer.js';
+import { parseLength, fmtIn } from './units.js';
+import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
 // no tint = nothing wrong. Never green: absence of a problem is not proof of a good plan (the soft rules are still marked recalled, to verify).
@@ -48,6 +51,10 @@ siteC.compartments(project);
 let siteSt = { data: null, place: { x: 0, y: 0 } }, siteKey = '';
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
 const ui = { hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
+// the selection is a set; ui.sel reads the one selected thing (null when none or several), so every single-entity
+// panel and drag keeps working, and writing ui.sel replaces the selection
+ui.selSet = new Set();
+Object.defineProperty(ui, 'sel', { get() { return ui.selSet.size === 1 ? [...ui.selSet][0] : null; }, set(v) { ui.selSet.clear(); if (v) ui.selSet.add(v); }, enumerable: true });
 const view = { scale: 12, ox: 40, oy: 40 };
 const names = Object.fromEntries(Object.entries(CATALOG).map(([k, v]) => [k, v.name]));
 let v3d = null;
@@ -57,7 +64,7 @@ function recompute({ keepForks = false } = {}) {
   state = hist.stateAt(project);
   refreshSite();
   A = analyze(state, aopts());
-  if (ui.sel && !state.walls[ui.sel] && !state.furn[ui.sel] && !state.doors[ui.sel] && !state.wins[ui.sel]) ui.sel = null;
+  for (const id of [...ui.selSet]) if (!state.walls[id] && !state.furn[id] && !state.doors[id] && !state.wins[id]) ui.selSet.delete(id);
   ui.band = ui.sel && state.walls[ui.sel] && isAxis(state.walls[ui.sel]) ? feasibleBand(state, ui.sel) : null;
   ui.rounds = roundHandles();
   hist.save(project);
@@ -116,7 +123,7 @@ function fitSite() {
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
 }
 function current() { return preview || { s: state, A }; }
-function renderAll() { paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, ui.sel, ui.siteGeo); }
+function renderAll() { paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo); }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
@@ -219,31 +226,6 @@ function wallEndAt(q, tol) {
   const n = Object.values(state.walls).filter((o) => dist([o.x1, o.y1], at) < JOIN_EPS || dist([o.x2, o.y2], at) < JOIN_EPS).length;
   return { id: best.id, end: best.end, shared: n };
 }
-// Snapping (cursor tolerance SNAP_PX on screen; the geometry itself uses walls.js's much finer tolerances):
-// a wall end, then a point on a wall (the foot of the perpendicular, for a clean T), then 15-degree angles, then the grid.
-function snapPoint(p, from = null, { free = false, skip = null } = {}) {
-  const tol = SNAP_PX / view.scale, q = [p.x, p.y], geo = A.geo;
-  const walls = [...geo.walls.values()].filter((g) => g.id !== skip);
-  let best = null;
-  for (const g of walls) for (const e of [g.P[0], g.P[g.P.length - 1]]) { const d = dist(q, e); if (d < tol && (!best || d < best.d)) best = { x: e[0], y: e[1], kind: 'end', d }; }
-  if (best) return best;
-  for (const g of walls) {
-    const c = closest(g.P, q); if (c.d >= tol || (best && c.d >= best.d)) continue;
-    let pt = c.q;
-    // drawing toward a straight wall: land square to it if that is close, else where the pointer is
-    if (from && g.P.length === 2) { const a = g.P[0], b = g.P[1], ab = [b[0] - a[0], b[1] - a[1]], L2 = ab[0] ** 2 + ab[1] ** 2, t = ((from[0] - a[0]) * ab[0] + (from[1] - a[1]) * ab[1]) / L2; const foot = [a[0] + ab[0] * t, a[1] + ab[1] * t]; if (t > 0 && t < 1 && dist(foot, q) < tol) pt = foot; }
-    best = { x: pt[0], y: pt[1], kind: 'on', d: c.d };
-  }
-  if (best) { best.x = tidy(best.x); best.y = tidy(best.y); return best; }
-  if (from && !free) {
-    const v = [q[0] - from[0], q[1] - from[1]], L = Math.hypot(v[0], v[1]), step = Math.PI / 12;
-    const a = Math.round(Math.atan2(v[1], v[0]) / step) * step, square = Math.abs(Math.sin(2 * a)) < 1e-9;
-    const Ls = square ? Math.round(L) : Math.round(L * 2) / 2;
-    const deg = Math.round(((-a * 180) / Math.PI + 360) % 360);
-    return { x: tidy(from[0] + Math.cos(a) * Ls), y: tidy(from[1] + Math.sin(a) * Ls), kind: 'angle', label: `${deg}° · ${ftIn(Math.round(Ls * CELL_IN))}` };
-  }
-  return { x: Math.round(q[0]), y: Math.round(q[1]), kind: 'grid' };
-}
 const tidy = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Math.round(v * 1e6) / 1e6);
 const onShellEdge = (p) => { if (state.shell.open) return false; const W = state.shell.w, H = state.shell.h, t = 0.6; return (Math.abs(p.x) < t || Math.abs(p.x - W) < t || Math.abs(p.y) < t || Math.abs(p.y - H) < t) && p.x > -t && p.y > -t && p.x < W + t && p.y < H + t; };
 
@@ -322,38 +304,145 @@ function roundHandles() {
 const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
 
 // ---------- pointer ----------
-let drag = null, spaceDown = false, chain = null;   // chain: click-click drawing { a, into }
+// The pointer is an explicit state machine; ui.state names the state for the cursor, the tests and the status line:
+//   idle · hover · drawing (a drag that draws a wall) · chain (click-click drawing) · box (selection rectangle) ·
+//   drag:<what> (moving an end, a wall, an opening, furniture, a selection, a handle) · pan · pinch (two fingers)
+// Rules: the select tool never draws; pressing a handle edits it and starts nothing else; Esc cancels whatever is not
+// committed and puts the model back; Enter applies a typed number; keys typed into a field never reach the plan.
+let drag = null, spaceDown = false, altDown = false, lockDir = null, chain = null;   // chain: click-click drawing { a, into, lastLen }
+let lastPointerType = 'mouse';
+const touches = new Map();      // active touch pointers, for pinch and two-finger pan
+let pinch = null;
+const setState = (s) => { ui.state = s; cv.dataset.state = s; };
+setState('idle');
+const CURSOR = { idle: 'default', hover: 'pointer', drawing: 'crosshair', chain: 'crosshair', box: 'crosshair', pan: 'grabbing', pinch: 'grabbing' };
+function cursorFor() {
+  if (ui.state && ui.state.startsWith('drag')) return 'grabbing';
+  if (spaceDown) return 'grab';
+  if (ui.tool !== 'select') return 'crosshair';
+  if (ui.hover) return /drag|move/.test(ui.hover.text) ? 'grab' : 'pointer';
+  return CURSOR[ui.state] || 'default';
+}
+function snapPoint(p, from = null, { free = false, skip = null, skipPt = null } = {}) {
+  return infer(p, { geo: A.geo.walls, walls: state.walls, scale: view.scale, from, refs: ui.refs || [], lastLen: chain?.lastLen ?? null,
+    skip, skipPt, free: free || altDown, lock: lockDir && from ? { d: lockDir } : null, touch: lastPointerType === 'touch' });
+}
+// points a drawing remembers (AutoCAD's acquired points, SketchUp's hovered inference points): every vertex of the
+// chain, and wall ends, midpoints and crossings the pointer rests on. Guides run through them.
+function acquire(pt) { if (!pt) return; const r = ui.refs || (ui.refs = []); if (r.some((q) => dist(q, pt) < 1e-6)) return; r.push(pt); if (r.length > 8) r.shift(); }
+let dwell = null;
+function noteHover(sn) {
+  if (!sn || !['end', 'mid', 'cross', 'center'].includes(sn.kind)) { clearTimeout(dwell?.t); dwell = null; return; }
+  const pt = [sn.x, sn.y]; if (dwell && dist(dwell.pt, pt) < 1e-6) return;
+  clearTimeout(dwell?.t); dwell = { pt, t: setTimeout(() => { acquire(pt); paint(); }, 250) };
+}
+
+// ---------- picking ----------
+// Everything under the pointer, best first: openings (a door by its opening, leaf or swing; a window by its symbol),
+// then furniture, then walls. Tolerances are screen pixels: thin things stay easy to hit, big things don't grow.
+function pickAll(p) {
+  const q = [p.x, p.y], px = 1 / view.scale * (lastPointerType === 'touch' ? 1.8 : 1), out = [];
+  for (const g of A.doors) {
+    if (g.entry || state.doors[g.id]?.hide) continue;
+    const c = closest(g.P, q), tol = Math.max(Math.min(g.t / 2 + 2 * px, g.t / 2 + 6 * px), 7 * px);
+    if (c.d < tol) out.push({ id: g.id, kind: 'door', part: 'opening', pri: 0, d: c.d });
+    else if (g.tip) {
+      const l = closest([g.hingeP, g.tip], q);
+      if (l.d < 6 * px) out.push({ id: g.id, kind: 'door', part: 'leaf', pri: 0, d: l.d });
+      else if (inPoly(q, [g.hingeP, ...g.arc])) out.push({ id: g.id, kind: 'door', part: 'swing', pri: 3, d: dist(q, g.hingeP) });
+    }
+  }
+  for (const g of A.wins || []) {
+    if (g.virtual) continue;
+    const c = closest(g.P, q), tol = Math.max(g.t / 2 + 2 * px, 7 * px);
+    if (c.d < tol) out.push({ id: g.id, kind: 'window', part: 'opening', pri: 0, d: c.d });
+  }
+  // overlapping pieces: the selected one first (so a fresh copy can be dragged off its original), then the one drawn on top
+  for (let i = A.furn.length - 1; i >= 0; i--) { const f = A.furn[i], R = f.fp; if (f.f.hide) continue; if (p.x >= R.x && p.x <= R.x + R.w && p.y >= R.y && p.y <= R.y + R.h) out.push({ id: f.f.id, kind: 'furniture', pri: 1, d: (ui.selSet.has(f.f.id) ? 0 : 1) + (A.furn.length - i) * 1e-4 }); }
+  for (const w of Object.values(state.walls)) {
+    const c = closest(centerline(w), q), tol = Math.max(wallT(w) / 2 + 2 * px, 6 * px);
+    if (c.d <= tol) out.push({ id: w.id, kind: 'wall', pri: 2, d: c.d });
+  }
+  return out.sort((a, b) => a.pri - b.pri || a.d - b.d);
+}
+function inPoly([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
+const withGroup = (id) => { const g = groupOf(state, id); return g ? state.groups[g].filter((x) => entity(x)) : [id]; };
+const entity = (id) => state.walls[id] || state.doors[id] || state.wins[id] || state.furn[id];
+function selectIds(ids, how = 'replace') {
+  if (how === 'replace') ui.selSet.clear();
+  for (const id of ids) { if (how === 'remove') ui.selSet.delete(id); else if (how === 'toggle' && ui.selSet.has(id)) ui.selSet.delete(id); else ui.selSet.add(id); }
+  afterSelect();
+}
+function afterSelect() {
+  const w = ui.sel && state.walls[ui.sel];
+  ui.band = w && isAxis(w) ? feasibleBand(state, w.id) : null; ui.rounds = roundHandles(); renderPanel(); paint(); if (ui.in3d && v3d) renderAll();
+}
+// the selection box: dragged rightward = window (wholly inside), leftward = crossing (anything it touches)
+function boxPick(b) {
+  const x0 = Math.min(b.x0, b.x1), x1 = Math.max(b.x0, b.x1), y0 = Math.min(b.y0, b.y1), y1 = Math.max(b.y0, b.y1);
+  const inside = (p) => p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1;
+  const R = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const touches = (P) => P.some(inside) || P.some((p, i) => i && R.some((r, k) => segHit(P[i - 1], p, r, R[(k + 1) % 4])));
+  const ids = [];
+  for (const w of Object.values(state.walls)) { const P = centerline(w); if (b.crossing ? touches(P) : P.every(inside)) ids.push(w.id); }
+  for (const g of [...A.doors, ...(A.wins || [])]) { if (g.entry || g.virtual) continue; if (b.crossing ? touches(g.P) : g.P.every(inside)) ids.push(g.id); }
+  for (const f of A.furn) { if (f.f.hide) continue; const F = f.fp, C = [[F.x, F.y], [F.x + F.w, F.y], [F.x + F.w, F.y + F.h], [F.x, F.y + F.h]]; if (b.crossing ? (C.some(inside) || (F.x <= x0 && F.x + F.w >= x1 && F.y <= y0 && F.y + F.h >= y1) || touches([...C, C[0]])) : C.every(inside)) ids.push(f.f.id); }
+  return [...new Set(ids.flatMap(withGroup))];
+}
+function segHit(a, b, c, d) { const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]], den = r[0] * s[1] - r[1] * s[0]; if (Math.abs(den) < 1e-12) return false; const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / den, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den; return t >= 0 && t <= 1 && u >= 0 && u <= 1; }
+
 cv.addEventListener('contextmenu', (e) => e.preventDefault());
 cv.addEventListener('pointerdown', (e) => {
   if (ui.in3d) return;
+  // pressing on the plan hands the keyboard back to the plan (a field used in the inspector keeps it otherwise)
+  if (typing(document.activeElement)) document.activeElement.blur();
+  lastPointerType = e.pointerType || 'mouse';
+  if (e.pointerType === 'touch') {
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size === 2) { cancelDrag(); const [a, b] = [...touches.values()]; pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y), m0: [(a.x + b.x) / 2, (a.y + b.y) / 2], s0: view.scale, ox: view.ox, oy: view.oy }; setState('pinch'); return; }
+    if (touches.size > 2) return;
+  }
   cv.setPointerCapture(e.pointerId);
   const p = toCell(e), start = { x: e.clientX, y: e.clientY };
   if (e.button === 2 && chain) { endChain(); return; }
-  if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; return; }
+  if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
   if (ui.sitePick) { const pc = parcelAt(p); if (pc) findSite(pc.id); else toast('Click inside a parcel to use it as the lot'); return; }
-  if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; return; }
+  if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; setState('drag:site'); return; }
   if (project.head < hist.branch(project).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
   if (ui.tool === 'wall' || ui.tool === 'arc') {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
-    const a = snapPoint(p); ui.snap = a;
-    drag = { mode: 'wallDraw', start, a: [a.x, a.y], into: travelInto([a.x, a.y]), id: rid('w') }; paint(); return;
+    const a = snapPoint(p); ui.snap = a; acquire([a.x, a.y]);
+    drag = { mode: 'wallDraw', start, a: [a.x, a.y], into: travelInto([a.x, a.y]), id: rid('w') }; setState('drawing'); paint(); return;
   }
+  // the select tool: handles first (they edit, they never start a tool), then what is under the pointer
   const hd = hitHandle(p);
-  if (hd && hd.kind === 'round') { drag = { mode: 'round', r: hd.r, start, id: rid('w') }; return; }
+  if (hd && hd.kind === 'round') { drag = { mode: 'round', r: hd.r, start, id: rid('w') }; setState('drag:round'); return; }
   if (hd) {
-    if (ui.sel !== hd.id) { ui.sel = hd.id; ui.band = null; ui.rounds = roundHandles(); renderPanel(); paint(); }
-    drag = { mode: hd.kind === 'mid' ? 'mid' : 'end', end: hd.end, id: hd.id, start }; return;
+    if (locked(state, hd.id)) { selectIds([hd.id]); toast('The wall is locked. Press L to unlock it.'); return; }
+    if (ui.sel !== hd.id) selectIds([hd.id]);
+    drag = { mode: hd.kind === 'mid' ? 'mid' : 'end', end: hd.end, id: hd.id, start }; setState('drag:' + drag.mode); return;
   }
-  const op = hitOpening(p);
-  if (op) { drag = { mode: 'opening', kind: op.kind, id: op.id, start }; return; }
-  const f = hitFurn(p);
-  if (f) { drag = { mode: 'furn', id: f.f.id, type: f.f.type, dx: p.x - f.f.x, dy: p.y - f.f.y, start, rot: f.f.rot }; return; }
-  const w = hitWall(p);
-  if (w && !isAxis(w)) { if (ui.sel !== w.id) { ui.sel = w.id; ui.band = null; ui.rounds = roundHandles(); renderPanel(); paint(); } drag = { mode: 'translate', id: w.id, start, p0: p, w0: { ...w } }; return; }
-  if (w) { if (ui.sel !== w.id) { ui.sel = w.id; ui.band = feasibleBand(state, w.id); ui.rounds = roundHandles(); renderPanel(); paint(); } drag = { mode: 'wall', id: w.id, start, range: slideRange(state, w.id) }; return; }
-  if (onShellEdge(p)) { toast('Shell walls, windows, the entry and the stack are locked pins'); drag = null; return; }
-  drag = { mode: 'draw', x0: p.x, y0: p.y, start, shift: e.shiftKey };
+  const list = pickAll(p);
+  // Tab cycles through what is under the pointer; a press in the same spot keeps the cycled choice
+  let top = list[0];
+  if (ui.cycle && Math.hypot(e.clientX - ui.cycle.sx, e.clientY - ui.cycle.sy) < 5 && list.some((c) => c.id === ui.cycle.list[ui.cycle.i]?.id)) top = list.find((c) => c.id === ui.cycle.list[ui.cycle.i].id);
+  ui.cycle = { sx: e.clientX, sy: e.clientY, list, i: Math.max(0, list.indexOf(top)) };
+  if (!top) {   // empty floor: a selection box (the select tool never draws)
+    drag = { mode: 'box', start, x0: p.x, y0: p.y, how: e.shiftKey ? 'add' : e.altKey ? 'remove' : 'replace' }; setState('box'); return;
+  }
+  const ids = withGroup(top.id);
+  if (e.shiftKey) { selectIds(ids, 'toggle'); return; }
+  if (e.altKey && ui.selSet.has(top.id)) { selectIds(ids, 'remove'); return; }
+  const wasSel = ui.selSet.has(top.id);
+  if (!wasSel) selectIds(ids);
+  if (ui.selSet.size > 1) { drag = { mode: 'moveSel', start, p0: p, ids: [...ui.selSet] }; setState('drag:selection'); return; }
+  if (locked(state, top.id)) { toast('Locked. Press L to unlock it.'); return; }
+  if (top.kind === 'door' || top.kind === 'window') { drag = { mode: 'opening', kind: top.kind === 'door' ? 'door' : 'window', id: top.id, part: top.part, wasSel, start }; setState('drag:opening'); return; }
+  if (top.kind === 'furniture') { const f = state.furn[top.id]; drag = { mode: 'furn', id: f.id, type: f.type, dx: p.x - f.x, dy: p.y - f.y, start, rot: f.rot }; setState('drag:furniture'); return; }
+  const w = state.walls[top.id];
+  if (!isAxis(w)) { drag = { mode: 'translate', id: w.id, start, p0: p, w0: { ...w } }; setState('drag:wall'); return; }
+  drag = { mode: 'wall', id: w.id, start, range: slideRange(state, w.id) }; setState('drag:wall');
 });
 // what pressing here would do, shown next to the cursor before you press
 function hoverHint(p) {
@@ -365,8 +454,15 @@ function hoverHint(p) {
   }
   const hd = hitHandle(p);
   if (hd) return { x: p.x, y: p.y, text: hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
-  const op = hitOpening(p);
-  if (op) return { x: p.x, y: p.y, text: op.kind === 'door' ? 'drag to move · tap to flip' : 'drag to move' };
+  const list = pickAll(p), top = list[0];
+  ui.hoverId = top?.id || null;
+  if (top) {
+    const more = list.length > 1 ? ` · Tab: ${list.length} here` : '';
+    if (top.kind === 'door') return { x: p.x, y: p.y, text: (top.part === 'swing' ? 'door · click to select' : 'door · drag to move · click to flip') + more };
+    if (top.kind === 'window') return { x: p.x, y: p.y, text: 'window · drag to move' + more };
+    if (top.kind === 'furniture') return { x: p.x, y: p.y, text: (CATALOG[state.furn[top.id].type]?.name || 'furniture').toLowerCase() + ' · drag to move · R turns' + more };
+    if (more) return { x: p.x, y: p.y, text: (state.walls[top.id]?.kind === 'curtain' ? 'curtain wall' : state.walls[top.id]?.kind === 'glass' ? 'glass wall' : 'wall') + more };
+  }
   return siteHint(p);
 }
 // is the point inside the building (a room on a real site, the shell in a test)
@@ -387,21 +483,31 @@ function siteHint(p) {
   return { x: p.x, y: p.y, text: b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${BASIS[b.height.basis]}` };
 }
 cv.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch' && touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && touches.size >= 2) {      // two fingers: pinch to zoom about their middle, move them to pan
+    const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = [(a.x + b.x) / 2, (a.y + b.y) / 2], r = cv.getBoundingClientRect();
+    const ns = Math.max(ui.siteGeo ? 0.2 : 3, Math.min(60, pinch.s0 * d / Math.max(1, pinch.d0)));
+    const mx = pinch.m0[0] - r.left, my = pinch.m0[1] - r.top;
+    view.scale = ns; view.ox = mx - (mx - pinch.ox) * (ns / pinch.s0) + (m[0] - pinch.m0[0]); view.oy = my - (my - pinch.oy) * (ns / pinch.s0) + (m[1] - pinch.m0[1]);
+    ui.rounds = roundHandles(); paint(); return;
+  }
+  ui.numAt = [toCell(e).x, toCell(e).y];
   if (!drag) {
     const p = toCell(e), h = ui.in3d ? null : hoverHint(p), was = ui.hover;
-    ui.hover = h; cv.style.cursor = h ? (/drag/.test(h.text) ? 'grab' : 'cell') : ui.tool === 'select' ? 'crosshair' : 'cell';
+    ui.hover = h; if (!chain) setState(h ? 'hover' : 'idle'); cv.style.cursor = cursorFor();
     if (chain) { chainPreview(e); return; }
-    if (ui.tool === 'wall' || ui.tool === 'arc') { ui.snap = snapPoint(p); paint(); return; }
+    if (ui.tool === 'wall' || ui.tool === 'arc') { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
     if (h || was) paint();
     return;
   }
+  cv.style.cursor = cursorFor();
   if (drag.mode === 'siteMove') {        // the site slides under the unit; the unit stays where it is on screen
     const p = toCell(e), T = siteC.toPlan(state.shell, drag.place0, state.site.north || 0), a = T.back([drag.p0.x, drag.p0.y]), b = T.back([p.x, p.y]);
     drag.place = { x: +(drag.place0.x - (b[0] - a[0])).toFixed(2), y: +(drag.place0.y - (b[1] - a[1])).toFixed(2) };
     refreshSite(drag.place); paint(); return;
   }
   if (drag.mode === 'wallDraw') {
-    const b = snapPoint(toCell(e), drag.a, { free: e.shiftKey || ui.tool === 'arc' }); ui.snap = b;
+    const b = snapPoint(toCell(e), drag.a); ui.snap = b; noteHover(b);
     const L = dist(drag.a, [b.x, b.y]);
     if (L < 1) { preview = null; drag.op = null; paint(); return; }
     const nw = newWallOp(drag.id, drag.a, [b.x, b.y], ui.tool === 'arc', drag.into);
@@ -410,15 +516,26 @@ cv.addEventListener('pointermove', (e) => {
   }
   const p = toCell(e), moved = Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > 4;
   if (!moved && !drag.moved) return;
-  drag.moved = true;
+  drag.moved = true; drag.last = p;
   const W = state.shell.w, H = state.shell.h;
-  if (drag.mode === 'pan') { view.ox = drag.ox + e.clientX - drag.start.x; view.oy = drag.oy + e.clientY - drag.start.y; paint(); return; }
+  if (drag.mode === 'pan') { view.ox = drag.ox + e.clientX - drag.start.x; view.oy = drag.oy + e.clientY - drag.start.y; ui.rounds = roundHandles(); paint(); return; }
   if (drag.mode === 'chainClick') { chainPreview(e); return; }
+  if (drag.mode === 'box') {
+    ui.box = { x0: drag.x0, y0: drag.y0, x1: p.x, y1: p.y, crossing: p.x < drag.x0 };
+    ui.hover = { x: p.x, y: p.y, text: ui.box.crossing ? 'crossing · touches' : 'window · wholly inside' }; paint(); return;
+  }
+  if (drag.mode === 'moveSel') {
+    // the move follows the pointer through the inference engine, so it snaps to points and directions too
+    const b = snapPoint(p, [drag.p0.x, drag.p0.y]); ui.snap = b;
+    const dx = b.x - drag.p0.x, dy = b.y - drag.p0.y; drag.dv = [dx, dy];
+    const r = moveOp(state, drag.ids, dx, dy); if (r.error) { ui.hover = { x: p.x, y: p.y, text: r.error }; paint(); return; }
+    drag.op = r.op; previewOp(r.op); return;
+  }
   if (drag.mode === 'opening') {
-    const r = placeOpening(drag.kind, drag.id, p); cv.style.cursor = 'grabbing';
+    const r = placeOpening(drag.kind, drag.id, p);
     if (!r) return;
     if (r.none) { ui.hover = { x: p.x, y: p.y, text: `no room on this wall` }; paint(); return; }
-    ui.hover = null; ui.sel = drag.id; ui.dims = r.dims; drag.op = r.op; previewOp(r.op); return;
+    ui.hover = null; ui.selSet.clear(); ui.selSet.add(drag.id); ui.dims = r.dims; drag.op = r.op; previewOp(r.op); return;
   }
   if (drag.mode === 'round') {
     const r = drag.r, m = Math.max(0, (p.x - r.corner[0]) * r.d[0] + (p.y - r.corner[1]) * r.d[1]);
@@ -434,13 +551,14 @@ cv.addEventListener('pointermove', (e) => {
   }
   if (drag.mode === 'furn') {
     const x = Math.round(p.x - drag.dx), y = Math.round(p.y - drag.dy);
-    ui.deleting = !state.shell.open && (p.x < -3 || p.y < -3 || p.x > W + 3 || p.y > H + 3); ui.sel = drag.id;
+    ui.deleting = !state.shell.open && (p.x < -3 || p.y < -3 || p.x > W + 3 || p.y > H + 3);
+    drag.dv = [x - state.furn[drag.id].x, y - state.furn[drag.id].y];
     drag.op = { t: 'moveFurn', id: drag.id, type: drag.type, x, y, rot: drag.rot };
     previewOp(drag.op); return;
   }
   if (drag.mode === 'end') {
-    const w = state.walls[drag.id], other = drag.end ? [w.x1, w.y1] : [w.x2, w.y2];
-    const b = snapPoint(p, other, { free: e.shiftKey, skip: drag.id }); ui.snap = b;
+    const w = state.walls[drag.id], other = drag.end ? [w.x1, w.y1] : [w.x2, w.y2], own = drag.end ? [w.x2, w.y2] : [w.x1, w.y1];
+    const b = snapPoint(p, other, { skip: drag.id, skipPt: own }); ui.snap = b;
     drag.op = { t: 'editWall', id: drag.id, set: drag.end ? { x2: b.x, y2: b.y } : { x1: b.x, y1: b.y }, label: 'Moved a wall end' };
     previewOp(drag.op); return;
   }
@@ -456,84 +574,93 @@ cv.addEventListener('pointermove', (e) => {
     drag.op = { t: 'editWall', id: drag.id, set: { bulge }, label: bulge ? (tan ? 'Curved a wall, ' + tan : 'Curved a wall') : 'Straightened a wall' };
     previewOp(drag.op); return;
   }
-  if (drag.mode === 'translate') {
-    const dx = Math.round(p.x - drag.p0.x), dy = Math.round(p.y - drag.p0.y), w0 = drag.w0;
-    drag.op = { t: 'editWall', id: drag.id, set: { x1: w0.x1 + dx, y1: w0.y1 + dy, x2: w0.x2 + dx, y2: w0.y2 + dy }, label: 'Moved a wall' };
-    previewOp(drag.op); return;
+  if (drag.mode === 'translate') {     // an angled or curved wall moves whole: its doors and windows ride with it
+    const dx = Math.round(p.x - drag.p0.x), dy = Math.round(p.y - drag.p0.y); drag.dv = [dx, dy];
+    const r = moveOp(state, [drag.id], dx, dy); if (r.error) return;
+    drag.op = r.op; previewOp(drag.op); return;
   }
   if (drag.mode === 'wall') {
     const R = drag.range, raw = Math.round(R.v ? p.x : p.y);
-    ui.deleting = R.v ? (p.x < -2 || p.x > W + 2) : (p.y < -2 || p.y > H + 2);
-    const to = Math.max(R.lo, Math.min(R.hi, raw));
+    ui.deleting = !state.shell.open && (R.v ? (p.x < -2 || p.x > W + 2) : (p.y < -2 || p.y > H + 2));
+    const to = Math.max(R.lo, Math.min(R.hi, raw)); drag.dv = R.v ? [to - R.cur, 0] : [0, to - R.cur];
     drag.op = { t: 'moveWall', id: drag.id, to };
     previewOp(drag.op); return;
-  }
-  if (drag.mode === 'draw') {
-    const dx = p.x - drag.x0, dy = p.y - drag.y0;
-    if (Math.abs(dx) >= Math.abs(dy)) { const y = Math.round(drag.y0); ui.draft = { x1: Math.round(Math.min(drag.x0, p.x)), x2: Math.round(Math.max(drag.x0, p.x)), y1: y, y2: y }; }
-    else { const x = Math.round(drag.x0); ui.draft = { x1: x, x2: x, y1: Math.round(Math.min(drag.y0, p.y)), y2: Math.round(Math.max(drag.y0, p.y)) }; }
-    paint();
   }
 });
 // click-click drawing: the next wall follows the pointer from where the last one ended
 function chainPreview(e) {
-  const b = snapPoint(toCell(e), chain.a, { free: e.shiftKey || ui.tool === 'arc' }); ui.snap = b;
+  const b = snapPoint(toCell(e), chain.a); ui.snap = b; noteHover(b);
   if (dist(chain.a, [b.x, b.y]) < 1) { preview = null; chain.op = null; paint(); return; }
   const nw = newWallOp(chain.id, chain.a, [b.x, b.y], ui.tool === 'arc', chain.into);
   chain.op = nw.op; chain.snap = b;
   if (nw.tangent) ui.snap = { ...b, label: (b.label ? b.label + ' · ' : '') + 'tangent' };
   previewOp(chain.op);
 }
-function endChain() { chain = null; ui.chain = null; preview = null; ui.snap = null; recompute({ keepForks: true }); }
+function endChain() { chain = null; ui.chain = null; preview = null; ui.snap = null; ui.refs = null; ui.numeric = null; lockDir = null; setState('idle'); recompute({ keepForks: true }); }
+// commit one wall of the chain ending at b; close the chain if it landed on a wall or back at its start
+function chainCommit(op, snapKind) {
+  const b = [op.x2, op.y2];
+  preview = null; commit(op); acquire(b);
+  const done = snapKind === 'end' || snapKind === 'on' || snapKind === 'perp' || dist(b, chain.first) < JOIN_EPS;
+  if (done) { endChain(); ui.selSet.clear(); ui.selSet.add(op.id); recompute({ keepForks: true }); return; }
+  chain = { a: b, into: travelAt(state.walls[op.id], 1), id: rid('w'), first: chain.first, lastLen: dist([op.x1, op.y1], b) }; ui.chain = b; setState('chain'); paint();
+}
 cv.addEventListener('pointerup', (e) => {
+  if (e.pointerType === 'touch') { touches.delete(e.pointerId); if (pinch) { if (touches.size < 2) { pinch = null; setState('idle'); } return; } }
   const d = drag; drag = null; if (!d) return;
   const del = ui.deleting; ui.deleting = false;
+  setState(chain ? 'chain' : 'idle');
   if (d.mode === 'pan') return;
   if (d.mode === 'siteMove') { if (d.place) siteOp({ t: 'placeUnit', x: d.place.x, y: d.place.y, label: 'Moved the plan on the lot' }); return; }
   if (d.mode === 'wallDraw') {
     const clicked = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) <= 4;
     if (clicked) {   // a click (no drag) starts a chain: each click ends one wall and starts the next; Esc, a double-click or a right-click ends it
-      preview = null; chain = { a: d.a, into: d.into, id: rid('w'), first: d.a }; ui.chain = d.a; paint(); return;
+      preview = null; chain = { a: d.a, into: d.into, id: rid('w'), first: d.a }; ui.chain = d.a; setState('chain'); paint(); return;
     }
-    preview = null; ui.snap = null;
-    if (d.op) { ui.sel = d.op.id; commit(d.op); } else paint();
+    preview = null; ui.snap = null; ui.refs = null;
+    if (d.op) { ui.selSet.clear(); ui.selSet.add(d.op.id); commit(d.op); } else paint();
     return;
   }
   if (d.mode === 'chainClick') {
     if (!chain) return;
     chainPreview(e);      // the wall ends where you clicked, not where the pointer last hovered
     if (!chain.op) return;
-    const op = chain.op, b = [op.x2, op.y2], snapKind = chain.snap?.kind;
-    preview = null; commit(op);
-    const done = snapKind === 'end' || snapKind === 'on' || dist(b, chain.first) < JOIN_EPS;   // landed on a wall: the chain is closed
-    if (done) { endChain(); ui.sel = op.id; recompute({ keepForks: true }); return; }
-    chain = { a: b, into: travelAt(state.walls[op.id], 1), id: rid('w'), first: chain.first }; ui.chain = b; paint();
+    chainCommit(chain.op, chain.snap?.kind);
     return;
   }
+  if (d.mode === 'box') {
+    ui.box = null; ui.hover = null;
+    if (!d.moved) { if (d.how === 'replace') selectIds([]); return; }
+    const b = { x0: d.x0, y0: d.y0, x1: d.last.x, y1: d.last.y, crossing: d.last.x < d.x0 };
+    selectIds(boxPick(b), d.how === 'replace' ? 'replace' : d.how); return;
+  }
+  if (d.mode === 'moveSel') { preview = null; ui.snap = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'translate' || d.mode === 'round') {
     preview = null; ui.snap = null; ui.hover = null;
-    if (d.moved && d.op) { if (d.mode === 'round') ui.sel = d.id; commit(d.op); } else { if (d.id && d.mode !== 'round') ui.sel = d.id; recompute({ keepForks: true }); }
+    if (d.moved && d.op) { if (d.mode === 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } commit(d.op); } else { if (d.id && d.mode !== 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } recompute({ keepForks: true }); }
     return;
   }
   if (d.mode === 'opening') {
     preview = null; ui.dims = null; ui.hover = null;
-    if (d.moved) { ui.sel = d.id; if (d.op) commit(d.op); else recompute({ keepForks: true }); return; }
+    if (d.moved) { if (d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   }
   if (!d.moved) { tap(d, toCell(e)); return; }
-  if (d.mode === 'furn') { preview = null; if (del) { ui.sel = null; commit({ t: 'delFurn', id: d.id, type: d.type }); } else if (d.op) commit(d.op); else recompute(); return; }
-  if (d.mode === 'wall') { preview = null; if (del) { ui.sel = null; commit({ t: 'delWall', id: d.id }); } else if (d.op && d.op.to !== d.range.cur) commit(d.op); else recompute(); return; }
-  if (d.mode === 'draw') {
-    const dr = ui.draft; ui.draft = null;
-    if (!dr || Math.max(dr.x2 - dr.x1, dr.y2 - dr.y1) < 2) { ui.sel = null; recompute({ keepForks: true }); return; }
-    const w = d.shift ? dr : extendToWalls(dr);
-    commit({ t: 'addWall', id: rid('w'), ...w });
-  }
+  if (d.mode === 'furn') { preview = null; if (del) { ui.selSet.clear(); commit({ t: 'delFurn', id: d.id, type: d.type }); } else if (d.op) commit(d.op); else recompute(); return; }
+  if (d.mode === 'wall') { preview = null; if (del) { ui.selSet.clear(); commit({ t: 'delWall', id: d.id }); } else if (d.op && d.op.to !== d.range.cur) commit(d.op); else recompute(); return; }
 });
+cv.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; cancelDrag(); });
+// Esc, a second finger, or a lost pointer: drop what is not committed and show the model as it was
+function cancelDrag() {
+  if (!drag) return false;
+  drag = null; preview = null; ui.box = null; ui.dims = null; ui.snap = null; ui.hover = null; ui.deleting = false; ui.numeric = null;
+  setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
+}
 cv.addEventListener('dblclick', (e) => {
   if (chain) { endChain(); return; }
   if (ui.tool !== 'select') return;
-  const p = toCell(e); if (hitOpening(p)) return;
-  const w = hitWall(p); if (!w) return;
+  const p = toCell(e), top = pickAll(p)[0]; if (!top || top.kind !== 'wall') return;
+  if (locked(state, top.id)) { toast('The wall is locked'); return; }
+  const w = state.walls[top.id];
   addOpening(e.altKey ? 'window' : 'door', w.id, frame(w).along([p.x, p.y]));
 });
 cv.addEventListener('pointerleave', () => { if (ui.hover && !drag) { ui.hover = null; paint(); } });
@@ -549,18 +676,19 @@ cv.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 function tap(d, p) {
-  if (d.mode === 'furn' || d.mode === 'wall') { ui.sel = d.id; recompute({ keepForks: true }); return; }
-  if (d.mode === 'opening' && d.kind === 'window') { ui.sel = d.id; recompute({ keepForks: true }); return; }
-  if (d.mode === 'opening') {
-    const dr = state.doors[d.id]; ui.sel = d.id;
+  if (d.mode === 'furn' || d.mode === 'wall') { selectIds(withGroup(d.id)); recompute({ keepForks: true }); return; }
+  if (d.mode === 'opening' && (d.kind === 'window' || d.part === 'swing')) { selectIds([d.id]); recompute({ keepForks: true }); return; }
+  if (d.mode === 'opening') {    // one click on a door's opening or leaf flips it (the swing cycles); a click on its swing only selects it
+    const dr = state.doors[d.id]; selectIds([d.id]);
     const seq = [[dr.swing, 1 - dr.hinge], [-dr.swing, dr.hinge]];
     const [swing, hinge] = dr.hinge === 0 ? seq[0] : seq[1];
     commit({ t: 'setDoor', id: d.id, set: { swing, hinge } }); return;
   }
-  ui.sel = null; recompute({ keepForks: true });
+  selectIds([]); recompute({ keepForks: true });
 }
 
-// A swipe across a room splits it: extend the new wall to the walls it meets.
+
+// Extend a drawn line to the walls it meets (grid form; the room-split swipe that used it is replaced by drawing wall to wall).
 function extendToWalls(d0) {
   const ox = A.ox, oy = A.oy, r = extendLocal({ x1: d0.x1 - ox, y1: d0.y1 - oy, x2: d0.x2 - ox, y2: d0.y2 - oy });
   return { x1: r.x1 + ox, y1: r.y1 + oy, x2: r.x2 + ox, y2: r.y2 + oy };
@@ -627,25 +755,94 @@ function placeFree(type) {
 }
 
 // ---------- keyboard ----------
+const typing = (t) => t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+let clip = null;
+// a number typed while drawing or moving (no field to click first): Enter applies it, Esc clears it
+const NUMKEY = /^[0-9.'"\-\/<a-z ]$/i;
+function numericTarget() {
+  if (chain) return 'Length';
+  if (drag && (drag.mode === 'wallDraw')) return 'Length';
+  if (drag && ['moveSel', 'furn', 'translate', 'wall'].includes(drag.mode) && drag.dv) return 'Move';
+  if (ui.numPrompt === 'Offset' && ui.sel && state.walls[ui.sel]) return 'Offset';
+  return null;
+}
+function applyNumeric() {
+  const v = parseLength(ui.numeric), kind = numericTarget(); ui.numeric = null;
+  if (!v) { toast('Type a length like 12, 12\'6, 150", 3.2m (add <45 for an angle)'); paint(); return; }
+  if (kind === 'Length') {
+    const from = chain ? chain.a : drag.a, toward = ui.snap ? [ui.snap.x, ui.snap.y] : [from[0] + 1, from[1]];
+    const b = atLength(from, toward, v.inches, v.angle);
+    if (chain) { const nw = newWallOp(chain.id, chain.a, b, ui.tool === 'arc', chain.into); chainCommit(nw.op, 'typed'); return; }
+    const nw = newWallOp(drag.id, drag.a, b, ui.tool === 'arc', drag.into); drag = null; preview = null; ui.snap = null; ui.refs = null; setState('idle');
+    ui.selSet.clear(); ui.selSet.add(nw.op.id); commit(nw.op); return;
+  }
+  if (kind === 'Move') {
+    const [dx, dy] = drag.dv, L = Math.hypot(dx, dy) || 1, k = v.inches / CELL_IN / L, ids = drag.mode === 'moveSel' ? drag.ids : [drag.id];
+    const ux = dx * k, uy = dy * k; drag = null; preview = null; ui.snap = null; setState('idle');
+    const r = moveOp(state, ids, ux, uy); if (r.error) { toast(r.error); recompute(); return; } commit(r.op); return;
+  }
+  if (kind === 'Offset') { ui.numPrompt = null; const r = offsetOp(state, ui.sel, v.inches / CELL_IN); run(r); return; }
+}
+// commit an edit.js result, or say why not
+function run(r, select = true) { if (!r) return; if (r.error) { toast(r.error); return false; } if (select && r.ids) { ui.selSet.clear(); r.ids.forEach((id) => ui.selSet.add(id)); } commit(r.op); return true; }
+const selIds = () => [...ui.selSet].filter(entity);
 window.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  if (e.code === 'Space') { spaceDown = true; e.preventDefault(); }
-  if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); doRedo(); return; }
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); return; }
-  if (e.metaKey || e.ctrlKey) return;
-  if (e.key === 'Escape') { if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; } if (chain) { endChain(); return; } if (drag && drag.mode === 'wallDraw') { drag = null; preview = null; ui.snap = null; paint(); return; } ui.sel = null; recompute({ keepForks: true }); }
+  if (typing(e.target)) return;
+  if (e.key === 'Alt') altDown = true;
+  if (e.key === 'Shift' && !lockDir && (chain || drag?.mode === 'wallDraw') && ui.snap) {     // Shift locks the current direction
+    const from = chain ? chain.a : drag.a, v = [ui.snap.x - from[0], ui.snap.y - from[1]], L = Math.hypot(v[0], v[1]);
+    if (L > 1e-6) { lockDir = [v[0] / L, v[1] / L]; if (lastMove) (chain ? chainPreview(lastMove) : null); paint(); }
+  }
+  if (e.code === 'Space' && ui.numeric == null) { spaceDown = true; e.preventDefault(); return; }
+  const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
+  if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; doUndo(); return; }
+  if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn)].filter((id) => !entity(id).hide)); return; }
+  if (mod && k === 'd') { e.preventDefault(); run(duplicateOp(state, selIds())); return; }
+  if (mod && k === 'c') { const c = copyOf(state, selIds()); if (c) { clip = c; toast(`Copied ${what(state, selIds())}`); } return; }
+  if (mod && k === 'x') { const c = copyOf(state, selIds()); if (c) { clip = c; delSelected(); } return; }
+  if (mod && k === 'v') { e.preventDefault(); if (!clip) { toast('Nothing copied yet'); return; } const at = ui.numAt || [clip.cx + 4, clip.cy + 4]; run(pasteOp(clip, at)); return; }
+  if (mod && k === 'g') { e.preventDefault(); e.shiftKey ? ungroupSel() : groupSel(); return; }
+  if (mod) return;
+  // a number being typed
+  const nt = numericTarget();
+  if (ui.numeric != null || (nt && /^[0-9.]$/.test(e.key))) {
+    if (e.key === 'Enter') { e.preventDefault(); applyNumeric(); return; }
+    if (e.key === 'Escape') { ui.numeric = null; if (ui.numPrompt === 'Offset') ui.numPrompt = null; paint(); return; }
+    if (e.key === 'Backspace') { e.preventDefault(); ui.numeric = ui.numeric.slice(0, -1); if (!ui.numeric && ui.numPrompt !== 'Offset') ui.numeric = null; paint(); return; }
+    if (e.key.length === 1 && NUMKEY.test(e.key)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + e.key; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
+  }
+  if (e.key === 'Escape') {
+    if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; }
+    if (cancelDrag()) return;
+    if (chain) { endChain(); return; }
+    ui.cycle = null; selectIds([]); return;
+  }
   if (e.key === 'Enter' && chain) { endChain(); return; }
-  if (e.key === 'v' || e.key === 'V') setTool('select');
-  if (e.key === 'w' || e.key === 'W') setTool('wall');
-  if (e.key === 'a' || e.key === 'A') setTool('arc');
+  if (e.key === 'Tab') {      // cycle what is under the pointer
+    const c = ui.cycle; if (!c || c.list.length < 2) return;
+    e.preventDefault(); c.i = (c.i + 1) % c.list.length; const top = c.list[c.i];
+    selectIds(withGroup(top.id)); ui.hover = { x: ui.numAt?.[0] ?? 0, y: ui.numAt?.[1] ?? 0, text: `${c.i + 1} of ${c.list.length} · ${top.kind}${top.part && top.part !== 'opening' ? ' ' + top.part : ''}` }; paint(); return;
+  }
+  if (k === 'v') setTool('select');
+  if (k === 'w') setTool('wall');
+  if (k === 'a') setTool('arc');
   if (e.key === 'Delete' || e.key === 'Backspace') delSelected();
-  if (e.key === 'r' || e.key === 'R') rotateSelected();
+  if (k === 'r') rotateSelected(e.shiftKey ? -1 : 1);
+  if (k === 'm') run(mirrorOp(state, selIds(), e.shiftKey ? 'y' : 'x'), false);
+  if (k === 'e' && ui.sel && state.walls[ui.sel]) run(extendOp(state, ui.sel, e.shiftKey ? 'trim' : 'extend'), false);
+  if (k === 's' && ui.sel && state.walls[ui.sel]) { const w = state.walls[ui.sel], at = ui.numAt ? frame(w).along(ui.numAt) : null, F = frame(w); run(splitOp(state, ui.sel, at != null && at > 0.5 && at < F.L - 0.5 && closest(centerline(w), ui.numAt).d < 2 ? Math.round(at * 2) / 2 : null)); }
+  if (k === 'o' && ui.sel && state.walls[ui.sel]) { ui.numPrompt = 'Offset'; ui.numeric = ''; toast('Type the offset distance, then Enter (negative for the other side)'); paint(); }
+  if (k === 'l') toggleFlag('lock');
+  if (k === 'h') { if (e.shiftKey) showAll(); else toggleFlag('hide'); }
   if (e.key === '3') toggle3D();
-  if (e.key === 'f' && !e.metaKey) doFork();
+  if (k === 'f') doFork();
   const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-  if (arrows[e.key] && ui.sel) {
+  if (arrows[e.key] && ui.selSet.size) {
     e.preventDefault(); const [dx, dy] = arrows[e.key];
+    if (ui.selSet.size > 1) { run(moveOp(state, selIds(), dx, dy), false); return; }
     const f = state.furn[ui.sel], w = state.walls[ui.sel], od = state.doors[ui.sel] || state.wins[ui.sel];
+    if (ui.sel && locked(state, ui.sel)) { toast('Locked. Press L to unlock it.'); return; }
     if (od) {   // a door or window steps 2 in along its wall
       const kind = state.doors[ui.sel] ? 'door' : 'window', step = (dx || dy) * STEP;
       const pl = placeOn(state, od.wall, od.s + od.width / 2 + step, od.width, { skip: od.id, free: true });
@@ -654,31 +851,60 @@ window.addEventListener('keydown', (e) => {
     }
     if (f) commit({ t: 'moveFurn', id: f.id, type: f.type, x: f.x + dx, y: f.y + dy, rot: f.rot });
     if (w && isAxis(w)) { const R = slideRange(state, w.id), to = R.cur + (R.v ? dx : dy); if (to !== R.cur && to >= R.lo && to <= R.hi) commit({ t: 'moveWall', id: w.id, to }); }
-    else if (w) commit({ t: 'editWall', id: w.id, set: { x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }, label: 'Moved a wall' });
+    else if (w) run(moveOp(state, [w.id], dx, dy), false);
   }
 });
-window.addEventListener('keyup', (e) => { if (e.code === 'Space') spaceDown = false; });
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'Space') spaceDown = false;
+  if (e.key === 'Alt') altDown = false;
+  if (e.key === 'Shift' && lockDir) { lockDir = null; if (chain && lastMove) chainPreview(lastMove); paint(); }
+});
+window.addEventListener('blur', () => { altDown = false; spaceDown = false; lockDir = null; });
+function groupSel() {
+  const ids = selIds(); if (ids.length < 2) { toast('Select two or more things to group'); return; }
+  const gid = rid('g'), old = new Set(ids.map((id) => groupOf(state, id)).filter(Boolean));
+  commit({ t: 'batch', ops: [...[...old].map((id) => ({ t: 'ungroup', id })), { t: 'group', id: gid, ids }], label: `Grouped ${ids.length} items` });
+}
+function ungroupSel() { const g = new Set(selIds().map((id) => groupOf(state, id)).filter(Boolean)); if (!g.size) { toast('Nothing grouped here'); return; } commit({ t: 'batch', ops: [...g].map((id) => ({ t: 'ungroup', id })), label: 'Ungrouped' }); }
+function toggleFlag(flag) {
+  const ids = selIds(); if (!ids.length) { toast(flag === 'lock' ? 'Select something to lock' : 'Select something to hide'); return; }
+  if (flag === 'hide' && ids.some((id) => state.walls[id] || state.wins[id])) { toast('Walls and windows bound the rooms, so they can be locked but not hidden; hide furniture and doors'); return; }
+  const on = !ids.every((id) => entity(id)[flag]);
+  commit({ t: 'setFlags', ids, set: { [flag]: on }, label: `${on ? (flag === 'lock' ? 'Locked' : 'Hid') : (flag === 'lock' ? 'Unlocked' : 'Showed')} ${what(state, ids)}` });
+  if (flag === 'hide' && on) selectIds([]);
+}
+function showAll() { const ids = [...Object.values(state.furn), ...Object.values(state.doors)].filter((x) => x.hide).map((x) => x.id); if (!ids.length) { toast('Nothing is hidden'); return; } commit({ t: 'setFlags', ids, set: { hide: false }, label: `Showed ${ids.length} hidden item${ids.length > 1 ? 's' : ''}` }); }
 
 function delSelected() {
-  const id = ui.sel; if (!id) return; ui.sel = null;
-  if (state.furn[id]) commit({ t: 'delFurn', id, type: state.furn[id].type });
-  else if (state.walls[id]) commit({ t: 'delWall', id });
-  else if (state.doors[id]) commit({ t: 'delDoor', id });
-  else if (state.wins[id]) commit({ t: 'delWin', id });
+  const ids = selIds(); if (!ids.length) return;
+  const L = ids.filter((id) => locked(state, id)); if (L.length) { toast('Locked items stay. Press L to unlock them first.'); return; }
+  ui.selSet.clear();
+  const ops = ids.map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : { t: 'delWin', id });
+  commit(ops.length === 1 ? ops[0] : { t: 'batch', ops, label: `Deleted ${ids.length} items` });
 }
-function rotateSelected() {
-  const f = state.furn[ui.sel]; if (!f) return;
-  const p = A.furn.find((x) => x.f.id === f.id), cx = p.cx, cy = p.cy;
-  const s = cloneState(state); s.furn[f.id].rot = (f.rot + 1) % 4;
-  const q = analyze(s).furn.find((x) => x.f.id === f.id);
-  commit({ t: 'moveFurn', id: f.id, type: f.type, x: Math.round(f.x + cx - q.cx), y: Math.round(f.y + cy - q.cy), rot: (f.rot + 1) % 4 });
+// R turns one piece of furniture a quarter turn in place (as before); anything else turns 90 degrees about its middle
+function rotateSelected(dir = 1) {
+  const ids = selIds(); if (!ids.length) return;
+  const f = ids.length === 1 && state.furn[ids[0]];
+  if (f) {
+    if (f.lock) { toast('Locked. Press L to unlock it.'); return; }
+    const p = A.furn.find((x) => x.f.id === f.id), cx = p.cx, cy = p.cy, r = (f.rot + (dir > 0 ? 1 : 3)) % 4;
+    const s = cloneState(state); s.furn[f.id].rot = r;
+    const q = analyze(s).furn.find((x) => x.f.id === f.id);
+    commit({ t: 'moveFurn', id: f.id, type: f.type, x: Math.round(f.x + cx - q.cx), y: Math.round(f.y + cy - q.cy), rot: r });
+    return;
+  }
+  if (ids.every((id) => state.doors[id] || state.wins[id])) { toast('Doors and windows turn with their wall; click a door to flip it'); return; }
+  run(rotateOp(state, ids, dir > 0 ? -90 : 90), false);
 }
+
 function doUndo() { hist.undo(project); preview = null; recompute(); }
 function doRedo() { if (hist.redo(project)) { preview = null; recompute(); } else toast('Nothing to redo'); }
 function setTool(t) {
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
-  if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; }
-  ui.tool = t; ui.snap = null; ui.hover = null; cv.style.cursor = t === 'select' ? 'crosshair' : 'cell';
+  if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
+  if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
+  ui.tool = t; ui.snap = null; ui.hover = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }
   paint();
@@ -706,6 +932,7 @@ function renderPanel() {
   renderForks(); renderBranches();
   const el = $('sel');
   const id = ui.sel;
+  if (ui.selSet.size > 1) { multiPanel(el); return; }
   if (id && state.walls[id] && !isAxis(state.walls[id])) { el.innerHTML = wallProps(id) + `<div class="row"><button id="bDoor">Add door</button><button id="bWin">Add window</button><button id="bDelW">Delete</button></div>
       <p class="hint">Drag the wall to move it, its ends to stretch or turn it, the diamond to curve it (it snaps tangent to a joined wall). Drag the small circle in a corner to round it. Joined walls follow.</p>`;
     wireWallProps(id); $('bDelW').onclick = delSelected; $('bDoor').onclick = () => addOpening('door', id); $('bWin').onclick = () => addOpening('window', id); return; }
@@ -733,8 +960,9 @@ function renderPanel() {
         return `<li class="${st}">${esc(R.text)}: ${R.hard} in${R.soft > R.hard ? ` (comfortable ${R.soft})` : ''}<small>${esc(R.source)} · ${R.status}</small></li>`; }).join('')}</ul>
       ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
       ${p.wake ? wakePanel(p) : ''}
+      ${furnExtra(id, p)}
       <div class="row"><button id="bRot">Rotate (R)</button><button id="bDelF">Delete</button></div>`;
-    $('bRot').onclick = rotateSelected; $('bDelF').onclick = delSelected;
+    $('bRot').onclick = () => rotateSelected(1); $('bDelF').onclick = delSelected; wireFurnExtra(id, p);
     if (p.wake) {
       const f = state.furn[id];
       $('wakeT').onchange = (e) => { const [h, m] = e.target.value.split(':').map(Number); if (!isNaN(h)) commit({ t: 'setFurn', id, type: f.type, set: { wake: h * 60 + (m || 0) }, label: `Wake time set to ${clock(h * 60 + (m || 0))}` }); };
@@ -748,12 +976,13 @@ function renderPanel() {
     el.innerHTML = `<h3>Door · ${wIn} in${w && w.bulge ? ' · in a curved wall' : w && !isAxis(w) ? ' · in an angled wall' : ''}</h3>
       ${g && !g.valid ? '<ul><li class="hard">It runs into a wall that joins this one, or off the end. Drag it clear.</li></ul>' : ''}
       <div class="row"><button id="bSw">Flip swing</button><button id="bHi">Flip hinge</button></div>
+      ${openExtra(id, 'door')}
       <div class="row opts">${[24, 30, 32, 36].map((v) => `<button data-w="${v}" class="${v === wIn ? 'on' : ''}">${v} in</button>`).join('')}<button id="bDelD">Delete</button></div>
       <p class="hint">Drag the door along its wall, or onto another wall: it snaps to the middle of the clear stretch and to 2 in steps, with the distances shown. Arrow keys nudge it 2 in. Tap it to cycle the swing.${w && w.bulge ? ' The leaf is flat; the opening follows the curve, its jambs square to the wall.' : ''}</p>`;
     $('bSw').onclick = () => commit({ t: 'setDoor', id, set: { swing: -d.swing } });
     $('bHi').onclick = () => commit({ t: 'setDoor', id, set: { hinge: 1 - d.hinge } });
     el.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => resizeOpening('door', id, +b.dataset.w / CELL_IN)));
-    $('bDelD').onclick = delSelected;
+    $('bDelD').onclick = delSelected; wireOpenExtra(id, 'door');
     return;
   }
   if (id && state.wins[id]) {
@@ -766,6 +995,7 @@ function renderPanel() {
         <label>Head<input id="nH" type="number" min="24" max="${w ? wallH(w) : 96}" step="1" value="${o.head}"><em>in</em></label>
       </div>
       ${curved ? `<div class="row opts"><button id="gC" class="${o.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gF" class="${o.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>` : ''}
+      ${openExtra(id, 'window')}
       <div class="row"><button id="bDelN">Delete</button></div>
       <p class="hint">Drag the window along its wall, or onto another wall. Arrow keys nudge it 2 in.${curved ? ' Curved glass follows the wall; flat panes (36 in at most each) are cheaper to make.' : ''} ${state.shell.open ? 'A window in an outside wall gives the room its window, daylight and sun; one in an inside wall lets sight and sun through.' : 'A window in a drawn wall is glass inside the unit: it lets sight and sun through, but daylight depth still counts the shell\'s windows only.'}</p>`;
     const num = (el, f) => { el.onchange = () => { const v = parseFloat(el.value); if (!isNaN(v)) f(v); }; el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); }; };
@@ -773,7 +1003,7 @@ function renderPanel() {
     num($('nS'), (v) => commit({ t: 'setWin', id, set: { sill: Math.max(0, Math.min(o.head - 12, v)) }, label: `Window sill ${v} in` }));
     num($('nH'), (v) => commit({ t: 'setWin', id, set: { head: Math.max(o.sill + 12, Math.min(w ? wallH(w) : 96, v)) }, label: `Window head ${v} in` }));
     if (curved) { $('gC').onclick = () => commit({ t: 'setWin', id, set: { glaze: 'curved' }, label: 'Curved glass' }); $('gF').onclick = () => commit({ t: 'setWin', id, set: { glaze: 'flat' }, label: 'Flat panes' }); }
-    $('bDelN').onclick = delSelected;
+    $('bDelN').onclick = delSelected; wireOpenExtra(id, 'window');
     return;
   }
   // unit summary
@@ -843,11 +1073,122 @@ function wallProps(id) {
       <label>Curve<input id="wB" type="number" step="1" value="${Math.round((w.bulge || 0) * CELL_IN)}"><em>in</em></label>
     </div>
     <div class="row"><button id="wRL" title="Turn 15° anticlockwise about its middle">Turn −15°</button><button id="wRR" title="Turn 15° clockwise about its middle">Turn +15°</button></div>
+    ${wallExtra(id)}
     <h4>Ends</h4><ul class="ends">${[0, 1].map((e) => `<li><span>${e ? 'End' : 'Start'} · ${ENDTXT(g?.ends[e], g?.off[e], !!(w.bulge || (g?.ends[e]?.with || []).some((x) => state.walls[x]?.bulge)))}</span>${sel(e)}</li>`).join('')}</ul>`;
+}
+// ---------- inspector: the same operations for every entity ----------
+const num2 = (el, f) => { if (!el) return; el.onchange = () => f(el.value); el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); e.stopPropagation(); }; };
+const lenIn = (v) => { const r = parseLength(v); return r ? r.inches : null; };
+const btn = (id, t, title = '') => `<button id="${id}"${title ? ` title="${esc(title)}"` : ''}>${t}</button>`;
+const common = () => `<div class="row">${btn('xDup', 'Duplicate', 'Cmd+D')}${btn('xMir', 'Mirror', 'M · Shift+M top to bottom')}${btn('xLock', ui.selSet.size && [...ui.selSet].every((i) => entity(i)?.lock) ? 'Unlock' : 'Lock', 'L')}</div>`;
+function wireCommon() {
+  if ($('xDup')) $('xDup').onclick = () => run(duplicateOp(state, selIds()));
+  if ($('xMir')) $('xMir').onclick = () => run(mirrorOp(state, selIds(), 'x'), false);
+  if ($('xLock')) $('xLock').onclick = () => toggleFlag('lock');
+}
+function wallExtra(id) {
+  const w = state.walls[id], g = (A.wins || []).filter((x) => x.virtual && x.host === id), kind = w.kind || 'wall', gl = w.glass || {};
+  const L = Math.round(pathLength(centerline(w)) * CELL_IN * 8) / 8, ang = Math.round(((-Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 180) / Math.PI + 360) % 360 * 10) / 10;
+  const qty = g.length ? `<p class="muted">Glass ${g.reduce((a, x) => a + x.areaSf, 0).toFixed(1)} sf · ${g.reduce((a, x) => a + x.panesN, 0)} panel${g.reduce((a, x) => a + x.panesN, 0) === 1 ? '' : 's'}${kind === 'curtain' ? ` · ${g.reduce((a, x) => a + (x.mullions?.length || 0), 0)} mullions` : ''}${kind === 'glass' ? (gl.frame ? ` · ${gl.frame} in frame` : ' · frameless') : ''}</p>` : '';
+  return `<div class="props">
+      <label>Type<select id="wKind"><option value="wall" ${kind === 'wall' ? 'selected' : ''}>Wall</option><option value="glass" ${kind === 'glass' ? 'selected' : ''}>Glass partition</option><option value="curtain" ${kind === 'curtain' ? 'selected' : ''}>Curtain wall</option></select></label>
+      ${w.bulge ? '' : `<label>Length<input id="wLen" type="text" value="${fmtIn(L)}"></label><label>Angle<input id="wAng" type="number" step="0.5" value="${ang}"><em>°</em></label>`}
+      <label>Keep<select id="wKeep"><option value="center">centre line</option><option value="left">left face</option><option value="right">right face</option></select></label>
+      ${kind === 'glass' ? `<label>Frame<input id="gFr" type="number" min="0" max="6" step="0.25" value="${gl.frame ?? 0}"><em>in</em></label>` : ''}
+      ${kind === 'curtain' ? `<label>Mullions every<input id="gDiv" type="number" min="12" max="240" step="1" value="${gl.div ?? 60}"><em>in</em></label><label>Mullion<input id="gMw" type="number" min="1" max="12" step="0.5" value="${gl.mull ?? 2.5}"><em>in</em></label><label>Transoms at<input id="gTr" type="text" value="${(gl.transoms ?? [84]).join(', ')}"><em>in</em></label>` : ''}
+    </div>${qty}
+    <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${common()}`;
+}
+function wireWallExtra(id) {
+  const w = state.walls[id];
+  $('wKind').onchange = (e) => { const k = e.target.value, set = { kind: k === 'wall' ? undefined : k }; if (k === 'glass' && (w.thick ?? DEF_T_IN) > 2) set.thick = 0.5; if (k === 'curtain' && (w.thick ?? DEF_T_IN) < 4) set.thick = 6; if (k === 'wall' && (w.thick ?? DEF_T_IN) < 2) set.thick = DEF_T_IN; commit({ t: 'editWall', id, set, carry: false, label: k === 'wall' ? 'Made a solid wall' : k === 'glass' ? 'Made a glass partition' : 'Made a curtain wall' }); };
+  num2($('wLen'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length like 12\'6 or 150"'); run(lengthAngleOp(state, id, { inches: i }), false); });
+  num2($('wAng'), (v) => run(lengthAngleOp(state, id, { angle: parseFloat(v) }), false));
+  const gset = (k, v) => commit({ t: 'editWall', id, set: { glass: { ...(w.glass || {}), [k]: v } }, carry: false, label: 'Changed the glazing' });
+  num2($('gFr'), (v) => gset('frame', Math.max(0, +v || 0)));
+  num2($('gDiv'), (v) => gset('div', Math.max(12, +v || 60)));
+  num2($('gMw'), (v) => gset('mull', Math.max(1, +v || 2.5)));
+  num2($('gTr'), (v) => gset('transoms', String(v).split(/[ ,]+/).map(Number).filter((x) => x > 0)));
+  $('wSplit').onclick = () => run(splitOp(state, id));
+  $('wExt').onclick = () => run(extendOp(state, id, 'extend'), false);
+  $('wTrim').onclick = () => run(extendOp(state, id, 'trim'), false);
+  $('wOff').onclick = () => { ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); toast('Type the offset distance, then Enter (negative for the other side)'); paint(); };
+  wireCommon();
+}
+function furnExtra(id, p) {
+  const f = state.furn[id];
+  return `<div class="props">
+      <label>X<input id="fX" type="text" value="${fmtIn(p.fp.x * CELL_IN)}"></label><label>Y<input id="fY" type="text" value="${fmtIn(p.fp.y * CELL_IN)}"></label>
+      <label>Width<input id="fW" type="number" min="6" max="240" step="1" value="${p.win}"><em>in</em></label><label>Depth<input id="fD" type="number" min="6" max="240" step="1" value="${p.din}"><em>in</em></label>
+    </div>${f.w != null || f.d != null ? '<p class="muted">Custom size (catalogue ' + p.def.w + ' × ' + p.def.d + ' in)</p>' : ''}
+    <div class="row">${btn('fAl', 'Back onto wall', 'Turns it to face the room, backed onto the nearest wall')}${btn('fHide', 'Hide', 'H · Shift+H shows all')}</div>${common()}`;
+}
+function wireFurnExtra(id, p) {
+  const f = state.furn[id];
+  const pos = (axis, v) => { const i = lenIn(v); if (i == null) return toast('Type a position like 12\'6'); const c = Math.round(i / CELL_IN), d = c - (axis === 'x' ? p.fp.x : p.fp.y); commit({ t: 'moveFurn', id, type: f.type, x: f.x + (axis === 'x' ? d : 0), y: f.y + (axis === 'y' ? d : 0), rot: f.rot }); };
+  num2($('fX'), (v) => pos('x', v)); num2($('fY'), (v) => pos('y', v));
+  const size = (k, v) => { const n = Math.max(6, Math.min(240, Math.round(+v))); if (!n) return; const def = CATALOG[f.type], set = { [k]: n === def[k] ? undefined : n }; commit({ t: 'batch', ops: [{ t: 'delFurn', id, type: f.type }, { t: 'addFurn', ...structuredClone(f), ...set, id }], label: `${def.name} ${k === 'w' ? 'width' : 'depth'} ${n} in` }); };
+  num2($('fW'), (v) => size('w', v)); num2($('fD'), (v) => size('d', v));
+  $('fAl').onclick = () => run(alignToWallOp(state, A, id), false);
+  $('fHide').onclick = () => toggleFlag('hide');
+  wireCommon();
+}
+function openExtra(id, kind) {
+  const o = kind === 'door' ? state.doors[id] : state.wins[id], F = frame(state.walls[o.wall]), fc = stretchOf(o);
+  const a = fc ? (o.s - fc[0]) * CELL_IN : o.s * CELL_IN, b = fc ? (fc[1] - o.s - o.width) * CELL_IN : (F.L - o.s - o.width) * CELL_IN;
+  return `<div class="props"><label>From start<input id="oA" type="text" value="${fmtIn(a)}"></label><label>From end<input id="oB" type="text" value="${fmtIn(b)}"></label>
+    ${kind === 'door' ? `<label>Leaf<select id="oGl"><option value="" ${o.glass ? '' : 'selected'}>Solid</option><option value="1" ${o.glass ? 'selected' : ''}>Glass</option></select></label>` : ''}</div>
+    <p class="muted">Measured to the face of the wall or opening each side.</p>
+    <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D: the next free spot on this wall')}${kind === 'door' ? btn('xMir', 'Mirror', 'M: hinge to the other jamb') : ''}${btn('xLock', o.lock ? 'Unlock' : 'Lock', 'L')}${kind === 'door' ? btn('oHide', 'Hide', 'H') : ''}</div>`;
+}
+// the free stretch an opening sits in, face to face (without itself)
+function stretchOf(o) { const r = stretchesOf(state, o.wall, o.id).find(([a, b]) => o.s >= a - 1e-6 && o.s + o.width <= b + 1e-6); return r || null; }
+function wireOpenExtra(id, kind) {
+  const o = kind === 'door' ? state.doors[id] : state.wins[id], fc = stretchOf(o), t = kind === 'door' ? 'setDoor' : 'setWin';
+  const put = (sNew) => { const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || Math.abs(pl.s - sNew) > 1e-3) return toast('That distance doesn’t fit on this wall'); commit({ t, id, set: { s: Math.round(sNew * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` }); };
+  num2($('oA'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[0] + i / CELL_IN); });
+  num2($('oB'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[1] - o.width - i / CELL_IN); });
+  if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });
+  if ($('oHide')) $('oHide').onclick = () => toggleFlag('hide');
+  wireCommon();
+}
+function multiPanel(el) {
+  const ids = selIds(), by = { wall: [], door: [], window: [], furniture: [] };
+  for (const id of ids) by[kindOf(state, id)]?.push(id);
+  const g = new Set(ids.map((id) => groupOf(state, id)).filter(Boolean));
+  el.innerHTML = `<h3>${ids.length} selected</h3>
+    <div class="row opts">${Object.entries(by).filter(([, v]) => v.length).map(([k, v]) => `<button data-only="${k}" title="Keep only these">${v.length} ${k === 'furniture' ? 'furniture' : k + (v.length > 1 ? 's' : '')}</button>`).join('')}</div>
+    <div class="props"><label>Move X<input id="mX" type="text" placeholder="0"></label><label>Move Y<input id="mY" type="text" placeholder="0"></label><label>Turn<input id="mR" type="number" step="15" placeholder="90"><em>°</em></label></div>
+    <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D')}${btn('xMir', 'Mirror ↔', 'M')}${btn('xMirY', 'Mirror ↕', 'Shift+M')}</div>
+    <div class="row">${btn('xGrp', g.size ? 'Ungroup' : 'Group', 'Cmd+G · Cmd+Shift+G')}${btn('xLock', ids.every((i) => entity(i).lock) ? 'Unlock' : 'Lock', 'L')}${by.wall.length ? btn('xCon', 'Connected walls', 'Add every wall joined to these') : ''}${btn('xDel', 'Delete')}</div>
+    <p class="hint">Drag any of them to move them all (they snap like a drawing). Type a distance while dragging, then Enter. Shift+click adds or removes; drag on empty floor to box-select (rightward: wholly inside; leftward: touching). Tab cycles overlapping things.</p>`;
+  el.querySelectorAll('[data-only]').forEach((b) => (b.onclick = () => selectIds(by[b.dataset.only])));
+  const mv = () => { const x = $('mX').value ? lenIn($('mX').value) : 0, y = $('mY').value ? lenIn($('mY').value) : 0; if (x == null || y == null) return toast('Type distances like 4\'6'); if (x || y) run(moveOp(state, ids, x / CELL_IN, y / CELL_IN), false); };
+  num2($('mX'), mv); num2($('mY'), mv);
+  num2($('mR'), (v) => { const d = parseFloat(v); if (d) run(rotateOp(state, ids, -d), false); });
+  $('xMirY').onclick = () => run(mirrorOp(state, ids, 'y'), false);
+  $('xGrp').onclick = () => (g.size ? ungroupSel() : groupSel());
+  if ($('xCon')) $('xCon').onclick = () => selectIds(connectedWalls(by.wall), 'add');
+  $('xDel').onclick = delSelected;
+  wireCommon();
+}
+// every wall joined to these, end to end or into their bodies, as far as the joins go
+function connectedWalls(start) {
+  const seen = new Set(start), todo = [...start];
+  while (todo.length) {
+    const id = todo.pop(), w = state.walls[id]; if (!w) continue;
+    for (const o of Object.values(state.walls)) {
+      if (seen.has(o.id)) continue;
+      const P = centerline(w), Q = centerline(o);
+      const touch = [[o.x1, o.y1], [o.x2, o.y2]].some((p) => closest(P, p).d < wallT(w) / 2 + JOIN_EPS) || [[w.x1, w.y1], [w.x2, w.y2]].some((p) => closest(Q, p).d < wallT(o) / 2 + JOIN_EPS);
+      if (touch) { seen.add(o.id); todo.push(o.id); }
+    }
+  }
+  return [...seen];
 }
 function wireWallProps(id) {
   const w = state.walls[id], num = (el, f) => { el.onchange = () => { const v = parseFloat(el.value); if (!isNaN(v)) f(v); }; el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); }; };
-  num($('wT'), (v) => commit({ t: 'editWall', id, set: { thick: Math.max(2, Math.min(24, v)) }, label: `Wall thickness ${v} in` }));
+  num($('wT'), (v) => run(thickOp(state, id, v, $('wKeep')?.value || 'center'), false));
   num($('wH'), (v) => commit({ t: 'editWall', id, set: { height: Math.max(12, Math.min(240, v)) }, label: `Wall height ${v} in` }));
   num($('wB'), (v) => { const L = dist([w.x1, w.y1], [w.x2, w.y2]), b = Math.max(-L / 2, Math.min(L / 2, v / CELL_IN)); commit({ t: 'editWall', id, set: { bulge: b }, label: b ? 'Curved a wall' : 'Straightened a wall' }); });
   const turn = (deg) => {
@@ -857,6 +1198,7 @@ function wireWallProps(id) {
     commit({ t: 'editWall', id, set: { x1, y1, x2, y2 }, label: `Turned a wall ${deg > 0 ? '+' : ''}${deg}°` });
   };
   $('wRL').onclick = () => turn(-15); $('wRR').onclick = () => turn(15);
+  wireWallExtra(id);
   document.querySelectorAll('#sel [data-end]').forEach((s) => (s.onchange = () => {
     const j = [...(w.join || ['auto', 'auto'])]; j[+s.dataset.end] = s.value;
     commit({ t: 'editWall', id, set: { join: j }, carry: false, label: `${+s.dataset.end ? 'End' : 'Start'} join: ${s.value}` });
@@ -1046,4 +1388,5 @@ recompute(); fit(); paint();
   $('startGo').onclick = go;
   $('startQ').onkeydown = (e) => { if (e.key === 'Enter') go(); e.stopPropagation(); };
 }
-window.__rg = { get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint };
+window.__rg = { get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
+  toScreen: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + view.ox + x * view.scale, r.top + view.oy + y * view.scale]; } };

@@ -39,8 +39,11 @@ export const CATALOG = {
 // Footprint and zones of a placed piece, in grid cells.
 export function place(f) {
   const def = CATALOG[f.type];
-  const Wc = cellsFor(def.w), Dc = cellsFor(def.d), r = ((f.rot % 4) + 4) % 4;
-  const T = (px, py) => r === 0 ? [px, py] : r === 1 ? [Dc - py, px] : r === 2 ? [Wc - px, Dc - py] : [py, Wc - px];
+  // a piece can be resized (f.w, f.d in inches) and mirrored (f.flip: its own left and right swap)
+  const Win = f.w ?? def.w, Din = f.d ?? def.d;
+  const Wc = cellsFor(Win), Dc = cellsFor(Din), r = ((f.rot % 4) + 4) % 4;
+  const T0 = (px, py) => r === 0 ? [px, py] : r === 1 ? [Dc - py, px] : r === 2 ? [Wc - px, Dc - py] : [py, Wc - px];
+  const T = f.flip ? (px, py) => T0(Wc - px, py) : T0;
   const toWorld = (x, y, w, h) => {
     const [ax, ay] = T(x, y), [bx, by] = T(x + w, y + h);
     return { x: f.x + Math.min(ax, bx), y: f.y + Math.min(ay, by), w: Math.abs(bx - ax), h: Math.abs(by - ay) };
@@ -55,7 +58,7 @@ export function place(f) {
       soft: sc > hc ? toWorld(...local(z.side, sc)) : null };
   });
   // true-size drawing rectangle (inches -> cells), anchored like the footprint
-  const tw = def.w / 6, td = def.d / 6;
+  const tw = Win / 6, td = Din / 6;
   const draw = r % 2 ? { x: fp.x, y: fp.y, w: td, h: tw } : { x: fp.x, y: fp.y, w: tw, h: td };
   // a bed knows where the sleeper's face is when sitting up, and which way they look
   let face = null;
@@ -63,5 +66,5 @@ export function place(f) {
     const [fx, fy] = T(Wc / 2, 3), [ox, oy] = T(0, 0), [gx, gy] = T(0, 1);
     face = { x: f.x + fx, y: f.y + fy, gx: gx - ox, gy: gy - oy };
   }
-  return { def, fp, zones, draw, rot: r, face, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
+  return { def, fp, zones, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
 }

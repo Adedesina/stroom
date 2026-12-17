@@ -3,8 +3,8 @@
 import { RULES, CELL_FT, cellsFor } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { isAxis, centerline, solveWalls, pathLength, closest, wallT, shellWalls, JOIN_EPS } from './walls.js';
-import { openingGeom, doorShape, facetPiece, polyHitsRect } from './openings.js';
+import { isAxis, centerline, solveWalls, pathLength, closest, wallT, wallH, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 
 // ---------- doors ----------
@@ -20,6 +20,41 @@ export function entryDoor(s) {
 // doors and windows on any wall (openings.js); null if the host wall is gone
 export const doorGeom = (s, d) => openingGeom(s, d, 'door');
 export const winGeom = (s, d) => openingGeom(s, d, 'window');
+
+// Glazed walls (2026-12-17). A wall of kind 'glass' (a glass partition, framed or frameless, a shower screen) or
+// 'curtain' (a curtain wall: mullions at a set spacing, transoms at set heights) is glass from face to face, around
+// any doors in it. It is still a wall: it bounds rooms, hosts doors and joins like any other; the analysis reads its
+// glass as windows (sight and sun pass, an outside one gives daylight). Settings live on the wall: glass =
+// { frame (in, 0 = frameless), div (in, curtain mullion spacing), transoms ([in above the floor]), mull (in, mullion width) }.
+export function glazing(s) {
+  const out = [];
+  for (const w of Object.values(s.walls)) {
+    if (w.kind !== 'glass' && w.kind !== 'curtain') continue;
+    const gl = w.glass || {}, curtain = w.kind === 'curtain', F = frame(w);
+    for (const [a, b] of stretches(s, w.id)) {
+      const o = { id: `gl:${w.id}:${Math.round(a * 1000)}`, wall: w.id, s: a, width: b - a, sill: 0, head: wallH(w), glaze: curtain ? 'flat' : (gl.glaze || 'curved') };
+      const g = winGeom(s, o); if (!g) continue;
+      g.virtual = true; g.host = w.id; g.kindOf = w.kind;
+      const frameIn = curtain ? (gl.mull ?? 2.5) : (gl.frame ?? 0);
+      // mullions: the ends of the glass (a frame or a curtain wall), and every 'div' along a curtain wall
+      const at = [];
+      if (frameIn > 0) at.push(a, b);
+      if (curtain) { const div = Math.max(12, gl.div ?? 60) / CELL_IN, n = Math.max(1, Math.round((b - a) / div)); for (let i = 1; i < n; i++) at.push(a + ((b - a) * i) / n); }
+      at.sort((x, y) => x - y);
+      if (at.length) { g.mullions = at.map((u) => F.at(u).p); g.mullT = at.map((u) => F.at(u).t); g.mullW = frameIn / CELL_IN; }
+      if (curtain) {
+        const cuts = [a, ...at.filter((u) => u > a + 1e-6 && u < b - 1e-6), b];
+        g.panes = cuts.slice(1).map((u, i) => [F.at(cuts[i]).p, F.at(u).p]);
+        g.transoms = (gl.transoms ?? [84]).filter((h) => h > 0 && h < wallH(w));
+      }
+      g.frameIn = frameIn;
+      g.panesN = (g.panes?.length || 1) * ((g.transoms?.length || 0) + 1);
+      g.areaSf = ((b - a) * CELL_IN * wallH(w)) / 144;
+      out.push(g);
+    }
+  }
+  return out;
+}
 
 // ---------- helpers ----------
 function prefix2(cols, rows, get, ox = 0, oy = 0) {
@@ -126,6 +161,7 @@ export function analyze(s, opts = {}) {
   for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
   const wins = [];
   for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
+  wins.push(...glazing(s));
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
   const force = (k, arr) => { arr[k] = 2; };
@@ -208,10 +244,20 @@ export function analyze(s, opts = {}) {
   const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 ? 1 : 0), ox, oy);
 
   // ---- room tags ----
-  const has = (rm, tag) => rm.furn.some((p) => p.def.tag === tag);
+  // A small room entered through a door in a glass partition (a shower enclosure, a glazed WC) belongs to the room
+  // it opens into: its fixtures count for that room's name (a bath with a glass shower is a full bath).
+  const encl = new Map();
+  for (const g of doors) if (g.valid && !g.entry && s.walls[g.wall]?.kind === 'glass') across(g, (ra, rb) => {
+    if (ra < 0 || rb < 0 || ra === rb) return;
+    const [a, b] = rooms[ra].area <= rooms[rb].area ? [ra, rb] : [rb, ra];
+    if (rooms[a].area <= 40) encl.set(a, b);
+  });
+  const own = (rm, tag) => rm.furn.some((p) => p.def.tag === tag);
+  const has = (rm, tag) => own(rm, tag) || [...encl].some(([a, b]) => b === rm.id && own(rooms[a], tag));
   for (const rm of rooms) {
     let tag;
-    if (has(rm, 'toilet')) tag = has(rm, 'shower') || has(rm, 'tub') ? 'Bath' : 'Half bath';
+    if (encl.has(rm.id)) tag = own(rm, 'shower') || own(rm, 'tub') || has(rooms[encl.get(rm.id)], 'toilet') ? 'Shower' : 'Enclosure';
+    else if (has(rm, 'toilet')) tag = has(rm, 'shower') || has(rm, 'tub') || [...encl.values()].includes(rm.id) ? 'Bath' : 'Half bath';
     else if (has(rm, 'bed')) tag = 'Bedroom';
     else if (has(rm, 'kitchen')) tag = has(rm, 'sofa') ? 'Living + kitchen' : has(rm, 'dining') ? 'Kitchen + dining' : 'Kitchen';
     else if (has(rm, 'sofa')) tag = has(rm, 'dining') ? 'Living + dining' : 'Living';

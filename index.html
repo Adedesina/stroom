@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="plan" aria-label="The plan. Swipe across a room to split it, drag walls and furniture."></canvas>
+  <canvas id="plan" aria-label="The plan. Click to select, drag on empty floor to box-select, drag walls, openings and furniture to move them."></canvas>
   <div id="view3d" hidden></div>
 
   <header class="float tl">
@@ -40,8 +40,8 @@
   </div>
 
   <div class="float tools" role="toolbar" aria-label="Tools">
-    <button class="ic tool on" data-tool="select" title="Select and move (V). Swipe across a room to split it." aria-label="Select"><svg viewBox="0 0 20 20"><path d="M5 3l10 6-4.5 1.5L8.5 15z"/></svg><kbd>V</kbd></button>
-    <button class="ic tool" data-tool="wall" title="Draw a wall (W). Click, click, click to chain walls; Esc, Enter or a double-click ends. Or drag for one wall. Snaps to ends, onto walls, 15° angles and the grid. Shift: no angle snap." aria-label="Wall"><svg viewBox="0 0 20 20"><path d="M3 15L15 3"/><path d="M5 17L17 5"/></svg><kbd>W</kbd></button>
+    <button class="ic tool on" data-tool="select" title="Select and move (V). Click, Shift+click to add, drag on empty floor to box-select, Tab cycles overlapping things." aria-label="Select"><svg viewBox="0 0 20 20"><path d="M5 3l10 6-4.5 1.5L8.5 15z"/></svg><kbd>V</kbd></button>
+    <button class="ic tool" data-tool="wall" title="Draw a wall (W). Click, click, click to chain walls; Esc, Enter or a double-click ends. Or drag for one wall. Snaps to ends, midpoints, crossings, centres, onto walls, square and parallel to walls, lined up with points you rest on, 15° angles and the grid. Type a length and Enter (12'6, 150&quot;, 3.2m, 10&lt;45). Shift locks the direction; Alt turns snapping off." aria-label="Wall"><svg viewBox="0 0 20 20"><path d="M3 15L15 3"/><path d="M5 17L17 5"/></svg><kbd>W</kbd></button>
     <button class="ic tool" data-tool="arc" title="Draw a curved wall (A). Started from a wall end it leaves tangent, with no kink; press A mid-chain for a tangent arc. Drag the diamond afterwards to change the curve." aria-label="Curved wall"><svg viewBox="0 0 20 20"><path d="M3 16C3 8 8 3 16 3"/><path d="M6 17C6 10 10 6 17 6"/></svg><kbd>A</kbd></button>
   </div>
 
@@ -72,7 +72,7 @@
 
   <div class="help lbl mut">
     <span id="shellTag" class="shellTag"></span>
-    W wall, A curved wall: click, click to chain, Esc ends · drag an end to stretch · double-click a wall for a door, Alt for a window · drag doors along walls · R rotate · space-drag to pan
+    W wall, A arc: click, click, or type a length + Enter · Shift locks, Alt snaps off · box-select, Tab cycles · ⌘D M R S E O L · double-click a wall: door, Alt: window
   </div>
   <div id="toast" class="toast"></div>
   <div id="start" class="float glass start" hidden>

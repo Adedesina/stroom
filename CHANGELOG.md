@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.7 · 2026-12-17 · editor baseline
+- One inference engine for every tool that places a point. It snaps to wall ends, midpoints, crossings and curve centres; draws square or parallel to any straight wall; lines up with points you rest the pointer on (a small plus marks them, dashed guides run through them); keeps equal lengths; and lands exactly where a direction meets a guide or a wall. Tolerances are screen pixels, so it feels the same at every zoom.
+- Type while drawing: a length, then Enter (12, 12'6, 150", 3.2m; 10<45 adds an angle). Shift locks the direction, Alt turns snapping off for a free point.
+- Selection works like a drafting tool: Shift+click adds or removes, drag on empty floor for a box (rightward = wholly inside, leftward = touching), Tab cycles overlapping things, Cmd+A selects all, Esc clears. The select tool no longer draws walls (draw wall to wall to split a room).
+- A door is picked by its opening, its leaf or its swing (a click on the swing selects without flipping); a window by its symbol. Thin things get a few pixels of reach, big things don't grow.
+- Every element has the same operations: move (drag, arrows, or a typed distance while dragging), turn, mirror (M), duplicate (Cmd+D), copy and paste, group (Cmd+G), lock (L), hide furniture and doors (H), delete, undo and redo. Several things move, turn and mirror together; walls joined to them stretch to follow.
+- Walls: split (S), extend and trim to the next wall (E, Shift+E), parallel offset by a typed distance (O), exact length and angle, and a new thickness that keeps the centre line or either face.
+- Doors and windows: placed by typed distance from either jamb, duplicated to the next free spot, mirrored (a door's hinge), glass door leaves. An angled or curved wall moved whole carries its openings.
+- Glazing: any wall can be a glass partition (framed or frameless, down to 1/4 in) or a curtain wall (mullion spacing, mullion size, transoms). Glass bounds rooms, hosts doors, lets sight and sun through, gives daylight on the outside, and shows its area and panel count. A small room entered through a glass door (a shower) counts as part of the room it opens into.
+- Furniture: typed position, custom width and depth, mirror, back onto the nearest wall.
+- Esc cancels any drag or drawing and puts the model back; using a field in the inspector no longer keeps the keyboard from the plan.
+- Touch: tap, drag, draw, and pinch or two-finger pan on a touch screen.
+- Tests: tests/e2e/run.py drives the app in Chrome with a real pointer, keys and touch (32 tests: the brief's 30 acceptance tests, the earlier test pages, performance). Audit and results: docs/editor/.
+
 ## v0.6 · 2026-12-17 · real sites
 - No more template building. Every project starts on a real site: find the lot first, then draw the building on it. The made-up test shell and the sample layout are gone from the app (they remain only in the labelled test pages).
 - The walls you draw are the building: rooms are what they enclose, outside is outside, and a door in an outside wall is the entry. A window in an outside wall gives its room a window, daylight and sun.

@@ -1,0 +1,300 @@
+{
+ "run": "2026-12-17 14:47",
+ "browser": "Google Chrome (Playwright, headless)",
+ "results": [
+  {
+   "id": "S01",
+   "test": "Draw four walls forming a rectangle away from the grid",
+   "required": "Exact closure without eyeballing",
+   "pass": true,
+   "detail": "4 walls=True, every end meets the next exactly=True, rooms=1, start kept off-grid=(3.37, 2.610001), 3rd corner inferred as \"Perpendicular \u00b7 aligned \u00b7 180\u00b0 \u00b7 12\u2032\"",
+   "shot": "docs/editor/shots/S01_rectangle.png",
+   "secs": 11.2
+  },
+  {
+   "id": "S02",
+   "test": "Draw a wall perpendicular to an angled wall",
+   "required": "Correct perpendicular inference",
+   "pass": true,
+   "detail": "cos(angle between)=8.33e-09, starts at the midpoint=True, label \"Perpendicular \u00b7 300\u00b0 \u00b7 5\u2032\"",
+   "shot": "docs/editor/shots/S02_perpendicular.png",
+   "secs": 12.2
+  },
+  {
+   "id": "S03",
+   "test": "Align a new endpoint with a previously established point",
+   "required": "Temporary alignment guide appears",
+   "pass": true,
+   "detail": "guide shown=True, kind=track, end x=10 (acquired point x=10)",
+   "shot": "docs/editor/shots/S03_alignment_guide.png",
+   "secs": 4.1
+  },
+  {
+   "id": "S04",
+   "test": "Draw parallel walls at a specified distance",
+   "required": "Exact offset and alignment",
+   "pass": true,
+   "detail": "offset 90.0000 in and 90.0000 in at both ends (asked 90), ends square across=True",
+   "shot": "docs/editor/shots/S04_offset.png",
+   "secs": 2.0
+  },
+  {
+   "id": "S05",
+   "test": "Disable snapping temporarily",
+   "required": "Unrestricted precise placement",
+   "pass": true,
+   "detail": "with Alt: kind=free, end (17.37, 6.81) = pointer (17.370000, 6.810000); start still snapped to the end",
+   "shot": "docs/editor/shots/S05_snap_off.png",
+   "secs": 1.9
+  },
+  {
+   "id": "I01",
+   "test": "Click a door swing symbol",
+   "required": "Door becomes selectable",
+   "pass": true,
+   "detail": "selected=['d1'], swing unchanged=True",
+   "shot": "docs/editor/shots/I01_door_swing.png",
+   "secs": 2.1
+  },
+  {
+   "id": "I02",
+   "test": "Click a window symbol",
+   "required": "Window becomes selectable",
+   "pass": true,
+   "detail": "selected=['n1']",
+   "shot": "docs/editor/shots/I02_window.png",
+   "secs": 1.9
+  },
+  {
+   "id": "I03",
+   "test": "Drag across empty space in selection mode",
+   "required": "Selection rectangle appears, not a wall",
+   "pass": true,
+   "detail": "box shown=True, walls before/after=4/4, selected=['f1']",
+   "shot": "docs/editor/shots/I03_box.png",
+   "secs": 2.0
+  },
+  {
+   "id": "I04",
+   "test": "Select multiple architectural entities",
+   "required": "All selected entities remain highlighted",
+   "pass": true,
+   "detail": "selection=['d1', 'f1', 'n1', 'rE'], kept after moving away=True",
+   "shot": "docs/editor/shots/I04_multi.png",
+   "secs": 3.0
+  },
+  {
+   "id": "I05",
+   "test": "Select overlapping objects",
+   "required": "Candidate cycling resolves selection",
+   "pass": true,
+   "detail": "first pick=['f1'], Tab=['rE'], Tab=['f1']",
+   "shot": "docs/editor/shots/I05_cycle.png",
+   "secs": 10.1
+  },
+  {
+   "id": "I06",
+   "test": "Drag an existing control point",
+   "required": "Geometry edits without activating drawing",
+   "pass": true,
+   "detail": "end at (35.739256, -9.576305) = the inference shown (15\u00b0 \u00b7 18\u2032-6\u2033), joined wall followed, walls=4, tool=select, no drawing started",
+   "shot": "docs/editor/shots/I06_handle.png",
+   "secs": 4.2
+  },
+  {
+   "id": "I07",
+   "test": "Press Escape during drawing",
+   "required": "Uncommitted operation cancels",
+   "pass": true,
+   "detail": "preview while drawing=True, walls 4->4 after Esc, furniture back at (6, 6) after Esc mid-drag",
+   "shot": "docs/editor/shots/I07_escape.png",
+   "secs": 2.2
+  },
+  {
+   "id": "I08",
+   "test": "Enter a numeric dimension and press Enter",
+   "required": "Value applies correctly",
+   "pass": true,
+   "detail": "first wall 150.0000 in (typed 12'6 = 150), second 96.0000 in (typed 8 = 96), directions from the pointer",
+   "shot": "docs/editor/shots/I08_typing.png",
+   "secs": 2.4
+  },
+  {
+   "id": "O01",
+   "test": "Drag an existing door along its wall",
+   "required": "Door and opening move together",
+   "pass": true,
+   "detail": "s 10 -> 22.041667; the cut moved with it; wall solid again where the door was=True",
+   "shot": "docs/editor/shots/O01_door_drag.png",
+   "secs": 1.6
+  },
+  {
+   "id": "O02",
+   "test": "Drag an existing window",
+   "required": "Previous opening closes correctly",
+   "pass": true,
+   "detail": "s 20 -> 6.041667; old place is wall again=True",
+   "shot": "docs/editor/shots/O02_window_drag.png",
+   "secs": 1.6
+  },
+  {
+   "id": "O03",
+   "test": "Rehost an opening to another wall",
+   "required": "Valid host relationship is established",
+   "pass": true,
+   "detail": "host rN -> rE, valid=True",
+   "shot": "docs/editor/shots/O03_rehost.png",
+   "secs": 2.0
+  },
+  {
+   "id": "O04",
+   "test": "Move a curved host wall",
+   "required": "Openings regenerate correctly",
+   "pass": true,
+   "detail": "wall moved by (6, 6)=True; window still hosted at s=14, valid=True, moved with it=True",
+   "shot": "docs/editor/shots/O04_curved_host.png",
+   "secs": 2.3
+  },
+  {
+   "id": "O05",
+   "test": "Delete a door",
+   "required": "Wall geometry is restored",
+   "pass": true,
+   "detail": "door gone=True, wall solid where it was=True",
+   "shot": "docs/editor/shots/O05_delete_door.png",
+   "secs": 1.8
+  },
+  {
+   "id": "F01",
+   "test": "Rotate furniture using R",
+   "required": "Existing behavior remains functional",
+   "pass": true,
+   "detail": "rot 0 -> 1, centre (29, 17) -> (29, 17)",
+   "shot": "docs/editor/shots/F01_rotate.png",
+   "secs": 1.8
+  },
+  {
+   "id": "F02",
+   "test": "Flip a supported architectural entity",
+   "required": "Existing one-click behavior remains functional",
+   "pass": true,
+   "detail": "swing/hinge 1,0 -> 1,1 in one click",
+   "shot": "docs/editor/shots/F02_flip.png",
+   "secs": 1.8
+  },
+  {
+   "id": "F03",
+   "test": "Duplicate and move furniture",
+   "required": "Independent valid entity is created",
+   "pass": true,
+   "detail": "copy f5mqp8z moved to (6, 8); original stayed (22, 14); copy problems=[]",
+   "shot": "docs/editor/shots/F03_duplicate.png",
+   "secs": 2.8
+  },
+  {
+   "id": "G01",
+   "test": "Join straight and curved walls",
+   "required": "Geometrically clean junction",
+   "pass": true,
+   "detail": "walls=2, curved=1, overlap area=1.78e-14 sq cells, joins=1",
+   "shot": "docs/editor/shots/G01_straight_curve.png",
+   "secs": 2.3
+  },
+  {
+   "id": "G02",
+   "test": "Join two curved walls",
+   "required": "Valid junction without unintended overlaps",
+   "pass": true,
+   "detail": "2 curved walls=True, shared end, overlap area=1.07e-14",
+   "shot": "docs/editor/shots/G02_two_curves.png",
+   "secs": 2.4
+  },
+  {
+   "id": "G03",
+   "test": "Draw a glazed shower enclosure",
+   "required": "Valid editable glazing geometry",
+   "pass": true,
+   "detail": "glass walls=['glass', 'glass'], glass door=True, glazing panels=3 (all valid), frame 1 in on side panel, rooms=['Bath', 'Shower']",
+   "shot": "docs/editor/shots/G03_shower.png",
+   "secs": 2.7
+  },
+  {
+   "id": "G04",
+   "test": "Construct a curtain wall",
+   "required": "Editable mullions and panels",
+   "pass": true,
+   "detail": "mullions 5 at 60 in -> 6 at 48 in; panels with transoms at 36 and 84 in = 15; 3D mullion and transom pieces=16",
+   "shot": [
+    "docs/editor/shots/G04_curtain_plan.png",
+    "docs/editor/shots/G04_curtain_3d.png"
+   ],
+   "secs": 5.7
+  },
+  {
+   "id": "R01",
+   "test": "Undo and redo each supported command",
+   "required": "Correct geometry and data restore",
+   "pass": true,
+   "detail": "draw wall: ok; move furniture: ok; rotate furniture (R): ok; mirror furniture (M): ok; duplicate (Cmd+D): ok; flip door (click): ok; move door (drag): ok; move window (drag): ok; split wall (S): ok; offset wall (O): ok; group (Cmd+G): ok; lock (L): ok; glass wall (inspector): ok; delete (Delete): ok",
+   "shot": "docs/editor/shots/R01_undo_redo.png",
+   "secs": 5.2
+  },
+  {
+   "id": "R02",
+   "test": "Save and reopen a modified project",
+   "required": "All relationships persist",
+   "pass": true,
+   "detail": "identical after reload=True; window hosted on rE; curtain wall kept; groups=1",
+   "shot": "docs/editor/shots/R02_reopen.png",
+   "secs": 2.7
+  },
+  {
+   "id": "R03",
+   "test": "Switch between 2D and 3D",
+   "required": "Representations remain synchronized",
+   "pass": true,
+   "detail": "3D shown=True, curtain wall pieces in 3D=8, furniture footprint in the scene=[[4, 6]]",
+   "shot": [
+    "docs/editor/shots/R03_3d_before.png",
+    "docs/editor/shots/R03_3d_after.png"
+   ],
+   "secs": 5.0
+  },
+  {
+   "id": "R04",
+   "test": "Resize the browser viewport",
+   "required": "No inaccessible or overlapping toolbars",
+   "pass": true,
+   "detail": "1920x1080: inside=True, overlaps=none; 1440x900: inside=True, overlaps=none; 1280x720: inside=True, overlaps=none; 1120x700: inside=True, overlaps=none",
+   "shot": "docs/editor/shots/R04_1120x700.png",
+   "secs": 2.7
+  },
+  {
+   "id": "R05",
+   "test": "Test mobile touch interaction",
+   "required": "Selection, drawing and navigation remain usable",
+   "pass": true,
+   "detail": "tap selects=['f1'], one-finger drag moved the sofa to (26, 18), taps drew 1 wall, pinch zoom 12.0 -> 35.0 px/cell",
+   "shot": "docs/editor/shots/R05_touch.png",
+   "secs": 2.1
+  },
+  {
+   "id": "X01",
+   "test": "Regression: wall/geometry/site test pages still pass",
+   "required": "All earlier geometry tests pass",
+   "pass": true,
+   "detail": "tests.html: 33 passing lines, 0 failing; tests-walls.html: 141 passing lines, 0 failing; tests-site.html: 45 passing lines, 0 failing",
+   "shot": null,
+   "secs": 4.3
+  },
+  {
+   "id": "X02",
+   "test": "Performance: inference and preview on a large plan",
+   "required": "Pointer feedback well under a frame",
+   "pass": true,
+   "detail": "480 walls: inference 0.26 ms per pointer position; drawing preview (solve + analyse + paint) median 5.0 ms per move",
+   "shot": null,
+   "secs": 1.2
+  }
+ ]
+}

@@ -33,6 +33,13 @@ export function wallPrisms(geo, cut = false) {
       const sill = (o.sill ?? SILL * 12) / 12, head = Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
       const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[DOOR_H, g.h / 12, 'head']];
       for (const [a, b, part] of pieces) { const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }
+      // curtain wall mullions and frames (full height, square to the wall), and transoms along each pane
+      const quad = (p, t, along, across) => { const n = [-t[1], t[0]]; return [[p[0] - t[0] * along - n[0] * across, p[1] - t[1] * along - n[1] * across], [p[0] + t[0] * along - n[0] * across, p[1] + t[1] * along - n[1] * across], [p[0] + t[0] * along + n[0] * across, p[1] + t[1] * along + n[1] * across], [p[0] - t[0] * along + n[0] * across, p[1] - t[1] * along + n[1] * across]]; };
+      if (o.mullions) o.mullions.forEach((p, i) => { const mw = Math.max(o.mullW || 0, 0.15) / 2; out.push({ id: g.id, part: 'mull', rings: [quad(p, o.mullT[i], mw, g.t / 2)], y0: 0, y1: top, kind: 'mull' }); });
+      if (o.transoms && o.panes) for (const h of o.transoms) for (const [a, b] of o.panes) {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-6) continue; const t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        const y = h / 12, hw = Math.max(o.mullW || 0.2, 0.15) * 0.25; if (y < top) out.push({ id: g.id, part: 'mull', rings: [quad(m, t, L / 2, g.t * 0.35)], y0: y - hw, y1: Math.min(top, y + hw), kind: 'mull' });
+      }
     }
   }
   return out;
@@ -120,7 +127,7 @@ export function create3D(el) {
     group = new THREE.Group(); scene.add(group);
     const W = A.W, H = A.H;
     const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, side: THREE.DoubleSide, ...o });
-    const wallM = mat(0xf2f0ea), selM = mat(0xd9d8d3), glassM = mat(0xd8dcde, { transparent: true, opacity: 0.35 }), furnM = mat(0xffffff), wetM = mat(0xe9e8e4);
+    const wallM = mat(0xf2f0ea), selM = mat(0xd9d8d3), mullM = mat(0x55564f), glassM = mat(0xd8dcde, { transparent: true, opacity: 0.35 }), furnM = mat(0xffffff), wetM = mat(0xe9e8e4);
     const box = (x, z, w, d, y0, y1, m) => {
       if (w <= 0 || d <= 0 || y1 <= y0) return;
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, d), m); b.position.set(x + w / 2, (y0 + y1) / 2, z + d / 2); group.add(b);
@@ -139,11 +146,12 @@ export function create3D(el) {
     }
     // walls: the solved outlines, extruded
     const prisms = wallPrisms(A.geo, cut);
-    for (const pr of prisms) for (const g of prismGeometry(pr)) group.add(new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.id === sel ? selM : wallM));
+    for (const pr of prisms) for (const g of prismGeometry(pr)) group.add(new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : (sel instanceof Set ? sel.has(pr.id) : pr.id === sel) ? selM : wallM));
     const pos = wallEdges(A.geo, prisms).flatMap(([x0, y0, z0, x1, y1, z1]) => [x0 * FT, y0, z0 * FT, x1 * FT, y1, z1 * FT]);
     const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     group.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x55564f })));
     for (const p of A.furn) {
+      if (p.f.hide) continue;
       const R = p.draw; box(R.x * FT, R.y * FT, R.w * FT, R.h * FT, 0, p.def.h / 12, p.def.wet ? wetM : furnM);
     }
     if (G) addSite(G, mat);
