@@ -555,10 +555,11 @@ def r03(app):
 @test('R04', 'Resize the browser viewport', 'No inaccessible or overlapping toolbars')
 def r04(app):
     app.reset(furnished())
+    app.p.click('#lvAdd'); app.p.click('#lvAdd')      # three levels in the stack
     res = []
     for w, h in [(1920, 1080), (1440, 900), (1280, 720), (1120, 700)]:
         app.p.set_viewport_size({'width': w, 'height': h}); app.p.wait_for_timeout(200)
-        boxes = app.ev('''(() => { const out = {}; for (const [k, sel] of Object.entries({ tools: ".tools", time: ".time", panel: ".panel, #sel", tray: "#tray", top: ".tc", help: ".help" })) { const el = document.querySelector(sel); if (!el) continue; const r = el.closest(".float") && k !== "help" ? el.closest(".float").getBoundingClientRect() : el.getBoundingClientRect(); if (r.width) out[k] = [r.left, r.top, r.right, r.bottom]; } return out; })()''')
+        boxes = app.ev('''(() => { const out = {}; for (const [k, sel] of Object.entries({ tools: ".tools", time: ".time", panel: ".panel, #sel", tray: "#tray", top: ".tc", help: ".help", levels: "#levels" })) { const el = document.querySelector(sel); if (!el) continue; const r = el.closest(".float") && k !== "help" ? el.closest(".float").getBoundingClientRect() : el.getBoundingClientRect(); if (r.width) out[k] = [r.left, r.top, r.right, r.bottom]; } return out; })()''')
         inside = all(b[0] >= -1 and b[1] >= -1 and b[2] <= w + 1 and b[3] <= h + 1 for b in boxes.values())
         ks = list(boxes); over = []
         for i in range(len(ks)):
@@ -604,6 +605,207 @@ def r05(app):
 
 
 # ---------- regression: earlier owner reports ----------
+# ---------- L: levels and slabs (v0.8) ----------
+def house():
+    """test data: a 30 x 20 ft box split by an inside wall, a front door and a window (not a real building)"""
+    return room(0, 0, 60, 40) + [
+        {'t': 'addWall', 'id': 'mid', 'x1': 30, 'y1': 0, 'x2': 30, 'y2': 40},
+        {'t': 'addDoor', 'id': 'd1', 'wall': 'rS', 's': 10, 'width': 6, 'swing': 1, 'hinge': 0},
+        {'t': 'addDoor', 'id': 'd2', 'wall': 'mid', 's': 10, 'width': 6, 'swing': 1, 'hinge': 0},
+        {'t': 'addWin', 'id': 'n1', 'wall': 'rN', 's': 10, 'width': 6, 'sill': 30, 'head': 84},
+    ]
+
+
+def bbox(rings):
+    xs = [p[0] for r in rings for p in r]; ys = [p[1] for r in rings for p in r]
+    return [min(xs), min(ys), max(xs), max(ys)] if xs else None
+
+
+def stack(app):
+    return app.ev('(() => { const s = window.__rg.stack; return { cur: s.cur, levels: s.levels.map(l => ({ id: l.id, name: l.name, elev: l.elev, height: l.height })), slabs: s.slabs, roof: s.roof }; })()')
+
+
+@test('L01', 'Add a level above', 'New level copies the outside walls, has its own history')
+def l01(app):
+    app.reset(house(), scale=10, ox=500, oy=250)
+    app.p.click('#lvAdd')
+    st, sk = app.state(), stack(app)
+    ws = list(st['walls'].values())
+    outside = all((w['x1'] in (0, 60) and w['x2'] in (0, 60)) or (w['y1'] in (0, 40) and w['y2'] in (0, 40)) for w in ws)
+    copied = len(ws) == 4 and outside and len(st['wins']) == 1 and not st['doors']
+    # its own history: an edit and an undo on Level 2 leave Level 1 alone
+    l1_before = app.ev('JSON.stringify(window.__rg.levelState("unit-1").walls)')
+    app.click(20, 40); app.key('Delete')
+    n_after_del = len(app.state()['walls'])
+    app.key('Meta+z')
+    n_after_undo = len(app.state()['walls'])
+    l1_after = app.ev('JSON.stringify(window.__rg.levelState("unit-1").walls)')
+    # switch back with the level button
+    app.p.click('[data-level="unit-1"]')
+    back = app.ev('window.__rg.project.activeLevel') == 'unit-1' and len(app.state()['walls']) == 5
+    ok = copied and sk['cur'] == 1 and sk['levels'][1]['elev'] == 120 and n_after_del == 3 and n_after_undo == 4 and l1_before == l1_after and back
+    return ok, f'Level 2 at {sk["levels"][1]["elev"]} in: {len(ws)} outside walls, {len(st["wins"])} window, {len(st["doors"])} doors copied; delete+undo on Level 2: {n_after_del} -> {n_after_undo} walls, Level 1 untouched={l1_before == l1_after}; switched back={back}', app.shot('L01_add_level')
+
+
+@test('L02', 'Extend a wall on any level', 'The slab adapts with no gap')
+def l02(app):
+    app.reset(house(), scale=10, ox=420, oy=250)
+    app.p.click('#lvAdd')
+    e = [k for k, w in app.state()['walls'].items() if w['x1'] == 60 and w['x2'] == 60][0]
+    app.drag((60, 20), (76, 20))                     # push Level 2's east wall out 8 ft (a cantilever)
+    w = app.state()['walls'][e]; sk = stack(app)
+    t = 4.5 / 12                                    # half of a 4.5 in wall, in cells (outside face)
+    s2 = bbox(sk['slabs'][1]); roof = bbox(sk['roof']); s1 = bbox(sk['slabs'][0])
+    upper_ok = w['x1'] == 76 and near(s2[2], 76 + t, 1e-3) and near(roof[2], 76 + t, 1e-3) and near(s1[2], 60 + t, 1e-3)
+    over = app.ev('window.__rg.A.checks.filter(c => c.rule === "overhang").length')
+    shot1 = app.shot('L02_cantilever_plan')
+    # extend Level 1 past Level 2: the slab between them grows with it
+    app.p.click('[data-level="unit-1"]')
+    app.drag((0, 20), (-10, 20))
+    sk2 = stack(app); s2b = bbox(sk2['slabs'][1]); s1b = bbox(sk2['slabs'][0])
+    lower_ok = near(s1b[0], -10 - t, 1e-3) and near(s2b[0], -10 - t, 1e-3) and near(s2b[2], 76 + t, 1e-3)
+    ok = upper_ok and over > 0 and lower_ok
+    return ok, f'Level 2 wall to x=76: floor slab {[round(v, 3) for v in s2]}, roof to {roof[2]:.3f}, ground slab stays at {s1[2]:.3f}; overhang warnings {over}; Level 1 wall to x=-10: slab under Level 2 now {[round(v, 3) for v in s2b]}', [shot1, app.shot('L02_lower_extended')]
+
+
+@test('L03', 'Levels in 3D', 'Walls rise to the slab above; slabs sit between levels')
+def l03(app):
+    app.reset(house(), scale=10, ox=500, oy=250)
+    app.p.click('#lvAdd')
+    app.key('3'); app.p.wait_for_timeout(700); app.p.click('#bWhole'); app.p.wait_for_timeout(900)
+    info = app.ev("""(async () => { const m = await import("/src/view3d.js"); const rg = window.__rg, S = rg.stack;
+      const l1 = rg.levelState("unit-1"); const { analyze } = await import("/src/analyze.js"); const A1 = analyze(l1);
+      const top1 = Math.max(...m.wallPrisms(A1.geo, false, S.levels[0].height - 12).filter(p => p.part === "wall").map(p => p.y1));
+      const top2 = Math.max(...m.wallPrisms(rg.A.geo, false, S.levels[1].height - 12).filter(p => p.part === "wall").map(p => p.y1));
+      return { top1, top2, slab: S.levels[1].elev / 12, on: !document.getElementById("view3d").hidden }; })()""")
+    shot = app.shot('L03_levels_3d')
+    app.p.click('#bWhole'); app.key('3')
+    # Level 1 walls end at the underside of the slab (10 ft - 1 ft); Level 2 walls stand on it and rise 9 ft
+    ok = info['on'] and near(info['top1'], 9) and near(info['top2'], 9) and near(info['slab'], 10)
+    return ok, f'3D on={info["on"]}; Level 1 walls top {info["top1"]} ft = slab underside {info["slab"] - 1} ft; slab 9-10 ft; Level 2 walls 10 to {10 + info["top2"]} ft', shot
+
+
+@test('L04', 'Save and reopen with levels', 'Levels, their walls and the active level persist')
+def l04(app):
+    app.reset(house(), scale=10, ox=500, oy=250)
+    app.p.click('#lvAdd')
+    before = (stack(app)['levels'], app.state()['walls'])
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A', timeout=20000)
+    after = (stack(app)['levels'], app.state()['walls'])
+    ok = before == after and len(after[0]) == 2 and app.ev('window.__rg.project.activeLevel') != 'unit-1'
+    return ok, f'identical after reload={before == after}; {len(after[0])} levels; editing {app.ev("window.__rg.lv.activeLevel(window.__rg.project).name")}', None
+
+
+# ---------- T: the rotate grip (v0.8) ----------
+@test('T01', 'Turn a selection with the rotate grip', 'Live preview, snaps to 15 degree steps, Esc cancels')
+def t01(app):
+    app.reset([{'t': 'addWall', 'id': 'w1', 'x1': 0, 'y1': 0, 'x2': 20, 'y2': 0}, {'t': 'addWall', 'id': 'w2', 'x1': 0, 'y1': 30, 'x2': 20, 'y2': 30}], scale=12, ox=500, oy=300)
+    app.click(10, 0)
+    g = app.ev('window.__rg.ui.grip')
+    c, at = g['c'], g['at']; R = ((at[0] - c[0]) ** 2 + (at[1] - c[1]) ** 2) ** 0.5
+    # Esc while turning puts it back
+    app.move(*at); app.p.mouse.down(); sx, sy = app.scr(c[0] + R, c[1] + 0.3); app.p.mouse.move(sx, sy, steps=10)
+    live = app.ev('window.__rg.preview && JSON.stringify(window.__rg.preview.s.walls.w1)')
+    app.key('Escape'); app.p.mouse.up()
+    esc_ok = app.state()['walls']['w1'] == {'id': 'w1', 'x1': 0, 'y1': 0, 'x2': 20, 'y2': 0}
+    # a quarter turn clockwise (pointer a little off 90: it snaps)
+    app.click(10, 0)
+    app.drag(at, (c[0] + 4 * R, c[1] + 0.3), steps=14)       # out past the grip for a finer angle (~1.7° off 90)
+    w = app.state()['walls']['w1']
+    turned = near(w['x1'], 10, 1e-6) and near(w['x2'], 10, 1e-6) and near(abs(w['y2'] - w['y1']), 20, 1e-6)
+    ok = bool(live) and esc_ok and turned
+    return ok, f'live preview while dragging={bool(live)}; Esc restored={esc_ok}; after a drag to ~90°: ({w["x1"]}, {w["y1"]}) -> ({w["x2"]}, {w["y2"]})', app.shot('T01_rotate_grip')
+
+
+@test('T02', 'Type an angle while turning', 'The typed angle applies exactly')
+def t02(app):
+    app.reset([{'t': 'addWall', 'id': 'w1', 'x1': 0, 'y1': 0, 'x2': 20, 'y2': 0}], scale=12, ox=500, oy=300)
+    app.click(10, 0)
+    g = app.ev('window.__rg.ui.grip'); c, at = g['c'], g['at']
+    app.move(*at); app.p.mouse.down(); app.move(at[0] + 3, at[1] + 1)
+    app.type('30'); app.key('Enter'); app.p.mouse.up()
+    w = app.state()['walls']['w1']
+    import math
+    ang = math.degrees(math.atan2(w['y2'] - w['y1'], w['x2'] - w['x1']))
+    ok = near(ang, 30, 1e-3) and near((w['x1'] + w['x2']) / 2, 10, 1e-4)
+    return ok, f'typed 30: wall now at {ang:.3f}° about its middle', None
+
+
+# ---------- P: equal spacing (v0.8) ----------
+def chairs(xs, y=10):
+    return room(0, 0, 60, 40) + [{'t': 'addFurn', 'id': f'c{i}', 'type': 'armchair', 'x': x, 'y': y, 'rot': 0} for i, x in enumerate(xs)]
+
+
+@test('P01', 'Drag a piece between two others', 'It snaps to equal gaps and shows them')
+def p01(app):
+    app.reset(chairs([10, 40]) + [{'t': 'addFurn', 'id': 'cm', 'type': 'armchair', 'x': 20, 'y': 24, 'rot': 0}], scale=12, ox=450, oy=250)
+    app.move(23, 27); app.p.mouse.down(); sx, sy = app.scr(27.2, 13.2); app.p.mouse.move(sx, sy, steps=12)
+    marks = app.ev('window.__rg.ui.spacing')
+    app.p.mouse.up()
+    st = app.state()['furn']; A = app.ev('window.__rg.A.furn.map(f => [f.f.id, f.fp.x, f.fp.w])')
+    fp = {i: (x, w) for i, x, w in A}
+    gl = fp['cm'][0] - (fp['c0'][0] + fp['c0'][1]); gr = fp['c1'][0] - (fp['cm'][0] + fp['cm'][1])
+    ok = gl == gr and marks and len(marks) >= 2 and st['cm']['y'] == 10
+    return ok, f'gaps {gl * 6} in | {gr * 6} in; marks shown while dragging: {[m["text"] for m in (marks or [])]}', app.shot('P01_equal_spacing')
+
+
+@test('P02', 'Space three or more pieces evenly', 'Equal gaps, the ends stay')
+def p02(app):
+    app.reset(chairs([10, 20, 40]), scale=12, ox=450, oy=250)
+    app.click(13, 13); app.click(23, 13, mods=('Shift',)); app.click(43, 13, mods=('Shift',))
+    app.p.click('#xDist')
+    st = app.state()['furn']
+    xs = sorted(st[k]['x'] for k in ('c0', 'c1', 'c2'))
+    ok = xs == [10, 25, 40]
+    return ok, f'x positions {xs} (gaps {[(xs[1] - xs[0] - 6) * 6, (xs[2] - xs[1] - 6) * 6]} in)', app.shot('P02_distribute')
+
+
+# ---------- E: extend and trim on curves (v0.8) ----------
+def arc_of(w):
+    import math
+    a, b, s = (w['x1'], w['y1']), (w['x2'], w['y2']), w.get('bulge', 0)
+    c = math.dist(a, b); d = ((b[0] - a[0]) / c, (b[1] - a[1]) / c); n = (-d[1], d[0])
+    half = c / 2; R = (half * half + s * s) / (2 * abs(s))
+    apex = ((a[0] + b[0]) / 2 + n[0] * s, (a[1] + b[1]) / 2 + n[1] * s)
+    sg = 1 if s > 0 else -1
+    return (apex[0] - n[0] * sg * R, apex[1] - n[1] * sg * R), R
+
+
+@test('E01', 'Extend a curved wall to a wall', 'It runs on along its own circle and lands exactly on the wall')
+def e01(app):
+    app.reset([{'t': 'addWall', 'id': 'k', 'x1': 60, 'y1': 0, 'x2': 80, 'y2': 20, 'bulge': 4}, {'t': 'addWall', 'id': 'v', 'x1': 100, 'y1': -40, 'x2': 100, 'y2': 60}], scale=6, ox=300, oy=400)
+    c0 = app.ev('(async () => { const m = await import("/src/walls.js"); const A = m.arcInfo(window.__rg.state.walls.k); return [A.ctr, A.R]; })()')
+    app.ev('window.__rg.ui.selSet.add("k")'); app.ev('window.__rg.recompute({ keepForks: true })')
+    app.key('e')
+    w = app.state()['walls']['k']
+    c1 = app.ev('(async () => { const m = await import("/src/walls.js"); const A = m.arcInfo(window.__rg.state.walls.k); return [A.ctr, A.R]; })()')
+    ok = near(w['x1'], 100, 1e-5) and near(w['x2'], 100, 1e-5) and near(c0[1], c1[1], 1e-4) and near(c0[0][0], c1[0][0], 1e-4) and near(c0[0][1], c1[0][1], 1e-4)
+    return ok, f'ends now ({w["x1"]}, {w["y1"]:.3f}) and ({w["x2"]}, {w["y2"]:.3f}) on the wall at x=100; radius {c0[1]:.4f} -> {c1[1]:.4f}, centre kept', app.shot('E01_extend_curve')
+
+
+@test('E02', 'Trim a curved wall at a wall', 'The short end past the wall is cut back to it')
+def e02(app):
+    app.reset([{'t': 'addWall', 'id': 'k', 'x1': 0, 'y1': 0, 'x2': 40, 'y2': 0, 'bulge': -10}, {'t': 'addWall', 'id': 'v', 'x1': 34, 'y1': -30, 'x2': 34, 'y2': 20}], scale=10, ox=400, oy=400)
+    app.ev('window.__rg.ui.selSet.add("k")'); app.ev('window.__rg.recompute({ keepForks: true })')
+    app.key('Shift+E')
+    w = app.state()['walls']['k']
+    import math
+    (cx, cy), R = arc_of(w)
+    ok = near(w['x1'], 0, 1e-6) and near(w['x2'], 34, 1e-5) and near(math.dist((cx, cy), (34, w['y2'])), R, 1e-4)
+    return ok, f'start kept at (0, 0); end cut back to ({w["x2"]}, {w["y2"]:.3f}) on the wall at x=34', app.shot('E02_trim_curve')
+
+
+@test('E03', 'Extend a straight wall onto a curved wall', 'It lands exactly on the curve')
+def e03(app):
+    app.reset([{'t': 'addWall', 'id': 'k', 'x1': 0, 'y1': 0, 'x2': 40, 'y2': 0, 'bulge': -10}, {'t': 'addWall', 'id': 's', 'x1': 12, 'y1': 30, 'x2': 12, 'y2': 20}], scale=10, ox=400, oy=300)
+    app.click(12, 25); app.key('e')
+    w = app.state()['walls']['s']; k = app.state()['walls']['k']
+    import math
+    (cx, cy), R = arc_of(k)
+    ok = near(math.dist((cx, cy), (w['x2'], w['y2'])), R, 1e-4) and w['x2'] == 12
+    return ok, f'end now ({w["x2"]}, {w["y2"]:.4f}), {abs(math.dist((cx, cy), (w["x2"], w["y2"])) - R):.1e} cells off the curve', app.shot('E03_extend_onto_curve')
+
+
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')
 def x01(app):
     out = []

@@ -120,26 +120,95 @@ export function splitOp(s, id, at = null) {
   const ids = [rid('w'), rid('w')];
   return { op: { t: 'splitWall', id, at: tidy(at), ids }, ids };
 }
-// extend (or trim) each free end of a straight wall to the nearest wall its line meets
+// Extend (or trim) each free end of a wall to the nearest wall its own path meets: a straight wall along its line, a
+// curved wall along its own circle (same centre, same radius). Hits are exact: line with line, line with circle,
+// circle with circle, each kept only where it lies on the other wall's path.
 export function extendOp(s, id, mode = 'extend') {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
-  if (w.bulge) return { error: 'Only straight walls extend and trim; curve them after' };
-  const a = [w.x1, w.y1], b = [w.x2, w.y2], d = unit(sub(b, a)), L = dist(a, b), set = {};
   const others = Object.values(s.walls).filter((o) => o.id !== id);
-  const hits = [];
-  for (const o of others) { const P = centerline(o); for (let k = 1; k < P.length; k++) { const sg = sub(P[k], P[k - 1]), den = cross(d, sg); if (Math.abs(den) < 1e-12) continue; const t = cross(sub(P[k - 1], a), sg) / den, u = cross(sub(P[k - 1], a), d) / den; if (u >= -1e-9 && u <= 1 + 1e-9) hits.push(t); } }
   const free = (p) => !others.some((o) => dist([o.x1, o.y1], p) < JOIN_EPS || dist([o.x2, o.y2], p) < JOIN_EPS || centerlineNear(o, p));
-  for (const e of [0, 1]) {
-    const p = e ? b : a; if (!free(p)) continue;
-    let t = null;
-    if (mode === 'extend') { const c = e ? hits.filter((t) => t > L + GEO_EPS).sort((x, y) => x - y)[0] : hits.filter((t) => t < -GEO_EPS).sort((x, y) => y - x)[0]; t = c ?? null; }
-    else { const inside = hits.filter((t) => t > GEO_EPS && t < L - GEO_EPS).sort((x, y) => x - y); t = e ? inside[inside.length - 1] ?? null : inside[0] ?? null; }
-    if (t == null) continue;
-    const q = [tidy(a[0] + d[0] * t), tidy(a[1] + d[1] * t)];
-    if (e) { set.x2 = q[0]; set.y2 = q[1]; } else { set.x1 = q[0]; set.y1 = q[1]; }
+  const hitsPts = [];
+  const C = arcInfo(w);
+  for (const o of others) hitsPts.push(...(C ? circleHits(C.ctr, C.R, o) : lineHits([w.x1, w.y1], [w.x2, w.y2], o)));
+  const set = {};
+  if (!C) {
+    const a = [w.x1, w.y1], b = [w.x2, w.y2], d = unit(sub(b, a)), L = dist(a, b);
+    const hits = hitsPts.map((q) => dot(sub(q, a), d)), to = [null, null];
+    for (const e of [0, 1]) {
+      const p = e ? b : a; if (!free(p)) continue;
+      if (mode === 'extend') to[e] = (e ? hits.filter((t) => t > L + GEO_EPS).sort((x, y) => x - y)[0] : hits.filter((t) => t < -GEO_EPS).sort((x, y) => y - x)[0]) ?? null;
+      else { const inside = hits.filter((t) => t > GEO_EPS && t < L - GEO_EPS).sort((x, y) => x - y); to[e] = e ? inside[inside.length - 1] ?? null : inside[0] ?? null; }
+    }
+    keepShorterTrim(to, 0, L, mode);
+    for (const e of [0, 1]) {
+      const t = to[e]; if (t == null) continue;
+      const q = [tidy(a[0] + d[0] * t), tidy(a[1] + d[1] * t)];
+      if (e) { set.x2 = q[0]; set.y2 = q[1]; } else { set.x1 = q[0]; set.y1 = q[1]; }
+    }
+  } else {
+    // a curve: angles measured from its start in the direction it sweeps; the arc runs from 0 to |sweep|
+    const sg = Math.sign(C.sweep), SW = Math.abs(C.sweep), TAU = 2 * Math.PI, aEps = GEO_EPS / C.R;
+    const at = (q) => ((((Math.atan2(q[1] - C.ctr[1], q[0] - C.ctr[0]) - C.a0) * sg) % TAU) + TAU) % TAU;
+    const hits = hitsPts.map(at);
+    const to = [null, null];
+    for (const e of [0, 1]) {
+      const p = e ? [w.x2, w.y2] : [w.x1, w.y1]; if (!free(p)) continue;
+      const beyond = hits.filter((h) => h > SW + aEps && h < TAU - aEps);
+      if (mode === 'extend') {
+        if (e) to[1] = beyond.sort((x, y) => x - y)[0] ?? null;
+        else { const h = beyond.sort((x, y) => y - x)[0]; to[0] = h != null ? h - TAU : null; }
+      } else {
+        const inside = hits.filter((h) => h > aEps && h < SW - aEps).sort((x, y) => x - y);
+        if (inside.length) to[e] = e ? inside[inside.length - 1] : inside[0];
+      }
+    }
+    keepShorterTrim(to, 0, SW, mode);
+    const s0 = to[0] ?? 0, s1 = to[1] ?? SW;
+    if (s1 - s0 >= TAU - 0.05) return { error: 'That would close the curve into a full circle' };
+    if (s0 !== 0 || s1 !== SW) {
+      const pt = (u) => { const ang = C.a0 + sg * u; return [tidy(C.ctr[0] + Math.cos(ang) * C.R), tidy(C.ctr[1] + Math.sin(ang) * C.R)]; };
+      const A0 = pt(s0), A1 = pt(s1), sweep = s1 - s0;
+      Object.assign(set, { x1: A0[0], y1: A0[1], x2: A1[0], y2: A1[1], bulge: tidy(Math.sign(w.bulge) * C.R * (1 - Math.cos(sweep / 2))) });
+    }
   }
   if (!Object.keys(set).length) return { error: mode === 'extend' ? 'No wall ahead of a free end to extend to' : 'No free end runs past a wall to trim' };
-  return { op: { t: 'editWall', id, set, label: mode === 'extend' ? 'Extended a wall' : 'Trimmed a wall' } };
+  return { op: { t: 'editWall', id, set, label: (mode === 'extend' ? 'Extended a ' : 'Trimmed a ') + (C ? 'curved wall' : 'wall') } };
+}
+// Trim with both ends free and one crossing between them would cut both ends back to the same point (nothing left):
+// trim only the end that runs past it by less, as a drafter trims the short stub.
+function keepShorterTrim(to, lo, hi, mode) {
+  if (mode !== 'trim' || to[0] == null || to[1] == null || to[1] - to[0] > GEO_EPS) return;
+  if (to[0] - lo <= hi - to[1]) to[1] = null; else to[0] = null;
+}
+// where the infinite line through a and b meets wall o's path (a segment or an arc)
+function lineHits(a, b, o) {
+  const d = unit(sub(b, a)), C = arcInfo(o), out = [];
+  if (!C) {
+    const p = [o.x1, o.y1], sg = sub([o.x2, o.y2], p), den = cross(d, sg); if (Math.abs(den) < 1e-12) return out;
+    const u = cross(sub(p, a), d) / den; if (u >= -1e-9 && u <= 1 + 1e-9) out.push([p[0] + sg[0] * u, p[1] + sg[1] * u]);
+    return out;
+  }
+  const f = sub(a, C.ctr), B = dot(f, d), c = dot(f, f) - C.R * C.R, disc = B * B - c; if (disc < 0) return out;
+  for (const t of [-B - Math.sqrt(disc), -B + Math.sqrt(disc)]) { const q = [a[0] + d[0] * t, a[1] + d[1] * t]; if (onArc(C, q)) out.push(q); }
+  return out;
+}
+// where the circle (ctr, R) meets wall o's path
+function circleHits(ctr, R, o) {
+  const C = arcInfo(o), out = [];
+  if (!C) {
+    const a = [o.x1, o.y1], b = [o.x2, o.y2], L = dist(a, b); if (L < 1e-9) return out;
+    const d = unit(sub(b, a)), f = sub(a, ctr), B = dot(f, d), c = dot(f, f) - R * R, disc = B * B - c; if (disc < 0) return out;
+    for (const t of [-B - Math.sqrt(disc), -B + Math.sqrt(disc)]) if (t >= -1e-9 && t <= L + 1e-9) out.push([a[0] + d[0] * t, a[1] + d[1] * t]);
+    return out;
+  }
+  const v = sub(C.ctr, ctr), D = Math.hypot(v[0], v[1]); if (D < 1e-9 || D > R + C.R || D < Math.abs(R - C.R)) return out;
+  const k = (D * D + R * R - C.R * C.R) / (2 * D), h = Math.sqrt(Math.max(0, R * R - k * k)), u = [v[0] / D, v[1] / D], m = [ctr[0] + u[0] * k, ctr[1] + u[1] * k];
+  for (const sgn of [-1, 1]) { const q = [m[0] - u[1] * h * sgn, m[1] + u[0] * h * sgn]; if (onArc(C, q)) out.push(q); }
+  return out;
+}
+function onArc(C, q) {
+  const sg = Math.sign(C.sweep), u = ((((Math.atan2(q[1] - C.ctr[1], q[0] - C.ctr[0]) - C.a0) * sg) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  const e = 1e-6; return u <= Math.abs(C.sweep) + e || u >= 2 * Math.PI - e;
 }
 function centerlineNear(o, p) { const P = centerline(o); for (let k = 1; k < P.length; k++) { const a = P[k - 1], ab = sub(P[k], a), L2 = dot(ab, ab); if (L2 < 1e-12) continue; const t = Math.max(0, Math.min(1, dot(sub(p, a), ab) / L2)); if (dist(p, [a[0] + ab[0] * t, a[1] + ab[1] * t]) < wallT(o) / 2 + JOIN_EPS) return true; } return false; }
 // a parallel copy at a distance (cells, + = to the wall's left), straight or concentric for a curve

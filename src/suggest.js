@@ -102,7 +102,7 @@ export function turnToWall(s, f, rot) {
 }
 
 // Runs the search in small slices so the editor stays responsive. Returns a cancel function.
-export function ghostForks(s, base, onDone, budgetMs = 8) {
+export function ghostForks(s, base, onDone, budgetMs = 8, opts = {}) {
   const moves = candidateMoves(s), baseScore = score(base), best = new Map();
   let i = 0, cancelled = false;
   const baseKeys = new Set(base.checks.map((c) => c.key));
@@ -112,7 +112,7 @@ export function ghostForks(s, base, onDone, budgetMs = 8) {
     while (i < moves.length && performance.now() - t0 < budgetMs) {
       const m = moves[i++];
       const t = cloneState(s); applyOp(t, m.op);
-      const A = analyze(t), sc = score(A);
+      const A = analyze(t, opts), sc = score(A);
       if (sc < baseScore - 1) {
         const prev = best.get(m.el);
         if (!prev || sc < prev.score) {

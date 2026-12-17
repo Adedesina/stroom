@@ -22,6 +22,8 @@ export const JOIN_MODES = ['auto', 'miter', 'butt', 'off'];
 
 export const wallT = (w) => (w.thick ?? DEF_T_IN) / CELL_IN;  // thickness in cells (w.thick is inches)
 export const wallH = (w) => w.height ?? DEF_H_IN;            // height in inches
+// a wall's height on its level: its own, else up to the slab above (s.clearH, set per level), else the old default
+export const wallHs = (s, w) => w.height ?? s?.clearH ?? DEF_H_IN;
 export const joinMode = (w, end) => (w.join && w.join[end]) || 'auto';
 export const isAxis = (w) => !w.bulge && (w.x1 === w.x2 || w.y1 === w.y2) && [w.x1, w.y1, w.x2, w.y2].every(Number.isInteger);
 

@@ -54,6 +54,7 @@ export function editWall(s, id, set, follow = true) {
   const att = follow ? attachments(s, id) : [];
   const keep = pinOpenings(s, [id, ...att.map((a) => a.o)]);
   Object.assign(w, set);
+  if (w.height == null) delete w.height;          // no height of its own: it rises to the slab above
   if (w.join && w.join.every((m) => !m || m === 'auto')) delete w.join;
   if (!w.bulge) delete w.bulge;
   carry(s, id, att);
@@ -167,7 +168,7 @@ export function applyOp(s, op) {
 }
 
 export function cloneState(s) {
-  return { shell: s.shell, site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}) };
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}) };
 }
 
 export function describeOp(op, names = {}) {

@@ -44,7 +44,23 @@ pointer moves, presses, drags, keys, typed numbers, inspector fields, touch even
 | X01 | Earlier test pages | pass | tests.html, tests-walls.html (141), tests-site.html (45): no failures |
 | X02 | Performance | pass | 481 walls: inference 0.2 ms per pointer position; drawing preview (solve + analyse + paint) 5 ms median per move |
 
-All 32 pass (see `results.json` for the run).
+### Added in v0.8 (same day): levels, slabs, the rotate grip, equal spacing, curved extend and trim
+
+| ID | Test | Result | Evidence |
+|---|---|---|---|
+| L01 | Add a level above | pass | the + button: Level 2 at 120 in with the 4 outside walls and the window (no door, no inside wall); delete + undo on Level 2 leaves Level 1 untouched; the 01 button switches back |
+| L02 | Extend a wall on any level | pass | Level 2's east wall dragged out 8 ft: its floor slab and the roof reach the new outside face (76⅜), the ground slab stays; 3 soft cantilever warnings; Level 1's west wall dragged out 5 ft: the slab between the levels grows to it too |
+| L03 | Levels in 3D | pass | "Whole building": Level 1 walls top at 9 ft = the slab's underside, slab 9 to 10 ft, Level 2 walls 10 to 19 ft |
+| L04 | Save and reopen | pass | levels, their walls and the level being edited are identical after a reload |
+| T01 | Rotate grip | pass | live preview while dragging; Esc puts it back; a drag to about 90° lands on exactly 90° ("square to a wall") |
+| T02 | Typed angle | pass | 30 typed while turning, Enter: the wall is at 30.000° about its middle |
+| P01 | Equal spacing | pass | a chair dragged between two: 54 in either side, both gaps dimensioned while dragging |
+| P02 | Space evenly | pass | three chairs at x 10, 20, 40: the middle one moves to 25, the ends stay |
+| E01 | Extend a curved wall | pass | both free ends run on along the circle onto the wall at x = 100; radius and centre unchanged to 1e-4 cells |
+| E02 | Trim a curved wall | pass | the short end past the wall is cut back onto it; the start stays |
+| E03 | Straight onto curved | pass | the end lands 4e-7 cells off the curve |
+
+R04 now also checks the level stack (three levels) for overlaps. All 43 pass (see `results.json` for the run).
 
 ## Entity lifecycle matrix
 
@@ -69,7 +85,7 @@ How each operation is done for each entity; "n/a" says why an operation does not
 | Refused operation | a toast says why (locked, no room, split inside an opening, extend with nothing ahead) | "no room on this wall" | same | "no free spot" | "locked" |
 
 Constraints: walls and windows can't be hidden, because they bound rooms (lock them instead); furniture turns in
-quarter turns only (the clearance analysis is on a 6 in grid); extend and trim work on straight walls.
+quarter turns only (the clearance analysis is on a 6 in grid); extend and trim work on straight and curved walls (v0.8).
 
 ## Interaction states
 
@@ -93,7 +109,7 @@ into a field never reach the plan, and pressing the plan hands the keyboard back
 | Any | after using an inspector field, Delete, Esc and other keys did nothing until you clicked a field elsewhere | foundational | fixed |
 | Any | the select tool's "swipe across a room to split it" drew walls in selection mode | foundational (I03) | replaced: draw wall to wall (it snaps square and closes on the wall) |
 | Any | the on-screen key help grew over the furniture tray | foundational | fixed, and R04 now checks it |
-| Multilevel | there is no way to add a level | feature (the next planned step: parcels, then levels) | not built |
+| Multilevel | there is no way to add a level | feature (the next planned step: parcels, then levels) | built in v0.8: levels as compartments, slabs derived from the walls; stairs next |
 
 ## Rubric (0 to 5 from the evidence above)
 
@@ -109,16 +125,23 @@ into a field never reach the plan, and pressing the plan hands the keyboard back
 | Performance and responsiveness | 5% | 5 | 0.2 ms inference, 5 ms preview at 481 walls |
 | **Weighted** | | **4.1 / 5 = 82%** | **below the brief's 90%** |
 
+v0.8 closed four of the gaps named above: levels (multilevel structures), a rotate grip with a live preview,
+equal-spacing inference for furniture, and extend and trim for curves. The scores above are the v0.7 audit's and
+are left for the owner to re-score; what still holds a row below 5: no tangent or perpendicular inference to a curve
+outside the arc tool, no scaling of a group, furniture in quarter turns, no stairs between levels yet, resize is a
+command and not a pointer state, no touch "add to selection" toggle.
+
 The mandatory tests all pass; the weighted score does not reach 90%. Closing the gap would take, in order of
 payoff: levels (multilevel structures), a rotate grip with a live preview, equal-spacing inference, extend and trim
 for curves, and a touch "add to selection" toggle.
 
 ## Known limitations
 
-- Levels: one floor only.
+- Levels: no stairs yet, so an upper level says once that no stair reaches it; slabs have no openings yet.
+- Equal spacing snaps furniture (whole 6 in cells: an exact centre between cells shows the 6 in difference); walls are spaced with "Space evenly", not while dragging.
 - Furniture positions are whole 6 in cells and quarter turns (the clearance analysis is a 6 in grid).
 - Walls and windows can be locked but not hidden.
-- Extend, trim and face-kept thickness changes are for straight walls.
+- Face-kept thickness changes are for straight walls.
 - A typed length in the chain uses the pointer's direction; if the pointer is over a panel, the last direction on the plan is used.
 - Phones are refused by design; touch works on tablets in landscape and touch laptops.
 

@@ -43,6 +43,17 @@ export function draw(cv, view, s, A, ui) {
     fillCells(g, rm.cells, W, Xg, Yg, S);
   }
 
+  // tracing paper (levels): the level below, faint, so walls can be lined up with it; and the edge of the slab this
+  // level stands on (it covers this level's walls and the ones below, out to their outside faces)
+  if (ui.under) {
+    const rp = (rings) => { g.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
+    g.save(); rp(ui.under.rings); g.fillStyle = 'rgba(17,18,17,0.13)'; g.fill('evenodd'); g.restore();
+  }
+  if (ui.slab && ui.slab.length) {
+    g.save(); g.beginPath(); for (const r of ui.slab) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); }
+    g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); g.stroke(); g.restore();
+  }
+
   // daylight lens
   if (ui.lens.daylight) {
     for (let c = 0; c < W * H; c++) {
@@ -254,6 +265,27 @@ export function draw(cv, view, s, A, ui) {
     const x = X(r.at[0]), y = Y(r.at[1]); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5;
     g.beginPath(); g.arc(x, y, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
     const ang = Math.atan2(r.d[1], r.d[0]); g.lineWidth = 1.2; g.beginPath(); g.arc(x - r.d[0] * 5, y - r.d[1] * 5, 6, ang - 0.75, ang + 0.75); g.stroke();   // a rounded corner, in little
+  }
+  // equal spacing (furniture being moved): a dimension on each equal gap
+  if (ui.spacing) for (const sp of ui.spacing) dimLine(g, sp.a, sp.b, sp.n, sp.text, X, Y);
+  // the rotate grip: a stem up from the selection and a small circle with a turning arrow
+  if (ui.grip && !ui.turn) {
+    const gp = ui.grip, x = X(gp.at[0]), y = Y(gp.at[1]);
+    g.strokeStyle = INK; g.lineWidth = 1; line(g, X(gp.top[0]), Y(gp.top[1]) - 4, x, y + 7);
+    g.fillStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, 3.5, -Math.PI * 0.9, Math.PI * 0.45); g.stroke();
+    const ax = x + Math.cos(Math.PI * 0.45) * 3.5, ay = y + Math.sin(Math.PI * 0.45) * 3.5;
+    g.beginPath(); g.moveTo(ax - 2.5, ay - 0.5); g.lineTo(ax, ay); g.lineTo(ax + 0.5, ay - 2.5); g.stroke();
+  }
+  // turning: the centre, where it started, where it is now, and the arc between
+  if (ui.turn) {
+    const t = ui.turn, cx = X(t.c[0]), cy = Y(t.c[1]), R = 46, a1 = t.a0 + (t.deg * Math.PI) / 180;
+    g.save(); g.strokeStyle = INK; g.lineWidth = 1;
+    line(g, cx - 5, cy, cx + 5, cy); line(g, cx, cy - 5, cx, cy + 5);
+    g.setLineDash([3, 3]); line(g, cx, cy, cx + Math.cos(t.a0) * R * 1.3, cy + Math.sin(t.a0) * R * 1.3); g.setLineDash([]);
+    line(g, cx, cy, cx + Math.cos(a1) * R * 1.3, cy + Math.sin(a1) * R * 1.3);
+    g.beginPath(); g.arc(cx, cy, R, t.a0, a1, t.deg < 0); g.stroke();
+    g.restore();
   }
   // the chain being drawn: where the next wall starts
   if (ui.chain) { const x = X(ui.chain[0]), y = Y(ui.chain[1]); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }

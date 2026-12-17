@@ -24,9 +24,12 @@ export function shapesOf(rings) {
 function inside([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
 
 // Every solid piece to extrude: the walls, and the pieces that fill their openings (door heads, window sills and heads, glass)
-export function wallPrisms(geo, cut = false) {
+// clearIn (levels): the height up to the slab above. A wall with no height of its own rises to it; a taller one stops
+// under it; a lower one (a half wall, a counter wall) keeps its own height.
+export function wallPrisms(geo, cut = false, clearIn = null) {
   const out = [];
-  for (const g of geo.walls.values()) {
+  for (const g0 of geo.walls.values()) {
+    const g = clearIn == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, clearIn) : clearIn };
     const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
@@ -122,10 +125,11 @@ export function create3D(el) {
     fitFrustum(w / h);
   }
 
-  function update(s, A, cut, sel, G) {
+  function update(s, A, cut, sel, G, ST) {
     if (group) { scene.remove(group); group.traverse((o) => { o.geometry?.dispose(); }); }
     group = new THREE.Group(); scene.add(group);
     const W = A.W, H = A.H;
+    let topFt = 0;
     const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, side: THREE.DoubleSide, ...o });
     const wallM = mat(0xf2f0ea), selM = mat(0xd9d8d3), mullM = mat(0x55564f), glassM = mat(0xd8dcde, { transparent: true, opacity: 0.35 }), furnM = mat(0xffffff), wetM = mat(0xe9e8e4);
     const box = (x, z, w, d, y0, y1, m) => {
@@ -133,7 +137,8 @@ export function create3D(el) {
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, d), m); b.position.set(x + w / 2, (y0 + y1) / 2, z + d / 2); group.add(b);
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), new THREE.LineBasicMaterial({ color: 0x8a887f })); e.position.copy(b.position); group.add(e);
     };
-    // floors
+    const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
+    // floors (the level being edited: its rooms; the other levels stand on their slabs)
     const tint = { Bath: 0xf1f1ef, 'Half bath': 0xf1f1ef, Hall: 0xefeeeb, Closet: 0xe9e8e4 };
     for (const rm of A.rooms) {
       const m = mat(tint[rm.tag] || 0xf8f7f5);
@@ -141,25 +146,52 @@ export function create3D(el) {
       for (const c of rm.cells) {
         if (done.has(c)) continue; let e = c; while (set.has(e + 1) && (e + 1) % W !== 0) { e++; done.add(e); } done.add(c);
         const f = new THREE.Mesh(new THREE.PlaneGeometry((e - c + 1) * FT, FT), m); f.rotation.x = -Math.PI / 2;
-        f.position.set(((c % W) + (A.ox || 0) + (e - c + 1) / 2) * FT, 0, (((c / W) | 0) + (A.oy || 0) + 0.5) * FT); group.add(f);
+        f.position.set(((c % W) + (A.ox || 0) + (e - c + 1) / 2) * FT, meY + 0.01, (((c / W) | 0) + (A.oy || 0) + 0.5) * FT); group.add(f);
       }
     }
-    // walls: the solved outlines, extruded
-    const prisms = wallPrisms(A.geo, cut);
-    for (const pr of prisms) for (const g of prismGeometry(pr)) group.add(new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : (sel instanceof Set ? sel.has(pr.id) : pr.id === sel) ? selM : wallM));
-    const pos = wallEdges(A.geo, prisms).flatMap(([x0, y0, z0, x1, y1, z1]) => [x0 * FT, y0, z0 * FT, x1 * FT, y1, z1 * FT]);
-    const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    group.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x55564f })));
-    for (const p of A.furn) {
-      if (p.f.hide) continue;
-      const R = p.draw; box(R.x * FT, R.y * FT, R.w * FT, R.h * FT, 0, p.def.h / 12, p.def.wet ? wetM : furnM);
+    // walls: the solved outlines, extruded. With levels, every level stands at its own floor, its walls rising to the
+    // slab above; the slabs (derived from the walls, levels.js) sit between them. By default the view is a cutaway into
+    // the level being edited: the levels below it, it, and no slab over it. "Whole building" (ST.whole) adds the levels
+    // above and the roof. Cut at 4 ft cuts the level being edited (and never shows what is above it).
+    const slabM = mat(0xe4e2dc), edgeM = new THREE.LineBasicMaterial({ color: 0x55564f });
+    const addWalls = (LA, y, clearIn, active, cutHere) => {
+      const prisms = wallPrisms(LA.geo, cutHere, clearIn);
+      for (const pr of prisms) for (const g of prismGeometry(pr)) { g.translate(0, y, 0); group.add(new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && (sel instanceof Set ? sel.has(pr.id) : pr.id === sel) ? selM : wallM)); }
+      const pos = wallEdges(LA.geo, prisms).flatMap(([x0, y0, z0, x1, y1, z1]) => [x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT]);
+      const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      group.add(new THREE.LineSegments(eg, edgeM));
+      for (const p of LA.furn) {
+        if (p.f.hide) continue;
+        const R = p.draw; box(R.x * FT, R.y * FT, R.w * FT, R.h * FT, y, y + p.def.h / 12, p.def.wet ? wetM : furnM);
+      }
+      topFt = Math.max(topFt, y + (clearIn ?? 96) / 12);
+    };
+    const addSlab = (rings, y0, y1) => {
+      if (!rings || !rings.length || y1 <= y0) return;
+      for (const geom of prismGeometry({ rings, y0, y1 })) {
+        group.add(new THREE.Mesh(geom, slabM));
+        group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom, 20), edgeM));
+      }
+      topFt = Math.max(topFt, y1);
+    };
+    if (!ST) addWalls(A, 0, null, true, cut);
+    else {
+      const sf = ST.slabIn / 12;
+      ST.levels.forEach((l, i) => {
+        if (i > ST.cur && (cut || !ST.whole)) return;
+        const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
+        addSlab(ST.slabs[i], i === 0 ? -sf : y - sf, y);
+        if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur);
+      });
+      const top = ST.levels[ST.levels.length - 1];
+      if (ST.whole && !cut) addSlab(ST.roof, (top.elev + top.height) / 12 - sf, (top.elev + top.height) / 12);
     }
     if (G) addSite(G, mat);
     controls.minZoom = G ? 0.03 : 0.4;
     if (!framed) {
       const cx0 = (A.ox || 0) + W / 2, cz0 = (A.oy || 0) + H / 2;
       controls.target.set(cx0 * FT, 0, cz0 * FT);
-      reach = Math.hypot(W, H) * FT / 2 * 1.05; fitFrustum(aspect);
+      reach = Math.max(Math.hypot(W, H) * FT / 2 * 1.05, topFt * 0.75); fitFrustum(aspect);
       const d = reach * 3; camera.position.set(cx0 * FT - d * 0.577, d * 0.577, cz0 * FT + d * 0.577); // true isometric: equal angles to all three axes
       camera.zoom = 1; camera.updateProjectionMatrix();
       framed = true;
@@ -218,7 +250,7 @@ export function create3D(el) {
 
   function loop() { if (!running) return; controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }
   return {
-    show(s, A, cut, sel, G) { resize(); update(s, A, cut, sel, G); if (!running) { running = true; loop(); } },
+    show(s, A, cut, sel, G, ST) { resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
   };

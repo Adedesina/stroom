@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.8 · 2026-12-17 · levels, slabs that follow the walls, a rotate grip
+- Levels. The numbered stack beside the plan (01, 02, …) switches level; + adds one on top. A new level starts with a copy of the outside walls of the level below, with their windows (not the front door, not the inside walls). Each level is a compartment of its own: its own walls, furniture, undo, redo, branches and story, so editing Level 2 never touches Level 1.
+- Floor to floor is 10 ft by default and editable per level; every level above moves with it. Walls with no height of their own rise to the slab above (9 ft under a 12 in floor), so there is no gap between a wall and the floor over it.
+- Slabs follow the walls. A level's slab is never drawn by hand: it covers that level's walls and the walls below it, out to their outside faces, with doorways filled. Stretch, move, curve or extend a wall on any level and the slab grows or shrinks with it; push an upper wall past the level below and the slab cantilevers out to carry it (a soft warning says the cantilever needs structure).
+- Tracing paper: the level below shows faint under the one you are drawing, and the edge of the slab you stand on is a dash-dot line.
+- 3D stacks the levels at their real heights with the slabs between them. By default it is a cutaway into the level you are editing; "Whole building" adds the levels above and the roof.
+- An upper level is reached by a stair, which comes next: until then it says so once, softly, instead of asking every room for a door to the outside. North and location belong to the whole building and are set on Level 1.
+- Rotate grip: a small circle above any selection. Drag it to turn the selection about its middle with a live preview. It snaps to whole degrees, 15° steps, and square or parallel to the walls around it; furniture on its own turns in quarter turns. Type an angle while dragging and press Enter; Alt turns snapping off; Esc puts it back.
+- Equal spacing: drag a piece of furniture between two others (or a piece and a wall) and it snaps to equal gaps, or to a gap already in the row, with the gaps dimensioned while you drag. "Space evenly" spaces three or more selected pieces or walls with equal gaps; the two ends stay.
+- Extend and trim work on curved walls: a curve runs on along its own circle (same centre, same radius) to the next wall. Straight walls now land exactly on curved walls too (exact line-and-circle maths, not the drawn polyline).
+- Fixed: trimming a wall that crosses only one other wall, with both ends free, cut both ends to the same point and the wall disappeared. Now only the shorter end is trimmed.
+- Fixed: ghost-fork suggestions were scored without the lot line, so a move could look like it fixed a lot-line problem it didn't.
+- 11 new browser tests (levels, slabs, the grip, spacing, curved extend and trim): 43 in all, every one passing.
+
 ## v0.7 · 2026-12-17 · editor baseline
 - One inference engine for every tool that places a point. It snaps to wall ends, midpoints, crossings and curve centres; draws square or parallel to any straight wall; lines up with points you rest the pointer on (a small plus marks them, dashed guides run through them); keeps equal lengths; and lands exactly where a direction meets a guide or a wall. Tolerances are screen pixels, so it feels the same at every zoom.
 - Type while drawing: a length, then Enter (12, 12'6, 150", 3.2m; 10<45 adds an angle). Shift locks the direction, Alt turns snapping off for a free point.
@@ -86,6 +100,7 @@ First working version:
 
 - Day in the life: several occupants on a timed morning, with a queue heatmap.
 - Stamp-and-heal: drag a wet core from another branch onto the stack pin.
-- Level 1 / Level 2 tracing paper, with ghost stacks and columns.
+- Stairs between levels (Revit-style: run, landing, headroom checked), and openings in the slab for them.
+- Ghost stacks and columns through the levels.
 - Real parcel and setback envelope (site zoom level).
 - Verify every rule value against the code text.

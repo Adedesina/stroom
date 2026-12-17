@@ -3,9 +3,10 @@
 import { RULES, CELL_FT, cellsFor } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { isAxis, centerline, solveWalls, pathLength, closest, wallT, wallH, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { isAxis, centerline, solveWalls, pathLength, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
+import { overhangAt } from './levels.js';
 
 // ---------- doors ----------
 export function entryDoor(s) {
@@ -32,7 +33,7 @@ export function glazing(s) {
     if (w.kind !== 'glass' && w.kind !== 'curtain') continue;
     const gl = w.glass || {}, curtain = w.kind === 'curtain', F = frame(w);
     for (const [a, b] of stretches(s, w.id)) {
-      const o = { id: `gl:${w.id}:${Math.round(a * 1000)}`, wall: w.id, s: a, width: b - a, sill: 0, head: wallH(w), glaze: curtain ? 'flat' : (gl.glaze || 'curved') };
+      const o = { id: `gl:${w.id}:${Math.round(a * 1000)}`, wall: w.id, s: a, width: b - a, sill: 0, head: wallHs(s, w), glaze: curtain ? 'flat' : (gl.glaze || 'curved') };
       const g = winGeom(s, o); if (!g) continue;
       g.virtual = true; g.host = w.id; g.kindOf = w.kind;
       const frameIn = curtain ? (gl.mull ?? 2.5) : (gl.frame ?? 0);
@@ -45,11 +46,11 @@ export function glazing(s) {
       if (curtain) {
         const cuts = [a, ...at.filter((u) => u > a + 1e-6 && u < b - 1e-6), b];
         g.panes = cuts.slice(1).map((u, i) => [F.at(cuts[i]).p, F.at(u).p]);
-        g.transoms = (gl.transoms ?? [84]).filter((h) => h > 0 && h < wallH(w));
+        g.transoms = (gl.transoms ?? [84]).filter((h) => h > 0 && h < wallHs(s, w));
       }
       g.frameIn = frameIn;
       g.panesN = (g.panes?.length || 1) * ((g.transoms?.length || 0) + 1);
-      g.areaSf = ((b - a) * CELL_IN * wallH(w)) / 144;
+      g.areaSf = ((b - a) * CELL_IN * wallHs(s, w)) / 144;
       out.push(g);
     }
   }
@@ -298,6 +299,12 @@ export function analyze(s, opts = {}) {
   for (const f of front) linked.add(f.room);
   const q = [...linked];
   while (q.length) { const r = q.shift(); for (const n of adj[r]) if (!linked.has(n)) { linked.add(n); q.push(n); } }
+  // an upper level (opts.upper) is reached by a stair, not by a door to the outside: until stairs exist that is said
+  // once, softly, and the rooms are counted as reached
+  if (opts.upper) {
+    for (const rm of rooms) linked.add(rm.id);
+    if (rooms.some((rm) => rm.area >= 4)) add({ key: 'level:stair', level: 'soft', rule: 'stairUp', msg: 'No stair reaches this level yet (stairs come next)', at: centre(rooms.reduce((a, b) => (b.area > a.area ? b : a)), F) });
+  }
   for (const rm of rooms) {
     rm.doorCount = adj[rm.id].size + (open ? front.filter((f) => f.room === rm.id).length : rm.id === entryRoom ? 1 : 0);
     if (!linked.has(rm.id) && rm.area >= 4) add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
@@ -362,7 +369,7 @@ export function analyze(s, opts = {}) {
         msg: squeeze ? `${p.def.name}${label}: only reachable sideways (under 24 in)` : `${p.def.name}${label}: a person can't reach it from the front door`,
         at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id });
     };
-    if (open && !front.length) continue;     // no way in yet: said once, on the rooms
+    if ((open && !front.length) || opts.upper) continue;     // no way in yet (or a stair, still to come): said once
     for (const z of each) test([z], ` (${z.side} side)`, z.side);
     test(any, '', 'any');
   }
@@ -568,6 +575,11 @@ export function analyze(s, opts = {}) {
       }
       if (out) add({ key: `lot:${w.id}`, level: 'hard', rule: 'lotLine', msg: 'A wall crosses the lot line', at: { x: out[0], y: out[1] } });
     }
+  }
+  // ---- the level below (opts.below: its footprint): a wall standing past it is carried by a cantilevered slab ----
+  if (opts.below && opts.below.length) for (const w of walls) {
+    const q = overhangAt(w, opts.below);
+    if (q) add({ key: `overhang:${w.id}`, level: 'soft', rule: 'overhang', msg: 'A wall stands past the level below: the slab cantilevers to carry it', at: { x: q[0], y: q[1] } });
   }
   labelRooms(rooms, roomOf, occ, F);
   const hard = checks.filter((c) => c.level === 'hard').length, soft = checks.length - hard;

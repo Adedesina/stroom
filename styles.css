@@ -193,3 +193,16 @@ body.lensDown {
 .start input { flex: 1; min-width: 0; }
 .start button { background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 0 14px; font: 500 13px var(--sans); cursor: pointer; }
 .start button[disabled] { opacity: .5; cursor: default; }
+
+/* levels (v0.8): a numbered stack, top level on top, beside the plan's bottom left */
+.levels { left: calc(var(--L) + 28px); bottom: 76px; display: flex; flex-direction: column; gap: 2px; padding: 6px; max-height: calc(50vh - 120px); overflow-y: auto; }
+.levels button { border: 0; background: transparent; border-radius: 9px; cursor: pointer; color: var(--ink); }
+.levels .lv { width: 40px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; }
+.levels .lv b { font: 500 13px var(--mono); letter-spacing: .04em; line-height: 1; }
+.levels .lv span { font: 400 7px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); white-space: nowrap; overflow: hidden; max-width: 38px; }
+.levels .lv:hover { background: rgba(17,18,17,.06); }
+.levels .lv.on { background: var(--ink); color: #fff; }
+.levels .lv.on span { color: #bbb; }
+.levels .lvAdd { width: 40px; height: 28px; display: grid; place-items: center; }
+.levels .lvAdd svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.levels .lvAdd:hover { background: rgba(17,18,17,.06); }

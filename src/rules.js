@@ -45,6 +45,12 @@ export const RULES = {
   glareCone:    { value: 45, text: 'Sun counts as in your eyes within 45° of where you face', source: 'Design judgement', status: 'design rule' },
   wakeGlare:    { value: 20, text: 'Direct sun in your eyes for 20 min or more around waking', source: 'Design judgement (occupant comfort), from the owner\'s own east-facing bedroom', status: 'occupant rule' },
   morningSun:   { text: 'Someone who wants morning light gets direct sun in the room around waking', source: 'Design judgement (occupant preference)', status: 'occupant rule' },
+
+  // Levels (2026-12-17)
+  floorToFloor: r({ value: 120, text: 'Floor-to-floor height of a new level (10 ft)', source: 'Stroom default, agreed with the owner 2026-12-17; typical residential 9 to 10 ft' }),
+  slabDepth:    r({ value: 12, text: 'Floor structure depth between levels (12 in)', source: 'Typical wood-joist or thin concrete floor depth' }),
+  overhang:     { text: 'A wall past the level below stands on a cantilevered slab: it needs structure to carry it', source: 'Structural judgement', status: 'design rule' },
+  stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
 };
 
 export const CELL_IN = 6;          // one grid cell = 6 inches

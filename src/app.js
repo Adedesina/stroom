@@ -6,13 +6,15 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { feasibleBand, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
 import { infer, atLength } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
+import * as lv from './levels.js';
+import { distributeOp, spacingSnap } from './spacing.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
@@ -47,7 +49,9 @@ function newSiteProject() {
   return p;
 }
 let project = hist.load() || newSiteProject();
-siteC.compartments(project);
+siteC.compartments(project); lv.ensureLevels(project);
+// the history store of the level being edited (Level 1: the project's own branches; above: the level's compartment)
+const L = () => lv.storeOf(project, project.activeLevel);
 let siteSt = { data: null, place: { x: 0, y: 0 } }, siteKey = '';
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
 const ui = { hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
@@ -61,9 +65,11 @@ let v3d = null;
 
 // ---------- core loop ----------
 function recompute({ keepForks = false } = {}) {
-  state = hist.stateAt(project);
+  state = levelState(project.activeLevel);
   refreshSite();
+  stack = levelStack();
   A = analyze(state, aopts());
+  finishStack();
   for (const id of [...ui.selSet]) if (!state.walls[id] && !state.furn[id] && !state.doors[id] && !state.wins[id]) ui.selSet.delete(id);
   ui.band = ui.sel && state.walls[ui.sel] && isAxis(state.walls[ui.sel]) ? feasibleBand(state, ui.sel) : null;
   ui.rounds = roundHandles();
@@ -72,7 +78,92 @@ function recompute({ keepForks = false } = {}) {
   renderAll();
 }
 
-function aopts() { return { access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null }; }
+function aopts() {
+  const below = stack && stack.cur > 0 ? stack.levels[stack.cur - 1].fp : null;
+  return { access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null, upper: !!(stack && stack.cur > 0), below };
+}
+
+// ---------- levels ----------
+// Each level's state is the replay of its own ops. North and location belong to the building: they are Level 1's
+// (the site compartment places the building; Level 1 says which way it faces), and every level reads them from there.
+const lvCache = new Map();
+function levelState(id) {
+  const st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(id);
+  let s;
+  if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last) s = c.s;
+  else { s = hist.stateAt(st); lvCache.set(id, { b: b.id, head: st.head, n: b.ops.length, last, s, A: null }); }
+  if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site }; }
+  // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
+  s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - lv.slabIn();
+  return s;
+}
+// the solved geometry of a level that is not being edited (cached with its state)
+function levelGeo(id) { levelState(id); const c = lvCache.get(id); return (c.A ||= analyze(c.s)).geo; }
+let stack = null;
+// The whole stack: every level's elevation, height, geometry and footprint, and the slabs between them.
+function levelStack() {
+  const list = lv.levelList(project), cur = list.findIndex((l) => l.id === project.activeLevel);
+  const levels = list.map((l) => ({ ...l, geo: null, fp: [] }));
+  for (const l of levels) { l.geo = l.id === project.activeLevel ? null : levelGeo(l.id); l.fp = l.geo ? lv.footprint(l.geo) : []; }
+  return { levels, cur: Math.max(0, cur) };
+}
+// after the active level is analysed: its own footprint, and the slabs (they depend on it)
+function finishStack() {
+  if (!stack) return;
+  const me = stack.levels[stack.cur]; me.geo = A.geo; me.fp = lv.footprint(A.geo);
+  const sl = lv.slabsOf(stack.levels.map((l) => l.fp)); stack.slabs = sl.slabs; stack.roof = sl.roof;
+  const below = stack.cur > 0 ? stack.levels[stack.cur - 1] : null;
+  ui.under = below ? { rings: [...below.geo.plan, ...below.geo.apart.flatMap((g) => g.rings)], fp: below.fp, name: below.name } : null;
+  ui.slab = stack.cur > 0 ? stack.slabs[stack.cur] : null;
+}
+// what the 3D view stacks: every level at its floor with its walls' clear height, and the slabs between them
+function stack3d() {
+  if (!stack || !stack.slabs) return null;
+  return { cur: stack.cur, whole: !!ui.whole, slabIn: lv.slabIn(), slabs: stack.slabs, roof: stack.roof,
+    levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, clear: l.height - lv.slabIn(), A: i === stack.cur ? null : lvCache.get(l.id)?.A })) };
+}
+function switchLevel(id) {
+  if (id === project.activeLevel) return;
+  cancelDrag(); if (chain) endChain();
+  project.activeLevel = id; ui.selSet.clear(); preview = null; forks = [];
+  recompute(); renderLevels();
+}
+function addLevelAbove() {
+  const list = lv.levelList(project), top = list[list.length - 1];
+  const s = levelState(top.id), a = top.id === project.activeLevel ? A : analyze(s);
+  const r = lv.outsideWallOps(s, a);
+  lv.addLevel(project, r.ops, r.ops.length ? `Copied the outside walls of ${top.name}` : 'New level');
+  ui.selSet.clear(); preview = null;
+  recompute(); renderLevels();
+  toast(r.ops.length ? `${lv.activeLevel(project).name}: ${r.walls} ${r.all ? '' : 'outside '}wall${r.walls === 1 ? '' : 's'} copied from ${top.name}, with their windows` : `${lv.activeLevel(project).name} added`);
+}
+function renderLevels() {
+  const el = $('levels'); if (!el) return;
+  const list = lv.levelList(project);
+  el.innerHTML = `<button class="lvAdd" id="lvAdd" title="Add a level above (copies the outside walls of the top level)" aria-label="Add a level above"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>` +
+    [...list].reverse().map((l) => `<button class="lv ${l.id === project.activeLevel ? 'on' : ''}" data-level="${l.id}" title="${esc(l.name)} · floor at ${ftIn(l.elev)} · ${ftIn(l.height)} floor to floor"><b>${String(l.index + 1).padStart(2, '0')}</b><span>${esc(l.name)}</span></button>`).join('');
+  el.querySelectorAll('[data-level]').forEach((b) => (b.onclick = () => switchLevel(b.dataset.level)));
+  $('lvAdd').onclick = addLevelAbove;
+}
+function levelPanel() {
+  const l = lv.activeLevel(project), list = lv.levelList(project), sl = stack?.slabs?.[stack.cur], clear = l.height - lv.slabIn();
+  return `<h3>${esc(l.name)}<span class="muted"> · ${list.length} level${list.length > 1 ? 's' : ''}</span></h3>
+    <div class="props">
+      <label>Name<input id="lvName" type="text" value="${esc(l.name)}"></label>
+      <label>Floor to floor<input id="lvH" type="text" value="${fmtIn(l.height)}"></label>
+    </div>
+    <ul class="rooms"><li><span>Floor at</span><b>${ftIn(l.elev)}</b></li><li><span>Walls rise to the slab above</span><b>${ftIn(clear)}</b></li>
+    ${sl && sl.length ? `<li><span>${l.index ? 'Floor slab' : 'Ground slab'} (follows the walls)</span><b>${Math.round(lv.slabArea(sl) / 4)} sf</b></li>` : ''}</ul>
+    <div class="row">${btn('lvUp', 'Add level above', 'Copies the outside walls (and their windows) of the top level')}${l.index ? btn('lvDel', 'Delete level') : ''}</div>
+    <p class="hint">Each level is its own compartment: its own walls, furniture, undo and branches. The slab under a level covers both its walls and the ones below, out to their outside faces, so it follows every change on either level.</p>`;
+}
+function wireLevelPanel() {
+  const l = lv.activeLevel(project);
+  num2($('lvName'), (v) => { lv.renameLevel(project, l.id, v); hist.save(project); renderLevels(); renderPanel(); });
+  num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < 84 || i > 360) return toast('Type a height between 7 and 30 ft, like 10\' or 9\'6'); lv.setLevelHeight(project, l.id, i); recompute({ keepForks: true }); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
+  $('lvUp').onclick = addLevelAbove;
+  if ($('lvDel')) $('lvDel').onclick = () => { if (!confirm(`Delete ${l.name} and everything drawn on it?`)) return; lv.removeLevel(project, l.id); lvCache.delete(l.id); ui.selSet.clear(); recompute(); renderLevels(); toast(`${l.name} deleted`); };
+}
 
 // ---------- the site compartment ----------
 // Where the sun is comes from the looked-up site (its own lat/lon and time zone); which way the unit faces stays the unit's north.
@@ -123,16 +214,63 @@ function fitSite() {
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
 }
 function current() { return preview || { s: state, A }; }
-function renderAll() { paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo); }
+function renderAll() { paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
   ui.attrAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 40, (tc ? tc.getBoundingClientRect().bottom : 76) + 12];
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118];
+  if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();
   const c = current(); draw(cv, view, c.s, c.A, ui); tintBars(c.A); }
 
+// ---------- the rotate grip ----------
+// A small circle above the selection: drag it to turn the selection about its middle, with a live preview. The turn
+// snaps to whole degrees, to 15 degree steps and to square or parallel with a wall that is not selected; furniture on
+// its own turns in quarter turns (its clearances are checked on the 6 in grid). Alt: no snapping. Type an angle while
+// dragging, then Enter. Esc puts it back.
+function gripOf() {
+  if (ui.tool !== 'select' || ui.in3d || !ui.selSet.size || chain) return null;
+  const ids = selIds(); if (!ids.length || ids.every((id) => state.doors[id] || state.wins[id])) return null;
+  const b = bounds(state, ids); if (!b) return null;
+  const one = ids.length === 1 && state.furn[ids[0]] ? A.furn.find((x) => x.f.id === ids[0]) : null;
+  const c = one ? [one.cx, one.cy] : [Math.round(b.cx * 2) / 2, Math.round(b.cy * 2) / 2];
+  return { c, at: [b.cx, b.y0 - 30 / view.scale], top: [b.cx, b.y0], ids, furnOnly: ids.every((id) => state.furn[id]) };
+}
+const wallAngle = (w) => Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 180 / Math.PI;
+function turnSnap(d, raw) {
+  if (altDown) return { deg: Math.round(raw * 2) / 2, label: 'snapping off' };
+  if (d.furnOnly) return { deg: Math.round(raw / 90) * 90, label: 'quarter turns' };
+  const near = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+  // square or parallel to a wall that is not turning (a selected straight wall lined up with it)
+  const mine = d.ids.map((id) => state.walls[id]).filter((w) => w && !w.bulge).slice(0, 20);
+  let best = null;
+  if (mine.length) for (const o of Object.values(state.walls)) {
+    if (o.bulge || d.ids.includes(o.id)) continue;
+    for (const w of mine) for (let k = -4; k <= 4; k++) {
+      const t = wallAngle(o) - wallAngle(w) + k * 90, e = near(t, raw);
+      if (e < 2.5 && (!best || e < best.e)) best = { e, deg: ((t + 540) % 360) - 180, label: k % 2 ? 'square to a wall' : 'parallel to a wall' };
+    }
+  }
+  if (best) return best;
+  const step = Math.round(raw / 15) * 15;
+  if (near(step, raw) < 2.5) return { deg: step, label: '' };
+  return { deg: Math.round(raw), label: '' };
+}
+// the op that turns the selection by deg (screen clockwise); one piece of furniture turns in place
+function turnOp(ids, deg, c = null) {
+  if (!deg) return { error: 'Not turned' };
+  if (ids.length === 1 && state.furn[ids[0]]) {
+    const f = state.furn[ids[0]], q = (((Math.round(deg / 90) % 4) + 4) % 4); if (!q) return { error: 'Not turned' };
+    const p = A.furn.find((x) => x.f.id === f.id), s = cloneState(state); s.furn[f.id].rot = (f.rot + q) % 4;
+    const r = analyze(s).furn.find((x) => x.f.id === f.id);
+    return { op: { t: 'moveFurn', id: f.id, type: f.type, x: Math.round(f.x + p.cx - r.cx), y: Math.round(f.y + p.cy - r.cy), rot: (f.rot + q) % 4 } };
+  }
+  return rotateOp(state, ids, deg, c);
+}
+const fmtDeg = (d) => `${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}°`;
+
 function commit(op) {
-  const forked = hist.commit(project, op);
+  const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;
   recompute();
@@ -141,16 +279,17 @@ function commit(op) {
 function previewOp(op) {
   const s = cloneState(state); applyOp(s, op);
   preview = { s, A: analyze(s, aopts()) };
+  if (stack && stack.cur > 0) { const fps = stack.levels.map((l, i) => (i === stack.cur ? lv.footprint(preview.A.geo) : l.fp)); ui.slab = lv.slabsOf(fps).slabs[stack.cur]; }
   paint(); renderTop();
 }
 
 function scheduleForks() {
   clearTimeout(forksTimer); if (cancelForks) cancelForks();
   forks = []; renderForks();
-  if (project.head < hist.branch(project).ops.length) return;
+  if (L().head < hist.branch(L()).ops.length) return;
   forksTimer = setTimeout(() => {
     const s = state, base = A;
-    cancelForks = ghostForks(s, base, (res) => { forks = res; renderForks(); });
+    const o = aopts(); cancelForks = ghostForks(s, base, (res) => { forks = res; renderForks(); }, 8, { upper: o.upper, below: o.below, lot: o.lot });
   }, 500);
 }
 
@@ -408,7 +547,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
   if (ui.sitePick) { const pc = parcelAt(p); if (pc) findSite(pc.id); else toast('Click inside a parcel to use it as the lot'); return; }
   if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; setState('drag:site'); return; }
-  if (project.head < hist.branch(project).ops.length) toast('Viewing the past: your next edit starts a new branch');
+  if (L().head < hist.branch(L()).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
   if (ui.tool === 'wall' || ui.tool === 'arc') {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
@@ -416,6 +555,11 @@ cv.addEventListener('pointerdown', (e) => {
     drag = { mode: 'wallDraw', start, a: [a.x, a.y], into: travelInto([a.x, a.y]), id: rid('w') }; setState('drawing'); paint(); return;
   }
   // the select tool: handles first (they edit, they never start a tool), then what is under the pointer
+  const gp = ui.grip;
+  if (gp && dist([p.x, p.y], gp.at) < 10 / view.scale) {
+    if (gp.ids.some((id) => locked(state, id))) { toast('Locked. Press L to unlock it.'); return; }
+    drag = { mode: 'rotate', start, ids: gp.ids, c: gp.c, furnOnly: gp.furnOnly, a0: Math.atan2(gp.at[1] - gp.c[1], gp.at[0] - gp.c[0]) }; setState('drag:rotate'); return;
+  }
   const hd = hitHandle(p);
   if (hd && hd.kind === 'round') { drag = { mode: 'round', r: hd.r, start, id: rid('w') }; setState('drag:round'); return; }
   if (hd) {
@@ -452,6 +596,7 @@ function hoverHint(p) {
     const e = wallEndAt(q, SNAP_PX / view.scale);
     return e ? { x: p.x, y: p.y, text: ui.tool === 'arc' ? 'draw from here · tangent' : 'draw from here' } : null;
   }
+  if (ui.grip && dist([p.x, p.y], ui.grip.at) < 10 / view.scale) return { x: p.x, y: p.y, text: ui.grip.furnOnly ? 'drag to turn · quarter turns' : 'drag to turn · 15° steps, walls · Alt free' };
   const hd = hitHandle(p);
   if (hd) return { x: p.x, y: p.y, text: hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
   const list = pickAll(p), top = list[0];
@@ -531,6 +676,15 @@ cv.addEventListener('pointermove', (e) => {
     const r = moveOp(state, drag.ids, dx, dy); if (r.error) { ui.hover = { x: p.x, y: p.y, text: r.error }; paint(); return; }
     drag.op = r.op; previewOp(r.op); return;
   }
+  if (drag.mode === 'rotate') {
+    const a = Math.atan2(p.y - drag.c[1], p.x - drag.c[0]), raw = ((((a - drag.a0) * 180) / Math.PI + 540) % 360) - 180;
+    const r = turnSnap(drag, raw); drag.deg = r.deg; drag.dv = [1, 0];
+    ui.turn = { c: drag.c, a0: drag.a0, deg: r.deg, p: [p.x, p.y] };
+    ui.hover = { x: p.x, y: p.y, text: `turn ${fmtDeg(r.deg)}${r.label ? ' · ' + r.label : ''}` };
+    const res = turnOp(drag.ids, r.deg, drag.c);
+    if (res.error) { drag.op = null; preview = null; paint(); return; }
+    drag.op = res.op; previewOp(res.op); return;
+  }
   if (drag.mode === 'opening') {
     const r = placeOpening(drag.kind, drag.id, p);
     if (!r) return;
@@ -550,7 +704,10 @@ cv.addEventListener('pointermove', (e) => {
     drag.op = res.op; ui.hover = { x: p.x, y: p.y, text: `radius ${ftIn(Math.round(res.R * CELL_IN))}${stop}` }; previewOp(res.op); return;
   }
   if (drag.mode === 'furn') {
-    const x = Math.round(p.x - drag.dx), y = Math.round(p.y - drag.dy);
+    let x = Math.round(p.x - drag.dx), y = Math.round(p.y - drag.dy);
+    // equal spacing: centred between its neighbours, or a gap matching one already in the row (Alt: off)
+    ui.spacing = null;
+    if (!altDown) { const sp = spacingSnap(state, A, state.furn[drag.id], x, y, view.scale); x = sp.x; y = sp.y; ui.spacing = sp.marks.length ? sp.marks : null; }
     ui.deleting = !state.shell.open && (p.x < -3 || p.y < -3 || p.x > W + 3 || p.y > H + 3);
     drag.dv = [x - state.furn[drag.id].x, y - state.furn[drag.id].y];
     drag.op = { t: 'moveFurn', id: drag.id, type: drag.type, x, y, rot: drag.rot };
@@ -634,6 +791,7 @@ cv.addEventListener('pointerup', (e) => {
     const b = { x0: d.x0, y0: d.y0, x1: d.last.x, y1: d.last.y, crossing: d.last.x < d.x0 };
     selectIds(boxPick(b), d.how === 'replace' ? 'replace' : d.how); return;
   }
+  if (d.mode === 'rotate') { preview = null; ui.turn = null; ui.hover = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'moveSel') { preview = null; ui.snap = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'translate' || d.mode === 'round') {
     preview = null; ui.snap = null; ui.hover = null;
@@ -645,14 +803,14 @@ cv.addEventListener('pointerup', (e) => {
     if (d.moved) { if (d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   }
   if (!d.moved) { tap(d, toCell(e)); return; }
-  if (d.mode === 'furn') { preview = null; if (del) { ui.selSet.clear(); commit({ t: 'delFurn', id: d.id, type: d.type }); } else if (d.op) commit(d.op); else recompute(); return; }
+  if (d.mode === 'furn') { preview = null; ui.spacing = null; if (del) { ui.selSet.clear(); commit({ t: 'delFurn', id: d.id, type: d.type }); } else if (d.op) commit(d.op); else recompute(); return; }
   if (d.mode === 'wall') { preview = null; if (del) { ui.selSet.clear(); commit({ t: 'delWall', id: d.id }); } else if (d.op && d.op.to !== d.range.cur) commit(d.op); else recompute(); return; }
 });
 cv.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; cancelDrag(); });
 // Esc, a second finger, or a lost pointer: drop what is not committed and show the model as it was
 function cancelDrag() {
   if (!drag) return false;
-  drag = null; preview = null; ui.box = null; ui.dims = null; ui.snap = null; ui.hover = null; ui.deleting = false; ui.numeric = null;
+  drag = null; preview = null; ui.box = null; ui.dims = null; ui.snap = null; ui.hover = null; ui.deleting = false; ui.numeric = null; ui.turn = null; ui.spacing = null;
   setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
 }
 cv.addEventListener('dblclick', (e) => {
@@ -758,15 +916,23 @@ function placeFree(type) {
 const typing = (t) => t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
 let clip = null;
 // a number typed while drawing or moving (no field to click first): Enter applies it, Esc clears it
-const NUMKEY = /^[0-9.'"\-\/<a-z ]$/i;
+const NUMKEY = /^[0-9.'"\-\/<a-z ]$/i;   // (a turn takes degrees: 30, -45)
 function numericTarget() {
   if (chain) return 'Length';
   if (drag && (drag.mode === 'wallDraw')) return 'Length';
+  if (drag && drag.mode === 'rotate') return 'Turn';
   if (drag && ['moveSel', 'furn', 'translate', 'wall'].includes(drag.mode) && drag.dv) return 'Move';
   if (ui.numPrompt === 'Offset' && ui.sel && state.walls[ui.sel]) return 'Offset';
   return null;
 }
 function applyNumeric() {
+  if (numericTarget() === 'Turn') {
+    const deg = parseFloat(ui.numeric); ui.numeric = null;
+    if (!isFinite(deg)) { toast('Type an angle in degrees, like 30 or -45'); paint(); return; }
+    const d0 = drag; drag = null; preview = null; ui.turn = null; ui.hover = null; setState('idle');
+    const r = turnOp(d0.ids, d0.furnOnly ? Math.round(deg / 90) * 90 : deg, d0.c);
+    if (r.error) { toast(r.error); recompute(); return; } commit(r.op); return;
+  }
   const v = parseLength(ui.numeric), kind = numericTarget(); ui.numeric = null;
   if (!v) { toast('Type a length like 12, 12\'6, 150", 3.2m (add <45 for an angle)'); paint(); return; }
   if (kind === 'Length') {
@@ -898,8 +1064,8 @@ function rotateSelected(dir = 1) {
   run(rotateOp(state, ids, dir > 0 ? -90 : 90), false);
 }
 
-function doUndo() { hist.undo(project); preview = null; recompute(); }
-function doRedo() { if (hist.redo(project)) { preview = null; recompute(); } else toast('Nothing to redo'); }
+function doUndo() { hist.undo(L()); preview = null; recompute(); }
+function doRedo() { if (hist.redo(L())) { preview = null; recompute(); } else toast('Nothing to redo'); }
 function setTool(t) {
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
@@ -911,7 +1077,7 @@ function setTool(t) {
 }
 let lastMove = null; cv.addEventListener('pointermove', (e) => { lastMove = e; });
 document.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
-function doFork() { const b = hist.fork(project); toast(`Forked: ${b.name}`); recompute(); }
+function doFork() { const b = hist.fork(L()); toast(`Forked: ${b.name}`); recompute(); }
 
 // ---------- top bar ----------
 function renderTop() {
@@ -992,7 +1158,7 @@ function renderPanel() {
       <div class="props">
         <label>Width<input id="nW" type="number" min="12" max="240" step="2" value="${Math.round(o.width * CELL_IN)}"><em>in</em></label>
         <label>Sill<input id="nS" type="number" min="0" max="90" step="1" value="${o.sill}"><em>in</em></label>
-        <label>Head<input id="nH" type="number" min="24" max="${w ? wallH(w) : 96}" step="1" value="${o.head}"><em>in</em></label>
+        <label>Head<input id="nH" type="number" min="24" max="${w ? wallHs(state, w) : 96}" step="1" value="${o.head}"><em>in</em></label>
       </div>
       ${curved ? `<div class="row opts"><button id="gC" class="${o.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gF" class="${o.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>` : ''}
       ${openExtra(id, 'window')}
@@ -1001,7 +1167,7 @@ function renderPanel() {
     const num = (el, f) => { el.onchange = () => { const v = parseFloat(el.value); if (!isNaN(v)) f(v); }; el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); }; };
     num($('nW'), (v) => resizeOpening('window', id, Math.max(12, Math.min(240, v)) / CELL_IN));
     num($('nS'), (v) => commit({ t: 'setWin', id, set: { sill: Math.max(0, Math.min(o.head - 12, v)) }, label: `Window sill ${v} in` }));
-    num($('nH'), (v) => commit({ t: 'setWin', id, set: { head: Math.max(o.sill + 12, Math.min(w ? wallH(w) : 96, v)) }, label: `Window head ${v} in` }));
+    num($('nH'), (v) => commit({ t: 'setWin', id, set: { head: Math.max(o.sill + 12, Math.min(w ? wallHs(state, w) : 96, v)) }, label: `Window head ${v} in` }));
     if (curved) { $('gC').onclick = () => commit({ t: 'setWin', id, set: { glaze: 'curved' }, label: 'Curved glass' }); $('gF').onclick = () => commit({ t: 'setWin', id, set: { glaze: 'flat' }, label: 'Flat panes' }); }
     $('bDelN').onclick = delSelected; wireOpenExtra(id, 'window');
     return;
@@ -1010,14 +1176,14 @@ function renderPanel() {
   const issues = [...A.checks].filter((c) => c.tag !== 'access' || ui.lens.access).sort((a, b) => (a.level === 'hard' ? 0 : 1) - (b.level === 'hard' ? 0 : 1));
   const st = site();
   const sd = siteSt.data;
-  el.innerHTML = `<h3>Site</h3>${sitePanel()}
+  el.innerHTML = levelPanel() + `<h3>Site</h3>${sitePanel()}
     <div class="row">${sd || state.shell.open ? '' : `<select id="place" style="width:auto">${PLACES.map((pl, i) => `<option value="${i}" ${pl.place === st.place ? 'selected' : ''}>${pl.place}</option>`).join('')}</select>`}
     <button id="nL" class="rot" title="Turn north 45° anticlockwise" aria-label="Turn north 45° anticlockwise"><svg viewBox="0 0 20 20"><path d="M5 9a6 6 0 1 1 2 5M5 4v5h5"/></svg></button><span class="lab">${sd ? 'Turn the plan · ' : ''}Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" class="rot" title="Turn north 45° clockwise" aria-label="Turn north 45° clockwise"><svg viewBox="0 0 20 20"><path d="M15 9a6 6 0 1 0-2 5M15 4v5h-5"/></svg></button></div>
   <h3>Rooms</h3><ul class="rooms">${A.rooms.filter((r) => r.area >= 6).map((r) => `<li><span>${r.name}</span><b>${Math.round(r.area)} sf</b></li>`).join('')}</ul>
     <h3>Issues</h3>${issues.length ? `<ul class="issues">${issues.map((c) => `<li class="${c.level}" data-key="${c.key}">${esc(c.msg)}<small>${esc(RULES[c.rule]?.source || '')}${RULES[c.rule]?.status ? ' · ' + RULES[c.rule].status : ''}</small></li>`).join('')}</ul>` : '<p class="muted">No issues. Everything checks out.</p>'}`;
   if ($('place')) $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
-  wireSitePanel();
-  const turn = (d) => { const n = (((st.north + d) % 360) + 360) % 360; commit({ t: 'setSite', set: { north: n }, label: `Set north: plan up faces ${compass(n)}` }); };
+  wireSitePanel(); wireLevelPanel();
+  const turn = (d) => { if (project.activeLevel !== lv.L1) return toast('North belongs to the whole building: turn it on Level 1'); const n = (((st.north + d) % 360) + 360) % 360; commit({ t: 'setSite', set: { north: n }, label: `Set north: plan up faces ${compass(n)}` }); };
   $('nL').onclick = () => turn(-45); $('nR').onclick = () => turn(45);
   el.querySelectorAll('.issues li').forEach((li) => li.addEventListener('click', () => {
     const c = A.checks.find((x) => x.key === li.dataset.key); ui.flash = c.key; if (c.furn) ui.sel = c.furn; renderPanel(); paint();
@@ -1069,7 +1235,7 @@ function wallProps(id) {
   return `<h3>Wall · ${ftIn(lenIn)}${kind ? ' · ' + kind : ''}</h3>
     <div class="props">
       <label>Thickness<input id="wT" type="number" min="2" max="24" step="0.5" value="${w.thick ?? DEF_T_IN}"><em>in</em></label>
-      <label>Height<input id="wH" type="number" min="12" max="240" step="1" value="${w.height ?? DEF_H_IN}"><em>in</em></label>
+      <label>Height<input id="wH" type="number" min="12" max="240" step="1" value="${w.height ?? ''}" placeholder="${wallHs(state, w)}" title="Empty: the wall rises to the slab above (${wallHs(state, w)} in on this level)"><em>in</em></label>
       <label>Curve<input id="wB" type="number" step="1" value="${Math.round((w.bulge || 0) * CELL_IN)}"><em>in</em></label>
     </div>
     <div class="row"><button id="wRL" title="Turn 15° anticlockwise about its middle">Turn −15°</button><button id="wRR" title="Turn 15° clockwise about its middle">Turn +15°</button></div>
@@ -1160,6 +1326,7 @@ function multiPanel(el) {
     <div class="row opts">${Object.entries(by).filter(([, v]) => v.length).map(([k, v]) => `<button data-only="${k}" title="Keep only these">${v.length} ${k === 'furniture' ? 'furniture' : k + (v.length > 1 ? 's' : '')}</button>`).join('')}</div>
     <div class="props"><label>Move X<input id="mX" type="text" placeholder="0"></label><label>Move Y<input id="mY" type="text" placeholder="0"></label><label>Turn<input id="mR" type="number" step="15" placeholder="90"><em>°</em></label></div>
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D')}${btn('xMir', 'Mirror ↔', 'M')}${btn('xMirY', 'Mirror ↕', 'Shift+M')}</div>
+    ${by.furniture.length + by.wall.length >= 3 ? `<div class="row">${btn('xDist', 'Space evenly', 'Equal gaps along the line they spread out on; the two ends stay')}</div>` : ''}
     <div class="row">${btn('xGrp', g.size ? 'Ungroup' : 'Group', 'Cmd+G · Cmd+Shift+G')}${btn('xLock', ids.every((i) => entity(i).lock) ? 'Unlock' : 'Lock', 'L')}${by.wall.length ? btn('xCon', 'Connected walls', 'Add every wall joined to these') : ''}${btn('xDel', 'Delete')}</div>
     <p class="hint">Drag any of them to move them all (they snap like a drawing). Type a distance while dragging, then Enter. Shift+click adds or removes; drag on empty floor to box-select (rightward: wholly inside; leftward: touching). Tab cycles overlapping things.</p>`;
   el.querySelectorAll('[data-only]').forEach((b) => (b.onclick = () => selectIds(by[b.dataset.only])));
@@ -1167,6 +1334,7 @@ function multiPanel(el) {
   num2($('mX'), mv); num2($('mY'), mv);
   num2($('mR'), (v) => { const d = parseFloat(v); if (d) run(rotateOp(state, ids, -d), false); });
   $('xMirY').onclick = () => run(mirrorOp(state, ids, 'y'), false);
+  if ($('xDist')) $('xDist').onclick = () => run(distributeOp(state, A, ids), false);
   $('xGrp').onclick = () => (g.size ? ungroupSel() : groupSel());
   if ($('xCon')) $('xCon').onclick = () => selectIds(connectedWalls(by.wall), 'add');
   $('xDel').onclick = delSelected;
@@ -1190,6 +1358,7 @@ function wireWallProps(id) {
   const w = state.walls[id], num = (el, f) => { el.onchange = () => { const v = parseFloat(el.value); if (!isNaN(v)) f(v); }; el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); }; };
   num($('wT'), (v) => run(thickOp(state, id, v, $('wKeep')?.value || 'center'), false));
   num($('wH'), (v) => commit({ t: 'editWall', id, set: { height: Math.max(12, Math.min(240, v)) }, label: `Wall height ${v} in` }));
+  $('wH').addEventListener('change', () => { if ($('wH').value.trim() === '' && w.height != null) commit({ t: 'editWall', id, set: { height: null }, carry: false, label: 'Wall rises to the slab above' }); });
   num($('wB'), (v) => { const L = dist([w.x1, w.y1], [w.x2, w.y2]), b = Math.max(-L / 2, Math.min(L / 2, v / CELL_IN)); commit({ t: 'editWall', id, set: { bulge: b }, label: b ? 'Curved a wall' : 'Straightened a wall' }); });
   const turn = (deg) => {
     const m = [(w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2], a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
@@ -1221,7 +1390,7 @@ function site() { return A.site; }
 function renderForks() {
   const el = $('forks'); if (!el) return;
   if (ui.sel) { el.innerHTML = ''; return; }
-  const scrubbing = project.head < hist.branch(project).ops.length;
+  const scrubbing = L().head < hist.branch(L()).ops.length;
   el.innerHTML = `<h3>Ghost forks</h3>` + (scrubbing ? '<p class="muted">Suggestions appear at the latest step.</p>' :
     forks.length ? forks.map((f, i) => `<div class="fork"><b>${esc(f.label)}</b>
       ${f.fixes.slice(0, 2).map((x) => `<small class="fix">Fixes: ${esc(x)}</small>`).join('')}
@@ -1230,40 +1399,40 @@ function renderForks() {
       <div class="row"><button data-apply="${i}">Apply</button><button data-forkwith="${i}">Fork with it</button></div></div>`).join('')
     : '<p class="muted">Looking for nearby moves that score better…</p>');
   el.querySelectorAll('[data-apply]').forEach((b) => (b.onclick = () => commit(forks[+b.dataset.apply].op)));
-  el.querySelectorAll('[data-forkwith]').forEach((b) => (b.onclick = () => { const f = forks[+b.dataset.forkwith]; hist.fork(project, f.label); commit(f.op); }));
+  el.querySelectorAll('[data-forkwith]').forEach((b) => (b.onclick = () => { const f = forks[+b.dataset.forkwith]; hist.fork(L(), f.label); commit(f.op); }));
 }
 
 const metricCache = new Map();
 function branchSummary(b) {
-  const key = b.id + ':' + b.ops.length;
+  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length;
   if (!metricCache.has(key)) {
-    const p = { ...project, current: b.id, head: b.ops.length };
+    const p = { ...L(), current: b.id, head: b.ops.length };
     metricCache.set(key, analyze(hist.stateAt(p)));
   }
   return metricCache.get(key);
 }
 function renderBranches() {
   const el = $('branches'); if (!el) return;
-  const rows = hist.tree(project);
+  const rows = hist.tree(L());
   el.innerHTML = `<h3>Branches</h3><ul class="tree">${rows.map(({ b, depth }) => { const a = branchSummary(b);
-      return `<li class="${b.id === project.current ? 'cur' : ''}" data-b="${b.id}" style="padding-left:${8 + depth * 14}px">
+      return `<li class="${b.id === L().current ? 'cur' : ''}" data-b="${b.id}" style="padding-left:${8 + depth * 14}px">
         <span>${depth ? '└ ' : ''}${esc(b.name)}</span><small>${a.header} · ${a.hard} problems · ${Math.round(a.metrics.efficiency * 100)}%</small>
         ${b.id !== 'main' ? `<button class="x" data-del="${b.id}" aria-label="Delete branch">×</button>` : ''}</li>`; }).join('')}</ul>
     <div class="row"><button id="bFork2">Fork here</button><button id="bBlank">Blank branch</button></div>
-    <h3>Compare</h3><select id="cmp"><option value="">Compare this branch with…</option>${rows.filter(({ b }) => b.id !== project.current).map(({ b }) => `<option value="${b.id}" ${compareWith === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
+    <h3>Compare</h3><select id="cmp"><option value="">Compare this branch with…</option>${rows.filter(({ b }) => b.id !== L().current).map(({ b }) => `<option value="${b.id}" ${compareWith === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
     <ul id="diff" class="diff"></ul>`;
   el.querySelectorAll('.tree li').forEach((li) => li.addEventListener('click', (e) => {
-    if (e.target.dataset.del) { hist.removeBranch(project, e.target.dataset.del); recompute(); return; }
-    hist.switchTo(project, li.dataset.b); ui.sel = null; recompute();
+    if (e.target.dataset.del) { hist.removeBranch(L(), e.target.dataset.del); recompute(); return; }
+    hist.switchTo(L(), li.dataset.b); ui.sel = null; recompute();
   }));
   $('bFork2').onclick = doFork;
-  $('bBlank').onclick = () => { project.head = 0; hist.fork(project, 'blank'); recompute(); toast('A blank branch: the empty lot. Your other branches are kept.'); };
+  $('bBlank').onclick = () => { L().head = 0; hist.fork(L(), 'blank'); recompute(); toast('A blank branch: the empty lot. Your other branches are kept.'); };
   $('cmp').onchange = (e) => { compareWith = e.target.value; renderDiff(); };
   renderDiff();
 }
 function renderDiff() {
   const el = $('diff'); if (!el) return;
-  const other = project.branches[compareWith];
+  const other = L().branches[compareWith];
   if (!other) { el.innerHTML = ''; return; }
   el.innerHTML = hist.diffSentences(A, branchSummary(other)).map((t) => `<li>${esc(t)}</li>`).join('');
 }
@@ -1271,25 +1440,25 @@ function renderDiff() {
 // ---------- timeline ----------
 let playTimer = null;
 function renderTimeline() {
-  const b = hist.branch(project), n = b.ops.length, h = project.head;
+  const b = hist.branch(L()), n = b.ops.length, h = L().head;
   const t = $('scrub'); t.max = n; t.value = h;
   const open = state.shell.open, d = siteSt.data, where = !open ? 'test shell' : d ? (d.lot ? `lot ${d.lot.id}` : d.query.matched) : 'no site yet';
   const last = h > 0 ? describeOp(b.ops[h - 1], names) : open ? 'Empty lot' : 'Empty shell';
   $('stepLabel').textContent = `${h} / ${n} · ${last}`;
-  $('crumb').textContent = `${where} / ${b.name} · step ${h}`;
+  $('crumb').textContent = `${where} / ${lv.activeLevel(project).name} / ${b.name} · step ${h}`;
   $('shellTag').textContent = !open ? 'Test shell, not a real site · 32′ × 26′ · 6 in grid' : d ? `${d.lot ? `Lot ${d.lot.id}${d.lot.address ? ' · ' + d.lot.address : ''}` : d.query.matched} · 6 in grid` : 'No site yet · 6 in grid';
   // no plan without a real site: the start card until a site is found (or something is already drawn)
-  $('start').hidden = !open || !!d || b.ops.length > 0 || ui.in3d;
+  $('start').hidden = !open || !!d || b.ops.length > 0 || ui.in3d || project.activeLevel !== lv.L1;
   $('pastHint').hidden = h >= n;
 }
-$('scrub').addEventListener('input', (e) => { project.head = +e.target.value; preview = null; recompute(); });
+$('scrub').addEventListener('input', (e) => { L().head = +e.target.value; preview = null; recompute(); });
 $('play').addEventListener('click', () => {
   if (playTimer) { stopPlay(); return; }
-  if (project.head >= hist.branch(project).ops.length) project.head = 0;
+  if (L().head >= hist.branch(L()).ops.length) L().head = 0;
   playIcon(true);
   playTimer = setInterval(() => {
-    if (project.head >= hist.branch(project).ops.length) { stopPlay(); return; }
-    project.head++; recompute();
+    if (L().head >= hist.branch(L()).ops.length) { stopPlay(); return; }
+    L().head++; recompute();
   }, 450);
 });
 
@@ -1333,19 +1502,20 @@ $('sunPlay').onclick = () => {
 };
 function toggle3D() {
   ui.in3d = !ui.in3d;
-  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d;
-  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; toast('3D is still loading, try again'); return; } } else v3d?.hide();
+  $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('bWhole').hidden = !ui.in3d;
+  if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bWhole').hidden = true; toast('3D is still loading, try again'); return; } } else v3d?.hide();
   renderAll();
 }
 let create3DLazy = () => null;
 $('b3d').onclick = toggle3D;
 $('bCut').onclick = () => { ui.cut = !ui.cut; $('bCut').classList.toggle('on', ui.cut); renderAll(); };
+$('bWhole').onclick = () => { ui.whole = !ui.whole; $('bWhole').classList.toggle('on', ui.whole); renderAll(); };
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); paint(); };
 $('bExport').onclick = () => {
   const blob = new Blob([JSON.stringify({ graph: state, project }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `stroom-${hist.branch(project).name.replace(/\W+/g, '-')}.json`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `stroom-${hist.branch(L()).name.replace(/\W+/g, '-')}.json`; a.click();
 };
 $('bImport').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
@@ -1353,7 +1523,7 @@ $('file').onchange = async (e) => {
   try {
     const data = JSON.parse(await f.text()); const p = data.project || data;
     if (!p.branches || !p.shell || !p.branches.main) throw new Error('shape');
-    project = p; siteC.compartments(project); siteKey = ''; ui.sel = null; recompute(); toast('Project imported');
+    project = p; siteC.compartments(project); lv.ensureLevels(project); lvCache.clear(); siteKey = ''; renderLevels(); ui.sel = null; recompute(); toast('Project imported');
   } catch { toast("That file isn't a Stroom project"); }
 };
 
@@ -1380,7 +1550,7 @@ placeLenses(); new ResizeObserver(placeLenses).observe(document.querySelector('.
 import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d')); }).catch(() => { create3DLazy = () => null; });
 
 buildTray();
-state = hist.stateAt(project);
+renderLevels();
 recompute(); fit(); paint();
 // the start card: find the site first
 {
@@ -1388,5 +1558,5 @@ recompute(); fit(); paint();
   $('startGo').onclick = go;
   $('startQ').onkeydown = (e) => { if (e.key === 'Enter') go(); e.stopPropagation(); };
 }
-window.__rg = { get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
+window.__rg = { lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
   toScreen: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + view.ox + x * view.scale, r.top + view.oy + y * view.scale]; } };
