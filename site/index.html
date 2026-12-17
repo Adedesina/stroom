@@ -1,111 +1,80 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ecebe8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Stroom: a training tool for planning homes</title>
 <meta name="description" content="Stroom is a training tool for planning homes. You draw the plan; it shows you how the plan works for the people who live in it, and why: code checks, walking reach, daylight, and the morning sun on the bed.">
 <meta property="og:title" content="Stroom"><meta property="og:description" content="A training tool for planning homes. You draw the plan; it shows you how the plan works for the people who live in it, and why.">
 <link rel="stylesheet" href="/site.css"></head>
-<body class="rg"><a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="word" href="/">Stroom</a>
-  <a class="where lbl" href="https://astudios.dev">by adesina studios ↗</a>
-  <nav aria-label="Stroom"><a href="#why">why</a><a href="#play">how it works</a><a href="/updates/">updates</a><a class="open" href="/app/">open the planner</a></nav>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="word" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#111211"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="13" y="13" width="38" height="38"/><path d="M33 13v15M33 40v11M13 33h12"/></g></svg><span class="vt-word">Stroom</span></a>
+  <nav aria-label="Stroom"><a href="#how">How it works</a><a href="/updates/">Updates</a><a href="#principles">Principles</a></nav>
+  <a class="pill" href="/app/">Open the planner</a>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <p class="lbl muted">tool · v0.2 · in development · for laptop or desktop</p>
-    <h1 class="vt-word">Stroom</h1>
-    <p class="lede">A training tool for planning homes. You draw the plan; it shows you how the plan works for the people who live in it, and why.</p>
-    <p class="cta"><a class="go" href="/app/">Open the planner →</a><a class="lbl" href="#play">how it works ↓</a></p>
-  </section>
+<section class="hero">
+  <svg class="dotword" data-dots="DRAW. LIVE." role="img" aria-label="Draw. Live."></svg>
+  <div class="stagewrap" id="stage">
+    <canvas id="plan" role="img" aria-label="A floor plan on an irregular lot. Walls draw in, a bed drops in facing an east window, the morning sun reaches the sleeper's eyes, the bed turns, and the sun lands behind them."></canvas>
+  </div>
+  <div class="under">
+    <svg class="dotword" data-dots="FORK." role="img" aria-label="Fork."></svg>
+    <p>A training tool for planning homes. You draw the plan; it shows you how the plan works for the people who live in it, and why.</p>
+    <a class="pill cta" href="/app/"><i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i><span>Open the planner</span></a>
+    <div class="steps" id="steps" aria-hidden="true"><b>walls</b><i></i><b>furnish</b><i></i><b>live a morning</b><i></i><b>sun in eyes</b><i></i><b>turn the bed</b><i></i><b>clear</b></div>
+  </div>
+  <div class="corner l">v0.2 · 16 Dec 2026<br>test shell · Columbus, Ohio</div>
+  <div class="corner r">Laptop or desktop<br><a href="#why">[ scroll ]</a></div>
+</section>
 
-  <section class="sec" id="why">
-    <p class="lbl num">01 · why</p>
-    <h2>A plan can pass every check and still fail the person who lives in it.</h2>
-    <div class="cols">
-      <div class="txt">
-        <p>Building codes are written for the reviewer. They check that a bedroom has a window, that it is at least 70 square feet, that you can get out in a fire. They can't tell you that the window faces east, that the bed faces the window, and that all winter the sun will be in your eyes from sunrise until half past ten.</p>
-        <p>That happened in my own bedroom. On paper it is a correct plan. In the morning it isn't.</p>
-        <p>Stroom reads a plan twice. First as the reviewer: the <b>code floor</b> every plan has to pass. Then as the person who lives there: the <b>occupant layer</b>. That means time of day and year, where your eyes point when you sit up in bed, and who you are: an early riser, a night-shift worker, someone in a wheelchair.</p>
-      </div>
-      <figure class="draw">
-        <svg viewBox="0 0 660 300" role="img" aria-label="Two bedroom plans. Left: the bed faces an east window and the morning sun reaches the sleeper's eyes. Right: the headboard is on the window wall and the sun lands behind the sleeper.">
-          <g class="ink">
-            <rect x="20" y="30" width="250" height="210"/><line class="win" x1="270" y1="95" x2="270" y2="175"/><line class="glass" x1="267" y1="95" x2="267" y2="175"/><line class="glass" x1="273" y1="95" x2="273" y2="175"/>
-            <rect x="350" y="30" width="250" height="210"/><line class="win" x1="600" y1="95" x2="600" y2="175"/><line class="glass" x1="597" y1="95" x2="597" y2="175"/><line class="glass" x1="603" y1="95" x2="603" y2="175"/>
-          </g>
-          <!-- left: bed against the west wall, facing the window -->
-          <polygon class="patch" points="270,95 270,175 150,200 150,120"/>
-          <g class="ink"><rect x="20" y="90" width="150" height="100"/><rect x="26" y="98" width="26" height="38"/><rect x="26" y="144" width="26" height="38"/></g>
-          <line class="ray hot" x1="300" y1="122" x2="62" y2="140"/>
-          <circle class="face hot" cx="58" cy="140" r="8"/>
-          <line class="gaze" x1="70" y1="140" x2="112" y2="140"/><polygon class="tip" points="118,140 108,135 108,145"/>
-          <!-- right: headboard on the window wall -->
-          <polygon class="patch" points="600,95 600,175 480,200 480,120"/>
-          <g class="ink"><rect x="450" y="90" width="150" height="100"/><rect x="568" y="98" width="26" height="38"/><rect x="568" y="144" width="26" height="38"/></g>
-          <circle class="face" cx="562" cy="140" r="8"/>
-          <line class="gaze" x1="550" y1="140" x2="508" y2="140"/><polygon class="tip" points="502,140 512,135 512,145"/>
-          <g class="sun"><circle cx="305" cy="62" r="10"/><circle cx="635" cy="62" r="10"/></g>
-          <text x="20" y="275">bed faces the window</text><text x="350" y="275">headboard on the window wall</text>
-          <text class="e" x="276" y="24">E</text><text class="e" x="606" y="24">E</text>
-        </svg>
-      </figure>
-    </div>
-  </section>
+<section class="band" aria-label="What Stroom reads">
+  <div class="card"><span class="lbl mut">01 · the reviewer</span><h3>Code is the floor. <em>Every plan has to pass it, and you see why it fails.</em></h3></div>
+  <div class="card"><span class="lbl mut">02 · the resident</span><h3>The person is the goal. <em>Sun, reach and routines, at any hour of the year.</em></h3></div>
+  <div class="card"><span class="lbl mut">03 · the story</span><h3>Every move is a step. <em>Scrub back, fork, and read the difference.</em></h3></div>
+</section>
 
-  <section class="sec" id="what">
-    <p class="lbl num">02 · what it is</p>
-    <h2>Practice with a reviewer and a resident looking over your shoulder.</h2>
-    <div class="three">
-      <div><p class="lbl">feedback as you draw</p><p>Every wall, door and bed is checked the moment you place it. Red breaks a rule, amber works but worse, green is clear.</p></div>
-      <div><p class="lbl">reasons, not scores</p><p>Each check names its rule and where the rule comes from. A wall shows what breaks if it moves six inches. You learn why, not just what.</p></div>
-      <div><p class="lbl">try it both ways</p><p>Every move is a step. Scrub back, fork the plan, try two ideas side by side, and read the difference in sentences.</p></div>
-    </div>
-  </section>
+<section class="sec why" id="why">
+  <span class="lbl mut">why</span>
+  <h2>A plan can pass every check and still fail the person who lives in it.</h2>
+  <div class="txt">
+    <p>Building codes are written for the reviewer. They check that a bedroom has a window, that it is big enough, that you can get out in a fire. They can't tell you that the window faces east, that the bed faces the window, and that all winter the sun will be in your eyes from sunrise until half past ten.</p>
+    <p>That happened in my own bedroom. On paper it is a correct plan. In the morning it isn't.</p>
+    <p>Stroom reads a plan twice: first as the reviewer, then as the person who lives there, at every hour of the year.</p>
+  </div>
+</section>
 
-  <section class="sec" id="play">
-    <p class="lbl num">03 · how it works</p>
-    <h2>Six moves.</h2>
-    <ol class="moves">
-      <li><b>Split</b><p>Swipe across a room to cut it in two. The new wall runs to the walls it meets.</p></li>
-      <li><b>Furnish</b><p>Drop in a bed and the room becomes a bedroom; a toilet makes a bath. The plan names its own rooms.</p></li>
-      <li><b>Read the colours</b><p>Red breaks a rule. Amber works, but worse. Green is clear. Every rule shows where it comes from.</p></li>
-      <li><b>Ask a wall why</b>
-        <svg class="band" viewBox="0 0 300 40" role="img" aria-label="A wall with a band of positions: red near a bed, green where it works, amber where it works but worse."><rect class="r" x="0" y="14" width="60" height="12"/><rect class="g" x="60" y="14" width="150" height="12"/><rect class="a" x="210" y="14" width="90" height="12"/><line class="wall" x1="130" y1="2" x2="130" y2="38"/></svg>
-        <p>Select a wall to see every position it could take, and what breaks or gets fixed six inches either way.</p></li>
-      <li><b>Live in it</b><p>Lenses walk a 24 in person through the plan and show daylight depth, sightlines, a wheelchair route, and the sun on the floor at any hour of the year.</p></li>
-      <li><b>Fork</b><p>Change the past and a new branch starts. In the background the engine tries a few hundred small moves and offers the best as ghost forks. You choose.</p></li>
-    </ol>
-  </section>
+<section class="sec" id="how">
+  <span class="lbl mut">how it works</span>
+  <h2>Six moves.</h2>
+  <ol class="moves">
+    <li><b>Split</b><p>Swipe across a room to cut it in two. The new wall runs to the walls it meets.</p></li>
+    <li><b>Furnish</b><p>Drop in a bed and the room becomes a bedroom. The plan names its own rooms.</p></li>
+    <li><b>Read the colours</b><p>Red breaks a rule, amber works but worse, green is clear. Each rule shows its source.</p></li>
+    <li><b>Ask a wall why</b><p>See every position a wall could take, and what breaks six inches either way.</p></li>
+    <li><b>Live in it</b><p>Walk a 24 in person through the plan. Watch daylight and the sun on the floor at any hour.</p></li>
+    <li><b>Fork</b><p>Change the past and a branch starts. The engine offers better moves as ghost forks; you choose.</p></li>
+  </ol>
+</section>
 
-  <section class="sec" id="rules">
-    <p class="lbl num">04 · principles</p>
-    <ul class="rules">
-      <li>No missions, no levels, nothing to win. You bring a plan; it shows you what the plan does to the people in it.</li>
-      <li>You design. The engine never moves anything on its own; it shows what a move does and offers moves.</li>
-      <li>Code is the floor, not the goal. Occupant checks are soft and change with the person.</li>
-      <li>Every number shows its source. Values recalled from code books stay marked “to verify” until checked.</li>
-      <li>Built on open tools: Three.js for 3D, SunCalc for the sun.</li>
-    </ul>
-  </section>
+<section class="sec" id="principles">
+  <span class="lbl mut">principles</span>
+  <ul class="rules">
+    <li>No missions, no levels, nothing to win. You bring a plan; it shows you what the plan does to the people in it.</li>
+    <li>You design. The engine never moves anything on its own.</li>
+    <li>Code is the floor, not the goal. Occupant checks are soft and change with the person.</li>
+    <li>Every number shows its source. Values recalled from code books stay marked “to verify”.</li>
+  </ul>
+</section>
 
-  <section class="sec" id="log">
-    <p class="lbl num">05 · log</p>
-    <dl class="log">
-      <dt class="lbl">v0.2 · 16 dec 2026</dt><dd>North and location. A sun lens: direct sun on the floor at any hour on 21 December, 20 March and 21 June. A wake-up check: each bed knows where the sleeper's face is, warns when the morning sun lands in their eyes, and the engine suggests turning the bed.</dd>
-      <dt class="lbl">v0.1 · 16 dec 2026</dt><dd>Walls on a 6 in grid, rooms found automatically, furniture clearances, walking reach, “why is this wall here”, ghost forks, branches and a 3D cutaway.</dd>
-      <dt class="lbl muted">next</dt><dd class="muted">A day in the life: three people, one bathroom, a timed morning. Stamp and heal: drop one plan's kitchen and bath onto another plan's plumbing. Real sites.</dd>
-    </dl>
-    <p class="note lbl"><a href="/updates/">every update, in full →</a></p>
-    <p class="note2 lbl muted">The planner opens on a test shell, not a real site.</p>
-    <p class="cta"><a class="go" href="/app/">Open the planner →</a><span class="lbl muted">needs a laptop or desktop</span></p>
-  </section>
+<section class="sec latest">
+  <div><span class="lbl mut">latest</span><h2>v0.2 · the occupant layer</h2>
+    <p>North and location, a sun lens for any hour of the year, and a wake-up check that knows where the sleeper's face is.</p></div>
+  <div class="go"><a class="pill" href="/updates/">Every update →</a><a class="pill ghostpill" href="/app/">Open the planner</a></div>
+</section>
 </main>
 
-<footer class="foot">
-  <a class="word sm" href="/">Stroom</a>
-  <a class="lbl" href="https://astudios.dev">© 2026 adesina studios ↗</a>
-  <a class="up lbl" href="#main">back to top ↑</a>
-</footer>
+<footer class="foot"><span class="word sm">Stroom</span><a class="lbl mut" href="https://astudios.dev">by adesina studios ↗</a><a class="lbl mut" href="#main">back to top ↑</a></footer>
+<script type="module" src="/home.js"></script>
 </body></html>

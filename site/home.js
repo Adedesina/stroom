@@ -1,6 +1,5 @@
 import { dotWord, planStory } from './dots.js';
-dotWord(document.getElementById('w1'), 'DRAW. LIVE.');
-dotWord(document.getElementById('w2'), 'FORK.');
+for (const el of document.querySelectorAll('[data-dots]')) dotWord(el, el.dataset.dots);
 
 const stage = document.getElementById('stage');
 const steps = [...document.querySelectorAll('#steps b')];

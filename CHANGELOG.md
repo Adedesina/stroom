@@ -2,6 +2,7 @@
 
 ## v0.2 · 2026-12-16 · the occupant layer
 - Named Stroom (working name: roomgraph).
+- New front page: a plan on an irregular lot draws itself (walls, a bed, the morning sun in the sleeper's eyes, the bed turned, clear), in plain black walls on a grey field. The updates page tells the story so far.
 - North and location are part of the plan (versioned ops). Default location Columbus, Ohio; the shell stays a labelled test shell.
 - Sun lens: direct sun on the floor at any hour on 21 Dec, 20 Mar and 21 Jun, through the windows, blocked by walls and tall furniture. "Play the day".
 - Wake-up check: each bed knows the sleeper's face (sitting up) and gaze. Soft warning when the sun is in their eyes for 20+ min within an hour of waking; or, for someone who wants morning light, when the room gets none. Occupant rule, not code.

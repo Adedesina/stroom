@@ -43,7 +43,9 @@ def updates_page():
         if b["items"]:
             body += "<ul>" + "".join(f"<li>{inline(i)}</li>" for i in b["items"]) + "</ul>"
         cls = "rel next" if title.lower() == "next" else "rel"
-        out.append(f'<section class="{cls}"><h2>{inline(title)}<small>{inline(sub)}</small></h2><div>{body}</div></section>')
+        num = html.escape(title.upper(), quote=True)
+        out.append(f'<section class="{cls}"><div class="head"><svg class="num" data-dots="{num}" aria-hidden="true"></svg>'
+                   f'<h2><span class="vh">{inline(title)}</span><small>{inline(sub)}</small></h2></div><div>{body}</div></section>')
     page = (ROOT / "site/updates.html").read_text()
     return page.replace("<!--RELEASES-->", "\n".join(out))
 
