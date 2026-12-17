@@ -53,7 +53,11 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     for f in (ROOT / "site").iterdir():
-        if f.name != "updates.html" and not f.name.startswith("."):
+        if f.name == "updates.html" or f.name.startswith("."):
+            continue
+        if f.is_dir():
+            shutil.copytree(f, OUT / f.name, ignore=shutil.ignore_patterns(".DS_Store"))
+        else:
             shutil.copyfile(f, OUT / f.name)
     (OUT / "updates").mkdir()
     (OUT / "updates/index.html").write_text(updates_page())

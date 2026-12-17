@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>roomgraph · editor mockup A</title>
+<link rel="stylesheet" href="mock.css"></head>
+<body class="ed">
+<div class="canvas"><canvas id="plan" aria-label="The plan, drawn in dots, with the bed selected."></canvas></div>
+
+<div class="float tl">
+  <a class="word" href="landing.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#111211"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="13" y="13" width="38" height="38"/><path d="M33 13v15M33 40v11M13 33h12"/></g></svg>roomgraph</a>
+  <span class="br">test shell / main · step 17</span>
+</div>
+
+<div class="float tc" role="toolbar" aria-label="Lenses">
+  <button class="seg on">Plan</button><button class="seg">Walk</button><button class="seg">Daylight</button>
+  <button class="seg"><span class="d" style="background:var(--sun)"></span>Sun · 20 Mar 07:10</button><button class="seg">3D</button>
+</div>
+
+<div class="float tr">
+  <div class="st"><span><i style="background:var(--red)"></i>1</span><span><i style="background:var(--sun)"></i>3</span><span><i style="background:var(--green)"></i>2BR / 1BA</span></div>
+  <a class="pill" href="#">Share</a>
+</div>
+
+<div class="float tools" role="toolbar" aria-label="Tools">
+  <button class="tool" title="Select (V)"><svg viewBox="0 0 20 20"><path d="M5 3l10 6-4.5 1.5L8.5 15z"/></svg><kbd>V</kbd></button>
+  <button class="tool" title="Split a room (S)"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14"/><path d="M10 3v14"/></svg><kbd>S</kbd></button>
+  <button class="tool" title="Door (D)"><svg viewBox="0 0 20 20"><path d="M4 17V4M4 4a12 12 0 0 1 12 12"/></svg><kbd>D</kbd></button>
+  <button class="tool on" title="Furniture (F)"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="11" rx="1"/><path d="M3 9h14M6 5v4M14 5v4"/></svg><kbd>F</kbd></button>
+  <hr>
+  <button class="tool" title="Why is this here? (W)"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M8 8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9V12M10 14.5v.1"/></svg><kbd>W</kbd></button>
+  <button class="tool" title="Fork (B)"><svg viewBox="0 0 20 20"><circle cx="6" cy="4" r="1.8"/><circle cx="6" cy="16" r="1.8"/><circle cx="14" cy="8" r="1.8"/><path d="M6 6v8M14 10c0 3-8 2-8 4"/></svg><kbd>B</kbd></button>
+</div>
+
+<aside class="float insp" aria-label="Selected">
+  <span class="lbl mut">selected</span>
+  <h4>Queen bed</h4>
+  <div class="row"><span class="mut">Room</span><span>Bedroom 1 · 150 sf</span></div>
+  <div class="row"><span class="mut">Sleeper wakes</span><span>06:30 · avoid sun</span></div>
+  <div class="warn"><b><i></i>Sun in the sleeper's eyes</b>50 minutes within an hour of waking on 20 March, through the east window.
+    <small>occupant rule · soft · not code</small></div>
+  <div class="ghost"><span class="lbl mut">ghost fork</span><div style="margin-top:4px">Turn 180°, back to the wall. The sun lands behind the sleeper; walkway stays 36 in.</div>
+    <div class="acts"><button>Apply</button><button>Fork it</button></div></div>
+</aside>
+
+<div class="float ask">
+  <svg viewBox="0 0 20 20"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+  <input placeholder="Why does this bedroom feel dark?   /   Brief: add a mudroom off the side door" aria-label="Ask or write a brief">
+  <div class="mode"><b class="on">Ask</b><b>Brief</b></div>
+</div>
+
+<div class="float time" aria-label="History">
+  <span class="lbl mut">step</span>
+  <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  <span class="lbl">17</span>
+</div>
+<div class="mocktag">MOCKUP A · NOT LIVE</div>
+<script type="module" src="editor.js"></script>
+</body></html>
