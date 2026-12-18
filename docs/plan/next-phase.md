@@ -269,14 +269,35 @@ clearance.
 
 ## 6. Two benchmarks
 
-### a. The owner's hotel at 110 High Street
+### a. The owner's hotel at 110 High Street: SEDIMENT (found, to confirm)
 
-**Questions for the owner:** is this the SEDIMENT hotel? Where do its files and the rules you corrected live? (I found
-nothing under `~/Documents/GitHub`.) The rebuild starts from your corrections, not from my recall.
+**Found in the sibling tool, Floorform** (`~/Documents/GitHub/floorform`, branch `main`):
+- the building: `examples/SEDIMENT.floorform.json` (0.76 MB), "SEDIMENT · 110 E High St, Oxford OH (Form Generator design,
+  13 Dec 2026)": 13 levels, 2,519 walls, 2,957 furniture pieces, 300 doors and windows, 4 stairs, 2 lifts, an atrium
+  through Levels 3 to 13, 1.8 m terraces past the glass on every hotel floor, a column grid, 18 two-storey arches;
+- what broke and what it taught: `docs/research/sediment-rebuild-notes.md` (SED-01 to SED-25, ranked);
+- the rules the owner corrected: Floorform's `CHANGELOG.md` and `src/rules/` (`fixtures`, `lifts`, `rooms`, `stairruns`,
+  `stairs`, `structure`, `terrace`). Among them: **rooms keep their ceiling** (an atrium opening may hang over a corridor
+  or lounge, never over a room with a bed or a toilet); a column stack is one post through consecutive floors, and may
+  touch the back of furniture but not overlap it; every bathroom has a door; toilet centre 15 in from a shower (18 in
+  better); a 3 ft passage at room entries; roll-in showers; accessible rooms picked among those that already work;
+  run-by-run stairs, with 3 or 4 flights where a storey is too tall; lifts placed like doors, with stretcher and fire
+  service checks.
 
-Features it likely needs that Stroom lacks, in order: typed spaces and R-1 occupancy (phase 3); IBC stairs and two exits
-per floor with travel distance (3); a lift and shafts (3); typical floors (5); commercial doors (5); a room schedule
-(counts and areas by type against the brief); a few thousand walls running smoothly (5); the axon to present it (2, 4).
+**This changes the plan.** Floorform has already built much of what phases 3 and 5 list: lifts, open-to-below
+(atriums with guards), stairs run by run, columns through levels, an import with a report, and the big-building speed
+fixes. Stroom's 3D also has Floorform's SED-05 problem: it rebuilds the whole scene on every recompute (14 ms on one
+level today). Question 2 of the three: **port Floorform's rules and fixes into Stroom's op model rather than write them
+again**, rule by rule with tests. Whether the two tools merge is the owner's call (below).
+
+Benchmark in Stroom: import `SEDIMENT.floorform.json` through a converter that reports what came in and what had no
+place (Floorform's SED-14 lesson), then score it against every corrected rule. Oxford, Ohio is in **Butler County**,
+outside today's four counties, so the site needs Butler parcels (or OSM with no lot line until then).
+
+Features Stroom lacks for it, in order: typed rooms and R-1 (3); lifts, voids with guards and the ceiling rule (3);
+IBC stairs, exits and run-by-run flights (3, 5); typical floors (5); columns and grids, including a base grid and a
+tower grid (5); 3D merged per material and rebuilt only on change (5, early); IndexedDB saving for a building near
+1 MB (5); the import (5); arched, multi-level openings and arrays along an edge (later); the axon to present it (2, 4).
 
 ### b. Cary Community Recreation and Sports Center (Sasaki with RATIO, invited competition entry; internal only)
 
@@ -310,10 +331,11 @@ ArcGIS REST, to check); and a program-area scoreboard against the brief.
 | Desktop | Tauri and Electron considered, **deferred**: same JS, no speed gain; PWA first |
 | Geometry in WASM | clipper2-wasm considered; no need yet (recompute is 4 ms) |
 | Furniture models | Maker models: link only (no redistribution grant found). CC0 packs may ship |
+| Lifts, voids, run stairs, columns, big-building 3D | **Port from Floorform** (the owner's own tool, already tested on SEDIMENT) rather than write again |
 
 ## Questions for the owner
 
-1. The hotel: SEDIMENT? Where do its files and corrected rules live?
+1. The hotel: I found SEDIMENT in Floorform (110 E High St, Oxford OH). Is that the building, and is Floorform's `src/rules/` the full set of your corrections? Port Floorform's rules and fixes into Stroom, or merge the two tools?
 2. What feels slow: loading a lot, drawing, panning, 3D or the map? And in which browser?
 3. Phase 1 speed then phase 2 axon, or the axon first?
 4. Entourage: people and cars drawn and labelled "illustrative", trees only from real data. OK?
