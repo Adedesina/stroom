@@ -166,9 +166,8 @@ Which of these comes first is decided by phase F's failures, not by this list.
 
 Answered 18 Dec: SEDIMENT comes from Floorform (reference only); no merge, no port; another site for the rec centre;
 try and fail first. Still open:
-1. **"Fresh and clean"**: inside today's Stroom (fresh rules and systems on its op model), or a fresh codebase? The plan
-   says decide after phase F: if the failures point at the core (op log, compartments, inference), that is the
-   evidence for a rewrite; if they point at missing tools, build them here.
+1. ~~"Fresh and clean"~~ **Answered 18 Dec: inside today's Stroom.** Fresh rules and systems on its op model; no new
+   codebase. Phase F's failures still get recorded against the core, so a core fault is fixed in place, with evidence.
 2. **The rec-centre site**: a lot you pick, or one in the four parcel counties (Columbus, Cincinnati, Chicago, Houston)?
 3. **Phase 0 (after F).** It touches `app.js` (a split with no behaviour change), so it goes first and alone; the lanes
    start after.
