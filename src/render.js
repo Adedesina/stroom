@@ -70,6 +70,36 @@ export function draw(cv, view, s, A, ui) {
     g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); g.stroke(); g.restore();
   }
 
+  // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
+  // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
+  const stairPath = (P) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); };
+  const drawStair = (pl, up, ghost = false) => {
+    g.save();
+    poly(g, pl.outline, X, Y); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill();
+    if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
+    const CUT = 48, cutStep = up ? pl.steps.find((st) => st.top > CUT) : null;
+    g.lineWidth = 0.9; g.strokeStyle = INK;
+    for (const st of pl.steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); poly(g, st.poly, X, Y); g.stroke(); }
+    for (const ld of pl.landings) { g.setLineDash(up && ld.top > CUT ? [3, 3] : []); poly(g, ld.poly, X, Y); g.stroke(); }
+    g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.6; poly(g, pl.outline, X, Y); g.stroke();
+    if (cutStep) {   // the break line, slanted across the stair where the cut plane meets it
+      const [a, b, c, d] = cutStep.poly, m1 = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2], k = 0.35;
+      const p0 = [d[0] + (a[0] - d[0]) * -0.05, d[1] + (a[1] - d[1]) * -0.05], p1 = [b[0] + (c[0] - b[0]) * k + (b[0] - a[0]) * 0.6, b[1] + (c[1] - b[1]) * k + (b[1] - a[1]) * 0.6];
+      g.setLineDash([]); g.lineWidth = 1.3; g.strokeStyle = INK; g.beginPath(); g.moveTo(X(p0[0]), Y(p0[1])); g.lineTo(X(p1[0]), Y(p1[1])); g.stroke(); void m1;
+    }
+    // the walking line: from the foot UP, or from the top DN
+    const P = up ? pl.path : [...pl.path].reverse();
+    g.setLineDash([]); g.lineWidth = 1.1; g.strokeStyle = INK; g.fillStyle = INK; stairPath(P); g.stroke();
+    const e = P[P.length - 1], f = P[P.length - 2], an = Math.atan2(e[1] - f[1], e[0] - f[0]), h = Math.max(6, Math.min(11, S * 1.4));
+    g.beginPath(); g.moveTo(X(e[0]), Y(e[1])); g.lineTo(X(e[0]) - h * Math.cos(an - 0.4), Y(e[1]) - h * Math.sin(an - 0.4)); g.lineTo(X(e[0]) - h * Math.cos(an + 0.4), Y(e[1]) - h * Math.sin(an + 0.4)); g.closePath(); g.fill();
+    g.beginPath(); g.arc(X(P[0][0]), Y(P[0][1]), 2.4, 0, 7); g.fill();
+    if (S > 2) { const at = P[0], dv = [P[1][0] - at[0], P[1][1] - at[1]], L = Math.hypot(dv[0], dv[1]) || 1; label(g, up ? 'UP' : 'DN', X(at[0] - dv[0] / L * 1.6), Y(at[1] - dv[1] / L * 1.6), 9, INK, 600, MONO); }
+    g.restore();
+  };
+  for (const pl of ui.stairsDown || []) drawStair(pl, false);
+  for (const pl of A.stairs || []) drawStair(pl, true);
+  if (ui.stairGhost) drawStair(ui.stairGhost, true, true);
+
   // daylight lens
   if (!SH && ui.lens.daylight) {
     for (let c = 0; c < W * H; c++) {

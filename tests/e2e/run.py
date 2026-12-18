@@ -806,6 +806,102 @@ def e03(app):
     return ok, f'end now ({w["x2"]}, {w["y2"]:.4f}), {abs(math.dist((cx, cy), (w["x2"], w["y2"])) - R):.1e} cells off the curve', app.shot('E03_extend_onto_curve')
 
 
+# ---------- ST: stairs (v0.10, test data: the labelled test house, not a real building) ----------
+STAIR_U = {'t': 'addStair', 'id': 'su', 'x': 4, 'y': 33.5, 'a': -1.5707963267948966, 'width': 36, 'tread': 11, 'shape': 'U', 'side': 1}
+PLANS = '(window.__rg.A.stairs || []).map(p => ({ id: p.id, shape: p.shape, n: p.n, R: p.R, T: p.T, steps: p.steps.map(s => s.top), flights: p.flights, outline: p.outline, rise: p.rise }))'
+CHECKS = 'window.__rg.A.checks.map(c => c.level + ": " + c.msg)'
+
+
+def ring_area(r):
+    return sum(r[i][0] * r[(i + 1) % len(r)][1] - r[(i + 1) % len(r)][0] * r[i][1] for i in range(len(r))) / 2
+
+
+@test('ST01', 'Draw a stair with the stair tool', 'Two clicks; risers and treads from the code and the floor-to-floor height')
+def st01(app):
+    app.reset(house(), scale=10, ox=500, oy=250)
+    app.key('t')
+    app.click(4, 33.5)
+    app.move(4.3, 20); ghost = app.ev('window.__rg.ui.stairGhost && window.__rg.ui.stairGhost.n')
+    app.click(4.3, 20)
+    sts = app.ev('Object.values(window.__rg.state.stairs || {})'); pl = app.ev(PLANS)
+    import math
+    st = sts[0] if sts else {}; p = pl[0] if pl else {}
+    insp = app.ev('document.getElementById("sel").innerText')
+    tops_ok = bool(p) and all(abs(t - (i + 1) * p['R']) < 1e-9 for i, t in enumerate(p['steps']))
+    ok = (len(sts) == 1 and ghost == 16 and abs(st['a'] + math.pi / 2) < 1e-9 and p['n'] == 16 and abs(p['R'] - 7.5) < 1e-9 and len(p['steps']) == 15
+          and p['R'] <= 7.75 and p['T'] >= 10 and tops_ok and '16 risers' in insp and app.sel() == [st['id']]
+          and any('climbs to no level' in c for c in app.ev(CHECKS)))
+    return ok, f'ghost of {ghost} risers while aiming; placed at ({st.get("x")}, {st.get("y")}) climbing {math.degrees(-st.get("a", 0)):.1f}°; {p.get("n")} risers of {p.get("R")} in, {len(p.get("steps", []))} treads of {p.get("T")} in, tread tops {p.get("steps", [])[:3]}… in steps of the riser={tops_ok}; inspector: "{insp.splitlines()[1] if insp else ""}"; checks {app.ev(CHECKS)}', app.shot('ST01_stair_tool')
+
+
+@test('ST02', 'The stair opens the slab above and leads up', 'A stairwell in the slab, DN on the level above, its rooms reached from the stair; re-planned with the height')
+def st02(app):
+    app.reset(house() + [STAIR_U], scale=10, ox=500, oy=250)
+    app.p.click('#lvAdd')
+    sk = stack(app); slab = sk['slabs'][1]
+    holes = [r for r in slab if ring_area(r) * ring_area(max(slab, key=lambda q: abs(ring_area(q)))) < 0]
+    outline = app.ev('window.__rg.stack.levels[0].stairPlans[0].outline')
+    hole_ok = len(holes) == 1 and abs(abs(ring_area(holes[0])) - abs(ring_area(outline))) < 0.05
+    down = app.ev('(window.__rg.ui.stairsDown || []).length'); chk2 = app.ev(CHECKS)
+    shot = app.shot('ST02_level2_stairwell')
+    app.key('3'); app.p.wait_for_timeout(900); shot3 = app.shot('ST02_stair_3d'); app.key('3')
+    # back on Level 1: a lower floor-to-floor re-plans the stair
+    app.p.click('[data-level="unit-1"]')
+    app.p.fill('#lvH', "9'4"); app.p.press('#lvH', 'Enter')
+    p = app.ev(PLANS)[0]
+    import math
+    ok = (hole_ok and down == 1 and not any('No stair reaches' in c for c in chk2) and not any('no way in' in c for c in chk2)
+          and p['n'] == math.ceil(112 / 7.75) and abs(p['R'] - 112 / 15) < 1e-9 and p['flights'] == [8, 7])
+    return ok, f'Level 2 slab: {len(slab)} rings, a stairwell of {abs(ring_area(holes[0])) * 0.25 if holes else 0:.1f} sf = the stair outline ({abs(ring_area(outline)) * 0.25:.1f} sf); DN drawn={down == 1}; Level 2 checks {chk2}; Level 1 at 9\'4": {p["n"]} risers of {p["R"]:.4f} in, flights {p["flights"]}', shot3
+
+
+@test('ST03', 'Stair code checks', 'A wall in the stair, furniture on it, a wall in the well, a blocked landing are problems; good stairs are clear')
+def st03(app):
+    app.reset(house() + [STAIR_U], scale=10, ox=500, oy=250)
+    clean = app.ev(CHECKS)
+    app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addWall', 'id': 'x1', 'x1': 0, 'y1': 24, 'x2': 8, 'y2': 24}])
+    c1 = app.ev(CHECKS)
+    app.key('Meta+z')
+    app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addFurn', 'id': 'fx', 'type': 'armchair', 'x': 2, 'y': 20, 'rot': 0}])
+    c2 = app.ev(CHECKS)
+    app.key('Meta+z')
+    app.p.click('#lvAdd')
+    app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addWall', 'id': 'y1', 'x1': 0, 'y1': 26, 'x2': 14, 'y2': 26}, {'t': 'addWall', 'id': 'y2', 'x1': 6, 'y1': 37, 'x2': 16, 'y2': 37}])
+    c3 = app.ev(CHECKS); shot = app.shot('ST03_wall_in_well')
+    app.p.click('[data-level="unit-1"]'); c4 = app.ev(CHECKS)
+    has = lambda L, t: any(t in c for c in L)
+    ok = (not any(c.startswith('hard') and 'stair' in c.lower() for c in clean) and has(c1, 'A wall stands in the stair') and has(c2, 'stands on the stair')
+          and has(c3, 'over the stairwell') and has(c3, 'where the stair arrives') and has(c4, 'blocks the 36 in landing'))
+    return ok, f'clean: {[c for c in clean if "stair" in c.lower()] or "no stair issues"}; wall across: {[c for c in c1 if "stair" in c.lower()]}; armchair: {[c for c in c2 if "stair" in c.lower()]}; Level 2 wall: {[c for c in c3 if "stair" in c.lower()]}; seen from Level 1: {[c for c in c4 if "landing" in c.lower()]}', shot
+
+
+@test('ST04', 'Edit a stair', 'Drag, turn (R), mirror (M), shape and width in the inspector, delete, undo')
+def st04(app):
+    import math
+    app.reset(house() + [dict(STAIR_U, shape='straight', x=40, y=33.5)], scale=10, ox=500, oy=250)
+    app.drag((40, 28), (44, 28), steps=10)
+    s1 = app.ev('window.__rg.state.stairs.su')
+    app.key('r'); s2 = app.ev('window.__rg.state.stairs.su')
+    app.p.click('[data-shape="U"]'); s3 = app.ev('window.__rg.state.stairs.su')
+    app.key('m'); s4 = app.ev('window.__rg.state.stairs.su')
+    app.p.fill('#stW', '42'); app.p.press('#stW', 'Enter'); s5 = app.ev('window.__rg.state.stairs.su')
+    app.key('Delete'); gone = app.ev('!window.__rg.state.stairs.su')
+    app.key('Meta+z'); back = app.ev('!!window.__rg.state.stairs.su')
+    turned = abs(((s2['a'] - s1['a']) % (2 * math.pi)) - math.pi / 2) < 1e-9 or abs(((s1['a'] - s2['a']) % (2 * math.pi)) - math.pi / 2) < 1e-9
+    ok = abs(s1['x'] - 44) < 1e-6 and abs(s1['y'] - 33.5) < 1e-6 and turned and s3['shape'] == 'U' and s4['side'] == -s3['side'] and s5['width'] == 42 and gone and back
+    return ok, f'dragged to ({s1["x"]}, {s1["y"]}); R: {math.degrees(-s1["a"]):.0f}° -> {math.degrees(-s2["a"]):.0f}°; shape {s3["shape"]}; M: side {s3["side"]} -> {s4["side"]}; width {s5["width"]} in; Delete removed={gone}, undo restored={back}', app.shot('ST04_edit_stair')
+
+
+@test('ST05', 'Save and reopen with stairs', 'The stair and the stairwell come back')
+def st05(app):
+    app.reset(house() + [STAIR_U], scale=10, ox=500, oy=250)
+    app.p.click('#lvAdd')
+    before = app.ev('JSON.stringify({ s: window.__rg.levelState("unit-1").stairs, h: window.__rg.stack.slabs[1].length })')
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A && window.__rg.stack && window.__rg.stack.slabs', timeout=20000)
+    after = app.ev('JSON.stringify({ s: window.__rg.levelState("unit-1").stairs, h: window.__rg.stack.slabs[1].length })')
+    return before == after, f'before {before}; after reload {after}', app.shot('ST05_reopen')
+
+
 # ---------- C: construction axes on a real, irregular lot (v0.9) ----------
 # The lot: Cook County parcel 17062010210000, 1546 N Honore St, Chicago (real public data, looked up through the app).
 # Its lines run at 91.03°, 181.13°, 319.52° and 49.31°: none is square to the plan, none is a 15° step.

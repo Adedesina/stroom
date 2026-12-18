@@ -51,6 +51,14 @@ export const RULES = {
   slabDepth:    r({ value: 12, text: 'Floor structure depth between levels (12 in)', source: 'Typical wood-joist or thin concrete floor depth' }),
   overhang:     { text: 'A wall past the level below stands on a cantilevered slab: it needs structure to carry it', source: 'Structural judgement', status: 'design rule' },
   stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
+  // Stairs (2026-12-17): the residential code the plans are judged by (IRC 2021, adopted in Ohio as the RCO)
+  stairRiser:   r({ value: 7.75, text: 'Riser height at most 7¾ in', source: 'IRC 2021 R311.7.5.1' }),
+  stairTread:   r({ value: 10, text: 'Tread depth at least 10 in', source: 'IRC 2021 R311.7.5.2' }),
+  stairWidth:   r({ value: 36, text: 'Stair at least 36 in wide', source: 'IRC 2021 R311.7.1' }),
+  stairHead:    r({ value: 80, text: 'Headroom at least 6 ft 8 in over the stair', source: 'IRC 2021 R311.7.2' }),
+  stairFlight:  r({ value: 151, text: 'A flight rises at most 12 ft 7 in between floors or landings', source: 'IRC 2021 R311.7.3' }),
+  stairLanding: r({ value: 36, text: 'A landing at the top and bottom of each stair, as wide as the stair and at least 36 in deep', source: 'IRC 2021 R311.7.6' }),
+  stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 
 export const CELL_IN = 6;          // one grid cell = 6 inches

@@ -26,7 +26,7 @@ export const TEST_SHELL = {
 };
 
 export function baseState(shell) {
-  return { shell, site: { ...DEFAULT_SITE, ...(shell.open ? { north: 0 } : {}) }, walls: {}, doors: {}, wins: {}, furn: {}, groups: {} };
+  return { shell, site: { ...DEFAULT_SITE, ...(shell.open ? { north: 0 } : {}) }, walls: {}, doors: {}, wins: {}, furn: {}, groups: {}, stairs: {} };
 }
 
 export const rid = (p) => p + Math.random().toString(36).slice(2, 8);
@@ -81,8 +81,14 @@ function pinOpenings(s, ids) {
 // (x' = a x + c y + e, y' = b x + d y + f). Doors and windows ride on their walls (their distance along the wall is
 // kept); a mirror flips which side they open to and which way curves bow. Walls joined to the set but not in it
 // stretch to stay joined, and their own openings keep their place in the room.
-function xform(s, { walls = [], furn = [], m }) {
+function xform(s, { walls = [], furn = [], stairs = [], m }) {
   const [a, b, c, d, e, f] = m, det = a * d - b * c, T = (x, y) => [tidy6(a * x + c * y + e), tidy6(b * x + d * y + f)];
+  for (const id of stairs) {     // a stair: its foot moves, its direction turns, a mirror swaps the side its landing turns to
+    const st = s.stairs?.[id]; if (!st) continue;
+    [st.x, st.y] = T(st.x, st.y);
+    const du = [Math.cos(st.a), Math.sin(st.a)]; st.a = Math.atan2(b * du[0] + d * du[1], a * du[0] + c * du[1]);
+    if (det < 0) st.side = -(st.side ?? 1);
+  }
   const set = new Set(walls.filter((id) => s.walls[id]));
   const atts = [...set].map((id) => [id, attachments(s, id).filter((x) => !set.has(x.o))]);
   const keep = pinOpenings(s, atts.flatMap(([, at]) => at.map((x) => x.o)));
@@ -157,18 +163,21 @@ export function applyOp(s, op) {
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
+    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1 }; break;
+    case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], op.set); break;
+    case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
     case 'batch': for (const o of op.ops) applyOp(s, o); break;
     case 'xform': xform(s, op); break;
     case 'splitWall': splitWall(s, op); break;
     case 'group': (s.groups ||= {})[op.id] = [...op.ids]; break;
     case 'ungroup': if (s.groups) delete s.groups[op.id]; break;
-    case 'setFlags': for (const id of op.ids) { const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
+    case 'setFlags': for (const id of op.ids) { const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
   }
   return s;
 }
 
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}) };
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}) };
 }
 
 export function describeOp(op, names = {}) {
@@ -189,6 +198,9 @@ export function describeOp(op, names = {}) {
     case 'delFurn': return 'Removed ' + n(op.type || 'furniture');
     case 'setFurn': return op.label || 'Changed who uses ' + n(op.type || 'furniture');
     case 'setSite': return op.label || 'Set north and location';
+    case 'addStair': return 'Drew a stair';
+    case 'setStair': return op.label || 'Changed a stair';
+    case 'delStair': return 'Removed a stair';
     case 'batch': return op.label || 'Several changes';
     case 'xform': return op.label || 'Moved a selection';
     case 'splitWall': return 'Split a wall';

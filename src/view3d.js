@@ -237,7 +237,18 @@ export function create3D(el) {
       }
       topFt = Math.max(topFt, y1);
     };
-    if (!ST) addWalls(A, 0, null, true, cut);
+    // stairs (stairs.js): every tread and landing a solid block 10 in deep under its top, at its real height
+    const addStairs = (plans, y) => {
+      for (const pl of plans || []) for (const st of [...pl.steps, ...pl.landings]) {
+        const top = y + st.top / 12, y0 = Math.max(y, top - 10 / 12);
+        for (const geom of prismGeometry({ rings: [st.poly], y0, y1: top })) {
+          const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
+          const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
+        }
+      }
+    };
+    const active3dSel = (id) => isSel(id);
+    if (!ST) { addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); }
     else {
       const sf = ST.slabIn / 12;
       ST.levels.forEach((l, i) => {
@@ -245,6 +256,7 @@ export function create3D(el) {
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
         addSlab(ST.slabs[i], i === 0 ? -sf : y - sf, y);
         if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur);
+        addStairs(i === ST.cur ? A.stairs : l.stairs, y);
       });
       const top = ST.levels[ST.levels.length - 1];
       if (ST.whole && !cut) addSlab(ST.roof, (top.elev + top.height) / 12 - sf, (top.elev + top.height) / 12);

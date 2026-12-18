@@ -18,7 +18,7 @@
 // any level, the slab follows it to the outside face of the walls, with no gap and no overhang left behind.
 import { OPEN_SITE, rid } from './model.js';
 import { newProject } from './history.js';
-import { union, ringArea, centerline } from './walls.js';
+import { union, difference, ringArea, centerline } from './walls.js';
 import { RULES } from './rules.js';
 
 export const L1 = 'unit-1';
@@ -121,8 +121,13 @@ export function outersOf(rings) {
 }
 // The slabs of a stack of footprints (fp[i] for level i, from the ground up): slabs[i] is the slab a level stands on
 // (i = 0 the ground floor slab, then the floors between levels), and roof covers the top level.
-export function slabsOf(fps) {
-  const slabs = fps.map((fp, i) => (i === 0 ? fp : outersOf(union([...fps[i - 1], ...fp]))));
+// wells[i]: the openings cut in slab i, the stairwells of the stairs that climb from level i - 1 (holes kept, so a slab
+// can be a ring with a stairwell in it).
+export function slabsOf(fps, wells = []) {
+  const slabs = fps.map((fp, i) => {
+    const solid = i === 0 ? fp : outersOf(union([...fps[i - 1], ...fp]));
+    return wells[i]?.length && solid.length ? difference(solid, wells[i]) : solid;
+  });
   return { slabs, roof: fps.length ? fps[fps.length - 1] : [] };
 }
 export const slabArea = (rings) => rings.reduce((a, r) => a + Math.abs(ringArea(r)), 0);

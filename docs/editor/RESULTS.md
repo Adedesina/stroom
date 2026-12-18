@@ -96,11 +96,23 @@ would miss it by 1e-3 or more.
 | Coordinate-system flexibility | 15% | 4 | six systems, any line, two points, exact angle, step, switch; the origin cannot be dragged on its own (use two points), and there is one set of axes per project, not one per level |
 | Data integrity | 15% | 5 | axes are a preference outside the op history; C06 and C10 compare the whole state byte for byte |
 | Interaction quality | 10% | 4 | G, a panel, hover highlight, labels with the angle in the axes; not yet tried on touch hardware |
-| Regression prevention | 5% | 5 | 57 browser tests, all passing, including the 43 from before |
+| Regression prevention | 5% | 5 | 62 browser tests, all passing, including the 43 from before |
 | **Weighted** | | **4.2 / 5 = 84%** | |
 
 What would lift it: furniture placed and turned in the axes (off the 6 in grid, which means the clearance analysis
 works in the axes' own grid), and a draggable origin on the plan.
+
+## Stairs (v0.10)
+
+Test data: the labelled test house (30 × 20 ft, an inside wall, a front door), not a real building.
+
+| ID | Test | Result | Evidence |
+|---|---|---|---|
+| ST01 | Draw a stair with the tool | pass | T, click, aim (a 16-riser ghost), click: climbing exactly 90°; 16 risers of 7.5 in, 15 treads of 11 in, each tread top one riser above the last; the foot 33 in from a wall is flagged (no 36 in landing) |
+| ST02 | Stairwell and the level above | pass | the Level 2 slab has a 56.5 sf hole equal to the stair outline; DN drawn; no "no stair" note, no unreached room; Level 1 at 9'4": 15 risers of 7.4667 in, flights 8 + 7 |
+| ST03 | Code checks | pass | a wall across, an armchair on the stair, a wall over the well and one across the top landing are each reported (the last on both levels) |
+| ST04 | Edit | pass | drag, R (90°), U shape, M (turn side flips), width 42 in, Delete, undo |
+| ST05 | Save and reopen | pass | the stair and the stairwell come back identical |
 
 ## Entity lifecycle matrix
 
@@ -177,7 +189,7 @@ for curves, and a touch "add to selection" toggle.
 
 ## Known limitations
 
-- Levels: no stairs yet, so an upper level says once that no stair reaches it; slabs have no openings yet.
+- Stairs: one stair runs between two levels (a stair through three levels is two stairs); winders, curved stairs and handrails are not modelled; the stairwell is the stair's whole outline, not trimmed to the headroom line; the code values are recalled, to verify.
 - Equal spacing snaps furniture (whole 6 in cells: an exact centre between cells shows the 6 in difference); walls are spaced with "Space evenly", not while dragging.
 - Furniture positions are whole 6 in cells and quarter turns (the clearance analysis is a 6 in grid), whatever the construction axes; the arrow keys move walls along the axes, furniture along the plan.
 - Construction axes are one per project (not per level), and their origin is set by two points, not dragged.

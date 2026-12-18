@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.10 · 2026-12-18 · stairs
+- A stair tool (T, or the stair button under the tools). Click where the stair starts, then click the way it climbs. Both clicks snap like the wall tool: to walls, lot lines, and along walls, lot lines or the construction axes. A ghost of the whole stair follows the pointer before you click.
+- The stair is planned from the code and the level's floor-to-floor height, never drawn tread by tread: as few risers as the 7¾ in limit allows, all equal (16 risers of 7½ in for 10 ft), and 11 in treads by default. Change the level's height and every stair on it re-plans itself (9'4": 15 risers of 7.47 in).
+- Three shapes in the inspector: straight, L (a square landing and a quarter turn) and U (a half landing, coming back alongside). It turns right or left; width and tread are typed in inches.
+- The slab above opens over the whole stair, so there is no gap and the headroom is the full height of the level above. On the level above, the stair shows through its well with a DN arrow, and that level's rooms are reached from where the stair arrives (the "no stair yet" note goes).
+- The plan is drawn the way a drafter cuts it, 4 ft above the floor: treads above the cut are dashed, a break line crosses the stair, and an UP arrow runs from the foot. In 3D every tread and landing is a block at its real height.
+- Code checks (IRC 2021 R311.7, recalled, to verify): riser at most 7¾ in, tread at least 10 in, width at least 36 in, a flight rises at most 12 ft 7 in, headroom 6 ft 8 in, and a 36 in landing at the foot and the top. A wall in the stair, furniture on it, a wall over the stairwell or across either landing, a foot nobody can reach from the front door, and a stair with no level above are all reported; the inspector lists each rule with its source.
+- Stairs move, turn (R), mirror (M, which swaps the way an L or U turns), delete and undo like every other element, and are saved with the project.
+- 5 new browser tests: 62 in all, every one passing.
+
 ## v0.9 · 2026-12-17 · choose a lot on a map, construction axes that follow the site
 - Choose a lot on a map. "Browse the map" on the start card (and "Map" in the Site panel) opens a street map with every parcel drawn on it. Zoomed out, dashed boxes show where county parcel data exists; zoom into one and the lots appear. Click a lot to see its address, area and land use, then "Use this lot". Outside those counties, click any point: you get the buildings and streets around it from OpenStreetMap, without a lot line.
 - Vacant land is hatched, with a "Vacant only" switch and a count. Vacant means what the county's land-use class says (for example Ohio class 300/400/500 "vacant land"), and the card says so: it is not a statement that the lot is for sale.
