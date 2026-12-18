@@ -1,5 +1,7 @@
 # Stroom: the next phase (draft for the owner, 18 Dec 2026)
 
+> **Superseded order (18 Dec):** the phases are now in `benchmark-programme.md` (benchmark-driven, with the interaction protocol). The topic detail below still applies.
+
 Status: **draft to talk through, nothing built.** One writer for code, later. Research notes behind each section are in
 `docs/plan/research/` (written by research agents; every code value there is "recalled, to verify" unless it says it was read).
 
