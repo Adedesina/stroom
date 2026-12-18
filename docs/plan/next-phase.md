@@ -41,6 +41,30 @@ their **material** as drawn line patterns (coursing, rubble), in flat tones with
 building colour, a white world, and one warm accent colour for entourage only; (6) the context is white solids with
 thin lines, and fences are hatched; (7) dashed lines tie the corners of the lifted levels back together.
 
+### A second reference: two ways to lean
+
+The owner sent a second image (a Tofu "exploded axonometric section" pin): five levels and a roof lifted apart, a
+**thin grey slab with soft rounded edges running past the walls** (terraces), dark cut walls with mullioned glass,
+**every room furnished in fine line**, a courtyard void through the middle levels, and a roof with a vaulted skylight
+and a round opening. The ground is near-monochrome white and grey with stipple, white context blocks, grey tree
+silhouettes and black figures. Again: a style target, not a copy, and nothing of Tofu's (their asset packs aren't
+licensed for us anyway).
+
+| | Reference 1, "material" | Reference 2, "line" |
+|---|---|---|
+| Walls | material faces (brick, rubble), grey-teal wash | dark cut lines, glass as mullions, almost no face tone |
+| Slabs | hidden in the walls | the hero: thin grey plates, edges past the walls |
+| Interior | sparse | furnished in fine line, which tells you what each room is for |
+| Colour | grey-teal plus an ochre accent | monochrome; black figures, grey trees |
+| Fits Stroom | needs wall materials (phase 4) | **uses what exists**: furniture, curtain walls, slabs, cut |
+
+**Recommendation: one pipeline, two presets in the style switch, "Line" first.** Both need the same parts (explode by
+level, caps on every level, line classes, white context, stipple). "Line" is reachable in phase 2 with no new model
+data and matches Stroom's grey direction; "Material" arrives in phase 4 when walls carry a material. What reference 2
+adds to the model, so it lands in the phases: **slab edges past the walls** (terraces and balconies: today a slab
+follows the walls, so this is an owner-drawn slab extension, phase 3 with voids); furniture drawn as outlines in 3D
+(phase 2); the **courtyard void** (phase 3); a roof with skylights and openings (later).
+
 ### Options
 
 | | How | For | Against |
@@ -293,6 +317,7 @@ ArcGIS REST, to check); and a program-area scoreboard against the brief.
 2. What feels slow: loading a lot, drawing, panning, 3D or the map? And in which browser?
 3. Phase 1 speed then phase 2 axon, or the axon first?
 4. Entourage: people and cars drawn and labelled "illustrative", trees only from real data. OK?
+5. The look: lean "line" (reference 2), "material" (reference 1), or a style switch with both (recommended, line first)?
 
 ## How to make it better
 
