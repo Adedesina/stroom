@@ -162,13 +162,34 @@ rhythmic facade are signature elements, so the owner models them: no slider make
 
 Which of these comes first is decided by phase F's failures, not by this list.
 
+## The rec-centre site: matching Cary's odd geometry
+
+Cary's site is one quadrant of a cloverleaf. The outer ramp wraps it in one long convex curve (that ramp turns about
+75° in OpenStreetMap), with a highway face on the curve and a town face (mall, streets) opposite. We scanned every
+10 to 70 acre parcel in the four counties (about 20,000) for a smooth convex edge that runs beside a ramp: 74 matched.
+
+![Candidates at one scale](shots/rec-centre-sites.png)
+
+| | Lot | Curve | Fit |
+|---|---|---|---|
+| **A** | **3876 Stelzer Rd, Columbus** (Franklin 520-105164), 36.9 ac | 86°, ~880 ft radius | **recommended**: county class "commercial vacant land", no buildings in OSM, beside I-270 and Easton Town Center (the mall), curve at the south-east as at Cary, FEMA zone X at its middle |
+| C | Cypresswood, Cypress, Houston (Harris 1298040010004), 20.4 ac | 96°, ~760 ft | closest pure geometry (a corner between two highways), class C2 vacant, no mall, tighter |
+| B | 3349 Olentangy River Rd, Columbus | 98° | ruled out: Union Cemetery |
+| D | 16799 Cicero Ave, Oak Forest | 91° | ruled out: a large building is on it |
+
+Differences to know about A: it is an L, not a fan, and its curve joins one highway to a city street, not two highways.
+Not checked: zoning, ownership, easements, wetlands, slope, or what was built since the map data.
+
+**Already a failure for phase F:** Stroom's lookup stops at 250 m around a lot (`MAX_R`) and the app asks for 120 m, so
+on 37 acres it returned 1 building and 2 parcels: no mall, little highway. It took 11.3 s.
+
 ## 7. What I need from the owner
 
 Answered 18 Dec: SEDIMENT comes from Floorform (reference only); no merge, no port; another site for the rec centre;
 try and fail first. Still open:
 1. ~~"Fresh and clean"~~ **Answered 18 Dec: inside today's Stroom.** Fresh rules and systems on its op model; no new
    codebase. Phase F's failures still get recorded against the core, so a core fault is fixed in place, with evidence.
-2. **The rec-centre site**: a lot you pick, or one in the four parcel counties (Columbus, Cincinnati, Chicago, Houston)?
+2. **The rec-centre site** (proposed 18 Dec, owner to confirm): **3876 Stelzer Rd, Columbus**, see below.
 3. **Phase 0 (after F).** It touches `app.js` (a split with no behaviour change), so it goes first and alone; the lanes
    start after.
 

@@ -306,7 +306,7 @@ tower grid (5); 3D merged per material and rebuilt only on change (5, early); In
 From public material (Sasaki's project page): 284,200 sf; **12 basketball courts**; an event hall of about 100,000 sf
 that converts to a **4,000-seat arena**; a wellness centre on the south side with a **jogging track**, fitness studios,
 a restaurant, a teaching kitchen and childcare; a **green roof** with an **oculus and a spiral stair**; a lift-and-drop
-massing on a curved site by a highway interchange, next to the former Cary Towne Center mall. The Town chose another
+massing on a curved site by a highway interchange, at South Hills Mall. The Town chose another
 team (Populous, a smaller scheme), so this is an unbuilt entry. It's a test of whether Stroom can tell its story:
 courts as space, a track as a ring around a void, an arena that changes use.
 
@@ -317,7 +317,7 @@ use no Sasaki branding, and redraw no diagrams from their images. Only program n
 Missing features, ordered: courts as assets with run-off and clear height (3, 6); multi-story volumes (a court or arena
 spanning levels, i.e. voids) (3); a mezzanine track as a level with a void (3); fixed seating and its occupant load
 (IBC 1004.6, recalled); long spans with a column grid (5); a spiral stair (5); roofs as elements (green roof; an oculus
-as a void in the roof) (later); Wake County parcels, since Cary is outside today's four counties (Wake is recalled to publish
+as a void in the roof) (later); (only if we used the real site) Wake County parcels, since Cary is outside today's four counties (Wake is recalled to publish
 ArcGIS REST, to check); and a program-area scoreboard against the brief.
 
 ---
