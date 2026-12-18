@@ -333,7 +333,7 @@ ArcGIS REST, to check); and a program-area scoreboard against the brief.
 | Desktop | Tauri and Electron considered, **deferred**: same JS, no speed gain; PWA first |
 | Geometry in WASM | clipper2-wasm considered; no need yet (recompute is 4 ms) |
 | Furniture models | Maker models: link only (no redistribution grant found). CC0 packs may ship |
-| Lifts, voids, run stairs, columns, big-building 3D | **Port from Floorform** (the owner's own tool, already tested on SEDIMENT) rather than write again |
+| Lifts, voids, run stairs, columns, big-building 3D | Floorform as **reference only** (owner, 18 Dec): no merge, no port; built fresh in Stroom |
 
 ## Questions for the owner
 

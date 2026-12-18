@@ -20,7 +20,7 @@ regression test.
 | **3D repeats Floorform's SED-05** | `renderAll()` rebuilds the whole 3D scene on every recompute (14 ms on one level) | will not hold 13 levels and 3,000 furniture pieces |
 | **Site loading is the felt slowness** | first lookup 12.5 s, of which Overpass 10.3 s; repeats 0.19 s; page recompute 4 ms | a network fix, not a desktop app |
 | **Tests are good but inject fixtures** | 62 browser tests with a real pointer and keys; 8 call `__rg.commit` to set up data | for benchmarks, fixtures through ops are a bypass. Benchmarks must be pure input |
-| **The owner's own tool already solved part of this** | Floorform rebuilt SEDIMENT: lifts, open-to-below, run-by-run stairs, column stacks, an import report, the speed fixes, and the owner's corrected rules (`floorform/src/rules/`) | port the rules and the lessons; don't learn them twice |
+| **The owner's own tool already solved part of this** | Floorform rebuilt SEDIMENT: lifts, open-to-below, run-by-run stairs, column stacks, an import report, the speed fixes, and the owner's corrected rules (`floorform/src/rules/`) | **reference only** (owner, 18 Dec): no merge, no port. Its SEDIMENT file is the reference to model against; every rule is rebuilt fresh in Stroom, with its source |
 
 Wholesale rewrite: **not justified.** The op log, compartments, inference engine, analysis and tests are sound. The debt is
 local: the entity registry, `app.js`, storage and 3D rebuilds. Each has a contained fix.
@@ -85,10 +85,21 @@ table read so far.
 
 ## 4. Phases (each gated by a benchmark score, not by a feature list)
 
+**Owner's decisions (18 Dec):** SEDIMENT's drawings and model come from Floorform, as a reference only. The tools are not
+merged and nothing is ported: rules are built fresh in Stroom, each with its source. The recreation centre goes on
+**another site**: it reaches for similar ideas (the waves, the facade) and builds a system for each process. And
+**try and fail first**: model both buildings with today's Stroom before building anything, and let the failures pick
+the work.
+
+| Phase | Days | What | Output |
+|---|---|---|---|
+| **F · Try and fail** | 2–3 | model SEDIMENT (one typical floor, then the core, atrium, terraces and waves) and the rec centre (massing, courts, track, facade) **by hand in today's Stroom**, on screen, against Floorform's file and the Cary-scale programme. Every point where it fails or fights back gets a deficiency card (intention, what stopped it, clicks and time wasted) | a ranked failure list with evidence; screenshots of where each attempt stopped; a baseline score. This also decides the open question below |
+
+
 | Phase | Weeks | What | Gate |
 |---|---|---|---|
-| **0 · Foundations** | ~1 | consolidate specs into `docs/spec/` (editor spec, acceptance tests, Floorform's SED notes and rules, this registry); freeze the interfaces (section 6); split `app.js` into tool modules with no behaviour change; save only on change, 3D rebuilt per changed level; the benchmark harness and its no-bypass check; the fast site fix (v0.11) | all 62 tests pass; harness reports a **baseline score** for SEDIMENT L4 and the Cary brief |
-| **1 · Registry, spaces, vertical elements** | 2–3 | registry with existing kinds migrated; space types and occupancy; lift, shaft, void (*Open to below*); volume recognition; ported Floorform rules | SEDIMENT: one typical hotel floor with core, lifts, stairs and the atrium edge, modelled by script |
+| **0 · Foundations** | ~1 wk | consolidate specs into `docs/spec/` (editor spec, acceptance tests, Floorform's SED notes and rules, this registry); freeze the interfaces (section 6); split `app.js` into tool modules with no behaviour change; save only on change, 3D rebuilt per changed level; the benchmark harness and its no-bypass check; the fast site fix (v0.11) | all 62 tests pass; harness reports a **baseline score** for SEDIMENT L4 and the Cary brief |
+| **1 · Registry, spaces, vertical elements** | 2–3 | registry with existing kinds migrated; space types and occupancy; lift, shaft, void (*Open to below*); volume recognition; rules written fresh with sources (not ported) | SEDIMENT: one typical hotel floor with core, lifts, stairs and the atrium edge, modelled by script |
 | **2 · General geometry verbs** | 2 | *Typical floor*, *Partial level*, *Repeat along*, *Grid* + columns through levels, slab edges past the walls (terraces), furniture at any angle, commercial doors | SEDIMENT: the whole tower, every level editable; Cary: massing with courts, track mezzanine, arena volume |
 | **3 · Views from one model** | 2 | section view; axon "Line" preset (explode by level, caps on every level, line classes, white context); schedules (rooms, areas, counts by type); PNG and SVG | consistency tests pass; owner judges the axons against the references |
 | **4 · Assets** | 1–2 | registry kind `asset`; record schema; gate script; office, fitness, hotel, courts; batch agent with human licence sign-off | Cary furnished and checked; SEDIMENT rooms pass the owner's corrected rules |
@@ -136,15 +147,30 @@ budgets hold. Research agents stay read-only.
 
 ---
 
+## The waves and the facade: systems, not generators
+
+SEDIMENT's waves (the bloom: slab edges that swell and recede level by level, 1.8 m terraces, leaning columns) and a
+rhythmic facade are signature elements, so the owner models them: no slider makes a wave. What Stroom builds is the
+**tools that make modelling them fast and keep them editable**:
+- **A slab edge you draw and shape** with curves and grips (the terrace past the glass), with the guard derived on its edge.
+- **"Follow, with a change"**: a level's slab edge relates to the one below (offset by a value you type, or reshaped by
+  hand at a few points). Edit one level and the related ones update; break the link per level when you want.
+- **Repeat along an edge**: mullions, fins, columns and doors along a curve at a spacing, kept as one editable set.
+- **Columns that follow two levels' edges** (the leaning columns), checked for whether they land on something.
+- On the rec centre, the same tools carry the lift-and-drop massing and the roof (a roof is its own shape with voids:
+  oculus, skylights).
+
+Which of these comes first is decided by phase F's failures, not by this list.
+
 ## 7. What I need from the owner
 
-1. **SEDIMENT inputs:** where are your drawings, models and references for 110 E High St? I found Floorform's
-   `examples/SEDIMENT.floorform.json` and its notes. The plan uses that file as a **reference underlay and a scorer**
-   (compare walls, rooms, areas), not as an import, so the benchmark is modelled with Stroom's tools.
-2. **Floorform:** port its rules and lessons into Stroom (recommended), or merge the two tools?
-3. **Cary:** an *original* recreation-centre study at Cary's programmatic scale (12 courts, a convertible arena, a
-   wellness wing, a track): should it use the real Cary site (needs Wake County parcels), or another site you choose?
-4. **Phase 0 go-ahead.** It touches `app.js` (a split with no behaviour change), so it goes first and alone; the lanes
+Answered 18 Dec: SEDIMENT comes from Floorform (reference only); no merge, no port; another site for the rec centre;
+try and fail first. Still open:
+1. **"Fresh and clean"**: inside today's Stroom (fresh rules and systems on its op model), or a fresh codebase? The plan
+   says decide after phase F: if the failures point at the core (op log, compartments, inference), that is the
+   evidence for a rewrite; if they point at missing tools, build them here.
+2. **The rec-centre site**: a lot you pick, or one in the four parcel counties (Columbus, Cincinnati, Chicago, Houston)?
+3. **Phase 0 (after F).** It touches `app.js` (a split with no behaviour change), so it goes first and alone; the lanes
    start after.
 
 ## How to make it better
