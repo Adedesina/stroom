@@ -1062,6 +1062,14 @@ def tl01(app):
     return abs(w['y2'] - 20) < 1e-6 and w['x1'] == w['x2'] and 'Joined' in said and abs(slab - 32.5 * 22.5 / 4) < 1 and abs(far['y2'] - 5 - 88 / 6) < 1e-6, f'"{said}"; end {w}; slab {slab:.0f} sf; 2 in short stays {far["y2"] * 6:.0f} in', None
 
 
+@test('IM01', 'Open a project file over your own drawing', 'The file opens; the drawing you had is kept and comes back, also after reopening')
+def im01(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 8, 'x2': 20, 'y2': 8}], scale=12); pr = app.ev('JSON.stringify({ project: window.__rg.project })')
+    app.reset([{'t': 'addWall', 'id': 'm', 'x1': 0, 'y1': 16, 'x2': 20, 'y2': 16}], scale=12); app.p.set_input_files('#file', {'name': 'x.json', 'mimeType': 'application/json', 'buffer': pr.encode()}); app.p.wait_for_selector('#versions'); a = app.ev(YS)
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.p.wait_for_selector('#versions'); b = app.ev(YS); app.p.click('#versions button >> nth=0'); app.p.wait_for_timeout(500); c = app.ev(YS)
+    return a == b == [8] and c == [16], f'opened {a}, the same after reopening {b}; my own drawing back {c}', None
+
+
 @test('GR01', 'A finer grid when zoomed in', '6 in steps normally, 3 in and then 1 in steps once they are big enough to see')
 def gr01(app):
     out = []

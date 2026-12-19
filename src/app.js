@@ -2029,7 +2029,10 @@ $('file').onchange = async (e) => {
   try {
     const data = JSON.parse(await f.text()); const p = data.project || data;
     if (!p.branches || !p.shell || !p.branches.main) throw new Error('shape');
-    project = p; siteC.compartments(project); lv.ensureLevels(project); lvCache.clear(); siteKey = ''; renderLevels(); ui.sel = null; recompute(); toast('Project imported');
+    // the drawing that was open is put aside first, and offered again: opening a file never replaces work
+    const blank = project.levelOrder.length === 1 && !hist.branch(L()).ops.length && Object.keys(project.branches).length === 1;
+    if (!blank) { hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not opened: no room to keep the drawing you have'); return; } }
+    openProject(p); renderLevels(); ui.sel = null; recompute(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar();
   } catch { toast("That file isn't a Stroom project"); }
 };
 

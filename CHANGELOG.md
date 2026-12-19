@@ -4,6 +4,7 @@
 - A lift tool (U). Click where the door is, then which way the car runs back. It opens every slab it passes, cuts its own door where there is a straight wall in front, and lists its stops, which you can switch off floor by floor.
 - A drawing too big for the browser's quick storage goes to its larger storage. If neither has room, a red bar says so and offers a file. Nothing fails in silence.
 - The same drawing open in two windows: the idle one follows the other. If both were changed, nothing is overwritten. Both versions are kept, a bar says so, and you can open either one, save it to a file or delete it, also after closing the browser.
+- Opening a project file keeps the drawing you had, and offers it back. It used to replace it.
 - Zoom in and the grid gets finer: 6 in, then 3 in, then 1 in. It applies to walls and furniture, and a typed furniture position is kept exactly. Clearance checks still work on 6 in cells, so they take furniture to the nearest 3 in.
 - Set a wall's thickness before you draw it. The next piece of furniture has the size, turn and name of the last one you set.
 - A door can stand closer to a curved wall: it is stopped where the curve really meets the wall.
