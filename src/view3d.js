@@ -254,7 +254,12 @@ export function create3D(el) {
       }
     };
     const active3dSel = (id) => isSel(id);
-    if (!ST) { addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); }
+    // a lift: its car standing at the lowest level; the shaft shows as the holes through the slabs and the walls around it
+    const addLifts = (plans, y) => { for (const pl of plans || []) for (const geom of prismGeometry({ rings: [pl.outline], y0: y, y1: y + 7.5 })) {
+      const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
+      const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
+    } };
+    if (!ST) { addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0); }
     else {
       const sf = ST.slabIn / 12;
       ST.levels.forEach((l, i) => {
@@ -262,7 +267,7 @@ export function create3D(el) {
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
         addSlab(ST.slabs[i], i === 0 ? -sf : y - sf, y);
         if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur);
-        addStairs(i === ST.cur ? A.stairs : l.stairs, y);
+        addStairs(i === ST.cur ? A.stairs : l.stairs, y); addLifts(l.lifts, y);
       });
       const top = ST.levels[ST.levels.length - 1];
       if (ST.whole && !cut) addSlab(ST.roof, (top.elev + top.height) / 12 - sf, (top.elev + top.height) / 12);

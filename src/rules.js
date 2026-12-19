@@ -60,6 +60,11 @@ export const RULES = {
   stairLanding: r({ value: 36, text: 'A landing at the top and bottom of each stair, as wide as the stair and at least 36 in deep', source: 'IRC 2021 R311.7.6' }),
   guard:        r({ value: 42, text: 'Guard at least 42 in high at an open edge (houses: 36 in)', source: 'IBC 1015.3; houses IRC R312.1.2' }),
   openEdge:     { text: 'Nothing stands on, and no door opens onto, a floor that is not there', source: 'Physical', status: 'physical' },
+  // Lifts (2026-12-18)
+  liftCar:      r({ value: 80, depth: 54, text: 'Lift car at least 51 in deep and 80 in wide with a centred door', source: '2010 ADA Standards, Table 407.4.1' }),
+  liftDoor:     r({ value: 42, text: 'Lift door at least 42 in clear when centred', source: '2010 ADA Standards, Table 407.4.1' }),
+  liftStretcher: r({ value: 84, width: 24, text: 'In a building of four or more storeys one car holds a 24 × 84 in stretcher lying flat', source: 'IBC 3002.4' }),
+  liftLanding:  { value: 60, text: 'Clear floor in front of a lift door, 60 in deep', source: 'Design default: a 60 in wheelchair turning circle', status: 'design rule' },
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 

@@ -33,7 +33,7 @@ class App:
     def reset(self, ops=None, scale=12, ox=450, oy=220, seed=None):
         p = self.p
         p.goto(self.url)
-        p.evaluate('localStorage.clear()')
+        p.evaluate('localStorage.clear(); new Promise(r => { const q = indexedDB.deleteDatabase("stroom"); q.onsuccess = q.onerror = q.onblocked = () => r(1); })')
         p.reload()
         p.wait_for_function('window.__rg && window.__rg.A', timeout=20000)
         all_ops = []
@@ -893,6 +893,92 @@ def st04(app):
     return ok, f'dragged to ({s1["x"]}, {s1["y"]}); R: {math.degrees(-s1["a"]):.0f}° -> {math.degrees(-s2["a"]):.0f}°; shape {s3["shape"]}; M: side {s3["side"]} -> {s4["side"]}; width {s5["width"]} in; Delete removed={gone}, undo restored={back}', app.shot('ST04_edit_stair')
 
 
+# ---------- LF: lifts (v0.13, test data) ----------
+def shaft():      # a 20 x 16 ft room with a walled shaft in it, its front wall at y = 12
+    W = [(0, 0, 40, 0), (40, 0, 40, 32), (40, 32, 0, 32), (0, 32, 0, 0), (9, 2, 25, 2), (25, 2, 25, 12), (25, 12, 9, 12), (9, 12, 9, 2)]
+    return [{'t': 'addWall', 'id': f'w{i}', 'x1': a, 'y1': b, 'x2': c, 'y2': d} for i, (a, b, c, d) in enumerate(W)]
+
+
+LIFT = {'t': 'addStair', 'id': 'lf1', 'shape': 'lift', 'x': 17, 'y': 11.4, 'a': -1.5707963267948966, 'width': 80, 'depth': 54, 'door': 42, 'to': None, 'skip': []}
+HOLES = 'window.__rg.stack.slabs.map(r => r.length)'
+LDOOR = '[...window.__rg.A.geo.walls.values()].flatMap(g => g.openings).filter(o => o.kind === "lift").length'
+
+
+@test('LF01', 'Place a lift with two clicks', 'One lift; it cuts its own door in the wall in front; a ghost while aiming; one undo')
+def lf01(app):
+    app.reset(shaft(), scale=14, ox=420, oy=180)
+    app.p.click('[data-tool="lift"]'); app.click(17, 12); app.move(17, 4); ghost = app.ev('!!window.__rg.ui.stairGhost?.lift'); app.click(17, 4)
+    st = app.ev('Object.values(window.__rg.state.stairs)'); d = app.ev(LDOOR); chk = [c for c in app.ev(CHECKS) if 'ift' in c]; shot = app.shot('LF01_lift')
+    app.key('Meta+z'); gone = app.ev('Object.keys(window.__rg.state.stairs).length')
+    return len(st) == 1 and st[0]['shape'] == 'lift' and ghost and d == 1 and gone == 0 and not chk, f'{len(st)} lift, ghost {ghost}, {d} door cut in the shaft wall, lift problems {chk}, {gone} after one undo', shot
+
+
+@test('LF02', 'One lift through a building', 'Every slab it passes is open, levels added later are served, a floor can be skipped, and it can stop short')
+def lf02(app):
+    app.reset(shaft() + [LIFT], scale=14, ox=420, oy=180)
+    app.p.fill('#repN', '4'); app.p.click('#repGo')
+    n = app.ev('window.__rg.stack.levels.length'); h5 = app.ev(HOLES); ids = app.ev('window.__rg.project.levelOrder')
+    app.p.click(f'[data-level="{ids[2]}"]'); d3 = app.ev(LDOOR); own3 = app.ev('window.__rg.A.stairs.length'); chk3 = app.ev(CHECKS)
+    app.key('3'); app.p.wait_for_timeout(900); app.p.click('#bWhole'); app.p.wait_for_timeout(700); shot = app.shot('LF02_lift_3d'); app.key('3')
+    app.p.click(f'[data-level="{ids[0]}"]'); app.ev('window.__rg.ui.selSet.clear()'); app.click(17, 8); app.p.click(f'[data-stop="{ids[2]}"]'); app.p.select_option('#lfTo', ids[3]); h4 = app.ev(HOLES)
+    app.p.click(f'[data-level="{ids[2]}"]'); d3b = app.ev(LDOOR)
+    ok = n == 5 and h5[0] == 1 and all(x == 2 for x in h5[1:]) and d3 == 1 and own3 == 0 and not any('No stair reaches' in c for c in chk3) and h4[3] == 2 and h4[4] == 1 and d3b == 0
+    return ok, f'{n} levels, rings per slab {h5} (2 = one hole); Level 3: {d3} lift door, {own3} lifts of its own; after "up to Level 4, not Level 3": {h4}, Level 3 has {d3b} doors', shot
+
+
+@test('LF03', 'Lift checks', 'A wall in the shaft, two lifts overlapping, a car too small for a stretcher in a tall building')
+def lf03(app):
+    small = {**LIFT, 'id': 'lf2', 'x': 20, 'width': 60, 'depth': 48, 'door': 32}
+    app.reset(shaft() + [small, {**LIFT, 'id': 'lf3', 'x': 17, 'width': 60, 'depth': 48}, {'t': 'addWall', 'id': 'wx', 'x1': 20, 'y1': 2, 'x2': 20, 'y2': 9}], scale=14, ox=420, oy=180)
+    app.p.fill('#repN', '3'); app.p.click('#repGo'); c = app.ev(CHECKS)
+    want = ['A wall stands in the lift shaft', 'Two lifts overlap', 'Lift car 60', 'Lift door 32', 'stretcher']; hit = [any(w in x for x in c) for w in want]
+    return all(hit), f'{dict(zip(want, hit))}', None
+
+
+@test('LF04', 'Edit, move and reopen a lift', 'Size and door typed in, moved, turned, deleted, undone, and it comes back after a reload')
+def lf04(app):
+    app.reset(shaft() + [LIFT], scale=14, ox=420, oy=180)
+    app.click(17, 8); app.p.fill('#lfW', '84'); app.p.press('#lfW', 'Enter'); a = app.ev('window.__rg.state.stairs.lf1')
+    app.drag((17, 8), (19, 8)); b = app.ev('window.__rg.state.stairs.lf1'); app.key('r'); c = app.ev('window.__rg.state.stairs.lf1.a')
+    app.key('Delete'); gone = app.ev('!window.__rg.state.stairs.lf1'); app.key('Meta+z'); back = app.ev('JSON.stringify(window.__rg.state.stairs.lf1)')
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); again = app.ev('JSON.stringify(window.__rg.levelState("unit-1").stairs.lf1)')
+    return a['width'] == 84 and abs(b['x'] - 19) < 1.01 and abs(c - b['a']) > 1 and gone and back == again, f'width {a["width"]}, x {a["x"]} to {b["x"]}, turned {b["a"]:.2f} to {c:.2f}, deleted {gone}, same after reload {back == again}', None
+
+
+FILL = "(() => { let n = 1 << 20; while (n > 8) { try { localStorage.setItem('junk' + Math.random(), 'x'.repeat(n)); } catch { n >>= 1; } } })()"
+WALLS = "JSON.stringify(window.__rg.state.walls) + JSON.stringify(window.__rg.state.doors)"
+
+
+@test('SV01', 'A project too big for quick storage', 'With the quick storage full, an edit still comes back after a reload; with no room anywhere, a red bar says so and offers a file')
+def sv01(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 0, 'x2': 20, 'y2': 0}], scale=12)
+    app.ev(FILL); app.key('w'); app.click(0, 10); app.click(20, 10); app.key('Escape'); app.key('Escape'); app.p.wait_for_timeout(400); a = app.ev(WALLS); n = app.ev('Object.keys(window.__rg.state.walls).length'); quiet = app.ev('!document.getElementById("unsaved")')
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); b = app.ev(WALLS)
+    app.ev("(() => { IDBFactory.prototype.open = () => { throw new Error('full'); }; })()"); app.key('w'); app.click(0, 20); app.click(20, 20); app.key('Escape'); app.key('Escape'); app.p.wait_for_timeout(400)
+    bar = app.ev('document.getElementById("unsaved")?.innerText'); shot = app.shot('SV01_not_saved')
+    with app.p.expect_download() as d: app.p.click('#unsaved button')
+    return n == 2 and a == b and quiet and 'Not saved' in (bar or '') and d.value.suggested_filename.endswith('.json'), f'{n} walls drawn with the storage full, the same after a reload: {a == b}; no room at all: "{bar}"; file {d.value.suggested_filename}', shot
+
+
+@test('SV02', 'Reshape a curved wall with a door in it', 'The door stays where it was in the room; undo, redo and reopening are exact')
+def sv02(app):
+    app.reset([], scale=10); w = curve(app, [(0, 20), (12, 10), (26, 20), (40, 12), (52, 20)])[0]['id']
+    at = lambda f: app.ev(f"(() => {{ const P = __rg.A.geo.walls.get('{w}').P; return P[Math.floor(P.length * {f})]; }})()")
+    app.p.mouse.dblclick(*app.scr(*at(.25))); m0 = app.ev('window.__rg.A.doors[0].mid'); a = app.ev(WALLS)
+    app.key('Escape'); app.click(*at(.62)); app.drag((40, 12), (40, 6)); b = app.ev(WALLS); m1 = app.ev('window.__rg.A.doors[0].mid'); ok = app.ev('window.__rg.A.doors[0].valid')
+    app.key('Meta+z'); u = app.ev(WALLS); app.key('Meta+Shift+z'); r = app.ev(WALLS); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); z = app.ev(WALLS); drift = math.dist(m0, m1) * 6
+    return a != b and u == a and r == b and z == b and ok and drift < 3, f'door moved {drift:.2f} in while the wall was reshaped; undo exact {u == a}, redo exact {r == b}, reopened exact {z == b}, door still fits {ok}', app.shot('SV02_curve_door')
+
+
+@test('GR01', 'A finer grid when zoomed in', '6 in steps normally, 3 in and then 1 in steps once they are big enough to see')
+def gr01(app):
+    out = []
+    for sc in (12, 24, 48):
+        app.reset([{'t': 'addWall', 'id': 'far', 'x1': 0, 'y1': 14, 'x2': 12, 'y2': 14}], scale=sc, ox=420, oy=180); app.key('w'); app.click(5.2, 5.2); app.click(10.2, 5.2); app.key('Escape'); app.key('Escape')
+        w = app.ev('Object.values(window.__rg.state.walls).find(w => w.id !== "far")'); out.append(round(w['x1'] * 6, 2))
+    return out[0] == 30 and out[1] == 30 and out[2] == 31, f'a click at 31.2 in lands at {out} in (at 12, 24 and 48 px a cell)', None
+
+
 @test('ST05', 'Save and reopen with stairs', 'The stair and the stairwell come back')
 def st05(app):
     app.reset(house() + [STAIR_U], scale=10, ox=500, oy=250)
@@ -1189,7 +1275,7 @@ def lookup(app, q, timeout=90000):
 
 
 def blank(app):
-    app.p.goto(app.url); app.p.evaluate('localStorage.clear()'); app.p.reload()
+    app.p.goto(app.url); app.p.evaluate('localStorage.clear(); new Promise(r => { const q = indexedDB.deleteDatabase("stroom"); q.onsuccess = q.onerror = q.onblocked = () => r(1); })'); app.p.reload()
     app.p.wait_for_function('window.__rg && window.__rg.A', timeout=20000)
 
 

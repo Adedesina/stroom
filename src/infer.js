@@ -101,7 +101,7 @@ function rayHits(o, d, P) {
 export function infer(p, ctx) {
   const q = [p.x, p.y], k = 1 / ctx.scale * (ctx.touch ? 1.8 : 1);
   const tolP = TOL.point * k, tolG = TOL.guide * k, tolW = TOL.wall * k;
-  const from = ctx.from || null;
+  const from = ctx.from || null, G = ctx.grid || 1, gr = (v) => Math.round(v / G) * G;      // the grid: 6 in, finer when zoomed in
   const cs = ctx.cs || { ...PLAN_CS, step: ctx.angles || 15 }; ctx.cs = cs;
   if (ctx.free) return out(q, 'free', from, [], {}, cs);
   const P0 = pointsOf(ctx.geo, ctx.walls), list = P0.list;
@@ -209,10 +209,10 @@ export function infer(p, ctx) {
     // angle fan off, the point is where the pointer is
     if (!cs.snap) return out(q, 'loose', from, [], {}, cs);
     const step = (cs.step * Math.PI) / 180, k = Math.round((Math.atan2(v[1], v[0]) - cs.a) / step), d = dirAt(cs, k * cs.step), sq = isAxisDir(d, cs);
-    const Ls = sq ? Math.round(L) : Math.round(L * 2) / 2;
+    const Ls = sq ? gr(L) : Math.min(0.5, G) * Math.round(L / Math.min(0.5, G));
     const x = [from[0] + d[0] * Ls, from[1] + d[1] * Ls];
     // never carried further than the snap reach: past it the point lands under the pointer, on the grid
-    if (dist(x, q) > Math.min(tolG, FAR_REACH)) { const l = toLoc(cs, q); return out(fromLoc(cs, [Math.round(l[0]), Math.round(l[1])]), 'grid', from, [], {}, cs); }
+    if (dist(x, q) > Math.min(tolG, FAR_REACH)) { const l = toLoc(cs, q); return out(fromLoc(cs, [gr(l[0]), gr(l[1])]), 'grid', from, [], {}, cs); }
     return out(x, sq ? (cs.plan ? 'axis' : 'csaxis') : 'angle', from, [], { d }, cs);
   }
 
@@ -224,11 +224,11 @@ export function infer(p, ctx) {
     return out(x, 'track', null, [{ a: h.a.r, b: x, kind: 'align' }, { a: v.a.r, b: x, kind: 'align' }], {}, cs);
   }
   const ow = nearestOn(walls, q, tolW); if (ow) return out(ow.q, onKind(ow.g), null, [], {}, cs);
-  if (h) { const x = onAlign(q, h.a), l = toLoc(cs, x), along = Math.abs(dot(h.a.n, cs.v)) > 0.5 ? 0 : 1; l[along] = Math.round(l[along]); return out(onAlign(fromLoc(cs, l), h.a), h.a.ext ? 'ext' : 'track', null, [{ a: h.a.r, b: x, kind: 'align' }], {}, cs); }
+  if (h) { const x = onAlign(q, h.a), l = toLoc(cs, x), along = Math.abs(dot(h.a.n, cs.v)) > 0.5 ? 0 : 1; l[along] = gr(l[along]); return out(onAlign(fromLoc(cs, l), h.a), h.a.ext ? 'ext' : 'track', null, [{ a: h.a.r, b: x, kind: 'align' }], {}, cs); }
   if (cs.free) return out(q, 'loose', null, [], {}, cs);
   // the grid of the active axes: whole cells along them, from their origin
   const l = toLoc(cs, q);
-  return out(fromLoc(cs, [Math.round(l[0]), Math.round(l[1])]), 'grid', null, [], {}, cs);
+  return out(fromLoc(cs, [gr(l[0]), gr(l[1])]), 'grid', null, [], {}, cs);
 }
 function rank(kind) { return { end: 0, cross: 1, corner: 1, mid: 2, center: 3, ref: 4, perp: 0, lperp: 0, parallel: 1, lparallel: 1, axis: 2, csaxis: 2, angle: 3 }[kind] ?? 9; }
 function nearestOn(walls, q, tol) { let b = null, bg = null; for (const g of walls) { const c = closest(g.P, q); if (c.d < tol && (!b || c.d < b.d)) { b = c; bg = g; } } return b && { q: b.q, g: bg }; }
@@ -248,7 +248,7 @@ const toLoc = (cs, p) => { const d = sub(p, cs.o); return [dot(d, cs.u), dot(d, 
 const fromLoc = (cs, l) => [cs.o[0] + cs.u[0] * l[0] + cs.v[0] * l[1], cs.o[1] + cs.u[1] * l[0] + cs.v[1] * l[1]];
 function equalHit(t, ctx, tol) { const L = ctx.lastLen; return L && Math.abs(t - L) < tol ? L : null; }
 function lenRound(from, d, t, ctx) {
-  const axis = isAxisDir(d, ctx.cs || PLAN_CS), Ls = Math.max(0, axis ? Math.round(t) : Math.round(t * 2) / 2);
+  const axis = isAxisDir(d, ctx.cs || PLAN_CS), G = ctx.grid || 1, g = axis ? G : Math.min(0.5, G), Ls = Math.max(0, Math.round(t / g) * g);
   return [from[0] + d[0] * Ls, from[1] + d[1] * Ls];
 }
 function out(x, kind, from, guides, extra = {}, cs = PLAN_CS) {

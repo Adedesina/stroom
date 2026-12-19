@@ -299,3 +299,12 @@ body.sheet .sty { bottom: 132px; }
 .props label.wide { grid-column: span 2; } .insp .note { margin: 8px 0 4px; font-weight: 500; }
 .insp .rooms li[data-room] { cursor: pointer; } .insp .rooms li[data-room]:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .props select { width: 100%; } .insp label.dw { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; } .insp label.dw input { width: 64px; }
+
+/* lift inspector (v0.13): one button a level */
+.lift-stops { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+.lift-stops button { min-width: 30px; padding: 5px 6px; }
+.lift-stops button:not(.on) { opacity: .55; text-decoration: line-through; }
+.lift-stops button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (max-height: 780px) { .tools .tool, .tools .tool-ax { width: 34px; height: 32px; } .tools .tool-ax { margin-top: 3px; } .tools { gap: 1px; padding: 5px; } }
+#unsaved { position: fixed; z-index: 60; left: 50%; top: 130px; transform: translateX(-50%); background: #b3261e; color: #fff; padding: 10px 14px; border-radius: 10px; display: flex; gap: 12px; align-items: center; font-size: 13px; }
+#unsaved button { background: #fff; color: #b3261e; border: 0; border-radius: 7px; padding: 5px 9px; }

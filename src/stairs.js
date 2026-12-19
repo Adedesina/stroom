@@ -12,12 +12,14 @@
 // full height of the level above it.
 import { RULES } from './rules.js';
 import { intersect, ringArea } from './walls.js';
+import { liftPlan } from './lifts.js';
 
 const CELL = 6;
 export const SHAPES = [['straight', 'Straight'], ['L', 'L, quarter landing'], ['U', 'U, half landing']];
 export const stairDefaults = () => ({ width: RULES.stairWidth.value, tread: RULES.stairTreadDefault.value, shape: 'straight', side: 1 });
 
 export function stairPlan(st, rise) {
+  if (st.shape === 'lift') return liftPlan(st);
   const maxR = RULES.stairRiser.value, n = Math.max(2, Math.ceil(rise / maxR - 1e-9)), R = rise / n;
   const T = st.tread / CELL, Wd = st.width / CELL, hw = Wd / 2, s = st.side < 0 ? -1 : 1;
   const u = [Math.cos(st.a), Math.sin(st.a)], v = [-u[1], u[0]];

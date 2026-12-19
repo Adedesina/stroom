@@ -66,8 +66,25 @@ export function tree(p) {
   return out;
 }
 
-export function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* storage full or blocked */ } }
-export function load() { try { const t = localStorage.getItem(KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
+// Saving (v0.13). The browser's quick storage (localStorage, about 5 MB) is written at once. A project too big for it
+// goes to the browser's database (IndexedDB) instead, and the newer of the two is the one that opens. If neither takes it,
+// onSave hears false, so the person is told: an edit is never lost in silence.
+const AT = KEY + '.at'; let hear = () => {}, seq = 0;
+export const onSave = (fn) => { hear = fn; };
+const db = () => new Promise((ok, no) => { const r = indexedDB.open('stroom', 1); r.onupgradeneeded = () => r.result.createObjectStore('projects'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked')); });
+const tx = async (mode, fn) => { const d = await db(); try { return await new Promise((ok, no) => { const t = d.transaction('projects', mode), q = fn(t.objectStore('projects')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };
+export function save(p) {
+  const text = JSON.stringify(p), at = Date.now(), n = ++seq;
+  try { localStorage.setItem(KEY, text); localStorage.setItem(AT, String(at)); hear(true); return; } catch (e) { /* too big, or blocked */ }
+  tx('readwrite', (s) => s.put({ at, text }, KEY)).then(() => { if (n === seq) hear(true); }, () => { if (n === seq) hear(false); });
+}
+export async function load() {
+  let a = null, at = 0, b = null;
+  try { a = localStorage.getItem(KEY); at = +localStorage.getItem(AT) || 0; } catch (e) { /* blocked */ }
+  try { b = await tx('readonly', (s) => s.get(KEY)); } catch (e) { /* no database */ }
+  for (const t of b && b.at > at ? [b.text, a] : [a, b?.text]) try { if (t) return JSON.parse(t); } catch (e) { /* damaged: try the other */ }
+  return null;
+}
 export function loadOldSite() { try { const t = localStorage.getItem(OLD); const p = t && JSON.parse(t); return p && p.compartments && p.compartments.site || null; } catch (e) { return null; } }
 
 // Diff two analyses as plain sentences.

@@ -78,7 +78,18 @@ export function draw(cv, view, s, A, ui) {
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
   const stairPath = (P) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); };
+  // a lift: the car with its cross, and the door line
+  const drawLift = (pl, ghost) => {
+    g.save(); poly(g, pl.outline, X, Y); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill();
+    if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
+    g.strokeStyle = INK; g.lineWidth = 1.4; g.setLineDash(ghost ? [6, 4] : []); poly(g, pl.outline, X, Y); g.stroke();
+    const [a, b, c, d] = pl.outline; g.lineWidth = 0.8; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(c[0]), Y(c[1])); g.moveTo(X(b[0]), Y(b[1])); g.lineTo(X(d[0]), Y(d[1])); g.stroke();
+    if (pl.stop !== false) { const [p, q] = pl.doorLine; g.lineWidth = 3; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(q[0]), Y(q[1])); g.stroke(); }
+    if (S > 4) label(g, pl.stop === false ? 'LIFT · NO STOP' : 'LIFT', X((a[0] + c[0]) / 2), Y((a[1] + c[1]) / 2), 9, INK, 600, MONO);
+    g.restore();
+  };
   const drawStair = (pl, up, ghost = false) => {
+    if (pl.lift) { drawLift(pl, ghost); return; }
     g.save();
     poly(g, pl.outline, X, Y); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill();
     if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }

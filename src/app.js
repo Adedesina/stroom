@@ -14,6 +14,7 @@ import { setSun } from './glass.js';
 import * as siteC from './site.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
+import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary } from './lifts.js';
 import { stairPlan, stairDefaults, stairSummary, SHAPES as STAIR_SHAPES } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
@@ -54,7 +55,7 @@ function newSiteProject() {
   if (old) p.compartments = { site: old };
   return p;
 }
-let project = hist.load() || newSiteProject();
+let project = (await hist.load()) || newSiteProject();
 siteC.compartments(project); lv.ensureLevels(project);
 // the history store of the level being edited (Level 1: the project's own branches; above: the level's compartment)
 const L = () => lv.storeOf(project, project.activeLevel);
@@ -69,6 +70,11 @@ const view = { scale: 12, ox: 40, oy: 40 };
 const names = Object.fromEntries(Object.entries(CATALOG).map(([k, v]) => [k, v.name]));
 let v3d = null;
 
+hist.onSave((ok) => {
+  let b = $('unsaved'); if (ok) { b?.remove(); return; }
+  if (b) return; b = document.createElement('div'); b.id = 'unsaved'; b.setAttribute('role', 'alert');
+  b.innerHTML = 'Not saved: this browser has no room left. Your last changes are only on screen. <button>Save to a file</button>'; b.querySelector('button').onclick = exportProject; document.body.append(b);
+});
 // ---------- core loop ----------
 function recompute({ keepForks = false } = {}) {
   state = levelState(project.activeLevel);
@@ -110,16 +116,18 @@ function whyHtml(w) {
 function aopts(sx = state) {
   const below = stack && stack.cur > 0 ? stack.levels[stack.cur - 1].fp : null;
   const Ls = stack?.levels || [], cur = stack?.cur ?? 0, up = Ls[cur + 1];
+  // the lifts as this state (it may be a preview of an edit) and the other levels have them
+  let lf = null; const lifts = () => (lf ||= liftsAt(liftsOf(Ls.length ? Ls.map((l, i) => ({ id: l.id, state: i === cur ? sx : levelState(l.id) })) : [{ id: project.activeLevel, state: sx }]), cur));
   return { access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null, upper: !!(stack && stack.cur > 0), ground: !!stack && stack.cur === 0, below,
-    stairs: plansOf(sx, curHeight()), stairsIn: cur > 0 ? Ls[cur - 1].stairPlans || [] : [], above: !!up, aboveName: up?.name,
+    stairs: [...plansOf(sx, curHeight()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), tall: Ls.length, above: !!up, aboveName: up?.name,
     aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [] };
 }
 // stairs (stairs.js): each level's stairs re-planned from its own floor-to-floor height
 const curHeight = () => project.compartments[project.activeLevel]?.height || lv.levelHeightDefault();
-const plansOf = (s, h) => Object.values(s.stairs || {}).map((st) => stairPlan(st, h));
+const plansOf = (s, h) => Object.values(s.stairs || {}).filter((st) => !isLift(st)).map((st) => stairPlan(st, h));
 // the stairwells cut in each slab: slab i is opened by the stairs climbing from level i - 1
 // and by the rooms on level i that are open to below
-const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).map((pl) => pl.outline), ...(l.opens || [])] : []));
+const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).map((pl) => pl.outline), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || [])] : []));
 const coverOf = (s, geo, fp) => { const g = lv.guardsOf(s); return g.size ? lv.footprint(geo, g) : fp; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
@@ -139,22 +147,28 @@ function levelState(id) {
   return s;
 }
 // the solved geometry of a level that is not being edited (cached with its state)
-function levelGeo(id) { levelState(id); const c = lvCache.get(lvKey(id)); return (c.A ||= analyze(c.s)).geo; }
+function levelGeo(id, lifts = []) {
+  levelState(id); const c = lvCache.get(lvKey(id)), k = lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : '';
+  if (c.A && c.liftKey !== k) c.A = null;      // a lift that moved on another level cuts its doors here again
+  c.liftKey = k; return (c.A ||= analyze(c.s, { lifts })).geo;
+}
 let stack = null;
 // The whole stack: every level's elevation, height, geometry and footprint, and the slabs between them.
 function levelStack() {
   const list = lv.levelList(project), cur = list.findIndex((l) => l.id === project.activeLevel);
   const levels = list.map((l) => ({ ...l, geo: null, fp: [] }));
-  for (const l of levels) { l.geo = l.id === project.activeLevel ? null : levelGeo(l.id); l.fp = l.geo ? lv.footprint(l.geo) : []; l.cover = l.geo ? coverOf(levelState(l.id), l.geo, l.fp) : []; l.opens = l.geo ? opensOf(levelState(l.id), l.geo) : []; l.stairPlans = plansOf(levelState(l.id), l.height); }
+  const lifts = liftsOf(levels.map((l) => ({ id: l.id, state: levelState(l.id) })));
+  levels.forEach((l, i) => { l.lifts = liftsAt(lifts, i); });
+  for (const l of levels) { l.geo = l.id === project.activeLevel ? null : levelGeo(l.id, l.lifts); l.fp = l.geo ? lv.footprint(l.geo) : []; l.cover = l.geo ? coverOf(levelState(l.id), l.geo, l.fp) : []; l.opens = l.geo ? opensOf(levelState(l.id), l.geo) : []; l.stairPlans = plansOf(levelState(l.id), l.height); }
   return { levels, cur: Math.max(0, cur) };
 }
 // after the active level is analysed: its own footprint, and the slabs (they depend on it)
 function finishStack() {
   if (!stack) return;
   const me = stack.levels[stack.cur]; me.geo = A.geo; me.fp = lv.footprint(A.geo); me.cover = coverOf(state, A.geo, me.fp); me.opens = opensOf(state, A.geo);
-  me.stairPlans = A.stairs || [];
+  me.stairPlans = (A.stairs || []).filter((p) => !p.lift);
   const sl = lv.slabsOf(stack.levels.map((l) => l.fp), wellsOf(stack.levels), stack.levels.map((l) => l.cover)); stack.slabs = sl.slabs; stack.roof = sl.roof;
-  ui.stairsDown = stack.cur > 0 ? stack.levels[stack.cur - 1].stairPlans : [];
+  ui.stairsDown = A.stairsIn || [];
   const below = stack.cur > 0 ? stack.levels[stack.cur - 1] : null;
   ui.under = below ? { rings: [...below.geo.plan, ...below.geo.apart.flatMap((g) => g.rings)], fp: below.fp, name: below.name } : null;
   ui.slab = stack.cur > 0 ? stack.slabs[stack.cur] : null;
@@ -163,7 +177,7 @@ function finishStack() {
 function stack3d() {
   if (!stack || !stack.slabs) return null;
   return { cur: stack.cur, whole: !!ui.whole, slabIn: lv.slabIn(), slabs: stack.slabs, roof: stack.roof,
-    levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, clear: l.height - lv.slabIn(), A: i === stack.cur ? null : lvCache.get(lvKey(l.id))?.A, stairs: l.stairPlans || [] })) };
+    levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, clear: l.height - lv.slabIn(), A: i === stack.cur ? null : lvCache.get(lvKey(l.id))?.A, stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
 function switchLevel(id) {
   if (id === project.activeLevel) return;
@@ -658,9 +672,11 @@ function cursorFor() {
 // Neighbours' parcel lines pull on the pointer only when the view is close enough to tell them apart (the snap reach is
 // 2 ft or less on the ground). Zoomed out over a whole block they would drag every click onto someone else's corner.
 const snapLines = () => (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines);
+// the grid is 6 in; zoomed in close enough to see them, 3 in and then 1 in steps
+const gridStep = () => (view.scale >= 40 ? 1 / 6 : view.scale >= 20 ? 0.5 : 1);
 function snapPoint(p, from = null, { free = false, skip = null, skipPt = null, also = null } = {}) {
   if (also && !altDown) for (const q of also) if (dist(q, [p.x, p.y]) < SNAP_PX / view.scale) return { x: q[0], y: q[1], kind: 'end', label: 'First point' };
-  return infer(p, { geo: A.geo.walls, walls: state.walls, scale: view.scale, from, refs: ui.refs || [], lastLen: chain?.lastLen ?? null,
+  return infer(p, { geo: A.geo.walls, walls: state.walls, scale: view.scale, grid: gridStep(), from, refs: ui.refs || [], lastLen: chain?.lastLen ?? null,
     skip, skipPt, free: free || altDown, lock: lockDir && from ? { d: lockDir } : null, touch: lastPointerType === 'touch',
     cs: ui.cs, lines: snapLines(), lineDirs: lineDirs(), dirPick: from ? ui.dirPick || 0 : 0 });
 }
@@ -686,7 +702,13 @@ function noteHover(sn) {
 // Click where the stair starts (the middle of its first riser), then click the way it climbs. Both clicks go through
 // the inference engine, so the foot snaps to walls and lot lines and the direction runs along a wall, a lot line or the
 // construction axes. The ghost is the whole stair, planned from the code and this level's floor-to-floor height.
+// a lift's door clicked onto a wall: the car stands against that wall's inside face
+function liftSeat([x, y], a) {
+  for (const g of A.geo.walls.values()) { const c = closest(g.P, [x, y]); if (c.d < g.t / 2 - 1e-6) { const k = g.t / 2 - c.d; return [x + Math.cos(a) * k, y + Math.sin(a) * k]; } }
+  return [x, y];
+}
 function stairGhostAt(foot, a) {
+  if (ui.tool === 'lift') return liftPlan({ id: 'ghost', ...liftDefaults(), ...(ui.liftLast || {}), x: liftSeat(foot, a)[0], y: liftSeat(foot, a)[1], a });
   return stairPlan({ id: 'ghost', ...stairDefaults(), ...(ui.stairLast || {}), x: foot[0], y: foot[1], a }, curHeight());
 }
 function stairHover(p) {
@@ -700,6 +722,11 @@ function stairHover(p) {
 }
 function stairClick(p) {
   if (!ui.stairDraft) { const sn = snapPoint(p); ui.stairDraft = { foot: [sn.x, sn.y], a: ui.cs?.a || 0 }; stairHover(p); return; }
+  if (ui.tool === 'lift') {
+    const { foot: f0, a } = ui.stairDraft, foot = liftSeat(f0, a), id = rid('lf'); ui.stairDraft = null; ui.stairGhost = null; ui.snap = null;
+    commit({ t: 'addStair', id, ...liftDefaults(), ...(ui.liftLast || {}), x: +foot[0].toFixed(6), y: +foot[1].toFixed(6), a });
+    setTool('select'); selectIds([id]); const n = stack.levels.length - stack.cur; toast(n > 1 ? `Lift to the top: ${n} levels` : 'Lift drawn: it serves every level you add above'); return;
+  }
   const { foot, a } = ui.stairDraft, d = { ...stairDefaults(), ...(ui.stairLast || {}) }, id = rid('st');
   ui.stairDraft = null; ui.stairGhost = null; ui.snap = null;
   commit({ t: 'addStair', id, x: +foot[0].toFixed(6), y: +foot[1].toFixed(6), a, width: d.width, tread: d.tread, shape: d.shape, side: d.side });
@@ -707,6 +734,7 @@ function stairClick(p) {
   const pl = (A.stairs || []).find((x) => x.id === id); if (pl) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
 }
 function stairPanel(el, id) {
+  if (isLift(state.stairs[id])) { liftPanel(el, id); return; }
   const st = state.stairs[id], pl = (A.stairs || []).find((x) => x.id === id), mine = A.checks.filter((c) => c.stair === id);
   const lvls = lv.levelList(project), i = lvls.findIndex((l) => l.id === project.activeLevel), up = lvls[i + 1];
   const R = (k) => `<small>${esc(RULES[k].source)} · ${RULES[k].status}</small>`;
@@ -730,6 +758,26 @@ function stairPanel(el, id) {
   const inch = (v) => (/^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v));   // a bare number here is inches
   num2($('stW'), (v) => { const i = inch(v); if (i == null) return toast('Type a width like 36 or 3\'6'); set({ width: Math.round(i * 4) / 4 }, `Stair ${Math.round(i * 4) / 4} in wide`); });
   num2($('stT'), (v) => { const i = inch(v); if (i == null) return toast('Type a tread like 11'); set({ tread: Math.round(i * 8) / 8 }, `Treads ${Math.round(i * 8) / 8} in deep`); });
+  $('stRot').onclick = () => rotateSelected(1); $('stDel').onclick = delSelected;
+}
+
+// a lift: how far it goes, where it stops, its size
+function liftPanel(el, id) {
+  const st = state.stairs[id], pl = (A.stairs || []).find((x) => x.id === id), mine = A.checks.filter((c) => c.stair === id), Ls = stack.levels, from = pl?.from ?? stack.cur;
+  const R = (k) => `<small>${esc(RULES[k].source)} · ${RULES[k].status}</small>`, up = Ls.slice(from);
+  el.innerHTML = `<h3>Lift</h3><p class="muted">${esc(liftSummary(st))}</p>
+    <div class="props"><label>Width<input id="lfW" type="text" value="${st.width}"><em>in</em></label><label>Depth<input id="lfD" type="text" value="${st.depth}"><em>in</em></label><label>Door<input id="lfO" type="text" value="${st.door}"><em>in</em></label>
+      <label>Goes up to<select id="lfTo"><option value="">The top</option>${up.slice(1).map((l) => `<option value="${l.id}" ${st.to === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label></div>
+    <h4>Stops</h4><div class="lift-stops">${up.map((l) => `<button data-stop="${l.id}" class="${st.skip.includes(l.id) ? '' : 'on'}" title="${esc(l.name)}: ${st.skip.includes(l.id) ? 'passes without a door' : 'stops here'}">${l.index + 1}</button>`).join('')}</div>
+    <p class="hint">The shaft opens every floor it passes, and the lift cuts its own door in the wall in front of it. Draw the shaft's walls around it.</p>
+    ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
+    <h4>Code</h4><ul><li>${esc(RULES.liftCar.text)}${R('liftCar')}</li><li>${esc(RULES.liftDoor.text)}${R('liftDoor')}</li><li>${esc(RULES.liftStretcher.text)}${R('liftStretcher')}</li></ul>
+    <div class="row"><button id="stRot">Rotate (R)</button><button id="stDel">Delete</button></div>`;
+  const set = (patch, label, keep = true) => { if (keep) ui.liftLast = { ...(ui.liftLast || {}), ...patch }; commit({ t: 'setStair', id, set: patch, label }); };
+  const inch = (v) => (/^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v));
+  for (const [f, k, n] of [['lfW', 'width', 'wide'], ['lfD', 'depth', 'deep'], ['lfO', 'door', 'door']]) num2($(f), (v) => { const i = inch(v); if (!(i >= 24 && i <= 360)) return toast('Type a size from 24 in to 30 ft'); set({ [k]: Math.round(i * 4) / 4 }, `Lift ${Math.round(i * 4) / 4} in ${n}`); });
+  $('lfTo').onchange = (e) => set({ to: e.target.value || null }, 'Changed how far a lift goes', false);
+  el.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { const l = b.dataset.stop, off = st.skip.includes(l); set({ skip: off ? st.skip.filter((x) => x !== l) : [...st.skip, l] }, off ? 'Lift stops here' : 'Lift passes a level', false); });
   $('stRot').onclick = () => rotateSelected(1); $('stDel').onclick = delSelected;
 }
 
@@ -804,7 +852,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; setState('drag:site'); return; }
   if (L().head < hist.branch(L()).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
-  if (ui.tool === 'stair') { stairClick(p); return; }
+  if (ui.tool === 'stair' || ui.tool === 'lift') { stairClick(p); return; }
   if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
     const a = snapPoint(p); ui.snap = a; acquire([a.x, a.y]);
@@ -862,7 +910,7 @@ function hoverHint(p) {
     const more = list.length > 1 ? ` · Tab: ${list.length} here` : '';
     if (top.kind === 'door') return { x: p.x, y: p.y, text: (top.part === 'swing' ? 'door · click to select' : 'door · drag to move · click to flip') + more };
     if (top.kind === 'window') return { x: p.x, y: p.y, text: 'window · drag to move' + more };
-    if (top.kind === 'stair') return { x: p.x, y: p.y, text: 'stair · drag to move · R turns, M mirrors' + more };
+    if (top.kind === 'stair') return { x: p.x, y: p.y, text: (isLift(state.stairs[top.id] || {}) ? 'lift' : 'stair') + ' · drag to move · R turns, M mirrors' + more };
     if (top.kind === 'furniture') return { x: p.x, y: p.y, text: (CATALOG[state.furn[top.id].type]?.name || 'furniture').toLowerCase() + ' · drag to move · R turns' + more };
     if (more) return { x: p.x, y: p.y, text: (state.walls[top.id]?.kind === 'curtain' ? 'curtain wall' : state.walls[top.id]?.kind === 'glass' ? 'glass wall' : 'wall') + more };
   }
@@ -901,7 +949,7 @@ cv.addEventListener('pointermove', (e) => {
     ui.hover = h; if (!chain) setState(h ? 'hover' : 'idle'); cv.style.cursor = cursorFor();
     if (chain) { chainPreview(e); return; }
     if (DRAWS.has(ui.tool)) { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
-    if (ui.tool === 'stair') { stairHover(p); return; }
+    if (ui.tool === 'stair' || ui.tool === 'lift') { stairHover(p); return; }
     if (h || was) paint();
     return;
   }
@@ -1294,7 +1342,7 @@ window.addEventListener('keydown', (e) => {
     if (e.key.length === 1 && NUMKEY.test(e.key)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + e.key; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
   }
   if (e.key === 'Escape') {
-    if (ui.tool === 'stair' && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; paint(); return; }
+    if ((ui.tool === 'stair' || ui.tool === 'lift') && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; paint(); return; }
     if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; }
     if (cancelDrag()) return;
     if (chain) { endChain(); return; }
@@ -1315,6 +1363,7 @@ window.addEventListener('keydown', (e) => {
   if (k === 'a') setTool('arc');
   if (k === 'c') setTool('curve');
   if (k === 't' && !mod) setTool('stair');
+  if (k === 'u' && !mod) setTool('lift');
   if (e.key === 'Delete' || e.key === 'Backspace') delSelected();
   if (k === 'r') rotateSelected(e.shiftKey ? -1 : 1);
   if (k === 'm') run(mirrorOp(state, selIds(), e.shiftKey ? 'y' : 'x'), false);
@@ -1373,7 +1422,7 @@ function delSelected() {
   const ids = selIds(); if (!ids.length) return;
   const L = ids.filter((id) => locked(state, id)); if (L.length) { toast('Locked items stay. Press L to unlock them first.'); return; }
   ui.selSet.clear();
-  const ops = ids.map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id } : { t: 'delWin', id });
+  const ops = ids.map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]) } : { t: 'delWin', id });
   commit(ops.length === 1 ? ops[0] : { t: 'batch', ops, label: `Deleted ${ids.length} items` });
 }
 // R turns one piece of furniture a quarter turn in place (as before); anything else turns 90 degrees about its middle
@@ -1915,10 +1964,11 @@ $('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); paint(); };
-$('bExport').onclick = () => {
+function exportProject() {
   const blob = new Blob([JSON.stringify({ graph: state, project }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `stroom-${hist.branch(L()).name.replace(/\W+/g, '-')}.json`; a.click();
-};
+}
+$('bExport').onclick = exportProject;
 $('bImport').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
