@@ -3,15 +3,19 @@
 ## v0.13 · 2026-12-19 · a lift, and drawings that are safe
 - A lift tool (U). Click where the door is, then which way the car runs back. It opens every slab it passes, cuts its own door where there is a straight wall in front, and lists its stops, which you can switch off floor by floor.
 - A drawing too big for the browser's quick storage goes to its larger storage. If neither has room, a red bar says so and offers a file. Nothing fails in silence.
+- A browser crash no longer costs you minutes of work on a big drawing. The browser kept such a drawing in memory and wrote it to disk only now and then, although Stroom said it was saved. It is now on disk within a second or two.
 - The same drawing open in two windows: the idle one follows the other. If both were changed, nothing is overwritten. Both versions are kept, a bar says so, and you can open either one, save it to a file or delete it, also after closing the browser.
 - Opening a project file keeps the drawing you had, and offers it back. It used to replace it.
 - Zoom in and the grid gets finer: 6 in, then 3 in, then 1 in. It applies to walls and furniture, and a typed furniture position is kept exactly. Clearance checks still work on 6 in cells, so they take furniture to the nearest 3 in.
 - Set a wall's thickness before you draw it. The next piece of furniture has the size, turn and name of the last one you set.
 - A door can stand closer to a curved wall: it is stopped where the curve really meets the wall.
+- A door can stand right beside the place where a wall runs smoothly into its curve. Up to 18 in of wall used to be kept clear there.
 - Type a door position that is too close to a neighbour and it goes as close as it fits, and says so. It used to refuse.
 - Type a wall length that misses another wall's end by less than an inch and the two join, with a message saying by how much. A sliver used to leave the corner open and that part of the building without a floor.
 - Fixed: clicking a door only went through three of the four ways it can hang.
 - Large floors are quicker to furnish: on a 152-wall floor with 94 pieces, a move takes about 0.2 s instead of 0.8 s. On floors that slow, the automatic suggestions pause and say so.
+- Very large floors too: sun and overhang answers are kept until a wall moves, so on a 269-wall floor with 356 pieces, dropping one takes about 3 s instead of 5 s. Selecting and typing on a floor with a terrace redraws in about 5 ms instead of 420.
+- Fixed: a wall drawn on top of another no longer throws a spike past its end.
 
 ## v0.12 · 2026-12-18 · a curve through points
 - A curve tool (C, or the wave button under the tools). Click the points a wall should run through and it draws one smooth curve through all of them. Enter, Esc or a double-click ends it. Click the first point again to close a loop, for an atrium edge, a pool or an island.

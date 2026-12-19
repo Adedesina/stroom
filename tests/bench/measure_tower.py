@@ -37,6 +37,13 @@ for i, l in enumerate(M['levels']):
     O = [T(p) for p in (F.get('slab') or F)['outline']]; R = (F.get('slab') or F)['radius']; edge = list(paths.values()) if F.get('slab') else [q + q[:1] for q in D['slab']]      # a terrace's edge is its guard; the slab also covers the podium roof below
     r['outline_worst'] = round(max(min(off(q, Q) for Q in edge) for k in range(len(O)) for q in [((O[k][0] + O[(k + 1) % len(O)][0]) / 2, (O[k][1] + O[(k + 1) % len(O)][1]) / 2)]), 1) if edge else None
     r['slab_sf'] = round(abs(sum(abs(area(q)) * (1 if n == 0 else -1) for n, q in enumerate(sorted(D['slab'], key=lambda q: -abs(area(q)))))) / 4)
+    # the outer ring must close, and hold the same floor as the reference (the slab also covers the level below, so the ring is measured itself)
+    ring = {}
+    for kind, B in (('curtain', F), ('guard', F.get('slab'))):
+        Q = {k: q for k, q in paths.items() if W0[k].get('kind') == kind and math.dist(q[0], q[-1]) > .01}
+        if not Q or not B: continue
+        ends = [(k, j, q[j]) for k, q in Q.items() for j in (0, -1)]; gap = [(k, round(min(math.dist(p, x) for k2, j2, x in ends if (k2, j2) != (k, j)) * 6, 2)) for k, j, p in ends]; ring[kind] = [g for g in gap if g[1] > .02]
+    r['ring_gaps'] = ring
     X = [e for e in E if e['type'] == 'opening']; W = {e['id']: e for e in E if e['type'] == 'wall'}; got = [o['mid'] for o in D['openings'] if o['valid']]; n = 0; far = []
     for o in X:
         if o['host']['kind'] == 'ext': k = o['host']['edge']; a, b = F['outline'][k], F['outline'][(k + 1) % len(F['outline'])]

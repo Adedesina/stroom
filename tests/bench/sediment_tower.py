@@ -47,7 +47,26 @@ def rounded(O, R):
     return out
 
 
-PROFILE = SCR / 'tower-profile'
+def along(p, N):
+    """N points round a loop, closer together where it bends: evenly spaced ones cut across a tight bend"""
+    n = len(p); tot = sum(math.dist(p[i], p[i - 1]) for i in range(n)); w = []
+    for i in range(n):
+        a, b, c = p[i - 1], p[i], p[(i + 1) % n]; w.append(math.dist(a, b) / tot + abs((math.atan2(c[1] - b[1], c[0] - b[0]) - math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi) % (2 * math.pi) - math.pi) / (2 * math.pi))
+    s = sum(w); out = []; run = 0
+    for q, k in zip(p, w):
+        run += k
+        if run * N / s >= len(out) + .5: out.append(q)
+    return out
+
+
+def off(q, P):
+    b = 1e9
+    for a, c in zip(P, P[1:]):
+        d = (c[0] - a[0], c[1] - a[1]); L = d[0] ** 2 + d[1] ** 2 or 1; k = max(0, min(1, ((q[0] - a[0]) * d[0] + (q[1] - a[1]) * d[1]) / L)); b = min(b, math.dist(q, (a[0] + d[0] * k, a[1] + d[1] * k)))
+    return b * 6
+
+
+PROFILE = Path(os.environ.get('PROFILE', SCR / 'tower-profile'))
 if os.environ.get('FRESH') and PROFILE.exists(): shutil.rmtree(PROFILE)
 srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(2)
 try:
@@ -91,6 +110,14 @@ try:
             elif u.read('!!window.__rg.ui.chain'): u.key('Enter')
             if u.read('!!window.__rg.ui.chain'): u.key('Escape')
 
+        def quarter(w):
+            """a rounded corner: its ends catch on the walls they join, its middle is free of them"""
+            a, m, b = (T(w['pts'][j]) for j in (0, 3, 6))
+            if u.read('window.__rg.ui.tool') != 'curve': u.key('c')
+            kind('wall', IN(w['t'])); near(m, 90); u.click(*a); time.sleep(.45); pg.keyboard.down('Alt'); u.click(*m); time.sleep(.45); u.click(*b); pg.keyboard.up('Alt')
+            if u.read('!!window.__rg.ui.chain'): u.key('Enter')
+            if u.read('!!window.__rg.ui.chain'): u.key('Escape')
+
         def edge(i, what, O, R, k, t):
             for s in rounded(O, R): line(s[1], s[2], k, t) if s[0] == 'line' else curve(s[1:], k, t)
 
@@ -126,28 +153,100 @@ try:
                     elif len(p) == 2: st.append((p[0], p[1], w['t']))
                     else: (qt if len(p) == 7 else cv).append(w)
                 for a, b, t in sorted(st, key=lambda s: (s[2], round(min(s[0][1], s[1][1]) / 4), min(s[0][0], s[1][0]))): line(a, b, 'wall', IN(t))
-                for w in sorted(qt, key=lambda w: (w['t'], w['pts'][0][1])): p = w['pts']; curve([p[0], p[3], p[6]], 'wall', IN(w['t']))
+                for w in sorted(qt, key=lambda w: (w['t'], w['pts'][0][1])): quarter(w)
                 for w in cv: p = w['pts']; curve([p[j] for j in pick(len(p), max(5, len(p) // 6))], 'wall', IN(w['t']))
                 for w in at:
-                    p = w['pts'][:-1]; N = 32; curve([p[round(j * len(p) / N)] for j in range(N)], 'guard', 2, True, True)
+                    curve(along(w['pts'][:-1], 72), 'guard', 2, True, True)
                 return {'straight': len(st), 'quarter': len(qt), 'curved': len(cv), 'atrium': len(at), **count()}
             if not fix: u.step(f'{L} inside walls', inside)
+            paths = lambda: u.read('Object.fromEntries([...window.__rg.A.geo.walls].map(([k, g]) => [k, g.P]))')
+            def curves():
+                """repair pass: the corners and the atrium edge that are more than 3 in out, taken off and drawn again"""
+                u.key('v'); u.key('Escape'); G = paths(); st = u.state()['walls']; bad = [w for w in W if len(w['pts']) == 7 and min(max(off(T(q), Q) for q in w['pts']) for Q in G.values()) > 3]; left = []
+                for w in bad:
+                    P = [T(q) for q in w['pts']]; own = [k for k, Q in G.items() if abs(st[k].get('thick', 4.75) - IN(w['t'])) < .3 and sum(math.dist(a, b) for a, b in zip(Q, Q[1:])) < 1.6 and all(min(math.dist(q, x) for x in P) < 1.2 for q in Q)]
+                    for k in own:
+                        Q = G[k]; near(Q[0], 90)
+                        for f in (.5, .7, .3, .85, .15):
+                            u.click(*[Q[0][j] + (Q[-1][j] - Q[0][j]) * f for j in (0, 1)])
+                            if u.read('window.__rg.ui.sel') == k: u.key('Delete'); break
+                            u.key('Escape')
+                        else: left.append(k)
+                        u.key('Escape'); pg.wait_for_timeout(400)
+                for w in bad: quarter(w)
+                u.key('v'); u.key('Escape'); at = [w for w in W if len(w['pts']) > 20 and w['pts'][0] == w['pts'][-1]]; redo = 0
+                for w in at:
+                    P = [T(q) for q in w['pts']]; k, d = min(((k, max(off(q, Q) for q in P)) for k, Q in paths().items()), key=lambda x: x[1])
+                    if d <= 3 or u.state()['walls'][k].get('kind') != 'guard': continue
+                    open_floor(); Q = paths()[k]      # no longer open to below, until its edge is drawn again
+                    for f in (.1, .3, .5, .7, .9):
+                        q = Q[int(len(Q) * f)]; near(q); u.click(*q)
+                        if u.read('window.__rg.ui.sel') == k: u.key('Delete'); break
+                        u.key('Escape')
+                    else: left.append(k); open_floor(); continue
+                    u.key('Escape'); curve(along(w['pts'][:-1], 72), 'guard', 2, True, True); open_floor(); redo += 1
+                u.key('v'); u.key('Escape'); G = paths()
+                return {'corners': len(bad), 'atrium': redo, 'could not take off': left, 'still out': [w['id'] for w in W if len(w['pts']) >= 7 and min(max(off(T(q), Q) for q in w['pts']) for Q in G.values()) > 3], 'open': u.read('window.__rg.A.rooms.filter(r => r.open).map(r => Math.round(r.area))'), **count()}
+            def rings():
+                """repair pass: an outer wall whose end stops short of its corner is dragged onto it; stairs and lifts drawn twice come off;
+                a floor marked open to below that is not the atrium is closed"""
+                u.key('v'); u.key('Escape'); n = 0; out = []
+                def gaps():
+                    G = paths(); st = u.state()['walls']; res = []
+                    for kd in ('curtain', 'guard'):
+                        E = [(k, j, Q[j]) for k, Q in G.items() if st[k].get('kind') == kd and math.dist(Q[0], Q[-1]) > .01 for j in (0, -1)]
+                        for k, j, q in E:
+                            d, x = min((math.dist(q, b), b) for k2, j2, b in E if (k2, j2) != (k, j)) if len(E) > 1 else (0, q)
+                            if .005 < d < 2 and not st[k].get('bulge') and not st[k].get('via'): res.append((k, j, q, x))
+                    return res
+                for k, j, q, x in gaps():
+                    Q = paths()[k]; m = [(Q[0][i] + Q[-1][i]) / 2 for i in (0, 1)]; far = [q[i] + (m[i] - q[i]) * min(1, 2.5 / math.dist(m, q)) for i in (0, 1)]
+                    near(q, 90); u.click(*far)
+                    if u.read('window.__rg.ui.sel') != k: out.append(['not picked', k]); u.key('Escape'); continue
+                    u.drag(q, x); u.key('Escape'); n += 1; pg.wait_for_timeout(400)
+                twice = 0
+                while True:
+                    s = list((u.state().get('stairs') or {}).values()); d = next((b for i_, a in enumerate(s) for b in s[i_ + 1:] if math.dist((a['x'], a['y']), (b['x'], b['y'])) < 1 and a['shape'] == b['shape']), None)
+                    if not d or twice > 6: break
+                    f = u.read(f"(() => {{ const p = __rg.A.stairs?.find?.(q => q.id === '{d['id']}'); return p ? p.outline : null; }})()"); c = [sum(q[i_] for q in f) / len(f) for i_ in (0, 1)] if f else (d['x'], d['y'])
+                    near(c); u.click(*c)
+                    if not u.read('window.__rg.state.stairs[window.__rg.ui.sel]?.id'): out.append(['stair not picked', d['id']]); break
+                    u.key('Delete'); u.key('Escape'); twice += 1
+                P = [[T(q) for q in w['pts']] for w in W if len(w['pts']) > 20 and w['pts'][0] == w['pts'][-1]]; shut = 0
+                def within(c, R): return sum((R[i_][1] > c[1]) != (R[i_ - 1][1] > c[1]) and c[0] < (R[i_ - 1][0] - R[i_][0]) * (c[1] - R[i_][1]) / (R[i_ - 1][1] - R[i_][1]) + R[i_][0] for i_ in range(len(R))) % 2
+                for r in list((u.state().get('rooms') or {}).values()):
+                    if r.get('open') and not any(within((r['x'], r['y']), R) for R in P): near((r['x'], r['y'])); u.click(r['x'], r['y']); u.css('#rmO'); u.key('Escape'); shut += 1
+                left = gaps(); return {'ends closed': n, 'twice': twice, 'floors closed': shut, 'trouble': out, 'gaps left': [(k, round(math.dist(q, x) * 6, 2)) for k, j, q, x in left], 'stairs': len(u.state().get('stairs') or {}), 'open': u.read('window.__rg.A.rooms.filter(r => r.open).map(r => Math.round(r.area))')}
+            def where(o):
+                """the middle of a reference opening, on the plan"""
+                if o['host']['kind'] == 'ext':
+                    k = o['host']['edge']; N = len(F['outline']); a, b = F['outline'][k], F['outline'][(k + 1) % N]; d = math.dist(a, b); s = 1 if sum(F['outline'][n][0] * F['outline'][(n + 1) % N][1] - F['outline'][(n + 1) % N][0] * F['outline'][n][1] for n in range(N)) > 0 else -1; h = s * F['wallT'] / 2
+                    return T((a[0] + (b[0] - a[0]) / d * o['u'] - (b[1] - a[1]) / d * h, a[1] + (b[1] - a[1]) / d * o['u'] + (b[0] - a[0]) / d * h))
+                P = IDS[o['host']['id']]['pts']; s = o['host'].get('seg', 0); a, b = P[s], P[s + 1]; d = math.dist(a, b); return T([a[j] + (b[j] - a[j]) / d * o['u'] for j in (0, 1)])
+            todo = BY[L]['opening']
             def undo_doors():
-                """repair pass: take this level's doors and windows, and any piece that is not in the reference, off again"""
-                u.key('v'); u.key('Escape'); want = [T(f['at']) for f in BY[L]['furn']]; n = 0
+                """repair pass: doors and windows that are not where the reference has one, and stray pieces, off again"""
+                nonlocal todo; u.key('v'); u.key('Escape'); want = [T(f['at']) for f in BY[L]['furn']]; n = 0
                 for f in u.read('window.__rg.A.furn.map(p => [p.f.id, p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h / 2])'):
                     if any(math.dist(f[1:], q) < 1.5 for q in want): continue
-                    near(f[1:]); u.click(*f[1:]); sel = u.read('window.__rg.ui.sel')
-                    if sel == f[0]: u.key('Delete'); n += 1
+                    near(f[1:]); u.click(*f[1:])
+                    if u.read('window.__rg.ui.sel') == f[0]: u.key('Delete'); n += 1
                     u.key('Escape')
-                for d in u.read('[...window.__rg.A.doors, ...window.__rg.A.wins].filter(d => !d.virtual && !d.entry).map(d => [d.id, ...d.mid])'):
-                    near(d[1:]); u.click(*d[1:])
-                    if u.read('window.__rg.ui.sel') == d[0]: u.key('Delete')
+                have = u.read('[...window.__rg.A.doors, ...window.__rg.A.wins].filter(d => !d.virtual && !d.entry).map(d => [d.id, d.valid, ...d.mid])'); keep = set(); todo = []
+                for o in BY[L]['opening']:
+                    hit = next((d[0] for d in have if d[0] not in keep and d[1] and math.dist(where(o), d[2:]) <= .5), None)
+                    if hit: keep.add(hit)
+                    else: todo.append(o)
+                off_ = 0
+                for d in have:
+                    if d[0] in keep: continue
+                    near(d[2:]); u.click(*d[2:])
+                    if u.read('window.__rg.ui.sel') == d[0]: u.key('Delete'); off_ += 1
                     u.key('Escape'); pg.wait_for_timeout(400)
-                return {'pieces': n, **count()}
+                return {'pieces': n, 'kept': len(keep), 'taken off': off_, 'to redo': [o['id'] for o in todo], **count()}
             def doors():
                 u.key('v'); u.key('Escape'); bad, turned = [], 0; O = inset(F['outline'], F['wallT'])
-                for o in sorted(BY[L]['opening'], key=lambda o: (o['fam'], o.get('w') or 0)):
+                for o in sorted(todo, key=lambda o: (o['fam'], o.get('w') or 0)):
                     w = o.get('w') or {'door36': .914, 'door72': 1.829, 'win4x5': 1.219}[o['fam']]; win = o['fam'].startswith('win')
                     if o['host']['kind'] == 'ext':      # measured along the outside face, set in the middle of the wall
                         k = o['host']['edge']; A0, B0 = F['outline'][k], F['outline'][(k + 1) % len(O)]; dd = math.dist(A0, B0); ee = [(B0[j] - A0[j]) / dd for j in (0, 1)]; sh = [(O[k][0] - A0[0]) * -ee[1] + (O[k][1] - A0[1]) * ee[0]] * 2; a, b = ([P0[0] - ee[1] * sh[0], P0[1] + ee[0] * sh[0]] for P0 in (A0, B0))
@@ -178,14 +277,14 @@ try:
                             if okS and (g['two'] or math.dist(g['h'], want_h) < w * C * .6): break
                             pg.wait_for_timeout(450); near(g['m']); u.click(*g['m']); turned += 1
                     u.key('Escape')
-                return {'asked': len(BY[L]['opening']), 'failed': bad, 'flips': turned, **count()}
-            if fix: u.step(f'{L} take doors off', undo_doors)
-            u.step(f'{L} doors and windows', doors)
+                return {'asked': len(todo), 'failed': bad, 'flips': turned, **count()}
             def open_floor():
                 p = [w['pts'] for w in W if w['pts'][0] == w['pts'][-1] and len(w['pts']) > 20]
                 if not p: return None
                 xs = [q[0] for q in p[0]]; ys = [q[1] for q in p[0]]; u.key('v'); u.key('Escape'); tap(T(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))); u.css('#rmO')
                 u.key('Escape'); return u.read('window.__rg.A.rooms.filter(r => r.open).map(r => Math.round(r.area))')
+            if fix: u.step(f'{L} outer ring, stairs, open floors', rings); u.step(f'{L} corners and atrium', curves); u.step(f'{L} take doors off', undo_doors)
+            u.step(f'{L} doors and windows', doors)
             if not fix: u.step(f'{L} atrium open to below', open_floor)
             def stairs():
                 out = []

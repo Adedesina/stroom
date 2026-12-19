@@ -90,6 +90,9 @@ export function faces(s, wallId) {
   const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], body = [];
   const others = [...shellWalls(s.shell), ...Object.values(s.walls)].filter((o) => o.id !== wallId);
   const half = (o, dirO, sAt) => { const tg = F.at(Math.max(0, Math.min(L, sAt))).t, sin = Math.abs(cross(norm(dirO), tg)); return Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)); };
+  // a wall that runs on from this one's end, smoothly or nearly (a straight into its curve), stands in nobody's way:
+  // it takes only the sliver where the two faces mitre, not the width of a wall crossing at a sharp angle
+  const runsOn = (o, out, e) => { const a = F.at(e ? L : 0).t, w = e ? a : [-a[0], -a[1]], u = norm(out), c = w[0] * u[0] + w[1] * u[1]; return c > 0.966 ? wallT(o) / 2 * Math.tan(Math.acos(Math.min(1, c)) / 2) : null; };
   for (const o of others) {
     const P = centerline(o), FO = frame(o);
     // the other wall's ends on this wall
@@ -98,7 +101,7 @@ export function faces(s, wallId) {
       if (F.off(p) > t / 2 + JOIN_EPS) continue;
       const sa = F.along(p); if (sa < -JOIN_EPS || sa > L + JOIN_EPS) continue;
       const dirO = FO.at(e ? FO.L : 0).t, hw = half(o, dirO, sa);
-      if (sa < JOIN_EPS) ends[0] = Math.max(ends[0], hw); else if (sa > L - JOIN_EPS) ends[1] = Math.max(ends[1], hw);
+      if (sa < JOIN_EPS || sa > L - JOIN_EPS) { const z = sa < JOIN_EPS ? 0 : 1; ends[z] = Math.max(ends[z], runsOn(o, e ? [-dirO[0], -dirO[1]] : dirO, z) ?? hw); }
       else if (!o.bulge && !o.via && !w.bulge && !w.via && Math.abs(cross(norm(dirO), F.at(sa).t)) < 0.05) body.push(curveOn(F, P, e, (t + wallT(o)) / 2, sa, 0, 1e9));      // a wall in line with this one: just its own length
       else if (o.bulge || o.via) body.push(curveOn(F, P, e, (t + wallT(o)) / 2, sa, wallT(o) / 2));
       else body.push([sa - hw, sa + hw]);
@@ -107,6 +110,8 @@ export function faces(s, wallId) {
     for (const e of [0, 1]) {
       const p = e ? F.at(L).p : F.at(0).p, c = closest(P, p);
       if (c.d > wallT(o) / 2 + JOIN_EPS) continue;
+      const so = FO.along(p), oe = so < JOIN_EPS ? 0 : so > FO.L - JOIN_EPS ? 1 : -1;
+      if (oe >= 0) { const d0 = FO.at(oe ? FO.L : 0).t, on = runsOn(o, oe ? [-d0[0], -d0[1]] : d0, e); if (on != null) { ends[e] = Math.max(ends[e], on); continue; } }
       const dirO = FO.at(Math.max(0, Math.min(FO.L, FO.along(p)))).t, sin = Math.abs(cross(dirO, F.at(e ? L : 0).t));
       ends[e] = Math.max(ends[e], Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)));
     }

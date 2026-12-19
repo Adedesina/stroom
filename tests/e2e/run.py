@@ -1078,6 +1078,15 @@ def dr03(app):
     return abs((a - 14) * 6 - 2) < .05 and 'As close as it fits' in said and abs(b - (24 - 2.25 / 6 - 2 / 6 - 6)) < .01, f'{(a - 14) * 6:.2f} in past the pier; "{said}"; against the next wall at {b:.3f} of 17.292', None
 
 
+@test('DR04', 'A door beside a smooth curve and beside a square corner', 'Where the wall runs on into its curve the door stops 2 in from the end; at a square corner it still stops 2 in from the other wall')
+def dr04(app):
+    out = []
+    for far in ({'t': 'addWall', 'id': 'c', 'x1': 30, 'y1': 10, 'x2': 36, 'y2': 16, 'bulge': -6 * (2 ** .5) / 2 * 0.41421356, 'thick': 8}, {'t': 'addWall', 'id': 'c', 'x1': 30, 'y1': 10, 'x2': 30, 'y2': 20, 'thick': 8}):
+        app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 10, 'x2': 30, 'y2': 10, 'thick': 8}, far, {'t': 'addDoor', 'id': 'd', 'wall': 'a', 's': 12, 'width': 6, 'swing': 1, 'hinge': 0}], scale=14)
+        app.click(15, 10); app.p.fill('#oB', '0"'); app.p.press('#oB', 'Enter'); out.append(round((30 - app.state()['doors']['d']['s'] - 6) * 6, 2)); ok = app.ev('window.__rg.A.doors.find(d => d.id === "d").valid')
+    return abs(out[0] - 2) < .4 and abs(out[1] - 6) < .05 and ok, f'door stops {out[0]} in before the curve, {out[1]} in before the corner (4 in is the other wall)', app.shot('DR04_smooth')
+
+
 @test('TL01', 'Type lengths that miss a corner by a hair', 'The corner joins, the message says by how much, and the floor covers the whole room; a miss over an inch is left as typed')
 def tl01(app):
     app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 20, 'x2': 30, 'y2': 20, 'thick': 15}, {'t': 'addWall', 'id': 'b', 'x1': 30, 'y1': 20, 'x2': 30, 'y2': 0, 'thick': 15}, {'t': 'addWall', 'id': 'c', 'x1': 30, 'y1': 0, 'x2': 0, 'y2': 0, 'thick': 15}], scale=14)

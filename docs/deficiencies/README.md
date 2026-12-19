@@ -15,6 +15,47 @@ where each stands. Run 1's full list is at the end. Everything below is in the w
 | SEDIMENT: 4 more floors | all broken, 0 rooms | all 109 walls and 18 doors on each, in 0.15 s |
 | SEDIMENT: partitions within 3 in / 12 in of the reference | 57 / 81 of 102 | 59 / 82 of 102 (no real change) |
 
+## The whole tower, 13 floors (2026-12-19)
+
+SEDIMENT, every floor drawn from its own reference level with mouse and keyboard, at its real address (110 E High St,
+Oxford OH). No public parcel source covers it, so there is no lot line, and Stroom says so. Saved, closed, reopened and
+measured from the reopened copy. Inches; "within" means within 3 in.
+
+![The tower](sediment-tower/tower-3d.png)
+
+| Level | Height, reference / drawn | Outline, worst | Walls within | Openings within | Furniture within | Atrium edge, worst | Floor slab, sf | Stairs up |
+|---|---|---|---|---|---|---|---|---|
+| L1 | 177.2 / 177 | 0.2 | 70 / 70 | 6 / 7 | 0 / 0 | none | 18,043 | 2 + 2 lifts |
+| L2 | 137.8 / 138 | 0.2 | 70 / 70 | 3 / 3 | 0 / 0 | none | 17,778 | 2 |
+| L3 | 139.4 / 139 | 1.9 | 135 / 135 | 17 / 18 | 156 / 156 | 0.9 | 16,355 | 2 |
+| L4 | 139.4 / 139 | 1.9 | 132 / 132 | 17 / 18 | 155 / 155 | 0.9 | 13,626 | 2 |
+| L5 | 315.0 / 315 | 1.4 | 214 / 214 | 1 / 1 | 0 / 0 | 0.8 | 13,295 | 0 |
+| L6 | 139.4 / 139 | 1.9 | 142 / 142 | 22 / 23 | 209 / 209 | 2.7 | 18,480 | 2 |
+| L7 | 139.4 / 139 | 1.0 | 142 / 142 | 22 / 23 | 209 / 209 | 2.5 | 16,957 | 2 |
+| L8 | 139.4 / 139 | 2.0 | 245 / 245 | 24 / 28 | 297 / 297 | 2.1 | 21,388 | 2 |
+| L9 | 139.4 / 139 | 2.0 | 245 / 245 | 24 / 28 | 297 / 297 | 2.2 | 21,389 | 2 |
+| L10 | 139.4 / 139 | 2.1 | 253 / 253 | 31 / 38 | 385 / 385 | 2.6 | 25,619 | 2 |
+| L11 | 139.4 / 139 | 1.2 | 294 / 294 | 34 / 35 | 403 / 403 | 2.7 | 25,616 | 2 |
+| L12 | 139.4 / 139 | 1.4 | 288 / 289 | 36 / 39 | 423 / 423 | 3.0 | 28,124 | 2 |
+| L13 | 139.4 / 139 | 1.4 | 288 / 288 | 36 / 39 | 423 / 423 | 2.6 | 28,132 | 0 |
+| **All** | | | **2,518 / 2,519** | **273 / 300** | **2,957 / 2,957** | | | |
+
+**What is off.** One wall: L12's atrium edge, 3.04 in at its worst point. 27 openings (`tests/bench/reconcile_openings.py`
+lists each with the clear wall the reference leaves beside it):
+
+- 21 overlap a wall in the reference itself. One door on every floor with hotel rooms runs 12 in into a wall (10 doors);
+  10 more cut about 2 in into a rounded bathroom corner; L1's door_23 is 94 in wide on a 35 in pier.
+- 6 doors (L10, L12, L13) stand in a gap under 40 in wide. Stroom keeps 2 in of wall each side of a 36 in door, so
+  it put them in the next free stretch, 45 to 47 in away. Whether to allow less, with a warning, is the owner's call.
+
+**Left out.** The reference has no stair through L5 and the lifts skip it, so neither does the drawing. The roof is flat.
+**Not shown.** Stroom's red marks on these floors were not worked through; many are the design's (rooms with no door).
+
+**Found on the way, now fixed in Stroom.** A crash lost minutes of a big drawing (SV03). Doors were kept up to 18 in away
+from a wall that runs smoothly into a curve (DR04). Furniture on big floors dropped slowly.
+**Found in our own checks.** The level table never compared floor areas, so corners left open by 1 to 2 in on five floors
+passed while floor was missing from L4, L8, L9 and L10. The outer ring is now checked on every floor.
+
 ## The test every tool had to pass
 
 Owner's question: *if this was in another project, would this be the best way to fix it?* So no tool here knows what a
