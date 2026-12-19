@@ -285,7 +285,7 @@ export function solveWalls(s, doorGeoms = []) {
   // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
   //    that sits right at a junction never leaves a notch in the joined wall's corner
   const opens = [];
-  for (const d of doorGeoms) if (d.valid) opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual });
+  for (const d of doorGeoms) if (d.valid) opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, also: d.also?.map((x) => x.id) || [] });
   for (const wn of s.shell.windows) {
     const W = s.shell.w, H = s.shell.h, c = { N: 0, S: H, W: 0, E: W }[wn.side], v = wn.side === 'W' || wn.side === 'E';
     opens.push({ host: 'shell:' + wn.side, kind: 'window', v, c, lo: wn.a, hi: wn.b, panes: [v ? [[c, wn.a], [c, wn.b]] : [[wn.a, c], [wn.b, c]]] });
@@ -296,13 +296,14 @@ export function solveWalls(s, doorGeoms = []) {
     const k = it.t * 2, R = o.cut || (o.v ? [[o.c - k, o.lo], [o.c + k, o.lo], [o.c + k, o.hi], [o.c - k, o.hi]] : [[o.lo, o.c - k], [o.hi, o.c - k], [o.hi, o.c + k], [o.lo, o.c + k]]);
     // an opening stops at the faces of the walls that meet its host: a door can't sit inside the wall it abuts
     // (a wall that only runs on from its host's end is met at the shared point: nothing is kept back, so glass passes from one to the other)
-    const met = joins.filter((j) => j.a === it.id || j.b === it.id).map((j) => [byId.get(j.a === it.id ? j.b : j.a), j.on]).filter(([m]) => m);
+    const met = joins.filter((j) => j.a === it.id || j.b === it.id).map((j) => [byId.get(j.a === it.id ? j.b : j.a), j.on]).filter(([m]) => m && !o.also?.includes(m.id));
     const cut = met.length ? difference([R], met.flatMap(([m, on]) => (on ? thicken(m.P, m.t) : thickenSq(m.P, m.t)))) : [R];
     const rings = intersect(it.primary, cut);
     // the glass (3D): a thin pane along each glazing line, inside the opening
     const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, 0.25))).flat()), cut) : null;
     it.openings.push({ ...o, rings, glass });
     it.primary = difference(it.primary, cut);
+    for (const b of o.also || []) { const h = byId.get(b); if (h) h.primary = difference(h.primary, cut); }      // and out of any wall hidden inside the host
   }
   // 4. no shared area: a wall gives up what a wall it joins into (or a stronger wall it overlaps) holds.
   //    Every cut comes from a primary shape and "who wins" follows one order, so no area is ever left to nobody.

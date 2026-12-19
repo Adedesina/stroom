@@ -1087,6 +1087,18 @@ def dr04(app):
     return abs(out[0] - 2) < .4 and abs(out[1] - 6) < .05 and ok, f'door stops {out[0]} in before the curve, {out[1]} in before the corner (4 in is the other wall)', app.shot('DR04_smooth')
 
 
+@test('DR05', 'A door in a wall that hides a thinner wall', 'A partition drawn inside a thicker wall is in no door\'s way: the door opens through both, joins the two rooms, and the partition itself is not edited')
+def dr05(app):
+    box = [{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 0, 'x2': 40, 'y2': 0}, {'t': 'addWall', 'id': 'b', 'x1': 40, 'y1': 0, 'x2': 40, 'y2': 24}, {'t': 'addWall', 'id': 'c', 'x1': 40, 'y1': 24, 'x2': 0, 'y2': 24}, {'t': 'addWall', 'id': 'e', 'x1': 0, 'y1': 24, 'x2': 0, 'y2': 0},
+           {'t': 'addWall', 'id': 'h', 'x1': 20.5, 'y1': 0, 'x2': 20.5, 'y2': 24, 'thick': 11.75}, {'t': 'addWall', 'id': 'p', 'x1': 20.17, 'y1': 6, 'x2': 20.17, 'y2': 14}, {'t': 'addDoor', 'id': 'd', 'wall': 'h', 's': 9, 'width': 6, 'swing': 1, 'hinge': 0}]
+    LEFT = """(() => { const A = __rg.A, inR = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+      let n = 0; for (let y = 9.1; y < 15; y += .2) for (let x = 19.6; x < 21.4; x += .1) for (const g of A.geo.walls.values()) if (g.rings.some((r) => inR([x, y], r))) n++; const d = A.doors.find((q) => q.id === 'd');
+      return { valid: d.valid, left: n, joined: A.rooms.filter((r) => r.doorCount > 0).length, p: [__rg.state.walls.p.y1, __rg.state.walls.p.y2] }; })()"""
+    app.reset(box, scale=14); a = app.ev(LEFT); shot = app.shot('DR05_hidden_wall')
+    tall = [dict(o, thick=20) if o.get('id') == 'p' else o for o in box]; app.reset(tall, scale=14); b = app.ev(LEFT)['valid']      # a thicker pier is not hidden: it still stands in the way
+    return a['valid'] and a['left'] == 0 and a['joined'] == 2 and a['p'] == [6, 14] and not b, f'{a}; through a thicker pier allowed: {b}', shot
+
+
 @test('TL01', 'Type lengths that miss a corner by a hair', 'The corner joins, the message says by how much, and the floor covers the whole room; a miss over an inch is left as typed')
 def tl01(app):
     app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 20, 'x2': 30, 'y2': 20, 'thick': 15}, {'t': 'addWall', 'id': 'b', 'x1': 30, 'y1': 20, 'x2': 30, 'y2': 0, 'thick': 15}, {'t': 'addWall', 'id': 'c', 'x1': 30, 'y1': 0, 'x2': 0, 'y2': 0, 'thick': 15}], scale=14)

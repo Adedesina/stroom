@@ -1,5 +1,5 @@
 {
- "project": "c4.json",
+ "project": "sediment-tower-corrected.json",
  "tolerances": {
   "place": 3,
   "thick": 1,
@@ -1109,7 +1109,7 @@
    "part": "Openings",
    "what": "A way into every other room",
    "status": "missing",
-   "detail": "3 rooms or shafts closed on all sides: Hall 1, Hall 3, Hall 4",
+   "detail": "1 rooms or shafts closed on all sides: Hall 3",
    "kind": "design"
   },
   {

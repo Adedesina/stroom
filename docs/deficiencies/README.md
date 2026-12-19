@@ -100,11 +100,38 @@ the reference has no stair there.
 ![The stairs in plan](sediment-tower/stairs-L5-L6-plan.png)
 ![The stairs in 3D](sediment-tower/stairs-L5-L6-3d.png)
 
-**Flagged, not changed.** On Level 5 neither stair enclosure has a door (the reference draws one door on that whole floor,
-elsewhere), so both stairs pass it without serving it. Level 5's curved wall runs into the upper stair's hall, just clear
-of the landing. Stroom checks stairs against
-the house code (IRC, recalled); a hotel falls under the IBC, whose riser limit is lower (7 in, recalled, to verify), and all
-of the tower's stairs have risers of about 7.7 in.
+Stroom checks stairs against the house code (IRC, recalled). See the code list below for what a hotel needs.
+
+## A door from each stair to Level 5 (2026-12-19, fourth pass)
+
+An owner's decision, on the corrected copy only: one 36 in door per stair. The reference has none. Nothing else was edited.
+
+![Both routes in plan](sediment-tower/doors-L5-plan.png)
+![Both doors in 3D](sediment-tower/doors-L5-3d.png)
+
+| | Upper stair | Lower stair |
+|---|---|---|
+| Where | West wall, between the stair and the curved wall | West wall, in line with the doors on Levels 4 and 6 |
+| Opens | Out, away from the landing | Out, away from the landing |
+| Nearest wall to the swing | 18.3 in (the curved wall) | 20.7 in |
+| Landing depth (stair is 44 in wide) | 44.6 in to the curved wall | 47.2 in |
+| Narrowest point outside, on the way to the atrium ring | 42.5 in | 39.7 in |
+| Landing to the ring | about 20 ft | about 26 ft |
+
+The blue lines are the shortest way with 17 in clear each side; the dashed line joins the two along the ring.
+
+**Found on the way, fixed in Stroom (DR05).** A showroom partition lies hidden inside the upper stair's wall, and Stroom
+refused the door because of it. An opening now goes through a thinner wall hidden in its host. The partition is not edited.
+
+**Hotel code, not settled.** Stroom does not check the IBC. "Recalled" means not read in the code text.
+- **Door swing.** Doors that serve 50 people or more must open the way people leave (the 50 is recalled). This floor is
+  about 13,200 sf, so about 220 people at 60 sf each (recalled). Both doors open against that. Opened inward, a 36 in leaf
+  leaves 9 to 11 in of landing where half the required width (22 in) must stay clear. Meeting both needs a deeper landing or a recess.
+- **Risers** are 7.68 in; the limit is 7 in (IBC 1011.5.2, from secondary sources).
+- **Passages** of 39.7 and 42.5 in are under 44 in (recalled).
+- **Door width** looks fine: about 34 in clear from a 36 in leaf, 32 in needed (IBC 1010.1.1).
+- **Step-free access.** Neither lift stops on Level 5, as in the reference, so these stairs are the only way up from below.
+- **Not modelled:** fire ratings, door closers, refuge areas, travel distance.
 
 ## The test every tool had to pass
 

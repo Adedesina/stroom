@@ -10,7 +10,7 @@
 // Window fields: { id, wall, s, width, sill, head, glaze }  sill/head in inches; glaze 'curved' (follows the wall)
 //              or 'flat' (straight panes, each at most 36 in).
 import { isSpline, isCurved, splineFrame } from './curve.js';
-import { wallOutline, ringArea, arcInfo, centerline, closest, dist, wallT, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
+import { wallOutline, ringArea, arcInfo, centerline, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
 
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
 export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
@@ -85,10 +85,18 @@ function curveOn(F, P, e, reach, sa, half, far = 8) {
   }
   return [a, b];
 }
+// The walls hidden inside this one: straight, no thicker, no taller, both faces within its faces (a partition drawn where
+// a thicker wall already stands). They are in no opening's way: an opening in the wall people see goes through them too.
+export function buried(s, w) {
+  if (!w || isCurved(w)) return [];
+  const F = frame(w), t = wallT(w) / 2, h = wallHs(s, w);
+  return Object.values(s.walls).filter((o) => o.id !== w.id && !isCurved(o) && wallHs(s, o) <= h && [[o.x1, o.y1], [o.x2, o.y2]].every((p) => F.off(p) + wallT(o) / 2 <= t + GEO_EPS)
+    && Math.max(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) > GEO_EPS && Math.min(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) < F.L - GEO_EPS);
+}
 export function faces(s, wallId) {
   const w = s.walls[wallId]; if (!w) return null;
-  const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], body = [];
-  const others = [...shellWalls(s.shell), ...Object.values(s.walls)].filter((o) => o.id !== wallId);
+  const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], body = [], inside = new Set(buried(s, w).map((o) => o.id));
+  const others = [...shellWalls(s.shell), ...Object.values(s.walls)].filter((o) => o.id !== wallId && !inside.has(o.id));
   const half = (o, dirO, sAt) => { const tg = F.at(Math.max(0, Math.min(L, sAt))).t, sin = Math.abs(cross(norm(dirO), tg)); return Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)); };
   // a wall that runs on from this one's end, smoothly or nearly (a straight into its curve), stands in nobody's way:
   // it takes only the sliver where the two faces mitre, not the width of a wall crossing at a sharp angle
@@ -171,6 +179,8 @@ export function openingGeom(s, o, kind) {
   const valid = s0 >= -1e-6 && s1 <= F.L + 1e-6 && !fc.body.some(([a, b]) => { const c = (a + b) / 2; return s0 < c - 1e-6 && s1 > c + 1e-6; });
   const mid = F.at((s0 + s1) / 2), A = F.at(s0).p, B = F.at(s1).p;
   const g = { id: o.id, kind, wall: o.wall, s0, s1, width: o.width, valid, P: subPath(F, s0, s1), Pg: facetPiece(centerline(w), s0, s1), cut: band(F, s0, s1, t * 2), mid: mid.p, n: mid.n, t };
+  // the stretch of each wall hidden inside this one that the opening goes through
+  g.also = buried(s, w).map((b) => { const f = frame(b), u = [f.along(A), f.along(B)], a = Math.max(0, Math.min(...u)), z = Math.min(f.L, Math.max(...u)); return { id: b.id, s0: a, s1: z, P: facetPiece(centerline(b), a, z) }; }).filter((x) => x.s1 - x.s0 > GEO_EPS);
   // on a square wall the grid analysis also gets the old axis form: v (vertical), c (the line), lo..hi (along it)
   const ax = !isCurved(w) && (w.x1 === w.x2 || w.y1 === w.y2);
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }

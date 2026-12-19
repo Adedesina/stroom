@@ -208,6 +208,7 @@ export function analyze(s, opts = {}) {
     if (!g.valid) continue;
     if (g.v != null && g.c === Math.round(g.c)) { const lo = Math.round(g.lo), hi = Math.round(g.hi); setSeg(g.v, g.c, lo, Math.max(hi, lo + 1), 2); }
     else for (let k = 1; k < g.Pg.length; k++) rasterSeg(g.Pg[k - 1], g.Pg[k], force);
+    for (const b of g.also || []) for (let k = 1; k < b.P.length; k++) rasterSeg(b.P[k - 1], b.P[k], force);
   }
 
   // ---- rooms by flood fill ----
@@ -517,7 +518,7 @@ export function analyze(s, opts = {}) {
   for (const w of walls) {
     if (w.height != null && w.height < 60) continue;      // a guard or a half wall: you see over it
     const P = centerline(w), L = pathLength(P);
-    const gaps = [...doors, ...wins].filter((g) => g.valid && g.wall === w.id).map((g) => [g.s0, g.s1]).sort((a, b) => a[0] - b[0]);
+    const gaps = [...doors, ...wins].flatMap((g) => (!g.valid ? [] : g.wall === w.id ? [[g.s0, g.s1]] : (g.also || []).filter((b) => b.id === w.id).map((b) => [b.s0, b.s1]))).sort((a, b) => a[0] - b[0]);
     let cur = 0; const keep = [];
     for (const [a, b] of gaps) { if (a > cur) keep.push([cur, a]); cur = Math.max(cur, b); }
     if (cur < L) keep.push([cur, L]);

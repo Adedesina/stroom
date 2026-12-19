@@ -1,6 +1,7 @@
 """Bring a COPY of the drawn tower closer to its reference, through Stroom's own fields and nothing invented:
 19.75 in slabs on every level, the straight outer walls and guards on the reference's lines, the true radius at every
-rounded corner, the lifts on their places and passing Level 5, and the stairs from Level 5 to Level 6 (four flights).
+rounded corner, the lifts on their places and passing Level 5, the stairs from Level 5 to Level 6 (four flights),
+and a door from each to Level 5.
 REF=.../SEDIMENT.floorform.json python tests/bench/repair_tower.py IN.json OUT.json   (IN is only read)"""
 import json, math, os, subprocess, sys, time
 from pathlib import Path
@@ -52,6 +53,12 @@ try:
         p.click(f'[data-level="{ids[4]}"]'); p.wait_for_timeout(500)
         for s in p.evaluate("__rg.stack.levels[3].stairPlans.map((s) => s.id)"):
             p.evaluate("""([lid, sid]) => { const s = __rg.stack.levels[3].stairPlans.find((x) => x.id === sid), st = __rg.levelState(lid).stairs[sid]; __rg.commit({ t: 'addStair', id: sid + '5', x: st.x, y: st.y, a: st.a, width: st.width, tread: st.tread, shape: 'U', side: st.side, turns: 2 }); }""", [ids[3], s])
+        # one 36 in door from each stair's landing to the floor (owner, 2026-12-19). Both open outward, so no leaf sweeps a landing:
+        # the north one between the stair and the curved wall, hung on its far jamb; the south one where the levels above and below have theirs
+        p.click(f'[data-level="{ids[4]}"]'); p.wait_for_timeout(500)
+        for i, x, y, south in (('dstairN5', 181.5, 138.5, False), ('dstairS5', 143.667, 287.75, True)):
+            ok = p.evaluate("""([id, x, y, south]) => { const w = Object.values(__rg.state.walls).find((w) => w.thick > 11 && Math.abs(w.x1 - w.x2) < .01 && Math.abs(w.x1 - x) < .3 && Math.min(w.y1, w.y2) <= y && Math.max(w.y1, w.y2) >= y + 6), down = w.y2 > w.y1;
+                __rg.commit({ t: 'addDoor', id, wall: w.id, s: Math.round((down ? y - w.y1 : w.y1 - y - 6) * 1e6) / 1e6, width: 6, swing: down ? 1 : -1, hinge: south === down ? 1 : 0 }); const g = __rg.A.doors.find((g) => g.id === id); return g.valid && g.tip[0] < x; }""", [i, x, y, south]); done.append(['door', i, 'ok' if ok else 'refused'])
         pick(None)
         with p.expect_download() as d: p.click('#bExport')
         d.value.save_as(out); b.close()

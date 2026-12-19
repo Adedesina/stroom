@@ -7,7 +7,8 @@
 - Where curved glass meets straight glass there is one thin mullion. There used to be a solid block about 4 in long and two mullions, so a smooth corner looked broken.
 - Curved glass is drawn in finer steps, so it stays smooth close up.
 - Fixed: moving a wall could delete a column or short wall drawn along it. It now moves with the wall.
-- 3 new browser tests.
+- Fixed: a door or window could not go into a wall that hides a thinner wall inside it. It now opens through both, and the hidden wall is not edited.
+- 4 new browser tests.
 
 ## v0.14 · 2026-12-19 · true corners and readable labels
 - Glass in a curved wall follows the curve. It used to run straight from mullion to mullion, so a rounded curtain-wall corner with one panel looked like a diagonal cut. Mullions are spaced along the curve. "Flat panes" is there when you want facets, and says how far they leave the curve.
