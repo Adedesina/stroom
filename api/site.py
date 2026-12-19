@@ -16,9 +16,9 @@ def respond(query):
     qs = parse_qs(query)
     q = (qs.get('q') or [''])[0][:200]
     try:
-        r = int((qs.get('r') or ['120'])[0])
+        r = int(qs['r'][0]) if qs.get('r') else None
     except ValueError:
-        r = 120
+        r = None
     try:
         src = (qs.get('src') or [''])[0][:40] or None
         return 200, json.dumps(lookup(q, r, src), separators=(',', ':')).encode(), 86400

@@ -137,6 +137,7 @@ export function analyze(s, opts = {}) {
       for (let i = Math.max(0, Math.floor(x0 - 0.5)); i <= Math.min(W - 1, Math.floor(x1 + 0.5)); i++)
         if (cut(i + 0.5, j - 0.5, i + 0.5, j + 0.5)) set(j * W + i, hE);
   }
+  const hostsAll = [...shellWalls(s.shell), ...walls].map((o) => ({ id: o.id, P: centerline(o), t: wallT(o) }));
   for (const w of walls) {
     if (isAxis(w)) { const r = wallRange(w); setSeg(r.v, r.c, r.lo, r.hi, 1); }
     else { const P = reachJoins(w); for (let k = 1; k < P.length; k++) blockSeg(P[k - 1], P[k]); }
@@ -145,11 +146,11 @@ export function analyze(s, opts = {}) {
   // for the drawing, so no slot is left between them for a room to leak through.
   function reachJoins(w) {
     const P = centerline(w).map((q) => q.slice()), n = P.length;
-    const hosts = [...shellWalls(s.shell), ...walls].filter((o) => o.id !== w.id).map((o) => ({ P: centerline(o), t: wallT(o) }));
     for (const e of [0, 1]) {
       const p = e ? P[n - 1] : P[0], q = e ? P[n - 2] : P[1], L = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, d = [(p[0] - q[0]) / L, (p[1] - q[1]) / L];
       let ext = 0;
-      for (const h of hosts) {
+      for (const h of hostsAll) {
+        if (h.id === w.id) continue;
         const c = closest(h.P, p); if (c.d > h.t / 2 + JOIN_EPS || c.d < 1e-9) continue;
         const a0 = h.P[c.seg], b0 = h.P[c.seg + 1], ev = [b0[0] - a0[0], b0[1] - a0[1]], den = d[0] * ev[1] - d[1] * ev[0]; if (Math.abs(den) < 1e-9) continue;
         const k = ((a0[0] - p[0]) * ev[1] - (a0[1] - p[1]) * ev[0]) / den;

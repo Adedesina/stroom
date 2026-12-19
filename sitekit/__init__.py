@@ -6,6 +6,7 @@
 Sources are called in parallel; a source that fails becomes a warning and the rest still come back.
 """
 import datetime
+import math
 from concurrent.futures import ThreadPoolExecutor
 from .geo import Local, centroid
 from .geocode import geocode
@@ -14,7 +15,8 @@ from .sources import parcel_source_for, source_for_parcel_id, osm, BY_KEY
 from .normalize import build, pave_layer
 from . import timezones
 
-MAX_R = 250
+AROUND = 120      # metres of surroundings shown past the lot's own edge
+MAX_R = 600       # the largest half-box asked for (a very large lot shows less of its surroundings)
 EMPTY = {'parcels': [], 'buildings': [], 'edges': [], 'surfaces': []}
 
 
@@ -26,8 +28,8 @@ def _now():
     return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def lookup(q, radius=120, src_key=None):
-    radius = max(40, min(MAX_R, int(radius)))
+def lookup(q, radius=None, src_key=None):
+    """radius: metres around the lot's middle; None fits it to the lot (its furthest corner plus AROUND)."""
     q = (q or '').strip()
     if not q:
         raise LookupError_('Type an address, a parcel ID or "lat, lon".')
@@ -73,6 +75,10 @@ def lookup(q, radius=120, src_key=None):
     else:
         lat0, lon0 = point['lat'], point['lon']
     L = Local(lat0, lon0)
+    if radius is None:
+        pts = [L.xy(*p[:2]) for p in ring] if lot else []
+        radius = AROUND + max((math.hypot(x, y) for x, y in pts), default=0)
+    radius = max(40, min(MAX_R, int(round(radius))))
     bbox = L.bbox(radius)
 
     jobs = {'osm': lambda: osm.fetch(bbox)}

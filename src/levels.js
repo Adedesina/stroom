@@ -18,7 +18,7 @@
 // any level, the slab follows it to the outside face of the walls, with no gap and no overhang left behind.
 import { OPEN_SITE, rid } from './model.js';
 import { newProject } from './history.js';
-import { union, difference, ringArea, centerline } from './walls.js';
+import { union, difference, ringArea, centerline, pathLength, pointAt, closest } from './walls.js';
 import { RULES } from './rules.js';
 
 export const L1 = 'unit-1';
@@ -80,14 +80,12 @@ export function outsideWallOps(s, A) {
   const outside = new Set();
   const roomAt = (x, y) => { const i = Math.floor(x) - A.ox, j = Math.floor(y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H ? A.roomOf[j * A.W + i] : -1; };
   for (const g of A.geo.walls.values()) {
-    const P = g.P, k = g.t / 2 + 0.75;
-    for (let i = 1; i < P.length && !outside.has(g.id); i++) {
-      const a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-6) continue;
+    // samples run along the whole wall, not facet by facet: a tight curve's facets are shorter than any one step
+    const P = g.P, k = g.t / 2 + 0.75, T = pathLength(P), n0 = Math.max(6, Math.ceil(T / 4));
+    for (let m = 0; m < n0; m++) {
+      const q = pointAt(P, (m + 0.5) / n0), i = closest(P, q).seg + 1, a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L];
-      for (let u = 0.5; u < L; u += Math.max(0.5, L / 6)) {
-        const q = [a[0] + (b[0] - a[0]) * u / L, a[1] + (b[1] - a[1]) * u / L];
-        if ((roomAt(q[0] + n[0] * k, q[1] + n[1] * k) >= 0) !== (roomAt(q[0] - n[0] * k, q[1] - n[1] * k) >= 0)) { outside.add(g.id); break; }
-      }
+      if ((roomAt(q[0] + n[0] * k, q[1] + n[1] * k) >= 0) !== (roomAt(q[0] - n[0] * k, q[1] - n[1] * k) >= 0)) { outside.add(g.id); break; }
     }
   }
   const ids = outside.size ? [...outside] : Object.keys(s.walls), map = {}, ops = [];

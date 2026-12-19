@@ -2,6 +2,7 @@
 reference (sediment-l4-reference.json, the owner's design). Metres become feet; its own address gives a dead canvas (D-001), so the floor is drawn on a stand-in lot."""
 import sys, json, math, subprocess, time
 from pathlib import Path
+import os; RUN = os.environ.get('RUN', 'latest')      # e.g. RUN=run3; earlier runs are evidence and are never overwritten
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).parent)); from user import User, lint
 lint(__file__)
@@ -13,7 +14,7 @@ INFO = '({walls:Object.keys(window.__rg.state.walls).length,doors:Object.keys(wi
 try:
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel='chrome', headless=True); pg = b.new_context(viewport={'width': 1440, 'height': 900}).new_page()
-        u = User(pg, ROOT / 'docs/deficiencies/shots'); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
+        u = User(pg, ROOT / f'docs/deficiencies/shots{"" if RUN == "run1" else "-" + RUN}'); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
         u.step('start without a site', lambda: u.read('({start_card:!document.getElementById("start").hidden, text:document.getElementById("start").innerText.slice(0,200)})'))
         u.shot('S0-start')
         def site():
@@ -63,5 +64,5 @@ try:
         u.step('repeat the floor on 4 more levels', levels); u.shot('S4-level-above')
         def d3(): t = time.time(); u.key('3'); pg.wait_for_timeout(300); u.css('#bWhole'); u.read('1'); s = time.time() - t; pg.wait_for_timeout(1000); return round(s, 1)
         u.step('whole building in 3D', d3); u.shot('S5-3d')
-        print('TOTAL', u.n, 'errors', u.errors); json.dump({'log': u.log, 'total': u.n}, open(ROOT / 'docs/deficiencies/sediment-l4-run1.json', 'w'), indent=1); b.close()
+        print('TOTAL', u.n, 'errors', u.errors); json.dump({'log': u.log, 'total': u.n}, open(ROOT / f'docs/deficiencies/sediment-l4-{RUN}.json', 'w'), indent=1); b.close()
 finally: srv.terminate()

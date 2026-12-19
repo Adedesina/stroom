@@ -188,15 +188,17 @@ export function create3D(el) {
     const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [];
     const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
     // floors (flat, pale: the walls and furniture carry the colour); the level being edited shows its rooms, the others stand on their slabs
+    const floorPos = new Map();      // one mesh per floor material, not one per strip: a big hall is thousands of strips
     for (const rm of A.rooms) {
       const m = /Bath|Half bath/.test(rm.tag) ? wetM : floorM;
       const set = new Set(rm.cells), done = new Set();
       for (const c of rm.cells) {
         if (done.has(c)) continue; let e = c; while (set.has(e + 1) && (e + 1) % W !== 0) { e++; done.add(e); } done.add(c);
-        const f = new THREE.Mesh(new THREE.PlaneGeometry((e - c + 1) * FT, FT), m); f.rotation.x = -Math.PI / 2; f.receiveShadow = true;
-        f.position.set(((c % W) + ox + (e - c + 1) / 2) * FT, meY + 0.01, (((c / W) | 0) + oy + 0.5) * FT); gFloor.add(f);
+        const x0 = ((c % W) + ox) * FT, x1 = x0 + (e - c + 1) * FT, z0 = (((c / W) | 0) + oy) * FT, z1 = z0 + FT, y = meY + 0.01;
+        if (!floorPos.has(m)) floorPos.set(m, []); floorPos.get(m).push(x0, y, z0, x0, y, z1, x1, y, z1, x0, y, z0, x1, y, z1, x1, y, z0);
       }
     }
+    for (const [m, pos] of floorPos) { const f = new THREE.Mesh(soup(pos), m); f.receiveShadow = true; gFloor.add(f); }
     // walls: the solved outlines, extruded; they cast the shadows. With levels, every level stands at its own floor, its
     // walls rising to the slab above; the slabs (derived from the walls, levels.js) sit between them. By default the view is
     // a cutaway into the level being edited: the levels below it, it, and no slab over it. "Whole building" (ST.whole) adds
@@ -293,6 +295,8 @@ export function create3D(el) {
     setWidths(); buildGuides();
   }
 
+  // loose triangles as one geometry with flat normals
+  const soup = (pos) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; };
   // The site in 3D: ground, streets and walks as flat ribbons (estimated widths), the lot line, and the neighbours extruded to
   // their heights. Assumed heights are see-through; buildings standing on the lot are ghosts (existing, to be replaced).
   // Tones come from the active style, so the context stays subordinate to the building.
@@ -329,13 +333,16 @@ export function create3D(el) {
     lines(G.parcels.map((p) => p.P), true, tone(0.16), -0.01);
     lines(G.edges.map((e) => e.P), false, tone(0.28), -0.02);
     if (G.lot) lines([G.lot.P], true, L.deep, 0.02);
+    // the neighbours in three meshes (known height, assumed height, on the lot), however many there are
+    const solid = new Map(), edge = new Map(), into = (M, k, geom) => { if (!M.has(k)) M.set(k, []); const a = M.get(k), g = geom.index ? geom.toNonIndexed() : geom, p = g.attributes.position.array; for (let i = 0; i < p.length; i++) a.push(p[i]); if (g !== geom) g.dispose(); };
     for (const b of G.buildings) {
-      const h = b.height_m * M_FT;
-      for (const geom of prismGeometry({ rings: [b.P], y0: 0, y1: h })) {
-        group.add(new THREE.Mesh(geom, b.onLot ? exM : b.height.basis === 'assumed' ? bGuessM : bM));
-        group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom, 25), new THREE.LineBasicMaterial({ color: b.onLot ? tone(0.2) : tone(0.34) })));
+      for (const geom of prismGeometry({ rings: [b.P], y0: 0, y1: b.height_m * M_FT })) {
+        into(solid, b.onLot ? exM : b.height.basis === 'assumed' ? bGuessM : bM, geom);
+        const eg = new THREE.EdgesGeometry(geom, 25); into(edge, b.onLot ? 0.2 : 0.34, eg); eg.dispose(); geom.dispose();
       }
     }
+    for (const [m, pos] of solid) group.add(new THREE.Mesh(soup(pos), m));
+    for (const [t, pos] of edge) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: tone(t) }))); }
   }
 
   const proj = new THREE.Vector3();

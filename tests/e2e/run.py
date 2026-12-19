@@ -10,7 +10,7 @@ then done the way a person does it. Run:
 Results go to docs/editor/results.json and screenshots to docs/editor/shots/.
 Test fixtures are labelled test data: they are not real buildings (the app itself only starts on real sites).
 """
-import json, os, socket, subprocess, sys, time, traceback, urllib.request
+import json, math, os, socket, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -1179,6 +1179,74 @@ def m03(app):
     d = app.ev('({ lot: !!window.__rg.ui.siteData.lot, b: window.__rg.ui.siteData.summary.buildings })')
     ok = all(c in stat for c in ['Franklin', 'Hamilton', 'Cook', 'Harris']) and 'no lot line' in card and not d['lot']
     return ok, f'"{stat}"; Denver: {card.splitlines()[0]}; loaded with {d["b"]} buildings and no lot line', shot
+
+# ---------- D: failures found by the try-and-fail runs (docs/deficiencies/README.md) ----------
+def lookup(app, q, timeout=90000):
+    app.p.fill('#startQ', q); app.p.click('#startGo')
+    app.p.wait_for_function('window.__rg.ui.siteGeo', timeout=timeout)
+    return app.ev('({scale: __rg.view.scale, b: __rg.ui.siteGeo.buildings.length, lot: !!__rg.ui.siteGeo.lot, r: __rg.ui.siteGeo.radius / 2})')
+
+
+def blank(app):
+    app.p.goto(app.url); app.p.evaluate('localStorage.clear()'); app.p.reload()
+    app.p.wait_for_function('window.__rg && window.__rg.A', timeout=20000)
+
+
+@test('D01', 'Start at an address with no lot line', 'The view is usable: a wall can be drawn at once, also after a reload')
+def d01(app):
+    blank(app); r = lookup(app, '110 E High St, Oxford, OH')
+    app.key('w'); app.p.mouse.click(600, 400); app.p.mouse.click(800, 400); app.key('Escape'); app.key('Escape')
+    n = len(walls(app.state())); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); s2 = app.ev('__rg.view.scale')
+    ok = not r['lot'] and 0.1 < r['scale'] < 100 and n == 1 and 0.1 < s2 < 100
+    return ok, f"lot line={r['lot']}, scale {r['scale']:.2f} px per cell, walls drawn={n}, scale after reload {s2:.2f}", None
+
+
+@test('D02', 'Add a level over a plan with small round corners', 'Every outside wall is copied, the corners too')
+def d02(app):
+    out = []
+    for rad in (1, 2, 4, 12):          # radius in cells: 6 in, 1 ft, 2 ft, 6 ft
+        b = rad * (1 - math.sqrt(.5)); X, Y = 80, 60
+        W = [(rad, 0, X - rad, 0, 0), (X - rad, 0, X, rad, 1), (X, rad, X, Y - rad, 0), (X, Y - rad, X - rad, Y, 1), (X - rad, Y, rad, Y, 0), (rad, Y, 0, Y - rad, 1), (0, Y - rad, 0, rad, 0), (0, rad, rad, 0, 1), (40, 0, 40, Y, 0)]
+        for sign in (1, -1):
+            app.reset([{'t': 'addWall', 'id': f'w{i}', 'x1': a, 'y1': c, 'x2': d, 'y2': e, **({'bulge': sign * b} if k else {})} for i, (a, c, d, e, k) in enumerate(W)])
+            if app.ev('__rg.A.rooms.length') == 2: break
+        app.p.click('#lvAdd'); out.append((rad / 2, app.ev('Object.keys(__rg.state.walls).length'), app.ev('__rg.A.rooms.length')))
+    return all(n == 8 and r == 1 for _, n, r in out), 'corner radius ft, outside walls copied (8 drawn, 1 partition left out), rooms: ' + str(out), None
+
+
+@test('D03', 'Select a wall on a floor of 480 walls', 'The click answers at once; "why is it here" follows')
+def d03(app):
+    ops = []
+    for i in range(12):
+        for j in range(10): ops += room(i * 20, j * 16, i * 20 + 20, j * 16 + 16, f'p{i}_{j}_')
+    app.reset(ops, scale=4, ox=300, oy=130)
+    app.ev("(() => { window.__t = []; const cv = document.getElementById('plan'); for (const k of ['pointerdown', 'pointerup']) { let t; window.addEventListener(k, () => { t = performance.now(); }, true); window.addEventListener(k, () => { window.__t.push(performance.now() - t); }); } })()")
+    x, y = app.scr(110, 64); app.p.mouse.click(x, y)
+    ms = max(app.ev('window.__t') or [1e9]); sel = app.ev('__rg.ui.sel')
+    app.p.wait_for_function('__rg.ui.why', timeout=20000); txt = app.ev("document.getElementById('wallWhy').innerText")
+    app.key('Escape'); gone = app.ev('__rg.ui.band === null && __rg.ui.why === null')
+    return bool(sel) and ms < 150 and 'Moving' in txt and gone, f'selected {sel}; the press and release took at most {ms:.0f} ms; then: "{txt[:60]}"; cleared with the selection={gone}', None
+
+
+@test('D04', 'Load a large lot', 'The surroundings reach past the whole lot, whatever its size')
+def d04(app):
+    blank(app); r = lookup(app, '1298040010004')          # Harris County, 20 acres
+    far = app.ev('Math.max(...__rg.ui.siteGeo.lot.P.map((p) => Math.hypot(p[0] - __rg.ui.siteGeo.centre[0], p[1] - __rg.ui.siteGeo.centre[1]))) / 2')
+    roads = app.ev('__rg.ui.siteGeo.roads.length')
+    return r['r'] > far + 300 and r['b'] > 20 and roads > 10, f"furthest corner {far:.0f} ft, surroundings to {r['r']:.0f} ft, {r['b']} buildings, {roads} roads", None
+
+
+@test('D05', 'Click corners while looking at a whole 20 acre lot', 'Each lands where it was aimed, within 1 ft')
+def d05(app):
+    if not app.ev('!!(window.__rg && __rg.ui.siteGeo && __rg.ui.siteGeo.lot)'): blank(app); lookup(app, '1298040010004')
+    c = app.ev('__rg.ui.siteGeo.centre'); B = [(c[0] + x, c[1] + y) for x, y in ((-200, -60), (300, -60), (220, 340), (-20, 340), (-200, -60))]
+    app.key('w')
+    for q in B: app.click(*q)
+    app.key('Escape'); app.key('Escape')
+    W = walls(app.state()); E = [(w['x1'], w['y1']) for w in W] + [(w['x2'], w['y2']) for w in W]
+    off = [min(math.dist(q, e) for e in E) / 2 for q in B]
+    cur = app.ev('__rg.ui.ctxLines.filter((l) => l.curve && l.kind === "lot").length')
+    return len(W) == 4 and max(off) <= 1 and cur > 10, f'{len(W)} walls; off by {[round(o, 2) for o in off]} ft at {app.ev("__rg.view.scale")} px per cell; {cur} lot edges read as one curve', None
 
 
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')

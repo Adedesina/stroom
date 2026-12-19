@@ -12,7 +12,8 @@
 //      on it, the length snaps to the previous segment's (equal length) or to whole grid steps
 //   5. one alignment guide (horizontal or vertical through an acquired point)
 //   6. the nearest point on a wall
-//   7. fallback: the nearest 15 degree direction with a rounded length (drawing), or the grid (not drawing)
+//   7. fallback: the nearest 15 degree direction with a rounded length if that is within reach (drawing), else the grid
+// No snap ever carries a point further than its screen tolerance: what you aim at is what you get.
 // Tolerances are screen pixels (the same feel at every zoom, larger for touch); geometry tolerances stay in cells.
 // ctx.free (Alt held) switches every inference off: the point is exactly where the pointer is.
 // ctx.lock fixes the drawing direction (Shift): every candidate is projected onto that line.
@@ -25,6 +26,9 @@
 import { centerline, closest, dist, arcInfo, pointAt, CELL_IN } from './walls.js';
 
 export const TOL = { point: 10, guide: 8, wall: 9 };
+// What you cannot see (a lot line carried on past its end, a 15 degree step, a parallel) pulls only from within 2 ft on
+// the ground, however far out the view is. Ends, walls, lot lines and square directions keep their full screen reach. (cells)
+const FAR_REACH = 4;
 const KIND = { end: 'Endpoint', mid: 'Midpoint', cross: 'Intersection', center: 'Centre', ref: 'Point', track: 'Aligned', on: 'On wall', perp: 'Perpendicular', parallel: 'Parallel', axis: '', angle: '', equal: 'Equal length', grid: '', free: 'Snapping off', locked: 'Locked',
   corner: 'Lot corner', online: 'On lot line', lparallel: 'Parallel to lot line', lperp: 'Perpendicular to lot line', csaxis: 'Axis', ext: 'Lot line extended', loose: '' };
 const PLAN_CS = { a: 0, o: [0, 0], u: [1, 0], v: [0, 1], step: 15, snap: true, plan: true, name: 'Global' };
@@ -68,7 +72,7 @@ function linesOf(lines, walls) {
   const pts = [], segs = [], seen = new Set();
   for (const ln of lines) {
     segs.push({ id: ln.id, P: ln.P, line: true });
-    for (const p of ln.P) { const k = `${p[0].toFixed(5)},${p[1].toFixed(5)}`; if (seen.has(k)) continue; seen.add(k); pts.push({ p, kind: 'corner', id: ln.id }); }
+    if (!ln.curve) for (const p of ln.P) { const k = `${p[0].toFixed(5)},${p[1].toFixed(5)}`; if (seen.has(k)) continue; seen.add(k); pts.push({ p, kind: 'corner', id: ln.id }); }
   }
   for (const g of walls) for (const ln of lines) for (let m = 1; m < g.P.length; m++) { const x = segX(g.P[m - 1], g.P[m], ln.P[0], ln.P[1]); if (x) pts.push({ p: x, kind: 'cross', id: g.id }); }
   c = { pts, segs }; by.set(walls, c); return c;
@@ -134,6 +138,7 @@ export function infer(p, ctx) {
   for (const ln of ctx.lineDirs || []) {
     const d = unit(sub(ln.P[1], ln.P[0])), n = [-d[1], d[0]], t = dot(sub(q, ln.P[0]), d), L = dist(ln.P[0], ln.P[1]);
     if (t > -1e-6 && t < L + 1e-6) continue;           // only beyond the line's ends: on it, the line itself snaps
+    if (Math.abs(dot(q, n) - dot(ln.P[0], n)) > FAR_REACH) continue;
     aligns.push({ r: t < 0 ? ln.P[0] : ln.P[1], n, c: dot(ln.P[0], n), ext: true });
   }
   const alignDist = (x, a) => Math.abs(dot(x, a.n) - a.c);
@@ -148,7 +153,7 @@ export function infer(p, ctx) {
     const near = [];
     for (const c of cand) {
       const t = dot(v, c.d); if (t <= 0) continue;
-      const off = Math.abs(cross(c.d, v)); if (off < tolG) near.push({ ...c, t, off });
+      const off = Math.abs(cross(c.d, v)); if (off < (c.kind === 'axis' || c.kind === 'csaxis' ? tolG : Math.min(tolG, FAR_REACH))) near.push({ ...c, t, off });
     }
     // axis and 15 degree lines that coincide with a wall's parallel or perpendicular take the wall's name (more meaning)
     // (lines within a hair of each other are the same line: the one with more meaning wins)
@@ -161,6 +166,9 @@ export function infer(p, ctx) {
       const same = alts.findIndex((a) => dot(a.d, c.d) > 1 - 1e-8);
       if (same < 0) alts.push(c); else if (rank(c.kind) < rank(alts[same].kind) && c.off - alts[same].off < 1e-5) alts[same] = c;
     }
+    // a wall drawn a hair off square must not pass its tilt on: where the two cannot be told apart, the axes come first
+    const offAxis = (c) => (c.kind === 'parallel' || c.kind === 'perp' ? 1 : 0);
+    if (alts.some((c) => c.kind === 'axis' || c.kind === 'csaxis')) alts.sort((a, b) => offAxis(a) - offAxis(b));
     const pickI = alts.length ? (ctx.dirPick || 0) % alts.length : 0, dirBest = alts[pickI];
     const altX = alts.length > 1 ? { alt: alts.length, altI: pickI } : {};
 
@@ -202,7 +210,10 @@ export function infer(p, ctx) {
     if (!cs.snap) return out(q, 'loose', from, [], {}, cs);
     const step = (cs.step * Math.PI) / 180, k = Math.round((Math.atan2(v[1], v[0]) - cs.a) / step), d = dirAt(cs, k * cs.step), sq = isAxisDir(d, cs);
     const Ls = sq ? Math.round(L) : Math.round(L * 2) / 2;
-    return out([from[0] + d[0] * Ls, from[1] + d[1] * Ls], sq ? (cs.plan ? 'axis' : 'csaxis') : 'angle', from, [], { d }, cs);
+    const x = [from[0] + d[0] * Ls, from[1] + d[1] * Ls];
+    // never carried further than the snap reach: past it the point lands under the pointer, on the grid
+    if (dist(x, q) > Math.min(tolG, FAR_REACH)) { const l = toLoc(cs, q); return out(fromLoc(cs, [Math.round(l[0]), Math.round(l[1])]), 'grid', from, [], {}, cs); }
+    return out(x, sq ? (cs.plan ? 'axis' : 'csaxis') : 'angle', from, [], { d }, cs);
   }
 
   // not drawing: two alignment guides crossing, one guide, a wall, the grid

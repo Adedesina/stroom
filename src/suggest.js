@@ -32,10 +32,32 @@ export function feasibleBand(s, id) {
     const A = analyze(t);
     out.push({ pos: p, hard: A.hard, soft: A.soft, keys: new Map(A.checks.map((c) => [c.key, c])) });
   }
+  return { ...R, cells: classify(out) };
+}
+function classify(out) {
   const minHard = Math.min(...out.map((o) => o.hard));
   const minSoft = Math.min(...out.filter((o) => o.hard === minHard).map((o) => o.soft));
   for (const o of out) o.cls = o.hard > minHard ? 'red' : o.soft > minSoft ? 'amber' : 'green';
-  return { ...R, cells: out };
+  return out;
+}
+
+// The same band without blocking the page: positions nearest the wall first, a few milliseconds at a time.
+// near(band) runs once the wall's own place and its two neighbours are known, done(band) when all are.
+export function bandLater(s, id, opts, { near, done, delay = 120, budgetMs = 8 }) {
+  const R = slideRange(s, id), todo = [], out = []; let timer, i = 0, told = false;
+  for (let p = R.lo; p <= R.hi; p++) todo.push(p);
+  todo.sort((a, b) => Math.abs(a - R.cur) - Math.abs(b - R.cur));
+  const step = () => {
+    const t0 = performance.now();
+    while (i < todo.length && performance.now() - t0 < budgetMs) {
+      const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: todo[i++] });
+      const A = analyze(t, opts || {}); out.push({ pos: todo[i - 1], hard: A.hard, soft: A.soft, keys: new Map(A.checks.map((c) => [c.key, c])) });
+      if (!told && (i >= 3 || i === todo.length)) { told = true; near({ ...R, cells: classify(out.slice()) }); }
+    }
+    if (i < todo.length) timer = setTimeout(step, 4); else done({ ...R, cells: classify(out).sort((a, b) => a.pos - b.pos) });
+  };
+  timer = setTimeout(step, delay);
+  return () => clearTimeout(timer);
 }
 
 // What breaks or gets fixed one grid step either way.

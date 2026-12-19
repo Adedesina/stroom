@@ -5,7 +5,7 @@ import { CATALOG } from './catalog.js';
 import { RULES } from './rules.js';
 import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
-import { feasibleBand, wallWhy, slideRange, ghostForks } from './suggest.js';
+import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
 import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, STEP } from './openings.js';
@@ -15,7 +15,7 @@ import * as siteC from './site.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { stairPlan, stairDefaults, stairSummary, SHAPES as STAIR_SHAPES } from './stairs.js';
-import { infer, atLength } from './infer.js';
+import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
 import { distributeOp, spacingSnap } from './spacing.js';
@@ -76,11 +76,33 @@ function recompute({ keepForks = false } = {}) {
   A = analyze(state, aopts());
   finishStack();
   for (const id of [...ui.selSet]) if (!entity(id)) ui.selSet.delete(id);
-  ui.band = ui.sel && state.walls[ui.sel] && isAxis(state.walls[ui.sel]) ? feasibleBand(state, ui.sel) : null;
+  startBand();
   ui.rounds = roundHandles();
   hist.save(project);
   if (!keepForks) scheduleForks();
   renderAll();
+}
+
+// "Where could this wall go?" re-analyses the plan once per position, so it never runs inside a click: it is worked out
+// in small slices after the selection settles, nearest positions first, and dropped when the plan or the selection
+// changes. ui.band is null until every position is known; ui.why fills as soon as the two neighbours are.
+let cancelBand = null;
+function startBand() {
+  if (cancelBand) cancelBand();
+  ui.band = null; ui.why = null; cancelBand = null;
+  const w = ui.sel && state.walls[ui.sel]; if (!w || !isAxis(w)) return;
+  const id = w.id;
+  cancelBand = bandLater(state, id, aopts(), { near: (b) => { if (ui.sel !== id) return; ui.why = wallWhy(b); const el = $('wallWhy'); if (el) el.innerHTML = whyHtml(state.walls[id]); },
+    done: (b) => { if (ui.sel !== id) return; ui.band = b; paint(); } });
+}
+function whyHtml(w) {
+  const why = ui.why, r = wallRange(w); if (!why) return '<p class="muted">Working it out…</p>';
+  const dirs = r.v ? ['left', 'right'] : ['up', 'down'];
+  const list = (arr) => arr.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('');
+  const side = (sd, dir) => sd.blocked ? `<p class="muted">Can't move ${dir}: a joined wall stops it.</p>` :
+    (sd.breaks.length ? `<p>Moving ${dir} 6 in breaks:</p><ul>${list(sd.breaks)}</ul>` : `<p class="muted">Moving ${dir} 6 in breaks nothing.</p>`) +
+    (sd.fixes.length ? `<p>…and fixes:</p><ul>${list(sd.fixes.map((c) => ({ ...c, level: 'fix' })))}</ul>` : '');
+  return side(why.minus, dirs[0]) + side(why.plus, dirs[1]);
 }
 
 function aopts(sx = state) {
@@ -189,9 +211,11 @@ function refreshAxes() {
   if (ctxLinesFor !== ui.siteGeo) {
     ctxLinesFor = ui.siteGeo; ui.refLines = [];
     const G = ui.siteGeo, L = [];
-    if (G?.lot) G.lot.P.forEach((a, i) => L.push({ id: `lot:${i}`, kind: 'lot', P: [a, G.lot.P[(i + 1) % G.lot.P.length]] }));
-    for (const pc of G?.parcels || []) pc.P.forEach((a, i) => L.push({ id: `pc:${pc.id}:${i}`, kind: 'parcel', P: [a, pc.P[(i + 1) % pc.P.length]] }));
+    const edges = (P, id, kind) => { const curve = siteC.curveFacets(P); P.forEach((a, i) => L.push({ id: `${id}:${i}`, kind, P: [a, P[(i + 1) % P.length]], ...(curve[i] ? { curve: true } : {}) })); };
+    if (G?.lot) edges(G.lot.P, 'lot', 'lot');
+    for (const pc of G?.parcels || []) edges(pc.P, `pc:${pc.id}`, 'parcel');
     ui.ctxLines = L.filter((l) => Math.hypot(l.P[1][0] - l.P[0][0], l.P[1][1] - l.P[0][1]) > 0.2);
+    ui.lotLines = ui.ctxLines.filter((l) => l.kind === 'lot');
   }
 }
 function setAxes(patch, label) {
@@ -261,7 +285,7 @@ function renderAxes() {
 }
 
 // the lines whose directions take part in parallel / perpendicular: the lot's own lines and the ones rested on
-const lineDirs = () => (ui.ctxLines || []).filter((l) => l.kind === 'lot').concat(ui.refLines || []);
+const lineDirs = () => (ui.ctxLines || []).filter((l) => l.kind === 'lot' && !l.curve).concat(ui.refLines || []);
 
 // ---------- the site compartment ----------
 // Where the sun is comes from the looked-up site (its own lat/lon and time zone); which way the unit faces stays the unit's north.
@@ -282,7 +306,7 @@ async function findSite(q, src = null, { quiet = false } = {}) {
   const msg = $('startMsg'), btn = $('startGo');
   if (msg) { msg.textContent = 'Looking up the lot, the buildings around it and the streets. This can take up to half a minute.'; btn.disabled = true; }
   try {
-    const d = await siteC.lookupSite(q, 120, src);
+    const d = await siteC.lookupSite(q, null, src);
     siteC.siteCommit(project, { t: 'loadSite', data: d, label: `Site: ${d.lot ? (d.lot.address || d.lot.id) : d.query.matched}` });
     ui.siteBusy = null; ui.hover = null; ui.siteHover = null; recompute(); fitSite(); paint();
     toast(d.lot ? `Lot ${d.lot.id} loaded with ${d.summary.buildings} buildings around it` : `Loaded the surroundings of ${d.query.matched}`);
@@ -307,14 +331,19 @@ function buildingAt(p) { const G = ui.siteGeo; if (!G) return null; const q = [p
 function fitBox(x0, y0, x1, y1) {
   const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28 + 56, R = parseFloat(css.getPropertyValue('--R')) + 28;
   const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24;
-  const aw = cv.clientWidth - L - R - pad * 2, ah = cv.clientHeight - top - bot - pad * 2;
-  view.scale = Math.max(0.2, Math.min(aw / (x1 - x0), ah / (y1 - y0)));
+  const aw = Math.max(80, cv.clientWidth - L - R - pad * 2), ah = Math.max(80, cv.clientHeight - top - bot - pad * 2);
+  // whatever is framed, the view stays usable: a point or an empty box is framed as a 32 ft square around it
+  if (!(x1 - x0 >= 1 || y1 - y0 >= 1)) { const cx = isFinite(x0 + x1) ? (x0 + x1) / 2 : 0, cy = isFinite(y0 + y1) ? (y0 + y1) / 2 : 0; x0 = cx - 32; x1 = cx + 32; y0 = cy - 32; y1 = cy + 32; }
+  view.scale = Math.max(0.2, Math.min(aw / Math.max(1, x1 - x0), ah / Math.max(1, y1 - y0)));
   view.ox = L + pad + (aw - (x1 - x0) * view.scale) / 2 - x0 * view.scale;
   view.oy = top + pad + (ah - (y1 - y0) * view.scale) / 2 - y0 * view.scale;
 }
 function fitSite() {
   const G = ui.siteGeo; if (!G) { fit(); return; }
   const B = planBox(), pts = [...(G.lot ? G.lot.P : []), ...(B ? [[B[0], B[1]], [B[2], B[3]]] : [[0, 0], [state.shell.w, state.shell.h]])];
+  if (!G.lot && !B) {      // no lot line and nothing drawn: the searched point and the 100 ft around it
+    const [cx, cy] = G.centre; pts.push([cx - 200, cy - 200], [cx + 200, cy + 200]);
+  }
   let x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0])), y0 = Math.min(...pts.map((p) => p[1])), y1 = Math.max(...pts.map((p) => p[1]));
   const m = Math.max(x1 - x0, y1 - y0) * 0.6;      // show the street and the neighbours around the lot
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
@@ -585,10 +614,13 @@ function cursorFor() {
   if (ui.hover) return /drag|move/.test(ui.hover.text) ? 'grab' : 'pointer';
   return CURSOR[ui.state] || 'default';
 }
+// Neighbours' parcel lines pull on the pointer only when the view is close enough to tell them apart (the snap reach is
+// 2 ft or less on the ground). Zoomed out over a whole block they would drag every click onto someone else's corner.
+const snapLines = () => (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines);
 function snapPoint(p, from = null, { free = false, skip = null, skipPt = null } = {}) {
   return infer(p, { geo: A.geo.walls, walls: state.walls, scale: view.scale, from, refs: ui.refs || [], lastLen: chain?.lastLen ?? null,
     skip, skipPt, free: free || altDown, lock: lockDir && from ? { d: lockDir } : null, touch: lastPointerType === 'touch',
-    cs: ui.cs, lines: ui.ctxLines, lineDirs: lineDirs(), dirPick: from ? ui.dirPick || 0 : 0 });
+    cs: ui.cs, lines: snapLines(), lineDirs: lineDirs(), dirPick: from ? ui.dirPick || 0 : 0 });
 }
 // points a drawing remembers (AutoCAD's acquired points, SketchUp's hovered inference points): every vertex of the
 // chain, and wall ends, midpoints and crossings the pointer rests on. Guides run through them.
@@ -597,7 +629,7 @@ let dwell = null;
 function noteHover(sn) {
   if (sn && sn.kind === 'online') {     // resting on a parcel line acquires its direction (parallel, perpendicular, its extension)
     const q = [sn.x, sn.y], ln = (ui.ctxLines || []).find((l) => closest(l.P, q).d < 1e-6);
-    if (ln && ln.kind === 'parcel' && !(ui.refLines || []).includes(ln)) { clearTimeout(dwell?.t); dwell = { pt: q, t: setTimeout(() => { ui.refLines = [...(ui.refLines || []), ln].slice(-3); paint(); }, 300) }; }
+    if (ln && ln.kind === 'parcel' && !ln.curve && !(ui.refLines || []).includes(ln)) { clearTimeout(dwell?.t); dwell = { pt: q, t: setTimeout(() => { ui.refLines = [...(ui.refLines || []), ln].slice(-3); paint(); }, 300) }; }
     return;
   }
   if (!sn || !['end', 'mid', 'cross', 'center'].includes(sn.kind)) { clearTimeout(dwell?.t); dwell = null; return; }
@@ -694,8 +726,7 @@ function selectIds(ids, how = 'replace') {
   afterSelect();
 }
 function afterSelect() {
-  const w = ui.sel && state.walls[ui.sel];
-  ui.band = w && isAxis(w) ? feasibleBand(state, w.id) : null; ui.rounds = roundHandles(); renderPanel(); paint(); if (ui.in3d && v3d) renderAll();
+  startBand(); ui.rounds = roundHandles(); renderPanel(); paint(); if (ui.in3d && v3d) renderAll();
 }
 // the selection box: dragged rightward = window (wholly inside), leftward = crossing (anything it touches)
 function boxPick(b) {
@@ -1302,15 +1333,10 @@ function renderPanel() {
       <p class="hint">Drag the wall to move it, its ends to stretch or turn it, the diamond to curve it (it snaps tangent to a joined wall). Drag the small circle in a corner to round it. Joined walls follow.</p>`;
     wireWallProps(id); $('bDelW').onclick = delSelected; $('bDoor').onclick = () => addOpening('door', id); $('bWin').onclick = () => addOpening('window', id); return; }
   if (id && state.walls[id]) {
-    const w = state.walls[id], r = wallRange(w), len = (r.hi - r.lo) * 6, why = ui.band && wallWhy(ui.band);
-    const list = (arr) => arr.length ? arr.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('') : '';
-    const dirs = r.v ? ['left', 'right'] : ['up', 'down'];
-    const sideTxt = (sd, dir) => sd.blocked ? `<p class="muted">Can't move ${dir}: a joined wall stops it.</p>` :
-      (sd.breaks.length ? `<p>Moving ${dir} 6 in breaks:</p><ul>${list(sd.breaks)}</ul>` : `<p class="muted">Moving ${dir} 6 in breaks nothing.</p>`) +
-      (sd.fixes.length ? `<p>…and fixes:</p><ul>${list(sd.fixes.map((c) => ({ ...c, level: 'fix' })))}</ul>` : '');
+    const w = state.walls[id], r = wallRange(w), len = (r.hi - r.lo) * 6;
     el.innerHTML = wallProps(id) + `
       <div class="legend"><i class="g"></i>works <i class="a"></i>works, worse <i class="r"></i>breaks something</div>
-      <h4>Why is it here?</h4>${why ? sideTxt(why.minus, dirs[0]) + sideTxt(why.plus, dirs[1]) : ''}
+      <h4>Why is it here?</h4><div id="wallWhy">${whyHtml(w)}</div>
       <div class="row"><button id="bDoor">Add door</button><button id="bWin">Add window</button><button id="bDelW">Delete</button></div>
       <p class="hint">Drag the wall to slide it, its ends to stretch it. Drag it off the plan to delete. Drag the small circle in a corner to round it. Double-click a wall for a door, Alt+double-click for a window.</p>`;
     wireWallProps(id);

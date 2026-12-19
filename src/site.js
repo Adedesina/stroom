@@ -76,8 +76,23 @@ export function siteGeometry(data, shell, place, north) {
   };
 }
 
-export async function lookupSite(q, r = 120, src = null) {
-  const res = await fetch(`/api/site?q=${encodeURIComponent(q)}&r=${r}${src ? `&src=${encodeURIComponent(src)}` : ''}`);
+// Which edges of an outline are facets of a drawn curve (a ramp, a cul-de-sac): those inside a run of three or more
+// small turns the same way. Their directions are an accident of how the curve was cut up, so nothing lines up with them.
+export function curveFacets(P) {
+  const n = P.length, out = new Array(n).fill(false); if (n < 5) return out;
+  const turn = P.map((p, i) => { const a = P[(i - 1 + n) % n], b = P[(i + 1) % n], u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]]; return Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]); });
+  const small = turn.map((t) => (Math.abs(t) > 0.002 && Math.abs(t) < 0.35 ? Math.sign(t) : 0));
+  for (let i = 0; i < n; i++) {
+    if (!small[i]) continue;
+    let k = 1; while (k < n && small[(i + k) % n] === small[i]) k++;
+    if (k >= 3) for (let m = 0; m < k - 1; m++) out[(i + m) % n] = true;      // edge m joins two turns of the run
+  }
+  return out;
+}
+
+// r: metres around the lot; null lets the server fit it to the size of the lot
+export async function lookupSite(q, r = null, src = null) {
+  const res = await fetch(`/api/site?q=${encodeURIComponent(q)}${r ? `&r=${r}` : ''}${src ? `&src=${encodeURIComponent(src)}` : ''}`);
   let body = null;
   try { body = await res.json(); } catch (e) { /* not JSON */ }
   if (!res.ok) throw new Error(body?.error || `The site lookup failed (${res.status}).`);

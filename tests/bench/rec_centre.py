@@ -2,6 +2,7 @@
 (Cypresswood, Houston). Real input only. Programme numbers from Sasaki's public page; the plan is Stroom's own test."""
 import sys, json, math, subprocess, time, urllib.request
 from pathlib import Path
+import os; RUN = os.environ.get('RUN', 'latest')      # e.g. RUN=run3; earlier runs are evidence and are never overwritten
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).parent)); from user import User, lint
 lint(__file__)
@@ -11,7 +12,7 @@ FT = 2   # cells per foot
 try:
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel='chrome', headless=True); pg = b.new_context(viewport={'width': 1440, 'height': 900}).new_page()
-        u = User(pg, ROOT / 'docs/deficiencies/shots'); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
+        u = User(pg, ROOT / f'docs/deficiencies/shots{"" if RUN == "run1" else "-" + RUN}'); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
         def load():
             u.css('#startQ'); u.type('1298040010004'); u.css('#startGo')
             pg.wait_for_function('window.__rg.ui.siteGeo || (!document.getElementById("startGo").disabled && document.getElementById("startMsg").innerText)', timeout=60000)
@@ -19,7 +20,7 @@ try:
         u.step('load the lot by its parcel number', load); u.shot('R1-site')
         P = u.read('window.__rg.ui.siteGeo.lot.P'); xs = [p[0] for p in P]; ys = [p[1] for p in P]
         print('lot ft', (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2, 'x', min(xs), max(xs), 'y', min(ys), max(ys))
-        json.dump(P, open(sys.argv[1], 'w'))
+        json.dump(P, open(sys.argv[1] if len(sys.argv) > 1 else os.devnull, 'w'))
         u.step('zoom to the whole lot', lambda: u.zoom_to(min(xs), min(ys), max(xs), max(ys)))
         # the building: three straight sides and one arc that follows the ramp
         cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
@@ -62,5 +63,5 @@ try:
         u.step('add a second level (track mezzanine)', up)
         u.step('open the floor over the hall (void)', lambda: u.read('({tools:[...document.querySelectorAll(".float button[title]")].map(b=>b.title.slice(0,40)).filter(t=>/void|open|slab|floor|hole/i.test(t))})'))
         u.step('3D, whole building', lambda: (u.key('v'), u.key('3'), pg.wait_for_timeout(1500), u.css('#bWhole'), pg.wait_for_timeout(800), u.read('window.__rg.ui.in3d'))[-1]); u.shot('R4-3d')
-        print('TOTAL', u.n, 'errors', u.errors); json.dump(u.log, open(ROOT / 'docs/deficiencies/rec-centre-run1.json', 'w'), indent=1); b.close()
+        print('TOTAL', u.n, 'errors', u.errors); json.dump(u.log, open(ROOT / f'docs/deficiencies/rec-centre-{RUN}.json', 'w'), indent=1); b.close()
 finally: srv.terminate()
