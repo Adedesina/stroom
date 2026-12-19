@@ -9,6 +9,7 @@
 //
 // Units: plan cells (1 cell = 6 in). Clipper2 (vendor/clipper2.js) does every boolean and offset in integers,
 // SCALE units per cell.
+import { isSpline, isCurved, splinePath } from './curve.js';
 import { Clipper, Path64, Paths64, Point64, FillRule, JoinType, EndType } from '../vendor/clipper2.js';
 
 export const CELL_IN = 6;
@@ -25,7 +26,7 @@ export const wallH = (w) => w.height ?? DEF_H_IN;            // height in inches
 // a wall's height on its level: its own, else up to the slab above (s.clearH, set per level), else the old default
 export const wallHs = (s, w) => w.height ?? s?.clearH ?? DEF_H_IN;
 export const joinMode = (w, end) => (w.join && w.join[end]) || 'auto';
-export const isAxis = (w) => !w.bulge && (w.x1 === w.x2 || w.y1 === w.y2) && [w.x1, w.y1, w.x2, w.y2].every(Number.isInteger);
+export const isAxis = (w) => !isCurved(w) && (w.x1 === w.x2 || w.y1 === w.y2) && [w.x1, w.y1, w.x2, w.y2].every(Number.isInteger);
 
 // ---------- small vector helpers ----------
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
@@ -38,6 +39,7 @@ export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 // A straight wall is its two points. A curved wall is an arc through both ends whose sagitta (the bulge, in cells)
 // is measured to the left of start->end; it is faceted finely enough (<= 4 degrees a facet) for the plan and 3D.
 export function arcInfo(w) {
+  if (isSpline(w)) return null;      // a curve through points is not an arc (curve.js)
   const a = [w.x1, w.y1], b = [w.x2, w.y2], s = w.bulge || 0, c = dist(a, b);
   if (Math.abs(s) < GEO_EPS || c < GEO_EPS) return null;
   const d = norm(sub(b, a)), n = left(d), half = c / 2, R = (half * half + s * s) / (2 * Math.abs(s));
@@ -50,6 +52,7 @@ export function arcInfo(w) {
   return { ctr, R, a0, sweep };
 }
 export function centerline(w) {
+  if (isSpline(w)) return splinePath(w);
   const A = arcInfo(w);
   if (!A) return [[w.x1, w.y1], [w.x2, w.y2]];
   const n = Math.max(6, Math.ceil(Math.abs(A.sweep) / (4 * Math.PI / 180))), pts = [];
@@ -151,6 +154,9 @@ export function shellWalls(shell) {
   return [mk('shell:N', 0, 0, W, 0, 'N'), mk('shell:E', W, 0, W, H, 'E'), mk('shell:S', W, H, 0, H, 'S'), mk('shell:W', 0, H, 0, 0, 'W')];
 }
 
+export const boxOf = (P) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of P) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [a, b, c, d]; };
+const inBox = (p, b, k) => p[0] >= b[0] - k && p[0] <= b[2] + k && p[1] >= b[1] - k && p[1] <= b[3] + k;
+
 // ---------- solve ----------
 // Returns { walls: Map(id -> { w, P, t, h, rings, raw, ends: [junction|null, junction|null], openings }), joins: [...], plan: rings }
 export function solveWalls(s, doorGeoms = []) {
@@ -158,6 +164,7 @@ export function solveWalls(s, doorGeoms = []) {
     const P = centerline(w);
     return { w, id: w.id, P, t: wallT(w), h: wallH(w), shell: !!w.shell, order, ext: [0, 0], cuts: [], ends: [null, null], cutBy: new Set() };
   }).filter((it) => pathLength(it.P) > GEO_EPS);
+  for (const it of items) it.box = boxOf(it.P);      // most walls are nowhere near each other: boxes say so cheaply
   const byId = new Map(items.map((it) => [it.id, it]));
   // priority: the shell, then thicker walls, then older walls. The higher one wins any shared area.
   const prio = (it) => (it.shell ? 1e6 : 0) + it.t * 1000 - it.order;
@@ -192,7 +199,7 @@ export function solveWalls(s, doorGeoms = []) {
     // T: this end lands on (or within JOIN_EPS short of) another wall's reference path, away from its ends
     let hit = null;
     for (const h of items) {
-      if (h === a.it) continue;
+      if (h === a.it || !inBox(a.p, h.box, h.t / 2 + JOIN_EPS)) continue;
       const c = closest(h.P, a.p);
       // allow ends drawn anywhere inside the host's thickness (they are pulled to its centreline)
       if (c.d > h.t / 2 + JOIN_EPS) continue;
@@ -210,7 +217,7 @@ export function solveWalls(s, doorGeoms = []) {
   }
   // X: two reference paths that cross away from both walls' ends
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
-    const A = items[i], B = items[j];
+    const A = items[i], B = items[j]; if (A.box[0] > B.box[2] || B.box[0] > A.box[2] || A.box[1] > B.box[3] || B.box[1] > A.box[3]) continue;
     for (let p = 1; p < A.P.length; p++) for (let q = 1; q < B.P.length; q++) {
       const x = segX(A.P[p - 1], A.P[p], B.P[q - 1], B.P[q]); if (!x) continue;
       const nearEnds = [A.P[0], A.P[A.P.length - 1], B.P[0], B.P[B.P.length - 1]].some((e) => dist(e, x.p) < Math.max(A.t, B.t));
@@ -323,15 +330,15 @@ const WELD = 5e-4;
 function weld(items) {
   const rings = items.flatMap((it) => it.solid.map((r) => ({ it, r })));
   // corners onto corners
-  const pts = rings.flatMap(({ it, r }) => r.map((p) => ({ it, p })));
-  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-    const a = pts[i], b = pts[j]; if (a.it === b.it) continue;
-    if (Math.abs(a.p[0] - b.p[0]) < WELD && Math.abs(a.p[1] - b.p[1]) < WELD) { b.p[0] = a.p[0]; b.p[1] = a.p[1]; }
+  for (const R of rings) R.box = boxOf(R.r);
+  for (let i = 0; i < rings.length; i++) for (const a of rings[i].r) for (let j = i + 1; j < rings.length; j++) {
+    const B = rings[j]; if (B.it === rings[i].it || !inBox(a, B.box, 0.01)) continue;
+    for (const b of B.r) if (Math.abs(a[0] - b[0]) < WELD && Math.abs(a[1] - b[1]) < WELD) { b[0] = a[0]; b[1] = a[1]; }
   }
   // corners onto edges (T-points): split the edge at the corner
   for (const A of rings) for (const B of rings) {
     if (A.it === B.it) continue;
-    for (const p of A.r) for (let k = 0; k < B.r.length; k++) {
+    for (const p of A.r) if (inBox(p, B.box, 0.01)) for (let k = 0; k < B.r.length; k++) {
       const a = B.r[k], b = B.r[(k + 1) % B.r.length], ab = sub(b, a), L2 = dot(ab, ab); if (L2 < 1e-12) continue;
       const t = dot(sub(p, a), ab) / L2; if (t <= 1e-6 || t >= 1 - 1e-6) continue;
       const q = add(a, mul(ab, t)); if (dist(p, q) >= WELD) continue;

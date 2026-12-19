@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.12 · 2026-12-18 · a curve through points
+- A curve tool (C, or the wave button under the tools). Click the points a wall should run through and it draws one smooth curve through all of them. Enter, Esc or a double-click ends it. Click the first point again to close a loop, for an atrium edge, a pool or an island.
+- It is one wall, with one undo. Backspace takes back the last point while you draw. Afterwards drag any point to reshape it, pull a small dot to add a point, or double-click a point to remove it. The rest of the curve barely moves.
+- Where it meets the end of a wall lying roughly ahead, it runs on smoothly, with no kink. "Smooth start" and "Smooth end" switch that off to make a corner.
+- Everything a wall does works on a curve: doors, windows, curtain wall and glass, guards, split, trim, extend, offset, turn, mirror, copy, open floors and repeated levels.
+- The panel shows the tightest bend, and says so when a bend is tighter than the wall is thick.
+- Any wall can become one: select it and press "Curve through points".
+- Faster: the wall solver skips walls that are nowhere near each other. A 139-wall floor redraws in about 45 ms instead of 140.
+- 6 new browser tests: 82 in all, every one passing.
+
 ## v0.11 · 2026-12-18 · rooms you can name, floors you can open and repeat
 - Name any room and say what it is for. Click its floor (or its name in the Rooms list). Where the building code gives a figure, Stroom counts the people it holds and shows the source. The name stays with the room when its walls move.
 - Open to below: a switch on any room above the ground floor takes its floor out. Use it for an atrium, a stair hall, a double-height room or a shaft. The slab follows the room's true outline, curves included. Furniture over the opening, or a door leading into it, is reported.

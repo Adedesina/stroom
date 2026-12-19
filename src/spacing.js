@@ -7,6 +7,7 @@
 //
 // distributeOp: three or more selected things (furniture, walls) get equal gaps between them along the direction they
 // are spread out in; the first and the last stay where they are.
+import { isCurved } from './curve.js';
 import { place } from './catalog.js';
 import { centerline, wallT, CELL_IN } from './walls.js';
 import { bounds, moveOp } from './edit.js';
@@ -19,7 +20,7 @@ function obstacles(s, A, skip) {
   const out = [];
   for (const p of A.furn) if (p.f.id !== skip && !p.f.hide) out.push({ x: p.fp.x, y: p.fp.y, w: p.fp.w, h: p.fp.h, kind: 'furn' });
   for (const w of Object.values(s.walls)) {
-    if (w.bulge) continue; const t = wallT(w) / 2;
+    if (isCurved(w)) continue; const t = wallT(w) / 2;
     if (w.x1 === w.x2) out.push({ x: w.x1 - t, y: Math.min(w.y1, w.y2), w: 2 * t, h: Math.abs(w.y2 - w.y1), kind: 'wall' });
     else if (w.y1 === w.y2) out.push({ x: Math.min(w.x1, w.x2), y: w.y1 - t, w: Math.abs(w.x2 - w.x1), h: 2 * t, kind: 'wall' });
   }
@@ -79,7 +80,7 @@ export function distributeOp(s, A, ids) {
   const items = [];
   for (const id of ids) {
     if (s.furn[id]) { const p = A.furn.find((q) => q.f.id === id); if (p) items.push({ id, x0: p.fp.x, y0: p.fp.y, x1: p.fp.x + p.fp.w, y1: p.fp.y + p.fp.h }); }
-    else if (s.walls[id] && !s.walls[id].bulge) { const b = bounds(s, [id]); items.push({ id, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }); }
+    else if (s.walls[id] && !isCurved(s.walls[id])) { const b = bounds(s, [id]); items.push({ id, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }); }
   }
   if (items.length < 3) return { error: 'Select three or more pieces or walls to space them evenly' };
   const c = (it, a) => (a === 'x' ? (it.x0 + it.x1) / 2 : (it.y0 + it.y1) / 2);

@@ -39,14 +39,32 @@ try:
         miss, ts, got = [], [], 0
         def inner():
             for i, (wid, pts, t) in enumerate(straight):
-                a, c = T(pts[0]), T(pts[1]); t0 = time.time(); u.key('w'); u.click(*a); u.click(*c); u.key('Escape'); u.key('Escape'); u.read('1'); ts.append(time.time() - t0)
+                a, c = T(pts[0]), T(pts[1]); time.sleep(.55); t0 = time.time(); u.key('w'); u.click(*a); time.sleep(.55); u.click(*c); u.key('Escape'); u.key('Escape'); u.read('1'); ts.append(time.time() - t0)
             u.key('v'); E = [((w['x1'], w['y1']), (w['x2'], w['y2'])) for w in u.state()['walls'].values()]
             for wid, pts, t in straight:
                 a, c = T(pts[0]), T(pts[1]); d = min(min(max(math.dist(a, e[0]), math.dist(c, e[1])), max(math.dist(a, e[1]), math.dist(c, e[0]))) for e in E); miss.append(d * 6)
             m = sorted(miss)
-            return {'asked': len(straight), 'within_3in': sum(x <= 3 for x in m), 'within_12in': sum(x <= 12 for x in m), 'median_in': round(m[len(m) // 2], 1), 's_per_wall_first10': round(sum(ts[:10]) / 10, 2), 's_per_wall_last10': round(sum(ts[-10:]) / 10, 2), **u.read(INFO), 'toast': u.toast()}
+            return {'asked': len(straight), 'within_3in': sum(x <= 3 for x in m), 'within_12in': sum(x <= 12 for x in m), 'median_in': round(m[len(m) // 2], 1), 's_per_wall_first10': round(sum(ts[:10]) / 10 - .55, 2), 's_per_wall_last10': round(sum(ts[-10:]) / 10 - .55, 2), **u.read(INFO), 'toast': u.toast()}
         u.step('102 straight partitions, click to click', inner); u.shot('S2-partitions')
-        u.step('29 short seven-point curves and the 106-point atrium edge', lambda: {'curved_walls_in_reference': len(curvy), 'tool': 'arc only, one bulge per wall; no curve through points'})
+        def devs(ref, P):      # how far the reference points stray from a drawn path, in inches
+            def d(q): return min(math.dist(q, (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)) for a, b in zip(P, P[1:]) for k in [max(0, min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (math.dist(a, b) ** 2 or 1)))])
+            return max(d(T(q)) for q in ref) * 6
+        path = lambda i: u.read(f"window.__rg.A.geo.walls.get('{i}').P")
+        quarter = [w for w in curvy if len(w[1]) < 20]; big = [w for w in curvy if len(w[1]) >= 20][0]
+        def quarters():      # three clicks each with the curve tool, zoomed in on it as a person would
+            out, made = [], []
+            for wid, pts, t in quarter:
+                q = [T(pts[0]), T(pts[len(pts) // 2]), T(pts[-1])]; cx, cy = q[1]; u.zoom_to(cx - 10, cy - 8, cx + 10, cy + 8); n0 = set(u.state()['walls'])
+                u.key('c'); [u.click(*p) for p in q]; u.key('Enter') if u.read('window.__rg.ui.chain') else None; u.key('v')
+                new = [i for i in u.state()['walls'] if i not in n0]; made.append(len(new)); out.append(round(devs(pts, path(new[-1])), 1) if new else None)
+            ok = sorted(x for x in out if x is not None); u.zoom_to(-10, -10, W + 10, D + 10)
+            return {'asked': len(quarter), 'drawn': len(ok), 'walls_made': made, 'within_1in': sum(x <= 1 for x in ok), 'within_3in': sum(x <= 3 for x in ok), 'median_in': ok[len(ok) // 2], 'worst_in': ok[-1]}
+        u.step('29 quarter-round wall ends, three clicks each', quarters)
+        def atrium_edge():
+            pts = big[1][:-1]; N = 16; idx = [round(i * len(pts) / N) % len(pts) for i in range(N)]; q = [T(pts[i]) for i in idx]; xs = [p[0] for p in q]; ys = [p[1] for p in q]; u.zoom_to(min(xs) - 6, min(ys) - 6, max(xs) + 6, max(ys) + 6); n0 = set(u.state()['walls'])
+            u.key('c'); u.css('[data-dk=guard]'); [u.click(*p) for p in q + q[:1]]; u.key('v'); new = [i for i in u.state()['walls'] if i not in n0]; w = u.state()['walls'][new[0]]; u.shot('S2b-atrium')
+            r = {'points_clicked': N, 'reference_points': len(pts), 'walls_made': len(new), 'closed': w['x1'] == w['x2'] and w['y1'] == w['y2'], 'worst_in': round(devs(big[1], path(new[0])), 1)}; u.zoom_to(-10, -10, W + 10, D + 10); u.key('w'); u.css('[data-dk=wall]'); u.key('v'); return r
+        u.step('the atrium edge: one loop through 16 points', atrium_edge)
         def doors():
             n0 = u.read('Object.keys(window.__rg.state.doors).length'); walls = {w[0]: w for w in REF['walls']}; k = 0
             for d in REF['doors']:

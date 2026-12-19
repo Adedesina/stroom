@@ -1,4 +1,4 @@
-# Try and fail: status after run 2 (18 Dec 2026)
+# Try and fail: status after run 3 (18 Dec 2026)
 
 Two buildings drawn in Stroom with **mouse and keyboard only** (`tests/bench/`). Run 1 found 14 failures; this page says
 where each stands. Run 1's full list is at the end. Everything below is in the working branch, not yet released.
@@ -30,9 +30,13 @@ court, an atrium or a hotel floor is.
 | D-013 terrace | a slab-offset slider | a **guard**, a fourth kind of wall; past the glass it makes a terrace and the slab follows | balcony, roof deck, loading dock, gallery edge | done (GT07) |
 | D-014 doors | add 36 in | any typed width; over 48 in it is a pair; the next door is the same size | clinic, school, shop front, garage | done (GT05) |
 | D-011 lift, shaft | | a shaft works today: a room opened on each level. A lift has no tool yet | every building over two floors | **half** |
-| D-012 free curve | a "wave" tool | nothing yet: one arc per wall. Arcs already join smoothly. Needs a curve through points | any curved edge | **open** |
+| D-012 free curve | a "wave" or "atrium edge" tool | **a curve through any points**, one wall, open or a closed loop | garden wall, reception desk, pool, bending corridor, undulating facade | done (CV01 to CV06) |
+
+![The atrium edge, one wall through 16 points](shots-run3/S2b-atrium.png)
 
 ## Also found and fixed on the way
+
+- Curves made a big floor slow (18 doors took 54 s). The wall solver compared every wall with every other; it now skips those far apart, and the doors take 4.9 s with 30 more walls.
 
 - With a large site loaded, walls and railings showed through the roof in 3D (lines were lifted by a share of the view depth: several feet).
 - A wall standing free inside a floor counted as a second piece of slab, so slab areas were too high.
@@ -40,7 +44,9 @@ court, an atrium or a hotel floor is.
 
 ## What is still not shown
 
-- **Curves**: 0 of SEDIMENT's 30 curved walls are drawn. Its facade, waves, lift, furniture and core stairs are not attempted.
+- **Curves**: all 30 of SEDIMENT's curved walls are drawn (run 3). 29 are plain quarter-rounds, three clicks each: 27 within 3 in of the reference, the worst 3.5 in. Run 1 and 2 said no tool could draw them; that was wrong, the arc tool probably could and was never tried.
+- **The atrium edge** (105 points in the reference) is one closed loop from 16 clicks, 8.3 in off at its worst. Clicks land on the 6 in grid; nobody has adjusted the points afterwards.
+- SEDIMENT's facade, waves, lift, furniture and core stairs are not attempted.
 - **Rec centre**: one hall and a track, not the 284,200 sf programme. One of the six courts sits across the curved wall, and Stroom says so.
 - SEDIMENT's red marks are real: 18 doors were drawn for 32 rooms, so most rooms have no way in.
 - The scripts measure clicks and time, not whether a newcomer would find the tool.

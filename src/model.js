@@ -1,6 +1,7 @@
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
+import { isSpline, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
 
 // The design graph. State = shell + walls + doors + windows + furniture. Every change is an op.
@@ -56,6 +57,9 @@ export function editWall(s, id, set, follow = true) {
   Object.assign(w, set);
   if (w.height == null) delete w.height;          // no height of its own: it rises to the slab above
   if (w.join && w.join.every((m) => !m || m === 'auto')) delete w.join;
+  if (w.via && !w.via.length) delete w.via;
+  if (w.via) delete w.bulge; else delete w.tan;
+  if (w.tan && !w.tan.some(Boolean)) delete w.tan;
   if (!w.bulge) delete w.bulge;
   carry(s, id, att);
   keep();
@@ -94,7 +98,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m }) {
   const atts = [...set].map((id) => [id, attachments(s, id).filter((x) => !set.has(x.o))]);
   const keep = pinOpenings(s, atts.flatMap(([, at]) => at.map((x) => x.o)));
   for (const id of set) {
-    const w = s.walls[id]; [w.x1, w.y1] = T(w.x1, w.y1); [w.x2, w.y2] = T(w.x2, w.y2);
+    const w = s.walls[id]; [w.x1, w.y1] = T(w.x1, w.y1); [w.x2, w.y2] = T(w.x2, w.y2); mapCurve(w, T);
     if (det < 0 && w.bulge) w.bulge = -w.bulge;
   }
   if (det < 0) for (const o of Object.values(s.doors)) if (set.has(o.wall)) o.swing = -(o.swing ?? 1);
@@ -120,7 +124,8 @@ function splitWall(s, { id, at, ids }) {
   const p = F.at(at).p.map(tidy6), base = { ...structuredClone(w) }; delete base.join;
   const piece = (nid, a, b, s0, s1) => {
     const nw = { ...structuredClone(base), id: nid, x1: a[0], y1: a[1], x2: b[0], y2: b[1] };
-    if (F.arc) { const D = (s1 - s0) / F.arc.R; nw.bulge = Math.sign(w.bulge) * F.arc.R * (1 - Math.cos(D / 2)); } else delete nw.bulge;
+    if (isSpline(w)) Object.assign(nw, pieceOf(w, s0, s1), { x1: a[0], y1: a[1], x2: b[0], y2: b[1] });
+    else if (F.arc) { const D = (s1 - s0) / F.arc.R; nw.bulge = Math.sign(w.bulge) * F.arc.R * (1 - Math.cos(D / 2)); } else delete nw.bulge;
     if (w.join) nw.join = [s0 === 0 ? w.join[0] : 'auto', s1 === F.L ? w.join[1] : 'auto'];
     return nw;
   };
@@ -143,7 +148,7 @@ export function applyOp(s, op) {
   switch (op.t) {
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
-      for (const k of ['bulge', 'thick', 'height', 'join', 'kind', 'glass']) if (op[k] != null) w[k] = structuredClone(op[k]);
+      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass']) if (op[k] != null) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
     case 'moveWall': slideWall(s, op.id, op.to); break;
@@ -190,7 +195,7 @@ export function cloneState(s) {
 export function describeOp(op, names = {}) {
   const n = (id) => names[id] || id;
   switch (op.t) {
-    case 'addWall': return op.bulge ? 'Drew a curved wall' : 'Drew a wall';
+    case 'addWall': return op.via ? `Drew a ${op.x1 === op.x2 && op.y1 === op.y2 ? 'loop' : 'curve'} through ${op.via.length + (op.x1 === op.x2 && op.y1 === op.y2 ? 1 : 2)} points` : op.bulge ? 'Drew a curved wall' : 'Drew a wall';
     case 'moveWall': return 'Moved a wall';
     case 'editWall': return op.label || 'Changed a wall';
     case 'delWall': return 'Removed a wall';

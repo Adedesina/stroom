@@ -281,7 +281,10 @@ export function draw(cv, view, s, A, ui) {
   if (selG && !selG.shell) {
     const P = selG.P, ends = [P[0], P[P.length - 1]], mid = midOf(selG);
     ends.forEach((q, e) => { g.beginPath(); g.arc(X(q[0]), Y(q[1]), 5, 0, Math.PI * 2); g.fillStyle = selG.off[e] ? '#fff' : INK; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); });
-    g.save(); g.translate(X(mid[0]), Y(mid[1])); g.rotate(Math.PI / 4); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.fillRect(-4, -4, 8, 8); g.strokeRect(-4, -4, 8, 8); g.restore();
+    for (const h of ui.curvePts || []) {      // a curve through points: its points, and a small dot where a new one can be pulled out
+      g.beginPath(); g.arc(X(h.p[0]), Y(h.p[1]), h.add ? 2.5 : 5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = h.add ? MUT : INK; g.lineWidth = h.add ? 1 : 1.5; g.stroke();
+    }
+    if (!ui.curvePts) { g.save(); g.translate(X(mid[0]), Y(mid[1])); g.rotate(Math.PI / 4); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.fillRect(-4, -4, 8, 8); g.strokeRect(-4, -4, 8, 8); g.restore(); }
   }
   // construction axes: the line they follow (dash-dot), a small marker at their origin, and while picking, the line under the
   // pointer or the first of two points
@@ -370,6 +373,7 @@ export function draw(cv, view, s, A, ui) {
     g.restore();
   }
   // the chain being drawn: where the next wall starts
+  if (ui.chainPts) for (const q of ui.chainPts) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(X(q[0]), Y(q[1]), 4, 0, Math.PI * 2); g.fill(); g.stroke(); }
   if (ui.chain) { const x = X(ui.chain[0]), y = Y(ui.chain[1]); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }
   if (ui.hover) {
     const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${MONO}`; g.letterSpacing = '0.08em';

@@ -9,7 +9,8 @@
 //              hinge 0 = hinged at the jamb nearer the wall's start, 1 = the far jamb.
 // Window fields: { id, wall, s, width, sill, head, glaze }  sill/head in inches; glaze 'curved' (follows the wall)
 //              or 'flat' (straight panes, each at most 36 in).
-import { arcInfo, centerline, closest, dist, wallT, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
+import { isSpline, isCurved, splineFrame } from './curve.js';
+import { wallOutline, ringArea, arcInfo, centerline, closest, dist, wallT, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
 
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
 export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
@@ -24,6 +25,7 @@ const left = (d) => [-d[1], d[0]];
 // ---------- the wall as a measured path ----------
 // frame(w): exact length L and, at any distance s along it, the point p, the direction of travel t and the left normal n.
 export function frame(w) {
+  if (isSpline(w)) return splineFrame(w);
   const A = arcInfo(w), a = [w.x1, w.y1], b = [w.x2, w.y2];
   if (!A) {
     const L = dist(a, b), d = norm(sub(b, a));
@@ -40,12 +42,14 @@ export function frame(w) {
 }
 // exact points from s0 to s1 (arcs in steps of at most 4 degrees)
 export function subPath(F, s0, s1) {
+  if (F.spline) return facetPiece(F.P, s0, s1);
   if (!F.arc) return [F.at(s0).p, F.at(s1).p];
   const n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (4 * Math.PI / 180)));
   return Array.from({ length: n + 1 }, (_, i) => F.at(s0 + ((s1 - s0) * i) / n).p);
 }
 // the cut an opening makes: the band from s0 to s1, reaching k each side of the path, ends square to the wall
 function band(F, s0, s1, k) {
+  if (F.spline) return wallOutline(facetPiece(F.P, s0, s1), 2 * k).reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a));
   const n = F.arc ? Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (4 * Math.PI / 180))) : 1, L = [], R = [];
   const kIn = F.arc ? Math.min(k, F.arc.R * 0.98) : k;    // never past the centre of a tight curve
   for (let i = 0; i <= n; i++) {
@@ -151,7 +155,7 @@ export function openingGeom(s, o, kind) {
   const mid = F.at((s0 + s1) / 2), A = F.at(s0).p, B = F.at(s1).p;
   const g = { id: o.id, kind, wall: o.wall, s0, s1, width: o.width, valid, P: subPath(F, s0, s1), Pg: facetPiece(centerline(w), s0, s1), cut: band(F, s0, s1, t * 2), mid: mid.p, n: mid.n, t };
   // on a square wall the grid analysis also gets the old axis form: v (vertical), c (the line), lo..hi (along it)
-  const ax = !w.bulge && (w.x1 === w.x2 || w.y1 === w.y2);
+  const ax = !isCurved(w) && (w.x1 === w.x2 || w.y1 === w.y2);
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
   if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
     if (o.width * CELL_IN <= LEAF_MAX) doorShape(g, A, B, side);
@@ -165,7 +169,7 @@ export function openingGeom(s, o, kind) {
   else {
     g.sill = o.sill ?? DEF_SILL; g.head = o.head ?? DEF_HEAD; g.glaze = o.glaze || 'curved';
     // the glass: one pane following the wall, or straight panes from jamb to jamb
-    if (g.glaze === 'flat' || !F.arc) { const n = F.arc ? Math.max(1, Math.ceil(o.width / PANE_MAX - 1e-9)) : 1; const pts = Array.from({ length: n + 1 }, (_, i) => F.at(s0 + (o.width * i) / n).p); g.panes = pts.slice(1).map((p, i) => [pts[i], p]); }
+    if (g.glaze === 'flat' || !(F.arc || F.spline)) { const n = F.arc || F.spline ? Math.max(1, Math.ceil(o.width / PANE_MAX - 1e-9)) : 1; const pts = Array.from({ length: n + 1 }, (_, i) => F.at(s0 + (o.width * i) / n).p); g.panes = pts.slice(1).map((p, i) => [pts[i], p]); }
     else g.panes = [g.P];
   }
   return g;
@@ -215,7 +219,7 @@ export function tangentOptions(s, w) {
 // Two walls meeting end to end at p (wall a's end ea, wall b's end eb). Pull each end back by T along its wall and
 // join them with an arc tangent to both. Returns the ops (as a batch) or null if the walls are too short or curved.
 export function filletOps(s, aId, ea, bId, eb, T, id) {
-  const A = s.walls[aId], B = s.walls[bId]; if (!A || !B || A.bulge || B.bulge || T <= GEO_EPS) return null;
+  const A = s.walls[aId], B = s.walls[bId]; if (!A || !B || isCurved(A) || isCurved(B) || T <= GEO_EPS) return null;
   const pa = ea ? [A.x2, A.y2] : [A.x1, A.y1], qa = ea ? [A.x1, A.y1] : [A.x2, A.y2];
   const pb = eb ? [B.x2, B.y2] : [B.x1, B.y1], qb = eb ? [B.x1, B.y1] : [B.x2, B.y2];
   if (dist(pa, pb) > JOIN_EPS) return null;

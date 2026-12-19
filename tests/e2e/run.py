@@ -1348,6 +1348,87 @@ def tool09(app):
     return sl[0] > 600 and sl[1] == sl[2] and sl[0] - sl[1] > 250 and up == 1 and g == 0, f'slabs from the ground up {sl} sf; open rooms upstairs {up}, on the ground {g}', None
 
 
+# ---------- CV: a curve through points ----------
+def curve(app, pts, end='Enter'):
+    app.key('c')
+    for q in pts: app.click(*q)
+    if end: app.key(end)
+    app.key('v'); return [w for w in app.state()['walls'].values() if w.get('via')]
+
+
+PATHDEV = """(id, q) => Math.min(...__rg.A.geo.walls.get(id).P.map((p, i, P) => { if (!i) return 1e9; const a = P[i - 1], e = [p[0] - a[0], p[1] - a[1]], l = e[0] ** 2 + e[1] ** 2 || 1, u = Math.max(0, Math.min(1, ((q[0] - a[0]) * e[0] + (q[1] - a[1]) * e[1]) / l)); return Math.hypot(q[0] - a[0] - e[0] * u, q[1] - a[1] - e[1] * u); }))"""
+def off(app, wid, q): return app.p.evaluate(f'([id, q]) => ({PATHDEV})(id, q)', [wid, list(q)])
+KINK = """(id) => { const P = __rg.A.geo.walls.get(id).P; let m = 0; for (let i = 2; i < P.length; i++) { const a = Math.atan2(P[i-1][1]-P[i-2][1], P[i-1][0]-P[i-2][0]), b = Math.atan2(P[i][1]-P[i-1][1], P[i][0]-P[i-1][0]); m = Math.max(m, Math.abs(Math.atan2(Math.sin(b-a), Math.cos(b-a)))); } return m * 180 / Math.PI; }"""
+
+
+@test('CV01', 'Draw a wave through points (a garden wall)', 'One wall, one undo step; it runs through every click with no kink; Backspace takes a point back')
+def cv01(app):
+    pts = [(0, 20), (12, 12), (24, 24), (36, 12), (48, 20)]
+    app.reset([], scale=8); n0 = app.ev('__rg.project.branches ? Object.values(__rg.project.branches)[0].ops.length : 0')
+    app.key('c')
+    for q in pts[:3] + [(30, 40)]: app.click(*q)
+    app.key('Backspace')
+    for q in pts[3:]: app.click(*q)
+    app.key('Enter'); app.key('v'); W = [w for w in app.state()['walls'].values() if w['id'] != 'seed']; w = W[0]
+    d = max(off(app, w['id'], q) for q in pts) * 6; k = app.p.evaluate(KINK, w['id']); shot = app.shot('CV01_wave')
+    app.key('Meta+z'); left = len(app.state()['walls']) - 1; app.key('Meta+Shift+z'); back = app.state()['walls'].get(w['id']) == w
+    return len(W) == 1 and len(w['via']) == 3 and d < 0.01 and k <= 8 and left == 0 and back, f'{len(W)} wall through {len(w["via"]) + 2} points, {d:.3f} in off the clicks; largest turn between drawn facets {k:.1f} degrees (a step is at most 4, two meet at most at 8); one undo leaves {left} walls', shot
+
+
+@test('CV02', 'Close a loop (an atrium edge, a pool)', 'Smooth all the way round; it makes a room; the room opens the floor')
+def cv02(app):
+    app.reset(room(0, 0, 60, 40), scale=8); app.p.click('#lvAdd'); app.key('w'); app.p.click('[data-dk=guard]'); ws = curve(app, [(15, 20), (25, 10), (40, 12), (45, 22), (30, 30), (15, 20)], None)
+    w = ws[0]; seam = app.ev(f"(() => {{ const P = __rg.A.geo.walls.get('{w['id']}').P, n = P.length, a = [P[1][0]-P[0][0], P[1][1]-P[0][1]], b = [P[n-1][0]-P[n-2][0], P[n-1][1]-P[n-2][1]]; return Math.abs(Math.atan2(a[0]*b[1]-a[1]*b[0], a[0]*b[0]+a[1]*b[1])) * 180 / Math.PI; }})()")
+    s0 = app.ev('__rg.lv.slabArea(__rg.stack.slabs[1]) / 4'); card(app, 30, 20); app.p.click('#rmO'); r = app.ev('({ open: __rg.A.rooms.filter((r) => r.open).map((r) => r.area), slab: __rg.lv.slabArea(__rg.stack.slabs[1]) / 4, n: __rg.A.rooms.length })')
+    shot = app.shot('CV02_loop'); app.key('3'); app.p.wait_for_timeout(500); app.shot('CV02_loop_3d'); app.key('3')
+    return len(ws) == 1 and w['x1'] == w['x2'] and len(w['via']) == 4 and seam < 0.5 and r['n'] == 2 and abs(s0 - r['slab'] - r['open'][0]) < 12, f'one wall, {len(w["via"]) + 1} points, turn at the seam {seam:.2f} degrees; {r["n"]} rooms; slab {s0:.0f} to {r["slab"]:.0f} sf for an opening of {r["open"]} sf', shot
+
+
+@test('CV03', 'Reshape: drag, add and remove points (a reception desk)', 'The dragged point lands where dropped; the far end barely moves; add and remove both undo')
+def cv03(app):
+    app.reset([], scale=8); pts = [(0, 20), (12, 12), (24, 20), (36, 20), (48, 12), (60, 20), (72, 20)]; w = curve(app, pts)[0]; far = app.ev(f"__rg.A.geo.walls.get('{w['id']}').P.slice(-12)")
+    app.drag((12, 12), (12, 4)); w1 = app.state()['walls'][w['id']]; move = max(off(app, w['id'], q) for q in far) * 6
+    h = app.ev('__rg.ui.curvePts.filter((h) => h.add)[2].p'); app.drag(h, (h[0], h[1] + 6)); w2 = app.state()['walls'][w['id']]
+    app.p.mouse.dblclick(*app.scr(*w2['via'][0])); w3 = app.state()['walls'][w['id']]; doors = len(app.state()['doors'])
+    app.key('Meta+z'); same = app.state()['walls'][w['id']] == w2
+    return w1['via'][0] == [12, 4] and w1['via'][1:] == w['via'][1:] and move < 3 and len(w2['via']) == 6 and len(w3['via']) == 5 and doors == 0 and same, f'moved to {w1["via"][0]}; the last stretch moved {move:.2f} in; points {len(w["via"])}, added {len(w2["via"])}, removed {len(w3["via"])}; undo exact={same}', app.shot('CV03_reshape')
+
+
+@test('CV04', 'Run on smoothly between walls (a corridor that bends, a ramp edge)', 'Tangent at both walls; "Smooth" off makes a corner')
+def cv04(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 10, 'x2': 16, 'y2': 10}, {'t': 'addWall', 'id': 'b', 'x1': 50, 'y1': 30, 'x2': 66, 'y2': 30}], scale=8)
+    w = curve(app, [(16, 10), (30, 16), (38, 26), (50, 30)], None)[0]; P = app.ev(f"__rg.A.geo.walls.get('{w['id']}').P")
+    ang = lambda a, b: abs(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))); e = (ang(P[0], P[1]), ang(P[-2], P[-1])); shot = app.shot('CV04_smooth')
+    app.p.click('[data-smooth="0"]'); P = app.ev(f"__rg.A.geo.walls.get('{w['id']}').P"); c = ang(P[0], P[1])
+    return max(e) < 0.01 and c > 3, f'direction at the two ends {e[0]:.3f} and {e[1]:.3f} degrees off the walls; with Smooth off {c:.1f}', shot
+
+
+@test('CV05', 'Everything a wall does, on a curve (a school, a gallery)', 'Door, window, move, turn, mirror, copy, split, offset, trim, extend')
+def cv05(app):
+    pts = [(10, 20), (24, 12), (40, 24), (56, 14), (70, 20)]; app.reset([{'t': 'addWall', 'id': 'x', 'x1': 64, 'y1': 0, 'x2': 64, 'y2': 40}, {'t': 'addWall', 'id': 'far', 'x1': 90, 'y1': 0, 'x2': 90, 'y2': 60}], scale=8); w = curve(app, pts)[0]; i = w['id']
+    S = lambda: app.state(); sel = lambda: (app.key('Escape'), app.click(*app.ev(f"(() => {{ const P = __rg.A.geo.walls.get('{i}').P; return P[Math.floor(P.length * .42)]; }})()"))); out = {}
+    p = app.ev(f"(() => {{ const P = __rg.A.geo.walls.get('{i}').P; return P[Math.floor(P.length * .3)]; }})()"); app.p.mouse.dblclick(*app.scr(*p)); d = list(S()['doors'].values()); out['door'] = len(d) == 1 and d[0]['wall'] == i and app.ev('__rg.A.doors[0].valid')
+    shot = app.shot('CV05_door'); app.key('Meta+z')
+    sel(); app.key('m'); out['mirror'] = S()['walls'][i]['via'] != w['via'] and len(S()['walls'][i]['via']) == 3; app.key('Meta+z')
+    sel(); app.key('r'); q = S()['walls'][i]; out['turn'] = abs(math.dist((q['x1'], q['y1']), q['via'][0]) - math.dist((w['x1'], w['y1']), w['via'][0])) < 1e-5 and q['via'] != w['via']; app.key('Meta+z')
+    sel(); app.key('Meta+d'); c = [v for v in S()['walls'].values() if v.get('via') and v['id'] != i][0]; out['copy'] = [[a[0] - b[0], a[1] - b[1]] for a, b in zip(c['via'], w['via'])] == [[4, 4]] * 3; app.key('Meta+z')
+    P0 = app.ev(f"__rg.A.geo.walls.get('{i}').P"); sel(); app.p.click('#wSplit'); N = [v['id'] for v in S()['walls'].values() if v.get('via')]; dev = max(min(off(app, n, q) for n in N) for q in P0) * 6; out['split'] = len(N) == 2 and dev < 0.2; app.key('Meta+z')
+    sel(); app.p.click('#wOff'); app.p.keyboard.type("2'"); app.key('Enter'); o = [v for v in S()['walls'].values() if v.get('via') and v['id'] != i][0]; D = [off(app, o['id'], q) for q in P0]; out['offset'] = max(abs(v - 4) for v in D) < 0.06; app.key('Meta+z')
+    sel(); app.key('Shift+E'); t = S()['walls'][i]; out['trim'] = abs(t['x2'] - 64) < 0.01 and off(app, i, P0[len(P0) // 3]) * 6 < 0.2; app.key('Meta+z')
+    sel(); app.key('e'); t = S()['walls'][i]; out['extend'] = abs(t['x2'] - 90) < 0.01 and max(off(app, i, q) for q in P0) * 6 < 3; out['ext_dev_in'] = round(max(off(app, i, q) for q in P0) * 6, 2)
+    return all(v for k, v in out.items()) , f'{out}; split strays {dev:.3f} in', shot
+
+
+@test('CV06', 'A curved curtain wall and an undulating facade on repeated floors (an office, a hotel)', 'Glass follows the curve; linked floors carry it')
+def cv06(app):
+    app.reset(room(0, 10, 60, 50)[1:], scale=8); app.key('c'); app.p.click('[data-dk=curtain]')
+    for q in ((0, 10), (15, 4), (30, 12), (45, 4), (60, 10)): app.click(*q)
+    app.key('v'); r = app.ev('({ rooms: __rg.A.rooms.map((r) => Math.round(r.area)), glass: Math.round((__rg.A.wins || []).filter((g) => g.virtual).reduce((a, g) => a + g.areaSf, 0)) })'); app.click(30, 30)
+    app.p.fill('#repN', '3'); app.p.press('#repN', 'Tab'); app.p.click('#repGo'); n = app.ev('__rg.project.levelOrder.map((id) => Object.values(__rg.levelState(id).walls).filter((w) => w.via).length)')
+    app.key('3'); app.p.click('#bWhole'); app.p.wait_for_timeout(600); shot = app.shot('CV06_facade'); app.key('3')
+    return len(r['rooms']) == 1 and r['glass'] > 250 and n == [1] * 4, f'{r}; curved walls per level {n}', shot
+
+
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')
 def x01(app):
     out = []

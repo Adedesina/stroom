@@ -18,6 +18,7 @@
 //
 // Stored on the project: project.axes = { mode, a, o, ref, step, snap }. a: radians in plan space (x right, y down),
 // o: the origin in plan cells, step: the angle fan in degrees, snap: whether the angle fan is on.
+import { isCurved } from './curve.js';
 
 export const MODES = [
   { id: 'global', label: 'Global', hint: 'the plan’s own x and y' },
@@ -41,12 +42,12 @@ export function edgesOf(G, state) {
   const out = [];
   if (G?.lot?.P) { const P = G.lot.P; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5) out.push({ kind: 'lot', id: G.lot.id, i, a, b }); } }
   for (const pc of G?.parcels || []) { const P = pc.P; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5) out.push({ kind: 'parcel', id: pc.id, i, a, b }); } }
-  for (const w of Object.values(state?.walls || {})) if (!w.bulge && Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 0.5) out.push({ kind: 'wall', id: w.id, i: 0, a: [w.x1, w.y1], b: [w.x2, w.y2] });
+  for (const w of Object.values(state?.walls || {})) if (!isCurved(w) && Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 0.5) out.push({ kind: 'wall', id: w.id, i: 0, a: [w.x1, w.y1], b: [w.x2, w.y2] });
   return out;
 }
 function edgeOf(ref, G, state) {
   if (!ref) return null;
-  if (ref.kind === 'wall') { const w = state?.walls?.[ref.id]; return w && !w.bulge ? { ...ref, a: [w.x1, w.y1], b: [w.x2, w.y2] } : null; }
+  if (ref.kind === 'wall') { const w = state?.walls?.[ref.id]; return w && !isCurved(w) ? { ...ref, a: [w.x1, w.y1], b: [w.x2, w.y2] } : null; }
   const P = ref.kind === 'lot' ? (G?.lot?.id === ref.id ? G.lot.P : null) : G?.parcels?.find((x) => x.id === ref.id)?.P;
   if (!P || ref.i >= P.length) return null;
   return { ...ref, a: P[ref.i], b: P[(ref.i + 1) % P.length] };
@@ -65,7 +66,7 @@ export function nearestEdge(q, edges, tol) {
 export function mainDirection(state) {
   let sx = 0, sy = 0, any = false;
   for (const w of Object.values(state?.walls || {})) {
-    if (w.bulge) continue; const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 0.5) continue;
+    if (isCurved(w)) continue; const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 0.5) continue;
     const a = Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 4; sx += Math.cos(a) * L; sy += Math.sin(a) * L; any = true;
   }
   return any && Math.hypot(sx, sy) > 1e-9 ? Math.atan2(sy, sx) / 4 : null;

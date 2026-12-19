@@ -4,7 +4,7 @@ import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { overhangAt } from './levels.js';
@@ -152,6 +152,7 @@ export function analyze(s, opts = {}) {
       let ext = 0;
       for (const h of hostsAll) {
         if (h.id === w.id) continue;
+        const b = (h.box ||= boxOf(h.P)), k0 = h.t / 2 + 0.1; if (p[0] < b[0] - k0 || p[0] > b[2] + k0 || p[1] < b[1] - k0 || p[1] > b[3] + k0) continue;
         const c = closest(h.P, p); if (c.d > h.t / 2 + JOIN_EPS || c.d < 1e-9) continue;
         const a0 = h.P[c.seg], b0 = h.P[c.seg + 1], ev = [b0[0] - a0[0], b0[1] - a0[1]], den = d[0] * ev[1] - d[1] * ev[0]; if (Math.abs(den) < 1e-9) continue;
         const k = ((a0[0] - p[0]) * ev[1] - (a0[1] - p[1]) * ev[0]) / den;

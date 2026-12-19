@@ -4,6 +4,7 @@
 // the keyboard and the inspector, so every entity gets the same lifecycle (see docs/editor/RESULTS.md).
 import { rid } from './model.js';
 import { place } from './catalog.js';
+import { isSpline, isCurved, isLoop, knotsOf, splineFrame, pieceOf, offsetCurve, mapCurve } from './curve.js';
 import { centerline, dist, wallT, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS } from './walls.js';
 import { frame, placeOn } from './openings.js';
 
@@ -90,7 +91,7 @@ export function mirrorOp(s, ids, axis = 'x') {
 // spot along their own wall). Returns the op and the new ids, so the copies become the selection.
 export function duplicateOp(s, ids, dx = 4, dy = 4) {
   const P = parts(s, ids), ops = [], map = {}, out = [];
-  for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
+  for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
   for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (map[o.wall]) {
     const door = !!s.doors[o.id], nid = rid(door ? 'd' : 'n');
     ops.push(door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, sill: o.sill, head: o.head, glaze: o.glaze });
@@ -118,7 +119,7 @@ export function copyOf(s, ids) {
 }
 export function pasteOp(clip, at) {
   const dx = Math.round(at[0] - clip.cx), dy = Math.round(at[1] - clip.cy), ops = [], map = {}, out = [];
-  for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = w; ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
+  for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
   for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, sill: o.sill, head: o.head, glaze: o.glaze }); }
   for (const f of clip.furn) { const nid = rid('f'); out.push(nid); const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
   return { op: { t: 'batch', ops, label: 'Pasted' }, ids: out };
@@ -142,6 +143,7 @@ export function extendOp(s, id, mode = 'extend') {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
   const others = Object.values(s.walls).filter((o) => o.id !== id);
   const free = (p) => !others.some((o) => dist([o.x1, o.y1], p) < JOIN_EPS || dist([o.x2, o.y2], p) < JOIN_EPS || centerlineNear(o, p));
+  if (isSpline(w)) return extendCurve(s, w, others, free, mode);
   const hitsPts = [];
   const C = arcInfo(w);
   for (const o of others) hitsPts.push(...(C ? circleHits(C.ctr, C.R, o) : lineHits([w.x1, w.y1], [w.x2, w.y2], o)));
@@ -189,6 +191,28 @@ export function extendOp(s, id, mode = 'extend') {
   if (!Object.keys(set).length) return { error: mode === 'extend' ? 'No wall ahead of a free end to extend to' : 'No free end runs past a wall to trim' };
   return { op: { t: 'editWall', id, set, label: (mode === 'extend' ? 'Extended a ' : 'Trimmed a ') + (C ? 'curved wall' : 'wall') } };
 }
+// The same for a curve through points: it is cut where it crosses, and it runs on straight ahead from its end.
+function extendCurve(s, w, others, free, mode) {
+  if (isLoop(w)) return { error: 'A closed loop has no free end' };
+  const F = splineFrame(w), ends = [0, 1].map((e) => free(e ? [w.x2, w.y2] : [w.x1, w.y1])), label = mode === 'extend' ? 'Extended a curve' : 'Trimmed a curve';
+  if (mode === 'trim') {
+    const hits = []; for (const o of others) { const Q = centerline(o); for (let i = 1; i < F.P.length; i++) for (let k = 1; k < Q.length; k++) { const u = segHit(F.P[i - 1], F.P[i], Q[k - 1], Q[k]); if (u != null) hits.push(F.S[i - 1] + u * (F.S[i] - F.S[i - 1])); } }
+    const inside = hits.filter((h) => h > 0.02 && h < F.L - 0.02).sort((a, b) => a - b), to = [ends[0] ? inside[0] ?? null : null, ends[1] ? inside[inside.length - 1] ?? null : null];
+    keepShorterTrim(to, 0, F.L, mode); if (to[0] == null && to[1] == null) return { error: 'No free end runs past a wall to trim' };
+    return { op: { t: 'editWall', id: w.id, set: pieceOf(w, to[0] ?? 0, to[1] ?? F.L), label } };
+  }
+  const K = knotsOf(w).map((q) => [...q]), set = { tan: [F.at(0).t, F.at(F.L).t] }; let any = false;
+  for (const e of [0, 1]) {
+    if (!ends[e]) continue; const f = F.at(e ? F.L : 0), d = e ? f.t : [-f.t[0], -f.t[1]], far = [f.p[0] + d[0] * 1e4, f.p[1] + d[1] * 1e4]; let best = Infinity;
+    for (const o of others) { const Q = centerline(o); for (let k = 1; k < Q.length; k++) { const u = segHit(f.p, far, Q[k - 1], Q[k]); if (u != null && u * 1e4 > GEO_EPS) best = Math.min(best, u * 1e4); } }
+    if (!isFinite(best)) continue; any = true; const at = (k) => [tidy(f.p[0] + d[0] * k), tidy(f.p[1] + d[1] * k)];
+    if (e) K.push(at(best / 2), at(best)); else K.unshift(at(best), at(best / 2));
+  }
+  if (!any) return { error: 'No wall ahead of a free end to extend to' };
+  const n = K.length - 1; return { op: { t: 'editWall', id: w.id, set: { ...set, x1: K[0][0], y1: K[0][1], via: K.slice(1, n), x2: K[n][0], y2: K[n][1] }, label } };
+}
+// how far along a-b (0 to 1) it meets c-d, or null
+function segHit(a, b, c, d) { const r = sub(b, a), q = sub(d, c), den = cross(r, q); if (Math.abs(den) < 1e-12) return null; const u = cross(sub(c, a), q) / den, v = cross(sub(c, a), r) / den; return u >= -1e-9 && u <= 1 + 1e-9 && v >= -1e-9 && v <= 1 + 1e-9 ? u : null; }
 // Trim with both ends free and one crossing between them would cut both ends back to the same point (nothing left):
 // trim only the end that runs past it by less, as a drafter trims the short stub.
 function keepShorterTrim(to, lo, hi, mode) {
@@ -198,6 +222,7 @@ function keepShorterTrim(to, lo, hi, mode) {
 // where the infinite line through a and b meets wall o's path (a segment or an arc)
 function lineHits(a, b, o) {
   const d = unit(sub(b, a)), C = arcInfo(o), out = [];
+  if (isSpline(o)) { const Q = centerline(o); for (let k = 1; k < Q.length; k++) out.push(...lineHits(a, b, { x1: Q[k - 1][0], y1: Q[k - 1][1], x2: Q[k][0], y2: Q[k][1] })); return out; }
   if (!C) {
     const p = [o.x1, o.y1], sg = sub([o.x2, o.y2], p), den = cross(d, sg); if (Math.abs(den) < 1e-12) return out;
     const u = cross(sub(p, a), d) / den; if (u >= -1e-9 && u <= 1 + 1e-9) out.push([p[0] + sg[0] * u, p[1] + sg[1] * u]);
@@ -209,6 +234,7 @@ function lineHits(a, b, o) {
 }
 // where the circle (ctr, R) meets wall o's path
 function circleHits(ctr, R, o) {
+  if (isSpline(o)) { const Q = centerline(o), all = []; for (let k = 1; k < Q.length; k++) all.push(...circleHits(ctr, R, { x1: Q[k - 1][0], y1: Q[k - 1][1], x2: Q[k][0], y2: Q[k][1] })); return all; }
   const C = arcInfo(o), out = [];
   if (!C) {
     const a = [o.x1, o.y1], b = [o.x2, o.y2], L = dist(a, b); if (L < 1e-9) return out;
@@ -231,6 +257,7 @@ export function offsetOp(s, id, d) {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
   if (Math.abs(d) < GEO_EPS) return { error: 'Give a distance' };
   const nid = rid('w'), { id: _, lock, hide, join, ...rest } = structuredClone(w);
+  if (isSpline(w)) { const c = offsetCurve(w, d); if (!c) return { error: 'Too far: the curve bends too tightly for a copy there' }; delete rest.tan; return { op: { t: 'addWall', id: nid, ...rest, ...c, label: 'Offset a curve' }, ids: [nid] }; }
   const A = arcInfo(w);
   if (!A) { const n = unit([-(w.y2 - w.y1), w.x2 - w.x1]); return { op: { t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + n[0] * d), y1: tidy(w.y1 + n[1] * d), x2: tidy(w.x2 + n[0] * d), y2: tidy(w.y2 + n[1] * d), label: 'Offset a wall' }, ids: [nid] }; }
   // a curve: the same centre and sweep, the radius changed (the left side of a curve bowing left is its outside)
@@ -243,7 +270,7 @@ export function offsetOp(s, id, d) {
 export function thickOp(s, id, inches, keep = 'center') {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
   const min = w.kind === 'glass' ? 0.25 : 1, t = Math.max(min, Math.min(24, inches)), set = { thick: t };
-  if (keep !== 'center' && !w.bulge) {
+  if (keep !== 'center' && !isCurved(w)) {
     const dT = (t - (w.thick ?? 4.5)) / CELL_IN / 2, n = unit([-(w.y2 - w.y1), w.x2 - w.x1]), k = keep === 'left' ? -dT : dT;
     Object.assign(set, { x1: tidy(w.x1 + n[0] * k), y1: tidy(w.y1 + n[1] * k), x2: tidy(w.x2 + n[0] * k), y2: tidy(w.y2 + n[1] * k) });
   }
@@ -252,7 +279,7 @@ export function thickOp(s, id, inches, keep = 'center') {
 // an exact length (inches) and/or angle (degrees anticlockwise from east), the start kept
 export function lengthAngleOp(s, id, { inches = null, angle = null }) {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
-  if (w.bulge) return { error: 'Set the length of a straight wall; curve it after' };
+  if (isCurved(w)) return { error: 'Set the length of a straight wall; curve it after' };
   const a = [w.x1, w.y1], v = sub([w.x2, w.y2], a), L = inches != null ? inches / CELL_IN : Math.hypot(v[0], v[1]);
   if (L < 0.5) return { error: 'A wall needs to be at least 3 in long' };
   const ang = angle != null ? (-angle * Math.PI) / 180 : Math.atan2(v[1], v[0]);
@@ -266,7 +293,7 @@ export function alignToWallOp(s, A, id) {
   const P = place(f), c = [P.cx, P.cy];
   let best = null;
   for (const w of Object.values(s.walls)) {
-    if (w.bulge) continue;
+    if (isCurved(w)) continue;
     const a = [w.x1, w.y1], ab = sub([w.x2, w.y2], a), L2 = dot(ab, ab); if (L2 < 1e-9) continue;
     const t = Math.max(0, Math.min(1, dot(sub(c, a), ab) / L2)), q = [a[0] + ab[0] * t, a[1] + ab[1] * t], d = dist(c, q);
     const dir = unit(ab); if (Math.abs(dir[0]) > 1e-6 && Math.abs(dir[1]) > 1e-6) continue;    // furniture turns in quarter turns: square walls only

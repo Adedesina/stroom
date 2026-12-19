@@ -18,6 +18,7 @@ import { stairPlan, stairDefaults, stairSummary, SHAPES as STAIR_SHAPES } from '
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
+import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
@@ -273,7 +274,7 @@ function chooseMode(mode) {
     if (!ref) { toast('There is no lot line yet: find a site first, or pick any line'); return; }
     return setAxes({ mode, ref }, 'Axes along the lot line (the longest unless you pick another): the plan did not move');
   }
-  if (mode === 'building') return setAxes({ mode, ref: null }, Object.values(state.walls).some((w) => !w.bulge) ? 'Axes along the main direction of the walls' : 'No straight walls yet: the axes stay where they were');
+  if (mode === 'building') return setAxes({ mode, ref: null }, Object.values(state.walls).some((w) => !isCurved(w)) ? 'Axes along the main direction of the walls' : 'No straight walls yet: the axes stay where they were');
   if (mode === 'custom') { const cs = ui.cs; return setAxes({ mode, ref: null, a: cs.a, o: cs.o }, 'Custom axes: type an angle, or pick two points'); }
   setAxes({ mode, ref: null });
 }
@@ -370,7 +371,7 @@ function paint() {
   ui.attrAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 40, (tc ? tc.getBoundingClientRect().bottom : 76) + 12];
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118];
   if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();
-  const c = current(); draw(cv, view, c.s, c.A, ui); tintBars(c.A); }
+  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); tintBars(c.A); }
 
 // ---------- the rotate grip ----------
 // A small circle above the selection: drag it to turn the selection about its middle, with a live preview. The turn
@@ -391,10 +392,10 @@ function turnSnap(d, raw) {
   if (d.furnOnly) return { deg: Math.round(raw / 90) * 90, label: 'quarter turns' };
   const near = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   // square or parallel to a wall that is not turning (a selected straight wall lined up with it)
-  const mine = d.ids.map((id) => state.walls[id]).filter((w) => w && !w.bulge).slice(0, 20);
+  const mine = d.ids.map((id) => state.walls[id]).filter((w) => w && !isCurved(w)).slice(0, 20);
   let best = null;
   if (mine.length) for (const o of Object.values(state.walls)) {
-    if (o.bulge || d.ids.includes(o.id)) continue;
+    if (isCurved(o) || d.ids.includes(o.id)) continue;
     for (const w of mine) for (let k = -4; k <= 4; k++) {
       const t = wallAngle(o) - wallAngle(w) + k * 90, e = near(t, raw);
       if (e < 2.5 && (!best || e < best.e)) best = { e, deg: ((t + 540) % 360) - 180, label: k % 2 ? 'square to a wall' : 'parallel to a wall' };
@@ -534,10 +535,18 @@ function hitHandle(p) {
     const P = centerline(w);
     if (dist(q, P[0]) < tol) return { kind: 'end', id: w.id, end: 0 };
     if (dist(q, P[P.length - 1]) < tol) return { kind: 'end', id: w.id, end: 1 };
-    if (dist(q, pointAt(P, 0.5)) < tol) return { kind: 'mid', id: w.id };
+    if (isSpline(w)) { const h = curveHandles(w).find((h) => dist(q, h.p) < tol); if (h) return { kind: 'via', id: w.id, i: h.i, add: h.add }; }
+    else if (dist(q, pointAt(P, 0.5)) < tol) return { kind: 'mid', id: w.id };
   }
   const e = wallEndAt(q, tol); if (e) return { kind: 'end', ...e };
   return null;
+}
+// the points a curve runs through, and between each two a small one to pull out a new point (hidden when too close to grab)
+function curveHandles(w) {
+  const c = splineOf(w), n = c.at.length - 1, F = splineFrame(w), out = [], gap = 16 / view.scale;
+  for (let i = 1; i < n; i++) out.push({ p: c.P[c.at[i]], i: i - 1 });
+  for (let i = 0; i < n; i++) { const a = c.S[c.at[i]], b = c.S[c.at[i + 1]]; if (b - a > gap * 2) out.push({ p: F.at((a + b) / 2).p, i, add: true }); }
+  return out;
 }
 function wallEndAt(q, tol) {
   let best = null;
@@ -608,12 +617,12 @@ function resizeOpening(kind, id, width) {
 // ---------- round a corner ----------
 // For the selected straight wall: a handle inside each corner it makes with another straight wall (an L).
 function roundHandles() {
-  const w = ui.sel && state.walls[ui.sel]; if (!w || w.bulge) return [];
+  const w = ui.sel && state.walls[ui.sel]; if (!w || isCurved(w)) return [];
   const out = [];
   for (const e of [0, 1]) {
     const p = e ? [w.x2, w.y2] : [w.x1, w.y1], q = e ? [w.x1, w.y1] : [w.x2, w.y2];
     const ends = [];
-    for (const o of Object.values(state.walls)) if (o.id !== w.id && !o.bulge) for (const oe of [0, 1]) if (dist(oe ? [o.x2, o.y2] : [o.x1, o.y1], p) < JOIN_EPS) ends.push({ o, oe });
+    for (const o of Object.values(state.walls)) if (o.id !== w.id && !isCurved(o)) for (const oe of [0, 1]) if (dist(oe ? [o.x2, o.y2] : [o.x1, o.y1], p) < JOIN_EPS) ends.push({ o, oe });
     if (ends.length !== 1) continue;    // only a plain corner of two walls
     const { o, oe } = ends[0], qo = oe ? [o.x1, o.y1] : [o.x2, o.y2];
     const ua = unit(sub2(q, p)), ub = unit(sub2(qo, p)), c = ua[0] * ub[0] + ua[1] * ub[1];
@@ -631,6 +640,7 @@ const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], unit = (v) => { const l = Mat
 //   drag:<what> (moving an end, a wall, an opening, furniture, a selection, a handle) · pan · pinch (two fingers)
 // Rules: the select tool never draws; pressing a handle edits it and starts nothing else; Esc cancels whatever is not
 // committed and puts the model back; Enter applies a typed number; keys typed into a field never reach the plan.
+const DRAWS = new Set(['wall', 'arc', 'curve']);
 let drag = null, spaceDown = false, altDown = false, lockDir = null, chain = null;   // chain: click-click drawing { a, into, lastLen }
 let lastPointerType = 'mouse';
 const touches = new Map();      // active touch pointers, for pinch and two-finger pan
@@ -648,7 +658,8 @@ function cursorFor() {
 // Neighbours' parcel lines pull on the pointer only when the view is close enough to tell them apart (the snap reach is
 // 2 ft or less on the ground). Zoomed out over a whole block they would drag every click onto someone else's corner.
 const snapLines = () => (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines);
-function snapPoint(p, from = null, { free = false, skip = null, skipPt = null } = {}) {
+function snapPoint(p, from = null, { free = false, skip = null, skipPt = null, also = null } = {}) {
+  if (also && !altDown) for (const q of also) if (dist(q, [p.x, p.y]) < SNAP_PX / view.scale) return { x: q[0], y: q[1], kind: 'end', label: 'First point' };
   return infer(p, { geo: A.geo.walls, walls: state.walls, scale: view.scale, from, refs: ui.refs || [], lastLen: chain?.lastLen ?? null,
     skip, skipPt, free: free || altDown, lock: lockDir && from ? { d: lockDir } : null, touch: lastPointerType === 'touch',
     cs: ui.cs, lines: snapLines(), lineDirs: lineDirs(), dirPick: from ? ui.dirPick || 0 : 0 });
@@ -794,7 +805,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (L().head < hist.branch(L()).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
   if (ui.tool === 'stair') { stairClick(p); return; }
-  if (ui.tool === 'wall' || ui.tool === 'arc') {
+  if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
     const a = snapPoint(p); ui.snap = a; acquire([a.x, a.y]);
     drag = { mode: 'wallDraw', start, a: [a.x, a.y], into: travelInto([a.x, a.y]), id: rid('w') }; setState('drawing'); paint(); return;
@@ -810,7 +821,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (hd) {
     if (locked(state, hd.id)) { selectIds([hd.id]); toast('The wall is locked. Press L to unlock it.'); return; }
     if (ui.sel !== hd.id) selectIds([hd.id]);
-    drag = { mode: hd.kind === 'mid' ? 'mid' : 'end', end: hd.end, id: hd.id, start }; setState('drag:' + drag.mode); return;
+    drag = { mode: hd.kind === 'end' ? 'end' : hd.kind, end: hd.end, i: hd.i, add: hd.add, id: hd.id, start }; setState('drag:' + drag.mode); return;
   }
   const list = pickAll(p);
   // Tab cycles through what is under the pointer; a press in the same spot keeps the cycled choice
@@ -837,14 +848,14 @@ cv.addEventListener('pointerdown', (e) => {
 // what pressing here would do, shown next to the cursor before you press
 function hoverHint(p) {
   const q = [p.x, p.y];
-  if (ui.tool === 'wall' || ui.tool === 'arc') {
+  if (DRAWS.has(ui.tool)) {
     if (chain) return null;
     const e = wallEndAt(q, SNAP_PX / view.scale);
-    return e ? { x: p.x, y: p.y, text: ui.tool === 'arc' ? 'draw from here · tangent' : 'draw from here' } : null;
+    return e ? { x: p.x, y: p.y, text: ui.tool !== 'wall' ? 'draw from here · tangent' : 'draw from here' } : null;
   }
   if (ui.grip && dist([p.x, p.y], ui.grip.at) < 10 / view.scale) return { x: p.x, y: p.y, text: ui.grip.furnOnly ? 'drag to turn · quarter turns' : 'drag to turn · 15° steps, walls · Alt free' };
   const hd = hitHandle(p);
-  if (hd) return { x: p.x, y: p.y, text: hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
+  if (hd) return { x: p.x, y: p.y, text: hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.kind === 'via' ? (hd.add ? 'drag to add a point' : 'drag to reshape · double-click to remove') : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
   const list = pickAll(p), top = list[0];
   ui.hoverId = top?.id || null;
   if (top) {
@@ -889,7 +900,7 @@ cv.addEventListener('pointermove', (e) => {
     const p = toCell(e), h = ui.in3d ? null : hoverHint(p), was = ui.hover;
     ui.hover = h; if (!chain) setState(h ? 'hover' : 'idle'); cv.style.cursor = cursorFor();
     if (chain) { chainPreview(e); return; }
-    if (ui.tool === 'wall' || ui.tool === 'arc') { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
+    if (DRAWS.has(ui.tool)) { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
     if (ui.tool === 'stair') { stairHover(p); return; }
     if (h || was) paint();
     return;
@@ -965,8 +976,13 @@ cv.addEventListener('pointermove', (e) => {
   if (drag.mode === 'end') {
     const w = state.walls[drag.id], other = drag.end ? [w.x1, w.y1] : [w.x2, w.y2], own = drag.end ? [w.x2, w.y2] : [w.x1, w.y1];
     const b = snapPoint(p, other, { skip: drag.id, skipPt: own }); ui.snap = b;
-    drag.op = { t: 'editWall', id: drag.id, set: drag.end ? { x2: b.x, y2: b.y } : { x1: b.x, y1: b.y }, label: 'Moved a wall end' };
+    drag.op = { t: 'editWall', id: drag.id, set: isLoop(w) ? { x1: b.x, y1: b.y, x2: b.x, y2: b.y } : drag.end ? { x2: b.x, y2: b.y } : { x1: b.x, y1: b.y }, label: 'Moved a wall end' };
     previewOp(drag.op); return;
+  }
+  if (drag.mode === 'via') {     // one point of a curve: the others stay where they are
+    const w = state.walls[drag.id], via = w.via.map((q) => [...q]), b = snapPoint(p, null, { skip: drag.id }); ui.snap = b; ui.hover = null;
+    if (drag.add) via.splice(drag.i, 0, [b.x, b.y]); else via[drag.i] = [b.x, b.y];
+    drag.op = { t: 'editWall', id: drag.id, set: { via }, label: drag.add ? 'Added a point to a curve' : 'Reshaped a curve' }; previewOp(drag.op); return;
   }
   if (drag.mode === 'mid') {
     const w = state.walls[drag.id], a = [w.x1, w.y1], b = [w.x2, w.y2], L = dist(a, b), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [-d[1], d[0]];
@@ -995,14 +1011,51 @@ cv.addEventListener('pointermove', (e) => {
 });
 // click-click drawing: the next wall follows the pointer from where the last one ended
 function chainPreview(e) {
-  const b = snapPoint(toCell(e), chain.a); ui.snap = b; noteHover(b);
+  // a curve's points land where they are put: the grid, walls and corners still catch them, straight-line angles do not
+  const b = snapPoint(toCell(e), chain.pts && !lockDir ? null : chain.a, chain.pts?.length > 2 ? { also: [chain.first] } : {}); ui.snap = b; noteHover(b);
+  if (chain.pts) {
+    const near = dist(chain.a, [b.x, b.y]) < Math.max(0.25, 5 / view.scale), c = curveOp(near ? null : [b.x, b.y], b.kind); chain.op = near ? null : c?.op || null; chain.snap = b;
+    if (c?.note) ui.snap = { ...b, label: (b.label ? b.label + ' · ' : '') + c.note };
+    if (c) previewOp(c.op); else { preview = null; paint(); } return;
+  }
   if (dist(chain.a, [b.x, b.y]) < 1) { preview = null; chain.op = null; paint(); return; }
   const nw = newWallOp(chain.id, chain.a, [b.x, b.y], ui.tool === 'arc', chain.into);
   chain.op = nw.op; chain.snap = b;
   if (nw.tangent) ui.snap = { ...b, label: (b.label ? b.label + ' · ' : '') + 'tangent' };
   previewOp(chain.op);
 }
-function endChain() { ui.dirPick = 0; chain = null; ui.chain = null; preview = null; ui.snap = null; ui.refs = null; ui.numeric = null; lockDir = null; setState('idle'); recompute({ keepForks: true }); }
+// The curve tool: every click is a point the curve runs through, and the whole curve is one wall, committed when it ends.
+// It leaves and arrives smoothly where it meets the end of a wall that lies roughly ahead; at a sharper angle it makes a
+// corner. Back on its first point it closes into a loop.
+function curveOp(to, kind) {
+  const Q = [...chain.pts, ...(to ? [to] : [])], n = Q.length - 1; if (n < 1) return null;
+  const op = { t: 'addWall', id: chain.id, x1: Q[0][0], y1: Q[0][1], x2: Q[n][0], y2: Q[n][1], ...WALL_KINDS[ui.wallKind || 'wall'].set };
+  const loop = n > 2 && dist(Q[0], Q[n]) < JOIN_EPS; if (loop) { op.x2 = op.x1; op.y2 = op.y1; }
+  if (n > 1) op.via = Q.slice(1, n); if (loop) return { op, note: 'close the loop' };
+  const from = chain.into, ahead = (t, d) => t && t[0] * d[0] + t[1] * d[1] > 0.5;      // within 60 degrees
+  const back = to && kind === 'end' ? travelInto(to)?.map((v) => -v) : null, tan = [null, null];
+  if (n === 1) {      // two points: straight, or the arc that leaves smoothly
+    const k = ahead(from, unit(sub2(Q[1], Q[0]))) ? tangentBulge(Q[0], Q[1], from) : null; if (k != null && Math.abs(k) > 0.05) return { op: { ...op, bulge: Math.round(k * 1e4) / 1e4 }, note: 'tangent' }; return { op };
+  }
+  const c = splineOf(op); if (ahead(from, c.T[0])) tan[0] = from; if (ahead(back, c.T[c.T.length - 1])) tan[1] = back;
+  if (tan[0] || tan[1]) op.tan = tan; return { op, note: tan[1] ? 'tangent' : '' };
+}
+function curveClick(b, kind) {
+  const closed = chain.pts.length > 2 && dist(b, chain.first) < JOIN_EPS;
+  if (closed || kind === 'end' || kind === 'on' || kind === 'perp') { const c = curveOp(b, kind); finishCurve(c.op); return; }
+  chain.lastLen = dist(chain.a, b); chain.pts.push(b); chain.a = b; ui.chain = b; ui.chainPts = chain.pts; ui.dirPick = 0; acquire(b); setState('chain'); paint();
+}
+function curveBack() {      // take the last point back
+  if (chain.pts.length < 2) { endChain(); return; }
+  chain.pts.pop(); chain.a = chain.pts[chain.pts.length - 1]; ui.chain = chain.a; if (lastMove) chainPreview(lastMove); else paint();
+}
+function finishCurve(op) {
+  if (chain) chain.pts = null;
+  endChain(); if (!op) return; ui.selSet.clear(); ui.selSet.add(op.id); commit(op);
+}
+function endChain() {
+  if (chain?.pts?.length > 1) { const c = curveOp(null); chain.pts = null; finishCurve(c.op); return; }      // the points clicked so far stay
+  ui.chainPts = null;  ui.dirPick = 0; chain = null; ui.chain = null; preview = null; ui.snap = null; ui.refs = null; ui.numeric = null; lockDir = null; setState('idle'); recompute({ keepForks: true }); }
 // commit one wall of the chain ending at b; close the chain if it landed on a wall or back at its start
 function chainCommit(op, snapKind) {
   const b = [op.x2, op.y2]; ui.dirPick = 0;
@@ -1021,9 +1074,12 @@ cv.addEventListener('pointerup', (e) => {
   if (d.mode === 'wallDraw') {
     const clicked = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) <= 4;
     if (clicked) {   // a click (no drag) starts a chain: each click ends one wall and starts the next; Esc, a double-click or a right-click ends it
-      preview = null; chain = { a: d.a, into: d.into, id: rid('w'), first: d.a }; ui.chain = d.a; setState('chain'); paint(); return;
+      preview = null; chain = { a: d.a, into: d.into, id: rid('w'), first: d.a, ...(ui.tool === 'curve' ? { pts: [d.a] } : {}) }; ui.chain = d.a; ui.chainPts = chain.pts || null; setState('chain'); paint(); return;
     }
     preview = null; ui.snap = null; ui.refs = null;
+    if (d.op && ui.tool === 'curve') {      // dragged with the curve tool: its first two points
+      const b = [d.op.x2, d.op.y2]; chain = { a: b, into: d.into, id: rid('w'), first: d.a, pts: [d.a, b] }; ui.chain = b; ui.chainPts = chain.pts; setState('chain'); paint(); return;
+    }
     if (d.op) { ui.selSet.clear(); ui.selSet.add(d.op.id); commit(d.op); } else paint();
     return;
   }
@@ -1031,6 +1087,7 @@ cv.addEventListener('pointerup', (e) => {
     if (!chain) return;
     chainPreview(e);      // the wall ends where you clicked, not where the pointer last hovered
     if (!chain.op) return;
+    if (chain.pts) { curveClick([chain.snap.x, chain.snap.y], chain.snap.kind); return; }
     chainCommit(chain.op, chain.snap?.kind);
     return;
   }
@@ -1042,7 +1099,7 @@ cv.addEventListener('pointerup', (e) => {
   }
   if (d.mode === 'rotate') { preview = null; ui.turn = null; ui.hover = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'moveSel') { preview = null; ui.snap = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
-  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'translate' || d.mode === 'round') {
+  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'via' || d.mode === 'translate' || d.mode === 'round') {
     preview = null; ui.snap = null; ui.hover = null;
     if (d.moved && d.op) { if (d.mode === 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } commit(d.op); } else { if (d.id && d.mode !== 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } recompute({ keepForks: true }); }
     return;
@@ -1065,7 +1122,12 @@ function cancelDrag() {
 cv.addEventListener('dblclick', (e) => {
   if (chain) { endChain(); return; }
   if (ui.tool !== 'select') return;
-  const p = toCell(e), top = pickAll(p)[0]; if (!top || top.kind !== 'wall') return;
+  const p = toCell(e), hd = hitHandle(p);
+  if (hd?.kind === 'via') {      // a point of a curve: a double-click takes it out
+    const w = state.walls[hd.id]; if (hd.add || locked(state, hd.id)) return; if (isLoop(w) && w.via.length < 3) { toast('A loop needs at least three points'); return; }
+    commit({ t: 'editWall', id: hd.id, set: { via: w.via.filter((_, i) => i !== hd.i) }, label: 'Removed a point from a curve' }); return;
+  }
+  const top = pickAll(p)[0]; if (!top || top.kind !== 'wall') return;
   if (locked(state, top.id)) { toast('The wall is locked'); return; }
   const w = state.walls[top.id];
   addOpening(e.altKey ? 'window' : 'door', w.id, frame(w).along([p.x, p.y]));
@@ -1189,6 +1251,7 @@ function applyNumeric() {
   if (kind === 'Length') {
     const from = chain ? chain.a : drag.a, toward = ui.snap ? [ui.snap.x, ui.snap.y] : [from[0] + 1, from[1]];
     const b = atLength(from, toward, v.inches, v.angle, ui.cs);
+    if (chain?.pts) { curveClick(b, 'typed'); return; }
     if (chain) { const nw = newWallOp(chain.id, chain.a, b, ui.tool === 'arc', chain.into); chainCommit(nw.op, 'typed'); return; }
     const nw = newWallOp(drag.id, drag.a, b, ui.tool === 'arc', drag.into); drag = null; preview = null; ui.snap = null; ui.refs = null; setState('idle');
     ui.selSet.clear(); ui.selSet.add(nw.op.id); commit(nw.op); return;
@@ -1214,7 +1277,7 @@ window.addEventListener('keydown', (e) => {
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
-  if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; doUndo(); return; }
+  if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } doUndo(); return; }
   if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn)].filter((id) => !entity(id).hide)); return; }
   if (mod && k === 'd') { e.preventDefault(); run(duplicateOp(state, selIds())); return; }
   if (mod && k === 'c') { const c = copyOf(state, selIds()); if (c) { clip = c; toast(`Copied ${what(state, selIds())}`); } return; }
@@ -1238,6 +1301,7 @@ window.addEventListener('keydown', (e) => {
     ui.cycle = null; selectIds([]); return;
   }
   if (e.key === 'Enter' && chain) { endChain(); return; }
+  if (e.key === 'Backspace' && chain?.pts) { e.preventDefault(); curveBack(); return; }
   if (e.key === 'Tab' && chain && ui.snap?.alt > 1) {   // while drawing: the next of several directions a hair apart
     e.preventDefault(); ui.dirPick = (ui.dirPick || 0) + 1; if (lastMove) chainPreview(lastMove); return;
   }
@@ -1249,6 +1313,7 @@ window.addEventListener('keydown', (e) => {
   if (k === 'v') setTool('select');
   if (k === 'w') setTool('wall');
   if (k === 'a') setTool('arc');
+  if (k === 'c') setTool('curve');
   if (k === 't' && !mod) setTool('stair');
   if (e.key === 'Delete' || e.key === 'Backspace') delSelected();
   if (k === 'r') rotateSelected(e.shiftKey ? -1 : 1);
@@ -1331,6 +1396,7 @@ function doUndo() { hist.undo(L()); preview = null; recompute(); }
 function doRedo() { if (hist.redo(L())) { preview = null; recompute(); } else toast('Nothing to redo'); }
 function setTool(t) {
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
+  if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
   if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
   ui.tool = t; ui.snap = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
@@ -1363,7 +1429,7 @@ function renderPanel() {
   const id = ui.sel;
   if (ui.selSet.size > 1) { multiPanel(el); return; }
   if (id && state.walls[id] && !isAxis(state.walls[id])) { el.innerHTML = wallProps(id) + `<div class="row"><button id="bDoor">Add door</button><button id="bWin">Add window</button><button id="bDelW">Delete</button></div>
-      <p class="hint">Drag the wall to move it, its ends to stretch or turn it, the diamond to curve it (it snaps tangent to a joined wall). Drag the small circle in a corner to round it. Joined walls follow.</p>`;
+      <p class="hint">Drag the wall to move it, its ends to stretch or turn it, ${isSpline(state.walls[id]) ? 'a round point to reshape it' : 'the diamond to curve it'} (it snaps tangent to a joined wall). Drag the small circle in a corner to round it. Joined walls follow.</p>`;
     wireWallProps(id); $('bDelW').onclick = delSelected; $('bDoor').onclick = () => addOpening('door', id); $('bWin').onclick = () => addOpening('window', id); return; }
   if (id && state.walls[id]) {
     const w = state.walls[id], r = wallRange(w), len = (r.hi - r.lo) * 6;
@@ -1398,7 +1464,7 @@ function renderPanel() {
   }
   if (id && state.doors[id]) {
     const d = state.doors[id], g = A.doors.find((x) => x.id === id), w = state.walls[d.wall], wIn = Math.round(d.width * CELL_IN);
-    el.innerHTML = `<h3>Door · ${wIn} in${w && w.bulge ? ' · in a curved wall' : w && !isAxis(w) ? ' · in an angled wall' : ''}</h3>
+    el.innerHTML = `<h3>Door · ${wIn} in${w && isCurved(w) ? ' · in a curved wall' : w && !isAxis(w) ? ' · in an angled wall' : ''}</h3>
       ${g && !g.valid ? '<ul><li class="hard">It runs into a wall that joins this one, or off the end. Drag it clear.</li></ul>' : ''}
       <div class="row"><button id="bSw">Flip swing</button><button id="bHi">Flip hinge</button></div>
       ${openExtra(id, 'door')}
@@ -1412,7 +1478,7 @@ function renderPanel() {
     return;
   }
   if (id && state.wins[id]) {
-    const o = state.wins[id], g = (A.wins || []).find((x) => x.id === id), w = state.walls[o.wall], curved = w && w.bulge;
+    const o = state.wins[id], g = (A.wins || []).find((x) => x.id === id), w = state.walls[o.wall], curved = w && isCurved(w);
     el.innerHTML = `<h3>Window · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
       ${g && !g.valid ? '<ul><li class="hard">It runs into a wall that joins this one, or off the end. Drag it clear.</li></ul>' : ''}
       <div class="props">
@@ -1488,20 +1554,34 @@ function wireSitePanel() {
 // The wall's own settings and how each of its ends is joined (read from the solved geometry).
 const ENDTXT = (j, off, curved) => off ? 'join turned off: kept apart' : !j ? 'free end' : j.kind === 'T' ? 'tees into a wall' : j.kind === 'I' ? (curved ? 'runs on smoothly (tangent) into a wall' : 'runs straight on into a wall') :
   j.mode === 'miter' ? 'corner, mitred' : j.runs ? 'corner, butt: this wall runs through' : 'corner, butt: stops against the other wall';
+// a curve's own lines: what it runs through, its tightest bend, and whether it meets its neighbours smoothly
+function curvePanel(w) {
+  if (!isSpline(w)) return `<div class="row">${btn('cvOn', 'Curve through points', 'Puts a point in the middle to pull; drag the small dots to add more')}</div>`;
+  const R = tightest(w) * CELL_IN, half = (w.thick ?? DEF_T_IN) / 2, loop = isLoop(w), smooth = loop ? [] : [0, 1].filter((e) => smoothDir(w, e));
+  return `<p class="muted">${w.via.length + (loop ? 1 : 2)} points${loop ? ', closed' : ''} · tightest bend ${R > 12000 ? 'none' : 'radius ' + ftIn(Math.round(R))}<small>Drag a point to reshape, a small dot to add one, double-click a point to remove it.</small></p>${R <= half ? '<p class="note">One bend is tighter than the wall is thick: its inside face folds.</p>' : ''}
+    <div class="row opts">${smooth.map((e) => `<button data-smooth="${e}" class="${w.tan?.[e] ? 'on' : ''}" title="On: runs on from the wall it meets without a kink. Off: makes a corner">Smooth ${e ? 'end' : 'start'}</button>`).join('')}</div>`;
+}
+// the direction that would carry the curve smoothly on from (or into) the wall it meets at an end
+function smoothDir(w, e) {
+  const p = e ? [w.x2, w.y2] : [w.x1, w.y1];
+  for (const o of Object.values(state.walls)) if (o.id !== w.id) for (const k of [0, 1]) if (dist(k ? [o.x2, o.y2] : [o.x1, o.y1], p) < JOIN_EPS) { const into = travelAt(o, k).map((v) => (k ? v : -v)); return e ? into.map((v) => -v) : into; }
+  return null;
+}
 function wallProps(id) {
   const w = state.walls[id], P = centerline(w), g = A.geo.walls.get(id), lenIn = Math.round(pathLength(P) * CELL_IN);
   const ang = Math.round(((-Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 180) / Math.PI + 360) % 180);
-  const kind = w.bulge ? 'curved' : isAxis(w) ? '' : `${ang}°`;
+  const kind = isLoop(w) ? 'loop' : isCurved(w) ? 'curved' : isAxis(w) ? '' : `${ang}°`;
   const sel = (e) => `<select data-end="${e}">${[['auto', 'Join: auto'], ['miter', 'Join: mitre'], ['butt', 'Join: butt (stop here)'], ['off', 'Join: off']].map(([v, t]) => `<option value="${v}" ${((w.join && w.join[e]) || 'auto') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
   return `<h3>Wall · ${ftIn(lenIn)}${kind ? ' · ' + kind : ''}</h3>
     <div class="props">
       <label>Thickness<input id="wT" type="number" min="2" max="24" step="0.5" value="${w.thick ?? DEF_T_IN}"><em>in</em></label>
       <label>Height<input id="wH" type="number" min="12" max="240" step="1" value="${w.height ?? ''}" placeholder="${wallHs(state, w)}" title="Empty: the wall rises to the slab above (${wallHs(state, w)} in on this level)"><em>in</em></label>
-      <label>Curve<input id="wB" type="number" step="1" value="${Math.round((w.bulge || 0) * CELL_IN)}"><em>in</em></label>
+      ${isSpline(w) ? '' : `<label>Curve<input id="wB" type="number" step="1" value="${Math.round((w.bulge || 0) * CELL_IN)}"><em>in</em></label>`}
     </div>
+    ${curvePanel(w)}
     <div class="row"><button id="wRL" title="Turn 15° anticlockwise about its middle">Turn −15°</button><button id="wRR" title="Turn 15° clockwise about its middle">Turn +15°</button></div>
     ${wallExtra(id)}
-    <h4>Ends</h4><ul class="ends">${[0, 1].map((e) => `<li><span>${e ? 'End' : 'Start'} · ${ENDTXT(g?.ends[e], g?.off[e], !!(w.bulge || (g?.ends[e]?.with || []).some((x) => state.walls[x]?.bulge)))}</span>${sel(e)}</li>`).join('')}</ul>`;
+    <h4>Ends</h4><ul class="ends">${[0, 1].map((e) => `<li><span>${e ? 'End' : 'Start'} · ${ENDTXT(g?.ends[e], g?.off[e], !!(isCurved(w) || (g?.ends[e]?.with || []).some((x) => state.walls[x] && isCurved(state.walls[x]))))}</span>${sel(e)}</li>`).join('')}</ul>`;
 }
 // ---------- inspector: the same operations for every entity ----------
 const num2 = (el, f) => { if (!el) return; el.onchange = () => f(el.value); el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); e.stopPropagation(); }; };
@@ -1529,7 +1609,7 @@ function wireRoomCard(el) {
 }
 // what the wall and arc tools draw: shown only while one of them is in hand
 function renderDraw() {
-  const el = $('drawKind'); if (!el) return; el.hidden = !(ui.tool === 'wall' || ui.tool === 'arc'); if (el.hidden) return;
+  const el = $('drawKind'); if (!el) return; el.hidden = !(DRAWS.has(ui.tool)); if (el.hidden) return;
   el.innerHTML = Object.entries(WALL_KINDS).map(([k, v]) => `<button data-dk="${k}" class="${(ui.wallKind || 'wall') === k ? 'on' : ''}">${v.name}</button>`).join('');
   el.querySelectorAll('[data-dk]').forEach((b) => (b.onclick = () => { ui.wallKind = b.dataset.dk; renderDraw(); if (chain && lastMove) chainPreview(lastMove); }));
 }
@@ -1545,7 +1625,7 @@ function wallExtra(id) {
   const qty = g.length ? `<p class="muted">Glass ${g.reduce((a, x) => a + x.areaSf, 0).toFixed(1)} sf · ${g.reduce((a, x) => a + x.panesN, 0)} panel${g.reduce((a, x) => a + x.panesN, 0) === 1 ? '' : 's'}${kind === 'curtain' ? ` · ${g.reduce((a, x) => a + (x.mullions?.length || 0), 0)} mullions` : ''}${kind === 'glass' ? (gl.frame ? ` · ${gl.frame} in frame` : ' · frameless') : ''}</p>` : '';
   return `<div class="props">
       <label>Type<select id="wKind">${Object.entries(WALL_KINDS).map(([k, v]) => `<option value="${k}" ${kind === k ? 'selected' : ''}>${v.name}</option>`).join('')}</select></label>
-      ${w.bulge ? '' : `<label>Length<input id="wLen" type="text" value="${fmtIn(L)}"></label><label>Angle<input id="wAng" type="number" step="0.5" value="${ang}"><em>°</em></label>`}
+      ${isCurved(w) ? '' : `<label>Length<input id="wLen" type="text" value="${fmtIn(L)}"></label><label>Angle<input id="wAng" type="number" step="0.5" value="${ang}"><em>°</em></label>`}
       <label>Keep<select id="wKeep"><option value="center">centre line</option><option value="left">left face</option><option value="right">right face</option></select></label>
       ${kind === 'glass' ? `<label>Frame<input id="gFr" type="number" min="0" max="6" step="0.25" value="${gl.frame ?? 0}"><em>in</em></label>` : ''}
       ${kind === 'curtain' ? `<label>Mullions every<input id="gDiv" type="number" min="12" max="240" step="1" value="${gl.div ?? 60}"><em>in</em></label><label>Mullion<input id="gMw" type="number" min="1" max="12" step="0.5" value="${gl.mull ?? 2.5}"><em>in</em></label><label>Transoms at<input id="gTr" type="text" value="${(gl.transoms ?? [84]).join(', ')}"><em>in</em></label>` : ''}
@@ -1650,8 +1730,11 @@ function wireWallProps(id) {
   num($('wT'), (v) => run(thickOp(state, id, v, $('wKeep')?.value || 'center'), false));
   num($('wH'), (v) => commit({ t: 'editWall', id, set: { height: Math.max(12, Math.min(240, v)) }, label: `Wall height ${v} in` }));
   $('wH').addEventListener('change', () => { if ($('wH').value.trim() === '' && w.height != null) commit({ t: 'editWall', id, set: { height: null }, carry: false, label: 'Wall rises to the slab above' }); });
-  num($('wB'), (v) => { const L = dist([w.x1, w.y1], [w.x2, w.y2]), b = Math.max(-L / 2, Math.min(L / 2, v / CELL_IN)); commit({ t: 'editWall', id, set: { bulge: b }, label: b ? 'Curved a wall' : 'Straightened a wall' }); });
+  if ($('cvOn')) $('cvOn').onclick = () => commit({ t: 'editWall', id, set: { via: [pointAt(centerline(w), 0.5).map(tidy)] }, label: 'Made a wall a curve through points' });
+  document.querySelectorAll('#sel [data-smooth]').forEach((b) => (b.onclick = () => { const e = +b.dataset.smooth, tan = [w.tan?.[0] || null, w.tan?.[1] || null]; tan[e] = tan[e] ? null : smoothDir(w, e); commit({ t: 'editWall', id, set: { tan }, label: tan[e] ? 'Smoothed the end of a curve' : 'Made a corner at the end of a curve' }); }));
+  if ($('wB')) num($('wB'), (v) => { const L = dist([w.x1, w.y1], [w.x2, w.y2]), b = Math.max(-L / 2, Math.min(L / 2, v / CELL_IN)); commit({ t: 'editWall', id, set: { bulge: b }, label: b ? 'Curved a wall' : 'Straightened a wall' }); });
   const turn = (deg) => {
+    if (isSpline(w)) { run(turnOp([id], deg), false); return; }
     const m = [(w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2], a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
     const r = (x, y) => [tidy(m[0] + (x - m[0]) * c - (y - m[1]) * s), tidy(m[1] + (x - m[0]) * s + (y - m[1]) * c)];
     const [x1, y1] = r(w.x1, w.y1), [x2, y2] = r(w.x2, w.y2);
