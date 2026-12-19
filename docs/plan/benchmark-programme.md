@@ -172,8 +172,8 @@ Cary's site is one quadrant of a cloverleaf. The outer ramp wraps it in one long
 
 | | Lot | Curve | Fit |
 |---|---|---|---|
-| **A** | **3876 Stelzer Rd, Columbus** (Franklin 520-105164), 36.9 ac | 86°, ~880 ft radius | **recommended**: county class "commercial vacant land", no buildings in OSM, beside I-270 and Easton Town Center (the mall), curve at the south-east as at Cary, FEMA zone X at its middle |
-| C | Cypresswood, Cypress, Houston (Harris 1298040010004), 20.4 ac | 96°, ~760 ft | closest pure geometry (a corner between two highways), class C2 vacant, no mall, tighter |
+| **A** | **3876 Stelzer Rd, Columbus** (Franklin 520-105164), 36.9 ac | 86°, ~880 ft radius | my suggestion: county class "commercial vacant land", no buildings in OSM, beside I-270 and Easton Town Center (the mall), curve at the south-east as at Cary, FEMA zone X at its middle |
+| C | Cypresswood, Cypress, Houston (Harris 1298040010004), 20.4 ac | 96°, ~760 ft | **chosen by the owner**: closest pure geometry (a corner between two highways), class C2 vacant, no mall, tighter |
 | B | 3349 Olentangy River Rd, Columbus | 98° | ruled out: Union Cemetery |
 | D | 16799 Cicero Ave, Oak Forest | 91° | ruled out: a large building is on it |
 
@@ -189,7 +189,8 @@ Answered 18 Dec: SEDIMENT comes from Floorform (reference only); no merge, no po
 try and fail first. Still open:
 1. ~~"Fresh and clean"~~ **Answered 18 Dec: inside today's Stroom.** Fresh rules and systems on its op model; no new
    codebase. Phase F's failures still get recorded against the core, so a core fault is fixed in place, with evidence.
-2. **The rec-centre site** (proposed 18 Dec, owner to confirm): **3876 Stelzer Rd, Columbus**, see below.
+2. ~~The rec-centre site~~ **Answered 18 Dec: the Houston lot** (Cypresswood, Harris 1298040010004). Phase F run 1 is in
+   `docs/deficiencies/README.md`.
 3. **Phase 0 (after F).** It touches `app.js` (a split with no behaviour change), so it goes first and alone; the lanes
    start after.
 

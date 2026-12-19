@@ -134,6 +134,10 @@ overlaps the lot on screen; the style switch and save are unchanged. One frame t
 | A full recompute in 3D | 14 ms | the whole scene rebuilds each time |
 | A pointer move (handler) | 0.3 ms | |
 
+> **Correction (18 Dec, later):** these page timings were taken with almost nothing drawn. On a 109-wall hotel floor,
+> adding a door takes about 1.9 s, all of it JavaScript (D-003 in `docs/deficiencies/README.md`). So the network is the
+> bottleneck for loading a lot, and the page is the bottleneck for editing a big floor.
+
 What this says: **the wait is the network, and almost all of it is one Overpass call.** The JavaScript is not the
 bottleneck in any of these. One thing could not be measured here: automated Chrome on this Mac is capped at 30 fps (a
 blank page also measures 33 ms a frame), so compositor cost is unknown. The suspect is the liquid glass: five panels

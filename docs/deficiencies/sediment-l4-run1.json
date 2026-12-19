@@ -1,0 +1,248 @@
+{
+ "log": [
+  {
+   "step": "start without a site",
+   "result": {
+    "start_card": true,
+    "text": "Start on a real site\n\nType an address, a parcel ID or \"lat, lon\". Stroom finds the lot, the buildings around it and the streets, then you draw the building on it.\n\nFind\nBrowse the map: see the lots, v"
+   },
+   "s": 0.0,
+   "clicks": 0,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "find the real address",
+   "result": {
+    "toast": "Loaded the surroundings of 110 E HIGH ST, OXFORD, OH, 45056",
+    "lot": false,
+    "buildings": 54,
+    "card": false,
+    "at": "110 E HIGH ST, OXFORD, OH, 45056"
+   },
+   "s": 11.8,
+   "clicks": 2,
+   "keys": 25,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "the canvas is dead (scale is infinite): press Fit the plan",
+   "result": Infinity,
+   "s": 0.0,
+   "clicks": 1,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "reload the page",
+   "result": "inf",
+   "s": 0.1,
+   "clicks": 0,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "stand-in lot (Houston) to get a canvas",
+   "result": 0.2,
+   "s": 11.8,
+   "clicks": 1,
+   "keys": 14,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "zoom to the floor plate",
+   "result": 2.5097747593109747,
+   "s": 0.3,
+   "clicks": 0,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 6
+  },
+  {
+   "step": "outline with four rounded corners",
+   "result": {
+    "walls": 8,
+    "doors": 0,
+    "furn": 0,
+    "rooms": 1,
+    "names": [
+     [
+      "Hall",
+      1
+     ]
+    ]
+   },
+   "s": 1.1,
+   "clicks": 9,
+   "keys": 11,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "102 straight partitions, click to click",
+   "result": {
+    "asked": 102,
+    "within_3in": 57,
+    "within_12in": 81,
+    "median_in": 2.6,
+    "s_per_wall_first10": 0.45,
+    "s_per_wall_last10": 0.39,
+    "walls": 109,
+    "doors": 0,
+    "furn": 0,
+    "rooms": 31,
+    "names": [
+     [
+      "Hall",
+      28
+     ],
+     [
+      "Closet",
+      3
+     ]
+    ],
+    "toast": "Lot 1298040010004 loaded with 0 buildings around it"
+   },
+   "s": 71.4,
+   "clicks": 204,
+   "keys": 307,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "29 short seven-point curves and the 106-point atrium edge",
+   "result": {
+    "curved_walls_in_reference": 30,
+    "tool": "arc only, one bulge per wall; no curve through points"
+   },
+   "s": 0.0,
+   "clicks": 0,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "18 room doors by double-click",
+   "result": {
+    "tried": 18,
+    "made": 18,
+    "toast": "Lot 1298040010004 loaded with 0 buildings around it",
+    "walls": 109,
+    "doors": 18,
+    "furn": 0,
+    "rooms": 31,
+    "names": [
+     [
+      "Hall",
+      28
+     ],
+     [
+      "Closet",
+      3
+     ]
+    ]
+   },
+   "s": 34.0,
+   "clicks": 36,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "lift, shaft, atrium void, curtain-wall edge, terrace slab",
+   "result": {
+    "tools": [
+     "Clearance zones around furniture",
+     "Where you can walk, and pinch points",
+     "Distance to the nearest window",
+     "What the entry can see",
+     "Wheelchair reach and turning circles",
+     "Sun on the floor at a chosen moment",
+     "2.5D cutaway (3)",
+     "Cut walls at 4 ft",
+     "Show the levels above and the roof",
+     "Undo (Cmd+Z)",
+     "Redo (Shift+Cmd+Z)",
+     "Fit the plan",
+     "Open a Stroom file",
+     "Download the design graph",
+     "Select and move (V). Click, Shift+click to add",
+     "Draw a wall (W). Click, click, click to chain ",
+     "Draw a curved wall (A). Started from a wall en",
+     "Draw a stair up to the level above (T). Click ",
+     "Construction axes (G): line the grid and the a",
+     "Add a level above (copies the outside walls of",
+     "Level 1 \u00b7 floor at 0\u2032 \u00b7 10\u2032 floor to floor",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Drag onto the plan",
+     "Cmd+D: the next free spot on this wall",
+     "M: hinge to the other jamb",
+     "L",
+     "H",
+     "Presentation sheet (2D)",
+     "Drawing style, ink, paper, detail",
+     "Exploded axonometric",
+     "Save a PNG render",
+     "Play the story"
+    ]
+   },
+   "s": 0.0,
+   "clicks": 0,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "repeat the floor on 4 more levels",
+   "result": {
+    "s": [
+     0.11,
+     0.08,
+     0.08,
+     0.08
+    ],
+    "walls": 7,
+    "doors": 0,
+    "furn": 0,
+    "rooms": 0,
+    "names": []
+   },
+   "s": 0.4,
+   "clicks": 4,
+   "keys": 0,
+   "drags": 0,
+   "wheel": 0
+  },
+  {
+   "step": "whole building in 3D",
+   "result": 0.6,
+   "s": 1.6,
+   "clicks": 1,
+   "keys": 1,
+   "drags": 0,
+   "wheel": 0
+  }
+ ],
+ "total": {
+  "clicks": 258,
+  "keys": 358,
+  "drags": 0,
+  "wheel": 6
+ }
+}

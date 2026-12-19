@@ -1,0 +1,67 @@
+"""Benchmark 1, attempt 1: SEDIMENT Level 4 (a typical hotel floor), redrawn in Stroom by mouse and keyboard against the Floorform
+reference (sediment-l4-reference.json, the owner's design). Metres become feet; its own address gives a dead canvas (D-001), so the floor is drawn on a stand-in lot."""
+import sys, json, math, subprocess, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).parent)); from user import User, lint
+lint(__file__)
+ROOT = Path(__file__).resolve().parents[2]; PORT = 8822; REF = json.load(open(Path(__file__).parent / 'sediment-l4-reference.json'))
+C = 1 / 0.1524; X0, Y0 = -8, 9.7
+T = lambda p: ((p[0] - X0) * C, (p[1] - Y0) * C)
+srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(2)
+INFO = '({walls:Object.keys(window.__rg.state.walls).length,doors:Object.keys(window.__rg.state.doors).length,furn:Object.keys(window.__rg.state.furn||window.__rg.state.furniture||{}).length,rooms:window.__rg.A.rooms.length,names:Object.entries(window.__rg.A.rooms.reduce((a,r)=>{const k=r.name.replace(/ \\d+$/,"");a[k]=(a[k]||0)+1;return a},{}))})'
+try:
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(channel='chrome', headless=True); pg = b.new_context(viewport={'width': 1440, 'height': 900}).new_page()
+        u = User(pg, ROOT / 'docs/deficiencies/shots'); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
+        u.step('start without a site', lambda: u.read('({start_card:!document.getElementById("start").hidden, text:document.getElementById("start").innerText.slice(0,200)})'))
+        u.shot('S0-start')
+        def site():
+            u.css('#startQ'); u.type('110 E High St, Oxford, OH'); u.css('#startGo')
+            pg.wait_for_function('window.__rg.ui.siteGeo || (!document.getElementById("startGo").disabled && document.getElementById("startMsg").innerText)', timeout=90000)
+            return u.read('({toast:document.getElementById("toast").innerText, lot:!!window.__rg.ui.siteGeo?.lot, buildings:window.__rg.ui.siteGeo?.buildings?.length, card:!document.getElementById("start").hidden, at:window.__rg.ui.siteData?.query?.matched})')
+        u.step('find the real address', site); u.shot('S0b-site')
+        u.step('the canvas is dead (scale is infinite): press Fit the plan', lambda: (u.css('#bFit'), u.scale())[1])
+        def reload(): pg.reload(); pg.wait_for_function('window.__rg && window.__rg.A'); return str(u.scale())
+        u.step('reload the page', reload)
+        def standin():      # not SEDIMENT's site: a covered lot, only to get a working canvas
+            u.css('#siteQ'); pg.keyboard.press('Meta+a'); u.type('1298040010004'); u.key('Enter'); pg.wait_for_function('window.__rg.ui.siteGeo?.lot', timeout=90000); pg.wait_for_timeout(500); return u.scale()
+        u.step('stand-in lot (Houston) to get a canvas', standin)
+        W, D = 33.8 * C, 34.6 * C; r = 1.236 * C; r2 = 0.6 * C
+        u.step('zoom to the floor plate', lambda: u.zoom_to(-10, -10, W + 10, D + 10))
+        def outline():
+            u.key('w'); u.click(r, 0); u.click(W - r2, 0); u.key('a'); u.click(W, r2); u.key('w'); u.click(W, D - r2); u.key('a'); u.click(W - r2, D)
+            u.key('w'); u.click(r, D); u.key('a'); u.click(0, D - r); u.key('w'); u.click(0, r); u.key('a'); u.click(r, 0); u.key('Escape'); u.key('Escape'); u.key('v')
+            return u.read(INFO)
+        u.step('outline with four rounded corners', outline); u.shot('S1-outline')
+        straight = [w for w in REF['walls'] if len(w[1]) == 2]; curvy = [w for w in REF['walls'] if len(w[1]) > 2]
+        miss, ts, got = [], [], 0
+        def inner():
+            for i, (wid, pts, t) in enumerate(straight):
+                a, c = T(pts[0]), T(pts[1]); t0 = time.time(); u.key('w'); u.click(*a); u.click(*c); u.key('Escape'); u.key('Escape'); u.read('1'); ts.append(time.time() - t0)
+            u.key('v'); E = [((w['x1'], w['y1']), (w['x2'], w['y2'])) for w in u.state()['walls'].values()]
+            for wid, pts, t in straight:
+                a, c = T(pts[0]), T(pts[1]); d = min(min(max(math.dist(a, e[0]), math.dist(c, e[1])), max(math.dist(a, e[1]), math.dist(c, e[0]))) for e in E); miss.append(d * 6)
+            m = sorted(miss)
+            return {'asked': len(straight), 'within_3in': sum(x <= 3 for x in m), 'within_12in': sum(x <= 12 for x in m), 'median_in': round(m[len(m) // 2], 1), 's_per_wall_first10': round(sum(ts[:10]) / 10, 2), 's_per_wall_last10': round(sum(ts[-10:]) / 10, 2), **u.read(INFO), 'toast': u.toast()}
+        u.step('102 straight partitions, click to click', inner); u.shot('S2-partitions')
+        u.step('29 short seven-point curves and the 106-point atrium edge', lambda: {'curved_walls_in_reference': len(curvy), 'tool': 'arc only, one bulge per wall; no curve through points'})
+        def doors():
+            n0 = u.read('Object.keys(window.__rg.state.doors).length'); walls = {w[0]: w for w in REF['walls']}; k = 0
+            for d in REF['doors']:
+                w = walls.get(d['host']['id']);
+                if not w: continue
+                a, c = T(w[1][0]), T(w[1][1]); L = math.dist(a, c); s = d['u'] * C / L if L else 0
+                u.dbl(a[0] + (c[0] - a[0]) * s, a[1] + (c[1] - a[1]) * s); k += 1
+            return {'tried': k, 'made': u.read('Object.keys(window.__rg.state.doors).length') - n0, 'toast': u.toast(), **u.read(INFO)}
+        u.step('18 room doors by double-click', doors)
+        u.step('lift, shaft, atrium void, curtain-wall edge, terrace slab', lambda: u.read('({tools:[...document.querySelectorAll(".float button[title]")].map(b=>b.title.slice(0,46))})')); u.shot('S3-doors')
+        def levels():
+            t = []
+            for _ in range(4): a = time.time(); u.css('#lvAdd'); u.read('1'); t.append(round(time.time() - a, 2))
+            return {'s': t, **u.read(INFO)}
+        u.step('repeat the floor on 4 more levels', levels); u.shot('S4-level-above')
+        def d3(): t = time.time(); u.key('3'); pg.wait_for_timeout(300); u.css('#bWhole'); u.read('1'); s = time.time() - t; pg.wait_for_timeout(1000); return round(s, 1)
+        u.step('whole building in 3D', d3); u.shot('S5-3d')
+        print('TOTAL', u.n, 'errors', u.errors); json.dump({'log': u.log, 'total': u.n}, open(ROOT / 'docs/deficiencies/sediment-l4-run1.json', 'w'), indent=1); b.close()
+finally: srv.terminate()
