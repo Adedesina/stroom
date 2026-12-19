@@ -43,25 +43,25 @@ try:
             pg.fill('#' + hid, v); pg.keyboard.press('Enter'); u.n['keys'] += len(v) + 1
             return {'asked': v, 'level_is_in': u.read('window.__rg.project.compartments[window.__rg.project.activeLevel].height || 120'), 'toast': u.toast()}
         u.step('storey height for an arena', lambda: height("45'"))
-        u.step('look for a court in the tray', lambda: u.read('[...document.querySelectorAll("#tray .ti-btn")].map(b=>b.innerText.split("\\n")[0])'))
-        u.step('name the big room "Event hall"', lambda: u.read('({inputs:[...document.querySelectorAll("#sel input,#sel select")].map(i=>i.id), rooms:window.__rg.A.rooms.map(r=>r.name)})'))
-        def courts():
-            # a court as the only thing available: 4 walls of 94 x 50 ft, then copies
-            x, y = cx - 90, cy - 20; u.zoom_to(x - 20, y - 20, x + 220, y + 130); u.key('w'); u.click(x, y)
-            for dx, dy, L in ((60, 0, "94'"), (0, 60, "50'"), (-60, 0, "94'")):
-                q = u.read('window.__rg.ui.chain'); u.move(q[0] + dx, q[1] + dy); u.type(L); u.key('Enter')
-            u.click(x, y); u.key('Escape'); u.key('v')
-            return u.read('({walls:Object.keys(window.__rg.state.walls).length,rooms:window.__rg.A.rooms.map(r=>r.name+" "+Math.round(r.area)+" sf"),hard:(window.__rg.A.hard||[]).length||window.__rg.A.hard})')
-        u.step('fake a basketball court with walls', courts); u.shot('R3-court')
-        def twelve():
-            x, y = cx - 90, cy - 20; u.zoom_to(cx - 200, cy - 100, cx + 620, cy + 1000); u.drag((x - 12, y - 12), (x + 200, y + 112)); n = len(u.read('[...window.__rg.ui.selSet]')); ts = []
-            for i in range(11):
-                u.key('Meta+c'); u.move(cx - 90 + 100 + 200 * ((i + 1) % 3), cy + 300 + 120 * ((i + 1) // 3)); t = time.time(); u.key('Meta+v'); u.read('1'); ts.append(round(time.time() - t, 2))
-            return {'selected': n, 'walls': u.read('Object.keys(window.__rg.state.walls).length'), 'rooms': u.read('window.__rg.A.rooms.length'), 'secs': ts, 'toast': u.toast()}
-        u.step('12 courts by copy and paste', twelve); u.shot('R5-courts')
+        def name():
+            u.click(cx, cy + 40); pg.fill('#rmN', 'Event hall'); pg.keyboard.press('Enter'); pg.select_option('#rmU', 'Court'); u.n['keys'] += 12; u.n['clicks'] += 2
+            return u.read('window.__rg.A.rooms.map((r) => [r.name, r.tag, Math.round(r.area), r.people])')
+        u.step('name the big room and say what it is for', name)
+        def court():
+            u.zoom_to(cx - 260, cy - 200, cx + 360, cy + 420); u.css('[data-type=block]')
+            for k, v in (('#fNm', 'Court'), ('#fW', '1128'), ('#fD', '600'), ('#fH', '0')): pg.fill(k, v); pg.keyboard.press('Enter'); u.n['keys'] += len(v) + 1
+            for i in range(5): u.key('Meta+c'); u.move(cx - 60 + 200 * (i % 2), cy - 60 + 110 * (i // 2 + 1)); u.key('Meta+v')
+            return u.read('({courts: Object.values(window.__rg.state.furn).length, walls: Object.keys(window.__rg.state.walls).length, rooms: window.__rg.A.rooms.length, clashes: window.__rg.A.checks.filter((c) => c.furn).map((c) => c.msg).slice(0, 4)})')
+        u.step('six courts as marks on the floor', court); u.shot('R5-courts')
         def up(): u.css('#lvAdd'); return u.read('({slab:window.__rg.stack?.slabs?.map(s=>s?.length), levels:document.getElementById("levels").innerText})')
         u.step('add a second level (track mezzanine)', up)
-        u.step('open the floor over the hall (void)', lambda: u.read('({tools:[...document.querySelectorAll(".float button[title]")].map(b=>b.title.slice(0,40)).filter(t=>/void|open|slab|floor|hole/i.test(t))})'))
+        def void():
+            # a track: a guard 12 ft inside the edge, then open the floor inside it
+            u.key('Escape'); u.key('w'); u.css('[data-dk=guard]'); V = [(cx - 150, cy - 20), (cx + 260, cy - 20), (cx + 200, cy + 300), (cx - 20, cy + 300)]
+            for q in V + V[:1]: u.click(*q)
+            u.key('Escape'); u.key('Escape'); u.key('v'); u.click(cx + 60, cy + 120); u.css('#rmO')
+            return u.read('({rooms: window.__rg.A.rooms.map((r) => [r.name, Math.round(r.area), !!r.open]), slab: Math.round(window.__rg.lv.slabArea(window.__rg.stack.slabs[1]) / 4)})')
+        u.step('open the floor over the hall: a track round a void', void); u.shot('R6-track')
         u.step('3D, whole building', lambda: (u.key('v'), u.key('3'), pg.wait_for_timeout(1500), u.css('#bWhole'), pg.wait_for_timeout(800), u.read('window.__rg.ui.in3d'))[-1]); u.shot('R4-3d')
         print('TOTAL', u.n, 'errors', u.errors); json.dump(u.log, open(ROOT / f'docs/deficiencies/rec-centre-{RUN}.json', 'w'), indent=1); b.close()
 finally: srv.terminate()

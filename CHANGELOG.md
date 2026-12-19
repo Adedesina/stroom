@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.11 · 2026-12-18 · rooms you can name, floors you can open and repeat
+- Name any room and say what it is for. Click its floor (or its name in the Rooms list). Where the building code gives a figure, Stroom counts the people it holds and shows the source. The name stays with the room when its walls move.
+- Open to below: a switch on any room above the ground floor takes its floor out. Use it for an atrium, a stair hall, a double-height room or a shaft. The slab follows the room's true outline, curves included. Furniture over the opening, or a door leading into it, is reported.
+- Four things to draw with the wall and arc tools: wall, guard (a 42 in railing), glass partition and curtain wall. Draw a guard outside the building and it makes a terrace or balcony: the slab reaches out to it, nothing is built over it, and it is not counted as indoor area.
+- Repeat this floor: put any floor on as many levels as you like. Linked levels are one floor, so an edit on one changes them all; "Make this level its own" lets one go. Separate copies stay apart.
+- Storeys from 7 to 200 ft, for halls, hangars and arenas.
+- Doors of any width. Over 48 in, a door is drawn and checked as a pair. The next door you add is the same size as the last one you set.
+- Your own piece: any name, any size. Make it 0 high and it is a mark on the floor (a court, a parking bay, a rug) that people can walk over.
+- Fixed: starting without a lot left an empty canvas where nothing could be drawn.
+- Fixed: adding a level above lost small round corners, so the new level had no rooms.
+- Fixed: selecting a wall or adding a door on a large floor took seconds. 18 doors on a 109-wall floor now take 3 seconds instead of 34.
+- Fixed: zoomed out, corners could snap to a guide many feet away.
+- Fixed: large lots now bring in the buildings and streets around the whole lot, not only its middle.
+- Fixed: in 3D with a large site, walls showed through the roof. Slab areas counted free-standing walls twice.
+- 14 new browser tests: 76 in all, every one passing.
+
 ## v0.10 · 2026-12-18 · stairs
 - A stair tool (T, or the stair button under the tools). Click where the stair starts, then click the way it climbs. Both clicks snap like the wall tool: to walls, lot lines, and along walls, lot lines or the construction axes. A ghost of the whole stair follows the pointer before you click.
 - The stair is planned from the code and the level's floor-to-floor height, never drawn tread by tread: as few risers as the 7¾ in limit allows, all equal (16 risers of 7½ in for 10 ft), and 11 in treads by default. Change the level's height and every stair on it re-plans itself (9'4": 15 risers of 7.47 in).

@@ -121,6 +121,7 @@ TESTS = {}
 
 def test(tid, title, result):
     def deco(fn):
+        assert tid not in TESTS, f'two tests called {tid}'
         TESTS[tid] = (title, result, fn); return fn
     return deco
 
@@ -1180,7 +1181,7 @@ def m03(app):
     ok = all(c in stat for c in ['Franklin', 'Hamilton', 'Cook', 'Harris']) and 'no lot line' in card and not d['lot']
     return ok, f'"{stat}"; Denver: {card.splitlines()[0]}; loaded with {d["b"]} buildings and no lot line', shot
 
-# ---------- D: failures found by the try-and-fail runs (docs/deficiencies/README.md) ----------
+# ---------- TF: failures found by the try-and-fail runs (docs/deficiencies/README.md: TF01 is D-001, and so on) ----------
 def lookup(app, q, timeout=90000):
     app.p.fill('#startQ', q); app.p.click('#startGo')
     app.p.wait_for_function('window.__rg.ui.siteGeo', timeout=timeout)
@@ -1192,8 +1193,8 @@ def blank(app):
     app.p.wait_for_function('window.__rg && window.__rg.A', timeout=20000)
 
 
-@test('D01', 'Start at an address with no lot line', 'The view is usable: a wall can be drawn at once, also after a reload')
-def d01(app):
+@test('TF01', 'Start at an address with no lot line', 'The view is usable: a wall can be drawn at once, also after a reload')
+def found01(app):
     blank(app); r = lookup(app, '110 E High St, Oxford, OH')
     app.key('w'); app.p.mouse.click(600, 400); app.p.mouse.click(800, 400); app.key('Escape'); app.key('Escape')
     n = len(walls(app.state())); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); s2 = app.ev('__rg.view.scale')
@@ -1201,8 +1202,8 @@ def d01(app):
     return ok, f"lot line={r['lot']}, scale {r['scale']:.2f} px per cell, walls drawn={n}, scale after reload {s2:.2f}", None
 
 
-@test('D02', 'Add a level over a plan with small round corners', 'Every outside wall is copied, the corners too')
-def d02(app):
+@test('TF02', 'Add a level over a plan with small round corners', 'Every outside wall is copied, the corners too')
+def found02(app):
     out = []
     for rad in (1, 2, 4, 12):          # radius in cells: 6 in, 1 ft, 2 ft, 6 ft
         b = rad * (1 - math.sqrt(.5)); X, Y = 80, 60
@@ -1214,8 +1215,8 @@ def d02(app):
     return all(n == 8 and r == 1 for _, n, r in out), 'corner radius ft, outside walls copied (8 drawn, 1 partition left out), rooms: ' + str(out), None
 
 
-@test('D03', 'Select a wall on a floor of 480 walls', 'The click answers at once; "why is it here" follows')
-def d03(app):
+@test('TF03', 'Select a wall on a floor of 480 walls', 'The click answers at once; "why is it here" follows')
+def found03(app):
     ops = []
     for i in range(12):
         for j in range(10): ops += room(i * 20, j * 16, i * 20 + 20, j * 16 + 16, f'p{i}_{j}_')
@@ -1228,16 +1229,16 @@ def d03(app):
     return bool(sel) and ms < 150 and 'Moving' in txt and gone, f'selected {sel}; the press and release took at most {ms:.0f} ms; then: "{txt[:60]}"; cleared with the selection={gone}', None
 
 
-@test('D04', 'Load a large lot', 'The surroundings reach past the whole lot, whatever its size')
-def d04(app):
+@test('TF04', 'Load a large lot', 'The surroundings reach past the whole lot, whatever its size')
+def found04(app):
     blank(app); r = lookup(app, '1298040010004')          # Harris County, 20 acres
     far = app.ev('Math.max(...__rg.ui.siteGeo.lot.P.map((p) => Math.hypot(p[0] - __rg.ui.siteGeo.centre[0], p[1] - __rg.ui.siteGeo.centre[1]))) / 2')
     roads = app.ev('__rg.ui.siteGeo.roads.length')
     return r['r'] > far + 300 and r['b'] > 20 and roads > 10, f"furthest corner {far:.0f} ft, surroundings to {r['r']:.0f} ft, {r['b']} buildings, {roads} roads", None
 
 
-@test('D05', 'Click corners while looking at a whole 20 acre lot', 'Each lands where it was aimed, within 1 ft')
-def d05(app):
+@test('TF05', 'Click corners while looking at a whole 20 acre lot', 'Each lands where it was aimed, within 1 ft')
+def found05(app):
     if not app.ev('!!(window.__rg && __rg.ui.siteGeo && __rg.ui.siteGeo.lot)'): blank(app); lookup(app, '1298040010004')
     c = app.ev('__rg.ui.siteGeo.centre'); B = [(c[0] + x, c[1] + y) for x, y in ((-200, -60), (300, -60), (220, 340), (-20, 340), (-200, -60))]
     app.key('w')
@@ -1247,6 +1248,104 @@ def d05(app):
     off = [min(math.dist(q, e) for e in E) / 2 for q in B]
     cur = app.ev('__rg.ui.ctxLines.filter((l) => l.curve && l.kind === "lot").length')
     return len(W) == 4 and max(off) <= 1 and cur > 10, f'{len(W)} walls; off by {[round(o, 2) for o in off]} ft at {app.ev("__rg.view.scale")} px per cell; {cur} lot edges read as one curve', None
+
+# ---------- GT: general tools, each tried on a different kind of building ----------
+def card(app, x, y):
+    app.key('Escape'); app.click(x, y); app.p.wait_for_selector('#rmN')
+
+
+@test('GT01', 'Name a room and say what it is for (a school)', 'Any room takes a name and a use; the people count has a source; the name survives a wall sliding past its point')
+def tool01(app):
+    app.reset(room(0, 0, 60, 40) + [{'t': 'addWall', 'id': 'mid', 'x1': 30, 'y1': 0, 'x2': 30, 'y2': 40}], scale=8)
+    card(app, 12, 10); app.p.select_option('#rmU', 'Library reading room'); app.p.fill('#rmN', 'Story corner'); app.p.press('#rmN', 'Enter')
+    a = app.ev('__rg.A.rooms.map((r) => [r.name, r.tag, r.people, Math.round(r.area)])'); txt = app.p.inner_text('#sel')
+    tag = list(app.state()['rooms'].values())[0]
+    app.drag((30, 30), (9, 30)); b = app.ev('__rg.A.rooms.map((r) => [r.name, Math.round(r.area)])'); t2 = list(app.state()['rooms'].values())[0]
+    app.key('Meta+z'); c = app.ev('__rg.A.rooms.map((r) => [r.name, Math.round(r.area)])')
+    small = min(b, key=lambda r: r[1])
+    ok = ['Story corner', 'Library reading room', math.ceil(a[0][3] / 50), a[0][3]] in a and '1004.5' in txt and small[0] == 'Story corner' and tag['x'] > 9 and t2['x'] < 9 and ['Story corner', a[0][3]] in c
+    return ok, f'{a}; after sliding the wall past its point: {b} (tag {tag["x"]} to {t2["x"]}); undo: {c}', app.shot('GT01_room_use')
+
+
+@test('GT02', 'Open a floor (a house stair hall, a curved edge)', 'The slab has a hole with the true curve; nothing may stand there; undo closes it')
+def tool02(app):
+    app.reset(room(0, 0, 60, 40), scale=8); app.p.click('#lvAdd'); base = app.ev('__rg.lv.slabArea(__rg.stack.slabs[1]) / 4')
+    app.key('w'); app.p.click('[data-dk=guard]'); app.click(30, 0.2); app.key('a'); app.click(59.8, 20); app.key('Escape'); app.key('Escape'); app.key('v')
+    g = [w for w in app.state()['walls'].values() if w.get('kind') == 'guard']
+    card(app, 55, 4); app.p.click('#rmO')
+    op = app.ev('(() => { const r = __rg.A.rooms.find((r) => r.open); return r && { name: r.name, sf: r.area, slab: __rg.lv.slabArea(__rg.stack.slabs[1]) / 4, pts: Math.max(...__rg.stack.slabs[1].map((q) => q.length)), gross: __rg.A.metrics.gross }; })()')
+    shot = app.shot('GT02_open_floor')
+    app.key('3'); app.p.wait_for_timeout(500); app.shot('GT02_open_floor_3d'); app.key('3')
+    app.key('Meta+z'); back = app.ev('__rg.lv.slabArea(__rg.stack.slabs[1]) / 4')
+    ok = len(g) == 1 and g[0]['height'] == 42 and g[0].get('bulge') and op and abs(base - op['slab'] - op['sf']) < 0.06 * op['sf'] + 4 and op['pts'] > 10 and abs(back - base) < 1e-6
+    return ok, f'slab {base:.0f} sf, opening {op and round(op["sf"])} sf, slab now {op and round(op["slab"])} sf; curved edge of {op and op["pts"]} points; undo {back:.0f} sf', shot
+
+
+@test('GT03', 'Repeat a floor, linked and separate (flats, offices)', 'An edit on one linked level is on all of them; a level can leave; separate copies stay apart')
+def tool03(app):
+    app.reset(room(0, 0, 40, 30) + [{'t': 'addWall', 'id': 'p', 'x1': 20, 'y1': 0, 'x2': 20, 'y2': 30}, {'t': 'addDoor', 'id': 'dp', 'wall': 'p', 's': 5, 'width': 6, 'swing': 1, 'hinge': 0}], scale=8)
+    n = lambda: app.ev('__rg.project.levelOrder.map((id) => { const s = __rg.levelState(id); return [Object.keys(s.walls).length, Object.keys(s.doors).length]; })')
+    app.key('Escape'); app.p.fill('#repN', '3'); app.p.press('#repN', 'Tab'); app.p.click('#repGo'); a = n()
+    app.p.click('[data-level] >> nth=1'); app.key('w'); app.click(0, 15); app.click(20, 15); app.key('Escape'); app.key('Escape'); app.key('v'); b = n()
+    app.click(200, 5); app.p.click('#lvOwn'); app.key('w'); app.click(20, 20); app.click(40, 20); app.key('Escape'); app.key('Escape'); app.key('v'); c = n()
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); d = n()
+    names = app.ev("__rg.lv.levelList(__rg.project).map((l) => l.name)")
+    ok = a == [[5 + 0, 1]] * 4 and b == [[6, 1]] * 4 and sorted(c) == [[6, 1]] * 3 + [[7, 1]] and d == c and names == ['Level 1', 'Level 2', 'Level 3', 'Level 4']
+    return ok, f'walls and doors per level: repeated {a}; a wall added on Level 3 {b}; Level 3 made its own and edited {c}; after reload the same={d == c}; {names}', app.shot('GT03_linked')
+
+
+@test('GT04', 'A 45 ft storey (a hangar, an arena)', 'Accepted; the floor above stands at 45 ft')
+def tool04(app):
+    app.reset(room(0, 0, 60, 40), scale=8); app.p.click('#lvAdd'); app.p.click('[data-level] >> nth=1'); app.p.fill('#lvH', "45'"); app.p.press('#lvH', 'Enter')
+    L = app.ev('__rg.lv.levelList(__rg.project).map((l) => [l.name, l.elev, l.height])'); app.p.fill('#lvH', "3'"); app.p.press('#lvH', 'Enter'); L2 = app.ev('__rg.lv.levelList(__rg.project)[0].height')
+    return L[1][1] == 540 and L2 == 540, f'{L}; 3 ft refused, still {L2} in', None
+
+
+@test('GT05', 'Door sizes (a clinic)', 'Any width by typing; over 48 in it is a pair; the next door is the same size')
+def tool05(app):
+    app.reset(room(0, 0, 60, 40), scale=8); app.p.mouse.dblclick(*app.scr(15, 0)); d = list(app.state()['doors'])[0]
+    app.p.fill('#dW', "6'"); app.p.press('#dW', 'Enter'); g = app.ev('(() => { const g = __rg.A.doors[0]; return { twin: !!g.twin, leaf: g.leaf * 6, leaf2: g.twin?.leaf * 6, gap: Math.hypot(g.otherP[0] - g.twin.otherP[0], g.otherP[1] - g.twin.otherP[1]) }; })()')
+    app.p.mouse.dblclick(*app.scr(30, 40)); W = sorted(x['width'] * 6 for x in app.state()['doors'].values())
+    return g['twin'] and abs(g['leaf'] - 36) < 1e-6 and abs(g['leaf2'] - 36) < 1e-6 and g['gap'] < 1e-6 and W == [72, 72], f'{g}; widths {W}', app.shot('GT05_pair')
+
+
+@test('GT06', 'A piece of any size, and a mark on the floor (a warehouse, a court)', 'Named and sized by typing; a mark 0 high does not block the way')
+def tool06(app):
+    app.reset(room(0, 0, 220, 130), scale=3, ox=330, oy=180); app.p.click('[data-type=block]')
+    for k, v in (('#fNm', 'Court'), ('#fW', '1128'), ('#fD', '600'), ('#fH', '0')): app.p.fill(k, v); app.p.press(k, 'Enter')
+    f = app.ev('(() => { const p = __rg.A.furn[0]; return { name: p.def.name, w: p.fp.w / 2, d: p.fp.h / 2, flat: p.flat, rooms: __rg.A.rooms.length, taken: __rg.A.occ.reduce((a, c) => a + (c >= 0 ? 1 : 0), 0) }; })()')
+    app.p.fill('#fH', '48'); app.p.press('#fH', 'Enter'); t = app.ev('__rg.A.occ.reduce((a, c) => a + (c >= 0 ? 1 : 0), 0)')
+    return f['name'] == 'Court' and f['w'] == 94 and f['d'] == 50 and f['flat'] and f['rooms'] == 1 and f['taken'] == 0 and t > 10000, f'{f}; 48 in high it takes {t} cells', app.shot('GT06_any_size')
+
+
+@test('GT07', 'A floor past the glass (a balcony, a loading dock, a terrace)', 'A guard drawn outside the wall: the slab follows it')
+def tool07(app):
+    app.reset(room(0, 0, 40, 30), scale=8); a = app.ev('__rg.lv.slabArea(__rg.stack.slabs[0]) / 4')
+    app.key('w'); app.p.click('[data-dk=guard]')
+    for q in ((0, 30), (0, 42), (40, 42), (40, 30)): app.click(*q)
+    app.key('Escape'); app.key('Escape'); app.key('v')
+    r = app.ev('({ slab: __rg.lv.slabArea(__rg.stack.slabs[0]) / 4, gross: __rg.A.metrics.gross, rooms: __rg.A.rooms.map((r) => [r.name, Math.round(r.area), !!r.out]) })')
+    shot = app.shot('GT07_terrace'); app.p.click('#lvAdd')
+    up = app.ev('({ walls: Object.values(__rg.state.walls).length, guards: Object.values(__rg.state.walls).filter((w) => w.kind === "guard").length, slab: __rg.lv.slabArea(__rg.stack.slabs[1]) / 4, roof: __rg.lv.slabArea(__rg.stack.roof) / 4 })')
+    return up['walls'] == 4 and up['guards'] == 0 and abs(up['slab'] - a) < 1 and abs(up['roof'] - a) < 1 and r['slab'] - a > 110 and any(x[0] == 'Terrace' and x[2] for x in r['rooms']) and abs(r['gross'] - 300) < 5, f'slab {a:.0f} to {r["slab"]:.0f} sf; indoor area {r["gross"]:.0f} sf; {r["rooms"]}; the level above: {up}', shot
+
+
+@test('GT08', 'A wall standing free inside a floor (a gallery, an office)', 'It stands on the slab and adds nothing to it')
+def tool08(app):
+    app.reset(room(0, 0, 60, 40), scale=8); a = app.ev('[__rg.stack.slabs[0].length, __rg.lv.slabArea(__rg.stack.slabs[0]) / 4]')
+    app.key('w')
+    for q in ((20, 10), (40, 10), (40, 25), (20, 25), (20, 10)): app.click(*q)
+    app.key('Escape'); app.key('Escape'); app.key('v'); b = app.ev('[__rg.stack.slabs[0].length, __rg.lv.slabArea(__rg.stack.slabs[0]) / 4, Object.keys(__rg.state.walls).length, __rg.stack.roof.length]')
+    return b[0] == a[0] == b[3] == 1 and abs(a[1] - b[1]) < 1e-6 and b[2] == 8, f'slab pieces and sf before {a}; after {b}', None
+
+
+@test('GT09', 'Open a floor on levels linked to the ground floor (a small atrium block)', 'Every upper level opens; the ground keeps its floor')
+def tool09(app):
+    app.reset(room(0, 0, 60, 40) + [{'t': 'addWall', 'id': 'mid', 'x1': 30, 'y1': 0, 'x2': 30, 'y2': 40}], scale=8)
+    app.p.fill('#repN', '2'); app.p.press('#repN', 'Tab'); app.p.click('#repGo'); app.p.click('[data-level] >> nth=1'); card(app, 45, 20); app.p.click('#rmO')
+    sl = app.ev('__rg.stack.slabs.map((r) => Math.round(__rg.lv.slabArea(r) / 4))'); up = app.ev('__rg.A.rooms.filter((r) => r.open).length')
+    app.p.click('[data-level] >> nth=2'); g = app.ev('__rg.A.rooms.filter((r) => r.open).length')
+    return sl[0] > 600 and sl[1] == sl[2] and sl[0] - sl[1] > 250 and up == 1 and g == 0, f'slabs from the ground up {sl} sf; open rooms upstairs {up}, on the ground {g}', None
 
 
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')

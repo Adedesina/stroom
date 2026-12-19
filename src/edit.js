@@ -38,10 +38,24 @@ function refuseLocked(s, ids) { const L = ids.filter((id) => locked(s, id)); ret
 // ---------- move, turn, mirror ----------
 // Walls and furniture move by the map; doors and windows selected without their wall slide along it by the
 // part of the move that runs along the wall (they stay hosted).
+// room tags that go along: those whose nearest wall, looking left, right, up and down, is moving on every side
+function tagsWithin(s, ids) {
+  if (ids.length < 2) return [];
+  const set = new Set(ids), paths = Object.values(s.walls).map((w) => [w.id, centerline(w)]);
+  return Object.values(s.rooms || {}).filter((t) => [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => {
+    let best = Infinity, hit = null;
+    for (const [id, P] of paths) for (let i = 1; i < P.length; i++) {
+      const a = P[i - 1], e = sub(P[i], a), den = dx * e[1] - dy * e[0]; if (Math.abs(den) < 1e-12) continue;
+      const k = ((a[0] - t.x) * e[1] - (a[1] - t.y) * e[0]) / den, u = ((a[0] - t.x) * dy - (a[1] - t.y) * dx) / den;
+      if (k > 0 && k < best && u >= 0 && u <= 1) { best = k; hit = id; }
+    }
+    return hit && set.has(hit);
+  })).map((t) => t.id);
+}
 export function xformOp(s, ids, m, label) {
   const bad = refuseLocked(s, ids); if (bad) return bad;
   const P = parts(s, ids), ops = [];
-  if (P.walls.length || P.furn.length || P.stairs.length) ops.push({ t: 'xform', walls: P.walls, furn: P.furn, stairs: P.stairs, m });
+  if (P.walls.length || P.furn.length || P.stairs.length) { const rooms = tagsWithin(s, P.walls); ops.push({ t: 'xform', walls: P.walls, furn: P.furn, stairs: P.stairs, ...(rooms.length ? { rooms } : {}), m }); }
   const hosted = new Set(P.walls);
   for (const id of [...P.doors, ...P.wins]) {
     const o = s.doors[id] || s.wins[id]; if (hosted.has(o.wall)) continue;
@@ -228,7 +242,7 @@ export function offsetOp(s, id, d) {
 // a new thickness, keeping the centre line, the left face or the right face where it is (straight walls)
 export function thickOp(s, id, inches, keep = 'center') {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
-  const min = w.kind === 'glass' ? 0.25 : 2, t = Math.max(min, Math.min(24, inches)), set = { thick: t };
+  const min = w.kind === 'glass' ? 0.25 : 1, t = Math.max(min, Math.min(24, inches)), set = { thick: t };
   if (keep !== 'center' && !w.bulge) {
     const dT = (t - (w.thick ?? 4.5)) / CELL_IN / 2, n = unit([-(w.y2 - w.y1), w.x2 - w.x1]), k = keep === 'left' ? -dT : dT;
     Object.assign(set, { x1: tidy(w.x1 + n[0] * k), y1: tidy(w.y1 + n[1] * k), x2: tidy(w.x2 + n[0] * k), y2: tidy(w.y2 + n[1] * k) });

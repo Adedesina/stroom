@@ -1,4 +1,55 @@
-# Try and fail: run 1 (18 Dec 2026)
+# Try and fail: status after run 2 (18 Dec 2026)
+
+Two buildings drawn in Stroom with **mouse and keyboard only** (`tests/bench/`). Run 1 found 14 failures; this page says
+where each stands. Run 1's full list is at the end. Everything below is in the working branch, not yet released.
+
+![SEDIMENT Level 4, repeated on five linked levels](shots-run2/S5-3d.png)
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Rec centre: corners, aimed at and drawn | 11 to 13 ft apart | 0.3 ft apart |
+| Rec centre: arena storey | refused | 45 ft |
+| Rec centre: courts | 12 closed rooms | 6 named floor markings, in one room |
+| Rec centre: running track round a void | no tool | 8 clicks |
+| SEDIMENT: 18 doors | 34 s | 3.1 s |
+| SEDIMENT: 4 more floors | all broken, 0 rooms | all 109 walls and 18 doors on each, in 0.15 s |
+| SEDIMENT: partitions within 3 in / 12 in of the reference | 57 / 81 of 102 | 59 / 82 of 102 (no real change) |
+
+## The test every tool had to pass
+
+Owner's question: *if this was in another project, would this be the best way to fix it?* So no tool here knows what a
+court, an atrium or a hotel floor is.
+
+| ID | The narrow fix, rejected | What was built | The same tool elsewhere | Status |
+|---|---|---|---|---|
+| D-006 name a room | a list of hotel and gym rooms | a name and a use on any room; people counted from a sourced table | classroom, ward, shop, plant room | done (GT01) |
+| D-007 open a floor | an "atrium" tool | a switch on any room: **open to below** | house stair hall, double-height living room, light well, shaft, mezzanine edge | done (GT02, GT09) |
+| D-008 typical floor | copy a hotel floor | **repeat any floor**, linked or separate; a linked level can leave | flats, offices, wards, classrooms, parking decks | done (GT03) |
+| D-009 tall storey | allow 45 ft | 7 to 200 ft | hangar, warehouse, church, theatre | done (GT04) |
+| D-010 a court | a "court" in the tray | **your own piece**: any name and size; 0 high is a mark on the floor | parking bay, pallet rack, hospital bed, machine, rug | done (GT06) |
+| D-013 terrace | a slab-offset slider | a **guard**, a fourth kind of wall; past the glass it makes a terrace and the slab follows | balcony, roof deck, loading dock, gallery edge | done (GT07) |
+| D-014 doors | add 36 in | any typed width; over 48 in it is a pair; the next door is the same size | clinic, school, shop front, garage | done (GT05) |
+| D-011 lift, shaft | | a shaft works today: a room opened on each level. A lift has no tool yet | every building over two floors | **half** |
+| D-012 free curve | a "wave" tool | nothing yet: one arc per wall. Arcs already join smoothly. Needs a curve through points | any curved edge | **open** |
+
+## Also found and fixed on the way
+
+- With a large site loaded, walls and railings showed through the roof in 3D (lines were lifted by a share of the view depth: several feet).
+- A wall standing free inside a floor counted as a second piece of slab, so slab areas were too high.
+- "Add level above" would have copied a terrace's railing, and the slab above would have covered the terrace.
+
+## What is still not shown
+
+- **Curves**: 0 of SEDIMENT's 30 curved walls are drawn. Its facade, waves, lift, furniture and core stairs are not attempted.
+- **Rec centre**: one hall and a track, not the 284,200 sf programme. One of the six courts sits across the curved wall, and Stroom says so.
+- SEDIMENT's red marks are real: 18 doors were drawn for 32 rooms, so most rooms have no way in.
+- The scripts measure clicks and time, not whether a newcomer would find the tool.
+- The people counts read IBC Table 1004.5 through Washington State's adoption. Uses that table does not list show no count; a court uses the nearest listed one and says so.
+- The 42 in guard height is recalled, to verify. Houses (36 in) are named in the rule, but every guard is checked against 42.
+
+---
+
+# Run 1, as it was found (Stroom v0.10)
 
 Two buildings attempted in today's Stroom (v0.10) with **mouse and keyboard only**; nothing was fixed along the way.
 Scripts: `tests/bench/` (`user.py` refuses any script that writes to the model). Logs: the two `*-run1.json` files here.

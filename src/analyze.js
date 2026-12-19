@@ -1,9 +1,10 @@
 // Turns a state into everything the editor shows: rooms, tags, checks, walking reach,
 // daylight and metrics. Pure function of the state; fast enough to run on every drag frame.
+import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { isAxis, centerline, solveWalls, pathLength, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { overhangAt } from './levels.js';
@@ -235,7 +236,7 @@ export function analyze(s, opts = {}) {
   furn.forEach((p, k) => {
     const R = p.fp; let clash = null;
     for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) {
-      const c = j * W + i; if (occ[c] >= 0 && clash == null) clash = occ[c]; else occ[c] = k;
+      const c = j * W + i; if (p.flat) continue; if (occ[c] >= 0 && clash == null) clash = occ[c]; else occ[c] = k;
     }
     p.room = rooms[roomOf[Math.min(H - 1, Math.max(0, Math.floor(p.cy) - oy)) * W + Math.min(W - 1, Math.max(0, Math.floor(p.cx) - ox))]];
     if (p.room) p.room.furn.push(p);
@@ -259,7 +260,6 @@ export function analyze(s, opts = {}) {
     for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy) && !on; j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) if (stairCell[j * W + i]) { on = true; break; }
     if (on) add({ key: `fp:${p.f.id}:stair`, level: 'hard', rule: 'overlap', msg: `${p.def.name} stands ${inSt.length && !ownSt.length ? 'over the stairwell' : 'on the stair'}`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
   });
-  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 || stairCell[j * W + i] ? 1 : 0), ox, oy);
 
   // ---- room tags ----
   // A small room entered through a door in a glass partition (a shower enclosure, a glazed WC) belongs to the room
@@ -286,9 +286,32 @@ export function analyze(s, opts = {}) {
     rm.tag = tag;
     rm.habitable = /Bedroom|Living|Kitchen|Dining|Study/.test(tag);
   }
+  // what a person said about a room wins over what its furniture suggests (spaces.js)
+  const tagFor = new Map();
+  for (const t of Object.values(s.rooms || {})) { const id = roomAt(cellAt(t.x, t.y)); if (id >= 0 && !tagFor.has(id)) tagFor.set(id, t); }
+  for (const rm of rooms) {
+    const t = tagFor.get(rm.id); if (!t) continue;
+    rm.said = t; rm.given = t.name || null;
+    if (t.use) { rm.tag = t.use; rm.out = !!useOf(t.use)?.out; rm.people = occupants(rm.area, t.use); }
+    if (t.open && !opts.ground) { rm.open = true; for (const c of rm.cells) stairCell[c] = 2; if (!t.use) rm.tag = 'Open to below'; }
+    rm.habitable = !rm.open && /^(Bedroom|Living|Living \+ kitchen|Kitchen|Kitchen \+ dining|Living \+ dining|Dining|Study)$/.test(rm.tag);
+  }
+  // a guard with the outside behind it bounds a terrace or a balcony: outdoors, unless the person says otherwise
+  for (let more = walls.some((w) => w.kind === 'guard'); more;) {
+    more = false;
+    for (const w of walls) {
+      if (w.kind !== 'guard') continue; const P = centerline(w), T = pathLength(P);
+      for (let m = 1; m < 8; m++) {
+        const q = pointAt(P, m / 8), i = closest(P, q).seg + 1, a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L];
+        const R = [1.2, -1.2].map((k) => rooms[roomAt(cellAt(q[0] + n[0] * k, q[1] + n[1] * k))]);
+        for (const [r, o] of [R, [R[1], R[0]]]) if (r && !r.out && !r.open && !r.said?.use && (!o || o.out)) { r.out = true; r.habitable = false; if (r.tag === 'Hall' || r.tag === 'Closet') r.tag = 'Terrace'; more = true; }
+      }
+    }
+  }
   const counts = {}, seen = {};
-  for (const rm of rooms) counts[rm.tag] = (counts[rm.tag] || 0) + 1;
+  for (const rm of rooms) if (!rm.given) counts[rm.tag] = (counts[rm.tag] || 0) + 1;
   for (const rm of [...rooms].sort((a, b) => a.minJ - b.minJ || a.minI - b.minI)) {
+    if (rm.given) { rm.name = rm.given; continue; }
     seen[rm.tag] = (seen[rm.tag] || 0) + 1;
     rm.name = counts[rm.tag] > 1 ? `${rm.tag} ${seen[rm.tag]}` : rm.tag;
   }
@@ -332,7 +355,14 @@ export function analyze(s, opts = {}) {
   }
   for (const rm of rooms) {
     rm.doorCount = adj[rm.id].size + (open ? front.filter((f) => f.room === rm.id).length : rm.id === entryRoom ? 1 : 0);
-    if (!linked.has(rm.id) && rm.area >= 4) add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
+    if (!linked.has(rm.id) && rm.area >= 4 && !rm.open && rm.tag !== 'Shaft') add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
+  }
+
+  // ---- rooms with no floor (open to below): nothing stands there, and no door may lead into the drop ----
+  if (rooms.some((r) => r.open)) {
+    for (const g of doors) if (g.valid && !g.entry) { let into = null; across(g, (ra, rb) => { if (ra !== rb) into ||= [ra, rb].map((r) => rooms[r]).find((r) => r?.open); }); if (into) add({ key: `open:${g.id}`, level: 'hard', rule: 'openEdge', msg: `A door leads into ${into.name}, where there is no floor`, at: { x: g.mid[0], y: g.mid[1] } }); }
+    for (const p of furn) if (p.room?.open) add({ key: `open:${p.f.id}`, level: 'hard', rule: 'openEdge', msg: `${p.def.name} stands where there is no floor`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    for (const w of walls) if (w.kind === 'guard' && (w.height ?? 42) < RULES.guard.value) add({ key: `guard:${w.id}`, level: 'hard', rule: 'guard', msg: `Guard ${w.height} in high: at least ${RULES.guard.value} in`, at: { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 } });
   }
 
   // ---- clearance zones ----
@@ -361,6 +391,7 @@ export function analyze(s, opts = {}) {
   });
 
   // ---- walking body ----
+  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 || stairCell[j * W + i] ? 1 : 0), ox, oy);
   const ctx = { W, H, PO, PV, PH, ox, oy };
   // where a walking body starts: just inside the front door (a real site) or the shell's entry (a test shell)
   const openStarts = (k) => {
@@ -442,6 +473,7 @@ export function analyze(s, opts = {}) {
   // walls block sight except where a door or a window is (glass is see-through, so it lets sun through too)
   const gsolids = [];
   for (const w of walls) {
+    if (w.height != null && w.height < 60) continue;      // a guard or a half wall: you see over it
     const P = centerline(w), L = pathLength(P);
     const gaps = [...doors, ...wins].filter((g) => g.valid && g.wall === w.id).map((g) => [g.s0, g.s1]).sort((a, b) => a[0] - b[0]);
     let cur = 0; const keep = [];
@@ -578,8 +610,8 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- metrics ----
-  const gross = open ? rooms.reduce((a, r) => a + r.area, 0) : N * CELL_FT * CELL_FT;
-  const circulation = rooms.filter((r) => r.tag === 'Hall').reduce((a, r) => a + r.area, 0);
+  const gross = open ? rooms.reduce((a, r) => a + (r.open || r.out ? 0 : r.area), 0) : N * CELL_FT * CELL_FT;
+  const circulation = rooms.filter((r) => r.tag === 'Hall' || r.tag === 'Corridor' || r.tag === 'Stair hall').reduce((a, r) => a + r.area, 0);
   const reachFt = RULES.stackReach.value;
   const used = new Set(); let newRisers = 0;
   const wetRooms = rooms.filter((r) => r.furn.some((p) => p.def.wet));

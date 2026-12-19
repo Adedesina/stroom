@@ -290,3 +290,12 @@ body.sheet .sty { bottom: 132px; }
 /* stair inspector (v0.10) */
 .stair-shapes { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .stair-shapes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* what the wall tool draws, linked levels, the room card (v0.11) */
+.drawkind { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 14px; } .drawkind[hidden] { display: none; }
+.insp .drawkind button { padding: 0 6px; } .insp .drawkind button.on { background: var(--ink); color: #fff; }
+.levels .lv.twin:not(.on) { box-shadow: inset 2px 0 0 var(--ink); }
+.insp .rep { align-items: center; } .insp .rep .lab { flex: 1 1 100%; } .insp .rep input { width: 56px; height: 30px; font: 12px var(--mono); border: 0; border-radius: 8px; padding: 0 7px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: var(--ink); } .insp .rep select { width: auto; }
+.props label.wide { grid-column: span 2; } .insp .note { margin: 8px 0 4px; font-weight: 500; }
+.insp .rooms li[data-room] { cursor: pointer; } .insp .rooms li[data-room]:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.props select { width: 100%; } .insp label.dw { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; } .insp label.dw input { width: 64px; }

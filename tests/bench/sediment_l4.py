@@ -57,10 +57,13 @@ try:
             return {'tried': k, 'made': u.read('Object.keys(window.__rg.state.doors).length') - n0, 'toast': u.toast(), **u.read(INFO)}
         u.step('18 room doors by double-click', doors)
         u.step('lift, shaft, atrium void, curtain-wall edge, terrace slab', lambda: u.read('({tools:[...document.querySelectorAll(".float button[title]")].map(b=>b.title.slice(0,46))})')); u.shot('S3-doors')
+        def atrium():
+            r = u.read('(() => { const r = [...window.__rg.A.rooms].sort((a, b) => b.area - a.area)[0]; return [r.label.x, r.label.y]; })()'); u.key('Escape'); u.click(*r); pg.fill('#rmN', 'Gallery'); pg.keyboard.press('Enter'); u.n['keys'] += 8
+            return u.read('window.__rg.A.rooms.filter((r) => r.said).map((r) => [r.name, Math.round(r.area)])')
+        u.step('name the big space', atrium)
         def levels():
-            t = []
-            for _ in range(4): a = time.time(); u.css('#lvAdd'); u.read('1'); t.append(round(time.time() - a, 2))
-            return {'s': t, **u.read(INFO)}
+            t = time.time(); pg.fill('#repN', '4'); u.n['keys'] += 1; u.css('#repGo'); u.read('1')
+            return {'s': round(time.time() - t, 2), 'per_level': u.read('window.__rg.project.levelOrder.map((id) => { const s = window.__rg.levelState(id); return [Object.keys(s.walls).length, Object.keys(s.doors).length]; })'), **u.read(INFO)}
         u.step('repeat the floor on 4 more levels', levels); u.shot('S4-level-above')
         def d3(): t = time.time(); u.key('3'); pg.wait_for_timeout(300); u.css('#bWhole'); u.read('1'); s = time.time() - t; pg.wait_for_timeout(1000); return round(s, 1)
         u.step('whole building in 3D', d3); u.shot('S5-3d')

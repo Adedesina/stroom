@@ -23,6 +23,7 @@ import { RULES } from './rules.js';
 
 export const L1 = 'unit-1';
 export const levelHeightDefault = () => RULES.floorToFloor.value;   // inches
+export const MIN_H = 84, MAX_H = 2400;      // floor to floor: 7 ft to 200 ft (a hall, a hangar, an arena)
 export const slabIn = () => RULES.slabDepth.value;                  // inches
 
 // make sure the stack exists (and Level 1 carries its name and height)
@@ -38,7 +39,36 @@ export function ensureLevels(p) {
 }
 
 // the history store of a level: the project itself for Level 1, the compartment for the others
-export const storeOf = (p, id) => (id === L1 ? p : p.compartments[id]);
+// A level can be "the same as" another (sameAs): hotel floors, flats, classrooms, parking decks. Both names then lead to
+// one op stream, so there is nothing to keep in step: an edit, an undo or a branch on either is the same edit.
+export const sourceOf = (p, id) => { const c = p.compartments[id]; return c?.sameAs && p.compartments[c.sameAs] ? c.sameAs : id; };
+export const storeOf = (p, id) => { const s = sourceOf(p, id); return s === L1 ? p : p.compartments[s]; };
+// every level drawn from the same stream as this one, itself included
+export const twinsOf = (p, id) => p.levelOrder.filter((x) => sourceOf(p, x) === sourceOf(p, id));
+const STORE = ['shell', 'branches', 'current', 'head'];
+const take = (st) => structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
+const renumber = (p) => p.levelOrder.forEach((id, i) => { const c = p.compartments[id]; if (/^Level \d+$/.test(c.levelName || '')) c.levelName = `Level ${i + 1}`; });
+// Repeat a level n times, straight above it. linked: the copies are the same floor; otherwise each is its own.
+export function repeatLevel(p, id, n, linked) {
+  ensureLevels(p);
+  const src = sourceOf(p, id), from = p.compartments[id], out = [];
+  for (let i = 0; i < n; i++) {
+    const nid = rid('level-'); out.push(nid);
+    p.compartments[nid] = { id: nid, kind: 'level', name: 'Level', levelName: 'Level 0', height: from.height || levelHeightDefault(), access: 'edit', ...(linked ? { sameAs: src } : take(storeOf(p, id))) };
+  }
+  p.levelOrder.splice(p.levelOrder.indexOf(id) + 1, 0, ...out); renumber(p);
+  return out;
+}
+// Give a level its own copy of the floor it shares. The level the others follow hands its floor to the next one first.
+export function unlinkLevel(p, id) {
+  const c = p.compartments[id], tw = twinsOf(p, id).filter((x) => x !== id); if (!tw.length) return false;
+  if (c.sameAs) { const st = take(storeOf(p, id)); delete c.sameAs; Object.assign(c, st); return true; }
+  handOver(p, id, tw); return true;
+}
+function handOver(p, id, tw) {
+  const heir = p.compartments[tw[0]]; delete heir.sameAs; Object.assign(heir, take(storeOf(p, id)));
+  for (const x of tw.slice(1)) p.compartments[x].sameAs = tw[0];
+}
 
 // the stack, from the ground up, with derived elevations (inches)
 export function levelList(p) {
@@ -65,11 +95,13 @@ export function addLevel(p, ops = [], label = 'New level') {
 // Level 1 is the ground and stays; any other level can go (the ones above it come down by its height)
 export function removeLevel(p, id) {
   if (id === L1 || !p.compartments[id]) return false;
-  p.levelOrder = p.levelOrder.filter((x) => x !== id); delete p.compartments[id];
+  const tw = twinsOf(p, id).filter((x) => x !== id);
+  if (tw.length && !p.compartments[id].sameAs) handOver(p, id, tw);      // the others keep the floor they share
+  p.levelOrder = p.levelOrder.filter((x) => x !== id); delete p.compartments[id]; renumber(p);
   if (p.activeLevel === id) p.activeLevel = L1;
   return true;
 }
-export function setLevelHeight(p, id, inches) { const c = p.compartments[id]; if (c) c.height = Math.max(84, Math.min(360, Math.round(inches))); }
+export function setLevelHeight(p, id, inches) { const c = p.compartments[id]; if (c) c.height = Math.max(MIN_H, Math.min(MAX_H, Math.round(inches))); }
 export function renameLevel(p, id, name) { const c = p.compartments[id]; if (c && name.trim()) c.levelName = name.trim().slice(0, 40); }
 
 // ---------- copying the outside walls ----------
@@ -78,8 +110,9 @@ export function renameLevel(p, id, name) { const c = p.compartments[id]; if (c &
 // every wall is copied. New ids, so each level's elements are its own.
 export function outsideWallOps(s, A) {
   const outside = new Set();
-  const roomAt = (x, y) => { const i = Math.floor(x) - A.ox, j = Math.floor(y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H ? A.roomOf[j * A.W + i] : -1; };
+  const roomAt = (x, y) => { const i = Math.floor(x) - A.ox, j = Math.floor(y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H && !A.rooms[A.roomOf[j * A.W + i]]?.out ? A.roomOf[j * A.W + i] : -1; };
   for (const g of A.geo.walls.values()) {
+    if (s.walls[g.id]?.kind === 'guard') continue;      // a terrace's edge is not the building's
     // samples run along the whole wall, not facet by facet: a tight curve's facets are shorter than any one step
     const P = g.P, k = g.t / 2 + 0.75, T = pathLength(P), n0 = Math.max(6, Math.ceil(T / 4));
     for (let m = 0; m < n0; m++) {
@@ -105,11 +138,15 @@ export function outsideWallOps(s, A) {
 // ---------- footprints and slabs ----------
 // A level's footprint: the union of its wall solids with their door and window openings filled back in (the slab runs
 // under a doorway), and holes filled (every hole a ring of walls closes is floor).
-export function footprint(geo) {
+// skip: walls to leave out. Without its guards a floor is what stands under cover: a balcony or a terrace drops out, so
+// nothing is built over it unless the level above reaches that far.
+export const guardsOf = (s) => new Set(Object.values(s.walls).filter((w) => w.kind === 'guard').map((w) => w.id));
+export function footprint(geo, skip = null) {
   const rings = [];
-  for (const g of geo.walls.values()) { rings.push(...g.rings); for (const o of g.openings || []) if (o.rings) rings.push(...o.rings); }
+  for (const g of geo.walls.values()) { if (skip?.has(g.id)) continue; rings.push(...g.rings); for (const o of g.openings || []) if (o.rings) rings.push(...o.rings); }
   if (!rings.length) return [];
-  return outersOf(union(rings));
+  const out = outersOf(union(rings));
+  return out.length > 1 ? union(out) : out;      // a wall standing free inside is on the floor, not a second floor
 }
 export function outersOf(rings) {
   if (!rings.length) return [];
@@ -121,14 +158,15 @@ export function outersOf(rings) {
 // (i = 0 the ground floor slab, then the floors between levels), and roof covers the top level.
 // wells[i]: the openings cut in slab i, the stairwells of the stairs that climb from level i - 1 (holes kept, so a slab
 // can be a ring with a stairwell in it).
-export function slabsOf(fps, wells = []) {
+// covers[i]: the part of level i that the slab above it has to cover (all of it, unless told otherwise).
+export function slabsOf(fps, wells = [], covers = fps) {
   const slabs = fps.map((fp, i) => {
-    const solid = i === 0 ? fp : outersOf(union([...fps[i - 1], ...fp]));
+    const solid = i === 0 ? fp : outersOf(union([...covers[i - 1], ...fp]));
     return wells[i]?.length && solid.length ? difference(solid, wells[i]) : solid;
   });
-  return { slabs, roof: fps.length ? fps[fps.length - 1] : [] };
+  return { slabs, roof: covers.length ? covers[covers.length - 1] : [] };
 }
-export const slabArea = (rings) => rings.reduce((a, r) => a + Math.abs(ringArea(r)), 0);
+export const slabArea = (rings) => Math.abs(rings.reduce((a, r) => a + ringArea(r), 0));      // holes count against it
 
 export function insideAny([x, y], rings) {
   let c = 0;

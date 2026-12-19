@@ -58,6 +58,8 @@ export const RULES = {
   stairHead:    r({ value: 80, text: 'Headroom at least 6 ft 8 in over the stair', source: 'IRC 2021 R311.7.2' }),
   stairFlight:  r({ value: 151, text: 'A flight rises at most 12 ft 7 in between floors or landings', source: 'IRC 2021 R311.7.3' }),
   stairLanding: r({ value: 36, text: 'A landing at the top and bottom of each stair, as wide as the stair and at least 36 in deep', source: 'IRC 2021 R311.7.6' }),
+  guard:        r({ value: 42, text: 'Guard at least 42 in high at an open edge (houses: 36 in)', source: 'IBC 1015.3; houses IRC R312.1.2' }),
+  openEdge:     { text: 'Nothing stands on, and no door opens onto, a floor that is not there', source: 'Physical', status: 'physical' },
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 

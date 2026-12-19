@@ -48,6 +48,11 @@ export function draw(cv, view, s, A, ui) {
 
   // rooms
   for (const rm of A.rooms) {
+    if (rm.open) {      // no floor here: a dashed cross, and whatever is drawn below shows through
+      g.save(); g.beginPath(); for (const c of rm.cells) g.rect(Xg(c % W), Yg((c / W) | 0), S + 0.4, S + 0.4); g.clip();
+      g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([6, 5]); const x0 = Xg(rm.minI), x1 = Xg(rm.maxI + 1), y0 = Yg(rm.minJ), y1 = Yg(rm.maxJ + 1);
+      line(g, x0, y0, x1, y1); line(g, x0, y1, x1, y0); g.restore(); continue;
+    }
     g.fillStyle = SH ? (/Bath/.test(rm.tag) ? SHEET.wet : SHEET.floor) : tintFor(rm.tag);
     fillCells(g, rm.cells, W, Xg, Yg, S);
     if (SH && !/Bedroom|Closet/.test(rm.tag)) {   // wood boards in living areas, a tile grid in wet rooms
@@ -251,7 +256,7 @@ export function draw(cv, view, s, A, ui) {
   for (const rm of A.rooms) {
     if (rm.area < 6) continue;
     label(g, rm.name, X(rm.label.x), Y(rm.label.y) - 7, 13, INK, 500);
-    label(g, `${Math.round(rm.area)} SF`, X(rm.label.x), Y(rm.label.y) + 9, 10, MUT, 400, MONO);
+    label(g, rm.open ? (rm.name.startsWith('Open to below') ? `${Math.round(rm.area)} SF` : 'OPEN TO BELOW') : `${Math.round(rm.area)} SF${rm.people ? ` · ${rm.people} PEOPLE` : ''}`, X(rm.label.x), Y(rm.label.y) + 9, 10, MUT, 400, MONO);
   }
 
   // issue markers
@@ -401,6 +406,7 @@ export function draw(cv, view, s, A, ui) {
 }
 
 function drawDoor(g, d, X, Y, S, sel, glass) {
+  if (d.twin) drawDoor(g, { ...d, ...d.twin, twin: null }, X, Y, S, sel, glass);
   const h = d.hingeP, tip = d.tip;
   if (sel) { g.save(); g.fillStyle = 'rgba(17,18,17,0.07)'; g.beginPath(); g.moveTo(X(h[0]), Y(h[1])); d.arc.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); g.fill(); g.restore(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }
   g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = glass ? 1 : 1.5;

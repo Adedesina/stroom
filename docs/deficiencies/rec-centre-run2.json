@@ -1,0 +1,176 @@
+[
+ {
+  "step": "load the lot by its parcel number",
+  "result": {
+   "msg": "Looking up the lot, the buildings around it and the streets. This can take up to half a minute.",
+   "lot": 62,
+   "b": 101,
+   "radius_ft": 1263.1233595800525,
+   "scale": 0.2
+  },
+  "s": 11.9,
+  "clicks": 2,
+  "keys": 13,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "zoom to the whole lot",
+  "result": 0.2,
+  "s": 0.0,
+  "clicks": 0,
+  "keys": 0,
+  "drags": 0,
+  "wheel": 1
+ },
+ {
+  "step": "draw the mass: 3 straight walls and an arc along the ramp",
+  "result": {
+   "walls": [
+    [
+     250.0,
+     0
+    ],
+    [
+     204.0,
+     0
+    ],
+    [
+     120.0,
+     0
+    ],
+    [
+     219.3,
+     -141.807
+    ]
+   ],
+   "rooms": [
+    "Hall 48184 sf"
+   ],
+   "toast": "Lot 1298040010004 loaded with 101 buildings around it"
+  },
+  "s": 3.7,
+  "clicks": 4,
+  "keys": 10,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "make the arc follow the curved lot line (snap on it)",
+  "result": {
+   "kind": "online",
+   "label": "On lot line"
+  },
+  "s": 1.9,
+  "clicks": 0,
+  "keys": 3,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "feet between each corner aimed at and the corner drawn",
+  "result": [
+   0.3,
+   0.3,
+   0.3,
+   0.3
+  ],
+  "s": 0.0,
+  "clicks": 0,
+  "keys": 0,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "storey height for an arena",
+  "result": {
+   "asked": "45'",
+   "level_is_in": 540,
+   "toast": "Level 1: 45\u2032 floor to floor"
+  },
+  "s": 0.4,
+  "clicks": 1,
+  "keys": 4,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "name the big room and say what it is for",
+  "result": [
+   [
+    "Event hall",
+    "Court",
+    48184,
+    964
+   ]
+  ],
+  "s": 1.1,
+  "clicks": 3,
+  "keys": 12,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "six courts as marks on the floor",
+  "result": {
+   "courts": 6,
+   "walls": 4,
+   "rooms": 1,
+   "clashes": [
+    "Court cuts through a wall"
+   ]
+  },
+  "s": 9.1,
+  "clicks": 1,
+  "keys": 27,
+  "drags": 0,
+  "wheel": 4
+ },
+ {
+  "step": "add a second level (track mezzanine)",
+  "result": {
+   "slab": [
+    1,
+    1
+   ],
+   "levels": "02\nLEVEL 2\n01\nLEVEL 1"
+  },
+  "s": 0.4,
+  "clicks": 1,
+  "keys": 0,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "open the floor over the hall: a track round a void",
+  "result": {
+   "rooms": [
+    [
+     "Hall",
+     23086,
+     false
+    ],
+    [
+     "Open to below",
+     25098,
+     true
+    ]
+   ],
+   "slab": 23300
+  },
+  "s": 10.8,
+  "clicks": 8,
+  "keys": 5,
+  "drags": 0,
+  "wheel": 0
+ },
+ {
+  "step": "3D, whole building",
+  "result": true,
+  "s": 3.3,
+  "clicks": 1,
+  "keys": 2,
+  "drags": 0,
+  "wheel": 0
+ }
+]

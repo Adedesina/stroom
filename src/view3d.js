@@ -116,7 +116,10 @@ export function create3D(el) {
         void main(){ vec4 a = projectionMatrix*modelViewMatrix*vec4(iA,1.0); vec4 b = projectionMatrix*modelViewMatrix*vec4(iB,1.0);
           vec2 na = a.xy/a.w, nb = b.xy/b.w; vec2 d = (nb-na)*uRes; float L = length(d); vec2 dir = L>1e-4 ? d/L : vec2(1.0,0.0); vec2 nrm = vec2(-dir.y, dir.x);
           float t = position.x; vec2 px = mix(na,nb,t)*uRes*0.5; px += nrm*position.y*uWidth*0.5 + dir*(t*2.0-1.0)*uWidth*0.5;
-          float z = mix(a.z/a.w, b.z/b.w, t) - 0.0004; gl_Position = vec4(px*2.0/uRes, z, 1.0); }`,
+          // pulled toward the eye by about a pixel and a half of real distance, never over 6 in: a share of the view depth
+          // would be several feet with a large site loaded, and the walls would show through the roof
+          float lift = clamp(3.0/(projectionMatrix[1][1]*uRes.y), 0.05, 0.5) * abs(projectionMatrix[2][2]);
+          float z = mix(a.z/a.w, b.z/b.w, t) - min(lift, 0.0004); gl_Position = vec4(px*2.0/uRes, z, 1.0); }`,
       fragmentShader: `uniform vec3 uColor; void main(){ gl_FragColor = vec4(uColor, 1.0); }`,
     });
     m.userData.w = LINE_PX[cls];
@@ -190,6 +193,7 @@ export function create3D(el) {
     // floors (flat, pale: the walls and furniture carry the colour); the level being edited shows its rooms, the others stand on their slabs
     const floorPos = new Map();      // one mesh per floor material, not one per strip: a big hall is thousands of strips
     for (const rm of A.rooms) {
+      if (rm.open) continue;
       const m = /Bath|Half bath/.test(rm.tag) ? wetM : floorM;
       const set = new Set(rm.cells), done = new Set();
       for (const c of rm.cells) {
@@ -223,7 +227,7 @@ export function create3D(el) {
       for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
       for (const p of LA.furn) {
         if (p.f.hide) continue;
-        const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = p.def.h / 12;
+        const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = Math.max(0.04, p.def.h / 12);
         const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), p.def.wet ? wetM : furnM); b.position.set(x + w / 2, y + h / 2, z + d / 2); b.castShadow = true; b.receiveShadow = true; gFurn.add(b);
         furnSegs.push(...boxSegs(x, z, w, d, y, y + h));
       }

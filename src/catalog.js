@@ -34,11 +34,15 @@ export const CATALOG = {
     zones: [{ side: 'front', rule: 'sofaFront', reach: 'any' }] },
   armchair: { name: 'Armchair', group: 'Living', w: 32, d: 34, h: 32, tag: 'sofa', seating: true,
     zones: [{ side: 'front', rule: 'sofaFront', reach: 'any' }] },
+
+  // any size, any name: equipment, a vehicle, a bench, a machine, a pallet rack; 0 high = a mark on the floor (a court, a
+  // parking bay, a rug), which a person can walk over and other pieces can stand on
+  block: { name: 'Your own piece', group: 'Any size', w: 60, d: 30, h: 30, tag: 'custom', zones: [] },
 };
 
 // Footprint and zones of a placed piece, in grid cells.
 export function place(f) {
-  const def = CATALOG[f.type];
+  const base = CATALOG[f.type], def = f.name || f.h != null ? { ...base, name: f.name || base.name, h: f.h ?? base.h } : base;
   // a piece can be resized (f.w, f.d in inches) and mirrored (f.flip: its own left and right swap)
   const Win = f.w ?? def.w, Din = f.d ?? def.d;
   const Wc = cellsFor(Win), Dc = cellsFor(Din), r = ((f.rot % 4) + 4) % 4;
@@ -66,5 +70,5 @@ export function place(f) {
     const [fx, fy] = T(Wc / 2, 3), [ox, oy] = T(0, 0), [gx, gy] = T(0, 1);
     face = { x: f.x + fx, y: f.y + fy, gx: gx - ox, gy: gy - oy };
   }
-  return { def, fp, zones, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
+  return { def, fp, zones, flat: def.h === 0, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
 }

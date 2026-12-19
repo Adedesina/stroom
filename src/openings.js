@@ -125,6 +125,7 @@ export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = fal
 }
 
 // ---------- geometry for drawing, cutting and checking ----------
+export const LEAF_MAX = 48;      // inches: a wider door is hung as a pair (widest single leaf: IBC 1010.1.1, recalled, to verify)
 // A door from its jambs: a = the jamb nearer the wall's start, b = the far one, side = the unit vector it opens toward.
 export function doorShape(g, a, b, side) {
   const [hp, op] = g.hinge ? [b, a] : [a, b], leaf = dist(hp, op), c = norm(sub(op, hp));
@@ -152,7 +153,15 @@ export function openingGeom(s, o, kind) {
   // on a square wall the grid analysis also gets the old axis form: v (vertical), c (the line), lo..hi (along it)
   const ax = !w.bulge && (w.x1 === w.x2 || w.y1 === w.y2);
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
-  if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; doorShape(g, A, B, mul(mid.n, o.swing >= 0 ? 1 : -1)); }
+  if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
+    if (o.width * CELL_IN <= LEAF_MAX) doorShape(g, A, B, side);
+    else {      // a pair: one leaf hung on each jamb, meeting in the middle
+      const M = mul(add(A, B), 0.5); g.hinge = 0; doorShape(g, A, M, side);
+      const tw = doorShape({ hinge: 1 }, M, B, side), nc = norm(sub(g.tip, g.hingeP));
+      g.twin = tw; g.swingPoly = [A, add(A, mul(nc, g.leaf)), add(B, mul(nc, g.leaf)), B];
+      const xs = g.swingPoly.map((q) => q[0]), ys = g.swingPoly.map((q) => q[1]); g.swingRect = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+    }
+  }
   else {
     g.sill = o.sill ?? DEF_SILL; g.head = o.head ?? DEF_HEAD; g.glaze = o.glaze || 'curved';
     // the glass: one pane following the wall, or straight panes from jamb to jamb
