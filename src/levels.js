@@ -175,9 +175,13 @@ export function insideAny([x, y], rings) {
 }
 // Where a wall on this level stands past the footprint of the level below: the point to mark, or null.
 // (The slab still reaches it, as a cantilever; the check is soft: it needs structure to carry it.)
+const hung = new WeakMap();      // the answers for a floor below, kept while that floor stands: a wall that hasn't moved isn't asked again
 export function overhangAt(w, below) {
   if (!below || !below.length) return null;
-  const P = centerline(w);
+  const P = centerline(w), k = P.join(';'); let m = hung.get(below); if (!m || m.size > 20000) hung.set(below, m = new Map());
+  if (!m.has(k)) m.set(k, overhang(P, below)); return m.get(k);
+}
+function overhang(P, below) {
   for (let i = 1; i < P.length; i++) {
     const a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L));
     for (let k = 0; k <= n; k++) { const q = [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]; if (!insideAny(q, below)) return q; }

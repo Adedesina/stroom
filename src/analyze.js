@@ -103,6 +103,15 @@ export function frameOf(s) {
   return { ox, oy, W: Math.ceil(x1) + MARGIN - ox, H: Math.ceil(y1) + MARGIN - oy };
 }
 
+// the sun rays already followed, for the last few plans of walls asked about: [numbers that must match, room cells, rays]
+const rayBooks = [];
+function raysFor(solids, roomOf, size) {
+  const nums = Float64Array.from([...size, ...solids.flat(2)]), same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+  let i = rayBooks.findIndex((b) => same(b.nums, nums) && same(b.rooms, roomOf));
+  const book = i < 0 ? { nums, rooms: roomOf.slice(), rays: new Map() } : rayBooks.splice(i, 1)[0];
+  if (book.rays.size > 400000) book.rays.clear();
+  rayBooks.unshift(book); rayBooks.length = Math.min(rayBooks.length, 3); return book.rays;
+}
 // ---------- main ----------
 export function analyze(s, opts = {}) {
   const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
@@ -522,14 +531,21 @@ export function analyze(s, opts = {}) {
     if (cur < L) keep.push([cur, L]);
     for (const [a, b] of keep) { const Q = facetPiece(P, a, b); for (let k = 1; k < Q.length; k++) ssolids.push([Q[k - 1], Q[k]]); }
   }
-  const toGlassOpen = (x, y, sun) => {
-    const L = Math.hypot(sun.dx, sun.dy) || 1, ux = sun.dx / L, uy = sun.dy / L;
+  // Where a ray leaves the building depends on the walls and the windows only, so moving a chair asks nothing new of them:
+  // the answers are kept until a wall, a window or a room's cells change. Tall furniture is asked every time.
+  const rays0 = open ? raysFor(ssolids, roomOf, [W, H, ox, oy]) : null;
+  const leaves = (x, y, ux, uy) => {
     let t = 0, ex = x, ey = y;
     // the first solid the ray meets: if the ray has not left the building by then, it is blocked (no need to walk on)
     const R = W + H, g0 = ssolids.find((g) => crossG(x, y, x + ux * R, y + uy * R, g)); let stop = Infinity;
     if (g0) { const [p, q] = g0, t2 = [q[0] - p[0], q[1] - p[1]]; stop = ((p[0] - x) * t2[1] - (p[1] - y) * t2[0]) / (ux * t2[1] - uy * t2[0]); }
     for (;;) { t += 0.5; if (t > stop + 1) return -1; ex = x + ux * t; ey = y + uy * t; if (roomAt(cellAt(ex, ey)) < 0) break; if (t > W + H) return -1; }
-    if (ssolids.some((g) => crossG(x, y, ex, ey, g)) || tall.some((R) => segRect(x, y, ex, ey, R))) return -1;
+    return ssolids.some((g) => crossG(x, y, ex, ey, g)) ? -1 : t;
+  };
+  const toGlassOpen = (x, y, sun) => {
+    const L = Math.hypot(sun.dx, sun.dy) || 1, ux = sun.dx / L, uy = sun.dy / L, k = `${x},${y},${ux},${uy}`;
+    let t = rays0.get(k); if (t === undefined) rays0.set(k, t = leaves(x, y, ux, uy));
+    if (t < 0 || tall.some((R) => segRect(x, y, x + ux * t, y + uy * t, R))) return -1;
     return Math.max(0, t - 0.5) * CELL_FT;
   };
   const toGlass = (x, y, sun) => {

@@ -970,6 +970,31 @@ def sv02(app):
     return a != b and u == a and r == b and z == b and ok and drift < 3, f'door moved {drift:.2f} in while the wall was reshaped; undo exact {u == a}, redo exact {r == b}, reopened exact {z == b}, door still fits {ok}', app.shot('SV02_curve_door')
 
 
+@test('SV03', 'The browser crashes on a big drawing', 'Everything drawn more than two seconds before the crash is there when it opens again')
+def sv03(app):
+    import shutil, signal, tempfile
+    prof = tempfile.mkdtemp(prefix='stroom-crash-'); n = []
+    ops = [{'t': 'addWall', 'id': f'w{i}', 'x1': (i % 40) * 10, 'y1': (i // 40) * 10, 'x2': (i % 40) * 10 + 6, 'y2': (i // 40) * 10, 'name': 'test data ' * 20} for i in range(900)]
+    look = 'window.__rg && window.__rg.A'
+    with_prof = lambda: app.p.context.browser.browser_type.launch_persistent_context(prof, channel='chrome', headless=True, viewport={'width': 1400, 'height': 900})
+    c = with_prof(); p = c.pages[0]; p.goto(app.url); p.wait_for_function(look, timeout=20000)
+    p.evaluate('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', ops); p.evaluate('(() => { const v = window.__rg.view; v.scale = 12; v.ox = 500; v.oy = 500; window.__rg.recompute(); })()')
+    for i in range(6):      # six walls by hand, above the fixture
+        p.keyboard.press('w')
+        for x in (0, 20): q = p.evaluate(f'window.__rg.toScreen({x}, {-10 - 3 * i})'); p.mouse.click(*(q if isinstance(q, list) else (q['x'], q['y'])))
+        p.keyboard.press('Escape'); p.keyboard.press('Escape'); p.wait_for_timeout(1200)
+    p.wait_for_timeout(2000); n.append(p.evaluate('Object.keys(window.__rg.state.walls).length')); size = p.evaluate('JSON.stringify(window.__rg.project).length')
+    pids = [int(x) for x in subprocess.run(['pgrep', '-f', f'user-data-dir={prof}'], capture_output=True, text=True).stdout.split()]
+    for x in pids:
+        try: os.kill(x, signal.SIGKILL)
+        except ProcessLookupError: pass
+    try: c.close()
+    except Exception: pass
+    time.sleep(1); c = with_prof(); p = c.pages[0]; p.goto(app.url); p.wait_for_function(look, timeout=20000); p.wait_for_timeout(800)
+    n.append(p.evaluate('Object.keys(window.__rg.state.walls).length')); c.close(); shutil.rmtree(prof, ignore_errors=True)
+    return n[0] == 906 and n[0] == n[1], f'{size / 1e6:.1f} MB project: {n[0]} walls before the browser was killed, {n[1]} after opening it again', None
+
+
 @test('DR01', 'Click a door round all four ways it can hang', 'Both sides, both jambs, then back to the first')
 def dr01(app):
     app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 10, 'x2': 30, 'y2': 10}, {'t': 'addDoor', 'id': 'd', 'wall': 'a', 's': 10, 'width': 6, 'swing': 1, 'hinge': 0}], scale=14); seen = []

@@ -90,7 +90,7 @@ export function save(p) {
   if (mine) { keep(text); return; }
   const now = time(heard) > time(stamp()) ? heard : stamp(); if (now && now !== seen && time(now) >= time(seen)) { split(text); return; }
   const rev = `${Math.max(Date.now(), time(seen) + 1)}/${win}`, n = ++seq;
-  try { localStorage.setItem(KEY, text); localStorage.setItem(AT, rev); seen = rev; last = text; hear(true); tell(rev); return; } catch (e) { /* too big, or blocked */ }
+  try { localStorage.setItem(KEY, text); localStorage.setItem(AT, rev); seen = rev; last = text; hear(true); tell(rev); if (text.length > BIG) safe(rev, text); return; } catch (e) { /* too big, or blocked */ }
   last = text; let late = false;
   tx('readwrite', (s) => { const q = s.get(KEY); q.onsuccess = () => { const r = q.result; if (r && r.rev && r.rev !== seen && !r.rev.endsWith(win) && time(r.rev) > time(seen)) late = true; else s.put({ at: time(rev), rev, text }, KEY); }; return q; }).then(() => {
     if (late) { if (!mine) split(text); return; }
@@ -98,6 +98,14 @@ export function save(p) {
     seen = rev; try { localStorage.removeItem(KEY); localStorage.setItem(AT, rev); } catch (e) { /* the database's own stamp still guards it */ }
     hear(true); tell(rev);
   }, () => { if (n === seq) { last = null; hear(false); } });
+}
+// The browser keeps the quick storage in memory and writes a big project to disk minutes later, so a crash would lose those
+// minutes. The database is on disk within a second or two: a big project goes there as well, the latest one at a time.
+const BIG = 200000; let queued = null, writing = false;
+async function safe(rev, text) {
+  queued = { at: time(rev), rev, text }; if (writing) return; writing = true;
+  while (queued) { const q = queued; queued = null; try { await tx('readwrite', (s) => { const g = s.get(KEY); g.onsuccess = () => { if (!(g.result?.at > q.at)) s.put(q, KEY); }; return g; }); } catch (e) { /* the quick storage still has it */ } }
+  writing = false;
 }
 function split(text) { mine = COPY + win; keep(text); other('split'); }
 function keep(text, key = mine) {
