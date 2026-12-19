@@ -76,9 +76,9 @@ export function facetPiece(P, s0, s1) {
 // The faces along a wall that an opening can't cross: at each end, the face of the wall it meets (or 0 for a free end);
 // along the body, the walls that tee into it (their thickness, widened for an angled meeting).
 // What a curved wall takes up where it runs into this one: it fills the wall from where its face leaves ours to its end.
-function curveOn(F, P, e, reach, sa, half) {
+function curveOn(F, P, e, reach, sa, half, far = 8) {
   const Q = e ? [...P].reverse() : P; let a = sa - half, b = sa + half, run = 0;
-  for (let i = 1; i < Q.length && run < 8; i++) {
+  for (let i = 1; i < Q.length && run < far; i++) {
     const l = dist(Q[i - 1], Q[i]), n = Math.max(1, Math.ceil(l * 3));
     for (let k = 1; k <= n; k++) { const q = add(Q[i - 1], mul(sub(Q[i], Q[i - 1]), k / n)); if (F.off(q) > reach) return [a, b]; const u = F.along(q); a = Math.min(a, u); b = Math.max(b, u); }
     run += l;
@@ -99,6 +99,7 @@ export function faces(s, wallId) {
       const sa = F.along(p); if (sa < -JOIN_EPS || sa > L + JOIN_EPS) continue;
       const dirO = FO.at(e ? FO.L : 0).t, hw = half(o, dirO, sa);
       if (sa < JOIN_EPS) ends[0] = Math.max(ends[0], hw); else if (sa > L - JOIN_EPS) ends[1] = Math.max(ends[1], hw);
+      else if (!o.bulge && !o.via && !w.bulge && !w.via && Math.abs(cross(norm(dirO), F.at(sa).t)) < 0.05) body.push(curveOn(F, P, e, (t + wallT(o)) / 2, sa, 0, 1e9));      // a wall in line with this one: just its own length
       else if (o.bulge || o.via) body.push(curveOn(F, P, e, (t + wallT(o)) / 2, sa, wallT(o) / 2));
       else body.push([sa - hw, sa + hw]);
     }

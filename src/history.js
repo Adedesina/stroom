@@ -88,7 +88,7 @@ const tx = async (mode, fn) => { const d = await db(); try { return await new Pr
 export function save(p) {
   const text = JSON.stringify(p); if (text === last) return;      // nothing new: looking around must not write
   if (mine) { keep(text); return; }
-  const now = time(heard) > time(stamp()) ? heard : stamp(); if (now && now !== seen) { split(text); return; }
+  const now = time(heard) > time(stamp()) ? heard : stamp(); if (now && now !== seen && time(now) >= time(seen)) { split(text); return; }
   const rev = `${Math.max(Date.now(), time(seen) + 1)}/${win}`, n = ++seq;
   try { localStorage.setItem(KEY, text); localStorage.setItem(AT, rev); seen = rev; last = text; hear(true); tell(rev); return; } catch (e) { /* too big, or blocked */ }
   last = text; let late = false;

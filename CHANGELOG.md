@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.13 · 2026-12-19 · a lift, and drawings that are safe
+- A lift tool (U). Click where the door is, then which way the car runs back. It opens every slab it passes, cuts its own door where there is a straight wall in front, and lists its stops, which you can switch off floor by floor.
+- A drawing too big for the browser's quick storage goes to its larger storage. If neither has room, a red bar says so and offers a file. Nothing fails in silence.
+- The same drawing open in two windows: the idle one follows the other. If both were changed, nothing is overwritten. Both versions are kept, a bar says so, and you can open either one, save it to a file or delete it, also after closing the browser.
+- Zoom in and the grid gets finer: 6 in, then 3 in, then 1 in. It applies to walls and furniture, and a typed furniture position is kept exactly. Clearance checks still work on 6 in cells, so they take furniture to the nearest 3 in.
+- Set a wall's thickness before you draw it. The next piece of furniture has the size, turn and name of the last one you set.
+- A door can stand closer to a curved wall: it is stopped where the curve really meets the wall.
+- Fixed: clicking a door only went through three of the four ways it can hang.
+- Large floors are quicker to furnish: on a 152-wall floor with 94 pieces, a move takes about 0.2 s instead of 0.8 s. On floors that slow, the automatic suggestions pause and say so.
+
 ## v0.12 · 2026-12-18 · a curve through points
 - A curve tool (C, or the wave button under the tools). Click the points a wall should run through and it draws one smooth curve through all of them. Enter, Esc or a double-click ends it. Click the first point again to close a loop, for an atrium edge, a pool or an island.
 - It is one wall, with one undo. Backspace takes back the last point while you draw. Afterwards drag any point to reshape it, pull a small dot to add a point, or double-click a point to remove it. The rest of the curve barely moves.

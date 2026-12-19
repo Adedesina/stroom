@@ -109,12 +109,14 @@ try:
                 else: u.css(f'[data-level="{u.read("window.__rg.project.levelOrder[0]")}"]'); u.key('v'); u.key('Escape'); u.key('Meta+a'); u.key('Delete'); u.key('Escape')
                 h = M['levels'][i]['height']; pg.fill('#lvH', f'{h / 0.0254:.0f}"'); pg.press('#lvH', 'Enter'); pg.fill('#lvName', M['levels'][i]['name'][:40]); pg.press('#lvName', 'Enter')
                 return {'height_in': u.read('window.__rg.stack.levels.map(l => l.height)'), 'lot': u.read('!!window.__rg.ui.siteGeo?.lot'), 'buildings': u.read('window.__rg.ui.siteGeo?.buildings?.length'), **count()}
-            u.step(f'{L} level', level)
+            fix = os.environ.get('FIX')
+            if fix: ids = u.read('window.__rg.project.levelOrder'); u.css(f'[data-level="{ids[i]}"]')
+            else: u.step(f'{L} level', level)
             def outside():
                 t = F['wallT']; edge(i, 'ext', inset(F['outline'], t), [max(0, r - t / 2) if r else 0 for r in F['radius']], 'curtain' if F['edges'][0] == 'curtain' else 'wall', IN(t))
                 if F.get('slab'): edge(i, 'terrace', inset(F['slab']['outline'], .05), [r - .025 for r in F['slab']['radius']], 'guard', 2)
                 return count()
-            u.step(f'{L} outline and terrace edge', outside)
+            if not fix: u.step(f'{L} outline and terrace edge', outside)
             def inside():
                 st, qt, cv, at = [], [], [], []
                 for w in W:
@@ -129,7 +131,20 @@ try:
                 for w in at:
                     p = w['pts'][:-1]; N = 32; curve([p[round(j * len(p) / N)] for j in range(N)], 'guard', 2, True, True)
                 return {'straight': len(st), 'quarter': len(qt), 'curved': len(cv), 'atrium': len(at), **count()}
-            u.step(f'{L} inside walls', inside)
+            if not fix: u.step(f'{L} inside walls', inside)
+            def undo_doors():
+                """repair pass: take this level's doors and windows, and any piece that is not in the reference, off again"""
+                u.key('v'); u.key('Escape'); want = [T(f['at']) for f in BY[L]['furn']]; n = 0
+                for f in u.read('window.__rg.A.furn.map(p => [p.f.id, p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h / 2])'):
+                    if any(math.dist(f[1:], q) < 1.5 for q in want): continue
+                    near(f[1:]); u.click(*f[1:]); sel = u.read('window.__rg.ui.sel')
+                    if sel == f[0]: u.key('Delete'); n += 1
+                    u.key('Escape')
+                for d in u.read('[...window.__rg.A.doors, ...window.__rg.A.wins].filter(d => !d.virtual && !d.entry).map(d => [d.id, ...d.mid])'):
+                    near(d[1:]); u.click(*d[1:])
+                    if u.read('window.__rg.ui.sel') == d[0]: u.key('Delete')
+                    u.key('Escape'); pg.wait_for_timeout(400)
+                return {'pieces': n, **count()}
             def doors():
                 u.key('v'); u.key('Escape'); bad, turned = [], 0; O = inset(F['outline'], F['wallT'])
                 for o in sorted(BY[L]['opening'], key=lambda o: (o['fam'], o.get('w') or 0)):
@@ -161,16 +176,17 @@ try:
                             okS = same(g['t'], want_s, g['h']) if not g['two'] else True
                             tip = [g['t'][0] - g['h'][0], g['t'][1] - g['h'][1]]; ws = [want_s[0] - q[0], want_s[1] - q[1]]; okS = tip[0] * ws[0] + tip[1] * ws[1] > 0
                             if okS and (g['two'] or math.dist(g['h'], want_h) < w * C * .6): break
-                            pg.wait_for_timeout(450); u.click(*g['m']); turned += 1
+                            pg.wait_for_timeout(450); near(g['m']); u.click(*g['m']); turned += 1
                     u.key('Escape')
                 return {'asked': len(BY[L]['opening']), 'failed': bad, 'flips': turned, **count()}
+            if fix: u.step(f'{L} take doors off', undo_doors)
             u.step(f'{L} doors and windows', doors)
             def open_floor():
                 p = [w['pts'] for w in W if w['pts'][0] == w['pts'][-1] and len(w['pts']) > 20]
                 if not p: return None
                 xs = [q[0] for q in p[0]]; ys = [q[1] for q in p[0]]; u.key('v'); u.key('Escape'); tap(T(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))); u.css('#rmO')
                 u.key('Escape'); return u.read('window.__rg.A.rooms.filter(r => r.open).map(r => Math.round(r.area))')
-            u.step(f'{L} atrium open to below', open_floor)
+            if not fix: u.step(f'{L} atrium open to below', open_floor)
             def stairs():
                 out = []
                 for s in BY['all']['stair']:
@@ -187,7 +203,7 @@ try:
                         for q, v in (('#lfW', s['car']['w']), ('#lfD', s['car']['d']), ('#lfO', s['doorW'])): pg.fill(q, f'{v / 0.0254:.0f}'); pg.press(q, 'Enter')
                         out.append(u.read('document.querySelector("#sel .muted").innerText')); u.key('Escape')
                 return out
-            u.step(f'{L} stairs and lifts', stairs)
+            if not fix: u.step(f'{L} stairs and lifts', stairs)
             def furnish():
                 G = defaultdict(list); pg.evaluate('1')
                 for f in BY[L]['furn']: G[(f['fam'], IN(f['w']), IN(f['d']), int(((270 - f['rot']) / 90) % 4))].append(f)
@@ -211,7 +227,7 @@ try:
                         made += 1
                     u.key('Escape')
                 return {'asked': len(BY[L]['furn']), 'kinds': len(G), 'bad': bad, **count()}
-            if BY[L]['furn'] and not os.environ.get('NOFURN'): u.step(f'{L} furniture', furnish)
+            if not fix and BY[L]['furn'] and not os.environ.get('NOFURN'): u.step(f'{L} furniture', furnish)
             near(T((10.5, 27)), 3.2); u.key('Escape'); u.shot(f'{L}-plan')
             json.dump(u.read('({state: window.__rg.state, paths: Object.fromEntries([...window.__rg.A.geo.walls].map(([k, g]) => [k, g.P])), furn: window.__rg.A.furn.map(p => ({type: p.f.type, name: p.f.name, cx: p.draw.x + p.draw.w / 2, cy: p.draw.y + p.draw.h / 2, w: p.win, d: p.din, rot: p.rot})), openings: [...window.__rg.A.doors, ...window.__rg.A.wins].filter(d => !d.virtual && !d.entry).map(d => ({id: d.id, mid: d.mid, width: d.width, valid: d.valid})), slab: window.__rg.stack.slabs[window.__rg.stack.cur], level: window.__rg.stack.levels[window.__rg.stack.cur].height, checks: window.__rg.A.checks.map(c => c.msg)})'), open(SCR / f'tower-{L}.json', 'w'))
         for i in DO: t = time.time(); build(i); print(f'== {Ls[i]} {time.time() - t:.0f}s unsaved bar: {u.read("!!document.getElementById(`unsaved`)")}', flush=True)

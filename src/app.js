@@ -1771,7 +1771,9 @@ function openExtra(id, kind) {
 function stretchOf(o) { const r = stretchesOf(state, o.wall, o.id).find(([a, b]) => o.s >= a - 1e-6 && o.s + o.width <= b + 1e-6); return r || null; }
 function wireOpenExtra(id, kind) {
   const o = kind === 'door' ? state.doors[id] : state.wins[id], fc = stretchOf(o), t = kind === 'door' ? 'setDoor' : 'setWin';
-  const put = (sNew) => { const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || Math.abs(pl.s - sNew) > 1e-3) return toast('That distance doesn’t fit on this wall'); commit({ t, id, set: { s: Math.round(sNew * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` }); };
+  const put = (sNew) => { const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || !fc || Math.abs(pl.a - fc[0]) > 1e-3) return toast('That distance doesn’t fit on this wall');
+    const off = Math.abs(pl.s - sNew) > 1e-3; commit({ t, id, set: { s: Math.round(pl.s * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` });
+    if (off) toast(`As close as it fits: ${fmtIn((pl.s - pl.a) * CELL_IN)} from the start, ${fmtIn((pl.b - pl.s - o.width) * CELL_IN)} from the end`); };
   num2($('oA'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[0] + i / CELL_IN); });
   num2($('oB'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[1] - o.width - i / CELL_IN); });
   if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });

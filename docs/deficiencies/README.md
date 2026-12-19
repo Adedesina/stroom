@@ -29,7 +29,7 @@ court, an atrium or a hotel floor is.
 | D-010 a court | a "court" in the tray | **your own piece**: any name and size; 0 high is a mark on the floor | parking bay, pallet rack, hospital bed, machine, rug | done (GT06) |
 | D-013 terrace | a slab-offset slider | a **guard**, a fourth kind of wall; past the glass it makes a terrace and the slab follows | balcony, roof deck, loading dock, gallery edge | done (GT07) |
 | D-014 doors | add 36 in | any typed width; over 48 in it is a pair; the next door is the same size | clinic, school, shop front, garage | done (GT05) |
-| D-011 lift, shaft | | a shaft works today: a room opened on each level. A lift has no tool yet | every building over two floors | **half** |
+| D-011 lift, shaft | | **a lift tool**: one lift for every floor, with stops you can skip; a shaft is a room opened on each level | every building over two floors | done (LF01 to LF04) |
 | D-012 free curve | a "wave" or "atrium edge" tool | **a curve through any points**, one wall, open or a closed loop | garden wall, reception desk, pool, bending corridor, undulating facade | done (CV01 to CV06) |
 
 ![The atrium edge, one wall through 16 points](shots-run3/S2b-atrium.png)

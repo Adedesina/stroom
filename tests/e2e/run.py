@@ -1045,6 +1045,14 @@ def tb03(app):
     finally: q.close()
 
 
+@test('DR03', 'A door close to its neighbours', 'Typed too near, it goes as close as it fits and says so; a pier in line with the wall takes only its own length')
+def dr03(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 10, 'x2': 40, 'y2': 10}, {'t': 'addWall', 'id': 'p', 'x1': 10, 'y1': 10, 'x2': 14, 'y2': 10, 'thick': 30}, {'t': 'addWall', 'id': 'b', 'x1': 24, 'y1': 10, 'x2': 24, 'y2': 20}, {'t': 'addDoor', 'id': 'd', 'wall': 'a', 's': 16, 'width': 6, 'swing': 1, 'hinge': 0}], scale=14)
+    app.click(19, 10); app.p.fill('#oA', '0"'); app.p.press('#oA', 'Enter'); a = app.state()['doors']['d']['s']; said = app.ev('document.getElementById("toast").innerText')
+    app.p.fill('#oB', '1"'); app.p.press('#oB', 'Enter'); b = app.state()['doors']['d']['s']
+    return abs((a - 14) * 6 - 2) < .05 and 'As close as it fits' in said and abs(b - (24 - 2.25 / 6 - 2 / 6 - 6)) < .01, f'{(a - 14) * 6:.2f} in past the pier; "{said}"; against the next wall at {b:.3f} of 17.292', None
+
+
 @test('GR01', 'A finer grid when zoomed in', '6 in steps normally, 3 in and then 1 in steps once they are big enough to see')
 def gr01(app):
     out = []
