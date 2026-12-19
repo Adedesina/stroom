@@ -29,6 +29,10 @@ for i, l in enumerate(M['levels']):
         else: w = min(max(off(q, Q) for q in P) for Q in paths.values())
         worst.append((w, e['id'], len(P)))
     r['walls_ref'] = len(worst); r['walls_3in'] = sum(w[0] <= 3 for w in worst); r['walls_12in'] = sum(w[0] <= 12 for w in worst); r['missed'] = [(round(w[0], 1), w[1], w[2]) for w in sorted(worst, reverse=True) if w[0] > 3][:8]
+    # the other way round: every wall drawn inside must be one in the reference
+    RW = [[T(p) for p in e['pts']] for e in E if e['type'] == 'wall']; W0 = D['state']['walls']; ext = {'curtain', 'guard'}
+    ed = [[T(p) for p in o['outline']] for o in (F, F.get('slab') or F)]; ed = [p + p[:1] for p in ed]
+    r['drawn'] = len(paths); r['stray'] = [(i, round(m, 1)) for i, Q in paths.items() for m in [min(max(off(q, P) for q in Q) for P in RW + ed)] if m > (3 if W0[i].get('kind') not in ext and F['edges'][0] == 'curtain' else 30)]
     at = [w for w in worst if w[2] > 100]; r['atrium_worst'] = round(at[0][0], 1) if at else None
     O = [T(p) for p in (F.get('slab') or F)['outline']]; R = (F.get('slab') or F)['radius']; edge = list(paths.values()) if F.get('slab') else [q + q[:1] for q in D['slab']]      # a terrace's edge is its guard; the slab also covers the podium roof below
     r['outline_worst'] = round(max(min(off(q, Q) for Q in edge) for k in range(len(O)) for q in [((O[k][0] + O[(k + 1) % len(O)][0]) / 2, (O[k][1] + O[(k + 1) % len(O)][1]) / 2)]), 1) if edge else None

@@ -235,6 +235,11 @@ export function solveWalls(s, doorGeoms = []) {
       A.ends[a.e] = { kind: 'I', with: [B.id] }; B.ends[b.e] = { kind: 'I', with: [A.id] };
       out.push({ kind: 'I', a: A.id, b: B.id, at: p }); return;
     }
+    if (c > Math.cos(3 * Math.PI / 180)) { // one wall drawn on top of another: there is no corner, the stronger one keeps the shared area
+      const [run, stop] = prio(A) >= prio(B) ? [a, b] : [b, a]; stop.it.cutBy.add(run.it.id);
+      run.it.ends[run.e] = { kind: 'I', with: [stop.it.id] }; stop.it.ends[stop.e] = { kind: 'I', with: [run.it.id] };
+      out.push({ kind: 'I', a: A.id, b: B.id, at: p }); return;
+    }
     const tA = A.t, tB = B.t, nA = left(a.d), nB = left(b.d);
     // mitre: the faces of A meet the matching faces of B; the cut runs corner to corner
     const q1 = lineX(add(p, mul(nA, tA / 2)), a.d, sub(p, mul(nB, tB / 2)), b.d);

@@ -1070,6 +1070,13 @@ def im01(app):
     return a == b == [8] and c == [16], f'opened {a}, the same after reopening {b}; my own drawing back {c}', None
 
 
+@test('DW01', 'The same wall drawn twice', 'It looks like one wall: nothing sticks out past its ends')
+def dw01(app):
+    app.reset([{'t': 'addWall', 'id': i, 'x1': 10, 'y1': 2, 'x2': 10, 'y2': 22, 'thick': 8} for i in 'ab'] + [{'t': 'addWall', 'id': 'c', 'x1': 0, 'y1': 2, 'x2': 20, 'y2': 2}], scale=14)
+    b = app.ev("[...__rg.A.geo.walls.values()].flatMap(g => g.rings.flat()).filter(p => p[0] > 8 && p[0] < 12).map(p => p[1])"); n = len(app.ev('window.__rg.A.geo.walls.get("a").rings'))
+    return min(b) > 1 and max(b) < 23 and n == 1, f'the pair spans {min(b):.2f} to {max(b):.2f} (drawn 2 to 22)', None
+
+
 @test('GR01', 'A finer grid when zoomed in', '6 in steps normally, 3 in and then 1 in steps once they are big enough to see')
 def gr01(app):
     out = []
