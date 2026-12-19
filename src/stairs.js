@@ -64,7 +64,9 @@ export function stairPlan(st, rise) {
 }
 
 // how much of a set of rings a polygon covers (sq cells): walls over the stair, the landings, the opening
-export const overlapArea = (rings, poly) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => a + Math.abs(ringArea(r)), 0) : 0);
+const boxR = (r) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of r) { if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; } return [a, b, c, d]; };
+const near = (rings, poly) => { const p = boxR(poly); return rings.filter((r) => { const q = boxR(r); return q[0] < p[2] && p[0] < q[2] && q[1] < p[3] && p[1] < q[3]; }); };
+export const overlapArea = (all, poly, rings = near(all, poly)) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => a + Math.abs(ringArea(r)), 0) : 0);
 
 // a short description for the inspector and the label: "16 risers of 7½ in, 15 treads of 11 in"
 export function stairSummary(pl) {

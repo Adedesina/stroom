@@ -48,9 +48,11 @@ export function place(f) {
   const Wc = cellsFor(Win), Dc = cellsFor(Din), r = ((f.rot % 4) + 4) % 4;
   const T0 = (px, py) => r === 0 ? [px, py] : r === 1 ? [Dc - py, px] : r === 2 ? [Wc - px, Dc - py] : [py, Wc - px];
   const T = f.flip ? (px, py) => T0(Wc - px, py) : T0;
+  // a piece may stand anywhere (f.x, f.y); the checks work on 6 in cells, so they take the cells nearest to it (within 3 in)
+  const gx0 = Math.round(f.x), gy0 = Math.round(f.y);
   const toWorld = (x, y, w, h) => {
     const [ax, ay] = T(x, y), [bx, by] = T(x + w, y + h);
-    return { x: f.x + Math.min(ax, bx), y: f.y + Math.min(ay, by), w: Math.abs(bx - ax), h: Math.abs(by - ay) };
+    return { x: gx0 + Math.min(ax, bx), y: gy0 + Math.min(ay, by), w: Math.abs(bx - ax), h: Math.abs(by - ay) };
   };
   const local = (side, dep) => side === 'front' ? [0, Dc, Wc, dep] : side === 'back' ? [0, -dep, Wc, dep]
     : side === 'left' ? [-dep, 0, dep, Dc] : [Wc, 0, dep, Dc];
@@ -63,7 +65,7 @@ export function place(f) {
   });
   // true-size drawing rectangle (inches -> cells), anchored like the footprint
   const tw = Win / 6, td = Din / 6;
-  const draw = r % 2 ? { x: fp.x, y: fp.y, w: td, h: tw } : { x: fp.x, y: fp.y, w: tw, h: td };
+  const draw = r % 2 ? { x: f.x, y: f.y, w: td, h: tw } : { x: f.x, y: f.y, w: tw, h: td };
   // a bed knows where the sleeper's face is when sitting up, and which way they look
   let face = null;
   if (def.tag === 'bed') {

@@ -308,3 +308,7 @@ body.sheet .sty { bottom: 132px; }
 @media (max-height: 780px) { .tools .tool, .tools .tool-ax { width: 34px; height: 32px; } .tools .tool-ax { margin-top: 3px; } .tools { gap: 1px; padding: 5px; } }
 #unsaved { position: fixed; z-index: 60; left: 50%; top: 130px; transform: translateX(-50%); background: #b3261e; color: #fff; padding: 10px 14px; border-radius: 10px; display: flex; gap: 12px; align-items: center; font-size: 13px; }
 #unsaved button { background: #fff; color: #b3261e; border: 0; border-radius: 7px; padding: 5px 9px; }
+.insp .drawkind label { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; font: 10px var(--mono); color: var(--mut); text-transform: uppercase; } .insp .drawkind input { width: 70px; }
+.vbar { position: fixed; z-index: 59; left: 50%; top: 130px; transform: translateX(-50%); max-width: min(720px, calc(100vw - 24px)); background: #8a5300; color: #fff; padding: 10px 14px; border-radius: 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 13px; }
+.vbar button { background: #fff; color: #6b4000; border: 0; border-radius: 7px; padding: 5px 9px; }
+#unsaved ~ .vbar, .vbar ~ #unsaved { margin-top: 56px; }

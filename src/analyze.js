@@ -513,7 +513,7 @@ export function analyze(s, opts = {}) {
   // From a plan point, follow the ray toward the sun to the shell. Returns feet to the glass, or -1.
   // On a real site: walk toward the sun until the ray leaves the building; it must have gone out through glass
   // (walls and doors are solid to the sun, tall furniture too). Returns feet to where it left, or -1.
-  const ssolids = [];
+  let ssolids = [];
   if (open) for (const w of walls) {
     const P = centerline(w), L = pathLength(P);
     const gaps = wins.filter((g) => g.valid && g.wall === w.id).map((g) => [g.s0, g.s1]).sort((a, b) => a[0] - b[0]);
@@ -525,7 +525,10 @@ export function analyze(s, opts = {}) {
   const toGlassOpen = (x, y, sun) => {
     const L = Math.hypot(sun.dx, sun.dy) || 1, ux = sun.dx / L, uy = sun.dy / L;
     let t = 0, ex = x, ey = y;
-    for (;;) { t += 0.5; ex = x + ux * t; ey = y + uy * t; if (roomAt(cellAt(ex, ey)) < 0) break; if (t > W + H) return -1; }
+    // the first solid the ray meets: if the ray has not left the building by then, it is blocked (no need to walk on)
+    const R = W + H, g0 = ssolids.find((g) => crossG(x, y, x + ux * R, y + uy * R, g)); let stop = Infinity;
+    if (g0) { const [p, q] = g0, t2 = [q[0] - p[0], q[1] - p[1]]; stop = ((p[0] - x) * t2[1] - (p[1] - y) * t2[0]) / (ux * t2[1] - uy * t2[0]); }
+    for (;;) { t += 0.5; if (t > stop + 1) return -1; ex = x + ux * t; ey = y + uy * t; if (roomAt(cellAt(ex, ey)) < 0) break; if (t > W + H) return -1; }
     if (ssolids.some((g) => crossG(x, y, ex, ey, g)) || tall.some((R) => segRect(x, y, ex, ey, R))) return -1;
     return Math.max(0, t - 0.5) * CELL_FT;
   };
@@ -551,7 +554,10 @@ export function analyze(s, opts = {}) {
     const d = sunny(face.x, face.y, eyeH, sun); if (d == null) return { lit: false, eyes: false };
     return { lit: true, eyes: face.gx * sun.dx + face.gy * sun.dy >= cone, d };
   };
+  // what stands nearest the sleeper is tried first: a blocked ray is settled by the walls of its own room
+  const nearest = (f) => { ssolids = ssolids.map((g) => [(g[0][0] + g[1][0]) / 2 - f.x, (g[0][1] + g[1][1]) / 2 - f.y, Math.hypot(g[1][0] - g[0][0], g[1][1] - g[0][1]), g]).map(([x, y, l, g]) => [Math.hypot(x, y) - l / 2, g]).sort((a, b) => a[0] - b[0]).map((q) => q[1]); };
   for (const p of furn.filter((p) => p.face)) {
+    nearest(p.face);
     const wake = p.f.wake ?? 450, pref = p.f.sun || 'avoid';
     const seasons = SEASONS.map((se) => {
       const slots = [];

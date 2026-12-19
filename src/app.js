@@ -1,7 +1,7 @@
 import { OPEN_SITE, applyOp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
-import { CATALOG } from './catalog.js';
+import { CATALOG, place } from './catalog.js';
 import { RULES } from './rules.js';
 import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
@@ -75,13 +75,47 @@ hist.onSave((ok) => {
   if (b) return; b = document.createElement('div'); b.id = 'unsaved'; b.setAttribute('role', 'alert');
   b.innerHTML = 'Not saved: this browser has no room left. Your last changes are only on screen. <button>Save to a file</button>'; b.querySelector('button').onclick = exportProject; document.body.append(b);
 });
+// Two windows on one drawing: an idle one follows; one with edits of its own keeps them as a separate copy, and both are offered.
+function openProject(p, at = p.activeLevel) {
+  project = p; siteC.compartments(project); lv.ensureLevels(project); if (project.levelOrder.includes(at)) project.activeLevel = at;
+  lvCache.clear(); siteKey = ''; preview = null;
+}
+let following = false, again = false;
+async function followOther() {
+  if (following) { again = true; return; } following = true;      // news during a read: read once more after it
+  try {
+    const r = await hist.news(() => project);
+    if (r) { if (drag || chain || ui.numeric != null) setTimeout(followOther, 400); else { openProject(r.p, project.activeLevel); hist.follow(r, project); renderLevels(); recompute(); } }
+  } finally { following = false; }
+  if (again) { again = false; followOther(); return; }
+  versionsBar();
+}
+const bar = (id, html, acts) => { let b = $(id); if (!html) { b?.remove(); return; } if (!b) { b = document.createElement('div'); b.id = id; b.className = 'vbar'; b.setAttribute('role', 'alert'); document.body.append(b); } b.innerHTML = html; b.querySelectorAll('button').forEach((x, i) => (x.onclick = () => acts[i](x))); };
+async function versionsBar() {
+  if (hist.isSplit()) {
+    bar('versions', '<span>This drawing was also changed in another window. Nothing was overwritten: your edits here are kept as their own copy.</span><button>Open the other one</button><button>Use this one</button>', [
+      async () => { const p = await hist.leaveSplit(); if (p) { openProject(p); renderLevels(); recompute(); } versionsBar(); },
+      async () => { if (!(await hist.swapIn(JSON.stringify(project)))) toast('Not switched: no room to keep the other version'); versionsBar(); }]); return;
+  }
+  const c = await hist.copies(), k = c[0]; if (!k) { bar('versions'); return; }
+  const when = new Date(k.at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  bar('versions', `<span>Another version of this drawing was kept, last changed ${when}${c.length > 1 ? ` (and ${c.length - 1} more)` : ''}.</span><button>Open it</button><button>Save it to a file</button><button>Delete it</button>`, [
+    async () => { const p = await hist.swapIn(k.text, k.key); if (!p) { toast('Not switched: no room to keep both'); return; } openProject(p); renderLevels(); recompute(); toast('Opened. The version you had open is kept'); versionsBar(); },
+    () => download(new Blob([JSON.stringify({ project: JSON.parse(k.text) }, null, 2)], { type: 'application/json' }), 'stroom-other-version.json'),
+    async (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete for good?'; return; } await hist.dropCopy(k.key); versionsBar(); }]);
+}
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); };
+hist.onOther((what) => (what === 'split' ? versionsBar() : followOther()));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) followOther(); });
+window.addEventListener('pageshow', (e) => { if (e.persisted) followOther(); });
+setTimeout(versionsBar, 0);
 // ---------- core loop ----------
 function recompute({ keepForks = false } = {}) {
   state = levelState(project.activeLevel);
   refreshSite();
   refreshAxes();
   stack = levelStack();
-  A = analyze(state, aopts());
+  const t0 = performance.now(); A = analyze(state, aopts()); ui.slow = performance.now() - t0;
   finishStack();
   for (const id of [...ui.selSet]) if (!entity(id)) ui.selSet.delete(id);
   startBand();
@@ -441,9 +475,8 @@ function turnOp(ids, deg, c = null) {
   if (!deg) return { error: 'Not turned' };
   if (ids.length === 1 && state.furn[ids[0]]) {
     const f = state.furn[ids[0]], q = (((Math.round(deg / 90) % 4) + 4) % 4); if (!q) return { error: 'Not turned' };
-    const p = A.furn.find((x) => x.f.id === f.id), s = cloneState(state); s.furn[f.id].rot = (f.rot + q) % 4;
-    const r = analyze(s).furn.find((x) => x.f.id === f.id);
-    return { op: { t: 'moveFurn', id: f.id, type: f.type, x: Math.round(f.x + p.cx - r.cx), y: Math.round(f.y + p.cy - r.cy), rot: (f.rot + q) % 4 } };
+    const p = A.furn.find((x) => x.f.id === f.id), r = place({ ...f, rot: (f.rot + q) % 4 });
+    return { op: { t: 'moveFurn', id: f.id, type: f.type, ...(f.x % 1 || f.y % 1 ? { x: f.x + (p.draw.w - r.draw.w) / 2, y: f.y + (p.draw.h - r.draw.h) / 2 } : { x: Math.round(f.x + p.cx - r.cx), y: Math.round(f.y + p.cy - r.cy) }), rot: (f.rot + q) % 4 } };
   }
   return rotateOp(state, ids, deg, c);
 }
@@ -482,7 +515,8 @@ function previewOp(op) {
 function scheduleForks() {
   clearTimeout(forksTimer); if (cancelForks) cancelForks();
   forks = []; renderForks();
-  if (L().head < hist.branch(L()).ops.length) return;
+  // each suggestion costs a whole analysis: on a floor where that is slow, looking for them would freeze the drawing
+  if (L().head < hist.branch(L()).ops.length || ui.slow > 80) return;
   forksTimer = setTimeout(() => {
     const s = state, base = A;
     const o = aopts(); cancelForks = ghostForks(s, base, (res) => { forks = res; renderForks(); }, 8, { upper: o.upper, below: o.below, lot: o.lot });
@@ -583,7 +617,7 @@ function travelInto(a) {
 }
 // a new wall from a to b: straight, or (arc tool) an arc that leaves a tangent to whatever it continues from
 function newWallOp(id, a, b, arc, into) {
-  const op = { t: 'addWall', id, x1: a[0], y1: a[1], x2: b[0], y2: b[1], ...WALL_KINDS[ui.wallKind || 'wall'].set };
+  const op = { t: 'addWall', id, x1: a[0], y1: a[1], x2: b[0], y2: b[1], ...WALL_KINDS[ui.wallKind || 'wall'].set, ...drawThick() };
   if (!arc) return { op, tangent: false };
   const L = dist(a, b), k = into ? tangentBulge(a, b, into) : null;
   if (k != null && Math.abs(k) > 0.05 && Math.abs(k) <= L * 2) return { op: { ...op, bulge: Math.round(k * 1e4) / 1e4 }, tangent: true };
@@ -673,6 +707,7 @@ function cursorFor() {
 // 2 ft or less on the ground). Zoomed out over a whole block they would drag every click onto someone else's corner.
 const snapLines = () => (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines);
 // the grid is 6 in; zoomed in close enough to see them, 3 in and then 1 in steps
+const snapTo = (v, g) => Math.round(Math.round(v / g) * g * 1e6) / 1e6;
 const gridStep = () => (view.scale >= 40 ? 1 / 6 : view.scale >= 20 ? 0.5 : 1);
 function snapPoint(p, from = null, { free = false, skip = null, skipPt = null, also = null } = {}) {
   if (also && !altDown) for (const q of also) if (dist(q, [p.x, p.y]) < SNAP_PX / view.scale) return { x: q[0], y: q[1], kind: 'end', label: 'First point' };
@@ -1012,7 +1047,7 @@ cv.addEventListener('pointermove', (e) => {
     drag.op = res.op; ui.hover = { x: p.x, y: p.y, text: `radius ${ftIn(Math.round(res.R * CELL_IN))}${stop}` }; previewOp(res.op); return;
   }
   if (drag.mode === 'furn') {
-    let x = Math.round(p.x - drag.dx), y = Math.round(p.y - drag.dy);
+    let x = snapTo(p.x - drag.dx, gridStep()), y = snapTo(p.y - drag.dy, gridStep());
     // equal spacing: centred between its neighbours, or a gap matching one already in the row (Alt: off)
     ui.spacing = null;
     if (!altDown) { const sp = spacingSnap(state, A, state.furn[drag.id], x, y, view.scale); x = sp.x; y = sp.y; ui.spacing = sp.marks.length ? sp.marks : null; }
@@ -1077,7 +1112,7 @@ function chainPreview(e) {
 // corner. Back on its first point it closes into a loop.
 function curveOp(to, kind) {
   const Q = [...chain.pts, ...(to ? [to] : [])], n = Q.length - 1; if (n < 1) return null;
-  const op = { t: 'addWall', id: chain.id, x1: Q[0][0], y1: Q[0][1], x2: Q[n][0], y2: Q[n][1], ...WALL_KINDS[ui.wallKind || 'wall'].set };
+  const op = { t: 'addWall', id: chain.id, x1: Q[0][0], y1: Q[0][1], x2: Q[n][0], y2: Q[n][1], ...WALL_KINDS[ui.wallKind || 'wall'].set, ...drawThick() };
   const loop = n > 2 && dist(Q[0], Q[n]) < JOIN_EPS; if (loop) { op.x2 = op.x1; op.y2 = op.y1; }
   if (n > 1) op.via = Q.slice(1, n); if (loop) return { op, note: 'close the loop' };
   const from = chain.into, ahead = (t, d) => t && t[0] * d[0] + t[1] * d[1] > 0.5;      // within 60 degrees
@@ -1199,7 +1234,7 @@ function tap(d, p) {
   if (d.mode === 'opening' && (d.kind === 'window' || d.part === 'swing')) { selectIds([d.id]); recompute({ keepForks: true }); return; }
   if (d.mode === 'opening') {    // one click on a door's opening or leaf flips it (the swing cycles); a click on its swing only selects it
     const dr = state.doors[d.id]; selectIds([d.id]);
-    const seq = [[dr.swing, 1 - dr.hinge], [-dr.swing, dr.hinge]];
+    const seq = [[dr.swing, 1 - dr.hinge], [-dr.swing, 0]];      // all four ways a door can hang, then round again
     const [swing, hinge] = dr.hinge === 0 ? seq[0] : seq[1];
     commit({ t: 'setDoor', id: d.id, set: { swing, hinge } }); return;
   }
@@ -1236,15 +1271,17 @@ function buildTray() {
     `<button class="ti-btn" data-type="${t}" title="Drag onto the plan">${d.name}<span>${Math.round(d.w)}×${Math.round(d.d)} in</span></button>`).join('')).join('');
   $('tray').querySelectorAll('.ti-btn').forEach((b) => b.addEventListener('pointerdown', (e) => startNew(e, b.dataset.type)));
 }
+// where a piece lands with its middle at x, y: on the grid, which gets finer as you zoom in
+function dropAt(x, y, b) { const g = gridStep(), R = g < 1 ? b.draw : b.fp; return { x: snapTo(x - R.w / 2, g), y: snapTo(y - R.h / 2, g) }; }
 function startNew(e, type) {
   e.preventDefault();
-  const def = CATALOG[type], start = { x: e.clientX, y: e.clientY };
+  const last = (ui.furnLast || {})[type] || {}, { rot = 0, ...size } = last, b = place({ type, x: 0, y: 0, rot, ...size }), start = { x: e.clientX, y: e.clientY };      // the next one is the same size, turned the same way
   let op = null;
   const move = (ev) => {
     const r = cv.getBoundingClientRect();
     if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) { op = null; preview = null; paint(); return; }
     const p = toCell(ev);
-    op = { t: 'addFurn', id: op?.id || rid('f'), type, x: Math.round(p.x - def.w / 12), y: Math.round(p.y - def.d / 12), rot: 0 };
+    op = { t: 'addFurn', id: op?.id || rid('f'), type, ...dropAt(p.x, p.y, b), rot, ...size };
     previewOp(op);
   };
   const up = (ev) => {
@@ -1432,9 +1469,9 @@ function rotateSelected(dir = 1) {
   if (f) {
     if (f.lock) { toast('Locked. Press L to unlock it.'); return; }
     const p = A.furn.find((x) => x.f.id === f.id), cx = p.cx, cy = p.cy, r = (f.rot + (dir > 0 ? 1 : 3)) % 4;
-    const s = cloneState(state); s.furn[f.id].rot = r;
-    const q = analyze(s).furn.find((x) => x.f.id === f.id);
-    commit({ t: 'moveFurn', id: f.id, type: f.type, x: Math.round(f.x + cx - q.cx), y: Math.round(f.y + cy - q.cy), rot: r });
+    const q = place({ ...f, rot: r });
+    ui.furnLast = { ...(ui.furnLast || {}), [f.type]: { ...(f.name ? { name: f.name } : {}), ...(f.h != null ? { h: f.h } : {}), ...(f.w != null ? { w: f.w } : {}), ...(f.d != null ? { d: f.d } : {}), rot: r } };
+    commit({ t: 'moveFurn', id: f.id, type: f.type, ...(f.x % 1 || f.y % 1 ? { x: f.x + (p.draw.w - q.draw.w) / 2, y: f.y + (p.draw.h - q.draw.h) / 2 } : { x: Math.round(f.x + cx - q.cx), y: Math.round(f.y + cy - q.cy) }), rot: r });
     return;
   }
   if (ids.every((id) => state.doors[id] || state.wins[id])) { toast('Doors and windows turn with their wall; click a door to flip it'); return; }
@@ -1623,7 +1660,7 @@ function wallProps(id) {
   const sel = (e) => `<select data-end="${e}">${[['auto', 'Join: auto'], ['miter', 'Join: mitre'], ['butt', 'Join: butt (stop here)'], ['off', 'Join: off']].map(([v, t]) => `<option value="${v}" ${((w.join && w.join[e]) || 'auto') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
   return `<h3>Wall · ${ftIn(lenIn)}${kind ? ' · ' + kind : ''}</h3>
     <div class="props">
-      <label>Thickness<input id="wT" type="number" min="2" max="24" step="0.5" value="${w.thick ?? DEF_T_IN}"><em>in</em></label>
+      <label>Thickness<input id="wT" type="number" min="2" max="60" step="0.5" value="${w.thick ?? DEF_T_IN}"><em>in</em></label>
       <label>Height<input id="wH" type="number" min="12" max="240" step="1" value="${w.height ?? ''}" placeholder="${wallHs(state, w)}" title="Empty: the wall rises to the slab above (${wallHs(state, w)} in on this level)"><em>in</em></label>
       ${isSpline(w) ? '' : `<label>Curve<input id="wB" type="number" step="1" value="${Math.round((w.bulge || 0) * CELL_IN)}"><em>in</em></label>`}
     </div>
@@ -1657,9 +1694,12 @@ function wireRoomCard(el) {
   if ($('rmO')) $('rmO').onclick = () => set({ open: !r.said?.open }, r.said?.open ? `${r.name}: floor put back` : `${r.name}: open to below`);
 }
 // what the wall and arc tools draw: shown only while one of them is in hand
+// the thickness the next walls are drawn with (per kind), until it is changed
+const drawThick = () => { const t = (ui.drawT || {})[ui.wallKind || 'wall']; return t ? { thick: t } : {}; };
 function renderDraw() {
   const el = $('drawKind'); if (!el) return; el.hidden = !(DRAWS.has(ui.tool)); if (el.hidden) return;
-  el.innerHTML = Object.entries(WALL_KINDS).map(([k, v]) => `<button data-dk="${k}" class="${(ui.wallKind || 'wall') === k ? 'on' : ''}">${v.name}</button>`).join('');
+  el.innerHTML = Object.entries(WALL_KINDS).map(([k, v]) => `<button data-dk="${k}" class="${(ui.wallKind || 'wall') === k ? 'on' : ''}">${v.name}</button>`).join('') + `<label title="The thickness of the next walls you draw. Empty: the usual one for this kind.">Thick<input id="dkT" type="number" min="2" max="60" step="0.5" value="${(ui.drawT || {})[ui.wallKind || 'wall'] ?? ''}" placeholder="${WALL_KINDS[ui.wallKind || 'wall'].set?.thick ?? DEF_T_IN}"><em>in</em></label>`;
+  num2($('dkT'), (v) => { const n = Math.max(2, Math.min(60, Math.round(+v * 4) / 4)); (ui.drawT ||= {})[ui.wallKind || 'wall'] = +v > 0 ? n : null; });
   el.querySelectorAll('[data-dk]').forEach((b) => (b.onclick = () => { ui.wallKind = b.dataset.dk; renderDraw(); if (chain && lastMove) chainPreview(lastMove); }));
 }
 const common = () => `<div class="row">${btn('xDup', 'Duplicate', 'Cmd+D')}${btn('xMir', 'Mirror', 'M · Shift+M top to bottom')}${btn('xLock', ui.selSet.size && [...ui.selSet].every((i) => entity(i)?.lock) ? 'Unlock' : 'Lock', 'L')}</div>`;
@@ -1701,17 +1741,17 @@ function wireWallExtra(id) {
 function furnExtra(id, p) {
   const f = state.furn[id];
   return `<div class="props">
-      <label>X<input id="fX" type="text" value="${fmtIn(p.fp.x * CELL_IN)}"></label><label>Y<input id="fY" type="text" value="${fmtIn(p.fp.y * CELL_IN)}"></label>
+      <label>X<input id="fX" type="text" value="${fmtIn(p.draw.x * CELL_IN)}"></label><label>Y<input id="fY" type="text" value="${fmtIn(p.draw.y * CELL_IN)}"></label>
       <label>Width<input id="fW" type="number" min="6" max="6000" step="1" value="${p.win}"><em>in</em></label><label>Depth<input id="fD" type="number" min="6" max="6000" step="1" value="${p.din}"><em>in</em></label>${f.type === 'block' ? `<label>Height<input id="fH" type="number" min="0" max="1200" step="1" value="${p.def.h}" title="0: a mark on the floor (a court, a parking bay, a rug)"><em>in</em></label><label>Name<input id="fNm" type="text" maxlength="40" value="${esc(f.name || '')}" placeholder="What is it?"></label>` : ''}
     </div>${f.type !== 'block' && (f.w != null || f.d != null) ? '<p class="muted">Custom size (catalogue ' + p.def.w + ' × ' + p.def.d + ' in)</p>' : ''}
     <div class="row">${btn('fAl', 'Back onto wall', 'Turns it to face the room, backed onto the nearest wall')}${btn('fHide', 'Hide', 'H · Shift+H shows all')}</div>${common()}`;
 }
 function wireFurnExtra(id, p) {
   const f = state.furn[id];
-  const pos = (axis, v) => { const i = lenIn(v); if (i == null) return toast('Type a position like 12\'6'); const c = Math.round(i / CELL_IN), d = c - (axis === 'x' ? p.fp.x : p.fp.y); commit({ t: 'moveFurn', id, type: f.type, x: f.x + (axis === 'x' ? d : 0), y: f.y + (axis === 'y' ? d : 0), rot: f.rot }); };
+  const pos = (axis, v) => { const i = lenIn(v); if (i == null) return toast('Type a position like 12\'6'); const d = Math.round(i / CELL_IN * 1e6) / 1e6 - (axis === 'x' ? f.x : f.y); commit({ t: 'moveFurn', id, type: f.type, x: f.x + (axis === 'x' ? d : 0), y: f.y + (axis === 'y' ? d : 0), rot: f.rot }); };
   num2($('fX'), (v) => pos('x', v)); num2($('fY'), (v) => pos('y', v));
-  const size = (k, v) => { const n = Math.max(6, Math.min(6000, Math.round(+v))); if (!n) return; const def = CATALOG[f.type], set = { [k]: n === def[k] ? undefined : n }; commit({ t: 'batch', ops: [{ t: 'delFurn', id, type: f.type }, { t: 'addFurn', ...structuredClone(f), ...set, id }], label: `${def.name} ${k === 'w' ? 'width' : 'depth'} ${n} in` }); };
-  const same = (set, label) => commit({ t: 'setFurn', id, type: f.type, set, label });
+  const size = (k, v) => { const n = Math.max(6, Math.min(6000, Math.round(+v))); if (!n) return; const def = CATALOG[f.type], set = { [k]: n === def[k] ? undefined : n }; (ui.furnLast ||= {})[f.type] = { ...(ui.furnLast[f.type] || {}), rot: f.rot, [k]: set[k] }; commit({ t: 'batch', ops: [{ t: 'delFurn', id, type: f.type }, { t: 'addFurn', ...structuredClone(f), ...set, id }], label: `${def.name} ${k === 'w' ? 'width' : 'depth'} ${n} in` }); };
+  const same = (set, label) => { if (f.type === 'block') (ui.furnLast ||= {})[f.type] = { ...(ui.furnLast[f.type] || {}), rot: f.rot, ...set }; commit({ t: 'setFurn', id, type: f.type, set, label }); };
   num2($('fH'), (v) => { const n = Math.round(+v); if (!(n >= 0)) return; same({ h: Math.min(1200, n) }, n ? `Height ${n} in` : 'A mark on the floor'); });
   num2($('fNm'), (v) => same({ name: v.trim().slice(0, 40) || undefined }, v.trim() ? `Named it ${v.trim().slice(0, 40)}` : 'Cleared a name'));
   num2($('fW'), (v) => size('w', v)); num2($('fD'), (v) => size('d', v));
@@ -1820,13 +1860,14 @@ function renderForks() {
       ${f.risers < 0 ? `<small class="fix">One riser fewer</small>` : ''}
       ${f.adds.slice(0, 1).map((x) => `<small class="soft">Costs: ${esc(x)}</small>`).join('')}
       <div class="row"><button data-apply="${i}">Apply</button><button data-forkwith="${i}">Fork with it</button></div></div>`).join('')
-    : '<p class="muted">Looking for nearby moves that score better…</p>');
+    : `<p class="muted">${ui.slow > 80 ? 'Suggestions rest on a floor this large.' : 'Looking for nearby moves that score better…'}</p>`);
   el.querySelectorAll('[data-apply]').forEach((b) => (b.onclick = () => commit(forks[+b.dataset.apply].op)));
   el.querySelectorAll('[data-forkwith]').forEach((b) => (b.onclick = () => { const f = forks[+b.dataset.forkwith]; hist.fork(L(), f.label); commit(f.op); }));
 }
 
 const metricCache = new Map();
 function branchSummary(b) {
+  if (b.id === L().current && L().head === b.ops.length && !preview) return A;      // the floor on screen is already worked out
   const key = project.activeLevel + ':' + b.id + ':' + b.ops.length;
   if (!metricCache.has(key)) {
     const p = { ...L(), current: b.id, head: b.ops.length };

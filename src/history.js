@@ -69,22 +69,71 @@ export function tree(p) {
 // Saving (v0.13). The browser's quick storage (localStorage, about 5 MB) is written at once. A project too big for it
 // goes to the browser's database (IndexedDB) instead, and the newer of the two is the one that opens. If neither takes it,
 // onSave hears false, so the person is told: an edit is never lost in silence.
-const AT = KEY + '.at'; let hear = () => {}, seq = 0;
+// Two windows on one project: each save carries a stamp (time/window). A window with nothing unsaved follows the other's
+// edits. A window that edits an older version never writes over the newer one: it keeps its own copy beside it.
+const AT = KEY + '.at', COPY = KEY + '.copy.', win = rid('t'); let hear = () => {}, other = () => {}, seq = 0;
+let heard = null, seen = null, last = null, mine = null;      // the stamp and text this window last read or wrote; the key of its own copy, once split
+const line = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('stroom');
 export const onSave = (fn) => { hear = fn; };
+export const onOther = (fn) => { other = fn; 
+  // the quick storage reaches another window a moment after the message does, so listen for both
+  if (line) line.onmessage = (e) => { if (typeof e.data === 'string' && time(e.data) > time(seen)) heard = e.data; fn('news'); };
+  window.addEventListener('storage', (e) => { if (e.key === AT && e.newValue) fn('news'); }); };      // 'news': another window saved; 'split': this one now keeps a copy
+export const isSplit = () => !!mine;
+const tell = (rev = 1) => line?.postMessage(rev), time = (r) => parseInt(r, 10) || 0;
+const stamp = () => { try { return localStorage.getItem(AT); } catch (e) { return null; } };
 const db = () => new Promise((ok, no) => { const r = indexedDB.open('stroom', 1); r.onupgradeneeded = () => r.result.createObjectStore('projects'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked')); });
-const tx = async (mode, fn) => { const d = await db(); try { return await new Promise((ok, no) => { const t = d.transaction('projects', mode), q = fn(t.objectStore('projects')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };
+const tx = async (mode, fn) => { const d = await db(); try { return await new Promise((ok, no) => { const t = d.transaction('projects', mode), q = fn(t.objectStore('projects')); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };
+
 export function save(p) {
-  const text = JSON.stringify(p), at = Date.now(), n = ++seq;
-  try { localStorage.setItem(KEY, text); localStorage.setItem(AT, String(at)); hear(true); return; } catch (e) { /* too big, or blocked */ }
-  tx('readwrite', (s) => s.put({ at, text }, KEY)).then(() => { if (n === seq) hear(true); }, () => { if (n === seq) hear(false); });
+  const text = JSON.stringify(p); if (text === last) return;      // nothing new: looking around must not write
+  if (mine) { keep(text); return; }
+  const now = time(heard) > time(stamp()) ? heard : stamp(); if (now && now !== seen) { split(text); return; }
+  const rev = `${Math.max(Date.now(), time(seen) + 1)}/${win}`, n = ++seq;
+  try { localStorage.setItem(KEY, text); localStorage.setItem(AT, rev); seen = rev; last = text; hear(true); tell(rev); return; } catch (e) { /* too big, or blocked */ }
+  last = text; let late = false;
+  tx('readwrite', (s) => { const q = s.get(KEY); q.onsuccess = () => { const r = q.result; if (r && r.rev && r.rev !== seen && !r.rev.endsWith(win) && time(r.rev) > time(seen)) late = true; else s.put({ at: time(rev), rev, text }, KEY); }; return q; }).then(() => {
+    if (late) { if (!mine) split(text); return; }
+    if (n !== seq) return;
+    seen = rev; try { localStorage.removeItem(KEY); localStorage.setItem(AT, rev); } catch (e) { /* the database's own stamp still guards it */ }
+    hear(true); tell(rev);
+  }, () => { if (n === seq) { last = null; hear(false); } });
 }
-export async function load() {
-  let a = null, at = 0, b = null;
-  try { a = localStorage.getItem(KEY); at = +localStorage.getItem(AT) || 0; } catch (e) { /* blocked */ }
+function split(text) { mine = COPY + win; keep(text); other('split'); }
+function keep(text, key = mine) {
+  last = text; const n = ++seq, at = Date.now();
+  return tx('readwrite', (s) => s.put({ at, text }, key)).then(() => { if (n === seq) hear(true); tell(); return true; }, () => {
+    try { localStorage.setItem(key, JSON.stringify({ at, text })); if (n === seq) hear(true); return true; } catch (e) { if (n === seq) { last = null; hear(false); } return false; }
+  });
+}
+// the newest stored version: { rev, text }
+async function newest() {
+  let a = null, rev = stamp(), b = null;
+  try { a = localStorage.getItem(KEY); } catch (e) { /* blocked */ }
   try { b = await tx('readonly', (s) => s.get(KEY)); } catch (e) { /* no database */ }
-  for (const t of b && b.at > at ? [b.text, a] : [a, b?.text]) try { if (t) return JSON.parse(t); } catch (e) { /* damaged: try the other */ }
+  const B = b && { rev: b.rev || String(b.at), text: b.text }, A = a && { rev, text: a };
+  for (const r of B && (!A || b.at >= time(rev)) ? [B, A] : [A, B]) try { if (r) return { ...r, p: JSON.parse(r.text) }; } catch (e) { /* damaged: try the other */ }
   return null;
 }
+export async function load() { const r = await newest(); if (!r) return null; seen = r.rev; last = r.text; return r.p; }
+// What another window saved since, if this one may follow: it has nothing of its own that isn't saved.
+export async function news(now) { if (mine || (stamp() === seen && (!heard || time(heard) <= time(seen)))) return null; const r = await newest(); return r && time(r.rev) > time(seen) && JSON.stringify(now()) === last ? r : null; }
+export function follow(r, p) { seen = r.rev; last = JSON.stringify(p); }
+// the kept copies, newest first (not this window's own)
+export async function copies() {
+  let out = [];
+  try { out = await tx('readonly', (s) => { const all = []; s.openCursor().onsuccess = (e) => { const c = e.target.result; if (c) { if (String(c.key).startsWith(COPY)) all.push({ key: c.key, at: c.value.at, text: c.value.text }); c.continue(); } }; return { get result() { return all; } }; }); } catch (e) { /* no database */ }
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith(COPY)) out.push({ key: k, ...JSON.parse(localStorage.getItem(k)) }); } catch (e) { /* blocked */ }
+  return out.filter((c) => c.key !== mine).sort((a, b) => b.at - a.at);
+}
+export async function dropCopy(key) { try { localStorage.removeItem(key); } catch (e) { /* blocked */ } try { await tx('readwrite', (s) => s.delete(key)); } catch (e) { /* no database */ } }
+// Open a version in place of the saved one. The saved one is put aside as a copy first; if that fails, nothing changes.
+export async function swapIn(text, key) {
+  const r = await newest(); if (r && r.text !== text && !(await keep(r.text, COPY + rid('t')))) return false;
+  seen = stamp() || r?.rev || null; heard = null; last = null; const was = mine; mine = null; const p = JSON.parse(text); save(p); if (key || was) await dropCopy(key || was); return p;
+}
+// Leave this window's copy where it is and go back to the saved version.
+export async function leaveSplit() { mine = null; return load(); }
 export function loadOldSite() { try { const t = localStorage.getItem(OLD); const p = t && JSON.parse(t); return p && p.compartments && p.compartments.site || null; } catch (e) { return null; } }
 
 // Diff two analyses as plain sentences.

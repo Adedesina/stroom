@@ -970,6 +970,81 @@ def sv02(app):
     return a != b and u == a and r == b and z == b and ok and drift < 3, f'door moved {drift:.2f} in while the wall was reshaped; undo exact {u == a}, redo exact {r == b}, reopened exact {z == b}, door still fits {ok}', app.shot('SV02_curve_door')
 
 
+@test('DR01', 'Click a door round all four ways it can hang', 'Both sides, both jambs, then back to the first')
+def dr01(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 10, 'x2': 30, 'y2': 10}, {'t': 'addDoor', 'id': 'd', 'wall': 'a', 's': 10, 'width': 6, 'swing': 1, 'hinge': 0}], scale=14); seen = []
+    for _ in range(5): d = app.state()['doors']['d']; seen.append((d['swing'], d['hinge'])); app.click(13, 10); app.p.wait_for_timeout(450)
+    return len(set(seen[:4])) == 4 and seen[4] == seen[0], f'{seen}', None
+
+
+@test('DR02', 'The next wall and piece are like the last', 'A thickness set before drawing; a size typed once')
+def dr02(app):
+    app.reset([], scale=12); app.key('w'); app.p.fill('#dkT', '12'); app.p.press('#dkT', 'Enter')
+    for y in (2, 8): app.click(0, y); app.click(20, y); app.key('Escape')
+    app.key('Escape'); app.key('v'); t = [w.get('thick') for w in app.state()['walls'].values() if w['x1'] >= 0]
+    for x in (4, 14):
+        b = app.p.query_selector('[data-type="desk"]'); b.hover(); app.p.mouse.down(); app.p.mouse.move(*app.scr(x, 20), steps=3); app.p.mouse.up()
+        if x == 4: app.p.fill('#fW', '60'); app.p.press('#fW', 'Enter'); app.key('r')
+    f = list(app.state()['furn'].values())
+    return t == [12, 12] and len(f) == 2 and f[1].get('w') == 60 and f[0]['rot'] == f[1]['rot'] == 1, f'walls {t} in; desks {[(x.get("w"), x["rot"]) for x in f]}', None
+
+
+@test('FN01', 'Furniture stands where you put it', 'To the inch when zoomed in or typed; on the 6 in grid when zoomed out')
+def fn01(app):
+    app.reset([{'t': 'addFurn', 'id': 'f', 'type': 'desk', 'x': 4, 'y': 4, 'rot': 0}], scale=42)
+    app.drag((6, 5), (8 + 1 / 3, 6.5)); a = app.state()['furn']['f']; app.click(a['x'] + 1, a['y'] + 1)
+    app.p.fill('#fX', "3'1"); app.p.press('#fX', 'Enter'); b = app.state()['furn']['f']; app.key('r'); app.key('r'); c = app.state()['furn']['f']
+    return abs(a['x'] - 6 - 1 / 3) < .01 and abs(a['y'] - 5.5) < .01 and abs(b['x'] * 6 - 37) < .01 and abs(c['x'] - b['x']) < .01 and c['rot'] == 2, f'dragged to {a["x"] * 6:.1f}, {a["y"] * 6:.1f} in; typed {b["x"] * 6:.1f} in; turned twice {c["x"] * 6:.1f} in', None
+
+
+def wall_in(page, y, x=0):
+    page.bring_to_front(); page.keyboard.press('w'); B = page.evaluate(f'[window.__rg.toScreen({x}, {y}), window.__rg.toScreen({x + 20}, {y})]')
+    for q in B: page.mouse.click(*q)
+    page.keyboard.press('Escape'); page.keyboard.press('Escape'); page.wait_for_timeout(350)
+
+
+def second(app):
+    q = app.p.context.new_page(); q.set_viewport_size({'width': 1440, 'height': 900}); q.goto(app.url); q.wait_for_function('window.__rg && window.__rg.A'); q.evaluate('(() => { const v = window.__rg.view; v.scale = 12; v.ox = 450; v.oy = 220; window.__rg.recompute(); })()'); return q
+
+
+YS = "Object.values(window.__rg.state.walls).map(w => Math.round(w.y1)).filter(y => y > -300).sort((a, b) => a - b)"
+
+
+@test('TB01', 'One drawing open in two tabs', 'A tab with nothing unsaved follows the other; edits made in turn all stay; looking around writes nothing')
+def tb01(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 0, 'x2': 20, 'y2': 0}], scale=12); q = second(app)
+    try:
+        wall_in(app.p, 8); a = q.evaluate(YS); wall_in(q, 16); app.p.wait_for_timeout(300); b = app.p.evaluate(YS); at = app.ev("localStorage.getItem('stroom.project.v2.at')")
+        app.p.bring_to_front(); app.click(10, 0); app.p.wait_for_timeout(200); same = at == app.ev("localStorage.getItem('stroom.project.v2.at')"); none = app.ev("!document.getElementById('versions')")
+        app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); c = app.p.evaluate(YS)
+        return a == [0, 8] and b == c == [0, 8, 16] and same and none, f'second tab followed: {a}; first followed back: {b}; reopened: {c}; selecting wrote nothing: {same}', None
+    finally: q.close()
+
+
+@test('TB02', 'Edit an old version in a second tab', 'Nothing is overwritten; a bar says so; after closing both, both versions open again')
+def tb02(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 0, 'x2': 20, 'y2': 0}], scale=12)
+    app.p.context.add_init_script("if (sessionStorage.deaf) { window.BroadcastChannel = class { postMessage() {} }; window.addEventListener('storage', (e) => e.stopImmediatePropagation(), true); }"); q = second(app); q.evaluate("sessionStorage.deaf = 1"); q.reload(); q.wait_for_function('window.__rg && window.__rg.A')
+    q.evaluate("document.addEventListener('visibilitychange', (e) => e.stopImmediatePropagation(), true)")      # a tab that slept through the other's edit
+    wall_in(app.p, 8); wall_in(q, 16); warn = q.evaluate("document.getElementById('versions')?.innerText || ''"); shot = None
+    q.screenshot(path=str(SHOTS / 'TB02_two_versions.png')); wall_in(q, 24); q.close(); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.p.wait_for_selector('#versions')
+    a = app.p.evaluate(YS); note = app.ev("document.getElementById('versions').innerText"); app.p.click('#versions button >> nth=0'); app.p.wait_for_timeout(500); b = app.p.evaluate(YS)
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.p.wait_for_selector('#versions'); c = app.p.evaluate(YS); app.p.click('#versions button >> nth=0'); app.p.wait_for_timeout(500); d = app.p.evaluate(YS)
+    with app.p.expect_download() as f: app.p.click('#versions button >> nth=1')
+    app.p.click('#versions button >> nth=2'); still = app.ev("!!document.getElementById('versions')"); app.p.click('#versions button >> nth=2'); app.p.wait_for_timeout(300); gone = app.ev("!document.getElementById('versions')")
+    return 'Nothing was overwritten' in warn and a == d == [0, 8] and b == c == [0, 16, 24] and still and gone, f'saved {a}; kept copy {b}, the same after reopening {c}; back to the first {d}; file {f.value.suggested_filename}; delete asks twice {still and gone}', None
+
+
+@test('TB03', 'Two tabs, with the quick storage full', 'The same protection when the drawing is in the larger storage')
+def tb03(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 0, 'x2': 20, 'y2': 0}], scale=12); app.ev(FILL); wall_in(app.p, 4); app.ev(FILL); q = second(app)
+    try:
+        wall_in(app.p, 8); a = q.evaluate(YS); q.evaluate("window.__rg.project.name = 'mine'"); wall_in(app.p, 12); wall_in(q, 16); split = q.evaluate("!!document.getElementById('versions')"); q.click('#versions button >> nth=1'); q.wait_for_timeout(600)
+        app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.p.wait_for_selector('#versions'); b = app.p.evaluate(YS); app.p.click('#versions button >> nth=0'); app.p.wait_for_timeout(500); c = app.p.evaluate(YS)
+        return a == [0, 4, 8] and split and b == [0, 4, 8, 16] and c == [0, 4, 8, 12], f'followed {a}; split {split}; "Use this one" saved {b}; the replaced one is still there {c}', None
+    finally: q.close()
+
+
 @test('GR01', 'A finer grid when zoomed in', '6 in steps normally, 3 in and then 1 in steps once they are big enough to see')
 def gr01(app):
     out = []

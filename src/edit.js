@@ -269,7 +269,7 @@ export function offsetOp(s, id, d) {
 // a new thickness, keeping the centre line, the left face or the right face where it is (straight walls)
 export function thickOp(s, id, inches, keep = 'center') {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
-  const min = w.kind === 'glass' ? 0.25 : 1, t = Math.max(min, Math.min(24, inches)), set = { thick: t };
+  const min = w.kind === 'glass' ? 0.25 : 1, t = Math.max(min, Math.min(60, inches)), set = { thick: t };
   if (keep !== 'center' && !isCurved(w)) {
     const dT = (t - (w.thick ?? 4.5)) / CELL_IN / 2, n = unit([-(w.y2 - w.y1), w.x2 - w.x1]), k = keep === 'left' ? -dT : dT;
     Object.assign(set, { x1: tidy(w.x1 + n[0] * k), y1: tidy(w.y1 + n[1] * k), x2: tidy(w.x2 + n[0] * k), y2: tidy(w.y2 + n[1] * k) });
