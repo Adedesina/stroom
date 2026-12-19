@@ -1053,6 +1053,15 @@ def dr03(app):
     return abs((a - 14) * 6 - 2) < .05 and 'As close as it fits' in said and abs(b - (24 - 2.25 / 6 - 2 / 6 - 6)) < .01, f'{(a - 14) * 6:.2f} in past the pier; "{said}"; against the next wall at {b:.3f} of 17.292', None
 
 
+@test('TL01', 'Type lengths that miss a corner by a hair', 'The corner joins, the message says by how much, and the floor covers the whole room; a miss over an inch is left as typed')
+def tl01(app):
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 20, 'x2': 30, 'y2': 20, 'thick': 15}, {'t': 'addWall', 'id': 'b', 'x1': 30, 'y1': 20, 'x2': 30, 'y2': 0, 'thick': 15}, {'t': 'addWall', 'id': 'c', 'x1': 30, 'y1': 0, 'x2': 0, 'y2': 0, 'thick': 15}], scale=14)
+    app.key('w'); app.p.fill('#dkT', '15'); app.p.press('#dkT', 'Enter'); app.click(0, 0); app.move(0, 8); app.p.keyboard.type('119.7"<270'); app.key('Enter'); said = app.ev('document.getElementById("toast").innerText'); app.key('Escape'); app.key('Escape')
+    w = list(app.state()['walls'].values())[-1]; slab = app.ev('window.__rg.lv.slabArea(window.__rg.stack.slabs[0]) / 4')
+    app.key('w'); app.click(8, 5); app.move(8, 10); app.p.keyboard.type('88"<270'); app.key('Enter'); app.key('Escape'); far = list(app.state()['walls'].values())[-1]
+    return abs(w['y2'] - 20) < 1e-6 and w['x1'] == w['x2'] and 'Joined' in said and abs(slab - 32.5 * 22.5 / 4) < 1 and abs(far['y2'] - 5 - 88 / 6) < 1e-6, f'"{said}"; end {w}; slab {slab:.0f} sf; 2 in short stays {far["y2"] * 6:.0f} in', None
+
+
 @test('GR01', 'A finer grid when zoomed in', '6 in steps normally, 3 in and then 1 in steps once they are big enough to see')
 def gr01(app):
     out = []

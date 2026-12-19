@@ -1323,6 +1323,16 @@ function numericTarget() {
   if (ui.numPrompt === 'Offset' && ui.sel && state.walls[ui.sel]) return 'Offset';
   return null;
 }
+// A typed wall that stops within an inch of another wall's end is meant to meet it: it runs on (or stops short) to that
+// end, keeping its own direction, and says so. Otherwise a sliver is left open and the corner never joins.
+function meetEnd(a, b) {
+  const L = dist(a, b), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; let best = null;
+  for (const w of Object.values(state.walls)) for (const q of [[w.x1, w.y1], [w.x2, w.y2]]) { const g = dist(q, b); if (g <= 1 / CELL_IN && g > 1e-6 && dist(q, a) > 1 && (!best || g < best.g)) best = { q, g }; }
+  if (!best) return b;
+  const t = (best.q[0] - a[0]) * d[0] + (best.q[1] - a[1]) * d[1], off = (t - L) * CELL_IN; if (Math.abs(off) < 0.01) return b;
+  toast(`Joined to the wall end: ${Math.abs(off).toFixed(2)} in ${off > 0 ? 'longer' : 'shorter'} than typed`);
+  return [a[0] + d[0] * t, a[1] + d[1] * t];
+}
 function applyNumeric() {
   if (numericTarget() === 'Turn') {
     const deg = parseFloat(ui.numeric); ui.numeric = null;
@@ -1335,8 +1345,9 @@ function applyNumeric() {
   if (!v) { toast('Type a length like 12, 12\'6, 150", 3.2m (add <45 for an angle)'); paint(); return; }
   if (kind === 'Length') {
     const from = chain ? chain.a : drag.a, toward = ui.snap ? [ui.snap.x, ui.snap.y] : [from[0] + 1, from[1]];
-    const b = atLength(from, toward, v.inches, v.angle, ui.cs);
-    if (chain?.pts) { curveClick(b, 'typed'); return; }
+    const b0 = atLength(from, toward, v.inches, v.angle, ui.cs);
+    if (chain?.pts) { curveClick(b0, 'typed'); return; }
+    const b = ui.tool === 'arc' ? b0 : meetEnd(from, b0);
     if (chain) { const nw = newWallOp(chain.id, chain.a, b, ui.tool === 'arc', chain.into); chainCommit(nw.op, 'typed'); return; }
     const nw = newWallOp(drag.id, drag.a, b, ui.tool === 'arc', drag.into); drag = null; preview = null; ui.snap = null; ui.refs = null; setState('idle');
     ui.selSet.clear(); ui.selSet.add(nw.op.id); commit(nw.op); return;

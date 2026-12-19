@@ -7,6 +7,8 @@
 - Zoom in and the grid gets finer: 6 in, then 3 in, then 1 in. It applies to walls and furniture, and a typed furniture position is kept exactly. Clearance checks still work on 6 in cells, so they take furniture to the nearest 3 in.
 - Set a wall's thickness before you draw it. The next piece of furniture has the size, turn and name of the last one you set.
 - A door can stand closer to a curved wall: it is stopped where the curve really meets the wall.
+- Type a door position that is too close to a neighbour and it goes as close as it fits, and says so. It used to refuse.
+- Type a wall length that misses another wall's end by less than an inch and the two join, with a message saying by how much. A sliver used to leave the corner open and that part of the building without a floor.
 - Fixed: clicking a door only went through three of the four ways it can hang.
 - Large floors are quicker to furnish: on a 152-wall floor with 94 pieces, a move takes about 0.2 s instead of 0.8 s. On floors that slow, the automatic suggestions pause and say so.
 
