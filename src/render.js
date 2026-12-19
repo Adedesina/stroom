@@ -49,14 +49,14 @@ export function draw(cv, view, s, A, ui) {
   // rooms
   for (const rm of A.rooms) {
     if (rm.open) {      // no floor here: a dashed cross, and whatever is drawn below shows through
-      g.save(); g.beginPath(); for (const c of rm.cells) g.rect(Xg(c % W), Yg((c / W) | 0), S + 0.4, S + 0.4); g.clip();
+      g.save(); g.beginPath(); eachStrip(g, rm.cells, W, Xg, Yg, S, (x, y, w) => g.rect(x, y, w + 0.4, S + 0.4)); g.clip();
       g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([6, 5]); const x0 = Xg(rm.minI), x1 = Xg(rm.maxI + 1), y0 = Yg(rm.minJ), y1 = Yg(rm.maxJ + 1);
       line(g, x0, y0, x1, y1); line(g, x0, y1, x1, y0); g.restore(); continue;
     }
     g.fillStyle = SH ? (/Bath/.test(rm.tag) ? SHEET.wet : SHEET.floor) : tintFor(rm.tag);
     fillCells(g, rm.cells, W, Xg, Yg, S);
     if (SH && !/Bedroom|Closet/.test(rm.tag)) {   // wood boards in living areas, a tile grid in wet rooms
-      g.save(); g.beginPath(); for (const c of rm.cells) g.rect(Xg(c % W), Yg((c / W) | 0), S + 0.4, S + 0.4); g.clip();
+      g.save(); g.beginPath(); eachStrip(g, rm.cells, W, Xg, Yg, S, (x, y, w) => g.rect(x, y, w + 0.4, S + 0.4)); g.clip();
       g.strokeStyle = SHEET.rule; g.lineWidth = 0.8; const x0 = Xg(rm.minI), x1 = Xg(rm.maxI + 1), y0 = Yg(rm.minJ), y1 = Yg(rm.maxJ + 1);
       if (/Bath/.test(rm.tag)) { const st = Math.max(5, S); for (let x = x0; x <= x1; x += st) line(g, x, y0, x, y1); for (let y = y0; y <= y1; y += st) line(g, x0, y, x1, y); }
       else { const st = Math.max(4, S * 0.7); for (let x = x0; x <= x1; x += st) line(g, x, y0, x, y1); }
@@ -201,7 +201,7 @@ export function draw(cv, view, s, A, ui) {
 
   // long soft cast shadow of the walls across the floor (Illustration/Editorial with shadows on): many faint offsets, clipped to the rooms
   if (SH && SHEETF.shadows) {
-    g.save(); g.beginPath(); for (const rm of A.rooms) for (const c of rm.cells) g.rect(X(c % W), Y((c / W) | 0), S + 0.4, S + 0.4); g.clip();
+    g.save(); g.beginPath(); for (const rm of A.rooms) eachStrip(g, rm.cells, W, X, Y, S, (x, y, w) => g.rect(x, y, w + 0.4, S + 0.4)); g.clip();
     g.fillStyle = rgba(ui.look.deep, 0.024);
     for (let k = 1; k <= 16; k++) { const o = (k / 16) * 7; g.beginPath(); for (const r of A.geo.plan) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x + o), Y(y + o)) : g.moveTo(X(x + o), Y(y + o)))); g.closePath(); } g.fill('evenodd'); }
     g.restore();
@@ -479,16 +479,20 @@ function drawFurn(g, p, X, Y, S, sel, bad) {
   }
 }
 
-function fillCells(g, cells, W, X, Y, S) {
-  // merge horizontal runs to keep it fast
-  const set = new Set(cells); const done = new Set();
-  for (const c of cells) {
-    if (done.has(c)) continue;
-    let e = c; while (set.has(e + 1) && (e + 1) % W !== 0) { e++; done.add(e); }
-    done.add(c);
-    g.fillRect(X(c % W), Y((c / W) | 0), (e - c + 1) * S + 0.5, S + 0.5);
-  }
+// A room's cells as horizontal strips [column, row, length], worked out once for each room
+const STRIPS = new WeakMap();
+function stripsOf(cells, W) {
+  let R = STRIPS.get(cells); if (R && R.W === W) return R;
+  const a = [...cells].sort((x, y) => x - y); R = []; R.W = W;
+  for (let i = 0; i < a.length;) { let k = i + 1; while (k < a.length && a[k] === a[k - 1] + 1 && a[k] % W !== 0) k++; R.push([a[i] % W, (a[i] / W) | 0, k - i]); i = k; }
+  STRIPS.set(cells, R); return R;
 }
+// calls fn(x, y, w) for each strip that is on screen
+function eachStrip(g, cells, W, X, Y, S, fn) {
+  const w = g.canvas.clientWidth || g.canvas.width, h = g.canvas.clientHeight || g.canvas.height;
+  for (const [c, r, n] of stripsOf(cells, W)) { const x = X(c), y = Y(r); if (y > h || y + S < -1 || x > w || x + n * S < -1) continue; fn(x, y, n * S); }
+}
+function fillCells(g, cells, W, X, Y, S) { eachStrip(g, cells, W, X, Y, S, (x, y, w) => g.fillRect(x, y, w + 0.5, S + 0.5)); }
 
 function heat(d) {
   const t = Math.min(1, d / 26);
