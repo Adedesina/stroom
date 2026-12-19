@@ -58,7 +58,7 @@ export function glazing(s) {
         // The wall's path is the design; the panels only divide it. Curved glass (the usual) follows the path from mullion to
         // mullion. Flat panes, when asked for, run straight between mullions, and strays says how far they leave the path.
         const flat = gl.glaze === 'flat' || !(F.arc || F.spline);
-        g.panes = cuts.slice(1).map((u, i) => (flat ? [F.at(cuts[i]).p, F.at(u).p] : subPath(F, cuts[i], u)));
+        g.panes = cuts.slice(1).map((u, i) => (flat ? [F.at(cuts[i]).p, F.at(u).p] : subPath(F, cuts[i], u, 1.5)));
         g.strays = flat && (F.arc || F.spline) ? Math.max(...cuts.slice(1).map((u, i) => paneStray(F, cuts[i], u))) * CELL_IN : 0;
         g.step = ((b - a) / (cuts.length - 1)) * CELL_IN;
         g.transoms = (gl.transoms ?? [84]).filter((h) => h > 0 && h < wallHs(s, w));
@@ -68,6 +68,16 @@ export function glazing(s) {
       g.areaSf = ((b - a) * CELL_IN * wallHs(s, w)) / 144;
       out.push(g);
     }
+  }
+  // where glass runs on from one wall into the next there is one mullion, not two on the same spot
+  const ends = [];
+  for (const g of out) if (g.mullions) {
+    const keep = g.mullions.map((p, i) => {
+      if (i && i < g.mullions.length - 1) return true;
+      const t = g.mullT[i], twin = ends.some((e) => e.host !== g.host && Math.hypot(e.p[0] - p[0], e.p[1] - p[1]) < JOIN_EPS && Math.abs(e.t[0] * t[1] - e.t[1] * t[0]) < 0.05 && e.w >= g.mullW);
+      if (!twin) ends.push({ p, t, host: g.host, w: g.mullW }); return !twin;
+    });
+    g.mullions = g.mullions.filter((_, i) => keep[i]); g.mullT = g.mullT.filter((_, i) => keep[i]);
   }
   return out;
 }
@@ -268,11 +278,11 @@ export function analyze(s, opts = {}) {
   // Both are taken out of the floor a body walks on; furniture standing on them is a problem.
   const ownSt = opts.stairs || [], inSt = opts.stairsIn || [];
   const stairCell = new Uint8Array(N);
-  for (const pl of [...ownSt, ...inSt]) {
-    const xs = pl.outline.map((q) => q[0]), ys = pl.outline.map((q) => q[1]);
+  for (const ring of [...ownSt.map((pl) => pl.outline), ...inSt.flatMap((pl) => pl.wells || [pl.outline])]) {
+    const xs = ring.map((q) => q[0]), ys = ring.map((q) => q[1]);
     for (let j = Math.max(0, Math.floor(Math.min(...ys)) - oy); j < Math.min(H, Math.ceil(Math.max(...ys)) - oy); j++)
       for (let i = Math.max(0, Math.floor(Math.min(...xs)) - ox); i < Math.min(W, Math.ceil(Math.max(...xs)) - ox); i++)
-        if (inPoly([i + ox + 0.5, j + oy + 0.5], pl.outline)) stairCell[j * W + i] = 1;
+        if (inPoly([i + ox + 0.5, j + oy + 0.5], ring)) stairCell[j * W + i] = 1;
   }
   furn.forEach((p) => {
     const R = p.fp; let on = false;
@@ -705,16 +715,19 @@ export function analyze(s, opts = {}) {
       const k = `stair:${pl.id}`, at = ctr(pl.outline);
       if (pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in`, at, stair: pl.id });
       if (pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
-      if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs a landing (an L or U stair)`, at, stair: pl.id });
-      if (blocked(pl.outline)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', msg: 'A wall stands in the stair', at, stair: pl.id });
+      if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
+      if (blocked(pl.outline) || pl.near && blocked(pl.near)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });
+      // the landing at the foot has to be floor: the opening of the stair (or lift) that arrives here may reach under it
+      if (inSt.some((x) => x.id !== pl.id && (x.wells || [x.outline]).some((r) => overlapArea([r], pl.foot) > 0.15))) add({ key: `${k}:edge`, level: 'hard', rule: 'stairLanding', msg: 'The landing at the foot of the stair reaches over the opening of the stair below: move one of them', at: ctr(pl.foot), stair: pl.id });
+      if (pl.clear != null && pl.clear < RULES.stairHead.value) add({ key: `${k}:head`, level: 'hard', rule: 'stairHead', msg: `Headroom ${Math.floor(pl.clear)} in between turns: at least ${RULES.stairHead.value} in`, at, stair: pl.id });
       if (!opts.above) add({ key: `${k}:above`, level: 'soft', rule: 'stairUp', msg: 'This stair climbs to no level yet: add a level above', at, stair: pl.id });
       else if (aboveRings.length && overlapArea(aboveRings, pl.top) > 0.15) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `At the top, a wall on ${opts.aboveName || 'the level above'} blocks the ${RULES.stairLanding.value} in landing`, at: ctr(pl.top), stair: pl.id });
       pl.footCell = cellAt(pl.foot[0][0] * 0.5 + pl.foot[2][0] * 0.5, pl.foot[0][1] * 0.5 + pl.foot[2][1] * 0.5);
     }
     for (const { pl } of arrivals) if (!pl.lift) {
       const k = `stairIn:${pl.id}`;
-      if (blocked(pl.outline)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', msg: `A wall stands over the stairwell (it needs ${RULES.stairHead.value} in of headroom)`, at: ctr(pl.outline), stair: pl.id });
+      if ((pl.wells || [pl.outline]).some(blocked)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', msg: `A wall stands over the stairwell (it needs ${RULES.stairHead.value} in of headroom)`, at: ctr(pl.outline), stair: pl.id });
       if (blocked(pl.top)) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing where the stair arrives: a wall is in the way`, at: ctr(pl.top), stair: pl.id });
     }
   }

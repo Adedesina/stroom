@@ -149,8 +149,24 @@ export function footprint(geo, skip = null) {
   const rings = [];
   for (const g of geo.walls.values()) { if (skip?.has(g.id)) continue; rings.push(...g.rings); for (const o of g.openings || []) if (o.rings) rings.push(...o.rings); }
   if (!rings.length) return [];
-  const out = outersOf(union(rings));
+  for (const j of geo.joins || []) if (j.seal && !(skip?.has(j.a) || skip?.has(j.b))) rings.push(j.seal);
+  const out = outersOf(union(rings)).map(smoothRing);
   return out.length > 1 ? union(out) : out;      // a wall standing free inside is on the floor, not a second floor
+}
+// a seal (walls.js) can leave a jog of a few ten-thousandths of an inch on a curved edge: too small to see, but 3D would
+// draw it as a crease. Points that close to each other and to the line through their neighbours go.
+function smoothRing(r) {
+  const o = [...r];
+  for (let again = true; again && o.length > 4;) {
+    again = false;
+    for (let i = 0; i < o.length && o.length > 4; i++) {
+      const a = o[(i - 1 + o.length) % o.length], p = o[i], b = o[(i + 1) % o.length], ab = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(ab[0], ab[1]);
+      const near = Math.min(Math.hypot(p[0] - a[0], p[1] - a[1]), Math.hypot(p[0] - b[0], p[1] - b[1]));
+      const off = L > 1e-9 ? Math.abs(ab[0] * (p[1] - a[1]) - ab[1] * (p[0] - a[0])) / L : near;
+      if (near < 0.03 && off < 0.001) { o.splice(i, 1); i--; again = true; }
+    }
+  }
+  return o;
 }
 export function outersOf(rings) {
   if (!rings.length) return [];

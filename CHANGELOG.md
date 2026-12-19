@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.15 · 2026-12-19 · stairs for tall storeys, cleaner glass corners
+- A U stair can go round more than once. In a tall storey Stroom picks the number of turns so that no flight rises further than the code allows, and you can type your own. The flights stack over each other with a landing at each end.
+- The floor above opens only over the part of the climb that needs the headroom. The panel shows the lowest headroom, and a clash is a problem.
+- The foot of a stair standing over the opening of the stair below is now a problem.
+- Where curved glass meets straight glass there is one thin mullion. There used to be a solid block about 4 in long and two mullions, so a smooth corner looked broken.
+- Curved glass is drawn in finer steps, so it stays smooth close up.
+- Fixed: moving a wall could delete a column or short wall drawn along it. It now moves with the wall.
+- 3 new browser tests.
+
 ## v0.14 · 2026-12-19 · true corners and readable labels
 - Glass in a curved wall follows the curve. It used to run straight from mullion to mullion, so a rounded curtain-wall corner with one panel looked like a diagonal cut. Mullions are spaced along the curve. "Flat panes" is there when you want facets, and says how far they leave the curve.
 - Corner radius: select the curve between two straight walls and type its radius. It becomes the true arc, smooth into both walls. Move either wall and the corner keeps its radius.

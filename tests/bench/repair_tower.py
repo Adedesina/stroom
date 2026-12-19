@@ -1,12 +1,13 @@
 """Bring a COPY of the drawn tower closer to its reference, through Stroom's own fields and nothing invented:
-19.75 in slabs on every level, the true radius at every rounded corner, the lifts on their places and passing Level 5.
+19.75 in slabs on every level, the straight outer walls and guards on the reference's lines, the true radius at every
+rounded corner, the lifts on their places and passing Level 5, and the stairs from Level 5 to Level 6 (four flights).
 REF=.../SEDIMENT.floorform.json python tests/bench/repair_tower.py IN.json OUT.json   (IN is only read)"""
 import json, math, os, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]; M = json.load(open(os.environ['REF']))['model']; C = 1 / .0254 / 6; T = lambda p: ((p[0] + 16) * C, (58 - p[1]) * C); IN = lambda m: m / .0254
 src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(); assert src != out and not out.exists(), 'write to a new file'
-srv = subprocess.Popen([sys.executable, 'tools/serve.py', '8835'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5); done = []
+srv = subprocess.Popen([sys.executable, 'tools/serve.py', '8835'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5); done = []; moved = []
 try:
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel='chrome', headless=True); p = b.new_page(viewport={'width': 1600, 'height': 1000}); p.goto('http://127.0.0.1:8835/'); p.wait_for_function('window.__rg && window.__rg.A')
@@ -16,8 +17,22 @@ try:
         for n, L in enumerate(M['levels']):
             p.click(f'[data-level="{ids[n]}"]'); p.wait_for_function(f"__rg.project.activeLevel === '{ids[n]}'"); p.wait_for_timeout(400); F = M['floors'][L['id']]
             if n == 0: pick(None); fill('#lvS', f"{round(IN(L['slabT']) * 4) / 4}\""); p.click('#lvSAll'); p.wait_for_timeout(500)
+            # a straight outer wall standing a little off its line carries its corners off with it: put it on the line first
             for o, half in ((F, F['wallT'] / 2), (F.get('slab'), .0254)):
-                for k, r in enumerate(o['radius'] if o else []):
+                P = [T(q) for q in (o or {}).get('outline') or []]; cen = [sum(q[j] for q in P) / len(P) for j in (0, 1)] if P else None
+                for k, a in enumerate(P):
+                    c = P[(k + 1) % len(P)]; ax = 0 if abs(a[0] - c[0]) < 1e-6 else 1 if abs(a[1] - c[1]) < 1e-6 else None
+                    if ax is None: continue
+                    to = a[ax] + math.copysign(half * C, cen[ax] - a[ax]); lo, hi = sorted((a[1 - ax], c[1 - ax]))
+                    for i, off in p.evaluate("""([ax, to, lo, hi]) => Object.values(__rg.state.walls).filter((w) => !w.bulge && !w.via && (ax ? w.y1 === w.y2 : w.x1 === w.x2)).map((w) => { const at = ax ? w.y1 : w.x1, s = ax ? [w.x1, w.x2] : [w.y1, w.y2]; return [w.id, at - to, Math.min(...s), Math.max(...s)]; })
+                        .filter(([, d, a, b]) => Math.abs(d) > .04 && Math.abs(d) < .5 && b > lo && a < hi && b - a > 3).map(([i, d]) => [i, d])""", [ax, to, lo, hi]):
+                        p.evaluate("([id, to]) => __rg.commit({ t: 'moveWall', id, to })", [i, to]); moved.append([L['id'], i, round(off * 6, 2)])
+            # the party wall at 282 stood 1.4 in off its line; with the outer wall on its own line that is now more than 3 in at its end
+            for e in (e for e in M['elements'] if e['id'] in ('wall_1ff', 'wall_1w1') and e['level'] == L['id']):
+                a, c = T(e['pts'][0]), T(e['pts'][1]); i = p.evaluate("([y, x0, x1]) => Object.values(__rg.state.walls).find((w) => w.y1 === w.y2 && Math.abs(w.y1 - y) < .5 && Math.abs(Math.min(w.x1, w.x2) - x0) < 1 && Math.abs(Math.max(w.x1, w.x2) - x1) < 1)?.id", [a[1], a[0], c[0]])
+                p.evaluate("([id, to]) => __rg.commit({ t: 'moveWall', id, to })", [i, a[1]]); moved.append([L['id'], i, e['id']])
+            for o, half in ((F, F['wallT'] / 2), (F.get('slab'), .0254)):
+                for k, r in enumerate((o or {}).get('radius') or []):
                     if not r: continue
                     P = [T(q) for q in o['outline']]; a, q, c = P[k - 1], P[k], P[(k + 1) % len(P)]; d = math.sqrt(2) * (r * C) - r * C; u = [(a[j] - q[j]) / math.dist(a, q) + (c[j] - q[j]) / math.dist(c, q) for j in (0, 1)]; z = math.hypot(*u); m = [q[j] + u[j] / z * (d + half * C) for j in (0, 1)]
                     w = p.evaluate("""([x, y]) => { let best = null; for (const [id, g] of __rg.A.geo.walls) { const w = __rg.state.walls[id]; if (!w || !(w.bulge || w.via) || (w.x1 === w.x2 && w.y1 === w.y2)) continue; for (const q of g.P) { const e = Math.hypot(q[0] - x, q[1] - y); if (e < 1 && (!best || e < best[1])) best = [id, e]; } } return best && best[0]; }""", m)
@@ -33,8 +48,13 @@ try:
                 q = f'[data-stop="{ids[[l["id"] for l in M["levels"]].index(s)]}"]'
                 if 'on' in (p.get_attribute(q, 'class') or ''): p.click(q); p.wait_for_timeout(200)
             done.append(['lift', e['mark'], [round(v * 6, 1) for v in dv]])
+        # Level 5 is 315 in tall: two turns (four flights), standing over the stairs that arrive there from Level 4
+        p.click(f'[data-level="{ids[4]}"]'); p.wait_for_timeout(500)
+        for s in p.evaluate("__rg.stack.levels[3].stairPlans.map((s) => s.id)"):
+            p.evaluate("""([lid, sid]) => { const s = __rg.stack.levels[3].stairPlans.find((x) => x.id === sid), st = __rg.levelState(lid).stairs[sid]; __rg.commit({ t: 'addStair', id: sid + '5', x: st.x, y: st.y, a: st.a, width: st.width, tread: st.tread, shape: 'U', side: st.side, turns: 2 }); }""", [ids[3], s])
         pick(None)
         with p.expect_download() as d: p.click('#bExport')
         d.value.save_as(out); b.close()
 finally: srv.terminate()
+print('walls put on their line (in off before):', moved)
 print(json.dumps([x for x in done if x[2] != 'ok'], indent=0), sum(x[2] == 'ok' for x in done), 'corners set')

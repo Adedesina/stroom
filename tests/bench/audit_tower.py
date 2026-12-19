@@ -126,7 +126,9 @@ def main():
                 best = min(D['stairs'], key=lambda d: min(math.dist(T(s['at']), q) for q in d['outline']), default=None); k = min(math.dist(T(s['at']), q) for q in best['outline']) * 6 if best else 1e9
                 if k > 24: say(i, 'Stairs', f"Stair {s['id']} up to {order[n + 1]}", 'missing')
                 else: near(i, 'Stairs', f"Stair {s['id']} up to {order[n + 1]}", max(k, abs(best['width'] - IN(s['width']))), TOL['place'], f"{k:.1f} in from its place, {best['width']} in wide (reference {IN(s['width']):.0f})")
-        if n < len(order) - 1 and not any(order.index(s['from']) <= n < (len(order) - 1 if s['to'] == 'top' else order.index(s['to'])) for s in E if s['type'] == 'stair'): say(i, 'Stairs', f'A stair from {i} to {order[n + 1]}', 'missing', 'the reference has none either: two stairs stop here and two others start one level up, so there is no way out by stair from the floors above', 'design')
+        if n < len(order) - 1 and not any(order.index(s['from']) <= n < (len(order) - 1 if s['to'] == 'top' else order.index(s['to'])) for s in E if s['type'] == 'stair'):
+            if D['stairs']: say(i, 'Stairs', f'A stair from {i} to {order[n + 1]}', 'present', f"{len(D['stairs'])} drawn, by the owner's decision of 19 Dec 2026; the reference has none here", 'design')
+            else: say(i, 'Stairs', f'A stair from {i} to {order[n + 1]}', 'missing', 'the reference has none either: two stairs stop here and two others start one level up, so there is no way out by stair from the floors above', 'design')
         for s in (e for e in E if e['type'] == 'lift'):
             mid = lambda d: [sum(q[j] for q in d['outline']) / 4 for j in (0, 1)]; best = min(D['lifts'], key=lambda d: math.dist(T(s['at']), mid(d)), default=None)
             if not best: say(i, 'Lifts', f"Lift {s['mark']}", 'missing'); continue
@@ -187,7 +189,7 @@ def main():
     near('Roof', 'Roof', 'Thickness', abs(IN(REF['roofT']) - roof['slab']), TOL['thick'], f"{IN(REF['roofT']):.1f} in, drawn {roof['slab']}")
     if roof['rings']:
         w = max(min(off(q, r + r[:1]) for r in roof['rings']) for q in mids); near('Roof', 'Roof', 'Edge', w, TOL['place'], f'{w:.1f} in off at worst; like the reference it covers the rooms and not the {top} terrace')
-        hole = len(roof['rings']) > 1; say('Roof', 'Roof', 'Atrium at the roof', 'unverified', f"drawn {'open' if hole else 'closed'}; the reference does not say whether it is open, glazed or closed", 'design')
+        sign = lambda r: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1])) > 0; hole = len({sign(r) for r in roof['rings']}) > 1; say('Roof', 'Roof', 'Atrium at the roof', 'unverified', f"drawn {'open' if hole else 'closed'}; the reference does not say whether it is open, glazed or closed", 'design')
     else: say('Roof', 'Roof', 'Roof slab', 'missing')
     for w in ('Way onto the roof', 'Parapet or guard', 'Plant and lift overrun'): say('Roof', 'Roof', w, 'missing', 'not in the reference', 'design')
     n = Counter(r['status'] for r in rows); ours = [r for r in rows if r['status'] in ('missing', 'incorrect') and r['kind'] != 'design']

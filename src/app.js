@@ -15,7 +15,7 @@ import * as siteC from './site.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary } from './lifts.js';
-import { stairPlan, stairDefaults, stairSummary, SHAPES as STAIR_SHAPES } from './stairs.js';
+import { stairPlan, turnsFor, stairDefaults, stairSummary, SHAPES as STAIR_SHAPES } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
@@ -154,15 +154,16 @@ function aopts(sx = state) {
   // the lifts as this state (it may be a preview of an edit) and the other levels have them
   let lf = null; const lifts = () => (lf ||= liftsAt(liftsOf(Ls.length ? Ls.map((l, i) => ({ id: l.id, state: i === cur ? sx : levelState(l.id) })) : [{ id: project.activeLevel, state: sx }]), cur));
   return { access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null, upper: !!(stack && stack.cur > 0), ground: !!stack && stack.cur === 0, below,
-    stairs: [...plansOf(sx, curHeight()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), tall: Ls.length, above: !!up, aboveName: up?.name,
+    stairs: [...plansOf(sx, curHeight(), curOver()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), tall: Ls.length, above: !!up, aboveName: up?.name,
     aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [] };
 }
 // stairs (stairs.js): each level's stairs re-planned from its own floor-to-floor height
 const curHeight = () => project.compartments[project.activeLevel]?.height || lv.levelHeightDefault();
-const plansOf = (s, h) => Object.values(s.stairs || {}).filter((st) => !isLift(st)).map((st) => stairPlan(st, h));
+const plansOf = (s, h, over) => Object.values(s.stairs || {}).filter((st) => !isLift(st)).map((st) => stairPlan(st, h, over));
+const curOver = () => lv.activeLevel(project).over;
 // the stairwells cut in each slab: slab i is opened by the stairs climbing from level i - 1
 // and by the rooms on level i that are open to below
-const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).map((pl) => pl.outline), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || [])] : []));
+const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).flatMap((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || [])] : []));
 const coverOf = (s, geo, fp) => { const g = lv.guardsOf(s); return g.size ? lv.footprint(geo, g) : fp; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
@@ -195,7 +196,7 @@ function levelStack() {
   const levels = list.map((l) => ({ ...l, geo: null, fp: [] }));
   const lifts = liftsOf(levels.map((l) => ({ id: l.id, state: levelState(l.id) })));
   levels.forEach((l, i) => { l.lifts = liftsAt(lifts, i); });
-  for (const l of levels) { l.geo = l.id === project.activeLevel ? null : levelGeo(l.id, l.lifts); l.fp = l.geo ? lv.footprint(l.geo) : []; l.cover = l.geo ? coverOf(levelState(l.id), l.geo, l.fp) : []; l.opens = l.geo ? opensOf(levelState(l.id), l.geo) : []; l.stairPlans = plansOf(levelState(l.id), l.height); }
+  for (const l of levels) { l.geo = l.id === project.activeLevel ? null : levelGeo(l.id, l.lifts); l.fp = l.geo ? lv.footprint(l.geo) : []; l.cover = l.geo ? coverOf(levelState(l.id), l.geo, l.fp) : []; l.opens = l.geo ? opensOf(levelState(l.id), l.geo) : []; l.stairPlans = plansOf(levelState(l.id), l.height, l.over); }
   return { levels, cur: Math.max(0, cur) };
 }
 // after the active level is analysed: its own footprint, and the slabs (they depend on it)
@@ -750,7 +751,7 @@ function liftSeat([x, y], a) {
 }
 function stairGhostAt(foot, a) {
   if (ui.tool === 'lift') return liftPlan({ id: 'ghost', ...liftDefaults(), ...(ui.liftLast || {}), x: liftSeat(foot, a)[0], y: liftSeat(foot, a)[1], a });
-  return stairPlan({ id: 'ghost', ...stairDefaults(), ...(ui.stairLast || {}), x: foot[0], y: foot[1], a }, curHeight());
+  return stairPlan({ id: 'ghost', ...stairDefaults(), ...(ui.stairLast || {}), turns: turnsFor(curHeight()), x: foot[0], y: foot[1], a }, curHeight(), curOver());
 }
 function stairHover(p) {
   if (!ui.stairDraft) { const sn = snapPoint(p); ui.snap = sn; ui.stairGhost = stairGhostAt([sn.x, sn.y], ui.cs?.a || 0); }
@@ -770,7 +771,7 @@ function stairClick(p) {
   }
   const { foot, a } = ui.stairDraft, d = { ...stairDefaults(), ...(ui.stairLast || {}) }, id = rid('st');
   ui.stairDraft = null; ui.stairGhost = null; ui.snap = null;
-  commit({ t: 'addStair', id, x: +foot[0].toFixed(6), y: +foot[1].toFixed(6), a, width: d.width, tread: d.tread, shape: d.shape, side: d.side });
+  commit({ t: 'addStair', id, x: +foot[0].toFixed(6), y: +foot[1].toFixed(6), a, width: d.width, tread: d.tread, shape: d.shape, side: d.side, ...(d.shape === 'U' && turnsFor(curHeight()) > 1 ? { turns: turnsFor(curHeight()) } : {}) });
   setTool('select'); selectIds([id]);
   const pl = (A.stairs || []).find((x) => x.id === id); if (pl) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
 }
@@ -783,21 +784,22 @@ function stairPanel(el, id) {
     <div class="row stair-shapes">${STAIR_SHAPES.map(([k, t]) => `<button data-shape="${k}" class="${st.shape === k ? 'on' : ''}" title="${esc(t)}">${t.split(',')[0]}</button>`).join('')}</div>
     ${st.shape !== 'straight' && pl?.shape !== 'straight' ? `<div class="row"><button id="stSide">Turn ${st.side < 0 ? 'right' : 'left'} instead</button></div>` : ''}
     ${st.shape !== 'straight' && pl?.shape === 'straight' ? '<p class="muted">Too few risers to turn: drawn straight</p>' : ''}
-    <div class="props"><label>Width<input id="stW" type="text" value="${st.width}"><em>in</em></label><label>Tread<input id="stT" type="text" value="${st.tread}"><em>in</em></label><label>Rise<input type="text" value="${pl ? Math.round(pl.rise) : ''}" disabled title="The level's floor-to-floor height (set it in the level panel)"><em>in</em></label></div>
+    <div class="props"><label>Width<input id="stW" type="text" value="${st.width}"><em>in</em></label><label>Tread<input id="stT" type="text" value="${st.tread}"><em>in</em></label><label>Rise<input type="text" value="${pl ? Math.round(pl.rise) : ''}" disabled title="The level's floor-to-floor height (set it in the level panel)"><em>in</em></label>${st.shape === 'U' ? `<label title="How many times the stair goes round. Each turn is two flights and a landing.">Turns<input id="stN" type="number" min="1" max="12" step="1" value="${pl?.turns || 1}"></label>` : ''}</div>
     <h4>Code</h4><ul>
       <li class="${pl && pl.R <= RULES.stairRiser.value + 1e-9 ? 'fix' : 'hard'}">${esc(RULES.stairRiser.text)}: ${pl ? (Math.round(pl.R * 100) / 100) : '–'} in${R('stairRiser')}</li>
       <li class="${st.tread >= RULES.stairTread.value ? 'fix' : 'hard'}">${esc(RULES.stairTread.text)}: ${st.tread} in${R('stairTread')}</li>
       <li class="${st.width >= RULES.stairWidth.value ? 'fix' : 'hard'}">${esc(RULES.stairWidth.text)}: ${st.width} in${R('stairWidth')}</li>
       <li class="${pl && pl.flightRise <= RULES.stairFlight.value ? 'fix' : 'hard'}">${esc(RULES.stairFlight.text)}: ${pl ? Math.round(pl.flightRise) : '–'} in${R('stairFlight')}</li>
-      <li class="fix">${esc(RULES.stairHead.text)}: the slab above is open over the whole stair${R('stairHead')}</li>
+      <li class="fix">${esc(RULES.stairHead.text)}: ${pl?.clear != null ? `${Math.floor(pl.clear)} in at the lowest point; the slab above opens over the last part of the climb` : 'the slab above is open over the whole stair'}${R('stairHead')}</li>
       <li class="${mine.some((c) => c.rule === 'stairLanding') ? 'hard' : 'fix'}">${esc(RULES.stairLanding.text)}${R('stairLanding')}</li></ul>
     ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
     <div class="row"><button id="stRot">Rotate (R)</button><button id="stDel">Delete</button></div>`;
   const set = (patch, label) => { ui.stairLast = { ...(ui.stairLast || {}), ...patch }; commit({ t: 'setStair', id, set: patch, label }); };
-  el.querySelectorAll('[data-shape]').forEach((b) => b.onclick = () => set({ shape: b.dataset.shape }, `Made the stair ${b.dataset.shape === 'straight' ? 'straight' : b.dataset.shape + '-shaped'}`));
+  el.querySelectorAll('[data-shape]').forEach((b) => b.onclick = () => set({ shape: b.dataset.shape, ...(b.dataset.shape === 'U' && turnsFor(curHeight()) > 1 ? { turns: turnsFor(curHeight()) } : {}) }, `Made the stair ${b.dataset.shape === 'straight' ? 'straight' : b.dataset.shape + '-shaped'}`));
   if ($('stSide')) $('stSide').onclick = () => set({ side: -(st.side || 1) }, 'Turned the stair the other way');
   const inch = (v) => (/^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v));   // a bare number here is inches
   num2($('stW'), (v) => { const i = inch(v); if (i == null) return toast('Type a width like 36 or 3\'6'); set({ width: Math.round(i * 4) / 4 }, `Stair ${Math.round(i * 4) / 4} in wide`); });
+  num2($('stN'), (v) => { const k = Math.max(1, Math.min(12, Math.round(+v) || 1)); set({ turns: k }, `Stair: ${k} turn${k > 1 ? 's' : ''}`); });
   num2($('stT'), (v) => { const i = inch(v); if (i == null) return toast('Type a tread like 11'); set({ tread: Math.round(i * 8) / 8 }, `Treads ${Math.round(i * 8) / 8} in deep`); });
   $('stRot').onclick = () => rotateSelected(1); $('stDel').onclick = delSelected;
 }

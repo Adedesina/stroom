@@ -1,5 +1,5 @@
 {
- "project": "tower-fixed.json",
+ "project": "c4.json",
  "tolerances": {
   "place": 3,
   "thick": 1,
@@ -9,10 +9,10 @@
   "glass": 0.25
  },
  "totals": {
-  "present": 339,
-  "incorrect": 38,
-  "missing": 37,
-  "unverified": 28
+  "present": 352,
+  "incorrect": 26,
+  "missing": 36,
+  "unverified": 27
  },
  "page_errors": [],
  "rows": [
@@ -373,7 +373,7 @@
    "part": "Floor",
    "what": "Floor edge",
    "status": "present",
-   "detail": "1.9 in at worst",
+   "detail": "1.0 in at worst",
    "kind": "geometry"
   },
   {
@@ -461,7 +461,7 @@
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
-   "detail": "1.3 in off at worst",
+   "detail": "0.0 in off at worst",
    "kind": "geometry"
   },
   {
@@ -476,8 +476,8 @@
    "level": "L3",
    "part": "Facade",
    "what": "Wall corner BL",
-   "status": "incorrect",
-   "detail": "radius 46.69 in (reference 46.69), middle 1.21 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -485,15 +485,15 @@
    "part": "Facade",
    "what": "Wall corner BR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.23 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L3",
    "part": "Facade",
    "what": "Wall corner TR",
-   "status": "incorrect",
-   "detail": "radius 21.65 in (reference 21.65), middle 1.14 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -501,15 +501,15 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.15 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L3",
    "part": "Terraces",
    "what": "Terrace corner BL",
-   "status": "incorrect",
-   "detail": "radius 118.53 in (reference 118.53), middle 1.02 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -517,15 +517,15 @@
    "part": "Terraces",
    "what": "Terrace corner BR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L3",
    "part": "Terraces",
    "what": "Terrace corner TR",
-   "status": "incorrect",
-   "detail": "radius 93.49 in (reference 93.49), middle 1.34 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -533,7 +533,7 @@
    "part": "Terraces",
    "what": "Terrace corner TL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.35 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -613,7 +613,7 @@
    "part": "Furniture",
    "what": "Pieces clear of each other and of walls",
    "status": "incorrect",
-   "detail": "16 overlap another piece, 33 cut a wall; they are placed as in the reference",
+   "detail": "16 overlap another piece, 29 cut a wall; they are placed as in the reference",
    "kind": "design"
   },
   {
@@ -629,7 +629,7 @@
    "part": "Terraces",
    "what": "Outdoor floor behind a guard",
    "status": "present",
-   "detail": "2769 sf, 9 guard walls",
+   "detail": "2768 sf, 9 guard walls",
    "kind": "geometry"
   },
   {
@@ -661,7 +661,7 @@
    "part": "Floor",
    "what": "Floor edge",
    "status": "present",
-   "detail": "1.9 in at worst",
+   "detail": "1.0 in at worst",
    "kind": "geometry"
   },
   {
@@ -749,7 +749,7 @@
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
-   "detail": "1.3 in off at worst",
+   "detail": "0.0 in off at worst",
    "kind": "geometry"
   },
   {
@@ -764,8 +764,8 @@
    "level": "L4",
    "part": "Facade",
    "what": "Wall corner BL",
-   "status": "incorrect",
-   "detail": "radius 46.69 in (reference 46.69), middle 1.21 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -773,15 +773,15 @@
    "part": "Facade",
    "what": "Wall corner BR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.23 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L4",
    "part": "Facade",
    "what": "Wall corner TR",
-   "status": "incorrect",
-   "detail": "radius 21.65 in (reference 21.65), middle 1.14 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -789,15 +789,15 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.15 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L4",
    "part": "Terraces",
    "what": "Terrace corner BL",
-   "status": "incorrect",
-   "detail": "radius 118.53 in (reference 118.53), middle 1.02 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -805,15 +805,15 @@
    "part": "Terraces",
    "what": "Terrace corner BR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L4",
    "part": "Terraces",
    "what": "Terrace corner TR",
-   "status": "incorrect",
-   "detail": "radius 93.49 in (reference 93.49), middle 1.34 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -821,7 +821,7 @@
    "part": "Terraces",
    "what": "Terrace corner TL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.35 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -901,7 +901,7 @@
    "part": "Furniture",
    "what": "Pieces clear of each other and of walls",
    "status": "incorrect",
-   "detail": "17 overlap another piece, 33 cut a wall; they are placed as in the reference",
+   "detail": "17 overlap another piece, 29 cut a wall; they are placed as in the reference",
    "kind": "design"
   },
   {
@@ -917,7 +917,7 @@
    "part": "Terraces",
    "what": "Outdoor floor behind a guard",
    "status": "present",
-   "detail": "2769 sf, 9 guard walls",
+   "detail": "2768 sf, 9 guard walls",
    "kind": "geometry"
   },
   {
@@ -949,7 +949,7 @@
    "part": "Floor",
    "what": "Floor edge",
    "status": "present",
-   "detail": "1.4 in at worst",
+   "detail": "0.2 in at worst",
    "kind": "geometry"
   },
   {
@@ -980,8 +980,8 @@
    "level": "L5",
    "part": "Stairs",
    "what": "A stair from L5 to L6",
-   "status": "missing",
-   "detail": "the reference has none either: two stairs stop here and two others start one level up, so there is no way out by stair from the floors above",
+   "status": "present",
+   "detail": "2 drawn, by the owner's decision of 19 Dec 2026; the reference has none here",
    "kind": "design"
   },
   {
@@ -1037,7 +1037,7 @@
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
-   "detail": "0.4 in off at worst",
+   "detail": "0.2 in off at worst",
    "kind": "geometry"
   },
   {
@@ -1053,7 +1053,7 @@
    "part": "Facade",
    "what": "Wall corner BL",
    "status": "present",
-   "detail": "radius 42.76 in (reference 42.76), middle 0.34 in off, 0.00° off tangent",
+   "detail": "radius 42.76 in (reference 42.76), middle 0.10 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1061,7 +1061,7 @@
    "part": "Facade",
    "what": "Wall corner BR",
    "status": "present",
-   "detail": "radius 17.72 in (reference 17.72), middle 0.09 in off, 0.00° off tangent",
+   "detail": "radius 17.72 in (reference 17.72), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1069,7 +1069,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 17.72 in (reference 17.72), middle 0.13 in off, 0.00° off tangent",
+   "detail": "radius 17.72 in (reference 17.72), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1077,7 +1077,7 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 42.76 in (reference 42.76), middle 0.30 in off, 0.00° off tangent",
+   "detail": "radius 42.76 in (reference 42.76), middle 0.10 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1149,7 +1149,7 @@
    "part": "Floor",
    "what": "Floor edge",
    "status": "present",
-   "detail": "1.9 in at worst",
+   "detail": "1.0 in at worst",
    "kind": "geometry"
   },
   {
@@ -1245,7 +1245,7 @@
    "part": "Structure",
    "what": "Floor past the level below",
    "status": "unverified",
-   "detail": "135 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "detail": "55 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
    "kind": "design"
   },
   {
@@ -1253,7 +1253,7 @@
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
-   "detail": "1.1 in off at worst",
+   "detail": "0.2 in off at worst",
    "kind": "geometry"
   },
   {
@@ -1285,7 +1285,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.77 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.02 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1293,7 +1293,7 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.91 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.12 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1301,7 +1301,7 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.18 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1309,7 +1309,7 @@
    "part": "Terraces",
    "what": "Terrace corner BR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.32 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.09 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1317,7 +1317,7 @@
    "part": "Terraces",
    "what": "Terrace corner TR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.58 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.09 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1325,7 +1325,7 @@
    "part": "Terraces",
    "what": "Terrace corner TL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.71 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1389,7 +1389,7 @@
    "part": "Openings",
    "what": "A way into every other room",
    "status": "missing",
-   "detail": "26 rooms or shafts closed on all sides: Terrace, Hall 1, Hall 2, Hall 3, Closet 1, Closet 2, Hall 5, Hall 6, Closet 6, Hall 8, Bed",
+   "detail": "23 rooms or shafts closed on all sides: Terrace, Hall 1, Hall 2, Hall 3, Closet 1, Closet 2, Hall 5, Closet 6, Hall 8, Bedroom 6, ",
    "kind": "design"
   },
   {
@@ -1538,14 +1538,6 @@
   },
   {
    "level": "L7",
-   "part": "Structure",
-   "what": "Floor past the level below",
-   "status": "unverified",
-   "detail": "2 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
-   "kind": "design"
-  },
-  {
-   "level": "L7",
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
@@ -1597,7 +1589,7 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.18 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1605,7 +1597,7 @@
    "part": "Terraces",
    "what": "Terrace corner BR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.32 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.09 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1869,15 +1861,15 @@
    "part": "Facade",
    "what": "Wall corner BL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.32 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.86 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L8",
    "part": "Facade",
    "what": "Wall corner BR",
-   "status": "incorrect",
-   "detail": "radius 21.65 in (reference 21.65), middle 1.29 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1885,7 +1877,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.64 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.11 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1901,15 +1893,15 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.15 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.81 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L8",
    "part": "Terraces",
    "what": "Terrace corner BR",
-   "status": "incorrect",
-   "detail": "radius 93.49 in (reference 93.49), middle 1.48 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1917,7 +1909,7 @@
    "part": "Terraces",
    "what": "Terrace corner TR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.84 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -1933,7 +1925,7 @@
    "part": "Facade",
    "what": "Curved glass stays on the arc",
    "status": "present",
-   "detail": "0.00 in off at worst, panels up to 87 in along the wall",
+   "detail": "0.00 in off at worst, panels up to 88 in along the wall",
    "kind": "geometry"
   },
   {
@@ -2021,7 +2013,7 @@
    "part": "Terraces",
    "what": "Outdoor floor behind a guard",
    "status": "present",
-   "detail": "3550 sf, 9 guard walls",
+   "detail": "3547 sf, 9 guard walls",
    "kind": "geometry"
   },
   {
@@ -2157,15 +2149,15 @@
    "part": "Facade",
    "what": "Wall corner BL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.32 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.86 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L9",
    "part": "Facade",
    "what": "Wall corner BR",
-   "status": "incorrect",
-   "detail": "radius 21.65 in (reference 21.65), middle 1.29 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2173,7 +2165,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.64 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.11 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2189,15 +2181,15 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.15 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.81 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
    "level": "L9",
    "part": "Terraces",
    "what": "Terrace corner BR",
-   "status": "incorrect",
-   "detail": "radius 93.49 in (reference 93.49), middle 1.48 in off, 0.00° off tangent",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.05 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2205,7 +2197,7 @@
    "part": "Terraces",
    "what": "Terrace corner TR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.84 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2221,7 +2213,7 @@
    "part": "Facade",
    "what": "Curved glass stays on the arc",
    "status": "present",
-   "detail": "0.00 in off at worst, panels up to 87 in along the wall",
+   "detail": "0.00 in off at worst, panels up to 88 in along the wall",
    "kind": "geometry"
   },
   {
@@ -2309,7 +2301,7 @@
    "part": "Terraces",
    "what": "Outdoor floor behind a guard",
    "status": "present",
-   "detail": "3550 sf, 9 guard walls",
+   "detail": "3547 sf, 9 guard walls",
    "kind": "geometry"
   },
   {
@@ -2437,7 +2429,7 @@
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
-   "detail": "1.7 in off at worst",
+   "detail": "0.0 in off at worst",
    "kind": "geometry"
   },
   {
@@ -2453,7 +2445,7 @@
    "part": "Facade",
    "what": "Wall corner BL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.07 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2461,7 +2453,7 @@
    "part": "Facade",
    "what": "Wall corner BR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.12 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2469,7 +2461,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.48 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2477,7 +2469,7 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.44 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2485,7 +2477,7 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.13 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2493,7 +2485,7 @@
    "part": "Terraces",
    "what": "Terrace corner BR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.14 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.83 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2501,7 +2493,7 @@
    "part": "Terraces",
    "what": "Terrace corner TR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.28 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.87 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2509,7 +2501,7 @@
    "part": "Terraces",
    "what": "Terrace corner TL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.25 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2597,7 +2589,7 @@
    "part": "Furniture",
    "what": "Pieces clear of each other and of walls",
    "status": "incorrect",
-   "detail": "23 overlap another piece, 70 cut a wall; they are placed as in the reference",
+   "detail": "23 overlap another piece, 60 cut a wall; they are placed as in the reference",
    "kind": "design"
   },
   {
@@ -2613,7 +2605,7 @@
    "part": "Terraces",
    "what": "Outdoor floor behind a guard",
    "status": "present",
-   "detail": "4008 sf, 9 guard walls",
+   "detail": "3926 sf, 9 guard walls",
    "kind": "geometry"
   },
   {
@@ -2757,7 +2749,7 @@
    "part": "Facade",
    "what": "Wall corner BL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.06 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.12 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2765,7 +2757,7 @@
    "part": "Facade",
    "what": "Wall corner BR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.05 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.14 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2773,7 +2765,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.44 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.01 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2781,7 +2773,7 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.44 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2789,7 +2781,7 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.13 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.14 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2797,7 +2789,7 @@
    "part": "Terraces",
    "what": "Terrace corner BR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.14 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.13 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -2909,7 +2901,7 @@
    "part": "Terraces",
    "what": "Outdoor floor behind a guard",
    "status": "present",
-   "detail": "4008 sf, 9 guard walls",
+   "detail": "4007 sf, 9 guard walls",
    "kind": "geometry"
   },
   {
@@ -2941,7 +2933,7 @@
    "part": "Floor",
    "what": "Floor edge",
    "status": "present",
-   "detail": "1.4 in at worst",
+   "detail": "1.2 in at worst",
    "kind": "geometry"
   },
   {
@@ -3037,7 +3029,7 @@
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
-   "detail": "0.4 in off at worst",
+   "detail": "0.1 in off at worst",
    "kind": "geometry"
   },
   {
@@ -3053,7 +3045,7 @@
    "part": "Facade",
    "what": "Wall corner BL",
    "status": "present",
-   "detail": "radius 46.73 in (reference 46.73), middle 0.00 in off, 0.00° off tangent",
+   "detail": "radius 46.73 in (reference 46.73), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3061,7 +3053,7 @@
    "part": "Facade",
    "what": "Wall corner BR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.38 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.11 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3069,7 +3061,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.12 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.11 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3077,7 +3069,7 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.50 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3085,7 +3077,7 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.57 in (reference 118.57), middle 0.51 in off, 0.00° off tangent",
+   "detail": "radius 118.57 in (reference 118.57), middle 0.22 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3101,7 +3093,7 @@
    "part": "Terraces",
    "what": "Terrace corner TR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.31 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3109,7 +3101,7 @@
    "part": "Terraces",
    "what": "Terrace corner TL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.02 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3245,7 +3237,7 @@
    "part": "Floor",
    "what": "Floor edge",
    "status": "present",
-   "detail": "1.4 in at worst",
+   "detail": "1.2 in at worst",
    "kind": "geometry"
   },
   {
@@ -3317,7 +3309,7 @@
    "part": "Facade",
    "what": "Outer walls in place",
    "status": "present",
-   "detail": "0.4 in off at worst",
+   "detail": "0.1 in off at worst",
    "kind": "geometry"
   },
   {
@@ -3333,7 +3325,7 @@
    "part": "Facade",
    "what": "Wall corner BL",
    "status": "present",
-   "detail": "radius 46.73 in (reference 46.73), middle 0.00 in off, 0.00° off tangent",
+   "detail": "radius 46.73 in (reference 46.73), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3341,7 +3333,7 @@
    "part": "Facade",
    "what": "Wall corner BR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.38 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.11 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3349,7 +3341,7 @@
    "part": "Facade",
    "what": "Wall corner TR",
    "status": "present",
-   "detail": "radius 21.65 in (reference 21.65), middle 0.12 in off, 0.00° off tangent",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.11 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3357,7 +3349,7 @@
    "part": "Facade",
    "what": "Wall corner TL",
    "status": "present",
-   "detail": "radius 46.69 in (reference 46.69), middle 0.50 in off, 0.00° off tangent",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.03 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3365,7 +3357,7 @@
    "part": "Terraces",
    "what": "Terrace corner BL",
    "status": "present",
-   "detail": "radius 118.57 in (reference 118.57), middle 0.51 in off, 0.00° off tangent",
+   "detail": "radius 118.57 in (reference 118.57), middle 0.22 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3381,7 +3373,7 @@
    "part": "Terraces",
    "what": "Terrace corner TR",
    "status": "present",
-   "detail": "radius 93.49 in (reference 93.49), middle 0.31 in off, 0.00° off tangent",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3389,7 +3381,7 @@
    "part": "Terraces",
    "what": "Terrace corner TL",
    "status": "present",
-   "detail": "radius 118.53 in (reference 118.53), middle 0.02 in off, 0.00° off tangent",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.07 in off, 0.00° off tangent",
    "kind": "geometry"
   },
   {
@@ -3517,7 +3509,7 @@
    "part": "Roof",
    "what": "Edge",
    "status": "present",
-   "detail": "0.4 in off at worst; like the reference it covers the rooms and not the L13 terrace",
+   "detail": "0.1 in off at worst; like the reference it covers the rooms and not the L13 terrace",
    "kind": "geometry"
   },
   {

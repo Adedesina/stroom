@@ -1130,6 +1130,51 @@ def st05(app):
     return before == after, f'before {before}; after reload {after}', app.shot('ST05_reopen')
 
 
+@test('ST06', 'A stair in a tall storey', 'Choosing U goes round as often as the flight limit needs; flights stack, headroom holds everywhere, the slab opens only where it must; saved to a file and reopened')
+def st06(app):
+    import tempfile
+    app.reset(house() + [{**STAIR_U, 'shape': 'straight', 'y': 30}], scale=10, ox=500, oy=250)
+    app.p.fill('#lvH', "26'3"); app.p.press('#lvH', 'Enter'); app.ev("(__rg.ui.selSet.clear(), __rg.ui.selSet.add('su'), __rg.recompute({ keepForks: true }), 0)")
+    app.p.click('[data-shape="U"]'); turns = app.p.input_value('#stN')
+    app.p.fill('#stN', '1'); app.p.press('#stN', 'Enter'); one = app.ev(CHECKS); app.key('Escape'); app.key('Meta+z')
+    Q = "(() => { const p = __rg.levelState(__rg.project.levelOrder[0]).stairs.su, q = __rg.stack.levels[0].stairPlans?.[0] || __rg.A.stairs[0]; return { turns: p.turns, n: q.n, R: q.R, rise: q.rise, flights: q.flights, clear: q.clear, parts: [...q.steps, ...q.landings].map(s => [s.top, s.poly, q.wells.includes(s.poly)]), lands: q.landings.map(l => l.poly) } })()"
+    chk = [c for c in app.ev(CHECKS) if ('tair' in c or 'eadroom' in c) and 'climbs to no level yet' not in c]; app.p.click('#lvAdd'); q = app.ev(Q); slab = app.ev('__rg.stack.slabs[1]'); over = app.ev('__rg.stack.levels[0].over'); down = app.shot('ST06_level2')
+    # measured here, from the treads alone: what is overhead of each tread (the next turn's underside, 10 in deep, or the slab)
+    def box(r): return min(x for x, _ in r), min(y for _, y in r), max(x for x, _ in r), max(y for _, y in r)
+    def hit(a, b): return min(a[2], b[2]) - max(a[0], b[0]) > .01 and min(a[3], b[3]) - max(a[1], b[1]) > .01
+    P = [(top, box(r), w) for top, r, w in q['parts']]; between = min(b[0] - 10 - a[0] for a in P for b in P if b[0] - a[0] > 40 and hit(a[1], b[1])); under = min(q['rise'] - over - t for t, _, w in P if not w)
+    tops = sorted(t for t, _, _ in P); even = all(abs(tops[i] - (i + 1) * q['R']) < 1e-6 for i in range(len(tops))) and abs(q['rise'] - tops[-1] - q['R']) < 1e-6
+    big = max(slab, key=lambda r: abs(ring_area(r))); hole = sum(abs(ring_area(r)) for r in slab if ring_area(r) * ring_area(big) < 0); wells = sum((b[2] - b[0]) * (b[3] - b[1]) for _, b, w in P if w)
+    with app.p.expect_download() as d: app.p.click('#bExport')
+    f = tempfile.mktemp('.json'); d.value.save_as(f); app.p.set_input_files('#file', f); app.p.wait_for_timeout(900); kept = app.ev(Q) == q and app.ev('__rg.stack.slabs[1]') == slab
+    ok = turns == '2' and q['turns'] == 2 and len(q['flights']) == 4 and max(q['flights']) * q['R'] <= 151 and any('another turn' in c for c in one) and not chk and even and between >= 80 and under >= 80 and abs(hole - wells) < .05 and kept
+    return ok, f"{turns} turns, flights {q['flights']} of {q['R']:.3f} in; one turn refused {any('another turn' in c for c in one)}; issues {chk}; risers even {even}; headroom {between:.1f} in between turns, {under:.1f} in under the floor; opening {hole * .25:.1f} sf = treads under it {wells * .25:.1f} sf; reopened {kept}", down
+
+
+@test('CR02', 'Glass round a rounded corner', 'One post where a curve meets a straight wall and no solid block there; a square corner, a chamfer and a solid wall stay as they were')
+def cr02(app):
+    k = {'kind': 'curtain', 'thick': 4}; r = 8; b = r * (1 - .5 ** .5)   # the rise of a quarter circle
+    W = lambda i, *p, **x: {'t': 'addWall', 'id': i, **dict(zip(('x1', 'y1', 'x2', 'y2'), p)), **k, **x}
+    app.reset([W('n', 0, 0, 52, 0), W('c', 52, 0, 60, r, bulge=b), W('e', 60, r, 60, 40), W('s', 60, 40, 8, 40), W('h', 8, 40, 0, 32), W('w', 0, 32, 0, 0)])
+    far = lambda: app.ev("Math.max(...__rg.A.geo.walls.get('c').P.map(p => Math.abs(Math.hypot(p[0] - 52, p[1] - 8) - 8)))")
+    if far() > .01: app.ev("(__rg.commit({ t: 'editWall', id: 'c', set: { bulge: -__rg.state.walls.c.bulge } }), 0)")
+    assert far() < .01, 'the fixture is not a quarter circle'
+    posts = app.ev("__rg.A.wins.flatMap(g => (g.mullions || []).map(p => [p[0], p[1], g.host]))"); at = lambda x, y: sum(math.dist(p[:2], (x, y)) < .05 for p in posts)
+    solid = lambda x, y: app.ev("([x, y]) => [...__rg.A.geo.walls.values()].some(g => g.rings.some(R => { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) { const a = R[i], b = R[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }))", [x, y])
+    smooth = [at(52, 0), at(60, r)]; block = [solid(51.8, .02), solid(52.2, .02), solid(59.98, 7.8), solid(59.98, 8.2)]; square = solid(0, 0); floor = app.ev('__rg.stack.levels[0].fp.length'); cham = app.ev("__rg.A.geo.walls.get('h').P.length"); shot = app.shot('CR02_glass_corner')
+    return smooth == [1, 1] and not any(block) and square and floor == 1 and cham == 2, f'posts at the two joints {smooth}; solid beside them {block}; square corner still solid {square}; floor outline closes in {floor} piece; chamfer still straight {cham == 2}', shot
+
+
+@test('W22', 'Move a wall that has a column drawn on it', 'The column goes with the wall, its size kept, whether the wall is slid, typed or dragged')
+def w22(app):
+    base = [{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 10.25, 'x2': 60, 'y2': 10.25, 'thick': 7.75}, {'t': 'addWall', 'id': 'k', 'x1': 40, 'y1': 10.25, 'x2': 43, 'y2': 10.25, 'thick': 18}, {'t': 'addWall', 'id': 'p', 'x1': 20, 'y1': 10.25, 'x2': 20, 'y2': 30}]
+    app.reset(base); K = "JSON.stringify([__rg.state.walls.k, __rg.state.walls.p].map(w => w && [w.x1, w.y1, w.x2, w.y2]))"
+    app.ev("(__rg.commit({ t: 'moveWall', id: 'a', to: 9 }), 0)"); slid = json.loads(app.ev(K)); app.key('Meta+z'); undo = json.loads(app.ev(K))
+    app.ev("(__rg.commit({ t: 'editWall', id: 'a', set: { y1: 12, y2: 12 } }), 0)"); typed = json.loads(app.ev(K)); app.key('Meta+z'); app.ev("(__rg.commit({ t: 'xform', walls: ['a'], m: [1, 0, 0, 1, 0, 2] }), 0)"); drag = json.loads(app.ev(K)); shot = app.shot('W22_column_rides')
+    ok = slid == [[40, 9, 43, 9], [20, 9, 20, 30]] and undo == [[40, 10.25, 43, 10.25], [20, 10.25, 20, 30]] and typed == [[40, 12, 43, 12], [20, 12, 20, 30]] and drag == [[40, 12.25, 43, 12.25], [20, 12.25, 20, 30]]
+    return ok, f'column and partition after sliding {slid}, undone {undo}, typed {typed}, dragged {drag}', shot
+
+
 # ---------- C: construction axes on a real, irregular lot (v0.9) ----------
 # The lot: Cook County parcel 17062010210000, 1546 N Honore St, Chicago (real public data, looked up through the app).
 # Its lines run at 91.03°, 181.13°, 319.52° and 49.31°: none is square to the plan, none is a 15° step.

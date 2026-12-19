@@ -40,11 +40,11 @@ export function frame(w) {
   };
   return { w, L, arc: A, at, along, off: (p) => Math.abs(dist(p, A.ctr) - A.R) };
 }
-// exact points from s0 to s1 (arcs in steps of at most 4 degrees)
-export function subPath(F, s0, s1) {
+// exact points from s0 to s1 (arcs in steps of at most 4 degrees; glass asks for finer ones, it is seen close up)
+export function subPath(F, s0, s1, deg = 4) {
   if (F.spline) return facetPiece(F.P, s0, s1);
   if (!F.arc) return [F.at(s0).p, F.at(s1).p];
-  const n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (4 * Math.PI / 180)));
+  const n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (deg * Math.PI / 180)));
   return Array.from({ length: n + 1 }, (_, i) => F.at(s0 + ((s1 - s0) * i) / n).p);
 }
 // the cut an opening makes: the band from s0 to s1, reaching k each side of the path, ends square to the wall

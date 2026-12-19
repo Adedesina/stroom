@@ -99,20 +99,22 @@ export function draw(cv, view, s, A, ui) {
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost); return; }
     g.save();
-    poly(g, pl.outline, X, Y); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill();
+    // a stair of several turns: its own level sees the first one, the level above only what its opening shows
+    const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;
+    g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; for (const r of open ? pl.wells : [pl.outline]) { poly(g, r, X, Y); g.fill(); }
     if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
-    const CUT = 48, cutStep = up ? pl.steps.find((st) => st.top > CUT) : null;
+    const CUT = 48, cutStep = up ? steps.find((st) => st.top > CUT) : null;
     g.lineWidth = 0.9; g.strokeStyle = INK;
-    for (const st of pl.steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); poly(g, st.poly, X, Y); g.stroke(); }
-    for (const ld of pl.landings) { g.setLineDash(up && ld.top > CUT ? [3, 3] : []); poly(g, ld.poly, X, Y); g.stroke(); }
-    g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.6; poly(g, pl.outline, X, Y); g.stroke();
+    for (const st of steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); poly(g, st.poly, X, Y); g.stroke(); }
+    for (const ld of lands) { g.setLineDash(up && ld.top > CUT ? [3, 3] : []); poly(g, ld.poly, X, Y); g.stroke(); }
+    g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.6; if (!open) { poly(g, pl.outline, X, Y); g.stroke(); }
     if (cutStep) {   // the break line, slanted across the stair where the cut plane meets it
       const [a, b, c, d] = cutStep.poly, m1 = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2], k = 0.35;
       const p0 = [d[0] + (a[0] - d[0]) * -0.05, d[1] + (a[1] - d[1]) * -0.05], p1 = [b[0] + (c[0] - b[0]) * k + (b[0] - a[0]) * 0.6, b[1] + (c[1] - b[1]) * k + (b[1] - a[1]) * 0.6];
       g.setLineDash([]); g.lineWidth = 1.3; g.strokeStyle = INK; g.beginPath(); g.moveTo(X(p0[0]), Y(p0[1])); g.lineTo(X(p1[0]), Y(p1[1])); g.stroke(); void m1;
     }
     // the walking line: from the foot UP, or from the top DN
-    const P = up ? pl.path : [...pl.path].reverse();
+    const P = !many ? (up ? pl.path : [...pl.path].reverse()) : up ? [...pl.path.slice(0, 3), pl.arrive.mid] : pl.path.slice(-3).reverse();
     g.setLineDash([]); g.lineWidth = 1.1; g.strokeStyle = INK; g.fillStyle = INK; stairPath(P); g.stroke();
     const e = P[P.length - 1], f = P[P.length - 2], an = Math.atan2(e[1] - f[1], e[0] - f[0]), h = Math.max(6, Math.min(11, S * 1.4));
     g.beginPath(); g.moveTo(X(e[0]), Y(e[1])); g.lineTo(X(e[0]) - h * Math.cos(an - 0.4), Y(e[1]) - h * Math.sin(an - 0.4)); g.lineTo(X(e[0]) - h * Math.cos(an + 0.4), Y(e[1]) - h * Math.sin(an + 0.4)); g.closePath(); g.fill();

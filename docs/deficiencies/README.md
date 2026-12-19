@@ -48,7 +48,7 @@ lists each with the clear wall the reference leaves beside it):
 - 6 doors (L10, L12, L13) stand in a gap under 40 in wide. Stroom keeps 2 in of wall each side of a 36 in door, so
   it put them in the next free stretch, 45 to 47 in away. Whether to allow less, with a warning, is the owner's call.
 
-**Left out.** The reference has no stair through L5 and the lifts skip it, so neither does the drawing. The roof is flat.
+**Left out.** The reference has no stair through L5 and the lifts skip it, so neither does the first drawing (the corrected copy has one, see the third pass). The roof is flat.
 **Not shown.** Stroom's red marks on these floors were not worked through; many are the design's (rooms with no door).
 
 **Found on the way, now fixed in Stroom.** A crash lost minutes of a big drawing (SV03). Doors were kept up to 18 in away
@@ -75,6 +75,36 @@ nightstands, king beds, and changes back to a default that were lost on reopenin
 **Corrected on the copy only:** slabs, corner radii, the lifts (10 in off, and stopping at Level 5, which the reference passes).
 
 ![Labels at five zooms](sediment-tower/labels-five-zooms.png)
+
+## Corners reopened, and the stairs from Level 5 to Level 6 (2026-12-19, third pass)
+
+**Why the corners still looked broken.** The build decides, not the file: an older Stroom shows the diagonal with either
+project file, the current one shows the arc with either. Close up, the current one still had a real fault: where the curved
+glass met the straight glass, a solid block about 4 in long and two mullions. There is now one mullion and no block (CR02).
+The last 12 corners were 1.0 to 1.5 in off because the straight outer walls beside them were off their lines. On the copy
+those walls are now on the reference's lines. Chamfers and square corners are untouched.
+
+![Corners, before and after](sediment-tower/corner-3d-before-after.png)
+
+[All 44 outer corners, Level 3 to 13](sediment-tower/corners-all-levels.png). All 84 wall and terrace corners pass; what is
+left for Stroom is one atrium edge on Level 12, 3.03 in off against a limit of 3 (listed twice in the audit).
+
+**Found on the way, fixed in Stroom.** Moving a wall deleted a column drawn along it (W22). Level 5's floor outline was in
+34 pieces, because an outline could not close where two walls run smoothly on from each other; it is now one.
+
+**The stairs.** Level 5 is 315 in tall and a flight may rise 151 in, so a stair that turns once cannot do it. A U stair can
+now go round more than once (ST06). Two were added on the copy, over the ones arriving from Level 4: 41 risers of 7.68 in,
+flights of 11, 10, 10 and 10, at most 84.5 in each, 80.1 in of headroom at the lowest point. This is an owner's decision;
+the reference has no stair there.
+
+![The stairs in plan](sediment-tower/stairs-L5-L6-plan.png)
+![The stairs in 3D](sediment-tower/stairs-L5-L6-3d.png)
+
+**Flagged, not changed.** On Level 5 neither stair enclosure has a door (the reference draws one door on that whole floor,
+elsewhere), so both stairs pass it without serving it. Level 5's curved wall runs into the upper stair's hall, just clear
+of the landing. Stroom checks stairs against
+the house code (IRC, recalled); a hotel falls under the IBC, whose riser limit is lower (7 in, recalled, to verify), and all
+of the tower's stairs have risers of about 7.7 in.
 
 ## The test every tool had to pass
 

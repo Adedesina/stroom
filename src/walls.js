@@ -233,7 +233,9 @@ export function solveWalls(s, doorGeoms = []) {
       const r = (A.t + B.t) * 2;
       for (const x of [a, b]) x.it.cuts.push(cutAway(p, add(p, left(x.d)), sub(p, x.d), p, r));
       A.ends[a.e] = { kind: 'I', with: [B.id] }; B.ends[b.e] = { kind: 'I', with: [A.id] };
-      out.push({ kind: 'I', a: A.id, b: B.id, at: p }); return;
+      // seal: a sliver across the joint, so an outline made of the pieces (the floor's) closes there (wound like the walls' rings)
+      const k = mul(left(a.d), Math.min(A.t, B.t) / 2), l = mul(a.d, 0.005);
+      out.push({ kind: 'I', on: true, a: A.id, b: B.id, at: p, seal: [sub(add(p, k), l), sub(sub(p, k), l), add(sub(p, k), l), add(add(p, k), l)] }); return;
     }
     if (c > Math.cos(3 * Math.PI / 180)) { // one wall drawn on top of another: there is no corner, the stronger one keeps the shared area
       const [run, stop] = prio(A) >= prio(B) ? [a, b] : [b, a]; stop.it.cutBy.add(run.it.id);
@@ -293,8 +295,9 @@ export function solveWalls(s, doorGeoms = []) {
     const it = byId.get(o.host); if (!it) continue;
     const k = it.t * 2, R = o.cut || (o.v ? [[o.c - k, o.lo], [o.c + k, o.lo], [o.c + k, o.hi], [o.c - k, o.hi]] : [[o.lo, o.c - k], [o.hi, o.c - k], [o.hi, o.c + k], [o.lo, o.c + k]]);
     // an opening stops at the faces of the walls that meet its host: a door can't sit inside the wall it abuts
-    const met = joins.filter((j) => j.a === it.id || j.b === it.id).map((j) => (j.a === it.id ? j.b : j.a)).map((id) => byId.get(id)).filter(Boolean);
-    const cut = met.length ? difference([R], met.flatMap((m) => thickenSq(m.P, m.t))) : [R];
+    // (a wall that only runs on from its host's end is met at the shared point: nothing is kept back, so glass passes from one to the other)
+    const met = joins.filter((j) => j.a === it.id || j.b === it.id).map((j) => [byId.get(j.a === it.id ? j.b : j.a), j.on]).filter(([m]) => m);
+    const cut = met.length ? difference([R], met.flatMap(([m, on]) => (on ? thicken(m.P, m.t) : thickenSq(m.P, m.t)))) : [R];
     const rings = intersect(it.primary, cut);
     // the glass (3D): a thin pane along each glazing line, inside the opening
     const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, 0.25))).flat()), cut) : null;
@@ -366,7 +369,7 @@ export function attachments(s, id) {
       for (const we of [0, 1]) if (joinMode(w, we) !== 'off' && dist(p, we ? P[P.length - 1] : P[0]) < JOIN_EPS) { out.push({ o: o.id, e, kind: 'end', we }); break; }
       if (out.some((a) => a.o === o.id && a.e === e)) continue;
       const c = closest(P, p);
-      if (c.d <= wallT(w) / 2 + JOIN_EPS) out.push({ o: o.id, e, kind: 'body', u: c.u });
+      if (c.d <= wallT(w) / 2 + JOIN_EPS) out.push({ o: o.id, e, kind: 'body', u: c.u, off: sub(p, c.q) });
     }
   }
   return out;
@@ -374,9 +377,17 @@ export function attachments(s, id) {
 // After it moved: ends on its ends follow them; ends on its body slide along their own wall to meet it again
 // (as an architect's tool stretches a partition when the wall it tees into moves). Doors and windows keep their
 // place in the room (model.js pins them before the move and finds them again after).
-export function carry(s, id, att, { keepParallel = false } = {}) {
+const tidyCoord = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v);
+export function carry(s, id, att, { keepParallel = false, along = false } = {}) {
   const w = s.walls[id]; if (!w) return;
   const P = centerline(w);
+  // along: a wall lying in this one (a column or a thicker piece drawn on its line) goes with it, whole. Sliding its two
+  // ends one by one would bring them to the same point and the wall would be lost.
+  if (along && P.length === 2) for (const a of att) {
+    const b = a.kind === 'body' && a.e === 0 && att.find((x) => x.o === a.o && x.e === 1 && x.kind === 'body'), o = b && s.walls[a.o]; if (!o) continue;
+    for (const x of [a, b]) { const q = add(pointAt(P, x.u), x.off); if (x.e) [o.x2, o.y2] = q.map(tidyCoord); else [o.x1, o.y1] = q.map(tidyCoord); }
+    att = att.filter((x) => x !== a && x !== b);
+  }
   for (const a of att) {
     const o = s.walls[a.o]; if (!o) continue;
     const kx = a.e ? 'x2' : 'x1', ky = a.e ? 'y2' : 'y1', fx = a.e ? 'x1' : 'x2', fy = a.e ? 'y1' : 'y2';
@@ -392,7 +403,6 @@ export function carry(s, id, att, { keepParallel = false } = {}) {
       for (let k = 1; k < P.length; k++) { const x = lineX(from, d, P[k - 1], sub(P[k], P[k - 1])); if (!x) continue; const c = closest([P[k - 1], P[k]], x); if (c.d < 1e-6 && (!best || dist(x, [o[kx], o[ky]]) < dist(best, [o[kx], o[ky]]))) best = x; }
       np = best || pointAt(P, a.u);
     }
-    const snap = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v);
-    o[kx] = snap(np[0]); o[ky] = snap(np[1]);
+    o[kx] = tidyCoord(np[0]); o[ky] = tidyCoord(np[1]);
   }
 }

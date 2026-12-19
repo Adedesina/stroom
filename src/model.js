@@ -87,7 +87,7 @@ export function slideWall(s, id, to, arcs = false) {
   const cs = arcs ? corners(s, id, att) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   if (r.v) { w.x1 = w.x2 = to; } else { w.y1 = w.y2 = to; }
   const gone = moveCorners(s, id, cs);
-  carry(s, id, att.filter((a) => !gone.has(a.o)), { keepParallel: true });
+  carry(s, id, att.filter((a) => !gone.has(a.o)), { keepParallel: true, along: arcs });
   keep(gone);
   prune(s);
 }
@@ -106,7 +106,7 @@ export function editWall(s, id, set, follow = true, arcs = false) {
   if (w.tan && !w.tan.some(Boolean)) delete w.tan;
   if (!w.bulge) delete w.bulge;
   const gone = isCurved(w) ? new Set() : moveCorners(s, id, cs);
-  carry(s, id, att.filter((a) => !gone.has(a.o)));
+  carry(s, id, att.filter((a) => !gone.has(a.o)), { along: arcs });
   keep(gone);
   prune(s);
 }
@@ -150,7 +150,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m, arcs = fa
     if (det < 0 && w.bulge) w.bulge = -w.bulge;
   }
   if (det < 0) for (const o of Object.values(s.doors)) if (set.has(o.wall)) o.swing = -(o.swing ?? 1);
-  for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); carry(s, id, at.filter((a) => !gone.has(a.o))); }
+  for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); carry(s, id, at.filter((a) => !gone.has(a.o)), { along: arcs }); }
   keep(rode); prune(s);
   for (const id of furn) {
     const fu = s.furn[id]; if (!fu) continue;
@@ -217,7 +217,7 @@ export function applyOp(s, op) {
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
-    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
+    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
     case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], op.set); break;
     case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
     // what a person says about a room (spaces.js): a tag at a point on its floor. An empty value clears that part.
