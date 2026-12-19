@@ -1,6 +1,6 @@
 // Feasible bands, "why is this wall here", and ghost forks (nearby moves that score better).
 import { analyze, frameOf } from './analyze.js';
-import { applyOp, cloneState, wallRange } from './model.js';
+import { applyOp, stamp, cloneState, wallRange } from './model.js';
 import { isAxis } from './walls.js';
 import { CATALOG, place } from './catalog.js';
 
@@ -28,7 +28,7 @@ export function slideRange(s, id) {
 export function feasibleBand(s, id) {
   const R = slideRange(s, id), out = [];
   for (let p = R.lo; p <= R.hi; p++) {
-    const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: p });
+    const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: p, arcs: 1 });
     const A = analyze(t);
     out.push({ pos: p, hard: A.hard, soft: A.soft, keys: new Map(A.checks.map((c) => [c.key, c])) });
   }
@@ -50,7 +50,7 @@ export function bandLater(s, id, opts, { near, done, delay = 120, budgetMs = 8 }
   const step = () => {
     const t0 = performance.now();
     while (i < todo.length && performance.now() - t0 < budgetMs) {
-      const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: todo[i++] });
+      const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: todo[i++], arcs: 1 });
       const A = analyze(t, opts || {}); out.push({ pos: todo[i - 1], hard: A.hard, soft: A.soft, keys: new Map(A.checks.map((c) => [c.key, c])) });
       if (!told && (i >= 3 || i === todo.length)) { told = true; near({ ...R, cells: classify(out.slice()) }); }
     }
@@ -133,7 +133,7 @@ export function ghostForks(s, base, onDone, budgetMs = 8, opts = {}) {
     const t0 = performance.now();
     while (i < moves.length && performance.now() - t0 < budgetMs) {
       const m = moves[i++];
-      const t = cloneState(s); applyOp(t, m.op);
+      const t = cloneState(s); applyOp(t, stamp(m.op));
       const A = analyze(t, opts), sc = score(A);
       if (sc < baseScore - 1) {
         const prev = best.get(m.el);

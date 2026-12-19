@@ -1,7 +1,7 @@
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
-import { isSpline, pieceOf, mapCurve } from './curve.js';
+import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
 
 // The design graph. State = shell + walls + doors + windows + furniture. Every change is an op.
@@ -38,31 +38,76 @@ export function wallRange(w) {
            : { v, c: w.y1, lo: Math.min(w.x1, w.x2), hi: Math.max(w.x1, w.x2) };
 }
 
+// ---------- rounded corners keep their shape (2026-12-19) ----------
+// A curve that runs smoothly out of one straight wall and into another is a rounded corner. When one of those walls is
+// moved without turning, the corner moves with it, whole: same radius, same middle, still tangent at both ends; the
+// other wall grows or shrinks along its own line to meet it. (It used to be stretched between its ends.)
+// Only edits made since then ask for this (arcs: 1, put on by stamp), so a saved drawing replays exactly as it was drawn.
+export function stamp(op) {
+  // "back to the default" is written as null: undefined is dropped when a drawing is saved, and the change would be lost
+  if (op.set) for (const k of Object.keys(op.set)) if (op.set[k] === undefined) op.set[k] = null;
+  if (op.t === 'batch') op.ops.forEach(stamp); else if (op.t === 'moveWall' || op.t === 'editWall' || op.t === 'xform') op.arcs = 1;
+  return op;
+}
+const SMOOTH = 0.05;      // sine of the largest kink that still reads as smooth (about 3 degrees)
+const endOf = (w, e) => (e ? [w.x2, w.y2] : [w.x1, w.y1]), setEnd = (w, e, p) => { if (w.x1 === w.x2) p = [w.x1, p[1]]; else if (w.y1 === w.y2) p = [p[0], w.y1]; if (e) { w.x2 = tidy6(p[0]); w.y2 = tidy6(p[1]); } else { w.x1 = tidy6(p[0]); w.y1 = tidy6(p[1]); } };
+const crossOf = (a, b) => a[0] * b[1] - a[1] * b[0], dirOf = (w) => { const d = [w.x2 - w.x1, w.y2 - w.y1], l = Math.hypot(d[0], d[1]) || 1; return [d[0] / l, d[1] / l]; };
+function corners(s, id, att, moving = new Set([id])) {
+  const w = s.walls[id]; if (!w || isCurved(w)) return [];
+  const out = [], wd = dirOf(w);
+  for (const a of att) {
+    const c = s.walls[a.o]; if (a.kind !== 'end' || !isCurved(c) || isLoop(c) || moving.has(c.id)) continue;
+    const F = frame(c), at = (e) => F.at(e ? F.L : 0).t; if (Math.abs(crossOf(at(a.e), wd)) > SMOOTH) continue;
+    const far = endOf(c, 1 - a.e);
+    for (const o of Object.values(s.walls)) {
+      if (o.id === c.id || moving.has(o.id) || isCurved(o)) continue;
+      const oe = [0, 1].find((e) => Math.hypot(endOf(o, e)[0] - far[0], endOf(o, e)[1] - far[1]) < 1e-3); if (oe == null || Math.abs(crossOf(at(1 - a.e), dirOf(o))) > SMOOTH) continue;
+      out.push({ c: c.id, we: a.we, p: endOf(c, a.e), far, o: o.id, oe, wd }); break;
+    }
+  }
+  return out;
+}
+// after the wall has moved: the corners that could go with it (the rest are stretched, as any joined wall is)
+function moveCorners(s, id, list) {
+  const w = s.walls[id], done = new Set(), nd = dirOf(w);
+  for (const k of list) {
+    const c = s.walls[k.c], o = s.walls[k.o], u = dirOf(o), den = crossOf(u, nd); if (Math.abs(crossOf(nd, k.wd)) > 1e-6 || Math.abs(den) < 0.05) continue;
+    const r = crossOf([w.x1 - k.p[0], w.y1 - k.p[1]], nd) / den; if (Math.abs(r) < 1e-9) continue;
+    const v = [u[0] * r, u[1] * r], base = endOf(o, 1 - k.oe), q = [k.far[0] + v[0], k.far[1] + v[1]], L = (k.oe ? 1 : -1) * ((q[0] - base[0]) * u[0] + (q[1] - base[1]) * u[1]);
+    const we = endOf(w, 1 - k.we), p = [k.p[0] + v[0], k.p[1] + v[1]]; if (L < 1 || (k.we ? 1 : -1) * ((p[0] - we[0]) * nd[0] + (p[1] - we[1]) * nd[1]) < 1) continue;      // no straight wall left: stretch
+    const T = (x, y) => [tidy6(x + v[0]), tidy6(y + v[1])]; [c.x1, c.y1] = T(c.x1, c.y1); [c.x2, c.y2] = T(c.x2, c.y2); mapCurve(c, T); setEnd(o, k.oe, q); setEnd(w, k.we, p); done.add(k.c);
+  }
+  return done;
+}
+
 // Slide a square wall perpendicular to itself; walls joined to it (ends on its ends or its body) stretch with it.
-export function slideWall(s, id, to) {
+export function slideWall(s, id, to, arcs = false) {
   const w = s.walls[id]; if (!w) return;
   const att = attachments(s, id), r = wallRange(w);
-  const keep = pinOpenings(s, [id, ...att.map((a) => a.o)]);
+  const cs = arcs ? corners(s, id, att) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   if (r.v) { w.x1 = w.x2 = to; } else { w.y1 = w.y2 = to; }
-  carry(s, id, att, { keepParallel: true });
-  keep(id);
+  const gone = moveCorners(s, id, cs);
+  carry(s, id, att.filter((a) => !gone.has(a.o)), { keepParallel: true });
+  keep(gone);
   prune(s);
 }
 
 // Change any wall (ends, curve, thickness, height, join settings); joined walls follow unless op.carry === false.
-export function editWall(s, id, set, follow = true) {
+export function editWall(s, id, set, follow = true, arcs = false) {
   const w = s.walls[id]; if (!w) return;
   const att = follow ? attachments(s, id) : [];
-  const keep = pinOpenings(s, [id, ...att.map((a) => a.o)]);
+  const cs = arcs ? corners(s, id, att) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   Object.assign(w, set);
+  for (const k of ['kind', 'thick', 'glass']) if (w[k] == null) delete w[k];
   if (w.height == null) delete w.height;          // no height of its own: it rises to the slab above
   if (w.join && w.join.every((m) => !m || m === 'auto')) delete w.join;
   if (w.via && !w.via.length) delete w.via;
   if (w.via) delete w.bulge; else delete w.tan;
   if (w.tan && !w.tan.some(Boolean)) delete w.tan;
   if (!w.bulge) delete w.bulge;
-  carry(s, id, att);
-  keep();
+  const gone = isCurved(w) ? new Set() : moveCorners(s, id, cs);
+  carry(s, id, att.filter((a) => !gone.has(a.o)));
+  keep(gone);
   prune(s);
 }
 
@@ -71,10 +116,10 @@ export function editWall(s, id, set, follow = true) {
 // (A wall slid sideways carries its openings with it: the middle is found again square across.)
 function pinOpenings(s, ids) {
   const list = [...Object.values(s.doors), ...Object.values(s.wins)].filter((o) => ids.includes(o.wall) && o.s != null && s.walls[o.wall]);
-  const before = list.map((o) => ({ o, p: frame(s.walls[o.wall]).at(o.s + o.width / 2).p }));
-  return () => {
+  const before = list.filter((o, i) => list.indexOf(o) === i).map((o) => ({ o, p: frame(s.walls[o.wall]).at(o.s + o.width / 2).p }));
+  return (rode = new Set()) => {      // rode: walls that moved whole, their openings with them
     for (const { o, p } of before) {
-      const w = s.walls[o.wall]; if (!w) continue;
+      const w = s.walls[o.wall]; if (!w || rode.has(o.wall)) continue;
       const F = frame(w), sc = F.along(p);
       o.s = Math.round((sc - o.width / 2) * 1e6) / 1e6;
     }
@@ -85,7 +130,7 @@ function pinOpenings(s, ids) {
 // (x' = a x + c y + e, y' = b x + d y + f). Doors and windows ride on their walls (their distance along the wall is
 // kept); a mirror flips which side they open to and which way curves bow. Walls joined to the set but not in it
 // stretch to stay joined, and their own openings keep their place in the room.
-function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m }) {
+function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m, arcs = false }) {
   const [a, b, c, d, e, f] = m, det = a * d - b * c, T = (x, y) => [tidy6(a * x + c * y + e), tidy6(b * x + d * y + f)];
   for (const id of stairs) {     // a stair: its foot moves, its direction turns, a mirror swaps the side its landing turns to
     const st = s.stairs?.[id]; if (!st) continue;
@@ -95,15 +140,18 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m }) {
   }
   for (const id of rooms) { const t = s.rooms?.[id]; if (t) [t.x, t.y] = T(t.x, t.y); }
   const set = new Set(walls.filter((id) => s.walls[id]));
+  // a curve held at both ends by walls that move together goes with them
+  if (arcs) { const held = new Map(); for (const id of [...set]) for (const a of attachments(s, id)) if (a.kind === 'end' && !set.has(a.o) && isCurved(s.walls[a.o])) held.set(a.o, (held.get(a.o) || new Set()).add(a.e)); for (const [id, e] of held) if (e.size === 2) set.add(id); }
   const atts = [...set].map((id) => [id, attachments(s, id).filter((x) => !set.has(x.o))]);
-  const keep = pinOpenings(s, atts.flatMap(([, at]) => at.map((x) => x.o)));
+  const cs = new Map(arcs ? atts.map(([id, at]) => [id, corners(s, id, at, set)]) : []);
+  const keep = pinOpenings(s, [...atts.flatMap(([, at]) => at.map((x) => x.o)), ...[...cs.values()].flat().map((c) => c.o)]), rode = new Set();
   for (const id of set) {
     const w = s.walls[id]; [w.x1, w.y1] = T(w.x1, w.y1); [w.x2, w.y2] = T(w.x2, w.y2); mapCurve(w, T);
     if (det < 0 && w.bulge) w.bulge = -w.bulge;
   }
   if (det < 0) for (const o of Object.values(s.doors)) if (set.has(o.wall)) o.swing = -(o.swing ?? 1);
-  for (const [id, at] of atts) carry(s, id, at);
-  keep(); prune(s);
+  for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); carry(s, id, at.filter((a) => !gone.has(a.o))); }
+  keep(rode); prune(s);
   for (const id of furn) {
     const fu = s.furn[id]; if (!fu) continue;
     const P = place(fu), [cx, cy] = T(P.cx, P.cy);
@@ -151,8 +199,8 @@ export function applyOp(s, op) {
       for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass']) if (op[k] != null) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
-    case 'moveWall': slideWall(s, op.id, op.to); break;
-    case 'editWall': editWall(s, op.id, structuredClone(op.set), op.carry !== false); break;
+    case 'moveWall': slideWall(s, op.id, op.to, op.arcs); break;
+    case 'editWall': editWall(s, op.id, structuredClone(op.set), op.carry !== false, op.arcs); break;
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall

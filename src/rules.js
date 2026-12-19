@@ -7,6 +7,7 @@ const r = (o) => ({ status: RECALLED, ...o });
 
 export const RULES = {
   bedSide:      r({ hard: 24, soft: 30, text: 'Walkway beside the bed', source: 'Residential planning guidance (Neufert, common practice)' }),
+  bedHead:      { value: 24, height: 30, text: 'A piece up to 30 in high may stand beside the bed within 24 in of its head', source: 'Design judgement: a nightstand belongs there', status: 'design rule' },
   bedFoot:      r({ hard: 0,  soft: 24, text: 'Walkway at the foot of the bed', source: 'Residential planning guidance' }),
   wcFront:      r({ hard: 21, soft: 30, text: 'Clear space in front of the toilet', source: 'IRC R307.1, Figure R307.1' }),
   wcSide:       r({ hard: 5,  soft: 5,  text: 'Toilet 15 in from centre to a side obstruction', source: 'IRC R307.1' }),

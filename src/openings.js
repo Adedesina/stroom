@@ -256,6 +256,38 @@ export function filletOps(s, aId, ea, bId, eb, T, id) {
   ] } };
 }
 
+// A curve that turns the corner between two straight walls: the two walls, the corner they would meet at, and the radius it
+// has (exact: true only when it is an arc tangent to both; else the radius whose arc has the same middle). Null when it
+// is not one.
+export function cornerOf(s, id) {
+  const w = s.walls[id]; if (!w || !isCurved(w) || dist([w.x1, w.y1], [w.x2, w.y2]) < GEO_EPS) return null;
+  const at = [0, 1].map((e) => {
+    const p = e ? [w.x2, w.y2] : [w.x1, w.y1], hit = [];
+    for (const o of Object.values(s.walls)) if (o.id !== id) for (const oe of [0, 1]) if (dist(oe ? [o.x2, o.y2] : [o.x1, o.y1], p) < JOIN_EPS) hit.push({ o, oe });
+    return hit.length === 1 && !isCurved(hit[0].o) ? { id: hit[0].o.id, e: hit[0].oe, p: hit[0].oe ? [hit[0].o.x2, hit[0].o.y2] : [hit[0].o.x1, hit[0].o.y1], far: hit[0].oe ? [hit[0].o.x1, hit[0].o.y1] : [hit[0].o.x2, hit[0].o.y2] } : null;
+  });
+  if (!at[0] || !at[1] || at[0].id === at[1].id) return null;
+  const [A, B] = at; for (const X of at) X.u = norm(sub(X.far, X.p));
+  const k = cross(A.u, B.u); if (Math.abs(k) < 0.05) return null;
+  const d = sub(B.p, A.p), q = add(A.p, mul(A.u, cross(d, B.u) / k));          // where the two lines cross
+  for (const X of at) { X.t = dot(sub(X.p, q), X.u); X.max = dot(sub(X.far, q), X.u); if (X.t < GEO_EPS) return null; }
+  const half = Math.acos(Math.max(-1, Math.min(1, dot(A.u, B.u)))) / 2, F = frame(w), m = F.at(F.L / 2).p;
+  const exact = !!w.bulge && Math.abs(A.t - B.t) < 1e-4 && Math.abs(w.bulge - (tangentBulge(A.p, B.p, mul(A.u, -1)) ?? NaN)) < 1e-4;
+  return { A, B, q, half, exact, R: exact ? A.t * Math.tan(half) : dist(m, q) / (1 / Math.sin(half) - 1) };
+}
+// Give that corner a true radius (cells): the curve becomes the arc tangent to both walls, which keep their lines and
+// grow or shrink to meet it. Returns { op } or { why }.
+export function cornerRadiusOp(s, id, R) {
+  const c = cornerOf(s, id); if (!c) return { why: 'This curve does not join two straight walls' };
+  const T = R / Math.tan(c.half), r6 = (v) => Math.round(v * 1e6) / 1e6; if (!(R > GEO_EPS)) return { why: 'Type a radius' };
+  if ([...Object.values(s.doors), ...Object.values(s.wins || {})].some((o) => o.wall === id)) return { why: 'Take the door or window out of the corner first' };
+  for (const X of [c.A, c.B]) { if (T > X.max - 0.5) return { why: 'The walls are too short for that radius' }; if (T > X.t + roomBeforeOpening(s, X.id, X.e) + 1e-9) return { why: 'That radius would cut into a door or window' }; }
+  const a = add(c.q, mul(c.A.u, T)).map(r6), b = add(c.q, mul(c.B.u, T)).map(r6), bulge = tangentBulge(a, b, mul(c.A.u, -1)); if (bulge == null) return { why: 'No arc fits there' };
+  const end = (X, p) => ({ t: 'editWall', id: X.id, set: X.e ? { x2: p[0], y2: p[1] } : { x1: p[0], y1: p[1] }, carry: false });
+  return { op: { t: 'batch', label: `Corner radius ${Math.round(R * CELL_IN * 100) / 100} in`, ops: [end(c.A, a), end(c.B, b),
+    { t: 'editWall', id, set: { x1: a[0], y1: a[1], x2: b[0], y2: b[1], bulge, via: [] } }] } };
+}
+
 // How far a wall can be cut back from one end before it reaches a door or window (leaving the 2 in jamb).
 export function roomBeforeOpening(s, wallId, end) {
   const w = s.walls[wallId]; if (!w) return 0;

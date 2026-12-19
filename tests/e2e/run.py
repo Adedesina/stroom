@@ -1668,6 +1668,186 @@ def x01(app):
     return ok, '; '.join(f'{p}: {n} passing lines, {f} failing' for p, n, f in out), None
 
 
+# ---------- rounded corners and their glass ----------
+def rounded_room(kind=None, via=False, R=8):
+    """a 30 x 20 ft room whose lower right corner is a quarter circle of radius R cells, tangent at both ends"""
+    m = R * 2 ** -.5; k = {} if not kind else {'kind': kind, 'thick': 4}
+    c = {'t': 'addWall', 'id': 'C', 'x1': 60, 'y1': 40 - R, 'x2': 60 - R, 'y2': 40, **k}
+    c.update({'via': [[60 - R + m, 40 - R + m]], 'tan': [[0, 1], [-1, 0]]} if via else {'bulge': -R * (1 - 2 ** -.5)})
+    w = lambda i, *p: {'t': 'addWall', 'id': i, 'x1': p[0], 'y1': p[1], 'x2': p[2], 'y2': p[3], **k}
+    return [w('N', 0, 0, 60, 0), w('E', 60, 0, 60, 40 - R), c, w('S', 60 - R, 40, 0, 40), w('W', 0, 40, 0, 0)]
+
+
+ARC = """async (id) => { const O = await import('/src/openings.js'), W = __rg.state.walls, F = O.frame(W[id]), kink = (w, e, p, t) => { const G = O.frame(w), a = G.at(e ? G.L : 0); return [Math.hypot(a.p[0] - p[0], a.p[1] - p[1]) * 6, Math.abs(Math.asin(Math.max(-1, Math.min(1, a.t[0] * t[1] - a.t[1] * t[0])))) * 180 / Math.PI]; };
+  const P = [0, .125, .25, .375, .5, .625, .75, .875, 1].map((u) => F.at(F.L * u)), [a, m, b] = [P[0].p, P[4].p, P[8].p], d = 2 * (a[0] * (m[1] - b[1]) + m[0] * (b[1] - a[1]) + b[0] * (a[1] - m[1])), q = (p) => p[0] ** 2 + p[1] ** 2;
+  const c = [(q(a) * (m[1] - b[1]) + q(m) * (b[1] - a[1]) + q(b) * (a[1] - m[1])) / d, (q(a) * (b[0] - m[0]) + q(m) * (a[0] - b[0]) + q(b) * (m[0] - a[0])) / d], r = P.map((x) => Math.hypot(x.p[0] - c[0], x.p[1] - c[1]) * 6);
+  const g = (__rg.A.wins || []).find((x) => x.host === id), path = (p) => F.off(p) * 6, glass = g ? Math.max(...g.panes.flatMap((pn) => pn.slice(1).map((e, i) => path([(e[0] + pn[i][0]) / 2, (e[1] + pn[i][1]) / 2])))) : null;
+  return { rMin: Math.min(...r), rMax: Math.max(...r), mid: m, ends: [kink(W.E, 1, a, P[0].t), kink(W.S, 0, b, P[8].t)], glass, panes: g?.panes.length, points: g?.panes.map((x) => x.length), at: g?.mullions?.map((p) => F.along(p) * 6), tall: __rg.A.geo.walls.get(id).openings[0]?.glass?.reduce((n, x) => n + x.length, 0) }; }"""
+def arc(app, i='C'): return app.p.evaluate(ARC, i)
+def round_ok(a, R=48, tol=0.15): return abs(a['rMin'] - R) < tol and abs(a['rMax'] - R) < tol and all(d < 0.01 and k < 0.6 for d, k in a['ends'])
+def pick(app, i):
+    m = app.ev(f"(() => {{ const P = __rg.A.geo.walls.get('{i}').P; return P[P.length >> 1]; }})()"); app.click(*m)
+
+
+@test('AR01', 'Turn a rounded corner into curtain wall', 'The glass follows the arc: same radius, middle and tangent joins; flat panes only when asked for; mullions evenly spaced along the arc')
+def ar01(app):
+    out = []
+    for via in (False, True):
+        app.reset(rounded_room(via=via), scale=10, ox=420, oy=180); before = arc(app); pick(app, 'C'); app.p.select_option('#wKind', 'curtain'); a = arc(app)
+        app.p.fill('#gDiv', '20'); app.p.press('#gDiv', 'Enter'); b = arc(app); gaps = [y - x for x, y in zip(b['at'], b['at'][1:])]
+        app.p.click('#gFl'); f = arc(app); said = app.ev('document.getElementById("sel").innerText'); app.p.fill('#gDiv', '60'); app.p.press('#gDiv', 'Enter'); one = arc(app); app.p.click('#gCv'); c = arc(app)
+        same = all(math.dist(before['mid'], x['mid']) < 1e-9 for x in (a, b, f, one, c)); out.append(round_ok(before) and all(round_ok(x) for x in (a, b, f, one, c)) and same and a['panes'] == 1 and a['glass'] < 0.1 and b['glass'] < 0.1 and b['panes'] == 4 and max(gaps) - min(gaps) < 0.01 and f['points'] == [2] * 4 and one['points'] == [2] and one['glass'] > 5 and 'leave the drawn curve' in said and c['glass'] < 0.1)
+    shot = app.shot('AR01_curved_glass'); app.key('Escape'); app.key('3'); app.p.wait_for_timeout(1500); app.shot('AR01_curved_glass_3d'); app.key('3')
+    return all(out), f'radius {a["rMin"]:.2f} to {a["rMax"]:.2f} in (48 drawn) in every version; curved glass {c["glass"]:.2f} in off the arc, one flat pane {one["glass"]:.1f} in off; 4 panels {gaps[0]:.2f} in apart along the arc', shot
+
+
+@test('AR02', 'Move the walls beside a rounded curtain corner', 'The corner keeps its radius and tangent joins; undo, saving and reopening are exact; older edits replay as they did')
+def ar02(app):
+    res, shot = [], None
+    for via in (False, True):
+        app.reset(rounded_room('curtain', via), scale=9, ox=430, oy=200); w0 = app.ev(WALLS); m0 = arc(app)['mid']
+        app.drag((60, 14), (66, 14)); a = arc(app); app.key('Escape'); app.drag((20, 40), (20, 46)); b = arc(app); w = app.ev(WALLS); shot = app.shot('AR02_moved_corner')
+        app.key('Meta+z'); app.key('Meta+z'); back = app.ev(WALLS) == w0; app.key('Meta+Shift+z'); app.key('Meta+Shift+z'); again = app.ev(WALLS) == w; app.p.wait_for_timeout(500); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); z = arc(app)
+        res.append(round_ok(a) and round_ok(b) and round_ok(z) and b['glass'] < 0.1 and math.dist(b['mid'], [m0[0] + 6, m0[1] + 6]) < 1e-5 and back and again and app.ev(WALLS) == w)
+    # an edit saved before this: no mark on it, so it still does what it did then
+    old = app.p.evaluate("""async (ops) => { const M = await import('/src/model.js'); const go = (more) => { const s = M.baseState({ ...M.OPEN_SITE }); for (const o of structuredClone(ops)) M.applyOp(s, o); M.applyOp(s, { t: 'moveWall', id: 'E', to: 66, ...more }); return [s.walls.C.x1, s.walls.C.x2]; }; return [go({}), go({ arcs: 1 })]; }""", rounded_room())
+    return all(res) and old == [[66, 52], [66, 58]], f'after moving both walls 3 ft the radius is {b["rMin"]:.2f} to {b["rMax"]:.2f} in, largest kink {max(k for _, k in b["ends"]):.2f} degrees; drawn as an arc and as a curve: {res}; an old edit still replays the old way: {old[0] == [66, 52]}', shot
+
+
+@test('AR03', 'A corner drawn cut off at 45 degrees', 'It stays a straight chamfer in curtain wall: nothing rounds it')
+def ar03(app):
+    ops = [o for o in rounded_room('curtain') if o['id'] != 'C'] + [{'t': 'addWall', 'id': 'C', 'x1': 60, 'y1': 32, 'x2': 52, 'y2': 40, 'kind': 'curtain', 'thick': 4}]
+    app.reset(ops, scale=10, ox=420, oy=180); pick(app, 'C'); no = app.ev('!document.getElementById("gFl")'); app.drag((60, 14), (63, 14)); w = app.state()['walls']['C']
+    g = app.ev("__rg.A.wins.find(x => x.host === 'C').panes.map(p => p.length)"); return no and 'via' not in w and not w.get('bulge') and set(g) == {2}, f'{len(g)} straight panels after a wall beside it moved; no curved-glass choice offered', app.shot('AR03_chamfer')
+
+
+# ---------- words on the plan ----------
+def hotel():      # test data: two rows of 12 ft rooms off a corridor, each with a bath, as on a hotel floor
+    ops, n = [{'t': 'addWall', 'id': 'top', 'x1': 0, 'y1': 0, 'x2': 240, 'y2': 0}, {'t': 'addWall', 'id': 'bot', 'x1': 0, 'y1': 120, 'x2': 240, 'y2': 120}, {'t': 'addWall', 'id': 'c1', 'x1': 0, 'y1': 52, 'x2': 240, 'y2': 52}, {'t': 'addWall', 'id': 'c2', 'x1': 0, 'y1': 68, 'x2': 240, 'y2': 68}], 0
+    for i in range(11):
+        x = i * 24; ops += [{'t': 'addWall', 'id': f'a{i}', 'x1': x, 'y1': 0, 'x2': x, 'y2': 52}, {'t': 'addWall', 'id': f'b{i}', 'x1': x, 'y1': 68, 'x2': x, 'y2': 120}] + ([{'t': 'addWall', 'id': f'c{i}x', 'x1': 0, 'y1': 52, 'x2': 0, 'y2': 68}] if i == 0 else [{'t': 'addWall', 'id': 'cx', 'x1': 240, 'y1': 52, 'x2': 240, 'y2': 68}] if i == 10 else [])
+        if i == 10: break
+        for y0, y1, yb, s in ((0, 52, 38, 'u'), (68, 120, 82, 'd')):
+            ops += [{'t': 'addWall', 'id': f'{s}{i}p', 'x1': x, 'y1': yb, 'x2': x + 12, 'y2': yb}, {'t': 'addWall', 'id': f'{s}{i}q', 'x1': x + 12, 'y1': yb, 'x2': x + 12, 'y2': 52 if s == 'u' else 68}]
+            bed = 8 if s == 'u' else 94; ops += [{'t': 'addFurn', 'id': f'{s}{i}b', 'type': 'bed_queen', 'x': x + 2, 'y': bed, 'rot': 0}, {'t': 'addFurn', 'id': f'{s}{i}t', 'type': 'toilet', 'x': x + 2, 'y': 41 if s == 'u' else 72, 'rot': 0}]
+    return ops
+
+
+def words(app): return app.ev('__rg.ui.texts.filter(t => t.text && !t.off)')
+def clash(T, pad=0):
+    return [(a['text'], b['text']) for i, a in enumerate(T) for b in T[i + 1:] if a['box'][0] < b['box'][2] + pad and b['box'][0] < a['box'][2] + pad and a['box'][1] < b['box'][3] + pad and b['box'][1] < a['box'][3] + pad]
+def zoom_to(app, s, x=120, y=60): app.ev(f'(() => {{ const v = __rg.view; v.scale = {s}; v.ox = 720 - {x} * {s}; v.oy = 450 - {y} * {s}; __rg.recompute(); }})()')
+MARKHIT = "__rg.ui.marks.filter(m => __rg.ui.texts.some(t => m.x - m.r < t.box[2] && m.x + m.r > t.box[0] && m.y - m.r < t.box[3] && m.y + m.r > t.box[1])).length"
+
+
+@test('LB01', 'Zoom from the whole site to one room on a floor of 41 rooms', 'No two words ever touch; text stays readable; the area goes before the name; warnings never cover a word')
+def lb01(app):
+    app.reset(hotel(), scale=2); rows, bad, shots = [], [], []
+    for s in (1, 2, 4, 8, 20):
+        app.ev('__rg.ui.labelWas = null'); zoom_to(app, s); T = words(app); R = [t for t in T if t['kind'] == 'room']; bad += clash(T); size = [t['size'] for t in R]; hit = app.ev(MARKHIT)
+        bad += ['size'] * any(z < 9.5 or z > 13 for z in size) + [f'{hit} marks'] * (hit > 0); rows.append((s, len(R), sum('SF' in t['text'] for t in R))); shots.append(app.shot(f'LB01_zoom_{s}'))
+    all_ = app.ev('__rg.A.rooms.length'); more = rows[1][1] <= rows[2][1] <= rows[3][1] + all_ and rows[0][1] < rows[2][1]
+    return not bad and more and all(sf <= n for _, n, sf in rows) and rows[2][1] >= all_ - 1, f'{all_} rooms. Pixels a cell: names shown, with area: ' + '; '.join(f'{s}: {n}, {sf}' for s, n, sf in rows) + f'. Clashes: {bad[:3] or "none"}', shots[2]
+
+
+@test('LB02', 'Wheel slowly back and forth over a threshold, and pan', 'No label blinks; panning changes none')
+def lb02(app):
+    app.reset(hotel(), scale=2); flips = 0; prev = {}; hist = {}
+    for k in range(60):
+        s = 3.2 + 0.05 * math.sin(k * 1.3); zoom_to(app, s); now = {t['id']: t['rank'] for t in app.ev("__rg.ui.texts.filter(t => t.kind === 'room')")}
+        if k > 4: flips += sum(prev.get(i) != now.get(i) for i in set(prev) | set(now))
+        prev = now
+    a = app.ev("__rg.ui.texts.filter(t => t.kind === 'room').map(t => [t.id, t.rank, ...t.box.map(v => Math.round(v * 100) / 100)])"); app.p.mouse.move(700, 450); app.p.mouse.wheel(60, 45); app.p.wait_for_timeout(200); b = app.ev("__rg.ui.texts.filter(t => t.kind === 'room').map(t => [t.id, t.rank, ...t.box.map(v => Math.round(v * 100) / 100)])")
+    return flips == 0 and a == b, f'{flips} labels changed in 55 small zooms around one scale; after panning the {len(b)} labels are the same: {a == b}', None
+
+
+@test('LB03', 'Select a room far out, and set how many labels show', 'The selected room is always named in full, first; Fewer, More and None do what they say; the choice is remembered')
+def lb03(app):
+    app.reset(hotel(), scale=2); zoom_to(app, 1.2); n0 = len([t for t in words(app) if t['kind'] == 'room']); rm = app.ev("(() => { const r = __rg.A.rooms.filter(r => /bath/i.test(r.name))[3]; return { id: r.id, name: r.name, x: r.label.x, y: r.label.y }; })()")
+    zoom_to(app, 8, rm['x'], rm['y']); app.click(rm['x'], rm['y']); zoom_to(app, 1.2); T = words(app); sel = [t for t in T if t.get('id') == rm['id']]; shot = app.shot('LB03_selected'); ok = bool(sel) and rm['name'] in sel[0]['text'] and 'SF' in sel[0]['text'] and not clash(T)
+    app.key('Escape'); app.key('Escape'); app.ev('__rg.ui.roomPt = null'); zoom_to(app, 3); seen = {}
+    for _ in range(4): m = app.ev('document.getElementById("bLab").innerText').split()[-1]; T = words(app); seen[m] = ([t for t in T if t['kind'] == 'room'], clash(T)); app.p.click('#bLab')
+    n = {k: len(v[0]) for k, v in seen.items()}; sf = {k: sum('SF' in t['text'] for t in v[0]) for k, v in seen.items()}; clean = not any(v[1] for v in seen.values())
+    app.p.click('#bLab'); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); kept = app.ev('document.getElementById("bLab").innerText')
+    return ok and clean and n['None'] == 0 and n['Fewer'] <= n['Auto'] <= n['More'] and sf['Fewer'] == 0 and 'Fewer' in kept, f'{rm["name"]} chosen at a scale that shows {n0} names: "{sel[0]["text"] if sel else None}"; names by setting {n}, with area {sf}; after reopening "{kept}"', shot
+
+
+@test('LB04', 'Export the plan from two zooms', 'The same sheet both times: one scale, text one size on paper')
+def lb04(app):
+    app.reset(hotel(), scale=2); got = []
+    for s in (1.5, 11): zoom_to(app, s, 30, 20); got.append(app.p.evaluate('async () => { const r = __rg.printPlan(), b = new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(r.page.toDataURL()))); return { h: [...b.slice(0, 6)].join(), t: r.print.title, w: r.page.width, n: r.texts.filter(t => t.kind === "room" && t.text).map(t => t.size), texts: r.texts.filter(t => t.text) }; }'))
+    with app.p.expect_download() as d: app.p.click('#bShot')
+    a, b = got; return a['h'] == b['h'] and set(a['n']) == {10} and not clash(a['texts']) and d.value.suggested_filename == 'stroom-plan.png', f'{a["t"]}, {a["w"]} px wide, {len(a["n"])} rooms named at 7.5 pt; identical from both zooms: {a["h"] == b["h"]}', None
+
+
+@test('LB05', 'Dimensions while a door is moved in a tight spot', 'Two dimensions never print over each other, nor over a room name')
+def lb05(app):
+    app.reset(room(0, 0, 12, 10) + [{'t': 'addDoor', 'id': 'd', 'wall': 'rS', 's': 3, 'width': 6, 'swing': 1, 'hinge': 0}], scale=5, ox=600, oy=400); a = app.scr(6, 10); app.p.mouse.move(*a); app.p.mouse.down(); bad = []; n = 0
+    for k in range(1, 12): b = app.scr(6 + (k % 5 - 2) * .6, 10); app.p.mouse.move(*b, steps=2); T = words(app); n = max(n, sum(t['kind'] == 'dim' for t in T)); bad += clash(T)
+    shot = app.shot('LB05_dims'); app.p.mouse.up(); return n >= 2 and not bad, f'{n} dimensions at once, clashes {bad[:2] or "none"}', shot
+
+
+@test('SL01', 'Type how thick a floor slab is, on one level and on all', 'Walls below stop under it; 3D, new levels and reopening follow; heights floor to floor do not change')
+def sl01(app):
+    app.reset(house(), scale=10, ox=500, oy=250); app.p.click('#lvAdd'); app.p.click('#lvAdd'); info = "JSON.stringify(__rg.stack.levels.map(l => [l.slab, l.over, l.height, l.elev]))"; a = json.loads(app.ev(info))
+    app.p.fill('#lvS', '8"'); app.p.press('#lvS', 'Enter'); one = json.loads(app.ev(info)); app.p.click('#lvSAll'); all_ = json.loads(app.ev(info)); app.p.fill('#lvS', '9\''); app.p.press('#lvS', 'Enter'); no = json.loads(app.ev(info)) == all_
+    app.p.click('[data-level="unit-1"]'); app.click(20, 0); app.p.wait_for_timeout(200); wall = int(app.p.get_attribute('#wH', 'placeholder') or 0); app.key('Escape'); app.p.click('#lvAdd'); four = json.loads(app.ev(info)); app.p.wait_for_timeout(400); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); kept = json.loads(app.ev(info)) == four
+    ok = a == [[12, 12, 120, 0], [12, 12, 120, 120], [12, 12, 120, 240]] and one == [[12, 12, 120, 0], [12, 8, 120, 120], [8, 8, 120, 240]] and [x[:2] for x in all_] == [[8, 8]] * 3 and wall == 112 and four[3] == [8, 8, 120, 360] and no and kept
+    return ok, f'own slab, slab above, height, floor at: {one}; on every level {[x[0] for x in all_]}; walls on level 1 rise {wall} in; a 9 ft slab in a 10 ft storey is refused: {no}; reopened the same: {kept}', app.shot('SL01_slab')
+
+
+@test('TW01', 'A bedroom with a glass wall onto a terrace', 'It has an exterior window and daylight; one facing an indoor hall still has none')
+def tw01(app):
+    rooms_ = [{'t': 'addWall', 'id': 'g', 'x1': 0, 'y1': 0, 'x2': 24, 'y2': 0, 'kind': 'curtain', 'thick': 4}, {'t': 'addWall', 'id': 'e', 'x1': 24, 'y1': 0, 'x2': 24, 'y2': 24}, {'t': 'addWall', 'id': 's', 'x1': 24, 'y1': 24, 'x2': 0, 'y2': 24}, {'t': 'addWall', 'id': 'w', 'x1': 0, 'y1': 24, 'x2': 0, 'y2': 0}, {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 9, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': 7, 'y': 8, 'rot': 0}]
+    edge = lambda kind: [{'t': 'addWall', 'id': f'k{i}', 'x1': a, 'y1': b, 'x2': c, 'y2': d, **({'kind': 'guard', 'thick': 2, 'height': 42} if kind else {})} for i, (a, b, c, d) in enumerate(((0, 0, 0, -12), (0, -12, 24, -12), (24, -12, 24, 0)))]
+    got = []
+    for guard in (True, False): app.reset(rooms_ + edge(guard), scale=12, ox=500, oy=350); got.append((app.ev("__rg.A.checks.filter(c => c.rule === 'bedroomWindow').length"), app.ev("__rg.A.rooms.map(r => r.name).sort().join()")))
+    return got[0][0] == 0 and got[1][0] == 1 and 'Terrace' in got[0][1], f'behind a terrace: {got[0][0]} window marks ({got[0][1]}); behind an indoor room: {got[1][0]} ({got[1][1]})', None
+
+
+@test('NS01', 'A nightstand beside the head of a bed', 'It does not count as blocking the walkway, whichever way the bed faces; halfway down the bed, or tall, it does')
+def ns01(app):
+    out = []
+    for rot, at_head, at_foot in ((0, (27, 20), (27, 28)), (1, (30, 17), (22, 17)), (2, (27, 30), (27, 22)), (3, (20, 17), (28, 17))):
+        row = []
+        for spot, h in ((at_head, 24), (at_foot, 24), (at_head, 72)):
+            n = {'t': 'addFurn', 'id': 'n', 'type': 'block', 'name': 'Nightstand', 'w': 18, 'd': 18, 'h': h, 'x': spot[0], 'y': spot[1], 'rot': 0}
+            bx, by = (30, 20) if rot % 2 == 0 else (20, 20)
+            app.reset(room(0, 0, 60, 60) + [{'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': bx, 'y': by, 'rot': rot}, n], scale=8, ox=500, oy=200)
+            row.append(app.ev("__rg.A.checks.filter(c => c.rule === 'bedSide' && /Nightstand/.test(c.msg)).length"))
+        out.append(row)
+    return all(r[0] == 0 and r[1] > 0 and r[2] > 0 for r in out), f'marks for head / foot / tall, bed facing 4 ways: {out}', None
+
+
+@test('CR01', 'Type the radius of a rounded corner drawn by clicks', 'The curve becomes the true arc tangent to both walls; undo, redo, saving to a file and reopening keep it')
+def cr01(app):
+    import tempfile
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 0, 'x2': 52, 'y2': 0, 'kind': 'curtain', 'thick': 4}, {'t': 'addWall', 'id': 'c', 'x1': 52, 'y1': 0, 'x2': 60, 'y2': 9, 'via': [[58, 2.5]], 'tan': [[1, 0], None], 'kind': 'curtain', 'thick': 4}, {'t': 'addWall', 'id': 'b', 'x1': 60, 'y1': 9, 'x2': 60, 'y2': 50, 'kind': 'curtain', 'thick': 4}, {'t': 'addWin', 'id': 'n', 'wall': 'b', 's': 10, 'width': 6, 'sill': 30, 'head': 84}], scale=9, ox=400, oy=150)
+    W = "JSON.stringify(Object.values(__rg.state.walls).map(w => [w.id, w.x1, w.y1, w.x2, w.y2, w.bulge || 0, w.via || 0]))"; before = app.ev(W)
+    app.click(58, 2.5); app.p.wait_for_selector('#wR'); hint = app.p.get_attribute('#wR', 'placeholder'); app.p.fill('#wR', '46.75"'); app.p.press('#wR', 'Enter'); after = app.ev(W)
+    far = app.ev("(() => { const R = 46.75 / 6, c = [60 - R, R], P = __rg.A.geo.walls.get('c').P; return Math.max(...P.map(p => Math.abs(Math.hypot(p[0] - c[0], p[1] - c[1]) - R))) * 6 })()"); w = app.state()['walls']; shown = app.p.input_value('#wR')
+    join = max(abs(w['a']['x2'] - (60 - 46.75 / 6)), abs(w['b']['y1'] - 46.75 / 6), abs(w['a']['y2']), abs(w['b']['x1'] - 60)) * 6; glass = app.ev("Math.max(...__rg.A.wins.filter(g => g.strays != null).map(g => g.strays))")
+    app.p.fill('#wR', "30'"); app.p.press('#wR', 'Enter'); no = app.ev(W) == after
+    app.key('Escape'); app.key('Meta+z'); undo = app.ev(W) == before; app.key('Meta+Shift+z'); redo = app.ev(W) == after; shot = app.shot('CR01_radius')
+    with app.p.expect_download() as d: app.p.click('#bExport')
+    f = tempfile.mktemp('.json'); d.value.save_as(f); app.p.set_input_files('#file', f); app.p.wait_for_timeout(900); kept = app.ev(W) == after
+    return far < .01 and join < .01 and glass == 0 and no and undo and redo and kept and shown == '3′-10¾″', f'{hint} before; now radius {shown}: {far:.4f} in off the arc, {join:.4f} in off the walls; too large refused {no}; undo {undo}, redo {redo}, reopened from a file {kept}', shot
+
+
+@test('SV04', 'Put things back to their default, then close and reopen', 'A guard or curtain made a solid wall again, a catalogue size and a plain door stay that way, from this browser and from a file')
+def sv04(app):
+    import tempfile
+    app.reset([{'t': 'addWall', 'id': 'a', 'x1': 0, 'y1': 0, 'x2': 40, 'y2': 0}, {'t': 'addWall', 'id': 'h', 'x1': 0, 'y1': 30, 'x2': 40, 'y2': 30, 'height': 60}, {'t': 'addDoor', 'id': 'd', 'wall': 'h', 's': 9, 'width': 6, 'swing': 1, 'hinge': 0, 'glass': True}, {'t': 'addFurn', 'id': 'f', 'type': 'desk', 'x': 5, 'y': 10, 'rot': 0, 'w': 60}], scale=10)
+    app.click(20, 0)
+    for k in ('guard', 'curtain', 'wall'): app.p.select_option('#wKind', k)
+    app.key('Escape'); app.click(30, 30); app.p.fill('#wH', ''); app.p.press('#wH', 'Enter'); app.key('Escape')
+    app.ev("(__rg.commit({ t: 'setDoor', id: 'd', set: { glass: undefined } }), __rg.commit({ t: 'setFurn', id: 'f', set: { w: undefined } }), 0)")
+    q = "JSON.stringify([__rg.state.walls.a.kind || 'wall', __rg.state.walls.a.height || 0, __rg.state.walls.h.height || 0, !!__rg.state.doors.d.glass, __rg.A.furn[0].win])"; now = app.ev(q); app.p.wait_for_timeout(700)
+    with app.p.expect_download() as d: app.p.click('#bExport')
+    f = tempfile.mktemp('.json'); d.value.save_as(f); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.p.wait_for_timeout(400); again = app.ev(q); app.p.set_input_files('#file', f); app.p.wait_for_timeout(900); file = app.ev(q)
+    return now == '["wall",0,0,false,48]' and now == again == file, f'now {now}; reloaded {again}; from a file {file}', None
+
+
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')
 def x02(app):
     ops = []

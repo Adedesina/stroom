@@ -56,6 +56,26 @@ from a wall that runs smoothly into a curve (DR04). Furniture on big floors drop
 **Found in our own checks.** The level table never compared floor areas, so corners left open by 1 to 2 in on five floors
 passed while floor was missing from L4, L8, L9 and L10. The outer ring is now checked on every floor.
 
+## The audit, floor by floor and the roof (2026-12-19, second pass)
+
+[`sediment-tower/audit.md`](sediment-tower/audit.md) is written by `tests/bench/audit_tower.py`: every floor against the
+reference, each line present, missing, incorrect or unverified. `tests/bench/repair_tower.py` writes the corrected copy it
+measures. The first drawing is kept as it was; both project files are on the owner's machine, not in the repository.
+
+![The corner, before and after](sediment-tower/corner-before-after.png)
+
+**Where the arc was lost.** The reference, the drawing and the stored path were all curved. Stroom put one straight pane
+between each pair of mullions, 60 in apart, and the corner is 73 in long: one pane, a diagonal. The glass now follows the
+path. The audit then found a second, smaller fault: the corners had been clicked through three grid points, so they were
+near a rounded corner and not true arcs (up to 7 in out in radius). "Corner radius" is the general cure; all 84 are now true arcs.
+
+**Fixed in Stroom on the way:** slab thickness (was always 12 in; the reference has 19.7), bedrooms facing a terrace,
+nightstands, king beds, and changes back to a default that were lost on reopening.
+
+**Corrected on the copy only:** slabs, corner radii, the lifts (10 in off, and stopping at Level 5, which the reference passes).
+
+![Labels at five zooms](sediment-tower/labels-five-zooms.png)
+
 ## The test every tool had to pass
 
 Owner's question: *if this was in another project, would this be the best way to fix it?* So no tool here knows what a

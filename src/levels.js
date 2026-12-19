@@ -24,7 +24,8 @@ import { RULES } from './rules.js';
 export const L1 = 'unit-1';
 export const levelHeightDefault = () => RULES.floorToFloor.value;   // inches
 export const MIN_H = 84, MAX_H = 2400;      // floor to floor: 7 ft to 200 ft (a hall, a hangar, an arena)
-export const slabIn = () => RULES.slabDepth.value;                  // inches
+export const slabDefault = () => RULES.slabDepth.value;             // inches: a level's own floor slab, until one is typed
+export const MIN_SLAB = 2, MAX_SLAB = 120;
 
 // make sure the stack exists (and Level 1 carries its name and height)
 export function ensureLevels(p) {
@@ -54,7 +55,7 @@ export function repeatLevel(p, id, n, linked) {
   const src = sourceOf(p, id), from = p.compartments[id], out = [];
   for (let i = 0; i < n; i++) {
     const nid = rid('level-'); out.push(nid);
-    p.compartments[nid] = { id: nid, kind: 'level', name: 'Level', levelName: 'Level 0', height: from.height || levelHeightDefault(), access: 'edit', ...(linked ? { sameAs: src } : take(storeOf(p, id))) };
+    p.compartments[nid] = { id: nid, kind: 'level', name: 'Level', levelName: 'Level 0', height: from.height || levelHeightDefault(), ...(from.slab ? { slab: from.slab } : {}), access: 'edit', ...(linked ? { sameAs: src } : take(storeOf(p, id))) };
   }
   p.levelOrder.splice(p.levelOrder.indexOf(id) + 1, 0, ...out); renumber(p);
   return out;
@@ -74,9 +75,11 @@ function handOver(p, id, tw) {
 export function levelList(p) {
   ensureLevels(p);
   let elev = 0;
+  const slab = (id) => p.compartments[id].slab || slabDefault();
   return p.levelOrder.map((id, index) => {
     const c = p.compartments[id], height = c.height || levelHeightDefault();
-    const lv = { id, index, name: c.levelName || `Level ${index + 1}`, height, elev, store: storeOf(p, id) };
+    const lv = { id, index, name: c.levelName || `Level ${index + 1}`, height, elev, store: storeOf(p, id),
+      slab: slab(id), over: slab(p.levelOrder[index + 1] || id) };      // over: the slab its walls rise to (the roof is as thick as the top floor)
     elev += height; return lv;
   });
 }
@@ -88,7 +91,7 @@ export function addLevel(p, ops = [], label = 'New level') {
   ensureLevels(p);
   const id = rid('level-'), n = p.levelOrder.length + 1;
   const store = newProject(OPEN_SITE, ops.length ? [{ t: 'batch', ops, label }] : []);
-  p.compartments[id] = { id, kind: 'level', name: `Level ${n}`, levelName: `Level ${n}`, height: levelHeightDefault(), access: 'edit', ...store };
+  p.compartments[id] = { id, kind: 'level', name: `Level ${n}`, levelName: `Level ${n}`, height: levelHeightDefault(), ...(p.compartments[p.levelOrder[p.levelOrder.length - 1]]?.slab ? { slab: p.compartments[p.levelOrder[p.levelOrder.length - 1]].slab } : {}), access: 'edit', ...store };
   p.levelOrder.push(id); p.activeLevel = id;
   return id;
 }
@@ -102,6 +105,7 @@ export function removeLevel(p, id) {
   return true;
 }
 export function setLevelHeight(p, id, inches) { const c = p.compartments[id]; if (c) c.height = Math.max(MIN_H, Math.min(MAX_H, Math.round(inches))); }
+export function setLevelSlab(p, ids, inches) { for (const id of ids) { const c = p.compartments[id]; if (c) c.slab = Math.max(MIN_SLAB, Math.min(MAX_SLAB, Math.round(inches * 4) / 4)); } }
 export function renameLevel(p, id, name) { const c = p.compartments[id]; if (c && name.trim()) c.levelName = name.trim().slice(0, 40); }
 
 // ---------- copying the outside walls ----------

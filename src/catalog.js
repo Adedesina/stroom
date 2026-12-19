@@ -40,9 +40,13 @@ export const CATALOG = {
   block: { name: 'Your own piece', group: 'Any size', w: 60, d: 30, h: 30, tag: 'custom', zones: [] },
 };
 
+// a bed resized to another standard width goes by that size's name (US mattress widths: full 54, queen 60, king 76 in)
+const bedName = (w) => (w >= 72 ? 'King bed' : w >= 57 ? 'Queen bed' : 'Full bed');
+
 // Footprint and zones of a placed piece, in grid cells.
 export function place(f) {
-  const base = CATALOG[f.type], def = f.name || f.h != null ? { ...base, name: f.name || base.name, h: f.h ?? base.h } : base;
+  const base = CATALOG[f.type], size = f.type === 'bed_queen' && f.w != null ? bedName(f.w) : base.name;
+  const def = f.name || f.h != null || size !== base.name ? { ...base, name: f.name || size, h: f.h ?? base.h } : base;
   // a piece can be resized (f.w, f.d in inches) and mirrored (f.flip: its own left and right swap)
   const Win = f.w ?? def.w, Din = f.d ?? def.d;
   const Wc = cellsFor(Win), Dc = cellsFor(Din), r = ((f.rot % 4) + 4) % 4;

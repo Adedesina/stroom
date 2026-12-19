@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.14 · 2026-12-19 · true corners and readable labels
+- Glass in a curved wall follows the curve. It used to run straight from mullion to mullion, so a rounded curtain-wall corner with one panel looked like a diagonal cut. Mullions are spaced along the curve. "Flat panes" is there when you want facets, and says how far they leave the curve.
+- Corner radius: select the curve between two straight walls and type its radius. It becomes the true arc, smooth into both walls. Move either wall and the corner keeps its radius.
+- Room names, areas, warnings and dimensions no longer sit on top of each other. When space runs out the area goes first, then the name moves to two lines, then it goes. The selected room always keeps its name. A "Labels" button shows fewer, more or none.
+- Render (2D) saves the whole plan at a drawing scale with its own text size, whatever the zoom.
+- Type how thick a floor slab is, for one level or all of them. It was fixed at 12 in.
+- A bedroom with a glass wall onto its terrace is no longer marked as having no exterior window.
+- A nightstand beside the head of a bed is no longer marked as blocking the walkway. A bed 76 in wide is called a king bed.
+- Fixed: a guard or curtain wall turned back into a solid wall became a guard or curtain wall again after reopening. The same went for a size, a name or a glass door set back to its default. Drawings saved before this keep the old result: set it once more.
+- 13 new browser tests.
+
 ## v0.13 · 2026-12-19 · a lift, and drawings that are safe
 - A lift tool (U). Click where the door is, then which way the car runs back. It opens every slab it passes, cuts its own door where there is a straight wall in front, and lists its stops, which you can switch off floor by floor.
 - A drawing too big for the browser's quick storage goes to its larger storage. If neither has room, a red bar says so and offers a file. Nothing fails in silence.

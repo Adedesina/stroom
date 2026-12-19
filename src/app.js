@@ -1,4 +1,4 @@
-import { OPEN_SITE, applyOp, cloneState, rid, wallRange, describeOp } from './model.js';
+import { OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
 import { CATALOG, place } from './catalog.js';
@@ -8,7 +8,7 @@ import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
 import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS } from './walls.js';
-import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, STEP } from './openings.js';
+import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
@@ -19,6 +19,7 @@ import { stairPlan, stairDefaults, stairSummary, SHAPES as STAIR_SHAPES } from '
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
+import { DENSITIES } from './labels.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
@@ -177,7 +178,8 @@ function levelState(id) {
   else { s = hist.stateAt(st); lvCache.set(key, { b: b.id, head: st.head, n: b.ops.length, last, s, A: null }); }
   if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site }; }
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
-  s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - lv.slabIn();
+  const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
+  s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - (over?.slab || lv.slabDefault());
   return s;
 }
 // the solved geometry of a level that is not being edited (cached with its state)
@@ -210,8 +212,8 @@ function finishStack() {
 // what the 3D view stacks: every level at its floor with its walls' clear height, and the slabs between them
 function stack3d() {
   if (!stack || !stack.slabs) return null;
-  return { cur: stack.cur, whole: !!ui.whole, slabIn: lv.slabIn(), slabs: stack.slabs, roof: stack.roof,
-    levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, clear: l.height - lv.slabIn(), A: i === stack.cur ? null : lvCache.get(lvKey(l.id))?.A, stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
+  return { cur: stack.cur, whole: !!ui.whole, slabs: stack.slabs, roof: stack.roof,
+    levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, A: i === stack.cur ? null : lvCache.get(lvKey(l.id))?.A, stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
 function switchLevel(id) {
   if (id === project.activeLevel) return;
@@ -237,12 +239,13 @@ function renderLevels() {
   $('lvAdd').onclick = addLevelAbove;
 }
 function levelPanel() {
-  const l = lv.activeLevel(project), list = lv.levelList(project), sl = stack?.slabs?.[stack.cur], clear = l.height - lv.slabIn();
+  const l = lv.activeLevel(project), list = lv.levelList(project), sl = stack?.slabs?.[stack.cur], clear = l.height - l.over;
   return `<h3>${esc(l.name)}<span class="muted"> · ${list.length} level${list.length > 1 ? 's' : ''}</span></h3>
     <div class="props">
       <label>Name<input id="lvName" type="text" value="${esc(l.name)}"></label>
       <label>Floor to floor<input id="lvH" type="text" value="${fmtIn(l.height)}"></label>
-    </div>
+      <label title="How thick this level's own floor is. The walls of the level below stop under it.">Slab<input id="lvS" type="text" value="${fmtIn(l.slab)}"></label>
+    </div>${list.some((x) => x.slab !== l.slab) ? `<div class="row">${btn('lvSAll', `${fmtIn(l.slab)} slab on every level`)}</div>` : ''}
     <ul class="rooms"><li><span>Floor at</span><b>${ftIn(l.elev)}</b></li><li><span>Walls rise to the slab above</span><b>${ftIn(clear)}</b></li>
     ${sl && sl.length ? `<li><span>${l.index ? 'Floor slab' : 'Ground slab'} (follows the walls)</span><b>${Math.round(lv.slabArea(sl) / 4)} sf</b></li>` : ''}</ul>
     ${twinNote(l)}<div class="row">${btn('lvUp', 'Add level above', 'Copies the outside walls (and their windows) of the top level')}${l.index ? btn('lvDel', 'Delete level') : ''}</div>
@@ -261,6 +264,9 @@ function wireLevelPanel() {
   const l = lv.activeLevel(project);
   num2($('lvName'), (v) => { lv.renameLevel(project, l.id, v); hist.save(project); renderLevels(); renderPanel(); });
   num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_H || i > lv.MAX_H) return toast(`Type a height between ${lv.MIN_H / 12} and ${lv.MAX_H / 12} ft, like 10' or 9'6`); lv.setLevelHeight(project, l.id, i); recompute({ keepForks: true }); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
+  const slab = (ids, i) => { const L_ = lv.levelList(project), tight = L_.find((x, k) => x.height - (ids.includes(L_[k + 1]?.id || x.id) ? i : x.over) < 72); if (tight) return toast(`${fmtIn(i)} leaves under 6 ft of wall on ${tight.name}`); lv.setLevelSlab(project, ids, i); recompute({ keepForks: true }); renderLevels(); toast(ids.length > 1 ? `Slabs ${fmtIn(i)} thick on every level` : `${l.name}: slab ${fmtIn(i)} thick`); };
+  num2($('lvS'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_SLAB || i > lv.MAX_SLAB) return toast('Type a slab thickness between 2 in and 10 ft, like 8" or 19.75"'); slab([l.id], i); });
+  if ($('lvSAll')) $('lvSAll').onclick = () => slab(lv.levelList(project).map((x) => x.id), l.slab);
   $('lvUp').onclick = addLevelAbove;
   if ($('lvDel')) $('lvDel').onclick = () => { if (!confirm(`Delete ${l.name} and everything drawn on it?`)) return; lv.removeLevel(project, l.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(`${l.name} deleted`); };
 }
@@ -498,7 +504,7 @@ function keepTags(op) {
   return fix.length ? { t: 'batch', ops: [op, ...fix], label: describeOp(op, names) } : op;
 }
 function commit(op) {
-  op = keepTags(op);
+  op = keepTags(stamp(op));
   const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;
@@ -506,7 +512,7 @@ function commit(op) {
 }
 
 function previewOp(op) {
-  const s = cloneState(state); applyOp(s, op);
+  const s = cloneState(state); applyOp(s, stamp(op));
   preview = { s, A: analyze(s, aopts(s)) };
   if (stack && stack.cur > 0) { const fps = stack.levels.map((l, i) => (i === stack.cur ? lv.footprint(preview.A.geo) : l.fp)); ui.slab = lv.slabsOf(fps, wellsOf(stack.levels), stack.levels.map((l) => l.cover)).slabs[stack.cur]; }
   paint(); renderTop();
@@ -1667,14 +1673,15 @@ function smoothDir(w, e) {
 function wallProps(id) {
   const w = state.walls[id], P = centerline(w), g = A.geo.walls.get(id), lenIn = Math.round(pathLength(P) * CELL_IN);
   const ang = Math.round(((-Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 180) / Math.PI + 360) % 180);
-  const kind = isLoop(w) ? 'loop' : isCurved(w) ? 'curved' : isAxis(w) ? '' : `${ang}°`;
+  const cr = cornerOf(state, id), kind = isLoop(w) ? 'loop' : isCurved(w) ? 'curved' : isAxis(w) ? '' : `${ang}°`;
   const sel = (e) => `<select data-end="${e}">${[['auto', 'Join: auto'], ['miter', 'Join: mitre'], ['butt', 'Join: butt (stop here)'], ['off', 'Join: off']].map(([v, t]) => `<option value="${v}" ${((w.join && w.join[e]) || 'auto') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
   return `<h3>Wall · ${ftIn(lenIn)}${kind ? ' · ' + kind : ''}</h3>
     <div class="props">
       <label>Thickness<input id="wT" type="number" min="2" max="60" step="0.5" value="${w.thick ?? DEF_T_IN}"><em>in</em></label>
       <label>Height<input id="wH" type="number" min="12" max="240" step="1" value="${w.height ?? ''}" placeholder="${wallHs(state, w)}" title="Empty: the wall rises to the slab above (${wallHs(state, w)} in on this level)"><em>in</em></label>
       ${isSpline(w) ? '' : `<label>Curve<input id="wB" type="number" step="1" value="${Math.round((w.bulge || 0) * CELL_IN)}"><em>in</em></label>`}
-    </div>
+      ${cr ? `<label title="The radius of the arc that meets both walls smoothly">Corner radius<input id="wR" type="text" value="${cr.exact ? fmtIn(Math.round(cr.R * CELL_IN * 100) / 100) : ''}" placeholder="about ${fmtIn(Math.round(cr.R * CELL_IN))}"></label>` : ''}
+    </div>${cr && !cr.exact ? '<p class="muted">This curve is close to a rounded corner but not a true arc. Type a radius to make it one, smooth into both walls.</p>' : ''}
     ${curvePanel(w)}
     <div class="row"><button id="wRL" title="Turn 15° anticlockwise about its middle">Turn −15°</button><button id="wRR" title="Turn 15° clockwise about its middle">Turn +15°</button></div>
     ${wallExtra(id)}
@@ -1723,22 +1730,25 @@ function wallExtra(id) {
   const w = state.walls[id], g = (A.wins || []).filter((x) => x.virtual && x.host === id), kind = w.kind || 'wall', gl = w.glass || {};
   const L = Math.round(pathLength(centerline(w)) * CELL_IN * 8) / 8, ang = Math.round(((-Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 180) / Math.PI + 360) % 360 * 10) / 10;
   const qty = g.length ? `<p class="muted">Glass ${g.reduce((a, x) => a + x.areaSf, 0).toFixed(1)} sf · ${g.reduce((a, x) => a + x.panesN, 0)} panel${g.reduce((a, x) => a + x.panesN, 0) === 1 ? '' : 's'}${kind === 'curtain' ? ` · ${g.reduce((a, x) => a + (x.mullions?.length || 0), 0)} mullions` : ''}${kind === 'glass' ? (gl.frame ? ` · ${gl.frame} in frame` : ' · frameless') : ''}</p>` : '';
+  const stray = Math.max(0, ...g.map((x) => x.strays || 0));
   return `<div class="props">
       <label>Type<select id="wKind">${Object.entries(WALL_KINDS).map(([k, v]) => `<option value="${k}" ${kind === k ? 'selected' : ''}>${v.name}</option>`).join('')}</select></label>
       ${isCurved(w) ? '' : `<label>Length<input id="wLen" type="text" value="${fmtIn(L)}"></label><label>Angle<input id="wAng" type="number" step="0.5" value="${ang}"><em>°</em></label>`}
       <label>Keep<select id="wKeep"><option value="center">centre line</option><option value="left">left face</option><option value="right">right face</option></select></label>
       ${kind === 'glass' ? `<label>Frame<input id="gFr" type="number" min="0" max="6" step="0.25" value="${gl.frame ?? 0}"><em>in</em></label>` : ''}
       ${kind === 'curtain' ? `<label>Mullions every<input id="gDiv" type="number" min="12" max="240" step="1" value="${gl.div ?? 60}"><em>in</em></label><label>Mullion<input id="gMw" type="number" min="1" max="12" step="0.5" value="${gl.mull ?? 2.5}"><em>in</em></label><label>Transoms at<input id="gTr" type="text" value="${(gl.transoms ?? [84]).join(', ')}"><em>in</em></label>` : ''}
-    </div>${qty}
+    </div>${qty}${(kind === 'curtain' || kind === 'glass') && isCurved(w) ? `<div class="row opts"><button id="gCv" class="${gl.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gFl" class="${gl.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>${stray >= 0.05 ? `<p class="muted">The flat panes leave the drawn curve by up to ${stray.toFixed(1)} in. Closer mullions follow it better; the curve itself is kept.</p>` : ''}` : ''}
     <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${common()}`;
 }
 function wireWallExtra(id) {
   const w = state.walls[id];
   const kindNow = w.kind || 'wall';
   $('wKind').onchange = (e) => { const k = e.target.value, set = { kind: k === 'wall' ? undefined : k }; if (k === 'guard') { set.height = 42; set.thick = 2; } else if (kindNow === 'guard') { set.height = undefined; set.thick = DEF_T_IN; } if (k === 'glass' && (w.thick ?? DEF_T_IN) > 2) set.thick = 0.5; if (k === 'curtain' && (w.thick ?? DEF_T_IN) < 4) set.thick = 6; if (k === 'wall' && (w.thick ?? DEF_T_IN) < 2) set.thick = DEF_T_IN; commit({ t: 'editWall', id, set, carry: false, label: k === 'wall' ? 'Made a solid wall' : k === 'glass' ? 'Made a glass partition' : 'Made a curtain wall' }); };
+  num2($('wR'), (v) => { const i = lenIn(v), r = i == null ? { why: 'Type a radius like 4\' or 46.7"' } : cornerRadiusOp(state, id, i / CELL_IN); if (!r.op) return toast(r.why); commit(r.op); });
   num2($('wLen'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length like 12\'6 or 150"'); run(lengthAngleOp(state, id, { inches: i }), false); });
   num2($('wAng'), (v) => run(lengthAngleOp(state, id, { angle: parseFloat(v) }), false));
   const gset = (k, v) => commit({ t: 'editWall', id, set: { glass: { ...(w.glass || {}), [k]: v } }, carry: false, label: 'Changed the glazing' });
+  if ($('gCv')) { $('gCv').onclick = () => gset('glaze', 'curved'); $('gFl').onclick = () => gset('glaze', 'flat'); }
   num2($('gFr'), (v) => gset('frame', Math.max(0, +v || 0)));
   num2($('gDiv'), (v) => gset('div', Math.max(12, +v || 60)));
   num2($('gMw'), (v) => gset('mull', Math.max(1, +v || 2.5)));
@@ -1996,7 +2006,7 @@ function syncStyle() {
   const L = ui.look; $('stStyle').value = SS.style; $('stDetail').value = SS.detail; $('stInk').value = hexStr(L.accent); $('stPaper').value = hexStr(L.paper);
   $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
 }
-const showInk = () => { const on = ui.in3d || ui.sheet; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
+const showInk = () => { const on = ui.in3d || ui.sheet; $('bLab').hidden = ui.in3d; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
 $('bStyle').onclick = () => { $('sty').hidden = !$('sty').hidden; $('bStyle').classList.toggle('on', !$('sty').hidden); };
 $('stStyle').onchange = (e) => applyStyle({ style: e.target.value });
 $('stDetail').onchange = (e) => applyStyle({ detail: e.target.value, hatch: null });
@@ -2014,7 +2024,23 @@ $('bSheet').onclick = () => {
   const r = document.documentElement.style; if (ui.sheet) { r.setProperty('--L', '0px'); r.setProperty('--R', '0px'); } else { r.removeProperty('--L'); r.removeProperty('--R'); }
   placeLenses(); fit(); showInk(); renderAll();
 };
-$('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'stroom-plan.png'; a.click(); return; } if (!v3d) return; const a = document.createElement('a'); const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : 'no site yet'; a.href = v3d.exportPNG(`Stroom · ${where} · ${lv.activeLevel(project).name}`); a.download = 'stroom-render.png'; a.click(); };
+// The plan on paper: the whole floor at an architect's scale on the smallest of two sheets that holds it at 1/8 in or
+// larger, else the largest scale the big sheet holds. Text is a set size on the paper, whatever the zoom on screen.
+const SCALES = [[1 / 4, '1/4'], [3 / 16, '3/16'], [1 / 8, '1/8'], [3 / 32, '3/32'], [1 / 16, '1/16'], [1 / 32, '1/32'], [1 / 64, '1/64'], [1 / 128, '1/128']], PAPER = [[17, 11], [36, 24]], PX = 96;      // 96 px to the inch
+function printPlan() {
+  const c = current(), B = (state.shell.open ? planBox() : null) || [0, 0, state.shell.w || 64, state.shell.h || 64], w = B[2] - B[0], h = B[3] - B[1];
+  const fits = ([pw, ph], k) => w / 2 * k <= pw - 1.6 && h / 2 * k <= ph - 2.6;      // a cell is half a foot
+  const pick = SCALES.filter(([k]) => k >= 1 / 8).map((s) => [PAPER[0], s]).concat(SCALES.map((s) => [PAPER[1], s])).find(([p, s]) => fits(p, s[0])) || [PAPER[1], SCALES[SCALES.length - 1]];
+  const [[pw, ph], [k, name]] = pick, S = (k * PX) / 2, W = pw * PX, H = ph * PX, page = document.createElement('canvas');
+  Object.defineProperty(page, 'clientWidth', { value: W }); Object.defineProperty(page, 'clientHeight', { value: H });
+  const v = { scale: S, ox: W / 2 - ((B[0] + B[2]) / 2) * S, oy: H / 2 - ((B[1] + B[3]) / 2) * S }, print = { dpr: 2, title: `SCALE ${name} IN = 1 FT ON ${pw} × ${ph} IN`, scale: k };
+  const paper = { ...ui, print, sel: null, selSet: new Set(), roomPt: null, hover: null, grip: null, curvePts: null, dims: null, spacing: null, rounds: null, snap: null, refs: null, band: null, box: null, flash: null, chain: null, chainPts: null, draft: null, numeric: null, lens: {}, northAt: [W - 64, 176], attrAt: [W - 40, 116] };
+  draw(page, v, c.s, c.A, paper); return { page, print, texts: paper.texts };
+}
+$('bLab').onclick = () => { const k = Object.keys(DENSITIES); ui.density = k[(k.indexOf(ui.density || 'auto') + 1) % k.length]; localStorage.setItem('stroom-labels', ui.density); showDensity(); paint(); };
+function showDensity() { $('bLab').textContent = `Labels · ${DENSITIES[ui.density || 'auto']}`; }
+ui.density = DENSITIES[localStorage.getItem('stroom-labels')] ? localStorage.getItem('stroom-labels') : 'auto'; showDensity();
+$('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a'); a.href = printPlan().page.toDataURL('image/png'); a.download = 'stroom-plan.png'; a.click(); return; } if (!v3d) return; const a = document.createElement('a'); const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : 'no site yet'; a.href = v3d.exportPNG(`Stroom · ${where} · ${lv.activeLevel(project).name}`); a.download = 'stroom-render.png'; a.click(); };
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); paint(); };
@@ -2069,5 +2095,5 @@ recompute(); fit(); paint();
   $('bAxes').onclick = () => toggleAxesPanel();
   $('startQ').onkeydown = (e) => { if (e.key === 'Enter') go(); e.stopPropagation(); };
 }
-window.__rg = { openMap, ax, setAxes, chooseMode, toggleAxesPanel, refreshAxes, lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
+window.__rg = { openMap, printPlan, ax, setAxes, chooseMode, toggleAxesPanel, refreshAxes, lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
   toScreen: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + view.ox + x * view.scale, r.top + view.oy + y * view.scale]; } };

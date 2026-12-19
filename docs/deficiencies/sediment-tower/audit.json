@@ -1,0 +1,3556 @@
+{
+ "project": "tower-fixed.json",
+ "tolerances": {
+  "place": 3,
+  "thick": 1,
+  "height": 1,
+  "radius": 1,
+  "tangent_deg": 1,
+  "glass": 0.25
+ },
+ "totals": {
+  "present": 339,
+  "incorrect": 38,
+  "missing": 37,
+  "unverified": 28
+ },
+ "page_errors": [],
+ "rows": [
+  {
+   "level": "L1",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "177.2 in, drawn 177",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "0.2 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Stairs",
+   "what": "Stair stair_4om up to L2",
+   "status": "present",
+   "detail": "0.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Stairs",
+   "what": "Stair stair_4on up to L2",
+   "status": "present",
+   "detail": "0.2 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Structure",
+   "what": "29 columns",
+   "status": "present",
+   "detail": "29 of 29 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "0.1 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Interiors",
+   "what": "70 walls",
+   "status": "present",
+   "detail": "70 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "6 of 7 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L1",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 16.8 to 16.8 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L1",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "2 rooms or shafts closed on all sides: Hall 2, Hall 5",
+   "kind": "design"
+  },
+  {
+   "level": "L1",
+   "part": "Furniture",
+   "what": "Furniture",
+   "status": "missing",
+   "detail": "the reference has none on this level",
+   "kind": "design"
+  },
+  {
+   "level": "L1",
+   "part": "Programs",
+   "what": "Lobby",
+   "status": "missing",
+   "detail": "named in the reference’s title only: no room there is marked for it",
+   "kind": "design"
+  },
+  {
+   "level": "L1",
+   "part": "Programs",
+   "what": "Shops",
+   "status": "missing",
+   "detail": "named in the reference’s title only: no room there is marked for it",
+   "kind": "design"
+  },
+  {
+   "level": "L1",
+   "part": "Programs",
+   "what": "Bar",
+   "status": "missing",
+   "detail": "named in the reference’s title only: no room there is marked for it",
+   "kind": "design"
+  },
+  {
+   "level": "L1",
+   "part": "Programs",
+   "what": "Hotel arrival",
+   "status": "missing",
+   "detail": "named in the reference’s title only: no room there is marked for it",
+   "kind": "design"
+  },
+  {
+   "level": "L2",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "137.8 in, drawn 138",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "0.2 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Stairs",
+   "what": "Stair stair_4om up to L3",
+   "status": "present",
+   "detail": "0.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Stairs",
+   "what": "Stair stair_4on up to L3",
+   "status": "present",
+   "detail": "0.2 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Structure",
+   "what": "29 columns",
+   "status": "present",
+   "detail": "29 of 29 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "1 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L2",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "0.1 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Interiors",
+   "what": "70 walls",
+   "status": "present",
+   "detail": "70 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "3 of 3 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L2",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "1 rooms or shafts closed on all sides: Hall 2",
+   "kind": "design"
+  },
+  {
+   "level": "L2",
+   "part": "Furniture",
+   "what": "Furniture",
+   "status": "missing",
+   "detail": "the reference has none on this level",
+   "kind": "design"
+  },
+  {
+   "level": "L2",
+   "part": "Programs",
+   "what": "Restaurants",
+   "status": "missing",
+   "detail": "named in the reference’s title only: no room there is marked for it",
+   "kind": "design"
+  },
+  {
+   "level": "L2",
+   "part": "Programs",
+   "what": "Shops",
+   "status": "missing",
+   "detail": "named in the reference’s title only: no room there is marked for it",
+   "kind": "design"
+  },
+  {
+   "level": "L3",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.9 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "0.9 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 1468 sf, reference 1467 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Stairs",
+   "what": "Stair stair_4om up to L4",
+   "status": "present",
+   "detail": "1.2 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Stairs",
+   "what": "Stair stair_4on up to L4",
+   "status": "present",
+   "detail": "1.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Structure",
+   "what": "10 columns",
+   "status": "present",
+   "detail": "10 of 10 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Structure",
+   "what": "Columns that stand on something below",
+   "status": "unverified",
+   "detail": "7 of 10 have no column or wall under them on L2: they need a transfer structure, or to move",
+   "kind": "design"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "1.3 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "incorrect",
+   "detail": "radius 46.69 in (reference 46.69), middle 1.21 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.23 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "incorrect",
+   "detail": "radius 21.65 in (reference 21.65), middle 1.14 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.15 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "incorrect",
+   "detail": "radius 118.53 in (reference 118.53), middle 1.02 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "incorrect",
+   "detail": "radius 93.49 in (reference 93.49), middle 1.34 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.35 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 84 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L3",
+   "part": "Interiors",
+   "what": "135 walls",
+   "status": "present",
+   "detail": "135 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "17 of 18 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 14.0 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L3",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "15 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L3",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "21 rooms or shafts closed on all sides: Terrace, Bedroom 2, Bedroom 3, Hall 2, Hall 3, Hall 4, Closet 1, Hall 6, Closet 2, Closet ",
+   "kind": "design"
+  },
+  {
+   "level": "L3",
+   "part": "Furniture",
+   "what": "156 pieces",
+   "status": "present",
+   "detail": "156 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "16 overlap another piece, 33 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L3",
+   "part": "Furniture",
+   "what": "8 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L3",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "2769 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L3",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "15 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.9 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "0.9 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 1472 sf, reference 1469 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "unverified",
+   "detail": "48% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L4",
+   "part": "Stairs",
+   "what": "Stair stair_4om up to L5",
+   "status": "present",
+   "detail": "1.2 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Stairs",
+   "what": "Stair stair_4on up to L5",
+   "status": "present",
+   "detail": "1.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Structure",
+   "what": "10 columns",
+   "status": "present",
+   "detail": "10 of 10 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "1.3 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "incorrect",
+   "detail": "radius 46.69 in (reference 46.69), middle 1.21 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.23 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "incorrect",
+   "detail": "radius 21.65 in (reference 21.65), middle 1.14 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.15 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "incorrect",
+   "detail": "radius 118.53 in (reference 118.53), middle 1.02 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.04 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "incorrect",
+   "detail": "radius 93.49 in (reference 93.49), middle 1.34 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.35 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 84 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L4",
+   "part": "Interiors",
+   "what": "132 walls",
+   "status": "present",
+   "detail": "132 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "17 of 18 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 14.0 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L4",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "15 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L4",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "21 rooms or shafts closed on all sides: Terrace, Bedroom 2, Bedroom 3, Hall 2, Hall 3, Hall 4, Closet 1, Hall 6, Closet 2, Closet ",
+   "kind": "design"
+  },
+  {
+   "level": "L4",
+   "part": "Furniture",
+   "what": "155 pieces",
+   "status": "present",
+   "detail": "155 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "17 overlap another piece, 33 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L4",
+   "part": "Furniture",
+   "what": "9 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L4",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "2769 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L4",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "15 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "315.0 in, drawn 315",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.4 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "0.8 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 1574 sf, reference 1573 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "unverified",
+   "detail": "12% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L5",
+   "part": "Stairs",
+   "what": "A stair from L5 to L6",
+   "status": "missing",
+   "detail": "the reference has none either: two stairs stop here and two others start one level up, so there is no way out by stair from the floors above",
+   "kind": "design"
+  },
+  {
+   "level": "L5",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Lifts",
+   "what": "Lift 1: passes here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Lifts",
+   "what": "Lift 2: passes here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Structure",
+   "what": "2 columns",
+   "status": "present",
+   "detail": "2 of 2 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "4 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L5",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "0.4 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 42.76 in (reference 42.76), middle 0.34 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 17.72 in (reference 17.72), middle 0.09 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 17.72 in (reference 17.72), middle 0.13 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 42.76 in (reference 42.76), middle 0.30 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Interiors",
+   "what": "214 walls",
+   "status": "present",
+   "detail": "214 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "1 of 1 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L5",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "3 rooms or shafts closed on all sides: Hall 1, Hall 3, Hall 4",
+   "kind": "design"
+  },
+  {
+   "level": "L5",
+   "part": "Furniture",
+   "what": "Furniture",
+   "status": "missing",
+   "detail": "the reference has none on this level",
+   "kind": "design"
+  },
+  {
+   "level": "L5",
+   "part": "Programs",
+   "what": "Showroom",
+   "status": "missing",
+   "detail": "named in the reference’s title only: no room there is marked for it",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.9 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "2.7 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 2693 sf, reference 2697 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "unverified",
+   "detail": "0% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Stairs",
+   "what": "Stair stair_4oo up to L7",
+   "status": "present",
+   "detail": "0.7 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Stairs",
+   "what": "Stair stair_4op up to L7",
+   "status": "present",
+   "detail": "1.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Structure",
+   "what": "18 columns",
+   "status": "present",
+   "detail": "18 of 18 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Structure",
+   "what": "Columns that stand on something below",
+   "status": "unverified",
+   "detail": "12 of 18 have no column or wall under them on L5: they need a transfer structure, or to move",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "135 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "1.1 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.01 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.13 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.77 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.91 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.18 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.32 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.58 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.71 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 73 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Interiors",
+   "what": "142 walls",
+   "status": "present",
+   "detail": "142 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "22 of 23 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 14.0 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "20 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "26 rooms or shafts closed on all sides: Terrace, Hall 1, Hall 2, Hall 3, Closet 1, Closet 2, Hall 5, Hall 6, Closet 6, Hall 8, Bed",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Furniture",
+   "what": "209 pieces",
+   "status": "present",
+   "detail": "209 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "20 overlap another piece, 34 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L6",
+   "part": "Furniture",
+   "what": "11 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L6",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "3180 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L6",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "20 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.0 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "2.5 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 2697 sf, reference 2695 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "present",
+   "detail": "58% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L7",
+   "part": "Stairs",
+   "what": "Stair stair_4oo up to L8",
+   "status": "present",
+   "detail": "0.6 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Stairs",
+   "what": "Stair stair_4op up to L8",
+   "status": "present",
+   "detail": "0.3 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Structure",
+   "what": "18 columns",
+   "status": "present",
+   "detail": "18 of 18 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "2 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "0.2 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.01 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.13 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.06 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.20 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.18 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.32 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.13 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.01 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 79 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L7",
+   "part": "Interiors",
+   "what": "142 walls",
+   "status": "present",
+   "detail": "142 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "22 of 23 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 14.0 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L7",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "20 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L7",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "16 rooms or shafts closed on all sides: Terrace, Hall 1, Hall 2, Hall 3, Closet 1, Hall 5, Hall 8, Closet 2, Closet 3, Bedroom 16,",
+   "kind": "design"
+  },
+  {
+   "level": "L7",
+   "part": "Furniture",
+   "what": "209 pieces",
+   "status": "present",
+   "detail": "209 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "17 overlap another piece, 24 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L7",
+   "part": "Furniture",
+   "what": "11 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L7",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "3181 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L7",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "20 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "2.0 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "2.1 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 3782 sf, reference 3779 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "unverified",
+   "detail": "7% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Stairs",
+   "what": "Stair stair_4oo up to L9",
+   "status": "present",
+   "detail": "0.7 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Stairs",
+   "what": "Stair stair_4op up to L9",
+   "status": "present",
+   "detail": "1.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Structure",
+   "what": "28 columns",
+   "status": "present",
+   "detail": "28 of 28 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Structure",
+   "what": "Columns that stand on something below",
+   "status": "unverified",
+   "detail": "11 of 28 have no column or wall under them on L7: they need a transfer structure, or to move",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "68 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "1.2 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.32 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "incorrect",
+   "detail": "radius 21.65 in (reference 21.65), middle 1.29 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.64 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.97 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.15 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "incorrect",
+   "detail": "radius 93.49 in (reference 93.49), middle 1.48 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.84 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.78 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 87 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Interiors",
+   "what": "245 walls",
+   "status": "present",
+   "detail": "245 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "24 of 28 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "4, drawn 3.1 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "28 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "17 rooms or shafts closed on all sides: Terrace, Hall 2, Hall 3, Hall 4, Closet 1, Closet 2, Closet 3, Hall 7, Hall 8, Bedroom 7, ",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Furniture",
+   "what": "297 pieces",
+   "status": "present",
+   "detail": "297 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "33 overlap another piece, 67 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L8",
+   "part": "Furniture",
+   "what": "15 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L8",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "3550 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L8",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "25 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "2.0 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "2.2 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 3783 sf, reference 3777 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "present",
+   "detail": "57% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L9",
+   "part": "Stairs",
+   "what": "Stair stair_4oo up to L10",
+   "status": "present",
+   "detail": "0.7 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Stairs",
+   "what": "Stair stair_4op up to L10",
+   "status": "present",
+   "detail": "1.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Structure",
+   "what": "28 columns",
+   "status": "present",
+   "detail": "28 of 28 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "1.2 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.32 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "incorrect",
+   "detail": "radius 21.65 in (reference 21.65), middle 1.29 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.64 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.97 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.15 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "incorrect",
+   "detail": "radius 93.49 in (reference 93.49), middle 1.48 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.84 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.78 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 87 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L9",
+   "part": "Interiors",
+   "what": "245 walls",
+   "status": "present",
+   "detail": "245 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "24 of 28 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "4, drawn 3.1 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L9",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "28 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L9",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "17 rooms or shafts closed on all sides: Terrace, Hall 2, Hall 3, Hall 4, Closet 1, Closet 2, Closet 3, Hall 7, Hall 8, Bedroom 7, ",
+   "kind": "design"
+  },
+  {
+   "level": "L9",
+   "part": "Furniture",
+   "what": "297 pieces",
+   "status": "present",
+   "detail": "297 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "34 overlap another piece, 63 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L9",
+   "part": "Furniture",
+   "what": "15 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L9",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "3550 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L9",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "25 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "2.1 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "2.6 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 4964 sf, reference 4954 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "unverified",
+   "detail": "20% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Stairs",
+   "what": "Stair stair_4oo up to L11",
+   "status": "present",
+   "detail": "0.7 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Stairs",
+   "what": "Stair stair_4op up to L11",
+   "status": "present",
+   "detail": "1.4 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Structure",
+   "what": "23 columns",
+   "status": "present",
+   "detail": "23 of 23 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "54 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "1.7 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.07 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.12 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.48 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.44 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.13 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.14 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.28 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.25 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 75 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Interiors",
+   "what": "253 walls",
+   "status": "present",
+   "detail": "253 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "31 of 38 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "5, drawn 3.2 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Openings",
+   "what": "Doors with under 2 in of wall beside them",
+   "status": "incorrect",
+   "detail": "2, moved 45 to 47 in to the next free wall (waits for the owner's decision on the 2 in rule)",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "33 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "11 rooms or shafts closed on all sides: Terrace, Bedroom 1, Bedroom 2, Bedroom 3, Bedroom 4, Bedroom 5, Bedroom 6, Bedroom 7, Bedr",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Furniture",
+   "what": "385 pieces",
+   "status": "present",
+   "detail": "385 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "23 overlap another piece, 70 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L10",
+   "part": "Furniture",
+   "what": "20 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L10",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "4008 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L10",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "32 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.2 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "2.7 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 4961 sf, reference 4958 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "present",
+   "detail": "55% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L11",
+   "part": "Stairs",
+   "what": "Stair stair_4oo up to L12",
+   "status": "present",
+   "detail": "0.6 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Stairs",
+   "what": "Stair stair_4op up to L12",
+   "status": "present",
+   "detail": "0.3 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Structure",
+   "what": "23 columns",
+   "status": "present",
+   "detail": "23 of 23 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "2 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "2.0 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.06 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.05 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.44 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.44 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.13 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.14 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.24 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.25 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 73 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L11",
+   "part": "Interiors",
+   "what": "294 walls",
+   "status": "present",
+   "detail": "294 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "34 of 35 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 14.0 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L11",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "36 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L11",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "9 rooms or shafts closed on all sides: Terrace, Bedroom 1, Bedroom 2, Bedroom 3, Bedroom 4, Bedroom 5, Bedroom 6, Bedroom 7, Bedr",
+   "kind": "design"
+  },
+  {
+   "level": "L11",
+   "part": "Furniture",
+   "what": "403 pieces",
+   "status": "present",
+   "detail": "403 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "25 overlap another piece, 20 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L11",
+   "part": "Furniture",
+   "what": "19 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L11",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "4008 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L11",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "32 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.4 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "3.0 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 5410 sf, reference 5402 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "unverified",
+   "detail": "40% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Stairs",
+   "what": "Stair stair_4oo up to L13",
+   "status": "present",
+   "detail": "0.6 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Stairs",
+   "what": "Stair stair_4op up to L13",
+   "status": "present",
+   "detail": "0.3 in from its place, 44 in wide (reference 44)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Structure",
+   "what": "23 columns",
+   "status": "present",
+   "detail": "23 of 23 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Structure",
+   "what": "Floor past the level below",
+   "status": "unverified",
+   "detail": "24 walls stand on a floor that reaches past the level below; the reference gives no structure for it",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "0.4 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.73 in (reference 46.73), middle 0.00 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.38 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.12 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.50 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.57 in (reference 118.57), middle 0.51 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.19 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.31 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.02 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 73 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Interiors",
+   "what": "289 walls",
+   "status": "incorrect",
+   "detail": "288 within 3 in; worst 3.0 in (wall_3pu)",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "incorrect",
+   "detail": "1, up to 3.1 in from any reference wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "36 of 39 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 14.0 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Openings",
+   "what": "Doors with under 2 in of wall beside them",
+   "status": "incorrect",
+   "detail": "2, moved 45 to 47 in to the next free wall (waits for the owner's decision on the 2 in rule)",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "38 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "3 rooms or shafts closed on all sides: Terrace, Bedroom 27, Bedroom 28",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Furniture",
+   "what": "423 pieces",
+   "status": "present",
+   "detail": "423 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "45 overlap another piece, 27 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L12",
+   "part": "Furniture",
+   "what": "22 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L12",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "4207 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L12",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "36 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Floor",
+   "what": "Floor to floor",
+   "status": "present",
+   "detail": "139.4 in, drawn 139",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Floor",
+   "what": "Slab thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Floor",
+   "what": "Floor edge",
+   "status": "present",
+   "detail": "1.4 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Atrium",
+   "what": "Edge of the opening",
+   "status": "present",
+   "detail": "2.6 in at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Atrium",
+   "what": "No floor inside it",
+   "status": "present",
+   "detail": "open 5397 sf, reference 5395 sf",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Atrium",
+   "what": "Lines up with the opening below",
+   "status": "present",
+   "detail": "57% of its edge is over the opening below: the opening widens or steps as drawn in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L13",
+   "part": "Lifts",
+   "what": "Lift 1: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Lifts",
+   "what": "Lift 1: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Lifts",
+   "what": "Lift 2: place",
+   "status": "present",
+   "detail": "0.0 in from its place",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Lifts",
+   "what": "Lift 2: stops here",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Structure",
+   "what": "23 columns",
+   "status": "present",
+   "detail": "23 of 23 drawn within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Outer walls in place",
+   "status": "present",
+   "detail": "0.4 in off at worst",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Outer walls close",
+   "status": "present",
+   "detail": "no gaps",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Wall corner BL",
+   "status": "present",
+   "detail": "radius 46.73 in (reference 46.73), middle 0.00 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Wall corner BR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.38 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Wall corner TR",
+   "status": "present",
+   "detail": "radius 21.65 in (reference 21.65), middle 0.12 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Wall corner TL",
+   "status": "present",
+   "detail": "radius 46.69 in (reference 46.69), middle 0.50 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Terraces",
+   "what": "Terrace corner BL",
+   "status": "present",
+   "detail": "radius 118.57 in (reference 118.57), middle 0.51 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Terraces",
+   "what": "Terrace corner BR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.19 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Terraces",
+   "what": "Terrace corner TR",
+   "status": "present",
+   "detail": "radius 93.49 in (reference 93.49), middle 0.31 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Terraces",
+   "what": "Terrace corner TL",
+   "status": "present",
+   "detail": "radius 118.53 in (reference 118.53), middle 0.02 in off, 0.00° off tangent",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Curved glass stays on the arc",
+   "status": "present",
+   "detail": "0.00 in off at worst, panels up to 73 in along the wall",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Facade",
+   "what": "Panel widths",
+   "status": "unverified",
+   "detail": "the reference has no mullion layout: the 60 in default is Stroom’s",
+   "kind": "design"
+  },
+  {
+   "level": "L13",
+   "part": "Interiors",
+   "what": "288 walls",
+   "status": "present",
+   "detail": "288 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Interiors",
+   "what": "No walls the reference does not have",
+   "status": "present",
+   "detail": "",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Openings",
+   "what": "Doors and windows",
+   "status": "present",
+   "detail": "36 of 39 within 3 in",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Openings",
+   "what": "Doors the reference runs into another wall",
+   "status": "incorrect",
+   "detail": "1, drawn 14.0 to 14.0 in away, clear of it",
+   "kind": "design"
+  },
+  {
+   "level": "L13",
+   "part": "Openings",
+   "what": "Doors with under 2 in of wall beside them",
+   "status": "incorrect",
+   "detail": "2, moved 45 to 47 in to the next free wall (waits for the owner's decision on the 2 in rule)",
+   "kind": "design"
+  },
+  {
+   "level": "L13",
+   "part": "Openings",
+   "what": "A door into every bathroom",
+   "status": "missing",
+   "detail": "38 bathrooms have no door; the reference has none either",
+   "kind": "design"
+  },
+  {
+   "level": "L13",
+   "part": "Openings",
+   "what": "A way into every other room",
+   "status": "missing",
+   "detail": "3 rooms or shafts closed on all sides: Terrace, Bedroom 27, Bedroom 28",
+   "kind": "design"
+  },
+  {
+   "level": "L13",
+   "part": "Furniture",
+   "what": "423 pieces",
+   "status": "present",
+   "detail": "423 within 3 in, 0 extra",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Furniture",
+   "what": "Pieces clear of each other and of walls",
+   "status": "incorrect",
+   "detail": "43 overlap another piece, 27 cut a wall; they are placed as in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "L13",
+   "part": "Furniture",
+   "what": "22 king beds",
+   "status": "present",
+   "detail": "drawn at king size, but Stroom calls them Queen bed",
+   "kind": "editor"
+  },
+  {
+   "level": "L13",
+   "part": "Terraces",
+   "what": "Outdoor floor behind a guard",
+   "status": "present",
+   "detail": "4207 sf, 9 guard walls",
+   "kind": "geometry"
+  },
+  {
+   "level": "L13",
+   "part": "Programs",
+   "what": "Hotel",
+   "status": "present",
+   "detail": "36 bedrooms",
+   "kind": "geometry"
+  },
+  {
+   "level": "Roof",
+   "part": "Roof",
+   "what": "Thickness",
+   "status": "present",
+   "detail": "19.7 in, drawn 19.75",
+   "kind": "geometry"
+  },
+  {
+   "level": "Roof",
+   "part": "Roof",
+   "what": "Edge",
+   "status": "present",
+   "detail": "0.4 in off at worst; like the reference it covers the rooms and not the L13 terrace",
+   "kind": "geometry"
+  },
+  {
+   "level": "Roof",
+   "part": "Roof",
+   "what": "Atrium at the roof",
+   "status": "unverified",
+   "detail": "drawn closed; the reference does not say whether it is open, glazed or closed",
+   "kind": "design"
+  },
+  {
+   "level": "Roof",
+   "part": "Roof",
+   "what": "Way onto the roof",
+   "status": "missing",
+   "detail": "not in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "Roof",
+   "part": "Roof",
+   "what": "Parapet or guard",
+   "status": "missing",
+   "detail": "not in the reference",
+   "kind": "design"
+  },
+  {
+   "level": "Roof",
+   "part": "Roof",
+   "what": "Plant and lift overrun",
+   "status": "missing",
+   "detail": "not in the reference",
+   "kind": "design"
+  }
+ ]
+}

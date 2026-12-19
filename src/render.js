@@ -3,6 +3,7 @@ import { pointAt } from './walls.js';
 import { drawSite, drawAttribution } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms } from './prisms.js';
+import { layoutRooms, layoutMarks, hits } from './labels.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
@@ -18,7 +19,7 @@ const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: hexStr(L.paper), floo
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 
 export function draw(cv, view, s, A, ui) {
-  const g = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+  const g = cv.getContext('2d'), dpr = ui.print?.dpr || window.devicePixelRatio || 1;
   const Wpx = cv.clientWidth, Hpx = cv.clientHeight;
   if (cv.width !== Wpx * dpr || cv.height !== Hpx * dpr) { cv.width = Wpx * dpr; cv.height = Hpx * dpr; }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -27,6 +28,12 @@ export function draw(cv, view, s, A, ui) {
   if (SH) { g.fillStyle = SHEET.paper; g.fillRect(0, 0, Wpx, Hpx); if (SHEETF.hatch > 0) paperGrain(g, Wpx, Hpx); }
   const S = view.scale, X = (x) => view.ox + x * S, Y = (y) => view.oy + y * S;
   const W = A.W, H = A.H;
+  // every piece of text on the plan and the box it takes, from the plan's origin: nothing is laid over anything else
+  const texts = (ui.texts = []), org = (b) => [b[0] - view.ox, b[1] - view.oy, b[2] - view.ox, b[3] - view.oy];
+  const fixed = (t, x, y, size, color, weight, shifts = [0, 12, -12]) => {
+    const w = textWidth(g, t, size, weight, MONO);
+    for (const d of shifts) { const b = org([x - w / 2 - 1, y + d - size * 0.6, x + w / 2 + 1, y + d + size * 0.6]); if (texts.some((q) => hits(b, q.box))) continue; texts.push({ kind: 'fixed', text: t, size, box: b }); label(g, t, x, y + d, size, color, weight, MONO); return; }
+  };
   const isSel = (id) => (ui.selSet ? ui.selSet.has(id) : ui.sel === id), many = ui.selSet && ui.selSet.size > 1;
   const Xg = (i) => X(i + (A.ox || 0)), Yg = (j) => Y(j + (A.oy || 0));      // grid cell -> screen (the grid starts at ox, oy)
   const rect = (R) => [X(R.x), Y(R.y), R.w * S, R.h * S];
@@ -85,7 +92,8 @@ export function draw(cv, view, s, A, ui) {
     g.strokeStyle = INK; g.lineWidth = 1.4; g.setLineDash(ghost ? [6, 4] : []); poly(g, pl.outline, X, Y); g.stroke();
     const [a, b, c, d] = pl.outline; g.lineWidth = 0.8; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(c[0]), Y(c[1])); g.moveTo(X(b[0]), Y(b[1])); g.lineTo(X(d[0]), Y(d[1])); g.stroke();
     if (pl.stop !== false) { const [p, q] = pl.doorLine; g.lineWidth = 3; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(q[0]), Y(q[1])); g.stroke(); }
-    if (S > 4) label(g, pl.stop === false ? 'LIFT · NO STOP' : 'LIFT', X((a[0] + c[0]) / 2), Y((a[1] + c[1]) / 2), 9, INK, 600, MONO);
+    const wide = Math.max(Math.abs(a[0] - c[0]), 0) * S - 4, say = (pl.stop === false ? ['LIFT · NO STOP', 'LIFT'] : ['LIFT']).find((t) => textWidth(g, t, 9, 600, MONO) < wide);
+    if (say) fixed(say, X((a[0] + c[0]) / 2), Y((a[1] + c[1]) / 2), 9, INK, 600);
     g.restore();
   };
   const drawStair = (pl, up, ghost = false) => {
@@ -109,7 +117,7 @@ export function draw(cv, view, s, A, ui) {
     const e = P[P.length - 1], f = P[P.length - 2], an = Math.atan2(e[1] - f[1], e[0] - f[0]), h = Math.max(6, Math.min(11, S * 1.4));
     g.beginPath(); g.moveTo(X(e[0]), Y(e[1])); g.lineTo(X(e[0]) - h * Math.cos(an - 0.4), Y(e[1]) - h * Math.sin(an - 0.4)); g.lineTo(X(e[0]) - h * Math.cos(an + 0.4), Y(e[1]) - h * Math.sin(an + 0.4)); g.closePath(); g.fill();
     g.beginPath(); g.arc(X(P[0][0]), Y(P[0][1]), 2.4, 0, 7); g.fill();
-    if (S > 2) { const at = P[0], dv = [P[1][0] - at[0], P[1][1] - at[1]], L = Math.hypot(dv[0], dv[1]) || 1; label(g, up ? 'UP' : 'DN', X(at[0] - dv[0] / L * 1.6), Y(at[1] - dv[1] / L * 1.6), 9, INK, 600, MONO); }
+    if (S > 2) { const at = P[0], dv = [P[1][0] - at[0], P[1][1] - at[1]], L = Math.hypot(dv[0], dv[1]) || 1; fixed(up ? 'UP' : 'DN', X(at[0] - dv[0] / L * 1.6), Y(at[1] - dv[1] / L * 1.6), 9, INK, 600); }
     g.restore();
   };
   for (const pl of ui.stairsDown || []) drawStair(pl, false);
@@ -218,11 +226,11 @@ export function draw(cv, view, s, A, ui) {
   for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
     g.strokeStyle = INK; g.lineWidth = 1; const k = wg.t * 0.22;
     for (const pn of o.panes) for (const side of [-1, 1]) { g.beginPath(); offsetLine(pn, k * side).forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
-    if (o.panes.length > 1) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], d = norm2(o.panes[i][1], o.panes[i - 1][0]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
+    if (o.panes.length > 1) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], was = o.panes[i - 1], d = norm2(o.panes[i][1], was[was.length - 2]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
   }
   for (const wn of A.wins || []) if (!wn.valid) { g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
   // curtain walls: a mullion square across the wall at every division; glass partitions: a thin frame line at each end
-  for (const wn of A.wins || []) if (wn.mullions) { g.fillStyle = INK; const m = Math.max(2, (wn.mullW || 0.33) * S); for (const q of wn.mullions) g.fillRect(X(q[0]) - m / 2, Y(q[1]) - m / 2, m, m); }
+  for (const wn of A.wins || []) if (wn.mullions) { g.fillStyle = INK; const m = Math.max(2, (wn.mullW || 0.33) * S); wn.mullions.forEach((q, i) => { const t = wn.mullT[i]; if (Math.abs(t[0] * t[1]) < 1e-6) return g.fillRect(X(q[0]) - m / 2, Y(q[1]) - m / 2, m, m); g.save(); g.translate(X(q[0]), Y(q[1])); g.rotate(Math.atan2(t[1], t[0])); g.fillRect(-m / 2, -m / 2, m, m); g.restore(); }); }
   for (const wn of A.wins || []) if (isSel(wn.id) && !wn.virtual) { g.strokeStyle = HALO; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; }
   const en = A.entry;
   for (const d of A.doors) if (!s.doors[d.id]?.hide) drawDoor(g, d, X, Y, S, isSel(d.id), s.doors[d.id]?.glass);
@@ -231,7 +239,7 @@ export function draw(cv, view, s, A, ui) {
     const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);
     g.fillStyle = INK; g.beginPath(); g.moveTo(ex, ey + 8); g.lineTo(ex - 6, ey + 18); g.lineTo(ex + 6, ey + 18); g.closePath(); g.fill();
     label(g, 'ENTRY', ex, ey + 30, 9, MUT, 400, MONO);
-  } else if (en && A.entryMark) label(g, 'ENTRY', X(A.entryMark.x), Y(A.entryMark.y), 9, MUT, 400, MONO);
+  } else if (en && A.entryMark) fixed('ENTRY', X(A.entryMark.x), Y(A.entryMark.y), 9, MUT, 400);
 
   // stacks
   for (const st of s.shell.stacks) {
@@ -264,18 +272,25 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // room labels
-  for (const rm of A.rooms) {
-    if (rm.area < 6) continue;
-    label(g, rm.name, X(rm.label.x), Y(rm.label.y) - 7, 13, INK, 500);
-    label(g, rm.open ? (rm.name.startsWith('Open to below') ? `${Math.round(rm.area)} SF` : 'OPEN TO BELOW') : `${Math.round(rm.area)} SF${rm.people ? ` · ${rm.people} PEOPLE` : ''}`, X(rm.label.x), Y(rm.label.y) + 9, 10, MUT, 400, MONO);
+  // (labels.js says what fits where; live dimensions are laid out first and a label under one steps aside)
+  const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || [])], X, Y), checks = SH || ui.print ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
+  const at = ui.roomPt && !ui.print ? A.roomOf[(Math.floor(ui.roomPt[1]) - (A.oy || 0)) * W + Math.floor(ui.roomPt[0]) - (A.ox || 0)] ?? -1 : -1;
+  const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
+  for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...(A.stairs || []), ...(ui.stairsDown || [])].map((pl) => pl.outline), measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+    const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
+    const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
+    if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
+    for (const r of L.rows) label(g, r.text, x, y + r.dy, r.size, r.kind === 'area' ? MUT : INK, r.kind === 'area' ? 400 : 500, r.kind === 'area' ? MONO : SANS, halo);
+    texts.push({ kind: 'room', id: L.id, rank: L.rank, text: L.rows.map((r) => r.text).join(' / '), size: L.rows[0].size, box: b });
   }
+  for (const d of dims) texts.push({ kind: 'dim', text: d.text, size: 10, box: org(d.box) });
 
   // issue markers
-  for (const c of SH ? [] : A.checks) {
-    if (c.tag === 'access' && !ui.lens.access) continue;
-    const cx = X(c.at.x), cy = Y(c.at.y), hot = ui.flash === c.key;
-    g.fillStyle = c.level === 'hard' ? RED : AMBER; g.beginPath(); g.arc(cx, cy, hot ? 9 : 6, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#fff'; g.font = `500 10px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', cx, cy + 0.5);
+  ui.marks = layoutMarks(checks, S, texts.map((t) => t.box), { flash: ui.flash, A, seen: org([0, 0, Wpx, Hpx]) });
+  for (const m of ui.marks) {
+    const cx = m.x + view.ox, cy = m.y + view.oy;
+    g.fillStyle = m.hard ? RED : AMBER; g.beginPath(); g.arc(cx, cy, m.r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fff'; g.font = `500 ${m.n > 9 ? 9 : 10}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m.n > 1 ? String(m.n) : '!', cx, cy + 0.5);
   }
 
   // feasible band
@@ -355,15 +370,14 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // live dimensions while an opening is moved: jamb to the face of the nearest wall each side
-  if (ui.dims) for (const dm of ui.dims) dimLine(g, dm.a, dm.b, dm.n, dm.text, X, Y);
+  for (const d of dims) dimLine(g, d);
   // round-a-corner handles on the selected wall's corners (a small quarter circle inside the corner)
   if (ui.rounds) for (const r of ui.rounds) {
     const x = X(r.at[0]), y = Y(r.at[1]); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5;
     g.beginPath(); g.arc(x, y, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
     const ang = Math.atan2(r.d[1], r.d[0]); g.lineWidth = 1.2; g.beginPath(); g.arc(x - r.d[0] * 5, y - r.d[1] * 5, 6, ang - 0.75, ang + 0.75); g.stroke();   // a rounded corner, in little
   }
-  // equal spacing (furniture being moved): a dimension on each equal gap
-  if (ui.spacing) for (const sp of ui.spacing) dimLine(g, sp.a, sp.b, sp.n, sp.text, X, Y);
+  // (equal gaps while furniture is moved are dimensions too, drawn just above)
   // the rotate grip: a stem up from the selection and a small circle with a turning arrow
   if (ui.grip && !ui.turn) {
     const gp = ui.grip, x = X(gp.at[0]), y = Y(gp.at[1]);
@@ -401,11 +415,12 @@ export function draw(cv, view, s, A, ui) {
     g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = SHEET.ink; g.font = `500 13px ${SANS}`; g.letterSpacing = '0.04em';
     g.fillText((ui.siteData ? (ui.siteData.lot?.address || ui.siteData.query.matched) : 'NO SITE YET').toUpperCase().slice(0, 48), m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.gross)} SF`, Wpx - m, top);
     g.font = `500 17px ${SANS}`; g.textAlign = 'left'; g.fillText(`${A.metrics.br} BED, ${A.metrics.ba} BATH`, m, bot + 6);
-    g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.soft; g.fillText(ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID', m, bot + 24);
-    // scale bar: 0, 5, 10 ft
-    const sx = Wpx - m - 10 * 2 * S, sy = bot + 4; g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, sx, sy, sx + 20 * S, sy);
+    g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.soft; g.fillText((ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID') + (ui.print ? ` · ${ui.print.title}` : ''), m, bot + 24);
+    // scale bar: 0, half and the whole of the shortest round length at least 70 px long
+    const full = [2, 10, 20, 50, 100, 200, 500, 1000, 2000].find((ft) => ft * 2 * S >= 70) || 5000;
+    const sx = Wpx - m - full * 2 * S, sy = bot + 4; g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, sx, sy, sx + full * 2 * S, sy);
     g.textAlign = 'center'; g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.ink;
-    [0, 5, 10].forEach((ft) => { const xx = sx + ft * 2 * S; line(g, xx, sy - 5, xx, sy + 5); g.fillText(ft === 10 ? '10 FT' : String(ft), xx, sy + 18); });
+    [0, full / 2, full].forEach((ft) => { const xx = sx + ft * 2 * S; line(g, xx, sy - 5, xx, sy + 5); g.fillText(ft === full ? `${full} FT` : String(ft), xx, sy + 18); });
     g.letterSpacing = '0px';
   }
 
@@ -417,6 +432,7 @@ export function draw(cv, view, s, A, ui) {
     g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
     line(g, X(ui.draft.x1), Y(ui.draft.y1), X(ui.draft.x2), Y(ui.draft.y2)); g.restore();
   }
+  if (ui.print && !SH) { g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `400 10px ${MONO}`; g.fillStyle = INK; g.fillText(ui.print.title, 40, Hpx - 24); }
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
@@ -440,13 +456,21 @@ function offsetLine(P, k) {
 function poly(g, pts, X, Y) { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); }
 
 // A dimension along a wall: from a to b (plan points), drawn off to one side by `off` px, with its text.
-function dimLine(g, a, b, nrm, text, X, Y) {
-  const off = 16, ax = X(a[0]) + nrm[0] * off, ay = Y(a[1]) + nrm[1] * off, bx = X(b[0]) + nrm[0] * off, by = Y(b[1]) + nrm[1] * off;
+// Laid out together first: where two texts would meet, the later one moves out, off its line.
+function layoutDims(g, list, X, Y) {
+  const out = [];
+  for (const { a, b, n: nrm, text } of list) {
+    const off = 16, ax = X(a[0]) + nrm[0] * off, ay = Y(a[1]) + nrm[1] * off, bx = X(b[0]) + nrm[0] * off, by = Y(b[1]) + nrm[1] * off, w = textWidth(g, text, 10, 500, MONO) + 8;
+    let mx, my, box;
+    for (let k = 0; k < 6; k++) { const d = 11 + k * (Math.abs(nrm[0]) > 0.7 ? w + 2 : 16); mx = (ax + bx) / 2 + nrm[0] * d; my = (ay + by) / 2 + nrm[1] * d; box = [mx - w / 2, my - 7, mx + w / 2, my + 7]; if (!out.some((o) => hits(o.box, box))) break; }
+    out.push({ nrm, text, ax, ay, bx, by, mx, my, w, box });
+  }
+  return out;
+}
+function dimLine(g, { nrm, text, ax, ay, bx, by, mx, my, w }) {
   g.save(); g.strokeStyle = INK; g.lineWidth = 1;
   line(g, ax, ay, bx, by);
   for (const [x, y] of [[ax, ay], [bx, by]]) line(g, x - nrm[0] * 5 - nrm[1] * 3, y - nrm[1] * 5 + nrm[0] * 3, x + nrm[0] * 5 + nrm[1] * 3, y + nrm[1] * 5 - nrm[0] * 3);
-  const mx = (ax + bx) / 2 + nrm[0] * 11, my = (ay + by) / 2 + nrm[1] * 11;
-  g.font = `400 10px ${MONO}`; const w = g.measureText(text).width + 8;
   g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillRect(mx - w / 2, my - 7, w, 14);
   g.restore(); label(g, text, mx, my, 10, INK, 500, MONO);
 }
@@ -507,9 +531,16 @@ function arrow(g, x1, y1, x2, y2) {
   g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - h * Math.cos(a - 0.45), y2 - h * Math.sin(a - 0.45)); g.lineTo(x2 - h * Math.cos(a + 0.45), y2 - h * Math.sin(a + 0.45)); g.closePath(); g.fill();
 }
 function line(g, x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
-function label(g, t, x, y, size, color, weight = 400, family = SANS) {
+const WIDTHS = new Map();      // measured once per text, size and face
+function textWidth(g, t, size, weight, family) {
+  const k = `${t}|${size}|${weight}|${family === MONO}`; let w = WIDTHS.get(k);
+  if (w == null) { g.letterSpacing = family === MONO ? '0.08em' : '0px'; g.font = `${weight} ${size}px ${family}`; w = g.measureText(t).width; g.letterSpacing = '0px'; if (WIDTHS.size > 4000) WIDTHS.clear(); WIDTHS.set(k, w); }
+  return w;
+}
+function label(g, t, x, y, size, color, weight = 400, family = SANS, halo = null) {
   if (family === MONO) g.letterSpacing = '0.08em';
   g.font = `${weight} ${size}px ${family}`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (halo) { g.strokeStyle = halo; g.lineWidth = 3; g.lineJoin = 'round'; g.strokeText(t, x, y); g.lineJoin = 'miter'; }
   g.fillText(t, x, y);
   g.letterSpacing = '0px';
 }

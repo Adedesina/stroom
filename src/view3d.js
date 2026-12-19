@@ -261,16 +261,15 @@ export function create3D(el) {
     } };
     if (!ST) { addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0); }
     else {
-      const sf = ST.slabIn / 12;
       ST.levels.forEach((l, i) => {
         if (i > ST.cur && (cut || !ST.whole)) return;
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
-        addSlab(ST.slabs[i], i === 0 ? -sf : y - sf, y);
+        addSlab(ST.slabs[i], y - l.slab / 12, y);
         if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur);
         addStairs(i === ST.cur ? A.stairs : l.stairs, y); addLifts(l.lifts, y);
       });
       const top = ST.levels[ST.levels.length - 1];
-      if (ST.whole && !cut) addSlab(ST.roof, (top.elev + top.height) / 12 - sf, (top.elev + top.height) / 12);
+      if (ST.whole && !cut) addSlab(ST.roof, (top.elev + top.height - top.over) / 12, (top.elev + top.height) / 12);
       const sl = fatLines(slabSegs, LM.silhouette); if (sl) gFloor.add(sl);
     }
     // the unit's footprint, for the exploded guides and the ground

@@ -1,5 +1,5 @@
 // Pure geometry shared by the 3D view and the 2D section drawing (no three.js).
-import { ringArea } from './walls.js';
+import { ringArea, wallOutline } from './walls.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
@@ -32,9 +32,10 @@ export function wallPrisms(geo, cut = false, clearIn = null) {
       // curtain wall mullions and frames (full height, square to the wall), and transoms along each pane
       const quad = (p, t, along, across) => { const n = [-t[1], t[0]]; return [[p[0] - t[0] * along - n[0] * across, p[1] - t[1] * along - n[1] * across], [p[0] + t[0] * along - n[0] * across, p[1] + t[1] * along - n[1] * across], [p[0] + t[0] * along + n[0] * across, p[1] + t[1] * along + n[1] * across], [p[0] - t[0] * along + n[0] * across, p[1] - t[1] * along + n[1] * across]]; };
       if (o.mullions) o.mullions.forEach((p, i) => { const mw = Math.max(o.mullW || 0, 0.15) / 2; out.push({ id: g.id, part: 'mull', rings: [quad(p, o.mullT[i], mw, g.t / 2)], y0: 0, y1: top, kind: 'mull' }); });
-      if (o.transoms && o.panes) for (const h of o.transoms) for (const [a, b] of o.panes) {
+      if (o.transoms && o.panes) for (const h of o.transoms) for (const pn of o.panes) {
+        const a = pn[0], b = pn[pn.length - 1];
         const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-6) continue; const t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-        const y = h / 12, hw = Math.max(o.mullW || 0.2, 0.15) * 0.25; if (y < top) out.push({ id: g.id, part: 'mull', rings: [quad(m, t, L / 2, g.t * 0.35)], y0: y - hw, y1: Math.min(top, y + hw), kind: 'mull' });
+        const y = h / 12, hw = Math.max(o.mullW || 0.2, 0.15) * 0.25; if (y < top) out.push({ id: g.id, part: 'mull', rings: pn.length > 2 ? wallOutline(pn, g.t * 0.7) : [quad(m, t, L / 2, g.t * 0.35)], y0: y - hw, y1: Math.min(top, y + hw), kind: 'mull' });
       }
     }
   }

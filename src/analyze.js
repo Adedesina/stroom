@@ -5,7 +5,7 @@ import { RULES, CELL_FT, cellsFor } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
-import { openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame } from './openings.js';
+import { openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, inPoly } from './stairs.js';
@@ -29,14 +29,21 @@ export const winGeom = (s, d) => openingGeom(s, d, 'window');
 // 'curtain' (a curtain wall: mullions at a set spacing, transoms at set heights) is glass from face to face, around
 // any doors in it. It is still a wall: it bounds rooms, hosts doors and joins like any other; the analysis reads its
 // glass as windows (sight and sun pass, an outside one gives daylight). Settings live on the wall: glass =
-// { frame (in, 0 = frameless), div (in, curtain mullion spacing), transoms ([in above the floor]), mull (in, mullion width) }.
+// { frame (in, 0 = frameless), div (in along the wall, curtain mullion spacing), transoms ([in above the floor]), mull (in, mullion
+// width), glaze ('curved', the usual, or 'flat': straight panes on a curved wall) }.
+// how far a straight pane from s0 to s1 leaves the path it stands on (cells)
+function paneStray(F, s0, s1) {
+  const p = F.at(s0).p, q = F.at(s1).p, L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; let d = 0;
+  for (let k = 1; k < 16; k++) { const m = F.at(s0 + ((s1 - s0) * k) / 16).p; d = Math.max(d, Math.abs((q[0] - p[0]) * (m[1] - p[1]) - (q[1] - p[1]) * (m[0] - p[0])) / L); }
+  return d;
+}
 export function glazing(s) {
   const out = [];
   for (const w of Object.values(s.walls)) {
     if (w.kind !== 'glass' && w.kind !== 'curtain') continue;
     const gl = w.glass || {}, curtain = w.kind === 'curtain', F = frame(w);
     for (const [a, b] of stretches(s, w.id)) {
-      const o = { id: `gl:${w.id}:${Math.round(a * 1000)}`, wall: w.id, s: a, width: b - a, sill: 0, head: wallHs(s, w), glaze: curtain ? 'flat' : (gl.glaze || 'curved') };
+      const o = { id: `gl:${w.id}:${Math.round(a * 1000)}`, wall: w.id, s: a, width: b - a, sill: 0, head: wallHs(s, w), glaze: gl.glaze || 'curved' };
       const g = winGeom(s, o); if (!g) continue;
       g.virtual = true; g.host = w.id; g.kindOf = w.kind;
       const frameIn = curtain ? (gl.mull ?? 2.5) : (gl.frame ?? 0);
@@ -48,7 +55,12 @@ export function glazing(s) {
       if (at.length) { g.mullions = at.map((u) => F.at(u).p); g.mullT = at.map((u) => F.at(u).t); g.mullW = frameIn / CELL_IN; }
       if (curtain) {
         const cuts = [a, ...at.filter((u) => u > a + 1e-6 && u < b - 1e-6), b];
-        g.panes = cuts.slice(1).map((u, i) => [F.at(cuts[i]).p, F.at(u).p]);
+        // The wall's path is the design; the panels only divide it. Curved glass (the usual) follows the path from mullion to
+        // mullion. Flat panes, when asked for, run straight between mullions, and strays says how far they leave the path.
+        const flat = gl.glaze === 'flat' || !(F.arc || F.spline);
+        g.panes = cuts.slice(1).map((u, i) => (flat ? [F.at(cuts[i]).p, F.at(u).p] : subPath(F, cuts[i], u)));
+        g.strays = flat && (F.arc || F.spline) ? Math.max(...cuts.slice(1).map((u, i) => paneStray(F, cuts[i], u))) * CELL_IN : 0;
+        g.step = ((b - a) / (cuts.length - 1)) * CELL_IN;
         g.transoms = (gl.transoms ?? [84]).filter((h) => h > 0 && h < wallHs(s, w));
       }
       g.frameIn = frameIn;
@@ -225,12 +237,6 @@ export function analyze(s, opts = {}) {
     }
   };
   const windowPts = [];
-  // glass in an exterior wall (one side a room, the other outside) gives a room its window and its daylight
-  if (open) for (const g of wins) if (g.valid) across(g, (ra, rb, q, a, b) => {
-    if ((ra < 0) === (rb < 0)) return;
-    const r = ra >= 0 ? ra : rb, c = ra >= 0 ? a : b;
-    rooms[r].windowCells.push(c); windowPts.push({ room: r, x: q[0], y: q[1] });
-  });
   for (const win of s.shell.windows) for (let a = win.a; a < win.b; a++) {
     const [i, j, px, py] = win.side === 'N' ? [a, 0, a + 0.5, 0] : win.side === 'S' ? [a, H - 1, a + 0.5, H] : win.side === 'W' ? [0, a, 0, a + 0.5] : [W - 1, a, W, a + 0.5];
     const rm = rooms[roomOf[j * W + i]]; rm.windowCells.push(j * W + i); windowPts.push({ room: rm.id, x: px, y: py });
@@ -321,6 +327,13 @@ export function analyze(s, opts = {}) {
       }
     }
   }
+  // glass in an exterior wall gives a room its window and its daylight. Outside is off the plan, or a terrace, balcony or
+  // courtyard: an outdoor space is not an indoor room because a guard runs round it
+  if (open) for (const g of wins) if (g.valid) across(g, (ra, rb, q, a, b) => {
+    const oa = ra < 0 || rooms[ra].out, ob = rb < 0 || rooms[rb].out; if (oa === ob) return;
+    const r = oa ? rb : ra, c = oa ? b : a; if (rooms[r].open) return;
+    rooms[r].windowCells.push(c); windowPts.push({ room: r, x: q[0], y: q[1] });
+  });
   const counts = {}, seen = {};
   for (const rm of rooms) if (!rm.given) counts[rm.tag] = (counts[rm.tag] || 0) + 1;
   for (const rm of [...rooms].sort((a, b) => a.minJ - b.minJ || a.minI - b.minI)) {
@@ -368,7 +381,7 @@ export function analyze(s, opts = {}) {
   }
   for (const rm of rooms) {
     rm.doorCount = adj[rm.id].size + (open ? front.filter((f) => f.room === rm.id).length : rm.id === entryRoom ? 1 : 0);
-    if (!linked.has(rm.id) && rm.area >= 4 && !rm.open && rm.tag !== 'Shaft') add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
+    if (!linked.has(rm.id) && rm.area >= 4 && !rm.open && rm.tag !== 'Shaft') add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length && !opts.upper ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
   }
 
   // ---- rooms with no floor (open to below): nothing stands there, and no door may lead into the drop ----
@@ -379,6 +392,12 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- clearance zones ----
+  // a low piece standing beside the head of a bed (a nightstand) is where it belongs: the walkway runs past the rest of the bed
+  const byHead = (bed, o) => {
+    if (!bed.face || !(o.def.h > 0 && o.def.h <= RULES.bedHead.height)) return false;
+    const { gx, gy } = bed.face, B = bed.fp, R = o.fp, d = cellsFor(RULES.bedHead.value);
+    return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
+  };
   furn.forEach((p, k) => {
     for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
@@ -390,7 +409,7 @@ export function analyze(s, opts = {}) {
         else if (wallInside(bbox(R, p.fp))) why = 'a wall';
         else {
           for (let j = R.y; j < R.y + R.h && !why; j++) for (let i = R.x; i < R.x + R.w; i++) {
-            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k) { why = furn[o].def.name; break; }
+            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k && !(z.rule === 'bedSide' && byHead(p, furn[o]))) { why = furn[o].def.name; break; }
           }
         }
         if (why) {
@@ -441,7 +460,7 @@ export function analyze(s, opts = {}) {
       const squeeze = list.some((z) => covered(nav3, reachRect(p, z)));
       const R = reachRect(p, list[0]);
       add({ key: `reach:${p.f.id}:${keySuffix}`, level: squeeze ? 'soft' : 'hard', rule: squeeze ? 'squeeze' : 'body',
-        msg: squeeze ? `${p.def.name}${label}: only reachable sideways (under 24 in)` : `${p.def.name}${label}: a person can't reach it from the front door`,
+        msg: squeeze ? `${p.def.name}${label}: only reachable sideways (under 24 in)` : `${p.def.name}${label}: a person can't reach it from ${opts.upper ? 'the stair' : 'the front door'}`,
         at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id });
     };
     if ((open && !front.length && !opts.upper) || (opts.upper && !arrivals.length)) continue;     // no way in yet: said once
