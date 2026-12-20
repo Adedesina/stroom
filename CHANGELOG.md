@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.19 · 2026-12-20 · room for the drawing, and frosted panels (not released)
+- The furniture library and the inspector are now frosted glass: the drawing shows through, softly blurred, and moves as you pan. Solid panels when the system asks for less transparency or more contrast, or the browser cannot blur.
+- A Furniture button in the tool rail (or P) opens the library in one press. The long list on the left is gone. The library closes while you place a piece.
+- The inspector opens for what is in hand and is closed otherwise. Site, levels, checks and branches are under "Project", top right. Long tips are behind "Tips"; the key list is behind "?".
+- Six new pieces: daybed, dresser, open hotel closet with safe, sliding-door wardrobe, luggage rack, drafting table with stool. 69 in all. Sizes are recalled typical ones, to verify.
+- The level list no longer runs over the tool rail in a tall building.
+- 5 new browser tests.
+
 ## v0.18 · 2026-12-20 · a furniture catalog with pictures
 - 49 new detailed plan symbols: made-up beds, laid dining tables, desks and meeting tables, bath fixtures, lanterns, and seven kinds of tree crown and shrub. All drawn by Stroom from their own size. The 14 plain pieces stay as they were.
 - "All 63" opens the catalog beside the panel: a picture, a size and a star on each card. Search by name or by another word for it (loo, couch, elevator), and filter by room and type. Favorites and the last pieces you placed stay in the panel.

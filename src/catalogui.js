@@ -1,8 +1,8 @@
-// The furniture panel (2026-12-20). Compact by default: a search box, your favourites and last pieces as small pictures, and the plain
-// list. "All pieces" opens the full catalogue beside it, with a picture, size and star for each. Picking one never places it: it hands the
-// piece to the plan (arm), where it follows the pointer until you click. Pictures are drawn when they are first shown.
+// The furniture library (2026-12-20). Closed until asked for (the Furniture button, or P): a search box, room and type filters, your
+// favourites and last pieces, and a card for every piece with its picture and size. Picking one never places it: it hands the piece to the
+// plan (arm) and closes, so the plan is clear, and the piece follows the pointer until you click. Pictures are drawn when first shown.
 import { ASSETS, ROOMS, KINDS, assetOf, pieceOf, search, shelf, star } from './assets.js';
-import { CATALOG, place } from './catalog.js';
+import { place } from './catalog.js';
 import { drawThumb } from './render.js';
 
 const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -19,32 +19,32 @@ export function catalogPanel(arm) {
     box.querySelectorAll('[data-asset]').forEach((b) => { b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); arm(b.dataset.asset, e); }); b.addEventListener('click', (e) => { if (!e.detail) arm(b.dataset.asset); }); });      // a click without a pointer: Enter or Space on the button
     box.querySelectorAll('[data-star]').forEach((b) => { b.onclick = () => { star(b.dataset.star); paint(); const again = box.querySelector(`[data-star="${b.dataset.star}"]`); again?.focus(); }; });
   };
-  const row = (a) => `<button class="ti-btn" ${a.own ? `data-type="${a.id}" ` : ''}data-asset="${a.id}" title="Click, then click on the plan. Or drag it there.">${esc(a.name)}<span>${size(a)}</span></button>`;
   const chips = (title, ids) => (ids.length ? `<div class="tg">${title}</div><div class="chips">${ids.map(assetOf).map((a) => `<button class="chip" data-asset="${a.id}" title="${esc(a.name)} · ${size(a)}" aria-label="${esc(a.name)}">${canvas(a, 'chip')}</button>`).join('')}</div>` : '');
   function paint() {
-    const open = !$('cat').hidden, found = f.q && !open ? search(f.q) : null;
-    $('shelf').innerHTML = found ? '' : chips('Favorites', shelf.fav) + chips('Recent', shelf.recent); wire($('shelf'));
-    if (found) $('tray').innerHTML = found.length ? `<div class="tg">${found.length} found</div>` + found.map(row).join('') : '<p class="muted none">Nothing by that name. "Your own piece" takes any size and name.</p>';
-    else { const g = {}; for (const id of Object.keys(CATALOG)) (g[CATALOG[id].group] ||= []).push(assetOf(id)); $('tray').innerHTML = Object.entries(g).map(([k, L]) => `<div class="tg">${k}</div>` + L.map(row).join('')).join(''); }
-    wire($('tray')); if (open) cards();
+    if ($('cat').hidden) return;
+    $('shelf').innerHTML = f.q || f.room || f.kind || f.fav ? '' : chips('Favorites', shelf.fav) + chips('Recent', shelf.recent); wire($('shelf')); cards();
   }
   function cards() {
     const L = search(f.q, { room: f.room, kind: f.kind, fav: f.fav ? shelf.fav : null });
     $('catN').textContent = L.length === ASSETS.length ? `${L.length} pieces` : `${L.length} of ${ASSETS.length}`;
     $('catFav').classList.toggle('on', f.fav); $('catFav').setAttribute('aria-pressed', f.fav);
-    $('catGrid').innerHTML = L.map((a) => { const on = shelf.fav.includes(a.id); return `<div class="card"><button class="pick" data-asset="${a.id}" title="${esc(a.note || 'Click, then click on the plan. Or drag it there.')}">${canvas(a, 'card')}<b>${esc(a.name)}</b><span>${size(a)}</span></button><button class="star${on ? ' on' : ''}" data-star="${a.id}" aria-pressed="${on}" aria-label="Favorite: ${esc(a.name)}" title="${on ? 'Take out of your favorites' : 'Keep in your favorites'}">${on ? '★' : '☆'}</button></div>`; }).join('')
+    $('catGrid').innerHTML = L.map((a) => { const on = shelf.fav.includes(a.id); return `<div class="card"><button class="pick" ${a.own ? `data-type="${a.id}" ` : ''}data-asset="${a.id}" title="${esc(a.note || 'Click, then click on the plan. Or drag it there.')}">${canvas(a, 'card')}<b>${esc(a.name)}</b><span>${size(a)}</span></button><button class="star${on ? ' on' : ''}" data-star="${a.id}" aria-pressed="${on}" aria-label="Favorite: ${esc(a.name)}" title="${on ? 'Take out of your favorites' : 'Keep in your favorites'}">${on ? '★' : '☆'}</button></div>`; }).join('')
       || '<p class="muted none">Nothing fits that search and these filters.</p>';
     wire($('catGrid'));
   }
-  const show = (on) => { $('cat').hidden = !on; $('catOpen').setAttribute('aria-expanded', on); $('catOpen').textContent = on ? 'Fewer' : `All ${ASSETS.length}`; paint(); };
+  // opening puts the cursor in the search box; closing gives the focus back to the button, if it was in here
+  const show = (on) => {
+    const had = $('cat').contains(document.activeElement); $('cat').hidden = !on; $('catOpen').setAttribute('aria-expanded', on); $('catOpen').classList.toggle('on', on);
+    if (on) { paint(); $('catQ').focus(); $('catQ').select(); } else if (had) $('catOpen').focus();
+  };
   const opts = (first, L) => `<option value="">${first}</option>` + L.map((x) => `<option>${x}</option>`).join('');
   $('catRoom').innerHTML = opts('Any room', ROOMS); $('catKind').innerHTML = opts('Any type', KINDS);
-  $('catRoom').onchange = (e) => { f.room = e.target.value; cards(); }; $('catKind').onchange = (e) => { f.kind = e.target.value; cards(); };
-  $('catFav').onclick = () => { f.fav = !f.fav; cards(); }; $('catX').onclick = () => show(false); $('catOpen').onclick = () => show($('cat').hidden);
+  $('catRoom').onchange = (e) => { f.room = e.target.value; paint(); }; $('catKind').onchange = (e) => { f.kind = e.target.value; paint(); };
+  $('catFav').onclick = () => { f.fav = !f.fav; paint(); }; $('catX').onclick = () => show(false); $('catOpen').onclick = () => show($('cat').hidden);
   $('catQ').oninput = (e) => { f.q = e.target.value; paint(); };
   $('catQ').onkeydown = (e) => {
-    if (e.key === 'Escape') { if (f.q) { f.q = e.target.value = ''; paint(); } else { e.target.blur(); show(false); } }
-    if (e.key === 'Enter') { const a = f.q && search(f.q, $('cat').hidden ? {} : { room: f.room, kind: f.kind, fav: f.fav ? shelf.fav : null })[0]; if (a) arm(a.id); }
+    if (e.key === 'Escape') { if (f.q) { f.q = e.target.value = ''; paint(); } else show(false); }
+    if (e.key === 'Enter') { const a = f.q && search(f.q, { room: f.room, kind: f.kind, fav: f.fav ? shelf.fav : null })[0]; if (a) arm(a.id); }
     e.stopPropagation();
   };
   show(false);

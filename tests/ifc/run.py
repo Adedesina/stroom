@@ -97,6 +97,7 @@ def main():
             a.click(52.821522, 110, mods=('Shift',)); a.ifc('suite-part', 'room-3-selected-walls'); a.key('Escape'); errs += a.errors; a.ctx.close()
 
             print('2. a studio drawn from nothing'); a = new(); a.off = (-54, -30); x0, y0, x1, y1 = 30, 14, 70, 44
+            if a.p.is_visible('#bProj'): a.p.click('#bProj')      # north is kept in the Project panel
             for _ in range(3): a.p.click('#nR')      # north, three presses of 45 degrees
             a.key('w'); a.click(x0, y0); a.click(x1, y0); a.click(x1, y1); a.click(x0, y1); a.click(x0, y0); a.key('Escape'); a.key('Escape'); a.key('v')
             W = lambda: a.state()['walls']; at = lambda x, y: next(i for i, q in W().items() if abs((q['x1'] + q['x2']) / 2 + 54 - x) < 1.5 and abs((q['y1'] + q['y2']) / 2 + 30 - y) < 1.5)
@@ -108,7 +109,7 @@ def main():
             a.key('w'); a.click(54, 24); a.click(x1, 24); a.key('Escape'); a.key('Escape'); a.key('v'); a.click(62, 24); a.p.select_option('#wKind', 'glass'); a.key('Escape')      # a glass partition
             a.p.mouse.dblclick(*a.scr(44, y1)); a.key('Escape'); a.p.mouse.dblclick(*a.scr(62, 24)); a.key('Escape'); a.p.mouse.dblclick(*a.scr(x1, 30)); a.key('Escape')      # doors: front, in the glass, to the terrace
             for q in ((42, y0), (62, y0), (60, y1)): a.p.keyboard.down('Alt'); a.p.mouse.dblclick(*a.scr(*q)); a.p.keyboard.up('Alt'); a.key('Escape')      # windows
-            a.p.click('#bFit'); a.p.wait_for_timeout(200); s = a.p.query_selector('[data-type="sofa"]'); s.hover(); a.p.mouse.down(); a.p.mouse.move(*a.scr(40, 24), steps=8); a.p.mouse.up(); a.key('Escape')
+            a.p.click('#bFit'); a.p.wait_for_timeout(200); a.p.click('#catOpen'); s = a.p.query_selector('[data-type="sofa"]'); s.hover(); a.p.mouse.down(); a.p.mouse.move(*a.scr(40, 24), steps=8); a.p.mouse.up(); a.key('Escape')
             s0 = a.state(); done['studio drawn'] = {'walls': len(s0['walls']), 'kinds': sorted({q.get('kind', 'wall') for q in s0['walls'].values()}), 'doors': len(s0['doors']), 'windows': len(s0['wins']), 'furniture': len(s0['furn']), 'north': s0['site']['north']}
             a.p.screenshot(path=str(SHOTS / 'studio-0-drawing.png')); a.json('studio'); a.ifc('studio', 'studio-1-preview')
             e = at(x1, 29); a.drag((x1, 41), (x1 + 4, 41)); a.key('Escape')

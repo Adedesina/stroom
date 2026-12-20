@@ -15,6 +15,12 @@ export const SYMBOLS = {
   nightstand: S('block', 'Nightstand with lamp', 20, 18, 26, 'Bedroom', 'Storage', 'bedside table night table', ['nightstand']),
   bed_bench: S('block', 'Bed-end bench', 50, 18, 18, 'Bedroom,Living', 'Seating', 'ottoman footstool', ['bench']),
 
+  daybed: S('sofa', 'Daybed', 80, 40, 32, 'Bedroom,Living', 'Beds', 'sofa bed day bed trundle guest', ['daybed']),
+  dresser: S('block', 'Dresser, 3 across', 60, 20, 32, 'Bedroom', 'Storage', 'chest of drawers credenza tv console', ['dresser']),
+  closet_hotel: S('wardrobe', 'Open hotel closet with safe', 72, 24, 84, 'Bedroom', 'Storage', 'wardrobe armoire hanging rail hangers guestroom', ['closet']),
+  wardrobe_slide: S('wardrobe', 'Wardrobe, sliding doors', 72, 24, 84, 'Bedroom', 'Storage', 'closet armoire bypass', ['slider']),
+  luggage_rack: S('block', 'Luggage rack', 30, 18, 20, 'Bedroom', 'Storage', 'suitcase stand folding hotel guestroom', ['luggage']),
+
   dine_sq2: S('dining4', 'Square table for 2, set', 30, 30, 30, 'Dining,Kitchen', 'Dining tables', 'cafe bistro table', ['table', { seats: 2, ends: false, centre: '' }]),
   dine_round4: S('dining4', 'Round table for 4, set', 44, 44, 30, 'Dining,Kitchen', 'Dining tables', 'circular table place settings', ['table', { round: true, seats: 4 }]),
   dine_round6: S('dining4', 'Round table for 6, set', 60, 60, 30, 'Dining', 'Dining tables', 'circular table place settings', ['table', { round: true, seats: 6 }]),
@@ -29,6 +35,7 @@ export const SYMBOLS = {
   desk_dual: S('desk', 'Desk, two screens', 72, 30, 30, 'Office', 'Desks', 'workstation computer dual monitor task chair', ['desk', { screens: 2 }]),
   desk_l: S('desk', 'L-shaped desk', 72, 72, 30, 'Office', 'Desks', 'corner desk executive workstation', ['deskL'], { note: 'The checks take the whole square, the open corner included.' }),
   desk_pair: S('block', 'Desks for 2, face to face', 60, 60, 30, 'Office', 'Desks', 'bench desk workstation team pod', ['deskPair']),
+  desk_draft: S('desk', 'Drafting table with stool', 60, 37, 36, 'Office', 'Desks', 'drawing board architect studio workstation', ['drafting']),
   meet8: S('block', 'Meeting table for 8', 120, 48, 30, 'Office', 'Meeting tables', 'conference boardroom', ['meeting', { seats: 8 }]),
   meet12: S('block', 'Meeting table for 12', 180, 54, 30, 'Office', 'Meeting tables', 'conference boardroom', ['meeting', { seats: 12 }]),
   reception: S('block', 'Reception desk', 96, 48, 42, 'Office', 'Desks', 'front desk lobby counter concierge', ['reception']),

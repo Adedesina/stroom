@@ -54,6 +54,45 @@ const FAMILY = {
   nightstand(w, d) { const r = Math.min(w, d) * 0.3; return [solid(rr(0, 0, w, d, 1)), loop(ell(w / 2, d * 0.46, r), 1), loop(ell(w / 2, d * 0.46, r * 0.42), 2), line([[1.5, d - 1.6], [w - 1.5, d - 1.6]], 2), loop(ell(w - 3.2, d - 4.4, 1.4, 1.4, 0, TAU, 12), 2)]; },
   bench(w, d) { const o = [solid(rr(0, 0, w, d, 3)), loop(rr(1.4, 1.4, w - 2.8, d - 2.8, 2.2), 2)]; for (let i = 1; i < 6; i++) for (const v of [d / 3, (2 * d) / 3]) o.push(loop(ell((w * i) / 6, v, 0.6, 0.6, 0, TAU, 8), 2)); return o; },
 
+  // a daybed stands with its long side to the wall: a frame on three sides, the mattress, bolsters along the back and one pillow at the end
+  daybed(w, d) {
+    const t = 3, o = [solid(rr(0, 0, w, d, [2.5, 2.5, 1, 1])), solid(rr(t, t, w - 2 * t, d - t - 0.8, [1, 1, 3, 3]), 1), loop(rr(t + 1.4, t + 10.5, w - 2 * t - 2.8, d - t - 13, 2), 2)], n = Math.max(2, Math.round((w - 2 * t) / 27)), q = (w - 2 * t) / n;
+    for (let i = 0; i < n; i++) o.push(solid(rr(t + q * i + 0.7, t + 0.6, q - 1.4, 8.4, 3.4), 1), line([[t + q * i + 4, t + 4.8], [t + q * (i + 1) - 4, t + 4.8]], 2));
+    o.push(...pillow(t + 1.6, t + 11.5, 13, Math.min(22, d - 18)), line(through([[w * 0.62, t + 11], [w * 0.64, d * 0.66], [w * 0.61, d - 1.6]]), 1), line(through([[w * 0.68, t + 11], [w * 0.7, d * 0.66], [w * 0.67, d - 1.6]]), 2));
+    return o;
+  },
+  // a chest seen from above: its top, the drawer fronts and pulls standing proud of it, and what stands on it
+  dresser(w, d, { drawers = 3 } = {}) {
+    const o = [solid(rr(0, 0, w, d, 0.6)), line([[0, d - 1.6], [w, d - 1.6]], 1)], q = w / drawers;
+    for (let i = 0; i < drawers; i++) { if (i) o.push(line([[q * i, d - 1.6], [q * i, d]], 1)); o.push(solid(rr(q * (i + 0.5) - 3, d - 0.2, 6, 1.1, 0.5), 1)); }
+    const x = w * 0.16, y = d * 0.44, r = Math.min(5, d * 0.24); o.push(loop(ell(x, y, r), 1), loop(ell(x, y, r * 0.4), 2), loop(rr(w * 0.36, 1.4, w * 0.4, 1.5, 0.4), 1), loop(rr(w * 0.82, d * 0.3, w * 0.11, d * 0.34, 0.5), 2), line([[w * 0.82, d * 0.36], [w * 0.93, d * 0.36]], 2));
+    return o;
+  },
+  // an open hotel closet: hanging on one side with the rail and hangers, shelves and a safe on the other, no doors
+  closet(w, d) {
+    const t = 0.9, m = w * 0.62, y = d * 0.5, r = dice(5), o = [solid([[0, 0], [w, 0], [w, d], [w - t, d], [w - t, t], [t, t], [t, d], [0, d]]), line([[t, d], [w - t, d]], 1, true), line([[m, t], [m, d]], 1), line([[m + t, t], [m + t, d]], 1), line([[t, y - 0.5], [m, y - 0.5]], 1), line([[t, y + 0.5], [m, y + 0.5]], 1)];
+    for (let x = 4; x < m - 3; x += 3.3) { const a = (r() - 0.5) * 0.34, k = d * 0.36, s = (v) => [x + Math.sin(a) * v, y + v]; o.push(line([s(-k), s(k)], 1), line([s(-k), [x + 0.9, y], s(k)], 2)); }
+    o.push(loop(rr(m + 2.6, 2.6, w - m - 5.2, d * 0.36, 0.5), 1), loop(ell(w - 6.4, 2.6 + d * 0.18, 1.5, 1.5, 0, TAU, 14), 2), line([[m + t, d * 0.52], [w - t, d * 0.52]], 1), loop(rr(m + 3.4, d * 0.6, w - m - 7, d * 0.28, 1.2), 2), line([[m + 3.4, d * 0.74], [w - 3.6, d * 0.74]], 2));
+    return o;
+  },
+  // a wardrobe with sliding doors: one leaf runs in front of the other, so nothing swings into the room
+  slider(w, d) {
+    const o = [solid(rr(0, 0, w, d)), loop([[1, 1], [w - 1, 1], [w - 1, d - 4.4], [1, d - 4.4]], 1), line([[1, d * 0.42], [w - 1, d * 0.42]], 1)];
+    for (let x = 4.5; x < w - 3; x += 4.2) o.push(line([[x, d * 0.42 - 6.5], [x + 0.8, d * 0.42 + 6.5]], 2));
+    o.push(solid(rr(0.8, d - 3.8, w * 0.53, 1.5), 1), solid(rr(w * 0.47, d - 1.9, w * 0.53 - 0.8, 1.5), 1), line([[w * 0.2, d + 2.4], [w * 0.34, d + 2.4], [w * 0.315, d + 1.2]], 2), line([[w * 0.8, d + 2.4], [w * 0.66, d + 2.4], [w * 0.685, d + 1.2]], 2));
+    return o;
+  },
+  // a folding luggage rack: crossed legs under straps
+  luggage(w, d) { const o = [solid(rr(0, 0, w, d, 1)), loop(rr(1.6, 1.6, w - 3.2, d - 3.2, 0.6), 1), line([[1.6, 1.6], [w - 1.6, d - 1.6]], 2, true), line([[w - 1.6, 1.6], [1.6, d - 1.6]], 2, true)]; for (let i = 0; i < 4; i++) { const x = w * (0.14 + 0.24 * i); o.push(solid([[x - 1.3, 0.5], [x + 1.3, 0.5], [x + 1.3, d - 0.5], [x - 1.3, d - 0.5]], 1)); } return o; },
+  // a drafting table: the tilted board with its parallel rule, a sheet taped at the corners, a set square, a round stool in front
+  drafting(w, d) {
+    const x = w * 0.14, y = d * 0.16, a = w * 0.6, b = d * 0.6, o = [solid(ell(w / 2, d + 9, 7, 7), 0), loop(ell(w / 2, d + 9, 5.2, 5.2), 2), solid(rr(0, 0, w, d, 0.8)), line([[0, d - 2], [w, d - 2]], 1), solid([[x, y], [x + a, y], [x + a, y + b], [x, y + b]], 1)];
+    for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) o.push(line([[x + u * a + (u ? -2 : 2), y + v * b], [x + u * a, y + v * b + (v ? -2 : 2)]], 2));
+    o.push(loop([[x + a * 0.12, y + b * 0.2], [x + a * 0.56, y + b * 0.2], [x + a * 0.56, y + b * 0.5], [x + a * 0.36, y + b * 0.5], [x + a * 0.36, y + b * 0.68], [x + a * 0.12, y + b * 0.68]], 2), solid(rr(0.8, d * 0.66, w - 1.6, 2, 0.3), 1), line([[0.8, d * 0.66 + 1], [w - 0.8, d * 0.66 + 1]], 2));
+    o.push(loop([[w * 0.68, d * 0.64], [w * 0.68 + 10, d * 0.64], [w * 0.68, d * 0.64 - 10]], 1), loop(ell(w - 5, 5, 2.6), 1), line([[w - 5, 5], [w * 0.76, d * 0.3]], 1));
+    return o;
+  },
+
   // dining: the size is the table's; the chairs stand around it, as around the catalogue's own table for 4
   table(w, d, { round = false, seats = 4, ends = true, r = 2, centre = 'bowl' } = {}) {
     const o = [], set = [];

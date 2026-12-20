@@ -548,7 +548,7 @@ function fit() {
     if (ui.siteGeo) { fitSite(); return; }
     fitBox(-32, -32, 32, 32); return;
   }
-  // fit into the open area between the floating panels (tray left, inspector right, bars top and bottom)
+  // fit into the open area between the floating panels (tool rail left, inspector right, bars top and bottom)
   const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28 + 56, R = parseFloat(css.getPropertyValue('--R')) + 28;
   const extra = ui.sheet && ui.section ? 24 : 0;
   const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8 + extra;
@@ -1284,12 +1284,12 @@ let placing = null, catalog = null;
 const sizeKey = (f) => f.sym || f.type;
 function arm(asset, e) {
   if (ui.in3d && e) toast('Pieces are placed on the plan: press 3, or Enter for the first free spot');
-  cancelDrag(); if (ui.tool !== 'select') setTool('select'); disarm(); document.activeElement?.blur?.(); if (catalog.open) catalog.show(false);
+  cancelDrag(); if (ui.tool !== 'select') setTool('select'); disarm(); if (catalog.open) catalog.show(false); document.activeElement?.blur?.();
   const { rot = 0, ...last } = (ui.furnLast || {})[asset] || {};      // the next one is the same size, turned the same way
   placing = { asset, id: rid('f'), piece: pieceOf(asset, last), rot, op: null, at: null, start: e ? { x: e.clientX, y: e.clientY } : null, moved: false, frame: 0 };
-  cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${assetOf(asset).name}: click on the plan to place it · R turns · Esc cancels`);
+  syncInsp(); cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${assetOf(asset).name}: click on the plan to place it · R turns · Esc cancels`);
 }
-function disarm() { if (!placing) return false; cancelAnimationFrame(placing.frame); placing = null; preview = null; ui.hover = null; cv.style.cursor = 'default'; paint(); renderTop(); return true; }
+function disarm() { if (!placing) return false; cancelAnimationFrame(placing.frame); placing = null; preview = null; ui.hover = null; cv.style.cursor = 'default'; syncInsp(); paint(); renderTop(); return true; }
 const onPlan = (ev) => { const r = cv.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; };
 function ghost() {
   const P = placing, b = place({ ...P.piece, x: 0, y: 0, rot: P.rot });
@@ -1401,6 +1401,7 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); if (placing.op) putDown(e.shiftKey); else placeFree(); return; }
     if (!mod && e.key.length > 1) return;      // arrows, Delete and Tab have nothing to act on yet
   }
+  if (e.key === 'Escape' && !$('help').hidden) { toggleHelp(false); return; }
   if (e.key === 'Escape' && catalog.open) { catalog.show(false); return; }
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
@@ -1438,6 +1439,8 @@ window.addEventListener('keydown', (e) => {
     selectIds(withGroup(top.id)); ui.hover = { x: ui.numAt?.[0] ?? 0, y: ui.numAt?.[1] ?? 0, text: `${c.i + 1} of ${c.list.length} · ${top.kind}${top.part && top.part !== 'opening' ? ' ' + top.part : ''}` }; paint(); return;
   }
   if (k === 'v') setTool('select');
+  if (k === 'p') { e.preventDefault(); catalog.show(!catalog.open); return; }
+  if (e.key === '?') { toggleHelp(); return; }
   if (k === 'w') setTool('wall');
   if (k === 'a') setTool('arc');
   if (k === 'c') setTool('curve');
@@ -1523,7 +1526,7 @@ function rotateSelected(dir = 1) {
 function doUndo() { hist.undo(L()); preview = null; recompute(); }
 function doRedo() { if (hist.redo(L())) { preview = null; recompute(); } else toast('Nothing to redo'); }
 function setTool(t) {
-  disarm();
+  disarm(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
   if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
@@ -1531,7 +1534,7 @@ function setTool(t) {
   ui.tool = t; ui.snap = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }
-  renderDraw(); paint();
+  renderDraw(); syncInsp(); paint();
 }
 let lastMove = null; cv.addEventListener('pointermove', (e) => { lastMove = e; });
 document.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
@@ -1553,7 +1556,31 @@ function renderTop() {
 }
 
 // ---------- right panel ----------
-function renderPanel() {
+// What the inspector is for right now. Nothing in hand: closed, and the drawing has the room. Project (site, levels, rooms, checks,
+// suggestions, branches) opens from its button and stays open until it is closed; this browser remembers which.
+function inspMode() {
+  if (placing) return 'off';
+  if (ui.selSet.size) return 'sel';
+  if (ui.project || ui.sitePick || ui.siteMove) return 'project';
+  return DRAWS.has(ui.tool) ? 'draw' : cardRoom() ? 'room' : 'off';
+}
+function syncInsp() {
+  if (!state || !A) return;
+  const m = inspMode(), el = $('insp'), was = el.dataset.mode, root = document.documentElement.style; el.hidden = m === 'off'; el.dataset.mode = m;
+  $('bProj').hidden = m !== 'off'; $('bProj').setAttribute('aria-expanded', m === 'project');
+  $('inspTips').hidden = !$('sel').querySelector('.hint') || m === 'draw' || m === 'room';
+  if (ui.sheet) return;
+  if (m === 'off') root.setProperty('--R', '-14px'); else root.removeProperty('--R');
+  if ((was === 'off') !== (m === 'off')) { placeLenses(); paint(); }      // the north arrow and the data credit stay clear of the panel
+}
+function setProject(on) { ui.project = on; try { localStorage.setItem('stroom-project', on ? 'open' : ''); } catch (e) { /* until the page closes */ } if (!on) ui.siteMove = ui.sitePick = false; renderPanel(); paint(); }
+function closeInsp() {
+  const m = inspMode(); if (m === 'sel') { selectIds([]); if (ui.project) setProject(false); } else if (m === 'draw') setTool('select'); else { ui.roomPt = null; setProject(false); }
+  $('bProj').focus();
+}
+function toggleHelp(on = $('help').hidden) { $('help').hidden = !on; $('bHelp').setAttribute('aria-expanded', on); $('bHelp').classList.toggle('on', on); }
+function renderPanel() { panelBody(); syncInsp(); }
+function panelBody() {
   renderForks(); renderBranches();
   const el = $('sel');
   const id = ui.sel;
@@ -1634,7 +1661,7 @@ function renderPanel() {
   const rows = (L) => `<ul class="issues">${L.map((c) => `<li class="${c.level}" data-key="${c.key}">${esc(c.msg)}<small>${esc(RULES[c.rule]?.source || '')}${RULES[c.rule]?.status ? ' · ' + RULES[c.rule].status : ''}</small></li>`).join('')}</ul>`;
   const st = site();
   const sd = siteSt.data;
-  el.innerHTML = roomCard() + levelPanel() + `<h3>Site</h3>${sitePanel()}
+  el.innerHTML = `<div id="roomCard">${roomCard()}</div><div id="proj">` + levelPanel() + `<h3>Site</h3>${sitePanel()}
     <div class="row">${sd || state.shell.open ? '' : `<select id="place" style="width:auto">${PLACES.map((pl, i) => `<option value="${i}" ${pl.place === st.place ? 'selected' : ''}>${pl.place}</option>`).join('')}</select>`}
     <button id="nL" class="rot" title="Turn north 45° anticlockwise" aria-label="Turn north 45° anticlockwise"><svg viewBox="0 0 20 20"><path d="M5 9a6 6 0 1 1 2 5M5 4v5h5"/></svg></button><span class="lab">${sd ? 'Turn the plan · ' : ''}Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" class="rot" title="Turn north 45° clockwise" aria-label="Turn north 45° clockwise"><svg viewBox="0 0 20 20"><path d="M15 9a6 6 0 1 0-2 5M15 4v5h-5"/></svg></button></div>
   <h3>Rooms</h3><ul class="rooms">${A.rooms.filter((r) => r.area >= 6).map((r) => `<li data-room="${r.id}" title="Name it, say what it is for, or open its floor"><span>${esc(r.name)}</span><b>${r.open ? 'open' : Math.round(r.area) + ' sf'}</b></li>`).join('')}</ul>
@@ -1643,7 +1670,7 @@ function renderPanel() {
     <h3>Building code${ui.lens.code || ui.lens.access ? ` · ${code.length}` : ''}</h3>
     <p class="muted">${ui.lens.code ? 'Advice only: it never blocks or changes your drawing. Mostly US house rules, not verified; a hotel, office or other building has its own.' : 'Off. Turn it on for advice on code and clearances.'}</p>
     <div class="row"><button id="codeOn" role="switch" aria-checked="${ui.lens.code}" class="${ui.lens.code ? 'on' : ''}">${ui.lens.code ? 'Turn code checks off' : 'Turn code checks on'}</button></div>
-    ${code.length ? rows(code) : ui.lens.code ? '<p class="muted">Nothing flagged. That is not proof of compliance.</p>' : ''}`;
+    ${code.length ? rows(code) : ui.lens.code ? '<p class="muted">Nothing flagged. That is not proof of compliance.</p>' : ''}</div>`;
   if ($('place')) $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
   $('codeOn').onclick = () => { setLens('code', !ui.lens.code); localStorage.setItem('stroom-code', ui.lens.code ? 'on' : 'off'); };
   wireSitePanel(); wireLevelPanel(); wireRoomCard(el);
@@ -2056,7 +2083,7 @@ $('stReset').onclick = () => applyStyle({ ...defaultStyle(), style: SS.style, de
 $('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
 $('bSheet').onclick = () => {
   ui.sheet = !ui.sheet; document.body.classList.toggle('sheet', ui.sheet); $('bSheet').classList.toggle('on', ui.sheet);
-  const r = document.documentElement.style; if (ui.sheet) { r.setProperty('--L', '0px'); r.setProperty('--R', '0px'); } else { r.removeProperty('--L'); r.removeProperty('--R'); }
+  const r = document.documentElement.style; if (ui.sheet) { r.setProperty('--L', '0px'); r.setProperty('--R', '0px'); } else { r.removeProperty('--L'); r.removeProperty('--R'); syncInsp(); }
   placeLenses(); fit(); showInk(); renderAll();
 };
 // The plan on paper: the whole floor at an architect's scale on the smallest of two sheets that holds it at 1/8 in or
@@ -2130,6 +2157,12 @@ placeLenses(); new ResizeObserver(placeLenses).observe(document.querySelector('.
 import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d')); }).catch(() => { create3DLazy = () => null; });
 
 catalog = catalogPanel(arm);
+try { ui.project = localStorage.getItem('stroom-project') === 'open'; } catch (e) { /* closed */ }
+$('bProj').onclick = () => { setProject(true); $('inspX').focus(); };
+$('inspX').onclick = closeInsp; $('bHelp').onclick = () => toggleHelp();
+$('inspTips').onclick = () => { const on = $('insp').classList.toggle('tips'); $('inspTips').setAttribute('aria-pressed', on); };
+// the history bar ends where the render bar begins, however wide that is
+new ResizeObserver(() => document.documentElement.style.setProperty('--rb', $('rbar').offsetWidth + 'px')).observe($('rbar'));
 renderLevels();
 recompute(); fit(); paint();
 // the start card: find the site first

@@ -311,7 +311,7 @@ try:
                     ty = NAMES[fam]; btn = f'[data-type="{ty[0]}"]'; w, d = round(w), round(d); first = True
                     for f in sorted(fs, key=lambda f: (round(f['at'][1] / 4), f['at'][0])):
                         for _ in range(2 if first else 1):
-                            q = T(f['at']); near(q, 41); pg.hover(btn); pg.mouse.down(); pg.mouse.move(*u.scr(*q), steps=2); pg.mouse.up(); u.n['drags'] += 1
+                            q = T(f['at']); near(q, 41); pg.click('#catOpen'); pg.hover(btn); pg.mouse.down(); pg.mouse.move(*u.scr(*q), steps=2); pg.mouse.up(); u.n['drags'] += 1
                             if not first: break
                             x = u.read('window.__rg.state.furn[window.__rg.ui.sel]')
                             if not x: bad.append(f['id']); break
