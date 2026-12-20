@@ -750,7 +750,7 @@ export function analyze(s, opts = {}) {
   const tally = { geometry: 0, note: 0, code: 0 }; for (const c of shown) tally[c.kind]++;
   const hard = shown.filter((c) => c.level === 'hard').length, soft = shown.filter((c) => c.level === 'soft').length;
   return {
-    W, H, vE, hE, roomOf, rooms, doors, wins, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
+    W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...doors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),

@@ -1,1523 +1,794 @@
 {
+ "run": {
+  "log": {
+   "suite": {
+    "file": "stroom-level-3-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.11,
+    "save_s": 0.27,
+    "kb": 86,
+    "preview": {
+     "go": [
+      "8 solid walls: thickness, height and line",
+      "3 curtain walls: glass, mullions and transoms",
+      "1 door: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "1 door: a plain 1 3/4 in panel: no frame or handle",
+      "2 free curves: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "8 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "1 wall or column in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "2 rooms: names, uses and areas: not supported yet",
+      "2 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "suite-again": {
+    "file": "stroom-level-3-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.14,
+    "save_s": 0.14,
+    "kb": 86,
+    "preview": {
+     "go": [
+      "8 solid walls: thickness, height and line",
+      "3 curtain walls: glass, mullions and transoms",
+      "1 door: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "1 door: a plain 1 3/4 in panel: no frame or handle",
+      "2 free curves: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "8 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "1 wall or column in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "2 rooms: names, uses and areas: not supported yet",
+      "2 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "suite-reopened": {
+    "file": "stroom-level-3-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.13,
+    "save_s": 0.23,
+    "kb": 86,
+    "preview": {
+     "go": [
+      "8 solid walls: thickness, height and line",
+      "3 curtain walls: glass, mullions and transoms",
+      "1 door: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "1 door: a plain 1 3/4 in panel: no frame or handle",
+      "2 free curves: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "8 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "1 wall or column in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "2 rooms: names, uses and areas: not supported yet",
+      "2 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "suite-edited": {
+    "file": "stroom-level-3-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.14,
+    "save_s": 0.12,
+    "kb": 85,
+    "preview": {
+     "go": [
+      "8 solid walls: thickness, height and line",
+      "3 curtain walls: glass, mullions and transoms",
+      "1 door: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "1 door: a plain 1 3/4 in panel: no frame or handle",
+      "2 free curves: short straight lines, up to 0.7 mm off the curve. Circular arcs stay true arcs",
+      "8 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "1 wall or column in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "2 rooms: names, uses and areas: not supported yet",
+      "2 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "suite-edited-reopened": {
+    "file": "stroom-level-3-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.12,
+    "save_s": 0.23,
+    "kb": 85,
+    "preview": {
+     "go": [
+      "8 solid walls: thickness, height and line",
+      "3 curtain walls: glass, mullions and transoms",
+      "1 door: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "1 door: a plain 1 3/4 in panel: no frame or handle",
+      "2 free curves: short straight lines, up to 0.7 mm off the curve. Circular arcs stay true arcs",
+      "8 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "1 wall or column in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "2 rooms: names, uses and areas: not supported yet",
+      "2 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "suite-part": {
+    "file": "stroom-level-3-hotel-part.ifc",
+    "clicks": 2,
+    "window_s": 0.14,
+    "save_s": 0.1,
+    "kb": 22,
+    "preview": {
+     "go": [
+      "2 curtain walls: glass, mullions and transoms"
+     ],
+     "mid": [
+      "Corners: ends stay cut to fit the neighbours that are not in the file"
+     ],
+     "no": [
+      "9 other walls on this level: not selected",
+      "1 door or window: in walls that are not selected",
+      "1 floor slab: goes with a whole level only",
+      "2 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "studio": {
+    "file": "stroom-level-1.ifc",
+    "clicks": 2,
+    "window_s": 0.13,
+    "save_s": 0.28,
+    "kb": 74,
+    "preview": {
+     "go": [
+      "6 solid walls: thickness, height and line",
+      "1 curtain wall: glass, mullions and transoms",
+      "1 glass wall: written as a curtain wall",
+      "3 guards: written as a railing",
+      "2 doors: in a hole in its wall",
+      "3 windows: in a hole in its wall",
+      "1 door in glass: a part of its glass wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "3 doors: a plain 1 3/4 in panel: no frame or handle",
+      "3 windows: a plain pane: no frame",
+      "3 guards: a plain solid panel, as Stroom draws it",
+      "1 free curve: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "6 solid walls: one layer, material \"Unspecified\": Stroom has no materials"
+     ],
+     "no": [
+      "1 piece of furniture: not supported yet",
+      "2 rooms: names, uses and areas: not supported yet",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "studio-edited": {
+    "file": "stroom-level-1.ifc",
+    "clicks": 2,
+    "window_s": 0.14,
+    "save_s": 0.14,
+    "kb": 74,
+    "preview": {
+     "go": [
+      "6 solid walls: thickness, height and line",
+      "1 curtain wall: glass, mullions and transoms",
+      "1 glass wall: written as a curtain wall",
+      "3 guards: written as a railing",
+      "2 doors: in a hole in its wall",
+      "3 windows: in a hole in its wall",
+      "1 door in glass: a part of its glass wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "3 doors: a plain 1 3/4 in panel: no frame or handle",
+      "3 windows: a plain pane: no frame",
+      "3 guards: a plain solid panel, as Stroom draws it",
+      "1 free curve: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "6 solid walls: one layer, material \"Unspecified\": Stroom has no materials"
+     ],
+     "no": [
+      "1 piece of furniture: not supported yet",
+      "2 rooms: names, uses and areas: not supported yet",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "studio-edited-reopened": {
+    "file": "stroom-level-1.ifc",
+    "clicks": 2,
+    "window_s": 0.15,
+    "save_s": 0.31,
+    "kb": 74,
+    "preview": {
+     "go": [
+      "6 solid walls: thickness, height and line",
+      "1 curtain wall: glass, mullions and transoms",
+      "1 glass wall: written as a curtain wall",
+      "3 guards: written as a railing",
+      "2 doors: in a hole in its wall",
+      "3 windows: in a hole in its wall",
+      "1 door in glass: a part of its glass wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "3 doors: a plain 1 3/4 in panel: no frame or handle",
+      "3 windows: a plain pane: no frame",
+      "3 guards: a plain solid panel, as Stroom draws it",
+      "1 free curve: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "6 solid walls: one layer, material \"Unspecified\": Stroom has no materials"
+     ],
+     "no": [
+      "1 piece of furniture: not supported yet",
+      "2 rooms: names, uses and areas: not supported yet",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "studio-undone": {
+    "file": "stroom-level-1.ifc",
+    "clicks": 2,
+    "window_s": 0.13,
+    "save_s": 0.13,
+    "kb": 74,
+    "preview": {
+     "go": [
+      "6 solid walls: thickness, height and line",
+      "1 curtain wall: glass, mullions and transoms",
+      "1 glass wall: written as a curtain wall",
+      "3 guards: written as a railing",
+      "2 doors: in a hole in its wall",
+      "3 windows: in a hole in its wall",
+      "1 door in glass: a part of its glass wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "3 doors: a plain 1 3/4 in panel: no frame or handle",
+      "3 windows: a plain pane: no frame",
+      "3 guards: a plain solid panel, as Stroom draws it",
+      "1 free curve: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "6 solid walls: one layer, material \"Unspecified\": Stroom has no materials"
+     ],
+     "no": [
+      "1 piece of furniture: not supported yet",
+      "2 rooms: names, uses and areas: not supported yet",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L1": {
+    "file": "stroom-level-1-ground-lobby-shops-bar-hote.ifc",
+    "clicks": 2,
+    "window_s": 0.19,
+    "save_s": 0.27,
+    "kb": 196,
+    "preview": {
+     "go": [
+      "77 solid walls: thickness, height and line",
+      "6 doors: in a hole in its wall",
+      "1 window: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "6 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "1 window: a plain pane: no frame",
+      "3 free curves: short straight lines, up to 0.5 mm off the curve. Circular arcs stay true arcs",
+      "77 solid walls: one layer, material \"Unspecified\": Stroom has no materials"
+     ],
+     "no": [
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "5 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L2": {
+    "file": "stroom-level-2-restaurants-shops.ifc",
+    "clicks": 2,
+    "window_s": 0.12,
+    "save_s": 0.2,
+    "kb": 195,
+    "preview": {
+     "go": [
+      "77 solid walls: thickness, height and line",
+      "2 doors: in a hole in its wall",
+      "1 window: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "2 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "1 window: a plain pane: no frame",
+      "5 free curves: short straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs",
+      "77 solid walls: one layer, material \"Unspecified\": Stroom has no materials"
+     ],
+     "no": [
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "2 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L3": {
+    "file": "stroom-level-3-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.22,
+    "save_s": 0.58,
+    "kb": 1070,
+    "preview": {
+     "go": [
+      "133 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "18 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "18 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "30 free curves: short straight lines, up to 6.4 mm off the curve. Circular arcs stay true arcs",
+      "133 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "8 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "1 wall: hidden inside another wall: no shape of its own to write",
+      "156 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "52 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L4": {
+    "file": "stroom-level-4-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.21,
+    "save_s": 0.55,
+    "kb": 1066,
+    "preview": {
+     "go": [
+      "130 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "18 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "18 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "30 free curves: short straight lines, up to 6.9 mm off the curve. Circular arcs stay true arcs",
+      "130 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "8 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "1 wall: hidden inside another wall: no shape of its own to write",
+      "155 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "52 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L5": {
+    "file": "stroom-level-5-showroom.ifc",
+    "clicks": 2,
+    "window_s": 0.14,
+    "save_s": 0.38,
+    "kb": 544,
+    "preview": {
+     "go": [
+      "221 solid walls: thickness, height and line",
+      "1 guard: written as a railing",
+      "3 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "3 doors: a plain 1 3/4 in panel: no frame or handle",
+      "1 guard: a plain solid panel, as Stroom draws it",
+      "8 free curves: short straight lines, up to 6.5 mm off the curve. Circular arcs stay true arcs",
+      "221 solid walls: one layer, material \"Unspecified\": Stroom has no materials"
+     ],
+     "no": [
+      "9 walls: hidden inside another wall: no shape of its own to write",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "6 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L6": {
+    "file": "stroom-level-6-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.28,
+    "save_s": 0.61,
+    "kb": 1178,
+    "preview": {
+     "go": [
+      "140 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "23 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "23 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "36 free curves: short straight lines, up to 12.9 mm off the curve. Circular arcs stay true arcs",
+      "140 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "17 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "1 wall: hidden inside another wall: no shape of its own to write",
+      "209 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "58 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L7": {
+    "file": "stroom-level-7-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.27,
+    "save_s": 0.6,
+    "kb": 1149,
+    "preview": {
+     "go": [
+      "140 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "23 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "23 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "36 free curves: short straight lines, up to 12.4 mm off the curve. Circular arcs stay true arcs",
+      "140 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "5 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "1 wall: hidden inside another wall: no shape of its own to write",
+      "209 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "56 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L8": {
+    "file": "stroom-level-8-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.39,
+    "save_s": 0.76,
+    "kb": 1580,
+    "preview": {
+     "go": [
+      "241 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "28 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "28 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "47 free curves: short straight lines, up to 10.5 mm off the curve. Circular arcs stay true arcs",
+      "241 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "9 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "3 walls: hidden inside another wall: no shape of its own to write",
+      "297 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "68 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L9": {
+    "file": "stroom-level-9-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.39,
+    "save_s": 0.77,
+    "kb": 1580,
+    "preview": {
+     "go": [
+      "241 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "28 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "28 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "47 free curves: short straight lines, up to 18.7 mm off the curve. Circular arcs stay true arcs",
+      "241 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "9 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "3 walls: hidden inside another wall: no shape of its own to write",
+      "297 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "68 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L10": {
+    "file": "stroom-level-10-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.46,
+    "save_s": 0.92,
+    "kb": 1889,
+    "preview": {
+     "go": [
+      "251 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "38 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "38 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "68 free curves: short straight lines, up to 11.4 mm off the curve. Circular arcs stay true arcs",
+      "251 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "4 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "1 wall: hidden inside another wall: no shape of its own to write",
+      "385 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "75 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L11": {
+    "file": "stroom-level-11-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.49,
+    "save_s": 0.89,
+    "kb": 1788,
+    "preview": {
+     "go": [
+      "287 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "35 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "35 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "59 free curves: short straight lines, up to 13.6 mm off the curve. Circular arcs stay true arcs",
+      "287 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "16 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "6 walls: hidden inside another wall: no shape of its own to write",
+      "403 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "73 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L12": {
+    "file": "stroom-level-12-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.48,
+    "save_s": 0.93,
+    "kb": 1911,
+    "preview": {
+     "go": [
+      "288 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "39 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "39 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "69 free curves: short straight lines, up to 17.7 mm off the curve. Circular arcs stay true arcs",
+      "288 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "9 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "423 pieces of furniture: not supported yet",
+      "2 stairs: not supported yet. The opening above belongs to the next level",
+      "2 lifts: not supported yet",
+      "81 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   },
+   "tower-L13": {
+    "file": "stroom-level-13-hotel.ifc",
+    "clicks": 2,
+    "window_s": 0.53,
+    "save_s": 0.94,
+    "kb": 1908,
+    "preview": {
+     "go": [
+      "287 solid walls: thickness, height and line",
+      "8 curtain walls: glass, mullions and transoms",
+      "9 guards: written as a railing",
+      "39 doors: in a hole in its wall",
+      "1 floor slab: the slab this level stands on, with its openings"
+     ],
+     "mid": [
+      "39 doors: a plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door",
+      "9 guards: a plain solid panel, as Stroom draws it",
+      "69 free curves: short straight lines, up to 20.3 mm off the curve. Circular arcs stay true arcs",
+      "287 solid walls: one layer, material \"Unspecified\": Stroom has no materials",
+      "9 walls or columns in a glass wall: the glass runs on through, as drawn, so two solids share that place"
+     ],
+     "no": [
+      "423 pieces of furniture: not supported yet",
+      "2 lifts: not supported yet",
+      "81 rooms: names, uses and areas: not supported yet",
+      "12 other levels: one level per file for now",
+      "Dimension lines, the site and the lot: sizes travel as numbers on each element"
+     ]
+    }
+   }
+  },
+  "done": {
+   "cancel": {
+    "Cancel": true,
+    "Esc": true,
+    "click outside": true,
+    "the cross": true,
+    "keys do not reach the drawing": true,
+    "while writing (at Writing 1%)": true
+   },
+   "suite edit": true,
+   "studio drawn": {
+    "walls": 11,
+    "kinds": [
+     "curtain",
+     "glass",
+     "guard",
+     "wall"
+    ],
+    "doors": 3,
+    "windows": 3,
+    "furniture": 1,
+    "north": 135
+   },
+   "studio edit": true
+  }
+ },
  "files": {
-  "a": [
-   [
-    "schema and IFC4 rules",
-    true,
-    "IFC4, 0 faults"
-   ],
-   [
-    "unit is the millimetre",
-    true,
-    "1 unit = 0.001 m"
-   ],
-   [
-    "counts",
-    true,
-    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
-   ],
-   [
-    "every wall carries its Stroom id",
-    true,
-    "compared by tag"
-   ],
-   [
-    "level height (placement and value)",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "level name",
-    true,
-    "Level 3"
-   ],
-   [
-    "everything is on that level",
-    true,
-    "14 elements"
-   ],
-   [
-    "walls fill their drawn line and thickness",
-    true,
-    "off by 0.267 mm at most"
-   ],
-   [
-    "walls go nowhere else (corners aside)",
-    true,
-    "off by 0.037 mm at most"
-   ],
-   [
-    "wall foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall axis ends",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall layer thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door sits in its wall",
-    true,
-    "host w0hqbzx"
-   ],
-   [
-    "door position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole is really cut",
-    true,
-    "0.36573 m3 cut, 0.36576 expected"
-   ],
-   [
-    "door swing side",
-    true,
-    "opens to (+1,+0)"
-   ],
-   [
-    "door hinge side",
-    true,
-    "SINGLE_SWING_RIGHT"
-   ],
-   [
-    "window sits in its wall",
-    true,
-    "host wnxkx4b"
-   ],
-   [
-    "window position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole is really cut",
-    true,
-    "0.32919 m3 cut, 0.32918 expected"
-   ],
-   [
-    "curved curtain wall wmn7kij stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij panes",
-    true,
-    "1 wide, 2 high"
-   ],
-   [
-    "curved curtain wall wmn7kij foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved glass: both faces on the true radius (built shape)",
-    true,
-    "off by 0.015 mm at most"
-   ],
-   [
-    "curved glass: stored as true arcs",
-    true,
-    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
-   ],
-   [
-    "curved glass: centre of the arc",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curve listed with the wall",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab top at the level, and its thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab edge on the outer wall faces (corners aside)",
-    true,
-    "off by 0.270 mm at most"
-   ],
-   [
-    "slab corner is a true arc",
-    true,
-    "radius [1236.8]"
-   ],
-   [
-    "listed dimensions",
-    true,
-    "off by 0.115 mm at most"
-   ]
+  "suite": {
+   "passed": 45,
+   "of": 45,
+   "failed": []
+  },
+  "suite-reopened": {
+   "passed": 45,
+   "of": 45,
+   "failed": []
+  },
+  "suite-edited": {
+   "passed": 45,
+   "of": 45,
+   "failed": []
+  },
+  "suite-edited-reopened": {
+   "passed": 45,
+   "of": 45,
+   "failed": []
+  },
+  "suite-part": {
+   "passed": 24,
+   "of": 24,
+   "failed": []
+  },
+  "studio": {
+   "passed": 57,
+   "of": 57,
+   "failed": []
+  },
+  "studio-edited": {
+   "passed": 57,
+   "of": 57,
+   "failed": []
+  },
+  "studio-edited-reopened": {
+   "passed": 57,
+   "of": 57,
+   "failed": []
+  },
+  "studio-undone": {
+   "passed": 57,
+   "of": 57,
+   "failed": []
+  }
+ },
+ "ids": {
+  "room exported twice: same file": [
+   true,
+   "154 ids, equal apart from the time stamp"
   ],
-  "b-reopened": [
-   [
-    "schema and IFC4 rules",
-    true,
-    "IFC4, 0 faults"
-   ],
-   [
-    "unit is the millimetre",
-    true,
-    "1 unit = 0.001 m"
-   ],
-   [
-    "counts",
-    true,
-    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
-   ],
-   [
-    "every wall carries its Stroom id",
-    true,
-    "compared by tag"
-   ],
-   [
-    "level height (placement and value)",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "level name",
-    true,
-    "Level 3"
-   ],
-   [
-    "everything is on that level",
-    true,
-    "14 elements"
-   ],
-   [
-    "walls fill their drawn line and thickness",
-    true,
-    "off by 0.267 mm at most"
-   ],
-   [
-    "walls go nowhere else (corners aside)",
-    true,
-    "off by 0.037 mm at most"
-   ],
-   [
-    "wall foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall axis ends",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall layer thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door sits in its wall",
-    true,
-    "host w0hqbzx"
-   ],
-   [
-    "door position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole is really cut",
-    true,
-    "0.36573 m3 cut, 0.36576 expected"
-   ],
-   [
-    "door swing side",
-    true,
-    "opens to (+1,+0)"
-   ],
-   [
-    "door hinge side",
-    true,
-    "SINGLE_SWING_RIGHT"
-   ],
-   [
-    "window sits in its wall",
-    true,
-    "host wnxkx4b"
-   ],
-   [
-    "window position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole is really cut",
-    true,
-    "0.32919 m3 cut, 0.32918 expected"
-   ],
-   [
-    "curved curtain wall wmn7kij stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij panes",
-    true,
-    "1 wide, 2 high"
-   ],
-   [
-    "curved curtain wall wmn7kij foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved glass: both faces on the true radius (built shape)",
-    true,
-    "off by 0.015 mm at most"
-   ],
-   [
-    "curved glass: stored as true arcs",
-    true,
-    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
-   ],
-   [
-    "curved glass: centre of the arc",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curve listed with the wall",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab top at the level, and its thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab edge on the outer wall faces (corners aside)",
-    true,
-    "off by 0.270 mm at most"
-   ],
-   [
-    "slab corner is a true arc",
-    true,
-    "radius [1236.8]"
-   ],
-   [
-    "listed dimensions",
-    true,
-    "off by 0.115 mm at most"
-   ]
+  "room saved, reopened in a fresh browser": [
+   true,
+   "same file again"
   ],
-  "c-edited": [
-   [
-    "schema and IFC4 rules",
-    true,
-    "IFC4, 0 faults"
-   ],
-   [
-    "unit is the millimetre",
-    true,
-    "1 unit = 0.001 m"
-   ],
-   [
-    "counts",
-    true,
-    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
-   ],
-   [
-    "every wall carries its Stroom id",
-    true,
-    "compared by tag"
-   ],
-   [
-    "level height (placement and value)",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "level name",
-    true,
-    "Level 3"
-   ],
-   [
-    "everything is on that level",
-    true,
-    "14 elements"
-   ],
-   [
-    "walls fill their drawn line and thickness",
-    true,
-    "off by 0.430 mm at most"
-   ],
-   [
-    "walls go nowhere else (corners aside)",
-    true,
-    "off by 0.035 mm at most"
-   ],
-   [
-    "wall foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall axis ends",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall layer thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door sits in its wall",
-    true,
-    "host w0hqbzx"
-   ],
-   [
-    "door position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole is really cut",
-    true,
-    "0.42668 m3 cut, 0.42672 expected"
-   ],
-   [
-    "door swing side",
-    true,
-    "opens to (+1,+0)"
-   ],
-   [
-    "door hinge side",
-    true,
-    "SINGLE_SWING_RIGHT"
-   ],
-   [
-    "window sits in its wall",
-    true,
-    "host wnxkx4b"
-   ],
-   [
-    "window position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole is really cut",
-    true,
-    "0.29261 m3 cut, 0.29261 expected"
-   ],
-   [
-    "curved curtain wall wmn7kij stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij panes",
-    true,
-    "1 wide, 2 high"
-   ],
-   [
-    "curved curtain wall wmn7kij foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved glass: both faces on the true radius (built shape)",
-    true,
-    "off by 0.015 mm at most"
-   ],
-   [
-    "curved glass: stored as true arcs",
-    true,
-    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
-   ],
-   [
-    "curved glass: centre of the arc",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curve listed with the wall",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab top at the level, and its thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab edge on the outer wall faces (corners aside)",
-    true,
-    "off by 0.270 mm at most"
-   ],
-   [
-    "slab corner is a true arc",
-    true,
-    "radius [1236.8]"
-   ],
-   [
-    "listed dimensions",
-    true,
-    "off by 0.183 mm at most"
-   ]
+  "suite after an edit": [
+   true,
+   "154 of 154 kept, 0 new"
   ],
-  "d-facade": [
-   [
-    "schema and IFC4 rules",
-    true,
-    "IFC4, 0 faults"
-   ],
-   [
-    "unit is the millimetre",
-    true,
-    "1 unit = 0.001 m"
-   ],
-   [
-    "counts",
-    true,
-    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
-   ],
-   [
-    "every wall carries its Stroom id",
-    true,
-    "compared by tag"
-   ],
-   [
-    "level height (placement and value)",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "level name",
-    true,
-    "Level 3"
-   ],
-   [
-    "everything is on that level",
-    true,
-    "14 elements"
-   ],
-   [
-    "walls fill their drawn line and thickness",
-    true,
-    "off by 0.430 mm at most"
-   ],
-   [
-    "walls go nowhere else (corners aside)",
-    true,
-    "off by 0.035 mm at most"
-   ],
-   [
-    "wall foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall axis ends",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall layer thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door sits in its wall",
-    true,
-    "host w0hqbzx"
-   ],
-   [
-    "door position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole is really cut",
-    true,
-    "0.42668 m3 cut, 0.42672 expected"
-   ],
-   [
-    "door swing side",
-    true,
-    "opens to (+1,+0)"
-   ],
-   [
-    "door hinge side",
-    true,
-    "SINGLE_SWING_RIGHT"
-   ],
-   [
-    "window sits in its wall",
-    true,
-    "host wnxkx4b"
-   ],
-   [
-    "window position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole is really cut",
-    true,
-    "0.29261 m3 cut, 0.29261 expected"
-   ],
-   [
-    "curved curtain wall wmn7kij stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij panes",
-    true,
-    "1 wide, 2 high"
-   ],
-   [
-    "curved curtain wall wmn7kij foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved glass: both faces on the true radius (built shape)",
-    true,
-    "off by 0.015 mm at most"
-   ],
-   [
-    "curved glass: stored as true arcs",
-    true,
-    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
-   ],
-   [
-    "curved glass: centre of the arc",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curve listed with the wall",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab top at the level, and its thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab edge on the outer wall faces (corners aside)",
-    true,
-    "off by 0.270 mm at most"
-   ],
-   [
-    "slab corner is a true arc",
-    true,
-    "radius [1236.8]"
-   ],
-   [
-    "listed dimensions",
-    true,
-    "off by 0.183 mm at most"
-   ]
+  "suite edited, saved, reopened": [
+   true,
+   "same file again"
   ],
-  "e-undone": [
-   [
-    "schema and IFC4 rules",
-    true,
-    "IFC4, 0 faults"
-   ],
-   [
-    "unit is the millimetre",
-    true,
-    "1 unit = 0.001 m"
-   ],
-   [
-    "counts",
-    true,
-    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
-   ],
-   [
-    "every wall carries its Stroom id",
-    true,
-    "compared by tag"
-   ],
-   [
-    "level height (placement and value)",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "level name",
-    true,
-    "Level 3"
-   ],
-   [
-    "everything is on that level",
-    true,
-    "14 elements"
-   ],
-   [
-    "walls fill their drawn line and thickness",
-    true,
-    "off by 0.267 mm at most"
-   ],
-   [
-    "walls go nowhere else (corners aside)",
-    true,
-    "off by 0.037 mm at most"
-   ],
-   [
-    "wall foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall axis ends",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall layer thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door sits in its wall",
-    true,
-    "host w0hqbzx"
-   ],
-   [
-    "door position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole is really cut",
-    true,
-    "0.36573 m3 cut, 0.36576 expected"
-   ],
-   [
-    "door swing side",
-    true,
-    "opens to (+1,+0)"
-   ],
-   [
-    "door hinge side",
-    true,
-    "SINGLE_SWING_RIGHT"
-   ],
-   [
-    "window sits in its wall",
-    true,
-    "host wnxkx4b"
-   ],
-   [
-    "window position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole is really cut",
-    true,
-    "0.32919 m3 cut, 0.32918 expected"
-   ],
-   [
-    "curved curtain wall wmn7kij stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij panes",
-    true,
-    "1 wide, 2 high"
-   ],
-   [
-    "curved curtain wall wmn7kij foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved glass: both faces on the true radius (built shape)",
-    true,
-    "off by 0.015 mm at most"
-   ],
-   [
-    "curved glass: stored as true arcs",
-    true,
-    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
-   ],
-   [
-    "curved glass: centre of the arc",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curve listed with the wall",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab top at the level, and its thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab edge on the outer wall faces (corners aside)",
-    true,
-    "off by 0.270 mm at most"
-   ],
-   [
-    "slab corner is a true arc",
-    true,
-    "radius [1236.8]"
-   ],
-   [
-    "listed dimensions",
-    true,
-    "off by 0.115 mm at most"
-   ]
+  "studio after an edit": [
+   true,
+   "155 of 155 kept, 0 new"
   ],
-  "f-added": [
-   [
-    "schema and IFC4 rules",
-    true,
-    "IFC4, 0 faults"
-   ],
-   [
-    "unit is the millimetre",
-    true,
-    "1 unit = 0.001 m"
-   ],
-   [
-    "counts",
-    true,
-    "Wall 9 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
-   ],
-   [
-    "every wall carries its Stroom id",
-    true,
-    "compared by tag"
-   ],
-   [
-    "level height (placement and value)",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "level name",
-    true,
-    "Level 3"
-   ],
-   [
-    "everything is on that level",
-    true,
-    "15 elements"
-   ],
-   [
-    "walls fill their drawn line and thickness",
-    true,
-    "off by 0.267 mm at most"
-   ],
-   [
-    "walls go nowhere else (corners aside)",
-    true,
-    "off by 0.037 mm at most"
-   ],
-   [
-    "wall foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall axis ends",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall layer thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door sits in its wall",
-    true,
-    "host w0hqbzx"
-   ],
-   [
-    "door position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole is really cut",
-    true,
-    "0.36573 m3 cut, 0.36576 expected"
-   ],
-   [
-    "door swing side",
-    true,
-    "opens to (+1,+0)"
-   ],
-   [
-    "door hinge side",
-    true,
-    "SINGLE_SWING_RIGHT"
-   ],
-   [
-    "window sits in its wall",
-    true,
-    "host wnxkx4b"
-   ],
-   [
-    "window position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole is really cut",
-    true,
-    "0.32919 m3 cut, 0.32918 expected"
-   ],
-   [
-    "curved curtain wall wmn7kij stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij panes",
-    true,
-    "1 wide, 2 high"
-   ],
-   [
-    "curved curtain wall wmn7kij foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved glass: both faces on the true radius (built shape)",
-    true,
-    "off by 0.015 mm at most"
-   ],
-   [
-    "curved glass: stored as true arcs",
-    true,
-    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
-   ],
-   [
-    "curved glass: centre of the arc",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curve listed with the wall",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab top at the level, and its thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab edge on the outer wall faces (corners aside)",
-    true,
-    "off by 0.270 mm at most"
-   ],
-   [
-    "slab corner is a true arc",
-    true,
-    "radius [1236.8]"
-   ],
-   [
-    "listed dimensions",
-    true,
-    "off by 0.115 mm at most"
-   ]
+  "studio edited, saved, reopened": [
+   true,
+   "same file again"
   ],
-  "g-mullions": [
-   [
-    "schema and IFC4 rules",
-    true,
-    "IFC4, 0 faults"
-   ],
-   [
-    "unit is the millimetre",
-    true,
-    "1 unit = 0.001 m"
-   ],
-   [
-    "counts",
-    true,
-    "Wall 9 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
-   ],
-   [
-    "every wall carries its Stroom id",
-    true,
-    "compared by tag"
-   ],
-   [
-    "level height (placement and value)",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "level name",
-    true,
-    "Level 3"
-   ],
-   [
-    "everything is on that level",
-    true,
-    "15 elements"
-   ],
-   [
-    "walls fill their drawn line and thickness",
-    true,
-    "off by 0.267 mm at most"
-   ],
-   [
-    "walls go nowhere else (corners aside)",
-    true,
-    "off by 0.037 mm at most"
-   ],
-   [
-    "wall foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall axis ends",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "wall layer thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door sits in its wall",
-    true,
-    "host w0hqbzx"
-   ],
-   [
-    "door position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "door hole is really cut",
-    true,
-    "0.36573 m3 cut, 0.36576 expected"
-   ],
-   [
-    "door swing side",
-    true,
-    "opens to (+1,+0)"
-   ],
-   [
-    "door hinge side",
-    true,
-    "SINGLE_SWING_RIGHT"
-   ],
-   [
-    "window sits in its wall",
-    true,
-    "host wnxkx4b"
-   ],
-   [
-    "window position, width, sill and head",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole position and size",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "window hole is really cut",
-    true,
-    "0.32919 m3 cut, 0.32918 expected"
-   ],
-   [
-    "curved curtain wall wmn7kij stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved curtain wall wmn7kij panes",
-    true,
-    "1 wide, 2 high"
-   ],
-   [
-    "curved curtain wall wmn7kij foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curved glass: both faces on the true radius (built shape)",
-    true,
-    "off by 0.015 mm at most"
-   ],
-   [
-    "curved glass: stored as true arcs",
-    true,
-    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
-   ],
-   [
-    "curved glass: centre of the arc",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curve listed with the wall",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall wgaktb8 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 stays in its depth",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 corner posts stay in the corner",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 leaves no gap to its neighbours",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "curtain wall w267479 foot and top",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab top at the level, and its thickness",
-    true,
-    "off by 0.000 mm at most"
-   ],
-   [
-    "slab edge on the outer wall faces (corners aside)",
-    true,
-    "off by 0.270 mm at most"
-   ],
-   [
-    "slab corner is a true arc",
-    true,
-    "radius [1236.8]"
-   ],
-   [
-    "listed dimensions",
-    true,
-    "off by 0.115 mm at most"
-   ]
+  "studio after undo": [
+   true,
+   "same file as before the edit"
+  ],
+  "selected walls carry the same ids as in the whole level": [
+   true,
+   "16 elements, 1 only here"
+  ],
+  "the two drawings share no id": [
+   true,
+   "154 and 155 ids"
   ]
  },
  "faults": {
@@ -1525,13 +796,17 @@
    true,
    "wall axis ends",
    [
+    "north",
     "walls fill their drawn line and thickness",
     "walls go nowhere else (corners aside)",
+    "free curves fill their drawn line and thickness",
+    "free curves go nowhere else (corners aside)",
+    "corners are closed right out to the point",
     "wall axis ends",
     "door position, width, sill and head",
     "door hole position and size",
+    "door swing side",
     "door hinge side",
-    "window hole position and size",
     "curved curtain wall wmn7kij stays in its depth",
     "curved curtain wall wmn7kij leaves no gap to its neighbours",
     "curved glass: both faces on the true radius (built shape)",
@@ -1542,7 +817,9 @@
     "curtain wall w267479 stays in its depth",
     "curtain wall w267479 corner posts stay in the corner",
     "curtain wall w267479 leaves no gap to its neighbours",
-    "slab edge on the outer wall faces (corners aside)"
+    "slab reaches every outer wall face (corners aside)",
+    "slab goes no further",
+    "listed dimensions"
    ]
   ],
   "metres-for-millimetres": [
@@ -1553,13 +830,13 @@
     "level height (placement and value)",
     "walls fill their drawn line and thickness",
     "walls go nowhere else (corners aside)",
+    "free curves fill their drawn line and thickness",
+    "free curves go nowhere else (corners aside)",
     "wall foot and top",
+    "corners are closed right out to the point",
     "door position, width, sill and head",
     "door hole position and size",
     "door hole is really cut",
-    "window position, width, sill and head",
-    "window hole position and size",
-    "window hole is really cut",
     "curved curtain wall wmn7kij stays in its depth",
     "curved curtain wall wmn7kij leaves no gap to its neighbours",
     "curved curtain wall wmn7kij foot and top",
@@ -1573,7 +850,8 @@
     "curtain wall w267479 leaves no gap to its neighbours",
     "curtain wall w267479 foot and top",
     "slab top at the level, and its thickness",
-    "slab edge on the outer wall faces (corners aside)",
+    "slab reaches every outer wall face (corners aside)",
+    "slab goes no further",
     "listed dimensions"
    ]
   ],
@@ -1622,8 +900,6 @@
     "wall foot and top",
     "door position, width, sill and head",
     "door hole position and size",
-    "window position, width, sill and head",
-    "window hole position and size",
     "curved curtain wall wmn7kij foot and top",
     "curtain wall wgaktb8 foot and top",
     "curtain wall w267479 foot and top",
@@ -1646,8 +922,7 @@
     "curved curtain wall wmn7kij leaves no gap to its neighbours",
     "curved glass: both faces on the true radius (built shape)",
     "curved glass: stored as true arcs",
-    "slab edge on the outer wall faces (corners aside)",
-    "slab corner is a true arc"
+    "slab goes no further"
    ]
   ],
   "wall-moved-1.5mm": [
@@ -1671,36 +946,281 @@
    [
     "schema and IFC4 rules"
    ]
+  ],
+  "corner-post-missing": [
+   true,
+   "corners are closed",
+   [
+    "schema and IFC4 rules",
+    "corners are closed right out to the point",
+    "curtain wall wgaktb8 leaves no gap to its neighbours"
+   ]
+  ],
+  "wall-silently-missing": [
+   true,
+   "every wall is there",
+   [
+    "schema and IFC4 rules",
+    "every wall is there, by its Stroom id"
+   ]
   ]
  },
- "ids": {
-  "exported twice: same file": [
-   true,
-   "162 ids, files equal apart from the time stamp"
-  ],
-  "saved, opened in a fresh browser, exported": [
-   true,
-   "162 of 162 kept, 0 new"
-  ],
-  "wall, door and window moved": [
-   true,
-   "162 of 162 kept, 0 new"
-  ],
-  "curved facade moved 12 in": [
-   true,
-   "162 of 162 kept, 0 new"
-  ],
-  "undone": [
-   true,
-   "162 of 162 kept, 0 new"
-  ],
-  "partition added: one new wall, all others kept": [
-   true,
-   "new: ['wTESTnew']"
-  ],
-  "mullion spacing changed: walls, openings and slab kept": [
-   true,
-   "16 kept; glass and mullions 35 kept, 9 new"
-  ]
+ "hotel (limit test)": {
+  "1": {
+   "passed": 61,
+   "of": 61,
+   "failed": []
+  },
+  "2": {
+   "passed": 37,
+   "of": 37,
+   "failed": []
+  },
+  "3": {
+   "passed": 178,
+   "of": 181,
+   "failed": [
+    [
+     "walls go nowhere else (corners aside)",
+     false,
+     "off by 14.800 mm at most, w8lugzd"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 4.027 mm at most, wbal7cr"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 3.554 mm at most"
+    ]
+   ]
+  },
+  "4": {
+   "passed": 178,
+   "of": 181,
+   "failed": [
+    [
+     "walls go nowhere else (corners aside)",
+     false,
+     "off by 14.800 mm at most, wt8gi2z"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 4.400 mm at most, w8t140s"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 3.264 mm at most"
+    ]
+   ]
+  },
+  "5": {
+   "passed": 35,
+   "of": 39,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 14.001 mm at most, wb18wfp"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 6.348 mm at most, wz7less"
+    ],
+    [
+     "free curves go nowhere else (corners aside)",
+     false,
+     "off by 2.044 mm at most, wz7less"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 1.824 mm at most"
+    ]
+   ]
+  },
+  "6": {
+   "passed": 208,
+   "of": 211,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 60.325 mm at most, wsd6ih3"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 8.494 mm at most, wt5jvrn"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 4.692 mm at most"
+    ]
+   ]
+  },
+  "7": {
+   "passed": 209,
+   "of": 211,
+   "failed": [
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 7.485 mm at most, wc5fy83"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 4.563 mm at most"
+    ]
+   ]
+  },
+  "8": {
+   "passed": 237,
+   "of": 241,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 59.321 mm at most, wkx2d8h"
+    ],
+    [
+     "walls go nowhere else (corners aside)",
+     false,
+     "off by 51.000 mm at most, wnammqr"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 8.049 mm at most, wrsix5s"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 4.801 mm at most"
+    ]
+   ]
+  },
+  "9": {
+   "passed": 237,
+   "of": 241,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 59.321 mm at most, w7m62nn"
+    ],
+    [
+     "walls go nowhere else (corners aside)",
+     false,
+     "off by 51.000 mm at most, wae64ud"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 8.049 mm at most, wtdoxsl"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 4.920 mm at most"
+    ]
+   ]
+  },
+  "10": {
+   "passed": 298,
+   "of": 301,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 34.920 mm at most, wjz7i2j"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 7.950 mm at most, wky92c8"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 6.026 mm at most"
+    ]
+   ]
+  },
+  "11": {
+   "passed": 279,
+   "of": 283,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 59.322 mm at most, wigd02y"
+    ],
+    [
+     "walls go nowhere else (corners aside)",
+     false,
+     "off by 19.405 mm at most, wmjcp8t"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 9.099 mm at most, wa3v5tn"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 6.844 mm at most"
+    ]
+   ]
+  },
+  "12": {
+   "passed": 304,
+   "of": 307,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 97.430 mm at most, wp4pded"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 16.427 mm at most, wn4yz44"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 8.718 mm at most"
+    ]
+   ]
+  },
+  "13": {
+   "passed": 304,
+   "of": 307,
+   "failed": [
+    [
+     "walls fill their drawn line and thickness",
+     false,
+     "off by 97.430 mm at most, w9ap8ja"
+    ],
+    [
+     "free curves fill their drawn line and thickness",
+     false,
+     "off by 15.577 mm at most, w068s07"
+    ],
+    [
+     "listed dimensions",
+     false,
+     "off by 8.612 mm at most"
+    ]
+   ]
+  }
  }
 }

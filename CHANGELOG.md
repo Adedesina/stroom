@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.17 · 2026-12-19 · Export IFC (experimental)
+- "Export IFC" saves one level, or just the walls you select with their doors and windows, as an IFC4 file for other building programs.
+- A window first shows a small plan and three lists: what will be in the file, what is simplified and what is left out. Nothing is saved until you press Save. Cancel, Esc or a click outside closes it at any time, also while the file is being written.
+- In the file: walls with their thickness, height and line, curtain and glass walls, guards, doors and windows in their wall, and the floor slab. Circular curves stay true arcs. An element keeps its id when you edit, save and reopen the drawing.
+- Not in the file yet: stairs, lifts, rooms, furniture, materials, and more than one level at a time. It is not a whole-building export.
+- Checked with IfcOpenShell and opened in Blender. Not tested in Revit or Archicad.
+- 3 new browser tests.
+
 ## v0.16 · 2026-12-19 · you draw, code is advice
 - Building code, accessibility and clearance checks are off until you turn them on, with one switch in the panel. Stroom remembers your choice.
 - Problems are counted in separate groups. Geometry (things that overlap or cannot exist) is always checked. Design notes are suggestions. Building code has its own count and its own mark, and is never shown in red.

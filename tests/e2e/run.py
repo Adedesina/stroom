@@ -1957,6 +1957,46 @@ def ck03(app):
     return ok, f'stair {got[0][0]} in wide, treads {got[0][1]} in; bed dragged to x {got[0][3]}; same result in both modes {got[0][:5] == got[1][:5]}; code notes off {got[0][5]}, on {got[1][5]}', app.shot('CK03_code_on_edits')
 
 
+IFCROOM = [{'t': 'addWall', 'id': 'n', 'x1': 0, 'y1': 0, 'x2': 40, 'y2': 0}, {'t': 'addWall', 'id': 'e', 'x1': 40, 'y1': 0, 'x2': 40, 'y2': 28}, {'t': 'addWall', 'id': 's', 'x1': 40, 'y1': 28, 'x2': 0, 'y2': 28}, {'t': 'addWall', 'id': 'w', 'x1': 0, 'y1': 28, 'x2': 0, 'y2': 0, 'kind': 'curtain', 'thick': 6},
+           {'t': 'addDoor', 'id': 'd1', 'wall': 's', 's': 10, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addWin', 'id': 'n1', 'wall': 'n', 's': 20, 'width': 8, 'sill': 30, 'head': 84}, {'t': 'addFurn', 'id': 'f1', 'type': 'sofa', 'x': 22, 'y': 14, 'rot': 0}]
+def ifcrows(app): return app.p.inner_text('.ifc-lists').replace('\n', ' ')
+
+
+@test('IF01', 'Export IFC: look at the window, then get out of it four ways', 'It names what goes, what is simplified and what is left out; leaving it saves nothing and changes nothing')
+def if01(app):
+    app.reset(IFCROOM, scale=10, ox=420, oy=220); got = []; app.p.on('download', lambda d: got.append(1)); before = app.ev('JSON.stringify(__rg.project)'); out = {}
+    app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); text = ifcrows(app); shot = app.shot('IF01_ifc_window')
+    told = all(q in text for q in ('3 solid walls', '1 curtain wall', '1 door', '1 window', '1 floor slab', '1 piece of furniture', 'no frame or handle')) and 'Revit' in app.p.inner_text('#ifcNote') and app.p.inner_text('.ifc-tag').lower() == 'experimental'
+    app.p.keyboard.press('Backspace'); app.p.keyboard.press('Escape')
+    for n, f in (('Esc', lambda: app.p.keyboard.press('Escape')), ('Cancel', lambda: app.p.click('#ifcNo')), ('cross', lambda: app.p.click('#ifcX')), ('outside', lambda: app.p.mouse.click(20, 450))):
+        app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); f(); app.p.wait_for_timeout(250); out[n] = not app.p.query_selector('#ifcDlg')
+    same = app.ev('JSON.stringify(__rg.project)') == before
+    return told and all(out.values()) and not got and same, f'lists right {told}; closed by {[k for k, v in out.items() if v]}; files saved {len(got)}; drawing unchanged {same}', shot
+
+
+@test('IF02', 'Export IFC: save the level, move a wall, save it again', 'A real file holds what the window promised; an element keeps its id after an edit')
+def if02(app):
+    import re
+    def save():
+        app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg')
+        with app.p.expect_download() as d: app.p.click('#ifcGo')
+        return d.value.suggested_filename, open(d.value.path()).read()
+    app.reset(IFCROOM, scale=10, ox=420, oy=220); name, a = save(); n = {c: len(re.findall(rf'={c}\(', a)) for c in ('IFCWALL', 'IFCCURTAINWALL', 'IFCDOOR', 'IFCWINDOW', 'IFCSLAB', 'IFCFURNITURE')}
+    app.drag((40, 8), (43, 8)); app.key('Escape'); moved = app.state()['walls']['e']['x1'] == 43; _, b = save(); ids = lambda t: set(re.findall(r"=IFC(?:WALL|CURTAINWALL|DOOR|WINDOW|SLAB)\('([^']{22})'", t))
+    ok = name == 'stroom-level-1.ifc' and "FILE_SCHEMA(('IFC4'))" in a and list(n.values()) == [3, 1, 1, 1, 1, 0] and moved and a != b and ids(a) == ids(b) and len(ids(a)) == 7
+    return ok, f'{name}: {n}; wall moved {moved}, file changed {a != b}, {len(ids(a) & ids(b))} of 7 ids kept', None
+
+
+@test('IF03', 'Export IFC: only the walls that are selected', 'The selection is offered first; what stays behind is named; an empty level cannot be saved')
+def if03(app):
+    import re
+    app.reset(IFCROOM, scale=10, ox=420, oy=220); app.click(10, 28); app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); on = app.p.get_attribute('[data-part="1"]', 'aria-checked') == 'true'; text = ifcrows(app); shot = app.shot('IF03_ifc_selected')
+    with app.p.expect_download() as d: app.p.click('#ifcGo')
+    a = open(d.value.path()).read(); n = [len(re.findall(rf'={c}\(', a)) for c in ('IFCWALL', 'IFCCURTAINWALL', 'IFCDOOR', 'IFCWINDOW', 'IFCSLAB')]
+    told = all(q in text for q in ('1 solid wall', '3 other walls on this level', '1 door or window', '1 floor slab')); app.reset([], seed=False); app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); stop = app.p.is_disabled('#ifcGo') and 'no walls' in app.p.inner_text('.ifc-stop'); app.p.keyboard.press('Escape')
+    return on and told and n == [1, 0, 1, 0, 0] and 'Part of' in a and stop, f'selection first {on}; left out is named {told}; walls, glass, doors, windows, slabs in the file {n}; says it is a part {"Part of" in a}; empty level refused {stop}', shot
+
+
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')
 def x02(app):
     ops = []

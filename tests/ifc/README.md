@@ -1,41 +1,40 @@
-# IFC4 export test: one hotel room (2026-12-19)
+# Export IFC: how it is tested (2026-12-19, experimental)
 
-A test, not a feature: nothing in the editor calls it. It takes a **copy** of Level 3, Bedroom 1 of the Sediment hotel, writes it as
-IFC4, and has other programs read it back. The hotel files are only read; their checksums are compared before and after each run.
+The editor's **Export IFC** button (`src/ifc.js`, `src/ifcdialog.js`) writes one level, or the selected walls, as IFC4. These scripts use
+it the way a person does and have other programs read the files the browser saved.
 
 | Step | Program | What it does |
 |---|---|---|
-| `run.py` | Stroom in Chrome | makes the copy, saves it with the editor's Export button, writes the IFC, edits the plan, writes it again |
+| `run.py` | Stroom in Chrome | clicks, drags and types; saves IFC and project files; edits, reopens, cancels |
 | `verify.py` | IfcOpenShell, no Stroom code | works out from the project file what every element should be and measures the IFC against it, 1 mm pass mark |
-| `blender.py` | Blender + Bonsai | opens it, measures it, saves it back, takes pictures |
+| `blender.py` | Blender + Bonsai | opens two of the files, counts what arrived, takes pictures |
 
-Results: `docs/ifc/`. The room files and exports stay in `tests/ifc/out/`, outside git, like the hotel files.
+Pictures and the last report: `docs/ifc/`. The files themselves stay in `tests/ifc/out/`, outside git, like the hotel files.
 
-## In the copy, not in the hotel
-- A window (`nTESTwin`) in the wall to the next room. The room has no window of its own to test.
-- Three long walls cut at the room's edge, and the end of a fourth trimmed 1.9 in so that the corner closes.
-- Two empty storeys below, so that Level 3 keeps its height of 8001 mm.
+## The drawings (test data)
+- **Hotel room**: a copy of Level 3, Bedroom 1 of the Sediment hotel. Three long walls are cut at the room's edge and the end of a fourth is trimmed
+  1.9 in so that the corner closes. Two empty storeys below keep its height. It has no window, and none was added.
+- **Studio**: drawn from nothing by the script: plain and curtain walls, an arc, a free curve, a glass partition with a door, a terrace with guards,
+  windows, a sofa, plan turned 135 degrees.
+- **Every level of a copy of the hotel**: a limit test. Failures there are limits to write down. They do not decide pass or fail.
+
+The hotel files are only read. Their checksums are compared before and after each run.
+
+## What it does not do yet
+- One level per file. Stairs, lifts, rooms, furniture, dimension lines and the site are left out. Materials are "Unspecified", because Stroom has none.
+- Door leaves (44.45 mm) and window panes are placeholders: no frames. A pair of doors is one panel.
+- Free curves go out as short straight lines. Small drawings stay within 1 mm. Big hotel curves do not, and the window says by how much.
+- A wall or column standing in a glass wall: the glass runs on through it, as Stroom draws it.
+- Where a partition meets glass half way along, the glass wall gets a solid post of the partition's thickness. These posts are numbered in order, so
+  the id of a post can move to another one when a partition is added. The same goes for panes past a changed pane count. Walls, doors, windows and
+  the slab keep theirs.
+- Wall ends follow Stroom's own joins, which can stop short of, or run past, the drawn end where walls overlap.
+- web-ifc 0.0.81 could not write IfcArcIndex, so arcs are trimmed circles, an older form.
 
 ## Setup (all local)
-- `web-ifc` 0.0.81 (MPL-2.0): from the npm package, put `web-ifc-api.js`, `web-ifc.wasm` and `LICENSE.md` in `tests/ifc/vendor/`.
-  sha256 `1de7dbdc6d21…` (js), `401f95450d58…` (wasm).
-- `python3 -m venv ~/.venvs/stroom-ifc`, then `pip install ifcopenshell shapely numpy pytest`. IfcOpenShell 0.9.0.post1 is LGPL-3.0-or-later;
-  its rule checker needs pytest (MIT).
-- Bonsai (GPL-3.0-or-later) from extensions.blender.org, installed with `BLENDER_USER_RESOURCES=~/.venvs/stroom-ifc/blender`, so your own
-  Blender settings are not touched.
-
-## What it carries, and what it does not
-- Carried: level, slab, straight and curved walls with their line and layer, curtain walls as glass, mullions, transoms and corner posts,
-  a door and a window each cut into its wall, sizes as quantities, and Stroom's ids.
-- Refused with a message, not exported wrongly: guards, plain glass walls, doors in curtain or curved walls, flat panes on a curve,
-  slabs with holes.
-- Left out: furniture, stairs, lifts, rooms, dimension lines, materials (Stroom has none: the layer says "Unspecified").
-- The door leaf (44.45 mm) and the window pane are placeholders. Stroom has no frames or leaf thickness.
-- Free curves go out as many short lines (under 0.3 mm off). Only circular arcs are true arcs.
-- web-ifc 0.0.81 could not write IfcArcIndex, so arcs are trimmed circles, an older and more widely read form.
-- Corners are not held to 1 mm of their own: which wall owns a corner is Stroom's choice. The check is that the corner has no gap and that nothing
-  reaches past it.
-- Change the number of panes in a glass wall and ids of the panes past the old count are new. The wall keeps its own.
+- web-ifc 0.0.81 is in `vendor/web-ifc/`.
+- `python3 -m venv ~/.venvs/stroom-ifc`, then `pip install ifcopenshell shapely numpy pytest` (IfcOpenShell 0.9.0.post1; its rule checker needs pytest).
+- Bonsai from extensions.blender.org, installed with `BLENDER_USER_RESOURCES=~/.venvs/stroom-ifc/blender`, so your own Blender settings are not touched.
 
 ## Not tested
 Revit and Archicad (neither is on this Mac). Schema-valid and correct in Blender does not show that walls stay editable there.

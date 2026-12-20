@@ -2061,6 +2061,15 @@ function exportProject() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `stroom-${hist.branch(L()).name.replace(/\W+/g, '-')}.json`; a.click();
 }
 $('bExport').onclick = exportProject;
+// IFC (ifc.js): loaded only when asked for. The window shows what goes, what is simplified and what stays, and saves nothing until told to.
+$('bIfc').onclick = async () => {
+  const [{ openIFC }, { ifcPlan, projectKey }] = await Promise.all([import('./ifcdialog.js'), import('./ifc.js')]), lev = stack.levels[stack.cur], b = hist.branch(L()), below = stack.cur > 0 ? Object.values(levelState(stack.levels[stack.cur - 1].id).walls) : [];
+  const st = state, an = A, rings = stack.slabs[stack.cur] || [], uid = projectKey(project), notes = [];
+  if (L().head < b.ops.length) notes.push('You are looking at an earlier step. The file holds that step, not the newest one.');
+  if (an.counts.geometry) notes.push(an.counts.geometry === 1 ? 'This level has 1 geometry issue (see the panel). It goes into the file as drawn.' : `This level has ${an.counts.geometry} geometry issues (see the panel). They go into the file as drawn.`);
+  openIFC({ picked: selIds(), levelName: lev.name, notes, toast, save: download, state: st, A: an,
+    plan: (only) => ifcPlan({ state: st, A: an, level: { id: lev.id, name: lev.name, elev: lev.elev, slab: lev.slab, height: lev.height, over: lev.over }, slabRings: rings, uid, only, curves: below, others: stack.levels.length - 1, stairs: (an.stairs || []).filter((x) => !x.lift).length, lifts: (lev.lifts || []).length }) });
+};
 $('bImport').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
