@@ -217,7 +217,7 @@ export function applyOp(s, op) {
     case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved' }; break;
     case 'setWin': if (s.wins[op.id]) Object.assign(s.wins[op.id], op.set); break;
     case 'delWin': delete s.wins[op.id]; break;
-    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
+    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun', 'sym']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
     case 'moveFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], { x: op.x, y: op.y, rot: op.rot ?? s.furn[op.id].rot }); break;
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
@@ -258,7 +258,7 @@ export function describeOp(op, names = {}) {
     case 'addWin': return 'Added a window';
     case 'setWin': return op.label || 'Changed a window';
     case 'delWin': return 'Removed a window';
-    case 'addFurn': return 'Placed ' + n(op.type);
+    case 'addFurn': return 'Placed ' + (names[op.sym] || op.name || n(op.type));
     case 'moveFurn': return 'Moved ' + n(op.type || 'furniture');
     case 'delFurn': return 'Removed ' + n(op.type || 'furniture');
     case 'setFurn': return op.label || 'Changed who uses ' + n(op.type || 'furniture');

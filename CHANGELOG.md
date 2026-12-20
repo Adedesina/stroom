@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.18 · 2026-12-20 · a furniture catalog with pictures
+- 49 new detailed plan symbols: made-up beds, laid dining tables, desks and meeting tables, bath fixtures, lanterns, and seven kinds of tree crown and shrub. All drawn by Stroom from their own size. The 14 plain pieces stay as they were.
+- "All 63" opens the catalog beside the panel: a picture, a size and a star on each card. Search by name or by another word for it (loo, couch, elevator), and filter by room and type. Favorites and the last pieces you placed stay in the panel.
+- Picking a piece no longer drops it on the plan. It follows the pointer first: click places it, R turns it, Esc puts it back, Shift+click places several, Enter finds the first free spot.
+- A card shows exactly what the plan will show: both are the same drawing.
+- The lift signs are schematic and say so. A button beside them starts the real lift tool.
+- Sizes are typical ones, to verify. Trees, hanging lanterns and lift signs are flat marks in 3D. Furniture is still not in the IFC file.
+- 8 new browser tests.
+
 ## v0.17 · 2026-12-19 · Export IFC (experimental)
 - "Export IFC" saves one level, or just the walls you select with their doors and windows, as an IFC4 file for other building programs.
 - A window first shows a small plan and three lists: what will be in the file, what is simplified and what is left out. Nothing is saved until you press Save. Cancel, Esc or a click outside closes it at any time, also while the file is being written.

@@ -2,6 +2,8 @@ import { OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } fro
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
 import { CATALOG, place } from './catalog.js';
+import { ASSETS, assetOf, pieceOf, used } from './assets.js';
+import { catalogPanel } from './catalogui.js';
 import { RULES } from './rules.js';
 import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
@@ -68,7 +70,7 @@ const ui = { section: false, secPct: 50, look: null, sheet: false, hover: null, 
 ui.selSet = new Set();
 Object.defineProperty(ui, 'sel', { get() { return ui.selSet.size === 1 ? [...ui.selSet][0] : null; }, set(v) { ui.selSet.clear(); if (v) ui.selSet.add(v); }, enumerable: true });
 const view = { scale: 12, ox: 40, oy: 40 };
-const names = Object.fromEntries(Object.entries(CATALOG).map(([k, v]) => [k, v.name]));
+const names = Object.fromEntries(ASSETS.map((a) => [a.id, a.name]));
 let v3d = null;
 
 hist.onSave((ok) => {
@@ -890,6 +892,7 @@ cv.addEventListener('pointerdown', (e) => {
   const p = toCell(e), start = { x: e.clientX, y: e.clientY };
   if (e.button === 2 && chain) { endChain(); return; }
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
+  if (placing) { placing.at = p; ghost(); putDown(e.shiftKey); return; }
   if (ui.axesPick) { axesClick(p); return; }
   if (ui.sitePick) { const pc = parcelAt(p), sk = Object.keys(siteSt.data?.sources || {}).find((k) => k.endsWith(':parcels'))?.split(':')[0] || null; if (pc) findSite(pc.id, sk); else toast('Click inside a parcel to use it as the lot'); return; }
   if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; setState('drag:site'); return; }
@@ -954,7 +957,7 @@ function hoverHint(p) {
     if (top.kind === 'door') return { x: p.x, y: p.y, text: (top.part === 'swing' ? 'door · click to select' : 'door · drag to move · click to flip') + more };
     if (top.kind === 'window') return { x: p.x, y: p.y, text: 'window · drag to move' + more };
     if (top.kind === 'stair') return { x: p.x, y: p.y, text: (isLift(state.stairs[top.id] || {}) ? 'lift' : 'stair') + ' · drag to move · R turns, M mirrors' + more };
-    if (top.kind === 'furniture') return { x: p.x, y: p.y, text: (CATALOG[state.furn[top.id].type]?.name || 'furniture').toLowerCase() + ' · drag to move · R turns' + more };
+    if (top.kind === 'furniture') return { x: p.x, y: p.y, text: (names[state.furn[top.id].sym] || CATALOG[state.furn[top.id].type]?.name || 'furniture').toLowerCase() + ' · drag to move · R turns' + more };
     if (more) return { x: p.x, y: p.y, text: (state.walls[top.id]?.kind === 'curtain' ? 'curtain wall' : state.walls[top.id]?.kind === 'glass' ? 'glass wall' : 'wall') + more };
   }
   return siteHint(p);
@@ -985,6 +988,7 @@ cv.addEventListener('pointermove', (e) => {
     view.scale = ns; view.ox = mx - (mx - pinch.ox) * (ns / pinch.s0) + (m[0] - pinch.m0[0]); view.oy = my - (my - pinch.oy) * (ns / pinch.s0) + (m[1] - pinch.m0[1]);
     ui.rounds = roundHandles(); paint(); return;
   }
+  if (placing && !drag) return;      // the picked piece follows the pointer (see arm)
   ui.numAt = [toCell(e).x, toCell(e).y];
   if (!drag && ui.axesPick) { axesHover(toCell(e)); return; }
   if (!drag) {
@@ -1272,50 +1276,62 @@ function extendLocal(dr) {
 }
 
 // ---------- tray ----------
-function buildTray() {
-  const groups = {};
-  for (const [type, def] of Object.entries(CATALOG)) (groups[def.group] ||= []).push([type, def]);
-  $('tray').innerHTML = Object.entries(groups).map(([g, items]) => `<div class="tg">${g}</div>` + items.map(([t, d]) =>
-    `<button class="ti-btn" data-type="${t}" title="Drag onto the plan">${d.name}<span>${Math.round(d.w)}×${Math.round(d.d)} in</span></button>`).join('')).join('');
-  $('tray').querySelectorAll('.ti-btn').forEach((b) => b.addEventListener('pointerdown', (e) => startNew(e, b.dataset.type)));
-}
 // where a piece lands with its middle at x, y: on the grid, which gets finer as you zoom in
 function dropAt(x, y, b) { const g = gridStep(), R = g < 1 ? b.draw : b.fp; return { x: snapTo(x - R.w / 2, g), y: snapTo(y - R.h / 2, g) }; }
-function startNew(e, type) {
-  e.preventDefault();
-  const last = (ui.furnLast || {})[type] || {}, { rot = 0, ...size } = last, b = place({ type, x: 0, y: 0, rot, ...size }), start = { x: e.clientX, y: e.clientY };      // the next one is the same size, turned the same way
-  let op = null;
-  const move = (ev) => {
-    const r = cv.getBoundingClientRect();
-    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) { op = null; preview = null; paint(); return; }
-    const p = toCell(ev);
-    op = { t: 'addFurn', id: op?.id || rid('f'), type, ...dropAt(p.x, p.y, b), rot, ...size };
-    previewOp(op);
-  };
-  const up = (ev) => {
-    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
-    if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 5) { placeFree(type); return; }
-    preview = null;
-    const W = state.shell.w, H = state.shell.h;
-    if (op && (state.shell.open || (op.x > -2 && op.y > -2 && op.x < W && op.y < H))) { ui.sel = op.id; commit(op); } else paint();
-  };
-  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+// A picked piece follows the pointer, drawn and checked as if it stood there, and is placed only by a click (or by letting go, when it was
+// dragged from the panel). R turns it, Esc puts it back, Shift+click places it and keeps going, Enter without a spot finds a free one.
+let placing = null, catalog = null;
+const sizeKey = (f) => f.sym || f.type;
+function arm(asset, e) {
+  if (ui.in3d && e) toast('Pieces are placed on the plan: press 3, or Enter for the first free spot');
+  cancelDrag(); if (ui.tool !== 'select') setTool('select'); disarm(); document.activeElement?.blur?.(); if (catalog.open) catalog.show(false);
+  const { rot = 0, ...last } = (ui.furnLast || {})[asset] || {};      // the next one is the same size, turned the same way
+  placing = { asset, id: rid('f'), piece: pieceOf(asset, last), rot, op: null, at: null, start: e ? { x: e.clientX, y: e.clientY } : null, moved: false, frame: 0 };
+  cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${assetOf(asset).name}: click on the plan to place it · R turns · Esc cancels`);
 }
-function placeFree(type) {
-  // tap on a tray item: drop it at the first spot near the middle where it fits
-  const W = state.shell.w, H = state.shell.h, def = CATALOG[type];
+function disarm() { if (!placing) return false; cancelAnimationFrame(placing.frame); placing = null; preview = null; ui.hover = null; cv.style.cursor = 'default'; paint(); renderTop(); return true; }
+const onPlan = (ev) => { const r = cv.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; };
+function ghost() {
+  const P = placing, b = place({ ...P.piece, x: 0, y: 0, rot: P.rot });
+  P.op = { t: 'addFurn', id: P.id, ...P.piece, ...dropAt(P.at.x, P.at.y, b), rot: P.rot };
+  ui.hover = { x: P.at.x, y: P.at.y, text: `${assetOf(P.asset).name.toLowerCase()} · click to place` };
+  if (ui.slow < 40) { previewOp(P.op); return; }
+  // on a floor that takes long to check, the piece is drawn at once over the floor as it was checked last; placing it checks it
+  preview = { s: state, A: Object.create(A, { furn: { value: [...A.furn, { f: P.op, ...place(P.op) }] } }) }; paint();
+}
+function ghostTo(ev) { placing.at = toCell(ev); if (!placing.frame) placing.frame = requestAnimationFrame(() => { if (placing) { placing.frame = 0; if (placing.at) ghost(); } }); }      // once a frame, however fast the pointer moves
+function putDown(again) {
+  const P = placing, W = state.shell.w, H = state.shell.h, op = P.op; if (!op) return;
+  if (!(state.shell.open || (op.x > -2 && op.y > -2 && op.x < W && op.y < H))) { if (!again) disarm(); return; }
+  if (P.turned) (ui.furnLast ||= {})[P.asset] = { ...(ui.furnLast[P.asset] || {}), rot: P.rot };
+  disarm(); ui.sel = op.id; used(P.asset); commit(op); catalog.paint(); if (again) { arm(P.asset); placing.rot = P.rot; }
+}
+window.addEventListener('pointermove', (ev) => {
+  if (!placing || drag || ui.in3d) return; if (placing.start && Math.hypot(ev.clientX - placing.start.x, ev.clientY - placing.start.y) >= 5) placing.moved = true;
+  if (placing.start && !placing.moved) return;
+  if (onPlan(ev) && (ev.target === cv || placing.start)) ghostTo(ev); else if (placing.op) { placing.op = placing.at = null; preview = null; ui.hover = null; paint(); }
+});
+window.addEventListener('pointerup', (ev) => {
+  if (!placing?.start) return; const { moved } = placing; placing.start = null; if (!moved) return;      // a click on the panel: it now follows the pointer
+  if (document.elementFromPoint(ev.clientX, ev.clientY) !== cv || ui.in3d) { disarm(); return; }      // let go over a panel: nothing is placed
+  placing.at = toCell(ev); ghost(); putDown(false);
+});
+function placeFree() {
+  // Enter with the pointer off the plan: the first spot near the middle where it fits
+  const { asset } = placing, piece = pieceOf(asset), a0 = assetOf(asset); disarm();
+  const W = state.shell.w, H = state.shell.h;
   // the middle of the biggest room (a real site), or of the shell
   const big = state.shell.open ? [...A.rooms].sort((a, b) => b.area - a.area)[0] : null;
   if (state.shell.open && !big) { toast('Draw the walls of a room first, then furnish it'); return; }
   const cx = big ? Math.round(big.label.x) : Math.round(W / 2), cy = big ? Math.round(big.label.y) : Math.round(H / 2), id = rid('f');
   for (let r = 0; r < 30; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-    const op = { t: 'addFurn', id, type, x: cx + dx - Math.round(def.w / 12), y: cy + dy - Math.round(def.d / 12), rot: 0 };
+    const op = { t: 'addFurn', id, ...piece, x: cx + dx - Math.round(a0.w / 12), y: cy + dy - Math.round(a0.d / 12), rot: 0 };
     const s = cloneState(state); applyOp(s, op);
     const a = analyze(s);      // geometry alone decides where a piece can stand: a clearance rule never skips a spot
-    if (!a.checks.some((c) => c.furn === id && c.kind === 'geometry')) { ui.sel = id; commit(op); return; }
+    if (!a.checks.some((c) => c.furn === id && c.kind === 'geometry')) { ui.sel = id; used(asset); commit(op); catalog.paint(); return; }
   }
-  toast(`No free spot for the ${def.name.toLowerCase()}; drag it in instead`);
+  toast(`No free spot for the ${a0.name.toLowerCase()}; place it with the pointer instead`);
 }
 
 // ---------- keyboard ----------
@@ -1379,6 +1395,13 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'Space' && ui.numeric == null) { spaceDown = true; e.preventDefault(); return; }
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (placing) {
+    if (e.key === 'Escape' || (mod && k === 'z')) { e.preventDefault(); disarm(); return; }
+    if (k === 'r' && !mod) { placing.rot = (placing.rot + (e.shiftKey ? 3 : 1)) % 4; placing.turned = true; if (placing.at) ghost(); return; }
+    if (e.key === 'Enter') { e.preventDefault(); if (placing.op) putDown(e.shiftKey); else placeFree(); return; }
+    if (!mod && e.key.length > 1) return;      // arrows, Delete and Tab have nothing to act on yet
+  }
+  if (e.key === 'Escape' && catalog.open) { catalog.show(false); return; }
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
   if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } doUndo(); return; }
@@ -1489,7 +1512,7 @@ function rotateSelected(dir = 1) {
     if (f.lock) { toast('Locked. Press L to unlock it.'); return; }
     const p = A.furn.find((x) => x.f.id === f.id), cx = p.cx, cy = p.cy, r = (f.rot + (dir > 0 ? 1 : 3)) % 4;
     const q = place({ ...f, rot: r });
-    ui.furnLast = { ...(ui.furnLast || {}), [f.type]: { ...(f.name ? { name: f.name } : {}), ...(f.h != null ? { h: f.h } : {}), ...(f.w != null ? { w: f.w } : {}), ...(f.d != null ? { d: f.d } : {}), rot: r } };
+    ui.furnLast = { ...(ui.furnLast || {}), [sizeKey(f)]: { ...(f.name ? { name: f.name } : {}), ...(f.h != null ? { h: f.h } : {}), ...(f.w != null ? { w: f.w } : {}), ...(f.d != null ? { d: f.d } : {}), rot: r } };
     commit({ t: 'moveFurn', id: f.id, type: f.type, ...(f.x % 1 || f.y % 1 ? { x: f.x + (p.draw.w - q.draw.w) / 2, y: f.y + (p.draw.h - q.draw.h) / 2 } : { x: Math.round(f.x + cx - q.cx), y: Math.round(f.y + cy - q.cy) }), rot: r });
     return;
   }
@@ -1500,6 +1523,7 @@ function rotateSelected(dir = 1) {
 function doUndo() { hist.undo(L()); preview = null; recompute(); }
 function doRedo() { if (hist.redo(L())) { preview = null; recompute(); } else toast('Nothing to redo'); }
 function setTool(t) {
+  disarm();
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
   if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
@@ -1771,24 +1795,24 @@ function wireWallExtra(id) {
   wireCommon();
 }
 function furnExtra(id, p) {
-  const f = state.furn[id];
+  const f = state.furn[id], cat = assetOf(f.sym) || p.def;
   return `<div class="props">
       <label>X<input id="fX" type="text" value="${fmtIn(p.draw.x * CELL_IN)}"></label><label>Y<input id="fY" type="text" value="${fmtIn(p.draw.y * CELL_IN)}"></label>
       <label>Width<input id="fW" type="number" min="6" max="6000" step="1" value="${p.win}"><em>in</em></label><label>Depth<input id="fD" type="number" min="6" max="6000" step="1" value="${p.din}"><em>in</em></label>${f.type === 'block' ? `<label>Height<input id="fH" type="number" min="0" max="1200" step="1" value="${p.def.h}" title="0: a mark on the floor (a court, a parking bay, a rug)"><em>in</em></label><label>Name<input id="fNm" type="text" maxlength="40" value="${esc(f.name || '')}" placeholder="What is it?"></label>` : ''}
-    </div>${f.type !== 'block' && (f.w != null || f.d != null) ? '<p class="muted">Custom size (catalogue ' + p.def.w + ' × ' + p.def.d + ' in)</p>' : ''}
+    </div>${f.type !== 'block' && (p.win !== cat.w || p.din !== cat.d) ? '<p class="muted">Custom size (catalogue ' + cat.w + ' × ' + cat.d + ' in)</p>' : ''}${cat.note ? `<p class="muted">${cat.note}</p>` : ''}${cat.does === 'lift' ? `<div class="row">${btn('fLift', 'Draw a working lift', 'U: one lift that opens every level from here up')}</div>` : ''}
     <div class="row">${btn('fAl', 'Back onto wall', 'Turns it to face the room, backed onto the nearest wall')}${btn('fHide', 'Hide', 'H · Shift+H shows all')}</div>${common()}`;
 }
 function wireFurnExtra(id, p) {
   const f = state.furn[id];
   const pos = (axis, v) => { const i = lenIn(v); if (i == null) return toast('Type a position like 12\'6'); const d = Math.round(i / CELL_IN * 1e6) / 1e6 - (axis === 'x' ? f.x : f.y); commit({ t: 'moveFurn', id, type: f.type, x: f.x + (axis === 'x' ? d : 0), y: f.y + (axis === 'y' ? d : 0), rot: f.rot }); };
   num2($('fX'), (v) => pos('x', v)); num2($('fY'), (v) => pos('y', v));
-  const size = (k, v) => { const n = Math.max(6, Math.min(6000, Math.round(+v))); if (!n) return; const def = CATALOG[f.type], set = { [k]: n === def[k] ? undefined : n }; (ui.furnLast ||= {})[f.type] = { ...(ui.furnLast[f.type] || {}), rot: f.rot, [k]: set[k] }; commit({ t: 'batch', ops: [{ t: 'delFurn', id, type: f.type }, { t: 'addFurn', ...structuredClone(f), ...set, id }], label: `${def.name} ${k === 'w' ? 'width' : 'depth'} ${n} in` }); };
-  const same = (set, label) => { if (f.type === 'block') (ui.furnLast ||= {})[f.type] = { ...(ui.furnLast[f.type] || {}), rot: f.rot, ...set }; commit({ t: 'setFurn', id, type: f.type, set, label }); };
+  const size = (k, v) => { const n = Math.max(6, Math.min(6000, Math.round(+v))); if (!n) return; const def = CATALOG[f.type], set = { [k]: n === def[k] ? undefined : n }; (ui.furnLast ||= {})[sizeKey(f)] = { ...(ui.furnLast[sizeKey(f)] || {}), rot: f.rot, [k]: f.sym ? n : set[k] }; commit({ t: 'batch', ops: [{ t: 'delFurn', id, type: f.type }, { t: 'addFurn', ...structuredClone(f), ...set, id }], label: `${names[f.sym] || def.name} ${k === 'w' ? 'width' : 'depth'} ${n} in` }); };
+  const same = (set, label) => { if (f.type === 'block') (ui.furnLast ||= {})[sizeKey(f)] = { ...(ui.furnLast[sizeKey(f)] || {}), rot: f.rot, ...set }; commit({ t: 'setFurn', id, type: f.type, set, label }); };
   num2($('fH'), (v) => { const n = Math.round(+v); if (!(n >= 0)) return; same({ h: Math.min(1200, n) }, n ? `Height ${n} in` : 'A mark on the floor'); });
   num2($('fNm'), (v) => same({ name: v.trim().slice(0, 40) || undefined }, v.trim() ? `Named it ${v.trim().slice(0, 40)}` : 'Cleared a name'));
   num2($('fW'), (v) => size('w', v)); num2($('fD'), (v) => size('d', v));
   $('fAl').onclick = () => run(alignToWallOp(state, A, id), false);
-  $('fHide').onclick = () => toggleFlag('hide');
+  $('fHide').onclick = () => toggleFlag('hide'); if ($('fLift')) $('fLift').onclick = () => setTool('lift');
   wireCommon();
 }
 function openExtra(id, kind) {
@@ -2105,7 +2129,7 @@ placeLenses(); new ResizeObserver(placeLenses).observe(document.querySelector('.
 
 import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d')); }).catch(() => { create3DLazy = () => null; });
 
-buildTray();
+catalog = catalogPanel(arm);
 renderLevels();
 recompute(); fit(); paint();
 // the start card: find the site first
@@ -2116,5 +2140,5 @@ recompute(); fit(); paint();
   $('bAxes').onclick = () => toggleAxesPanel();
   $('startQ').onkeydown = (e) => { if (e.key === 'Enter') go(); e.stopPropagation(); };
 }
-window.__rg = { openMap, printPlan, ax, setAxes, chooseMode, toggleAxesPanel, refreshAxes, lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
+window.__rg = { openMap, printPlan, ax, setAxes, chooseMode, toggleAxesPanel, refreshAxes, lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, get placing() { return placing; }, get catalog() { return catalog; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
   toScreen: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + view.ox + x * view.scale, r.top + view.oy + y * view.scale]; } };

@@ -55,8 +55,14 @@
   <nav id="levels" class="float levels" aria-label="Levels"></nav>
 
   <aside class="float tray" aria-label="Furniture">
-    <span class="lbl mut">furniture · drag onto the plan</span>
+    <div class="catbar"><input id="catQ" type="search" placeholder="Find a piece" aria-label="Find a piece by name, room or kind" autocomplete="off" spellcheck="false"><button id="catOpen" class="ghostbtn" aria-expanded="false" aria-controls="cat" title="Every piece, with pictures"></button></div>
+    <div id="shelf"></div>
     <div id="tray"></div>
+  </aside>
+  <aside class="float cat" id="cat" aria-label="All pieces" hidden>
+    <div class="catbar"><select id="catRoom" aria-label="Room"></select><select id="catKind" aria-label="Type"></select><button id="catFav" class="seg" aria-pressed="false">★ Favorites</button><span id="catN" class="mut"></span><button id="catX" class="ic" aria-label="Close the catalog" title="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <div id="catGrid"></div>
+    <p class="muted">Typical sizes, to verify before you order anything. You can change a piece's size once it is placed.</p>
   </aside>
 
   <aside class="float insp" aria-label="Inspector">
