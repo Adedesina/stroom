@@ -8,6 +8,8 @@
 - Arches work in curved walls too, in plan, 3D and IFC. In a straight wall the IFC file keeps their true arc. In a curved wall they are fine facets, within half a millimetre.
 - An opening can be taller than its level. Draw it once, on the level it stands on: the wall in line above is cut to match in plan, 3D and IFC, and follows every change. The floor between is not opened for you. Where there is no wall above, or the head ends inside the floor, Stroom says so.
 - A row that keeps its gap and width now says when the spare length has gone to the two ends, and how much it is.
+- Where there is no public lot line, a building on the map that stands in the same place as yours is now only a dashed outline on the ground, and the panel names it. It used to stand in 3D, right through your building.
+- The elevation says how far up each floor and wall top is, beside the drawing.
 - Openings can be glass, or just open.
 - Geometry now lists openings that overlap in one wall, and windows that run across another wall.
 - Fixed: long, gentle freehand curves were drawn up to 16 mm off. They are now within 0.4 mm.

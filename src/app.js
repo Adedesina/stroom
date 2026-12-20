@@ -215,6 +215,8 @@ function finishStack() {
   const me = stack.levels[stack.cur]; me.geo = A.geo; me.fp = lv.footprint(A.geo); me.cover = coverOf(state, A.geo, me.fp); me.opens = opensOf(state, A.geo);
   me.stairPlans = (A.stairs || []).filter((p) => !p.lift);
   const sl = lv.slabsOf(stack.levels.map((l) => l.fp), wellsOf(stack.levels), stack.levels.map((l) => l.cover)); stack.slabs = sl.slabs; stack.roof = sl.roof;
+  const way = siteC.inTheWay(ui.siteGeo, stack.levels[0].fp), wk = [...way].sort().join();
+  if (ui.siteGeo && wk !== (ui.siteGeo.way || '')) ui.siteGeo = { ...ui.siteGeo, way: wk, buildings: ui.siteGeo.buildings.map((b) => (!!b.way === way.has(b.id) ? b : { ...b, way: way.has(b.id) })) };
   ui.stairsDown = A.stairsIn || [];
   const below = stack.cur > 0 ? stack.levels[stack.cur - 1] : null;
   ui.under = below ? { rings: [...below.geo.plan, ...below.geo.apart.flatMap((g) => g.rings)], fp: below.fp, name: below.name } : null;
@@ -1008,7 +1010,7 @@ function siteHint(p) {
   if (inPlan(p)) { ui.siteHover = null; return null; }
   const b = buildingAt(p); ui.siteHover = b?.id || null;
   if (!b) return null;
-  return { x: p.x, y: p.y, text: b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${BASIS[b.height.basis]}` };
+  return { x: p.x, y: p.y, text: b.way ? `${b.name ? b.name + ': t' : 'T'}here today, where your building stands` : b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${BASIS[b.height.basis]}` };
 }
 cv.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch' && touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1680,7 +1682,7 @@ function sitePanel() {
          : `<div class="site-lot"><b>No lot line</b><span>${esc(d.query.matched || '')}</span></div>`;
   h += `<ul class="rooms"><li><span>Buildings</span><b>${d.summary.buildings}</b></li><li class="sub"><span>${hTxt}</span></li><li><span>Streets · walks</span><b>${d.summary.roads} · ${d.summary.walks}</b></li>${d.summary.surfaces ? `<li><span>Mapped pavement areas</span><b>${d.summary.surfaces}</b></li>` : ''}<li><span>Parcels</span><b>${d.summary.parcels}</b></li></ul>`;
   h += `<div class="row opts site-act"><button id="siteFit">Fit the site</button><button id="siteMove" class="${ui.siteMove ? 'on' : ''}">${ui.siteMove ? 'Done moving' : 'Move the plan'}</button><button id="siteMap">Map</button><button id="sitePick" class="${ui.sitePick ? 'on' : ''}">${ui.sitePick ? 'Click a parcel…' : 'Next door'}</button><button id="siteClear">Remove</button></div>`;
-  const notes = [...d.warnings, ...(ui.siteGeo?.notes || [])];
+  const inWay = (ui.siteGeo?.buildings || []).filter((b) => b.way), notes = [...(inWay.length ? [`${inWay.length === 1 ? 'One building' : `${inWay.length} buildings`} on the map ${inWay.length === 1 ? 'stands' : 'stand'} where yours does${inWay.some((b) => b.name) ? ` (${inWay.map((b) => b.name).filter(Boolean).join(', ')})` : ''}. Shown as a dashed outline only. If the place is wrong, use Move the plan.`] : []), ...d.warnings, ...(ui.siteGeo?.notes || [])];
   if (notes.length) h += `<ul class="site-warn">${notes.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
   h += `<details class="site-src"><summary>Sources</summary><ul>${Object.values(d.sources).map((s) => `<li><b>${esc(s.name)}</b><small>${esc(s.licence)}${s.via ? ' · via ' + esc(s.via) : ''} · ${esc(s.accuracy)}</small></li>`).join('')}</ul><p class="muted">Heights: measured = county roof height; from storeys = storeys × ${d.assumptions.storey_m} m; assumed = no data (dashed outline, marked *). ${d.summary.surfaces ? 'Pavement, sidewalks and parking are the county’s mapped areas.' : 'Street widths are estimates' + (d.summary.pavement_edges ? '; the solid grey lines are the county’s real pavement edges.' : '.')}${d.origin.tz ? ` Sun: ${esc(d.origin.tz)} (${esc(d.origin.tz_basis || '')}).` : ''}</p></details>`;
   if (c.ops.length) h += `<div class="row site-hist"><button id="siteUndo" ${c.head ? '' : 'disabled'} title="Undo a site change">↶</button><button id="siteRedo" ${c.head < c.ops.length ? '' : 'disabled'} title="Redo a site change">↷</button><span class="muted">Site step ${c.head} / ${c.ops.length}${c.head ? ' · ' + esc(c.ops[c.head - 1].label || '') : ''}</span></div>`;

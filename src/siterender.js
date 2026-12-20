@@ -31,7 +31,7 @@ export function drawSite(g, G, X, Y, S, ui) {
   // buildings
   for (const b of G.buildings) {
     path(b.P, true);
-    if (b.onLot) {      // standing on the lot today: shown as existing (to be replaced), never as a neighbour
+    if (b.onLot || b.way) {      // standing on the lot today: shown as existing (to be replaced), never as a neighbour
       g.strokeStyle = '#8f8d86'; g.lineWidth = 0.8; g.setLineDash([5, 3]); g.stroke(); g.setLineDash([]);
       continue;
     }
@@ -45,7 +45,7 @@ export function drawSite(g, G, X, Y, S, ui) {
     g.font = `9px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#56574f';
     for (const b of G.buildings) {
       const c = b.P.reduce((a, p) => [a[0] + p[0] / b.P.length, a[1] + p[1] / b.P.length], [0, 0]);
-      if (Math.abs(b.P.reduce((s, p, i) => { const q = b.P[(i + 1) % b.P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2) * S * S > 2600) g.fillText(b.onLot ? 'EXISTING' : `${b.height_m.toFixed(1)} m${b.height.basis === 'measured' ? '' : '*'}`, X(c[0]), Y(c[1]));
+      if (Math.abs(b.P.reduce((s, p, i) => { const q = b.P[(i + 1) % b.P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2) * S * S > 2600) g.fillText(b.onLot || b.way ? 'EXISTING' : `${b.height_m.toFixed(1)} m${b.height.basis === 'measured' ? '' : '*'}`, X(c[0]), Y(c[1]));
     }
   }
   // street names along the road

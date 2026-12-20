@@ -76,6 +76,13 @@ export function siteGeometry(data, shell, place, north) {
   };
 }
 
+// Buildings on the map that stand where the design stands: two buildings cannot share a place, so these are there today and make way for it.
+// Without a lot line this is the only way to tell them from neighbours. fp: the outline of the ground floor. Returns a set of ids.
+export function inTheWay(G, fp) {
+  if (!G || !fp?.length) return new Set(); const m2 = M_PER_CELL * M_PER_CELL;
+  return new Set(G.buildings.filter((b) => !b.onLot && Math.abs(intersect([b.P], fp).reduce((a, r) => a + ringArea(r), 0)) * m2 > 2).map((b) => b.id));
+}
+
 // Which edges of an outline are facets of a drawn curve (a ramp, a cul-de-sac): those inside a run of three or more
 // small turns the same way. Their directions are an accident of how the curve was cut up, so nothing lines up with them.
 export function curveFacets(P) {

@@ -364,10 +364,12 @@ export function create3D(el) {
     };
     lines(G.parcels.map((p) => p.P), true, tone(0.16), -0.01);
     lines(G.edges.map((e) => e.P), false, tone(0.28), -0.02);
+    lines(G.buildings.filter((b) => b.way).map((b) => b.P), true, tone(0.3), 0.01);      // in the design's own place: an outline on the ground, no volume
     if (G.lot) lines([G.lot.P], true, L.deep, 0.02);
     // the neighbours in three meshes (known height, assumed height, on the lot), however many there are
     const solid = new Map(), edge = new Map(), into = (M, k, geom) => { if (!M.has(k)) M.set(k, []); const a = M.get(k), g = geom.index ? geom.toNonIndexed() : geom, p = g.attributes.position.array; for (let i = 0; i < p.length; i++) a.push(p[i]); if (g !== geom) g.dispose(); };
     for (const b of G.buildings) {
+      if (b.way) continue;
       for (const geom of prismGeometry({ rings: [b.P], y0: 0, y1: b.height_m * M_FT })) {
         into(solid, b.onLot ? exM : b.height.basis === 'assumed' ? bGuessM : bM, geom);
         const eg = new THREE.EdgesGeometry(geom, 25); into(edge, b.onLot ? 0.2 : 0.34, eg); eg.dispose(); geom.dispose();

@@ -4,7 +4,7 @@
 <body><h1 style="font:600 18px sans-serif">Site tests (S01–S10)</h1><div id="sum"></div><div id="out"></div>
 <script type="module">
 // LABELLED TEST DATA: the sites below are drawn by hand to pin down each rule; none of them is a real place.
-import { compartments, siteState, siteCommit, siteUndo, siteRedo, toPlan, siteGeometry, M_PER_CELL } from './src/site.js';
+import { compartments, siteState, siteCommit, siteUndo, siteRedo, toPlan, siteGeometry, inTheWay, M_PER_CELL } from './src/site.js';
 import { TEST_SHELL, OPEN_SITE, sampleOps } from './src/model.js';
 import * as hist from './src/history.js';
 import { analyze, frameOf } from './src/analyze.js';
@@ -36,6 +36,10 @@ sec('S02', 'buildings and the lot line: on it, beyond it, across it');
     { id: 'across', name: 'Joined outline', outline: [[5, -2], [15, -2], [15, 2], [5, 2]], height_m: 9, height: { basis: 'measured' }, area_m2: 40 }] });
   const G = siteGeometry(d, TEST_SHELL, { x: 0, y: 0 }, 0), by = (id) => G.buildings.filter((b) => b.id.startsWith(id));
   ok('a building inside the lot is existing (to be replaced)', by('on').length === 1 && by('on')[0].onLot);
+  {      // no lot line: a building that shares the design's place is in the way; one that only touches its wall is a neighbour
+    const sq = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], B = { buildings: [{ id: 'under', P: sq(10, 10, 40, 40) }, { id: 'touching', P: sq(100, 0, 30, 60) }, { id: 'far', P: sq(300, 0, 30, 30) }] }, way = inTheWay(B, [sq(0, 0, 100, 60)]);
+    ok('a building where the design stands is in the way, one that touches it or stands apart is not', [...way].join() === 'under'); ok('nothing drawn, nothing in the way', inTheWay(B, []).size === 0);
+  }
   ok('a building beyond the lot is a neighbour', by('off').length === 1 && !by('off')[0].onLot);
   const A = (P) => Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2) * M_PER_CELL * M_PER_CELL;
   const parts = by('across'), onA = parts.filter((b) => b.onLot).reduce((s, b) => s + A(b.P), 0), offA = parts.filter((b) => !b.onLot).reduce((s, b) => s + A(b.P), 0);

@@ -57,7 +57,7 @@ export function openElevation(app, wallId, sel = null) {
   // ---- drawing ----
   function fit() {
     const r = cv.parentElement.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
-    const L = frame(wall()).L, H = reachH(), k = Math.max(0.5, Math.min((r.width - 150) / L, ((r.height - 92) / H) * CELL_IN)); V = { w: r.width, h: r.height, d, L, H, k, x0: (r.width - L * k) / 2, y0: r.height - 52 };
+    const L = frame(wall()).L, H = reachH(), k = Math.max(0.5, Math.min((r.width - (floors() ? 320 : 150)) / L, ((r.height - 92) / H) * CELL_IN)); V = { w: r.width, h: r.height, d, L, H, k, x0: (r.width - L * k) / 2, y0: r.height - 52 };
   }
   // what one opening runs into: other openings, and walls that meet this one. Told, never prevented
   const tees = (s = st()) => { const w = s.walls[wallId], F = frame(w), out = []; for (const o of Object.values(s.walls)) if (o.id !== w.id && !o.kind) { const P = centerline(o); for (const p of [P[0], P[P.length - 1]]) { const u = F.along(p); if (F.off(p) < wallT(w) / 2 + 0.05 && u > 0.5 && u < F.L - 0.5) out.push([u - wallT(o) / 2, u + wallT(o) / 2]); } } return out; };
@@ -91,7 +91,7 @@ export function openElevation(app, wallId, sel = null) {
     let from = H; for (const u of shownUp()) {
       g.fillStyle = 'rgba(17,18,17,.2)'; g.fillRect(x0, Z(u.z0), x1 - x0, Z(from) - Z(u.z0)); g.strokeStyle = '#8a8b86'; g.lineWidth = 1; g.strokeRect(x0, Z(u.z0), x1 - x0, Z(from) - Z(u.z0));
       for (const q of u.spans) { const [m, n] = ux(q); g.strokeRect(m, Z(u.z1), n - m, Z(u.z0) - Z(u.z1)); } for (const q of u.opens) { g.beginPath(); path(q); g.stroke(); }
-      text(u.name, x0 - 6, (Z(u.z0) + Z(u.z1)) / 2, { c: '#6b6c67', al: 'right', bg: false }); from = u.z1; }
+      text(`${u.name} floor, ${fmtIn(u.z0)} up`, x1 + 8, Z(u.z0), { c: '#6b6c67', al: 'left', bg: false }); text(`top of wall, ${fmtIn(u.z1)} up`, x1 + 8, Z(u.z1), { c: '#6b6c67', al: 'left', bg: false }); from = u.z1; }
     for (const o of list) { if (o.fill !== 'none' && !o.door) { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); } g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = !o.door && inWay(o, list, T), bad = c && inBad(c); g.strokeStyle = bad ? '#c8402f' : mine ? '#1f6feb' : kin ? '#7fabf0' : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; g.stroke(); if (o.door) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
     g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); g.lineWidth = 2; line(Math.min(x0 - 40, 12), Z(0), Math.max(x1 + 40, V.w - 12), Z(0));
     // walls that meet this one half way: dashed
@@ -99,7 +99,7 @@ export function openElevation(app, wallId, sel = null) {
     for (const o of Object.values(s.walls)) if (o.id !== w.id) { const P = centerline(o); for (const p of [P[0], P[P.length - 1]]) { const u = F.along(p); if (F.off(p) < wallT(w) / 2 + 0.05 && u > 0.5 && u < L - 0.5) for (const e of [-1, 1]) line(X(u + (e * wallT(o)) / 2), Z(0), X(u + (e * wallT(o)) / 2), Z(H)); } }
     g.setLineDash([]);
     text(both((L + rc[0] + rc[1]) * CELL_IN), (x0 + x1) / 2, Z(0) + 38, { c: '#6b6c67' }); line(x0, Z(0) + 30, x1, Z(0) + 30); for (const x of [x0, x1]) line(x, Z(0) + 26, x, Z(0) + 34);
-    text(both(H), x0 - 8 > 70 ? x0 - 42 : 44, Z(H) - 12, { c: '#6b6c67' });
+    if (!floors()) text(both(H), x0 - 8 > 70 ? x0 - 42 : 44, Z(H) - 12, { c: '#6b6c67' });
     const o = drag?.make || list.find((q) => q.id === me && !q.door); if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = '#1f6feb'; g.lineWidth = 2; g.stroke(); }
     if (o) marks(o, list);
     for (const h of hits) if (hover === h.key && !h.dim) { g.strokeStyle = '#1f6feb'; g.lineWidth = 2; g.beginPath(); g.arc(h.at[0], h.at[1], 9, 0, 7); g.stroke(); }
