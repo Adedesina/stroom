@@ -2292,6 +2292,23 @@ def el15(app):
     return abs(a0 - a1 - want) < .02 and abs(a2 - a0) < 1e-6, f'floor {a0:.3f} cells, with the glass {a0 - a1:.3f} less, by hand {want:.3f}; with no glass {a2:.3f}', app.shot('EL15_floor_at_glass')
 
 
+
+@test('EL16', 'Change one arch between columns, then put a column before it and take it away', 'The change stays with the arch that was changed; the others keep to the rule')
+def el16(app):
+    P = [40, 70, 100, 130, 160]; pier = lambda i, x: {'t': 'addWall', 'id': i, 'x1': x - 2.5, 'y1': 59.4, 'x2': x + 2.5, 'y2': 59.4, 'thick': 30}
+    app.reset(hall() + [pier(f'c{i}', x) for i, x in enumerate(P)], scale=4, ox=300, oy=250); tall(app); elev(app, 55, 60); evarch(app); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250)
+    b, g = evc(app), ground(app); W = wins(app); mine = next(o for o in W if abs(o['s'] + o['width'] / 2 - 115) < .01); k = app.ev("(() => { const t = document.querySelector('#evC').getBoundingClientRect(); return t.width; })()")
+    for x in range(int(b['x']) + 80, int(b['x'] + b['width']) - 80, 12):      # click along the wall until that arch is the one picked
+        app.p.mouse.click(x, g - 12); app.p.wait_for_timeout(40)
+        if app.sel() == [mine['id']]: break
+    app.p.check('#evOnly'); app.p.fill('[data-f=width]', '2m'); app.p.press('[data-f=width]', 'Enter'); app.p.wait_for_timeout(200)
+    odd = lambda: [round(o['s'] + o['width'] / 2, 2) for o in wins(app) if abs(o['width'] * .1524 - 2) < .001]; n = lambda: len(wins(app)); a0, n0 = odd(), n()
+    app.ev("(__rg.commit({ t: 'addWall', id: 'new', x1: 52.5, y1: 59.4, x2: 57.5, y2: 59.4, thick: 30, carry: false }), 0)"); app.p.wait_for_timeout(250); a1, n1 = odd(), n()
+    app.ev("(__rg.commit({ t: 'delWall', id: 'new' }), 0)"); app.p.wait_for_timeout(250); a2, n2 = odd(), n()
+    app.ev("(__rg.commit({ t: 'editWall', id: 'c1', set: { x1: 70.5, x2: 75.5 }, carry: false }), 0)"); app.p.wait_for_timeout(250); a3 = odd()
+    return a0 == a1 == a2 == a3 == [115.0] and n1 == n0 - 1 and n2 == n0, f'the narrow one stands at {a0}, with a column more at {a1} ({n0} to {n1} arches), without it at {a2} ({n2}), and with a column moved at {a3}', app.shot('EL16_keeps_its_own')
+
+
 def main():
     want = sys.argv[1:]
     port = free_port()

@@ -7,6 +7,7 @@
 //   gap    the clear gap to keep (cells), when gap is locked
 //   between  so many in each clear space between the columns and walls that stand there (openings.js, bays), instead of one even spacing.
 //          A space too narrow for them is left empty. n, ends, lock and gap then say nothing
+//   place  { index: [x, y, s] }, between only: where each one stands, so that it keeps its number (and what is its own) when a column comes or goes
 //   own    { index: { width, sill, head, shape, fill, glaze, ds, gone } }: what one opening has of its own. ds: cells off its place
 // The openings themselves are ordinary ones in state.wins, each with row and i. Nothing here knows Sediment, or arches.
 import { frame, bays } from './openings.js';
@@ -33,17 +34,33 @@ export function solveRow(r, L, spaces = []) {
 // every number of openings that fits, with its gap: what the editor shows as small pictures
 export const rowOptions = (r, L) => options({ length: runOf(r, L), width: r.width, ends: r.ends || 'half' });
 
+// Which number each opening of a 'between' row has. As many as before: the same ones, in order. More or fewer: each keeps the number of the one
+// that stood there, and a new one gets a new number. Back to even spacing: numbered from the start again, each with what was its own.
+function numbers(r, F, a) {
+  const mid = a.at.map((x) => { const u = r.a + x + a.width / 2; return [...F.at(u).p.map(r6), r6(u)]; }), old = Object.entries(r.place || {}).map(([i, p]) => [+i, p]).sort((p, q) => p[1][2] - q[1][2]);
+  if (!r.between) { if (r.place) { if (r.own) { const own = {}; old.forEach(([i], k) => { if (r.own[i]) own[k] = r.own[i]; }); r.own = own; } delete r.place; } return mid.map((_, i) => i); }
+  const got = new Array(mid.length).fill(null);
+  if (old.length === mid.length) old.forEach(([i], k) => (got[k] = i));
+  else {
+    const near = old.flatMap(([i, p]) => mid.map((m, k) => [Math.hypot(p[0] - m[0], p[1] - m[1]), i, k])).filter((x) => x[0] < a.width).sort((p, q) => p[0] - q[0]), used = new Set();
+    for (const [, i, k] of near) if (got[k] == null && !used.has(i)) { got[k] = i; used.add(i); }
+    let next = Math.max(-1, ...old.map(([i]) => i), ...Object.keys(r.own || {}).map(Number)) + 1; got.forEach((i, k) => { if (i == null) got[k] = next++; });
+    for (const i of Object.keys(r.own || {})) if (!got.includes(+i)) delete r.own[i];
+  }
+  r.place = Object.fromEntries(got.map((i, k) => [i, mid[k]])); return got;
+}
 export function settleRows(s) {
   for (const r of Object.values(s.rows)) {
     const w = s.walls[r.wall]; if (!w) { dropRow(s, r.id, true); continue; }
     const a = solveRow(r, frame(w).L, r.between ? bays(s, r.wall) : []); if (a.clash) continue;      // it can't be kept: the openings stay where they were, and the editor says why
-    for (const o of Object.values(s.wins)) if (o.row === r.id && o.i >= a.n) delete s.wins[o.id];
-    for (let i = 0; i < a.n; i++) {
+    const num = numbers(r, frame(w), a);
+    for (const o of Object.values(s.wins)) if (o.row === r.id && !num.includes(o.i)) delete s.wins[o.id];
+    for (const [k, i] of num.entries()) {
       const id = `${r.id}-${i}`, own = r.own?.[i] || {}, was = s.wins[id]; if (own.gone) { if (was?.row === r.id) delete s.wins[id]; continue; }
-      const width = own.width ?? a.width, o = { id, wall: r.wall, s: r6(r.a + a.at[i] + (a.width - width) / 2 + (own.ds || 0)), width: r6(width), row: r.id, i };
+      const width = own.width ?? a.width, o = { id, wall: r.wall, s: r6(r.a + a.at[k] + (a.width - width) / 2 + (own.ds || 0)), width: r6(width), row: r.id, i };
       for (const k of LOOK) { const v = own[k] !== undefined ? own[k] : r[k]; if (v != null) o[k] = structuredClone(v); }
       if (o.shape && own.shape === undefined) o.shape = fitShape(o.shape, r.width, width);
-      for (const k of ['lock', 'hide']) if (was?.[k]) o[k] = was[k];
+      for (const q of ['lock', 'hide']) if (was?.[q]) o[q] = was[q];
       s.wins[id] = o;
     }
   }
