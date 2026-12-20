@@ -3,7 +3,7 @@
 // It edits nothing itself: every change is an op handed to the app (commit), and while something is dragged or pointed at, the same op is
 // only tried (preview), so plan and 3D show it on the real building. x runs along the wall in cells, z is inches above the floor.
 // Every drag has a field or a button that does the same.
-import { frame, standing, bays, doorIn, FRAME } from './openings.js';
+import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
 import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
 import { solveRow, rowOptions, locksOf, fitShape } from './rows.js';
@@ -87,13 +87,24 @@ export function openElevation(app, wallId, sel = null) {
     const rc = reach(), a = X(-rc[0]), b = X(L + rc[1]), x0 = Math.min(a, b), x1 = Math.max(a, b);
     const list = opens(s), me = app.sel(), T = tees(s), ux = ([p, q]) => { const m = X(p <= 0.05 ? p - rc[0] : p), n = X(q >= L - 0.05 ? q + rc[1] : q); return [Math.min(m, n), Math.max(m, n)]; };
     g.fillStyle = '#dddbd5'; g.fillRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); g.fillStyle = '#e7e5e0'; for (const u of shownUp()) for (const q of u.spans) { const [m, n] = ux(q); g.fillRect(m, Z(u.z1), n - m, Z(u.z0) - Z(u.z1)); }
-    g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; for (const o of [...list, ...shownUp().flatMap((u) => u.opens)]) { g.beginPath(); path(o); g.fill(); } g.globalCompositeOperation = 'source-over';
+    // Each opening is drawn as a hole only where it is really cut, storey by storey: on this level as the plan, 3D and IFC cut it (openings.js,
+    // 'valid'); in a wall above, unless a wall meeting that one has its centre line inside it (the same rule, through.js). Where it is not cut,
+    // the wall stays solid and the opening is drawn as what was meant: hatched, dashed, still there to select, change or delete.
+    const ups = shownUp(), rule = (o, tees) => !tees.some(([a, b]) => { const c = (a + b) / 2; return o.s < c - 1e-6 && o.s + o.width > c + 1e-6; });
+    const here = (o) => { const q = o.door === true ? s.doors[o.id] : s.wins[o.id], k = q && openingGeom(s, q, o.door === true ? 'door' : 'window'); return !k || k.valid; };
+    const bands = (o, from = -1) => { const z = [-1e4, ...ups.map((u) => u.z0), 1e5]; return z.slice(0, -1).map((lo, i) => ({ lo, hi: z[i + 1], ok: i === 0 ? here(o) : rule(o, ups[i - 1].tees) })).filter((b, i) => i > from && b.hi > (o.sill ?? 0) + 0.05 && b.lo < o.head - 0.05); };
+    const clipTo = (b, fn) => { g.save(); g.beginPath(); g.rect(x0 - 50, Z(b.hi), x1 - x0 + 100, Z(b.lo) - Z(b.hi)); g.clip(); fn(); g.restore(); };
+    const drawn = [...list.map((o) => ({ o, B: bands(o) })), ...ups.flatMap((u, i) => u.opens.map((o) => ({ o, B: bands(o, i).filter((b, k) => k === 0) })))];
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; for (const { o, B } of drawn) for (const b of B) if (b.ok) clipTo(b, () => { g.beginPath(); path(o); g.fill(); }); g.globalCompositeOperation = 'source-over';
+    const shut = new Map(drawn.filter((d) => d.B.some((b) => !b.ok)).map((d) => [d.o.id, d.B])); cv.dataset.cut = JSON.stringify(drawn.filter((d) => list.includes(d.o)).map((d) => [d.o.id, d.B.map((b) => b.ok)]));
     // the walls above, the openings already in them, and the floors between: drawn to see, not to edit here
     let from = H; for (const u of shownUp()) {
       g.fillStyle = 'rgba(17,18,17,.2)'; g.fillRect(x0, Z(u.z0), x1 - x0, Z(from) - Z(u.z0)); g.strokeStyle = '#8a8b86'; g.lineWidth = 1; g.strokeRect(x0, Z(u.z0), x1 - x0, Z(from) - Z(u.z0));
       for (const q of u.spans) { const [m, n] = ux(q); g.strokeRect(m, Z(u.z1), n - m, Z(u.z0) - Z(u.z1)); } for (const q of u.opens) { g.beginPath(); path(q); g.stroke(); }
       text(`${short(u.name)} floor, ${fmtIn(u.z0)} up`, x1 + 8, Z(u.z0), { c: '#6b6c67', al: 'left', bg: false }); text(`top of wall, ${fmtIn(u.z1)} up`, x1 + 8, Z(u.z1), { c: '#6b6c67', al: 'left', bg: false }); from = u.z1; }
-    for (const o of list) { if (o.fill !== 'none' && o.door !== true) { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); } g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = c && inBad(c); g.strokeStyle = bad ? '#c8402f' : mine ? '#1f6feb' : kin ? '#7fabf0' : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; g.stroke(); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
+    // red only where it is not cut, or for what else is wrong: a wall it only touches does not stop the cut
+    for (const o of list) { const B = shut.get(o.id); if (o.fill !== 'none' && o.door !== true) for (const b of B || [{ lo: -1e4, hi: 1e5, ok: true }]) if (b.ok) clipTo(b, () => { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); }); if (B) for (const b of B) if (!b.ok) clipTo(b, () => { g.beginPath(); path(o); g.save(); g.clip(); g.fillStyle = 'rgba(200,64,47,.08)'; g.fillRect(x0, Z(b.hi), x1 - x0, Z(b.lo) - Z(b.hi)); g.strokeStyle = 'rgba(200,64,47,.45)'; g.lineWidth = 1; for (let x = x0 - (Z(b.lo) - Z(b.hi)); x < x1; x += 7) line(x, Z(b.lo), x + (Z(b.lo) - Z(b.hi)), Z(b.hi)); g.restore(); });
+      g.setLineDash(B && B.some((b) => !b.ok) ? [5, 3] : []); g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = !!B?.some((b) => !b.ok) || c && inBad({ ...c, walls: 0 }); g.strokeStyle = bad ? '#c8402f' : mine ? '#1f6feb' : kin ? '#7fabf0' : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; g.stroke(); g.setLineDash([]); if (B?.some((b) => !b.ok)) text('not cut', X(o.s + o.width / 2), Z(Math.max(o.sill ?? 0, Math.min(...B.filter((b) => !b.ok).map((b) => Math.max(b.lo, o.sill ?? 0)))) + 14), { c: '#c8402f', size: 10 }); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
     g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); g.lineWidth = 2; line(Math.min(x0 - 40, 12), Z(0), Math.max(x1 + 40, V.w - 12), Z(0));
     // walls that meet this one half way: dashed
     g.lineWidth = 1; g.setLineDash([4, 4]); g.strokeStyle = '#8a8b86'; for (const q of T) for (const u of q.slice(0, 2)) line(X(u), Z(0), X(u), Z(H));

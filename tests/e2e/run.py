@@ -2355,6 +2355,23 @@ def el20(app):
 
 
 
+@test('EL21', 'The elevation shows a hole only where the wall is cut', 'An opening a wall runs across is drawn hatched over solid wall and stays selectable, in a try and once kept; with the wall gone it is a hole again')
+def el21(app):
+    L = 30 / .1524; app.reset(hall() + [{'t': 'addWall', 'id': 'x', 'x1': L / 4, 'y1': 0, 'x2': L / 4, 'y2': 60, 'thick': 8}], scale=4, ox=300, oy=250); tall(app)      # test data: a wall at a quarter of the hall, through the 2nd of 6
+    elev(app); evarch(app)
+    drawn = lambda: app.ev("JSON.parse(document.querySelector('#evC').dataset.cut || '[]')"); cut = lambda: app.ev("Object.fromEntries((__rg.preview ? __rg.preview.A : __rg.A).wins.filter(w => !w.virtual).map(w => [w.id, w.valid]))")
+    same = lambda: bool(drawn()) and all(all(b) == cut().get(i, True) for i, b in drawn())
+    app.p.hover('[data-n="6"]'); app.p.wait_for_timeout(400); s1 = same() and app.ev('!!__rg.preview'); n1 = sum(not all(b) for _, b in drawn())
+    app.p.click('[data-n="6"]'); app.p.mouse.move(5, 5); app.p.wait_for_timeout(400); d2 = drawn(); s2 = same(); shut = [i for i, b in d2 if not all(b)]
+    at = app.ev("(() => { const c = document.querySelector('#evC'), x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data, r = c.getBoundingClientRect(), k = c.width / r.width; for (let j = c.height - 1; j >= 0; j--) for (let i = 0; i < c.width; i++) { const p = (j * c.width + i) * 4; if (Math.abs(d[p] - 200) < 12 && Math.abs(d[p + 1] - 64) < 12 && Math.abs(d[p + 2] - 47) < 12 && d[p + 3] > 240) return [r.left + i / k, r.top + j / k - 30]; } return null; })()")
+    app.key('Escape'); app.p.wait_for_timeout(150)
+    if at: app.p.mouse.click(*at); app.p.wait_for_timeout(300)
+    picked = len(shut) == 1 and app.ev('__rg.ui.sel') == shut[0]; shot = app.shot('EL21_not_cut')
+    app.ev("(__rg.commit({t: 'delWall', id: 'x'}), 0)"); app.p.wait_for_timeout(500); d3 = drawn(); s3 = same() and len(d3) == 6 and all(all(b) for _, b in d3)
+    ok = s1 and n1 == 1 and s2 and len(d2) == 6 and len(shut) == 1 and picked and s3
+    return ok, f'trying 6: drawing matches the cut {s1}, {n1} not drawn as a hole; kept: matches {s2}, not a hole {shut}; clicked in the drawing and selected {picked}; wall taken away: 6 holes again, matches {s3}', shot
+
+
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')
 def el18(app):
     app.reset([{'t': 'addWall', 'id': 'top', 'x1': 20, 'y1': 20, 'x2': 80, 'y2': 20, 'thick': 8}], scale=12, ox=250, oy=100); out = []

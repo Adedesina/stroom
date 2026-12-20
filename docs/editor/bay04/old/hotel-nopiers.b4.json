@@ -1,0 +1,94 @@
+{
+ "name": "hotel-nopiers",
+ "from": 10,
+ "to": 8,
+ "1 before": {
+  "from": "state",
+  "openings": 10,
+  "cut here (plan, 3D, IFC)": 10,
+  "holes drawn, most in a row of pixels": 10,
+  "holes drawn, lower half": 10,
+  "holes drawn, upper half": 8,
+  "renderer says": null,
+  "cut on Level 2 (plan, 3D, IFC)": 10,
+  "openings from Level 1 on Level 2": 10
+ },
+ "2 pointing (preview)": {
+  "from": "preview",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 8,
+  "holes drawn, lower half": 8,
+  "holes drawn, upper half": 8,
+  "renderer says": null
+ },
+ "3 Esc, pointer still": {
+  "from": "state",
+  "openings": 10,
+  "cut here (plan, 3D, IFC)": 10,
+  "holes drawn, most in a row of pixels": 10,
+  "holes drawn, lower half": 10,
+  "holes drawn, upper half": 8,
+  "renderer says": null
+ },
+ "4 kept": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 7,
+  "holes drawn, lower half": 7,
+  "holes drawn, upper half": 6,
+  "renderer says": null,
+  "cut on Level 2 (plan, 3D, IFC)": 8,
+  "openings from Level 1 on Level 2": 8
+ },
+ "5 later edit: width 9'": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 8,
+  "holes drawn, lower half": 8,
+  "holes drawn, upper half": 7,
+  "renderer says": null
+ },
+ "6 undo the later edit": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 7,
+  "holes drawn, lower half": 7,
+  "holes drawn, upper half": 6,
+  "renderer says": null
+ },
+ "7 undo": {
+  "from": "state",
+  "openings": 10,
+  "cut here (plan, 3D, IFC)": 10,
+  "holes drawn, most in a row of pixels": 10,
+  "holes drawn, lower half": 10,
+  "holes drawn, upper half": 8,
+  "renderer says": null
+ },
+ "8 redo": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 7,
+  "holes drawn, lower half": 7,
+  "holes drawn, upper half": 6,
+  "renderer says": null
+ },
+ "9 reopened": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 7,
+  "holes drawn, lower half": 7,
+  "holes drawn, upper half": 6,
+  "renderer says": null,
+  "cut on Level 2 (plan, 3D, IFC)": 8,
+  "openings from Level 1 on Level 2": 8
+ },
+ "errors": [],
+ "blocked": []
+}

@@ -1,0 +1,188 @@
+Browser suite (network outside this computer blocked): 148 PASS / 150
+FAIL TF04 Load a large lot
+     error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+--
+FAIL TF05 Click corners while looking at a whole 20 acre lot
+     error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+PASS EL03 Change the number with the wheel, and get out with Esc
+     two notches try 8; Esc: as before True; one notch and 1.5 s rest keeps nothing True; Enter keeps 7, undo exact True; Esc in a half made pull leaves nothing True; then closes True
+--
+PASS EL19 An entrance whose opening a wall runs across is no way in
+     [front doors, entrances that open, rooms with no way in, shut entrances]: before [1, 1, 0, 0], wall whose face only reaches into the opening [1, 1, 1, 0], wall across the opening [0, 0, 2, 1], after undo [1, 1, 0, 0]; door kept True; a wall face in the door itself: ['A wall stands in a door: 66 of 72 in left']
+PASS EL20 Esc with the pointer resting on a number
+     tried True; Esc with the pointer still: gone and nothing kept True, still gone 0.9 s later True; a real move tries again True; a wheel try True goes when the pointer leaves, nothing kept True
+PASS EL21 The elevation shows a hole only where the wall is cut
+     trying 6: drawing matches the cut True, 1 not drawn as a hole; kept: matches True, not a hole ['r2g8cvk-1']; clicked in the drawing and selected True; wall taken away: 6 holes again, matches True
+EL21 on the old code fails: the elevation records nothing and drew every opening as a hole
+
+Unit pages:
+tests.html PASS 45 FAIL 0
+tests-walls.html PASS 164 FAIL 0
+tests-site.html PASS 47 FAIL 0
+
+== BAY-04 stage by stage
+== hotel-piers old 10->8  errors [] blocked []
+   1 before                   openings 10  cut 10  holes drawn  8  renderer L1 None  L2 cut 10 renderer L2 None
+   2 pointing (preview)       openings  8  cut  0  holes drawn  6  renderer L1 None  
+   3 Esc, pointer still       openings 10  cut 10  holes drawn  8  renderer L1 None  
+   4 kept                     openings  8  cut  0  holes drawn  6  renderer L1 None  L2 cut 0 renderer L2 None
+   5 later edit: width 9'     openings  8  cut  4  holes drawn  8  renderer L1 None  
+   6 undo the later edit      openings  8  cut  0  holes drawn  6  renderer L1 None  
+   7 undo                     openings 10  cut 10  holes drawn  8  renderer L1 None  
+   8 redo                     openings  8  cut  0  holes drawn  6  renderer L1 None  
+   9 reopened                 openings  8  cut  0  holes drawn  6  renderer L1 None  L2 cut 0 renderer L2 None
+== hotel-piers new 10->8  errors [] blocked []
+   1 before                   openings 10  cut 10  holes drawn  8  renderer L1 10  L2 cut 10 renderer L2 10
+   2 pointing (preview)       openings  8  cut  0  holes drawn  0  renderer L1 0  
+   3 Esc, pointer still       openings 10  cut 10  holes drawn  8  renderer L1 10  
+   4 kept                     openings  8  cut  0  holes drawn  0  renderer L1 0  L2 cut 0 renderer L2 0
+   5 later edit: width 9'     openings  8  cut  4  holes drawn  4  renderer L1 4  
+   6 undo the later edit      openings  8  cut  0  holes drawn  0  renderer L1 0  
+   7 undo                     openings 10  cut 10  holes drawn  8  renderer L1 10  
+   8 redo                     openings  8  cut  0  holes drawn  0  renderer L1 0  
+   9 reopened                 openings  8  cut  0  holes drawn  0  renderer L1 0  L2 cut 0 renderer L2 0
+== hotel-nopiers old 10->8  errors [] blocked []
+   1 before                   openings 10  cut 10  holes drawn 10  renderer L1 None  L2 cut 10 renderer L2 None
+   2 pointing (preview)       openings  8  cut  6  holes drawn  8  renderer L1 None  
+   3 Esc, pointer still       openings 10  cut 10  holes drawn 10  renderer L1 None  
+   4 kept                     openings  8  cut  6  holes drawn  7  renderer L1 None  L2 cut 8 renderer L2 None
+   5 later edit: width 9'     openings  8  cut  6  holes drawn  8  renderer L1 None  
+   6 undo the later edit      openings  8  cut  6  holes drawn  7  renderer L1 None  
+   7 undo                     openings 10  cut 10  holes drawn 10  renderer L1 None  
+   8 redo                     openings  8  cut  6  holes drawn  7  renderer L1 None  
+   9 reopened                 openings  8  cut  6  holes drawn  7  renderer L1 None  L2 cut 8 renderer L2 None
+== hotel-nopiers new 10->8  errors [] blocked []
+   1 before                   openings 10  cut 10  holes drawn 10  renderer L1 10  L2 cut 10 renderer L2 10
+   2 pointing (preview)       openings  8  cut  6  holes drawn  6  renderer L1 6  
+   3 Esc, pointer still       openings 10  cut 10  holes drawn 10  renderer L1 10  
+   4 kept                     openings  8  cut  6  holes drawn  6  renderer L1 6  L2 cut 8 renderer L2 8
+   5 later edit: width 9'     openings  8  cut  6  holes drawn  6  renderer L1 6  
+   6 undo the later edit      openings  8  cut  6  holes drawn  6  renderer L1 6  
+   7 undo                     openings 10  cut 10  holes drawn 10  renderer L1 10  
+   8 redo                     openings  8  cut  6  holes drawn  6  renderer L1 6  
+   9 reopened                 openings  8  cut  6  holes drawn  6  renderer L1 6  L2 cut 8 renderer L2 8
+== rooms old 4->5  errors [] blocked []
+   1 before                   openings  4  cut  4  holes drawn  4  renderer L1 None  
+   2 pointing (preview)       openings  5  cut  4  holes drawn  5  renderer L1 None  
+   3 Esc, pointer still       openings  4  cut  4  holes drawn  4  renderer L1 None  
+   4 kept                     openings  5  cut  4  holes drawn  5  renderer L1 None  
+   5 later edit: width 6'     openings  5  cut  4  holes drawn  5  renderer L1 None  
+   6 undo the later edit      openings  5  cut  4  holes drawn  5  renderer L1 None  
+   7 undo                     openings  4  cut  4  holes drawn  4  renderer L1 None  
+   8 redo                     openings  5  cut  4  holes drawn  5  renderer L1 None  
+   9 reopened                 openings  5  cut  4  holes drawn  5  renderer L1 None  
+== rooms new 4->5  errors [] blocked []
+   1 before                   openings  4  cut  4  holes drawn  4  renderer L1 4  
+   2 pointing (preview)       openings  5  cut  4  holes drawn  4  renderer L1 4  
+   3 Esc, pointer still       openings  4  cut  4  holes drawn  4  renderer L1 4  
+   4 kept                     openings  5  cut  4  holes drawn  4  renderer L1 4  
+   5 later edit: width 6'     openings  5  cut  4  holes drawn  4  renderer L1 4  
+   6 undo the later edit      openings  5  cut  4  holes drawn  4  renderer L1 4  
+   7 undo                     openings  4  cut  4  holes drawn  4  renderer L1 4  
+   8 redo                     openings  5  cut  4  holes drawn  4  renderer L1 4  
+   9 reopened                 openings  5  cut  4  holes drawn  4  renderer L1 4  
+== clear old 4->5  errors [] blocked []
+   1 before                   openings  4  cut  4  holes drawn  4  renderer L1 None  
+   2 pointing (preview)       openings  5  cut  5  holes drawn  5  renderer L1 None  
+   3 Esc, pointer still       openings  4  cut  4  holes drawn  4  renderer L1 None  
+   4 kept                     openings  5  cut  5  holes drawn  5  renderer L1 None  
+   5 later edit: width 6'     openings  5  cut  5  holes drawn  5  renderer L1 None  
+   6 undo the later edit      openings  5  cut  5  holes drawn  5  renderer L1 None  
+   7 undo                     openings  4  cut  4  holes drawn  4  renderer L1 None  
+   8 redo                     openings  5  cut  5  holes drawn  5  renderer L1 None  
+   9 reopened                 openings  5  cut  5  holes drawn  5  renderer L1 None  
+== clear new 4->5  errors [] blocked []
+   1 before                   openings  4  cut  4  holes drawn  4  renderer L1 4  
+   2 pointing (preview)       openings  5  cut  5  holes drawn  5  renderer L1 5  
+   3 Esc, pointer still       openings  4  cut  4  holes drawn  4  renderer L1 4  
+   4 kept                     openings  5  cut  5  holes drawn  5  renderer L1 5  
+   5 later edit: width 6'     openings  5  cut  5  holes drawn  5  renderer L1 5  
+   6 undo the later edit      openings  5  cut  5  holes drawn  5  renderer L1 5  
+   7 undo                     openings  4  cut  4  holes drawn  4  renderer L1 4  
+   8 redo                     openings  5  cut  5  holes drawn  5  renderer L1 5  
+   9 reopened                 openings  5  cut  5  holes drawn  5  renderer L1 5  
+
+== IFC from the reopened file, Level 1
+old hotel-piers IfcWindow 10 IfcOpeningElement 26 IfcDoor 12
+old hotel-nopiers IfcWindow 16 IfcOpeningElement 32 IfcDoor 12
+old rooms IfcWindow 4 IfcOpeningElement 4 IfcDoor 0
+old clear IfcWindow 5 IfcOpeningElement 5 IfcDoor 0
+new hotel-piers IfcWindow 10 IfcOpeningElement 26 IfcDoor 12
+new hotel-nopiers IfcWindow 16 IfcOpeningElement 32 IfcDoor 12
+new rooms IfcWindow 4 IfcOpeningElement 4 IfcDoor 0
+new clear IfcWindow 5 IfcOpeningElement 5 IfcDoor 0
+
+== BAY-03 benchmark on this code
+== hotel-piers new 10->8  start steps [[120, 120], [89, 89]]
+   1 point, Esc, pointer still    shown [8, 10]  kept/changed False  writes 0  steps [[120, 120], [89, 89]]  still shown after None
+   2 wheel, then nothing          shown [8, 10]  kept/changed False  writes 0  steps [[120, 120], [89, 89]]  still shown after [8, 10]
+   3 wheel, Esc, pointer still    shown [8, 10]  kept/changed False  writes 0  steps [[120, 120], [89, 89]]  still shown after None
+   4 rapid wheel                  shown [8, 10]  kept/changed False  writes 0  steps [[120, 120], [89, 89]]  still shown after [8, 10]
+   5 wheel, Enter                 rows [8, 10] writes 2 steps [[121, 121], [89, 89]]  undo {'rows': [10, 10], 'doc is the start': True}  redo {'rows': [8, 10], 'same as confirmed': True}  reopened True
+   click = wheel+Enter True {'rows': True, 'wins': True, 'doors': True, 'cut': True, 'inside': True, 'red': True} errors [] blocked []
+== rooms old 4->5  start steps [[6, 6]]
+--
+== rooms new 4->5  start steps [[6, 6]]
+   1 point, Esc, pointer still    shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after None
+   2 wheel, then nothing          shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after [5]
+   3 wheel, Esc, pointer still    shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after None
+   4 rapid wheel                  shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after [5]
+   5 wheel, Enter                 rows [5] writes 2 steps [[7, 7]]  undo {'rows': [4], 'doc is the start': True}  redo {'rows': [5], 'same as confirmed': True}  reopened True
+   click = wheel+Enter True {'rows': True, 'wins': True, 'doors': True, 'cut': True, 'inside': True, 'red': True} errors [] blocked []
+== clear old 4->5  start steps [[6, 6]]
+--
+== clear new 4->5  start steps [[6, 6]]
+   1 point, Esc, pointer still    shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after None
+   2 wheel, then nothing          shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after [5]
+   3 wheel, Esc, pointer still    shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after None
+   4 rapid wheel                  shown [5]  kept/changed False  writes 0  steps [[6, 6]]  still shown after [5]
+   5 wheel, Enter                 rows [5] writes 2 steps [[7, 7]]  undo {'rows': [4], 'doc is the start': True}  redo {'rows': [5], 'same as confirmed': True}  reopened True
+   click = wheel+Enter True {'rows': True, 'wins': True, 'doors': True, 'cut': True, 'inside': True, 'red': True} errors [] blocked []
+
+== BAY-02 benchmark on this code
+== e-rooms new  4->5
+  before L1 cuts .... | entrances 1:open | doors 0 | marks 3: Hall 1 has no way in; Hall 3 has no way in; Hall 4 has no way in
+  after  L1 cuts .xxx. | entrances 1:SHUT | doors 0 | marks 8: A window runs across a wall or past the end of its own: it is not cut; An entrance stands in an opening that is not cut: there is no way through it; Hall 1: no door to the outside yet; Hall 2: no door to the outside yet; Hall 3: no door to the outside yet; Hall 4: no door to the outside yet
+  undo True redo True reopen True undo after reopen True put back True offered again True errors [] blocked []
+== e-clear old  4->5
+  before L1 cuts .... | entrances 1:open | doors 0 | marks 0: 
+  after  L1 cuts ..... | entrances 1:open | doors 0 | marks 0: 
+--
+== e-clear new  4->5
+  before L1 cuts .... | entrances 1:open | doors 0 | marks 0: 
+  after  L1 cuts ..... | entrances 1:open | doors 0 | marks 0: 
+  undo True redo True reopen True undo after reopen True put back True offered again True errors [] blocked []
+== e-partial old  4->3
+  before L1 cuts x..x | entrances 1:open | doors 0 | marks 5: A window runs across a wall or past the end of its own: it is not cut; Hall 1 has no way in; Hall 3 has no way in; Hall 4 has no way in
+  after  L1 cuts xxx | entrances 1:SHUT | doors 0 | marks 7: A window runs across a wall or past the end of its own: it is not cut; Hall 1: no door to the outside yet; Hall 2: no door to the outside yet; Hall 3: no door to the outside yet; Hall 4: no door to the outside yet
+--
+== e-partial new  4->3
+  before L1 cuts x..x | entrances 1:open | doors 0 | marks 5: A window runs across a wall or past the end of its own: it is not cut; Hall 1 has no way in; Hall 3 has no way in; Hall 4 has no way in
+  after  L1 cuts xxx | entrances 1:SHUT | doors 0 | marks 8: A window runs across a wall or past the end of its own: it is not cut; An entrance stands in an opening that is not cut: there is no way through it; Hall 1: no door to the outside yet; Hall 2: no door to the outside yet; Hall 3: no door to the outside yet; Hall 4: no door to the outside yet
+  undo True redo True reopen True undo after reopen True put back not offered: the old number does not fit the changed row offered again False errors [] blocked []
+== e-second old  4->5
+  before L1 cuts .... | entrances 1:open | doors 1 | marks 3: Hall 1 has no way in; Hall 3 has no way in; Hall 4 has no way in
+  after  L1 cuts .xxx. | entrances 1:open | doors 1 | marks 6: A window runs across a wall or past the end of its own: it is not cut; Hall 1 has no way in; Hall 3 has no way in; Hall 4 has no way in
+--
+== e-second new  4->5
+  before L1 cuts .... | entrances 1:open | doors 1 | marks 3: Hall 1 has no way in; Hall 3 has no way in; Hall 4 has no way in
+  after  L1 cuts .xxx. | entrances 1:SHUT | doors 1 | marks 7: A window runs across a wall or past the end of its own: it is not cut; An entrance stands in an opening that is not cut: there is no way through it; Hall 1 has no way in; Hall 3 has no way in; Hall 4 has no way in
+  undo True redo True reopen True undo after reopen True put back True offered again True errors [] blocked []
+== hotel-piers old  10->8
+  before L1 cuts .................... | entrances 4:open 5:open | doors 12 | marks 0: 
+  before L2 cuts - | entrances - | doors 10 | marks 0: 
+--
+== hotel-piers new  10->8
+  before L1 cuts .................... | entrances 4:open 5:open | doors 12 | marks 0: 
+  before L2 cuts - | entrances - | doors 10 | marks 0: 
+  after  L1 cuts ..........xxxxxxxx | entrances 4:SHUT 5:SHUT | doors 12 | marks 10: A window runs across a wall or past the end of its own: it is not cut; An entrance stands in an opening that is not cut: there is no way through it
+  after  L2 cuts - | entrances - | doors 10 | marks 8: A tall opening from Level 1 meets a wall that crosses it here: this wall is not cut
+  undo True redo True reopen True undo after reopen True put back True offered again True errors [] blocked []
+== hotel-nopiers old  10->8
+--
+== hotel-nopiers new  10->8
+  before L1 cuts .................... | entrances 4:open 5:open | doors 12 | marks 0: 
+  before L2 cuts - | entrances - | doors 10 | marks 0: 
+  after  L1 cuts ............x..x.. | entrances 4:open 5:SHUT | doors 12 | marks 3: A window runs across a wall or past the end of its own: it is not cut; An entrance stands in an opening that is not cut: there is no way through it
+  after  L2 cuts - | entrances - | doors 10 | marks 0: 
+  undo True redo True reopen True undo after reopen True put back True offered again True errors [] blocked []

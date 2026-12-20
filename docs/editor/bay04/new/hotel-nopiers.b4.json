@@ -1,0 +1,649 @@
+{
+ "name": "hotel-nopiers",
+ "from": 10,
+ "to": 8,
+ "1 before": {
+  "from": "state",
+  "openings": 10,
+  "cut here (plan, 3D, IFC)": 10,
+  "holes drawn, most in a row of pixels": 10,
+  "holes drawn, lower half": 10,
+  "holes drawn, upper half": 8,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-8",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-9",
+    [
+     true,
+     true
+    ]
+   ]
+  ],
+  "cut on Level 2 (plan, 3D, IFC)": 10,
+  "openings from Level 1 on Level 2": 10
+ },
+ "2 pointing (preview)": {
+  "from": "preview",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 6,
+  "holes drawn, lower half": 6,
+  "holes drawn, upper half": 6,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ]
+  ]
+ },
+ "3 Esc, pointer still": {
+  "from": "state",
+  "openings": 10,
+  "cut here (plan, 3D, IFC)": 10,
+  "holes drawn, most in a row of pixels": 10,
+  "holes drawn, lower half": 10,
+  "holes drawn, upper half": 8,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-8",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-9",
+    [
+     true,
+     true
+    ]
+   ]
+  ]
+ },
+ "4 kept": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 6,
+  "holes drawn, lower half": 6,
+  "holes drawn, upper half": 5,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ]
+  ],
+  "cut on Level 2 (plan, 3D, IFC)": 8,
+  "openings from Level 1 on Level 2": 8
+ },
+ "5 later edit: width 9'": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 6,
+  "holes drawn, lower half": 6,
+  "holes drawn, upper half": 5,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ]
+  ]
+ },
+ "6 undo the later edit": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 6,
+  "holes drawn, lower half": 6,
+  "holes drawn, upper half": 5,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ]
+  ]
+ },
+ "7 undo": {
+  "from": "state",
+  "openings": 10,
+  "cut here (plan, 3D, IFC)": 10,
+  "holes drawn, most in a row of pixels": 10,
+  "holes drawn, lower half": 10,
+  "holes drawn, upper half": 8,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-8",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-9",
+    [
+     true,
+     true
+    ]
+   ]
+  ]
+ },
+ "8 redo": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 6,
+  "holes drawn, lower half": 6,
+  "holes drawn, upper half": 5,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ]
+  ]
+ },
+ "9 reopened": {
+  "from": "state",
+  "openings": 8,
+  "cut here (plan, 3D, IFC)": 6,
+  "holes drawn, most in a row of pixels": 6,
+  "holes drawn, lower half": 6,
+  "holes drawn, upper half": 5,
+  "renderer says": [
+   [
+    "rzn5rx0-0",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-1",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-2",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-3",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-5",
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "rzn5rx0-7",
+    [
+     true,
+     true
+    ]
+   ]
+  ],
+  "cut on Level 2 (plan, 3D, IFC)": 8,
+  "openings from Level 1 on Level 2": 8
+ },
+ "errors": [],
+ "blocked": []
+}

@@ -1,0 +1,88 @@
+{
+ "name": "rooms",
+ "from": 4,
+ "to": 5,
+ "1 before": {
+  "from": "state",
+  "openings": 4,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 4,
+  "holes drawn, lower half": 3,
+  "holes drawn, upper half": 4,
+  "renderer says": null
+ },
+ "2 pointing (preview)": {
+  "from": "preview",
+  "openings": 5,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 5,
+  "holes drawn, lower half": 4,
+  "holes drawn, upper half": 5,
+  "renderer says": null
+ },
+ "3 Esc, pointer still": {
+  "from": "state",
+  "openings": 4,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 4,
+  "holes drawn, lower half": 3,
+  "holes drawn, upper half": 4,
+  "renderer says": null
+ },
+ "4 kept": {
+  "from": "state",
+  "openings": 5,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 5,
+  "holes drawn, lower half": 4,
+  "holes drawn, upper half": 5,
+  "renderer says": null
+ },
+ "5 later edit: width 6'": {
+  "from": "state",
+  "openings": 5,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 5,
+  "holes drawn, lower half": 4,
+  "holes drawn, upper half": 5,
+  "renderer says": null
+ },
+ "6 undo the later edit": {
+  "from": "state",
+  "openings": 5,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 5,
+  "holes drawn, lower half": 4,
+  "holes drawn, upper half": 5,
+  "renderer says": null
+ },
+ "7 undo": {
+  "from": "state",
+  "openings": 4,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 4,
+  "holes drawn, lower half": 3,
+  "holes drawn, upper half": 4,
+  "renderer says": null
+ },
+ "8 redo": {
+  "from": "state",
+  "openings": 5,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 5,
+  "holes drawn, lower half": 4,
+  "holes drawn, upper half": 5,
+  "renderer says": null
+ },
+ "9 reopened": {
+  "from": "state",
+  "openings": 5,
+  "cut here (plan, 3D, IFC)": 4,
+  "holes drawn, most in a row of pixels": 5,
+  "holes drawn, lower half": 4,
+  "holes drawn, upper half": 5,
+  "renderer says": null
+ },
+ "errors": [],
+ "blocked": []
+}
