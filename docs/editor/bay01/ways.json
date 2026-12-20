@@ -1,0 +1,98 @@
+{
+ "Esc with the pointer left on the number": [
+  [
+   "pointing at 5",
+   {
+    "saved": false,
+    "preview": 5,
+    "elevation open": 1,
+    "selected": "rzpmmo7-1"
+   }
+  ],
+  [
+   "Esc 1, pointer still there",
+   {
+    "saved": false,
+    "preview": 5,
+    "elevation open": 1,
+    "selected": "rzpmmo7-1"
+   }
+  ],
+  [
+   "Esc 2, pointer still there",
+   {
+    "saved": false,
+    "preview": 5,
+    "elevation open": 1,
+    "selected": "rzpmmo7-1"
+   }
+  ],
+  [
+   "Esc 3, pointer still there",
+   {
+    "saved": false,
+    "preview": 5,
+    "elevation open": 1,
+    "selected": "rzpmmo7-1"
+   }
+  ],
+  [
+   "pointer moved off",
+   {
+    "saved": false,
+    "preview": false,
+    "elevation open": 1,
+    "selected": "rzpmmo7-1"
+   }
+  ]
+ ],
+ "pressed, then let go off the number": {
+  "saved": false,
+  "preview": false,
+  "elevation open": 1,
+  "selected": "rzpmmo7-1"
+ },
+ "own size on the last one, 4 -> 3, undo": {
+  "own before": {
+   "3": {
+    "width": 16
+   }
+  },
+  "own kept in the row at 3": {
+   "3": {
+    "width": 16
+   }
+  },
+  "openings at 3": 3,
+  "same as before": true
+ },
+ "own size on the last one, 4 -> 3, number put back": {
+  "own before": {
+   "3": {
+    "width": 16
+   }
+  },
+  "own kept in the row at 3": {
+   "3": {
+    "width": 16
+   }
+  },
+  "openings at 3": 3,
+  "same as before": true
+ },
+ "own size on the last one, 4 -> 3, saved and reopened, then number put back": {
+  "own before": {
+   "3": {
+    "width": 16
+   }
+  },
+  "own kept in the row at 3": {
+   "3": {
+    "width": 16
+   }
+  },
+  "openings at 3": 3,
+  "same as before": true
+ },
+ "page loaded again, no file saved": true
+}

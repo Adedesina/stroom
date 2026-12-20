@@ -1,0 +1,45 @@
+{
+ "4 in the row": {
+  "cut": {
+   "0": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "doors": [
+   [
+    "1",
+    true
+   ]
+  ],
+  "red": [
+   "Hall 1 has no way in",
+   "Hall 3 has no way in",
+   "Hall 4 has no way in"
+  ]
+ },
+ "5 in the row": {
+  "cut": {
+   "0": true,
+   "1": false,
+   "2": false,
+   "3": false,
+   "4": true
+  },
+  "doors": [
+   [
+    "1",
+    true
+   ]
+  ],
+  "red": [
+   "Hall 1 has no way in",
+   "Hall 3 has no way in",
+   "Hall 4 has no way in",
+   "A window runs across a wall or past the end of its own: it is not cut",
+   "A window runs across a wall or past the end of its own: it is not cut",
+   "A window runs across a wall or past the end of its own: it is not cut"
+  ]
+ },
+ "IFC window": "IN THE FILE\n7 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n3 doors or windowsdoes not fit on its wall\n4 roomsnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 windowsa plain pane: no frame\n7 solid wallsone layer, material \"Unspecified\": Stroom h"
+}
