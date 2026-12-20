@@ -141,15 +141,15 @@ export function standing(s, wallId) {
     for (const p of ends) { const u = F.along(p); if (F.off(p) < t / 2 + 0.05 && u > -0.5 && u < L + 0.5) r = r ? [Math.min(r[0], u - h), Math.max(r[1], u + h)] : [u - h, u + h]; }
     if (!isCurved(w) && !isCurved(o)) { const c = covers(F, t, w, o); if (c && Math.abs(cross(norm(sub(P[1], P[0])), F.at(0).t)) < 0.05) r = c; else if (c && !r) r = c; }
     if (!r || r[1] < GEO_EPS || r[0] > L - GEO_EPS) continue;
-    out.push([r[0], r[1], ends.some((p) => dist(p, F.at(0).p) < 0.05 || dist(p, F.at(L).p) < 0.05)]);
+    out.push([r[0], r[1], ends.some((p) => dist(p, F.at(0).p) < 0.05 || dist(p, F.at(L).p) < 0.05), o.id]);
   }
   return out.sort((a, b) => a[0] - b[0]);
 }
-// the clear spaces between them: [from, to] pairs
+// the clear spaces between them: [from, to, what stands before, what stands after] (ids, or '' at a free end)
 export function bays(s, wallId) {
-  const w = s.walls[wallId]; if (!w) return []; const L = frame(w).L, out = []; let at = 0;
-  for (const [a, b] of standing(s, wallId)) { if (a - at > GEO_EPS) out.push([at, a]); at = Math.max(at, b); }
-  if (L - at > GEO_EPS) out.push([at, L]); return out;
+  const w = s.walls[wallId]; if (!w) return []; const L = frame(w).L, out = []; let at = 0, by = '';
+  for (const [a, b, , id] of standing(s, wallId)) { if (a - at > GEO_EPS) out.push([at, a, by, id]); if (b > at) { at = b; by = id; } }
+  if (L - at > GEO_EPS) out.push([at, L, by, '']); return out;
 }
 export function faces(s, wallId) {
   const w = s.walls[wallId]; if (!w) return null;

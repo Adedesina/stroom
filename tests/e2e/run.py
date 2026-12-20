@@ -2306,7 +2306,12 @@ def el16(app):
     app.ev("(__rg.commit({ t: 'addWall', id: 'new', x1: 52.5, y1: 59.4, x2: 57.5, y2: 59.4, thick: 30, carry: false }), 0)"); app.p.wait_for_timeout(250); a1, n1 = odd(), n()
     app.ev("(__rg.commit({ t: 'delWall', id: 'new' }), 0)"); app.p.wait_for_timeout(250); a2, n2 = odd(), n()
     app.ev("(__rg.commit({ t: 'editWall', id: 'c1', set: { x1: 70.5, x2: 75.5 }, carry: false }), 0)"); app.p.wait_for_timeout(250); a3 = odd()
-    return a0 == a1 == a2 == a3 == [115.0] and n1 == n0 - 1 and n2 == n0, f'the narrow one stands at {a0}, with a column more at {a1} ({n0} to {n1} arches), without it at {a2} ({n2}), and with a column moved at {a3}', app.shot('EL16_keeps_its_own')
+    # two changed ones, side by side: columns shift under both while a space further on is lost. Both keep their own
+    two = app.ev('''(async () => { const { applyOp } = await import('/src/model.js'), s = structuredClone(__rg.state), r = Object.values(s.rows)[0], w = r.width, near = Object.values(s.wins).filter(o => o.row).sort((p, q) => p.s - q.s), [p, q] = near.slice(1, 3);
+      applyOp(s, { t: 'setWin', id: p.id, set: { head: 111 } }); applyOp(s, { t: 'setWin', id: q.id, set: { head: 122 } });
+      const c = Object.values(s.walls).filter(x => /^c/.test(x.id)), ops = c.slice(0, 3).map(x => ({ t: 'editWall', id: x.id, set: { x1: x.x1 + w * .8, x2: x.x2 + w * .8 }, carry: false })); applyOp(s, { t: 'batch', ops });
+      return [s.wins[p.id]?.head, s.wins[q.id]?.head, s.wins[p.id]?.s < s.wins[q.id]?.s]; })()''')
+    return a0 == a1 == a2 == a3 == [115.0] and n1 == n0 - 1 and n2 == n0 and two == [111, 122, True], f'the narrow one stands at {a0}, with a column more at {a1} ({n0} to {n1} arches), without it at {a2} ({n2}), and with a column moved at {a3}; two changed side by side: {two}', app.shot('EL16_keeps_its_own')
 
 
 def main():
