@@ -5,7 +5,7 @@ import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
-import { openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath } from './openings.js';
+import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, inPoly } from './stairs.js';
@@ -393,6 +393,13 @@ export function analyze(s, opts = {}) {
   for (const rm of rooms) {
     rm.doorCount = adj[rm.id].size + (open ? front.filter((f) => f.room === rm.id).length : rm.id === entryRoom ? 1 : 0);
     if (!linked.has(rm.id) && rm.area >= 4 && !rm.open && rm.tag !== 'Shaft') add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length && !opts.upper ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
+  }
+
+  // ---- a wall standing in a door: measured over whole footprints, because 'valid' only asks whether a centreline crosses it ----
+  for (const g of doors) {
+    const d = !g.entry && g.kind === 'door' && s.doors[g.id], c = d && doorClear(s, d); if (!c || !c.by.length || (d.width - c.clear) * CELL_IN <= RULES.doorWall.value) continue;
+    const left = g.valid ? Math.round(c.clear * CELL_IN) : 0;      // a door that is not valid is not cut at all
+    add({ key: `door:${g.id}:wall`, level: left < 1 ? 'hard' : 'soft', rule: 'doorWall', msg: left < 1 ? 'A wall stands in a door: no way through' : `A wall stands in a door: ${left} of ${Math.round(d.width * CELL_IN)} in left`, at: { x: g.mid[0], y: g.mid[1] }, door: g.id });
   }
 
   // ---- rooms with no floor (open to below): nothing stands there, and no door may lead into the drop ----

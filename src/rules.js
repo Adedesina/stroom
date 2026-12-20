@@ -29,6 +29,7 @@ export const RULES = {
   roomDoor:     { text: 'Every room needs a way in', source: 'Physical', status: 'physical' },
   lotLine:      { text: 'The building stays on its own lot', source: 'Lot line from the county parcel map (GIS, not a survey)', status: 'property line' },
   doorSwing:    { text: 'Door swing must stay clear', source: 'Physical', status: 'physical' },
+  doorWall:     { value: 3, text: 'No wall stands in a door (up to 3 in beside a jamb is let pass)', source: 'Physical; the 3 in is Stroom\'s own', status: 'physical' },
   overlap:      { text: 'Furniture cannot overlap walls or other furniture', source: 'Physical', status: 'physical' },
 
   body:         r({ value: 24, text: 'Adult walking width', source: 'Anthropometric planning guidance' }),
@@ -74,7 +75,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'roomDoor', 'openEdge', 'lotLine', 'stairUp'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'roomDoor', 'openEdge', 'lotLine', 'stairUp'];
 const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 

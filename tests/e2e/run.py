@@ -2069,6 +2069,27 @@ def cr12(app):
     return ok and all(abs(x - 914.4) < .2 for v in wide.values() for x in v) and back and re == got and ids == ids2, f'doors land at {got} mm from the wall start (the column reaches 381; on the last wall it starts at 4267.2 and the door is 914.4 wide); clear in plan and 3D {wide}; undo {back}, reopened the same {re == got}, ids kept {ids == ids2}', shot
 
 
+def pier_plan():
+    """test data. One wall with a pier that stands 2 cells to one side of it and fills most of its thickness; and, turned by 3-4-5, a room corner wall with a mirrored pier and a side wall"""
+    T = lambda a, o: (34 + a * .8 - o * .6, 12 + a * .6 + o * .8); L = lambda i, p, q, t: {'t': 'addWall', 'id': i, 'x1': p[0], 'y1': p[1], 'x2': q[0], 'y2': q[1], 'thick': t}
+    D = lambda i, w, s: {'t': 'addDoor', 'id': i, 'wall': w, 's': s, 'width': 6, 'swing': 1, 'hinge': 0}
+    return [L('w', (0, 10), (30, 10), 8), L('pier', (12, 12), (17, 12), 30), D('d_a', 'w', 20), L('v', T(0, 0), T(34, 0), 8), L('pier2', T(6, -2), T(11, -2), 30), L('side', T(22, 0), T(22, 12), 6), D('d_b', 'v', 12), D('d_c', 'v', 25)]
+
+
+@test('CK04', 'A door where a pier stands to one side of the wall', 'It goes where it is dropped, and the geometry list says a wall stands in it; moved clear, or only touching, nothing is said; nothing is moved or refused')
+def ck04(app):
+    flags = lambda: app.ev("__rg.A.checks.filter(c => c.rule === 'doorWall').map(c => [c.door, c.kind, c.level, c.msg])"); S = lambda k='d_a': app.state()['doors'][k]['s']; T = lambda a: (34 + a * .8, 12 + a * .6)
+    app.reset(pier_plan(), scale=11, ox=370, oy=150); ids = app.ev("[Object.keys(__rg.state.walls), Object.keys(__rg.state.doors)]"); clear0 = flags(); start = app.ev("JSON.stringify(__rg.state)")
+    app.drag((23, 10), (14.1, 10)); app.key('Escape'); a, sa = flags(), S(); row = app.ev("document.querySelector('.issues')?.innerText || ''"); wide = app.ev(CLEAR)['a']      # into the pier
+    app.drag(T(15), T(8.5)); app.key('Escape'); b, sb = flags(), S('d_b'); shot = app.shot('CK04_pier_in_door'); wide2 = app.ev(CLEAR)['b']; f = app.ev("JSON.stringify({ project: __rg.project })"); full = app.ev("JSON.stringify(__rg.state)")
+    app.reset([]); app.p.set_input_files('#file', {'name': 'p.json', 'mimeType': 'application/json', 'buffer': f.encode()}); app.p.wait_for_timeout(900); re = flags() == b and app.ev("JSON.stringify([__rg.state.walls, __rg.state.doors])") == json.dumps([json.loads(full)['walls'], json.loads(full)['doors']], separators=(',', ':')) and app.ev("[Object.keys(__rg.state.walls), Object.keys(__rg.state.doors)]") == ids
+    app.reset(pier_plan(), scale=11, ox=370, oy=150); app.drag((23, 10), (14.1, 10)); app.key('Escape'); on = len(flags()); app.key('Meta+z'); undo = flags() == [] and app.ev("JSON.stringify(__rg.state)") == start; app.key('Meta+Shift+z'); redo = len(flags()) == on == 1
+    app.drag((14.3, 10), (20.5, 10)); app.key('Escape'); out, so = flags(), S()      # just clear of the pier, which ends at 17
+    ok = clear0 == [] and abs(sa - 11.1) < .35 and len(a) == 1 and a[0][:3] == ['d_a', 'geometry', 'soft'] and 'A wall stands in a door' in row and abs(wide[0] - wide[1]) < .2 and f"{round(wide[0] / 25.4)} of 36 in" in a[0][3]
+    ok2 = abs(sb - 5.5) < .5 and sorted(x[0] for x in b) == ['d_a', 'd_b'] and f"{round(wide2[0] / 25.4)} of 36 in" in (b[-1][3] if b else '') and 17 <= so <= 18 and out == []
+    return ok and ok2 and re and undo and redo, f'clear: {clear0}; dropped at {sa:.2f} cells: {a[0][3] if a else None} ({wide[0]} mm in plan and 3D); turned and mirrored, at {sb:.2f}: {[x[3] for x in b if x[0] == "d_b"]} ({wide2[0]} mm); moved to {so:.2f}, just past the pier: {out}; undo {undo}, redo {redo}, reopened the same {re}', shot
+
+
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')
 def x02(app):
     ops = []

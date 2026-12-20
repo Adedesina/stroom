@@ -93,17 +93,41 @@ export function buried(s, w) {
   return Object.values(s.walls).filter((o) => o.id !== w.id && !isCurved(o) && wallHs(s, o) <= h && [[o.x1, o.y1], [o.x2, o.y2]].every((p) => F.off(p) + wallT(o) / 2 <= t + GEO_EPS)
     && Math.max(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) > GEO_EPS && Math.min(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) < F.L - GEO_EPS);
 }
-// The stretch of this straight wall that another wall's drawn outline (no reach past its own ends) covers, [from, to], or null. A curved one goes piece by piece.
-function covers(F, t, w, o) {
-  const u = F.at(0).t, n = F.at(0).n, A = F.at(0).p, hw = wallT(o) / 2, k = t / 2 - GEO_EPS, P = centerline(o); let lo = Infinity, hi = -Infinity;
+// The stretches of this straight wall that another wall's drawn outline (no reach past its own ends) covers: [from, to] pairs, one for each straight piece of it.
+function coverRuns(F, t, o, P = centerline(o)) {
+  const u = F.at(0).t, n = F.at(0).n, A = F.at(0).p, hw = wallT(o) / 2, k = t / 2 - GEO_EPS, out = [];
   for (let i = 1; i < P.length; i++) {
     const a = P[i - 1], b = P[i]; if (dist(a, b) < GEO_EPS) continue;
     const m = mul(left(norm(sub(b, a))), hw);
     let R = [add(a, m), add(b, m), sub(b, m), sub(a, m)].map((p) => { const d = sub(p, A); return [dot(d, u), dot(d, n)]; });      // its corners: along this wall, and off it
     for (const g of [1, -1]) R = R.flatMap((p, j) => { const q = R[(j + 1) % R.length], x = k - g * p[1], y = k - g * q[1], at = x * y < 0 ? [[p[0] + (q[0] - p[0]) * x / (x - y), p[1] + (q[1] - p[1]) * x / (x - y)]] : []; return x >= 0 ? [p, ...at] : at; });      // only the part within this wall's faces
-    for (const p of R) { lo = Math.min(lo, p[0]); hi = Math.max(hi, p[0]); }
+    if (R.length) { const x = R.map((p) => p[0]), lo = Math.min(...x), hi = Math.max(...x); if (hi > lo) out.push([lo, hi]); }
   }
-  return hi > lo ? [lo, hi] : null;
+  return out;
+}
+// the same as one stretch, end to end, or null
+function covers(F, t, w, o) { const r = coverRuns(F, t, o); return r.length ? [Math.min(...r.map((x) => x[0])), Math.max(...r.map((x) => x[1]))] : null; }
+// How wide a door really is: the widest stretch of it where no other wall stands anywhere in its own wall's thickness, and which walls stand there.
+// It looks at whole footprints, not at centrelines, and only tells: it never moves, trims or refuses anything. null in a curved wall (not measured).
+export function doorClear(s, d) {
+  const w = s.walls[d.wall]; if (!w || d.s == null || isCurved(w)) return null;
+  const F = frame(w), t = wallT(w), m = F.at(d.s + d.width / 2).p, hidden = new Set(buried(s, w).map((o) => o.id)), runs = [], by = new Set();
+  for (const o of [...shellWalls(s.shell), ...Object.values(s.walls)]) {
+    if (o.id === w.id || hidden.has(o.id)) continue;
+    const r = d.width / 2 + t + wallT(o) * 2; let P = isCurved(o) ? centerline(o) : [[o.x1, o.y1], [o.x2, o.y2]];
+    if (P.every((p) => p[0] > m[0] + r) || P.every((p) => p[0] < m[0] - r) || P.every((p) => p[1] > m[1] + r) || P.every((p) => p[1] < m[1] - r)) continue;
+    // a wall that ends in this one, or crosses it, is built half its thickness past its end, through to the far face (walls.js does the same); one in line with it is not
+    const n = P.length - 1, u = F.at(0).t, d0 = norm(sub(P[0], P[1])), d1 = norm(sub(P[n], P[n - 1])), meets = [P[0], P[n]].some((p) => { const a = F.along(p); return F.off(p) <= t / 2 + JOIN_EPS && a > JOIN_EPS && a < F.L - JOIN_EPS; })
+      || P.some((p, i) => {      // a crossing counts where walls.js makes it a join: no end of either wall is near it
+        const q = P[i + 1], A = F.at(0).p, off = (v) => dot(sub(v, A), F.at(0).n); if (!q || off(p) * off(q) >= 0) return false;
+        const x = add(p, mul(sub(q, p), off(p) / (off(p) - off(q)))), a = dot(sub(x, A), u);
+        return a > 0 && a < F.L && [P[0], P[n], A, F.at(F.L).p].every((e) => dist(e, x) >= Math.max(t, wallT(o)));
+      });
+    if (meets && (n > 1 || Math.abs(cross(d0, u)) >= 0.05)) { const h = wallT(o) / 2; P = [add(P[0], mul(d0, h)), ...P, add(P[n], mul(d1, h))]; }
+    for (const [a, b] of coverRuns(F, t, o, P)) { const x = [Math.max(0, a - d.s), Math.min(d.width, b - d.s)]; if (x[1] - x[0] > GEO_EPS) { runs.push(x); by.add(o.id); } }
+  }
+  let at = 0, clear = 0; for (const [a, b] of runs.sort((p, q) => p[0] - q[0])) { clear = Math.max(clear, a - at); at = Math.max(at, b); }
+  return { clear: Math.max(clear, d.width - at), by: [...by] };
 }
 export function faces(s, wallId) {
   const w = s.walls[wallId]; if (!w) return null;
