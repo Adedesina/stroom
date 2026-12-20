@@ -93,9 +93,21 @@ export function buried(s, w) {
   return Object.values(s.walls).filter((o) => o.id !== w.id && !isCurved(o) && wallHs(s, o) <= h && [[o.x1, o.y1], [o.x2, o.y2]].every((p) => F.off(p) + wallT(o) / 2 <= t + GEO_EPS)
     && Math.max(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) > GEO_EPS && Math.min(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) < F.L - GEO_EPS);
 }
+// The stretch of this straight wall that another wall's drawn outline (no reach past its own ends) covers, [from, to], or null. A curved one goes piece by piece.
+function covers(F, t, w, o) {
+  const u = F.at(0).t, n = F.at(0).n, A = F.at(0).p, hw = wallT(o) / 2, k = t / 2 - GEO_EPS, P = centerline(o); let lo = Infinity, hi = -Infinity;
+  for (let i = 1; i < P.length; i++) {
+    const a = P[i - 1], b = P[i]; if (dist(a, b) < GEO_EPS) continue;
+    const m = mul(left(norm(sub(b, a))), hw);
+    let R = [add(a, m), add(b, m), sub(b, m), sub(a, m)].map((p) => { const d = sub(p, A); return [dot(d, u), dot(d, n)]; });      // its corners: along this wall, and off it
+    for (const g of [1, -1]) R = R.flatMap((p, j) => { const q = R[(j + 1) % R.length], x = k - g * p[1], y = k - g * q[1], at = x * y < 0 ? [[p[0] + (q[0] - p[0]) * x / (x - y), p[1] + (q[1] - p[1]) * x / (x - y)]] : []; return x >= 0 ? [p, ...at] : at; });      // only the part within this wall's faces
+    for (const p of R) { lo = Math.min(lo, p[0]); hi = Math.max(hi, p[0]); }
+  }
+  return hi > lo ? [lo, hi] : null;
+}
 export function faces(s, wallId) {
   const w = s.walls[wallId]; if (!w) return null;
-  const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], body = [], inside = new Set(buried(s, w).map((o) => o.id));
+  const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], near = [0, 0], body = [], inside = new Set(buried(s, w).map((o) => o.id));
   const others = [...shellWalls(s.shell), ...Object.values(s.walls)].filter((o) => o.id !== wallId && !inside.has(o.id));
   const half = (o, dirO, sAt) => { const tg = F.at(Math.max(0, Math.min(L, sAt))).t, sin = Math.abs(cross(norm(dirO), tg)); return Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)); };
   // a wall that runs on from this one's end, smoothly or nearly (a straight into its curve), stands in nobody's way:
@@ -109,7 +121,7 @@ export function faces(s, wallId) {
       if (F.off(p) > t / 2 + JOIN_EPS) continue;
       const sa = F.along(p); if (sa < -JOIN_EPS || sa > L + JOIN_EPS) continue;
       const dirO = FO.at(e ? FO.L : 0).t, hw = half(o, dirO, sa);
-      if (sa < JOIN_EPS || sa > L - JOIN_EPS) { const z = sa < JOIN_EPS ? 0 : 1; ends[z] = Math.max(ends[z], runsOn(o, e ? [-dirO[0], -dirO[1]] : dirO, z) ?? hw); }
+      if (sa < JOIN_EPS || sa > L - JOIN_EPS) { const z = sa < JOIN_EPS ? 0 : 1; const v = runsOn(o, e ? [-dirO[0], -dirO[1]] : dirO, z) ?? hw; ends[z] = Math.max(ends[z], v); near[z] = Math.max(near[z], v); }
       else if (!o.bulge && !o.via && !w.bulge && !w.via && Math.abs(cross(norm(dirO), F.at(sa).t)) < 0.05) body.push(curveOn(F, P, e, (t + wallT(o)) / 2, sa, 0, 1e9));      // a wall in line with this one: just its own length
       else if (o.bulge || o.via) body.push(curveOn(F, P, e, (t + wallT(o)) / 2, sa, wallT(o) / 2));
       else body.push([sa - hw, sa + hw]);
@@ -119,23 +131,33 @@ export function faces(s, wallId) {
       const p = e ? F.at(L).p : F.at(0).p, c = closest(P, p);
       if (c.d > wallT(o) / 2 + JOIN_EPS) continue;
       const so = FO.along(p), oe = so < JOIN_EPS ? 0 : so > FO.L - JOIN_EPS ? 1 : -1;
-      if (oe >= 0) { const d0 = FO.at(oe ? FO.L : 0).t, on = runsOn(o, oe ? [-d0[0], -d0[1]] : d0, e); if (on != null) { ends[e] = Math.max(ends[e], on); continue; } }
+      if (oe >= 0) { const d0 = FO.at(oe ? FO.L : 0).t, on = runsOn(o, oe ? [-d0[0], -d0[1]] : d0, e); if (on != null) { ends[e] = Math.max(ends[e], on); near[e] = Math.max(near[e], on); continue; } }
       const dirO = FO.at(Math.max(0, Math.min(FO.L, FO.along(p)))).t, sin = Math.abs(cross(dirO, F.at(e ? L : 0).t));
-      ends[e] = Math.max(ends[e], Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)));
+      // This takes the wall to end on the other's centreline, and keeps back far too much where a thick column stands along the wall. 'near' is the same
+      // end, but between two straight walls no further than the other's drawn outline really goes.
+      const est = Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)), c2 = isCurved(w) || isCurved(o) ? null : covers(F, t, w, o) || [e ? L : 0, e ? L : 0];
+      ends[e] = Math.max(ends[e], est); near[e] = Math.max(near[e], c2 ? Math.min(est, Math.max(0, e ? L - c2[0] : c2[1])) : est);
     }
   }
-  return { F, L, ends, body: body.sort((a, b) => a[0] - b[0]) };
+  // what the estimate kept back for nothing: free again, except where any other wall stands (a third one it happened to hide)
+  const taken = near.some((v, e) => v < ends[e] - GEO_EPS) ? others.map((o) => covers(F, t, w, o)).filter(Boolean) : null;
+  return { F, L, ends, near, taken, body: body.sort((a, b) => a[0] - b[0]) };
 }
 // The free stretches of a wall, face to face: [a, b] pairs (cells along the wall).
-export function stretches(s, wallId, skip = null) {
+// asDrawn: the older rule, kept for the glass of glass and curtain walls, so that no saved drawing changes by itself.
+export function stretches(s, wallId, skip = null, asDrawn = false) {
   const fc = faces(s, wallId); if (!fc) return [];
-  const blocks = [...fc.body];
-  for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null) blocks.push([o.s, o.s + o.width]);
-  blocks.sort((a, b) => a[0] - b[0]);
-  const out = []; let cur = fc.ends[0];
-  for (const [a, b] of blocks) { if (a > cur) out.push([cur, a]); cur = Math.max(cur, b); }
-  if (fc.L - fc.ends[1] > cur) out.push([cur, fc.L - fc.ends[1]]);
-  return out.filter(([a, b]) => b - a > GEO_EPS);
+  const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null) held.push([o.s, o.s + o.width]);
+  const runs = (ends, more) => {
+    const blocks = [...fc.body, ...held, ...more].sort((a, b) => a[0] - b[0]), out = []; let cur = ends[0];
+    for (const [a, b] of blocks) { if (a > cur) out.push([cur, a]); cur = Math.max(cur, b); }
+    if (fc.L - ends[1] > cur) out.push([cur, fc.L - ends[1]]);
+    return out.filter(([a, b]) => b - a > GEO_EPS);
+  };
+  const was = runs(fc.ends, []); if (asDrawn || !fc.taken) return was;
+  // never less than before: what was free stays free, and what was kept back for nothing joins it
+  const out = []; for (const [a, b] of [...was, ...runs(fc.near, fc.taken).map(([a, b]) => [a, Math.min(b, fc.L - fc.near[1])]).filter(([a, b]) => b - a > GEO_EPS)].sort((p, q) => p[0] - q[0])) { const z = out[out.length - 1]; if (z && a <= z[1] + GEO_EPS) z[1] = Math.max(z[1], b); else out.push([a, b]); }
+  return out;
 }
 // Place an opening of a given width so its middle is as near sc as the wall allows.
 // Snaps: to the middle of its free stretch (within tol), else to 2 in steps measured from the face before it.

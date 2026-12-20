@@ -10,7 +10,8 @@
 - Fixed: where the ends of a wall and a curve of the same thickness overlapped a little, a thin gap showed between them. They now meet in one joint.
 - Fixed: where two walls overlapped and each stopped at the other, the shared piece was cut out of both and left a hole. It showed at thick columns standing on thin walls, at walls drawn over each other and at corners drawn slightly past each other. One wall now always keeps the piece: the thicker one, or the older of two alike. Nothing you drew is changed.
 - Fixed: a door near a thick column drawn in line with its wall was narrowed in the plan and in 3D, although the column did not reach it. A column that really stands in a door still takes what it covers.
-- 6 new browser tests.
+- Fixed: where a thick column stood at the start of a wall, or to one side of its end, a door or window could not be put in the free wall beside it: up to 1.4 m was kept back for nothing. It now stops at the column itself.
+- 7 new browser tests.
 
 ## v0.16 · 2026-12-19 · you draw, code is advice
 - Building code, accessibility and clearance checks are off until you turn them on, with one switch in the panel. Stroom remembers your choice.

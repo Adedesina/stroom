@@ -42,7 +42,7 @@ export function glazing(s) {
   for (const w of Object.values(s.walls)) {
     if (w.kind !== 'glass' && w.kind !== 'curtain') continue;
     const gl = w.glass || {}, curtain = w.kind === 'curtain', F = frame(w);
-    for (const [a, b] of stretches(s, w.id)) {
+    for (const [a, b] of stretches(s, w.id, null, true)) {
       const o = { id: `gl:${w.id}:${Math.round(a * 1000)}`, wall: w.id, s: a, width: b - a, sill: 0, head: wallHs(s, w), glaze: gl.glaze || 'curved' };
       const g = winGeom(s, o); if (!g) continue;
       g.virtual = true; g.host = w.id; g.kindOf = w.kind;

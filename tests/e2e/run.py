@@ -2052,6 +2052,23 @@ def cr11(app):
     return first and x != 25.5 and near_(moved['far'], want) and moved['in'] == a['in'] and back and again == a and ids2 == ids, f'clear width in plan and 3D of a 914.4 mm door: {a}; column pushed to {x - 24:+.2f} cells from the jamb: {moved["far"]} (it covers all but {want}); undo puts all back: {back}; after save and reopen the same: {again == a}, ids the same: {ids2 == ids}', shot
 
 
+@test('CR12', 'Drag a door up to a column that stands at the start of its wall', 'It goes where the pointer asks while the wall is free, stops at the column, never inside it; undo, save and reopen agree')
+def cr12(app):
+    # test data: columns 30 in thick. On three walls the column stands on the wall's start and reaches 2.5 cells along it; on the last it stands at the wall's end, its own line 2 cells to one side, and reaches 2 cells
+    J = 1 / 3; ops = []      # J: the 2 in kept beside a door
+    for i, n in enumerate(('clear', 'touch', 'in')): y = 10 + i * 14; ops += [{'t': 'addWall', 'id': 'w_' + n, 'x1': 0, 'y1': y, 'x2': 30, 'y2': y, 'thick': 8}, {'t': 'addWall', 'id': 'c_' + n, 'x1': -2.5, 'y1': y, 'x2': 2.5, 'y2': y, 'thick': 30}, {'t': 'addDoor', 'id': 'd_' + n, 'wall': 'w_' + n, 's': 18, 'width': 6, 'swing': 1, 'hinge': 0}]
+    ops += [{'t': 'addWall', 'id': 'w_side', 'x1': 44, 'y1': 10, 'x2': 74, 'y2': 10, 'thick': 8}, {'t': 'addWall', 'id': 'c_side', 'x1': 72, 'y1': 12, 'x2': 77, 'y2': 12, 'thick': 30}, {'t': 'addDoor', 'id': 'd_side', 'wall': 'w_side', 's': 6, 'width': 6, 'swing': 1, 'hinge': 0}]
+    app.reset(ops, scale=9, ox=380, oy=120); ids = app.ev("[Object.keys(__rg.state.walls), Object.keys(__rg.state.doors)]"); start = app.ev("JSON.stringify(__rg.state)"); S = lambda k: app.state()['doors'][k]['s']
+    for k, y, frm, to in (('clear', 10, 21, 8), ('touch', 24, 21, 2.5 + J + 3), ('in', 38, 21, 2), ('side', 10, 53, 72)): app.drag((frm, y), (to, y)); app.key('Escape')
+    got = {k: round(S('d_' + k) * 152.4, 1) for k in ('clear', 'touch', 'in', 'side')}; want = {'clear': 5 * 152.4, 'touch': (2.5 + J) * 152.4, 'in': (2.5 + J) * 152.4, 'side': (28 - J - 6) * 152.4}
+    ok = all(abs(got[k] - want[k]) < 26 for k in want) and got['touch'] >= 431.7 and got['in'] >= 431.7 and got['side'] <= want['side'] + .1      # the pointer lands within a pixel, and a door steps by 1 or 2 in
+    wide = app.ev(CLEAR); shot = app.shot('CR12_door_to_column'); end = app.ev("JSON.stringify(__rg.state)"); f = app.ev("JSON.stringify({ project: __rg.project })")
+    for _ in range(4): app.key('Meta+z')
+    back = app.ev("JSON.stringify(__rg.state)") == start
+    app.reset([]); app.p.set_input_files('#file', {'name': 'doors.json', 'mimeType': 'application/json', 'buffer': f.encode()}); app.p.wait_for_timeout(900); re = {k: round(S('d_' + k) * 152.4, 1) for k in got}; ids2 = app.ev("[Object.keys(__rg.state.walls), Object.keys(__rg.state.doors)]")
+    return ok and all(abs(x - 914.4) < .2 for v in wide.values() for x in v) and back and re == got and ids == ids2, f'doors land at {got} mm from the wall start (the column reaches 381; on the last wall it starts at 4267.2 and the door is 914.4 wide); clear in plan and 3D {wide}; undo {back}, reopened the same {re == got}, ids kept {ids == ids2}', shot
+
+
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')
 def x02(app):
     ops = []

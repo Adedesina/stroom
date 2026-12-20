@@ -40,7 +40,7 @@ network, no Docker socket. It cannot see whether the snapshot is a clean commit:
   from it). The case holds only the door, its wall, the column and the thin wall. It does not judge, and this check would not see:
   - the wall `wy6txdh` (level 6) and `w2jouud` (level 7), drawn right across the two doors: a question about the design, not about the join;
   - what a curved or side wall at the other jamb takes of a door (about 36 mm at these two). Plan and 3D show it; the IFC file cuts the door at full width;
-  - where the editor lets a door be put: near an in-line column it still keeps back too much free wall;
+  - where the editor lets a door be put (browser test CR12 does, for straight walls and columns), and where the glass of a glass wall starts beside a column;
   - the IFC file itself.
 - Which wall holds a shared piece, in the level 7 case: in some positions the thin wall takes 50.8 mm of the column. Nothing is open, so it is not judged.
 - The source's code runs in a Node process that may only read its own work folder. Node calls that a seat belt, not a wall: the container is the wall.
