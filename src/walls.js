@@ -106,6 +106,14 @@ export function tidyRing(r) {
 }
 export const difference = (a, b) => (b.length ? fromPaths(Clipper.Difference(toPaths(a), toPaths(b), FillRule.NonZero)) : a);
 export const intersect = (a, b) => fromPaths(Clipper.Intersect(toPaths(a), toPaths(b), FillRule.NonZero));
+// a minus b, with the sum checked: what is left and what was taken must add up to a. On edges a hair apart the library now and then drops a piece
+// it should keep, or keeps one it should drop. Turned a quarter it meets the edges in another order and gets the same cut right.
+const turned = (rings) => rings.map((r) => r.map(([x, y]) => [-y, x])), back = (rings) => rings.map((r) => r.map(([x, y]) => [y, -x]));
+function cutFrom(a, b) {
+  const A = area(a), off = (g, c) => Math.abs(A - area(g) - area(c)), g = difference(a, b), e = off(g, intersect(a, b)); if (e < 0.02) return g;
+  const ta = turned(a), tb = turned(b), h = difference(ta, tb);
+  return off(h, intersect(ta, tb)) < e ? back(h) : g;
+}
 const norm1 = (rings) => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero));   // orient + clean
 // An open path thickened by t with square (butt) ends: the wall's raw outline. Built directly, not with a general
 // offset: each face point sits on the bisector of the two facets it joins, pushed out by t/2 / cos(half the turn).
@@ -280,6 +288,22 @@ export function solveWalls(s, doorGeoms = []) {
     out.push({ kind: 'L', mode: 'butt', a: S.id, b: R.id, at: p });
   }
 
+  // Every area two walls share goes to exactly one of them. A join can ask for more than that: two ends that each land in the other's body (a wall run
+  // into a thick column, a corner drawn a little past) are each told to stop at the other, and three walls can pass one spot round in a ring.
+  // The area was then cut out of all of them and nothing was left there. So where two walls each give way, the stronger keeps it; where three do so in a
+  // ring over one spot, the strongest of them keeps it and the other two stay as they were. Nobody is then left out: with one winner per pair and no ring, one wall wins every spot.
+  function settle() {
+    for (const it of items) for (const id of [...it.cutBy]) { const o = byId.get(id); if (o.cutBy.has(it.id)) (prio(it) > prio(o) ? it : o).cutBy.delete(prio(it) > prio(o) ? o.id : it.id); }
+    for (let again = true; again;) {
+      again = false;
+      for (const a of items) for (const i of a.cutBy) for (const k of byId.get(i).cutBy) {
+        const b = byId.get(i), c = byId.get(k); if (!c.cutBy.has(a.id) || !near(a, b) || !near(b, c) || !near(c, a)) continue;
+        const ab = intersect(a.primary, b.primary); if (!ab.length || !intersect(ab, c.primary).length) continue;
+        const [x, y] = [[a, b], [b, c], [c, a]].sort((p, q) => prio(q[0]) - prio(p[0]))[0]; x.cutBy.delete(y.id); y.cutBy.add(x.id); again = true;
+      }
+    }
+  }
+
   // 2. resolve: each wall's primary shape = its path, ends extended as the joins asked, cut by its mitre/butt lines
   for (const it of items) {
     const P = it.P.map((q) => q.slice()), n = P.length;
@@ -321,9 +345,10 @@ export function solveWalls(s, doorGeoms = []) {
     if (o === it || it.cutBy.has(o.id) || o.cutBy.has(it.id) || !near(it, o)) continue;
     if (prio(o) > prio(it) && intersect(it.primary, o.primary).length) it.cutBy.add(o.id);
   }
+  settle();
   for (const it of items) {
     const clips = [...it.cutBy].flatMap((id) => byId.get(id)?.primary || []);
-    it.solid = clips.length ? difference(it.primary, clips) : norm1(it.primary);
+    it.solid = clips.length ? cutFrom(it.primary, clips) : norm1(it.primary);
   }
   weld(items);
   // what fills an opening above a door or around a window (3D): the host's share of it, never another wall's

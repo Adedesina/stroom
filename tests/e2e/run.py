@@ -2010,6 +2010,20 @@ def cr09(app):
     return closed and whole and joined and undo and same, f'no gap before {closed}; corner moved whole {whole}, joined after {joined}; one undo {undo}; an older saved edit replays the same {same}', shot
 
 
+@test('CR10', 'Drag a thin wall onto a thick column that stands on another wall', 'The column stays whole, the walls reach its faces, nothing is missing on the way; the door, ids and drawn lines are untouched; one undo')
+def cr10(app):
+    ops = [{'t': 'addWall', 'id': 'l', 'x1': 10, 'y1': 20, 'x2': 31, 'y2': 20, 'thick': 4.75}, {'t': 'addWall', 'id': 'r', 'x1': 56, 'y1': 20, 'x2': 31.1, 'y2': 20, 'thick': 7.75}, {'t': 'addWall', 'id': 'col', 'x1': 28.4, 'y1': 20, 'x2': 33.65, 'y2': 20, 'thick': 31.5},
+           {'t': 'addWall', 'id': 'side', 'x1': 44, 'y1': 40, 'x2': 44, 'y2': 20, 'thick': 4.75}, {'t': 'addDoor', 'id': 'd', 'wall': 'l', 's': 6, 'width': 6, 'swing': 1, 'hinge': 0}]
+    app.reset(ops, scale=14, ox=200, oy=60); before = app.ev('JSON.stringify(__rg.state)')
+    held = "([x, y]) => { const inr = (r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }; return [...__rg.A.geo.walls.values()].filter(w => w.rings.some(inr)).map(w => w.id); }"
+    at = lambda x, y: app.p.evaluate(held, [x, y]); line = lambda: [x for x in (10.5 + i * .1 for i in range(440)) if len(at(x, 20.013)) != 1]
+    column = lambda: all(at(x, y) == ['col'] for x in (28.45, 30, 31.05, 32, 33.6) for y in (17.45, 19, 20.013, 21, 22.55)); open0 = line(); whole0 = column()
+    app.drag((44, 34), (32, 34)); w = app.state()['walls']; moved = near(w['side']['x1'], 32) and near(w['side']['x2'], 32) and [w['col'][k] for k in ('x1', 'x2', 'thick')] == [28.4, 33.65, 31.5] and sorted(w) == ['col', 'l', 'r', 'side']
+    open1 = line(); whole1 = column(); side = all(at(32.013, 22.7 + i * .1) == ['side'] for i in range(150)); app.key('Escape'); shot = app.shot('CR10_column_on_walls'); app.key('Meta+z'); undo = app.ev('JSON.stringify(__rg.state)') == before
+    door = lambda q: bool(q) and min(q) > 15.9 and max(q) < 22.1 and len(q) > 55      # the only opening in the line is the door
+    return door(open0) and door(open1) and whole0 and whole1 and moved and side and undo, f'only the door is open along the wall: before {door(open0)}, after {door(open1)}; column whole {whole0}, {whole1}; side wall moved {moved} and reaches the column {side}; one undo {undo}', shot
+
+
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')
 def x02(app):
     ops = []

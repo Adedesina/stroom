@@ -136,8 +136,8 @@ def check(ifc, plan, curve_tol=TOL, slab_is_own=True, holes_at=None, said=None):
         a, b = max((left_over(P.strip[k].difference(others(k)).difference(joint(k)), foot[k]), k) for k in ks), max((left_over(foot[k], unary_union([P.strip[k], joint(k)])), k) for k in ks)
         lim = TOL if nm == 'walls' else curve_tol; ok(f'{nm} fill their drawn line and thickness', a[0] <= lim, f'off by {a[0]:.3f} mm at most, {a[1]}'); ok(f'{nm} go nowhere else (corners aside)', b[0] <= lim, f'off by {b[0]:.3f} mm at most, {b[1]}')
         if nm == 'free curves' and said is not None: ok('free curves are no further off than the window said', max(a[0], b[0]) <= said + 0.05, f'{max(a[0], b[0]):.2f} mm, window said {said}')
-    if solid:      # walk every wall from end to end: some wall in the file must be there all the way (glass too, where a wall runs into it)
-        allof = unary_union(list(foot.values()) + [P.strip[i] for i in P.all if i in P.curtain or i not in P.walls]).buffer(0.02); g = max((P.line[k].difference(allof).length, k) for k in solid); ok('no gap anywhere along a wall, joints included', g[0] <= curve_tol, f'{g[0]:.3f} mm open at most, {g[1]}')
+    if solid:      # walk every wall from end to end: some wall in the file must be there all the way (glass too, where a wall runs into it). A wall drawn inside another one is walked as well
+        allof = unary_union(list(foot.values()) + [P.strip[i] for i in P.all if i in P.curtain or i not in P.asked]).buffer(0.02); g = max((P.line[k].difference(allof).length, k) for k in P.asked - P.curtain); ok('no gap anywhere along a wall, joints included', g[0] <= curve_tol, f'{g[0]:.3f} mm open at most, {g[1]}')
     if solid: mm('wall foot and top', max(max(abs(v[:, 2].min() - P.elev), abs(v[:, 2].max() - P.elev - P.top[k])) for k, (v, _) in gross.items()))
     ring = P.corners()
     if ring:
