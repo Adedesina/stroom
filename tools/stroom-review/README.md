@@ -36,7 +36,10 @@ network, no Docker socket. It cannot see whether the snapshot is a clean commit:
 
 ## What it does not look at
 - The screen, saving to disk, IFC files, curved walls, glass, corners left open on the outside. `tests-walls.html`, `tests/e2e` and `tests/ifc` do most of that.
-- **Known fault, not in a case:** a door right beside a thick column is drawn too narrow in plan and 3D (Sediment level 6, door `d39qda3`: 744 of 914 mm).
+- **Known fault, left out of the cases (it fails today, before and after the join fix):** a door near the end of a thick column in line with its wall loses 170 mm in
+  plan and 3D, although the column does not reach it (Sediment level 6, door `d39qda3`; level 7, `dqkrmz6` is alike). The IFC file cuts the same door at full width.
+  Put `d39qda3` back into the level 6 column case once that is fixed.
+- Which wall holds a shared piece, in the level 7 case: in some positions the thin wall takes 50.8 mm of the column. Nothing is open, so it is not judged.
 - The source's code runs in a Node process that may only read its own work folder. Node calls that a seat belt, not a wall: the container is the wall.
 
 `allowlist.json`: the files a join fix may touch, and the files this check really runs.
