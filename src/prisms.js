@@ -1,7 +1,7 @@
 // Pure geometry shared by the 3D view and the 2D section drawing (no three.js).
 import { ringArea, wallOutline } from './walls.js';
 import { frame } from './openings.js';
-import { outline, facets, slices, springOf, widthIn } from './profile.js';
+import { outline, facets, slices, widthIn } from './profile.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
@@ -27,7 +27,10 @@ function shapedPieces(g, o, top) {
   if (lo > 0) out.push({ id: g.id, part: 'sill', rings: o.rings, y0: 0, y1: Math.min(top, lo / 12), kind: o.kind });
   if (top * 12 <= lo) return out;
   const pts = facets(v), at = (u, k) => { const f = F.at(o.s0 + u / 6); return [f.p[0] + f.n[0] * k, f.p[1] + f.n[1] * k]; }, ring = (u0, u1, k) => [at(u0, k), at(u1, k), at(u1, -k), at(u0, -k)];
-  const cut = slices(pts, W, lo, top * 12, more), put = (part, key, k) => { const sl = cut.flatMap((c) => c[key].map(([a0, b0, a1, b1]) => ({ ring: ring(c.u0, c.u1, k), z: [a0 / 12, b0 / 12, a1 / 12, b1 / 12] }))); if (sl.length) out.push({ id: g.id, part, kind: o.kind, slices: sl, rings: [], y0: Math.min(...sl.flatMap((s) => [s.z[0], s.z[2]])), y1: top, ...(part === 'head' ? { near, corners: ring(0, W, g.t / 2), top: [1, -1].map((e) => [...cut.map((c) => at(c.u0, (e * g.t) / 2)), at(W, (e * g.t) / 2)]), from: lo / 12, spring: Math.min(top, springOf(o) / 12), line: [1, -1].map((e) => pts.filter((p) => p[1] >= springOf(o) - 1e-6 && p[1] <= top * 12 + 1e-6).map(([u, z]) => [...at(u, (e * g.t) / 2), z / 12])) } : {}) }); };
+  const cut = slices(pts, W, lo, top * 12, more), put = (part, key, k) => { const sl = cut.flatMap((c) => c[key].map(([a0, b0, a1, b1]) => ({ ring: ring(c.u0, c.u1, k), z: [a0 / 12, b0 / 12, a1 / 12, b1 / 12] }))); if (sl.length) out.push({ id: g.id, part, kind: o.kind, slices: sl, rings: [], y0: Math.min(...sl.flatMap((s) => [s.z[0], s.z[2]])), y1: top, ...(part === 'head' ? { near, corners: ring(0, W, g.t / 2), top: [1, -1].map((e) => [...cut.map((c) => at(c.u0, (e * g.t) / 2)), at(W, (e * g.t) / 2)]), from: lo / 12, spring: [L0, L1, L1, L0], line: [1, -1].flatMap((e) => runs.map((r) => r.map(([u, z]) => [...at(u, (e * g.t) / 2), z / 12]))) } : {}) }); };
+  // its edges: the jambs, as high as the hole is at each end, and the line along the top of the hole where wall stands over it
+  const L0 = (cut[0]?.open.at(-1)?.[1] ?? lo) / 12, L1 = (cut.at(-1)?.open.at(-1)?.[3] ?? lo) / 12, runs = [];
+  for (const c of cut) { const q = c.open.at(-1); if (!q || Math.min(q[1], q[3]) > top * 12 - 1e-6) continue; const last = runs.at(-1), p = last?.at(-1); if (p && Math.abs(p[0] - c.u0) + Math.abs(p[1] - q[1]) < 1e-6) last.push([c.u1, q[3]]); else runs.push([[c.u0, q[1]], [c.u1, q[3]]]); }
   put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, 0.25) / 2);
   return out;
 }

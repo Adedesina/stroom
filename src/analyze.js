@@ -135,6 +135,7 @@ function raysFor(solids, roomOf, size) {
   rayBooks.unshift(book); rayBooks.length = Math.min(rayBooks.length, 3); return book.rays;
 }
 // ---------- main ----------
+const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
 export function analyze(s, opts = {}) {
   const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
   const vE = new Uint8Array((W + 1) * H), hE = new Uint8Array((H + 1) * W);
@@ -200,7 +201,7 @@ export function analyze(s, opts = {}) {
   const lifts = opts.lifts || [], liftDoors = lifts.map((pl) => liftDoor(s, pl)).filter(Boolean);
   const wins = [];
   for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
-  wins.push(...glazing(s));
+  wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
   const force = (k, arr) => { arr[k] = 2; };
@@ -404,13 +405,13 @@ export function analyze(s, opts = {}) {
 
   // ---- openings that run into each other, or a window across a wall that meets its own (it is then not cut) ----
   {
-    const by = new Map(), span = (g) => (g.kind === 'window' ? [s.wins[g.id].sill ?? 0, s.wins[g.id].head] : [0, 80]);
-    for (const g of [...doors, ...wins]) if (!g.entry && !g.virtual && (s.doors[g.id] || s.wins[g.id])) { if (!by.has(g.wall)) by.set(g.wall, []); by.get(g.wall).push(g); }
+    const by = new Map(), span = (g) => (g.from ? [g.sill, g.head] : g.kind === 'window' ? [s.wins[g.id].sill ?? 0, s.wins[g.id].head] : [0, 80]);
+    for (const g of [...doors, ...wins]) if (g.from || !g.entry && !g.virtual && (s.doors[g.id] || s.wins[g.id])) { if (!by.has(g.wall)) by.set(g.wall, []); by.get(g.wall).push(g); }
     for (const G of by.values()) {
       G.sort((a, b) => a.s0 - b.s0);
       for (let i = 0; i < G.length; i++) {
-        const a = G[i], A0 = span(a); if (a.kind === 'window' && !a.valid) add({ key: `cross:${a.id}`, level: 'hard', rule: 'openClash', msg: 'A window runs across a wall or past the end of its own: it is not cut', at: { x: a.mid[0], y: a.mid[1] }, win: a.id });
-        for (let j = i + 1; j < G.length && G[j].s0 < a.s1 - 0.05; j++) { const b = G[j], B0 = span(b); if (Math.min(A0[1], B0[1]) - Math.max(A0[0], B0[0]) > 0.5) add({ key: `clash:${a.id}:${b.id}`, level: 'hard', rule: 'openClash', msg: `Two openings overlap in one wall: ${[a, b].map((q) => (q.kind === 'window' ? 'a window' : 'a door')).join(' and ')}`, at: { x: b.mid[0], y: b.mid[1] }, win: a.id }); }
+        const a = G[i], A0 = span(a); if (a.from && !a.valid) add({ key: `cross:${a.id}`, level: 'hard', rule: 'openClash', msg: `A tall opening from ${a.from.name} meets a wall that crosses it here: this wall is not cut`, at: { x: a.mid[0], y: a.mid[1] } }); else if (a.kind === 'window' && !a.valid) add({ key: `cross:${a.id}`, level: 'hard', rule: 'openClash', msg: 'A window runs across a wall or past the end of its own: it is not cut', at: { x: a.mid[0], y: a.mid[1] }, win: a.id });
+        for (let j = i + 1; j < G.length && G[j].s0 < a.s1 - 0.05; j++) { const b = G[j], B0 = span(b); if (Math.min(A0[1], B0[1]) - Math.max(A0[0], B0[0]) > 0.5) add({ key: `clash:${a.id}:${b.id}`, level: 'hard', rule: 'openClash', msg: `Two openings overlap in one wall: ${[a, b].map((q) => (q.from ? `one from ${q.from.name}` : q.kind === 'window' ? 'a window' : 'a door')).join(' and ')}`, at: { x: b.mid[0], y: b.mid[1] }, win: a.id }); }
       }
     }
   }
@@ -773,6 +774,8 @@ export function analyze(s, opts = {}) {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...doors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
+    // this level's walls with other openings coming up from below: only the wall geometry is worked out again
+    through: (list) => ({ furn, geo: solveWalls(s, [...doors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
     metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };

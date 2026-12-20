@@ -68,6 +68,22 @@ Sources: [Revit, linear array](https://help.autodesk.com/cloudhelp/2026/ENU/Revi
 [IFC, IfcOpeningElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOpeningElement.htm).
 Read as search summaries on 20 Dec 2026, not tried in those programs.
 
+## Where it stands after step 2: two storeys (20 Dec 2026)
+
+| Asked for | Measured |
+|---|---|
+| One arch through two levels | Stored once, on the level it stands on. The wall in line above is cut from it: same place, same height (EL10). Undo, redo and reopening exact |
+| Walls above that are reversed, split, shifted up to half their thickness, curved, or drawn twice | The right part is cut in each; a wall square to it, turned or further off is left alone |
+| No wall above, or a head inside the floor | Said in red, nothing added or moved (EL11) |
+| IFC, one file for each level, measured without Stroom code | Lower level 0.00 mm, upper level 0.04 mm. A crown 2 mm, a rise 60 mm or a place 4 mm wrong is caught |
+| On a copy of the hotel, its west wall, 3D on | 0.16 to 0.22 s from pointing to the building showing it. Issue counts on its 13 levels unchanged |
+
+Found on the hotel: spread evenly, every arrangement runs into the piers that already stand there. Rows have to be able to keep to the columns. That is the next step.
+
+Decision for the owner: the floor of level 2 still runs across the arches. Does it stop short behind them, or run to the façade?
+
+Known limit: copying or linking a whole level that has tall arches gives the level above its own copies as well as what comes up from below. The overlap is listed as a geometry issue.
+
 ## Where it stands after step 1 (20 Dec 2026)
 
 Works, each with a test that uses the real pointer and keys (EL01 to EL09 in `tests/e2e/run.py`):
@@ -83,7 +99,6 @@ Works, each with a test that uses the real pointer and keys (EL01 to EL09 in `te
 | IFC, measured without Stroom code (`tests/ifc/arches.py`) | Straight walls 0.04 mm off, curved walls 0.3 mm. A crown 2 mm wrong is caught |
 
 Not done, so no score is given yet:
-- Two-storey openings. **Sediment's own arches are two storeys high, so its façade cannot be drawn yet.**
 - A row round a corner, piers or columns that hold their place, distance from a corner as its own lock.
 - Circles, ellipses as their own shape, custom outlines, frames, reveals, recessed glass.
 - Copying a size from another opening; matching several corners at once.

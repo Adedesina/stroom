@@ -6,12 +6,14 @@
 - A row remembers its rule. When the wall gets longer or shorter you choose what gives way: the gap, the number or the width. One opening can be changed by itself.
 - When it no longer fits, or an arch runs into a door or a wall behind, Stroom says so in red and shows ways out. It never moves or removes anything by itself.
 - Arches work in curved walls too, in plan, 3D and IFC. In a straight wall the IFC file keeps their true arc. In a curved wall they are fine facets, within half a millimetre.
+- An opening can be taller than its level. Draw it once, on the level it stands on: the wall in line above is cut to match in plan, 3D and IFC, and follows every change. The floor between is not opened for you. Where there is no wall above, or the head ends inside the floor, Stroom says so.
+- A row that keeps its gap and width now says when the spare length has gone to the two ends, and how much it is.
 - Openings can be glass, or just open.
 - Geometry now lists openings that overlap in one wall, and windows that run across another wall.
 - Fixed: long, gentle freehand curves were drawn up to 16 mm off. They are now within 0.4 mm.
 - Faster: the 3D edges of a large level are worked out up to six times as fast.
-- Not there yet: circles, custom shapes, frames and reveals, openings two storeys high, and a row that runs round a corner.
-- 9 new browser tests.
+- Not there yet: circles, custom shapes, frames and reveals, a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.
+- 13 new browser tests.
 
 ## v0.17 · 2026-12-19 · Export IFC (experimental)
 - "Export IFC" saves one level, or just the walls you select with their doors and windows, as an IFC4 file for other building programs.

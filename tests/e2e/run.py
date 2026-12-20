@@ -2222,6 +2222,54 @@ def el09(app):
     return 'under the slab' in t and clear < 180 and o['head'] <= clear + .01, f'"{t}"; drawn to the top of the sheet: crown at {o["head"]} in, wall built to {clear} in', app.shot('EL09_under_slab')
 
 
+
+def two(app, ops=None):      # test data: Sediment's first two floor heights, the second level added with the + button
+    app.reset(ops or hall(), scale=4, ox=300, oy=250); app.ev("(__rg.project.compartments['unit-1'].height = 177, __rg.recompute(), 0)"); app.p.click('#lvAdd'); app.p.wait_for_timeout(200)
+    app.ev("(__rg.project.compartments[__rg.project.levelOrder[1]].height = 138, __rg.recompute(), __rg.switchLevel('unit-1'), 0)"); app.p.wait_for_timeout(200)
+def ups(app, i=1): return app.ev(f"(() => {{ const l = __rg.stack.levels[{i}], g = (l.A || __rg.A).geo; return [...g.walls.values()].flatMap(w => w.openings).filter(o => String(o.id).startsWith('up:')).map(o => [+o.lo.toFixed(3), +o.hi.toFixed(3), +o.head.toFixed(2)]).sort((a, b) => a[0] - b[0]); }})()")
+def talltwo(app):      # 3.2 m clear, crown at 7 m, a semicircle
+    b, g = evc(app), ground(app); evdrag(app, (b['x'] + 400, g), (b['x'] + 470, g - 110))
+    for k, v in (('width', '3.2m'), ('head', '7m')): app.p.fill(f'[data-f={k}]', v); app.p.press(f'[data-f={k}]', 'Enter'); app.p.wait_for_timeout(80)
+    app.p.click('#evSemi'); app.p.wait_for_timeout(150)
+
+
+@test('EL10', 'Draw arches two storeys high', 'Drawn once, on the level they stand on; the wall above is cut to match, follows every change, undo and redo, and reopens the same')
+def el10(app):
+    two(app); elev(app); talltwo(app); app.p.click('[data-n="7"]'); app.p.wait_for_timeout(200); W = wins(app); want = [[round(o['s'], 3), round(o['s'] + o['width'], 3), round(o['head'] - 177, 2)] for o in W]; U = ups(app); t1 = whole(app); kept = app.ev("Object.keys(__rg.levelState(__rg.project.levelOrder[1]).wins).length")
+    app.p.hover('[data-n="5"]'); app.p.wait_for_timeout(250); shot = app.shot('EL10_two_storeys'); app.p.click('[data-n="5"]'); app.p.wait_for_timeout(200); five = len(ups(app)); app.key('Meta+z'); back = whole(app) == t1 and ups(app) == U; app.key('Meta+Shift+z'); redo = len(ups(app)) == 5; app.key('Meta+z'); app.p.wait_for_timeout(1200); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); again = whole(app) == t1 and ups(app) == U
+    same = len(U) == 7 and all(abs(a - b) < .01 for p, q in zip(U, want) for a, b in zip(p, q))
+    return same and kept == 0 and five == 5 and back and redo and again, f'7 arches, 7 holes above at the same places and heights {same}, stored up there: {kept}; made 5: {five} above; undo {back}, redo {redo}, reopened {again}', shot
+
+
+@test('EL11', 'Draw a tall arch where the wall above stops, and one that ends inside the floor', 'It says what is missing above; the wall that is there is cut and no other; nothing is added or moved')
+def el11(app):
+    two(app); up = app.ev("__rg.project.levelOrder[1]"); app.ev(f"(__rg.switchLevel('{up}'), 0)"); wid = app.ev("Object.values(__rg.state.walls).find(w => w.y1 === 60 && w.y2 === 60).id"); app.ev(f"(__rg.commit({{t: 'editWall', id: '{wid}', set: {{ x2: 70 }}}}), __rg.switchLevel('unit-1'), 0)"); app.p.wait_for_timeout(150)
+    elev(app); talltwo(app); o = wins(app)[0]; app.ev(f"(__rg.commit({{t: 'setWin', id: '{o['id']}', set: {{ s: 60 }}}}), 0)"); app.p.wait_for_timeout(200); say = app.p.inner_text('.ev-clash') if app.p.locator('.ev-clash').count() else ''; U = ups(app); shot = app.shot('EL11_no_wall_above')
+    app.p.fill('[data-f=head]', '4.3m'); app.p.press('[data-f=head]', 'Enter'); app.p.wait_for_timeout(150); say2 = app.p.inner_text('.ev-clash') if app.p.locator('.ev-clash').count() else ''; none = len(ups(app))
+    return 'no wall on Level 2' in say and len(U) == 1 and abs(U[0][0] - 60) < .01 and abs(U[0][1] - 70) < .01 and 'the floor of Level 2' in say2 and none == 0, f'"{say.splitlines()[0] if say else ""}", cut above only from {U[0][:2] if U else None}; crown at 4.3 m: "{say2.splitlines()[0] if say2 else ""}", holes above {none}', shot
+
+
+@test('EL12', 'Keep gap and width in a row with no end gaps, then make the wall longer', 'What cannot be kept is said: the spare length is at the ends, with its size')
+def el12(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(120); app.p.select_option('#evEnds', 'none'); app.p.wait_for_timeout(120); quiet = app.p.locator('#evSpare').count(); app.p.select_option('#evFree', 'n'); app.p.wait_for_timeout(120); G0 = gaps(wins(app))[0]; quiet += app.p.locator('#evSpare').count()
+    app.p.click('#evX'); app.p.click('#bWaN'); app.p.fill('#wLen', '33m'); app.p.press('#wLen', 'Enter'); app.p.wait_for_timeout(200); app.p.click('#wElev'); app.p.wait_for_timeout(200); W = wins(app); L = abs(app.state()['walls']['w']['x2'] - app.state()['walls']['w']['x1']); b = evc(app); k = min((b['width'] - 150) / L, ((b['height'] - 92) / 180) * 6); app.p.mouse.click(b['x'] + (b['width'] - L * k) / 2 + (W[2]['s'] + W[2]['width'] / 2) * k, ground(app) - 30); app.p.wait_for_timeout(200)
+    say = app.p.inner_text('#evSpare') if app.p.locator('#evSpare').count() else ''; end = (W[0]['s'] + 1) * .1524; G = set(gaps(W))
+    return quiet == 0 and 'ends take what is left' in say and all(abs(g - G0) < .002 for g in G) and all(abs(o['width'] * .1524 - 3) < .001 for o in W), f'gap kept {G0} m, width 3 m, {len(W)} of them, {end:.3f} m left at each end; "{say}"', app.shot('EL12_spare')
+
+
+@test('EL13', 'Save two-storey arches as IFC, one file for each level', 'Each file holds the part on its own level, and the list says so')
+def el13(app):
+    import re
+    two(app); elev(app); talltwo(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(150); app.p.click('#evX'); app.key('Escape'); out = ROOT / 'tests/ifc/out'; out.mkdir(exist_ok=True); n, told = [], []
+    for i, nm in enumerate(('two-low', 'two-high')):
+        app.ev(f"(__rg.switchLevel(__rg.project.levelOrder[{i}]), 0)"); app.p.wait_for_timeout(200)
+        with app.p.expect_download() as d: app.p.click('#bExport')
+        d.value.save_as(out / f'{nm}.json'); app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); told.append(ifcrows(app))
+        with app.p.expect_download() as d: app.p.click('#ifcGo')
+        d.value.save_as(out / f'{nm}.ifc'); a = (out / f'{nm}.ifc').read_text(); n.append([len(re.findall(rf'={c}\(', a)) for c in ('IFCOPENINGELEMENT', 'IFCWINDOW')]); app.key('Escape'); app.p.wait_for_timeout(150)
+    return n == [[6, 6], [6, 6]] and 'tall opening' in told[0] and 'from a level below' in told[1], f'holes and panes {n}; measured separately by tests/ifc/arches.py', None
+
+
 def main():
     want = sys.argv[1:]
     port = free_port()

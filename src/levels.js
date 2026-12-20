@@ -112,7 +112,8 @@ export function renameLevel(p, id, name) { const c = p.compartments[id]; if (c &
 // The walls that have a room on one side and the outside on the other (read from the level's analysis), with the
 // windows in them. Doors are left out: a front door does not repeat on the floor above. If nothing is enclosed yet,
 // every wall is copied. New ids, so each level's elements are its own.
-export function outsideWallOps(s, A) {
+// tall: the level's height. An opening that reaches past it comes up into the new level by itself (through.js), so it is not copied
+export function outsideWallOps(s, A, tall = Infinity) {
   const outside = new Set();
   const roomAt = (x, y) => { const i = Math.floor(x) - A.ox, j = Math.floor(y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H && !A.rooms[A.roomOf[j * A.W + i]]?.out ? A.roomOf[j * A.W + i] : -1; };
   for (const g of A.geo.walls.values()) {
@@ -132,7 +133,7 @@ export function outsideWallOps(s, A) {
     const { id: _, lock, hide, ...rest } = structuredClone(w);
     ops.push({ t: 'addWall', id: nid, ...rest });
   }
-  for (const o of Object.values(s.wins)) if (map[o.wall]) {
+  for (const o of Object.values(s.wins)) if (map[o.wall] && o.head <= tall + 0.05) {
     const { id: _, lock, hide, row, i, ...rest } = structuredClone(o);
     ops.push({ t: 'addWin', id: rid('n'), ...rest, wall: map[o.wall] });
   }

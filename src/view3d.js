@@ -59,7 +59,7 @@ export function wallEdges(geo, prisms) {
   for (const pr of prisms) if (pr.part === 'sill' || pr.part === 'head') for (const r of pr.rings) for (const q of r) { const k = `${q[0].toFixed(3)},${q[1].toFixed(3)}`; const span = openV.get(k) || {}; span[pr.part] = pr; openV.set(k, span); }
   for (const pr of prisms) if (pr.corners) {      // an arch: its jambs run up to the spring line, then the curve itself on both faces
     for (const q of pr.corners) openV.set(`${q[0].toFixed(3)},${q[1].toFixed(3)}`, { done: true });
-    for (const q of pr.corners) if (pr.spring > pr.from) segs.push([q[0], pr.from, q[1], q[0], pr.spring, q[1], 'opening']);
+    pr.corners.forEach((q, i) => { if (pr.spring[i] > pr.from) segs.push([q[0], pr.from, q[1], q[0], pr.spring[i], q[1], 'opening']); });
     for (const L of pr.line) for (let i = 1; i < L.length; i++) segs.push([L[i - 1][0], L[i - 1][2], L[i - 1][1], L[i][0], L[i][2], L[i][1], 'opening']);
   }
   for (const r of outline) for (let i = 0; i < r.length; i++) {
@@ -286,7 +286,7 @@ export function create3D(el) {
     if (!ST) { addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0); }
     else {
       ST.levels.forEach((l, i) => {
-        if (i > ST.cur && (cut || !ST.whole)) return;
+        if (i > ST.cur && (cut || !ST.whole && i > (ST.upto ?? 0))) return;
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
         addSlab(ST.slabs[i], y - l.slab / 12, y);
         if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur);
@@ -412,13 +412,13 @@ export function create3D(el) {
     hide() { running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
-    face(P, n, room) {
+    face(P, n, room, high = 0) {
       if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; } return; }
       if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom };
-      const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, 5, (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
+      const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, Math.max(5, high / 2 - 2), (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
       const along = [(b[0] - a[0]) * FT / len, (b[1] - a[1]) * FT / len], v = new THREE.Vector3(n[0] + along[0] * 0.32, 0.42, n[1] + along[1] * 0.32).normalize();
       controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
-      camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + 18)); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
+      camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + Math.max(18, high * 1.1 + 4))); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
     },
     style: () => S,
     look: () => L0,

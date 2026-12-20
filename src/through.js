@@ -1,0 +1,61 @@
+// through.js: openings taller than their level (2026-12-20).
+//
+// An opening belongs to the level it stands on and is stored there once. Where its head is above the next floor, it also cuts the solid
+// walls that stand in the same line on the levels it reaches. Those cuts are worked out here from the opening each time, so they can
+// never disagree with it. The floor between is not opened: that is the architect's own choice.
+import { frame } from './openings.js';
+import { wallT, centerline } from './walls.js';
+import { outline, facets, clip, shaped } from './profile.js';
+
+const EPS = 0.05, cross = (a, b) => Math.abs(a[0] * b[1] - a[1] * b[0]);
+// The stretch of wall a that wall b, on another level, stands over: { a, b, flip, s(x) } along a, or null. In line means that the middle of
+// one lies inside the other, and for curved walls that both follow the same curve.
+export function inLine(a, b) {
+  if (a.kind || b.kind) return null;
+  const A = frame(a), B = frame(b), P = centerline(b), e = [A.along(P[0]), A.along(P[P.length - 1])], lo = Math.min(...e), hi = Math.max(...e); if (hi - lo < EPS) return null;
+  const tol = A.arc || A.spline || B.arc || B.spline ? EPS : Math.max(wallT(a), wallT(b)) / 2;
+  for (const k of [0.02, 0.35, 0.65, 0.98]) { const p = A.at(lo + (hi - lo) * k), q = B.at(B.along(p.p)); if (B.off(p.p) > tol + 1e-6 || cross(p.t, q.t) > 0.02) return null; }
+  return { a: lo, b: hi, flip: e[0] > e[1], s: (x) => B.along(A.at(x).p) };
+}
+// What comes up through the walls of level i from the levels below it: ordinary openings, each with from = { level, name, id }.
+// levels: [{ id, name, elev, state }], elev in inches
+export function comingUp(levels, i) {
+  const me = levels[i], out = [];
+  for (let j = 0; j < i; j++) {
+    const below = levels[j], dz = me.elev - below.elev, tall = Object.values(below.state.wins || {}).filter((o) => o.head > dz + EPS); if (!tall.length) continue;
+    const lines = new Map();
+    for (const o of tall) {
+      const host = below.state.walls[o.wall]; if (!host || host.kind) continue;
+      if (!lines.has(host.id)) lines.set(host.id, Object.values(me.state.walls).map((w) => ({ w, on: inLine(host, w) })).filter((x) => x.on).sort((p, q) => q.on.b - q.on.a - p.on.b + p.on.a));
+      const glass = [];
+      for (const { w, on } of lines.get(host.id)) {
+        const a = Math.max(on.a, o.s), b = Math.min(on.b, o.s + o.width); if (b - a < EPS) continue;
+        const W = (b - a) * 6, u0 = (a - o.s) * 6; let v = clip(outline(o), 1, dz, 1); if (a > o.s + 1e-6) v = clip(v, 0, u0, 1); if (b < o.s + o.width - 1e-6) v = clip(v, 0, u0 + W, -1); if (v.length < 2) continue;
+        const move = ([u, z]) => [on.flip ? W - (u - u0) : u - u0, z - dz]; v = v.map((c) => ({ p: move(c.p), ...(c.mid ? { mid: move(c.mid) } : {}) }));
+        const zs = facets(v, 0.01).map((p) => p[1]), sill = Math.max(0, Math.min(...zs)), head = Math.max(...zs); if (head - sill < EPS) continue;
+        // two walls drawn in one place are both cut, but the glass is there once
+        const twice = glass.some(([p, q]) => p < b - EPS && q > a + EPS); glass.push([a, b]);
+        out.push({ id: `up:${o.id}:${w.id}`, wall: w.id, s: on.s(on.flip ? b : a), width: b - a, sill, head, glaze: o.glaze, ...(shaped(o) ? { shape: { k: 'cut', v } } : {}), ...(o.fill === 'none' || twice ? { fill: 'none' } : {}), from: { level: below.id, name: below.name, id: o.id } });
+      }
+    }
+  }
+  return out;
+}
+// The storeys above a wall that have solid wall in its line, lowest first, seen along that wall: { id, name, z0, z1, spans, opens, tees }.
+// z0: its floor, z1: the top of its walls, in inches above the wall's own floor. It stops at the first level with nothing in line.
+export function storeys(levels, j, wall) {
+  const out = [];
+  for (let i = j + 1; i < levels.length; i++) {
+    const l = levels[i], H = frame(wall), z0 = l.elev - levels[j].elev, on = Object.values(l.state.walls).map((w) => ({ w, on: inLine(wall, w) })).filter((x) => x.on && x.on.b > EPS && x.on.a < H.L - EPS); if (!on.length) break;
+    const opens = [], tees = [];
+    for (const { w, on: q } of on) {
+      const F = frame(w), back = (s) => H.along(F.at(s).p);
+      for (const o of [...Object.values(l.state.wins || {}), ...Object.values(l.state.doors || {}).map((d) => ({ ...d, door: true, sill: 0, head: 80 }))]) if (o.wall === w.id && o.s != null) { const e = [back(Math.max(0, o.s)), back(Math.min(F.L, o.s + o.width))]; opens.push({ ...o, s: Math.min(...e), width: Math.abs(e[1] - e[0]), sill: (o.sill ?? 30) + z0, head: (o.head ?? 84) + z0, name: l.name }); }
+      for (const o of Object.values(l.state.walls)) if (o.id !== w.id && !o.kind) { const P = centerline(o); for (const p of [P[0], P[P.length - 1]]) { const u = F.along(p); if (F.off(p) < wallT(w) / 2 + EPS && u > 0.5 && u < F.L - 0.5 && !inLine(w, o)) { const c = back(u); tees.push([c - wallT(o) / 2, c + wallT(o) / 2]); } } }
+    }
+    out.push({ id: l.id, name: l.name, z0, z1: z0 + Math.min(l.clear, Math.max(...on.map(({ w }) => w.height ?? l.clear))), spans: on.map((x) => [x.on.a, x.on.b]), opens, tees });
+  }
+  return out;
+}
+// the parts of [a, b] that no span covers
+export function bare([a, b], spans) { let left = [[a, b]]; for (const [p, q] of spans) left = left.flatMap(([x, y]) => [[x, Math.min(y, p)], [Math.max(x, q), y]].filter(([m, n]) => n - m > EPS)); return left; }

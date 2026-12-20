@@ -4,13 +4,14 @@
 //   none                      a rectangle (every drawing made before this stays exactly as it was)
 //   { k: 'arch', rise }       rise (inches) from the spring line to the crown. head is the crown. A rise of half the width is a
 //                             semicircle, less is a segment of a circle, more is half an ellipse
+//   { k: 'cut', v }           a piece of a bigger outline, as corners (see outline below): what an opening from another level leaves here
 // fill: 'glass' (as before) or 'none' (an open arch).
 //
 // Here u runs along the wall from the opening's start and z is the height above the level's floor, both in INCHES, so that a circle is
 // a circle. Plan, elevation, 3D and IFC all read the same outline.
 const CELL_IN = 6;
 export const widthIn = (o) => o.width * CELL_IN;
-export const shaped = (o) => !!(o.shape && riseOf(o) > 0.01);
+export const shaped = (o) => !!(o.shape && (o.shape.k === 'cut' || riseOf(o) > 0.01));
 // the rise it can really have: never more than the opening is high
 export function riseOf(o) { return o.shape?.k === 'arch' ? Math.max(0, Math.min(o.shape.rise, o.head - (o.sill || 0))) : 0; }
 export const springOf = (o) => o.head - riseOf(o);
@@ -23,25 +24,46 @@ export function radiusOf(o) { const r = riseOf(o), h = widthIn(o) / 2; return r 
 
 // Corners going round, starting at the bottom left: { p: [u, z], mid } where mid, if there, is the middle of a true circular arc to the next corner
 export function outline(o) {
+  if (o.shape?.k === 'cut') return o.shape.v;
   const W = widthIn(o), z0 = o.sill || 0, r = riseOf(o), zs = o.head - r, h = W / 2, v = [{ p: [0, z0] }, { p: [W, z0] }];
   if (r < 0.01) return [...v, { p: [W, o.head] }, { p: [0, o.head] }];
   const straight = zs - z0 > 1e-6; if (!straight) v.length = 0;      // springing from the floor itself: no jambs
   if (r <= h + 1e-6) return [...v, { p: [W, zs], mid: [h, o.head] }, { p: [0, zs] }];
   const n = 48; return [...v, ...Array.from({ length: n + 1 }, (_, i) => ({ p: [h + h * Math.cos((Math.PI * i) / n), zs + r * Math.sin((Math.PI * i) / n)] }))];
 }
+// the circle through three points: its middle, its radius, and the turn from the first to the last by way of the second
+function arcOf([ax, ay], [mx, my], [bx, by]) {
+  const d = 2 * (ax * (my - by) + mx * (by - ay) + bx * (ay - my)); if (Math.abs(d) < 1e-9) return null;
+  const A = ax * ax + ay * ay, M = mx * mx + my * my, B = bx * bx + by * by, cx = (A * (my - by) + M * (by - ay) + B * (ay - my)) / d, cy = (A * (bx - mx) + M * (ax - bx) + B * (mx - ax)) / d;
+  const t0 = Math.atan2(ay - cy, ax - cx), TAU = 2 * Math.PI, turn = (x) => ((x % TAU) + TAU) % TAU;
+  let sw = turn(Math.atan2(by - cy, bx - cx) - t0); if (turn(Math.atan2(my - cy, mx - cx) - t0) > sw) sw -= TAU;
+  return { o: [cx, cy], R: Math.hypot(ax - cx, ay - cy), t0, sw };
+}
 // the same as plain points, arcs cut into pieces that stand at most tol (inches) off the curve
 export function facets(v, tol = 0.1) {
   const out = [];
   v.forEach((a, i) => {
     out.push(a.p); if (!a.mid) return;
-    const b = v[(i + 1) % v.length].p, [ax, ay] = a.p, [mx, my] = a.mid, [bx, by] = b;
-    const d = 2 * (ax * (my - by) + mx * (by - ay) + bx * (ay - my)); if (Math.abs(d) < 1e-9) return;
-    const A = ax * ax + ay * ay, M = mx * mx + my * my, B = bx * bx + by * by, cx = (A * (my - by) + M * (by - ay) + B * (ay - my)) / d, cy = (A * (bx - mx) + M * (ax - bx) + B * (mx - ax)) / d;
-    const R = Math.hypot(ax - cx, ay - cy), t0 = Math.atan2(ay - cy, ax - cx), TAU = 2 * Math.PI, turn = (x) => ((x % TAU) + TAU) % TAU;
-    let sw = turn(Math.atan2(by - cy, bx - cx) - t0); if (turn(Math.atan2(my - cy, mx - cx) - t0) > sw) sw -= TAU;
+    const A = arcOf(a.p, a.mid, v[(i + 1) % v.length].p); if (!A) return; const { o: [cx, cy], R, t0, sw } = A;
     const n = Math.max(2, 2 * Math.ceil(Math.abs(sw) / Math.sqrt((8 * tol) / Math.max(R, tol)) / 2));
     for (let k = 1; k < n; k++) out.push([cx + R * Math.cos(t0 + (sw * k) / n), cy + R * Math.sin(t0 + (sw * k) / n)]);
   });
+  return out;
+}
+// An outline cut by a straight line, arcs staying true arcs: what is left where coordinate k (0 along the wall, 1 up) is above c (side 1) or
+// below it (side -1). For outlines without hollows, which is every one there is so far.
+export function clip(v, k, c, side) {
+  const ok = (p) => (p[k] - c) * side > -1e-9, kept = [];
+  v.forEach((a, i) => {
+    const p = a.p, q = v[(i + 1) % v.length].p;
+    if (!a.mid) { const A = ok(p), B = ok(q); if (A && B) kept.push([p, null, q]); else if (A !== B) { const t = (c - p[k]) / (q[k] - p[k]), m = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; m[k] = c; kept.push(A ? [p, null, m] : [m, null, q]); } return; }
+    const { o, R, t0, sw } = arcOf(p, a.mid, q), at = (t) => [o[0] + R * Math.cos(t0 + sw * t), o[1] + R * Math.sin(t0 + sw * t)], cut = [], h = (c - o[k]) / R, TAU = 2 * Math.PI;
+    if (Math.abs(h) < 1) for (const x of k ? [Math.asin(h), Math.PI - Math.asin(h)] : [Math.acos(h), -Math.acos(h)]) for (const n of [-2, -1, 0, 1, 2]) { const t = (x - t0 + n * TAU) / sw; if (t > 1e-9 && t < 1 - 1e-9) cut.push(t); }
+    const T = [0, ...cut.sort((x, y) => x - y), 1], pt = (t) => { if (!t) return p; if (t === 1) return q; const m = at(t); m[k] = c; return m; };
+    for (let j = 1; j < T.length; j++) { const m = at((T[j - 1] + T[j]) / 2); if (ok(m)) kept.push([pt(T[j - 1]), m, pt(T[j])]); }
+  });
+  const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) > 1e-9, out = [];
+  kept.filter(([a, , b]) => far(a, b)).forEach(([a, mid, b], i, all) => { out.push(mid ? { p: a, mid } : { p: a }); if (far(b, all[(i + 1) % all.length][0])) out.push({ p: b }); });
   return out;
 }
 export function areaIn(v) { const p = facets(v, 0.001); let a = 0; p.forEach((q, i) => { const n = p[(i + 1) % p.length]; a += q[0] * n[1] - n[0] * q[1]; }); return Math.abs(a / 2); }

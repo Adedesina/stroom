@@ -19,6 +19,7 @@ import { stairPlan, turnsFor, stairDefaults, stairSummary, SHAPES as STAIR_SHAPE
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
+import { comingUp, storeys } from './through.js';
 import { DENSITIES } from './labels.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
@@ -156,7 +157,7 @@ function aopts(sx = state) {
   // the lifts as this state (it may be a preview of an edit) and the other levels have them
   let lf = null; const lifts = () => (lf ||= liftsAt(liftsOf(Ls.length ? Ls.map((l, i) => ({ id: l.id, state: i === cur ? sx : levelState(l.id) })) : [{ id: project.activeLevel, state: sx }]), cur));
   return { code: ui.lens.code, access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null, upper: !!(stack && stack.cur > 0), ground: !!stack && stack.cur === 0, below,
-    stairs: [...plansOf(sx, curHeight(), curOver()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), tall: Ls.length, above: !!up, aboveName: up?.name,
+    stairs: [...plansOf(sx, curHeight(), curOver()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), through: Ls[cur]?.through, tall: Ls.length, above: !!up, aboveName: up?.name,
     aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [] };
 }
 // stairs (stairs.js): each level's stairs re-planned from its own floor-to-floor height
@@ -189,8 +190,14 @@ function levelState(id) {
 function levelGeo(id, lifts = []) {
   levelState(id); const c = lvCache.get(lvKey(id)), k = lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : '';
   if (c.A && c.liftKey !== k) c.A = null;      // a lift that moved on another level cuts its doors here again
-  c.liftKey = k; return (c.A ||= analyze(c.s, { lifts })).geo;
+  if (!c.A) c.cut = null; c.liftKey = k; return (c.A ||= analyze(c.s, { lifts }));
 }
+// the same with what comes up from the levels below cut out of its walls (through.js). The last few are kept, so pointing to and fro is quick
+function levelCut(id, lifts, through) {
+  const A = levelGeo(id, lifts); if (!through.length) return A;
+  const c = lvCache.get(lvKey(id)), k = JSON.stringify(through), m = (c.cut ||= new Map()); if (!m.has(k)) { if (m.size > 5) m.delete(m.keys().next().value); m.set(k, A.through(through)); } return m.get(k);
+}
+const withStates = (levels, sx = state) => levels.map((l) => ({ id: l.id, name: l.name, elev: l.elev, clear: l.height - l.over, state: l.id === project.activeLevel ? sx : levelState(l.id) }));
 let stack = null;
 // The whole stack: every level's elevation, height, geometry and footprint, and the slabs between them.
 function levelStack() {
@@ -198,7 +205,8 @@ function levelStack() {
   const levels = list.map((l) => ({ ...l, geo: null, fp: [] }));
   const lifts = liftsOf(levels.map((l) => ({ id: l.id, state: levelState(l.id) })));
   levels.forEach((l, i) => { l.lifts = liftsAt(lifts, i); });
-  for (const l of levels) { l.geo = l.id === project.activeLevel ? null : levelGeo(l.id, l.lifts); l.fp = l.geo ? lv.footprint(l.geo) : []; l.cover = l.geo ? coverOf(levelState(l.id), l.geo, l.fp) : []; l.opens = l.geo ? opensOf(levelState(l.id), l.geo) : []; l.stairPlans = plansOf(levelState(l.id), l.height, l.over); }
+  const all = withStates(levels); levels.forEach((l, i) => { l.through = comingUp(all, i); });
+  for (const l of levels) { l.A = l.id === project.activeLevel ? null : levelCut(l.id, l.lifts, l.through); l.geo = l.A?.geo || null; l.fp = l.geo ? lv.footprint(l.geo) : []; l.cover = l.geo ? coverOf(levelState(l.id), l.geo, l.fp) : []; l.opens = l.geo ? opensOf(levelState(l.id), l.geo) : []; l.stairPlans = plansOf(levelState(l.id), l.height, l.over); }
   return { levels, cur: Math.max(0, cur) };
 }
 // after the active level is analysed: its own footprint, and the slabs (they depend on it)
@@ -215,8 +223,10 @@ function finishStack() {
 // what the 3D view stacks: every level at its floor with its walls' clear height, and the slabs between them
 function stack3d() {
   if (!stack || !stack.slabs) return null;
-  return { cur: stack.cur, whole: !!ui.whole, slabs: stack.slabs, roof: stack.roof,
-    levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, A: i === stack.cur ? null : lvCache.get(lvKey(l.id))?.A, stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
+  // while an edit is only tried, the levels above follow it too
+  const sx = current().s, all = sx !== state && stack.cur < stack.levels.length - 1 ? withStates(stack.levels, sx) : null, cutOf = (l, i) => (all && i > stack.cur ? levelCut(l.id, l.lifts, comingUp(all, i)) : l.A);
+  return { cur: stack.cur, upto: stack.cur + (elev?.floors() || 0), whole: !!ui.whole, slabs: stack.slabs, roof: stack.roof,
+    levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, A: i === stack.cur ? null : cutOf(l, i), stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
 function switchLevel(id) {
   if (id === project.activeLevel) return;
@@ -227,7 +237,7 @@ function switchLevel(id) {
 function addLevelAbove() {
   const list = lv.levelList(project), top = list[list.length - 1];
   const s = levelState(top.id), a = top.id === project.activeLevel ? A : analyze(s);
-  const r = lv.outsideWallOps(s, a);
+  const r = lv.outsideWallOps(s, a, top.height);
   lv.addLevel(project, r.ops, r.ops.length ? `Copied the outside walls of ${top.name}` : 'New level');
   ui.selSet.clear(); preview = null;
   recompute(); renderLevels();
@@ -536,9 +546,11 @@ function showElevation(id = ui.sel) {
     // quiet: the op that makes it comes next, so nothing is redrawn yet
     select: (x, quiet) => { if (quiet) { ui.selSet.clear(); if (x) { ui.selSet.add(x); ui.sel = x; } else ui.sel = null; } else selectIds(x ? [x] : []); },
     preview: (op) => { if (op) { previewOp(op); show3d(); return preview.s; } if (preview) { preview = null; paint(); renderTop(); show3d(); } return null; },
+    above: () => (stack ? storeys(withStates(stack.levels), stack.cur, state.walls[w.id] || w) : []), floorsChanged: show3d,
     trial: (op) => { const s = cloneState(state); applyOp(s, stamp(op)); return s; },
-    face: (P, n) => { elevFace = P && [P, n, [14, 124, x1, innerHeight * 0.46 - 14]]; if (ui.in3d && v3d) v3d.face(...elevFace); },
+    face: (P, n, high) => { elevFace = P && [P, n, [14, 124, x1, innerHeight * 0.46 - 14], high]; if (ui.in3d && v3d) v3d.face(...elevFace); },
     closed: () => { elev = null; elevFace = null; v3d?.face(null); document.body.classList.remove('elev-on'); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] ? id : null);
+  show3d();      // now that it is open, the levels it reaches stand in the 3D view
 }
 
 function scheduleForks() {
