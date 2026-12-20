@@ -1,0 +1,460 @@
+[
+ {
+  "name": "control: one wall with a door",
+  "kind": "control",
+  "walls": [
+   {
+    "id": "a",
+    "x1": 10,
+    "y1": 20,
+    "x2": 40,
+    "y2": 20,
+    "thick": 6
+   }
+  ],
+  "doors": [
+   {
+    "id": "d",
+    "wall": "a",
+    "s": 10,
+    "width": 6,
+    "swing": 1,
+    "hinge": 0
+   }
+  ]
+ },
+ {
+  "name": "control: L and T of plain walls, door in each arm",
+  "kind": "control",
+  "walls": [
+   {
+    "id": "a",
+    "x1": 10,
+    "y1": 10,
+    "x2": 40,
+    "y2": 10
+   },
+   {
+    "id": "b",
+    "x1": 10,
+    "y1": 10,
+    "x2": 10,
+    "y2": 40
+   },
+   {
+    "id": "c",
+    "x1": 30,
+    "y1": 30,
+    "x2": 30,
+    "y2": 10
+   }
+  ],
+  "doors": [
+   {
+    "id": "d1",
+    "wall": "a",
+    "s": 6,
+    "width": 6,
+    "swing": 1,
+    "hinge": 0
+   },
+   {
+    "id": "d2",
+    "wall": "c",
+    "s": 6,
+    "width": 5,
+    "swing": -1,
+    "hinge": 1
+   }
+  ]
+ },
+ {
+  "name": "control: two walls that stop 2 ft apart stay apart",
+  "kind": "control",
+  "walls": [
+   {
+    "id": "a",
+    "x1": 10,
+    "y1": 20,
+    "x2": 20,
+    "y2": 20
+   },
+   {
+    "id": "b",
+    "x1": 24,
+    "y1": 20,
+    "x2": 34,
+    "y2": 20
+   }
+  ],
+  "doors": []
+ },
+ {
+  "name": "control: four walls in a pinwheel",
+  "kind": "control",
+  "walls": [
+   {
+    "id": "a",
+    "x1": 20,
+    "y1": 20,
+    "x2": 30,
+    "y2": 20
+   },
+   {
+    "id": "b",
+    "x1": 30,
+    "y1": 10,
+    "x2": 30,
+    "y2": 30
+   },
+   {
+    "id": "c",
+    "x1": 40,
+    "y1": 30,
+    "x2": 20,
+    "y2": 30
+   },
+   {
+    "id": "e",
+    "x1": 20,
+    "y1": 40,
+    "x2": 20,
+    "y2": 20
+   }
+  ],
+  "doors": []
+ },
+ {
+  "name": "control: a thick wall stops at the thin wall it meets",
+  "kind": "control",
+  "walls": [
+   {
+    "id": "thin",
+    "x1": 10,
+    "y1": 20,
+    "x2": 40,
+    "y2": 20,
+    "thick": 4
+   },
+   {
+    "id": "thick",
+    "x1": 25,
+    "y1": 40,
+    "x2": 25,
+    "y2": 20,
+    "thick": 12
+   }
+  ],
+  "doors": [],
+  "whole": [
+   "thin"
+  ]
+ },
+ {
+  "name": "wall drawn over a wall, with a door (Sediment L6)",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "wr6fha3",
+    "x1": 96.5,
+    "y1": 135.5,
+    "x2": 96.5,
+    "y2": 79.725722,
+    "thick": 7.75
+   },
+   {
+    "id": "ws26end",
+    "x1": 96.5,
+    "y1": 136,
+    "x2": 96.5,
+    "y2": 80.314961,
+    "thick": 7.75
+   }
+  ],
+  "doors": [
+   {
+    "id": "d",
+    "wall": "wr6fha3",
+    "s": 12,
+    "width": 6,
+    "swing": 1,
+    "hinge": 0
+   }
+  ]
+ },
+ {
+  "name": "31.5 in column on thin walls (Sediment L6)",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "wu1nj8e",
+    "x1": 183,
+    "y1": 282,
+    "x2": 203.997375,
+    "y2": 282,
+    "thick": 4.75
+   },
+   {
+    "id": "w2vo1hi",
+    "x1": 201.41076,
+    "y1": 282,
+    "x2": 206.660104,
+    "y2": 282,
+    "thick": 31.5
+   },
+   {
+    "id": "wmlubtn",
+    "x1": 231,
+    "y1": 282,
+    "x2": 204.097113,
+    "y2": 282,
+    "thick": 7.75
+   }
+  ],
+  "doors": [],
+  "whole": [
+   "w2vo1hi"
+  ]
+ },
+ {
+  "name": "31.5 in column on a thin wall (Sediment L3)",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "wgkennk",
+    "x1": 95,
+    "y1": 282,
+    "x2": 108.32021,
+    "y2": 282,
+    "thick": 4
+   },
+   {
+    "id": "w4vy61p",
+    "x1": 94,
+    "y1": 282,
+    "x2": 99.249344,
+    "y2": 282,
+    "thick": 31.5
+   }
+  ],
+  "doors": [],
+  "whole": [
+   "w4vy61p"
+  ]
+ },
+ {
+  "name": "column on a wall between two thicker walls (Sediment L12)",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "wdtf0q4",
+    "x1": 13.569554,
+    "y1": 228.166667,
+    "x2": 68.940945,
+    "y2": 228.166667,
+    "thick": 7.75
+   },
+   {
+    "id": "wa4p458",
+    "x1": 41.053806,
+    "y1": 228.166667,
+    "x2": 44.006562,
+    "y2": 228.166667,
+    "thick": 17.75
+   },
+   {
+    "id": "waujtt3",
+    "x1": 31.833333,
+    "y1": 229,
+    "x2": 44.904199,
+    "y2": 229,
+    "thick": 10
+   },
+   {
+    "id": "wd0xvug",
+    "x1": 31.833333,
+    "y1": 227.333333,
+    "x2": 44.904199,
+    "y2": 227.333333,
+    "thick": 10
+   }
+  ],
+  "doors": [],
+  "whole": [
+   "wa4p458"
+  ]
+ },
+ {
+  "name": "column on a wall that ends at a thin wall (Sediment L7, its glass wall as a plain one)",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "wz7lspd",
+    "x1": 41,
+    "y1": 88.115483,
+    "x2": 41,
+    "y2": 329.71785,
+    "thick": 4
+   },
+   {
+    "id": "woz7uje",
+    "x1": 40.666667,
+    "y1": 228.166667,
+    "x2": 96.440945,
+    "y2": 228.166667,
+    "thick": 7.75
+   },
+   {
+    "id": "wg7k534",
+    "x1": 41,
+    "y1": 228.166667,
+    "x2": 43.952756,
+    "y2": 228.166667,
+    "thick": 17.75
+   }
+  ],
+  "doors": []
+ },
+ {
+  "name": "corner drawn a hair past itself (Sediment L5)",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "wc4rd89",
+    "x1": 205,
+    "y1": 295.736221,
+    "x2": 216.87664,
+    "y2": 295.736221,
+    "thick": 6
+   },
+   {
+    "id": "wf29krc",
+    "x1": 216.833333,
+    "y1": 307.333333,
+    "x2": 216.833333,
+    "y2": 295.736221,
+    "thick": 6
+   }
+  ],
+  "doors": []
+ },
+ {
+  "name": "thin wall inside a thick one (Sediment L5)",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "wvk3xn0",
+    "x1": 86.166667,
+    "y1": 272.784777,
+    "x2": 86.166667,
+    "y2": 261.236221,
+    "thick": 6
+   },
+   {
+    "id": "wxlbjqu",
+    "x1": 86.198163,
+    "y1": 368.166667,
+    "x2": 86.198163,
+    "y2": 261.236221,
+    "thick": 15.75
+   }
+  ],
+  "doors": [
+   {
+    "id": "dsak0kx",
+    "wall": "wxlbjqu",
+    "s": 75.147113,
+    "width": 6,
+    "swing": 1,
+    "hinge": 0
+   }
+  ]
+ },
+ {
+  "name": "three ends round in a ring",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "a",
+    "x1": 10,
+    "y1": 30,
+    "x2": 30,
+    "y2": 30,
+    "thick": 12
+   },
+   {
+    "id": "b",
+    "x1": 40,
+    "y1": 14,
+    "x2": 30.3,
+    "y2": 30.2,
+    "thick": 12
+   },
+   {
+    "id": "c",
+    "x1": 40,
+    "y1": 46,
+    "x2": 30.2,
+    "y2": 29.8,
+    "thick": 12
+   }
+  ],
+  "doors": []
+ },
+ {
+  "name": "a side wall moved onto a column, then undone",
+  "kind": "join",
+  "walls": [
+   {
+    "id": "col",
+    "x1": 28.4,
+    "y1": 20,
+    "x2": 33.65,
+    "y2": 20,
+    "thick": 31.5
+   },
+   {
+    "id": "l",
+    "x1": 10,
+    "y1": 20,
+    "x2": 31,
+    "y2": 20,
+    "thick": 4.75
+   },
+   {
+    "id": "r",
+    "x1": 56,
+    "y1": 20,
+    "x2": 31.1,
+    "y2": 20,
+    "thick": 7.75
+   },
+   {
+    "id": "side",
+    "x1": 44,
+    "y1": 40,
+    "x2": 44,
+    "y2": 20,
+    "thick": 4.75
+   }
+  ],
+  "doors": [
+   {
+    "id": "d",
+    "wall": "l",
+    "s": 6,
+    "width": 6,
+    "swing": 1,
+    "hinge": 0
+   }
+  ],
+  "move": {
+   "id": "side",
+   "dx": -12,
+   "dy": 0
+  },
+  "whole": [
+   "col"
+  ]
+ }
+]

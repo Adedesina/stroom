@@ -1,0 +1,26 @@
+{
+ "about": "For the controller. may_change: what a join fix may touch. runs: the source files this check really executes; a change to any other file is not judged by it.",
+ "may_change": [
+  "src/walls.js"
+ ],
+ "runs": [
+  "src/analyze.js",
+  "src/catalog.js",
+  "src/curve.js",
+  "src/history.js",
+  "src/levels.js",
+  "src/lifts.js",
+  "src/model.js",
+  "src/openings.js",
+  "src/prisms.js",
+  "src/rules.js",
+  "src/spaces.js",
+  "src/stairs.js",
+  "src/sun.js",
+  "src/walls.js"
+ ],
+ "pinned_by_hash": [
+  "vendor/clipper2.js",
+  "vendor/suncalc.js"
+ ]
+}
