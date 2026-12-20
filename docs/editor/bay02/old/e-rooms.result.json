@@ -1,0 +1,355 @@
+{
+ "name": "e-rooms",
+ "from": 4,
+ "to": 5,
+ "before": [
+  {
+   "rows": {
+    "r6c27ua": {
+     "id": "r6c27ua",
+     "wall": "front",
+     "a": -0.666667,
+     "b": -0.666667,
+     "n": 4,
+     "width": 20,
+     "ends": "half",
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved",
+     "own": {
+      "1": {
+       "door": {
+        "width": 6,
+        "head": 84,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "wins": {
+    "r6c27ua-0": {
+     "id": "r6c27ua-0",
+     "wall": "front",
+     "s": 9.5,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 0,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved"
+    },
+    "r6c27ua-1": {
+     "id": "r6c27ua-1",
+     "wall": "front",
+     "s": 49.833333,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 1,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 84,
+      "swing": 1
+     }
+    },
+    "r6c27ua-2": {
+     "id": "r6c27ua-2",
+     "wall": "front",
+     "s": 90.166667,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 2,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved"
+    },
+    "r6c27ua-3": {
+     "id": "r6c27ua-3",
+     "wall": "front",
+     "s": 130.5,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 3,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved"
+    }
+   },
+   "doors": [],
+   "cut": {
+    "r6c27ua-0": true,
+    "r6c27ua-1": true,
+    "r6c27ua-2": true,
+    "r6c27ua-3": true
+   },
+   "from": {},
+   "inside": [
+    [
+     "in:r6c27ua-1",
+     true
+    ]
+   ],
+   "red": [
+    "Hall 1 has no way in",
+    "Hall 3 has no way in",
+    "Hall 4 has no way in"
+   ],
+   "red_n": 3
+  }
+ ],
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n7 solid wallsthickness, height and line\n4 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n4 roomsnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n4 windowsa plain pane: no frame\n7 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn.",
+  "after-L1": "IN THE FILE\n7 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n3 doors or windowsdoes not fit on its wall\n4 roomsnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 windowsa plain pane: no frame\n7 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 6 geometry issues (see the panel). They go into the file as drawn.",
+  "undone-L1": "IN THE FILE\n7 solid wallsthickness, height and line\n4 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n4 roomsnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n4 windowsa plain pane: no frame\n7 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn.",
+  "reopened-L1": "IN THE FILE\n7 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n3 doors or windowsdoes not fit on its wall\n4 roomsnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 windowsa plain pane: no frame\n7 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 6 geometry issues (see the panel). They go into the file as drawn."
+ },
+ "row": "r6c27ua",
+ "selected": "r6c27ua-1",
+ "offered": [
+  [
+   1,
+   true,
+   "1 with 70\u2032-8\u2033 \u00b7 21.54 m between them. Runs into 1 wall or column behind"
+  ],
+  [
+   2,
+   true,
+   "2 with 30\u2032-4\u2033 \u00b7 9.25 m between them. Runs into 2 walls or columns behind"
+  ],
+  [
+   3,
+   true,
+   "3 with 16\u2032-10\u215d\u2033 \u00b7 5.15 m between them. Runs into 1 wall or column behind"
+  ],
+  [
+   4,
+   false,
+   "4 with 10\u2032-2\u2033 \u00b7 3.10 m between them"
+  ],
+  [
+   5,
+   true,
+   "5 with 6\u2032-1\u215d\u2033 \u00b7 1.87 m between them. Runs into 3 walls or columns behind"
+  ],
+  [
+   6,
+   true,
+   "6 with 3\u2032-5\u215c\u2033 \u00b7 1.05 m between them. Runs into 2 walls or columns behind"
+  ],
+  [
+   7,
+   true,
+   "7 with 1\u2032-6\u00bc\u2033 \u00b7 0.46 m between them. Runs into 3 walls or columns behind"
+  ],
+  [
+   8,
+   true,
+   "8 with 0\u2032-1\u2033 \u00b7 0.03 m between them. Runs into 6 walls or columns behind. The end ones would run past the wall"
+  ]
+ ],
+ "while_pointing": {
+  "saved": false,
+  "tried": 5,
+  "title": "5 with 6\u2032-1\u215d\u2033 \u00b7 1.87 m between them. Runs into 3 walls or columns behind",
+  "note_in_panel": 0,
+  "top_bar": null
+ },
+ "wheel_at": [
+  5
+ ],
+ "wheel_only": {
+  "straight after": false,
+  "1.3 s later, nothing pressed": true,
+  "rows": [
+   5
+  ]
+ },
+ "cancel": {
+  "move off": true,
+  "Esc while pointing": false,
+  "close while pointing": true,
+  "wheel, then Esc": true,
+  "undo of the wheel change: rows and openings": [
+   true
+  ]
+ },
+ "clicks": 1,
+ "panel_after": [
+  "Runs into 3 walls or columns behind.\nNothing is moved for you."
+ ],
+ "toast": "Saved stroom-level-1.ifc",
+ "after": [
+  {
+   "rows": {
+    "r6c27ua": {
+     "id": "r6c27ua",
+     "wall": "front",
+     "a": -0.666667,
+     "b": -0.666667,
+     "n": 5,
+     "width": 20,
+     "ends": "half",
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved",
+     "own": {
+      "1": {
+       "door": {
+        "width": 6,
+        "head": 84,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "wins": {
+    "r6c27ua-0": {
+     "id": "r6c27ua-0",
+     "wall": "front",
+     "s": 5.466666,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 0,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved"
+    },
+    "r6c27ua-1": {
+     "id": "r6c27ua-1",
+     "wall": "front",
+     "s": 37.733333,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 1,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 84,
+      "swing": 1
+     }
+    },
+    "r6c27ua-2": {
+     "id": "r6c27ua-2",
+     "wall": "front",
+     "s": 70,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 2,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved"
+    },
+    "r6c27ua-3": {
+     "id": "r6c27ua-3",
+     "wall": "front",
+     "s": 102.266667,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 3,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved"
+    },
+    "r6c27ua-4": {
+     "id": "r6c27ua-4",
+     "wall": "front",
+     "s": 134.533334,
+     "width": 20,
+     "row": "r6c27ua",
+     "i": 4,
+     "sill": 0,
+     "head": 96,
+     "glaze": "curved"
+    }
+   },
+   "doors": [],
+   "cut": {
+    "r6c27ua-0": true,
+    "r6c27ua-1": false,
+    "r6c27ua-2": false,
+    "r6c27ua-3": false,
+    "r6c27ua-4": true
+   },
+   "from": {},
+   "inside": [
+    [
+     "in:r6c27ua-1",
+     true
+    ]
+   ],
+   "red": [
+    "Hall 1 has no way in",
+    "Hall 3 has no way in",
+    "Hall 4 has no way in",
+    "A window runs across a wall or past the end of its own: it is not cut",
+    "A window runs across a wall or past the end of its own: it is not cut",
+    "A window runs across a wall or past the end of its own: it is not cut"
+   ],
+   "red_n": 6
+  }
+ ],
+ "undo_is_before": [
+  {
+   "rows": true,
+   "wins": true,
+   "doors": true,
+   "cut": true,
+   "from": true,
+   "inside": true,
+   "red": true
+  }
+ ],
+ "redo_is_after": [
+  {
+   "rows": true,
+   "wins": true,
+   "doors": true,
+   "cut": true,
+   "from": true,
+   "inside": true,
+   "red": true
+  }
+ ],
+ "reopened_is_after": [
+  {
+   "rows": true,
+   "wins": true,
+   "doors": true,
+   "cut": true,
+   "from": true,
+   "inside": true,
+   "red": true
+  }
+ ],
+ "undo_after_reopening_is_before": [
+  {
+   "rows": true,
+   "wins": true,
+   "doors": true,
+   "cut": true,
+   "from": true,
+   "inside": true,
+   "red": true
+  }
+ ],
+ "old number offered again": true,
+ "number_put_back_is_before": [
+  {
+   "rows": true,
+   "wins": true,
+   "doors": true,
+   "cut": true,
+   "from": true,
+   "inside": true,
+   "red": true
+  }
+ ],
+ "errors": [],
+ "blocked": []
+}

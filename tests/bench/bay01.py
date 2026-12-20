@@ -122,7 +122,10 @@ try:
             u.css('#bUndo'); pg.wait_for_timeout(400); R['undo_is_before'] = cmp(both(), R['before']); ifc('undone'); u.css('#bRedo'); pg.wait_for_timeout(400); R['redo_is_after'] = cmp(both(), R['after'])
             # ---- saved, opened in another window with nothing in it, then undone there; and the number put back without undo ----
             u2, u = u, window(b); pg = u.p; opened(u, OUT / f'{name}-after.json'); R['reopened_is_after'] = cmp(both(), R['after']); ifc('reopened'); u.css('#bUndo'); pg.wait_for_timeout(400); R['undo_after_reopening_is_before'] = cmp(both(), R['before']); u.css('#bRedo'); pg.wait_for_timeout(400)
-            enter(); back = f'[data-n="{n0}"]'; pg.locator(back).scroll_into_view_if_needed(); u.css(back); pg.wait_for_timeout(400); u.css('#evX'); R['number_put_back_is_before'] = cmp(both(), R['before']); pictures('5-put-back')
+            # the old number picked again on the changed row: redo first, since undo has just given the old row back
+            u.css('#bRedo'); pg.wait_for_timeout(400); enter(); back = f'[data-n="{n0}"]'; R['old number offered again'] = pg.locator(back).count() > 0
+            if R['old number offered again']: pg.locator(back).scroll_into_view_if_needed(); u.css(back); pg.wait_for_timeout(400); u.css('#evX'); R['number_put_back_is_before'] = cmp(both(), R['before']); pictures('5-put-back')
+            else: u.css('#evX'); R['number_put_back_is_before'] = 'not offered: the old number does not fit the changed row'
             R['errors'] = u.errors + u2.errors; R['blocked'] = sorted(set(blocked)); (OUT / f'{name}.result.json').write_text(json.dumps(R, indent=1))
             print(json.dumps({k: v for k, v in R.items() if k not in ('before', 'after', 'offered', 'ifc_window')}, indent=1))
         print('errors', u.errors, 'blocked', sorted(set(blocked))); b.close()

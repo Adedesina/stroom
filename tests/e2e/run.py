@@ -2327,6 +2327,24 @@ def el17(app):
 
 
 
+@test('EL19', 'An entrance whose opening a wall runs across is no way in', 'The door keeps its id and size, the room behind it has no way in and the plan says why; a wall whose face reaches into the opening but whose centre line stays outside leaves the way in; undo gives it back')
+def el19(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(200); app.p.click('#evDoor'); app.p.wait_for_timeout(200); app.p.click('#evX'); app.key('Escape')
+    o = next(o for o in wins(app) if o.get('door')); x0 = o['s'] + 0.6; way = lambda: app.ev("[__rg.A.front.length, __rg.A.doors.filter(d => d.inside && d.valid).length, __rg.A.checks.filter(c => c.rule === 'roomDoor').length, __rg.A.checks.filter(c => c.msg.startsWith('An entrance stands')).length]"); w0 = way()
+    # test data: a wall from the front wall to the back, near one side of the entrance's opening: first its centre line just outside the opening (its face inside),
+    # then just inside it (beside the door, not in it). Either way it splits the hall, and the part without the entrance has no way in.
+    side = lambda x: app.ev(f"(__rg.commit({{t: 'addWall', id: 'x', x1: {x}, y1: 0, x2: {x}, y2: 60, thick: 8}}), 0)") or app.p.wait_for_timeout(250)
+    side(o['s'] - 0.4); w1 = way(); app.key('Meta+z'); app.p.wait_for_timeout(250); side(x0); w2 = way(); shot = app.shot('EL19_entrance_shut'); same = next(q for q in wins(app) if q['id'] == o['id'])['door'] == o['door']
+    app.key('Meta+z'); app.p.wait_for_timeout(250); w3 = way()
+    # and a wall whose face reaches into the door itself, its centre line still outside the opening: the door is narrower, by how much is said
+    c = o['s'] - 0.1; ds = o['s'] + (o['width'] - min(o['door']['width'], o['width'] - 2 * 2 / CELL)) / 2; th = round(2 * (ds - c + 1) * CELL)      # its face 6 in into the door
+    app.ev(f"(__rg.commit({{t: 'addWall', id: 'x', x1: {c}, y1: 0, x2: {c}, y2: 60, thick: {th}}}), 0)"); app.p.wait_for_timeout(250)
+    narrow = app.ev("__rg.A.checks.filter(c => c.rule === 'doorWall').map(c => c.msg)"); app.key('Meta+z'); app.p.wait_for_timeout(250)
+    ok = w0 == [1, 1, 0, 0] and w1 == [1, 1, 1, 0] and w2 == [0, 0, 2, 1] and same and w3 == w0 and len(narrow) == 1 and 'in left' in narrow[0]
+    return ok, f'[front doors, entrances that open, rooms with no way in, shut entrances]: before {w0}, wall whose face only reaches into the opening {w1}, wall across the opening {w2}, after undo {w3}; door kept {same}; a wall face in the door itself: {narrow}', shot
+
+
+
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')
 def el18(app):
     app.reset([{'t': 'addWall', 'id': 'top', 'x1': 20, 'y1': 20, 'x2': 80, 'y2': 20, 'thick': 8}], scale=12, ox=250, oy=100); out = []

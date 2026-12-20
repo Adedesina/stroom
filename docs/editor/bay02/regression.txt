@@ -1,0 +1,20 @@
+Browser suite, network outside this computer blocked: 145 PASS / 148
+FAIL M02 See vacant land and pick a vacant lot
+     error: TimeoutError: Page.wait_for_function: Timeout 60000ms exceeded.
+--
+FAIL TF04 Load a large lot
+     error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+--
+FAIL TF05 Click corners while looking at a whole 20 acre lot
+     error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+PASS EL17 Make one arch of a row an entrance
+     doors in 1 of 6 arches; ways in and rooms shut off: [0, 1], [1, 0], taken out [0, 1]; wall the same True; opens out True, turned True; typed [{'width': 14, 'head': 84, 'swing': 1}]; 20 ft refused True; undo True, reopened True
+PASS EL19 An entrance whose opening a wall runs across is no way in
+     [front doors, entrances that open, rooms with no way in, shut entrances]: before [1, 1, 0, 0], wall whose face only reaches into the opening [1, 1, 1, 0], wall across the opening [0, 0, 2, 1], after undo [1, 1, 0, 0]; door kept True; a wall face in the door itself: ['A wall stands in a door: 66 of 72 in left']
+
+Unit pages:
+tests.html PASS 45 FAIL 0
+tests-walls.html PASS 164 FAIL 0
+tests-site.html PASS 47 FAIL 0
+
+EL19 on the code before the fix: FAIL (wall across the opening gave [1, 1, 1, 0]: the entrance still counted)

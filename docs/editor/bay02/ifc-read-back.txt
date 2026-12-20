@@ -1,0 +1,47 @@
+e-clear       before    L1: stored  4  passes through  4  solid wall  0  IfcOpeningElement  4  IfcWindow  4  IfcDoor  0  not as the project file says: []
+e-clear       after     L1: stored  5  passes through  5  solid wall  0  IfcOpeningElement  5  IfcWindow  5  IfcDoor  0  not as the project file says: []
+e-clear       undone    L1: stored  4  passes through  4  solid wall  0  IfcOpeningElement  4  IfcWindow  4  IfcDoor  0  not as the project file says: []
+e-clear       reopened  L1: stored  5  passes through  5  solid wall  0  IfcOpeningElement  5  IfcWindow  5  IfcDoor  0  not as the project file says: []
+e-partial     before    L1: stored  4  passes through  2  solid wall  2  IfcOpeningElement  2  IfcWindow  2  IfcDoor  0  not as the project file says: []
+                      solid: 0, 3 (numbers in the row)
+e-partial     after     L1: stored  3  passes through  0  solid wall  3  IfcOpeningElement  0  IfcWindow  0  IfcDoor  0  not as the project file says: []
+                      solid: 0, 1, 2 (numbers in the row)
+e-partial     undone    L1: stored  4  passes through  2  solid wall  2  IfcOpeningElement  2  IfcWindow  2  IfcDoor  0  not as the project file says: []
+                      solid: 0, 3 (numbers in the row)
+e-partial     reopened  L1: stored  3  passes through  0  solid wall  3  IfcOpeningElement  0  IfcWindow  0  IfcDoor  0  not as the project file says: []
+                      solid: 0, 1, 2 (numbers in the row)
+e-rooms       before    L1: stored  4  passes through  4  solid wall  0  IfcOpeningElement  4  IfcWindow  4  IfcDoor  0  not as the project file says: []
+e-rooms       after     L1: stored  5  passes through  2  solid wall  3  IfcOpeningElement  2  IfcWindow  2  IfcDoor  0  not as the project file says: []
+                      solid: 1, 2, 3 (numbers in the row)
+e-rooms       undone    L1: stored  4  passes through  4  solid wall  0  IfcOpeningElement  4  IfcWindow  4  IfcDoor  0  not as the project file says: []
+e-rooms       reopened  L1: stored  5  passes through  2  solid wall  3  IfcOpeningElement  2  IfcWindow  2  IfcDoor  0  not as the project file says: []
+                      solid: 1, 2, 3 (numbers in the row)
+e-second      before    L1: stored  4  passes through  4  solid wall  0  IfcOpeningElement  5  IfcWindow  4  IfcDoor  1  not as the project file says: []
+e-second      after     L1: stored  5  passes through  2  solid wall  3  IfcOpeningElement  3  IfcWindow  2  IfcDoor  1  not as the project file says: []
+                      solid: 1, 2, 3 (numbers in the row)
+e-second      undone    L1: stored  4  passes through  4  solid wall  0  IfcOpeningElement  5  IfcWindow  4  IfcDoor  1  not as the project file says: []
+e-second      reopened  L1: stored  5  passes through  2  solid wall  3  IfcOpeningElement  3  IfcWindow  2  IfcDoor  1  not as the project file says: []
+                      solid: 1, 2, 3 (numbers in the row)
+hotel-nopiers before    L1: stored 20  passes through 20  solid wall  0  IfcOpeningElement 36  IfcWindow 20  IfcDoor 12  not as the project file says: []
+hotel-nopiers before    L2: stored 20  passes through 20  solid wall  0  IfcOpeningElement 34  IfcWindow 20  IfcDoor 10  not as the project file says: []
+hotel-nopiers after     L1: stored 18  passes through 16  solid wall  2  IfcOpeningElement 32  IfcWindow 16  IfcDoor 12  not as the project file says: []
+                      solid: 2, 5 (numbers in the row)
+hotel-nopiers after     L2: stored 18  passes through 18  solid wall  0  IfcOpeningElement 32  IfcWindow 18  IfcDoor 10  not as the project file says: []
+hotel-nopiers undone    L1: stored 20  passes through 20  solid wall  0  IfcOpeningElement 36  IfcWindow 20  IfcDoor 12  not as the project file says: []
+hotel-nopiers undone    L2: stored 20  passes through 20  solid wall  0  IfcOpeningElement 34  IfcWindow 20  IfcDoor 10  not as the project file says: []
+hotel-nopiers reopened  L1: stored 18  passes through 16  solid wall  2  IfcOpeningElement 32  IfcWindow 16  IfcDoor 12  not as the project file says: []
+                      solid: 2, 5 (numbers in the row)
+hotel-nopiers reopened  L2: stored 18  passes through 18  solid wall  0  IfcOpeningElement 32  IfcWindow 18  IfcDoor 10  not as the project file says: []
+hotel-piers   before    L1: stored 20  passes through 20  solid wall  0  IfcOpeningElement 36  IfcWindow 20  IfcDoor 12  not as the project file says: []
+hotel-piers   before    L2: stored 20  passes through 20  solid wall  0  IfcOpeningElement 34  IfcWindow 20  IfcDoor 10  not as the project file says: []
+hotel-piers   after     L1: stored 18  passes through 10  solid wall  8  IfcOpeningElement 26  IfcWindow 10  IfcDoor 12  not as the project file says: []
+                      solid: 0, 1, 2, 3, 4, 5, 6, 7 (numbers in the row)
+hotel-piers   after     L2: stored 18  passes through 10  solid wall  8  IfcOpeningElement 24  IfcWindow 10  IfcDoor 10  not as the project file says: []
+                      solid: 0, 1, 2, 3, 4, 5, 6, 7 (numbers in the row)
+hotel-piers   undone    L1: stored 20  passes through 20  solid wall  0  IfcOpeningElement 36  IfcWindow 20  IfcDoor 12  not as the project file says: []
+hotel-piers   undone    L2: stored 20  passes through 20  solid wall  0  IfcOpeningElement 34  IfcWindow 20  IfcDoor 10  not as the project file says: []
+hotel-piers   reopened  L1: stored 18  passes through 10  solid wall  8  IfcOpeningElement 26  IfcWindow 10  IfcDoor 12  not as the project file says: []
+                      solid: 0, 1, 2, 3, 4, 5, 6, 7 (numbers in the row)
+hotel-piers   reopened  L2: stored 18  passes through 10  solid wall  8  IfcOpeningElement 24  IfcWindow 10  IfcDoor 10  not as the project file says: []
+                      solid: 0, 1, 2, 3, 4, 5, 6, 7 (numbers in the row)
+disagreements 0

@@ -203,7 +203,10 @@ export function analyze(s, opts = {}) {
   for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
   wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
   // the doors in glazed openings (openings.js, doorIn): a way through like any door, but the wall is already open there
-  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), g = d && doorGeom(s, d); if (g) { g.inside = o.id; g.virtual = true; doors.push(g); } }
+  // It is a way through only where its opening is really cut: an opening a wall runs across is not cut (openings.js), and the door in it
+  // stands in solid wall. It keeps its place and its id, and comes back by itself when the opening is cut again.
+  const cutHere = new Map(wins.filter((g) => !g.virtual).map((g) => [g.id, g.valid]));
+  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), g = d && doorGeom(s, d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
   const ownDoors = doors.filter((g) => !g.inside);
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
@@ -400,11 +403,15 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- a wall standing in a door: measured over whole footprints, because 'valid' only asks whether a centreline crosses it ----
+  // (an entrance in an opening too: doorIn gives its own place and width)
   for (const g of doors) {
-    const d = !g.entry && g.kind === 'door' && s.doors[g.id], c = d && doorClear(s, d); if (!c || !c.by.length || (d.width - c.clear) * CELL_IN <= RULES.doorWall.value) continue;
+    const d = !g.entry && !g.shut && (g.inside ? doorIn(s.wins[g.inside]) : g.kind === 'door' && s.doors[g.id]), c = d && doorClear(s, d); if (!c || !c.by.length || (d.width - c.clear) * CELL_IN <= RULES.doorWall.value) continue;
     const left = g.valid ? Math.round(c.clear * CELL_IN) : 0;      // a door that is not valid is not cut at all
     add({ key: `door:${g.id}:wall`, level: left < 1 ? 'hard' : 'soft', rule: 'doorWall', msg: left < 1 ? 'A wall stands in a door: no way through' : `A wall stands in a door: ${left} of ${Math.round(d.width * CELL_IN)} in left`, at: { x: g.mid[0], y: g.mid[1] }, door: g.id });
   }
+
+  // ---- an entrance in an opening that is not cut ----
+  for (const g of doors) if (g.shut) add({ key: `shut:${g.id}`, level: 'hard', rule: 'openClash', msg: 'An entrance stands in an opening that is not cut: there is no way through it', at: { x: g.mid[0], y: g.mid[1] }, win: g.inside });
 
   // ---- openings that run into each other, or a window across a wall that meets its own (it is then not cut) ----
   {

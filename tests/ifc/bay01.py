@@ -12,7 +12,7 @@ def hits(m, o, d):
     V, F = m; a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; e1, e2 = b - a, c - a; h = np.cross(d, e2); det = np.einsum('ij,ij->i', e1, h); ok = abs(det) > 1e-12; k = np.where(ok, 1 / np.where(ok, det, 1), 0)
     s = o - a; u = np.einsum('ij,ij->i', s, h) * k; q = np.cross(s, e1); v = (q @ d) * k; t = np.einsum('ij,ij->i', e2, q) * k; return int((ok & (u >= -1e-9) & (v >= -1e-9) & (u + v <= 1 + 1e-9) & (abs(t) < 1.0)).sum())
 bad = 0; res = {}
-for name in ('rooms', 'clear', 'hotel-piers', 'hotel-nopiers'):
+for name in sorted(p.name[:-len('.result.json')] for p in D.glob('*.result.json')):      # every run in the folder
     R = json.loads((D / f'{name}.result.json').read_text()); geo = json.loads((D / f'{name}.walls.json').read_text())
     for t, key in (('before', 'before'), ('after', 'after'), ('undone', 'before'), ('reopened', 'after')):
         for i in range(len(R[key])):

@@ -13,6 +13,7 @@
 - Arches can be fitted between the columns: one, two or three in every space, offered beside the even arrangements. Move a column and they follow. An arch you changed by itself keeps its change when a column comes or goes. A space too narrow is left empty, and the editor says so.
 - A wall drawn square by a typed angle is now exactly square, to the last digit.
 - Any glazed arch or rectangle that stands on the floor can be made an entrance: a door in the middle with glass around it. Set its size and which way it opens. Rooms count it as a way in. The door itself is not in the IFC file yet, and the export says so.
+- Fixed: an entrance in an opening that is not cut (a wall runs across the opening) counted as a way in, though the wall there is solid. It now counts only when its opening is cut. The door keeps its place and size, the plan marks it, and it works again as soon as the opening is cut. A wall whose side reaches into an entrance's door is now measured as for any door: the plan says how many inches are left.
 - Where a tall glazed arch passes a floor, that floor stops at the glass.
 - Columns drawn beside a wall, or half in it, now count as being in an opening's way. Before, only walls that ended in it did.
 - Openings can be glass, or just open.
