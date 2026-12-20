@@ -968,7 +968,7 @@ def sv01(app):
 def sv02(app):
     app.reset([], scale=10); w = curve(app, [(0, 20), (12, 10), (26, 20), (40, 12), (52, 20)])[0]['id']
     at = lambda f: app.ev(f"(() => {{ const P = __rg.A.geo.walls.get('{w}').P; return P[Math.floor(P.length * {f})]; }})()")
-    app.p.mouse.dblclick(*app.scr(*at(.25))); m0 = app.ev('window.__rg.A.doors[0].mid'); a = app.ev(WALLS)
+    app.p.mouse.dblclick(*app.scr(12.98, 10.27)); m0 = app.ev('window.__rg.A.doors[0].mid'); a = app.ev(WALLS)
     app.key('Escape'); app.click(*at(.62)); app.drag((40, 12), (40, 6)); b = app.ev(WALLS); m1 = app.ev('window.__rg.A.doors[0].mid'); ok = app.ev('window.__rg.A.doors[0].valid')
     app.key('Meta+z'); u = app.ev(WALLS); app.key('Meta+Shift+z'); r = app.ev(WALLS); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); z = app.ev(WALLS); drift = math.dist(m0, m1) * 6
     return a != b and u == a and r == b and z == b and ok and drift < 3, f'door moved {drift:.2f} in while the wall was reshaped; undo exact {u == a}, redo exact {r == b}, reopened exact {z == b}, door still fits {ok}', app.shot('SV02_curve_door')

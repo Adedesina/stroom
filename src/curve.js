@@ -28,6 +28,7 @@ export function splineOf(w) {
   if (!c) { c = solve(knotsOf(w), w.tan || [], isLoop(w)); if (memo.size > 600) memo.clear(); memo.set(key, c); }
   return c;
 }
+const STRAY = 0.4 / 152.4;      // 0.4 mm, in cells
 function solve(Q, tan, loop) {
   Q = Q.filter((q, i) => !i || len(sub(q, Q[i - 1])) > 1e-6); const n = Q.length - 1;
   if (n < 1) return { P: [Q[0], Q[0]], T: [[1, 0], [1, 0]], S: [0, 0], K: [0, 0], at: [0, 1] };
@@ -54,7 +55,8 @@ function solve(Q, tan, loop) {
     }
     for (let i = n - 1; i > 0; i--) M[i] = i === n - 1 ? dp[i] : sub(dp[i], mul(M[i + 1], cp[i]));
   }
-  // points along it: close enough together that no step turns more than 4 degrees
+  // points along it: close enough together that no step turns more than 4 degrees, and none stands more than STRAY off the
+  // curve (the angle alone lets a big, gentle curve run 16 mm flat)
   const P = [], T = [], K = [], at = [0];
   const put = (i, u) => {
     const a = Q[i], b = Q[i + 1], H = h[i], m0 = mul(M[i], H), m1 = mul(M[i + 1], H), u2 = u * u, u3 = u2 * u;
@@ -63,10 +65,12 @@ function solve(Q, tan, loop) {
     const q = (k) => a[k] * (12 * u - 6) + m0[k] * (6 * u - 4) + b[k] * (6 - 12 * u) + m1[k] * (6 * u - 2);
     const v = [g(0), g(1)], s = len(v) || 1e-9; return { p: [f(0), f(1)], t: unit(v), k: cross(v, [q(0), q(1)]) / (s * s * s) };
   };
+  // the middle of a straight piece against the curve itself: half way between two points, how far the chord is from where the curve runs
+  const stray = (pts) => { let w = 0; for (let j = 1; j < pts.length; j++) { const a = pts[j - 1], b = pts[j]; w = Math.max(w, (len(sub(b.p, a.p)) ** 2 * Math.max(Math.abs(a.k), Math.abs(b.k))) / 8); } return w; };
   const push = (o) => { P.push(o.p); T.push(o.t); K.push(o.k); };
   for (let i = 0; i < n; i++) {
     let m = 2, pts; const most = () => { let w = 0; for (let j = 1; j <= m; j++) w = Math.max(w, Math.abs(angle(pts[j - 1].t, pts[j].t))); return w; };
-    for (;;) { pts = Array.from({ length: m + 1 }, (_, j) => put(i, j / m)); const w = most() / (4 * Math.PI / 180); if (w <= 1 || m >= 48) break; m = Math.min(48, Math.max(m + 1, Math.ceil(m * Math.min(w, 4)))); }
+    for (;;) { pts = Array.from({ length: m + 1 }, (_, j) => put(i, j / m)); const w = Math.max(most() / (4 * Math.PI / 180), Math.sqrt(stray(pts) / STRAY)); if (w <= 1 || m >= 96) break; m = Math.min(96, Math.max(m + 1, Math.ceil(m * Math.min(w, 4)))); }
     if (!i) push(put(0, 0)); for (let j = 1; j < m; j++) push(put(i, j / m)); push(put(i, 1));
     P[P.length - 1] = Q[i + 1]; at.push(P.length - 1);
   }
