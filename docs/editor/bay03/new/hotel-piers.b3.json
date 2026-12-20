@@ -1,0 +1,147 @@
+{
+ "name": "hotel-piers",
+ "from": 10,
+ "to": 8,
+ "steps at start": [
+  [
+   120,
+   120
+  ],
+  [
+   89,
+   89
+  ]
+ ],
+ "1 point, Esc, pointer still": {
+  "shown while pointing": [
+   8,
+   10
+  ],
+  "unchanged": true,
+  "writes": 0,
+  "steps": [
+   [
+    120,
+    120
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "preview left": null,
+  "ms": 1829
+ },
+ "2 wheel, then nothing": {
+  "shown": [
+   8,
+   10
+  ],
+  "first preview after last notch ms": null,
+  "unchanged": true,
+  "writes": 0,
+  "steps": [
+   [
+    120,
+    120
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "preview left": [
+   8,
+   10
+  ],
+  "ms": 1778
+ },
+ "3 wheel, Esc, pointer still": {
+  "shown": [
+   8,
+   10
+  ],
+  "unchanged": true,
+  "writes": 0,
+  "steps": [
+   [
+    120,
+    120
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "preview left": null,
+  "ms": 1516
+ },
+ "4 rapid wheel": {
+  "shown 120 ms after the last notch": [
+   8,
+   10
+  ],
+  "wanted": 8,
+  "unchanged": true,
+  "writes": 0,
+  "steps": [
+   [
+    120,
+    120
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "preview left": [
+   8,
+   10
+  ],
+  "ms": 2499
+ },
+ "5 wheel, Enter": {
+  "rows": [
+   8,
+   10
+  ],
+  "writes": 2,
+  "steps": [
+   [
+    121,
+    121
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "preview left": null,
+  "ms": 2051
+ },
+ "undo": {
+  "rows": [
+   10,
+   10
+  ],
+  "doc is the start": true
+ },
+ "redo": {
+  "rows": [
+   8,
+   10
+  ],
+  "same as confirmed": true
+ },
+ "reopened same as confirmed": true,
+ "click and wheel+Enter give the same": {
+  "rows": true,
+  "wins": true,
+  "doors": true,
+  "cut": true,
+  "inside": true,
+  "red": true
+ },
+ "errors": [],
+ "blocked": []
+}

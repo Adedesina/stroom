@@ -2154,14 +2154,14 @@ def el02(app):
     return seen == [6, 7, 8, 9] and gone and even and one, f'shown on the building {seen}; nothing left after moving away {gone}; kept 6: gaps {G} m, by hand {want:.3f}; ends {ends}; one undo takes it back {one}', shot
 
 
-@test('EL03', 'Change the number with the wheel, and get out with Esc', 'A notch is one more or one fewer; Esc leaves no trace, half way through a pull or a try')
+@test('EL03', 'Change the number with the wheel, and get out with Esc', 'A notch is one more or one fewer; waiting keeps nothing (BAY-03), Enter keeps it as one step; Esc leaves no trace, half way through a pull or a try')
 def el03(app):
     app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(150); t0 = whole(app); b = evc(app); app.p.mouse.move(b['x'] + 500, b['y'] + 80)
     app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(120); app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(120); n = app.ev('__rg.preview ? Object.keys(__rg.preview.s.wins).length : 0'); app.key('Escape'); app.p.wait_for_timeout(900); clean = whole(app) == t0 and app.ev('!__rg.preview') and app.p.locator('#elev').count() == 1
-    app.p.mouse.move(b['x'] + 501, b['y'] + 80); app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(1000); kept = len(wins(app)); app.key('Meta+z'); back = whole(app) == t0
+    app.p.mouse.move(b['x'] + 501, b['y'] + 80); app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(1500); rest = whole(app) == t0; app.key('Enter'); app.p.wait_for_timeout(300); kept = len(wins(app)); app.key('Meta+z'); back = whole(app) == t0
     g = ground(app); evdrag(app, (b['x'] + 300, g - 6), (b['x'] + 330, g - 60), up=False); app.key('Escape'); app.p.mouse.up(); app.p.wait_for_timeout(150); half = whole(app) == t0 and app.ev('!__rg.preview')
     app.key('Escape'); app.key('Escape'); app.p.wait_for_timeout(150); shut = app.p.locator('#elev').count() == 0
-    return n == 8 and clean and kept == 7 and back and half and shut, f'two notches try {n}; Esc: as before {clean}; one notch and a rest keeps {kept}, undo exact {back}; Esc in a half made pull leaves nothing {half}; then closes {shut}', None
+    return n == 8 and clean and rest and kept == 7 and back and half and shut, f'two notches try {n}; Esc: as before {clean}; one notch and 1.5 s rest keeps nothing {rest}; Enter keeps {kept}, undo exact {back}; Esc in a half made pull leaves nothing {half}; then closes {shut}', None
 
 
 @test('EL04', 'A row of arches, then a longer wall, one arch by itself, and reopening', 'The row keeps number and width and spreads again; the one changed keeps its own size; saved and reopened the same')
@@ -2342,6 +2342,16 @@ def el19(app):
     narrow = app.ev("__rg.A.checks.filter(c => c.rule === 'doorWall').map(c => c.msg)"); app.key('Meta+z'); app.p.wait_for_timeout(250)
     ok = w0 == [1, 1, 0, 0] and w1 == [1, 1, 1, 0] and w2 == [0, 0, 2, 1] and same and w3 == w0 and len(narrow) == 1 and 'in left' in narrow[0]
     return ok, f'[front doors, entrances that open, rooms with no way in, shut entrances]: before {w0}, wall whose face only reaches into the opening {w1}, wall across the opening {w2}, after undo {w3}; door kept {same}; a wall face in the door itself: {narrow}', shot
+
+
+
+@test('EL20', 'Esc with the pointer resting on a number', 'The try goes and stays gone until the pointer moves; nothing is kept or saved; leaving the elevation drops a wheel try')
+def el20(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(150); app.p.mouse.move(5, 5); t0 = whole(app)
+    app.p.hover('[data-n="4"]'); app.p.wait_for_timeout(300); tried = app.ev('!!__rg.preview'); app.key('Escape'); app.p.wait_for_timeout(600); gone = app.ev('!__rg.preview') and whole(app) == t0
+    app.p.wait_for_timeout(900); still = app.ev('!__rg.preview'); bx = app.p.locator('[data-n="4"]').bounding_box(); app.p.mouse.move(bx['x'] + bx['width'] / 2 + 8, bx['y'] + bx['height'] / 2 + 2, steps=3); app.p.wait_for_timeout(300); again = app.ev('!!__rg.preview')
+    app.p.mouse.move(5, 5); app.p.wait_for_timeout(200); b = evc(app); app.p.mouse.move(b['x'] + 500, b['y'] + 80); app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(200); w = app.ev('!!__rg.preview'); app.p.mouse.move(700, 120, steps=6); app.p.wait_for_timeout(400); left = app.ev('!__rg.preview') and whole(app) == t0
+    return tried and gone and still and again and w and left, f'tried {tried}; Esc with the pointer still: gone and nothing kept {gone}, still gone 0.9 s later {still}; a real move tries again {again}; a wheel try {w} goes when the pointer leaves, nothing kept {left}', None
 
 
 

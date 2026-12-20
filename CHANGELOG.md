@@ -2,7 +2,7 @@
 
 ## Not released yet · arches, drawn on the wall
 - Select a wall and press "Open its elevation" (or I) to see it square on. Drag on it to draw an arch or a rectangle. Pull the crown, the spring line, the sides and the sill, or double-click a size and type it.
-- After one opening is drawn, every even arrangement that fits the wall shows as a small picture with its gap. Point at one to try it on the building, scroll to change the number, click to keep it. Esc leaves everything as it was.
+- After one opening is drawn, every even arrangement that fits the wall shows as a small picture with its gap. Point at one to try it on the building, or scroll to change the number, then click or press Enter to keep it. Esc leaves everything as it was.
 - A row remembers its rule. When the wall gets longer or shorter you choose what gives way: the gap, the number or the width. One opening can be changed by itself.
 - When it no longer fits, or an arch runs into a door or a wall behind, Stroom says so in red and shows ways out. It never moves or removes anything by itself.
 - Arches work in curved walls too, in plan, 3D and IFC. In a straight wall the IFC file keeps their true arc. In a curved wall they are fine facets, within half a millimetre.
@@ -13,6 +13,8 @@
 - Arches can be fitted between the columns: one, two or three in every space, offered beside the even arrangements. Move a column and they follow. An arch you changed by itself keeps its change when a column comes or goes. A space too narrow is left empty, and the editor says so.
 - A wall drawn square by a typed angle is now exactly square, to the last digit.
 - Any glazed arch or rectangle that stands on the floor can be made an entrance: a door in the middle with glass around it. Set its size and which way it opens. Rooms count it as a way in. The door itself is not in the IFC file yet, and the export says so.
+- Changed: the wheel over an elevation now only shows a number. Enter, or a click on the lit number, keeps it. Before, it kept itself 0.7 s after the last notch, also when the openings ran into walls. Esc or moving out of the elevation goes back, and nothing is saved.
+- Fixed: Esc with the pointer resting on a number left that number shown. It now goes, and comes back only when the pointer moves.
 - Fixed: an entrance in an opening that is not cut (a wall runs across the opening) counted as a way in, though the wall there is solid. It now counts only when its opening is cut. The door keeps its place and size, the plan marks it, and it works again as soon as the opening is cut. A wall whose side reaches into an entrance's door is now measured as for any door: the plan says how many inches are left.
 - Where a tall glazed arch passes a floor, that floor stops at the glass.
 - Columns drawn beside a wall, or half in it, now count as being in an opening's way. Before, only walls that ended in it did.

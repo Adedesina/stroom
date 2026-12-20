@@ -111,7 +111,10 @@ try:
             R['wheel_at'] = u.read('window.__rg.preview ? Object.values(window.__rg.preview.s.rows).map(r => r.n) : null'); u.key('Escape'); pg.wait_for_timeout(1100); same['wheel, then Esc'] = doc() == d0 and not u.read('!!window.__rg.preview')
             for _ in range(abs(n1 - n0)): pg.mouse.wheel(0, 40 * step); pg.wait_for_timeout(60)
             R['wheel_only'] = {'straight after': doc() != d0}; pg.wait_for_timeout(1300); R['wheel_only']['1.3 s later, nothing pressed'] = doc() != d0; R['wheel_only']['rows'] = u.read('Object.values(window.__rg.state.rows).map(r => r.n)')
-            if doc() != d0: u.key('Escape'); u.key('Escape'); pg.wait_for_timeout(200); u.css('#bUndo'); pg.wait_for_timeout(300)
+            changed = doc() != d0; u.key('Escape'); pg.wait_for_timeout(200)      # since BAY-03 the wheel only shows: Esc drops it
+            if pg.locator('#evX').count(): u.css('#evX')
+            free(u)
+            if changed: u.css('#bUndo'); pg.wait_for_timeout(300)
             same['undo of the wheel change: rows and openings'] = [x['rows'] == y['rows'] and x['wins'] == y['wins'] for x, y in zip(both(), R['before'])]; R['cancel'] = same
             # ---- the change itself ----
             if not pg.locator('#evC').count(): enter()

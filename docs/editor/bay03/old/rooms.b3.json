@@ -1,0 +1,110 @@
+{
+ "name": "rooms",
+ "from": 4,
+ "to": 5,
+ "steps at start": [
+  [
+   6,
+   6
+  ]
+ ],
+ "1 point, Esc, pointer still": {
+  "shown while pointing": [
+   5
+  ],
+  "unchanged": true,
+  "writes": 0,
+  "steps": [
+   [
+    6,
+    6
+   ]
+  ],
+  "preview left": [
+   5
+  ],
+  "ms": 1820
+ },
+ "2 wheel, then nothing": {
+  "shown": [
+   5
+  ],
+  "first preview after last notch ms": null,
+  "unchanged": false,
+  "writes": 2,
+  "steps": [
+   [
+    7,
+    7
+   ]
+  ],
+  "preview left": null,
+  "ms": 1591
+ },
+ "3 wheel, Esc, pointer still": {
+  "shown": null,
+  "unchanged": true,
+  "writes": 0,
+  "steps": [
+   [
+    7,
+    7
+   ]
+  ],
+  "preview left": null,
+  "ms": 1528
+ },
+ "4 rapid wheel": {
+  "shown 120 ms after the last notch": [
+   6
+  ],
+  "wanted": 5,
+  "unchanged": false,
+  "writes": 2,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "preview left": null,
+  "ms": 2187
+ },
+ "5 wheel, Enter": {
+  "rows": [
+   6
+  ],
+  "writes": 2,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "preview left": null,
+  "ms": 1508
+ },
+ "undo": {
+  "rows": [
+   5
+  ],
+  "doc is the start": true
+ },
+ "redo": {
+  "rows": [
+   6
+  ],
+  "same as confirmed": true
+ },
+ "reopened same as confirmed": true,
+ "click and wheel+Enter give the same": {
+  "rows": false,
+  "wins": false,
+  "doors": true,
+  "cut": false,
+  "inside": true,
+  "red": false
+ },
+ "errors": [],
+ "blocked": []
+}
