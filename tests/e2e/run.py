@@ -2024,6 +2024,34 @@ def cr10(app):
     return door(open0) and door(open1) and whole0 and whole1 and moved and side and undo, f'only the door is open along the wall: before {door(open0)}, after {door(open1)}; column whole {whole0}, {whole1}; side wall moved {moved} and reaches the column {side}; one undo {undo}', shot
 
 
+# one small plan (test data): five doors, each in its own wall, and what stands at the far jamb of each
+COLS = [('far', 25.5), ('touch', 24), ('in', 23)]      # a thick column drawn in line with the wall: it starts 1.5 cells past the jamb (x 24), at it, or 1 cell inside the door
+def doors_by_columns():
+    ops = []
+    for i, (n, x) in enumerate(COLS): y = 10 + i * 16; ops += [{'t': 'addWall', 'id': 'w_' + n, 'x1': 0, 'y1': y, 'x2': 28, 'y2': y, 'thick': 8}, {'t': 'addWall', 'id': 'c_' + n, 'x1': x, 'y1': y, 'x2': x + 5, 'y2': y, 'thick': 30}, {'t': 'addDoor', 'id': 'd_' + n, 'wall': 'w_' + n, 's': 18, 'width': 6, 'swing': 1, 'hinge': 0}]
+    ops += [{'t': 'addWall', 'id': 'w_tee', 'x1': 44, 'y1': 10, 'x2': 72, 'y2': 10, 'thick': 8}, {'t': 'addWall', 'id': 'c_tee', 'x1': 68.2, 'y1': 10, 'x2': 68.2, 'y2': 18, 'thick': 8}, {'t': 'addDoor', 'id': 'd_tee', 'wall': 'w_tee', 's': 18, 'width': 6, 'swing': 1, 'hinge': 0}]      # a wall that tees in and takes 0.467 cell (71.1 mm) of the door
+    return ops + [{'t': 'addWall', 'id': 'w_arc', 'x1': 44, 'y1': 30, 'x2': 72, 'y2': 30, 'thick': 8}, {'t': 'addWall', 'id': 'c_arc', 'x1': 68.4, 'y1': 30, 'x2': 64, 'y2': 40, 'bulge': -2, 'thick': 8}, {'t': 'addDoor', 'id': 'd_arc', 'wall': 'w_arc', 's': 18, 'width': 6, 'swing': 1, 'hinge': 0}]      # a curved wall that leans over the door
+
+
+# how much of each door no wall stands in (mm), in the plan and in 3D 18 in off the floor: along seven lines across its wall's thickness, the least
+CLEAR = """async () => { const { wallPrisms } = await import('/src/prisms.js'), r = __rg, out = {}, sets = { plan: [...r.A.geo.walls.values()].map(w => w.rings), d3: wallPrisms(r.A.geo, false).filter(p => p.part !== 'glass' && p.y0 < 1.5 && p.y1 > 1.5).map(p => p.rings) };
+  for (const d of Object.values(r.state.doors)) { const w = r.state.walls[d.wall], L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), u = [(w.x2 - w.x1) / L, (w.y2 - w.y1) / L], n = [-u[1], u[0]], h = w.thick / 12; out[d.id.slice(2)] = Object.values(sets).map(S => Math.min(...[-.97, -.6, -.3, .003, .3, .6, .97].map(f => {
+    const O = [w.x1 + u[0] * d.s + n[0] * h * f, w.y1 + u[1] * d.s + n[1] * h * f], iv = [];
+    for (const rs of S) { const t = []; for (const R of rs) R.forEach((p, i) => { const q = R[(i + 1) % R.length], a = (p[0] - O[0]) * n[0] + (p[1] - O[1]) * n[1], b = (q[0] - O[0]) * n[0] + (q[1] - O[1]) * n[1]; if ((a < 0) !== (b < 0)) { const A = (p[0] - O[0]) * u[0] + (p[1] - O[1]) * u[1], B = (q[0] - O[0]) * u[0] + (q[1] - O[1]) * u[1]; t.push(A + (B - A) * a / (a - b)); } }); t.sort((a, b) => a - b); for (let i = 0; i + 1 < t.length; i += 2) if (t[i + 1] > 0 && t[i] < d.width) iv.push([Math.max(0, t[i]), Math.min(d.width, t[i + 1])]); }
+    iv.sort((a, b) => a[0] - b[0]); let at = 0, best = 0; for (const [a, b] of iv) { best = Math.max(best, a - at); at = Math.max(at, b); } return Math.round(Math.max(best, d.width - at) * 1524) / 10; }))); }
+  return out; }"""
+
+
+@test('CR11', 'Doors beside a column drawn in line with their wall', 'A column that stands clear of a door takes nothing from it; one that stands in it takes exactly what it covers; move, undo, save and reopen agree')
+def cr11(app):
+    app.reset(doors_by_columns(), scale=9, ox=400, oy=110); a = app.ev(CLEAR); ids = app.ev("[Object.keys(__rg.state.walls), Object.keys(__rg.state.doors)]"); drawn = app.ev("JSON.stringify(__rg.state)"); shot = app.shot('CR11_doors_by_columns'); near_ = lambda v, w: all(abs(x - w) < .2 for x in v)
+    first = near_(a['far'], 914.4) and near_(a['touch'], 914.4) and near_(a['in'], 762) and near_(a['tee'], 914.4 - 71.1) and a['arc'][0] < 914 and a['arc'][0] == a['arc'][1]
+    app.drag((28.6, 10), (25.6, 10)); app.key('Escape'); x = app.state()['walls']['c_far']['x1']; moved = app.ev(CLEAR)      # push the far column along its own line, 3 cells, into the door
+    want = round(min(914.4, (x - 18) * 152.4), 1); app.key('Meta+z'); back = app.ev("JSON.stringify(__rg.state)") == drawn and app.ev(CLEAR) == a
+    f = app.ev("JSON.stringify({ project: __rg.project })"); app.reset([]); app.p.set_input_files('#file', {'name': 'doors.json', 'mimeType': 'application/json', 'buffer': f.encode()}); app.p.wait_for_timeout(900); again = app.ev(CLEAR); ids2 = app.ev("[Object.keys(__rg.state.walls), Object.keys(__rg.state.doors)]")
+    return first and x != 25.5 and near_(moved['far'], want) and moved['in'] == a['in'] and back and again == a and ids2 == ids, f'clear width in plan and 3D of a 914.4 mm door: {a}; column pushed to {x - 24:+.2f} cells from the jamb: {moved["far"]} (it covers all but {want}); undo puts all back: {back}; after save and reopen the same: {again == a}, ids the same: {ids2 == ids}', shot
+
+
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')
 def x02(app):
     ops = []

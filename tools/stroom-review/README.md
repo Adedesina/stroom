@@ -36,9 +36,12 @@ network, no Docker socket. It cannot see whether the snapshot is a clean commit:
 
 ## What it does not look at
 - The screen, saving to disk, IFC files, curved walls, glass, corners left open on the outside. `tests-walls.html`, `tests/e2e` and `tests/ifc` do most of that.
-- **Known fault, left out of the cases (it fails today, before and after the join fix):** a door near the end of a thick column in line with its wall loses 170 mm in
-  plan and 3D, although the column does not reach it (Sediment level 6, door `d39qda3`; level 7, `dqkrmz6` is alike). The IFC file cuts the same door at full width.
-  Put `d39qda3` back into the level 6 column case once that is fixed.
+- **Doors and the walls around them.** The level 6 column case now carries its door `d39qda3` (fixed: an in-line column that stands clear of a door takes nothing
+  from it). The case holds only the door, its wall, the column and the thin wall. It does not judge, and this check would not see:
+  - the wall `wy6txdh` (level 6) and `w2jouud` (level 7), drawn right across the two doors: a question about the design, not about the join;
+  - what a curved or side wall at the other jamb takes of a door (about 36 mm at these two). Plan and 3D show it; the IFC file cuts the door at full width;
+  - where the editor lets a door be put: near an in-line column it still keeps back too much free wall;
+  - the IFC file itself.
 - Which wall holds a shared piece, in the level 7 case: in some positions the thin wall takes 50.8 mm of the column. Nothing is open, so it is not judged.
 - The source's code runs in a Node process that may only read its own work folder. Node calls that a seat belt, not a wall: the container is the wall.
 

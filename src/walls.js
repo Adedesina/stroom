@@ -311,7 +311,7 @@ export function solveWalls(s, doorGeoms = []) {
     if (it.ext[1]) P[n - 1] = add(P[n - 1], mul(endDir(it.P, 1), it.ext[1]));
     let g = thicken(P, it.t);
     if (it.cuts.length) g = difference(g, it.cuts.flat());
-    it.primary = g;
+    it.primary = it.whole = g;      // whole: before any opening is cut
   }
   // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
   //    that sits right at a junction never leaves a notch in the joined wall's corner
@@ -328,7 +328,10 @@ export function solveWalls(s, doorGeoms = []) {
     // an opening stops at the faces of the walls that meet its host: a door can't sit inside the wall it abuts
     // (a wall that only runs on from its host's end is met at the shared point: nothing is kept back, so glass passes from one to the other)
     const met = joins.filter((j) => j.a === it.id || j.b === it.id).map((j) => [byId.get(j.a === it.id ? j.b : j.a), j.on]).filter(([m]) => m && !o.also?.includes(m.id));
-    const cut = met.length ? difference([R], met.flatMap(([m, on]) => (on ? thicken(m.P, m.t) : thickenSq(m.P, m.t)))) : [R];
+    // A wall that ends in the host is taken a half thickness past its end, so that it reaches the host's far face. One that lies in line with the host
+    // (a column drawn on it) has nothing to reach: past its end is only more host, so it counts as it stands and no further.
+    const inLine = (m) => it.P.length === 2 && m.P.length === 2 && Math.abs(cross(endDir(m.P, 1), endDir(it.P, 1))) < 0.05;
+    const cut = met.length ? difference([R], met.flatMap(([m, on]) => (on ? thicken(m.P, m.t) : inLine(m) ? m.whole : thickenSq(m.P, m.t)))) : [R];
     const rings = intersect(it.primary, cut);
     // the glass (3D): a thin pane along each glazing line, inside the opening
     const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, 0.25))).flat()), cut) : null;

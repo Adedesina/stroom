@@ -211,7 +211,16 @@
     "thick": 7.75
    }
   ],
-  "doors": [],
+  "doors": [
+   {
+    "id": "d39qda3",
+    "wall": "wmlubtn",
+    "s": 16.833333,
+    "width": 6,
+    "swing": -1,
+    "hinge": 0
+   }
+  ],
   "whole": [
    "w2vo1hi"
   ]
