@@ -4,3 +4,5 @@ __pycache__/
 .vercel
 .claude/settings.local.json
 .claude/notify/
+tests/ifc/vendor/
+tests/ifc/out/

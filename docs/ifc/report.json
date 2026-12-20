@@ -1,0 +1,1706 @@
+{
+ "files": {
+  "a": [
+   [
+    "schema and IFC4 rules",
+    true,
+    "IFC4, 0 faults"
+   ],
+   [
+    "unit is the millimetre",
+    true,
+    "1 unit = 0.001 m"
+   ],
+   [
+    "counts",
+    true,
+    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
+   ],
+   [
+    "every wall carries its Stroom id",
+    true,
+    "compared by tag"
+   ],
+   [
+    "level height (placement and value)",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "level name",
+    true,
+    "Level 3"
+   ],
+   [
+    "everything is on that level",
+    true,
+    "14 elements"
+   ],
+   [
+    "walls fill their drawn line and thickness",
+    true,
+    "off by 0.267 mm at most"
+   ],
+   [
+    "walls go nowhere else (corners aside)",
+    true,
+    "off by 0.037 mm at most"
+   ],
+   [
+    "wall foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall axis ends",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall layer thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door sits in its wall",
+    true,
+    "host w0hqbzx"
+   ],
+   [
+    "door position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole is really cut",
+    true,
+    "0.36573 m3 cut, 0.36576 expected"
+   ],
+   [
+    "door swing side",
+    true,
+    "opens to (+1,+0)"
+   ],
+   [
+    "door hinge side",
+    true,
+    "SINGLE_SWING_RIGHT"
+   ],
+   [
+    "window sits in its wall",
+    true,
+    "host wnxkx4b"
+   ],
+   [
+    "window position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole is really cut",
+    true,
+    "0.32919 m3 cut, 0.32918 expected"
+   ],
+   [
+    "curved curtain wall wmn7kij stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij panes",
+    true,
+    "1 wide, 2 high"
+   ],
+   [
+    "curved curtain wall wmn7kij foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    true,
+    "off by 0.015 mm at most"
+   ],
+   [
+    "curved glass: stored as true arcs",
+    true,
+    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
+   ],
+   [
+    "curved glass: centre of the arc",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curve listed with the wall",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab top at the level, and its thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab edge on the outer wall faces (corners aside)",
+    true,
+    "off by 0.270 mm at most"
+   ],
+   [
+    "slab corner is a true arc",
+    true,
+    "radius [1236.8]"
+   ],
+   [
+    "listed dimensions",
+    true,
+    "off by 0.115 mm at most"
+   ]
+  ],
+  "b-reopened": [
+   [
+    "schema and IFC4 rules",
+    true,
+    "IFC4, 0 faults"
+   ],
+   [
+    "unit is the millimetre",
+    true,
+    "1 unit = 0.001 m"
+   ],
+   [
+    "counts",
+    true,
+    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
+   ],
+   [
+    "every wall carries its Stroom id",
+    true,
+    "compared by tag"
+   ],
+   [
+    "level height (placement and value)",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "level name",
+    true,
+    "Level 3"
+   ],
+   [
+    "everything is on that level",
+    true,
+    "14 elements"
+   ],
+   [
+    "walls fill their drawn line and thickness",
+    true,
+    "off by 0.267 mm at most"
+   ],
+   [
+    "walls go nowhere else (corners aside)",
+    true,
+    "off by 0.037 mm at most"
+   ],
+   [
+    "wall foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall axis ends",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall layer thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door sits in its wall",
+    true,
+    "host w0hqbzx"
+   ],
+   [
+    "door position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole is really cut",
+    true,
+    "0.36573 m3 cut, 0.36576 expected"
+   ],
+   [
+    "door swing side",
+    true,
+    "opens to (+1,+0)"
+   ],
+   [
+    "door hinge side",
+    true,
+    "SINGLE_SWING_RIGHT"
+   ],
+   [
+    "window sits in its wall",
+    true,
+    "host wnxkx4b"
+   ],
+   [
+    "window position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole is really cut",
+    true,
+    "0.32919 m3 cut, 0.32918 expected"
+   ],
+   [
+    "curved curtain wall wmn7kij stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij panes",
+    true,
+    "1 wide, 2 high"
+   ],
+   [
+    "curved curtain wall wmn7kij foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    true,
+    "off by 0.015 mm at most"
+   ],
+   [
+    "curved glass: stored as true arcs",
+    true,
+    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
+   ],
+   [
+    "curved glass: centre of the arc",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curve listed with the wall",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab top at the level, and its thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab edge on the outer wall faces (corners aside)",
+    true,
+    "off by 0.270 mm at most"
+   ],
+   [
+    "slab corner is a true arc",
+    true,
+    "radius [1236.8]"
+   ],
+   [
+    "listed dimensions",
+    true,
+    "off by 0.115 mm at most"
+   ]
+  ],
+  "c-edited": [
+   [
+    "schema and IFC4 rules",
+    true,
+    "IFC4, 0 faults"
+   ],
+   [
+    "unit is the millimetre",
+    true,
+    "1 unit = 0.001 m"
+   ],
+   [
+    "counts",
+    true,
+    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
+   ],
+   [
+    "every wall carries its Stroom id",
+    true,
+    "compared by tag"
+   ],
+   [
+    "level height (placement and value)",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "level name",
+    true,
+    "Level 3"
+   ],
+   [
+    "everything is on that level",
+    true,
+    "14 elements"
+   ],
+   [
+    "walls fill their drawn line and thickness",
+    true,
+    "off by 0.430 mm at most"
+   ],
+   [
+    "walls go nowhere else (corners aside)",
+    true,
+    "off by 0.035 mm at most"
+   ],
+   [
+    "wall foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall axis ends",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall layer thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door sits in its wall",
+    true,
+    "host w0hqbzx"
+   ],
+   [
+    "door position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole is really cut",
+    true,
+    "0.42668 m3 cut, 0.42672 expected"
+   ],
+   [
+    "door swing side",
+    true,
+    "opens to (+1,+0)"
+   ],
+   [
+    "door hinge side",
+    true,
+    "SINGLE_SWING_RIGHT"
+   ],
+   [
+    "window sits in its wall",
+    true,
+    "host wnxkx4b"
+   ],
+   [
+    "window position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole is really cut",
+    true,
+    "0.29261 m3 cut, 0.29261 expected"
+   ],
+   [
+    "curved curtain wall wmn7kij stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij panes",
+    true,
+    "1 wide, 2 high"
+   ],
+   [
+    "curved curtain wall wmn7kij foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    true,
+    "off by 0.015 mm at most"
+   ],
+   [
+    "curved glass: stored as true arcs",
+    true,
+    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
+   ],
+   [
+    "curved glass: centre of the arc",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curve listed with the wall",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab top at the level, and its thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab edge on the outer wall faces (corners aside)",
+    true,
+    "off by 0.270 mm at most"
+   ],
+   [
+    "slab corner is a true arc",
+    true,
+    "radius [1236.8]"
+   ],
+   [
+    "listed dimensions",
+    true,
+    "off by 0.183 mm at most"
+   ]
+  ],
+  "d-facade": [
+   [
+    "schema and IFC4 rules",
+    true,
+    "IFC4, 0 faults"
+   ],
+   [
+    "unit is the millimetre",
+    true,
+    "1 unit = 0.001 m"
+   ],
+   [
+    "counts",
+    true,
+    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
+   ],
+   [
+    "every wall carries its Stroom id",
+    true,
+    "compared by tag"
+   ],
+   [
+    "level height (placement and value)",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "level name",
+    true,
+    "Level 3"
+   ],
+   [
+    "everything is on that level",
+    true,
+    "14 elements"
+   ],
+   [
+    "walls fill their drawn line and thickness",
+    true,
+    "off by 0.430 mm at most"
+   ],
+   [
+    "walls go nowhere else (corners aside)",
+    true,
+    "off by 0.035 mm at most"
+   ],
+   [
+    "wall foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall axis ends",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall layer thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door sits in its wall",
+    true,
+    "host w0hqbzx"
+   ],
+   [
+    "door position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole is really cut",
+    true,
+    "0.42668 m3 cut, 0.42672 expected"
+   ],
+   [
+    "door swing side",
+    true,
+    "opens to (+1,+0)"
+   ],
+   [
+    "door hinge side",
+    true,
+    "SINGLE_SWING_RIGHT"
+   ],
+   [
+    "window sits in its wall",
+    true,
+    "host wnxkx4b"
+   ],
+   [
+    "window position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole is really cut",
+    true,
+    "0.29261 m3 cut, 0.29261 expected"
+   ],
+   [
+    "curved curtain wall wmn7kij stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij panes",
+    true,
+    "1 wide, 2 high"
+   ],
+   [
+    "curved curtain wall wmn7kij foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    true,
+    "off by 0.015 mm at most"
+   ],
+   [
+    "curved glass: stored as true arcs",
+    true,
+    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
+   ],
+   [
+    "curved glass: centre of the arc",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curve listed with the wall",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab top at the level, and its thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab edge on the outer wall faces (corners aside)",
+    true,
+    "off by 0.270 mm at most"
+   ],
+   [
+    "slab corner is a true arc",
+    true,
+    "radius [1236.8]"
+   ],
+   [
+    "listed dimensions",
+    true,
+    "off by 0.183 mm at most"
+   ]
+  ],
+  "e-undone": [
+   [
+    "schema and IFC4 rules",
+    true,
+    "IFC4, 0 faults"
+   ],
+   [
+    "unit is the millimetre",
+    true,
+    "1 unit = 0.001 m"
+   ],
+   [
+    "counts",
+    true,
+    "Wall 8 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
+   ],
+   [
+    "every wall carries its Stroom id",
+    true,
+    "compared by tag"
+   ],
+   [
+    "level height (placement and value)",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "level name",
+    true,
+    "Level 3"
+   ],
+   [
+    "everything is on that level",
+    true,
+    "14 elements"
+   ],
+   [
+    "walls fill their drawn line and thickness",
+    true,
+    "off by 0.267 mm at most"
+   ],
+   [
+    "walls go nowhere else (corners aside)",
+    true,
+    "off by 0.037 mm at most"
+   ],
+   [
+    "wall foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall axis ends",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall layer thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door sits in its wall",
+    true,
+    "host w0hqbzx"
+   ],
+   [
+    "door position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole is really cut",
+    true,
+    "0.36573 m3 cut, 0.36576 expected"
+   ],
+   [
+    "door swing side",
+    true,
+    "opens to (+1,+0)"
+   ],
+   [
+    "door hinge side",
+    true,
+    "SINGLE_SWING_RIGHT"
+   ],
+   [
+    "window sits in its wall",
+    true,
+    "host wnxkx4b"
+   ],
+   [
+    "window position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole is really cut",
+    true,
+    "0.32919 m3 cut, 0.32918 expected"
+   ],
+   [
+    "curved curtain wall wmn7kij stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij panes",
+    true,
+    "1 wide, 2 high"
+   ],
+   [
+    "curved curtain wall wmn7kij foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    true,
+    "off by 0.015 mm at most"
+   ],
+   [
+    "curved glass: stored as true arcs",
+    true,
+    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
+   ],
+   [
+    "curved glass: centre of the arc",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curve listed with the wall",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab top at the level, and its thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab edge on the outer wall faces (corners aside)",
+    true,
+    "off by 0.270 mm at most"
+   ],
+   [
+    "slab corner is a true arc",
+    true,
+    "radius [1236.8]"
+   ],
+   [
+    "listed dimensions",
+    true,
+    "off by 0.115 mm at most"
+   ]
+  ],
+  "f-added": [
+   [
+    "schema and IFC4 rules",
+    true,
+    "IFC4, 0 faults"
+   ],
+   [
+    "unit is the millimetre",
+    true,
+    "1 unit = 0.001 m"
+   ],
+   [
+    "counts",
+    true,
+    "Wall 9 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
+   ],
+   [
+    "every wall carries its Stroom id",
+    true,
+    "compared by tag"
+   ],
+   [
+    "level height (placement and value)",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "level name",
+    true,
+    "Level 3"
+   ],
+   [
+    "everything is on that level",
+    true,
+    "15 elements"
+   ],
+   [
+    "walls fill their drawn line and thickness",
+    true,
+    "off by 0.267 mm at most"
+   ],
+   [
+    "walls go nowhere else (corners aside)",
+    true,
+    "off by 0.037 mm at most"
+   ],
+   [
+    "wall foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall axis ends",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall layer thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door sits in its wall",
+    true,
+    "host w0hqbzx"
+   ],
+   [
+    "door position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole is really cut",
+    true,
+    "0.36573 m3 cut, 0.36576 expected"
+   ],
+   [
+    "door swing side",
+    true,
+    "opens to (+1,+0)"
+   ],
+   [
+    "door hinge side",
+    true,
+    "SINGLE_SWING_RIGHT"
+   ],
+   [
+    "window sits in its wall",
+    true,
+    "host wnxkx4b"
+   ],
+   [
+    "window position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole is really cut",
+    true,
+    "0.32919 m3 cut, 0.32918 expected"
+   ],
+   [
+    "curved curtain wall wmn7kij stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij panes",
+    true,
+    "1 wide, 2 high"
+   ],
+   [
+    "curved curtain wall wmn7kij foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    true,
+    "off by 0.015 mm at most"
+   ],
+   [
+    "curved glass: stored as true arcs",
+    true,
+    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
+   ],
+   [
+    "curved glass: centre of the arc",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curve listed with the wall",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab top at the level, and its thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab edge on the outer wall faces (corners aside)",
+    true,
+    "off by 0.270 mm at most"
+   ],
+   [
+    "slab corner is a true arc",
+    true,
+    "radius [1236.8]"
+   ],
+   [
+    "listed dimensions",
+    true,
+    "off by 0.115 mm at most"
+   ]
+  ],
+  "g-mullions": [
+   [
+    "schema and IFC4 rules",
+    true,
+    "IFC4, 0 faults"
+   ],
+   [
+    "unit is the millimetre",
+    true,
+    "1 unit = 0.001 m"
+   ],
+   [
+    "counts",
+    true,
+    "Wall 9 CurtainWall 3 Door 1 Window 1 OpeningElement 2 Slab 1 BuildingStorey 1"
+   ],
+   [
+    "every wall carries its Stroom id",
+    true,
+    "compared by tag"
+   ],
+   [
+    "level height (placement and value)",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "level name",
+    true,
+    "Level 3"
+   ],
+   [
+    "everything is on that level",
+    true,
+    "15 elements"
+   ],
+   [
+    "walls fill their drawn line and thickness",
+    true,
+    "off by 0.267 mm at most"
+   ],
+   [
+    "walls go nowhere else (corners aside)",
+    true,
+    "off by 0.037 mm at most"
+   ],
+   [
+    "wall foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall axis ends",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "wall layer thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door sits in its wall",
+    true,
+    "host w0hqbzx"
+   ],
+   [
+    "door position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "door hole is really cut",
+    true,
+    "0.36573 m3 cut, 0.36576 expected"
+   ],
+   [
+    "door swing side",
+    true,
+    "opens to (+1,+0)"
+   ],
+   [
+    "door hinge side",
+    true,
+    "SINGLE_SWING_RIGHT"
+   ],
+   [
+    "window sits in its wall",
+    true,
+    "host wnxkx4b"
+   ],
+   [
+    "window position, width, sill and head",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole position and size",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "window hole is really cut",
+    true,
+    "0.32919 m3 cut, 0.32918 expected"
+   ],
+   [
+    "curved curtain wall wmn7kij stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved curtain wall wmn7kij panes",
+    true,
+    "1 wide, 2 high"
+   ],
+   [
+    "curved curtain wall wmn7kij foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    true,
+    "off by 0.015 mm at most"
+   ],
+   [
+    "curved glass: stored as true arcs",
+    true,
+    "4 arcs, radii [1170.76, 1201.24], line radius 1186.000"
+   ],
+   [
+    "curved glass: centre of the arc",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curve listed with the wall",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall wgaktb8 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 stays in its depth",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 corner posts stay in the corner",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 leaves no gap to its neighbours",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "curtain wall w267479 foot and top",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab top at the level, and its thickness",
+    true,
+    "off by 0.000 mm at most"
+   ],
+   [
+    "slab edge on the outer wall faces (corners aside)",
+    true,
+    "off by 0.270 mm at most"
+   ],
+   [
+    "slab corner is a true arc",
+    true,
+    "radius [1236.8]"
+   ],
+   [
+    "listed dimensions",
+    true,
+    "off by 0.115 mm at most"
+   ]
+  ]
+ },
+ "faults": {
+  "mirrored": [
+   true,
+   "wall axis ends",
+   [
+    "walls fill their drawn line and thickness",
+    "walls go nowhere else (corners aside)",
+    "wall axis ends",
+    "door position, width, sill and head",
+    "door hole position and size",
+    "door hinge side",
+    "window hole position and size",
+    "curved curtain wall wmn7kij stays in its depth",
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    "curved glass: both faces on the true radius (built shape)",
+    "curved glass: centre of the arc",
+    "curtain wall wgaktb8 stays in its depth",
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    "curtain wall w267479 stays in its depth",
+    "curtain wall w267479 corner posts stay in the corner",
+    "curtain wall w267479 leaves no gap to its neighbours",
+    "slab edge on the outer wall faces (corners aside)"
+   ]
+  ],
+  "metres-for-millimetres": [
+   true,
+   "unit is the millimetre",
+   [
+    "unit is the millimetre",
+    "level height (placement and value)",
+    "walls fill their drawn line and thickness",
+    "walls go nowhere else (corners aside)",
+    "wall foot and top",
+    "door position, width, sill and head",
+    "door hole position and size",
+    "door hole is really cut",
+    "window position, width, sill and head",
+    "window hole position and size",
+    "window hole is really cut",
+    "curved curtain wall wmn7kij stays in its depth",
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    "curved curtain wall wmn7kij foot and top",
+    "curved glass: both faces on the true radius (built shape)",
+    "curtain wall wgaktb8 stays in its depth",
+    "curtain wall wgaktb8 corner posts stay in the corner",
+    "curtain wall wgaktb8 leaves no gap to its neighbours",
+    "curtain wall wgaktb8 foot and top",
+    "curtain wall w267479 stays in its depth",
+    "curtain wall w267479 corner posts stay in the corner",
+    "curtain wall w267479 leaves no gap to its neighbours",
+    "curtain wall w267479 foot and top",
+    "slab top at the level, and its thickness",
+    "slab edge on the outer wall faces (corners aside)",
+    "listed dimensions"
+   ]
+  ],
+  "door-without-a-wall": [
+   true,
+   "door sits in its wall",
+   [
+    "schema and IFC4 rules",
+    "door sits in its wall",
+    "door hole is really cut"
+   ]
+  ],
+  "door-in-the-wrong-wall": [
+   true,
+   "door sits in its wall",
+   [
+    "door sits in its wall",
+    "door hole is really cut"
+   ]
+  ],
+  "door-moved-1.5mm": [
+   true,
+   "door position",
+   [
+    "door position, width, sill and head",
+    "door hinge side"
+   ]
+  ],
+  "door-moved-0.5mm": [
+   true,
+   null,
+   []
+  ],
+  "door-hinge-swapped": [
+   true,
+   "door hinge side",
+   [
+    "door hinge side"
+   ]
+  ],
+  "level-2mm-high": [
+   true,
+   "level height",
+   [
+    "level height (placement and value)",
+    "wall foot and top",
+    "door position, width, sill and head",
+    "door hole position and size",
+    "window position, width, sill and head",
+    "window hole position and size",
+    "curved curtain wall wmn7kij foot and top",
+    "curtain wall wgaktb8 foot and top",
+    "curtain wall w267479 foot and top",
+    "slab top at the level, and its thickness"
+   ]
+  ],
+  "straight-glass-for-curved": [
+   true,
+   "curved glass: both faces",
+   [
+    "curved glass: both faces on the true radius (built shape)",
+    "curved glass: stored as true arcs",
+    "curved glass: centre of the arc"
+   ]
+  ],
+  "radius-1.5mm-off": [
+   true,
+   "curved glass: both faces",
+   [
+    "curved curtain wall wmn7kij leaves no gap to its neighbours",
+    "curved glass: both faces on the true radius (built shape)",
+    "curved glass: stored as true arcs",
+    "slab edge on the outer wall faces (corners aside)",
+    "slab corner is a true arc"
+   ]
+  ],
+  "wall-moved-1.5mm": [
+   true,
+   "walls fill",
+   [
+    "walls fill their drawn line and thickness",
+    "wall axis ends"
+   ]
+  ],
+  "slab-2mm-thick": [
+   true,
+   "slab top",
+   [
+    "slab top at the level, and its thickness"
+   ]
+  ],
+  "id-used-twice": [
+   true,
+   "schema",
+   [
+    "schema and IFC4 rules"
+   ]
+  ]
+ },
+ "ids": {
+  "exported twice: same file": [
+   true,
+   "162 ids, files equal apart from the time stamp"
+  ],
+  "saved, opened in a fresh browser, exported": [
+   true,
+   "162 of 162 kept, 0 new"
+  ],
+  "wall, door and window moved": [
+   true,
+   "162 of 162 kept, 0 new"
+  ],
+  "curved facade moved 12 in": [
+   true,
+   "162 of 162 kept, 0 new"
+  ],
+  "undone": [
+   true,
+   "162 of 162 kept, 0 new"
+  ],
+  "partition added: one new wall, all others kept": [
+   true,
+   "new: ['wTESTnew']"
+  ],
+  "mullion spacing changed: walls, openings and slab kept": [
+   true,
+   "16 kept; glass and mullions 35 kept, 9 new"
+  ]
+ }
+}
