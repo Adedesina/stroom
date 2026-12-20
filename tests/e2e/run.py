@@ -2270,6 +2270,28 @@ def el13(app):
     return n == [[6, 6], [6, 6]] and 'tall opening' in told[0] and 'from a level below' in told[1], f'holes and panes {n}; measured separately by tests/ifc/arches.py', None
 
 
+
+@test('EL14', 'Fit arches between columns, then move a column', 'One arch in the middle of each space, none on a column; a space too narrow is left empty and said; undo, redo and reopen keep it')
+def el14(app):
+    P = [40, 70, 100, 115, 150, 175]; pier = lambda i, x: {'t': 'addWall', 'id': f'c{i}', 'x1': x - 2.5, 'y1': 59.4, 'x2': x + 2.5, 'y2': 59.4, 'thick': 30}
+    app.reset(hall() + [pier(i, x) for i, x in enumerate(P)], scale=4, ox=300, oy=250); tall(app); elev(app, 55, 60); evarch(app); L = app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)")
+    def by_hand(ps):      # the middle of every space between columns that takes the arch
+        w = wins(app)[0]['width']; e = [1] + [v for x in sorted(ps) for v in (x - 2.5, x + 2.5)] + [L - 1]; return [round((a + b) / 2, 3) for a, b in zip(e[::2], e[1::2]) if b - a >= w - 1e-6], w
+    mids = lambda: [round(o['s'] + o['width'] / 2, 3) for o in sorted(wins(app), key=lambda o: o['s'])]
+    clean = lambda ps: all(o['s'] >= x + 2.5 - 1e-6 or o['s'] + o['width'] <= x - 2.5 + 1e-6 for o in wins(app) for x in ps)
+    app.p.hover('[data-k="1"]'); app.p.wait_for_timeout(250); quiet = len(wins(app)); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); say = app.p.inner_text('#evO'); want, w = by_hand(P); m0 = mids(); same = lambda a, b: len(a) == len(b) and all(abs(x - y) < .01 for x, y in zip(a, b)); ok0 = same(want, m0) and clean(P)
+    app.ev("(__rg.commit({ t: 'editWall', id: 'c1', set: { x1: 75.5, x2: 80.5 } }), 0)"); app.p.wait_for_timeout(250); P2 = [40, 78, 100, 115, 150, 175]; want2, _ = by_hand(P2); m1 = mids(); ok1 = same(want2, m1) and clean(P2) and m1 != m0
+    app.p.click('#evX'); app.key('Escape'); app.key('Meta+z'); app.p.wait_for_timeout(200); back = mids(); app.key('Meta+Shift+z'); app.p.wait_for_timeout(1200); again = mids(); app.p.reload(); app.p.wait_for_timeout(1500); kept = mids()
+    return quiet == 1 and ok0 and ok1 and 'left empty' in say and back == m0 and again == m1 and kept == m1, f'{len(m0)} arches, middles {m0}; by hand {want}; column moved: {m1}, by hand {want2}; undo {back == m0}, redo {again == m1}, reopened {kept == m1}', app.shot('EL14_between_columns')
+
+
+@test('EL15', 'A tall arch with glass where a floor passes', 'The floor stops at the glass, the wall line keeps it either side, and with no glass the floor runs on')
+def el15(app):
+    two(app); area = lambda: app.ev("Math.abs(__rg.stack.slabs[1].reduce((a, r) => a + r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, 0))"); a0 = area(); elev(app); talltwo(app); app.p.wait_for_timeout(200); o = wins(app)[0]; t = app.ev("__rg.state.walls.w.thick") / 6; a1 = area()
+    want = o['width'] * (t / 2 + min(t * .3, .25) / 2); app.p.click('[data-fi=none]'); app.p.wait_for_timeout(250); a2 = area()
+    return abs(a0 - a1 - want) < .02 and abs(a2 - a0) < 1e-6, f'floor {a0:.3f} cells, with the glass {a0 - a1:.3f} less, by hand {want:.3f}; with no glass {a2:.3f}', app.shot('EL15_floor_at_glass')
+
+
 def main():
     want = sys.argv[1:]
     port = free_port()

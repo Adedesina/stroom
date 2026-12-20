@@ -130,6 +130,27 @@ export function doorClear(s, d) {
   let at = 0, clear = 0; for (const [a, b] of runs.sort((p, q) => p[0] - q[0])) { clear = Math.max(clear, a - at); at = Math.max(at, b); }
   return { clear: Math.max(clear, d.width - at), by: [...by] };
 }
+// What stands in a wall along its length: columns drawn on it, beside it or half in it, and walls that meet it. [from, to, end] in cells,
+// in order. end: it belongs to the wall at one of this wall's own ends (a corner), not to something standing along it.
+export function standing(s, wallId) {
+  const w = s.walls[wallId]; if (!w) return [];
+  const F = frame(w), t = wallT(w), L = F.L, hidden = new Set(buried(s, w).map((o) => o.id)), out = [];
+  for (const o of Object.values(s.walls)) {
+    if (o.id === wallId || o.kind || hidden.has(o.id)) continue;
+    const P = centerline(o), ends = [P[0], P[P.length - 1]], h = wallT(o) / 2; let r = null;
+    for (const p of ends) { const u = F.along(p); if (F.off(p) < t / 2 + 0.05 && u > -0.5 && u < L + 0.5) r = r ? [Math.min(r[0], u - h), Math.max(r[1], u + h)] : [u - h, u + h]; }
+    if (!isCurved(w) && !isCurved(o)) { const c = covers(F, t, w, o); if (c && Math.abs(cross(norm(sub(P[1], P[0])), F.at(0).t)) < 0.05) r = c; else if (c && !r) r = c; }
+    if (!r || r[1] < GEO_EPS || r[0] > L - GEO_EPS) continue;
+    out.push([r[0], r[1], ends.some((p) => dist(p, F.at(0).p) < 0.05 || dist(p, F.at(L).p) < 0.05)]);
+  }
+  return out.sort((a, b) => a[0] - b[0]);
+}
+// the clear spaces between them: [from, to] pairs
+export function bays(s, wallId) {
+  const w = s.walls[wallId]; if (!w) return []; const L = frame(w).L, out = []; let at = 0;
+  for (const [a, b] of standing(s, wallId)) { if (a - at > GEO_EPS) out.push([at, a]); at = Math.max(at, b); }
+  if (L - at > GEO_EPS) out.push([at, L]); return out;
+}
 export function faces(s, wallId) {
   const w = s.walls[wallId]; if (!w) return null;
   const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], near = [0, 0], body = [], inside = new Set(buried(s, w).map((o) => o.id));

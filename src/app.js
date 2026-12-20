@@ -19,7 +19,7 @@ import { stairPlan, turnsFor, stairDefaults, stairSummary, SHAPES as STAIR_SHAPE
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
-import { comingUp, storeys } from './through.js';
+import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
@@ -166,7 +166,8 @@ const plansOf = (s, h, over) => Object.values(s.stairs || {}).filter((st) => !is
 const curOver = () => lv.activeLevel(project).over;
 // the stairwells cut in each slab: slab i is opened by the stairs climbing from level i - 1
 // and by the rooms on level i that are open to below
-const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).flatMap((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || [])] : []));
+// and by tall openings: the floor stops at their glass (through.js)
+const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).flatMap((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || []), ...atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])] : []));
 const coverOf = (s, geo, fp) => { const g = lv.guardsOf(s); return g.size ? lv.footprint(geo, g) : fp; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
@@ -226,8 +227,9 @@ function finishStack() {
 function stack3d() {
   if (!stack || !stack.slabs) return null;
   // while an edit is only tried, the levels above follow it too
-  const sx = current().s, all = sx !== state && stack.cur < stack.levels.length - 1 ? withStates(stack.levels, sx) : null, cutOf = (l, i) => (all && i > stack.cur ? levelCut(l.id, l.lifts, comingUp(all, i)) : l.A);
-  return { cur: stack.cur, upto: stack.cur + (elev?.floors() || 0), whole: !!ui.whole, slabs: stack.slabs, roof: stack.roof,
+  const sx = current().s, all = sx !== state && stack.cur < stack.levels.length - 1 ? withStates(stack.levels, sx) : null, up = all?.map((_, i) => (i > stack.cur ? comingUp(all, i) : null)), cutOf = (l, i) => (up?.[i] ? levelCut(l.id, l.lifts, up[i]) : l.A);
+  const tried = up?.some((u, i) => u && (u.length || stack.levels[i].through?.length)) ? stack.levels.map((l, i) => (up[i] ? { ...l, through: up[i] } : l)) : null, slabs = tried ? lv.slabsOf(tried.map((l) => l.fp), wellsOf(tried), tried.map((l) => l.cover)).slabs : stack.slabs;
+  return { cur: stack.cur, upto: stack.cur + (elev?.floors() || 0), whole: !!ui.whole, slabs, roof: stack.roof,
     levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, A: i === stack.cur ? null : cutOf(l, i), stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
 function switchLevel(id) {

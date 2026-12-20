@@ -2,7 +2,7 @@
 //
 // An opening belongs to the level it stands on and is stored there once. Where its head is above the next floor, it also cuts the solid
 // walls that stand in the same line on the levels it reaches. Those cuts are worked out here from the opening each time, so they can
-// never disagree with it. The floor between is not opened: that is the architect's own choice.
+// never disagree with it. The floor between runs up to the glass and stops there (the owner's choice, 2026-12-20); with no glass it runs on.
 import { frame } from './openings.js';
 import { wallT, centerline } from './walls.js';
 import { outline, facets, clip, shaped } from './profile.js';
@@ -38,6 +38,19 @@ export function comingUp(levels, i) {
         out.push({ id: `up:${o.id}:${w.id}`, wall: w.id, s: on.s(on.flip ? b : a), width: b - a, sill, head, glaze: o.glaze, ...(shaped(o) ? { shape: { k: 'cut', v } } : {}), ...(o.fill === 'none' || twice ? { fill: 'none' } : {}), from: { level: below.id, name: below.name, id: o.id } });
       }
     }
+  }
+  return out;
+}
+// Where the floor of a level stops at that glass: the strips to take off its slab, from the pane's inner face out past the wall. Only where
+// the floor ends at this wall. A floor that runs on outside (a balcony) is left whole. floors: the footprints the slab is made of.
+export function atGlass(state, through, floors) {
+  const out = [], on = ([x, y]) => floors.some((rings) => rings.reduce((c, r) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }, false));
+  for (const o of through || []) {
+    const w = state.walls[o.wall]; if (!w || o.fill === 'none' || o.sill > EPS) continue;
+    const F = frame(w), t = wallT(w), low = facets(outline(o), 0.05).filter((p) => p[1] < EPS).map((p) => p[0] / 6), a = o.s + Math.min(...low), b = o.s + Math.max(...low); if (!(b - a > EPS)) continue;
+    const m = F.at((a + b) / 2), off = (p, k) => [p.p[0] + p.n[0] * k, p.p[1] + p.n[1] * k], free = [1, -1].filter((k) => !on(off(m, k * (t / 2 + 0.75)))); if (free.length !== 1) continue;
+    const k = free[0], n = F.arc || F.spline ? Math.max(8, Math.ceil(b - a)) : 1, at = Array.from({ length: n + 1 }, (_, i) => F.at(a + ((b - a) * i) / n)), pane = Math.min(t * 0.3, 0.25) / 2;
+    out.push([...at.map((p) => off(p, -k * pane)), ...at.reverse().map((p) => off(p, k * (t / 2 + 0.5)))]);
   }
   return out;
 }

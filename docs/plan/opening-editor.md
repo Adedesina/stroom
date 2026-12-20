@@ -12,7 +12,7 @@ Benchmark: Sediment's street-level façade, drawn from a blank project with ordi
 | Storeys | Level 1 is 177 in (4.50 m), Level 2 is 138 in (3.51 m) | `sediment-tower-corrected.json` |
 | Piers already drawn on Level 1 | 18, 35.5 in thick, 4.1 m apart: 10 along High St, 8 more up the west side | same file, measured |
 | **Open: 18 arches or 17?** | 18 piers in an L leave 17 bays between them; the notes say 18 arches | the two sources disagree |
-| **Open: Level 2 slab** | set back behind the arches, or not | the owner's question in SED-15, line 112 |
+| Level 2 slab | touches the glass | the owner, 2026-12-20 |
 | **Open: depth of the arcade, reveal, frame** | not written down anywhere found | not invented here |
 
 ## The four answers: the opening editor
@@ -78,9 +78,10 @@ Read as search summaries on 20 Dec 2026, not tried in those programs.
 | IFC, one file for each level, measured without Stroom code | Lower level 0.00 mm, upper level 0.04 mm. A crown 2 mm, a rise 60 mm or a place 4 mm wrong is caught |
 | On a copy of the hotel, its west wall, 3D on | 0.16 to 0.22 s from pointing to the building showing it. Issue counts on its 13 levels unchanged |
 
-Found on the hotel: spread evenly, every arrangement runs into the piers that already stand there. Rows have to be able to keep to the columns. That is the next step.
+Found on the hotel: spread evenly, every arrangement runs into the piers that already stand there. Rows have to be able to keep to the columns. Built (2026-12-20): `between` on a row, with the spaces read from the columns each time.
+On a copy of the hotel: 8 arches up the west side. On the main High St wall 4 of the 6 spaces between the big piers take one. In the other 2 a 24 in column stands in the middle.
 
-Decision for the owner: the floor of level 2 still runs across the arches. Does it stop short behind them, or run to the façade?
+Decided by the owner (2026-12-20): two storeys of 15 ft, and the Level 2 floor touches the glass. Built: the slab is cut back to the pane's inner face inside each glazed arch.
 
 Known limit: copying or linking a whole level that has tall arches gives the level above its own copies as well as what comes up from below. The overlap is listed as a geometry issue.
 
