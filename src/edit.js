@@ -94,7 +94,7 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
   for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
   for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (map[o.wall]) {
     const door = !!s.doors[o.id], nid = rid(door ? 'd' : 'n');
-    ops.push(door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, sill: o.sill, head: o.head, glaze: o.glaze });
+    ops.push(door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) });
   }
   for (const id of [...P.doors, ...P.wins]) {
     const o = s.doors[id] || s.wins[id]; if (map[o.wall]) continue;
@@ -104,12 +104,14 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6) pl = placeOn(s, o.wall, o.s - o.width / 2 - 4, o.width, { tol: 0 });
     if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6 || pl.s + o.width > F.L) return { error: `No room for another ${door ? 'door' : 'window'} this size on the wall` };
     const nid = rid(door ? 'd' : 'n'); out.push(nid);
-    ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, sill: o.sill, head: o.head, glaze: o.glaze });
+    ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, ...winLook(o) });
   }
   for (const id of P.furn) { const f = s.furn[id], nid = rid('f'); out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
   if (!ops.length) return { error: 'Nothing to duplicate' };
   return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out };
 }
+// what a window or an arch looks like, for a copy of it
+const winLook = (o) => ({ sill: o.sill, head: o.head, glaze: o.glaze, ...(o.shape ? { shape: { ...o.shape } } : {}), ...(o.fill ? { fill: o.fill } : {}) });
 // the clipboard: a self-contained copy of a selection, pasted with its middle at a point
 export function copyOf(s, ids) {
   const P = parts(s, ids), b = bounds(s, ids); if (!b) return null;
@@ -120,7 +122,7 @@ export function copyOf(s, ids) {
 export function pasteOp(clip, at) {
   const dx = Math.round(at[0] - clip.cx), dy = Math.round(at[1] - clip.cy), ops = [], map = {}, out = [];
   for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
-  for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, sill: o.sill, head: o.head, glaze: o.glaze }); }
+  for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
   for (const f of clip.furn) { const nid = rid('f'); out.push(nid); const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
   return { op: { t: 'batch', ops, label: 'Pasted' }, ids: out };
 }

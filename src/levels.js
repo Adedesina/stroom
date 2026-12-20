@@ -133,7 +133,7 @@ export function outsideWallOps(s, A) {
     ops.push({ t: 'addWall', id: nid, ...rest });
   }
   for (const o of Object.values(s.wins)) if (map[o.wall]) {
-    const { id: _, lock, hide, ...rest } = structuredClone(o);
+    const { id: _, lock, hide, row, i, ...rest } = structuredClone(o);
     ops.push({ t: 'addWin', id: rid('n'), ...rest, wall: map[o.wall] });
   }
   return { ops, walls: Object.keys(map).length, all: !outside.size };

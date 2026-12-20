@@ -1,5 +1,7 @@
 // Pure geometry shared by the 3D view and the 2D section drawing (no three.js).
 import { ringArea, wallOutline } from './walls.js';
+import { frame } from './openings.js';
+import { outline, facets, slices, springOf, widthIn } from './profile.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
@@ -16,6 +18,28 @@ export function shapesOf(rings) {
 }
 function inside([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
 
+// An opening whose top is not flat: its sill as before, and the wall over it and the glass in it as upright slices that follow the wall.
+// slices: { ring: [4 plan corners: start left, end left, end right, start right], z: [bottom, top at the start, bottom, top at the end] } in feet up
+function shapedPieces(g, o, top) {
+  const F = frame(g.w), v = outline(o), W = widthIn(o), lo = o.sill ?? 0, out = [], bend = F.arc ? F.arc.R : F.spline ? 20 : 0;
+  const more = []; if (bend) { const n = Math.ceil(o.width / bend / (4 * Math.PI / 180)); for (let i = 1; i < n; i++) more.push((W * i) / n); if (F.S) for (const s of F.S) if (s > o.s0 && s < o.s0 + o.width) more.push((s - o.s0) * 6); }
+  const near = bend ? 0.4 : 0.05;      // a curved wall is drawn in flat pieces, so its corners stand a little off the true curve
+  if (lo > 0) out.push({ id: g.id, part: 'sill', rings: o.rings, y0: 0, y1: Math.min(top, lo / 12), kind: o.kind });
+  if (top * 12 <= lo) return out;
+  const pts = facets(v), at = (u, k) => { const f = F.at(o.s0 + u / 6); return [f.p[0] + f.n[0] * k, f.p[1] + f.n[1] * k]; }, ring = (u0, u1, k) => [at(u0, k), at(u1, k), at(u1, -k), at(u0, -k)];
+  const cut = slices(pts, W, lo, top * 12, more), put = (part, key, k) => { const sl = cut.flatMap((c) => c[key].map(([a0, b0, a1, b1]) => ({ ring: ring(c.u0, c.u1, k), z: [a0 / 12, b0 / 12, a1 / 12, b1 / 12] }))); if (sl.length) out.push({ id: g.id, part, kind: o.kind, slices: sl, rings: [], y0: Math.min(...sl.flatMap((s) => [s.z[0], s.z[2]])), y1: top, ...(part === 'head' ? { near, corners: ring(0, W, g.t / 2), top: [1, -1].map((e) => [...cut.map((c) => at(c.u0, (e * g.t) / 2)), at(W, (e * g.t) / 2)]), from: lo / 12, spring: Math.min(top, springOf(o) / 12), line: [1, -1].map((e) => pts.filter((p) => p[1] >= springOf(o) - 1e-6 && p[1] <= top * 12 + 1e-6).map(([u, z]) => [...at(u, (e * g.t) / 2), z / 12])) } : {}) }); };
+  put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, 0.25) / 2);
+  return out;
+}
+// the hole itself, for a curved wall: slices as above, k cells each side of the wall's line
+export function shapedCut(F, o, k) {
+  const W = widthIn(o), more = [], n = F.arc ? Math.ceil((o.width / F.arc.R) / (2 * Math.PI / 180)) : 1; for (let i = 1; i < n; i++) more.push((W * i) / n); if (F.S) for (const s of F.S) if (s > o.s0 && s < o.s0 + o.width) more.push((s - o.s0) * 6);
+  const at = (u, q) => { const f = F.at(o.s0 + u / 6); return [f.p[0] + f.n[0] * q, f.p[1] + f.n[1] * q]; };
+  return slices(facets(outline(o), 0.003), W, o.sill ?? 0, o.head, more).flatMap((c) => c.open.map(([a0, b0, a1, b1]) => ({ ring: [at(c.u0, k), at(c.u1, k), at(c.u1, -k), at(c.u0, -k)], z: [a0 / 12, b0 / 12, a1 / 12, b1 / 12] })));
+}
+// the same pieces as flat-topped boxes, for a drawing that only wants heights (the section)
+export const boxes = (prisms) => prisms.flatMap((p) => (p.slices ? p.slices.map((s) => ({ ...p, slices: null, rings: [s.ring], y0: (s.z[0] + s.z[2]) / 2, y1: (s.z[1] + s.z[3]) / 2 })) : [p]));
+
 // Every solid piece to extrude: the walls, and the pieces that fill their openings (door heads, window sills and heads, glass)
 // clearIn (levels): the height up to the slab above. A wall with no height of its own rises to it; a taller one stops
 // under it; a lower one (a half wall, a counter wall) keeps its own height.
@@ -27,8 +51,9 @@ export function wallPrisms(geo, cut = false, clearIn = null) {
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
       const sill = (o.sill ?? SILL * 12) / 12, head = Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
+      if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }
       const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[DOOR_H, g.h / 12, 'head']];
-      for (const [a, b, part] of pieces) { const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }
+      for (const [a, b, part] of pieces) { if (part === 'glass' && o.fill === 'none') continue; const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }
       // curtain wall mullions and frames (full height, square to the wall), and transoms along each pane
       const quad = (p, t, along, across) => { const n = [-t[1], t[0]]; return [[p[0] - t[0] * along - n[0] * across, p[1] - t[1] * along - n[1] * across], [p[0] + t[0] * along - n[0] * across, p[1] + t[1] * along - n[1] * across], [p[0] + t[0] * along + n[0] * across, p[1] + t[1] * along + n[1] * across], [p[0] - t[0] * along + n[0] * across, p[1] - t[1] * along + n[1] * across]]; };
       if (o.mullions) o.mullions.forEach((p, i) => { const mw = Math.max(o.mullW || 0, 0.15) / 2; out.push({ id: g.id, part: 'mull', rings: [quad(p, o.mullT[i], mw, g.t / 2)], y0: 0, y1: top, kind: 'mull' }); });

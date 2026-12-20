@@ -2107,6 +2107,121 @@ def x02(app):
     return ok, f'{n} walls: inference {t:.2f} ms per pointer position; drawing preview (solve + analyse + paint) median {t2:.1f} ms per move', None
 
 
+# ---- one wall seen square on (elevation.js): everything below is done with the pointer, the wheel and the keys ----
+def hall(L=30 / .1524): return [{'t': 'addWall', 'id': i, 'x1': a, 'y1': b, 'x2': c, 'y2': d, 'thick': 12, 'height': 180} for i, a, b, c, d in (('w', 0, 60, L, 60), ('w2', 0, 0, 0, 60), ('w3', L, 60, L, 0), ('w4', L, 0, 0, 0))]
+def tall(app): app.ev("(__rg.project.compartments['unit-1'].height = 200, __rg.recompute(), 0)")      # test data: a level high enough for its 15 ft walls
+def elev(app, x=60, y=60):
+    app.click(x, y); app.p.click('#wElev'); app.p.wait_for_timeout(200)
+def evc(app): return app.p.locator('#evC').bounding_box()
+def ground(app): b = evc(app); return b['y'] + b['height'] - 52
+def evdrag(app, a, b, up=True, mods=()):
+    for m in mods: app.p.keyboard.down(m)
+    app.p.mouse.move(*a); app.p.mouse.down(); app.p.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, steps=5); app.p.mouse.move(*b, steps=6)
+    if up: app.p.mouse.up()
+    for m in mods: app.p.keyboard.up(m)
+    app.p.wait_for_timeout(150)
+def evarch(app):      # 3 m wide, 3.8 m to the crown, a semicircle: drawn roughly, then typed
+    b, g = evc(app), ground(app); evdrag(app, (b['x'] + 300, g), (b['x'] + 392, g - 100))
+    for k, v in (('width', '3m'), ('head', '3.8m')): app.p.fill(f'[data-f={k}]', v); app.p.press(f'[data-f={k}]', 'Enter'); app.p.wait_for_timeout(80)
+    app.p.click('#evSemi'); app.p.wait_for_timeout(120)
+def wins(app): return sorted(app.state()['wins'].values(), key=lambda o: o['s'])
+def gaps(W): return [round((b['s'] - a['s'] - a['width']) * .1524, 3) for a, b in zip(W, W[1:])]
+def whole(app): return app.ev('JSON.stringify([__rg.state.walls, __rg.state.wins, __rg.state.rows || null])')
+
+
+@test('EL01', 'Draw an arch on a wall seen square on, and pull its crown', 'Two presses from a selected wall; the crown follows the pointer; undo and redo are exact')
+def el01(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); t0 = whole(app); elev(app); b, g = evc(app), ground(app); evdrag(app, (b['x'] + 300, g), (b['x'] + 392, g - 100)); a = wins(app)[0]; t1 = whole(app)
+    evarch(app); c = wins(app)[0]; t2 = whole(app); k = app.ev('document.querySelector("#evC").clientWidth'); L = 30 / .1524; px = min((k - 150) / L, ((evc(app)['height'] - 92) / 180) * 6); g = ground(app); mid = evc(app)['x'] + (k - L * px) / 2 + (c['s'] + c['width'] / 2) * px
+    top = g - c['head'] * px / 6; evdrag(app, (mid, top), (mid, top + 30)); d = wins(app)[0]; flat = d['shape']['rise'] < c['shape']['rise'] - 10 and abs((d['head'] - d['shape']['rise']) - (c['head'] - c['shape']['rise'])) < .01; off = abs((c['head'] - d['head']) - 30 / px * 6); name = app.p.inner_text('#evP b'); t3 = whole(app); shot = app.shot('EL01_crown')
+    app.key('Meta+z'); u = whole(app) == t2
+    for _ in range(12):
+        if whole(app) != t0: app.key('Meta+z')
+    back = whole(app) == t0
+    for _ in range(12): app.key('Meta+Shift+z')
+    ok = a.get('shape', {}).get('k') == 'arch' and a['sill'] == 0 and abs(c['width'] * .1524 - 3) < .001 and abs(c['shape']['rise'] - c['width'] * 3) < .01 and flat and off < 1 and name == 'Segmental arch'
+    return ok and u and back and whole(app) == t3, f'drawn {a["width"] * .1524:.2f} m wide; typed to {c["width"] * .1524:.3f} m, rise half of it; crown pulled down: now "{name}", {off:.2f} in off the pointer, spring line kept {flat}; one undo {u}, all undone {back}, all redone {whole(app) == t3}', shot
+
+
+@test('EL02', 'Try arrangements of one arch along 30 m', 'Pointing at one shows it on the building and saves nothing; a click keeps it; the gaps are even and as worked out by hand')
+def el02(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); t0 = whole(app); n0 = app.ev('__rg.project.log?.length ?? 0'); seen = []
+    for n in (6, 7, 8, 9):
+        app.p.hover(f'[data-n="{n}"]'); app.p.wait_for_timeout(120); seen.append(app.ev('__rg.preview ? Object.keys(__rg.preview.s.wins).length : 0'))
+    shot = app.shot('EL02_trying'); app.p.mouse.move(700, 250); app.p.wait_for_timeout(150); gone = app.ev('!__rg.preview') and whole(app) == t0
+    app.p.click('[data-n="6"]'); app.p.wait_for_timeout(150); W = wins(app); G = gaps(W); outer = 30 + .3048; want = (outer - 18) / 6; ends = [round(W[0]['s'] * .1524 + .1524, 3), round(30 + .1524 - (W[-1]['s'] + W[-1]['width']) * .1524, 3)]
+    even = len(W) == 6 and all(abs(q - want) < .002 for q in G) and all(abs(e - want / 2) < .002 for e in ends); app.key('Meta+z'); one = whole(app) == t0
+    return seen == [6, 7, 8, 9] and gone and even and one, f'shown on the building {seen}; nothing left after moving away {gone}; kept 6: gaps {G} m, by hand {want:.3f}; ends {ends}; one undo takes it back {one}', shot
+
+
+@test('EL03', 'Change the number with the wheel, and get out with Esc', 'A notch is one more or one fewer; Esc leaves no trace, half way through a pull or a try')
+def el03(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(150); t0 = whole(app); b = evc(app); app.p.mouse.move(b['x'] + 500, b['y'] + 80)
+    app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(120); app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(120); n = app.ev('__rg.preview ? Object.keys(__rg.preview.s.wins).length : 0'); app.key('Escape'); app.p.wait_for_timeout(900); clean = whole(app) == t0 and app.ev('!__rg.preview') and app.p.locator('#elev').count() == 1
+    app.p.mouse.move(b['x'] + 501, b['y'] + 80); app.p.mouse.wheel(0, -60); app.p.wait_for_timeout(1000); kept = len(wins(app)); app.key('Meta+z'); back = whole(app) == t0
+    g = ground(app); evdrag(app, (b['x'] + 300, g - 6), (b['x'] + 330, g - 60), up=False); app.key('Escape'); app.p.mouse.up(); app.p.wait_for_timeout(150); half = whole(app) == t0 and app.ev('!__rg.preview')
+    app.key('Escape'); app.key('Escape'); app.p.wait_for_timeout(150); shut = app.p.locator('#elev').count() == 0
+    return n == 8 and clean and kept == 7 and back and half and shut, f'two notches try {n}; Esc: as before {clean}; one notch and a rest keeps {kept}, undo exact {back}; Esc in a half made pull leaves nothing {half}; then closes {shut}', None
+
+
+@test('EL04', 'A row of arches, then a longer wall, one arch by itself, and reopening', 'The row keeps number and width and spreads again; the one changed keeps its own size; saved and reopened the same')
+def el04(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(150); G0 = gaps(wins(app))[0]
+    app.p.check('#evOnly'); app.p.fill('[data-f=width]', '2m'); app.p.press('[data-f=width]', 'Enter'); app.p.wait_for_timeout(150); W = wins(app); own = [round(o['width'] * .1524, 2) for o in W]; mids = [o['s'] + o['width'] / 2 for o in W]; step = {round(b - a, 3) for a, b in zip(mids, mids[1:])}
+    app.p.click('#evX'); t1 = whole(app); app.click(5, 60); app.p.fill('#wLen', '36m') if app.p.locator('#wLen').count() else None; app.p.press('#wLen', 'Enter'); app.p.wait_for_timeout(200); X = wins(app); long = app.state()['walls']['w']; mids = [o['s'] + o['width'] / 2 for o in X]; step2 = {round(b - a, 3) for a, b in zip(mids, mids[1:])}; t2 = whole(app); shot = app.shot('EL04_longer')
+    app.key('Escape'); app.key('Meta+z'); u = whole(app) == t1; app.key('Meta+Shift+z'); r = whole(app) == t2; app.p.wait_for_timeout(1200); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); z = whole(app) == t2
+    ok = sorted(own) == [2, 3, 3, 3, 3, 3] and len(step) == 1 and len(X) == 6 and [round(o['width'] * .1524, 2) for o in X] == own and len(step2) == 1 and step2 != step and abs(long['x2'] - long['x1']) * .1524 > 35.9
+    return ok and u and r and z, f'6 arches {own} m, evenly spaced {len(step) == 1}; wall made {abs(long["x2"] - long["x1"]) * .1524:.2f} m: still 6, same widths, spaced evenly {len(step2) == 1}; undo {u}, redo {r}, reopened {z}', shot
+
+
+@test('EL05', 'Make the wall too short for its arches', 'Nothing moves or goes by itself; it says what does not fit, with ways out that show on the building first')
+def el05(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="9"]'); app.p.wait_for_timeout(150); app.p.click('#evX'); app.p.click('#bWaN'); app.p.fill('#wLen', '20m'); app.p.press('#wLen', 'Enter'); app.p.wait_for_timeout(200); n = len(wins(app)); L = app.state()['walls']['w']; L = abs(L['x2'] - L['x1'])
+    app.p.click('#wElev'); app.p.wait_for_timeout(200); b = evc(app); app.p.mouse.click(b['x'] + b['width'] / 2 - 20, ground(app) - 30); app.p.wait_for_timeout(200); say = app.p.inner_text('.ev-clash') if app.p.locator('.ev-clash').count() else ''; t0 = whole(app)
+    app.p.hover('[data-fix="0"]'); app.p.wait_for_timeout(150); tried = app.ev('Object.keys(__rg.preview.s.wins).length'); still = whole(app) == t0; shot = app.shot('EL05_too_short'); app.p.click('[data-fix="0"]'); app.p.wait_for_timeout(200); W = wins(app); fits = all(o['s'] >= -.01 and o['s'] + o['width'] <= L + .01 for o in W) and len(set(gaps(W))) <= 2
+    return n == 9 and 'needs' in say and tried == 6 and still and len(W) == 6 and fits and not app.p.locator('.ev-clash').count(), f'all {n} still there; "{say[:60]}"; pointing at the first way out shows {tried}, saves nothing {still}; taken: {len(W)} that fit {fits}', shot
+
+
+@test('EL06', 'Double-click a size and type it', 'Feet, inches and metres; a wrong value changes nothing and says so')
+def el06(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); c = wins(app)[0]; b = evc(app); L = 30 / .1524; px = min((b['width'] - 150) / L, ((b['height'] - 92) / 180) * 6); at = (b['x'] + (b['width'] - L * px) / 2 + (c['s'] + c['width'] / 2) * px, ground(app) - 14); got = []
+    for t in ("9'6", '2.5m', 'abc', '2in'):
+        app.p.mouse.dblclick(*at); app.p.wait_for_timeout(80); seen = app.p.is_visible('#evIn')
+        if seen: app.p.fill('#evIn', t); app.p.press('#evIn', 'Enter')
+        app.p.wait_for_timeout(120); got.append(round(wins(app)[0]['width'] * 6, 2))
+    return got == [114, 98.43, 98.43, 98.43], f'typed 9\'6, 2.5m, abc, 2in: width {got} in', None
+
+
+@test('EL07', 'Spread arches over a wall with a door in it and a wall behind it', 'What runs into something is marked before it is picked, and listed after; nothing is moved or blocked')
+def el07(app):
+    app.reset(hall() + [{'t': 'addWall', 'id': 'p', 'x1': 60, 'y1': 0, 'x2': 60, 'y2': 60, 'thick': 6}, {'t': 'addDoor', 'id': 'd', 'wall': 'w', 's': 150, 'width': 6, 'swing': 1, 'hinge': 0}], scale=4, ox=300, oy=250); tall(app); g = lambda: app.ev("__rg.A.checks.filter(c => c.rule === 'openClash').length"); n0 = g(); elev(app, 100, 60); evarch(app)
+    told = app.ev("Object.fromEntries([...document.querySelectorAll('[data-n]')].map(b => [b.dataset.n, b.title.includes('Runs into')]))"); right = {}
+    for n in map(str, range(2, 10)):      # by hand: does any arch touch the door at 150 to 156 or the wall at 59.5 to 60.5?
+        gap = (30.3048 / .1524 - int(n) * 3 / .1524) / int(n); at = [-1 + gap / 2 + i * (3 / .1524 + gap) for i in range(int(n))]; right[n] = any(a < h1 and a + 3 / .1524 > h0 for a in at for h0, h1 in ((150, 156), (59.5, 60.5)))
+    bad = next(n for n, v in right.items() if v); app.p.click(f'[data-n="{bad}"]'); app.p.wait_for_timeout(200); say = app.p.inner_text('.ev-clash') if app.p.locator('.ev-clash').count() else ''; W = wins(app); door = app.state()['doors']['d']['s']; n1 = g(); shot = app.shot('EL07_runs_into')
+    ok = all(told[n] == v for n, v in right.items()) and set(right.values()) == {True, False} and len(W) == int(bad) and door == 150 and 'Runs into' in say and n0 == 0 and n1 > 0
+    return ok, f'marked {({n: told[n] for n in right})}, by hand {right}; picked {bad} anyway: {len(W)} drawn, door where it was {door == 150}, "{say.splitlines()[0] if say else ""}", {n1} in the geometry list', shot
+
+
+@test('EL08', 'Save arches in a straight and a curved wall as IFC', 'The file holds every arch as a hole, with a pane only where there is glass')
+def el08(app):
+    import re
+    ops = hall(); ops[3]['bulge'] = 12; app.reset(ops, scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(150); app.p.click('#evX'); app.key('Escape'); elev(app, 98.4, -12); b, g = evc(app), ground(app)
+    evdrag(app, (b['x'] + 300, g), (b['x'] + 392, g - 70)); app.p.click('[data-n="5"]'); app.p.wait_for_timeout(150); app.p.click('[data-fi=none]'); app.p.wait_for_timeout(150); app.p.click('#evX')
+    out = ROOT / 'tests/ifc/out'; out.mkdir(exist_ok=True)
+    with app.p.expect_download() as d: app.p.click('#bExport')
+    d.value.save_as(out / 'arches.json'); app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); text = ifcrows(app)
+    with app.p.expect_download() as d: app.p.click('#ifcGo')
+    d.value.save_as(out / 'arches.ifc'); a = (out / 'arches.ifc').read_text(); n = [len(re.findall(rf'={c}\(', a)) for c in ('IFCOPENINGELEMENT', 'IFCWINDOW', 'IFCWALL')]
+    return n == [11, 6, 4] and '6 windows' in text and '5 openings' in text, f'holes, panes, walls {n}; measured separately by tests/ifc/arches.py', None
+
+
+@test('EL09', 'A wall typed higher than its level', 'The elevation shows the wall as it is built, under the slab, and an arch cannot be drawn into nothing')
+def el09(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); elev(app); clear = app.ev('__rg.state.clearH'); t = app.p.inner_text('#evT'); b, g = evc(app), ground(app); evdrag(app, (b['x'] + 300, g), (b['x'] + 392, b['y'] + 4)); o = wins(app)[0]
+    return 'under the slab' in t and clear < 180 and o['head'] <= clear + .01, f'"{t}"; drawn to the top of the sheet: crown at {o["head"]} in, wall built to {clear} in', app.shot('EL09_under_slab')
+
+
 def main():
     want = sys.argv[1:]
     port = free_port()

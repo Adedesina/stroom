@@ -328,3 +328,21 @@ body.sheet .sty { bottom: 132px; }
 .ifc-lists li::before { content: ''; position: absolute; left: 0; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); } .ifc-lists .mid li::before { background: var(--sun); } .ifc-lists .no li::before { background: #fff; box-shadow: inset 0 0 0 1.5px var(--amber); } .ifc-lists .note li { padding-left: 0; } .ifc-lists .note li::before { display: none; }
 .ifc-stop { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: #fbeccd; }
 .ifc-card footer { display: flex; align-items: center; gap: 8px; padding: 12px 18px 14px 22px; border-top: 1px solid var(--line); } .ifc-card footer .mut { flex: 1; font-size: 12px; } .ifc-card footer .bad { color: #b3261e; } .ifc-card footer button { height: 34px; } .ifc-card footer .ghostbtn { padding: 0 14px; border: 0; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; } .ifc-card footer .pill:disabled { opacity: .45; } .ifc-card button:focus-visible { outline: 2px solid #3b82c4; outline-offset: 2px; }
+
+/* the elevation of one wall (elevation.js): docked under the plan or the 3D view, so the building stays in sight */
+.elev { left: 14px; right: calc(var(--R) + 28px); bottom: 14px; height: 54vh; z-index: 8; display: flex; flex-direction: column; background: rgba(246,245,243,.97); }
+.elev.big { top: 76px; height: auto; }
+.elev header { display: flex; align-items: center; gap: 10px; padding: 8px 8px 6px 16px; } .elev header i { flex: 1; } .elev header b { font-weight: 500; }
+.elev button { height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 12px; white-space: nowrap; } .elev button:hover { border-color: var(--ink); }
+.elev .segs { display: flex; gap: 2px; } .elev button.on { background: var(--ink); color: #fff; }
+.ev-main { position: relative; flex: 1; min-height: 120px; overflow: hidden; } .ev-main canvas { position: absolute; inset: 0; touch-action: none; } #evIn { position: absolute; width: 100px; text-align: center; }
+.elev input[type=text], .elev select { height: 26px; border: 1px solid var(--faint); border-radius: 7px; background: #fff; font: 12px var(--sans); padding: 0 6px; }
+.ev-p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 16px; border-top: 1px solid var(--line); min-height: 41px; } .ev-p b { font-weight: 500; } .ev-p label { display: flex; align-items: center; gap: 5px; color: #4a4b46; font-size: 12px; } .ev-p input[type=text] { width: 76px; }
+.ev-o { border-top: 1px solid var(--line); padding: 6px 16px 10px; min-height: 108px; }
+body.elev-on:has(#view3d:not([hidden])) #plan { visibility: hidden; }
+body.elev-on #view3d { bottom: calc(54vh + 14px); }
+body.elev-on .tray, body.elev-on .tools, body.elev-on .levels, body.elev-on .time, body.elev-on .help, body.elev-on .rbar, body.elev-on .sty, body.elev-on .sunbar { display: none !important; } .ev-h { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 12px; padding-bottom: 6px; }
+.ev-h label { display: flex; align-items: center; gap: 6px; } .elev select { width: auto; }
+.ev-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; } .elev .ev-list button { flex: none; height: 56px; width: 108px; padding: 4px 6px; display: flex; flex-direction: column; justify-content: space-between; }
+.ev-list svg { width: 94px; height: 27px; fill: #55564f; } .ev-list span { display: flex; justify-content: space-between; font-size: 11px; } .elev .ev-list button.on { background: var(--ink); } .ev-list .on svg { fill: #fff; } .elev .ev-list button.try { border-color: #1f6feb; box-shadow: 0 0 0 1px #1f6feb; } .ev-list .off { opacity: .45; } .ev-list .warn { display: inline-block; width: 13px; height: 13px; margin-left: 4px; border-radius: 50%; background: var(--red); color: #fff; font: 600 10px/13px var(--sans); text-align: center; }
+.ev-clash { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; margin-bottom: 6px; border-radius: 8px; background: #fbeae7; font-size: 12px; } .ev-clash b { font-weight: 500; color: var(--red); }

@@ -3,6 +3,7 @@ import { attachments, carry, centerline, pathLength, GEO_EPS, wallT } from './wa
 import { frame, fromAxisDoor } from './openings.js';
 import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
+import { settleRows, ownChange, dropRow } from './rows.js';
 
 // The design graph. State = shell + walls + doors + windows + furniture. Every change is an op.
 // Doors and windows are hosted by distance along their wall (openings.js), so they sit on any wall, curved too.
@@ -182,6 +183,7 @@ function splitWall(s, { id, at, ids }) {
     if (w.join) nw.join = [s0 === 0 ? w.join[0] : 'auto', s1 === F.L ? w.join[1] : 'auto'];
     return nw;
   };
+  for (const r of Object.values(s.rows || {})) if (r.wall === id) dropRow(s, r.id, true);      // one wall, one rule: cut in two, its openings stay as they are
   s.walls[ids[0]] = piece(ids[0], [w.x1, w.y1], p, 0, at);
   s.walls[ids[1]] = piece(ids[1], p, [w.x2, w.y2], at, F.L);
   for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (o.wall === id) { if (o.s + o.width / 2 < at) o.wall = ids[0]; else { o.wall = ids[1]; o.s = Math.round((o.s - at) * 1e6) / 1e6; } }
@@ -192,12 +194,14 @@ function splitWall(s, { id, at, ids }) {
 function prune(s) { for (const o of Object.values(s.walls)) if (pathLength(centerline(o)) <= GEO_EPS) removeWall(s, o.id); }
 
 function removeWall(s, id) {
-  delete s.walls[id];
+  delete s.walls[id]; for (const r of Object.values(s.rows || {})) if (r.wall === id) delete s.rows[r.id];
   for (const d of Object.values(s.doors)) if (d.wall === id) delete s.doors[d.id];
   for (const d of Object.values(s.wins)) if (d.wall === id) delete s.wins[d.id];
 }
 
-export function applyOp(s, op) {
+// Rows are worked out again after every edit, inside the same step, so undo, replay and a preview need nothing of their own.
+export function applyOp(s, op) { applyOne(s, op); if (s.rows) settleRows(s); return s; }
+function applyOne(s, op) {
   switch (op.t) {
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
@@ -214,9 +218,13 @@ export function applyOp(s, op) {
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
     case 'delDoor': delete s.doors[op.id]; break;
-    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved' }; break;
-    case 'setWin': if (s.wins[op.id]) Object.assign(s.wins[op.id], op.set); break;
-    case 'delWin': delete s.wins[op.id]; break;
+    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}) }; break;
+    case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; } break;
+    case 'delWin': ownChange(s, op.id, null); delete s.wins[op.id]; break;
+    // a row (rows.js): openings spread along a wall by one rule
+    case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;
+    case 'setRow': if (s.rows?.[op.id]) { Object.assign(s.rows[op.id], structuredClone(op.set)); for (const [k, v] of Object.entries(op.set)) if (v === null) delete s.rows[op.id][k]; } break;
+    case 'delRow': dropRow(s, op.id, op.keep); break;
     case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
     case 'moveFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], { x: op.x, y: op.y, rot: op.rot ?? s.furn[op.id].rot }); break;
     case 'delFurn': delete s.furn[op.id]; break;
@@ -231,7 +239,7 @@ export function applyOp(s, op) {
       for (const [k, v] of Object.entries(op.set || {})) { if (v == null || v === '' || v === false) delete t[k]; else t[k] = v; }
       if (!t.name && !t.use && !t.open) delete s.rooms[op.id]; break;
     }
-    case 'batch': for (const o of op.ops) applyOp(s, o); break;
+    case 'batch': for (const o of op.ops) applyOne(s, o); break;
     case 'xform': xform(s, op); break;
     case 'splitWall': splitWall(s, op); break;
     case 'group': (s.groups ||= {})[op.id] = [...op.ids]; break;
@@ -242,7 +250,7 @@ export function applyOp(s, op) {
 }
 
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}), rooms: structuredClone(s.rooms || {}) };
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), ...(s.rows ? { rows: structuredClone(s.rows) } : {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}), rooms: structuredClone(s.rooms || {}) };
 }
 
 export function describeOp(op, names = {}) {
@@ -258,6 +266,9 @@ export function describeOp(op, names = {}) {
     case 'addWin': return 'Added a window';
     case 'setWin': return op.label || 'Changed a window';
     case 'delWin': return 'Removed a window';
+    case 'addRow': return op.label || 'Drew a row of openings';
+    case 'setRow': return op.label || 'Changed a row';
+    case 'delRow': return op.keep ? 'Let a row go: its openings stay' : 'Removed a row';
     case 'addFurn': return 'Placed ' + n(op.type);
     case 'moveFurn': return 'Moved ' + n(op.type || 'furniture');
     case 'delFurn': return 'Removed ' + n(op.type || 'furniture');

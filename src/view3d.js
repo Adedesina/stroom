@@ -11,7 +11,20 @@ import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
+// slices side by side as one solid, without the faces they share
+function sliceGeometry(sl) {
+  const pos = [], tri = (...p) => p.forEach(([x, y, z]) => pos.push(x * FT, z, y * FT)), quad = (a, b, c, d) => { tri(a, b, c); tri(a, c, d); }, at = (p, z) => [p[0], p[1], z], near = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 1e-6;
+  const area = (a, b) => b - a > 1e-6;
+  for (const { ring: [A, B, C, D], z: [a0, b0, a1, b1] } of sl) {
+    quad(at(A, a0), at(B, a1), at(B, b1), at(A, b0)); quad(at(C, a1), at(D, a0), at(D, b0), at(C, b1));      // the two faces of the wall
+    quad(at(A, b0), at(B, b1), at(C, b1), at(D, b0)); quad(at(D, a0), at(C, a1), at(B, a1), at(A, a0));      // top and underside
+    if (area(a0, b0) && !sl.some((s) => near(s.ring[1], A) && Math.abs(s.z[2] - a0) + Math.abs(s.z[3] - b0) < 1e-6)) quad(at(D, a0), at(A, a0), at(A, b0), at(D, b0));
+    if (area(a1, b1) && !sl.some((s) => near(s.ring[0], B) && Math.abs(s.z[0] - a1) + Math.abs(s.z[1] - b1) < 1e-6)) quad(at(B, a1), at(C, a1), at(C, b1), at(B, b1));
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+}
 export function prismGeometry(pr) {
+  if (pr.slices) return [sliceGeometry(pr.slices)];
   const geoms = [];
   for (const { outer, holes } of shapesOf(pr.rings)) {
     const sh = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT)));
@@ -27,23 +40,33 @@ export function prismGeometry(pr) {
 export function wallEdges(geo, prisms) {
   const segs = [], key = (a, b, y) => { const k = (p) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`; const [m, n] = [k(a), k(b)].sort(); return `${m}|${n}|${y.toFixed(3)}`; };
   const walls = prisms.filter((p) => p.part === 'wall');
-  const count = new Map();
+  const count = new Map(), caps = prisms.filter((p) => p.corners);      // the wall over an arch runs on from the wall beside it: no line across its top
+  const nearCap = (a, b, y) => caps.some((p) => Math.abs(p.y1 - y) < 1e-6 && [[1, 2], [3, 0]].some(([i, j]) => { const c = p.corners, d = (u, v) => Math.abs(u[0] - v[0]) + Math.abs(u[1] - v[1]); return Math.min(d(a, c[i]) + d(b, c[j]), d(a, c[j]) + d(b, c[i])) < 2 * p.near; }));
+  for (const p of caps) for (const L of p.top) for (let i = 1; i < L.length; i++) segs.push([L[i - 1][0], p.y1, L[i - 1][1], L[i][0], p.y1, L[i][1], 'top']);
   for (const pr of walls) for (const r of pr.rings) for (let i = 0; i < r.length; i++) { const k = key(r[i], r[(i + 1) % r.length], pr.y1); count.set(k, (count.get(k) || 0) + 1); }
   for (const pr of walls) for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length];
-    if (count.get(key(a, b, pr.y1)) > 1) continue;
+    if (count.get(key(a, b, pr.y1)) > 1 || (caps.length && nearCap(a, b, pr.y1))) continue;
     segs.push([a[0], pr.y1, a[1], b[0], pr.y1, b[1], 'top']);
   }
   // plan outline (the union) at the floor, and verticals at its corners up to the tallest wall there
-  const topAt = (p) => Math.max(0, ...walls.filter((pr) => pr.rings.some((r) => r.some((q) => Math.abs(q[0] - p[0]) < 1e-3 && Math.abs(q[1] - p[1]) < 1e-3))).map((pr) => pr.y1));
-  const lowAt = (p) => Math.min(...walls.filter((pr) => pr.rings.some((r) => r.some((q) => Math.abs(q[0] - p[0]) < 1e-3 && Math.abs(q[1] - p[1]) < 1e-3))).map((pr) => pr.y1));
+  // (wall corners in a grid of 0.01 cells, so each is looked up instead of searched for among all of them)
+  const grid = new Map(), G = 100; for (const pr of walls) for (const r of pr.rings) for (const q of r) { const k = `${Math.floor(q[0] * G)},${Math.floor(q[1] * G)}`, l = grid.get(k); if (l) l.push([q, pr.y1]); else grid.set(k, [[q, pr.y1]]); }
+  const tops = (p) => { const i = Math.floor(p[0] * G), j = Math.floor(p[1] * G), out = []; for (let x = i - 1; x <= i + 1; x++) for (let y = j - 1; y <= j + 1; y++) for (const [q, t] of grid.get(`${x},${y}`) || []) if (Math.abs(q[0] - p[0]) < 1e-3 && Math.abs(q[1] - p[1]) < 1e-3) out.push(t); return out; };
+  const topAt = (p) => Math.max(0, ...tops(p)), lowAt = (p) => Math.min(...tops(p));
   const outline = [...geo.plan, ...geo.apart.flatMap((g) => g.rings)];
   const openV = new Map();   // opening corners: a jamb runs from the sill (or the floor) to the head
   for (const pr of prisms) if (pr.part === 'sill' || pr.part === 'head') for (const r of pr.rings) for (const q of r) { const k = `${q[0].toFixed(3)},${q[1].toFixed(3)}`; const span = openV.get(k) || {}; span[pr.part] = pr; openV.set(k, span); }
+  for (const pr of prisms) if (pr.corners) {      // an arch: its jambs run up to the spring line, then the curve itself on both faces
+    for (const q of pr.corners) openV.set(`${q[0].toFixed(3)},${q[1].toFixed(3)}`, { done: true });
+    for (const q of pr.corners) if (pr.spring > pr.from) segs.push([q[0], pr.from, q[1], q[0], pr.spring, q[1], 'opening']);
+    for (const L of pr.line) for (let i = 1; i < L.length; i++) segs.push([L[i - 1][0], L[i - 1][2], L[i - 1][1], L[i][0], L[i][2], L[i][1], 'opening']);
+  }
   for (const r of outline) for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length];
     segs.push([a[0], 0, a[1], b[0], 0, b[1], 'base']);
     const k = `${a[0].toFixed(3)},${a[1].toFixed(3)}`;
+    if (openV.get(k)?.done || caps.some((p) => p.corners.some((c) => Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]) < p.near))) continue;
     if (openV.has(k)) { const sp = openV.get(k), y0 = sp.sill ? sp.sill.y1 : 0, y1 = sp.head ? sp.head.y0 : (sp.sill ? HEAD : DOOR_H); if (y1 > y0) segs.push([a[0], y0, a[1], a[0], y1, a[1], 'opening']); continue; }
     // a vertical only where the outline really turns: the facets of a curved wall (a few degrees each) stay smooth
     const z = r[(i - 1 + r.length) % r.length], u = [a[0] - z[0], a[1] - z[1]], w = [b[0] - a[0], b[1] - a[1]];
@@ -53,7 +76,7 @@ export function wallEdges(geo, prisms) {
     segs.push([a[0], 0, a[1], a[0], topAt(a), a[1], 'crease']); if (lo < topAt(a)) segs.push([a[0], lo, a[1], a[0], topAt(a), a[1], 'crease']);
   }
   // the soffits and sills of openings
-  for (const pr of prisms) if (pr.part !== 'wall' && pr.part !== 'glass') for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
+  for (const pr of prisms) if (pr.part !== 'wall' && pr.part !== 'glass' && !pr.slices) for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length], y = pr.part === 'sill' ? pr.y1 : pr.y0;
     segs.push([a[0], y, a[1], b[0], y, b[1], 'opening']);
   }
@@ -105,7 +128,7 @@ export function create3D(el) {
   scene.add(gFloor, gFurn, gWall, gGuide, gSite);
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
   let S = loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
-  let last = null, running = false, framed = false, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
+  let site = {}, kept = null, last = null, running = false, framed = false, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
   let ex = 0, exV = 0, exTarget = 0;
   const lineMats = [], hatchU = { value: 0 }, spU = { value: 4.2 };
   const labMixHex = (a, b, t) => labMix(a, b, t);
@@ -153,7 +176,8 @@ export function create3D(el) {
     last = [s, A, cut, sel, G, ST];
     let topFt = 0;
     const L = L0; applyQuality();
-    for (const g of [gFloor, gFurn, gWall, gSite]) clear(g); lineMats.length = 0; const ox = A.ox || 0, oy = A.oy || 0;
+    // the surroundings are only built again when they or the style change
+    const sameSite = site.m && site.G === G && site.L === L; for (const g of [gFloor, gFurn, gWall]) clear(g); if (!sameSite) clear(gSite); lineMats.length = 0; const ox = A.ox || 0, oy = A.oy || 0;
     const W = A.W, H = A.H;
     renderer.setClearColor(L.bg); ground.material.color.setHex(L.dark ? 0x050a20 : 0x1a1a18); ground.material.opacity = L.shade * 0.75;
     key.castShadow = L.F.shadows; ground.visible = L.F.shadows; if (key.shadow.mapSize.x !== L.F.shadowRes) { key.shadow.mapSize.set(L.F.shadowRes, L.F.shadowRes); key.shadow.map?.dispose(); key.shadow.map = null; }
@@ -294,7 +318,7 @@ export function create3D(el) {
       framed = true;
     }
     controls.minZoom = G ? 0.03 : 0.4;
-    if (G) addSite(G, mk, L);
+    if (sameSite) lineMats.push(...site.m); else { const n = lineMats.length; if (G) addSite(G, mk, L); site = { G, L, m: lineMats.slice(n) }; }
     if (G) {
       // orthographic: moving the camera back along its line changes nothing on screen, but keeps the whole site in front of it
       const need = G.radius * FT * 2.5, v = camera.position.clone().sub(controls.target), d = v.length();
@@ -387,6 +411,15 @@ export function create3D(el) {
     show(s, A, cut, sel, G, ST) { resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
+    // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
+    face(P, n, room) {
+      if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; } return; }
+      if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom };
+      const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, 5, (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
+      const along = [(b[0] - a[0]) * FT / len, (b[1] - a[1]) * FT / len], v = new THREE.Vector3(n[0] + along[0] * 0.32, 0.42, n[1] + along[1] * 0.32).normalize();
+      controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
+      camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + 18)); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
+    },
     style: () => S,
     look: () => L0,
     setStyle(next) { S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },

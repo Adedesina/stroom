@@ -1,5 +1,18 @@
 # Changelog
 
+## Not released yet · arches, drawn on the wall
+- Select a wall and press "Open its elevation" (or I) to see it square on. Drag on it to draw an arch or a rectangle. Pull the crown, the spring line, the sides and the sill, or double-click a size and type it.
+- After one opening is drawn, every even arrangement that fits the wall shows as a small picture with its gap. Point at one to try it on the building, scroll to change the number, click to keep it. Esc leaves everything as it was.
+- A row remembers its rule. When the wall gets longer or shorter you choose what gives way: the gap, the number or the width. One opening can be changed by itself.
+- When it no longer fits, or an arch runs into a door or a wall behind, Stroom says so in red and shows ways out. It never moves or removes anything by itself.
+- Arches work in curved walls too, in plan, 3D and IFC. In a straight wall the IFC file keeps their true arc. In a curved wall they are fine facets, within half a millimetre.
+- Openings can be glass, or just open.
+- Geometry now lists openings that overlap in one wall, and windows that run across another wall.
+- Fixed: long, gentle freehand curves were drawn up to 16 mm off. They are now within 0.4 mm.
+- Faster: the 3D edges of a large level are worked out up to six times as fast.
+- Not there yet: circles, custom shapes, frames and reveals, openings two storeys high, and a row that runs round a corner.
+- 9 new browser tests.
+
 ## v0.17 · 2026-12-19 · Export IFC (experimental)
 - "Export IFC" saves one level, or just the walls you select with their doors and windows, as an IFC4 file for other building programs.
 - A window first shows a small plan and three lists: what will be in the file, what is simplified and what is left out. Nothing is saved until you press Save. Cancel, Esc or a click outside closes it at any time, also while the file is being written.

@@ -402,6 +402,19 @@ export function analyze(s, opts = {}) {
     add({ key: `door:${g.id}:wall`, level: left < 1 ? 'hard' : 'soft', rule: 'doorWall', msg: left < 1 ? 'A wall stands in a door: no way through' : `A wall stands in a door: ${left} of ${Math.round(d.width * CELL_IN)} in left`, at: { x: g.mid[0], y: g.mid[1] }, door: g.id });
   }
 
+  // ---- openings that run into each other, or a window across a wall that meets its own (it is then not cut) ----
+  {
+    const by = new Map(), span = (g) => (g.kind === 'window' ? [s.wins[g.id].sill ?? 0, s.wins[g.id].head] : [0, 80]);
+    for (const g of [...doors, ...wins]) if (!g.entry && !g.virtual && (s.doors[g.id] || s.wins[g.id])) { if (!by.has(g.wall)) by.set(g.wall, []); by.get(g.wall).push(g); }
+    for (const G of by.values()) {
+      G.sort((a, b) => a.s0 - b.s0);
+      for (let i = 0; i < G.length; i++) {
+        const a = G[i], A0 = span(a); if (a.kind === 'window' && !a.valid) add({ key: `cross:${a.id}`, level: 'hard', rule: 'openClash', msg: 'A window runs across a wall or past the end of its own: it is not cut', at: { x: a.mid[0], y: a.mid[1] }, win: a.id });
+        for (let j = i + 1; j < G.length && G[j].s0 < a.s1 - 0.05; j++) { const b = G[j], B0 = span(b); if (Math.min(A0[1], B0[1]) - Math.max(A0[0], B0[0]) > 0.5) add({ key: `clash:${a.id}:${b.id}`, level: 'hard', rule: 'openClash', msg: `Two openings overlap in one wall: ${[a, b].map((q) => (q.kind === 'window' ? 'a window' : 'a door')).join(' and ')}`, at: { x: b.mid[0], y: b.mid[1] }, win: a.id }); }
+      }
+    }
+  }
+
   // ---- rooms with no floor (open to below): nothing stands there, and no door may lead into the drop ----
   if (rooms.some((r) => r.open)) {
     for (const g of doors) if (g.valid && !g.entry) { let into = null; across(g, (ra, rb) => { if (ra !== rb) into ||= [ra, rb].map((r) => rooms[r]).find((r) => r?.open); }); if (into) add({ key: `open:${g.id}`, level: 'hard', rule: 'openEdge', msg: `A door leads into ${into.name}, where there is no floor`, at: { x: g.mid[0], y: g.mid[1] } }); }

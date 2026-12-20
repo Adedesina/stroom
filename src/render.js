@@ -2,7 +2,7 @@
 import { pointAt } from './walls.js';
 import { drawSite, drawAttribution } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
-import { wallPrisms } from './prisms.js';
+import { wallPrisms, boxes } from './prisms.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
@@ -558,7 +558,7 @@ function paperGrain(g, w, h) {
 // Where the cut line passes through a solid it is filled ink (poché); solids beyond are pale and fade with distance.
 function drawSection(g, A, L, X, Y, S, c, W) {
   const P = SHEET, ox = A.ox || 0, oy = A.oy || 0, base = Y(oy) - 3 * S, hy = (ft) => base - (ft / 0.5) * S;
-  const prisms = wallPrisms(A.geo, false), items = [], dx = 0.25, near = [];
+  const prisms = boxes(wallPrisms(A.geo, false)), items = [], dx = 0.25, near = [];
   let top = 0, x0 = 1e9, x1 = -1e9;
   for (const rm of A.rooms) { x0 = Math.min(x0, rm.minI + ox); x1 = Math.max(x1, rm.maxI + 1 + ox); }
   for (const pr of prisms) top = Math.max(top, pr.y1);

@@ -1,0 +1,67 @@
+// profile.js: the true outline of an opening, as seen square on to its wall (2026-12-20).
+//
+// An opening keeps width (cells), sill and head (inches) as before. shape says what its top looks like:
+//   none                      a rectangle (every drawing made before this stays exactly as it was)
+//   { k: 'arch', rise }       rise (inches) from the spring line to the crown. head is the crown. A rise of half the width is a
+//                             semicircle, less is a segment of a circle, more is half an ellipse
+// fill: 'glass' (as before) or 'none' (an open arch).
+//
+// Here u runs along the wall from the opening's start and z is the height above the level's floor, both in INCHES, so that a circle is
+// a circle. Plan, elevation, 3D and IFC all read the same outline.
+const CELL_IN = 6;
+export const widthIn = (o) => o.width * CELL_IN;
+export const shaped = (o) => !!(o.shape && riseOf(o) > 0.01);
+// the rise it can really have: never more than the opening is high
+export function riseOf(o) { return o.shape?.k === 'arch' ? Math.max(0, Math.min(o.shape.rise, o.head - (o.sill || 0))) : 0; }
+export const springOf = (o) => o.head - riseOf(o);
+export function nameOf(o) {
+  const r = riseOf(o), h = widthIn(o) / 2; if (r < 0.01) return 'Flat head';
+  return Math.abs(r - h) < 0.05 ? 'Semicircular arch' : r < h ? 'Segmental arch' : 'Elliptical arch';
+}
+// radius of a circular head, or null
+export function radiusOf(o) { const r = riseOf(o), h = widthIn(o) / 2; return r > 0.01 && r <= h + 1e-6 ? (h * h + r * r) / (2 * r) : null; }
+
+// Corners going round, starting at the bottom left: { p: [u, z], mid } where mid, if there, is the middle of a true circular arc to the next corner
+export function outline(o) {
+  const W = widthIn(o), z0 = o.sill || 0, r = riseOf(o), zs = o.head - r, h = W / 2, v = [{ p: [0, z0] }, { p: [W, z0] }];
+  if (r < 0.01) return [...v, { p: [W, o.head] }, { p: [0, o.head] }];
+  const straight = zs - z0 > 1e-6; if (!straight) v.length = 0;      // springing from the floor itself: no jambs
+  if (r <= h + 1e-6) return [...v, { p: [W, zs], mid: [h, o.head] }, { p: [0, zs] }];
+  const n = 48; return [...v, ...Array.from({ length: n + 1 }, (_, i) => ({ p: [h + h * Math.cos((Math.PI * i) / n), zs + r * Math.sin((Math.PI * i) / n)] }))];
+}
+// the same as plain points, arcs cut into pieces that stand at most tol (inches) off the curve
+export function facets(v, tol = 0.1) {
+  const out = [];
+  v.forEach((a, i) => {
+    out.push(a.p); if (!a.mid) return;
+    const b = v[(i + 1) % v.length].p, [ax, ay] = a.p, [mx, my] = a.mid, [bx, by] = b;
+    const d = 2 * (ax * (my - by) + mx * (by - ay) + bx * (ay - my)); if (Math.abs(d) < 1e-9) return;
+    const A = ax * ax + ay * ay, M = mx * mx + my * my, B = bx * bx + by * by, cx = (A * (my - by) + M * (by - ay) + B * (ay - my)) / d, cy = (A * (bx - mx) + M * (ax - bx) + B * (mx - ax)) / d;
+    const R = Math.hypot(ax - cx, ay - cy), t0 = Math.atan2(ay - cy, ax - cx), TAU = 2 * Math.PI, turn = (x) => ((x % TAU) + TAU) % TAU;
+    let sw = turn(Math.atan2(by - cy, bx - cx) - t0); if (turn(Math.atan2(my - cy, mx - cx) - t0) > sw) sw -= TAU;
+    const n = Math.max(2, 2 * Math.ceil(Math.abs(sw) / Math.sqrt((8 * tol) / Math.max(R, tol)) / 2));
+    for (let k = 1; k < n; k++) out.push([cx + R * Math.cos(t0 + (sw * k) / n), cy + R * Math.sin(t0 + (sw * k) / n)]);
+  });
+  return out;
+}
+export function areaIn(v) { const p = facets(v, 0.001); let a = 0; p.forEach((q, i) => { const n = p[(i + 1) % p.length]; a += q[0] * n[1] - n[0] * q[1]; }); return Math.abs(a / 2); }
+
+// The wall around an opening, cut into upright slices: [{ u0, u1, solid: [[lo0, hi0, lo1, hi1]...], open: [same] }] between z = lo and z = hi.
+// lo0/hi0 are the heights at u0, lo1/hi1 at u1. Any outline without holes will do, so later shapes need nothing new here.
+// more: extra places to cut at (the facets of a curved wall)
+export function slices(pts, W, lo, hi, more = []) {
+  const n = pts.length, at = new Set([0, W, ...more]), E = pts.map((p, i) => [p, pts[(i + 1) % n]]);
+  for (const [a, b] of E) { at.add(a[0]); for (const z of [lo, hi]) if ((a[1] - z) * (b[1] - z) < 0) at.add(a[0] + ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1])); }
+  const U = [...at].filter((u) => u >= -1e-9 && u <= W + 1e-9).sort((a, b) => a - b).filter((u, i, all) => !i || u - all[i - 1] > 1e-6), out = [], cl = (z) => Math.max(lo, Math.min(hi, z));
+  for (let i = 1; i < U.length; i++) {
+    const u0 = U[i - 1], u1 = U[i], m = (u0 + u1) / 2, z = (e, u) => e[0][1] + ((e[1][1] - e[0][1]) * (u - e[0][0])) / (e[1][0] - e[0][0]);
+    const hit = E.filter(([a, b]) => (a[0] - m) * (b[0] - m) < 0).sort((p, q) => z(p, m) - z(q, m)), solid = [], open = []; let b0 = lo, b1 = lo;
+    for (let k = 0; k + 1 < hit.length; k += 2) {
+      const l0 = cl(z(hit[k], u0)), l1 = cl(z(hit[k], u1)), h0 = cl(z(hit[k + 1], u0)), h1 = cl(z(hit[k + 1], u1));
+      if (l0 - b0 + l1 - b1 > 1e-6) solid.push([b0, l0, b1, l1]); if (h0 - l0 + h1 - l1 > 1e-6) open.push([l0, h0, l1, h1]); b0 = h0; b1 = h1;
+    }
+    if (2 * hi - b0 - b1 > 1e-6) solid.push([b0, hi, b1, hi]);
+    out.push({ u0, u1, solid, open });
+  }
+  return out;
+}

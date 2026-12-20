@@ -23,6 +23,8 @@ import { DENSITIES } from './labels.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
+import { openElevation } from './elevation.js';
+import { shaped, nameOf } from './profile.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
@@ -419,7 +421,7 @@ function fitSite() {
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
 }
 function current() { return preview || { s: state, A }; }
-function renderAll() { renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
+function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
@@ -517,6 +519,26 @@ function previewOp(op) {
   preview = { s, A: analyze(s, aopts(s)) };
   if (stack && stack.cur > 0) { const fps = stack.levels.map((l, i) => (i === stack.cur ? lv.footprint(preview.A.geo) : l.fp)); ui.slab = lv.slabsOf(fps, wellsOf(stack.levels), stack.levels.map((l) => l.cover)).slabs[stack.cur]; }
   paint(); renderTop();
+}
+
+// ---------- the elevation of one wall (elevation.js) ----------
+let elev = null, elevFace = null;
+function showElevation(id = ui.sel) {
+  const o = state.wins[id] || state.doors[id], w = state.walls[o ? o.wall : id]; if (!w) return toast('Select a wall first, then look at it square on');
+  if (w.kind) return toast('This one is glass or a guard. Openings are drawn in solid walls for now');
+  if (elev) elev.close(); if (chain) endChain(); setTool('select');
+  // the plan and the 3D view move up into the room above the dock, and go back when it closes
+  const was = { ...view }, m = frame(w).at(frame(w).L / 2).p; document.body.classList.add('elev-on');
+  const top = 70, room = innerHeight * 0.46 - top - 24, x0 = 14, x1 = innerWidth - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R')) - 28, P = centerline(w), bw = Math.max(...P.map((p) => p[0])) - Math.min(...P.map((p) => p[0])), bh = Math.max(...P.map((p) => p[1])) - Math.min(...P.map((p) => p[1]));
+  view.scale = Math.min(view.scale, (x1 - x0 - 330) / Math.max(bw, 1), (room - 30) / Math.max(bh, 1)); view.ox = (x0 + x1) / 2 - m[0] * view.scale; view.oy = top + room * (bh > bw ? 0.5 : 0.62) - m[1] * view.scale; v3d?.resize();
+  const show3d = () => { if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); };
+  elev = openElevation({ state: () => state, A: () => A, sel: () => ui.sel, toast, commit,
+    // quiet: the op that makes it comes next, so nothing is redrawn yet
+    select: (x, quiet) => { if (quiet) { ui.selSet.clear(); if (x) { ui.selSet.add(x); ui.sel = x; } else ui.sel = null; } else selectIds(x ? [x] : []); },
+    preview: (op) => { if (op) { previewOp(op); show3d(); return preview.s; } if (preview) { preview = null; paint(); renderTop(); show3d(); } return null; },
+    trial: (op) => { const s = cloneState(state); applyOp(s, stamp(op)); return s; },
+    face: (P, n) => { elevFace = P && [P, n, [14, 124, x1, innerHeight * 0.46 - 14]]; if (ui.in3d && v3d) v3d.face(...elevFace); },
+    closed: () => { elev = null; elevFace = null; v3d?.face(null); document.body.classList.remove('elev-on'); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] ? id : null);
 }
 
 function scheduleForks() {
@@ -1420,6 +1442,7 @@ window.addEventListener('keydown', (e) => {
   if (k === 'c') setTool('curve');
   if (k === 't' && !mod) setTool('stair');
   if (k === 'u' && !mod) setTool('lift');
+  if (k === 'i' && !mod) { showElevation(); return; }
   if (e.key === 'Delete' || e.key === 'Backspace') delSelected();
   if (k === 'r') rotateSelected(e.shiftKey ? -1 : 1);
   if (k === 'm') run(mirrorOp(state, selIds(), e.shiftKey ? 'y' : 'x'), false);
@@ -1585,23 +1608,23 @@ function renderPanel() {
   }
   if (id && state.wins[id]) {
     const o = state.wins[id], g = (A.wins || []).find((x) => x.id === id), w = state.walls[o.wall], curved = w && isCurved(w);
-    el.innerHTML = `<h3>Window · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
+    el.innerHTML = `<h3>${shaped(o) ? nameOf(o) : o.fill === 'none' ? 'Opening' : 'Window'} · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
       ${g && !g.valid ? '<ul><li class="hard">It runs into a wall that joins this one, or off the end. Drag it clear.</li></ul>' : ''}
       <div class="props">
         <label>Width<input id="nW" type="number" min="12" max="240" step="2" value="${Math.round(o.width * CELL_IN)}"><em>in</em></label>
         <label>Sill<input id="nS" type="number" min="0" max="90" step="1" value="${o.sill}"><em>in</em></label>
-        <label>Head<input id="nH" type="number" min="24" max="${w ? wallHs(state, w) : 96}" step="1" value="${o.head}"><em>in</em></label>
+        <label>Head<input id="nH" type="number" min="24" max="${w ? wallHs(state, w) : 96}" step="1" value="${Math.round(o.head * 100) / 100}"><em>in</em></label>
       </div>
       ${curved ? `<div class="row opts"><button id="gC" class="${o.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gF" class="${o.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>` : ''}
       ${openExtra(id, 'window')}
-      <div class="row"><button id="bDelN">Delete</button></div>
+      <div class="row"><button id="bElN" title="I">Open its elevation</button><button id="bWaN" title="The wall it stands in. Tab does the same">Select its wall</button><button id="bDelN">Delete</button></div>
       <p class="hint">Drag the window along its wall, or onto another wall. Arrow keys nudge it 2 in.${curved ? ' Curved glass follows the wall; flat panes (36 in at most each) are cheaper to make.' : ''} ${state.shell.open ? 'A window in an outside wall gives the room its window, daylight and sun; one in an inside wall lets sight and sun through.' : 'A window in a drawn wall is glass inside the unit: it lets sight and sun through, but daylight depth still counts the shell\'s windows only.'}</p>`;
     const num = (el, f) => { el.onchange = () => { const v = parseFloat(el.value); if (!isNaN(v)) f(v); }; el.onkeydown = (e) => { if (e.key === 'Enter') el.blur(); }; };
     num($('nW'), (v) => resizeOpening('window', id, Math.max(12, Math.min(240, v)) / CELL_IN));
     num($('nS'), (v) => commit({ t: 'setWin', id, set: { sill: Math.max(0, Math.min(o.head - 12, v)) }, label: `Window sill ${v} in` }));
     num($('nH'), (v) => commit({ t: 'setWin', id, set: { head: Math.max(o.sill + 12, Math.min(w ? wallHs(state, w) : 96, v)) }, label: `Window head ${v} in` }));
     if (curved) { $('gC').onclick = () => commit({ t: 'setWin', id, set: { glaze: 'curved' }, label: 'Curved glass' }); $('gF').onclick = () => commit({ t: 'setWin', id, set: { glaze: 'flat' }, label: 'Flat panes' }); }
-    $('bDelN').onclick = delSelected; wireOpenExtra(id, 'window');
+    $('bElN').onclick = () => showElevation(id); $('bWaN').onclick = () => selectIds([o.wall]); $('bDelN').onclick = delSelected; wireOpenExtra(id, 'window');
     return;
   }
   // unit summary
@@ -1749,7 +1772,7 @@ function wallExtra(id) {
       ${kind === 'glass' ? `<label>Frame<input id="gFr" type="number" min="0" max="6" step="0.25" value="${gl.frame ?? 0}"><em>in</em></label>` : ''}
       ${kind === 'curtain' ? `<label>Mullions every<input id="gDiv" type="number" min="12" max="240" step="1" value="${gl.div ?? 60}"><em>in</em></label><label>Mullion<input id="gMw" type="number" min="1" max="12" step="0.5" value="${gl.mull ?? 2.5}"><em>in</em></label><label>Transoms at<input id="gTr" type="text" value="${(gl.transoms ?? [84]).join(', ')}"><em>in</em></label>` : ''}
     </div>${qty}${(kind === 'curtain' || kind === 'glass') && isCurved(w) ? `<div class="row opts"><button id="gCv" class="${gl.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gFl" class="${gl.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>${stray >= 0.05 ? `<p class="muted">The flat panes leave the drawn curve by up to ${stray.toFixed(1)} in. Closer mullions follow it better; the curve itself is kept.</p>` : ''}` : ''}
-    <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${common()}`;
+    <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${w.kind ? '' : `<div class="row">${btn('wElev', 'Open its elevation', 'I: see this wall square on, and draw arches and other openings in it')}</div>`}${common()}`;
 }
 function wireWallExtra(id) {
   const w = state.walls[id];
@@ -1764,6 +1787,7 @@ function wireWallExtra(id) {
   num2($('gDiv'), (v) => gset('div', Math.max(12, +v || 60)));
   num2($('gMw'), (v) => gset('mull', Math.max(1, +v || 2.5)));
   num2($('gTr'), (v) => gset('transoms', String(v).split(/[ ,]+/).map(Number).filter((x) => x > 0)));
+  if ($('wElev')) $('wElev').onclick = () => showElevation(id);
   $('wSplit').onclick = () => run(splitOp(state, id));
   $('wExt').onclick = () => run(extendOp(state, id, 'extend'), false);
   $('wTrim').onclick = () => run(extendOp(state, id, 'trim'), false);
@@ -2002,7 +2026,7 @@ function toggle3D() {
   ui.in3d = !ui.in3d;
   $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('bWhole').hidden = !ui.in3d; $('bExp').hidden = !ui.in3d; showInk();
   if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bWhole').hidden = true; $('bExp').hidden = true; showInk(); toast('3D is still loading, try again'); return; } } else v3d?.hide();
-  renderAll(); showInk();
+  renderAll(); if (ui.in3d && elevFace) v3d.face(...elevFace); showInk();
 }
 let create3DLazy = () => null;
 $('b3d').onclick = toggle3D;

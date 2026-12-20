@@ -38,3 +38,7 @@ The hotel files are only read. Their checksums are compared before and after eac
 
 ## Not tested
 Revit and Archicad (neither is on this Mac). Schema-valid and correct in Blender does not show that walls stay editable there.
+
+## Arches and gaps
+- `arches.py file.ifc file.json`: cuts every wall with IfcOpenShell and compares each arched hole with the drawing, at 59 places across and three depths (limit 1 mm). Browser test EL08 writes `out/arches.ifc` and `.json` for it.
+- `gaps.py`: is wall material missing when all walls are taken together? Extra evidence; no limit of `verify.py` was changed. See `docs/ifc/hotel-checks.md`.
