@@ -13,7 +13,7 @@ const out = document.getElementById('out'); let fails = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fails++; out.insertAdjacentHTML('beforeend', `<div class="${cond ? 'p' : 'f'}">${cond ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
 const build = (ops) => { const s = baseState(TEST_SHELL); ops.forEach((o) => applyOp(s, o)); return s; };
 
-const s = build(sampleOps()), A = analyze(s);
+const s = build(sampleOps()), A = analyze(s, { code: true });
 const names = A.rooms.map((r) => r.name).sort();
 ok('sample has 4 rooms', A.rooms.length === 4, JSON.stringify(names));
 ok('header reads 2BR / 1BA', A.header === '2BR / 1BA', A.header);
@@ -23,11 +23,11 @@ ok('kitchen + sofa room is "Living + kitchen"', A.rooms.some((r) => r.tag === 'L
 ok('toilet is in view from the entry (planted flaw)', A.checks.some((c) => c.key.startsWith('sight:entry')));
 ok('bath is off the stack: 1 new riser', A.metrics.newRisers === 1, `risers=${A.metrics.newRisers}`);
 ok('every bed side is reachable', !A.checks.some((c) => c.key.startsWith('reach:f1') || c.key.startsWith('reach:f2')));
-ok('no hard problems in the sample', A.hard === 0, A.checks.filter((c) => c.level === 'hard').map((c) => c.msg).join(' | '));
+ok('no hard problems in the sample, and no code minimum missed', A.hard === 0 && !A.checks.some((c) => c.below), A.checks.filter((c) => c.level === 'hard' || c.below).map((c) => c.msg).join(' | '));
 
 // a wall through the bed is caught
 const s2 = cloneState(s); applyOp(s2, { t: 'addWall', id: 'wx', x1: 8, y1: 0, x2: 8, y2: 25 });
-const A2 = analyze(s2);
+const A2 = analyze(s2, { code: true });
 ok('wall through the bed is a hard problem', A2.checks.some((c) => c.key === 'fp:f1:wall'));
 ok('the new wall seals a room', A2.checks.some((c) => c.rule === 'roomDoor'));
 
@@ -37,7 +37,7 @@ ok('slide stretches the T-joined wall', s3.walls.wB.x2 === 26 && s3.walls.wD.x1 
 
 // bedroom loses its window
 const s4 = cloneState(s); applyOp(s4, { t: 'addWall', id: 'wy', x1: 0, y1: 4, x2: 24, y2: 4 });
-const A4 = analyze(s4);
+const A4 = analyze(s4, { code: true });
 ok('a strip that cuts bed 1 off its window is flagged', A4.checks.some((c) => c.rule === 'bedroomWindow' || c.rule === 'roomDoor'));
 
 // feasible band
@@ -80,6 +80,16 @@ const lens = analyze(s, { sun: { season: 1, minutes: 9 * 60 } });
 ok('sun lens lights floor cells on a March morning', lens.sunCells.some((v) => v), `${lens.sunCells.reduce((a, b) => a + b, 0)} cells`);
 const night = analyze(s, { sun: { season: 0, minutes: 5 * 60 } });
 ok('no sun on the floor before sunrise', !night.sunCells.some((v) => v));
+
+// ---- geometry, design notes and building code are kept apart (2026-12-19) ----
+const tight = (ops) => build([...ops, { t: 'addFurn', id: 'zz', type: 'sofa', x: 0, y: 0, rot: 0 }]);
+for (const [name, st] of [['sample', s], ['wall through a bed', s2], ['strip', s4], ['crowded', tight(sampleOps())]]) {
+  const off = analyze(st), on = analyze(st, { code: true }), keys = (A, k) => A.checks.filter((c) => c.kind === k).map((c) => c.key).sort().join();
+  ok(`${name}: code checks are off unless asked for`, off.counts.code === 0 && !off.checks.some((c) => c.kind === 'code'));
+  ok(`${name}: turning code on changes no geometry issue or note`, keys(off, 'geometry') === keys(on, 'geometry') && keys(off, 'note') === keys(on, 'note') && off.hard === on.hard && off.soft === on.soft, `geometry ${on.counts.geometry}, notes ${on.counts.note}, code ${on.counts.code}`);
+  ok(`${name}: code is never a hard problem`, !on.checks.some((c) => c.kind === 'code' && c.level !== 'code') && on.checks.length === on.counts.geometry + on.counts.note + on.counts.code);
+}
+ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOps()), { code: true }).counts.code > 0);
 
 out.insertAdjacentHTML('afterbegin', `<h2 class="${fails ? 'f' : 'p'}">${fails ? fails + ' failing' : 'All passing'}</h2>`);
 window.__fails = fails;

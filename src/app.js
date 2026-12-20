@@ -62,7 +62,7 @@ siteC.compartments(project); lv.ensureLevels(project);
 const L = () => lv.storeOf(project, project.activeLevel);
 let siteSt = { data: null, place: { x: 0, y: 0 } }, siteKey = '';
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
-const ui = { section: false, secPct: 50, look: null, sheet: false, hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: true, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
+const ui = { section: false, secPct: 50, look: null, sheet: false, hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: false, code: false, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
 // the selection is a set; ui.sel reads the one selected thing (null when none or several), so every single-entity
 // panel and drag keeps working, and writing ui.sel replaces the selection
 ui.selSet = new Set();
@@ -153,7 +153,7 @@ function aopts(sx = state) {
   const Ls = stack?.levels || [], cur = stack?.cur ?? 0, up = Ls[cur + 1];
   // the lifts as this state (it may be a preview of an edit) and the other levels have them
   let lf = null; const lifts = () => (lf ||= liftsAt(liftsOf(Ls.length ? Ls.map((l, i) => ({ id: l.id, state: i === cur ? sx : levelState(l.id) })) : [{ id: project.activeLevel, state: sx }]), cur));
-  return { access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null, upper: !!(stack && stack.cur > 0), ground: !!stack && stack.cur === 0, below,
+  return { code: ui.lens.code, access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, at: siteAt(), lot: ui.siteGeo?.lot?.P || null, upper: !!(stack && stack.cur > 0), ground: !!stack && stack.cur === 0, below,
     stairs: [...plansOf(sx, curHeight(), curOver()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), tall: Ls.length, above: !!up, aboveName: up?.name,
     aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [] };
 }
@@ -526,7 +526,7 @@ function scheduleForks() {
   if (L().head < hist.branch(L()).ops.length || ui.slow > 80) return;
   forksTimer = setTimeout(() => {
     const s = state, base = A;
-    const o = aopts(); cancelForks = ghostForks(s, base, (res) => { forks = res; renderForks(); }, 8, { upper: o.upper, below: o.below, lot: o.lot });
+    const o = aopts(); cancelForks = ghostForks(s, base, (res) => { forks = res; renderForks(); }, 8, { code: o.code, upper: o.upper, below: o.below, lot: o.lot });
   }, 500);
 }
 
@@ -785,13 +785,13 @@ function stairPanel(el, id) {
     ${st.shape !== 'straight' && pl?.shape !== 'straight' ? `<div class="row"><button id="stSide">Turn ${st.side < 0 ? 'right' : 'left'} instead</button></div>` : ''}
     ${st.shape !== 'straight' && pl?.shape === 'straight' ? '<p class="muted">Too few risers to turn: drawn straight</p>' : ''}
     <div class="props"><label>Width<input id="stW" type="text" value="${st.width}"><em>in</em></label><label>Tread<input id="stT" type="text" value="${st.tread}"><em>in</em></label><label>Rise<input type="text" value="${pl ? Math.round(pl.rise) : ''}" disabled title="The level's floor-to-floor height (set it in the level panel)"><em>in</em></label>${st.shape === 'U' ? `<label title="How many times the stair goes round. Each turn is two flights and a landing.">Turns<input id="stN" type="number" min="1" max="12" step="1" value="${pl?.turns || 1}"></label>` : ''}</div>
-    <h4>Code</h4><ul>
-      <li class="${pl && pl.R <= RULES.stairRiser.value + 1e-9 ? 'fix' : 'hard'}">${esc(RULES.stairRiser.text)}: ${pl ? (Math.round(pl.R * 100) / 100) : '–'} in${R('stairRiser')}</li>
-      <li class="${st.tread >= RULES.stairTread.value ? 'fix' : 'hard'}">${esc(RULES.stairTread.text)}: ${st.tread} in${R('stairTread')}</li>
-      <li class="${st.width >= RULES.stairWidth.value ? 'fix' : 'hard'}">${esc(RULES.stairWidth.text)}: ${st.width} in${R('stairWidth')}</li>
-      <li class="${pl && pl.flightRise <= RULES.stairFlight.value ? 'fix' : 'hard'}">${esc(RULES.stairFlight.text)}: ${pl ? Math.round(pl.flightRise) : '–'} in${R('stairFlight')}</li>
+    ${ui.lens.code ? `<h4>Code (advice)</h4><ul>
+      <li class="${pl && pl.R <= RULES.stairRiser.value + 1e-9 ? 'fix' : 'code'}">${esc(RULES.stairRiser.text)}: ${pl ? (Math.round(pl.R * 100) / 100) : '–'} in${R('stairRiser')}</li>
+      <li class="${st.tread >= RULES.stairTread.value ? 'fix' : 'code'}">${esc(RULES.stairTread.text)}: ${st.tread} in${R('stairTread')}</li>
+      <li class="${st.width >= RULES.stairWidth.value ? 'fix' : 'code'}">${esc(RULES.stairWidth.text)}: ${st.width} in${R('stairWidth')}</li>
+      <li class="${pl && pl.flightRise <= RULES.stairFlight.value ? 'fix' : 'code'}">${esc(RULES.stairFlight.text)}: ${pl ? Math.round(pl.flightRise) : '–'} in${R('stairFlight')}</li>
       <li class="fix">${esc(RULES.stairHead.text)}: ${pl?.clear != null ? `${Math.floor(pl.clear)} in at the lowest point; the slab above opens over the last part of the climb` : 'the slab above is open over the whole stair'}${R('stairHead')}</li>
-      <li class="${mine.some((c) => c.rule === 'stairLanding') ? 'hard' : 'fix'}">${esc(RULES.stairLanding.text)}${R('stairLanding')}</li></ul>
+      <li class="${mine.some((c) => c.rule === 'stairLanding') ? 'code' : 'fix'}">${esc(RULES.stairLanding.text)}${R('stairLanding')}</li></ul>` : ''}
     ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
     <div class="row"><button id="stRot">Rotate (R)</button><button id="stDel">Delete</button></div>`;
   const set = (patch, label) => { ui.stairLast = { ...(ui.stairLast || {}), ...patch }; commit({ t: 'setStair', id, set: patch, label }); };
@@ -814,7 +814,7 @@ function liftPanel(el, id) {
     <h4>Stops</h4><div class="lift-stops">${up.map((l) => `<button data-stop="${l.id}" class="${st.skip.includes(l.id) ? '' : 'on'}" title="${esc(l.name)}: ${st.skip.includes(l.id) ? 'passes without a door' : 'stops here'}">${l.index + 1}</button>`).join('')}</div>
     <p class="hint">The shaft opens every floor it passes, and the lift cuts its own door in the wall in front of it. Draw the shaft's walls around it.</p>
     ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
-    <h4>Code</h4><ul><li>${esc(RULES.liftCar.text)}${R('liftCar')}</li><li>${esc(RULES.liftDoor.text)}${R('liftDoor')}</li><li>${esc(RULES.liftStretcher.text)}${R('liftStretcher')}</li></ul>
+    ${ui.lens.code ? `<h4>Code (advice)</h4><ul><li>${esc(RULES.liftCar.text)}${R('liftCar')}</li><li>${esc(RULES.liftDoor.text)}${R('liftDoor')}</li><li>${esc(RULES.liftStretcher.text)}${R('liftStretcher')}</li></ul>` : ''}
     <div class="row"><button id="stRot">Rotate (R)</button><button id="stDel">Delete</button></div>`;
   const set = (patch, label, keep = true) => { if (keep) ui.liftLast = { ...(ui.liftLast || {}), ...patch }; commit({ t: 'setStair', id, set: patch, label }); };
   const inch = (v) => (/^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v));
@@ -1312,8 +1312,8 @@ function placeFree(type) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
     const op = { t: 'addFurn', id, type, x: cx + dx - Math.round(def.w / 12), y: cy + dy - Math.round(def.d / 12), rot: 0 };
     const s = cloneState(state); applyOp(s, op);
-    const a = analyze(s);
-    if (!a.checks.some((c) => c.furn === id && c.level === 'hard')) { ui.sel = id; commit(op); return; }
+    const a = analyze(s);      // geometry alone decides where a piece can stand: a clearance rule never skips a spot
+    if (!a.checks.some((c) => c.furn === id && c.kind === 'geometry')) { ui.sel = id; commit(op); return; }
   }
   toast(`No free spot for the ${def.name.toLowerCase()}; drag it in instead`);
 }
@@ -1515,12 +1515,13 @@ function doFork() { const b = hist.fork(L()); toast(`Forked: ${b.name}`); recomp
 
 // ---------- top bar ----------
 function renderTop() {
-  const a = current().A, m = a.metrics;
+  const a = current().A, m = a.metrics, n = a.counts;
   $('unitHeader').textContent = a.header;
   // dots carry meaning: red = problems (break a rule), amber = warnings, grey = none
   $('hud').innerHTML = [
-    [`${a.hard}`, a.hard ? 'red' : 'green', `${a.hard} problem${a.hard === 1 ? '' : 's'}: breaks a rule`],
-    [`${a.soft}`, a.soft ? 'amber' : '', `${a.soft} warning${a.soft === 1 ? '' : 's'}`],
+    [`${n.geometry}`, a.hard ? 'red' : n.geometry ? 'amber' : 'green', `${n.geometry} geometry issue${n.geometry === 1 ? '' : 's'}`],
+    [`${n.note}`, n.note ? 'amber' : '', `${n.note} design note${n.note === 1 ? '' : 's'}`],
+    ...(ui.lens.code || ui.lens.access ? [[`${n.code} code`, n.code ? 'ring' : '', `${n.code} building-code note${n.code === 1 ? '' : 's'}: advice only`]] : []),
     [`${Math.round(m.gross)} sf`, '', 'Gross area'],
     [`${Math.round(m.efficiency * 100)}%`, '', `Efficiency · hall ${Math.round(m.circulation)} sf`],
     [`${m.newRisers} riser${m.newRisers === 1 ? '' : 's'}`, m.newRisers ? 'amber' : '', 'New plumbing risers'],
@@ -1552,8 +1553,8 @@ function renderPanel() {
   if (id && state.furn[id]) {
     const p = A.furn.find((x) => x.f.id === id), mine = A.checks.filter((c) => c.furn === id);
     el.innerHTML = `<h3>${esc(p.def.name)}</h3><p class="muted">${p.win} × ${p.din} in · in ${p.room ? p.room.name : 'no room'}</p>
-      <h4>Clearances</h4><ul>${p.zones.map((z) => { const R = RULES[z.rule]; const st = z.state === 'hard' ? 'hard' : z.state === 'soft' ? 'soft' : 'fix';
-        return `<li class="${st}">${esc(R.text)}: ${R.hard} in${R.soft > R.hard ? ` (comfortable ${R.soft})` : ''}<small>${esc(R.source)} · ${R.status}</small></li>`; }).join('')}</ul>
+      ${ui.lens.code ? `<h4>Clearances (advice)</h4><ul>${p.zones.map((z) => { const R = RULES[z.rule]; const st = z.state === 'ok' ? 'fix' : 'code';
+        return `<li class="${st}">${esc(R.text)}: ${R.hard} in${R.soft > R.hard ? ` (comfortable ${R.soft})` : ''}<small>${esc(R.source)} · ${R.status}</small></li>`; }).join('')}</ul>` : ''}
       ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
       ${p.wake ? wakePanel(p) : ''}
       ${furnExtra(id, p)}
@@ -1604,15 +1605,23 @@ function renderPanel() {
     return;
   }
   // unit summary
-  const issues = [...A.checks].filter((c) => c.tag !== 'access' || ui.lens.access).sort((a, b) => (a.level === 'hard' ? 0 : 1) - (b.level === 'hard' ? 0 : 1));
+  const rank = (c) => (c.level === 'hard' || c.below ? 0 : 1), list = (kind) => A.checks.filter((c) => c.kind === kind && (c.tag !== 'access' || ui.lens.access)).sort((a, b) => rank(a) - rank(b));
+  const geom = list('geometry'), noted = list('note'), code = list('code');
+  const rows = (L) => `<ul class="issues">${L.map((c) => `<li class="${c.level}" data-key="${c.key}">${esc(c.msg)}<small>${esc(RULES[c.rule]?.source || '')}${RULES[c.rule]?.status ? ' · ' + RULES[c.rule].status : ''}</small></li>`).join('')}</ul>`;
   const st = site();
   const sd = siteSt.data;
   el.innerHTML = roomCard() + levelPanel() + `<h3>Site</h3>${sitePanel()}
     <div class="row">${sd || state.shell.open ? '' : `<select id="place" style="width:auto">${PLACES.map((pl, i) => `<option value="${i}" ${pl.place === st.place ? 'selected' : ''}>${pl.place}</option>`).join('')}</select>`}
     <button id="nL" class="rot" title="Turn north 45° anticlockwise" aria-label="Turn north 45° anticlockwise"><svg viewBox="0 0 20 20"><path d="M5 9a6 6 0 1 1 2 5M5 4v5h5"/></svg></button><span class="lab">${sd ? 'Turn the plan · ' : ''}Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" class="rot" title="Turn north 45° clockwise" aria-label="Turn north 45° clockwise"><svg viewBox="0 0 20 20"><path d="M15 9a6 6 0 1 0-2 5M15 4v5h-5"/></svg></button></div>
   <h3>Rooms</h3><ul class="rooms">${A.rooms.filter((r) => r.area >= 6).map((r) => `<li data-room="${r.id}" title="Name it, say what it is for, or open its floor"><span>${esc(r.name)}</span><b>${r.open ? 'open' : Math.round(r.area) + ' sf'}</b></li>`).join('')}</ul>
-    <h3>Issues</h3>${issues.length ? `<ul class="issues">${issues.map((c) => `<li class="${c.level}" data-key="${c.key}">${esc(c.msg)}<small>${esc(RULES[c.rule]?.source || '')}${RULES[c.rule]?.status ? ' · ' + RULES[c.rule].status : ''}</small></li>`).join('')}</ul>` : '<p class="muted">No issues. Everything checks out.</p>'}`;
+    <h3>Geometry · ${geom.length}</h3>${geom.length ? rows(geom) : '<p class="muted">No geometry issues found.</p>'}
+    ${noted.length ? `<h3>Design notes · ${noted.length}</h3>${rows(noted)}` : ''}
+    <h3>Building code${ui.lens.code || ui.lens.access ? ` · ${code.length}` : ''}</h3>
+    <p class="muted">${ui.lens.code ? 'Advice only: it never blocks or changes your drawing. Mostly US house rules, not verified; a hotel, office or other building has its own.' : 'Off. Turn it on for advice on code and clearances.'}</p>
+    <div class="row"><button id="codeOn" role="switch" aria-checked="${ui.lens.code}" class="${ui.lens.code ? 'on' : ''}">${ui.lens.code ? 'Turn code checks off' : 'Turn code checks on'}</button></div>
+    ${code.length ? rows(code) : ui.lens.code ? '<p class="muted">Nothing flagged. That is not proof of compliance.</p>' : ''}`;
   if ($('place')) $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
+  $('codeOn').onclick = () => { setLens('code', !ui.lens.code); localStorage.setItem('stroom-code', ui.lens.code ? 'on' : 'off'); };
   wireSitePanel(); wireLevelPanel(); wireRoomCard(el);
   const turn = (d) => { if (project.activeLevel !== lv.L1) return toast('North belongs to the whole building: turn it on Level 1'); const n = (((st.north + d) % 360) + 360) % 360; commit({ t: 'setSite', set: { north: n }, label: `Set north: plan up faces ${compass(n)}` }); };
   $('nL').onclick = () => turn(-45); $('nR').onclick = () => turn(45);
@@ -1893,10 +1902,10 @@ function renderForks() {
 const metricCache = new Map();
 function branchSummary(b) {
   if (b.id === L().current && L().head === b.ops.length && !preview) return A;      // the floor on screen is already worked out
-  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length;
+  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length + (ui.lens.code ? ':code' : '');
   if (!metricCache.has(key)) {
     const p = { ...L(), current: b.id, head: b.ops.length };
-    metricCache.set(key, analyze(hist.stateAt(p)));
+    metricCache.set(key, analyze(hist.stateAt(p), { code: ui.lens.code }));
   }
   return metricCache.get(key);
 }
@@ -1905,7 +1914,7 @@ function renderBranches() {
   const rows = hist.tree(L());
   el.innerHTML = `<h3>Branches</h3><ul class="tree">${rows.map(({ b, depth }) => { const a = branchSummary(b);
       return `<li class="${b.id === L().current ? 'cur' : ''}" data-b="${b.id}" style="padding-left:${8 + depth * 14}px">
-        <span>${depth ? '└ ' : ''}${esc(b.name)}</span><small>${a.header} · ${a.hard} problems · ${Math.round(a.metrics.efficiency * 100)}%</small>
+        <span>${depth ? '└ ' : ''}${esc(b.name)}</span><small>${a.header} · ${a.counts.geometry} geometry${ui.lens.code ? ` · ${a.counts.code} code` : ''} · ${Math.round(a.metrics.efficiency * 100)}%</small>
         ${b.id !== 'main' ? `<button class="x" data-del="${b.id}" aria-label="Delete branch">×</button>` : ''}</li>`; }).join('')}</ul>
     <div class="row"><button id="bFork2">Fork here</button><button id="bBlank">Blank branch</button></div>
     <h3>Compare</h3><select id="cmp"><option value="">Compare this branch with…</option>${rows.filter(({ b }) => b.id !== L().current).map(({ b }) => `<option value="${b.id}" ${compareWith === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
@@ -1956,7 +1965,7 @@ function playIcon(on) { const b = $('play'); b.innerHTML = on ? PAUSE : PLAY; b.
 function stopPlay() { clearInterval(playTimer); playTimer = null; playIcon(false); }
 
 // ---------- lenses & buttons ----------
-function setLens(k, on) { ui.lens[k] = on; document.querySelector(`[data-lens="${k}"]`)?.classList.toggle('on', on); recompute({ keepForks: true }); }
+function setLens(k, on) { ui.lens[k] = on; document.querySelector(`[data-lens="${k}"]`)?.classList.toggle('on', on); recompute({ keepForks: k !== 'code' }); }
 document.querySelectorAll('[data-lens]').forEach((b) => {
   b.classList.toggle('on', ui.lens[b.dataset.lens]);
   b.addEventListener('click', () => setLens(b.dataset.lens, !ui.lens[b.dataset.lens]));
@@ -2041,6 +2050,7 @@ function printPlan() {
 }
 $('bLab').onclick = () => { const k = Object.keys(DENSITIES); ui.density = k[(k.indexOf(ui.density || 'auto') + 1) % k.length]; localStorage.setItem('stroom-labels', ui.density); showDensity(); paint(); };
 function showDensity() { $('bLab').textContent = `Labels · ${DENSITIES[ui.density || 'auto']}`; }
+ui.lens.code = localStorage.getItem('stroom-code') === 'on';
 ui.density = DENSITIES[localStorage.getItem('stroom-labels')] ? localStorage.getItem('stroom-labels') : 'auto'; showDensity();
 $('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a'); a.href = printPlan().page.toDataURL('image/png'); a.download = 'stroom-plan.png'; a.click(); return; } if (!v3d) return; const a = document.createElement('a'); const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : 'no site yet'; a.href = v3d.exportPNG(`Stroom · ${where} · ${lv.activeLevel(project).name}`); a.download = 'stroom-render.png'; a.click(); };
 $('bUndo').onclick = doUndo;

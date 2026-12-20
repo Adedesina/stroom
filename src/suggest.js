@@ -5,7 +5,8 @@ import { isAxis } from './walls.js';
 import { CATALOG, place } from './catalog.js';
 
 export function score(A) {
-  return A.hard * 1000 + A.soft * 60 + A.metrics.newRisers * 250 + A.metrics.circulation * 0.5;
+  const below = A.checks.filter((c) => c.below).length;      // code advice (only when it is on) never outweighs a geometry problem
+  return A.hard * 1000 + below * 120 + (A.soft + A.counts.code - below) * 60 + A.metrics.newRisers * 250 + A.metrics.circulation * 0.5;
 }
 
 // Positions a wall can slide to without inverting the walls joined to it.
@@ -25,12 +26,12 @@ export function slideRange(s, id) {
   return { lo, hi, cur: r.c, v: r.v, mid: (r.lo + r.hi) / 2 };
 }
 
-export function feasibleBand(s, id) {
+export function feasibleBand(s, id, opts = {}) {
   const R = slideRange(s, id), out = [];
   for (let p = R.lo; p <= R.hi; p++) {
     const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: p, arcs: 1 });
-    const A = analyze(t);
-    out.push({ pos: p, hard: A.hard, soft: A.soft, keys: new Map(A.checks.map((c) => [c.key, c])) });
+    const A = analyze(t, opts);
+    out.push({ pos: p, hard: A.hard, soft: A.soft + A.counts.code, keys: new Map(A.checks.map((c) => [c.key, c])) });
   }
   return { ...R, cells: classify(out) };
 }
@@ -51,7 +52,7 @@ export function bandLater(s, id, opts, { near, done, delay = 120, budgetMs = 8 }
     const t0 = performance.now();
     while (i < todo.length && performance.now() - t0 < budgetMs) {
       const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: todo[i++], arcs: 1 });
-      const A = analyze(t, opts || {}); out.push({ pos: todo[i - 1], hard: A.hard, soft: A.soft, keys: new Map(A.checks.map((c) => [c.key, c])) });
+      const A = analyze(t, opts || {}); out.push({ pos: todo[i - 1], hard: A.hard, soft: A.soft + A.counts.code, keys: new Map(A.checks.map((c) => [c.key, c])) });
       if (!told && (i >= 3 || i === todo.length)) { told = true; near({ ...R, cells: classify(out.slice()) }); }
     }
     if (i < todo.length) timer = setTimeout(step, 4); else done({ ...R, cells: classify(out).sort((a, b) => a.pos - b.pos) });

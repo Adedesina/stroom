@@ -124,7 +124,7 @@ function grouped(checks, gap, flash, A) {
   for (const c of checks) {
     if (!c.at) continue;
     const g = c.key === flash ? null : groups.find((q) => !q.hot && Math.hypot(q.at[0] - c.at.x, q.at[1] - c.at.y) < gap);
-    if (g) { g.n++; if (c.level === 'hard') g.hard = true; } else groups.push({ at: [c.at.x, c.at.y], n: 1, hard: c.level === 'hard', hot: c.key === flash });
+    if (g) { g.n++; if (c.level === 'hard') g.hard = true; if (c.level !== 'code') g.code = false; } else groups.push({ at: [c.at.x, c.at.y], n: 1, hard: c.level === 'hard', code: c.level === 'code', hot: c.key === flash });
   }
   groups.sort((a, b) => b.hot - a.hot); if (A) GROUPS.set(A, { key, groups }); return groups;
 }
@@ -138,9 +138,9 @@ export function layoutMarks(checks, S, texts, { flash = null, A = null, seen = n
       for (const t of on) tries.push([x, t[1] - r - 1], [x, t[3] + r + 1], [t[0] - r - 1, y], [t[2] + r + 1, y]);
       for (let k = 1; k <= 3; k++) for (let a = 0; a < 8; a++) tries.push([x + Math.cos(a * Math.PI / 4) * k * 10, y + Math.sin(a * Math.PI / 4) * k * 10]);
       const ok = tries.filter((q) => clear(q[0], q[1], r)).sort((p, q) => Math.hypot(p[0] - x, p[1] - y) - Math.hypot(q[0] - x, q[1] - y))[0];
-      if (ok) [x, y] = ok; else { const m = marks.reduce((b, q) => (!b || Math.hypot(q.x - x, q.y - y) < Math.hypot(b.x - x, b.y - y) ? q : b), null); if (m && !g.hot) { m.n += g.n; m.hard ||= g.hard; continue; } }
+      if (ok) [x, y] = ok; else { const m = marks.reduce((b, q) => (!b || Math.hypot(q.x - x, q.y - y) < Math.hypot(b.x - x, b.y - y) ? q : b), null); if (m && !g.hot) { m.n += g.n; m.hard ||= g.hard; m.code &&= g.code; continue; } }
     }
-    marks.push({ x, y, r, n: g.n, hard: g.hard, hot: g.hot });
+    marks.push({ x, y, r, n: g.n, hard: g.hard, code: g.code, hot: g.hot });
   }
   return marks;
 }

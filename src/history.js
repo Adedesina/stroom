@@ -157,7 +157,7 @@ export function diffSentences(A, B) {
   for (const [n] of ra) if (!rb.has(n)) out.push(`Lost: ${n}.`);
   const ka = new Map(A.checks.map((c) => [c.key, c])), kb = new Map(B.checks.map((c) => [c.key, c]));
   for (const [k, c] of ka) if (!kb.has(k)) out.push(`Fixed: ${c.msg}.`);
-  for (const [k, c] of kb) if (!ka.has(k)) out.push(`New ${c.level === 'hard' ? 'problem' : 'warning'}: ${c.msg}.`);
+  for (const [k, c] of kb) if (!ka.has(k)) out.push(`New ${c.level === 'hard' ? 'problem' : c.level === 'code' ? 'code note' : 'warning'}: ${c.msg}.`);
   const ea = Math.round(A.metrics.efficiency * 100), eb = Math.round(B.metrics.efficiency * 100);
   if (ea !== eb) out.push(`Efficiency ${ea}% to ${eb}%.`);
   if (A.metrics.newRisers !== B.metrics.newRisers) out.push(`New plumbing risers ${A.metrics.newRisers} to ${B.metrics.newRisers}.`);

@@ -69,6 +69,15 @@ export const RULES = {
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 
+// What kind of check each rule makes (owner, 2026-12-19). Drawing is free: only geometry is always checked.
+//   geometry  the drawing contradicts itself or cannot exist: always on, counted on its own
+//   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
+//   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
+// A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
+const GEOMETRY = ['overlap', 'doorSwing', 'roomDoor', 'openEdge', 'lotLine', 'stairUp'];
+const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
+
 export const CELL_IN = 6;          // one grid cell = 6 inches
 export const CELL_FT = CELL_IN / 12;
 export const cellsFor = (inches) => Math.ceil(inches / CELL_IN - 1e-9);

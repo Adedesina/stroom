@@ -49,6 +49,10 @@ class App:
     def ev(self, js, arg=None):
         return self.p.evaluate(js, arg) if arg is not None else self.p.evaluate(js)
 
+    def code(self, on=True):      # building-code advice is opt-in: press the real switch in the panel
+        self.ev('(window.__rg.ui.selSet.clear(), window.__rg.recompute(), 0)')
+        if (self.p.get_attribute('#codeOn', 'aria-checked') == 'true') != on: self.p.click('#codeOn')
+
     def state(self):
         return self.ev('JSON.parse(JSON.stringify(window.__rg.state))')
 
@@ -409,7 +413,7 @@ def f02(app):
 
 @test('F03', 'Duplicate and move furniture', 'Independent valid entity is created')
 def f03(app):
-    app.reset(furnished())
+    app.reset(furnished()); app.code()
     app.click(26, 16); app.key('Meta+d')
     st = app.state(); new = [k for k in st['furn'] if k != 'f1']
     if not new: return False, 'no copy', app.shot('F03_duplicate')
@@ -417,7 +421,7 @@ def f03(app):
     app.drag((c['x'] + 2, c['y'] + 2), (c['x'] - 18, c['y'] - 8))
     st2 = app.state()
     orig = st2['furn']['f1']; cp = st2['furn'][nid]
-    bad = app.ev(f'window.__rg.A.checks.filter(c => c.furn === "{nid}" && c.level === "hard").map(c => c.msg)')
+    bad = app.ev(f'window.__rg.A.checks.filter(c => c.furn === "{nid}" && (c.level === "hard" || c.below)).map(c => c.msg)')
     ok = orig['x'] == 22 and orig['y'] == 14 and (cp['x'], cp['y']) != (c['x'], c['y']) and cp['type'] == 'sofa' and not bad
     return ok, f'copy {nid} moved to ({cp["x"]}, {cp["y"]}); original stayed (22, 14); copy problems={bad}', app.shot('F03_duplicate')
 
@@ -858,7 +862,7 @@ def st02(app):
 
 @test('ST03', 'Stair code checks', 'A wall in the stair, furniture on it, a wall in the well, a blocked landing are problems; good stairs are clear')
 def st03(app):
-    app.reset(house() + [STAIR_U], scale=10, ox=500, oy=250)
+    app.reset(house() + [STAIR_U], scale=10, ox=500, oy=250); app.code()
     clean = app.ev(CHECKS)
     app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addWall', 'id': 'x1', 'x1': 0, 'y1': 24, 'x2': 8, 'y2': 24}])
     c1 = app.ev(CHECKS)
@@ -871,7 +875,7 @@ def st03(app):
     c3 = app.ev(CHECKS); shot = app.shot('ST03_wall_in_well')
     app.p.click('[data-level="unit-1"]'); c4 = app.ev(CHECKS)
     has = lambda L, t: any(t in c for c in L)
-    ok = (not any(c.startswith('hard') and 'stair' in c.lower() for c in clean) and has(c1, 'A wall stands in the stair') and has(c2, 'stands on the stair')
+    ok = (not any(c.startswith(('hard', 'code')) and 'stair' in c.lower() for c in clean) and has(c1, 'A wall stands in the stair') and has(c2, 'stands on the stair')
           and has(c3, 'over the stairwell') and has(c3, 'where the stair arrives') and has(c4, 'blocks the 36 in landing'))
     return ok, f'clean: {[c for c in clean if "stair" in c.lower()] or "no stair issues"}; wall across: {[c for c in c1 if "stair" in c.lower()]}; armchair: {[c for c in c2 if "stair" in c.lower()]}; Level 2 wall: {[c for c in c3 if "stair" in c.lower()]}; seen from Level 1: {[c for c in c4 if "landing" in c.lower()]}', shot
 
@@ -906,7 +910,7 @@ LDOOR = '[...window.__rg.A.geo.walls.values()].flatMap(g => g.openings).filter(o
 
 @test('LF01', 'Place a lift with two clicks', 'One lift; it cuts its own door in the wall in front; a ghost while aiming; one undo')
 def lf01(app):
-    app.reset(shaft(), scale=14, ox=420, oy=180)
+    app.reset(shaft(), scale=14, ox=420, oy=180); app.code()
     app.p.click('[data-tool="lift"]'); app.click(17, 12); app.move(17, 4); ghost = app.ev('!!window.__rg.ui.stairGhost?.lift'); app.click(17, 4)
     st = app.ev('Object.values(window.__rg.state.stairs)'); d = app.ev(LDOOR); chk = [c for c in app.ev(CHECKS) if 'ift' in c]; shot = app.shot('LF01_lift')
     app.key('Meta+z'); gone = app.ev('Object.keys(window.__rg.state.stairs).length')
@@ -929,7 +933,7 @@ def lf02(app):
 @test('LF03', 'Lift checks', 'A wall in the shaft, two lifts overlapping, a car too small for a stretcher in a tall building')
 def lf03(app):
     small = {**LIFT, 'id': 'lf2', 'x': 20, 'width': 60, 'depth': 48, 'door': 32}
-    app.reset(shaft() + [small, {**LIFT, 'id': 'lf3', 'x': 17, 'width': 60, 'depth': 48}, {'t': 'addWall', 'id': 'wx', 'x1': 20, 'y1': 2, 'x2': 20, 'y2': 9}], scale=14, ox=420, oy=180)
+    app.reset(shaft() + [small, {**LIFT, 'id': 'lf3', 'x': 17, 'width': 60, 'depth': 48}, {'t': 'addWall', 'id': 'wx', 'x1': 20, 'y1': 2, 'x2': 20, 'y2': 9}], scale=14, ox=420, oy=180); app.code()
     app.p.fill('#repN', '3'); app.p.click('#repGo'); c = app.ev(CHECKS)
     want = ['A wall stands in the lift shaft', 'Two lifts overlap', 'Lift car 60', 'Lift door 32', 'stretcher']; hit = [any(w in x for x in c) for w in want]
     return all(hit), f'{dict(zip(want, hit))}', None
@@ -1145,7 +1149,7 @@ def st05(app):
 @test('ST06', 'A stair in a tall storey', 'Choosing U goes round as often as the flight limit needs; flights stack, headroom holds everywhere, the slab opens only where it must; saved to a file and reopened')
 def st06(app):
     import tempfile
-    app.reset(house() + [{**STAIR_U, 'shape': 'straight', 'y': 30}], scale=10, ox=500, oy=250)
+    app.reset(house() + [{**STAIR_U, 'shape': 'straight', 'y': 30}], scale=10, ox=500, oy=250); app.code()
     app.p.fill('#lvH', "26'3"); app.p.press('#lvH', 'Enter'); app.ev("(__rg.ui.selSet.clear(), __rg.ui.selSet.add('su'), __rg.recompute({ keepForks: true }), 0)")
     app.p.click('[data-shape="U"]'); turns = app.p.input_value('#stN')
     app.p.fill('#stN', '1'); app.p.press('#stN', 'Enter'); one = app.ev(CHECKS); app.key('Escape'); app.key('Meta+z')
@@ -1858,7 +1862,7 @@ def tw01(app):
     rooms_ = [{'t': 'addWall', 'id': 'g', 'x1': 0, 'y1': 0, 'x2': 24, 'y2': 0, 'kind': 'curtain', 'thick': 4}, {'t': 'addWall', 'id': 'e', 'x1': 24, 'y1': 0, 'x2': 24, 'y2': 24}, {'t': 'addWall', 'id': 's', 'x1': 24, 'y1': 24, 'x2': 0, 'y2': 24}, {'t': 'addWall', 'id': 'w', 'x1': 0, 'y1': 24, 'x2': 0, 'y2': 0}, {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 9, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': 7, 'y': 8, 'rot': 0}]
     edge = lambda kind: [{'t': 'addWall', 'id': f'k{i}', 'x1': a, 'y1': b, 'x2': c, 'y2': d, **({'kind': 'guard', 'thick': 2, 'height': 42} if kind else {})} for i, (a, b, c, d) in enumerate(((0, 0, 0, -12), (0, -12, 24, -12), (24, -12, 24, 0)))]
     got = []
-    for guard in (True, False): app.reset(rooms_ + edge(guard), scale=12, ox=500, oy=350); got.append((app.ev("__rg.A.checks.filter(c => c.rule === 'bedroomWindow').length"), app.ev("__rg.A.rooms.map(r => r.name).sort().join()")))
+    for guard in (True, False): app.reset(rooms_ + edge(guard), scale=12, ox=500, oy=350); app.code(); got.append((app.ev("__rg.A.checks.filter(c => c.rule === 'bedroomWindow').length"), app.ev("__rg.A.rooms.map(r => r.name).sort().join()")))
     return got[0][0] == 0 and got[1][0] == 1 and 'Terrace' in got[0][1], f'behind a terrace: {got[0][0]} window marks ({got[0][1]}); behind an indoor room: {got[1][0]} ({got[1][1]})', None
 
 
@@ -1870,7 +1874,7 @@ def ns01(app):
         for spot, h in ((at_head, 24), (at_foot, 24), (at_head, 72)):
             n = {'t': 'addFurn', 'id': 'n', 'type': 'block', 'name': 'Nightstand', 'w': 18, 'd': 18, 'h': h, 'x': spot[0], 'y': spot[1], 'rot': 0}
             bx, by = (30, 20) if rot % 2 == 0 else (20, 20)
-            app.reset(room(0, 0, 60, 60) + [{'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': bx, 'y': by, 'rot': rot}, n], scale=8, ox=500, oy=200)
+            app.reset(room(0, 0, 60, 60) + [{'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': bx, 'y': by, 'rot': rot}, n], scale=8, ox=500, oy=200); app.code()
             row.append(app.ev("__rg.A.checks.filter(c => c.rule === 'bedSide' && /Nightstand/.test(c.msg)).length"))
         out.append(row)
     return all(r[0] == 0 and r[1] > 0 and r[2] > 0 for r in out), f'marks for head / foot / tall, bed facing 4 ways: {out}', None
@@ -1903,6 +1907,54 @@ def sv04(app):
     with app.p.expect_download() as d: app.p.click('#bExport')
     f = tempfile.mktemp('.json'); d.value.save_as(f); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.p.wait_for_timeout(400); again = app.ev(q); app.p.set_input_files('#file', f); app.p.wait_for_timeout(900); file = app.ev(q)
     return now == '["wall",0,0,false,48]' and now == again == file, f'now {now}; reloaded {again}; from a file {file}', None
+
+
+KINDS = "(() => { const A = __rg.A, k = { geometry: [], note: [], code: [] }; for (const c of A.checks) k[c.kind].push(c.level + ' ' + c.key); return { ...k, counts: A.counts, hud: document.querySelector('#hud').innerText.split(/\\n+/).map(x => x.trim()) } })()"
+DOC = "JSON.stringify(__rg.project)"
+
+
+@test('CK01', 'Building code is opt-in advice, counted apart from geometry', 'Off on a fresh start; switching it on adds a code count and changes no geometry count, no drawing and no saved project; the choice is remembered')
+def ck01(app):
+    # a low, narrow stair (code) and an armchair through a wall (geometry)
+    app.reset(house() + [{**STAIR_U, 'width': 30, 'tread': 9}, {'t': 'addFurn', 'id': 'ar', 'type': 'armchair', 'x': -2, 'y': 8, 'rot': 0}], scale=10, ox=500, oy=250)
+    app.ev('(__rg.ui.selSet.clear(), __rg.recompute(), 0)'); d0 = app.ev(DOC); off = app.ev(KINDS); sw = app.p.get_attribute('#codeOn', 'aria-checked'); app.shot('CK01_code_off')
+    app.code(); on = app.ev(KINDS); d1 = app.ev(DOC); red = app.ev("__rg.ui.marks.filter(m => m.code && m.hard).length"); shot = app.shot('CK01_code_on')
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.ev('(__rg.ui.selSet.clear(), __rg.recompute(), 0)'); kept = app.p.get_attribute('#codeOn', 'aria-checked'); app.code(False); back = app.ev(KINDS)
+    ok = (sw == 'false' and off['code'] == [] and len(off['geometry']) > 0 and any('stairWidth' in x or ':width' in x for x in on['code']) and on['geometry'] == off['geometry'] and on['note'] == off['note'] and all(x.startswith('code ') for x in on['code'])
+          and len(off['hud']) == 5 and len(on['hud']) == 6 and on['hud'][0] == off['hud'][0] == str(len(off['geometry'])) and on['hud'][2] == f"{len(on['code'])} code" and d0 == d1 and red == 0 and kept == 'true' and back['code'] == [])
+    return ok, f"off: {off['counts']}, status bar {off['hud'][:3]}; on: {on['counts']}, status bar {on['hud'][:3]}; same project bytes {d0 == d1}; remembered after reload {kept}; off again: {back['counts']}", shot
+
+
+@test('CK02', 'Furniture goes to the nearest spot that is physically free', 'A clearance rule never skips a spot, with code checks off or on; walls and other furniture still do')
+def ck02(app):
+    out = []
+    # a room 5 ft deep: a sofa fits, its 18 in of knee space never does. Then a taller room with a box already in the middle.
+    for name, fix in (('tight', room(0, 0, 20, 10)), ('box in the middle', room(0, 0, 20, 20) + [{'t': 'addFurn', 'id': 'bx', 'type': 'block', 'x': 7, 'y': 8, 'rot': 0, 'w': 36, 'd': 24}])):
+        got = []
+        for on in (False, True):
+            app.reset(fix, scale=14, ox=500, oy=250); app.code(on); cen = app.ev('(() => { const b = [...__rg.A.rooms].sort((a, b) => b.area - a.area)[0]; return [Math.round(b.label.x), Math.round(b.label.y)]; })()')
+            had = set(app.state()['furn']); app.p.click('[data-type="sofa"]'); st = app.state(); new = [k for k in st['furn'] if k not in had]
+            q = st['furn'][new[0]] if new else None; got.append((q['x'], q['y']) if q else None); code = app.ev("__rg.A.counts.code"); geo = app.ev(f"__rg.A.checks.filter(c => c.kind === 'geometry' && c.furn === '{new[0] if new else ''}').length")
+            out.append((name, 'on' if on else 'off', got[-1], code, geo))
+        # worked out here, without the engine: the sofa is 14 x 6 cells; the first free spot going out from the middle, ring by ring
+        H = 10 if name == 'tight' else 20; hit = lambda x, y: name != 'tight' and x < 13 and x + 14 > 7 and y < 12 and y + 6 > 8
+        free = lambda x, y: x >= 0 and y >= 0 and x + 14 <= 20 and y + 6 <= H and not hit(x, y)
+        want = next((cen[0] + dx - 7, cen[1] + dy - 3) for r in range(30) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if max(abs(dx), abs(dy)) == r and free(cen[0] + dx - 7, cen[1] + dy - 3))
+        if got != [want, want]: return False, f'{name}: placed at {got}, the nearest free spot is {want}', app.shot('CK02_placed')
+    ok = all(g == 0 for *_, g in out) and all(c == 0 for _, m, _, c, _ in out if m == 'off') and any(c > 0 for _, m, _, c, _ in out if m == 'on')
+    return ok, 'room, code checks, placed at, code notes, geometry issues: ' + '; '.join(map(str, out)), app.shot('CK02_placed')
+
+
+@test('CK03', 'Code never blocks an edit', 'With code checks on, the same edits that break a rule go through exactly as they do with them off')
+def ck03(app):
+    got = []
+    for on in (False, True):
+        app.reset(house() + [STAIR_U], scale=10, ox=500, oy=250); app.code(on)
+        app.ev("(__rg.ui.selSet.add('su'), __rg.recompute(), 0)"); app.p.fill('#stW', '24'); app.p.press('#stW', 'Enter'); app.p.fill('#stT', '7'); app.p.press('#stT', 'Enter'); app.key('Escape')
+        app.ev('ops => __rg.commit({ t: "batch", ops, label: "Test fixture" })', room(44, 0, 52, 8, 'q') + [{'t': 'addFurn', 'id': 'bd', 'type': 'bed_twin', 'x': 44, 'y': 20, 'rot': 0}]); app.drag((46, 24), (53, 24))
+        st = app.state(); got.append((st['stairs']['su']['width'], st['stairs']['su']['tread'], st['walls'], st['furn']['bd']['x'], st['furn']['bd']['y'], app.ev('__rg.A.counts.code')))
+    ok = got[0][:5] == got[1][:5] and got[0][:2] == (24, 7) and got[0][3] != 44 and got[0][5] == 0 and got[1][5] > 0
+    return ok, f'stair {got[0][0]} in wide, treads {got[0][1]} in; bed dragged to x {got[0][3]}; same result in both modes {got[0][:5] == got[1][:5]}; code notes off {got[0][5]}, on {got[1][5]}', app.shot('CK03_code_on_edits')
 
 
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')

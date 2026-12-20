@@ -100,7 +100,7 @@ sec('S07', 'four walls make a room; outside is not a room; a door to the outside
 
 sec('S08', 'furniture, walking and the front door off the origin');
 { const ops = [...box(X0, Y0, BW, BH), { t: 'addDoor', id: 'd1', wall: 's', s: 8, width: 6, swing: 1 }, { t: 'addFurn', id: 'bed', type: 'bed_queen', x: X0 + 30, y: Y0 + 4, rot: 0 }];
-  const A = analyze(openState(ops));
+  const A = analyze(openState(ops), { code: true });
   ok('a bed makes it a bedroom', A.rooms[0].tag === 'Bedroom');
   ok('a person walks in from the front door and reaches the bed', !A.checks.some((c) => c.rule === 'body' || c.rule === 'squeeze'), A.checks.map((c) => c.msg).join(' | '));
   ok('a bedroom with no window is told', A.checks.some((c) => c.rule === 'bedroomWindow')); }

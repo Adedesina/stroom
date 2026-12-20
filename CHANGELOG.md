@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16 · 2026-12-19 · you draw, code is advice
+- Building code, accessibility and clearance checks are off until you turn them on, with one switch in the panel. Stroom remembers your choice.
+- Problems are counted in separate groups. Geometry (things that overlap or cannot exist) is always checked. Design notes are suggestions. Building code has its own count and its own mark, and is never shown in red.
+- Code advice never blocks, moves or corrects anything you draw, and no building type is asked for.
+- A piece you tap in lands at the nearest place where it physically fits. It used to skip places that fit because a recommended clearance was missing.
+- 3 new browser tests.
+
 ## v0.15 · 2026-12-19 · stairs for tall storeys, cleaner glass corners
 - A U stair can go round more than once. In a tall storey Stroom picks the number of turns so that no flight rises further than the code allows, and you can type your own. The flights stack over each other with a landing at each end.
 - The floor above opens only over the part of the climb that needs the headroom. The panel shows the lowest headroom, and a clash is a problem.

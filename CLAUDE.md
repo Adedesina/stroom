@@ -18,8 +18,11 @@ tests them, and every move is an event you can scrub, fork and compare.
   6-inch cells. Fast and robust. Non-orthogonal walls come later, through a polygon library.
 - **Rules carry provenance.** Every number lives in `src/rules.js` with its source and status.
   A recalled value says "recalled, to verify" until it is checked against the code text.
-- **Hard vs soft.** Hard = code minimum or physical impossibility (red). Soft = planning
-  guidance (amber). Never show a green tick that a wrong value could produce.
+- **Geometry vs code (owner, 2026-12-19).** Drawing is free. Geometry that contradicts itself or cannot exist is always
+  checked (red, or amber when it is only a warning) and counted on its own. Building code, accessibility and clearances are
+  opt-in advice, off by default, with their own count: they never block, skip, move or correct anything, and no building
+  type is ever required. `kindOf` in `src/rules.js` says which is which. Never show a green tick that a wrong value could
+  produce.
 - **The human designs, the engine checks and suggests.** Suggestions (ghost forks) are offered,
   never applied without a tap.
 - **Test shells are labelled.** Anything not a real site says so on screen.

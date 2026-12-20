@@ -1,7 +1,7 @@
 // Turns a state into everything the editor shows: rooms, tags, checks, walking reach,
 // daylight and metrics. Pure function of the state; fast enough to run on every drag frame.
 import { useOf, occupants } from './spaces.js';
-import { RULES, CELL_FT, cellsFor } from './rules.js';
+import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
@@ -704,8 +704,8 @@ export function analyze(s, opts = {}) {
     const aboveRings = opts.aboveRings || [];
     for (const pl of lifts) {      // a lift, on every level it passes
       const k = `lift:${pl.id}`, at = ctr(pl.outline), one = ownSt.some((x) => x.id === pl.id);
-      if (blocked(pl.outline)) add({ key: `${k}:shaft`, level: 'hard', rule: 'liftCar', msg: 'A wall stands in the lift shaft', at, stair: pl.id });
-      for (const o of lifts) if (o.id > pl.id && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:${o.id}`, level: 'hard', rule: 'liftCar', msg: 'Two lifts overlap', at, stair: pl.id });
+      if (blocked(pl.outline)) add({ key: `${k}:shaft`, level: 'hard', rule: 'liftCar', kind: 'geometry', msg: 'A wall stands in the lift shaft', at, stair: pl.id });
+      for (const o of lifts) if (o.id > pl.id && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:${o.id}`, level: 'hard', rule: 'liftCar', kind: 'geometry', msg: 'Two lifts overlap', at, stair: pl.id });
       if (pl.stop && blocked(pl.foot)) add({ key: `${k}:foot`, level: 'soft', rule: 'liftLanding', msg: `Less than ${RULES.liftLanding.value} in clear in front of the lift door`, at: ctr(pl.foot), stair: pl.id });
       if (!one) continue;
       if (pl.width < RULES.liftCar.value || pl.depth < 51) add({ key: `${k}:car`, level: 'hard', rule: 'liftCar', msg: `Lift car ${pl.width} × ${pl.depth} in: at least 80 × 51 in with a centred door`, at, stair: pl.id });
@@ -717,10 +717,10 @@ export function analyze(s, opts = {}) {
       if (pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in`, at, stair: pl.id });
       if (pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
       if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
-      if (blocked(pl.outline) || pl.near && blocked(pl.near)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', msg: 'A wall stands in the stair', at, stair: pl.id });
+      if (blocked(pl.outline) || pl.near && blocked(pl.near)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });
       // the landing at the foot has to be floor: the opening of the stair (or lift) that arrives here may reach under it
-      if (inSt.some((x) => x.id !== pl.id && (x.wells || [x.outline]).some((r) => overlapArea([r], pl.foot) > 0.15))) add({ key: `${k}:edge`, level: 'hard', rule: 'stairLanding', msg: 'The landing at the foot of the stair reaches over the opening of the stair below: move one of them', at: ctr(pl.foot), stair: pl.id });
+      if (inSt.some((x) => x.id !== pl.id && (x.wells || [x.outline]).some((r) => overlapArea([r], pl.foot) > 0.15))) add({ key: `${k}:edge`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'The landing at the foot of the stair reaches over the opening of the stair below: move one of them', at: ctr(pl.foot), stair: pl.id });
       if (pl.clear != null && pl.clear < RULES.stairHead.value) add({ key: `${k}:head`, level: 'hard', rule: 'stairHead', msg: `Headroom ${Math.floor(pl.clear)} in between turns: at least ${RULES.stairHead.value} in`, at, stair: pl.id });
       if (!opts.above) add({ key: `${k}:above`, level: 'soft', rule: 'stairUp', msg: 'This stair climbs to no level yet: add a level above', at, stair: pl.id });
       else if (aboveRings.length && overlapArea(aboveRings, pl.top) > 0.15) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `At the top, a wall on ${opts.aboveName || 'the level above'} blocks the ${RULES.stairLanding.value} in landing`, at: ctr(pl.top), stair: pl.id });
@@ -728,7 +728,7 @@ export function analyze(s, opts = {}) {
     }
     for (const { pl } of arrivals) if (!pl.lift) {
       const k = `stairIn:${pl.id}`;
-      if ((pl.wells || [pl.outline]).some(blocked)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', msg: `A wall stands over the stairwell (it needs ${RULES.stairHead.value} in of headroom)`, at: ctr(pl.outline), stair: pl.id });
+      if ((pl.wells || [pl.outline]).some(blocked)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', kind: 'geometry', msg: 'A wall stands over the stairwell', at: ctr(pl.outline), stair: pl.id });
       if (blocked(pl.top)) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing where the stair arrives: a wall is in the way`, at: ctr(pl.top), stair: pl.id });
     }
   }
@@ -742,9 +742,15 @@ export function analyze(s, opts = {}) {
     if (q) add({ key: `overhang:${w.id}`, level: 'soft', rule: 'overhang', msg: 'A wall stands past the level below: the slab cantilevers to carry it', at: { x: q[0], y: q[1] } });
   }
   labelRooms(rooms, roomOf, occ, F);
-  const hard = checks.filter((c) => c.level === 'hard').length, soft = checks.length - hard;
+  // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
+  // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
+  // hard and soft count geometry and design notes; counts keeps the three kinds apart.
+  for (const c of checks) { c.kind = kindOf(c); if (c.kind === 'code') { c.below = c.level === 'hard'; c.level = 'code'; } }
+  const shown = checks.filter((c) => c.kind !== 'code' || opts.code || c.tag === 'access');
+  const tally = { geometry: 0, note: 0, code: 0 }; for (const c of shown) tally[c.kind]++;
+  const hard = shown.filter((c) => c.level === 'hard').length, soft = shown.filter((c) => c.level === 'soft').length;
   return {
-    W, H, vE, hE, roomOf, rooms, doors, wins, furn, occ, checks, hard, soft, rays, bathPath, pinch, day,
+    W, H, vE, hE, roomOf, rooms, doors, wins, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...doors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),

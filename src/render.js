@@ -187,7 +187,7 @@ export function draw(cv, view, s, A, ui) {
   // clearance zones
   if (!SH && ui.lens.clear) {
     for (const p of A.furn) for (const z of p.zones) {
-      if (z.hard) { g.fillStyle = z.state === 'hard' ? 'rgba(210,74,58,0.32)' : 'rgba(47,138,91,0.10)'; g.fillRect(...rect(z.hard)); }
+      if (z.hard) { g.fillStyle = z.state === 'hard' ? 'rgba(224,162,58,0.34)' : 'rgba(47,138,91,0.10)'; g.fillRect(...rect(z.hard)); }
       if (z.soft && z.state === 'soft') { g.fillStyle = 'rgba(224,162,58,0.28)'; g.fillRect(...rect(z.soft)); }
     }
   }
@@ -291,8 +291,9 @@ export function draw(cv, view, s, A, ui) {
   ui.marks = layoutMarks(checks, S, texts.map((t) => t.box), { flash: ui.flash, A, seen: org([0, 0, Wpx, Hpx]) });
   for (const m of ui.marks) {
     const cx = m.x + view.ox, cy = m.y + view.oy;
-    g.fillStyle = m.hard ? RED : AMBER; g.beginPath(); g.arc(cx, cy, m.r, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#fff'; g.font = `500 ${m.n > 9 ? 9 : 10}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m.n > 1 ? String(m.n) : '!', cx, cy + 0.5);
+    g.fillStyle = m.code ? '#fff' : m.hard ? RED : AMBER; g.beginPath(); g.arc(cx, cy, m.r, 0, Math.PI * 2); g.fill();
+    if (m.code) { g.strokeStyle = AMBER; g.lineWidth = 1.5; g.stroke(); }      // code advice: an open ring, so it never reads as an error
+    g.fillStyle = m.code ? '#8a5a10' : '#fff'; g.font = `500 ${m.n > 9 ? 9 : 10}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m.n > 1 ? String(m.n) : '!', cx, cy + 0.5);
   }
 
   // feasible band
