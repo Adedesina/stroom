@@ -29,7 +29,7 @@ export function slideRange(s, id) {
 export function feasibleBand(s, id, opts = {}) {
   const R = slideRange(s, id), out = [];
   for (let p = R.lo; p <= R.hi; p++) {
-    const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: p, arcs: 1 });
+    const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: p, arcs: 2 });
     const A = analyze(t, opts);
     out.push({ pos: p, hard: A.hard, soft: A.soft + A.counts.code, keys: new Map(A.checks.map((c) => [c.key, c])) });
   }
@@ -51,7 +51,7 @@ export function bandLater(s, id, opts, { near, done, delay = 120, budgetMs = 8 }
   const step = () => {
     const t0 = performance.now();
     while (i < todo.length && performance.now() - t0 < budgetMs) {
-      const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: todo[i++], arcs: 1 });
+      const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: todo[i++], arcs: 2 });
       const A = analyze(t, opts || {}); out.push({ pos: todo[i - 1], hard: A.hard, soft: A.soft + A.counts.code, keys: new Map(A.checks.map((c) => [c.key, c])) });
       if (!told && (i >= 3 || i === todo.length)) { told = true; near({ ...R, cells: classify(out.slice()) }); }
     }

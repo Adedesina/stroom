@@ -194,6 +194,13 @@ export function solveWalls(s, doorGeoms = []) {
       joins.push({ kind: 'T', a: o.it.id, b: pair[0].it.id, at: o.p });
     }
   }
+  // two ends of the same thickness that run straight on into each other but overlap a little: one joint half way. (Each used to land on the other's
+  // body and be cut back by it, which left a gap between them.)
+  for (const a of endsAt) {
+    if (a.off || used.has(a) || a.it.shell) continue;
+    const b = endsAt.find((b) => !b.off && !used.has(b) && !b.it.shell && b.it !== a.it && Math.abs(a.it.t - b.it.t) < 1e-6 && dist(a.p, b.p) < a.it.t && dot(a.d, b.d) < -0.98 && dot(sub(b.p, a.p), a.d) < 0 && Math.abs(cross(sub(b.p, a.p), a.d)) < JOIN_EPS);
+    if (b) { used.add(a); used.add(b); resolveEndEnd(a, b, joins); }
+  }
   for (const a of endsAt) {
     if (a.off || used.has(a)) continue;
     // T: this end lands on (or within JOIN_EPS short of) another wall's reference path, away from its ends
@@ -398,6 +405,8 @@ export function carry(s, id, att, { keepParallel = false, along = false } = {}) 
       const od = norm([o[kx] - o[fx], o[ky] - o[fy]]), wd = norm(sub(P[P.length - 1], P[0]));
       if (keepParallel && Math.abs(cross(od, wd)) < 1e-6) continue;   // a wall running straight on from a slid wall stays put
       np = target;
+    } else if (along >= 2 && (o.bulge || o.via?.length)) {      // a curve has no straight line to slide along: its end stays level with where it was
+      np = add(closest(P, sub([o[kx], o[ky]], a.off)).q, a.off);
     } else {
       const from = [o[fx], o[fy]], d = norm(sub([o[kx], o[ky]], from));
       let best = null;

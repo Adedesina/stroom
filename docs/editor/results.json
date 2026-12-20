@@ -1,5 +1,5 @@
 {
- "run": "2026-12-19 22:35",
+ "run": "2026-12-19 23:10",
  "browser": "Google Chrome (Playwright, headless)",
  "results": [
   {
@@ -9,7 +9,7 @@
    "pass": true,
    "detail": "4 walls=True, every end meets the next exactly=True, rooms=1, start kept off-grid=(3.37, 2.610001), 3rd corner inferred as \"Perpendicular \u00b7 aligned \u00b7 180\u00b0 \u00b7 12\u2032\"",
    "shot": "docs/editor/shots/S01_rectangle.png",
-   "secs": 2.3
+   "secs": 2.0
   },
   {
    "id": "S02",
@@ -18,7 +18,7 @@
    "pass": true,
    "detail": "cos(angle between)=8.33e-09, starts at the midpoint=True, label \"Perpendicular \u00b7 300\u00b0 \u00b7 5\u2032\"",
    "shot": "docs/editor/shots/S02_perpendicular.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "S03",
@@ -27,7 +27,7 @@
    "pass": true,
    "detail": "guide shown=True, kind=track, end x=10 (acquired point x=10)",
    "shot": "docs/editor/shots/S03_alignment_guide.png",
-   "secs": 1.7
+   "secs": 1.2
   },
   {
    "id": "S04",
@@ -36,7 +36,7 @@
    "pass": true,
    "detail": "offset 90.0000 in and 90.0000 in at both ends (asked 90), ends square across=True",
    "shot": "docs/editor/shots/S04_offset.png",
-   "secs": 0.7
+   "secs": 0.5
   },
   {
    "id": "S05",
@@ -45,7 +45,7 @@
    "pass": true,
    "detail": "with Alt: kind=free, end (17.37, 6.81) = pointer (17.370000, 6.810000); start still snapped to the end",
    "shot": "docs/editor/shots/S05_snap_off.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "I01",
@@ -54,7 +54,7 @@
    "pass": true,
    "detail": "selected=['d1'], swing unchanged=True",
    "shot": "docs/editor/shots/I01_door_swing.png",
-   "secs": 0.6
+   "secs": 0.5
   },
   {
    "id": "I02",
@@ -63,7 +63,7 @@
    "pass": true,
    "detail": "selected=['n1']",
    "shot": "docs/editor/shots/I02_window.png",
-   "secs": 0.6
+   "secs": 0.5
   },
   {
    "id": "I03",
@@ -72,7 +72,7 @@
    "pass": true,
    "detail": "box shown=True, walls before/after=4/4, selected=['f1']",
    "shot": "docs/editor/shots/I03_box.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "I04",
@@ -81,7 +81,7 @@
    "pass": true,
    "detail": "selection=['d1', 'f1', 'n1', 'rE'], kept after moving away=True",
    "shot": "docs/editor/shots/I04_multi.png",
-   "secs": 1.3
+   "secs": 0.9
   },
   {
    "id": "I05",
@@ -90,7 +90,7 @@
    "pass": true,
    "detail": "first pick=['f1'], Tab=['rE'], Tab=['f1']",
    "shot": "docs/editor/shots/I05_cycle.png",
-   "secs": 0.6
+   "secs": 0.5
   },
   {
    "id": "I06",
@@ -99,7 +99,7 @@
    "pass": true,
    "detail": "end at (35.739256, -9.576305) = the inference shown (15\u00b0 \u00b7 18\u2032-6\u2033), joined wall followed, walls=4, tool=select, no drawing started",
    "shot": "docs/editor/shots/I06_handle.png",
-   "secs": 1.2
+   "secs": 0.8
   },
   {
    "id": "I07",
@@ -108,7 +108,7 @@
    "pass": true,
    "detail": "preview while drawing=True, walls 4->4 after Esc, furniture back at (6, 6) after Esc mid-drag",
    "shot": "docs/editor/shots/I07_escape.png",
-   "secs": 1.2
+   "secs": 0.8
   },
   {
    "id": "I08",
@@ -117,7 +117,7 @@
    "pass": true,
    "detail": "first wall 150.0000 in (typed 12'6 = 150), second 96.0000 in (typed 8 = 96), directions from the pointer",
    "shot": "docs/editor/shots/I08_typing.png",
-   "secs": 1.3
+   "secs": 1.0
   },
   {
    "id": "O01",
@@ -126,7 +126,7 @@
    "pass": true,
    "detail": "s 10 -> 22.041667; the cut moved with it; wall solid again where the door was=True",
    "shot": "docs/editor/shots/O01_door_drag.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "O02",
@@ -135,7 +135,7 @@
    "pass": true,
    "detail": "s 20 -> 6.041667; old place is wall again=True",
    "shot": "docs/editor/shots/O02_window_drag.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "O03",
@@ -144,7 +144,7 @@
    "pass": true,
    "detail": "host rN -> rE, valid=True",
    "shot": "docs/editor/shots/O03_rehost.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "O04",
@@ -153,7 +153,7 @@
    "pass": true,
    "detail": "wall moved by (6, 6)=True; window still hosted at s=14, valid=True, moved with it=True",
    "shot": "docs/editor/shots/O04_curved_host.png",
-   "secs": 1.2
+   "secs": 0.8
   },
   {
    "id": "O05",
@@ -162,7 +162,7 @@
    "pass": true,
    "detail": "door gone=True, wall solid where it was=True",
    "shot": "docs/editor/shots/O05_delete_door.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "F01",
@@ -171,7 +171,7 @@
    "pass": true,
    "detail": "rot 0 -> 1, centre (29, 17) -> (29, 17)",
    "shot": "docs/editor/shots/F01_rotate.png",
-   "secs": 0.6
+   "secs": 0.5
   },
   {
    "id": "F02",
@@ -180,16 +180,16 @@
    "pass": true,
    "detail": "swing/hinge 1,0 -> 1,1 in one click",
    "shot": "docs/editor/shots/F02_flip.png",
-   "secs": 0.6
+   "secs": 0.5
   },
   {
    "id": "F03",
    "test": "Duplicate and move furniture",
    "required": "Independent valid entity is created",
    "pass": true,
-   "detail": "copy f9vt3ps moved to (6, 8); original stayed (22, 14); copy problems=[]",
+   "detail": "copy fck0kux moved to (6, 8); original stayed (22, 14); copy problems=[]",
    "shot": "docs/editor/shots/F03_duplicate.png",
-   "secs": 1.3
+   "secs": 0.9
   },
   {
    "id": "G01",
@@ -198,7 +198,7 @@
    "pass": true,
    "detail": "walls=2, curved=1, overlap area=1.78e-14 sq cells, joins=1",
    "shot": "docs/editor/shots/G01_straight_curve.png",
-   "secs": 1.2
+   "secs": 1.0
   },
   {
    "id": "G02",
@@ -207,7 +207,7 @@
    "pass": true,
    "detail": "2 curved walls=True, shared end, overlap area=7.11e-15",
    "shot": "docs/editor/shots/G02_two_curves.png",
-   "secs": 1.4
+   "secs": 1.1
   },
   {
    "id": "G03",
@@ -216,7 +216,7 @@
    "pass": true,
    "detail": "glass walls=['glass', 'glass'], glass door=True, glazing panels=3 (all valid), frame 1 in on side panel, rooms=['Bath', 'Shower']",
    "shot": "docs/editor/shots/G03_shower.png",
-   "secs": 1.8
+   "secs": 1.1
   },
   {
    "id": "G04",
@@ -237,7 +237,7 @@
    "pass": true,
    "detail": "draw wall: ok; move furniture: ok; rotate furniture (R): ok; mirror furniture (M): ok; duplicate (Cmd+D): ok; flip door (click): ok; move door (drag): ok; move window (drag): ok; split wall (S): ok; offset wall (O): ok; group (Cmd+G): ok; lock (L): ok; glass wall (inspector): ok; delete (Delete): ok",
    "shot": "docs/editor/shots/R01_undo_redo.png",
-   "secs": 5.3
+   "secs": 3.1
   },
   {
    "id": "R02",
@@ -246,7 +246,7 @@
    "pass": true,
    "detail": "identical after reload=True; window hosted on rE; curtain wall kept; groups=1",
    "shot": "docs/editor/shots/R02_reopen.png",
-   "secs": 1.9
+   "secs": 1.3
   },
   {
    "id": "R03",
@@ -258,7 +258,7 @@
     "docs/editor/shots/R03_3d_before.png",
     "docs/editor/shots/R03_3d_after.png"
    ],
-   "secs": 3.3
+   "secs": 2.8
   },
   {
    "id": "R04",
@@ -267,7 +267,7 @@
    "pass": true,
    "detail": "1920x1080: inside=True, overlaps=none; 1440x900: inside=True, overlaps=none; 1280x720: inside=True, overlaps=none; 1120x700: inside=True, overlaps=none",
    "shot": "docs/editor/shots/R04_1120x700.png",
-   "secs": 1.4
+   "secs": 1.3
   },
   {
    "id": "R05",
@@ -276,7 +276,7 @@
    "pass": true,
    "detail": "tap selects=['f1'], one-finger drag moved the sofa to (26, 18), taps drew 1 wall, pinch zoom 12.0 -> 35.0 px/cell",
    "shot": "docs/editor/shots/R05_touch.png",
-   "secs": 1.7
+   "secs": 1.2
   },
   {
    "id": "L01",
@@ -285,7 +285,7 @@
    "pass": true,
    "detail": "Level 2 at 120 in: 4 outside walls, 1 window, 0 doors copied; delete+undo on Level 2: 3 -> 4 walls, Level 1 untouched=True; switched back=True",
    "shot": "docs/editor/shots/L01_add_level.png",
-   "secs": 0.8
+   "secs": 0.6
   },
   {
    "id": "L02",
@@ -297,7 +297,7 @@
     "docs/editor/shots/L02_cantilever_plan.png",
     "docs/editor/shots/L02_lower_extended.png"
    ],
-   "secs": 1.8
+   "secs": 1.2
   },
   {
    "id": "L03",
@@ -306,7 +306,7 @@
    "pass": true,
    "detail": "3D on=True; Level 1 walls top 9 ft = slab underside 9 ft; slab 9-10 ft; Level 2 walls 10 to 19 ft",
    "shot": "docs/editor/shots/L03_levels_3d.png",
-   "secs": 2.4
+   "secs": 2.2
   },
   {
    "id": "L04",
@@ -324,7 +324,7 @@
    "pass": true,
    "detail": "live preview while dragging=True; Esc restored=True; after a drag to ~90\u00b0: (10, -10) -> (10, 10)",
    "shot": "docs/editor/shots/T01_rotate_grip.png",
-   "secs": 2.0
+   "secs": 1.2
   },
   {
    "id": "T02",
@@ -333,7 +333,7 @@
    "pass": true,
    "detail": "typed 30: wall now at 30.000\u00b0 about its middle",
    "shot": null,
-   "secs": 0.9
+   "secs": 0.6
   },
   {
    "id": "P01",
@@ -342,7 +342,7 @@
    "pass": true,
    "detail": "gaps 54 in | 54 in; marks shown while dragging: ['4\u2032-6\u2033 =', '4\u2032-6\u2033 =']",
    "shot": "docs/editor/shots/P01_equal_spacing.png",
-   "secs": 1.0
+   "secs": 0.6
   },
   {
    "id": "P02",
@@ -351,7 +351,7 @@
    "pass": true,
    "detail": "x positions [10, 25, 40] (gaps [54, 54] in)",
    "shot": "docs/editor/shots/P02_distribute.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "E01",
@@ -378,7 +378,7 @@
    "pass": true,
    "detail": "end now (12, -8.6854), 4.1e-07 cells off the curve",
    "shot": "docs/editor/shots/E03_extend_onto_curve.png",
-   "secs": 0.6
+   "secs": 0.5
   },
   {
    "id": "ST01",
@@ -387,7 +387,7 @@
    "pass": true,
    "detail": "ghost of 16 risers while aiming; placed at (4, 34) climbing 90.0\u00b0; 16 risers of 7.5 in, 15 treads of 11 in, tread tops [7.5, 15, 22.5]\u2026 in steps of the riser=True; inspector: \"\"; checks ['soft: This stair climbs to no level yet: add a level above']",
    "shot": "docs/editor/shots/ST01_stair_tool.png",
-   "secs": 1.0
+   "secs": 0.7
   },
   {
    "id": "ST02",
@@ -396,7 +396,7 @@
    "pass": true,
    "detail": "Level 2 slab: 2 rings, a stairwell of 56.5 sf = the stair outline (56.5 sf); DN drawn=True; Level 2 checks []; Level 1 at 9'4\": 15 risers of 7.4667 in, flights [8, 7]",
    "shot": "docs/editor/shots/ST02_stair_3d.png",
-   "secs": 1.7
+   "secs": 1.6
   },
   {
    "id": "ST03",
@@ -405,7 +405,7 @@
    "pass": true,
    "detail": "clean: ['soft: This stair climbs to no level yet: add a level above']; wall across: ['hard: A wall stands in the stair', 'soft: This stair climbs to no level yet: add a level above']; armchair: ['hard: Armchair stands on the stair', 'soft: This stair climbs to no level yet: add a level above']; Level 2 wall: ['hard: A wall stands over the stairwell', 'code: No 36 in landing where the stair arrives: a wall is in the way']; seen from Level 1: ['code: At the top, a wall on Level 2 blocks the 36 in landing']",
    "shot": "docs/editor/shots/ST03_wall_in_well.png",
-   "secs": 0.7
+   "secs": 0.6
   },
   {
    "id": "ST04",
@@ -414,7 +414,7 @@
    "pass": true,
    "detail": "dragged to (44, 33.5); R: 90\u00b0 -> 180\u00b0; shape U; M: side 1 -> -1; width 42 in; Delete removed=True, undo restored=True",
    "shot": "docs/editor/shots/ST04_edit_stair.png",
-   "secs": 1.1
+   "secs": 0.8
   },
   {
    "id": "LF01",
@@ -423,7 +423,7 @@
    "pass": true,
    "detail": "1 lift, ghost True, 1 door cut in the shaft wall, lift problems [], 0 after one undo",
    "shot": "docs/editor/shots/LF01_lift.png",
-   "secs": 1.1
+   "secs": 0.8
   },
   {
    "id": "LF02",
@@ -432,7 +432,7 @@
    "pass": true,
    "detail": "5 levels, rings per slab [1, 2, 2, 2, 2] (2 = one hole); Level 3: 1 lift door, 0 lifts of its own; after \"up to Level 4, not Level 3\": [1, 2, 2, 2, 1], Level 3 has 0 doors",
    "shot": "docs/editor/shots/LF02_lift_3d.png",
-   "secs": 2.7
+   "secs": 2.4
   },
   {
    "id": "LF03",
@@ -441,7 +441,7 @@
    "pass": true,
    "detail": "{'A wall stands in the lift shaft': True, 'Two lifts overlap': True, 'Lift car 60': True, 'Lift door 32': True, 'stretcher': True}",
    "shot": null,
-   "secs": 0.5
+   "secs": 0.4
   },
   {
    "id": "LF04",
@@ -450,7 +450,7 @@
    "pass": true,
    "detail": "width 84, x 17 to 19, turned -1.57 to -3.14, deleted True, same after reload True",
    "shot": null,
-   "secs": 1.3
+   "secs": 0.9
   },
   {
    "id": "SV01",
@@ -459,7 +459,7 @@
    "pass": true,
    "detail": "2 walls drawn with the storage full, the same after a reload: True; no room at all: \"Not saved: this browser has no room left. Your last changes are only on screen.\nSave to a file\"; file stroom-main.json",
    "shot": "docs/editor/shots/SV01_not_saved.png",
-   "secs": 2.4
+   "secs": 1.8
   },
   {
    "id": "SV02",
@@ -468,7 +468,7 @@
    "pass": true,
    "detail": "door moved 0.25 in while the wall was reshaped; undo exact True, redo exact True, reopened exact True, door still fits True",
    "shot": "docs/editor/shots/SV02_curve_door.png",
-   "secs": 3.7
+   "secs": 2.7
   },
   {
    "id": "SV03",
@@ -477,7 +477,7 @@
    "pass": true,
    "detail": "0.2 MB project: 906 walls before the browser was killed, 906 after opening it again",
    "shot": null,
-   "secs": 18.9
+   "secs": 20.2
   },
   {
    "id": "DR01",
@@ -486,7 +486,7 @@
    "pass": true,
    "detail": "[(1, 0), (1, 1), (-1, 0), (-1, 1), (1, 0)]",
    "shot": null,
-   "secs": 3.2
+   "secs": 3.0
   },
   {
    "id": "DR02",
@@ -495,7 +495,7 @@
    "pass": true,
    "detail": "walls [12, 12] in; desks [(60, 1), (60, 1)]",
    "shot": null,
-   "secs": 1.5
+   "secs": 1.6
   },
   {
    "id": "FN01",
@@ -522,7 +522,7 @@
    "pass": true,
    "detail": "saved [0, 8]; kept copy [0, 16, 24], the same after reopening [0, 16, 24]; back to the first [0, 8]; file stroom-other-version.json; delete asks twice True",
    "shot": null,
-   "secs": 3.7
+   "secs": 3.8
   },
   {
    "id": "TB03",
@@ -531,7 +531,7 @@
    "pass": true,
    "detail": "followed [0, 4, 8]; split True; \"Use this one\" saved [0, 4, 8, 16]; the replaced one is still there [0, 4, 8, 12]",
    "shot": null,
-   "secs": 3.4
+   "secs": 3.5
   },
   {
    "id": "DR03",
@@ -540,7 +540,7 @@
    "pass": true,
    "detail": "2.00 in past the pier; \"As close as it fits: 0\u2032-2\u2033 from the start, 1\u2032-7\u00be\u2033 from the end\"; against the next wall at 17.292 of 17.292",
    "shot": null,
-   "secs": 0.4
+   "secs": 0.5
   },
   {
    "id": "DR04",
@@ -549,7 +549,7 @@
    "pass": true,
    "detail": "door stops 2.0 in before the curve, 6 in before the corner (4 in is the other wall)",
    "shot": "docs/editor/shots/DR04_smooth.png",
-   "secs": 1.0
+   "secs": 1.2
   },
   {
    "id": "DR05",
@@ -558,16 +558,16 @@
    "pass": true,
    "detail": "{'valid': True, 'left': 0, 'joined': 2, 'p': [6, 14]}; through a thicker pier allowed: False",
    "shot": "docs/editor/shots/DR05_hidden_wall.png",
-   "secs": 0.7
+   "secs": 0.9
   },
   {
    "id": "TL01",
    "test": "Type lengths that miss a corner by a hair",
    "required": "The corner joins, the message says by how much, and the floor covers the whole room; a miss over an inch is left as typed",
    "pass": true,
-   "detail": "\"Joined to the wall end: 0.30 in longer than typed\"; end {'id': 'wxztkjc', 'x1': 0, 'y1': 0, 'x2': 0, 'y2': 20, 'thick': 15}; slab 183 sf; 2 in short stays 118 in",
+   "detail": "\"Joined to the wall end: 0.30 in longer than typed\"; end {'id': 'wx4oafn', 'x1': 0, 'y1': 0, 'x2': 0, 'y2': 20, 'thick': 15}; slab 183 sf; 2 in short stays 118 in",
    "shot": null,
-   "secs": 0.8
+   "secs": 1.3
   },
   {
    "id": "IM01",
@@ -576,7 +576,7 @@
    "pass": true,
    "detail": "opened [8], the same after reopening [8]; my own drawing back [16]",
    "shot": null,
-   "secs": 1.2
+   "secs": 1.4
   },
   {
    "id": "DW01",
@@ -594,7 +594,7 @@
    "pass": true,
    "detail": "a click at 31.2 in lands at [30, 30, 31.0] in (at 12, 24 and 48 px a cell)",
    "shot": null,
-   "secs": 1.5
+   "secs": 2.1
   },
   {
    "id": "ST05",
@@ -612,7 +612,7 @@
    "pass": true,
    "detail": "2 turns, flights [11, 10, 10, 10] of 7.683 in; one turn refused True; issues []; risers even True; headroom 143.7 in between turns, 80.2 in under the floor; opening 45.5 sf = treads under it 45.5 sf; reopened True",
    "shot": "docs/editor/shots/ST06_level2.png",
-   "secs": 1.6
+   "secs": 1.7
   },
   {
    "id": "CR02",
@@ -621,7 +621,7 @@
    "pass": true,
    "detail": "posts at the two joints [1, 1]; solid beside them [False, False, False, False]; square corner still solid True; floor outline closes in 1 piece; chamfer still straight True",
    "shot": "docs/editor/shots/CR02_glass_corner.png",
-   "secs": 0.4
+   "secs": 0.5
   },
   {
    "id": "W22",
@@ -630,7 +630,7 @@
    "pass": true,
    "detail": "column and partition after sliding [[40, 9, 43, 9], [20, 9, 20, 30]], undone [[40, 10.25, 43, 10.25], [20, 10.25, 20, 30]], typed [[40, 12, 43, 12], [20, 12, 20, 30]], dragged [[40, 12.25, 43, 12.25], [20, 12.25, 20, 30]]",
    "shot": "docs/editor/shots/W22_column_rides.png",
-   "secs": 0.4
+   "secs": 0.5
   },
   {
    "id": "C01",
@@ -648,7 +648,7 @@
    "pass": true,
    "detail": "label \"Parallel to lot line (Tab: 1 of 2) \u00b7 0\u00b0 \u00b7 11\u2032\"; |sin(angle to the lot line)| = 1.1e-08; length 132.00 in",
    "shot": "docs/editor/shots/C02_parallel_to_lot_line.png",
-   "secs": 1.0
+   "secs": 1.4
   },
   {
    "id": "C03",
@@ -657,7 +657,7 @@
    "pass": true,
    "detail": "label \"Perpendicular to lot line (Tab: 1 of 2) \u00b7 270\u00b0 \u00b7 9\u2032\"; |cos(angle to the lot line)| = 2.3e-08",
    "shot": "docs/editor/shots/C03_perpendicular.png",
-   "secs": 1.0
+   "secs": 1.4
   },
   {
    "id": "C04",
@@ -666,7 +666,7 @@
    "pass": true,
    "detail": "4 walls; square corners=True; all along the lot line or square to it=True; closed exactly=True; rooms 1; sides 144.0, 96.0, 144.0, 96.0 in",
    "shot": "docs/editor/shots/C04_rectangle_on_lot.png",
-   "secs": 1.3
+   "secs": 2.0
   },
   {
    "id": "C05",
@@ -675,7 +675,7 @@
    "pass": true,
    "detail": "second lot line at 221.6111\u00b0 to the axes; first offered \"Perpendicular to lot line (Tab: 1 of 2) \u00b7 221.5\u00b0 \u00b7 10\u2032\"; after 1 Tab: \"Parallel to lot line (Tab: 2 of 2) \u00b7 221.6\u00b0 \u00b7 10\u2032\"; |sin(angle to it)| = 2.3e-08",
    "shot": "docs/editor/shots/C05_second_lot_line.png",
-   "secs": 0.9
+   "secs": 1.2
   },
   {
    "id": "C06",
@@ -684,7 +684,7 @@
    "pass": true,
    "detail": "walls, site, north and undo history unchanged after global (0\u00b0), north (0\u00b0), site (319.5158\u00b0), building (349.2319\u00b0), custom (349.2319\u00b0), free (349.2319\u00b0), site (319.5158\u00b0), global (0\u00b0)",
    "shot": "docs/editor/shots/C06_switch.png",
-   "secs": 0.9
+   "secs": 1.2
   },
   {
    "id": "C07",
@@ -693,7 +693,7 @@
    "pass": true,
    "detail": "Alt: end (150.510, 116.295) for the pointer at (150.510, 116.295); angle snapping off: a wall at 13.000\u00b0 ends at (147.750, 120.715) for the pointer at (147.750, 120.715), label \"53.5\u00b0 \u00b7 7\u2032-6\u00be\u2033\"",
    "shot": "docs/editor/shots/C07_free.png",
-   "secs": 1.3
+   "secs": 2.0
   },
   {
    "id": "C08",
@@ -702,7 +702,7 @@
    "pass": true,
    "detail": "typed 20' along the lot line: 240.000001 in (|sin| 1.6e-08); 12'<90: 143.999999 in, square to it (|cos| 3.6e-09); inspector reads \"20\u2032\"; the 3D solid is 242.250 in along the axes (with its corner joint), 9.00 ft tall",
    "shot": "docs/editor/shots/C08_dimensions_3d.png",
-   "secs": 1.9
+   "secs": 2.2
   },
   {
    "id": "C09",
@@ -711,7 +711,7 @@
    "pass": true,
    "detail": "before {\"p\":{\"mode\":\"site\",\"a\":0.7065824251036662,\"o\":[64.10761154855642,65.28871391076115],\"ref\":{\"kind\":\"lot\",\"id\":\"17062010210000\",\"i\":2},\"step\":22.5,\"snap\":true},\"a\":0.7065824251036661}; after reload {\"p\":{\"mode\":\"site\",\"a\":0.7065824251036662,\"o\":[64.10761154855642,65.28871391076115],\"ref\":{\"kind\":\"lot\",\"id\":\"17062010210000\",\"i\":2},\"step\":22.5,\"snap\":true},\"a\":0.7065824251036661}",
    "shot": "docs/editor/shots/C09_reopen.png",
-   "secs": 0.7
+   "secs": 0.9
   },
   {
    "id": "C10",
@@ -720,7 +720,7 @@
    "pass": true,
    "detail": "north 0\u00b0, the site origin, the lot line, the sun and the analysis identical across 6 axes changes; true-north axes at 0.000000 rad",
    "shot": "docs/editor/shots/C10_north.png",
-   "secs": 0.8
+   "secs": 1.1
   },
   {
    "id": "C11",
@@ -729,7 +729,7 @@
    "pass": true,
    "detail": "wall turned to 319.51581\u00b0 (axes 319.5158\u00b0); |sin(angle to the axes)| = 7.4e-08",
    "shot": "docs/editor/shots/C11_grip_axes.png",
-   "secs": 1.2
+   "secs": 1.7
   },
   {
    "id": "M01",
@@ -738,7 +738,7 @@
    "pass": true,
    "detail": "matches: ['1972 N HIGH ST, COLUMBUS, OH, 43201']; card: 1972 N HIGH ST; loaded parcel 010-030630",
    "shot": "docs/editor/shots/M01_map_lot.png",
-   "secs": 37.3
+   "secs": 25.0
   },
   {
    "id": "M02",
@@ -747,7 +747,7 @@
    "pass": true,
    "detail": "467 lots in view \u00b7 95 vacant by county class. Click a lot. Clicked 16134180040000: 1105 S WASHTENAW AVE, CHICAGO / Parcel",
    "shot": "docs/editor/shots/M02_vacant_lots.png",
-   "secs": 22.9
+   "secs": 15.8
   },
   {
    "id": "M03",
@@ -756,7 +756,7 @@
    "pass": true,
    "detail": "\"Parcels are available in Franklin, Ohio \u00b7 Hamilton, Ohio \u00b7 Cook, Illinois \u00b7 Harris, Texas. Click one, or search.\"; Denver: A point, no lot line; loaded with 7 buildings and no lot line",
    "shot": "docs/editor/shots/M03_coverage.png",
-   "secs": 89.4
+   "secs": 20.8
   },
   {
    "id": "TF01",
@@ -765,7 +765,7 @@
    "pass": true,
    "detail": "lot line=False, scale 0.73 px per cell, walls drawn=1, scale after reload 2.01",
    "shot": null,
-   "secs": 2.2
+   "secs": 2.1
   },
   {
    "id": "TF02",
@@ -774,16 +774,16 @@
    "pass": true,
    "detail": "corner radius ft, outside walls copied (8 drawn, 1 partition left out), rooms: [(0.5, 8, 1), (1.0, 8, 1), (2.0, 8, 1), (6.0, 8, 1)]",
    "shot": null,
-   "secs": 1.6
+   "secs": 1.7
   },
   {
    "id": "TF03",
    "test": "Select a wall on a floor of 480 walls",
    "required": "The click answers at once; \"why is it here\" follows",
    "pass": true,
-   "detail": "selected p5_3_S; the press and release took at most 112 ms; then: \"Moving up 6 in breaks:\n\nCloset: no door to the outside yet\n\n\"; cleared with the selection=True",
+   "detail": "selected p5_3_S; the press and release took at most 96 ms; then: \"Moving up 6 in breaks:\n\nCloset: no door to the outside yet\n\n\"; cleared with the selection=True",
    "shot": null,
-   "secs": 0.9
+   "secs": 0.8
   },
   {
    "id": "TF04",
@@ -792,7 +792,7 @@
    "pass": true,
    "detail": "furthest corner 871 ft, surroundings to 1263 ft, 101 buildings, 64 roads",
    "shot": null,
-   "secs": 12.2
+   "secs": 12.1
   },
   {
    "id": "TF05",
@@ -801,7 +801,7 @@
    "pass": true,
    "detail": "4 walls; off by [0.0, 0.0, 0.0, 0.0, 0.0] ft at 0.2 px per cell; 43 lot edges read as one curve",
    "shot": null,
-   "secs": 1.4
+   "secs": 1.7
   },
   {
    "id": "GT01",
@@ -810,7 +810,7 @@
    "pass": true,
    "detail": "[['Story corner', 'Library reading room', 6, 300], ['Hall', 'Hall', None, 300]]; after sliding the wall past its point: [['Story corner', 90], ['Hall', 510]] (tag 14.5 to 4.5); undo: [['Story corner', 300], ['Hall', 300]]",
    "shot": "docs/editor/shots/GT01_room_use.png",
-   "secs": 1.0
+   "secs": 1.3
   },
   {
    "id": "GT02",
@@ -819,7 +819,7 @@
    "pass": true,
    "detail": "slab 619 sf, opening 132 sf, slab now 494 sf; curved edge of 29 points; undo 619 sf",
    "shot": "docs/editor/shots/GT02_open_floor.png",
-   "secs": 1.6
+   "secs": 1.9
   },
   {
    "id": "GT03",
@@ -828,7 +828,7 @@
    "pass": true,
    "detail": "walls and doors per level: repeated [[5, 1], [5, 1], [5, 1], [5, 1]]; a wall added on Level 3 [[6, 1], [6, 1], [6, 1], [6, 1]]; Level 3 made its own and edited [[6, 1], [6, 1], [7, 1], [6, 1]]; after reload the same=True; ['Level 1', 'Level 2', 'Level 3', 'Level 4']",
    "shot": "docs/editor/shots/GT03_linked.png",
-   "secs": 1.2
+   "secs": 1.8
   },
   {
    "id": "GT04",
@@ -846,7 +846,7 @@
    "pass": true,
    "detail": "{'twin': True, 'leaf': 36, 'leaf2': 36, 'gap': 0}; widths [72, 72]",
    "shot": "docs/editor/shots/GT05_pair.png",
-   "secs": 0.4
+   "secs": 0.5
   },
   {
    "id": "GT06",
@@ -864,7 +864,7 @@
    "pass": true,
    "detail": "slab 313 to 432 sf; indoor area 300 sf; [['Hall', 300, False], ['Terrace', 120, True]]; the level above: {'walls': 4, 'guards': 0, 'slab': 313.265625, 'roof': 313.265625}",
    "shot": "docs/editor/shots/GT07_terrace.png",
-   "secs": 0.9
+   "secs": 1.4
   },
   {
    "id": "GT08",
@@ -873,7 +873,7 @@
    "pass": true,
    "detail": "slab pieces and sf before [1, 618.890625]; after [1, 618.890625, 8, 1]",
    "shot": null,
-   "secs": 0.9
+   "secs": 1.3
   },
   {
    "id": "GT09",
@@ -882,7 +882,7 @@
    "pass": true,
    "detail": "slabs from the ground up [619, 332, 332] sf; open rooms upstairs 1, on the ground 0",
    "shot": null,
-   "secs": 0.6
+   "secs": 0.7
   },
   {
    "id": "CV01",
@@ -891,7 +891,7 @@
    "pass": true,
    "detail": "1 wall through 5 points, 0.000 in off the clicks; largest turn between drawn facets 7.1 degrees (a step is at most 4, two meet at most at 8); one undo leaves 0 walls",
    "shot": "docs/editor/shots/CV01_wave.png",
-   "secs": 1.8
+   "secs": 2.2
   },
   {
    "id": "CV02",
@@ -900,7 +900,7 @@
    "pass": true,
    "detail": "one wall, 5 points, turn at the seam 0.00 degrees; 2 rooms; slab 619 to 500 sf for an opening of [122] sf",
    "shot": "docs/editor/shots/CV02_loop.png",
-   "secs": 2.1
+   "secs": 2.8
   },
   {
    "id": "CV03",
@@ -909,7 +909,7 @@
    "pass": true,
    "detail": "moved to [12, 4]; the last stretch moved 0.02 in; points 5, added 6, removed 5; undo exact=True",
    "shot": "docs/editor/shots/CV03_reshape.png",
-   "secs": 3.7
+   "secs": 5.0
   },
   {
    "id": "CV04",
@@ -918,7 +918,7 @@
    "pass": true,
    "detail": "direction at the two ends 0.000 and 0.000 degrees off the walls; with Smooth off 7.9",
    "shot": "docs/editor/shots/CV04_smooth.png",
-   "secs": 0.8
+   "secs": 1.3
   },
   {
    "id": "CV05",
@@ -927,7 +927,7 @@
    "pass": true,
    "detail": "{'door': True, 'mirror': True, 'turn': True, 'copy': True, 'split': True, 'offset': True, 'trim': True, 'extend': True, 'ext_dev_in': 1.4}; split strays 0.099 in",
    "shot": "docs/editor/shots/CV05_door.png",
-   "secs": 2.2
+   "secs": 3.4
   },
   {
    "id": "CV06",
@@ -936,7 +936,7 @@
    "pass": true,
    "detail": "{'rooms': [659], 'glass': 324}; curved walls per level [1, 1, 1, 1]",
    "shot": "docs/editor/shots/CV06_facade.png",
-   "secs": 2.0
+   "secs": 2.6
   },
   {
    "id": "X01",
@@ -954,7 +954,7 @@
    "pass": true,
    "detail": "radius 47.95 to 48.00 in (48 drawn) in every version; curved glass 0.00 in off the arc, one flat pane 14.1 in off; 4 panels 18.84 in apart along the arc",
    "shot": "docs/editor/shots/AR01_curved_glass.png",
-   "secs": 3.0
+   "secs": 3.4
   },
   {
    "id": "AR02",
@@ -963,7 +963,7 @@
    "pass": true,
    "detail": "after moving both walls 3 ft the radius is 47.95 to 48.00 in, largest kink 0.00 degrees; drawn as an arc and as a curve: [True, True]; an old edit still replays the old way: True",
    "shot": "docs/editor/shots/AR02_moved_corner.png",
-   "secs": 4.0
+   "secs": 5.6
   },
   {
    "id": "AR03",
@@ -972,7 +972,7 @@
    "pass": true,
    "detail": "1 straight panels after a wall beside it moved; no curved-glass choice offered",
    "shot": "docs/editor/shots/AR03_chamfer.png",
-   "secs": 1.0
+   "secs": 1.6
   },
   {
    "id": "LB01",
@@ -981,7 +981,7 @@
    "pass": true,
    "detail": "41 rooms. Pixels a cell: names shown, with area: 1: 1, 0; 2: 21, 1; 4: 41, 21; 8: 41, 41; 20: 8, 8. Clashes: none",
    "shot": "docs/editor/shots/LB01_zoom_4.png",
-   "secs": 1.2
+   "secs": 1.3
   },
   {
    "id": "LB02",
@@ -990,7 +990,7 @@
    "pass": true,
    "detail": "0 labels changed in 55 small zooms around one scale; after panning the 21 labels are the same: True",
    "shot": null,
-   "secs": 3.5
+   "secs": 3.8
   },
   {
    "id": "LB03",
@@ -999,7 +999,7 @@
    "pass": true,
    "detail": "Half bath 4 chosen at a scale that shows 1 names: \"Half bath 4 / 42 SF\"; names by setting {'Auto': 21, 'Fewer': 21, 'More': 21, 'None': 0}, with area {'Auto': 21, 'Fewer': 0, 'More': 21, 'None': 0}; after reopening \"Labels \u00b7 Fewer\"",
    "shot": "docs/editor/shots/LB03_selected.png",
-   "secs": 1.4
+   "secs": 1.6
   },
   {
    "id": "LB04",
@@ -1008,7 +1008,7 @@
    "pass": true,
    "detail": "SCALE 1/8 IN = 1 FT ON 17 \u00d7 11 IN, 3264 px wide, 41 rooms named at 7.5 pt; identical from both zooms: True",
    "shot": null,
-   "secs": 0.8
+   "secs": 0.9
   },
   {
    "id": "LB05",
@@ -1017,7 +1017,7 @@
    "pass": true,
    "detail": "2 dimensions at once, clashes none",
    "shot": "docs/editor/shots/LB05_dims.png",
-   "secs": 0.9
+   "secs": 1.3
   },
   {
    "id": "SL01",
@@ -1026,7 +1026,7 @@
    "pass": true,
    "detail": "own slab, slab above, height, floor at: [[12, 12, 120, 0], [12, 8, 120, 120], [8, 8, 120, 240]]; on every level [8, 8, 8]; walls on level 1 rise 112 in; a 9 ft slab in a 10 ft storey is refused: True; reopened the same: True",
    "shot": "docs/editor/shots/SL01_slab.png",
-   "secs": 1.5
+   "secs": 1.7
   },
   {
    "id": "TW01",
@@ -1044,7 +1044,7 @@
    "pass": true,
    "detail": "marks for head / foot / tall, bed facing 4 ways: [[0, 1, 1], [0, 1, 1], [0, 1, 1], [0, 1, 1]]",
    "shot": null,
-   "secs": 5.0
+   "secs": 5.1
   },
   {
    "id": "CR01",
@@ -1053,7 +1053,7 @@
    "pass": true,
    "detail": "about 3\u2032-11\u2033 before; now radius 3\u2032-10\u00be\u2033: 0.0000 in off the arc, 0.0000 in off the walls; too large refused True; undo True, redo True, reopened from a file True",
    "shot": "docs/editor/shots/CR01_radius.png",
-   "secs": 1.5
+   "secs": 1.7
   },
   {
    "id": "SV04",
@@ -1062,7 +1062,7 @@
    "pass": true,
    "detail": "now [\"wall\",0,0,false,48]; reloaded [\"wall\",0,0,false,48]; from a file [\"wall\",0,0,false,48]",
    "shot": null,
-   "secs": 2.8
+   "secs": 2.9
   },
   {
    "id": "CK01",
@@ -1071,7 +1071,7 @@
    "pass": true,
    "detail": "off: {'geometry': 2, 'note': 0, 'code': 0}, status bar ['2', '0', '600 sf']; on: {'geometry': 2, 'note': 0, 'code': 4}, status bar ['2', '0', '4 code']; same project bytes True; remembered after reload true; off again: {'geometry': 2, 'note': 0, 'code': 0}",
    "shot": "docs/editor/shots/CK01_code_on.png",
-   "secs": 0.7
+   "secs": 0.8
   },
   {
    "id": "CK02",
@@ -1080,7 +1080,7 @@
    "pass": true,
    "detail": "room, code checks, placed at, code notes, geometry issues: ('tight', 'off', (0, 0), 0, 0); ('tight', 'on', (0, 0), 3, 0); ('box in the middle', 'off', (0, 2), 0, 0); ('box in the middle', 'on', (0, 2), 2, 0)",
    "shot": "docs/editor/shots/CK02_placed.png",
-   "secs": 1.6
+   "secs": 1.8
   },
   {
    "id": "CK03",
@@ -1089,7 +1089,7 @@
    "pass": true,
    "detail": "stair 24 in wide, treads 7 in; bed dragged to x 51; same result in both modes True; code notes off 0, on 4",
    "shot": "docs/editor/shots/CK03_code_on_edits.png",
-   "secs": 1.5
+   "secs": 2.2
   },
   {
    "id": "IF01",
@@ -1098,7 +1098,7 @@
    "pass": true,
    "detail": "lists right True; closed by ['Esc', 'Cancel', 'cross', 'outside']; files saved 0; drawing unchanged True",
    "shot": "docs/editor/shots/IF01_ifc_window.png",
-   "secs": 1.8
+   "secs": 2.1
   },
   {
    "id": "IF02",
@@ -1107,7 +1107,7 @@
    "pass": true,
    "detail": "stroom-level-1.ifc: {'IFCWALL': 3, 'IFCCURTAINWALL': 1, 'IFCDOOR': 1, 'IFCWINDOW': 1, 'IFCSLAB': 1, 'IFCFURNITURE': 0}; wall moved True, file changed True, 7 of 7 ids kept",
    "shot": null,
-   "secs": 1.2
+   "secs": 1.6
   },
   {
    "id": "IF03",
@@ -1116,6 +1116,15 @@
    "pass": true,
    "detail": "selection first True; left out is named True; walls, glass, doors, windows, slabs in the file [1, 0, 1, 0, 0]; says it is a part True; empty level refused True",
    "shot": "docs/editor/shots/IF03_ifc_selected.png",
+   "secs": 1.5
+  },
+  {
+   "id": "CR09",
+   "test": "Drag a wall whose rounded corner overlaps it by an inch",
+   "required": "The corner moves whole and joins the wall: no gap before, no stub after; an edit saved earlier replays as it was",
+   "pass": true,
+   "detail": "no gap before True; corner moved whole True, joined after True; one undo True; an older saved edit replays the same True",
+   "shot": "docs/editor/shots/CR09_corner_moves_whole.png",
    "secs": 1.1
   },
   {
@@ -1123,9 +1132,9 @@
    "test": "Performance: inference and preview on a large plan",
    "required": "Pointer feedback well under a frame",
    "pass": true,
-   "detail": "480 walls: inference 0.26 ms per pointer position; drawing preview (solve + analyse + paint) median 5.2 ms per move",
+   "detail": "480 walls: inference 0.25 ms per pointer position; drawing preview (solve + analyse + paint) median 9.0 ms per move",
    "shot": null,
-   "secs": 1.1
+   "secs": 1.5
   }
  ]
 }

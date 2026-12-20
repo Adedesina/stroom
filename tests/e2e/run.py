@@ -1997,6 +1997,19 @@ def if03(app):
     return on and told and n == [1, 0, 1, 0, 0] and 'Part of' in a and stop, f'selection first {on}; left out is named {told}; walls, glass, doors, windows, slabs in the file {n}; says it is a part {"Part of" in a}; empty level refused {stop}', shot
 
 
+@test('CR09', 'Drag a wall whose rounded corner overlaps it by an inch', 'The corner moves whole and joins the wall: no gap before, no stub after; an edit saved earlier replays as it was')
+def cr09(app):
+    room = [{'t': 'addWall', 'id': 'v', 'x1': 22, 'y1': 30, 'x2': 22, 'y2': 14.62}, {'t': 'addWall', 'id': 'c', 'x1': 26, 'y1': 11, 'x2': 22, 'y2': 14.855, 'via': [[23, 12]], 'tan': [[-1, 0], None]}, {'t': 'addWall', 'id': 'h', 'x1': 26, 'y1': 11, 'x2': 40, 'y2': 11}]
+    app.reset(room, scale=16, ox=400, oy=160); W = 'JSON.stringify(__rg.state.walls)'; before = app.ev(W)
+    solid = "([x, y]) => { const inr = (r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }; return [...__rg.A.geo.walls.values()].some(w => w.rings.some(inr)); }"
+    line = lambda x: all(app.p.evaluate(solid, [x, 14.2 + i * .01]) for i in range(120)); closed = line(22.0)
+    app.drag((22, 24), (19, 24)); w = app.state()['walls']; v, c, h = w['v'], w['c'], w['h']
+    whole = near(v['x1'], 19) and near(c['x2'], 19) and near(c['y2'], 14.855) and near(v['y2'], c['y2']) and near(c['x1'], 23) and near(h['x1'], 23) and c['via'] == [[20, 12]]
+    joined = line(19.0); app.key('Escape'); shot = app.shot('CR09_corner_moves_whole'); app.key('Meta+z'); undo = app.ev(W) == before
+    old = app.ev("import('/src/model.js').then(m => { const s = JSON.parse(JSON.stringify(__rg.state)); m.applyOp(s, { t: 'xform', walls: ['v'], furn: [], stairs: [], m: [1, 0, 0, 1, -3, 0], arcs: 1 }); return [s.walls.c.x2, s.walls.c.y2, s.walls.v.y2]; })"); same = near(old[0], 19) and near(old[1], 17.74625, 1e-3) and near(old[2], 14.62)
+    return closed and whole and joined and undo and same, f'no gap before {closed}; corner moved whole {whole}, joined after {joined}; one undo {undo}; an older saved edit replays the same {same}', shot
+
+
 @test('X02', 'Performance: inference and preview on a large plan', 'Pointer feedback well under a frame')
 def x02(app):
     ops = []
