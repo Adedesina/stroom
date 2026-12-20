@@ -2314,6 +2314,18 @@ def el16(app):
     return a0 == a1 == a2 == a3 == [115.0] and n1 == n0 - 1 and n2 == n0 and two == [111, 122, True], f'the narrow one stands at {a0}, with a column more at {a1} ({n0} to {n1} arches), without it at {a2} ({n2}), and with a column moved at {a3}; two changed side by side: {two}', app.shot('EL16_keeps_its_own')
 
 
+
+@test('EL17', 'Make one arch of a row an entrance', 'Only that arch gets a door; the room then has a way in; size, way it opens, undo, reopen and taking it out all work')
+def el17(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(200); way = lambda: app.ev("[__rg.A.front.length, __rg.A.checks.filter(c => c.rule === 'roomDoor').length]"); w0 = way(); area = lambda: app.ev("[...__rg.A.geo.walls.values()].reduce((a, g) => a + g.rings.reduce((b, r) => b + r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, 0), 0)"); a0 = area()
+    app.p.click('#evDoor'); app.p.wait_for_timeout(200); D = [o for o in wins(app) if o.get('door')]; w1 = way(); a1 = area(); out = app.ev("(g => g.tip[1] > 60)(__rg.A.doors.find(d => d.inside))"); shot = app.shot('EL17_entrance')
+    for k, v in (('dw', '7ft'), ('dh', '7ft')): app.p.fill(f'[data-f={k}]', v); app.p.press(f'[data-f={k}]', 'Enter'); app.p.wait_for_timeout(100)
+    d = [o['door'] for o in wins(app) if o.get('door')]; app.p.fill('[data-f=dw]', '20ft'); app.p.press('[data-f=dw]', 'Enter'); app.p.wait_for_timeout(100); same = [o['door'] for o in wins(app) if o.get('door')] == d
+    app.p.click('#evSwing'); app.p.wait_for_timeout(100); inn = app.ev("(g => g.tip[1] < 60)(__rg.A.doors.find(d => d.inside))"); t = whole(app); app.p.click('#evNoDoor'); app.p.wait_for_timeout(100); w2 = way(); app.p.click('#evX'); app.key('Escape'); app.key('Meta+z'); app.p.wait_for_timeout(1200); back = whole(app) == t; app.p.reload(); app.p.wait_for_timeout(1500); kept = whole(app) == t
+    ok = len(D) == 1 and w0 == [0, 1] and w1 == [1, 0] and w2 == w0 and abs(a1 - a0) < 1e-9 and out and inn and [round(d[0]['width'] * 6, 3), d[0]['head']] == [84, 84] and same and back and kept
+    return ok, f'doors in {len(D)} of 6 arches; ways in and rooms shut off: {w0}, {w1}, taken out {w2}; wall the same {abs(a1 - a0) < 1e-9}; opens out {out}, turned {inn}; typed {d}; 20 ft refused {same}; undo {back}, reopened {kept}', shot
+
+
 def main():
     want = sys.argv[1:]
     port = free_port()

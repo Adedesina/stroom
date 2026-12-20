@@ -218,8 +218,8 @@ function applyOne(s, op) {
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
     case 'delDoor': delete s.doors[op.id]; break;
-    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}) }; break;
-    case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; } break;
+    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}), ...(op.door ? { door: { ...op.door } } : {}) }; break;
+    case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; if (op.set.door === null) delete s.wins[op.id].door; } break;
     case 'delWin': ownChange(s, op.id, null); delete s.wins[op.id]; break;
     // a row (rows.js): openings spread along a wall by one rule
     case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;

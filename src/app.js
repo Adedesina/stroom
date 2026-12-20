@@ -604,7 +604,7 @@ function hitFurn(p) {
 function hitOpening(p) {
   const q = [p.x, p.y]; let best = null, bd = Infinity;
   for (const g of [...A.doors, ...(A.wins || [])]) {
-    if (g.entry) continue;
+    if (g.entry || g.inside) continue;
     const tol = Math.max((g.t || 0.75) / 2 + 2 / view.scale, 8 / view.scale), c = closest(g.P, q);
     if (c.d < tol && c.d < bd) { bd = c.d; best = g; }
   }
@@ -865,7 +865,7 @@ function liftPanel(el, id) {
 function pickAll(p) {
   const q = [p.x, p.y], px = 1 / view.scale * (lastPointerType === 'touch' ? 1.8 : 1), out = [];
   for (const g of A.doors) {
-    if (g.entry || state.doors[g.id]?.hide) continue;
+    if (g.entry || g.inside || state.doors[g.id]?.hide) continue;
     const c = closest(g.P, q), tol = Math.max(Math.min(g.t / 2 + 2 * px, g.t / 2 + 6 * px), 7 * px);
     if (c.d < tol) out.push({ id: g.id, kind: 'door', part: 'opening', pri: 0, d: c.d });
     else if (g.tip) {

@@ -13,7 +13,7 @@
 import { frame, bays } from './openings.js';
 import { arrange, options, ENDS } from './distribute.js';
 
-const LOOK = ['sill', 'head', 'shape', 'fill', 'glaze'], r6 = (v) => Math.round(v * 1e6) / 1e6, EPS = 1e-6;
+const LOOK = ['sill', 'head', 'shape', 'fill', 'glaze', 'door'], r6 = (v) => Math.round(v * 1e6) / 1e6, EPS = 1e-6;
 export const locksOf = (r) => r.lock || { n: true, width: true };
 export const runOf = (r, L) => L - r.a - r.b;
 // a semicircle stays one when its width changes: the rise goes with it, the crown stays where it is

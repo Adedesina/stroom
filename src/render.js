@@ -235,7 +235,7 @@ export function draw(cv, view, s, A, ui) {
   for (const wn of A.wins || []) if (wn.mullions) { g.fillStyle = INK; const m = Math.max(2, (wn.mullW || 0.33) * S); wn.mullions.forEach((q, i) => { const t = wn.mullT[i]; if (Math.abs(t[0] * t[1]) < 1e-6) return g.fillRect(X(q[0]) - m / 2, Y(q[1]) - m / 2, m, m); g.save(); g.translate(X(q[0]), Y(q[1])); g.rotate(Math.atan2(t[1], t[0])); g.fillRect(-m / 2, -m / 2, m, m); g.restore(); }); }
   for (const wn of A.wins || []) if (isSel(wn.id) && !wn.virtual) { g.strokeStyle = HALO; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; }
   const en = A.entry;
-  for (const d of A.doors) if (!s.doors[d.id]?.hide) drawDoor(g, d, X, Y, S, isSel(d.id), s.doors[d.id]?.glass);
+  for (const d of A.doors) if (!s.doors[d.id]?.hide) drawDoor(g, d, X, Y, S, isSel(d.id), d.inside || s.doors[d.id]?.glass);
   // entry: the shell's entry, or on a real site the first door to the outside
   if (en && !A.open) {
     const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);

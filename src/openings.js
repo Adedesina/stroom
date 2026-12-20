@@ -238,6 +238,14 @@ export function doorShape(g, a, b, side) {
   return g;
 }
 
+// The door in a glazed opening that stands on the floor (an entrance): { width, head, swing } kept on the opening itself, in the middle of it. It is
+// never wider than the opening less a frame each side, nor higher than where a shaped top begins. null: none, or no place for one.
+export function doorIn(o) {
+  if (!o.door || o.fill === 'none' || (o.sill ?? DEF_SILL) > 0.05) return null;
+  const width = Math.min(o.door.width, o.width - 2 * FRAME), head = Math.min(o.door.head, shaped(o) && o.shape.k === 'arch' ? o.head - o.shape.rise : o.head); if (width < 1 || head < 12) return null;
+  return { id: `in:${o.id}`, wall: o.wall, s: o.s + (o.width - width) / 2, width, head, swing: o.door.swing ?? 1, hinge: 0 };
+}
+export const FRAME = 2 / CELL_IN;      // inches: the frame drawn round it, a drawing width, not a product's
 export function openingGeom(s, o, kind) {
   const w = s.walls[o.wall]; if (!w || o.s == null) return null;
   const F = frame(w), t = wallT(w), s0 = o.s, s1 = o.s + o.width;
@@ -262,7 +270,7 @@ export function openingGeom(s, o, kind) {
     }
   }
   else {
-    g.sill = o.sill ?? DEF_SILL; g.head = o.head ?? DEF_HEAD; g.glaze = o.glaze || 'curved'; if (shaped(o)) g.shape = o.shape; if (o.fill === 'none') g.fill = 'none';
+    g.sill = o.sill ?? DEF_SILL; g.head = o.head ?? DEF_HEAD; g.glaze = o.glaze || 'curved'; if (shaped(o)) g.shape = o.shape; if (o.fill === 'none') g.fill = 'none'; const d = doorIn(o); if (d) g.door = d;
     // the glass: one pane following the wall, or straight panes from jamb to jamb
     if (g.glaze === 'flat' || !(F.arc || F.spline)) { const n = F.arc || F.spline ? Math.max(1, Math.ceil(o.width / PANE_MAX - 1e-9)) : 1; const pts = Array.from({ length: n + 1 }, (_, i) => F.at(s0 + (o.width * i) / n).p); g.panes = pts.slice(1).map((p, i) => [pts[i], p]); }
     else g.panes = [g.P];

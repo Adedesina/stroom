@@ -34,7 +34,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const say = (list, n, what, why = '', ids = []) => { if (n) list.push({ n, what, why, ids }); };
   if (!state.shell.open) { plan.stop = 'This is a built-in test room, not a drawing. Its outer walls are fixed, so it cannot be exported.'; return plan; }
   const sel = only && new Set(only), all = Object.values(state.walls), gross = solveWalls(state, []), doorsAll = A.doors.filter((g) => !g.entry && !g.lift && state.doors[g.id]), winsAll = A.wins.filter((g) => !g.virtual || g.from), liftDoors = A.liftDoors || [];
-  plan.net = solveWalls(state, [...A.doors, ...A.wins, ...liftDoors].filter((g) => g.valid)); plan.gross = gross;
+  plan.net = solveWalls(state, [...A.doors, ...A.wins, ...liftDoors].filter((g) => g.valid && !g.inside)); plan.gross = gross;
   const want = all.filter((w) => !sel || sel.has(w.id)), buried = [];
   for (const w of want) {
     const rings = gross.walls.get(w.id)?.rings.filter((r) => Math.abs(ringArea(r)) > 1e-3) || [];
@@ -66,6 +66,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const spl = plan.walls.filter((x) => isSpline(x.w)), stray = Math.max(0, ...spl.map((x) => bendOff(x.w))) * MM;
   if (dn.length) say(plan.simpler, dn.length, 'door', `a plain 1 3/4 in panel: no frame or handle${dn.some((o) => o.g.twin) ? '. Pairs are one panel, marked as a double door' : ''}`, ids(dn));
   if (wn.length) say(plan.simpler, wn.length, 'window', 'a plain pane: no frame', ids(wn));
+  const din = wn.filter((o) => o.g.door); say(plan.out, din.length, 'door in an arch or window', 'the glass is in the file, the door in it is not yet', ids(din));
   say(plan.simpler, kind('guard').length, 'guard', 'a plain solid panel, as Stroom draws it');
   say(plan.simpler, spl.length, 'free curve', `short straight lines, up to ${Math.max(0.1, Math.ceil(stray * 10) / 10).toFixed(1)} mm off the curve. Circular arcs stay true arcs`, ids(spl));
   say(plan.simpler, kind('wall').length, 'solid wall', 'one layer, material "Unspecified": Stroom has no materials');

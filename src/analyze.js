@@ -5,7 +5,7 @@ import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
-import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath } from './openings.js';
+import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, inPoly } from './stairs.js';
@@ -202,6 +202,9 @@ export function analyze(s, opts = {}) {
   const wins = [];
   for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
   wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
+  // the doors in glazed openings (openings.js, doorIn): a way through like any door, but the wall is already open there
+  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), g = d && doorGeom(s, d); if (g) { g.inside = o.id; g.virtual = true; doors.push(g); } }
+  const ownDoors = doors.filter((g) => !g.inside);
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
   const force = (k, arr) => { arr[k] = 2; };
@@ -719,7 +722,7 @@ export function analyze(s, opts = {}) {
   // ---- stairs: the code (rules.js, IRC R311.7) and what stands in their way ----
   let geoS = null;
   if (ownSt.length || inSt.length) {
-    geoS = solveWalls(s, [...doors, ...wins, ...liftDoors]);
+    geoS = solveWalls(s, [...ownDoors, ...wins, ...liftDoors]);
     const rings = [...geoS.walls.values()].flatMap((g) => g.rings), blocked = (poly) => overlapArea(rings, poly) > 0.15;
     const ctr = (poly) => ({ x: poly.reduce((a, q) => a + q[0], 0) / poly.length, y: poly.reduce((a, q) => a + q[1], 0) / poly.length });
     const aboveRings = opts.aboveRings || [];
@@ -773,9 +776,9 @@ export function analyze(s, opts = {}) {
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
-    get geo() { return this._geo || (this._geo = solveWalls(s, [...doors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
+    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
-    through: (list) => ({ furn, geo: solveWalls(s, [...doors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
+    through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
     metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };

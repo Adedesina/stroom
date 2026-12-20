@@ -1,6 +1,6 @@
 // Pure geometry shared by the 3D view and the 2D section drawing (no three.js).
 import { ringArea, wallOutline } from './walls.js';
-import { frame } from './openings.js';
+import { frame, FRAME, LEAF_MAX } from './openings.js';
 import { outline, facets, slices, widthIn } from './profile.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
@@ -34,6 +34,13 @@ function shapedPieces(g, o, top) {
   put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, 0.25) / 2);
   return out;
 }
+// the frame of a door in a glazed opening: two jambs, a head, and where a pair meets
+function doorFrame(g, o, top) {
+  const d = o.door, F = frame(g.w), h = d.head / 12, f = FRAME, k = Math.max(0.15, g.t * 0.12), out = []; if (d.s + d.width > F.L + 1e-6) return out;
+  const bar = (a, b, y0, y1) => { const n = F.arc || F.spline ? Math.max(1, Math.ceil((b - a) / 2)) : 1; for (let i = 0; i < n; i++) { const p = F.at(a + ((b - a) * i) / n), q = F.at(a + ((b - a) * (i + 1)) / n), at = (r, e) => [r.p[0] + r.n[0] * e, r.p[1] + r.n[1] * e]; if (y0 < top) out.push({ id: g.id, part: 'mull', kind: 'mull', rings: [[at(p, k), at(q, k), at(q, -k), at(p, -k)]], y0, y1: Math.min(top, y1) }); } };
+  bar(d.s - f, d.s, 0, h); bar(d.s + d.width, d.s + d.width + f, 0, h); bar(d.s - f, d.s + d.width + f, h, h + f / 2); if (d.width * 6 > LEAF_MAX) bar(d.s + d.width / 2 - f / 2, d.s + d.width / 2 + f / 2, 0, h);
+  return out;
+}
 // the hole itself, for a curved wall: slices as above, k cells each side of the wall's line
 export function shapedCut(F, o, k) {
   const W = widthIn(o), more = [], n = F.arc ? Math.ceil((o.width / F.arc.R) / (2 * Math.PI / 180)) : 1; for (let i = 1; i < n; i++) more.push((W * i) / n); if (F.S) for (const s of F.S) if (s > o.s0 && s < o.s0 + o.width) more.push((s - o.s0) * 6);
@@ -54,6 +61,7 @@ export function wallPrisms(geo, cut = false, clearIn = null) {
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
       const sill = (o.sill ?? SILL * 12) / 12, head = Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
+      if (o.door && g.w) out.push(...doorFrame(g, o, top));
       if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }
       const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[DOOR_H, g.h / 12, 'head']];
       for (const [a, b, part] of pieces) { if (part === 'glass' && o.fill === 'none') continue; const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }

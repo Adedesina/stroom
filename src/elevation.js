@@ -3,7 +3,7 @@
 // It edits nothing itself: every change is an op handed to the app (commit), and while something is dragged or pointed at, the same op is
 // only tried (preview), so plan and 3D show it on the real building. x runs along the wall in cells, z is inches above the floor.
 // Every drag has a field or a button that does the same.
-import { frame, standing, bays } from './openings.js';
+import { frame, standing, bays, doorIn, FRAME } from './openings.js';
 import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
 import { solveRow, rowOptions, locksOf, fitShape } from './rows.js';
@@ -67,7 +67,7 @@ export function openElevation(app, wallId, sel = null) {
     const out = { top: 0, slab: '', gap: '', opens: 0, walls: 0, past: [] }, H = builtH(st(), wall()), e = o.s + o.width; if (o.head <= H + 0.05) return out;
     for (const [i, u] of up.entries()) {
       if (o.head <= u.z0 + 0.05) { out.slab = u.name; return out; }
-      out.past.push(u.name); if (bare([Math.max(0, o.s), Math.min(V.L ?? frame(wall()).L, e)], u.spans).length) out.gap = u.name;
+      out.past.push(u.name); if (bare([Math.max(0, o.s), Math.min(V?.L ?? frame(wall()).L, e)], u.spans).length) out.gap = u.name;
       out.walls += u.tees.filter(([a, b]) => a < e - 0.05 && b > o.s + 0.05).length; out.opens += u.opens.filter((q) => q.s < e - 0.05 && q.s + q.width > o.s + 0.05 && Math.min(q.head, o.head) - Math.max(q.sill, o.sill) > 0.5).length;
       if (o.head <= u.z1 + 0.05) return out;
     }
@@ -93,14 +93,14 @@ export function openElevation(app, wallId, sel = null) {
       g.fillStyle = 'rgba(17,18,17,.2)'; g.fillRect(x0, Z(u.z0), x1 - x0, Z(from) - Z(u.z0)); g.strokeStyle = '#8a8b86'; g.lineWidth = 1; g.strokeRect(x0, Z(u.z0), x1 - x0, Z(from) - Z(u.z0));
       for (const q of u.spans) { const [m, n] = ux(q); g.strokeRect(m, Z(u.z1), n - m, Z(u.z0) - Z(u.z1)); } for (const q of u.opens) { g.beginPath(); path(q); g.stroke(); }
       text(`${short(u.name)} floor, ${fmtIn(u.z0)} up`, x1 + 8, Z(u.z0), { c: '#6b6c67', al: 'left', bg: false }); text(`top of wall, ${fmtIn(u.z1)} up`, x1 + 8, Z(u.z1), { c: '#6b6c67', al: 'left', bg: false }); from = u.z1; }
-    for (const o of list) { if (o.fill !== 'none' && !o.door) { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); } g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = !o.door && inWay(o, list, T), bad = c && inBad(c); g.strokeStyle = bad ? '#c8402f' : mine ? '#1f6feb' : kin ? '#7fabf0' : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; g.stroke(); if (o.door) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
+    for (const o of list) { if (o.fill !== 'none' && o.door !== true) { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); } g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = c && inBad(c); g.strokeStyle = bad ? '#c8402f' : mine ? '#1f6feb' : kin ? '#7fabf0' : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; g.stroke(); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
     g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); g.lineWidth = 2; line(Math.min(x0 - 40, 12), Z(0), Math.max(x1 + 40, V.w - 12), Z(0));
     // walls that meet this one half way: dashed
     g.lineWidth = 1; g.setLineDash([4, 4]); g.strokeStyle = '#8a8b86'; for (const q of T) for (const u of q.slice(0, 2)) line(X(u), Z(0), X(u), Z(H));
     g.setLineDash([]);
     text(both((L + rc[0] + rc[1]) * CELL_IN), (x0 + x1) / 2, Z(0) + 38, { c: '#6b6c67' }); line(x0, Z(0) + 30, x1, Z(0) + 30); for (const x of [x0, x1]) line(x, Z(0) + 26, x, Z(0) + 34);
     if (!floors()) text(both(H), x0 - 8 > 70 ? x0 - 42 : 44, Z(H) - 12, { c: '#6b6c67' });
-    const o = drag?.make || list.find((q) => q.id === me && !q.door); if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = '#1f6feb'; g.lineWidth = 2; g.stroke(); }
+    const o = drag?.make || list.find((q) => q.id === me && q.door !== true); if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = '#1f6feb'; g.lineWidth = 2; g.stroke(); }
     if (o) marks(o, list);
     for (const h of hits) if (hover === h.key && !h.dim) { g.strokeStyle = '#1f6feb'; g.lineWidth = 2; g.beginPath(); g.arc(h.at[0], h.at[1], 9, 0, 7); g.stroke(); }
   }
@@ -154,7 +154,7 @@ export function openElevation(app, wallId, sel = null) {
   const under = (p) => opens().find((o) => p.s >= o.s && p.s <= o.s + o.width && p.z >= o.sill && p.z <= o.head);
   cv.addEventListener('pointerdown', (e) => {
     if (e.button) return; const p = at(e), o = cur(), h = o && hit(p, false); cv.setPointerCapture(e.pointerId); closeInput();
-    if (h) drag = { h: h.key, o: structuredClone(o), p }; else { const u = under(p); drag = u && !u.door ? { move: structuredClone(u), p } : { a: p, p }; }
+    if (h) drag = { h: h.key, o: structuredClone(o), p }; else { const u = under(p); drag = u && u.door !== true ? { move: structuredClone(u), p } : { a: p, p }; }
   });
   cv.addEventListener('pointermove', (e) => {
     const p = at(e);
@@ -190,6 +190,7 @@ export function openElevation(app, wallId, sel = null) {
   function exact(key, t) {
     const o = cur(), q = parseLength(t), v = q && q.inches; if (v == null || v < 0) return app.toast('Type a length, like 10\'6, 126" or 3.2m');
     const H = mostH(), sp = springOf(o), r = rowOf(o), c = o.s + o.width / 2;
+    if (key === 'dw' || key === 'dh') { const d = { ...o.door, ...(key === 'dw' ? { width: r6(v / CELL_IN) } : { head: r6(v) }) }, g = v >= 12 && doorIn({ ...o, door: d }); if (!g || (key === 'dw' ? Math.abs(g.width - d.width) : Math.abs(g.head - d.head)) > 1e-6) return app.toast('A door that size does not fit in this opening'); return keep({ t: 'setWin', id: o.id, set: { door: d }, label: 'Typed a door size' }); }
     if (key === 'width') { if (v < MIN) return app.toast('At least 6 in wide'); const w = r6(v / CELL_IN), shape = fitShape(o.shape, o.width, w); return keep(change(o, { width: w, ...(shape ? { shape } : {}), ...(r && !only ? {} : { s: r6(c - w / 2) }) }, 'Typed a width')); }
     if (key === 'head') { if (v > H + 1e-6) return app.toast(`The wall is ${fmtIn(H)} high here${up.length ? ', with the walls above it' : ''}`); if (v - riseOf(o) < o.sill) return app.toast('Lower than its own spring line'); return keep(change(o, { head: r6(v) }, 'Typed a height')); }
     if (key === 'sill') { if (v > sp - (o.shape ? 0 : MIN)) return app.toast('Higher than its own head'); return keep(change(o, { sill: r6(v) }, 'Typed a sill')); }
@@ -246,11 +247,16 @@ export function openElevation(app, wallId, sel = null) {
     const o = cur(), P = $('evP'); if (!o) { P.innerHTML = `<span class="mut">Drag on the wall to draw ${shape === 'arch' ? 'an arch' : 'a rectangle'}. Start at the floor for a doorway. Click one to change it. Alt: no rounding to the inch.</span>`; return; }
     const r = rowOf(o), R = radiusOf(o), f = (k, t, v) => `<label>${t}<input data-f="${k}" type="text" value="${fmtIn(v)}" title="${M(v)}"></label>`;
     P.innerHTML = `<b>${nameOf(o)}</b>${f('width', 'Width', widthIn(o))}${f('sill', 'Sill', o.sill)}${f('head', shaped(o) ? 'Crown' : 'Head', o.head)}${f('rise', 'Rise', riseOf(o))}${shaped(o) ? `<span class="mut">spring ${fmtIn(springOf(o))}${R ? ` · radius ${fmtIn(R)}` : ''}</span>` : ''}
-      <button id="evSemi" title="Make the rise half the width">Semicircle</button>${r ? `<label class="ck"><input type="checkbox" id="evOnly" ${only ? 'checked' : ''}>Only this one</label>${r.own?.[o.i] ? '<button id="evSame" title="Give up what this one has of its own">Like the others</button>' : ''}<button id="evFreeRow" title="Keep the openings, forget the rule">Let the row go</button>` : ''}<button id="evDel">${r && !only ? 'Delete the row' : 'Delete'}</button>`;
+      <button id="evSemi" title="Make the rise half the width">Semicircle</button>${r ? `<label class="ck"><input type="checkbox" id="evOnly" ${only ? 'checked' : ''}>Only this one</label>${r.own?.[o.i] ? '<button id="evSame" title="Give up what this one has of its own">Like the others</button>' : ''}<button id="evFreeRow" title="Keep the openings, forget the rule">Let the row go</button>` : ''}${o.sill <= 0.05 && o.fill !== 'none' ? (o.door ? `${f('dw', 'Door', (doorIn(o) || o.door).width * CELL_IN)}${f('dh', 'high', (doorIn(o) || o.door).head)}<button id="evSwing" title="Which way it opens">Opens ${o.door.swing === outside() ? 'out' : 'in'}</button><button id="evNoDoor">Take the door out</button>` : '<button id="evDoor" title="Put a door in the middle of this one, with glass around it">Make it an entrance</button>') : ''}<button id="evDel">${r && !only ? 'Delete the row' : 'Delete'}</button>`;
     P.querySelectorAll('[data-f]').forEach((i) => { i.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') i.blur(); if (e.key === 'Escape') { i.value = i.defaultValue; i.blur(); } }; i.onchange = () => { exact(i.dataset.f, i.value); refresh(); }; });
     $('evSemi').onclick = () => { const h = widthIn(o) / 2, H = mostH(), sp = Math.max(o.sill, Math.min(springOf(o), H - h)); if (sp + h > H + 1e-6) return app.toast('The wall is too low for a semicircle this wide'); keep(change(o, { head: r6(sp + h), shape: { k: 'arch', rise: r6(h) } }, 'Made it a semicircle')); refresh(); };
     if (r) { $('evOnly').onchange = (e) => { only = e.target.checked; refresh(); }; $('evFreeRow').onclick = () => { keep({ t: 'delRow', id: r.id, keep: true }); refresh(); };
       if ($('evSame')) $('evSame').onclick = () => { const own = { ...r.own }; delete own[o.i]; keep({ t: 'setRow', id: r.id, set: { own }, label: 'Made one like the others again' }); refresh(); }; }
+    // a door goes in the one that is picked, not in the whole row
+    const door = (d, label) => { keep({ t: 'setWin', id: o.id, set: { door: d }, label }); refresh(); };
+    if ($('evDoor')) $('evDoor').onclick = () => { const d = { width: r6(Math.min(12, o.width - 2 * FRAME)), head: 96, swing: outside() }; const q = doorIn({ ...o, door: d }); if (q) d.head = r6(q.head); if (!q) return app.toast('Too small for a door'); door(d, 'Made an entrance'); };
+    if ($('evSwing')) $('evSwing').onclick = () => door({ ...o.door, swing: -o.door.swing }, 'Turned a door');
+    if ($('evNoDoor')) $('evNoDoor').onclick = () => door(null, 'Took a door out');
     $('evDel').onclick = () => { const op = r && !only ? { t: 'delRow', id: r.id } : { t: 'delWin', id: o.id }; app.select(null, true); keep(op); refresh(); };
   }
   const look = () => { const F = frame(wall()), m = F.at(F.L / 2); app.face(centerline(wall()), m.n.map((v) => (flip ? -v : v)), reachH() / 12); };
