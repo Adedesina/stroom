@@ -662,6 +662,8 @@ function travelInto(a) {
 }
 // a new wall from a to b: straight, or (arc tool) an arc that leaves a tangent to whatever it continues from
 function newWallOp(id, a, b, arc, into) {
+  // a wall meant to be square is exactly square: a typed angle or a snap can leave one end a millionth of a cell off the other
+  if (!arc) for (const k of [0, 1]) if (Math.abs(a[k] - b[k]) < 1e-4) { const on = Math.abs(a[k] - Math.round(a[k])) < 1e-4 ? Math.round(a[k]) : a[k]; a = [...a]; b = [...b]; a[k] = b[k] = on; }
   const op = { t: 'addWall', id, x1: a[0], y1: a[1], x2: b[0], y2: b[1], ...WALL_KINDS[ui.wallKind || 'wall'].set, ...drawThick() };
   if (!arc) return { op, tangent: false };
   const L = dist(a, b), k = into ? tangentBulge(a, b, into) : null;

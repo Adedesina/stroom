@@ -11,6 +11,7 @@
 - Where there is no public lot line, a building on the map that stands in the same place as yours is now only a dashed outline on the ground, and the panel names it. It used to stand in 3D, right through your building.
 - The elevation says how far up each floor and wall top is, beside the drawing.
 - Arches can be fitted between the columns: one, two or three in every space, offered beside the even arrangements. Move a column and they follow. An arch you changed by itself keeps its change when a column comes or goes. A space too narrow is left empty, and the editor says so.
+- A wall drawn square by a typed angle is now exactly square, to the last digit.
 - Any glazed arch or rectangle that stands on the floor can be made an entrance: a door in the middle with glass around it. Set its size and which way it opens. Rooms count it as a way in. The door itself is not in the IFC file yet, and the export says so.
 - Where a tall glazed arch passes a floor, that floor stops at the glass.
 - Columns drawn beside a wall, or half in it, now count as being in an opening's way. Before, only walls that ended in it did.

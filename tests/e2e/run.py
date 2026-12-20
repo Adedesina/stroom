@@ -2326,6 +2326,16 @@ def el17(app):
     return ok, f'doors in {len(D)} of 6 arches; ways in and rooms shut off: {w0}, {w1}, taken out {w2}; wall the same {abs(a1 - a0) < 1e-9}; opens out {out}, turned {inn}; typed {d}; 20 ft refused {same}; undo {back}, reopened {kept}', shot
 
 
+
+@test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')
+def el18(app):
+    app.reset([{'t': 'addWall', 'id': 'top', 'x1': 20, 'y1': 20, 'x2': 80, 'y2': 20, 'thick': 8}], scale=12, ox=250, oy=100); out = []
+    for x, a, n in ((38, 270, "10'"), (50.3333337, 270, "10'"), (60, 90, "6'")):
+        app.key('w'); app.click(x, 20); app.p.keyboard.type(f'{n}<{a}'); app.key('Enter'); app.key('Escape'); app.key('Escape'); app.p.wait_for_timeout(450)
+    W = [w for w in app.state()['walls'].values() if w['id'] != 'top']; off = [w['x1'] - w['x2'] for w in W]
+    return len(W) == 3 and not any(off), f'{len(W)} walls; one end off the other, cells: {off}', app.shot('EL18_square')
+
+
 def main():
     want = sys.argv[1:]
     port = free_port()
