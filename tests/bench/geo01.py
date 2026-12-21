@@ -1,8 +1,10 @@
 """GEO-01: general shapes, proved on shapes that have nothing to do with each other. Real mouse and keyboard only, from an empty drawing.
-  OUT=folder python tests/bench/geo01.py bay|round|edge
+  OUT=folder python tests/bench/geo01.py bay|round|shop|edge
 bay    the photographed bay, three times along a front: glass set back in a deep wall, a larger outline on its face, a framed entrance, a solid that spreads out on
        every pier up to a ledge. Sizes are ESTIMATES scaled from the picture, with a door taken as 8'-6" high.
 round  a window in a curved wall, its outer outline a triangle and not centred, and a bracket under it: another shape, another number of corners.
+shop   a flat-headed storefront splayed by a different amount on each side, and a column that tapers upward, on a wall that faces another way, so that the app's own
+       section goes through it.
 edge   what must be refused, and what must survive: a flare into its neighbour, past the wall end, an outline that crosses itself, a wall made thinner.
 Then on the same drawing: a later edit, a cancelled one, all undone, all redone, saved and opened again, exported to IFC."""
 import json, math, os, signal, sys, time
@@ -110,5 +112,16 @@ def edge(app, u, line, level, elev, draw, pen, size, of, pic, at, close, toast, 
     no('l', "6'", 'beside it', 'a flare into the opening beside it is refused, with the reason'); no('r', "20'", 'end of the wall', 'a flare past the end of the wall is refused'); no('d', "3'", 'thick', 'an outline deeper than the wall is refused'); otype(app, 'l', "2'"); otype(app, 'b', "1'"); did('an outline that goes below the floor is cut off there', u.evaluate('__rg.A.wins.every(w => w.valid && (!w.form || w.form.ok))'))
     c = pen('glass', [(60, 30), (74, 30), (74, 90), (67, 50), (60, 90)]); did('an outline with a notch is drawn', c); t = whole(app); press(app, 'edit') if u.locator('[data-b=edit]').count() else None; evdrag(app, at(67, 50), at(67, 20)); did('pulling the notch through the bottom edge is refused', whole(app) == t and 'cross' in toast(), said=toast()); u.click('#evX')
     app.key('Escape'); app.click(26, 60); typed(app, '#wT', '6'); q = u.evaluate("__rg.A.wins.map(w => [w.valid, w.form?.ok, w.form?.why])"); did('the wall made 6 in thick: nothing is lost or wrong without a word', all(x[1] in (True, None) or x[2] for x in q), openings=q, marks=u.evaluate("__rg.A.checks.filter(c => c.kind === 'geometry').map(c => c.msg)")); app.key('Meta+z'); pic('3d', 0, 0, 3)
-RUN = {'bay': bay, 'round': round_, 'edge': edge}
+def shop(app, u, line, level, elev, draw, pen, size, of, pic, at, close, did=did, **_):
+    f = line(40, 80, "30'<90", 24); s = [line(40, 80, "20'<0", 12), line(80, 80, "30'<90", 12), line(40, 20, "20'<0", 12)]; did('four walls, the shopfront on the left side, 2 ft deep', f and all(s)); level("15'"); app.key('v')
+    elev(f, 40, 50); g = draw('rect', 'glass', (20, 0), (40, 120)); size(width="12'", head="10'"); u.click('#evMore'); otype(app, 'at', '18"'); press(app, 'more'); [otype(app, k, v) for k, v in (('l', "2'"), ('r', '6"'), ('t', '1\'6'))]; e = of(g)['outs'][0]; did('glass 18 in back; the outline on the face 2 ft wider one side, 6 in the other, 1\'-6" higher', [e['l'], e['r'], e['t']] == [24, 6, 18], out=e)
+    app.key('Escape'); press(app, 'frame'); [otype(app, k, v) for k, v in (('edge', '2"'), ('bar', '2"'))]
+    for x in ("-2'", "2'"): press(app, 'post'); otype(app, 'bu', x)
+    app.key('Escape'); app.key('Escape'); c = pen('solid', [(48, 0), (54, 0), (53, 160), (49, 160)]); press(app, f"face:{of(c)['outs'][0]['id']}"); otype(app, 'd', '18"'); otype(app, 't', '-5\''); did('a column on the wall: narrower as it rises, and no longer 18 in deep above', c and of(c)['outs'][0]['t'] == -60, out=of(c)['outs'][0]); u.screenshot(path=str(OUT / 'shop-elevation.png')); close(); u.screenshot(path=str(OUT / 'shop-plan.png')); pic('3d', 0, 0, 3); t = whole(app)
+    # by hand: the opening between its two outlines at any depth is a rectangle whose sides move evenly
+    q = u.evaluate("""async i => { const F = await import('/src/form.js'), L = await import('/src/loft.js'), g = __rg.A.wins.find(w => w.id === i), o = g.form.o, T = g.form.T, m = F.wallRound(o, T, 168, []), [a, b] = F.spanOf(o, T), solid = L.volume(m); return [solid, (b - a) * 168 * T]; }""", g); sl = sum((144 + 30 * (1 - (d + .5) / 1800)) * (120 + 18 * (1 - (d + .5) / 1800)) * .01 for d in range(1800)) + 144 * 120 * 6; did('the cut as worked out by hand', abs(q[1] - q[0] - sl) < 1, app=q[1] - q[0], hand=sl)
+    elev(f, 40, 24); tap(app, *at(of(g)['s'] + 3, 60)); size(head="9'"); did('later edit: glass made lower; the outline on the face follows', of(g)['head'] == 108 and of(g)['outs'][0]['t'] == 18); app.key('Meta+z'); did('taken back', whole(app) == t)
+    close(); app.key('Escape'); u.click('#bSheet'); u.wait_for_timeout(700); u.locator('button', has_text='Style').first.click(); u.locator('#stSecOn').check(); u.wait_for_timeout(400); u.locator('button', has_text='Style').first.click(); u.wait_for_timeout(700); u.screenshot(path=str(OUT / 'shop-section.png')); u.click('#bSheet'); u.wait_for_timeout(300)
+
+RUN = {'shop': shop, 'bay': bay, 'round': round_, 'edge': edge}
 main()

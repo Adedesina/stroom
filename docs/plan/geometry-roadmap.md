@@ -106,7 +106,7 @@ A shape says what it is (pier, reveal, ledge) and what it is made of. That goes 
 | 1 Outlines | Done for openings, for further outlines in the wall's depth, and for solids on a wall. **Not yet:** slab edges, pier sections, outlines saved by name |
 | 2 Links | In part: every further outline, the glass depth and the frame follow the opening; a row keeps all of it. **Not yet:** links between separate objects |
 | 3 Framing | Edge, posts and rails anywhere, a pair of doors. **Not yet:** bent or slanting bars, a different infill for each pane |
-| 4 Solids | A cut or a solid between any outlines at any depths, in straight and curved walls. **Not yet:** along a path (sweep), a solid with no wall, a solid that runs round a corner of the building |
+| 4 Solids | A cut or a solid between any outlines at any depths, in straight and curved walls. The same tool made the photographed bay, a splayed storefront and a tapering column (`tests/bench/geo01.py bay`, `shop`). Between outlines the surface is straight, so a curved fan needs several. **Not yet:** a smooth curve between outlines, along a path (sweep), a solid with no wall, a solid that runs round a corner of the building |
 | 5 Cutting and joining | **Not started.** Flares that run into each other are refused, and an opening does not cut a solid. Needs the 3D library |
 | 6 Softened edges | **Not started.** In the flat outline: any bend |
 | 7 Identity, BIM | Shapes go to IFC as they are. **Not yet:** material, colour, a class for a solid (it is a generic element) |

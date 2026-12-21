@@ -432,7 +432,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // section A-A: cut at a line across the plan, drawn above the plan on the same scale (poché where cut, depth-faded beyond)
-  if (SH && ui.section) drawSection(g, A, ui.look, X, Y, S, (ui.secPct / 100) * A.H + (A.oy || 0), W);
+  if (SH && ui.section) drawSection(g, A, ui.look, X, Y, S, (ui.secPct / 100) * A.H + (A.oy || 0), W, s.clearH ?? null);
 
   // drawing preview
   if (ui.draft) {
@@ -591,9 +591,9 @@ function upThrough(m, x, y) {
 }
 // Section drawn from the real wall solids: each 0.25-cell column of the plan is scanned for the walls it crosses.
 // Where the cut line passes through a solid it is filled ink (poché); solids beyond are pale and fade with distance.
-function drawSection(g, A, L, X, Y, S, c, W) {
+function drawSection(g, A, L, X, Y, S, c, W, clearIn = null) {      // clearIn: up to the slab above, as 3D and IFC take it
   const P = SHEET, ox = A.ox || 0, oy = A.oy || 0, base = Y(oy) - 3 * S, hy = (ft) => base - (ft / 0.5) * S;
-  const prisms = boxes(wallPrisms(A.geo, false)), items = [], dx = 0.25, near = [];
+  const prisms = boxes(wallPrisms(A.geo, false, clearIn)), items = [], dx = 0.25, near = [];
   const whole = [...new Set(prisms.map((p) => p.whole).filter(Boolean))].map((p) => ({ ...p, box: [Math.min(...p.mesh.v.map((q) => q[0])), Math.max(...p.mesh.v.map((q) => q[0]))] }));
   let top = 0, x0 = 1e9, x1 = -1e9;
   for (const rm of A.rooms) { x0 = Math.min(x0, rm.minI + ox); x1 = Math.max(x1, rm.maxI + 1 + ox); }

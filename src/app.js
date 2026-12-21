@@ -616,16 +616,18 @@ function planBox() {
   for (const f of A ? A.furn : []) { at(f.fp.x, f.fp.y); at(f.fp.x + f.fp.w, f.fp.y + f.fp.h); }
   return x0 === Infinity ? null : [x0, y0, x1, y1];
 }
+// how far above the drawing area the section on the sheet reaches, in cells: 3 of gap, the walls it cuts, its title (see drawSection)
+const secRoom = () => (ui.sheet && ui.section ? Math.max(24, Math.max(state.clearH, ...Object.values(state.walls).map((w) => w.height || 0)) / 6 + 9) : 0);
 function fit() {
   if (state.shell.open) {      // a real site: frame what is drawn, else the lot, else a 32 ft square around the origin
     const B = planBox();
-    if (B) { const m = Math.max(16, (B[2] - B[0]) * 0.15); fitBox(B[0] - m, B[1] - m, B[2] + m, B[3] + m); return; }
+    if (B) { const m = Math.max(16, (B[2] - B[0]) * 0.15); fitBox(B[0] - m, Math.min(B[1] - m, secRoom() ? (A.oy || 0) - secRoom() : Infinity), B[2] + m, B[3] + m); return; }
     if (ui.siteGeo) { fitSite(); return; }
     fitBox(-32, -32, 32, 32); return;
   }
   // fit into the open area between the floating panels (tool rail left, inspector right, bars top and bottom)
   const css = getComputedStyle(document.documentElement), L = parseFloat(css.getPropertyValue('--L')) + 28 + 56, R = parseFloat(css.getPropertyValue('--R')) + 28;
-  const extra = ui.sheet && ui.section ? 24 : 0;
+  const extra = secRoom();
   const top = Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot = 76, pad = 24, W = state.shell.w + 20, H = state.shell.h + 8 + extra;
   const aw = cv.clientWidth - L - R - pad * 2, ah = cv.clientHeight - top - bot - pad * 2;
   view.scale = Math.max(4, Math.min(aw / W, ah / H));

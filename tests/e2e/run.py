@@ -2721,6 +2721,19 @@ def ge04(app):
     return ok, f'ledge {q[1]:.0f} cubic in, by hand {hand:.0f}; closed {q[0]}, cuts nothing {q[2] == 0}; flare past the end refused {kept}: "{say}"', shot
 
 
+@test('GE06', 'The section of a tall storey is on the screen', 'On the presentation sheet the title above the section is below the top bar and the heading of the sheet, for a low wall, a 19 ft storey and a wall with its own height; the wall it cuts is solid up to the slab')
+def ge06(app):
+    app.reset(thick(h=None), scale=6, ox=300, oy=200); r = []
+    for tall in (False, True, 'own'):
+        if tall == True: high(app)
+        if tall == 'own': app.reset(thick(), scale=6, ox=300, oy=200)
+        app.p.click('#bSheet'); app.p.evaluate("document.querySelector('#stSecOn').checked = true; document.querySelector('#stSecOn').onchange({ target: { checked: true } })"); app.p.wait_for_timeout(300)
+        r.append(app.ev("""(() => { const P = CanvasRenderingContext2D.prototype, f = P.fillText; let y = null; P.fillText = function (t, a, b) { if (/^SECTION/.test(t)) { const m = this.getTransform(); y = (m.b * a + m.d * b + m.f) * this.canvas.clientHeight / this.canvas.height; } return f.apply(this, arguments); };
+          document.querySelector('#stSec').oninput({ target: { value: 50 } }); return new Promise(k => setTimeout(() => { P.fillText = f; const v = __rg.view, A = __rg.A, c = document.querySelector('canvas'), q = c.height / c.clientHeight, w = Object.values(__rg.state.walls).reduce((m, z) => Math.min(m, z.x1), 1e9), d = c.getContext('2d').getImageData((v.ox + w * v.scale) * q, (v.oy + (A.oy - 3 - (__rg.state.clearH - 12) / 6) * v.scale) * q, 1, 1).data; k([y, document.querySelector('#bUndo, #undo, [title^=Undo]').getBoundingClientRect().bottom, __rg.state.clearH, d[0] + d[1] + d[2]]); }, 300)); })()""")); shot = app.shot('GE06_section')
+        app.p.evaluate("document.querySelector('#stSecOn').onchange({ target: { checked: false } })"); app.p.click('#bSheet')
+    return all(q[0] is not None and q[0] > q[1] + 40 and q[3] < 260 for q in r), f'title at, bar ends at, storey clear height, brightness of the cut wall 1 ft under the slab: {r}', shot
+
+
 @test('GE05', 'Drawn clockwise, and a flare in a curved wall', 'An outline drawn clockwise is taken as it is; a flare in a curved wall is one closed piece without slivers, and its volume is that of the wall less the cut')
 def ge05(app):
     app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=free]')
