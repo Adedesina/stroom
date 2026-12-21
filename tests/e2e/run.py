@@ -2734,6 +2734,63 @@ def ge06(app):
     return all(q[0] is not None and q[0] > q[1] + 40 and q[3] < 260 for q in r), f'title at, bar ends at, storey clear height, brightness of the cut wall 1 ft under the slab: {r}', shot
 
 
+@test('GE07', 'Two flares that run into each other', 'Two openings of different height, their outlines on the face widened until they overlap: both stay, every piece is closed, the wall is less by what the two cuts take together; one that would reach the glass beside it is refused; taken apart again')
+def ge07(app):
+    app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-sh=rect]')
+    for a, b, h in ((30, 44, 120), (52, 70, 90)):
+        evdrag(app, evat(app, a, 0), evat(app, b, h)); app.p.click('#evMore') if app.p.locator('#evMore').count() else None; otype(app, 'at', '48"'); press(app, 'more')
+        if wins(app)[-1]['outs'][0]['d'] != 0: otype(app, 'd', '0"')
+        otype(app, 't', '24"'); otype(app, 'r' if a == 30 else 'l', '36"'); app.key('Escape'); app.key('Escape'); app.p.click('[data-sh=rect]')
+    Q = sorted(wins(app), key=lambda q: q['s']); VOL = """(async () => { const L = await import('/src/loft.js'), P = await import('/src/prisms.js'), W = await import('/src/walls.js'); let v = 0, open = 0; for (const p of P.wallPrisms({ ...__rg.A.geo, solids: [] }, false, __rg.state.clearH)) { if (p.id !== 'w' || !['wall', 'head', 'sill'].includes(p.part)) continue; if (p.mesh) { if (!L.closed(p.mesh)) open++; v += L.volume(p.mesh) * 432; } else v += p.rings.reduce((s, r) => s + W.ringArea(r), 0) * 36 * (p.y1 - p.y0) * 12; } return [v, open, __rg.A.wins.map(w => [w.form?.ok, w.form?.why, w.form?.o.near?.length || 0]), __rg.A.checks?.filter?.(c => /clash|form/.test(c.key)).length]; })()"""
+    def hand(Q, n=4000):      # what the two cuts take together: at every depth two rectangles on the floor, less what they share
+        t = 0
+        for i in range(n):
+            k = 1 - (i + .5) / n; R = [(q['s'] * 6 - q['outs'][0]['l'] * k, (q['s'] + q['width']) * 6 + q['outs'][0]['r'] * k, q['head'] + q['outs'][0]['t'] * k) for q in Q]
+            t += sum((b - a) * h for a, b, h in R) - max(0, min(R[0][1], R[1][1]) - max(R[0][0], R[1][0])) * min(R[0][2], R[1][2])
+        return t * 48 / n
+    full = 120 * 6 * 48 * 228; v = app.ev(VOL); got = None; shot = app.shot('GE07_meet'); t = whole(app)
+    tap(app, *evat(app, Q[0]['s'] + 3, 60)); press(app, f"face:{Q[0]['outs'][0]['id']}"); otype(app, 'r', "5'"); say = app.p.inner_text('#toast'); kept = whole(app) == t
+    otype(app, 'r', '2"'); one = app.ev(VOL); q1 = sorted(wins(app), key=lambda q: q['s']); app.p.click('#evX'); app.p.click('#b3d'); app.p.wait_for_timeout(700)
+    a, b = v[0], one[0]; d = (a - b, hand(q1) - hand(Q))
+    ok = v[1] == 0 and all(q[0] and q[2] == 1 for q in v[2]) and one[1] == 0 and abs(d[0] - d[1]) < 5 and kept and 'beside it' in say
+    return ok, f'{v}; less overlap {one}; what narrowing one gives back {d[0]:.1f}, by hand {d[1]:.1f} cubic in; wall {a:.0f}, by hand {full - hand(Q):.0f}; refused {kept} "{say}"', shot
+
+
+def toast_(app): return app.p.inner_text('#toast')
+BODY = """(async () => { const L = await import('/src/loft.js'); return __rg.A.solids.map(g => ({ id: g.id, ok: g.valid, why: g.form.why, vol: g.body ? L.volume(g.body) : 0, closed: !!g.body && L.closed(g.body), foot: g.foot.length })); })()"""
+
+
+@test('GE08', 'Openings cut a solid', 'A ledge drawn across a window is whole; with "Openings cut it" the window goes through it, volume as by hand; it follows when the window is made wider; undone, it is whole again')
+def ge08(app):
+    app.reset(thick(12), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 40, 0), evat(app, 50, 90)); w = wins(app)[0]['id']; app.key('Escape')
+    app.p.click('[data-fi=solid]'); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 30, 60), evat(app, 70, 100)); o = next(q for q in wins(app) if q.get('fill') == 'solid'); a = app.ev(BODY)[0]; t = whole(app); press(app, 'through'); b = app.ev(BODY)[0]; shot = app.shot('GE08_through')
+    full = o['width'] * 6 * (o['head'] - o['sill']) * 12; cut = lambda W: W * 6 * (90 - o['sill']) * 12
+    app.key('Escape'); tap(app, *evat(app, 45, 30)); typed(app, '[data-f=width]', "8'"); c = app.ev(BODY)[0]; app.key('Meta+z'); app.key('Meta+z'); d = app.ev(BODY)[0]; same = whole(app) == t
+    ok = all(q['closed'] and q['ok'] for q in (a, b, c, d)) and abs(a['vol'] - full) < 1 and abs(b['vol'] - full + cut(10)) < 1 and abs(c['vol'] - full + cut(16)) < 1 and same and abs(d['vol'] - full) < 1
+    return ok, f"whole {a['vol']:.0f} by hand {full:.0f}; cut {b['vol']:.0f} by hand {full - cut(10):.0f}; window 8 ft {c['vol']:.0f} by hand {full - cut(16):.0f}; undone the same {same}", shot
+
+
+@test('GE09', 'A solid goes round a corner', 'A ledge past the end of its wall is refused, and with "Round the corner" goes on along the next wall with a mitre: volume as by hand outside and inside the corner, also when it widens on the way out; a free end is still refused')
+def ge09(app):
+    app.reset(thick(12), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 100, 100), evat(app, 118, 140)); o = wins(app)[0]; t = whole(app); typed(app, '[data-f=width]', "18'"); r = toast_(app); no = whole(app) == t and 'past the end' in r
+    press(app, 'round'); typed(app, '[data-f=width]', "18'"); o = wins(app)[0]; h = o['head'] - o['sill']; a = app.ev(BODY)[0]; W = o['width'] * 6; out = [W * 12 * h + s * 144 * h for s in (1, -1)]; shot = app.shot('GE09_corner')
+    press(app, 'side'); b = app.ev(BODY)[0]; press(app, 'side'); press(app, f"face:{o['outs'][0]['id']}"); otype(app, 't', '12"'); c = app.ev(BODY)[0]; app.p.click('#evX'); app.p.click('#b3d'); app.p.wait_for_timeout(700); shot = app.shot('GE09_corner')
+    free = app.ev("(async () => { const O = await import('/src/openings.js'), s = structuredClone(__rg.state); for (const k in s.walls) if (k !== 'w') delete s.walls[k]; return O.openingGeom(s, Object.values(s.wins)[0], 'window').form.why; })()")
+    area = lambda n=2000: sum((W + 2 * (i + .5) / n * 12 * sg) * (h + (i + .5) / n * 12) * 12 / n for i in range(n)); sg = 1 if abs(a['vol'] - out[0]) < 1 else -1; want = area()
+    ok = no and 'no wall joins' in free and all(q['ok'] and q['closed'] for q in (a, b, c)) and sorted(round(q['vol']) for q in (a, b)) == sorted(round(v) for v in out) and abs(c['vol'] - want) < 1
+    return ok, f"without it refused {no}: {r!r}; {a['vol']:.0f} and {b['vol']:.0f}, by hand {out[0]:.0f} outside, {out[1]:.0f} inside; widening {c['vol']:.0f} by hand {want:.0f}; a free end: {free!r}; {a['why']} {b['why']} {c['why']}", shot
+
+
+@test('GE10', 'Without the library for joining solids', 'If its file cannot be loaded Stroom still opens, draws and undoes; what needs it is refused with a reason and nothing is lost')
+def ge10(app):
+    app.p.route('**/manifold.wasm', lambda r: r.abort())
+    try:
+        app.reset(thick(12), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 100, 100), evat(app, 118, 140)); a = app.ev(BODY)[0]; t = whole(app); press(app, 'round'); r = toast_(app); same = whole(app) == t; app.key('Meta+z'); n = len(wins(app)); ready = app.ev("(async () => (await import('/src/csg.js')).READY)()"); shot = app.shot('GE10_without')
+    finally: app.p.unroute('**/manifold.wasm')
+    app.reset(thick(12), scale=6, ox=300, oy=200); back = app.ev("(async () => (await import('/src/csg.js')).READY)()")
+    return ready is False and a['ok'] and a['closed'] and same and n == 0 and 'joined or cut' in r and back is True, f'loaded {ready}, a plain solid is made {a["ok"]}, refused: "{r}", nothing changed {same}, undo {n == 0}; loaded again after {back}', shot
+
+
 @test('GE05', 'Drawn clockwise, and a flare in a curved wall', 'An outline drawn clockwise is taken as it is; a flare in a curved wall is one closed piece without slivers, and its volume is that of the wall less the cut')
 def ge05(app):
     app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=free]')

@@ -136,7 +136,7 @@ function raysFor(solids, roomOf, size) {
   rayBooks.unshift(book); rayBooks.length = Math.min(rayBooks.length, 3); return book.rays;
 }
 // ---------- main ----------
-const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
+const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o.base ? { ...o, mates: list } : o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
 export function analyze(s, opts = {}) {
   const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
   const vE = new Uint8Array((W + 1) * H), hE = new Uint8Array((H + 1) * W);

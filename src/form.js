@@ -6,17 +6,22 @@
 //          opening's own outline it goes on the left, right, bottom and top, so it follows when the opening changes. shape: an outline of its own
 //   frame  what divides it: { edge, bar, depth, posts: [{ id, u, z0?, z1? }], rails: [{ id, z, u0?, u1? }] }, all inches. u from the opening's
 //          middle, z above the floor. z0, z1, u0, u1: where a bar starts and stops, if it does not run all the way
+//   through  a solid only: the openings of the wall it stands on are cut through it as well
+//   round    a solid only: what goes past the end of the wall goes on round the corner, on the wall that joins there
 //   fill   'glass', 'none' (a hole) or 'solid': a body that stands on a face of the wall, side 1 or -1. Then d is how far out from that face
 // The first face is the one on the left, walking along the wall from its start.
 import { outline, facets, riseOf, shaped, widthIn, asShape } from './profile.js';
 import { loft, solidOf, cutBlock, split, mapped, clipMesh, plate, boxIn, areaOf, inset } from './loft.js';
+import { minus, joined, trimmed, READY } from './csg.js';
 import { CELL_IN, difference, intersect, ringArea } from './walls.js';
 
+export const JOINS = READY;      // solids can be joined and cut (csg.js)
 export const isSolid = (o) => o?.fill === 'solid';
-export const EXTRA = ['deep', 'outs', 'frame', 'side'];      // what an opening may have besides size, shape and fill
+export const EXTRA = ['deep', 'outs', 'frame', 'side', 'through', 'round'];      // what an opening may have besides size, shape and fill
 export const glassAt = (o, T) => Math.max(0, Math.min(T, o.deep ?? T / 2));
 export const formed = (o) => isSolid(o) || !!o.outs?.length;
-const memo = new Map(), kept = (key, make) => { let v = memo.get(key); if (v === undefined) { v = make(); if (memo.size > 600) for (const k of [...memo.keys()].slice(0, 200)) memo.delete(k); memo.set(key, v); } return v; };      // equal bays share one shape
+const memo = new Map();
+export const kept = (key, make) => { let v = memo.get(key); if (v === undefined) { v = make(); if (memo.size > 600) for (const k of [...memo.keys()].slice(0, 200)) memo.delete(k); memo.set(key, v); } return v; };      // equal bays share one shape
 const recipe = (o, T) => JSON.stringify([o.width, o.sill, o.head, o.shape, o.outs, o.deep, o.fill, o.lift, T]);
 
 // One of the other outlines, as corners measured from the opening's own start
@@ -41,12 +46,41 @@ export function formOf(o, T) {
 const lower = (m, by) => ({ v: m.v.map(([u, d, z]) => [u, d, z - by]), t: m.t });
 const PAD = 1;      // inches of plain wall beside it, so that its own edges are never the joint with the next piece of wall
 // The wall left round it, up to height H: a mesh in [u, d, z], inches. more: places along it to bend at (a curved wall)
+// o.near: openings beside it whose cuts run into its own: [{ o, du }], du inches further along. Each keeps its own piece of wall, up to a line between them, and all
+// the cuts are taken out of every piece, so the ridge where two flares meet falls where the surfaces cross
 export function wallRound(o, T, H, more = [], span = null) {
-  return kept(`w${recipe(o, T)}|${H}|${more.join()}|${span || o.pad}`, () => { const f = formOf(o, T), up = o.lift || 0; if (f.say) return f; const [u0, u1] = span || spanOf(o, T), q = cutBlock(f.L, { u0, u1, z0: up, z1: up + H, T }); if (q.say) return q; const m = up ? lower(q, up) : q; return split(m, 0, more.filter((u) => u > u0 && u < u1)); });
+  const near = o.near || [];
+  return kept(`w${recipe(o, T)}|${H}|${more.join()}|${span || o.pad}|${near.map((n) => `${n.du}${recipe(n.o, T)}`).join('|')}`, () => { const f = formOf(o, T), up = o.lift || 0; if (f.say) return f; const [u0, u1] = span || spanOf(o, T), q = near.length ? among(o, near, T, u0, u1, H) : cutBlock(f.L, { u0, u1, z0: up, z1: up + H, T }); if (q.say) return q; const m = up && !near.length ? lower(q, up) : q; return split(m, 0, more.filter((u) => u > u0 && u < u1)); });
+}
+function among(o, near, T, u0, u1, H) {
+  const cuts = [{ o, du: 0 }, ...near].map((n) => { const c = cutSolid({ ...n.o, lift: o.lift }, T); return c.say ? c : { v: c.v.map(([u, d, z]) => [u + n.du, d, z]), t: c.t }; });
+  return cuts.find((c) => c.say) || minus(plate(strip(u0, u1, 0, H), [], 0, T), cuts);
 }
 // how much of the wall it takes, in inches from the opening's start
 export const spanOf = (o, T) => { const f = formOf(o, T); return [f.lo - (o.pad?.[0] ?? PAD), f.hi + (o.pad?.[1] ?? PAD)]; };
 export function bodyOf(o, more = []) { return kept(`b${recipe(o, 0)}|${more.join()}`, () => { const f = formOf(o, 0); if (f.say) return f; const m = solidOf(f.L); return m.say ? m : split(m, 0, more); }); }
+// A body folded at a corner: what is beyond u = U (on the side sg) goes on along the next wall. m: the tangent of half the turn, more than 0 at an outside corner.
+// The body keeps its section up to the mitre, from both sides. { near, past }: near in the first wall's own [u, d, z], past the same but counted along the second
+export function folded(b, U, sg, m) {
+  const A = clipMesh(b, 0, U, -sg), B = clipMesh(b, 0, U, sg); if (!A.mesh || !B.mesh) return { say: 'it could not be folded at the corner' }; if (!B.mesh.t.length) return { near: b, past: null };
+  const far = Math.max(...b.v.map((p) => p[1])) + 1, out = {}, big = A.loops.reduce((x, l) => (Math.abs(areaOf(l)) > Math.abs(areaOf(x)) ? l : x), A.loops[0] || []), rings = A.loops.map((l) => l.map(([d, z]) => [d, z])).map((l) => (areaOf(big) < 0 ? l.reverse() : l));
+  for (const [name, q, way] of [['near', A.mesh, 1], ['past', B.mesh, -1]]) {
+    let r = q; if (!q.t.length) { out[name] = null; continue; }
+    if (m > 1e-6) { const e = [U, U + sg * way * far * m].sort((x, y) => x - y), more = parts(rings).map((s) => plate(s.outer, s.holes, e[0], e[1])); if (more.some((p) => p.say)) return { say: 'it could not be folded at the corner' }; r = joined([q, ...more.map((p) => mapped(p, ([d, u, z]) => [u, d, z]))]); if (r.say) return r; }
+    if (Math.abs(m) > 1e-6) r = trimmed(r, [-sg * way, m, 0], -sg * way * U); if (r.say) return r; out[name] = r.t.length ? r : null;
+  }
+  return out;
+}
+// Where a flare runs into the ones beside it, for drawing it square on: null if it meets none. around(d): its outline at depth d without what lies in a neighbour's;
+// lines: the ridges, found on the wall that is left, as the edges that lie on both surfaces
+export function ridges({ o, T }) {
+  if (!o.near?.length) return null; const mine = formOf(o, T), them = o.near.map((n) => ({ L: formOf(n.o, T).L, du: n.du })), H = Math.max(mine.z1, ...o.near.map((n) => formOf(n.o, T).z1)) + 12;
+  const seg = (P) => P.map((p, i) => [p, P[(i + 1) % P.length]]), theirs = (n, d) => n.L.at(d).map(([u, z]) => [u + n.du, z]), inside = ([x, y], P) => seg(P).reduce((c, [a, b]) => ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0] ? !c : c), false);
+  const off = ([x, y], P) => Math.min(...seg(P).map(([a, b]) => { const u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(x - a[0] - u * t, y - a[1] - v * t); }));
+  const around = (d) => seg(mine.L.at(d)).flatMap(([a, b]) => { const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)), at = (i) => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]; return Array.from({ length: n }, (_, i) => [at(i), at(i + 1)]); }).filter(([a, b]) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return !them.some((n) => inside(m, theirs(n, d))); });
+  const lines = kept(`r${recipe(o, T)}|${o.pad}|${o.near.map((n) => n.du + recipe(n.o, T)).join()}`, () => { const w = wallRound(o, T, H); if (w.say) return []; const both = w.v.map(([u, d, z]) => off([u, z], mine.L.at(d)) < 0.05 && them.some((n) => off([u, z], theirs(n, d)) < 0.05)), got = new Map(); for (const t of w.t) for (let i = 0; i < 3; i++) { const a = t[i], b = t[(i + 1) % 3]; if (!both[a] || !both[b]) continue; const p = w.v[a], q = w.v[b], m = [0, 1, 2].map((k) => (p[k] + q[k]) / 2); if (off([m[0], m[2]], mine.L.at(m[1])) < 0.05 && them.some((n) => off([m[0], m[2]], theirs(n, m[1])) < 0.05)) got.set(a < b ? `${a},${b}` : `${b},${a}`, [[p[0], p[2]], [q[0], q[2]]]); } return [...got.values()]; });
+  return { around, lines };
+}
 // the cut as a solid of its own, a little longer than the wall is thick: what IFC takes out of the wall
 export function cutSolid(o, T, more = [], past = 0.6) { const f = formOf(o, T); if (f.say) return f; const m = solidOf(f.L, -past, T + past); return m.say ? m : split(o.lift ? lower(m, o.lift) : m, 0, more); }
 // one plain pane that fills the opening, at its depth
@@ -98,4 +132,4 @@ export function frameSolids(o, T, H, door = null, more = []) {
     return c.flatMap((q, i) => { const m = plate(q.outer, q.holes, a, b); return m.say ? [] : [{ id: i ? `${p.id}~${i + 1}` : p.id, kind: p.kind, mesh: split(up ? lower(m, up) : m, 0, more) }]; });
   }));
 }
-export { mapped, clipMesh };
+export { mapped, clipMesh, plate, split };

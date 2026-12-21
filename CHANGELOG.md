@@ -1,6 +1,9 @@
 # Changelog
 
 ## Not released yet · arches, drawn on the wall
+- Two flares can now run into each other. Each opening keeps its own size and depth, and the ridge falls where the two surfaces cross, in plan, elevation, 3D and IFC. A flare that would reach the glass beside it is still refused, with the reason.
+- A solid on a wall can be cut by the openings of that wall ("Openings cut it"). It follows when an opening moves or changes size.
+- A solid on a wall can go round a corner ("Round the corner"): what runs past the end of the wall goes on along the wall that joins there, with a mitre, at any angle, outside or inside the corner. Not yet on curved walls.
 - Fixed: on the presentation sheet, the section of a tall storey ran off the top of the screen. The view now leaves room for the full height of the walls. The section also drew walls 8 ft high whatever the storey; they now rise to the slab above, as in 3D and IFC, and the wall over a tall opening shows as cut.
 - Select a wall and press "Open its elevation" (or I) to see it square on. Drag on it to draw an arch or a rectangle. Pull the crown, the spring line, the sides and the sill, or double-click a size and type it.
 - After one opening is drawn, every even arrangement that fits the wall shows as a small picture with its gap. Point at one to try it on the building, or scroll to change the number, then click or press Enter to keep it. Esc leaves everything as it was.

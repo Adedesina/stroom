@@ -13,7 +13,7 @@ import { DOOR_H, shapedCut, wallPrisms, shapesOf } from './prisms.js';
 import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
-import { cutSolid, paneOf, frameSolids, bodyOf, spanOf, bends as bendsAt, inWall, onFace } from './form.js';
+import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
 
 const MM = 152.4, IN = 25.4, C64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
 const s_ = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -333,8 +333,8 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
 
   // ---- bodies on the faces of walls ----
   for (const g of plan.solids) {
-    const x = state.walls[g.wall], F = frame(x), o = g.form.o, key = `${lv}/solid/${g.id}`, f = place(wallF[g.wall], w(g.P[0]), wd(F.at(o.s).t), elev), b = bodyOf(o, bendsAt(F, o, Math.min(0, ...o.outs.map((e) => -e.l)), Math.max(widthIn(o), ...o.outs.map((e) => widthIn(o) + e.r))));
-    if (b.say) throw new Error(`Solid ${g.id}: ${b.say}`); const h = await std('IfcBuildingElementProxy', key, g.id, `Solid ${g.id}`, f, faceted(mesh([b], onFace(F, o, g.form.T), f, 0)), I.IfcBuildingElementProxyTypeEnum.ELEMENT); inStorey.push(h);
+    const x = state.walls[g.wall], F = frame(x), o = g.form.o, key = `${lv}/solid/${g.id}`, f = place(wallF[g.wall], w(g.P[0]), wd(F.at(o.s).t), elev);
+    const h = await std('IfcBuildingElementProxy', key, g.id, `Solid ${g.id}`, f, faceted(mesh([g.body], ([x, y, z]) => [x / CELL_IN, y / CELL_IN, z], f, 0)), I.IfcBuildingElementProxyTypeEnum.ELEMENT); inStorey.push(h);
     await facts(key, h, g.id, null, null, { HostWall: g.wall, Outlines: o.outs.length + 1 });
   }
 

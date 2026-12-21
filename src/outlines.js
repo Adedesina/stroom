@@ -3,7 +3,7 @@
 // It knows no kinds of thing: an outline is corners and bends, a shape is what lies between outlines (form.js), a frame is posts and rails. Everything it does
 // is an op tried and kept by elevation.js, and everything that can be dragged can be typed.
 import { outline, facets, asShape, editable, widthIn } from './profile.js';
-import { asEnd, endOutline, FRAME0, framed, glassAt, isSolid } from './form.js';
+import { asEnd, endOutline, ridges, FRAME0, framed, glassAt, isSolid, JOINS } from './form.js';
 import { doorIn } from './openings.js';
 import { CELL_IN } from './walls.js';
 import { fmtIn, parseLength } from './units.js';
@@ -34,9 +34,10 @@ export function outlineEditor(c) {
   const px = (o, [u, z]) => [c.X(o.s + u / CELL_IN), c.Z(z)], trace = (o, v) => { facets(v, 0.05).forEach((p, i) => { const q = px(o, p); c.g[i ? 'lineTo' : 'moveTo'](...q); }); c.g.closePath(); };
   const knob = (key, [x, y], cur, k) => { const g = c.g; c.hits().push({ key, x0: x - 8, x1: x + 8, y0: y - 8, y1: y + 8, at: [x, y], cur }); g.fillStyle = k.on ? '#1f6feb' : '#fff'; g.strokeStyle = '#1f6feb'; g.lineWidth = 1.6; g.beginPath(); if (k.round) g.arc(x, y, 4, 0, 7); else g.rect(x - 4.5, y - 4.5, 9, 9); g.fill(); g.stroke(); };
   // every opening's frame and other outlines, whether picked or not
-  function under(o) {
+  function under(o, form) {
     const g = c.g; if (o.frame && (o.fill || 'glass') === 'glass') { g.fillStyle = 'rgba(60,58,54,.8)'; for (const p of framed(o, doorIn(o))) if (p.kind !== 'pane') { const on = o.id === whose && bar && p.id.startsWith(`${bar.k.slice(0, -1)}:${bar.id}`); g.fillStyle = on ? '#1f6feb' : 'rgba(60,58,54,.8)'; g.beginPath(); for (const r of [p.outer, ...p.holes]) { r.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...px(o, q))); g.closePath(); } g.fill('evenodd'); } }
-    g.lineWidth = 1; g.strokeStyle = '#55564f'; for (const e of o.outs || []) { g.beginPath(); trace(o, endOutline(o, e)); g.stroke(); }
+    g.lineWidth = 1; g.strokeStyle = '#55564f'; const met = form?.ok ? ridges(form) : null; for (const e of o.outs || []) { g.beginPath(); if (!met) trace(o, endOutline(o, e)); else for (const [p, q] of met.around(e.d)) { g.moveTo(...px(o, p)); g.lineTo(...px(o, q)); } g.stroke(); }
+    if (met) { g.beginPath(); for (const [p, q] of met.lines) { g.moveTo(...px(o, p)); g.lineTo(...px(o, q)); } g.stroke(); }
   }
   // the picked one's handles. true: they stand in place of the usual ones
   function marks(o, dragging) {
@@ -76,7 +77,7 @@ export function outlineEditor(c) {
     own(o); if (pen) return `<span class="mut">Click corner after corner. Click the first one again, or Enter, to close it. Backspace takes the last one back. Esc stops. Alt: no rounding.</span>${b('close', 'Close it')}${b('stop', 'Stop')}`; if (!o) return '';
     const e = end(o), solid = isSolid(o), out = [`<span class="segs" role="group" aria-label="Which outline">${[{ id: 'own' }, ...(o.outs || [])].map((x, i) => b(`face:${x.id}`, x.id === 'own' ? (solid ? 'On the wall' : 'Opening') : `${solid ? 'Out' : 'At'} ${fmtIn(shown(o, x.d))}`, '', face === x.id)).join('')}</span>${b('more', '+ Outline', solid ? 'Another outline further out: the solid runs from one to the next' : 'Another outline at another depth: the cut runs from one to the next')}`];
     if (e) { const [l, r] = c.flip() ? ['r', 'l'] : ['l', 'r']; out.push(f('d', 'Depth', fmtIn(shown(o, e.d)), solid ? 'How far out from the wall' : 'From the face you look at'), f(l, 'Left', sgn(e[l]), 'How much further out than the opening. Minus: further in'), f(r, 'Right', sgn(e[r])), f('t', 'Higher', sgn(e.t)), f('b', 'Lower', sgn(e.b))); if (e.shape !== undefined) out.push(b('same', 'Same shape as the opening', 'Give up the outline of its own')); }
-    else if (!solid) out.push(f('at', 'Glass at', fmtIn(shown(o, glassAt(o, c.T()))), `From the face you look at. The wall is ${fmtIn(c.T())} thick`)); else out.push(b('side', 'Other face', 'Stand it on the other face of the wall'));
+    else if (!solid) out.push(f('at', 'Glass at', fmtIn(shown(o, glassAt(o, c.T()))), `From the face you look at. The wall is ${fmtIn(c.T())} thick`)); else out.push(b('side', 'Other face', 'Stand it on the other face of the wall'), b('through', 'Openings cut it', 'The openings of this wall go through it too, and it follows them', !!o.through), b('round', 'Round the corner', 'What goes past the end of this wall goes on along the wall that joins there', !!o.round));
     out.push(b('edit', 'Corners', 'Move, bend, add and remove its corners', edit)); if (e) out.push(b('less', 'Remove this outline'));
     if (edit && at != null) { const v = pts(o), q = v[at]; if (q) out.push(f('cx', 'Along', sgn(q.p[0]), 'From the opening’s start'), f('cz', 'Up', sgn(q.p[1]), 'Above the floor'), f('cs', 'Next edge bows', sgn(q.sag), 'How far the edge after this corner bows out. 0: straight'), b('cadd', '+ Corner', 'In the middle of the next edge'), b('cdel', 'Remove corner', 'Delete')); }
     if (!solid && o.fill !== 'none' && !e && !edit) { out.push('<i class="ev-sep"></i>'); if (!o.frame) out.push(b('frame', 'Frame', 'A frame round the glass, to divide with posts and rails')); else { out.push(f('edge', 'Frame', fmtIn(o.frame.edge)), f('bar', 'Bars', fmtIn(o.frame.bar)), f('depth', 'Deep', fmtIn(o.frame.depth)), b('post', '+ Post'), b('rail', '+ Rail')); const q = bar && bars(o);
@@ -91,6 +92,7 @@ export function outlineEditor(c) {
     if (x === 'more') { const T = c.T(), solid = isSolid(o), have = [solid ? 0 : glassAt(o, T), ...(o.outs || []).map((e) => e.d)], want = solid ? [Math.max(...have) + 12] : (c.flip() ? [T, 0] : [0, T]).concat(gap(have, 0, T)), d = want.find((q) => have.every((h) => Math.abs(h - q) > 0.5)); if (d == null) return c.toast('This wall is too thin for another outline'); const e = rid('e'), base = solid && o.outs?.length ? { ...o.outs[o.outs.length - 1] } : { l: 0, r: 0, b: 0, t: 0 }; if (c.keep(c.change(o, { outs: [...(o.outs || []), { ...base, id: e, d }] }, 'Added an outline'))) face = e; at = null; return c.refresh(); }
     if (x === 'less') { const rest = o.outs.filter((e) => e.id !== face); if (isSolid(o) && !rest.length) return c.toast('A solid needs its outer outline. Delete the solid instead'); if (go(c.change(o, { outs: rest.length ? rest : null }, 'Removed an outline'))) { face = 'own'; edit = false; } return c.refresh(); }
     if (x === 'same') { return go(c.change(o, { outs: o.outs.map((e) => { if (e.id !== face) return e; const q = { ...e }; delete q.shape; return q; }) }, 'Gave an outline the opening’s shape')); }
+    if (x === 'through' || x === 'round') { if (!JOINS) return c.toast('Solids can’t be joined or cut in this browser'); return go(c.change(o, { [x]: o[x] ? null : true }, x === 'round' ? (o.round ? 'Stopped a solid at the corner' : 'Took a solid round the corner') : o.through ? 'Left a solid whole' : 'Cut a solid by its openings')); }
     if (x === 'side') return go(c.change(o, { side: -(o.side ?? 1) }, 'Moved a solid to the other face'));
     if (x === 'cadd') { const v = pts(o), m = middle(v, at); v.splice(at + 1, 0, { p: m, sag: v[at].sag / 4 }); v[at].sag /= 4; if (go(become(o, v, 'Added a corner'))) at++; return c.refresh(); } if (x === 'cdel') return lose(o);
     if (x === 'frame') return go(frame(o, {}, 'Put a frame in')); if (x === 'noframe') { bar = null; return go(c.change(o, { frame: null }, 'Took the frame out')); }

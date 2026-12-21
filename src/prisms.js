@@ -2,7 +2,7 @@
 import { ringArea, wallOutline } from './walls.js';
 import { frame, FRAME, LEAF_MAX } from './openings.js';
 import { outline, facets, slices, widthIn, shaped } from './profile.js';
-import { wallRound, bodyOf, paneOf, frameSolids, spanOf, bends, inWall, onFace, clipMesh, mapped, sliceAt } from './form.js';
+import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
 import { creases } from './loft.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
@@ -53,14 +53,14 @@ function meshPiece(id, part, kind, list, to, top, skip = null) {
 function formedPieces(g, o, top) {
   const { o: q, T, ok } = o.form, F = frame(g.w), to = inWall(F, q, T), [a, b] = ok ? spanOf(q, T) : [0, widthIn(q)], bend = bends(F, q, a, b), H = g.h, out = [];
   if (ok) {
-    const m = wallRound(q, T, H, bend), seam = (p, r) => [a, b].some((u, i) => Math.abs(p[0] - u) < 1e-6 && Math.abs(r[0] - u) < 1e-6 && (q.pad?.[i] ?? 1) > 1e-6);
+    const m = wallRound(q, T, H, bend), seam = (p, r) => [a, b].some((u, i) => Math.abs(p[0] - u) < 1e-6 && Math.abs(r[0] - u) < 1e-6 && Math.abs(q.pad?.[i] ?? 1) > 1e-6);
     if (!m.say) for (const p of meshPiece(g.id, 'head', o.kind, [m], to, top, seam)) out.push({ ...p, near: bend.length ? 0.4 : 0.05, corners: [[a, 0], [b, 0], [b, T], [a, T]].map(([u, d]) => to([u, d, 0]).slice(0, 2)), top: [], from: 0, spring: [0, 0, 0, 0], line: [] });
   } else if (shaped(o)) out.push(...shapedPieces(g, o, top).filter((p) => p.part !== 'glass')); else for (const [y0, y1, part] of [[0, Math.min(top, o.sill / 12), 'sill'], [o.head / 12, top, 'head']]) if (y1 > y0) out.push({ id: g.id, part, rings: o.rings, y0, y1, kind: o.kind });
   if (o.fill === 'none') return out;
   if (!q.frame) return [...out, ...(o.door ? doorFrame(g, o, top, (T / 2 - (q.deep ?? T / 2)) / 6) : []), ...meshPiece(g.id, 'glass', o.kind, paneOf(q, T, H, bend), to, top)];
   const S = frameSolids(q, T, H, o.door, bend); return [...out, ...meshPiece(g.id, 'mull', 'mull', S.filter((p) => p.kind !== 'pane').map((p) => p.mesh), to, top), ...meshPiece(g.id, 'glass', o.kind, S.filter((p) => p.kind === 'pane').map((p) => p.mesh), to, top)];
 }
-const bodyPiece = (g, w, top) => { const { o, T, ok } = g.form; if (!ok) return []; const F = frame(w), b = o.width * 6; return meshPiece(g.id, 'body', 'solid', [bodyOf(o, bends(F, o, Math.min(0, ...(o.outs || []).map((e) => -e.l)), Math.max(b, ...(o.outs || []).map((e) => b + e.r))))], onFace(F, o, T), top); };
+const bodyPiece = (g, top) => (g.form.ok ? meshPiece(g.id, 'body', 'solid', [g.body], ([x, y, z]) => [x / 6, y / 6, z], top) : []);
 // the frame of a door in a glazed opening: two jambs, a head, and where a pair meets
 function doorFrame(g, o, top, off = 0) {
   const d = o.door, F = frame(g.w), h = d.head / 12, f = FRAME, k = Math.max(0.15, g.t * 0.12), out = []; if (d.s + d.width > F.L + 1e-6) return out;
@@ -103,6 +103,6 @@ export function wallPrisms(geo, cut = false, clearIn = null) {
       }
     }
   }
-  for (const b of geo.solids || []) { const g = geo.walls.get(b.wall); if (g?.w) out.push(...bodyPiece(b, g.w, cut ? CUT : 1e4)); }
+  for (const b of geo.solids || []) if (geo.walls.get(b.wall)?.w) out.push(...bodyPiece(b, cut ? CUT : 1e4));
   return out;
 }

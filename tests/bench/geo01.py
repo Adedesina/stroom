@@ -1,10 +1,11 @@
 """GEO-01: general shapes, proved on shapes that have nothing to do with each other. Real mouse and keyboard only, from an empty drawing.
-  OUT=folder python tests/bench/geo01.py bay|round|shop|edge
+  OUT=folder python tests/bench/geo01.py bay|round|shop|corner|edge
 bay    the photographed bay, three times along a front: glass set back in a deep wall, a larger outline on its face, a framed entrance, a solid that spreads out on
        every pier up to a ledge. Sizes are ESTIMATES scaled from the picture, with a door taken as 8'-6" high.
 round  a window in a curved wall, its outer outline a triangle and not centred, and a bracket under it: another shape, another number of corners.
 shop   a flat-headed storefront splayed by a different amount on each side, and a column that tapers upward, on a wall that faces another way, so that the app's own
        section goes through it.
+corner  a corner building: flares that run into each other, and a pier that fans out round the corner, cut by the arches it reaches over.
 edge   what must be refused, and what must survive: a flare into its neighbour, past the wall end, an outline that crosses itself, a wall made thinner.
 Then on the same drawing: a later edit, a cancelled one, all undone, all redone, saved and opened again, exported to IFC."""
 import json, math, os, signal, sys, time
@@ -123,5 +124,36 @@ def shop(app, u, line, level, elev, draw, pen, size, of, pic, at, close, did=did
     elev(f, 40, 24); tap(app, *at(of(g)['s'] + 3, 60)); size(head="9'"); did('later edit: glass made lower; the outline on the face follows', of(g)['head'] == 108 and of(g)['outs'][0]['t'] == 18); app.key('Meta+z'); did('taken back', whole(app) == t)
     close(); app.key('Escape'); u.click('#bSheet'); u.wait_for_timeout(700); u.locator('button', has_text='Style').first.click(); u.locator('#stSecOn').check(); u.wait_for_timeout(400); u.locator('button', has_text='Style').first.click(); u.wait_for_timeout(700); u.screenshot(path=str(OUT / 'shop-section.png')); u.click('#bSheet'); u.wait_for_timeout(300)
 
-RUN = {'shop': shop, 'bay': bay, 'round': round_, 'edge': edge}
+def corner(app, u, line, level, elev, draw, pen, size, of, pic, at, close, did=did, **_):
+    f = line(30, 70, "31'<0", 36); s = [line(92, 70, "31'<90", 36), line(30, 70, "31'<90", 12), line(30, 8, "31'<0", 12)]; did('four walls, two of them 3 ft deep and meeting at a corner', f and all(s)); level("28'"); made = {}
+    for n, (wall, x, y) in {'front': (f, 50, 70), 'side': (s[0], 92, 50)}.items():
+        elev(wall, x, y)
+        L = u.evaluate("async w => (await import('/src/openings.js')).frame(__rg.state.walls[w]).L", wall); out = u.evaluate("""async w => { const O = await import('/src/openings.js'), F = O.frame(__rg.state.walls[w]), p = F.at(F.L / 2); return p.n[0] * (61 - p.p[0]) + p.n[1] * (39 - p.p[1]) < 0 ? 1 : -1; }""", wall)
+        ids = []
+        for c in ((16.5, 43.5) if n == 'front' else (18.5, 45.5)):
+            g = draw('arch', 'glass', (c - 10, 0), (c + 10, 276)); size(width="10'", head="23'", rise="5'"); (u.click('#evMore') if u.locator('#evMore').count() else None); u.wait_for_timeout(80)
+            deep = 30 if out == 1 else 6; edge = 0 if out == 1 else 36
+            otype(app, 'at', '30"')
+            if abs(of(g).get('deep', 18) - deep) > .1: otype(app, 'at', '6"')
+            press(app, 'more')
+            if of(g)['outs'][0]['d'] != edge: press(app, f"face:{of(g)['outs'][0]['id']}"); otype(app, 'd', '0"'); (otype(app, 'd', '36"') if of(g)['outs'][0]['d'] != edge else None)
+            otype(app, 't', "2'6"); otype(app, 'l', "2'6"); otype(app, 'r', "2'6"); ids.append(g); app.key('Escape'); app.key('Escape')
+        made[n] = dict(ids=ids, out=out, L=L); app.key('Escape')
+        did(f'{n}: two arches whose flares run into each other', all(q['outs'][0]['d'] == edge and abs(q['deep'] - deep) < .1 and [q['outs'][0][k] for k in 'lrt'] == [30, 30, 30] for q in map(of, ids)) and u.evaluate("w => __rg.A.wins.filter(g => g.wall === w).every(g => g.form.ok && g.form.o.near?.length === 1)", wall), opening=of(ids[0]), forms=u.evaluate("w => __rg.A.wins.filter(g => g.wall === w).map(g => [g.form.ok, g.form.why, g.form.o.near?.length])", wall))
+        u.screenshot(path=str(OUT / f'corner-elevation-{n}.png')); close()
+    # a pier that fans out, drawn over the corner itself
+    elev(f, 50, 70); m = made['front']; L = m['L']; c = draw('rect', 'solid', (L - 4, 0), (L - 1, 306)); 
+    if of(c).get('side', 1) != m['out']: press(app, 'side')
+    press(app, 'round'); size(width="8'"); typed(app, '#oB', "-5'6"); u.wait_for_timeout(80); o = of(c); did('a solid at the corner told to go round it', o.get('round') is True, solid=u.evaluate(SOL))
+    first = o['outs'][0]['id']; press(app, f'face:{first}'); D = 48
+    for i, t in enumerate((25, 45, 65, 90)):
+        if i: press(app, 'face:own'); press(app, 'more')
+        k = 1 - math.cos(math.radians(t)); otype(app, 'd', f'{D * k:.2f}"'); otype(app, 'b', f'-{180 + 117 * math.sin(math.radians(t)):.2f}"'); otype(app, 'l', f'{40 * k:.2f}"'); otype(app, 'r', f'{40 * k:.2f}"')
+    v = u.evaluate(SOL); did('it fans out as it rises, on both walls, in one closed piece', len(of(c)['outs']) == 4 and all(q['ok'] and q['closed'] and q['parts'] == 1 for q in v), solid=v, outs=of(c)['outs'], toast=u.inner_text('#toast')); t = whole(app)
+    press(app, 'face:own'); press(app, 'through'); w = u.evaluate(SOL); did('the arches cut it where it reaches over them', w[0]['ok'] and w[0]['closed'] and w[0]['vol'] < v[0]['vol'] - 1, before=v[0]['vol'], after=w[0]['vol']); u.screenshot(path=str(OUT / 'corner-elevation-pier.png')); close(); u.screenshot(path=str(OUT / 'corner-plan.png')); v0 = whole(app); pic('3d', -225, 0, 1); pic('3d-low', -225, 170, 0); pic('3d-left', 225, 0, 1)
+    elev(f, 60, 70); tap(app, *at(m['ids'][1] and of(m['ids'][1])['s'] + 3, 40)); size(width="9'"); x = u.evaluate(SOL); did('later edit: an arch made narrower; its flare and the pier it cuts follow', of(m['ids'][1])['width'] == 18 and x[0]['ok'] and x[0]['closed'] and abs(x[0]['vol'] - w[0]['vol']) > 1, vol=x[0]['vol']); app.key('Meta+z'); did('taken back', whole(app) == v0)
+
+SOL = """(async () => { const L = await import('/src/loft.js'); return __rg.A.solids.map(g => { const m = g.body, up = m ? m.v.map((_, i) => i) : [], top = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; if (m) for (const t of m.t) { up[top(t[0])] = top(t[1]); up[top(t[1])] = top(t[2]); } return { ok: g.valid, why: g.form.why, closed: !!m && L.closed(m), vol: m ? L.volume(m) : 0, tris: m?.t.length, parts: m ? new Set(m.t.map(t => top(t[0]))).size : 0 }; }); })()"""
+
+RUN = {'corner': corner, 'shop': shop, 'bay': bay, 'round': round_, 'edge': edge}
 main()
