@@ -2,6 +2,7 @@
 // A symbol is a list of lines in the piece's own frame, in inches: u runs along the width, v from the back (0) to the front (depth).
 //   { p: [[u, v], ...], c: closed, f: filled with paper, lv: 0 outline | 1 parts | 2 fine detail, dash }   or   { t: text, at, lv }
 // The plan and the catalogue's cards both draw this list through render.js, so a card cannot look different from what it places.
+import { markOf } from './marks.js';
 const TAU = Math.PI * 2;
 const ell = (x, y, rx, ry = rx, a0 = 0, a1 = TAU, n = 32) => { const k = Math.max(3, Math.ceil(n * Math.abs(a1 - a0) / TAU)), full = Math.abs(a1 - a0) >= TAU - 1e-9; return Array.from({ length: full ? k : k + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / k; return [x + rx * Math.cos(a), y + ry * Math.sin(a)]; }); };
 // a rectangle with rounded corners; r: one radius, or four (back left, back right, front right, front left)
@@ -187,6 +188,7 @@ const MEMO = new Map();
 // the lines of a symbol at a size (inches), worked out once
 export function symbolOf(art, w, d) {
   const [fam, opt] = art, k = `${fam}|${JSON.stringify(opt || 0)}|${w}|${d}`; let s = MEMO.get(k);
+  if (!FAMILY[fam]) return markOf(art, w, d);      // a piece drawn only in the Studio's language (marks.js)
   if (!s) { s = FAMILY[fam](w, d, opt || {}); if (MEMO.size > 600) MEMO.clear(); MEMO.set(k, s); }
   return s;
 }

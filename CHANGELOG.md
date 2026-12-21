@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · furniture, redrawn
+- Every piece of furniture in the Studio is drawn again in one language, with heavier lines: its outline, one bold stroke where a body leans or touches (a chair back, a headboard, a counter's front), fine lines for detail, solid dots for legs, stools and trunks, and a light fill for cushions, pillows and tree crowns. The old screen (`?old`) keeps the old drawings.
+- 26 new pieces: 15 chairs and seats (dining, Windsor, shell, café, wishbone, club, wingback, slipper, barrel, rocking, task, round stool, bar stool, bench, pouf) and 11 trees and planting (round, oak, maple, linden, willow, Italian cypress, olive, flowering cherry, hedge, grass, agave). 105 pieces in all. Sizes are typical ones, recalled, to check before you order.
+- Each tree is grown from its own seed, so no two you place look the same.
+- The Furniture tab is now a grid of cards, each with its drawing, name and size, sorted under Seating, Beds, Tables, Bath, Kitchen, Storage, Trees, Planting, Lights and Signs, with a chip for each. One press goes back to the single small row. While a piece is in your hand the cards step aside, so the whole plan is free to put it down.
+- In 3D, furniture is no longer plain boxes. Each piece is lifted from its own plan drawing: the outline becomes the seat, top or case, the bold stroke stands up as the back or headboard, cushions and pillows sit on top, stools and table bases stand on posts, and trees are a trunk under a soft, see-through crown at a typical height for their kind. Walls and the rest of the building are not changed.
+
 ## Not released yet · the Studio is the planner
 - The planner opens in the Studio: the drawing fills the window, and clear glass holds one bar of tools, the project and level names, and the views. Every tool opens a tray above the bar with knobs, sliders and small pictures.
 - The Studio works on the real plan. Lots, projects, versions, history, levels, walls, openings, stairs, lifts, furniture, checks, light, elevation, 3D, sheet, pictures and IFC all go through the same engine and the same saved files as before.

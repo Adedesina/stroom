@@ -5,6 +5,7 @@ import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
+import { markOf, seedOf } from './marks.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
@@ -488,17 +489,22 @@ function dimLine(g, { nrm, text, ax, ay, bx, by, mx, my, w }) {
 // The engine's plain types stand in the plan as the detailed piece of the same kind (2026-12-21). What is stored and what the checks see stay as they were.
 const FINE = { armchair: 'armchair', bed_queen: 'bed_queen_made', bed_twin: 'bed_twin_made', desk: 'desk_task', dining4: 'dine_rect6', vanity: 'sink_single', shower: 'shower_sq', sofa: 'sofa', tub: 'tub_alcove', wardrobe: 'closet_hotel', toilet: 'wc_tank', kitchen_run: 'counter', fridge: 'fridge', Dresser: 'dresser', Nightstand: 'nightstand' };
 let fine = false; export const setFine = (on) => { fine = on; if (on) { FACE = SANS; plainText(); } };
-const artOf = (p) => p.art || (fine && p.f ? ((k) => (k ? SYMBOLS[k]?.art || [k] : null))(FINE[p.f.type] || (p.f.type === 'block' ? FINE[p.f.name] : null)) : null);
+export const artOf = (p) => p.art || (fine && p.f ? ((k) => (k ? SYMBOLS[k]?.art || [k] : null))(FINE[p.f.type] || (p.f.type === 'block' ? FINE[p.f.name] : null)) : null);
+// the drawing of a piece: in the Studio the marks (marks.js), each tree grown from its own id; elsewhere the detailed symbol (symbols.js)
+const seedFor = (p) => (p.f?.id && p.f.id !== 'thumb' ? seedOf(p.f.id) : 0);
+const linesOf = (p, art) => (fine ? markOf(art, p.win, p.din, seedFor(p)) : symbolOf(art, p.win, p.din));
+/** In the Studio, the art a placed piece is drawn and lifted from; null when it is a plain box. */
+export const furnArt = (p) => (fine ? artOf(p) : null);
 // the box a piece takes up as it is drawn, chairs and all, in cells
 function reachIn(p) {
-  const art = artOf(p), R = p.draw; if (!art) return [R.x, R.y, R.x + R.w, R.y + R.h]; const [a, b, c, d] = reachOf(symbolOf(art, p.win, p.din)).map((v) => v / 6), W = p.win / 6, D = p.din / 6, r = p.rot;
+  const art = artOf(p), R = p.draw; if (!art) return [R.x, R.y, R.x + R.w, R.y + R.h]; const [a, b, c, d] = reachOf(linesOf(p, art)).map((v) => v / 6), W = p.win / 6, D = p.din / 6, r = p.rot;
   const Q = [[a, b], [c, d]].map(([u0, v]) => { const u = p.flip ? W - u0 : u0; return r === 0 ? [u, v] : r === 1 ? [D - v, u] : r === 2 ? [W - u, D - v] : [v, W - u]; }), x = Q.map((q) => q[0]), y = Q.map((q) => q[1]); return [R.x + Math.min(...x), R.y + Math.min(...y), R.x + Math.max(...x), R.y + Math.max(...y)];
 }
 function drawFurn(g, p, X, Y, S, sel, bad) {
   const R = p.draw, x = X(R.x), y = Y(R.y), w = R.w * S, h = R.h * S;
   if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(x, y, w, h); }
   g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.strokeStyle = bad && !SHEETMODE ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
-  const art = artOf(p); if (art) { drawSymbol(g, p, x, y, S, bad, art); return; }
+  const art = artOf(p); if (art) { (fine ? drawMark : drawSymbol)(g, p, x, y, S, bad, art); return; }
   g.fillRect(x, y, w, h);
   if (SHEETMODE && SHEETF.hatch > 0 && w > 8 && h > 8) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = SHEET.rule; g.lineWidth = 0.7; for (let t = -h; t < w; t += 3.4) line(g, x + t, y + h, x + t + h, y); g.restore(); g.strokeStyle = bad && !SHEETMODE ? RED : INK; }
   g.lineWidth = SHEETMODE ? 0.9 : g.lineWidth; g.strokeRect(x, y, w, h);
@@ -537,13 +543,34 @@ function drawSymbol(g, p, x, y, S, bad, art) {
   }
   g.restore();
 }
+// A piece in the Studio's language (marks.js). Lines a little heavier than the older symbols, and the same width on screen at any zoom within
+// reason: outline 1.5 px, the bold stroke 3, hairlines 1 px at half strength, dots solid, soft fills at a fifth. Hairlines go when the piece is
+// small on screen, and everything but the outline and the bold stroke when it is tiny.
+const MK = { o: [1.5, 1], s: [3, 1], h: [1.05, 0.55] };
+function drawMark(g, p, x, y, S, bad, art) {
+  const r = p.rot, Wd = p.win / 6, Dd = p.din / 6, k = S / 6, big = Math.max(p.win, p.din) * k, out = bad && !SHEETMODE ? RED : INK, paper = g.fillStyle;
+  const z = Math.max(0.6, Math.min(1.2, big / 64)) * (SHEETMODE ? 0.8 : 1), detail = big > 30, tiny = big < 14;
+  const P = (u0, v0) => { const u = (p.flip ? p.win - u0 : u0) / 6, v = v0 / 6, [a, b] = r === 0 ? [u, v] : r === 1 ? [Dd - v, u] : r === 2 ? [Wd - u, Dd - v] : [v, Wd - u]; return [x + a * S, y + b * S]; };
+  const path = (q) => { g.beginPath(); q.p.forEach(([u, v], i) => { const [a, b] = P(u, v); i ? g.lineTo(a, b) : g.moveTo(a, b); }); if (q.c) g.closePath(); };
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  for (const q of linesOf(p, art)) {
+    if (q.t) { const size = Math.max(8, Math.min(13, 9 * k)), say = q.t.find((t) => textWidth(g, t, size, 600, MONO) < (r % 2 ? p.din - 6 : q.wide) * k); if (say) label(g, say, ...P(...q.at), size, out, 600, MONO); continue; }
+    if (q.k === 'h' && !detail) continue; if (tiny && q.k !== 'o' && q.k !== 's') continue;
+    if (q.k === 'd') { const [a, b] = P(q.dot[0], q.dot[1]); g.beginPath(); g.arc(a, b, Math.max(0.9, q.dot[2] * k), 0, 7); g.fillStyle = out; g.fill(); continue; }
+    path(q);
+    if (q.k === 'q') { g.fillStyle = out; g.globalAlpha = 0.2; g.fill(); g.globalAlpha = 1; continue; }
+    if (q.f) { g.fillStyle = paper; g.fill(); }
+    const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash ? [5, 3] : []); g.strokeStyle = out; g.globalAlpha = al; g.lineWidth = lw * z; g.stroke(); g.globalAlpha = 1;
+  }
+  g.restore();
+}
 // What a plain piece draws outside its own rectangle, in cells: the chairs at a table and at a desk
 const OVER = { dining: [0, -2.6, 0, 2.6], desk: [0, 0, 0, 2.9] };
 // A catalogue card's picture: the same drawing the plan makes, at the largest scale that fits. Returns that scale (pixels to a cell)
 export function drawThumb(cv, p, w, h, dpr = window.devicePixelRatio || 1, scale = 0) {
   const keep = [INK, SHEETMODE]; INK = '#111211'; SHEETMODE = false;
   cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const o = OVER[p.def.tag] || [0, 0, 0, 0], W = p.win / 6, D = p.din / 6, art = artOf(p), B = art ? reachOf(symbolOf(art, p.win, p.din)).map((a) => a / 6) : [o[0], o[1], W + o[2], D + o[3]];
+  const o = OVER[p.def.tag] || [0, 0, 0, 0], W = p.win / 6, D = p.din / 6, art = artOf(p), B = art ? reachOf(linesOf(p, art)).map((a) => a / 6) : [o[0], o[1], W + o[2], D + o[3]];
   const S = scale || Math.min((w - 10) / (B[2] - B[0]), (h - 10) / (B[3] - B[1])), ox = w / 2 - ((B[0] + B[2]) / 2) * S, oy = h / 2 - ((B[1] + B[3]) / 2) * S;
   drawFurn(g, p, (a) => ox + a * S, (b) => oy + b * S, S, false, false); [INK, SHEETMODE] = keep; return S;
 }

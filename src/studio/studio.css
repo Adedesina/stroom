@@ -161,23 +161,39 @@ body.studio-on > .say.on { opacity: 1; transform: translate(-50%, 0); }
 .studio .ins .acts { margin: 3px -9px -5px; gap: 2px; }
 :where(.studio) .note { font-size: 12px; line-height: 1.4; color: var(--quiet); }
 :where(.studio) .ln { text-decoration: underline; text-underline-offset: 2px; color: var(--ink); font-weight: 500; }
-:where(.studio) .shelf-p { left: 50%; bottom: 88px; top: auto; translate: -50% 0; width: min(760px, calc(100% - 28px)); }
-:where(.studio) .shelf { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 9px 14px 8px; }
+:where(.studio) .shelf-p { left: 50%; bottom: 88px; top: auto; translate: -50% 0; width: min(860px, calc(100% - 28px)); }
+:where(.studio) .shelf { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; padding: 9px 14px 8px; }
+/* the cards (2026-12-21): each piece on its own pane of the glass, a hairline round it, its name and size under the drawing */
+:where(.studio) .shelf .picks { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; }
+:where(.studio) .shelf .picks::-webkit-scrollbar { display: none; }
+:where(.studio) .shelf.grid .pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--pc) * 1.3 + 20px), 1fr)); gap: 10px; align-content: start; }
+:where(.studio) .shelf.grid .pc { padding: 12px 8px 10px; border-radius: 16px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 13%, transparent); background: color-mix(in srgb, var(--leaf) 62%, transparent); -webkit-backdrop-filter: blur(9px) saturate(110%); backdrop-filter: blur(9px) saturate(110%); justify-items: center; transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease); }
+:where(.studio) .shelf.grid .pc:hover, :where(.studio) .shelf.grid .pc:focus-visible { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 34%, transparent); background: color-mix(in srgb, var(--leaf) 80%, transparent); outline: none; }
+.studio .gl[data-ink=light] .shelf.grid .pc { background: rgba(26,27,30,.55); }
+.studio .gl[data-ink=light] .shelf.grid .pc:hover, .studio .gl[data-ink=light] .shelf.grid .pc:focus-visible { background: rgba(26,27,30,.75); }
+:where(.studio) .shelf.grid .pc[aria-selected=true] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+:where(.studio) .shelf.grid .pc[aria-selected=true]::after { display: none; }
+:where(.studio) .shelf.grid .pc .nm { max-width: 100%; margin-top: 4px; font-size: 12.5px; letter-spacing: -.005em; }
+:where(.studio) .shelf.grid .pc .fv { position: absolute; top: 6px; right: 6px; }
+:where(.studio) .shelf .gh { grid-column: 1 / -1; margin: 10px 2px 0; font: 600 11px/1 var(--font, inherit); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 8px; align-items: baseline; }
+:where(.studio) .shelf .gh:first-child { margin-top: 0; }
+:where(.studio) .shelf .gh small { font-weight: 500; color: var(--quiet); letter-spacing: 0; }
 :where(.studio) .shelf-top, :where(.studio) .shelf-more { display: flex; align-items: center; gap: 2px; min-width: 0; }
 :where(.studio) .shelf-more { gap: 8px; height: 32px; }
 :where(.studio) .shelf-more .rg { width: 96px; }
 :where(.studio) .shelf .search { width: 108px; }
 :where(.studio) .shelf .find { width: 80px; flex: 1; min-width: 0; height: 30px; }
 :where(.studio) .shelf .tx { padding: 0 8px; height: 28px; }
-:where(.studio) .shelf .picks { overflow: hidden; }
 :where(.studio) .shelf .b.sm { width: 30px; height: 30px; border-radius: 15px; }
 :where(.studio) .shelf .pieces { padding: 6px 4px; gap: 16px; }
 :where(.studio) .shelf .pc:hover canvas { transform: scale(1.06); }
 :where(.studio) .shelf .now { font-size: 12px; min-height: 17px; line-height: 17px; gap: 8px; }
-:where(.studio) .shelf.grid { height: min(46vh, 400px); }
-:where(.studio) .shelf > .pieces { grid-row: 3; }
-:where(.studio) .shelf > .now { grid-row: 4; }
-:where(.studio) .shelf.grid .pieces { flex-wrap: wrap; align-content: flex-start; justify-content: space-between; gap: 18px 16px; overflow-y: auto; }
+:where(.studio) .shelf.grid { max-height: min(62vh, 560px); }
+.studio .shelf-p { transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease); }
+.studio .shelf-p.aside { opacity: 0; pointer-events: none; translate: -50% 18px; }
+:where(.studio) .shelf > .pieces { grid-row: 4; }
+:where(.studio) .shelf > .now { grid-row: 5; }
+:where(.studio) .shelf.grid .pieces { overflow-y: auto; padding: 4px 2px; }
 :where(.studio) .shelf .pc .fv { opacity: 0; }
 :where(.studio) .shelf .pc:hover .fv, :where(.studio) .shelf .pc:focus-within .fv, :where(.studio) .shelf .pc .fv[aria-pressed=true] { opacity: 1; }
 :where(.studio) .find-p { left: 50%; top: 76px; translate: -50% 0; width: min(430px, calc(100% - 28px)); padding: 8px; }
@@ -205,14 +221,14 @@ body.studio-on > .say.on { opacity: 1; transform: translate(-50%, 0); }
 body .studio ~ .say { top: 74px; }
 @media (max-width: 900px) {
   :where(.studio) .ti { width: 58px; }
-  .studio .shelf .picks { display: none; }
   .studio .home .quiet { display: none; }
 }
 @media (max-width: 620px) {
   :where(.studio) .ti { width: 50px; }
   :where(.studio) .ti > span { font-size: 10px; }
 }
-:where(.studio) .shelf.grid .pieces { -webkit-mask: linear-gradient(#000 calc(100% - 22px), transparent); mask: linear-gradient(#000 calc(100% - 22px), transparent); padding-bottom: 26px; }
+/* no fading mask on the cards: a mask would stop each card's frost from seeing the plan behind it */
+:where(.studio) .shelf.grid .pieces { padding-bottom: 12px; }
 :where(.studio) .gl[data-ink=dark] { --pill: #141514; --on: #ffffff; --hover: rgba(17, 18, 17, .09); --w0: 500; --line: 1.75; }
 :where(.studio) .gl[data-ink=light] { --pill: #ffffff; --on: #111211; --hover: rgba(255, 255, 255, .15); --w0: 600; --line: 1.95; }
 .studio :is(.job, .mi, .ti:not([aria-disabled]), .gl .b:not(:disabled)):hover, .studio .hit[aria-selected=true] { background: var(--hover); }
@@ -244,7 +260,8 @@ body .studio ~ .say { top: 74px; }
   .studio .dock .ti > span { font-size: 10.5px; }
   .studio .shelf-p { bottom: 80px; }
 }
-:where(.studio) .shelf.grid .pieces { -webkit-mask: linear-gradient(#000 calc(100% - 22px), transparent); mask: linear-gradient(#000 calc(100% - 22px), transparent); padding-bottom: 26px; }
+/* no fading mask on the cards: a mask would stop each card's frost from seeing the plan behind it */
+:where(.studio) .shelf.grid .pieces { padding-bottom: 12px; }
 .studio .tip, .studio .tip * { text-shadow: none !important; font-weight: 500; filter: none !important; }
 .studio.turning, .studio.turning * { transition: none !important; }
 :where(.studio) .gl[data-clear][data-ink=dark] { --quiet: #0f100f !important; }
