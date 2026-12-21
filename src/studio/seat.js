@@ -16,13 +16,13 @@ export function at(seat, box, w, h, W, H) {
 export const free = (r, own, taken) => !own.some((o) => touches(r, o, 5)) && !taken.some((t) => touches(r, t, 8));
 export function cost(r, near) {
   let hid = 0, names = 0, wall = 0; for (const p of near.pieces) { const c = common(r, p); if (c) hid += 0.5 * c / (r.w * r.h) + 0.2 * c / (p.w * p.h); } for (const n of near.names) names += common(r, n) / (n.w * n.h); let run = 0; for (const s of near.walls) { const c = common(r, s); wall += c; if (c) run += Math.max(Math.min(r.x + r.w, s.x + s.w) - Math.max(r.x, s.x), Math.min(r.y + r.h, s.y + s.h) - Math.max(r.y, s.y)); }
-  // a wall is thin but black: what counts is how far it runs under the words
-  return hid + names * 0.35 + (wall / (r.w * r.h)) * 1.2 + Math.min(0.9, (run / Math.max(r.w, r.h)) * 0.35);
+  // a wall is thin but black: what counts is how far it runs under the words, most of all under a card opened in full
+  return hid + names * 0.35 + (wall / (r.w * r.h)) * 1.2 + Math.min(0.9, (run / Math.max(r.w, r.h)) * (near.full ? 0.6 : 0.25));
 }
-export function choose(box, w, h, W, H, own, taken, near, last = null) {
+export function choose(box, w, h, W, H, own, taken, near, last = null, hold = 0.4) {      // hold: how much the side it had is worth. Less for a new thing than for the same one
   const b = clip(box, W, H); let best = null; for (const side of SIDES) { const flat = side === 'above' || side === 'below', span = (flat ? b.w + w : b.h + h) / 2 - 18, reach = Math.min(span, (flat ? w : h) / 2 + 150), step = Math.max(8, reach / 9);
     for (const gap of NEAR) for (let i = -9; i <= 9; i++) { const slide = Math.round(i * step); if (Math.abs(slide) > reach + 1) continue; const seat = { side, gap, slide }, r = at(seat, box, w, h, W, H); if (!free(r, own, taken)) continue; const away = Math.max(b.x - r.x - w, r.x - b.x - b.w, b.y - r.y - h, r.y - b.y - b.h); if (away > REACH + 1) continue;
-      const c = cost(r, near) + (Math.max(0, away) / REACH) * 0.06 + (Math.abs(slide) / reach) * 0.06 + (last && last !== side ? 0.15 : 0) + SIDES.indexOf(side) * 0.004; if (!best || c < best.c) best = { ...seat, c }; } }
+      const c = cost(r, near) + (Math.max(0, away) / REACH) * 0.06 + (Math.abs(slide) / reach) * 0.06 + (last && last !== side ? hold : 0) + SIDES.indexOf(side) * 0.004; if (!best || c < best.c) best = { ...seat, c }; } }
   return best;
 }
 // what lies round the thing, in pixels of the window
