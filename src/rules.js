@@ -54,6 +54,9 @@ export const RULES = {
   slabDepth:    r({ value: 12, text: 'Floor structure depth between levels (12 in)', source: 'Typical wood-joist or thin concrete floor depth' }),
   overhang:     { text: 'A wall past the level below stands on a cantilevered slab: it needs structure to carry it', source: 'Structural judgement', status: 'design rule' },
   stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
+  stairRest:    { text: 'A stair starts on a floor and arrives on a floor', source: 'Physical', status: 'physical' },
+  doorTall:     { value: 80, text: 'A door with no height of its own is taken as 6 ft 8 in tall, for what its leaf can hit', source: 'Common door size (6 ft 8 in)', status: 'physical' },
+  stairClash:   { text: 'Two stairs, or a stair and a lift, cannot stand in the same place', source: 'Physical', status: 'physical' },
   // Stairs (2026-12-17): the residential code the plans are judged by (IRC 2021, adopted in Ohio as the RCO)
   stairRiser:   r({ value: 7.75, text: 'Riser height at most 7¾ in', source: 'IRC 2021 R311.7.5.1' }),
   stairTread:   r({ value: 10, text: 'Tread depth at least 10 in', source: 'IRC 2021 R311.7.5.2' }),
@@ -76,7 +79,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash'];
 const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 

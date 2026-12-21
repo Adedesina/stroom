@@ -18,6 +18,10 @@ import { liftPlan } from './lifts.js';
 
 const CELL = 6;
 export const SHAPES = [['straight', 'Straight'], ['L', 'L, quarter landing'], ['U', 'U, half landing']];
+// the sizes a stair or lift can be typed or turned to, inches
+export const SIZES = { width: [24, 144], tread: [8, 18], depth: [36, 120], door: [24, 72] };
+export const sizeOk = (k, v) => !SIZES[k] || (Number.isFinite(v) && v >= SIZES[k][0] && v <= SIZES[k][1]);
+export const sizeSay = (k) => `Type a ${k} between ${SIZES[k][0]} and ${SIZES[k][1]} in`;
 export const stairDefaults = () => ({ width: RULES.stairWidth.value, tread: RULES.stairTreadDefault.value, shape: 'straight', side: 1 });
 
 // turns a U stair needs so that no flight rises too far

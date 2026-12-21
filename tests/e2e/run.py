@@ -901,6 +901,40 @@ def st04(app):
     return ok, f'dragged to ({s1["x"]}, {s1["y"]}); R: {math.degrees(-s1["a"]):.0f}° -> {math.degrees(-s2["a"]):.0f}°; shape {s3["shape"]}; M: side {s3["side"]} -> {s4["side"]}; width {s5["width"]} in; Delete removed={gone}, undo restored={back}', app.shot('ST04_edit_stair')
 
 
+
+def geo(app): return app.ev("window.__rg.A.checks.filter(c => c.kind === 'geometry').map(c => c.level + ': ' + c.msg)")
+
+
+@test('ST07', 'Delete a level, undo, redo', 'Undo brings the level back with what is on it; redo deletes it again; nothing else is taken')
+def st07(app):
+    app.reset(house() + [dict(STAIR_U, shape='straight', y=30)], scale=10, ox=500, oy=250); app.p.click('#lvAdd')
+    app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addWall', 'id': 'up1', 'x1': 10, 'y1': 10, 'x2': 20, 'y2': 10}])
+    n = lambda: app.ev('window.__rg.project.levelOrder.length'); one = app.ev('JSON.stringify(window.__rg.levelState("unit-1"))'); app.p.on('dialog', lambda d: d.accept()); app.p.click('#lvDel'); gone = n()
+    app.key('Meta+z'); back = n(); up = app.ev('Object.keys(window.__rg.levelState(window.__rg.project.levelOrder[1]).walls).includes("up1")'); same = app.ev('JSON.stringify(window.__rg.levelState("unit-1"))') == one
+    app.key('Meta+Shift+z'); again = n(); kept = app.ev('JSON.stringify(window.__rg.levelState("unit-1"))') == one
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A', timeout=20000); app.p.evaluate('document.activeElement.blur()'); reopened = n(); app.key('Meta+z'); later = n(); up2 = app.ev('Object.keys(window.__rg.levelState(window.__rg.project.levelOrder[1] || "unit-1").walls).includes("up1")')
+    return gone == 1 and back == 2 and up and same and again == 1 and kept and reopened == 1 and later == 2 and up2, f'levels: deleted {gone}, undone {back} (its wall back: {up}), redone {again}; Level 1 unchanged {same and kept}; reopened {reopened}, undone after reopening {later} (its wall back: {up2})', app.shot('ST07_level_undo')
+
+
+@test('ST08', 'Stair warnings: a door over it, another stair on it, no floor where it arrives', 'Each is a geometry warning; none blocks or moves anything')
+def st08(app):
+    app.reset(house(), scale=10, ox=500, oy=250); app.p.click('#lvAdd'); app.p.click('[data-level="unit-1"]')
+    side = app.ev("(() => { const d = window.__rg.A.doors.find(q => q.id === 'd2'); return d.swingPoly.reduce((m, p) => m + p[0], 0) / d.swingPoly.length > 30 ? 1 : -1; })()")
+    put = lambda ops: app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', ops)
+    S = lambda i, x, y: {'t': 'addStair', 'id': i, 'x': x, 'y': y, 'a': 0 if side > 0 else 3.141592653589793, 'width': 36, 'tread': 11, 'shape': 'straight', 'side': 1}
+    put([S('s1', 30 + side * 2, 13)]); door = geo(app); app.key('Meta+z'); put([S('s1', 30 + side * 2, 30)]); clear = geo(app); put([S('s2', 30 + side * 2, 32)]); both = geo(app); app.key('Meta+z')
+    say = lambda L, t: any(t in c for c in L)
+    return say(door, 'soft: A door swings over the stair') and not say(clear, 'over the stair') and not say(clear, 'overlap') and say(both, 'hard: Two stairs overlap'), f'under the door: {door}; clear: {clear}; two on top of each other: {both}', app.shot('ST08_stair_warnings')
+
+
+@test('ST09', 'Impossible stair sizes typed in the inspector are refused', 'Width and tread outside what the knobs allow are refused; good ones are kept')
+def st09(app):
+    app.reset(house() + [dict(STAIR_U, shape='straight', y=30)], scale=10, ox=500, oy=250); app.ev("(__rg.ui.selSet.clear(), __rg.ui.selSet.add('su'), __rg.recompute({ keepForks: true }), 0)"); got = []
+    for f, v in (('#stW', '-5'), ('#stW', '0'), ('#stW', '5000'), ('#stT', '0'), ('#stT', '400'), ('#stW', '42'), ('#stT', '12')):
+        app.p.fill(f, v); app.p.press(f, 'Enter'); q = app.ev('window.__rg.state.stairs.su'); got.append((v, q['width'], q['tread']))
+    return all(w == 36 and t == 11 for _, w, t in got[:5]) and got[5][1] == 42 and got[6][2] == 12, str(got), app.shot('ST09_sizes')
+
+
 # ---------- LF: lifts (v0.13, test data) ----------
 def shaft():      # a 20 x 16 ft room with a walled shaft in it, its front wall at y = 12
     W = [(0, 0, 40, 0), (40, 0, 40, 32), (40, 32, 0, 32), (0, 32, 0, 0), (9, 2, 25, 2), (25, 2, 25, 12), (25, 12, 9, 12), (9, 12, 9, 2)]

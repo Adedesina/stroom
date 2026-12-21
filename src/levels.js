@@ -47,12 +47,12 @@ export const storeOf = (p, id) => { const s = sourceOf(p, id); return s === L1 ?
 // every level drawn from the same stream as this one, itself included
 export const twinsOf = (p, id) => p.levelOrder.filter((x) => sourceOf(p, x) === sourceOf(p, id));
 const STORE = ['shell', 'branches', 'current', 'head'];
-// A copy of a level's history leaves out the steps that set level heights and slabs: those are about the level it was copied from.
+// A copy of a level's history leaves out the steps that set level heights and slabs or deleted a level: those are about the building, not this floor.
 const take = (st) => {
   const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
   for (const b of Object.values(c.branches || {})) {
-    const keep = (n) => b.ops.slice(0, n).filter((o) => o.t !== 'setLevel').length;
-    if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter((o) => o.t !== 'setLevel'); if (b.redo) b.redo = b.redo.filter((o) => o.t !== 'setLevel');
+    const mine = (o) => o.t !== 'setLevel' && o.t !== 'dropLevel', keep = (n) => b.ops.slice(0, n).filter(mine).length;
+    if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine); if (b.redo) b.redo = b.redo.filter(mine);
   }
   return c;
 };
@@ -102,6 +102,17 @@ export function addLevel(p, ops = [], label = 'New level') {
   p.compartments[id] = { id, kind: 'level', name: `Level ${n}`, levelName: `Level ${n}`, height: levelHeightDefault(), ...(p.compartments[p.levelOrder[p.levelOrder.length - 1]]?.slab ? { slab: p.compartments[p.levelOrder[p.levelOrder.length - 1]].slab } : {}), access: 'edit', ...store };
   p.levelOrder.push(id); p.activeLevel = id;
   return id;
+}
+// What deleting a level takes away, kept so that undo can put it back exactly: the order, the level itself (its whole
+// history with it), the floors linked to it (one of them may take over its drawing) and every level's name.
+export function levelBack(p, id) {
+  const keep = twinsOf(p, id);
+  return { order: [...p.levelOrder], comps: Object.fromEntries(keep.map((x) => [x, structuredClone(p.compartments[x])])), names: Object.fromEntries(p.levelOrder.map((x) => [x, p.compartments[x].levelName ?? null])) };
+}
+export function putLevelBack(p, b) {
+  for (const [k, c] of Object.entries(b.comps)) p.compartments[k] = structuredClone(c);
+  p.levelOrder = b.order.filter((x) => p.compartments[x]);
+  for (const [k, n] of Object.entries(b.names)) { const c = p.compartments[k]; if (!c) continue; if (n == null) delete c.levelName; else c.levelName = n; }
 }
 // Level 1 is the ground and stays; any other level can go (the ones above it come down by its height)
 export function removeLevel(p, id) {

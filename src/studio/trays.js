@@ -12,7 +12,7 @@ import { centerline, wallHs, dist, pointAt, DEF_T_IN, CELL_IN } from '../walls.j
 import { isCurved, isSpline } from '../curve.js';
 import { thickOp, splitOp, extendOp, mirrorOp, duplicateOp, groupOf } from '../edit.js';
 import { isLift, liftDefaults } from '../lifts.js';
-import { stairDefaults } from '../stairs.js';
+import { stairDefaults, SIZES } from '../stairs.js';
 import { riseOf } from '../profile.js';
 import { RULES } from '../rules.js';
 import { STYLES, STYLE_ORDER } from '../style.js';
@@ -125,7 +125,7 @@ export class StairTray extends Tray {
   constructor(s) {
     super(s, 'Stairs'); const S = this.S, len = { format: fmtIn, parse: inches }; this.t = this.tiles('Shape', [['straight', 'Straight'], ['L', 'Quarter turn'], ['U', 'Half turn'], ['lift', 'Lift']].map(([k, t]) => this.tile(k, t, svg(STEP[k], 40, 40), (v) => this.kind(v), { short: { L: 'One turn', U: 'Two turns' }[k] || t })));
     const put = (k) => (v) => { const q = this.q; if (q) this.attempt({ t: 'setStair', id: q.id, set: { [k]: v }, label: `${isLift(q) ? 'Lift' : 'Stair'} ${k} ${fmtIn(v)}` }); else S.ui[this.lift ? 'liftLast' : 'stairLast'] = { ...(S.ui[this.lift ? 'liftLast' : 'stairLast'] || {}), [k]: v }; this.say(); this.draw(); }, K = (k, o) => (this[k] = this.knob({ ...len, step: 0.5, ...o, oninput: put(k), onchange: () => this.settle() }));
-    K('width', { label: 'Width', min: 24, max: 144, step: 1, value: 44, marks: [36, 44, 60, 96], pull: 1.2 }); K('tread', { label: 'Tread', min: 8, max: 18, value: 11, marks: [10, 11, 12], pull: 0.3 }); K('depth', { label: 'Depth', min: 36, max: 120, step: 1, value: 60, marks: [54, 60, 80], pull: 1.2 }); K('door', { label: 'Door', min: 24, max: 72, step: 1, value: 36, marks: [36, 42, 48], pull: 1.2 }); this.mid = h('div', { class: 'mid' });
+    K('width', { label: 'Width', min: SIZES.width[0], max: SIZES.width[1], step: 1, value: 44, marks: [36, 44, 60, 96], pull: 1.2 }); K('tread', { label: 'Tread', min: SIZES.tread[0], max: SIZES.tread[1], value: 11, marks: [10, 11, 12], pull: 0.3 }); K('depth', { label: 'Depth', min: SIZES.depth[0], max: SIZES.depth[1], step: 1, value: 60, marks: [54, 60, 80], pull: 1.2 }); K('door', { label: 'Door', min: SIZES.door[0], max: SIZES.door[1], step: 1, value: 36, marks: [36, 42, 48], pull: 1.2 }); this.mid = h('div', { class: 'mid' });
     this.cv = this.sheet(210, 100, 'The climb cut through, with somebody 5 ft 8 in tall'); this.big = h('b', { class: 'big' }); this.sub = h('span', {}); this.H = [this.btn('flip', 'Turn the other way', () => this.side(), '', { id: 'sStairSide' }), this.btn('rotate', 'Turn it a quarter', () => S.spin(1), 'R', { id: 'sStairTurn' }), this.btn('trash', 'Delete', () => S.del(), '⌫', { id: 'sStairDel' })];
     this.row.append(this.t, this.rule(), this.mid, this.cv, h('div', { class: 'who' }, this.big, this.sub, this.grid(this.H, 'side')));
   }
