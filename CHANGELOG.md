@@ -1,5 +1,10 @@
 # Changelog
 
+## Not released yet · the mist
+- A new look, under ··· → Look. "Clear" is the drawing on paper under clear glass, as before, and stays the default. "Mist" lays the drawing on a soft blue-grey field with frosted panels over it, in three inks: a white drawing with white on the panels, a white drawing with black on the panels, or a black drawing with black on the panels. The choice is kept for next time.
+- On the mist the plan, 3D and the elevation are the same drawings as before, laid onto the field by the browser, so nothing is redrawn and it costs nothing while you work. Problems stay red and sunlight stays warm.
+- The drawing sheet and printed pictures stay on paper.
+
 ## Not released yet · furniture, redrawn
 - Every piece of furniture in the Studio is drawn again in one language, with heavier lines: its outline, one bold stroke where a body leans or touches (a chair back, a headboard, a counter's front), fine lines for detail, solid dots for legs, stools and trunks, and a light fill for cushions, pillows and tree crowns. The old screen (`?old`) keeps the old drawings.
 - 26 new pieces: 15 chairs and seats (dining, Windsor, shell, café, wishbone, club, wingback, slipper, barrel, rocking, task, round stool, bar stool, bench, pouf) and 11 trees and planting (round, oak, maple, linden, willow, Italian cypress, olive, flowering cherry, hedge, grass, agave). 105 pieces in all. Sizes are typical ones, recalled, to check before you order.
