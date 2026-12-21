@@ -42,15 +42,15 @@ const lower = (m, by) => ({ v: m.v.map(([u, d, z]) => [u, d, z - by]), t: m.t })
 const PAD = 1;      // inches of plain wall beside it, so that its own edges are never the joint with the next piece of wall
 // The wall left round it, up to height H: a mesh in [u, d, z], inches. more: places along it to bend at (a curved wall)
 export function wallRound(o, T, H, more = [], span = null) {
-  return kept(`w${recipe(o, T)}|${H}|${more.join()}|${span || o.pad}`, () => { const f = formOf(o, T), up = o.lift || 0; if (f.say) return f; const [u0, u1] = span || spanOf(o, T), q = cutBlock(f.L, { u0, u1, z0: up, z1: up + H, T }); if (q.say) return q; const m = up ? lower(q, up) : q; return more.filter((u) => u > u0 && u < u1).reduce((q, u) => split(q, 0, u), m); });
+  return kept(`w${recipe(o, T)}|${H}|${more.join()}|${span || o.pad}`, () => { const f = formOf(o, T), up = o.lift || 0; if (f.say) return f; const [u0, u1] = span || spanOf(o, T), q = cutBlock(f.L, { u0, u1, z0: up, z1: up + H, T }); if (q.say) return q; const m = up ? lower(q, up) : q; return split(m, 0, more.filter((u) => u > u0 && u < u1)); });
 }
 // how much of the wall it takes, in inches from the opening's start
 export const spanOf = (o, T) => { const f = formOf(o, T); return [f.lo - (o.pad?.[0] ?? PAD), f.hi + (o.pad?.[1] ?? PAD)]; };
-export function bodyOf(o, more = []) { return kept(`b${recipe(o, 0)}|${more.join()}`, () => { const f = formOf(o, 0); if (f.say) return f; const m = solidOf(f.L); return m.say ? m : more.reduce((q, u) => split(q, 0, u), m); }); }
+export function bodyOf(o, more = []) { return kept(`b${recipe(o, 0)}|${more.join()}`, () => { const f = formOf(o, 0); if (f.say) return f; const m = solidOf(f.L); return m.say ? m : split(m, 0, more); }); }
 // the cut as a solid of its own, a little longer than the wall is thick: what IFC takes out of the wall
-export function cutSolid(o, T, more = [], past = 0.6) { const f = formOf(o, T); if (f.say) return f; const m = solidOf(f.L, -past, T + past); return m.say ? m : more.reduce((q, u) => split(q, 0, u), o.lift ? lower(m, o.lift) : m); }
+export function cutSolid(o, T, more = [], past = 0.6) { const f = formOf(o, T); if (f.say) return f; const m = solidOf(f.L, -past, T + past); return m.say ? m : split(o.lift ? lower(m, o.lift) : m, 0, more); }
 // one plain pane that fills the opening, at its depth
-export function paneOf(o, T, H, more = []) { return kept(`g${recipe(o, T)}|${H}|${more.join()}`, () => { const P = facets(outline(o), 0.05), up = o.lift || 0, c = intersect([P], [strip(-BIG, BIG, up, up + H)]), [a, b] = depthOf(o, T, 'pane'); return parts(c).flatMap((q) => { const m = plate(q.outer, q.holes, a, b); return m.say ? [] : [more.reduce((x, u) => split(x, 0, u), up ? lower(m, up) : m)]; }); }); }
+export function paneOf(o, T, H, more = []) { return kept(`g${recipe(o, T)}|${H}|${more.join()}`, () => { const P = facets(outline(o), 0.05), up = o.lift || 0, c = intersect([P], [strip(-BIG, BIG, up, up + H)]), [a, b] = depthOf(o, T, 'pane'); return parts(c).flatMap((q) => { const m = plate(q.outer, q.holes, a, b); return m.say ? [] : [split(up ? lower(m, up) : m, 0, more)]; }); }); }
 
 // ---------- into the world ----------
 // Plan cells and inches up. F: the wall's line (openings.js frame), s0: where the opening starts on it, T: its thickness in inches
@@ -95,7 +95,7 @@ export const depthOf = (o, T, kind) => { const c = glassAt(o, T), k = kind === '
 export function frameSolids(o, T, H, door = null, more = []) {
   return kept(`s${recipe(o, T)}|${JSON.stringify([o.frame, door && [door.s - o.s, door.width, door.head]])}|${H}|${more.join()}`, () => framed(o, door).flatMap((p) => {
     const [a, b] = depthOf(o, T, p.kind), up = o.lift || 0, box = [strip(-BIG, BIG, up, up + H)], c = p.outer.every((q) => q[1] <= up + H + 1e-6 && q[1] >= up - 1e-6) ? [p] : parts(intersect([p.outer, ...p.holes], box));
-    return c.flatMap((q, i) => { const m = plate(q.outer, q.holes, a, b); return m.say ? [] : [{ id: i ? `${p.id}~${i + 1}` : p.id, kind: p.kind, mesh: more.reduce((x, u) => split(x, 0, u), up ? lower(m, up) : m) }]; });
+    return c.flatMap((q, i) => { const m = plate(q.outer, q.holes, a, b); return m.say ? [] : [{ id: i ? `${p.id}~${i + 1}` : p.id, kind: p.kind, mesh: split(up ? lower(m, up) : m, 0, more) }]; });
   }));
 }
 export { mapped, clipMesh };

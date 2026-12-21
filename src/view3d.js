@@ -26,7 +26,7 @@ function sliceGeometry(sl) {
 // a closed mesh: smooth where its faces run on into each other, sharp where they turn
 function meshGeometry({ v, t }) {
   const N = t.map(([i, j, k]) => { const a = v[i], b = v[j], c = v[k], u = [(b[0] - a[0]) * FT, (b[1] - a[1]) * FT, b[2] - a[2]], w = [(c[0] - a[0]) * FT, (c[1] - a[1]) * FT, c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return n; }), L = N.map((n) => Math.hypot(...n) || 1), at = v.map(() => []); t.forEach((T, f) => T.forEach((i) => at[i].push(f)));
-  const pos = [], nor = []; t.forEach((T, f) => { for (const i of [T[0], T[2], T[1]]) { const s = [0, 0, 0]; for (const g of at[i]) if ((N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2]) / L[f] / L[g] > 0.92) for (let k = 0; k < 3; k++) s[k] += N[g][k]; const l = Math.hypot(...s) || 1; pos.push(v[i][0] * FT, v[i][2], v[i][1] * FT); nor.push(s[0] / l, s[2] / l, s[1] / l); } });
+  const pos = [], nor = []; t.forEach((T, f) => { for (const i of [T[0], T[2], T[1]]) { const s = [0, 0, 0]; for (const g of at[i]) if ((N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2]) / L[f] / L[g] > 0.82) for (let k = 0; k < 3; k++) s[k] += N[g][k]; const l = Math.hypot(...s) || 1; pos.push(v[i][0] * FT, v[i][2], v[i][1] * FT); nor.push(s[0] / l, s[2] / l, s[1] / l); } });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
 }
 export function prismGeometry(pr) {

@@ -37,10 +37,15 @@
 - Fixed: when the IFC window cannot be loaded, Stroom says so. Before, the button did nothing.
 - Fixed: long, gentle freehand curves were drawn up to 16 mm off. They are now within 0.4 mm.
 - Faster: the 3D edges of a large level are worked out up to six times as fast.
-- Not there yet: circles, custom shapes, frames and reveals, a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.
+- Not there yet: a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.
 - 13 new browser tests.
 - With an elevation open, the side panel no longer shifts the drawing when it opens or closes. P closes the elevation and opens the furniture library.
 - Fixed: repeating an entrance gave three openings but only one door. Now every copy is a whole entrance: the same door size, height and swing, its own identity, on the same wall, and each can be changed by itself. The card says how many entrances an arrangement gives before you pick it. Fewer entrances, or doors that would get smaller, are asked about first; a door you changed by hand is never the one that goes. Rows saved before this open exactly as they were.
+- Draw any outline on a wall: click corner after corner in the elevation, bend an edge, add or take away corners, and type every place. It can be glass, an open hole, or a solid on the face of the wall. An outline that would cross itself is refused, with the reason.
+- An opening can have more than one outline, each at its own depth in the wall, so a cut can spread, taper or lean from the glass to the face. A solid on a wall works the same way, outward. The glass has its own depth. Every outline follows when the opening changes.
+- Glass can be divided: a frame round any outline, with posts and rails where you put them, and a pair of doors in it.
+- All of this works in curved walls, in rows, in plan, section, 3D and IFC, with undo. A shape that would run into the opening beside it, past the end of its wall or deeper than the wall is refused, and says why. Two flares that meet cannot be joined yet.
+- IFC: these shapes go out as closed solids in flat faces. A curved wall with such an opening goes out with its hole already made, and the export says so.
 
 ## v0.19 · 2026-12-20 · room for the drawing, and frosted panels (not released)
 - The furniture library and the inspector are now frosted glass: the drawing shows through, softly blurred, and moves as you pan. Solid panels when the system asks for less transparency or more contrast, or the browser cannot blur.

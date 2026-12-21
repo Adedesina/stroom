@@ -131,10 +131,11 @@ export function solidOf(L, a = L.list[0].d, b = L.list[L.list.length - 1].d) {
 // The wall that is left round a cut: a block from u0 to u1, height z0 to z1 and depth 0 to T, less the shape between the outlines. The shape may touch
 // or pass the block's sides, floor and top: it is cut off there.
 export function cutBlock(L, { u0, u1, z0, z1, T }) {
-  const m = { v: [], t: [] }, S = L.rings(0, T), all = S.map((s) => boxIn(s.p)), E = 12, X = [Math.min(u0, ...all.map((b) => b[0])) - E, Math.min(z0, ...all.map((b) => b[1])) - E, Math.max(u1, ...all.map((b) => b[2])) + E, Math.max(z1, ...all.map((b) => b[3])) + E];
+  const m = { v: [], t: [] }, S = L.rings(0, T), all = S.map((s) => boxIn(s.p)), E = 12, far = (c, side, n) => { const w = side * Math.max(...all.map((b) => side * b[n])); return side * (c - w) > 0.01 ? c : w + side * E; },
+    X = [far(u0, -1, 0), far(z0, -1, 1), far(u1, 1, 2), far(z1, 1, 3)];      // on the block's own side, unless the shape comes up to it: then outside it, and trimmed after
   const R = S.map((s) => lay(m, s.p, s.d)), box = [[X[0], X[1]], [X[2], X[1]], [X[2], X[3]], [X[0], X[3]]], A = lay(m, box, 0), B = lay(m, box, T); skin(m, R, true); skin(m, [A, B], false);
   const lo = triangulate(flat(m, A), [flat(m, R[0]).reverse()]), hi = triangulate(flat(m, B), [flat(m, R[R.length - 1]).reverse()]); if (!lo || !hi) return { say: 'the wall round it could not be closed' };
-  m.t.push(...lo, ...hi.map(flip)); let q = m; for (const [k, c, side] of [[0, u0, 1], [0, u1, -1], [2, z0, 1], [2, z1, -1]]) { q = clipMesh(q, k, c, side).mesh; if (!q) return { say: 'the wall round it could not be closed' }; if (!q.t.length) return q; }
+  m.t.push(...lo, ...hi.map(flip)); let q = m; for (const [k, c, side, x] of [[0, u0, 1, X[0]], [0, u1, -1, X[2]], [2, z0, 1, X[1]], [2, z1, -1, X[3]]]) { if (x === c) continue; q = clipMesh(q, k, c, side).mesh; if (!q) return { say: 'the wall round it could not be closed' }; if (!q.t.length) return q; }
   return sound(q);
 }
 const sound = (m) => { const v = closed(m) ? volume(m) : 0; return v === 0 ? { say: 'the shape is not closed' } : v < 0 ? { v: m.v, t: m.t.map(flip) } : m; };
@@ -147,8 +148,21 @@ function crossing(m, k, c) {
   const part = (T, s) => { const o = []; for (let i = 0; i < 3; i++) { const a = T[i], b = T[(i + 1) % 3]; if (side[a] * s >= 0) o.push(a); if (side[a] * side[b] < 0) o.push(cut(a, b)); } return o.length < 3 || o.every((i) => side[i] === 0) ? [] : o.length === 3 ? [o] : [[o[0], o[1], o[2]], [o[0], o[2], o[3]]]; };
   return { v, side, part };
 }
-// a mesh cut through at a plane but not taken apart: for bending it afterwards
-export function split(m, k, c) { const X = crossing(m, k, c), t = m.t.flatMap((T) => (T.every((i) => X.side[i] === 0) ? [T] : [...X.part(T, 1), ...X.part(T, -1)])); return { v: X.v, t }; }
+// a mesh cut through at one plane or many, but not taken apart: for bending it afterwards. All in one pass: new points lie only where a plane crosses an edge that was
+// there before, so neighbours stay joined and no slivers pile up
+export function split(m, k, planes) {
+  const C = [...new Set([planes].flat())].sort((a, b) => a - b), v = m.v.map((p) => { const c = C.find((x) => p[k] !== x && Math.abs(p[k] - x) < 1e-6); return c == null ? p : p.map((x, i) => (i === k ? c : x)); }), made = new Map(), t = [];
+  const along = (i, j) => {      // the new points on an edge, from i to j
+    const [a, b] = i < j ? [i, j] : [j, i], key = a * 1e6 + b; if (!made.has(key)) { const p = v[a], q = v[b], lo = Math.min(p[k], q[k]), hi = Math.max(p[k], q[k]), on = C.filter((c) => c > lo && c < hi).map((c) => { const u = (c - p[k]) / (q[k] - p[k]), r = p.map((x, n) => x + (q[n] - x) * u); r[k] = c; return v.push(r) - 1; }); made.set(key, q[k] < p[k] ? on.reverse() : on); }
+    return i < j ? made.get(key) : [...made.get(key)].reverse();
+  };
+  for (const T of m.t) {
+    const P = T.flatMap((i, n) => [i, ...along(i, T[(n + 1) % 3])]), z = T.map((i) => v[i][k]), lo = Math.min(...z), hi = Math.max(...z); if (P.length === 3) { t.push(T); continue; }
+    const at = [lo, ...C.filter((c) => c > lo && c < hi), hi];
+    for (let n = 1; n < at.length; n++) { const q = P.filter((i) => v[i][k] >= at[n - 1] && v[i][k] <= at[n]); for (let i = 2; i < q.length; i++) t.push([q[0], q[i - 1], q[i]]); }
+  }
+  return { v, t };
+}
 // What is left on one side of the plane k = c, closed again there. loops: the outline of the cut face, as [other axis, other axis] points; mesh null if it could not be closed
 export function clipMesh(m, k, c, side, cap = true) {
   const X = crossing(m, k, c), t = m.t.flatMap((T) => X.part(T, side)), out = { v: X.v, t }, open = new Map(), ax = [0, 1, 2].filter((i) => i !== k);
@@ -181,7 +195,7 @@ export function plate(outer, holes, a, b) {
 // Moved into another space, point by point (a wall's line, straight or bent). It always faces outwards after.
 export function mapped(m, fn) { const q = { v: m.v.map(fn), t: m.t }; return volume(q) < 0 ? { v: q.v, t: q.t.map(flip) } : q; }
 // the edges to draw: where the surface turns by more than so many degrees
-export function creases(m, deg = 22) {
+export function creases(m, deg = 35) {
   const N = m.t.map(([i, j, k]) => { const a = m.v[i], b = m.v[j], c = m.v[k], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n); return l > 1e-9 ? n.map((x) => x / l) : null; }), at = new Map(), out = [], c = Math.cos((deg * Math.PI) / 180);
   m.t.forEach((T, f) => { for (let i = 0; i < 3; i++) { const a = T[i], b = T[(i + 1) % 3], k = a < b ? a * 1e6 + b : b * 1e6 + a; if (at.has(k)) at.get(k)[2].push(f); else at.set(k, [a, b, [f]]); } });
   for (const [a, b, F] of at.values()) { const n = F.map((f) => N[f]).filter(Boolean); if (n.length === 2 && n[0][0] * n[1][0] + n[0][1] * n[1][1] + n[0][2] * n[1][2] < c) out.push([m.v[a], m.v[b]]); }

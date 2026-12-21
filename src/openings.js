@@ -12,7 +12,7 @@
 import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped } from './form.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
 import { shaped, outline, facets } from './profile.js';
-import { union, wallOutline, ringArea, arcInfo, centerline, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
+import { wallOutline, ringArea, arcInfo, centerline, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
 
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
 export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
@@ -209,7 +209,8 @@ export function stretches(s, wallId, skip = null, asDrawn = false) {
 // Place an opening of a given width so its middle is as near sc as the wall allows.
 // Snaps: to the middle of its free stretch (within tol), else to 2 in steps measured from the face before it.
 // Returns { s, a, b, dims: [to the face before, to the face after], centred } or null if it fits nowhere on this wall.
-export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false } = {}) {
+export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false, body = isSolid(s.wins?.[skip]) } = {}) {
+  if (body) { const L = frame(s.walls[wallId]).L, x = Math.max(0, Math.min(L - width, sc - width / 2)), q = free ? x : Math.round(x / STEP) * STEP; return L < width - 1e-6 ? null : { s: q, a: 0, b: L, dims: [q, L - q - width], centred: false }; }      // a solid stands on the wall's face, over anything
   const runs = stretches(s, wallId, skip).filter(([a, b]) => b - a - 2 * JAMB >= width - 1e-9);
   if (!runs.length) return null;
   const want = sc - width / 2;
@@ -275,7 +276,10 @@ function solidGeom(s, o, w, F) {
   const T = wallT(w) * CELL_IN, q = { ...o, s0: o.s }, f = formOf(q, 0), why = f.say || (o.s + f.lo / CELL_IN < -1e-4 || o.s + f.hi / CELL_IN > F.L + 1e-4 ? 'it runs past the end of the wall' : ''), g = { id: o.id, kind: 'solid', wall: o.wall, s0: o.s, s1: o.s + o.width, width: o.width, t: wallT(w), valid: !why, form: { o: q, T, ok: !why, why }, sill: o.sill, head: o.head };
   const M = F.at(o.s + o.width / 2), far = Math.max(0, ...(o.outs || []).map((e) => e.d)), k = (o.side === -1 ? -1 : 1) * (T / 2 + far / 2) / CELL_IN; g.mid = add(M.p, mul(M.n, k)); g.n = M.n; g.P = [0, 1].map((e) => { const p = F.at(o.s + e * o.width); return add(p.p, mul(p.n, k)); });
   if (why) { g.foot = [[...g.P].flatMap((p, i) => { const n = F.at(o.s + i * o.width).n, h = far / 2 / CELL_IN; return i ? [add(p, mul(n, h)), add(p, mul(n, -h))] : [add(p, mul(n, -h)), add(p, mul(n, h))]; })]; g.cut = []; return g; }
-  const m = mapped(bodyOf(q, bends(F, q, f.lo, f.hi)), onFace(F, q, T)); g.mesh = m; g.foot = union(m.t.map((t) => { const r = t.map((i) => m.v[i].slice(0, 2)); return ringArea(r) < 0 ? r.reverse() : r; }).filter((r) => ringArea(r) > 1e-6)); g.cut = f.z0 < 48 && f.z1 > 48 ? sliceAt(m, 48) : []; g.z = [f.z0, f.z1]; return g;
+  const m = mapped(bodyOf(q, bends(F, q, f.lo, f.hi)), onFace(F, q, T)); g.mesh = m; {      // its outline from above: how far it reaches each way at every depth, bent with the wall
+    const D = f.L.list.flatMap((q, i, all) => (i ? [1, 2, 3, 4, 5, 6].map((k) => all[i - 1].d + ((q.d - all[i - 1].d) * k) / 6) : [q.d])), E = D.map((d) => { const u = f.L.at(d).map((p) => p[0]); return [d, Math.min(...u), Math.max(...u)]; }), to = onFace(F, q, T), a = E[0], b = E[E.length - 1], along = (d, u0, u1) => [u0, ...bends(F, q, Math.min(u0, u1), Math.max(u0, u1)).sort((x, y) => (u1 - u0) * (x - y)), u1].map((u) => [u, d]);
+    g.foot = [[...along(a[0], a[1], a[2]), ...E.slice(1, -1).map(([d, , hi]) => [hi, d]), ...along(b[0], b[2], b[1]), ...E.slice(1, -1).reverse().map(([d, lo]) => [lo, d])].map(([u, d]) => to([u, d, 0]).slice(0, 2))];
+  } g.cut = f.z0 < 48 && f.z1 > 48 ? sliceAt(m, 48) : []; g.z = [f.z0, f.z1]; return g;
 }
 export function openingGeom(s, o, kind) {
   const w = s.walls[o.wall]; if (!w || o.s == null) return null;

@@ -13,7 +13,7 @@ const r6 = (v) => Math.round(v * 1e6) / 1e6, sgn = (v) => (v < -1e-6 ? '−' : '
 // corners with how far each edge bows out (sag, inches, to the right of the way round), which stays when a corner moves
 const bent = (v) => v.map((c, i) => { const b = v[(i + 1) % v.length].p, x = b[0] - c.p[0], y = b[1] - c.p[1], l = Math.hypot(x, y) || 1; return { id: c.id, p: [...c.p], sag: c.mid ? ((c.mid[0] - (c.p[0] + b[0]) / 2) * y - (c.mid[1] - (c.p[1] + b[1]) / 2) * x) / l : 0 }; });
 const middle = (v, i) => { const a = v[i], b = v[(i + 1) % v.length].p, x = b[0] - a.p[0], y = b[1] - a.p[1], l = Math.hypot(x, y) || 1; return [(a.p[0] + b[0]) / 2 + (a.sag * y) / l, (a.p[1] + b[1]) / 2 - (a.sag * x) / l]; };
-const corners = (v) => v.map((c, i) => ({ id: c.id, p: c.p, ...(Math.abs(c.sag) > 0.02 ? { mid: middle(v, i) } : {}) }));
+const corners = (v) => v.map((c, i) => ({ id: c.id || rid('c'), p: c.p, ...(Math.abs(c.sag) > 0.02 ? { mid: middle(v, i) } : {}) }));
 
 // c: what elevation.js lends: { g, X, Z, V(), T(), L(), H(), flip(), only(), row(o), cur(), change, keep, tryIt, refresh, paint, toast, hits(), made(shape) }
 export function outlineEditor(c) {

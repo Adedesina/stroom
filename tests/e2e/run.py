@@ -2721,6 +2721,18 @@ def ge04(app):
     return ok, f'ledge {q[1]:.0f} cubic in, by hand {hand:.0f}; closed {q[0]}, cuts nothing {q[2] == 0}; flare past the end refused {kept}: "{say}"', shot
 
 
+@test('GE05', 'Drawn clockwise, and a flare in a curved wall', 'An outline drawn clockwise is taken as it is; a flare in a curved wall is one closed piece without slivers, and its volume is that of the wall less the cut')
+def ge05(app):
+    app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=free]')
+    for q in [(20, 120), (60, 120), (50, 60), (30, 60), (20, 120)]: tap(app, *evat(app, *q))
+    w = wins(app); drawn = len(w) == 1 and len(w[0]['shape']['v']) == 4 and app.ev('__rg.A.solids[0].valid')
+    r = app.ev("""(async () => { const L = await import('/src/loft.js'), F = await import('/src/form.js'), out = [];
+      for (const [l, d] of [[4, 9], [16, 18], [35, 27]]) { const o = { s: 40, width: 20, sill: 45, head: 150, deep: d, shape: { k: 'arch', rise: 30 }, outs: [{ id: 'a', d: 0, l, r: 40 - l, b: 10, t: 30 }] }, T = 36, more = Array.from({ length: 40 }, (_, i) => -60 + i * 6.37), sp = F.spanOf(o, T), w = F.wallRound(o, T, 228, more), c = F.cutSolid(o, T, more, 0);
+        const short = Math.min(...w.t.flatMap((t) => t.map((i, n) => Math.hypot(...w.v[i].map((x, k) => x - w.v[t[(n + 1) % 3]][k]))))); out.push([L.closed(w), w.t.length, short, Math.abs(L.volume(w) + L.volume(c) - (sp[1] - sp[0]) * 228 * T) / L.volume(w)]); } return out; })()""")
+    ok = drawn and all(q[0] and q[1] < 4000 and q[2] > 1e-4 and q[3] < 1e-6 for q in r)
+    return ok, f'clockwise outline taken {bool(drawn)}; closed, triangles, shortest edge in, volume off: {[[q[0], q[1], round(q[2], 4), f"{q[3]:.0e}"] for q in r]}', app.shot('GE05_curved')
+
+
 # ---------- CT: the catalog ----------
 PNGDIFF = """async ([id, rot, scale]) => {      // an empty plan with the card's picture laid on it, against the plan with the piece placed, at the same scale, pixel for pixel
   const { drawThumb, draw } = await import('/src/render.js'), { place } = await import('/src/catalog.js'), { pieceOf } = await import('/src/assets.js'), { analyze } = await import('/src/analyze.js'), { baseState, applyOp, OPEN_SITE } = await import('/src/model.js');

@@ -1937,14 +1937,14 @@ function openExtra(id, kind) {
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D: the next free spot on this wall')}${kind === 'door' ? btn('xMir', 'Mirror', 'M: hinge to the other jamb') : ''}${btn('xLock', o.lock ? 'Unlock' : 'Lock', 'L')}${kind === 'door' ? btn('oHide', 'Hide', 'H') : ''}</div>`;
 }
 // the free stretch an opening sits in, face to face (without itself)
-function stretchOf(o) { const r = stretchesOf(state, o.wall, o.id).find(([a, b]) => o.s >= a - 1e-6 && o.s + o.width <= b + 1e-6); return r || null; }
+function stretchOf(o) { const r = stretchesOf(state, o.wall, o.id).find(([a, b]) => o.s >= a - 1e-6 && o.s + o.width <= b + 1e-6); return (o.fill === 'solid' ? null : r) || null; }
 function wireOpenExtra(id, kind) {
   const o = kind === 'door' ? state.doors[id] : state.wins[id], fc = stretchOf(o), t = kind === 'door' ? 'setDoor' : 'setWin';
   const put = (sNew) => { if (!fc) return loose(sNew); const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || !fc || Math.abs(pl.a - fc[0]) > 1e-3) return toast('That distance doesn’t fit on this wall');
     const off = Math.abs(pl.s - sNew) > 1e-3; commit({ t, id, set: { s: Math.round(pl.s * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` });
     if (off) toast(`As close as it fits: ${fmtIn((pl.s - pl.a) * CELL_IN)} from the start, ${fmtIn((pl.b - pl.s - o.width) * CELL_IN)} from the end`); };
   // it overlaps another opening, so it has no clear stretch of its own: the two distances are from the wall's ends, and it goes where it is told
-  const end = frame(state.walls[o.wall]).L, loose = (sNew) => { if (sNew < -1e-6 || sNew + o.width > end + 1e-6) return toast('That distance doesn’t fit on this wall'); commit({ t, id, set: { s: Math.round(sNew * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` }); if (!stretchOf(state.wins[id] || state.doors[id] || o)) toast('It still overlaps another opening'); };
+  const end = frame(state.walls[o.wall]).L, loose = (sNew) => { if (sNew < -1e-6 || sNew + o.width > end + 1e-6) return toast('That distance doesn’t fit on this wall'); commit({ t, id, set: { s: Math.round(sNew * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` }); if (o.fill !== 'solid' && !stretchOf(state.wins[id] || state.doors[id] || o)) toast('It still overlaps another opening'); };
   num2($('oA'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[0] : 0) + i / CELL_IN); });
   num2($('oB'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[1] : end) - o.width - i / CELL_IN); });
   if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });

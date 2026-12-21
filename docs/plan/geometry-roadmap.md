@@ -3,9 +3,9 @@
 2026-12-21. **A proposal. Nothing here is built.** Evidence: [PHOTO-01](../editor/photo01/README.md).
 
 ## About the research
-**The deep research on Rhino, Grasshopper, Revit, Archicad, SketchUp, AutoCAD Architecture and Vectorworks could not be found.** Searched: every Stroom copy on this computer, Floorform's
-research, the shared notes, Downloads, Desktop and Documents, and the other sessions. What exists is narrower: Revit editing (Floorform), repeating and opening shapes (this repo), and six interface
-workflows (design lab, which says it could not read Vectorworks). None covers lofts, booleans, fillets or framing. So the comparisons below are **recalled, to verify**. Nothing was looked up online.
+**Read online on 21 December 2026**, in the official help of Rhino and Grasshopper, Revit, Archicad, SketchUp, AutoCAD and Vectorworks, with a link for every claim: [research/geometry-tools-2026-12-21.md](research/geometry-tools-2026-12-21.md). It also lists what could not be opened or
+confirmed. Nobody ran the programs. **The finding:** none of the pages read shows a tool for a flared arcade. Each gets there with the same few general tools: closed outlines, a solid or a cut between outlines, live cutting, dividing an outline, and copies of one definition. The lines marked
+"Elsewhere" below were rewritten from it where it covers them, and still say "recalled" where it does not.
 
 ## What the engine is today
 | Part | Verdict | Why |
@@ -76,28 +76,40 @@ Free outline of lines and arcs in the elevation, for openings first, then slab e
 
 ### 3. Framing: divide any outline
 Edge frame, posts, rails, panes and doors in any closed outline, by number, by distance or one by one. Each part has an ID and can be changed or removed. The curtain wall becomes one use of it.
-**Elsewhere (recalled):** Revit curtain grids and mullions; Archicad curtain wall scheme; AutoCAD Architecture named divisions; Grasshopper surface division; Vectorworks curtain wall editing.
+**Elsewhere ([table and links](research/geometry-tools-2026-12-21.md)):** Revit curtain grid; Archicad curtain wall scheme; AutoCAD Architecture nested grids; Vectorworks frame and panel grid; SketchUp and Rhino by drawn lines and splits.
 **Prove on:** the arched glass with uneven posts and doors / a rectangular storefront / panes too small to exist at the foot of an arch. IFC: members, plates, and a real door.
 
 ### 4. Solids: extrude, sweep, loft, changing section
 One operation: *outlines at places along a line*. Two equal ones make an extrusion, one along a path a sweep, different ones a loft or a changing section. Add or cut. The corners that belong together are shown and can be changed.
-**Elsewhere (recalled):** Revit extrusion, blend, sweep, swept blend, with voids; Archicad complex profiles, tapering columns, Morph; Rhino and Grasshopper loft and sweep; AutoCAD the same; SketchUp Follow Me, no recipe kept; Vectorworks extrude along path, multiple extrude.
+**Elsewhere ([table and links](research/geometry-tools-2026-12-21.md)):** Rhino, AutoCAD and Vectorworks loft any number of outlines; Revit blends two; Archicad's ruled shell makes a thin skin only; no general loft was found in SketchUp's own pages.
 **Prove on:** the flare from glass to face / a rectangular splayed reveal, and a tapering column / outlines with different numbers of corners, and one that shrinks to nothing.
 
 ### 5. Cutting and joining
 Any solid cuts or joins others and stays a separate, editable thing.
-**Elsewhere (recalled):** Revit voids and Cut Geometry; Archicad Solid Element Operations, live; Rhino and SketchUp make a new solid; Grasshopper live; Vectorworks keeps the parts inside the result.
+**Elsewhere ([table and links](research/geometry-tools-2026-12-21.md)):** live in Revit (voids), in Archicad (Solid Element Operations, but not between Morphs) and in Vectorworks; in Rhino with History on; partly in AutoCAD; both kinds in SketchUp.
 **Prove on:** neighbouring flares meeting under the ledge / a slanted shaft through three slabs / faces exactly touching, and a cutter that misses.
 
 ### 6. Softened edges
 Rounds and bevels on named edges, one radius first, then changing. Smooth joins between surfaces last. **The hardest stage and the least certain**: corners where three rounds meet may not all be possible with a mesh library.
-**Elsewhere (recalled):** Rhino and AutoCAD are strong here; Archicad Morph bevels; Vectorworks keeps the fillet editable; Revit has no general 3D fillet; SketchUp needs an extension.
+**Elsewhere ([table and links](research/geometry-tools-2026-12-21.md)):** Rhino, AutoCAD and Vectorworks round 3D edges; Archicad only on Morphs; none was found in Revit or in SketchUp without an extension.
 **Prove on:** pier edge into flare / a rounded ledge edge round a corner / a radius too large, refused.
 
 ### 7. Identity, material, BIM
 A shape says what it is (pier, reveal, ledge) and what it is made of. That goes to IFC class, name, material and lasting ID.
 **Elsewhere (recalled):** Revit categories; Archicad classifications and building materials; AutoCAD Architecture property sets; Vectorworks records; Rhino and SketchUp need add-ons or tags.
 **IFC (recalled, to check against the standard):** straight extrusions and some sweeps stay parametric. Lofts, cuts and rounds mostly go as closed meshes. **They look right in other programs but will not be editable there as recipes.**
+
+## Where it stands (21 December 2026, not released)
+| Stage | State |
+|---|---|
+| 0 Repairs | Done, 1 to 5 |
+| 1 Outlines | Done for openings, for further outlines in the wall's depth, and for solids on a wall. **Not yet:** slab edges, pier sections, outlines saved by name |
+| 2 Links | In part: every further outline, the glass depth and the frame follow the opening; a row keeps all of it. **Not yet:** links between separate objects |
+| 3 Framing | Edge, posts and rails anywhere, a pair of doors. **Not yet:** bent or slanting bars, a different infill for each pane |
+| 4 Solids | A cut or a solid between any outlines at any depths, in straight and curved walls. **Not yet:** along a path (sweep), a solid with no wall, a solid that runs round a corner of the building |
+| 5 Cutting and joining | **Not started.** Flares that run into each other are refused, and an opening does not cut a solid. Needs the 3D library |
+| 6 Softened edges | **Not started.** In the flat outline: any bend |
+| 7 Identity, BIM | Shapes go to IFC as they are. **Not yet:** material, colour, a class for a solid (it is a generic element) |
 
 ## Every stage is done only when
 It is shown in the real editor on its three cases, plus: a later edit, a refused shape, cancel, undo, redo, save, reopen, IFC read back with the point check, the speed numbers, all tests and earlier benchmarks passing, no tolerance relaxed, and its limits written down. No arch tool, no façade template, no project's name in the code.
@@ -107,8 +119,8 @@ Solids that meet need a 3D library (stage 5). Stage 4 can start without one: a f
 
 | Choice | For | Against |
 |---|---|---|
-| **Manifold** (recalled: Apache 2.0, small) **first choice, to be tried** | Fast, always gives closed solids, tracks where faces came from | Meshes only: arcs become short flats, rounds are hard |
-| OpenCascade.js (recalled: LGPL) | True curves, real fillets, better IFC | Large and slow to load; fails less predictably |
+| **Manifold** 4.0.0 (Apache 2.0, about 240 KB compressed) **first choice, to be tried** | Fast, always gives closed solids, tracks where faces came from | Meshes only: arcs become short flats, rounds are hard |
+| OpenCascade builds (LGPL, 4.5 MB compressed or more) | True curves, real fillets, better IFC | Large and slow to load; fails less predictably |
 | Our own | No new dependency | Hard to make reliable. Not advised |
 
 A trial of the first two, on the same flare and the same corner, decides. It needs a download, so **it needs the owner's yes**, and is only needed before stage 5.

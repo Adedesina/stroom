@@ -1,0 +1,114 @@
+"""GEO-01: general shapes, proved on shapes that have nothing to do with each other. Real mouse and keyboard only, from an empty drawing.
+  OUT=folder python tests/bench/geo01.py bay|round|edge
+bay    the photographed bay, three times along a front: glass set back in a deep wall, a larger outline on its face, a framed entrance, a solid that spreads out on
+       every pier up to a ledge. Sizes are ESTIMATES scaled from the picture, with a door taken as 8'-6" high.
+round  a window in a curved wall, its outer outline a triangle and not centred, and a bracket under it: another shape, another number of corners.
+edge   what must be refused, and what must survive: a flare into its neighbour, past the wall end, an outline that crosses itself, a wall made thinner.
+Then on the same drawing: a later edit, a cancelled one, all undone, all redone, saved and opened again, exported to IFC."""
+import json, math, os, signal, sys, time
+from pathlib import Path
+here = Path(__file__).parent; ROOT = here.parent.parent; name = sys.argv[1]; OUT = Path(os.environ.get('OUT', here / 'out')); OUT.mkdir(parents=True, exist_ok=True)
+argv = sys.argv; sys.argv = [str(ROOT / 'tests/e2e/run.py'), '--none']; src = (ROOT / 'tests/e2e/run.py').read_text(); G = {'__name__': 'lib', '__file__': str(ROOT / 'tests/e2e/run.py')}; exec(compile(src, 'run.py', 'exec'), G); sys.argv = argv
+App, evat, evdrag, tap, press, otype, typed, whole, wins, evc = (G[k] for k in ('App', 'evat', 'evdrag', 'tap', 'press', 'otype', 'typed', 'whole', 'wins', 'evc'))
+log = []
+signal.signal(signal.SIGALRM, lambda *a: (print('STOPPED: longer than 100 s, the page may hang', flush=True), os._exit(2))); signal.alarm(100)
+def did(op, ok, **k): log.append({'operation': op, 'ok': bool(ok), **k}); print('ok  ' if ok else 'FAIL', op, {a: b for a, b in k.items() if len(str(b)) < 200} or '', flush=True)
+VOL = """(async () => { const M = await import('/src/prisms.js'), L = await import('/src/loft.js'), W = await import('/src/walls.js'), A = __rg.A, out = {}; let open = 0;
+  for (const p of M.wallPrisms(A.geo, false, __rg.state.clearH)) { const m = p.mesh && { v: p.mesh.v.map(q => [q[0] / 2, q[1] / 2, q[2]]), t: p.mesh.t }; if (m && !L.closed(m)) open++; const v = m ? Math.abs(L.volume(m)) : p.slices ? p.slices.reduce((a, s) => a + Math.abs(W.ringArea(s.ring)) / 4 * ((s.z[1] + s.z[3]) - (s.z[0] + s.z[2])) / 2, 0) : Math.abs(p.rings.reduce((a, r) => a + W.ringArea(r), 0)) / 4 * (p.y1 - p.y0); const k = ['glass', 'mull', 'frame', 'door'].includes(p.part) ? 'fill' : p.part === 'body' ? 'solids' : 'walls'; out[k] = (out[k] || 0) + v; }
+  return { ...out, open, red: A.checks.filter(c => c.kind === 'geometry').map(c => c.msg) }; })()"""
+def main():
+    port = G['free_port'](); srv = G['subprocess'].Popen([sys.executable, str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=-3, stderr=-3); time.sleep(1)
+    try:
+        with G['sync_playwright']() as pw:
+            b = pw.chromium.launch(channel='chrome', headless=True); page = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True).new_page(); page.set_default_timeout(5000); app = App(page, f'http://127.0.0.1:{port}/'); u = page
+            app.reset([], seed=False, scale=6, ox=300, oy=200); u.keyboard.press('Escape'); W = lambda: app.state()['walls']
+            def line(x, y, t, th):
+                """one wall: a click, a typed length and angle; its id"""
+                had = set(W()); app.key('w'); u.click('[data-dk="wall"]'); typed(app, '#dkT', str(th)); u.keyboard.down('Alt'); app.click(x, y); u.keyboard.up('Alt'); app.type(t); app.key('Enter'); u.wait_for_timeout(200); app.key('Escape'); app.key('Escape'); return (sorted(set(W()) - had) or [None])[0]
+            def level(h):
+                u.click('#lvAdd'); u.wait_for_timeout(300); u.click('[data-level="unit-1"]'); u.wait_for_timeout(300); typed(app, '#lvH', h)
+            wid = [None]
+            def at(s, z):
+                """a place on the open wall, on the screen: from the canvas and the wall's own size"""
+                q = app.ev("""(async i => { const O = await import('/src/openings.js'), w = __rg.state.walls[i], c = document.querySelector('#evC'); return [c.clientWidth, c.clientHeight, O.frame(w).L, Math.min(w.height ?? 96, __rg.state.clearH ?? 1e9)]; })""", wid[0]) if False else u.evaluate("""async i => { const O = await import('/src/openings.js'), M = await import('/src/walls.js'), w = __rg.state.walls[i], c = document.querySelector('#evC'), n = +(document.querySelector('.ev-up').hidden ? 0 : document.querySelector('#evUp').value); return [c.clientWidth, c.clientHeight, O.frame(w).L, Math.min(M.wallHs(__rg.state, w), __rg.state.clearH ?? 1e9), n]; }""", wid[0])
+                if q[4]: raise RuntimeError('levels above are shown')
+                e = evc(app); k = min((q[0] - 150) / q[2], ((q[1] - 92) / q[3]) * 6); return (e['x'] + (q[0] - q[2] * k) / 2 + s * k, e['y'] + q[1] - 52 - z * k / 6)
+            def elev(w, x, y):
+                wid[0] = w; app.key('v'); app.key('Escape'); app.click(x, y); u.click('#wElev, #bElN'); u.wait_for_timeout(250); u.click('#evBig'); u.wait_for_timeout(200)
+                if not u.evaluate("document.querySelector('.ev-up').hidden"): u.select_option('#evUp', '0'); u.wait_for_timeout(200)
+            def draw(kind, fill, a, z):
+                for _ in range(3): 
+                    if set(app.sel()) & set(app.state()['wins']): app.key('Escape')
+                had = {o['id'] for o in wins(app)}; u.click(f'[data-fi={fill}]'); u.click(f'[data-sh={kind}]'); evdrag(app, at(*a), at(*z)); return next((o['id'] for o in wins(app) if o['id'] not in had), None)
+            def pen(fill, P):
+                for _ in range(3):
+                    if set(app.sel()) & set(app.state()['wins']): app.key('Escape')
+                had = {o['id'] for o in wins(app)}; u.click(f'[data-fi={fill}]'); u.click('[data-sh=free]')
+                for q in [*P, P[0]]: tap(app, *at(*q))
+                u.wait_for_timeout(200); return next((o['id'] for o in wins(app) if o['id'] not in had), None)
+            size = lambda **k: [typed(app, f'[data-f={a}]', v) for a, v in k.items()]; of = lambda i: app.state()['wins'][i]; toast = lambda: u.inner_text('#toast')
+            def pic(t, turn=0, up=0, zoom=0):
+                app.key('Escape'); u.click('#b3d'); u.wait_for_timeout(900)
+                if u.locator('#bCut').is_visible() and 'on' in (u.get_attribute('#bCut', 'class') or ''): u.click('#bCut'); u.wait_for_timeout(400)
+                u.mouse.move(700, 520); [(u.mouse.wheel(0, -160 if zoom > 0 else 160), u.wait_for_timeout(80)) for _ in range(abs(zoom))]
+                if turn or up: u.mouse.down(); u.mouse.move(700 + turn, 520 - up, steps=12); u.mouse.up()
+                u.wait_for_timeout(700); u.screenshot(path=str(OUT / f'{name}-{t}.png')); u.click('#b3d'); u.wait_for_timeout(200)
+            def close():
+                if u.locator('#evX').count(): u.click('#evX'); u.wait_for_timeout(200)
+            t0 = whole(app); RUN[name](**{k: v for k, v in locals().items()})
+            close(); v = u.evaluate(VOL); did('every solid is closed', v['open'] == 0, volumes=v); (OUT / f'{name}.json').write_text(json.dumps({'log': log, 'vol': v, 'state': app.state()}, indent=1))
+            # all undone, all redone, saved, opened again
+            T = whole(app); n = 0; first = app.ev('__rg.project.compartments["unit-1"].branches.main.ops.length') if False else 0
+            while n < 90 and json.loads(whole(app))[1] != {}: app.key('Meta+z'); n += 1
+            gone = json.loads(whole(app))[1] == {}
+            for _ in range(n): app.key('Meta+Shift+z')
+            did('every opening undone, then redone', gone and whole(app) == T, steps=n); u.wait_for_timeout(1200); u.reload(); u.wait_for_function('window.__rg && window.__rg.A'); u.wait_for_timeout(600); did('saved, page opened again: the same drawing', whole(app) == T)
+            u.keyboard.press('Escape'); u.click('#bIfc'); u.wait_for_selector('#ifcDlg'); (OUT / f'{name}-ifc-window.txt').write_text(u.inner_text('.ifc-lists'))
+            with u.expect_download(timeout=20000) as d: u.click('#ifcGo')
+            d.value.save_as(OUT / f'{name}.ifc'); did('exported to IFC from its own window', (OUT / f'{name}.ifc').stat().st_size > 1000); did('no page errors', not app.errors, errors=app.errors[:3])
+    finally: srv.terminate(); (OUT / f'{name}.log.json').write_text(json.dumps(log, indent=1))
+    print(sum(q['ok'] for q in log), 'of', len(log)); sys.exit(0 if all(q['ok'] for q in log) else 1)
+
+def bay(app, u, line, level, elev, draw, pen, size, of, pic, at, close, did=did, **_):
+    f = line(20, 60, "51'<0", 36); s = [line(20, 60, "20'<90", 12), line(122, 60, "20'<90", 12), line(20, 20, "51'<0", 12)]; did('four walls drawn, the front 3 ft deep', f and all(s)); level("28'"); did('storey made 28 ft', u.evaluate('__rg.state.clearH') > 300, clear=u.evaluate('__rg.state.clearH'))
+    elev(f, 60, 60); g = draw('arch', 'glass', (43, 0), (59, 200)); size(width="10'", head="23'", rise="5'"); did('arch drawn, then typed: 10 ft wide, crown 23 ft, rise 5 ft', of(g)['width'] == 20 and of(g)['shape']['rise'] == 60)
+    u.click('#evMore'); otype(app, 'at', '30"'); press(app, 'more'); d = of(g)['outs'][0]['d']; [otype(app, k, v) for k, v in (('l', "1'6"), ('r', "1'6"), ('t', "2'6"))]; e = of(g)['outs'][0]; did('glass 30 in back; a second outline on the stone face, 1\'-6" wider each side and 2\'-6" higher', e['d'] == 0 and [e['l'], e['r'], e['t']] == [18, 18, 30], outline=e)
+    app.key('Escape'); u.click('#evDoor'); [typed(app, f'[data-f={k}]', v) for k, v in (('dw', "5'"), ('dh', "8'6"))]; press(app, 'frame'); [otype(app, k, v) for k, v in (('edge', '3"'), ('bar', '3"'), ('depth', '5"'))]
+    for x in ('-2\'7.5', "2'7.5"): press(app, 'post'); otype(app, 'bu', x); otype(app, 'b0', "8'9")
+    for z in ("8'10.5", "15'6"): press(app, 'rail'); otype(app, 'bz', z)
+    o = of(g); did('frame, two posts not evenly placed, two rails, a pair of doors', [p['u'] for p in o['frame']['posts']] == [-31.5, 31.5] and [r['z'] for r in o['frame']['rails']] == [106.5, 186] and o['door']['width'] == 10, frame=o['frame']); u.screenshot(path=str(OUT / 'bay-elevation-1.png'))
+    app.key('Escape'); u.click('[data-n="3"]'); u.wait_for_timeout(300); R = wins(app); did('three along the front, evenly', len(R) == 3 and all(q.get('outs') and q.get('frame') for q in R), at=[q['s'] for q in R])
+    # the solid on a pier: its outline on the wall follows the two arches; further out only the top of it is left
+    step = R[1]['s'] - R[0]['s']; m = R[0]['s'] + 10 + step / 2; h = step / 2; n = 4 - (17 - step / 2) + (13 - 0) - 13 if False else h - 13; z0, z1 = 216, 306
+    c = pen('solid', [(m - n, z0), (m + n, z0), (m + h, z1), (m - h, z1)]); did('an outline drawn on the pier, corner by corner', c and len(of(c)['shape']['v']) == 4)
+    press(app, 'edit'); W_, H_ = h - n, (z1 - z0) / 6; chord = math.hypot(W_, H_) * 6; mid = (W_ * (1 - math.cos(math.pi / 4)), H_ * math.sin(math.pi / 4)); sag = (mid[1] * W_ - mid[0] * H_) / math.hypot(W_, H_) * 6
+    tap(app, *at(m + n, z0)); otype(app, 'cs', f'-{sag:.2f}"'); tap(app, *at(m - h, z1)); otype(app, 'cs', f'-{sag:.2f}"'); did('its two sides bent to follow the arches', sum(bool(q.get('mid')) for q in of(c)['shape']['v']) == 2); u.screenshot(path=str(OUT / 'bay-elevation-2.png')); press(app, 'edit')
+    first = of(c)['outs'][0]['id']; press(app, f'face:{first}'); D = 48; tall = z1 - z0
+    for i, t in enumerate((25, 45, 65, 90)):
+        if i: press(app, 'face:own'); press(app, 'more')
+        otype(app, 'd', f'{D * (1 - math.cos(math.radians(t))):.2f}"'); otype(app, 'b', f'-{(tall - 3) * math.sin(math.radians(t)):.2f}"')
+    did('four more outlines further out, each lower part gone: it spreads as it rises', len(of(c)['outs']) == 4 and len({round(q['b']) for q in of(c)['outs']}) == 4, outs=[[round(q['d'], 1), round(q['b'], 1)] for q in of(c)['outs']]); s0 = of(c)['s']
+    app.key('Escape'); app.key('Escape'); tap(app, *at(m, 270)); u.click('#xDup'); u.wait_for_timeout(300); c2 = next(q['id'] for q in wins(app) if q.get('fill') == 'solid' and q['id'] != c); typed(app, '#oA', f'{(s0 + step) * 6:.3f}"'); did('the same on the next pier: duplicated, its distance typed', abs(of(c2)['s'] - s0 - step) < .01, s=[s0, of(c2)['s']], toast=u.inner_text('#toast'))
+    l = draw('rect', 'solid', (1, 306), (101, 322)); size(sill="25'6", head="27'"); press(app, f"face:{of(l)['outs'][0]['id']}"); otype(app, 'd', "4'"); did('the ledge: a rectangle 4 ft out', of(l)['outs'][0]['d'] == 48); u.screenshot(path=str(OUT / 'bay-elevation-3.png')); close(); u.screenshot(path=str(OUT / 'bay-plan.png'))
+    v0 = whole(app); pic('3d', 0, 0, 3); pic('3d-low', -160, 120, 0)
+    elev(f, 55, 60); tap(app, *at(R[0]['s'] + 2, 20)); size(width="11'"); Q = [q for q in wins(app) if q.get('frame')]; did('later edit: the glass made 11 ft wide; all three follow, faces still 1\'-6" wider, posts still about the door', all(q['width'] == 22 and q['outs'][0]['l'] == 18 and q['frame']['posts'][0]['u'] == -31.5 for q in Q)); app.key('Meta+z'); did('taken back', whole(app) == v0)
+    a = at(R[0]['s'], 100); evdrag(app, a, (a[0] - 25, a[1]), up=False); app.key('Escape'); u.mouse.up(); did('a pull stopped with Esc leaves nothing', whole(app) == v0)
+
+def round_(app, u, line, level, elev, draw, pen, size, of, pic, at, close, did=did, **_):
+    f = line(20, 60, "40'<0", 24); app.key('v'); app.click(60, 60); typed(app, '#wB', '60'); w = app.state()['walls'][f]; did('a wall 2 ft thick, bowed 5 ft', w.get('bulge')); level("14'"); y = 60 + abs(w['bulge']) * (1 if u.evaluate('i => { const w = __rg.state.walls[i]; return __rg.A.geo.walls.get(i).P[Math.floor(__rg.A.geo.walls.get(i).P.length / 2)][1] > 60; }', f) else -1)
+    elev(f, 60, y); g = draw('rect', 'glass', (30, 50), (42, 110)); u.click('#evMore'); otype(app, 'at', '18"'); press(app, 'more'); o = of(g); press(app, 'edit'); did('a rectangle, and a second outline on the face', o['outs'][0]['d'] in (0, 24))
+    # its own corners: three instead of four, and not centred
+    app.key('Delete'); u.wait_for_timeout(150); n = len(of(g)['outs'][0]['shape']['v'])
+    for x, (a, b) in zip(range(3), (('-1\'6', "2'"), ("9'", "3'"), ("2'", "11'"))): press(app, 'edit'); press(app, 'edit'); V = u.evaluate("""async i => { const F = await import('/src/form.js'), o = __rg.state.wins[i]; return F.endOutline(o, o.outs[0]).map(c => c.p); }""", g); s = of(g)['s']; tap(app, *at(s + V[x][0] / 6, V[x][1])); otype(app, 'cx', a); otype(app, 'cz', b)
+    q = of(g)['outs'][0]; did('that outline made a triangle, off to one side; the inner one is still a rectangle', n == 3 and len(q['shape']['v']) == 3 and not of(g).get('shape'), out=q); u.screenshot(path=str(OUT / 'round-elevation.png')); app.key('Escape'); app.key('Escape')
+    b = pen('solid', [(28, 14), (52, 14), (46, 4), (34, 4)]); press(app, f"face:{of(b)['outs'][0]['id']}"); otype(app, 'd', "2'"); otype(app, 'l', '-2\''); otype(app, 'r', "-2'"); did('a bracket on the curved face, narrower further out', of(b)['outs'][0]['l'] == -24 and u.evaluate('__rg.A.solids[0].valid')); close(); u.screenshot(path=str(OUT / 'round-plan.png')); pic('3d', 0, 0, 3); t = whole(app)
+    app.key('v'); app.key('Escape'); app.click(20 + 4, 60 + (y - 60) * .33) if False else None; elev(f, 60, y); tap(app, *at(of(g)['s'] + of(g)['width'] / 2, 80)); typed(app, '[data-f=head]', "10'"); did('later edit: the inner outline made higher; the triangle keeps its shape and follows', of(g)['head'] == 120 and len(of(g)['outs'][0]['shape']['v']) == 3); app.key('Meta+z'); did('taken back', whole(app) == t)
+
+def edge(app, u, line, level, elev, draw, pen, size, of, pic, at, close, toast, did=did, **_):
+    f = line(20, 60, "40'<0", 24); level("14'"); elev(f, 60, 60); a = draw('rect', 'glass', (10, 0), (24, 90)); u.click('#evMore'); press(app, 'more'); app.key('Escape'); b = draw('arch', 'glass', (34, 0), (48, 110)); press(app, 'more') if u.locator('[data-b=more]').count() else (u.click('#evMore'), press(app, 'more'))
+    def no(k, v, word, what): t = whole(app); otype(app, k, v); s = toast(); did(what, whole(app) == t and word in s, said=s)
+    no('l', "6'", 'beside it', 'a flare into the opening beside it is refused, with the reason'); no('r', "20'", 'end of the wall', 'a flare past the end of the wall is refused'); no('d', "3'", 'thick', 'an outline deeper than the wall is refused'); otype(app, 'l', "2'"); otype(app, 'b', "1'"); did('an outline that goes below the floor is cut off there', u.evaluate('__rg.A.wins.every(w => w.valid && (!w.form || w.form.ok))'))
+    c = pen('glass', [(60, 30), (74, 30), (74, 90), (67, 50), (60, 90)]); did('an outline with a notch is drawn', c); t = whole(app); press(app, 'edit') if u.locator('[data-b=edit]').count() else None; evdrag(app, at(67, 50), at(67, 20)); did('pulling the notch through the bottom edge is refused', whole(app) == t and 'cross' in toast(), said=toast()); u.click('#evX')
+    app.key('Escape'); app.click(26, 60); typed(app, '#wT', '6'); q = u.evaluate("__rg.A.wins.map(w => [w.valid, w.form?.ok, w.form?.why])"); did('the wall made 6 in thick: nothing is lost or wrong without a word', all(x[1] in (True, None) or x[2] for x in q), openings=q, marks=u.evaluate("__rg.A.checks.filter(c => c.kind === 'geometry').map(c => c.msg)")); app.key('Meta+z'); pic('3d', 0, 0, 3)
+RUN = {'bay': bay, 'round': round_, 'edge': edge}
+main()

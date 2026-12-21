@@ -100,8 +100,8 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     const o = s.doors[id] || s.wins[id]; if (map[o.wall]) continue;
     const door = !!s.doors[id], F = frame(s.walls[o.wall]);
     // the next free spot after it, else before it
-    let pl = placeOn(s, o.wall, o.s + o.width * 1.5 + 4, o.width, { tol: 0 });
-    if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6) pl = placeOn(s, o.wall, o.s - o.width / 2 - 4, o.width, { tol: 0 });
+    let pl = placeOn(s, o.wall, o.s + o.width * 1.5 + 4, o.width, { tol: 0, body: o.fill === 'solid' });
+    if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6) pl = placeOn(s, o.wall, o.s - o.width / 2 - 4, o.width, { tol: 0, body: o.fill === 'solid' });
     if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6 || pl.s + o.width > F.L) return { error: `No room for another ${door ? 'door' : 'window'} this size on the wall` };
     const nid = rid(door ? 'd' : 'n'); out.push(nid);
     ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, ...winLook(o) });
