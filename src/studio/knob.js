@@ -14,7 +14,7 @@ class Control {
   at(v) { if (this.wrap) { const n = this.max - this.min; v = ((((v - this.min) % n) + n) % n) + this.min; } const q = Math.round((v - this.min) / this.step) * this.step + this.min; return +(this.wrap && q >= this.max ? this.min : clamp(q, this.min, this.max)).toFixed(4); }
   near(v) { const m = this.marks.find((k) => Math.abs((k.v ?? k) - v) < (this.pull ?? this.step * 1.5)); return m == null ? v : m.v ?? m; }
   // take a value from the hand or the keyboard
-  take(v, done = false) { const q = this.at(v); if (q !== this.v) { tick(this.marks.some((m) => (m.v ?? m) === q) ? 1 : 0.5); this.v = q; this.tell(); this.oninput(q); } if (done) this.onchange(this.v); }
+  take(v, done = false) { const q = this.at(v); this.lit = performance.now() + 900; if (q !== this.v) { tick(this.marks.some((m) => (m.v ?? m) === q) ? 1 : 0.5); this.v = q; this.tell(); this.oninput(q); } if (done) this.onchange(this.v); }
   set(v) { const q = this.at(v); if (this.held || (q === this.v && this.told)) return; this.v = this.raw = q; this.tell(); }
   tell() { this.told = true; const e = this.el, t = this.format(this.v), b = this.isBad(this.v); e.setAttribute('aria-valuenow', this.v); e.setAttribute('aria-valuetext', `${t}${b ? `, ${b === true ? 'does not fit' : b}` : ''}`); if (this.out && !this.field) this.out.textContent = t; e.classList.toggle('bad', !!b); this.go(); }
   isBad(v) { return this.bad ? this.bad(v) : false; }
@@ -41,7 +41,7 @@ class Control {
 export class Knob extends Control {
   constructor(o) {
     super(o); this.size = o.size || (this.jog ? 90 : 58); this.box = this.size + (this.jog ? 34 : 28); this.cv = h('canvas', { 'aria-hidden': 'true' }); this.out = h('span', { class: 'kn-v' });
-    this.el = h('div', { class: `kn${this.jog ? ' jog' : ''}`, role: 'slider', tabindex: 0, 'aria-label': this.label, 'aria-valuemin': this.min, 'aria-valuemax': this.max }, h('span', { class: 'kn-l' }, this.label), this.cv, this.out); this.cv.style.width = this.cv.style.height = `${this.box}px`; this.wire(this.cv); this.th = this.to(); this.w = 0; this.dip = 0; this.b = 0; this.tell();
+    this.el = h('div', { class: `kn${this.jog ? ' jog' : ''}`, role: 'slider', tabindex: 0, 'aria-label': this.label, 'aria-valuemin': this.min, 'aria-valuemax': this.max }, h('span', { class: 'kn-l' }, this.label), this.cv, this.out); this.cv.style.width = this.cv.style.height = `${this.box}px`; this.wire(this.cv); this.th = this.to(); this.w = 0; this.dip = 0; this.b = 0; this.gw = 0; this.lit = 0; for (const k of ['focus', 'blur']) this.el.addEventListener(k, () => this.go()); this.tell();
   }
   angle(v) { const u = (v - this.min) / (this.max - this.min); return this.wrap ? u * TAU + (this.turn0 || 0) : (-0.75 + 1.5 * u) * Math.PI; }
   // while it is held the body leans a little towards the next notch before it falls into it
@@ -50,18 +50,18 @@ export class Knob extends Control {
   where(ev) { const r = this.cv.getBoundingClientRect(), x = ev.clientX - r.left - r.width / 2, y = ev.clientY - r.top - r.height / 2; return { x: ev.clientX, y: ev.clientY, a: Math.atan2(x, -y), r: Math.hypot(x, y) }; }
   pullTo(ev) { const q = this.where(ev), p = this.p0; this.p0 = q; const n = this.max - this.min, k = ev.shiftKey ? 0.18 : 1; if (this.jog) { let d = q.a - p.a; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return this.raw + (q.r < 9 ? 0 : (d / (this.wrap ? TAU : 1.5 * Math.PI)) * n * k); } return this.raw + (((q.x - p.x) - (q.y - p.y)) / 170) * n * k; }
   frame(dt) {
-    const to = this.to(); let d = to - this.th; if (this.wrap) d = ((((d + Math.PI) % TAU) + TAU) % TAU) - Math.PI; const bad = this.isBad(this.v) ? 1 : 0, dip = this.held ? 1 : 0;
-    if (still()) { this.th = to; this.w = 0; this.b = bad; this.dip = dip; } else { for (let i = 0; i < 4; i++) { const s = dt / 4000; this.w += ((this.held ? 2600 : 900) * d - (this.held ? 88 : 44) * this.w) * s; this.th += this.w * s; d -= this.w * s; } const k = 1 - Math.exp(-dt / 45); this.b += (bad - this.b) * k; this.dip += (dip - this.dip) * k; }
-    this.paint(); const on = Math.abs(d) > 0.0006 || Math.abs(this.w) > 0.01 || Math.abs(bad - this.b) > 0.01 || Math.abs(dip - this.dip) > 0.01; if (!on) { this.th = to; this.w = 0; this.b = bad; this.dip = dip; this.paint(); } return on;
+    const to = this.to(); let d = to - this.th; if (this.wrap) d = ((((d + Math.PI) % TAU) + TAU) % TAU) - Math.PI; const bad = this.isBad(this.v) ? 1 : 0, dip = this.held ? 1 : 0, now = performance.now(), live = !this.off && (this.held || now < this.lit || this.el.matches(':focus-visible')) ? 1 : 0;
+    if (still()) { this.th = to; this.w = 0; this.b = bad; this.dip = dip; this.gw = live; } else { for (let i = 0; i < 4; i++) { const s = dt / 4000; this.w += ((this.held ? 2600 : 900) * d - (this.held ? 88 : 44) * this.w) * s; this.th += this.w * s; d -= this.w * s; } const k = 1 - Math.exp(-dt / 45); this.b += (bad - this.b) * k; this.dip += (dip - this.dip) * k; this.gw += (live - this.gw) * (1 - Math.exp(-dt / (live ? 60 : 260))); }
+    this.paint(); const on = Math.abs(d) > 0.0006 || Math.abs(this.w) > 0.01 || Math.abs(bad - this.b) > 0.01 || Math.abs(dip - this.dip) > 0.01 || Math.abs(live - this.gw) > 0.01 || now < this.lit; if (!on) { this.th = to; this.w = 0; this.b = bad; this.dip = dip; this.gw = live; this.paint(); } return on;
   }
   paint() {
     const B = this.box, d = Math.min(3, devicePixelRatio || 1), c = this.cv, dark = this.dark?.() ?? false; if (c.width !== Math.round(B * d)) c.width = c.height = Math.round(B * d); const g = c.getContext('2d'), m = B / 2, R = this.size / 2 + (this.jog ? 11 : 8), ink = dark ? '#fff' : '#111211'; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, B, B); g.globalAlpha = this.off ? 0.45 : 1;
     const arc = (a, b, w, s, al = 1, r = R) => { g.globalAlpha = al * (this.off ? 0.45 : 1); g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.arc(m, m, r, a - Math.PI / 2, b - Math.PI / 2); g.stroke(); }, A = (v) => this.angle(v); g.lineCap = 'butt';
     // the ring: thin where any value will do, and a red band where it will not
-    if (this.day) { arc(0, TAU, 1.1, ink, 0.32); arc(A(this.day[0]), A(this.day[1]), 3, ink, 1); } else if (this.wrap) arc(0, TAU, 1.3, ink, 0.4); else { arc(A(this.min), A(this.max), 1.3, ink, 0.4); g.lineCap = 'butt'; arc(A(this.min), Math.max(A(this.min), Math.min(A(this.max), this.th)), 2.4, ink, 1); }
+    if (this.day) { arc(0, TAU, 1.1, ink, 0.32); arc(A(this.day[0]), A(this.day[1]), 3, ink, 1); } else if (this.wrap) arc(0, TAU, 1.3, ink, 0.4); else { arc(A(this.min), A(this.max), 1.3, ink, 0.4); g.lineCap = 'butt'; const to = Math.max(A(this.min), Math.min(A(this.max), this.th)); arc(A(this.min), to, 2.4, ink, 1); if (this.gw > 0.01 && dark) { g.save(); g.shadowColor = `rgba(255, 255, 255, ${0.95 * this.gw})`; g.shadowBlur = 7; g.lineCap = 'round'; arc(A(this.min), to, 2.4, '#ffffff', this.gw); g.restore(); } }
     if (!this.off) for (const [a, b, z] of this.zones) arc(A(a), A(b), 1.6 + 3 * z, RED(dark), 1);
     for (const k of this.marks) { const a = A(k.v ?? k), s = Math.sin(a), q = -Math.cos(a), l = k.big ? 6 : 4; g.globalAlpha = this.off ? 0.3 : 0.85; g.strokeStyle = ink; g.lineWidth = k.big ? 1.6 : 1.1; g.beginPath(); g.moveTo(m + s * (R + 2), m + q * (R + 2)); g.lineTo(m + s * (R + 2 + l), m + q * (R + 2 + l)); g.stroke(); if (k.t) { g.fillStyle = ink; g.font = '600 9px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k.t, m + s * (R + 12), m + q * (R + 12)); } }
-    g.globalAlpha = this.off ? 0.5 : 1; drawCap(g, m, m, this.size - this.dip * 0.8, this.th, { jog: this.jog, dark, bad: this.b, dip: this.dip, dpr: d, lamp: this.lamp?.() }); g.globalAlpha = 1;
+    g.globalAlpha = this.off ? 0.5 : 1; drawCap(g, m, m, this.size - this.dip * 0.8, this.th, { jog: this.jog, dark, bad: this.b, dip: this.dip, glow: this.gw, dpr: d, lamp: this.lamp?.() }); g.globalAlpha = 1;
   }
 }
 // a fader: a cap in a slot. Its height is the height of the thing it sets, so it can stand beside a drawing of it
