@@ -25,7 +25,7 @@ import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './c
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
 import { openElevation } from './elevation.js';
-import { upset, keepPlaces } from './rows.js';
+import { upset, keepPlaces, freshIds } from './rows.js';
 import { shaped, nameOf } from './profile.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 
@@ -539,6 +539,7 @@ function commit(op, first = null) {
   first?.(); put(op); return true;
 }
 function put(op) {
+  const born = state.rows ? freshIds(state, applyOp(cloneState(state), op)) : []; if (born.length) op = { t: 'batch', ops: [op, ...born], label: describeOp(op, names) };
   const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;

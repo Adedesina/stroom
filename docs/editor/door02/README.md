@@ -2,6 +2,8 @@
 
 **Yes, and nothing is said.** Evidence only: no change to the app.
 
+> **Fixed afterwards (2026-12-21, owner: "use new IDs").** An opening that comes to a row now has an ID of its own, by the number buttons and also when the row grows with its wall or its columns, which this evidence had not tried. Same scenarios on the changed app: the chair stays alone on all three fronts and with windows, undo and redo exact, 3 asked for gives 3. Tests: EL34, EL35, two unit checks; EL26 now expects one new ID. Browser tests 162 of 164 (TF04, TF05 need the network), unit pages 58, 164, 47, 218 saved plans replay the same, 37 earlier benchmark results the same but for IDs. **Left as it was:** a window changed by itself that goes because the *wall* got shorter comes back with its own size when the wall grows, under a new ID; by the number buttons it comes back plain.
+
 ![Whose chair is it](whose-chair.png)
 
 When a row gets fewer openings, one goes, but a group still holds its ID. When the row grows again, the same ID is given to a new opening, wherever that one stands. The group, and the permanent ID in the IFC file, then point at an entrance nobody chose.

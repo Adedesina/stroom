@@ -10,7 +10,7 @@ import * as hist from './src/history.js';
 import { sunAt, SEASONS, DEFAULT_SITE, sunTimes } from './src/sun.js';
 import { turnToWall } from './src/suggest.js';
 import * as fit from './src/fit.js';
-import { rowFrom, rearranged, upset } from './src/rows.js';
+import { rowFrom, rearranged, upset, freshIds } from './src/rows.js';
 const out = document.getElementById('out'); let fails = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fails++; out.insertAdjacentHTML('beforeend', `<div class="${cond ? 'p' : 'f'}">${cond ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
 const build = (ops) => { const s = baseState(TEST_SHELL); ops.forEach((o) => applyOp(s, o)); return s; };
@@ -103,6 +103,8 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
   to(s, 2); ok('one fewer: the one that was turned is not the one that goes', all(s).length === 2 && s.wins['r-2']?.door.swing === 1);
   const t = grow(3); applyOp(t, { t: 'setWin', id: 'one', set: { door: { ...door, width: 5 } } }); applyOp(t, { t: 'setWin', id: 'r-1', set: { door: { ...door, width: 4 } } }); const b4 = JSON.stringify(t); ok('fewer than were changed by themselves: refused, nothing changes', !!to(t, 1).say && JSON.stringify(t) === b4);
   const u = grow(3), v = cloneState(u), op = { t: 'setRow', id: 'r', set: { width: 5 } }; applyOp(v, op); ok('an opening too narrow for its door is asked about', upset(u, v, op)?.smaller.length === 3);
+  const g = grow(3), had = new Set(all(g).map((o) => o.id)); to(g, 2); const left = new Set(all(g).map((o) => o.id)); to(g, 3); const back = all(g).filter((o) => !left.has(o.id)); ok('one that comes back to a row is a new one, the others keep their ids', back.length === 1 && !had.has(back[0].id) && all(g).filter((o) => left.has(o.id)).length === 2);
+  const w = start(), W1 = { t: 'editWall', id: 'dw', set: { x2: 60 } }, W2 = { t: 'editWall', id: 'dw', set: { x2: 100 } }; applyOp(w, { t: 'delWin', id: 'one' }); applyOp(w, { t: 'addRow', id: 'r', row: { ...row, n: 4, gap: 12, lock: { gap: true, width: true } } }); const w0 = cloneState(w), f0 = freshIds(w0, w0); applyOp(w, W1); const short = cloneState(w); applyOp(w, W2); const f = freshIds(short, w), z = applyOp(cloneState(short), { t: 'batch', ops: [W2, ...f] }), gone4 = Object.keys(w0.wins).filter((i) => !short.wins[i]); ok('a row that grows with its wall: new ids for the new ones, the same places, and nothing to do where nothing came', !f0.length && gone4.length > 0 && all(z).length === all(w).length && gone4.every((i) => !z.wins[i]) && Object.keys(short.wins).every((i) => z.wins[i]) && JSON.stringify(all(z).map((o) => [o.s, o.width])) === JSON.stringify(all(w).map((o) => [o.s, o.width])));
   const o = start(); applyOp(o, { t: 'addRow', id: 'r', row: { ...row, n: 3, names: { 0: 'one' }, own: { 0: { door } } } }); ok('a row saved before this keeps its one door', all(o).length === 3 && all(o).filter((q) => q.door).length === 1 && !!o.wins.one.door);
 }
 
