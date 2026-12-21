@@ -61,11 +61,11 @@ PASS EL11 Draw a tall arch where the wall above stops, and one that ends inside 
 PASS EL16 Change one arch between columns, then put a column before it and take it away
      the narrow one stands at [115.0], with a column more at [115.0] (6 to 5 arches), without it at [115.0] (6), and with a column moved at [115.0]; two changed side by side: [111, 122, True]
 PASS EL22 Put a row with an entrance in it between the columns, and back to even spacing
-     6 openings, 5 between the columns, all of them old ids True, none further than 10.0 cells; entrance {'rotacbz-2': {'width': 14, 'head': 84, 'swing': -1}}, then {'rotacbz-2': {'width': 14, 'head': 84, 'swing': -1}}, even again {'rotacbz-2': {'width': 14, 'head': 84, 'swing': -1}}, ids kept True; tried only: same True; undo True True; reopened True
+     6 openings, 5 between the columns, all of them old ids True, none further than 10.0 cells; entrance {'rhufvd5-2': {'width': 14, 'head': 84, 'swing': -1}}, then {'rhufvd5-2': {'width': 14, 'head': 84, 'swing': -1}}, even again {'rhufvd5-2': {'width': 14, 'head': 84, 'swing': -1}}, ids kept True; tried only: same True; undo True True; reopened True
 PASS EL27 A column that moves an entrance along the wall, and one that just does not
      ['This would move an entrance 2′-2″ along the wall. Nothing has changed yet.', 'Leave it as it was', 'Do it anyway', 'Do it, but keep the entrance where it stands']; stays True, opens True, undo True, redo True; half an inch deeper: ['This would move an entrance 2′-2¼″ along the wall. There is no room for it to stay. Nothing has changed yet.', 'Leave it as it was', 'Do it anyway']; just off the wall: [], in another space: ['This would take away an opening: the spaces between the columns no longer have a place for it. Nothing has changed yet.', 'Leave it as it was', 'Do it anyway'
 PASS EL32 Chosen places when the wall or a column changes afterwards
-     entrance kept True; wall longer, they stay True; column into one: they stay True, told ['nis89ln'], 2 marks; asked False False; 3 of them again True
+     entrance kept True; wall longer, they stay True; column into one: they stay True, told ['n3iranw'], 2 marks; asked False False; 3 of them again True
 PASS RP01 Undo takes back a storey height, a slab and a level name
      ['Lobby', 240, 24]; back True, forward True, drawing untouched True, copy clean True; "5 / 5 · Lobby: 20′ floor to floor"
 PASS GE01 Draw any outline, corner by corner, then change it
@@ -92,7 +92,7 @@ PASS I06 Drag an existing control point
 PASS O03 Rehost an opening to another wall
      host rN -> rE, valid=True
 PASS F03 Duplicate and move furniture
-     copy f33t6ra moved to (6, 8); original stayed (22, 14); copy problems=[]
+     copy fijum39 moved to (6, 8); original stayed (22, 14); copy problems=[]
 PASS R01 Undo and redo each supported command
      draw wall: ok; move furniture: ok; rotate furniture (R): ok; mirror furniture (M): ok; duplicate (Cmd+D): ok; flip door (click): ok; move door (drag): ok; move window (drag): ok; split wall (S): ok; offset wall (O): ok; group (Cmd+G): ok; lock (L): ok; glass wall (inspector): ok; delete (Delete): ok
 PASS L01 Add a level above
@@ -121,7 +121,7 @@ FAIL C07 Disable angular snapping and draw freely
 FAIL M01 Search an address on the map and use its lot
      error: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.
 PASS TF03 Select a wall on a floor of 480 walls
-     selected p5_3_S; the press and release took at most 90 ms; then: "Moving up 6 in breaks:
+     selected p5_3_S; the press and release took at most 92 ms; then: "Moving up 6 in breaks:
 --
 PASS GT03 Repeat a floor, linked and separate (flats, offices)
      walls and doors per level: repeated [[5, 1], [5, 1], [5, 1], [5, 1]]; a wall added on Level 3 [[6, 1], [6, 1], [6, 1], [6, 1]]; Level 3 made its own and edited [[6, 1], [6, 1], [7, 1], [6, 1]]; after reload the same=True; ['Level 1', 'Level 2', 'Level 3', 'Level 4']
@@ -150,7 +150,7 @@ PASS EL17 Make one arch of a row an entrance
 PASS EL23 Ask for an arrangement that has no opening for the entrance, or no clear one
      nothing changed and why: [(True, 'Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.'), (True, 'Not changed: it is not clear which opening an entrance should go to. Move the entrance or take its door out first.'), (True, 'Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.')]; one with three instead: (1, 3, True)
 PASS EL28 Another number for a row with an entrance: how far it goes, and putting it back
-     pointing says [['rjuyri3-4', '4′-11⅝″']], it goes 59.66 in; "The entrance moved 4′-11⅝″. Put it back where it stood"; put back True; undo True; the drawing keeps its height True
+     pointing says [['rt5zea7-4', '4′-11⅝″']], it goes 59.66 in; "The entrance moved 4′-11⅝″. Put it back where it stood"; put back True; undo True; the drawing keeps its height True
 PASS EL33 Repeat an entrance: every copy is a whole entrance
      steps [(3, True), (2, True), (3, True), (2, True)]; all alike True; one changed by itself True; it stays when one goes True
 PASS RP02 A typed distance works when openings overlap
@@ -195,7 +195,7 @@ PASS SV03 The browser crashes on a big drawing
 PASS TB02 Edit an old version in a second tab
      saved [0, 8]; kept copy [0, 16, 24], the same after reopening [0, 16, 24]; back to the first [0, 8]; file stroom-other-version.json; delete asks twice True
 PASS TL01 Type lengths that miss a corner by a hair
-     "Joined to the wall end: 0.30 in longer than typed"; end {'id': 'w9yu5w5', 'x1': 0, 'y1': 0, 'x2': 0, 'y2': 20, 'thick': 15}; slab 183 sf; 2 in short stays 118 in
+     "Joined to the wall end: 0.30 in longer than typed"; end {'id': 'wz9u7y5', 'x1': 0, 'y1': 0, 'x2': 0, 'y2': 20, 'thick': 15}; slab 183 sf; 2 in short stays 118 in
 PASS ST06 A stair in a tall storey
      2 turns, flights [11, 10, 10, 10] of 7.683 in; one turn refused True; issues []; risers even True; headroom 143.7 in between turns, 80.2 in under the floor; opening 45.5 sf = treads under it 45.5 sf; reopened True
 --
@@ -251,7 +251,7 @@ PASS GE14 A curve runs on into a straight wall without a slit or a line
 PASS CT02 A picked piece shows on the plan before it is placed
      preview ['bed_queen', 'bed_king_made', 24, 13, 0], turned ['bed_queen', 'bed_king_made', 23, 14, 1]; after Esc nothing: True; Cmd+Z only puts the piece back: True; Esc during a drag: True
 PASS CT07 Old plans, and a symbol this Stroom does not know
-     a plain bed is stored as {'id': 'fgy903s', 'type': 'bed_queen', 'x': 15, 'y': 13, 'rot': 0}; {'same': True, 'wrong': True, 'art': True, 'king': 'King bed, made up', 'cut': 'Full bed'}
+     a plain bed is stored as {'id': 'f60k20b', 'type': 'bed_queen', 'x': 15, 'y': 13, 'rot': 0}; {'same': True, 'wrong': True, 'art': True, 'king': 'King bed, made up', 'cut': 'Full bed'}
 PASS FG04 Find and place a piece with the keyboard, and by dragging
      P: [True, 'catQ']; Esc: [False, 'catOpen']; typed and Enter: [False, 'luggage_rack'], placed ['luggage_rack']; dragged in: ['daybed', 'luggage_rack'], library out of the way while dragging: True
 --
@@ -333,7 +333,7 @@ PASS GE10 Without the library for joining solids
 PASS GE15 Every plain opening is in the finished solid
      wall, opening, made, area cut less the area by hand in sq in: [('square', 'window', True, 0.0), ('square', 'arch', True, -2.38), ('square', 'open arch', True, -2.38), ('square', 'door', True, 0.0), ('slanting', 'window', True, 0.0), ('slanting', 'arch', True, -2.38), ('slanting', 'open arch', True, -2.38), ('slanting', 'door', True, 0.0), ('curved', 'window', True, -0.22), ('curved', 'arch', True, -2.57), ('curved', 'open arch', True, -2.66), ('curved', 'door', True, -0.21)]
 PASS CT03 Place, turn, undo, redo, copy, save and reopen
-     placed {'id': 'f5sknll', 'type': 'dining4', 'x': 15, 'y': 15, 'rot': 1, 'd': 60, 'sym': 'dine_round6'}; undo True, redo True; copy ['dine_round6', 'dine_round6']; moved to (29, 19); same after reopening True; recent ['dine_round6']
+     placed {'id': 'fvqfh1p', 'type': 'dining4', 'x': 15, 'y': 15, 'rot': 1, 'd': 60, 'sym': 'dine_round6'}; undo True, redo True; copy ['dine_round6', 'dine_round6']; moved to (29, 19); same after reopening True; recent ['dine_round6']
 PASS CT08 On a floor that is slow to check, the preview still keeps up
      shown ['block', 'bed_king_made'], stored ['box']; once placed, 1 overlap is flagged
 PASS FG05 A tall building beside the tool rail
@@ -393,7 +393,7 @@ PASS CK02 Furniture goes to the nearest spot that is physically free
 PASS CR09 Drag a wall whose rounded corner overlaps it by an inch
      no gap before True; corner moved whole True, joined after True; one undo True; an older saved edit replays the same True
 PASS X02 Performance: inference and preview on a large plan
-     480 walls: inference 0.33 ms per pointer position; drawing preview (solve + analyse + paint) median 75.8 ms per move
+     480 walls: inference 0.28 ms per pointer position; drawing preview (solve + analyse + paint) median 75.1 ms per move
 PASS EL05 Make the wall too short for its arches
      all 9 still there; "9 × 9′-10⅛″ needs 88′-7″. The wall has 66′-7⅜″.
 --
@@ -402,7 +402,7 @@ PASS EL10 Draw arches two storeys high
 PASS EL15 A tall arch with glass where a floor passes
      floor 12328.715 cells, with the glass 23.622 less, by hand 23.622; with no glass 12328.715
 PASS EL21 The elevation shows a hole only where the wall is cut
-     trying 6: drawing matches the cut True, 1 not drawn as a hole; kept: matches True, not a hole ['n3eptgp']; clicked in the drawing and selected True; wall taken away: 6 holes again, matches True
+     trying 6: drawing matches the cut True, 1 not drawn as a hole; kept: matches True, not a hole ['nlddu38']; clicked in the drawing and selected True; wall taken away: 6 holes again, matches True
 PASS EL26 Another number for an evenly spaced row with an entrance
      [(5, True), (7, True)]; to 5 and back to 6 the same but for one new id: True; 8: "This would put an entrance in another opening, 18′-7¾″ along the wall. Nothing has changed yet.", left: True
 PASS EL31 Repeat an opening along part of a wall, more than fit, and the evenly spaced one that runs into columns

@@ -40,10 +40,12 @@ PASS SP31 Two storeys square on: an arch through both
      1 arch, head 160 in; cuts the level above 1
 PASS SP37 A solid goes round the corner
      round the corner True; pulled out 60 in past its end; closed True; 1146744 to 1152849 cubic in; ""
+PASS SP41 Open a drawing with no site after one that has a site: no streets left behind
+     with a site {'data': True, 'geo': True}; then without {'data': False, 'geo': False}
 
-10/10 passed
+11/11 passed
 PASS SP02 Draw walls by clicking
-     5 walls; the new one [{'id': 'wokt79r', 'x1': 10, 'y1': 10, 'x2': 30, 'y2': 10}]
+     5 walls; the new one [{'id': 'wixat1k', 'x1': 10, 'y1': 10, 'x2': 30, 'y2': 10}]
 PASS SP06 Split, offset and delete a wall from the tray and the card
      5 walls after the split; offset panel says: Type how far, then Enter. A minus sign puts it on the other side
 PASS SP10 Stairs and a lift between two levels

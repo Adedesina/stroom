@@ -1,8 +1,8 @@
 ok   four walls drawn, the front 3 ft deep 
 ok   storey made 28 ft {'clear': 324}
 ok   arch drawn, then typed: 10 ft wide, crown 23 ft, rise 5 ft 
-ok   glass 30 in back; a second outline on the stone face, 1'-6" wider each side and 2'-6" higher {'outline': {'l': 18, 'r': 18, 'b': 0, 't': 30, 'id': 'ekpzgy0', 'd': 0}}
-ok   frame, two posts not evenly placed, two rails, a pair of doors {'frame': {'edge': 3, 'bar': 3, 'depth': 5, 'posts': [{'id': 'bbf3ntq', 'u': -31.5, 'z0': 105}, {'id': 'bsadufi', 'u': 31.5, 'z0': 105}], 'rails': [{'id': 'bzv944g', 'z': 106.5}, {'id': 'b229ve9', 'z': 186}]}}
+ok   glass 30 in back; a second outline on the stone face, 1'-6" wider each side and 2'-6" higher {'outline': {'l': 18, 'r': 18, 'b': 0, 't': 30, 'id': 'e0ix6ah', 'd': 0}}
+ok   frame, two posts not evenly placed, two rails, a pair of doors {'frame': {'edge': 3, 'bar': 3, 'depth': 5, 'posts': [{'id': 'b9h2cln', 'u': -31.5, 'z0': 105}, {'id': 'bl371jg', 'u': 31.5, 'z0': 105}], 'rails': [{'id': 'buofzps', 'z': 106.5}, {'id': 'ba49375', 'z': 186}]}}
 ok   three along the front, evenly {'at': [6.333333, 41, 75.666667]}
 ok   an outline drawn on the pier, corner by corner 
 ok   its two sides bent to follow the arches 
@@ -62,8 +62,8 @@ ok   no page errors {'errors': []}
 11 of 11
 outside requests stopped: none
 ok   four walls, the shopfront on the left side, 2 ft deep 
-ok   glass 18 in back; the outline on the face 2 ft wider one side, 6 in the other, 1'-6" higher {'out': {'l': 24, 'r': 6, 'b': 0, 't': 18, 'id': 'edcyj18', 'd': 24}}
-ok   a column on the wall: narrower as it rises, and no longer 18 in deep above {'out': {'id': 'eoyc5hp', 'd': 18, 'l': 0, 'r': 0, 'b': 0, 't': -60}}
+ok   glass 18 in back; the outline on the face 2 ft wider one side, 6 in the other, 1'-6" higher {'out': {'l': 24, 'r': 6, 'b': 0, 't': 18, 'id': 'epq7tp6', 'd': 24}}
+ok   a column on the wall: narrower as it rises, and no longer 18 in deep above {'out': {'id': 'e93319p', 'd': 18, 'l': 0, 'r': 0, 'b': 0, 't': -60}}
 ok   the cut as worked out by hand {'app': 473688, 'hand': 473687.99975}
 ok   later edit: glass made lower; the outline on the face follows 
 ok   taken back 
@@ -75,15 +75,15 @@ ok   no page errors {'errors': []}
 11 of 11
 outside requests stopped: none
 ok   four walls 
-ok   one corner rounded {'wall': 'ws2se5l'}
-ok   two arches with a flare {'out': [{'l': 9, 'r': 9, 'b': 0, 't': 9, 'id': 'e2kxbjt', 'd': 0}]}
+ok   one corner rounded {'wall': 'wlv0ldq'}
+ok   two arches with a flare {'out': [{'l': 9, 'r': 9, 'b': 0, 't': 9, 'id': 'erka71a', 'd': 0}]}
 ok   a bracket through four outlines, cut by the arches {'solid': {'ok': True, 'why': '', 'closed': True, 'vol': 44014.53244826506, 'tris': 132, 'parts': 1}}
 ok   smooth between outlines: closed, and fewer real edges {'before': {'say': [], 'sharp': 9456.802330060205}, 'after': {'say': [], 'sharp': 9283.3776023081}}
 ok   a sharp edge kept at one outline {'edges': {'say': [], 'sharp': 9315.429679415172}}
 ok   undo takes the edge away again 
 ok   and redo puts it back 
 ok   a ledge along the wall, the rounded corner and the next wall, in one closed piece {'solid': [{'ok': True, 'why': '', 'closed': True, 'vol': 43487.121543709676, 'tris': 252, 'parts': 1}, {'ok': True, 'why': '', 'closed': True, 'vol': 81828.47253892502, 'tris': 398, 'parts': 1}], 'toast': 'Level 1: 16′ floor to floor'}
-ok   the corner made rounder later: the ledge follows {'solid': [{'ok': True, 'why': '', 'closed': True, 'vol': 43487.121543709676, 'tris': 252, 'parts': 1}, {'ok': True, 'why': '', 'closed': True, 'vol': 81827.37016069473, 'tris': 396, 'parts': 1}], 'toast': 'Level 1: 16′ floor to floor', 'sel': ['ws2se5l'], 'wall': 'ws2se5l', 'shown': 1}
+ok   the corner made rounder later: the ledge follows {'solid': [{'ok': True, 'why': '', 'closed': True, 'vol': 43487.121543709676, 'tris': 252, 'parts': 1}, {'ok': True, 'why': '', 'closed': True, 'vol': 81827.37016069473, 'tris': 396, 'parts': 1}], 'toast': 'Level 1: 16′ floor to floor', 'sel': ['wlv0ldq'], 'wall': 'wlv0ldq', 'shown': 1}
 ok   the sheet draws the section, both ways, an elevation and an axonometric 
 ok   every solid is closed {'volumes': {'walls': 2080.715666685502, 'fill': 11.952481301780807, 'solids': 72.51996047708873, 'open': 0, 'red': ['Hall: no door to the outside yet']}}
 ok   every opening undone, then redone {'steps': 40}
