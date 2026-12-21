@@ -2315,7 +2315,7 @@ function placeLenses() {
 window.addEventListener('resize', () => { placeLenses(); fit(); renderAll(); v3d?.resize(); });
 placeLenses(); new ResizeObserver(placeLenses).observe(document.querySelector('.tr'));
 
-import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d')); }).catch(() => { create3DLazy = () => null; });
+import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d'), SS); }).catch(() => { create3DLazy = () => null; });
 
 catalog = catalogPanel(arm);
 try { ui.project = localStorage.getItem('stroom-project') === 'open'; } catch (e) { /* closed */ }

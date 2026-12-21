@@ -107,7 +107,7 @@ const boxSegs = (x, z, w, d, y0, y1) => {
   return out;
 };
 
-export function create3D(el) {
+export function create3D(el, style = null) {      // style: the one chosen in the planner, so the first picture already has it
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   const PR = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(PR);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
@@ -127,7 +127,7 @@ export function create3D(el) {
   const gFloor = new THREE.Group(), gFurn = new THREE.Group(), gWall = new THREE.Group(), gGuide = new THREE.Group(), gSite = new THREE.Group();
   scene.add(gFloor, gFurn, gWall, gGuide, gSite);
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
-  let S = loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
+  let S = style || loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
   let site = {}, kept = null, last = null, running = false, framed = false, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
   let ex = 0, exV = 0, exTarget = 0;
   const lineMats = [], hatchU = { value: 0 }, spU = { value: 4.2 };
@@ -319,7 +319,7 @@ export function create3D(el) {
       framed = true;
     }
     controls.minZoom = G ? 0.03 : 0.4;
-    if (sameSite) lineMats.push(...site.m); else { const n = lineMats.length; if (G) addSite(G, mk, L); site = { G, L, m: lineMats.slice(n) }; }
+    if (sameSite) lineMats.push(...site.m); else { const n = lineMats.length; if (G) addSite(G, mk, toned, L); site = { G, L, m: lineMats.slice(n) }; }
     if (G) {
       // orthographic: moving the camera back along its line changes nothing on screen, but keeps the whole site in front of it
       const need = G.radius * FT * 2.5, v = camera.position.clone().sub(controls.target), d = v.length();
@@ -333,10 +333,12 @@ export function create3D(el) {
   // The site in 3D: ground, streets and walks as flat ribbons (estimated widths), the lot line, and the neighbours extruded to
   // their heights. Assumed heights are see-through; buildings standing on the lot are ghosts (existing, to be replaced).
   // Tones come from the active style, so the context stays subordinate to the building.
-  function addSite(G, mk, L) {
+  function addSite(G, mk, toned, L) {
     const M_FT = 1 / 0.3048, tone = (t) => labMix(L.paper, L.deep, t), group = gSite;
-    const groundM = mk(tone(0.05)), roadM = mk(tone(0.1)), walkM = mk(tone(0.03)), bM = mk(tone(0.07)),
-      bGuessM = mk(tone(0.07), { transparent: true, opacity: 0.5, depthWrite: false }), exM = mk(0xffffff, { transparent: true, opacity: 0.22, depthWrite: false });
+    // flat ground keeps the colour of the paper: under these lights a lit one goes white
+    const plain = (c) => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const groundM = plain(tone(0)), roadM = plain(tone(0.06)), walkM = plain(tone(0.03)), bM = toned(tone(0.03), tone(0.24)),
+      bGuessM = toned(tone(0.03), tone(0.24), { transparent: true, opacity: 0.5, depthWrite: false }), exM = mk(0xffffff, { transparent: true, opacity: 0.22, depthWrite: false });
     const disc = new THREE.Mesh(new THREE.CircleGeometry(G.radius * FT * 1.02, 72), groundM);
     disc.rotation.x = -Math.PI / 2; disc.position.set(G.centre[0] * FT, -0.06, G.centre[1] * FT); group.add(disc);
     const ribbon = (P, w, y, m) => {
