@@ -15,7 +15,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-SHOTS = ROOT / 'docs/editor/shots'
+SHOTS = Path(os.environ.get('STROOM_SHOTS') or ROOT / 'docs/editor/shots')      # set it to keep the pictures of a trial run out of the repository
 CELL = 6  # inches per plan cell
 
 
@@ -88,7 +88,7 @@ class App:
 
     def shot(self, name):
         SHOTS.mkdir(parents=True, exist_ok=True)
-        f = SHOTS / f'{name}.png'; self.p.screenshot(path=str(f)); return str(f.relative_to(ROOT))
+        f = SHOTS / f'{name}.png'; self.p.screenshot(path=str(f)); return str(f.relative_to(ROOT) if f.is_relative_to(ROOT) else f)
 
     def sel(self):
         return self.ev('[...window.__rg.ui.selSet]')

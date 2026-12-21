@@ -69,7 +69,7 @@ export function drawSite(g, G, X, Y, S, ui) {
     g.strokeStyle = '#111211'; g.lineWidth = 1.4; g.setLineDash([12, 3, 2, 3]); g.stroke(); g.setLineDash([]);
     const top = G.lot.P.reduce((a, p) => (p[1] < a[1] ? p : a));
     g.font = `10px ${FACE}`; g.fillStyle = '#111211'; g.textAlign = 'left'; g.textBaseline = 'bottom';
-    g.fillText(`LOT ${G.lot.id} · ${(G.lot.area_m2 * 10.7639).toFixed(0)} SF`, X(top[0]) + 4, Y(top[1]) - 4);
+    g.fillText(`LOT ${G.lot.id} · ${Math.round(G.lot.area_m2 * 10.7639).toLocaleString('en-US')} SF`, X(top[0]) + 4, Y(top[1]) - 4);
   }
   if (ui.sitePick) {
     for (const p of G.parcels) if (p.id === ui.siteHover) { path(p.P, true); g.fillStyle = 'rgba(17,18,17,0.08)'; g.fill(); g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.stroke(); }
@@ -77,9 +77,10 @@ export function drawSite(g, G, X, Y, S, ui) {
   g.restore();
 }
 
-export function drawAttribution(g, data, [x, y]) {
+export function drawAttribution(g, data, [x, y, room = 1e9]) {
   if (!data) return;
   const names = Object.entries(data.sources).map(([k, s]) => (k === 'osm' ? '© OpenStreetMap contributors' : s.name.split(',')[0])).filter((v, i, a) => a.indexOf(v) === i);
   g.save(); g.font = `9px ${FACE}`; g.fillStyle = '#7d7e78'; g.textAlign = 'right'; g.textBaseline = 'bottom';
-  g.textBaseline = 'top'; g.fillText(names.join(' · '), x, y); g.restore();
+  g.textBaseline = 'top'; const L = ['']; for (const n of names) { const t = L[L.length - 1], u = t ? `${t} · ${n}` : n; if (t && g.measureText(u).width > room) L.push(n); else L[L.length - 1] = u; }
+  L.forEach((t, i) => g.fillText(t, x, y - (L.length - 1 - i) * 12)); g.restore();      // as many lines as the room beside the tool bar needs
 }

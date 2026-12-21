@@ -2,7 +2,7 @@
 // floor that lies there, so it looks as if the line stops short of the letter. Looked at when the drawing is at rest, as reading pixels back is slow.
 import { lum } from './ink.js';
 const K = 2, cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true, alpha: false });
-const WHAT = 'h3, b, p, small, kbd, .tx, .now, .fl, .fi, .quiet, .t > span, .find, .sel, .n, span, svg, .rg, .mk-more, canvas';
+const WHAT = 'h3, b, p, small, kbd, .tx, .now, .fl, .fi, .quiet, .t > span, .find, .sel, .n, span, svg, .rg, .mk-more, canvas, .old :is(button, label, li, em, select, input, a)';
 const LUT = new Float32Array(256).map((_, i) => lum(i, i, i)), Y = (d, i) => 0.2126 * LUT[d[i]] + 0.7152 * LUT[d[i + 1]] + 0.0722 * LUT[d[i + 2]];
 export class Gaps {
   constructor(stage, source, panels) { Object.assign(this, { stage, source, panels, stale: true, d: null }); this.mo = new MutationObserver(() => this.soon()); this.mo.observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-clear'] }); this.roll = () => this.soon(); stage.addEventListener('scroll', this.roll, true); }

@@ -19,6 +19,7 @@ const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', MUT = '#8a8b86', HA
 let SHEET = null, SHEETMODE = false, SHEETF = { hatch: 0, shadows: false }, GRAIN = null;
 const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: hexStr(L.paper), floor: hexStr(labMix(L.paper, 0xffffff, 0.3)), wet: hexStr(labMix(L.paper, L.accent, 0.12)), rule: rgba(L.deep, 0.24), soft: rgba(L.deep, 0.7), furn: hexStr(labMix(L.paper, 0xffffff, 0.55)) });
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
+let FACE = MONO;      // the Studio writes everything in one face
 
 export function draw(cv, view, s, A, ui) {
   const g = cv.getContext('2d'), dpr = ui.print?.dpr || window.devicePixelRatio || 1;
@@ -368,7 +369,7 @@ export function draw(cv, view, s, A, ui) {
   // a number being typed: the field next to the cursor (Enter applies, Esc clears)
   if (ui.numeric != null && ui.numAt) {
     const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏';
-    g.font = `400 11px ${MONO}`; const w = g.measureText(t).width + 14;
+    g.font = `400 11px ${FACE}`; const w = g.measureText(t).width + 14;
     g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.roundRect(x, y - 10, w, 20, 5); g.fill(); g.stroke();
     g.textAlign = 'left'; g.fillStyle = INK; g.textBaseline = 'middle'; g.fillText(t, x + 7, y); g.textAlign = 'center';
   }
@@ -410,7 +411,7 @@ export function draw(cv, view, s, A, ui) {
   if (ui.chainPts) for (const q of ui.chainPts) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(X(q[0]), Y(q[1]), 4, 0, Math.PI * 2); g.fill(); g.stroke(); }
   if (ui.chain) { const x = X(ui.chain[0]), y = Y(ui.chain[1]); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }
   if (ui.hover) {
-    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${MONO}`; g.letterSpacing = '0.08em';
+    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
     const w = g.measureText(ui.hover.text.toUpperCase()).width + 12; g.letterSpacing = '0px';
     g.fillStyle = INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
     g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);
@@ -424,11 +425,11 @@ export function draw(cv, view, s, A, ui) {
     g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = SHEET.ink; g.font = `500 13px ${SANS}`; g.letterSpacing = '0.04em';
     g.fillText((ui.siteData ? (ui.siteData.lot?.address || ui.siteData.query.matched) : 'NO SITE YET').toUpperCase().slice(0, 48), m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.gross)} SF`, Wpx - m, top);
     g.font = `500 17px ${SANS}`; g.textAlign = 'left'; g.fillText(`${A.metrics.br} BED, ${A.metrics.ba} BATH`, m, bot + 6);
-    g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.soft; g.fillText((ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID') + (ui.print ? ` · ${ui.print.title}` : ''), m, bot + 24);
+    g.font = `400 10px ${FACE}`; g.fillStyle = SHEET.soft; g.fillText((ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID') + (ui.print ? ` · ${ui.print.title}` : ''), m, bot + 24);
     // scale bar: 0, half and the whole of the shortest round length at least 70 px long
     const full = [2, 10, 20, 50, 100, 200, 500, 1000, 2000].find((ft) => ft * 2 * S >= 70) || 5000;
     const sx = Wpx - m - full * 2 * S, sy = bot + 4; g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, sx, sy, sx + full * 2 * S, sy);
-    g.textAlign = 'center'; g.font = `400 10px ${MONO}`; g.fillStyle = SHEET.ink;
+    g.textAlign = 'center'; g.font = `400 10px ${FACE}`; g.fillStyle = SHEET.ink;
     [0, full / 2, full].forEach((ft) => { const xx = sx + ft * 2 * S; line(g, xx, sy - 5, xx, sy + 5); g.fillText(ft === full ? `${full} FT` : String(ft), xx, sy + 18); });
     g.letterSpacing = '0px';
   }
@@ -441,7 +442,7 @@ export function draw(cv, view, s, A, ui) {
     g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
     line(g, X(ui.draft.x1), Y(ui.draft.y1), X(ui.draft.x2), Y(ui.draft.y2)); g.restore();
   }
-  if (ui.print && !SH) { g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `400 10px ${MONO}`; g.fillStyle = INK; g.fillText(ui.print.title, 40, Hpx - 24); }
+  if (ui.print && !SH) { g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `400 10px ${FACE}`; g.fillStyle = INK; g.fillText(ui.print.title, 40, Hpx - 24); }
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
@@ -486,7 +487,7 @@ function dimLine(g, { nrm, text, ax, ay, bx, by, mx, my, w }) {
 
 // The engine's plain types stand in the plan as the detailed piece of the same kind (2026-12-21). What is stored and what the checks see stay as they were.
 const FINE = { armchair: 'armchair', bed_queen: 'bed_queen_made', bed_twin: 'bed_twin_made', desk: 'desk_task', dining4: 'dine_rect6', vanity: 'sink_single', shower: 'shower_sq', sofa: 'sofa', tub: 'tub_alcove', wardrobe: 'closet_hotel', toilet: 'wc_tank', kitchen_run: 'counter', fridge: 'fridge', Dresser: 'dresser', Nightstand: 'nightstand' };
-let fine = false; export const setFine = (on) => { fine = on; if (on) plainText(); };
+let fine = false; export const setFine = (on) => { fine = on; if (on) { FACE = SANS; plainText(); } };
 const artOf = (p) => p.art || (fine && p.f ? ((k) => (k ? SYMBOLS[k]?.art || [k] : null))(FINE[p.f.type] || (p.f.type === 'block' ? FINE[p.f.name] : null)) : null);
 // the box a piece takes up as it is drawn, chairs and all, in cells
 function reachIn(p) {
@@ -640,7 +641,7 @@ function drawSection(g, A, L, X, Y, S, c, W) {
   // slab below, roof band above, ground line
   g.fillStyle = P.ink; g.fillRect(X(x0), base, (x1 - x0) * S, 0.6 / 0.5 * S); g.fillRect(X(x0), hy(top) - 0.5 / 0.5 * S, (x1 - x0) * S, 0.5 / 0.5 * S);
   g.strokeStyle = P.ink; g.lineWidth = 1.2; line(g, X(ox - 5), base, X(ox + W + 5), base);
-  g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('SECTION A–A', X(x0), hy(top) - 1.2 * S - 8); g.letterSpacing = '0px';
+  g.fillStyle = P.ink; g.font = `500 11px ${FACE}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('SECTION A–A', X(x0), hy(top) - 1.2 * S - 8); g.letterSpacing = '0px';
   // the cut line on the plan
   g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, X(ox - 2), Y(c), X(ox + W + 2), Y(c)); g.setLineDash([]);
   for (const xx of [X(ox - 2), X(ox + W + 2)]) { g.beginPath(); g.moveTo(xx, Y(c)); g.lineTo(xx, Y(c) - 10); g.stroke(); label(g, 'A', xx, Y(c) - 20, 11, P.ink, 500, MONO); }

@@ -1,5 +1,16 @@
 # Changelog
 
+## Not released yet · the Studio is the planner
+- The planner opens in the Studio: the drawing fills the window, and clear glass holds one bar of tools, the project and level names, and the views. Every tool opens a tray above the bar with knobs, sliders and small pictures.
+- The Studio works on the real plan. Lots, projects, versions, history, levels, walls, openings, stairs, lifts, furniture, checks, light, elevation, 3D, sheet, pictures and IFC all go through the same engine and the same saved files as before.
+- Ten more pieces from the design lab: sofas, armchair, coffee and side tables, a kitchen island, a range, a plant and a rug (79 in all). Older plans are drawn with the detailed pieces too; their saved files do not change.
+- Room names sit in the clearest free spot of their room, with no outline round the letters.
+- New drawing style "Ink on Paper", first in the list. Dark mode for the whole planner.
+- The first click on a door selects it. A second click turns its swing.
+- 3D on an empty lot shows the whole lot. When the public records do not answer, the start card says so and keeps what you typed.
+- Much faster: the sun check on a large floor (SEDIMENT level 8) took about 14 s and now takes under 1 s, with the same answers.
+- The old screen is still there with `?old` in the address, for comparing. It is not worked on any more.
+
 ## Not released yet · arches, drawn on the wall
 - Select a wall and press "Open its elevation" (or I) to see it square on. Drag on it to draw an arch or a rectangle. Pull the crown, the spring line, the sides and the sill, or double-click a size and type it.
 - After one opening is drawn, every even arrangement that fits the wall shows as a small picture with its gap. Point at one to try it on the building, or scroll to change the number, then click or press Enter to keep it. Esc leaves everything as it was.

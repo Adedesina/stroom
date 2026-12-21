@@ -273,7 +273,7 @@ function levelPanel() {
       <label title="How thick this level's own floor is. The walls of the level below stop under it.">Slab<input id="lvS" type="text" value="${fmtIn(l.slab)}"></label>
     </div>${list.some((x) => x.slab !== l.slab) ? `<div class="row">${btn('lvSAll', `${fmtIn(l.slab)} slab on every level`)}</div>` : ''}
     <ul class="rooms"><li><span>Floor at</span><b>${ftIn(l.elev)}</b></li><li><span>Walls rise to the slab above</span><b>${ftIn(clear)}</b></li>
-    ${sl && sl.length ? `<li><span>${l.index ? 'Floor slab' : 'Ground slab'} (follows the walls)</span><b>${Math.round(lv.slabArea(sl) / 4)} sf</b></li>` : ''}</ul>
+    ${sl && sl.length ? `<li><span>${l.index ? 'Floor slab' : 'Ground slab'} (follows the walls)</span><b>${Math.round(lv.slabArea(sl) / 4)} SF</b></li>` : ''}</ul>
     ${twinNote(l)}<div class="row">${btn('lvUp', 'Add level above', 'Copies the outside walls (and their windows) of the top level')}${l.index ? btn('lvDel', 'Delete level') : ''}</div>
     <div class="row rep"><span class="lab">Repeat this floor</span><input id="repN" type="number" min="1" max="60" step="1" value="${ui.repN || 1}" aria-label="How many times"><select id="repL" aria-label="Linked or separate"><option value="1">linked</option><option value="" ${ui.repSep ? 'selected' : ''}>separate</option></select>${btn('repGo', 'Repeat', 'Everything on this floor, straight above it. Linked: one floor shown many times, so an edit on any of them changes them all. Separate: each is its own.')}</div>
     <p class="hint">Each level is its own compartment: its own walls, furniture, undo and branches. The slab under a level covers both its walls and the ones below, out to their outside faces, so it follows every change on either level.</p>`;
@@ -1657,8 +1657,8 @@ function renderTop() {
     [`${n.geometry}`, a.hard ? 'red' : n.geometry ? 'amber' : 'green', `${n.geometry} geometry issue${n.geometry === 1 ? '' : 's'}`],
     [`${n.note}`, n.note ? 'amber' : '', `${n.note} design note${n.note === 1 ? '' : 's'}`],
     ...(ui.lens.code || ui.lens.access ? [[`${n.code} code`, n.code ? 'ring' : '', `${n.code} building-code note${n.code === 1 ? '' : 's'}: advice only`]] : []),
-    [`${Math.round(m.gross)} sf`, '', 'Gross area'],
-    [`${Math.round(m.efficiency * 100)}%`, '', `Efficiency · hall ${Math.round(m.circulation)} sf`],
+    [`${Math.round(m.gross)} SF`, '', 'Gross area'],
+    [`${Math.round(m.efficiency * 100)}%`, '', `Efficiency · hall ${Math.round(m.circulation)} SF`],
     [`${m.newRisers} riser${m.newRisers === 1 ? '' : 's'}`, m.newRisers ? 'amber' : '', 'New plumbing risers'],
   ].map(([v, c, t], i) => `<span title="${t}">${i < 2 || c ? `<i class="${c}"></i>` : ''}${v}</span>`).join('');
 }
@@ -1874,7 +1874,7 @@ const cardRoom = () => (ui.roomPt ? roomUnder({ x: ui.roomPt[0], y: ui.roomPt[1]
 function roomCard() {
   const r = cardRoom(); if (!r) return '';
   const t = r.said || {}, u = useOf(t.use), ground = lv.activeLevel(project).index === 0;
-  return `<h3>${esc(r.name)}<span class="muted"> · ${Math.round(r.area)} sf</span></h3>
+  return `<h3>${esc(r.name)}<span class="muted"> · ${Math.round(r.area)} SF</span></h3>
     <div class="props"><label>Name<input id="rmN" type="text" maxlength="40" value="${esc(t.name || '')}" placeholder="${esc(r.name)}"></label>
       <label class="wide">Use<select id="rmU"><option value="">From what is in it</option>${USE_GROUPS.map((g) => `<optgroup label="${g}">${USES.filter((x) => x.group === g).map((x) => `<option ${x.name === t.use ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
     ${r.people && !r.open ? `<p class="muted">${r.people} people at ${u.load} sf each<small>${esc(u.basis)}. Counted on the area inside the walls.</small></p>` : ''}
@@ -2267,6 +2267,8 @@ const api = {
   problems: () => { const rank = (c) => (c.level === 'hard' ? 0 : c.kind === 'geometry' ? 1 : c.kind === 'note' ? 2 : 3); return A.checks.filter((c) => (c.kind !== 'code' || ui.lens.code || c.tag === 'access') && (c.tag !== 'access' || ui.lens.access)).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]); },
   rooms: () => A.rooms.filter((r) => r.area >= 6 && !r.out), levels: () => lv.levelList(project).map((l) => ({ id: l.id, name: l.name, height: l.height, index: l.index, up: l.elev ? `+${ftIn(l.elev)}` : '0', twin: lv.twinsOf(project, l.id).length > 1 && l.id !== project.activeLevel && lv.sourceOf(project, l.id) === lv.sourceOf(project, project.activeLevel) })),
   undo: doUndo, redo: doRedo, disarm, toggle3D, showElevation, setTool, arm, run, commit, previewOp, drop: () => { preview = null; paint(); renderTop(); }, paint, renderAll, toast, fit: () => { fit(); if (ui.in3d) v3d?.resize(); paint(); }, settled: () => { ui.rounds = roundHandles(); paint(); },
+  // all of the plan is in the window, at about the size it would be shown at: nobody zoomed in on a part of it, or far out
+  whole: (inset, v = view) => { const B = planBox(); if (!B) return false; const x0 = v.ox + B[0] * v.scale, x1 = v.ox + B[2] * v.scale, y0 = v.oy + B[1] * v.scale, y1 = v.oy + B[3] * v.scale, k = v.scale / api.fitted(inset).scale; return x0 > -2 && y0 > -2 && x1 < cv.clientWidth + 2 && y1 < cv.clientHeight + 2 && k > 0.55 && k < 1.6; },
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
   facing: () => { const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(state.walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
   ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors)].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,

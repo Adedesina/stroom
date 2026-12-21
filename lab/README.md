@@ -1,6 +1,6 @@
 # Stroom Design Lab
 
-A separate place to try the next interface. It uses the editor's engine and changes none of its files. It is in the main line since 21 Dec 2026, but is not in the built site.
+A separate place to try the next interface. It uses the editor's engine and changes none of its files. It is in the main line since 21 Dec 2026, but is not in the built site. The Floating Studio has since become the planner itself (`src/studio/`); the lab keeps the earlier versions.
 
     python3 tools/serve.py 8797
 

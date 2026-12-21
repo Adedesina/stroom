@@ -414,3 +414,6 @@ body.studio-on .ifc-plan svg { background: #f8f7f5; border-radius: 16px; } body.
 body.studio-on #unsaved { top: 76px; padding: 9px 10px 9px 18px; color: #b93525; font-weight: 600; background: rgba(240,239,236,.94); border-radius: 26px; }
 body.night :is(.lotmap, .ifc, #unsaved) { filter: invert(1) hue-rotate(180deg); }
 body.studio-on .ifc-key .k2 { background: #9b9c98; }
+.studio .hist .who { min-width: 196px; padding-right: 6px; } .studio .tac-history { width: 780px; max-width: calc(100vw - 20px); } .studio .hist .go { white-space: nowrap; }
+.studio .tac .tl-t { max-width: 100%; } @media (max-width: 1100px) { .studio .tac-select .tile { width: 66px; } }
+.studio .old :is(button.on, button.pri, button[aria-pressed=true], button[aria-checked=true], .go, [data-apply]), .studio .old :is(button.on, button.pri, button[aria-pressed=true], .go) * { text-shadow: none !important; }
