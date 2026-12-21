@@ -9,6 +9,8 @@
 - The first click on a door selects it. A second click turns its swing.
 - 3D on an empty lot shows the whole lot. When the public records do not answer, the start card says so and keeps what you typed.
 - Much faster: the sun check on a large floor (SEDIMENT level 8) took about 14 s and now takes under 1 s, with the same answers.
+- The wall tools are all in the Studio: draw any outline, solids with depth, smooth or sharp, entrances, glass depth, frames, posts and rails, and changing one opening of a row. Find has "Section and elevations" and "Solid on a wall".
+- Esc while you hold a knob puts it back. Enter on a knob lets you type its number.
 - The old screen is still there with `?old` in the address, for comparing. It is not worked on any more.
 
 ## Not released yet · arches, drawn on the wall

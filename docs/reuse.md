@@ -39,4 +39,5 @@ Rule: if an existing repo or library already does the job, use it. Every decisio
 | Real parcels and setbacks | Planned: **turf.js** for buffers and offsets, and county GIS for parcels. | For the site zoom level (v0.4). |
 
 - **SunCalc 1.9.0** (BSD-2, vendored): sun position and sunrise/sunset. Used by the sun lens and the wake-up check.
+| Joining the Studio and the geometry work (2026-12-21) | **Reused both as they are**: the Studio's tray holds the elevation editor's own controls instead of new copies of them. No library added. Considered making each control again in the Studio's style, rejected: two editors would drift apart. |
 | The Studio on the real planner (2026-12-21) | **Our own**, the design lab's Studio moved to `src/studio/`; it calls the planner's existing functions through one object (`api` in `src/app.js`) and keeps no second copy of the plan. Considered a component library or framework. **Not used.** | The planner has no build step, and the Studio was already plain modules. One engine and one saved file stay the only truth. |

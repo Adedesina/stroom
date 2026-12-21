@@ -1,0 +1,37 @@
+rooms
+  L1
+  IFC4
+  ok   before: cut in Stroom 4, in the file 4; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 7, 'IfcOpeningElement': 4, 'IfcWindow': 4, 'IfcSlab': 1}
+  ok   after: cut in Stroom 3, in the file 3; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 7, 'IfcOpeningElement': 3, 'IfcWindow': 3, 'IfcSlab': 1}
+  ok   reopened: cut in Stroom 3, in the file 3; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 7, 'IfcOpeningElement': 3, 'IfcWindow': 3, 'IfcSlab': 1}
+       same GlobalId after the edit: 14 of 14; after opening the saved file again: True
+faults: 0
+sediment
+  L1
+  IFC4
+  ok   before: cut in Stroom 20, in the file 20; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 31, 'IfcOpeningElement': 36, 'IfcWindow': 20, 'IfcDoor': 14, 'IfcSlab': 1}
+  ok   after: cut in Stroom 16, in the file 16; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 31, 'IfcOpeningElement': 32, 'IfcWindow': 16, 'IfcDoor': 14, 'IfcSlab': 1}
+  ok   reopened: cut in Stroom 16, in the file 16; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 31, 'IfcOpeningElement': 32, 'IfcWindow': 16, 'IfcDoor': 14, 'IfcSlab': 1}
+       same GlobalId after the edit: 94 of 94; after opening the saved file again: True
+sediment
+  L2
+  IFC4
+  ok   before: cut in Stroom 20, in the file 20; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 35, 'IfcOpeningElement': 34, 'IfcWindow': 20, 'IfcDoor': 10, 'IfcSlab': 1}
+  ok   after: cut in Stroom 18, in the file 18; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 35, 'IfcOpeningElement': 32, 'IfcWindow': 18, 'IfcDoor': 10, 'IfcSlab': 1}
+  ok   reopened: cut in Stroom 18, in the file 18; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 35, 'IfcOpeningElement': 32, 'IfcWindow': 18, 'IfcDoor': 10, 'IfcSlab': 1}
+       same GlobalId after the edit: 96 of 96; after opening the saved file again: True
+piers
+  L1
+  IFC4
+  ok   before: cut in Stroom 20, in the file 20; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 49, 'IfcOpeningElement': 36, 'IfcWindow': 20, 'IfcDoor': 14, 'IfcSlab': 1}
+  ok   after: cut in Stroom 14, in the file 14; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 49, 'IfcOpeningElement': 30, 'IfcWindow': 14, 'IfcDoor': 14, 'IfcSlab': 1}
+  ok   reopened: cut in Stroom 14, in the file 14; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 49, 'IfcOpeningElement': 30, 'IfcWindow': 14, 'IfcDoor': 14, 'IfcSlab': 1}
+       same GlobalId after the edit: 108 of 108; after opening the saved file again: True
+piers
+  L2
+  IFC4
+  ok   before: cut in Stroom 20, in the file 20; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 53, 'IfcOpeningElement': 34, 'IfcWindow': 20, 'IfcDoor': 10, 'IfcSlab': 1}
+  ok   after: cut in Stroom 14, in the file 14; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 53, 'IfcOpeningElement': 28, 'IfcWindow': 14, 'IfcDoor': 10, 'IfcSlab': 1}
+  ok   reopened: cut in Stroom 14, in the file 14; not cut but in the file 0; faults 0, no shape 0; {'IfcWall': 53, 'IfcOpeningElement': 28, 'IfcWindow': 14, 'IfcDoor': 10, 'IfcSlab': 1}
+       same GlobalId after the edit: 106 of 106; after opening the saved file again: True
+faults: 0

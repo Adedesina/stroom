@@ -25,7 +25,7 @@ def main():
     port = G['free_port'](); srv = G['subprocess'].Popen([sys.executable, str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=-3, stderr=-3); time.sleep(1)
     try:
         with G['sync_playwright']() as pw:
-            b = pw.chromium.launch(channel='chrome', headless=True); page = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True).new_page(); page.set_default_timeout(5000); app = App(page, f'http://127.0.0.1:{port}/'); u = page
+            b = pw.chromium.launch(channel='chrome', headless=True); page = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True).new_page(); page.set_default_timeout(5000); app = App(page, f'http://127.0.0.1:{port}/?old'); u = page
             app.reset([], seed=False, scale=6, ox=300, oy=200); u.keyboard.press('Escape'); W = lambda: app.state()['walls']
             def line(x, y, t, th):
                 """one wall: a click, a typed length and angle; its id"""
