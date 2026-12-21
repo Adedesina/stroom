@@ -3,6 +3,7 @@ import { pointAt } from './walls.js';
 import { drawSite, drawAttribution } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
+import { symbolOf, reachOf } from './symbols.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
@@ -482,6 +483,7 @@ function drawFurn(g, p, X, Y, S, sel, bad) {
   const R = p.draw, x = X(R.x), y = Y(R.y), w = R.w * S, h = R.h * S;
   if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(x, y, w, h); }
   g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.strokeStyle = bad && !SHEETMODE ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
+  if (p.art) { drawSymbol(g, p, x, y, S, bad); return; }
   g.fillRect(x, y, w, h);
   if (SHEETMODE && SHEETF.hatch > 0 && w > 8 && h > 8) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = SHEET.rule; g.lineWidth = 0.7; for (let t = -h; t < w; t += 3.4) line(g, x + t, y + h, x + t + h, y); g.restore(); g.strokeStyle = bad && !SHEETMODE ? RED : INK; }
   g.lineWidth = SHEETMODE ? 0.9 : g.lineWidth; g.strokeRect(x, y, w, h);
@@ -504,6 +506,31 @@ function drawFurn(g, p, X, Y, S, sel, bad) {
     case 'storage': poly([[0, Dd], [Wd, 0]]); break;
     case 'desk': box(Wd / 2 - 1.5, Dd + 0.3, 3, 2.6); break;
   }
+}
+
+// A detailed piece (symbols.js). The finest lines go when the piece is small on screen; its outline never does
+function drawSymbol(g, p, x, y, S, bad) {
+  const r = p.rot, Wd = p.win / 6, Dd = p.din / 6, k = S / 6, big = Math.max(p.win, p.din) * k, lv = big > 58 ? 2 : big > 22 ? 1 : 0, out = bad && !SHEETMODE ? RED : INK, paper = g.fillStyle;
+  const P = (u0, v0) => { const u = (p.flip ? p.win - u0 : u0) / 6, v = v0 / 6, [a, b] = r === 0 ? [u, v] : r === 1 ? [Dd - v, u] : r === 2 ? [Wd - u, Dd - v] : [v, Wd - u]; return [x + a * S, y + b * S]; };
+  g.save(); g.lineJoin = 'round';
+  for (const q of symbolOf(p.art, p.win, p.din)) {
+    if (q.lv > lv) continue;
+    if (q.t) { const size = Math.max(8, Math.min(13, 9 * k)), say = q.t.find((t) => textWidth(g, t, size, 600, MONO) < (r % 2 ? p.din - 6 : q.wide) * k); if (say) label(g, say, ...P(...q.at), size, out, 600, MONO); continue; }
+    g.beginPath(); q.p.forEach(([u, v], i) => { const [a, b] = P(u, v); i ? g.lineTo(a, b) : g.moveTo(a, b); }); if (q.c) g.closePath();
+    if (q.f) { g.fillStyle = paper; g.fill(); if (SHEETMODE && SHEETF.hatch > 0 && !q.lv && big > 20) { const b = [x - big, y - big, x + 2 * big, y + 2 * big]; g.save(); g.clip(); g.strokeStyle = SHEET.rule; g.lineWidth = 0.7; for (let t = b[0] - (b[3] - b[1]); t < b[2]; t += 3.4) line(g, t, b[3], t + b[3] - b[1], b[1]); g.restore(); g.beginPath(); q.p.forEach(([u, v], i) => { const [a, c] = P(u, v); i ? g.lineTo(a, c) : g.moveTo(a, c); }); g.closePath(); } }
+    g.setLineDash(q.dash ? [5, 3] : []); g.strokeStyle = out; g.globalAlpha = [1, 0.8, 0.5][q.lv]; g.lineWidth = [1.1, 0.8, 0.7][q.lv]; g.stroke(); g.globalAlpha = 1;
+  }
+  g.restore();
+}
+// What a plain piece draws outside its own rectangle, in cells: the chairs at a table and at a desk
+const OVER = { dining: [0, -2.6, 0, 2.6], desk: [0, 0, 0, 2.9] };
+// A catalogue card's picture: the same drawing the plan makes, at the largest scale that fits. Returns that scale (pixels to a cell)
+export function drawThumb(cv, p, w, h, dpr = window.devicePixelRatio || 1, scale = 0) {
+  const keep = [INK, SHEETMODE]; INK = '#111211'; SHEETMODE = false;
+  cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const o = OVER[p.def.tag] || [0, 0, 0, 0], W = p.win / 6, D = p.din / 6, B = p.art ? reachOf(symbolOf(p.art, p.win, p.din)).map((a) => a / 6) : [o[0], o[1], W + o[2], D + o[3]];
+  const S = scale || Math.min((w - 10) / (B[2] - B[0]), (h - 10) / (B[3] - B[1])), ox = w / 2 - ((B[0] + B[2]) / 2) * S, oy = h / 2 - ((B[1] + B[3]) / 2) * S;
+  drawFurn(g, p, (a) => ox + a * S, (b) => oy + b * S, S, false, false); [INK, SHEETMODE] = keep; return S;
 }
 
 // A room's cells as horizontal strips [column, row, length], worked out once for each room

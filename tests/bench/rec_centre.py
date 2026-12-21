@@ -48,7 +48,7 @@ try:
             return u.read('window.__rg.A.rooms.map((r) => [r.name, r.tag, Math.round(r.area), r.people])')
         u.step('name the big room and say what it is for', name)
         def court():
-            u.zoom_to(cx - 260, cy - 200, cx + 360, cy + 420); u.css('[data-type=block]')
+            u.zoom_to(cx - 260, cy - 200, cx + 360, cy + 420); u.css('#catOpen'); u.css('[data-type=block]')
             for k, v in (('#fNm', 'Court'), ('#fW', '1128'), ('#fD', '600'), ('#fH', '0')): pg.fill(k, v); pg.keyboard.press('Enter'); u.n['keys'] += len(v) + 1
             for i in range(5): u.key('Meta+c'); u.move(cx - 60 + 200 * (i % 2), cy - 60 + 110 * (i // 2 + 1)); u.key('Meta+v')
             return u.read('({courts: Object.values(window.__rg.state.furn).length, walls: Object.keys(window.__rg.state.walls).length, rooms: window.__rg.A.rooms.length, clashes: window.__rg.A.checks.filter((c) => c.furn).map((c) => c.msg).slice(0, 4)})')

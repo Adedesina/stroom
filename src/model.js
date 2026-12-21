@@ -228,7 +228,7 @@ function applyOne(s, op) {
     case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;
     case 'setRow': if (s.rows?.[op.id]) { Object.assign(s.rows[op.id], structuredClone(op.set)); for (const [k, v] of Object.entries(op.set)) if (v === null) delete s.rows[op.id][k]; } break;
     case 'delRow': dropRow(s, op.id, op.keep); break;
-    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
+    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun', 'sym']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
     case 'moveFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], { x: op.x, y: op.y, rot: op.rot ?? s.furn[op.id].rot }); break;
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
@@ -272,7 +272,7 @@ export function describeOp(op, names = {}) {
     case 'addRow': return op.label || 'Drew a row of openings';
     case 'setRow': return op.label || 'Changed a row';
     case 'delRow': return op.keep ? 'Let a row go: its openings stay' : 'Removed a row';
-    case 'addFurn': return 'Placed ' + n(op.type);
+    case 'addFurn': return 'Placed ' + (names[op.sym] || op.name || n(op.type));
     case 'moveFurn': return 'Moved ' + n(op.type || 'furniture');
     case 'delFurn': return 'Removed ' + n(op.type || 'furniture');
     case 'setFurn': return op.label || 'Changed who uses ' + n(op.type || 'furniture');

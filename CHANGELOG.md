@@ -35,6 +35,23 @@
 - 13 new browser tests.
 - Fixed: repeating an entrance gave three openings but only one door. Now every copy is a whole entrance: the same door size, height and swing, its own identity, on the same wall, and each can be changed by itself. The card says how many entrances an arrangement gives before you pick it. Fewer entrances, or doors that would get smaller, are asked about first; a door you changed by hand is never the one that goes. Rows saved before this open exactly as they were.
 
+## v0.19 · 2026-12-20 · room for the drawing, and frosted panels (not released)
+- The furniture library and the inspector are now frosted glass: the drawing shows through, softly blurred, and moves as you pan. Solid panels when the system asks for less transparency or more contrast, or the browser cannot blur.
+- A Furniture button in the tool rail (or P) opens the library in one press. The long list on the left is gone. The library closes while you place a piece.
+- The inspector opens for what is in hand and is closed otherwise. Site, levels, checks and branches are under "Project", top right. Long tips are behind "Tips"; the key list is behind "?".
+- Six new pieces: daybed, dresser, open hotel closet with safe, sliding-door wardrobe, luggage rack, drafting table with stool. 69 in all. Sizes are recalled typical ones, to verify.
+- The level list no longer runs over the tool rail in a tall building.
+- 5 new browser tests.
+
+## v0.18 · 2026-12-20 · a furniture catalog with pictures
+- 49 new detailed plan symbols: made-up beds, laid dining tables, desks and meeting tables, bath fixtures, lanterns, and seven kinds of tree crown and shrub. All drawn by Stroom from their own size. The 14 plain pieces stay as they were.
+- "All 63" opens the catalog beside the panel: a picture, a size and a star on each card. Search by name or by another word for it (loo, couch, elevator), and filter by room and type. Favorites and the last pieces you placed stay in the panel.
+- Picking a piece no longer drops it on the plan. It follows the pointer first: click places it, R turns it, Esc puts it back, Shift+click places several, Enter finds the first free spot.
+- A card shows exactly what the plan will show: both are the same drawing.
+- The lift signs are schematic and say so. A button beside them starts the real lift tool.
+- Sizes are typical ones, to verify. Trees, hanging lanterns and lift signs are flat marks in 3D. Furniture is still not in the IFC file.
+- 8 new browser tests.
+
 ## v0.17 · 2026-12-19 · Export IFC (experimental)
 - "Export IFC" saves one level, or just the walls you select with their doors and windows, as an IFC4 file for other building programs.
 - A window first shows a small plan and three lists: what will be in the file, what is simplified and what is left out. Nothing is saved until you press Save. Cancel, Esc or a click outside closes it at any time, also while the file is being written.

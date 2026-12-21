@@ -30,7 +30,7 @@ class App:
         page.on('pageerror', lambda e: self.errors.append(str(e)))
 
     # ---- setup ----
-    def reset(self, ops=None, scale=12, ox=450, oy=220, seed=None):
+    def reset(self, ops=None, scale=12, ox=450, oy=220, seed=None, project=True):
         p = self.p
         p.goto(self.url)
         p.evaluate('localStorage.clear(); new Promise(r => { const q = indexedDB.deleteDatabase("stroom"); q.onsuccess = q.onerror = q.onblocked = () => r(1); })')
@@ -44,6 +44,7 @@ class App:
         if all_ops:
             p.evaluate('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', all_ops)
         p.evaluate(f'(() => {{ const v = window.__rg.view; v.scale = {scale}; v.ox = {ox}; v.oy = {oy}; window.__rg.recompute(); }})()')
+        if project and p.is_visible('#bProj'): p.click('#bProj'); p.evaluate('document.activeElement.blur()')      # the tests read site, levels and checks in the Project panel; FG tests leave it closed
         p.mouse.move(5, 5)
 
     def ev(self, js, arg=None):
@@ -78,6 +79,9 @@ class App:
 
     def key(self, k):
         self.p.keyboard.press(k)
+
+    def lib(self):      # the furniture library, opened by its button
+        if not self.ev('__rg.catalog.open'): self.p.click('#catOpen')
 
     def type(self, t):
         self.p.keyboard.type(t, delay=20)
@@ -1012,7 +1016,7 @@ def dr02(app):
     for y in (2, 8): app.click(0, y); app.click(20, y); app.key('Escape')
     app.key('Escape'); app.key('v'); t = [w.get('thick') for w in app.state()['walls'].values() if w['x1'] >= 0]
     for x in (4, 14):
-        b = app.p.query_selector('[data-type="desk"]'); b.hover(); app.p.mouse.down(); app.p.mouse.move(*app.scr(x, 20), steps=3); app.p.mouse.up()
+        app.lib(); b = app.p.query_selector('[data-type="desk"]'); b.hover(); app.p.mouse.down(); app.p.mouse.move(*app.scr(x, 20), steps=3); app.p.mouse.up()
         if x == 4: app.p.fill('#fW', '60'); app.p.press('#fW', 'Enter'); app.key('r')
     f = list(app.state()['furn'].values())
     return t == [12, 12] and len(f) == 2 and f[1].get('w') == 60 and f[0]['rot'] == f[1]['rot'] == 1, f'walls {t} in; desks {[(x.get("w"), x["rot"]) for x in f]}', None
@@ -1599,7 +1603,7 @@ def tool05(app):
 
 @test('GT06', 'A piece of any size, and a mark on the floor (a warehouse, a court)', 'Named and sized by typing; a mark 0 high does not block the way')
 def tool06(app):
-    app.reset(room(0, 0, 220, 130), scale=3, ox=330, oy=180); app.p.click('[data-type=block]')
+    app.reset(room(0, 0, 220, 130), scale=3, ox=330, oy=180); app.lib(); app.p.click('[data-type=block]'); app.key('Enter')
     for k, v in (('#fNm', 'Court'), ('#fW', '1128'), ('#fD', '600'), ('#fH', '0')): app.p.fill(k, v); app.p.press(k, 'Enter')
     f = app.ev('(() => { const p = __rg.A.furn[0]; return { name: p.def.name, w: p.fp.w / 2, d: p.fp.h / 2, flat: p.flat, rooms: __rg.A.rooms.length, taken: __rg.A.occ.reduce((a, c) => a + (c >= 0 ? 1 : 0), 0) }; })()')
     app.p.fill('#fH', '48'); app.p.press('#fH', 'Enter'); t = app.ev('__rg.A.occ.reduce((a, c) => a + (c >= 0 ? 1 : 0), 0)')
@@ -1933,7 +1937,7 @@ def ck02(app):
         got = []
         for on in (False, True):
             app.reset(fix, scale=14, ox=500, oy=250); app.code(on); cen = app.ev('(() => { const b = [...__rg.A.rooms].sort((a, b) => b.area - a.area)[0]; return [Math.round(b.label.x), Math.round(b.label.y)]; })()')
-            had = set(app.state()['furn']); app.p.click('[data-type="sofa"]'); st = app.state(); new = [k for k in st['furn'] if k not in had]
+            had = set(app.state()['furn']); app.lib(); app.p.click('[data-type="sofa"]'); app.key('Enter'); st = app.state(); new = [k for k in st['furn'] if k not in had]
             q = st['furn'][new[0]] if new else None; got.append((q['x'], q['y']) if q else None); code = app.ev("__rg.A.counts.code"); geo = app.ev(f"__rg.A.checks.filter(c => c.kind === 'geometry' && c.furn === '{new[0] if new else ''}').length")
             out.append((name, 'on' if on else 'off', got[-1], code, geo))
         # worked out here, without the engine: the sofa is 14 x 6 cells; the first free spot going out from the middle, ring by ring
@@ -2559,6 +2563,222 @@ def el18(app):
         app.key('w'); app.click(x, 20); app.p.keyboard.type(f'{n}<{a}'); app.key('Enter'); app.key('Escape'); app.key('Escape'); app.p.wait_for_timeout(450)
     W = [w for w in app.state()['walls'].values() if w['id'] != 'top']; off = [w['x1'] - w['x2'] for w in W]
     return len(W) == 3 and not any(off), f'{len(W)} walls; one end off the other, cells: {off}', app.shot('EL18_square')
+
+
+# ---------- CT: the catalog ----------
+PNGDIFF = """async ([id, rot, scale]) => {      // an empty plan with the card's picture laid on it, against the plan with the piece placed, at the same scale, pixel for pixel
+  const { drawThumb, draw } = await import('/src/render.js'), { place } = await import('/src/catalog.js'), { pieceOf } = await import('/src/assets.js'), { analyze } = await import('/src/analyze.js'), { baseState, applyOp, OPEN_SITE } = await import('/src/model.js');
+  const f = { id: 't', x: 0, y: 0, rot, ...pieceOf(id) }, p = place(f), W = 700, H = 700, a = document.createElement('canvas'), b = document.createElement('canvas'); for (const c of [a, b]) c.getContext('2d', { willReadFrequently: true });      // both drawn by the same painter, not one by the graphics card
+  a.style.cssText = `position:fixed;left:-2000px;width:${W}px;height:${H}px`; document.body.append(a);      // text is smoothed by whether a canvas is on the page: both are
+  drawThumb(a, p, W, H, 1, scale);
+  b.style.cssText = `position:fixed;left:-2000px;width:${W}px;height:${H}px`; document.body.append(b);
+  const s = baseState(OPEN_SITE); applyOp(s, { t: 'addFurn', ...f }); const A = analyze(s), keep = window.devicePixelRatio;
+  // the middle of what is drawn sits in the middle of the card: the plan's view is set the same way
+  const D = (c) => c.getContext('2d').getImageData(0, 0, W, H).data, box = (d, dark) => { let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, n = 0; for (let i = 0; i < d.length; i += 4) { const ink = d[i + 3] * (255 - d[i]) / 255; if (ink > dark) { const q = i / 4, x = q % W, y = (q / W) | 0; n++; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } } return [x0, y0, x1, y1, n]; };
+  const da = D(a), B = box(da, 60), R = p.draw, view = { scale, ox: 0, oy: 0 }; let best = null;
+  const { reachOf, symbolOf } = await import('/src/symbols.js'), o = p.art ? reachOf(symbolOf(p.art, p.win, p.din)).map((v) => v / 6) : ({ dining: [0, -2.6, p.win / 6, p.din / 6 + 2.6], desk: [0, 0, p.win / 6, p.din / 6 + 2.9] })[p.def.tag] || [0, 0, p.win / 6, p.din / 6];
+  view.ox = W / 2 - ((o[0] + o[2]) / 2) * scale; view.oy = H / 2 - ((o[1] + o[3]) / 2) * scale;
+  const look = { selSet: new Set(), lens: {}, density: 'none', northAt: [-900, -900], print: { dpr: 1, title: '' } };
+  draw(b, view, s, A, look); const db = D(b).slice(), s0 = baseState(OPEN_SITE); draw(b, view, s0, analyze(s0), look); const g = b.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(a, 0, 0); const dc = D(b); a.remove(); b.remove();
+  let off = 0, ink = 0; for (let i = 0; i < da.length; i += 4) { const u = dc[i + 3] * (255 - dc[i]) / 255, v = db[i + 3] * (255 - db[i]) / 255; if (u > 60 || v > 60) ink++; if (Math.abs(u - v) > 8) off++; }
+  return { off, ink, box: B };
+}"""
+
+
+def arm(app, asset, q=None):
+    """finds a piece in the full catalog and clicks its card"""
+    if app.ev('!__rg.catalog.open'): app.p.click('#catOpen')
+    app.p.fill('#catQ', q or ''); app.p.click(f'#catGrid [data-asset="{asset}"]')
+
+
+@test('CT01', 'Find a piece by its name, another name for it, room, type or size', 'The right cards, with pictures and sizes')
+def ct01(app):
+    app.reset([]); compact = app.ev("document.querySelector('#cat').hidden"); app.p.click('#catOpen'); ids = lambda: app.ev("[...document.querySelectorAll('#catGrid .pick')].map(b => b.dataset.asset)"); n = len(ids()); got = {}
+    for q in ('loo', 'king', 'evergreen', 'conference 180', 'lantérn', 'zzz'): app.p.fill('#catQ', q); got[q] = ids()
+    app.p.fill('#catQ', ''); app.p.select_option('#catRoom', 'Bath'); bath = ids(); app.p.select_option('#catKind', 'Sinks'); sinks = ids(); app.p.select_option('#catRoom', ''); app.p.select_option('#catKind', ''); app.p.wait_for_timeout(200)
+    text = app.p.inner_text('#catGrid [data-asset="bed_king_made"]'); drawn = app.ev("[...document.querySelectorAll('#catGrid canvas')].filter(c => c.dataset.s).length"); shot = app.shot('CT01_catalog')
+    app.p.click('#catX'); app.lib(); app.p.fill('#catQ', 'sink'); rows = ids()
+    ok = compact and n == 69 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
+    return ok, f'{n} pieces; {got}; bath {len(bath)}; sinks {sinks}; pictures drawn so far {drawn}; panel list {rows}', shot
+
+
+@test('CT02', 'A picked piece shows on the plan before it is placed', 'Nothing is stored until the click; Esc and Cmd+Z put it back; R turns it')
+def ct02(app):
+    app.reset(room(0, 0, 60, 44), scale=10, ox=480, oy=160); ops = lambda: app.ev('__rg.project ? JSON.stringify(__rg.state.furn) : 0'); pre = lambda: app.ev("(() => { const f = __rg.preview && Object.values(__rg.preview.s.furn)[0]; return f ? [f.type, f.sym, f.x, f.y, f.rot] : null; })()")
+    arm(app, 'bed_king_made'); hid = app.ev('!__rg.catalog.open'); none = pre(); app.move(30, 20); app.p.wait_for_timeout(80); a = pre(); empty = ops(); app.key('r'); app.p.wait_for_timeout(50); b = pre(); shot = app.shot('CT02_preview'); app.key('Escape'); gone = pre() is None and app.ev('__rg.placing === null'); e1 = ops()
+    arm(app, 'bed_king_made'); app.move(30, 20); app.p.wait_for_timeout(50); app.key('Meta+z'); z = app.ev('__rg.placing === null') and len(app.state()['walls']) == 4 and ops() == '{}'
+    app.lib(); app.p.hover('[data-type="sofa"]'); app.p.mouse.down(); app.move(30, 20); app.p.wait_for_timeout(50); d = pre(); app.key('Escape'); app.p.mouse.up(); drg = ops() == '{}' and d and d[0] == 'sofa'
+    ok = hid and none is None and a and a[:2] == ['bed_queen', 'bed_king_made'] and a[4] == 0 and empty == '{}' and b[4] == 1 and gone and e1 == '{}' and z and drg
+    return ok, f'preview {a}, turned {b}; after Esc nothing: {gone}; Cmd+Z only puts the piece back: {z}; Esc during a drag: {drg}', shot
+
+
+@test('CT03', 'Place, turn, undo, redo, copy, save and reopen', 'One step each; the id, size and symbol stay')
+def ct03(app):
+    app.reset(room(0, 0, 60, 44), scale=10, ox=480, oy=160); arm(app, 'dine_round6'); app.move(20, 20); app.p.wait_for_timeout(60); pid = app.ev('__rg.placing.id'); app.key('r'); app.p.mouse.down(); app.p.mouse.up()
+    f = app.state()['furn']; one = list(f) == [pid] and app.sel() == [pid]; p0 = f.get(pid); app.key('Meta+z'); u = app.state()['furn'] == {} and len(app.state()['walls']) == 4; app.key('Shift+Meta+z'); r = app.state()['furn'] == f
+    app.click(20, 20); app.key('Meta+d'); dup = [x.get('sym') for x in app.state()['furn'].values()]; app.key('Meta+z')
+    app.click(20, 20); app.drag((20, 20), (34, 24)); moved = app.state()['furn'].get(pid); app.p.wait_for_timeout(500); before = app.state(); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); after = app.state(); app.lib()
+    again = after['furn'] == before['furn'] and after['walls'] == before['walls']; rec = app.ev("[...document.querySelectorAll('#shelf [data-asset]')].map(b => b.dataset.asset)")
+    ok = one and p0['rot'] == 1 and p0.get('w', 60) == 60 and p0['d'] == 60 and u and r and dup == ['dine_round6'] * 2 and moved and moved['x'] != p0['x'] and again and rec == ['dine_round6']
+    return ok, f'placed {p0}; undo {u}, redo {r}; copy {dup}; moved to {moved and (moved["x"], moved["y"])}; same after reopening {again}; recent {rec}', None
+
+
+@test('CT04', 'Favorites and the last pieces, after a reload', 'Kept in this browser, not in the drawing; Shift+click places several')
+def ct04(app):
+    app.reset(room(0, 0, 60, 44), scale=10, ox=480, oy=160); app.p.click('#catOpen'); app.p.click('[data-star="tub_free"]'); app.p.click('[data-star="crib"]'); app.p.click('[data-star="crib"]'); app.p.click('#catFav'); fav = app.ev("[...document.querySelectorAll('#catGrid .pick')].map(b => b.dataset.asset)"); app.p.click('#catFav')
+    arm(app, 'lantern_paper'); app.click(10, 10, ('Shift',)); app.click(20, 10, ('Shift',)); app.click(30, 10, ('Shift',)); app.key('Escape'); n = len(app.state()['furn']); ids = len(set(app.state()['furn'])); app.key('v')
+    app.p.wait_for_timeout(400); text = app.ev('JSON.stringify(__rg.project)'); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.lib(); chips = app.ev("[...document.querySelectorAll('#shelf .chip')].map(b => b.dataset.asset)"); app.p.wait_for_timeout(150)
+    app.p.click('#shelf [data-asset="tub_free"]'); app.click(40, 30); st = [x.get('sym') for x in app.state()['furn'].values()]; shot = app.shot('CT04_favorites')
+    ok = fav == ['tub_free'] and n == ids == 3 and chips == ['tub_free', 'lantern_paper'] and st.count('tub_free') == 1 and 'stroom-assets' not in text and 'tub_free' not in text
+    return ok, f'favorites {fav}; {n} lanterns; after a reload {chips}; placed from the panel {st}', shot
+
+
+@test('CT05', 'A card looks like what it places, at two zooms', 'Pixel for pixel at the same scale, every piece, turned and not')
+def ct05(app):
+    app.reset([]); ids = app.ev("import('/src/assets.js').then(m => m.ASSETS.map(a => [a.id, Math.max(a.w, a.d)]))"); bad = []; n = 0; least = 1e9
+    for i, big in ids:
+        for px in (90, 420):      # as big as on a card, and zoomed in
+            r = app.ev(PNGDIFF, [i, 0, px / (big / 6)]); n += 1; least = min(least, r['ink'])
+            if r['off'] > 0 or r['ink'] < 60: bad.append((i, px, r))
+    # the test itself: another piece, and the same one turned, must not pass for this one
+    ctl = app.ev(PNGDIFF.replace("const s = baseState(OPEN_SITE); applyOp(s, { t: 'addFurn', ...f })", "const s = baseState(OPEN_SITE); applyOp(s, { t: 'addFurn', ...f, sym: 'bed_queen_made', w: undefined })"), ['bed_king_made', 0, 12])['off']
+    return not bad and ctl > 200, f'{n} comparisons of {len(ids)} pieces: {len(bad)} differ {bad[:3]}; least ink {least} px; a wrong piece differs by {ctl} px', None
+
+
+@test('CT06', 'A schematic lift is not a lift', 'Says so, serves no level, cuts nothing; the real one is one click away')
+def ct06(app):
+    app.reset(room(0, 0, 60, 44), scale=10, ox=480, oy=160); arm(app, 'lift_mark', 'elevator'); app.click(20, 20); st = app.state(); lifts = app.ev('__rg.lv.slabsOf ? __rg.A.furn.filter(p => p.f.sym === "lift_mark").length : 0'); text = app.p.inner_text('#sel'); shot = app.shot('CT06_schematic_lift')
+    real = len(st.get('stairs') or {}); flat = app.ev('__rg.A.furn[0].flat'); app.p.click('#fLift'); tool = app.ev('__rg.ui.tool'); app.click(40, 30); app.click(40, 20); st2 = app.state()
+    ok = real == 0 and lifts == 1 and flat and 'no shaft' in text and 'chematic' in text and tool == 'lift' and len(st2['stairs']) == 1 and list(st2['stairs'].values())[0]['shape'] == 'lift'
+    return ok, f'real lifts {real}; panel says schematic: {"chematic" in text}; the button starts the {tool} tool: {len(st2["stairs"])} real lift', shot
+
+
+@test('CT07', 'Old plans, and a symbol this Stroom does not know', 'Old pieces are stored and drawn as before; an unknown symbol falls back to its type')
+def ct07(app):
+    app.reset(room(0, 0, 60, 44), scale=10, ox=480, oy=160); app.lib(); app.p.click('[data-type="bed_queen"]'); app.click(20, 20); f = list(app.state()['furn'].values())[0]
+    r = app.ev("""import('/src/catalog.js').then(({ place }) => { const b = { id: 'a', type: 'bed_queen', x: 1, y: 2, rot: 0 }, j = (f) => { const p = place(f); delete p.def; return JSON.stringify(p); }; return { same: j(b) === j({ ...b, sym: 'nope' }), wrong: j({ ...b, type: 'sofa' }) === j({ ...b, type: 'sofa', sym: 'bed_king_made' }), art: place({ ...b, sym: 'bed_queen_made' }).art !== null, king: place({ ...b, sym: 'bed_king_made', w: 76 }).def.name, cut: place({ ...b, sym: 'bed_king_made', w: 54 }).def.name }; })""")
+    ok = set(f) == {'id', 'type', 'x', 'y', 'rot'} and r == {'same': True, 'wrong': True, 'art': True, 'king': 'King bed, made up', 'cut': 'Full bed'}
+    return ok, f'a plain bed is stored as {f}; {r}', None
+
+
+@test('CT08', 'On a floor that is slow to check, the preview still keeps up', 'The piece shows at once, nothing is stored, and placing it checks it')
+def ct08(app):
+    app.reset(room(0, 0, 60, 44) + [{'t': 'addFurn', 'id': 'box', 'type': 'block', 'x': 20, 'y': 15, 'rot': 0}], scale=10, ox=480, oy=160); arm(app, 'bed_king_made'); app.ev('(__rg.ui.slow = 400, 0)'); app.move(25, 20); app.p.wait_for_timeout(60)
+    q = app.ev("(() => { const P = __rg.preview; return [P.A.furn.map(p => p.f.sym || p.f.type), Object.keys(__rg.state.furn), P.A.geo === __rg.A.geo]; })()"); app.p.mouse.down(); app.p.mouse.up(); st = list(app.state()['furn'].values()); hit = app.ev("__rg.A.checks.filter(c => c.kind === 'geometry' && c.rule === 'overlap').length")
+    return q == [['block', 'bed_king_made'], ['box'], True] and len(st) == 2 and hit > 0, f'shown {q[0]}, stored {q[1]}; once placed, {hit} overlap is flagged', None
+
+
+# ---------- FG: frosted panels and room for the drawing ----------
+# test data: thick black walls across the whole view, so there is something dark behind every panel
+def bars():
+    W = lambda i, a, b, c, d, t=12: {'t': 'addWall', 'id': i, 'x1': a, 'y1': b, 'x2': c, 'y2': d, 'thick': t}
+    return [W('n', 0, 0, 120, 0), W('e', 120, 0, 120, 70), W('s', 120, 70, 0, 70), W('w', 0, 70, 0, 0)] + [W(f'v{i}', i * 10, 0, i * 10, 70) for i in range(1, 12)] + [{'t': 'addWin', 'id': 'win', 'wall': 'v5', 's': 20, 'width': 10, 'sill': 0, 'head': 96}]
+
+
+def strip(app, sel, dx):
+    """one line of grey levels across a panel with its own contents hidden, at a pan position: (behind the glass, the bare canvas)"""
+    import base64
+    app.ev(f'(() => {{ const v = __rg.view; v.scale = 12; v.ox = {dx}; v.oy = 60; __rg.recompute(); }})()')
+    box = app.ev(f"(() => {{ const r = document.querySelector('{sel}').getBoundingClientRect(); return [r.left + 24, r.top + r.height * 0.6, r.width - 48]; }})()")
+    out = []
+    for css in (f'{sel} * {{ visibility: hidden !important; }}', f'{sel} {{ visibility: hidden !important; }} {sel} * {{ visibility: hidden !important; }}'):
+        h = app.p.add_style_tag(content=css + ' .levels, .tools { visibility: hidden; }'); app.p.wait_for_timeout(250)
+        png = base64.b64encode(app.p.screenshot(clip={'x': box[0], 'y': box[1], 'width': box[2], 'height': 2})).decode(); h.evaluate('(e) => e.remove()')
+        out.append(app.p.evaluate("async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = 1; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, 1).data; return Array.from({ length: i.width }, (_, x) => Math.round(0.299 * d[x * 4] + 0.587 * d[x * 4 + 1] + 0.114 * d[x * 4 + 2])); }", png))
+    return out
+
+
+def lum(c):
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = [f(x / 255) for x in c]; return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+@test('FG01', 'The drawing shows through both panels, blurred, and follows a pan', 'A wall behind the glass is a soft band; a hard edge behind never shows as one; text passes 4.5:1 on solid black')
+def fg01(app):
+    app.reset(bars(), scale=12, ox=0, oy=60, project=False); res = {}
+    for sel, go in (('#insp', lambda: app.ev("(() => { __rg.ui.selSet.add('win'); __rg.recompute(); })()")), ('#cat', lambda: (app.key('Escape'), app.lib()))):
+        go(); app.p.mouse.move(720, 890); r = []
+        for dx in (0, -60):
+            g, raw = strip(app, sel, dx); r.append({'band': max(g) - min(g), 'step': max(abs(a - b) for a, b in zip(g, g[1:])), 'raw': max(abs(a - b) for a, b in zip(raw, raw[1:])), 'at': g.index(min(g)), 'moved': g})
+        res[sel] = (r, sum(abs(a - b) for a, b in zip(r[0]['moved'], r[1]['moved'])) / len(r[0]['moved']))
+    st = app.ev("(() => { const c = getComputedStyle(document.getElementById('cat')); return [+c.backgroundColor.match(/[\\d.]+/g)[3], c.getPropertyValue('--mut').trim()]; })()")
+    v, m = st; back = [v * c + (1 - v) * 17 for c in (246, 245, 243)]; mut = [int(m[i:i + 2], 16) for i in (1, 3, 5)]; ratio = (lum(back) + 0.05) / (lum(mut) + 0.05)
+    up = app.ev("(() => { const bad = []; for (const id of ['insp', 'cat']) for (let e = document.getElementById(id).parentElement; e; e = e.parentElement) { const c = getComputedStyle(e); if (c.opacity !== '1' || c.filter !== 'none' || c.isolation === 'isolate' || c.transform !== 'none') bad.push(e.tagName); } return bad; })()")
+    ok = ratio >= 4.5 and not up and all(x['band'] >= 25 and x['step'] <= 8 and x['raw'] >= 120 for r, _ in res.values() for x in r) and all(mv >= 8 for _, mv in res.values())
+    say = {k: ([{q: x[q] for q in ('band', 'step', 'raw')} for x in r], round(mv, 1)) for k, (r, mv) in res.items()}
+    return ok, f'grey levels (band = how dark a wall shows, step = the sharpest edge behind the glass, raw = the same edge bare), and the mean change after a pan: {say}; small text on solid black {ratio:.2f}:1; parents that would stop the blur: {up}', app.shot('FG01_glass')
+
+
+@test('FG02', 'Reduced transparency and more contrast', 'Solid panels, no blur')
+def fg02(app):
+    app.reset(bars(), project=False); cdp = app.p.context.new_cdp_session(app.p); out = []
+    for q in ({'name': 'prefers-reduced-transparency', 'value': 'reduce'}, {'name': 'prefers-contrast', 'value': 'more'}):
+        cdp.send('Emulation.setEmulatedMedia', {'features': [q]}); out.append(app.ev("['insp', 'cat'].map((id) => { const c = getComputedStyle(document.getElementById(id)); return [c.backgroundColor, c.backdropFilter]; })"))
+    cdp.send('Emulation.setEmulatedMedia', {'features': []}); back = app.ev("getComputedStyle(document.getElementById('cat')).backdropFilter")
+    return all(x == ['rgb(246, 245, 243)', 'none'] for o in out for x in o) and 'blur(16px)' in back, f'{out}; normally {back}', None
+
+
+@test('FG03', 'The inspector shows what is in hand', 'Closed when nothing is selected and while placing; Project keeps the site, checks and branches')
+def fg03(app):
+    app.reset(room(0, 0, 40, 28), scale=12, ox=300, oy=220, project=False); m = lambda: app.ev("document.getElementById('insp').hidden ? 'closed' : document.getElementById('insp').dataset.mode"); got = [m()]
+    app.click(20, 0); got.append(m()); tips = app.p.is_visible('#sel .hint'); app.p.click('#inspTips'); tips = (tips, app.p.is_visible('#sel .hint')); app.p.click('#inspTips'); app.key('Escape'); got.append(m())
+    app.key('w'); got.append(m()); app.key('v'); got.append(m()); app.click(20, 14); got.append(m()); app.p.click('#inspX'); got.append(m()); f = app.ev('document.activeElement.id')
+    app.p.keyboard.press('Enter'); got.append(m()); there = [app.p.is_visible(q) for q in ('#siteQ', '#codeOn', '#forks', '#more summary')]; app.p.click('#more summary'); there += [app.p.is_visible(q) for q in ('#bFork2', '#bBlank', '#cmp')]
+    app.lib(); app.p.click('[data-type="sofa"]'); got.append(m()); app.key('Escape'); got.append(m()); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); got.append(m())
+    ok = got == ['closed', 'sel', 'closed', 'draw', 'closed', 'room', 'closed', 'project', 'closed', 'project', 'project'] and tips == (False, True) and all(there) and f == 'bProj'
+    return ok, f'{got}; tips hidden then shown {tips}; in Project: {there}; focus after closing: {f}', None
+
+
+@test('FG04', 'Find and place a piece with the keyboard, and by dragging', 'P opens and puts the cursor in the search; Esc gives the focus back; the library leaves the plan clear while placing')
+def fg04(app):
+    app.reset(room(0, 0, 60, 44), scale=10, ox=480, oy=160, project=False); app.key('p'); a = app.ev('[__rg.catalog.open, document.activeElement.id]'); app.key('Escape'); b = app.ev('[__rg.catalog.open, document.activeElement.id]')
+    app.ev('document.activeElement.blur()'); app.key('p'); app.type('luggage'); app.key('Enter'); c = app.ev('[__rg.catalog.open, __rg.placing && __rg.placing.asset]'); app.key('Enter'); k = [x.get('sym') for x in app.state()['furn'].values()]
+    app.p.click('#catOpen'); app.p.fill('#catQ', 'daybed'); app.p.hover('[data-asset="daybed"]'); app.p.mouse.down(); app.move(44, 34); clear = not app.ev('__rg.catalog.open'); app.p.mouse.up(); d = sorted(x.get('sym') for x in app.state()['furn'].values())
+    ok = a == [True, 'catQ'] and b == [False, 'catOpen'] and c == [False, 'luggage_rack'] and k == ['luggage_rack'] and clear and d == ['daybed', 'luggage_rack']
+    return ok, f'P: {a}; Esc: {b}; typed and Enter: {c}, placed {k}; dragged in: {d}, library out of the way while dragging: {clear}', app.shot('FG04_placed')
+
+
+@test('FG05', 'A tall building beside the tool rail', 'With 13 levels, the level list scrolls and never covers a tool, at four window sizes')
+def fg05(app):
+    app.reset(room(0, 0, 40, 28), project=False)
+    for _ in range(12): app.p.click('.lvAdd'); app.p.wait_for_timeout(60)
+    n = app.ev('__rg.project.levelOrder.length'); out = []
+    for w, h in ((1920, 1080), (1440, 900), (1280, 800), (1280, 720), (1120, 700)):
+        app.p.set_viewport_size({'width': w, 'height': h}); app.p.wait_for_timeout(150)
+        out.append([h] + app.ev("(() => { const t = document.querySelector('.tools').getBoundingClientRect(), l = document.querySelector('.levels').getBoundingClientRect(); return [Math.round(l.top - t.bottom), Math.round(l.height), [...document.querySelectorAll('.tools button')].every((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); })]; })()"))
+    app.p.set_viewport_size({'width': 1440, 'height': 900})
+    return n == 13 and all(g >= 4 and lh >= 90 and free for _, g, lh, free in out), f'{n} levels; per window height: gap, list height, every tool can be clicked: {out}', None
+
+
+# ---- the two lines of work together (2026-12-21): the panel that opens and closes by itself, and the elevation ----
+WHERE = """(() => { const b = (q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return e.hidden || !r.width ? null : [Math.round(r.left), Math.round(r.right)]; }, v = __rg.view;
+  return JSON.stringify([b('#elev'), b('#insp'), [v.scale, v.ox, v.oy].map((q) => +q.toFixed(3))]); })()"""
+
+
+@test('MG01', 'Let go of everything while an elevation is open', 'The side panel may close, but the elevation, the plan and the 3D view stay exactly where they are; closing puts the view back')
+def mg01(app):
+    app.reset(hall(), scale=4, ox=300, oy=250, project=False); tall(app); v0 = json.loads(app.ev(WHERE))[2]; out = []
+    for three in (False, True):
+        if three: app.key('3'); app.p.wait_for_timeout(500)
+        app.ev("(__rg.ui.selSet.clear(), __rg.ui.selSet.add('w'), __rg.ui.sel = 'w', __rg.recompute(), 0)"); app.key('i'); app.p.wait_for_timeout(250)
+        if not three: evarch(app)
+        else: app.p.mouse.click(evc(app)['x'] + 330, ground(app) - 40)
+        app.p.wait_for_timeout(250); held = json.loads(app.ev(WHERE)); app.key('Escape'); app.p.wait_for_timeout(250); free = json.loads(app.ev(WHERE))
+        mid = app.ev("(() => { const w = __rg.state.walls.w, v = __rg.view; return (w.x1 + w.x2) / 2 * v.scale + v.ox; })()")
+        if not three: app.shot('MG01_nothing_held')
+        app.key('Escape'); app.p.wait_for_timeout(250); shut = json.loads(app.ev(WHERE))
+        out.append((held[0] == free[0] and held[0] is not None, held[2] == free[2], held[1] is not None and free[1] is None, abs(mid - sum(free[0]) / 2) < 1, shut[0] is None and shut[1] is None and shut[2] == v0))
+    return all(all(o) for o in out), f'plan, then 3D: elevation stays, view stays, panel closed, wall in the middle, view back after: {out}', 'docs/editor/shots/MG01_nothing_held.png'
+
+
+@test('MG02', 'Furniture and help while an elevation is open', 'P closes the elevation and opens the library; Project opens beside the elevation; ? leaves nothing behind')
+def mg02(app):
+    app.reset(hall(), scale=4, ox=300, oy=250, project=False); tall(app); elev(app); app.key('?'); hid = app.ev("document.querySelector('#help').hidden")
+    app.key('Escape') if app.ev('__rg.ui.selSet.size && !!__rg.state.wins[__rg.ui.sel]') else None
+    app.ev('(__rg.ui.selSet.clear(), __rg.ui.sel = null, __rg.recompute(), 0)'); app.p.click('#bProj'); app.p.wait_for_timeout(200); w = json.loads(app.ev(WHERE)); beside = w[0] and w[1] and w[0][1] <= w[1][0]
+    app.p.click('#inspX'); app.p.evaluate('document.activeElement.blur()'); app.key('p'); app.p.wait_for_timeout(250); lib = app.p.locator('#elev').count() == 0 and app.p.locator('[data-asset]:visible').count() > 0 and not app.ev("document.body.classList.contains('elev-on')")
+    app.key('Escape'); app.p.wait_for_timeout(150); shut = app.p.locator('[data-asset]:visible').count() == 0
+    return hid and bool(beside) and lib and shut, f'help stays shut {hid}; Project beside the elevation {w[:2]}; P: elevation gone, library open {lib}; Esc closes it {shut}', None
 
 
 def main():

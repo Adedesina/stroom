@@ -1,0 +1,499 @@
+{
+ "machine": "Apple M1",
+ "macos": "26.6.2",
+ "chrome": "159.0.8154.112",
+ "window": "1440 x 900 at 2x",
+ "load at start": 6.62255859375,
+ "first lab": {
+  "moving": {
+   "pan there and back": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "long pan across the level, 14 px a frame": {
+    "n": 417,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "fast pan, 45 px a frame": {
+    "n": 237,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "zoom in and out": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   }
+  },
+  "a wall": {
+   "call": {
+    "n": 8,
+    "median": 101.4,
+    "p95": 127.7,
+    "p99": 127.7,
+    "worst": 127.7,
+    "over20": 8
+   },
+   "longestFrame": {
+    "n": 8,
+    "median": 483.3,
+    "p95": 600,
+    "p99": 600,
+    "worst": 600,
+    "over20": 8
+   },
+   "longtask": {
+    "n": 8,
+    "median": 479,
+    "p95": 601,
+    "p99": 601,
+    "worst": 601,
+    "over20": 8
+   },
+   "engine": {
+    "n": 8,
+    "median": 479.3,
+    "p95": 601.4,
+    "p99": 601.4,
+    "worst": 601.4,
+    "over20": 8
+   }
+  },
+  "idle": {
+   "seconds": 6,
+   "framesAskedFor": 0,
+   "glass": 0,
+   "plates": 0
+  },
+  "glass": {
+   "area": 263232,
+   "frames": [
+    77.77499999999999,
+    209.7166666666666,
+    359.01666666666665
+   ],
+   "each": 2.81,
+   "first": 2.64,
+   "second": 2.99,
+   "gpu": {
+    "n": 198,
+    "median": 3.8,
+    "p95": 3.98,
+    "p99": 4.11,
+    "worst": 4.13,
+    "over20": 0
+   },
+   "script": {
+    "n": 199,
+    "median": 0.6,
+    "p95": 0.8,
+    "p99": 0.8,
+    "worst": 0.8,
+    "over20": 0
+   }
+  },
+  "press to picture": {
+   "reported, of 16 ms or more": 62,
+   "median": 32,
+   "worst": 72
+  }
+ },
+ "studio": {
+  "moving": {
+   "pan there and back": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "long pan across the level, 14 px a frame": {
+    "n": 417,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "fast pan, 45 px a frame": {
+    "n": 237,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "zoom in and out": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   }
+  },
+  "a wall": {
+   "call": {
+    "n": 8,
+    "median": 5.3,
+    "p95": 5.6,
+    "p99": 5.6,
+    "worst": 5.6,
+    "over20": 0
+   },
+   "longestFrame": {
+    "n": 8,
+    "median": 16.8,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0
+   },
+   "longtask": {
+    "n": 8,
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "worst": 0,
+    "over20": 0
+   },
+   "engine": {
+    "n": 8,
+    "median": 396.4,
+    "p95": 447.3,
+    "p99": 447.3,
+    "worst": 447.3,
+    "over20": 8
+   }
+  },
+  "idle": {
+   "seconds": 6,
+   "framesAskedFor": 0,
+   "glass": 0,
+   "plates": 0
+  },
+  "glass": {
+   "area": 160200,
+   "frames": [
+    39.583333333333314,
+    101.38333333333337,
+    170.82916666666665
+   ],
+   "each": 1.31,
+   "first": 1.24,
+   "second": 1.39,
+   "gpu": {
+    "n": 199,
+    "median": 2.33,
+    "p95": 2.46,
+    "p99": 2.48,
+    "worst": 2.54,
+    "over20": 0
+   },
+   "script": {
+    "n": 200,
+    "median": 0.6,
+    "p95": 0.7,
+    "p99": 0.8,
+    "worst": 0.8,
+    "over20": 0
+   }
+  },
+  "press to picture": {
+   "reported, of 16 ms or more": 56,
+   "median": 24,
+   "worst": 56
+  }
+ },
+ "studio, second drawing": {
+  "moving": {
+   "pan there and back": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "long pan across the level, 14 px a frame": {
+    "n": 417,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "fast pan, 45 px a frame": {
+    "n": 237,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "zoom in and out": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   }
+  },
+  "a wall": {
+   "call": {
+    "n": 8,
+    "median": 1.7,
+    "p95": 3.5,
+    "p99": 3.5,
+    "worst": 3.5,
+    "over20": 0
+   },
+   "longestFrame": {
+    "n": 8,
+    "median": 16.8,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0
+   },
+   "longtask": {
+    "n": 8,
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "worst": 0,
+    "over20": 0
+   },
+   "engine": {
+    "n": 8,
+    "median": 100.2,
+    "p95": 129.2,
+    "p99": 129.2,
+    "worst": 129.2,
+    "over20": 8
+   }
+  },
+  "idle": {
+   "seconds": 6,
+   "framesAskedFor": 0,
+   "glass": 0,
+   "plates": 0
+  },
+  "glass": {
+   "area": 160108,
+   "frames": [
+    38.1875,
+    99.99583333333335,
+    172.2125
+   ],
+   "each": 1.34,
+   "first": 1.24,
+   "second": 1.44,
+   "gpu": {
+    "n": 199,
+    "median": 2.32,
+    "p95": 2.46,
+    "p99": 2.56,
+    "worst": 2.62,
+    "over20": 0
+   },
+   "script": {
+    "n": 200,
+    "median": 0.6,
+    "p95": 0.7,
+    "p99": 0.8,
+    "worst": 1,
+    "over20": 0
+   }
+  },
+  "press to picture": {
+   "reported, of 16 ms or more": 57,
+   "median": 16,
+   "worst": 56
+  }
+ },
+ "page slowed 4 times": {
+  "first lab": {
+   "pan there and back": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "long pan across the level, 14 px a frame": {
+    "n": 417,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "fast pan, 45 px a frame": {
+    "n": 237,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "zoom in and out": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "a wall, longest frame": {
+    "n": 8,
+    "median": 1899.9,
+    "p95": 2150,
+    "p99": 2150,
+    "worst": 2150,
+    "over20": 8
+   }
+  },
+  "studio": {
+   "pan there and back": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "long pan across the level, 14 px a frame": {
+    "n": 417,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "fast pan, 45 px a frame": {
+    "n": 237,
+    "median": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "zoom in and out": {
+    "n": 297,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0,
+    "longtask": 0,
+    "bare": 0
+   },
+   "a wall, longest frame": {
+    "n": 8,
+    "median": 16.8,
+    "p95": 16.8,
+    "p99": 16.8,
+    "worst": 16.8,
+    "over20": 0
+   }
+  }
+ },
+ "share of the window covered, %": {
+  "1440 x 900": {
+   "nothing selected": 3.4,
+   "a piece selected": 6.5,
+   "furniture open": 12.1,
+   "tools at the pointer": 8.2,
+   "only the drawing": 0
+  },
+  "1180 x 760": {
+   "nothing selected": 4.9,
+   "a piece selected": 9.3,
+   "furniture open": 17.4,
+   "tools at the pointer": 11.7,
+   "only the drawing": 0
+  },
+  "1024 x 680": {
+   "nothing selected": 4.4,
+   "a piece selected": 10,
+   "furniture open": 20.5,
+   "tools at the pointer": 13,
+   "only the drawing": 0
+  }
+ },
+ "contrast, text": {
+  "needed": 4.5,
+  "checked": 1320,
+  "least": 13.41,
+  "median": 18.09,
+  "below": 0,
+  "nine tenths of the outline, least": 5.39,
+  "words whose weakest tenth falls below": 0
+ },
+ "contrast, drawing": {
+  "needed": 3,
+  "checked": 1044,
+  "least": 7.8,
+  "median": 18.09,
+  "below": 0,
+  "nine tenths of the outline, least": 3.64,
+  "words whose weakest tenth falls below": 0
+ },
+ "load at end": 11.0869140625
+}

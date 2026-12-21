@@ -3,6 +3,7 @@
 // rot 1..3 turn the piece 90 degrees clockwise each. Zones hang off a side and use a rule
 // from rules.js. reach: 'each' = that side must be reachable, 'any' = one of them, 'none'.
 import { RULES, cellsFor } from './rules.js';
+import { SYMBOLS } from './symbolset.js';
 
 export const CATALOG = {
   bed_queen: { name: 'Queen bed', group: 'Sleep', w: 60, d: 80, h: 24, tag: 'bed',
@@ -45,7 +46,8 @@ const bedName = (w) => (w >= 72 ? 'King bed' : w >= 57 ? 'Queen bed' : 'Full bed
 
 // Footprint and zones of a placed piece, in grid cells.
 export function place(f) {
-  const base = CATALOG[f.type], size = f.type === 'bed_queen' && f.w != null ? bedName(f.w) : base.name;
+  const base = CATALOG[f.type], art = SYMBOLS[f.sym]?.base === f.type ? SYMBOLS[f.sym] : null, W0 = f.w ?? base.w;      // sym: its detailed symbol, if this Stroom knows it
+  const size = art && W0 === art.w ? art.name : f.type === 'bed_queen' && f.w != null ? bedName(f.w) : base.name;
   const def = f.name || f.h != null || size !== base.name ? { ...base, name: f.name || size, h: f.h ?? base.h } : base;
   // a piece can be resized (f.w, f.d in inches) and mirrored (f.flip: its own left and right swap)
   const Win = f.w ?? def.w, Din = f.d ?? def.d;
@@ -76,5 +78,5 @@ export function place(f) {
     const [fx, fy] = T(Wc / 2, 3), [ox, oy] = T(0, 0), [gx, gy] = T(0, 1);
     face = { x: f.x + fx, y: f.y + fy, gx: gx - ox, gy: gy - oy };
   }
-  return { def, fp, zones, flat: def.h === 0, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
+  return { def, art: art ? art.art : null, fp, zones, flat: def.h === 0, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
 }
