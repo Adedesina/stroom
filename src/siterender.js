@@ -2,6 +2,7 @@
 // Monochrome greys; the lot line is the property-line dash-dot. Heights that were assumed (not measured or counted)
 // get a dashed outline so a guess never looks like a fact.
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
+let FACE = MONO; export const plainText = () => { FACE = SANS; };      // the Studio writes the site in the same face as everything else
 
 export function drawSite(g, G, X, Y, S, ui) {
   if (!G) return;
@@ -42,7 +43,7 @@ export function drawSite(g, G, X, Y, S, ui) {
   }
   // building heights, when there is room to read them
   if (S > 1.2) {
-    g.font = `9px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#56574f';
+    g.font = `9px ${FACE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#56574f';
     for (const b of G.buildings) {
       const c = b.P.reduce((a, p) => [a[0] + p[0] / b.P.length, a[1] + p[1] / b.P.length], [0, 0]);
       if (Math.abs(b.P.reduce((s, p, i) => { const q = b.P[(i + 1) % b.P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2) * S * S > 2600) g.fillText(b.onLot || b.way ? 'EXISTING' : `${b.height_m.toFixed(1)} m${b.height.basis === 'measured' ? '' : '*'}`, X(c[0]), Y(c[1]));
@@ -50,7 +51,7 @@ export function drawSite(g, G, X, Y, S, ui) {
   }
   // street names along the road
   if (S > 0.5) {
-    g.font = `10px ${MONO}`; g.fillStyle = '#6d6e68'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `10px ${FACE}`; g.fillStyle = '#6d6e68'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const seen = new Set();
     for (const r of [...G.roads].sort((a, b) => b.w - a.w)) {
       if (!r.name || seen.has(r.name) || r.P.length < 2) continue;
@@ -67,7 +68,7 @@ export function drawSite(g, G, X, Y, S, ui) {
     path(G.lot.P, true); g.fillStyle = 'rgba(17,18,17,0.035)'; g.fill();
     g.strokeStyle = '#111211'; g.lineWidth = 1.4; g.setLineDash([12, 3, 2, 3]); g.stroke(); g.setLineDash([]);
     const top = G.lot.P.reduce((a, p) => (p[1] < a[1] ? p : a));
-    g.font = `10px ${MONO}`; g.fillStyle = '#111211'; g.textAlign = 'left'; g.textBaseline = 'bottom';
+    g.font = `10px ${FACE}`; g.fillStyle = '#111211'; g.textAlign = 'left'; g.textBaseline = 'bottom';
     g.fillText(`LOT ${G.lot.id} · ${(G.lot.area_m2 * 10.7639).toFixed(0)} SF`, X(top[0]) + 4, Y(top[1]) - 4);
   }
   if (ui.sitePick) {
@@ -79,6 +80,6 @@ export function drawSite(g, G, X, Y, S, ui) {
 export function drawAttribution(g, data, [x, y]) {
   if (!data) return;
   const names = Object.entries(data.sources).map(([k, s]) => (k === 'osm' ? '© OpenStreetMap contributors' : s.name.split(',')[0])).filter((v, i, a) => a.indexOf(v) === i);
-  g.save(); g.font = `9px ${MONO}`; g.fillStyle = '#7d7e78'; g.textAlign = 'right'; g.textBaseline = 'bottom';
+  g.save(); g.font = `9px ${FACE}`; g.fillStyle = '#7d7e78'; g.textAlign = 'right'; g.textBaseline = 'bottom';
   g.textBaseline = 'top'; g.fillText(names.join(' · '), x, y); g.restore();
 }

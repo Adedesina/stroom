@@ -595,10 +595,15 @@ export function analyze(s, opts = {}) {
   // wall, a window or a room's cells change. Tall furniture is asked every time.
   const rays0 = open ? raysFor(ssolids, roomOf, [W, H, ox, oy, topFt]) : null;
   const outAt = (x, y) => { const id = roomAt(cellAt(x, y)); return id < 0 || !!rooms[id]?.out; };
+  // Sun rays of one moment are parallel. The walls are sorted once into lanes one cell wide along that direction, and a ray asks only its own lane.
+  const lanes = new Map(), laneOf = (x, y, ux, uy) => {
+    const k = `${ux},${uy}`; let B = lanes.get(k); if (!B) { B = new Map(); for (const g of ssolids) { const a = g[0][0] * uy - g[0][1] * ux, b = g[1][0] * uy - g[1][1] * ux, hi = Math.floor(Math.max(a, b) + 1e-6); for (let i = Math.floor(Math.min(a, b) - 1e-6); i <= hi; i++) (B.get(i) || B.set(i, []).get(i)).push(g); } if (lanes.size > 60) lanes.clear(); lanes.set(k, B); }
+    return B.get(Math.floor(x * uy - y * ux)) || [];
+  };
   // everything in the way, nearest first, up to the first thing that stands from floor to ceiling: [how far, from, to] in cells and feet
   const crossings = (x, y, ux, uy) => {
     const out = []; let stop = W + H;
-    for (const g of ssolids) { const p = g[0], q = g[1], tx = q[0] - p[0], ty = q[1] - p[1], den = ux * ty - uy * tx; if (den < 1e-12 && den > -1e-12) continue; const a = p[0] - x, b = p[1] - y, d = (a * ty - b * tx) / den; if (d <= 0 || d >= stop) continue; const u = (a * uy - b * ux) / den; if (u < 0 || u > 1) continue; const [lo, hi] = g[2]; if (lo <= 0 && hi >= topFt) stop = d; else out.push([d, lo, hi]); }
+    for (const g of laneOf(x, y, ux, uy)) { const p = g[0], q = g[1], tx = q[0] - p[0], ty = q[1] - p[1], den = ux * ty - uy * tx; if (den < 1e-12 && den > -1e-12) continue; const a = p[0] - x, b = p[1] - y, d = (a * ty - b * tx) / den; if (d <= 0 || d >= stop) continue; const u = (a * uy - b * ux) / den; if (u < 0 || u > 1) continue; const [lo, hi] = g[2]; if (lo <= 0 && hi >= topFt) stop = d; else out.push([d, lo, hi]); }
     return { stop, hits: out.filter((h) => h[0] < stop).sort((p, q) => p[0] - q[0]) };
   };
   const toGlassOpen = (x, y, zFt, sun) => {
@@ -783,6 +788,7 @@ export function analyze(s, opts = {}) {
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
+    navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
     sunOn: (sun) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment
     through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),

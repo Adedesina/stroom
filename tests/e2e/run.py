@@ -25,7 +25,7 @@ def free_port():
 
 class App:
     def __init__(self, page, url):
-        self.p, self.url = page, url
+        self.p, self.url, self.base = page, url, url.split('?')[0]
         self.errors = []
         page.on('pageerror', lambda e: self.errors.append(str(e)))
 
@@ -1725,7 +1725,7 @@ def cv06(app):
 def x01(app):
     out = []
     for page in ['tests.html', 'tests-walls.html', 'tests-site.html']:
-        app.p.goto(app.url + page)
+        app.p.goto(app.base + page)
         app.p.wait_for_function('window.__fails !== undefined || window.__wallTests || window.__siteTests', timeout=120000)
         fails = app.ev('window.__fails ?? (window.__wallTests || window.__siteTests).fails'); n = app.ev('document.querySelectorAll("#out .p").length')
         out.append((page, n, fails))
@@ -2643,7 +2643,7 @@ def ct01(app):
     app.p.fill('#catQ', ''); app.p.select_option('#catRoom', 'Bath'); bath = ids(); app.p.select_option('#catKind', 'Sinks'); sinks = ids(); app.p.select_option('#catRoom', ''); app.p.select_option('#catKind', ''); app.p.wait_for_timeout(200)
     text = app.p.inner_text('#catGrid [data-asset="bed_king_made"]'); drawn = app.ev("[...document.querySelectorAll('#catGrid canvas')].filter(c => c.dataset.s).length"); shot = app.shot('CT01_catalog')
     app.p.click('#catX'); app.lib(); app.p.fill('#catQ', 'sink'); rows = ids()
-    ok = compact and n == 69 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
+    ok = compact and n == 79 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
     return ok, f'{n} pieces; {got}; bath {len(bath)}; sinks {sinks}; pictures drawn so far {drawn}; panel list {rows}', shot
 
 
@@ -2849,7 +2849,7 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome', headless=True)
             ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, device_scale_factor=1)
-            page = ctx.new_page(); app = App(page, url)
+            page = ctx.new_page(); os.environ.get('STROOM_WAIT') and page.set_default_timeout(int(os.environ['STROOM_WAIT'])); app = App(page, url + os.environ.get('STROOM_QUERY', '?old'))      # these drive the screen from before the Studio; STROOM_QUERY= runs them on the Studio
             for tid, (title, result, fn) in TESTS.items():
                 if want and tid not in want: continue
                 app.errors.clear()

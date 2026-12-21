@@ -1,9 +1,10 @@
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
-import { drawSite, drawAttribution } from './siterender.js';
+import { drawSite, drawAttribution, plainText } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { symbolOf, reachOf } from './symbols.js';
+import { SYMBOLS } from './symbolset.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
@@ -167,7 +168,8 @@ export function draw(cv, view, s, A, ui) {
   // walk lens
   if (!SH && ui.lens.walk && A.nav4) {
     g.fillStyle = 'rgba(17,18,17,0.07)';
-    for (let c = 0; c < W * H; c++) if (A.nav4.cover[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
+    const nav = (ui.walkIn && A.navAt?.(ui.walkIn)) || A.nav4;
+    for (let c = 0; c < W * H; c++) if (nav.cover[c] && (!fine || A.roomOf[c] >= 0)) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     g.fillStyle = 'rgba(210,74,58,0.5)';
     for (let c = 0; c < W * H; c++) if (A.pinch[c]) g.fillRect(Xg(c % W), Yg((c / W) | 0), S + 0.5, S + 0.5);
     if (A.bathPath) {
@@ -197,7 +199,7 @@ export function draw(cv, view, s, A, ui) {
   for (const d of A.doors) if (!SH && d.valid && !s.doors[d.id]?.hide) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
 
   // furniture
-  for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
+  for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
 
   // sleepers: face and the way they look when sitting up
   if (!SH && (ui.lens.sun || A.furn.some((p) => p.face && ui.sel === p.f.id))) for (const p of A.furn) {
@@ -276,10 +278,13 @@ export function draw(cv, view, s, A, ui) {
 
   // room labels
   // (labels.js says what fits where; live dimensions are laid out first and a label under one steps aside)
-  const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || [])], X, Y), checks = SH || ui.print ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
+  const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || [])], X, Y), checks = SH || ui.print || ui.unmarked ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
   const at = ui.roomPt && !ui.print ? A.roomOf[(Math.floor(ui.roomPt[1]) - (A.oy || 0)) * W + Math.floor(ui.roomPt[0]) - (A.ox || 0)] ?? -1 : -1;
   const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
-  for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...(A.stairs || []), ...(ui.stairsDown || [])].map((pl) => pl.outline), measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+  if (ui.names && !SH && !ui.print) {
+    ui.names.on(A, reachIn, [...(A.stairs || []), ...(ui.stairsDown || [])]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
+    for (const q of ui.density === 'none' ? [] : ui.names.list) { const w = q.up ? 14 : q.w + 6, h = q.up || q.rows.length * 14, x = q.x * S, y = q.y * S; texts.push({ kind: 'room', id: q.id, rank: 0, text: q.rows.join(' / '), size: 11, box: [x - w / 2, y - h / 2, x + w / 2, y + h / 2] }); }
+  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...(A.stairs || []), ...(ui.stairsDown || [])].map((pl) => pl.outline), measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
@@ -479,11 +484,20 @@ function dimLine(g, { nrm, text, ax, ay, bx, by, mx, my, w }) {
   g.restore(); label(g, text, mx, my, 10, INK, 500, MONO);
 }
 
+// The engine's plain types stand in the plan as the detailed piece of the same kind (2026-12-21). What is stored and what the checks see stay as they were.
+const FINE = { armchair: 'armchair', bed_queen: 'bed_queen_made', bed_twin: 'bed_twin_made', desk: 'desk_task', dining4: 'dine_rect6', vanity: 'sink_single', shower: 'shower_sq', sofa: 'sofa', tub: 'tub_alcove', wardrobe: 'closet_hotel', toilet: 'wc_tank', kitchen_run: 'counter', fridge: 'fridge', Dresser: 'dresser', Nightstand: 'nightstand' };
+let fine = false; export const setFine = (on) => { fine = on; if (on) plainText(); };
+const artOf = (p) => p.art || (fine && p.f ? ((k) => (k ? SYMBOLS[k]?.art || [k] : null))(FINE[p.f.type] || (p.f.type === 'block' ? FINE[p.f.name] : null)) : null);
+// the box a piece takes up as it is drawn, chairs and all, in cells
+function reachIn(p) {
+  const art = artOf(p), R = p.draw; if (!art) return [R.x, R.y, R.x + R.w, R.y + R.h]; const [a, b, c, d] = reachOf(symbolOf(art, p.win, p.din)).map((v) => v / 6), W = p.win / 6, D = p.din / 6, r = p.rot;
+  const Q = [[a, b], [c, d]].map(([u0, v]) => { const u = p.flip ? W - u0 : u0; return r === 0 ? [u, v] : r === 1 ? [D - v, u] : r === 2 ? [W - u, D - v] : [v, W - u]; }), x = Q.map((q) => q[0]), y = Q.map((q) => q[1]); return [R.x + Math.min(...x), R.y + Math.min(...y), R.x + Math.max(...x), R.y + Math.max(...y)];
+}
 function drawFurn(g, p, X, Y, S, sel, bad) {
   const R = p.draw, x = X(R.x), y = Y(R.y), w = R.w * S, h = R.h * S;
   if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(x, y, w, h); }
   g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.strokeStyle = bad && !SHEETMODE ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
-  if (p.art) { drawSymbol(g, p, x, y, S, bad); return; }
+  const art = artOf(p); if (art) { drawSymbol(g, p, x, y, S, bad, art); return; }
   g.fillRect(x, y, w, h);
   if (SHEETMODE && SHEETF.hatch > 0 && w > 8 && h > 8) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = SHEET.rule; g.lineWidth = 0.7; for (let t = -h; t < w; t += 3.4) line(g, x + t, y + h, x + t + h, y); g.restore(); g.strokeStyle = bad && !SHEETMODE ? RED : INK; }
   g.lineWidth = SHEETMODE ? 0.9 : g.lineWidth; g.strokeRect(x, y, w, h);
@@ -509,11 +523,11 @@ function drawFurn(g, p, X, Y, S, sel, bad) {
 }
 
 // A detailed piece (symbols.js). The finest lines go when the piece is small on screen; its outline never does
-function drawSymbol(g, p, x, y, S, bad) {
+function drawSymbol(g, p, x, y, S, bad, art) {
   const r = p.rot, Wd = p.win / 6, Dd = p.din / 6, k = S / 6, big = Math.max(p.win, p.din) * k, lv = big > 58 ? 2 : big > 22 ? 1 : 0, out = bad && !SHEETMODE ? RED : INK, paper = g.fillStyle;
   const P = (u0, v0) => { const u = (p.flip ? p.win - u0 : u0) / 6, v = v0 / 6, [a, b] = r === 0 ? [u, v] : r === 1 ? [Dd - v, u] : r === 2 ? [Wd - u, Dd - v] : [v, Wd - u]; return [x + a * S, y + b * S]; };
   g.save(); g.lineJoin = 'round';
-  for (const q of symbolOf(p.art, p.win, p.din)) {
+  for (const q of symbolOf(art, p.win, p.din)) {
     if (q.lv > lv) continue;
     if (q.t) { const size = Math.max(8, Math.min(13, 9 * k)), say = q.t.find((t) => textWidth(g, t, size, 600, MONO) < (r % 2 ? p.din - 6 : q.wide) * k); if (say) label(g, say, ...P(...q.at), size, out, 600, MONO); continue; }
     g.beginPath(); q.p.forEach(([u, v], i) => { const [a, b] = P(u, v); i ? g.lineTo(a, b) : g.moveTo(a, b); }); if (q.c) g.closePath();
@@ -528,7 +542,7 @@ const OVER = { dining: [0, -2.6, 0, 2.6], desk: [0, 0, 0, 2.9] };
 export function drawThumb(cv, p, w, h, dpr = window.devicePixelRatio || 1, scale = 0) {
   const keep = [INK, SHEETMODE]; INK = '#111211'; SHEETMODE = false;
   cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const o = OVER[p.def.tag] || [0, 0, 0, 0], W = p.win / 6, D = p.din / 6, B = p.art ? reachOf(symbolOf(p.art, p.win, p.din)).map((a) => a / 6) : [o[0], o[1], W + o[2], D + o[3]];
+  const o = OVER[p.def.tag] || [0, 0, 0, 0], W = p.win / 6, D = p.din / 6, art = artOf(p), B = art ? reachOf(symbolOf(art, p.win, p.din)).map((a) => a / 6) : [o[0], o[1], W + o[2], D + o[3]];
   const S = scale || Math.min((w - 10) / (B[2] - B[0]), (h - 10) / (B[3] - B[1])), ox = w / 2 - ((B[0] + B[2]) / 2) * S, oy = h / 2 - ((B[1] + B[3]) / 2) * S;
   drawFurn(g, p, (a) => ox + a * S, (b) => oy + b * S, S, false, false); [INK, SHEETMODE] = keep; return S;
 }
@@ -563,11 +577,13 @@ function arrow(g, x1, y1, x2, y2) {
 function line(g, x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
 const WIDTHS = new Map();      // measured once per text, size and face
 function textWidth(g, t, size, weight, family) {
+  if (fine) family = SANS;
   const k = `${t}|${size}|${weight}|${family === MONO}`; let w = WIDTHS.get(k);
   if (w == null) { g.letterSpacing = family === MONO ? '0.08em' : '0px'; g.font = `${weight} ${size}px ${family}`; w = g.measureText(t).width; g.letterSpacing = '0px'; if (WIDTHS.size > 4000) WIDTHS.clear(); WIDTHS.set(k, w); }
   return w;
 }
 function label(g, t, x, y, size, color, weight = 400, family = SANS, halo = null) {
+  if (fine) { halo = null; if (family === MONO) family = SANS; }
   if (family === MONO) g.letterSpacing = '0.08em';
   g.font = `${weight} ${size}px ${family}`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
   if (halo) { g.strokeStyle = halo; g.lineWidth = 3; g.lineJoin = 'round'; g.strokeText(t, x, y); g.lineJoin = 'miter'; }

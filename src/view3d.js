@@ -308,9 +308,10 @@ export function create3D(el) {
     for (const c of Object.keys(wallCls)) { const wl = fatLines(wallCls[c], LM[c]); if (wl) gWall.add(wl); }
     const fl = fatLines(furnSegs, LM.furniture); if (fl) gFurn.add(fl);
     if (!framed) {
-      const cx0 = ox + W / 2, cz0 = oy + H / 2;
+      let cx0 = ox + W / 2, cz0 = oy + H / 2, w0 = W, h0 = H; const Lt = !A.rooms.length && G?.lot?.P;      // nothing built yet: the whole lot is what there is to look at
+      if (Lt) { const X = Lt.map((q) => q[0]), Y = Lt.map((q) => q[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y); cx0 = (a + b) / 2; cz0 = (c + d) / 2; w0 = b - a; h0 = d - c; }
       controls.target.set(cx0 * FT, 0, cz0 * FT);
-      reach = Math.max(Math.hypot(W, H) * FT / 2 * 1.05, topFt * 0.75); fitFrustum(aspect);
+      reach = Math.max(Math.hypot(w0, h0) * FT / 2 * 1.05, topFt * 0.75); fitFrustum(aspect);
       const d = reach * 3; camera.position.set(cx0 * FT - d * 0.577, d * 0.577, cz0 * FT + d * 0.577); // true isometric
       camera.zoom = 1; camera.updateProjectionMatrix();
       ground.scale.set(reach * 9, reach * 9, 1); ground.position.x = cx0 * FT; ground.position.z = cz0 * FT;
@@ -399,6 +400,9 @@ export function create3D(el) {
   };
   const bump = () => { moving = true; applyQuality(); clearTimeout(calmT); calmT = setTimeout(() => { moving = false; applyQuality(); }, 220); };
   controls.addEventListener('change', () => { if (!api.noAdapt) bump(); });
+  // whoever shows something over the view hears of a frame that differs from the one before it
+  let seen = '', turn = 0;
+  const told = () => { const k = `${turn}|${ex}|${moving}|${camera.zoom}|${camera.matrixWorld.elements.map((n) => n.toFixed(3))}|${el.clientWidth}x${el.clientHeight}`; if (k !== seen) { seen = k; api.onframe(renderer.domElement); } };
   function loop() {
     if (!running) return;
     // a lightly underdamped spring: the stack opens with a small settle, so it feels physical
@@ -407,10 +411,10 @@ export function create3D(el) {
     if (loop.lastEx !== ex) { loop.lastEx = ex; fitFrustum(aspect); buildGuides(); }
     const kd = key.userData.dir || [0.6, 0.6, -0.5], t = controls.target;
     key.position.set(t.x + kd[0] * reach * 5, t.y + kd[1] * reach * 5, t.z + kd[2] * reach * 5); key.target.position.copy(t);
-    layout(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+    layout(); controls.update(); renderer.render(scene, camera); if (api.onframe) told(); requestAnimationFrame(loop);
   }
   const api = {
-    show(s, A, cut, sel, G, ST) { resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
+    show(s, A, cut, sel, G, ST) { turn++; resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
@@ -424,7 +428,7 @@ export function create3D(el) {
     },
     style: () => S,
     look: () => L0,
-    setStyle(next) { S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },
+    setStyle(next) { turn++; S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },
     bump,
     setExploded(on) { exTarget = on ? 1 : 0; },
     exploded: () => exTarget === 1,

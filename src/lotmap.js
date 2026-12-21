@@ -153,7 +153,7 @@ export function openLotMap({ at = null, onPick, onClose } = {}) {
       g.save(); g.setLineDash([6, 4]); g.strokeStyle = S.z < SHOW_Z ? 'rgba(17,18,17,0.75)' : 'rgba(17,18,17,0.18)'; g.lineWidth = 1.2; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
       if (S.z < SHOW_Z) { g.fillStyle = 'rgba(17,18,17,0.05)'; g.fillRect(x0, y0, x1 - x0, y1 - y0); }
       g.restore();
-      if (S.z < 12) { g.font = '500 11px ui-monospace, SFMono-Regular, Menlo, monospace'; const t = c.name.toUpperCase(), w = g.measureText(t).width; const lx = Math.max(8, Math.min(W - w - 18, (x0 + x1) / 2 - w / 2)), ly = Math.max(20, y0 - 10); g.fillStyle = INK; g.fillRect(lx - 6, ly - 12, w + 12, 18); g.fillStyle = '#fff'; g.fillText(t, lx, ly + 1); c.hit = [lx - 6, ly - 12, w + 12, 18]; } else c.hit = null;
+      if (S.z < 12) { const plain = document.body.classList.contains('studio-on'); g.font = plain ? '600 12px "Helvetica Neue", Helvetica, Arial, sans-serif' : '500 11px ui-monospace, SFMono-Regular, Menlo, monospace'; const t = plain ? c.name : c.name.toUpperCase(), w = g.measureText(t).width; const lx = Math.max(8, Math.min(W - w - 18, (x0 + x1) / 2 - w / 2)), ly = Math.max(20, y0 - 10); g.fillStyle = INK; if (plain) { g.beginPath(); g.roundRect(lx - 10, ly - 14, w + 20, 22, 11); g.fill(); } else g.fillRect(lx - 6, ly - 12, w + 12, 18); g.fillStyle = '#fff'; g.fillText(t, lx, ly + 1); c.hit = [lx - 6, ly - 12, w + 12, 18]; } else c.hit = null;
     }
     if (S.z >= SHOW_Z) {
       const lw = S.z >= 18 ? 1.3 : 0.9;

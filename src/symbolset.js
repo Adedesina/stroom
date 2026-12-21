@@ -57,6 +57,18 @@ export const SYMBOLS = {
   lantern_star: S('block', 'Star lantern, hanging', 18, 18, 0, 'Living,Dining', 'Lanterns', 'pendant light lamp moroccan octagonal', ['lantern', { shape: 'star', hung: true }], { note: HUNG }),
   lantern_floor: S('block', 'Floor lantern', 12, 12, 24, 'Living,Outside', 'Lanterns', 'candle light lamp patio square', ['lantern', { shape: 'square' }]),
 
+  // drawn for the Studio (2026-12-21)
+  sofa2: S('sofa', 'Sofa for 2', 62, 35, 34, 'Living', 'Seating', 'loveseat couch', ['sofa', { seats: 2 }]),
+  sofa_l: S('sofa', 'Sofa with chaise', 104, 64, 34, 'Living', 'Seating', 'sectional corner couch', ['sofa', { seats: 3, chaise: 1 }]),
+  lounge: S('armchair', 'Lounge chair and stool', 33, 58, 34, 'Living', 'Seating', 'recliner ottoman footstool', ['lounge']),
+  coffee: S('block', 'Coffee table', 48, 24, 16, 'Living', 'Tables', 'low table', ['coffee']),
+  coffee_r: S('block', 'Round coffee table', 36, 36, 16, 'Living', 'Tables', 'low table', ['coffee', { round: true }]),
+  side: S('block', 'Side table with lamp', 20, 20, 24, 'Living,Bedroom', 'Tables', 'end table', ['side']),
+  island: S('block', 'Island with 3 stools', 84, 38, 36, 'Kitchen', 'Counters', 'breakfast bar', ['island']),
+  range: S('block', 'Range', 30, 27, 36, 'Kitchen', 'Appliances', 'stove oven cooker hob', ['range']),
+  plant: S('block', 'Potted plant', 26, 26, 48, 'Living,Office', 'Planting', 'pot houseplant', ['plant']),
+  rug: S('block', 'Rug', 96, 66, 0, 'Living,Bedroom', 'Rugs', 'carpet', ['rug'], { note: 'It lies on the floor and blocks nothing.' }),
+
   tree_broad: S('block', 'Broadleaf tree', 240, 240, 0, 'Outside', 'Trees', 'oak maple deciduous crown canopy', ['tree', { kind: 'broad' }], { note: CROWN }),
   tree_broad_s: S('block', 'Small broadleaf tree', 132, 132, 0, 'Outside', 'Trees', 'ornamental cherry deciduous crown canopy', ['tree', { kind: 'broad', seed: 23, lobes: 10 }], { note: CROWN }),
   tree_conifer: S('block', 'Conifer', 168, 168, 0, 'Outside', 'Trees', 'pine spruce fir evergreen crown', ['tree', { kind: 'conifer' }], { note: CROWN }),
