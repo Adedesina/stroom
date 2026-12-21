@@ -22,18 +22,18 @@ export const SHAPES = [['straight', 'Straight'], ['L', 'L, quarter landing'], ['
 export const SIZES = { width: [24, 144], tread: [8, 18], depth: [36, 120], door: [24, 72] };
 // a typed width or tread is refused only where no stair can be built (rules.js stairSize); a narrow or steep one that
 // breaks the code is kept, and the code advice says so
-const TYPED = { width: RULES.stairSize.width, tread: RULES.stairSize.tread };
+const TYPED = { width: RULES.stairSize.width, tread: RULES.stairSize.tread, riser: RULES.stairSize.riser };
 export const sizeOk = (k, v) => !TYPED[k] || (Number.isFinite(v) && v >= TYPED[k][0] && v <= TYPED[k][1]);
 export const sizeSay = (k) => `A stair ${k} has to be between ${TYPED[k][0]} and ${TYPED[k][1]} in`;
 export const stairDefaults = () => ({ width: RULES.stairWidth.value, tread: RULES.stairTreadDefault.value, shape: 'straight', side: 1 });
 
 // turns a U stair needs so that no flight rises too far
-export const turnsFor = (rise) => { const n = Math.max(2, Math.ceil(rise / RULES.stairRiser.value - 1e-9)), R = rise / n; let k = 1; while (k < 12 && (n - (2 * k - 1) * Math.floor(n / (2 * k))) * R > RULES.stairFlight.value + 1e-9) k++; return k; };
+export const turnsFor = (rise, maxR = RULES.stairRiser.value) => { const n = Math.max(2, Math.ceil(rise / maxR - 1e-9)), R = rise / n; let k = 1; while (k < 12 && (n - (2 * k - 1) * Math.floor(n / (2 * k))) * R > RULES.stairFlight.value + 1e-9) k++; return k; };
 
 // slab: how thick the floor above is (in)
 export function stairPlan(st, rise, slab = RULES.slabDepth.value) {
   if (st.shape === 'lift') return liftPlan(st);
-  const maxR = RULES.stairRiser.value, n = Math.max(2, Math.ceil(rise / maxR - 1e-9)), R = rise / n;
+  const maxR = st.riser || RULES.stairRiser.value, n = Math.max(2, Math.ceil(rise / maxR - 1e-9)), R = rise / n;
   const T = st.tread / CELL, Wd = st.width / CELL, hw = Wd / 2, s = st.side < 0 ? -1 : 1;
   const u = [Math.cos(st.a), Math.sin(st.a)], v = [-u[1], u[0]];
   const P = (a, b) => [st.x + u[0] * a + v[0] * b, st.y + u[1] * a + v[1] * b];
@@ -99,6 +99,8 @@ export function stairPlan(st, rise, slab = RULES.slabDepth.value) {
 const boxR = (r) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of r) { if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; } return [a, b, c, d]; };
 const near = (rings, poly) => { const p = boxR(poly); return rings.filter((r) => { const q = boxR(r); return q[0] < p[2] && p[0] < q[2] && q[1] < p[3] && p[1] < q[3]; }); };
 export const overlapArea = (all, poly, rings = near(all, poly)) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => a + Math.abs(ringArea(r)), 0) : 0);
+// how far a polygon reaches into a set of rings (cells): the narrow side of the widest piece they share, so a sliver along an edge counts as its thickness
+export const overlapDepth = (all, poly, rings = near(all, poly)) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => { const b = boxR(r); return Math.abs(ringArea(r)) > 1e-9 ? Math.max(a, Math.min(b[2] - b[0], b[3] - b[1])) : a; }, 0) : 0);
 
 // a short description for the inspector and the label: "16 risers of 7½ in, 15 treads of 11 in"
 export function stairSummary(pl) {

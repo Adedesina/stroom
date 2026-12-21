@@ -56,10 +56,12 @@ export const RULES = {
   stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
   stairRest:    { text: 'A stair starts on a floor and arrives on a floor', source: 'Physical', status: 'physical' },
   doorTall:     { value: 80, text: 'A door with no height of its own is taken as 6 ft 8 in tall, for what its leaf can hit', source: 'Common door size (6 ft 8 in)', status: 'physical' },
-  stairSize:    { value: 12, width: [12, 240], tread: [4, 36], text: 'A typed stair width of 12 to 240 in and tread of 4 to 36 in; outside these no stair can be built (code limits stay advice)', source: 'Stroom limit, physical, not a code value', status: 'physical' },
+  stairSize:    { value: 12, width: [12, 240], tread: [4, 36], riser: [4, 12], text: 'A typed stair width of 12 to 240 in, tread of 4 to 36 in and riser limit of 4 to 12 in; outside these no stair can be built (code limits stay advice)', source: 'Stroom limit, physical, not a code value', status: 'physical' },
+  doorGraze:    { value: 2, text: 'A door leaf that reaches less than 2 in into a stair or stairwell only grazes its edge and is not flagged', source: 'Stroom tolerance (drawing precision, not code)', status: 'physical' },
   stairClash:   { text: 'Two stairs, or a stair and a lift, cannot stand in the same place', source: 'Physical', status: 'physical' },
   // Stairs (2026-12-17): the residential code the plans are judged by (IRC 2021, adopted in Ohio as the RCO)
   stairRiser:   r({ value: 7.75, text: 'Riser height at most 7¾ in', source: 'IRC 2021 R311.7.5.1' }),
+  stairRiserAll: { value: 7, text: 'Risers at most 7 in, except in houses and inside flats (7¾ in there)', source: '2024 Ohio Building Code 1011.5.2 and exception 3 (IBC 2021), read 21 Dec 2026 at codes.iccsafe.org/content/OHBC2024P2/chapter-10-means-of-egress', status: 'verified' },
   stairTread:   r({ value: 10, text: 'Tread depth at least 10 in', source: 'IRC 2021 R311.7.5.2' }),
   stairWidth:   r({ value: 36, text: 'Stair at least 36 in wide', source: 'IRC 2021 R311.7.1' }),
   stairHead:    r({ value: 80, text: 'Headroom at least 6 ft 8 in over the stair', source: 'IRC 2021 R311.7.2' }),
