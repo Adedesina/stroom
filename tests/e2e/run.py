@@ -2853,6 +2853,33 @@ def ge14(app):
     return all(q[1] and not q[2] and q[3] == 6 and abs(q[4]) < 6e-4 and q[5] < .05 for q in r), f'radius in cells, closed, not joined, upright edges, volume off by, flat pieces off the curve in inches: {r}', app.shot('GE14_joint')
 
 
+@test('GE15', 'Every plain opening is in the finished solid', 'A window, an arch, a door and an open arch in a square, a slanting and a curved wall: each takes away its own area times the thickness of the wall, nothing is left to the older way of drawing')
+def ge15(app):
+    r = []
+    for kind, wall in (('square', {'x2': 60, 'y2': 0}), ('slanting', {'x2': 48, 'y2': 36}), ('curved', {'x2': 60, 'y2': 0, 'bulge': 12})):
+        W = {'t': 'addWall', 'id': 'w', 'x1': 0, 'y1': 0, 'thick': 12, **wall}; none = None
+        for name, o in (('none', None), ('window', {'width': 8, 'sill': 24, 'head': 84}), ('arch', {'width': 8, 'sill': 24, 'head': 84, 'shape': {'k': 'arch', 'rise': 24}}), ('open arch', {'width': 8, 'sill': 0, 'head': 84, 'fill': 'none', 'shape': {'k': 'arch', 'rise': 24}}), ('door', 'door')):
+            app.reset([W, *([] if not o else [{'t': 'addDoor', 'id': 'd', 'wall': 'w', 's': 20, 'width': 6, 'swing': 1, 'hinge': 0}] if o == 'door' else [{'t': 'addWin', 'id': 'n', 'wall': 'w', 's': 20, 'glaze': 'curved', **o}])], scale=6, ox=300, oy=200); q = app.ev(BUILT)
+            if not o: none = q['vol']; continue
+            h = 36 * 80 if o == 'door' else 48 * (o['head'] - o['sill']) - ((48 - math.pi * 24 / 2 * 1) * 24 if 'shape' in o else 0)      # the head of the arch: a half circle 24 in high, 48 wide
+            r.append((kind, name, not q['say'] and q['closed'], round((none - q['vol']) / 12 - h, 2)))
+    return len(r) == 12 and all(q[2] and abs(q[3]) < 3 for q in r), f'wall, opening, made, area cut less the area by hand in sq in: {r}', app.shot('GE15_plain')
+
+
+@test('GE16', 'The section through all levels', 'Two storeys of 20 ft: one level is cut alone, and with "All levels" both, one over the other, the upper the same as the lower and its floor between them; elevation and axonometric are drawn from every side; the page never stops')
+def ge16(app):
+    app.reset(thick(12, None), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 40, 40), evat(app, 60, 100)); app.key('Escape'); app.p.click('#evX'); app.key('Escape'); app.p.locator('button', has_text='Repeat').first.click(); app.p.wait_for_timeout(400); n = app.ev('__rg.stack.levels.length')
+    app.p.click('#bSheet'); app.p.wait_for_timeout(300); app.p.locator('button', has_text='Style').first.click(); app.p.locator('#stSecOn').check(); app.p.wait_for_timeout(300)
+    CUT = """async () => { const R = await import('/src/render.js'), W = await import('/src/walls.js'), m = __rg.ui.model(__rg.A), r = R.viewOf(m, 'section', 'up', (m.box[1] + m.box[3]) / 2), o = {}; for (const c of r.cut) { o[c.mat] = (o[c.mat] || 0) + Math.abs(c.rings.reduce((a, q) => a + W.ringArea(q), 0)); } return { cut: o, tall: m.tall, say: r.say || null, wide: m.box[2] - m.box[0] }; }"""
+    one = app.p.evaluate(CUT); app.p.locator('#stAll').check(); app.p.wait_for_timeout(300); two = app.p.evaluate(CUT); shot = app.shot('GE16_levels'); seen = []
+    for k in ('elevation', 'axon'):
+        app.p.select_option('#stKind', k); 
+        for l in ('up', 'down', 'left', 'right'): app.p.select_option('#stLook', l); app.p.wait_for_timeout(120); seen.append(app.p.evaluate("([k, l]) => import('/src/render.js').then(R => R.viewOf(__rg.ui.model(__rg.A), k, l, 0).lines.length)", [k, l]))
+    app.p.locator('#stAll').uncheck(); app.p.select_option('#stLook', 'up'); app.p.select_option('#stKind', 'section'); app.p.locator('#stSecOn').uncheck(); app.p.locator('button', has_text='Style').first.click(); app.p.click('#bSheet')
+    ok = n == 2 and abs(two['cut']['wall'] - 2 * one['cut']['wall']) < 1 and abs(two['tall'] - 480) < 1 and two['cut']['slab'] > 0 and not one['say'] and not two['say'] and all(q > 5 for q in seen)
+    return ok, f'levels {n}; one {one}; all {two}; lines in the eight other views {seen}', shot
+
+
 @test('GE05', 'Drawn clockwise, and a flare in a curved wall', 'An outline drawn clockwise is taken as it is; a flare in a curved wall is one closed piece without slivers, and its volume is that of the wall less the cut')
 def ge05(app):
     app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=free]')

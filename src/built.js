@@ -36,7 +36,7 @@ const inch = ([x, y]) => [x * CELL_IN, y * CELL_IN];
 // The hole an opening makes, as a solid that goes a little past both faces of its wall
 function holeOf(g, o, H) {
   // where it is along the wall: as solved, or read off its cut (an opening in a square wall is kept as places on the grid)
-  const F = frame(g.w), T = g.t * CELL_IN, on = o.s0 != null ? [o.s0, o.s1] : (o.cut || o.rings?.flat() || []).map((p) => F.along(p)), s0 = Math.min(...on), s1 = Math.max(...on); if (!o.form?.ok && !(s1 > s0)) return { say: 'its place on the wall is not known' };
+  const F = frame(g.w), T = g.t * CELL_IN, on = o.s0 != null && (o.s1 ?? o.width) != null ? [o.s0, o.s1 ?? o.s0 + o.width] : (o.cut || o.rings?.flat() || []).map((p) => F.along(p)), s0 = Math.min(...on), s1 = Math.max(...on); if (!o.form?.ok && !(s1 > s0)) return { say: 'its place on the wall is not known' };
   const q = o.form?.ok ? o.form.o : { s: s0, s0, width: s1 - s0, sill: o.kind === 'window' ? o.sill ?? 30 : 0, head: o.kind === 'window' ? o.head ?? 84 : DOOR_H * 12, ...(o.shape ? { shape: o.shape } : {}) };
   const f = formOf(q, T); if (f.say) return f; const past = Math.max(0.6, T * 0.02), m = cutSolid(q, T, bends(F, q, f.lo, f.hi), past); return m.say ? m : inches(mapped(m, inWall(F, q, T)));
 }
@@ -48,7 +48,14 @@ const store = new WeakMap(), byKey = new Map();
 // material, one for each group that is kept apart; fill: glass and frames, as the pieces of prisms.js; say: what could not be made
 export function builtLevel(geo, clearIn = null) {
   if (!READY) return null; let by = store.get(geo); if (!by) store.set(geo, (by = new Map())); if (by.has(clearIn)) return by.get(clearIn);
-  const key = keyOf(geo, clearIn); let b = byKey.get(key); if (!b) { b = make(geo, clearIn); if (byKey.size > 24) byKey.delete(byKey.keys().next().value); } else byKey.delete(key); byKey.set(key, b); by.set(clearIn, b); return b;
+  const key = keyOf(geo, clearIn); let b = byKey.get(key); if (!b) { const t0 = performance.now(); b = make(geo, clearIn); b.ms = performance.now() - t0; cost = b.ms; if (byKey.size > 24) byKey.delete(byKey.keys().next().value); } else byKey.delete(key); byKey.set(key, b); by.set(clearIn, b); return b;
+}
+// The same for a picture that has to follow the hand: a level that took long to work out last time is not worked out while somebody is still changing it. null now, and ready()
+// once it is done, a quarter of a second after the last change. Small levels (most) are always there at once
+let cost = 0, due = 0, asked = []; const SLOW = 40;
+export function builtSoon(geo, clearIn, ready) {
+  if (!READY) return null; const had = store.get(geo)?.get(clearIn) || byKey.get(keyOf(geo, clearIn)); if (had || cost < SLOW) return builtLevel(geo, clearIn);
+  asked = [...asked.slice(-7), [geo, clearIn]]; clearTimeout(due); due = setTimeout(() => { const L = asked; asked = []; for (const q of L) builtLevel(...q); ready(); }, 250); return null;
 }
 const keyOf = (geo, c) => JSON.stringify([c, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
 
@@ -114,13 +121,13 @@ export const hardEdges = (m) => edgesOf(m).list.filter((e) => e.cls === 'sharp')
 // { cut: [{ mat, rings }], lines: [{ a, b, cls, mat, w }], faces: [{ p: [3 points], w, n, mat }] }: right and up in inches; w: how far beyond the plane. Lines that something
 // stands in front of are left out; glass hides nothing.
 export function project(parts, view, { cut = true, hide = true, faces = true } = {}) {
-  const { o, r, u, d } = view, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], to = (p) => { const q = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [dot(q, r), dot(q, u), dot(q, d)]; }, out = { cut: [], lines: [], faces: [] }, T = [], E = [];
+  const { o, r, u, d } = view, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], to = (p) => { const q = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [dot(q, r), dot(q, u), dot(q, d)]; }, out = { cut: [], lines: [], faces: [], glass: [] }, G = new Map(), T = [], E = [];
   for (const { mesh, mat, id } of parts) {
     let m = { v: mesh.v.map(to), t: mesh.t }; const w = m.v.reduce((a, p) => [Math.min(a[0], p[2]), Math.max(a[1], p[2])], [Infinity, -Infinity]); if (cut && w[1] < 1e-6) continue;
     if (cut && w[0] < -1e-6) { const c = clipMesh(m, 2, 0, 1, true, -1); if (!c.mesh) { const j = clipMesh({ v: m.v.map((p) => [p[0], p[1], p[2] - 1.7e-4]), t: m.t }, 2, 0, 1, true, -1); if (!j.mesh) { (out.say ||= []).push(`${id || mat}: could not be cut`); continue; } m = j.mesh; out.cut.push({ mat, id, rings: j.loops.map((l) => l.map(([x, y]) => [x, y])) }); } else { m = c.mesh; if (c.loops.length) out.cut.push({ mat, id, rings: c.loops.map((l) => l.map(([x, y]) => [x, y])) }); } }
     if (!m.t.length) continue; if (Math.sign(volume(m)) !== Math.sign(volume(mesh)) && volume(mesh)) m = { v: m.v, t: m.t };
     const { N, list } = edgesOf(m), way = volume(m) < 0 ? -1 : 1, front = N.map((n) => n && n[2] * way < -1e-7);
-    m.t.forEach((t, i) => { if (!front[i] || t.s === -1) return; const p = t.map((k) => m.v[k]); if (mat !== 'glass') T.push(p); if (faces) out.faces.push({ p: p.map((q) => [q[0], q[1]]), w: Math.max(...p.map((q) => q[2])), n: N[i][2] * way, up: 0, mat }); });
+    m.t.forEach((t, i) => { if (!front[i] || t.s === -1) return; const p = t.map((k) => m.v[k]); if (mat !== 'glass') T.push(p); else if (faces) { const n = N[i], c = n[0] * p[0][0] + n[1] * p[0][1] + n[2] * p[0][2], key = [...n.map((x) => x.toFixed(4)), c.toFixed(2)].join(); if (!G.has(key)) G.set(key, { n, c, tris: [] }); G.get(key).tris.push(p.map((q) => [q[0], q[1]])); } if (faces) out.faces.push({ p: p.map((q) => [q[0], q[1]]), w: Math.max(...p.map((q) => q[2])), n: N[i][2] * way, up: 0, mat }); });
     // the face the plane made hides what is behind it as well
     if (mat !== 'glass') m.t.forEach((t, i) => { if (t.s === -1) T.push(t.map((k) => m.v[k])); });
     for (const e of list) {
@@ -128,7 +135,20 @@ export function project(parts, view, { cut = true, hide = true, faces = true } =
       const cls = e.cls === 'sharp' ? (a !== b ? 'outline' : 'sharp') : a !== b ? 'silhouette' : null; if (cls) E.push({ a: m.v[e.a], b: m.v[e.b], cls, mat });
     }
   }
+  for (const q of G.values()) out.glass.push(...shown(q, T));
   out.lines = hide ? hidden(E, T) : E.map((e) => ({ a: e.a.slice(0, 2), b: e.b.slice(0, 2), cls: e.cls, mat: e.mat, w: (e.a[2] + e.b[2]) / 2 })); out.lines = straight(out.lines); return out;
+}
+// a pane and what covers it: { tris, over, box }, over: the parts of solids that lie before its plane. The painter paints the one and rubs out the other. (Taken off as polygons,
+// some of the thin slivers here sent the polygon library round for ever: a drawing must not depend on that.) The rim of a sheet of glass, under an inch wide, is left to its lines
+function shown({ n, c, tris }, T) {
+  if (Math.abs(n[2]) < 1e-4) return []; const box = tris.flat().reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]), over = []; if (box[2] - box[0] < 1 || box[3] - box[1] < 1) return [];
+  for (const t of T) {
+    if (Math.max(t[0][0], t[1][0], t[2][0]) <= box[0] || Math.min(t[0][0], t[1][0], t[2][0]) >= box[2] || Math.max(t[0][1], t[1][1], t[2][1]) <= box[1] || Math.min(t[0][1], t[1][1], t[2][1]) >= box[3]) continue;
+    const f = t.map((p) => p[2] - (c - n[0] * p[0] - n[1] * p[1]) / n[2] + 0.03), r = [];      // how far behind the pane each corner is
+    for (let i = 0; i < 3; i++) { const j = (i + 1) % 3, a = t[i], b = t[j]; if (f[i] < 0) r.push([a[0], a[1]]); if (f[i] < 0 !== f[j] < 0) { const k = f[i] / (f[i] - f[j]); r.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); } }
+    if (r.length > 2) over.push(r);
+  }
+  return [{ tris, over, box }];
 }
 // takes out of each line the stretches that lie behind a triangle. Exact: where a line passes under a triangle, and from where on it is behind it, are both linear
 function hidden(E, T) {

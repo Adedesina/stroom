@@ -4,7 +4,7 @@
 - 3D, section, elevation and axonometric now come from one finished solid. Lines appear only where two surfaces really meet: no more stray lines where piers meet arches, and the line where two shapes cross is no longer missing.
 - The section on the sheet is a true cut wherever the line is. It can look four ways, show one level or all, and the same place gives an elevation or an axonometric.
 - A solid or a cut with several outlines can run through them as one smooth surface ("Smooth between"). "Sharp edge here" keeps a real edge at the outline you choose.
-- Curves are rounder: never more than 0.04 in off the true arc, whatever their size.
+- Curves are rounder: a curved wall is never more than 0.04 in off the true arc, whatever its size.
 - A ledge can now follow a rounded corner, and several corners in a row, and it follows when the corner is changed.
 - Fixed: a slit a hundredth of an inch wide, and a line, where a curved wall runs on into a straight one.
 - Fixed: an outline pulled in past its own other side was accepted and turned the shape inside out. It is now refused, with the reason.

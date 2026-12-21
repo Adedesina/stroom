@@ -626,7 +626,7 @@ function planBox() {
   return x0 === Infinity ? null : [x0, y0, x1, y1];
 }
 // how far above the drawing area the section on the sheet reaches, in cells: 3 of gap, the walls it cuts, its title (see drawSection)
-const secRoom = () => { if (!ui.sheet || !ui.section) return 0; const m = ui.model(current().A), h = Math.max(state.clearH, ...Object.values(state.walls).map((w) => w.height || 0)); return Math.max(24, (m ? Math.max(h, m.tall) * (ui.secKind === 'axon' ? 0.82 : 1) + (ui.secKind === 'axon' ? (m.box[2] - m.box[0] + m.box[3] - m.box[1]) * 0.41 : 0) : h) / 6 + 9); };
+const secRoom = () => { if (!ui.sheet || !ui.section) return 0; const m = ui.model(current().A), h = Math.max(state.clearH, ...Object.values(state.walls).map((w) => w.height || 0)); return Math.max(24, (m ? Math.max(h, m.tall) * (ui.secKind === 'axon' ? 0.82 : 1) + (ui.secKind === 'axon' ? (m.box[2] - m.box[0] + m.box[3] - m.box[1]) * 0.41 : 0) : h) / 6 + 12); };
 function fit() {
   if (state.shell.open) {      // a real site: frame what is drawn, else the lot, else a 32 ft square around the origin
     const B = planBox();

@@ -654,6 +654,13 @@ export function viewOf(model, kind, look, at) {      // at: where the plane is, 
   const V = VIEWS[look], up = kind === 'axon' ? (() => { const c = Math.SQRT1_2, e = 0.6154797086703874, s = Math.sin(e), k = Math.cos(e), d = [(V.d[0] + V.r[0]) * c * k, (V.d[1] + V.r[1]) * c * k, -s], r = [(V.r[0] - V.d[0]) * c, (V.r[1] - V.d[1]) * c, 0]; return { d, r, u: [d[0] * s / k, d[1] * s / k, k] }; })() : { ...V, u: [0, 0, 1] };
   const flat = Math.abs(V.d[0]) > 0.5 ? 0 : 1, o = [0, 0, 0]; if (kind === 'section') o[flat] = at; const r = project(model.parts, { ...up, o }, { cut: kind === 'section' }); if (by.size > 8) by.delete(by.keys().next().value); by.set(key, r); return r;
 }
+// one sheet of glass on a small canvas of its own: tinted, then what stands before it rubbed out
+let sheet = null; function pane(g, { tris, over, box }, PX, PY, tint) {
+  const M = g.getTransform(), k = Math.hypot(M.a, M.b) || 1, x0 = Math.floor(Math.min(PX(box[0]), PX(box[2]))) - 1, y0 = Math.floor(Math.min(PY(box[1]), PY(box[3]))) - 1, w = Math.ceil(Math.abs(PX(box[2]) - PX(box[0]))) + 3, h = Math.ceil(Math.abs(PY(box[3]) - PY(box[1]))) + 3, W = Math.ceil(w * k), H = Math.ceil(h * k); if (!(W > 0 && H > 0 && W < 9000 && H < 9000)) return;
+  sheet ||= document.createElement('canvas'); sheet.width = W; sheet.height = H; const c = sheet.getContext('2d'), all = (L) => { c.beginPath(); for (const r of L) { const up = r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) < 0 ? [...r].reverse() : r; up.forEach((p, i) => (i ? c.lineTo(PX(p[0]), PY(p[1])) : c.moveTo(PX(p[0]), PY(p[1])))); c.closePath(); } };
+  c.setTransform(k, 0, 0, k, -x0 * k, -y0 * k); c.fillStyle = '#000'; all(tris); c.fill('nonzero'); if (over.length) { c.globalCompositeOperation = 'destination-out'; c.lineWidth = 0.5; all(over); c.fill('nonzero'); c.stroke(); }
+  c.globalCompositeOperation = 'source-in'; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = tint; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; g.drawImage(sheet, x0, y0, W / k, H / k);
+}
 function drawView(g, A, L, X, Y, S, ui, model, W, H) {
   const P = SHEET, kind = ui.secKind || 'section', look = ui.secLook || 'up', side = look === 'left' || look === 'right', ox = A.ox || 0, oy = A.oy || 0, box = model.box, at = (side ? ox + (ui.secPct / 100) * W : oy + (ui.secPct / 100) * H) * 6, R = viewOf(model, kind, look, at), k = S / 6;
   const V = VIEWS[look], ends = [box[0] * V.r[0] + box[1] * V.r[1], box[2] * V.r[0] + box[3] * V.r[1]], pts = [...R.lines.flatMap((l) => [l.a, l.b]), ...R.cut.flatMap((c) => c.rings.flat())], u0 = pts.reduce((m, p) => Math.min(m, p[0]), Infinity), u1 = pts.reduce((m, p) => Math.max(m, p[0]), -Infinity), z0 = pts.reduce((m, p) => Math.min(m, p[1]), kind === 'axon' ? Infinity : 0), z1 = pts.reduce((m, p) => Math.max(m, p[1]), 0);
@@ -661,10 +668,10 @@ function drawView(g, A, L, X, Y, S, ui, model, W, H) {
   const mid = X((box[0] + box[2]) / 12), PX = look === 'up' && kind !== 'axon' ? (u) => X(u / 6) : (u) => mid + (u - (kind === 'axon' ? (u0 + u1) / 2 : (ends[0] + ends[1]) / 2)) * k, base = Y(Math.min(oy, box[1] / 6)) - 3 * S + Math.min(0, z0) * k * (kind === 'axon' ? 1 : 0), PY = (z) => base - z * k + (kind === 'axon' ? 0 : Math.min(0, z0) * k);
   const path = (rings) => { g.beginPath(); for (const r of rings) { r.forEach((p, i) => (i ? g.lineTo(PX(p[0]), PY(p[1])) : g.moveTo(PX(p[0]), PY(p[1])))); g.closePath(); } }, far = Math.max(120, R.lines.reduce((m, l) => Math.max(m, l.w), 0));
   g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-  // the surfaces beyond, one tone; glass over what is behind it only
-  const solid = R.faces.filter((f) => f.mat !== 'glass'), glass = R.faces.filter((f) => f.mat === 'glass').sort((a, b) => b.w - a.w), tone = hexStr(labMix(L.paper, L.deep, 0.06)), tint = rgba(L.accent, 0.16);
-  const fill = (F, c) => { if (!F.length) return; g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 0.7; g.beginPath(); for (const { p } of F) { g.moveTo(PX(p[0][0]), PY(p[0][1])); g.lineTo(PX(p[1][0]), PY(p[1][1])); g.lineTo(PX(p[2][0]), PY(p[2][1])); g.closePath(); } g.fill('nonzero'); if (c === tone) g.stroke(); };
-  fill(solid, tone); for (let i = 0; i < glass.length;) { let j = i; while (j < glass.length && glass[i].w - glass[j].w < 4) j++; const pane = glass.slice(i, j); fill(pane, tint); fill(solid.filter((f) => f.w < pane[pane.length - 1].w - 0.5), tone); i = j; }
+  // the surfaces beyond, one tone; over it what is seen of the glass
+  const solid = R.faces.filter((f) => f.mat !== 'glass'), tone = hexStr(labMix(L.paper, L.deep, 0.06)), tint = rgba(L.accent, 0.16);
+  const fill = (F, c) => { if (!F.length) return; g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 0.7; g.beginPath(); for (const { p } of F) { g.moveTo(PX(p[0][0]), PY(p[0][1])); g.lineTo(PX(p[1][0]), PY(p[1][1])); g.lineTo(PX(p[2][0]), PY(p[2][1])); g.closePath(); } g.fill('nonzero'); g.stroke(); };
+  fill(solid, tone); for (const q of R.glass) pane(g, q, PX, PY, tint);
   const wt = { outline: 1.05, silhouette: 1.05, sharp: 0.6 }, soft = { glass: 0.5, frame: 0.8, furn: 0.6 };
   for (const cls of ['sharp', 'silhouette', 'outline']) for (let b = 0; b < 4; b++) {      // four steps of distance
     const Q = R.lines.filter((l) => l.cls === cls && Math.min(3, Math.max(0, Math.floor((l.w / far) * 4))) === b); for (const m of [...new Set(Q.map((l) => l.mat))]) { g.beginPath(); for (const l of Q) if (l.mat === m) { g.moveTo(PX(l.a[0]), PY(l.a[1])); g.lineTo(PX(l.b[0]), PY(l.b[1])); } g.lineWidth = wt[cls] * (L.lw || 1) * (soft[m] || 1); g.strokeStyle = rgba(L.deep, (kind === 'section' ? 0.72 : 0.9) - b * 0.13); g.stroke(); }

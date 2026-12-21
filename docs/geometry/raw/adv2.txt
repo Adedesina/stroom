@@ -1,0 +1,11 @@
+canopy, thinner at its front edge | 1 | True | 333.3278 | 333.3333 |  | sections ok
+tapered column (a short thick wall that spreads out at the top) | 1 | True | 45.9967 | 46 |  | sections ok
+bench with a seat that runs out smoothly, on a low wall | 1 | True | 33.9737 | None |  | sections ok
+stair string: a sloping band along a wall | 1 | True | 205.64 | 205.64 |  | sections ok
+gable end: a wall with a sloping solid on its face | 1 | True | 250 | 250 |  | sections ok
+dormer cheek past the top of the wall | 1 | True | 210.0472 | None |  | sections ok
+round niche in a thick wall | 1 | True | 528.0905 | None |  | sections ok
+walls of 3 heights in one storey, 7 ft clear | 1 | True | 386.6667 | 245 |  | sections ok
+walls of 3 heights in one storey, 10 ft clear | 1 | True | 491.6667 | 350 |  | sections ok
+walls of 3 heights in one storey, 19 ft clear | 1 | True | 806.6667 | 665 |  | sections ok
+walls of 3 heights in one storey, 40 ft clear | 1 | True | 1541.6667 | 1400 |  | sections ok

@@ -1,0 +1,15 @@
+corner max ms 12.2 [] []
+(1, 475.0, 1860.7, np.float64(1860.7), np.float64(0.0))
+corner worst % 0.006
+bay max ms 25.6 [] []
+(1, 418.3, 11849.7, np.float64(11849.7), np.float64(0.0))
+bay worst % 0.001
+shop max ms 1.1 [] []
+(1, 476.8, 43344, np.float64(43344.0), np.float64(-0.0))
+shop worst % 0.021
+round max ms 6.4 [] []
+(1, 453.5, 762.0, np.float64(762.1), np.float64(-0.001))
+round worst % 0.059
+soft max ms 5.8 [] []
+(1, 443.7, 5692.0, np.float64(5692.0), np.float64(-0.0))
+soft worst % 0.089

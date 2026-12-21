@@ -16,8 +16,9 @@ If the 3D library cannot load, or anything cannot be joined, the older route is 
 | Unwanted lines where piers meet arch reveals | **Edges, internal faces, continuity.** 3D looked for edges piece by piece, with a rule of 35 degrees. It drew edges between pieces that touch and missed the line where two pieces cross. The pier was also straight between its five outlines, so each outline was a real edge | Pieces are joined first. Each face remembers its designed surface, so an edge is a place where two *surfaces* meet at an angle. "Smooth between" makes one surface through all outlines; "Sharp edge here" keeps an edge at one of them |
 | Breaks between parts in Section A-A | **Section generation.** The section was made of strips 1.5 in wide and 12 stacked boxes | The solid is cut by the plane |
 | Outlines over each other where two flares meet | **Edges and visibility.** Each opening and solid drew its own outline without knowing about the others | The elevation of a straight wall draws the visible lines of the finished solid. Lines behind something are left out exactly |
-| Flat pieces visible on curves | **Tessellation.** 3.75 degrees for every arc, up to 0.15 in off; twisted surfaces were pleated | An arc is at most 0.04 in off its curve, whatever its size. Pleated stretches get more divisions, only where that helps |
+| Flat pieces visible on curves | **Tessellation.** 3.75 degrees for every arc, up to 0.15 in off; twisted surfaces were pleated | A curved wall is at most 0.04 in off its curve and an arched opening at most 0.05 in, whatever the size. Pleated stretches get more divisions, only where that helps |
 | Drawings that disagree | **Separate routes**, each with its own rules | One solid for 3D, section, elevation and axonometric; IFC checked against it |
+| *Found on the way:* plain arches on a level sent the whole level back to the older drawing without a word | **Our new code**: it could not place them. Found because the speed test drew exactly as many triangles as before | Placed; GE15 covers 12 kinds of opening and wall |
 | *Found on the way:* a line where a rounded corner runs on into a straight wall | **Incorrect geometry.** Each wall was trimmed square to its own direction, 0.045 degrees apart: a slit 0.01 in wide, half the wall deep | Both are trimmed on one shared line |
 
 ### Edges in 3D before the change, in inches 
@@ -29,6 +30,10 @@ If the 3D library cannot load, or anything cannot be joined, the older route is 
 | Curved wall | 3,695 | 193 | 192 |
 
 No line was hidden by colour or opacity.
+
+Left before, right after: ![3D](pictures/before-after-3d.png)
+Before, after, after with "Smooth between": ![Smooth](pictures/before-after-smooth.png)
+Left before, right after: ![Section](pictures/before-after-section.png)
 
 ## 2. Continuity: G0, G1, G2
 | | Means | In Stroom |
@@ -49,9 +54,11 @@ No line was hidden by colour or opacity.
 | | Exact curves in IFC | A kernel with true curves |
 
 ## 4. Drawings
-Section, elevation and axonometric on the sheet, looking four ways, one level or all. Cut faces are filled; then outlines, edges and curve outlines in falling weight, lighter with distance.
+Section, elevation and axonometric on the sheet, looking four ways, one level or all (GE13, GE16). Cut faces are filled; then outlines, edges and curve outlines in falling weight, lighter with distance.
 
-**Checked against another program (confirmed):** the IFC file was opened with IfcOpenShell and cut at 40 places in each of four buildings, 160 in all. Largest difference in cut area: corner 0.006 %, bay 0.001 %, storefront 0.021 %, curved wall 0.059 %.
+**Checked against another program (confirmed):** the IFC file was opened with IfcOpenShell and cut at 40 places in each building. Largest difference in cut area: corner 0.006 %, bay 0.001 %, storefront 0.021 %, curved wall 0.059 %. A fifth, made for this phase (rounded corner, ledge, smooth bracket): 0.089 %. 200 places in all.
+
+![The same bay cut at six places, its elevation and axonometric](pictures/section-positions.png)
 
 Not distinguished yet: hidden lines (left out, not dashed) and boundaries between materials, because walls have no material yet.
 
@@ -80,7 +87,28 @@ Every result was closed, or refused with nothing changed. Where a sum by hand ex
 The same operations on other things: canopy, tapered column, bench, stair string, gable, niche. **Limit:** a solid must stand on a wall. A free-standing one needs a short wall first. Roof forms and real stairs have no such tool.
 
 ## 8. Speed
-PERF
+Median, in ms unless said, old → new, on identical copies, one at a time, headless Chrome. `raw/perf-*.json`
+
+| | corner | bay | round | 262 walls |
+|---|---|---|---|---|
+| select | 11.3 → 13.2 | 10.5 → 11.2 | 2.9 → 3.4 | 76.2 → 76.2 |
+| edit (a wall 1 in thicker) | 6.9 → 7.5 | 10.4 → 11.5 | 3.5 → 4.1 | 79.5 → 76.3 |
+| 3D after an edit | 13.4 → 11.9 | 19.5 → 20 | 5.6 → 6.6 | 112.4 → 105.9 |
+| orbit, one frame | 0.5 → 0.4 | 0.4 → 0.3 | 0.4 → 0.3 | 3.6 → 1.4 |
+| triangles drawn | 4516 → 5256 | 9176 → 35636 | 1400 → 5070 | 51450 → 52570 |
+| moving the section line | 33.3 → 33.2 | 55.2 → 32 | 33.2 → 33.3 | 147.8 → 55.6 |
+| memory MB | 45 → 46 | 117 → 138 | 123 → 170 | 222 → 302 |
+| IFC file | 372 → 369 | 215 → 398 | 64 → 101 | 828 → 808 |
+| open | 22.2 → 27.8 | 21.7 → 22.9 | 4.7 → 5.6 | 193 → 215.5 |
+
+- **Live previews** use the edit figure. The section line redraws once per screen refresh, so 33 ms is the floor of this measurement.
+- **Memory** moves by tens of MB between runs of the same version (garbage collection), so only large differences mean anything.
+- **Slower:** IFC of the photographed bay, because its surfaces have about four times as many triangles.
+- **Very large levels:** when the exact solid takes over 40 ms, 3D shows the quick version while the hand moves and the exact one a quarter of a second after it stops. Working it out for 262 walls and 132 openings takes about 125 ms.
+- Nothing has to be hidden to keep editing fluent at these sizes. Larger buildings were not measured.
+
+## Checks on the final code
+Editor tests 199 of 199 (`raw/editor-tests.txt`), reference buildings 82 of 82 steps (each also undone, redone, saved, reopened and exported), unit checks 269 of 269, random joints 120 of 120.
 
 ## 9. How others do it (official help pages)
 | Question | Elsewhere | Here |
@@ -97,4 +125,5 @@ Only the pages' search extracts were read for this table, not each full page.
 2. At the top edge of the photographed pier the drawn shape itself turns 43 degrees within 2.4 in. That is the outline, not the division.
 3. Where pier and reveal almost coincide, two lines run close together. The narrow face between them is real.
 4. The elevation of a curved wall still draws each outline by itself.
-5. Flares across a corner; a class and material for solids; rounding of edges; free-standing solids.
+5. The polygon library (Clipper2, in its JavaScript form) can loop for ever on some very thin slivers. Seen once here, in new code for glass; that code no longer uses it. Wall outlines still do, and have never shown it.
+6. Flares across a corner; a class and material for solids; rounding of edges; free-standing solids.

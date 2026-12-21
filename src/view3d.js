@@ -8,7 +8,7 @@ import { buildLook, loadStyle, saveStyle, hexStr, LINE_PX, labMix } from './styl
 
 const FT = 0.5;                    // cell -> ft
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
-import { builtLevel, edgesOf } from './built.js';
+import { builtSoon, edgesOf } from './built.js';
 import { clipMesh, normals } from './loft.js';
 export { shapesOf, wallPrisms };
 
@@ -200,7 +200,7 @@ export function create3D(el) {
   }
 
   function update(s, A, cut, sel, G, ST) {
-    last = [s, A, cut, sel, G, ST];
+    last = [s, A, cut, sel, G, ST]; const now = last, again = () => { if (last === now) update(...now); };
     let topFt = 0;
     const L = L0; applyQuality();
     // the surroundings are only built again when they or the style change
@@ -261,7 +261,7 @@ export function create3D(el) {
     const isSel = (id) => (sel instanceof Set ? sel.has(id) : id === sel);
     const turned = [];      // the edges of the finished solids, with the ways their faces look
     const addWalls = (LA, y, clearIn, active, cutHere) => {
-      const prisms = wallPrisms(LA.geo, cutHere, clearIn), built = builtLevel(LA.geo, clearIn), whole = built && !built.say.length && built.list.length ? built.list.map((p) => { if (!cutHere || Math.max(...p.mesh.v.map((q) => q[2])) <= CUT * 12) return { m: p.mesh, caps: [] }; const c = clipMesh(p.mesh, 2, CUT * 12, -1); return c.mesh && { m: c.mesh, caps: c.loops.map((r) => r.map(([a, b]) => [a / 6, b / 6])) }; }) : null, one = whole?.every(Boolean) ? whole : null;
+      const prisms = wallPrisms(LA.geo, cutHere, clearIn), built = builtSoon(LA.geo, clearIn, again), whole = built && !built.say.length && built.list.length ? built.list.map((p) => { if (!cutHere || Math.max(...p.mesh.v.map((q) => q[2])) <= CUT * 12) return { m: p.mesh, caps: [] }; const c = clipMesh(p.mesh, 2, CUT * 12, -1); return c.mesh && { m: c.mesh, caps: c.loops.map((r) => r.map(([a, b]) => [a / 6, b / 6])) }; }) : null, one = whole?.every(Boolean) ? whole : null;
       if (one) for (const { m, caps } of one) {
         if (!m.t.length) continue; const g = builtGeometry(m); g.translate(0, y, 0); const mesh = new THREE.Mesh(g, wallM); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh);
         turned.push({ y, cutHere, K: linesOf(m) });
