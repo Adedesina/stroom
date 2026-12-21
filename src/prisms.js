@@ -1,7 +1,9 @@
 // Pure geometry shared by the 3D view and the 2D section drawing (no three.js).
-import { ringArea, wallOutline } from './walls.js';
+import { arcStep, ringArea, wallOutline } from './walls.js';
 import { frame, FRAME, LEAF_MAX } from './openings.js';
-import { outline, facets, slices, widthIn } from './profile.js';
+import { outline, facets, slices, widthIn, shaped } from './profile.js';
+import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
+import { creases } from './loft.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
@@ -22,7 +24,7 @@ function inside([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i 
 // slices: { ring: [4 plan corners: start left, end left, end right, start right], z: [bottom, top at the start, bottom, top at the end] } in feet up
 function shapedPieces(g, o, top) {
   const F = frame(g.w), v = outline(o), W = widthIn(o), lo = o.sill ?? 0, out = [], bend = F.arc ? F.arc.R : F.spline ? 20 : 0;
-  const more = []; if (bend) { const n = Math.ceil(o.width / bend / (4 * Math.PI / 180)); for (let i = 1; i < n; i++) more.push((W * i) / n); if (F.S) for (const s of F.S) if (s > o.s0 && s < o.s0 + o.width) more.push((s - o.s0) * 6); }
+  const more = []; if (bend) { const n = Math.ceil(o.width / bend / arcStep(bend)); for (let i = 1; i < n; i++) more.push((W * i) / n); if (F.S) for (const s of F.S) if (s > o.s0 && s < o.s0 + o.width) more.push((s - o.s0) * 6); }
   const near = bend ? 0.4 : 0.05;      // a curved wall is drawn in flat pieces, so its corners stand a little off the true curve
   if (lo > 0) out.push({ id: g.id, part: 'sill', rings: o.rings, y0: 0, y1: Math.min(top, lo / 12), kind: o.kind });
   if (top * 12 <= lo) return out;
@@ -34,10 +36,35 @@ function shapedPieces(g, o, top) {
   put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, 0.25) / 2);
   return out;
 }
+// ---- pieces that are not upright extrusions: solid meshes, in plan cells and feet up (form.js) ----
+// { id, part, mesh: { v: [[x, y, ft]], t }, edges: [[p, q]], caps: rings cut at the top, y0, y1 }
+const lines = new WeakMap(), edgesOf = (m) => { let e = lines.get(m); if (!e) lines.set(m, (e = creases(m))); return e; };
+function meshPiece(id, part, kind, list, to, top, skip = null) {
+  const v = [], t = [], edges = [], caps = []; let y0 = Infinity, y1 = -Infinity;
+  for (const m0 of list) {
+    let m = m0; const hi = Math.max(...m.v.map((p) => p[2])); if (hi > top * 12 + 1e-6) { const c = clipMesh(m, 2, top * 12, -1); if (!c.mesh?.t.length) continue; m = c.mesh; caps.push(...c.loops.map((r) => r.map(([u, d]) => to([u, d, 0]).slice(0, 2)))); }
+    const w = mapped(m, (p) => { const q = to(p); return [q[0], q[1], q[2] / 12]; }), n = v.length; v.push(...w.v); for (const q of w.t) t.push(q.map((i) => i + n));
+    for (const p of m.v) { y0 = Math.min(y0, p[2] / 12); y1 = Math.max(y1, p[2] / 12); }
+    for (const [a, b] of edgesOf(m)) if (!skip?.(a, b)) edges.push([a, b].map((p) => { const q = to(p); return [q[0], q[1], q[2] / 12]; }));
+  }
+  return t.length ? [{ id, part, kind, mesh: { v, t }, edges, caps, rings: [], y0, y1 }] : [];
+}
+// an opening with outlines at more than one depth, its glass at its own depth, or a frame that divides it
+function formedPieces(g, o, top) {
+  const { o: q, T, ok } = o.form, F = frame(g.w), to = inWall(F, q, T), [a, b] = ok ? spanOf(q, T) : [0, widthIn(q)], bend = bends(F, q, a, b), H = g.h, out = [];
+  if (ok) {
+    const m = wallRound(q, T, H, bend), seam = (p, r) => [a, b].some((u, i) => Math.abs(p[0] - u) < 1e-6 && Math.abs(r[0] - u) < 1e-6 && Math.abs(q.pad?.[i] ?? 1) > 1e-6);
+    if (!m.say) for (const p of meshPiece(g.id, 'head', o.kind, [m], to, top, seam)) out.push({ ...p, near: bend.length ? 0.4 : 0.05, corners: [[a, 0], [b, 0], [b, T], [a, T]].map(([u, d]) => to([u, d, 0]).slice(0, 2)), top: [], from: 0, spring: [0, 0, 0, 0], line: [] });
+  } else if (shaped(o)) out.push(...shapedPieces(g, o, top).filter((p) => p.part !== 'glass')); else for (const [y0, y1, part] of [[0, Math.min(top, o.sill / 12), 'sill'], [o.head / 12, top, 'head']]) if (y1 > y0) out.push({ id: g.id, part, rings: o.rings, y0, y1, kind: o.kind });
+  if (o.fill === 'none') return out;
+  if (!q.frame) return [...out, ...(o.door ? doorFrame(g, o, top, (T / 2 - (q.deep ?? T / 2)) / 6) : []), ...meshPiece(g.id, 'glass', o.kind, paneOf(q, T, H, bend), to, top)];
+  const S = frameSolids(q, T, H, o.door, bend); return [...out, ...meshPiece(g.id, 'mull', 'mull', S.filter((p) => p.kind !== 'pane').map((p) => p.mesh), to, top), ...meshPiece(g.id, 'glass', o.kind, S.filter((p) => p.kind === 'pane').map((p) => p.mesh), to, top)];
+}
+const bodyPiece = (g, top) => (g.form.ok ? meshPiece(g.id, 'body', 'solid', [g.body], ([x, y, z]) => [x / 6, y / 6, z], top) : []);
 // the frame of a door in a glazed opening: two jambs, a head, and where a pair meets
-function doorFrame(g, o, top) {
+function doorFrame(g, o, top, off = 0) {
   const d = o.door, F = frame(g.w), h = d.head / 12, f = FRAME, k = Math.max(0.15, g.t * 0.12), out = []; if (d.s + d.width > F.L + 1e-6) return out;
-  const bar = (a, b, y0, y1) => { const n = F.arc || F.spline ? Math.max(1, Math.ceil((b - a) / 2)) : 1; for (let i = 0; i < n; i++) { const p = F.at(a + ((b - a) * i) / n), q = F.at(a + ((b - a) * (i + 1)) / n), at = (r, e) => [r.p[0] + r.n[0] * e, r.p[1] + r.n[1] * e]; if (y0 < top) out.push({ id: g.id, part: 'mull', kind: 'mull', rings: [[at(p, k), at(q, k), at(q, -k), at(p, -k)]], y0, y1: Math.min(top, y1) }); } };
+  const bar = (a, b, y0, y1) => { const n = F.arc || F.spline ? Math.max(1, Math.ceil((b - a) / 2)) : 1; for (let i = 0; i < n; i++) { const p = F.at(a + ((b - a) * i) / n), q = F.at(a + ((b - a) * (i + 1)) / n), at = (r, e) => [r.p[0] + r.n[0] * (e + off), r.p[1] + r.n[1] * (e + off)]; if (y0 < top) out.push({ id: g.id, part: 'mull', kind: 'mull', rings: [[at(p, k), at(q, k), at(q, -k), at(p, -k)]], y0, y1: Math.min(top, y1) }); } };
   bar(d.s - f, d.s, 0, h); bar(d.s + d.width, d.s + d.width + f, 0, h); bar(d.s - f, d.s + d.width + f, h, h + f / 2); if (d.width * 6 > LEAF_MAX) bar(d.s + d.width / 2 - f / 2, d.s + d.width / 2 + f / 2, 0, h);
   return out;
 }
@@ -48,7 +75,7 @@ export function shapedCut(F, o, k) {
   return slices(facets(outline(o), 0.003), W, o.sill ?? 0, o.head, more).flatMap((c) => c.open.map(([a0, b0, a1, b1]) => ({ ring: [at(c.u0, k), at(c.u1, k), at(c.u1, -k), at(c.u0, -k)], z: [a0 / 12, b0 / 12, a1 / 12, b1 / 12] })));
 }
 // the same pieces as flat-topped boxes, for a drawing that only wants heights (the section)
-export const boxes = (prisms) => prisms.flatMap((p) => (p.slices ? p.slices.map((s) => ({ ...p, slices: null, rings: [s.ring], y0: (s.z[0] + s.z[2]) / 2, y1: (s.z[1] + s.z[3]) / 2 })) : [p]));
+export const boxes = (prisms) => prisms.flatMap((p) => (p.mesh ? Array.from({ length: 12 }, (_, i) => { const h = (p.y1 - p.y0) / 12, y = p.y0 + h * i; return { ...p, whole: p, rings: sliceAt(p.mesh, y + h / 2), y0: y, y1: y + h }; }) : p.slices ? p.slices.map((s) => ({ ...p, slices: null, rings: [s.ring], y0: (s.z[0] + s.z[2]) / 2, y1: (s.z[1] + s.z[3]) / 2 })) : [p]));
 
 // Every solid piece to extrude: the walls, and the pieces that fill their openings (door heads, window sills and heads, glass)
 // clearIn (levels): the height up to the slab above. A wall with no height of its own rises to it; a taller one stops
@@ -61,6 +88,7 @@ export function wallPrisms(geo, cut = false, clearIn = null) {
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
       const sill = (o.sill ?? SILL * 12) / 12, head = Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
+      if (o.form && g.w) { out.push(...formedPieces(g, o, top)); continue; }
       if (o.door && g.w) out.push(...doorFrame(g, o, top));
       if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }
       const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[DOOR_H, g.h / 12, 'head']];
@@ -75,5 +103,6 @@ export function wallPrisms(geo, cut = false, clearIn = null) {
       }
     }
   }
+  for (const b of geo.solids || []) if (geo.walls.get(b.wall)?.w) out.push(...bodyPiece(b, cut ? CUT : 1e4));
   return out;
 }

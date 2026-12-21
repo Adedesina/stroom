@@ -4,6 +4,8 @@
 //   none                      a rectangle (every drawing made before this stays exactly as it was)
 //   { k: 'arch', rise }       rise (inches) from the spring line to the crown. head is the crown. A rise of half the width is a
 //                             semicircle, less is a segment of a circle, more is half an ellipse
+//   { k: 'free', v, a }      any closed outline, drawn or edited by hand: corners as below, each with an id, in the opening's own box (0..1 along, 0..1 up),
+//                             so it follows a new width, sill or head. Its box is always exactly the opening's
 //   { k: 'cut', v }           a piece of a bigger outline, as corners (see outline below): what an opening from another level leaves here
 // fill: 'glass' (as before) or 'none' (an open arch).
 //
@@ -11,11 +13,12 @@
 // a circle. Plan, elevation, 3D and IFC all read the same outline.
 const CELL_IN = 6;
 export const widthIn = (o) => o.width * CELL_IN;
-export const shaped = (o) => !!(o.shape && (o.shape.k === 'cut' || riseOf(o) > 0.01));
+export const shaped = (o) => !!(o.shape && (o.shape.k === 'cut' || o.shape.k === 'free' || riseOf(o) > 0.01));
 // the rise it can really have: never more than the opening is high
 export function riseOf(o) { return o.shape?.k === 'arch' ? Math.max(0, Math.min(o.shape.rise, o.head - (o.sill || 0))) : 0; }
 export const springOf = (o) => o.head - riseOf(o);
 export function nameOf(o) {
+  if (o.shape?.k === 'free') return 'Own outline';
   const r = riseOf(o), h = widthIn(o) / 2; if (r < 0.01) return 'Flat head';
   return Math.abs(r - h) < 0.05 ? 'Semicircular arch' : r < h ? 'Segmental arch' : 'Elliptical arch';
 }
@@ -25,14 +28,22 @@ export function radiusOf(o) { const r = riseOf(o), h = widthIn(o) / 2; return r 
 // Corners going round, starting at the bottom left: { p: [u, z], mid } where mid, if there, is the middle of a true circular arc to the next corner
 export function outline(o) {
   if (o.shape?.k === 'cut') return o.shape.v;
+  if (o.shape?.k === 'free') return inBox(o.shape, [0, o.sill || 0, widthIn(o), o.head]);
   const W = widthIn(o), z0 = o.sill || 0, r = riseOf(o), zs = o.head - r, h = W / 2, v = [{ p: [0, z0] }, { p: [W, z0] }];
   if (r < 0.01) return [...v, { p: [W, o.head] }, { p: [0, o.head] }];
   const straight = zs - z0 > 1e-6; if (!straight) v.length = 0;      // springing from the floor itself: no jambs
   if (r <= h + 1e-6) return [...v, { p: [W, zs], mid: [h, o.head] }, { p: [0, zs] }];
-  const n = 48; return [...v, ...Array.from({ length: n + 1 }, (_, i) => ({ p: [h + h * Math.cos((Math.PI * i) / n), zs + r * Math.sin((Math.PI * i) / n)] }))];
+  const n = 48; return [...v, ...Array.from({ length: n + 1 }, (_, i) => ({ p: [h + h * Math.cos((Math.PI * i) / n), zs + r * Math.sin((Math.PI * i) / n)], ...(i && i < n ? { soft: true } : {}) }))];      // soft: a point on a curve, not a corner
+}
+// An outline ready for its corners to be moved: a curve kept as many points (half an ellipse) becomes a few true arcs, through the same points
+export function editable(v) {
+  const out = [], n = v.length, first = Math.max(0, v.findIndex((c) => !c.soft)), at = (i) => v[(first + i) % n];
+  const arcs = (P) => { const m = P[P.length >> 1], e = P[P.length - 1]; if (P.length < 3) return [{ p: P[0] }]; const A = arcOf(P[0], m, e); if (P.length < 5 || (A && P.every((q) => Math.abs(Math.hypot(q[0] - A.o[0], q[1] - A.o[1]) - A.R) < 0.25))) return [{ p: P[0], mid: m }]; const h = P.length >> 1; return [...arcs(P.slice(0, h + 1)), ...arcs(P.slice(h))]; };
+  for (let i = 0; i < n;) { let j = i + 1; while (j < n && at(j).soft) j++; const c = at(i); if (j - i < 2) out.push({ ...(c.id ? { id: c.id } : {}), p: c.p, ...(c.mid ? { mid: c.mid } : {}) }); else out.push(...arcs(Array.from({ length: j - i + 1 }, (_, k) => at(i + k).p)).map((q, k) => (k || !c.id ? q : { ...q, id: c.id }))); i = j; }
+  return out;
 }
 // the circle through three points: its middle, its radius, and the turn from the first to the last by way of the second
-function arcOf([ax, ay], [mx, my], [bx, by]) {
+export function arcOf([ax, ay], [mx, my], [bx, by]) {
   const d = 2 * (ax * (my - by) + mx * (by - ay) + bx * (ay - my)); if (Math.abs(d) < 1e-9) return null;
   const A = ax * ax + ay * ay, M = mx * mx + my * my, B = bx * bx + by * by, cx = (A * (my - by) + M * (by - ay) + B * (ay - my)) / d, cy = (A * (bx - mx) + M * (ax - bx) + B * (mx - ax)) / d;
   const t0 = Math.atan2(ay - cy, ax - cx), TAU = 2 * Math.PI, turn = (x) => ((x % TAU) + TAU) % TAU;
@@ -65,6 +76,28 @@ export function clip(v, k, c, side) {
   const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) > 1e-9, out = [];
   kept.filter(([a, , b]) => far(a, b)).forEach(([a, mid, b], i, all) => { out.push(mid ? { p: a, mid } : { p: a }); if (far(b, all[(i + 1) % all.length][0])) out.push({ p: b }); });
   return out;
+}
+// the box round an outline, its arcs' own bulge included
+export function bounds(v) {
+  const b = [Infinity, Infinity, -Infinity, -Infinity], add = (x, y) => { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); }, TAU = 2 * Math.PI;
+  v.forEach((a, i) => { add(...a.p); const A = a.mid && arcOf(a.p, a.mid, v[(i + 1) % v.length].p); if (!A) return; for (let q = 0; q < 4; q++) { const g = (q * Math.PI) / 2, t = ((((g - A.t0) * Math.sign(A.sw)) % TAU) + TAU) % TAU; if (t < Math.abs(A.sw)) add(A.o[0] + A.R * Math.cos(g), A.o[1] + A.R * Math.sin(g)); } });
+  return b;
+}
+// An outline stretched to fill a box. a: how wide it was for its height when it was drawn. At that proportion its arcs are true arcs. Stretched more one
+// way than the other an arc is a piece of an ellipse: its points are stretched exactly and marked soft, a curve and not corners.
+function inBox({ v, a }, [x0, y0, x1, y1]) {
+  const W = x1 - x0, H = y1 - y0, to = ([x, y]) => [x0 + x * W, y0 + y * H]; if (!a || Math.abs(W / H / a - 1) < 1e-6) return v.map((c) => ({ ...c, p: to(c.p), ...(c.mid ? { mid: to(c.mid) } : {}) }));
+  return v.flatMap((c, i) => {
+    const q = { ...c, p: to(c.p) }; if (!c.mid) return [q]; delete q.mid; const k = ([x, y]) => [x * a, y], A = arcOf(k(c.p), k(c.mid), k(v[(i + 1) % v.length].p)); if (!A) return [q];
+    const n = 2 * Math.max(2, Math.ceil(Math.abs(A.sw) / (Math.PI / 24))); return [q, ...Array.from({ length: n - 1 }, (_, j) => { const t = A.t0 + (A.sw * (j + 1)) / n; return { p: to([(A.o[0] + A.R * Math.cos(t)) / a, A.o[1] + A.R * Math.sin(t)]), soft: true }; })];
+  });
+}
+// The other way: corners in inches (u from anywhere, z above the floor) as an opening's shape. { du: how far its box starts from u = 0, width (cells), sill, head, shape }
+export function asShape(v0) {
+  // always kept anticlockwise, whichever way it was drawn
+  const n = v0.length, F = facets(v0, 0.05), turn = F.reduce((t, p, i) => { const q = F[(i + 1) % F.length]; return t + p[0] * q[1] - q[0] * p[1]; }, 0), v = turn >= 0 ? v0 : v0.map((_, i) => { const e = v0[(2 * n - 2 - i) % n].mid; const { mid, ...c } = v0[n - 1 - i]; return { ...c, ...(e ? { mid: e } : {}) }; });
+  const [x0, y0, x1, y1] = bounds(v), r = (n) => Math.round(n * 1e9) / 1e9, f = ([x, y]) => [r((x - x0) / (x1 - x0)), r((y - y0) / (y1 - y0))];
+  return { du: x0, width: (x1 - x0) / CELL_IN, sill: y0, head: y1, shape: { k: 'free', a: r((x1 - x0) / (y1 - y0)), v: v.map((c, i) => ({ id: c.id || `c${i + 1}`, p: f(c.p), ...(c.mid ? { mid: f(c.mid) } : {}) })) } };
 }
 export function areaIn(v) { const p = facets(v, 0.001); let a = 0; p.forEach((q, i) => { const n = p[(i + 1) % p.length]; a += q[0] * n[1] - n[0] * q[1]; }); return Math.abs(a / 2); }
 

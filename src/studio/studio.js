@@ -100,8 +100,8 @@ export class Studio {
   held() { if (!this.card) return; this.card.show(); this.tray?.sync(); this.start(); this.stood(); }
   // an elevation opened or closed
   opened(e) { document.body.classList.toggle('facing', !!e); if (e) { this.shutTray(true); this.open('opening'); } else { this.face = null; this.hold?.remove(); for (const p of this.parts || []) p.remove(); this.hold = this.parts = null; if (this.trayK === 'opening') this.shutTray(); } this.sync(); this.glass.changed(); }
-  // the fields and the arrangements of an elevation stand in the Opening tray
-  take(box) { this.parts = [box.querySelector('#evP'), box.querySelector('#evO'), box.querySelector('#evIn')]; this.store.append(this.hold = h('div', { hidden: true }, this.parts[0], this.parts[1])); }
+  // the fields, the outlines and the arrangements of an elevation stand in the Opening tray
+  take(box) { const q = (s) => box.querySelector(s); this.parts = [q('#evP'), q('#evS'), q('.ev-up'), q('#evO'), q('#evIn')]; this.store.append(this.hold = h('div', { hidden: true }, ...this.parts.slice(0, 4))); }
   // ---- views ----
   go(m, target) {
     const S = this.api, now = this.mode; this.shutMenu(); this.shutFind(); if (m === now) return m === 'elev' ? S.elev.close() : undefined; if (S.placing) S.disarm(); this.shutShelf();

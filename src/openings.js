@@ -9,9 +9,11 @@
 //              hinge 0 = hinged at the jamb nearer the wall's start, 1 = the far jamb.
 // Window fields: { id, wall, s, width, sill, head, glaze }  sill/head in inches; glaze 'curved' (follows the wall)
 //              or 'flat' (straight panes, each at most 36 in).
+import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
+import { minus, joined, shadow } from './csg.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
-import { shaped } from './profile.js';
-import { wallOutline, ringArea, arcInfo, centerline, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
+import { shaped, outline, facets } from './profile.js';
+import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
 
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
 export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
@@ -51,7 +53,7 @@ export function subPath(F, s0, s1, deg = 4) {
 // the cut an opening makes: the band from s0 to s1, reaching k each side of the path, ends square to the wall
 function band(F, s0, s1, k) {
   if (F.spline) return wallOutline(facetPiece(F.P, s0, s1), 2 * k).reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a));
-  const n = F.arc ? Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (4 * Math.PI / 180))) : 1, L = [], R = [];
+  const n = F.arc ? Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / arcStep(F.arc.R + Math.abs(k)))) : 1, L = [], R = [];
   const kIn = F.arc ? Math.min(k, F.arc.R * 0.98) : k;    // never past the centre of a tight curve
   for (let i = 0; i <= n; i++) {
     const f = F.at(s0 + ((s1 - s0) * i) / n);
@@ -193,7 +195,7 @@ export function faces(s, wallId) {
 // asDrawn: the older rule, kept for the glass of glass and curtain walls, so that no saved drawing changes by itself.
 export function stretches(s, wallId, skip = null, asDrawn = false) {
   const fc = faces(s, wallId); if (!fc) return [];
-  const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null) held.push([o.s, o.s + o.width]);
+  const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null && !isSolid(o)) held.push(reachOf(s, o));
   const runs = (ends, more) => {
     const blocks = [...fc.body, ...held, ...more].sort((a, b) => a[0] - b[0]), out = []; let cur = ends[0];
     for (const [a, b] of blocks) { if (a > cur) out.push([cur, a]); cur = Math.max(cur, b); }
@@ -208,7 +210,8 @@ export function stretches(s, wallId, skip = null, asDrawn = false) {
 // Place an opening of a given width so its middle is as near sc as the wall allows.
 // Snaps: to the middle of its free stretch (within tol), else to 2 in steps measured from the face before it.
 // Returns { s, a, b, dims: [to the face before, to the face after], centred } or null if it fits nowhere on this wall.
-export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false } = {}) {
+export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false, body = isSolid(s.wins?.[skip]) } = {}) {
+  if (body) { const L = frame(s.walls[wallId]).L, x = Math.max(0, Math.min(L - width, sc - width / 2)), q = free ? x : Math.round(x / STEP) * STEP; return L < width - 1e-6 ? null : { s: q, a: 0, b: L, dims: [q, L - q - width], centred: false }; }      // a solid stands on the wall's face, over anything
   const runs = stretches(s, wallId, skip).filter(([a, b]) => b - a - 2 * JAMB >= width - 1e-9);
   if (!runs.length) return null;
   const want = sc - width / 2;
@@ -240,15 +243,109 @@ export function doorShape(g, a, b, side) {
 
 // The door in a glazed opening that stands on the floor (an entrance): { width, head, swing } kept on the opening itself, in the middle of it. It is
 // never wider than the opening less a frame each side, nor higher than where a shaped top begins. null: none, or no place for one.
-export function doorIn(o) {
-  if (!o.door || o.fill === 'none' || (o.sill ?? DEF_SILL) > 0.05) return null;
-  const width = Math.min(o.door.width, o.width - 2 * FRAME), head = Math.min(o.door.head, shaped(o) && o.shape.k === 'arch' ? o.head - o.shape.rise : o.head); if (width < 1 || head < 12) return null;
-  return { id: `in:${o.id}`, wall: o.wall, s: o.s + (o.width - width) / 2, width, head, swing: o.door.swing ?? 1, hinge: 0 };
+// how high something this wide can stand in the middle of an outline drawn by hand; 0 where its foot does not reach the floor there
+function roomFor(o, width) {
+  const P = facets(outline(o), 0.05), m = o.width * 3, a = m - width * 3, b = m + width * 3; let top = o.head;
+  for (const u of [a, m, b]) { const z = []; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; if ((p[0] <= u) !== (q[0] <= u)) z.push(p[1] + ((q[1] - p[1]) * (u - p[0])) / (q[0] - p[0])); } z.sort((x, y) => x - y); if (!z.length || z[0] > 0.05) return 0; top = Math.min(top, z[1]); }
+  for (const [u, z] of P) if (u > a && u < b && z > 0.05) top = Math.min(top, z); return top;
 }
+export function doorIn(o) {
+  if (!o.door || o.fill === 'none' || isSolid(o) || (o.sill ?? DEF_SILL) > 0.05) return null;
+  const width = Math.min(o.door.width, o.width - 2 * FRAME), head = Math.min(o.door.head, shaped(o) && o.shape.k === 'arch' ? o.head - o.shape.rise : o.shape?.k === 'free' ? roomFor(o, width) : o.head); if (width < 1 || head < 12) return null;
+  return { id: `in:${o.id}`, wall: o.wall, s: o.s + (o.width - width) / 2, width, head, swing: o.door.swing ?? 1, hinge: 0, ...(o.deep != null ? { deep: o.deep } : {}) };
+}
+// where a shape is solid along a level line: [from, to] pairs
+const acrossAt = (rings, z) => { const x = []; for (const r of rings) for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; if ((a[1] <= z) !== (b[1] <= z)) x.push(a[0] + ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1])); } x.sort((a, b) => a - b); return Array.from({ length: x.length >> 1 }, (_, i) => [x[2 * i], x[2 * i + 1]]); };
 export const FRAME = 2 / CELL_IN;      // inches: the frame drawn round it, a drawing width, not a product's
+// how much of its wall an opening takes, from face to face, all its outlines counted: [from, to] in cells
+export function reachOf(s, o) { const w = s.walls[o.wall], f = w && o.outs?.length && !isSolid(o) ? formOf(o, wallT(w) * CELL_IN) : null; return f && !f.say ? [o.s + Math.min(0, f.lo / CELL_IN), o.s + Math.max(o.width, f.hi / CELL_IN)] : [o.s, o.s + o.width]; }
+// The shape of an opening with more than one outline, made ready for its wall: { o, T, ok, why }. Where it can't be made the opening is cut plain, as its own
+// outline, in every view and in the file, and why says what is wrong.
+function shaping(s, w, F, o) {
+  const T = wallT(w) * CELL_IN, b = { ...(o.base || o), s0: (o.base || o).s }, out = { o: b, T, ok: false, why: '' }; if (!b.outs?.length) return out;
+  const fc = faces(s, o.wall), alone = (q) => {      // does it fit its wall, whatever stands beside it?
+    const f = formOf(q, T); if (f.say) return { why: f.say }; const x = q.s0 + f.lo / CELL_IN, y = q.s0 + f.hi / CELL_IN;
+    if (x < fc.ends[0] - 1e-4 || y > F.L - fc.ends[1] + 1e-4) return { why: 'it runs past the end of the wall' };
+    return { x, y, why: fc.body.some(([p, q]) => (p + q) / 2 > x + 1e-6 && (p + q) / 2 < y - 1e-6) ? 'a wall stands in it' : '' };
+  };
+  const me = alone(b), { x, y } = me, mine = o.from?.id || o.id; if (me.why) return { ...out, why: me.why };
+  const rest = [...Object.values(s.doors), ...Object.values(s.wins || {}).filter((q) => !isSolid(q))].filter((q) => q.wall === o.wall && q.id !== o.id && q.id !== mine && q.s != null).map((q) => ({ q, r: reachOf(s, q) }));
+  for (const q of o.mates || []) if (q.wall === o.wall && q.id !== o.id && q.base) { const f = formOf(q.base, T); if (!f.say) rest.push({ q: q.base, r: [q.base.s + Math.min(0, f.lo / CELL_IN), q.base.s + Math.max(q.base.width, f.hi / CELL_IN)] }); }
+  // Two flares may run into each other: the surfaces meet in a ridge. Neither may reach the other's own outline, and everything they run into on the way has to fit too
+  const over = (a, c) => a[0] < c[1] - 1e-4 && a[1] > c[0] + 1e-4, own = (q) => [q.s, q.s + q.width], group = [{ q: b, r: [x, y] }];
+  for (const g of group) for (const n of rest) {
+    if (!over(g.r, n.r) || g.q === n.q) continue; if (!JOINS || !n.q.outs?.length || over(g.r, own(n.q)) || over(n.r, own(g.q)) || alone({ ...n.q, s0: n.q.s }).why) return { ...out, why: 'it runs into the opening beside it' };
+    if (!group.includes(n)) group.push(n);
+  }
+  const meets = rest.filter((n) => over([x, y], n.r)), between = (a, c) => (a.r[1] + c.r[0]) / 2, line = (n) => (n.q.s < b.s0 ? between(n, { r: [x, y] }) : between({ r: [x, y] }, n));
+  if (meets.length) b.near = meets.map((n) => ({ o: { ...n.q, s0: n.q.s }, du: (n.q.s - b.s0) * CELL_IN }));
+  // an inch of plain wall each side, or half of what there is
+  const lo = Math.max(fc.ends[0], ...rest.filter(({ r }) => r[1] <= x + 1e-4).map(({ r }) => (r[1] + x) / 2)), hi = Math.min(F.L - fc.ends[1], ...rest.filter(({ r }) => r[0] >= y - 1e-4).map(({ r }) => (r[0] + y) / 2)), L0 = meets.filter((n) => n.q.s < b.s0).map(line), H0 = meets.filter((n) => n.q.s > b.s0).map(line);
+  const wide = [L0.length ? Math.max(...L0) : x - Math.max(0, Math.min(1, (x - lo) * CELL_IN)) / CELL_IN, H0.length ? Math.min(...H0) : y + Math.max(0, Math.min(1, (hi - y) * CELL_IN)) / CELL_IN];
+  b.pad = [(x - wide[0]) * CELL_IN, (wide[1] - y) * CELL_IN]; return { ...out, ok: true, wide, reach: [x, y] };
+}
+// The corner at one end of a wall, seen along one of its faces: where that face meets the next one, and how to go on along it.
+// { at: how far along the wall the two faces meet, m: the tangent of half the turn, to(u, d): a place on the next wall's face, w, side, L: how much of it there is,
+// G: its frame, k: the end one walks towards, from: how far along it one starts }, in cells. A curved wall can be gone on to, or left, where it runs on without a bend
+function nextFace(s, w, F, e, side) {
+  const bent = !!(F.arc || F.spline), E = F.at(e ? F.L : 0), P = E.p, a = mul(E.t, e ? 1 : -1), N = mul(E.n, side), left_ = Math.sign(cross(a, N)); let best = null;
+  for (const o of Object.values(s.walls)) {
+    if (o.id === w.id || o.kind) continue; const G = frame(o), C = centerline(o); for (const k of [0, 1]) { const end = C[k ? C.length - 1 : 0], b0 = sub(end, P), l = Math.hypot(...b0); if (l < 0.5) continue; if (G.arc || G.spline ? dist(C[k ? 0 : C.length - 1], P) > JOIN_EPS : G.off(P) > JOIN_EPS || G.along(P) < -JOIN_EPS || G.along(P) > G.L + JOIN_EPS) continue;
+      const b = G.arc || G.spline ? mul(G.at(k ? 0 : G.L).t, k ? 1 : -1) : norm(b0), turn = (Math.atan2(dot(b, N), -dot(b, a)) + 2 * Math.PI) % (2 * Math.PI); if (turn > 0.02 && (!best || turn < best.turn)) best = { turn, b, l, o, G, k }; } }
+  if (!best) return { why: 'it runs past the end of the wall, and no wall joins there to go round on to' };
+  if (bent || best.G.arc || best.G.spline) {
+    const { G, o, k } = best, q = k ? 0 : G.L; if (Math.abs(best.turn - Math.PI) > 0.01) return { why: 'a curved wall meets the next one at an angle there, and a body can only follow a curve that runs on without a bend' };
+    if (Math.abs(wallT(o) - wallT(w)) > 1e-6) return { why: 'the wall it runs on to is not as thick' }; if (!(G.arc || G.spline) && Math.min(dist(G.at(0).p, P), dist(G.at(G.L).p, P)) > JOIN_EPS) return { why: 'a curved wall runs into the middle of another there' };
+    const sd = dot(N, G.at(q).n) > 0 ? 1 : -1; return { at: e ? F.L : 0, m: 0, w: o, side: sd, L: G.L, G, k, from: q, to: (u, d) => { const f = G.at(q + (k ? u : -u)); return add(f.p, mul(f.n, sd * (wallT(o) / 2 + d))); } };
+  }
+  const { b, l, o, G } = best, th = best.turn - Math.PI, NB = mul([-b[1], b[0]], left_), hA = wallT(w) / 2, hB = wallT(o) / 2; if (Math.abs(th) > 2.7) return { why: 'the corner is too sharp to go round' };
+  const across = dot(a, NB); if (Math.abs(across) < 1e-3 && Math.abs(hA - hB) > 1e-6) return { why: 'the wall it runs on to is not as thick' };
+  const x = Math.abs(across) < 1e-3 ? 0 : (hB - hA * dot(N, NB)) / across, y = x * dot(a, b) + hA * dot(N, b), c = add(P, add(mul(a, x), mul(N, hA)));
+  return { at: e ? F.L + x : -x, m: Math.abs(th) < 1e-3 ? 0 : Math.tan(th / 2), to: (u, d) => add(c, add(mul(b, u), mul(NB, d))), w: o, side: dot(NB, G.at(0).n) > 0 ? 1 : -1, L: l - y, G, k: best.k, from: G.along(c) };
+}
+// the openings of a wall as solids that stand out from one of its faces, far inches: what a solid there is cut by. In inches, where they are in the plan
+function cutters(s, w, side, far) {
+  const F = frame(w), T = wallT(w) * CELL_IN, out = [];
+  for (const [q, kind] of [...Object.values(s.wins || {}).filter((q) => !isSolid(q)).map((q) => [q, 'window']), ...Object.values(s.doors).map((q) => [q, 'door'])]) {
+    if (q.wall !== w.id || q.s == null) continue; const g = openingGeom(s, q, kind); if (!g?.valid) continue;
+    const W = q.width * CELL_IN, P = kind === 'door' ? [[0, 0], [W, 0], [W, 80], [0, 80]] : g.form?.ok ? formOf(g.form.o, g.form.T).L.at(side === 1 ? 0 : T) : facets(outline(q), 0.05), m = plate(P, [], -1, far); if (m.say) continue;
+    const us = P.map((p) => p[0]), o = { s0: q.s, side }, to = onFace(F, o, T); out.push(mapped(split(m, 0, bends(F, o, Math.min(...us), Math.max(...us))), (p) => { const r = to(p); return [r[0] * CELL_IN, r[1] * CELL_IN, r[2]]; }));
+  }
+  return out;
+}
+// The body itself, in inches where it stands in the plan: { m, foot }, or { say }
+function standsAs(s, q, w, F, f, T) {
+  const side = q.side === -1 ? -1 : 1, far = Math.max(...f.L.list.map((e) => e.d)), to = onFace(F, q, T), inches = (r, z) => [r[0] * CELL_IN, r[1] * CELL_IN, z], flat = bodyOf(q, bends(F, q, f.lo, f.hi)); if (flat.say) return flat;
+  const lo = q.s0 + f.lo / CELL_IN, hi = q.s0 + f.hi / CELL_IN, on = [[w, side]]; let list = [flat], near = flat; const past = [];
+  if (q.round && JOINS) for (const e of [0, 1]) {
+    if (e ? hi <= F.L + 1e-6 : lo >= -1e-6) continue; const sg = e ? 1 : -1, end = e ? f.hi : f.lo; let c = nextFace(s, w, F, e, side), U = (c.at - q.s0) * CELL_IN, rest = near, first = true, lay = null;
+    // from wall to wall: at each corner what is left goes on, and the part before it stays. u goes on being counted along the faces
+    for (let n = 0; rest; n++) {
+      if (c.why) return { say: c.why }; if (n > 40) return { say: 'it runs round too many corners' }; const r = folded(rest, U, sg, c.m); if (r.say) return r; if (first) near = r.near; else if (r.near) past.push(lay(r.near)); first = false; if (!r.past) break;
+      const at = c, U0 = U; lay = (m) => { const us = at.G.arc || at.G.spline ? bends(at.G, { s0: 0 }, 0, at.G.L * CELL_IN).map((x) => U0 + sg * Math.abs(x - at.from * CELL_IN)).sort((x, y) => x - y) : []; return mapped(split(m, 0, us), ([u, d, z]) => inches(at.to((sg * (u - U0)) / CELL_IN, d / CELL_IN), z)); };
+      on.push([c.w, c.side]); rest = r.past; if ((sg * (end - U)) / CELL_IN <= c.L + 1e-6) { past.push(lay(rest)); break; }
+      const go = nextFace(s, c.w, c.G, c.k, c.side); if (!go.why) { const run = (go.at - c.from) * (c.k ? 1 : -1); if (run < 1e-6) return { say: 'there is no room on the wall between two corners' }; U = U0 + sg * run * CELL_IN; } else if (/past the end/.test(go.why)) go.why = 'it runs past the end of the wall round the corner'; c = go;
+    }
+  }
+  list = [...(near ? [mapped(near, (p) => { const r = to(p); return inches(r, r[2]); })] : []), ...past]; let m = past.length ? joined(list) : list[0]; if (!m || m.say) return m || { say: 'nothing is left of it' };
+  if (q.through && JOINS) { m = minus(m, on.flatMap(([x, k]) => cutters(s, x, k, far + 1))); if (m.say) return m; if (!m.t.length) return { say: 'the openings take all of it away' }; }
+  return { m, foot: past.length ? shadow(m).map((r) => r.map(([x, y]) => [x / CELL_IN, y / CELL_IN])) : null };
+}
+// what a body depends on besides itself: the walls, and what is in them when they cut it
+const around = (s, q, w) => JSON.stringify([w, q.round && Object.values(s.walls), q.through && [Object.values(s.wins || {}).filter((o) => !isSolid(o)), Object.values(s.doors)]]);
+// a body that stands on a face of a wall: { form, foot: its outline from above, cut: its outline at 4 ft }
+function solidGeom(s, o, w, F) {
+  const T = wallT(w) * CELL_IN, q = { ...o, s0: o.s }, f = formOf(q, 0), B = f.say ? f : !(o.round && JOINS) && (o.s + f.lo / CELL_IN < -1e-4 || o.s + f.hi / CELL_IN > F.L + 1e-4) ? { say: 'it runs past the end of the wall' } : kept(`body${JSON.stringify(q)}${around(s, q, w)}`, () => standsAs(s, q, w, F, f, T)), why = B.say || '', g = { id: o.id, kind: 'solid', wall: o.wall, s0: o.s, s1: o.s + o.width, width: o.width, t: wallT(w), valid: !why, form: { o: q, T, ok: !why, why }, sill: o.sill, head: o.head };
+  const M = F.at(o.s + o.width / 2), far = Math.max(0, ...(o.outs || []).map((e) => e.d)), k = (o.side === -1 ? -1 : 1) * (T / 2 + far / 2) / CELL_IN; g.mid = add(M.p, mul(M.n, k)); g.n = M.n; g.P = [0, 1].map((e) => { const p = F.at(o.s + e * o.width); return add(p.p, mul(p.n, k)); });
+  if (why) { g.foot = [[...g.P].flatMap((p, i) => { const n = F.at(o.s + i * o.width).n, h = far / 2 / CELL_IN; return i ? [add(p, mul(n, h)), add(p, mul(n, -h))] : [add(p, mul(n, -h)), add(p, mul(n, h))]; })]; g.cut = []; return g; }
+  g.body = B.m; if (B.foot) g.foot = B.foot; else {      // its outline from above: how far it reaches each way at every depth, bent with the wall
+    const D = f.L.list.flatMap((q, i, all) => (i ? [1, 2, 3, 4, 5, 6].map((k) => all[i - 1].d + ((q.d - all[i - 1].d) * k) / 6) : [q.d])), E = D.map((d) => { const u = f.L.at(d).map((p) => p[0]); return [d, Math.min(...u), Math.max(...u)]; }), to = onFace(F, q, T), a = E[0], b = E[E.length - 1], along = (d, u0, u1) => [u0, ...bends(F, q, Math.min(u0, u1), Math.max(u0, u1)).sort((x, y) => (u1 - u0) * (x - y)), u1].map((u) => [u, d]);
+    g.foot = [[...along(a[0], a[1], a[2]), ...E.slice(1, -1).map(([d, , hi]) => [hi, d]), ...along(b[0], b[2], b[1]), ...E.slice(1, -1).reverse().map(([d, lo]) => [lo, d])].map(([u, d]) => to([u, d, 0]).slice(0, 2))];
+  } g.cut = f.z0 < 48 && f.z1 > 48 ? sliceAt(g.body, 48).map((r) => r.map(([x, y]) => [x / CELL_IN, y / CELL_IN])) : []; g.z = [f.z0, f.z1]; return g;
+}
 export function openingGeom(s, o, kind) {
   const w = s.walls[o.wall]; if (!w || o.s == null) return null;
-  const F = frame(w), t = wallT(w), s0 = o.s, s1 = o.s + o.width;
+  const F = frame(w), t = wallT(w), s0 = o.s, s1 = o.s + o.width; if (isSolid(o)) return solidGeom(s, o, w, F);
   // valid: on the wall, and not across a wall that tees into it (its centreline). An opening that runs into a joined
   // wall's thickness is allowed and simply stops at that wall's face (walls.js trims it), as plans always have.
   const fc = faces(s, o.wall);
@@ -260,6 +357,7 @@ export function openingGeom(s, o, kind) {
   // on a square wall the grid analysis also gets the old axis form: v (vertical), c (the line), lo..hi (along it)
   const ax = !isCurved(w) && (w.x1 === w.x2 || w.y1 === w.y2);
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
+  if (o.off) for (const p of [A, B]) { const n = F.at(p === A ? s0 : s1).n; p[0] += n[0] * o.off; p[1] += n[1] * o.off; }      // a door that stands with its glass, off the wall's middle
   if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
     if (o.width * CELL_IN <= LEAF_MAX) doorShape(g, A, B, side);
     else {      // a pair: one leaf hung on each jamb, meeting in the middle
@@ -274,6 +372,15 @@ export function openingGeom(s, o, kind) {
     // the glass: one pane following the wall, or straight panes from jamb to jamb
     if (g.glaze === 'flat' || !(F.arc || F.spline)) { const n = F.arc || F.spline ? Math.max(1, Math.ceil(o.width / PANE_MAX - 1e-9)) : 1; const pts = Array.from({ length: n + 1 }, (_, i) => F.at(s0 + (o.width * i) / n).p); g.panes = pts.slice(1).map((p, i) => [pts[i], p]); }
     else g.panes = [g.P];
+    if (o.outs?.length || o.deep != null || o.frame || o.base) {
+      const f = (g.form = shaping(s, w, F, o)), T = f.T, own = g.panes, k = (T / 2 - glassAt(f.o, T)) / CELL_IN; if (k) g.panes = own.map((pn) => pn.map((p) => add(p, mul(F.at(F.along(p)).n, k))));
+      if (f.ok && valid) {
+        g.cut = band(F, f.wide[0], f.wide[1], t * 2); if (g.v != null) { const u = f.wide.map((q) => F.at(q).p[g.v ? 1 : 0]); g.lo = Math.min(...u); g.hi = Math.max(...u); }
+        // the plan is cut 4 ft up, or where the opening is if that is higher or lower
+        const up = f.o.lift || 0, z = up + Math.max(g.sill + 1, Math.min(48, g.head - 1)), m = wallRound({ ...f.o, lift: z - 1 }, T, 2, bends(F, f.o, ...spanOf(f.o, T))); if (!m.say) g.jamb = sliceAt(m, 1).map((r) => r.map(([u, d]) => inWall(F, f.o, T)([u, d, 0]).slice(0, 2)));
+      }
+      if (f.o.frame && o.fill !== 'none') { const z = (f.o.lift || 0) + Math.max(g.sill + 1, Math.min(48, g.head - 1)), d0 = depthOf(f.o, T, 'post'); g.bars = framed(f.o, g.door).filter((p) => !['pane', 'rail', 'leaf'].includes(p.kind)).flatMap((p) => acrossAt([p.outer, ...p.holes], z).map(([a, b]) => { const at = inWall(F, f.o, T), d = p.kind === 'leaf' ? depthOf(f.o, T, 'leaf') : d0; return [at([a, d[0], 0]), at([b, d[0], 0]), at([b, d[1], 0]), at([a, d[1], 0])].map((q) => q.slice(0, 2)); })); }
+    }
   }
   return g;
 }
@@ -378,8 +485,8 @@ export function cornerRadiusOp(s, id, R) {
 export function roomBeforeOpening(s, wallId, end) {
   const w = s.walls[wallId]; if (!w) return 0;
   const L = frame(w).L; let room = Infinity;
-  for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.s != null)
-    room = Math.min(room, end ? L - (o.s + o.width) - JAMB : o.s - JAMB);
+  for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.s != null && !(o.fill === 'solid' && o.round))      // a solid told to go round the corner goes on past the end
+    room = Math.min(room, end ? L - reachOf(s, o)[1] - JAMB : reachOf(s, o)[0] - JAMB);
   return room;
 }
 // The largest corner a fillet can take before it would cut into either wall's doors or windows.
