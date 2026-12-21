@@ -11,7 +11,7 @@ COUNT = """(() => { window.__writes = 0; const s = Storage.prototype.setItem; St
 def window3(b):
     cx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True); cx.add_init_script(COUNT)
     cx.route('**/*', lambda r: r.continue_() if r.request.url.startswith((f'http://127.0.0.1:{PORT}', 'blob:', 'data:')) else (blocked.append(r.request.url.split('/')[2]), r.abort()))
-    p = cx.new_page(); p.goto(f'http://127.0.0.1:{PORT}/'); p.wait_for_function('window.__rg && window.__rg.A'); return User(p, OUT)
+    p = cx.new_page(); p.goto(f'http://127.0.0.1:{PORT}/?old'); p.wait_for_function('window.__rg && window.__rg.A'); return User(p, OUT)
 def steps(doc):
     """undo steps kept in the project: (ops on the current branch, where the head is), for every level"""
     out = []

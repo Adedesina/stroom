@@ -12,7 +12,7 @@ AT = (32, 74)      # where the plan's north-west corner goes on the site, so tha
 srv = subprocess.Popen([sys.executable, 'tools/serve.py', str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
 try:
     with sync_playwright() as pw:
-        b = pw.chromium.launch(channel='chrome', headless=True); pg = b.new_page(viewport={'width': 1440, 'height': 900}, device_scale_factor=2); u = User(pg, OUT); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
+        b = pw.chromium.launch(channel='chrome', headless=True); pg = b.new_page(viewport={'width': 1440, 'height': 900}, device_scale_factor=2); u = User(pg, OUT); pg.goto(f'http://127.0.0.1:{PORT}/?old'); pg.wait_for_function('window.__rg && window.__rg.A')
         def field(q, v): pg.fill(q, v); pg.press(q, 'Enter'); u.n['keys'] += len(v) + 1; pg.wait_for_timeout(120)
         def near(p, sc):
             for _ in range(60):

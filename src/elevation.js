@@ -417,7 +417,8 @@ export function openElevation(app, wallId, sel = null) {
   }
   const clash = (s, id) => { const l = opens(s), T = tees(s), o = s.wins[id], c = { opens: 0, walls: 0, top: 0 }; for (const q of l.filter((x) => x.id === id || (o?.row && !only && x.row === o.row))) { const k = inWay(q, l, T); c.opens += k.opens; c.walls += k.walls; c.top += k.top; c.slab ||= k.slab; c.gap ||= k.gap; } return c; };
   const knobs = {
-    get o() { return cur(); }, get n() { return cur() ? nOf(cur()) : 0; }, get max() { return mostH(); }, get row() { return !!(cur() && rowOf(cur())); }, get wide() { return frame(wall()).L * CELL_IN; }, get only() { return only; }, set only(v) { only = v; refresh(); },
+    drop: () => { drop(); refresh(); },
+    get o() { return cur(); }, get n() { return cur() ? nOf(cur()) : 0; }, get max() { return mostH(); }, get row() { return !!(cur() && rowOf(cur())); }, get wide() { return frame(wall()).L * CELL_IN; }, get up() { return reachH(); }, get turned() { return !!flip; }, get only() { return only; }, set only(v) { only = v; refresh(); },
     edit, try: (k, v) => tryIt(edit(k, v)), keep(k, v) { const op = edit(k, v); if (op && !op.say) k === 'n' ? take(cur(), op) : keep(op); else drop(); refresh(); },
     // what is wrong at this value that is not wrong now
     bad(k, v) { const op = edit(k, v); if (!op) return false; const no = op.say || why(op); if (no) return no; const a = clash(st(), cur().id), t = app.trial(op), id = t.wins[cur().id] ? cur().id : Object.values(t.wins).find((q) => q.row === (op.id || op.ops?.[0]?.id))?.id, b = id ? clash(t, id) : { opens: 1 }; return b.opens > a.opens || b.walls > a.walls || b.top > a.top || (b.slab && !a.slab) || (b.gap && !a.gap) ? `runs into ${told(b)}` : false; },

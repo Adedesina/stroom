@@ -28,7 +28,7 @@ try:
         g = p.chromium.launch(channel='chrome', headless=True).new_page(viewport={'width': 1200, 'height': 800}); err = []; g.on('pageerror', lambda e: err.append(str(e)[:200]))
         for kind, C in (('flare', flares), ('corner', corners)):
             for i, c in enumerate(C):
-                if i % 20 == 0: g.goto(f'http://127.0.0.1:{PORT}/'); g.wait_for_function('window.__rg&&window.__rg.A')
+                if i % 20 == 0: g.goto(f'http://127.0.0.1:{PORT}/?old'); g.wait_for_function('window.__rg&&window.__rg.A')
                 r = g.evaluate(RUN, c['ops']); ms.append(r['ms'])
                 if kind == 'flare':
                     ok = len(r['w']) == 2 and all(q['ok'] and q['closed'] and q['near'] == 1 for q in r['w']) and abs(r['w'][0]['b'] - r['w'][1]['a']) < 1e-9; n[0] += ok

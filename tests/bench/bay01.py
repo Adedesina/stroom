@@ -17,7 +17,7 @@ def window(b):
     """a browser window of its own, empty, that can reach this computer only"""
     cx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
     cx.route('**/*', lambda r: r.continue_() if r.request.url.startswith((f'http://127.0.0.1:{PORT}', 'blob:', 'data:')) else (blocked.append(r.request.url.split('/')[2]), r.abort()))
-    p = cx.new_page(); p.goto(f'http://127.0.0.1:{PORT}/'); p.wait_for_function('window.__rg && window.__rg.A'); return User(p, OUT)
+    p = cx.new_page(); p.goto(f'http://127.0.0.1:{PORT}/?old'); p.wait_for_function('window.__rg && window.__rg.A'); return User(p, OUT)
 def opened(u, f): u.p.set_input_files('#file', str(f)); u.p.wait_for_function("document.querySelector('#toast')?.textContent === 'Project opened'", timeout=30000); u.p.wait_for_timeout(1500)
 def saved(u, f):
     with u.p.expect_download() as d: u.css('#bExport')

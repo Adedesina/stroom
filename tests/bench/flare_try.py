@@ -15,7 +15,7 @@ OVER = """() => { const c = document.createElement('div'); c.id = 'recDot'; c.st
 try:
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel='chrome', headless=True); cx = b.new_context(viewport={'width': 1440, 'height': 900}); pg = cx.new_page(); u = User(pg, OUT); T0 = time.time()
-        pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A'); pg.set_input_files('#file', os.environ['IN']); pg.wait_for_timeout(3500); u.read(OVER); mark = []
+        pg.goto(f'http://127.0.0.1:{PORT}/?old'); pg.wait_for_function('window.__rg && window.__rg.A'); pg.set_input_files('#file', os.environ['IN']); pg.wait_for_timeout(3500); u.read(OVER); mark = []
         # the recording: the browser's own frames, each with its time, put together by the ffmpeg already on this computer
         FR = OUT / 'frames'; FR.mkdir(parents=True, exist_ok=True); shots = []; cdp = cx.new_cdp_session(pg)
         def frame(e): f = FR / f'{len(shots):05d}.jpg'; f.write_bytes(base64.b64decode(e['data'])); shots.append((e['metadata']['timestamp'], f)); cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})

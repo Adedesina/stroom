@@ -28,7 +28,7 @@ def collect():
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch(channel='chrome', headless=True); p = b.new_page(viewport={'width': 1600, 'height': 1000}); err = []; p.on('pageerror', lambda e: err.append(str(e)))
-            p.goto('http://127.0.0.1:8834/'); p.wait_for_function('window.__rg && window.__rg.A'); p.set_input_files('#file', str(SRC))
+            p.goto('http://127.0.0.1:8834/?old'); p.wait_for_function('window.__rg && window.__rg.A'); p.set_input_files('#file', str(SRC))
             p.wait_for_function(f"__rg.project.levelOrder.length === {len(REF['levels'])}", timeout=120000); out = []
             for L, i in zip(REF['levels'], p.evaluate('__rg.project.levelOrder')):
                 p.click(f'[data-level="{i}"]'); p.wait_for_function(f"__rg.project.activeLevel === '{i}'"); p.wait_for_timeout(600)
