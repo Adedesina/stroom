@@ -15,7 +15,7 @@ export class TactileEditor extends IdeasEditor {
   // ---- checking ----
   solve() { this.busy = true; super.solve(); this.emit('checking'); }
   heard(m) {
-    if (m.k === 'failed') { this.busy = false; this.failed = m.why; this.emit('failed'); return; } super.heard(m); if (m.k !== 'solved' || m.rev < this.rev) return; this.busy = false; this.failed = null; this.found = m.found; this.fit_.swings = m.swings; this.solvedN = (this.solvedN || 0) + 1; this.weigh();
+    if (m.k === 'failed') { this.busy = false; this.failed = m.why; this.emit('failed'); this.once?.(); this.once = null; return; } super.heard(m); if (m.k !== 'solved' || m.rev < this.rev) return; this.busy = false; this.failed = null; this.found = m.found; this.fit_.swings = m.swings; this.solvedN = (this.solvedN || 0) + 1; this.weigh();
   }
   weigh() { const t = performance.now(), r = this.fit_.all(this.found || []); this.issues = r.list; this.cleared = r.clear; this.missed = r.missed; this.asked_ = r.asked; this.stat.weigh = performance.now() - t; this.emit('issues'); this.paint(); }
   // a stop on purpose, through the same road a real one takes

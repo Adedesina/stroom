@@ -33,6 +33,7 @@
 - Faster: the 3D edges of a large level are worked out up to six times as fast.
 - Not there yet: circles, custom shapes, frames and reveals, a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.
 - 13 new browser tests.
+- With an elevation open, the side panel no longer shifts the drawing when it opens or closes. P closes the elevation and opens the furniture library.
 - Fixed: repeating an entrance gave three openings but only one door. Now every copy is a whole entrance: the same door size, height and swing, its own identity, on the same wall, and each can be changed by itself. The card says how many entrances an arrangement gives before you pick it. Fewer entrances, or doors that would get smaller, are asked about first; a door you changed by hand is never the one that goes. Rows saved before this open exactly as they were.
 
 ## v0.19 · 2026-12-20 · room for the drawing, and frosted panels (not released)

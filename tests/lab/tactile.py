@@ -62,5 +62,10 @@ with sync_playwright() as p:
     # the Studio page itself opens this, without the demo's panel, and lets go of it when left
     g.set_viewport_size({'width': 1440, 'height': 900}); g.goto(f'http://localhost:{PORT}/lab/index.html#studio?dark={dark}'); g.wait_for_function('window.lab && lab.ready && lab.ed.solvedN'); w(700); ok('the Studio has the trays', g.locator('.t').count() == 7 and g.locator('.show-p').count() == 0); T('light').click(); w(700); ok('and opens them', g.locator('.tac-light').count() == 1); g.locator('[aria-label="View and settings"]').click(); w(300); g.get_by_text('Click sounds').click(); w(200); g.locator('[aria-label="View and settings"]').click(); w(300); ok('click sounds are in its menu, and stay on', g.locator('.mi[aria-checked=true]', has_text='Click sounds').count() == 1); g.get_by_text('Click sounds').click(); w(200)
     g.evaluate("() => { location.hash = 'studio-before'; }"); g.wait_for_function('window.lab && lab.ready && !lab.trayK'); w(700); ok('the Studio before is still there', g.locator('.tactile').count() == 0 and g.locator('.t').count() == 6, g.locator('.t').count()); g.evaluate("() => { location.hash = 'start'; }"); w(600); ok('and nothing is left running', len(g.workers) == 0, len(g.workers))
+    # the very first check stops: the page opens all the same, says so, and Try again brings the drawing
+    def cut(r): t = r.fetch(); r.fulfill(response=t, body=t.text().replace('if (q.fail)', 'if (q.rev === 1 || q.fail)'))
+    g.route('**/lab/tactile/solver.js', cut); g.goto('about:blank'); g.goto(f'http://localhost:{PORT}/lab/index.html#studio?dark={dark}'); g.wait_for_function('window.lab && lab.ready', timeout=8000); w(700)
+    ok('the first check stops: the Studio opens and says so', E('lab.trayK') == 'check' and 'The check stopped' in g.locator('.tac').inner_text()); g.locator('.tac .go', has_text='Try again').first.click(); g.wait_for_function('lab.ed.solvedN && lab.ed.floor', timeout=8000); w(500)
+    ok('and Try again brings the drawing', E('!e.failed && e.drawn >= 2'), E('e.drawn')); g.unroute('**/lab/tactile/solver.js')
     ok('no errors', not err, err[:3]); B.close()
 sys.exit(len(bad) > 0)

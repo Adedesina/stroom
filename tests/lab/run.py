@@ -10,10 +10,12 @@ def ok(name, v, more=''):
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True)
 
 print('What must stay as it is')
-BASE = '065b39ea574d56158a0a2bf957ae1a2088f59e9e'; SRC = '221ed3f147e7b05fbddc457670d417b635baf7bf'
+SRC = '221ed3f147e7b05fbddc457670d417b635baf7bf'
 for f in ('profile.js', 'distribute.js'): ok(f'lab/engine/{f} is the same as on feat/opening-editor', sh('git', 'show', f'{SRC}:src/{f}').stdout == open(f'lab/engine/{f}').read())
-changed = [l for l in sh('git', 'diff', '--name-only', BASE).stdout.split() if not l.startswith(('lab/', 'tests/lab/', 'docs/design-lab/')) and l not in ('docs/reuse.md', '.claude/launch.json')]
-ok('no production file is changed', not changed, ', '.join(changed)); ok('the built site does not take the lab along', 'lab' not in [w.strip("'\" ,") for w in open('tools/build_site.py').read().split()])
+# The lab was merged into the main line on 2026-12-21. Until then this asked that no file of the planner had changed. Now: the planner takes nothing from the lab
+import glob, re
+takes = [f for f in ['index.html', 'styles.css', *glob.glob('src/**/*.js', recursive=True)] if re.search(r'''['"(](\.{0,2}/)*lab/''', open(f).read())]
+ok('the planner takes nothing from the lab', not takes, ', '.join(takes)); ok('the built site does not take the lab along', 'lab' not in [w.strip("'\" ,") for w in open('tools/build_site.py').read().split()])
 
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', args=['--use-angle=metal', '--enable-gpu']); err = []

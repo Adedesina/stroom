@@ -26,7 +26,7 @@ export class StudioEditor extends Editor {
   heard(m) {
     if (this.dead) return;
     if (m.k === 'solved') { if (m.rev < this.rev) return; this.stat.solve = m.ms; this.A = { ...this.A, doors: m.doors, rooms: m.rooms }; this.notes = m.notes; this.emit('solved'); }
-    if (m.k === 'failed') { console.warn('The engine could not check this:', m.why); this.emit('solved'); }
+    if (m.k === 'failed') { console.warn('The engine could not check this:', m.why); this.emit('solved'); this.once?.(); this.once = null; }      // also when the first check stops: the page opens and says so
     if (m.k === 'ready') { this.known = m.rev; this.stale = true; this.paint(); }
     if (m.k === 'plate') {
       if (m.at.mode !== this.mode || m.at.dark !== this.dark) { m.bmp.close(); return; } this.plate.close?.(); this.plate = m.bmp; this.plateAt = m.at; if (m.names) this.names = m.names; this.stat.plate = m.ms; this.stat.plates++; this.seen = Math.max(this.seen, m.seen); this.drawn = m.rev; this.waiting = this.waiting === m.id ? 0 : this.waiting;
