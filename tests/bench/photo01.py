@@ -27,8 +27,14 @@ try:
             for _ in range(4):
                 u.zoom_to(p[0] - 360 / sc, p[1] - 310 / sc, p[0] + 360 / sc, p[1] + 310 / sc); x, y = u.scr(*p)
                 if 400 < x < 1020 and 220 < y < 700: return
-        def field(q, v): pg.fill(q, v, timeout=3000); pg.press(q, 'Enter'); pg.wait_for_timeout(200)
-        def lev(i): free(u); level(u, i); pg.wait_for_timeout(200)
+        def panel():
+            if pg.locator('#bProj').is_visible() and not pg.locator('#lvH').is_visible(): u.css('#bProj'); pg.wait_for_timeout(250)      # the side panel starts closed since the new layout
+        def field(q, v):
+            if q.startswith('#lv'): panel()
+            pg.fill(q, v, timeout=3000); pg.press(q, 'Enter'); pg.wait_for_timeout(200)
+        def lev(i):
+            free(u); level(u, i); pg.wait_for_timeout(200)
+            panel()
         def line(x, y, t, k='wall', th=None, sc=9):
             """draws one wall by a click, a typed length and angle; gives its id"""
             had = set(u.state()['walls'])
