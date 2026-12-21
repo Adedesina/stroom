@@ -1,6 +1,6 @@
 # Stroom Design Lab
 
-A separate place to try the next interface. It uses the editor's engine and changes none of its files.
+A separate place to try the next interface. It uses the editor's engine and changes none of its files. It is in the main line since 21 Dec 2026, but is not in the built site.
 
     python3 tools/serve.py 8797
 
@@ -26,7 +26,7 @@ Ink on the glass is black in light mode and white in dark mode; what is chosen i
 
 ## Ideas to try (21 Dec 2026)
 
-`lab/ideas/index.html`: five ideas over the Studio, each with a switch: the pointer, the lens, placed room names, distances, stepping into a room. Now part of the Studio until the owner approves. Checked by `tests/lab/ideas.py`.
+`lab/ideas/index.html`: five ideas over the Studio, each with a switch: the pointer, the lens, placed room names, distances, stepping into a room. Now part of the Studio (approved by the owner on 21 Dec 2026). Checked by `tests/lab/ideas.py`.
 
 ## Trays and knobs (in the Studio since 21 Dec 2026)
 The Studio page (`#studio`) opens `lab/tactile/tactile.js`; the Studio as it was is `#studio-before`. `lab/tactile/index.html` is the same with a panel that brings about the two failures. Every tool opens a tray over the bar: choices on the left, a knob in the middle, what it does to the building on the right.
