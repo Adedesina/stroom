@@ -1,0 +1,225 @@
+{
+ "name": "touch",
+ "n": 3,
+ "way": "best",
+ "before": {
+  "openings": [
+   {
+    "id": "r90ktq8-0",
+    "left_in": 87.0,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "r90ktq8-1",
+    "left_in": 329.0,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "r90ktq8-2",
+    "left_in": 571.0,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "r90ktq8-3",
+    "left_in": 813.0,
+    "width_in": 60,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   0.0,
+   11.0,
+   0.0,
+   0.0
+  ],
+  "steps": [
+   [
+    6,
+    6
+   ]
+  ]
+ },
+ "picked": [
+  [
+   "r90ktq8-0",
+   "r90ktq8-0"
+  ],
+  [
+   "r90ktq8-0",
+   "r90ktq8-0"
+  ]
+ ],
+ "opens_with": {
+  "ways": [
+   {
+    "k": "even",
+    "on": true,
+    "says": "Evenly spaced, all clear | 4 of 4 clear | 20\u2032-4\u00bc\u2033 apart"
+   },
+   {
+    "k": "near",
+    "on": false,
+    "says": "As near to even as fits | 4 of 4 clear | 19\u2032-3\u2033 to 21\u2032-1\u2033 apart"
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 4 of 4 clear | 16\u2032-9\u00bd\u2033 to 22\u2032-7\u2033 apart"
+   },
+   {
+    "k": "asked",
+    "on": false,
+    "says": "Evenly spaced | 3 of 4 clear, up to 0\u2032-11\u2033 in the way | 20\u2032-2\u2033 apart"
+   }
+  ],
+  "cap": "Up to 14 fit clear",
+  "n": "4",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 4
+ },
+ "offered": {
+  "ways": [
+   {
+    "k": "asked",
+    "on": true,
+    "says": "Evenly spaced | 3 of 3 clear | 26\u2032-10\u215d\u2033 apart",
+    "left_in": [
+     127.33,
+     450,
+     772.67
+    ],
+    "measured": [
+     3,
+     0.0
+    ],
+    "card_true": true
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 3 of 3 clear | 22\u2032-7\u2033 to 33\u2032-10\u00bd\u2033 apart",
+    "left_in": [
+     113.0,
+     519.5,
+     790.5
+    ],
+    "measured": [
+     3,
+     0.0
+    ],
+    "card_true": true
+   }
+  ],
+  "cap": "Up to 14 fit clear",
+  "n": "3",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 3
+ },
+ "ms_a_step": 3,
+ "cancelled": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true,
+  "preview_gone": true
+ },
+ "chose": {
+  "k": "asked",
+  "on": true,
+  "says": "Evenly spaced | 3 of 3 clear | 26\u2032-10\u215d\u2033 apart"
+ },
+ "while_choosing": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true
+ },
+ "asked": "",
+ "after": {
+  "openings": [
+   {
+    "id": "r90ktq8-0",
+    "left_in": 127.333,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "r90ktq8-1",
+    "left_in": 450,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "r90ktq8-2",
+    "left_in": 772.667,
+    "width_in": 60,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   0.0,
+   0,
+   0.0
+  ],
+  "steps": [
+   [
+    7,
+    7
+   ]
+  ],
+  "errors": []
+ },
+ "entrances_same": true,
+ "entrances_went_in": {},
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "opens_again_with": {
+  "ways": [
+   {
+    "k": "asked",
+    "on": true,
+    "says": "Evenly spaced | 3 of 3 clear | 26\u2032-10\u215d\u2033 apart"
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 3 of 3 clear | 22\u2032-7\u2033 to 33\u2032-10\u00bd\u2033 apart"
+   }
+  ],
+  "cap": "Up to 14 fit clear",
+  "n": "3",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 3
+ },
+ "next_edit": {
+  "openings": 2,
+  "want": 2,
+  "undone": true
+ },
+ "reopened_is_after": true,
+ "ifc_window": {
+  "after-L1": "IN THE FILE\n6 solid wallsthickness, height and line\n3 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n3 windowsa plain pane: no frame\n6 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ },
+ "errors": [],
+ "blocked": []
+}

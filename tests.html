@@ -9,6 +9,7 @@ import { feasibleBand, wallWhy, candidateMoves, score } from './src/suggest.js';
 import * as hist from './src/history.js';
 import { sunAt, SEASONS, DEFAULT_SITE, sunTimes } from './src/sun.js';
 import { turnToWall } from './src/suggest.js';
+import * as fit from './src/fit.js';
 const out = document.getElementById('out'); let fails = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fails++; out.insertAdjacentHTML('beforeend', `<div class="${cond ? 'p' : 'f'}">${cond ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
 const build = (ops) => { const s = baseState(TEST_SHELL); ops.forEach((o) => applyOp(s, o)); return s; };
@@ -90,6 +91,21 @@ for (const [name, st] of [['sample', s], ['wall through a bed', s2], ['strip', s
   ok(`${name}: code is never a hard problem`, !on.checks.some((c) => c.kind === 'code' && c.level !== 'code') && on.checks.length === on.counts.geometry + on.counts.note + on.counts.code);
 }
 ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOps()), { code: true }).counts.code > 0);
+
+// ---- where equal openings really go along a wall (fit.js, 2026-12-20) ----
+{ const free = [[0, 132], [168, 294], [330, 453], [489, 621]].map(([a, b]) => [a, b]), at = fit.chosen(free, 3, 124, [30, 250, 480]);
+  ok('three 124s in spaces of 132, 126, 123 and 132: the one of 123 is left empty', fit.most(free, 124) === 3 && at.where.join() === '0,1,3' && at.at.every((x, i) => x >= free[at.where[i]][0] && x + 124 <= free[at.where[i]][1]), JSON.stringify(at));
+  ok('four of them would have to be 123 wide', fit.widest(free, 4) === 123 && fit.chosen(free, 4, 124, [0, 1, 2, 3]) === null);
+  const w = fit.ways({ free: [[0, 40], [50, 100]], bodies: [{ from: 40, to: 50 }], n: 3, width: 20, from: 0, to: 100 }); const asked = w.list.find((q) => q.k === 'asked');
+  ok('an even row that runs into a column says so, and by how much', asked.clear === 2 && Math.abs(asked.worst - 10) < 1e-9 && w.list.filter((q) => q.k !== 'asked').every((q) => q.clear === 3), JSON.stringify(w.list.map((q) => [q.k, q.clear])));
+  // 400 made-up walls against trying every position on a grid
+  let seed = 11, bad = []; const rnd = (n) => (seed = (seed * 16807) % 2147483647) % n;
+  for (let q = 0; q < 400; q++) { const F = []; let x = rnd(4); for (let j = 0, m = 1 + rnd(4); j < m; j++) { const l = 2 + rnd(10); F.push([x, x + l]); x += l + 1 + rnd(4); }
+    const wd = 2 + rnd(4), n = 2 + rnd(3), fits = (s) => F.some(([a, b]) => s >= a - 1e-6 && s + wd <= b + 1e-6), want = Array.from({ length: n }, () => rnd(x * 2) / 2).sort((a, b) => a - b), e = fit.equal(F, n, wd, [want[0], want[n - 1]]), c = fit.chosen(F, n, wd, want);
+    let g = Infinity, b = Infinity; for (let u = 0; u + wd <= x; u += 0.5) for (let v = u + wd * (n - 1); v + wd <= x; v += 0.5) if (Array.from({ length: n }, (_, i) => u + (v - u) * i / (n - 1)).every(fits)) g = Math.min(g, (u - want[0]) ** 2 + (v - want[n - 1]) ** 2);
+    const rec = (i, from, d) => { if (d >= b) return; if (i === n) { b = d; return; } for (let s = from; s + wd <= x; s += 0.5) if (fits(s)) rec(i + 1, s + wd, d + (s - want[i]) ** 2); }; rec(0, 0, 0);
+    if (e.at ? !e.at.every(fits) || (e.at[0] - want[0]) ** 2 + (e.at[n - 1] - want[n - 1]) ** 2 > g + 1e-6 : g < Infinity) bad.push(['even', q]); if (c ? !c.at.every(fits) || c.at.reduce((a, s, i) => a + (s - want[i]) ** 2, 0) > b + 1e-6 : b < Infinity) bad.push(['chosen', q]); }
+  ok('400 made-up walls: nothing found by trying every position is missed or nearer', !bad.length, JSON.stringify(bad.slice(0, 4))); }
 
 out.insertAdjacentHTML('afterbegin', `<h2 class="${fails ? 'f' : 'p'}">${fails ? fails + ' failing' : 'All passing'}</h2>`);
 window.__fails = fails;

@@ -1,0 +1,162 @@
+{
+ "clear-5": {
+  "L1": {
+   "holes": 5,
+   "of": 5,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 3,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "narrow-6": {
+  "L1": {
+   "holes": 6,
+   "of": 6,
+   "largest_difference_from_app_in": 0.0007,
+   "other_walls": 7,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "nopiers-8": {
+  "L1": {
+   "holes": 8,
+   "of": 8,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 30,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  },
+  "L2": {
+   "holes": 8,
+   "of": 8,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 34,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "piers-4-part": {
+  "L1": {
+   "holes": 4,
+   "of": 4,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 48,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  },
+  "L2": {
+   "holes": 4,
+   "of": 4,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 52,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "piers-8": {
+  "L1": {
+   "holes": 8,
+   "of": 8,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 48,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  },
+  "L2": {
+   "holes": 8,
+   "of": 8,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 52,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "piers-9-narrow": {
+  "L1": {
+   "holes": 9,
+   "of": 9,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 48,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  },
+  "L2": {
+   "holes": 9,
+   "of": 9,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 52,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "rooms-5": {
+  "L1": {
+   "holes": 5,
+   "of": 5,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 6,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "touch-3": {
+  "L1": {
+   "holes": 3,
+   "of": 3,
+   "largest_difference_from_app_in": 0.0007,
+   "other_walls": 5,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "turned-4": {
+  "L1": {
+   "holes": 4,
+   "of": 4,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 7,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ },
+ "uneven-4": {
+  "L1": {
+   "holes": 4,
+   "of": 4,
+   "largest_difference_from_app_in": 0.0,
+   "other_walls": 7,
+   "runs_into_a_hole_in": [
+    0,
+    ""
+   ]
+  }
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "name": "hotel-piers",
+ "n": 4,
+ "way": "best",
+ "before": {
+  "openings": [
+   {
+    "id": "rzn5rx0-0",
+    "left_in": 13.6,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-1",
+    "left_in": 176.8,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-2",
+    "left_in": 340.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-3",
+    "left_in": 503.2,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-4",
+    "left_in": 666.4,
+    "width_in": 124.0,
+    "door": {
+     "width": 16,
+     "head": 168,
+     "swing": 1
+    }
+   },
+   {
+    "id": "rzn5rx0-5",
+    "left_in": 829.6,
+    "width_in": 124.0,
+    "door": {
+     "width": 16,
+     "head": 168,
+     "swing": 1
+    }
+   },
+   {
+    "id": "rzn5rx0-6",
+    "left_in": 992.8,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-7",
+    "left_in": 1156.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "left_in": 1319.2,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-9",
+    "left_in": 1482.4,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "L2": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   0.0,
+   0.8,
+   2.0,
+   -0.0,
+   0.0,
+   0.0,
+   0.8,
+   4.0,
+   0.8,
+   0.0
+  ],
+  "steps": [
+   [
+    120,
+    120
+   ],
+   [
+    89,
+    89
+   ]
+  ]
+ },
+ "picked": [
+  [
+   "rzn5rx0-4",
+   "rzn5rx0-4"
+  ],
+  [
+   "rzn5rx0-3",
+   "rzn5rx0-3"
+  ]
+ ],
+ "opens_with": {
+  "ways": [
+   {
+    "k": "narrow",
+    "on": true,
+    "says": "Narrower, all clear | 10 of 10 clear, each 10\u2032 wide | 13\u2032-6\u2033 to 13\u2032-9\u2033 apart"
+   },
+   {
+    "k": "asked",
+    "on": false,
+    "says": "Evenly spaced | 5 of 10 clear, up to 0\u2032-2\u2033 in the way | 13\u2032-7\u00bc\u2033 apart"
+   }
+  ],
+  "cap": "Only 8 this wide fit clear, through Level 2 too",
+  "n": "10",
+  "from": "0\u2032",
+  "to": "135\u2032",
+  "trying": 20
+ },
+ "offered": {
+  "ways": [
+   {
+    "k": "even",
+    "on": true,
+    "says": "Evenly spaced, all clear | 4 of 4 clear | 13\u2032-7\u2033 apart",
+    "left_in": [
+     503.0,
+     666,
+     829.0,
+     992.0
+    ],
+    "measured": [
+     4,
+     0.0
+    ],
+    "card_true": true
+   },
+   {
+    "k": "near",
+    "on": false,
+    "says": "As near to even as fits | 4 of 4 clear | 13\u2032-6\u215c\u2033 to 14\u2032-0\u215c\u2033 apart",
+    "left_in": [
+     498.0,
+     666.4,
+     829.6,
+     992.0
+    ],
+    "measured": [
+     4,
+     0.0
+    ],
+    "card_true": true
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 4 of 4 clear | 13\u2032-5\u215c\u2033 to 13\u2032-8\u215c\u2033 apart",
+    "left_in": [
+     502.0,
+     666.4,
+     829.6,
+     991.0
+    ],
+    "measured": [
+     4,
+     0.0
+    ],
+    "card_true": true
+   },
+   {
+    "k": "asked",
+    "on": false,
+    "says": "Evenly spaced | 0 of 4 clear, up to 3\u2032 in the way | 17\u2032-6\u2033 apart",
+    "left_in": [
+     403.0,
+     613.0,
+     823.0,
+     1033.0
+    ],
+    "measured": [
+     0,
+     65.0
+    ],
+    "card_true": true
+   }
+  ],
+  "cap": "Up to 4 fit clear, through Level 2 too",
+  "n": "4",
+  "from": "30\u2032",
+  "to": "100\u2032",
+  "trying": 14
+ },
+ "ms_a_step": 11,
+ "cancelled": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true,
+  "preview_gone": true
+ },
+ "chose": {
+  "k": "even",
+  "on": true,
+  "says": "Evenly spaced, all clear | 4 of 4 clear | 13\u2032-7\u2033 apart"
+ },
+ "while_choosing": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true
+ },
+ "asked": "",
+ "after": {
+  "openings": [
+   {
+    "id": "rzn5rx0-3",
+    "left_in": 503.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-4",
+    "left_in": 666,
+    "width_in": 124.0,
+    "door": {
+     "width": 16,
+     "head": 168,
+     "swing": 1
+    }
+   },
+   {
+    "id": "rzn5rx0-5",
+    "left_in": 829.0,
+    "width_in": 124.0,
+    "door": {
+     "width": 16,
+     "head": 168,
+     "swing": 1
+    }
+   },
+   {
+    "id": "rzn5rx0-6",
+    "left_in": 992.0,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "L2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "steps": [
+   [
+    121,
+    121
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "errors": []
+ },
+ "entrances_same": true,
+ "entrances_went_in": {
+  "rzn5rx0-4": -0.4,
+  "rzn5rx0-5": -0.6
+ },
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "opens_again_with": {
+  "ways": [
+   {
+    "k": "even",
+    "on": true,
+    "says": "Evenly spaced, all clear | 4 of 4 clear | 13\u2032-7\u2033 apart"
+   },
+   {
+    "k": "near",
+    "on": false,
+    "says": "As near to even as fits | 4 of 4 clear | 13\u2032-7\u2033 to 14\u2032 apart"
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 4 of 4 clear | 13\u2032-6\u2033 to 13\u2032-8\u2033 apart"
+   },
+   {
+    "k": "asked",
+    "on": false,
+    "says": "Evenly spaced | 0 of 4 clear, up to 3\u2032 in the way | 17\u2032-6\u2033 apart"
+   }
+  ],
+  "cap": "Up to 4 fit clear, through Level 2 too",
+  "n": "4",
+  "from": "30\u2032",
+  "to": "100\u2032",
+  "trying": 14
+ },
+ "next_edit": {
+  "openings": 3,
+  "want": 3,
+  "undone": true
+ },
+ "reopened_is_after": true,
+ "ifc_window": {
+  "after-L1": "IN THE FILE\n49 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n14 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 door in an arch or windowsthe glass is in the file, the door in it is not yet\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n14 tall openin",
+  "after-L2": "IN THE FILE\n53 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n14 windowsin a hole in its wall\n14 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handl"
+ },
+ "errors": [],
+ "blocked": []
+}

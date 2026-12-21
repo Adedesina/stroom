@@ -1,0 +1,278 @@
+{
+ "name": "turned",
+ "n": 4,
+ "way": "near",
+ "before": {
+  "openings": [
+   {
+    "id": "rluwpb2-0",
+    "left_in": 34.667,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-1",
+    "left_in": 196.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-2",
+    "left_in": 357.333,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-3",
+    "left_in": 518.667,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-4",
+    "left_in": 680.0,
+    "width_in": 84,
+    "door": {
+     "width": 6.666667,
+     "head": 86,
+     "swing": -1
+    }
+   },
+   {
+    "id": "rluwpb2-5",
+    "left_in": 841.333,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "steps": [
+   [
+    11,
+    10
+   ]
+  ]
+ },
+ "picked": [
+  [
+   "rluwpb2-4",
+   "rluwpb2-4"
+  ],
+  [
+   "rluwpb2-0",
+   "rluwpb2-0"
+  ]
+ ],
+ "opens_with": {
+  "ways": [
+   {
+    "k": "near",
+    "on": true,
+    "says": "As near to even as fits | 6 of 6 clear | 11\u2032 to 16\u2032-2\u2033 apart"
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 6 of 6 clear | 11\u2032-6\u00bd\u2033 to 16\u2032-1\u2033 apart"
+   },
+   {
+    "k": "asked",
+    "on": false,
+    "says": "Evenly spaced | 4 of 6 clear, up to 2\u2032-8\u215d\u2033 in the way | 13\u2032-5\u215c\u2033 apart"
+   }
+  ],
+  "cap": "Up to 7 fit clear",
+  "n": "6",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 6
+ },
+ "offered": {
+  "ways": [
+   {
+    "k": "even",
+    "on": false,
+    "says": "Evenly spaced, all clear | 4 of 4 clear | 18\u2032-11\u215c\u2033 apart",
+    "left_in": [
+     162.6,
+     390,
+     617.4,
+     844.8
+    ]
+   },
+   {
+    "k": "near",
+    "on": true,
+    "says": "As near to even as fits | 4 of 4 clear | 10\u2032-4\u2033 to 34\u2032-2\u2033 apart",
+    "left_in": [
+     42,
+     270,
+     680.0,
+     804
+    ]
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 4 of 4 clear | 13\u2032-2\u2033 to 31\u2032-1\u2033 apart",
+    "left_in": [
+     23.0,
+     396,
+     680.0,
+     838.0
+    ]
+   },
+   {
+    "k": "asked",
+    "on": false,
+    "says": "Evenly spaced | 1 of 4 clear, up to 3\u2032 in the way | Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.",
+    "left_in": [
+     23.0,
+     396,
+     680.0,
+     838.0
+    ]
+   }
+  ],
+  "cap": "Up to 7 fit clear",
+  "n": "4",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 4
+ },
+ "ms_a_step": 21,
+ "cancelled": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true,
+  "preview_gone": true
+ },
+ "chose": {
+  "k": "near",
+  "on": true,
+  "says": "As near to even as fits | 4 of 4 clear | 10\u2032-4\u2033 to 34\u2032-2\u2033 apart"
+ },
+ "while_choosing": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true
+ },
+ "asked": "",
+ "after": {
+  "openings": [
+   {
+    "id": "rluwpb2-0",
+    "left_in": 42,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-1",
+    "left_in": 270,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-4",
+    "left_in": 680.0,
+    "width_in": 84,
+    "door": {
+     "width": 6.666667,
+     "head": 86,
+     "swing": -1
+    }
+   },
+   {
+    "id": "rluwpb2-5",
+    "left_in": 804,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "steps": [
+   [
+    11,
+    11
+   ]
+  ],
+  "errors": []
+ },
+ "entrances_same": true,
+ "entrances_went_in": {
+  "rluwpb2-4": 0.0
+ },
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "opens_again_with": {
+  "ways": [
+   {
+    "k": "even",
+    "on": true,
+    "says": "Evenly spaced, all clear | 4 of 4 clear | 18\u2032-11\u215c\u2033 apart"
+   },
+   {
+    "k": "near",
+    "on": false,
+    "says": "As near to even as fits | 4 of 4 clear | 10\u2032-4\u2033 to 34\u2032-2\u2033 apart"
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 4 of 4 clear | 13\u2032-2\u2033 to 31\u2032-1\u2033 apart"
+   },
+   {
+    "k": "asked",
+    "on": false,
+    "says": "Evenly spaced | 1 of 4 clear, up to 3\u2032 in the way | Not changed: it is not clear which opening an entrance should go to. Move the entrance or take its door out first."
+   }
+  ],
+  "cap": "Up to 7 fit clear",
+  "n": "4",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 4
+ },
+ "next_edit": {
+  "openings": 3,
+  "want": 3,
+  "undone": true
+ },
+ "reopened_is_after": true,
+ "ifc_window": {
+  "after-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n4 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n4 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "errors": [],
+ "blocked": []
+}

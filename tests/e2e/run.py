@@ -2486,6 +2486,53 @@ def el29(app):
     return len(q) == 3 and 'take away an opening' in q[0] and 'Nothing has changed yet' in q[0] and same and l1 and l2 and n1 == len(W) - 1 and u and r and len(q2) == 3 and 'an opening' in q2[0] and s2 and quiet == [[]] * 4 and n4 == len(W) and all((b1, b2, b3, b4)), f'{q}; {len(W)} openings, done anyway {n1}, undo {u}, redo {r}; deleting a column: {q2[:1]}; not asked: opening, wall, row deleted, a column slightly thicker: {quiet}', shot
 
 
+def places(app, n=None):      # opens the places for the picked opening, and how many
+    if not app.p.query_selector('#evNum'): app.p.click('#evRep'); app.p.wait_for_timeout(200)
+    if n: app.p.fill('#evNum', str(n)); app.p.press('#evNum', 'Enter'); app.p.wait_for_timeout(200)
+    return {b.get_attribute('data-w'): b.inner_text() for b in app.p.query_selector_all('[data-w]')}
+def by_faces(L, piers, half=2.5, end=1.0):      # by hand: the spaces between the faces of the columns, and between the end walls
+    e = [end] + [v for x in sorted(piers) for v in (x - half, x + half)] + [L - end]; return list(zip(e[::2], e[1::2]))
+def in_clear(W, free): return [any(o['s'] >= a - 1e-4 and o['s'] + o['width'] <= b + 1e-4 for a, b in free) for o in W]
+
+
+@test('EL30', 'Repeat a tall arch in five steps where columns on two levels stand in the way', 'Every place offered says truly how many are clear on both levels; cancelled, nothing is written; confirmed, all are cut on both levels and stay so')
+def el30(app):
+    P1, P2 = [30, 62, 98, 130, 165], [82]; pier = lambda i, x: {'t': 'addWall', 'id': i, 'x1': x - 2.5, 'y1': 59.4, 'x2': x + 2.5, 'y2': 59.4, 'thick': 30, 'carry': False}
+    two(app, hall() + [pier(f'c{i}', x) for i, x in enumerate(P1)]); app.ev("(__rg.switchLevel(__rg.project.levelOrder[1]), 0)"); app.p.wait_for_timeout(200); app.ev(f"(__rg.commit({json.dumps(pier('up', P2[0]))}), __rg.switchLevel('unit-1'), 0)"); app.p.wait_for_timeout(200)
+    elev(app, 15, 60); talltwo(app); L = 30 / .1524; w = wins(app)[0]['width']; free = by_faces(L, P1 + P2); most = sum(int((b - a + 1e-9) // w) for a, b in free); level1 = sum(int((b - a + 1e-9) // w) for a, b in by_faces(L, P1))
+    doc = lambda: app.ev('JSON.stringify(__rg.project)'); t0, f0 = whole(app), doc(); C = places(app, most); cap = app.p.inner_text('#evCap'); true = []
+    for k, say in C.items():
+        app.p.click(f'[data-w={k}]'); app.p.wait_for_timeout(200); W = app.ev("Object.values(__rg.preview.s.wins).sort((a, b) => a.s - b.s)"); true.append(f'{sum(in_clear(W, free))} of {most} clear' in say and len(W) == most)
+    quiet = whole(app) == t0 and doc() == f0; app.key('Escape'); app.p.wait_for_timeout(200); quiet = quiet and whole(app) == t0 and doc() == f0 and not app.ev('!!__rg.preview') and not app.p.query_selector('#evNum')
+    places(app, most); app.p.click('[data-w=near]'); shot = app.shot('EL30_places'); app.p.click('#evUse'); app.p.wait_for_timeout(300); W = wins(app); t1 = whole(app); clear = all(in_clear(W, free)) and len(W) == most; cut = app.ev("__rg.A.wins.filter(w => w.valid).length"); above = len(ups(app))
+    app.p.click('#evX'); app.key('Escape'); app.key('Meta+z'); app.p.wait_for_timeout(200); u = whole(app) == t0; app.key('Meta+Shift+z'); app.p.wait_for_timeout(1200); r = whole(app) == t1; app.p.reload(); app.p.wait_for_timeout(1500); kept = whole(app) == t1
+    return level1 > most and f'Up to {most} fit' in cap and 'Level 2' in cap and len(C) > 1 and all(true) and quiet and clear and cut == most and above == most and u and r and kept, f'by hand {most} fit through both levels ({level1} on Level 1 alone), it says "{cap}"; cards {C}, true {true}; kept {len(W)}, cut {cut} and {above} above; cancel writes nothing {quiet}; undo {u}, redo {r}, reopened {kept}', shot
+
+
+@test('EL31', 'Repeat an opening along part of a wall, more than fit, and the evenly spaced one that runs into columns', 'The two handles say how far; too many is told with what would fit; a conflict is drawn and told, and still yours to keep')
+def el31(app):
+    P = [40, 70, 100, 130, 160]; with_piers(app, P); L = app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)"); w = wins(app)[0]['width']; free = by_faces(L, P); t0 = whole(app); places(app)
+    b = evc(app); k = b['width'] / 2; hit = lambda i: app.p.input_value(i)
+    app.p.fill('#evFrom', '6.4m'); app.p.press('#evFrom', 'Enter'); app.p.wait_for_timeout(150); app.p.fill('#evTo', '20m'); app.p.press('#evTo', 'Enter'); app.p.wait_for_timeout(200); lo, hi = 6.4 / .1524, 20 / .1524
+    # the right handle, by the mouse, to the end of the wall: it is found where the drawing says it is
+    h = app.ev("(() => { const c = document.querySelector('#evC'); return JSON.parse(c.dataset.ends || 'null'); })()"); evdrag(app, (b['x'] + h[1][0], b['y'] + h[1][1]), (b['x'] + h[1][0] + 90, b['y'] + h[1][1])); far = hit('#evTo'); app.p.fill('#evTo', '20m'); app.p.press('#evTo', 'Enter'); app.p.wait_for_timeout(200)
+    part = [(max(a, lo), min(c, hi)) for a, c in free if min(c, hi) > max(a, lo)]; most = sum(int((c - a + 1e-6) // w) for a, c in part); C = places(app, most + 1); cap = app.p.inner_text('#evCap'); many = 'narrow' in C and f'{most + 1} of {most + 1} clear' in C['narrow']
+    app.p.click('[data-w=narrow]'); app.p.wait_for_timeout(150); app.p.click('#evUse'); app.p.wait_for_timeout(250); W = wins(app); thin = len(W) == most + 1 and all(in_clear(W, part)) and all(o['width'] < w for o in W); app.key('Meta+z'); app.p.wait_for_timeout(200); u = whole(app) == t0
+    app.p.click('#evWhole') if app.p.query_selector('#evWhole') else None; C2 = places(app, 5); app.p.click('[data-w=asked]'); app.p.wait_for_timeout(200); shot = app.shot('EL31_conflict'); app.p.click('#evUse'); app.p.wait_for_timeout(250); W2 = wins(app); n = sum(in_clear(W2, free)); told = f'{n} of 5 clear' in C2['asked'] and n < 5; even = len({round(q['s'] - p['s'], 4) for p, q in zip(W2, W2[1:])}) == 1
+    return far != '20m' and many and f'Only {most} ' in cap and thin and u and told and even and len(W2) == 5, f'dragged end {far}; {most} fit in the part, "{cap}", {C}; narrower {[round(o["width"], 2) for o in W]} was {w:.2f}, kept {thin}, undo {u}; evenly {C2["asked"]!r}, really clear {n}', shot
+
+
+@test('EL32', 'Chosen places when the wall or a column changes afterwards', 'They stand still in the room; an opening a column comes into is told, not moved; the number can be changed again and an entrance keeps its place')
+def el32(app):
+    P = [40, 70, 100, 130, 160]; with_piers(app, P); app.p.click('#evDoor') if app.p.query_selector('#evDoor') else None; app.p.wait_for_timeout(150); door = next((o for o in wins(app) if o.get('door')), None); places(app, 4); app.p.click('[data-w=near]'); app.p.wait_for_timeout(150); app.p.click('#evUse'); app.p.wait_for_timeout(250); app.p.click('#evX'); app.key('Escape')
+    room = lambda: app.ev("(w => Object.values(__rg.state.wins).sort((a, b) => a.s - b.s).map(o => [o.id, +(w.x1 + (o.s + o.width / 2) * Math.sign(w.x2 - w.x1)).toFixed(4)]))(__rg.state.walls.w)"); r0 = room(); e = next((o for o in wins(app) if o.get('door')), None); keeps = e is not None and e['id'] == (door or {}).get('id') and e['door'] == door['door']
+    def do(op): app.ev(f'(__rg.commit({json.dumps(op)}), 0)'); app.p.wait_for_timeout(250); return app.p.query_selector('#ask') is not None and app.p.is_visible('#ask')
+    a1 = do({'t': 'editWall', 'id': 'w', 'set': {'x1': -30}}); longer = room() == r0; app.key('Meta+z'); app.p.wait_for_timeout(200); same = room() == r0
+    o = wins(app)[1]; m = o['s'] + o['width'] / 2; near = min(range(len(P)), key=lambda i: abs(P[i] - m)); a2 = do({'t': 'editWall', 'id': f'c{near}', 'set': {'x1': m - 2.5, 'x2': m + 2.5}, 'carry': False}); still = room() == r0; bad = app.ev("__rg.A.wins.filter(w => !w.valid).map(w => w.id)"); told = app.ev("__rg.A.counts.geometry"); shot = app.shot('EL32_column'); app.key('Meta+z'); app.p.wait_for_timeout(200)
+    o = wins(app)[0]; app.click(o['s'] + o['width'] / 2, 60); app.key('i'); app.p.wait_for_timeout(300); places(app, 3); app.p.click('[data-w]'); app.p.wait_for_timeout(150); app.p.click('#evUse'); app.p.wait_for_timeout(250); W = wins(app); again = len(W) == 3 and all(in_clear(W, by_faces(app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)"), P)))
+    return keeps and longer and same and still and o['id'] is not None and len(bad) == 1 and told > 0 and not a1 and not a2 and again, f'entrance kept {keeps}; wall longer, they stay {longer}; column into one: they stay {still}, told {bad}, {told} marks; asked {a1} {a2}; 3 of them again {again}', shot
+
+
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')
 def el18(app):
     app.reset([{'t': 'addWall', 'id': 'top', 'x1': 20, 'y1': 20, 'x2': 80, 'y2': 20, 'thick': 8}], scale=12, ox=250, oy=100); out = []

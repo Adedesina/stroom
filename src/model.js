@@ -123,7 +123,10 @@ export function editWall(s, id, set, follow = true, arcs = false) {
 function pinOpenings(s, ids) {
   const list = [...Object.values(s.doors), ...Object.values(s.wins)].filter((o) => ids.includes(o.wall) && o.s != null && s.walls[o.wall]);
   const before = list.filter((o, i) => list.indexOf(o) === i).map((o) => ({ o, p: frame(s.walls[o.wall]).at(o.s + o.width / 2).p }));
+  // a row in chosen places keeps them in the room the same way (rows.js, at)
+  const spots = Object.values(s.rows || {}).filter((r) => r.at && ids.includes(r.wall) && s.walls[r.wall]).map((r) => ({ r, P: r.at.map((m) => frame(s.walls[r.wall]).at(m).p) }));
   return (rode = new Set()) => {      // rode: walls that moved whole, their openings with them
+    for (const { r, P } of spots) { const w = s.walls[r.wall]; if (w && !rode.has(r.wall)) { const F = frame(w); r.at = P.map((p) => Math.round(F.along(p) * 1e6) / 1e6); } }
     for (const { o, p } of before) {
       const w = s.walls[o.wall]; if (!w || rode.has(o.wall)) continue;
       const F = frame(w), sc = F.along(p);

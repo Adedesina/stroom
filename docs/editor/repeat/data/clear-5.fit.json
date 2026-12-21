@@ -1,0 +1,235 @@
+{
+ "name": "clear",
+ "n": 5,
+ "way": "best",
+ "before": {
+  "openings": [
+   {
+    "id": "rfznwyg-0",
+    "left_in": 87.0,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "rfznwyg-1",
+    "left_in": 329.0,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "rfznwyg-2",
+    "left_in": 571.0,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "rfznwyg-3",
+    "left_in": 813.0,
+    "width_in": 60,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "steps": [
+   [
+    6,
+    6
+   ]
+  ]
+ },
+ "picked": [
+  [
+   "rfznwyg-0",
+   "rfznwyg-0"
+  ],
+  [
+   "rfznwyg-0",
+   "rfznwyg-0"
+  ]
+ ],
+ "opens_with": {
+  "ways": [
+   {
+    "k": "asked",
+    "on": true,
+    "says": "Evenly spaced | 4 of 4 clear | 20\u2032-2\u2033 apart"
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 4 of 4 clear | 19\u2032-10\u2033 apart"
+   }
+  ],
+  "cap": "Up to 15 fit clear",
+  "n": "4",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 4
+ },
+ "offered": {
+  "ways": [
+   {
+    "k": "asked",
+    "on": true,
+    "says": "Evenly spaced | 5 of 5 clear | 16\u2032-1\u215d\u2033 apart",
+    "left_in": [
+     62.8,
+     256.4,
+     450,
+     643.6,
+     837.2
+    ],
+    "measured": [
+     5,
+     0.0
+    ],
+    "card_true": true
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 5 of 5 clear | 15\u2032-10\u215c\u2033 apart",
+    "left_in": [
+     69.2,
+     259.6,
+     450,
+     640.4,
+     830.8
+    ],
+    "measured": [
+     5,
+     0.0
+    ],
+    "card_true": true
+   }
+  ],
+  "cap": "Up to 15 fit clear",
+  "n": "5",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 5
+ },
+ "ms_a_step": 19,
+ "cancelled": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true,
+  "preview_gone": true
+ },
+ "chose": {
+  "k": "asked",
+  "on": true,
+  "says": "Evenly spaced | 5 of 5 clear | 16\u2032-1\u215d\u2033 apart"
+ },
+ "while_choosing": {
+  "plan_same": true,
+  "document_same": true,
+  "storage_same": true
+ },
+ "asked": "",
+ "after": {
+  "openings": [
+   {
+    "id": "rfznwyg-0",
+    "left_in": 62.8,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "rfznwyg-1",
+    "left_in": 256.4,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "rfznwyg-2",
+    "left_in": 450,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "rfznwyg-3",
+    "left_in": 643.6,
+    "width_in": 60,
+    "door": null
+   },
+   {
+    "id": "rfznwyg-4",
+    "left_in": 837.2,
+    "width_in": 60,
+    "door": null
+   }
+  ],
+  "cut": {
+   "L1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "overlap_in": [
+   0.0,
+   0.0,
+   0,
+   0.0,
+   0.0
+  ],
+  "steps": [
+   [
+    7,
+    7
+   ]
+  ],
+  "errors": []
+ },
+ "entrances_same": true,
+ "entrances_went_in": {},
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "opens_again_with": {
+  "ways": [
+   {
+    "k": "asked",
+    "on": true,
+    "says": "Evenly spaced | 5 of 5 clear | 16\u2032-1\u215d\u2033 apart"
+   },
+   {
+    "k": "middle",
+    "on": false,
+    "says": "Centred in the spaces | 5 of 5 clear | 15\u2032-10\u215c\u2033 apart"
+   }
+  ],
+  "cap": "Up to 15 fit clear",
+  "n": "5",
+  "from": "0\u2032",
+  "to": "80\u2032",
+  "trying": 5
+ },
+ "next_edit": {
+  "openings": 4,
+  "want": 4,
+  "undone": true
+ },
+ "reopened_is_after": true,
+ "ifc_window": {
+  "after-L1": "IN THE FILE\n4 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n4 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ },
+ "errors": [],
+ "blocked": []
+}

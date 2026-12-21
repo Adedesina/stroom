@@ -7,6 +7,8 @@
 //   gap    the clear gap to keep (cells), when gap is locked
 //   between  so many in each clear space between the columns and walls that stand there (openings.js, bays), instead of one even spacing.
 //          A space too narrow for them is left empty. n, ends, lock and gap then say nothing
+//   at     [middle, ...]: chosen places, cells from the wall's start, first to last, instead of a rule. They stay where they are in the room when the wall or a
+//          column changes (model.js, pinOpenings); what then runs into something is told, not moved. ends, lock, gap and between then say nothing
 //   place  { index: [x, y, s, column before, column after, which one in the space] }, between only: where each one stands, so that it keeps its number (and what is its own) when a column comes or goes
 //   nums   the number of each opening along the wall, first to last, even spacing only. Not set: 0, 1, 2 ... (as in every file before 2026-12-20)
 //   names  { index: id }: an opening that was there before the row and became part of it keeps its own id. The others are row id-index
@@ -23,6 +25,7 @@ export const fitShape = (shape, w0, w1) => (shape?.k === 'arch' && Math.abs(shap
 
 // Where everything goes on a wall L cells long: { n, width, gap, end, at } or { clash: { why, need, have } }, lengths in cells
 export function solveRow(r, L, spaces = []) {
+  if (r.at) return { n: r.at.length, width: r.width, at: r.at.map((m) => m - r.width / 2 - r.a) };
   if (r.between) {
     const at = [], key = []; let empty = 0; for (const [a, b, p, n] of spaces) { const q = arrange({ length: b - a, width: r.width, n: r.between }); if (q) { at.push(...q.at.map((x) => a + x - r.a)); key.push(...q.at.map((_, i) => [p, n, i])); } else empty++; }
     return at.length ? { n: at.length, width: r.width, at, key, empty } : { clash: { why: 'between', need: r.width * r.between, have: Math.max(0, ...spaces.map(([a, b]) => b - a)) } };
@@ -114,7 +117,7 @@ function slots(s, r) {
 // always was. An entrance goes to the nearest opening there too; where that is not one clear answer it keeps its number, and the edit is asked about (upset)
 export function rearranged(s, id, set) {
   const r = s.rows[id], to = { ...r, ...set }; for (const k in set) if (set[k] === null) delete to[k];
-  const was = slots(s, r), even = !r.between && !to.between;
+  const was = slots(s, r), even = !r.between && !to.between && !r.at && !to.at && set.a == null && set.b == null;      // chosen places, or another stretch of the wall: each entrance to the opening nearest to it
   if (even && !was.some((o) => o.door)) return { set };
   if (even) {
     const a = solveRow(to, frame(s.walls[r.wall]).L); if (!a.clash && was.some((o, k) => o.door && k >= a.n)) return { say: refusal(NONE) };
@@ -125,7 +128,7 @@ export function rearranged(s, id, set) {
     if (r.nums && r.nums.every((v, k) => !k || v > r.nums[k - 1]) && was.every((o) => !o.door || near(o, o.i))) return { set: { ...set, nums: null } };
   }
   const c = carry(s, was, to, even); if (even && c.say) return { set };
-  return c.say ? c : { set: c.clash ? set : { ...set, ...told(to, c) } };
+  return c.say ? c : { set: c.clash ? set : { ...set, ...(r.nums && !told(to, c).nums ? { nums: null } : {}), ...told(to, c) } };
 }
 // One opening on its own becomes a row: it keeps its id and its door. { row } or { say }
 export function rowFrom(s, o, row) {
