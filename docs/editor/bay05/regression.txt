@@ -1,0 +1,54 @@
+Browser suite, network outside this computer blocked: 148 PASS / 150
+FAIL TF04 Load a large lot
+     error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+--
+FAIL TF05 Click corners while looking at a whole 20 acre lot
+     error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+
+Unit pages:
+tests.html PASS 45 FAIL 0
+tests-walls.html PASS 164 FAIL 0
+tests-site.html PASS 47 FAIL 0
+
+App code unchanged since 86896a6 (BAY-04): src/ diff empty, so the BAY-02/03/04 benchmarks, which read only src/, cannot change; the suite above includes their tests EL19, EL20, EL21.
+
+== hotel-piers
+1 before {"engine_cut_L1": [true, true, true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.8, 2.0, 0.0, 0.0, 0.0, 0.8, 4.0, 0.8, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[120, 120], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true, true, true], "all_clear": false, "engine_all_cut": true}
+2 tried {'openings': [['rzn5rx0-6', 10.0, 124.0], ['rzn5rx0-7', 176.5, 124.0], ['rzn5rx0-8', 502.0, 124.0], ['rzn5rx0-9', 667.0, 124.0], ['rzn5rx0-10', 829.0, 124.0], ['rzn5rx0-11', 994.0, 124.0], ['rzn5rx0-12', 1159.0, 124.0], ['rzn5rx0-13', 1321.0, 124.0], ['rzn5rx0-14', 1486.0, 124.0]], 'engine_cut_L1': [True, True, True, True, True, True, True, True, True], 'real_overlap_in': [-0.0, 0.5, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0], 'doors_in_openings': 0}
+2b one between each two columns, kept {"engine_cut_L1": [true, true, true, true, true, true, true, true, true], "real_overlap_in": [-0.0, 0.5, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 0, "steps": [[121, 121], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true, true], "all_clear": false, "engine_all_cut": true}
+3 row let go {"engine_cut_L1": [true, true, true, true, true, true, true, true, true], "real_overlap_in": [-0.0, 0.5, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 0, "steps": [[122, 122], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true, true], "all_clear": false, "engine_all_cut": true}
+4 count set: rzn5rx0-12 {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [-0.0, 0.5, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 0, "steps": [[123, 123], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": false, "engine_all_cut": true}
+5 after {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-9", "rzn5rx0-9", true], ["in:rzn5rx0-10", "rzn5rx0-10", true]], "geometry_marks": 0, "steps": [[131, 131], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+6 undo all {"engine_cut_L1": [true, true, true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.8, 2.0, 0.0, 0.0, 0.0, 0.8, 4.0, 0.8, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[120, 120], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true, true, true], "all_clear": false, "engine_all_cut": true}
+7 redo all {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-9", "rzn5rx0-9", true], ["in:rzn5rx0-10", "rzn5rx0-10", true]], "geometry_marks": 0, "steps": [[131, 131], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+8 reopened {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-9", "rzn5rx0-9", true], ["in:rzn5rx0-10", "rzn5rx0-10", true]], "geometry_marks": 0, "steps": [[131, 131], [89, 89]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+done
+== hotel-nopiers
+1 before {"engine_cut_L1": [true, true, true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[102, 102], [71, 71]], "engine_cut_L2": [true, true, true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+3 row let go {"engine_cut_L1": [true, true, true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[103, 103], [71, 71]], "engine_cut_L2": [true, true, true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+4 count set: rzn5rx0-2, rzn5rx0-9 {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[105, 105], [71, 71]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+5 after {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[113, 113], [71, 71]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+6 undo all {"engine_cut_L1": [true, true, true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[102, 102], [71, 71]], "engine_cut_L2": [true, true, true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+7 redo all {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[113, 113], [71, 71]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+8 reopened {"engine_cut_L1": [true, true, true, true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [["in:rzn5rx0-4", "rzn5rx0-4", true], ["in:rzn5rx0-5", "rzn5rx0-5", true]], "geometry_marks": 0, "steps": [[113, 113], [71, 71]], "engine_cut_L2": [true, true, true, true, true, true, true, true], "all_clear": true, "engine_all_cut": true}
+done
+== rooms
+1 before {"engine_cut_L1": [true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 4, "steps": [[6, 6]], "all_clear": true, "engine_all_cut": true}
+3 row let go {"engine_cut_L1": [true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 4, "steps": [[7, 7]], "all_clear": true, "engine_all_cut": true}
+4 count set {"engine_cut_L1": [true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 4, "steps": [[8, 8]], "all_clear": true, "engine_all_cut": true}
+5 after {"engine_cut_L1": [true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 4, "steps": [[13, 13]], "all_clear": true, "engine_all_cut": true}
+6 undo all {"engine_cut_L1": [true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 4, "steps": [[6, 6]], "all_clear": true, "engine_all_cut": true}
+7 redo all {"engine_cut_L1": [true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 4, "steps": [[13, 13]], "all_clear": true, "engine_all_cut": true}
+8 reopened {"engine_cut_L1": [true, true, true, true, true], "real_overlap_in": [0.0, 0.0, 0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 4, "steps": [[13, 13]], "all_clear": true, "engine_all_cut": true}
+done
+== touch
+1 before {"engine_cut_L1": [true, true, true, true], "real_overlap_in": [0.0, 11.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[6, 6]], "all_clear": false, "engine_all_cut": true}
+2 tried {'openings': [['r90ktq8-0', 113.0, 60.0], ['r90ktq8-1', 318.0, 60.0], ['r90ktq8-2', 655.0, 60.0]], 'engine_cut_L1': [True, True, True], 'real_overlap_in': [0.0, 0.0, 0.0], 'doors_in_openings': 0}
+2b one between each two columns, kept {"engine_cut_L1": [true, true, true], "real_overlap_in": [0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[7, 7]], "all_clear": true, "engine_all_cut": true}
+3 row let go {"engine_cut_L1": [true, true, true], "real_overlap_in": [0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[8, 8]], "all_clear": true, "engine_all_cut": true}
+4 count set {"engine_cut_L1": [true, true, true], "real_overlap_in": [0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[8, 8]], "all_clear": true, "engine_all_cut": true}
+5 after {"engine_cut_L1": [true, true, true], "real_overlap_in": [0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[8, 8]], "all_clear": true, "engine_all_cut": true}
+6 undo all {"engine_cut_L1": [true, true, true, true], "real_overlap_in": [0.0, 11.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[6, 6]], "all_clear": false, "engine_all_cut": true}
+7 redo all {"engine_cut_L1": [true, true, true], "real_overlap_in": [0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[8, 8]], "all_clear": true, "engine_all_cut": true}
+8 reopened {"engine_cut_L1": [true, true, true], "real_overlap_in": [0.0, 0.0, 0.0], "doors_in_openings": [], "geometry_marks": 1, "steps": [[8, 8]], "all_clear": true, "engine_all_cut": true}
+done

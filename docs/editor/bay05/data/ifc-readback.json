@@ -1,0 +1,390 @@
+{
+ "hotel-piers": {
+  "hotel-piers-b5-reopened-L1.ifc": {
+   "openings_in_row_wall": 8,
+   "app_openings": 8,
+   "IfcDoor": 12,
+   "IfcWindow": 18,
+   "IfcOpeningElement": 34,
+   "largest_difference_in": 0,
+   "openings": [
+    {
+     "id": "rzn5rx0-6",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 0.0,
+     "app_from_first_in": 0.0
+    },
+    {
+     "id": "rzn5rx0-7",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 166.0,
+     "app_from_first_in": 166.0
+    },
+    {
+     "id": "rzn5rx0-8",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 492.0,
+     "app_from_first_in": 492.0
+    },
+    {
+     "id": "rzn5rx0-9",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 657.0,
+     "app_from_first_in": 657.0
+    },
+    {
+     "id": "rzn5rx0-10",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 819.0,
+     "app_from_first_in": 819.0
+    },
+    {
+     "id": "rzn5rx0-11",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 982.0,
+     "app_from_first_in": 982.0
+    },
+    {
+     "id": "rzn5rx0-13",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 1311.0,
+     "app_from_first_in": 1311.0
+    },
+    {
+     "id": "rzn5rx0-14",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 1476.0,
+     "app_from_first_in": 1476.0
+    }
+   ]
+  },
+  "hotel-piers-b5-reopened-L2.ifc": {
+   "openings_in_row_wall": 8,
+   "app_openings": 8,
+   "IfcDoor": 10,
+   "IfcWindow": 18,
+   "IfcOpeningElement": 32,
+   "largest_difference_in": 0,
+   "openings": [
+    {
+     "id": "rzn5rx0-6",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 0.0,
+     "app_from_first_in": 0.0
+    },
+    {
+     "id": "rzn5rx0-7",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 166.0,
+     "app_from_first_in": 166.0
+    },
+    {
+     "id": "rzn5rx0-8",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 492.0,
+     "app_from_first_in": 492.0
+    },
+    {
+     "id": "rzn5rx0-9",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 657.0,
+     "app_from_first_in": 657.0
+    },
+    {
+     "id": "rzn5rx0-10",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 819.0,
+     "app_from_first_in": 819.0
+    },
+    {
+     "id": "rzn5rx0-11",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 982.0,
+     "app_from_first_in": 982.0
+    },
+    {
+     "id": "rzn5rx0-13",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 1311.0,
+     "app_from_first_in": 1311.0
+    },
+    {
+     "id": "rzn5rx0-14",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 1476.0,
+     "app_from_first_in": 1476.0
+    }
+   ]
+  }
+ },
+ "hotel-nopiers": {
+  "hotel-nopiers-b5-reopened-L1.ifc": {
+   "openings_in_row_wall": 8,
+   "app_openings": 8,
+   "IfcDoor": 12,
+   "IfcWindow": 18,
+   "IfcOpeningElement": 34,
+   "largest_difference_in": 0,
+   "openings": [
+    {
+     "id": "rzn5rx0-0",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 0.0,
+     "app_from_first_in": 0.0
+    },
+    {
+     "id": "rzn5rx0-1",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 162.0,
+     "app_from_first_in": 162.0
+    },
+    {
+     "id": "rzn5rx0-3",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 324.0,
+     "app_from_first_in": 324.0
+    },
+    {
+     "id": "rzn5rx0-4",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 486.0,
+     "app_from_first_in": 486.0
+    },
+    {
+     "id": "rzn5rx0-5",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 648.0,
+     "app_from_first_in": 648.0
+    },
+    {
+     "id": "rzn5rx0-6",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 810.0,
+     "app_from_first_in": 810.0
+    },
+    {
+     "id": "rzn5rx0-7",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 972.0,
+     "app_from_first_in": 972.0
+    },
+    {
+     "id": "rzn5rx0-8",
+     "wall": "w5adrgy",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 1134.0,
+     "app_from_first_in": 1134.0
+    }
+   ]
+  },
+  "hotel-nopiers-b5-reopened-L2.ifc": {
+   "openings_in_row_wall": 8,
+   "app_openings": 8,
+   "IfcDoor": 10,
+   "IfcWindow": 18,
+   "IfcOpeningElement": 32,
+   "largest_difference_in": 0,
+   "openings": [
+    {
+     "id": "rzn5rx0-0",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 0.0,
+     "app_from_first_in": 0.0
+    },
+    {
+     "id": "rzn5rx0-1",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 162.0,
+     "app_from_first_in": 162.0
+    },
+    {
+     "id": "rzn5rx0-3",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 324.0,
+     "app_from_first_in": 324.0
+    },
+    {
+     "id": "rzn5rx0-4",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 486.0,
+     "app_from_first_in": 486.0
+    },
+    {
+     "id": "rzn5rx0-5",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 648.0,
+     "app_from_first_in": 648.0
+    },
+    {
+     "id": "rzn5rx0-6",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 810.0,
+     "app_from_first_in": 810.0
+    },
+    {
+     "id": "rzn5rx0-7",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 972.0,
+     "app_from_first_in": 972.0
+    },
+    {
+     "id": "rzn5rx0-8",
+     "wall": "w3oiziq",
+     "ifc_width_in": 124.0,
+     "app_width_in": 124.0,
+     "ifc_from_first_in": 1134.0,
+     "app_from_first_in": 1134.0
+    }
+   ]
+  }
+ },
+ "rooms": {
+  "rooms-b5-reopened-L1.ifc": {
+   "openings_in_row_wall": 5,
+   "app_openings": 5,
+   "IfcDoor": 0,
+   "IfcWindow": 5,
+   "IfcOpeningElement": 5,
+   "largest_difference_in": 0,
+   "openings": [
+    {
+     "id": "rzpmmo7-0",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 0.0,
+     "app_from_first_in": 0.0
+    },
+    {
+     "id": "rzpmmo7-1",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 160.0,
+     "app_from_first_in": 160.0
+    },
+    {
+     "id": "nbdw79j",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 320.0,
+     "app_from_first_in": 320.0
+    },
+    {
+     "id": "rzpmmo7-2",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 480.0,
+     "app_from_first_in": 480.0
+    },
+    {
+     "id": "rzpmmo7-3",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 640.0,
+     "app_from_first_in": 640.0
+    }
+   ]
+  }
+ },
+ "touch": {
+  "touch-b5-reopened-L1.ifc": {
+   "openings_in_row_wall": 3,
+   "app_openings": 3,
+   "IfcDoor": 0,
+   "IfcWindow": 3,
+   "IfcOpeningElement": 3,
+   "largest_difference_in": 0,
+   "openings": [
+    {
+     "id": "r90ktq8-0",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 0.0,
+     "app_from_first_in": 0.0
+    },
+    {
+     "id": "r90ktq8-1",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 205.0,
+     "app_from_first_in": 205.0
+    },
+    {
+     "id": "r90ktq8-2",
+     "wall": "front",
+     "ifc_width_in": 60.0,
+     "app_width_in": 60.0,
+     "ifc_from_first_in": 542.0,
+     "app_from_first_in": 542.0
+    }
+   ]
+  }
+ }
+}

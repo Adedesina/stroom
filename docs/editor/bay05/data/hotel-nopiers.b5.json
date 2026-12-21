@@ -1,0 +1,902 @@
+{
+ "name": "hotel-nopiers",
+ "mode": "equal",
+ "n": 8,
+ "width_in": 124.000002,
+ "clear_spans_in": [
+  [
+   6.0,
+   483.5
+  ],
+  [
+   488.5,
+   807.5
+  ],
+  [
+   812.5,
+   1131.5
+  ],
+  [
+   1136.5,
+   1614.0
+  ]
+ ],
+ "1 before": {
+  "openings": [
+   [
+    "rzn5rx0-0",
+    13.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-1",
+    176.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-2",
+    340.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-3",
+    503.2,
+    124.0
+   ],
+   [
+    "rzn5rx0-4",
+    666.4,
+    124.0
+   ],
+   [
+    "rzn5rx0-5",
+    829.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-6",
+    992.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-7",
+    1156.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-8",
+    1319.2,
+    124.0
+   ],
+   [
+    "rzn5rx0-9",
+    1482.4,
+    124.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [
+   [
+    "in:rzn5rx0-4",
+    "rzn5rx0-4",
+    true
+   ],
+   [
+    "in:rzn5rx0-5",
+    "rzn5rx0-5",
+    true
+   ]
+  ],
+  "geometry_marks": 0,
+  "steps": [
+   [
+    102,
+    102
+   ],
+   [
+    71,
+    71
+   ]
+  ],
+  "engine_cut_L2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "3 row let go": {
+  "openings": [
+   [
+    "rzn5rx0-0",
+    13.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-1",
+    176.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-2",
+    340.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-3",
+    503.2,
+    124.0
+   ],
+   [
+    "rzn5rx0-4",
+    666.4,
+    124.0
+   ],
+   [
+    "rzn5rx0-5",
+    829.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-6",
+    992.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-7",
+    1156.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-8",
+    1319.2,
+    124.0
+   ],
+   [
+    "rzn5rx0-9",
+    1482.4,
+    124.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [
+   [
+    "in:rzn5rx0-4",
+    "rzn5rx0-4",
+    true
+   ],
+   [
+    "in:rzn5rx0-5",
+    "rzn5rx0-5",
+    true
+   ]
+  ],
+  "geometry_marks": 0,
+  "steps": [
+   [
+    103,
+    103
+   ],
+   [
+    71,
+    71
+   ]
+  ],
+  "engine_cut_L2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "engine_stretches_L1_bare_in": [
+  [
+   6.0,
+   483.5
+  ],
+  [
+   488.5,
+   1131.5
+  ],
+  [
+   1136.5,
+   1614.0
+  ]
+ ],
+ "equal_plan": {
+  "room_in": 16.49998800000003,
+  "pitch_in": 162.000002,
+  "counts_now": [
+   3,
+   4,
+   3
+  ],
+  "counts_wanted": [
+   2,
+   4,
+   2
+  ]
+ },
+ "4 count set: rzn5rx0-2, rzn5rx0-9": {
+  "openings": [
+   [
+    "rzn5rx0-0",
+    13.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-1",
+    176.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-3",
+    503.2,
+    124.0
+   ],
+   [
+    "rzn5rx0-4",
+    666.4,
+    124.0
+   ],
+   [
+    "rzn5rx0-5",
+    829.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-6",
+    992.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-7",
+    1156.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-8",
+    1319.2,
+    124.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [
+   [
+    "in:rzn5rx0-4",
+    "rzn5rx0-4",
+    true
+   ],
+   [
+    "in:rzn5rx0-5",
+    "rzn5rx0-5",
+    true
+   ]
+  ],
+  "geometry_marks": 0,
+  "steps": [
+   [
+    105,
+    105
+   ],
+   [
+    71,
+    71
+   ]
+  ],
+  "engine_cut_L2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "equal_witness": {
+  "room_in": 16.49998800000003,
+  "pitch_in": 162.000002,
+  "left_edges_in": [
+   181.0,
+   343.000002,
+   505.000004,
+   667.000006,
+   829.000008,
+   991.00001,
+   1153.000012,
+   1315.000014
+  ]
+ },
+ "targets_in": {
+  "rzn5rx0-0": 181.0,
+  "rzn5rx0-1": 343.000002,
+  "rzn5rx0-3": 505.000004,
+  "rzn5rx0-4": 667.000006,
+  "rzn5rx0-5": 829.000008,
+  "rzn5rx0-6": 991.00001,
+  "rzn5rx0-7": 1153.000012,
+  "rzn5rx0-8": 1315.000014
+ },
+ "left_as_they_are": [],
+ "moves": [
+  {
+   "id": "rzn5rx0-5",
+   "selected": "rzn5rx0-5",
+   "from_in": 829.6000020000001,
+   "to_in": 829.000008,
+   "typed": "38.6\"",
+   "now_in": 829.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzn5rx0-6",
+   "selected": "rzn5rx0-6",
+   "from_in": 992.799996,
+   "to_in": 991.00001,
+   "typed": "38.0\"",
+   "now_in": 991.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzn5rx0-7",
+   "selected": "rzn5rx0-7",
+   "from_in": 1156.000002,
+   "to_in": 1153.000012,
+   "typed": "16.5\"",
+   "now_in": 1153.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzn5rx0-8",
+   "selected": "rzn5rx0-8",
+   "from_in": 1319.200002,
+   "to_in": 1315.000014,
+   "typed": "38.0\"",
+   "now_in": 1315.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzn5rx0-4",
+   "selected": "rzn5rx0-4",
+   "from_in": 666.400002,
+   "to_in": 667.000006,
+   "typed": "39.8\"",
+   "now_in": 667.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzn5rx0-3",
+   "selected": "rzn5rx0-3",
+   "from_in": 503.20000200000004,
+   "to_in": 505.000004,
+   "typed": "16.5\"",
+   "now_in": 505.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzn5rx0-1",
+   "selected": "rzn5rx0-1",
+   "from_in": 176.800002,
+   "to_in": 343.000002,
+   "typed": "205.4\"",
+   "now_in": 343.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzn5rx0-0",
+   "selected": "rzn5rx0-0",
+   "from_in": 13.599995999999999,
+   "to_in": 181.0,
+   "typed": "175.0\"",
+   "now_in": 181.0,
+   "toast": "Project opened"
+  }
+ ],
+ "5 after": {
+  "openings": [
+   [
+    "rzn5rx0-0",
+    181.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-1",
+    343.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-3",
+    505.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-4",
+    667.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-5",
+    829.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-6",
+    991.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-7",
+    1153.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-8",
+    1315.0,
+    124.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [
+   [
+    "in:rzn5rx0-4",
+    "rzn5rx0-4",
+    true
+   ],
+   [
+    "in:rzn5rx0-5",
+    "rzn5rx0-5",
+    true
+   ]
+  ],
+  "geometry_marks": 0,
+  "steps": [
+   [
+    113,
+    113
+   ],
+   [
+    71,
+    71
+   ]
+  ],
+  "engine_cut_L2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "cancel": {
+  "graph_unchanged": true,
+  "steps_unchanged": true
+ },
+ "steps_added": 11,
+ "undo_all_is_start": true,
+ "6 undo all": {
+  "openings": [
+   [
+    "rzn5rx0-0",
+    13.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-1",
+    176.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-2",
+    340.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-3",
+    503.2,
+    124.0
+   ],
+   [
+    "rzn5rx0-4",
+    666.4,
+    124.0
+   ],
+   [
+    "rzn5rx0-5",
+    829.6,
+    124.0
+   ],
+   [
+    "rzn5rx0-6",
+    992.8,
+    124.0
+   ],
+   [
+    "rzn5rx0-7",
+    1156.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-8",
+    1319.2,
+    124.0
+   ],
+   [
+    "rzn5rx0-9",
+    1482.4,
+    124.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [
+   [
+    "in:rzn5rx0-4",
+    "rzn5rx0-4",
+    true
+   ],
+   [
+    "in:rzn5rx0-5",
+    "rzn5rx0-5",
+    true
+   ]
+  ],
+  "geometry_marks": 0,
+  "steps": [
+   [
+    102,
+    102
+   ],
+   [
+    71,
+    71
+   ]
+  ],
+  "engine_cut_L2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "redo_all_is_after": true,
+ "7 redo all": {
+  "openings": [
+   [
+    "rzn5rx0-0",
+    181.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-1",
+    343.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-3",
+    505.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-4",
+    667.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-5",
+    829.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-6",
+    991.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-7",
+    1153.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-8",
+    1315.0,
+    124.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [
+   [
+    "in:rzn5rx0-4",
+    "rzn5rx0-4",
+    true
+   ],
+   [
+    "in:rzn5rx0-5",
+    "rzn5rx0-5",
+    true
+   ]
+  ],
+  "geometry_marks": 0,
+  "steps": [
+   [
+    113,
+    113
+   ],
+   [
+    71,
+    71
+   ]
+  ],
+  "engine_cut_L2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "8 reopened": {
+  "openings": [
+   [
+    "rzn5rx0-0",
+    181.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-1",
+    343.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-3",
+    505.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-4",
+    667.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-5",
+    829.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-6",
+    991.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-7",
+    1153.0,
+    124.0
+   ],
+   [
+    "rzn5rx0-8",
+    1315.0,
+    124.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [
+   [
+    "in:rzn5rx0-4",
+    "rzn5rx0-4",
+    true
+   ],
+   [
+    "in:rzn5rx0-5",
+    "rzn5rx0-5",
+    true
+   ]
+  ],
+  "geometry_marks": 0,
+  "steps": [
+   [
+    113,
+    113
+   ],
+   [
+    71,
+    71
+   ]
+  ],
+  "engine_cut_L2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "reopened_is_after": true,
+ "errors": [],
+ "blocked": []
+}

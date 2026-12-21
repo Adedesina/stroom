@@ -1,0 +1,413 @@
+{
+ "name": "touch",
+ "mode": "chosen",
+ "n": 3,
+ "width_in": 60,
+ "clear_spans_in": [
+  [
+   4.0,
+   282.0
+  ],
+  [
+   318.0,
+   378.0
+  ],
+  [
+   414.0,
+   956.0
+  ]
+ ],
+ "1 before": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    87.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    329.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    571.0,
+    60.0
+   ],
+   [
+    "r90ktq8-3",
+    813.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   11.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    6,
+    6
+   ]
+  ],
+  "all_clear": false,
+  "engine_all_cut": true
+ },
+ "one_between_offered": true,
+ "2 one between each two columns, tried": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    113.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    318.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    655.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": 0
+ },
+ "2 tried, then Esc: nothing kept": true,
+ "entrances_before": [],
+ "2b one between each two columns, kept": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    113.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    318.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    655.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    7,
+    7
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "3 row let go": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    113.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    318.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    655.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "engine_stretches_L1_bare_in": [
+  [
+   4.0,
+   282.0
+  ],
+  [
+   318.0,
+   378.0
+  ],
+  [
+   414.0,
+   956.0
+  ]
+ ],
+ "4 count set": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    113.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    318.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    655.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "targets_in": {
+  "r90ktq8-0": 112.0,
+  "r90ktq8-1": 318.0,
+  "r90ktq8-2": 654.0
+ },
+ "left_as_they_are": [
+  "r90ktq8-0",
+  "r90ktq8-1",
+  "r90ktq8-2"
+ ],
+ "5 after": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    113.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    318.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    655.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "cancel": {
+  "graph_unchanged": true,
+  "steps_unchanged": true
+ },
+ "steps_added": 2,
+ "undo_all_is_start": true,
+ "6 undo all": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    87.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    329.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    571.0,
+    60.0
+   ],
+   [
+    "r90ktq8-3",
+    813.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   11.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    6,
+    6
+   ]
+  ],
+  "all_clear": false,
+  "engine_all_cut": true
+ },
+ "redo_all_is_after": true,
+ "7 redo all": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    113.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    318.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    655.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "8 reopened": {
+  "openings": [
+   [
+    "r90ktq8-0",
+    113.0,
+    60.0
+   ],
+   [
+    "r90ktq8-1",
+    318.0,
+    60.0
+   ],
+   [
+    "r90ktq8-2",
+    655.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 1,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "reopened_is_after": true,
+ "errors": [],
+ "blocked": []
+}

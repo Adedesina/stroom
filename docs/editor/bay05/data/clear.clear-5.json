@@ -1,0 +1,136 @@
+{
+ "width_in": 60,
+ "n": 5,
+ "levels_used": [
+  1
+ ],
+ "wall_from_in": 0.0,
+ "wall_to_in": 960.0,
+ "obstacles": [
+  {
+   "what": "left",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": -0.6666666666666666,
+   "to": 0.6666666666666666,
+   "from_in": -4.0,
+   "to_in": 4.0
+  },
+  {
+   "what": "right",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": 159.33333333333334,
+   "to": 160.66666666666666,
+   "from_in": 956.0,
+   "to_in": 964.0
+  }
+ ],
+ "bays": [
+  {
+   "from_in": 4.0,
+   "to_in": 956.0,
+   "clear_in": 952.0000000000001,
+   "fits": true,
+   "slack_in": 892.0000000000001,
+   "left_edge_range_in": [
+    4.0,
+    896.0
+   ],
+   "max_in_it": 15,
+   "bounded_by": [
+    [
+     "left (L1)"
+    ],
+    [
+     "right (L1)"
+    ]
+   ]
+  }
+ ],
+ "max_one_per_bay": 1,
+ "max_any_spacing": 15,
+ "equal": {
+  "grid_in": [
+   0.25,
+   0.05
+  ],
+  "least_worst_overlap_in": 0.0,
+  "at": {
+   "first_left_edge_in": 4.0,
+   "pitch_in": 60.0
+  },
+  "lower_bound_in": 0.0,
+  "proven_impossible": false,
+  "feasible_pitches": 3261,
+  "example": {
+   "pitch_in": 141.49999999999537,
+   "first_left_edge_in": 4.0
+  },
+  "pitch_range_in": [
+   60.0,
+   222.99999999999073
+  ],
+  "arches_at_best": [
+   {
+    "from_in": 4.0,
+    "to_in": 64.0,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 64.0,
+    "to_in": 123.99999999999999,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 124.0,
+    "to_in": 184.0,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 184.0,
+    "to_in": 244.00000000000003,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 244.0,
+    "to_in": 304.0,
+    "overlap_in": 0.0
+   }
+  ]
+ },
+ "chosen": null,
+ "stroom_row_now": {
+  "n": 4,
+  "arches": [
+   {
+    "from_in": 87.0,
+    "to_in": 147.0,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 328.999998,
+    "to_in": 388.99999800000006,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 571.000002,
+    "to_in": 631.000002,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 813.0,
+    "to_in": 873.0,
+    "overlap_in": 0.0
+   }
+  ],
+  "engine_cut": [
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

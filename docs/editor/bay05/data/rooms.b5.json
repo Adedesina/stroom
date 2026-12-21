@@ -1,0 +1,484 @@
+{
+ "name": "rooms",
+ "mode": "equal",
+ "n": 5,
+ "width_in": 60,
+ "clear_spans_in": [
+  [
+   4.0,
+   236.0
+  ],
+  [
+   244.0,
+   476.0
+  ],
+  [
+   484.0,
+   716.0
+  ],
+  [
+   724.0,
+   956.0
+  ]
+ ],
+ "1 before": {
+  "openings": [
+   [
+    "rzpmmo7-0",
+    87.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-1",
+    329.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-2",
+    571.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-3",
+    813.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 4,
+  "steps": [
+   [
+    6,
+    6
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "3 row let go": {
+  "openings": [
+   [
+    "rzpmmo7-0",
+    87.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-1",
+    329.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-2",
+    571.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-3",
+    813.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 4,
+  "steps": [
+   [
+    7,
+    7
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "engine_stretches_L1_bare_in": [
+  [
+   4.0,
+   236.0
+  ],
+  [
+   244.0,
+   476.0
+  ],
+  [
+   484.0,
+   716.0
+  ],
+  [
+   724.0,
+   956.0
+  ]
+ ],
+ "equal_plan": {
+  "room_in": 6.0,
+  "pitch_in": 160.0,
+  "counts_now": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "counts_wanted": [
+   1,
+   2,
+   1,
+   1
+  ]
+ },
+ "4 count set": {
+  "openings": [
+   [
+    "rzpmmo7-0",
+    87.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-1",
+    329.0,
+    60.0
+   ],
+   [
+    "nbdw79j",
+    413.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-2",
+    571.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-3",
+    813.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 4,
+  "steps": [
+   [
+    8,
+    8
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "equal_witness": {
+  "room_in": 6.0,
+  "pitch_in": 160.0,
+  "left_edges_in": [
+   90.0,
+   250.0,
+   410.0,
+   570.0,
+   730.0
+  ]
+ },
+ "targets_in": {
+  "rzpmmo7-0": 90.0,
+  "rzpmmo7-1": 250.0,
+  "nbdw79j": 410.0,
+  "rzpmmo7-2": 570.0,
+  "rzpmmo7-3": 730.0
+ },
+ "left_as_they_are": [],
+ "moves": [
+  {
+   "id": "rzpmmo7-1",
+   "selected": "rzpmmo7-1",
+   "from_in": 328.999998,
+   "to_in": 250.0,
+   "typed": "6.0\"",
+   "now_in": 250.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "nbdw79j",
+   "selected": "nbdw79j",
+   "from_in": 412.999998,
+   "to_in": 410.0,
+   "typed": "100.0\"",
+   "now_in": 410.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzpmmo7-2",
+   "selected": "rzpmmo7-2",
+   "from_in": 571.000002,
+   "to_in": 570.0,
+   "typed": "86.0\"",
+   "now_in": 570.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzpmmo7-3",
+   "selected": "rzpmmo7-3",
+   "from_in": 813.0,
+   "to_in": 730.0,
+   "typed": "6.0\"",
+   "now_in": 730.0,
+   "toast": "Project opened"
+  },
+  {
+   "id": "rzpmmo7-0",
+   "selected": "rzpmmo7-0",
+   "from_in": 87.0,
+   "to_in": 90.0,
+   "typed": "86.0\"",
+   "now_in": 90.0,
+   "toast": "Project opened"
+  }
+ ],
+ "5 after": {
+  "openings": [
+   [
+    "rzpmmo7-0",
+    90.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-1",
+    250.0,
+    60.0
+   ],
+   [
+    "nbdw79j",
+    410.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-2",
+    570.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-3",
+    730.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 4,
+  "steps": [
+   [
+    13,
+    13
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "cancel": {
+  "graph_unchanged": true,
+  "steps_unchanged": true
+ },
+ "steps_added": 7,
+ "undo_all_is_start": true,
+ "6 undo all": {
+  "openings": [
+   [
+    "rzpmmo7-0",
+    87.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-1",
+    329.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-2",
+    571.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-3",
+    813.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 4,
+  "steps": [
+   [
+    6,
+    6
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "redo_all_is_after": true,
+ "7 redo all": {
+  "openings": [
+   [
+    "rzpmmo7-0",
+    90.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-1",
+    250.0,
+    60.0
+   ],
+   [
+    "nbdw79j",
+    410.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-2",
+    570.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-3",
+    730.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 4,
+  "steps": [
+   [
+    13,
+    13
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "8 reopened": {
+  "openings": [
+   [
+    "rzpmmo7-0",
+    90.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-1",
+    250.0,
+    60.0
+   ],
+   [
+    "nbdw79j",
+    410.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-2",
+    570.0,
+    60.0
+   ],
+   [
+    "rzpmmo7-3",
+    730.0,
+    60.0
+   ]
+  ],
+  "engine_cut_L1": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "real_overlap_in": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "doors_in_openings": [],
+  "geometry_marks": 4,
+  "steps": [
+   [
+    13,
+    13
+   ]
+  ],
+  "all_clear": true,
+  "engine_all_cut": true
+ },
+ "reopened_is_after": true,
+ "errors": [],
+ "blocked": []
+}

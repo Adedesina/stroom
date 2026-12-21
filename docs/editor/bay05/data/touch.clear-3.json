@@ -1,0 +1,215 @@
+{
+ "width_in": 60,
+ "n": 3,
+ "levels_used": [
+  1
+ ],
+ "wall_from_in": 0.0,
+ "wall_to_in": 960.0,
+ "obstacles": [
+  {
+   "what": "left",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": -0.6666666666666666,
+   "to": 0.6666666666666666,
+   "from_in": -4.0,
+   "to_in": 4.0
+  },
+  {
+   "what": "right",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": 159.33333333333334,
+   "to": 160.66666666666666,
+   "from_in": 956.0,
+   "to_in": 964.0
+  },
+  {
+   "what": "pierA",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 36,
+   "from": 47.0,
+   "to": 53.0,
+   "from_in": 282.0,
+   "to_in": 318.0
+  },
+  {
+   "what": "pierB",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 36,
+   "from": 63.0,
+   "to": 69.0,
+   "from_in": 378.0,
+   "to_in": 414.0
+  }
+ ],
+ "bays": [
+  {
+   "from_in": 4.0,
+   "to_in": 282.0,
+   "clear_in": 278.0,
+   "fits": true,
+   "slack_in": 218.0,
+   "left_edge_range_in": [
+    4.0,
+    222.0
+   ],
+   "max_in_it": 4,
+   "bounded_by": [
+    [
+     "left (L1)"
+    ],
+    [
+     "pierA (L1)"
+    ]
+   ]
+  },
+  {
+   "from_in": 318.0,
+   "to_in": 378.0,
+   "clear_in": 60.0,
+   "fits": true,
+   "slack_in": 0.0,
+   "left_edge_range_in": [
+    318.0,
+    318.0
+   ],
+   "max_in_it": 1,
+   "bounded_by": [
+    [
+     "pierA (L1)"
+    ],
+    [
+     "pierB (L1)"
+    ]
+   ]
+  },
+  {
+   "from_in": 414.0,
+   "to_in": 956.0,
+   "clear_in": 542.0,
+   "fits": true,
+   "slack_in": 482.00000000000006,
+   "left_edge_range_in": [
+    414.0,
+    896.0
+   ],
+   "max_in_it": 9,
+   "bounded_by": [
+    [
+     "pierB (L1)"
+    ],
+    [
+     "right (L1)"
+    ]
+   ]
+  }
+ ],
+ "max_one_per_bay": 3,
+ "max_any_spacing": 14,
+ "equal": {
+  "grid_in": [
+   0.25,
+   0.05
+  ],
+  "least_worst_overlap_in": 0.0,
+  "at": {
+   "first_left_edge_in": 4.0,
+   "pitch_in": 60.0
+  },
+  "lower_bound_in": 0.0,
+  "proven_impossible": false,
+  "feasible_pitches": 7721,
+  "example": {
+   "pitch_in": 252.99999999998903,
+   "first_left_edge_in": 65.0
+  },
+  "pitch_range_in": [
+   60.0,
+   445.99999999997806
+  ],
+  "arches_at_best": [
+   {
+    "from_in": 4.0,
+    "to_in": 64.0,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 64.0,
+    "to_in": 123.99999999999999,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 124.0,
+    "to_in": 184.0,
+    "overlap_in": 0.0
+   }
+  ]
+ },
+ "chosen": {
+  "choices": 1,
+  "most_even": {
+   "bays": [
+    1,
+    2,
+    3
+   ],
+   "pitch_spread_in": 132.0,
+   "left_edges_in": [
+    113.0,
+    318.0,
+    655.0
+   ],
+   "left_edge_ranges_in": [
+    [
+     4.0,
+     222.0
+    ],
+    [
+     318.0,
+     318.0
+    ],
+    [
+     414.0,
+     896.0
+    ]
+   ]
+  }
+ },
+ "stroom_row_now": {
+  "n": 4,
+  "arches": [
+   {
+    "from_in": 87.0,
+    "to_in": 147.0,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 328.999998,
+    "to_in": 388.99999800000006,
+    "overlap_in": 11.0
+   },
+   {
+    "from_in": 571.000002,
+    "to_in": 631.000002,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 813.0,
+    "to_in": 873.0,
+    "overlap_in": 0.0
+   }
+  ],
+  "engine_cut": [
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "opening": "r90ktq8-1",
+ "tries": [
+  {
+   "typed": "60\"",
+   "width_in": 60,
+   "from_in": 318,
+   "to_in": 378,
+   "real_overlap_in": 0,
+   "engine_cut": true,
+   "geometry_marks": 1,
+   "marks": [
+    "Hall: no door to the outside yet"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "60.25\"",
+   "width_in": 60.25,
+   "from_in": 317.875,
+   "to_in": 378.125,
+   "real_overlap_in": 0.25,
+   "engine_cut": true,
+   "geometry_marks": 1,
+   "marks": [
+    "Hall: no door to the outside yet"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "61\"",
+   "width_in": 61.0,
+   "from_in": 317.5,
+   "to_in": 378.5,
+   "real_overlap_in": 1.0,
+   "engine_cut": true,
+   "geometry_marks": 1,
+   "marks": [
+    "Hall: no door to the outside yet"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "66\"",
+   "width_in": 66,
+   "from_in": 315.0,
+   "to_in": 381.0,
+   "real_overlap_in": 6.0,
+   "engine_cut": true,
+   "geometry_marks": 1,
+   "marks": [
+    "Hall: no door to the outside yet"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "84\"",
+   "width_in": 84,
+   "from_in": 306,
+   "to_in": 390,
+   "real_overlap_in": 24.0,
+   "engine_cut": true,
+   "geometry_marks": 1,
+   "marks": [
+    "Hall: no door to the outside yet"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "95\"",
+   "width_in": 95.0,
+   "from_in": 300.5,
+   "to_in": 395.5,
+   "real_overlap_in": 35.0,
+   "engine_cut": true,
+   "geometry_marks": 1,
+   "marks": [
+    "Hall: no door to the outside yet"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "96\"",
+   "width_in": 96,
+   "from_in": 300,
+   "to_in": 396,
+   "real_overlap_in": 36.0,
+   "engine_cut": true,
+   "geometry_marks": 1,
+   "marks": [
+    "Hall: no door to the outside yet"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "97\"",
+   "width_in": 97.0,
+   "from_in": 299.5,
+   "to_in": 396.5,
+   "real_overlap_in": 37.0,
+   "engine_cut": false,
+   "geometry_marks": 2,
+   "marks": [
+    "Hall: no door to the outside yet",
+    "A window runs across a wall or past the end of its own: it is not cut"
+   ],
+   "toast": "Project opened"
+  },
+  {
+   "typed": "108\"",
+   "width_in": 108,
+   "from_in": 294,
+   "to_in": 402,
+   "real_overlap_in": 48.0,
+   "engine_cut": false,
+   "geometry_marks": 2,
+   "marks": [
+    "Hall: no door to the outside yet",
+    "A window runs across a wall or past the end of its own: it is not cut"
+   ],
+   "toast": "Project opened"
+  }
+ ],
+ "back_to_start": true,
+ "errors": [],
+ "blocked": []
+}

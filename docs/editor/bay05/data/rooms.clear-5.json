@@ -1,0 +1,226 @@
+{
+ "width_in": 60,
+ "n": 5,
+ "levels_used": [
+  1
+ ],
+ "wall_from_in": 0.0,
+ "wall_to_in": 960.0,
+ "obstacles": [
+  {
+   "what": "left",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": -0.6666666666666666,
+   "to": 0.6666666666666666,
+   "from_in": -4.0,
+   "to_in": 4.0
+  },
+  {
+   "what": "right",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": 159.33333333333334,
+   "to": 160.66666666666666,
+   "from_in": 956.0,
+   "to_in": 964.0
+  },
+  {
+   "what": "cross40",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": 39.333333333333336,
+   "to": 40.666666666666664,
+   "from_in": 236.0,
+   "to_in": 244.0
+  },
+  {
+   "what": "cross80",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": 79.33333333333333,
+   "to": 80.66666666666667,
+   "from_in": 476.0,
+   "to_in": 484.0
+  },
+  {
+   "what": "cross120",
+   "kind": "wall",
+   "level": 1,
+   "thick_in": 8,
+   "from": 119.33333333333333,
+   "to": 120.66666666666667,
+   "from_in": 716.0,
+   "to_in": 724.0
+  }
+ ],
+ "bays": [
+  {
+   "from_in": 4.0,
+   "to_in": 236.0,
+   "clear_in": 232.00000000000003,
+   "fits": true,
+   "slack_in": 172.00000000000003,
+   "left_edge_range_in": [
+    4.0,
+    176.0
+   ],
+   "max_in_it": 3,
+   "bounded_by": [
+    [
+     "left (L1)"
+    ],
+    [
+     "cross40 (L1)"
+    ]
+   ]
+  },
+  {
+   "from_in": 244.0,
+   "to_in": 476.0,
+   "clear_in": 232.0,
+   "fits": true,
+   "slack_in": 172.0,
+   "left_edge_range_in": [
+    244.0,
+    416.0
+   ],
+   "max_in_it": 3,
+   "bounded_by": [
+    [
+     "cross40 (L1)"
+    ],
+    [
+     "cross80 (L1)"
+    ]
+   ]
+  },
+  {
+   "from_in": 484.0,
+   "to_in": 716.0,
+   "clear_in": 231.99999999999994,
+   "fits": true,
+   "slack_in": 171.99999999999994,
+   "left_edge_range_in": [
+    484.0,
+    656.0
+   ],
+   "max_in_it": 3,
+   "bounded_by": [
+    [
+     "cross80 (L1)"
+    ],
+    [
+     "cross120 (L1)"
+    ]
+   ]
+  },
+  {
+   "from_in": 724.0,
+   "to_in": 956.0,
+   "clear_in": 232.00000000000003,
+   "fits": true,
+   "slack_in": 172.00000000000003,
+   "left_edge_range_in": [
+    724.0,
+    896.0
+   ],
+   "max_in_it": 3,
+   "bounded_by": [
+    [
+     "cross120 (L1)"
+    ],
+    [
+     "right (L1)"
+    ]
+   ]
+  }
+ ],
+ "max_one_per_bay": 4,
+ "max_any_spacing": 12,
+ "equal": {
+  "grid_in": [
+   0.25,
+   0.05
+  ],
+  "least_worst_overlap_in": 0.0,
+  "at": {
+   "first_left_edge_in": 39.75,
+   "pitch_in": 68.09999999999954
+  },
+  "lower_bound_in": 0.0,
+  "proven_impossible": false,
+  "feasible_pitches": 1413,
+  "example": {
+   "pitch_in": 119.99999999999659,
+   "first_left_edge_in": 4.0
+  },
+  "pitch_range_in": [
+   67.99999999999955,
+   171.99999999999363
+  ],
+  "arches_at_best": [
+   {
+    "from_in": 39.75,
+    "to_in": 99.75,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 107.84999999999954,
+    "to_in": 167.84999999999954,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 175.94999999999908,
+    "to_in": 235.94999999999908,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 244.04999999999862,
+    "to_in": 304.0499999999986,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 312.14999999999816,
+    "to_in": 372.14999999999816,
+    "overlap_in": 0.0
+   }
+  ]
+ },
+ "chosen": null,
+ "stroom_row_now": {
+  "n": 4,
+  "arches": [
+   {
+    "from_in": 87.0,
+    "to_in": 147.0,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 328.999998,
+    "to_in": 388.99999800000006,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 571.000002,
+    "to_in": 631.000002,
+    "overlap_in": 0.0
+   },
+   {
+    "from_in": 813.0,
+    "to_in": 873.0,
+    "overlap_in": 0.0
+   }
+  ],
+  "engine_cut": [
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}
