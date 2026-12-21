@@ -1,0 +1,339 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "w6clxb7": {
+        "id": "w6clxb7",
+        "x1": 20,
+        "y1": 60,
+        "x2": -100,
+        "y2": 60
+      },
+      "wc86w1c": {
+        "id": "wc86w1c",
+        "x1": 20,
+        "y1": 60,
+        "x2": 20,
+        "y2": 20
+      },
+      "wowppuf": {
+        "id": "wowppuf",
+        "x1": -100,
+        "y1": 60,
+        "x2": -100,
+        "y2": 20
+      },
+      "wvjwv94": {
+        "id": "wvjwv94",
+        "x1": -100,
+        "y1": 20,
+        "x2": 20,
+        "y2": 20
+      }
+    },
+    "doors": {},
+    "wins": {
+      "nde27ai": {
+        "id": "nde27ai",
+        "wall": "w6clxb7",
+        "s": 108.083334,
+        "width": 10,
+        "sill": 30,
+        "head": 90,
+        "glaze": "curved"
+      },
+      "nwkytaf": {
+        "id": "nwkytaf",
+        "wall": "w6clxb7",
+        "s": 5.750001,
+        "width": 8,
+        "sill": 36,
+        "head": 84,
+        "glaze": "curved"
+      },
+      "nepe3mt": {
+        "id": "nepe3mt",
+        "wall": "w6clxb7",
+        "s": 69.416666,
+        "width": 9,
+        "sill": 0,
+        "head": 92,
+        "glaze": "curved",
+        "door": {
+          "width": 6,
+          "head": 82,
+          "swing": 1
+        }
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 20,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "w6clxb7",
+            "x1": 20,
+            "y1": 60,
+            "x2": -100,
+            "y2": 60
+          },
+          {
+            "t": "addWall",
+            "id": "wc86w1c",
+            "x1": 20,
+            "y1": 60,
+            "x2": 20,
+            "y2": 20
+          },
+          {
+            "t": "addWall",
+            "id": "wowppuf",
+            "x1": -100,
+            "y1": 60,
+            "x2": -100,
+            "y2": 20
+          },
+          {
+            "t": "addWall",
+            "id": "wvjwv94",
+            "x1": -100,
+            "y1": 20,
+            "x2": 20,
+            "y2": 20
+          },
+          {
+            "t": "addWin",
+            "id": "nde27ai",
+            "wall": "w6clxb7",
+            "glaze": "curved",
+            "s": 111.5,
+            "width": 3.166667,
+            "sill": 0,
+            "head": 47,
+            "label": "Drew an opening"
+          },
+          {
+            "t": "setWin",
+            "id": "nde27ai",
+            "set": {
+              "width": 10,
+              "s": 108.083334
+            },
+            "label": "Typed a width"
+          },
+          {
+            "t": "setWin",
+            "id": "nde27ai",
+            "set": {
+              "head": 90
+            },
+            "label": "Typed a height"
+          },
+          {
+            "t": "setWin",
+            "id": "nde27ai",
+            "set": {
+              "sill": 30
+            },
+            "label": "Typed a sill"
+          },
+          {
+            "t": "addWin",
+            "id": "nwkytaf",
+            "wall": "w6clxb7",
+            "glaze": "curved",
+            "s": 8.166667,
+            "width": 3.166667,
+            "sill": 0,
+            "head": 47,
+            "label": "Drew an opening"
+          },
+          {
+            "t": "setWin",
+            "id": "nwkytaf",
+            "set": {
+              "width": 8,
+              "s": 5.750001
+            },
+            "label": "Typed a width"
+          },
+          {
+            "t": "setWin",
+            "id": "nwkytaf",
+            "set": {
+              "head": 84
+            },
+            "label": "Typed a height"
+          },
+          {
+            "t": "setWin",
+            "id": "nwkytaf",
+            "set": {
+              "sill": 36
+            },
+            "label": "Typed a sill"
+          },
+          {
+            "t": "addWin",
+            "id": "nepe3mt",
+            "wall": "w6clxb7",
+            "glaze": "curved",
+            "s": 72.333333,
+            "width": 3.166667,
+            "sill": 0,
+            "head": 47,
+            "label": "Drew an opening"
+          },
+          {
+            "t": "setWin",
+            "id": "nepe3mt",
+            "set": {
+              "width": 9,
+              "s": 69.416666
+            },
+            "label": "Typed a width"
+          },
+          {
+            "t": "setWin",
+            "id": "nepe3mt",
+            "set": {
+              "head": 92
+            },
+            "label": "Typed a height"
+          },
+          {
+            "t": "setWin",
+            "id": "nepe3mt",
+            "set": {
+              "sill": 0
+            },
+            "label": "Typed a sill"
+          },
+          {
+            "t": "setWin",
+            "id": "nepe3mt",
+            "set": {
+              "door": {
+                "width": 8.333333,
+                "head": 92,
+                "swing": -1
+              }
+            },
+            "label": "Made an entrance"
+          },
+          {
+            "t": "setWin",
+            "id": "nepe3mt",
+            "set": {
+              "door": {
+                "width": 6,
+                "head": 92,
+                "swing": -1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "setWin",
+            "id": "nepe3mt",
+            "set": {
+              "door": {
+                "width": 6,
+                "head": 82,
+                "swing": -1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "setWin",
+            "id": "nepe3mt",
+            "set": {
+              "door": {
+                "width": 6,
+                "head": 82,
+                "swing": 1
+              }
+            },
+            "label": "Turned a door"
+          }
+        ],
+        "created": 1797838279231,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      }
+    },
+    "levelOrder": [
+      "unit-1"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    }
+  }
+}

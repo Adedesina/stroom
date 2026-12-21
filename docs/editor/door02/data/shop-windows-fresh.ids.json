@@ -1,0 +1,1133 @@
+{
+ "name": "shop",
+ "what": "windows",
+ "steps": [
+  {
+   "step": "start",
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 52.313,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 233.438,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 414.563,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 3,
+     "left_in": 595.688,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 4,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "names": {
+      "0": "nr75ec3"
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "shop-0.ifc"
+  },
+  {
+   "step": "rmdnxc1-3 changed by itself",
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 52.313,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 233.438,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 414.563,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 3,
+     "left_in": 607.688,
+     "width_in": 48,
+     "sill": 36,
+     "head": 96,
+     "door": null,
+     "own": {
+      "width": 8,
+      "sill": 36
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 4,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "names": {
+      "0": "nr75ec3"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "a chair grouped with rmdnxc1-3",
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 52.313,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 233.438,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 414.563,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 3,
+     "left_in": 607.688,
+     "width_in": 48,
+     "sill": 36,
+     "head": 96,
+     "door": null,
+     "own": {
+      "width": 8,
+      "sill": 36
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gqr2e1w": [
+     "rmdnxc1-3",
+     "fsqkx82"
+    ]
+   },
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 4,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "names": {
+      "0": "nr75ec3"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     }
+    }
+   },
+   "sel": [
+    "rmdnxc1-3",
+    "fsqkx82"
+   ],
+   "doors": [],
+   "marks": [],
+   "ifc": "shop-2.ifc"
+  },
+  {
+   "step": "3 in the row",
+   "cards": [
+    "Evenly spaced | 3 of 3 clear | 20\u2032-1\u00bd\u2033 apart",
+    "Centred in the spaces | 3 of 3 clear | 21\u2032-1\u2033 to 21\u2032-5\u215c\u2033 apart"
+   ],
+   "preview": [
+    [
+     "rmdnxc1-1",
+     82.5
+    ],
+    [
+     "nr75ec3",
+     324
+    ],
+    [
+     "rmdnxc1-2",
+     565.5
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 82.5,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 324,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 565.5,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gqr2e1w": [
+     "rmdnxc1-3",
+     "fsqkx82"
+    ]
+   },
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "names": {
+      "0": "nr75ec3"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "true undo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 52.313,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 233.438,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 414.563,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 3,
+     "left_in": 607.688,
+     "width_in": 48,
+     "sill": 36,
+     "head": 96,
+     "door": null,
+     "own": {
+      "width": 8,
+      "sill": 36
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gqr2e1w": [
+     "rmdnxc1-3",
+     "fsqkx82"
+    ]
+   },
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 4,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "names": {
+      "0": "nr75ec3"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "true redo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 82.5,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 324,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 565.5,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gqr2e1w": [
+     "rmdnxc1-3",
+     "fsqkx82"
+    ]
+   },
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "names": {
+      "0": "nr75ec3"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "4 again, from another one",
+   "cards": [
+    "Evenly spaced | 4 of 4 clear | 15\u2032-1\u215b\u2033 apart",
+    "Centred in the spaces | 4 of 4 clear | 14\u2032-3\u215d\u2033 to 17\u2032-6\u215b\u2033 apart"
+   ],
+   "preview": [
+    [
+     "rmdnxc1-1",
+     52.313
+    ],
+    [
+     "nr75ec3",
+     233.438
+    ],
+    [
+     "rmdnxc1-2",
+     414.563
+    ],
+    [
+     "n1qarov",
+     595.688
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "exact": true,
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 52.313,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 233.438,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 414.563,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n1qarov",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 4,
+     "left_in": 595.688,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gqr2e1w": [
+     "rmdnxc1-3",
+     "fsqkx82"
+    ]
+   },
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 4,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      4
+     ],
+     "names": {
+      "0": "nr75ec3",
+      "4": "n1qarov"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "shop-6.ifc"
+  },
+  {
+   "step": "undone",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 82.5,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 324,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 565.5,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gqr2e1w": [
+     "rmdnxc1-3",
+     "fsqkx82"
+    ]
+   },
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "names": {
+      "0": "nr75ec3"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "5 in the row, from another one",
+   "cards": [
+    "Evenly spaced, all clear | 5 of 5 clear | 11\u2032-8\u215b\u2033 apart",
+    "As near to even as fits | 5 of 5 clear | 10\u2032-1\u2033 to 14\u2032-0\u00be\u2033 apart",
+    "Centred in the spaces | 5 of 5 clear | 10\u2032-8\u00be\u2033 to 15\u2032-8\u00be\u2033 apart",
+    "Evenly spaced | 4 of 5 clear, up to 1\u2032-11\u215e\u2033 in the way | 12\u2032-0\u215e\u2033 apart"
+   ],
+   "preview": [
+    [
+     "rmdnxc1-1",
+     62.88
+    ],
+    [
+     "ng61uaj",
+     203
+    ],
+    [
+     "nr75ec3",
+     343.12
+    ],
+    [
+     "nh83chp",
+     483.24
+    ],
+    [
+     "rmdnxc1-2",
+     623.36
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 1,
+     "left_in": 62.88,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": null,
+     "n": null,
+     "left_in": 155,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "door": [
+      38,
+      84,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ng61uaj",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 6,
+     "left_in": 203,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 0,
+     "left_in": 343.12,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nh83chp",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 7,
+     "left_in": 483.24,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "n": 2,
+     "left_in": 623.36,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gqr2e1w": [
+     "rmdnxc1-3",
+     "fsqkx82"
+    ]
+   },
+   "rows": {
+    "rmdnxc1": {
+     "id": "rmdnxc1",
+     "wall": "w7hacnz",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 5,
+     "width": 12,
+     "ends": "half",
+     "sill": 24,
+     "head": 96,
+     "glaze": "curved",
+     "nums": [
+      1,
+      6,
+      0,
+      7,
+      2
+     ],
+     "names": {
+      "0": "nr75ec3",
+      "6": "ng61uaj",
+      "7": "nh83chp"
+     },
+     "own": {
+      "3": {
+       "width": 8,
+       "sill": 36
+      }
+     },
+     "at": [
+      16.48,
+      39.833333,
+      63.186666,
+      86.54,
+      109.893333
+     ]
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "shop-8.ifc"
+  }
+ ],
+ "row": "rmdnxc1",
+ "edited": "rmdnxc1-3",
+ "chair": "fsqkx82",
+ "errors": [],
+ "back_to_4_the_chair_takes": [
+  "fsqkx82"
+ ],
+ "after_regrow_the_chair_takes": [
+  "fsqkx82"
+ ]
+}

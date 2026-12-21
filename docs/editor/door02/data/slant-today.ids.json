@@ -1,0 +1,2309 @@
+{
+ "name": "slant",
+ "what": "run",
+ "steps": [
+  {
+   "step": "start",
+   "open": [
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": null,
+     "n": null,
+     "left_in": 182,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {},
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "slant-0.ifc"
+  },
+  {
+   "step": "repeated to 3",
+   "cards": [
+    "Evenly spaced | 3 of 3 clear | 16\u2032-8\u2033 apart | 3 entrances",
+    "As near to even as fits | 3 of 3 clear | 10\u2032-10\u2033 to 22\u2032-6\u2033 apart | 3 entrances"
+   ],
+   "preview": [
+    [
+     "recc5ev-1",
+     52
+    ],
+    [
+     "n21atc7",
+     252
+    ],
+    [
+     "recc5ev-2",
+     452
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": -0.0,
+     "b": -0.0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "n21atc7"
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "the middle one changed by itself",
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": -0.0,
+     "b": -0.0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "2 tried and cancelled",
+   "cards": [
+    "Evenly spaced | 2 of 2 clear | 25\u2032 apart | 2 entrances, 1 would go",
+    "As near to even as fits | 2 of 2 clear | 33\u2032-4\u2033 apart | 2 entrances, 1 would go"
+   ],
+   "preview": [
+    [
+     "recc5ev-1",
+     102
+    ],
+    [
+     "n21atc7",
+     402
+    ]
+   ],
+   "cancel_exact": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": -0.0,
+     "b": -0.0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "a chair grouped with recc5ev-2",
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": -0.0,
+     "b": -0.0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [
+    "recc5ev-2",
+    "fegon8o"
+   ],
+   "doors": [],
+   "marks": [],
+   "ifc": "slant-4.ifc"
+  },
+  {
+   "step": "2 in the row",
+   "cards": [
+    "Evenly spaced | 2 of 2 clear | 25\u2032 apart | 2 entrances, 1 would go",
+    "As near to even as fits | 2 of 2 clear | 33\u2032-4\u2033 apart | 2 entrances, 1 would go"
+   ],
+   "preview": [
+    [
+     "recc5ev-1",
+     102
+    ],
+    [
+     "n21atc7",
+     402
+    ]
+   ],
+   "asked": "This would take away an entrance: the row would have 2 of them, and put an entrance in another opening, 12\u2032-6\u2033 along the wall. Nothing has changed yet. | Leave it as it was | Do it anyway",
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 102,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 402,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": -0.0,
+     "b": -0.0,
+     "n": 2,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "true undo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": -0.0,
+     "b": -0.0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "true redo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 102,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 402,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": -0.0,
+     "b": -0.0,
+     "n": 2,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "slant-7.ifc"
+  },
+  {
+   "step": "saved and opened again; the chair clicked",
+   "exact": true,
+   "takes_along": [
+    "fegon8o"
+   ],
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 102,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 402,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 2,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [
+    "fegon8o"
+   ],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "3 tried from n21atc7 and cancelled",
+   "cards": [
+    "Evenly spaced | 3 of 3 clear | 16\u2032-8\u2033 apart | 3 entrances",
+    "As near to even as fits | 3 of 3 clear | 12\u2032-6\u2033 apart | 3 entrances"
+   ],
+   "preview": [
+    [
+     "recc5ev-1",
+     52
+    ],
+    [
+     "recc5ev-2",
+     252
+    ],
+    [
+     "n21atc7",
+     452
+    ]
+   ],
+   "cancel_exact": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 102,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 402,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 2,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "3 again, from recc5ev-1",
+   "cards": [
+    "Evenly spaced | 3 of 3 clear | 16\u2032-8\u2033 apart | 3 entrances",
+    "As near to even as fits | 3 of 3 clear | 12\u2032-6\u2033 apart | 3 entrances"
+   ],
+   "preview": [
+    [
+     "recc5ev-1",
+     52
+    ],
+    [
+     "recc5ev-2",
+     252
+    ],
+    [
+     "n21atc7",
+     452
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [
+    "Armchair blocks a door swing"
+   ],
+   "ifc": "slant-10.ifc"
+  },
+  {
+   "step": "the chair clicked, L pressed",
+   "locked": [
+    "recc5ev-2"
+   ],
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": true,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [
+    "recc5ev-2",
+    "fegon8o"
+   ],
+   "doors": [],
+   "marks": [
+    "Armchair blocks a door swing"
+   ]
+  },
+  {
+   "step": "the chair clicked, Delete pressed",
+   "asked": null,
+   "deleted": [
+    "recc5ev-2"
+   ],
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      },
+      "2": {
+       "gone": true
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "undone",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [
+    "Armchair blocks a door swing"
+   ]
+  },
+  {
+   "step": "back to 2 by undo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 102,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 402,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 2,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "back to the first 3 by undo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "forward to the last 3 by redo",
+   "exact": true,
+   "presses": 2,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [
+    "Armchair blocks a door swing"
+   ]
+  },
+  {
+   "step": "recc5ev-2 turned by itself, saved, opened again",
+   "exact": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 10,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 3,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      },
+      "2": {
+       "door": {
+        "width": 10,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [
+    "Armchair blocks a door swing"
+   ],
+   "ifc": "slant-17.ifc"
+  },
+  {
+   "step": "4 in the row",
+   "cards": [
+    "Evenly spaced | 4 of 4 clear | 12\u2032-6\u2033 apart | 4 entrances",
+    "As near to even as fits | 4 of 4 clear | 10\u2032-5\u2033 to 12\u2032-6\u2033 apart | 4 entrances"
+   ],
+   "preview": [
+    [
+     "recc5ev-1",
+     27
+    ],
+    [
+     "recc5ev-3",
+     177
+    ],
+    [
+     "recc5ev-2",
+     327
+    ],
+    [
+     "n21atc7",
+     477
+    ]
+   ],
+   "asked": "This would put an entrance in another opening, 6\u2032-3\u2033 along the wall. Nothing has changed yet. | Leave it as it was | Do it anyway",
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 27,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-3",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 3,
+     "left_in": 177,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 327,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 10,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 477,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 4,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      },
+      "2": {
+       "door": {
+        "width": 10,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "saved, opened again",
+   "exact": true,
+   "open": [
+    {
+     "id": "recc5ev-1",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 1,
+     "left_in": 27,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-3",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 3,
+     "left_in": 177,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      -1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "recc5ev-2",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 2,
+     "left_in": 327,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      60,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 10,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "recc5ev",
+     "n": 0,
+     "left_in": 477,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "door": [
+      32,
+      48,
+      1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 48,
+       "swing": 1
+      }
+     },
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gpv3p1a": [
+     "recc5ev-2",
+     "fegon8o"
+    ]
+   },
+   "rows": {
+    "recc5ev": {
+     "id": "recc5ev",
+     "wall": "wzy56mj",
+     "a": 0,
+     "b": 0,
+     "n": 4,
+     "width": 16,
+     "ends": "half",
+     "sill": 0,
+     "head": 102,
+     "glaze": "curved",
+     "shape": {
+      "k": "arch",
+      "rise": 48
+     },
+     "door": {
+      "width": 10,
+      "head": 48,
+      "swing": -1
+     },
+     "nums": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "names": {
+      "0": "n21atc7"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 48,
+        "swing": 1
+       }
+      },
+      "2": {
+       "door": {
+        "width": 10,
+        "head": 48,
+        "swing": 1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "slant-19.ifc"
+  }
+ ],
+ "e": "n21atc7",
+ "edited": "n21atc7",
+ "removed": "recc5ev-2",
+ "chair": "fegon8o",
+ "errors": [],
+ "after_regrow_the_chair_takes": [
+  "recc5ev-2",
+  "fegon8o"
+ ]
+}

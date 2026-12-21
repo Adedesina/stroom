@@ -1,0 +1,759 @@
+{
+ "slant": [
+  {
+   "step": "start",
+   "ifc": "slant-0.ifc",
+   "holes": [
+    {
+     "tag": "n21atc7",
+     "hole": "3FdQD0DMHIjuUPq7wQek1m",
+     "filled_by": "0SykCcdbTTm8Whc82C$gO6",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 230.0,
+     "app_middle_in": 230.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 1,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "a chair grouped with rmzhihh-2",
+   "ifc": "slant-4.ifc",
+   "holes": [
+    {
+     "tag": "rmzhihh-1",
+     "hole": "2f0dsvuMnKYvSJ1gckKS1D",
+     "filled_by": "3dcZgcGfvIz975YRIfsXjq",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 100.0,
+     "app_middle_in": 100.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n21atc7",
+     "hole": "3FdQD0DMHIjuUPq7wQek1m",
+     "filled_by": "0SykCcdbTTm8Whc82C$gO6",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 300.0,
+     "app_middle_in": 300.0,
+     "id_first_seen_at_in": 230.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "rmzhihh-2",
+     "hole": "2x6F8_6sDSEgA63DwpimKL",
+     "filled_by": "3JFNJAI1bH3vTh4kp6VlB0",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 500.0,
+     "app_middle_in": 500.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "true redo",
+   "ifc": "slant-7.ifc",
+   "holes": [
+    {
+     "tag": "rmzhihh-1",
+     "hole": "2f0dsvuMnKYvSJ1gckKS1D",
+     "filled_by": "3dcZgcGfvIz975YRIfsXjq",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 150.0,
+     "app_middle_in": 150.0,
+     "id_first_seen_at_in": 100.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n21atc7",
+     "hole": "3FdQD0DMHIjuUPq7wQek1m",
+     "filled_by": "0SykCcdbTTm8Whc82C$gO6",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 450.0,
+     "app_middle_in": 450.0,
+     "id_first_seen_at_in": 230.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 2,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "3 again, from rmzhihh-1",
+   "ifc": "slant-10.ifc",
+   "holes": [
+    {
+     "tag": "rmzhihh-1",
+     "hole": "2f0dsvuMnKYvSJ1gckKS1D",
+     "filled_by": "3dcZgcGfvIz975YRIfsXjq",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 100.0,
+     "app_middle_in": 100.0,
+     "id_first_seen_at_in": 100.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nadnte7",
+     "hole": "3dsOaXRMHG9wd26Q_b5ghy",
+     "filled_by": "25hgvUx5HKpvzioKo7T$QC",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 300.0,
+     "app_middle_in": 300.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n21atc7",
+     "hole": "3FdQD0DMHIjuUPq7wQek1m",
+     "filled_by": "0SykCcdbTTm8Whc82C$gO6",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 500.0,
+     "app_middle_in": 500.0,
+     "id_first_seen_at_in": 230.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "nadnte7 turned by itself, saved, opened again",
+   "ifc": "slant-17.ifc",
+   "holes": [
+    {
+     "tag": "rmzhihh-1",
+     "hole": "2f0dsvuMnKYvSJ1gckKS1D",
+     "filled_by": "3dcZgcGfvIz975YRIfsXjq",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 100.0,
+     "app_middle_in": 100.0,
+     "id_first_seen_at_in": 100.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nadnte7",
+     "hole": "3dsOaXRMHG9wd26Q_b5ghy",
+     "filled_by": "25hgvUx5HKpvzioKo7T$QC",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 300.0,
+     "app_middle_in": 300.0,
+     "id_first_seen_at_in": 300.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n21atc7",
+     "hole": "3FdQD0DMHIjuUPq7wQek1m",
+     "filled_by": "0SykCcdbTTm8Whc82C$gO6",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 500.0,
+     "app_middle_in": 500.0,
+     "id_first_seen_at_in": 230.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "saved, opened again",
+   "ifc": "slant-19.ifc",
+   "holes": [
+    {
+     "tag": "rmzhihh-1",
+     "hole": "2f0dsvuMnKYvSJ1gckKS1D",
+     "filled_by": "3dcZgcGfvIz975YRIfsXjq",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 75.0,
+     "app_middle_in": 75.0,
+     "id_first_seen_at_in": 100.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nvdkef3",
+     "hole": "0uugYj55TMdOQS9aOUYvNY",
+     "filled_by": "0cBbRBhO9N5PycVxGEtwrr",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 225.0,
+     "app_middle_in": 225.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nadnte7",
+     "hole": "3dsOaXRMHG9wd26Q_b5ghy",
+     "filled_by": "25hgvUx5HKpvzioKo7T$QC",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 375.0,
+     "app_middle_in": 375.0,
+     "id_first_seen_at_in": 300.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n21atc7",
+     "hole": "3FdQD0DMHIjuUPq7wQek1m",
+     "filled_by": "0SykCcdbTTm8Whc82C$gO6",
+     "host": "2mTwVwgWPHcBP9W7VRpYp3",
+     "middle_in": 525.0,
+     "app_middle_in": 525.0,
+     "id_first_seen_at_in": 230.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 4,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  }
+ ],
+ "back": [
+  {
+   "step": "start",
+   "ifc": "back-0.ifc",
+   "holes": [
+    {
+     "tag": "nwkytaf",
+     "hole": "0vzlhWo7bKLe8is1Rmpz64",
+     "filled_by": "2Ir1qlPojG29ixofZ7GZme",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 58.5,
+     "app_middle_in": 58.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nepe3mt",
+     "hole": "31QKIufa9Q4w5X8Wnh53Hh",
+     "filled_by": "0Mz8mFJmnO4RpYw_wrSB7I",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 443.5,
+     "app_middle_in": 443.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nde27ai",
+     "hole": "1w$xZka1PKJ8$dlBFCwHyD",
+     "filled_by": "2KiKxUJ5HTeRhaqU$gJ7VD",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 678.5,
+     "app_middle_in": 678.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 1,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "a chair grouped with r0xsfq8-2",
+   "ifc": "back-4.ifc",
+   "holes": [
+    {
+     "tag": "nwkytaf",
+     "hole": "0vzlhWo7bKLe8is1Rmpz64",
+     "filled_by": "2Ir1qlPojG29ixofZ7GZme",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 58.5,
+     "app_middle_in": 58.5,
+     "id_first_seen_at_in": 58.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r0xsfq8-1",
+     "hole": "2R3cWlP5rRvPlHHJqyTbGT",
+     "filled_by": "0ICxiq8jjKQeBZszU5j_Rp",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 118.5,
+     "app_middle_in": 118.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nepe3mt",
+     "hole": "31QKIufa9Q4w5X8Wnh53Hh",
+     "filled_by": "0Mz8mFJmnO4RpYw_wrSB7I",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 360.0,
+     "app_middle_in": 360.0,
+     "id_first_seen_at_in": 443.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r0xsfq8-2",
+     "hole": "2HWWib4dDICu5SPe24Lyr0",
+     "filled_by": "1$d$8bLcfSow797V5ev4lf",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 601.5,
+     "app_middle_in": 601.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nde27ai",
+     "hole": "1w$xZka1PKJ8$dlBFCwHyD",
+     "filled_by": "2KiKxUJ5HTeRhaqU$gJ7VD",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 678.5,
+     "app_middle_in": 678.5,
+     "id_first_seen_at_in": 678.5,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "true redo",
+   "ifc": "back-7.ifc",
+   "holes": [
+    {
+     "tag": "nwkytaf",
+     "hole": "0vzlhWo7bKLe8is1Rmpz64",
+     "filled_by": "2Ir1qlPojG29ixofZ7GZme",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 58.5,
+     "app_middle_in": 58.5,
+     "id_first_seen_at_in": 58.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r0xsfq8-1",
+     "hole": "2R3cWlP5rRvPlHHJqyTbGT",
+     "filled_by": "0ICxiq8jjKQeBZszU5j_Rp",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 178.87,
+     "app_middle_in": 178.88,
+     "id_first_seen_at_in": 118.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nepe3mt",
+     "hole": "31QKIufa9Q4w5X8Wnh53Hh",
+     "filled_by": "0Mz8mFJmnO4RpYw_wrSB7I",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 541.12,
+     "app_middle_in": 541.12,
+     "id_first_seen_at_in": 443.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nde27ai",
+     "hole": "1w$xZka1PKJ8$dlBFCwHyD",
+     "filled_by": "2KiKxUJ5HTeRhaqU$gJ7VD",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 678.5,
+     "app_middle_in": 678.5,
+     "id_first_seen_at_in": 678.5,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 2,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "3 again, from r0xsfq8-1",
+   "ifc": "back-10.ifc",
+   "holes": [
+    {
+     "tag": "nwkytaf",
+     "hole": "0vzlhWo7bKLe8is1Rmpz64",
+     "filled_by": "2Ir1qlPojG29ixofZ7GZme",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 58.5,
+     "app_middle_in": 58.5,
+     "id_first_seen_at_in": 58.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r0xsfq8-1",
+     "hole": "2R3cWlP5rRvPlHHJqyTbGT",
+     "filled_by": "0ICxiq8jjKQeBZszU5j_Rp",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 118.5,
+     "app_middle_in": 118.5,
+     "id_first_seen_at_in": 118.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "ne40e2e",
+     "hole": "0lZ98mDkPPTAEdnLhPgrvb",
+     "filled_by": "2BeEEHRVjIeRkzynEPQ1Ch",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 360.0,
+     "app_middle_in": 360.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nepe3mt",
+     "hole": "31QKIufa9Q4w5X8Wnh53Hh",
+     "filled_by": "0Mz8mFJmnO4RpYw_wrSB7I",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 601.5,
+     "app_middle_in": 601.5,
+     "id_first_seen_at_in": 443.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nde27ai",
+     "hole": "1w$xZka1PKJ8$dlBFCwHyD",
+     "filled_by": "2KiKxUJ5HTeRhaqU$gJ7VD",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 678.5,
+     "app_middle_in": 678.5,
+     "id_first_seen_at_in": 678.5,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "ne40e2e turned by itself, saved, opened again",
+   "ifc": "back-17.ifc",
+   "holes": [
+    {
+     "tag": "nwkytaf",
+     "hole": "0vzlhWo7bKLe8is1Rmpz64",
+     "filled_by": "2Ir1qlPojG29ixofZ7GZme",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 58.5,
+     "app_middle_in": 58.5,
+     "id_first_seen_at_in": 58.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r0xsfq8-1",
+     "hole": "2R3cWlP5rRvPlHHJqyTbGT",
+     "filled_by": "0ICxiq8jjKQeBZszU5j_Rp",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 118.5,
+     "app_middle_in": 118.5,
+     "id_first_seen_at_in": 118.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "ne40e2e",
+     "hole": "0lZ98mDkPPTAEdnLhPgrvb",
+     "filled_by": "2BeEEHRVjIeRkzynEPQ1Ch",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 360.0,
+     "app_middle_in": 360.0,
+     "id_first_seen_at_in": 360.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nepe3mt",
+     "hole": "31QKIufa9Q4w5X8Wnh53Hh",
+     "filled_by": "0Mz8mFJmnO4RpYw_wrSB7I",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 601.5,
+     "app_middle_in": 601.5,
+     "id_first_seen_at_in": 443.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nde27ai",
+     "hole": "1w$xZka1PKJ8$dlBFCwHyD",
+     "filled_by": "2KiKxUJ5HTeRhaqU$gJ7VD",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 678.5,
+     "app_middle_in": 678.5,
+     "id_first_seen_at_in": 678.5,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "saved, opened again",
+   "ifc": "back-19.ifc",
+   "holes": [
+    {
+     "tag": "nwkytaf",
+     "hole": "0vzlhWo7bKLe8is1Rmpz64",
+     "filled_by": "2Ir1qlPojG29ixofZ7GZme",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 58.5,
+     "app_middle_in": 58.5,
+     "id_first_seen_at_in": 58.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r0xsfq8-1",
+     "hole": "2R3cWlP5rRvPlHHJqyTbGT",
+     "filled_by": "0ICxiq8jjKQeBZszU5j_Rp",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 109.5,
+     "app_middle_in": 109.5,
+     "id_first_seen_at_in": 118.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "ne40e2e",
+     "hole": "0lZ98mDkPPTAEdnLhPgrvb",
+     "filled_by": "2BeEEHRVjIeRkzynEPQ1Ch",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 280.17,
+     "app_middle_in": 280.17,
+     "id_first_seen_at_in": 360.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nwaypgs",
+     "hole": "2hKe$wlDXSdAwf5uwuhwVE",
+     "filled_by": "3oLsV954vVfQ5RhvD6GJ4u",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 450.83,
+     "app_middle_in": 450.83,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nepe3mt",
+     "hole": "31QKIufa9Q4w5X8Wnh53Hh",
+     "filled_by": "0Mz8mFJmnO4RpYw_wrSB7I",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 621.5,
+     "app_middle_in": 621.5,
+     "id_first_seen_at_in": 443.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nde27ai",
+     "hole": "1w$xZka1PKJ8$dlBFCwHyD",
+     "filled_by": "2KiKxUJ5HTeRhaqU$gJ7VD",
+     "host": "0VnGar1tXGXR_Qq0__wRw2",
+     "middle_in": 678.5,
+     "app_middle_in": 678.5,
+     "id_first_seen_at_in": 678.5,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 4,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  }
+ ],
+ "block": [
+  {
+   "step": "start",
+   "ifc": "block-0.ifc",
+   "holes": [],
+   "entrances": 1,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "a chair grouped with r3ey8mt-2",
+   "ifc": "block-4.ifc",
+   "holes": [
+    {
+     "tag": "n1qg27m",
+     "hole": "1t5uRpIE1TZOfPKwQjF36r",
+     "filled_by": "3rEBlvdNPVwA85ke2r$Hxk",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 78.5,
+     "app_middle_in": 78.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r3ey8mt-1",
+     "hole": "3Bhg006IHUz9Mtiav44Ng4",
+     "filled_by": "2NJiAOfpjI1vOdQI5LuGg2",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 240.0,
+     "app_middle_in": 240.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r3ey8mt-2",
+     "hole": "0Sq2Z9Na1LTRt2YXP0avBN",
+     "filled_by": "12LTF7xmXPsxUSDGeSQNgn",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 401.5,
+     "app_middle_in": 401.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "true redo",
+   "ifc": "block-7.ifc",
+   "holes": [
+    {
+     "tag": "n1qg27m",
+     "hole": "1t5uRpIE1TZOfPKwQjF36r",
+     "filled_by": "3rEBlvdNPVwA85ke2r$Hxk",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 114.75,
+     "app_middle_in": 114.75,
+     "id_first_seen_at_in": 78.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r3ey8mt-1",
+     "hole": "3Bhg006IHUz9Mtiav44Ng4",
+     "filled_by": "2NJiAOfpjI1vOdQI5LuGg2",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 361.12,
+     "app_middle_in": 361.12,
+     "id_first_seen_at_in": 240.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 2,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "3 again, from n1qg27m",
+   "ifc": "block-10.ifc",
+   "holes": [
+    {
+     "tag": "n1qg27m",
+     "hole": "1t5uRpIE1TZOfPKwQjF36r",
+     "filled_by": "3rEBlvdNPVwA85ke2r$Hxk",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 78.5,
+     "app_middle_in": 78.5,
+     "id_first_seen_at_in": 78.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n5hjh3y",
+     "hole": "3qjPZYYKTUThaqXXIJ8H0D",
+     "filled_by": "1A7aGZnxnGOR0XLjDQjQmQ",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 240.0,
+     "app_middle_in": 240.0,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r3ey8mt-1",
+     "hole": "3Bhg006IHUz9Mtiav44Ng4",
+     "filled_by": "2NJiAOfpjI1vOdQI5LuGg2",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 401.5,
+     "app_middle_in": 401.5,
+     "id_first_seen_at_in": 240.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "n5hjh3y turned by itself, saved, opened again",
+   "ifc": "block-17.ifc",
+   "holes": [
+    {
+     "tag": "n1qg27m",
+     "hole": "1t5uRpIE1TZOfPKwQjF36r",
+     "filled_by": "3rEBlvdNPVwA85ke2r$Hxk",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 78.5,
+     "app_middle_in": 78.5,
+     "id_first_seen_at_in": 78.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n5hjh3y",
+     "hole": "3qjPZYYKTUThaqXXIJ8H0D",
+     "filled_by": "1A7aGZnxnGOR0XLjDQjQmQ",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 240.0,
+     "app_middle_in": 240.0,
+     "id_first_seen_at_in": 240.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r3ey8mt-1",
+     "hole": "3Bhg006IHUz9Mtiav44Ng4",
+     "filled_by": "2NJiAOfpjI1vOdQI5LuGg2",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 401.5,
+     "app_middle_in": 401.5,
+     "id_first_seen_at_in": 240.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 3,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  },
+  {
+   "step": "saved, opened again",
+   "ifc": "block-19.ifc",
+   "holes": [
+    {
+     "tag": "n1qg27m",
+     "hole": "1t5uRpIE1TZOfPKwQjF36r",
+     "filled_by": "3rEBlvdNPVwA85ke2r$Hxk",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 87.0,
+     "app_middle_in": 87.0,
+     "id_first_seen_at_in": 78.5,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "n5hjh3y",
+     "hole": "3qjPZYYKTUThaqXXIJ8H0D",
+     "filled_by": "1A7aGZnxnGOR0XLjDQjQmQ",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 203.25,
+     "app_middle_in": 203.25,
+     "id_first_seen_at_in": 240.0,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "nihr2rk",
+     "hole": "2NB4u1SoDVPAJQoAL9l83F",
+     "filled_by": "3A7dRWLt1VSefAcdnmj2D3",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 319.5,
+     "app_middle_in": 319.5,
+     "id_first_seen_at_in": null,
+     "came_back_after_missing": false
+    },
+    {
+     "tag": "r3ey8mt-1",
+     "hole": "3Bhg006IHUz9Mtiav44Ng4",
+     "filled_by": "2NJiAOfpjI1vOdQI5LuGg2",
+     "host": "32vOf4DfXUX9gavSkJUvSI",
+     "middle_in": 435.75,
+     "app_middle_in": 435.75,
+     "id_first_seen_at_in": 240.0,
+     "came_back_after_missing": false
+    }
+   ],
+   "entrances": 4,
+   "ifc_doors_for_them": 0,
+   "ids_unique": true
+  }
+ ]
+}

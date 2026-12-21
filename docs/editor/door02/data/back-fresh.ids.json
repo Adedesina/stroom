@@ -1,0 +1,2819 @@
+{
+ "name": "back",
+ "what": "run",
+ "steps": [
+  {
+   "step": "start",
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 416.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {},
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "back-0.ifc"
+  },
+  {
+   "step": "repeated to 3",
+   "cards": [
+    "Evenly spaced | 3 of 3 clear | 20\u2032-1\u00bd\u2033 apart | 3 entrances",
+    "As near to even as fits | 3 of 3 clear | 13\u2032-2\u2033 to 27\u2032-1\u2033 apart | 3 entrances",
+    "Centred in the spaces | 3 of 3 clear | 9\u2032-2\u215d\u2033 to 22\u2032-2\u215d\u2033 apart | 3 entrances"
+   ],
+   "preview": [
+    [
+     "r0xsfq8-1",
+     91.5
+    ],
+    [
+     "nepe3mt",
+     333
+    ],
+    [
+     "r0xsfq8-2",
+     574.5
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-2",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 2,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "nepe3mt"
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "the middle one changed by itself",
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-2",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 2,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "2 tried and cancelled",
+   "cards": [
+    "Evenly spaced | 2 of 2 clear | 30\u2032-2\u00bc\u2033 apart | 2 entrances, 1 would go",
+    "As near to even as fits | 2 of 2 clear | 40\u2032-3\u2033 apart | 2 entrances, 1 would go"
+   ],
+   "preview": [
+    [
+     "r0xsfq8-1",
+     151.875
+    ],
+    [
+     "nepe3mt",
+     514.125
+    ]
+   ],
+   "cancel_exact": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-2",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 2,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {},
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "a chair grouped with r0xsfq8-2",
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-2",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 2,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [
+    "r0xsfq8-2",
+    "fgrg8ph"
+   ],
+   "doors": [],
+   "marks": [],
+   "ifc": "back-4.ifc"
+  },
+  {
+   "step": "2 in the row",
+   "cards": [
+    "Evenly spaced | 2 of 2 clear | 30\u2032-2\u00bc\u2033 apart | 2 entrances, 1 would go",
+    "As near to even as fits | 2 of 2 clear | 40\u2032-3\u2033 apart | 2 entrances, 1 would go"
+   ],
+   "preview": [
+    [
+     "r0xsfq8-1",
+     151.875
+    ],
+    [
+     "nepe3mt",
+     514.125
+    ]
+   ],
+   "asked": "This would take away an entrance: the row would have 2 of them, and put an entrance in another opening, 15\u2032-1\u215b\u2033 along the wall. Nothing has changed yet. | Leave it as it was | Do it anyway",
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 151.875,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 514.125,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 2,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "true undo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-2",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 2,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "true redo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 151.875,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 514.125,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 2,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "back-7.ifc"
+  },
+  {
+   "step": "saved and opened again; the chair clicked",
+   "exact": true,
+   "takes_along": [
+    "fgrg8ph"
+   ],
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 151.875,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 514.125,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 2,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [
+    "fgrg8ph"
+   ],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "3 tried from nepe3mt and cancelled",
+   "cards": [
+    "Evenly spaced | 3 of 3 clear | 20\u2032-1\u00bd\u2033 apart | 3 entrances",
+    "As near to even as fits | 3 of 3 clear | 15\u2032-1\u215b\u2033 apart | 3 entrances",
+    "Centred in the spaces | 3 of 3 clear | 14\u2032-7\u215d\u2033 to 15\u2032-6\u215d\u2033 apart | 3 entrances"
+   ],
+   "preview": [
+    [
+     "r0xsfq8-1",
+     91.5
+    ],
+    [
+     "na3ljir",
+     333
+    ],
+    [
+     "nepe3mt",
+     574.5
+    ]
+   ],
+   "cancel_exact": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 151.875,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 514.125,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 2,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "3 again, from r0xsfq8-1",
+   "cards": [
+    "Evenly spaced | 3 of 3 clear | 20\u2032-1\u00bd\u2033 apart | 3 entrances",
+    "As near to even as fits | 3 of 3 clear | 15\u2032-1\u215b\u2033 apart | 3 entrances",
+    "Centred in the spaces | 3 of 3 clear | 14\u2032-7\u215d\u2033 to 15\u2032-6\u215d\u2033 apart | 3 entrances"
+   ],
+   "preview": [
+    [
+     "r0xsfq8-1",
+     91.5
+    ],
+    [
+     "ne40e2e",
+     333
+    ],
+    [
+     "nepe3mt",
+     574.5
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "back-10.ifc"
+  },
+  {
+   "step": "the chair clicked, L pressed",
+   "locked": [],
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [
+    "fgrg8ph"
+   ],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "the chair clicked, Delete pressed",
+   "asked": null,
+   "deleted": [],
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "undone",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "back to 2 by undo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 151.875,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 514.125,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 2,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "back to the first 3 by undo",
+   "exact": true,
+   "presses": 1,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-2",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 2,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      0,
+      2
+     ],
+     "names": {
+      "0": "nepe3mt"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "forward to the last 3 by redo",
+   "exact": true,
+   "presses": 2,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "ne40e2e turned by itself, saved, opened again",
+   "exact": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 91.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 333,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 6,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 574.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 3,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      },
+      "3": {
+       "door": {
+        "width": 6,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     }
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "back-17.ifc"
+  },
+  {
+   "step": "4 in the row",
+   "cards": [
+    "Evenly spaced, all clear | 4 of 4 clear | 14\u2032-2\u215d\u2033 apart | 4 entrances",
+    "As near to even as fits | 4 of 4 clear | 7\u2032-6\u215d\u2033 to 20\u2032-1\u00bd\u2033 apart | 4 entrances",
+    "Centred in the spaces | 4 of 4 clear | 6\u2032-4\u00bc\u2033 to 20\u2032-1\u00bd\u2033 apart | 4 entrances",
+    "Evenly spaced | 2 of 4 clear, up to 1\u2032-9\u00bc\u2033 in the way | 15\u2032-1\u215b\u2033 apart | 4 entrances"
+   ],
+   "preview": [
+    [
+     "r0xsfq8-1",
+     82.5
+    ],
+    [
+     "ne40e2e",
+     253.167
+    ],
+    [
+     "nwaypgs",
+     423.833
+    ],
+    [
+     "nepe3mt",
+     594.5
+    ]
+   ],
+   "asked": null,
+   "kept_is_preview": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 82.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 253.167,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 6,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nwaypgs",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 5,
+     "left_in": 423.833,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 594.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 4,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      5,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e",
+      "5": "nwaypgs"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      },
+      "3": {
+       "door": {
+        "width": 6,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     },
+     "at": [
+      18.250001,
+      46.694445,
+      75.13889,
+      103.583334
+     ]
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": []
+  },
+  {
+   "step": "saved, opened again",
+   "exact": true,
+   "open": [
+    {
+     "id": "nwkytaf",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 34.5,
+     "width_in": 48,
+     "sill": 36,
+     "head": 84,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "r0xsfq8-1",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 1,
+     "left_in": 82.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "ne40e2e",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 3,
+     "left_in": 253.167,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 6,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nwaypgs",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 5,
+     "left_in": 423.833,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      36,
+      82,
+      1
+     ],
+     "own": null,
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nepe3mt",
+     "host": "w6clxb7",
+     "row": "r0xsfq8",
+     "n": 0,
+     "left_in": 594.5,
+     "width_in": 54,
+     "sill": 0,
+     "head": 92,
+     "door": [
+      32,
+      82,
+      -1
+     ],
+     "own": {
+      "door": {
+       "width": 5.333333,
+       "head": 82,
+       "swing": -1
+      }
+     },
+     "lock": false,
+     "cut": true
+    },
+    {
+     "id": "nde27ai",
+     "host": "w6clxb7",
+     "row": null,
+     "n": null,
+     "left_in": 648.5,
+     "width_in": 60,
+     "sill": 30,
+     "head": 90,
+     "door": null,
+     "own": null,
+     "lock": false,
+     "cut": true
+    }
+   ],
+   "groups": {
+    "gj23ps6": [
+     "r0xsfq8-2",
+     "fgrg8ph"
+    ]
+   },
+   "rows": {
+    "r0xsfq8": {
+     "id": "r0xsfq8",
+     "wall": "w6clxb7",
+     "a": -0.375,
+     "b": -0.375,
+     "n": 4,
+     "width": 9,
+     "ends": "half",
+     "sill": 0,
+     "head": 92,
+     "glaze": "curved",
+     "door": {
+      "width": 6,
+      "head": 82,
+      "swing": 1
+     },
+     "nums": [
+      1,
+      3,
+      5,
+      0
+     ],
+     "names": {
+      "0": "nepe3mt",
+      "3": "ne40e2e",
+      "5": "nwaypgs"
+     },
+     "own": {
+      "0": {
+       "door": {
+        "width": 5.333333,
+        "head": 82,
+        "swing": -1
+       }
+      },
+      "3": {
+       "door": {
+        "width": 6,
+        "head": 82,
+        "swing": -1
+       }
+      }
+     },
+     "at": [
+      18.250001,
+      46.694445,
+      75.13889,
+      103.583334
+     ]
+    }
+   },
+   "sel": [],
+   "doors": [],
+   "marks": [],
+   "ifc": "back-19.ifc"
+  }
+ ],
+ "e": "nepe3mt",
+ "edited": "nepe3mt",
+ "removed": "r0xsfq8-2",
+ "chair": "fgrg8ph",
+ "errors": [],
+ "after_regrow_the_chair_takes": [
+  "fgrg8ph"
+ ]
+}
