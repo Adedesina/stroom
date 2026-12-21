@@ -1,0 +1,409 @@
+PASS S05 Disable snapping temporarily
+     with Alt: kind=free, end (17.37, 6.81) = pointer (17.370000, 6.810000); start still snapped to the end
+PASS I05 Select overlapping objects
+     first pick=['f1'], Tab=['rE'], Tab=['f1']
+PASS O02 Drag an existing window
+     s 20 -> 6.041667; old place is wall again=True
+PASS F02 Flip a supported architectural entity
+     swing/hinge 1,0 -> 1,1 in one click
+PASS G04 Construct a curtain wall
+     mullions 5 at 60 in -> 6 at 48 in; panels with transoms at 36 and 84 in = 15; 3D mullion and transom pieces=16
+PASS R05 Test mobile touch interaction
+     tap selects=['f1'], one-finger drag moved the sofa to (26, 18), taps drew 1 wall, pinch zoom 12.0 -> 35.0 px/cell
+PASS T01 Turn a selection with the rotate grip
+     live preview while dragging=True; Esc restored=True; after a drag to ~90°: (10, -10) -> (10, 10)
+PASS E02 Trim a curved wall at a wall
+     start kept at (0, 0); end cut back to (34, -5.712) on the wall at x=34
+PASS ST04 Edit a stair
+     dragged to (44, 33.5); R: 90° -> 180°; shape U; M: side 1 -> -1; width 42 in; Delete removed=True, undo restored=True
+PASS SV01 A project too big for quick storage
+     2 walls drawn with the storage full, the same after a reload: True; no room at all: "Not saved: this browser has no room left. Your last changes are only on screen.
+--
+PASS FN01 Furniture stands where you put it
+     dragged to 38.0, 33.0 in; typed 37.0 in; turned twice 37.0 in
+PASS DR04 A door beside a smooth curve and beside a square corner
+     door stops 2.0 in before the curve, 6 in before the corner (4 in is the other wall)
+PASS GR01 A finer grid when zoomed in
+     a click at 31.2 in lands at [30, 30, 31.0] in (at 12, 24 and 48 px a cell)
+PASS C01 Align the grid to an arbitrarily rotated parcel edge
+     mode site, line {'kind': 'lot', 'id': '17062010210000', 'i': 2}; axes at 319.5158° (the lot line at 319.515809°), difference 1.1e-16 rad; not a 15° step
+PASS C06 Switch between global and local axes without modifying geometry
+     walls, site, north and undo history unchanged after global (0°), north (0°), site (319.5158°), building (349.2319°), custom (349.2319°), free (349.2319°), site (319.5158°), global (0°)
+PASS C11 Turn a wall with the rotate grip onto the axes
+     wall turned to 319.51581° (axes 319.5158°); |sin(angle to the axes)| = 7.4e-08
+PASS TF02 Add a level over a plan with small round corners
+     corner radius ft, outside walls copied (8 drawn, 1 partition left out), rooms: [(0.5, 8, 1), (1.0, 8, 1), (2.0, 8, 1), (6.0, 8, 1)]
+PASS GT02 Open a floor (a house stair hall, a curved edge)
+     slab 619 sf, opening 132 sf, slab now 494 sf; curved edge of 41 points; undo 619 sf
+PASS GT07 A floor past the glass (a balcony, a loading dock, a terrace)
+     slab 313 to 432 sf; indoor area 300 sf; [['Hall', 300, False], ['Terrace', 120, True]]; the level above: {'walls': 4, 'guards': 0, 'slab': 313.265625, 'roof': 313.265625}
+PASS CV03 Reshape: drag, add and remove points (a reception desk)
+     moved to [12, 4]; the last stretch moved 0.01 in; points 5, added 6, removed 5; undo exact=True
+PASS AR01 Turn a rounded corner into curtain wall
+     radius 47.95 to 48.00 in (48 drawn) in every version; curved glass 0.00 in off the arc, one flat pane 14.1 in off; 4 panels 18.84 in apart along the arc
+PASS LB03 Select a room far out, and set how many labels show
+     Half bath 4 chosen at a scale that shows 1 names: "Half bath 4 / 42 SF"; names by setting {'Auto': 21, 'Fewer': 21, 'More': 21, 'None': 0}, with area {'Auto': 21, 'Fewer': 0, 'More': 21, 'None': 0}; after reopening "Labels · Fewer"
+PASS NS01 A nightstand beside the head of a bed
+     marks for head / foot / tall, bed facing 4 ways: [[0, 1, 1], [0, 1, 1], [0, 1, 1], [0, 1, 1]]
+PASS CK03 Code never blocks an edit
+     stair 24 in wide, treads 7 in; bed dragged to x 51; same result in both modes True; code notes off 0, on 4
+PASS CR10 Drag a thin wall onto a thick column that stands on another wall
+     only the door is open along the wall: before True, after True; column whole True, True; side wall moved True and reaches the column True; one undo True
+PASS EL01 Draw an arch on a wall seen square on, and pull its crown
+     drawn 3.02 m wide; typed to 3.000 m, rise half of it; crown pulled down: now "Segmental arch", 0.46 in off the pointer, spring line kept True; one undo True, all undone True, all redone True
+PASS EL06 Double-click a size and type it
+     typed 9'6, 2.5m, abc, 2in: width [114, 98.43, 98.43, 98.43] in
+PASS EL11 Draw a tall arch where the wall above stops, and one that ends inside the floor
+     "Runs into a place with no wall on Level 2.", cut above only from [60, 70]; crown at 4.3 m: "Runs into the floor of Level 2.", holes above 0
+PASS EL16 Change one arch between columns, then put a column before it and take it away
+     the narrow one stands at [115.0], with a column more at [115.0] (6 to 5 arches), without it at [115.0] (6), and with a column moved at [115.0]; two changed side by side: [111, 122, True]
+PASS EL22 Put a row with an entrance in it between the columns, and back to even spacing
+     6 openings, 5 between the columns, all of them old ids True, none further than 10.0 cells; entrance {'ra01rp4-2': {'width': 14, 'head': 84, 'swing': -1}}, then {'ra01rp4-2': {'width': 14, 'head': 84, 'swing': -1}}, even again {'ra01rp4-2': {'width': 14, 'head': 84, 'swing': -1}}, ids kept True; tried only: same True; undo True True; reopened True
+PASS EL27 A column that moves an entrance along the wall, and one that just does not
+     ['This would move an entrance 2′-2″ along the wall. Nothing has changed yet.', 'Leave it as it was', 'Do it anyway', 'Do it, but keep the entrance where it stands']; stays True, opens True, undo True, redo True; half an inch deeper: ['This would move an entrance 2′-2¼″ along the wall. There is no room for it to stay. Nothing has changed yet.', 'Leave it as it was', 'Do it anyway']; just off the wall: [], in another space: ['This would take away an opening: the spaces between the columns no longer have a place for it. Nothing has changed yet.', 'Leave it as it was', 'Do it anyway'
+PASS EL32 Chosen places when the wall or a column changes afterwards
+     entrance kept True; wall longer, they stay True; column into one: they stay True, told ['nlfu2ho'], 2 marks; asked False False; 3 of them again True
+PASS RP01 Undo takes back a storey height, a slab and a level name
+     ['Lobby', 240, 24]; back True, forward True, drawing untouched True, copy clean True; "5 / 5 · Lobby: 20′ floor to floor"
+PASS GE01 Draw any outline, corner by corner, then change it
+     Esc leaves nothing True; made [36, 28, 20, 130, 5]; dragged to 160, typed 170; bent edges 1; corners 6 then 5; crossing refused True "Not changed: the outline would cross itself"; 6 undos back True, redo True
+PASS GE07 Two flares that run into each other
+     [6630971.622400002, 0, [[True, '', 1], [True, '', 1]], 0]; less overlap [6720569.433600002, 0, [[True, '', 0], [True, '', 0]], 0]; what narrowing one gives back -89597.8, by hand -89600.0 cubic in; wall 6630972, by hand 6630976; refused True "Not changed: it runs into the opening beside it"
+PASS GE12 A solid follows a rounded corner, also when the corner is changed later
+     4 ft corner 184851, by hand [203943, 184857]; 7 ft 184845, by hand [203943, 184857]; off by [3.4242946576573826e-05, 6.778705751895171e-05]; changed True '', undone True; the face it stands on, from the outer face of the curve, and its far end: [-4.499999999999922, 72] [-4.499999999999943, 72];  
+PASS GE05 Drawn clockwise, and a flare in a curved wall
+     clockwise outline taken True; closed, triangles, shortest edge in, volume off: [[True, 2936, 0.0002, '4e-15'], [True, 2972, 0.0005, '1e-15'], [True, 2958, 0.0005, '2e-15']]
+PASS CT05 A card looks like what it places, at two zooms
+     158 comparisons of 79 pieces: 0 differ []; least ink 360 px; a wrong piece differs by 3208 px
+PASS FG02 Reduced transparency and more contrast
+     [[['rgb(246, 245, 243)', 'none'], ['rgb(246, 245, 243)', 'none']], [['rgb(246, 245, 243)', 'none'], ['rgb(246, 245, 243)', 'none']]]; normally blur(16px) saturate(1.5) brightness(1.06)
+PASS MG02 Furniture and help while an elevation is open
+     help stays shut True; Project beside the elevation [[14, 1082], [1096, 1426]]; P: elevation gone, library open True; Esc closes it True
+--
+PASS S01 Draw four walls forming a rectangle away from the grid
+     4 walls=True, every end meets the next exactly=True, rooms=1, start kept off-grid=(3.37, 2.610001), 3rd corner inferred as "Perpendicular · aligned · 180° · 12′"
+PASS I01 Click a door swing symbol
+     selected=['d1'], swing unchanged=True
+PASS I06 Drag an existing control point
+     end at (35.739256, -9.576305) = the inference shown (15° · 18′-6″), joined wall followed, walls=4, tool=select, no drawing started
+PASS O03 Rehost an opening to another wall
+     host rN -> rE, valid=True
+PASS F03 Duplicate and move furniture
+     copy fc0h0c7 moved to (6, 8); original stayed (22, 14); copy problems=[]
+PASS R01 Undo and redo each supported command
+     draw wall: ok; move furniture: ok; rotate furniture (R): ok; mirror furniture (M): ok; duplicate (Cmd+D): ok; flip door (click): ok; move door (drag): ok; move window (drag): ok; split wall (S): ok; offset wall (O): ok; group (Cmd+G): ok; lock (L): ok; glass wall (inspector): ok; delete (Delete): ok
+PASS L01 Add a level above
+     Level 2 at 120 in: 4 outside walls, 1 window, 0 doors copied; delete+undo on Level 2: 3 -> 4 walls, Level 1 untouched=True; switched back=True
+PASS T02 Type an angle while turning
+     typed 30: wall now at 30.000° about its middle
+PASS E03 Extend a straight wall onto a curved wall
+     end now (12, -8.6854), 4.1e-07 cells off the curve
+PASS LF01 Place a lift with two clicks
+     1 lift, ghost True, 1 door cut in the shaft wall, lift problems [], 0 after one undo
+PASS SV02 Reshape a curved wall with a door in it
+     door moved 0.25 in while the wall was reshaped; undo exact True, redo exact True, reopened exact True, door still fits True
+PASS TB01 One drawing open in two tabs
+     second tab followed: [0, 8]; first followed back: [0, 8, 16]; reopened: [0, 8, 16]; selecting wrote nothing: True
+PASS DR05 A door in a wall that hides a thinner wall
+     {'valid': True, 'left': 0, 'joined': 2, 'p': [6, 14]}; through a thicker pier allowed: False
+PASS ST05 Save and reopen with stairs
+     before {"s":{"su":{"id":"su","x":4,"y":33.5,"a":-1.5707963267948966,"width":36,"tread":11,"shape":"U","side":1}},"h":2}; after reload {"s":{"su":{"id":"su","x":4,"y":33.5,"a":-1.5707963267948966,"width":36,"tread":11,"shape":"U","side":1}},"h":2}
+PASS C02 Draw a wall parallel to that boundary
+     label "Parallel to lot line (Tab: 1 of 2) · 0° · 11′"; |sin(angle to the lot line)| = 1.1e-08; length 132.00 in
+PASS C07 Disable angular snapping and draw freely
+     Alt: end (150.510, 116.295) for the pointer at (150.510, 116.295); angle snapping off: a wall at 13.000° ends at (147.750, 120.715) for the pointer at (147.750, 120.715), label "53.5° · 7′-6¾″"
+PASS M01 Search an address on the map and use its lot
+     matches: ['1972 N HIGH ST, COLUMBUS, OH, 43201']; card: 1972 N HIGH ST; loaded parcel 010-030630
+PASS TF03 Select a wall on a floor of 480 walls
+     selected p5_3_S; the press and release took at most 98 ms; then: "Moving up 6 in breaks:
+--
+PASS GT03 Repeat a floor, linked and separate (flats, offices)
+     walls and doors per level: repeated [[5, 1], [5, 1], [5, 1], [5, 1]]; a wall added on Level 3 [[6, 1], [6, 1], [6, 1], [6, 1]]; Level 3 made its own and edited [[6, 1], [6, 1], [7, 1], [6, 1]]; after reload the same=True; ['Level 1', 'Level 2', 'Level 3', 'Level 4']
+PASS GT08 A wall standing free inside a floor (a gallery, an office)
+     slab pieces and sf before [1, 618.890625]; after [1, 618.890625, 8, 1]
+PASS CV04 Run on smoothly between walls (a corridor that bends, a ramp edge)
+     direction at the two ends 0.000 and 0.000 degrees off the walls; with Smooth off 7.9
+PASS AR02 Move the walls beside a rounded curtain corner
+     after moving both walls 3 ft the radius is 47.95 to 48.00 in, largest kink 0.00 degrees; drawn as an arc and as a curve: [True, True]; an old edit still replays the old way: True
+PASS LB04 Export the plan from two zooms
+     SCALE 1/8 IN = 1 FT ON 17 × 11 IN, 3264 px wide, 41 rooms named at 7.5 pt; identical from both zooms: True
+PASS CR01 Type the radius of a rounded corner drawn by clicks
+     about 3′-11″ before; now radius 3′-10¾″: 0.0000 in off the arc, 0.0000 in off the walls; too large refused True; undo True, redo True, reopened from a file True
+PASS IF01 Export IFC: look at the window, then get out of it four ways
+     lists right True; closed by ['Esc', 'Cancel', 'cross', 'outside']; files saved 0; drawing unchanged True
+PASS CR11 Doors beside a column drawn in line with their wall
+     clear width in plan and 3D of a 914.4 mm door: {'far': [914.4, 914.4], 'touch': [914.4, 914.4], 'in': [762, 762], 'tee': [843.3, 843.3], 'arc': [851.5, 851.5]}; column pushed to -0.78 cells from the jamb: [796, 796] (it covers all but 796.0); undo puts all back: True; after save and reopen the same: True, ids the same: True
+PASS EL02 Try arrangements of one arch along 30 m
+     shown on the building [6, 7, 8, 9]; nothing left after moving away True; kept 6: gaps [2.051, 2.051, 2.051, 2.051, 2.051] m, by hand 2.051; ends [1.025, 1.025]; one undo takes it back True
+PASS EL07 Spread arches over a wall with a door in it and a wall behind it
+     marked {'2': True, '3': True, '4': False, '5': True, '6': True, '7': True, '8': True, '9': True}, by hand {'2': True, '3': True, '4': False, '5': True, '6': True, '7': True, '8': True, '9': True}; picked 2 anyway: 2 drawn, door where it was True, "Runs into 1 other opening.", 1 in the geometry list
+PASS EL12 Keep gap and width in a row with no end gaps, then make the wall longer
+     gap kept 2.461 m, width 3 m, 6 of them, 1.500 m left at each end; "Gap and width are kept, so the ends take what is left: 4′-11″ each."
+PASS EL17 Make one arch of a row an entrance
+     doors in 1 of 6 arches; ways in and rooms shut off: [0, 1], [1, 0], taken out [0, 1]; wall the same True; opens out True, turned True; typed [{'width': 14, 'head': 84, 'swing': 1}]; 20 ft refused True; undo True, reopened True
+PASS EL23 Ask for an arrangement that has no opening for the entrance, or no clear one
+     nothing changed and why: [(True, 'Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.'), (True, 'Not changed: it is not clear which opening an entrance should go to. Move the entrance or take its door out first.'), (True, 'Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.')]; one with three instead: (1, 3, True)
+PASS EL28 Another number for a row with an entrance: how far it goes, and putting it back
+     pointing says [['rzgnuhp-4', '4′-11⅝″']], it goes 59.66 in; "The entrance moved 4′-11⅝″. Put it back where it stood"; put back True; undo True; the drawing keeps its height True
+PASS EL33 Repeat an entrance: every copy is a whole entrance
+     steps [(3, True), (2, True), (3, True), (2, True)]; all alike True; one changed by itself True; it stays when one goes True
+PASS RP02 A typed distance works when openings overlap
+     ['b']: 30 ft from the start -> 30.0 ft; 10 ft from the end -> 10.0000 ft; "That distance doesn’t fit on this wall"
+PASS GE02 A cut between two outlines at two depths
+     cut 711936.0 cubic in, by hand 711936.0; after 8 ft wide 582912.0, by hand 582912.0; closed True; front still 12 in wider each side
+PASS GE08 Openings cut a solid
+     whole 115200 by hand 115200; cut 93600 by hand 93600; window 8 ft 80640 by hand 80640; undone the same True
+PASS GE13 The section is the real cut, wherever the line is
+     by hand, looking up, looking down (square in): [(166896, 166896, 166896), (166896, 166896, 166896), (5472, 5472, 5472), (5472, 5472, 5472), (5472, 5472, 5472), (159696, 159696, 159696), (159696, 159696, 159696), (159696, 159696, 159696)]; []
+PASS CT01 Find a piece by its name, another name for it, room, type or size
+     79 pieces; {'loo': ['wc_tank', 'wc_wall', 'toilet'], 'king': ['bed_king_made', 'bed_calking_made'], 'evergreen': ['tree_conifer'], 'conference 180': ['meet12'], 'lantérn': ['lantern_paper', 'lantern_square', 'lantern_star', 'lantern_floor'], 'zzz': []}; bath 14; sinks ['sink_single', 'sink_double', 'sink_pedestal', 'vanity']; pictures drawn so far 16; panel list ['sink_pedestal', 'sink_single', 'sink_double', 'vanity']
+PASS CT06 A schematic lift is not a lift
+     real lifts 0; panel says schematic: True; the button starts the lift tool: 1 real lift
+PASS FG03 The inspector shows what is in hand
+     ['closed', 'sel', 'closed', 'draw', 'closed', 'room', 'closed', 'project', 'closed', 'project', 'project']; tips hidden then shown (False, True); in Project: [True, True, True, True, True, True, True]; focus after closing: bProj
+PASS MG03 Pick a piece of furniture while Stroom is asking about an entrance
+     asked True; picking the sofa puts the question away True; walls, openings and rows as before True; pieces 0 then 1
+--
+PASS S02 Draw a wall perpendicular to an angled wall
+     cos(angle between)=8.33e-09, starts at the midpoint=True, label "Perpendicular · 300° · 5′"
+PASS I02 Click a window symbol
+     selected=['n1']
+PASS I07 Press Escape during drawing
+     preview while drawing=True, walls 4->4 after Esc, furniture back at (6, 6) after Esc mid-drag
+PASS O04 Move a curved host wall
+     wall moved by (6, 6)=True; window still hosted at s=14, valid=True, moved with it=True
+PASS G01 Join straight and curved walls
+     walls=2, curved=1, overlap area=3.55e-15 sq cells, joins=1
+PASS R02 Save and reopen a modified project
+     identical after reload=True; window hosted on rE; curtain wall kept; groups=1
+PASS L02 Extend a wall on any level
+     Level 2 wall to x=76: floor slab [-0.375, -0.375, 76.375, 40.375], roof to 76.375, ground slab stays at 60.375; overhang warnings 3; Level 1 wall to x=-10: slab under Level 2 now [-10.375, -0.375, 76.375, 40.375]
+PASS P01 Drag a piece between two others
+     gaps 54 in | 54 in; marks shown while dragging: ['4′-6″ =', '4′-6″ =']
+PASS ST01 Draw a stair with the stair tool
+     ghost of 16 risers while aiming; placed at (4, 34) climbing 90.0°; 16 risers of 7.5 in, 15 treads of 11 in, tread tops [7.5, 15, 22.5]… in steps of the riser=True; inspector: ""; checks ['soft: This stair climbs to no level yet: add a level above']
+PASS LF02 One lift through a building
+     5 levels, rings per slab [1, 2, 2, 2, 2] (2 = one hole); Level 3: 1 lift door, 0 lifts of its own; after "up to Level 4, not Level 3": [1, 2, 2, 2, 1], Level 3 has 0 doors
+PASS SV03 The browser crashes on a big drawing
+     0.2 MB project: 906 walls before the browser was killed, 906 after opening it again
+PASS TB02 Edit an old version in a second tab
+     saved [0, 8]; kept copy [0, 16, 24], the same after reopening [0, 16, 24]; back to the first [0, 8]; file stroom-other-version.json; delete asks twice True
+PASS TL01 Type lengths that miss a corner by a hair
+     "Joined to the wall end: 0.30 in longer than typed"; end {'id': 'wn01o28', 'x1': 0, 'y1': 0, 'x2': 0, 'y2': 20, 'thick': 15}; slab 183 sf; 2 in short stays 118 in
+PASS ST06 A stair in a tall storey
+     2 turns, flights [11, 10, 10, 10] of 7.683 in; one turn refused True; issues []; risers even True; headroom 143.7 in between turns, 80.2 in under the floor; opening 45.5 sf = treads under it 45.5 sf; reopened True
+PASS C03 Draw a wall perpendicular to the same boundary
+     label "Perpendicular to lot line (Tab: 1 of 2) · 270° · 9′"; |cos(angle to the lot line)| = 2.3e-08
+PASS C08 Accurate dimensions in 2D and 3D
+     typed 20' along the lot line: 240.000001 in (|sin| 1.6e-08); 12'<90: 143.999999 in, square to it (|cos| 3.6e-09); inspector reads "20′"; the 3D solid is 242.250 in along the axes (with its corner joint), 9.00 ft tall
+PASS M02 See vacant land and pick a vacant lot
+     467 lots in view · 95 vacant by county class. Click a lot. Clicked 16134180040000: 1105 S WASHTENAW AVE, CHICAGO / Parcel
+PASS TF04 Load a large lot
+     furthest corner 871 ft, surroundings to 1263 ft, 101 buildings, 64 roads
+PASS GT04 A 45 ft storey (a hangar, an arena)
+     [['Level 1', 0, 540], ['Level 2', 540, 120]]; 3 ft refused, still 540 in
+PASS GT09 Open a floor on levels linked to the ground floor (a small atrium block)
+     slabs from the ground up [619, 332, 332] sf; open rooms upstairs 1, on the ground 0
+PASS CV05 Everything a wall does, on a curve (a school, a gallery)
+     {'door': True, 'mirror': True, 'turn': True, 'copy': True, 'split': True, 'offset': True, 'trim': True, 'extend': True, 'ext_dev_in': 1.39}; split strays 0.111 in
+PASS AR03 A corner drawn cut off at 45 degrees
+     1 straight panels after a wall beside it moved; no curved-glass choice offered
+PASS LB05 Dimensions while a door is moved in a tight spot
+     2 dimensions at once, clashes none
+PASS SV04 Put things back to their default, then close and reopen
+     now ["wall",0,0,false,48]; reloaded ["wall",0,0,false,48]; from a file ["wall",0,0,false,48]
+PASS IF02 Export IFC: save the level, move a wall, save it again
+     stroom-level-1.ifc: {'IFCWALL': 3, 'IFCCURTAINWALL': 1, 'IFCDOOR': 1, 'IFCWINDOW': 1, 'IFCSLAB': 1, 'IFCFURNITURE': 0}; wall moved True, file changed True, 7 of 7 ids kept
+PASS CR12 Drag a door up to a column that stands at the start of its wall
+     doors land at {'clear': 787.4, 'touch': 431.8, 'in': 431.8, 'side': 3302.0} mm from the wall start (the column reaches 381; on the last wall it starts at 4267.2 and the door is 914.4 wide); clear in plan and 3D {'clear': [914.4, 914.4], 'touch': [914.4, 914.4], 'in': [914.4, 914.4], 'side': [914.4, 914.4]}; undo True, reopened the same True, ids kept True
+PASS EL03 Change the number with the wheel, and get out with Esc
+     two notches try 8; Esc: as before True; one notch and 1.5 s rest keeps nothing True; Enter keeps 7, undo exact True; Esc in a half made pull leaves nothing True; then closes True
+PASS EL08 Save arches in a straight and a curved wall as IFC
+     holes, panes, walls [11, 6, 4]; measured separately by tests/ifc/arches.py
+PASS EL13 Save two-storey arches as IFC, one file for each level
+     holes and panes [[6, 6], [6, 6]]; measured separately by tests/ifc/arches.py
+PASS EL19 An entrance whose opening a wall runs across is no way in
+     [front doors, entrances that open, rooms with no way in, shut entrances]: before [1, 1, 0, 0], wall whose face only reaches into the opening [1, 1, 1, 0], wall across the opening [0, 0, 2, 1], after undo [1, 1, 0, 0]; door kept True; a wall face in the door itself: ['A wall stands in a door: 66 of 72 in left']
+PASS EL24 A column drawn where an entrance of a row stands, and a plan made before this
+     "This would take away an entrance: no room is left where it stands. Nothing has changed yet."; left by button, Esc, undo: [True, True, True]; done anyway, then undo True; an edit from before gives the same ids as before: ['q-4', 'q-5', 'q-6', 'q-7', 'q-8']
+PASS EL29 A column that would take ordinary openings away
+     ['This would take away an opening: the spaces between the columns no longer have a place for it. Nothing has changed yet.', 'Leave it as it was', 'Do it anyway']; 5 openings, done anyway 4, undo True, redo True; deleting a column: ['This would take away an opening: the spaces between the columns no longer have a place for it. Nothing has changed yet.']; not asked: opening, wall, row deleted, a column slightly thicker: [[], [], [], []]
+PASS EL34 An opening that comes back to a row is a new one
+     {'entrances': [True, True, True, True, True, True, True], 'windows': [True, True, True, True, True, True, True], 'asked for 2, 3, 4': [2, 3, 4]}
+PASS RP03 A low wall on an open terrace holds no roof
+     pieces of roof with a wall of 18, 71, 72, 120 in: [1, 1, 2, 2]
+PASS GE03 Divide an outline with posts and rails
+     posts and rails [2, 1]; rail dragged to 120, typed to 96; panes 6, one post stopped at the rail 5, that post deleted 4; parts less whole [-0.0, -0.0, -0.0] sq in
+PASS GE09 A solid goes round a corner
+     without it refused True: 'Not changed: it runs past the end of the wall'; 109440 and 97920, by hand 109440 outside, 97920 inside; widening 126144 by hand 126144; a free end: 'it runs past the end of the wall, and no wall joins there to go round on to';   
+PASS GE14 A curve runs on into a straight wall without a slit or a line
+     radius in cells, closed, not joined, upright edges, volume off by, flat pieces off the curve in inches: [(4, True, [], 6, 1.3e-05, 0.016), (8, True, [], 6, -1.4e-05, 0.031), (14, True, [], 6, -1.6e-05, 0.04), (20, True, [], 6, -1.7e-05, 0.04)]
+PASS CT02 A picked piece shows on the plan before it is placed
+     preview ['bed_queen', 'bed_king_made', 24, 13, 0], turned ['bed_queen', 'bed_king_made', 23, 14, 1]; after Esc nothing: True; Cmd+Z only puts the piece back: True; Esc during a drag: True
+PASS CT07 Old plans, and a symbol this Stroom does not know
+     a plain bed is stored as {'id': 'f4p7z1o', 'type': 'bed_queen', 'x': 15, 'y': 13, 'rot': 0}; {'same': True, 'wrong': True, 'art': True, 'king': 'King bed, made up', 'cut': 'Full bed'}
+PASS FG04 Find and place a piece with the keyboard, and by dragging
+     P: [True, 'catQ']; Esc: [False, 'catOpen']; typed and Enter: [False, 'luggage_rack'], placed ['luggage_rack']; dragged in: ['daybed', 'luggage_rack'], library out of the way while dragging: True
+--
+PASS S03 Align a new endpoint with a previously established point
+     guide shown=True, kind=track, end x=10 (acquired point x=10)
+PASS I03 Drag across empty space in selection mode
+     box shown=True, walls before/after=4/4, selected=['f1']
+PASS I08 Enter a numeric dimension and press Enter
+     first wall 150.0000 in (typed 12'6 = 150), second 96.0000 in (typed 8 = 96), directions from the pointer
+PASS O05 Delete a door
+     door gone=True, wall solid where it was=True
+PASS G02 Join two curved walls
+     2 curved walls=True, shared end, overlap area=0.00e+00
+PASS R03 Switch between 2D and 3D
+     3D shown=True, curtain wall pieces in 3D=8, furniture footprint in the scene=[[4, 6]]
+PASS L03 Levels in 3D
+     3D on=True; Level 1 walls top 9 ft = slab underside 9 ft; slab 9-10 ft; Level 2 walls 10 to 19 ft
+PASS P02 Space three or more pieces evenly
+     x positions [10, 25, 40] (gaps [54, 54] in)
+PASS ST02 The stair opens the slab above and leads up
+     Level 2 slab: 2 rings, a stairwell of 56.5 sf = the stair outline (56.5 sf); DN drawn=True; Level 2 checks []; Level 1 at 9'4": 15 risers of 7.4667 in, flights [8, 7]
+PASS LF03 Lift checks
+     {'A wall stands in the lift shaft': True, 'Two lifts overlap': True, 'Lift car 60': True, 'Lift door 32': True, 'stretcher': True}
+PASS DR01 Click a door round all four ways it can hang
+     [(1, 0), (1, 1), (-1, 0), (-1, 1), (1, 0)]
+PASS TB03 Two tabs, with the quick storage full
+     followed [0, 4, 8]; split True; "Use this one" saved [0, 4, 8, 16]; the replaced one is still there [0, 4, 8, 12]
+PASS IM01 Open a project file over your own drawing
+     opened [8], the same after reopening [8]; my own drawing back [16]
+PASS CR02 Glass round a rounded corner
+     posts at the two joints [1, 1]; solid beside them [False, False, False, False]; square corner still solid True; floor outline closes in 1 piece; chamfer still straight True
+PASS C04 Construct a closed rectangle aligned with the parcel
+     4 walls; square corners=True; all along the lot line or square to it=True; closed exactly=True; rooms 1; sides 144.0, 96.0, 144.0, 96.0 in
+PASS C09 Save and reopen with the axes
+     before {"p":{"mode":"site","a":0.7065824251036662,"o":[64.10761154855642,65.28871391076115],"ref":{"kind":"lot","id":"17062010210000","i":2},"step":22.5,"snap":true},"a":0.7065824251036661}; after reload {"p":{"mode":"site","a":0.7065824251036662,"o":[64.10761154855642,65.28871391076115],"ref":{"kind":"lot","id":"17062010210000","i":2},"step":22.5,"snap":true},"a":0.7065824251036661}
+PASS M03 Where parcel data exists, and a point anywhere else
+     "Parcels are available in Franklin, Ohio · Hamilton, Ohio · Cook, Illinois · Harris, Texas. Click one, or search."; Denver: A point, no lot line; loaded with 7 buildings and no lot line
+PASS TF05 Click corners while looking at a whole 20 acre lot
+     4 walls; off by [0.0, 0.0, 0.0, 0.0, 0.0] ft at 0.2 px per cell; 43 lot edges read as one curve
+PASS GT05 Door sizes (a clinic)
+     {'twin': True, 'leaf': 36, 'leaf2': 36, 'gap': 0}; widths [72, 72]
+PASS CV01 Draw a wave through points (a garden wall)
+     1 wall through 5 points, 0.000 in off the clicks; largest turn between drawn facets 4.0 degrees (a step is at most 4, two meet at most at 8); one undo leaves 0 walls
+PASS CV06 A curved curtain wall and an undulating facade on repeated floors (an office, a hotel)
+     {'rooms': [659], 'glass': 324}; curved walls per level [1, 1, 1, 1]
+PASS LB01 Zoom from the whole site to one room on a floor of 41 rooms
+     41 rooms. Pixels a cell: names shown, with area: 1: 1, 0; 2: 21, 1; 4: 41, 21; 8: 41, 41; 20: 8, 8. Clashes: none
+PASS SL01 Type how thick a floor slab is, on one level and on all
+     own slab, slab above, height, floor at: [[12, 12, 120, 0], [12, 8, 120, 120], [8, 8, 120, 240]]; on every level [8, 8, 8]; walls on level 1 rise 112 in; a 9 ft slab in a 10 ft storey is refused: True; reopened the same: True
+PASS CK01 Building code is opt-in advice, counted apart from geometry
+     off: {'geometry': 2, 'note': 0, 'code': 0}, status bar ['2', '0', '600 SF']; on: {'geometry': 2, 'note': 0, 'code': 4}, status bar ['2', '0', '4 code']; same project bytes True; remembered after reload true; off again: {'geometry': 2, 'note': 0, 'code': 0}
+PASS IF03 Export IFC: only the walls that are selected
+     selection first True; left out is named True; walls, glass, doors, windows, slabs in the file [1, 0, 1, 0, 0]; says it is a part True; empty level refused True
+PASS CK04 A door where a pier stands to one side of the wall
+     clear: []; dropped at 11.00 cells: A wall stands in a door: 6 of 36 in left (152.4 mm in plan and 3D); turned and mirrored, at 5.33: ['A wall stands in a door: 4 of 36 in left'] (101.6 mm); moved to 17.67, just past the pier: []; undo True, redo True, reopened the same True
+PASS EL04 A row of arches, then a longer wall, one arch by itself, and reopening
+     6 arches [2.0, 3.0, 3.0, 3.0, 3.0, 3.0] m, evenly spaced True; wall made 36.00 m: still 6, same widths, spaced evenly True; undo True, redo True, reopened True
+PASS EL09 A wall typed higher than its level
+     "Elevation · 98′-5⅛″ wall, 9′ high under the slab (typed 15′)"; drawn to the top of the sheet: crown at 108 in, wall built to 108 in
+PASS EL14 Fit arches between columns, then move a column
+     5 arches, middles [19.25, 55.0, 85.0, 132.5, 162.5]; by hand [19.25, 55.0, 85.0, 132.5, 162.5]; column moved: [19.25, 59.0, 132.5, 162.5], by hand [19.25, 59.0, 132.5, 162.5]; undo True, redo True, reopened True
+PASS EL20 Esc with the pointer resting on a number
+     tried True; Esc with the pointer still: gone and nothing kept True, still gone 0.9 s later True; a real move tries again True; a wheel try True goes when the pointer leaves, nothing kept True
+PASS EL25 A column beside an entrance, touching it, and one that gives its number to a neighbour
+     touching: "This would move an entrance 2′-2″ along the wall. Nothing has changed yet.", kept True; deleted True, its wall True, neither asked; column on it: "This would take away an entrance: no room is left where it stands. Nothing has changed yet.", nothing before the answer: True; ids that would shift: "This would put an entrance in another opening, 17′-6″ along the wall. Nothing has changed yet."
+PASS EL30 Repeat a tall arch in five steps where columns on two levels stand in the way
+     by hand 5 fit through both levels (6 on Level 1 alone), it says "Up to 5 fit clear, through Level 2 too"; cards {'near': 'As near to even as fits\n5 of 5 clear\n16′ to 31′ apart', 'middle': 'Centred in the spaces\n5 of 5 clear\n15′-10½″ to 34′ apart', 'asked': 'Evenly spaced\n0 of 5 clear, up to 2′-6″ in the way\n19′-10⅝″ apart'}, true [True, True, True]; kept 5, cut 5 and 5 above; cancel writes nothing True; undo True, redo True, reopened True
+PASS EL35 A row that grows with its wall or its columns gives new openings new ids
+     {'wall': [True, True, True, True, True, True, [4, 3, 4]], 'columns': [True, True, True, True, True, True, [3, 2, 3]]}
+PASS RP04 A glass wall on a higher level is as high as its storey, seen from any level
+     glass up to 15 ft open, 15 ft from Level 1; 15 pieces
+PASS GE04 A solid on the wall, and a shape that cannot be made
+     ledge 388800 cubic in, by hand 388800; closed True, cuts nothing True; flare past the end refused True: "Not changed: it runs past the end of the wall"
+PASS GE10 Without the library for joining solids
+     loaded False, a plain solid is made True, refused: "Solids can’t be joined or cut in this browser", nothing changed True, undo True; loaded again after True
+PASS GE15 Every plain opening is in the finished solid
+     wall, opening, made, area cut less the area by hand in sq in: [('square', 'window', True, 0.0), ('square', 'arch', True, -2.38), ('square', 'open arch', True, -2.38), ('square', 'door', True, 0.0), ('slanting', 'window', True, 0.0), ('slanting', 'arch', True, -2.38), ('slanting', 'open arch', True, -2.38), ('slanting', 'door', True, 0.0), ('curved', 'window', True, -0.22), ('curved', 'arch', True, -2.57), ('curved', 'open arch', True, -2.66), ('curved', 'door', True, -0.21)]
+PASS CT03 Place, turn, undo, redo, copy, save and reopen
+     placed {'id': 'fmyzg9y', 'type': 'dining4', 'x': 15, 'y': 15, 'rot': 1, 'd': 60, 'sym': 'dine_round6'}; undo True, redo True; copy ['dine_round6', 'dine_round6']; moved to (29, 19); same after reopening True; recent ['dine_round6']
+PASS CT08 On a floor that is slow to check, the preview still keeps up
+     shown ['block', 'bed_king_made'], stored ['box']; once placed, 1 overlap is flagged
+PASS FG05 A tall building beside the tool rail
+     13 levels; per window height: gap, list height, every tool can be clicked: [[1080, 13, 278, True], [900, 13, 188, True], [800, 13, 138, True], [720, 39, 214, True], [700, 39, 194, True]]
+--
+PASS S04 Draw parallel walls at a specified distance
+     offset 90.0000 in and 90.0000 in at both ends (asked 90), ends square across=True
+PASS I04 Select multiple architectural entities
+     selection=['d1', 'f1', 'n1', 'rE'], kept after moving away=True
+PASS O01 Drag an existing door along its wall
+     s 10 -> 22.041667; the cut moved with it; wall solid again where the door was=True
+PASS F01 Rotate furniture using R
+     rot 0 -> 1, centre (29, 17) -> (29, 17)
+PASS G03 Draw a glazed shower enclosure
+     glass walls=['glass', 'glass'], glass door=True, glazing panels=3 (all valid), frame 1 in on side panel, rooms=['Bath', 'Shower']
+PASS R04 Resize the browser viewport
+     1920x1080: inside=True, overlaps=none; 1440x900: inside=True, overlaps=none; 1280x720: inside=True, overlaps=none; 1120x700: inside=True, overlaps=none
+PASS L04 Save and reopen with levels
+     identical after reload=True; 2 levels; editing Level 2
+PASS E01 Extend a curved wall to a wall
+     ends now (100, -29.508) and (100, 16.981) on the wall at x=100; radius 27.0000 -> 27.0000, centre kept
+PASS ST03 Stair code checks
+     clean: ['soft: This stair climbs to no level yet: add a level above']; wall across: ['hard: A wall stands in the stair', 'soft: This stair climbs to no level yet: add a level above']; armchair: ['hard: Armchair stands on the stair', 'soft: This stair climbs to no level yet: add a level above']; Level 2 wall: ['hard: A wall stands over the stairwell', 'code: No 36 in landing where the stair arrives: a wall is in the way']; seen from Level 1: ['code: At the top, a wall on Level 2 blocks the 36 in landing']
+PASS LF04 Edit, move and reopen a lift
+     width 84, x 17 to 19, turned -1.57 to -3.14, deleted True, same after reload True
+PASS DR02 The next wall and piece are like the last
+     walls [12, 12] in; desks [(60, 1), (60, 1)]
+PASS DR03 A door close to its neighbours
+     2.00 in past the pier; "As close as it fits: 0′-2″ from the start, 1′-7¾″ from the end"; against the next wall at 17.292 of 17.292
+PASS DW01 The same wall drawn twice
+     the pair spans 2.00 to 22.00 (drawn 2 to 22)
+PASS W22 Move a wall that has a column drawn on it
+     column and partition after sliding [[40, 9, 43, 9], [20, 9, 20, 30]], undone [[40, 10.25, 43, 10.25], [20, 10.25, 20, 30]], typed [[40, 12, 43, 12], [20, 12, 20, 30]], dragged [[40, 12.25, 43, 12.25], [20, 12.25, 20, 30]]
+PASS C05 Draw parallel to a second lot line with a different orientation
+     second lot line at 221.6111° to the axes; first offered "Perpendicular to lot line (Tab: 1 of 2) · 221.5° · 10′"; after 1 Tab: "Parallel to lot line (Tab: 2 of 2) · 221.6° · 10′"; |sin(angle to it)| = 2.3e-08
+PASS C10 North and environmental analysis unchanged
+     north 0°, the site origin, the lot line, the sun and the analysis identical across 6 axes changes; true-north axes at 0.000000 rad
+PASS TF01 Start at an address with no lot line
+     lot line=False, scale 0.73 px per cell, walls drawn=1, scale after reload 3.69
+PASS GT01 Name a room and say what it is for (a school)
+     [['Story corner', 'Library reading room', 6, 300], ['Hall', 'Hall', None, 300]]; after sliding the wall past its point: [['Story corner', 90], ['Hall', 510]] (tag 14.5 to 4.5); undo: [['Story corner', 300], ['Hall', 300]]
+PASS GT06 A piece of any size, and a mark on the floor (a warehouse, a court)
+     {'name': 'Court', 'w': 94, 'd': 50, 'flat': True, 'rooms': 1, 'taken': 0}; 48 in high it takes 18800 cells
+PASS CV02 Close a loop (an atrium edge, a pool)
+     one wall, 5 points, turn at the seam 0.00 degrees; 2 rooms; slab 619 to 500 sf for an opening of [122] sf
+PASS X01 Regression: wall/geometry/site test pages still pass
+     tests.html: 59 passing lines, 0 failing; tests-walls.html: 164 passing lines, 0 failing; tests-site.html: 47 passing lines, 0 failing
+PASS LB02 Wheel slowly back and forth over a threshold, and pan
+     0 labels changed in 55 small zooms around one scale; after panning the 21 labels are the same: True
+PASS TW01 A bedroom with a glass wall onto a terrace
+     behind a terrace: 0 window marks (Bedroom,Terrace); behind an indoor room: 1 (Bedroom,Hall)
+PASS CK02 Furniture goes to the nearest spot that is physically free
+     room, code checks, placed at, code notes, geometry issues: ('tight', 'off', (0, 0), 0, 0); ('tight', 'on', (0, 0), 3, 0); ('box in the middle', 'off', (0, 2), 0, 0); ('box in the middle', 'on', (0, 2), 2, 0)
+PASS CR09 Drag a wall whose rounded corner overlaps it by an inch
+     no gap before True; corner moved whole True, joined after True; one undo True; an older saved edit replays the same True
+PASS X02 Performance: inference and preview on a large plan
+     480 walls: inference 0.39 ms per pointer position; drawing preview (solve + analyse + paint) median 71.7 ms per move
+PASS EL05 Make the wall too short for its arches
+     all 9 still there; "9 × 9′-10⅛″ needs 88′-7″. The wall has 66′-7⅜″.
+--
+PASS EL10 Draw arches two storeys high
+     7 arches, 7 holes above at the same places and heights True, stored up there: 0; made 5: 5 above; undo True, redo True, reopened True
+PASS EL15 A tall arch with glass where a floor passes
+     floor 12328.715 cells, with the glass 23.622 less, by hand 23.622; with no glass 12328.715
+PASS EL21 The elevation shows a hole only where the wall is cut
+     trying 6: drawing matches the cut True, 1 not drawn as a hole; kept: matches True, not a hole ['nz2lgk3']; clicked in the drawing and selected True; wall taken away: 6 holes again, matches True
+PASS EL26 Another number for an evenly spaced row with an entrance
+     [(5, True), (7, True)]; to 5 and back to 6 the same but for one new id: True; 8: "This would put an entrance in another opening, 18′-7¾″ along the wall. Nothing has changed yet.", left: True
+PASS EL31 Repeat an opening along part of a wall, more than fit, and the evenly spaced one that runs into columns
+     dragged end 75′-3″; 3 fit in the part, "Only 3 this wide fit clear", {'narrow': 'Narrower, all clear\n4 of 4 clear, each 6′-3″ wide\n6′-3″ to 11′-10½″ apart', 'asked': 'Evenly spaced\n1 of 4 clear, up to 2′-6″ in the way\n11′-1⅞″ apart'}; narrower [12.5, 12.5, 12.5, 12.5] was 19.69, kept True, undo True; evenly 'Evenly spaced\n2 of 5 clear, up to 2′-6″ in the way\n19′-10⅝″ apart', really clear 2
+PASS EL18 A wall typed at 270 degrees is exactly square
+     3 walls; one end off the other, cells: [0, 0, 0]
+PASS RP05 The IFC window says so when it cannot open
+     "The IFC export could not be loaded. Check the connection and press it again"; opens after: True
+PASS GE06 The section of a tall storey is on the screen
+     title at, bar ends at, storey clear height, brightness of the cut wall 1 ft under the slab: [[123.71875, 55, 108, 176], [119.43243243243245, 55, 228, 176], [206.1095890410959, 55, 108, 176]]
+PASS GE11 A surface that runs smoothly through its outlines, and an edge where one is wanted
+     real edges, in: straight 11777, smooth 11330, one kept 11549; closed [True, True, True]; undo True, redo True, 40 quick ones True, opened again True
+PASS GE16 The section through all levels
+     levels 2; one {'cut': {'wall': 5472, 'slab': 17568}, 'tall': 240, 'say': None, 'wide': 732}; all {'cut': {'wall': 10944, 'slab': 26352}, 'tall': 480, 'say': None, 'wide': 732}; lines in the eight other views [28, 20, 25, 20, 55, 37, 55, 37]
+PASS CT04 Favorites and the last pieces, after a reload
+     favorites ['tub_free']; 3 lanterns; after a reload ['tub_free', 'lantern_paper']; placed from the panel ['lantern_paper', 'lantern_paper', 'lantern_paper', 'tub_free']
+PASS FG01 The drawing shows through both panels, blurred, and follows a pan
+     grey levels (band = how dark a wall shows, step = the sharpest edge behind the glass, raw = the same edge bare), and the mean change after a pan: {'#insp': ([{'band': 54, 'step': 3, 'raw': 220}, {'band': 59, 'step': 6, 'raw': 220}], 36.0), '#cat': ([{'band': 59, 'step': 3, 'raw': 220}, {'band': 54, 'step': 3, 'raw': 220}], 32.9)}; small text on solid black 4.78:1; parents that would stop the blur: []
+PASS MG01 Let go of everything while an elevation is open
+     plan, then 3D: elevation stays, view stays, panel closed, wall in the middle, view back after: [(True, True, True, True, True), (True, True, True, True, True)]

@@ -91,7 +91,7 @@ hist.onSave((ok) => {
 // Two windows on one drawing: an idle one follows; one with edits of its own keeps them as a separate copy, and both are offered.
 function openProject(p, at = p.activeLevel) {
   project = p; siteC.compartments(project); lv.ensureLevels(project); if (project.levelOrder.includes(at)) project.activeLevel = at;
-  lvCache.clear(); siteKey = ''; preview = null;
+  lvCache.clear(); siteKey = null; preview = null;      // null: work the surroundings out again, also when the new file has none
 }
 let following = false, again = false;
 async function followOther() {

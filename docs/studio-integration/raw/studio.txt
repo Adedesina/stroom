@@ -1,0 +1,88 @@
+PASS SP04 Kinds of wall: glass, curtain, low
+     {'Glass partition': ('glass', None), 'Curtain wall': ('curtain', None), 'Guard (low wall)': ('guard', 42), 'Wall': (None, None)}
+PASS SP08 Width of a picked door by the knob; swing and hinge
+     ['d'] width 42 in, swing -1, hinge 1
+PASS SP12 The card: type a size, open every setting, delete
+     width typed 6 ft gives 72 in; every setting True; left 0
+PASS SP16 Save to a file, start again, open it
+     stroom-main.json, 3087 bytes; empty 0; opened 4 walls
+PASS SP20 Everything is still there after a reload
+     4 walls
+PASS SP24 Find: type a command and run it
+     arch
+PASS SP28 An entrance, its door, the depth of the glass, posts and a rail
+     door {'width': 12, 'head': 84, 'swing': -1}; swings the other way True; 40.0 in; glass at 8; 1 post, 1 rail; door out True; closed True
+PASS SP30 Only this one of a row, like the others, let the row go
+     heads [84, 84, 88], then {84}; rows left 0, openings 3
+PASS SP34 Impossible edits are refused with a reason, and nothing changes
+     [('Not changed: it runs past the end of the wall', True), ('Not changed: an outline is pulled in past its own other side', True), ('Head 90 ft is not taken', True)]
+PASS SP40 Offset, extend and trim a wall: O, E, Shift+E
+     offset to x 4 from 10; extended to 32 of 32; trimmed from 20 to 10
+
+10/10 passed
+PASS SP01 The first screen
+     start card, tools, old panels showing: []
+PASS SP05 A curved wall and a curve through points
+     5 then 6 walls
+PASS SP09 A wall square on: draw an opening, make it round, make a row
+     opened True; 1 opening, shape [{'k': 'arch', 'rise': 18}], 3 in the row; back on the plan True
+PASS SP13 Light: the sun, daylight and routes
+     120 SF; 100%; 1 of 1; lights left on: False
+PASS SP17 3D: whole, cut open, pull apart, back to the plan
+     3D True; cut True; whole True; back True
+PASS SP21 Pick several, group, lock, hide, mirror
+     ['b', 'c']; group [['b', 'c']]; lock [True, True]; hide [True, True]
+PASS SP25 Room names and angles: line up to a wall, name a room
+     room card True; axes null
+PASS SP29 Esc while a knob is held puts it back; so does Esc on a tried arrangement
+     [('Width', '9′-8″', '3′', True), ('Head', '9′', '7′', True), ('How many', '9', '1', True)]; tried True, left behind False; no step added; elevation still open True
+PASS SP31 Two storeys square on: an arch through both
+     1 arch, head 160 in; cuts the level above 1
+PASS SP37 A solid goes round the corner
+     round the corner True; pulled out 60 in past its end; closed True; 1146744 to 1152849 cubic in; ""
+
+10/10 passed
+PASS SP02 Draw walls by clicking
+     5 walls; the new one [{'id': 'wokt79r', 'x1': 10, 'y1': 10, 'x2': 30, 'y2': 10}]
+PASS SP06 Split, offset and delete a wall from the tray and the card
+     5 walls after the split; offset panel says: Type how far, then Enter. A minus sign puts it on the other side
+PASS SP10 Stairs and a lift between two levels
+     2 levels; 1 stair, then ['straight', 'lift']
+PASS SP14 Check: count, step to one, clearances
+     2 found, tray says 2; clearances True; list True
+PASS SP18 Exports: a picture, IFC, the drawing sheet and its style
+     stroom-plan.png; sheet True; IFC window True
+PASS SP22 Dark: white ink, and the drawing turned
+     dock ink rgb(255, 255, 255)
+PASS SP26 A solid on the wall: outlines, smooth, sharp, cut by openings
+     3 outlines; closed (True, True, True); sharp edges 6018 in long, then 5699 when smooth; the window takes 16848 cubic in out of it; sharp here True; undo and redo exact True; wall 1119744
+PASS SP35 Enter on a knob: type its number; one that is too much is not taken
+     [50.0, 80, 80]; shown as wrong 1
+PASS SP32 The sheet: section, elevation and axonometric, one level or all, from Find
+     sheet True; lines [3, 12, 23]; 120 in tall, all levels 240
+PASS SP38 Choose places along a wall, then Esc, then use them
+     asked 1; Esc left nothing True; 4 openings kept; undone True
+
+10/10 passed
+PASS SP03 Thickness of a picked wall by the knob, then undo
+     6 in, turned to 6.5, undone to 6
+PASS SP07 A door, a window and an arch by clicking on walls
+     1 door, 1 window, then [('e', None), ('s', 'none')]
+PASS SP11 Furniture: find a piece, put it down, turn it, copy it
+     1 piece, turned 0 to 1, then 2
+PASS SP15 Levels: add, name, go back, whole building
+     ['Level 1', 'Level 2'] with 4 walls copied; renamed ['Level 1', 'Guest rooms']
+PASS SP19 History: go back in steps, then a new version
+     one step back 4 walls; 2 versions
+PASS SP23 A small window: every tool and tray inside it
+     outside the window: []
+PASS SP27 Draw any outline; Esc leaves nothing; a crossing is refused
+     Esc left nothing True, elevation stays True; free, 5 corners; bad corner: "Not changed: the outline would cross itself", plan the same True; arch knob off true
+PASS SP36 A floor opened round a guard, and the opening a stair cuts
+     floor 357 sf, opened 320.8, undone 357, redone 320.8, with the stairwell 279.5; guard 1
+PASS SP33 A solid picked on the plan: its card never turns it into a hole
+     card "Solid on a wall", glass button 0
+PASS SP39 Stairs that turn, and a storey height typed
+     ['L', 'U']; the slab above has 3 rings; steps [16, 16], and at 12 ft [19, 19]
+
+10/10 passed

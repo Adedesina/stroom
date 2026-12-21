@@ -13,10 +13,11 @@ Raw results are in [raw/](raw/).
 
 What the Studio could not reach before is now in its Opening tray: Draw (any outline), Solid, outlines with depth, Smooth between, Sharp edge here, Round the corner, Openings cut it, depth of the glass, frame, posts, rails, corners, entrance (door size, swing, take out), Only this one, Like the others, Let the row go, and how many levels to show. Find has two new lines: "Section and elevations" and "Solid on a wall".
 
-Three faults found on the way, and fixed:
+Four faults found on the way, and fixed:
 - **Esc did nothing while a knob was held**, and letting go kept the change. It now goes back. (SP29)
 - **Enter on a knob did not open its number.** Main has this too. Digits then pressed shortcuts: a "1" left the elevation. (SP35)
 - **The card of a solid offered "Take the glass out"**, which would have turned the solid into a hole. (SP33)
+- **Opening a drawing with no site kept the last drawing's streets and buildings on the screen** until a reload. Only the picture was wrong, not the file. Main has this too. (SP41)
 
 ## Inventory
 
@@ -58,7 +59,7 @@ Three faults found on the way, and fixed:
 | IFC, one level a file | working | `src/ifc.js` | SP18, the three proofs |
 | Address and lots on a map | untested here: needs the internet | `src/site.js`, `src/lotmap.js` | M01 to M03 |
 
-**Broken: none known** after the three repairs above.
+**Broken: none known** after the four repairs above.
 
 ## Three proofs
 
@@ -81,7 +82,31 @@ An opening that is not cut is still in the drawing, hatched and marked "not cut"
 
 **Impossible edits**, on Sediment and on the four rooms: 900 openings, 200 ft wide, 90 ft high, a sill 4 ft under the floor, a row with no opening left for the entrance, a solid past the end of the wall, an outline pulled in past itself, two outlines at one depth. Each is refused, and the plan is exactly as before. The solids and the entrance say why; a knob only shakes its number.
 
-@@RESULTS@@
+## Full results
+
+| | Result |
+|---|---|
+| Planner tests, cut off from the internet | **185 of 201**. The 16 others need live lot or map data: C01 to C11, M01, M02, TF01, TF04, TF05 |
+| The same tests, same code, with the dev server allowed to fetch public map data | 201 of 201 |
+| Studio tests | 41 of 41 (25 from main, 16 new) |
+| Shape benchmarks | 82 of 82 steps |
+| Unit pages | 58, 164 and 47, no failures |
+| Random joins | 120 cases, 0 wrong |
+| Older row benchmarks | 10 cases run on both this branch and `feat/geometry` untouched: the same, except made-up names and timings. Against the older records two things differ, both on purpose: openings that come back get new ids, and an entrance's door is now in the IFC file |
+
+**Said plainly:** the two runs with map data did reach the internet. The browser was cut off, but the local dev server looks up lots and map tiles itself, for the tests' own public addresses. That was found afterwards; the server is now cut off as well, and every number above without a note is from the sealed run. Opening a saved project looks nothing up.
+
+### Speed and memory, main against the joined branch
+In the Studio, middle values of each of two runs, milliseconds.
+
+| | Sediment, main | Sediment, joined | Four rooms, main | Four rooms, joined |
+|---|---|---|---|---|
+| An edit, on the plan | 100, 102 | 101, 100 | 9.7, 9.4 | 9.2, 9.7 |
+| An edit, wall square on | 98, 142 | 125, 122 | 9.6, 9.8 | 10.7, 9.7 |
+| An edit, 3D open | 172, 172 | 171, 171 | 10, 10 | 9.6, 9.7 |
+| Memory | 37 MB | 38 MB | 16 MB | 17 MB |
+
+After a whole session of edits the Sediment copy held 77 MB. The heaviest made-up case, 262 walls in the old screen, was measured in the geometry phase, not again here: 310 MB, against 130 MB before that work.
 
 ## Supported
 Straight and curved walls at any angle; rectangles, arches and any outline that does not cross itself; rows on straight walls; solids with two or more outlines; one level or a stack.
@@ -96,6 +121,7 @@ Straight and curved walls at any angle; rectangles, arches and any outline that 
 - A solid at an inside corner of 135 degrees: its short ledge is 2 % too large. Flares cannot go round a corner.
 - The published site would use the older 3D route until its security setting allows the geometry library. That is the owner's choice and nothing was changed.
 - The IFC files were not opened in Revit or Archicad.
+- Opening another drawing keeps the 3D camera where it was, so a smaller building can start off to one side.
 
 ## Next issue
 **Stairs that are whole objects**: a railing that follows the flights and the edge of the stairwell, and stairs and lifts written to IFC. Today a stair cuts its hole, and nothing guards the edge or reaches the file.

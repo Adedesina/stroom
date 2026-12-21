@@ -1,0 +1,69 @@
+ok   How many: 900 {'shown_as_wrong': True}
+ok   Width: 200' {'shown_as_wrong': True}
+ok   Head: 90' {'shown_as_wrong': True}
+ok   Sill: -4' {'shown_as_wrong': True}
+ok   1 in the row: the entrance would have no opening {'greyed_out': True, 'said': 'h 125′-8″ · 38.30 m between them. Runs into 1 wall or column behind. Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.'}
+ok   a solid near the end of the wall {'solid': 'ntfg4im'}
+ok   solid: past the end of the wall {'said': 'Not changed: it runs past the end of the wall'}
+ok   solid: in past its own other side {'said': 'Not changed: an outline is pulled in past its own other side'}
+ok   solid: no depth {'said': 'Not changed: two outlines are at the same depth'}
+ok   undone: nothing left 
+ok   no page errors {'errors': []}
+11 of 11 steps
+ok   How many: 900 {'shown_as_wrong': True}
+ok   Width: 200' {'shown_as_wrong': True}
+ok   Head: 90' {'shown_as_wrong': True}
+ok   Sill: -4' {'shown_as_wrong': True}
+ok   a solid near the end of the wall {'solid': 'nd48o1a'}
+ok   solid: past the end of the wall {'said': 'Not changed: it runs past the end of the wall'}
+ok   solid: in past its own other side {'said': 'Not changed: an outline is pulled in past its own other side'}
+ok   solid: no depth {'said': 'Not changed: two outlines are at the same depth'}
+ok   undone: nothing left 
+ok   no page errors {'errors': []}
+10 of 10 steps
+ok   open the copy {'levels': 2, 'walls': 31, 'openings': 20, 'seconds': 1.8}
+ok   before {'levels': [[20, 20, 0], [20, 20, 0]]}
+ok   click an opening on the plan, press 2 {'picked': ['rzn5rx0-0']}
+ok   point at the number, then Esc {'tried': True}
+ok   turn the knob, Esc before letting go {'turned_to': '6'}
+ok   10 to 8 {'ids': ['rzn5rx0-0', 'rzn5rx0-1', 'rzn5rx0-3', 'rzn5rx0-4', 'rzn5rx0-5', 'rzn5rx0-6', 'rzn5rx0-8', 'rzn5rx0-9'], 'gone': ['rzn5rx0-2', 'rzn5rx0-7'], 'entrances_kept': True, 'other_rows_same': True, 'note': 'Runs into 2 walls or columns behind.'}
+ok   later: lower every head by the knob {'was': 348, 'now': 347}
+ok   later: type a width {'was': 124.000002, 'now': 116.0}
+ok   undo all {'steps': 3}
+ok   redo all 
+ok   after {'levels': [[16, 18, 2], [18, 18, 0]], 'red': [['A window runs across a wall or past the end of its own: it is not cut'], []]}
+ok   save, start empty, open again {'bytes': 219252}
+ok   no page errors {'errors': []}
+ok   memory, MB {'after_opening': 24, 'after_all': 77}
+14 of 14 steps
+ok   open the copy {'levels': 2, 'walls': 49, 'openings': 20, 'seconds': 1.9}
+ok   before {'levels': [[20, 20, 0], [20, 20, 0]]}
+ok   click an opening on the plan, press 2 {'picked': ['rzn5rx0-0']}
+ok   point at the number, then Esc {'tried': True}
+ok   turn the knob, Esc before letting go {'turned_to': '6, runs into 12 walls or columns behind'}
+ok   10 to 8 {'ids': ['rzn5rx0-0', 'rzn5rx0-1', 'rzn5rx0-3', 'rzn5rx0-4', 'rzn5rx0-5', 'rzn5rx0-6', 'rzn5rx0-8', 'rzn5rx0-9'], 'gone': ['rzn5rx0-2', 'rzn5rx0-7'], 'entrances_kept': True, 'other_rows_same': True, 'note': 'Runs into 18 walls or columns behind.'}
+ok   later: lower every head by the knob {'was': 348, 'now': 347}
+ok   later: type a width {'was': 124.000002, 'now': 116.0}
+ok   undo all {'steps': 3}
+ok   redo all 
+ok   after {'levels': [[14, 18, 6], [14, 18, 4]], 'red': [['A wall stands in a door: 90 of 96 in left', 'A window runs across a wall or past the end of its own: it is not cut'], ['A tall opening from Level 1 meets a wall that crosses it here: this wall is not cut']]}
+ok   save, start empty, open again {'bytes': 229700}
+ok   no page errors {'errors': []}
+ok   memory, MB {'after_opening': 25, 'after_all': 78}
+14 of 14 steps
+ok   open the copy {'levels': 1, 'walls': 7, 'openings': 4, 'seconds': 1.8}
+ok   before {'levels': [[4, 4, 4]]}
+ok   click an opening on the plan, press 2 {'picked': ['rzpmmo7-0']}
+ok   point at the number, then Esc {'tried': True}
+ok   turn the knob, Esc before letting go {'turned_to': '1, runs into 1 wall or column behind'}
+ok   4 to 3 {'ids': ['rzpmmo7-0', 'rzpmmo7-1', 'rzpmmo7-2'], 'gone': ['rzpmmo7-3'], 'entrances_kept': True, 'other_rows_same': True, 'note': 'Runs into 1 wall or column behind.'}
+ok   later: lower every head by the knob {'was': 84, 'now': 83}
+ok   later: type a width {'was': 60, 'now': 52.0}
+ok   later: drag the partition aside {'partition': 'cross80', 'moved_cells': 14, 'cut_again': ['rzpmmo7-1']}
+ok   undo all {'steps': 4}
+ok   redo all 
+ok   after {'levels': [[3, 3, 4]], 'red': [['Hall 1: no door to the outside yet', 'Hall 2: no door to the outside yet', 'Hall 3: no door to the outside yet']]}
+ok   save, start empty, open again {'bytes': 7552}
+ok   no page errors {'errors': []}
+ok   memory, MB {'after_opening': 13, 'after_all': 34}
+15 of 15 steps

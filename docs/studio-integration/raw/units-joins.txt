@@ -1,0 +1,6 @@
+tests PASS 58 FAIL 0 Stroom tests All passing PASS · sample has 4 rooms ["Bath","Bedroom 1","Bedroom 
+tests-walls PASS 164 FAIL 0 Wall and opening acceptance tests (W01–W24)  164 checks passed, 0 failed · 25/25
+tests-site PASS 47 FAIL 0 Site tests (S01–S10)  47 checks passed, 0 failed · 10/10 tests pass  S01 · site 
+flares that meet: 60 of 60 made and closed, 15 compared with the sum, furthest off 1.1e-08; corners: 60 of 60 as by hand, furthest off 1.9e-14; slowest recompute 6 ms; page errors []
+0 wrong
+outside requests stopped: none
