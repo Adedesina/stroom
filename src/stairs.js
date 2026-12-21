@@ -18,10 +18,13 @@ import { liftPlan } from './lifts.js';
 
 const CELL = 6;
 export const SHAPES = [['straight', 'Straight'], ['L', 'L, quarter landing'], ['U', 'U, half landing']];
-// the sizes a stair or lift can be typed or turned to, inches
+// the range the knobs turn a stair or lift through, inches
 export const SIZES = { width: [24, 144], tread: [8, 18], depth: [36, 120], door: [24, 72] };
-export const sizeOk = (k, v) => !SIZES[k] || (Number.isFinite(v) && v >= SIZES[k][0] && v <= SIZES[k][1]);
-export const sizeSay = (k) => `Type a ${k} between ${SIZES[k][0]} and ${SIZES[k][1]} in`;
+// a typed width or tread is refused only where no stair can be built (rules.js stairSize); a narrow or steep one that
+// breaks the code is kept, and the code advice says so
+const TYPED = { width: RULES.stairSize.width, tread: RULES.stairSize.tread };
+export const sizeOk = (k, v) => !TYPED[k] || (Number.isFinite(v) && v >= TYPED[k][0] && v <= TYPED[k][1]);
+export const sizeSay = (k) => `A stair ${k} has to be between ${TYPED[k][0]} and ${TYPED[k][1]} in`;
 export const stairDefaults = () => ({ width: RULES.stairWidth.value, tread: RULES.stairTreadDefault.value, shape: 'straight', side: 1 });
 
 // turns a U stair needs so that no flight rises too far

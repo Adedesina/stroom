@@ -56,6 +56,7 @@ export const RULES = {
   stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
   stairRest:    { text: 'A stair starts on a floor and arrives on a floor', source: 'Physical', status: 'physical' },
   doorTall:     { value: 80, text: 'A door with no height of its own is taken as 6 ft 8 in tall, for what its leaf can hit', source: 'Common door size (6 ft 8 in)', status: 'physical' },
+  stairSize:    { value: 12, width: [12, 240], tread: [4, 36], text: 'A typed stair width of 12 to 240 in and tread of 4 to 36 in; outside these no stair can be built (code limits stay advice)', source: 'Stroom limit, physical, not a code value', status: 'physical' },
   stairClash:   { text: 'Two stairs, or a stair and a lift, cannot stand in the same place', source: 'Physical', status: 'physical' },
   // Stairs (2026-12-17): the residential code the plans are judged by (IRC 2021, adopted in Ohio as the RCO)
   stairRiser:   r({ value: 7.75, text: 'Riser height at most 7¾ in', source: 'IRC 2021 R311.7.5.1' }),
