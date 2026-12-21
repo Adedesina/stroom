@@ -2409,13 +2409,45 @@ def el23(app):
     return got and all(a for a, _ in out) and 'no opening' in out[0][1] and 'not clear' in out[1][1] and 'no opening' in out[2][1] and three == (1, 3, True), f'nothing changed and why: {out}; one with three instead: {three}', shot
 
 
-@test('EL24', 'A column drawn where an entrance of a row stands, and a plan made before this', 'The column stands, the lost entrance is said, undo brings it back; an older plan opens as it was')
+@test('EL24', 'A column drawn where an entrance of a row stands, and a plan made before this', 'Asked before anything is kept: left, nothing is written; done anyway, the column stands and undo brings the entrance back; an older plan opens as it was')
 def el24(app):
     with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[2]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); t0, d0 = whole(app), entr(app); m = W[2]['s'] + W[2]['width'] / 2; app.p.click('#evX'); app.key('Escape')
-    x1 = app.ev('__rg.state.walls.w.x1'); app.ev(f"(__rg.commit({{ t: 'addWall', id: 'new', x1: {x1 + m - 2.5}, y1: 59.4, x2: {x1 + m + 2.5}, y2: 59.4, thick: 30, carry: false }}), 0)"); app.p.wait_for_timeout(250); say, gone = app.p.inner_text('#toast'), entr(app); app.key('Meta+z'); app.p.wait_for_timeout(250); back = whole(app) == t0
+    doc = lambda: app.ev("JSON.stringify([__rg.project, localStorage.getItem('stroom.project.v2'), localStorage.getItem('stroom.project.v2.at')])"); ask = lambda: app.p.inner_text('#ask span') if app.p.query_selector('#ask') else ''
+    x1 = app.ev('__rg.state.walls.w.x1'); col = f"(__rg.commit({{ t: 'addWall', id: 'new', x1: {x1 + m - 2.5}, y1: 59.4, x2: {x1 + m + 2.5}, y2: 59.4, thick: 30, carry: false }}), 0)"; f0 = doc(); left = []
+    for how in ('button', 'Escape', 'undo'):
+        app.ev(col); app.p.wait_for_timeout(200); q = ask(); during = doc() == f0; shot = app.shot('EL24_asked') if how == 'button' else shot
+        if how == 'button': app.p.click('#ask button >> nth=0')
+        elif how == 'Escape': app.key('Escape')
+        else: app.key('Meta+z')      # closes the question; the edit before it stays
+        app.p.wait_for_timeout(700); left.append('an entrance' in q and during and doc() == f0 and whole(app) == t0 and entr(app) == d0 and not ask() and not app.ev('!!__rg.preview'))
+    app.ev(col); app.p.wait_for_timeout(200); say = ask(); app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(250); gone = entr(app); stands = 'new' in app.state()['walls']; app.key('Meta+z'); app.p.wait_for_timeout(250); back = whole(app) == t0
     old = app.ev("""(async () => { const { applyOp } = await import('/src/model.js'), s = structuredClone(__rg.state), r = Object.values(s.rows)[0], base = { ...r }; for (const k of ['id', 'between', 'place', 'own', 'nums', 'names']) delete base[k];
       applyOp(s, { t: 'delRow', id: r.id }); applyOp(s, { t: 'addRow', id: 'q', row: { ...base, n: 6, own: { 3: { head: 99 } } } }); const a = Object.keys(s.wins).sort(); applyOp(s, { t: 'setRow', id: 'q', set: { between: 1, a: 0, b: 0 } }); return [a, Object.values(s.wins).sort((p, q) => p.s - q.s).map((o) => o.id)]; })()""")      # the edit as files from before hold it: the numbers it always gave
-    return got and len(d0) == 1 and gone == {} and 'entrance went' in say and back and old[0] == [f'q-{i}' for i in range(6)] and old[1] == [f'q-{i + 4}' for i in range(len(old[1]))], f'"{say}", undo {back}; an edit from before gives the same ids as before: {old[1]}', None
+    return got and len(d0) == 1 and all(left) and gone == {} and stands and 'take away an entrance' in say and back and old[0] == [f'q-{i}' for i in range(6)] and old[1] == [f'q-{i + 4}' for i in range(len(old[1]))], f'"{say}"; left by button, Esc, undo: {left}; done anyway, then undo {back}; an edit from before gives the same ids as before: {old[1]}', shot
+
+
+@test('EL25', 'A column beside an entrance, touching it, and one that gives its number to a neighbour', 'A column that only touches is an ordinary edit; ids that would shift to another opening are asked about, in a suggestion too; deleting is never asked')
+def el25(app):
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[1]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); app.p.click('#evX'); app.key('Escape'); t0, d0 = whole(app), entr(app); e = W[1]; x1 = app.ev('__rg.state.walls.w.x1')
+    ask = lambda: app.p.inner_text('#ask span') if app.p.query_selector('#ask') else ''
+    def do(op): app.ev(f'(__rg.commit({json.dumps(op)}), 0)'); app.p.wait_for_timeout(250); return ask()
+    wall = lambda i, m: {'t': 'addWall', 'id': i, 'x1': x1 + m - 2.5, 'y1': 59.4, 'x2': x1 + m + 2.5, 'y2': 59.4, 'thick': 30}
+    q1 = do(wall('t', e['s'] + e['width'] + 2.5)); near = entr(app) == d0 and 't' in app.state()['walls']; app.key('Meta+z'); app.p.wait_for_timeout(200); u1 = whole(app) == t0      # its face on the opening's edge
+    c = app.state()['walls']; q5 = do({'t': 'batch', 'ops': [{'t': 'editWall', 'id': 'c0', 'set': {'x1': c['c0']['x1'] - 17, 'x2': c['c0']['x2'] - 17}, 'carry': False}, wall('new', W[-2]['s'] + W[-2]['width'] / 2)]}); same = whole(app) == t0; app.key('Escape'); app.p.wait_for_timeout(200)      # one space too narrow now, another cut in two
+    q2 = do({'t': 'delWin', 'id': e['id']}); d2 = entr(app); app.key('Meta+z'); app.p.wait_for_timeout(200); q3 = do({'t': 'delWall', 'id': 'w'}); g3 = wins(app); app.key('Meta+z'); app.p.wait_for_timeout(200); u3 = whole(app) == t0
+    b0 = app.ev('Object.keys(__rg.lv.storeOf(__rg.project, __rg.project.activeLevel).branches).length'); app.ev(f"(__rg.commit({json.dumps(wall('f', e['s'] + e['width'] / 2))}, () => {{ window.__first = 1; }}), 0)"); app.p.wait_for_timeout(200); q4 = ask(); f4 = app.ev('window.__first || 0'); app.key('Escape'); app.p.wait_for_timeout(200)
+    return got and len(d0) == 1 and q1 == '' and near and u1 and q2 == '' and d2 == {} and q3 == '' and g3 == [] and u3 and 'an entrance in another opening' in q5 and same and 'an entrance' in q4 and f4 == 0 and whole(app) == t0 and b0 == app.ev('Object.keys(__rg.lv.storeOf(__rg.project, __rg.project.activeLevel).branches).length'), f'touching: "{q1}", kept {near}; deleted {d2 == {}}, its wall {g3 == []}, neither asked; column on it: "{q4}", nothing before the answer: {f4 == 0}; ids that would shift: "{q5}"', None
+
+
+@test('EL26', 'Another number for an evenly spaced row with an entrance', 'The entrance goes to the nearest opening and keeps its id; where two are as near it is asked, and leaving it writes nothing')
+def el26(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(200); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[4]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); d0 = entr(app); i = W[4]['id']; mid = lambda o: o['s'] + o['width'] / 2; m0 = mid(W[4]); out = []
+    ask = lambda: app.p.inner_text('#ask span') if app.p.query_selector('#ask') else ''
+    for n in (5, 7):
+        app.p.click(f'[data-n="{n}"]'); app.p.wait_for_timeout(250); w = wins(app); e = next((o for o in w if o['id'] == i), None); out.append((n, ask() == '' and len(w) == n and entr(app) == d0 and abs(mid(e) - m0) <= min(abs(mid(o) - m0) for o in w) + 1e-6)); app.key('Meta+z'); app.p.wait_for_timeout(200)
+    w0 = [app.state()['wins'], app.state()['rows']]; [(app.p.click(f'[data-n="{n}"]'), app.p.wait_for_timeout(250)) for n in (5, 6)]; back = [app.state()['wins'], app.state()['rows']] == w0      # there and back: the row it was
+    t0 = whole(app); f0 = app.ev('JSON.stringify(__rg.project)'); app.p.click('[data-n="8"]'); app.p.wait_for_timeout(250); q = ask(); shot = app.shot('EL26_asked'); app.key('Escape'); app.p.wait_for_timeout(250); same = whole(app) == t0 and app.ev('JSON.stringify(__rg.project)') == f0 and bool(app.p.query_selector('#evC'))
+    return got and all(o for _, o in out) and back and 'another opening' in q and same, f'{out}; to 5 and back to 6 the same row: {back}; 8: "{q}", left: {same}', shot
 
 
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')

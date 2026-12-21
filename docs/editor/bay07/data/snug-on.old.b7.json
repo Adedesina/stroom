@@ -1,0 +1,106 @@
+{
+ "edit": "column",
+ "name": "snug",
+ "how": "on",
+ "before": {
+  "openings": [
+   {
+    "id": "ryt78z6-0",
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-1",
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "ryt78z6-2",
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-4",
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-5",
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": {
+   "ryt78z6-1": {
+    "mid_in": 258.0,
+    "head": 86,
+    "swing": -1,
+    "width_in": 40.0
+   }
+  },
+  "steps": [
+   [
+    11,
+    11
+   ]
+  ],
+  "walls": 8
+ },
+ "asked": "",
+ "after": {
+  "openings": [
+   {
+    "id": "ryt78z6-0",
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-2",
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-4",
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-5",
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": {},
+  "steps": [
+   [
+    12,
+    12
+   ]
+  ],
+  "walls": 9
+ },
+ "writes_when_kept": 2,
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "errors": [],
+ "blocked": [],
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "after-L1": "IN THE FILE\n9 solid wallsthickness, height and line\n4 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n4 windowsa plain pane: no frame\n9 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ }
+}

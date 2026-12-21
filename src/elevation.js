@@ -143,7 +143,7 @@ export function openElevation(app, wallId, sel = null) {
   const tryIt = (op) => { if (op?.say) op = null; trying = op; clearTimeout(timer); trial = op ? app.trial(op) : null; paint(); timer = setTimeout(() => app.preview(op), op ? 8 : 60); };
   // Nothing is kept that would take an entrance away unasked: it says why, and neither the plan nor its history changes
   const why = (op) => op.say || (op.t === 'setRow' && !op.set.own && lostDoors(st(), app.trial(op)).length ? refusal(NONE) : '');
-  const keep = (op) => { const no = why(op); if (no) { drop(); app.toast(no); return false; } clearTimeout(timer); trial = null; trying = null; app.commit(op); return true; };
+  const keep = (op) => { const no = why(op); if (no) { drop(); app.toast(no); return false; } clearTimeout(timer); trial = null; trying = null; return app.commit(op); };      // false: not kept, or the app asks first
   const drop = () => { clearTimeout(timer); trial = null; trying = null; app.preview(null); };
   const snapZ = (z, free) => (free ? z : Math.round(z)), snapS = (s, free) => (free ? s : Math.round(s * CELL_IN) / CELL_IN);
 

@@ -1,0 +1,211 @@
+{
+ "edit": "count",
+ "name": "hotel-piers",
+ "how": "8",
+ "before": {
+  "openings": [
+   {
+    "id": "rzn5rx0-0",
+    "mid_in": 75.6,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-1",
+    "mid_in": 238.8,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-2",
+    "mid_in": 402.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-3",
+    "mid_in": 565.2,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-4",
+    "mid_in": 728.4,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-5",
+    "mid_in": 891.6,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-6",
+    "mid_in": 1054.8,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-7",
+    "mid_in": 1218.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "mid_in": 1381.2,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-9",
+    "mid_in": 1544.4,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rzn5rx0-4": {
+    "mid_in": 728.4,
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   },
+   "rzn5rx0-5": {
+    "mid_in": 891.6,
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   }
+  },
+  "steps": [
+   [
+    120,
+    120
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "walls": 49
+ },
+ "asked": "",
+ "after": {
+  "openings": [
+   {
+    "id": "rzn5rx0-0",
+    "mid_in": 96.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-1",
+    "mid_in": 300.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-3",
+    "mid_in": 504.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-4",
+    "mid_in": 708.0,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-5",
+    "mid_in": 912.0,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-6",
+    "mid_in": 1116.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "mid_in": 1320.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-9",
+    "mid_in": 1524.0,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rzn5rx0-4": {
+    "mid_in": 708.0,
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   },
+   "rzn5rx0-5": {
+    "mid_in": 912.0,
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   }
+  },
+  "steps": [
+   [
+    121,
+    121
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "walls": 49
+ },
+ "writes_when_kept": 2,
+ "next_edit": {
+  "id": "rzn5rx0-4",
+  "swing": [
+   1,
+   -1
+  ],
+  "the_rest_same": true,
+  "asked": "",
+  "undone": true
+ },
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "errors": [],
+ "blocked": [],
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n49 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n20 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 door in an arch or windowsthe glass is in the file, the door in it is not yet\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n20 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n20 windowsa plain pane: no frame\n49 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "before-L2": "IN THE FILE\n53 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n20 windowsin a hole in its wall\n20 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n20 windowsa plain pane: no frame\n53 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "after-L1": "IN THE FILE\n49 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n10 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n8 doors or windowsdoes not fit on its wall\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n10 windowsa plain pane: no frame\n49 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 10 geometry issues (see the panel). They go into the file as drawn.",
+  "after-L2": "IN THE FILE\n53 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n10 windowsin a hole in its wall\n10 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n8 doors or windowsdoes not fit on its wall\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n10 windowsa plain pane: no frame\n53 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 8 geometry issues (see the panel). They go into the file as drawn."
+ }
+}

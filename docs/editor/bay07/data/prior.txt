@@ -1,0 +1,140 @@
+(02 hotel-nopiers and 05 hotel-piers stopped on a click timeout in this run and are void here; run again at the end)
+02 hotel-piers 21 values differ
+     /after/0/rows/rzn5rx0/nums - -> [0, 1, 3, 4, 5, 6, 8, 9]
+     /after/0/wins/rzn5rx0-2 {'id': 'rzn5rx0-2', 'wall': 'w5adrgy', 's': 73.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 2, 'sill': 0 -> -
+     /after/0/wins/rzn5rx0-3/s 107.666667 -> 73.666667
+     /after/0/wins/rzn5rx0-4/s 141.666667 -> 107.666667
+     /after/0/wins/rzn5rx0-5/s 175.666667 -> 141.666667
+     /after/0/wins/rzn5rx0-6/s 209.666667 -> 175.666667
+     /after/0/wins/rzn5rx0-7 {'id': 'rzn5rx0-7', 'wall': 'w5adrgy', 's': 243.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 7, 'sill':  -> -
+     /after/0/wins/rzn5rx0-8 - -> {'id': 'rzn5rx0-8', 'wall': 'w5adrgy', 's': 209.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 8, 'sill': 
+     /after/0/wins/rzn5rx0-9 - -> {'id': 'rzn5rx0-9', 'wall': 'w5adrgy', 's': 243.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 9, 'sill': 
+     /after/0/cut/rzn5rx0-2 False -> -
+     /after/0/cut/rzn5rx0-7 False -> -
+     /after/0/cut/rzn5rx0-8 - -> False
+     /after/0/cut/rzn5rx0-9 - -> False
+     /after/1/cut/up:rzn5rx0-2:w3oiziq False -> -
+02 hotel-nopiers 34 values differ
+     /ifc_window/after-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its 
+     /ifc_window/reopened-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its 
+     /after/0/rows/rzn5rx0/nums - -> [0, 1, 3, 4, 5, 6, 8, 9]
+     /after/0/wins/rzn5rx0-2 {'id': 'rzn5rx0-2', 'wall': 'w5adrgy', 's': 73.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 2, 'sill': 0 -> -
+     /after/0/wins/rzn5rx0-3/s 107.666667 -> 73.666667
+     /after/0/wins/rzn5rx0-4/s 141.666667 -> 107.666667
+     /after/0/wins/rzn5rx0-5/s 175.666667 -> 141.666667
+     /after/0/wins/rzn5rx0-6/s 209.666667 -> 175.666667
+     /after/0/wins/rzn5rx0-7 {'id': 'rzn5rx0-7', 'wall': 'w5adrgy', 's': 243.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 7, 'sill':  -> -
+     /after/0/wins/rzn5rx0-8 - -> {'id': 'rzn5rx0-8', 'wall': 'w5adrgy', 's': 209.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 8, 'sill': 
+     /after/0/wins/rzn5rx0-9 - -> {'id': 'rzn5rx0-9', 'wall': 'w5adrgy', 's': 243.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 9, 'sill': 
+     /after/0/cut/rzn5rx0-2 False -> -
+     /after/0/cut/rzn5rx0-3 True -> False
+     /after/0/cut/rzn5rx0-5 False -> True
+03 hotel-piers 5 values differ
+     /1 point, Esc, pointer still/ms 1836 -> 1898
+     /2 wheel, then nothing/ms 1921 -> 2881
+     /3 wheel, Esc, pointer still/ms 1551 -> 2153
+     /4 rapid wheel/ms 3200 -> 2592
+     /5 wheel, Enter/ms 1752 -> 1747
+04 hotel-piers 36 values differ
+     /2 pointing (preview)/renderer says/2/0 rzn5rx0-2 -> rzn5rx0-3
+     /2 pointing (preview)/renderer says/3/0 rzn5rx0-3 -> rzn5rx0-4
+     /2 pointing (preview)/renderer says/4/0 rzn5rx0-4 -> rzn5rx0-5
+     /2 pointing (preview)/renderer says/5/0 rzn5rx0-5 -> rzn5rx0-6
+     /2 pointing (preview)/renderer says/6/0 rzn5rx0-6 -> rzn5rx0-8
+     /2 pointing (preview)/renderer says/7/0 rzn5rx0-7 -> rzn5rx0-9
+     /4 kept/renderer says/2/0 rzn5rx0-2 -> rzn5rx0-3
+     /4 kept/renderer says/3/0 rzn5rx0-3 -> rzn5rx0-4
+     /4 kept/renderer says/4/0 rzn5rx0-4 -> rzn5rx0-5
+     /4 kept/renderer says/5/0 rzn5rx0-5 -> rzn5rx0-6
+     /4 kept/renderer says/6/0 rzn5rx0-6 -> rzn5rx0-8
+     /4 kept/renderer says/7/0 rzn5rx0-7 -> rzn5rx0-9
+     /5 later edit: width 9'/renderer says/2/0 rzn5rx0-2 -> rzn5rx0-3
+     /5 later edit: width 9'/renderer says/3/0 rzn5rx0-3 -> rzn5rx0-4
+04 hotel-nopiers 36 values differ
+     /2 pointing (preview)/renderer says/2/0 rzn5rx0-2 -> rzn5rx0-3
+     /2 pointing (preview)/renderer says/3/0 rzn5rx0-3 -> rzn5rx0-4
+     /2 pointing (preview)/renderer says/4/0 rzn5rx0-4 -> rzn5rx0-5
+     /2 pointing (preview)/renderer says/5/0 rzn5rx0-5 -> rzn5rx0-6
+     /2 pointing (preview)/renderer says/6/0 rzn5rx0-6 -> rzn5rx0-8
+     /2 pointing (preview)/renderer says/7/0 rzn5rx0-7 -> rzn5rx0-9
+     /4 kept/renderer says/2/0 rzn5rx0-2 -> rzn5rx0-3
+     /4 kept/renderer says/3/0 rzn5rx0-3 -> rzn5rx0-4
+     /4 kept/renderer says/4/0 rzn5rx0-4 -> rzn5rx0-5
+     /4 kept/renderer says/5/0 rzn5rx0-5 -> rzn5rx0-6
+     /4 kept/renderer says/6/0 rzn5rx0-6 -> rzn5rx0-8
+     /4 kept/renderer says/7/0 rzn5rx0-7 -> rzn5rx0-9
+     /5 later edit: width 9'/renderer says/2/0 rzn5rx0-2 -> rzn5rx0-3
+     /5 later edit: width 9'/renderer says/3/0 rzn5rx0-3 -> rzn5rx0-4
+05 hotel-piers same as before
+05 hotel-nopiers same as before
+02 e-rooms same as before
+02 e-clear same as before
+02 e-partial same as before
+02 e-second same as before
+03 rooms 4 values differ
+     /1 point, Esc, pointer still/ms 1814 -> 1824
+     /2 wheel, then nothing/ms 1638 -> 1606
+     /4 rapid wheel/ms 2373 -> 2190
+     /5 wheel, Enter/ms 1526 -> 1543
+03 clear 5 values differ
+     /1 point, Esc, pointer still/ms 1814 -> 1818
+     /2 wheel, then nothing/ms 1631 -> 1606
+     /3 wheel, Esc, pointer still/ms 1516 -> 1543
+     /4 rapid wheel/ms 2372 -> 2236
+     /5 wheel, Enter/ms 1554 -> 1593
+04 rooms same as before
+04 clear same as before
+05 rooms 8 values differ
+     /4 count set/openings/2/0 nbbsqyy -> nonbmqn
+     /targets_in/nbbsqyy 410.0 -> -
+     /targets_in/nonbmqn - -> 410.0
+     /moves/1/id nbbsqyy -> nonbmqn
+     /moves/1/selected nbbsqyy -> nonbmqn
+     /5 after/openings/2/0 nbbsqyy -> nonbmqn
+     /7 redo all/openings/2/0 nbbsqyy -> nonbmqn
+     /8 reopened/openings/2/0 nbbsqyy -> nonbmqn
+05 touch same as before
+230 s
+
+RUN AGAIN:
+02 hotel-nopiers 29 values differ
+     /ifc_window/after-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its 
+     /ifc_window/reopened-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its 
+     /after/0/rows/rzn5rx0/nums - -> [0, 1, 3, 4, 5, 6, 8, 9]
+     /after/0/wins/rzn5rx0-2 {'id': 'rzn5rx0-2', 'wall': 'w5adrgy', 's': 73.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 2, 'sill': 0 -> -
+     /after/0/wins/rzn5rx0-3/s 107.666667 -> 73.666667
+     /after/0/wins/rzn5rx0-4/s 141.666667 -> 107.666667
+     /after/0/wins/rzn5rx0-5/s 175.666667 -> 141.666667
+     /after/0/wins/rzn5rx0-6/s 209.666667 -> 175.666667
+     /after/0/wins/rzn5rx0-7 {'id': 'rzn5rx0-7', 'wall': 'w5adrgy', 's': 243.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 7, 'sill':  -> -
+     /after/0/wins/rzn5rx0-8 - -> {'id': 'rzn5rx0-8', 'wall': 'w5adrgy', 's': 209.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 8, 'sill': 
+     /after/0/wins/rzn5rx0-9 - -> {'id': 'rzn5rx0-9', 'wall': 'w5adrgy', 's': 243.666667, 'width': 20.666667, 'row': 'rzn5rx0', 'i': 9, 'sill': 
+     /after/0/cut/rzn5rx0-2 False -> -
+     /after/0/cut/rzn5rx0-3 True -> False
+     /after/0/cut/rzn5rx0-5 False -> True
+05 hotel-piers same as before
+75 s

@@ -25,7 +25,7 @@ import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './c
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
 import { openElevation } from './elevation.js';
-import { lostDoors } from './rows.js';
+import { upset } from './rows.js';
 import { shaped, nameOf } from './profile.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 
@@ -116,6 +116,7 @@ window.addEventListener('pageshow', (e) => { if (e.persisted) followOther(); });
 setTimeout(versionsBar, 0);
 // ---------- core loop ----------
 function recompute({ keepForks = false } = {}) {
+  if (asking && !stay(asking)) closeAsk();      // undone, another level, another version: the question was about a plan that is not the one here
   state = levelState(project.activeLevel);
   refreshSite();
   refreshAxes();
@@ -521,15 +522,33 @@ function keepTags(op) {
   }
   return fix.length ? { t: 'batch', ops: [op, ...fix], label: describeOp(op, names) } : op;
 }
-function commit(op) {
-  op = keepTags(stamp(op));
-  const was = state, forked = hist.commit(L(), op);
+// Every edit comes through here. One that would take an entrance away, or put it in another opening, without saying so itself is asked about first
+// (rows.js, upset): until the answer nothing is in the plan, its history or the browser's storage. first: what has to happen just before it is kept.
+// True: it is in. False: it waits for the answer.
+let asking = null;
+const spot = () => [L(), L().current, L().head, hist.branch(L()).ops.length], stay = (a) => a.spot.every((x, i) => x === spot()[i]);
+function commit(op, first = null) {
+  op = keepTags(stamp(op)); closeAsk();
+  const s = cloneState(state), u = upset(state, applyOp(s, op), op); if (u) { ask(op, u, s, first); return false; }
+  first?.(); put(op); return true;
+}
+function put(op) {
+  const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;
   recompute();
-  // a column or a wall was moved, not the row: the edit stands, but an entrance that went with its space is said
-  const went = lostDoors(was, state).length; if (went) toast(`${went > 1 ? `${went} entrances` : 'An entrance'} went: no room is left where ${went > 1 ? 'they' : 'it'} stood. Undo brings ${went > 1 ? 'them' : 'it'} back`);
 }
+function closeAsk() { if (!asking) return false; asking = null; bar('ask'); return true; }
+const leaveIt = () => { if (closeAsk()) { preview = null; recompute({ keepForks: true }); elev?.refresh?.(); } };
+function ask(op, { lost, moved }, after, first) {
+  const many = (n) => (n > 1 ? `${n} entrances` : 'an entrance'), far = moved.map((m) => fmtIn(m.by * CELL_IN)), it = (n, a, b) => (n > 1 ? b : a), out = [];
+  if (lost.length) out.push(`take away ${many(lost.length)}: ${lost.every((o) => after.walls[o.wall]) ? `no room is left where ${it(lost.length, 'it stands', 'they stand')}` : `the wall ${it(lost.length, 'it is', 'they are')} in would go`}`);
+  if (moved.length) out.push(`put ${many(moved.length)} in another opening, ${[...new Set(far)].join(' and ')} along the wall`);
+  const a = asking = { spot: spot(), show: () => previewOp(op) };
+  bar('ask', `<span>This would ${out.join(', and ')}. Nothing has changed yet.</span><button>Leave it as it was</button><button>Do it anyway</button>`, [leaveIt, () => { if (asking !== a || !stay(a)) return leaveIt(); closeAsk(); first?.(); put(op); elev?.refresh?.(); }]);
+  a.show();
+}
+window.addEventListener('keydown', (e) => { if (asking && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); leaveIt(); } }, true);
 
 function previewOp(op) {
   const s = cloneState(state); applyOp(s, stamp(op));
@@ -1193,7 +1212,7 @@ function endChain() {
 // commit one wall of the chain ending at b; close the chain if it landed on a wall or back at its start
 function chainCommit(op, snapKind) {
   const b = [op.x2, op.y2]; ui.dirPick = 0;
-  preview = null; commit(op); acquire(b);
+  preview = null; if (!commit(op)) { endChain(); asking.show(); return; } acquire(b);
   const done = snapKind === 'end' || snapKind === 'on' || snapKind === 'perp' || dist(b, chain.first) < JOIN_EPS;
   if (done) { endChain(); ui.selSet.clear(); ui.selSet.add(op.id); recompute({ keepForks: true }); return; }
   chain = { a: b, into: travelAt(state.walls[op.id], 1), id: rid('w'), first: chain.first, lastLen: dist([op.x1, op.y1], b) }; ui.chain = b; setState('chain'); paint();
@@ -1411,7 +1430,7 @@ function applyNumeric() {
   if (kind === 'Offset') { ui.numPrompt = null; const r = offsetOp(state, ui.sel, v.inches / CELL_IN); run(r); return; }
 }
 // commit an edit.js result, or say why not
-function run(r, select = true) { if (!r) return; if (r.error) { toast(r.error); return false; } if (select && r.ids) { ui.selSet.clear(); r.ids.forEach((id) => ui.selSet.add(id)); } commit(r.op); return true; }
+function run(r, select = true) { if (!r) return; if (r.error) { toast(r.error); return false; } if (select && r.ids) { ui.selSet.clear(); r.ids.forEach((id) => ui.selSet.add(id)); } return commit(r.op); }
 const selIds = () => [...ui.selSet].filter(entity);
 window.addEventListener('keydown', (e) => {
   if (typing(e.target)) return;
@@ -1541,7 +1560,7 @@ function rotateSelected(dir = 1) {
   run(rotateOp(state, ids, dir > 0 ? -90 : 90), false);
 }
 
-function doUndo() { hist.undo(L()); preview = null; recompute(); }
+function doUndo() { if (asking) { leaveIt(); return; } hist.undo(L()); preview = null; recompute(); }
 function doRedo() { if (hist.redo(L())) { preview = null; recompute(); } else toast('Nothing to redo'); }
 function setTool(t) {
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
@@ -1941,7 +1960,7 @@ function renderForks() {
       <div class="row"><button data-apply="${i}">Apply</button><button data-forkwith="${i}">Fork with it</button></div></div>`).join('')
     : `<p class="muted">${ui.slow > 80 ? 'Suggestions rest on a floor this large.' : 'Looking for nearby moves that score better…'}</p>`);
   el.querySelectorAll('[data-apply]').forEach((b) => (b.onclick = () => commit(forks[+b.dataset.apply].op)));
-  el.querySelectorAll('[data-forkwith]').forEach((b) => (b.onclick = () => { const f = forks[+b.dataset.forkwith]; hist.fork(L(), f.label); commit(f.op); }));
+  el.querySelectorAll('[data-forkwith]').forEach((b) => (b.onclick = () => { const f = forks[+b.dataset.forkwith]; commit(f.op, () => hist.fork(L(), f.label)); }));
 }
 
 const metricCache = new Map();

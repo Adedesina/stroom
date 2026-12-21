@@ -82,7 +82,7 @@ const TIE = 1 / 6 + EPS, spaceOf = (B, u) => B.findIndex(([a, b]) => u > a + EPS
 export const NONE = 'an entrance would be left with no opening', TWO = 'it is not clear which opening an entrance should go to', WAY = 'Move the entrance or take its door out first.';
 export const refusal = (why) => `Not changed: ${why}. ${WAY}`;
 // was: the openings there are, [{ i, u (middle, cells), door }]; r: the rule they go to. Gives the number of each new opening, first to last
-function carry(s, was, r) {
+function carry(s, was, r, back = false) {      // back: an opening that comes back takes the first number that is missing, as in every evenly spaced row
   const F = frame(s.walls[r.wall]), B = bays(s, r.wall), a = solveRow(r, F.L, r.between ? B : []); if (a.clash) return { clash: a.clash };
   const at = a.at.map((x) => r.a + x + a.width / 2), old = [...was].sort((p, q) => p.u - q.u), home = at.map((u) => spaceOf(B, u)), want = new Map();
   const may = (o, k) => { if (!r.between) return true; const h = spaceOf(B, o.u); return h >= 0 ? home[k] === h : Math.abs(at[k] - o.u) < a.width; };      // one that stands on a column may go to either side of it
@@ -99,7 +99,7 @@ function carry(s, was, r) {
     if (o.door ? want.get(o) === k : !taken.has(k) && may(o, k)) { const t = [z[0] + (o.door ? n + 1 : 1), z[1] + Math.abs(at[k] - o.u), 3]; if (more(t, b) >= 0) b = t; } best[x][k] = b;
   }
   const got = new Array(m).fill(null); for (let x = 0, k = 0; x < n && k < m;) { const q = best[x][k][2]; if (q === 3) got[k++] = old[x++].i; else if (q === 1) x++; else k++; }
-  let next = Math.max(-1, ...old.map((o) => o.i), ...Object.keys(r.own || {}).map(Number)) + 1; got.forEach((i, k) => { if (i == null) got[k] = next++; });
+  let next = Math.max(-1, ...old.map((o) => o.i), ...Object.keys(r.own || {}).map(Number)) + 1; const free = back ? Array.from({ length: next }, (_, i) => i).filter((i) => !got.includes(i)) : []; got.forEach((i, k) => { if (i == null) got[k] = free.shift() ?? next++; });
   return { nums: got, place: Object.fromEntries(got.map((i, k) => { const u = at[k]; return [i, [...F.at(u).p.map(r6), r6(u), ...(a.key?.[k] || [])]]; })) };
 }
 const told = (r, c) => (r.between ? { place: c.place, nums: null } : { place: null, nums: c.nums.every((i, k) => i === k) ? null : c.nums });
@@ -110,11 +110,22 @@ function slots(s, r) {
   if (r.between) return Object.entries(r.place || {}).map(([i, p]) => ({ i: +i, u: p[2], door: door(+i) }));
   return a.at.map((x, k) => ({ i: r.nums?.[k] ?? k, u: r.a + x + a.width / 2, door: door(r.nums?.[k] ?? k) }));
 }
-// setRow to another arrangement: { set } with the numbers in it, or { say }. From even to even the numbers run on from the first as they always have
+// setRow to another arrangement: { set } with the numbers in it, or { say }. From even to even a row without an entrance is numbered from the first, as it
+// always was. An entrance goes to the nearest opening there too; where that is not one clear answer it keeps its number, and the edit is asked about (upset)
 export function rearranged(s, id, set) {
   const r = s.rows[id], to = { ...r, ...set }; for (const k in set) if (set[k] === null) delete to[k];
-  if (!r.between && !to.between) { const a = solveRow(to, frame(s.walls[r.wall]).L); return !a.clash && slots(s, r).some((o, k) => o.door && k >= a.n) ? { say: refusal(NONE) } : { set }; }
-  const c = carry(s, slots(s, r), to); return c.say ? c : { set: c.clash ? set : { ...set, ...told(to, c) } };
+  const was = slots(s, r), even = !r.between && !to.between;
+  if (even && !was.some((o) => o.door)) return { set };
+  if (even) {
+    const a = solveRow(to, frame(s.walls[r.wall]).L); if (!a.clash && was.some((o, k) => o.door && k >= a.n)) return { say: refusal(NONE) };
+    // the numbers run on as they always have wherever that leaves every entrance in the opening nearest to it, or start from the first again where that does
+    // (and no two change places): so 10, 8 and 10 again is the row it was
+    const at = a.clash ? [] : a.at.map((x) => to.a + x + a.width / 2), near = (o, k) => k < at.length && at.every((u, x) => x === k || Math.abs(u - o.u) - Math.abs(at[k] - o.u) >= TIE);
+    if (a.clash || was.every((o, k) => !o.door || near(o, k))) return { set };
+    if (r.nums && r.nums.every((v, k) => !k || v > r.nums[k - 1]) && was.every((o) => !o.door || near(o, o.i))) return { set: { ...set, nums: null } };
+  }
+  const c = carry(s, was, to, even); if (even && c.say) return { set };
+  return c.say ? c : { set: c.clash ? set : { ...set, ...told(to, c) } };
 }
 // One opening on its own becomes a row: it keeps its id and its door. { row } or { say }
 export function rowFrom(s, o, row) {
@@ -124,6 +135,32 @@ export function rowFrom(s, o, row) {
 }
 // The entrances a row lost because it was worked out again, not because anyone took them away
 export const lostDoors = (a, b) => Object.values(a.wins).filter((o) => o.door && o.row && !b.wins[o.id] && b.rows?.[o.row] && !b.rows[o.row].own?.[o.i]?.gone);
+
+// ---- before an edit is kept: would it take an entrance away, or put it in another opening, without anyone asking for that? ----
+// a: the state now; b: the state as the edit would leave it. { lost: [door or opening], moved: [{ o, by (cells) }] }, or null. Any edit, whatever made it.
+const named = (op, out = { gone: new Set(), rows: new Map() }) => {      // what the edit itself says to take away
+  if (op.t === 'batch') op.ops.forEach((q) => named(q, out));
+  else if (['delWin', 'delDoor', 'delWall'].includes(op.t) || (op.t === 'delRow' && !op.keep) || (op.t === 'setWin' && op.set.door === null)) out.gone.add(op.id);
+  else if (op.t === 'setRow' && (op.set.own !== undefined || op.set.door === null)) out.rows.set(op.id, op.set.own || {});
+  return out;
+};
+export function upset(a, b, op) {
+  const N = named(op), lost = [], moved = [], asked = (o) => N.gone.has(o.id) || N.gone.has(o.wall) || N.gone.has(o.row) || (N.rows.has(o.row) && !N.rows.get(o.row)[o.i]?.door);
+  for (const o of Object.values(a.doors)) if (!b.doors[o.id] && !asked(o)) lost.push(o);
+  for (const o of Object.values(a.wins)) if (o.door && !asked(o)) { if (!b.wins[o.id]?.door) lost.push(o); else { const by = elsewhere(a, b, o); if (by != null) moved.push({ o, by }); } }
+  return lost.length || moved.length ? { lost, moved } : null;
+}
+// How far an entrance goes if it ends up in another opening of its row than the one that stands where it stood; null if it does not. In the same space
+// between the same columns, or the same one of as many, it is the same opening, however far the wall or the columns took it.
+function elsewhere(a, b, o) {
+  const p = a.rows?.[o.row], q = b.rows?.[o.row]; if (!p || !q || !a.walls[p.wall] || !b.walls[q.wall]) return null;
+  const P = p.place?.[o.i], Q = q.place?.[o.i]; if (p.between && p.between === q.between && P && Q && [3, 4, 5].every((k) => P[k] === Q[k])) return null;
+  const was = slots(a, p), now = slots(b, q); if (!p.between && !q.between && was.length === now.length) return null;
+  const F = frame(a.walls[p.wall]), G = frame(b.walls[q.wall]), to = (u) => (Math.abs(F.L - G.L) < EPS ? u : G.along(F.at(u).p)), e = was.find((x) => x.i === o.i), f = now.find((x) => x.i === o.i); if (!e || !f) return null;
+  const u = to(e.u), far = Math.abs(f.u - u), S = q.between ? bays(a, p.wall).find(([x, y]) => e.u > x + EPS && e.u < y - EPS) || [e.u - o.width, e.u + o.width] : null, [lo, hi] = S ? [to(S[0]), to(S[1])].sort((x, y) => x - y) : [-Infinity, Infinity];
+  const there = (x) => x.u > lo && x.u < hi, stands = new Set(Object.values(b.wins).filter((x) => x.row === o.row).map((x) => x.i));
+  return !there(f) || now.some((x) => x !== f && stands.has(x.i) && there(x) && Math.abs(x.u - u) - far < TIE) ? far : null;
+}
 
 // One opening of a row is changed by hand: it keeps that as its own, and the others keep to the rule. set null: it is taken away.
 export function ownChange(s, id, set) {

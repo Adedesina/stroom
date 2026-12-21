@@ -1,0 +1,139 @@
+{
+ "edit": "column",
+ "name": "uneven",
+ "how": "on",
+ "before": {
+  "openings": [
+   {
+    "id": "rluwpb2-0",
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-1",
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-2",
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-4",
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "rluwpb2-5",
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rluwpb2-4": {
+    "mid_in": 645.0,
+    "head": 86,
+    "swing": -1,
+    "width_in": 40.0
+   }
+  },
+  "steps": [
+   [
+    11,
+    11
+   ]
+  ],
+  "walls": 8
+ },
+ "asked": "",
+ "after": {
+  "openings": [
+   {
+    "id": "rluwpb2-0",
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-1",
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-2",
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-4",
+    "mid_in": 574.5,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "rluwpb2-6",
+    "mid_in": 715.5,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-5",
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rluwpb2-4": {
+    "mid_in": 574.5,
+    "head": 86,
+    "swing": -1,
+    "width_in": 40.0
+   }
+  },
+  "steps": [
+   [
+    12,
+    12
+   ]
+  ],
+  "walls": 9
+ },
+ "writes_when_kept": 2,
+ "next_edit": {
+  "id": "rluwpb2-4",
+  "swing": [
+   -1,
+   1
+  ],
+  "the_rest_same": true,
+  "asked": "",
+  "undone": true
+ },
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "errors": [],
+ "blocked": [],
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "after-L1": "IN THE FILE\n9 solid wallsthickness, height and line\n6 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n6 windowsa plain pane: no frame\n9 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ }
+}
