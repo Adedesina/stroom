@@ -23,7 +23,14 @@ function sliceGeometry(sl) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
 }
+// a closed mesh: smooth where its faces run on into each other, sharp where they turn
+function meshGeometry({ v, t }) {
+  const N = t.map(([i, j, k]) => { const a = v[i], b = v[j], c = v[k], u = [(b[0] - a[0]) * FT, (b[1] - a[1]) * FT, b[2] - a[2]], w = [(c[0] - a[0]) * FT, (c[1] - a[1]) * FT, c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return n; }), L = N.map((n) => Math.hypot(...n) || 1), at = v.map(() => []); t.forEach((T, f) => T.forEach((i) => at[i].push(f)));
+  const pos = [], nor = []; t.forEach((T, f) => { for (const i of [T[0], T[2], T[1]]) { const s = [0, 0, 0]; for (const g of at[i]) if ((N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2]) / L[f] / L[g] > 0.92) for (let k = 0; k < 3; k++) s[k] += N[g][k]; const l = Math.hypot(...s) || 1; pos.push(v[i][0] * FT, v[i][2], v[i][1] * FT); nor.push(s[0] / l, s[2] / l, s[1] / l); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
+}
 export function prismGeometry(pr) {
+  if (pr.mesh) return [meshGeometry(pr.mesh)];
   if (pr.slices) return [sliceGeometry(pr.slices)];
   const geoms = [];
   for (const { outer, holes } of shapesOf(pr.rings)) {
@@ -54,7 +61,8 @@ export function wallEdges(geo, prisms) {
   const grid = new Map(), G = 100; for (const pr of walls) for (const r of pr.rings) for (const q of r) { const k = `${Math.floor(q[0] * G)},${Math.floor(q[1] * G)}`, l = grid.get(k); if (l) l.push([q, pr.y1]); else grid.set(k, [[q, pr.y1]]); }
   const tops = (p) => { const i = Math.floor(p[0] * G), j = Math.floor(p[1] * G), out = []; for (let x = i - 1; x <= i + 1; x++) for (let y = j - 1; y <= j + 1; y++) for (const [q, t] of grid.get(`${x},${y}`) || []) if (Math.abs(q[0] - p[0]) < 1e-3 && Math.abs(q[1] - p[1]) < 1e-3) out.push(t); return out; };
   const topAt = (p) => Math.max(0, ...tops(p)), lowAt = (p) => Math.min(...tops(p));
-  const outline = [...geo.plan, ...geo.apart.flatMap((g) => g.rings)];
+  for (const p of prisms) if (p.edges && p.part !== 'glass') for (const [a, b] of p.edges) segs.push([a[0], a[2], a[1], b[0], b[2], b[1], 'opening']);
+  const outline = [...(geo.bare || geo.plan), ...geo.apart.flatMap((g) => g.rings)];
   const openV = new Map();   // opening corners: a jamb runs from the sill (or the floor) to the head
   for (const pr of prisms) if (pr.part === 'sill' || pr.part === 'head') for (const r of pr.rings) for (const q of r) { const k = `${q[0].toFixed(3)},${q[1].toFixed(3)}`; const span = openV.get(k) || {}; span[pr.part] = pr; openV.set(k, span); }
   for (const pr of prisms) if (pr.corners) {      // an arch: its jambs run up to the spring line, then the curve itself on both faces
@@ -76,7 +84,7 @@ export function wallEdges(geo, prisms) {
     segs.push([a[0], 0, a[1], a[0], topAt(a), a[1], 'crease']); if (lo < topAt(a)) segs.push([a[0], lo, a[1], a[0], topAt(a), a[1], 'crease']);
   }
   // the soffits and sills of openings
-  for (const pr of prisms) if (pr.part !== 'wall' && pr.part !== 'glass' && !pr.slices) for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
+  for (const pr of prisms) if (pr.part !== 'wall' && pr.part !== 'glass' && !pr.slices && !pr.mesh) for (const r of pr.rings) for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length], y = pr.part === 'sill' ? pr.y1 : pr.y0;
     segs.push([a[0], y, a[1], b[0], y, b[1], 'opening']);
   }
@@ -242,7 +250,7 @@ export function create3D(el) {
       // section poché: when the walls are cut, the cut faces are solid ink, like a drawn section
       if (cutHere) {
         const pocheM = new THREE.MeshBasicMaterial({ color: L.poche, side: THREE.DoubleSide });
-        for (const pr of prisms) if (pr.part === 'wall') for (const { outer, holes } of shapesOf(pr.rings)) {
+        for (const pr of prisms) if (pr.part === 'wall' || pr.caps?.length && pr.part !== 'glass') for (const { outer, holes } of shapesOf(pr.part === 'wall' ? pr.rings : pr.caps)) {
           const sh = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT)));
           for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT))));
           const cap = new THREE.Mesh(new THREE.ShapeGeometry(sh), pocheM); cap.rotation.x = -Math.PI / 2; cap.position.y = y + pr.y1 + 0.02; gWall.add(cap);

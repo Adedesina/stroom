@@ -316,7 +316,7 @@ export function solveWalls(s, doorGeoms = []) {
   // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
   //    that sits right at a junction never leaves a notch in the joined wall's corner
   const opens = [];
-  for (const d of doorGeoms) if (d.valid) opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), also: d.also?.map((x) => x.id) || [] });
+  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), also: d.also?.map((x) => x.id) || [] });
   for (const wn of s.shell.windows) {
     const W = s.shell.w, H = s.shell.h, c = { N: 0, S: H, W: 0, E: W }[wn.side], v = wn.side === 'W' || wn.side === 'E';
     opens.push({ host: 'shell:' + wn.side, kind: 'window', v, c, lo: wn.a, hi: wn.b, panes: [v ? [[c, wn.a], [c, wn.b]] : [[wn.a, c], [wn.b, c]]] });
@@ -336,6 +336,7 @@ export function solveWalls(s, doorGeoms = []) {
     // the glass (3D): a thin pane along each glazing line, inside the opening
     const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, 0.25))).flat()), cut) : null;
     it.openings.push({ ...o, rings, glass });
+    if (o.jamb) it.jambs = [...(it.jambs || []), ...(met.length ? intersect(o.jamb, cut) : o.jamb)];      // the wall that stands within a splayed opening, as the plan cuts it
     it.primary = difference(it.primary, cut);
     for (const b of o.also || []) { const h = byId.get(b); if (h) h.primary = difference(h.primary, cut); }      // and out of any wall hidden inside the host
   }
@@ -364,7 +365,8 @@ export function solveWalls(s, doorGeoms = []) {
   // the plan's poché: walls that join are one continuous solid on paper (no line between them).
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);
-  return { walls, joins, plan: union(joined.flatMap((x) => x.rings)), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
+  const bare = union(joined.flatMap((x) => x.rings)), jambs = items.flatMap((it) => it.jambs || []);
+  return { walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
 }
 
 // Each wall is cut on its own, so at an angle two neighbours can land a rounding step (1e-4 cell) apart along the

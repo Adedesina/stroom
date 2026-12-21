@@ -224,12 +224,15 @@ export function draw(cv, view, s, A, ui) {
   const selG = !many && ui.sel && geo.walls.get(ui.sel);
   for (const wg of geo.walls.values()) if (isSel(wg.id)) { ringPath(wg.rings.length ? wg.rings : []); g.strokeStyle = HALO; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; if (!wg.rings.length || s.walls[wg.id]?.kind) { g.lineCap = 'round'; g.beginPath(); wg.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; } }
   g.fillStyle = INK; ringPath(geo.plan); g.fill('evenodd');
+  // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
+  for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = INK; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
   // windows: two glazing lines along each pane (following a curved wall, or straight panes)
   for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
-    g.strokeStyle = INK; g.lineWidth = 1; const k = wg.t * 0.22;
+    g.strokeStyle = INK; g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
     for (const pn of o.panes) for (const side of [-1, 1]) { g.beginPath(); offsetLine(pn, k * side).forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
-    if (o.panes.length > 1) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], was = o.panes[i - 1], d = norm2(o.panes[i][1], was[was.length - 2]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
+    if (o.bars) { g.fillStyle = INK; for (const r of o.bars) { ringPath([r]); g.fill(); } }
+    if (o.panes.length > 1 && !o.form) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], was = o.panes[i - 1], d = norm2(o.panes[i][1], was[was.length - 2]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
   }
   for (const wn of A.wins || []) if (!wn.valid) { g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
   // curtain walls: a mullion square across the wall at every division; glass partitions: a thin frame line at each end
@@ -581,11 +584,17 @@ function paperGrain(g, w, h) {
   g.fillStyle = GRAIN; g.fillRect(0, 0, w, h);
 }
 
+// where a plumb line at (x, y) goes in and out of a closed solid, from the bottom up
+function upThrough(m, x, y) {
+  const z = []; for (const [i, j, k] of m.t) { const a = m.v[i], b = m.v[j], c = m.v[k], d = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(d) < 1e-12) continue; const u = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / d, v = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / d; if (u >= 0 && v >= 0 && u + v < 1) z.push(a[2] + (b[2] - a[2]) * u + (c[2] - a[2]) * v); }
+  return z.sort((p, q) => p - q);
+}
 // Section drawn from the real wall solids: each 0.25-cell column of the plan is scanned for the walls it crosses.
 // Where the cut line passes through a solid it is filled ink (poché); solids beyond are pale and fade with distance.
 function drawSection(g, A, L, X, Y, S, c, W) {
   const P = SHEET, ox = A.ox || 0, oy = A.oy || 0, base = Y(oy) - 3 * S, hy = (ft) => base - (ft / 0.5) * S;
   const prisms = boxes(wallPrisms(A.geo, false)), items = [], dx = 0.25, near = [];
+  const whole = [...new Set(prisms.map((p) => p.whole).filter(Boolean))].map((p) => ({ ...p, box: [Math.min(...p.mesh.v.map((q) => q[0])), Math.max(...p.mesh.v.map((q) => q[0]))] }));
   let top = 0, x0 = 1e9, x1 = -1e9;
   for (const rm of A.rooms) { x0 = Math.min(x0, rm.minI + ox); x1 = Math.max(x1, rm.maxI + 1 + ox); }
   for (const pr of prisms) top = Math.max(top, pr.y1);
@@ -597,10 +606,12 @@ function drawSection(g, A, L, X, Y, S, c, W) {
       ys.sort((a, b) => a - b);
       for (let k = 0; k + 1 < ys.length; k += 2) {
         if (ys[k] >= c) continue; const hit = ys[k + 1] > c, d = hit ? 0 : c - ys[k + 1];
+        if (hit && pr.whole) continue;      // a shaped solid: what the cut goes through is measured on the solid itself, below
         items.push({ x0: x, x1: x + dx, y0: pr.y0, y1: pr.y1, d, cut: hit, part: pr.part });
         if (pr.part !== 'glass' && (!best || d < best.d)) best = { d, y1: pr.y1 };
       }
     }
+    for (const pr of whole) if (xm > pr.box[0] && xm < pr.box[1]) { const z = upThrough(pr.mesh, xm, c); for (let k = 0; k + 1 < z.length; k += 2) { items.push({ x0: x, x1: x + dx, y0: z[k], y1: z[k + 1], d: 0, cut: true, part: pr.part }); if (pr.part !== 'glass') best = { d: 0, y1: Math.max(best?.d === 0 ? best.y1 : 0, z[k + 1]) }; } }
     near.push({ x, ...(best || { d: -1, y1: 0 }) });
   }
   for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: 0, y1: p.def.h / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }

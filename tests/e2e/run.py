@@ -2658,6 +2658,69 @@ def rp05(app):
     return none and 'could not be loaded' in say and again, f'"{say}"; opens after: {again}', app.shot('RP05_ifc')
 
 
+# ---------- GE: general shapes: any outline, a solid or a cut between outlines, a frame that divides one ----------
+# where a place on the wall (cells along, inches up) is on the screen, read from the elevation's own numbers
+def evat(app, s, z):
+    q = app.ev("""(() => { const w = __rg.state.walls.w, L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), c = document.querySelector('#evC'), up = !document.querySelector('.ev-up').hidden && +document.querySelector('#evUp').value; return [c.clientWidth, c.clientHeight, L, Math.min(w.height, __rg.state.clearH ?? 1e9), up]; })()"""); b = evc(app); k = min((q[0] - (320 if q[4] else 150)) / q[2], ((q[1] - 92) / q[3]) * 6)
+    return (b['x'] + (q[0] - q[2] * k) / 2 + s * k, b['y'] + q[1] - 52 - z * k / 6)
+def tap(app, *p): app.p.mouse.move(*p); app.p.mouse.down(); app.p.mouse.up(); app.p.wait_for_timeout(60)
+def press(app, k): app.p.click(f'[data-b="{k}"]'); app.p.wait_for_timeout(150)
+def otype(app, k, v): typed(app, f'[data-o="{k}"]', v)
+def thick(n=48, h=228): return [{**o, 'thick': n if o['id'] == 'w' else 12, 'height': h} for o in hall(120)]
+def high(app, h=240): app.ev(f"(__rg.project.compartments['unit-1'].height = {h}, __rg.recompute(), 0)")
+def big(app): app.p.click('#evBig'); app.p.wait_for_timeout(150)
+
+
+@test('GE01', 'Draw any outline, corner by corner, then change it', 'Five clicks make a five-sided opening; a corner is dragged and typed, an edge bent, a corner added and removed; a crossing is refused; Esc, undo and redo are exact')
+def ge01(app):
+    app.reset(thick(12), scale=5, ox=300, oy=250); high(app); t0 = whole(app); elev(app); big(app); app.p.click('[data-sh=free]'); pts = [(40, 20), (60, 20), (64, 80), (50, 130), (36, 80)]
+    tap(app, *evat(app, *pts[0])); tap(app, *evat(app, *pts[1])); app.key('Escape'); none = whole(app) == t0; app.p.click('[data-sh=free]')
+    for q in pts: tap(app, *evat(app, *q))
+    tap(app, *evat(app, *pts[0])); app.p.wait_for_timeout(200); o = wins(app)[0]; made = [o['s'], o['width'], o['sill'], o['head'], len(o['shape']['v'])]; t1 = whole(app)
+    press(app, 'edit'); evdrag(app, evat(app, 50, 130), evat(app, 50, 160)); up = wins(app)[0]['head']; otype(app, 'cz', '170"'); ty = wins(app)[0]['head']; tap(app, *evat(app, *pts[1])); app.p.wait_for_timeout(80); otype(app, 'cs', '10"'); arc = [bool(c.get('mid')) for c in wins(app)[0]['shape']['v']]
+    press(app, 'cadd'); n1 = len(wins(app)[0]['shape']['v']); app.key('Delete'); n2 = len(wins(app)[0]['shape']['v']); t2 = whole(app)
+    evdrag(app, evat(app, 50, 170), evat(app, 50, 5)); refused = whole(app) == t2; say = app.p.inner_text('#toast'); shot = app.shot('GE01_outline')
+    k = 0
+    while whole(app) != t0 and k < 20: app.key('Meta+z'); k += 1
+    back = whole(app) == t0
+    for _ in range(20): app.key('Meta+Shift+z')
+    ok = none and max(abs(a - b) for a, b in zip(made, [36, 28, 20, 130, 5])) < .2 and abs(up - 160) <= 1 and abs(ty - 170) < .01 and sum(arc) == 1 and [n1, n2] == [6, 5] and refused and 'cross' in say and back and whole(app) == t2
+    return ok, f'Esc leaves nothing {none}; made {made}; dragged to {up}, typed {ty}; bent edges {sum(arc)}; corners {n1} then {n2}; crossing refused {refused} "{say}"; {k} undos back {back}, redo {whole(app) == t2}', shot
+
+
+@test('GE02', 'A cut between two outlines at two depths', 'The glass is set back and a larger outline put on the face: plan, 3D and the volume taken out agree with sums by hand; the front follows when the opening changes')
+def ge02(app):
+    app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 50, 0), evat(app, 70, 100)); app.p.click('#evMore'); otype(app, 'at', '48"'); press(app, 'more'); d = wins(app)[0]['outs'][0]['d']
+    if d != 0: otype(app, 'd', '0"')
+    for k in 'lr': otype(app, k, '12"')
+    otype(app, 't', '24"'); o = wins(app)[0]
+    VOL = """(async () => { const F = await import('/src/form.js'), L = await import('/src/loft.js'), g = __rg.A.wins[0], f = g.form, m = F.wallRound({ ...f.o }, f.T, 228, []), [a, b] = F.spanOf(f.o, f.T); return { closed: L.closed(m), cut: (b - a) * f.T * 228 - L.volume(m), jamb: g.jamb.map(r => Math.abs(r.reduce((s, p, i) => s + p[0] * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * p[1], 0) / 2) * 36), ok: f.ok, why: f.why }; })()"""
+    v = app.ev(VOL); W, H = o['width'] * 6, o['head']; hand = 48 / 6 * (W * H + 4 * (W + 12) * (H + 12) + (W + 24) * (H + 24))      # a prismatoid
+    s0 = o['s']; typed(app, '[data-f=width]', "8'"); q = wins(app)[0]; v2 = app.ev(VOL); hand2 = 8 * (96 * H + 4 * 108 * (H + 12) + 120 * (H + 24)); shot = app.shot('GE02_flare')
+    app.p.click('#evX'); app.p.click('#b3d'); app.p.wait_for_timeout(900); shot = app.shot('GE02_flare')
+    ok = v['ok'] and v['closed'] and abs(v['cut'] - hand) < 1 and abs(v2['cut'] - hand2) < 1 and q['outs'][0]['l'] == 12
+    return ok, f'cut {v["cut"]:.1f} cubic in, by hand {hand:.1f}; after 8 ft wide {v2["cut"]:.1f}, by hand {hand2:.1f}; closed {v["closed"]}; front still 12 in wider each side', shot
+
+
+@test('GE03', 'Divide an outline with posts and rails', 'Frame, two posts and a rail by button; dragged, typed, stopped short, deleted; the parts add up to the whole opening every time')
+def ge03(app):
+    app.reset(thick(12), scale=5, ox=300, oy=250); high(app); elev(app); big(app); app.p.click('[data-sh=arch]'); evdrag(app, evat(app, 45, 0), evat(app, 75, 180)); app.p.click('#evMore'); press(app, 'frame'); press(app, 'post'); press(app, 'post'); press(app, 'rail'); f = wins(app)[0]['frame']; n = [len(f['posts']), len(f['rails'])]
+    SUM = """(async () => { const F = await import('/src/form.js'), P = await import('/src/profile.js'), L = await import('/src/loft.js'), o = Object.values(__rg.state.wins)[0], p = F.framed(o, null), a = p.reduce((s, q) => s + Math.abs(L.areaOf(q.outer)) - q.holes.reduce((x, h) => x + Math.abs(L.areaOf(h)), 0), 0); return [a, Math.abs(L.areaOf(P.facets(P.outline(o), .05))), p.filter(q => q.kind === 'pane').length]; })()"""
+    a = app.ev(SUM); o = wins(app)[0]; m = o['s'] + o['width'] / 2; z = f['rails'][0]['z']; app.key('Escape'); W = o['width']; evdrag(app, evat(app, m + W * .11, z), evat(app, m + W * .11, 120)); z2 = wins(app)[0]['frame']['rails'][0]['z']; otype(app, 'bz', "8'"); z3 = wins(app)[0]['frame']['rails'][0]['z']
+    p = wins(app)[0]['frame']['posts'][0]; tap(app, *evat(app, m + p['u'] / 6, o['head'] / 2)); app.p.wait_for_timeout(100); otype(app, 'b1', '96"'); b = app.ev(SUM); shot = app.shot('GE03_frame'); app.key('Delete'); n2 = len(wins(app)[0]['frame']['posts']); c = app.ev(SUM)
+    ok = n == [2, 1] and abs(z2 - 120) <= 1 and abs(z3 - 96) < .01 and n2 == 1 and all(abs(q[0] - q[1]) < 1 for q in (a, b, c)) and [a[2], b[2], c[2]] == [6, 5, 4]
+    return ok, f'posts and rails {n}; rail dragged to {z2}, typed to {z3}; panes {a[2]}, one post stopped at the rail {b[2]}, that post deleted {c[2]}; parts less whole {[round(q[0] - q[1], 2) for q in (a, b, c)]} sq in', shot
+
+
+@test('GE04', 'A solid on the wall, and a shape that cannot be made', 'A ledge drawn on the face, its outer outline typed to a taper: volume as by hand, cuts nothing; a flare past the wall end is refused and the last good shape stays')
+def ge04(app):
+    app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 10, 180), evat(app, 110, 204)); o = wins(app)[0]; press(app, f'face:{o["outs"][0]["id"]}'); otype(app, 'd', '36"'); otype(app, 'b', '-12"'); o = wins(app)[0]
+    q = app.ev("""(async () => { const L = await import('/src/loft.js'), F = await import('/src/form.js'), g = __rg.A.solids[0], m = F.bodyOf(g.form.o, []); return [L.closed(m), L.volume(m), __rg.A.wins.length, g.valid]; })()"""); hand = o['width'] * 6 * 36 * (24 + 12) / 2
+    app.key('Escape'); app.key('Escape'); app.p.click('[data-fi=glass]'); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 4, 0), evat(app, 24, 100)); app.p.click('#evMore'); press(app, 'more'); t = whole(app); side = 'l'; otype(app, side, "6'"); kept = whole(app) == t; say = app.p.inner_text('#toast'); shot = app.shot('GE04_solid')
+    ok = q[0] and abs(q[1] - hand) < 1 and q[2] == 0 and q[3] and kept and 'end of the wall' in say
+    return ok, f'ledge {q[1]:.0f} cubic in, by hand {hand:.0f}; closed {q[0]}, cuts nothing {q[2] == 0}; flare past the end refused {kept}: "{say}"', shot
+
+
 # ---------- CT: the catalog ----------
 PNGDIFF = """async ([id, rot, scale]) => {      // an empty plan with the card's picture laid on it, against the plan with the piece placed, at the same scale, pixel for pixel
   const { drawThumb, draw } = await import('/src/render.js'), { place } = await import('/src/catalog.js'), { pieceOf } = await import('/src/assets.js'), { analyze } = await import('/src/analyze.js'), { baseState, applyOp, OPEN_SITE } = await import('/src/model.js');

@@ -13,7 +13,7 @@ export function clearAlong(s, wallId, above, o, skip = new Set()) {
   const reach = above.filter((u) => o.head > u.z0 + 0.05), z0 = [o.sill ?? 0, reach.length ? reach[0].z0 : top];
   for (const [a, b, , id] of standing(s, wallId)) add(a, b, { id, level: '', z: z0, what: 'wall' });
   const other = (q, level) => { const head = q.head ?? 80, sill = q.sill ?? 0; if (!skip.has(q.id) && Math.min(head, o.head) - Math.max(sill, o.sill ?? 0) > 0.5) add(q.s, q.s + q.width, { id: q.id, level, z: [sill, head], what: 'opening' }); };
-  for (const q of [...Object.values(s.wins || {}), ...Object.values(s.doors || {})]) if (q.wall === wallId && q.s != null) other(q, '');
+  for (const q of [...Object.values(s.wins || {}), ...Object.values(s.doors || {})]) if (q.wall === wallId && q.s != null && q.fill !== 'solid') other(q, '');
   for (const u of reach) {
     levels.push(u.name); const z = [u.z0, Math.min(u.z1, top)];
     for (const [a, b, id] of u.solid) add(a, b, { id, level: u.name, z, what: 'wall' });

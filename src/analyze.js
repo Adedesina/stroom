@@ -6,6 +6,7 @@ import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
+import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, inPoly } from './stairs.js';
@@ -199,14 +200,14 @@ export function analyze(s, opts = {}) {
   for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
   // the doors the lifts cut on this level (lifts.js): openings in the walls, not doors a person placed
   const lifts = opts.lifts || [], liftDoors = lifts.map((pl) => liftDoor(s, pl)).filter(Boolean);
-  const wins = [];
-  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
+  const wins = [], solids = [];      // solids: bodies that stand on a wall's face. They cut nothing and bound no room
+  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) (g.kind === 'solid' ? solids : wins).push(g); }
   wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
   // the doors in glazed openings (openings.js, doorIn): a way through like any door, but the wall is already open there
   // It is a way through only where its opening is really cut: an opening a wall runs across is not cut (openings.js), and the door in it
   // stands in solid wall. It keeps its place and its id, and comes back by itself when the opening is cut again.
   const cutHere = new Map(wins.filter((g) => !g.virtual).map((g) => [g.id, g.valid]));
-  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), g = d && doorGeom(s, d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
+  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), T = d && d.deep != null ? wallT(s.walls[o.wall]) * CELL_IN : 0, g = d && doorGeom(s, T ? { ...d, off: (T / 2 - glassAt(o, T)) / CELL_IN } : d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
   const ownDoors = doors.filter((g) => !g.inside);
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
@@ -412,6 +413,9 @@ export function analyze(s, opts = {}) {
 
   // ---- an entrance in an opening that is not cut ----
   for (const g of doors) if (g.shut) add({ key: `shut:${g.id}`, level: 'hard', rule: 'openClash', msg: 'An entrance stands in an opening that is not cut: there is no way through it', at: { x: g.mid[0], y: g.mid[1] }, win: g.inside });
+
+  // ---- a shape between outlines that can't be made: the opening is cut plain meanwhile ----
+  for (const g of [...wins, ...solids]) if (g.form?.why && g.valid !== (g.kind === 'solid')) add({ key: `form:${g.id}`, level: 'hard', rule: 'openClash', msg: g.kind === 'solid' ? `A solid on a wall is not made: ${g.form.why}` : `An opening's other outline is not used: ${g.form.why}. It is cut plain`, at: { x: g.mid[0], y: g.mid[1] }, win: g.id });
 
   // ---- openings that run into each other, or a window across a wall that meets its own (it is then not cut) ----
   {
@@ -729,7 +733,7 @@ export function analyze(s, opts = {}) {
   // ---- stairs: the code (rules.js, IRC R311.7) and what stands in their way ----
   let geoS = null;
   if (ownSt.length || inSt.length) {
-    geoS = solveWalls(s, [...ownDoors, ...wins, ...liftDoors]);
+    geoS = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]);
     const rings = [...geoS.walls.values()].flatMap((g) => g.rings), blocked = (poly) => overlapArea(rings, poly) > 0.15;
     const ctr = (poly) => ({ x: poly.reduce((a, q) => a + q[0], 0) / poly.length, y: poly.reduce((a, q) => a + q[1], 0) / poly.length });
     const aboveRings = opts.aboveRings || [];
@@ -783,9 +787,9 @@ export function analyze(s, opts = {}) {
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
-    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
+    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors])); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
-    through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
+    through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...solids, ...upGeoms(s, list), ...liftDoors]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
     metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };

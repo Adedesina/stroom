@@ -647,7 +647,8 @@ function hitOpening(p) {
     const tol = Math.max((g.t || 0.75) / 2 + 2 / view.scale, 8 / view.scale), c = closest(g.P, q);
     if (c.d < tol && c.d < bd) { bd = c.d; best = g; }
   }
-  return best;
+  const inside = (r) => r.reduce((c, a, i) => { const b = r[(i + 1) % r.length]; return a[1] > q[1] !== b[1] > q[1] && q[0] < a[0] + ((b[0] - a[0]) * (q[1] - a[1])) / (b[1] - a[1]) ? !c : c; }, false);
+  return best || (A.solids || []).find((g) => g.foot.some(inside)) || null;
 }
 function hitWall(p) {
   // any wall, straight, angled or curved: the pointer is on it if it is within its thickness (or a few pixels)
@@ -1720,7 +1721,7 @@ function panelBody() {
   }
   if (id && state.wins[id]) {
     const o = state.wins[id], g = (A.wins || []).find((x) => x.id === id), w = state.walls[o.wall], curved = w && isCurved(w);
-    el.innerHTML = `<h3>${shaped(o) ? nameOf(o) : o.fill === 'none' ? 'Opening' : 'Window'} · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
+    el.innerHTML = `<h3>${o.fill === 'solid' ? 'Solid on a wall' : shaped(o) ? nameOf(o) : o.fill === 'none' ? 'Opening' : 'Window'} · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
       ${g && !g.valid ? '<ul><li class="hard">It runs into a wall that joins this one, or off the end. Drag it clear.</li></ul>' : ''}
       <div class="props">
         <label>Width<input id="nW" type="number" min="12" max="240" step="2" value="${Math.round(o.width * CELL_IN)}"><em>in</em></label>

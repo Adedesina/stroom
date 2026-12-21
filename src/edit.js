@@ -111,7 +111,7 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
   return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out };
 }
 // what a window or an arch looks like, for a copy of it
-const winLook = (o) => ({ sill: o.sill, head: o.head, glaze: o.glaze, ...(o.shape ? { shape: { ...o.shape } } : {}), ...(o.fill ? { fill: o.fill } : {}), ...(o.door ? { door: { ...o.door } } : {}) });
+const winLook = (o) => ({ sill: o.sill, head: o.head, glaze: o.glaze, ...(o.shape ? { shape: { ...o.shape } } : {}), ...(o.fill ? { fill: o.fill } : {}), ...(o.door ? { door: { ...o.door } } : {}), ...Object.fromEntries(['deep', 'outs', 'frame', 'side'].filter((k) => o[k] != null).map((k) => [k, structuredClone(o[k])])) });
 // the clipboard: a self-contained copy of a selection, pasted with its middle at a point
 export function copyOf(s, ids) {
   const P = parts(s, ids), b = bounds(s, ids); if (!b) return null;
