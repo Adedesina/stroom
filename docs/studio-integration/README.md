@@ -87,7 +87,7 @@ An opening that is not cut is still in the drawing, hatched and marked "not cut"
 | | Result |
 |---|---|
 | Planner tests, cut off from the internet | **185 of 201**. The 16 others need live lot or map data: C01 to C11, M01, M02, TF01, TF04, TF05 |
-| The same tests, same code, with the dev server allowed to fetch public map data | 201 of 201 |
+| The same tests with the dev server allowed to fetch public map data, run before the last one-line fix (surroundings on opening a file) | 201 of 201 |
 | Studio tests | 41 of 41 (25 from main, 16 new) |
 | Shape benchmarks | 82 of 82 steps |
 | Unit pages | 58, 164 and 47, no failures |
