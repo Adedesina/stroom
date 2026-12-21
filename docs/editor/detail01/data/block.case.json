@@ -1,0 +1,301 @@
+{
+ "name": "block",
+ "stages": [
+  {
+   "stage": "count",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": {
+    "offered": [
+     "Evenly spaced | 3 of 3 clear | 13\u2032-5\u00bd\u2033 apart",
+     "Centred in the spaces | 3 of 3 clear | 13\u2032-2\u00bc\u2033 to 13\u2032-4\u215e\u2033 apart"
+    ],
+    "chose": "asked",
+    "asked": ""
+   },
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 1,
+   "openings": [
+    1,
+    3
+   ],
+   "doors": [
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    },
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {
+    "nn5un3r": -56.0
+   },
+   "cut": {
+    "L1": "3/3"
+   },
+   "marks": {
+    "L1": []
+   },
+   "errors": [],
+   "reopened": true
+  },
+  {
+   "stage": "outline",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": [
+    "width",
+    "5'"
+   ],
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 3,
+   "openings": [
+    3,
+    3
+   ],
+   "doors": [
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    },
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {
+    "nn5un3r": 12.0,
+    "rw7bs3l-1": 12,
+    "rw7bs3l-2": 12.0
+   },
+   "cut": {
+    "L1": "3/3"
+   },
+   "marks": {
+    "L1": []
+   },
+   "errors": [],
+   "reopened": true
+  },
+  {
+   "stage": "support",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": {
+    "support": "wsimcf8",
+    "from_ft": 23.25,
+    "to_ft": 28.75,
+    "into": "rw7bs3l-1"
+   },
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 3,
+   "openings": [
+    3,
+    3
+   ],
+   "doors": [
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    },
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {},
+   "cut": {
+    "L1": "2/3"
+   },
+   "marks": {
+    "L1": [
+     "A window runs across a wall or past the end of its own: it is not cut"
+    ]
+   },
+   "errors": [],
+   "reopened": true
+  },
+  {
+   "stage": "count again",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": {
+    "offered": [
+     "Evenly spaced, all clear | 3 of 3 clear | 13\u2032-5\u00bd\u2033 apart",
+     "As near to even as fits | 3 of 3 clear | 12\u2032-0\u00bc\u2033 to 14\u2032-10\u00be\u2033 apart",
+     "Centred in the spaces | 3 of 3 clear | 10\u2032-5\u00bc\u2033 to 17\u2032-7\u215c\u2033 apart",
+     "Evenly spaced | 2 of 3 clear, up to 0\u2032-4\u00bd\u2033 in the way | 13\u2032-5\u00bd\u2033 apart"
+    ],
+    "chose": "even",
+    "asked": ""
+   },
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 3,
+   "openings": [
+    3,
+    3
+   ],
+   "doors": [
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    },
+    {
+     "nn5un3r": {
+      "width": 12,
+      "head": 96,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {
+    "nn5un3r": 17.25,
+    "rw7bs3l-1": 17.25,
+    "rw7bs3l-2": 17.25
+   },
+   "cut": {
+    "L1": "3/3"
+   },
+   "marks": {
+    "L1": []
+   },
+   "errors": [],
+   "reopened": true
+  }
+ ],
+ "start": {
+  "openings": [
+   {
+    "id": "nn5un3r",
+    "wall": "w9js688",
+    "left_in": 92.5,
+    "width_in": 84,
+    "sill": 0,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 12,
+     "head": 96,
+     "swing": 1
+    },
+    "row": null
+   }
+  ],
+  "others": "[]",
+  "doors": [],
+  "cut": {
+   "L1": {
+    "nn5un3r": false
+   }
+  },
+  "marks": {
+   "L1": [
+    "Hall: no door to the outside yet",
+    "An entrance stands in an opening that is not cut: there is no way through it",
+    "A window runs across a wall or past the end of its own: it is not cut"
+   ]
+  }
+ },
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n5 solid wallsthickness, height and line\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn.",
+  "after-L1": "IN THE FILE\n5 solid wallsthickness, height and line\n3 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n3 windowsa plain pane: no frame\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "end": {
+  "openings": [
+   {
+    "id": "nn5un3r",
+    "wall": "w9js688",
+    "left_in": 65.75,
+    "width_in": 60,
+    "sill": 0,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 12,
+     "head": 96,
+     "swing": 1
+    },
+    "row": "rw7bs3l"
+   },
+   {
+    "id": "rw7bs3l-1",
+    "wall": "w9js688",
+    "left_in": 227.25,
+    "width_in": 60,
+    "sill": 0,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": null,
+    "row": "rw7bs3l"
+   },
+   {
+    "id": "rw7bs3l-2",
+    "wall": "w9js688",
+    "left_in": 388.75,
+    "width_in": 60,
+    "sill": 0,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": null,
+    "row": "rw7bs3l"
+   }
+  ],
+  "others": "[]",
+  "doors": [],
+  "cut": {
+   "L1": {
+    "nn5un3r": true,
+    "rw7bs3l-1": true,
+    "rw7bs3l-2": true
+   }
+  },
+  "marks": {
+   "L1": []
+  }
+ },
+ "errors": [],
+ "blocked": []
+}

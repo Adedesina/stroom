@@ -1,0 +1,137 @@
+[
+ [
+  "four walls drawn",
+  4
+ ],
+ [
+  "round handles offered",
+  [
+   [
+    21.257078718540917,
+    58.74292128145908
+   ],
+   [
+    54.74292128145908,
+    58.74292128145908
+   ]
+  ]
+ ],
+ [
+  "corner rounded",
+  {
+   "walls": 5,
+   "radius_field": "10\u2032-9\u2033"
+  }
+ ],
+ [
+  "radius typed",
+  "3\u2032"
+ ],
+ [
+  "Level 2 added",
+  {
+   "walls": 5
+  }
+ ],
+ [
+  "heights",
+  [
+   [
+    "Level 1",
+    0,
+    204
+   ],
+   [
+    "Level 2",
+    204,
+    180
+   ]
+  ]
+ ],
+ [
+  "arch",
+  {
+   "id": "nrcjyde",
+   "s": 5.166666,
+   "width": 20.666667,
+   "sill": 0,
+   "head": 348,
+   "shape": {
+    "k": "arch",
+    "rise": 62.000001
+   },
+   "fill": null,
+   "door": {
+    "width": 16,
+    "head": 192,
+    "swing": 1
+   }
+  }
+ ],
+ [
+  "entrance button offered",
+  true
+ ],
+ [
+  "arch",
+  {
+   "id": "n3743sk",
+   "s": 3.166667,
+   "width": 20.666667,
+   "sill": 0,
+   "head": 348,
+   "shape": {
+    "k": "arch",
+    "rise": 62.000001
+   },
+   "fill": null,
+   "door": null
+  }
+ ],
+ [
+  "entrance button offered",
+  true
+ ],
+ [
+  "geometry marks",
+  []
+ ],
+ [
+  "ledge",
+  5
+ ],
+ [
+  "IFC window L1",
+  "IN THE FILE\n5 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\n2 other levelsone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n2 windowsa plain pane: no frame\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ ],
+ [
+  "IFC window L2",
+  "IN THE FILE\n5 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n2 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\n2 other levelsone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 windowsa plain pane: no frame\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ ],
+ [
+  "IFC window L3",
+  "IN THE FILE\n5 guardswritten as a railing\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 other levelsone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 guardsa plain solid panel, as Stroom draws it\n1 free curveshort straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ ],
+ [
+  "reopened",
+  {
+   "levels": 3,
+   "openings": [
+    [
+     "nrcjyde",
+     348,
+     true,
+     null
+    ],
+    [
+     "n3743sk",
+     348,
+     false,
+     null
+    ]
+   ],
+   "marks": [],
+   "errors": []
+  }
+ ]
+]

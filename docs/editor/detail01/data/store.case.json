@@ -1,0 +1,521 @@
+{
+ "name": "store",
+ "stages": [
+  {
+   "stage": "count",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": {
+    "offered": [
+     "Evenly spaced, all clear | 3 of 3 clear | 17\u2032-7\u00be\u2033 apart",
+     "As near to even as fits | 3 of 3 clear | 17\u2032-7\u00be\u2033 to 27\u2032-7\u00be\u2033 apart",
+     "Centred in the spaces | 3 of 3 clear | 6\u2032-9\u215e\u2033 to 30\u2032-1\u215d\u2033 apart",
+     "Evenly spaced | 0 of 3 clear, up to 4\u2032 in the way | 20\u2032-1\u00bd\u2033 apart"
+    ],
+    "chose": "even",
+    "asked": ""
+   },
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 6,
+   "openings": [
+    7,
+    6
+   ],
+   "doors": [
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    },
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {
+    "n7rvgak": 30.56,
+    "rynggd0-2": 61.13
+   },
+   "cut": {
+    "L1": "6/6"
+   },
+   "marks": {
+    "L1": []
+   },
+   "errors": [],
+   "reopened": true
+  },
+  {
+   "stage": "outline",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": [
+    "semi",
+    null
+   ],
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 6,
+   "openings": [
+    6,
+    6
+   ],
+   "doors": [
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    },
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {},
+   "cut": {
+    "L1": "6/6"
+   },
+   "marks": {
+    "L1": []
+   },
+   "errors": [],
+   "reopened": true
+  },
+  {
+   "stage": "support",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": {
+    "support": "w58k6jw",
+    "from_ft": 43.0,
+    "to_ft": 34.0,
+    "into": "n7rvgak"
+   },
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 6,
+   "openings": [
+    6,
+    6
+   ],
+   "doors": [
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    },
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {},
+   "cut": {
+    "L1": "5/6"
+   },
+   "marks": {
+    "L1": [
+     "A window runs across a wall or past the end of its own: it is not cut"
+    ]
+   },
+   "errors": [],
+   "reopened": true
+  },
+  {
+   "stage": "count again",
+   "cancel_leaves_plan": true,
+   "cancel_leaves_file": true,
+   "did": {
+    "offered": [
+     "Evenly spaced, all clear | 3 of 3 clear | 17\u2032-7\u00be\u2033 apart",
+     "As near to even as fits | 3 of 3 clear | 17\u2032-7\u00be\u2033 to 27\u2032-7\u00be\u2033 apart",
+     "Centred in the spaces | 3 of 3 clear | 6\u2032-9\u215e\u2033 to 30\u2032-1\u215d\u2033 apart",
+     "Evenly spaced | 0 of 3 clear, up to 4\u2032 in the way | 20\u2032-1\u00bd\u2033 apart"
+    ],
+    "chose": "even",
+    "asked": ""
+   },
+   "changed": true,
+   "undo": true,
+   "redo": true,
+   "kept_ids": 6,
+   "openings": [
+    6,
+    6
+   ],
+   "doors": [
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    },
+    {
+     "nrawgfe": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-1": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     },
+     "r3lo5xs-2": {
+      "width": 7.333333,
+      "head": 90,
+      "swing": 1
+     }
+    }
+   ],
+   "doors_same": true,
+   "other_walls_same": true,
+   "moved_in": {
+    "rynggd0-1": 120.0,
+    "n7rvgak": 120,
+    "rynggd0-2": 120.0
+   },
+   "cut": {
+    "L1": "6/6"
+   },
+   "marks": {
+    "L1": []
+   },
+   "errors": [],
+   "reopened": true
+  }
+ ],
+ "start": {
+  "openings": [
+   {
+    "id": "rynggd0-1",
+    "wall": "wl9bmot",
+    "left_in": 52.312,
+    "width_in": 72,
+    "sill": 24,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": null,
+    "row": "rynggd0"
+   },
+   {
+    "id": "nrawgfe",
+    "wall": "wl9bmot",
+    "left_in": 124.312,
+    "width_in": 48,
+    "sill": 0,
+    "head": 90,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 7.333333,
+     "head": 90,
+     "swing": 1
+    },
+    "row": "r3lo5xs"
+   },
+   {
+    "id": "n7rvgak",
+    "wall": "wl9bmot",
+    "left_in": 233.438,
+    "width_in": 72,
+    "sill": 24,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": null,
+    "row": "rynggd0"
+   },
+   {
+    "id": "r3lo5xs-1",
+    "wall": "wl9bmot",
+    "left_in": 336,
+    "width_in": 48,
+    "sill": 0,
+    "head": 90,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 7.333333,
+     "head": 90,
+     "swing": 1
+    },
+    "row": "r3lo5xs"
+   },
+   {
+    "id": "rynggd0-2",
+    "wall": "wl9bmot",
+    "left_in": 414.562,
+    "width_in": 72,
+    "sill": 24,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": null,
+    "row": "rynggd0"
+   },
+   {
+    "id": "r3lo5xs-2",
+    "wall": "wl9bmot",
+    "left_in": 547.688,
+    "width_in": 48,
+    "sill": 0,
+    "head": 90,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 7.333333,
+     "head": 90,
+     "swing": 1
+    },
+    "row": "r3lo5xs"
+   },
+   {
+    "id": "rynggd0-3",
+    "wall": "wl9bmot",
+    "left_in": 595.688,
+    "width_in": 72,
+    "sill": 24,
+    "head": 96,
+    "shape": null,
+    "fill": "glass",
+    "door": null,
+    "row": "rynggd0"
+   }
+  ],
+  "others": "[]",
+  "doors": [],
+  "cut": {
+   "L1": {
+    "rynggd0-1": true,
+    "nrawgfe": true,
+    "n7rvgak": true,
+    "r3lo5xs-1": true,
+    "rynggd0-2": true,
+    "r3lo5xs-2": true,
+    "rynggd0-3": true
+   }
+  },
+  "marks": {
+   "L1": []
+  }
+ },
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n4 solid wallsthickness, height and line\n7 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n3 door in an arch or windowsthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n7 windowsa plain pane: no frame\n4 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "after-L1": "IN THE FILE\n5 solid wallsthickness, height and line\n6 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n3 door in an arch or windowsthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n6 windowsa plain pane: no frame\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "party_wall_marks": {
+  "L1": []
+ },
+ "end": {
+  "openings": [
+   {
+    "id": "nrawgfe",
+    "wall": "wl9bmot",
+    "left_in": 124.312,
+    "width_in": 48,
+    "sill": 0,
+    "head": 90,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 7.333333,
+     "head": 90,
+     "swing": 1
+    },
+    "row": "r3lo5xs"
+   },
+   {
+    "id": "rynggd0-1",
+    "wall": "wl9bmot",
+    "left_in": 172.312,
+    "width_in": 72,
+    "sill": 24,
+    "head": 108,
+    "shape": {
+     "k": "arch",
+     "rise": 36
+    },
+    "fill": "glass",
+    "door": null,
+    "row": "rynggd0"
+   },
+   {
+    "id": "r3lo5xs-1",
+    "wall": "wl9bmot",
+    "left_in": 336,
+    "width_in": 48,
+    "sill": 0,
+    "head": 90,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 7.333333,
+     "head": 90,
+     "swing": 1
+    },
+    "row": "r3lo5xs"
+   },
+   {
+    "id": "n7rvgak",
+    "wall": "wl9bmot",
+    "left_in": 384,
+    "width_in": 72,
+    "sill": 24,
+    "head": 108,
+    "shape": {
+     "k": "arch",
+     "rise": 36
+    },
+    "fill": "glass",
+    "door": null,
+    "row": "rynggd0"
+   },
+   {
+    "id": "r3lo5xs-2",
+    "wall": "wl9bmot",
+    "left_in": 547.688,
+    "width_in": 48,
+    "sill": 0,
+    "head": 90,
+    "shape": null,
+    "fill": "glass",
+    "door": {
+     "width": 7.333333,
+     "head": 90,
+     "swing": 1
+    },
+    "row": "r3lo5xs"
+   },
+   {
+    "id": "rynggd0-2",
+    "wall": "wl9bmot",
+    "left_in": 595.688,
+    "width_in": 72,
+    "sill": 24,
+    "head": 108,
+    "shape": {
+     "k": "arch",
+     "rise": 36
+    },
+    "fill": "glass",
+    "door": null,
+    "row": "rynggd0"
+   }
+  ],
+  "others": "[]",
+  "doors": [],
+  "cut": {
+   "L1": {
+    "nrawgfe": true,
+    "rynggd0-1": true,
+    "r3lo5xs-1": true,
+    "n7rvgak": true,
+    "r3lo5xs-2": true,
+    "rynggd0-2": true
+   }
+  },
+  "marks": {
+   "L1": []
+  }
+ },
+ "errors": [],
+ "blocked": []
+}

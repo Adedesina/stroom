@@ -1,0 +1,235 @@
+[
+ [
+  "four walls drawn",
+  4
+ ],
+ [
+  "round handles offered",
+  [
+   [
+    21.257078718540917,
+    58.74292128145908
+   ],
+   [
+    54.74292128145908,
+    58.74292128145908
+   ]
+  ]
+ ],
+ [
+  "corner rounded",
+  {
+   "walls": 5,
+   "radius_field": "10\u2032-9\u2033"
+  }
+ ],
+ [
+  "radius typed",
+  "3\u2032"
+ ],
+ [
+  "Level 2 added",
+  {
+   "walls": 5
+  }
+ ],
+ [
+  "heights",
+  [
+   [
+    "Level 1",
+    0,
+    204
+   ],
+   [
+    "Level 2",
+    204,
+    180
+   ]
+  ]
+ ],
+ [
+  "arch",
+  {
+   "id": "nm8j9so",
+   "s": 5.166666,
+   "width": 20.666667,
+   "sill": 0,
+   "head": 348,
+   "shape": {
+    "k": "arch",
+    "rise": 62.000001
+   },
+   "fill": "none",
+   "door": null
+  }
+ ],
+ [
+  "entrance button offered",
+  false
+ ],
+ [
+  "arch",
+  {
+   "id": "nijcrbv",
+   "s": 3.166667,
+   "width": 20.666667,
+   "sill": 0,
+   "head": 348,
+   "shape": {
+    "k": "arch",
+    "rise": 62.000001
+   },
+   "fill": "none",
+   "door": null
+  }
+ ],
+ [
+  "entrance button offered",
+  false
+ ],
+ [
+  "geometry marks",
+  [
+   "Hall: no door to the outside yet"
+  ]
+ ],
+ [
+  "curtain wall on Level 1",
+  {
+   "kind": "curtain",
+   "thick": 6,
+   "height": null,
+   "glass": null
+  }
+ ],
+ [
+  "every field a wall has",
+  [
+   "Thickness = 6",
+   "Height = ",
+   "Curve = 0",
+   "Type = curtain",
+   "Length = 14\u2032",
+   "Angle = 0",
+   "Keep = center",
+   "Mullions every = 60",
+   "Mullion = 2.5",
+   "Transoms at = 84",
+   " = 22"
+  ]
+ ],
+ [
+  "rails at",
+  {
+   "transoms": [
+    190
+   ],
+   "div": 42
+  }
+ ],
+ [
+  "door in the curtain wall",
+  [
+   {
+    "id": "dzowl0k",
+    "wall": "w8exac6",
+    "s": 11.25,
+    "width": 5,
+    "swing": 1,
+    "hinge": 0
+   }
+  ]
+ ],
+ [
+  "its fields",
+  [
+   "From start = 5\u2032-4\u00bd\u2033",
+   "From end = 5\u2032-4\u00bd\u2033",
+   "Leaf = ",
+   "Width = 2\u2032-6\u2033",
+   " = 25"
+  ]
+ ],
+ [
+  "curtain wall on Level 2",
+  {
+   "kind": "curtain",
+   "thick": 6,
+   "height": null,
+   "glass": null
+  }
+ ],
+ [
+  "every field a wall has",
+  [
+   "Thickness = 6",
+   "Height = ",
+   "Curve = 0",
+   "Type = curtain",
+   "Length = 14\u2032",
+   "Angle = 0",
+   "Keep = center",
+   "Mullions every = 60",
+   "Mullion = 2.5",
+   "Transoms at = 84",
+   " = 3"
+  ]
+ ],
+ [
+  "rails at",
+  {
+   "transoms": [
+    166
+   ],
+   "div": 42
+  }
+ ],
+ [
+  "geometry marks",
+  [
+   "No stair reaches this level yet: draw one on the level below (T)"
+  ]
+ ],
+ [
+  "ledge",
+  5
+ ],
+ [
+  "IFC window L1",
+  "IN THE FILE\n5 solid wallsthickness, height and line\n2 curtain wallsglass, mullions and transoms\n2 openingsnothing in it: a hole in its wall, with its true outline\n1 door in glassa part of its glass wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 roomsnames, uses and areas: not supported yet\n2 other levelsone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n1 doora plain 1 3/4 in panel: no frame or handle\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials\n2 walls or columns in a glass wallthe glass runs on through, as drawn, so two solids share that place\nGOOD TO KNOW\nThis level has 2 geometry issues (see the panel). They go into the file as drawn."
+ ],
+ [
+  "IFC window L2",
+  "IN THE FILE\n5 solid wallsthickness, height and line\n2 curtain wallsglass, mullions and transoms\n2 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n2 openingsnothing in it: a hole in its wall, with its true outline\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 roomsnames, uses and areas: not supported yet\n2 other levelsone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials\n2 walls or columns in a glass wallthe glass runs on through, as drawn, so two solids share that place\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ ],
+ [
+  "IFC window L3",
+  "IN THE FILE\n5 guardswritten as a railing\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 other levelsone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 guardsa plain solid panel, as Stroom draws it\n1 free curveshort straight lines, up to 0.4 mm off the curve. Circular arcs stay true arcs\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ ],
+ [
+  "reopened",
+  {
+   "levels": 3,
+   "openings": [
+    [
+     "nm8j9so",
+     348,
+     false,
+     "none"
+    ],
+    [
+     "nijcrbv",
+     348,
+     false,
+     "none"
+    ]
+   ],
+   "marks": [
+    "Hall 1: no door to the outside yet",
+    "Hall 2: no door to the outside yet"
+   ],
+   "errors": []
+  }
+ ]
+]
