@@ -2426,17 +2426,17 @@ def el24(app):
     return got and len(d0) == 1 and all(left) and gone == {} and stands and 'take away an entrance' in say and back and old[0] == [f'q-{i}' for i in range(6)] and old[1] == [f'q-{i + 4}' for i in range(len(old[1]))], f'"{say}"; left by button, Esc, undo: {left}; done anyway, then undo {back}; an edit from before gives the same ids as before: {old[1]}', shot
 
 
-@test('EL25', 'A column beside an entrance, touching it, and one that gives its number to a neighbour', 'A column that only touches is an ordinary edit; ids that would shift to another opening are asked about, in a suggestion too; deleting is never asked')
+@test('EL25', 'A column beside an entrance, touching it, and one that gives its number to a neighbour', 'A column that only touches moves the entrance within its space: asked, with the distance (BAY-08); ids that would shift to another opening are asked about, in a suggestion too; deleting is never asked')
 def el25(app):
     with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[1]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); app.p.click('#evX'); app.key('Escape'); t0, d0 = whole(app), entr(app); e = W[1]; x1 = app.ev('__rg.state.walls.w.x1')
     ask = lambda: app.p.inner_text('#ask span') if app.p.query_selector('#ask') else ''
     def do(op): app.ev(f'(__rg.commit({json.dumps(op)}), 0)'); app.p.wait_for_timeout(250); return ask()
     wall = lambda i, m: {'t': 'addWall', 'id': i, 'x1': x1 + m - 2.5, 'y1': 59.4, 'x2': x1 + m + 2.5, 'y2': 59.4, 'thick': 30}
-    q1 = do(wall('t', e['s'] + e['width'] + 2.5)); near = entr(app) == d0 and 't' in app.state()['walls']; app.key('Meta+z'); app.p.wait_for_timeout(200); u1 = whole(app) == t0      # its face on the opening's edge
+    q1 = do(wall('t', e['s'] + e['width'] + 2.5)); u1 = whole(app) == t0; app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(200); near = entr(app) == d0 and 't' in app.state()['walls']; app.key('Meta+z'); app.p.wait_for_timeout(200); u1 = u1 and whole(app) == t0      # its face on the opening's edge
     c = app.state()['walls']; q5 = do({'t': 'batch', 'ops': [{'t': 'editWall', 'id': 'c0', 'set': {'x1': c['c0']['x1'] - 17, 'x2': c['c0']['x2'] - 17}, 'carry': False}, wall('new', W[-2]['s'] + W[-2]['width'] / 2)]}); same = whole(app) == t0; app.key('Escape'); app.p.wait_for_timeout(200)      # one space too narrow now, another cut in two
     q2 = do({'t': 'delWin', 'id': e['id']}); d2 = entr(app); app.key('Meta+z'); app.p.wait_for_timeout(200); q3 = do({'t': 'delWall', 'id': 'w'}); g3 = wins(app); app.key('Meta+z'); app.p.wait_for_timeout(200); u3 = whole(app) == t0
     b0 = app.ev('Object.keys(__rg.lv.storeOf(__rg.project, __rg.project.activeLevel).branches).length'); app.ev(f"(__rg.commit({json.dumps(wall('f', e['s'] + e['width'] / 2))}, () => {{ window.__first = 1; }}), 0)"); app.p.wait_for_timeout(200); q4 = ask(); f4 = app.ev('window.__first || 0'); app.key('Escape'); app.p.wait_for_timeout(200)
-    return got and len(d0) == 1 and q1 == '' and near and u1 and q2 == '' and d2 == {} and q3 == '' and g3 == [] and u3 and 'an entrance in another opening' in q5 and same and 'an entrance' in q4 and f4 == 0 and whole(app) == t0 and b0 == app.ev('Object.keys(__rg.lv.storeOf(__rg.project, __rg.project.activeLevel).branches).length'), f'touching: "{q1}", kept {near}; deleted {d2 == {}}, its wall {g3 == []}, neither asked; column on it: "{q4}", nothing before the answer: {f4 == 0}; ids that would shift: "{q5}"', None
+    return got and len(d0) == 1 and 'move an entrance' in q1 and near and u1 and q2 == '' and d2 == {} and q3 == '' and g3 == [] and u3 and 'an entrance in another opening' in q5 and same and 'an entrance' in q4 and f4 == 0 and whole(app) == t0 and b0 == app.ev('Object.keys(__rg.lv.storeOf(__rg.project, __rg.project.activeLevel).branches).length'), f'touching: "{q1}", kept {near}; deleted {d2 == {}}, its wall {g3 == []}, neither asked; column on it: "{q4}", nothing before the answer: {f4 == 0}; ids that would shift: "{q5}"', None
 
 
 @test('EL26', 'Another number for an evenly spaced row with an entrance', 'The entrance goes to the nearest opening and keeps its id; where two are as near it is asked, and leaving it writes nothing')
@@ -2448,6 +2448,28 @@ def el26(app):
     w0 = [app.state()['wins'], app.state()['rows']]; [(app.p.click(f'[data-n="{n}"]'), app.p.wait_for_timeout(250)) for n in (5, 6)]; back = [app.state()['wins'], app.state()['rows']] == w0      # there and back: the row it was
     t0 = whole(app); f0 = app.ev('JSON.stringify(__rg.project)'); app.p.click('[data-n="8"]'); app.p.wait_for_timeout(250); q = ask(); shot = app.shot('EL26_asked'); app.key('Escape'); app.p.wait_for_timeout(250); same = whole(app) == t0 and app.ev('JSON.stringify(__rg.project)') == f0 and bool(app.p.query_selector('#evC'))
     return got and all(o for _, o in out) and back and 'another opening' in q and same, f'{out}; to 5 and back to 6 the same row: {back}; 8: "{q}", left: {same}', shot
+
+
+@test('EL27', 'A column that moves an entrance along the wall, and one that just does not', 'The question says how far; the entrance can stay where it stands if it fits there; a column that changes nothing for it is not asked about')
+def el27(app):
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[1]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); app.p.click('#evX'); app.key('Escape'); t0, d0, e = whole(app), entr(app), W[1]; mid = lambda o: o['s'] + o['width'] / 2
+    ask = lambda: [b.inner_text() for b in app.p.query_selector_all('#ask span, #ask button')]; now = lambda: next(o for o in wins(app) if o['id'] == e['id'])
+    def do(op): app.ev(f'(__rg.commit({json.dumps(op)}), 0)'); app.p.wait_for_timeout(250); return ask()
+    wall = lambda i, m, y=59.4, w=5: {'t': 'addWall', 'id': i, 'x1': m - w / 2, 'y1': y, 'x2': m + w / 2, 'y2': y, 'thick': 30}
+    f0 = app.ev('JSON.stringify(__rg.project)'); right = e['s'] + e['width']; q = do(wall('t', right + 2.5)); same = whole(app) == t0 and app.ev('JSON.stringify(__rg.project)') == f0; far = (mid(e) - (32.5 + right) / 2) * 6; shot = app.shot('EL27_asked')
+    app.p.click('#ask button >> nth=2'); app.p.wait_for_timeout(250); k = now(); stay = abs(k['s'] - e['s']) < 1e-5 and entr(app) == d0 and 't' in app.state()['walls']; valid = app.ev(f"__rg.A.doors.filter(d => d.inside && d.valid).length") == 1; t1 = whole(app)
+    app.key('Meta+z'); app.p.wait_for_timeout(200); u = whole(app) == t0; app.key('Meta+Shift+z'); app.p.wait_for_timeout(200); r = whole(app) == t1; app.key('Meta+z'); app.p.wait_for_timeout(200)
+    deep = do(wall('d', right + 2.4)); app.key('Escape'); app.p.wait_for_timeout(200)      # just over half an inch into the opening: it can't stay
+    miss = do(wall('m', right + 2.5, 59.4 + 2.5 + 2.6 + 3)); same2 = now()['s'] == e['s']; app.key('Meta+z'); app.p.wait_for_timeout(200); other = do(wall('o', 86, 59.4)); same3 = now()['s'] == e['s']
+    return got and same and len(q) == 4 and f"{math.floor(far / 12)}′" in q[0] and 'Nothing has changed yet' in q[0] and stay and valid and u and r and len(deep) == 3 and 'no room for it to stay' in deep[0] and miss == [] and same2 and other == [] and same3, f'{q}; stays {stay}, opens {valid}, undo {u}, redo {r}; half an inch deeper: {deep}; just off the wall: {miss}, in another space: {other}', shot
+
+
+@test('EL28', 'Another number for a row with an entrance: how far it goes, and putting it back', 'The distance shows before the click, nothing is asked, and one click puts the entrance back where it stood')
+def el28(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(200); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[4]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); e = next(o for o in wins(app) if o.get('door')); now = lambda: next(o for o in wins(app) if o['id'] == e['id']); mid = lambda o: o['s'] + o['width'] / 2; f0 = app.ev('JSON.stringify(__rg.project)')
+    app.p.hover('[data-n="5"]'); app.p.wait_for_timeout(350); tells = json.loads(app.ev("document.querySelector('#evC').dataset.moves")); shot = app.shot('EL28_moves'); tallness = lambda: app.ev("document.querySelector('#evC').clientHeight"); h0 = tallness(); before = app.ev('JSON.stringify(__rg.project)') == f0; app.p.click('[data-n="5"]'); app.p.wait_for_timeout(250); t1 = whole(app); far = abs(mid(now()) - mid(e)) * 6; say = app.p.inner_text('#evWent') if app.p.query_selector('#evWent') else ''; none = not app.p.query_selector('#ask'); room = tallness() >= h0 - 8      # the offer does not take the drawing's room
+    app.p.click('#evStay'); app.p.wait_for_timeout(250); k = now(); stay = abs(mid(k) - mid(e)) < 1e-5 and k['door'] == e['door'] and len(wins(app)) == 5 and not app.p.query_selector('#evWent'); app.key('Meta+z'); app.p.wait_for_timeout(200); u = whole(app) == t1
+    return got and before and none and room and len(tells) == 1 and tells[0][0] == e['id'] and tells[0][1] in say and far > 1 and stay and u, f'pointing says {tells}, it goes {far:.2f} in; "{say}"; put back {stay}; undo {u}; the drawing keeps its height {room}', shot
 
 
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')

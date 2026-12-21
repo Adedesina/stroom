@@ -6,7 +6,7 @@
 import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
 import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
-import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, refusal, NONE } from './rows.js';
+import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, refusal, NONE, slides, keepPlaces } from './rows.js';
 import { ENDS } from './distribute.js';
 import { bare } from './through.js';
 import { rid } from './model.js';
@@ -29,7 +29,8 @@ export function openElevation(app, wallId, sel = null) {
     <div id="evP" class="ev-p"></div><div id="evO" class="ev-o" hidden></div></section>`);
   document.body.appendChild(box);
   const $ = (id) => box.querySelector('#' + id), cv = $('evC'), g = cv.getContext('2d');
-  let shape = 'arch', fill = 'glass', flip = null, drag = null, hover = null, only = false, hits = [], trial = null, timer = 0, V = null, big = false, trying = null;
+  let shape = 'arch', fill = 'glass', flip = null, drag = null, hover = null, only = false, hits = [], trial = null, timer = 0, V = null, big = false, trying = null, went = null;      // went: the last edit to a row moved its entrances, and they could stay: offered until something else is done
+
   const st = () => app.state(), wall = () => st().walls[wallId];
   // the solid walls in line on the levels above, and how many of those levels are drawn here: as many as an opening reaches, or as asked for
   let up = [], asked = null; const floors = () => Math.min(up.length, Math.max(asked ?? 1, ...opens().map((o) => up.filter((u) => o.head > u.z0 + 0.05).length)));
@@ -113,6 +114,9 @@ export function openElevation(app, wallId, sel = null) {
     if (!floors()) text(both(H), x0 - 8 > 70 ? x0 - 42 : 44, Z(H) - 12, { c: '#6b6c67' });
     const o = drag?.make || list.find((q) => q.id === me && q.door !== true); if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = '#1f6feb'; g.lineWidth = 2; g.stroke(); }
     if (o) marks(o, list);
+    // while an arrangement is tried: how far each entrance would go, before it is kept
+    const go = trial && !drag ? slides(st(), trial).filter((m) => m.o.wall === wallId) : []; cv.dataset.moves = JSON.stringify(go.map((m) => [m.o.id, fmtIn(m.by * CELL_IN)]));
+    const said = []; for (const m of go) { const q = trial.wins[m.o.id], a = X(m.o.s + m.o.width / 2), b = X(q.s + q.width / 2), z = Z((q.door.head ?? 84) + 12), e = Math.sign(b - a) * 5; g.strokeStyle = g.fillStyle = '#c8402f'; g.lineWidth = 1.5; g.setLineDash([4, 3]); line(a, Z(0), a, z); g.setLineDash([]); line(a, z, b, z); g.beginPath(); g.moveTo(b, z); g.lineTo(b - e, z - 4); g.lineTo(b - e, z + 4); g.fill(); const l = `moves ${fmtIn(m.by * CELL_IN)}`, mx = (a + b) / 2, wide = g.measureText(l).width / 2 + 6; let y = z - 11; while (said.some((q) => Math.abs(q[0] - mx) < q[2] + wide && Math.abs(q[1] - y) < 15)) y -= 16; said.push([mx, y, wide]); text(l, mx, y, { c: '#c8402f' }); }
     for (const h of hits) if (hover === h.key && !h.dim) { g.strokeStyle = '#1f6feb'; g.lineWidth = 2; g.beginPath(); g.arc(h.at[0], h.at[1], 9, 0, 7); g.stroke(); }
   }
   // the sizes and handles of one opening
@@ -143,7 +147,8 @@ export function openElevation(app, wallId, sel = null) {
   const tryIt = (op) => { if (op?.say) op = null; trying = op; clearTimeout(timer); trial = op ? app.trial(op) : null; paint(); timer = setTimeout(() => app.preview(op), op ? 8 : 60); };
   // Nothing is kept that would take an entrance away unasked: it says why, and neither the plan nor its history changes
   const why = (op) => op.say || (op.t === 'setRow' && !op.set.own && lostDoors(st(), app.trial(op)).length ? refusal(NONE) : '');
-  const keep = (op) => { const no = why(op); if (no) { drop(); app.toast(no); return false; } clearTimeout(timer); trial = null; trying = null; return app.commit(op); };      // false: not kept, or the app asks first
+  const keep = (op) => { const no = why(op); if (no) { drop(); app.toast(no); return false; } clearTimeout(timer); trial = null; trying = null; const was = st(); if (!app.commit(op)) return false; if (op.t === 'batch' || op.t === 'setRow') went = op.set?.own ? null : back(was); return true; };      // false: not kept, or the app asks first
+  const back = (was) => { const w = slides(was, st()).filter((m) => m.o.wall === wallId), ops = w.length ? keepPlaces(was, st(), w) : null; return ops && { ops, n: w.length, by: [...new Set(w.map((m) => fmtIn(m.by * CELL_IN)))].join(' and '), row: JSON.stringify(st().rows) }; };
   const drop = () => { clearTimeout(timer); trial = null; trying = null; app.preview(null); };
   const snapZ = (z, free) => (free ? z : Math.round(z)), snapS = (s, free) => (free ? s : Math.round(s * CELL_IN) / CELL_IN);
 
@@ -245,14 +250,16 @@ export function openElevation(app, wallId, sel = null) {
     const clash = sol?.clash ? fixes(r, L, sol.clash) : null, all = opens(), T = tees(), c1 = all.filter((q) => (r ? q.row === r.id : q.id === o.id)).map((q) => inWay(q, all, T)).reduce((p, c) => ({ opens: p.opens + c.opens, walls: p.walls + c.walls, top: p.top + c.top, slab: p.slab || c.slab, gap: p.gap || c.gap, past: c.past.length > p.past.length ? c.past : p.past }), { opens: 0, walls: 0, top: 0, slab: '', gap: '', past: [] }), hit1 = inBad(c1) ? `Runs into ${told(c1)}.` : '';
     // the rule asks for one end gap and the sizes that are kept leave another: say so
     const over = r && !r.between && !sol?.clash && r.n > 1 ? sol.end - (sol.gap * ENDS[r.ends || 'half']) / 2 : 0, spare = Math.abs(over) * CELL_IN > 0.1 ? `Gap and width are kept, so the ends take what is left: ${fmtIn(sol.end * CELL_IN)} each.` : '';
+    if (went && went.row !== JSON.stringify(st().rows)) went = null;      // something else was done since
     O.innerHTML = `${c1.past.length ? `<div class="ev-note" id="evPast">Goes up into ${c1.past.join(' and ')}, and cuts the walls there too. The floor up there stops at the glass.</div>` : ''}${hit1 ? `<div class="ev-clash"><b>${hit1}</b><span class="mut">Nothing is moved for you.</span></div>` : ''}${clash ? `<div class="ev-clash" role="alert"><b>${clash.say}</b>${clash.by.map((c, i) => `<button data-fix="${i}">${c.name}</button>`).join('')}</div>` : ''}
       <div class="ev-h"><span>${r?.between ? `${now} in this row, ${r.between === 1 ? 'one' : r.between} in each space between the columns${sol?.empty ? `. ${sol.empty} space${sol.empty > 1 ? 's are' : ' is'} too narrow and left empty` : ''}` : r ? `${r.n} in this row, ${fmtIn((sol?.gap ?? 0) * CELL_IN)} clear between` : 'Repeat it along the wall'}</span>${r && !r.between ? `<label>When the wall changes length, change the <select id="evFree"><option value="gap" ${free === 'gap' ? 'selected' : ''}>gap</option><option value="n" ${free === 'n' ? 'selected' : ''}>number</option><option value="width" ${free === 'width' ? 'selected' : ''}>width</option></select></label>` : ''}
-      ${r?.between ? '' : `<label>Ends <select id="evEnds">${[['half', 'half a gap'], ['full', 'a whole gap'], ['none', 'no gap']].map(([v, t]) => `<option value="${v}" ${(r?.ends || 'half') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`}${spare ? `<span class="mut" id="evSpare">${spare}</span>` : ''}</div>
+      ${r?.between ? '' : `<label>Ends <select id="evEnds">${[['half', 'half a gap'], ['full', 'a whole gap'], ['none', 'no gap']].map(([v, t]) => `<option value="${v}" ${(r?.ends || 'half') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`}${spare ? `<span class="mut" id="evSpare">${spare}</span>` : ''}${went ? `<span class="ev-went" id="evWent">${went.n > 1 ? 'The entrances' : 'The entrance'} moved ${went.by}. <button id="evStay">Put ${went.n > 1 ? 'them' : 'it'} back where ${went.n > 1 ? 'they' : 'it'} stood</button></span>` : ''}</div>
       <div class="ev-list" role="listbox" aria-label="Arrangements">${betw.map((q) => `<button role="option" data-k="${q.k}" class="${r?.between === q.k ? 'on' : ''}" aria-selected="${r?.between === q.k}" title="${q.k} in each space between the columns: ${q.n} in all${q.empty ? `. ${q.empty} too narrow, left empty` : ''}${q.hits ? `. Runs into ${q.hits}` : ''}">${thumb(q, o, L, 0)}<span><b>${q.n}${q.hits ? '<i class="warn" aria-label="runs into something">!</i>' : ''}</b>${q.k === 1 ? 'between columns' : `${q.k} in each space`}</span></button>`).join('')}${opt.map((q) => `<button role="option" data-n="${q.n}" class="${q.n === now && !r?.between ? 'on' : ''}${q.off ? ' off' : ''}" aria-selected="${q.n === now && !r?.between}" title="${q.n} with ${both(q.gap * CELL_IN)} between them${q.hits ? `. Runs into ${q.hits}` : ''}${q.off ? '. The end ones would run past the wall' : ''}">${thumb(q, o, L, a)}<span><b>${q.n}${q.hits ? '<i class="warn" aria-label="runs into something">!</i>' : ''}</b>${q.n > 1 ? fmtIn(q.gap * CELL_IN) : ''}</span></button>`).join('') || '<span class="mut">Too wide to fit here</span>'}</div>`;
     const cant = (b, op) => { if (!op.say) return; b.classList.add('no'); b.setAttribute('aria-disabled', 'true'); b.title += `. ${op.say}`; };
     O.querySelectorAll('[data-n]').forEach((b) => { const n = +b.dataset.n; if (n !== now || r?.between) cant(b, many(o, n)); b.onpointerenter = () => { if (still) return; scroll = null; if (n !== nOf(cur()) || !even(cur())) { tryIt(many(cur(), n)); b.classList.add('try'); } }; b.onpointerleave = () => { b.classList.remove('try'); if (scroll == null) tryIt(null); }; b.onclick = () => { scroll = null; if (n !== nOf(cur()) || !even(cur())) pick(cur(), n); }; });
     O.querySelectorAll('[data-k]').forEach((b) => { const k = +b.dataset.k, other = () => rowOf(cur())?.between !== k; if (other()) cant(b, spaced(o, k)); b.onpointerenter = () => { if (still) return; if (other()) { tryIt(spaced(cur(), k)); b.classList.add('try'); } }; b.onpointerleave = () => { b.classList.remove('try'); tryIt(null); }; b.onclick = () => { if (other()) pick(cur(), 0, k); }; });
     O.querySelectorAll('[data-fix]').forEach((b) => { const c = clash.by[+b.dataset.fix], op = { t: 'setRow', id: r.id, set: c.set, label: c.name }; b.onpointerenter = () => { if (!still) tryIt(op); }; b.onpointerleave = () => tryIt(null); b.onclick = () => { keep(op); refresh(); }; });
+    if ($('evStay')) $('evStay').onclick = () => { const { ops, n } = went; went = null; keep(ops.length > 1 ? { t: 'batch', ops, label: 'Put entrances back where they stood' } : { ...ops[0], label: `Put ${n > 1 ? 'the entrances' : 'the entrance'} back where ${n > 1 ? 'they' : 'it'} stood` }); refresh(); };
     if ($('evEnds')) $('evEnds').onchange = (e) => { const ends = e.target.value; if (r) keep({ t: 'setRow', id: r.id, set: { ends }, label: 'Changed the ends of a row' }); else return take(o, many(o, Math.max(1, ...opt.map((q) => q.n).filter((n) => n <= 2)), { ends })); refresh(); };
     if ($('evFree')) $('evFree').onchange = (e) => { const f = e.target.value, set = f === 'gap' ? { lock: null, gap: null } : { lock: f === 'n' ? { gap: true, width: true } : { gap: true, n: true }, gap: r6(sol?.gap ?? 0), ...(sol?.n ? { n: sol.n, width: r6(sol.width) } : {}) }; keep({ t: 'setRow', id: r.id, set, label: 'Changed what a row keeps' }); refresh(); };
   }

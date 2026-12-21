@@ -1,0 +1,8 @@
+155 PASS of 157
+FAIL TF04 Load a large lot error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+FAIL TF05 Click corners while looking at a whole 20 acre lot error: TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+tests.html PASS 45 FAIL 0
+tests-walls.html PASS 164 FAIL 0
+tests-site.html PASS 47 FAIL 0
+
+362 s

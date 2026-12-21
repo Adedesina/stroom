@@ -1,0 +1,8 @@
+uneven-touch-move L1 before 8 5 5 0 5 5 | after 9 5 5 0 5 5 | cut [5, 5] of [5, 5] | entrances went {'rluwpb2-4': 40.5} | from app 0.0
+uneven-off L1 before 8 5 5 0 5 5 | after 9 5 5 0 5 5 | cut [5, 5] of [5, 5] | entrances went {'rluwpb2-4': 0.0} | from app 0.0
+offset-touch-move L1 before 7 8 8 0 8 8 | after 8 8 8 0 8 8 | cut [8, 8] of [8, 8] | entrances went {'r89k3fn-5': 28.313} | from app 0.0
+offset-miss L1 before 7 8 8 0 8 8 | after 8 8 8 0 8 8 | cut [8, 8] of [8, 8] | entrances went {'r89k3fn-5': 0.0} | from app 0.0
+piers-8-move L1 before 49 36 20 12 36 32 | after 49 26 10 12 26 22 | cut [10, 0] of [10, 8] | entrances went {'rzn5rx0-4': 'not in the file', 'rzn5rx0-5': 'not in the file'} | from app 0
+piers-8-move L2 before 53 34 20 10 34 30 | after 53 24 10 10 24 20 | cut [10, 0] of [10, 8] | entrances went {'rzn5rx0-4': 'not in the file', 'rzn5rx0-5': 'not in the file'} | from app 0
+nopiers-8-move L1 before 31 36 20 12 36 32 | after 31 32 16 12 32 28 | cut [10, 6] of [10, 8] | entrances went {'rzn5rx0-4': 20.4, 'rzn5rx0-5': 20.4} | from app 0.0
+nopiers-8-move L2 before 35 34 20 10 34 30 | after 35 32 18 10 32 28 | cut [10, 8] of [10, 8] | entrances went {'rzn5rx0-4': 20.4, 'rzn5rx0-5': 20.4} | from app 0.0

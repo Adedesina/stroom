@@ -25,7 +25,7 @@ import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './c
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
 import { openElevation } from './elevation.js';
-import { upset } from './rows.js';
+import { upset, keepPlaces } from './rows.js';
 import { shaped, nameOf } from './profile.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 
@@ -444,7 +444,13 @@ function paint() {
   ui.attrAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 40, (tc ? tc.getBoundingClientRect().bottom : 76) + 12];
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118];
   if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();
-  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); tintBars(c.A); }
+  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); tintBars(c.A); }
+// where an entrance stands now, and where the edit that is asked about would take it
+function drawWent(list) {
+  const g = cv.getContext('2d'), d = cv.width / cv.clientWidth, at = ([x, y]) => [view.ox + x * view.scale, view.oy + y * view.scale]; g.save(); g.setTransform(d, 0, 0, d, 0, 0); g.strokeStyle = g.fillStyle = '#c8402f'; g.lineWidth = 2;
+  for (const { from, to } of list) { const p = at(from), q = at(to), L = dist(p, q) || 1, u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], h = Math.min(9, L); g.setLineDash([4, 3]); g.beginPath(); g.arc(...p, 7, 0, 7); g.stroke(); g.setLineDash([]); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); g.beginPath(); g.moveTo(...q); g.lineTo(q[0] - u[0] * h - u[1] * 5, q[1] - u[1] * h + u[0] * 5); g.lineTo(q[0] - u[0] * h + u[1] * 5, q[1] - u[1] * h - u[0] * 5); g.fill(); }
+  g.restore();
+}
 
 // ---------- the rotate grip ----------
 // A small circle above the selection: drag it to turn the selection about its middle, with a live preview. The turn
@@ -522,7 +528,7 @@ function keepTags(op) {
   }
   return fix.length ? { t: 'batch', ops: [op, ...fix], label: describeOp(op, names) } : op;
 }
-// Every edit comes through here. One that would take an entrance away, or put it in another opening, without saying so itself is asked about first
+// Every edit comes through here. One that would take an entrance away, put it in another opening or move it along its wall, without saying so itself, is asked about first
 // (rows.js, upset): until the answer nothing is in the plan, its history or the browser's storage. first: what has to happen just before it is kept.
 // True: it is in. False: it waits for the answer.
 let asking = null;
@@ -538,14 +544,18 @@ function put(op) {
   preview = null;
   recompute();
 }
-function closeAsk() { if (!asking) return false; asking = null; bar('ask'); return true; }
+function closeAsk() { if (!asking) return false; asking = null; ui.went = null; bar('ask'); return true; }
 const leaveIt = () => { if (closeAsk()) { preview = null; recompute({ keepForks: true }); elev?.refresh?.(); } };
-function ask(op, { lost, moved }, after, first) {
+function ask(op, { lost, moved, slid }, after, first) {
   const many = (n) => (n > 1 ? `${n} entrances` : 'an entrance'), far = moved.map((m) => fmtIn(m.by * CELL_IN)), it = (n, a, b) => (n > 1 ? b : a), out = [];
   if (lost.length) out.push(`take away ${many(lost.length)}: ${lost.every((o) => after.walls[o.wall]) ? `no room is left where ${it(lost.length, 'it stands', 'they stand')}` : `the wall ${it(lost.length, 'it is', 'they are')} in would go`}`);
   if (moved.length) out.push(`put ${many(moved.length)} in another opening, ${[...new Set(far)].join(' and ')} along the wall`);
+  if (slid.length) out.push(`move ${many(slid.length)} ${[...new Set(slid.map((m) => fmtIn(m.by * CELL_IN)))].join(' and ')} along the wall`);
+  const kept = slid.length && !lost.length && !moved.length ? keepPlaces(state, after, slid) : null, stuck = slid.length && !kept && !lost.length && !moved.length ? ` There is no room for ${it(slid.length, 'it', 'them')} to stay.` : '';
   const a = asking = { spot: spot(), show: () => previewOp(op) };
-  bar('ask', `<span>This would ${out.join(', and ')}. Nothing has changed yet.</span><button>Leave it as it was</button><button>Do it anyway</button>`, [leaveIt, () => { if (asking !== a || !stay(a)) return leaveIt(); closeAsk(); first?.(); put(op); elev?.refresh?.(); }]);
+  bar('ask', `<span>This would ${out.join(', and ')}.${stuck} Nothing has changed yet.</span><button>Leave it as it was</button><button>Do it anyway</button>${kept ? `<button>Do it, but keep ${it(slid.length, 'the entrance where it stands', 'the entrances where they stand')}</button>` : ''}`, [leaveIt, () => go(op), () => go({ t: 'batch', ops: [op, ...kept], label: describeOp(op, names) })]);
+  const go = (q) => { if (asking !== a || !stay(a)) return leaveIt(); closeAsk(); first?.(); put(q); elev?.refresh?.(); };
+  ui.went = slid.map((m) => ({ from: m.from, to: m.to }));
   a.show();
 }
 window.addEventListener('keydown', (e) => { if (asking && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); leaveIt(); } }, true);

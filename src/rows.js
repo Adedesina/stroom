@@ -12,7 +12,7 @@
 //   names  { index: id }: an opening that was there before the row and became part of it keeps its own id. The others are row id-index
 //   own    { index: { width, sill, head, shape, fill, glaze, ds, gone } }: what one opening has of its own. ds: cells off its place
 // The openings themselves are ordinary ones in state.wins, each with row and i. Nothing here knows Sediment, or arches.
-import { frame, bays } from './openings.js';
+import { frame, bays, standing, openingGeom } from './openings.js';
 import { arrange, options, ENDS } from './distribute.js';
 
 const LOOK = ['sill', 'head', 'shape', 'fill', 'glaze', 'door'], r6 = (v) => Math.round(v * 1e6) / 1e6, EPS = 1e-6;
@@ -137,8 +137,10 @@ export function rowFrom(s, o, row) {
 export const lostDoors = (a, b) => Object.values(a.wins).filter((o) => o.door && o.row && !b.wins[o.id] && b.rows?.[o.row] && !b.rows[o.row].own?.[o.i]?.gone);
 
 // ---- before an edit is kept: would it take an entrance away, or put it in another opening, without anyone asking for that? ----
-// a: the state now; b: the state as the edit would leave it. { lost: [door or opening], moved: [{ o, by (cells) }] }, or null. Any edit, whatever made it.
-const named = (op, out = { gone: new Set(), rows: new Map() }) => {      // what the edit itself says to take away
+// a: the state now; b: the state as the edit would leave it. { lost: [door or opening], moved: [{ o, by (cells) }], slid: the same }, or null. Any edit, whatever
+// made it. moved: into another opening. slid: in its own opening, which goes along the wall because of something else (a column, the wall's length)
+const named = (op, out = { gone: new Set(), rows: new Map(), own: new Set() }) => {      // what the edit itself says to take away
+  if (['setWin', 'setRow', 'addWin', 'addRow'].includes(op.t)) out.own.add(op.id);      // an edit to the opening itself, or to its row
   if (op.t === 'batch') op.ops.forEach((q) => named(q, out));
   else if (['delWin', 'delDoor', 'delWall'].includes(op.t) || (op.t === 'delRow' && !op.keep) || (op.t === 'setWin' && op.set.door === null)) out.gone.add(op.id);
   else if (op.t === 'setRow' && (op.set.own !== undefined || op.set.door === null)) out.rows.set(op.id, op.set.own || {});
@@ -148,18 +150,49 @@ export function upset(a, b, op) {
   const N = named(op), lost = [], moved = [], asked = (o) => N.gone.has(o.id) || N.gone.has(o.wall) || N.gone.has(o.row) || (N.rows.has(o.row) && !N.rows.get(o.row)[o.i]?.door);
   for (const o of Object.values(a.doors)) if (!b.doors[o.id] && !asked(o)) lost.push(o);
   for (const o of Object.values(a.wins)) if (o.door && !asked(o)) { if (!b.wins[o.id]?.door) lost.push(o); else { const by = elsewhere(a, b, o); if (by != null) moved.push({ o, by }); } }
-  return lost.length || moved.length ? { lost, moved } : null;
+  const slid = slides(a, b).filter(({ o }) => !N.own.has(o.id) && !N.own.has(b.wins[o.id].row) && !moved.some((m) => m.o === o));
+  return lost.length || moved.length || slid.length ? { lost, moved, slid } : null;
+}
+// How far each entrance goes along its wall, from where it stands in the room: [{ o, by (cells), from, to (points) }]. Less than 1/16 in is not a move.
+// A wall that goes somewhere whole takes its openings along: that is no move along the wall.
+const SEEN = 1 / 96, midOf = (o) => o.s + o.width / 2;
+const carried = (F, G) => (u) => (Math.abs(F.L - G.L) < EPS ? u : G.along(F.at(u).p));
+export function slides(a, b) {
+  const out = [];
+  for (const o of Object.values(a.wins)) {
+    const q = b.wins[o.id]; if (!o.door || !q?.door || !a.walls[o.wall] || !b.walls[q.wall]) continue;
+    const F = frame(a.walls[o.wall]), G = frame(b.walls[q.wall]), from = F.at(midOf(o)).p, to = G.at(midOf(q)).p, by = o.wall === q.wall ? Math.abs(carried(F, G)(midOf(o)) - midOf(q)) : Math.hypot(to[0] - from[0], to[1] - from[1]);
+    if (by > SEEN) out.push({ o, by, from, to });
+  }
+  return out;
+}
+// The same edit with those entrances kept where they stand: the edits to add to it, or null where that can't be. It can only if each opening is still cut,
+// and stands no deeper in a column, another opening or past the wall's end than it did.
+export function keepPlaces(a, b, slid) {
+  const c = structuredClone(b), ids = new Set();
+  for (const { o } of slid) {
+    const q = b.wins[o.id], r = c.rows?.[q.row]; if (!r || q.wall !== o.wall) return null;
+    const own = ((r.own ||= {})[q.i] ||= {}), ds = r6((own.ds || 0) + carried(frame(a.walls[o.wall]), frame(b.walls[q.wall]))(midOf(o)) - midOf(q)); if (Math.abs(ds) > EPS) own.ds = ds; else delete own.ds; ids.add(r.id);
+  }
+  if (!ids.size) return null; settleRows(c);
+  if (slides(a, c).length || slid.some(({ o }) => !c.wins[o.id] || (cuts(a, o) && !cuts(c, c.wins[o.id])) || inWay(c, c.wins[o.id]) > inWay(a, o) + SEEN)) return null;
+  return [...ids].map((id) => ({ t: 'setRow', id, set: { own: c.rows[id].own } }));
+}
+const cuts = (s, o) => !!openingGeom(s, o, 'window')?.valid;
+function inWay(s, o) {      // cells of an opening that something else takes
+  const L = frame(s.walls[o.wall]).L, x = [o.s, o.s + o.width], others = [...Object.values(s.wins), ...Object.values(s.doors)].filter((q) => q.wall === o.wall && q.id !== o.id && q.s != null).map((q) => [q.s, q.s + q.width]);
+  return [...standing(s, o.wall), ...others, [-1e6, 0], [L, 1e6]].reduce((n, [p, q]) => n + Math.max(0, Math.min(x[1], q) - Math.max(x[0], p)), 0);
 }
 // How far an entrance goes if it ends up in another opening of its row than the one that stands where it stood; null if it does not. In the same space
 // between the same columns, or the same one of as many, it is the same opening, however far the wall or the columns took it.
 function elsewhere(a, b, o) {
   const p = a.rows?.[o.row], q = b.rows?.[o.row]; if (!p || !q || !a.walls[p.wall] || !b.walls[q.wall]) return null;
   const P = p.place?.[o.i], Q = q.place?.[o.i]; if (p.between && p.between === q.between && P && Q && [3, 4, 5].every((k) => P[k] === Q[k])) return null;
-  const was = slots(a, p), now = slots(b, q); if (!p.between && !q.between && was.length === now.length) return null;
-  const F = frame(a.walls[p.wall]), G = frame(b.walls[q.wall]), to = (u) => (Math.abs(F.L - G.L) < EPS ? u : G.along(F.at(u).p)), e = was.find((x) => x.i === o.i), f = now.find((x) => x.i === o.i); if (!e || !f) return null;
+  const now = slots(b, q); if (!p.between && !q.between && slots(a, p).length === now.length) return null;
+  const F = frame(a.walls[p.wall]), G = frame(b.walls[q.wall]), to = carried(F, G), real = (s, x) => { const w = Object.values(s.wins).find((k) => k.row === o.row && k.i === x.i); return w ? { ...x, u: midOf(w) } : x; }, e = real(a, { i: o.i }), all = now.map((x) => real(b, x)), f = all.find((x) => x.i === o.i); if (!f) return null;
   const u = to(e.u), far = Math.abs(f.u - u), S = q.between ? bays(a, p.wall).find(([x, y]) => e.u > x + EPS && e.u < y - EPS) || [e.u - o.width, e.u + o.width] : null, [lo, hi] = S ? [to(S[0]), to(S[1])].sort((x, y) => x - y) : [-Infinity, Infinity];
   const there = (x) => x.u > lo && x.u < hi, stands = new Set(Object.values(b.wins).filter((x) => x.row === o.row).map((x) => x.i));
-  return !there(f) || now.some((x) => x !== f && stands.has(x.i) && there(x) && Math.abs(x.u - u) - far < TIE) ? far : null;
+  return !there(f) || all.some((x) => x !== f && stands.has(x.i) && there(x) && Math.abs(x.u - u) - far < TIE) ? far : null;
 }
 
 // One opening of a row is changed by hand: it keeps that as its own, and the others keep to the rule. set null: it is taken away.
