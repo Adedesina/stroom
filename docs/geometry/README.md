@@ -91,19 +91,19 @@ Median, in ms unless said, old → new, on identical copies, one at a time, head
 
 | | corner | bay | round | 262 walls |
 |---|---|---|---|---|
-| select | 11.3 → 13.2 | 10.5 → 11.2 | 2.9 → 3.4 | 76.2 → 76.2 |
-| edit (a wall 1 in thicker) | 6.9 → 7.5 | 10.4 → 11.5 | 3.5 → 4.1 | 79.5 → 76.3 |
-| 3D after an edit | 13.4 → 11.9 | 19.5 → 20 | 5.6 → 6.6 | 112.4 → 105.9 |
-| orbit, one frame | 0.5 → 0.4 | 0.4 → 0.3 | 0.4 → 0.3 | 3.6 → 1.4 |
+| select | 10.9 → 11.7 | 7.4 → 11 | 3.2 → 3.3 | 71.3 → 78 |
+| edit (a wall 1 in thicker) | 11.3 → 6 | 7.8 → 11.2 | 3.9 → 4.2 | 86.9 → 77.9 |
+| 3D after an edit | 12.4 → 11.4 | 16.6 → 19.9 | 5.7 → 6.9 | 110.4 → 103.1 |
+| orbit, one frame | 0.4 → 0.3 | 0.4 → 0.3 | 0.3 → 0.3 | 4.3 → 1.3 |
 | triangles drawn | 4516 → 5256 | 9176 → 35636 | 1400 → 5070 | 51450 → 52570 |
-| moving the section line | 33.3 → 33.2 | 55.2 → 32 | 33.2 → 33.3 | 147.8 → 55.6 |
-| memory MB | 45 → 46 | 117 → 138 | 123 → 170 | 222 → 302 |
-| IFC file | 372 → 369 | 215 → 398 | 64 → 101 | 828 → 808 |
-| open | 22.2 → 27.8 | 21.7 → 22.9 | 4.7 → 5.6 | 193 → 215.5 |
+| moving the section line | 33.3 → 32.9 | 64.2 → 32.7 | 33.2 → 33.2 | 146.1 → 58.1 |
+| memory MB | 45 → 51 | 132 → 128 | 130 → 160 | 130 → 310 |
+| IFC file | 370 → 359 | 214 → 399 | 69 → 99 | 788 → 832 |
+| open | 22.8 → 22.3 | 16.3 → 23.1 | 4.9 → 6.3 | 187.7 → 222.8 |
 
 - **Live previews** use the edit figure. The section line redraws once per screen refresh, so 33 ms is the floor of this measurement.
-- **Memory** moves by tens of MB between runs of the same version (garbage collection), so only large differences mean anything.
-- **Slower:** IFC of the photographed bay, because its surfaces have about four times as many triangles.
+- **Memory** moves a lot between runs of the same version (the 262-wall level: 222 and 130 MB with the old one). The new one used more there both times: 302 and 310 MB.
+- **Slower:** the photographed bay, because its surfaces have about four times as many triangles: 3 to 5 ms more for an edit, and nearly twice as long for the IFC file.
 - **Very large levels:** when the exact solid takes over 40 ms, 3D shows the quick version while the hand moves and the exact one a quarter of a second after it stops. Working it out for 262 walls and 132 openings takes about 125 ms.
 - Nothing has to be hidden to keep editing fluent at these sizes. Larger buildings were not measured.
 
@@ -121,9 +121,11 @@ Editor tests 199 of 199 (`raw/editor-tests.txt`), reference buildings 82 of 82 s
 Only the pages' search extracts were read for this table, not each full page.
 
 ## 10. What is left
-1. The published site cannot load the 3D library until its security rule allows it (owner's decision). It uses the older drawings until then.
-2. At the top edge of the photographed pier the drawn shape itself turns 43 degrees within 2.4 in. That is the outline, not the division.
-3. Where pier and reveal almost coincide, two lines run close together. The narrow face between them is real.
-4. The elevation of a curved wall still draws each outline by itself.
-5. The polygon library (Clipper2, in its JavaScript form) can loop for ever on some very thin slivers. Seen once here, in new code for glass; that code no longer uses it. Wall outlines still do, and have never shown it.
-6. Flares across a corner; a class and material for solids; rounding of edges; free-standing solids.
+1. **Failed case:** at a 135 degree inside turn, a ledge shorter than its own mitre comes out 2 % too large.
+2. The published site cannot load the 3D library until its security rule allows it (owner's decision). It uses the older drawings until then.
+3. IFC was read by an independent reader (IfcOpenShell). It has not been opened in Revit or Archicad.
+4. At the top edge of the photographed pier the drawn shape itself turns 43 degrees within 2.4 in. That is the outline, not the division.
+5. Where pier and reveal almost coincide, two lines run close together. The narrow face between them is real.
+6. The elevation of a curved wall still draws each outline by itself.
+7. The polygon library (Clipper2, in its JavaScript form) can loop for ever on some very thin slivers. Seen once here, in new code for glass; that code no longer uses it. Wall outlines still do, and have never shown it.
+8. Flares across a corner; a class and material for solids; rounding of edges; free-standing solids.
