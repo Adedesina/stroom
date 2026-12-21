@@ -9,7 +9,7 @@ const run = () => {
   try {
     if (q.fail) throw new Error('stopped on purpose'); const A = analyze({ ...base, walls: q.walls, doors: q.doors, furn: q.furn }, { sun: null, upper: true }), ms = performance.now() - t, F = A.checks;
     const found = F.map((c) => ({ key: c.key, rule: c.rule, kind: c.kind, level: c.level, msg: c.msg, furn: c.furn, at: c.at })), tall = A.furn.filter((p) => p.def.h >= 60).map((p) => ({ ...p.fp, high: p.def.h / 12 })), swings = A.doors.filter((d) => d.valid && d.swingPoly).map((d) => ({ id: d.id, P: d.swingPoly }));
-    A.through = null; A.checks = []; A.furn = []; for (const p of ports) p.postMessage({ k: 'solved', rev: q.rev, A, walls: q.walls, doors: q.doors, tall, clearH: base.clearH });
+    A.through = A.sunOn = null; A.checks = []; A.furn = []; for (const p of ports) p.postMessage({ k: 'solved', rev: q.rev, A, walls: q.walls, doors: q.doors, tall, clearH: base.clearH });
     postMessage({ k: 'solved', rev: q.rev, ms, doors: A.doors, notes: found.filter((c) => c.furn), rooms: A.rooms.map((r) => ({ name: r.name, tag: r.tag, area: r.area })), found, swings });
   } catch (e) { postMessage({ k: 'failed', rev: q.rev, why: String(e.message || e) }); }
 };

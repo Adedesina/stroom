@@ -581,36 +581,36 @@ export function analyze(s, opts = {}) {
   const sill = RULES.windowSill.value / 12, head = RULES.windowHead.value / 12, eyeH = RULES.eyeInBed.value / 12;
   const cone = Math.cos((RULES.glareCone.value * Math.PI) / 180);
   // From a plan point, follow the ray toward the sun to the shell. Returns feet to the glass, or -1.
-  // On a real site: walk toward the sun until the ray leaves the building; it must have gone out through glass
-  // (walls and doors are solid to the sun, tall furniture too). Returns feet to where it left, or -1.
+  // On a real site a ray climbs as it goes. What stops it: solid wall, the wall under a sill and over a head, each at its own height, and tall
+  // furniture. A guard stops it only below its top. It must be outdoors (or on a terrace) by the time it is as high as the ceiling.
+  // Until 2026-12-21 a 42 in guard stood like a full wall here, and every pane was taken for a window from 30 to 84 in.
+  const topFt = (s.clearH ?? 96) / 12;
   let ssolids = [];
   if (open) for (const w of walls) {
-    const P = centerline(w), L = pathLength(P);
-    const gaps = wins.filter((g) => g.valid && g.wall === w.id).map((g) => [g.s0, g.s1]).sort((a, b) => a[0] - b[0]);
-    let cur = 0; const keep = [];
-    for (const [a, b] of gaps) { if (a > cur) keep.push([cur, a]); cur = Math.max(cur, b); }
-    if (cur < L) keep.push([cur, L]);
-    for (const [a, b] of keep) { const Q = facetPiece(P, a, b); for (let k = 1; k < Q.length; k++) ssolids.push([Q[k - 1], Q[k]]); }
+    const P = centerline(w), L = pathLength(P), h = w.height == null ? 1e4 : w.height / 12, G = wins.filter((g) => g.valid && g.wall === w.id).sort((p, q) => p.s0 - q.s0);
+    const put = (a, b, lo, hi) => { if (b - a < 1e-6 || hi - lo < 1e-6) return; const Q = facetPiece(P, a, b); for (let k = 1; k < Q.length; k++) ssolids.push([Q[k - 1], Q[k], [lo, hi]]); };
+    let cur = 0; for (const g of G) { put(cur, g.s0, 0, h); put(g.s0, g.s1, 0, (g.sill ?? 30) / 12); put(g.s0, g.s1, (g.head ?? 84) / 12, h); cur = Math.max(cur, g.s1); } put(cur, L, 0, h);
   }
-  // Where a ray leaves the building depends on the walls and the windows only, so moving a chair asks nothing new of them:
-  // the answers are kept until a wall, a window or a room's cells change. Tall furniture is asked every time.
-  const rays0 = open ? raysFor(ssolids, roomOf, [W, H, ox, oy]) : null;
-  const leaves = (x, y, ux, uy) => {
-    let t = 0, ex = x, ey = y;
-    // the first solid the ray meets: if the ray has not left the building by then, it is blocked (no need to walk on)
-    const R = W + H, g0 = ssolids.find((g) => crossG(x, y, x + ux * R, y + uy * R, g)); let stop = Infinity;
-    if (g0) { const [p, q] = g0, t2 = [q[0] - p[0], q[1] - p[1]]; stop = ((p[0] - x) * t2[1] - (p[1] - y) * t2[0]) / (ux * t2[1] - uy * t2[0]); }
-    for (;;) { t += 0.5; if (t > stop + 1) return -1; ex = x + ux * t; ey = y + uy * t; if (roomAt(cellAt(ex, ey)) < 0) break; if (t > W + H) return -1; }
-    return ssolids.some((g) => crossG(x, y, ex, ey, g)) ? -1 : t;
+  // What a ray crosses depends on the walls and the windows only, so moving a chair asks nothing new of them: the answers are kept until a
+  // wall, a window or a room's cells change. Tall furniture is asked every time.
+  const rays0 = open ? raysFor(ssolids, roomOf, [W, H, ox, oy, topFt]) : null;
+  const outAt = (x, y) => { const id = roomAt(cellAt(x, y)); return id < 0 || !!rooms[id]?.out; };
+  // everything in the way, nearest first, up to the first thing that stands from floor to ceiling: [how far, from, to] in cells and feet
+  const crossings = (x, y, ux, uy) => {
+    const out = []; let stop = W + H;
+    for (const g of ssolids) { const p = g[0], q = g[1], tx = q[0] - p[0], ty = q[1] - p[1], den = ux * ty - uy * tx; if (den < 1e-12 && den > -1e-12) continue; const a = p[0] - x, b = p[1] - y, d = (a * ty - b * tx) / den; if (d <= 0 || d >= stop) continue; const u = (a * uy - b * ux) / den; if (u < 0 || u > 1) continue; const [lo, hi] = g[2]; if (lo <= 0 && hi >= topFt) stop = d; else out.push([d, lo, hi]); }
+    return { stop, hits: out.filter((h) => h[0] < stop).sort((p, q) => p[0] - q[0]) };
   };
-  const toGlassOpen = (x, y, sun) => {
+  const toGlassOpen = (x, y, zFt, sun) => {
     const L = Math.hypot(sun.dx, sun.dy) || 1, ux = sun.dx / L, uy = sun.dy / L, k = `${x},${y},${ux},${uy}`;
-    let t = rays0.get(k); if (t === undefined) rays0.set(k, t = leaves(x, y, ux, uy));
-    if (t < 0 || tall.some((R) => segRect(x, y, x + ux * t, y + uy * t, R))) return -1;
-    return Math.max(0, t - 0.5) * CELL_FT;
+    let r = rays0.get(k); if (r === undefined) rays0.set(k, r = crossings(x, y, ux, uy));
+    const rise = sun.tanAlt * CELL_FT, end = Math.min(W + H, Math.max(0, (topFt - zFt) / rise)); if (r.stop < end) return -1;
+    for (const [d, lo, hi] of r.hits) { if (d >= end) break; const z = zFt + d * rise; if (z > lo && z < hi) return -1; }
+    if (!outAt(x + ux * end, y + uy * end)) return -1;
+    if (tall.some((R) => segRect(x, y, x + ux * end, y + uy * end, R))) return -1;
+    return end * CELL_FT;
   };
   const toGlass = (x, y, sun) => {
-    if (open) return toGlassOpen(x, y, sun);
     const { dx, dy } = sun; let t = Infinity, side = null;
     if (dx > 1e-6 && (W - x) / dx < t) { t = (W - x) / dx; side = 'E'; } else if (dx < -1e-6 && -x / dx < t) { t = -x / dx; side = 'W'; }
     if (dy > 1e-6 && (H - y) / dy < t) { t = (H - y) / dy; side = 'S'; } else if (dy < -1e-6 && -y / dy < t) { t = -y / dy; side = 'N'; }
@@ -623,6 +623,7 @@ export function analyze(s, opts = {}) {
   // Is a point at height zFt in direct sun?
   const sunny = (x, y, zFt, sun) => {
     if (!sun.up) return null;
+    if (open) { const d = toGlassOpen(x, y, zFt, sun); return d < 0 ? null : d; }
     const d = toGlass(x, y, sun); if (d < 0) return null;
     const z = zFt + d * sun.tanAlt;
     return z >= sill && z <= head ? d : null;
@@ -631,10 +632,7 @@ export function analyze(s, opts = {}) {
     const d = sunny(face.x, face.y, eyeH, sun); if (d == null) return { lit: false, eyes: false };
     return { lit: true, eyes: face.gx * sun.dx + face.gy * sun.dy >= cone, d };
   };
-  // what stands nearest the sleeper is tried first: a blocked ray is settled by the walls of its own room
-  const nearest = (f) => { ssolids = ssolids.map((g) => [(g[0][0] + g[1][0]) / 2 - f.x, (g[0][1] + g[1][1]) / 2 - f.y, Math.hypot(g[1][0] - g[0][0], g[1][1] - g[0][1]), g]).map(([x, y, l, g]) => [Math.hypot(x, y) - l / 2, g]).sort((a, b) => a[0] - b[0]).map((q) => q[1]); };
   for (const p of furn.filter((p) => p.face)) {
-    nearest(p.face);
     const wake = p.f.wake ?? 450, pref = p.f.sun || 'avoid';
     const seasons = SEASONS.map((se) => {
       const slots = [];
@@ -785,6 +783,7 @@ export function analyze(s, opts = {}) {
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
+    sunOn: (sun) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment
     through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
     metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },

@@ -8,9 +8,9 @@ import { ShaderGlass } from './shader.js';
 import { lens, unlens, canDisplace } from './displace.js';
 import { sample, behind, choose } from './ink.js';
 
-export const calm = matchMedia('(prefers-reduced-motion: reduce)'), plain = matchMedia('(prefers-reduced-transparency: reduce)'), strong = matchMedia('(prefers-contrast: more)');
+export { calm, plain, strong, force } from '../../src/studio/prefs.js';
+import { calm, plain, strong, force } from '../../src/studio/prefs.js';
 export const IMPLS = { css: ['A', 'CSS'], displace: ['B', 'Displacement'], shader: ['C', 'Shader'], solid: ['', 'Solid'] };
-export const force = { solid: false, calm: false };      // the lab's own switches, to try these settings without changing the computer's
 
 export class Glass {
   // source(): the canvas that is behind everything
