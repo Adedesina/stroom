@@ -1,0 +1,252 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "wwnes80": {
+        "id": "wwnes80",
+        "x1": 20,
+        "y1": 60,
+        "x2": 100,
+        "y2": 60
+      },
+      "wwoc4bm": {
+        "id": "wwoc4bm",
+        "x1": 20,
+        "y1": 60,
+        "x2": 20,
+        "y2": 20
+      },
+      "wqms4fr": {
+        "id": "wqms4fr",
+        "x1": 100,
+        "y1": 60,
+        "x2": 100,
+        "y2": 20
+      },
+      "w2ejkic": {
+        "id": "w2ejkic",
+        "x1": 20,
+        "y1": 20,
+        "x2": 100,
+        "y2": 20
+      },
+      "wkygxcd": {
+        "id": "wkygxcd",
+        "x1": 46.5,
+        "y1": 60,
+        "x2": 46.5,
+        "y2": 44
+      }
+    },
+    "doors": {},
+    "wins": {
+      "n1qg27m": {
+        "id": "n1qg27m",
+        "wall": "wwnes80",
+        "s": 15.416666,
+        "width": 14,
+        "sill": 0,
+        "head": 96,
+        "glaze": "curved",
+        "door": {
+          "width": 12,
+          "head": 86,
+          "swing": 1
+        }
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 12,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "wwnes80",
+            "x1": 20,
+            "y1": 60,
+            "x2": 100,
+            "y2": 60
+          },
+          {
+            "t": "addWall",
+            "id": "wwoc4bm",
+            "x1": 20,
+            "y1": 60,
+            "x2": 20,
+            "y2": 20
+          },
+          {
+            "t": "addWall",
+            "id": "wqms4fr",
+            "x1": 100,
+            "y1": 60,
+            "x2": 100,
+            "y2": 20
+          },
+          {
+            "t": "addWall",
+            "id": "w2ejkic",
+            "x1": 20,
+            "y1": 20,
+            "x2": 100,
+            "y2": 20
+          },
+          {
+            "t": "addWin",
+            "id": "n1qg27m",
+            "wall": "wwnes80",
+            "glaze": "curved",
+            "s": 21.333333,
+            "width": 2.166667,
+            "sill": 0,
+            "head": 33,
+            "label": "Drew an opening"
+          },
+          {
+            "t": "setWin",
+            "id": "n1qg27m",
+            "set": {
+              "width": 14,
+              "s": 15.416666
+            },
+            "label": "Typed a width"
+          },
+          {
+            "t": "setWin",
+            "id": "n1qg27m",
+            "set": {
+              "head": 96
+            },
+            "label": "Typed a height"
+          },
+          {
+            "t": "setWin",
+            "id": "n1qg27m",
+            "set": {
+              "sill": 0
+            },
+            "label": "Typed a sill"
+          },
+          {
+            "t": "setWin",
+            "id": "n1qg27m",
+            "set": {
+              "door": {
+                "width": 12,
+                "head": 96,
+                "swing": 1
+              }
+            },
+            "label": "Made an entrance"
+          },
+          {
+            "t": "setWin",
+            "id": "n1qg27m",
+            "set": {
+              "door": {
+                "width": 12,
+                "head": 96,
+                "swing": 1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "setWin",
+            "id": "n1qg27m",
+            "set": {
+              "door": {
+                "width": 12,
+                "head": 86,
+                "swing": 1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "addWall",
+            "id": "wkygxcd",
+            "x1": 46.5,
+            "y1": 60,
+            "x2": 46.5,
+            "y2": 44
+          }
+        ],
+        "created": 1797832799944,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      }
+    },
+    "levelOrder": [
+      "unit-1"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    }
+  }
+}

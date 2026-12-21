@@ -6,7 +6,7 @@
 import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
 import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
-import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, refusal, NONE, slides, keepPlaces } from './rows.js';
+import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, shrunk, refusal, NONE, slides, keepPlaces } from './rows.js';
 import { ENDS } from './distribute.js';
 import { bare } from './through.js';
 import { clearAlong } from './clear.js';
@@ -299,8 +299,14 @@ export function openElevation(app, wallId, sel = null) {
     c.set.own = Object.fromEntries(own.map(([i, v]) => { const { ds, ...x } = v; return [i, x]; }).filter(([, v]) => Object.keys(v).length)); return c;
   }
   function replan(o) {
-    const p = (rep.plan = planned(o)); for (const q of p.list) q.op = placed(o, q); const may = p.list.filter((q) => !q.op.say); if (!may.some((q) => q.k === rep.k)) rep.k = may[0]?.k || null;
+    const p = (rep.plan = planned(o)); for (const q of p.list) { q.op = placed(o, q); q.doors = q.op.say ? '' : doorsIn(o, q.op); } const may = p.list.filter((q) => !q.op.say); if (!may.some((q) => q.k === rep.k)) rep.k = may[0]?.k || null;
     const q = may.find((x) => x.k === rep.k); tryIt(q ? q.op : null); fields(); strip(); paint();
+  }
+  // what an arrangement does to the entrances of this opening's row, said on its card before it is picked
+  function doorsIn(o, op) {
+    const s = st(), b = app.trial(op), was = Object.values(s.wins).filter((q) => q.door && (q.id === o.id || (o.row && q.row === o.row))), id = op.id || op.ops[0].id; if (!was.length) return '';
+    const n = Object.values(b.wins).filter((q) => q.door && q.row === id).length, off = was.filter((q) => !b.wins[q.id]?.door).length, less = shrunk(s, b).filter((m) => was.includes(m.o)), by = Math.max(0, ...less.map((m) => m.by));
+    return `${n} entrance${n === 1 ? '' : 's'}${off ? `, ${off} would go` : ''}${less.length ? (by === Infinity ? ', too small for a door' : `, doors up to ${fmtIn(by)} smaller`) : ''}`;
   }
   const WAYS = { even: 'Evenly spaced, all clear', near: 'As near to even as fits', middle: 'Centred in the spaces', asked: 'Evenly spaced', narrow: 'Narrower, all clear' };
   function placesStrip(o, O) {
@@ -309,7 +315,7 @@ export function openElevation(app, wallId, sel = null) {
       <span class="ev-num"><button id="evLess" aria-label="One fewer">−</button><input id="evNum" type="text" inputmode="numeric" value="${rep.n}" aria-label="How many"><button id="evMore" aria-label="One more">+</button></span>
       <span class="${rep.n > p.cap ? 'ev-went' : 'mut'}" id="evCap">${rep.n > p.cap ? `Only ${p.cap} this wide fit${p.cap === 1 ? 's' : ''} clear${levels}` : `Up to ${p.cap} fit${p.cap === 1 ? 's' : ''} clear${levels}`}</span>
       <i></i><button id="evUse" class="pill" ${q ? '' : 'disabled'}>Use this</button><button id="evNot">Cancel</button></div>
-      <div class="ev-list" role="listbox" aria-label="Places for ${rep.n}">${p.list.map((x) => `<button role="option" data-w="${x.k}" class="wide${x.k === rep.k ? ' try' : ''}${x.op.say ? ' no' : ''}" aria-selected="${x.k === rep.k}" title="${WAYS[x.k]}${x.op.say ? `. ${x.op.say}` : ''}"><span><b>${WAYS[x.k]}</b><em class="${x.clear < x.n ? 'bad' : ''}">${x.clear < x.n ? `${x.clear} of ${x.n} clear, up to ${i8(x.worst)} in the way` : `${x.n} of ${x.n} clear${x.k === 'narrow' ? `, each ${i8(x.width)} wide` : ''}`}</em><em>${x.op.say ? x.op.say : x.step ? (x.step[1] - x.step[0] < 0.02 ? `${i8(x.step[0])} apart` : `${i8(x.step[0])} to ${i8(x.step[1])} apart`) : ''}</em></span></button>`).join('') || '<span class="mut">None fits here</span>'}</div>`;
+      <div class="ev-list" role="listbox" aria-label="Places for ${rep.n}">${p.list.map((x) => `<button role="option" data-w="${x.k}" class="wide${x.k === rep.k ? ' try' : ''}${x.op.say ? ' no' : ''}" aria-selected="${x.k === rep.k}" title="${WAYS[x.k]}${x.op.say ? `. ${x.op.say}` : ''}"><span><b>${WAYS[x.k]}</b><em class="${x.clear < x.n ? 'bad' : ''}">${x.clear < x.n ? `${x.clear} of ${x.n} clear, up to ${i8(x.worst)} in the way` : `${x.n} of ${x.n} clear${x.k === 'narrow' ? `, each ${i8(x.width)} wide` : ''}`}</em><em>${x.op.say ? x.op.say : x.step ? (x.step[1] - x.step[0] < 0.02 ? `${i8(x.step[0])} apart` : `${i8(x.step[0])} to ${i8(x.step[1])} apart`) : ''}</em>${x.doors ? `<em class="${/go|small/.test(x.doors) ? 'bad' : ''}">${x.doors}</em>` : ''}</span></button>`).join('') || '<span class="mut">None fits here</span>'}</div>`;
     const len = (id, set) => { const i = $(id); i.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') i.blur(); if (e.key === 'Escape') { i.value = i.defaultValue; i.blur(); } }; i.onchange = () => { set(i.value); replan(cur()); }; };
     len('evFrom', (t) => { const v = parseLength(t)?.inches; if (v != null) extent(v / CELL_IN, rep.to); }); len('evTo', (t) => { const v = parseLength(t)?.inches; if (v != null) extent(rep.from, v / CELL_IN); }); len('evNum', (t) => count(parseInt(t, 10)));
     $('evLess').onclick = () => { count(rep.n - 1); replan(cur()); }; $('evMore').onclick = () => { count(rep.n + 1); replan(cur()); }; if ($('evWhole')) $('evWhole').onclick = () => { [rep.from, rep.to] = rep.all; replan(cur()); };

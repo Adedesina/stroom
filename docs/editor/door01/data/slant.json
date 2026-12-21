@@ -1,0 +1,216 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "wzy56mj": {
+        "id": "wzy56mj",
+        "x1": 20,
+        "y1": 60,
+        "x2": 113.969262,
+        "y2": 25.797986
+      }
+    },
+    "doors": {},
+    "wins": {
+      "n21atc7": {
+        "id": "n21atc7",
+        "wall": "wzy56mj",
+        "s": 30.333334,
+        "width": 16,
+        "sill": 0,
+        "head": 102,
+        "glaze": "curved",
+        "shape": {
+          "k": "arch",
+          "rise": 48
+        },
+        "door": {
+          "width": 10,
+          "head": 48,
+          "swing": -1
+        }
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 9,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "wzy56mj",
+            "x1": 20,
+            "y1": 60,
+            "x2": 113.969262,
+            "y2": 25.797986
+          },
+          {
+            "t": "addWin",
+            "id": "n21atc7",
+            "wall": "wzy56mj",
+            "glaze": "curved",
+            "s": 37,
+            "width": 2.666667,
+            "sill": 0,
+            "head": 39,
+            "shape": {
+              "k": "arch",
+              "rise": 8
+            },
+            "label": "Drew an opening"
+          },
+          {
+            "t": "setWin",
+            "id": "n21atc7",
+            "set": {
+              "width": 16,
+              "shape": {
+                "k": "arch",
+                "rise": 48
+              },
+              "s": 30.333334
+            },
+            "label": "Typed a width"
+          },
+          {
+            "t": "setWin",
+            "id": "n21atc7",
+            "set": {
+              "head": 102
+            },
+            "label": "Typed a height"
+          },
+          {
+            "t": "setWin",
+            "id": "n21atc7",
+            "set": {
+              "sill": 0
+            },
+            "label": "Typed a sill"
+          },
+          {
+            "t": "setWin",
+            "id": "n21atc7",
+            "set": {
+              "door": {
+                "width": 12,
+                "head": 54,
+                "swing": 1
+              }
+            },
+            "label": "Made an entrance"
+          },
+          {
+            "t": "setWin",
+            "id": "n21atc7",
+            "set": {
+              "door": {
+                "width": 10,
+                "head": 54,
+                "swing": 1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "setWin",
+            "id": "n21atc7",
+            "set": {
+              "door": {
+                "width": 10,
+                "head": 48,
+                "swing": 1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "setWin",
+            "id": "n21atc7",
+            "set": {
+              "door": {
+                "width": 10,
+                "head": 48,
+                "swing": -1
+              }
+            },
+            "label": "Turned a door"
+          }
+        ],
+        "created": 1797832799942,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      }
+    },
+    "levelOrder": [
+      "unit-1"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+ "name": "shop",
+ "start": [
+  {
+   "id": "rmdnxc1-1",
+   "host": "w7hacnz",
+   "row": "rmdnxc1",
+   "left_in": 52.313,
+   "width_in": 72,
+   "sill": 24,
+   "head": 96,
+   "cut": true,
+   "door": null,
+   "drawn": null
+  },
+  {
+   "id": "n77sn4l",
+   "host": "w7hacnz",
+   "row": null,
+   "left_in": 155,
+   "width_in": 48,
+   "sill": 0,
+   "head": 90,
+   "cut": true,
+   "door": {
+    "width_in": 38,
+    "head_in": 84,
+    "swing": -1
+   },
+   "drawn": {
+    "id": "in:n77sn4l",
+    "host": "w7hacnz",
+    "left_in": 160,
+    "width_in": 38,
+    "open": true
+   }
+  },
+  {
+   "id": "nr75ec3",
+   "host": "w7hacnz",
+   "row": "rmdnxc1",
+   "left_in": 233.438,
+   "width_in": 72,
+   "sill": 24,
+   "head": 96,
+   "cut": true,
+   "door": null,
+   "drawn": null
+  },
+  {
+   "id": "rmdnxc1-2",
+   "host": "w7hacnz",
+   "row": "rmdnxc1",
+   "left_in": 414.563,
+   "width_in": 72,
+   "sill": 24,
+   "head": 96,
+   "cut": true,
+   "door": null,
+   "drawn": null
+  },
+  {
+   "id": "rmdnxc1-3",
+   "host": "w7hacnz",
+   "row": "rmdnxc1",
+   "left_in": 595.688,
+   "width_in": 72,
+   "sill": 24,
+   "head": 96,
+   "cut": true,
+   "door": null,
+   "drawn": null
+  }
+ ],
+ "steps": [
+  {
+   "step": "repeat 3",
+   "cards": [
+    {
+     "k": "even",
+     "no": false,
+     "says": "Evenly spaced, all clear | 3 of 3 clear | 17\u2032-7\u00be\u2033 apart"
+    },
+    {
+     "k": "near",
+     "no": false,
+     "says": "As near to even as fits | 3 of 3 clear | 15\u2032-1\u2033 to 17\u2032-7\u00be\u2033 apart"
+    },
+    {
+     "k": "middle",
+     "no": false,
+     "says": "Centred in the spaces | 3 of 3 clear | 15\u2032-1\u2033 to 15\u2032-1\u215b\u2033 apart"
+    },
+    {
+     "k": "asked",
+     "no": false,
+     "says": "Evenly spaced | 1 of 3 clear, up to 2\u2032-5\u215e\u2033 in the way | 20\u2032-1\u00bd\u2033 apart"
+    }
+   ],
+   "chose": "even",
+   "cancel_exact": true,
+   "table": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "left_in": 52.313,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": "ry0rgmh",
+     "left_in": 124.313,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "cut": true,
+     "door": {
+      "width_in": 38,
+      "head_in": 84,
+      "swing": -1
+     },
+     "drawn": {
+      "id": "in:n77sn4l",
+      "host": "w7hacnz",
+      "left_in": 129.313,
+      "width_in": 38,
+      "open": true
+     }
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "left_in": 233.438,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "ry0rgmh-1",
+     "host": "w7hacnz",
+     "row": "ry0rgmh",
+     "left_in": 336,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "left_in": 414.563,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "ry0rgmh-2",
+     "host": "w7hacnz",
+     "row": "ry0rgmh",
+     "left_in": 547.688,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "rmdnxc1-3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "left_in": 595.688,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n77sn4l",
+    "nr75ec3",
+    "rmdnxc1-1",
+    "rmdnxc1-2",
+    "rmdnxc1-3"
+   ],
+   "gone": [],
+   "new": [
+    "ry0rgmh-1",
+    "ry0rgmh-2"
+   ],
+   "one_id_each": true,
+   "doors": [
+    1,
+    1
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  },
+  {
+   "step": "windows 3",
+   "cards": [
+    {
+     "k": "even",
+     "no": false,
+     "says": "Evenly spaced, all clear | 3 of 3 clear | 17\u2032-7\u00be\u2033 apart"
+    },
+    {
+     "k": "near",
+     "no": false,
+     "says": "As near to even as fits | 3 of 3 clear | 17\u2032-7\u00be\u2033 to 27\u2032-7\u00be\u2033 apart"
+    },
+    {
+     "k": "middle",
+     "no": false,
+     "says": "Centred in the spaces | 3 of 3 clear | 6\u2032-9\u215e\u2033 to 30\u2032-1\u215d\u2033 apart"
+    },
+    {
+     "k": "asked",
+     "no": false,
+     "says": "Evenly spaced | 0 of 3 clear, up to 4\u2032 in the way | 20\u2032-1\u00bd\u2033 apart"
+    }
+   ],
+   "chose": "even",
+   "cancel_exact": true,
+   "table": [
+    {
+     "id": "rmdnxc1-1",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "left_in": 52.313,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "n77sn4l",
+     "host": "w7hacnz",
+     "row": "ry0rgmh",
+     "left_in": 124.313,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "cut": true,
+     "door": {
+      "width_in": 38,
+      "head_in": 84,
+      "swing": -1
+     },
+     "drawn": {
+      "id": "in:n77sn4l",
+      "host": "w7hacnz",
+      "left_in": 129.313,
+      "width_in": 38,
+      "open": true
+     }
+    },
+    {
+     "id": "nr75ec3",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "left_in": 264,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "ry0rgmh-1",
+     "host": "w7hacnz",
+     "row": "ry0rgmh",
+     "left_in": 336,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "rmdnxc1-2",
+     "host": "w7hacnz",
+     "row": "rmdnxc1",
+     "left_in": 475.688,
+     "width_in": 72,
+     "sill": 24,
+     "head": 96,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "ry0rgmh-2",
+     "host": "w7hacnz",
+     "row": "ry0rgmh",
+     "left_in": 547.688,
+     "width_in": 48,
+     "sill": 0,
+     "head": 90,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n77sn4l",
+    "nr75ec3",
+    "rmdnxc1-1",
+    "rmdnxc1-2",
+    "ry0rgmh-1",
+    "ry0rgmh-2"
+   ],
+   "gone": [
+    "rmdnxc1-3"
+   ],
+   "new": [],
+   "one_id_each": true,
+   "doors": [
+    1,
+    1
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  }
+ ],
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n4 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n4 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ }
+}

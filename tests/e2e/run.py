@@ -2403,7 +2403,7 @@ def el23(app):
     app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="1"]') if app.p.locator('[data-n="1"]:not(.on)').count() else None; app.p.wait_for_timeout(200)
     app.p.click('#evDoor'); app.p.wait_for_timeout(200); o = wins(app)[0]; L = app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)"); app.ev(f"(__rg.commit({{t: 'setWin', id: '{o['id']}', set: {{ s: {L / 2 - o['width'] / 2} }}}}), 0)"); app.p.wait_for_timeout(200); d = docs()
     app.p.click('[data-n="2"]', force=True); app.p.wait_for_timeout(200); out.append((docs() == d, say())); shot = app.shot('EL23_not_changed'); n0 = len(wins(app))      # in the middle: one to each side, as near as the other
-    app.p.click('[data-n="3"]'); app.p.wait_for_timeout(200); three = (n0, len(wins(app)), list(entr(app)) == [o['id']])
+    app.p.click('[data-n="3"]'); app.p.wait_for_timeout(200); three = (n0, len(wins(app)), len(entr(app)) == 3 and o['id'] in entr(app))      # repeated: three entrances, the first among them (until 2026-12-21 the two others had no door)
     with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(200); W = sorted(wins(app), key=lambda o: o['s']); got = got and pick_in(app, W[2]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); d = docs()
     app.p.fill('[data-f=width]', '4m'); app.p.press('[data-f=width]', 'Enter'); app.p.wait_for_timeout(200); out.append((docs() == d, say()))      # wider than the entrance's space, though others have the room
     return got and all(a for a, _ in out) and 'no opening' in out[0][1] and 'not clear' in out[1][1] and 'no opening' in out[2][1] and three == (1, 3, True), f'nothing changed and why: {out}; one with three instead: {three}', shot
@@ -2525,12 +2525,31 @@ def el31(app):
 @test('EL32', 'Chosen places when the wall or a column changes afterwards', 'They stand still in the room; an opening a column comes into is told, not moved; the number can be changed again and an entrance keeps its place')
 def el32(app):
     P = [40, 70, 100, 130, 160]; with_piers(app, P); app.p.click('#evDoor') if app.p.query_selector('#evDoor') else None; app.p.wait_for_timeout(150); door = next((o for o in wins(app) if o.get('door')), None); places(app, 4); app.p.click('[data-w=near]'); app.p.wait_for_timeout(150); app.p.click('#evUse'); app.p.wait_for_timeout(250); app.p.click('#evX'); app.key('Escape')
-    room = lambda: app.ev("(w => Object.values(__rg.state.wins).sort((a, b) => a.s - b.s).map(o => [o.id, +(w.x1 + (o.s + o.width / 2) * Math.sign(w.x2 - w.x1)).toFixed(4)]))(__rg.state.walls.w)"); r0 = room(); e = next((o for o in wins(app) if o.get('door')), None); keeps = e is not None and e['id'] == (door or {}).get('id') and e['door'] == door['door']
+    room = lambda: app.ev("(w => Object.values(__rg.state.wins).sort((a, b) => a.s - b.s).map(o => [o.id, +(w.x1 + (o.s + o.width / 2) * Math.sign(w.x2 - w.x1)).toFixed(4)]))(__rg.state.walls.w)"); r0 = room(); e = next((o for o in wins(app) if o['id'] == (door or {}).get('id')), None); keeps = e is not None and e['door'] == door['door'] and all(o.get('door') == door['door'] for o in wins(app))      # repeating an entrance gives four of them
     def do(op): app.ev(f'(__rg.commit({json.dumps(op)}), 0)'); app.p.wait_for_timeout(250); return app.p.query_selector('#ask') is not None and app.p.is_visible('#ask')
     a1 = do({'t': 'editWall', 'id': 'w', 'set': {'x1': -30}}); longer = room() == r0; app.key('Meta+z'); app.p.wait_for_timeout(200); same = room() == r0
     o = wins(app)[1]; m = o['s'] + o['width'] / 2; near = min(range(len(P)), key=lambda i: abs(P[i] - m)); a2 = do({'t': 'editWall', 'id': f'c{near}', 'set': {'x1': m - 2.5, 'x2': m + 2.5}, 'carry': False}); still = room() == r0; bad = app.ev("__rg.A.wins.filter(w => !w.valid).map(w => w.id)"); told = app.ev("__rg.A.counts.geometry"); shot = app.shot('EL32_column'); app.key('Meta+z'); app.p.wait_for_timeout(200)
-    o = wins(app)[0]; app.click(o['s'] + o['width'] / 2, 60); app.key('i'); app.p.wait_for_timeout(300); places(app, 3); app.p.click('[data-w]'); app.p.wait_for_timeout(150); app.p.click('#evUse'); app.p.wait_for_timeout(250); W = wins(app); again = len(W) == 3 and all(in_clear(W, by_faces(app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)"), P)))
+    o = wins(app)[0]; app.click(o['s'] + o['width'] / 2, 60); app.key('i'); app.p.wait_for_timeout(300); places(app, 3); app.p.click('[data-w]'); app.p.wait_for_timeout(150); before = room(); app.p.click('#evUse'); app.p.wait_for_timeout(250); asked = app.p.is_visible('#ask') and room() == before; app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(250); W = wins(app); again = asked and len(W) == 3 and all(o.get('door') for o in W) and all(in_clear(W, by_faces(app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)"), P)))
     return keeps and longer and same and still and o['id'] is not None and len(bad) == 1 and told > 0 and not a1 and not a2 and again, f'entrance kept {keeps}; wall longer, they stay {longer}; column into one: they stay {still}, told {bad}, {told} marks; asked {a1} {a2}; 3 of them again {again}', shot
+
+
+@test('EL33', 'Repeat an entrance: every copy is a whole entrance', '1, 3, 2, 3: each has its own door, the same size and swing, its own id and the same wall; one can be changed by itself and is never the one that goes; a loss is asked about; preview, cancel and undo exact')
+def el33(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app, 55, 60); evarch(app); app.p.click('#evDoor'); app.p.wait_for_timeout(150)
+    for k, v in (('dw', "5'"), ('dh', "7'")): app.p.fill(f'[data-f={k}]', v); app.p.press(f'[data-f={k}]', 'Enter'); app.p.wait_for_timeout(120)
+    app.p.click('#evSwing'); app.p.wait_for_timeout(120); o = wins(app)[0]; D = o['door']; out = []
+    real = lambda: app.ev("__rg.A.doors.filter(d => d.inside && d.valid).map(d => [d.inside, d.wall, +(d.s1 - d.s0).toFixed(4)])")
+    held = lambda: app.ev("JSON.stringify(Object.values(__rg.preview.s.wins).map(o => [o.id, o.s, o.door]).sort())"); kept = lambda: app.ev("JSON.stringify(Object.values(__rg.state.wins).map(o => [o.id, o.s, o.door]).sort())")
+    def to(n, ask):
+        t = whole(app); C = places(app, n); app.p.wait_for_timeout(250); say = f'{n} entrances' in next(iter(C.values())) and ('would go' in next(iter(C.values()))) == ask; app.p.click('#evNot'); app.p.wait_for_timeout(150); same = whole(app) == t; places(app, n); app.p.wait_for_timeout(250); h = held(); app.p.click('#evUse'); app.p.wait_for_timeout(250)
+        asked = app.p.query_selector('#ask') is not None and app.p.is_visible('#ask'); quiet = whole(app) == t if asked else True
+        if asked: app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(250)
+        W = wins(app); t1 = whole(app); app.key('Meta+z'); app.p.wait_for_timeout(150); undo = whole(app) == t; app.key('Meta+Shift+z'); app.p.wait_for_timeout(150); redo = whole(app) == t1; r = real()
+        ok = say and same and asked == ask and quiet and h == kept() and undo and redo and len(W) == n == len({q['id'] for q in W}) == len(r) and all(q.get('door') for q in W) and {q[1] for q in r} == {o['wall']}; out.append((n, ok)); return W, ok
+    A, a = to(3, False); B, b = to(2, True); C, c = to(3, False); alike = all(q['door'] == D for q in A + B + C) and any(q['id'] == o['id'] for q in A) and {q['id'] for q in B} < {q['id'] for q in A} and {q['id'] for q in B} < {q['id'] for q in C}
+    m = C[1]; app.p.click('#evX'); app.key('Escape'); app.click(m['s'] + m['width'] / 2, 60); app.key('i'); app.p.wait_for_timeout(300); app.p.click('#evSwing'); app.p.wait_for_timeout(200); E = {q['id']: q['door'] for q in wins(app)}; one = E[m['id']]['swing'] == -D['swing'] and all(d == D for i, d in E.items() if i != m['id'])
+    F, f = to(2, True); stays = any(q['id'] == m['id'] and q['door'] == E[m['id']] for q in F); shot = app.shot('EL33_entrances')
+    return a and b and c and f and alike and one and stays, f'steps {out}; all alike {alike}; one changed by itself {one}; it stays when one goes {stays}', shot
 
 
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')

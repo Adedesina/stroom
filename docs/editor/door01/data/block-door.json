@@ -1,0 +1,602 @@
+{
+ "name": "block",
+ "start": [
+  {
+   "id": "n1qg27m",
+   "host": "wwnes80",
+   "row": null,
+   "left_in": 92.5,
+   "width_in": 84,
+   "sill": 0,
+   "head": 96,
+   "cut": false,
+   "door": {
+    "width_in": 72,
+    "head_in": 86,
+    "swing": 1
+   },
+   "drawn": {
+    "id": "in:n1qg27m",
+    "host": "wwnes80",
+    "left_in": 98.5,
+    "width_in": 72,
+    "open": false
+   }
+  }
+ ],
+ "steps": [
+  {
+   "step": "repeat 3",
+   "cards": [
+    {
+     "k": "asked",
+     "no": false,
+     "says": "Evenly spaced | 3 of 3 clear | 13\u2032-5\u00bd\u2033 apart | 3 entrances"
+    },
+    {
+     "k": "middle",
+     "no": false,
+     "says": "Centred in the spaces | 3 of 3 clear | 13\u2032-2\u00bc\u2033 to 13\u2032-4\u215e\u2033 apart | 3 entrances"
+    }
+   ],
+   "chose": "asked",
+   "cancel_exact": true,
+   "table": [
+    {
+     "id": "n1qg27m",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 36.5,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:n1qg27m",
+      "host": "wwnes80",
+      "left_in": 42.5,
+      "width_in": 72,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-1",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 198,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-1",
+      "host": "wwnes80",
+      "left_in": 204,
+      "width_in": 72,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-2",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 359.5,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-2",
+      "host": "wwnes80",
+      "left_in": 365.5,
+      "width_in": 72,
+      "open": true
+     }
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n1qg27m"
+   ],
+   "gone": [],
+   "new": [
+    "rgjznnz-1",
+    "rgjznnz-2"
+   ],
+   "one_id_each": true,
+   "doors": [
+    1,
+    3
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  },
+  {
+   "step": "support 0",
+   "table": [
+    {
+     "id": "n1qg27m",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 36.5,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:n1qg27m",
+      "host": "wwnes80",
+      "left_in": 42.5,
+      "width_in": 72,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-1",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 198,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": false,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-1",
+      "host": "wwnes80",
+      "left_in": 204,
+      "width_in": 72,
+      "open": false
+     }
+    },
+    {
+     "id": "rgjznnz-2",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 359.5,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-2",
+      "host": "wwnes80",
+      "left_in": 365.5,
+      "width_in": 72,
+      "open": true
+     }
+    }
+   ],
+   "preview_is_what_was_kept": null,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n1qg27m",
+    "rgjznnz-1",
+    "rgjznnz-2"
+   ],
+   "gone": [],
+   "new": [],
+   "one_id_each": true,
+   "doors": [
+    3,
+    3
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [
+    "An entrance stands in an opening that is not cut: there is no way through it",
+    "A window runs across a wall or past the end of its own: it is not cut"
+   ],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  },
+  {
+   "step": "repeat 3",
+   "cards": [
+    {
+     "k": "even",
+     "no": false,
+     "says": "Evenly spaced, all clear | 3 of 3 clear | 13\u2032-5\u00bd\u2033 apart | 3 entrances"
+    },
+    {
+     "k": "near",
+     "no": false,
+     "says": "As near to even as fits | 3 of 3 clear | 11\u2032-0\u00bc\u2033 to 15\u2032-10\u00be\u2033 apart | 3 entrances"
+    },
+    {
+     "k": "middle",
+     "no": false,
+     "says": "Centred in the spaces | 3 of 3 clear | 9\u2032-3\u215d\u2033 to 17\u2032-7\u215c\u2033 apart | 3 entrances"
+    },
+    {
+     "k": "asked",
+     "no": false,
+     "says": "Evenly spaced | 2 of 3 clear, up to 0\u2032-4\u00bd\u2033 in the way | 13\u2032-5\u00bd\u2033 apart | 3 entrances"
+    }
+   ],
+   "chose": "even",
+   "cancel_exact": true,
+   "table": [
+    {
+     "id": "n1qg27m",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 65.75,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:n1qg27m",
+      "host": "wwnes80",
+      "left_in": 71.75,
+      "width_in": 72,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-1",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 227.25,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-1",
+      "host": "wwnes80",
+      "left_in": 233.25,
+      "width_in": 72,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-2",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 388.75,
+     "width_in": 84,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-2",
+      "host": "wwnes80",
+      "left_in": 394.75,
+      "width_in": 72,
+      "open": true
+     }
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n1qg27m",
+    "rgjznnz-1",
+    "rgjznnz-2"
+   ],
+   "gone": [],
+   "new": [],
+   "one_id_each": true,
+   "doors": [
+    3,
+    3
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  },
+  {
+   "step": "repeat 9",
+   "cards": [
+    {
+     "k": "narrow",
+     "no": false,
+     "says": "Narrower, all clear | 9 of 9 clear, each 4\u2032-2\u215b\u2033 wide | 4\u2032-2\u215b\u2033 to 4\u2032-9\u215b\u2033 apart | 9 entrances, doors up to 2\u2032-1\u215e\u2033 smaller"
+    }
+   ],
+   "chose": "narrow",
+   "cancel_exact": true,
+   "asked": "This would make the door of 3 entrances up to 2\u2032-1\u215e\u2033 smaller. Nothing has changed yet. | Leave it as it was | Do it anyway",
+   "nothing_changed_while_asked": true,
+   "table": [
+    {
+     "id": "rgjznnz-3",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 4.763,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-3",
+      "host": "wwnes80",
+      "left_in": 6.763,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "n1qg27m",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 59.887,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:n1qg27m",
+      "host": "wwnes80",
+      "left_in": 61.888,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-4",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 115.013,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-4",
+      "host": "wwnes80",
+      "left_in": 117.012,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-5",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 170.138,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-5",
+      "host": "wwnes80",
+      "left_in": 172.138,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-1",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 227.25,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-1",
+      "host": "wwnes80",
+      "left_in": 229.25,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-6",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 277.35,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-6",
+      "host": "wwnes80",
+      "left_in": 279.35,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-7",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 327.45,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-7",
+      "host": "wwnes80",
+      "left_in": 329.45,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-8",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 377.55,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-8",
+      "host": "wwnes80",
+      "left_in": 379.55,
+      "width_in": 46.1,
+      "open": true
+     }
+    },
+    {
+     "id": "rgjznnz-2",
+     "host": "wwnes80",
+     "row": "rgjznnz",
+     "left_in": 427.65,
+     "width_in": 50.1,
+     "sill": 0,
+     "head": 96,
+     "cut": true,
+     "door": {
+      "width_in": 72,
+      "head_in": 86,
+      "swing": 1
+     },
+     "drawn": {
+      "id": "in:rgjznnz-2",
+      "host": "wwnes80",
+      "left_in": 429.65,
+      "width_in": 46.1,
+      "open": true
+     }
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n1qg27m",
+    "rgjznnz-1",
+    "rgjznnz-2"
+   ],
+   "gone": [],
+   "new": [
+    "rgjznnz-3",
+    "rgjznnz-4",
+    "rgjznnz-5",
+    "rgjznnz-6",
+    "rgjznnz-7",
+    "rgjznnz-8"
+   ],
+   "one_id_each": true,
+   "doors": [
+    3,
+    9
+   ],
+   "doors_that_changed": [
+    "n1qg27m",
+    "rgjznnz-1",
+    "rgjznnz-2"
+   ],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  }
+ ],
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n5 solid wallsthickness, height and line\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn.",
+  "after-L1": "IN THE FILE\n5 solid wallsthickness, height and line\n9 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n9 door in an arch or windowsthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n9 windowsa plain pane: no frame\n5 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "errors": []
+}

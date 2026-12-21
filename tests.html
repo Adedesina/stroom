@@ -10,6 +10,7 @@ import * as hist from './src/history.js';
 import { sunAt, SEASONS, DEFAULT_SITE, sunTimes } from './src/sun.js';
 import { turnToWall } from './src/suggest.js';
 import * as fit from './src/fit.js';
+import { rowFrom, rearranged, upset } from './src/rows.js';
 const out = document.getElementById('out'); let fails = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fails++; out.insertAdjacentHTML('beforeend', `<div class="${cond ? 'p' : 'f'}">${cond ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
 const build = (ops) => { const s = baseState(TEST_SHELL); ops.forEach((o) => applyOp(s, o)); return s; };
@@ -91,6 +92,19 @@ for (const [name, st] of [['sample', s], ['wall through a bed', s2], ['strip', s
   ok(`${name}: code is never a hard problem`, !on.checks.some((c) => c.kind === 'code' && c.level !== 'code') && on.checks.length === on.counts.geometry + on.counts.note + on.counts.code);
 }
 ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOps()), { code: true }).counts.code > 0);
+
+// ---- a row of entrances (rows.js, 2026-12-21) ----
+{ const door = { width: 6, head: 84, swing: -1 }, start = (at = 40) => { const s = baseState(TEST_SHELL); applyOp(s, { t: 'addWall', id: 'dw', x1: 0, y1: 200, x2: 100, y2: 200 }); applyOp(s, { t: 'addWin', id: 'one', wall: 'dw', s: at, width: 8, sill: 0, head: 96, door }); return s; };
+  const row = { wall: 'dw', a: 0, b: 0, width: 8, ends: 'half', sill: 0, head: 96 }, all = (s) => Object.values(s.wins).filter((o) => o.wall === 'dw').sort((p, q) => p.s - q.s), same = (o) => o.door && JSON.stringify(o.door) === JSON.stringify(door);
+  const grow = (n) => { const s = start(), c = rowFrom(s, s.wins.one, { ...row, n }); if (!c.say) applyOp(s, { t: 'addRow', id: 'r', row: c.row }); return s; }, to = (s, n) => { const c = rearranged(s, 'r', { n }); if (!c.say) applyOp(s, { t: 'setRow', id: 'r', set: c.set }); return c; };
+  ok('a repeated entrance: 2, 3, 4 and 5 of them all have the door, and the first keeps its id', [2, 3, 4, 5].every((n) => { const W = all(grow(n)); return W.length === n && W.every(same) && W.some((o) => o.id === 'one') && new Set(W.map((o) => o.id)).size === n; }));
+  ok('in the exact middle and asked to be two: not clear which it would be, so refused', !!rowFrom(start(46), start(46).wins.one, { ...row, n: 2 }).say);
+  const s = grow(3); applyOp(s, { t: 'setWin', id: 'r-2', set: { door: { ...door, swing: 1 } } }); ok('one of them turned: the others are not', all(s).filter(same).length === 2 && s.wins['r-2'].door.swing === 1);
+  to(s, 2); ok('one fewer: the one that was turned is not the one that goes', all(s).length === 2 && s.wins['r-2']?.door.swing === 1);
+  const t = grow(3); applyOp(t, { t: 'setWin', id: 'one', set: { door: { ...door, width: 5 } } }); applyOp(t, { t: 'setWin', id: 'r-1', set: { door: { ...door, width: 4 } } }); const b4 = JSON.stringify(t); ok('fewer than were changed by themselves: refused, nothing changes', !!to(t, 1).say && JSON.stringify(t) === b4);
+  const u = grow(3), v = cloneState(u), op = { t: 'setRow', id: 'r', set: { width: 5 } }; applyOp(v, op); ok('an opening too narrow for its door is asked about', upset(u, v, op)?.smaller.length === 3);
+  const o = start(); applyOp(o, { t: 'addRow', id: 'r', row: { ...row, n: 3, names: { 0: 'one' }, own: { 0: { door } } } }); ok('a row saved before this keeps its one door', all(o).length === 3 && all(o).filter((q) => q.door).length === 1 && !!o.wins.one.door);
+}
 
 // ---- where equal openings really go along a wall (fit.js, 2026-12-20) ----
 { const free = [[0, 132], [168, 294], [330, 453], [489, 621]].map(([a, b]) => [a, b]), at = fit.chosen(free, 3, 124, [30, 250, 480]);

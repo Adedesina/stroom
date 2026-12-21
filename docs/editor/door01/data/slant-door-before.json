@@ -1,0 +1,286 @@
+{
+ "name": "slant",
+ "start": [
+  {
+   "id": "n21atc7",
+   "host": "wzy56mj",
+   "row": null,
+   "left_in": 182,
+   "width_in": 96,
+   "sill": 0,
+   "head": 102,
+   "cut": true,
+   "door": {
+    "width_in": 60,
+    "head_in": 48,
+    "swing": -1
+   },
+   "drawn": {
+    "id": "in:n21atc7",
+    "host": "wzy56mj",
+    "left_in": 200,
+    "width_in": 60,
+    "open": true
+   }
+  }
+ ],
+ "steps": [
+  {
+   "step": "repeat 3",
+   "cards": [
+    {
+     "k": "asked",
+     "no": false,
+     "says": "Evenly spaced | 3 of 3 clear | 16\u2032-8\u2033 apart"
+    },
+    {
+     "k": "near",
+     "no": false,
+     "says": "As near to even as fits | 3 of 3 clear | 10\u2032-10\u2033 to 22\u2032-6\u2033 apart"
+    }
+   ],
+   "chose": "asked",
+   "cancel_exact": true,
+   "table": [
+    {
+     "id": "rydye5z-1",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": {
+      "width_in": 60,
+      "head_in": 48,
+      "swing": -1
+     },
+     "drawn": {
+      "id": "in:n21atc7",
+      "host": "wzy56mj",
+      "left_in": 270,
+      "width_in": 60,
+      "open": true
+     }
+    },
+    {
+     "id": "rydye5z-2",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n21atc7"
+   ],
+   "gone": [],
+   "new": [
+    "rydye5z-1",
+    "rydye5z-2"
+   ],
+   "one_id_each": true,
+   "doors": [
+    1,
+    1
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  },
+  {
+   "step": "repeat 2",
+   "cards": [
+    {
+     "k": "asked",
+     "no": false,
+     "says": "Evenly spaced | 2 of 2 clear | 25\u2032 apart"
+    },
+    {
+     "k": "near",
+     "no": false,
+     "says": "As near to even as fits | 2 of 2 clear | 12\u2032-6\u2033 apart"
+    }
+   ],
+   "chose": "asked",
+   "cancel_exact": true,
+   "asked": "This would put an entrance in another opening, 12\u2032-6\u2033 along the wall. Nothing has changed yet. | Leave it as it was | Do it anyway",
+   "nothing_changed_while_asked": true,
+   "table": [
+    {
+     "id": "rydye5z-1",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 102,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 402,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": {
+      "width_in": 60,
+      "head_in": 48,
+      "swing": -1
+     },
+     "drawn": {
+      "id": "in:n21atc7",
+      "host": "wzy56mj",
+      "left_in": 420,
+      "width_in": 60,
+      "open": true
+     }
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n21atc7",
+    "rydye5z-1"
+   ],
+   "gone": [
+    "rydye5z-2"
+   ],
+   "new": [],
+   "one_id_each": true,
+   "doors": [
+    1,
+    1
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  },
+  {
+   "step": "repeat 3",
+   "cards": [
+    {
+     "k": "asked",
+     "no": false,
+     "says": "Evenly spaced | 3 of 3 clear | 16\u2032-8\u2033 apart"
+    },
+    {
+     "k": "near",
+     "no": false,
+     "says": "As near to even as fits | 3 of 3 clear | 12\u2032-6\u2033 to 16\u2032-8\u2033 apart"
+    }
+   ],
+   "chose": "asked",
+   "cancel_exact": true,
+   "table": [
+    {
+     "id": "rydye5z-1",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 52,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "rydye5z-2",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 252,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": null,
+     "drawn": null
+    },
+    {
+     "id": "n21atc7",
+     "host": "wzy56mj",
+     "row": "rydye5z",
+     "left_in": 452,
+     "width_in": 96,
+     "sill": 0,
+     "head": 102,
+     "cut": true,
+     "door": {
+      "width_in": 60,
+      "head_in": 48,
+      "swing": -1
+     },
+     "drawn": {
+      "id": "in:n21atc7",
+      "host": "wzy56mj",
+      "left_in": 470,
+      "width_in": 60,
+      "open": true
+     }
+    }
+   ],
+   "preview_is_what_was_kept": true,
+   "undo_steps": 1,
+   "undo_exact": true,
+   "redo_exact": true,
+   "stay": [
+    "n21atc7",
+    "rydye5z-1"
+   ],
+   "gone": [],
+   "new": [
+    "rydye5z-2"
+   ],
+   "one_id_each": true,
+   "doors": [
+    1,
+    1
+   ],
+   "doors_that_changed": [],
+   "others_same": true,
+   "marks": [],
+   "cut": null,
+   "reopened_exact": true,
+   "errors": []
+  }
+ ],
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n1 solid wallthickness, height and line\n1 windowin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n1 windowa plain pane: no frame\n1 solid wallone layer, material \"Unspecified\": Stroom has no materials"
+ }
+}

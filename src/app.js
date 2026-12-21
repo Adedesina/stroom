@@ -546,12 +546,13 @@ function put(op) {
 }
 function closeAsk() { if (!asking) return false; asking = null; ui.went = null; bar('ask'); return true; }
 const leaveIt = () => { if (closeAsk()) { preview = null; recompute({ keepForks: true }); elev?.refresh?.(); } };
-function ask(op, { lost, moved, slid, gone }, after, first) {
+function ask(op, { lost, moved, slid, gone, smaller }, after, first) {
   const many = (n) => (n > 1 ? `${n} entrances` : 'an entrance'), far = moved.map((m) => fmtIn(m.by * CELL_IN)), it = (n, a, b) => (n > 1 ? b : a), out = [];
-  if (lost.length) out.push(`take away ${many(lost.length)}: ${lost.every((o) => after.walls[o.wall]) ? `no room is left where ${it(lost.length, 'it stands', 'they stand')}` : `the wall ${it(lost.length, 'it is', 'they are')} in would go`}`);
+  if (lost.length) out.push(`take away ${many(lost.length)}: ${lost.every((o) => op.t === 'setRow' && op.id === o.row && after.rows?.[o.row]) ? `the row would have ${Object.values(after.wins).filter((o) => o.row === op.id && o.door).length} of them` : lost.every((o) => after.walls[o.wall]) ? `no room is left where ${it(lost.length, 'it stands', 'they stand')}` : `the wall ${it(lost.length, 'it is', 'they are')} in would go`}`);
   if (moved.length) out.push(`put ${many(moved.length)} in another opening, ${[...new Set(far)].join(' and ')} along the wall`);
   if (slid.length) out.push(`move ${many(slid.length)} ${[...new Set(slid.map((m) => fmtIn(m.by * CELL_IN)))].join(' and ')} along the wall`);
   if (gone.length) out.push(`take away ${gone.length > 1 ? `${gone.length} openings` : 'an opening'}: ${gone.every((o) => after.walls[o.wall]) ? `the spaces between the columns no longer have a place for ${it(gone.length, 'it', 'them')}` : `the wall ${it(gone.length, 'it is', 'they are')} in would go`}`);
+  if (smaller.length) out.push(smaller.some((m) => m.by === Infinity) ? `leave ${many(smaller.length)} too small for a door` : `make the door of ${many(smaller.length)} up to ${fmtIn(Math.max(...smaller.map((m) => m.by)))} smaller`);
   const kept = slid.length && !lost.length && !moved.length ? keepPlaces(state, after, slid) : null, stuck = slid.length && !kept && !lost.length && !moved.length ? ` There is no room for ${it(slid.length, 'it', 'them')} to stay.` : '';
   const a = asking = { spot: spot(), show: () => previewOp(op) };
   bar('ask', `<span>This would ${out.join(', and ')}.${stuck} Nothing has changed yet.</span><button>Leave it as it was</button><button>Do it anyway</button>${kept ? `<button>Do it, but keep ${it(slid.length, 'the entrance where it stands', 'the entrances where they stand')}</button>` : ''}`, [leaveIt, () => go(op), () => go({ t: 'batch', ops: [op, ...kept], label: describeOp(op, names) })]);

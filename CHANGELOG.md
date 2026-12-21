@@ -33,6 +33,7 @@
 - Faster: the 3D edges of a large level are worked out up to six times as fast.
 - Not there yet: circles, custom shapes, frames and reveals, a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.
 - 13 new browser tests.
+- Fixed: repeating an entrance gave three openings but only one door. Now every copy is a whole entrance: the same door size, height and swing, its own identity, on the same wall, and each can be changed by itself. The card says how many entrances an arrangement gives before you pick it. Fewer entrances, or doors that would get smaller, are asked about first; a door you changed by hand is never the one that goes. Rows saved before this open exactly as they were.
 
 ## v0.17 · 2026-12-19 · Export IFC (experimental)
 - "Export IFC" saves one level, or just the walls you select with their doors and windows, as an IFC4 file for other building programs.

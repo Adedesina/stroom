@@ -1,0 +1,382 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "w7hacnz": {
+        "id": "w7hacnz",
+        "x1": 20,
+        "y1": 60,
+        "x2": 140,
+        "y2": 60
+      },
+      "wgp35c7": {
+        "id": "wgp35c7",
+        "x1": 20,
+        "y1": 60,
+        "x2": 20,
+        "y2": 20
+      },
+      "wf4dmg2": {
+        "id": "wf4dmg2",
+        "x1": 140,
+        "y1": 60,
+        "x2": 140,
+        "y2": 20
+      },
+      "wi5s8sd": {
+        "id": "wi5s8sd",
+        "x1": 20,
+        "y1": 20,
+        "x2": 140,
+        "y2": 20
+      }
+    },
+    "doors": {},
+    "wins": {
+      "nr75ec3": {
+        "id": "nr75ec3",
+        "wall": "w7hacnz",
+        "s": 38.90625,
+        "width": 12,
+        "row": "rmdnxc1",
+        "i": 0,
+        "sill": 24,
+        "head": 96,
+        "glaze": "curved"
+      },
+      "rmdnxc1-1": {
+        "id": "rmdnxc1-1",
+        "wall": "w7hacnz",
+        "s": 8.71875,
+        "width": 12,
+        "row": "rmdnxc1",
+        "i": 1,
+        "sill": 24,
+        "head": 96,
+        "glaze": "curved"
+      },
+      "rmdnxc1-2": {
+        "id": "rmdnxc1-2",
+        "wall": "w7hacnz",
+        "s": 69.09375,
+        "width": 12,
+        "row": "rmdnxc1",
+        "i": 2,
+        "sill": 24,
+        "head": 96,
+        "glaze": "curved"
+      },
+      "rmdnxc1-3": {
+        "id": "rmdnxc1-3",
+        "wall": "w7hacnz",
+        "s": 99.28125,
+        "width": 12,
+        "row": "rmdnxc1",
+        "i": 3,
+        "sill": 24,
+        "head": 96,
+        "glaze": "curved"
+      },
+      "n77sn4l": {
+        "id": "n77sn4l",
+        "wall": "w7hacnz",
+        "s": 25.833333,
+        "width": 8,
+        "sill": 0,
+        "head": 90,
+        "glaze": "curved",
+        "door": {
+          "width": 6.333333,
+          "head": 84,
+          "swing": -1
+        }
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "rows": {
+      "rmdnxc1": {
+        "id": "rmdnxc1",
+        "wall": "w7hacnz",
+        "a": -0.375,
+        "b": -0.375,
+        "n": 4,
+        "width": 12,
+        "ends": "half",
+        "sill": 24,
+        "head": 96,
+        "glaze": "curved",
+        "nums": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "names": {
+          "0": "nr75ec3"
+        }
+      }
+    },
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 17,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "w7hacnz",
+            "x1": 20,
+            "y1": 60,
+            "x2": 140,
+            "y2": 60
+          },
+          {
+            "t": "addWall",
+            "id": "wgp35c7",
+            "x1": 20,
+            "y1": 60,
+            "x2": 20,
+            "y2": 20
+          },
+          {
+            "t": "addWall",
+            "id": "wf4dmg2",
+            "x1": 140,
+            "y1": 60,
+            "x2": 140,
+            "y2": 20
+          },
+          {
+            "t": "addWall",
+            "id": "wi5s8sd",
+            "x1": 20,
+            "y1": 20,
+            "x2": 140,
+            "y2": 20
+          },
+          {
+            "t": "addWin",
+            "id": "nr75ec3",
+            "wall": "w7hacnz",
+            "glaze": "curved",
+            "s": 30.5,
+            "width": 3.166667,
+            "sill": 0,
+            "head": 47,
+            "label": "Drew an opening"
+          },
+          {
+            "t": "setWin",
+            "id": "nr75ec3",
+            "set": {
+              "width": 12,
+              "s": 26.083334
+            },
+            "label": "Typed a width"
+          },
+          {
+            "t": "setWin",
+            "id": "nr75ec3",
+            "set": {
+              "head": 96
+            },
+            "label": "Typed a height"
+          },
+          {
+            "t": "setWin",
+            "id": "nr75ec3",
+            "set": {
+              "sill": 24
+            },
+            "label": "Typed a sill"
+          },
+          {
+            "t": "batch",
+            "label": "4 openings, evenly spaced",
+            "ops": [
+              {
+                "t": "addRow",
+                "id": "rmdnxc1",
+                "row": {
+                  "wall": "w7hacnz",
+                  "a": -0.375,
+                  "b": -0.375,
+                  "n": 4,
+                  "width": 12,
+                  "ends": "half",
+                  "sill": 24,
+                  "head": 96,
+                  "glaze": "curved",
+                  "nums": [
+                    1,
+                    0,
+                    2,
+                    3
+                  ],
+                  "names": {
+                    "0": "nr75ec3"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "t": "addWin",
+            "id": "n77sn4l",
+            "wall": "w7hacnz",
+            "glaze": "curved",
+            "s": 28.333333,
+            "width": 3,
+            "sill": 0,
+            "head": 47,
+            "label": "Drew an opening"
+          },
+          {
+            "t": "setWin",
+            "id": "n77sn4l",
+            "set": {
+              "width": 8,
+              "s": 25.833333
+            },
+            "label": "Typed a width"
+          },
+          {
+            "t": "setWin",
+            "id": "n77sn4l",
+            "set": {
+              "head": 90
+            },
+            "label": "Typed a height"
+          },
+          {
+            "t": "setWin",
+            "id": "n77sn4l",
+            "set": {
+              "sill": 0
+            },
+            "label": "Typed a sill"
+          },
+          {
+            "t": "setWin",
+            "id": "n77sn4l",
+            "set": {
+              "door": {
+                "width": 7.333333,
+                "head": 90,
+                "swing": 1
+              }
+            },
+            "label": "Made an entrance"
+          },
+          {
+            "t": "setWin",
+            "id": "n77sn4l",
+            "set": {
+              "door": {
+                "width": 6.333333,
+                "head": 90,
+                "swing": 1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "setWin",
+            "id": "n77sn4l",
+            "set": {
+              "door": {
+                "width": 6.333333,
+                "head": 84,
+                "swing": 1
+              }
+            },
+            "label": "Typed a door size"
+          },
+          {
+            "t": "setWin",
+            "id": "n77sn4l",
+            "set": {
+              "door": {
+                "width": 6.333333,
+                "head": 84,
+                "swing": -1
+              }
+            },
+            "label": "Turned a door"
+          }
+        ],
+        "created": 1797832799944,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      }
+    },
+    "levelOrder": [
+      "unit-1"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    }
+  }
+}
