@@ -11,7 +11,8 @@
 //          column changes (model.js, pinOpenings); what then runs into something is told, not moved. ends, lock, gap and between then say nothing
 //   place  { index: [x, y, s, column before, column after, which one in the space] }, between only: where each one stands, so that it keeps its number (and what is its own) when a column comes or goes
 //   nums   the number of each opening along the wall, first to last, even spacing only. Not set: 0, 1, 2 ... (as in every file before 2026-12-20)
-//   names  { index: id }: an opening that was there before the row and became part of it keeps its own id. The others are row id-index
+//   names  { index: id }: an opening that was there before the row and became part of it keeps its own id, and one that came to the row later has a new id of its own
+//          (freshIds, 2026-12-21). The others are row id-index
 //   door   the door every opening of the row has: a row made by repeating an entrance (2026-12-21). Not set: a door belongs to the one it was put in (own)
 //   own    { index: { width, sill, head, shape, fill, glaze, ds, gone } }: what one opening has of its own. ds: cells off its place
 // The openings themselves are ordinary ones in state.wins, each with row and i. Nothing here knows Sediment, or arches.
@@ -114,7 +115,7 @@ const told = (r, c) => (r.between ? { place: c.place, nums: null } : { place: nu
 // In a row of entrances: does this one have something of its own (a door turned or sized by itself, a place, a width)?
 const SURE = 9, edited = (r, i) => { const v = r.own?.[i]; return !!v && !v.gone && Object.keys(v).length > 0; };
 const shared = (s, o) => !!(o.row && s.rows?.[o.row]?.door && !edited(s.rows[o.row], o.i));
-const weight = (r, i, door) => (r.own?.[i]?.gone ? 0.5 : door && edited(r, i) ? SURE : r.names?.[i] ? 1.5 : 1);
+const weight = (r, i, door) => (r.own?.[i]?.gone ? 0.5 : door && edited(r, i) ? SURE : r.names?.[i] && +i === 0 ? 1.5 : 1);      // 0: the one that was repeated
 // The openings of a row as the rule sets them, with what stands there: also the numbers whose opening was taken away, so that it stays away
 function slots(s, r) { return r.door ? stood(s, r).map((x) => ({ ...x, w: weight(r, x.i, x.door) })) : stood(s, r); }
 function stood(s, r) {
@@ -125,7 +126,31 @@ function stood(s, r) {
 }
 // setRow to another arrangement: { set } with the numbers in it, or { say }. From even to even a row without an entrance is numbered from the first, as it
 // always was. An entrance goes to the nearest opening there too; where that is not one clear answer it keeps its number, and the edit is asked about (upset)
+// An opening that was not standing is a new one: a number no opening of the row has had, so nothing left over from one that was taken away, and an id of its own
 export function rearranged(s, id, set) {
+  const c = paired(s, id, set), r = s.rows[id]; if (c.say) return c;
+  const q = structuredClone({ ...r, ...c.set }); for (const k in c.set) if (c.set[k] === null) delete q[k];
+  const t = { ...s, rows: { [id]: q }, wins: { ...s.wins } }; settleRows(t); if (!t.rows?.[id]) return c;
+  const there = new Set(slots(s, r).map((o) => o.i)), now = slots(t, q).map((o) => o.i), used = [...there, ...now, ...Object.keys(r.own || {}).map(Number), ...Object.keys(r.names || {}).map(Number)];
+  const to = new Map(); let next = Math.max(-1, ...used) + 1; for (const i of now) if (!there.has(i)) to.set(i, next++); if (!to.size) return c;
+  const m = (i) => to.get(+i) ?? +i, names = Object.fromEntries([...Object.entries(r.names || {}).filter(([i]) => now.includes(+i) && !to.has(+i)), ...[...to.values()].map((i) => [i, newId()])]);
+  return { set: { ...c.set, names, ...(q.place ? { place: Object.fromEntries(Object.entries(q.place).map(([i, p]) => [m(i), p])) } : { nums: now.map(m) }) } };
+}
+const newId = () => 'n' + Math.random().toString(36).slice(2, 8);
+// A row also gets openings back by itself, when its wall gets longer or a column goes. a: the state now; b: as the edit would leave it. The edits that give each opening
+// that was not there an id of its own, to go into the same step: what pointed at one that was taken away (a group, an id in an IFC file) never finds another in its place.
+// Written into the plan's own history, so it replays the same everywhere, and a plan from before replays as it did
+export function freshIds(a, b) {
+  const out = [];
+  for (const r of Object.values(b.rows || {})) {
+    const was = a.rows?.[r.id]; if (!was) continue;
+    const W = Object.values(b.wins).filter((o) => o.row === r.id), come = W.filter((o) => !a.wins[o.id] && (o.id === `${r.id}-${o.i}` || was.names?.[o.i] === o.id)); if (!come.length) continue;
+    const stay = Object.entries(r.names || {}).filter(([i]) => r.own?.[i]?.gone || W.some((o) => o.i === +i));
+    out.push({ t: 'setRow', id: r.id, set: { names: Object.fromEntries([...stay, ...come.map((o) => [o.i, newId()])]) } });
+  }
+  return out;
+}
+function paired(s, id, set) {
   const r = s.rows[id], to = { ...r, ...set }; for (const k in set) if (set[k] === null) delete to[k];
   const was = slots(s, r), even = !r.between && !to.between && !r.at && !to.at && set.a == null && set.b == null;      // chosen places, or another stretch of the wall: each entrance to the opening nearest to it
   if (even && !was.some((o) => o.door)) return { set };

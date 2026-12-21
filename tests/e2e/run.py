@@ -2449,9 +2449,9 @@ def el26(app):
     ask = lambda: app.p.inner_text('#ask span') if app.p.query_selector('#ask') else ''
     for n in (5, 7):
         app.p.click(f'[data-n="{n}"]'); app.p.wait_for_timeout(250); w = wins(app); e = next((o for o in w if o['id'] == i), None); out.append((n, ask() == '' and len(w) == n and entr(app) == d0 and abs(mid(e) - m0) <= min(abs(mid(o) - m0) for o in w) + 1e-6)); app.key('Meta+z'); app.p.wait_for_timeout(200)
-    w0 = [app.state()['wins'], app.state()['rows']]; [(app.p.click(f'[data-n="{n}"]'), app.p.wait_for_timeout(250)) for n in (5, 6)]; back = [app.state()['wins'], app.state()['rows']] == w0      # there and back: the row it was
+    w0 = [app.state()['wins'], app.state()['rows']]; [(app.p.click(f'[data-n="{n}"]'), app.p.wait_for_timeout(250)) for n in (5, 6)]; w1 = app.state()['wins']; look = lambda W: sorted((json.dumps({k: v for k, v in o.items() if k not in ('id', 'i')}, sort_keys=True) for o in W.values())); born = set(w1) - set(w0[0]); back = look(w1) == look(w0[0]) and w1.get(i) is not None and look({i: w1[i]}) == look({i: w0[0][i]}) and len(born) == 1 and len(set(w0[0]) - set(w1)) == 1      # there and back: every opening looks and stands as it did, the entrance is the same one, and the one that came back is a new one (owner, 2026-12-21)
     t0 = whole(app); f0 = app.ev('JSON.stringify(__rg.project)'); app.p.click('[data-n="8"]'); app.p.wait_for_timeout(250); q = ask(); shot = app.shot('EL26_asked'); app.key('Escape'); app.p.wait_for_timeout(250); same = whole(app) == t0 and app.ev('JSON.stringify(__rg.project)') == f0 and bool(app.p.query_selector('#evC'))
-    return got and all(o for _, o in out) and back and 'another opening' in q and same, f'{out}; to 5 and back to 6 the same row: {back}; 8: "{q}", left: {same}', shot
+    return got and all(o for _, o in out) and back and 'another opening' in q and same, f'{out}; to 5 and back to 6 the same but for one new id: {back}; 8: "{q}", left: {same}', shot
 
 
 @test('EL27', 'A column that moves an entrance along the wall, and one that just does not', 'The question says how far; the entrance can stay where it stands if it fits there; a column that changes nothing for it is not asked about')
@@ -2554,6 +2554,51 @@ def el33(app):
     m = C[1]; app.p.click('#evX'); app.key('Escape'); app.click(m['s'] + m['width'] / 2, 60); app.key('i'); app.p.wait_for_timeout(300); app.p.click('#evSwing'); app.p.wait_for_timeout(200); E = {q['id']: q['door'] for q in wins(app)}; one = E[m['id']]['swing'] == -D['swing'] and all(d == D for i, d in E.items() if i != m['id'])
     F, f = to(2, True); stays = any(q['id'] == m['id'] and q['door'] == E[m['id']] for q in F); shot = app.shot('EL33_entrances')
     return a and b and c and f and alike and one and stays, f'steps {out}; all alike {alike}; one changed by itself {one}; it stays when one goes {stays}', shot
+
+
+def regroup(app, i):      # a chair grouped with that opening
+    app.ev('ops => window.__rg.commit({ t: "batch", ops })', [{'t': 'addFurn', 'id': 'fch', 'type': 'armchair', 'x': 100, 'y': 40, 'rot': 0}, {'t': 'group', 'id': 'gch', 'ids': [i, 'fch']}])
+def replayed(app):      # the drawing worked out again from its saved history: the same, ids included?
+    a = whole(app); app.ev("(__rg.project = JSON.parse(JSON.stringify(__rg.project)), __rg.recompute(), 0)"); app.p.wait_for_timeout(200); return whole(app) == a
+
+
+@test('EL34', 'An opening that comes back to a row is a new one', 'A chair grouped with the opening that went is not grouped with another one after; undo brings back the real one; the same for entrances and windows; one deleted by hand does not swallow the next one asked for')
+def el34(app):
+    out = {}
+    for kind in ('entrances', 'windows'):
+        app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app)
+        if kind == 'entrances': app.p.click('#evDoor'); app.p.wait_for_timeout(150)
+        def n(k):
+            app.p.click(f'[data-n="{k}"]'); app.p.wait_for_timeout(250)
+            if app.p.query_selector('#ask'): app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(250)
+        n(4); A = wins(app)
+        n(3); gone = {o['id'] for o in A} - {o['id'] for o in wins(app)}; app.key('Meta+z'); app.p.wait_for_timeout(200); held = next(iter(gone)); regroup(app, held); t0 = whole(app)
+        n(3); shrunk_ = whole(app); app.key('Meta+z'); app.p.wait_for_timeout(200); undo = whole(app) == t0; app.key('Meta+Shift+z'); app.p.wait_for_timeout(200); redo = whole(app) == shrunk_; keep = {o['id'] for o in wins(app)}
+        n(4); B = wins(app); ids = {o['id'] for o in B}; t1 = whole(app); alone = held not in ids and keep < ids and len(ids) == 4 and app.ev("__rg.state.groups.gch.filter(i => __rg.state.wins[i]).length") == 0
+        app.key('Meta+z'); app.p.wait_for_timeout(150); app.key('Meta+z'); app.p.wait_for_timeout(200); real = whole(app) == t0; [(app.key('Meta+Shift+z'), app.p.wait_for_timeout(200)) for _ in range(2)]; again = whole(app) == t1; saved = replayed(app)
+        out[kind] = [len(gone) == 1, undo, redo, alone, real, again, saved]
+    # one taken out by hand, fewer, then as many as asked for
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('#evDoor'); app.p.wait_for_timeout(150); n(3); last = wins(app)[-1]['id']; app.ev('i => window.__rg.commit({ t: "delWin", id: i })', last); app.p.wait_for_timeout(200); one = wins(app)[0]
+    app.p.click('#evX'); app.key('Escape'); app.click(one['s'] + one['width'] / 2, 60); app.key('i'); app.p.wait_for_timeout(300); got = []
+    for k in (2, 3, 4): n(k); got.append(len(wins(app)))
+    out['asked for 2, 3, 4'] = got; shot = app.shot('EL34_new_one')
+    return all(all(out[k]) for k in ('entrances', 'windows')) and got == [2, 3, 4], str(out), shot
+
+
+@test('EL35', 'A row that grows with its wall or its columns gives new openings new ids', 'Wall shorter and longer again, and a column that closes an end space, drawn and deleted again: what was grouped with the opening that went stays alone; the others keep their ids; undo, redo and the saved history are exact')
+def el35(app):
+    out = {}; L = 30 / .1524; do = lambda *ops: (app.ev('ops => window.__rg.commit(ops.length === 1 ? ops[0] : { t: "batch", ops })', list(ops)), app.p.query_selector('#ask') and app.p.click('#ask button >> nth=1'), app.p.wait_for_timeout(200))
+    row = {'wall': 'w', 'a': 0, 'b': 0, 'width': 16, 'ends': 'half', 'sill': 0, 'head': 96}
+    pier = lambda i, x: {'t': 'addWall', 'id': i, 'x1': x, 'y1': 60, 'x2': x, 'y2': 50, 'thick': 12}
+    for kind, first, less, more in (
+            ('wall', [{'t': 'addRow', 'id': 'r', 'row': {**row, 'n': 4, 'gap': 24, 'lock': {'gap': True, 'width': True}}}], {'t': 'editWall', 'id': 'w', 'set': {'x2': L - 70}, 'carry': False}, {'t': 'editWall', 'id': 'w', 'set': {'x2': L}, 'carry': False}),
+            ('columns', [pier('c1', 60), pier('c2', 168), {'t': 'addRow', 'id': 'r', 'row': {**row, 'between': 1, 'n': 3}}], pier('c3', 183), {'t': 'delWall', 'id': 'c3'})):
+        app.reset(hall(), scale=4, ox=300, oy=250); tall(app); do(*first); A = wins(app); do(less); B = {o['id'] for o in wins(app)}; went = [o['id'] for o in A if o['id'] not in B]; app.key('Meta+z'); app.p.wait_for_timeout(200)
+        regroup(app, went[-1]); t0 = whole(app); do(less); t1 = whole(app); keep = {o['id'] for o in wins(app)}; do(more); C = {o['id'] for o in wins(app)}; t2 = whole(app); alone = not (set(went) & C) and keep <= C and len(C) > len(keep)
+        app.key('Meta+z'); app.p.wait_for_timeout(200); u1 = whole(app) == t1; app.key('Meta+z'); app.p.wait_for_timeout(200); u0 = whole(app) == t0; [(app.key('Meta+Shift+z'), app.p.wait_for_timeout(200)) for _ in range(2)]; r2 = whole(app) == t2
+        out[kind] = [len(went) > 0, alone, u1, u0, r2, replayed(app), [len(A), len(keep), len(C)]]
+    return all(all(v[:-1]) for v in out.values()), str(out), app.shot('EL35_wall')
+
 
 
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')
@@ -2779,6 +2824,16 @@ def mg02(app):
     app.p.click('#inspX'); app.p.evaluate('document.activeElement.blur()'); app.key('p'); app.p.wait_for_timeout(250); lib = app.p.locator('#elev').count() == 0 and app.p.locator('[data-asset]:visible').count() > 0 and not app.ev("document.body.classList.contains('elev-on')")
     app.key('Escape'); app.p.wait_for_timeout(150); shut = app.p.locator('[data-asset]:visible').count() == 0
     return hid and bool(beside) and lib and shut, f'help stays shut {hid}; Project beside the elevation {w[:2]}; P: elevation gone, library open {lib}; Esc closes it {shut}', None
+
+
+@test('MG03', 'Pick a piece of furniture while Stroom is asking about an entrance', 'The question goes and the plan is as it was; the piece is placed and nothing else changes')
+def mg03(app):
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W = sorted(wins(app), key=lambda o: o['s']); pick_in(app, W[2]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); m = W[2]['s'] + W[2]['width'] / 2; app.p.click('#evX'); app.key('Escape')
+    t0, n0 = whole(app), app.ev('Object.keys(__rg.state.furn).length'); x1 = app.ev('__rg.state.walls.w.x1')
+    app.ev(f"(__rg.commit({{ t: 'addWall', id: 'new', x1: {x1 + m - 2.5}, y1: 59.4, x2: {x1 + m + 2.5}, y2: 59.4, thick: 30, carry: false }}), 0)"); app.p.wait_for_timeout(200); asked = app.p.locator('#ask').count() == 1
+    app.key('p'); app.p.wait_for_timeout(200); app.p.keyboard.type('sofa'); app.p.wait_for_timeout(150); app.p.keyboard.press('Enter'); app.p.wait_for_timeout(200); gone = app.p.locator('#ask').count() == 0 and app.ev('!__rg.preview')
+    app.key('Enter'); app.p.wait_for_timeout(300); n = app.ev('Object.keys(__rg.state.furn).length'); same = whole(app) == t0
+    return asked and gone and same and n == n0 + 1, f'asked {asked}; picking the sofa puts the question away {gone}; walls, openings and rows as before {same}; pieces {n0} then {n}', None
 
 
 def main():

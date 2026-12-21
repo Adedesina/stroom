@@ -25,6 +25,7 @@
 - Fixed: a column drawn along a wall on the level above counted as part of that wall. It now counts as in an opening's way.
 - Pointing at another number for a row now shows how far each entrance would move. After you pick one, "Put it back where it stood" is offered where that fits. It is never done for you.
 - Changing the number in an evenly spaced row now leaves each entrance in the opening nearest to where it stood. Before, it kept its place in the count and could slide several openings along.
+- Fixed: when a row of openings lost one and later got one more, the new one took over the lost one's identity, wherever it stood. Something grouped with the lost opening was then grouped with another, so deleting or locking the group could hit an entrance you never picked, and the IFC file gave the new one the old one's permanent ID. A new opening now always has an ID of its own, also when the row grows because its wall gets longer or a column goes. Undo still brings back the real one. So 6, then 5, then 6 again gives a new, plain sixth opening. Asking for 3 after deleting one by hand now gives 3, not 2. Saved plans open exactly as they did.
 - Where a tall glazed arch passes a floor, that floor stops at the glass.
 - Columns drawn beside a wall, or half in it, now count as being in an opening's way. Before, only walls that ended in it did.
 - Openings can be glass, or just open.
