@@ -1,0 +1,203 @@
+{
+ "name": "single",
+ "card": "n3",
+ "wall": "front",
+ "before": {
+  "openings": [
+   {
+    "id": "n8uegye",
+    "s_in": 243.5,
+    "mid_in": 285.5,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n6 solid wallsthickness, height and line\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n6 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn.",
+  "after-L1": "IN THE FILE\n6 solid wallsthickness, height and line\n3 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n3 windowsa plain pane: no frame\n6 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "picked": "n8uegye",
+ "cards": [
+  {
+   "card": "k1",
+   "off": true
+  },
+  {
+   "card": "k2",
+   "off": false
+  },
+  {
+   "card": "k3",
+   "off": false
+  },
+  {
+   "card": "n1",
+   "off": false
+  },
+  {
+   "card": "n2",
+   "off": false
+  },
+  {
+   "card": "n3",
+   "off": false
+  },
+  {
+   "card": "n4",
+   "off": false
+  },
+  {
+   "card": "n5",
+   "off": false
+  },
+  {
+   "card": "n6",
+   "off": false
+  },
+  {
+   "card": "n7",
+   "off": false
+  },
+  {
+   "card": "n8",
+   "off": false
+  },
+  {
+   "card": "n9",
+   "off": false
+  },
+  {
+   "card": "n10",
+   "off": false
+  },
+  {
+   "card": "n11",
+   "off": false
+  }
+ ],
+ "card_says": "3 with 19\u2032-10\u215d\u2033 \u00b7 6.06 m between them",
+ "trying": true,
+ "cancel": {
+  "graph_same": true,
+  "document_same": true
+ },
+ "says": "",
+ "picked_after": "n8uegye",
+ "after": {
+  "openings": [
+   {
+    "id": "n8uegye",
+    "s_in": 115.333,
+    "mid_in": 157.333,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "rz8ouw7-1",
+    "s_in": 438,
+    "mid_in": 480.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rz8ouw7-2",
+    "s_in": 760.667,
+    "mid_in": 802.667,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 1,
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ "changed": true,
+ "history_same": false,
+ "document_same": false,
+ "kept_ids": [
+  "n8uegye"
+ ],
+ "gone_ids": [],
+ "new_ids": [
+  "rz8ouw7-1",
+  "rz8ouw7-2"
+ ],
+ "doors_same_id_and_values": true,
+ "moved_in": {
+  "n8uegye": -128.167
+ },
+ "next_edit": {
+  "id": "n8uegye",
+  "swing": [
+   -1,
+   1
+  ],
+  "the_rest_same": true,
+  "its_place_same": true,
+  "undone": true
+ },
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "reopened": {
+  "openings": [
+   {
+    "id": "n8uegye",
+    "s_in": 115.333,
+    "mid_in": 157.333,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "rz8ouw7-1",
+    "s_in": 438,
+    "mid_in": 480.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rz8ouw7-2",
+    "s_in": 760.667,
+    "mid_in": 802.667,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 1,
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ "errors": [],
+ "blocked": []
+}

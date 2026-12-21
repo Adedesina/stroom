@@ -1,0 +1,68 @@
+02 hotel-piers 5 values differ
+     /offered/0/2 1 with 125′-8″ · 38.30 m between them. Runs into 3 walls or columns behind -> 1 with 125′-8″ · 38.30 m between them. Runs into 3 walls or columns behind. Not changed: an entrance would be 
+     /offered/1/2 2 with 57′-8″ · 17.58 m between them. Runs into 4 walls or columns behind -> 2 with 57′-8″ · 17.58 m between them. Runs into 4 walls or columns behind. Not changed: an entrance would be l
+     /offered/2/2 3 with 35′ · 10.67 m between them. Runs into 7 walls or columns behind -> 3 with 35′ · 10.67 m between them. Runs into 7 walls or columns behind. Not changed: an entrance would be left
+     /offered/3/2 4 with 23′-8″ · 7.21 m between them. Runs into 8 walls or columns behind -> 4 with 23′-8″ · 7.21 m between them. Runs into 8 walls or columns behind. Not changed: an entrance would be le
+     /offered/4/2 5 with 16′-10⅜″ · 5.14 m between them. Runs into 13 walls or columns behind -> 5 with 16′-10⅜″ · 5.14 m between them. Runs into 13 walls or columns behind. Not changed: an entrance would be
+02 hotel-nopiers 5 values differ
+     /offered/0/2 1 with 125′-8″ · 38.30 m between them. Runs into 1 wall or column behind -> 1 with 125′-8″ · 38.30 m between them. Runs into 1 wall or column behind. Not changed: an entrance would be le
+     /offered/1/2 2 with 57′-8″ · 17.58 m between them -> 2 with 57′-8″ · 17.58 m between them. Not changed: an entrance would be left with no opening. Move the entranc
+     /offered/2/2 3 with 35′ · 10.67 m between them. Runs into 1 wall or column behind -> 3 with 35′ · 10.67 m between them. Runs into 1 wall or column behind. Not changed: an entrance would be left w
+     /offered/3/2 4 with 23′-8″ · 7.21 m between them -> 4 with 23′-8″ · 7.21 m between them. Not changed: an entrance would be left with no opening. Move the entrance
+     /offered/4/2 5 with 16′-10⅜″ · 5.14 m between them. Runs into 3 walls or columns behind -> 5 with 16′-10⅜″ · 5.14 m between them. Runs into 3 walls or columns behind. Not changed: an entrance would be 
+03 hotel-piers 5 values differ
+     /1 point, Esc, pointer still/ms 1828 -> 1836
+     /2 wheel, then nothing/ms 1777 -> 1921
+     /3 wheel, Esc, pointer still/ms 1526 -> 1551
+     /4 rapid wheel/ms 2933 -> 3200
+     /5 wheel, Enter/ms 1776 -> 1752
+04 hotel-piers same as before
+04 hotel-nopiers same as before
+05 hotel-piers 100 values differ
+     /2 one between each two columns, tried/openings/0/0 rzn5rx0-6 -> rzn5rx0-0
+     /2 one between each two columns, tried/openings/1/0 rzn5rx0-7 -> rzn5rx0-1
+     /2 one between each two columns, tried/openings/2/0 rzn5rx0-8 -> rzn5rx0-3
+     /2 one between each two columns, tried/openings/3/0 rzn5rx0-9 -> rzn5rx0-4
+     /2 one between each two columns, tried/openings/4/0 rzn5rx0-10 -> rzn5rx0-5
+     /2 one between each two columns, tried/openings/5/0 rzn5rx0-11 -> rzn5rx0-6
+     /2 one between each two columns, tried/openings/6/0 rzn5rx0-12 -> rzn5rx0-7
+     /2 one between each two columns, tried/openings/7/0 rzn5rx0-13 -> rzn5rx0-8
+     /2 one between each two columns, tried/openings/8/0 rzn5rx0-14 -> rzn5rx0-9
+     /2 one between each two columns, tried/doors_in_openings 0 -> 2
+     /2b one between each two columns, kept/openings/0/0 rzn5rx0-6 -> rzn5rx0-0
+     /2b one between each two columns, kept/openings/1/0 rzn5rx0-7 -> rzn5rx0-1
+     /2b one between each two columns, kept/openings/2/0 rzn5rx0-8 -> rzn5rx0-3
+     /2b one between each two columns, kept/openings/3/0 rzn5rx0-9 -> rzn5rx0-4
+05 hotel-nopiers same as before
+02 e-rooms 1 values differ
+     /offered/0/2 1 with 70′-8″ · 21.54 m between them. Runs into 1 wall or column behind -> 1 with 70′-8″ · 21.54 m between them. Runs into 1 wall or column behind. Not changed: an entrance would be lef
+02 e-clear 1 values differ
+     /offered/0/2 1 with 70′-8″ · 21.54 m between them -> 1 with 70′-8″ · 21.54 m between them. Not changed: an entrance would be left with no opening. Move the entranc
+02 e-partial 1 values differ
+     /offered/0/2 1 with 60′-10⅜″ · 18.55 m between them. Runs into 1 wall or column behind -> 1 with 60′-10⅜″ · 18.55 m between them. Runs into 1 wall or column behind. Not changed: an entrance would be l
+02 e-second 1 values differ
+     /offered/0/2 1 with 70′-8″ · 21.54 m between them. Runs into 1 wall or column behind -> 1 with 70′-8″ · 21.54 m between them. Runs into 1 wall or column behind. Not changed: an entrance would be lef
+03 rooms 4 values differ
+     /1 point, Esc, pointer still/ms 1820 -> 1814
+     /2 wheel, then nothing/ms 1612 -> 1638
+     /4 rapid wheel/ms 2171 -> 2373
+     /5 wheel, Enter/ms 1524 -> 1526
+03 clear 5 values differ
+     /1 point, Esc, pointer still/ms 1824 -> 1814
+     /2 wheel, then nothing/ms 1598 -> 1631
+     /3 wheel, Esc, pointer still/ms 1515 -> 1516
+     /4 rapid wheel/ms 2179 -> 2372
+     /5 wheel, Enter/ms 1539 -> 1554
+04 rooms same as before
+04 clear same as before
+05 rooms 8 values differ
+     /4 count set/openings/2/0 nbdw79j -> nbbsqyy
+     /targets_in/nbdw79j 410.0 -> -
+     /targets_in/nbbsqyy - -> 410.0
+     /moves/1/id nbdw79j -> nbbsqyy
+     /moves/1/selected nbdw79j -> nbbsqyy
+     /5 after/openings/2/0 nbdw79j -> nbbsqyy
+     /7 redo all/openings/2/0 nbdw79j -> nbbsqyy
+     /8 reopened/openings/2/0 nbdw79j -> nbbsqyy
+05 touch same as before
+183 s

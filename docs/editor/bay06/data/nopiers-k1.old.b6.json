@@ -1,0 +1,283 @@
+{
+ "name": "hotel-nopiers",
+ "card": "k1",
+ "wall": "w5adrgy",
+ "before": {
+  "openings": [
+   {
+    "id": "rzn5rx0-0",
+    "s_in": 13.6,
+    "mid_in": 75.6,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-1",
+    "s_in": 176.8,
+    "mid_in": 238.8,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-2",
+    "s_in": 340.0,
+    "mid_in": 402.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-3",
+    "s_in": 503.2,
+    "mid_in": 565.2,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-4",
+    "s_in": 666.4,
+    "mid_in": 728.4,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-5",
+    "s_in": 829.6,
+    "mid_in": 891.6,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-6",
+    "s_in": 992.8,
+    "mid_in": 1054.8,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-7",
+    "s_in": 1156.0,
+    "mid_in": 1218.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "s_in": 1319.2,
+    "mid_in": 1381.2,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-9",
+    "s_in": 1482.4,
+    "mid_in": 1544.4,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "doors": 2,
+  "doors_that_open": 2,
+  "steps": [
+   [
+    102,
+    102
+   ],
+   [
+    71,
+    71
+   ]
+  ]
+ },
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n31 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n20 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 door in an arch or windowsthe glass is in the file, the door in it is not yet\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n20 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n20 windowsa plain pane: no frame\n31 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "before-L2": "IN THE FILE\n35 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n20 windowsin a hole in its wall\n20 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n20 windowsa plain pane: no frame\n35 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "after-L1": "IN THE FILE\n31 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n13 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n13 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n13 windowsa plain pane: no frame\n31 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "after-L2": "IN THE FILE\n35 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n12 windowsin a hole in its wall\n12 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door or windowdoes not fit on its wall\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n12 windowsa plain pane: no frame\n35 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ },
+ "picked": "rzn5rx0-4",
+ "cards": [
+  {
+   "card": "k1",
+   "off": false
+  },
+  {
+   "card": "k2",
+   "off": false
+  },
+  {
+   "card": "k3",
+   "off": false
+  },
+  {
+   "card": "n1",
+   "off": false
+  },
+  {
+   "card": "n2",
+   "off": false
+  },
+  {
+   "card": "n3",
+   "off": false
+  },
+  {
+   "card": "n4",
+   "off": false
+  },
+  {
+   "card": "n5",
+   "off": false
+  },
+  {
+   "card": "n6",
+   "off": false
+  },
+  {
+   "card": "n7",
+   "off": false
+  },
+  {
+   "card": "n8",
+   "off": false
+  },
+  {
+   "card": "n9",
+   "off": false
+  },
+  {
+   "card": "n10",
+   "off": false
+  },
+  {
+   "card": "n11",
+   "off": false
+  },
+  {
+   "card": "n12",
+   "off": false
+  },
+  {
+   "card": "n13",
+   "off": false
+  }
+ ],
+ "card_says": "1 in each space between the columns: 3 in all. Runs into 1 wall or column behind",
+ "trying": true,
+ "cancel": {
+  "graph_same": true,
+  "document_same": true
+ },
+ "says": "",
+ "picked_after": null,
+ "after": {
+  "openings": [
+   {
+    "id": "rzn5rx0-6",
+    "s_in": 182.75,
+    "mid_in": 244.75,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-7",
+    "s_in": 748.0,
+    "mid_in": 810.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "s_in": 1313.25,
+    "mid_in": 1375.25,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "doors": 0,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    103,
+    103
+   ],
+   [
+    71,
+    71
+   ]
+  ]
+ },
+ "changed": true,
+ "history_same": false,
+ "document_same": false,
+ "kept_ids": [
+  "rzn5rx0-6",
+  "rzn5rx0-7",
+  "rzn5rx0-8"
+ ],
+ "gone_ids": [
+  "rzn5rx0-0",
+  "rzn5rx0-1",
+  "rzn5rx0-2",
+  "rzn5rx0-3",
+  "rzn5rx0-4",
+  "rzn5rx0-5",
+  "rzn5rx0-9"
+ ],
+ "new_ids": [],
+ "doors_same_id_and_values": false,
+ "moved_in": {
+  "rzn5rx0-6": -810.05,
+  "rzn5rx0-7": -408.0,
+  "rzn5rx0-8": -5.95
+ },
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "reopened": {
+  "openings": [
+   {
+    "id": "rzn5rx0-6",
+    "s_in": 182.75,
+    "mid_in": 244.75,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-7",
+    "s_in": 748.0,
+    "mid_in": 810.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "s_in": 1313.25,
+    "mid_in": 1375.25,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "doors": 0,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    103,
+    103
+   ],
+   [
+    71,
+    71
+   ]
+  ]
+ },
+ "errors": [],
+ "blocked": []
+}

@@ -122,6 +122,7 @@ try:
             hh = u.read(HOST, [wid])['wins']; c = e['mid'] * CI; j = next((i for i, (p, q) in enumerate(allb) if p <= c <= q), None)
             o = next((o for o in hh if j is not None and allb[j][0] <= (o['s'] + o['width'] / 2) * CI <= allb[j][1]), None)
             if not o or not e['door']: R.setdefault('entrances_not_restored', []).append(e); continue
+            if u.read(f"window.__rg.state.wins['{o['id']}'].door || null") == e['door']: R.setdefault('entrances_kept', []).append({'was': e, 'now_in': o['id']}); continue      # since BAY-06 the card keeps them: nothing to put back
             pick(o, .5); u.key('i'); pg.wait_for_timeout(800); u.css('#evDoor'); pg.wait_for_timeout(300)
             for k, v in (('dw', e['door']['width'] * CI), ('dh', e['door']['head'])): pg.fill(f'[data-f={k}]', f'{v:g}"'); pg.press(f'[data-f={k}]', 'Enter'); pg.wait_for_timeout(200)
             d = u.read(f"window.__rg.state.wins['{o['id']}'].door")

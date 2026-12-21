@@ -6,7 +6,7 @@
 import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
 import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
-import { solveRow, rowOptions, locksOf, fitShape } from './rows.js';
+import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, refusal, NONE } from './rows.js';
 import { ENDS } from './distribute.js';
 import { bare } from './through.js';
 import { rid } from './model.js';
@@ -140,8 +140,10 @@ export function openElevation(app, wallId, sel = null) {
     if (set.width != null && set.shape === undefined && o.shape) set = { ...set, shape: fitShape(o.shape, o.width, set.width) };
     return { t: 'setWin', id: o.id, set, label };
   }
-  const tryIt = (op) => { trying = op; clearTimeout(timer); trial = op ? app.trial(op) : null; paint(); timer = setTimeout(() => app.preview(op), op ? 8 : 60); };
-  const keep = (op) => { clearTimeout(timer); trial = null; trying = null; app.commit(op); };
+  const tryIt = (op) => { if (op?.say) op = null; trying = op; clearTimeout(timer); trial = op ? app.trial(op) : null; paint(); timer = setTimeout(() => app.preview(op), op ? 8 : 60); };
+  // Nothing is kept that would take an entrance away unasked: it says why, and neither the plan nor its history changes
+  const why = (op) => op.say || (op.t === 'setRow' && !op.set.own && lostDoors(st(), app.trial(op)).length ? refusal(NONE) : '');
+  const keep = (op) => { const no = why(op); if (no) { drop(); app.toast(no); return false; } clearTimeout(timer); trial = null; trying = null; app.commit(op); return true; };
   const drop = () => { clearTimeout(timer); trial = null; trying = null; app.preview(null); };
   const snapZ = (z, free) => (free ? z : Math.round(z)), snapS = (s, free) => (free ? s : Math.round(s * CELL_IN) / CELL_IN);
 
@@ -219,14 +221,19 @@ export function openElevation(app, wallId, sel = null) {
   // every number that fits on the wall. Each is tried as a real row, so an end opening that would run past the wall shows as such
   function choices(o) { const r = asRow(o, 1); return rowOptions(r, frame(wall()).L).map((q) => ({ ...q, hits: meets(o, r, q), off: r.a + q.at[0] < -1e-6 || r.a + q.at[q.n - 1] + r.width > frame(wall()).L + 1e-6 })); }
   function meets(o, r, q) { const s = st(), T = tees(s), rest = opens(s).filter((x) => x.id !== o.id && !(o.row && x.row === o.row)), c = { opens: 0, walls: 0, top: 0 }; for (const a of q.at) { const k = inWay({ id: null, s: r.a + a, width: r.width, sill: o.sill, head: o.head }, rest, T); c.opens += k.opens; c.walls += k.walls; c.top += k.top; c.slab ||= k.slab; c.gap ||= k.gap; } return inBad(c) ? told(c) : ''; }
-  function many(o, n) { const r = rowOf(o); if (r) { const q = asRow(o, n); return { t: 'setRow', id: r.id, set: { n, lock: null, gap: null, ...(r.between ? { between: null, a: q.a, b: q.b } : {}) }, label: `${n} in the row` }; }
-    const id = many.id || (many.id = rid('r')); return { t: 'batch', label: `${n} openings, evenly spaced`, ops: [{ t: 'delWin', id: o.id }, { t: 'addRow', id, row: asRow(o, n) }] }; }
+  function many(o, n, more) { const r = rowOf(o), label = r ? `${n} in the row` : `${n} openings, evenly spaced`; if (!r) return made(o, { ...asRow(o, n), ...more }, label);
+    const q = asRow(o, n); return another(r, { n, lock: null, gap: null, ...(r.between ? { between: null, a: q.a, b: q.b } : {}) }, label); }
+  // the same row by another rule, or a row made of one opening: every opening that stays keeps its id and what is its own (rows.js). { say }: it can't, and why
+  function another(r, set, label) { const c = rearranged(st(), r.id, set); return c.say ? c : { t: 'setRow', id: r.id, set: c.set, label }; }
+  function made(o, row, label) { const c = rowFrom(st(), o, row); if (c.say) return c; const id = many.id || (many.id = rid('r')); return { t: 'batch', label, ops: [{ t: 'addRow', id, row: c.row }] }; }
   // so many between the columns
-  function spaced(o, k) { const r = rowOf(o), q = { between: k, n: solveRow({ ...asRow(o, 1), a: 0, between: k }, 0, bays(st(), wallId)).n, a: 0, b: 0 }, label = `${k === 1 ? 'One' : k} between each two columns`; if (r) return { t: 'setRow', id: r.id, set: { ...q, lock: null, gap: null }, label };
-    const op = many(o, 1); return { ...op, label, ops: [op.ops[0], { ...op.ops[1], row: { ...op.ops[1].row, ...q } }] }; }
+  function spaced(o, k) { const r = rowOf(o), q = { between: k, n: solveRow({ ...asRow(o, 1), a: 0, between: k }, 0, bays(st(), wallId)).n, a: 0, b: 0 }, label = `${k === 1 ? 'One' : k} between each two columns`;
+    return r ? another(r, { ...q, lock: null, gap: null }, label) : made(o, { ...asRow(o, 1), ...q }, label); }
   // offered where something stands along the wall, for one, two or three in each space
   function between(o) { if (!tees().length) return []; const B = bays(st(), wallId), r = { ...asRow(o, 1), a: 0 }; return [1, 2, 3].map((k) => ({ k, ...solveRow({ ...r, between: k }, 0, B) })).filter((q) => !q.clash).map((q) => ({ ...q, hits: meets(o, r, q) })); }
-  function pick(o, n, k) { const op = k ? spaced(o, k) : many(o, n), r = rowOf(o); if (!r) { app.select(`${op.ops[1].id}-0`, true); many.id = null; } else if (k || o.i >= n) app.select(`${r.id}-0`, true); keep(op); refresh(); }
+  function pick(o, n, k) { take(o, k ? spaced(o, k) : many(o, n)); }
+  // kept: from one opening, the first of its row is picked. In a row, the one that was picked stays so, or the nearest to it if it is not there any more
+  function take(o, op) { if (keep(op)) { many.id = null; const id = op.id || op.ops[0].id, row = Object.values(st().wins).filter((q) => q.row === id).sort((p, q) => p.s - q.s), m = (q) => Math.abs(q.s + q.width / 2 - o.s - o.width / 2); if (!o.row) app.select(row[0]?.id || null); else if (!st().wins[o.id]) app.select(row.sort((p, q) => m(p) - m(q))[0]?.id || null); } refresh(); }
   const lightUp = (n) => box.querySelectorAll('[data-n]').forEach((b) => { const on = +b.dataset.n === n; b.classList.toggle('try', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   function thumb(q, o, L, a) {
     const W = 92, H = 26, tall = reachH(), k = Math.min(W / L, (H / tall) * CELL_IN), hz = (z) => H - (z * k) / CELL_IN, x0 = (W - L * k) / 2;
@@ -242,10 +249,11 @@ export function openElevation(app, wallId, sel = null) {
       <div class="ev-h"><span>${r?.between ? `${now} in this row, ${r.between === 1 ? 'one' : r.between} in each space between the columns${sol?.empty ? `. ${sol.empty} space${sol.empty > 1 ? 's are' : ' is'} too narrow and left empty` : ''}` : r ? `${r.n} in this row, ${fmtIn((sol?.gap ?? 0) * CELL_IN)} clear between` : 'Repeat it along the wall'}</span>${r && !r.between ? `<label>When the wall changes length, change the <select id="evFree"><option value="gap" ${free === 'gap' ? 'selected' : ''}>gap</option><option value="n" ${free === 'n' ? 'selected' : ''}>number</option><option value="width" ${free === 'width' ? 'selected' : ''}>width</option></select></label>` : ''}
       ${r?.between ? '' : `<label>Ends <select id="evEnds">${[['half', 'half a gap'], ['full', 'a whole gap'], ['none', 'no gap']].map(([v, t]) => `<option value="${v}" ${(r?.ends || 'half') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`}${spare ? `<span class="mut" id="evSpare">${spare}</span>` : ''}</div>
       <div class="ev-list" role="listbox" aria-label="Arrangements">${betw.map((q) => `<button role="option" data-k="${q.k}" class="${r?.between === q.k ? 'on' : ''}" aria-selected="${r?.between === q.k}" title="${q.k} in each space between the columns: ${q.n} in all${q.empty ? `. ${q.empty} too narrow, left empty` : ''}${q.hits ? `. Runs into ${q.hits}` : ''}">${thumb(q, o, L, 0)}<span><b>${q.n}${q.hits ? '<i class="warn" aria-label="runs into something">!</i>' : ''}</b>${q.k === 1 ? 'between columns' : `${q.k} in each space`}</span></button>`).join('')}${opt.map((q) => `<button role="option" data-n="${q.n}" class="${q.n === now && !r?.between ? 'on' : ''}${q.off ? ' off' : ''}" aria-selected="${q.n === now && !r?.between}" title="${q.n} with ${both(q.gap * CELL_IN)} between them${q.hits ? `. Runs into ${q.hits}` : ''}${q.off ? '. The end ones would run past the wall' : ''}">${thumb(q, o, L, a)}<span><b>${q.n}${q.hits ? '<i class="warn" aria-label="runs into something">!</i>' : ''}</b>${q.n > 1 ? fmtIn(q.gap * CELL_IN) : ''}</span></button>`).join('') || '<span class="mut">Too wide to fit here</span>'}</div>`;
-    O.querySelectorAll('[data-n]').forEach((b) => { const n = +b.dataset.n; b.onpointerenter = () => { if (still) return; scroll = null; if (n !== nOf(cur()) || !even(cur())) { tryIt(many(cur(), n)); b.classList.add('try'); } }; b.onpointerleave = () => { b.classList.remove('try'); if (scroll == null) tryIt(null); }; b.onclick = () => { scroll = null; if (n !== nOf(cur()) || !even(cur())) pick(cur(), n); }; });
-    O.querySelectorAll('[data-k]').forEach((b) => { const k = +b.dataset.k, other = () => rowOf(cur())?.between !== k; b.onpointerenter = () => { if (still) return; if (other()) { tryIt(spaced(cur(), k)); b.classList.add('try'); } }; b.onpointerleave = () => { b.classList.remove('try'); tryIt(null); }; b.onclick = () => { if (other()) pick(cur(), 0, k); }; });
+    const cant = (b, op) => { if (!op.say) return; b.classList.add('no'); b.setAttribute('aria-disabled', 'true'); b.title += `. ${op.say}`; };
+    O.querySelectorAll('[data-n]').forEach((b) => { const n = +b.dataset.n; if (n !== now || r?.between) cant(b, many(o, n)); b.onpointerenter = () => { if (still) return; scroll = null; if (n !== nOf(cur()) || !even(cur())) { tryIt(many(cur(), n)); b.classList.add('try'); } }; b.onpointerleave = () => { b.classList.remove('try'); if (scroll == null) tryIt(null); }; b.onclick = () => { scroll = null; if (n !== nOf(cur()) || !even(cur())) pick(cur(), n); }; });
+    O.querySelectorAll('[data-k]').forEach((b) => { const k = +b.dataset.k, other = () => rowOf(cur())?.between !== k; if (other()) cant(b, spaced(o, k)); b.onpointerenter = () => { if (still) return; if (other()) { tryIt(spaced(cur(), k)); b.classList.add('try'); } }; b.onpointerleave = () => { b.classList.remove('try'); tryIt(null); }; b.onclick = () => { if (other()) pick(cur(), 0, k); }; });
     O.querySelectorAll('[data-fix]').forEach((b) => { const c = clash.by[+b.dataset.fix], op = { t: 'setRow', id: r.id, set: c.set, label: c.name }; b.onpointerenter = () => { if (!still) tryIt(op); }; b.onpointerleave = () => tryIt(null); b.onclick = () => { keep(op); refresh(); }; });
-    if ($('evEnds')) $('evEnds').onchange = (e) => { const ends = e.target.value; if (r) keep({ t: 'setRow', id: r.id, set: { ends }, label: 'Changed the ends of a row' }); else { const op = many(o, Math.max(1, ...opt.map((q) => q.n).filter((n) => n <= 2))); op.ops[1].row.ends = ends; app.select(`${op.ops[1].id}-0`, true); many.id = null; keep(op); } refresh(); };
+    if ($('evEnds')) $('evEnds').onchange = (e) => { const ends = e.target.value; if (r) keep({ t: 'setRow', id: r.id, set: { ends }, label: 'Changed the ends of a row' }); else return take(o, many(o, Math.max(1, ...opt.map((q) => q.n).filter((n) => n <= 2)), { ends })); refresh(); };
     if ($('evFree')) $('evFree').onchange = (e) => { const f = e.target.value, set = f === 'gap' ? { lock: null, gap: null } : { lock: f === 'n' ? { gap: true, width: true } : { gap: true, n: true }, gap: r6(sol?.gap ?? 0), ...(sol?.n ? { n: sol.n, width: r6(sol.width) } : {}) }; keep({ t: 'setRow', id: r.id, set, label: 'Changed what a row keeps' }); refresh(); };
   }
   // it can't all be kept: what is in the way, and ways out of it, each shown on the building when pointed at

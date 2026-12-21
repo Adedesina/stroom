@@ -1,0 +1,229 @@
+{
+ "name": "narrow",
+ "card": "k1",
+ "wall": "front",
+ "before": {
+  "openings": [
+   {
+    "id": "r5o9m2n-0",
+    "s_in": 75.0,
+    "mid_in": 117.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "r5o9m2n-1",
+    "s_in": 317.0,
+    "mid_in": 359.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "r5o9m2n-2",
+    "s_in": 559.0,
+    "mid_in": 601.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "r5o9m2n-3",
+    "s_in": 801.0,
+    "mid_in": 843.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 doors or windowsdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 4 geometry issues (see the panel). They go into the file as drawn.",
+  "after-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 doors or windowsdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 4 geometry issues (see the panel). They go into the file as drawn."
+ },
+ "picked": "r5o9m2n-1",
+ "cards": [
+  {
+   "card": "k1",
+   "off": true
+  },
+  {
+   "card": "k2",
+   "off": true
+  },
+  {
+   "card": "k3",
+   "off": true
+  },
+  {
+   "card": "n1",
+   "off": true
+  },
+  {
+   "card": "n2",
+   "off": false
+  },
+  {
+   "card": "n3",
+   "off": false
+  },
+  {
+   "card": "n4",
+   "off": false
+  },
+  {
+   "card": "n5",
+   "off": false
+  },
+  {
+   "card": "n6",
+   "off": false
+  },
+  {
+   "card": "n7",
+   "off": false
+  },
+  {
+   "card": "n8",
+   "off": false
+  },
+  {
+   "card": "n9",
+   "off": false
+  },
+  {
+   "card": "n10",
+   "off": false
+  },
+  {
+   "card": "n11",
+   "off": false
+  }
+ ],
+ "card_says": "1 in each space between the columns: 4 in all. 1 too narrow, left empty. Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.",
+ "trying": false,
+ "cancel": {
+  "graph_same": true,
+  "document_same": true
+ },
+ "says": "Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.",
+ "picked_after": "r5o9m2n-1",
+ "after": {
+  "openings": [
+   {
+    "id": "r5o9m2n-0",
+    "s_in": 75.0,
+    "mid_in": 117.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "r5o9m2n-1",
+    "s_in": 317.0,
+    "mid_in": 359.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "r5o9m2n-2",
+    "s_in": 559.0,
+    "mid_in": 601.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "r5o9m2n-3",
+    "s_in": 801.0,
+    "mid_in": 843.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ "changed": false,
+ "history_same": true,
+ "document_same": true,
+ "kept_ids": [
+  "r5o9m2n-0",
+  "r5o9m2n-1",
+  "r5o9m2n-2",
+  "r5o9m2n-3"
+ ],
+ "gone_ids": [],
+ "new_ids": [],
+ "doors_same_id_and_values": true,
+ "moved_in": {
+  "r5o9m2n-0": 0.0,
+  "r5o9m2n-1": 0.0,
+  "r5o9m2n-2": 0.0,
+  "r5o9m2n-3": 0.0
+ },
+ "reopened_is_after": true,
+ "reopened": {
+  "openings": [
+   {
+    "id": "r5o9m2n-0",
+    "s_in": 75.0,
+    "mid_in": 117.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "r5o9m2n-1",
+    "s_in": 317.0,
+    "mid_in": 359.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "r5o9m2n-2",
+    "s_in": 559.0,
+    "mid_in": 601.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "r5o9m2n-3",
+    "s_in": 801.0,
+    "mid_in": 843.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ "errors": [],
+ "blocked": []
+}

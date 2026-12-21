@@ -2372,6 +2372,52 @@ def el21(app):
     return ok, f'trying 6: drawing matches the cut {s1}, {n1} not drawn as a hole; kept: matches {s2}, not a hole {shut}; clicked in the drawing and selected {picked}; wall taken away: 6 holes again, matches {s3}', shot
 
 
+def entr(app): return {o['id']: o['door'] for o in wins(app) if o.get('door')}
+def pick_in(app, o):      # click that opening in the elevation
+    b, g, L = evc(app), ground(app), app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)"); k = min((b['width'] - 150) / L, ((b['height'] - 92) / 180) * 6)
+    for m in (o['s'] + o['width'] / 2, L - o['s'] - o['width'] / 2):      # seen from either side
+        app.p.mouse.click(b['x'] + (b['width'] - L * k) / 2 + m * k, g - 12); app.p.wait_for_timeout(120)
+        if app.sel() == [o['id']]: return True
+    return False
+def with_piers(app, P):
+    pier = lambda i, x: {'t': 'addWall', 'id': f'c{i}', 'x1': x - 2.5, 'y1': 59.4, 'x2': x + 2.5, 'y2': 59.4, 'thick': 30}
+    app.reset(hall() + [pier(i, x) for i, x in enumerate(P)], scale=4, ox=300, oy=250); tall(app); elev(app, 55, 60); evarch(app)
+
+
+@test('EL22', 'Put a row with an entrance in it between the columns, and back to even spacing', 'Every opening that stays keeps its id, the entrance its door, size and swing; trying it and undo change nothing')
+def el22(app):
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(200); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[2]); app.p.click('#evDoor'); app.p.wait_for_timeout(150)
+    for k, v in (('dw', '7ft'), ('dh', '7ft')): app.p.fill(f'[data-f={k}]', v); app.p.press(f'[data-f={k}]', 'Enter'); app.p.wait_for_timeout(100)
+    app.p.click('#evSwing'); app.p.wait_for_timeout(150); d0, t0 = entr(app), whole(app); app.p.hover('[data-k="1"]'); app.p.wait_for_timeout(250); quiet = whole(app) == t0
+    app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W1 = sorted(wins(app), key=lambda o: o['s']); d1 = entr(app); old, now = {o['id'] for o in W}, {o['id'] for o in W1}; far = max(abs(p['s'] - o['s']) for p in W for o in W1 if p['id'] == o['id']); sel = app.sel(); t1 = whole(app); shot = app.shot('EL22_entrance_kept')
+    app.p.click('[data-n="6"]'); app.p.wait_for_timeout(250); W2 = wins(app); d2 = entr(app); kept = now <= {o['id'] for o in W2} and len(W2) == 6; app.p.click('#evX'); app.key('Escape')
+    app.key('Meta+z'); app.p.wait_for_timeout(200); back1 = whole(app) == t1; app.key('Meta+z'); app.p.wait_for_timeout(200); back0 = whole(app) == t0; app.key('Meta+Shift+z'); app.p.wait_for_timeout(1200); app.p.reload(); app.p.wait_for_timeout(1500); again = whole(app) == t1
+    return got and len(d0) == 1 and quiet and d1 == d0 and d2 == d0 and now < old and sel == list(d0) and far < 20 and kept and back1 and back0 and again, f'{len(W)} openings, {len(W1)} between the columns, all of them old ids {now < old}, none further than {far:.1f} cells; entrance {d0}, then {d1}, even again {d2}, ids kept {kept}; tried only: same {quiet}; undo {back1} {back0}; reopened {again}', shot
+
+
+@test('EL23', 'Ask for an arrangement that has no opening for the entrance, or no clear one', 'It says why; plan, history and the entrance stay as they were')
+def el23(app):
+    docs = lambda: app.ev("JSON.stringify(__rg.project)"); say = lambda: app.p.inner_text('#toast'); out = []
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-n="6"]'); app.p.wait_for_timeout(200); last = max(wins(app), key=lambda o: o['s']); got = pick_in(app, last); app.p.click('#evDoor'); app.p.wait_for_timeout(200); d = docs()
+    app.p.click('[data-n="5"]', force=True); app.p.wait_for_timeout(200); out.append((docs() == d, say()))      # the sixth of five
+    app.reset(hall(), scale=4, ox=300, oy=250); tall(app); elev(app); evarch(app); app.p.click('[data-n="1"]') if app.p.locator('[data-n="1"]:not(.on)').count() else None; app.p.wait_for_timeout(200)
+    app.p.click('#evDoor'); app.p.wait_for_timeout(200); o = wins(app)[0]; L = app.ev("(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1))(__rg.state.walls.w)"); app.ev(f"(__rg.commit({{t: 'setWin', id: '{o['id']}', set: {{ s: {L / 2 - o['width'] / 2} }}}}), 0)"); app.p.wait_for_timeout(200); d = docs()
+    app.p.click('[data-n="2"]', force=True); app.p.wait_for_timeout(200); out.append((docs() == d, say())); shot = app.shot('EL23_not_changed'); n0 = len(wins(app))      # in the middle: one to each side, as near as the other
+    app.p.click('[data-n="3"]'); app.p.wait_for_timeout(200); three = (n0, len(wins(app)), list(entr(app)) == [o['id']])
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(200); W = sorted(wins(app), key=lambda o: o['s']); got = got and pick_in(app, W[2]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); d = docs()
+    app.p.fill('[data-f=width]', '4m'); app.p.press('[data-f=width]', 'Enter'); app.p.wait_for_timeout(200); out.append((docs() == d, say()))      # wider than the entrance's space, though others have the room
+    return got and all(a for a, _ in out) and 'no opening' in out[0][1] and 'not clear' in out[1][1] and 'no opening' in out[2][1] and three == (1, 3, True), f'nothing changed and why: {out}; one with three instead: {three}', shot
+
+
+@test('EL24', 'A column drawn where an entrance of a row stands, and a plan made before this', 'The column stands, the lost entrance is said, undo brings it back; an older plan opens as it was')
+def el24(app):
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W = sorted(wins(app), key=lambda o: o['s']); got = pick_in(app, W[2]); app.p.click('#evDoor'); app.p.wait_for_timeout(200); t0, d0 = whole(app), entr(app); m = W[2]['s'] + W[2]['width'] / 2; app.p.click('#evX'); app.key('Escape')
+    x1 = app.ev('__rg.state.walls.w.x1'); app.ev(f"(__rg.commit({{ t: 'addWall', id: 'new', x1: {x1 + m - 2.5}, y1: 59.4, x2: {x1 + m + 2.5}, y2: 59.4, thick: 30, carry: false }}), 0)"); app.p.wait_for_timeout(250); say, gone = app.p.inner_text('#toast'), entr(app); app.key('Meta+z'); app.p.wait_for_timeout(250); back = whole(app) == t0
+    old = app.ev("""(async () => { const { applyOp } = await import('/src/model.js'), s = structuredClone(__rg.state), r = Object.values(s.rows)[0], base = { ...r }; for (const k of ['id', 'between', 'place', 'own', 'nums', 'names']) delete base[k];
+      applyOp(s, { t: 'delRow', id: r.id }); applyOp(s, { t: 'addRow', id: 'q', row: { ...base, n: 6, own: { 3: { head: 99 } } } }); const a = Object.keys(s.wins).sort(); applyOp(s, { t: 'setRow', id: 'q', set: { between: 1, a: 0, b: 0 } }); return [a, Object.values(s.wins).sort((p, q) => p.s - q.s).map((o) => o.id)]; })()""")      # the edit as files from before hold it: the numbers it always gave
+    return got and len(d0) == 1 and gone == {} and 'entrance went' in say and back and old[0] == [f'q-{i}' for i in range(6)] and old[1] == [f'q-{i + 4}' for i in range(len(old[1]))], f'"{say}", undo {back}; an edit from before gives the same ids as before: {old[1]}', None
+
+
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')
 def el18(app):
     app.reset([{'t': 'addWall', 'id': 'top', 'x1': 20, 'y1': 20, 'x2': 80, 'y2': 20, 'thick': 8}], scale=12, ox=250, oy=100); out = []

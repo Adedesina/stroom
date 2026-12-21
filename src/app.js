@@ -25,6 +25,7 @@ import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './c
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
 import { openElevation } from './elevation.js';
+import { lostDoors } from './rows.js';
 import { shaped, nameOf } from './profile.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 
@@ -522,10 +523,12 @@ function keepTags(op) {
 }
 function commit(op) {
   op = keepTags(stamp(op));
-  const forked = hist.commit(L(), op);
+  const was = state, forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;
   recompute();
+  // a column or a wall was moved, not the row: the edit stands, but an entrance that went with its space is said
+  const went = lostDoors(was, state).length; if (went) toast(`${went > 1 ? `${went} entrances` : 'An entrance'} went: no room is left where ${went > 1 ? 'they' : 'it'} stood. Undo brings ${went > 1 ? 'them' : 'it'} back`);
 }
 
 function previewOp(op) {

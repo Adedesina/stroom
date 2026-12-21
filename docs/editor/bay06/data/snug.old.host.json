@@ -1,0 +1,167 @@
+{
+ "name": "snug",
+ "start": {
+  "openings": [
+   {
+    "id": "ryt78z6-0",
+    "s_in": 34.667,
+    "mid_in": 76.667,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-1",
+    "s_in": 196.0,
+    "mid_in": 238.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "ryt78z6-2",
+    "s_in": 357.333,
+    "mid_in": 399.333,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-3",
+    "s_in": 518.667,
+    "mid_in": 560.667,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-4",
+    "s_in": 680.0,
+    "mid_in": 722.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-5",
+    "s_in": 841.333,
+    "mid_in": 883.333,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 1,
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ "one_between": {
+  "openings": [
+   {
+    "id": "ryt78z6-2",
+    "s_in": 23.0,
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-3",
+    "s_in": 216,
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-4",
+    "s_in": 396,
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-5",
+    "s_in": 603.0,
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-6",
+    "s_in": 838.0,
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 0,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    11,
+    11
+   ]
+  ]
+ },
+ "column_says": "",
+ "column": {
+  "openings": [
+   {
+    "id": "ryt78z6-2",
+    "s_in": 23.0,
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-3",
+    "s_in": 263.0,
+    "mid_in": 305.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-4",
+    "s_in": 396,
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-5",
+    "s_in": 603.0,
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "ryt78z6-6",
+    "s_in": 838.0,
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 0,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    12,
+    12
+   ]
+  ]
+ },
+ "column_undone": true,
+ "wall_picked": "front",
+ "wall_says": "",
+ "wall_deleted": {
+  "wall": false,
+  "openings": 0,
+  "rows": 0,
+  "errors": []
+ },
+ "wall_undone": true,
+ "errors": []
+}

@@ -8,6 +8,8 @@
 //   between  so many in each clear space between the columns and walls that stand there (openings.js, bays), instead of one even spacing.
 //          A space too narrow for them is left empty. n, ends, lock and gap then say nothing
 //   place  { index: [x, y, s, column before, column after, which one in the space] }, between only: where each one stands, so that it keeps its number (and what is its own) when a column comes or goes
+//   nums   the number of each opening along the wall, first to last, even spacing only. Not set: 0, 1, 2 ... (as in every file before 2026-12-20)
+//   names  { index: id }: an opening that was there before the row and became part of it keeps its own id. The others are row id-index
 //   own    { index: { width, sill, head, shape, fill, glaze, ds, gone } }: what one opening has of its own. ds: cells off its place
 // The openings themselves are ordinary ones in state.wins, each with row and i. Nothing here knows Sediment, or arches.
 import { frame, bays } from './openings.js';
@@ -38,7 +40,7 @@ export const rowOptions = (r, L) => options({ length: runOf(r, L), width: r.widt
 // in the same space, known by the columns either side of it, then by where it stood; a new one gets a new number. Back to even spacing: numbered from the start again, each with what was its own.
 function numbers(r, F, a) {
   const mid = a.at.map((x, k) => { const u = r.a + x + a.width / 2; return [...F.at(u).p.map(r6), r6(u), ...(a.key?.[k] || [])]; }), old = Object.entries(r.place || {}).map(([i, p]) => [+i, p]).sort((p, q) => p[1][2] - q[1][2]);
-  if (!r.between) { if (r.place) { if (r.own) { const own = {}; old.forEach(([i], k) => { if (r.own[i]) own[k] = r.own[i]; }); r.own = own; } delete r.place; } return mid.map((_, i) => i); }
+  if (!r.between) { if (r.place) { if (r.own) { const own = {}; old.forEach(([i], k) => { if (r.own[i]) own[k] = r.own[i]; }); r.own = own; } delete r.place; } if (!r.nums) return mid.map((_, i) => i); let next = Math.max(-1, ...r.nums, ...Object.keys(r.own || {}).map(Number)) + 1; while (r.nums.length < mid.length) r.nums.push(next++); return r.nums.slice(0, mid.length); }
   const got = new Array(mid.length).fill(null);
   if (old.length === mid.length) old.forEach(([i], k) => (got[k] = i));
   else {
@@ -62,7 +64,7 @@ export function settleRows(s) {
     const num = numbers(r, frame(w), a);
     for (const o of Object.values(s.wins)) if (o.row === r.id && !num.includes(o.i)) delete s.wins[o.id];
     for (const [k, i] of num.entries()) {
-      const id = `${r.id}-${i}`, own = r.own?.[i] || {}, was = s.wins[id]; if (own.gone) { if (was?.row === r.id) delete s.wins[id]; continue; }
+      const id = r.names?.[i] ?? `${r.id}-${i}`, own = r.own?.[i] || {}, was = s.wins[id]; if (own.gone) { if (was?.row === r.id) delete s.wins[id]; continue; }
       const width = own.width ?? a.width, o = { id, wall: r.wall, s: r6(r.a + a.at[k] + (a.width - width) / 2 + (own.ds || 0)), width: r6(width), row: r.id, i };
       for (const k of LOOK) { const v = own[k] !== undefined ? own[k] : r[k]; if (v != null) o[k] = structuredClone(v); }
       if (o.shape && own.shape === undefined) o.shape = fitShape(o.shape, r.width, width);
@@ -72,6 +74,57 @@ export function settleRows(s) {
   }
   if (!Object.keys(s.rows).length) delete s.rows;
 }
+// ---- another arrangement, and nothing that belongs to an opening lost ----
+// Which opening becomes which is worked out here, once, when the arrangement is picked, and goes into the edit itself (place, nums): a file replays as it
+// was made, and files from before replay as they always did. An entrance goes to the opening nearest to it, in the same space where columns divide the
+// wall. Where that is not one clear answer nothing is worked out and the reason comes back: { say }.
+const TIE = 1 / 6 + EPS, spaceOf = (B, u) => B.findIndex(([a, b]) => u > a + EPS && u < b - EPS);
+export const NONE = 'an entrance would be left with no opening', TWO = 'it is not clear which opening an entrance should go to', WAY = 'Move the entrance or take its door out first.';
+export const refusal = (why) => `Not changed: ${why}. ${WAY}`;
+// was: the openings there are, [{ i, u (middle, cells), door }]; r: the rule they go to. Gives the number of each new opening, first to last
+function carry(s, was, r) {
+  const F = frame(s.walls[r.wall]), B = bays(s, r.wall), a = solveRow(r, F.L, r.between ? B : []); if (a.clash) return { clash: a.clash };
+  const at = a.at.map((x) => r.a + x + a.width / 2), old = [...was].sort((p, q) => p.u - q.u), home = at.map((u) => spaceOf(B, u)), want = new Map();
+  const may = (o, k) => { if (!r.between) return true; const h = spaceOf(B, o.u); return h >= 0 ? home[k] === h : Math.abs(at[k] - o.u) < a.width; };      // one that stands on a column may go to either side of it
+  for (const o of old) if (o.door) {
+    const c = at.map((u, k) => [Math.abs(u - o.u), k]).filter(([, k]) => may(o, k)).sort((p, q) => p[0] - q[0]);
+    if (!c.length) return { say: refusal(NONE) }; if (c.length > 1 && c[1][0] - c[0][0] < TIE) return { say: refusal(TWO) };
+    if ([...want.values()].includes(c[0][1])) return { say: refusal(at.length < old.length ? NONE : TWO) }; want.set(o, c[0][1]);
+  }
+  // the others in order, as many as can be kept, and of those pairings the one that moves least; none takes an entrance's place
+  const n = old.length, m = at.length, taken = new Set(want.values()), best = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(null)); for (const row of best) row[m] = [0, 0]; best[n].fill([0, 0]);
+  const more = (p, q) => p[0] - q[0] || q[1] - p[1];
+  for (let x = n - 1; x >= 0; x--) for (let k = m - 1; k >= 0; k--) {
+    const o = old[x], a1 = best[x + 1][k], a2 = best[x][k + 1], z = best[x + 1][k + 1]; let b = more(a1, a2) >= 0 ? [a1[0], a1[1], 1] : [a2[0], a2[1], 2];
+    if (o.door ? want.get(o) === k : !taken.has(k) && may(o, k)) { const t = [z[0] + (o.door ? n + 1 : 1), z[1] + Math.abs(at[k] - o.u), 3]; if (more(t, b) >= 0) b = t; } best[x][k] = b;
+  }
+  const got = new Array(m).fill(null); for (let x = 0, k = 0; x < n && k < m;) { const q = best[x][k][2]; if (q === 3) got[k++] = old[x++].i; else if (q === 1) x++; else k++; }
+  let next = Math.max(-1, ...old.map((o) => o.i), ...Object.keys(r.own || {}).map(Number)) + 1; got.forEach((i, k) => { if (i == null) got[k] = next++; });
+  return { nums: got, place: Object.fromEntries(got.map((i, k) => { const u = at[k]; return [i, [...F.at(u).p.map(r6), r6(u), ...(a.key?.[k] || [])]]; })) };
+}
+const told = (r, c) => (r.between ? { place: c.place, nums: null } : { place: null, nums: c.nums.every((i, k) => i === k) ? null : c.nums });
+// The openings of a row as the rule sets them, with what stands there: also the numbers whose opening was taken away, so that it stays away
+function slots(s, r) {
+  const W = Object.values(s.wins).filter((o) => o.row === r.id), door = (i) => W.some((o) => o.i === i && o.door), F = frame(s.walls[r.wall]);
+  const a = solveRow(r, F.L, r.between ? bays(s, r.wall) : []); if (a.clash) return W.map((o) => ({ i: o.i, u: o.s + o.width / 2 - (r.own?.[o.i]?.ds || 0), door: !!o.door }));
+  if (r.between) return Object.entries(r.place || {}).map(([i, p]) => ({ i: +i, u: p[2], door: door(+i) }));
+  return a.at.map((x, k) => ({ i: r.nums?.[k] ?? k, u: r.a + x + a.width / 2, door: door(r.nums?.[k] ?? k) }));
+}
+// setRow to another arrangement: { set } with the numbers in it, or { say }. From even to even the numbers run on from the first as they always have
+export function rearranged(s, id, set) {
+  const r = s.rows[id], to = { ...r, ...set }; for (const k in set) if (set[k] === null) delete to[k];
+  if (!r.between && !to.between) { const a = solveRow(to, frame(s.walls[r.wall]).L); return !a.clash && slots(s, r).some((o, k) => o.door && k >= a.n) ? { say: refusal(NONE) } : { set }; }
+  const c = carry(s, slots(s, r), to); return c.say ? c : { set: c.clash ? set : { ...set, ...told(to, c) } };
+}
+// One opening on its own becomes a row: it keeps its id and its door. { row } or { say }
+export function rowFrom(s, o, row) {
+  const c = carry(s, [{ i: 0, u: o.s + o.width / 2, door: !!o.door }], row); if (c.say) return c; if (c.clash) return { row };
+  const q = { ...row, ...told(row, c), names: { 0: o.id }, ...(o.door ? { own: { 0: { door: structuredClone(o.door) } } } : {}) }; for (const k of ['place', 'nums']) if (q[k] === null) delete q[k];
+  return { row: q };
+}
+// The entrances a row lost because it was worked out again, not because anyone took them away
+export const lostDoors = (a, b) => Object.values(a.wins).filter((o) => o.door && o.row && !b.wins[o.id] && b.rows?.[o.row] && !b.rows[o.row].own?.[o.i]?.gone);
+
 // One opening of a row is changed by hand: it keeps that as its own, and the others keep to the rule. set null: it is taken away.
 export function ownChange(s, id, set) {
   const o = s.wins[id], r = o && o.row && s.rows?.[o.row]; if (!r) return;

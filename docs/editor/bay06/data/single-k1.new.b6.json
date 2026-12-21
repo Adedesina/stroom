@@ -1,0 +1,160 @@
+{
+ "name": "single",
+ "card": "k1",
+ "wall": "front",
+ "before": {
+  "openings": [
+   {
+    "id": "n8uegye",
+    "s_in": 243.5,
+    "mid_in": 285.5,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n6 solid wallsthickness, height and line\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n6 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn.",
+  "after-L1": "IN THE FILE\n6 solid wallsthickness, height and line\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n6 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn."
+ },
+ "picked": "n8uegye",
+ "cards": [
+  {
+   "card": "k1",
+   "off": true
+  },
+  {
+   "card": "k2",
+   "off": false
+  },
+  {
+   "card": "k3",
+   "off": false
+  },
+  {
+   "card": "n1",
+   "off": false
+  },
+  {
+   "card": "n2",
+   "off": false
+  },
+  {
+   "card": "n3",
+   "off": false
+  },
+  {
+   "card": "n4",
+   "off": false
+  },
+  {
+   "card": "n5",
+   "off": false
+  },
+  {
+   "card": "n6",
+   "off": false
+  },
+  {
+   "card": "n7",
+   "off": false
+  },
+  {
+   "card": "n8",
+   "off": false
+  },
+  {
+   "card": "n9",
+   "off": false
+  },
+  {
+   "card": "n10",
+   "off": false
+  },
+  {
+   "card": "n11",
+   "off": false
+  }
+ ],
+ "card_says": "1 in each space between the columns: 3 in all. Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.",
+ "trying": false,
+ "cancel": {
+  "graph_same": true,
+  "document_same": true
+ },
+ "says": "Not changed: an entrance would be left with no opening. Move the entrance or take its door out first.",
+ "picked_after": "n8uegye",
+ "after": {
+  "openings": [
+   {
+    "id": "n8uegye",
+    "s_in": 243.5,
+    "mid_in": 285.5,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ "changed": false,
+ "history_same": true,
+ "document_same": true,
+ "kept_ids": [
+  "n8uegye"
+ ],
+ "gone_ids": [],
+ "new_ids": [],
+ "doors_same_id_and_values": true,
+ "moved_in": {
+  "n8uegye": 0.0
+ },
+ "reopened_is_after": true,
+ "reopened": {
+  "openings": [
+   {
+    "id": "n8uegye",
+    "s_in": 243.5,
+    "mid_in": 285.5,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ "errors": [],
+ "blocked": []
+}

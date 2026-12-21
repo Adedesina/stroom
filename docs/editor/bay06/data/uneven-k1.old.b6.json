@@ -1,0 +1,252 @@
+{
+ "name": "uneven",
+ "card": "k1",
+ "wall": "front",
+ "before": {
+  "openings": [
+   {
+    "id": "rluwpb2-0",
+    "s_in": 34.667,
+    "mid_in": 76.667,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-1",
+    "s_in": 196.0,
+    "mid_in": 238.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-2",
+    "s_in": 357.333,
+    "mid_in": 399.333,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-3",
+    "s_in": 518.667,
+    "mid_in": 560.667,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-4",
+    "s_in": 680.0,
+    "mid_in": 722.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "rluwpb2-5",
+    "s_in": 841.333,
+    "mid_in": 883.333,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 1,
+  "doors_that_open": 1,
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ "ifc_window": {
+  "before-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn.",
+  "after-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+ },
+ "picked": "rluwpb2-4",
+ "cards": [
+  {
+   "card": "k1",
+   "off": false
+  },
+  {
+   "card": "k2",
+   "off": false
+  },
+  {
+   "card": "n1",
+   "off": false
+  },
+  {
+   "card": "n2",
+   "off": false
+  },
+  {
+   "card": "n3",
+   "off": false
+  },
+  {
+   "card": "n4",
+   "off": false
+  },
+  {
+   "card": "n5",
+   "off": false
+  },
+  {
+   "card": "n6",
+   "off": false
+  },
+  {
+   "card": "n7",
+   "off": false
+  },
+  {
+   "card": "n8",
+   "off": false
+  },
+  {
+   "card": "n9",
+   "off": false
+  },
+  {
+   "card": "n10",
+   "off": false
+  },
+  {
+   "card": "n11",
+   "off": false
+  }
+ ],
+ "card_says": "1 in each space between the columns: 5 in all",
+ "trying": true,
+ "cancel": {
+  "graph_same": true,
+  "document_same": true
+ },
+ "says": "",
+ "picked_after": null,
+ "after": {
+  "openings": [
+   {
+    "id": "rluwpb2-5",
+    "s_in": 23.0,
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-6",
+    "s_in": 216,
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-7",
+    "s_in": 396,
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-8",
+    "s_in": 603.0,
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-9",
+    "s_in": 838.0,
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 0,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    11,
+    11
+   ]
+  ]
+ },
+ "changed": true,
+ "history_same": false,
+ "document_same": false,
+ "kept_ids": [
+  "rluwpb2-5"
+ ],
+ "gone_ids": [
+  "rluwpb2-0",
+  "rluwpb2-1",
+  "rluwpb2-2",
+  "rluwpb2-3",
+  "rluwpb2-4"
+ ],
+ "new_ids": [
+  "rluwpb2-6",
+  "rluwpb2-7",
+  "rluwpb2-8",
+  "rluwpb2-9"
+ ],
+ "doors_same_id_and_values": false,
+ "moved_in": {
+  "rluwpb2-5": -818.333
+ },
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "reopened": {
+  "openings": [
+   {
+    "id": "rluwpb2-5",
+    "s_in": 23.0,
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-6",
+    "s_in": 216,
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-7",
+    "s_in": 396,
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-8",
+    "s_in": 603.0,
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-9",
+    "s_in": 838.0,
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": 0,
+  "doors_that_open": 0,
+  "steps": [
+   [
+    11,
+    11
+   ]
+  ]
+ },
+ "errors": [],
+ "blocked": []
+}

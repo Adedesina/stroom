@@ -1,0 +1,547 @@
+{
+ "uneven-k1": {
+  "before-L1": {
+   "counts": {
+    "IfcWall": 8,
+    "IfcOpeningElement": 5,
+    "IfcWindow": 5,
+    "IfcDoor": 0,
+    "IfcRelVoidsElement": 5,
+    "IfcRelFillsElement": 5
+   },
+   "openings": {
+    "rluwpb2-0": [
+     34.667,
+     118.667,
+     96.0
+    ],
+    "rluwpb2-1": [
+     196.0,
+     280.0,
+     96.0
+    ],
+    "rluwpb2-3": [
+     518.667,
+     602.667,
+     96.0
+    ],
+    "rluwpb2-4": [
+     680.0,
+     764.0,
+     96.0
+    ],
+    "rluwpb2-5": [
+     841.333,
+     925.333,
+     96.0
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "rluwpb2-0 < IfcWindow",
+    "rluwpb2-1 < IfcWindow",
+    "rluwpb2-3 < IfcWindow",
+    "rluwpb2-4 < IfcWindow",
+    "rluwpb2-5 < IfcWindow"
+   ],
+   "app_openings": 6,
+   "missing_in_ifc": [
+    "rluwpb2-2"
+   ],
+   "largest_difference_in": 0.001,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n8 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+  },
+  "after-L1": {
+   "counts": {
+    "IfcWall": 8,
+    "IfcOpeningElement": 5,
+    "IfcWindow": 5,
+    "IfcDoor": 0,
+    "IfcRelVoidsElement": 5,
+    "IfcRelFillsElement": 5
+   },
+   "openings": {
+    "rluwpb2-5": [
+     23.0,
+     107.0,
+     96.0
+    ],
+    "rluwpb2-6": [
+     216.0,
+     300.0,
+     96.0
+    ],
+    "rluwpb2-7": [
+     396.0,
+     480.0,
+     96.0
+    ],
+    "rluwpb2-8": [
+     603.0,
+     687.0,
+     96.0
+    ],
+    "rluwpb2-9": [
+     838.0,
+     922.0,
+     96.0
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "rluwpb2-5 < IfcWindow",
+    "rluwpb2-6 < IfcWindow",
+    "rluwpb2-7 < IfcWindow",
+    "rluwpb2-8 < IfcWindow",
+    "rluwpb2-9 < IfcWindow"
+   ],
+   "app_openings": 5,
+   "missing_in_ifc": [],
+   "largest_difference_in": 0.0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n8 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+  }
+ },
+ "narrow-k1": {
+  "before-L1": {
+   "counts": {
+    "IfcWall": 8,
+    "IfcOpeningElement": 2,
+    "IfcWindow": 2,
+    "IfcDoor": 0,
+    "IfcRelVoidsElement": 2,
+    "IfcRelFillsElement": 2
+   },
+   "openings": {
+    "r5o9m2n-0": [
+     75.0,
+     159.0,
+     96.0
+    ],
+    "r5o9m2n-3": [
+     801.0,
+     885.0,
+     96.0
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "r5o9m2n-0 < IfcWindow",
+    "r5o9m2n-3 < IfcWindow"
+   ],
+   "app_openings": 4,
+   "missing_in_ifc": [
+    "r5o9m2n-1",
+    "r5o9m2n-2"
+   ],
+   "largest_difference_in": 0.0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n8 solid wallsthickness, height and line\n2 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 doors or windowsdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n2 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 4 geometry issues (see the panel). They go into the file as drawn."
+  },
+  "after-L1": {
+   "counts": {
+    "IfcWall": 8,
+    "IfcOpeningElement": 4,
+    "IfcWindow": 4,
+    "IfcDoor": 0,
+    "IfcRelVoidsElement": 4,
+    "IfcRelFillsElement": 4
+   },
+   "openings": {
+    "r5o9m2n-2": [
+     110.0,
+     194.0,
+     96.0
+    ],
+    "r5o9m2n-3": [
+     456.0,
+     540.0,
+     96.0
+    ],
+    "r5o9m2n-4": [
+     648.0,
+     732.0,
+     96.0
+    ],
+    "r5o9m2n-5": [
+     835.0,
+     919.0,
+     96.0
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "r5o9m2n-2 < IfcWindow",
+    "r5o9m2n-3 < IfcWindow",
+    "r5o9m2n-4 < IfcWindow",
+    "r5o9m2n-5 < IfcWindow"
+   ],
+   "app_openings": 4,
+   "missing_in_ifc": [],
+   "largest_difference_in": 0.0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n8 solid wallsthickness, height and line\n4 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n4 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+  }
+ },
+ "single-n3": {
+  "before-L1": {
+   "counts": {
+    "IfcWall": 6,
+    "IfcOpeningElement": 0,
+    "IfcWindow": 0,
+    "IfcDoor": 0,
+    "IfcRelVoidsElement": 0,
+    "IfcRelFillsElement": 0
+   },
+   "openings": {},
+   "doors_tagged_with_row": [],
+   "fills": [],
+   "app_openings": 1,
+   "missing_in_ifc": [
+    "n8uegye"
+   ],
+   "largest_difference_in": 0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n6 solid wallsthickness, height and line\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door or windowdoes not fit on its wall\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n6 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 3 geometry issues (see the panel). They go into the file as drawn."
+  },
+  "after-L1": {
+   "counts": {
+    "IfcWall": 6,
+    "IfcOpeningElement": 3,
+    "IfcWindow": 3,
+    "IfcDoor": 0,
+    "IfcRelVoidsElement": 3,
+    "IfcRelFillsElement": 3
+   },
+   "openings": {
+    "roematp-0": [
+     115.333,
+     199.333,
+     96.0
+    ],
+    "roematp-1": [
+     438.0,
+     522.0,
+     96.0
+    ],
+    "roematp-2": [
+     760.667,
+     844.667,
+     96.0
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "roematp-0 < IfcWindow",
+    "roematp-1 < IfcWindow",
+    "roematp-2 < IfcWindow"
+   ],
+   "app_openings": 3,
+   "missing_in_ifc": [],
+   "largest_difference_in": 0.001,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n6 solid wallsthickness, height and line\n3 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n3 windowsa plain pane: no frame\n6 solid wallsone layer, material \"Unspecified\": Stroom has no materials\nGOOD TO KNOW\nThis level has 1 geometry issue (see the panel). It goes into the file as drawn."
+  }
+ },
+ "piers-k1": {
+  "before-L1": {
+   "counts": {
+    "IfcWall": 49,
+    "IfcOpeningElement": 36,
+    "IfcWindow": 20,
+    "IfcDoor": 12,
+    "IfcRelVoidsElement": 36,
+    "IfcRelFillsElement": 32
+   },
+   "openings": {
+    "rzn5rx0-0": [
+     205.6,
+     329.6,
+     168.0
+    ],
+    "rzn5rx0-1": [
+     368.8,
+     492.8,
+     168.0
+    ],
+    "rzn5rx0-2": [
+     532.0,
+     656.0,
+     168.0
+    ],
+    "rzn5rx0-3": [
+     695.2,
+     819.2,
+     168.0
+    ],
+    "rzn5rx0-4": [
+     858.4,
+     982.4,
+     168.0
+    ],
+    "rzn5rx0-5": [
+     1021.6,
+     1145.6,
+     168.0
+    ],
+    "rzn5rx0-6": [
+     1184.8,
+     1308.8,
+     168.0
+    ],
+    "rzn5rx0-7": [
+     1348.0,
+     1472.0,
+     168.0
+    ],
+    "rzn5rx0-8": [
+     1511.2,
+     1635.2,
+     168.0
+    ],
+    "rzn5rx0-9": [
+     1674.4,
+     1798.4,
+     168.0
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "rzn5rx0-0 < IfcWindow",
+    "rzn5rx0-1 < IfcWindow",
+    "rzn5rx0-2 < IfcWindow",
+    "rzn5rx0-3 < IfcWindow",
+    "rzn5rx0-4 < IfcWindow",
+    "rzn5rx0-5 < IfcWindow",
+    "rzn5rx0-6 < IfcWindow",
+    "rzn5rx0-7 < IfcWindow",
+    "rzn5rx0-8 < IfcWindow",
+    "rzn5rx0-9 < IfcWindow"
+   ],
+   "app_openings": 10,
+   "missing_in_ifc": [],
+   "largest_difference_in": 0.0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n49 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n20 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 door in an arch or windowsthe glass is in the file, the door in it is not yet\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n20 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n20 windowsa plain pane: no frame\n49 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+  },
+  "before-L2": {
+   "counts": {
+    "IfcWall": 53,
+    "IfcOpeningElement": 34,
+    "IfcWindow": 20,
+    "IfcDoor": 10,
+    "IfcRelVoidsElement": 34,
+    "IfcRelFillsElement": 30
+   },
+   "openings": {
+    "rzn5rx0-0": [
+     205.6,
+     329.6,
+     347.981
+    ],
+    "rzn5rx0-1": [
+     368.8,
+     492.8,
+     347.981
+    ],
+    "rzn5rx0-2": [
+     532.0,
+     656.0,
+     347.981
+    ],
+    "rzn5rx0-3": [
+     695.2,
+     819.2,
+     347.981
+    ],
+    "rzn5rx0-4": [
+     858.4,
+     982.4,
+     347.981
+    ],
+    "rzn5rx0-5": [
+     1021.6,
+     1145.6,
+     347.981
+    ],
+    "rzn5rx0-6": [
+     1184.8,
+     1308.8,
+     347.981
+    ],
+    "rzn5rx0-7": [
+     1348.0,
+     1472.0,
+     347.981
+    ],
+    "rzn5rx0-8": [
+     1511.2,
+     1635.2,
+     347.981
+    ],
+    "rzn5rx0-9": [
+     1674.4,
+     1798.4,
+     347.981
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "rzn5rx0-0 < IfcWindow",
+    "rzn5rx0-1 < IfcWindow",
+    "rzn5rx0-2 < IfcWindow",
+    "rzn5rx0-3 < IfcWindow",
+    "rzn5rx0-4 < IfcWindow",
+    "rzn5rx0-5 < IfcWindow",
+    "rzn5rx0-6 < IfcWindow",
+    "rzn5rx0-7 < IfcWindow",
+    "rzn5rx0-8 < IfcWindow",
+    "rzn5rx0-9 < IfcWindow"
+   ],
+   "app_openings": 10,
+   "missing_in_ifc": [],
+   "largest_difference_in": 0.0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n53 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n20 windowsin a hole in its wall\n20 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n20 windowsa plain pane: no frame\n53 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+  },
+  "after-L1": {
+   "counts": {
+    "IfcWall": 49,
+    "IfcOpeningElement": 35,
+    "IfcWindow": 19,
+    "IfcDoor": 12,
+    "IfcRelVoidsElement": 35,
+    "IfcRelFillsElement": 31
+   },
+   "openings": {
+    "rzn5rx0-6": [
+     202.0,
+     326.0,
+     168.0
+    ],
+    "rzn5rx0-7": [
+     368.5,
+     492.5,
+     168.0
+    ],
+    "rzn5rx0-8": [
+     694.0,
+     818.0,
+     168.0
+    ],
+    "rzn5rx0-9": [
+     859.0,
+     983.0,
+     168.0
+    ],
+    "rzn5rx0-10": [
+     1021.0,
+     1145.0,
+     168.0
+    ],
+    "rzn5rx0-11": [
+     1186.0,
+     1310.0,
+     168.0
+    ],
+    "rzn5rx0-12": [
+     1351.0,
+     1475.0,
+     168.0
+    ],
+    "rzn5rx0-13": [
+     1513.0,
+     1637.0,
+     168.0
+    ],
+    "rzn5rx0-14": [
+     1678.0,
+     1802.0,
+     168.0
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "rzn5rx0-10 < IfcWindow",
+    "rzn5rx0-11 < IfcWindow",
+    "rzn5rx0-12 < IfcWindow",
+    "rzn5rx0-13 < IfcWindow",
+    "rzn5rx0-14 < IfcWindow",
+    "rzn5rx0-6 < IfcWindow",
+    "rzn5rx0-7 < IfcWindow",
+    "rzn5rx0-8 < IfcWindow",
+    "rzn5rx0-9 < IfcWindow"
+   ],
+   "app_openings": 9,
+   "missing_in_ifc": [],
+   "largest_difference_in": 0.0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n49 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n19 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n19 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n19 windowsa plain pane: no frame\n49 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+  },
+  "after-L2": {
+   "counts": {
+    "IfcWall": 53,
+    "IfcOpeningElement": 33,
+    "IfcWindow": 19,
+    "IfcDoor": 10,
+    "IfcRelVoidsElement": 33,
+    "IfcRelFillsElement": 29
+   },
+   "openings": {
+    "rzn5rx0-6": [
+     202.0,
+     326.0,
+     347.981
+    ],
+    "rzn5rx0-7": [
+     368.5,
+     492.5,
+     347.981
+    ],
+    "rzn5rx0-8": [
+     694.0,
+     818.0,
+     347.981
+    ],
+    "rzn5rx0-9": [
+     859.0,
+     983.0,
+     347.981
+    ],
+    "rzn5rx0-10": [
+     1021.0,
+     1145.0,
+     347.981
+    ],
+    "rzn5rx0-11": [
+     1186.0,
+     1310.0,
+     347.981
+    ],
+    "rzn5rx0-12": [
+     1351.0,
+     1475.0,
+     347.981
+    ],
+    "rzn5rx0-13": [
+     1513.0,
+     1637.0,
+     347.981
+    ],
+    "rzn5rx0-14": [
+     1678.0,
+     1802.0,
+     347.981
+    ]
+   },
+   "doors_tagged_with_row": [],
+   "fills": [
+    "rzn5rx0-10 < IfcWindow",
+    "rzn5rx0-11 < IfcWindow",
+    "rzn5rx0-12 < IfcWindow",
+    "rzn5rx0-13 < IfcWindow",
+    "rzn5rx0-14 < IfcWindow",
+    "rzn5rx0-6 < IfcWindow",
+    "rzn5rx0-7 < IfcWindow",
+    "rzn5rx0-8 < IfcWindow",
+    "rzn5rx0-9 < IfcWindow"
+   ],
+   "app_openings": 9,
+   "missing_in_ifc": [],
+   "largest_difference_in": 0.0,
+   "left_out_or_noted_by_Stroom": "IN THE FILE\n53 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n19 windowsin a hole in its wall\n19 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n19 windowsa plain pane: no frame\n53 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+  }
+ }
+}
