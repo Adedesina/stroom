@@ -1,9 +1,16 @@
 # Changelog
 
 ## Not released yet · arches, drawn on the wall
+- 3D, section, elevation and axonometric now come from one finished solid. Lines appear only where two surfaces really meet: no more stray lines where piers meet arches, and the line where two shapes cross is no longer missing.
+- The section on the sheet is a true cut wherever the line is. It can look four ways, show one level or all, and the same place gives an elevation or an axonometric.
+- A solid or a cut with several outlines can run through them as one smooth surface ("Smooth between"). "Sharp edge here" keeps a real edge at the outline you choose.
+- Curves are rounder: never more than 0.04 in off the true arc, whatever their size.
+- A ledge can now follow a rounded corner, and several corners in a row, and it follows when the corner is changed.
+- Fixed: a slit a hundredth of an inch wide, and a line, where a curved wall runs on into a straight one.
+- Fixed: an outline pulled in past its own other side was accepted and turned the shape inside out. It is now refused, with the reason.
 - Two flares can now run into each other. Each opening keeps its own size and depth, and the ridge falls where the two surfaces cross, in plan, elevation, 3D and IFC. A flare that would reach the glass beside it is still refused, with the reason.
 - A solid on a wall can be cut by the openings of that wall ("Openings cut it"). It follows when an opening moves or changes size.
-- A solid on a wall can go round a corner ("Round the corner"): what runs past the end of the wall goes on along the wall that joins there, with a mitre, at any angle, outside or inside the corner. Not yet on curved walls.
+- A solid on a wall can go round a corner ("Round the corner"): what runs past the end of the wall goes on along the wall that joins there, with a mitre, at any angle, outside or inside the corner.
 - Fixed: on the presentation sheet, the section of a tall storey ran off the top of the screen. The view now leaves room for the full height of the walls. The section also drew walls 8 ft high whatever the storey; they now rise to the slab above, as in 3D and IFC, and the wall over a tall opening shows as cut.
 - Select a wall and press "Open its elevation" (or I) to see it square on. Drag on it to draw an arch or a rectangle. Pull the crown, the spring line, the sides and the sill, or double-click a size and type it.
 - After one opening is drawn, every even arrangement that fits the wall shows as a small picture with its gap. Point at one to try it on the building, or scroll to change the number, then click or press Enter to keep it. Esc leaves everything as it was.

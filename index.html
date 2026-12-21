@@ -89,7 +89,10 @@
   <label>Hatch<input type="range" id="stHatch" min="0" max="100"></label>
   <label>Shadows<input type="checkbox" id="stShadow"></label>
   <label id="stSecRow" hidden>Section<input type="checkbox" id="stSecOn"></label>
-  <label id="stSec2" hidden>Cut line<input type="range" id="stSec" min="5" max="95" value="50"></label>
+  <label id="stSec2" hidden>Cut line<input type="range" id="stSec" min="0" max="100" step="0.25" value="50"></label>
+  <label id="stSec3" hidden>Drawing<select id="stKind"><option value="section">Section</option><option value="elevation">Elevation</option><option value="axon">Axonometric</option></select></label>
+  <label id="stSec4" hidden>Looking<select id="stLook"><option value="up">up the plan</option><option value="down">down the plan</option><option value="left">left</option><option value="right">right</option></select></label>
+  <label id="stSec5" hidden>All levels<input type="checkbox" id="stAll"></label>
   <button class="seg" id="stReset">Reset</button>
 </div>
 <div class="float rbar" id="rbar" aria-label="Render">

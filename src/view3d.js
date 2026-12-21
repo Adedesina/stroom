@@ -8,6 +8,8 @@ import { buildLook, loadStyle, saveStyle, hexStr, LINE_PX, labMix } from './styl
 
 const FT = 0.5;                    // cell -> ft
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
+import { builtLevel, edgesOf } from './built.js';
+import { clipMesh, normals } from './loft.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -28,6 +30,23 @@ function meshGeometry({ v, t }) {
   const N = t.map(([i, j, k]) => { const a = v[i], b = v[j], c = v[k], u = [(b[0] - a[0]) * FT, (b[1] - a[1]) * FT, b[2] - a[2]], w = [(c[0] - a[0]) * FT, (c[1] - a[1]) * FT, c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return n; }), L = N.map((n) => Math.hypot(...n) || 1), at = v.map(() => []); t.forEach((T, f) => T.forEach((i) => at[i].push(f)));
   const pos = [], nor = []; t.forEach((T, f) => { for (const i of [T[0], T[2], T[1]]) { const s = [0, 0, 0]; for (const g of at[i]) if ((N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2]) / L[f] / L[g] > 0.82) for (let k = 0; k < 3; k++) s[k] += N[g][k]; const l = Math.hypot(...s) || 1; pos.push(v[i][0] * FT, v[i][2], v[i][1] * FT); nor.push(s[0] / l, s[2] / l, s[1] / l); } });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
+}
+// The evaluated building (built.js, inches) for the screen. A curved surface is shaded as one, whatever flat pieces it is made of; an edge between two surfaces stays an edge
+// its edges, sorted: along its top, along its foot, the others, and those within a curved surface with the ways its two sides face
+const lined = new WeakMap(); function linesOf(m) {
+  let K = lined.get(m); if (K) return K; const set = () => ({ p: [], nA: [], nB: [] }); K = { top: set(), foot: set(), other: set(), curve: set() }; const top = m.v.reduce((a, p) => Math.max(a, p[2]), -Infinity), P = (p) => [(p[0] / 6) * FT, p[2] / 12, (p[1] / 6) * FT], { N, list } = edgesOf(m);
+  for (const e of list) { if (e.cls === 'tangent' || (e.cls === 'curve' && e.turn < 0.05)) continue; const a = m.v[e.a], b = m.v[e.b], [n, k] = e.f.map((f) => N[f] || [0, 0, 1]), level = Math.abs(a[2] - b[2]) < 1e-3, G = e.cls === 'curve' ? K.curve : level && Math.abs(a[2] - top) < 1e-3 ? K.top : level && Math.abs(a[2]) < 1e-3 ? K.foot : K.other; G.p.push(...P(a), ...P(b)); G.nA.push(n[0], n[2], n[1]); G.nB.push(k[0], k[2], k[1]); }
+  for (const G of Object.values(K)) { G.nA = Float32Array.from(G.nA); G.nB = Float32Array.from(G.nB); } lined.set(m, K); return K;
+}
+const shaded = new WeakMap();      // worked out once for each solid: picking a wall or another level changing does not do it again
+function builtGeometry(m) {
+  const had = shaded.get(m) || shadeOf(m); shaded.set(m, had); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(had.pos.slice(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(had.nor, 3)); return g;
+}
+function shadeOf(m) {
+  const { v, t } = m, N = normals(m), at = v.map(() => []), pos = [], nor = []; t.forEach((T, f) => { for (let i = 0; i < 3; i++) at[T[i]].push([f, i]); });
+  const wide = t.map((T) => [0, 1, 2].map((i) => { const a = v[T[i]], b = v[T[(i + 1) % 3]], c = v[T[(i + 2) % 3]], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; return Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / (Math.hypot(...u) * Math.hypot(...w) || 1)))); }));
+  t.forEach((T, f) => { if (!N[f]) return; for (const i of [T[0], T[2], T[1]]) { const s = [0, 0, 0]; for (const [g, c] of at[i]) if (N[g]) { const dot = N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2]; if ((t[g].s === T.s && dot > 0.3) || dot > 0.9997) for (let k = 0; k < 3; k++) s[k] += N[g][k] * wide[g][c]; } const l = Math.hypot(...s) || 1; pos.push((v[i][0] / 6) * FT, v[i][2] / 12, (v[i][1] / 6) * FT); nor.push(s[0] / l, s[2] / l, s[1] / l); } });
+  return { pos: Float32Array.from(pos), nor: Float32Array.from(nor) };
 }
 export function prismGeometry(pr) {
   if (pr.mesh) return [meshGeometry(pr.mesh)];
@@ -140,11 +159,11 @@ export function create3D(el) {
   let ex = 0, exV = 0, exTarget = 0;
   const lineMats = [], hatchU = { value: 0 }, spU = { value: 4.2 };
   const labMixHex = (a, b, t) => labMix(a, b, t);
-  const lineMat = (hex, cls = 'crease') => {
+  const lineMat = (hex, cls = 'crease', turn = '') => {      // turn: a line that knows its two faces. 'edge': seen unless both face away. 'curve': only where one faces the eye and the other does not
     const m = new THREE.ShaderMaterial({
       uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1 }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
-      vertexShader: `uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB;
-        void main(){ vec4 a = projectionMatrix*modelViewMatrix*vec4(iA,1.0); vec4 b = projectionMatrix*modelViewMatrix*vec4(iB,1.0);
+      vertexShader: `uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB; ${turn ? 'attribute vec3 nA; attribute vec3 nB;' : ''}
+        void main(){ ${turn ? `float za = (modelViewMatrix*vec4(nA,0.0)).z, zb = (modelViewMatrix*vec4(nB,0.0)).z; if (${turn === 'edge' ? 'max(za, zb) < 1e-4' : 'za * zb > 0.0'}) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''} vec4 a = projectionMatrix*modelViewMatrix*vec4(iA,1.0); vec4 b = projectionMatrix*modelViewMatrix*vec4(iB,1.0);
           vec2 na = a.xy/a.w, nb = b.xy/b.w; vec2 d = (nb-na)*uRes; float L = length(d); vec2 dir = L>1e-4 ? d/L : vec2(1.0,0.0); vec2 nrm = vec2(-dir.y, dir.x);
           float t = position.x; vec2 px = mix(na,nb,t)*uRes*0.5; px += nrm*position.y*uWidth*0.5 + dir*(t*2.0-1.0)*uWidth*0.5;
           // pulled toward the eye by about a pixel and a half of real distance, never over 6 in: a share of the view depth
@@ -240,15 +259,22 @@ export function create3D(el) {
     // a cutaway into the level being edited: the levels below it, it, and no slab over it. "Whole building" (ST.whole) adds
     // the levels above and the roof. Cut at 4 ft cuts the level being edited (and never shows what is above it).
     const isSel = (id) => (sel instanceof Set ? sel.has(id) : id === sel);
+    const turned = [];      // the edges of the finished solids, with the ways their faces look
     const addWalls = (LA, y, clearIn, active, cutHere) => {
-      const prisms = wallPrisms(LA.geo, cutHere, clearIn);
-      for (const pr of prisms) for (const g of prismGeometry(pr)) {
+      const prisms = wallPrisms(LA.geo, cutHere, clearIn), built = builtLevel(LA.geo, clearIn), whole = built && !built.say.length && built.list.length ? built.list.map((p) => { if (!cutHere || Math.max(...p.mesh.v.map((q) => q[2])) <= CUT * 12) return { m: p.mesh, caps: [] }; const c = clipMesh(p.mesh, 2, CUT * 12, -1); return c.mesh && { m: c.mesh, caps: c.loops.map((r) => r.map(([a, b]) => [a / 6, b / 6])) }; }) : null, one = whole?.every(Boolean) ? whole : null;
+      if (one) for (const { m, caps } of one) {
+        if (!m.t.length) continue; const g = builtGeometry(m); g.translate(0, y, 0); const mesh = new THREE.Mesh(g, wallM); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh);
+        turned.push({ y, cutHere, K: linesOf(m) });
+        if (caps.length) { const pocheM = new THREE.MeshBasicMaterial({ color: L.poche, side: THREE.DoubleSide }); for (const { outer, holes } of shapesOf(caps)) { const sh = new THREE.Shape(outer.map(([x, z]) => new THREE.Vector2(x * FT, -z * FT))); for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x * FT, -z * FT)))); const cap = new THREE.Mesh(new THREE.ShapeGeometry(sh), pocheM); cap.rotation.x = -Math.PI / 2; cap.position.y = y + CUT + 0.02; gWall.add(cap); } }
+      }
+      const drawn = (pr) => !one || pr.part === 'glass' || pr.part === 'mull' || (active && isSel(pr.id));      // with one solid, a single piece is only drawn over it to show that it is selected
+      for (const pr of prisms) if (drawn(pr)) for (const g of prismGeometry(pr)) {
         g.translate(0, y, 0);
         const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
         mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh);
       }
       // section poché: when the walls are cut, the cut faces are solid ink, like a drawn section
-      if (cutHere) {
+      if (cutHere && !one) {
         const pocheM = new THREE.MeshBasicMaterial({ color: L.poche, side: THREE.DoubleSide });
         for (const pr of prisms) if (pr.part === 'wall' || pr.caps?.length && pr.part !== 'glass') for (const { outer, holes } of shapesOf(pr.part === 'wall' ? pr.rings : pr.caps)) {
           const sh = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x * FT, -y * FT)));
@@ -256,7 +282,8 @@ export function create3D(el) {
           const cap = new THREE.Mesh(new THREE.ShapeGeometry(sh), pocheM); cap.rotation.x = -Math.PI / 2; cap.position.y = y + pr.y1 + 0.02; gWall.add(cap);
         }
       }
-      for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
+      if (one) { for (const pr of prisms) if (pr.part === 'mull' && pr.edges) for (const [a, b] of pr.edges) wallCls.opening.push(a[0] * FT, a[2] + y, a[1] * FT, b[0] * FT, b[2] + y, b[1] * FT); }
+      else for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
       for (const p of LA.furn) {
         if (p.f.hide) continue;
         const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = Math.max(0.04, p.def.h / 12);
@@ -314,6 +341,8 @@ export function create3D(el) {
       const sl = fatLines(boxSegs(x0, z0, sw, sd, -0.62, -0.02), LM.silhouette); if (sl) gFloor.add(sl);
     }
     for (const c of Object.keys(wallCls)) { const wl = fatLines(wallCls[c], LM[c]); if (wl) gWall.add(wl); }
+    for (const { y, cutHere, K } of turned) for (const [G, cls, way] of [[K.top, cutHere ? 'section' : 'silhouette', 'edge'], [K.foot, 'silhouette', 'edge'], [K.other, 'crease', 'edge'], [K.curve, 'crease', 'curve']]) {
+      if (!G.p.length) continue; const wl = fatLines(y ? G.p.map((x, i) => (i % 3 === 1 ? x + y : x)) : G.p, lineMat(L.lines[cls], cls, way)); for (const n of ['nA', 'nB']) wl.geometry.setAttribute(n, new THREE.InstancedBufferAttribute(G[n], 3)); gWall.add(wl); }
     const fl = fatLines(furnSegs, LM.furniture); if (fl) gFurn.add(fl);
     if (!framed) {
       const cx0 = ox + W / 2, cz0 = oy + H / 2;

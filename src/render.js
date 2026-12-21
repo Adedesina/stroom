@@ -3,6 +3,7 @@ import { pointAt } from './walls.js';
 import { drawSite, drawAttribution } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
+import { project } from './built.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
@@ -432,7 +433,8 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // section A-A: cut at a line across the plan, drawn above the plan on the same scale (poché where cut, depth-faded beyond)
-  if (SH && ui.section) drawSection(g, A, ui.look, X, Y, S, (ui.secPct / 100) * A.H + (A.oy || 0), W, s.clearH ?? null);
+  const model = SH && ui.section ? ui.model?.(A) : null;
+  if (model) drawView(g, A, ui.look, X, Y, S, ui, model, W, H); else if (SH && ui.section) drawSection(g, A, ui.look, X, Y, S, (ui.secPct / 100) * A.H + (A.oy || 0), W, s.clearH ?? null);
 
   // drawing preview
   if (ui.draft) {
@@ -639,5 +641,42 @@ function drawSection(g, A, L, X, Y, S, c, W, clearIn = null) {      // clearIn: 
   // the cut line on the plan
   g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, X(ox - 2), Y(c), X(ox + W + 2), Y(c)); g.setLineDash([]);
   for (const xx of [X(ox - 2), X(ox + W + 2)]) { g.beginPath(); g.moveTo(xx, Y(c)); g.lineTo(xx, Y(c) - 10); g.stroke(); label(g, 'A', xx, Y(c) - 20, 11, P.ink, 500, MONO); }
+  g.restore();
+}
+
+// ---------- section, elevation and axonometric, from the evaluated building (built.js) ----------
+// Every line is computed, none is guessed: what the plane goes through is solid ink with the heaviest outline; beyond it, outlines against something further away are
+// heavier than edges within a surface, and all get lighter with distance. Where two surfaces run on into each other there is no line.
+const VIEWS = { up: { d: [0, -1, 0], r: [1, 0, 0] }, down: { d: [0, 1, 0], r: [-1, 0, 0] }, left: { d: [-1, 0, 0], r: [0, -1, 0] }, right: { d: [1, 0, 0], r: [0, 1, 0] } };
+const viewsOf = new WeakMap();
+export function viewOf(model, kind, look, at) {      // at: where the plane is, inches along the plan
+  let by = viewsOf.get(model); if (!by) viewsOf.set(model, (by = new Map())); const key = `${kind}|${look}|${kind === 'section' ? at.toFixed(3) : ''}`; if (by.has(key)) return by.get(key);
+  const V = VIEWS[look], up = kind === 'axon' ? (() => { const c = Math.SQRT1_2, e = 0.6154797086703874, s = Math.sin(e), k = Math.cos(e), d = [(V.d[0] + V.r[0]) * c * k, (V.d[1] + V.r[1]) * c * k, -s], r = [(V.r[0] - V.d[0]) * c, (V.r[1] - V.d[1]) * c, 0]; return { d, r, u: [d[0] * s / k, d[1] * s / k, k] }; })() : { ...V, u: [0, 0, 1] };
+  const flat = Math.abs(V.d[0]) > 0.5 ? 0 : 1, o = [0, 0, 0]; if (kind === 'section') o[flat] = at; const r = project(model.parts, { ...up, o }, { cut: kind === 'section' }); if (by.size > 8) by.delete(by.keys().next().value); by.set(key, r); return r;
+}
+function drawView(g, A, L, X, Y, S, ui, model, W, H) {
+  const P = SHEET, kind = ui.secKind || 'section', look = ui.secLook || 'up', side = look === 'left' || look === 'right', ox = A.ox || 0, oy = A.oy || 0, box = model.box, at = (side ? ox + (ui.secPct / 100) * W : oy + (ui.secPct / 100) * H) * 6, R = viewOf(model, kind, look, at), k = S / 6;
+  const V = VIEWS[look], ends = [box[0] * V.r[0] + box[1] * V.r[1], box[2] * V.r[0] + box[3] * V.r[1]], pts = [...R.lines.flatMap((l) => [l.a, l.b]), ...R.cut.flatMap((c) => c.rings.flat())], u0 = pts.reduce((m, p) => Math.min(m, p[0]), Infinity), u1 = pts.reduce((m, p) => Math.max(m, p[0]), -Infinity), z0 = pts.reduce((m, p) => Math.min(m, p[1]), kind === 'axon' ? Infinity : 0), z1 = pts.reduce((m, p) => Math.max(m, p[1]), 0);
+  // looking up the page it stands right over the plan; the other ways over its middle
+  const mid = X((box[0] + box[2]) / 12), PX = look === 'up' && kind !== 'axon' ? (u) => X(u / 6) : (u) => mid + (u - (kind === 'axon' ? (u0 + u1) / 2 : (ends[0] + ends[1]) / 2)) * k, base = Y(Math.min(oy, box[1] / 6)) - 3 * S + Math.min(0, z0) * k * (kind === 'axon' ? 1 : 0), PY = (z) => base - z * k + (kind === 'axon' ? 0 : Math.min(0, z0) * k);
+  const path = (rings) => { g.beginPath(); for (const r of rings) { r.forEach((p, i) => (i ? g.lineTo(PX(p[0]), PY(p[1])) : g.moveTo(PX(p[0]), PY(p[1])))); g.closePath(); } }, far = Math.max(120, R.lines.reduce((m, l) => Math.max(m, l.w), 0));
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  // the surfaces beyond, one tone; glass over what is behind it only
+  const solid = R.faces.filter((f) => f.mat !== 'glass'), glass = R.faces.filter((f) => f.mat === 'glass').sort((a, b) => b.w - a.w), tone = hexStr(labMix(L.paper, L.deep, 0.06)), tint = rgba(L.accent, 0.16);
+  const fill = (F, c) => { if (!F.length) return; g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 0.7; g.beginPath(); for (const { p } of F) { g.moveTo(PX(p[0][0]), PY(p[0][1])); g.lineTo(PX(p[1][0]), PY(p[1][1])); g.lineTo(PX(p[2][0]), PY(p[2][1])); g.closePath(); } g.fill('nonzero'); if (c === tone) g.stroke(); };
+  fill(solid, tone); for (let i = 0; i < glass.length;) { let j = i; while (j < glass.length && glass[i].w - glass[j].w < 4) j++; const pane = glass.slice(i, j); fill(pane, tint); fill(solid.filter((f) => f.w < pane[pane.length - 1].w - 0.5), tone); i = j; }
+  const wt = { outline: 1.05, silhouette: 1.05, sharp: 0.6 }, soft = { glass: 0.5, frame: 0.8, furn: 0.6 };
+  for (const cls of ['sharp', 'silhouette', 'outline']) for (let b = 0; b < 4; b++) {      // four steps of distance
+    const Q = R.lines.filter((l) => l.cls === cls && Math.min(3, Math.max(0, Math.floor((l.w / far) * 4))) === b); for (const m of [...new Set(Q.map((l) => l.mat))]) { g.beginPath(); for (const l of Q) if (l.mat === m) { g.moveTo(PX(l.a[0]), PY(l.a[1])); g.lineTo(PX(l.b[0]), PY(l.b[1])); } g.lineWidth = wt[cls] * (L.lw || 1) * (soft[m] || 1); g.strokeStyle = rgba(L.deep, (kind === 'section' ? 0.72 : 0.9) - b * 0.13); g.stroke(); }
+  }
+  for (const c of R.cut) { path(c.rings); if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } g.fillStyle = c.mat === 'furn' ? P.furn : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
+  g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') line(g, left - 5 * S, PY(0), right + 5 * S, PY(0));
+  const way = { up: 'N', down: 'S', left: 'W', right: 'E' }, name = kind === 'section' ? 'SECTION A–A' : kind === 'axon' ? 'AXONOMETRIC' : `ELEVATION, LOOKING ${{ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT' }[look]} THE PLAN`; void way;
+  g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(name, left, PY(z1) - 1.2 * S - 8); g.letterSpacing = '0px';
+  if (R.say) { g.font = `400 10px ${MONO}`; g.fillText(`Not drawn: ${R.say[0]}`, left, PY(z1) - 1.2 * S + 6); }
+  if (kind === 'section') {      // the cut line on the plan, its arrows the way one looks
+    const c = at / 6, a = side ? [X(c), Y(oy - 2)] : [X(ox - 2), Y(c)], b = side ? [X(c), Y(oy + H + 2)] : [X(ox + W + 2), Y(c)]; g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, ...a, ...b); g.setLineDash([]);
+    for (const p of [a, b]) { g.beginPath(); g.moveTo(...p); g.lineTo(p[0] + V.d[0] * 10, p[1] + V.d[1] * 10); g.stroke(); label(g, 'A', p[0] + V.d[0] * 20, p[1] + V.d[1] * 20, 11, P.ink, 500, MONO); }
+  }
   g.restore();
 }

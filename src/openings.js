@@ -13,7 +13,7 @@ import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, be
 import { minus, joined, shadow } from './csg.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
 import { shaped, outline, facets } from './profile.js';
-import { wallOutline, ringArea, arcInfo, centerline, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
+import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
 
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
 export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
@@ -53,7 +53,7 @@ export function subPath(F, s0, s1, deg = 4) {
 // the cut an opening makes: the band from s0 to s1, reaching k each side of the path, ends square to the wall
 function band(F, s0, s1, k) {
   if (F.spline) return wallOutline(facetPiece(F.P, s0, s1), 2 * k).reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a));
-  const n = F.arc ? Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / (4 * Math.PI / 180))) : 1, L = [], R = [];
+  const n = F.arc ? Math.max(1, Math.ceil(Math.abs(s1 - s0) / F.arc.R / arcStep(F.arc.R + Math.abs(k)))) : 1, L = [], R = [];
   const kIn = F.arc ? Math.min(k, F.arc.R * 0.98) : k;    // never past the centre of a tight curve
   for (let i = 0; i <= n; i++) {
     const f = F.at(s0 + ((s1 - s0) * i) / n);
@@ -285,18 +285,23 @@ function shaping(s, w, F, o) {
   b.pad = [(x - wide[0]) * CELL_IN, (wide[1] - y) * CELL_IN]; return { ...out, ok: true, wide, reach: [x, y] };
 }
 // The corner at one end of a wall, seen along one of its faces: where that face meets the next one, and how to go on along it.
-// { at: how far along the wall the two faces meet, m: the tangent of half the turn, to(u, d): a place on the next wall's face, w, side, L: how much of it there is }, in cells
+// { at: how far along the wall the two faces meet, m: the tangent of half the turn, to(u, d): a place on the next wall's face, w, side, L: how much of it there is,
+// G: its frame, k: the end one walks towards, from: how far along it one starts }, in cells. A curved wall can be gone on to, or left, where it runs on without a bend
 function nextFace(s, w, F, e, side) {
-  if (F.arc || F.spline) return { why: 'a curved wall has no corner to go round' };
-  const P = F.at(e ? F.L : 0).p, a = mul(F.at(0).t, e ? 1 : -1), N = mul(F.at(0).n, side), left_ = Math.sign(cross(a, N)); let best = null;
+  const bent = !!(F.arc || F.spline), E = F.at(e ? F.L : 0), P = E.p, a = mul(E.t, e ? 1 : -1), N = mul(E.n, side), left_ = Math.sign(cross(a, N)); let best = null;
   for (const o of Object.values(s.walls)) {
     if (o.id === w.id || o.kind) continue; const G = frame(o), C = centerline(o); for (const k of [0, 1]) { const end = C[k ? C.length - 1 : 0], b0 = sub(end, P), l = Math.hypot(...b0); if (l < 0.5) continue; if (G.arc || G.spline ? dist(C[k ? 0 : C.length - 1], P) > JOIN_EPS : G.off(P) > JOIN_EPS || G.along(P) < -JOIN_EPS || G.along(P) > G.L + JOIN_EPS) continue;
-      const b = norm(b0), turn = (Math.atan2(dot(b, N), -dot(b, a)) + 2 * Math.PI) % (2 * Math.PI); if (turn > 0.02 && (!best || turn < best.turn)) best = { turn, b, l, o, G }; } }
-  if (!best) return { why: 'it runs past the end of the wall, and no wall joins there to go round on to' }; if (best.G.arc || best.G.spline) return { why: 'the wall round the corner is curved' };
+      const b = G.arc || G.spline ? mul(G.at(k ? 0 : G.L).t, k ? 1 : -1) : norm(b0), turn = (Math.atan2(dot(b, N), -dot(b, a)) + 2 * Math.PI) % (2 * Math.PI); if (turn > 0.02 && (!best || turn < best.turn)) best = { turn, b, l, o, G, k }; } }
+  if (!best) return { why: 'it runs past the end of the wall, and no wall joins there to go round on to' };
+  if (bent || best.G.arc || best.G.spline) {
+    const { G, o, k } = best, q = k ? 0 : G.L; if (Math.abs(best.turn - Math.PI) > 0.01) return { why: 'a curved wall meets the next one at an angle there, and a body can only follow a curve that runs on without a bend' };
+    if (Math.abs(wallT(o) - wallT(w)) > 1e-6) return { why: 'the wall it runs on to is not as thick' }; if (!(G.arc || G.spline) && Math.min(dist(G.at(0).p, P), dist(G.at(G.L).p, P)) > JOIN_EPS) return { why: 'a curved wall runs into the middle of another there' };
+    const sd = dot(N, G.at(q).n) > 0 ? 1 : -1; return { at: e ? F.L : 0, m: 0, w: o, side: sd, L: G.L, G, k, from: q, to: (u, d) => { const f = G.at(q + (k ? u : -u)); return add(f.p, mul(f.n, sd * (wallT(o) / 2 + d))); } };
+  }
   const { b, l, o, G } = best, th = best.turn - Math.PI, NB = mul([-b[1], b[0]], left_), hA = wallT(w) / 2, hB = wallT(o) / 2; if (Math.abs(th) > 2.7) return { why: 'the corner is too sharp to go round' };
   const across = dot(a, NB); if (Math.abs(across) < 1e-3 && Math.abs(hA - hB) > 1e-6) return { why: 'the wall it runs on to is not as thick' };
   const x = Math.abs(across) < 1e-3 ? 0 : (hB - hA * dot(N, NB)) / across, y = x * dot(a, b) + hA * dot(N, b), c = add(P, add(mul(a, x), mul(N, hA)));
-  return { at: e ? F.L + x : -x, m: Math.abs(th) < 1e-3 ? 0 : Math.tan(th / 2), to: (u, d) => add(c, add(mul(b, u), mul(NB, d))), w: o, side: dot(NB, G.at(0).n) > 0 ? 1 : -1, L: l - y };
+  return { at: e ? F.L + x : -x, m: Math.abs(th) < 1e-3 ? 0 : Math.tan(th / 2), to: (u, d) => add(c, add(mul(b, u), mul(NB, d))), w: o, side: dot(NB, G.at(0).n) > 0 ? 1 : -1, L: l - y, G, k: best.k, from: G.along(c) };
 }
 // the openings of a wall as solids that stand out from one of its faces, far inches: what a solid there is cut by. In inches, where they are in the plan
 function cutters(s, w, side, far) {
@@ -313,8 +318,14 @@ function standsAs(s, q, w, F, f, T) {
   const side = q.side === -1 ? -1 : 1, far = Math.max(...f.L.list.map((e) => e.d)), to = onFace(F, q, T), inches = (r, z) => [r[0] * CELL_IN, r[1] * CELL_IN, z], flat = bodyOf(q, bends(F, q, f.lo, f.hi)); if (flat.say) return flat;
   const lo = q.s0 + f.lo / CELL_IN, hi = q.s0 + f.hi / CELL_IN, on = [[w, side]]; let list = [flat], near = flat; const past = [];
   if (q.round && JOINS) for (const e of [0, 1]) {
-    if (e ? hi <= F.L + 1e-6 : lo >= -1e-6) continue; const c = nextFace(s, w, F, e, side); if (c.why) return { say: c.why }; const sg = e ? 1 : -1, U = (c.at - q.s0) * CELL_IN; if (sg * ((e ? hi : lo) - c.at) > c.L + 1e-6) return { say: 'it runs past the end of the wall round the corner' };
-    const r = near && folded(near, U, sg, c.m); if (!r) continue; if (r.say) return r; near = r.near; if (r.past) { past.push(mapped(r.past, ([u, d, z]) => inches(c.to((sg * (u - U)) / CELL_IN, d / CELL_IN), z))); on.push([c.w, c.side]); }
+    if (e ? hi <= F.L + 1e-6 : lo >= -1e-6) continue; const sg = e ? 1 : -1, end = e ? f.hi : f.lo; let c = nextFace(s, w, F, e, side), U = (c.at - q.s0) * CELL_IN, rest = near, first = true, lay = null;
+    // from wall to wall: at each corner what is left goes on, and the part before it stays. u goes on being counted along the faces
+    for (let n = 0; rest; n++) {
+      if (c.why) return { say: c.why }; if (n > 40) return { say: 'it runs round too many corners' }; const r = folded(rest, U, sg, c.m); if (r.say) return r; if (first) near = r.near; else if (r.near) past.push(lay(r.near)); first = false; if (!r.past) break;
+      const at = c, U0 = U; lay = (m) => { const us = at.G.arc || at.G.spline ? bends(at.G, { s0: 0 }, 0, at.G.L * CELL_IN).map((x) => U0 + sg * Math.abs(x - at.from * CELL_IN)).sort((x, y) => x - y) : []; return mapped(split(m, 0, us), ([u, d, z]) => inches(at.to((sg * (u - U0)) / CELL_IN, d / CELL_IN), z)); };
+      on.push([c.w, c.side]); rest = r.past; if ((sg * (end - U)) / CELL_IN <= c.L + 1e-6) { past.push(lay(rest)); break; }
+      const go = nextFace(s, c.w, c.G, c.k, c.side); if (!go.why) { const run = (go.at - c.from) * (c.k ? 1 : -1); if (run < 1e-6) return { say: 'there is no room on the wall between two corners' }; U = U0 + sg * run * CELL_IN; } else if (/past the end/.test(go.why)) go.why = 'it runs past the end of the wall round the corner'; c = go;
+    }
   }
   list = [...(near ? [mapped(near, (p) => { const r = to(p); return inches(r, r[2]); })] : []), ...past]; let m = past.length ? joined(list) : list[0]; if (!m || m.say) return m || { say: 'nothing is left of it' };
   if (q.through && JOINS) { m = minus(m, on.flatMap(([x, k]) => cutters(s, x, k, far + 1))); if (m.say) return m; if (!m.t.length) return { say: 'the openings take all of it away' }; }
@@ -474,7 +485,7 @@ export function cornerRadiusOp(s, id, R) {
 export function roomBeforeOpening(s, wallId, end) {
   const w = s.walls[wallId]; if (!w) return 0;
   const L = frame(w).L; let room = Infinity;
-  for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.s != null)
+  for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.s != null && !(o.fill === 'solid' && o.round))      // a solid told to go round the corner goes on past the end
     room = Math.min(room, end ? L - reachOf(s, o)[1] - JAMB : reachOf(s, o)[0] - JAMB);
   return room;
 }

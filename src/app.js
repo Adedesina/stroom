@@ -23,6 +23,7 @@ import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
+import { READY as BUILT, partsOf, builtLevel } from './built.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
@@ -236,6 +237,14 @@ function stack3d() {
   return { cur: stack.cur, upto: stack.cur + (elev?.floors() || 0), whole: !!ui.whole, slabs, roof: stack.roof,
     levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, A: i === stack.cur ? null : cutOf(l, i), stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
+// What the drawings on the sheet are made from (built.js): this level, or all of them, each on its slab. Kept until something changes
+const models = new WeakMap();
+ui.model = (LA) => {
+  if (!BUILT || !LA?.geo?.walls.size) return null; const all = !!ui.secAll && !!stack?.slabs, key = `${all}`, by = models.get(LA) || models.set(LA, new Map()).get(LA), ids = stack?.slabs || null; const had = by.get(key); if (had && had.slabs === ids) return had;
+  const parts = []; let whole = true; if (!stack?.slabs) { const q = partsOf(LA, { clearIn: current().s.clearH ?? null }); if (!q) return null; parts.push(...q); }
+  else { const S = stack3d(), n = S.levels.length, floor = all ? 0 : S.levels[S.cur].elev; S.levels.forEach((l, i) => { if (!all && i !== S.cur) return; const L_ = i === S.cur ? LA : l.A; if (!L_) return; const slab = [[S.slabs[i] || [], -l.slab, 0]]; if (i === n - 1) slab.push([S.roof || [], l.clear, l.height]); else if (!all) slab.push([S.slabs[i + 1] || [], l.clear, l.height]); const q = partsOf(i === S.cur ? L_ : { ...L_, stairs: l.stairs }, { base: l.elev - floor, clearIn: l.clear, slab: slab.filter((q) => q[0].length && q[2] > q[1]) }); if (!q) { whole = false; return; } parts.push(...q); }); }
+  if (!parts.length || !whole) return null; const box = parts.reduce((b, p) => p.mesh.v.reduce((q, [x, y]) => [Math.min(q[0], x), Math.min(q[1], y), Math.max(q[2], x), Math.max(q[3], y)], b), [Infinity, Infinity, -Infinity, -Infinity]), m = { parts, box, slabs: ids, tall: Math.max(...parts.map((p) => p.mesh.v.reduce((a, v) => Math.max(a, v[2]), 0))) }; by.set(key, m); return m;
+};
 function switchLevel(id) {
   if (id === project.activeLevel) return;
   cancelDrag(); if (chain) endChain();
@@ -617,7 +626,7 @@ function planBox() {
   return x0 === Infinity ? null : [x0, y0, x1, y1];
 }
 // how far above the drawing area the section on the sheet reaches, in cells: 3 of gap, the walls it cuts, its title (see drawSection)
-const secRoom = () => (ui.sheet && ui.section ? Math.max(24, Math.max(state.clearH, ...Object.values(state.walls).map((w) => w.height || 0)) / 6 + 9) : 0);
+const secRoom = () => { if (!ui.sheet || !ui.section) return 0; const m = ui.model(current().A), h = Math.max(state.clearH, ...Object.values(state.walls).map((w) => w.height || 0)); return Math.max(24, (m ? Math.max(h, m.tall) * (ui.secKind === 'axon' ? 0.82 : 1) + (ui.secKind === 'axon' ? (m.box[2] - m.box[0] + m.box[3] - m.box[1]) * 0.41 : 0) : h) / 6 + 9); };
 function fit() {
   if (state.shell.open) {      // a real site: frame what is drawn, else the lot, else a 32 ft square around the origin
     const B = planBox();
@@ -2156,7 +2165,7 @@ const fillSel = (id, order, table) => { $(id).innerHTML = order.map((k) => `<opt
 fillSel('stStyle', STYLE_ORDER, STYLES); fillSel('stDetail', DETAIL_ORDER, DETAILS);
 function syncStyle() {
   const L = ui.look; $('stStyle').value = SS.style; $('stDetail').value = SS.detail; $('stInk').value = hexStr(L.accent); $('stPaper').value = hexStr(L.paper);
-  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
+  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSec3').hidden = $('stSec4').hidden = !ui.sheet || !BUILT; $('stSec5').hidden = !ui.sheet || !BUILT || !(stack?.levels.length > 1); $('stSec').disabled = (ui.secKind || 'section') !== 'section'; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
 }
 const showInk = () => { const on = ui.in3d || ui.sheet; $('bLab').hidden = ui.in3d; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
 $('bStyle').onclick = () => { $('sty').hidden = !$('sty').hidden; $('bStyle').classList.toggle('on', !$('sty').hidden); };
@@ -2168,7 +2177,10 @@ $('stLine').oninput = (e) => applyStyle({ lineScale: e.target.value / 100 });
 $('stHatch').oninput = (e) => applyStyle({ hatch: e.target.value / 100 });
 $('stShadow').onchange = (e) => applyStyle({ shadows: e.target.checked });
 $('stSecOn').onchange = (e) => { ui.section = e.target.checked; fit(); renderAll(); };
-$('stSec').oninput = (e) => { ui.secPct = +e.target.value; renderAll(); };
+let secT = 0; $('stSec').oninput = (e) => { ui.secPct = +e.target.value; cancelAnimationFrame(secT); secT = requestAnimationFrame(paint); };
+$('stKind').onchange = (e) => { ui.secKind = e.target.value; ui.section = true; syncStyle(); fit(); renderAll(); };
+$('stLook').onchange = (e) => { ui.secLook = e.target.value; ui.section = true; syncStyle(); fit(); renderAll(); };
+$('stAll').onchange = (e) => { ui.secAll = e.target.checked; ui.section = true; syncStyle(); fit(); renderAll(); };
 $('stReset').onclick = () => applyStyle({ ...defaultStyle(), style: SS.style, detail: STYLES[SS.style].detail });
 $('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
 $('bSheet').onclick = () => {

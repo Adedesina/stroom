@@ -1,0 +1,182 @@
+// built.js: the building as one evaluated solid, and every line and cut face a drawing needs from it (2026-12-21).
+//
+// The drawing (the design graph) stays the truth. This works out, once for each state, what it is made into: { v: [[x, y, z]...] in inches, t } for each
+// material, with every triangle saying which designed surface it is part of (T.s, loft.js). 3D, section, elevation and axonometric all read this, so they
+// cannot disagree. No drawing decides for itself what an edge is.
+//   walls    one solid for all the walls that join, with the openings cut out of it and the bodies on them joined to it: no faces inside it, no seams
+//   edges    where two surfaces meet at an angle: 'sharp'. Where they meet with no angle: 'tangent', not drawn. Between the flat pieces of one curve: nothing
+//   project  what is seen from one side, lines behind anything taken out; with a plane, what it cuts and what is seen beyond it
+// Works only with the library of csg.js. Without it READY is false and the drawings fall back on the separate pieces of prisms.js, as before.
+import { minus, joined, READY } from './csg.js';
+import { closed, volume, clipMesh, plate, areaOf, normals, named } from './loft.js';
+import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
+import { frame } from './openings.js';
+import { union, ringArea, intersect, CELL_IN, centerline, closest } from './walls.js';
+import { isCurved } from './curve.js';
+import { wallPrisms, shapesOf, DOOR_H, CUT } from './prisms.js';
+
+export { READY };
+export const SHARP = 1.5;      // degrees: two surfaces that turn by less than this at their joint run on into each other
+const RAD = Math.PI / 180, SINK = 0.02;      // SINK, inches: how far a body reaches into the wall it stands on, so that they are one solid
+const inches = (m) => mapped(m, ([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]);
+
+// rings in the plan (cells), given a height: one closed mesh for each outline. smoothAt(p, turn): the outline runs on smoothly at this point
+function raised(rings, z0, z1, smoothAt) {
+  return shapesOf(rings.filter((r) => Math.abs(ringArea(r)) > 1e-4)).flatMap(({ outer, holes }) => {
+    const m = plate(outer.map(inch), holes.map((h) => h.map(inch)), z0, z1); if (m.say) return [m];
+    // its sides again: plate() goes by the angle alone, here it is known which points lie on a curved wall
+    const q = mapped(m, ([a, d, b]) => [a, b, d]), N = normals(q), side = q.t.map((t, i) => (N[i] && Math.abs(N[i][2]) < 0.5 ? i : -1)), at = new Map(); let id = 10;
+    q.t.forEach((t, i) => { if (side[i] < 0) { t.s = N[i]?.[2] > 0 ? 1 : 0; return; } t.s = null; for (const k of t) { const key = `${q.v[k][0]},${q.v[k][1]}`; if (!at.has(key)) at.set(key, []); if (!at.get(key).includes(i)) at.get(key).push(i); } });
+    for (let i = 0; i < q.t.length; i++) { if (side[i] < 0 || q.t[i].s != null) continue; const go = [i]; q.t[i].s = ++id; while (go.length) { const g = go.pop(); for (const k of q.t[g]) for (const h of at.get(`${q.v[k][0]},${q.v[k][1]}`)) { if (q.t[h].s != null) continue; const c = N[g][0] * N[h][0] + N[g][1] * N[h][1], turn = Math.acos(Math.max(-1, Math.min(1, c))) / RAD; if (turn < 1e-3 || smoothAt([q.v[k][0] / CELL_IN, q.v[k][1] / CELL_IN], turn)) { q.t[h].s = id; go.push(h); } } } }
+    return [q];
+  });
+}
+const inch = ([x, y]) => [x * CELL_IN, y * CELL_IN];
+
+// The hole an opening makes, as a solid that goes a little past both faces of its wall
+function holeOf(g, o, H) {
+  // where it is along the wall: as solved, or read off its cut (an opening in a square wall is kept as places on the grid)
+  const F = frame(g.w), T = g.t * CELL_IN, on = o.s0 != null ? [o.s0, o.s1] : (o.cut || o.rings?.flat() || []).map((p) => F.along(p)), s0 = Math.min(...on), s1 = Math.max(...on); if (!o.form?.ok && !(s1 > s0)) return { say: 'its place on the wall is not known' };
+  const q = o.form?.ok ? o.form.o : { s: s0, s0, width: s1 - s0, sill: o.kind === 'window' ? o.sill ?? 30 : 0, head: o.kind === 'window' ? o.head ?? 84 : DOOR_H * 12, ...(o.shape ? { shape: o.shape } : {}) };
+  const f = formOf(q, T); if (f.say) return f; const past = Math.max(0.6, T * 0.02), m = cutSolid(q, T, bends(F, q, f.lo, f.hi), past); return m.say ? m : inches(mapped(m, inWall(F, q, T)));
+}
+const flatBox = (m) => m.v.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
+const ringBox = (R) => R.flat().reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]), meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+
+const store = new WeakMap(), byKey = new Map();
+// One level's walls and what stands on them. clearIn: up to the slab above (levels). { list: [mesh], fill: [piece], say } — list: solids of the wall's
+// material, one for each group that is kept apart; fill: glass and frames, as the pieces of prisms.js; say: what could not be made
+export function builtLevel(geo, clearIn = null) {
+  if (!READY) return null; let by = store.get(geo); if (!by) store.set(geo, (by = new Map())); if (by.has(clearIn)) return by.get(clearIn);
+  const key = keyOf(geo, clearIn); let b = byKey.get(key); if (!b) { b = make(geo, clearIn); if (byKey.size > 24) byKey.delete(byKey.keys().next().value); } else byKey.delete(key); byKey.set(key, b); by.set(clearIn, b); return b;
+}
+const keyOf = (geo, c) => JSON.stringify([c, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
+
+// which corners of an outline are only the flat pieces of a curved wall, and which are real
+function smoothOf(walls) {
+  const G = walls.filter((g) => g.w), curved = G.filter((g) => isCurved(g.w)).map((g) => ({ P: centerline(g.w), t: g.t, g })); if (!curved.length) return () => false;
+  // an end of a curved wall that another wall of the same thickness carries on in the same direction: no edge there. The true directions of the walls, not those of their flat pieces
+  const ends = (g) => { const F = frame(g.w), a = F.at(0), b = F.at(F.L); return [[a.p, a.t], [b.p, [-b.t[0], -b.t[1]]]]; }, all = G.map((g) => ({ g, E: ends(g) }));
+  for (const c of curved) c.on = ends(c.g).map(([p, d]) => all.some((o) => o.g !== c.g && Math.abs(o.g.t - c.t) < 1e-6 && o.E.some(([q, e]) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.02 && d[0] * e[0] + d[1] * e[1] < -0.9998)));
+  return (p, turn) => turn < 12 && curved.some((c) => { const q = closest(c.P, p); if (q.d >= c.t / 2 + 0.02) return false; const a = Math.hypot(p[0] - c.P[0][0], p[1] - c.P[0][1]), b = Math.hypot(p[0] - c.P.at(-1)[0], p[1] - c.P.at(-1)[1]); return Math.min(a, b) > c.t / 2 + 0.02 || (turn < 4.2 && c.on[a < b ? 0 : 1]); });
+}
+
+function make(geo, clearIn) {
+  const G = [...geo.walls.values()].map((g) => ({ ...g, H: g.w && g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h })), wrong = [], list = [], solidsOf = new Map();
+  for (const b of geo.solids || []) if (b.body && b.form?.ok && geo.walls.get(b.wall)?.w) solidsOf.set(b.id, b);
+  // walls that are kept apart (an end set to "off") are a joint somebody asked for: they stay solids of their own
+  const apart = G.filter((g) => g.off?.[0] || g.off?.[1]), one = G.filter((g) => !apart.includes(g));
+  const smooth = smoothOf(G);
+  for (const set of [one, ...apart.map((g) => [g])]) {
+    if (!set.length) continue; const parts = [], ids = new Set(set.map((g) => g.id));
+    // one outline for each height, each standing within the lower one
+    const hs = [...new Set(set.map((g) => g.H))].sort((a, b) => a - b), whole = (g) => [...g.rings, ...g.openings.flatMap((o) => o.rings || [])].filter((r) => Math.abs(ringArea(r)) > 1e-6);
+    let z = 0; for (const h of hs) { if (h - z < 1e-6) continue; const R = union(set.filter((g) => g.H >= h).flatMap(whole)); for (const m of raised(R, z, h, smooth)) if (m.say) wrong.push(m.say); else parts.push(m); z = h; }
+    if (!parts.length) continue; const holes = [];
+    for (const g of set) for (const o of g.openings) {
+      if (!g.w || (o.form && !o.form.ok)) { if (!g.w || !o.rings?.length) { if (o.rings?.length) for (const m of raised(o.rings, o.kind === 'window' ? o.sill ?? 30 : -1, o.kind === 'window' ? o.head ?? 84 : DOOR_H * 12, () => false)) if (!m.say) holes.push(m); continue; } }
+      let m = holeOf(g, o, g.H); if (m.say) { wrong.push(`${o.id}: ${m.say}`); continue; }
+      // a wall that stands in the way keeps its own part: the opening is in its host only
+      const box = flatBox(m).map((x) => x / CELL_IN), other = G.filter((x) => x.id !== g.id && !o.also?.some((a) => (a.id || a) === x.id) && x.rings.length && meet(ringBox(x.rings), box)).flatMap((x) => { const R = intersect(x.rings, [[[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]]); return R.filter((r) => Math.abs(ringArea(r)) > 1e-3); });
+      if (other.length) { const no = raised(other, -2, Math.max(...m.v.map((p) => p[2])) + 2, () => false).filter((q) => !q.say); if (no.length) { const r = minus(m, no); if (!r.say) m = r; } }
+      if (m.t.length) holes.push(m);
+    }
+    let m = parts.length > 1 ? joined(parts) : parts[0]; if (!m.say && holes.length) m = minus(m, holes);
+    // the bodies on them. One with a joint of its own stays apart
+    const on = [...solidsOf.values()].filter((b) => ids.has(b.wall)), own = on.filter((b) => b.joint); let near = on.filter((b) => !b.joint).map((b) => sunk(b, geo.walls.get(b.wall)));
+    if (!m.say && near.length) m = joined([m, ...near]);
+    if (m.say) { wrong.push(m.say); continue; } if (m.t.length) list.push({ ids, mesh: m }); for (const b of own) list.push({ ids: new Set([b.id]), mesh: named(b.body) });
+  }
+  return { list, say: wrong, vol: list.reduce((a, p) => a + volume(p.mesh), 0) };
+}
+// a body, reaching a hair into its wall: every point that lies on the wall's face goes in by SINK
+function sunk(b, g) {
+  const F = frame(g.w), T = g.t / 2, sd = b.form.o.side === -1 ? -1 : 1; return { v: b.body.v.map(([x, y, z]) => { const p = [x / CELL_IN, y / CELL_IN], s = F.along(p), f = F.at(s), d = ((p[0] - f.p[0]) * f.n[0] + (p[1] - f.p[1]) * f.n[1]) * sd; return Math.abs(d - T) < 2e-3 ? [x - f.n[0] * sd * SINK, y - f.n[1] * sd * SINK, z] : [x, y, z]; }), t: b.body.t };
+}
+
+// ---------- edges ----------
+// [{ a, b, cls: 'sharp' | 'tangent' | 'curve', turn, f: [triangle, triangle] }] — 'curve': between two flat pieces of one curved surface, never drawn as an edge,
+// but its outline may be seen against what is behind it (project)
+const seen = new WeakMap();
+export function edgesOf(m) {
+  if (seen.has(m)) return seen.get(m); const N = normals(m), at = new Map(), out = [];
+  m.t.forEach((T, f) => { for (let i = 0; i < 3; i++) { const a = T[i], b = T[(i + 1) % 3], k = a < b ? a * 1e7 + b : b * 1e7 + a, e = at.get(k); if (e) e.f.push(f); else at.set(k, { a, b, f: [f] }); } });
+  const deg = (n, k) => Math.atan2(Math.hypot(n[1] * k[2] - n[2] * k[1], n[2] * k[0] - n[0] * k[2], n[0] * k[1] - n[1] * k[0]), n[0] * k[0] + n[1] * k[1] + n[2] * k[2]) / RAD;
+  for (const e of at.values()) for (let i = 1; i < e.f.length; i += 2) { const [f, g] = [e.f[i - 1], e.f[i]]; if (!N[f] || !N[g]) continue; const turn = deg(N[f], N[g]); if (turn < 0.02) continue; const len = Math.hypot(...[0, 1, 2].map((k) => m.v[e.a][k] - m.v[e.b][k])); if (len < 1e-4) continue; out.push({ a: e.a, b: e.b, f: [f, g], turn, cls: m.t[f].s === m.t[g].s ? 'curve' : turn < SHARP ? 'tangent' : 'sharp' }); }
+  const r = { N, list: out }; seen.set(m, r); return r;
+}
+// what 3D draws: [[p, q]...] in inches
+export const hardEdges = (m) => edgesOf(m).list.filter((e) => e.cls === 'sharp').map((e) => [m.v[e.a], m.v[e.b]]);
+
+// ---------- seen from one side ----------
+// view: { o: a point on the plane, r: right, u: up, d: the way one looks }, unit vectors. parts: [{ mesh (inches), mat }]. cut: the plane goes through o and what lies before it
+// is taken away; else everything is seen.
+// { cut: [{ mat, rings }], lines: [{ a, b, cls, mat, w }], faces: [{ p: [3 points], w, n, mat }] }: right and up in inches; w: how far beyond the plane. Lines that something
+// stands in front of are left out; glass hides nothing.
+export function project(parts, view, { cut = true, hide = true, faces = true } = {}) {
+  const { o, r, u, d } = view, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], to = (p) => { const q = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [dot(q, r), dot(q, u), dot(q, d)]; }, out = { cut: [], lines: [], faces: [] }, T = [], E = [];
+  for (const { mesh, mat, id } of parts) {
+    let m = { v: mesh.v.map(to), t: mesh.t }; const w = m.v.reduce((a, p) => [Math.min(a[0], p[2]), Math.max(a[1], p[2])], [Infinity, -Infinity]); if (cut && w[1] < 1e-6) continue;
+    if (cut && w[0] < -1e-6) { const c = clipMesh(m, 2, 0, 1, true, -1); if (!c.mesh) { const j = clipMesh({ v: m.v.map((p) => [p[0], p[1], p[2] - 1.7e-4]), t: m.t }, 2, 0, 1, true, -1); if (!j.mesh) { (out.say ||= []).push(`${id || mat}: could not be cut`); continue; } m = j.mesh; out.cut.push({ mat, id, rings: j.loops.map((l) => l.map(([x, y]) => [x, y])) }); } else { m = c.mesh; if (c.loops.length) out.cut.push({ mat, id, rings: c.loops.map((l) => l.map(([x, y]) => [x, y])) }); } }
+    if (!m.t.length) continue; if (Math.sign(volume(m)) !== Math.sign(volume(mesh)) && volume(mesh)) m = { v: m.v, t: m.t };
+    const { N, list } = edgesOf(m), way = volume(m) < 0 ? -1 : 1, front = N.map((n) => n && n[2] * way < -1e-7);
+    m.t.forEach((t, i) => { if (!front[i] || t.s === -1) return; const p = t.map((k) => m.v[k]); if (mat !== 'glass') T.push(p); if (faces) out.faces.push({ p: p.map((q) => [q[0], q[1]]), w: Math.max(...p.map((q) => q[2])), n: N[i][2] * way, up: 0, mat }); });
+    // the face the plane made hides what is behind it as well
+    if (mat !== 'glass') m.t.forEach((t, i) => { if (t.s === -1) T.push(t.map((k) => m.v[k])); });
+    for (const e of list) {
+      const [f, g] = e.f, a = front[f], b = front[g], capped = m.t[f].s === -1 || m.t[g].s === -1; if (capped || (!a && !b)) continue;
+      const cls = e.cls === 'sharp' ? (a !== b ? 'outline' : 'sharp') : a !== b ? 'silhouette' : null; if (cls) E.push({ a: m.v[e.a], b: m.v[e.b], cls, mat });
+    }
+  }
+  out.lines = hide ? hidden(E, T) : E.map((e) => ({ a: e.a.slice(0, 2), b: e.b.slice(0, 2), cls: e.cls, mat: e.mat, w: (e.a[2] + e.b[2]) / 2 })); out.lines = straight(out.lines); return out;
+}
+// takes out of each line the stretches that lie behind a triangle. Exact: where a line passes under a triangle, and from where on it is behind it, are both linear
+function hidden(E, T) {
+  const EPS = 0.03, out = []; if (!E.length) return out; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of T.flat()) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+  const size = Math.max(4, Math.sqrt(((x1 - x0) * (y1 - y0)) / Math.max(1, T.length)) * 1.5), nx = Math.max(1, Math.min(400, Math.ceil((x1 - x0) / size))), ny = Math.max(1, Math.min(400, Math.ceil((y1 - y0) / size))), sx = (x1 - x0) / nx || 1, sy = (y1 - y0) / ny || 1, grid = new Map(), cx = (x) => Math.max(0, Math.min(nx - 1, Math.floor((x - x0) / sx))), cy = (y) => Math.max(0, Math.min(ny - 1, Math.floor((y - y0) / sy)));
+  const P = T.map((t) => { const [a, b, c] = t, det = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(det) < 1e-6) return null; const s = Math.sign(det), ed = [[a, b], [b, c], [c, a]].map(([p, q]) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(-(q[1] - p[1]) * s) / l, ((q[0] - p[0]) * s) / l, p[0], p[1]]; }); const gx = ((b[2] - a[2]) * (c[1] - a[1]) - (c[2] - a[2]) * (b[1] - a[1])) / det, gy = ((b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2])) / det; return { ed, a, gx, gy, w: Math.min(a[2], b[2], c[2]), box: [Math.min(a[0], b[0], c[0]), Math.min(a[1], b[1], c[1]), Math.max(a[0], b[0], c[0]), Math.max(a[1], b[1], c[1])] }; });
+  P.forEach((t, i) => { if (!t) return; for (let x = cx(t.box[0]); x <= cx(t.box[2]); x++) for (let y = cy(t.box[1]); y <= cy(t.box[3]); y++) { const k = y * nx + x, l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); } });
+  const mark = new Int32Array(T.length).fill(-1);
+  E.forEach((e, n) => {
+    const { a, b } = e, dx = b[0] - a[0], dy = b[1] - a[1], dw = b[2] - a[2], L = Math.hypot(dx, dy); if (L < 0.01) return; const hid = [], far = Math.max(a[2], b[2]), bx = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx) / sx, Math.abs(dy) / sy))), try_ = (i) => {
+      if (mark[i] === n) return; mark[i] = n; const t = P[i]; if (t.w > far - EPS || t.box[0] > bx[2] || t.box[2] < bx[0] || t.box[1] > bx[3] || t.box[3] < bx[1]) return; let lo = 0, hi = 1;
+      const keep = (c0, c1) => { if (Math.abs(c1) < 1e-12) { if (c0 <= 0) hi = -1; return; } const x = -c0 / c1; if (c1 > 0) lo = Math.max(lo, x); else hi = Math.min(hi, x); };      // where c0 + c1 t > 0
+      for (const [ex, ey, px, py] of t.ed) { keep((a[0] - px) * ex + (a[1] - py) * ey + 1e-4, dx * ex + dy * ey); if (lo >= hi) return; }
+      keep(a[2] - (t.a[2] + t.gx * (a[0] - t.a[0]) + t.gy * (a[1] - t.a[1])) - EPS, dw - t.gx * dx - t.gy * dy); if (lo < hi) hid.push([lo, hi]);
+    };
+    for (let q = 0; q < steps; q++) { const p0 = [a[0] + (dx * q) / steps, a[1] + (dy * q) / steps], p1 = [a[0] + (dx * (q + 1)) / steps, a[1] + (dy * (q + 1)) / steps]; for (let x = cx(Math.min(p0[0], p1[0])); x <= cx(Math.max(p0[0], p1[0])); x++) for (let y = cy(Math.min(p0[1], p1[1])); y <= cy(Math.max(p0[1], p1[1])); y++) for (const i of grid.get(y * nx + x) || []) try_(i); }
+    hid.sort((p, q) => p[0] - q[0]); let at = 0; const put = (p, q) => { if ((q - p) * L > 0.05) out.push({ a: [a[0] + dx * p, a[1] + dy * p], b: [a[0] + dx * q, a[1] + dy * q], cls: e.cls, mat: e.mat, w: a[2] + dw * (p + q) / 2 }); };
+    for (const [p, q] of hid) { if (p > at) put(at, p); at = Math.max(at, q); } if (at < 1) put(at, 1);
+  });
+  return out;
+}
+// lines that lie on each other are one, and pieces that run on in a straight line are joined
+function straight(L) {
+  const by = new Map(), out = []; for (const l of L) { let [x, y] = [l.b[0] - l.a[0], l.b[1] - l.a[1]]; const n = Math.hypot(x, y); if (n < 0.02) continue; x /= n; y /= n; if (x < -1e-6 || (Math.abs(x) <= 1e-6 && y < 0)) { x = -x; y = -y; } const c = -y * l.a[0] + x * l.a[1], k = `${l.mat}|${Math.round(Math.atan2(y, x) * 2e3)}|${Math.round(c * 25)}`, s = [l.a, l.b].map((p) => p[0] * x + p[1] * y).sort((p, q) => p - q); if (!by.has(k)) by.set(k, { x, y, c, mat: l.mat, S: [] }); by.get(k).S.push({ s, l }); }
+  const rank = { outline: 0, silhouette: 1, sharp: 2 };
+  for (const g of by.values()) { g.S.sort((p, q) => p.s[0] - q.s[0]); let now = null; const put = () => now && out.push({ a: [g.x * now.s[0] - g.y * g.c, g.y * now.s[0] + g.x * g.c], b: [g.x * now.s[1] - g.y * g.c, g.y * now.s[1] + g.x * g.c], cls: now.cls, mat: g.mat, w: now.w }); for (const { s, l } of g.S) { if (now && s[0] <= now.s[1] + 0.03 && Math.abs(now.w - l.w) < 24) { now.s[1] = Math.max(now.s[1], s[1]); now.w = Math.min(now.w, l.w); if (rank[l.cls] < rank[now.cls]) now.cls = l.cls; } else { put(); now = { s: [...s], cls: l.cls, w: l.w }; } } put(); }
+  return out;
+}
+
+// ---------- everything a drawing can show of one level ----------
+// parts for project(): walls (evaluated), glass, frames, furniture, stairs and slabs, base inches up
+export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true } = {}) {
+  const b = builtLevel(LA.geo, clearIn); if (!b || b.say.length) return null; const up = (m) => (base ? { v: m.v.map(([x, y, z]) => [x, y, z + base]), t: m.t } : m), out = b.list.map((p) => ({ mesh: up(p.mesh), mat: 'wall' }));
+  const smooth = smoothOf([...LA.geo.walls.values()]), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
+  for (const p of fillOf(LA.geo, clearIn)) out.push({ ...p, mesh: up(p.mesh) });
+  for (const st of LA.stairs || []) { for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
+  if (furn) for (const p of LA.furn || []) { if (p.f?.hide) continue; const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
+  if (slab) for (const [rings, z0, z1] of slab) block(rings, z0, z1, 'slab');
+  return out;
+}
+// glass, frames and leaves, as meshes in inches
+export function fillOf(geo, clearIn) {
+  const out = [], smooth = smoothOf([...geo.walls.values()]); for (const p of wallPrisms(geo, false, clearIn)) {
+    if (p.part !== 'glass' && p.part !== 'mull') continue; const mat = p.part === 'glass' ? 'glass' : 'frame';
+    if (p.mesh) out.push({ mesh: mapped(p.mesh, ([x, y, z]) => [x * CELL_IN, y * CELL_IN, z * 12]), mat, id: p.id });
+    else if (p.slices) { const L = p.slices; if (L.length) { const a = L.flatMap(({ ring: R, z: [a0, b0, a1, b1] }) => { const v = [...R.map((q, i) => [...inch(q), [a0, a1, a1, a0][i] * 12]), ...R.map((q, i) => [...inch(q), [b0, b1, b1, b0][i] * 12])], t = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], ...[0, 1, 2, 3].flatMap((i) => { const n = (i + 1) % 4; return [[i, n, n + 4], [i, n + 4, i + 4]]; })].filter((T) => new Set(T.map((i) => v[i].join())).size === 3).map((T) => { T.s = 1; return T; }); return Math.max(b0 - a0, b1 - a1) > 1e-6 ? [mapped({ v, t }, (q) => q)] : []; }); const m = a.length > 1 ? joined(a.filter(closed)) : a[0]; if (m && !m.say) out.push({ mesh: m, mat, id: p.id }); } }
+    else for (const m of raised(p.rings, p.y0 * 12, p.y1 * 12, smooth)) if (!m.say) out.push({ mesh: m, mat, id: p.id });
+  }
+  return out;
+}

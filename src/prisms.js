@@ -1,5 +1,5 @@
 // Pure geometry shared by the 3D view and the 2D section drawing (no three.js).
-import { ringArea, wallOutline } from './walls.js';
+import { arcStep, ringArea, wallOutline } from './walls.js';
 import { frame, FRAME, LEAF_MAX } from './openings.js';
 import { outline, facets, slices, widthIn, shaped } from './profile.js';
 import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
@@ -24,7 +24,7 @@ function inside([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i 
 // slices: { ring: [4 plan corners: start left, end left, end right, start right], z: [bottom, top at the start, bottom, top at the end] } in feet up
 function shapedPieces(g, o, top) {
   const F = frame(g.w), v = outline(o), W = widthIn(o), lo = o.sill ?? 0, out = [], bend = F.arc ? F.arc.R : F.spline ? 20 : 0;
-  const more = []; if (bend) { const n = Math.ceil(o.width / bend / (4 * Math.PI / 180)); for (let i = 1; i < n; i++) more.push((W * i) / n); if (F.S) for (const s of F.S) if (s > o.s0 && s < o.s0 + o.width) more.push((s - o.s0) * 6); }
+  const more = []; if (bend) { const n = Math.ceil(o.width / bend / arcStep(bend)); for (let i = 1; i < n; i++) more.push((W * i) / n); if (F.S) for (const s of F.S) if (s > o.s0 && s < o.s0 + o.width) more.push((s - o.s0) * 6); }
   const near = bend ? 0.4 : 0.05;      // a curved wall is drawn in flat pieces, so its corners stand a little off the true curve
   if (lo > 0) out.push({ id: g.id, part: 'sill', rings: o.rings, y0: 0, y1: Math.min(top, lo / 12), kind: o.kind });
   if (top * 12 <= lo) return out;

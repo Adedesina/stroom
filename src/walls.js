@@ -37,7 +37,7 @@ export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 // ---------- reference path ----------
 // A straight wall is its two points. A curved wall is an arc through both ends whose sagitta (the bulge, in cells)
-// is measured to the left of start->end; it is faceted finely enough (<= 4 degrees a facet) for the plan and 3D.
+// is measured to the left of start->end; everything that divides an arc into flat pieces asks arcStep how far one may turn.
 export function arcInfo(w) {
   if (isSpline(w)) return null;      // a curve through points is not an arc (curve.js)
   const a = [w.x1, w.y1], b = [w.x2, w.y2], s = w.bulge || 0, c = dist(a, b);
@@ -51,11 +51,13 @@ export function arcInfo(w) {
   let sweep = norm2(a1 - a0); if (norm2(am - a0) > sweep) sweep -= 2 * Math.PI;
   return { ctr, R, a0, sweep };
 }
+// how far one flat piece of an arc may turn, in radians: never more than 0.04 in from the true curve, nor more than 4 degrees. R in cells
+export const arcStep = (R) => Math.max(0.6 * Math.PI / 180, Math.min(4 * Math.PI / 180, 2 * Math.acos(Math.max(0, 1 - 0.04 / CELL_IN / Math.max(R, 0.1)))));
 export function centerline(w) {
   if (isSpline(w)) return splinePath(w);
   const A = arcInfo(w);
   if (!A) return [[w.x1, w.y1], [w.x2, w.y2]];
-  const n = Math.max(6, Math.ceil(Math.abs(A.sweep) / (4 * Math.PI / 180))), pts = [];
+  const n = Math.max(6, Math.ceil(Math.abs(A.sweep) / arcStep(A.R + wallT(w) / 2))), pts = [];
   // plus a point a hair from each end, so the end facets run along the true tangent: how the wall meets its neighbour
   // (straight on, tangent, or at an angle) is then read exactly, and two tangent curves join without a kink
   const f = [0, 1e-3, ...Array.from({ length: n - 1 }, (_, i) => (i + 1) / n), 1 - 1e-3, 1];
@@ -246,7 +248,11 @@ export function solveWalls(s, doorGeoms = []) {
     const A = a.it, B = b.it, p = mul(add(a.p, b.p), 0.5), c = dot(a.d, b.d);
     if (c < -Math.cos(3 * Math.PI / 180)) { // straight on: both stop on the line square to the wall at the shared point
       const r = (A.t + B.t) * 2;
-      for (const x of [a, b]) x.it.cuts.push(cutAway(p, add(p, left(x.d)), sub(p, x.d), p, r));
+      // one line for both, half way between their directions, each reaching just as far as that line asks. (Each used to stop square to its own direction: a curve that
+      // starts a twentieth of a degree off the wall it runs on from left a slit a hundredth of an inch wide, open at the face, half the wall deep.)
+      const m = norm(sub(a.d, b.d)), far = Math.max(A.t, B.t) / 2 * Math.abs(cross(m, a.d)) / Math.max(0.5, Math.abs(dot(m, a.d)));
+      if (far > 1e-9) for (const x of [a, b]) x.it.ext[x.e] = Math.max(x.it.ext[x.e], far + 1e-3);
+      for (const x of [a, b]) x.it.cuts.push(cutAway(p, add(p, left(m)), sub(p, x.d), p, r));
       A.ends[a.e] = { kind: 'I', with: [B.id] }; B.ends[b.e] = { kind: 'I', with: [A.id] };
       // seal: a sliver across the joint, so an outline made of the pieces (the floor's) closes there (wound like the walls' rings)
       const k = mul(left(a.d), Math.min(A.t, B.t) / 2), l = mul(a.d, 0.005);

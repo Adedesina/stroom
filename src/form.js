@@ -8,21 +8,23 @@
 //          middle, z above the floor. z0, z1, u0, u1: where a bar starts and stops, if it does not run all the way
 //   through  a solid only: the openings of the wall it stands on are cut through it as well
 //   round    a solid only: what goes past the end of the wall goes on round the corner, on the wall that joins there
+//   smooth   the surface runs through its outlines in one bend (curvature continuous) instead of straight from each to the next. An outline with
+//            sharp: true breaks it: an edge stays there
 //   fill   'glass', 'none' (a hole) or 'solid': a body that stands on a face of the wall, side 1 or -1. Then d is how far out from that face
 // The first face is the one on the left, walking along the wall from its start.
 import { outline, facets, riseOf, shaped, widthIn, asShape } from './profile.js';
 import { loft, solidOf, cutBlock, split, mapped, clipMesh, plate, boxIn, areaOf, inset } from './loft.js';
 import { minus, joined, trimmed, READY } from './csg.js';
-import { CELL_IN, difference, intersect, ringArea } from './walls.js';
+import { CELL_IN, arcStep, difference, intersect, ringArea } from './walls.js';
 
 export const JOINS = READY;      // solids can be joined and cut (csg.js)
 export const isSolid = (o) => o?.fill === 'solid';
-export const EXTRA = ['deep', 'outs', 'frame', 'side', 'through', 'round'];      // what an opening may have besides size, shape and fill
+export const EXTRA = ['deep', 'outs', 'frame', 'side', 'through', 'round', 'smooth'];      // what an opening may have besides size, shape and fill
 export const glassAt = (o, T) => Math.max(0, Math.min(T, o.deep ?? T / 2));
 export const formed = (o) => isSolid(o) || !!o.outs?.length;
 const memo = new Map();
 export const kept = (key, make) => { let v = memo.get(key); if (v === undefined) { v = make(); if (memo.size > 600) for (const k of [...memo.keys()].slice(0, 200)) memo.delete(k); memo.set(key, v); } return v; };      // equal bays share one shape
-const recipe = (o, T) => JSON.stringify([o.width, o.sill, o.head, o.shape, o.outs, o.deep, o.fill, o.lift, T]);
+const recipe = (o, T) => JSON.stringify([o.width, o.sill, o.head, o.shape, o.outs, o.deep, o.fill, o.lift, !!o.smooth, T]);
 
 // One of the other outlines, as corners measured from the opening's own start
 export function endOutline(o, e) {
@@ -33,12 +35,13 @@ export function endOutline(o, e) {
 }
 // An outline in inches from the opening's start, as an end of it
 export function asEnd(o, v) { const q = asShape(v), W = widthIn(o), r = (n) => Math.round(n * 1e6) / 1e6; return { l: r(-q.du), r: r(q.du + q.width * CELL_IN - W), b: r((o.sill ?? 0) - q.sill), t: r(q.head - o.head), shape: q.shape }; }
-export const sections = (o, T) => [{ id: 'own', d: isSolid(o) ? 0 : glassAt(o, T), v: outline(o) }, ...(o.outs || []).map((e) => ({ id: e.id, d: e.d, v: endOutline(o, e) }))];
+export const sections = (o, T) => [{ id: 'own', d: isSolid(o) ? 0 : glassAt(o, T), v: outline(o) }, ...(o.outs || []).map((e) => ({ id: e.id, d: e.d, sharp: !!e.sharp, v: endOutline(o, e) }))];
 
 // The shape between all its outlines: { L, lo, hi, z0, z1 } with the box it takes up within the wall, or { say }
 export function formOf(o, T) {
   return kept(`f${recipe(o, T)}`, () => {
-    const L = loft(sections(o, T)); if (L.say) return L; if (isSolid(o) && L.list.length < 2) return { say: 'a solid needs an outline at its outer end' };
+    if ((o.outs || []).some((e) => e.shape === undefined && (o.width * CELL_IN + e.l + e.r <= 0.05 || o.head + e.t - (o.sill ?? 0) + e.b <= 0.05))) return { say: 'an outline is pulled in past its own other side' };
+    const L = loft(sections(o, T), 0.05, !!o.smooth); if (L.say) return L; if (isSolid(o) && L.list.length < 2) return { say: 'a solid needs an outline at its outer end' };
     const B = (isSolid(o) ? L.list : L.rings(0, T)).map((s) => boxIn(s.p)); return { L, lo: Math.min(...B.map((b) => b[0])), z0: Math.min(...B.map((b) => b[1])), hi: Math.max(...B.map((b) => b[2])), z1: Math.max(...B.map((b) => b[3])) };
   });
 }
@@ -91,10 +94,10 @@ export function paneOf(o, T, H, more = []) { return kept(`g${recipe(o, T)}|${H}|
 const place = (F, s0, off) => ([u, d, z]) => { const f = F.at(s0 + u / CELL_IN), k = off(d) / CELL_IN; return [f.p[0] + f.n[0] * k, f.p[1] + f.n[1] * k, z]; };
 export const inWall = (F, o, T) => place(F, o.s0 ?? o.s, (d) => T / 2 - d);
 export const onFace = (F, o, T) => place(F, o.s0 ?? o.s, (d) => (o.side === -1 ? -1 : 1) * (T / 2 + d));
-// where a curved wall bends, in inches from the opening's start: 2 degrees at a time
+// where a curved wall bends, in inches from the opening's start: 2 degrees at a time or less (walls.js, arcStep)
 export function bends(F, o, a, b) {
   const s0 = o.s0 ?? o.s; if (F.S) return [...F.S].map((s) => (s - s0) * CELL_IN).filter((u) => u > a && u < b); if (!F.arc) return [];
-  const step = Math.min(24, F.arc.R * CELL_IN * 0.035), n = Math.ceil((b - a) / step); return Array.from({ length: n - 1 }, (_, i) => Math.round((a + ((b - a) * (i + 1)) / n) * 1e6) / 1e6);
+  const step = Math.min(24, F.arc.R * CELL_IN * Math.min(0.035, arcStep(F.arc.R))), n = Math.ceil((b - a) / step); return Array.from({ length: n - 1 }, (_, i) => Math.round((a + ((b - a) * (i + 1)) / n) * 1e6) / 1e6);
 }
 // the outline of a mesh at a height, as rings of [x, y]
 export const sliceAt = (m, z) => (clipMesh(m, 2, z, 1, false).loops || []).map((l) => l.map(([x, y]) => [x, y]));

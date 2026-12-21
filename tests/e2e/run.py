@@ -2791,6 +2791,68 @@ def ge10(app):
     return ready is False and a['ok'] and a['closed'] and same and n == 0 and 'joined or cut' in r and back is True, f'loaded {ready}, a plain solid is made {a["ok"]}, refused: "{r}", nothing changed {same}, undo {n == 0}; loaded again after {back}', shot
 
 
+BUILT = """(async () => { const B = await import('/src/built.js'), L = await import('/src/loft.js'), b = B.builtLevel(__rg.A.geo, __rg.state.clearH), E = b.list.flatMap(p => { const m = p.mesh, q = B.edgesOf(m); return q.list.map(e => ({ cls: e.cls, turn: e.turn, a: m.v[e.a], b: m.v[e.b] })); }), D = (e) => Math.hypot(...e.a.map((x, i) => x - e.b[i]));
+  return { say: b.say, vol: b.vol, closed: b.list.every(p => L.closed(p.mesh)), hard: E.filter(e => e.cls === 'sharp').reduce((a, e) => a + D(e), 0), up: E.filter(e => e.cls === 'sharp' && D(e) > 20 && Math.hypot(e.a[0] - e.b[0], e.a[1] - e.b[1]) < .01).map(e => [e.a[0], e.a[1]]) }; })()"""
+SECT = """async ([y, dir]) => { const B = await import('/src/built.js'), W = await import('/src/walls.js'), v = { o: [0, y, 0], r: [dir, 0, 0], u: [0, 0, 1], d: [0, -dir, 0] }, q = B.project(B.partsOf(__rg.A, { clearIn: __rg.state.clearH, furn: false }).filter(p => p.mat === 'wall'), v, {}); return { say: q.say || null, area: q.cut.reduce((a, c) => a + c.rings.reduce((s, r) => s + W.ringArea(r), 0), 0), lines: q.lines.length }; }"""
+
+
+@test('GE11', 'A surface that runs smoothly through its outlines, and an edge where one is wanted', 'With "Smooth between" the edges at the outlines are gone and the piece stays closed; "Sharp edge here" brings back one of them only; undo, redo, 40 quick undos and redos, saving and opening again are exact')
+def ge11(app):
+    app.reset(thick(12), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 40, 60), evat(app, 50, 150)); press(app, f"face:{wins(app)[0]['outs'][0]['id']}")
+    for i, (d, b, l) in enumerate((('6"', '-10"', '4"'), ('16"', '-24"', '14"'), ('30"', '-32"', '32"'))):
+        if i: press(app, 'face:own'); press(app, 'more')
+        otype(app, 'd', d); otype(app, 'b', b); otype(app, 'l', l); otype(app, 'r', l)
+    a = app.ev(BUILT); press(app, 'face:own'); press(app, 'smooth'); b = app.ev(BUILT); t1 = whole(app); press(app, f"face:{wins(app)[0]['outs'][1]['id']}"); press(app, 'sharp'); c = app.ev(BUILT); t2 = whole(app); shot = app.shot('GE11_smooth')
+    app.key('Escape'); app.key('Meta+z'); back = whole(app) == t1; app.key('Meta+Shift+z'); again = whole(app) == t2
+    for k in ['Meta+z'] * 40 + ['Meta+Shift+z'] * 40: app.p.keyboard.press(k)
+    app.p.wait_for_timeout(300); quick = whole(app) == t2 and abs(app.ev(BUILT)['vol'] - c['vol']) < 1e-6; app.p.wait_for_timeout(1200); app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A'); app.p.wait_for_timeout(600); same = whole(app) == t2 and abs(app.ev(BUILT)['vol'] - c['vol']) < 1e-6
+    ok = all(q['closed'] and not q['say'] for q in (a, b, c)) and b['hard'] < c['hard'] - 40 and c['hard'] < a['hard'] - 40 and back and again and quick and same
+    return ok, f"real edges, in: straight {a['hard']:.0f}, smooth {b['hard']:.0f}, one kept {c['hard']:.0f}; closed {[q['closed'] for q in (a, b, c)]}; undo {back}, redo {again}, 40 quick ones {quick}, opened again {same}", shot
+
+
+@test('GE12', 'A solid follows a rounded corner, also when the corner is changed later', 'A ledge runs along a wall, round the curve and along the next wall: closed, volume as by hand; the radius is then typed larger and the ledge is again as by hand; undo is exact')
+def ge12(app):
+    app.reset([*rounded_room(R=8), {'t': 'addWin', 'id': 'q', 'wall': 'S', 's': -20, 'width': 60, 'sill': 100, 'head': 130, 'glaze': 'curved', 'fill': 'solid', 'side': 1, 'round': True, 'outs': [{'id': 'e', 'd': 18, 'l': 0, 'r': 0, 't': 0, 'b': 0}]}], scale=6, ox=300, oy=200); high(app)
+    def hand(R):      # the piece starts s from the start of the wall and is as long, on the face, as its width: straight, curve, straight. Which side: whichever the two agree on
+        o = wins(app)[0]; h, D = o['head'] - o['sill'], o['outs'][0]['d']; L = app.ev("(async () => { const F = (await import('/src/openings.js')).frame(__rg.state.walls.S); return F.L; })()"); T = app.ev('__rg.A.geo.walls.get("S").t') * 6; W = o['width'] * 6
+        at_start = app.ev('__rg.state.walls.S.x1') > app.ev('__rg.state.walls.S.x2'); first = (o['s'] + o['width']) * 6 if at_start else (L - o['s']) * 6
+        out = []
+        for sg in (1, -1):
+            f = R * 6 + sg * T / 2; quarter = f * math.pi / 2; rest = W - first - R * 6 * math.pi / 2; out.append(((first + rest) * D + abs((f + sg * D) ** 2 - f ** 2) * math.pi / 4) * h)
+        return out
+    FAR = "(async () => { const W = await import('/src/walls.js'), w = __rg.state.walls.C, A = W.arcInfo(w), v = __rg.A.solids[0].body.v, S = __rg.state.walls.S; let d = 0; for (const p of v) { const x = p[0] / 6 - A.ctr[0], y = p[1] / 6 - A.ctr[1]; if (x > 0 && y > 0) d = Math.max(d, Math.hypot(x, y) * 6); } return [d - A.R * 6 - __rg.A.geo.walls.get('C').t * 3, Math.min(...v.map(p => p[0]))]; })()"
+    a = app.ev(BODY)[0]; ha = hand(8); fa = app.ev(FAR); t = whole(app); pick(app, 'C'); typed(app, '#wR', "7'"); moved = whole(app) != t; b = app.ev(BODY)[0]; hb = hand(14); fb = app.ev(FAR); m = app.ev(BUILT); say = toast_(app); shot = app.shot('GE12_round'); app.key('Meta+z'); back = whole(app) == t
+    good = [min(abs(q['vol'] - v) / v for v in h) for q, h in ((a, ha), (b, hb))]
+    ok = a['ok'] and b['ok'] and a['closed'] and b['closed'] and moved and back and m['closed'] and not m['say'] and max(good) < 1e-3 and abs(fa[0]) > 1 and abs(fa[0] - fb[0]) < .01 and abs(fa[1] - fb[1]) < .01
+    return ok, f"4 ft corner {a['vol']:.0f}, by hand {[round(v) for v in ha]}; 7 ft {b['vol']:.0f}, by hand {[round(v) for v in hb]}; off by {good}; changed {moved} {say!r}, undone {back}; the face it stands on, from the outer face of the curve, and its far end: {fa} {fb}; {a['why']} {b['why']}", shot
+
+
+@test('GE13', 'The section is the real cut, wherever the line is', 'A room with a window, a door and a ledge: the cut area at eight places is that worked out by hand, looking either way; no place fails')
+def ge13(app):
+    app.reset(thick(24), scale=6, ox=300, oy=200); W = app.state()['walls']; app.ev(f"(__rg.project.compartments['unit-1'].height = 240, __rg.recompute(), 0)"); elev(app); big(app); app.p.click('[data-sh=rect]'); evdrag(app, evat(app, 40, 40), evat(app, 60, 100)); w = wins(app)[0]; app.key('Escape'); app.p.click('#evX')
+    H = min(228, app.ev('__rg.state.clearH')); G = app.ev("(() => [...__rg.A.geo.walls.values()].map(g => { const R = g.rings.flat(), O = g.openings.flatMap(o => o.rings).flat(); return { h: g.w.height ?? 1e9, b: [...R, ...O].reduce((a, p) => [Math.min(a[0], p[0]), Math.min(a[1], p[1]), Math.max(a[2], p[0]), Math.max(a[3], p[1])], [1e9, 1e9, -1e9, -1e9]) }; }))()")
+    y0, y1 = min(g['b'][1] for g in G) * 6, max(g['b'][3] for g in G) * 6; x0, x1 = min(g['b'][0] for g in G) * 6, max(g['b'][2] for g in G) * 6; long = [g for g in G if (g['b'][2] - g['b'][0]) > (g['b'][3] - g['b'][1])]; side = [g for g in G if g not in long]; out = []; host = app.ev(f"(() => {{ const w = __rg.state.walls['{w['wall']}']; return w.y1 * 6; }})()"); TH = 24
+    def width(y):
+        for g in long:
+            if g['b'][1] * 6 < y < g['b'][3] * 6: return x1 - x0
+        return sum((g['b'][2] - g['b'][0]) * 6 for g in side if g['b'][1] * 6 < y < g['b'][3] * 6)
+    for k in (.004, .02, .2, .5, .8, .97, .985, .996):
+        y = y0 + (y1 - y0) * k; hole = w['width'] * 6 * (w['head'] - w['sill']) if abs(y - host) < TH / 2 else 0; want = width(y) * H - hole; q = [app.p.evaluate(SECT, [y, d]) for d in (1, -1)]; out.append((round(want), round(abs(q[0]['area'])), round(abs(q[1]['area'])), q[0]['say'], q[1]['say']))
+    app.p.click('#bSheet'); app.p.evaluate("document.querySelector('#stSecOn').checked = true; document.querySelector('#stSecOn').onchange({ target: { checked: true } })"); app.p.wait_for_timeout(300); shot = app.shot('GE13_section'); app.p.evaluate("document.querySelector('#stSecOn').onchange({ target: { checked: false } })"); app.p.click('#bSheet')
+    ok = all(abs(a - b) <= 1 and abs(a - c) <= 1 and not d and not e for a, b, c, d, e in out) and len({a for a, *_ in out}) >= 3
+    return ok, f'by hand, looking up, looking down (square in): {[q[:3] for q in out]}; {[q[3] for q in out if q[3]]}', shot
+
+
+@test('GE14', 'A curve runs on into a straight wall without a slit or a line', 'A room with one rounded corner is one closed solid; upright edges only at its three real corners, inside and out; no flat piece of the curve is more than 0.05 in off it; the volume is that of the true curve')
+def ge14(app):
+    r = []
+    for R in (4, 8, 14, 20):
+        app.reset(rounded_room(R=R), scale=6, ox=300, oy=200); high(app); m = app.ev(BUILT); T = app.ev('__rg.A.geo.walls.get("S").t'); H = app.ev('__rg.state.clearH'); up = {(round(x), round(y)) for x, y in m['up']}
+        f = lambda e: (60 + 2 * e) * (40 + 2 * e) - (1 - math.pi / 4) * max(0, R + e) ** 2      # the outline, e outside the middle of the walls, in cells
+        want = (f(T / 2) - f(-T / 2)) * 36 * H; off = app.ev(f"(async () => {{ const W = await import('/src/walls.js'), w = __rg.state.walls.C, A = W.arcInfo(w), s = W.arcStep(A.R + {T} / 2); return (A.R + {T} / 2) * 6 * (1 - Math.cos(s / 2)); }})()"); r.append((R, m['closed'], m['say'], len(up), round(m['vol'] / want - 1, 6), round(off, 3)))
+    return all(q[1] and not q[2] and q[3] == 6 and abs(q[4]) < 6e-4 and q[5] < .05 for q in r), f'radius in cells, closed, not joined, upright edges, volume off by, flat pieces off the curve in inches: {r}', app.shot('GE14_joint')
+
+
 @test('GE05', 'Drawn clockwise, and a flare in a curved wall', 'An outline drawn clockwise is taken as it is; a flare in a curved wall is one closed piece without slivers, and its volume is that of the wall less the cut')
 def ge05(app):
     app.reset(thick(), scale=6, ox=300, oy=200); high(app); elev(app); big(app); app.p.click('[data-fi=solid]'); app.p.click('[data-sh=free]')
