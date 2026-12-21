@@ -30,6 +30,11 @@
 - Columns drawn beside a wall, or half in it, now count as being in an opening's way. Before, only walls that ended in it did.
 - Openings can be glass, or just open.
 - Geometry now lists openings that overlap in one wall, and windows that run across another wall.
+- Fixed: undo now takes back a level's height, slab thickness and name. Before, it skipped them and removed your last drawing edit instead.
+- Fixed: a typed distance to the start or end of a wall was ignored without a word when the opening overlapped another. It now goes there, or says why it can't.
+- Fixed: a low wall on an open terrace (under 6 ft) no longer gets its own strip of roof.
+- Fixed: a glass wall on a higher level was drawn 8 ft high when another level was open. It now has its storey's height from everywhere.
+- Fixed: when the IFC window cannot be loaded, Stroom says so. Before, the button did nothing.
 - Fixed: long, gentle freehand curves were drawn up to 16 mm off. They are now within 0.4 mm.
 - Faster: the 3D edges of a large level are worked out up to six times as fast.
 - Not there yet: circles, custom shapes, frames and reveals, a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.

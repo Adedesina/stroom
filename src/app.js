@@ -172,7 +172,7 @@ const curOver = () => lv.activeLevel(project).over;
 // and by the rooms on level i that are open to below
 // and by tall openings: the floor stops at their glass (through.js)
 const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).flatMap((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || []), ...atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])] : []));
-const coverOf = (s, geo, fp) => { const g = lv.guardsOf(s); return g.size ? lv.footprint(geo, g) : fp; };
+const coverOf = (s, geo, fp) => { const g = lv.openAbove(s); return g.size ? lv.footprint(geo, g) : fp; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
 // ---------- levels ----------
@@ -184,7 +184,7 @@ function levelState(id) {
   const key = lvKey(id), st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(key);
   let s;
   if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last) s = c.s;
-  else { s = hist.stateAt(st); lvCache.set(key, { b: b.id, head: st.head, n: b.ops.length, last, s, A: null }); }
+  else { s = hist.stateAt(st); lvCache.set(key, { b: b.id, head: st.head, n: b.ops.length, last, s }); }
   if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site }; }
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
@@ -193,14 +193,14 @@ function levelState(id) {
 }
 // the solved geometry of a level that is not being edited (cached with its state)
 function levelGeo(id, lifts = []) {
-  levelState(id); const c = lvCache.get(lvKey(id)), k = lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : '';
-  if (c.A && c.liftKey !== k) c.A = null;      // a lift that moved on another level cuts its doors here again
-  if (!c.A) c.cut = null; c.liftKey = k; return (c.A ||= analyze(c.s, { lifts }));
+  // by the height its walls have and by the lifts that cut doors here: linked levels can differ in both
+  const clearH = levelState(id).clearH, c = lvCache.get(lvKey(id)), k = clearH + (lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : ''), m = (c.by ||= new Map());
+  if (!m.has(k)) { if (m.size > 7) m.delete(m.keys().next().value); m.set(k, { A: analyze({ ...c.s, clearH }, { lifts }), cut: new Map() }); } return m.get(k);
 }
 // the same with what comes up from the levels below cut out of its walls (through.js). The last few are kept, so pointing to and fro is quick
 function levelCut(id, lifts, through) {
-  const A = levelGeo(id, lifts); if (!through.length) return A;
-  const c = lvCache.get(lvKey(id)), k = JSON.stringify(through), m = (c.cut ||= new Map()); if (!m.has(k)) { if (m.size > 5) m.delete(m.keys().next().value); m.set(k, A.through(through)); } return m.get(k);
+  const { A, cut: m } = levelGeo(id, lifts); if (!through.length) return A;
+  const k = JSON.stringify(through); if (!m.has(k)) { if (m.size > 5) m.delete(m.keys().next().value); m.set(k, A.through(through)); } return m.get(k);
 }
 const withStates = (levels, sx = state) => levels.map((l) => ({ id: l.id, name: l.name, elev: l.elev, clear: l.height - l.over, state: l.id === project.activeLevel ? sx : levelState(l.id) }));
 let stack = null;
@@ -277,15 +277,17 @@ function twinNote(l) {
   const n = lv.twinsOf(project, l.id).length; if (n < 2) return '';
   return `<p class="note">The same floor on ${n} levels: an edit here changes all ${n}.</p><div class="row">${btn('lvOwn', 'Make this level its own', 'It keeps a copy; the others stay linked')}</div>`;
 }
+// one step in the open level's history, so undo takes back this and not the drawing edit before it
+function changeLevel(change, label) { const op = lv.levelStep(project, change, label); if (op) commit(op); return op; }
 function wireLevelPanel() {
   $('repN').onchange = () => { ui.repN = Math.max(1, Math.min(60, Math.round(+$('repN').value) || 1)); $('repN').value = ui.repN; };
   $('repN').onkeydown = (e) => e.stopPropagation(); $('repL').onchange = () => { ui.repSep = !$('repL').value; };
   $('repGo').onclick = () => { const n = Math.max(1, Math.min(60, Math.round(+$('repN').value) || 1)), linked = !!$('repL').value, l = lv.activeLevel(project); if (!Object.keys(state.walls).length) return toast('Draw this floor first'); lv.repeatLevel(project, l.id, n, linked); recompute(); renderLevels(); toast(`${l.name} repeated ${n} time${n > 1 ? 's' : ''}${linked ? ': edit one and all of them change' : ', each its own'}`); };
   if ($('lvOwn')) $('lvOwn').onclick = () => { const l = lv.activeLevel(project); lv.unlinkLevel(project, l.id); lvCache.clear(); recompute(); renderLevels(); toast(`${l.name} is now its own floor`); };
   const l = lv.activeLevel(project);
-  num2($('lvName'), (v) => { lv.renameLevel(project, l.id, v); hist.save(project); renderLevels(); renderPanel(); });
-  num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_H || i > lv.MAX_H) return toast(`Type a height between ${lv.MIN_H / 12} and ${lv.MAX_H / 12} ft, like 10' or 9'6`); lv.setLevelHeight(project, l.id, i); recompute({ keepForks: true }); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
-  const slab = (ids, i) => { const L_ = lv.levelList(project), tight = L_.find((x, k) => x.height - (ids.includes(L_[k + 1]?.id || x.id) ? i : x.over) < 72); if (tight) return toast(`${fmtIn(i)} leaves under 6 ft of wall on ${tight.name}`); lv.setLevelSlab(project, ids, i); recompute({ keepForks: true }); renderLevels(); toast(ids.length > 1 ? `Slabs ${fmtIn(i)} thick on every level` : `${l.name}: slab ${fmtIn(i)} thick`); };
+  num2($('lvName'), (v) => { if (changeLevel(() => lv.renameLevel(project, l.id, v), 'Renamed a level')) renderLevels(); });
+  num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_H || i > lv.MAX_H) return toast(`Type a height between ${lv.MIN_H / 12} and ${lv.MAX_H / 12} ft, like 10' or 9'6`); changeLevel(() => lv.setLevelHeight(project, l.id, i), `${l.name}: ${ftIn(Math.round(i))} floor to floor`); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
+  const slab = (ids, i) => { const L_ = lv.levelList(project), tight = L_.find((x, k) => x.height - (ids.includes(L_[k + 1]?.id || x.id) ? i : x.over) < 72); if (tight) return toast(`${fmtIn(i)} leaves under 6 ft of wall on ${tight.name}`); changeLevel(() => lv.setLevelSlab(project, ids, i), ids.length > 1 ? `Slabs ${fmtIn(i)} thick` : `${l.name}: slab ${fmtIn(i)} thick`); renderLevels(); toast(ids.length > 1 ? `Slabs ${fmtIn(i)} thick on every level` : `${l.name}: slab ${fmtIn(i)} thick`); };
   num2($('lvS'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_SLAB || i > lv.MAX_SLAB) return toast('Type a slab thickness between 2 in and 10 ft, like 8" or 19.75"'); slab([l.id], i); });
   if ($('lvSAll')) $('lvSAll').onclick = () => slab(lv.levelList(project).map((x) => x.id), l.slab);
   $('lvUp').onclick = addLevelAbove;
@@ -1600,8 +1602,11 @@ function rotateSelected(dir = 1) {
   run(rotateOp(state, ids, dir > 0 ? -90 : 90), false);
 }
 
-function doUndo() { if (asking) { leaveIt(); return; } hist.undo(L()); preview = null; recompute(); }
-function doRedo() { if (hist.redo(L())) { preview = null; recompute(); } else toast('Nothing to redo'); }
+function doUndo() { if (asking) { leaveIt(); return; } const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set'); }
+function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo'); }
+// the newest step, when that is where we stand; and a level's height, slab or name put back or done again with its step
+const tipOf = () => { const b = hist.branch(L()); return L().head === b.ops.length ? b.ops[b.ops.length - 1] : null; };
+function settle(op, to, from) { preview = null; const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : 0; recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
 function setTool(t) {
   disarm(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
@@ -1934,11 +1939,13 @@ function openExtra(id, kind) {
 function stretchOf(o) { const r = stretchesOf(state, o.wall, o.id).find(([a, b]) => o.s >= a - 1e-6 && o.s + o.width <= b + 1e-6); return r || null; }
 function wireOpenExtra(id, kind) {
   const o = kind === 'door' ? state.doors[id] : state.wins[id], fc = stretchOf(o), t = kind === 'door' ? 'setDoor' : 'setWin';
-  const put = (sNew) => { const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || !fc || Math.abs(pl.a - fc[0]) > 1e-3) return toast('That distance doesn’t fit on this wall');
+  const put = (sNew) => { if (!fc) return loose(sNew); const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || !fc || Math.abs(pl.a - fc[0]) > 1e-3) return toast('That distance doesn’t fit on this wall');
     const off = Math.abs(pl.s - sNew) > 1e-3; commit({ t, id, set: { s: Math.round(pl.s * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` });
     if (off) toast(`As close as it fits: ${fmtIn((pl.s - pl.a) * CELL_IN)} from the start, ${fmtIn((pl.b - pl.s - o.width) * CELL_IN)} from the end`); };
-  num2($('oA'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[0] + i / CELL_IN); });
-  num2($('oB'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[1] - o.width - i / CELL_IN); });
+  // it overlaps another opening, so it has no clear stretch of its own: the two distances are from the wall's ends, and it goes where it is told
+  const end = frame(state.walls[o.wall]).L, loose = (sNew) => { if (sNew < -1e-6 || sNew + o.width > end + 1e-6) return toast('That distance doesn’t fit on this wall'); commit({ t, id, set: { s: Math.round(sNew * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` }); if (!stretchOf(state.wins[id] || state.doors[id] || o)) toast('It still overlaps another opening'); };
+  num2($('oA'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[0] : 0) + i / CELL_IN); });
+  num2($('oB'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[1] : end) - o.width - i / CELL_IN); });
   if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });
   if ($('oHide')) $('oHide').onclick = () => toggleFlag('hide');
   wireCommon();
@@ -2194,7 +2201,8 @@ function exportProject() {
 $('bExport').onclick = exportProject;
 // IFC (ifc.js): loaded only when asked for. The window shows what goes, what is simplified and what stays, and saves nothing until told to.
 $('bIfc').onclick = async () => {
-  const [{ openIFC }, { ifcPlan, projectKey }] = await Promise.all([import('./ifcdialog.js'), import('./ifc.js')]), lev = stack.levels[stack.cur], b = hist.branch(L()), below = stack.cur > 0 ? Object.values(levelState(stack.levels[stack.cur - 1].id).walls) : [];
+  let got; try { got = await Promise.all([import('./ifcdialog.js'), import('./ifc.js')]); } catch (e) { return toast('The IFC export could not be loaded. Check the connection and press it again'); }
+  const [{ openIFC }, { ifcPlan, projectKey }] = got, lev = stack.levels[stack.cur], b = hist.branch(L()), below = stack.cur > 0 ? Object.values(levelState(stack.levels[stack.cur - 1].id).walls) : [];
   const st = state, an = A, rings = stack.slabs[stack.cur] || [], uid = projectKey(project), notes = [];
   if (L().head < b.ops.length) notes.push('You are looking at an earlier step. The file holds that step, not the newest one.');
   if (an.counts.geometry) notes.push(an.counts.geometry === 1 ? 'This level has 1 geometry issue (see the panel). It goes into the file as drawn.' : `This level has ${an.counts.geometry} geometry issues (see the panel). They go into the file as drawn.`);

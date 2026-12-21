@@ -2610,6 +2610,54 @@ def el18(app):
     return len(W) == 3 and not any(off), f'{len(W)} walls; one end off the other, cells: {off}', app.shot('EL18_square')
 
 
+# ---------- RP: faults the photographed bay turned up (2026-12-21) ----------
+def typed(app, q, v): app.p.fill(q, v); app.p.press(q, 'Enter'); app.p.wait_for_timeout(200)
+HTS = '__rg.stack.levels.map(l => [l.name, l.height, l.slab])'
+
+
+@test('RP01', 'Undo takes back a storey height, a slab and a level name', 'Each is one step: undo goes back over them one at a time, the walls drawn before stay, redo brings them back; a copied level takes none of those steps with it')
+def rp01(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); app.p.click('#lvAdd'); app.p.wait_for_timeout(200); app.p.click('[data-level="unit-1"]'); app.p.wait_for_timeout(200); w0 = whole(app); h = [app.ev(HTS)]
+    for q, v in (('#lvH', "18'"), ('#lvS', "2'"), ('#lvName', 'Lobby'), ('#lvH', "20'")): typed(app, q, v); h.append(app.ev(HTS))
+    last = app.p.inner_text('#stepLabel'); back = []; [(app.key('Meta+z'), app.p.wait_for_timeout(200), back.append(app.ev(HTS))) for _ in range(4)]; same = whole(app) == w0; fwd = []
+    [(app.key('Meta+Shift+z'), app.p.wait_for_timeout(200), fwd.append(app.ev(HTS))) for _ in range(4)]
+    app.p.select_option('#repL', ''); app.p.click('#repGo'); app.p.wait_for_timeout(200); clean = app.ev('__rg.project.levelOrder.slice(1).every(id => !JSON.stringify(__rg.project.compartments[id].branches).includes("setLevel"))')
+    ok = back == h[3::-1] and fwd == h[1:] and same and clean and len({str(x) for x in h}) == 5
+    return ok, f'{h[-1][0]}; back {back == h[3::-1]}, forward {fwd == h[1:]}, drawing untouched {same}, copy clean {clean}; "{last}"', app.shot('RP01_levels')
+
+
+@test('RP02', 'A typed distance works when openings overlap', 'It goes where it was told, in both boxes; one past the end of the wall is refused with words')
+def rp02(app):
+    o = {'t': 'addWin', 'wall': 'w', 'width': 22, 'sill': 0, 'head': 132}
+    app.reset([*hall(), {**o, 'id': 'a', 's': 20}, {**o, 'id': 'b', 's': 34}], scale=4, ox=300, oy=250); app.click(52, 60); app.p.wait_for_timeout(200); sel = app.sel()
+    typed(app, '#oA', "30'"); s1 = app.state()['wins']['b']['s']; app.key('Meta+z'); app.p.wait_for_timeout(200); L = 30 / .1524
+    typed(app, '#oB', "10'"); s2 = app.state()['wins']['b']['s']; app.key('Meta+z'); app.p.wait_for_timeout(200); typed(app, '#oB', "300'"); say = app.p.inner_text('#toast'); s3 = app.state()['wins']['b']['s']
+    return 'b' in str(sel) and near(s1, 60) and near(s2, L - 20 - 22, 1e-4) and s3 == 34 and 'fit' in say, f'{sel}: 30 ft from the start -> {s1 / 2} ft; 10 ft from the end -> {(L - s2 - 22) / 2:.4f} ft; "{say}"', app.shot('RP02_distance')
+
+
+@test('RP03', 'A low wall on an open terrace holds no roof', 'The roof stays over the room; a wall of 6 ft or more keeps its cover')
+def rp03(app):
+    out = []
+    for h in (18, 71, 72, 120):
+        app.reset([*hall(), {'t': 'addWall', 'id': 'g', 'x1': 40, 'y1': 90, 'x2': 80, 'y2': 90, 'thick': 6, 'height': h}], scale=4, ox=300, oy=250); out.append(app.ev('__rg.stack.roof.length'))
+    return out == [1, 1, 2, 2], f'pieces of roof with a wall of 18, 71, 72, 120 in: {out}', app.shot('RP03_roof')
+
+
+@test('RP04', 'A glass wall on a higher level is as high as its storey, seen from any level', 'The same pieces whether that level is open or not, also after its height is changed from another level')
+def rp04(app):
+    GL = "async i => { const m = await import('/src/prisms.js'), k = __rg.stack, l = k.levels[i], geo = i === k.cur ? __rg.A.geo : l.geo; return m.wallPrisms(geo, false, l.height - l.over).filter(p => p.id === 'cg').map(p => [p.part, +p.y0.toFixed(3), +p.y1.toFixed(3)]).sort(); }"
+    app.reset(hall(), scale=4, ox=300, oy=250); app.p.click('#lvAdd'); app.p.wait_for_timeout(200); app.ev("(__rg.commit({ t: 'addWall', id: 'cg', x1: 0, y1: 80, x2: 60, y2: 80, thick: 6, kind: 'curtain' }), 0)"); typed(app, '#lvH', "16'"); a = app.ev(GL, 1)
+    app.p.click('[data-level="unit-1"]'); app.p.wait_for_timeout(300); b = app.ev(GL, 1); top = max(x[2] for x in a if x[0] == 'glass')
+    return a == b and top > 13, f'glass up to {top} ft open, {max(x[2] for x in b if x[0] == "glass")} ft from Level 1; {len(a)} pieces', app.shot('RP04_glass')
+
+
+@test('RP05', 'The IFC window says so when it cannot open', 'A file that will not load gives a message, and pressing again works once it does')
+def rp05(app):
+    app.reset(hall(), scale=4, ox=300, oy=250); app.p.route('**/src/ifcdialog.js*', lambda r: r.abort()); app.p.click('#bIfc'); app.p.wait_for_timeout(500); say = app.p.inner_text('#toast'); none = not app.p.query_selector('#ifcDlg')
+    app.p.unroute('**/src/ifcdialog.js*'); app.p.click('#bIfc'); app.p.wait_for_timeout(700); again = bool(app.p.query_selector('#ifcDlg'))
+    return none and 'could not be loaded' in say and again, f'"{say}"; opens after: {again}', app.shot('RP05_ifc')
+
+
 # ---------- CT: the catalog ----------
 PNGDIFF = """async ([id, rot, scale]) => {      // an empty plan with the card's picture laid on it, against the plan with the piece placed, at the same scale, pixel for pixel
   const { drawThumb, draw } = await import('/src/render.js'), { place } = await import('/src/catalog.js'), { pieceOf } = await import('/src/assets.js'), { analyze } = await import('/src/analyze.js'), { baseState, applyOp, OPEN_SITE } = await import('/src/model.js');
