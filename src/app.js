@@ -445,10 +445,10 @@ function paint() {
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118];
   if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();
   const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); tintBars(c.A); }
-// where an entrance stands now, and where the edit that is asked about would take it
+// where an entrance stands now, and where the edit that is asked about would take it; a cross on an opening it would take away
 function drawWent(list) {
   const g = cv.getContext('2d'), d = cv.width / cv.clientWidth, at = ([x, y]) => [view.ox + x * view.scale, view.oy + y * view.scale]; g.save(); g.setTransform(d, 0, 0, d, 0, 0); g.strokeStyle = g.fillStyle = '#c8402f'; g.lineWidth = 2;
-  for (const { from, to } of list) { const p = at(from), q = at(to), L = dist(p, q) || 1, u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], h = Math.min(9, L); g.setLineDash([4, 3]); g.beginPath(); g.arc(...p, 7, 0, 7); g.stroke(); g.setLineDash([]); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); g.beginPath(); g.moveTo(...q); g.lineTo(q[0] - u[0] * h - u[1] * 5, q[1] - u[1] * h + u[0] * 5); g.lineTo(q[0] - u[0] * h + u[1] * 5, q[1] - u[1] * h - u[0] * 5); g.fill(); }
+  for (const { from, to } of list) { const p = at(from); if (!to) { g.setLineDash([]); g.beginPath(); for (const k of [-1, 1]) { g.moveTo(p[0] - 7, p[1] - 7 * k); g.lineTo(p[0] + 7, p[1] + 7 * k); } g.stroke(); continue; } const q = at(to), L = dist(p, q) || 1, u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], h = Math.min(9, L); g.setLineDash([4, 3]); g.beginPath(); g.arc(...p, 7, 0, 7); g.stroke(); g.setLineDash([]); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); g.beginPath(); g.moveTo(...q); g.lineTo(q[0] - u[0] * h - u[1] * 5, q[1] - u[1] * h + u[0] * 5); g.lineTo(q[0] - u[0] * h + u[1] * 5, q[1] - u[1] * h - u[0] * 5); g.fill(); }
   g.restore();
 }
 
@@ -528,7 +528,7 @@ function keepTags(op) {
   }
   return fix.length ? { t: 'batch', ops: [op, ...fix], label: describeOp(op, names) } : op;
 }
-// Every edit comes through here. One that would take an entrance away, put it in another opening or move it along its wall, without saying so itself, is asked about first
+// Every edit comes through here. One that would take an entrance away, put it in another opening or move it along its wall, or take an ordinary opening away, without saying so itself, is asked about first
 // (rows.js, upset): until the answer nothing is in the plan, its history or the browser's storage. first: what has to happen just before it is kept.
 // True: it is in. False: it waits for the answer.
 let asking = null;
@@ -546,16 +546,17 @@ function put(op) {
 }
 function closeAsk() { if (!asking) return false; asking = null; ui.went = null; bar('ask'); return true; }
 const leaveIt = () => { if (closeAsk()) { preview = null; recompute({ keepForks: true }); elev?.refresh?.(); } };
-function ask(op, { lost, moved, slid }, after, first) {
+function ask(op, { lost, moved, slid, gone }, after, first) {
   const many = (n) => (n > 1 ? `${n} entrances` : 'an entrance'), far = moved.map((m) => fmtIn(m.by * CELL_IN)), it = (n, a, b) => (n > 1 ? b : a), out = [];
   if (lost.length) out.push(`take away ${many(lost.length)}: ${lost.every((o) => after.walls[o.wall]) ? `no room is left where ${it(lost.length, 'it stands', 'they stand')}` : `the wall ${it(lost.length, 'it is', 'they are')} in would go`}`);
   if (moved.length) out.push(`put ${many(moved.length)} in another opening, ${[...new Set(far)].join(' and ')} along the wall`);
   if (slid.length) out.push(`move ${many(slid.length)} ${[...new Set(slid.map((m) => fmtIn(m.by * CELL_IN)))].join(' and ')} along the wall`);
+  if (gone.length) out.push(`take away ${gone.length > 1 ? `${gone.length} openings` : 'an opening'}: ${gone.every((o) => after.walls[o.wall]) ? `the spaces between the columns no longer have a place for ${it(gone.length, 'it', 'them')}` : `the wall ${it(gone.length, 'it is', 'they are')} in would go`}`);
   const kept = slid.length && !lost.length && !moved.length ? keepPlaces(state, after, slid) : null, stuck = slid.length && !kept && !lost.length && !moved.length ? ` There is no room for ${it(slid.length, 'it', 'them')} to stay.` : '';
   const a = asking = { spot: spot(), show: () => previewOp(op) };
   bar('ask', `<span>This would ${out.join(', and ')}.${stuck} Nothing has changed yet.</span><button>Leave it as it was</button><button>Do it anyway</button>${kept ? `<button>Do it, but keep ${it(slid.length, 'the entrance where it stands', 'the entrances where they stand')}</button>` : ''}`, [leaveIt, () => go(op), () => go({ t: 'batch', ops: [op, ...kept], label: describeOp(op, names) })]);
   const go = (q) => { if (asking !== a || !stay(a)) return leaveIt(); closeAsk(); first?.(); put(q); elev?.refresh?.(); };
-  ui.went = slid.map((m) => ({ from: m.from, to: m.to }));
+  ui.went = [...slid.map((m) => ({ from: m.from, to: m.to })), ...gone.map((o) => ({ from: frame(state.walls[o.wall]).at(o.s + o.width / 2).p }))];
   a.show();
 }
 window.addEventListener('keydown', (e) => { if (asking && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); leaveIt(); } }, true);

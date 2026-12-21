@@ -1,0 +1,192 @@
+{
+ "edit": "column",
+ "name": "uneven",
+ "how": "other",
+ "answer": "move",
+ "before": {
+  "openings": [
+   {
+    "id": "rluwpb2-0",
+    "mid_in": 65.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-1",
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-2",
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-4",
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "rluwpb2-5",
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rluwpb2-4": {
+    "mid_in": 645.0,
+    "cut": [
+     true
+    ],
+    "head": 86,
+    "swing": -1,
+    "width_in": 40.0
+   }
+  },
+  "cut": [
+   {
+    "rluwpb2-0": true,
+    "rluwpb2-1": true,
+    "rluwpb2-2": true,
+    "rluwpb2-4": true,
+    "rluwpb2-5": true
+   }
+  ],
+  "steps": [
+   [
+    11,
+    11
+   ]
+  ],
+  "walls": 8
+ },
+ "asked": [
+  "This would take away an opening: the spaces between the columns no longer have a place for it. Nothing has changed yet.",
+  "Leave it as it was",
+  "Do it anyway"
+ ],
+ "while_asked": {
+  "plan": true,
+  "document_and_history": true,
+  "stored": true,
+  "writes": 0,
+  "preview_left": true
+ },
+ "left": {
+  "Escape": {
+   "plan": true,
+   "document_and_history": true,
+   "stored": true,
+   "writes": 0,
+   "question_left": [],
+   "preview_left": false
+  },
+  "button": {
+   "plan": true,
+   "document_and_history": true,
+   "stored": true,
+   "writes": 0,
+   "question_left": [],
+   "preview_left": false
+  }
+ },
+ "answers": [
+  "Leave it as it was",
+  "Do it anyway"
+ ],
+ "column": {
+  "along_in": 65.0,
+  "end_to_wall_face_in": -4.0,
+  "face_to_opening_edge_in": -640.0
+ },
+ "after": {
+  "openings": [
+   {
+    "id": "rluwpb2-1",
+    "mid_in": 258.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-2",
+    "mid_in": 438.0,
+    "width_in": 84,
+    "door": null
+   },
+   {
+    "id": "rluwpb2-4",
+    "mid_in": 645.0,
+    "width_in": 84,
+    "door": {
+     "head": 86,
+     "swing": -1,
+     "width_in": 40.0
+    }
+   },
+   {
+    "id": "rluwpb2-5",
+    "mid_in": 880.0,
+    "width_in": 84,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rluwpb2-4": {
+    "mid_in": 645.0,
+    "cut": [
+     true
+    ],
+    "head": 86,
+    "swing": -1,
+    "width_in": 40.0
+   }
+  },
+  "cut": [
+   {
+    "rluwpb2-1": true,
+    "rluwpb2-2": true,
+    "rluwpb2-4": true,
+    "rluwpb2-5": true
+   }
+  ],
+  "steps": [
+   [
+    12,
+    12
+   ]
+  ],
+  "walls": 9
+ },
+ "writes_when_kept": 2,
+ "entrances_moved_in": {
+  "rluwpb2-4": 0.0
+ },
+ "next_edit": {
+  "id": "rluwpb2-4",
+  "swing": [
+   -1,
+   1
+  ],
+  "the_rest_same": true,
+  "asked": [],
+  "undone": true
+ },
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "ifc_window": {
+  "after-L1": "IN THE FILE\n9 solid wallsthickness, height and line\n4 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n4 windowsa plain pane: no frame\n9 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "before-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n5 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n5 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "errors": [],
+ "blocked": []
+}

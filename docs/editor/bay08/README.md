@@ -87,7 +87,7 @@ All on the final code.
 
 ## Limits
 
-- Ordinary windows and arches that move are not asked about.
+- Ordinary windows and arches that only move are not asked about. Those that would go are, since the follow-up.
 - An entrance that is lost or changes opening is asked about as in BAY-07, without the third button.
 - A single opening that is not in a row does not move by itself, so there is nothing to ask.
 - Checked on straight walls. Curved walls use the same measure but were not tried.
@@ -96,7 +96,7 @@ All on the final code.
 
 ## Next issue
 
-**A column can still remove ordinary openings without a question.** In the control on the wall at an angle, a partition in another space leaves too little room for two openings there. `r89k3fn-6` and `-7` go, and the wall has 6 openings, not 8. No entrance is touched, so nothing is asked. Old and new code do the same; undo brings them back.
+This section first said that a column can remove ordinary openings without a question. The owner chose to be asked. That is done: see [openings/README.md](openings/README.md).
 
 ## Raw data (`data/`)
 

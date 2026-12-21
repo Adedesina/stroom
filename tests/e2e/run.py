@@ -2280,9 +2280,9 @@ def el14(app):
     mids = lambda: [round(o['s'] + o['width'] / 2, 3) for o in sorted(wins(app), key=lambda o: o['s'])]
     clean = lambda ps: all(o['s'] >= x + 2.5 - 1e-6 or o['s'] + o['width'] <= x - 2.5 + 1e-6 for o in wins(app) for x in ps)
     app.p.hover('[data-k="1"]'); app.p.wait_for_timeout(250); quiet = len(wins(app)); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); say = app.p.inner_text('#evO'); want, w = by_hand(P); m0 = mids(); same = lambda a, b: len(a) == len(b) and all(abs(x - y) < .01 for x, y in zip(a, b)); ok0 = same(want, m0) and clean(P)
-    app.ev("(__rg.commit({ t: 'editWall', id: 'c1', set: { x1: 75.5, x2: 80.5 } }), 0)"); app.p.wait_for_timeout(250); P2 = [40, 78, 100, 115, 150, 175]; want2, _ = by_hand(P2); m1 = mids(); ok1 = same(want2, m1) and clean(P2) and m1 != m0
+    app.ev("(__rg.commit({ t: 'editWall', id: 'c1', set: { x1: 75.5, x2: 80.5 } }), 0)"); app.p.wait_for_timeout(250); asked = 'take away an opening' in app.p.inner_text('#ask span') and mids() == m0; app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(250); P2 = [40, 78, 100, 115, 150, 175]; want2, _ = by_hand(P2); m1 = mids(); ok1 = same(want2, m1) and clean(P2) and m1 != m0
     app.p.click('#evX'); app.key('Escape'); app.key('Meta+z'); app.p.wait_for_timeout(200); back = mids(); app.key('Meta+Shift+z'); app.p.wait_for_timeout(1200); again = mids(); app.p.reload(); app.p.wait_for_timeout(1500); kept = mids()
-    return quiet == 1 and ok0 and ok1 and 'left empty' in say and back == m0 and again == m1 and kept == m1, f'{len(m0)} arches, middles {m0}; by hand {want}; column moved: {m1}, by hand {want2}; undo {back == m0}, redo {again == m1}, reopened {kept == m1}', app.shot('EL14_between_columns')
+    return quiet == 1 and ok0 and asked and ok1 and 'left empty' in say and back == m0 and again == m1 and kept == m1, f'{len(m0)} arches, middles {m0}; by hand {want}; column moved: {m1}, by hand {want2}; undo {back == m0}, redo {again == m1}, reopened {kept == m1}', app.shot('EL14_between_columns')
 
 
 @test('EL15', 'A tall arch with glass where a floor passes', 'The floor stops at the glass, the wall line keeps it either side, and with no glass the floor runs on')
@@ -2303,7 +2303,7 @@ def el16(app):
         if app.sel() == [mine['id']]: break
     app.p.check('#evOnly'); app.p.fill('[data-f=width]', '2m'); app.p.press('[data-f=width]', 'Enter'); app.p.wait_for_timeout(200)
     odd = lambda: [round(o['s'] + o['width'] / 2, 2) for o in wins(app) if abs(o['width'] * .1524 - 2) < .001]; n = lambda: len(wins(app)); a0, n0 = odd(), n()
-    app.ev("(__rg.commit({ t: 'addWall', id: 'new', x1: 52.5, y1: 59.4, x2: 57.5, y2: 59.4, thick: 30, carry: false }), 0)"); app.p.wait_for_timeout(250); a1, n1 = odd(), n()
+    app.ev("(__rg.commit({ t: 'addWall', id: 'new', x1: 52.5, y1: 59.4, x2: 57.5, y2: 59.4, thick: 30, carry: false }), 0)"); app.p.wait_for_timeout(250); asked = 'take away an opening' in app.p.inner_text('#ask span') and n() == n0; app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(250); a1, n1 = odd(), n()
     app.ev("(__rg.commit({ t: 'delWall', id: 'new' }), 0)"); app.p.wait_for_timeout(250); a2, n2 = odd(), n()
     app.ev("(__rg.commit({ t: 'editWall', id: 'c1', set: { x1: 70.5, x2: 75.5 }, carry: false }), 0)"); app.p.wait_for_timeout(250); a3 = odd()
     # two changed ones, side by side: columns shift under both while a space further on is lost. Both keep their own
@@ -2311,7 +2311,7 @@ def el16(app):
       applyOp(s, { t: 'setWin', id: p.id, set: { head: 111 } }); applyOp(s, { t: 'setWin', id: q.id, set: { head: 122 } });
       const c = Object.values(s.walls).filter(x => /^c/.test(x.id)), ops = c.slice(0, 3).map(x => ({ t: 'editWall', id: x.id, set: { x1: x.x1 + w * .8, x2: x.x2 + w * .8 }, carry: false })); applyOp(s, { t: 'batch', ops });
       return [s.wins[p.id]?.head, s.wins[q.id]?.head, s.wins[p.id]?.s < s.wins[q.id]?.s]; })()''')
-    return a0 == a1 == a2 == a3 == [115.0] and n1 == n0 - 1 and n2 == n0 and two == [111, 122, True], f'the narrow one stands at {a0}, with a column more at {a1} ({n0} to {n1} arches), without it at {a2} ({n2}), and with a column moved at {a3}; two changed side by side: {two}', app.shot('EL16_keeps_its_own')
+    return asked and a0 == a1 == a2 == a3 == [115.0] and n1 == n0 - 1 and n2 == n0 and two == [111, 122, True], f'the narrow one stands at {a0}, with a column more at {a1} ({n0} to {n1} arches), without it at {a2} ({n2}), and with a column moved at {a3}; two changed side by side: {two}', app.shot('EL16_keeps_its_own')
 
 
 
@@ -2460,8 +2460,8 @@ def el27(app):
     app.p.click('#ask button >> nth=2'); app.p.wait_for_timeout(250); k = now(); stay = abs(k['s'] - e['s']) < 1e-5 and entr(app) == d0 and 't' in app.state()['walls']; valid = app.ev(f"__rg.A.doors.filter(d => d.inside && d.valid).length") == 1; t1 = whole(app)
     app.key('Meta+z'); app.p.wait_for_timeout(200); u = whole(app) == t0; app.key('Meta+Shift+z'); app.p.wait_for_timeout(200); r = whole(app) == t1; app.key('Meta+z'); app.p.wait_for_timeout(200)
     deep = do(wall('d', right + 2.4)); app.key('Escape'); app.p.wait_for_timeout(200)      # just over half an inch into the opening: it can't stay
-    miss = do(wall('m', right + 2.5, 59.4 + 2.5 + 2.6 + 3)); same2 = now()['s'] == e['s']; app.key('Meta+z'); app.p.wait_for_timeout(200); other = do(wall('o', 86, 59.4)); same3 = now()['s'] == e['s']
-    return got and same and len(q) == 4 and f"{math.floor(far / 12)}′" in q[0] and 'Nothing has changed yet' in q[0] and stay and valid and u and r and len(deep) == 3 and 'no room for it to stay' in deep[0] and miss == [] and same2 and other == [] and same3, f'{q}; stays {stay}, opens {valid}, undo {u}, redo {r}; half an inch deeper: {deep}; just off the wall: {miss}, in another space: {other}', shot
+    miss = do(wall('m', right + 2.5, 59.4 + 2.5 + 2.6 + 3)); same2 = now()['s'] == e['s']; app.key('Meta+z'); app.p.wait_for_timeout(200); other = do(wall('o', 86, 59.4)); app.p.click('#ask button >> nth=1') if other else None; app.p.wait_for_timeout(200); same3 = now()['s'] == e['s'] and entr(app) == d0      # it fills another space: an ordinary opening goes (EL29), the entrance does not move
+    return got and same and len(q) == 4 and f"{math.floor(far / 12)}′" in q[0] and 'Nothing has changed yet' in q[0] and stay and valid and u and r and len(deep) == 3 and 'no room for it to stay' in deep[0] and miss == [] and same2 and 'take away an opening' in other[0] and 'entrance' not in other[0] and same3, f'{q}; stays {stay}, opens {valid}, undo {u}, redo {r}; half an inch deeper: {deep}; just off the wall: {miss}, in another space: {other}', shot
 
 
 @test('EL28', 'Another number for a row with an entrance: how far it goes, and putting it back', 'The distance shows before the click, nothing is asked, and one click puts the entrance back where it stood')
@@ -2470,6 +2470,20 @@ def el28(app):
     app.p.hover('[data-n="5"]'); app.p.wait_for_timeout(350); tells = json.loads(app.ev("document.querySelector('#evC').dataset.moves")); shot = app.shot('EL28_moves'); tallness = lambda: app.ev("document.querySelector('#evC').clientHeight"); h0 = tallness(); before = app.ev('JSON.stringify(__rg.project)') == f0; app.p.click('[data-n="5"]'); app.p.wait_for_timeout(250); t1 = whole(app); far = abs(mid(now()) - mid(e)) * 6; say = app.p.inner_text('#evWent') if app.p.query_selector('#evWent') else ''; none = not app.p.query_selector('#ask'); room = tallness() >= h0 - 8      # the offer does not take the drawing's room
     app.p.click('#evStay'); app.p.wait_for_timeout(250); k = now(); stay = abs(mid(k) - mid(e)) < 1e-5 and k['door'] == e['door'] and len(wins(app)) == 5 and not app.p.query_selector('#evWent'); app.key('Meta+z'); app.p.wait_for_timeout(200); u = whole(app) == t1
     return got and before and none and room and len(tells) == 1 and tells[0][0] == e['id'] and tells[0][1] in say and far > 1 and stay and u, f'pointing says {tells}, it goes {far:.2f} in; "{say}"; put back {stay}; undo {u}; the drawing keeps its height {room}', shot
+
+
+@test('EL29', 'A column that would take ordinary openings away', 'Asked first, with a cross on each; left, nothing is written; a column that leaves as many, and what you delete or pick yourself, are not asked about')
+def el29(app):
+    with_piers(app, [30, 72, 100, 150]); app.p.click('[data-k="1"]'); app.p.wait_for_timeout(250); W = sorted(wins(app), key=lambda o: o['s']); app.p.click('#evX'); app.key('Escape'); doc = lambda: app.ev('JSON.stringify(__rg.project)'); t0, f0, mid = whole(app), doc(), lambda o: o['s'] + o['width'] / 2; row = W[0]['row']
+    ask = lambda: [b.inner_text() for b in app.p.query_selector_all('#ask span, #ask button')]
+    def do(op): app.ev(f'(__rg.commit({json.dumps(op)}), 0)'); app.p.wait_for_timeout(250); return ask()
+    def back(): app.key('Meta+z'); app.p.wait_for_timeout(200); return whole(app) == t0
+    pier = lambda m, w: {'t': 'addWall', 'id': 'n', 'x1': m - w / 2, 'y1': 59.4, 'x2': m + w / 2, 'y2': 59.4, 'thick': 30}
+    fill = pier(86, 20); q = do(fill); shot = app.shot('EL29_asked'); same = whole(app) == t0 and doc() == f0; app.key('Escape'); app.p.wait_for_timeout(200); l1 = doc() == f0 and ask() == []; do(fill); app.p.click('#ask button >> nth=0'); app.p.wait_for_timeout(200); l2 = doc() == f0
+    do(fill); app.p.click('#ask button >> nth=1'); app.p.wait_for_timeout(250); n1 = len(wins(app)); t1 = whole(app); u = back(); app.key('Meta+Shift+z'); app.p.wait_for_timeout(200); r = whole(app) == t1; u = back() and u
+    q2 = do({'t': 'delWall', 'id': 'c1'}); app.key('Escape'); app.p.wait_for_timeout(200); s2 = doc() == f0 or whole(app) == t0
+    quiet = [do({'t': 'delWin', 'id': W[1]['id']})]; b1 = back(); quiet.append(do({'t': 'delWall', 'id': 'w'})); b2 = back(); quiet.append(do({'t': 'delRow', 'id': row})); b3 = back(); quiet.append(do(pier(100, 5.5))); n4 = len(wins(app)); b4 = back()
+    return len(q) == 3 and 'take away an opening' in q[0] and 'Nothing has changed yet' in q[0] and same and l1 and l2 and n1 == len(W) - 1 and u and r and len(q2) == 3 and 'an opening' in q2[0] and s2 and quiet == [[]] * 4 and n4 == len(W) and all((b1, b2, b3, b4)), f'{q}; {len(W)} openings, done anyway {n1}, undo {u}, redo {r}; deleting a column: {q2[:1]}; not asked: opening, wall, row deleted, a column slightly thicker: {quiet}', shot
 
 
 @test('EL18', 'A wall typed at 270 degrees is exactly square', 'Both ends on the same line to the last digit, also when it starts on another wall')

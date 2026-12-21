@@ -1,7 +1,7 @@
 """BAY-08: an edit to something else that moves an entrance along its wall: what is said before, and what it does.
 Real mouse and keyboard only (user.py lint); reads only to compare. Counts every write of the project to the browser's storage. Works on copies in OUT.
   OUT=folder python tests/bench/bay08.py fixture                         test data, not a real building: offset, a wall at an angle, crossed by thin partitions, two openings in each space
-  OUT=folder python tests/bench/bay08.py column NAME WHERE ANSWER TAG    WHERE: touch (its face on the opening's edge), miss (the same, but 1 in short of the wall), off (another space). ANSWER: move or keep
+  OUT=folder python tests/bench/bay08.py column NAME WHERE ANSWER TAG    WHERE: touch (its face on the opening's edge), miss (the same, but 1 in short of the wall), off (another space), other (on the middle of the first ordinary opening). ANSWER: move or keep
   OUT=folder python tests/bench/bay08.py count NAME N ANSWER TAG         that many, evenly spaced; keep: then 'Put them back where they stood'
 On code from before there is no question, and ANSWER says nothing."""
 import json, sys
@@ -51,6 +51,7 @@ try:
         def edit():
             m = e['mid_in'] + e['width_in'] / 2 + thick / 2
             if how == 'off': O = before['openings']; m = min(((c['mid_in'] - a['mid_in'], (a['mid_in'] + c['mid_in']) / 2) for a, c in zip(O, O[1:]) if e not in (a, c)))[1]
+            if how == 'other': m = next(o for o in before['openings'] if not o['door'])['mid_in']
             face = wall()['thick'] / 12; p = at(m, face + 1 / 6 if how == 'miss' else 0)
             u.key('w'); pg.fill('#dkT', str(thick)); pg.press('#dkT', 'Enter'); near(u, p, 9 if how != 'miss' else 30)
             if how == 'miss': pg.keyboard.down('Alt')

@@ -1,0 +1,317 @@
+{
+ "edit": "column",
+ "name": "hotel-piers",
+ "how": "other",
+ "answer": "move",
+ "before": {
+  "openings": [
+   {
+    "id": "rzn5rx0-0",
+    "mid_in": 72.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-1",
+    "mid_in": 238.5,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-3",
+    "mid_in": 564.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-4",
+    "mid_in": 729.0,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-5",
+    "mid_in": 891.0,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-6",
+    "mid_in": 1056.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-7",
+    "mid_in": 1221.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "mid_in": 1383.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-9",
+    "mid_in": 1548.0,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rzn5rx0-4": {
+    "mid_in": 729.0,
+    "cut": [
+     true,
+     true
+    ],
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   },
+   "rzn5rx0-5": {
+    "mid_in": 891.0,
+    "cut": [
+     true,
+     true
+    ],
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   }
+  },
+  "cut": [
+   {
+    "rzn5rx0-0": true,
+    "rzn5rx0-1": true,
+    "rzn5rx0-3": true,
+    "rzn5rx0-4": true,
+    "rzn5rx0-5": true,
+    "rzn5rx0-6": true,
+    "rzn5rx0-7": true,
+    "rzn5rx0-8": true,
+    "rzn5rx0-9": true,
+    "rx1xfoz-0": true,
+    "rx1xfoz-1": true,
+    "rx1xfoz-2": true,
+    "rx1xfoz-3": true,
+    "rx1xfoz-4": true,
+    "rx1xfoz-5": true,
+    "rx1xfoz-6": true,
+    "rx1xfoz-7": true,
+    "rx1xfoz-8": true,
+    "rx1xfoz-9": true
+   },
+   {
+    "up:rzn5rx0-0:w3oiziq": true,
+    "up:rzn5rx0-1:w3oiziq": true,
+    "up:rzn5rx0-3:w3oiziq": true,
+    "up:rzn5rx0-4:w3oiziq": true,
+    "up:rzn5rx0-5:w3oiziq": true,
+    "up:rzn5rx0-6:w3oiziq": true,
+    "up:rzn5rx0-7:w3oiziq": true,
+    "up:rzn5rx0-8:w3oiziq": true,
+    "up:rzn5rx0-9:w3oiziq": true,
+    "up:rx1xfoz-0:ws9ua8a": true,
+    "up:rx1xfoz-1:ws9ua8a": true,
+    "up:rx1xfoz-2:ws9ua8a": true,
+    "up:rx1xfoz-3:ws9ua8a": true,
+    "up:rx1xfoz-4:ws9ua8a": true,
+    "up:rx1xfoz-5:ws9ua8a": true,
+    "up:rx1xfoz-6:ws9ua8a": true,
+    "up:rx1xfoz-7:ws9ua8a": true,
+    "up:rx1xfoz-8:ws9ua8a": true,
+    "up:rx1xfoz-9:ws9ua8a": true
+   }
+  ],
+  "steps": [
+   [
+    121,
+    121
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "walls": 49
+ },
+ "asked": [],
+ "column": {
+  "along_in": 72.0,
+  "end_to_wall_face_in": -6.0,
+  "face_to_opening_edge_in": -737.0
+ },
+ "after": {
+  "openings": [
+   {
+    "id": "rzn5rx0-1",
+    "mid_in": 238.5,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-3",
+    "mid_in": 564.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-4",
+    "mid_in": 729.0,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-5",
+    "mid_in": 891.0,
+    "width_in": 124.0,
+    "door": {
+     "head": 168,
+     "swing": 1,
+     "width_in": 96
+    }
+   },
+   {
+    "id": "rzn5rx0-6",
+    "mid_in": 1056.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-7",
+    "mid_in": 1221.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-8",
+    "mid_in": 1383.0,
+    "width_in": 124.0,
+    "door": null
+   },
+   {
+    "id": "rzn5rx0-9",
+    "mid_in": 1548.0,
+    "width_in": 124.0,
+    "door": null
+   }
+  ],
+  "doors": {
+   "rzn5rx0-4": {
+    "mid_in": 729.0,
+    "cut": [
+     true,
+     true
+    ],
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   },
+   "rzn5rx0-5": {
+    "mid_in": 891.0,
+    "cut": [
+     true,
+     true
+    ],
+    "head": 168,
+    "swing": 1,
+    "width_in": 96
+   }
+  },
+  "cut": [
+   {
+    "rzn5rx0-1": true,
+    "rzn5rx0-3": true,
+    "rzn5rx0-4": true,
+    "rzn5rx0-5": true,
+    "rzn5rx0-6": true,
+    "rzn5rx0-7": true,
+    "rzn5rx0-8": true,
+    "rzn5rx0-9": true,
+    "rx1xfoz-0": true,
+    "rx1xfoz-1": true,
+    "rx1xfoz-2": true,
+    "rx1xfoz-3": true,
+    "rx1xfoz-4": true,
+    "rx1xfoz-5": true,
+    "rx1xfoz-6": true,
+    "rx1xfoz-7": true,
+    "rx1xfoz-8": true,
+    "rx1xfoz-9": true
+   },
+   {
+    "up:rzn5rx0-1:w3oiziq": true,
+    "up:rzn5rx0-3:w3oiziq": true,
+    "up:rzn5rx0-4:w3oiziq": true,
+    "up:rzn5rx0-5:w3oiziq": true,
+    "up:rzn5rx0-6:w3oiziq": true,
+    "up:rzn5rx0-7:w3oiziq": true,
+    "up:rzn5rx0-8:w3oiziq": true,
+    "up:rzn5rx0-9:w3oiziq": true,
+    "up:rx1xfoz-0:ws9ua8a": true,
+    "up:rx1xfoz-1:ws9ua8a": true,
+    "up:rx1xfoz-2:ws9ua8a": true,
+    "up:rx1xfoz-3:ws9ua8a": true,
+    "up:rx1xfoz-4:ws9ua8a": true,
+    "up:rx1xfoz-5:ws9ua8a": true,
+    "up:rx1xfoz-6:ws9ua8a": true,
+    "up:rx1xfoz-7:ws9ua8a": true,
+    "up:rx1xfoz-8:ws9ua8a": true,
+    "up:rx1xfoz-9:ws9ua8a": true
+   }
+  ],
+  "steps": [
+   [
+    122,
+    122
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "walls": 50
+ },
+ "writes_when_kept": 6,
+ "entrances_moved_in": {
+  "rzn5rx0-4": 0.0,
+  "rzn5rx0-5": 0.0
+ },
+ "next_edit": {
+  "id": "rzn5rx0-4",
+  "swing": [
+   1,
+   -1
+  ],
+  "the_rest_same": true,
+  "asked": [],
+  "undone": true
+ },
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "ifc_window": {
+  "after-L1": "IN THE FILE\n50 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n18 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 door in an arch or windowsthe glass is in the file, the door in it is not yet\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n18 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n18 windowsa plain pane: no frame\n50 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "after-L2": "IN THE FILE\n53 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n18 windowsin a hole in its wall\n18 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n18 windowsa plain pane: no frame\n53 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "before-L1": "IN THE FILE\n49 solid wallsthickness, height and line\n12 doorsin a hole in its wall\n19 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n2 door in an arch or windowsthe glass is in the file, the door in it is not yet\n4 lift doorsits hole in the wall is in the file\n2 stairsnot supported yet. The opening above belongs to the next level\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n19 tall openingsthe part on this level. What goes on above the floor is in the file of the next level\n12 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n19 windowsa plain pane: no frame\n49 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "before-L2": "IN THE FILE\n53 solid wallsthickness, height and line\n10 doorsin a hole in its wall\n19 windowsin a hole in its wall\n19 opening from a level belowsthe part that comes up through this level's walls. The rest is in the file of Level 1\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n4 lift doorsits hole in the wall is in the file\n4 liftsnot supported yet\n14 roomsnames, uses and areas: not supported yet\n1 other levelone level per file for now\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n10 doorsa plain 1 3/4 in panel: no frame or handle. Pairs are one panel, marked as a double door\n19 windowsa plain pane: no frame\n53 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "errors": [],
+ "blocked": []
+}

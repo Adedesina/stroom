@@ -1,0 +1,227 @@
+{
+ "edit": "column",
+ "name": "offset",
+ "how": "off",
+ "answer": "move",
+ "before": {
+  "openings": [
+   {
+    "id": "r89k3fn-1",
+    "mid_in": 53.375,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-2",
+    "mid_in": 152.125,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-3",
+    "mid_in": 265.25,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "nba8r4q",
+    "mid_in": 382.75,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-4",
+    "mid_in": 511.25,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-5",
+    "mid_in": 640.75,
+    "width_in": 54,
+    "door": {
+     "head": 84,
+     "swing": 1,
+     "width_in": 36
+    }
+   },
+   {
+    "id": "r89k3fn-6",
+    "mid_in": 756.875,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-7",
+    "mid_in": 849.625,
+    "width_in": 54,
+    "door": null
+   }
+  ],
+  "doors": {
+   "r89k3fn-5": {
+    "mid_in": 640.75,
+    "cut": [
+     true
+    ],
+    "head": 84,
+    "swing": 1,
+    "width_in": 36
+   }
+  },
+  "cut": [
+   {
+    "nba8r4q": true,
+    "r89k3fn-1": true,
+    "r89k3fn-2": true,
+    "r89k3fn-3": true,
+    "r89k3fn-4": true,
+    "r89k3fn-5": true,
+    "r89k3fn-6": true,
+    "r89k3fn-7": true
+   }
+  ],
+  "steps": [
+   [
+    9,
+    9
+   ]
+  ],
+  "walls": 7
+ },
+ "asked": [
+  "This would take away 2 openings: the spaces between the columns no longer have a place for them. Nothing has changed yet.",
+  "Leave it as it was",
+  "Do it anyway"
+ ],
+ "while_asked": {
+  "plan": true,
+  "document_and_history": true,
+  "stored": true,
+  "writes": 0,
+  "preview_left": true
+ },
+ "left": {
+  "Escape": {
+   "plan": true,
+   "document_and_history": true,
+   "stored": true,
+   "writes": 0,
+   "question_left": [],
+   "preview_left": false
+  },
+  "button": {
+   "plan": true,
+   "document_and_history": true,
+   "stored": true,
+   "writes": 0,
+   "question_left": [],
+   "preview_left": false
+  }
+ },
+ "answers": [
+  "Leave it as it was",
+  "Do it anyway"
+ ],
+ "column": {
+  "along_in": 803.25,
+  "end_to_wall_face_in": -5.0,
+  "face_to_opening_edge_in": 133.0
+ },
+ "after": {
+  "openings": [
+   {
+    "id": "r89k3fn-1",
+    "mid_in": 53.375,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-2",
+    "mid_in": 152.125,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-3",
+    "mid_in": 265.25,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "nba8r4q",
+    "mid_in": 382.75,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-4",
+    "mid_in": 511.25,
+    "width_in": 54,
+    "door": null
+   },
+   {
+    "id": "r89k3fn-5",
+    "mid_in": 640.75,
+    "width_in": 54,
+    "door": {
+     "head": 84,
+     "swing": 1,
+     "width_in": 36
+    }
+   }
+  ],
+  "doors": {
+   "r89k3fn-5": {
+    "mid_in": 640.75,
+    "cut": [
+     true
+    ],
+    "head": 84,
+    "swing": 1,
+    "width_in": 36
+   }
+  },
+  "cut": [
+   {
+    "nba8r4q": true,
+    "r89k3fn-1": true,
+    "r89k3fn-2": true,
+    "r89k3fn-3": true,
+    "r89k3fn-4": true,
+    "r89k3fn-5": true
+   }
+  ],
+  "steps": [
+   [
+    10,
+    10
+   ]
+  ],
+  "walls": 8
+ },
+ "writes_when_kept": 2,
+ "entrances_moved_in": {
+  "r89k3fn-5": 0.0
+ },
+ "next_edit": {
+  "id": "r89k3fn-5",
+  "swing": [
+   1,
+   -1
+  ],
+  "the_rest_same": true,
+  "asked": [],
+  "undone": true
+ },
+ "steps_added": 1,
+ "undo_is_before": true,
+ "redo_is_after": true,
+ "reopened_is_after": true,
+ "ifc_window": {
+  "after-L1": "IN THE FILE\n8 solid wallsthickness, height and line\n6 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n6 windowsa plain pane: no frame\n8 solid wallsone layer, material \"Unspecified\": Stroom has no materials",
+  "before-L1": "IN THE FILE\n7 solid wallsthickness, height and line\n8 windowsin a hole in its wall\n1 floor slabthe slab this level stands on, with its openings\nLEFT OUT\n1 door in an arch or windowthe glass is in the file, the door in it is not yet\n1 roomnames, uses and areas: not supported yet\nDimension lines, the site and the lotsizes travel as numbers on each element\nSIMPLIFIED\n8 windowsa plain pane: no frame\n7 solid wallsone layer, material \"Unspecified\": Stroom has no materials"
+ },
+ "errors": [],
+ "blocked": []
+}

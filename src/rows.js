@@ -137,7 +137,7 @@ export function rowFrom(s, o, row) {
 export const lostDoors = (a, b) => Object.values(a.wins).filter((o) => o.door && o.row && !b.wins[o.id] && b.rows?.[o.row] && !b.rows[o.row].own?.[o.i]?.gone);
 
 // ---- before an edit is kept: would it take an entrance away, or put it in another opening, without anyone asking for that? ----
-// a: the state now; b: the state as the edit would leave it. { lost: [door or opening], moved: [{ o, by (cells) }], slid: the same }, or null. Any edit, whatever
+// a: the state now; b: the state as the edit would leave it. { lost: [door or opening], moved: [{ o, by (cells) }], slid: the same, gone: [ordinary opening] }, or null. Any edit, whatever
 // made it. moved: into another opening. slid: in its own opening, which goes along the wall because of something else (a column, the wall's length)
 const named = (op, out = { gone: new Set(), rows: new Map(), own: new Set() }) => {      // what the edit itself says to take away
   if (['setWin', 'setRow', 'addWin', 'addRow'].includes(op.t)) out.own.add(op.id);      // an edit to the opening itself, or to its row
@@ -151,7 +151,20 @@ export function upset(a, b, op) {
   for (const o of Object.values(a.doors)) if (!b.doors[o.id] && !asked(o)) lost.push(o);
   for (const o of Object.values(a.wins)) if (o.door && !asked(o)) { if (!b.wins[o.id]?.door) lost.push(o); else { const by = elsewhere(a, b, o); if (by != null) moved.push({ o, by }); } }
   const slid = slides(a, b).filter(({ o }) => !N.own.has(o.id) && !N.own.has(b.wins[o.id].row) && !moved.some((m) => m.o === o));
-  return lost.length || moved.length || slid.length ? { lost, moved, slid } : null;
+  const gone = without(a, b, N, asked);
+  return lost.length || moved.length || slid.length || gone.length ? { lost, moved, slid, gone } : null;
+}
+// The openings with no entrance that would go. In a row between columns: when it is left with fewer than it had; one that was changed by itself also when
+// another comes in elsewhere. An evenly spaced row only gets another number by its own rule or by a number picked for it: that is not asked about.
+function without(a, b, N, asked) {
+  const out = [], made = {}; for (const o of Object.values(b.wins)) if (!a.wins[o.id]) made[o.row] = (made[o.row] || 0) + 1;
+  const off = Object.values(a.wins).filter((o) => !o.door && !b.wins[o.id] && !asked(o)), n = {}; for (const o of off) n[o.row] = (n[o.row] || 0) + 1;
+  for (const o of off) {
+    const r = o.row && a.rows?.[o.row]; if (!r) { out.push(o); continue; }
+    if (b.rows?.[r.id] && (!r.between || N.own.has(r.id))) continue;
+    if (n[r.id] > (made[r.id] || 0) || Object.keys(r.own?.[o.i] || {}).length) out.push(o);
+  }
+  return out;
 }
 // How far each entrance goes along its wall, from where it stands in the room: [{ o, by (cells), from, to (points) }]. Less than 1/16 in is not a move.
 // A wall that goes somewhere whole takes its openings along: that is no move along the wall.
