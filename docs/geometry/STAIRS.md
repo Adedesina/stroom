@@ -15,8 +15,8 @@ Only a stair with `shape: 'runs'` changes. Everything below is optional: a stair
     build = {                                 how it is made. Absent = as before
       hold: 'slab' | 'strings',               one waist slab, or a stringer at each side with open air (or a flat lining) between
       under: 'smooth' | 'stepped', waist,     the underside of a slab, and its thickness square to the slope (inches)
-      finish: { mat, tread, riser, nose, round } | null     thickness of tread and riser, how far the nosing stands out, radius of its front edge; laid over the structure. riser 0 = open risers (strings only)
-      side: { l, r }  each null | { thick, up, mat, cap: 'round' | 'flat' | 'soft', end: 'round' | 'square', endUp?, past }     a solid side wall: thickness, height above the nosing line,
+      finish: { mat, tread, riser, nose, round, gap? } | null     thickness of tread and riser, how far the nosing stands out, radius of its front edge; laid over the structure. riser 0 = open risers (strings only)
+      side: { l, r }  each null | { thick, up, mat, cap: 'round' | 'flat' | 'soft', end: 'round' | 'square', endUp?, thickEnd?, past, on?, groove?, back? }     a solid side wall (the last four: section 10): thickness, height above the nosing line,
                                               its top edge, its ends in plan, how high it is where it ends at the foot, how far it runs past the first riser
       rail: { l, r }  each null | { prof: { k: 'round' | 'oval' | 'flat' | 'drawn', w, h, pts? }, up, off, end: 'down' | 'wall' | 'straight', hold: 'brackets' | 'posts' | 'top', every, mat }     off = clear of the face it hangs on
       light: { l, r, w, warm } | null         a strip in a recess under the nosings or along the foot of a side wall, hidden from the eye of somebody on the stair
@@ -73,6 +73,14 @@ From the same parts. IfcStair > IfcStairFlight (structure and finish aggregated)
 Kernel: `tests-stairs.html` (same style as `tests-shapes.html`). In the app: `tests/studio/run.py`, ids `SR01...`, by real pointer and keys. No test is weakened, skipped or loosened. `__rg.commit` only sets up a room, never the stair under test where the test is about drawing.
 
 ## 10. The look aimed at (sizes are test choices)
-A sweeping stair that starts wide and flared at the foot and turns up round an open middle. Its inner side is one thick, smooth, white plastered wall that rises with the steps, about guard height above them, and is one skin with the underside, which twists up to the ceiling as a broad smooth ribbon.
-The wall starts at the foot in a full round upright end standing on the floor, a little higher than a handrail, then dips and climbs in one line with no corner. Its flat top is as wide as the wall, with softly eased edges. The steps are dark grey stone, treads and risers, with a small nosing, following the curve; the first ones fan out past the end of the wall.
-A thin dark metal handrail hangs on the stair side of the wall on small brackets and curls round the end of the wall at the foot. The outer side runs along the room's wall with a low skirting.
+**The photo is `images/2.webp` of the session's image folder. An earlier one, `1.webp`, was sent by mistake: do not aim at it, wherever a prompt still names it.** Neither goes into the repo.
+A sweeping stair of white marble that turns up round a planted bed, to a gallery with a free, round opening above.
+- **Two thick, smooth, white side walls**, one skin each, rising with the steps at about guard height, each with its own height, thickness and end. The underside is one broad smooth ribbon with them.
+- **The inner wall runs on past the first riser.** It comes down with the steps in one line with no corner, eases level, and sweeps on along a line of its own round the bed as a low wall standing on the floor. General ability:
+  `build.side.l|r.on = { pts: [[a, b], ...], up }` : a free smooth line in the stair's frame, that leaves the wall's foot along its tangent, `up` = its height above the floor at the far end (eased from the height it leaves with). It can be drawn and pulled by its dots like any line; it may also close on itself. `past` stays the short way to say "a little further".
+- **The outer wall** comes down in a long curve and stops just past the first riser in a softly rounded end standing on the floor, widening a little towards it (`thick` may differ at the foot: `thickEnd`).
+- **A fine groove runs along the top edge** of the inner wall, near its inner corner, a dark shadow line that never breaks: `side.x.groove: { w, d, at }` (width, depth, distance from the inner face), let into the wall. It can carry the light strip or the slim metal rail. The inside face of the inner wall, towards the bed, may have a finish of its own (satin metal in the photo): `side.x.back: { mat, thick }`, a lining.
+- **Marble treads and risers.** The tread stands a little out over a set-back shadow gap at the top of the riser (`finish.gap: { h, d }`), which can hold the hidden light strip. The steps widen towards the floor (flared foot).
+- **A flat marble apron** on the floor sweeps round the foot of the stair and the low wall. That is a floor shape drawn with the Shape tool (`as: 'floor'`), not a part of the stair. The bed is a real planter drawn with the Shape tool. The tree cannot be made: left out, and said.
+- The opening above is a free curve with a deep, smooth edge, drawn as a real opening in the floor. If the soft roll of its edge cannot be made with what the editor has, it is left square and said.
+The first photo stays useful for one thing only: a thin handrail on brackets, which section 1 covers anyway.
