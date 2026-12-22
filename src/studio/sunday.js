@@ -83,7 +83,8 @@ export class Readings {
     else {
       const { a, b } = D.inside(), best = R.map((r) => [r, D.rooms?.[A.rooms.indexOf(r)] || 0]).sort((x, y) => y[1] - x[1])[0], ok = D.L && D.L.length >= D.count();
       const sub = !ok ? 'Working out the day…' : !a ? (b ? `A neighbour keeps it out for ${hmT(b)}` : 'No window lets the sun in today') : `Most: ${best[0].name} ${hmT(best[1])}${b ? ` · neighbours take ${hmT(b)}` : ''}`;
-      this.set(1, a ? hm(a) : ['None'], sub);
+      // only windows are counted: say so when the roof is open somewhere, or "None" would be wrong
+      this.set(1, a ? hm(a) : ['None'], ok && S.roofOpen() ? `${a ? `${sub}. ` : 'Through windows. '}The opening in the roof is not counted yet` : sub);
     }
     this.drawBars(SE);
     // the lot and the neighbours, when there is a site

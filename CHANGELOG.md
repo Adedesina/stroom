@@ -1,5 +1,8 @@
 # Changelog
 
+## Not released yet · the sun card and open roofs
+- The sun card in 3D counts windows only. When a room is open to the sky it now says that the opening in the roof is not counted yet.
+
 ## Not released yet · /app without the slash
 - stroom.astudios.dev/app, typed without the final slash, showed only a large logo: the page looked for its scripts and styles one folder too high. The built page now says where its files are, so /app and /app/ both open the Studio.
 
