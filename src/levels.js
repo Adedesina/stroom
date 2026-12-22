@@ -213,11 +213,16 @@ export function outersOf(rings) {
 // otherwise cancel where they overlap (the winding rule), and the slab would come back there: a lid over a stair that
 // rises inside an atrium.
 export const holesOf = (groups) => groups.flatMap((g) => (g && g.length ? union(g) : []));
+const slabKept = new WeakMap();      // by the outline that stands on it: the slab between two floors that did not change is the same slab
 export function slabsOf(fps, wells = [], covers = fps) {
   const slabs = fps.map((fp, i) => {
+    const under = i ? covers[i - 1] : null, k = JSON.stringify(wells[i] || []), had = slabKept.get(fp); if (had && had.under === under && had.k === k) return had.slab;
+    const slab = made(fp, i); slabKept.set(fp, { under, k, slab }); return slab;
+  });
+  function made(fp, i) {
     const solid = i === 0 ? fp : outersOf(union([...covers[i - 1], ...fp]));
     return wells[i]?.length && solid.length ? difference(solid, wells[i]) : solid;
-  });
+  }
   return { slabs, roof: covers.length ? covers[covers.length - 1] : [] };
 }
 // A wall lower than this has no roof on it: a planter, a parapet, a counter. One that is lower than its storey but taller than this still has.

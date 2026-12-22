@@ -1,6 +1,6 @@
 # Stroom: the geometry and BIM plan
 
-Draft 1, 2026-12-22. **Nothing in the steps is built yet.** The order is Claude's proposal and the owner decides it.
+Draft 2, 2026-12-22. **Step G1 is nearly done; the rest is not built yet.** The owner agreed to start with the first five steps.
 
 This replaces the order in `docs/plan/geometry-roadmap.md`. The finished work listed there still counts.
 
@@ -59,13 +59,12 @@ fails is **making** it.
 | Pull one balcony out on one floor | Move points by hand on that floor |
 | A floor edge you can shape | Faked with a railing, because the floor follows it |
 | Glass railings, soft slab edges, planters | Solid railing, square edge, no planter |
-| Open it in 3D at once | **15 seconds.** Profiling a second run put about 80% of the time in one function that joins walls, so this looks fixable |
+| Open it in 3D at once | Was **15 seconds**, now 1.6 (step G1) |
 
-### A fault on the live site
+### A fault on the live site (fixed 22 December 2026)
 
-The website's security setting blocks the engine that cuts solids. On stroom.astudios.dev, **IFC export fails** and openings
-that run into each other are cut plain. It works on this Mac, so the tests never saw it. The fix is one word in `vercel.json`,
-and it was tested here with the live site's exact setting. See step G1.
+The website's security setting blocked the engine that cuts solids, so IFC export failed on stroom.astudios.dev. It worked on
+this Mac, so the tests never saw it. It is fixed and checked on the live site, and a test now runs under the live settings.
 
 ## The tools: nine verbs
 
@@ -162,9 +161,12 @@ One at a time. Each step ends with something you can open and use.
 
 ### G1. Solid ground
 
-- [ ] IFC export and solid cutting work on the live site.
+- [x] IFC export and solid cutting work on the live site.
 - [x] A Studio test runs under the live site's own settings (SP68), so this can't happen unseen again.
-- [ ] The 14-storey test tower opens in 3D in under 2 seconds, and an edit shows in under 0.1 seconds (today about 0.16).
+- [x] The 14-storey test tower opens in 3D in under 2 seconds (1.6), and an edit in plan takes under 0.1.
+- [ ] The same tower **with 23 furnished apartments** does too. Today: 2.9 seconds to open, 0.22 for an edit with 3D open.
+- [ ] Joining the floors never holds up the mouse. Today it stops the page for up to a second at a time, for about 6 seconds
+      after a big building is opened. The joining has to move to a worker, beside the page and not in it.
 
 ### G2. Real objects, starting with doors
 

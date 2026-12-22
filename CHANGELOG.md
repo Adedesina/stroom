@@ -3,6 +3,8 @@
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.
 - Large buildings open sooner in 3D. The building is there to look at first, then its floors are joined one by one in the background. On a 14-storey test tower it was 17.7 seconds before anything could be seen; now it is about 3.
+- A building taller than it is wide is framed whole when 3D opens. Before, its top floors were cut off.
+- An edit works out only the floor it is on again. With 3D open on a furnished 14-storey tower, an edit went from about 0.48 to 0.22 seconds.
 - "A wall stands past the level below" is said once for each level, with the number of walls, instead of once for each wall.
 
 ## Not released yet · the sun card and open roofs

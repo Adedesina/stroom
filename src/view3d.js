@@ -51,6 +51,10 @@ function shadeOf(m) {
   t.forEach((T, f) => { if (!N[f]) return; for (const i of [T[0], T[2], T[1]]) { const s = [0, 0, 0]; for (const [g, c] of at[i]) if (N[g]) { const dot = N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2]; if ((t[g].s === T.s && dot > 0.3) || dot > 0.9997) for (let k = 0; k < 3; k++) s[k] += N[g][k] * wide[g][c]; } const l = Math.hypot(...s) || 1; pos.push((v[i][0] / 6) * FT, v[i][2] / 12, (v[i][1] / 6) * FT); nor.push(s[0] / l, s[2] / l, s[1] / l); } });
   return { pos: Float32Array.from(pos), nor: Float32Array.from(nor) };
 }
+// What was made for a floor stays as long as the thing it was made from: an edit on one floor makes that floor again, not the thirteen others. k: at which height, cut or not
+const madeOf = new WeakMap();
+function keepMade(from, k, make) { let by = madeOf.get(from); if (!by) madeOf.set(from, (by = new Map())); if (!by.has(k)) { if (by.size > 7) by.delete(by.keys().next().value); by.set(k, make()); } return by.get(k); }
+const lifted = (geoms, y) => { for (const g of geoms) g.translate(0, y, 0); return geoms; };
 export function prismGeometry(pr) {
   if (pr.mesh) return [meshGeometry(pr.mesh)];
   if (pr.slices) return [sliceGeometry(pr.slices)];
@@ -166,7 +170,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   scene.add(gFloor, gFurn, gWall, gGuide, gSite);
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
   let S = style || loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
-  let site = {}, kept = null, last = null, running = false, framed = false, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
+  let site = {}, kept = null, last = null, running = false, framed = false, eyeY = 0, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
   let ex = 0, exV = 0, exTarget = 0;
   const lineMats = [], hatchU = { value: 0 }, spU = { value: 4.2 };
   const labMixHex = (a, b, t) => labMix(a, b, t);
@@ -274,15 +278,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const isSel = (id) => (sel instanceof Set ? sel.has(id) : id === sel);
     const turned = [];      // the edges of the finished solids, with the ways their faces look
     const addWalls = (LA, y, clearIn, active, cutHere) => {
-      const prisms = wallPrisms(LA.geo, cutHere, clearIn), built = builtSoon(LA.geo, clearIn, again), whole = built && !built.say.length && built.list.length ? built.list.map((p) => { if (!cutHere || Math.max(...p.mesh.v.map((q) => q[2])) <= CUT * 12) return { m: p.mesh, caps: [] }; const c = clipMesh(p.mesh, 2, CUT * 12, -1); return c.mesh && { m: c.mesh, caps: c.loops.map((r) => r.map(([a, b]) => [a / 6, b / 6])) }; }) : null, one = whole?.every(Boolean) ? whole : null;
+      const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again), whole = built && !built.say.length && built.list.length ? built.list.map((p) => { if (!cutHere || Math.max(...p.mesh.v.map((q) => q[2])) <= CUT * 12) return { m: p.mesh, caps: [] }; const c = clipMesh(p.mesh, 2, CUT * 12, -1); return c.mesh && { m: c.mesh, caps: c.loops.map((r) => r.map(([a, b]) => [a / 6, b / 6])) }; }) : null, one = whole?.every(Boolean) ? whole : null;
       if (one) for (const { m, caps } of one) {
-        if (!m.t.length) continue; const g = builtGeometry(m); g.translate(0, y, 0); const mesh = new THREE.Mesh(g, wallM); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh);
+        if (!m.t.length) continue; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, wallM); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh);
         turned.push({ y, cutHere, K: linesOf(m) });
         if (caps.length) { const pocheM = new THREE.MeshBasicMaterial({ color: L.poche, side: THREE.DoubleSide }); for (const { outer, holes } of shapesOf(caps)) { const sh = new THREE.Shape(outer.map(([x, z]) => new THREE.Vector2(x * FT, -z * FT))); for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x * FT, -z * FT)))); const cap = new THREE.Mesh(new THREE.ShapeGeometry(sh), pocheM); cap.rotation.x = -Math.PI / 2; cap.position.y = y + CUT + 0.02; gWall.add(cap); } }
       }
       const drawn = (pr) => !one || pr.part === 'glass' || pr.part === 'mull' || (active && isSel(pr.id));      // with one solid, a single piece is only drawn over it to show that it is selected
-      for (const pr of prisms) if (drawn(pr)) for (const g of prismGeometry(pr)) {
-        g.translate(0, y, 0);
+      for (const pr of prisms) if (drawn(pr)) for (const g of keepMade(pr, `piece${y}`, () => lifted(prismGeometry(pr), y))) {
         const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
         mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh);
       }
@@ -299,7 +302,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       else for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
       for (const p of LA.furn) {
         if (p.f.hide) continue;
-        const art = furnArt(p); if (art) { const o = liftPiece(p, art, y, liftM, FT); for (const m of o.meshes) gFurn.add(m); for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); continue; }
+        const art = furnArt(p); if (art) { const o = keepMade(p, `lift${y}`, () => { const q = liftPiece(p, art, y, liftM, FT); return { segs: q.segs, parts: q.meshes.map((m) => ({ g: m.geometry, mat: Object.keys(liftM).find((n) => liftM[n] === m.material), cast: m.castShadow, takes: m.receiveShadow, order: m.renderOrder })) }; });
+          for (const q of o.parts) { const m = new THREE.Mesh(q.g, liftM[q.mat]); m.castShadow = q.cast; m.receiveShadow = q.takes; m.renderOrder = q.order; gFurn.add(m); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); continue; }
         const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = Math.max(0.04, p.def.h / 12);
         const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), p.def.wet ? wetM : furnM); b.position.set(x + w / 2, y + h / 2, z + d / 2); b.castShadow = true; b.receiveShadow = true; gFurn.add(b);
         furnSegs.push(...boxSegs(x, z, w, d, y, y + h));
@@ -310,9 +314,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const slabSegs = [];
     const addSlab = (rings, y0, y1) => {
       if (!rings || !rings.length || y1 <= y0) return;
-      for (const geom of prismGeometry({ rings, y0, y1 })) {
+      for (const { geom, p } of keepMade(rings, `slab${y0},${y1}`, () => prismGeometry({ rings, y0, y1 }).map((geom) => { const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; eg.dispose(); return { geom, p }; }))) {
         const m = new THREE.Mesh(geom, floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
-        const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
+        for (let k = 0; k < p.length; k++) slabSegs.push(p[k]);
       }
       topFt = Math.max(topFt, y1);
     };
@@ -379,9 +383,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (!framed) {
       let cx0 = ox + W / 2, cz0 = oy + H / 2, w0 = W, h0 = H; const Lt = !A.rooms.length && G?.lot?.P;      // nothing built yet: the whole lot is what there is to look at
       if (Lt) { const X = Lt.map((q) => q[0]), Y = Lt.map((q) => q[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y); cx0 = (a + b) / 2; cz0 = (c + d) / 2; w0 = b - a; h0 = d - c; }
-      controls.target.set(cx0 * FT, 0, cz0 * FT);
-      reach = Math.max(Math.hypot(w0, h0) * FT / 2 * 1.05, topFt * 0.75); fitFrustum(aspect);
-      const d = reach * 3; camera.position.set(cx0 * FT - d * 0.577, d * 0.577, cz0 * FT + d * 0.577); // true isometric
+      // a building taller than it is wide is looked at with its whole height in the part of the picture above the tray: on paper a height is 0.816 of itself, the floor's diagonal 0.577
+      const wide = Math.hypot(w0, h0) * FT / 2, tall = !Lt && topFt > wide * 2, half = topFt * 0.408 + wide * 0.577; reach = tall ? half * 1.35 : Math.max(wide * 1.05, topFt * 0.75);
+      const eye = eyeY = tall ? topFt / 2 - half * 0.5 : 0; controls.target.set(cx0 * FT, eye, cz0 * FT); fitFrustum(aspect);
+      const d = reach * 3; camera.position.set(cx0 * FT - d * 0.577, eye + d * 0.577, cz0 * FT + d * 0.577); // true isometric
       camera.zoom = 1; camera.updateProjectionMatrix();
       ground.scale.set(reach * 9, reach * 9, 1); ground.position.x = cx0 * FT; ground.position.z = cz0 * FT;
       const sc = key.shadow.camera, r = reach * 1.8; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 1; sc.far = reach * 12; sc.updateProjectionMatrix();
@@ -454,7 +459,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const proj = new THREE.Vector3();
   function layout() {
     gFloor.position.y = 0; gFurn.position.y = ex * GAP; gWall.position.y = ex * 2 * GAP;
-    const t = controls.target, ny = ex * GAP;  // keep the stack centred and the view angle unchanged while it opens
+    const t = controls.target, ny = eyeY + ex * GAP;  // keep the stack centred and the view angle unchanged while it opens
     if (Math.abs(t.y - ny) > 1e-4) { const dy = ny - t.y; t.y += dy; camera.position.y += dy; }
     const ty = [0, ex * GAP + 1, ex * 2 * GAP + 4];
     labels.forEach((l, i) => {

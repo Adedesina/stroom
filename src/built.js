@@ -53,7 +53,7 @@ export function builtLevel(geo, clearIn = null) {
 // The same for a picture that has to follow the hand. A small level is there at once. A large one is not worked out while somebody waits: null now, so the picture shows the separate
 // pieces first; the levels are then joined one by one, a quarter of a second after the last change, with room between them for the mouse, and ready() is called when all are done.
 // Every picture asks for all its levels again, so a new question makes the old ones out of date: what is left of them is dropped
-let cost = 0, due = 0, asked = [], turn = 0, sameTurn = false, waiting = false; const SLOW = 40, LARGE = 600;
+let cost = 0, due = 0, asked = [], turn = 0, sameTurn = false, waiting = false; const SLOW = 40, LARGE = 200;
 export const busy = () => waiting;      // is a level still being joined for the picture?
 const sizeOf = (geo) => { let n = 0; for (const g of geo.walls.values()) for (const r of g.rings) n += r.length; return n; };
 export function builtSoon(geo, clearIn, ready) {

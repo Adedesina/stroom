@@ -211,6 +211,12 @@ function levelCut(id, lifts, through) {
 }
 const withStates = (levels, sx = state) => levels.map((l) => ({ id: l.id, name: l.name, elev: l.elev, clear: l.height - l.over, state: l.id === project.activeLevel ? sx : levelState(l.id) }));
 let stack = null;
+// What a floor that is not being edited covers, kept as long as its solved walls are the same ones: an edit on Level 3 asks nothing new of Level 9
+const outlines = new WeakMap();
+function outlinesOf(s, geo) {
+  const k = JSON.stringify([[...lv.openAbove(s)], Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y])]), had = outlines.get(geo); if (had?.k === k) return had;
+  const fp = lv.footprint(geo), o = { k, fp, cover: coverOf(s, geo, fp), opens: opensOf(s, geo) }; outlines.set(geo, o); return o;
+}
 // The whole stack: every level's elevation, height, geometry and footprint, and the slabs between them.
 function levelStack() {
   const list = lv.levelList(project), cur = list.findIndex((l) => l.id === project.activeLevel);
@@ -218,7 +224,7 @@ function levelStack() {
   const lifts = liftsOf(levels.map((l) => ({ id: l.id, state: levelState(l.id) })));
   levels.forEach((l, i) => { l.lifts = liftsAt(lifts, i); });
   const all = withStates(levels); levels.forEach((l, i) => { l.through = comingUp(all, i); });
-  for (const l of levels) { l.A = l.id === project.activeLevel ? null : levelCut(l.id, l.lifts, l.through); l.geo = l.A?.geo || null; l.fp = l.geo ? lv.footprint(l.geo) : []; l.cover = l.geo ? coverOf(levelState(l.id), l.geo, l.fp) : []; l.opens = l.geo ? opensOf(levelState(l.id), l.geo) : []; l.stairPlans = plansOf(levelState(l.id), l.height, l.over); }
+  for (const l of levels) { l.A = l.id === project.activeLevel ? null : levelCut(l.id, l.lifts, l.through); l.geo = l.A?.geo || null; const o = l.geo ? outlinesOf(levelState(l.id), l.geo) : null; l.fp = o?.fp || []; l.cover = o?.cover || []; l.opens = o?.opens || []; l.stairPlans = plansOf(levelState(l.id), l.height, l.over); }
   return { levels, cur: Math.max(0, cur) };
 }
 // after the active level is analysed: its own footprint, and the slabs (they depend on it)
