@@ -81,7 +81,7 @@ ui.selSet = new Set();
 Object.defineProperty(ui, 'sel', { get() { return ui.selSet.size === 1 ? [...ui.selSet][0] : null; }, set(v) { ui.selSet.clear(); if (v) ui.selSet.add(v); }, enumerable: true });
 const view = { scale: 12, ox: 40, oy: 40 };
 const names = Object.fromEntries(ASSETS.map((a) => [a.id, a.name]));
-let v3d = null;
+let v3d = null, filming = null;      // filming: the clip being recorded (film3)
 
 hist.onSave((ok) => {
   let b = $('unsaved'); if (ok) { b?.remove(); return; }
@@ -467,7 +467,7 @@ function fitSite() {
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
 }
 function current() { return preview || { s: state, A }; }
-function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
+function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut || !!filming?.open, new Set(filming ? [] : ui.selSet), ui.siteGeo, stack3d()); }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
@@ -592,6 +592,7 @@ function ask(op, { lost, moved, slid, gone, smaller }, after, first) {
   ui.went = [...slid.map((m) => ({ from: m.from, to: m.to })), ...gone.map((o) => ({ from: frame(state.walls[o.wall]).at(o.s + o.width / 2).p }))];
   a.show();
 }
+window.addEventListener('keydown', (e) => { if (!filming) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.key === 'Escape') filming.stop(); }, true);
 window.addEventListener('keydown', (e) => { if (asking && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); leaveIt(); } }, true);
 
 function previewOp(op) {
@@ -612,7 +613,7 @@ function showElevation(id = ui.sel) {
   if (studio && ui.in3d) toggle3D();
   const top = 70, room = innerHeight * 0.46 - top - 24, x0 = 14, x1 = innerWidth - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R')) - 28, P = centerline(w), bw = Math.max(...P.map((p) => p[0])) - Math.min(...P.map((p) => p[0])), bh = Math.max(...P.map((p) => p[1])) - Math.min(...P.map((p) => p[1]));
   if (!studio) { view.scale = Math.min(view.scale, (x1 - x0 - 330) / Math.max(bw, 1), (room - 30) / Math.max(bh, 1)); view.ox = (x0 + x1) / 2 - m[0] * view.scale; view.oy = top + room * (bh > bw ? 0.5 : 0.62) - m[1] * view.scale; v3d?.resize(); }
-  const show3d = () => { if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); };
+  const show3d = () => { if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut || !!filming?.open, new Set(filming ? [] : ui.selSet), ui.siteGeo, stack3d()); };
   elev = openElevation({ studio: studio?.facade, state: () => state, A: () => A, sel: () => ui.sel, toast, commit,
     // quiet: the op that makes it comes next, so nothing is redrawn yet
     select: (x, quiet) => { if (quiet) { ui.selSet.clear(); if (x) { ui.selSet.add(x); ui.sel = x; } else ui.sel = null; } else selectIds(x ? [x] : []); },
@@ -2382,6 +2383,20 @@ function showDensity() { $('bLab').textContent = `Labels · ${DENSITIES[ui.densi
 ui.lens.code = localStorage.getItem('stroom-code') === 'on';
 ui.density = DENSITIES[localStorage.getItem('stroom-labels')] ? localStorage.getItem('stroom-labels') : 'auto'; showDensity();
 $('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a'); a.href = printPlan().page.toDataURL('image/png'); a.download = 'stroom-plan.png'; a.click(); return; } if (!v3d) return; const a = document.createElement('a'); const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : 'no site yet'; a.href = v3d.exportPNG(`Stroom · ${where} · ${lv.activeLevel(project).name}`); a.download = 'stroom-render.png'; a.click(); };
+// a clip of the 3D view: a quarter turn round the stairs that are held, or round everything drawn, from the way you look now (film.js).
+// A stair is filmed with the building cut open, or the roof and the walls would stand in front of it. What is held is not marked in it, and the tools stand aside until it is saved or stopped
+const filmed = () => [...ui.selSet].filter((id) => state.stairs?.[id]);
+async function film3() {
+  if (filming || !ui.in3d || !v3d) return; const ids = filmed(); filming = { stop() {}, open: !!ids.length }; let bar = null;
+  try {
+    const { record } = await import('./film.js'); if (!ui.in3d) return; renderAll();
+    const r = record(v3d, ids.length ? ids : 'all'); if (!r) return toast(ids.length ? 'That stair is not in the picture. Show its level, then film again' : 'There is nothing here to film yet');
+    filming = Object.assign(r, { open: !!ids.length }); const stop = document.createElement('button'); stop.type = 'button'; stop.textContent = 'Stop'; stop.onclick = () => r.stop(); bar = document.createElement('div'); bar.className = 'film-bar'; bar.setAttribute('role', 'status'); bar.append(ids.length ? 'Filming the stair' : 'Filming the building', stop); document.body.append(bar); document.body.classList.add('filming');
+    const got = await r.done; if (got.blob) { download(got.blob, `stroom-film.${got.ext}`); return toast(`Film saved as stroom-film.${got.ext}`); }
+    toast({ none: 'This browser cannot save a film. Try Chrome, Edge or Safari', hidden: 'Filming stopped because the window was out of sight. Nothing was saved', failed: 'The film could not be recorded. Nothing was saved' }[got.why] || 'Filming stopped. Nothing was saved');
+  } catch (e) { console.error(e); toast('The film could not be made. Check the connection and press it again'); }
+  finally { filming = null; bar?.remove(); document.body.classList.remove('filming'); renderAll(); }
+}
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); paint(); };
@@ -2447,7 +2462,7 @@ const api = {
   lens: (set) => { if (Object.entries(set).every(([k, v]) => !!ui.lens[k] === !!v)) return; for (const [k, v] of Object.entries(set)) { ui.lens[k] = v; document.querySelector(`[data-lens="${k}"]`)?.classList.toggle('on', v); } recompute({ keepForks: !('code' in set) }); }, keepCode: () => localStorage.setItem('stroom-code', ui.lens.code ? 'on' : 'off'), sunMoved: () => { A = analyze(state, aopts()); paint(); },
   reached: (inches) => { const n = A.navAt(inches), R = A.rooms.filter((r) => !r.out && r.area >= 6 && !r.open && r.tag !== 'Shaft'); if (!n || !n.order.length) return null; const on = new Set(); for (let c = 0; c < n.cover.length; c++) if (n.cover[c]) on.add(A.roomOf[c]); const miss = R.filter((r) => !on.has(r.id)).map((r) => r.name); return { n: R.length - miss.length, of: R.length, miss }; },
   goTo: (c) => { const id = c.furn || c.stair; if (id && entity(id)) selectIds([id]); else selectIds([]); const at = c.at && px([c.at.x, c.at.y]), E = edges(); if (at && (at[0] < E.L || at[1] < E.top || at[0] > cv.clientWidth - E.R || at[1] > cv.clientHeight - E.bot)) { view.ox += (E.L + cv.clientWidth - E.R) / 2 - at[0]; view.oy += (E.top + cv.clientHeight - E.bot) / 2 - at[1]; } flashFor(c.key); clearTimeout(api.fl); api.fl = setTimeout(() => flashFor(null), 1600); }, flash: (k) => { if (ui.flash !== k) { clearTimeout(api.fl); flashFor(k); } },
-  see3: (k) => { pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
+  see3: (k) => { pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), film: film3, filmed: () => filmed().length, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, play: () => pick('play'), fork: doFork,
   switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
   empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || drag || chain || ui.stairDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,

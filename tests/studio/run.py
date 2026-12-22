@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Studio in the real planner, driven as a person would: mouse and keys only, then the drawing itself is read to see what happened.
 Run: ~/.venvs/stroom-e2e/bin/python tests/studio/run.py [ids]      The rooms used here are labelled test data, not real buildings."""
-import json, math, os, socket, subprocess, sys, time, traceback, urllib.request
+import base64, json, math, os, socket, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]; SHOTS = Path(os.environ.get('SHOTS', '/tmp/studio-shots')); SHOTS.mkdir(parents=True, exist_ok=True); TESTS = {}
@@ -576,6 +576,25 @@ def _(a):
     inside = x0 >= 0.09 and y0 >= 0.09 and x1 <= 0.91 and y1 <= 0.91; big = max(x1 - x0, y1 - y0); mid = [(x0 + x1) / 2, (y0 + y1) / 2]; slid = max(abs(p - q) for p, q in zip(r['rest'], r['held'])); back = max(abs(p - q) for p, q in zip(r['before'], r['after']))
     ok = r['none'] is None and r['bad'] is None and inside and 0.74 <= big <= 0.82 and all(abs(m - 0.5) < 0.02 for m in mid) and slid < 0.003 and r['whole'] is True and 550 < r['took'] < 1500 and back < 1e-3 and r['late'] is False
     return ok, f'over the turn it covers {[round(v, 3) for v in (x0, y0, x1, y1)]} of the picture (asked for 0.8, centred); slid {slid:.4f} in half a second; played {r["whole"]} in {r["took"]:.0f} ms; camera back within {back:.1e}; nothing there: {r["none"]}, tilt 90: {r["bad"]}'
+
+@test('SP68', 'The Film button: a stair that is held is filmed for one whole turn, cut open so that no roof hides it, and saved as a 1920 by 1080 clip, with no mark on it; with nothing held the building is; Esc stops it and nothing is saved')
+def _(a):
+    two_levels(a); L_stair(a); sid = a.ids()[0]; a.key('3'); a.w(1600); a.p.locator('.tac').get_by_role('switch', name='Whole building').click(); a.w(900); n0 = a.n('stairs'); a.ev(SEEN3)
+    says = a.p.inner_text('.tac .tr-f'); view = a.ev('__cam3()'); size = "(() => { const c = document.querySelector('#view3d canvas'); return [c.width, c.height]; })()"; was = a.ev(size); a.ev("(() => { const v = __rg.v3d, o = v.show; window.__held = []; v.show = (...x) => { __held.push([document.body.classList.contains('filming'), x[3].size, x[2]]); return o(...x); }; })()")
+    with a.p.expect_download(timeout=40000) as d:
+        a.p.click('#sFilm'); a.w(1500); on = a.ev('document.body.classList.contains("filming")'); during = a.ev(size); m = a.ev(f"__seen3('{sid}')"); held = a.ev('__held'); a.shot('SP68')
+    f = str(SHOTS / d.value.suggested_filename); d.value.save_as(f); a.w(500); clip = a.ev(CLIP, base64.b64encode(open(f, 'rb').read()).decode())
+    back = max(abs(p - q) for p, q in zip(view, a.ev('__cam3()'))) < 1e-3 and a.ev(size) == was and not a.ev('document.body.classList.contains("filming")') and a.ids() == [sid] and a.ev('__held')[-1][2] == bool(a.ev('__rg.ui.cut')) and not a.ev('__rg.ui.cut')
+    # the clip itself, read back by the browser: its size, its length, and that the picture really moves
+    good = clip['size'] == [1920, 1080] and 8 <= clip['long'] <= 11 and clip['moved'] > 0.01 and clip['ink'] > 0.01
+    saved = []; a.p.on('download', lambda x: saved.append(x)); a.ev('__rg.studio.api.select([])'); a.w(200); whole = a.p.inner_text('.tac .tr-f'); cut = a.ev("(() => { const f = document.querySelector('.tac .tr-f'); return f.scrollWidth > f.clientWidth; })()"); a.p.click('#sFilm'); a.w(900); said = a.p.inner_text('.film-bar'); a.key('Escape'); a.w(1200)
+    halt = not saved and not a.ev('document.body.classList.contains("filming")') and a.ev('__rg.ui.in3d') and a.n('stairs') == n0
+    unmarked = bool(held) and held[-1][1:] == [0, True] and all(k == 0 for f, k, c in held if f)
+    ok = unmarked and not cut and on and during == [1920, 1080] and max(m[2] - m[0], m[3] - m[1]) <= 0.82 and back and good and halt and 'the stair you picked' in says and 'everything' in whole and 'building' in said
+    return ok, f'{d.value.suggested_filename}: {clip}; picture {during} while filming, the stair at {[round(v, 2) for v in m]}; view, size and what is held back as they were: {back}; cut open and nothing marked in it: {unmarked}; hint cut off: {cut}; Esc: {len(saved)} saved, still in 3D {halt}; "{says}"'
+CLIP = """async (b64) => { const v = document.createElement('video'), bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)); v.muted = true; v.src = URL.createObjectURL(new Blob([bin])); await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('the clip does not open')); });
+  const c = document.createElement('canvas'); c.width = 192; c.height = 108; const g = c.getContext('2d', { willReadFrequently: true }), grab = () => { g.drawImage(v, 0, 0, 192, 108); return g.getImageData(0, 0, 192, 108).data; };
+  const seek = (t) => new Promise((ok) => { v.onseeked = ok; v.currentTime = t; }), size = [v.videoWidth, v.videoHeight]; await seek(1e6); const long = v.currentTime; await seek(0.1); const A = grab(); await seek(long / 2); const B = grab(); let moved = 0, ink = 0; for (let i = 0; i < A.length; i += 4) { if (Math.abs(A[i] - B[i]) > 24) moved++; if (Math.abs(A[i] - A[0]) > 24) ink++; } return { size, long: Math.round(long * 100) / 100, moved: moved / (192 * 108), ink: ink / (192 * 108) }; }"""
 
 SEEN3 = """(async () => { const T = await import('/vendor/three.module.js'); let R, S, C; const o = T.Object3D.prototype.updateMatrixWorld;
   const find = () => new Promise((ok) => { T.Object3D.prototype.updateMatrixWorld = function (...x) { if (this.isScene) S = this; if (this.isCamera && this.isOrthographicCamera && !this.isShadowCam && this.far > 5000) C = this; if (S && C) { T.Object3D.prototype.updateMatrixWorld = o; ok(); } return o.apply(this, x); }; });

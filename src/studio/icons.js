@@ -17,6 +17,7 @@ export const ICONS = Object.fromEntries([
   A('partition', { t: 'Partition', c: 'M2.5 9.5h19M2.5 14.5h19', s: 'M6 9.5v5M10 9.5v5M14 9.5v5M18 9.5v5', f: 'M2.5 9.5h19v5h-19z' }),
   // openings
   A('door', { t: 'Door', c: 'M2.5 17h3.5v3.5h-3.5zM18 17h3.5v3.5h-3.5zM6 17V5', s: 'M6 5a12 12 0 0 1 12 12', f: 'M2.5 17h3.5v3.5h-3.5zM18 17h3.5v3.5h-3.5z' }),
+  A('film', { t: 'Film', c: 'M2.8 7h11.4v10H2.8z', s: 'M14.2 11.2 21 7.6v8.8l-6.8-3.6', f: 'M2.8 7h11.4v10H2.8z' }),
   A('window', { t: 'Window', c: 'M2.5 9h4v6h-4zM17.5 9h4v6h-4z', s: 'M6.5 10.8h11M6.5 13.2h11', f: 'M2.5 9h4v6h-4zM17.5 9h4v6h-4z' }),
   A('arch', { t: 'Arched opening', c: 'M2.5 20.5h4V11a5.5 5.5 0 0 1 11 0v9.5h4', s: 'M4 11h2.5M17.5 11H20M12 2.5v1.2', f: 'M6.5 20.5V11a5.5 5.5 0 0 1 11 0v9.5z' }),
   A('circle', { t: 'Circular opening', c: circ(12, 12, 6), s: 'M12 2.5V4M12 20v1.5M2.5 12H4M20 12h1.5', f: 1 }),
