@@ -1,0 +1,78 @@
+# Stairs that are really made: any line, any width, real parts
+
+The contract for `stairs/sculpted-benchmark` (22 December 2026). Read `CLAUDE.md` (HARD RULE) and `docs/geometry/SHAPES.md` ("No faking") first; they outrank this.
+General abilities only. Nothing in `src/` may know about the benchmark, a gallery, a planted bed or a flared foot.
+
+**The person** is an architect, not a programmer. Success: they draw a line where people walk, and a complete, buildable-looking stair stands on it, right the first time.
+Then they pull it. One way to do it, few controls. Aim: a tenth of the steps Revit or SketchUp need; the click count of every example is written down.
+
+## 1. The data
+Only a stair with `shape: 'runs'` changes. Everything below is optional: a stair without it is planned, drawn, saved and exported **exactly as before** (old files open unchanged, `stairPlan` gives the same numbers).
+
+    runs[k].line = { pts: [[a, b], ...] }     a run that follows a free line: one smooth curve through the points, in the run's own frame (cells; first point [0, 0], +a = the way it sets off, +b = right going up).
+                                             Its radius may change all along. The first and last tangent are the way it sets off and arrives. Two points = straight.
+    runs[k].wide = [{ t, l, r }, ...]         half-widths left and right of the walking line, inches, at shares t (0..1) of the line, eased smoothly between (no overshoot). Absent: width / 2 all along
+    build = {                                 how it is made. Absent = as before
+      hold: 'slab' | 'strings',               one waist slab, or a stringer at each side with open air (or a flat lining) between
+      under: 'smooth' | 'stepped', waist,     the underside of a slab, and its thickness square to the slope (inches)
+      finish: { mat, tread, riser, nose, round } | null     thickness of tread and riser, how far the nosing stands out, radius of its front edge; laid over the structure. riser 0 = open risers (strings only)
+      side: { l, r }  each null | { thick, up, mat, cap: 'round' | 'flat' | 'soft', end: 'round' | 'square', endUp?, past }     a solid side wall: thickness, height above the nosing line,
+                                              its top edge, its ends in plan, how high it is where it ends at the foot, how far it runs past the first riser
+      rail: { l, r }  each null | { prof: { k: 'round' | 'oval' | 'flat' | 'drawn', w, h, pts? }, up, off, end: 'down' | 'wall' | 'straight', hold: 'brackets' | 'posts' | 'top', every, mat }     off = clear of the face it hangs on
+      light: { l, r, w, warm } | null         a strip in a recess under the nosings or along the foot of a side wall, hidden from the eye of somebody on the stair
+      foot, head                              how it meets the floor and the slab above (section 4)
+    }
+
+The riser count always comes from the storey height. A run with a `line` keeps the line that was drawn and shares it out: going = its length at the walking line / treads. The plan gives each run its own `T`. Typing a tread stretches the line about its start.
+All values are refused only where nothing can be built, **with the reason in plain words** (`say`); code rules are advice, off by default (CLAUDE.md, Geometry vs code).
+Mirror, turn, move, copy, split over levels, save, undo and branch must carry the new fields. `setStair` replaces a field whole.
+
+## 2. The files
+New: `src/stairline.js` (the line, the widths, the map from (along, across) to plan; pure), `src/stairparts.js` (the solids; pure), `src/stairclash.js` (the check; pure, written apart from the solids),
+`src/stairdraw.js` (plan lines cut from the solids), `src/stairpull.js` (drawing and pulling by pointer), `src/studio/stairdetail.js` (the detail view), `src/studio/stairmake.js` (the tray page).
+Stairs' own: `src/stairs.js`, the stair tray and stair card. Edits to `app, view3d, render, elevation, built, ifc, model, studio.js, card.js, trays.js` are **a few lines that call the new files**.
+Never touch `slope, follow, carve, solids, shapes, shapetool, shapetray` (another session works there).
+
+## 3. The one source: `partsOfStair(pl, ctx)`
+`-> { parts: [{ id, part, group, name, mat, v, t, smooth?, run?, i?, meets: [ids] }], say?, notes: [] }`, kept per plan. `v` = plan cells x, y and z inches above the stair's floor, like `stairMesh`. Lazily made; under 100 ms for a stair of 20 risers so that pulling stays live (a coarser draft while the pointer is down is allowed, the exact one on release).
+- `group`: `structure | finish | rail | light`. `part`: `waist, stringer, landing, tread, riser, sidewall, cap, handrail, bracket, post, glass, lightstrip, footing, slabedge`.
+- `ctx`: the slab above (thickness, opening rings), its guard edge, walls near by. The plan still works without it.
+- `meets` lists the ids a part is **meant** to touch or be let into. A bracket enters a side wall, a stringer houses a tread: such a joint is cut so the solids touch and do not overlap (what is let in is cut out of its host). So `meets` never excuses an overlap.
+- Every part closed, outward, no zero-area triangles, no self-crossing. Smooth surfaces are finely enough divided that a 1/8 in chord error is never passed, with shared normals in 3D, so a curved side reads as one skin with no facets. Adjacent parts share the same division, so no slivers or gaps.
+- A surface of a sculpted side is one skin from floor to top. The underside twists smoothly along the climb, runs into the floor at the foot and into the slab at the head with no step.
+- Landings between runs, runs that carry on, U and L turns, tight spirals (inside radius down to a 2 in pole) all work with `build`.
+Everything else reads this: plan (cut at 48 in), section, elevation, axonometric, 3D, detail view, IFC, quantities.
+
+## 4. Meeting floor and slab
+The first riser stands on the floor; the waist ends on the floor in a flat bearing. The top riser's finish comes level with the finished floor above, against the slab's edge, with a drawn joint. The well in the slab above follows the stair's whole outside (side walls and their clearance) and joins a round or free opening already there.
+The top end of a side wall runs level into the guard of the floor above when one is in reach, else ends as `end` says. Loads, fixings, bolts, reinforcement: shown nowhere as designed; the detail view and IFC say **"engineer to check"**.
+
+## 5. The check: `clashesOf(parts, ctx) -> { clashes, open, flicker, head, ok }`
+Written from this page alone, never by reading how the parts are made.
+- `clashes`: any two parts, or a part and the slab above, its opening's edge, a guard, a wall or a floor, sharing more than 0.02 cu in **and** more than 1/64 in deep. Exact solid intersection (`csg.js`), boxes first.
+- `open`: a part that is not closed, is inside out, crosses itself, or has no volume. `flicker`: two faces of different parts in one plane, looking the same way, overlapping (1/64 in), that can be seen.
+- `head`: the least clear height above the nosing line, square up from every place a person walks, to anything above (slab, the stair's own next turn): value, place, and whether it is under 80 in.
+- Red in the app as **geometry** when a part passes through another (`kindOf`), in plain words, and shown where. Headroom is geometry only when somebody of 5 ft 8 in cannot pass; the code number is advice.
+- Run on the benchmark, the examples, and 1,000 random stairs (seeded, repeatable; the seeds and what they cover are written down). A random stair that cannot be built must be **refused with a reason**, and the share refused is reported; refusing is not a way to pass.
+
+## 6. The tool (one way)
+Stairs, then on the plan: **click along where people walk, double-click or Enter at the top.** Two clicks = a straight stair. More = one smooth line through them. It stands at once, whole, with the look last used. No choosing of kind first.
+- Pull: a dot on the line bends it; a dot at either edge widens it there; the foot and the top move. A dot can be added by pulling the line and taken away by a double-click. Live, snapped, number shown while pulling, a typed number sets it. Undo is one step per pull. In plan and in 3D (side height, underside depth, rail height).
+- Landings: the way runs are drawn today keeps working (start, end, next start). A U with a landing is that.
+- The tray's **Make** page: four looks in plain words, each only a set of the values above (all still editable): Sculpted, On strings, Slab, As before. Then few values, those used most; the rest on the card or by clicking the part itself in the detail view.
+- Follow the Studio's look exactly (glass, monochrome, no emoji, short labels, existing tray, knob and card parts).
+
+## 7. The detail view
+Opened from the stair card. The stair's own section, cut through the **real parts** along the walking line (unrolled where it is curved) and across it at any step, with a round "magnifier" for: nosing, foot, head, handrail and bracket, side wall cap, underside, light. Filters: **Structure, Finish, Rail, Light, Sizes**. Point at a part: its name, material and sizes; click it: change them there.
+Sizes are measured from the solids, never written by hand. It can be saved as an SVG or PNG from the app. The words "engineer to check" stand on it.
+
+## 8. IFC
+From the same parts. IfcStair > IfcStairFlight (structure and finish aggregated), IfcSlab LANDING, IfcMember STRINGER, IfcRailing with its handrail, IfcWall or IfcRailing for a solid side (say which and why), IfcLightFixture, materials by part, riser and tread counts and sizes, quantities. Checked by IfcOpenShell without any Stroom code: valid, every solid closed, volumes equal to the app's within 0.1 %.
+
+## 9. Tests
+Kernel: `tests-stairs.html` (same style as `tests-shapes.html`). In the app: `tests/studio/run.py`, ids `SR01...`, by real pointer and keys. No test is weakened, skipped or loosened. `__rg.commit` only sets up a room, never the stair under test where the test is about drawing.
+
+## 10. The look aimed at (sizes are test choices)
+A sweeping stair that starts wide and flared at the foot and turns up round an open middle. Its inner side is one thick, smooth, white plastered wall that rises with the steps, about guard height above them, and is one skin with the underside, which twists up to the ceiling as a broad smooth ribbon.
+The wall starts at the foot in a full round upright end standing on the floor, a little higher than a handrail, then dips and climbs in one line with no corner. Its flat top is as wide as the wall, with softly eased edges. The steps are dark grey stone, treads and risers, with a small nosing, following the curve; the first ones fan out past the end of the wall.
+A thin dark metal handrail hangs on the stair side of the wall on small brackets and curls round the end of the wall at the foot. The outer side runs along the room's wall with a low skirting.
