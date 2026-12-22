@@ -692,6 +692,7 @@ function hitHandle(p) {
   const tol = 9 / view.scale, q = [p.x, p.y], w = ui.sel && state.walls[ui.sel];
   // a stair drawn run by run: the end of each run (drag it to add or take away risers) and the start of every run after the first (drag it to move that run and those after it)
   const sst = ui.sel && state.stairs?.[ui.sel], spl = sst?.shape === 'runs' && (A.stairs || []).find((x) => x.id === sst.id);
+  if (spl) for (const l of spl.landings) if (dist(q, l.grip) < tol) return { kind: 'landing', id: sst.id, k: l.run };
   if (spl) for (const f of spl.frames) { if (dist(q, f.e) < tol) return { kind: 'runEnd', id: sst.id, k: f.k }; if (f.k > 0 && dist(q, f.s) < tol) return { kind: 'runStart', id: sst.id, k: f.k }; }
   for (const r of ui.rounds || []) if (dist(q, r.at) < tol) return { kind: 'round', r };
   if (w) {
@@ -1256,6 +1257,13 @@ cv.addEventListener('pointermove', (e) => {
     drag.op = { t: 'editWall', id: drag.id, set: isLoop(w) ? { x1: b.x, y1: b.y, x2: b.x, y2: b.y } : drag.end ? { x2: b.x, y2: b.y } : { x1: b.x, y1: b.y }, label: 'Moved a wall end' };
     previewOp(drag.op); return;
   }
+  if (drag.mode === 'landing') {     // the far edge of a landing: deeper or shallower along the way in, the runs after it follow
+    const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k], l = pl?.landings[drag.k]; if (!l) return;
+    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.w[0] + (p.y - l.grip[1]) * f.w[1]) * CELL_IN, want = Math.max(l.turn ? st.width : 12, altDown ? raw : Math.round(raw / g) * g), dd = (want - l.depth) / CELL_IN, d = [Math.cos(st.runs[drag.k].d || 0), Math.sin(st.runs[drag.k].d || 0)];
+    const runs = st.runs.map((r, j) => (j > drag.k ? { ...r, a: +(r.a + d[0] * dd).toFixed(6), b: +(r.b + d[1] * dd).toFixed(6) } : { ...r }));
+    ui.hover = { x: l.grip[0], y: l.grip[1], text: `landing ${ftIn(Math.round(want))} deep` };
+    drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Landing ${drag.k + 1} of a stair ${Math.round(want)} in deep` }; previewOp(drag.op); return;
+  }
   if (drag.mode === 'runEnd' || drag.mode === 'runStart') {
     const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k]; if (!f) return;
     const runs = st.runs.map((r) => ({ ...r })), U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]];
@@ -1393,7 +1401,7 @@ cv.addEventListener('pointerup', (e) => {
   }
   if (d.mode === 'rotate') { preview = null; ui.turn = null; ui.hover = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'moveSel') { preview = null; ui.snap = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
-  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'via' || d.mode === 'translate' || d.mode === 'round' || d.mode === 'runEnd' || d.mode === 'runStart') {
+  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'via' || d.mode === 'translate' || d.mode === 'round' || d.mode === 'runEnd' || d.mode === 'runStart' || d.mode === 'landing') {
     preview = null; ui.snap = null; ui.hover = null;
     if (d.moved && d.op) { if (d.mode === 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } commit(d.op); } else { if (d.id && d.mode !== 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } recompute({ keepForks: true }); }
     return;

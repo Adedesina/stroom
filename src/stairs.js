@@ -165,7 +165,9 @@ function runsPlan(st, rise, opts = {}) {
     const turn = dot < 0.999, pts = [...E, ...S, ...(turn ? [...E.map((p) => [p[0] + f.w[0] * Wd, p[1] + f.w[1] * Wd]), ...S.map((p) => [p[0] - g.w[0] * Wd, p[1] - g.w[1] * Wd])] : [])];
     const poly = hull(pts); if (ringArea(poly) < 0) poly.reverse();
     const depth = Math.max(...poly.map((p) => (p[0] - f.e[0]) * f.w[0] + (p[1] - f.e[1]) * f.w[1]));
-    landings.push({ poly, top, run: f.k, depth: depth * CELL, turn });
+    // the middle of its far edge (the side the incoming run heads for): dragging it makes the landing deeper
+    const acr = poly.map((p) => (p[0] - f.e[0]) * f.v[0] + (p[1] - f.e[1]) * f.v[1]), mc = (Math.min(...acr) + Math.max(...acr)) / 2;
+    landings.push({ poly, top, run: f.k, depth: depth * CELL, turn, grip: [f.e[0] + f.w[0] * depth + f.v[0] * mc, f.e[1] + f.w[1] * depth + f.v[1] * mc] });
     // the walking line crosses the landing through its middle: straight on, round one corner, or round two
     if (turn) {
       const cr = f.w[0] * g.w[1] - f.w[1] * g.w[0];
