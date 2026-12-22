@@ -1,5 +1,8 @@
 # Changelog
 
+## Not released yet · /app without the slash
+- stroom.astudios.dev/app, typed without the final slash, showed only a large logo: the page looked for its scripts and styles one folder too high. The built page now says where its files are, so /app and /app/ both open the Studio.
+
 ## Not released yet · the day, in 3D
 - 3D is now always true isometric: seen from a corner, looking down at 35.26°, so every space is drawn at three equal axes. Drag to turn it; let go and it settles on the nearest corner. "Isometric" in the 3D tray turns this off, to turn and tilt freely.
 - Four reading cards stand under the drawing's name in 3D: the sun now (time, height, direction), the sun inside all day (with the room that gets the most, what the neighbours take away, and a bar for the 21st of every month), how much of the lot the building covers, and the neighbours (how many, the tallest, and how many shade the lot at noon). "Readings" in the 3D tray hides them.

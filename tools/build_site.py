@@ -73,7 +73,10 @@ def main():
         else:
             shutil.copyfile(src, app / name)
     page = app / "index.html"
-    page.write_text(page.read_text().replace('<a href="../">About Stroom</a>', '<a href="/">About Stroom</a>'))
+    html = page.read_text().replace('<a href="../">About Stroom</a>', '<a href="/">About Stroom</a>')
+    # /app and /app/ are the same page, but without the slash a browser looks for src/app.js at /src/: the base keeps every relative path in /app/
+    assert "<base " not in html and html.count("<head>") == 1
+    page.write_text(html.replace("<head>", '<head>\n<base href="/app/">', 1))
     print("built", sum(1 for _ in OUT.rglob("*") if _.is_file()), "files into", OUT)
 
 
