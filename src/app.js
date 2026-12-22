@@ -909,11 +909,12 @@ function stairHover(p) {
     let at = null;
     if (D) { const near = nextStarts().map((c) => ({ ...c, k: dist(c.p, q) })).sort((a, b) => a.k - b.k)[0]; if (near && near.k < Math.max(d.width / CELL_IN * 0.45, 10 / view.scale)) { at = near; ui.snap = { x: near.p[0], y: near.p[1], kind: 'end', label: near.say }; } }
     if (!at) { const sn = snapPoint(p); ui.snap = sn; at = { p: [sn.x, sn.y] }; }
+    if (D) D.next = at;
     ui.stairGhost = D?.runs.length ? stairPlan({ id: 'ghost', ...draftStair(D.runs) }, curHeight(), curOver(), { draft: true }) : null;
     ui.stairTip = { at: at.p, text: D ? `${runsLeft()} risers to go: click where the next run starts` : `${stairNeed()} risers to the level above: click where the first riser stands` };
     paint(); return;
   }
-  const w = runWay(D.start, q), L = Math.max(0, (q[0] - D.start[0]) * w[0] + (q[1] - D.start[1]) * w[1]), left = runsLeft(), n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
+  const w = dist(D.start, q) < 0.75 ? D.hint || D.runs.at(-1)?.w || [Math.cos(ui.cs?.a || 0), Math.sin(ui.cs?.a || 0)] : runWay(D.start, q), L = Math.max(0, (q[0] - D.start[0]) * w[0] + (q[1] - D.start[1]) * w[1]), left = runsLeft(), n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
   D.cur = { s: D.start, w, n }; ui.snap = null;
   ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
   const e = [D.start[0] + w[0] * (n - 1) * T, D.start[1] + w[1] * (n - 1) * T];
@@ -929,7 +930,7 @@ function stairClick(p) {
   }
   if (!ui.stairDraft) ui.stairDraft = { runs: [] };
   const D = ui.stairDraft;
-  if (!D.start) { stairHover(p); D.start = ui.snap ? [ui.snap.x, ui.snap.y] : [p.x, p.y]; stairHover(p); return; }
+  if (!D.start) { stairHover(p); D.start = ui.snap ? [ui.snap.x, ui.snap.y] : [p.x, p.y]; D.hint = D.next?.w || null; stairHover(p); return; }
   stairHover(p); if (!D.cur) return;
   D.runs.push(D.cur); D.start = null; D.cur = null;
   const left = runsLeft(); if (left < 2) { D.runs.at(-1).n += left; finishStair(); return; }
