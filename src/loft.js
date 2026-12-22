@@ -157,17 +157,23 @@ export function triangulate(outer, holes = []) {
     const b = tries.find(([, i, j]) => inward(h[i], j) && !walls.some((w) => w.some((q, k) => hits(h[i], L[j], q, w[(k + 1) % w.length])))); if (!b) return null;
     const [, i, j] = b; L = [...L.slice(0, j + 1), ...h.slice(i), ...h.slice(0, i + 1), ...L.slice(j)];
   }
-  const out = []; let got = 0;
+  // Each corner keeps what was worked out about it: a cut changes only the two corners beside it, and a corner that is free stays free
+  const out = []; let got = 0; const K = [], Q = [], free = L.map(() => false);
+  const know = (i) => { const n = L.length, a = L[(i + n - 1) % n], b = L[i], c = L[(i + 1) % n], k = cross(a, b, c), l = Math.max((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, (c[0] - b[0]) ** 2 + (c[1] - b[1]) ** 2, (a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2); K[i] = k; Q[i] = l ? k / l : 0; free[i] = false; };
+  L.forEach((_, i) => know(i));
   while (L.length > 2) {
-    const n = L.length; let best = null;
+    const n = L.length; let at = -1;
     for (let i = 0; i < n; i++) {
-      const a = L[(i + n - 1) % n], b = L[i], c = L[(i + 1) % n], k = cross(a, b, c); if (k < -1e-9) continue;
-      const l = Math.max((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, (c[0] - b[0]) ** 2 + (c[1] - b[1]) ** 2, (a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2), q = l ? k / l : 0; if (best && q <= best.q) continue;
-      const x0 = Math.min(a[0], b[0], c[0]), x1 = Math.max(a[0], b[0], c[0]), y0 = Math.min(a[1], b[1], c[1]), y1 = Math.max(a[1], b[1], c[1]); let ok = true;
-      for (const p of L) if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1 && !same(p, a) && !same(p, b) && !same(p, c) && cross(a, b, p) >= -1e-9 && cross(b, c, p) >= -1e-9 && cross(c, a, p) >= -1e-9) { ok = false; break; }
-      if (ok) { best = { i, q, k, t: [a[2], b[2], c[2]] }; if (q > 0.3) break; }
+      if (K[i] < -1e-9 || (at >= 0 && Q[i] <= Q[at])) continue;
+      if (!free[i]) {
+        const a = L[(i + n - 1) % n], b = L[i], c = L[(i + 1) % n], x0 = Math.min(a[0], b[0], c[0]), x1 = Math.max(a[0], b[0], c[0]), y0 = Math.min(a[1], b[1], c[1]), y1 = Math.max(a[1], b[1], c[1]); let ok = true;
+        for (const p of L) if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1 && !same(p, a) && !same(p, b) && !same(p, c) && cross(a, b, p) >= -1e-9 && cross(b, c, p) >= -1e-9 && cross(c, a, p) >= -1e-9) { ok = false; break; }
+        if (!ok) continue; free[i] = true;
+      }
+      at = i; if (Q[i] > 0.3) break;
     }
-    if (!best) return null; out.push(best.t); got += best.k / 2; L.splice(best.i, 1);
+    if (at < 0) return null; out.push([L[(at + n - 1) % n][2], L[at][2], L[(at + 1) % n][2]]); got += K[at] / 2;
+    for (const q of [L, K, Q, free]) q.splice(at, 1); if (L.length > 2) { know(at % L.length); know((at + L.length - 1) % L.length); }
   }
   return Math.abs(got - want) <= 1e-6 * Math.max(1, Math.abs(want)) ? out : null;
 }

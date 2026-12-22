@@ -1,6 +1,6 @@
-"""Dev server: static files with caching turned off, so edits show on reload, plus /api/* (the same code
+"""Dev server (LIVE=1 adds the security headers of vercel.json, so the page runs under the same rules as the live site): static files with caching turned off, so edits show on reload, plus /api/* (the same code
 Vercel runs, api/*.py), with answers kept in memory so repeated lookups are instant."""
-import http.server, os, sys, importlib.util
+import http.server, json, os, sys, importlib.util
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 APIS = {}
@@ -8,11 +8,14 @@ for _n in ('site', 'parcels', 'geocode', 'tile'):
     _spec = importlib.util.spec_from_file_location(f'api_{_n}', os.path.join(ROOT, 'api', f'{_n}.py'))
     APIS[_n] = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(APIS[_n])
 CACHE = {}
+HEADERS = [(h['key'], h['value']) for h in json.load(open(os.path.join(ROOT, 'vercel.json')))['headers'][0]['headers']] if os.environ.get('LIVE') else []
 
 
 class NoCache(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
+        for k, v in HEADERS:
+            self.send_header(k, v)
         super().end_headers()
 
     def do_GET(self):

@@ -804,9 +804,10 @@ export function analyze(s, opts = {}) {
     add({ key: `stair:${pl.id}:reach`, level: 'hard', rule: 'body', msg: 'A person can\'t reach the foot of the stair from the front door', at: { x: pl.path[0][0], y: pl.path[0][1] }, stair: pl.id });
 
   // ---- the level below (opts.below: its footprint): a wall standing past it is carried by a cantilevered slab ----
-  if (opts.below && opts.below.length) for (const w of walls) {
-    const q = overhangAt(w, opts.below);
-    if (q) add({ key: `overhang:${w.id}`, level: 'soft', rule: 'overhang', msg: 'A wall stands past the level below: the slab cantilevers to carry it', at: { x: q[0], y: q[1] } });
+  // Said once for the level, however many walls it is true of: a floor of balconies is one decision, not sixteen faults
+  if (opts.below && opts.below.length) {
+    const over = walls.map((w) => ({ w, q: overhangAt(w, opts.below) })).filter((o) => o.q);
+    if (over.length) add({ key: `overhang:${over[0].w.id}`, level: 'soft', rule: 'overhang', n: over.length, msg: over.length > 1 ? `${over.length} walls stand past the level below: the slab cantilevers to carry them` : 'A wall stands past the level below: the slab cantilevers to carry it', at: { x: over[0].q[0], y: over[0].q[1] } });
   }
   labelRooms(rooms, roomOf, occ, F);
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its

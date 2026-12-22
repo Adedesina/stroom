@@ -27,13 +27,18 @@ building remembers why every wall is where it is.
 | Checks for geometry, and code as advice | Structural grid, and pipes lined up through levels |
 | IFC export (experimental) | Quantities and cost. Wind |
 
-The stairs drawn run by run, the round atriums and the solids on walls are finished on a branch, but not live yet.
+The stairs drawn run by run and the round atriums went live on 2026-12-22. Solids that cut each other do not work on the live
+site yet: see step G1 of the geometry plan.
+
+**The geometry and BIM tools have a plan of their own: [GEOMETRY-PLAN.md](GEOMETRY-PLAN.md).** Claude proposes doing its steps G1
+to G5 before step 3 here, because compartments are only worth sharing once people can make real buildings in them. The owner
+has not decided this yet.
 
 ## The steps
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Put the stairs and geometry live | building |
+| 1 | Put the stairs and geometry live | done, one fault open |
 | 2 | One clean base | next |
 | 3 | Why is this wall here? | waiting |
 | 4 | Split a level into compartments | waiting |
@@ -61,8 +66,9 @@ Join the finished stairs and geometry with the Studio that is live now.
 - [ ] Every test suite passes on the joined version. One lot map test (M02) waits on Cook County's server, which is too slow
       today. It fails the same way on the live version.
 - [x] Stairs, a round atrium, the new furniture and the day view have been looked at together, in light and dark.
-- [ ] The owner has seen pictures and said yes to publishing.
-- [ ] `/app` and `/app/` both work on the live site.
+- [x] The owner has seen pictures and said yes to publishing.
+- [x] `/app` and `/app/` both answer on the live site.
+- [ ] IFC export and solid cutting work on the live site. The site's security setting blocks them (found after publishing).
 
 ### 2. One clean base
 
@@ -248,3 +254,4 @@ Good ideas that wait until the steps above need them.
 | Date | What changed |
 |---|---|
 | 2026-12-22 | First draft. Step 1 started: the merge is done on `integrate/stairs-2026-12-22`, not live. |
+| 2026-12-22 | Step 1 published. Found after: the live site blocks IFC export and solid cutting. Geometry plan written. |

@@ -1,5 +1,10 @@
 # Changelog
 
+## Not released yet · solid cutting and IFC on the live site
+- The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.
+- Large buildings open sooner in 3D. The building is there to look at first, then its floors are joined one by one in the background. On a 14-storey test tower it was 17.7 seconds before anything could be seen; now it is about 3.
+- "A wall stands past the level below" is said once for each level, with the number of walls, instead of once for each wall.
+
 ## Not released yet · the sun card and open roofs
 - The sun card in 3D counts windows only. When a room is open to the sky it now says that the opening in the roof is not counted yet.
 

@@ -1,5 +1,7 @@
 # Geometry plan: from cut walls to real form
 
+> **The order here is replaced by [GEOMETRY-PLAN.md](../GEOMETRY-PLAN.md) (22 Dec 2026).** What is finished, and the detail, still stand.
+
 2026-12-21. **A proposal. Nothing here is built.** Evidence: [PHOTO-01](../editor/photo01/README.md).
 
 ## About the research

@@ -11,7 +11,7 @@ import { minus, joined, READY } from './csg.js';
 import { closed, volume, clipMesh, plate, areaOf, normals, named } from './loft.js';
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
 import { frame } from './openings.js';
-import { union, ringArea, intersect, CELL_IN, centerline, closest } from './walls.js';
+import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
 import { wallPrisms, shapesOf, DOOR_H, CUT } from './prisms.js';
 
@@ -48,24 +48,37 @@ const store = new WeakMap(), byKey = new Map();
 // material, one for each group that is kept apart; fill: glass and frames, as the pieces of prisms.js; say: what could not be made
 export function builtLevel(geo, clearIn = null) {
   if (!READY) return null; let by = store.get(geo); if (!by) store.set(geo, (by = new Map())); if (by.has(clearIn)) return by.get(clearIn);
-  const key = keyOf(geo, clearIn); let b = byKey.get(key); if (!b) { const t0 = performance.now(); b = make(geo, clearIn); b.ms = performance.now() - t0; cost = b.ms; if (byKey.size > 24) byKey.delete(byKey.keys().next().value); } else byKey.delete(key); byKey.set(key, b); by.set(clearIn, b); return b;
+  const key = keyOf(geo, clearIn); let b = byKey.get(key); if (!b) { const t0 = performance.now(); b = make(geo, clearIn); b.ms = performance.now() - t0; cost = b.ms; if (byKey.size > 60) byKey.delete(byKey.keys().next().value); } else byKey.delete(key); byKey.set(key, b); by.set(clearIn, b); return b;
 }
-// The same for a picture that has to follow the hand: a level that took long to work out last time is not worked out while somebody is still changing it. null now, and ready()
-// once it is done, a quarter of a second after the last change. Small levels (most) are always there at once
-let cost = 0, due = 0, asked = []; const SLOW = 40;
+// The same for a picture that has to follow the hand. A small level is there at once. A large one is not worked out while somebody waits: null now, so the picture shows the separate
+// pieces first; the levels are then joined one by one, a quarter of a second after the last change, with room between them for the mouse, and ready() is called when all are done.
+// Every picture asks for all its levels again, so a new question makes the old ones out of date: what is left of them is dropped
+let cost = 0, due = 0, asked = [], turn = 0, sameTurn = false, waiting = false; const SLOW = 40, LARGE = 600;
+export const busy = () => waiting;      // is a level still being joined for the picture?
+const sizeOf = (geo) => { let n = 0; for (const g of geo.walls.values()) for (const r of g.rings) n += r.length; return n; };
 export function builtSoon(geo, clearIn, ready) {
-  if (!READY) return null; const had = store.get(geo)?.get(clearIn) || byKey.get(keyOf(geo, clearIn)); if (had || cost < SLOW) return builtLevel(geo, clearIn);
-  asked = [...asked.slice(-7), [geo, clearIn]]; clearTimeout(due); due = setTimeout(() => { const L = asked; asked = []; for (const q of L) builtLevel(...q); ready(); }, 250); return null;
+  if (!READY) return null; const had = store.get(geo)?.get(clearIn) || byKey.get(keyOf(geo, clearIn)); if (had || (cost < SLOW && sizeOf(geo) < LARGE)) return builtLevel(geo, clearIn);
+  if (!sameTurn) { sameTurn = true; asked = []; turn++; queueMicrotask(() => { sameTurn = false; }); }
+  asked.push([geo, clearIn]); clearTimeout(due); const mine = turn;
+  waiting = true;
+  due = setTimeout(() => { const L = asked; asked = []; const next = () => { if (turn !== mine) return; const q = L.shift(); if (!q) { waiting = false; ready(); return; } builtLevel(...q); setTimeout(next, 8); }; next(); }, 250); return null;
 }
 const keyOf = (geo, c) => JSON.stringify([c, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
 
+// Does a point lie nearer than r to a line of many short pieces? The pieces are sorted into squares first, so a point asks only the few beside it, not the whole curve
+function beside(P, r) {
+  const K = Math.max(2 * r, 4), at = new Map(), key = (i, j) => i * 1e5 + j;
+  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], lo = [0, 1].map((k) => Math.floor((Math.min(a[k], b[k]) - r) / K)), hi = [0, 1].map((k) => Math.floor((Math.max(a[k], b[k]) + r) / K)); for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) { const q = at.get(key(x, y)); if (q) q.push(i); else at.set(key(x, y), [i]); } }
+  return ([x, y]) => (at.get(key(Math.floor(x / K), Math.floor(y / K))) || []).some((i) => { const a = P[i - 1], u = P[i][0] - a[0], v = P[i][1] - a[1], l2 = u * u + v * v, t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / l2)) : 0; return Math.hypot(a[0] + u * t - x, a[1] + v * t - y) < r; });
+}
 // which corners of an outline are only the flat pieces of a curved wall, and which are real
 function smoothOf(walls) {
   const G = walls.filter((g) => g.w), curved = G.filter((g) => isCurved(g.w)).map((g) => ({ P: centerline(g.w), t: g.t, g })); if (!curved.length) return () => false;
   // an end of a curved wall that another wall of the same thickness carries on in the same direction: no edge there. The true directions of the walls, not those of their flat pieces
   const ends = (g) => { const F = frame(g.w), a = F.at(0), b = F.at(F.L); return [[a.p, a.t], [b.p, [-b.t[0], -b.t[1]]]]; }, all = G.map((g) => ({ g, E: ends(g) }));
   for (const c of curved) c.on = ends(c.g).map(([p, d]) => all.some((o) => o.g !== c.g && Math.abs(o.g.t - c.t) < 1e-6 && o.E.some(([q, e]) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.02 && d[0] * e[0] + d[1] * e[1] < -0.9998)));
-  return (p, turn) => turn < 12 && curved.some((c) => { const q = closest(c.P, p); if (q.d >= c.t / 2 + 0.02) return false; const a = Math.hypot(p[0] - c.P[0][0], p[1] - c.P[0][1]), b = Math.hypot(p[0] - c.P.at(-1)[0], p[1] - c.P.at(-1)[1]); return Math.min(a, b) > c.t / 2 + 0.02 || (turn < 4.2 && c.on[a < b ? 0 : 1]); });
+  for (const c of curved) c.by = beside(c.P, c.t / 2 + 0.02);
+  return (p, turn) => turn < 12 && curved.some((c) => { if (!c.by(p)) return false; const a = Math.hypot(p[0] - c.P[0][0], p[1] - c.P[0][1]), b = Math.hypot(p[0] - c.P.at(-1)[0], p[1] - c.P.at(-1)[1]); return Math.min(a, b) > c.t / 2 + 0.02 || (turn < 4.2 && c.on[a < b ? 0 : 1]); });
 }
 
 function make(geo, clearIn) {
