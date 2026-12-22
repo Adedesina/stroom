@@ -139,6 +139,13 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
   ok('a railing as closed boxes: one bar per piece of its line, a post at each corner and at most 4 ft apart', m.every((x) => x.v.length === 8 && x.t.length === 12) && m.length === seg.length + posts && seg.every((l) => l / Math.ceil(l / 48 - 1e-9) <= 48), `${m.length} boxes, ${seg.length} bars, ${posts} posts`);
   ok('a stair of fixed shape keeps its own plan; as runs it has the same treads', ['straight', 'L', 'U'].every((k) => { const o = { id: 'o', x: 2, y: 3, a: 0.3, width: 40, tread: 11, shape: k, side: -1 }, a0 = S.stairPlan(o, 118), a1 = S.stairPlan({ ...o, ...S.asRuns(o, 118) }, 118); return a0.steps.length === a1.steps.length && a0.steps.every((x, i) => bb(x.poly).join() === bb(a1.steps[i].poly).join() && Math.abs(x.top - a1.steps[i].top) < 1e-9); })); }
 
+// ---- holes in a slab from several sources: a stair's well inside an atrium (levels.js, 2026-12-21) ----
+{ const V = await import('./src/levels.js'), W = await import('./src/walls.js'); const sq = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const fp = [sq(0, 0, 40, 40)], atrium = [sq(10, 10, 30, 30).reverse()], well = [sq(12, 12, 18, 28)];      // traced opposite ways, overlapping
+  const raw = V.slabsOf([fp, fp], [[], [...atrium, ...well]]).slabs[1], fixed = V.slabsOf([fp, fp], [[], V.holesOf([atrium, well])]).slabs[1];
+  ok('a stair well inside an atrium leaves no slab over the stair: the holes are made one consistent outline first (the slab is 1600 less 400 = 1200; left as they were, the overlap of 96 comes back)', Math.abs(V.slabArea(fixed) - 1200) < 1e-6 && Math.abs(V.slabArea(raw) - 1296) < 1e-6, [V.slabArea(raw), V.slabArea(fixed)]);
+  const ringed = V.holesOf([[sq(0, 0, 10, 10), sq(3, 3, 7, 7).reverse()]]); ok('a source with a hole in it keeps the hole (a well round a central post)', Math.abs(V.slabArea(ringed) - 84) < 1e-6, V.slabArea(ringed)); void W;
+}
 // ---- bent runs, carrying on without a landing, bodies and railing kinds (stairs.js, 2026-12-21) ----
 { const S = await import('./src/stairs.js'), base = { id: 'b', shape: 'runs', x: 0, y: 0, a: 0, width: 48, tread: 11, mat: 'stone', body: 'solid', rail: { l: true, r: true, h: 36, mat: 'wood', kind: 'slats' } };
   const pl = S.stairPlan({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 16, c: 1 / 12 }] }, 120), f = pl.frames[0], O = [0, 12], rad = pl.walk.map((p) => Math.hypot(p[0] - O[0], p[1] - O[1]));

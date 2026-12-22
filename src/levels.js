@@ -208,6 +208,11 @@ export function outersOf(rings) {
 // wells[i]: the openings cut in slab i, the stairwells of the stairs that climb from level i - 1 (holes kept, so a slab
 // can be a ring with a stairwell in it).
 // covers[i]: the part of level i that the slab above it has to cover (all of it, unless told otherwise).
+// The openings of one slab, from several sources (each stair's well, each lift, the rooms open to below, ...): each source's
+// rings are made one consistent outline first. A ring traced one way and an overlapping one traced the other way would
+// otherwise cancel where they overlap (the winding rule), and the slab would come back there: a lid over a stair that
+// rises inside an atrium.
+export const holesOf = (groups) => groups.flatMap((g) => (g && g.length ? union(g) : []));
 export function slabsOf(fps, wells = [], covers = fps) {
   const slabs = fps.map((fp, i) => {
     const solid = i === 0 ? fp : outersOf(union([...covers[i - 1], ...fp]));

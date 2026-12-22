@@ -7,6 +7,8 @@
 - How a stair is built: Solid (one sculpted body with a smooth underside), On a beam (thin treads floating on one central beam) or Blocks. Stone joins concrete, wood and steel.
 - Railings: Posts, Glass (panels under a handrail), Solid side (a full-height side in the stair's own material) or Slats. They follow the curve. The card sets the railing height.
 - Walls and guards have Circle: click the middle, then how far out. A round guard on an upper level, with the room inside set to "Open to below" and the new "Open to the sky" on the top level, cuts a round hole in the floor and in the roof.
+- Fixed: a stair rising inside a room open to below had a lid over it. Where its hole and the room's hole overlapped they cancelled out, and the floor came back there. The holes in a floor are now joined first.
+- An opening in a guard (or any wall lower than a person) is a gap all the way up. Before, an "Arch" there kept a round top that sprang from the floor, so part of the guard still stood across the gap.
 - Fixed: in IFC, a wall curved exactly half a circle (two of them make a round guard) was written with broken arcs that some readers refuse.
 - A run that carries straight on into the next is one flight: the advice that a flight climbs too far with no landing now counts it whole.
 - IFC: curved flights (CURVED, in a CURVED_RUN_STAIR or SPIRAL_STAIR), the beam as a stringer, glass panels as glass plates, railings as handrail, guardrail or balustrade. Checked by IfcOpenShell, which shares no code with Stroom; not yet opened in Revit or another design program.

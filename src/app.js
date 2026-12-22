@@ -177,7 +177,7 @@ const curOver = () => lv.activeLevel(project).over;
 // the stairwells cut in each slab: slab i is opened by the stairs climbing from level i - 1
 // and by the rooms on level i that are open to below
 // and by tall openings: the floor stops at their glass (through.js)
-const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).flatMap((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || []), ...atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])] : []));
+const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? lv.holesOf([...(levels[i - 1].stairPlans || []).map((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => [x.outline]), l.opens || [], atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])]) : []));
 const coverOf = (s, geo, fp) => { const g = lv.openAbove(s); return g.size ? lv.footprint(geo, g) : fp; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
@@ -770,7 +770,9 @@ function dimsFor(F, pl, width) {
 function inOp(kind, wallId, sc, id) {
   const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const width = n.width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol: 8 / view.scale }); if (!pl) return null;
   if (kind === 'door') return { t: 'addDoor', id, wall: wallId, s: pl.s, width, swing: 1, hinge: 0 };
-  const head = Math.min(n.head, wallHs(state, w), state.clearH ?? 1e4); return { t: 'addWin', id, wall: wallId, s: pl.s, width, sill: n.sill, head, glaze: 'curved', ...(kind === 'arch' ? { fill: 'none', shape: { k: 'arch', rise: Math.min(n.width / 2, head - n.sill) } } : {}) };
+  // an opening in a guard or another wall lower than a person is a gap: there is no wall over it for an arch to spring in
+  const head = Math.min(n.head, wallHs(state, w), state.clearH ?? 1e4), gap = w.kind === 'guard' || wallHs(state, w) < lv.COVER_MIN;
+  return { t: 'addWin', id, wall: wallId, s: pl.s, width, sill: n.sill, head, glaze: 'curved', ...(kind === 'arch' ? { fill: 'none', ...(gap ? {} : { shape: { k: 'arch', rise: Math.min(n.width / 2, head - n.sill) } }) } : {}) };
 }
 function placeIn(wallId, sc) {
   const kind = ui.setIn, id = rid(kind === 'door' ? 'd' : 'n'), op = inOp(kind, wallId, sc, id); if (!op) { paint(); return toast(`No room for ${kind === 'arch' ? 'an arch' : `a ${kind}`} ${fmtIn(ui.openNext[kind].width)} wide on this wall`); }
