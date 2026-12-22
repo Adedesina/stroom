@@ -32,7 +32,14 @@ class App:
     def drag(self, a, b): a, b = self.at(*a), self.at(*b); self.p.mouse.move(*a, steps=4); self.p.mouse.down(); self.p.mouse.move(*b, steps=12); self.p.mouse.up(); self.w(200)
     def tool(self, k): self.p.click(f'.dock .ti[data-k={k}]'); self.w(420)
     def key(self, k): self.p.keyboard.press(k); self.w(140)
-    def tile(self, name): self.p.locator('.tac').get_by_role('radio', name=name, exact=True).click(); self.w(150)
+    def tile(self, name):      # a tray with pages (the stair tray: Shape, Finish) turns to the page the tile is on first
+        t = self.p.locator('.tac').get_by_role('radio', name=name, exact=True)
+        if not (t.count() == 1 and t.is_visible()):
+            for pg in ('Finish', 'Shape'):
+                b = self.p.locator('.tac').get_by_role('radiogroup', name='Show').get_by_role('radio', name=pg, exact=True)
+                if b.count(): b.click(); self.w(100)
+                if t.is_visible(): break
+        t.click(); self.w(150)
     def knob(self, name, keys): s = self.p.locator('.tac').get_by_role('slider', name=name, exact=True); s.focus(); [self.key(k) for k in keys]; self.w(200); return s
     def shot(self, n): self.p.screenshot(path=str(SHOTS / f'{n}.png'))
     def ids(self): return self.ev('__rg.studio.api.ids()')

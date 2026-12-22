@@ -753,9 +753,17 @@ export function analyze(s, opts = {}) {
     for (const pl of ownSt) if (!pl.lift) {
       const k = `stair:${pl.id}`, at = ctr(pl.outline);
       if (pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in`, at, stair: pl.id });
+      // a run that bends: its treads are wedges, measured at the narrow end and 12 in in from it (advice, like every code rule)
+      for (const f of pl.frames || []) if (f.c) {
+        const hwc = pl.width / 12, rin = Math.max(2 / 6, 1 / Math.abs(f.c) - hwc), dphi = (pl.T / 6) * Math.abs(f.c), narrow = rin * dphi * 6, walk = (rin + 2) * dphi * 6, mid = ctr(pl.steps.find((x) => x.run === f.k)?.poly || pl.outline);
+        if (narrow < RULES.stairWinderNarrow.value - 1e-9) add({ key: `${k}:narrow:${f.k}`, level: 'hard', rule: 'stairWinderNarrow', msg: `Run ${f.k + 1} turns so tightly its treads are ${Math.floor(narrow * 10) / 10} in at the narrow end: at least ${RULES.stairWinderNarrow.value} in`, at: mid, stair: pl.id });
+        if (walk < RULES.stairWinderWalk.value - 1e-9) add({ key: `${k}:walk:${f.k}`, level: 'hard', rule: 'stairWinderWalk', msg: `Run ${f.k + 1}: treads ${Math.floor(walk * 10) / 10} in deep 12 in from the narrow end: at least ${RULES.stairWinderWalk.value} in`, at: mid, stair: pl.id });
+      }
+      if (pl.rails?.length && (pl.rails[0].h < RULES.stairRailH.value - 1e-9 || pl.rails[0].h > RULES.stairRailH.max + 1e-9)) add({ key: `${k}:railh`, level: 'soft', rule: 'stairRailH', msg: `Railing ${pl.rails[0].h} in above the nosings: ${RULES.stairRailH.value} to ${RULES.stairRailH.max} in`, at, stair: pl.id });
+      if (pl.rails?.some((r) => (r.kind || 'posts') === 'posts')) add({ key: `${k}:gap`, level: 'soft', rule: 'guardGap', msg: `A railing of a top rail on posts leaves openings wider than ${RULES.guardGap.value} in: glass, slats or solid close them`, at, stair: pl.id });
       if (pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
       if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
-      if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
+      if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : pl.shape === 'runs' ? 'a landing between two runs' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
       if (blocked(pl.outline) || pl.near && blocked(pl.near)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });
       // the landing at the foot has to be floor: the opening of the stair (or lift) that arrives here may reach under it

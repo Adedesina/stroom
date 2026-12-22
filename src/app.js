@@ -9,7 +9,7 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
@@ -17,7 +17,7 @@ import * as siteC from './site.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary } from './lifts.js';
-import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS } from './stairs.js';
+import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
@@ -226,6 +226,8 @@ function finishStack() {
   const me = stack.levels[stack.cur]; me.geo = A.geo; me.fp = lv.footprint(A.geo); me.cover = coverOf(state, A.geo, me.fp); me.opens = opensOf(state, A.geo);
   me.stairPlans = (A.stairs || []).filter((p) => !p.lift);
   const sl = lv.slabsOf(stack.levels.map((l) => l.fp), wellsOf(stack.levels), stack.levels.map((l) => l.cover)); stack.slabs = sl.slabs; stack.roof = sl.roof;
+  // a room of the top level open to the sky: the roof has a hole the room's shape (a skylight, an open court)
+  { const top = stack.levels[stack.levels.length - 1], ts = top && (top.id === project.activeLevel ? state : levelState(top.id)), sky = top?.geo && ts ? enclosure(top.geo, Object.values(ts.rooms || {}).filter((t) => t.sky).map((t) => [t.x, t.y])) : []; stack.sky = sky; if (sky.length && stack.roof.length) stack.roof = difference(stack.roof, sky); }
   const way = siteC.inTheWay(ui.siteGeo, stack.levels[0].fp), wk = [...way].sort().join();
   if (ui.siteGeo && wk !== (ui.siteGeo.way || '')) ui.siteGeo = { ...ui.siteGeo, way: wk, buildings: ui.siteGeo.buildings.map((b) => (!!b.way === way.has(b.id) ? b : { ...b, way: way.has(b.id) })) };
   ui.stairsDown = A.stairsIn || [];
@@ -693,6 +695,7 @@ function hitHandle(p) {
   // a stair drawn run by run: the end of each run (drag it to add or take away risers) and the start of every run after the first (drag it to move that run and those after it)
   const sst = ui.sel && state.stairs?.[ui.sel], spl = sst?.shape === 'runs' && (A.stairs || []).find((x) => x.id === sst.id);
   if (spl) for (const l of spl.landings) if (dist(q, l.grip) < tol) return { kind: 'landing', id: sst.id, k: l.run };
+  if (spl) for (const f of spl.frames) if (f.L > 0 && dist(q, runPoint(f, f.L / 2)) < tol) return { kind: 'runBend', id: sst.id, k: f.k };
   if (spl) for (const f of spl.frames) { if (dist(q, f.e) < tol) return { kind: 'runEnd', id: sst.id, k: f.k }; if (f.k > 0 && dist(q, f.s) < tol) return { kind: 'runStart', id: sst.id, k: f.k }; }
   for (const r of ui.rounds || []) if (dist(q, r.at) < tol) return { kind: 'round', r };
   if (w) {
@@ -887,8 +890,8 @@ const stairLook = () => ({ ...stairDefaults(), ...runsDefaults(), ...(ui.stairLa
 const stairNeed = () => { const d = stairLook(); return Math.max(2, Math.ceil(curHeight() / (d.riser || RULES.stairRiser.value) - 1e-9)); };
 function draftStair(runs, extra = null, fit = false) {
   const all = extra ? [...runs, extra] : runs; if (!all.length) return null; const d = stairLook(), o = all[0].s, a = Math.atan2(all[0].w[1], all[0].w[0]), U = all[0].w, V = [-U[1], U[0]];
-  const loc = all.map((r) => { const q = [r.s[0] - o[0], r.s[1] - o[1]]; return { a: +(q[0] * U[0] + q[1] * U[1]).toFixed(6), b: +(q[0] * V[0] + q[1] * V[1]).toFixed(6), d: +Math.atan2(r.w[0] * V[0] + r.w[1] * V[1], r.w[0] * U[0] + r.w[1] * U[1]).toFixed(9), n: r.n }; });
-  return { shape: 'runs', x: +o[0].toFixed(6), y: +o[1].toFixed(6), a, width: d.width, tread: d.tread, ...(d.riser ? { riser: d.riser } : {}), runs: loc, mat: d.mat, rail: { ...d.rail }, ...(fit ? {} : {}) };
+  const loc = all.map((r) => { const q = [r.s[0] - o[0], r.s[1] - o[1]]; return { a: +(q[0] * U[0] + q[1] * U[1]).toFixed(6), b: +(q[0] * V[0] + q[1] * V[1]).toFixed(6), d: +Math.atan2(r.w[0] * V[0] + r.w[1] * V[1], r.w[0] * U[0] + r.w[1] * U[1]).toFixed(9), n: r.n, ...(r.c ? { c: +r.c.toFixed(9) } : {}) }; });
+  return { shape: 'runs', x: +o[0].toFixed(6), y: +o[1].toFixed(6), a, width: d.width, tread: d.tread, ...(d.riser ? { riser: d.riser } : {}), runs: loc, mat: d.mat, body: d.body || 'solid', rail: { ...d.rail } };
 }
 const runsLeft = () => stairNeed() - (ui.stairDraft?.runs || []).reduce((a, r) => a + r.n, 0);
 // a way to climb: straight on, square to the first run, or at 15° steps when it is clearly not
@@ -899,9 +902,9 @@ function runWay(from, p) {
 }
 // where the next run can start: the places that make a square landing, beside the last run or straight on from it
 function nextStarts() {
-  const r = ui.stairDraft.runs.at(-1); if (!r) return []; const d = stairLook(), W = d.width / CELL_IN, hw = W / 2, L = (r.n - 1) * d.tread / CELL_IN, e = [r.s[0] + r.w[0] * L, r.s[1] + r.w[1] * L], v = [-r.w[1], r.w[0]];
-  const P = (a, b) => [e[0] + r.w[0] * a + v[0] * b, e[1] + r.w[1] * a + v[1] * b];
-  return [{ p: P(hw, hw), w: v, say: 'Turn right' }, { p: P(hw, -hw), w: [-v[0], -v[1]], say: 'Turn left' }, { p: P(0, W), w: [-r.w[0], -r.w[1]], say: 'Turn back, right' }, { p: P(0, -W), w: [-r.w[0], -r.w[1]], say: 'Turn back, left' }, { p: P(W, 0), w: r.w, say: 'Straight on' }];
+  const r = ui.stairDraft.runs.at(-1); if (!r) return []; const d = stairLook(), W = d.width / CELL_IN, hw = W / 2, T = d.tread / CELL_IN, L = (r.n - 1) * T, { e, we: rw, ve: v } = runEnd(r.s, r.w, r.c || 0, L);
+  const P = (a, b) => [e[0] + rw[0] * a + v[0] * b, e[1] + rw[1] * a + v[1] * b];
+  return [{ p: P(T, 0), w: rw, say: 'Carry on, no landing' }, { p: P(hw, hw), w: v, say: 'Turn right' }, { p: P(hw, -hw), w: [-v[0], -v[1]], say: 'Turn left' }, { p: P(0, W), w: [-rw[0], -rw[1]], say: 'Turn back, right' }, { p: P(0, -W), w: [-rw[0], -rw[1]], say: 'Turn back, left' }, { p: P(W, 0), w: rw, say: 'Straight on' }];
 }
 function stairHover(p) {
   if (ui.tool === 'lift') { if (!ui.stairDraft) { const sn = snapPoint(p); ui.snap = sn; ui.stairGhost = stairGhostAt([sn.x, sn.y], ui.cs?.a || 0); } else { const f = ui.stairDraft.foot, sn = snapPoint(p, f); ui.snap = sn; if (dist(f, [sn.x, sn.y]) > 0.5) ui.stairDraft.a = Math.atan2(sn.y - f[1], sn.x - f[0]); ui.stairGhost = stairGhostAt(f, ui.stairDraft.a); } paint(); return; }
@@ -915,11 +918,22 @@ function stairHover(p) {
     ui.stairTip = { at: at.p, text: D ? `${runsLeft()} risers to go: click where the next run starts` : `${stairNeed()} risers to the level above: click where the first riser stands` };
     paint(); return;
   }
-  const w = dist(D.start, q) < 0.75 ? D.hint || D.runs.at(-1)?.w || [Math.cos(ui.cs?.a || 0), Math.sin(ui.cs?.a || 0)] : runWay(D.start, q), L = Math.max(0, (q[0] - D.start[0]) * w[0] + (q[1] - D.start[1]) * w[1]), left = runsLeft(), n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
+  const left = runsLeft();
+  if (D.end || (ui.stairBent && D.hint && dist(D.start, q) > 0.75)) {   // a bent run: from its start to the end clicked, bowing out through the pointer (a three-point arc); carried on from a run, it leaves the way that run ends (a tangent arc to the pointer)
+    const arc = D.end ? arcRun(D.start, D.end, q) : tangentArc(D.start, D.hint, q), sw = arc ? arc.c * arc.L : 0; let c = arc?.c || 0;
+    if (arc && c && !altDown) { const snapTo = Math.round(sw / (Math.PI / 12)) * (Math.PI / 12); if (snapTo) c = snapTo / arc.L; }   // the whole turn in 15° steps
+    const L = arc ? (c ? Math.abs((c * arc.L) / c) : arc.L) : 0, n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
+    D.cur = { s: D.start, w: arc?.w || [1, 0], n, ...(c ? { c } : {}) }; ui.snap = null;
+    ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
+    const end = runEnd(D.start, D.cur.w, c, (n - 1) * T).e;
+    ui.stairTip = { at: end, text: `${n} risers turning ${Math.round(Math.abs(c * (n - 1) * T) * 180 / Math.PI)}°${left - n > 0 ? `, ${left - n} to go` : ': the top'}` };
+    paint(); return;
+  }
+  const w = dist(D.start, q) < 0.75 ? D.hint || D.runs.at(-1)?.w || [Math.cos(ui.cs?.a || 0), Math.sin(ui.cs?.a || 0)] : runWay(D.start, q), L = Math.max(0, (q[0] - D.start[0]) * w[0] + (q[1] - D.start[1]) * w[1]), n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
   D.cur = { s: D.start, w, n }; ui.snap = null;
   ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
   const e = [D.start[0] + w[0] * (n - 1) * T, D.start[1] + w[1] * (n - 1) * T];
-  ui.stairTip = { at: e, text: `${n} risers${left - n > 0 ? `, ${left - n} to go` : ': the top'}` };
+  ui.stairTip = { at: e, text: ui.stairBent ? `${n} risers: click where the run ends, then bow it out` : `${n} risers${left - n > 0 ? `, ${left - n} to go` : ': the top'}` };
   paint();
 }
 function stairClick(p) {
@@ -933,7 +947,8 @@ function stairClick(p) {
   const D = ui.stairDraft;
   if (!D.start) { stairHover(p); D.start = ui.snap ? [ui.snap.x, ui.snap.y] : [p.x, p.y]; D.hint = D.next?.w || null; stairHover(p); return; }
   stairHover(p); if (!D.cur) return;
-  D.runs.push(D.cur); D.start = null; D.cur = null;
+  if (ui.stairBent && !D.end && !D.hint) { const sn = snapPoint(p); D.end = [sn.x, sn.y]; stairHover(p); return; }   // a bent run: its end, then how far it bows
+  D.runs.push(D.cur); D.start = null; D.cur = null; D.end = null;
   const left = runsLeft(); if (left < 2) { D.runs.at(-1).n += left; finishStair(); return; }
   stairHover(p);
 }
@@ -946,7 +961,7 @@ function finishStair() {
   const pl = (A.stairs || []).find((x) => x.id === id); if (pl) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
   studio?.tray?.say?.(); return true;
 }
-function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
+function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
 function stairPanel(el, id) {
   if (isLift(state.stairs[id])) { liftPanel(el, id); return; }
   const st = state.stairs[id], pl = (A.stairs || []).find((x) => x.id === id), mine = A.checks.filter((c) => c.stair === id);
@@ -954,7 +969,8 @@ function stairPanel(el, id) {
   const R = (k) => `<small>${esc(RULES[k].source)} · ${RULES[k].status}</small>`;
   el.innerHTML = `<h3>Stair</h3><p class="muted">${pl ? esc(stairSummary(pl)) : ''} · ${up ? `up to ${esc(up.name)}` : 'no level above yet'}</p>
     ${st.shape === 'runs' ? `<p class="muted">${pl ? `${pl.flights.length} run${pl.flights.length > 1 ? 's' : ''}: ${pl.flights.join(' + ')} risers. Drag the dots on the plan to change a run` : ''}</p>
-    <div class="row"><label>Made of <select id="stMat">${Object.entries(MATS).map(([k, t]) => `<option value="${k}" ${st.mat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <div class="row"><label>Made of <select id="stMat">${Object.entries(MATS).map(([k, t]) => `<option value="${k}" ${st.mat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Built as <select id="stBody">${Object.entries(BODIES).map(([k, t]) => `<option value="${k}" ${(st.body || 'blocks') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <div class="row"><label>Railing <select id="stRk">${Object.entries(RAIL_KINDS).map(([k, t]) => `<option value="${k}" ${(st.rail?.kind || 'posts') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
     <div class="row"><label><input type="checkbox" id="stRl" ${st.rail?.l ? 'checked' : ''}> Railing left</label><label><input type="checkbox" id="stRr" ${st.rail?.r ? 'checked' : ''}> Railing right</label><label>of <select id="stRm">${Object.entries(RAIL_MATS).map(([k, t]) => `<option value="${k}" ${st.rail?.mat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>` : `
     <div class="row stair-shapes">${STAIR_SHAPES.map(([k, t]) => `<button data-shape="${k}" class="${st.shape === k ? 'on' : ''}" title="${esc(t)}">${t.split(',')[0]}</button>`).join('')}</div>
     ${st.shape !== 'straight' && pl?.shape !== 'straight' ? `<div class="row"><button id="stSide">Turn ${st.side < 0 ? 'right' : 'left'} instead</button></div>` : ''}
@@ -976,6 +992,8 @@ function stairPanel(el, id) {
   if ($('stRuns')) $('stRuns').onclick = () => commit({ t: 'setStair', id, set: asRuns(st, curHeight()), label: 'Made a stair editable run by run' });
   if ($('stMat')) $('stMat').onchange = (e) => set({ mat: e.target.value }, `Stair of ${e.target.value}`);
   for (const [k, side] of [['stRl', 'l'], ['stRr', 'r']]) if ($(k)) $(k).onchange = (e) => set({ rail: { ...(st.rail || runsDefaults().rail), [side]: e.target.checked } }, e.target.checked ? 'Added a railing' : 'Took a railing off');
+  if ($('stBody')) $('stBody').onchange = (e) => set({ body: e.target.value }, `Stair built as ${BODIES[e.target.value].toLowerCase()}`);
+  if ($('stRk')) $('stRk').onchange = (e) => set({ rail: { ...(st.rail || runsDefaults().rail), kind: e.target.value } }, `Railing of ${RAIL_KINDS[e.target.value].toLowerCase()}`);
   if ($('stRm')) $('stRm').onchange = (e) => set({ rail: { ...(st.rail || runsDefaults().rail), mat: e.target.value } }, `Railings of ${e.target.value}`);
   const inch = (v) => (/^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v));   // a bare number here is inches
   num2($('stW'), (v) => { const i = inch(v); if (i == null) return toast('Type a width like 36 or 3\'6'); if (!sizeOk('width', i)) return toast(sizeSay('width')); set({ width: Math.round(i * 4) / 4 }, `Stair ${Math.round(i * 4) / 4} in wide`); });
@@ -1258,17 +1276,27 @@ cv.addEventListener('pointermove', (e) => {
     previewOp(drag.op); return;
   }
   if (drag.mode === 'landing') {     // the far edge of a landing: deeper or shallower along the way in, the runs after it follow
-    const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k], l = pl?.landings[drag.k]; if (!l) return;
-    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.w[0] + (p.y - l.grip[1]) * f.w[1]) * CELL_IN, want = Math.max(l.turn ? st.width : 12, altDown ? raw : Math.round(raw / g) * g), dd = (want - l.depth) / CELL_IN, d = [Math.cos(st.runs[drag.k].d || 0), Math.sin(st.runs[drag.k].d || 0)];
+    const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k], l = pl?.landings.find((x) => x.run === drag.k); if (!l) return;
+    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.we[0] + (p.y - l.grip[1]) * f.we[1]) * CELL_IN, want = Math.max(l.turn ? st.width : 12, altDown ? raw : Math.round(raw / g) * g), dd = (want - l.depth) / CELL_IN, ang = (st.runs[drag.k].d || 0) + (st.runs[drag.k].c || 0) * f.L, d = [Math.cos(ang), Math.sin(ang)];
     const runs = st.runs.map((r, j) => (j > drag.k ? { ...r, a: +(r.a + d[0] * dd).toFixed(6), b: +(r.b + d[1] * dd).toFixed(6) } : { ...r }));
     ui.hover = { x: l.grip[0], y: l.grip[1], text: `landing ${ftIn(Math.round(want))} deep` };
     drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Landing ${drag.k + 1} of a stair ${Math.round(want)} in deep` }; previewOp(drag.op); return;
+  }
+  if (drag.mode === 'runBend') {   // the middle of a run: drag it sideways to bend the run (its risers stay); the runs after it follow its end
+    const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k]; if (!f) return;
+    const q = [p.x, p.y], mid = (c) => runPoint({ s: f.s, w: f.w, v: f.v, c }, f.L / 2), lim = 1.9 * Math.PI / f.L;
+    let best = 0, bd = Infinity; for (let i = -200; i <= 200; i++) { const c = lim * i / 200, m = mid(c), dd = Math.hypot(m[0] - q[0], m[1] - q[1]); if (dd < bd) { bd = dd; best = c; } }
+    for (let h = lim / 200; h > 1e-7; h /= 2) for (const c of [best - h, best + h]) { const m = mid(c), dd = Math.hypot(m[0] - q[0], m[1] - q[1]); if (dd < bd) { bd = dd; best = c; } }
+    if (!altDown) { const step = Math.PI / 12, sw = Math.round(best * f.L / step) * step; best = sw / f.L; }   // the whole turn in 15° steps
+    const runs = bendRun(st, f, drag.k, best);
+    const deg = Math.round(best * f.L * 180 / Math.PI), m = mid(best); ui.hover = { x: m[0], y: m[1], text: deg ? `run ${drag.k + 1} turns ${Math.abs(deg)}° ${deg > 0 ? 'right' : 'left'}` : `run ${drag.k + 1} straight` };
+    drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Run ${drag.k + 1} of a stair bent ${Math.abs(deg)}°` }; previewOp(drag.op); return;
   }
   if (drag.mode === 'runEnd' || drag.mode === 'runStart') {
     const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k]; if (!f) return;
     const runs = st.runs.map((r) => ({ ...r })), U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]];
     if (drag.mode === 'runEnd') {
-      const T = st.tread / CELL_IN, L = (p.x - f.s[0]) * f.w[0] + (p.y - f.s[1]) * f.w[1], last = drag.k === runs.length - 1, room = pl.n - 2 * (runs.length - 1);
+      const T = st.tread / CELL_IN, L = alongRun(f, [p.x, p.y]), last = drag.k === runs.length - 1, room = pl.n - 2 * (runs.length - 1);
       const n = Math.max(2, Math.min(room, Math.round(L / T) + 1)); runs.forEach((r, k) => { r.n = pl.flights[k]; });
       if (last && runs.length > 1) { const prev = runs[drag.k - 1]; prev.n = Math.max(2, prev.n - (n - f.n)); }
       runs[drag.k].n = n; const left = pl.n - runs.reduce((a, r) => a + r.n, 0);
@@ -1401,7 +1429,7 @@ cv.addEventListener('pointerup', (e) => {
   }
   if (d.mode === 'rotate') { preview = null; ui.turn = null; ui.hover = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'moveSel') { preview = null; ui.snap = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
-  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'via' || d.mode === 'translate' || d.mode === 'round' || d.mode === 'runEnd' || d.mode === 'runStart' || d.mode === 'landing') {
+  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'via' || d.mode === 'translate' || d.mode === 'round' || d.mode === 'runEnd' || d.mode === 'runStart' || d.mode === 'landing' || d.mode === 'runBend') {
     preview = null; ui.snap = null; ui.hover = null;
     if (d.moved && d.op) { if (d.mode === 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } commit(d.op); } else { if (d.id && d.mode !== 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } recompute({ keepForks: true }); }
     return;
@@ -1983,7 +2011,7 @@ function roomCard() {
     <div class="props"><label>Name<input id="rmN" type="text" maxlength="40" value="${esc(t.name || '')}" placeholder="${esc(r.name)}"></label>
       <label class="wide">Use<select id="rmU"><option value="">From what is in it</option>${USE_GROUPS.map((g) => `<optgroup label="${g}">${USES.filter((x) => x.group === g).map((x) => `<option ${x.name === t.use ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
     ${r.people && !r.open ? `<p class="muted">${r.people} people at ${u.load} sf each<small>${esc(u.basis)}. Counted on the area inside the walls.</small></p>` : ''}
-    ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button></div>`}`;
+    ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button>`}${lv.activeLevel(project).index === lv.levelList(project).length - 1 ? `${ground ? '<div class="row opts">' : ''}<button id="rmS" class="${t.sky ? 'on' : ''}" title="Takes the roof off over this room: a skylight, an open court">Open to the sky</button></div>` : ground ? '' : '</div>'}`;
 }
 function wireRoomCard(el) {
   el.querySelectorAll('[data-room]').forEach((b) => (b.onclick = () => { const r = A.rooms[+b.dataset.room]; ui.roomPt = [r.label.x, r.label.y]; renderPanel(); $('rmN')?.focus(); }));
@@ -1992,6 +2020,7 @@ function wireRoomCard(el) {
   num2($('rmN'), (v) => set({ name: v.trim().slice(0, 40) }, v.trim() ? `Named a room ${v.trim().slice(0, 40)}` : 'Cleared a room name'));
   $('rmU').onchange = (e) => set({ use: e.target.value }, e.target.value ? `${r.name}: use set to ${e.target.value}` : `${r.name}: use cleared`);
   if ($('rmO')) $('rmO').onclick = () => set({ open: !r.said?.open }, r.said?.open ? `${r.name}: floor put back` : `${r.name}: open to below`);
+  if ($('rmS')) $('rmS').onclick = () => set({ sky: !r.said?.sky }, r.said?.sky ? `${r.name}: roof put back` : `${r.name}: open to the sky`);
 }
 // what the wall and arc tools draw: shown only while one of them is in hand
 // the thickness the next walls are drawn with (per kind), until it is changed

@@ -14,7 +14,7 @@ import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
 import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
-import { stairPlan, asRuns, flightProfile, railMesh } from './stairs.js';
+import { stairPlan, asRuns, flightProfile, railMesh, stairMesh } from './stairs.js';
 
 const MM = 152.4, IN = 25.4, C64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
 const s_ = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -352,7 +352,11 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     if (!pl.frames) { const r = asRuns(sst, pl.rise); if (r) pl = stairPlan({ ...sst, ...r, rail: { l: false, r: false } }, pl.rise); }
     const key = `${lv}/stair/${pl0.id}`, fS = place(st, w(pl.path[0]), wd(pl.u), elev), R = pl.R * IN, T = pl.T * IN, Wmm = pl.width * IN, waist = 6 * IN, body = [], rails = [];
     const blocks = (polys, top) => shape(polys.map((q) => solid(profile(refit(ringArea(q) < 0 ? [...q].reverse() : q), fS), Math.max(0, top - 10 * IN), Math.min(10 * IN, top))));
+    // a bent run, a run the treads carry on from with no landing, or treads on a beam: the flight as the closed pieces the 3D view shows
+    const pieces = pl.frames && pl.shape === 'runs' ? stairMesh(pl) : null, asMesh = (fr) => pieces && (fr.c || pl.body === 'beam' || pl.steps.some((x) => x.join && x.run === fr.k));
+    const meshShape = (list) => faceted(mesh(list, (p) => [p[0], p[1]], fS, 0));
     if (pl.frames) for (const fr of pl.frames) {
+      if (asMesh(fr)) { body.push(await std('IfcStairFlight', `${key}/flight/${fr.k}`, `${pl0.id}:flight:${fr.k + 1}`, `Flight ${fr.k + 1}`, place(fS, fS.o, fS.d, elev), meshShape(pieces.filter((x) => x.kind === 'tread' && x.run === fr.k)), new I.IfcInteger(fr.n), new I.IfcInteger(fr.n - 1 + (pl.steps.some((x) => x.join && x.run === fr.k) ? 1 : 0)), P(R), P(T), I.IfcStairFlightTypeEnum[fr.c ? 'CURVED' : 'STRAIGHT'])); continue; }
       const ff = place(fS, w(fr.s), wd(fr.w), elev + fr.h0 * IN), q = flightProfile(fr.n, R, T, waist).reverse();
       const prof = E('IfcArbitraryClosedProfileDef', I.IfcProfileTypeEnum.AREA, null, E('IfcPolyline', [...q, q[0]].map((p) => pt(p[0], p[1]))));
       const sol = E('IfcExtrudedAreaSolid', prof, E('IfcAxis2Placement3D', pt(0, Wmm / 2, 0), dir(0, -1, 0), dir(1, 0, 0)), dir(0, 0, 1), P(Wmm));
@@ -361,16 +365,26 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
       let i0 = 0; for (const [k, n] of pl.flights.entries()) { const mine = pl.steps.filter((x) => x.i > i0 && x.i < i0 + n); i0 += n; if (!mine.length) continue;
         body.push(await std('IfcStairFlight', `${key}/flight/${k}`, `${pl0.id}:flight:${k + 1}`, `Flight ${k + 1}`, place(fS, fS.o, fS.d, elev), shape(mine.map((x) => solid(profile(refit(ringArea(x.poly) < 0 ? [...x.poly].reverse() : x.poly), fS), x.top * IN - 10 * IN, 10 * IN))), new I.IfcInteger(n), new I.IfcInteger(n - 1), P(R), P(T), I.IfcStairFlightTypeEnum.STRAIGHT)); }
     }
-    for (const [i, l] of pl.landings.entries()) body.push(await std('IfcSlab', `${key}/landing/${i}`, `${pl0.id}:landing:${i + 1}`, `Landing ${i + 1}`, place(fS, fS.o, fS.d, elev), blocks([l.poly], l.top * IN), I.IfcSlabTypeEnum.LANDING));
-    for (const r of pl.rails || []) rails.push(await std('IfcRailing', `${key}/rail/${r.side}`, `${pl0.id}:rail:${r.side}`, `Railing, ${r.side === 'l' ? 'left' : 'right'} going up`, place(fS, fS.o, fS.d, elev), faceted(mesh(railMesh(r), (p) => [p[0], p[1]], fS, 0)), I.IfcRailingTypeEnum.HANDRAIL));
-    const shapeType = pl.frames?.length === 1 ? 'STRAIGHT_RUN_STAIR' : pl.frames?.length === 2 ? ({ 0: 'TWO_STRAIGHT_RUN_STAIR', 1: 'QUARTER_TURN_STAIR', 2: 'HALF_TURN_STAIR' }[Math.round(Math.abs(Math.atan2(pl.frames[0].w[0] * pl.frames[1].w[1] - pl.frames[0].w[1] * pl.frames[1].w[0], pl.frames[0].w[0] * pl.frames[1].w[0] + pl.frames[0].w[1] * pl.frames[1].w[1])) / (Math.PI / 2))] || 'NOTDEFINED') : 'NOTDEFINED';
+    for (const [i, l] of pl.landings.entries()) body.push(await std('IfcSlab', `${key}/landing/${i}`, `${pl0.id}:landing:${i + 1}`, `Landing ${i + 1}`, place(fS, fS.o, fS.d, elev), pieces && pl.body !== 'blocks' ? meshShape(pieces.filter((x) => x.kind === 'landing' && x.i === i)) : blocks([l.poly], l.top * IN), I.IfcSlabTypeEnum.LANDING));
+    const beam = pieces?.filter((x) => x.kind === 'beam') || [];
+    if (beam.length) body.push(await std('IfcMember', `${key}/beam`, `${pl0.id}:beam`, 'Beam under the treads', place(fS, fS.o, fS.d, elev), meshShape(beam), I.IfcMemberTypeEnum.STRINGER));
+    // a railing: its handrail, posts, slats or solid guard as one IfcRailing; glass panels as an IfcPlate of glass beside it
+    const glass = [], panels = [];
+    for (const r of pl.rails || []) {
+      const parts = railMesh(r), side = r.side === 'l' ? 'left' : 'right', kind = r.kind || 'posts', gl = parts.filter((b) => b.part === 'glass'), rest = parts.filter((b) => b.part !== 'glass');
+      const h = await std('IfcRailing', `${key}/rail/${r.side}`, `${pl0.id}:rail:${r.side}`, `Railing, ${side} going up${kind === 'posts' ? '' : `: ${kind}`}`, place(fS, fS.o, fS.d, elev), meshShape(rest), I.IfcRailingTypeEnum[kind === 'posts' ? 'HANDRAIL' : kind === 'glass' ? 'GUARDRAIL' : 'BALUSTRADE']);
+      (kind === 'solid' ? panels : rails).push(h);
+      if (gl.length) glass.push(await std('IfcPlate', `${key}/glass/${r.side}`, `${pl0.id}:glass:${r.side}`, `Glass panels, ${side} going up`, place(fS, fS.o, fS.d, elev), meshShape(gl), I.IfcPlateTypeEnum.NOTDEFINED));
+    }
+    const shapeType = pl.frames?.some((f) => f.c) ? (pl.frames.length === 1 && Math.abs(pl.frames[0].c * pl.frames[0].L) > 1.5 * Math.PI ? 'SPIRAL_STAIR' : 'CURVED_RUN_STAIR') : pl.frames?.length === 1 ? 'STRAIGHT_RUN_STAIR' : pl.frames?.length === 2 ? ({ 0: 'TWO_STRAIGHT_RUN_STAIR', 1: 'QUARTER_TURN_STAIR', 2: 'HALF_TURN_STAIR' }[Math.round(Math.abs(Math.atan2(pl.frames[0].w[0] * pl.frames[1].w[1] - pl.frames[0].w[1] * pl.frames[1].w[0], pl.frames[0].w[0] * pl.frames[1].w[0] + pl.frames[0].w[1] * pl.frames[1].w[1])) / (Math.PI / 2))] || 'NOTDEFINED') : 'NOTDEFINED';
     const hs = await std('IfcStair', key, pl0.id, `Stair ${pl0.id}`, fS, null, I.IfcStairTypeEnum[shapeType]); inStorey.push(hs);
-    E('IfcRelAggregates', await G(`${key}/parts`), null, null, null, hs, [...body, ...rails]);
-    E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, body, matOf(pl.mat || 'concrete'));
+    E('IfcRelAggregates', await G(`${key}/parts`), null, null, null, hs, [...body, ...rails, ...panels, ...glass]);
+    E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, [...body, ...panels], matOf(pl.mat || 'concrete'));
+    if (glass.length) E('IfcRelAssociatesMaterial', await G(`${key}/glassmaterial`), null, null, null, glass, matOf('glass'));
     if (rails.length) E('IfcRelAssociatesMaterial', await G(`${key}/railmaterial`), null, null, null, rails, matOf(pl.railMat || 'steel'));
     const common = [['NumberOfRiser', new I.IfcCountMeasure(pl.n)], ['NumberOfTreads', new I.IfcCountMeasure(pl.steps.length)], ['RiserHeight', P(R)], ['TreadLength', P(T)]].map(([k, v]) => E('IfcPropertySingleValue', new I.IfcIdentifier(k), null, v, null));
     psets.push([`${key}/common`, hs, E('IfcPropertySet', await G(`${key}/common`), null, L('Pset_StairCommon'), null, common)]);
-    await facts(key, hs, pl0.id, null, null, { Runs: pl.flights.length, Material: pl.mat || 'concrete', Railings: (pl.rails || []).map((r) => r.side).join('') || 'none', RiseIn: Math.round(pl.rise * 100) / 100 });
+    await facts(key, hs, pl0.id, null, null, { Runs: pl.flights.length, Material: pl.mat || 'concrete', Railings: (pl.rails || []).map((r) => r.side).join('') || 'none', RailingKind: pl.railKind || 'posts', Body: pl.body || 'blocks', Turns: (pl.frames || []).map((f) => Math.round((f.c || 0) * f.L * 1800 / Math.PI) / 10).join(' '), RiseIn: Math.round(pl.rise * 100) / 100 });
     await step();
   }
 

@@ -74,6 +74,10 @@ export const RULES = {
   liftDoor:     r({ value: 42, text: 'Lift door at least 42 in clear when centred', source: '2010 ADA Standards, Table 407.4.1' }),
   liftStretcher: r({ value: 84, width: 24, text: 'In a building of four or more storeys one car holds a 24 × 84 in stretcher lying flat', source: 'IBC 3002.4' }),
   liftLanding:  { value: 60, text: 'Clear floor in front of a lift door, 60 in deep', source: 'Design default: a 60 in wheelchair turning circle', status: 'design rule' },
+  stairWinderNarrow: r({ value: 6, text: 'A tread that turns (a winder, or a curved stair) at least 6 in deep at its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
+  stairWinderWalk: r({ value: 10, text: 'A tread that turns at least 10 in deep measured 12 in in from its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
+  stairRailH:   r({ value: 34, max: 38, text: 'Handrail 34 to 38 in above the nosings', source: 'IRC 2021 R311.7.8.1' }),
+  guardGap:     r({ value: 4, text: 'A guard on an open side has no opening a 4 in sphere passes through', source: 'IRC 2021 R312.1.3' }),
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 

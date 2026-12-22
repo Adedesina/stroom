@@ -1,4 +1,4 @@
-import { sizeOk, sizeSay, asRuns, MATS } from '../stairs.js';
+import { sizeOk, sizeSay, asRuns, MATS, bendRun } from '../stairs.js';
 import { RULES } from '../rules.js';
 // the suggestion being looked at: Esc anywhere puts the plan back as it is
 let peeking = null; addEventListener('keydown', (e) => { if (e.key === 'Escape' && peeking) peeking(); }, true);
@@ -40,12 +40,20 @@ export class Card {
         if (runs.slice(0, -1).reduce((a, r) => a + r.n, 0) + 2 > pl.n && k !== last) return S.toast(`That leaves the last run fewer than 2 of the ${pl.n} risers`);
         put(runs, `Run ${k + 1} of a stair: ${n} risers`);
       }, { off: last === 0 }));
-      const l = pl.landings[k]; if (!l) return;
+      const deg = Math.round(f.c * f.L * 180 / Math.PI * 10) / 10;
+      out.push(F(`Run ${k + 1} turns`, deg ? `${Math.abs(deg)}° ${deg > 0 ? 'right' : 'left'}` : 'straight', (t) => {
+        const m = String(t).trim().toLowerCase(), v = parseFloat(m.replace(/[^0-9.+-]/g, '')), dir = /l/.test(m) ? -1 : 1;
+        if (/^s/.test(m) || v === 0) return put(bendRun(q, f, k, 0), `Run ${k + 1} of a stair made straight`);
+        if (!(Math.abs(v) > 0 && Math.abs(v) < 345)) return S.toast('Type how far the run turns, like 90 right or 180 left (under 345°)');
+        put(bendRun(q, f, k, dir * Math.sign(v) * Math.abs(v) * Math.PI / 180 / f.L), `Run ${k + 1} of a stair turns ${Math.abs(v)}°`);
+      }));
+      const l = pl.landings.find((x) => x.run === k); if (!l) return;
       out.push(len(`Landing ${k + 1} depth`, Math.round(l.depth * 8) / 8, (i) => {
-        if (!(i >= 12 && i <= 600)) return S.toast('Type a depth from 1 ft to 50 ft'); const dd = (i - l.depth) / 6, w = [Math.cos(q.runs[k].d || 0), Math.sin(q.runs[k].d || 0)];
+        if (!(i >= 12 && i <= 600)) return S.toast('Type a depth from 1 ft to 50 ft'); const dd = (i - l.depth) / 6, ang = (q.runs[k].d || 0) + (q.runs[k].c || 0) * f.L, w = [Math.cos(ang), Math.sin(ang)];
         put(q.runs.map((r, j) => (j > k ? { ...r, a: +(r.a + w[0] * dd).toFixed(6), b: +(r.b + w[1] * dd).toFixed(6) } : { ...r })), `Landing ${k + 1} of a stair ${Math.round(i)} in deep`);
       }));
     });
+    if (q.rail && (q.rail.l || q.rail.r)) out.push(len('Railing height', q.rail.h ?? 36, (i) => { if (!(i >= 24 && i <= 72)) return S.toast('Type a railing height from 2 ft to 6 ft'); S.commit({ t: 'setStair', id, set: { rail: { ...q.rail, h: Math.round(i * 4) / 4 } }, label: `Railing ${Math.round(i)} in high` }); }));
     return out;
   }
   // A door flagged for swinging over a stair: the first of its other three ways to hang that clears the stair and adds no other

@@ -10,7 +10,7 @@ const FT = 0.5;                    // cell -> ft
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 import { builtSoon, edgesOf } from './built.js';
 import { clipMesh, normals } from './loft.js';
-import { railMesh } from './stairs.js';
+import { railMesh, stairMesh } from './stairs.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -305,16 +305,25 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     // stairs (stairs.js): every tread and landing a solid block 10 in deep under its top, at its real height
     // a stair drawn run by run shows what it is made of, and its railings: a top rail and posts
-    const stairMats = {}, stairM = (k) => (stairMats[k] ||= mk({ concrete: 0xc9c5bc, wood: 0xb98a57, steel: 0x7d8287, 'rail-steel': 0x4f5357, 'rail-wood': 0x8f6237 }[k] ?? 0xc9c5bc));
+    const stairMats = {}, stairM = (k) => (stairMats[k] ||= k === 'glass' ? mk(0xcfe3e6, { transparent: true, opacity: 0.32, depthWrite: false }) : mk({ concrete: 0xc9c5bc, wood: 0xb98a57, steel: 0x7d8287, stone: 0xe9e6e0, 'rail-steel': 0x4f5357, 'rail-wood': 0x8f6237 }[k] ?? 0xc9c5bc));
+    // closed pieces (plan cells, z inches above the stair's floor) as one mesh, flat-shaded so each face reads
+    const meshOf = (pieces, y) => { const pos = []; for (const b of pieces) for (const tri of b.t) for (const i of tri) { const [px, py, pz] = b.v[i]; pos.push(px * FT, y + pz / 12, py * FT); } const geom = new THREE.BufferGeometry(); geom.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geom.computeVertexNormals(); return geom; };
     const addRails = (pl, y) => {
       for (const r of pl.rails || []) {
-        const pos = []; for (const b of railMesh(r)) for (const tri of b.t) for (const i of tri) { const [px, py, pz] = b.v[i]; pos.push(px * FT, y + pz / 12, py * FT); }
-        const geom = new THREE.BufferGeometry(); geom.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geom.computeVertexNormals();
-        const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : stairM('rail-' + (pl.railMat || 'steel'))); m.castShadow = true; m.userData.rail = pl.id; gFloor.add(m);
+        const parts = railMesh(r), by = {}; for (const b of parts) (by[b.part] ||= []).push(b);
+        for (const [part, list] of Object.entries(by)) {
+          const mat = active3dSel(pl.id) ? selM : part === 'glass' ? stairM('glass') : part === 'panel' ? stairM(pl.mat || 'concrete') : stairM('rail-' + (pl.railMat || 'steel'));
+          const m = new THREE.Mesh(meshOf(list, y), mat); m.castShadow = part !== 'glass'; m.userData.rail = pl.id; m.userData.part = part; gFloor.add(m);
+        }
       }
     };
     const addStairs = (plans, y) => {
-      for (const pl of plans || []) { if (pl.rails) addRails(pl, y); for (const st of [...pl.steps, ...pl.landings]) {
+      for (const pl of plans || []) { if (pl.rails) addRails(pl, y);
+        if (pl.shape === 'runs' && pl.body !== 'blocks') {   // a sculpted body, or treads floating on a beam
+          const pieces = stairMesh(pl), geom = meshOf(pieces, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : stairM(pl.mat)); m.castShadow = true; m.receiveShadow = true; m.userData.stair = pl.id; m.userData.body = pl.body; gFloor.add(m);
+          const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); continue;
+        }
+        for (const st of [...pl.steps, ...pl.landings]) {
         const top = y + st.top / 12, y0 = Math.max(y, top - 10 / 12);
         for (const geom of prismGeometry({ rings: [st.poly], y0, y1: top })) {
           const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : pl.shape === 'runs' ? stairM(pl.mat) : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);

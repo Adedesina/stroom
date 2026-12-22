@@ -139,6 +139,31 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
   ok('a railing as closed boxes: one bar per piece of its line, a post at each corner and at most 4 ft apart', m.every((x) => x.v.length === 8 && x.t.length === 12) && m.length === seg.length + posts && seg.every((l) => l / Math.ceil(l / 48 - 1e-9) <= 48), `${m.length} boxes, ${seg.length} bars, ${posts} posts`);
   ok('a stair of fixed shape keeps its own plan; as runs it has the same treads', ['straight', 'L', 'U'].every((k) => { const o = { id: 'o', x: 2, y: 3, a: 0.3, width: 40, tread: 11, shape: k, side: -1 }, a0 = S.stairPlan(o, 118), a1 = S.stairPlan({ ...o, ...S.asRuns(o, 118) }, 118); return a0.steps.length === a1.steps.length && a0.steps.every((x, i) => bb(x.poly).join() === bb(a1.steps[i].poly).join() && Math.abs(x.top - a1.steps[i].top) < 1e-9); })); }
 
+// ---- bent runs, carrying on without a landing, bodies and railing kinds (stairs.js, 2026-12-21) ----
+{ const S = await import('./src/stairs.js'), base = { id: 'b', shape: 'runs', x: 0, y: 0, a: 0, width: 48, tread: 11, mat: 'stone', body: 'solid', rail: { l: true, r: true, h: 36, mat: 'wood', kind: 'slats' } };
+  const pl = S.stairPlan({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 16, c: 1 / 12 }] }, 120), f = pl.frames[0], O = [0, 12], rad = pl.walk.map((p) => Math.hypot(p[0] - O[0], p[1] - O[1]));
+  ok('a bent run: its walking line stays 12 cells (6 ft) from its centre, and it turns its length over its radius (27½ / 12 rad)', Math.max(...rad.map((r) => Math.abs(r - 12))) < 1e-9 && Math.abs(Math.atan2(f.we[1], f.we[0]) - 27.5 / 12) < 1e-9 && pl.landings.length === 0 && pl.walk.at(-1)[2] === 120, JSON.stringify([Math.min(...rad), Math.max(...rad)]));
+  ok('its treads are wedges (bending right, the right-hand side is the inside): each 11 in along the walking line, wider outside than inside', pl.steps.every((x) => { const [a, b, c, d] = x.poly, inn = Math.hypot(c[0] - d[0], c[1] - d[1]), out = Math.hypot(b[0] - a[0], b[1] - a[1]); return out > inn && Math.abs((out + inn) / 2 - 2 * 12 * Math.sin(11 / 6 / 24)) < 1e-9; }));
+  ok('railings follow the curve: 22 in out from the walking line each side (2 in in from the edge)', pl.rails.every((r) => r.pts.every((p) => Math.abs(Math.hypot(p[0] - O[0], p[1] - O[1]) * 6 - (72 + (r.side === 'l' ? 22 : -22))) < 1e-6)));
+  const a3 = S.arcRun([0, 0], [10, 0], [5, -5]), t3 = S.tangentArc([0, 0], [0, -1], [10, 0]);
+  ok('three points make a half circle (bend 1/5, length 5π); leaving north to reach a point 10 cells east is the same half circle', Math.abs(a3.c - 0.2) < 1e-12 && Math.abs(a3.L - 5 * Math.PI) < 1e-12 && Math.abs(t3.c - 0.2) < 1e-12 && Math.abs(t3.L - 5 * Math.PI) < 1e-12);
+  ok('a point is found round the arc: alongRun gives back the length of runPoint', [0, 3, 11.7, 27].every((t) => Math.abs(S.alongRun(f, S.runPoint(f, t, 1.5)) - t) < 1e-9));
+  const two = { ...base, runs: [{ a: 0, b: 0, d: 0, n: 6 }, { a: 6 * 11 / 6, b: 0, d: 0, n: 10, c: -1 / 10 }] }, p2 = S.stairPlan(two, 120);
+  ok('a run that carries straight on one tread further makes no landing: one more tread, every tread one riser up', p2.landings.length === 0 && p2.steps.length === 15 && p2.steps.filter((x) => x.join).length === 1 && p2.steps.every((x, i) => Math.abs(x.top - (i + 1) * 7.5) < 1e-9));
+  const bent = S.bendRun({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 7 * 11 / 6 + 4, b: 4, d: Math.PI / 2, n: 8 }] }, S.stairPlan({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 7 * 11 / 6 + 4, b: 4, d: Math.PI / 2, n: 8 }] }, 120).frames[0], 0, -Math.PI / 2 / (7 * 11 / 6));
+  const pb = S.stairPlan({ ...base, runs: bent }, 120), lb = pb.landings[0];
+  ok('bending a run carries the runs after it with its end: the landing keeps its depth (48 in, runs stored to 1e-6 cell) and the stair turns 90° more', Math.abs(lb.depth - 48) < 1e-5 && Math.abs(bent[1].d - 0) < 1e-9 && pb.flights.join() === '8,8', JSON.stringify([lb.depth, bent[1]]));
+  const vol = (q) => q.t.reduce((v, [i, j, k]) => { const A = q.v[i], B = q.v[j], C = q.v[k]; return v + (A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0])) / 6; }, 0);
+  const closed = (q) => { const e = new Map(); for (const [i, j, k] of q.t) for (const [a, b] of [[i, j], [j, k], [k, i]]) { const key = `${a},${b}`; e.set(key, (e.get(key) || 0) + 1); } return [...e.keys()].every((k) => { const [a, b] = k.split(','); return e.get(`${b},${a}`) === 1 && e.get(k) === 1; }); };
+  const M = S.stairMesh(pl), Mb = S.stairMesh({ ...p2, body: 'beam' });
+  ok('a solid body: every tread a closed piece facing out, reaching down to one smooth underside', M.every((q) => closed(q) && vol(q) > 0) && pl.steps.every((x, i) => i === 0 || Math.abs(Math.max(0, x.top - pl.soffit) - Math.max(0, pl.steps[i - 1].top + pl.R - pl.soffit)) < 1e-9));
+  ok('on a beam: 2 in treads and a beam under the walking line, every piece closed', Mb.filter((q) => q.kind === 'tread').every((q) => Math.abs(Math.max(...q.v.map((v) => v[2])) - Math.min(...q.v.map((v) => v[2])) - 2) < 1e-9) && Mb.some((q) => q.kind === 'beam') && Mb.every((q) => closed(q) && vol(q) > 0));
+  const kinds = Object.fromEntries(['posts', 'glass', 'solid', 'slats'].map((k) => [k, S.railMesh({ ...pl.rails[0], kind: k }).reduce((o, b) => ((o[b.part] = (o[b.part] || 0) + 1), o), {})]));
+  ok('railings of posts, glass, a solid side and slats are built of their own parts, all closed', kinds.posts.rail > 0 && kinds.glass.glass > 0 && kinds.solid.panel > 0 && kinds.slats.slat > 30 && ['posts', 'glass', 'solid', 'slats'].every((k) => S.railMesh({ ...pl.rails[0], kind: k }).every((q) => closed(q) && vol(q) > 0)), JSON.stringify(kinds));
+  const s = cloneState(baseState(TEST_SHELL)); applyOp(s, { t: 'addStair', ...base, runs: [{ a: 0, b: 0, d: 0, n: 16, c: 1 / 12 }], id: 'q' }); applyOp(s, { t: 'xform', stairs: ['q'], m: [-1, 0, 0, 1, 40, 0] });
+  ok('a mirrored bent stair bends the other way; what it is built as is kept', s.stairs.q.runs[0].c === -1 / 12 && s.stairs.q.body === 'solid' && s.stairs.q.rail.kind === 'slats');
+}
+
 out.insertAdjacentHTML('afterbegin', `<h2 class="${fails ? 'f' : 'p'}">${fails ? fails + ' failing' : 'All passing'}</h2>`);
 window.__fails = fails;
 </script></body></html>

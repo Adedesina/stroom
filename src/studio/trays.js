@@ -12,7 +12,7 @@ import { centerline, wallHs, dist, pointAt, DEF_T_IN, CELL_IN } from '../walls.j
 import { isCurved, isSpline } from '../curve.js';
 import { thickOp, splitOp, extendOp, mirrorOp, duplicateOp, groupOf } from '../edit.js';
 import { isLift, liftDefaults } from '../lifts.js';
-import { stairDefaults, SIZES, runsDefaults, MATS } from '../stairs.js';
+import { stairDefaults, SIZES, runsDefaults, MATS, BODIES, RAIL_KINDS } from '../stairs.js';
 import { riseOf } from '../profile.js';
 import { RULES } from '../rules.js';
 import { STYLES, STYLE_ORDER } from '../style.js';
@@ -125,15 +125,27 @@ export class StairTray extends Tray {
   constructor(s) {
     super(s, 'Stairs'); const S = this.S, len = { format: fmtIn, parse: inches }; this.t = this.tiles('Draw', [['runs', 'Stair, run by run'], ['lift', 'Lift']].map(([k, t]) => this.tile(k, t, svg(STEP[k === 'runs' ? 'L' : k], 40, 40), (v) => this.kind(v), { short: k === 'runs' ? 'Stair' : t })));
     // what a stair is made of, and where its railings go: for the stair picked, or the next one drawn
-    const SW = { concrete: '<path d="M6 32H34V24H6Z"/><path d="M10 28h1M17 27h1M25 29h1M30 27h1" stroke-width="2"/>', wood: '<path d="M6 32H34V24H6Z"/><path d="M6 27c8-2 20 2 28 0M6 30c10-2 18 1 28-1" stroke-width="0.8"/>', steel: '<path d="M6 24H34M6 32H34M20 24V32" stroke-width="2.2"/>' };
+    const SW = { concrete: '<path d="M6 32H34V24H6Z"/><path d="M10 28h1M17 27h1M25 29h1M30 27h1" stroke-width="2"/>', wood: '<path d="M6 32H34V24H6Z"/><path d="M6 27c8-2 20 2 28 0M6 30c10-2 18 1 28-1" stroke-width="0.8"/>', steel: '<path d="M6 24H34M6 32H34M20 24V32" stroke-width="2.2"/>', stone: '<path d="M6 32H34V24H6Z"/><path d="M9 31l6-6M18 32l4-5 5 2M27 25l3 4" stroke-width="0.7"/>' };
     this.m = this.tiles('Made of', Object.entries(MATS).map(([k, t]) => this.tile(k, t, svg(SW[k], 40, 40), (v) => this.look({ mat: v }, `Stair of ${v}`))));
     const RS = { both: '<path d="M8 6V36M32 6V36"/><path d="M14 6V36M26 6V36" stroke-width="0.6"/>', l: '<path d="M8 6V36"/><path d="M14 6V36M26 6V36" stroke-width="0.6"/>', r: '<path d="M32 6V36"/><path d="M14 6V36M26 6V36" stroke-width="0.6"/>', none: '<path d="M14 6V36M26 6V36" stroke-width="0.6"/>' };
     this.r = this.tiles('Railings', [['both', 'Both sides'], ['l', 'Left only'], ['r', 'Right only'], ['none', 'None']].map(([k, t]) => this.tile(k, t, svg(RS[k], 40, 40), (v) => { const cur = this.v().rail || runsDefaults().rail; this.look({ rail: { ...cur, l: v === 'both' || v === 'l', r: v === 'both' || v === 'r' } }, `Railings: ${t.toLowerCase()}`); }, { short: t.split(' ')[0] })));
+    // a run drawn straight, or bent: start, end, then how far it bows out (a three-point arc)
+    const BW = { straight: '<path d="M8 32L32 8"/>', bent: '<path d="M8 32C8 16 16 8 32 8"/>' };
+    this.b = this.tiles('Next run', [['straight', 'Straight'], ['bent', 'Bent']].map(([k, t]) => this.tile(k, t, svg(BW[k], 40, 40), (v) => { S.ui.stairBent = v === 'bent'; if (S.ui.stairDraft) S.ui.stairDraft.end = null; this.sync(); S.paint?.(); })));
+    const BO = { solid: '<path d="M6 34L6 30H12V26H18V22H24V18H30V14H34L34 20L6 34Z"/>', beam: '<path d="M6 30H12M12 26H18M18 22H24M24 18H30" stroke-width="2.2"/><path d="M8 34L32 20" stroke-width="3"/>', blocks: '<path d="M6 34V30H12V34ZM12 30V26H18V30ZM18 26V22H24V26ZM24 22V18H30V22Z"/>' };
+    this.bo = this.tiles('Built as', Object.entries(BODIES).map(([k, t]) => this.tile(k, t, svg(BO[k], 40, 40), (v) => this.look({ body: v }, `Stair built as ${t.toLowerCase()}`))));
+    const RK = { posts: '<path d="M6 12L34 6"/><path d="M10 11V34M20 9V34M30 7V34"/>', glass: '<path d="M6 12L34 6"/><path d="M8 14L32 9V34H8Z" stroke-width="0.6" stroke-dasharray="2 2"/>', solid: '<path d="M6 12L34 6V34H6Z"/>', slats: '<path d="M6 12L34 6"/><path d="M9 12V34M13 11V34M17 10V34M21 9V34M25 8V34M29 7V34"/>' };
+    this.rk = this.tiles('Railing', Object.entries(RAIL_KINDS).map(([k, t]) => this.tile(k, t, svg(RK[k], 40, 40), (v) => { const cur = this.v().rail || runsDefaults().rail; this.look({ rail: { ...cur, kind: v } }, `Railing of ${t.toLowerCase()}`); })));
     const put = (k) => (v) => { const q = this.q; if (q) this.attempt({ t: 'setStair', id: q.id, set: { [k]: v }, label: `${isLift(q) ? 'Lift' : 'Stair'} ${k} ${fmtIn(v)}` }); else S.ui[this.lift ? 'liftLast' : 'stairLast'] = { ...(S.ui[this.lift ? 'liftLast' : 'stairLast'] || {}), [k]: v }; this.say(); this.draw(); }, K = (k, o) => (this[k] = this.knob({ ...len, step: 0.5, ...o, oninput: put(k), onchange: () => this.settle() }));
     K('width', { label: 'Width', min: SIZES.width[0], max: SIZES.width[1], step: 1, value: 44, marks: [36, 44, 60, 96], pull: 1.2 }); K('tread', { label: 'Tread', min: SIZES.tread[0], max: SIZES.tread[1], value: 11, marks: [10, 11, 12], pull: 0.3 }); K('depth', { label: 'Depth', min: SIZES.depth[0], max: SIZES.depth[1], step: 1, value: 60, marks: [54, 60, 80], pull: 1.2 }); K('door', { label: 'Door', min: SIZES.door[0], max: SIZES.door[1], step: 1, value: 36, marks: [36, 42, 48], pull: 1.2 }); this.mid = h('div', { class: 'mid' });
     this.cv = this.sheet(210, 100, 'The climb cut through, with somebody 5 ft 8 in tall'); this.big = h('b', { class: 'big' }); this.sub = h('span', {}); this.H = [this.btn('flip', 'Turn the other way', () => this.side(), '', { id: 'sStairSide' }), this.btn('rotate', 'Turn it a quarter', () => S.spin(1), 'R', { id: 'sStairTurn' }), this.btn('trash', 'Delete', () => S.del(), '⌫', { id: 'sStairDel' })];
-    this.row.append(this.t, this.rule(), this.mid, this.cv, this.rule(), this.m, this.r, h('div', { class: 'who' }, this.big, this.sub, this.grid(this.H, 'side')));
+    // two pages, so the tray fits a laptop screen: how it climbs, and what it is made of
+    const page = (...L) => { const d = h('div', { class: 'tray-r' }, ...L); d.style.display = 'contents'; return d; };
+    this.pShape = page(this.b, this.rule(), this.mid, this.cv); this.pFinish = page(this.m, this.rule(), this.bo, this.rule(), this.r, this.rk);
+    this.pg = this.words('Show', [['shape', 'Shape', (v) => this.page(v), 'Width, tread, and how the next run goes'], ['finish', 'Finish', (v) => this.page(v), 'What it is made of, and its railings']]); this.page('shape');
+    this.row.append(this.t, this.pg, this.rule(), this.pShape, this.pFinish, this.rule(), h('div', { class: 'who' }, this.big, this.sub, this.grid(this.H, 'side')));
   }
+  page(v) { this.pgNow = v; this.pShape.style.display = v === 'shape' ? 'contents' : 'none'; this.pFinish.style.display = v === 'finish' ? 'contents' : 'none'; this.pg.pick(v); }
   v() { const S = this.S, q = this.q; return q && q.shape === 'runs' ? q : { ...stairDefaults(), ...runsDefaults(), ...(S.ui.stairLast || {}) }; }
   look(set, label) { const S = this.S, q = this.q; if (q && q.shape === 'runs') S.commit({ t: 'setStair', id: q.id, set, label }); else if (q && !isLift(q)) S.toast('Make it editable first: pick "Draw it as runs" on its card'); else S.ui.stairLast = { ...(S.ui.stairLast || {}), ...set }; this.sync(); }
   get q() { const id = this.S.held('stair'); return id ? this.S.now.stairs[id] : null; } get lift() { const q = this.q; return q ? isLift(q) : this.S.ui.tool === 'lift'; }
@@ -142,6 +154,7 @@ export class StairTray extends Tray {
   say() { const S = this.S, q = this.q, to = S.above(); this.tell(this.lift ? (q ? 'You are changing the lift you picked. It cuts its own door in the wall in front of it' : S.ui.stairDraft ? 'Now click the way you walk in' : 'Click the middle of its door on the plan. One lift serves every level from here up') : q ? `You are changing the stair you picked. It climbs to ${to || 'the level you add above'}` : S.ui.stairDraft ? (S.ui.stairDraft.start ? 'Click where this run ends. Enter finishes the stair, Backspace takes back a run' : 'Click where the next run starts, or press Enter: the last run takes the rest') : `Click where the first riser stands, then where the run ends. Draw as many runs as you like up to ${to || 'the level you add above'}`); }
   sync() {
     if (this.knobs.some((k) => k.held)) return; const S = this.S, q = this.q, L = this.lift, v = q || (L ? { ...liftDefaults(), ...(S.ui.liftLast || {}) } : { ...stairDefaults(), ...(S.ui.stairLast || {}) }); this.t.pick(L ? 'lift' : q || S.ui.tool === 'stair' ? 'runs' : ''); const lk = this.v(), rl = lk.rail || {}; this.m.pick(L ? '' : lk.mat || 'concrete'); this.r.pick(L ? '' : rl.l && rl.r ? 'both' : rl.l ? 'l' : rl.r ? 'r' : 'none'); this.m.hidden = this.r.hidden = L; const want = L ? 'lift' : 'stair'; if (this.shown !== want) { this.shown = want; this.mid.replaceChildren(...(L ? [this.width.el, this.depth.el, this.door.el] : [this.width.el, this.tread.el])); this.s.stood(); } this.width.set(v.width); if (L) { this.depth.set(v.depth); this.door.set(v.door); } else this.tread.set(v.tread);
+    this.b.pick(L || q ? '' : S.ui.stairBent ? 'bent' : 'straight'); this.bo.pick(L ? '' : this.v().body || (q ? 'blocks' : 'solid')); this.rk.pick(L ? '' : (this.v().rail || {}).kind || 'posts');
     this.H[0].disabled = L || v.shape === 'straight' || v.shape === 'runs'; this.H[1].disabled = this.H[2].disabled = !q; this.say(); this.draw();
   }
   draw() {
