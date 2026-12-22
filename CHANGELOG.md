@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · stairs you draw run by run
+- The stair tool has no fixed shapes any more. Click where a run's first riser stands and where the run ends: it counts the risers as you go. Then click where the next run starts and where it ends. A landing forms between the runs, and dots offer the spots that make a square landing for a turn left, right or back. The stair is made when the last riser is drawn. Enter makes it sooner (the last run takes the rest), Backspace takes back a run, Esc drops it.
+- After drawing, drag the end of a run to add or take away risers, or drag where a run starts to move it. The landing reshapes. The card lets you type each run's risers and each landing's depth.
+- Railings on the left, the right, both or neither, in steel or wood, follow the runs and go round the landings. Flights and landings can be concrete, wood or steel. Both show in plan and in 3D.
+- IFC export now writes the stair itself, not only the hole above it: a stair made of its flights (each with its true treads, risers and the slab under them), its landings and its railings, with what they are made of. Checked by IfcOpenShell, an IFC reader that shares no code with Stroom.
+- Stairs in older drawings stay exactly as they were. "Draw it as runs" on the stair's card makes one editable run by run, with the same treads.
+
 ## Not released yet · the Studio is the planner
 - The planner opens in the Studio: the drawing fills the window, and clear glass holds one bar of tools, the project and level names, and the views. Every tool opens a tray above the bar with knobs, sliders and small pictures.
 - The Studio works on the real plan. Lots, projects, versions, history, levels, walls, openings, stairs, lifts, furniture, checks, light, elevation, 3D, sheet, pictures and IFC all go through the same engine and the same saved files as before.
