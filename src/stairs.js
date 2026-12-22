@@ -130,6 +130,13 @@ export function inPoly([x, y], r) { let c = false; for (let i = 0, j = r.length 
 //   rail     a railing on the left (l) and right (r) going up, h inches above the nosings, of mat 'steel' | 'wood'
 //
 // The level's height decides how many risers there are in all (as few as the riser limit allows, all equal). The runs keep
+
+// The most risers climbed with no landing to rest on: runs that carry on into the next (a join step, no landing) are one flight.
+function unbroken(counts, steps) {
+  const joined = new Set(steps.filter((x) => x.join).map((x) => x.run)); let best = 0, cur = 0;
+  counts.forEach((n, k) => { cur += n; if (!joined.has(k)) { best = Math.max(best, cur); cur = 0; } }); return Math.max(best, cur);
+}
+
 // the counts they were drawn with, and the last run takes what is left over, so a taller level makes the last run longer and
 // nothing drifts apart. A landing is the smallest shape that joins the end of one run to the start of the next: where the
 // way turns it also reaches a stair's width past the end, so an L or a U landing is square to the runs.
@@ -243,7 +250,7 @@ function runsPlan(st, rise, opts = {}) {
   for (const [side, on, k] of [['l', rail.l, -1], ['r', rail.r, 1]]) if (on) { const pts = offsetLine(line, k * (hw - inset)); if (pts.length > 1) rails.push({ side, pts, h: rail.h, kind: rail.kind, low: H }); }
   return { id: st.id, n: N, R, T: st.tread, width: st.width, shape: 'runs', rise, steps, landings, outline, arrive, path, foot, top: topPad, flights: counts, u: first.w, v: first.v, turns: 1, near: null, clear: null, wells: [outline],
     walk: line.reduce((a, q) => { const l = a[a.length - 1]; if (l && Math.hypot(q.p[0] - l[0], q.p[1] - l[1]) < 1e-6) l[2] = Math.max(l[2], q.z); else a.push([q.p[0], q.p[1], q.z]); return a; }, []),
-    run: steps.length * st.tread, flightRise: Math.max(...counts) * R, frames: F, rails, mat: st.mat || 'concrete', railMat: rail.mat, railKind: rail.kind, body: st.body || 'blocks', soffit: H, pieces, short: !opts.draft && drawn.reduce((a, b) => a + b, 0) !== N, draft: !!opts.draft };
+    run: steps.length * st.tread, flightRise: unbroken(counts, steps) * R, frames: F, rails, mat: st.mat || 'concrete', railMat: rail.mat, railKind: rail.kind, body: st.body || 'blocks', soffit: H, pieces, short: !opts.draft && drawn.reduce((a, b) => a + b, 0) !== N, draft: !!opts.draft };
 }
 // the walking line moved sideways by o cells (o > 0 to the right going up), corners mitred; each point keeps its height
 function offsetLine(line, o) {

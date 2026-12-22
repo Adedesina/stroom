@@ -174,7 +174,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     while (j < n) {
       const i = (first + j) % n, r = runs.find((x) => x.i === i); if (!r) { out.push(w(ring[i])); j++; continue; }
       const a = snap(ring[i], r.k), b = snap(ring[(i + r.e) % n], r.k); out.push(w(a)); mids.add(out.length);
-      out.push(w(snap([(a[0] + b[0]) / 2 || 0, (a[1] + b[1]) / 2 || 0], r.k))); j += r.e;      // (the end point is pushed on the next turn)
+      out.push(w(snap(ring[(i + Math.floor(r.e / 2)) % n], r.k))); j += r.e;      // the middle: a point of the ring itself, on the arc (the chord's middle is the centre of a half circle); the end point is pushed on the next turn
       if (j < n && !runs.some((x) => x.i === (i + r.e) % n)) { out.push(w(b)); j++; }
     }
     return tidy(out, mids);

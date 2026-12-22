@@ -1,5 +1,17 @@
 # Changelog
 
+## Not released yet · curved stairs, open atriums
+- A run can bend. Pick "Bent" in the stair tray: click where it starts, where it ends, then how far it bows out. The whole turn keeps to 15° steps (hold Alt to bend freely). Started from a dot after another run, it leaves the way that run ends and you only point where it should go.
+- A run can carry straight on with no landing: the dot one tread past the end of a run says "Carry on, no landing". A straight start that becomes a spiral is one flight of treads.
+- After drawing, drag the small diamond in the middle of a run to bend or straighten it, or type the turn on the card ("90 left", "180 right", "straight"). The runs after it move with its end; the risers stay.
+- How a stair is built: Solid (one sculpted body with a smooth underside), On a beam (thin treads floating on one central beam) or Blocks. Stone joins concrete, wood and steel.
+- Railings: Posts, Glass (panels under a handrail), Solid side (a full-height side in the stair's own material) or Slats. They follow the curve. The card sets the railing height.
+- Walls and guards have Circle: click the middle, then how far out. A round guard on an upper level, with the room inside set to "Open to below" and the new "Open to the sky" on the top level, cuts a round hole in the floor and in the roof.
+- Fixed: in IFC, a wall curved exactly half a circle (two of them make a round guard) was written with broken arcs that some readers refuse.
+- A run that carries straight on into the next is one flight: the advice that a flight climbs too far with no landing now counts it whole.
+- IFC: curved flights (CURVED, in a CURVED_RUN_STAIR or SPIRAL_STAIR), the beam as a stringer, glass panels as glass plates, railings as handrail, guardrail or balustrade. Checked by IfcOpenShell, which shares no code with Stroom; not yet opened in Revit or another design program.
+- Code advice, off unless you turn it on: tread width at the narrow end and 12 in from it on a bent run, railing height, and gaps in a railing of posts only. Values recalled from IRC 2021, still to verify against the text. They never block or change a stair.
+
 ## Not released yet · stairs you draw run by run
 - The stair tool has no fixed shapes any more. Click where a run's first riser stands and where the run ends: it counts the risers as you go. Then click where the next run starts and where it ends. A landing forms between the runs, and dots offer the spots that make a square landing for a turn left, right or back. The stair is made when the last riser is drawn. Enter makes it sooner (the last run takes the rest), Backspace takes back a run, Esc drops it.
 - After drawing, drag the end of a run to add or take away risers, or drag where a run starts to move it. The landing reshapes. The card lets you type each run's risers and each landing's depth.

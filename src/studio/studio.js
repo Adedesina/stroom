@@ -33,7 +33,7 @@ export const PAPER = '#ecebe8';
 const TOOLS = [['select', 'Select', 'select', 'V'], ['wall', 'Wall', 'wall', 'W'], ['opening', 'Opening', 'arch', 'O'], ['stairs', 'Stairs', 'stair', 'T'], ['furniture', 'Furniture', 'sofa', 'P'], ['turn', 'Turn', 'rotate', 'M'], ['light', 'Light', 'sun', 'L'], ['check', 'Check', 'check', 'K']];
 const TRAY = { select: SelectTray, wall: WallTray, opening: OpeningTray, stairs: StairTray, turn: TurnTray, light: LightTray, check: CheckTray, view: ViewTray, history: HistoryTray };
 const TITLES = { site: 'Site', rooms: 'Rooms', level: 'This level', checks: 'Everything found', ideas: 'Suggestions', versions: 'Versions', all: '' };
-const LINES = new Set(['wall', 'arc', 'curve']);
+const LINES = new Set(['wall', 'arc', 'curve', 'circle']);
 export const nice = (t) => String(t || '').split(',')[0].toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
 export class Studio {

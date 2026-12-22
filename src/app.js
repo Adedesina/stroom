@@ -920,9 +920,9 @@ function stairHover(p) {
   }
   const left = runsLeft();
   if (D.end || (ui.stairBent && D.hint && dist(D.start, q) > 0.75)) {   // a bent run: from its start to the end clicked, bowing out through the pointer (a three-point arc); carried on from a run, it leaves the way that run ends (a tangent arc to the pointer)
-    const arc = D.end ? arcRun(D.start, D.end, q) : tangentArc(D.start, D.hint, q), sw = arc ? arc.c * arc.L : 0; let c = arc?.c || 0;
-    if (arc && c && !altDown) { const snapTo = Math.round(sw / (Math.PI / 12)) * (Math.PI / 12); if (snapTo) c = snapTo / arc.L; }   // the whole turn in 15° steps
-    const L = arc ? (c ? Math.abs((c * arc.L) / c) : arc.L) : 0, n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
+    const arc = D.end ? arcRun(D.start, D.end, q) : tangentArc(D.start, D.hint, q); let c = arc?.c || 0;
+    const n = Math.max(2, Math.min(left, Math.round((arc?.L || 0) / T) + 1)), Lr = (n - 1) * T;
+    if (arc && c && !altDown) { const snapTo = Math.round((c * Lr) / (Math.PI / 12)) * (Math.PI / 12); if (snapTo) c = snapTo / Lr; }   // the turn of the risers it gets, in 15° steps (Alt: free)
     D.cur = { s: D.start, w: arc?.w || [1, 0], n, ...(c ? { c } : {}) }; ui.snap = null;
     ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
     const end = runEnd(D.start, D.cur.w, c, (n - 1) * T).e;
@@ -951,6 +951,22 @@ function stairClick(p) {
   D.runs.push(D.cur); D.start = null; D.cur = null; D.end = null;
   const left = runsLeft(); if (left < 2) { D.runs.at(-1).n += left; finishStair(); return; }
   stairHover(p);
+}
+// a round wall, for a round atrium, room or column: click its centre, then how far out it goes. It is made of two half
+// circles that meet end to end (a wall is one arc), of the kind and thickness the wall tool has in hand. The radius keeps to
+// the grid (Alt: free).
+function circleOp(c, r) {
+  const id1 = rid('w'), id2 = rid('w'), a = [c[0] - r, c[1]], b = [c[0] + r, c[1]], k = { ...WALL_KINDS[ui.wallKind || 'wall'].set, ...drawThick(), ...(ui.drawH ? { height: ui.drawH } : {}) };
+  return { t: 'batch', ops: [{ t: 'addWall', id: id1, x1: a[0], y1: a[1], x2: b[0], y2: b[1], bulge: r, ...k }, { t: 'addWall', id: id2, x1: b[0], y1: b[1], x2: a[0], y2: a[1], bulge: r, ...k }], label: `Drew a circle ${ftIn(Math.round(r * 2 * CELL_IN))} across` };
+}
+function circleRadius(p) { const c = ui.circle.c, raw = dist(c, [p.x, p.y]), g = gridStep(); return altDown ? +raw.toFixed(4) : Math.max(g, Math.round(raw / g) * g); }
+function circleHover(p) {
+  if (!ui.circle) { ui.snap = snapPoint(p); ui.hover = { x: ui.snap.x, y: ui.snap.y, text: 'click the middle of the circle' }; paint(); return; }
+  const r = circleRadius(p); ui.snap = null; ui.hover = { x: p.x, y: p.y, text: `${ftIn(Math.round(r * 2 * CELL_IN))} across` }; previewOp(circleOp(ui.circle.c, r));
+}
+function circleClick(p) {
+  if (!ui.circle) { const sn = snapPoint(p); ui.circle = { c: [sn.x, sn.y] }; circleHover(p); return; }
+  const r = circleRadius(p); if (r < 0.5) return; const op = circleOp(ui.circle.c, r); ui.circle = null; preview = null; ui.hover = null; commit(op); studio?.tray?.say?.();
 }
 // the stair as drawn so far becomes the stair: the last run takes any risers not drawn yet
 function finishStair() {
@@ -1098,6 +1114,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (L().head < hist.branch(L()).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
   if (ui.tool === 'stair' || ui.tool === 'lift') { stairClick(p); studio?.tray?.say?.(); return; }
+  if (ui.tool === 'circle') { circleClick(p); return; }
   if (ui.setIn) { const L = pickAll(p), c = L.find((x) => x.kind === 'wall'); if (!L[0] || L[0].kind === 'wall') { preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } return; } }
   if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
@@ -1198,6 +1215,7 @@ cv.addEventListener('pointermove', (e) => {
     if (chain) { chainPreview(e); return; }
     if (DRAWS.has(ui.tool)) { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
     if (ui.tool === 'stair' || ui.tool === 'lift') { stairHover(p); return; }
+    if (ui.tool === 'circle') { circleHover(p); return; }
     if (h || was) paint();
     return;
   }
@@ -1658,6 +1676,7 @@ window.addEventListener('keydown', (e) => {
     if (e.key.length === 1 && NUMKEY.test(e.key)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + e.key; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
   }
   if (e.key === 'Escape') {
+    if (ui.tool === 'circle' && ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
     if ((ui.tool === 'stair' || ui.tool === 'lift') && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return; }
     if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; }
     if (cancelDrag()) return;
@@ -1772,7 +1791,7 @@ function setTool(t) {
   if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
   if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
-  ui.tool = t; ui.snap = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
+  ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }
   renderDraw(); syncInsp(); paint();

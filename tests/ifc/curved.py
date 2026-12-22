@@ -63,13 +63,18 @@ def main(path, spec):
             try: verts(p); okb = True
             except Exception as e: okb = False
             check(okb, f'{sid}: IfcOpenShell builds {p.is_a()} "{p.Name}"')
-        hw = st['width'] / 12
+        hw = st['width'] / 12; T = st['tread'] / 6
         for p, r in zip(fl, runs):
             treads = r['n'] - 1 + (1 if r['join'] else 0)
             check(p.NumberOfRisers == r['n'] and p.NumberOfTreads == treads and p.PredefinedType == ('CURVED' if r['c'] else 'STRAIGHT'), f'{sid} {p.Name}: {r["n"]} risers, {treads} treads, {"CURVED" if r["c"] else "STRAIGHT"} (file {p.NumberOfRisers}, {p.NumberOfTreads}, {p.PredefinedType})')
             v = verts(p); top = (elev + r['h0'] + (r['n'] if r['join'] else r['n'] - 1) * R) * IN
             check(abs(v[:, 2].max() - top) < TOL, f'{sid} {p.Name}: top tread at {top:.1f} mm (built {v[:, 2].max():.1f})')
             if r['c']:
+                if r['join']:     # the tread that carries straight on belongs to this flight: one tread beyond the arc's end, straight ahead
+                    P0 = np.stack([v[:, 0] / CELL, -v[:, 1] / CELL], 1); al = (P0 - r['e']) @ r['we']; ac = (P0 - r['e']) @ np.array([-r['we'][1], r['we'][0]])
+                    beyond = al > 1e-6
+                    check(np.all(al[beyond] < T + 1e-5) and np.all(np.abs(ac[beyond]) < hw + 1e-5), f'{sid} {p.Name}: its last tread carries straight on, {st["tread"]} in deep and {st["width"]} in wide (built {al[beyond].max() * 6 if beyond.any() else 0:.3f} in, {np.abs(ac[beyond]).max() * 12 if beyond.any() else 0:.3f} in)')
+                    v = v[~beyond]
                 rr = 1 / abs(r['c']); O = np.array([r['O'][0] * CELL, -r['O'][1] * CELL]); d = np.linalg.norm(v[:, :2] - O, axis=1)
                 lo, hi = max(rr - hw, POLE) * CELL, (rr + hw) * CELL
                 check(d.min() > lo - TOL and d.max() < hi + TOL and abs(d.max() - hi) < TOL, f'{sid} {p.Name}: between {lo:.1f} and {hi:.1f} mm from its centre (built {d.min():.1f} to {d.max():.1f})')
