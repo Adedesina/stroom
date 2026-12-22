@@ -146,7 +146,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m, arcs = fa
     const st = s.stairs?.[id]; if (!st) continue;
     [st.x, st.y] = T(st.x, st.y);
     const du = [Math.cos(st.a), Math.sin(st.a)]; st.a = Math.atan2(b * du[0] + d * du[1], a * du[0] + c * du[1]);
-    if (det < 0) st.side = -(st.side ?? 1);
+    if (det < 0) { st.side = -(st.side ?? 1); if (st.runs) st.runs = st.runs.map((r) => ({ ...r, b: -r.b, d: -r.d })); }   // runs are kept in the stair's own frame: a mirror flips them across it
   }
   for (const id of rooms) { const t = s.rooms?.[id]; if (t) [t.x, t.y] = T(t.x, t.y); }
   const set = new Set(walls.filter((id) => s.walls[id]));
@@ -238,8 +238,8 @@ function applyOne(s, op) {
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
-    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
-    case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], op.set); break;
+    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail } } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
+    case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], structuredClone(op.set)); break;
     case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
     // what a person says about a room (spaces.js): a tag at a point on its floor. An empty value clears that part.
     case 'setRoom': {

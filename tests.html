@@ -123,6 +123,22 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
     if (e.at ? !e.at.every(fits) || (e.at[0] - want[0]) ** 2 + (e.at[n - 1] - want[n - 1]) ** 2 > g + 1e-6 : g < Infinity) bad.push(['even', q]); if (c ? !c.at.every(fits) || c.at.reduce((a, s, i) => a + (s - want[i]) ** 2, 0) > b + 1e-6 : b < Infinity) bad.push(['chosen', q]); }
   ok('400 made-up walls: nothing found by trying every position is missed or nearer', !bad.length, JSON.stringify(bad.slice(0, 4))); }
 
+// ---- stairs drawn run by run (stairs.js, 2026-12-21) ----
+{ const S = await import('./src/stairs.js'), st = { id: 'r', shape: 'runs', x: 0, y: 0, a: 0, width: 36, tread: 11, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 7 * 11 / 6 + 3, b: 3, d: Math.PI / 2, n: 8 }] };
+  ok('the last run takes what is left; every run keeps at least 2 risers; too many runs for the risers: the extra ones go', [[[8, 9], 17, '8,9'], [[16, 9], 17, '15,2'], [[3, 3, 3], 5, '3,2'], [[2, 2, 2, 2], 6, '2,2,2'], [[5], 17, '17']].every(([c, N, w]) => S.fitRuns(c, N).join() === w));
+  const pl = S.stairPlan(st, 120), L = pl.landings[0], bb = (P) => [Math.min(...P.map((q) => q[0])), Math.min(...P.map((q) => q[1])), Math.max(...P.map((q) => q[0])), Math.max(...P.map((q) => q[1]))].map((x) => Math.round(x * 1e6) / 1e6);
+  ok('an L drawn as two runs: 16 risers of 7½ in, 14 treads, a square landing at 60 in', pl.n === 16 && pl.R === 7.5 && pl.steps.length === 14 && bb(L.poly).join() === [77 / 6, -3, 77 / 6 + 6, 3].map((x) => Math.round(x * 1e6) / 1e6).join() && L.top === 60, JSON.stringify(bb(L.poly)));
+  ok('every tread one riser above the one before, across the landing too', pl.steps.every((x, i) => Math.abs(x.top - (x.i) * 7.5) < 1e-9) && pl.steps.map((x) => x.i).join() === [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].join());
+  const R = Object.fromEntries(pl.rails.map((r) => [r.side, r])), last = (r) => r.pts[r.pts.length - 1];
+  ok('railings on both sides run from the first nosing (7½ in) to the floor above (120 in), the outside one round the landing', R.l.pts[0][2] === 7.5 && last(R.l)[2] === 120 && R.r.pts[0][2] === 7.5 && last(R.r)[2] === 120 && R.l.pts.length === 5 && Math.abs(R.l.pts[2][0] - (77 / 6 + 6 - 1 / 3)) < 1e-9, JSON.stringify(R.l.pts));
+  const s = cloneState(baseState(TEST_SHELL)); applyOp(s, { t: 'addStair', ...st, id: 'q', mat: 'wood', rail: { l: true, r: false, h: 36, mat: 'steel' } }); const before = S.stairPlan(s.stairs.q, 120);
+  applyOp(s, { t: 'xform', stairs: ['q'], m: [-1, 0, 0, 1, 40, 0] }); const after = S.stairPlan(s.stairs.q, 120);
+  ok('a mirrored stair is the mirror image, run for run', after.steps.every((x, i) => bb(x.poly).join() === bb(before.steps[i].poly.map(([px, py]) => [40 - px, py])).join()) && s.stairs.q.mat === 'wood' && s.stairs.q.rail.r === false);
+  const p = S.flightProfile(8, 7.5, 11, 6); ok('a flight seen from the side: 7 treads, its first riser at 0, its last tread at 52½ in', p[0].join() === '0,0' && p[1].join() === '0,7.5' && p.some((q) => q[0] === 77 && q[1] === 52.5) && p.length === 17, JSON.stringify(p));
+  const m = S.railMesh(R.l), seg = R.l.pts.slice(1).map((q, i) => Math.hypot(q[0] - R.l.pts[i][0], q[1] - R.l.pts[i][1]) * 6), posts = R.l.pts.length + seg.reduce((n, l) => n + Math.ceil(l / 48 - 1e-9) - 1, 0);
+  ok('a railing as closed boxes: one bar per piece of its line, a post at each corner and at most 4 ft apart', m.every((x) => x.v.length === 8 && x.t.length === 12) && m.length === seg.length + posts && seg.every((l) => l / Math.ceil(l / 48 - 1e-9) <= 48), `${m.length} boxes, ${seg.length} bars, ${posts} posts`);
+  ok('a stair of fixed shape keeps its own plan; as runs it has the same treads', ['straight', 'L', 'U'].every((k) => { const o = { id: 'o', x: 2, y: 3, a: 0.3, width: 40, tread: 11, shape: k, side: -1 }, a0 = S.stairPlan(o, 118), a1 = S.stairPlan({ ...o, ...S.asRuns(o, 118) }, 118); return a0.steps.length === a1.steps.length && a0.steps.every((x, i) => bb(x.poly).join() === bb(a1.steps[i].poly).join() && Math.abs(x.top - a1.steps[i].top) < 1e-9); })); }
+
 out.insertAdjacentHTML('afterbegin', `<h2 class="${fails ? 'f' : 'p'}">${fails ? fails + ' failing' : 'All passing'}</h2>`);
 window.__fails = fails;
 </script></body></html>

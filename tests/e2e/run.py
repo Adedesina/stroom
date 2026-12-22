@@ -825,13 +825,13 @@ def ring_area(r):
     return sum(r[i][0] * r[(i + 1) % len(r)][1] - r[(i + 1) % len(r)][0] * r[i][1] for i in range(len(r))) / 2
 
 
-@test('ST01', 'Draw a stair with the stair tool', 'Two clicks; risers and treads from the code and the floor-to-floor height')
+@test('ST01', 'Draw a stair with the stair tool', 'Click where it starts and where the run ends, then Enter; risers and treads from the code and the floor-to-floor height')
 def st01(app):
     app.reset(house(), scale=10, ox=500, oy=250)
     app.key('t')
     app.click(4, 33.5)
     app.move(4.3, 20); ghost = app.ev('window.__rg.ui.stairGhost && window.__rg.ui.stairGhost.n')
-    app.click(4.3, 20)
+    app.click(4.3, 20); app.key('Enter')
     sts = app.ev('Object.values(window.__rg.state.stairs || {})'); pl = app.ev(PLANS)
     import math
     st = sts[0] if sts else {}; p = pl[0] if pl else {}

@@ -10,6 +10,7 @@ const FT = 0.5;                    // cell -> ft
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 import { builtSoon, edgesOf } from './built.js';
 import { clipMesh, normals } from './loft.js';
+import { railMesh } from './stairs.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -303,14 +304,23 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       topFt = Math.max(topFt, y1);
     };
     // stairs (stairs.js): every tread and landing a solid block 10 in deep under its top, at its real height
+    // a stair drawn run by run shows what it is made of, and its railings: a top rail and posts
+    const stairMats = {}, stairM = (k) => (stairMats[k] ||= mk({ concrete: 0xc9c5bc, wood: 0xb98a57, steel: 0x7d8287, 'rail-steel': 0x4f5357, 'rail-wood': 0x8f6237 }[k] ?? 0xc9c5bc));
+    const addRails = (pl, y) => {
+      for (const r of pl.rails || []) {
+        const pos = []; for (const b of railMesh(r)) for (const tri of b.t) for (const i of tri) { const [px, py, pz] = b.v[i]; pos.push(px * FT, y + pz / 12, py * FT); }
+        const geom = new THREE.BufferGeometry(); geom.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geom.computeVertexNormals();
+        const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : stairM('rail-' + (pl.railMat || 'steel'))); m.castShadow = true; m.userData.rail = pl.id; gFloor.add(m);
+      }
+    };
     const addStairs = (plans, y) => {
-      for (const pl of plans || []) for (const st of [...pl.steps, ...pl.landings]) {
+      for (const pl of plans || []) { if (pl.rails) addRails(pl, y); for (const st of [...pl.steps, ...pl.landings]) {
         const top = y + st.top / 12, y0 = Math.max(y, top - 10 / 12);
         for (const geom of prismGeometry({ rings: [st.poly], y0, y1: top })) {
-          const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
+          const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : pl.shape === 'runs' ? stairM(pl.mat) : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
           const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
         }
-      }
+      } }
     };
     const active3dSel = (id) => isSel(id);
     // a lift: its car standing at the lowest level; the shaft shows as the holes through the slabs and the walls around it

@@ -14,6 +14,7 @@ import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
 import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
+import { stairPlan, asRuns, flightProfile, railMesh } from './stairs.js';
 
 const MM = 152.4, IN = 25.4, C64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
 const s_ = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -88,7 +89,11 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
     if (plan.walls.length && other) plan.simpler.push({ n: 0, what: 'Corners', why: 'ends stay cut to fit the neighbours that are not in the file', ids: [] });
   }
   const furn = Object.keys(state.furn); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
-  if (!sel || Object.keys(state.stairs || {}).some((i) => sel.has(i))) { say(plan.out, stairs, 'stair', plan.slab ? 'not supported yet. The opening above belongs to the next level' : 'not supported yet'); say(plan.out, lifts, 'lift', 'not supported yet'); }
+  // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb
+  // through is in the slab of the level above, and so in that level's file)
+  plan.stairs = (A.stairs || []).filter((p) => !p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
+  say(plan.inFile, plan.stairs.length, 'stair', 'its flights, landings and railings, with what they are made of', plan.stairs.map((p) => p.id));
+  if (!sel || Object.keys(state.stairs || {}).some((i) => sel.has(i))) say(plan.out, lifts, 'lift', 'not supported yet');
   if (!sel) { const rooms = A.rooms.filter((r) => r.area >= 6 && !r.out).length; say(plan.out, rooms, 'room', 'names, uses and areas: not supported yet'); }
   say(plan.out, others, 'other level', 'one level per file for now');
   plan.out.push({ n: 0, what: 'Dimension lines, the site and the lot', why: 'sizes travel as numbers on each element', ids: [] });
@@ -114,7 +119,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const api = new W.IfcAPI(); api.SetWasmPath(new URL('../vendor/web-ifc/', import.meta.url).pathname, true); await api.Init(undefined, true);
   const m = api.CreateModel({ schema: W.Schemas.IFC4, name: `${name}.ifc`, description: ['ViewDefinition [notYetAssigned]'], authors: [''], organizations: [''], authorization: '' });
   try {
-  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + 1; let done = 0;
+  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + 1; let done = 0;
   const step = async () => { done++; if (onStep) await onStep(done, total); if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
   const E = (cls, ...a) => { const o = new I[cls](...a); try { api.WriteLine(m, o); } catch (e) { throw new Error(`Could not write ${cls}: ${e.message}`); } return new W.Handle(o.expressID); };
   const L = (v) => new I.IfcLabel(v), T = (v) => (v ? new I.IfcText(v) : null), N = (v) => new I.IfcLengthMeasure(v), P = (v) => new I.IfcPositiveLengthMeasure(v), R = (v) => new I.IfcReal(v);
@@ -338,6 +343,37 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     await facts(key, h, g.id, null, null, { HostWall: g.wall, Outlines: o.outs.length + 1 });
   }
 
+  // ---- stairs: an IfcStair made of its flights (IfcStairFlight), landings (IfcSlab, LANDING) and railings (IfcRailing) ----
+  // A flight is its true side view (treads, risers and a waist slab under them) pushed across its width; a stair of fixed shape
+  // goes as the runs it is made of. A stair that goes round several times has no runs: its treads go as blocks, as the 3D view shows them.
+  const stairMats = new Map(), matOf = (k) => { if (!stairMats.has(k)) stairMats.set(k, E('IfcMaterial', L(k[0].toUpperCase() + k.slice(1)), null, L(k))); return stairMats.get(k); };
+  for (const pl0 of plan.stairs || []) {
+    const sst = state.stairs[pl0.id]; let pl = pl0;
+    if (!pl.frames) { const r = asRuns(sst, pl.rise); if (r) pl = stairPlan({ ...sst, ...r, rail: { l: false, r: false } }, pl.rise); }
+    const key = `${lv}/stair/${pl0.id}`, fS = place(st, w(pl.path[0]), wd(pl.u), elev), R = pl.R * IN, T = pl.T * IN, Wmm = pl.width * IN, waist = 6 * IN, body = [], rails = [];
+    const blocks = (polys, top) => shape(polys.map((q) => solid(profile(refit(ringArea(q) < 0 ? [...q].reverse() : q), fS), Math.max(0, top - 10 * IN), Math.min(10 * IN, top))));
+    if (pl.frames) for (const fr of pl.frames) {
+      const ff = place(fS, w(fr.s), wd(fr.w), elev + fr.h0 * IN), q = flightProfile(fr.n, R, T, waist).reverse();
+      const prof = E('IfcArbitraryClosedProfileDef', I.IfcProfileTypeEnum.AREA, null, E('IfcPolyline', [...q, q[0]].map((p) => pt(p[0], p[1]))));
+      const sol = E('IfcExtrudedAreaSolid', prof, E('IfcAxis2Placement3D', pt(0, Wmm / 2, 0), dir(0, -1, 0), dir(1, 0, 0)), dir(0, 0, 1), P(Wmm));
+      body.push(await std('IfcStairFlight', `${key}/flight/${fr.k}`, `${pl0.id}:flight:${fr.k + 1}`, `Flight ${fr.k + 1}`, ff, shape([sol]), new I.IfcInteger(fr.n), new I.IfcInteger(fr.n - 1), P(R), P(T), I.IfcStairFlightTypeEnum.STRAIGHT));
+    } else {
+      let i0 = 0; for (const [k, n] of pl.flights.entries()) { const mine = pl.steps.filter((x) => x.i > i0 && x.i < i0 + n); i0 += n; if (!mine.length) continue;
+        body.push(await std('IfcStairFlight', `${key}/flight/${k}`, `${pl0.id}:flight:${k + 1}`, `Flight ${k + 1}`, place(fS, fS.o, fS.d, elev), shape(mine.map((x) => solid(profile(refit(ringArea(x.poly) < 0 ? [...x.poly].reverse() : x.poly), fS), x.top * IN - 10 * IN, 10 * IN))), new I.IfcInteger(n), new I.IfcInteger(n - 1), P(R), P(T), I.IfcStairFlightTypeEnum.STRAIGHT)); }
+    }
+    for (const [i, l] of pl.landings.entries()) body.push(await std('IfcSlab', `${key}/landing/${i}`, `${pl0.id}:landing:${i + 1}`, `Landing ${i + 1}`, place(fS, fS.o, fS.d, elev), blocks([l.poly], l.top * IN), I.IfcSlabTypeEnum.LANDING));
+    for (const r of pl.rails || []) rails.push(await std('IfcRailing', `${key}/rail/${r.side}`, `${pl0.id}:rail:${r.side}`, `Railing, ${r.side === 'l' ? 'left' : 'right'} going up`, place(fS, fS.o, fS.d, elev), faceted(mesh(railMesh(r), (p) => [p[0], p[1]], fS, 0)), I.IfcRailingTypeEnum.HANDRAIL));
+    const shapeType = pl.frames?.length === 1 ? 'STRAIGHT_RUN_STAIR' : pl.frames?.length === 2 ? ({ 0: 'TWO_STRAIGHT_RUN_STAIR', 1: 'QUARTER_TURN_STAIR', 2: 'HALF_TURN_STAIR' }[Math.round(Math.abs(Math.atan2(pl.frames[0].w[0] * pl.frames[1].w[1] - pl.frames[0].w[1] * pl.frames[1].w[0], pl.frames[0].w[0] * pl.frames[1].w[0] + pl.frames[0].w[1] * pl.frames[1].w[1])) / (Math.PI / 2))] || 'NOTDEFINED') : 'NOTDEFINED';
+    const hs = await std('IfcStair', key, pl0.id, `Stair ${pl0.id}`, fS, null, I.IfcStairTypeEnum[shapeType]); inStorey.push(hs);
+    E('IfcRelAggregates', await G(`${key}/parts`), null, null, null, hs, [...body, ...rails]);
+    E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, body, matOf(pl.mat || 'concrete'));
+    if (rails.length) E('IfcRelAssociatesMaterial', await G(`${key}/railmaterial`), null, null, null, rails, matOf(pl.railMat || 'steel'));
+    const common = [['NumberOfRiser', new I.IfcCountMeasure(pl.n)], ['NumberOfTreads', new I.IfcCountMeasure(pl.steps.length)], ['RiserHeight', P(R)], ['TreadLength', P(T)]].map(([k, v]) => E('IfcPropertySingleValue', new I.IfcIdentifier(k), null, v, null));
+    psets.push([`${key}/common`, hs, E('IfcPropertySet', await G(`${key}/common`), null, L('Pset_StairCommon'), null, common)]);
+    await facts(key, hs, pl0.id, null, null, { Runs: pl.flights.length, Material: pl.mat || 'concrete', Railings: (pl.rails || []).map((r) => r.side).join('') || 'none', RiseIn: Math.round(pl.rise * 100) / 100 });
+    await step();
+  }
+
   // ---- the slab this level stands on ----
   if (plan.slab) {
     const d = level.slab * IN, f = place(st, [0, 0], [1, 0], elev), key = `${lv}/slab`;
@@ -352,7 +388,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(t), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
-  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : [])].filter((id) => !there.has(id));
+  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...(plan.stairs || []).map((p) => p.id)].filter((id) => !there.has(id));
   if (lost.length) throw new Error(`${lost.length} of the promised elements did not get written (${lost.slice(0, 3).join(', ')})`);
   await step();
   // web-ifc 0.0.81 leaves the header's last field empty ($) where the standard wants text
