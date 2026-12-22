@@ -461,6 +461,24 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   // whoever shows something over the view hears of a frame that differs from the one before it
   let seen = '', turn = 0;
   const told = () => { const k = `${turn}|${ex}|${moving}|${camera.zoom}|${camera.matrixWorld.elements.map((n) => n.toFixed(3))}|${el.clientWidth}x${el.clientHeight}`; if (k !== seen) { seen = k; api.onframe(renderer.domElement); } };
+  // ---- filming: one steady turn round something, always framed ----
+  // While a shot runs the camera is the shot's alone: the target stays out of it (layout keeps that at floor height, so a
+  // shot aimed through it would slide off anything that stands higher), and so do the pointer and the damping.
+  let shot = null;
+  const filmed = (what) => {      // what to frame, as points in feet: stairs by id, or a box [x0, y0, z0, x1, y1, z1]
+    if (what?.box) { const [a, b, c, d, e, f] = what.box, P = []; for (const x of [a, d]) for (const y of [b, e]) for (const z of [c, f]) P.push([x, y, z]); return P.flat().every(Number.isFinite) ? P : []; }
+    const ids = new Set([what].flat()), P = [], v = new THREE.Vector3(); scene.updateMatrixWorld(true);
+    gFloor.traverse((m) => { if (!m.isMesh || !(ids.has(m.userData.stair) || ids.has(m.userData.rail))) return; const q = m.geometry.attributes.position; for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i).applyMatrix4(m.matrixWorld); P.push([v.x, v.y, v.z]); } });
+    return P;
+  };
+  function aim(u) {
+    const { C, el, from, turn, fill, ext, d } = shot, az = from + turn * u, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el), [x0, x1, y0, y1] = ext, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    camera.position.set(C[0] + ca * mx - se * sa * my + ce * sa * d, C[1] + ce * my + se * d, C[2] - sa * mx - se * ca * my + ce * ca * d);
+    camera.up.set(0, 1, 0); camera.lookAt(camera.position.x - ce * sa, camera.position.y - se, camera.position.z - ce * ca);
+    camera.zoom = fill * Math.min((camera.right - camera.left) / Math.max(x1 - x0, 0.1), (camera.top - camera.bottom) / Math.max(y1 - y0, 0.1)); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+  }
+  const endShot = () => { if (!shot) return; const { was, done } = shot; shot = null; camera.position.copy(was.p); camera.quaternion.copy(was.q); camera.zoom = was.z; if (was.v) camera.view = was.v; camera.updateProjectionMatrix(); controls.enabled = was.on; api.noAdapt = was.n; done?.(false); };
+
   function loop() {
     if (!running) return;
     // a lightly underdamped spring: the stack opens with a small settle, so it feels physical
@@ -469,20 +487,42 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (loop.lastEx !== ex) { loop.lastEx = ex; fitFrustum(aspect); buildGuides(); }
     const kd = key.userData.dir || [0.6, 0.6, -0.5], t = controls.target;
     key.position.set(t.x + kd[0] * reach * 5, t.y + kd[1] * reach * 5, t.z + kd[2] * reach * 5); key.target.position.copy(t);
-    layout(); controls.update(); renderer.render(scene, camera); if (api.onframe) told(); requestAnimationFrame(loop);
+    layout();
+    if (shot) { if (shot.ms) shot.u = Math.min(1, (performance.now() - shot.t0) / shot.ms); aim(shot.ms ? shot.u * shot.u * (3 - 2 * shot.u) : shot.u); if (shot.ms && shot.u === 1) { const { done } = shot; shot.ms = 0; shot.done = null; done(true); } }
+    else controls.update();
+    renderer.render(scene, camera); if (api.onframe) told(); requestAnimationFrame(loop);
   }
   const api = {
     show(s, A, cut, sel, G, ST) { turn++; resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
-    hide() { running = false; },
+    hide() { endShot(); running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
     face(P, n, room, high = 0) {
+      endShot();
       if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; } return; }
       if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom };
       const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, Math.max(5, high / 2 - 2), (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
       const along = [(b[0] - a[0]) * FT / len, (b[1] - a[1]) * FT / len], v = new THREE.Vector3(n[0] + along[0] * 0.32, 0.42, n[1] + along[1] * 0.32).normalize();
       controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
       camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + Math.max(18, high * 1.1 + 4))); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
+    },
+    // film(what, { from, turn, tilt, fill }): degrees, and how much of the picture it fills. It is framed for the whole turn at once,
+    // so it neither leaves the picture nor grows and shrinks. play(seconds) eases in and out; at(0..1) draws one exact picture,
+    // for a recording made frame by frame; end() puts the camera back. null when there is nothing there to film
+    film(what, { from = -30, turn = 70, tilt = 40, fill = 0.8 } = {}) {
+      if (!running || !framed || ![from, turn, tilt, fill].every(Number.isFinite) || !(tilt > 0 && tilt < 90) || !(fill > 0 && fill <= 1)) return null;
+      const P = filmed(what); if (!P.length) return null; endShot();
+      const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const q of P) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], q[i]); hi[i] = Math.max(hi[i], q[i]); }
+      const C = lo.map((v, i) => (v + hi[i]) / 2), rad = Math.PI / 180, el = tilt * rad, ext = [1e9, -1e9, 1e9, -1e9], n = Math.max(1, Math.ceil(Math.abs(turn)));
+      for (let k = 0; k <= n; k++) { const az = (from + turn * k / n) * rad, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el);
+        for (const q of P) { const x = q[0] - C[0], y = q[1] - C[1], z = q[2] - C[2], X = x * ca - z * sa, Y = y * ce - (x * sa + z * ca) * se; ext[0] = Math.min(ext[0], X); ext[1] = Math.max(ext[1], X); ext[2] = Math.min(ext[2], Y); ext[3] = Math.max(ext[3], Y); } }
+      const mine = shot = { C, el, from: from * rad, turn: turn * rad, fill, ext, u: 0, ms: 0, d: Math.max(reach * 3, camera.position.distanceTo(controls.target)), was: { p: camera.position.clone(), q: camera.quaternion.clone(), z: camera.zoom, v: camera.view && { ...camera.view }, on: controls.enabled, n: api.noAdapt } };
+      controls.enabled = false; camera.clearViewOffset(); clearTimeout(calmT); moving = false; applyQuality(); api.noAdapt = true; aim(0);
+      return {
+        at(u) { if (shot !== mine) return false; mine.done?.(false); mine.done = null; mine.ms = 0; mine.u = Math.max(0, Math.min(1, u)); aim(mine.u); renderer.render(scene, camera); return true; },
+        play(seconds = 6) { if (shot !== mine) return Promise.resolve(false); mine.done?.(false); return new Promise((done) => { mine.done = done; mine.u = 0; mine.t0 = performance.now(); mine.ms = Math.max(1, seconds * 1000); }); },
+        end() { if (shot === mine) endShot(); },
+      };
     },
     style: () => S,
     look: () => L0,
@@ -498,7 +538,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);
-      renderer.setPixelRatio(old); renderer.setSize(w, h, false); moving = wasMoving; api.noAdapt = false; applyQuality(); setWidths();
+      renderer.setPixelRatio(old); renderer.setSize(w, h, false); moving = wasMoving; api.noAdapt = !!shot; applyQuality(); setWidths();
       return c.toDataURL('image/png');
     },
   };

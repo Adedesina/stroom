@@ -562,6 +562,28 @@ def _(a):
     ok = len(on) == 1 and not on[0].get('shape') and on[0]['width'] == 14 and cross == 0 and control >= 1 and len(full) == 1 and (full[0].get('shape') or {}).get('k') == 'arch'
     return ok, f'in the guard: {[(w.get("shape"), w["width"], w["head"]) for w in on]}, pieces standing 1 ft in from the side of the gap in 3D: {cross} (on the guard past it: {control}); in the full wall: {[w.get("shape") for w in full]}'
 
+@test('SP67', 'Film a turn round a stair: it stays whole and steady in the picture from the first frame to the last, above floor height too; a stair that is not there films nothing; ending puts the view back')
+def _(a):
+    two_levels(a); L_stair(a); sid = a.ids()[0]; a.key('Escape'); a.key('Escape')
+    a.key('3'); a.w(1600)
+    # measured with the camera that draws the picture, not with the numbers the shot was worked out from
+    a.ev(SEEN3)
+    r = a.ev("""(async (id) => { const v = __rg.v3d, before = await __cam3(), none = v.film('nothing-here'), bad = v.film(id, { tilt: 90 }); const f = v.film(id, { from: 20, turn: 70, tilt: 40, fill: 0.8 }); const out = [];
+      for (let k = 0; k <= 7; k++) { f.at(k / 7); out.push(__seen3(id)); }
+      const rest = __seen3(id); await new Promise((r) => setTimeout(r, 500)); const held = __seen3(id);      // the view's own loop has run many times since: nothing may slide
+      const t0 = performance.now(), whole = await f.play(0.6), took = performance.now() - t0; f.end(); await new Promise((r) => setTimeout(r, 300)); return { none, bad, out, rest, held, whole, took, before, after: await __cam3(), late: f.at(0.5) }; })('%s')""" % sid)
+    a.shot('SP67'); B = r['out']; x0, y0, x1, y1 = min(b[0] for b in B), min(b[1] for b in B), max(b[2] for b in B), max(b[3] for b in B)
+    inside = x0 >= 0.09 and y0 >= 0.09 and x1 <= 0.91 and y1 <= 0.91; big = max(x1 - x0, y1 - y0); mid = [(x0 + x1) / 2, (y0 + y1) / 2]; slid = max(abs(p - q) for p, q in zip(r['rest'], r['held'])); back = max(abs(p - q) for p, q in zip(r['before'], r['after']))
+    ok = r['none'] is None and r['bad'] is None and inside and 0.74 <= big <= 0.82 and all(abs(m - 0.5) < 0.02 for m in mid) and slid < 0.003 and r['whole'] is True and 550 < r['took'] < 1500 and back < 1e-3 and r['late'] is False
+    return ok, f'over the turn it covers {[round(v, 3) for v in (x0, y0, x1, y1)]} of the picture (asked for 0.8, centred); slid {slid:.4f} in half a second; played {r["whole"]} in {r["took"]:.0f} ms; camera back within {back:.1e}; nothing there: {r["none"]}, tilt 90: {r["bad"]}'
+
+SEEN3 = """(async () => { const T = await import('/vendor/three.module.js'); let R, S, C; const o = T.Object3D.prototype.updateMatrixWorld;
+  const find = () => new Promise((ok) => { T.Object3D.prototype.updateMatrixWorld = function (...x) { if (this.isScene) S = this; if (this.isCamera && this.isOrthographicCamera && !this.isShadowCam && this.far > 5000) C = this; if (S && C) { T.Object3D.prototype.updateMatrixWorld = o; ok(); } return o.apply(this, x); }; });
+  await find(); const cv = document.querySelector('#view3d canvas');
+  window.__cam3 = async () => [...C.position.toArray(), ...C.quaternion.toArray(), C.zoom];
+  // the stair's own points through the camera that draws the picture, as shares of the picture: left, top, right, bottom
+  window.__seen3 = (id) => { S.updateMatrixWorld(true); C.updateMatrixWorld(true); const b = [9, 9, -9, -9], v = new T.Vector3(); S.traverse((m) => { if (!m.isMesh || (m.userData.stair !== id && m.userData.rail !== id)) return; const q = m.geometry.attributes.position; for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i).applyMatrix4(m.matrixWorld).project(C); const x = (v.x + 1) / 2, y = (1 - v.y) / 2; b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } }); return b; };
+  return 1; })()"""
 SCENE3 = """(async () => { if (window.__hook3) return 0; window.__hook3 = 1; const T = await import('/vendor/three.module.js'); const a = T.Object3D.prototype.add; T.Object3D.prototype.add = function (...x) { if (this.isScene) window.__scene3 = this; return a.apply(this, x); }; return 0; })()"""
 RAILS3 = """(() => { let rails = 0; const colours = new Set(); window.__scene3?.traverse(m => { if (!m.isMesh) return; if (m.userData.rail) rails++; else if (m.material?.color) colours.add(m.material.color.getHexString()); }); return { rails, colours: [...colours] }; })()"""
 

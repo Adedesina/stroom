@@ -12,6 +12,7 @@
 - Fixed: in IFC, a wall curved exactly half a circle (two of them make a round guard) was written with broken arcs that some readers refuse.
 - A run that carries straight on into the next is one flight: the advice that a flight climbs too far with no landing now counts it whole.
 - IFC: curved flights (CURVED, in a CURVED_RUN_STAIR or SPIRAL_STAIR), the beam as a stringer, glass panels as glass plates, railings as handrail, guardrail or balustrade. Checked by IfcOpenShell, which shares no code with Stroom; not yet opened in Revit or another design program.
+- Film a turn round something in 3D (for making clips; no button yet): `__rg.v3d.film(stair id or a box, { from, turn, tilt, fill })` frames it for the whole turn at once, so it stays centred and one size. `play(seconds)` turns it, `at(0 to 1)` draws one exact frame for a recording, `end()` puts the camera back.
 - Code advice, off unless you turn it on: tread width at the narrow end and 12 in from it on a bent run, railing height, and gaps in a railing of posts only. Values recalled from IRC 2021, still to verify against the text. They never block or change a stair.
 
 ## Not released yet · stairs you draw run by run
