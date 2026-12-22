@@ -64,7 +64,7 @@ export function matched(vs, tol = 0.05, more = []) {
   for (let i = 0; i < n; i++) {
     const seg = W.map((w, k) => { const a = where[k][i], b = where[k][(i + 1) % n], t1 = b.e === a.e && b.t > a.t ? b.t : 1; return { E: w.E[a.e], a: a.t, b: t1 }; }), way = seg.map((s) => { const p = s.E.at(s.a), q = s.E.at(s.b); return Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.5 ? Math.atan2(q[1] - p[1], q[0] - p[0]) : null; });
     // an edge that turns on its way to the next outline makes a twisted surface: two flat triangles are not enough for it
-    const twist = Math.max(0, ...way.map((x, k) => (k && x != null && way[k - 1] != null ? Math.abs(((x - way[k - 1] + 3 * Math.PI) % TAU) - Math.PI) : 0))), c = Math.min(200, Math.max(Math.ceil(twist / STEP - 0.05), ...seg.map((s) => need(s.E, s.b - s.a))) * (more[i] || 1));
+    const twist = Math.max(0, ...way.map((x, k) => (k && x != null && way[k - 1] != null ? Math.abs(((x - way[k - 1] + 3 * Math.PI) % TAU) - Math.PI) : 0))), own = Math.max(...seg.map((s) => need(s.E, s.b - s.a))), c = Math.min(Math.max(200, own), Math.max(Math.ceil(twist / STEP - 0.05), own) * (more[i] || 1));
     for (let k = 0; k < c; k++) { rings.tag.push(tag[i]); rings.side.push(i); } for (let k = 0; k < c; k++) seg.forEach((s, j) => rings[j].push(s.E.at(s.a + ((s.b - s.a) * k) / c)));
   }
   return rings;
@@ -72,9 +72,11 @@ export function matched(vs, tol = 0.05, more = []) {
 // a loop that does not cross or touch itself, and holds something. Neighbouring points may coincide (an edge that shrank to nothing).
 export function simple(p0) {
   const p = p0.filter((q, i) => { const r = p0[(i + p0.length - 1) % p0.length]; return Math.hypot(q[0] - r[0], q[1] - r[1]) > 1e-6; }), n = p.length; if (n < 3 || areaOf(p) < 0.5) return false;
-  for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) {
-    if (i === 0 && j === n - 1) continue; const a = p[i], b = p[(i + 1) % n], c = p[j], d = p[(j + 1) % n];
-    if (Math.max(a[0], b[0]) < Math.min(c[0], d[0]) - EPS || Math.max(c[0], d[0]) < Math.min(a[0], b[0]) - EPS || Math.max(a[1], b[1]) < Math.min(c[1], d[1]) - EPS || Math.max(c[1], d[1]) < Math.min(a[1], b[1]) - EPS) continue;
+  // from left to right, so that each edge is only asked about those it can reach
+  const x0 = new Float64Array(n), x1 = new Float64Array(n), by = Array.from({ length: n }, (_, i) => { const a = p[i][0], b = p[(i + 1) % n][0]; x0[i] = Math.min(a, b); x1[i] = Math.max(a, b); return i; }).sort((i, j) => x0[i] - x0[j]);
+  for (let e = 0; e < n; e++) for (let f = e + 1, i = by[e]; f < n && x0[by[f]] <= x1[i] + EPS; f++) {
+    const j = by[f], g = Math.abs(i - j); if (g === 1 || g === n - 1) continue; const a = p[i], b = p[(i + 1) % n], c = p[j], d = p[(j + 1) % n];
+    if (Math.max(a[1], b[1]) < Math.min(c[1], d[1]) - EPS || Math.max(c[1], d[1]) < Math.min(a[1], b[1]) - EPS) continue;
     const s = cross(a, b, c), t = cross(a, b, d), u = cross(c, d, a), v = cross(c, d, b); if (s * t <= EPS && u * v <= EPS) return false;
   }
   return true;
@@ -115,7 +117,7 @@ function lofted(sections, tol, smooth, more) {
 
 // The outlines joined by a surface that curves from one to the next instead of running straight: each point follows a cubic spline through its places on all of
 // them, with the same bend on both sides of an outline (G2). An outline marked sharp stays an edge. More outlines are put in until none is tol off the curve
-function curved(list, sharp, tol) {
+export function curved(list, sharp, tol) {
   const K = list.map((s, i) => (i ? Math.max(1e-3, Math.sqrt(s.p.reduce((a, p, k) => a + (p[0] - list[i - 1].p[k][0]) ** 2 + (p[1] - list[i - 1].p[k][1]) ** 2, 0) / s.p.length + (s.d - list[i - 1].d) ** 2)) : 0)); for (let i = 1; i < K.length; i++) K[i] += K[i - 1];
   const cuts = [0, ...sharp.flatMap((x, i) => (x && i && i < list.length - 1 ? [i] : [])), list.length - 1], out = [];
   for (let c = 1; c < cuts.length; c++) {

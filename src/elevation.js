@@ -16,6 +16,7 @@ import { outlineEditor } from './outlines.js';
 import { simple } from './loft.js';
 import { isSolid, EXTRA } from './form.js';
 import { builtLevel, project } from './built.js';
+import { cutLevel, cutsOnWall, headsOnWall } from './carve.js';
 import { fmtIn, parseLength } from './units.js';
 
 const MIN = 6, DOOR_IN = 80, r6 = (v) => Math.round(v * 1e6) / 1e6, M = (inches) => (inches * 0.0254).toFixed(2) + ' m', both = (i) => `${fmtIn(i)} · ${M(i)}`;
@@ -66,7 +67,7 @@ export function openElevation(app, wallId, sel = null) {
   // ---- drawing ----
   function fit() {
     const r = cv.parentElement.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
-    const L = frame(wall()).L, H = reachH(), q = full ? full.inset() : { l: floors() ? 160 : 75, r: floors() ? 160 : 75, t: 40, b: 52 }, k = Math.max(0.5, Math.min((r.width - q.l - q.r) / L, ((r.height - q.t - q.b) / H) * CELL_IN)), mid = q.l + (r.width - q.l - q.r) / 2, y0 = r.height - q.b - (full ? Math.max(0, (r.height - q.t - q.b - (H * k) / CELL_IN) / 2) : 0); V = { w: r.width, h: r.height, d, L, H, k, mid, x0: mid - (L * k) / 2, y0 };
+    const L = frame(wall()).L, A_ = app.A(), G_ = A_?.geo.walls.get(wallId), H = Math.max(reachH(), ...headsOnWall(G_ ? cutLevel(st(), A_.geo, st().clearH ?? null) : null, G_, frame(wall())).flat().map((p) => p[1])), q = full ? full.inset() : { l: floors() ? 160 : 75, r: floors() ? 160 : 75, t: 40, b: 52 }, k = Math.max(0.5, Math.min((r.width - q.l - q.r) / L, ((r.height - q.t - q.b) / H) * CELL_IN)), mid = q.l + (r.width - q.l - q.r) / 2, y0 = r.height - q.b - (full ? Math.max(0, (r.height - q.t - q.b - (H * k) / CELL_IN) / 2) : 0); V = { w: r.width, h: r.height, d, L, H, k, mid, x0: mid - (L * k) / 2, y0 };
   }
   // what one opening runs into: other openings, and walls that meet this one. Told, never prevented
   const tees = (s = st()) => standing(s, wallId).filter((q) => !q[2]);
@@ -113,6 +114,10 @@ export function openElevation(app, wallId, sel = null) {
     const clipTo = (b, fn) => { g.save(); g.beginPath(); g.rect(x0 - 50, Z(b.hi), x1 - x0 + 100, Z(b.lo) - Z(b.hi)); g.clip(); fn(); g.restore(); };
     const drawn = [...list.filter((o) => !isSolid(o)).map((o) => ({ o, B: bands(o) })), ...ups.flatMap((u, i) => u.opens.map((o) => ({ o, B: bands(o, i).filter((b, k) => k === 0) })))];
     g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; for (const { o, B } of drawn) for (const b of B) if (b.ok) clipTo(b, () => { g.beginPath(); path(o); g.fill(); }); g.globalCompositeOperation = 'source-over';
+    // what a shape that is a cut takes out of this wall (carve.js): seen here, shaped in the plan or in 3D
+    const A_ = app.A(), G_ = A_?.geo.walls.get(wallId), K_ = G_ ? cutLevel(s, A_.geo, s.clearH ?? null) : null, cutOut = cutsOnWall(K_, G_, frame(w)), tops = headsOnWall(K_, G_, frame(w)), topPath = () => { for (const r of tops) { r.forEach(([u, z], i) => g[i ? 'lineTo' : 'moveTo'](X(u), Z(z))); g.closePath(); } }, cutPath = (c) => { g.beginPath(); for (const r of c.rings) { r.forEach(([u, z], i) => g[i ? 'lineTo' : 'moveTo'](X(u), Z(z))); g.closePath(); } }, inFace = (fn) => { g.save(); g.beginPath(); g.rect(x0, Z(H), x1 - x0, Z(0) - Z(H)); topPath(); g.clip(); fn(); g.restore(); };
+    if (tops.length) { g.beginPath(); topPath(); g.fillStyle = '#dddbd5'; g.fill(); g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.stroke(); }      // where a roof takes the wall higher
+    if (cutOut.length) { inFace(() => { g.globalCompositeOperation = 'destination-out'; for (const c of cutOut) { cutPath(c); g.fill('evenodd'); } g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#111211'; g.lineWidth = 2.4; for (const c of cutOut) { cutPath(c); g.stroke(); } }); }
     const shut = new Map(drawn.filter((d) => d.B.some((b) => !b.ok)).map((d) => [d.o.id, d.B])); cv.dataset.cut = JSON.stringify(drawn.filter((d) => list.includes(d.o)).map((d) => [d.o.id, d.B.map((b) => b.ok)]));
     // the walls above, the openings already in them, and the floors between: drawn to see, not to edit here
     let from = H; for (const u of shownUp()) {

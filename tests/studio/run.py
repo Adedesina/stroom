@@ -607,6 +607,554 @@ def _(a):
     finally: p and p.close(); srv.terminate()
 
 
+# ---------- shapes as data (docs/geometry/SHAPES.md). Labelled test shapes, not real buildings ----------
+SQ = lambda x, y, w, h: {'pts': [{'p': [x, y]}, {'p': [x + w, y]}, {'p': [x + w, y + h]}, {'p': [x, y + h]}]}
+ELL = {'pts': [{'p': [60, 48]}, {'p': [132, 48]}, {'p': [132, 72], 'mid': [120, 96]}, {'p': [96, 84]}, {'p': [60, 108]}]}      # lopsided, with one arc: a mirror cannot hide
+STANDING = {'o': [90, 60, 0], 'u': [.6, .8, 0], 'v': [0, 0, 1]}
+SHAPES = {
+    'ex': {'make': 'extrude', 'as': 'mass', 'profile': ELL, 'holes': [SQ(78, 60, 12, 9)], 'h': 96, 'taper': .5, 'twist': 30, 'wave': {'n': 5, 'amp': 3, 'phase': 20}, 'repeat': {'n': 3, 'step': [48, 12, 6], 'turn': 15, 'phase': 10, 'about': [100, 20, 0], 'own': {'1': {'dx': 6, 'dy': 2, 'turn': 5}}}},
+    'lo': {'make': 'loft', 'as': 'roof', 'profile': SQ(30, 40, 60, 48), 'sections': [{'d': 60, 'profile': {'pts': [{'p': [40, 60], 'mid': [60, 40]}, {'p': [80, 60], 'mid': [60, 80]}]}}, {'d': 120, 'profile': SQ(50, 40, 20, 60)}], 'smooth': True},
+    'sw': {'make': 'sweep', 'as': 'rail', 'profile': {'pts': [{'p': [0, 0]}, {'p': [4, 0]}, {'p': [4, 2]}, {'p': [-1, 6]}]}, 'path': {'pts': [{'p': [24, 24, 36], 'mid': [72, 12, 40]}, {'p': [120, 24, 36]}, {'p': [150, 90, 60]}]}},
+    're': {'make': 'revolve', 'as': 'column', 'at': STANDING, 'profile': {'pts': [{'p': [0, 0]}, {'p': [12, 0]}, {'p': [6, 40]}, {'p': [0, 40]}]}, 'angle': 200},
+}
+ADD = [{'t': 'addShape', 'id': k, 'shape': v} for k, v in SHAPES.items()]
+# where a shape's points are in the level, worked out from the contract alone; near(a, b): the same points, in any order
+SHAPE_JS = '''async () => { const X = await import('/src/shapes.js'), E = await import('/src/edit.js'), P = await import('/src/profile.js'), M = await import('/src/model.js'), S = await import('/src/solids.js').catch(() => null), L = await import('/src/loft.js'); const T = window.__sh = { X, E, P, M, S, L };
+  T.area = (Q) => { const f = X.flat(Q); return f.reduce((s, p, i) => { const q = f[(i + 1) % f.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2; };
+  T.pts = (h) => { const F = X.frameOf(h), at = (a, b, d) => [0, 1, 2].map(k => F.o[k] + a * F.u[k] + b * F.v[k] + d * F.n[k]), out = [], all = (Q) => Q.pts.flatMap(c => [c.p, ...(c.mid ? [c.mid] : [])]);
+    if (h.make === 'extrude') { const B = P.bounds(h.profile.pts), c = [(B[0] + B[2]) / 2, (B[1] + B[3]) / 2], t = (h.twist || 0) * Math.PI / 180, k = h.taper ?? 1; for (const Q of [h.profile, ...(h.holes || [])]) for (const [a, b] of all(Q)) { out.push(at(a, b, 0)); const x = (a - c[0]) * k, y = (b - c[1]) * k; out.push(at(c[0] + x * Math.cos(t) - y * Math.sin(t), c[1] + x * Math.sin(t) + y * Math.cos(t), h.h)); } }
+    if (h.make === 'loft') for (const s of [{ d: 0, profile: h.profile }, ...h.sections]) for (const [a, b] of all(s.profile)) out.push(at(a, b, s.d));
+    if (h.make === 'revolve') for (let i = 0; i <= 10; i++) { const w = h.angle * i / 10 * Math.PI / 180; for (const [a, b] of all(h.profile)) out.push(at(a * Math.cos(w), b, a * Math.sin(w))); }
+    if (h.make === 'sweep') { const q = h.path.pts; for (const c of q) { out.push(c.p); if (c.mid) out.push(c.mid); } const d = q[2].p.map((x, i) => x - q[1].p[i]), l = Math.hypot(...d), t = d.map(x => x / l), a = [t[1], -t[0], 0], m = Math.hypot(...a), A = a.map(x => x / m), U = [A[1] * t[2] - A[2] * t[1], A[2] * t[0] - A[0] * t[2], A[0] * t[1] - A[1] * t[0]].map(x => -x); for (const [x, y] of all(h.profile)) out.push(q[2].p.map((o, i) => o + x * A[i] + y * U[i])); }
+    if (h.wave) { const f = P.facets(h.profile.pts, .001), sg = Math.sign(T.area(h.profile)), n = f.length, s = [0]; f.forEach((p, i) => { const q = f[(i + 1) % n]; s.push(s[i] + Math.hypot(q[0] - p[0], q[1] - p[1])); }); for (let j = 0; j < 60; j++) { const w = (j + .5) / 60, d = w * s[n]; let i = 0; while (s[i + 1] < d) i++; const p = f[i], q = f[(i + 1) % n], l = s[i + 1] - s[i], e = (d - s[i]) / l, x = (q[0] - p[0]) / l, y = (q[1] - p[1]) / l, g = h.wave.amp * Math.sin(2 * Math.PI * h.wave.n * w + (h.wave.phase || 0) * Math.PI / 180) * sg; out.push(at(p[0] + (q[0] - p[0]) * e + y * g, p[1] + (q[1] - p[1]) * e - x * g, 0)); } }
+    if (h.repeat) { const r = h.repeat, q = r.about.map((x, k) => x - F.o[k]), c = [F.u, F.v].map(w => q.reduce((s, x, k) => s + x * w[k], 0)); for (let i = 1; i < r.n; i++) { const o = r.own?.[i] || {}, w = (i * (r.turn || 0) + (o.turn || 0)) * Math.PI / 180, go = [i * r.step[0] + (o.dx || 0), i * r.step[1] + (o.dy || 0), i * r.step[2] + (o.dz || 0)]; for (const [a, b] of all(h.profile)) { const x = a - c[0], y = b - c[1]; out.push(at(c[0] + x * Math.cos(w) - y * Math.sin(w), c[1] + x * Math.sin(w) + y * Math.cos(w), 0).map((v, k) => v + go[k])); } } }
+    return out; };
+  T.off = (a, b) => a.length !== b.length ? 1e9 : Math.max(...a.map(p => Math.min(...b.map(q => Math.hypot(...p.map((x, i) => x - q[i])))))); T.by = (m, p) => [m[0] * p[0] + m[2] * p[1] + m[4] * 6, m[1] * p[0] + m[3] * p[1] + m[5] * 6, p[2]];
+  // how far the shape is from where the map puts it, and whether its plane is still square and pulls the right way
+  T.check = (h, g, m) => { const F = X.frameOf(g), G = X.frameOf(h), n = T.by([...m.slice(0, 4), 0, 0], G.n), e = T.off(T.pts(h).map(p => T.by(m, p)), T.pts(g)); return { off: e, n: h.make === 'revolve' || Math.hypot(...n.map((x, i) => x - F.n[i])) < 1e-6, square: Math.abs(Math.hypot(...F.u) - 1) < 1e-9 && Math.abs(Math.hypot(...F.v) - 1) < 1e-9 && Math.abs(F.u.reduce((s, x, i) => s + x * F.v[i], 0)) < 1e-9 }; };
+  T.same = (a, b) => { const s = (x) => Array.isArray(x) ? x.map(s) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, s(x[k])])) : x; return JSON.stringify(s(a)) === JSON.stringify(s(b)); };
+  return !!S; }'''
+def shapes(a, ops=ADD, room=ROOM): a.reset(room + ops); a.solids = a.ev(SHAPE_JS); return a.st('shapes')
+def commit(a, op): r = a.ev('o => __rg.commit(o)', op); a.w(60); return r
+def said(a): return a.ev("document.querySelector('.say.on')?.textContent || ''")
+
+@test('SH01', 'Shapes as data: extrude, loft, sweep and revolve go in, undo takes each out, redo puts it back')
+def _(a):
+    a.reset(); no = a.ev("'shapes' in __rg.state"); ok = [commit(a, o) for o in ADD]; s = a.st('shapes'); right = all({**v, 'id': k} == s.get(k) for k, v in SHAPES.items()); names = a.ev("__rg.studio.api.stepName()")
+    n = []
+    for _ in ADD: a.ev('(__rg.undo(), 0)'); n.append(a.n('shapes'))
+    for _ in ADD: a.ev('(__rg.redo(), 0)'); n.append(a.n('shapes'))
+    return not no and all(ok) and right and n == [3, 2, 1, 0, 1, 2, 3, 4] and a.st('shapes') == s and names == 'Drew a column', f'no shapes until the first {not no}; exact {right}; undo and redo {n}; step "{names}"'
+
+@test('SH02', 'Change a shape: values replaced, null takes one away; what cannot exist is refused in words and the last good shape stays')
+def _(a):
+    s = shapes(a); commit(a, {'t': 'setShape', 'id': 'ex', 'set': {'h': -40, 'taper': None, 'wave': {'n': 2, 'amp': 1}}, 'label': 'Pulled it down'}); e = a.st('shapes')['ex']; step = a.ev('__rg.studio.api.stepName()'); good = e['h'] == -40 and 'taper' not in e and e['wave'] == {'n': 2, 'amp': 1} and e['profile'] == s['ex']['profile'] and step == 'Pulled it down'
+    n0 = a.ev('__rg.project.branches.main.ops.length'); bad = [('ex', {'h': 0}), ('ex', {'h': None}), ('ex', {'profile': SQ(0, 0, 0, 10)}), ('ex', {'profile': {'pts': [{'p': [0, 0]}, {'p': [9, 0]}]}}), ('ex', {'at': {'o': [0, 0, 0], 'u': [1, 0, 0], 'v': [1, 0, 0]}}), ('ex', {'join': 'ex'}), ('ex', {'repeat': {'n': 0, 'step': [1, 0, 0]}}), ('lo', {'sections': []}), ('lo', {'sections': [{'d': 0, 'profile': SQ(0, 0, 9, 9)}]}), ('sw', {'path': {'pts': [{'p': [0, 0, 0]}]}}), ('re', {'profile': SQ(-5, 0, 10, 10)}), ('re', {'angle': 0})]; was = a.st('shapes'); why = []
+    for i, q in bad: r = commit(a, {'t': 'setShape', 'id': i, 'set': q}); why.append((r, said(a)))
+    r = commit(a, {'t': 'batch', 'ops': [{'t': 'delWall', 'id': 'n'}, {'t': 'addShape', 'id': 'q', 'shape': {'make': 'extrude', 'profile': SQ(0, 0, 9, 9)}}], 'label': 'x'}); why.append((r, said(a)))
+    commit(a, {'t': 'setShape', 'id': 'ex', 'set': {'join': 'lo'}}); r = commit(a, {'t': 'setShape', 'id': 'lo', 'set': {'join': 'ex'}}); why.append((r, said(a))); a.ev('(__rg.undo(), 0)')
+    for i, q in [('ex', {'wave': {'n': 40, 'amp': 30}}), ('sw', {'path': {'pts': [{'p': [0, 0, 0]}, {'p': [40, 0, 0]}, {'p': [0, .5, 0]}]}})]: r = commit(a, {'t': 'setShape', 'id': i, 'set': q}); why.append((r, said(a)))      # the numbers are fine, the solid is not: solids.js says so
+    # the same step replayed from a file, without commit in the way: left out, nothing breaks
+    raw = a.ev("() => { const s = __sh.M.cloneState(__rg.state); __sh.M.applyOp(s, { t: 'setShape', id: 'ex', set: { h: 0 } }); __sh.M.applyOp(s, { t: 'setShape', id: 'nobody', set: { h: 5 } }); __sh.M.applyOp(s, { t: 'addShape', id: 'z' }); return [s.shapes.ex.h, Object.keys(s.shapes).length]; }")
+    kept = a.st('shapes') == was and a.n('walls') == 4 and a.ev('__rg.project.branches.main.ops.length') == n0; words = len({w for _, w in why})
+    return good and all(r is False and len(w) > 12 for r, w in why) and words >= 11 and kept and raw == [-40, 4], f'changed {good}; {len(why)} impossible edits refused in {words} different sentences ("{why[0][1]}" / "{why[-2][1]}"); last good kept {kept}; replay {raw}'
+
+@test('SH03', 'Move and turn shapes with the rest of the selection: every point where the map puts it, heights kept')
+def _(a):
+    shapes(a); r = a.ev('''() => { const out = {}; let s = __rg.state; const ids = ['ex', 'lo', 'sw', 're', 'n']; const go = (name, r) => { const m = r.op.m, b = Object.fromEntries(Object.values(__rg.state.shapes).map(h => [h.id, h])); __rg.commit(r.op); out[name] = Object.values(b).map(h => __sh.check(h, __rg.state.shapes[h.id], m)); };
+      go('move', __sh.E.moveOp(__rg.state, ids, 7, -3)); go('turn', __sh.E.rotateOp(__rg.state, ids, 37)); go('quarter', __sh.E.rotateOp(__rg.state, ids, 90)); return out; }'''); ok = all(q['off'] < 2e-3 and q['n'] and q['square'] for v in r.values() for q in v)
+    far = max(q['off'] for v in r.values() for q in v); w = a.st('walls')['n']; a.ev('(__rg.undo(), __rg.undo(), __rg.undo(), 0)'); back = all({**v, 'id': k} == a.st('shapes')[k] for k, v in SHAPES.items())
+    for _ in range(24): a.ev("(__rg.commit(__sh.E.rotateOp(__rg.state, ['ex', 're'], 15, [10, 10]).op), 0)")
+    full = a.ev("o => ['ex', 're'].map(i => __sh.off(__sh.pts({ ...o[i], id: i }), __sh.pts(__rg.state.shapes[i])))", SHAPES); return ok and back and w['x1'] != 0 and max(full) < .01, f'largest error {far:.6f} in; undo exact {back}; the wall went along; after 24 turns of 15 degrees {max(full):.6f} in off'
+
+@test('SH04', 'Mirror shapes: the mirror image to the point, the pull still the right way and the solid still facing out; twice is where it began')
+def _(a):
+    has = (shapes(a), a.solids)[1]; r = a.ev('''() => { const out = []; for (const ax of ['x', 'y']) { const b = { ...__rg.state.shapes }, o = __sh.E.mirrorOp(__rg.state, Object.keys(b), ax).op; __rg.commit(o); for (const h of Object.values(b)) { const g = __rg.state.shapes[h.id], c = __sh.check(h, g, o.m); if (__sh.S) { const p = __sh.S.partsOfShape(h), q = __sh.S.partsOfShape(g); c.vol = p.say || q.say ? [p.say, q.say] : [p, q].map(l => l.reduce((n, x) => n + __sh.L.volume(x.mesh), 0)); c.shut = !p.say && !q.say && [...p, ...q].every(x => __sh.L.closed(x.mesh) && __sh.L.volume(x.mesh) > 0); c.box = p.say || q.say ? 1e9 : Math.max(...p.map((x, i) => { const B = (v) => [0, 1, 2].flatMap(k => [Math.min(...v.map(w => w[k])), Math.max(...v.map(w => w[k]))]), a = B(x.mesh.v.map(w => __sh.by(o.m, w))), b = B(q[i].mesh.v); return Math.max(...a.map((w, k) => Math.abs(w - b[k]))); })); } out.push({ id: h.id, ax, ...c }); } } return out; }''')
+    ok = all(q['off'] < 2e-3 and q['n'] and q['square'] for q in r); far = max(q['off'] for q in r); vol = [q.get('vol') for q in r]; solid = all(isinstance(v[0], (int, float)) and isinstance(v[1], (int, float)) and v[0] > 0 and abs(v[0] - v[1]) < 1e-3 * v[0] for v in vol) and all(q['shut'] and q['box'] < .05 for q in r) if has else None
+    two = a.ev('''() => Object.values(__rg.state.shapes).map(h => { const m = [-1, 0, 0, 1, 20, 0], g = __sh.X.moveShape(__sh.X.moveShape(h, m), m); return [h.id, __sh.same(h.at, g.at) && __sh.same(h.profile, g.profile) && __sh.same(h.repeat, g.repeat) && __sh.same(h.path, g.path) && h.twist === g.twist && h.angle === g.angle && __sh.same(h.wave, g.wave)]; })'''); return ok and all(x[1] for x in two) and solid is not False, f'largest error {far:.6f} in; twice the same {two}; ' + (f'solids closed and facing out {[q["shut"] for q in r]}, volumes {[[round(x) if isinstance(x, (int, float)) else x for x in v] for v in vol]} cu in, copies off by {max(q["box"] for q in r):.4f} in' if has else 'solids.js is not here yet, so no volumes were asked')
+
+@test('SH05', 'Duplicate, copy and paste: a cut goes with its copy, a join too; undo is one step')
+def _(a):
+    cut = {'t': 'addShape', 'id': 'cu', 'shape': {'make': 'extrude', 'profile': SQ(70, 60, 10, 10), 'h': 200, 'cut': True, 'only': ['ex', 'n']}}; arm = {'t': 'addShape', 'id': 'ar', 'shape': {'make': 'extrude', 'profile': SQ(100, 60, 60, 10), 'h': 20, 'join': 'ex'}}; shapes(a, [ADD[0], cut, arm, {'t': 'setFlags', 'ids': ['ar'], 'set': {'lock': True}}])
+    ids = a.ev("() => { const r = __sh.E.duplicateOp(__rg.state, ['ex', 'cu', 'ar']); __rg.commit(r.op); return r.ids; }"); s = a.st('shapes'); e, c, j = (s[i] for i in ids); off = a.ev("i => __sh.off(__sh.pts(__rg.state.shapes.ex).map(p => __sh.by([1, 0, 0, 1, 4, 4], p)), __sh.pts(__rg.state.shapes[i]))", ids[0])
+    dup = len(s) == 6 and c['only'] == [ids[0], 'n'] and j['join'] == ids[0] and 'lock' not in j and off < 1e-3; lone = a.ev("() => { const r = __sh.E.duplicateOp(__rg.state, ['ar']); return r.op.ops[0].shape.join; }"); a.ev('(__rg.undo(), 0)'); one = a.n('shapes') == 3
+    # the real keys: pick, copy, paste, and paste again on another level where the original is not
+    a.ev("(__rg.studio.api.select(['cu', 'ar']), 0)"); a.key('Meta+c'); a.key('Meta+v'); p = a.n('shapes'); new = a.ids(); t = a.st('shapes'); here = [t[i].get('only') or t[i].get('join') for i in new]; a.ev("(__rg.addLevelAbove(), 0)"); a.w(300); a.key('Meta+v'); q = list(a.st('shapes').values()); there = len(q) == 2 and not any('only' in x or 'join' in x for x in q)
+    return dup and lone == 'ex' and one and p == 5 and len(new) == 2 and ['ex', 'n'] in here and 'ex' in here and there, f'copies follow their copies {dup}; alone it stays on {lone}; undo one step {one}; pasted {p - 3}, reaching {here}; on another level it stands alone {there}'
+
+@test('SH06', 'Shapes saved to a file and opened, kept over a reload; a drawing from before shapes opens as it was')
+def _(a):
+    s = shapes(a); a.p.click('#sJob'); a.w()
+    with a.p.expect_download() as d: a.p.click('#mSave')
+    f = SHOTS / 'shapes.stroom.json'; d.value.save_as(str(f)); a.w(1500); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio'); a.w(600); again = a.st('shapes') == s; a.reset(ops=None); z = a.n('shapes')
+    def opened(p):
+        a.p.click('#sJob'); a.w()
+        with a.p.expect_file_chooser() as c: a.p.click('#mOpen')
+        c.value.set_files(str(p)); a.w(900)
+    opened(f); back = a.st('shapes') == s
+    # the same drawing as it would have been saved before shapes: no trace of them may appear
+    q = json.loads(f.read_text()); ops = q['project']['branches']['main']['ops']; ops[:] = [{**ops[0], 'ops': ROOM}]; q['graph'].pop('shapes'); g = SHOTS / 'before-shapes.stroom.json'; g.write_text(json.dumps(q)); a.reset(ops=None); opened(g); plain = a.n('walls') == 4 and not a.ev("'shapes' in __rg.state") and 'hape' not in a.ev('JSON.stringify(__rg.project)'); a.click(20, 0); pick = a.ids()
+    return again and z == 0 and back and plain and pick == ['n'], f'reload {again}; opened {back}; the old drawing unchanged {plain}; its wall picked {pick}'
+
+@test('SH07', 'Repeat a level: a copy has its own shapes, a linked one shares them until it is given its own')
+def _(a):
+    s = shapes(a); L = a.ev("__rg.project.activeLevel"); at = lambda i: a.ev('i => JSON.parse(JSON.stringify(__rg.levelState(i).shapes || {}))', i); own = a.ev("i => { const r = __rg.lv.repeatLevel(__rg.project, i, 1, false)[0]; __rg.recompute(); return r; }", L); twin = a.ev("i => { const r = __rg.lv.repeatLevel(__rg.project, i, 1, true)[0]; __rg.recompute(); return r; }", L)
+    first = at(own) == s and at(twin) == s; commit(a, {'t': 'setShape', 'id': 'ex', 'set': {'h': 12}}); a1 = at(own)['ex']['h'], at(twin)['ex']['h']; a.ev('i => (__rg.switchLevel(i), 0)', twin); commit(a, {'t': 'delShape', 'id': 'sw'}); a2 = 'sw' in at(L), 'sw' in at(own); a.ev('i => (__rg.lv.unlinkLevel(__rg.project, i), __rg.recompute(), 0)', twin); commit(a, {'t': 'delShape', 'id': 'lo'}); a3 = 'lo' in at(L), 'lo' in at(twin)
+    a.ev('i => (__rg.switchLevel(i), 0)', own); a.ev('(__rg.commit({ t: "xform", shapes: ["re"], m: [1, 0, 0, 1, 5, 0] }), 0)'); a4 = at(L)['re']['at'] == s['re']['at'], at(own)['re']['at']['o'][0]
+    return first and a1 == (96, 12) and a2 == (False, True) and a3 == (True, False) and a4 == (True, 120), f'both began the same {first}; height changed below: copy {a1[0]}, linked {a1[1]}; deleted on the linked one: still below {a2[0]}, on the copy {a2[1]}; after unlinking {a3}; moved on the copy only {a4}'
+
+@test('SH08', 'Pick a shape on the plan, drag it, nudge it, turn, mirror, lock, hide, group, delete: with the mouse and the keys')
+def _(a):
+    box = {'t': 'addShape', 'id': 'bx', 'shape': {'make': 'extrude', 'as': 'bench', 'profile': SQ(60, 60, 48, 24), 'h': 18}}; shapes(a, [box, {'t': 'addShape', 'id': 'cv', 'shape': {'make': 'extrude', 'profile': SQ(150, 60, 24, 24), 'h': 30, 'join': 'bx'}}]); foot = lambda: a.ev("() => { const p = __sh.X.shapeFoot(__rg.state.shapes.bx).rings.flat(), x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)].map(v => Math.round(v * 100) / 100); }"); out = {}
+    a.click(12, 12); out['pick'] = a.ids() == ['bx']; a.drag((12, 12), (12, 20)); f = foot(); out['drag'] = f == [10, 18, 18, 22]; a.key('ArrowRight'); out['nudge'] = foot() == [11, 18, 19, 22]; a.key('r'); q = foot(); out['turn'] = [round(q[2] - q[0], 1), round(q[3] - q[1], 1)] == [4, 8]; a.key('m'); out['mirror'] = foot() == q
+    a.key('l'); a.key('Delete'); out['lock'] = a.n('shapes') == 2 and a.st('shapes')['bx'].get('lock') is True; a.key('l'); a.key('h'); out['hide'] = a.st('shapes')['bx'].get('hide') is True and a.ids() == []; a.click(15, 20); out['hidden is not picked'] = a.ids() == []; a.key('Shift+H'); out['show'] = 'hide' not in a.st('shapes')['bx']
+    a.drag((3, 3), (36, 30)); out['box'] = sorted(a.ids()) == ['bx', 'cv']; a.key('Meta+g'); a.key('Escape'); at = lambda i: a.ev("(i) => { const p = __sh.X.shapeFoot(__rg.state.shapes[i]).rings[0], n = p.length; return [p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n]; }", i); a.click(*at('cv')); out['a joined piece goes along'] = at('cv') != [27, 12]; out['group'] = sorted(a.ids()) == ['bx', 'cv']; a.shot('SH08'); a.key('Meta+Shift+g'); a.key('Escape'); a.click(15, 20); a.key('Delete'); out['delete, with what is joined to it'] = not a.st('shapes'); a.ev('(__rg.undo(), 0)'); out['undo'] = a.st('shapes')['cv'].get('join') == 'bx'
+    a.click(20, 0); out['a wall still picks'] = a.ids() == ['n']; a.key('Escape'); a.key('Meta+a'); out['all'] = len(a.ids()) == 6; bad = [k for k, v in out.items() if not v]; return not bad, f'{len(out)} things done; wrong: {bad}; dragged to {f}, turned to {q}'
+
+@test('SH09', 'Previews leave the drawing alone, unchanged shapes stay the same objects, versions compare in words, a split wall keeps its cut')
+def _(a):
+    shapes(a, ADD + [{'t': 'addShape', 'id': 'cu', 'shape': {'make': 'extrude', 'profile': SQ(110, -10, 20, 20), 'h': 60, 'cut': True, 'only': ['n']}}]); r = a.ev('''() => { const X = __sh, s = __rg.state, was = JSON.stringify(s.shapes), c = X.M.cloneState(s); for (const op of [{ t: 'setShape', id: 'ex', set: { h: 5 } }, { t: 'xform', shapes: ['lo'], m: [-1, 0, 0, 1, 9, 0] }, { t: 'setFlags', ids: ['sw'], set: { lock: true } }, { t: 'delShape', id: 're' }]) X.M.applyOp(c, op);
+      const alone = JSON.stringify(s.shapes) === was && c.shapes.ex.h === 5 && !c.shapes.re, a0 = { ...s.shapes }; __rg.commit({ t: 'setShape', id: 'ex', set: { h: 50 } }); const b = __rg.state.shapes, one = Object.keys(b).filter(k => b[k] !== a0[k]).join(); __rg.undo(); const back = Object.keys(a0).every(k => __rg.state.shapes[k] === a0[k]); return { alone, one, back }; }''')
+    ids = a.ev("() => { const r = __sh.E.splitOp(__rg.state, 'n'); __rg.commit(r.op); return r.ids; }"); only = a.st('shapes')['cu']['only']
+    say = a.ev("async () => { const H = await import('/src/history.js'), p = structuredClone(__rg.project), s0 = H.stateAt(p); H.fork(p, 'other'); H.commit(p, { t: 'delShape', id: 'sw' }); H.commit(p, { t: 'setShape', id: 'lo', set: { as: 'floor' } }); H.commit(p, { t: 'addShape', id: 'nw', shape: { make: 'extrude', as: 'bench', profile: { pts: [{ p: [0, 0] }, { p: [9, 0] }, { p: [9, 9] }] }, h: 9 } }); const s1 = H.stateAt(p); return [H.diffSentences(__rg.A, __rg.A, s0, s1), H.diffSentences(__rg.A, __rg.A)]; }")
+    quick = a.ev("() => { const S = []; for (let i = 0; i < 30; i++) S.push({ t: 'addShape', id: 'k' + i, shape: { make: 'extrude', profile: { pts: [{ p: [i * 20, 300] }, { p: [i * 20 + 12, 300] }, { p: [i * 20 + 12, 330] }] }, h: 40 } }); __rg.commit({ t: 'batch', ops: S, label: 'x' }); const t = performance.now(); for (let i = 0; i < 100; i++) __sh.M.applyOp(__sh.M.cloneState(__rg.state), { t: 'setShape', id: 'k3', set: { h: i + 1 } }); return (performance.now() - t) / 100; }")
+    return r == {'alone': True, 'one': 'ex', 'back': True} and only == ids and say == [['New shapes: 1 bench.', 'Shapes gone: 1 rail.', 'Shapes changed: 1 floor.'], ['No difference in rooms, checks or metrics.']] and quick < 20, f'{r}; cut now through {only == ids and "both pieces"}; {say[0]}; one edit of 35 shapes {quick:.2f} ms'
+
+# ---- shapes in the drawings ----
+CIRC = lambda x, y, r: {'pts': [{'p': [x - r, y], 'mid': [x, y - r]}, {'p': [x + r, y], 'mid': [x, y + r]}]}
+shape = lambda i, **k: {'t': 'addShape', 'id': i, 'shape': {('as' if q == 'kind' else q): v for q, v in k.items()}}
+KINDS = [shape('loft', make='loft', profile=CIRC(50, 50, 24), sections=[{'d': 84, 'profile': SQ(32, 32, 36, 36)}], smooth=True), shape('tw', make='extrude', kind='column', profile=SQ(100, 30, 30, 30), h=108, twist=60, taper=.7),
+    shape('sw', make='sweep', kind='rail', profile=SQ(-2, 0, 4, 4), path={'pts': [{'p': [20, 170, 36]}, {'p': [90, 170, 36], 'mid': [120, 150, 36]}, {'p': [120, 110, 36]}]}),
+    shape('rv', make='revolve', kind='planter', at={'o': [170, 60, 0], 'u': [1, 0, 0], 'v': [0, 0, 1]}, profile={'pts': [{'p': [0, 0]}, {'p': [10, 0]}, {'p': [18, 24]}, {'p': [14, 30]}, {'p': [0, 24]}]}, angle=360)]
+HOLES = [shape('cw', make='extrude', profile={'pts': [{'p': [0, 20]}, {'p': [50, 20]}, {'p': [50, 70], 'mid': [25, 95]}, {'p': [0, 70]}]}, at={'o': [150, 170, 0], 'u': [1, 0, 0], 'v': [0, 0, 1]}, h=-60, cut=True), shape('cs', make='extrude', profile=CIRC(195, 120, 24), at={'o': [0, 0, -30], 'u': [1, 0, 0], 'v': [0, 1, 0]}, h=60, cut=True)]
+HIGH = shape('hi', make='extrude', kind='beam', profile=SQ(60, 100, 80, 8), at={'o': [0, 0, 84], 'u': [1, 0, 0], 'v': [0, 1, 0]}, h=10)
+# how dark the plan is at a place given in inches: 0 white, 1 black. The darkest of a few points round it when r is given
+def ink(a, x, y, r=0): return a.ev('''([x, y, r]) => { const c = __rg.ui, cv = __rg.studio.api.cv, d = cv.width / cv.clientWidth, b = cv.getBoundingClientRect(), g = cv.getContext('2d'); let m = 0; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) { const p = __rg.toScreen((x + i * r / 4) / 6, (y + j * r / 4) / 6), q = g.getImageData(Math.round((p[0] - b.left) * d), Math.round((p[1] - b.top) * d), 1, 1).data, k = (1 - (q[0] + q[1] + q[2]) / 765) * q[3] / 255; if (r ? k > m : !i && !j) m = k; } return +m.toFixed(2); }''', [x, y, r])
+def go3(a, ms=1600): a.key('3'); a.w(ms)
+# what the 3D pointer finds at a point given in inches; at: only where the point itself is what is seen
+PICK = '''p => { const v = __rg.v3d, c = v.toClient(p), q = v.pick(...c); return q && { kind: q.kind, id: q.id, body: q.body, cut: !!q.cut, copy: q.copy, mine: q.mine, off: Math.hypot(...q.point.map((x, k) => x - p[k])), normal: q.normal, face: q.face && { n: q.face.n, area: q.face.area, corners: q.face.outline.length, curved: q.face.curved } }; }'''
+
+@test('SH10', 'The plan: cut faces in ink, what lies below drawn, what hangs over dashed, a wall and a floor open where they are cut')
+def _(a):
+    a.reset(ROOM + KINDS + HOLES + [HIGH]); a.w(200); out = {}
+    out['column cut in ink'] = ink(a, 115, 45) > .8; out['its foot below is not'] = ink(a, 101.5, 58.5) < .2; out['a solid cut is hatched'] = ink(a, 50, 50, 6) > .3 and min(ink(a, 50 + d, 50) for d in range(-6, 7)) < .15; out['planter: only lines'] = ink(a, 170, 60) < .1 and ink(a, 170 - 18, 60, 2) > .5; out['railing below'] = ink(a, 60, 168, 1) > .5 and ink(a, 60, 170) < .1
+    out['wall open'] = ink(a, 175, 192) < .3 and ink(a, 100, 192) > .8; out['its sill is seen'] = ink(a, 175, 189, 1) > .4; out['floor open'] = ink(a, 195, 108) < .1 and ink(a, 171, 120, 1.5) > .5; d = [ink(a, x / 2, 100, .3) for x in range(130, 270)]; out['beam overhead dashed'] = max(d) > .4 and min(d) < .15 and sum(v < .15 for v in d) > 20
+    a.ev("(__rg.studio.api.select(['loft']), 0)"); a.w(200); a.shot('SH10'); out['the picked one has its edge lit'] = .08 < ink(a, 50, 50 - 25.5) < .6
+    far = a.ev("async () => { const C = await import('/src/carve.js'), s = __rg.state.shapes; return [C.offFoot(s.loft, [50 / 6, 50 / 6]), C.offFoot(s.loft, [50 / 6, 20 / 6]), C.offFoot(s.sw, [60 / 6, 140 / 6])]; }"); out['pointing'] = far[0] == 0 and abs(far[1] - 1) < .03 and far[2] > 2
+    a.key('Escape'); a.click(20, 28); out['a click between is not the railing'] = a.ids() != ['sw']; a.key('Escape'); a.click(10, 28.33); out['a click on it is'] = a.ids() == ['sw']; card = a.ev("(() => { const b = document.querySelector('.ctx'); return !b || b.hidden || b.getBoundingClientRect().top > 60; })()"); out['no panel on the title'] = card; bad = [k for k, v in out.items() if not v]; return not bad, f'{len(out)} things looked at on the drawing; wrong: {bad}'
+
+@test('SH11', 'In 3D every kind of shape stands where it was drawn, a cut opens the wall and the floor, and pointing says what is there')
+def _(a):
+    a.reset(ROOM + KINDS + HOLES); go3(a); a.shot('SH11'); L = {k: a.ev(PICK, p) for k, p in {'column top': [115, 45, 108], 'loft top': [50, 50, 84], 'planter inside': [170, 60, 24], 'wall face': [60, 195, 60], 'wall top': [120, 0, 108], 'floor': [40, 110, 0], 'slab edge': [60, 195, -6], 'in the cut': [175, 192, 40]}.items()}
+    ok = {'column top': L['column top']['id'] == 'tw' and L['column top']['off'] < .1 and L['column top']['face']['n'][2] > .99 and abs(L['column top']['face']['area'] - 441) < 2, 'loft top': L['loft top']['id'] == 'loft' and L['loft top']['off'] < .1, 'planter inside': L['planter inside']['id'] == 'rv', 'wall face': (L['wall face']['kind'], L['wall face']['id']) == ('wall', 's') and L['wall face']['off'] < .1 and L['wall face']['normal'][1] > .99, 'wall top': (L['wall top']['kind'], L['wall top']['id']) == ('wall', 'n'),
+        'slab edge': L['slab edge']['kind'] == 'slab', 'in the cut': L['in the cut']['off'] > 1}
+    # the sides of a hole belong to the cut that made it
+    side = a.ev(PICK, [175, 192, 20]); ok['bottom of the hole'] = side['id'] == 'cw' and side['cut'] and side['off'] < .1; flr = a.ev(PICK, [195, 120, -6]); ok['through the floor'] = flr['kind'] != 'slab' or flr['off'] > 1
+    n = a.ev("(() => { let n = 0; const s = __rg.ui.model(__rg.A); return s.parts.filter(p => ['shape', 'mass', 'furn'].includes(p.mat)).length; })()"); a.p.locator('button:visible', has_text='Cut open').first.click(); a.w(700); a.shot('SH11-open'); low = a.ev(PICK, [115, 45, 48]); ok['cut open at 4 ft'] = low['id'] == 'tw' and low['off'] < .5 and low['face'] is None
+    bad = [k for k, v in ok.items() if not v]; return not bad and n == 4, f'{len(ok)} places pointed at; wrong: {bad} {[(k, L.get(k)) for k in bad][:2]}'
+
+@test('SH12', 'Section, elevation and axonometric show the shapes and the cuts, at the size they are')
+def _(a):
+    a.reset(ROOM + KINDS + HOLES); r = a.ev('''async () => { const R = await import('/src/render.js'), W = await import('/src/walls.js'), m = __rg.ui.model(__rg.A), ar = c => Math.abs(c.rings.reduce((s, q) => s + W.ringArea(q), 0)), at = y => R.viewOf(m, 'section', 'up', y), of = (v, k) => v.cut.filter(c => c.mat === k).map(ar).sort((p, q) => q - p);
+      const a = at(45), b = at(120), c = at(192), e = R.viewOf(m, 'elevation', 'up'), x = R.viewOf(m, 'axon', 'up'); return { column: of(a, 'shape'), loft: of(a, 'mass'), slabA: of(a, 'slab'), slabB: of(b, 'slab'), wall: of(c, 'wall'), lines: [e.lines.length, x.lines.length] }; }''')
+    a.key('/'); a.p.keyboard.type('section'); a.w(200); a.key('Enter'); a.w(500); a.p.check('#stSecOn'); a.p.evaluate("(() => { const e = document.querySelector('#stSec'); e.value = 40; e.dispatchEvent(new Event('input')); })()"); a.w(500); a.shot('SH12')
+    gone = sum(r['slabA']) - sum(r['slabB']); wall = 246 * 108 - sum(r['wall']); arch = 50 * 50 + (lambda R, h: R * R * math.acos((R - h) / R) - (R - h) * math.sqrt(2 * R * h - h * h))((25 ** 2 + 25 ** 2) / 50, 25)
+    return 2200 < sum(r['column']) < 3300 and 84 * 36 < sum(r['loft']) < 84 * 49 and abs(gone - 48 * 12) < 8 and abs(wall - arch) < 12 and min(r['lines']) > 20, f'column {sum(r["column"]):.0f}, loft {sum(r["loft"]):.0f} sq in cut; the floor less {gone:.0f} where the hole is 48 by 12; the wall less {wall:.0f}, the arch is {arch:.0f}; lines {r["lines"]}'
+
+@test('SH13', 'A cut made for one wall leaves the others; a cut with no list takes all it touches; hidden and undone')
+def _(a):
+    thru = lambda only=None: shape('c', make='extrude', profile=SQ(100, -20, 40, 240), h=60, cut=True, at={'o': [0, 0, 20], 'u': [1, 0, 0], 'v': [0, 1, 0]}, **({'only': only} if only else {})); VOL = "async (o) => { const C = await import('/src/carve.js'), B = await import('/src/built.js'), L = await import('/src/loft.js'), g = __rg.A.geo, h = __rg.state.clearH ?? null, K = C.cutLevel(__rg.state, g, h); return B.builtLevel(g, h).list.reduce((n, p) => n + L.volume(K ? K.wall(p.mesh, p.ids) : p.mesh), 0); }"
+    a.reset(ROOM); v0 = a.ev(VOL); commit(a, thru()); v1 = a.ev(VOL); commit(a, {'t': 'setShape', 'id': 'c', 'set': {'only': ['n']}}); v2 = a.ev(VOL); commit(a, {'t': 'setShape', 'id': 'c', 'set': {'only': ['slab']}}); v3 = a.ev(VOL); a.ev('(__rg.undo(), 0)'); v4 = a.ev(VOL); one = 40 * 60 * 6
+    commit(a, {'t': 'setFlags', 'ids': ['c'], 'set': {'hide': True}}); v5 = a.ev(VOL); commit(a, {'t': 'delShape', 'id': 'c'}); v6 = a.ev(VOL); near = lambda x, y: abs(x - y) < 1
+    # a wall that is a true arc and a glass wall: what is missing is the arc's own thickness, and no glass is left in the hole
+    a.reset([ROOM[0], {**ROOM[1], 'kind': 'curtain'}, ROOM[2], {**ROOM[3], 'thick': 8, 'bulge': -8}, shape('c', make='extrude', profile=SQ(-90, 80, 400, 24), at={'o': [0, 0, 30], 'u': [1, 0, 0], 'v': [0, 1, 0]}, h=30, cut=True)]); v7 = a.ev(VOL); glass = a.ev('''async () => { const C = await import('/src/carve.js'), B = await import('/src/built.js'), g = __rg.A.geo, h = __rg.state.clearH ?? null, K = C.cutLevel(__rg.state, g, h), F = B.fillOf(g, h).filter(p => p.id === 'e' && p.mat === 'glass').map(p => K.piece(p.mesh, p.id)); return [F.length, F.reduce((n, m) => n + m.v.filter(p => p[1] > 80.1 && p[1] < 103.9 && p[2] > 30.1 && p[2] < 59.9).length, 0)]; }'''); a.ev('(__rg.undo(), 0)'); commit(a, {'t': 'batch', 'ops': [ROOM[0], {**ROOM[1], 'kind': 'curtain'}, ROOM[2], {**ROOM[3], 'thick': 8, 'bulge': -8}], 'label': 'x'}); bent = a.ev(VOL) - v7
+    return 24 * 30 * 8 <= bent < 24 * 30 * 8.2 and glass[0] > 0 and glass[1] == 0 and near(v0 - v1, 2 * one) and near(v0 - v2, one) and near(v3, v0) and v4 == v2 and v5 == v2 and v6 == v0, f'taken out: all {v0 - v1:.0f}, one wall {v0 - v2:.0f} (one hole is {one}), only the floor {v0 - v3:.0f}, undone {v0 - v4:.0f}, hidden {v0 - v5:.0f}, deleted {v0 - v6:.0f}; out of a curved wall 8 in thick {bent:.0f} (24 by 30 straight through is {24 * 30 * 8}); corners of glass left in the hole {glass[1]}'
+
+@test('SH14', 'On three levels a cut opens the floor of its own level and no other, in the numbers, the section and 3D; a tall shape is cut on the level it passes')
+def _(a):
+    a.reset(ROOM); [a.ev('(__rg.addLevelAbove(), 0)') for _ in range(2)]; a.w(300); ids = a.ev('__rg.project.levelOrder'); a.ev('i => (__rg.switchLevel(i), 0)', ids[1]); a.w(200); sf = lambda: a.ev("import('/src/carve.js').then(C => { const S = __rg.stack, i = S.cur, l = S.levels[i], q = C.slabParts(__rg.state, S.slabs[i], -l.slab, 0, 'slab'); return q ? q.length : 0; })"); s0 = sf()
+    commit(a, HOLES[1]); commit(a, shape('t', make='extrude', kind='column', profile=SQ(60, 60, 24, 24), h=260)); s1 = sf(); 
+    sec = a.ev('''async () => { const R = await import('/src/render.js'), W = await import('/src/walls.js'), m = __rg.ui.model(__rg.A, true); const all = document.querySelector('#stAll'); __rg.ui.secAll = true; const q = __rg.ui.model(__rg.A), v = R.viewOf(q, 'section', 'up', 120); return v.cut.filter(c => c.mat === 'slab').map(c => Math.round(Math.abs(c.rings.reduce((s, r) => s + W.ringArea(r), 0)))); }''')
+    a.ev('i => (__rg.switchLevel(i), 0)', ids[2]); a.w(300); a.ev('(__rg.fit(), 0)'); a.w(300); up = ink(a, 72, 72), ink(a, 110, 72); go3(a); a.p.locator('button:visible', has_text='Whole').first.click(); a.w(900); a.shot('SH14'); q = a.ev(PICK, [72, 72, 0]); return s0 == 0 and s1 == 1 and sum(sec) == 4 * max(sec) - 48 * 12 and .2 < up[0] < .8 and up[1] < .1, f'cut out of its own floor {s1 == 1}; on the level above the column is grey {up}; slabs cut in section {sec} sq in'
+
+@test('SH15', 'A slope: hips, valleys and gables from an outline, with eaves and a thickness, and a loft that ends in a point')
+def _(a):
+    out_ = [{'p': [0, 0]}, {'p': [240, 0]}, {'p': [240, 120]}, {'p': [120, 120]}, {'p': [120, 200]}, {'p': [0, 200]}]; roof = lambda **k: shape('r', make='extrude', kind='roof', profile={'pts': out_}, at={'o': [0, 0, 108], 'u': [1, 0, 0], 'v': [0, 1, 0]}, slope=k)
+    M = "async () => { const S = await import('/src/solids.js'), L = await import('/src/loft.js'), m = S.solidOf(__rg.state.shapes.r); if (m.say) return m; const q = S.quantities(m); return { shut: L.closed(m), vol: L.volume(m), lo: q.box.lo, hi: q.box.hi, foot: q.footprint, sides: [...new Set(Object.values(m.faces).filter(f => f.edge != null).map(f => f.edge))].length }; }"
+    a.reset(ROOM); ok = [commit(a, roof(pitch=8))]; h = a.ev(M); a.ev('(__rg.undo(), 0)'); ok.append(commit(a, roof(pitch=8, thick=8, over=18, by={'1': None}))); g = a.ev(M); go3(a); a.shot('SH15'); a.key('1'); a.w(400); a.ev('(__rg.undo(), 0)')
+    bad = []
+    for k in (dict(pitch=0), dict(pitch=8, thick=-2), dict(pitch=8, by={'0': -3})): bad.append((commit(a, roof(**k)), said(a)))
+    tip = commit(a, shape('r', make='loft', profile=SQ(0, 0, 60, 60), sections=[{'d': 90, 'profile': {'pts': [{'p': [30, 30]}]}}])); t = a.ev(M)
+    return all(ok) and h['shut'] and abs(h['hi'][2] - (108 + 60 * 8 / 12)) < .1 and h['lo'][2] == 108 and h['sides'] == 6 and g['shut'] and abs(g['lo'][0] + 18) < .01 and abs(g['lo'][2] - (108 - 18 * 8 / 12)) < .01 and g['vol'] > 0 and all(r is False and len(w) > 12 for r, w in bad) and tip and t['shut'] and abs(t['vol'] - 60 * 60 * 90 / 3) < 1, f'hipped: ridge {h["hi"][2]:.1f}, {h["sides"]} sides, closed {h["shut"]}; with eaves from {g["lo"][0]:.1f}, {g["lo"][2]:.1f} up, closed {g["shut"]}; refused {[w for _, w in bad]}; a pyramid holds {t["vol"]:.0f}'
+
+@test('SH16', 'A shape of which nothing is left is a check that says so and takes you to it')
+def _(a):
+    a.reset(ROOM + [shape('b', make='extrude', profile=SQ(60, 60, 20, 20), h=30), shape('c', make='extrude', profile=SQ(50, 50, 60, 60), at={'o': [0, 0, -5], 'u': [1, 0, 0], 'v': [0, 1, 0]}, h=60, cut=True, only=['b'])]); c = a.ev("__rg.A.checks.filter(c => c.shape).map(c => ({ key: c.key, msg: c.msg, level: c.level, at: c.at, shape: c.shape }))"); a.shot('SH16')
+    a.ev("(__rg.studio.api.goTo(__rg.A.checks.find(c => c.shape)), 0)"); a.w(300); on = a.ids(); a.key('Escape'); commit(a, {'t': 'setShape', 'id': 'c', 'set': {'h': 20}}); gone = a.ev("__rg.A.checks.filter(c => c.shape).length")
+    return len(c) == 1 and c[0]['shape'] == 'b' and c[0]['msg'].startswith('This shape cannot be made: ') and c[0]['level'] == 'hard' and abs(c[0]['at']['x'] - 70 / 6) < .01 and on == ['b'] and gone == 0, f'"{c[0]["msg"] if c else None}" at {c and c[0]["at"]}; pressed: picks {on}; made right: {gone} left'
+
+@test('SH17', 'Speed: with thirty shapes an edit shows in under 0.1 s in plan and 3D and the other shapes are not made again; pointing at fourteen storeys')
+def _(a):
+    S = []
+    for i in range(30):
+        x, y = 20 + i % 6 * 34, 20 + i // 6 * 34; S.append([shape(f'k{i}', make='extrude', profile=SQ(x, y, 20, 20), h=60 + i, twist=40, taper=.7), shape(f'k{i}', make='loft', profile=CIRC(x + 10, y + 10, 10), sections=[{'d': 50, 'profile': SQ(x, y, 18, 18)}, {'d': 90, 'profile': CIRC(x + 10, y + 10, 6)}], smooth=True), shape(f'k{i}', make='sweep', kind='rail', profile=CIRC(0, 0, 2), path={'pts': [{'p': [x, y, 36]}, {'p': [x + 20, y, 36]}, {'p': [x + 20, y + 20, 50]}]}),
+            shape(f'k{i}', make='revolve', kind='planter', at={'o': [x + 10, y + 10, 0], 'u': [1, 0, 0], 'v': [0, 0, 1]}, profile={'pts': [{'p': [0, 0]}, {'p': [8, 0]}, {'p': [10, 24]}, {'p': [0, 20]}]}), shape(f'k{i}', make='extrude', profile=CIRC(x + 10, y + 10, 9), at={'o': [0, 0, -20], 'u': [1, 0, 0], 'v': [0, 1, 0]}, h=60, cut=True)][i % 5])
+    a.reset(ROOM + S); all_ = a.n('shapes'); T = '''async id => { const f = () => new Promise(r => requestAnimationFrame(() => r())), t = [], C = await import('/src/carve.js'); let same = true; await f(); for (let i = 0; i < 12; i++) { const was = new Map(C.bodiesOf(__rg.state).map(b => [b.id, b.mesh])), q = performance.now(); __rg.commit({ t: 'setShape', id, set: { h: 50 + i * 3 } }); await f(); t.push(performance.now() - q); for (const b of C.bodiesOf(__rg.state)) if (b.id !== id && b.mesh !== was.get(b.id)) same = false; await f(); } t.sort((x, y) => x - y); return [t[6], t[11], same]; }'''
+    r = {'plan, a body': a.ev(T, 'k0'), 'plan, a cut': a.ev(T, 'k4')}; go3(a, 2500); r['3D, a body'] = a.ev(T, 'k0'); r['3D, a cut'] = a.ev(T, 'k4'); a.key('1'); a.w(400); L = a.ev('__rg.project.activeLevel'); a.ev('i => (__rg.lv.repeatLevel(__rg.project, i, 13, false), __rg.recompute(), 0)', L); a.w(500); go3(a, 4000); a.p.locator('button:visible', has_text='Whole').first.click(); a.w(2500); a.ev('(__rg.fit(), __rg.v3d.frame(), 0)'); a.w(600); a.shot('SH17')
+    q = a.ev('''() => { const v = __rg.v3d, b = document.querySelector('#view3d canvas, canvas').getBoundingClientRect(), go = () => { const t = []; const kinds = {}; for (let i = 0; i < 400; i++) { const x = innerWidth * (.3 + .4 * ((i * 37) % 100) / 100), y = innerHeight * (.12 + .5 * ((i * 61) % 97) / 97), s = performance.now(), p = v.pick(x, y); t.push(performance.now() - s); const k = p ? p.kind : 'none'; kinds[k] = (kinds[k] || 0) + 1; } t.sort((x, y) => x - y); return [t[200], t[396], t[399], kinds]; }; const first = go(), then = go(); return { first, then, levels: __rg.stack.levels.length }; }''')
+    e14 = a.ev(T, 'k0'); return all_ == 30 and q['then'][3].get('wall', 0) > 50 and all(v[1] < 100 and v[2] for v in r.values()) and q['levels'] == 14 and q['then'][1] < 8 and e14[0] < 200, f'{all_} shapes; middle and slowest, ms: ' + '; '.join(f'{k} {v[0]:.0f}, {v[1]:.0f}' for k, v in r.items()) + f'; pointing at 14 storeys {q["then"][0]:.2f}, slowest {q["then"][2]:.1f}, the first time {q["first"][2]:.0f}, finds {q["then"][3]}; an edit with 14 storeys shown {e14[0]:.0f}, {e14[1]:.0f}'
+
+@test('SH20', 'A slow join does not hold the hand up: shown at once, joined on another core, then the very same solid; an export waits for it')
+def _(a):
+    P = {'pts': [{'p': [12 * math.cos(i * math.pi / 4), 12 * math.sin(i * math.pi / 4)]} for i in range(8)], 'smooth': True}
+    pipe = lambda z: {'make': 'sweep', 'as': 'mass', 'profile': P, 'wave': {'n': 8, 'amp': 1.5}, 'path': {'smooth': True, 'pts': [{'p': [40, 60, z]}, {'p': [90, 80, z + 30]}, {'p': [160, 40, z + 60]}, {'p': [230, 60, z]}]}, 'repeat': {'n': 4, 'step': [0, 6, 0]}}
+    a.reset(ROOM + [shape('h', make='extrude', profile=SQ(20, 20, 20, 20), h=40)])
+    r = a.ev("""async pipes => { const S = await import('/src/solids.js'), C = await import('/src/carve.js'), L = await import('/src/loft.js'), I = await import('/src/ifc.js'), f = () => new Promise(r => requestAnimationFrame(() => r())), out = {}, body = () => C.bodiesOf(__rg.state).find(b => b.id === 'p');
+      const t0 = performance.now(); __rg.commit({ t: 'addShape', id: 'p', shape: pipes[0] }); await f(); out.first = performance.now() - t0; out.rough = !!body().mesh.rough;
+      const t = []; for (const q of pipes.slice(1)) { const s = performance.now(); __rg.commit({ t: 'setShape', id: 'p', set: { path: q.path } }); await f(); t.push(performance.now() - s); } out.edits = t; out.left = S.waitingFor();
+      let worst = 0; const w0 = performance.now(); let was = w0; while (body().mesh.rough && performance.now() - w0 < 30000) { await new Promise(r => setTimeout(r, 5)); const n = performance.now(); worst = Math.max(worst, n - was); was = n; } out.wait = performance.now() - w0; out.worst = worst; out.still = !!body().mesh.rough;
+      const got = L.volume(body().mesh); out.got = got; out.closed = L.closed(body().mesh); out.wrong = C.shapesOf(__rg.state).wrong.length;
+      const W = await new Promise((yes, no) => { const w = new Worker('/src/solids-work.js', { type: 'module' }); w.onmessage = ({ data }) => { yes(data); w.terminate(); }; w.onerror = no; w.postMessage({ n: 1, sh: pipes.at(-1) }); }); out.same = W.m.v.length / 3 === body().mesh.v.length;
+      __rg.commit({ t: 'setShape', id: 'p', set: { repeat: { n: 2, step: [0, 7, 0] } } }); out.again = !!body().mesh.rough; const plan = S.exactly(() => I.ifcPlan({ state: __rg.state, A: __rg.A, level: { id: 'l', name: 'Level 1', elev: 0, height: 120, slab: 12 }, uid: 'test' })), m = plan.shapes.find(b => b.id === 'p').mesh; out.saved = !m.rough && !m.overlap && L.closed(m); return out; }""", [pipe(z) for z in (30, 32, 34, 36, 38, 40)])
+    a.w(300); return r['rough'] and not r['still'] and r['closed'] and r['same'] and r['again'] and r['saved'] and not r['wrong'], f"first shown {r['first']:.0f} ms; edits {[round(x) for x in r['edits']]} ms; exact {r['wait']:.0f} ms later, longest hold-up {r['worst']:.0f} ms; the same solid {r['same']}; export exact {r['saved']}"
+
+@test('SH18', 'What a tool needs of the 3D view: a ghost, a lit face, an arrow of one size, a draft, places on a plane, and a view that keeps still')
+def _(a):
+    a.reset(ROOM + KINDS); go3(a); a.p.locator('button:visible', has_text='Isometric').first.click(); a.w(300); r = a.ev('''async () => { const S = await import('/src/solids.js'), v = __rg.v3d, near = (p, q, e = .05) => p.every((x, k) => Math.abs(x - q[k]) < e), out = {}; const c = v.toClient([115, 45, 108]), p = v.pick(...c), F = p.face.frame;
+      out.frame = near([0, 1, 2].map(k => F.o[k] + F.u[k] * 115 + F.v[k] * 45), [115, 45, 108]) && F.u[0] === 1; const s = S.solidOf({ id: 'x', make: 'extrude', at: F, profile: { pts: p.face.outline.map(q => ({ p: q })) }, h: 30 }); out.ready = !s.say && Math.abs(S.quantities(s).volume - p.face.area * 30) < 5; const box = S.boxOf(s); out.up = Math.abs(box.lo[2] - 108) < .01 && Math.abs(box.hi[2] - 138) < .01;
+      out.plane = near(v.onPlane(...v.toClient([60, 80, 40]), { o: [0, 0, 40], u: [1, 0, 0], v: [0, 1, 0] }), [60, 80]); out.along = Math.abs(v.along(...v.toClient([115, 45, 150]), [115, 45, 108], [0, 0, 1]) - 42) < .05; const g = v.pick(...v.toClient([-60, 60, 0])); out.ground = g.kind === 'ground' && near(g.point, [-60, 60, 0]) && g.face.frame.u[0] === 1;
+      v.ghost(s); v.markFace(p.face); v.arrow([115, 45, 138], [0, 0, 1]); v.draft([[20, 100, 0], [80, 100, 0], [80, 160, 0]], { closed: true }); out.arrow = v.onArrow(...v.toClient([115, 45, 139])) && !v.onArrow(c[0] + 200, c[1]); return out; }''')
+    a.w(500); a.shot('SH18'); e0 = a.ev('__rg.v3d.eye()'); drag = lambda: (a.p.mouse.move(700, 430), a.p.mouse.down(), a.p.mouse.move(820, 460, steps=6), a.p.mouse.up(), a.w(400)); a.ev('(__rg.v3d.orbit(false), 0)'); at0 = a.ev('__rg.v3d.toClient([115, 45, 138])'); drag(); at1 = a.ev('__rg.v3d.toClient([115, 45, 138])'); a.ev('(__rg.v3d.orbit(true), 0)'); drag(); at2 = a.ev('__rg.v3d.toClient([115, 45, 138])'); shown = a.shot('SH18-turned'); a.ev('(__rg.v3d.clear(), 0)'); a.w(300); a.shot('SH18-clear')
+    still = math.dist(at0, at1) < .5; moves = math.dist(at1, at2) > 5; bad = [k for k, v in r.items() if not v]; return not bad and still and moves, f'{len(r)} things asked, wrong: {bad}; the view keeps still while dragging {still}, moves again after {moves}'
+
+@test('SH19', 'IFC: shapes as slabs, columns, railings, furniture; cuts as openings in the wall and the slab; read back with another library')
+def _(a):
+    a.reset(ROOM + [{'t': 'addWall', 'id': 'arc', 'x1': 60, 'y1': 0, 'x2': 60, 'y2': 24, 'thick': 6, 'bulge': 6}] + KINDS + HOLES + [HIGH, shape('fl', make='extrude', kind='floor', profile=SQ(260, 20, 60, 60), h=8, mat='wood', holes=[SQ(280, 40, 10, 10)]), shape('ca', make='extrude', profile=SQ(300, 60, 160, 24), at={'o': [0, 0, 30], 'u': [1, 0, 0], 'v': [0, 1, 0]}, h=30, cut=True, only=['arc'])]); a.w(200); f = SHOTS / 'SH19.ifc'; a.ev("(document.querySelector('#bIfc').click(), 0)"); a.p.wait_for_selector('#ifcDlg'); a.w(300); a.shot('SH19'); says = a.p.inner_text('.ifc-lists .go') if a.p.locator('.ifc-lists .go').count() else a.p.inner_text('.ifc-lists')
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    d.value.save_as(str(f)); vol = a.ev("async () => { const S = await import('/src/solids.js'), C = await import('/src/carve.js'); return Object.fromEntries(C.shapesOf(__rg.state).bodies.map(b => [b.id, S.quantities(b.mesh).volume * 0.0254 ** 3])); }")
+    q = a.ev('''async t => { const W = await import('/vendor/web-ifc/web-ifc-api.js'), api = new W.IfcAPI(); api.SetWasmPath('/vendor/web-ifc/', true); await api.Init(undefined, true); const m = api.OpenModel(new TextEncoder().encode(t)), n = k => api.GetLineIDsWithType(m, W[k]).size(); const r = Object.fromEntries(['IFCSLAB', 'IFCCOLUMN', 'IFCRAILING', 'IFCFURNITURE', 'IFCBEAM', 'IFCBUILDINGELEMENTPROXY', 'IFCOPENINGELEMENT', 'IFCRELVOIDSELEMENT', 'IFCTRIANGULATEDFACESET', 'IFCWALL'].map(k => [k, n(k)])); api.CloseModel(m); return r; }''', f.read_text())
+    want = {'IFCSLAB': 2, 'IFCCOLUMN': 1, 'IFCRAILING': 1, 'IFCFURNITURE': 1, 'IFCBEAM': 1, 'IFCBUILDINGELEMENTPROXY': 1, 'IFCOPENINGELEMENT': 3, 'IFCRELVOIDSELEMENT': 3, 'IFCWALL': 5}; ok = all(q[k] == v for k, v in want.items()); py = Path.home() / '.venvs/stroom-ifc/bin/python'; other = 'IfcOpenShell is not installed here'; right = True
+    if py.exists():
+        code = "import sys, json, ifcopenshell, ifcopenshell.geom as G, ifcopenshell.validate as V, logging, numpy as np\nf = ifcopenshell.open(sys.argv[1]); lg = logging.getLogger('v'); L = []; h = logging.Handler(); h.emit = lambda r: L.append(r.getMessage()); lg.addHandler(h); lg.propagate = False; V.validate(f, lg); s = G.settings(); out = {}\nfor p in f.by_type('IfcElement'):\n    if not p.Representation or p.is_a('IfcOpeningElement'): continue\n    q = G.create_shape(s, p).geometry; v = np.array(q.verts).reshape(-1, 3); t = np.array(q.faces).reshape(-1, 3); a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; out[p.Tag] = float(np.einsum('ij,ij->i', a, np.cross(b, c)).sum() / 6)\nprint(json.dumps([len(L), out]))"
+        e = subprocess.run([str(py), '-c', code, str(f)], capture_output=True, text=True); n, V = json.loads(e.stdout.strip().splitlines()[-1]) if e.stdout.strip() else (-1, {}); hole = (50 * 50 + 25 ** 2 * math.pi / 2) * 6 * .0254 ** 3; cut = V.get('n', 0) - V.get('s', 0); right = n == 0 and all(abs(V.get(k, 0) - x) < 2e-3 * x for k, x in vol.items()) and abs(cut - hole) < 2e-3; other = f'IfcOpenShell: {n} complaints, {len(vol)} shapes with the volume Stroom has, the wall lacks {cut:.4f} cu m (the hole is {hole:.4f})'
+    return ok and right and 'column' in says, f'{ {k: v for k, v in q.items()} }; {other}'
+
+
+# ---------- the Shape tool: every one of these is done with the mouse and the keyboard, as a person would ----------
+LONE = [W('z', (-16, 0), (-16, 8)), W('y', (36, 24), (36, 28))]      # two short walls far to the sides, so the ground between is free
+VOL = '''async () => { const S = await import('/src/solids.js'), out = {}; for (const [k, s] of Object.entries(__rg.state.shapes || {})) { const m = S.exactly(() => S.solidOf(s)); out[k] = m.say ? m.say : S.quantities(m).volume; } return out; }'''
+BODY = '''async () => { const C = await import('/src/carve.js'), S = await import('/src/solids.js'); return S.exactly(() => C.shapesOf(__rg.state).bodies.map((b) => { const q = S.quantities(b.mesh); return { ids: b.ids, vol: q.volume, lo: q.box.lo, hi: q.box.hi }; })); }'''
+near = lambda a, b, e=.01: abs(a - b) <= max(abs(b), 1) * e
+def make(a, size=(1440, 900), ops=LONE): a.reset(ops, size=size); a.key('x'); a.w(450)
+def all_(a): return list(a.st('shapes').values())
+def one(a): L = all_(a); assert len(L) == 1, f'{len(L)} shapes, not one: {tray(a)}'; return L[0]
+def tray(a): return a.ev("document.querySelector('.tac .tr-f')?.textContent || ''")
+def chip(a): return a.ev("(e => e && !e.hidden ? e.textContent : '')(document.querySelector('.sh-num'))")
+def pickt(a, k): a.p.click(f'.tac [role=radio][data-k="{k}"]'); a.w(200)
+def in3(a): a.p.click('#s3d'); a.w(1100)
+def px(a, p): return a.ev('p => __rg.v3d.toClient(p)', list(p))
+def to3(a, p, n=5): q = px(a, p); a.p.mouse.move(*q, steps=n); a.w(80); return q
+def click3(a, p, **k): q = to3(a, p); a.p.mouse.click(*q, **k); a.w(220)
+def pull3(a, p, q, hold=False):      # take hold at p and drag to where q is seen
+    A, B = to3(a, p), px(a, q); a.p.mouse.down(); a.p.mouse.move(*B, steps=10); a.w(120); r = chip(a)
+    if not hold: a.p.mouse.up(); a.w(350)
+    return r
+def typed(a, t): a.p.keyboard.type(t); a.w(80); r = chip(a); a.key('Enter'); a.w(300); return r
+def kn(a, name, v): e = a.p.locator('.tac').get_by_role('slider', name=name, exact=True); e.focus(); a.key('Enter'); a.p.keyboard.type(str(v)); a.key('Enter'); a.w(250)
+def rect(a, p=(4, 4), q=(12, 10)): pickt(a, 'rect'); a.click(*p); a.click(*q)
+def box(a, h='8', p=(4, 4), q=(12, 10)): rect(a, p, q); typed(a, h)
+def res(o): return all(o.values()), json.dumps(o)
+
+@test('SH21', 'Draw a rectangle, a circle, a polygon and a curve on the plan, by clicks, by dragging and by typed sizes; a number makes each stand')
+def _(a):
+    make(a); o = {'the tray says where to begin': 'Choose how to draw' in tray(a)}; pickt(a, 'rect'); a.click(4, 4); a.p.mouse.move(*a.at(9, 8), steps=4); a.w(80); o['its size shows as it goes'] = chip(a) == "2′-6″ × 2′"; a.shot('SH21-rect'); a.click(12, 10); o['then it says how high'] = 'How high' in tray(a) and not all_(a); a.shot('SH21-next'); typed(a, '9'); s = one(a); o['clicked'] = [q['p'] for q in s['profile']['pts']] == [[24, 24], [72, 24], [72, 60], [24, 60]] and s['h'] == 108
+    pickt(a, 'rect'); a.drag((14, 4), (20, 8)); a.p.click('#shGo'); a.w(300); o['dragged'] = len(all_(a)) == 2
+    pickt(a, 'rect'); a.click(4, 14); a.p.mouse.move(*a.at(6, 15), steps=3); typed(a, '3 x 2'); a.key('Enter'); a.w(300); q = all_(a)[-1]['profile']['pts']; o['typed'] = q[2]['p'] == [24 + 36, 84 + 24]
+    pickt(a, 'circle'); a.click(16, 14); a.p.mouse.move(*a.at(18, 14), steps=3); o['radius'] = 'Radius' in chip(a); typed(a, '1.5'); a.key('Enter'); a.w(300); c = all_(a)[-1]; o['circle'] = len(c['profile']['pts']) == 2 and near(list(a.ev(VOL).values())[-1], math.pi * 18 ** 2 * c['h'], .02)
+    pickt(a, 'poly'); [a.click(*q) for q in ((22, 12), (28, 12), (28, 18))]; a.shot('SH21-poly'); a.click(22, 12); a.key('Enter'); a.w(300); o['polygon closed on its first corner'] = len(all_(a)[-1]['profile']['pts']) == 3
+    pickt(a, 'curve'); [a.click(*q) for q in ((4, 20), (10, 19), (14, 23), (8, 26))]; a.shot('SH21-curve'); a.key('Enter'); a.w(200); a.key('Enter'); a.w(300); o['curve'] = all_(a)[-1]['profile'].get('smooth') is True and len(all_(a)) == 6; a.shot('SH21'); return res(o)
+
+@test('SH22', 'A polygon with an arc for a side; typed lengths; Backspace takes a corner back')
+def _(a):
+    make(a); pickt(a, 'poly'); a.click(4, 6); a.p.mouse.move(*a.at(8, 6), steps=4); typed(a, "8'"); a.p.mouse.move(*a.at(20, 12), steps=4); a.w(60); pickt(a, 'arc'); a.click(20, 14); a.p.mouse.move(*a.at(12, 18), steps=4); a.w(80); o = {'it asks how far the side bows': 'bows' in tray(a)}; a.shot('SH22-bow'); a.click(23, 10); pickt(a, 'line'); a.click(4, 14); a.click(2, 17); a.key('Backspace'); a.key('Enter'); a.w(200); typed(a, '3'); s = one(a); P = s['profile']['pts']
+    o['four corners, one side an arc'] = len(P) == 4 and [bool(q.get('mid')) for q in P] == [False, True, False, False]; o['the typed length is exact'] = P[1]['p'] == [24 + 96, 36]; a.shot('SH22'); return res(o)
+
+@test('SH23', 'In 3D: draw on the floor, an arrow stands on the outline, drag it up; undo, and it is gone')
+def _(a):
+    make(a); in3(a); pickt(a, 'rect'); click3(a, (0, 0, 0)); to3(a, (60, 48, 0)); a.shot('SH23-draw'); click3(a, (96, 60, 0)); o = {'not made yet': not all_(a), 'it says pull': 'Pull the arrow' in tray(a)}; a.shot('SH23-arrow'); r = pull3(a, (48, 30, 4), (48, 30, 100), hold=True); a.shot('SH23-pull'); a.p.mouse.up(); a.w(300); s = one(a); o['number while pulling'] = r.startswith('Height'); o['as high as it said'] = s['h'] == 96 and r == 'Height 8′'
+    o['the outline on the floor'] = [q['p'] for q in s['profile']['pts']] == [[0, 0], [96, 0], [96, 60], [0, 60]]; a.shot('SH23'); a.key('Meta+z'); o['undo'] = not all_(a); a.key('Meta+Shift+z'); o['redo'] = len(all_(a)) == 1; return res(o)
+
+@test('SH24', 'Push and pull the faces of a shape in 3D: the top, two sides; a typed number is exact')
+def _(a):
+    make(a); box(a, '8', (0, 0), (16, 12)); in3(a); s = one(a); r1 = pull3(a, (40, 36, 96), (40, 36, 144)); h = one(a)['h']; o = {'top': (h, r1) == (144, 'Height 12′')}
+    a.shot('SH24-top'); r2 = pull3(a, (50, 72, 60), (50, 96, 60)); P = [q['p'] for q in one(a)['profile']['pts']]; o['front side'] = max(p[1] for p in P) == 96 and r2.startswith('Moved +'); r3 = pull3(a, (0, 50, 60), (18, 50, 60)); P = [q['p'] for q in one(a)['profile']['pts']]; o['left side pushed in'] = min(p[0] for p in P) == 18; a.shot('SH24')
+    pull3(a, (60, 60, 144), (60, 60, 160), hold=True); a.p.keyboard.type("7'6"); a.w(100); o['what is typed shows'] = "7'6" in chip(a); a.shot('SH24-typed'); a.key('Enter'); a.p.mouse.up(); a.w(300); o['typed'] = one(a)['h'] == 90; click3(a, (60, 60, 90)); typed(a, '10'); o['a click, then a number'] = one(a)['h'] == 120
+    [a.key('Meta+z') for _ in range(5)]; o['undone one by one'] = one(a)['h'] == 96 and one(a)['profile'] == s['profile']; return res(o)
+
+@test('SH25', 'Draw on a side in 3D and push in: a hole in that solid. Pull out: joined to it')
+def _(a):
+    make(a); box(a, '8', (0, 0), (16, 12)); in3(a); v0 = a.ev(BODY)[0]['vol']; pickt(a, 'rect'); to3(a, (30, 72, 60)); a.shot('SH25-face'); click3(a, (24, 72, 30)); click3(a, (54, 72, 66)); o = {'it says pull or push': 'push it in to cut' in tray(a)}; r = pull3(a, (39, 72, 48), (39, 48, 48), hold=True); a.shot('SH25-in'); a.p.mouse.up(); a.w(400); L = all_(a); c = L[-1]
+    d = 30 * 36 * abs(c.get('h', 0)); o['a cut in that solid only'] = len(L) == 2 and c.get('cut') is True and c.get('only') == [L[0]['id']]; o['it takes away what it should'] = near(a.ev(BODY)[0]['vol'], v0 - d); a.shot('SH25-cut')
+    pickt(a, 'circle'); click3(a, (76, 72, 60)); click3(a, (86, 72, 60)); pull3(a, (76, 72, 60), (76, 96, 60)); L = all_(a); B = a.ev(BODY); o['pulled out it is one with it'] = L[-1].get('join') == L[0]['id'] and len(B) == 1 and near(B[0]['vol'], v0 - d + math.pi * 100 * L[-1]['h'], .01); a.shot('SH25'); o['it says in'] = r.startswith('In '); return res(o)
+
+@test('SH26', 'Push into a wall and into the floor: a real hole in each')
+def _(a):
+    make(a, ops=ROOM); in3(a); pickt(a, 'rect'); click3(a, (100, 195, 40)); click3(a, (140, 195, 76)); pull3(a, (120, 195, 58), (120, 175, 58)); L = all_(a); o = {'the wall is cut': len(L) == 1 and L[0].get('cut') and L[0].get('only') == ['s']}; a.w(300); a.shot('SH26-wall')
+    a.key('1'); a.w(500); rect(a, (10, 10), (16, 15)); in3(a); pull3(a, (78, 75, 0), (78, 75, -24)); L = all_(a); o['the floor is cut'] = len(L) == 2 and L[1].get('cut') and L[1].get('only') == ['slab']; o['by typing: down is minus'] = L[1]['h'] < 0; a.key('1'); a.w(500); a.shot('SH26-plan'); return res(o)
+
+@test('SH27', 'Loft: one outline, then another drawn above it, circle over square; its height by its arrow')
+def _(a):
+    make(a); in3(a); pickt(a, 'loft'); pickt(a, 'rect'); click3(a, (0, 0, 0)); click3(a, (96, 96, 0)); o = {'it asks for the next outline': 'next outline' in tray(a)}; a.shot('SH27-first'); pickt(a, 'circle'); click3(a, (48, 48, 96)); click3(a, (72, 48, 96)); s = one(a); o['two outlines'] = s['make'] == 'loft' and len(s['sections']) == 1 and s['sections'][0]['d'] == 96 and len(s['sections'][0]['profile']['pts']) == 2; o['between them in size'] = 96 * math.pi * 576 < list(a.ev(VOL).values())[0] < 96 ** 3; a.shot('SH27-made')
+    r = pull3(a, (48, 48, 100), (48, 48, 148)); o['its arrow pulls it up'] = one(a)['sections'][0]['d'] == 144; a.shot('SH27'); o['the number shows'] = r.startswith('Height'); return res(o)
+
+@test('SH28', 'Loft from one shape: a new outline on top, another, its size and turn by number, a corner dragged, smooth, to a point')
+def _(a):
+    make(a); box(a, '10', (0, 0), (16, 16)); pickt(a, 'loft'); s = one(a); o = {'the solid is now a loft': s['make'] == 'loft' and s['sections'][0]['d'] == 120 and 'h' not in s}; kn(a, 'Size', "4'"); kn(a, 'Turn', 45); s = one(a); P = s['sections'][0]['profile']['pts']; o['turned and smaller'] = near(math.hypot(P[0]['p'][0] - 48, P[0]['p'][1] - 48), 24 * 2 ** .5, .05) and abs(P[0]['p'][0] - 48) < .1
+    a.p.click('#shAdd'); a.w(250); o['a third outline'] = [q['d'] for q in one(a)['sections']] == [120, 240]; a.p.click('.tac [data-k=smooth]'); a.w(250); o['smooth'] = one(a).get('smooth') is True; in3(a); a.shot('SH28-3d'); c = one(a)['sections'][1]['profile']['pts'][0]['p']; pull3(a, (*c, 240), (c[0] + 30, c[1], 240)); o['its corner moves in 3D'] = one(a)['sections'][1]['profile']['pts'][0]['p'] != c and one(a)['sections'][0]['profile']['pts'] == P
+    a.p.click('.tac [data-sec="1"]'); a.w(200); kn(a, 'Height', "12'"); o['the one in hand is raised'] = one(a)['sections'][0]['d'] == 144; a.p.click('.tac [data-sec="2"]'); a.w(200); a.p.click('#shPoint'); a.w(300); o['to a point'] = len(one(a)['sections'][1]['profile']['pts']) == 1; o['a real solid'] = isinstance(list(a.ev(VOL).values())[0], float); a.shot('SH28'); return res(o)
+
+@test('SH29', 'Loft two shapes that are picked: they become one, from the lower to the upper outline')
+def _(a):
+    make(a); box(a, '1', (0, 0), (16, 16)); pickt(a, 'circle'); a.click(24, 24); a.click(28, 24); typed(a, '1'); ids = [s['id'] for s in all_(a)]; a.p.keyboard.down('Shift'); a.click(8, 8); a.p.keyboard.up('Shift'); a.w(200); o = {'two picked': sorted(a.ids()) == sorted(ids), 'it says what Loft would do': 'Loft makes them one' in tray(a)}; a.shot('SH29-two'); pickt(a, 'loft'); a.w(200); s = one(a); o['one loft'] = s['make'] == 'loft' and len(s['sections']) == 1 and s['sections'][0]['d'] == 96; in3(a); a.shot('SH29'); a.key('Meta+z'); o['undo gives both back'] = len(all_(a)) == 2; return res(o)
+
+@test('SH30', 'Sweep: draw a section, then its path point by point in the plan; follow a wall; round the edge of a shape')
+def _(a):
+    make(a); pickt(a, 'sweep'); pickt(a, 'rect'); a.click(0, 0); a.p.mouse.move(*a.at(2, 2), steps=3); typed(a, '1 x 2'); o = {'it asks for the path': 'path' in tray(a)}; a.shot('SH30-path0'); a.click(4, 6); a.click(16, 6); a.p.mouse.move(*a.at(16, 14), steps=4); a.w(150); a.shot('SH30-path'); a.click(16, 16); a.key('Enter'); a.w(300); s = one(a); v = list(a.ev(VOL).values())[0]
+    o['along the path'] = s['make'] == 'sweep' and [q['p'] for q in s['path']['pts']] == [[24, 36, 0], [96, 36, 0], [96, 96, 0]]; o['12 by 24 in, upright'] = near(v, 12 * 24 * 132, .01); kn(a, 'Rise', "3'"); o['it climbs'] = one(a)['path']['pts'][2]['p'][2] == 36 and one(a)['path']['pts'][1]['p'][2] > 0; in3(a); a.shot('SH30-3d'); a.key('1'); a.w(500)
+    pickt(a, 'rect'); a.click(20, 20); a.p.mouse.move(*a.at(22, 22), steps=3); typed(a, '0.5 x 0.5'); pickt(a, 'sweep'); a.p.click('#shAlong'); a.w(100); a.p.mouse.move(*a.at(-16, 5), steps=5); a.w(150); a.shot('SH30-follow'); a.click(-16, 5); L = all_(a); o['along a wall'] = len(L) == 2 and [q['p'][:2] for q in L[1]['path']['pts']] == [[-96, 0], [-96, 48]]; a.shot('SH30'); return res(o)
+
+@test('SH31', 'Sweep in 3D round the edge of a face: a rail or a cornice in one click')
+def _(a):
+    make(a); box(a, '3', (0, 0), (20, 14)); pickt(a, 'rect'); a.click(26, 20); a.p.mouse.move(*a.at(28, 22), steps=3); typed(a, '0.5 x 0.5'); pickt(a, 'sweep'); in3(a); a.p.click('#shAlong'); a.w(100); to3(a, (60, 40, 36)); a.w(200); a.shot('SH31-hover'); click3(a, (60, 40, 36)); L = all_(a); o = {'closed round the top': len(L) == 2 and L[1]['make'] == 'sweep' and L[1]['path'].get('closed') is True and all(q['p'][2] == 36 for q in L[1]['path']['pts'])}; v = list(a.ev(VOL).values())[1]; o['as long as the edge'] = near(v, 36 * 2 * (120 + 84), .02); a.shot('SH31'); return res(o)
+
+@test('SH32', 'Revolve: an outline turned about its side, by an angle, hollow, lying down')
+def _(a):
+    make(a); rect(a, (4, 4), (8, 12)); pickt(a, 'revolve'); s = one(a); o = {'a drum': s['make'] == 'revolve' and near(list(a.ev(VOL).values())[0], math.pi * 24 ** 2 * 48, .02)}; kn(a, 'Hollow', "1'"); o['hollow'] = near(list(a.ev(VOL).values())[0], math.pi * (36 ** 2 - 12 ** 2) * 48, .02); kn(a, 'Angle', 180); o['half a turn'] = near(list(a.ev(VOL).values())[0], math.pi * (36 ** 2 - 12 ** 2) * 24, .02); in3(a); a.shot('SH32-3d'); a.p.click('.tac [data-k=lie]'); a.w(300); b = a.ev(BODY)[0]; o['lying'] = near(b['hi'][1] - b['lo'][1], 48, .02) or near(b['hi'][0] - b['lo'][0], 48, .02); a.shot('SH32'); return res(o)
+
+@test('SH33', 'Taper and twist by the knobs in the tray, tried while they turn, one step each')
+def _(a):
+    make(a); box(a, '20', (0, 0), (12, 12)); in3(a); n = a.ev('__rg.studio.api.steps[0]'); kn(a, 'Taper', 50); kn(a, 'Twist', 90); s = one(a); o = {'numbers': (s.get('taper'), s.get('twist')) == (.5, 90), 'two steps': a.ev('__rg.studio.api.steps[0]') == n + 2}; v = list(a.ev(VOL).values())[0]; o['smaller at the top'] = near(v, 240 * 72 * 72 * (1 + .5 + .25) / 3, .02)
+    e = a.p.locator('.tac').get_by_role('slider', name='Twist', exact=True).locator('canvas').bounding_box(); x, y = e['x'] + e['width'] / 2, e['y'] + e['height'] / 2; a.p.mouse.move(x, y); a.p.mouse.down(); a.p.mouse.move(x - 20, y, steps=6); a.w(150); o['tried, not kept'] = one(a)['twist'] == 90 and a.ev('Object.values(__rg.preview.s.shapes)[0].twist || 0') < 90; a.shot('SH33-turning'); a.p.mouse.up(); a.w(250); o['kept when let go'] = one(a).get('twist', 0) < 90; a.shot('SH33'); return res(o)
+
+@test('SH34', 'Wave: the page Wave gives the edge its waves, their depth and where they begin')
+def _(a):
+    make(a); pickt(a, 'circle'); a.click(10, 10); a.click(18, 10); typed(a, '1'); pickt(a, 'wave'); kn(a, 'Waves', 8); s = one(a); o = {'waves at once': s['wave']['n'] == 8 and s['wave']['amp'] > 0}; kn(a, 'Depth', 6); kn(a, 'Shift', 45); o['numbers'] = one(a)['wave'] == {'n': 8, 'amp': 6, 'phase': 45}; a.shot('SH34'); in3(a); a.shot('SH34-3d'); kn(a, 'Waves', 0); o['none again'] = 'wave' not in one(a); return res(o)
+
+@test('SH35', 'Repeat: up, across and around; turn and size from copy to copy; one copy that differs, one left out')
+def _(a):
+    make(a); box(a, '1', (0, 0), (16, 12)); pickt(a, 'copies'); kn(a, 'Copies', 10); r = one(a)['repeat']; o = {'one on top of the other': r['n'] == 10 and r['step'] == [0, 0, 12]}; kn(a, 'Each', "11'"); kn(a, 'Turn each', 4); kn(a, 'Size each', 96); r = one(a)['repeat']; o['change per copy'] = (r['step'][2], r['turn'], r['scale']) == (132, 4, .96); in3(a); a.p.keyboard.press('0'); a.w(500); a.shot('SH35-tower')
+    pickt(a, 'one'); a.p.click('.tac [aria-label="The next copy"]'); a.w(150); kn(a, 'Size', 140); o['one that differs'] = one(a)['repeat']['own'] == {'2': {'scale': 1.4}}; a.p.click('#shOff'); a.w(250); o['one left out'] = one(a)['repeat']['own']['2'].get('off') is True; a.shot('SH35-one'); pickt(a, 'all'); [a.key('Meta+z') for _ in range(6)]; a.w(200)
+    a.key('1'); a.w(500); pickt(a, 'round'); kn(a, 'Copies', 8); r = one(a)['repeat']; o['around'] = r['n'] == 8 and r.get('turn') == 45 and 'about' in r; kn(a, 'Radius', "20'"); a.p.keyboard.press('0'); a.w(500); b = a.ev(BODY); xs = [q for c in b for q in (c['lo'][0], c['hi'][0])]; o['a ring 20 ft from its middle'] = 480 < max(xs) - min(xs) < 640; a.shot('SH35'); return res(o)
+
+@test('SH36', 'Cut: make a shape a hole, and solid again; the next one drawn as a hole')
+def _(a):
+    make(a); box(a, '8', (0, 0), (16, 12)); box(a, '10', (4, 4), (8, 8)); a.p.click('#shCut'); a.w(300); L = all_(a); b = a.ev(BODY); o = {'a hole through it': L[1].get('cut') is True and near(b[0]['vol'], 96 * 96 * 72 - 24 * 24 * 96)}; in3(a); a.shot('SH36'); a.p.click('#shCut'); a.w(300); o['solid again'] = 'cut' not in all_(a)[1]; a.key('1'); a.w(500); a.key('Escape'); a.p.click('#shCut'); a.w(100); o['armed'] = 'draw the hole' in tray(a); box(a, '8', (10, 2), (12, 4)); o['the next is a hole'] = all_(a)[2].get('cut') is True; return res(o)
+
+@test('SH37', 'Join: two shapes picked become one solid; one picked, then the other clicked; apart again')
+def _(a):
+    make(a); box(a, '8', (0, 0), (10, 10)); box(a, '5', (6, 6), (16, 16)); a.p.click('#shJoin'); a.w(100); o = {'it asks for the other': 'one with' in tray(a)}; a.click(2, 2); a.w(200); b = a.ev(BODY); o['one solid'] = len(b) == 1 and near(b[0]['vol'], 60 * 60 * 96 + 60 * 60 * 60 - 24 * 24 * 60); a.shot('SH37'); a.p.click('#shJoin'); a.w(200); o['apart'] = len(a.ev(BODY)) == 2; a.key('Escape'); a.click(2, 2); a.p.keyboard.down('Shift'); a.click(14, 14); a.p.keyboard.up('Shift'); a.p.click('#shJoin'); a.w(200); o['both picked'] = len(a.ev(BODY)) == 1; return res(o)
+
+@test('SH38', 'What it is: a floor, a rail, a bench; the card names it')
+def _(a):
+    make(a); box(a, '1', (0, 0), (16, 12)); pickt(a, 'is'); a.shot('SH38-is'); pickt(a, 'floor'); o = {'a floor': one(a).get('as') == 'floor', 'the card says so': a.ev("document.querySelector('.ctx h3')?.textContent || ''").startswith('Floor')}; pickt(a, 'bench'); o['a bench'] = one(a).get('as') == 'bench'; pickt(a, 'mass'); o['only a solid'] = 'as' not in one(a); return res(o)
+
+@test('SH39', 'Corners and sides in the plan: drag a corner, push a side, bend a side, add a corner and take it out')
+def _(a):
+    make(a); box(a, '8', (2, 2), (14, 12)); P = lambda: one(a)['profile']['pts']; a.drag((14, 12), (18, 14)); o = {'a corner': P()[2]['p'] == [108, 84]}; a.key('Meta+z'); a.drag((5, 12), (5, 16)); o['a side'] = [P()[2]['p'], P()[3]['p']] == [[84, 96], [12, 96]]; a.drag((14, 9), (17, 9)); o['bent'] = 'mid' in P()[1]; a.shot('SH39'); a.key('Meta+z'); a.still(); a.p.mouse.dblclick(*a.at(5, 2)); a.w(250); o['a corner more'] = len(P()) == 5; a.shot('SH39-more'); a.p.mouse.dblclick(*a.at(5, 2)); a.w(250); o['and out again'] = len(P()) == 4; return res(o)
+
+@test('SH40', 'Corners in 3D, and what was drawn on a face goes along when the face is pulled')
+def _(a):
+    make(a); box(a, '6', (0, 0), (16, 12)); in3(a); c = one(a)['profile']['pts'][2]['p']; pull3(a, (*c, 72), (c[0] + 24, c[1] + 12, 72)); o = {'a corner in 3D': one(a)['profile']['pts'][2]['p'] == [120, 84]}; a.key('Meta+z'); pickt(a, 'rect'); click3(a, (24, 18, 72)); click3(a, (60, 48, 72)); pull3(a, (42, 33, 72), (42, 33, 96)); L = all_(a); o['on top of it'] = L[1]['at']['o'][2] == 72 and L[1]['h'] == 24; pull3(a, (84, 60, 72), (84, 60, 108)); L = all_(a); o['carried up'] = (L[0]['h'], L[1]['at']['o'][2]) == (108, 108); a.shot('SH40'); a.key('Meta+z'); L = all_(a); o['one undo for both'] = (L[0]['h'], L[1]['at']['o'][2]) == (72, 72); return res(o)
+
+@test('SH41', 'Esc steps back one at a time: number, corner, outline, drawing, what is picked, the tray')
+def _(a):
+    make(a); pickt(a, 'poly'); [a.click(*q) for q in ((2, 2), (12, 2), (12, 10))]; a.p.mouse.move(*a.at(4, 10), steps=3); a.p.keyboard.type('12'); n = lambda: a.ev('__rg.studio.api.shapes.d?.pts.length ?? 0'); o = {}; a.key('Escape'); o['the number goes first'] = n() == 3 and '12' not in chip(a); a.key('Escape'); o['a corner'] = n() == 2; a.key('Meta+z'); o['undo does the same'] = n() == 1; a.click(12, 2); a.click(12, 10); a.key('Enter'); o['waits'] = 'How high' in tray(a); a.key('Escape'); o['the outline'] = 'How high' not in tray(a) and not all_(a)
+    box(a); a.key('Escape'); o['let go of'] = a.ids() == [] and a.ev('!!document.querySelector(".tac-shape")'); a.key('Escape'); o['the tray'] = not a.ev('!!document.querySelector(".tac-shape")') and len(all_(a)) == 1; return res(o)
+
+@test('SH42', 'The card of a shape: type a number, drag its name, every setting, turn, lock; a size that cannot be is refused in words')
+def _(a):
+    make(a); box(a, '8', (0, 0), (16, 12)); f = lambda n: a.p.locator('.ctx label', has_text=n).locator('input').first; f('Height').fill("9'"); f('Height').press('Enter'); a.w(250); o = {'typed': one(a)['h'] == 108}; f('Width').fill('120'); f('Width').press('Enter'); a.w(250); o['its outline'] = max(q['p'][0] for q in one(a)['profile']['pts']) == 120; b = a.p.locator('.ctx .fl', has_text='Height').bounding_box(); x, y = b['x'] + 10, b['y'] + 6; a.p.mouse.move(x, y); a.p.mouse.down(); a.p.mouse.move(x + 24, y, steps=6); a.w(100); o['tried'] = one(a)['h'] == 108; a.p.mouse.up(); a.w(250); o['dragged'] = one(a)['h'] == 132
+    a.shot('SH42-card'); a.p.click('#sMoreSet'); a.w(300); a.shot('SH42-all'); f('Twist').fill('30'); f('Twist').press('Enter'); a.w(250); o['every setting'] = one(a).get('twist') == 30; f('Name').fill('Plinth'); f('Name').press('Enter'); a.w(250); o['a name of its own'] = one(a).get('name') == 'Plinth'; a.p.click('.ctx [data-act=lock]'); a.w(200); a.drag((8, 6), (12, 9)); o['locked'] = one(a).get('lock') is True and 'at' not in one(a); return res(o)
+
+@test('SH43', 'Slope: a hipped roof from an outline, a side made a gable, its own pitch, eaves; over the walls in one press')
+def _(a):
+    make(a); pickt(a, 'slope'); a.shot('SH43-ready'); rect(a, (0, 0), (30, 20)); s = one(a); o = {'a roof at once': s.get('as') == 'roof' and s['slope']['pitch'] == 6}; a.click(0, 10); a.w(200); o['a side is picked'] = 'This side' in tray(a); a.shot('SH43-side'); pickt(a, 'up'); o['a gable'] = one(a)['slope']['by'] == {'3': None}; a.click(30, 10); a.w(150); kn(a, 'This side', 12); o['its own pitch'] = one(a)['slope']['by'].get('1') == 12; a.key('Escape'); kn(a, 'Eaves', "2'"); o['eaves'] = one(a)['slope']['over'] == 24; in3(a); a.shot('SH43-3d')
+    a.reset(ROOM); a.key('x'); a.w(400); pickt(a, 'slope'); a.p.click('#shWalls'); a.w(400); s = one(a); xs = [q['p'][0] for q in s['profile']['pts']]; o['over the walls, on top of them'] = near(max(xs) - min(xs), 246, .01) and s['at']['o'][2] > 90 and len(s['profile']['pts']) == 4; in3(a); m = a.ev("__rg.v3d ? __rg.studio.api.shapes.mainArrow() : null"); r = pull3(a, [m['at'][i] + m['dir'][i] * 6 for i in range(3)], [m['at'][i] + m['dir'][i] * 40 for i in range(3)]); o['the ridge pulled up is a steeper pitch'] = one(a)['slope']['pitch'] > 7 and r.startswith('Pitch'); a.shot('SH43'); return res(o)
+
+@test('SH44', 'Points of a path; a hole pushed deeper; a turned shape opened by its face; a sweep made longer by its end')
+def _(a):
+    make(a); pickt(a, 'sweep'); pickt(a, 'rect'); a.click(0, 0); a.p.mouse.move(*a.at(2, 2), steps=3); typed(a, '4 x 6'); a.click(2, 6); a.click(18, 6); a.key('Enter'); a.w(300); a.drag((18, 6), (18, 12)); o = {'a point of the path': one(a)['path']['pts'][1]['p'] == [108, 72, 0]}; a.key('Meta+z'); in3(a); pull3(a, (12, 30, 50), (-12, 30, 50)); o['longer'] = one(a)['path']['pts'][0]['p'] == [-12, 36, 0]; a.shot('SH44-sweep')
+    make(a); rect(a, (4, 4), (8, 8)); pickt(a, 'revolve'); kn(a, 'Angle', 180); in3(a); s = one(a); b = a.ev(BODY)[0]; ang = s['angle']; f = a.ev("""() => { const v = __rg.v3d, S = __rg.studio.api.shapes, el = document.querySelector('#view3d canvas').getBoundingClientRect(); for (let y = 120; y < 620; y += 6) for (let x = 300; x < 1140; x += 6) { const h = v.pick(x, y); if (h?.kind === 'shape' && ['far', 'near'].includes(h.face?.of?.k)) return h.point.concat([x, y], h.normal); } return null; }"""); o['its cut face is seen'] = bool(f)
+    if f: p, n = f[:3], f[5:]; r = pull3(a, p, [p[i] + n[i] * 20 for i in range(3)]); o['turned further'] = one(a)['angle'] > ang and '°' in r or f'{r} {p} {n}'
+    a.shot('SH44'); make(a); box(a, '4', (0, 0), (16, 12)); in3(a); pickt(a, 'rect'); click3(a, (24, 18, 48)); click3(a, (72, 54, 48)); pull3(a, (48, 36, 48), (48, 36, 36)); h = all_(a)[1]['h']; pull3(a, (52, 44, 48 + h), (52, 44, 48 + h - 18)); o['deeper'] = all_(a)[1]['h'] < h; a.shot('SH44-hole'); return res(o)
+
+@test('SH45', 'Touch, one finger and two: draw, pull, turn the view; the tray and the card on the smallest window the planner opens in, and on a laptop')
+def _(a):
+    o = {}
+    for size in ((1440, 900), (1120, 700), (860, 700)):
+        make(a, size=size); k = f'{size[0]}'
+        def fits(): return a.ev("""() => { const W = innerWidth, H = innerHeight, bad = [], R = e => e.getBoundingClientRect(), t = document.querySelector('.tac'), q = R(t), L = [...t.querySelectorAll('.tile,.b,.tx,.go,.kn')].filter(e => e.offsetParent); if (q.left < 0 || q.right > W || q.bottom > R(document.querySelector('.dock')).top + 1) bad.push('tray'); for (const e of L) { const r = R(e); if (W > 1000 && (r.left < q.left || r.right > q.right || r.top < q.top || r.bottom > q.bottom)) bad.push(e.textContent || e.ariaLabel); if (e.scrollWidth > e.clientWidth + 1 && !e.classList.contains('kn')) bad.push('clipped ' + e.textContent); } const f = t.querySelector('.tr-f'); if (f.scrollWidth > f.clientWidth + 1) bad.push('line: ' + f.textContent); return bad; }""")
+        bad = {'open': fits()}; rect(a, (4, 4), (12, 10)); bad['pending'] = fits(); typed(a, '8'); bad['form'] = fits(); pickt(a, 'copies'); kn(a, 'Copies', 3); bad['copies'] = fits(); a.shot(f'SH45-{k}-copies'); pickt(a, 'one'); bad['one'] = fits(); a.shot(f'SH45-{k}-one'); pickt(a, 'is'); bad['is'] = fits(); a.shot(f'SH45-{k}-is'); pickt(a, 'form'); pickt(a, 'loft'); bad['loft'] = fits(); a.shot(f'SH45-{k}-loft'); pickt(a, 'slope'); bad['slope'] = fits(); in3(a); bad['3d'] = fits(); a.shot(f'SH45-{k}-3d'); o[k] = {x: y for x, y in bad.items() if y} or True
+    make(a); in3(a); c = a.ctx.new_cdp_session(a.p); T = lambda k, *P: (c.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(P)]}), a.w(40)); pickt(a, 'rect'); A, B = px(a, (0, 0, 0)), px(a, (96, 60, 0)); T('touchStart', A); [T('touchMove', [A[i] + (B[i] - A[i]) * j / 6 for i in (0, 1)]) for j in range(1, 7)]; T('touchEnd'); a.w(200); o['drawn with a finger'] = 'Pull' in tray(a)
+    A, B = px(a, (48, 30, 3)), px(a, (48, 30, 99)); T('touchStart', A); [T('touchMove', [A[i] + (B[i] - A[i]) * j / 8 for i in (0, 1)]) for j in range(1, 9)]; T('touchEnd'); a.w(400); o['pulled with a finger'] = len(all_(a)) == 1 and one(a)['h'] == 96; h = one(a) if all_(a) else None; e0 = a.ev('__rg.v3d.toClient([96, 60, 0])'); T('touchStart', (600, 400), (800, 400)); [T('touchMove', (600 - j * 8, 400), (800 + j * 8, 400)) for j in range(1, 7)]; T('touchEnd'); a.w(500); e1 = a.ev('__rg.v3d.toClient([96, 60, 0])'); o['two fingers move the view, not the shape'] = math.dist(e0, e1) > 5 and one(a) == h; a.shot('SH45'); return all(v is True for v in o.values()), json.dumps(o)
+
+@test('SH47', 'On an empty lot the start card steps aside while a shape is drawn; in the dark, in plan and in 3D')
+def _(a):
+    a.reset([], dark=True); a.key('x'); a.w(450); up = lambda: a.ev("!!document.querySelector('.start-p')"); o = {'the card is there': up()}; pickt(a, 'rect'); a.w(500); o['it steps aside'] = not up(); a.click(4, 4); a.click(16, 12); a.shot('SH47-next'); typed(a, '8'); o['made'] = one(a)['h'] == 96; in3(a); to3(a, (60, 48, 96)); a.shot('SH47'); pull3(a, (60, 48, 96), (60, 48, 120)); o['pulled'] = one(a)['h'] == 120; return res(o)
+
+@test('SH48', 'Hold Space and drag: the view turns, though a way of drawing was just clicked, and nothing is drawn; the side panel and the sun readings do not cover each other')
+def _(a):
+    make(a); box(a, '8', (0, 0), (16, 12)); in3(a); pickt(a, 'rect'); f = (200, 36, 0); e0 = px(a, f)
+    a.p.keyboard.down('Space'); a.p.mouse.move(400, 560); a.p.mouse.down()
+    for i in range(1, 9): a.p.mouse.move(400 + 31 * i, 560); a.w(30)
+    a.p.mouse.up(); a.p.keyboard.up('Space'); a.w(900); o = {'the view turned': math.dist(e0, px(a, f)) > 40, 'nothing drawn': len(all_(a)) == 1 and 'Drag a rectangle' in tray(a)}
+    click3(a, (150, 0, 0)); click3(a, (200, 40, 0)); o['then it draws again'] = 'Pull the arrow' in tray(a); a.key('Escape'); a.key('Escape'); a.key('Escape'); a.key('?'); a.w(300); n = lambda: a.ev("document.querySelectorAll('.rd').length"); o['the readings step aside'] = n() == 0; a.shot('SH48-keys'); a.key('Escape'); a.w(300); o['and come back'] = n() > 0; return res(o)
+
+@test('SH46', 'Shape in the dock, the keys list and Find; Loft from Find; a shape picked in the ordinary 3D view opens the tray')
+def _(a):
+    a.reset(LONE); a.tool('shape'); o = {'dock': a.ev('!!document.querySelector(".tac-shape")')}; box(a); a.key('Escape'); a.key('Escape'); a.key('?'); a.w(200); o['keys'] = 'Shape' in a.ev("document.querySelector('.s-keys').textContent"); a.key('Escape'); in3(a); o['the view tray'] = a.ev('!!document.querySelector(".tac-view")'); click3(a, (48, 42, 96)); a.w(300); o['picked and open'] = len(a.ids()) == 1 and a.ev('!!document.querySelector(".tac-shape")'); a.shot('SH46'); a.key('Escape'); a.key('Escape'); a.key('/'); a.p.keyboard.type('loft'); a.w(200); a.shot('SH46-find'); a.key('Enter'); a.w(400); o['find'] = 'rectangle' in tray(a).lower() and a.ev('__rg.studio.api.shapes.make') == 'loft'; return res(o)
+
+# ---------- found by three people who tried the tool on 22 December 2026 ----------
+HEADS = '''async () => { const C = await import('/src/carve.js'), s = __rg.state, K = C.cutLevel(s, __rg.A.geo, s.clearH), o = {}; for (const w of Object.keys(s.walls)) { const L = K ? K.heads(w) : []; o[w] = L.length ? Math.max(...L.map(m => C.boxOf(m).hi[2])) : 0; } return o; }'''
+xs = lambda s, k=0: sorted({round(q['p'][k], 3) for q in s['profile']['pts']})
+hint = lambda a: a.ev("document.querySelector('.tac .tr-f')?.textContent || ''")
+def ground3(a, x, y): return px(a, (x, y, 0))
+
+@test('SH49', 'From the wall tool or the stairs, Shape and the key X open the Shape tray and put the other tool down')
+def _(a):
+    o = {}
+    for k in ('wall', 'stairs', 'opening'):
+        for how in ('dock', 'x'):
+            a.reset(); a.tool(k); a.tool('shape') if how == 'dock' else a.key('x'); a.w(500); o[f'{k}, {how}'] = a.ev("[!!document.querySelector('.tac-shape'), __rg.ui.tool]"); 
+            if o[f'{k}, {how}'][0]: pickt(a, 'rect'); a.click(4, 4); a.click(12, 10); o[f'{k}, {how}'] = 'How high' in tray(a) and a.n('walls') == 4
+            else: o[f'{k}, {how}'] = False
+    return res(o)
+
+@test('SH50', 'A roof over the walls sits on top of them; a gable: the wall rises to it, in 3D and square on; move a wall and the roof goes along; let it go and it stays')
+def _(a):
+    a.reset(); a.key('x'); a.w(400); pickt(a, 'slope'); a.p.click('#shWalls'); a.w(300); kn(a, 'Eaves', 0); s = one(a); o = {'on top of the walls': s['at']['o'][2] == a.ev('__rg.state.clearH || 108'), 'it knows its walls': sorted(s['slope']['on']) == ['e', 'n', 's', 'w'], 'it says so': 'goes where they go' in tray(a)}
+    a.click(0, 16); a.w(200); a.p.locator('.tac').get_by_role('radio', name='Upright').click(); a.w(400); h = a.ev(HEADS); z = s['at']['o'][2]; o['the wall under the gable rises to the roof'] = near(h['w'], z + 49.5, .02) and h['n'] < z + 4; in3(a); a.shot('SH50-gable'); a.key('1'); a.w(500)
+    a.key('Escape'); a.key('Escape'); a.key('Escape'); a.tool('select'); a.click(0, 26); a.shot('SH50-picked'); o['wall picked'] = a.ids() == ['w']; a.p.click('#sElev'); a.w(900); a.shot('SH50-elevation'); a.key('1'); a.w(500)
+    a.key('Escape'); a.key('Escape'); a.drag((40, 26), (46, 26)); w = a.st('walls')['e']['x1']; o['wall moved'] = w > 41; o['the roof went along'] = xs(one(a)) == [-3, w * 6 + 3]; o['in one step'] = a.ev('(__rg.undo(), 0)') == 0 and xs(one(a)) == [-3, 243] and a.st('walls')['e']['x1'] == 40; a.ev('(__rg.redo(), 0)')
+    a.click(20, 16); a.w(300); a.key('x') if not a.p.is_visible('.tac-shape') else None; a.w(300); a.p.locator('.tac').get_by_role('radio', name='Form').click(); a.w(200); a.p.click('#shRest'); a.w(300); o['let go'] = 'on' not in one(a)['slope']; was = one(a)['profile']; a.key('Escape'); a.key('Escape'); a.tool('select'); a.drag((20, 0), (20, -4)); o['then it stays'] = a.st('walls')['n']['y1'] < 0 and one(a)['profile'] == was; a.shot('SH50'); return res(o)
+
+@test('SH51', 'Sweep along the edge of a waving floor: the rail waves too, at the top of it')
+def _(a):
+    make(a); pickt(a, 'circle'); a.click(16, 16); a.p.mouse.move(*a.at(30, 16), steps=4); typed(a, '10'); typed(a, '2'); pickt(a, 'wave'); kn(a, 'Waves', 5); kn(a, 'Depth', 36); a.key('Escape'); a.key('Escape'); a.w(200); s = one(a)
+    a.key('x') if not a.p.is_visible('.tac-shape') else None; a.w(300); pickt(a, 'sweep'); pickt(a, 'rect'); a.click(33, 2); a.p.mouse.move(*a.at(35, 4), steps=3); typed(a, '0.25 x 0.25'); a.p.click('#shAlong'); a.w(200); a.click(16, 16); a.w(500); L = all_(a); o = {'made': len(L) == 2}
+    if len(L) == 2:
+        r = [math.dist(q[:2], (96, 96)) for q in a.ev("async () => { const S = await import('/src/solids.js'); return S.pathPoints(Object.values(__rg.state.shapes)[1].path); }")]; z = {q['p'][2] for q in L[1]['path']['pts']}; o['it goes in and out as the floor does'] = max(r) - min(r) > 60; o['at the top'] = z == {24}; o['not hundreds of points'] = len(L[1]['path']['pts']) <= 80
+    a.shot('SH51'); in3(a); a.shot('SH51-3d'); return res(o)
+
+@test('SH52', 'The card of a picked shape is whole again after a look at the elevation')
+def _(a):
+    make(a); box(a); h0 = a.ev("document.querySelector('.ctx').getBoundingClientRect().height"); a.key('2'); a.w(700); a.key('1'); a.w(700); h1 = a.ev("document.querySelector('.ctx').getBoundingClientRect().height"); return h0 > 100 and abs(h1 - h0) < 2, f'{h0} px, then {h1} px'
+
+@test('SH53', 'Draw on a face from its very corner, from its edge, and a little inside: always that face and its own edge')
+def _(a):
+    o = {}; make(a); box(a, '8', (0, 0), (15, 11)); a.key('Escape'); in3(a)      # 90 by 66 in: off the 12 in grid
+    for nm, (dx, dy) in {'on the corner': (0, 0), 'just outside': (0, 5), 'just inside': (0, -5)}.items():
+        a.key('Escape'); a.key('Escape'); a.w(100); a.key('x') if not a.p.is_visible('.tac-shape') else None; a.w(200); pickt(a, 'rect'); A = px(a, (0, 66, 96)); a.p.mouse.move(A[0], A[1] - 20, steps=3); a.w(80); a.p.mouse.move(A[0] + dx, A[1] + dy, steps=3); a.w(80); a.p.mouse.click(A[0] + dx, A[1] + dy); a.w(200); B = px(a, (45, 0, 96)); a.p.mouse.move(B[0] + dx, B[1] + dy, steps=6); a.w(80); a.p.mouse.click(B[0] + dx, B[1] + dy); a.w(250)
+        q = a.ev("JSON.parse(JSON.stringify(__rg.studio.api.shapes.out[0] ? [__rg.studio.api.shapes.out[0].profile.pts.map(p => p.p), __rg.studio.api.shapes.out[0].host?.kind, __rg.studio.api.shapes.out[0].F?.o] : []))"); P = [(round(p[0] + q[2][0], 3), round(p[1] + q[2][1], 3)) for p in q[0]] if q else []; o[nm] = (bool(q) and q[1] == 'shape' and {x for x, y in P} == {0, 45} and {y for x, y in P} == {0, 66}) or q
+    a.shot('SH53'); return all(v is True for v in o.values()), json.dumps(o)
+
+@test('SH54', 'Move, copy, delete and make higher: the hole in a solid and the piece joined to it go along; a hole in a wall goes with its wall')
+def _(a):
+    make(a); box(a, '8', (0, 0), (12, 10)); in3(a); pickt(a, 'circle'); click3(a, (36, 30, 96)); a.p.mouse.move(*px(a, (48, 30, 96)), steps=4); typed(a, '1'); pull3(a, (36, 30, 96), (36, 30, 60)); L = all_(a); c = [q for q in L if q.get('cut')][0]; o = {'a hole': len(L) == 2 and c['only'] == [L[0]['id']]}; v = a.ev(BODY)[0]['vol']; a.key('Escape'); a.key('Escape')
+    click3(a, (60, 50, 96)); i = L[0]['id']; o['picked'] = a.ids() == [i]; kn(a, 'Height', "12'"); L = all_(a); c = [q for q in L if q.get('cut')][0]; o['the hole rose with the top'] = c['at']['o'][2] == 144 and near(a.ev(BODY)[0]['vol'], v + 72 * 60 * 48, .001); a.key('1'); a.w(500); a.click(10, 9)
+    f = lambda: [(round(b['lo'][0]), round(b['vol'])) for b in a.ev(BODY)]; b0 = f(); a.key('ArrowRight'); a.w(200); b1 = f(); o['moved whole'] = b1 == [(b0[0][0] + round((b1[0][0] - b0[0][0])), b0[0][1])] and b1[0][0] > b0[0][0]; a.key('Meta+d'); a.w(300); b2 = f(); o['copied whole'] = len(b2) == 2 and near(b2[0][1], b2[1][1], .001) and len(all_(a)) == 4; o['only the solid is picked'] = len(a.ids()) == 1; a.key('Delete'); a.w(300); o['deleted whole'] = len(all_(a)) == 2; a.shot('SH54')
+    a.reset(ROOM); a.key('x'); a.w(300); in3(a); pickt(a, 'rect'); click3(a, (100, 195, 40)); click3(a, (140, 195, 76)); pull3(a, (120, 195, 58), (120, 175, 58)); y0 = all_(a)[0]['at']['o'][1]; a.key('Escape'); a.key('Escape'); a.key('Escape'); a.key('1'); a.w(500); a.tool('select'); a.drag((10, 32), (10, 36)); d = a.st('walls')['s']['y1'] - 32; o['the wall moved'] = d > 0; o['its hole too'] = all_(a)[0]['at']['o'][1] == y0 + d * 6; return res(o)
+
+@test('SH55', 'The arrow comes first: pressed over a hole it pulls the picked shape, and there is one arrow, that of the shape on the card')
+def _(a):
+    make(a); box(a, '4', (0, 0), (12, 10)); in3(a); pickt(a, 'rect'); click3(a, (24, 18, 48)); click3(a, (48, 42, 48)); pull3(a, (36, 30, 48), (36, 30, 12)); a.key('Escape'); a.key('Escape'); a.w(200); click3(a, (62, 50, 48)); L = all_(a); i = [q for q in L if not q.get('cut')][0]['id']; o = {'picked': a.ids() == [i]}; A = a.ev('__rg.studio.api.shapes.arrowAt()'); o['its own arrow'] = A['id'] == i; at = A['at']
+    pull3(a, (at[0], at[1], at[2] + 6), (at[0], at[1], at[2] + 42)); L = all_(a); s = [q for q in L if q['id'] == i][0]; c = [q for q in L if q.get('cut')][0]; o['the solid was pulled'] = s['h'] > 60; o['the hole rode along, as deep as it was'] = c['h'] == -36 and c['at']['o'][2] == s['h']; a.key('Escape'); a.key('Escape')
+    box2 = {'t': 'addShape', 'id': 'far', 'shape': {'make': 'extrude', 'as': 'mass', 'profile': {'pts': [{'p': [120, 0]}, {'p': [160, 0]}, {'p': [160, 40]}, {'p': [120, 40]}]}, 'h': 30}}; a.ev('(o) => (__rg.commit(o), 0)', box2); a.w(300); click3(a, (62, 50, s['h'])); to3(a, (140, 20, 30)); a.w(200); A = a.ev('__rg.studio.api.shapes.arrowAt()'); o['pointing at another does not move it'] = A['id'] == a.ids()[0]; a.shot('SH55'); return res(o)
+
+@test('SH56', 'Digits go to the knob that has the keyboard; a sweep without a path yet takes no number and does not break')
+def _(a):
+    make(a); box(a); k = a.p.locator('.tac').get_by_role('slider', name='Height', exact=True); k.focus(); a.p.keyboard.type("12'6"); a.w(100); a.shot('SH56'); a.key('Enter'); a.w(300); o = {'typed on the knob': one(a)['h'] == 150}; b = a.p.locator('.tac').get_by_role('slider', name='Height', exact=True).bounding_box(); a.p.mouse.click(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2); a.w(100); a.p.keyboard.type("9'"); a.key('Enter'); a.w(300); o['clicked, then typed'] = one(a)['h'] == 108
+    a.key('Escape'); a.key('Escape'); a.key('Escape'); a.key('x') if not a.p.is_visible('.tac-shape') else None; a.w(300); pickt(a, 'sweep'); rect(a, (20, 4), (22, 6)); a.w(200); a.p.keyboard.type('3'); a.key('Enter'); a.w(300); o['no path, no number, no error'] = not a.errors and len(all_(a)) == 1; pickt(a, 'line') if a.ev("!!document.querySelector('.tac [data-k=line]')") else None; a.click(20, 10); a.click(30, 10); a.key('Enter'); a.w(300); o['the path goes on'] = len(all_(a)) == 2; return res(o)
+
+@test('SH57', 'An outline given up on is gone: by another way of drawing, by another tool, by Esc from its path, and by Cancel for a finger')
+def _(a):
+    o = {}
+    for nm, f in {'another way': lambda: pickt(a, 'circle'), 'the wall tool': lambda: a.key('w'), 'Cancel': lambda: a.p.click('#shDrop'), 'Esc': lambda: a.key('Escape')}.items(): make(a); rect(a); w = 'How high' in tray(a); f(); a.w(400); o[nm] = w and not all_(a) and a.ev('__rg.studio.api.shapes.out.length') == 0
+    make(a); pickt(a, 'sweep'); rect(a); a.key('Escape'); a.w(200); a.key('Escape'); a.w(300); o['Esc from a path'] = not all_(a); make(a); pickt(a, 'poly'); a.click(4, 4); a.click(8, 4); a.shot('SH57'); a.p.click('#shDrop'); a.w(200); o['Cancel half way'] = not a.ev('!!__rg.studio.api.shapes.d') and not all_(a); a.shot('SH57-after'); return res(o)
+
+@test('SH58', 'Two fingers on the plan while Rectangle is on: the plan zooms and no corner is left behind')
+def _(a):
+    make(a); pickt(a, 'rect'); c = a.ctx.new_cdp_session(a.p); T = lambda k, *P: (c.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(P)]}), a.w(40)); s0 = a.at(10, 0)[0] - a.at(0, 0)[0]
+    T('touchStart', (600, 400)); T('touchStart', (600, 400), (700, 400)); [T('touchMove', (600 - 10 * i, 400), (700 + 10 * i, 400)) for i in range(1, 8)]; T('touchEnd'); a.w(300); s1 = a.at(10, 0)[0] - a.at(0, 0)[0]; o = {'zoomed': s1 > s0 * 1.2, 'no corner': not a.ev('!!__rg.studio.api.shapes.d') and 'Drag a rectangle' in tray(a)}
+    A, B = (500, 250), (700, 380); T('touchStart', A); T('touchMove', [(A[i] + B[i]) / 2 for i in (0, 1)]); T('touchMove', B); T('touchEnd'); a.w(300); o['then one finger draws'] = 'How high' in tray(a); return res(o)
+
+@test('SH59', 'The Redo button of the top bar works after an undo, and rests when there is nothing to redo')
+def _(a):
+    make(a); box(a); b = lambda: a.ev("document.querySelector('#sRedo').disabled"); o = {'rests': b()}; a.p.click('#sUndo'); a.w(300); o['ready'] = not b() and not all_(a); a.p.click('#sRedo'); a.w(300); o['done again'] = len(all_(a)) == 1 and b(); return res(o)
+
+@test('SH60', 'A side pushed past the side across from it stops short of it; the solid never turns inside out')
+def _(a):
+    make(a); box(a, '8', (0, 0), (12, 10)); in3(a); pull3(a, (0, 30, 50), (130, 30, 50)); x = xs(one(a)); o = {'stops in 3D': 70.5 <= x[0] < 72 and x[1] == 72}; a.key('Meta+z'); a.key('1'); a.w(500); a.click(6, 5) if not a.ids() else None; a.drag((12, 3), (-20, 3)); x = xs(one(a)); o['and on the plan'] = x[0] == 0 and 0 < x[1] <= 1.5; a.shot('SH60'); a.key('Meta+z'); in3(a); click3(a, (0, 30, 50)); typed(a, "-30'"); x = xs(one(a)); o['typed'] = 70 < x[0] < 72 and x[1] == 72; return res(o)
+
+@test('SH61', 'Fourteen floors are in the picture when they are made; a copy to change alone is marked; an outline that waits is part of the whole view')
+def _(a):
+    make(a); box(a, '1', (0, 0), (20, 16)); in3(a); a.key('0'); a.w(500); pickt(a, 'copies'); kn(a, 'Each', "10'"); kn(a, 'Copies', 14); a.w(900); q = px(a, (60, 48, 1572)); o = {'in the picture': 0 < q[1] < 640}; pickt(a, 'one'); a.w(200); [a.p.click('.tac [data-k=up], .tac [aria-label="Next copy"]') for _ in range(0)]; a.w(200); m = a.ev("(() => { const T = __rg.studio.api.shapes; return [T.one, T.copy, T.copyMesh()?.v.length || 0, T.arrowAt()]; })()"); o['the copy is marked'] = m[0] is True and m[2] > 0 and m[3] is None and 'in your hand' in tray(a); a.shot('SH61-copy')
+    a.reset([]); a.key('x'); a.w(400); in3(a); pickt(a, 'rect'); click3(a, (0, 0, 0)); a.p.mouse.move(*px(a, (60, 60, 0)), steps=4); typed(a, '60 x 60'); a.w(700); P = [px(a, (x, y, 0)) for x in (0, 720) for y in (0, 720)]; top = a.ev("document.querySelector('.tac').getBoundingClientRect().top"); o['the outline is in the picture'] = all(0 < x < 1440 and 0 < y < top for x, y in P); a.shot('SH61'); a.key('Escape'); a.key('Escape'); a.key('x') if not a.p.is_visible('.tac-shape') else None; a.w(300); pickt(a, 'loft'); pickt(a, 'rect'); click3(a, (0, 0, 0)); a.p.mouse.move(*px(a, (60, 60, 0)), steps=4); typed(a, '20 x 20'); a.w(500); a.p.locator('.tac').get_by_role('slider', name='Next one up', exact=True).locator('canvas').dblclick(); a.p.keyboard.type("90'"); a.key('Enter'); a.w(700); q = px(a, (120, 120, 1080)); o['the place of the next outline too'] = 0 < q[1] < top; return res(o)
+
+@test('SH62', 'A thin rail is picked from a few pixels beside it; a hole let go of can be picked again by clicking in it')
+def _(a):
+    make(a); a.ev("(o) => (__rg.commit(o), 0)", {'t': 'addShape', 'id': 'rail', 'shape': {'make': 'sweep', 'as': 'rail', 'profile': {'pts': [{'p': [-1, 0], 'mid': [0, -1]}, {'p': [1, 0], 'mid': [0, 1]}]}, 'path': {'pts': [{'p': [0, 100, 36]}, {'p': [200, 100, 36]}]}}}); in3(a); o = {}
+    for d in (4, 6): a.key('Escape'); a.key('Escape'); a.w(100); q = px(a, (100, 100, 36)); a.p.mouse.move(q[0] - d * .5, q[1] - d * .87, steps=3); a.w(80); a.p.mouse.click(q[0] - d * .5, q[1] - d * .87); a.w(250); o[f'{d} px off'] = a.ids() == ['rail']
+    make(a); box(a, '4', (0, 0), (14, 12)); in3(a); pickt(a, 'rect'); click3(a, (24, 18, 48)); click3(a, (60, 54, 48)); pull3(a, (42, 36, 48), (42, 36, 40)); i = [q['id'] for q in all_(a) if q.get('cut')][0]; a.key('Escape'); a.key('Escape'); a.key('Escape'); o['let go'] = a.ids() == []; click3(a, (42, 36, 40)); a.w(200); o['picked again'] = a.ids() == [i] and a.ev("!document.querySelector('.ctx').hidden"); a.shot('SH62'); return res(o)
+
+@test('SH63', 'The hint says what each way does, and nothing is left over from the last thing; while a face is pulled the tray shows its number')
+def _(a):
+    make(a); say = {}
+    for k in ('extrude', 'loft', 'sweep', 'revolve', 'slope'): pickt(a, k); say[k] = tray(a)
+    o = {'five ways, five hints': len(set(say.values())) == 5, 'the line it turns about': 'left edge' in say['revolve']}; pickt(a, 'extrude'); box(a, '8', (0, 0), (12, 10)); in3(a); click3(a, (36, 30, 96)); a.p.mouse.move(700, 60); a.w(100); t = tray(a); o['held: type a number'] = 'Type' in t; click3(a, (200, 200, 0)); o['let go: not any more'] = 'press Enter' not in tray(a); click3(a, (36, 30, 96))
+    pull3(a, (36, 30, 96), (36, 30, 132), hold=True); v = a.p.locator('.tac').get_by_role('slider', name='Height', exact=True).get_attribute('aria-valuetext'); o['the knob goes along'] = v and v.startswith('11'); a.shot('SH63'); a.p.mouse.up(); a.w(300); a.reset([]); a.key('x'); a.w(300); box(a, '9', (0, 0), (8, 8)); box(a, '5', (12, 0), (20, 8)); in3(a); A = px(a, (96, 24, 60)); r = pull3(a, (96, 24, 60), (96, 24, 107), hold=True); o['level with what'] = 'level with the' in r; a.p.mouse.up(); return res(o) if all(o.values()) else (False, json.dumps(o) + f' {t!r} {v!r} {r!r} {say}')
+
+@test('SH64', 'Knobs: a short pull is a small change; the wave of a repeat shifts and changes on every second copy; a knob is named after what it sets')
+def _(a):
+    make(a); box(a, '10', (0, 0), (12, 10)); k = a.p.locator('.tac').get_by_role('slider', name='Height', exact=True); b = k.locator('canvas').bounding_box() if k.locator('canvas').count() else k.bounding_box(); x, y = b['x'] + b['width'] / 2, b['y'] + b['height'] / 2; a.p.mouse.move(x, y); a.p.mouse.down(); a.p.mouse.move(x, y - 20, steps=5); a.p.mouse.up(); a.w(300); h = one(a)['h']; o = {'20 pixels, about two feet': 132 <= h <= 150}
+    pickt(a, 'wave'); kn(a, 'Waves', 4); kn(a, 'Depth', 6); pickt(a, 'copies'); kn(a, 'Copies', 4); pickt(a, 'wave') if False else a.p.locator('.tac').get_by_role('radio', name='Waves', exact=True).click(); a.w(200); a.shot('SH64'); kn(a, 'Shift each', 45); kn(a, 'Every second', 2); r = one(a)['repeat']; o['shift and second'] = r.get('phase') == 45 and r.get('alt', {}).get('amp') == 2
+    n = a.ev("[...document.querySelectorAll('.tac .kn')].filter(e => e.offsetParent && e.getAttribute('aria-label') !== e.querySelector('.kn-l').textContent).length"); o['named right'] = n == 0; return res(o) if all(o.values()) else (False, f'{json.dumps(o)} height {h} repeat {r}')
+
+@test('SH65', 'A polygon keeps to whole sizes near a slanted direction; a drawn shape leaves no ring on its tile')
+def _(a):
+    make(a); pickt(a, 'poly'); a.click(4, 4); a.click(12, 4); q = a.at(17.1, 9.05); a.p.mouse.move(*q, steps=5); a.w(80); a.p.mouse.click(*q); a.w(200); a.click(4, 12); a.key('Enter'); a.w(200); typed(a, '3'); P = [q['p'] for q in one(a)['profile']['pts']]; o = {'whole sizes': all(v % 1 == 0 for p in P for v in p)}; pickt(a, 'rect'); a.click(20, 4); a.click(26, 8); o['no ring'] = a.ev("!document.activeElement?.closest?.('.tac [role=radio]')"); a.shot('SH65'); return res(o) if all(o.values()) else (False, f'{json.dumps(o)} {P}')
+
+@test('SH66', 'Drawings that ask for exact solids get them at once; edits in a hurry and an undo do not leave a rough solid behind')
+def _(a):
+    P = {'pts': [{'p': [12 * math.cos(i * math.pi / 4), 12 * math.sin(i * math.pi / 4)]} for i in range(8)], 'smooth': True}; pipe = lambda z: {'make': 'sweep', 'as': 'mass', 'profile': P, 'wave': {'n': 8, 'amp': 1.5}, 'path': {'smooth': True, 'pts': [{'p': [40, 60, z]}, {'p': [90, 80, z + 30]}, {'p': [160, 40, z + 60]}, {'p': [230, 60, z]}]}, 'repeat': {'n': 4, 'step': [0, 6, 0]}}
+    a.reset(ROOM); r = a.ev('''async (q) => { const S = await import('/src/solids.js'), px = () => { const c = __rg.printPlan().page, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 120) n++; return n; }; __rg.commit({ t: 'addShape', id: 'p', shape: q }); const a = px(), t = performance.now(); while (S.waitingFor() && performance.now() - t < 30000) await new Promise(r => setTimeout(r, 50)); await new Promise(r => setTimeout(r, 400)); return [a, px()]; }''', pipe(30)); o = {'printed at once as it is': r[0] == r[1]}
+    left = '''async () => { const S = await import('/src/solids.js'), C = await import('/src/carve.js'), t = performance.now(); let n = 1; while (n && performance.now() - t < 30000) { await new Promise(r => setTimeout(r, 200)); n = S.waitingFor() || C.shapesOf(__rg.state).bodies.filter(b => b.mesh.rough).length; } return n; }'''
+    a.ev("(L) => { for (const q of L) __rg.commit({ t: 'setShape', id: 'p', set: { path: q.path } }); __rg.undo(); return 0; }", [pipe(34), pipe(38)]); o['no rough one left'] = a.ev(left) == 0; return res(o) if all(o.values()) else (False, f'{o} {r}')
+
+@test('SH67', 'Hiding a solid leaves what is joined to it; without the solid engine a hole that cannot be made is said')
+def _(a):
+    sq = lambda x, y, w, h: {'pts': [{'p': q} for q in ([x, y], [x + w, y], [x + w, y + h], [x, y + h])]}; e = lambda i, p, **k: {'t': 'addShape', 'id': i, 'shape': {'make': 'extrude', 'as': 'mass', 'profile': p, 'h': 60, **k}}
+    a.reset(ROOM + [e('a', sq(20, 20, 40, 40)), e('b', sq(50, 50, 60, 60), join='a')]); a.ev("(__rg.commit({ t: 'setFlags', ids: ['a'], set: { hide: true } }), 0)"); a.w(200); B = a.ev(BODY.replace('.bodies', '.drawn')); o = {'the other is still there': len(B) == 1 and near(B[0]['vol'], 60 ** 3, .001)}
+    c = a.ctx; a.reset(ROOM); c.route('**/*.wasm', lambda r: r.abort()); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio', timeout=20000); a.w(600); r = a.ev("async (o) => { const S = await import('/src/csg.js'); if (S.READY) return 'the engine came all the same'; __rg.commit(o); const Q = (await import('/src/carve.js')).shapesOf(__rg.state); return Q.wrong.map(w => w.say); }", e('c', sq(100, -10, 40, 20), cut=True)); c.unroute('**/*.wasm'); a.errors.clear(); o['it says so'] = isinstance(r, list) and len(r) > 0 and len(r[0]) > 12; return res(o) if all(o.values()) else (False, f'{o} {r}')
+
+@test('SH68', 'Export IFC: a hole that takes all of the floor leaves no slab in the file and says so; a wall that rises into a gable is written as high as it is')
+def _(a):
+    sq = lambda x, y, w, h: {'pts': [{'p': q} for q in ([x, y], [x + w, y], [x + w, y + h], [x, y + h])]}; read = "import sys, json, ifcopenshell, ifcopenshell.geom as G; f = ifcopenshell.open(sys.argv[1]); s = G.settings(); s.set('use-world-coords', True); z = lambda e: max(G.create_shape(s, e).geometry.verts[2::3]); print(json.dumps([len(f.by_type('IfcSlab')), max([z(w) for w in f.by_type('IfcWall')] or [0])]))"
+    def out(n):
+        a.p.click('#sMore') if not a.p.is_visible('#mIfc') else None; a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(400); t = a.ev("document.querySelector('#ifcDlg').innerText")
+        with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+        f = SHOTS / f'{n}.ifc'; d.value.save_as(f); r = subprocess.run([os.path.expanduser('~/.venvs/stroom-ifc/bin/python'), '-c', read, str(f)], capture_output=True, text=True, timeout=120); assert r.returncode == 0, r.stderr[-200:]; return t, json.loads(r.stdout.splitlines()[-1])
+    a.reset(ROOM + [{'t': 'addShape', 'id': 'c', 'shape': {'make': 'extrude', 'as': 'mass', 'profile': sq(-20, -20, 400, 400), 'at': {'o': [0, 0, -20], 'u': [1, 0, 0], 'v': [0, 1, 0]}, 'h': 30, 'cut': True, 'only': ['slab']}}]); t, q = out('SH68a'); o = {'no slab, and it says so': q[0] == 0 and 'takes all of it away' in t}
+    a.reset(); a.key('x'); a.w(400); pickt(a, 'slope'); a.p.click('#shWalls'); a.w(300); a.click(0, 16); a.w(200); a.p.locator('.tac').get_by_role('radio', name='Upright').click(); a.w(400); t, r = out('SH68b'); o['the gable is in the file'] = near(r[1], (108 + 49.5) * .0254, .02); return res(o) if all(o.values()) else (False, f'{o} {q} {r} {t[:300]!r}')
+
+@test('SH69', 'After a wall is dragged no coloured band stays on the plan; the name of a room steps aside for a solid; over black walls the card can be read; a taller storey lifts its roof')
+def _(a):
+    e = {'t': 'addShape', 'id': 'a', 'shape': {'make': 'extrude', 'as': 'mass', 'profile': {'pts': [{'p': q} for q in ([90, 60], [150, 60], [150, 120], [90, 120])]}, 'h': 40}}; a.reset(ROOM + [e]); a.drag((20, 32), (20, 36)); a.w(700); green = a.ev("(() => { const c = document.querySelector('#plan'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > d[i] + 40 && d[i + 1] > d[i + 2] + 15) n++; return n; })()"); o = {'no band': a.ids() == ['s'] and green == 0}; a.shot('SH69')
+    L = a.ev('__rg.ui.names.list.map(q => [q.x, q.y])'); o['the name is beside the solid'] = len(L) == 1 and not (15 <= L[0][0] <= 25 and 10 <= L[0][1] <= 20)
+    k = [W('n', (0, 0), (12, 0)), W('e', (12, 0), (12, 10)), W('s', (12, 10), (0, 10)), W('w', (0, 10), (0, 0)), W('p', (0, 5), (12, 5)), W('q', (12, 0), (24, 0)), W('r', (24, 0), (24, 10)), W('t', (24, 10), (12, 10)), W('u', (12, 5), (24, 5))]; b = {**e, 'shape': {**e['shape'], 'profile': {'pts': [{'p': q} for q in ([40, 36], [64, 36], [64, 52], [40, 52])]}}}; a.reset([{**w, 'thick': 12} for w in k] + [b]); a.key('x'); a.w(400); a.click(8.6, 7.3); a.w(500); o['the card has paper behind it'] = a.ids() == ['a'] and a.ev("document.querySelector('.ctx').classList.contains('over')"); a.shot('SH69-card')
+    a.reset(); a.key('x'); a.w(300); pickt(a, 'slope'); a.p.click('#shWalls'); a.w(300); z = one(a)['at']['o'][2]; a.key('Escape'); a.key('Escape'); a.key('Escape'); a.p.click('#sLevel'); a.w(300); a.p.click('#mThisLevel'); a.w(400); f = a.p.locator('#lvH'); f.fill("12'"); f.press('Enter'); a.w(500); q = one(a)['at']['o'][2]; o['the roof rose with the storey'] = q == a.ev('__rg.state.clearH') and q > z; a.shot('SH69-level')
+    return res(o) if all(o.values()) else (False, f'{json.dumps(o)} {z} {q} {L}')
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

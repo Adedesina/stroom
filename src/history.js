@@ -1,5 +1,6 @@
 // Spatial Git: branches of ops. State at any step = replay. Editing the past forks.
 import { baseState, applyOp, rid } from './model.js';
+import { shapeSentences } from './shapes.js';
 
 // v2: projects on a real site. A v1 project (the made-up test shell) is left where it is in storage, untouched;
 // only its site lookup is carried over, so a site you found is not lost.
@@ -144,8 +145,8 @@ export async function swapIn(text, key) {
 export async function leaveSplit() { mine = null; return load(); }
 export function loadOldSite() { try { const t = localStorage.getItem(OLD); const p = t && JSON.parse(t); return p && p.compartments && p.compartments.site || null; } catch (e) { return null; } }
 
-// Diff two analyses as plain sentences.
-export function diffSentences(A, B) {
+// Diff two analyses as plain sentences. sa, sb: the two states, for what no analysis knows about (the shapes).
+export function diffSentences(A, B, sa = null, sb = null) {
   const out = [];
   if (A.header !== B.header) out.push(`Unit changes from ${A.header} to ${B.header}.`);
   const ra = new Map(A.rooms.map((r) => [r.name, r])), rb = new Map(B.rooms.map((r) => [r.name, r]));
@@ -161,5 +162,6 @@ export function diffSentences(A, B) {
   const ea = Math.round(A.metrics.efficiency * 100), eb = Math.round(B.metrics.efficiency * 100);
   if (ea !== eb) out.push(`Efficiency ${ea}% to ${eb}%.`);
   if (A.metrics.newRisers !== B.metrics.newRisers) out.push(`New plumbing risers ${A.metrics.newRisers} to ${B.metrics.newRisers}.`);
+  out.push(...shapeSentences(sa?.shapes, sb?.shapes));
   return out.length ? out : ['No difference in rooms, checks or metrics.'];
 }

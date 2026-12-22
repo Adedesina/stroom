@@ -1,5 +1,27 @@
 # Changelog
 
+## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
+- A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope it into a roof. Cut with it, join it, wave its edge, repeat it.
+- Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.
+
+Three people then tried it as newcomers. What they ran into, and how it is now:
+- A roof put "over the walls" sat a foot above them. It sits on them, and it goes along when a wall is moved or the storey is made higher, until you press "Let go of the walls".
+- A gable stood open. The wall under it now rises to the roof: in 3D, square on, and in the IFC file.
+- A solid that was moved, copied or deleted left its holes and joined pieces behind. They go with it. A hole made in a wall goes with the wall. A solid made higher takes the holes in its top along.
+- An outline you gave up on became a solid. It is now let go, and there is a Cancel button for tablets.
+- Pushing a side past the side across from it turned the solid inside out. It stops just short.
+- The arrow comes first when it is pressed, and there is only one: that of the shape on the card.
+- Drawing on a face works from its very edge and corner, and keeps to that edge.
+- "Follow an edge" follows a waving edge too.
+- From the Wall or Stairs tool, Shape opens its own tray. The Redo button works. Two fingers on the plan no longer leave a corner behind. The card is whole again after a look at the elevation.
+- Click a knob and type: the digits go to it. A short pull on a knob is a small change. The hints say what each way of making does.
+- A thin rail can be clicked from a few pixels away. A tall repeat stays in the picture, and the copy you are changing is marked. An outline that waits is always in view.
+- A wave can shift from copy to copy, and be deeper or smaller on every second one.
+- Lines: a square that becomes a circle keeps its corner lines whole, and two solids that stand in each other show where they meet.
+- Exact solids no longer stay rough after quick edits, and prints, pictures and IFC files are made from exact ones.
+- After a wall was dragged, a green band stayed on the plan. It shows only while the wall is in your hand. Room names step aside for solids, and the card can be read over black walls.
+- Still missing: a real column that carries weight. On a tablet up to 1100 pixels wide Stroom still says that it needs a computer.
+
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.
 - Large buildings open sooner in 3D. The building is there to look at first, then its floors are joined one by one in the background. On a 14-storey test tower it was 17.7 seconds before anything could be seen; now it is about 3.

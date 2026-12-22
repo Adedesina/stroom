@@ -12,6 +12,8 @@ import { shadowsOf, shadedBy } from './shade.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { liftDoor, holds } from './lifts.js';
+import { shapesOf } from './carve.js';
+import { shapeFoot } from './shapes.js';
 
 // ---------- doors ----------
 export function entryDoor(s) {
@@ -809,6 +811,8 @@ export function analyze(s, opts = {}) {
     const over = walls.map((w) => ({ w, q: overhangAt(w, opts.below) })).filter((o) => o.q);
     if (over.length) add({ key: `overhang:${over[0].w.id}`, level: 'soft', rule: 'overhang', n: over.length, msg: over.length > 1 ? `${over.length} walls stand past the level below: the slab cantilevers to carry them` : 'A wall stands past the level below: the slab cantilevers to carry it', at: { x: over[0].q[0], y: over[0].q[1] } });
   }
+  // a shape that cannot be made, or that nothing is left of (carve.js)
+  for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
   labelRooms(rooms, roomOf, occ, F);
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.

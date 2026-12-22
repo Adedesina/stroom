@@ -21,7 +21,7 @@ const RAD = Math.PI / 180, SINK = 0.02;      // SINK, inches: how far a body rea
 const inches = (m) => mapped(m, ([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]);
 
 // rings in the plan (cells), given a height: one closed mesh for each outline. smoothAt(p, turn): the outline runs on smoothly at this point
-function raised(rings, z0, z1, smoothAt) {
+export function raised(rings, z0, z1, smoothAt = () => false) {
   return shapesOf(rings.filter((r) => Math.abs(ringArea(r)) > 1e-4)).flatMap(({ outer, holes }) => {
     const m = plate(outer.map(inch), holes.map((h) => h.map(inch)), z0, z1); if (m.say) return [m];
     // its sides again: plate() goes by the angle alone, here it is known which points lie on a curved wall
@@ -72,7 +72,7 @@ function beside(P, r) {
   return ([x, y]) => (at.get(key(Math.floor(x / K), Math.floor(y / K))) || []).some((i) => { const a = P[i - 1], u = P[i][0] - a[0], v = P[i][1] - a[1], l2 = u * u + v * v, t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / l2)) : 0; return Math.hypot(a[0] + u * t - x, a[1] + v * t - y) < r; });
 }
 // which corners of an outline are only the flat pieces of a curved wall, and which are real
-function smoothOf(walls) {
+export function smoothOf(walls) {
   const G = walls.filter((g) => g.w), curved = G.filter((g) => isCurved(g.w)).map((g) => ({ P: centerline(g.w), t: g.t, g })); if (!curved.length) return () => false;
   // an end of a curved wall that another wall of the same thickness carries on in the same direction: no edge there. The true directions of the walls, not those of their flat pieces
   const ends = (g) => { const F = frame(g.w), a = F.at(0), b = F.at(F.L); return [[a.p, a.t], [b.p, [-b.t[0], -b.t[1]]]]; }, all = G.map((g) => ({ g, E: ends(g) }));
@@ -119,11 +119,17 @@ function sunk(b, g) {
 // but its outline may be seen against what is behind it (project)
 const seen = new WeakMap();
 export function edgesOf(m) {
-  if (seen.has(m)) return seen.get(m); const N = normals(m), at = new Map(), out = [];
+  if (seen.has(m)) return seen.get(m); const N = normals(m), at = new Map(), out = [], flat = [];
   m.t.forEach((T, f) => { for (let i = 0; i < 3; i++) { const a = T[i], b = T[(i + 1) % 3], k = a < b ? a * 1e7 + b : b * 1e7 + a, e = at.get(k); if (e) e.f.push(f); else at.set(k, { a, b, f: [f] }); } });
   const deg = (n, k) => Math.atan2(Math.hypot(n[1] * k[2] - n[2] * k[1], n[2] * k[0] - n[0] * k[2], n[0] * k[1] - n[1] * k[0]), n[0] * k[0] + n[1] * k[1] + n[2] * k[2]) / RAD;
-  for (const e of at.values()) for (let i = 1; i < e.f.length; i += 2) { const [f, g] = [e.f[i - 1], e.f[i]]; if (!N[f] || !N[g]) continue; const turn = deg(N[f], N[g]); if (turn < 0.02) continue; const len = Math.hypot(...[0, 1, 2].map((k) => m.v[e.a][k] - m.v[e.b][k])); if (len < 1e-4) continue; out.push({ a: e.a, b: e.b, f: [f, g], turn, cls: m.t[f].s === m.t[g].s ? 'curve' : turn < SHARP ? 'tangent' : 'sharp' }); }
-  const r = { N, list: out }; seen.set(m, r); return r;
+  for (const e of at.values()) for (let i = 1; i < e.f.length; i += 2) { const [f, g] = [e.f[i - 1], e.f[i]]; if (!N[f] || !N[g]) continue; const turn = deg(N[f], N[g]); if (turn < 0.02 && m.t[f].s === m.t[g].s) continue; const len = Math.hypot(...[0, 1, 2].map((k) => m.v[e.a][k] - m.v[e.b][k])); if (len < 1e-4) continue; (turn < 0.02 ? flat : out).push({ a: e.a, b: e.b, f: [f, g], turn, cls: m.t[f].s === m.t[g].s ? 'curve' : turn < SHARP ? 'tangent' : 'sharp' }); }
+  whole(m, out, flat); const r = { N, list: out }; seen.set(m, r); return r;
+}
+// An edge that flattens out on its way (a square that becomes a circle) turns less and less, not at all, and more again: between two pieces of it that are drawn, it is drawn too. flat: those that do not turn at all
+function whole(m, list, flat) {
+  const by = new Map(); for (const e of [...list, ...flat]) if (e.cls !== 'curve') { const [a, b] = e.f.map((f) => m.t[f].s), k = a < b ? `${a},${b}` : `${b},${a}`; if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
+  for (const L of by.values()) { if (!L.some((e) => e.cls === 'tangent') || L.filter((e) => e.cls === 'sharp').length < 2) continue; const at = new Map(); for (const e of L) for (const v of [e.a, e.b]) at.set(v, [...(at.get(v) || []), e]); const done = new Set();
+    for (const s of L) { if (s.cls !== 'tangent' || done.has(s)) continue; const run = [s], ends = new Set(); done.add(s); for (let i = 0; i < run.length; i++) for (const v of [run[i].a, run[i].b]) for (const q of at.get(v)) if (q.cls === 'sharp') ends.add(v); else if (!done.has(q)) { done.add(q); run.push(q); } if (ends.size > 1) for (const e of run) { e.cls = 'sharp'; if (e.turn < 0.02) list.push(e); } } }
 }
 // what 3D draws: [[p, q]...] in inches
 export const hardEdges = (m) => edgesOf(m).list.filter((e) => e.cls === 'sharp').map((e) => [m.v[e.a], m.v[e.b]]);
@@ -194,17 +200,21 @@ function straight(L) {
 
 // ---------- everything a drawing can show of one level ----------
 // parts for project(): walls (evaluated), glass, frames, furniture, stairs and slabs, base inches up
-export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true } = {}) {
-  const b = builtLevel(LA.geo, clearIn); if (!b || b.say.length) return null; const up = (m) => (base ? { v: m.v.map(([x, y, z]) => [x, y, z + base]), t: m.t } : m), out = b.list.map((p) => ({ mesh: up(p.mesh), mat: 'wall' }));
+// carve: what its shapes add and take away (carve.js, carving). slab: [[rings, z0, z1, 'slab' or 'roof'; nothing: another level's, which no cut of this one reaches]...]
+export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true, carve: K = null } = {}) {
+  const b = builtLevel(LA.geo, clearIn); if (!b || b.say.length) return null; const up = (m) => (base ? { v: m.v.map(([x, y, z]) => [x, y, z + base]), t: m.t } : m), out = b.list.map((p) => ({ mesh: up(K ? K.wall(p.mesh, p.ids) : p.mesh), mat: 'wall' })).filter((p) => p.mesh.t.length);
   const smooth = smoothOf([...LA.geo.walls.values()]), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
-  for (const p of fillOf(LA.geo, clearIn)) out.push({ ...p, mesh: up(p.mesh) });
+  for (const p of fillOf(LA.geo, clearIn)) { const m = K ? K.piece(p.mesh, p.id) : p.mesh; if (m.t.length) out.push({ ...p, mesh: up(m) }); }
   for (const st of LA.stairs || []) { for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
   if (furn) for (const p of LA.furn || []) { if (p.f?.hide) continue; const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
-  if (slab) for (const [rings, z0, z1] of slab) block(rings, z0, z1, 'slab');
+  if (slab) for (const [rings, z0, z1, what] of slab) { const cut = what && K && K.slab(rings, z0, z1, what); if (cut) for (const m of cut) out.push({ mesh: up(m), mat: 'slab' }); else block(rings, z0, z1, 'slab'); }
+  if (K) for (const q of K.bodies) out.push({ mesh: up(q.mesh), mat: q.look, id: q.id });
   return out;
 }
 // glass, frames and leaves, as meshes in inches
-export function fillOf(geo, clearIn) {
+const fills = new WeakMap();
+export function fillOf(geo, clearIn) { let by = fills.get(geo); if (!by) fills.set(geo, (by = new Map())); if (!by.has(clearIn)) by.set(clearIn, fillMade(geo, clearIn)); return by.get(clearIn); }
+function fillMade(geo, clearIn) {
   const out = [], smooth = smoothOf([...geo.walls.values()]); for (const p of wallPrisms(geo, false, clearIn)) {
     if (p.part !== 'glass' && p.part !== 'mull') continue; const mat = p.part === 'glass' ? 'glass' : 'frame';
     if (p.mesh) out.push({ mesh: mapped(p.mesh, ([x, y, z]) => [x * CELL_IN, y * CELL_IN, z * 12]), mat, id: p.id });
