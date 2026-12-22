@@ -7,6 +7,7 @@ import { wallRange } from './model.js';
 import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
+import { shadowsOf, shadedBy } from './shade.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, inPoly } from './stairs.js';
 import { liftDoor, holds } from './lifts.js';
@@ -625,13 +626,20 @@ export function analyze(s, opts = {}) {
     if (!visible(x, y, ex, ey)) return -1;
     return t * CELL_FT;
   };
-  // Is a point at height zFt in direct sun?
-  const sunny = (x, y, zFt, sun) => {
+  // the neighbours' shadows (opts.shade, shade.js) at one sun and one height, worked out once each; opts.baseFt: how high this floor stands
+  const nbr = opts.shade?.length ? opts.shade : null, nbAt = new Map(), nbBox = [ox, oy, ox + W, oy + H];
+  const inNbr = (x, y, zFt, sun) => {
+    const k = `${sun.dx},${sun.dy},${sun.tanAlt},${zFt}`; let S = nbAt.get(k);
+    if (!S) { if (nbAt.size > 600) nbAt.clear(); nbAt.set(k, (S = shadowsOf(nbr, sun, ((opts.baseFt || 0) + zFt) / CELL_FT, nbBox))); }
+    return S.length > 0 && !!shadedBy(S, x, y);
+  };
+  // Is a point at height zFt in direct sun? (withNbr false: as if the neighbours were not there)
+  const sunny = (x, y, zFt, sun, withNbr = true) => {
     if (!sun.up) return null;
-    if (open) { const d = toGlassOpen(x, y, zFt, sun); return d < 0 ? null : d; }
-    const d = toGlass(x, y, sun); if (d < 0) return null;
-    const z = zFt + d * sun.tanAlt;
-    return z >= sill && z <= head ? d : null;
+    let d;
+    if (open) { d = toGlassOpen(x, y, zFt, sun); if (d < 0) return null; }
+    else { d = toGlass(x, y, sun); if (d < 0) return null; const z = zFt + d * sun.tanAlt; if (z < sill || z > head) return null; }
+    return withNbr && nbr && inNbr(x, y, zFt, sun) ? null : d;
   };
   const faceSun = (face, sun) => {
     const d = sunny(face.x, face.y, eyeH, sun); if (d == null) return { lit: false, eyes: false };
@@ -789,7 +797,9 @@ export function analyze(s, opts = {}) {
     get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
     navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
-    sunOn: (sun) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment
+    sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },
+    // square feet in the sun, room by room (every stride-th square), with the neighbours and as if they were not there
+    sunRooms: (sun, stride = 1) => { const on = new Float64Array(rooms.length), bare = new Float64Array(rooms.length), a = stride * CELL_FT * CELL_FT; if (sun.up) for (let c = 0; c < N; c += stride) { const r = roomOf[c]; if (r < 0 || rooms[r].out) continue; const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy; if (sunny(x, y, 0, sun, false) == null) continue; bare[r] += a; if (!nbr || !inNbr(x, y, 0, sun)) on[r] += a; } return { on, bare }; },      // square feet of floor in the sun at any other moment
     through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
     metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },

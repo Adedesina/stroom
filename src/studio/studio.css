@@ -473,3 +473,17 @@ body.mist:has(#view3d:not([hidden])) #plan { visibility: hidden; }
 body.studio-on.mist .elev { mix-blend-mode: multiply; }
 body.studio-on.mist-white .elev { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 body.mist:has(#elev) #plan { visibility: hidden; }
+
+/* ---- the day, in 3D (sunday.js): reading cards under the drawing's name, the day strip in the 3D tray ---- */
+.studio .rd { width: 236px; padding: 12px 16px 11px; border-radius: 20px; display: grid; gap: 1px; }
+.studio .rd .rk { font-size: 12px; line-height: 16px; opacity: .82; display: flex; align-items: center; gap: 6px; }
+.studio .rd .rk > span { display: inline-flex; align-items: center; gap: 6px; } .studio .rd .ri { display: inline-flex; }
+.studio .rd .rv { font-size: 29px; line-height: 36px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.studio .rd .rv small { font-size: 15px; font-weight: 500; margin: 0 1px 0 2px; opacity: .82; letter-spacing: 0; }
+.studio .rd .rs { font-size: 11.5px; line-height: 15px; opacity: .82; }
+.studio .rd .rb { display: block; margin: 6px 0 4px; }
+.studio .tac-view .day-r { display: flex; align-items: center; gap: 16px; justify-content: center; padding-top: 9px; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.studio .tac-view .day-r .wds.three { grid-template-columns: repeat(3, auto); }
+.studio .tac-view .day-cv { cursor: ew-resize; touch-action: none; border-radius: 8px; }
+.studio .tac-view .day-cv:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 1100px) { .studio .tac-view .day-cv { width: 420px !important; } }

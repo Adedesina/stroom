@@ -6,7 +6,7 @@ import { analyze } from '../../src/analyze.js';
 let base = null, next = null, timer = 0, painter = null;
 const run = () => {
   timer = 0; const q = next; next = null; if (!q || !base) return; const t = performance.now();
-  try { const A = analyze({ ...base, walls: q.walls, doors: q.doors, furn: q.furn }, { sun: q.sun, upper: true }), ms = performance.now() - t, notes = A.checks.filter((c) => c.furn).map((c) => ({ furn: c.furn, msg: c.msg, level: c.level })); A.through = A.sunOn = A.navAt = null; A.checks = []; A.furn = []; painter.postMessage({ k: 'solved', rev: q.rev, A, walls: q.walls, doors: q.doors }); postMessage({ k: 'solved', rev: q.rev, ms, doors: A.doors, notes, rooms: A.rooms.map((r) => ({ name: r.name, tag: r.tag, area: r.area })) }); }
+  try { const A = analyze({ ...base, walls: q.walls, doors: q.doors, furn: q.furn }, { sun: q.sun, upper: true }), ms = performance.now() - t, notes = A.checks.filter((c) => c.furn).map((c) => ({ furn: c.furn, msg: c.msg, level: c.level })); A.through = A.sunOn = A.sunRooms = A.navAt = null; A.checks = []; A.furn = []; painter.postMessage({ k: 'solved', rev: q.rev, A, walls: q.walls, doors: q.doors }); postMessage({ k: 'solved', rev: q.rev, ms, doors: A.doors, notes, rooms: A.rooms.map((r) => ({ name: r.name, tag: r.tag, area: r.area })) }); }
   catch (e) { postMessage({ k: 'failed', rev: q.rev, why: String(e.message || e) }); }
 };
 onmessage = ({ data: m }) => { if (m.k === 'port') painter = m.port; else if (m.k === 'base') base = m.state; else if (m.k === 'solve') { next = m; if (!timer) timer = setTimeout(run, 0); } };

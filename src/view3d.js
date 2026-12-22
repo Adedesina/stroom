@@ -119,6 +119,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 8000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.minZoom = 0.4; controls.maxZoom = 8;
+  // true isometric: the eye always looks down at 35.26°, from one of the four corners. A drag turns it; let go and it settles on the
+  // nearest corner, so every space is drawn at the same three equal axes. Off (setIso(false)): free to turn and tilt
+  const ISO = Math.acos(1 / Math.sqrt(3)), QT = Math.PI / 2; let iso = true, aim = null, aimN = 0;
+  const lockIso = (on) => { controls.minPolarAngle = on ? ISO : 0; controls.maxPolarAngle = on ? ISO : Math.PI; };
+  const corner = (a) => Math.round((a - QT / 2) / QT) * QT + QT / 2;
+  lockIso(true);
+  controls.addEventListener('start', () => { aim = null; controls.enableDamping = true; });
+  let aimTo = 0; controls.addEventListener('end', () => { if (iso && !kept) { controls.enableDamping = false; aim = corner(controls.getAzimuthalAngle()); aimTo = performance.now() + 300; } });      // no coasting: it settles straight onto the corner
   let reach = 20;
   const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4c8, 1.2); scene.add(hemi);
   const key = new THREE.DirectionalLight(0xffffff, 2.6); key.castShadow = true; scene.add(key, key.target);
@@ -418,6 +426,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (loop.lastEx !== ex) { loop.lastEx = ex; fitFrustum(aspect); buildGuides(); }
     const kd = key.userData.dir || [0.6, 0.6, -0.5], t = controls.target;
     key.position.set(t.x + kd[0] * reach * 5, t.y + kd[1] * reach * 5, t.z + kd[2] * reach * 5); key.target.position.copy(t);
+    if (aim != null) {      // settling onto the corner
+      let d = aim - controls.getAzimuthalAngle(); d = Math.atan2(Math.sin(d), Math.cos(d));
+      const q = Math.abs(d) < 0.002 ? d : d * 0.22, v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
+      camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
+    }
     layout(); controls.update(); renderer.render(scene, camera); if (api.onframe) told(); requestAnimationFrame(loop);
   }
   const api = {
@@ -426,8 +439,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
     face(P, n, room, high = 0) {
-      if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; } return; }
-      if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom };
+      if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; lockIso(iso); } return; }
+      if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null;
       const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, Math.max(5, high / 2 - 2), (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
       const along = [(b[0] - a[0]) * FT / len, (b[1] - a[1]) * FT / len], v = new THREE.Vector3(n[0] + along[0] * 0.32, 0.42, n[1] + along[1] * 0.32).normalize();
       controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
@@ -439,6 +452,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     bump,
     setExploded(on) { exTarget = on ? 1 : 0; },
     exploded: () => exTarget === 1,
+    iso: () => iso,
+    eye: () => ({ az: (controls.getAzimuthalAngle() * 180) / Math.PI, tilt: 90 - (controls.getPolarAngle() * 180) / Math.PI }),      // which way the eye looks from, and how far down
+    setIso(on) { iso = !!on; if (kept) return; lockIso(iso); if (iso) { const v = camera.position.clone().sub(controls.target), d = v.length(), a = controls.getAzimuthalAngle(); camera.position.set(controls.target.x + d * Math.sin(ISO) * Math.sin(a), controls.target.y + d * Math.cos(ISO), controls.target.z + d * Math.sin(ISO) * Math.cos(a)); controls.enableDamping = false; aim = corner(a); aimTo = performance.now() + 300; } bump(); },
     // a presentable PNG at 3x, with a small title line; the viewport is restored afterwards
     exportPNG(title = 'Stroom · test shell') {
       const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio(), wasMoving = moving; moving = false; api.noAdapt = true;

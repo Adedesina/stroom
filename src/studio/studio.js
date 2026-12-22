@@ -4,6 +4,7 @@
 // It edits nothing itself. Everything it does goes through the planner (api, made at the end of app.js), so undo, versions, saving and the checks
 // are the same whoever asks. The planner tells it when to look again: places() before a drawing, painted() after it, sync() when something changed,
 // held() when something was picked, forked() when there are suggestions, opened() when an elevation opens or closes.
+import { SunDay, Readings } from './sunday.js';
 import { Names } from './names.js';
 import { setFine } from '../render.js';
 import { h, read, write, clamp } from './dom.js';
@@ -47,7 +48,7 @@ export class Studio {
     this.tip = studioTips(this.stage, sig.signal, () => this.standing(true)); this.facade = { inset: () => this.inset(), painted: (cv) => this.painted(cv), sync: () => this.tray?.sync(), take: (box) => this.take(box) };
     // the panels the planner fills (its site, levels, rooms, checks, suggestions and versions) are shown in the Studio's own glass
     this.store = h('div', { hidden: true }); this.all = h('div', { id: 'projAll', class: 'old' }); this.store.append(this.all); document.body.append(this.store); this.bodies = { ideas: document.getElementById('forks'), versions: document.getElementById('branches'), more: document.getElementById('sel') };
-    this.build(sig); this.gaps = new Gaps(this.stage, () => this.source(), () => [...this.glass.panels.keys()]); document.documentElement.classList.toggle('calm', !!(force.calm = read('force-calm', false))); force.solid = read('force-solid', false);
+    this.sunday = new SunDay(api); this.build(sig); this.reads = new Readings(this); this.gaps = new Gaps(this.stage, () => this.source(), () => [...this.glass.panels.keys()]); document.documentElement.classList.toggle('calm', !!(force.calm = read('force-calm', false))); force.solid = read('force-solid', false);
     addEventListener('keydown', (e) => this.key(e), { ...sig, capture: true }); addEventListener('pointerdown', (e) => { this.stage.classList.remove('tabbed'); if ((this.menuP || this.cmd) && !e.target.closest?.('.menu-p, .find-p, .views, .home')) { this.shutMenu(); this.shutFind(); } }, { ...sig, capture: true });
     this.plan.addEventListener('contextmenu', (e) => { e.preventDefault(); }, sig);
   }
@@ -95,7 +96,7 @@ export class Studio {
     this.count = S.problems().length; this.badgeN.hidden = !this.count; this.badgeN.textContent = this.count > 99 ? '99+' : this.count; this.at('check').setAttribute('aria-label', this.count ? `Check. ${this.count} to look at` : 'Check');
     // drawing with a tool that was chosen by its key opens its tray; a drawing tool put away closes it
     const t = S.ui.tool; if (LINES.has(t) && k !== 'wall') this.open('wall'); else if ((t === 'stair' || t === 'lift') && k !== 'stairs') this.open('stairs');
-    this.tray?.sync(); this.start(); this.turn(); if (this.menuK === 'level') this.levels(); this.stood();
+    this.tray?.sync(); this.reads?.sync(); this.start(); this.turn(); if (this.menuK === 'level') this.levels(); this.stood();
   }
   forked() { this.tray?.sync(); if (this.sheetK === 'ideas') this.stood(); }
   held() { if (!this.card) return; this.card.show(); this.tray?.sync(); this.start(); this.stood(); }
@@ -167,7 +168,7 @@ export class Studio {
     this.startP = this.panel('start-p', 'text', [h('h3', {}, 'Start on a real site'), h('p', { class: 'quiet' }, 'Type an address, a parcel ID or a point. Stroom finds the lot, the buildings round it and the streets.'), (this.lostP = h('p', { class: 'fault-t', hidden: true, role: 'alert' })), h('label', { class: 'search' }, h('span', { html: icon('search', { size: 20 }) }), i), h('div', { class: 'acts-r' }, h('button', { class: 'go', id: 'sSiteGo', onclick: go }, 'Find it'), h('button', { class: 'tx', id: 'sMap', onclick: () => S.openMap() }, 'Browse the map'))], { label: 'Start on a real site', glass: { frost: 5 } });
   }
   // ---- nothing but the drawing ----
-  alone(v) { if (v === !!this.solo) return; this.shutMenu(); this.shutFind(); this.shutTray(); this.shutShelf(); this.shutSheet(); this.solo = v; for (const p of [this.home, this.view, this.dock]) p.hidden = v; this.bead.hidden = !v; this.held(); this.glass.refresh(); if (v) this.say('Only the drawing. Press \\ for the tools'); else this.note.classList.remove('on'); }
+  alone(v) { if (v === !!this.solo) return; this.shutMenu(); this.shutFind(); this.shutTray(); this.shutShelf(); this.shutSheet(); this.solo = v; for (const p of [this.home, this.view, this.dock]) p.hidden = v; this.reads?.sync(); this.bead.hidden = !v; this.held(); this.glass.refresh(); if (v) this.say('Only the drawing. Press \\ for the tools'); else this.note.classList.remove('on'); }
   // ---- keys: the Studio's own first; every other key is the planner's, as it was ----
   key(e) {
     if (e.key === 'Tab') this.stage.classList.add('tabbed'); if (document.getElementById('ifcDlg') || document.querySelector('.lotmap')) return; const t = e.target, typing = t?.matches?.('input:not([type=range]):not([type=checkbox]), select, textarea'), S = this.api, k = e.key, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
@@ -180,7 +181,7 @@ export class Studio {
   line(t) { if (this.mode === 'elev') this.api.elev.close(); if (this.mode === 'axon') this.api.toggle3D(); this.shutShelf(); if (this.trayK !== 'wall') this.open('wall'); this.api.setTool(t); this.sync(); }
   climb(t) { if (this.mode === 'elev') this.api.elev.close(); if (this.mode === 'axon') this.api.toggle3D(); this.shutShelf(); if (this.trayK !== 'stairs') this.open('stairs'); this.api.setTool(t); this.sync(); }
   // ---- where the panels stand ----
-  standing(all = false) { return [this.home, this.view, this.dock, this.trayP, this.libP, this.cmd, this.menuP, this.sheetP, this.startP, ...(all ? [this.ctx] : [])].filter((p) => p && !p.hidden).map((p) => this.rect(p)); }
+  standing(all = false) { return [this.home, this.view, this.dock, this.trayP, this.libP, this.cmd, this.menuP, this.sheetP, this.startP, ...(this.reads?.els || []), ...(all ? [this.ctx] : [])].filter((p) => p && !p.hidden).map((p) => this.rect(p)); }
   stood() { if (!this.ctx || !this.card) return; this.stand(); this.taken = this.standing(); this.cw = this.ctx.offsetWidth; this.ch = this.ctx.offsetHeight; this.follow(); this.glass.fresh = true; this.glass.touch(); }
   // the card stands beside what is picked (seat.js): never on it, never on another panel, and where it hides the least of the drawing. It stays put
   // while the view moves, and is out of sight while the hand moves the thing

@@ -1,7 +1,9 @@
 // trays.js: what opens above a tool. Every tray is built the same way, so one learnt is all learnt: what it is on the left, what turns in the
 // middle, what it does to the building on the right, and one line underneath that says what to do, or what is wrong.
 // While a knob turns, the edit is only tried on the plan. It is kept when the knob is let go, as one step that can be undone.
-import { h, roving, clamp } from './dom.js';
+import { h, roving, clamp, read, write } from './dom.js';
+import { Strip } from './sunday.js';
+const S3 = (S) => S.v3d?.setIso(read('iso', true));      // the 3D view starts as it was left: isometric unless turned off
 import { icon } from './icons.js';
 import { Knob, Fader } from './knob.js';
 import { tick } from './sound.js';
@@ -221,10 +223,15 @@ export class CheckTray extends Tray {
 // ---- 3D ----
 export class ViewTray extends Tray {
   constructor(s) {
-    super(s, '3D'); const S = this.S, u = S.ui, sw = (k, t, ic, f, tip) => this.tile(k, t, icon(ic, { size: 25 }), f, { role: 'switch', tip }); this.B = [sw('whole', 'Whole building', 'whole', () => S.see3('whole'), 'Every level and the roof, or this level only'), sw('cut', 'Cut open', 'cut', () => S.see3('cut'), 'Walls cut 4 ft up, so that you look in'), sw('apart', 'Pull apart', 'apart', () => S.see3('apart'), 'The levels lifted off one another')];
+    super(s, '3D'); const S = this.S, u = S.ui, sw = (k, t, ic, f, tip) => this.tile(k, t, icon(ic, { size: 25 }), f, { role: 'switch', tip }); this.B = [sw('whole', 'Whole building', 'whole', () => S.see3('whole'), 'Every level and the roof, or this level only'), sw('cut', 'Cut open', 'cut', () => S.see3('cut'), 'Walls cut 4 ft up, so that you look in'), sw('apart', 'Pull apart', 'apart', () => S.see3('apart'), 'The levels lifted off one another'),
+      sw('iso', 'Isometric', 'axon', () => { const on = !(S.v3d?.iso() ?? true); write('iso', on); S.v3d?.setIso(on); this.sync(); }, 'Always seen from a corner at the same angle, so every space is drawn alike. Off: turn and tilt freely'),
+      sw('reads', 'Readings', 'cards', () => { write('readings', !read('readings', true)); s.reads?.sync(); this.sync(); }, 'The sun, the lot and the neighbours, on cards')];
+    this.strip = new Strip(this); this.el.insertBefore(this.strip.el, this.foot);
     this.st = this.words('Style', STYLE_ORDER.map((k) => [k, { blueprint: 'Blueprint', graphite: 'Graphite', collage: 'Collage' }[k] || STYLES[k].label.split(' ')[0], (v) => S.applyStyle({ style: v }), STYLES[k].label]), 'three'); this.row.append(h('div', { class: 'tls' }, ...this.B), this.rule(), h('div', { class: 'col' }, h('span', { class: 'kn-l' }, 'Drawn as'), this.st), this.rule(), this.grid([this.btn('style', 'Ink, paper, detail and hatch', () => s.sheet('style'), '', { id: 'sStyle' }), this.btn('picture', 'Save a picture', () => S.shot(), '', { id: 'sShot' })], 'one')); void u;
   }
-  sync() { const S = this.S, u = S.ui, on = { whole: u.whole, cut: u.cut, apart: S.v3d?.exploded() }; for (const b of this.B) b.setAttribute('aria-checked', `${!!on[b.dataset.k]}`); this.st.pick(S.styleKey()); this.tell('Drag to turn it, scroll to come closer. Everything you change on the plan shows here'); }
+  start() { this.strip.start(); S3(this.S); }
+  shut() { this.strip.close(); }
+  sync() { const S = this.S, u = S.ui, on = { whole: u.whole, cut: u.cut, apart: S.v3d?.exploded(), iso: S.v3d?.iso() ?? read('iso', true), reads: read('readings', true) }; for (const b of this.B) b.setAttribute('aria-checked', `${!!on[b.dataset.k]}`); this.st.pick(S.styleKey()); this.strip.draw(); }
 }
 // ---- the steps so far ----
 export class HistoryTray extends Tray {

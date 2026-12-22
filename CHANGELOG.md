@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · the day, in 3D
+- 3D is now always true isometric: seen from a corner, looking down at 35.26°, so every space is drawn at three equal axes. Drag to turn it; let go and it settles on the nearest corner. "Isometric" in the 3D tray turns this off, to turn and tilt freely.
+- Four reading cards stand under the drawing's name in 3D: the sun now (time, height, direction), the sun inside all day (with the room that gets the most, what the neighbours take away, and a bar for the 21st of every month), how much of the lot the building covers, and the neighbours (how many, the tallest, and how many shade the lot at noon). "Readings" in the 3D tray hides them.
+- The 3D tray has the day strip: the sun's height through the chosen day, from sunrise to sunset, and under it when the sun gets in (solid) or would, but a neighbour is in the way (hatched). Drag along it, or press play, and the sun and the shadows in 3D move. The day is 21 Dec, 20 Mar or 21 Jun.
+- The sun check now counts the real buildings around the lot. A floor in a neighbour's shadow is no longer counted as sunny, in 3D, in the Light tray, on the plan and in the wake-up check. On the test house on 1546 N Honore St, Chicago, the neighbours take 3 h 30 m of the sun on 21 December, 2 h on 20 March and 45 min on 21 June.
+- Every number on the cards and the strip is worked out from the drawing, the sun at the site and the buildings around it. None is a sample.
+
 ## Not released yet · the mist
 - A new look, under ··· → Look. "Clear" is the drawing on paper under clear glass, as before, and stays the default. "Mist" lays the drawing on a soft blue-grey field with frosted panels over it, in three inks: a white drawing with white on the panels, a white drawing with black on the panels, or a black drawing with black on the panels. The choice is kept for next time.
 - On the mist the plan, 3D and the elevation are the same drawings as before, laid onto the field by the browser, so nothing is redrawn and it costs nothing while you work. Problems stay red and sunlight stays warm.
