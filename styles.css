@@ -354,6 +354,7 @@ body.sheet .sty { right: 14px; bottom: 76px; }
 .ev-main { position: relative; flex: 1; min-height: 120px; overflow: hidden; } .ev-main canvas { position: absolute; inset: 0; touch-action: none; } #evIn { position: absolute; width: 100px; text-align: center; }
 .elev input[type=text], .elev select { height: 26px; border: 1px solid var(--faint); border-radius: 7px; background: #fff; font: 12px var(--sans); padding: 0 6px; }
 .ev-p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 16px; border-top: 1px solid var(--line); min-height: 41px; } .ev-p b { font-weight: 500; } .ev-p label { display: flex; align-items: center; gap: 5px; color: #4a4b46; font-size: 12px; } .ev-p input[type=text] { width: 76px; }
+.ev-p[hidden] { display: none; } .ev-sep { width: 1px; height: 20px; background: var(--line); }
 .ev-o { border-top: 1px solid var(--line); padding: 6px 16px 10px; min-height: 108px; }
 body.elev-on:has(#view3d:not([hidden])) #plan { visibility: hidden; }
 body.elev-on #view3d { bottom: calc(54vh + 14px); }

@@ -1,0 +1,391 @@
+02 hotel-piers 7 values differ
+     /ifc_window/before-L1 IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its  -> IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its 
+     /ifc_window/undone-L1 IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its  -> IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its 
+     /number_put_back_is_before/0/rows True -> False
+     /number_put_back_is_before/0/wins True -> False
+     /number_put_back_is_before/0/cut True -> False
+     /number_put_back_is_before/1/cut True -> False
+     /number_put_back_is_before/1/from True -> False
+02 hotel-nopiers 9 values differ
+     /ifc_window/before-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its 
+     /ifc_window/after-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its 
+     /ifc_window/undone-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its 
+     /ifc_window/reopened-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its  -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+16 windowsin a hole in its 
+     /number_put_back_is_before/0/rows True -> False
+     /number_put_back_is_before/0/wins True -> False
+     /number_put_back_is_before/0/cut True -> False
+     /number_put_back_is_before/1/cut True -> False
+     /number_put_back_is_before/1/from True -> False
+03 hotel-piers 5 values differ
+     /1 point, Esc, pointer still/ms 2218 -> 1963
+     /2 wheel, then nothing/ms 3041 -> 3272
+     /3 wheel, Esc, pointer still/ms 2191 -> 1572
+     /4 rapid wheel/ms 3803 -> 2646
+     /5 wheel, Enter/ms 2485 -> 1825
+04 hotel-piers same as before
+04 hotel-nopiers same as before
+05 hotel-piers same as before
+05 hotel-nopiers same as before
+02 e-rooms 9 values differ
+     /ifc_window/before-L1 IN THE FILE
+7 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+7 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l
+     /ifc_window/undone-L1 IN THE FILE
+7 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+7 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l
+     /after/0/rows/r6c27ua/names - -> {'5': 'nb0eccy'}
+     /after/0/rows/r6c27ua/nums - -> [0, 1, 2, 3, 5]
+     /after/0/wins/r6c27ua-4 {'id': 'r6c27ua-4', 'wall': 'front', 's': 134.533334, 'width': 20, 'row': 'r6c27ua', 'i': 4, 'sill': 0, 'head' -> -
+     /after/0/wins/nb0eccy - -> {'id': 'nb0eccy', 'wall': 'front', 's': 134.533334, 'width': 20, 'row': 'r6c27ua', 'i': 5, 'sill': 0, 'head': 
+     /after/0/cut/r6c27ua-4 True -> -
+     /after/0/cut/nb0eccy - -> True
+     /number_put_back_is_before/0/rows True -> False
+02 e-clear 11 values differ
+     /ifc_window/before-L1 IN THE FILE
+4 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+4 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l
+     /ifc_window/after-L1 IN THE FILE
+4 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+4 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this l
+     /ifc_window/undone-L1 IN THE FILE
+4 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+4 solid wallsthickness, height and line
+4 windowsin a hole in its wall
+1 floor slabthe slab this l
+     /ifc_window/reopened-L1 IN THE FILE
+4 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+4 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this l
+     /after/0/rows/rpx32f8/names - -> {'5': 'n0aadu9'}
+     /after/0/rows/rpx32f8/nums - -> [0, 1, 2, 3, 5]
+     /after/0/wins/rpx32f8-4 {'id': 'rpx32f8-4', 'wall': 'front', 's': 134.533334, 'width': 20, 'row': 'rpx32f8', 'i': 4, 'sill': 0, 'head' -> -
+     /after/0/wins/n0aadu9 - -> {'id': 'n0aadu9', 'wall': 'front', 's': 134.533334, 'width': 20, 'row': 'rpx32f8', 'i': 5, 'sill': 0, 'head': 
+     /after/0/cut/rpx32f8-4 True -> -
+     /after/0/cut/n0aadu9 - -> True
+     /number_put_back_is_before/0/rows True -> False
+02 e-partial 2 values differ
+     /ifc_window/before-L1 IN THE FILE
+7 solid wallsthickness, height and line
+2 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+7 solid wallsthickness, height and line
+2 windowsin a hole in its wall
+1 floor slabthe slab this l
+     /ifc_window/undone-L1 IN THE FILE
+7 solid wallsthickness, height and line
+2 windowsin a hole in its wall
+1 floor slabthe slab this l -> IN THE FILE
+7 solid wallsthickness, height and line
+2 windowsin a hole in its wall
+1 floor slabthe slab this l
+02 e-second 9 values differ
+     /ifc_window/before-L1 IN THE FILE
+7 solid wallsthickness, height and line
+1 doorin a hole in its wall
+4 windowsin a hole in its wall -> IN THE FILE
+7 solid wallsthickness, height and line
+1 doorin a hole in its wall
+4 windowsin a hole in its wall
+     /ifc_window/undone-L1 IN THE FILE
+7 solid wallsthickness, height and line
+1 doorin a hole in its wall
+4 windowsin a hole in its wall -> IN THE FILE
+7 solid wallsthickness, height and line
+1 doorin a hole in its wall
+4 windowsin a hole in its wall
+     /after/0/rows/rsmxrkx/names - -> {'5': 'nas4rjm'}
+     /after/0/rows/rsmxrkx/nums - -> [0, 1, 2, 3, 5]
+     /after/0/wins/rsmxrkx-4 {'id': 'rsmxrkx-4', 'wall': 'front', 's': 134.533334, 'width': 20, 'row': 'rsmxrkx', 'i': 4, 'sill': 0, 'head' -> -
+     /after/0/wins/nas4rjm - -> {'id': 'nas4rjm', 'wall': 'front', 's': 134.533334, 'width': 20, 'row': 'rsmxrkx', 'i': 5, 'sill': 0, 'head': 
+     /after/0/cut/rsmxrkx-4 True -> -
+     /after/0/cut/nas4rjm - -> True
+     /number_put_back_is_before/0/rows True -> False
+03 rooms 8 values differ
+     /1 point, Esc, pointer still/ms 1820 -> 1812
+     /2 wheel, then nothing/ms 1593 -> 1610
+     /3 wheel, Esc, pointer still/ms 1530 -> 1513
+     /4 rapid wheel/ms 2169 -> 2178
+     /5 wheel, Enter/ms 1525 -> 1537
+     /click and wheel+Enter give the same/rows True -> False
+     /click and wheel+Enter give the same/wins True -> False
+     /click and wheel+Enter give the same/cut True -> False
+03 clear 8 values differ
+     /1 point, Esc, pointer still/ms 1815 -> 1814
+     /2 wheel, then nothing/ms 1591 -> 1599
+     /3 wheel, Esc, pointer still/ms 1511 -> 1518
+     /4 rapid wheel/ms 2249 -> 2172
+     /5 wheel, Enter/ms 1648 -> 1567
+     /click and wheel+Enter give the same/rows True -> False
+     /click and wheel+Enter give the same/wins True -> False
+     /click and wheel+Enter give the same/cut True -> False
+04 rooms 6 values differ
+     /2 pointing (preview)/renderer says/4/0 rzpmmo7-4 -> ng6cg0r
+     /4 kept/renderer says/4/0 rzpmmo7-4 -> nlge861
+     /5 later edit: width 6'/renderer says/4/0 rzpmmo7-4 -> nlge861
+     /6 undo the later edit/renderer says/4/0 rzpmmo7-4 -> nlge861
+     /8 redo/renderer says/4/0 rzpmmo7-4 -> nlge861
+     /9 reopened/renderer says/4/0 rzpmmo7-4 -> nlge861
+04 clear 6 values differ
+     /2 pointing (preview)/renderer says/4/0 rfznwyg-4 -> nhfsy2i
+     /4 kept/renderer says/4/0 rfznwyg-4 -> nls3jqg
+     /5 later edit: width 6'/renderer says/4/0 rfznwyg-4 -> nls3jqg
+     /6 undo the later edit/renderer says/4/0 rfznwyg-4 -> nls3jqg
+     /8 redo/renderer says/4/0 rfznwyg-4 -> nls3jqg
+     /9 reopened/renderer says/4/0 rfznwyg-4 -> nls3jqg
+05 rooms 8 values differ
+     /4 count set/openings/2/0 nom1eao -> nq1ne7h
+     /targets_in/nom1eao 410.0 -> -
+     /targets_in/nq1ne7h - -> 410.0
+     /moves/1/id nom1eao -> nq1ne7h
+     /moves/1/selected nom1eao -> nq1ne7h
+     /5 after/openings/2/0 nom1eao -> nq1ne7h
+     /7 redo all/openings/2/0 nom1eao -> nq1ne7h
+     /8 reopened/openings/2/0 nom1eao -> nq1ne7h
+05 touch same as before
+216 s
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+outside requests stopped: none
+== seven nopiers-9.b7.json 2 values differ
+     /ifc_window/before-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo
+     /ifc_window/after-L1 IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+17 windowsin a hole in its wall
+1 flo -> IN THE FILE
+31 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+17 windowsin a hole in its wall
+1 flo
+== seven piers-8.b7.json 1 values differ
+     /ifc_window/before-L1 IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo -> IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo
+== seven piers-on.b7.json 2 values differ
+     /ifc_window/before-L1 IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+19 windowsin a hole in its wall
+1 flo -> IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+19 windowsin a hole in its wall
+1 flo
+     /ifc_window/after-L1 IN THE FILE
+50 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+18 windowsin a hole in its wall
+1 flo -> IN THE FILE
+50 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+18 windowsin a hole in its wall
+1 flo
+== seven snug-on.b7.json 1 values differ
+     /ifc_window/before-L1 IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+== seven uneven-off.b7.json 2 values differ
+     /ifc_window/before-L1 IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+     /ifc_window/after-L1 IN THE FILE
+9 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+9 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+== seven uneven-on.b7.json 3 values differ
+     /after/openings/4/id rluwpb2-6 -> n7jtsvu
+     /ifc_window/before-L1 IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+     /ifc_window/after-L1 IN THE FILE
+9 solid wallsthickness, height and line
+6 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+9 solid wallsthickness, height and line
+6 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+== seven uneven-touch.b7.json 2 values differ
+     /ifc_window/before-L1 IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+     /ifc_window/after-L1 IN THE FILE
+9 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+9 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+== n offset-miss.b8.json 2 values differ
+     /ifc_window/after-L1 IN THE FILE
+8 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+8 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+     /ifc_window/before-L1 IN THE FILE
+7 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+7 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+== n offset-touch-keep.b8.json 3 values differ
+     /after/openings/4/mid_in 501.812 -> 501.813
+     /ifc_window/after-L1 IN THE FILE
+8 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+8 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+     /ifc_window/before-L1 IN THE FILE
+7 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+7 solid wallsthickness, height and line
+8 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+== n piers-8-keep.b8.json 2 values differ
+     /ifc_window/after-L1 IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+12 windowsin a hole in its wall
+1 flo -> IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+12 windowsin a hole in its wall
+1 flo
+     /ifc_window/before-L1 IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo -> IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo
+== n piers-8-move.b8.json 1 values differ
+     /ifc_window/before-L1 IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo -> IN THE FILE
+49 solid wallsthickness, height and line
+12 doorsin a hole in its wall
+20 windowsin a hole in its wall
+1 flo
+== n uneven-touch-keep.b8.json 2 values differ
+     /ifc_window/after-L1 IN THE FILE
+9 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+9 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand
+     /ifc_window/before-L1 IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand -> IN THE FILE
+8 solid wallsthickness, height and line
+5 windowsin a hole in its wall
+1 floor slabthe slab this level stand

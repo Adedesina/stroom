@@ -19,10 +19,16 @@ export function inLine(a, b) {
 }
 // What comes up through the walls of level i from the levels below it: ordinary openings, each with from = { level, name, id }.
 // levels: [{ id, name, elev, state }], elev in inches
+// Its glass depth, frame and other outlines go up with it where the wall above stands exactly over this one: the same way round, as thick, face over face.
+// Elsewhere it is cut plain there. base: the whole opening, measured on the wall above from the floor it starts on
+function above(o, a, b, on, dz) {
+  if (!(o.outs?.length || o.deep != null || o.frame) || on.flip || Math.abs(wallT(a) - wallT(b)) > 1e-6) return {}; const A = frame(a), B = frame(b), p = A.at((on.a + on.b) / 2).p; if (B.off(p) > 0.02) return {};
+  return { base: { ...o, s: on.s(o.s), lift: dz } };
+}
 export function comingUp(levels, i) {
   const me = levels[i], out = [];
   for (let j = 0; j < i; j++) {
-    const below = levels[j], dz = me.elev - below.elev, tall = Object.values(below.state.wins || {}).filter((o) => o.head > dz + EPS); if (!tall.length) continue;
+    const below = levels[j], dz = me.elev - below.elev, tall = Object.values(below.state.wins || {}).filter((o) => o.fill !== 'solid' && o.head > dz + EPS); if (!tall.length) continue;
     const lines = new Map();
     for (const o of tall) {
       const host = below.state.walls[o.wall]; if (!host || host.kind) continue;
@@ -35,7 +41,7 @@ export function comingUp(levels, i) {
         const zs = facets(v, 0.01).map((p) => p[1]), sill = Math.max(0, Math.min(...zs)), head = Math.max(...zs); if (head - sill < EPS) continue;
         // two walls drawn in one place are both cut, but the glass is there once
         const twice = glass.some(([p, q]) => p < b - EPS && q > a + EPS); glass.push([a, b]);
-        out.push({ id: `up:${o.id}:${w.id}`, wall: w.id, s: on.s(on.flip ? b : a), width: b - a, sill, head, glaze: o.glaze, ...(shaped(o) ? { shape: { k: 'cut', v } } : {}), ...(o.fill === 'none' || twice ? { fill: 'none' } : {}), from: { level: below.id, name: below.name, id: o.id } });
+        out.push({ id: `up:${o.id}:${w.id}`, wall: w.id, s: on.s(on.flip ? b : a), width: b - a, sill, head, glaze: o.glaze, ...(shaped(o) ? { shape: { k: 'cut', v } } : {}), ...(o.fill === 'none' || twice ? { fill: 'none' } : {}), ...above(o, host, w, on, dz), from: { level: below.id, name: below.name, id: o.id } });
       }
     }
   }
@@ -65,7 +71,7 @@ export function storeys(levels, j, wall) {
     const host = on.filter((x) => !on.some((y) => y !== x && y.on.a <= x.on.a + EPS && y.on.b >= x.on.b - EPS && (y.on.b - y.on.a > x.on.b - x.on.a + EPS || y.w.id < x.w.id))), self = new Set(host.map((x) => x.w.id));
     for (const { w, on: q } of on) {
       const F = frame(w), back = (s) => H.along(F.at(s).p);
-      for (const o of [...Object.values(l.state.wins || {}), ...Object.values(l.state.doors || {}).map((d) => ({ ...d, door: true, sill: 0, head: 80 }))]) if (o.wall === w.id && o.s != null) { const e = [back(Math.max(0, o.s)), back(Math.min(F.L, o.s + o.width))]; opens.push({ ...o, s: Math.min(...e), width: Math.abs(e[1] - e[0]), sill: (o.sill ?? 30) + z0, head: (o.head ?? 84) + z0, name: l.name }); }
+      for (const o of [...Object.values(l.state.wins || {}).filter((o) => o.fill !== 'solid'), ...Object.values(l.state.doors || {}).map((d) => ({ ...d, door: true, sill: 0, head: 80 }))]) if (o.wall === w.id && o.s != null) { const e = [back(Math.max(0, o.s)), back(Math.min(F.L, o.s + o.width))]; opens.push({ ...o, s: Math.min(...e), width: Math.abs(e[1] - e[0]), sill: (o.sill ?? 30) + z0, head: (o.head ?? 84) + z0, name: l.name }); }
       for (const o of Object.values(l.state.walls)) if (o.id !== w.id && !o.kind) { const P = centerline(o); for (const p of [P[0], P[P.length - 1]]) { const u = F.along(p); if (F.off(p) < wallT(w) / 2 + EPS && u > 0.5 && u < F.L - 0.5 && !inLine(w, o)) { const c = back(u); tees.push([c - wallT(o) / 2, c + wallT(o) / 2]); } } }
       if (self.has(w.id)) for (const [a, b, , id] of standing(l.state, w.id)) if (!self.has(id)) { const m = F.at((a + b) / 2), c = H.along(m.p), h = (b - a) / 2; solid.push([c - h, c + h, id]); }
     }

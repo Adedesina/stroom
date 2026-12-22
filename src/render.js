@@ -1,8 +1,10 @@
+import { runPoint } from './stairs.js';
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
 import { drawSite, drawAttribution, plainText } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
+import { project } from './built.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
@@ -112,6 +114,9 @@ export function draw(cv, view, s, A, ui) {
     for (const st of steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); poly(g, st.poly, X, Y); g.stroke(); }
     for (const ld of lands) { g.setLineDash(up && ld.top > CUT ? [3, 3] : []); poly(g, ld.poly, X, Y); g.stroke(); }
     g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.6; if (!open) { poly(g, pl.outline, X, Y); g.stroke(); }
+    if (!ghost && up && pl.frames && isSel(pl.id)) { g.setLineDash([]); g.lineWidth = 1.4; g.strokeStyle = HALO; g.fillStyle = '#fff'; for (const f of pl.frames) for (const at of f.k ? [f.s, f.e] : [f.e]) { g.beginPath(); g.arc(X(at[0]), Y(at[1]), 5, 0, 7); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const f of pl.frames) if (f.L > 0) { const m = runPoint(f, f.L / 2), x = X(m[0]), y = Y(m[1]); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 6, y); g.lineTo(x, y + 6); g.lineTo(x - 6, y); g.closePath(); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const l of pl.landings) if (l.grip) { const [x, y] = [X(l.grip[0]), Y(l.grip[1])]; g.beginPath(); g.rect(x - 4.5, y - 4.5, 9, 9); g.fill(); g.strokeStyle = INK; g.stroke(); } }
+    // railings (a stair drawn run by run): a thin double line just inside each side it has one on
+    for (const r of up ? pl.rails || [] : []) { g.setLineDash([]); g.lineWidth = 0.7; g.strokeStyle = INK; stairPath(r.pts); g.stroke(); }
     if (cutStep) {   // the break line, slanted across the stair where the cut plane meets it
       const [a, b, c, d] = cutStep.poly, m1 = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2], k = 0.35;
       const p0 = [d[0] + (a[0] - d[0]) * -0.05, d[1] + (a[1] - d[1]) * -0.05], p1 = [b[0] + (c[0] - b[0]) * k + (b[0] - a[0]) * 0.6, b[1] + (c[1] - b[1]) * k + (b[1] - a[1]) * 0.6];
@@ -129,6 +134,7 @@ export function draw(cv, view, s, A, ui) {
   for (const pl of ui.stairsDown || []) drawStair(pl, false);
   for (const pl of A.stairs || []) drawStair(pl, true);
   if (ui.stairGhost) drawStair(ui.stairGhost, true, true);
+  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16, 11, INK, 600);
 
   // daylight lens
   if (!SH && ui.lens.daylight) {
@@ -228,12 +234,15 @@ export function draw(cv, view, s, A, ui) {
   const selG = !many && ui.sel && geo.walls.get(ui.sel);
   for (const wg of geo.walls.values()) if (isSel(wg.id)) { ringPath(wg.rings.length ? wg.rings : []); g.strokeStyle = HALO; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; if (!wg.rings.length || s.walls[wg.id]?.kind) { g.lineCap = 'round'; g.beginPath(); wg.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; } }
   g.fillStyle = INK; ringPath(geo.plan); g.fill('evenodd');
+  // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
+  for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = INK; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
   // windows: two glazing lines along each pane (following a curved wall, or straight panes)
   for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
-    g.strokeStyle = INK; g.lineWidth = 1; const k = wg.t * 0.22;
+    g.strokeStyle = INK; g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
     for (const pn of o.panes) for (const side of [-1, 1]) { g.beginPath(); offsetLine(pn, k * side).forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
-    if (o.panes.length > 1) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], was = o.panes[i - 1], d = norm2(o.panes[i][1], was[was.length - 2]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
+    if (o.bars) { g.fillStyle = INK; for (const r of o.bars) { ringPath([r]); g.fill(); } }
+    if (o.panes.length > 1 && !o.form) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], was = o.panes[i - 1], d = norm2(o.panes[i][1], was[was.length - 2]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
   }
   for (const wn of A.wins || []) if (!wn.valid) { g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
   // curtain walls: a mullion square across the wall at every division; glass partitions: a thin frame line at each end
@@ -436,7 +445,8 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // section A-A: cut at a line across the plan, drawn above the plan on the same scale (poché where cut, depth-faded beyond)
-  if (SH && ui.section) drawSection(g, A, ui.look, X, Y, S, (ui.secPct / 100) * A.H + (A.oy || 0), W);
+  const model = SH && ui.section ? ui.model?.(A) : null;
+  if (model) drawView(g, A, ui.look, X, Y, S, ui, model, W, H); else if (SH && ui.section) drawSection(g, A, ui.look, X, Y, S, (ui.secPct / 100) * A.H + (A.oy || 0), W, s.clearH ?? null);
 
   // drawing preview
   if (ui.draft) {
@@ -625,11 +635,17 @@ function paperGrain(g, w, h) {
   g.fillStyle = GRAIN; g.fillRect(0, 0, w, h);
 }
 
+// where a plumb line at (x, y) goes in and out of a closed solid, from the bottom up
+function upThrough(m, x, y) {
+  const z = []; for (const [i, j, k] of m.t) { const a = m.v[i], b = m.v[j], c = m.v[k], d = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(d) < 1e-12) continue; const u = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / d, v = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / d; if (u >= 0 && v >= 0 && u + v < 1) z.push(a[2] + (b[2] - a[2]) * u + (c[2] - a[2]) * v); }
+  return z.sort((p, q) => p - q);
+}
 // Section drawn from the real wall solids: each 0.25-cell column of the plan is scanned for the walls it crosses.
 // Where the cut line passes through a solid it is filled ink (poché); solids beyond are pale and fade with distance.
-function drawSection(g, A, L, X, Y, S, c, W) {
+function drawSection(g, A, L, X, Y, S, c, W, clearIn = null) {      // clearIn: up to the slab above, as 3D and IFC take it
   const P = SHEET, ox = A.ox || 0, oy = A.oy || 0, base = Y(oy) - 3 * S, hy = (ft) => base - (ft / 0.5) * S;
-  const prisms = boxes(wallPrisms(A.geo, false)), items = [], dx = 0.25, near = [];
+  const prisms = boxes(wallPrisms(A.geo, false, clearIn)), items = [], dx = 0.25, near = [];
+  const whole = [...new Set(prisms.map((p) => p.whole).filter(Boolean))].map((p) => ({ ...p, box: [Math.min(...p.mesh.v.map((q) => q[0])), Math.max(...p.mesh.v.map((q) => q[0]))] }));
   let top = 0, x0 = 1e9, x1 = -1e9;
   for (const rm of A.rooms) { x0 = Math.min(x0, rm.minI + ox); x1 = Math.max(x1, rm.maxI + 1 + ox); }
   for (const pr of prisms) top = Math.max(top, pr.y1);
@@ -641,10 +657,12 @@ function drawSection(g, A, L, X, Y, S, c, W) {
       ys.sort((a, b) => a - b);
       for (let k = 0; k + 1 < ys.length; k += 2) {
         if (ys[k] >= c) continue; const hit = ys[k + 1] > c, d = hit ? 0 : c - ys[k + 1];
+        if (hit && pr.whole) continue;      // a shaped solid: what the cut goes through is measured on the solid itself, below
         items.push({ x0: x, x1: x + dx, y0: pr.y0, y1: pr.y1, d, cut: hit, part: pr.part });
         if (pr.part !== 'glass' && (!best || d < best.d)) best = { d, y1: pr.y1 };
       }
     }
+    for (const pr of whole) if (xm > pr.box[0] && xm < pr.box[1]) { const z = upThrough(pr.mesh, xm, c); for (let k = 0; k + 1 < z.length; k += 2) { items.push({ x0: x, x1: x + dx, y0: z[k], y1: z[k + 1], d: 0, cut: true, part: pr.part }); if (pr.part !== 'glass') best = { d: 0, y1: Math.max(best?.d === 0 ? best.y1 : 0, z[k + 1]) }; } }
     near.push({ x, ...(best || { d: -1, y1: 0 }) });
   }
   for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: 0, y1: p.def.h / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
@@ -672,5 +690,49 @@ function drawSection(g, A, L, X, Y, S, c, W) {
   // the cut line on the plan
   g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, X(ox - 2), Y(c), X(ox + W + 2), Y(c)); g.setLineDash([]);
   for (const xx of [X(ox - 2), X(ox + W + 2)]) { g.beginPath(); g.moveTo(xx, Y(c)); g.lineTo(xx, Y(c) - 10); g.stroke(); label(g, 'A', xx, Y(c) - 20, 11, P.ink, 500, MONO); }
+  g.restore();
+}
+
+// ---------- section, elevation and axonometric, from the evaluated building (built.js) ----------
+// Every line is computed, none is guessed: what the plane goes through is solid ink with the heaviest outline; beyond it, outlines against something further away are
+// heavier than edges within a surface, and all get lighter with distance. Where two surfaces run on into each other there is no line.
+const VIEWS = { up: { d: [0, -1, 0], r: [1, 0, 0] }, down: { d: [0, 1, 0], r: [-1, 0, 0] }, left: { d: [-1, 0, 0], r: [0, -1, 0] }, right: { d: [1, 0, 0], r: [0, 1, 0] } };
+const viewsOf = new WeakMap();
+export function viewOf(model, kind, look, at) {      // at: where the plane is, inches along the plan
+  let by = viewsOf.get(model); if (!by) viewsOf.set(model, (by = new Map())); const key = `${kind}|${look}|${kind === 'section' ? at.toFixed(3) : ''}`; if (by.has(key)) return by.get(key);
+  const V = VIEWS[look], up = kind === 'axon' ? (() => { const c = Math.SQRT1_2, e = 0.6154797086703874, s = Math.sin(e), k = Math.cos(e), d = [(V.d[0] + V.r[0]) * c * k, (V.d[1] + V.r[1]) * c * k, -s], r = [(V.r[0] - V.d[0]) * c, (V.r[1] - V.d[1]) * c, 0]; return { d, r, u: [d[0] * s / k, d[1] * s / k, k] }; })() : { ...V, u: [0, 0, 1] };
+  const flat = Math.abs(V.d[0]) > 0.5 ? 0 : 1, o = [0, 0, 0]; if (kind === 'section') o[flat] = at; const r = project(model.parts, { ...up, o }, { cut: kind === 'section' }); if (by.size > 8) by.delete(by.keys().next().value); by.set(key, r); return r;
+}
+// one sheet of glass on a small canvas of its own: tinted, then what stands before it rubbed out
+let sheet = null; function pane(g, { tris, over, box }, PX, PY, tint) {
+  const M = g.getTransform(), k = Math.hypot(M.a, M.b) || 1, x0 = Math.floor(Math.min(PX(box[0]), PX(box[2]))) - 1, y0 = Math.floor(Math.min(PY(box[1]), PY(box[3]))) - 1, w = Math.ceil(Math.abs(PX(box[2]) - PX(box[0]))) + 3, h = Math.ceil(Math.abs(PY(box[3]) - PY(box[1]))) + 3, W = Math.ceil(w * k), H = Math.ceil(h * k); if (!(W > 0 && H > 0 && W < 9000 && H < 9000)) return;
+  sheet ||= document.createElement('canvas'); sheet.width = W; sheet.height = H; const c = sheet.getContext('2d'), all = (L) => { c.beginPath(); for (const r of L) { const up = r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) < 0 ? [...r].reverse() : r; up.forEach((p, i) => (i ? c.lineTo(PX(p[0]), PY(p[1])) : c.moveTo(PX(p[0]), PY(p[1])))); c.closePath(); } };
+  c.setTransform(k, 0, 0, k, -x0 * k, -y0 * k); c.fillStyle = '#000'; all(tris); c.fill('nonzero'); if (over.length) { c.globalCompositeOperation = 'destination-out'; c.lineWidth = 0.5; all(over); c.fill('nonzero'); c.stroke(); }
+  c.globalCompositeOperation = 'source-in'; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = tint; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; g.drawImage(sheet, x0, y0, W / k, H / k);
+}
+function drawView(g, A, L, X, Y, S, ui, model, W, H) {
+  const P = SHEET, kind = ui.secKind || 'section', look = ui.secLook || 'up', side = look === 'left' || look === 'right', ox = A.ox || 0, oy = A.oy || 0, box = model.box, at = (side ? ox + (ui.secPct / 100) * W : oy + (ui.secPct / 100) * H) * 6, R = viewOf(model, kind, look, at), k = S / 6;
+  const V = VIEWS[look], ends = [box[0] * V.r[0] + box[1] * V.r[1], box[2] * V.r[0] + box[3] * V.r[1]], pts = [...R.lines.flatMap((l) => [l.a, l.b]), ...R.cut.flatMap((c) => c.rings.flat())], u0 = pts.reduce((m, p) => Math.min(m, p[0]), Infinity), u1 = pts.reduce((m, p) => Math.max(m, p[0]), -Infinity), z0 = pts.reduce((m, p) => Math.min(m, p[1]), kind === 'axon' ? Infinity : 0), z1 = pts.reduce((m, p) => Math.max(m, p[1]), 0);
+  // looking up the page it stands right over the plan; the other ways over its middle
+  const mid = X((box[0] + box[2]) / 12), PX = look === 'up' && kind !== 'axon' ? (u) => X(u / 6) : (u) => mid + (u - (kind === 'axon' ? (u0 + u1) / 2 : (ends[0] + ends[1]) / 2)) * k, base = Y(Math.min(oy, box[1] / 6)) - 3 * S + Math.min(0, z0) * k * (kind === 'axon' ? 1 : 0), PY = (z) => base - z * k + (kind === 'axon' ? 0 : Math.min(0, z0) * k);
+  const path = (rings) => { g.beginPath(); for (const r of rings) { r.forEach((p, i) => (i ? g.lineTo(PX(p[0]), PY(p[1])) : g.moveTo(PX(p[0]), PY(p[1])))); g.closePath(); } }, far = Math.max(120, R.lines.reduce((m, l) => Math.max(m, l.w), 0));
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  // the surfaces beyond, one tone; over it what is seen of the glass
+  const solid = R.faces.filter((f) => f.mat !== 'glass'), tone = hexStr(labMix(L.paper, L.deep, 0.06)), tint = rgba(L.accent, 0.16);
+  const fill = (F, c) => { if (!F.length) return; g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 0.7; g.beginPath(); for (const { p } of F) { g.moveTo(PX(p[0][0]), PY(p[0][1])); g.lineTo(PX(p[1][0]), PY(p[1][1])); g.lineTo(PX(p[2][0]), PY(p[2][1])); g.closePath(); } g.fill('nonzero'); g.stroke(); };
+  fill(solid, tone); for (const q of R.glass) pane(g, q, PX, PY, tint);
+  const wt = { outline: 1.05, silhouette: 1.05, sharp: 0.6 }, soft = { glass: 0.5, frame: 0.8, furn: 0.6 };
+  for (const cls of ['sharp', 'silhouette', 'outline']) for (let b = 0; b < 4; b++) {      // four steps of distance
+    const Q = R.lines.filter((l) => l.cls === cls && Math.min(3, Math.max(0, Math.floor((l.w / far) * 4))) === b); for (const m of [...new Set(Q.map((l) => l.mat))]) { g.beginPath(); for (const l of Q) if (l.mat === m) { g.moveTo(PX(l.a[0]), PY(l.a[1])); g.lineTo(PX(l.b[0]), PY(l.b[1])); } g.lineWidth = wt[cls] * (L.lw || 1) * (soft[m] || 1); g.strokeStyle = rgba(L.deep, (kind === 'section' ? 0.72 : 0.9) - b * 0.13); g.stroke(); }
+  }
+  for (const c of R.cut) { path(c.rings); if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } g.fillStyle = c.mat === 'furn' ? P.furn : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
+  g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') line(g, left - 5 * S, PY(0), right + 5 * S, PY(0));
+  const way = { up: 'N', down: 'S', left: 'W', right: 'E' }, name = kind === 'section' ? 'SECTION A–A' : kind === 'axon' ? 'AXONOMETRIC' : `ELEVATION, LOOKING ${{ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT' }[look]} THE PLAN`; void way;
+  g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(name, left, PY(z1) - 1.2 * S - 8); g.letterSpacing = '0px';
+  if (R.say) { g.font = `400 10px ${MONO}`; g.fillText(`Not drawn: ${R.say[0]}`, left, PY(z1) - 1.2 * S + 6); }
+  if (kind === 'section') {      // the cut line on the plan, its arrows the way one looks
+    const c = at / 6, a = side ? [X(c), Y(oy - 2)] : [X(ox - 2), Y(c)], b = side ? [X(c), Y(oy + H + 2)] : [X(ox + W + 2), Y(c)]; g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, ...a, ...b); g.setLineDash([]);
+    for (const p of [a, b]) { g.beginPath(); g.moveTo(...p); g.lineTo(p[0] + V.d[0] * 10, p[1] + V.d[1] * 10); g.stroke(); label(g, 'A', p[0] + V.d[0] * 20, p[1] + V.d[1] * 20, 11, P.ink, 500, MONO); }
+  }
   g.restore();
 }

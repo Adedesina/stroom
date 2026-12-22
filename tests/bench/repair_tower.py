@@ -11,7 +11,7 @@ src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(); assert src 
 srv = subprocess.Popen([sys.executable, 'tools/serve.py', '8835'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5); done = []; moved = []
 try:
     with sync_playwright() as pw:
-        b = pw.chromium.launch(channel='chrome', headless=True); p = b.new_page(viewport={'width': 1600, 'height': 1000}); p.goto('http://127.0.0.1:8835/'); p.wait_for_function('window.__rg && window.__rg.A')
+        b = pw.chromium.launch(channel='chrome', headless=True); p = b.new_page(viewport={'width': 1600, 'height': 1000}); p.goto('http://127.0.0.1:8835/?old'); p.wait_for_function('window.__rg && window.__rg.A')
         p.set_input_files('#file', str(src)); p.wait_for_function(f"__rg.project.levelOrder.length === {len(M['levels'])}", timeout=120000); p.wait_for_timeout(1500); ids = p.evaluate('__rg.project.levelOrder')
         pick = lambda i: p.evaluate('(i) => { __rg.ui.selSet.clear(); if (i) __rg.ui.selSet.add(i); __rg.recompute({ keepForks: true }); }', i)
         def fill(q, v): p.fill(q, v); p.press(q, 'Enter'); p.wait_for_timeout(120)

@@ -6,10 +6,11 @@ import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
+import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { shadowsOf, shadedBy } from './shade.js';
 import { overhangAt } from './levels.js';
-import { overlapArea, inPoly } from './stairs.js';
+import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { liftDoor, holds } from './lifts.js';
 
 // ---------- doors ----------
@@ -136,7 +137,7 @@ function raysFor(solids, roomOf, size) {
   rayBooks.unshift(book); rayBooks.length = Math.min(rayBooks.length, 3); return book.rays;
 }
 // ---------- main ----------
-const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
+const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o.base ? { ...o, mates: list } : o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
 export function analyze(s, opts = {}) {
   const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
   const vE = new Uint8Array((W + 1) * H), hE = new Uint8Array((H + 1) * W);
@@ -200,14 +201,14 @@ export function analyze(s, opts = {}) {
   for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
   // the doors the lifts cut on this level (lifts.js): openings in the walls, not doors a person placed
   const lifts = opts.lifts || [], liftDoors = lifts.map((pl) => liftDoor(s, pl)).filter(Boolean);
-  const wins = [];
-  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) wins.push(g); }
+  const wins = [], solids = [];      // solids: bodies that stand on a wall's face. They cut nothing and bound no room
+  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) (g.kind === 'solid' ? solids : wins).push(g); }
   wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
   // the doors in glazed openings (openings.js, doorIn): a way through like any door, but the wall is already open there
   // It is a way through only where its opening is really cut: an opening a wall runs across is not cut (openings.js), and the door in it
   // stands in solid wall. It keeps its place and its id, and comes back by itself when the opening is cut again.
   const cutHere = new Map(wins.filter((g) => !g.virtual).map((g) => [g.id, g.valid]));
-  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), g = d && doorGeom(s, d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
+  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), T = d && d.deep != null ? wallT(s.walls[o.wall]) * CELL_IN : 0, g = d && doorGeom(s, T ? { ...d, off: (T / 2 - glassAt(o, T)) / CELL_IN } : d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
   const ownDoors = doors.filter((g) => !g.inside);
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
@@ -413,6 +414,9 @@ export function analyze(s, opts = {}) {
 
   // ---- an entrance in an opening that is not cut ----
   for (const g of doors) if (g.shut) add({ key: `shut:${g.id}`, level: 'hard', rule: 'openClash', msg: 'An entrance stands in an opening that is not cut: there is no way through it', at: { x: g.mid[0], y: g.mid[1] }, win: g.inside });
+
+  // ---- a shape between outlines that can't be made: the opening is cut plain meanwhile ----
+  for (const g of [...wins, ...solids]) if (g.form?.why && g.valid !== (g.kind === 'solid')) add({ key: `form:${g.id}`, level: 'hard', rule: 'openClash', msg: g.kind === 'solid' ? `A solid on a wall is not made: ${g.form.why}` : `An opening's other outline is not used: ${g.form.why}. It is cut plain`, at: { x: g.mid[0], y: g.mid[1] }, win: g.id });
 
   // ---- openings that run into each other, or a window across a wall that meets its own (it is then not cut) ----
   {
@@ -740,7 +744,7 @@ export function analyze(s, opts = {}) {
   // ---- stairs: the code (rules.js, IRC R311.7) and what stands in their way ----
   let geoS = null;
   if (ownSt.length || inSt.length) {
-    geoS = solveWalls(s, [...ownDoors, ...wins, ...liftDoors]);
+    geoS = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]);
     const rings = [...geoS.walls.values()].flatMap((g) => g.rings), blocked = (poly) => overlapArea(rings, poly) > 0.15;
     const ctr = (poly) => ({ x: poly.reduce((a, q) => a + q[0], 0) / poly.length, y: poly.reduce((a, q) => a + q[1], 0) / poly.length });
     const aboveRings = opts.aboveRings || [];
@@ -757,8 +761,17 @@ export function analyze(s, opts = {}) {
     for (const pl of ownSt) if (!pl.lift) {
       const k = `stair:${pl.id}`, at = ctr(pl.outline);
       if (pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in`, at, stair: pl.id });
+      // a run that bends: its treads are wedges, measured at the narrow end and 12 in in from it (advice, like every code rule)
+      for (const f of pl.frames || []) if (f.c) {
+        const hwc = pl.width / 12, rin = Math.max(2 / 6, 1 / Math.abs(f.c) - hwc), dphi = (pl.T / 6) * Math.abs(f.c), narrow = rin * dphi * 6, walk = (rin + 2) * dphi * 6, mid = ctr(pl.steps.find((x) => x.run === f.k)?.poly || pl.outline);
+        if (narrow < RULES.stairWinderNarrow.value - 1e-9) add({ key: `${k}:narrow:${f.k}`, level: 'hard', rule: 'stairWinderNarrow', msg: `Run ${f.k + 1} turns so tightly its treads are ${Math.floor(narrow * 10) / 10} in at the narrow end: at least ${RULES.stairWinderNarrow.value} in`, at: mid, stair: pl.id });
+        if (walk < RULES.stairWinderWalk.value - 1e-9) add({ key: `${k}:walk:${f.k}`, level: 'hard', rule: 'stairWinderWalk', msg: `Run ${f.k + 1}: treads ${Math.floor(walk * 10) / 10} in deep 12 in from the narrow end: at least ${RULES.stairWinderWalk.value} in`, at: mid, stair: pl.id });
+      }
+      if (pl.rails?.length && (pl.rails[0].h < RULES.stairRailH.value - 1e-9 || pl.rails[0].h > RULES.stairRailH.max + 1e-9)) add({ key: `${k}:railh`, level: 'soft', rule: 'stairRailH', msg: `Railing ${pl.rails[0].h} in above the nosings: ${RULES.stairRailH.value} to ${RULES.stairRailH.max} in`, at, stair: pl.id });
+      if (pl.rails?.some((r) => (r.kind || 'posts') === 'posts')) add({ key: `${k}:gap`, level: 'soft', rule: 'guardGap', msg: `A railing of a top rail on posts leaves openings wider than ${RULES.guardGap.value} in: glass, slats or solid close them`, at, stair: pl.id });
       if (pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
-      if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
+      if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
+      if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : pl.shape === 'runs' ? 'a landing between two runs' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
       if (blocked(pl.outline) || pl.near && blocked(pl.near)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });
       // the landing at the foot has to be floor: the opening of the stair (or lift) that arrives here may reach under it
@@ -766,8 +779,20 @@ export function analyze(s, opts = {}) {
       if (pl.clear != null && pl.clear < RULES.stairHead.value) add({ key: `${k}:head`, level: 'hard', rule: 'stairHead', msg: `Headroom ${Math.floor(pl.clear)} in between turns: at least ${RULES.stairHead.value} in`, at, stair: pl.id });
       if (!opts.above) add({ key: `${k}:above`, level: 'soft', rule: 'stairUp', msg: 'This stair climbs to no level yet: add a level above', at, stair: pl.id });
       else if (aboveRings.length && overlapArea(aboveRings, pl.top) > 0.15) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `At the top, a wall on ${opts.aboveName || 'the level above'} blocks the ${RULES.stairLanding.value} in landing`, at: ctr(pl.top), stair: pl.id });
+      // two stairs, or a stair and a lift, in the same place
+      for (const o of ownSt) if (o !== pl && (o.lift || o.id > pl.id) && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:on:${o.id}`, level: 'hard', rule: 'stairClash', msg: o.lift ? 'The stair runs into a lift' : 'Two stairs overlap', at, stair: pl.id });
+      // each end on a floor: the foot on this level's floor (on Level 1 the ground carries it), the top on the floor above
+      const floorHere = (q) => { const c = cellAt(q[0], q[1]), r = c >= 0 ? roomOf[c] : -1; return (r >= 0 && !rooms[r].open) || (opts.belowCover || []).some((g) => inPoly(q, g)); };
+      // the place a foot first lands: a tenth of the landing's depth off the first or last riser
+      const step = (r, i, j, k, l) => [0.45 * (r[i][0] + r[j][0]) + 0.05 * (r[k][0] + r[l][0]), 0.45 * (r[i][1] + r[j][1]) + 0.05 * (r[k][1] + r[l][1])];
+      if (opts.upper && !floorHere(step(pl.foot, 1, 2, 0, 3))) add({ key: `${k}:rest:foot`, level: 'hard', rule: 'stairRest', msg: 'The foot of the stair has no floor under it', at: ctr(pl.foot), stair: pl.id });
+      if (opts.above && !floorHere(step(pl.top, 0, 1, 2, 3)) && !(opts.aboveFp || []).some((g) => inPoly(step(pl.top, 0, 1, 2, 3), g))) add({ key: `${k}:rest:top`, level: 'hard', rule: 'stairRest', msg: `The stair arrives where ${opts.aboveName || 'the level above'} has no floor`, at: ctr(pl.top), stair: pl.id });
       pl.footCell = cellAt(pl.foot[0][0] * 0.5 + pl.foot[2][0] * 0.5, pl.foot[0][1] * 0.5 + pl.foot[2][1] * 0.5);
     }
+    // a door that swings over a stair's treads below its head on this level (higher up it passes under them), or over the opening of one arriving from below
+    const graze = RULES.doorGraze.value / CELL_IN, sweep = (g) => { const P = g.arc && g.hingeP ? [g.hingeP, ...g.arc] : g.swingPoly; return P && P.length > 2 ? P : null; };
+    for (const g of doors) { const P = sweep(g); if (!P || !g.valid) continue; const head = g.head || RULES.doorTall.value, hit = ownSt.find((pl) => !pl.lift && [...pl.steps, ...pl.landings].some((q) => q.top < head && overlapDepth([q.poly], P) > graze)), well = !hit && inSt.find((pl) => !pl.lift && (pl.wells || [pl.outline]).some((r) => overlapDepth([r], P) > graze));
+      if (hit || well) add({ key: `swing:${g.id}:${(hit || well).id}`, level: 'soft', rule: 'doorSwing', msg: hit ? 'A door swings over the stair' : 'A door opens over the stairwell', at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] }, stair: (hit || well).id, door: g.id }); }
     for (const { pl } of arrivals) if (!pl.lift) {
       const k = `stairIn:${pl.id}`;
       if ((pl.wells || [pl.outline]).some(blocked)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', kind: 'geometry', msg: 'A wall stands over the stairwell', at: ctr(pl.outline), stair: pl.id });
@@ -794,13 +819,13 @@ export function analyze(s, opts = {}) {
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
-    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...liftDoors])); },   // solved wall geometry, only when something draws it
+    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors])); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
     navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
-    sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },
+    sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment
     // square feet in the sun, room by room (every stride-th square), with the neighbours and as if they were not there
-    sunRooms: (sun, stride = 1) => { const on = new Float64Array(rooms.length), bare = new Float64Array(rooms.length), a = stride * CELL_FT * CELL_FT; if (sun.up) for (let c = 0; c < N; c += stride) { const r = roomOf[c]; if (r < 0 || rooms[r].out) continue; const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy; if (sunny(x, y, 0, sun, false) == null) continue; bare[r] += a; if (!nbr || !inNbr(x, y, 0, sun)) on[r] += a; } return { on, bare }; },      // square feet of floor in the sun at any other moment
-    through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...upGeoms(s, list), ...liftDoors]) }),
+    sunRooms: (sun, stride = 1) => { const on = new Float64Array(rooms.length), bare = new Float64Array(rooms.length), a = stride * CELL_FT * CELL_FT; if (sun.up) for (let c = 0; c < N; c += stride) { const r = roomOf[c]; if (r < 0 || rooms[r].out) continue; const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy; if (sunny(x, y, 0, sun, false) == null) continue; bare[r] += a; if (!nbr || !inNbr(x, y, 0, sun)) on[r] += a; } return { on, bare }; },
+    through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...solids, ...upGeoms(s, list), ...liftDoors]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
     metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };

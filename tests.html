@@ -123,6 +123,55 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
     if (e.at ? !e.at.every(fits) || (e.at[0] - want[0]) ** 2 + (e.at[n - 1] - want[n - 1]) ** 2 > g + 1e-6 : g < Infinity) bad.push(['even', q]); if (c ? !c.at.every(fits) || c.at.reduce((a, s, i) => a + (s - want[i]) ** 2, 0) > b + 1e-6 : b < Infinity) bad.push(['chosen', q]); }
   ok('400 made-up walls: nothing found by trying every position is missed or nearer', !bad.length, JSON.stringify(bad.slice(0, 4))); }
 
+// ---- stairs drawn run by run (stairs.js, 2026-12-21) ----
+{ const S = await import('./src/stairs.js'), st = { id: 'r', shape: 'runs', x: 0, y: 0, a: 0, width: 36, tread: 11, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 7 * 11 / 6 + 3, b: 3, d: Math.PI / 2, n: 8 }] };
+  ok('the last run takes what is left; every run keeps at least 2 risers; too many runs for the risers: the extra ones go', [[[8, 9], 17, '8,9'], [[16, 9], 17, '15,2'], [[3, 3, 3], 5, '3,2'], [[2, 2, 2, 2], 6, '2,2,2'], [[5], 17, '17']].every(([c, N, w]) => S.fitRuns(c, N).join() === w));
+  const pl = S.stairPlan(st, 120), L = pl.landings[0], bb = (P) => [Math.min(...P.map((q) => q[0])), Math.min(...P.map((q) => q[1])), Math.max(...P.map((q) => q[0])), Math.max(...P.map((q) => q[1]))].map((x) => Math.round(x * 1e6) / 1e6);
+  ok('an L drawn as two runs: 16 risers of 7½ in, 14 treads, a square landing at 60 in', pl.n === 16 && pl.R === 7.5 && pl.steps.length === 14 && bb(L.poly).join() === [77 / 6, -3, 77 / 6 + 6, 3].map((x) => Math.round(x * 1e6) / 1e6).join() && L.top === 60, JSON.stringify(bb(L.poly)));
+  ok('every tread one riser above the one before, across the landing too', pl.steps.every((x, i) => Math.abs(x.top - (x.i) * 7.5) < 1e-9) && pl.steps.map((x) => x.i).join() === [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].join());
+  const R = Object.fromEntries(pl.rails.map((r) => [r.side, r])), last = (r) => r.pts[r.pts.length - 1];
+  ok('railings on both sides run from the first nosing (7½ in) to the floor above (120 in), the outside one round the landing', R.l.pts[0][2] === 7.5 && last(R.l)[2] === 120 && R.r.pts[0][2] === 7.5 && last(R.r)[2] === 120 && R.l.pts.length === 5 && Math.abs(R.l.pts[2][0] - (77 / 6 + 6 - 1 / 3)) < 1e-9, JSON.stringify(R.l.pts));
+  const s = cloneState(baseState(TEST_SHELL)); applyOp(s, { t: 'addStair', ...st, id: 'q', mat: 'wood', rail: { l: true, r: false, h: 36, mat: 'steel' } }); const before = S.stairPlan(s.stairs.q, 120);
+  applyOp(s, { t: 'xform', stairs: ['q'], m: [-1, 0, 0, 1, 40, 0] }); const after = S.stairPlan(s.stairs.q, 120);
+  ok('a mirrored stair is the mirror image, run for run', after.steps.every((x, i) => bb(x.poly).join() === bb(before.steps[i].poly.map(([px, py]) => [40 - px, py])).join()) && s.stairs.q.mat === 'wood' && s.stairs.q.rail.r === false);
+  const p = S.flightProfile(8, 7.5, 11, 6); ok('a flight seen from the side: 7 treads, its first riser at 0, its last tread at 52½ in', p[0].join() === '0,0' && p[1].join() === '0,7.5' && p.some((q) => q[0] === 77 && q[1] === 52.5) && p.length === 17, JSON.stringify(p));
+  const m = S.railMesh(R.l), seg = R.l.pts.slice(1).map((q, i) => Math.hypot(q[0] - R.l.pts[i][0], q[1] - R.l.pts[i][1]) * 6), posts = R.l.pts.length + seg.reduce((n, l) => n + Math.ceil(l / 48 - 1e-9) - 1, 0);
+  ok('a railing as closed boxes: one bar per piece of its line, a post at each corner and at most 4 ft apart', m.every((x) => x.v.length === 8 && x.t.length === 12) && m.length === seg.length + posts && seg.every((l) => l / Math.ceil(l / 48 - 1e-9) <= 48), `${m.length} boxes, ${seg.length} bars, ${posts} posts`);
+  ok('a stair of fixed shape keeps its own plan; as runs it has the same treads', ['straight', 'L', 'U'].every((k) => { const o = { id: 'o', x: 2, y: 3, a: 0.3, width: 40, tread: 11, shape: k, side: -1 }, a0 = S.stairPlan(o, 118), a1 = S.stairPlan({ ...o, ...S.asRuns(o, 118) }, 118); return a0.steps.length === a1.steps.length && a0.steps.every((x, i) => bb(x.poly).join() === bb(a1.steps[i].poly).join() && Math.abs(x.top - a1.steps[i].top) < 1e-9); })); }
+
+// ---- holes in a slab from several sources: a stair's well inside an atrium (levels.js, 2026-12-21) ----
+{ const V = await import('./src/levels.js'), W = await import('./src/walls.js'); const sq = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const fp = [sq(0, 0, 40, 40)], atrium = [sq(10, 10, 30, 30).reverse()], well = [sq(12, 12, 18, 28)];      // traced opposite ways, overlapping
+  const raw = V.slabsOf([fp, fp], [[], [...atrium, ...well]]).slabs[1], fixed = V.slabsOf([fp, fp], [[], V.holesOf([atrium, well])]).slabs[1];
+  ok('a stair well inside an atrium leaves no slab over the stair: the holes are made one consistent outline first (the slab is 1600 less 400 = 1200; left as they were, the overlap of 96 comes back)', Math.abs(V.slabArea(fixed) - 1200) < 1e-6 && Math.abs(V.slabArea(raw) - 1296) < 1e-6, [V.slabArea(raw), V.slabArea(fixed)]);
+  const ringed = V.holesOf([[sq(0, 0, 10, 10), sq(3, 3, 7, 7).reverse()]]); ok('a source with a hole in it keeps the hole (a well round a central post)', Math.abs(V.slabArea(ringed) - 84) < 1e-6, V.slabArea(ringed)); void W;
+}
+// ---- bent runs, carrying on without a landing, bodies and railing kinds (stairs.js, 2026-12-21) ----
+{ const S = await import('./src/stairs.js'), base = { id: 'b', shape: 'runs', x: 0, y: 0, a: 0, width: 48, tread: 11, mat: 'stone', body: 'solid', rail: { l: true, r: true, h: 36, mat: 'wood', kind: 'slats' } };
+  const pl = S.stairPlan({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 16, c: 1 / 12 }] }, 120), f = pl.frames[0], O = [0, 12], rad = pl.walk.map((p) => Math.hypot(p[0] - O[0], p[1] - O[1]));
+  ok('a bent run: its walking line stays 12 cells (6 ft) from its centre, and it turns its length over its radius (27½ / 12 rad)', Math.max(...rad.map((r) => Math.abs(r - 12))) < 1e-9 && Math.abs(Math.atan2(f.we[1], f.we[0]) - 27.5 / 12) < 1e-9 && pl.landings.length === 0 && pl.walk.at(-1)[2] === 120, JSON.stringify([Math.min(...rad), Math.max(...rad)]));
+  ok('its treads are wedges (bending right, the right-hand side is the inside): each 11 in along the walking line, wider outside than inside', pl.steps.every((x) => { const [a, b, c, d] = x.poly, inn = Math.hypot(c[0] - d[0], c[1] - d[1]), out = Math.hypot(b[0] - a[0], b[1] - a[1]); return out > inn && Math.abs((out + inn) / 2 - 2 * 12 * Math.sin(11 / 6 / 24)) < 1e-9; }));
+  ok('railings follow the curve: 22 in out from the walking line each side (2 in in from the edge)', pl.rails.every((r) => r.pts.every((p) => Math.abs(Math.hypot(p[0] - O[0], p[1] - O[1]) * 6 - (72 + (r.side === 'l' ? 22 : -22))) < 1e-6)));
+  const a3 = S.arcRun([0, 0], [10, 0], [5, -5]), t3 = S.tangentArc([0, 0], [0, -1], [10, 0]);
+  ok('three points make a half circle (bend 1/5, length 5π); leaving north to reach a point 10 cells east is the same half circle', Math.abs(a3.c - 0.2) < 1e-12 && Math.abs(a3.L - 5 * Math.PI) < 1e-12 && Math.abs(t3.c - 0.2) < 1e-12 && Math.abs(t3.L - 5 * Math.PI) < 1e-12);
+  ok('a point is found round the arc: alongRun gives back the length of runPoint', [0, 3, 11.7, 27].every((t) => Math.abs(S.alongRun(f, S.runPoint(f, t, 1.5)) - t) < 1e-9));
+  const two = { ...base, runs: [{ a: 0, b: 0, d: 0, n: 6 }, { a: 6 * 11 / 6, b: 0, d: 0, n: 10, c: -1 / 10 }] }, p2 = S.stairPlan(two, 120);
+  ok('a run that carries straight on one tread further makes no landing: one more tread, every tread one riser up', p2.landings.length === 0 && p2.steps.length === 15 && p2.steps.filter((x) => x.join).length === 1 && p2.steps.every((x, i) => Math.abs(x.top - (i + 1) * 7.5) < 1e-9));
+  ok('carrying on with no landing is one flight: 16 risers climbed with nowhere to rest (the landing rule sees 120 in, not 75 in)', Math.abs(p2.flightRise - 120) < 1e-9 && Math.abs(S.stairPlan({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 7 * 11 / 6 + 4, b: 4, d: Math.PI / 2, n: 8 }] }, 120).flightRise - 60) < 1e-9, p2.flightRise);
+  const bent = S.bendRun({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 7 * 11 / 6 + 4, b: 4, d: Math.PI / 2, n: 8 }] }, S.stairPlan({ ...base, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 7 * 11 / 6 + 4, b: 4, d: Math.PI / 2, n: 8 }] }, 120).frames[0], 0, -Math.PI / 2 / (7 * 11 / 6));
+  const pb = S.stairPlan({ ...base, runs: bent }, 120), lb = pb.landings[0];
+  ok('bending a run carries the runs after it with its end: the landing keeps its depth (48 in, runs stored to 1e-6 cell) and the stair turns 90° more', Math.abs(lb.depth - 48) < 1e-5 && Math.abs(bent[1].d - 0) < 1e-9 && pb.flights.join() === '8,8', JSON.stringify([lb.depth, bent[1]]));
+  const vol = (q) => q.t.reduce((v, [i, j, k]) => { const A = q.v[i], B = q.v[j], C = q.v[k]; return v + (A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0])) / 6; }, 0);
+  const closed = (q) => { const e = new Map(); for (const [i, j, k] of q.t) for (const [a, b] of [[i, j], [j, k], [k, i]]) { const key = `${a},${b}`; e.set(key, (e.get(key) || 0) + 1); } return [...e.keys()].every((k) => { const [a, b] = k.split(','); return e.get(`${b},${a}`) === 1 && e.get(k) === 1; }); };
+  const M = S.stairMesh(pl), Mb = S.stairMesh({ ...p2, body: 'beam' });
+  ok('a solid body: every tread a closed piece facing out, reaching down to one smooth underside', M.every((q) => closed(q) && vol(q) > 0) && pl.steps.every((x, i) => i === 0 || Math.abs(Math.max(0, x.top - pl.soffit) - Math.max(0, pl.steps[i - 1].top + pl.R - pl.soffit)) < 1e-9));
+  ok('on a beam: 2 in treads and a beam under the walking line, every piece closed', Mb.filter((q) => q.kind === 'tread').every((q) => Math.abs(Math.max(...q.v.map((v) => v[2])) - Math.min(...q.v.map((v) => v[2])) - 2) < 1e-9) && Mb.some((q) => q.kind === 'beam') && Mb.every((q) => closed(q) && vol(q) > 0));
+  const kinds = Object.fromEntries(['posts', 'glass', 'solid', 'slats'].map((k) => [k, S.railMesh({ ...pl.rails[0], kind: k }).reduce((o, b) => ((o[b.part] = (o[b.part] || 0) + 1), o), {})]));
+  ok('railings of posts, glass, a solid side and slats are built of their own parts, all closed', kinds.posts.rail > 0 && kinds.glass.glass > 0 && kinds.solid.panel > 0 && kinds.slats.slat > 30 && ['posts', 'glass', 'solid', 'slats'].every((k) => S.railMesh({ ...pl.rails[0], kind: k }).every((q) => closed(q) && vol(q) > 0)), JSON.stringify(kinds));
+  const s = cloneState(baseState(TEST_SHELL)); applyOp(s, { t: 'addStair', ...base, runs: [{ a: 0, b: 0, d: 0, n: 16, c: 1 / 12 }], id: 'q' }); applyOp(s, { t: 'xform', stairs: ['q'], m: [-1, 0, 0, 1, 40, 0] });
+  ok('a mirrored bent stair bends the other way; what it is built as is kept', s.stairs.q.runs[0].c === -1 / 12 && s.stairs.q.body === 'solid' && s.stairs.q.rail.kind === 'slats');
+}
+
 out.insertAdjacentHTML('afterbegin', `<h2 class="${fails ? 'f' : 'p'}">${fails ? fails + ' failing' : 'All passing'}</h2>`);
 window.__fails = fails;
 </script></body></html>

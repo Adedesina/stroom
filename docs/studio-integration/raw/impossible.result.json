@@ -1,0 +1,60 @@
+{
+ "file": "hotel-nopiers.json",
+ "log": [
+  {
+   "step": "How many: 900",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "Width: 200'",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "Head: 90'",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "Sill: -4'",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "1 in the row: the entrance would have no opening",
+   "ok": true,
+   "greyed_out": true,
+   "said": "h 125\u2032-8\u2033 \u00b7 38.30 m between them. Runs into 1 wall or column behind. Not changed: an entrance would be left with no opening. Move the entrance or take its door out first."
+  },
+  {
+   "step": "a solid near the end of the wall",
+   "ok": true,
+   "solid": "ntfg4im"
+  },
+  {
+   "step": "solid: past the end of the wall",
+   "ok": true,
+   "said": "Not changed: it runs past the end of the wall"
+  },
+  {
+   "step": "solid: in past its own other side",
+   "ok": true,
+   "said": "Not changed: an outline is pulled in past its own other side"
+  },
+  {
+   "step": "solid: no depth",
+   "ok": true,
+   "said": "Not changed: two outlines are at the same depth"
+  },
+  {
+   "step": "undone: nothing left",
+   "ok": true
+  },
+  {
+   "step": "no page errors",
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

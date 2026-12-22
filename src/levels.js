@@ -47,7 +47,15 @@ export const storeOf = (p, id) => { const s = sourceOf(p, id); return s === L1 ?
 // every level drawn from the same stream as this one, itself included
 export const twinsOf = (p, id) => p.levelOrder.filter((x) => sourceOf(p, x) === sourceOf(p, id));
 const STORE = ['shell', 'branches', 'current', 'head'];
-const take = (st) => structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
+// A copy of a level's history leaves out the steps that set level heights and slabs or deleted a level: those are about the building, not this floor.
+const take = (st) => {
+  const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
+  for (const b of Object.values(c.branches || {})) {
+    const mine = (o) => o.t !== 'setLevel' && o.t !== 'dropLevel', keep = (n) => b.ops.slice(0, n).filter(mine).length;
+    if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine); if (b.redo) b.redo = b.redo.filter(mine);
+  }
+  return c;
+};
 const renumber = (p) => p.levelOrder.forEach((id, i) => { const c = p.compartments[id]; if (/^Level \d+$/.test(c.levelName || '')) c.levelName = `Level ${i + 1}`; });
 // Repeat a level n times, straight above it. linked: the copies are the same floor; otherwise each is its own.
 export function repeatLevel(p, id, n, linked) {
@@ -95,6 +103,17 @@ export function addLevel(p, ops = [], label = 'New level') {
   p.levelOrder.push(id); p.activeLevel = id;
   return id;
 }
+// What deleting a level takes away, kept so that undo can put it back exactly: the order, the level itself (its whole
+// history with it), the floors linked to it (one of them may take over its drawing) and every level's name.
+export function levelBack(p, id) {
+  const keep = twinsOf(p, id);
+  return { order: [...p.levelOrder], comps: Object.fromEntries(keep.map((x) => [x, structuredClone(p.compartments[x])])), names: Object.fromEntries(p.levelOrder.map((x) => [x, p.compartments[x].levelName ?? null])) };
+}
+export function putLevelBack(p, b) {
+  for (const [k, c] of Object.entries(b.comps)) p.compartments[k] = structuredClone(c);
+  p.levelOrder = b.order.filter((x) => p.compartments[x]);
+  for (const [k, n] of Object.entries(b.names)) { const c = p.compartments[k]; if (!c) continue; if (n == null) delete c.levelName; else c.levelName = n; }
+}
 // Level 1 is the ground and stays; any other level can go (the ones above it come down by its height)
 export function removeLevel(p, id) {
   if (id === L1 || !p.compartments[id]) return false;
@@ -107,6 +126,15 @@ export function removeLevel(p, id) {
 export function setLevelHeight(p, id, inches) { const c = p.compartments[id]; if (c) c.height = Math.max(MIN_H, Math.min(MAX_H, Math.round(inches))); }
 export function setLevelSlab(p, ids, inches) { for (const id of ids) { const c = p.compartments[id]; if (c) c.slab = Math.max(MIN_SLAB, Math.min(MAX_SLAB, Math.round(inches * 4) / 4)); } }
 export function renameLevel(p, id, name) { const c = p.compartments[id]; if (c && name.trim()) c.levelName = name.trim().slice(0, 40); }
+// Height, slab and name belong to the building, not to a level's drawing, but changing them is a step like any other: { t: 'setLevel', set, was },
+// both { level id: { height, slab, levelName } }. was is what undo puts back.
+export function levelStep(p, change, label) {
+  const KEYS = ['height', 'slab', 'levelName'], read = () => Object.fromEntries(p.levelOrder.map((id) => [id, Object.fromEntries(KEYS.map((k) => [k, p.compartments[id][k] ?? null]))])), a = read(); change(); const b = read(), was = {}, set = {};
+  for (const id of p.levelOrder) for (const k of KEYS) if (a[id][k] !== b[id][k]) { (was[id] ||= {})[k] = a[id][k]; (set[id] ||= {})[k] = b[id][k]; }
+  return Object.keys(set).length ? { t: 'setLevel', set, was, label } : null;
+}
+// from what a step says (undo: was, redo: set). A value someone changed since, from another level, is left as it is: { kept: how many }
+export function putLevels(p, to, from) { let kept = 0; for (const [id, v] of Object.entries(to)) { const c = p.compartments[id]; if (c) for (const [k, x] of Object.entries(v)) if ((c[k] ?? null) !== (from[id]?.[k] ?? null)) kept++; else if (x == null) delete c[k]; else c[k] = x; } return kept; }
 
 // ---------- copying the outside walls ----------
 // The walls that have a room on one side and the outside on the other (read from the level's analysis), with the
@@ -180,6 +208,11 @@ export function outersOf(rings) {
 // wells[i]: the openings cut in slab i, the stairwells of the stairs that climb from level i - 1 (holes kept, so a slab
 // can be a ring with a stairwell in it).
 // covers[i]: the part of level i that the slab above it has to cover (all of it, unless told otherwise).
+// The openings of one slab, from several sources (each stair's well, each lift, the rooms open to below, ...): each source's
+// rings are made one consistent outline first. A ring traced one way and an overlapping one traced the other way would
+// otherwise cancel where they overlap (the winding rule), and the slab would come back there: a lid over a stair that
+// rises inside an atrium.
+export const holesOf = (groups) => groups.flatMap((g) => (g && g.length ? union(g) : []));
 export function slabsOf(fps, wells = [], covers = fps) {
   const slabs = fps.map((fp, i) => {
     const solid = i === 0 ? fp : outersOf(union([...covers[i - 1], ...fp]));
@@ -187,6 +220,9 @@ export function slabsOf(fps, wells = [], covers = fps) {
   });
   return { slabs, roof: covers.length ? covers[covers.length - 1] : [] };
 }
+// A wall lower than this has no roof on it: a planter, a parapet, a counter. One that is lower than its storey but taller than this still has.
+export const COVER_MIN = 72;
+export const openAbove = (s) => { const g = guardsOf(s); for (const w of Object.values(s.walls)) if (w.height != null && w.height < COVER_MIN) g.add(w.id); return g; };
 export const slabArea = (rings) => Math.abs(rings.reduce((a, r) => a + ringArea(r), 0));      // holes count against it
 
 export function insideAny([x, y], rings) {

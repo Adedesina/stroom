@@ -1,0 +1,169 @@
+{
+ "file": "rooms.json",
+ "log": [
+  {
+   "step": "open the copy",
+   "ok": true,
+   "levels": 1,
+   "walls": 7,
+   "openings": 4,
+   "seconds": 1.8
+  },
+  {
+   "step": "before",
+   "ok": true,
+   "levels": [
+    [
+     4,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "step": "click an opening on the plan, press 2",
+   "ok": true,
+   "picked": [
+    "rzpmmo7-0"
+   ]
+  },
+  {
+   "step": "point at the number, then Esc",
+   "ok": true,
+   "tried": true
+  },
+  {
+   "step": "turn the knob, Esc before letting go",
+   "ok": true,
+   "turned_to": "1, runs into 1 wall or column behind"
+  },
+  {
+   "step": "4 to 3",
+   "ok": true,
+   "ids": [
+    "rzpmmo7-0",
+    "rzpmmo7-1",
+    "rzpmmo7-2"
+   ],
+   "gone": [
+    "rzpmmo7-3"
+   ],
+   "entrances_kept": true,
+   "other_rows_same": true,
+   "note": "Runs into 1 wall or column behind."
+  },
+  {
+   "step": "later: lower every head by the knob",
+   "ok": true,
+   "was": 84,
+   "now": 83
+  },
+  {
+   "step": "later: type a width",
+   "ok": true,
+   "was": 60,
+   "now": 52.0
+  },
+  {
+   "step": "later: drag the partition aside",
+   "ok": true,
+   "partition": "cross80",
+   "moved_cells": 14,
+   "cut_again": [
+    "rzpmmo7-1"
+   ]
+  },
+  {
+   "step": "undo all",
+   "ok": true,
+   "steps": 4
+  },
+  {
+   "step": "redo all",
+   "ok": true
+  },
+  {
+   "step": "after",
+   "ok": true,
+   "levels": [
+    [
+     3,
+     3,
+     4
+    ]
+   ],
+   "red": [
+    [
+     "Hall 1: no door to the outside yet",
+     "Hall 2: no door to the outside yet",
+     "Hall 3: no door to the outside yet"
+    ]
+   ]
+  },
+  {
+   "step": "save, start empty, open again",
+   "ok": true,
+   "bytes": 7552
+  },
+  {
+   "step": "no page errors",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "memory, MB",
+   "ok": true,
+   "after_opening": 13,
+   "after_all": 34
+  }
+ ],
+ "before": [
+  {
+   "cut": {
+    "rzpmmo7-0": true,
+    "rzpmmo7-1": true,
+    "rzpmmo7-2": true,
+    "rzpmmo7-3": true
+   },
+   "red": [
+    "Hall 1: no door to the outside yet",
+    "Hall 2: no door to the outside yet",
+    "Hall 3: no door to the outside yet",
+    "Hall 4: no door to the outside yet"
+   ]
+  }
+ ],
+ "after": [
+  {
+   "cut": {
+    "rzpmmo7-0": true,
+    "rzpmmo7-1": true,
+    "rzpmmo7-2": true
+   },
+   "red": [
+    "Hall 1: no door to the outside yet",
+    "Hall 2: no door to the outside yet",
+    "Hall 3: no door to the outside yet",
+    "Hall 4: no door to the outside yet"
+   ]
+  }
+ ],
+ "ids": [
+  [
+   "rzpmmo7-0",
+   "rzpmmo7-1",
+   "rzpmmo7-2",
+   "rzpmmo7-3"
+  ],
+  [
+   "rzpmmo7-0",
+   "rzpmmo7-1",
+   "rzpmmo7-2"
+  ]
+ ],
+ "row": "rzpmmo7",
+ "doors": [
+  {},
+  {}
+ ]
+}

@@ -23,6 +23,27 @@
 - The Furniture tab is now a grid of cards, each with its drawing, name and size, sorted under Seating, Beds, Tables, Bath, Kitchen, Storage, Trees, Planting, Lights and Signs, with a chip for each. One press goes back to the single small row. While a piece is in your hand the cards step aside, so the whole plan is free to put it down.
 - In 3D, furniture is no longer plain boxes. Each piece is lifted from its own plan drawing: the outline becomes the seat, top or case, the bold stroke stands up as the back or headboard, cushions and pillows sit on top, stools and table bases stand on posts, and trees are a trunk under a soft, see-through crown at a typical height for their kind. Walls and the rest of the building are not changed.
 
+## Not released yet · curved stairs, open atriums
+- A run can bend. Pick "Bent" in the stair tray: click where it starts, where it ends, then how far it bows out. The whole turn keeps to 15° steps (hold Alt to bend freely). Started from a dot after another run, it leaves the way that run ends and you only point where it should go.
+- A run can carry straight on with no landing: the dot one tread past the end of a run says "Carry on, no landing". A straight start that becomes a spiral is one flight of treads.
+- After drawing, drag the small diamond in the middle of a run to bend or straighten it, or type the turn on the card ("90 left", "180 right", "straight"). The runs after it move with its end; the risers stay.
+- How a stair is built: Solid (one sculpted body with a smooth underside), On a beam (thin treads floating on one central beam) or Blocks. Stone joins concrete, wood and steel.
+- Railings: Posts, Glass (panels under a handrail), Solid side (a full-height side in the stair's own material) or Slats. They follow the curve. The card sets the railing height.
+- Walls and guards have Circle: click the middle, then how far out. A round guard on an upper level, with the room inside set to "Open to below" and the new "Open to the sky" on the top level, cuts a round hole in the floor and in the roof.
+- Fixed: a stair rising inside a room open to below had a lid over it. Where its hole and the room's hole overlapped they cancelled out, and the floor came back there. The holes in a floor are now joined first.
+- An opening in a guard (or any wall lower than a person) is a gap all the way up. Before, an "Arch" there kept a round top that sprang from the floor, so part of the guard still stood across the gap.
+- Fixed: in IFC, a wall curved exactly half a circle (two of them make a round guard) was written with broken arcs that some readers refuse.
+- A run that carries straight on into the next is one flight: the advice that a flight climbs too far with no landing now counts it whole.
+- IFC: curved flights (CURVED, in a CURVED_RUN_STAIR or SPIRAL_STAIR), the beam as a stringer, glass panels as glass plates, railings as handrail, guardrail or balustrade. Checked by IfcOpenShell, which shares no code with Stroom; not yet opened in Revit or another design program.
+- Code advice, off unless you turn it on: tread width at the narrow end and 12 in from it on a bent run, railing height, and gaps in a railing of posts only. Values recalled from IRC 2021, still to verify against the text. They never block or change a stair.
+
+## Not released yet · stairs you draw run by run
+- The stair tool has no fixed shapes any more. Click where a run's first riser stands and where the run ends: it counts the risers as you go. Then click where the next run starts and where it ends. A landing forms between the runs, and dots offer the spots that make a square landing for a turn left, right or back. The stair is made when the last riser is drawn. Enter makes it sooner (the last run takes the rest), Backspace takes back a run, Esc drops it.
+- After drawing, drag the end of a run to add or take away risers, or drag where a run starts to move it. The landing reshapes. The card lets you type each run's risers and each landing's depth.
+- Railings on the left, the right, both or neither, in steel or wood, follow the runs and go round the landings. Flights and landings can be concrete, wood or steel. Both show in plan and in 3D.
+- IFC export now writes the stair itself, not only the hole above it: a stair made of its flights (each with its true treads, risers and the slab under them), its landings and its railings, with what they are made of. Checked by IfcOpenShell, an IFC reader that shares no code with Stroom.
+- Stairs in older drawings stay exactly as they were. "Draw it as runs" on the stair's card makes one editable run by run, with the same treads.
+
 ## Not released yet · the Studio is the planner
 - The planner opens in the Studio: the drawing fills the window, and clear glass holds one bar of tools, the project and level names, and the views. Every tool opens a tray above the bar with knobs, sliders and small pictures.
 - The Studio works on the real plan. Lots, projects, versions, history, levels, walls, openings, stairs, lifts, furniture, checks, light, elevation, 3D, sheet, pictures and IFC all go through the same engine and the same saved files as before.
@@ -32,9 +53,23 @@
 - The first click on a door selects it. A second click turns its swing.
 - 3D on an empty lot shows the whole lot. When the public records do not answer, the start card says so and keeps what you typed.
 - Much faster: the sun check on a large floor (SEDIMENT level 8) took about 14 s and now takes under 1 s, with the same answers.
+- The wall tools are all in the Studio: draw any outline, solids with depth, smooth or sharp, entrances, glass depth, frames, posts and rails, and changing one opening of a row. Find has "Section and elevations" and "Solid on a wall".
+- Esc while you hold a knob puts it back. Enter on a knob lets you type its number.
+- Fixed: opening a drawing with no site left the last drawing's streets and buildings around it.
 - The old screen is still there with `?old` in the address, for comparing. It is not worked on any more.
 
 ## Not released yet · arches, drawn on the wall
+- 3D, section, elevation and axonometric now come from one finished solid. Lines appear only where two surfaces really meet: no more stray lines where piers meet arches, and the line where two shapes cross is no longer missing.
+- The section on the sheet is a true cut wherever the line is. It can look four ways, show one level or all, and the same place gives an elevation or an axonometric.
+- A solid or a cut with several outlines can run through them as one smooth surface ("Smooth between"). "Sharp edge here" keeps a real edge at the outline you choose.
+- Curves are rounder: a curved wall is never more than 0.04 in off the true arc, whatever its size.
+- A ledge can now follow a rounded corner, and several corners in a row, and it follows when the corner is changed.
+- Fixed: a slit a hundredth of an inch wide, and a line, where a curved wall runs on into a straight one.
+- Fixed: an outline pulled in past its own other side was accepted and turned the shape inside out. It is now refused, with the reason.
+- Two flares can now run into each other. Each opening keeps its own size and depth, and the ridge falls where the two surfaces cross, in plan, elevation, 3D and IFC. A flare that would reach the glass beside it is still refused, with the reason.
+- A solid on a wall can be cut by the openings of that wall ("Openings cut it"). It follows when an opening moves or changes size.
+- A solid on a wall can go round a corner ("Round the corner"): what runs past the end of the wall goes on along the wall that joins there, with a mitre, at any angle, outside or inside the corner.
+- Fixed: on the presentation sheet, the section of a tall storey ran off the top of the screen. The view now leaves room for the full height of the walls. The section also drew walls 8 ft high whatever the storey; they now rise to the slab above, as in 3D and IFC, and the wall over a tall opening shows as cut.
 - Select a wall and press "Open its elevation" (or I) to see it square on. Drag on it to draw an arch or a rectangle. Pull the crown, the spring line, the sides and the sill, or double-click a size and type it.
 - After one opening is drawn, every even arrangement that fits the wall shows as a small picture with its gap. Point at one to try it on the building, or scroll to change the number, then click or press Enter to keep it. Esc leaves everything as it was.
 - A row remembers its rule. When the wall gets longer or shorter you choose what gives way: the gap, the number or the width. One opening can be changed by itself.
@@ -64,12 +99,22 @@
 - Columns drawn beside a wall, or half in it, now count as being in an opening's way. Before, only walls that ended in it did.
 - Openings can be glass, or just open.
 - Geometry now lists openings that overlap in one wall, and windows that run across another wall.
+- Fixed: undo now takes back a level's height, slab thickness and name. Before, it skipped them and removed your last drawing edit instead.
+- Fixed: a typed distance to the start or end of a wall was ignored without a word when the opening overlapped another. It now goes there, or says why it can't.
+- Fixed: a low wall on an open terrace (under 6 ft) no longer gets its own strip of roof.
+- Fixed: a glass wall on a higher level was drawn 8 ft high when another level was open. It now has its storey's height from everywhere.
+- Fixed: when the IFC window cannot be loaded, Stroom says so. Before, the button did nothing.
 - Fixed: long, gentle freehand curves were drawn up to 16 mm off. They are now within 0.4 mm.
 - Faster: the 3D edges of a large level are worked out up to six times as fast.
-- Not there yet: circles, custom shapes, frames and reveals, a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.
+- Not there yet: a floor that opens behind a tall arch, rows that keep to the columns, and a row that runs round a corner.
 - 13 new browser tests.
 - With an elevation open, the side panel no longer shifts the drawing when it opens or closes. P closes the elevation and opens the furniture library.
 - Fixed: repeating an entrance gave three openings but only one door. Now every copy is a whole entrance: the same door size, height and swing, its own identity, on the same wall, and each can be changed by itself. The card says how many entrances an arrangement gives before you pick it. Fewer entrances, or doors that would get smaller, are asked about first; a door you changed by hand is never the one that goes. Rows saved before this open exactly as they were.
+- Draw any outline on a wall: click corner after corner in the elevation, bend an edge, add or take away corners, and type every place. It can be glass, an open hole, or a solid on the face of the wall. An outline that would cross itself is refused, with the reason.
+- An opening can have more than one outline, each at its own depth in the wall, so a cut can spread, taper or lean from the glass to the face. A solid on a wall works the same way, outward. The glass has its own depth. Every outline follows when the opening changes.
+- Glass can be divided: a frame round any outline, with posts and rails where you put them, and a pair of doors in it.
+- All of this works in curved walls, in rows, in plan, section, 3D and IFC, with undo. A shape that would run into the opening beside it, past the end of its wall or deeper than the wall is refused, and says why. Two flares that meet cannot be joined yet.
+- IFC: these shapes go out as closed solids in flat faces. A curved wall with such an opening goes out with its hole already made, and the export says so.
 
 ## v0.19 · 2026-12-20 · room for the drawing, and frosted panels (not released)
 - The furniture library and the inspector are now frosted glass: the drawing shows through, softly blurred, and moves as you pan. Solid panels when the system asks for less transparency or more contrast, or the browser cannot blur.

@@ -1,0 +1,54 @@
+{
+ "file": "rooms.json",
+ "log": [
+  {
+   "step": "How many: 900",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "Width: 200'",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "Head: 90'",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "Sill: -4'",
+   "ok": true,
+   "shown_as_wrong": true
+  },
+  {
+   "step": "a solid near the end of the wall",
+   "ok": true,
+   "solid": "nd48o1a"
+  },
+  {
+   "step": "solid: past the end of the wall",
+   "ok": true,
+   "said": "Not changed: it runs past the end of the wall"
+  },
+  {
+   "step": "solid: in past its own other side",
+   "ok": true,
+   "said": "Not changed: an outline is pulled in past its own other side"
+  },
+  {
+   "step": "solid: no depth",
+   "ok": true,
+   "said": "Not changed: two outlines are at the same depth"
+  },
+  {
+   "step": "undone: nothing left",
+   "ok": true
+  },
+  {
+   "step": "no page errors",
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

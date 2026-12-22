@@ -1,0 +1,199 @@
+PASS AR01 Turn a rounded corner into curtain wall
+PASS AR02 Move the walls beside a rounded curtain corner
+PASS AR03 A corner drawn cut off at 45 degrees
+PASS C01 Align the grid to an arbitrarily rotated parcel edge
+PASS C02 Draw a wall parallel to that boundary
+PASS C03 Draw a wall perpendicular to the same boundary
+PASS C04 Construct a closed rectangle aligned with the parcel
+PASS C05 Draw parallel to a second lot line with a different orientation
+PASS C06 Switch between global and local axes without modifying geometry
+PASS C07 Disable angular snapping and draw freely
+PASS C08 Accurate dimensions in 2D and 3D
+PASS C09 Save and reopen with the axes
+PASS C10 North and environmental analysis unchanged
+PASS C11 Turn a wall with the rotate grip onto the axes
+PASS CK01 Building code is opt-in advice, counted apart from geometry
+PASS CK02 Furniture goes to the nearest spot that is physically free
+PASS CK03 Code never blocks an edit
+PASS CK04 A door where a pier stands to one side of the wall
+PASS CR01 Type the radius of a rounded corner drawn by clicks
+PASS CR02 Glass round a rounded corner
+PASS CR09 Drag a wall whose rounded corner overlaps it by an inch
+PASS CR10 Drag a thin wall onto a thick column that stands on another wall
+PASS CR11 Doors beside a column drawn in line with their wall
+PASS CR12 Drag a door up to a column that stands at the start of its wall
+PASS CT01 Find a piece by its name, another name for it, room, type or size
+PASS CT02 A picked piece shows on the plan before it is placed
+PASS CT03 Place, turn, undo, redo, copy, save and reopen
+PASS CT04 Favorites and the last pieces, after a reload
+PASS CT05 A card looks like what it places, at two zooms
+PASS CT06 A schematic lift is not a lift
+PASS CT07 Old plans, and a symbol this Stroom does not know
+PASS CT08 On a floor that is slow to check, the preview still keeps up
+PASS CV01 Draw a wave through points (a garden wall)
+PASS CV02 Close a loop (an atrium edge, a pool)
+PASS CV03 Reshape: drag, add and remove points (a reception desk)
+PASS CV04 Run on smoothly between walls (a corridor that bends, a ramp edge)
+PASS CV05 Everything a wall does, on a curve (a school, a gallery)
+PASS CV06 A curved curtain wall and an undulating facade on repeated floors (an office, a hotel)
+PASS DR01 Click a door round all four ways it can hang
+PASS DR02 The next wall and piece are like the last
+PASS DR03 A door close to its neighbours
+PASS DR04 A door beside a smooth curve and beside a square corner
+PASS DR05 A door in a wall that hides a thinner wall
+PASS DW01 The same wall drawn twice
+PASS E01 Extend a curved wall to a wall
+PASS E02 Trim a curved wall at a wall
+PASS E03 Extend a straight wall onto a curved wall
+PASS EL01 Draw an arch on a wall seen square on, and pull its crown
+PASS EL02 Try arrangements of one arch along 30 m
+PASS EL03 Change the number with the wheel, and get out with Esc
+PASS EL04 A row of arches, then a longer wall, one arch by itself, and reopening
+PASS EL05 Make the wall too short for its arches
+PASS EL06 Double-click a size and type it
+PASS EL07 Spread arches over a wall with a door in it and a wall behind it
+PASS EL08 Save arches in a straight and a curved wall as IFC
+PASS EL09 A wall typed higher than its level
+PASS EL10 Draw arches two storeys high
+PASS EL11 Draw a tall arch where the wall above stops, and one that ends inside the floor
+PASS EL12 Keep gap and width in a row with no end gaps, then make the wall longer
+PASS EL13 Save two-storey arches as IFC, one file for each level
+PASS EL14 Fit arches between columns, then move a column
+PASS EL15 A tall arch with glass where a floor passes
+PASS EL16 Change one arch between columns, then put a column before it and take it away
+PASS EL17 Make one arch of a row an entrance
+PASS EL18 A wall typed at 270 degrees is exactly square
+PASS EL19 An entrance whose opening a wall runs across is no way in
+PASS EL20 Esc with the pointer resting on a number
+PASS EL21 The elevation shows a hole only where the wall is cut
+PASS EL22 Put a row with an entrance in it between the columns, and back to even spacing
+PASS EL23 Ask for an arrangement that has no opening for the entrance, or no clear one
+PASS EL24 A column drawn where an entrance of a row stands, and a plan made before this
+PASS EL25 A column beside an entrance, touching it, and one that gives its number to a neighbour
+PASS EL26 Another number for an evenly spaced row with an entrance
+PASS EL27 A column that moves an entrance along the wall, and one that just does not
+PASS EL28 Another number for a row with an entrance: how far it goes, and putting it back
+PASS EL29 A column that would take ordinary openings away
+PASS EL30 Repeat a tall arch in five steps where columns on two levels stand in the way
+PASS EL31 Repeat an opening along part of a wall, more than fit, and the evenly spaced one that runs into columns
+PASS EL32 Chosen places when the wall or a column changes afterwards
+PASS EL33 Repeat an entrance: every copy is a whole entrance
+PASS EL34 An opening that comes back to a row is a new one
+PASS EL35 A row that grows with its wall or its columns gives new openings new ids
+PASS F01 Rotate furniture using R
+PASS F02 Flip a supported architectural entity
+PASS F03 Duplicate and move furniture
+PASS FG01 The drawing shows through both panels, blurred, and follows a pan
+PASS FG02 Reduced transparency and more contrast
+PASS FG03 The inspector shows what is in hand
+PASS FG04 Find and place a piece with the keyboard, and by dragging
+PASS FG05 A tall building beside the tool rail
+PASS FN01 Furniture stands where you put it
+PASS G01 Join straight and curved walls
+PASS G02 Join two curved walls
+PASS G03 Draw a glazed shower enclosure
+PASS G04 Construct a curtain wall
+PASS GE01 Draw any outline, corner by corner, then change it
+PASS GE02 A cut between two outlines at two depths
+PASS GE03 Divide an outline with posts and rails
+PASS GE04 A solid on the wall, and a shape that cannot be made
+PASS GE05 Drawn clockwise, and a flare in a curved wall
+PASS GE06 The section of a tall storey is on the screen
+PASS GE07 Two flares that run into each other
+PASS GE08 Openings cut a solid
+PASS GE09 A solid goes round a corner
+PASS GE10 Without the library for joining solids
+PASS GE11 A surface that runs smoothly through its outlines, and an edge where one is wanted
+PASS GE12 A solid follows a rounded corner, also when the corner is changed later
+PASS GE13 The section is the real cut, wherever the line is
+PASS GE14 A curve runs on into a straight wall without a slit or a line
+PASS GE15 Every plain opening is in the finished solid
+PASS GE16 The section through all levels
+PASS GR01 A finer grid when zoomed in
+PASS GT01 Name a room and say what it is for (a school)
+PASS GT02 Open a floor (a house stair hall, a curved edge)
+PASS GT03 Repeat a floor, linked and separate (flats, offices)
+PASS GT04 A 45 ft storey (a hangar, an arena)
+PASS GT05 Door sizes (a clinic)
+PASS GT06 A piece of any size, and a mark on the floor (a warehouse, a court)
+PASS GT07 A floor past the glass (a balcony, a loading dock, a terrace)
+PASS GT08 A wall standing free inside a floor (a gallery, an office)
+PASS GT09 Open a floor on levels linked to the ground floor (a small atrium block)
+PASS I01 Click a door swing symbol
+PASS I02 Click a window symbol
+PASS I03 Drag across empty space in selection mode
+PASS I04 Select multiple architectural entities
+PASS I05 Select overlapping objects
+PASS I06 Drag an existing control point
+PASS I07 Press Escape during drawing
+PASS I08 Enter a numeric dimension and press Enter
+PASS IF01 Export IFC: look at the window, then get out of it four ways
+PASS IF02 Export IFC: save the level, move a wall, save it again
+PASS IF03 Export IFC: only the walls that are selected
+PASS IM01 Open a project file over your own drawing
+PASS L01 Add a level above
+PASS L02 Extend a wall on any level
+PASS L03 Levels in 3D
+PASS L04 Save and reopen with levels
+PASS LB01 Zoom from the whole site to one room on a floor of 41 rooms
+PASS LB02 Wheel slowly back and forth over a threshold, and pan
+PASS LB03 Select a room far out, and set how many labels show
+PASS LB04 Export the plan from two zooms
+PASS LB05 Dimensions while a door is moved in a tight spot
+PASS LF01 Place a lift with two clicks
+PASS LF02 One lift through a building
+PASS LF03 Lift checks
+PASS LF04 Edit, move and reopen a lift
+PASS M01 Search an address on the map and use its lot
+PASS M02 See vacant land and pick a vacant lot
+PASS M03 Where parcel data exists, and a point anywhere else
+PASS MG01 Let go of everything while an elevation is open
+PASS MG02 Furniture and help while an elevation is open
+PASS MG03 Pick a piece of furniture while Stroom is asking about an entrance
+PASS NS01 A nightstand beside the head of a bed
+PASS O01 Drag an existing door along its wall
+PASS O02 Drag an existing window
+PASS O03 Rehost an opening to another wall
+PASS O04 Move a curved host wall
+PASS O05 Delete a door
+PASS P01 Drag a piece between two others
+PASS P02 Space three or more pieces evenly
+PASS R01 Undo and redo each supported command
+PASS R02 Save and reopen a modified project
+PASS R03 Switch between 2D and 3D
+PASS R04 Resize the browser viewport
+PASS R05 Test mobile touch interaction
+PASS RP01 Undo takes back a storey height, a slab and a level name
+PASS RP02 A typed distance works when openings overlap
+PASS RP03 A low wall on an open terrace holds no roof
+PASS RP04 A glass wall on a higher level is as high as its storey, seen from any level
+PASS RP05 The IFC window says so when it cannot open
+PASS S01 Draw four walls forming a rectangle away from the grid
+PASS S02 Draw a wall perpendicular to an angled wall
+PASS S03 Align a new endpoint with a previously established point
+PASS S04 Draw parallel walls at a specified distance
+PASS S05 Disable snapping temporarily
+PASS SL01 Type how thick a floor slab is, on one level and on all
+PASS ST01 Draw a stair with the stair tool
+PASS ST02 The stair opens the slab above and leads up
+PASS ST03 Stair code checks
+PASS ST04 Edit a stair
+PASS ST05 Save and reopen with stairs
+PASS ST06 A stair in a tall storey
+PASS SV01 A project too big for quick storage
+PASS SV02 Reshape a curved wall with a door in it
+PASS SV03 The browser crashes on a big drawing
+PASS SV04 Put things back to their default, then close and reopen
+PASS T01 Turn a selection with the rotate grip
+PASS T02 Type an angle while turning
+PASS TB01 One drawing open in two tabs
+PASS TB02 Edit an old version in a second tab
+PASS TB03 Two tabs, with the quick storage full
+PASS TF01 Start at an address with no lot line
+PASS TF02 Add a level over a plan with small round corners
+PASS TF03 Select a wall on a floor of 480 walls
+PASS TL01 Type lengths that miss a corner by a hair
+PASS TW01 A bedroom with a glass wall onto a terrace
+PASS W22 Move a wall that has a column drawn on it
+PASS X01 Regression: wall/geometry/site test pages still pass
+PASS X02 Performance: inference and preview on a large plan

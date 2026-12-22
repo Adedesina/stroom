@@ -1,3 +1,4 @@
+import { EXTRA } from './form.js';
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS, wallT } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
@@ -145,7 +146,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m, arcs = fa
     const st = s.stairs?.[id]; if (!st) continue;
     [st.x, st.y] = T(st.x, st.y);
     const du = [Math.cos(st.a), Math.sin(st.a)]; st.a = Math.atan2(b * du[0] + d * du[1], a * du[0] + c * du[1]);
-    if (det < 0) st.side = -(st.side ?? 1);
+    if (det < 0) { st.side = -(st.side ?? 1); if (st.runs) st.runs = st.runs.map((r) => ({ ...r, b: -r.b, d: -r.d, ...(r.c ? { c: -r.c } : {}) })); }   // runs are kept in the stair's own frame: a mirror flips them across it
   }
   for (const id of rooms) { const t = s.rooms?.[id]; if (t) [t.x, t.y] = T(t.x, t.y); }
   const set = new Set(walls.filter((id) => s.walls[id]));
@@ -157,6 +158,9 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m, arcs = fa
   for (const id of set) {
     const w = s.walls[id]; [w.x1, w.y1] = T(w.x1, w.y1); [w.x2, w.y2] = T(w.x2, w.y2); mapCurve(w, T);
     if (det < 0 && w.bulge) w.bulge = -w.bulge;
+  }
+  if (det < 0) for (const o of [...Object.values(s.wins), ...Object.values(s.rows || {}).flatMap((r) => [r, ...Object.values(r.own || {}).map((v) => ({ v, wall: r.wall, fill: v.fill ?? r.fill }))])]) if (set.has(o.wall)) {      // its first face becomes its second
+    const T = s.walls[o.wall].thick ?? 4.5, q = o.v || o; if (q.deep != null) q.deep = tidy6(T - q.deep); if (q.side) q.side = -q.side; if (q.outs && o.fill !== 'solid') q.outs = q.outs.map((e) => ({ ...e, d: tidy6(T - e.d) }));
   }
   if (det < 0) for (const o of Object.values(s.doors)) if (set.has(o.wall)) o.swing = -(o.swing ?? 1);
   for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); carry(s, id, at.filter((a) => !gone.has(a.o)), { along: arcs }); }
@@ -206,6 +210,7 @@ function removeWall(s, id) {
 export function applyOp(s, op) { applyOne(s, op); if (s.rows) settleRows(s); return s; }
 function applyOne(s, op) {
   switch (op.t) {
+    case 'setLevel': case 'dropLevel': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
       for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass']) if (op[k] != null) w[k] = structuredClone(op[k]);
@@ -221,8 +226,8 @@ function applyOne(s, op) {
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
     case 'delDoor': delete s.doors[op.id]; break;
-    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}), ...(op.door ? { door: { ...op.door } } : {}) }; break;
-    case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; if (op.set.door === null) delete s.wins[op.id].door; } break;
+    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}), ...(op.door ? { door: { ...op.door } } : {}), ...Object.fromEntries(EXTRA.filter((k) => op[k] != null).map((k) => [k, structuredClone(op[k])])) }; break;
+    case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; if (op.set.door === null) delete s.wins[op.id].door; for (const k of EXTRA) if (op.set[k] === null) delete s.wins[op.id][k]; } break;
     case 'delWin': ownChange(s, op.id, null); delete s.wins[op.id]; break;
     // a row (rows.js): openings spread along a wall by one rule
     case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;
@@ -233,14 +238,14 @@ function applyOne(s, op) {
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
-    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
-    case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], op.set); break;
+    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}) } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
+    case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], structuredClone(op.set)); break;
     case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
     // what a person says about a room (spaces.js): a tag at a point on its floor. An empty value clears that part.
     case 'setRoom': {
       const t = ((s.rooms ||= {})[op.id] ||= { id: op.id, x: op.x, y: op.y });
       for (const [k, v] of Object.entries(op.set || {})) { if (v == null || v === '' || v === false) delete t[k]; else t[k] = v; }
-      if (!t.name && !t.use && !t.open) delete s.rooms[op.id]; break;
+      if (!t.name && !t.use && !t.open && !t.sky) delete s.rooms[op.id]; break;
     }
     case 'batch': for (const o of op.ops) applyOne(s, o); break;
     case 'xform': xform(s, op); break;
@@ -287,6 +292,8 @@ export function describeOp(op, names = {}) {
     case 'group': return 'Grouped a selection';
     case 'ungroup': return 'Ungrouped';
     case 'setFlags': return op.label || 'Changed lock or visibility';
+    case 'setLevel': return op.label || 'Changed a level';
+    case 'dropLevel': return op.label || 'Deleted a level';
     default: return op.t;
   }
 }

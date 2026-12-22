@@ -14,7 +14,7 @@ INFO = '({walls:Object.keys(window.__rg.state.walls).length,doors:Object.keys(wi
 try:
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel='chrome', headless=True); pg = b.new_context(viewport={'width': 1440, 'height': 900}).new_page()
-        u = User(pg, ROOT / f'docs/deficiencies/shots{"" if RUN == "run1" else "-" + RUN}'); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
+        u = User(pg, ROOT / f'docs/deficiencies/shots{"" if RUN == "run1" else "-" + RUN}'); pg.goto(f'http://127.0.0.1:{PORT}/?old'); pg.wait_for_function('window.__rg && window.__rg.A')
         u.step('start without a site', lambda: u.read('({start_card:!document.getElementById("start").hidden, text:document.getElementById("start").innerText.slice(0,200)})'))
         u.shot('S0-start')
         def site():

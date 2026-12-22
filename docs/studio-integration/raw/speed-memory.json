@@ -1,0 +1,86 @@
+{
+ "pm1": {
+  "hotel-nopiers": {
+   "edit": 100.2,
+   "edit_with_elevation": 98.4,
+   "edit_with_3D": 171.7,
+   "memory_MB": 37
+  },
+  "hotel-piers": {
+   "edit": 106.1,
+   "edit_with_elevation": 107.7,
+   "edit_with_3D": 180.2,
+   "memory_MB": 38
+  },
+  "rooms": {
+   "edit": 9.7,
+   "edit_with_elevation": 9.6,
+   "edit_with_3D": 10,
+   "memory_MB": 16
+  },
+  "errors": []
+ },
+ "pi1": {
+  "hotel-nopiers": {
+   "edit": 100.8,
+   "edit_with_elevation": 125.2,
+   "edit_with_3D": 171.2,
+   "memory_MB": 38
+  },
+  "hotel-piers": {
+   "edit": 112,
+   "edit_with_elevation": 111,
+   "edit_with_3D": 179.3,
+   "memory_MB": 39
+  },
+  "rooms": {
+   "edit": 9.2,
+   "edit_with_elevation": 10.7,
+   "edit_with_3D": 9.6,
+   "memory_MB": 17
+  },
+  "errors": []
+ },
+ "pm2": {
+  "hotel-nopiers": {
+   "edit": 102.2,
+   "edit_with_elevation": 142.2,
+   "edit_with_3D": 171.7,
+   "memory_MB": 37
+  },
+  "hotel-piers": {
+   "edit": 105.1,
+   "edit_with_elevation": 109.7,
+   "edit_with_3D": 179.3,
+   "memory_MB": 38
+  },
+  "rooms": {
+   "edit": 9.4,
+   "edit_with_elevation": 9.8,
+   "edit_with_3D": 10,
+   "memory_MB": 16
+  },
+  "errors": []
+ },
+ "pi2": {
+  "hotel-nopiers": {
+   "edit": 99.6,
+   "edit_with_elevation": 121.9,
+   "edit_with_3D": 171.4,
+   "memory_MB": 38
+  },
+  "hotel-piers": {
+   "edit": 107.9,
+   "edit_with_elevation": 116.6,
+   "edit_with_3D": 179.5,
+   "memory_MB": 39
+  },
+  "rooms": {
+   "edit": 9.7,
+   "edit_with_elevation": 9.7,
+   "edit_with_3D": 9.7,
+   "memory_MB": 17
+  },
+  "errors": []
+ }
+}

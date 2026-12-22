@@ -1,0 +1,36 @@
+// csg.js: joining and cutting closed solids (2026-12-21), by Manifold 4.0.0 (vendor/manifold, Apache-2.0). Everything else in the app is our own geometry;
+// this is asked only where one solid has to be cut by, joined to or trimmed against another one. Meshes are those of loft.js: { v: [[x, y, z]...], t: [[i, j, k]...] }.
+// Nothing comes back unchecked: a result that is not closed is { say }. If the library could not be loaded, READY is false and callers say what they can't do.
+import Module from '../vendor/manifold/manifold.js';
+import { closed, volume, named } from './loft.js';
+
+let M = null;
+try { M = await Promise.race([Module({ locateFile: () => new URL('../vendor/manifold/manifold.wasm', import.meta.url).href }), new Promise((_, no) => setTimeout(() => no(new Error('timed out')), 15000))]); M.setup(); } catch (e) { M = null; console.warn('Joining and cutting solids is not available:', e?.message || e); }
+export const READY = !!M;
+
+// solids of the library, made from meshes of ours, for as long as fn runs. fn(solids, lib) gives one back, which is read out as a mesh: closed, or { say }
+function run(meshes, fn) {
+  if (!M) return { say: 'joining and cutting solids could not be loaded' };
+  const bin = [], keep = (x) => { bin.push(x); return x; };
+  try {
+    // every surface of every mesh gets a number of its own, so that afterwards each triangle still says where it came from
+    let n = 1; const S = meshes.map((m0) => { const m = named(m0), at = new Map(), id = m.t.map((t) => { if (!at.has(t.s)) at.set(t.s, n++); return at.get(t.s); }), g = new M.Mesh64({ numProp: 3, vertProperties: Float64Array.from(m.v.flat()), triVerts: Uint32Array.from(m.t.flat()), faceID: Uint32Array.from(id) }); return keep(new M.Manifold(g)); });
+    return out(keep(fn(S, keep)));
+  } catch (e) { return { say: 'a solid could not be joined or cut' }; }
+  finally { for (const x of new Set(bin)) x.delete(); }
+}
+function out(s) {
+  if (s.isEmpty()) return { v: [], t: [] };
+  const g = s.getMesh64(), n = g.numProp, to = new Map(), v = [], t = []; const F = g.mergeFromVert || [], T = g.mergeToVert || [], join = new Map(Array.from(F, (a, i) => [a, T[i]]));
+  const at = (i) => { while (join.has(i)) i = join.get(i); if (!to.has(i)) to.set(i, v.push([...g.vertProperties.subarray(i * n, i * n + 3)]) - 1); return to.get(i); };
+  for (let i = 0; i < g.triVerts.length; i += 3) { const q = [at(g.triVerts[i]), at(g.triVerts[i + 1]), at(g.triVerts[i + 2])]; q.s = g.faceID[i / 3]; t.push(q); }
+  const m = { v, t }; return closed(m) && volume(m) > 0 ? m : { say: 'a solid that was joined or cut is not closed' };
+}
+// a less all of the others
+export const minus = (a, list) => (list.length ? run([a, ...list], (S, keep) => { const c = S.length > 2 ? keep(M.Manifold.union(S.slice(1))) : S[1]; return S[0].subtract(c); }) : a);
+export const joined = (list) => (list.length > 1 ? run(list, (S) => M.Manifold.union(S)) : list[0]);
+export const common = (a, b) => run([a, b], (S) => S[0].intersect(S[1]));
+// what lies on the side the arrow n points to of the plane n . p = c
+export const trimmed = (m, n, c) => { const l = Math.hypot(...n); return run([m], (S) => S[0].trimByPlane(n.map((x) => x / l), c / l)); };
+// what it covers seen from above: rings of [x, y]
+export function shadow(m) { let r = []; run([m], (S, keep) => { r = keep(S[0].project()).toPolygons().map((p) => p.map(([x, y]) => [x, y])); return S[0].translate(0, 0, 0); }); return r; }

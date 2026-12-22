@@ -72,7 +72,7 @@ srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(PORT)], cwd
 try:
     with sync_playwright() as pw:
         ctx = pw.chromium.launch_persistent_context(str(PROFILE), channel='chrome', headless=True, viewport={'width': 1440, 'height': 900}, accept_downloads=True); pg = ctx.pages[0]
-        u = User(pg, OUT); pg.goto(f'http://127.0.0.1:{PORT}/'); pg.wait_for_function('window.__rg && window.__rg.A')
+        u = User(pg, OUT); pg.goto(f'http://127.0.0.1:{PORT}/?old'); pg.wait_for_function('window.__rg && window.__rg.A')
         count = lambda: u.read('({walls: Object.keys(window.__rg.state.walls).length, doors: Object.keys(window.__rg.state.doors).length, wins: Object.keys(window.__rg.state.wins).length, furn: Object.keys(window.__rg.state.furn).length, rooms: window.__rg.A.rooms.length})')
         SAFE = (330, 140, 1070, 740)
 

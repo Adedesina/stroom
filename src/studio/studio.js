@@ -35,7 +35,7 @@ export const PAPER = '#ecebe8';
 const TOOLS = [['select', 'Select', 'select', 'V'], ['wall', 'Wall', 'wall', 'W'], ['opening', 'Opening', 'arch', 'O'], ['stairs', 'Stairs', 'stair', 'T'], ['furniture', 'Furniture', 'sofa', 'P'], ['turn', 'Turn', 'rotate', 'M'], ['light', 'Light', 'sun', 'L'], ['check', 'Check', 'check', 'K']];
 const TRAY = { select: SelectTray, wall: WallTray, opening: OpeningTray, stairs: StairTray, turn: TurnTray, light: LightTray, check: CheckTray, view: ViewTray, history: HistoryTray };
 const TITLES = { site: 'Site', rooms: 'Rooms', level: 'This level', checks: 'Everything found', ideas: 'Suggestions', versions: 'Versions', all: '' };
-const LINES = new Set(['wall', 'arc', 'curve']);
+const LINES = new Set(['wall', 'arc', 'curve', 'circle']);
 export const nice = (t) => String(t || '').split(',')[0].toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
 export class Studio {
@@ -102,8 +102,8 @@ export class Studio {
   held() { if (!this.card) return; this.card.show(); this.tray?.sync(); this.start(); this.stood(); }
   // an elevation opened or closed
   opened(e) { document.body.classList.toggle('facing', !!e); if (e) { this.shutTray(true); this.open('opening'); } else { this.face = null; this.hold?.remove(); for (const p of this.parts || []) p.remove(); this.hold = this.parts = null; if (this.trayK === 'opening') this.shutTray(); } this.sync(); this.glass.changed(); }
-  // the fields and the arrangements of an elevation stand in the Opening tray
-  take(box) { this.parts = [box.querySelector('#evP'), box.querySelector('#evO'), box.querySelector('#evIn')]; this.store.append(this.hold = h('div', { hidden: true }, this.parts[0], this.parts[1])); }
+  // the fields, the outlines and the arrangements of an elevation stand in the Opening tray
+  take(box) { const q = (s) => box.querySelector(s); this.parts = [q('#evP'), q('#evS'), q('.ev-up'), q('#evO'), q('#evIn')]; this.store.append(this.hold = h('div', { hidden: true }, ...this.parts.slice(0, 4))); }
   // ---- views ----
   go(m, target) {
     const S = this.api, now = this.mode; this.shutMenu(); this.shutFind(); if (m === now) return m === 'elev' ? S.elev.close() : undefined; if (S.placing) S.disarm(); this.shutShelf();
@@ -171,10 +171,10 @@ export class Studio {
   alone(v) { if (v === !!this.solo) return; this.shutMenu(); this.shutFind(); this.shutTray(); this.shutShelf(); this.shutSheet(); this.solo = v; for (const p of [this.home, this.view, this.dock]) p.hidden = v; this.reads?.sync(); this.bead.hidden = !v; this.held(); this.glass.refresh(); if (v) this.say('Only the drawing. Press \\ for the tools'); else this.note.classList.remove('on'); }
   // ---- keys: the Studio's own first; every other key is the planner's, as it was ----
   key(e) {
-    if (e.key === 'Tab') this.stage.classList.add('tabbed'); if (document.getElementById('ifcDlg') || document.querySelector('.lotmap')) return; const t = e.target, typing = t?.matches?.('input:not([type=range]):not([type=checkbox]), select, textarea'), S = this.api, k = e.key, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (e.key === 'Tab') this.stage.classList.add('tabbed'); if (document.getElementById('ifcDlg') || document.querySelector('.lotmap')) return; const t = e.target, typing = t?.matches?.('input:not([type=range]):not([type=checkbox]), select, textarea'), S = this.api, k = e.key, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); }, turning = k === 'Escape' && this.tray?.knobs.find((q) => q.held); if (turning) { stop(); return turning.cancel(); }
     if (k === 'Escape' && !typing) { if (this.cmd || this.menuP || this.sheetP) { stop(); this.shutFind() || this.shutMenu() || this.shutSheet(); return; } if (S.elev || S.busy()) return; if (this.card.wide) { stop(); return this.card.grow(false); } if (S.ui.selSet.size || S.ui.roomPt) return; if (S.ui.setIn) { stop(); S.ui.setIn = null; return this.sync(); } if (this.trayP) { stop(); const n = this.trayK; if (n === 'view') return this.go('plan'); this.shutTray(); if (S.ui.tool !== 'select') S.setTool('select'); if (this.stage.classList.contains('tabbed')) this.at(n)?.focus({ preventScroll: true }); return this.sync(); } if (this.libP) { stop(); return this.shutShelf(); } if (this.solo) { stop(); return this.alone(false); } return; }
     if (typing) return; if (t?.matches?.('[role=slider], input[type=range]') && /^(Arrow|Page|Home|End)/.test(k)) return; const mod = e.metaKey || e.ctrlKey; if (mod && k.toLowerCase() === 'k') { stop(); return this.find(); } if (mod || e.altKey || S.typed()) return; const c = k.toLowerCase(), some = S.ui.selSet.size > 0;
-    if ((k === 'Enter' || k === ' ') && t?.closest?.('#studio')) return e.stopImmediatePropagation();
+    if ((k === 'Enter' || k === ' ') && t?.closest?.('#studio')) { const n = k === 'Enter' && this.tray?.knobs.find((q) => q.el === t); if (n) { e.preventDefault(); n.type(); } return e.stopImmediatePropagation(); }      // Enter on a knob: type its number
     const does = { '/': () => this.find(), '\\': () => this.alone(!this.solo), 0: () => S.fit(), 1: () => this.go('plan'), 2: () => this.go('elev'), 3: () => this.go('axon'), '?': () => this.keys(), p: () => this.furnish(), v: () => { S.setTool('select'); if (this.trayK && this.trayK !== 'select') this.shutTray(); this.sync(); }, w: () => this.line('wall'), a: () => this.line('arc'), c: () => this.line('curve'), t: () => this.climb('stair'), u: () => this.climb('lift'), g: () => this.use('select', true), k: () => this.use('check') };
     if (!some) Object.assign(does, { o: () => this.use('opening'), l: () => this.use('light'), m: () => this.use('turn') }); const f = does[c]; if (!f) return; stop(); f();
   }

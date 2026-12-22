@@ -1,0 +1,11 @@
+02 hotel-piers same as before
+03 hotel-piers same as before
+02 e-rooms same as before
+02 e-clear same as before
+02 e-partial same as before
+02 e-second same as before
+03 rooms same as before
+03 clear same as before
+04 rooms same as before
+05 rooms same as before
+116 s

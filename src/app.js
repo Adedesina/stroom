@@ -10,7 +10,7 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
@@ -18,12 +18,13 @@ import * as siteC from './site.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary } from './lifts.js';
-import { stairPlan, turnsFor, stairDefaults, stairSummary, SHAPES as STAIR_SHAPES } from './stairs.js';
+import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
+import { READY as BUILT, partsOf, builtLevel } from './built.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
 import { distributeOp, spacingSnap } from './spacing.js';
@@ -91,7 +92,7 @@ hist.onSave((ok) => {
 // Two windows on one drawing: an idle one follows; one with edits of its own keeps them as a separate copy, and both are offered.
 function openProject(p, at = p.activeLevel) {
   project = p; siteC.compartments(project); lv.ensureLevels(project); if (project.levelOrder.includes(at)) project.activeLevel = at;
-  lvCache.clear(); siteKey = ''; preview = null;
+  lvCache.clear(); siteKey = null; preview = null;      // null: work the surroundings out again, also when the new file has none
 }
 let following = false, again = false;
 async function followOther() {
@@ -168,7 +169,7 @@ function aopts(sx = state) {
   let lf = null; const lifts = () => (lf ||= liftsAt(liftsOf(Ls.length ? Ls.map((l, i) => ({ id: l.id, state: i === cur ? sx : levelState(l.id) })) : [{ id: project.activeLevel, state: sx }]), cur));
   return { code: ui.lens.code, access: ui.lens.access, sun: ui.lens.sun ? ui.sun : null, shade: neighboursOf(ui.siteGeo), baseFt: (lv.activeLevel(project)?.elev || 0) / 12, at: siteAt(), lot: ui.siteGeo?.lot?.P || null, upper: !!(stack && stack.cur > 0), ground: !!stack && stack.cur === 0, below,
     stairs: [...plansOf(sx, curHeight(), curOver()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), through: Ls[cur]?.through, tall: Ls.length, above: !!up, aboveName: up?.name,
-    aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [] };
+    aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [], aboveFp: up?.fp || [], belowCover: cur > 0 ? Ls[cur - 1].cover || [] : [] };
 }
 // stairs (stairs.js): each level's stairs re-planned from its own floor-to-floor height
 const curHeight = () => project.compartments[project.activeLevel]?.height || lv.levelHeightDefault();
@@ -177,8 +178,8 @@ const curOver = () => lv.activeLevel(project).over;
 // the stairwells cut in each slab: slab i is opened by the stairs climbing from level i - 1
 // and by the rooms on level i that are open to below
 // and by tall openings: the floor stops at their glass (through.js)
-const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? [...(levels[i - 1].stairPlans || []).flatMap((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => x.outline), ...(l.opens || []), ...atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])] : []));
-const coverOf = (s, geo, fp) => { const g = lv.guardsOf(s); return g.size ? lv.footprint(geo, g) : fp; };
+const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? lv.holesOf([...(levels[i - 1].stairPlans || []).map((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => [x.outline]), l.opens || [], atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])]) : []));
+const coverOf = (s, geo, fp) => { const g = lv.openAbove(s); return g.size ? lv.footprint(geo, g) : fp; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
 // ---------- levels ----------
@@ -190,7 +191,7 @@ function levelState(id) {
   const key = lvKey(id), st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(key);
   let s;
   if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last) s = c.s;
-  else { s = hist.stateAt(st); lvCache.set(key, { b: b.id, head: st.head, n: b.ops.length, last, s, A: null }); }
+  else { s = hist.stateAt(st); lvCache.set(key, { b: b.id, head: st.head, n: b.ops.length, last, s }); }
   if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site }; }
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
@@ -199,14 +200,14 @@ function levelState(id) {
 }
 // the solved geometry of a level that is not being edited (cached with its state)
 function levelGeo(id, lifts = []) {
-  levelState(id); const c = lvCache.get(lvKey(id)), k = lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : '';
-  if (c.A && c.liftKey !== k) c.A = null;      // a lift that moved on another level cuts its doors here again
-  if (!c.A) c.cut = null; c.liftKey = k; return (c.A ||= analyze(c.s, { lifts }));
+  // by the height its walls have and by the lifts that cut doors here: linked levels can differ in both
+  const clearH = levelState(id).clearH, c = lvCache.get(lvKey(id)), k = clearH + (lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : ''), m = (c.by ||= new Map());
+  if (!m.has(k)) { if (m.size > 7) m.delete(m.keys().next().value); m.set(k, { A: analyze({ ...c.s, clearH }, { lifts }), cut: new Map() }); } return m.get(k);
 }
 // the same with what comes up from the levels below cut out of its walls (through.js). The last few are kept, so pointing to and fro is quick
 function levelCut(id, lifts, through) {
-  const A = levelGeo(id, lifts); if (!through.length) return A;
-  const c = lvCache.get(lvKey(id)), k = JSON.stringify(through), m = (c.cut ||= new Map()); if (!m.has(k)) { if (m.size > 5) m.delete(m.keys().next().value); m.set(k, A.through(through)); } return m.get(k);
+  const { A, cut: m } = levelGeo(id, lifts); if (!through.length) return A;
+  const k = JSON.stringify(through); if (!m.has(k)) { if (m.size > 5) m.delete(m.keys().next().value); m.set(k, A.through(through)); } return m.get(k);
 }
 const withStates = (levels, sx = state) => levels.map((l) => ({ id: l.id, name: l.name, elev: l.elev, clear: l.height - l.over, state: l.id === project.activeLevel ? sx : levelState(l.id) }));
 let stack = null;
@@ -226,6 +227,8 @@ function finishStack() {
   const me = stack.levels[stack.cur]; me.geo = A.geo; me.fp = lv.footprint(A.geo); me.cover = coverOf(state, A.geo, me.fp); me.opens = opensOf(state, A.geo);
   me.stairPlans = (A.stairs || []).filter((p) => !p.lift);
   const sl = lv.slabsOf(stack.levels.map((l) => l.fp), wellsOf(stack.levels), stack.levels.map((l) => l.cover)); stack.slabs = sl.slabs; stack.roof = sl.roof;
+  // a room of the top level open to the sky: the roof has a hole the room's shape (a skylight, an open court)
+  { const top = stack.levels[stack.levels.length - 1], ts = top && (top.id === project.activeLevel ? state : levelState(top.id)), sky = top?.geo && ts ? enclosure(top.geo, Object.values(ts.rooms || {}).filter((t) => t.sky).map((t) => [t.x, t.y])) : []; stack.sky = sky; if (sky.length && stack.roof.length) stack.roof = difference(stack.roof, sky); }
   const way = siteC.inTheWay(ui.siteGeo, stack.levels[0].fp), wk = [...way].sort().join();
   if (ui.siteGeo && wk !== (ui.siteGeo.way || '')) ui.siteGeo = { ...ui.siteGeo, way: wk, buildings: ui.siteGeo.buildings.map((b) => (!!b.way === way.has(b.id) ? b : { ...b, way: way.has(b.id) })) };
   ui.stairsDown = A.stairsIn || [];
@@ -242,6 +245,14 @@ function stack3d() {
   return { cur: stack.cur, upto: stack.cur + (elev?.floors() || 0), whole: !!ui.whole, slabs, roof: stack.roof,
     levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, A: i === stack.cur ? null : cutOf(l, i), stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
+// What the drawings on the sheet are made from (built.js): this level, or all of them, each on its slab. Kept until something changes
+const models = new WeakMap();
+ui.model = (LA) => {
+  if (!BUILT || !LA?.geo?.walls.size) return null; const all = !!ui.secAll && !!stack?.slabs, key = `${all}`, by = models.get(LA) || models.set(LA, new Map()).get(LA), ids = stack?.slabs || null; const had = by.get(key); if (had && had.slabs === ids) return had;
+  const parts = []; let whole = true; if (!stack?.slabs) { const q = partsOf(LA, { clearIn: current().s.clearH ?? null }); if (!q) return null; parts.push(...q); }
+  else { const S = stack3d(), n = S.levels.length, floor = all ? 0 : S.levels[S.cur].elev; S.levels.forEach((l, i) => { if (!all && i !== S.cur) return; const L_ = i === S.cur ? LA : l.A; if (!L_) return; const slab = [[S.slabs[i] || [], -l.slab, 0]]; if (i === n - 1) slab.push([S.roof || [], l.clear, l.height]); else if (!all) slab.push([S.slabs[i + 1] || [], l.clear, l.height]); const q = partsOf(i === S.cur ? L_ : { ...L_, stairs: l.stairs }, { base: l.elev - floor, clearIn: l.clear, slab: slab.filter((q) => q[0].length && q[2] > q[1]) }); if (!q) { whole = false; return; } parts.push(...q); }); }
+  if (!parts.length || !whole) return null; const box = parts.reduce((b, p) => p.mesh.v.reduce((q, [x, y]) => [Math.min(q[0], x), Math.min(q[1], y), Math.max(q[2], x), Math.max(q[3], y)], b), [Infinity, Infinity, -Infinity, -Infinity]), m = { parts, box, slabs: ids, tall: Math.max(...parts.map((p) => p.mesh.v.reduce((a, v) => Math.max(a, v[2]), 0))) }; by.set(key, m); return m;
+};
 function switchLevel(id) {
   if (id === project.activeLevel) return;
   cancelDrag(); if (chain) endChain();
@@ -283,19 +294,26 @@ function twinNote(l) {
   const n = lv.twinsOf(project, l.id).length; if (n < 2) return '';
   return `<p class="note">The same floor on ${n} levels: an edit here changes all ${n}.</p><div class="row">${btn('lvOwn', 'Make this level its own', 'It keeps a copy; the others stay linked')}</div>`;
 }
+// one step in the open level's history, so undo takes back this and not the drawing edit before it
+// Deleting a level is a step on the level you land on, holding the whole level: undo puts it back, redo deletes it again
+function dropLevel(l) {
+  const back = lv.levelBack(project, l.id); if (!lv.removeLevel(project, l.id)) return; lvCache.clear(); ui.selSet.clear();
+  commit({ t: 'dropLevel', id: l.id, back, label: `Deleted ${l.name}` }); renderLevels(); toast(`${l.name} deleted. Undo brings it back`);
+}
+function changeLevel(change, label) { const op = lv.levelStep(project, change, label); if (op) commit(op); return op; }
 function wireLevelPanel() {
   $('repN').onchange = () => { ui.repN = Math.max(1, Math.min(60, Math.round(+$('repN').value) || 1)); $('repN').value = ui.repN; };
   $('repN').onkeydown = (e) => e.stopPropagation(); $('repL').onchange = () => { ui.repSep = !$('repL').value; };
   $('repGo').onclick = () => { const n = Math.max(1, Math.min(60, Math.round(+$('repN').value) || 1)), linked = !!$('repL').value, l = lv.activeLevel(project); if (!Object.keys(state.walls).length) return toast('Draw this floor first'); lv.repeatLevel(project, l.id, n, linked); recompute(); renderLevels(); toast(`${l.name} repeated ${n} time${n > 1 ? 's' : ''}${linked ? ': edit one and all of them change' : ', each its own'}`); };
   if ($('lvOwn')) $('lvOwn').onclick = () => { const l = lv.activeLevel(project); lv.unlinkLevel(project, l.id); lvCache.clear(); recompute(); renderLevels(); toast(`${l.name} is now its own floor`); };
   const l = lv.activeLevel(project);
-  num2($('lvName'), (v) => { lv.renameLevel(project, l.id, v); hist.save(project); renderLevels(); renderPanel(); });
-  num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_H || i > lv.MAX_H) return toast(`Type a height between ${lv.MIN_H / 12} and ${lv.MAX_H / 12} ft, like 10' or 9'6`); lv.setLevelHeight(project, l.id, i); recompute({ keepForks: true }); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
-  const slab = (ids, i) => { const L_ = lv.levelList(project), tight = L_.find((x, k) => x.height - (ids.includes(L_[k + 1]?.id || x.id) ? i : x.over) < 72); if (tight) return toast(`${fmtIn(i)} leaves under 6 ft of wall on ${tight.name}`); lv.setLevelSlab(project, ids, i); recompute({ keepForks: true }); renderLevels(); toast(ids.length > 1 ? `Slabs ${fmtIn(i)} thick on every level` : `${l.name}: slab ${fmtIn(i)} thick`); };
+  num2($('lvName'), (v) => { if (changeLevel(() => lv.renameLevel(project, l.id, v), 'Renamed a level')) renderLevels(); });
+  num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_H || i > lv.MAX_H) return toast(`Type a height between ${lv.MIN_H / 12} and ${lv.MAX_H / 12} ft, like 10' or 9'6`); changeLevel(() => lv.setLevelHeight(project, l.id, i), `${l.name}: ${ftIn(Math.round(i))} floor to floor`); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
+  const slab = (ids, i) => { const L_ = lv.levelList(project), tight = L_.find((x, k) => x.height - (ids.includes(L_[k + 1]?.id || x.id) ? i : x.over) < 72); if (tight) return toast(`${fmtIn(i)} leaves under 6 ft of wall on ${tight.name}`); changeLevel(() => lv.setLevelSlab(project, ids, i), ids.length > 1 ? `Slabs ${fmtIn(i)} thick` : `${l.name}: slab ${fmtIn(i)} thick`); renderLevels(); toast(ids.length > 1 ? `Slabs ${fmtIn(i)} thick on every level` : `${l.name}: slab ${fmtIn(i)} thick`); };
   num2($('lvS'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_SLAB || i > lv.MAX_SLAB) return toast('Type a slab thickness between 2 in and 10 ft, like 8" or 19.75"'); slab([l.id], i); });
   if ($('lvSAll')) $('lvSAll').onclick = () => slab(lv.levelList(project).map((x) => x.id), l.slab);
   $('lvUp').onclick = addLevelAbove;
-  if ($('lvDel')) $('lvDel').onclick = () => { if (!confirm(`Delete ${l.name} and everything drawn on it?`)) return; lv.removeLevel(project, l.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(`${l.name} deleted`); };
+  if ($('lvDel')) $('lvDel').onclick = () => { if (!confirm(`Delete ${l.name} and everything drawn on it? Undo brings it back.`)) return; dropLevel(l); };
 }
 
 // ---------- construction axes (axes.js): a preference, never geometry ----------
@@ -628,15 +646,17 @@ function planBox() {
   for (const f of A ? A.furn : []) { at(f.fp.x, f.fp.y); at(f.fp.x + f.fp.w, f.fp.y + f.fp.h); }
   return x0 === Infinity ? null : [x0, y0, x1, y1];
 }
+// how far above the drawing area the section on the sheet reaches, in cells: 3 of gap, the walls it cuts, its title (see drawSection)
+const secRoom = () => { if (!ui.sheet || !ui.section) return 0; const m = ui.model(current().A), h = Math.max(state.clearH, ...Object.values(state.walls).map((w) => w.height || 0)); return Math.max(24, (m ? Math.max(h, m.tall) * (ui.secKind === 'axon' ? 0.82 : 1) + (ui.secKind === 'axon' ? (m.box[2] - m.box[0] + m.box[3] - m.box[1]) * 0.41 : 0) : h) / 6 + 12); };
 function fit() {
   if (state.shell.open) {      // a real site: frame what is drawn, else the lot, else a 32 ft square around the origin
     const B = planBox();
-    if (B) { const m = STUDIO ? 3 : Math.max(16, (B[2] - B[0]) * 0.15); fitBox(B[0] - m, B[1] - m, B[2] + m, B[3] + m); return; }
+    if (B) { const m = STUDIO ? 3 : Math.max(16, (B[2] - B[0]) * 0.15); fitBox(B[0] - m, Math.min(B[1] - m, secRoom() ? (A.oy || 0) - secRoom() : Infinity), B[2] + m, B[3] + m); return; }
     if (ui.siteGeo) { fitSite(); return; }
     fitBox(-32, -32, 32, 32); return;
   }
   // fit into the open area between the floating panels (tool rail left, inspector right, bars top and bottom)
-  const { L, R, top, bot, pad } = edges(), extra = ui.sheet && ui.section ? 24 : 0, W = state.shell.w + 20, H = state.shell.h + 8 + extra;
+  const { L, R, top, bot, pad } = edges(), extra = secRoom(), W = state.shell.w + 20, H = state.shell.h + 8 + extra;
   const aw = cv.clientWidth - L - R - pad * 2, ah = cv.clientHeight - top - bot - pad * 2;
   view.scale = Math.max(4, Math.min(aw / W, ah / H));
   view.ox = L + pad + (aw - W * view.scale) / 2 + 2 * view.scale;
@@ -657,7 +677,8 @@ function hitOpening(p) {
     const tol = Math.max((g.t || 0.75) / 2 + 2 / view.scale, 8 / view.scale), c = closest(g.P, q);
     if (c.d < tol && c.d < bd) { bd = c.d; best = g; }
   }
-  return best;
+  const inside = (r) => r.reduce((c, a, i) => { const b = r[(i + 1) % r.length]; return a[1] > q[1] !== b[1] > q[1] && q[0] < a[0] + ((b[0] - a[0]) * (q[1] - a[1])) / (b[1] - a[1]) ? !c : c; }, false);
+  return best || (A.solids || []).find((g) => g.foot.some(inside)) || null;
 }
 function hitWall(p) {
   // any wall, straight, angled or curved: the pointer is on it if it is within its thickness (or a few pixels)
@@ -672,6 +693,11 @@ function hitWall(p) {
 // (pressing an end with the select tool always stretches it; with the wall tool it starts a new wall there)
 function hitHandle(p) {
   const tol = 9 / view.scale, q = [p.x, p.y], w = ui.sel && state.walls[ui.sel];
+  // a stair drawn run by run: the end of each run (drag it to add or take away risers) and the start of every run after the first (drag it to move that run and those after it)
+  const sst = ui.sel && state.stairs?.[ui.sel], spl = sst?.shape === 'runs' && (A.stairs || []).find((x) => x.id === sst.id);
+  if (spl) for (const l of spl.landings) if (dist(q, l.grip) < tol) return { kind: 'landing', id: sst.id, k: l.run };
+  if (spl) for (const f of spl.frames) if (f.L > 0 && dist(q, runPoint(f, f.L / 2)) < tol) return { kind: 'runBend', id: sst.id, k: f.k };
+  if (spl) for (const f of spl.frames) { if (dist(q, f.e) < tol) return { kind: 'runEnd', id: sst.id, k: f.k }; if (f.k > 0 && dist(q, f.s) < tol) return { kind: 'runStart', id: sst.id, k: f.k }; }
   for (const r of ui.rounds || []) if (dist(q, r.at) < tol) return { kind: 'round', r };
   if (w) {
     const P = centerline(w);
@@ -745,7 +771,9 @@ function dimsFor(F, pl, width) {
 function inOp(kind, wallId, sc, id) {
   const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const width = n.width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol: 8 / view.scale }); if (!pl) return null;
   if (kind === 'door') return { t: 'addDoor', id, wall: wallId, s: pl.s, width, swing: 1, hinge: 0 };
-  const head = Math.min(n.head, wallHs(state, w), state.clearH ?? 1e4); return { t: 'addWin', id, wall: wallId, s: pl.s, width, sill: n.sill, head, glaze: 'curved', ...(kind === 'arch' ? { fill: 'none', shape: { k: 'arch', rise: Math.min(n.width / 2, head - n.sill) } } : {}) };
+  // an opening in a guard or another wall lower than a person is a gap: there is no wall over it for an arch to spring in
+  const head = Math.min(n.head, wallHs(state, w), state.clearH ?? 1e4), gap = w.kind === 'guard' || wallHs(state, w) < lv.COVER_MIN;
+  return { t: 'addWin', id, wall: wallId, s: pl.s, width, sill: n.sill, head, glaze: 'curved', ...(kind === 'arch' ? { fill: 'none', ...(gap ? {} : { shape: { k: 'arch', rise: Math.min(n.width / 2, head - n.sill) } }) } : {}) };
 }
 function placeIn(wallId, sc) {
   const kind = ui.setIn, id = rid(kind === 'door' ? 'd' : 'n'), op = inOp(kind, wallId, sc, id); if (!op) { paint(); return toast(`No room for ${kind === 'arch' ? 'an arch' : `a ${kind}`} ${fmtIn(ui.openNext[kind].width)} wide on this wall`); }
@@ -854,40 +882,119 @@ function liftSeat([x, y], a) {
   return [x, y];
 }
 function stairGhostAt(foot, a) {
-  if (ui.tool === 'lift') return liftPlan({ id: 'ghost', ...liftDefaults(), ...(ui.liftLast || {}), x: liftSeat(foot, a)[0], y: liftSeat(foot, a)[1], a });
-  return stairPlan({ id: 'ghost', ...stairDefaults(), ...(ui.stairLast || {}), turns: turnsFor(curHeight()), x: foot[0], y: foot[1], a }, curHeight(), curOver());
+  return liftPlan({ id: 'ghost', ...liftDefaults(), ...(ui.liftLast || {}), x: liftSeat(foot, a)[0], y: liftSeat(foot, a)[1], a });
+}
+// ---- the stair tool: a stair is drawn run by run (stairs.js runsPlan) ----
+// Click where a run's first riser stands, then where its last tread ends: it gets as many risers as fit, never more than are
+// left. Then click where the next run starts (a landing forms between) and where it ends, and so on. When every riser the
+// level's height needs is drawn the stair is made; Enter makes it sooner (the last run takes the rest), Backspace takes the
+// last run back, Esc drops it all. ui.stairDraft = { runs: [{ s, w, n }], start, hint } in plan cells.
+const stairLook = () => ({ ...stairDefaults(), ...runsDefaults(), ...(ui.stairLast || {}) });
+const stairNeed = () => { const d = stairLook(); return Math.max(2, Math.ceil(curHeight() / (d.riser || RULES.stairRiser.value) - 1e-9)); };
+function draftStair(runs, extra = null, fit = false) {
+  const all = extra ? [...runs, extra] : runs; if (!all.length) return null; const d = stairLook(), o = all[0].s, a = Math.atan2(all[0].w[1], all[0].w[0]), U = all[0].w, V = [-U[1], U[0]];
+  const loc = all.map((r) => { const q = [r.s[0] - o[0], r.s[1] - o[1]]; return { a: +(q[0] * U[0] + q[1] * U[1]).toFixed(6), b: +(q[0] * V[0] + q[1] * V[1]).toFixed(6), d: +Math.atan2(r.w[0] * V[0] + r.w[1] * V[1], r.w[0] * U[0] + r.w[1] * U[1]).toFixed(9), n: r.n, ...(r.c ? { c: +r.c.toFixed(9) } : {}) }; });
+  return { shape: 'runs', x: +o[0].toFixed(6), y: +o[1].toFixed(6), a, width: d.width, tread: d.tread, ...(d.riser ? { riser: d.riser } : {}), runs: loc, mat: d.mat, body: d.body || 'solid', rail: { ...d.rail } };
+}
+const runsLeft = () => stairNeed() - (ui.stairDraft?.runs || []).reduce((a, r) => a + r.n, 0);
+// a way to climb: straight on, square to the first run, or at 15° steps when it is clearly not
+function runWay(from, p) {
+  const r0 = ui.stairDraft.runs[0], base = r0 ? Math.atan2(r0.w[1], r0.w[0]) : (ui.cs?.a || 0), raw = Math.atan2(p[1] - from[1], p[0] - from[0]);
+  const rel = raw - base, q = Math.round(rel / (Math.PI / 2)) * (Math.PI / 2), k = Math.abs(Math.atan2(Math.sin(rel - q), Math.cos(rel - q))) < 0.21 || altDown ? q : Math.round(rel / (Math.PI / 12)) * (Math.PI / 12), an = base + k;
+  return [Math.cos(an), Math.sin(an)];
+}
+// where the next run can start: the places that make a square landing, beside the last run or straight on from it
+function nextStarts() {
+  const r = ui.stairDraft.runs.at(-1); if (!r) return []; const d = stairLook(), W = d.width / CELL_IN, hw = W / 2, T = d.tread / CELL_IN, L = (r.n - 1) * T, { e, we: rw, ve: v } = runEnd(r.s, r.w, r.c || 0, L);
+  const P = (a, b) => [e[0] + rw[0] * a + v[0] * b, e[1] + rw[1] * a + v[1] * b];
+  return [{ p: P(T, 0), w: rw, say: 'Carry on, no landing' }, { p: P(hw, hw), w: v, say: 'Turn right' }, { p: P(hw, -hw), w: [-v[0], -v[1]], say: 'Turn left' }, { p: P(0, W), w: [-rw[0], -rw[1]], say: 'Turn back, right' }, { p: P(0, -W), w: [-rw[0], -rw[1]], say: 'Turn back, left' }, { p: P(W, 0), w: rw, say: 'Straight on' }];
 }
 function stairHover(p) {
-  if (!ui.stairDraft) { const sn = snapPoint(p); ui.snap = sn; ui.stairGhost = stairGhostAt([sn.x, sn.y], ui.cs?.a || 0); }
-  else {
-    const f = ui.stairDraft.foot, sn = snapPoint(p, f); ui.snap = sn;
-    if (dist(f, [sn.x, sn.y]) > 0.5) ui.stairDraft.a = Math.atan2(sn.y - f[1], sn.x - f[0]);
-    ui.stairGhost = stairGhostAt(f, ui.stairDraft.a);
+  if (ui.tool === 'lift') { if (!ui.stairDraft) { const sn = snapPoint(p); ui.snap = sn; ui.stairGhost = stairGhostAt([sn.x, sn.y], ui.cs?.a || 0); } else { const f = ui.stairDraft.foot, sn = snapPoint(p, f); ui.snap = sn; if (dist(f, [sn.x, sn.y]) > 0.5) ui.stairDraft.a = Math.atan2(sn.y - f[1], sn.x - f[0]); ui.stairGhost = stairGhostAt(f, ui.stairDraft.a); } paint(); return; }
+  const D = ui.stairDraft, d = stairLook(), T = d.tread / CELL_IN, q = [p.x, p.y]; ui.stairTip = null;
+  if (!D || !D.start) {
+    let at = null;
+    if (D) { const near = nextStarts().map((c) => ({ ...c, k: dist(c.p, q) })).sort((a, b) => a.k - b.k)[0]; if (near && near.k < Math.max(d.width / CELL_IN * 0.45, 10 / view.scale)) { at = near; ui.snap = { x: near.p[0], y: near.p[1], kind: 'end', label: near.say }; } }
+    if (!at) { const sn = snapPoint(p); ui.snap = sn; at = { p: [sn.x, sn.y] }; }
+    if (D) D.next = at;
+    ui.stairGhost = D?.runs.length ? stairPlan({ id: 'ghost', ...draftStair(D.runs) }, curHeight(), curOver(), { draft: true }) : null;
+    ui.stairTip = { at: at.p, text: D ? `${runsLeft()} risers to go: click where the next run starts` : `${stairNeed()} risers to the level above: click where the first riser stands` };
+    paint(); return;
   }
+  const left = runsLeft();
+  if (D.end || (ui.stairBent && D.hint && dist(D.start, q) > 0.75)) {   // a bent run: from its start to the end clicked, bowing out through the pointer (a three-point arc); carried on from a run, it leaves the way that run ends (a tangent arc to the pointer)
+    const arc = D.end ? arcRun(D.start, D.end, q) : tangentArc(D.start, D.hint, q); let c = arc?.c || 0;
+    const n = Math.max(2, Math.min(left, Math.round((arc?.L || 0) / T) + 1)), Lr = (n - 1) * T;
+    if (arc && c && !altDown) { const snapTo = Math.round((c * Lr) / (Math.PI / 12)) * (Math.PI / 12); if (snapTo) c = snapTo / Lr; }   // the turn of the risers it gets, in 15° steps (Alt: free)
+    D.cur = { s: D.start, w: arc?.w || [1, 0], n, ...(c ? { c } : {}) }; ui.snap = null;
+    ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
+    const end = runEnd(D.start, D.cur.w, c, (n - 1) * T).e;
+    ui.stairTip = { at: end, text: `${n} risers turning ${Math.round(Math.abs(c * (n - 1) * T) * 180 / Math.PI)}°${left - n > 0 ? `, ${left - n} to go` : ': the top'}` };
+    paint(); return;
+  }
+  const w = dist(D.start, q) < 0.75 ? D.hint || D.runs.at(-1)?.w || [Math.cos(ui.cs?.a || 0), Math.sin(ui.cs?.a || 0)] : runWay(D.start, q), L = Math.max(0, (q[0] - D.start[0]) * w[0] + (q[1] - D.start[1]) * w[1]), n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
+  D.cur = { s: D.start, w, n }; ui.snap = null;
+  ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
+  const e = [D.start[0] + w[0] * (n - 1) * T, D.start[1] + w[1] * (n - 1) * T];
+  ui.stairTip = { at: e, text: ui.stairBent ? `${n} risers: click where the run ends, then bow it out` : `${n} risers${left - n > 0 ? `, ${left - n} to go` : ': the top'}` };
   paint();
 }
 function stairClick(p) {
-  if (!ui.stairDraft) { const sn = snapPoint(p); ui.stairDraft = { foot: [sn.x, sn.y], a: ui.cs?.a || 0 }; stairHover(p); return; }
   if (ui.tool === 'lift') {
+    if (!ui.stairDraft) { const sn = snapPoint(p); ui.stairDraft = { foot: [sn.x, sn.y], a: ui.cs?.a || 0 }; stairHover(p); return; }
     const { foot: f0, a } = ui.stairDraft, foot = liftSeat(f0, a), id = rid('lf'); ui.stairDraft = null; ui.stairGhost = null; ui.snap = null;
     commit({ t: 'addStair', id, ...liftDefaults(), ...(ui.liftLast || {}), x: +foot[0].toFixed(6), y: +foot[1].toFixed(6), a });
     setTool('select'); selectIds([id]); const n = stack.levels.length - stack.cur; toast(n > 1 ? `Lift to the top: ${n} levels` : 'Lift drawn: it serves every level you add above'); return;
   }
-  const { foot, a } = ui.stairDraft, d = { ...stairDefaults(), ...(ui.stairLast || {}) }, id = rid('st');
-  ui.stairDraft = null; ui.stairGhost = null; ui.snap = null;
-  commit({ t: 'addStair', id, x: +foot[0].toFixed(6), y: +foot[1].toFixed(6), a, width: d.width, tread: d.tread, shape: d.shape, side: d.side, ...(d.shape === 'U' && turnsFor(curHeight()) > 1 ? { turns: turnsFor(curHeight()) } : {}) });
-  setTool('select'); selectIds([id]);
-  const pl = (A.stairs || []).find((x) => x.id === id); if (pl) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
+  if (!ui.stairDraft) ui.stairDraft = { runs: [] };
+  const D = ui.stairDraft;
+  if (!D.start) { stairHover(p); D.start = ui.snap ? [ui.snap.x, ui.snap.y] : [p.x, p.y]; D.hint = D.next?.w || null; stairHover(p); return; }
+  stairHover(p); if (!D.cur) return;
+  if (ui.stairBent && !D.end && !D.hint) { const sn = snapPoint(p); D.end = [sn.x, sn.y]; stairHover(p); return; }   // a bent run: its end, then how far it bows
+  D.runs.push(D.cur); D.start = null; D.cur = null; D.end = null;
+  const left = runsLeft(); if (left < 2) { D.runs.at(-1).n += left; finishStair(); return; }
+  stairHover(p);
 }
+// a round wall, for a round atrium, room or column: click its centre, then how far out it goes. It is made of two half
+// circles that meet end to end (a wall is one arc), of the kind and thickness the wall tool has in hand. The radius keeps to
+// the grid (Alt: free).
+function circleOp(c, r) {
+  const id1 = rid('w'), id2 = rid('w'), a = [c[0] - r, c[1]], b = [c[0] + r, c[1]], k = { ...WALL_KINDS[ui.wallKind || 'wall'].set, ...drawThick(), ...(ui.drawH ? { height: ui.drawH } : {}) };
+  return { t: 'batch', ops: [{ t: 'addWall', id: id1, x1: a[0], y1: a[1], x2: b[0], y2: b[1], bulge: r, ...k }, { t: 'addWall', id: id2, x1: b[0], y1: b[1], x2: a[0], y2: a[1], bulge: r, ...k }], label: `Drew a circle ${ftIn(Math.round(r * 2 * CELL_IN))} across` };
+}
+function circleRadius(p) { const c = ui.circle.c, raw = dist(c, [p.x, p.y]), g = gridStep(); return altDown ? +raw.toFixed(4) : Math.max(g, Math.round(raw / g) * g); }
+function circleHover(p) {
+  if (!ui.circle) { ui.snap = snapPoint(p); ui.hover = { x: ui.snap.x, y: ui.snap.y, text: 'click the middle of the circle' }; paint(); return; }
+  const r = circleRadius(p); ui.snap = null; ui.hover = { x: p.x, y: p.y, text: `${ftIn(Math.round(r * 2 * CELL_IN))} across` }; previewOp(circleOp(ui.circle.c, r));
+}
+function circleClick(p) {
+  if (!ui.circle) { const sn = snapPoint(p); ui.circle = { c: [sn.x, sn.y] }; circleHover(p); return; }
+  const r = circleRadius(p); if (r < 0.5) return; const op = circleOp(ui.circle.c, r); ui.circle = null; preview = null; ui.hover = null; commit(op); studio?.tray?.say?.();
+}
+// the stair as drawn so far becomes the stair: the last run takes any risers not drawn yet
+function finishStair() {
+  const D = ui.stairDraft; if (!D?.runs.length) { ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); return false; }
+  const st = draftStair(D.runs), id = rid('st'); st.runs = st.runs.map((r, k, all) => (k === all.length - 1 ? { ...r, n: fitRuns(all.map((x) => x.n), stairNeed()).at(-1) } : r));
+  ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null;
+  commit({ t: 'addStair', id, ...st }); setTool('select'); selectIds([id]);
+  const pl = (A.stairs || []).find((x) => x.id === id); if (pl) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
+  studio?.tray?.say?.(); return true;
+}
+function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
 function stairPanel(el, id) {
   if (isLift(state.stairs[id])) { liftPanel(el, id); return; }
   const st = state.stairs[id], pl = (A.stairs || []).find((x) => x.id === id), mine = A.checks.filter((c) => c.stair === id);
   const lvls = lv.levelList(project), i = lvls.findIndex((l) => l.id === project.activeLevel), up = lvls[i + 1];
   const R = (k) => `<small>${esc(RULES[k].source)} · ${RULES[k].status}</small>`;
   el.innerHTML = `<h3>Stair</h3><p class="muted">${pl ? esc(stairSummary(pl)) : ''} · ${up ? `up to ${esc(up.name)}` : 'no level above yet'}</p>
+    ${st.shape === 'runs' ? `<p class="muted">${pl ? `${pl.flights.length} run${pl.flights.length > 1 ? 's' : ''}: ${pl.flights.join(' + ')} risers. Drag the dots on the plan to change a run` : ''}</p>
+    <div class="row"><label>Made of <select id="stMat">${Object.entries(MATS).map(([k, t]) => `<option value="${k}" ${st.mat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Built as <select id="stBody">${Object.entries(BODIES).map(([k, t]) => `<option value="${k}" ${(st.body || 'blocks') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <div class="row"><label>Railing <select id="stRk">${Object.entries(RAIL_KINDS).map(([k, t]) => `<option value="${k}" ${(st.rail?.kind || 'posts') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <div class="row"><label><input type="checkbox" id="stRl" ${st.rail?.l ? 'checked' : ''}> Railing left</label><label><input type="checkbox" id="stRr" ${st.rail?.r ? 'checked' : ''}> Railing right</label><label>of <select id="stRm">${Object.entries(RAIL_MATS).map(([k, t]) => `<option value="${k}" ${st.rail?.mat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>` : `
     <div class="row stair-shapes">${STAIR_SHAPES.map(([k, t]) => `<button data-shape="${k}" class="${st.shape === k ? 'on' : ''}" title="${esc(t)}">${t.split(',')[0]}</button>`).join('')}</div>
     ${st.shape !== 'straight' && pl?.shape !== 'straight' ? `<div class="row"><button id="stSide">Turn ${st.side < 0 ? 'right' : 'left'} instead</button></div>` : ''}
     ${st.shape !== 'straight' && pl?.shape === 'straight' ? '<p class="muted">Too few risers to turn: drawn straight</p>' : ''}
+    ${asRuns(st, curHeight()) ? '<div class="row"><button id="stRuns">Draw it as runs, to change each run</button></div>' : ''}`}
     <div class="props"><label>Width<input id="stW" type="text" value="${st.width}"><em>in</em></label><label>Tread<input id="stT" type="text" value="${st.tread}"><em>in</em></label><label>Rise<input type="text" value="${pl ? Math.round(pl.rise) : ''}" disabled title="The level's floor-to-floor height (set it in the level panel)"><em>in</em></label>${st.shape === 'U' ? `<label title="How many times the stair goes round. Each turn is two flights and a landing.">Turns<input id="stN" type="number" min="1" max="12" step="1" value="${pl?.turns || 1}"></label>` : ''}</div>
     ${ui.lens.code ? `<h4>Code (advice)</h4><ul>
       <li class="${pl && pl.R <= RULES.stairRiser.value + 1e-9 ? 'fix' : 'code'}">${esc(RULES.stairRiser.text)}: ${pl ? (Math.round(pl.R * 100) / 100) : '–'} in${R('stairRiser')}</li>
@@ -901,10 +1008,16 @@ function stairPanel(el, id) {
   const set = (patch, label) => { ui.stairLast = { ...(ui.stairLast || {}), ...patch }; commit({ t: 'setStair', id, set: patch, label }); };
   el.querySelectorAll('[data-shape]').forEach((b) => b.onclick = () => set({ shape: b.dataset.shape, ...(b.dataset.shape === 'U' && turnsFor(curHeight()) > 1 ? { turns: turnsFor(curHeight()) } : {}) }, `Made the stair ${b.dataset.shape === 'straight' ? 'straight' : b.dataset.shape + '-shaped'}`));
   if ($('stSide')) $('stSide').onclick = () => set({ side: -(st.side || 1) }, 'Turned the stair the other way');
+  if ($('stRuns')) $('stRuns').onclick = () => commit({ t: 'setStair', id, set: asRuns(st, curHeight()), label: 'Made a stair editable run by run' });
+  if ($('stMat')) $('stMat').onchange = (e) => set({ mat: e.target.value }, `Stair of ${e.target.value}`);
+  for (const [k, side] of [['stRl', 'l'], ['stRr', 'r']]) if ($(k)) $(k).onchange = (e) => set({ rail: { ...(st.rail || runsDefaults().rail), [side]: e.target.checked } }, e.target.checked ? 'Added a railing' : 'Took a railing off');
+  if ($('stBody')) $('stBody').onchange = (e) => set({ body: e.target.value }, `Stair built as ${BODIES[e.target.value].toLowerCase()}`);
+  if ($('stRk')) $('stRk').onchange = (e) => set({ rail: { ...(st.rail || runsDefaults().rail), kind: e.target.value } }, `Railing of ${RAIL_KINDS[e.target.value].toLowerCase()}`);
+  if ($('stRm')) $('stRm').onchange = (e) => set({ rail: { ...(st.rail || runsDefaults().rail), mat: e.target.value } }, `Railings of ${e.target.value}`);
   const inch = (v) => (/^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v));   // a bare number here is inches
-  num2($('stW'), (v) => { const i = inch(v); if (i == null) return toast('Type a width like 36 or 3\'6'); set({ width: Math.round(i * 4) / 4 }, `Stair ${Math.round(i * 4) / 4} in wide`); });
+  num2($('stW'), (v) => { const i = inch(v); if (i == null) return toast('Type a width like 36 or 3\'6'); if (!sizeOk('width', i)) return toast(sizeSay('width')); set({ width: Math.round(i * 4) / 4 }, `Stair ${Math.round(i * 4) / 4} in wide`); });
   num2($('stN'), (v) => { const k = Math.max(1, Math.min(12, Math.round(+v) || 1)); set({ turns: k }, `Stair: ${k} turn${k > 1 ? 's' : ''}`); });
-  num2($('stT'), (v) => { const i = inch(v); if (i == null) return toast('Type a tread like 11'); set({ tread: Math.round(i * 8) / 8 }, `Treads ${Math.round(i * 8) / 8} in deep`); });
+  num2($('stT'), (v) => { const i = inch(v); if (i == null) return toast('Type a tread like 11'); if (!sizeOk('tread', i)) return toast(sizeSay('tread')); set({ tread: Math.round(i * 8) / 8 }, `Treads ${Math.round(i * 8) / 8} in deep`); });
   $('stRot').onclick = () => rotateSelected(1); $('stDel').onclick = delSelected;
 }
 
@@ -1004,6 +1117,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (L().head < hist.branch(L()).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
   if (ui.tool === 'stair' || ui.tool === 'lift') { stairClick(p); studio?.tray?.say?.(); return; }
+  if (ui.tool === 'circle') { circleClick(p); return; }
   if (ui.setIn) { const L = pickAll(p), c = L.find((x) => x.kind === 'wall'); if (!L[0] || L[0].kind === 'wall') { preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } return; } }
   if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
@@ -1021,7 +1135,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (hd) {
     if (locked(state, hd.id)) { selectIds([hd.id]); toast('The wall is locked. Press L to unlock it.'); return; }
     if (ui.sel !== hd.id) selectIds([hd.id]);
-    drag = { mode: hd.kind === 'end' ? 'end' : hd.kind, end: hd.end, i: hd.i, add: hd.add, id: hd.id, start }; setState('drag:' + drag.mode); return;
+    drag = { mode: hd.kind === 'end' ? 'end' : hd.kind, end: hd.end, i: hd.i, add: hd.add, id: hd.id, k: hd.k, start }; setState('drag:' + drag.mode); return;
   }
   const list = pickAll(p);
   // Tab cycles through what is under the pointer; a press in the same spot keeps the cycled choice
@@ -1104,6 +1218,7 @@ cv.addEventListener('pointermove', (e) => {
     if (chain) { chainPreview(e); return; }
     if (DRAWS.has(ui.tool)) { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
     if (ui.tool === 'stair' || ui.tool === 'lift') { stairHover(p); return; }
+    if (ui.tool === 'circle') { circleHover(p); return; }
     if (h || was) paint();
     return;
   }
@@ -1179,6 +1294,40 @@ cv.addEventListener('pointermove', (e) => {
     const w = state.walls[drag.id], other = drag.end ? [w.x1, w.y1] : [w.x2, w.y2], own = drag.end ? [w.x2, w.y2] : [w.x1, w.y1];
     const b = snapPoint(p, other, { skip: drag.id, skipPt: own }); ui.snap = b;
     drag.op = { t: 'editWall', id: drag.id, set: isLoop(w) ? { x1: b.x, y1: b.y, x2: b.x, y2: b.y } : drag.end ? { x2: b.x, y2: b.y } : { x1: b.x, y1: b.y }, label: 'Moved a wall end' };
+    previewOp(drag.op); return;
+  }
+  if (drag.mode === 'landing') {     // the far edge of a landing: deeper or shallower along the way in, the runs after it follow
+    const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k], l = pl?.landings.find((x) => x.run === drag.k); if (!l) return;
+    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.we[0] + (p.y - l.grip[1]) * f.we[1]) * CELL_IN, want = Math.max(l.turn ? st.width : 12, altDown ? raw : Math.round(raw / g) * g), dd = (want - l.depth) / CELL_IN, ang = (st.runs[drag.k].d || 0) + (st.runs[drag.k].c || 0) * f.L, d = [Math.cos(ang), Math.sin(ang)];
+    const runs = st.runs.map((r, j) => (j > drag.k ? { ...r, a: +(r.a + d[0] * dd).toFixed(6), b: +(r.b + d[1] * dd).toFixed(6) } : { ...r }));
+    ui.hover = { x: l.grip[0], y: l.grip[1], text: `landing ${ftIn(Math.round(want))} deep` };
+    drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Landing ${drag.k + 1} of a stair ${Math.round(want)} in deep` }; previewOp(drag.op); return;
+  }
+  if (drag.mode === 'runBend') {   // the middle of a run: drag it sideways to bend the run (its risers stay); the runs after it follow its end
+    const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k]; if (!f) return;
+    const q = [p.x, p.y], mid = (c) => runPoint({ s: f.s, w: f.w, v: f.v, c }, f.L / 2), lim = 1.9 * Math.PI / f.L;
+    let best = 0, bd = Infinity; for (let i = -200; i <= 200; i++) { const c = lim * i / 200, m = mid(c), dd = Math.hypot(m[0] - q[0], m[1] - q[1]); if (dd < bd) { bd = dd; best = c; } }
+    for (let h = lim / 200; h > 1e-7; h /= 2) for (const c of [best - h, best + h]) { const m = mid(c), dd = Math.hypot(m[0] - q[0], m[1] - q[1]); if (dd < bd) { bd = dd; best = c; } }
+    if (!altDown) { const step = Math.PI / 12, sw = Math.round(best * f.L / step) * step; best = sw / f.L; }   // the whole turn in 15° steps
+    const runs = bendRun(st, f, drag.k, best);
+    const deg = Math.round(best * f.L * 180 / Math.PI), m = mid(best); ui.hover = { x: m[0], y: m[1], text: deg ? `run ${drag.k + 1} turns ${Math.abs(deg)}° ${deg > 0 ? 'right' : 'left'}` : `run ${drag.k + 1} straight` };
+    drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Run ${drag.k + 1} of a stair bent ${Math.abs(deg)}°` }; previewOp(drag.op); return;
+  }
+  if (drag.mode === 'runEnd' || drag.mode === 'runStart') {
+    const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k]; if (!f) return;
+    const runs = st.runs.map((r) => ({ ...r })), U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]];
+    if (drag.mode === 'runEnd') {
+      const T = st.tread / CELL_IN, L = alongRun(f, [p.x, p.y]), last = drag.k === runs.length - 1, room = pl.n - 2 * (runs.length - 1);
+      const n = Math.max(2, Math.min(room, Math.round(L / T) + 1)); runs.forEach((r, k) => { r.n = pl.flights[k]; });
+      if (last && runs.length > 1) { const prev = runs[drag.k - 1]; prev.n = Math.max(2, prev.n - (n - f.n)); }
+      runs[drag.k].n = n; const left = pl.n - runs.reduce((a, r) => a + r.n, 0);
+      ui.hover = { x: f.e[0], y: f.e[1], text: `run ${drag.k + 1}: ${n} risers${runs.length > 1 ? `, ${last ? `run ${drag.k}` : 'the last run'} takes the rest` : ''}` }; void left;
+      drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Run ${drag.k + 1} of a stair: ${n} risers` };
+    } else {
+      const b = snapPoint(p); ui.snap = b; const d = [b.x - f.s[0], b.y - f.s[1]], da = d[0] * U[0] + d[1] * U[1], db = d[0] * V[0] + d[1] * V[1];
+      for (let k = drag.k; k < runs.length; k++) { runs[k].a = +(runs[k].a + da).toFixed(6); runs[k].b = +(runs[k].b + db).toFixed(6); }
+      drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Moved run ${drag.k + 1} of a stair` };
+    }
     previewOp(drag.op); return;
   }
   if (drag.mode === 'via') {     // one point of a curve: the others stay where they are
@@ -1301,7 +1450,7 @@ cv.addEventListener('pointerup', (e) => {
   }
   if (d.mode === 'rotate') { preview = null; ui.turn = null; ui.hover = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'moveSel') { preview = null; ui.snap = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
-  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'via' || d.mode === 'translate' || d.mode === 'round') {
+  if (d.mode === 'end' || d.mode === 'mid' || d.mode === 'via' || d.mode === 'translate' || d.mode === 'round' || d.mode === 'runEnd' || d.mode === 'runStart' || d.mode === 'landing' || d.mode === 'runBend') {
     preview = null; ui.snap = null; ui.hover = null;
     if (d.moved && d.op) { if (d.mode === 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } commit(d.op); } else { if (d.id && d.mode !== 'round') { ui.selSet.clear(); ui.selSet.add(d.id); } recompute({ keepForks: true }); }
     return;
@@ -1530,13 +1679,15 @@ window.addEventListener('keydown', (e) => {
     if (e.key.length === 1 && NUMKEY.test(e.key)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + e.key; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
   }
   if (e.key === 'Escape') {
-    if ((ui.tool === 'stair' || ui.tool === 'lift') && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; paint(); studio?.tray?.say?.(); return; }
+    if (ui.tool === 'circle' && ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
+    if ((ui.tool === 'stair' || ui.tool === 'lift') && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return; }
     if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; }
     if (cancelDrag()) return;
     if (chain) { endChain(); return; }
     ui.cycle = null; selectIds([]); return;
   }
   if (e.key === 'Enter' && chain) { endChain(); return; }
+  if (ui.tool === 'stair' && ui.stairDraft) { if (e.key === 'Enter') { e.preventDefault(); finishStair(); return; } if (e.key === 'Backspace') { e.preventDefault(); stairBack(); return; } }
   if (e.key === 'Backspace' && chain?.pts) { e.preventDefault(); curveBack(); return; }
   if (e.key === 'Tab' && chain && ui.snap?.alt > 1) {   // while drawing: the next of several directions a hair apart
     e.preventDefault(); ui.dirPick = (ui.dirPick || 0) + 1; if (lastMove) chainPreview(lastMove); return;
@@ -1632,15 +1783,18 @@ function rotateSelected(dir = 1) {
   run(rotateOp(state, ids, dir > 0 ? -90 : 90), false);
 }
 
-function doUndo() { if (asking) { leaveIt(); return; } hist.undo(L()); preview = null; recompute(); }
-function doRedo() { if (hist.redo(L())) { preview = null; recompute(); } else toast('Nothing to redo'); }
+function doUndo() { if (asking) { leaveIt(); return; } const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set'); }
+function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo'); }
+// the newest step, when that is where we stand; and a level's height, slab or name put back or done again with its step
+const tipOf = () => { const b = hist.branch(L()); return L().head === b.ops.length ? b.ops[b.ops.length - 1] : null; };
+function settle(op, to, from) { preview = null; if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : 0; recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
 function setTool(t) {
   disarm(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
   if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
   if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
-  ui.tool = t; ui.snap = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
+  ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }
   renderDraw(); syncInsp(); paint();
@@ -1748,7 +1902,7 @@ function panelBody() {
   }
   if (id && state.wins[id]) {
     const o = state.wins[id], g = (A.wins || []).find((x) => x.id === id), w = state.walls[o.wall], curved = w && isCurved(w);
-    el.innerHTML = `<h3>${shaped(o) ? nameOf(o) : o.fill === 'none' ? 'Opening' : 'Window'} · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
+    el.innerHTML = `<h3>${o.fill === 'solid' ? 'Solid on a wall' : shaped(o) ? nameOf(o) : o.fill === 'none' ? 'Opening' : 'Window'} · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
       ${g && !g.valid ? '<ul><li class="hard">It runs into a wall that joins this one, or off the end. Drag it clear.</li></ul>' : ''}
       <div class="props">
         <label>Width<input id="nW" type="number" min="12" max="240" step="2" value="${Math.round(o.width * CELL_IN)}"><em>in</em></label>
@@ -1879,7 +2033,7 @@ function roomCard() {
     <div class="props"><label>Name<input id="rmN" type="text" maxlength="40" value="${esc(t.name || '')}" placeholder="${esc(r.name)}"></label>
       <label class="wide">Use<select id="rmU"><option value="">From what is in it</option>${USE_GROUPS.map((g) => `<optgroup label="${g}">${USES.filter((x) => x.group === g).map((x) => `<option ${x.name === t.use ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
     ${r.people && !r.open ? `<p class="muted">${r.people} people at ${u.load} sf each<small>${esc(u.basis)}. Counted on the area inside the walls.</small></p>` : ''}
-    ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button></div>`}`;
+    ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button>`}${lv.activeLevel(project).index === lv.levelList(project).length - 1 ? `${ground ? '<div class="row opts">' : ''}<button id="rmS" class="${t.sky ? 'on' : ''}" title="Takes the roof off over this room: a skylight, an open court">Open to the sky</button></div>` : ground ? '' : '</div>'}`;
 }
 function wireRoomCard(el) {
   el.querySelectorAll('[data-room]').forEach((b) => (b.onclick = () => { const r = A.rooms[+b.dataset.room]; ui.roomPt = [r.label.x, r.label.y]; renderPanel(); $('rmN')?.focus(); }));
@@ -1888,6 +2042,7 @@ function wireRoomCard(el) {
   num2($('rmN'), (v) => set({ name: v.trim().slice(0, 40) }, v.trim() ? `Named a room ${v.trim().slice(0, 40)}` : 'Cleared a room name'));
   $('rmU').onchange = (e) => set({ use: e.target.value }, e.target.value ? `${r.name}: use set to ${e.target.value}` : `${r.name}: use cleared`);
   if ($('rmO')) $('rmO').onclick = () => set({ open: !r.said?.open }, r.said?.open ? `${r.name}: floor put back` : `${r.name}: open to below`);
+  if ($('rmS')) $('rmS').onclick = () => set({ sky: !r.said?.sky }, r.said?.sky ? `${r.name}: roof put back` : `${r.name}: open to the sky`);
 }
 // what the wall and arc tools draw: shown only while one of them is in hand
 // the thickness the next walls are drawn with (per kind), until it is changed
@@ -1969,14 +2124,16 @@ function openExtra(id, kind) {
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D: the next free spot on this wall')}${kind === 'door' ? btn('xMir', 'Mirror', 'M: hinge to the other jamb') : ''}${btn('xLock', o.lock ? 'Unlock' : 'Lock', 'L')}${kind === 'door' ? btn('oHide', 'Hide', 'H') : ''}</div>`;
 }
 // the free stretch an opening sits in, face to face (without itself)
-function stretchOf(o) { const r = stretchesOf(state, o.wall, o.id).find(([a, b]) => o.s >= a - 1e-6 && o.s + o.width <= b + 1e-6); return r || null; }
+function stretchOf(o) { const r = stretchesOf(state, o.wall, o.id).find(([a, b]) => o.s >= a - 1e-6 && o.s + o.width <= b + 1e-6); return (o.fill === 'solid' ? null : r) || null; }
 function wireOpenExtra(id, kind) {
   const o = kind === 'door' ? state.doors[id] : state.wins[id], fc = stretchOf(o), t = kind === 'door' ? 'setDoor' : 'setWin';
-  const put = (sNew) => { const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || !fc || Math.abs(pl.a - fc[0]) > 1e-3) return toast('That distance doesn’t fit on this wall');
+  const put = (sNew) => { if (!fc) return loose(sNew); const pl = placeOn(state, o.wall, sNew + o.width / 2, o.width, { skip: id, free: true }); if (!pl || !fc || Math.abs(pl.a - fc[0]) > 1e-3) return toast('That distance doesn’t fit on this wall');
     const off = Math.abs(pl.s - sNew) > 1e-3; commit({ t, id, set: { s: Math.round(pl.s * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` });
     if (off) toast(`As close as it fits: ${fmtIn((pl.s - pl.a) * CELL_IN)} from the start, ${fmtIn((pl.b - pl.s - o.width) * CELL_IN)} from the end`); };
-  num2($('oA'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[0] + i / CELL_IN); });
-  num2($('oB'), (v) => { const i = lenIn(v); if (i == null || !fc) return; put(fc[1] - o.width - i / CELL_IN); });
+  // it overlaps another opening, so it has no clear stretch of its own: the two distances are from the wall's ends, and it goes where it is told
+  const end = frame(state.walls[o.wall]).L, loose = (sNew) => { if (!o.round && (sNew < -1e-6 || sNew + o.width > end + 1e-6)) return toast('That distance doesn’t fit on this wall'); commit({ t, id, set: { s: Math.round(sNew * 1e6) / 1e6 }, label: `Placed a ${kind} by distance` }); if (o.fill !== 'solid' && !stretchOf(state.wins[id] || state.doors[id] || o)) toast('It still overlaps another opening'); };
+  num2($('oA'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[0] : 0) + i / CELL_IN); });
+  num2($('oB'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[1] : end) - o.width - i / CELL_IN); });
   if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });
   if ($('oHide')) $('oHide').onclick = () => toggleFlag('hide');
   wireCommon();
@@ -2185,7 +2342,7 @@ const fillSel = (id, order, table) => { $(id).innerHTML = order.map((k) => `<opt
 fillSel('stStyle', STYLE_ORDER, STYLES); fillSel('stDetail', DETAIL_ORDER, DETAILS);
 function syncStyle() {
   const L = ui.look; $('stStyle').value = SS.style; $('stDetail').value = SS.detail; $('stInk').value = hexStr(L.accent); $('stPaper').value = hexStr(L.paper);
-  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
+  $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSec3').hidden = $('stSec4').hidden = !ui.sheet || !BUILT; $('stSec5').hidden = !ui.sheet || !BUILT || !(stack?.levels.length > 1); $('stSec').disabled = (ui.secKind || 'section') !== 'section'; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
 }
 const showInk = () => { const on = ui.in3d || ui.sheet; $('bLab').hidden = ui.in3d; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
 $('bStyle').onclick = () => { $('sty').hidden = !$('sty').hidden; $('bStyle').classList.toggle('on', !$('sty').hidden); };
@@ -2197,7 +2354,10 @@ $('stLine').oninput = (e) => applyStyle({ lineScale: e.target.value / 100 });
 $('stHatch').oninput = (e) => applyStyle({ hatch: e.target.value / 100 });
 $('stShadow').onchange = (e) => applyStyle({ shadows: e.target.checked });
 $('stSecOn').onchange = (e) => { ui.section = e.target.checked; fit(); renderAll(); };
-$('stSec').oninput = (e) => { ui.secPct = +e.target.value; renderAll(); };
+let secT = 0; $('stSec').oninput = (e) => { ui.secPct = +e.target.value; cancelAnimationFrame(secT); secT = requestAnimationFrame(paint); };
+$('stKind').onchange = (e) => { ui.secKind = e.target.value; ui.section = true; syncStyle(); fit(); renderAll(); };
+$('stLook').onchange = (e) => { ui.secLook = e.target.value; ui.section = true; syncStyle(); fit(); renderAll(); };
+$('stAll').onchange = (e) => { ui.secAll = e.target.checked; ui.section = true; syncStyle(); fit(); renderAll(); };
 $('stReset').onclick = () => applyStyle({ ...defaultStyle(), style: SS.style, detail: STYLES[SS.style].detail });
 $('bExp').onclick = () => { if (!v3d) return; const on = !v3d.exploded(); v3d.setExploded(on); $('bExp').classList.toggle('on', on); };
 $('bSheet').onclick = () => {
@@ -2233,7 +2393,8 @@ function exportProject() {
 $('bExport').onclick = exportProject;
 // IFC (ifc.js): loaded only when asked for. The window shows what goes, what is simplified and what stays, and saves nothing until told to.
 $('bIfc').onclick = async () => {
-  const [{ openIFC }, { ifcPlan, projectKey }] = await Promise.all([import('./ifcdialog.js'), import('./ifc.js')]), lev = stack.levels[stack.cur], b = hist.branch(L()), below = stack.cur > 0 ? Object.values(levelState(stack.levels[stack.cur - 1].id).walls) : [];
+  let got; try { got = await Promise.all([import('./ifcdialog.js'), import('./ifc.js')]); } catch (e) { return toast('The IFC export could not be loaded. Check the connection and press it again'); }
+  const [{ openIFC }, { ifcPlan, projectKey }] = got, lev = stack.levels[stack.cur], b = hist.branch(L()), below = stack.cur > 0 ? Object.values(levelState(stack.levels[stack.cur - 1].id).walls) : [];
   const st = state, an = A, rings = stack.slabs[stack.cur] || [], uid = projectKey(project), notes = [];
   if (L().head < b.ops.length) notes.push('You are looking at an earlier step. The file holds that step, not the newest one.');
   if (an.counts.geometry) notes.push(an.counts.geometry === 1 ? 'This level has 1 geometry issue (see the panel). It goes into the file as drawn.' : `This level has ${an.counts.geometry} geometry issues (see the panel). They go into the file as drawn.`);
@@ -2267,7 +2428,9 @@ const api = {
   get site() { return siteSt.data; }, get level() { return lv.activeLevel(project); }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
   problems: () => { const rank = (c) => (c.level === 'hard' ? 0 : c.kind === 'geometry' ? 1 : c.kind === 'note' ? 2 : 3); return A.checks.filter((c) => (c.kind !== 'code' || ui.lens.code || c.tag === 'access') && (c.tag !== 'access' || ui.lens.access)).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]); },
   rooms: () => A.rooms.filter((r) => r.area >= 6 && !r.out), levels: () => lv.levelList(project).map((l) => ({ id: l.id, name: l.name, height: l.height, index: l.index, up: l.elev ? `+${ftIn(l.elev)}` : '0', twin: lv.twinsOf(project, l.id).length > 1 && l.id !== project.activeLevel && lv.sourceOf(project, l.id) === lv.sourceOf(project, project.activeLevel) })),
-  undo: doUndo, redo: doRedo, disarm, toggle3D, showElevation, setTool, arm, run, commit, previewOp, drop: () => { preview = null; paint(); renderTop(); }, paint, renderAll, toast, fit: () => { fit(); if (ui.in3d) v3d?.resize(); paint(); }, settled: () => { ui.rounds = roundHandles(); paint(); },
+  undo: doUndo, redo: doRedo, disarm, toggle3D, showElevation, setTool, arm, run, commit, previewOp, drop: () => { preview = null; paint(); renderTop(); },
+  // what the checks would say after an op, without making it: for the suggestions the card offers
+  after: (op) => { const s = cloneState(state); applyOp(s, stamp(op)); return analyze(s, aopts(s)); }, paint, renderAll, toast, fit: () => { fit(); if (ui.in3d) v3d?.resize(); paint(); }, settled: () => { ui.rounds = roundHandles(); paint(); },
   // all of the plan is in the window, at about the size it would be shown at: nobody zoomed in on a part of it, or far out
   whole: (inset, v = view) => { const B = planBox(); if (!B) return false; const x0 = v.ox + B[0] * v.scale, x1 = v.ox + B[2] * v.scale, y0 = v.oy + B[1] * v.scale, y1 = v.oy + B[3] * v.scale, k = v.scale / api.fitted(inset).scale; return x0 > -2 && y0 > -2 && x1 < cv.clientWidth + 2 && y1 < cv.clientHeight + 2 && k > 0.55 && k < 1.6; },
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
@@ -2281,7 +2444,7 @@ const api = {
   wallGaps: (id) => { const P = centerline(state.walls[id]), near = (a, b, n = 6) => Math.min(...Array.from({ length: n + 1 }, (_, i) => closest(P, [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]).d)); return A.furn.map((f) => { const R = rectOf(f.draw); return { name: names[f.f.sym] || f.def.name, d: Math.min(...R.map((a, i) => near(a, R[(i + 1) % 4]))) * CELL_IN }; }); },
   openOp: (id, k, v) => { const door = !!state.doors[id], o = state.doors[id] || state.wins[id]; if (k !== 'width') { if (door) return null; const n = { sill: o.sill, head: o.head, [k]: v }; if (n.head - n.sill < 6) return null; return { t: 'setWin', id, set: { [k]: v, ...(o.shape?.rise > n.head - n.sill ? { shape: { ...o.shape, rise: n.head - n.sill } } : {}) }, label: `Changed a ${k}` }; } const w = v / CELL_IN, pl = placeOn(state, o.wall, o.s + o.width / 2, w, { skip: id, tol: 0, free: true }); return pl && { t: door ? 'setDoor' : 'setWin', id, set: { width: w, s: pl.s, ...(o.shape?.rise ? { shape: { ...o.shape, rise: Math.min(o.head - o.sill, (o.shape.rise * w) / o.width) } } : {}) }, label: `${door ? 'Door' : 'Opening'} width ${fmtIn(v)}` }; },
   openBad: (id, v) => { const o = state.doors[id] || state.wins[id]; return o && !placeOn(state, o.wall, o.s + o.width / 2, v / CELL_IN, { skip: id, tol: 0, free: true }) ? 'does not fit on this wall' : false; },
-  turns: (k) => (k === 'U' && turnsFor(curHeight()) > 1 ? { turns: turnsFor(curHeight()) } : {}), rise: curHeight, above: () => { const L = lv.levelList(project); return L[L.findIndex((l) => l.id === project.activeLevel) + 1]?.name || null; }, stairPlan: (q, set) => { const pl = stairPlan({ ...stairDefaults(), ...(ui.stairLast || {}), turns: turnsFor(curHeight()), x: 0, y: 0, a: 0, ...(q || {}), id: 'section', ...set }, curHeight(), curOver()); return { risers: pl.n, R: pl.R }; }, stairText: (id) => { const pl = (current().A.stairs || []).find((x) => x.id === id); return pl ? `${pl.n} steps, ${Math.round(pl.R * 100) / 100}″ up` : ''; }, liftText: (q) => liftSummary(q),
+  turns: (k) => (k === 'U' && turnsFor(curHeight()) > 1 ? { turns: turnsFor(curHeight()) } : {}), rise: curHeight, above: () => { const L = lv.levelList(project); return L[L.findIndex((l) => l.id === project.activeLevel) + 1]?.name || null; }, stairPlan: (q, set) => { const pl = stairPlan({ ...stairDefaults(), ...(ui.stairLast || {}), turns: turnsFor(curHeight()), x: 0, y: 0, a: 0, ...(q || {}), id: 'section', ...set }, curHeight(), curOver()); return { risers: pl.n, R: pl.R }; }, stairText: (id) => { const pl = (current().A.stairs || []).find((x) => x.id === id); return pl ? `${pl.n} steps, ${Math.round(pl.R * 100) / 100}″ up${pl.shape === 'runs' ? `, ${pl.flights.length} run${pl.flights.length > 1 ? 's' : ''}` : ''}` : ''; }, liftText: (q) => liftSummary(q),
   lens: (set) => { if (Object.entries(set).every(([k, v]) => !!ui.lens[k] === !!v)) return; for (const [k, v] of Object.entries(set)) { ui.lens[k] = v; document.querySelector(`[data-lens="${k}"]`)?.classList.toggle('on', v); } recompute({ keepForks: !('code' in set) }); }, keepCode: () => localStorage.setItem('stroom-code', ui.lens.code ? 'on' : 'off'), sunMoved: () => { A = analyze(state, aopts()); paint(); },
   reached: (inches) => { const n = A.navAt(inches), R = A.rooms.filter((r) => !r.out && r.area >= 6 && !r.open && r.tag !== 'Shaft'); if (!n || !n.order.length) return null; const on = new Set(); for (let c = 0; c < n.cover.length; c++) if (n.cover[c]) on.add(A.roomOf[c]); const miss = R.filter((r) => !on.has(r.id)).map((r) => r.name); return { n: R.length - miss.length, of: R.length, miss }; },
   goTo: (c) => { const id = c.furn || c.stair; if (id && entity(id)) selectIds([id]); else selectIds([]); const at = c.at && px([c.at.x, c.at.y]), E = edges(); if (at && (at[0] < E.L || at[1] < E.top || at[0] > cv.clientWidth - E.R || at[1] > cv.clientHeight - E.bot)) { view.ox += (E.L + cv.clientWidth - E.R) / 2 - at[0]; view.oy += (E.top + cv.clientHeight - E.bot) / 2 - at[1]; } flashFor(c.key); clearTimeout(api.fl); api.fl = setTimeout(() => flashFor(null), 1600); }, flash: (k) => { if (ui.flash !== k) { clearTimeout(api.fl); flashFor(k); } },

@@ -37,7 +37,7 @@ export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 // ---------- reference path ----------
 // A straight wall is its two points. A curved wall is an arc through both ends whose sagitta (the bulge, in cells)
-// is measured to the left of start->end; it is faceted finely enough (<= 4 degrees a facet) for the plan and 3D.
+// is measured to the left of start->end; everything that divides an arc into flat pieces asks arcStep how far one may turn.
 export function arcInfo(w) {
   if (isSpline(w)) return null;      // a curve through points is not an arc (curve.js)
   const a = [w.x1, w.y1], b = [w.x2, w.y2], s = w.bulge || 0, c = dist(a, b);
@@ -51,11 +51,13 @@ export function arcInfo(w) {
   let sweep = norm2(a1 - a0); if (norm2(am - a0) > sweep) sweep -= 2 * Math.PI;
   return { ctr, R, a0, sweep };
 }
+// how far one flat piece of an arc may turn, in radians: never more than 0.04 in from the true curve, nor more than 4 degrees. R in cells
+export const arcStep = (R) => Math.max(0.6 * Math.PI / 180, Math.min(4 * Math.PI / 180, 2 * Math.acos(Math.max(0, 1 - 0.04 / CELL_IN / Math.max(R, 0.1)))));
 export function centerline(w) {
   if (isSpline(w)) return splinePath(w);
   const A = arcInfo(w);
   if (!A) return [[w.x1, w.y1], [w.x2, w.y2]];
-  const n = Math.max(6, Math.ceil(Math.abs(A.sweep) / (4 * Math.PI / 180))), pts = [];
+  const n = Math.max(6, Math.ceil(Math.abs(A.sweep) / arcStep(A.R + wallT(w) / 2))), pts = [];
   // plus a point a hair from each end, so the end facets run along the true tangent: how the wall meets its neighbour
   // (straight on, tangent, or at an angle) is then read exactly, and two tangent curves join without a kink
   const f = [0, 1e-3, ...Array.from({ length: n - 1 }, (_, i) => (i + 1) / n), 1 - 1e-3, 1];
@@ -246,7 +248,11 @@ export function solveWalls(s, doorGeoms = []) {
     const A = a.it, B = b.it, p = mul(add(a.p, b.p), 0.5), c = dot(a.d, b.d);
     if (c < -Math.cos(3 * Math.PI / 180)) { // straight on: both stop on the line square to the wall at the shared point
       const r = (A.t + B.t) * 2;
-      for (const x of [a, b]) x.it.cuts.push(cutAway(p, add(p, left(x.d)), sub(p, x.d), p, r));
+      // one line for both, half way between their directions, each reaching just as far as that line asks. (Each used to stop square to its own direction: a curve that
+      // starts a twentieth of a degree off the wall it runs on from left a slit a hundredth of an inch wide, open at the face, half the wall deep.)
+      const m = norm(sub(a.d, b.d)), far = Math.max(A.t, B.t) / 2 * Math.abs(cross(m, a.d)) / Math.max(0.5, Math.abs(dot(m, a.d)));
+      if (far > 1e-9) for (const x of [a, b]) x.it.ext[x.e] = Math.max(x.it.ext[x.e], far + 1e-3);
+      for (const x of [a, b]) x.it.cuts.push(cutAway(p, add(p, left(m)), sub(p, x.d), p, r));
       A.ends[a.e] = { kind: 'I', with: [B.id] }; B.ends[b.e] = { kind: 'I', with: [A.id] };
       // seal: a sliver across the joint, so an outline made of the pieces (the floor's) closes there (wound like the walls' rings)
       const k = mul(left(a.d), Math.min(A.t, B.t) / 2), l = mul(a.d, 0.005);
@@ -316,7 +322,7 @@ export function solveWalls(s, doorGeoms = []) {
   // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
   //    that sits right at a junction never leaves a notch in the joined wall's corner
   const opens = [];
-  for (const d of doorGeoms) if (d.valid) opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), also: d.also?.map((x) => x.id) || [] });
+  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), also: d.also?.map((x) => x.id) || [] });
   for (const wn of s.shell.windows) {
     const W = s.shell.w, H = s.shell.h, c = { N: 0, S: H, W: 0, E: W }[wn.side], v = wn.side === 'W' || wn.side === 'E';
     opens.push({ host: 'shell:' + wn.side, kind: 'window', v, c, lo: wn.a, hi: wn.b, panes: [v ? [[c, wn.a], [c, wn.b]] : [[wn.a, c], [wn.b, c]]] });
@@ -336,6 +342,7 @@ export function solveWalls(s, doorGeoms = []) {
     // the glass (3D): a thin pane along each glazing line, inside the opening
     const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, 0.25))).flat()), cut) : null;
     it.openings.push({ ...o, rings, glass });
+    if (o.jamb) it.jambs = [...(it.jambs || []), ...(met.length ? intersect(o.jamb, cut) : o.jamb)];      // the wall that stands within a splayed opening, as the plan cuts it
     it.primary = difference(it.primary, cut);
     for (const b of o.also || []) { const h = byId.get(b); if (h) h.primary = difference(h.primary, cut); }      // and out of any wall hidden inside the host
   }
@@ -364,7 +371,8 @@ export function solveWalls(s, doorGeoms = []) {
   // the plan's poché: walls that join are one continuous solid on paper (no line between them).
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);
-  return { walls, joins, plan: union(joined.flatMap((x) => x.rings)), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
+  const bare = union(joined.flatMap((x) => x.rings)), jambs = items.flatMap((it) => it.jambs || []);
+  return { walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
 }
 
 // Each wall is cut on its own, so at an angle two neighbours can land a rounding step (1e-4 cell) apart along the
