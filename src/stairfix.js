@@ -13,23 +13,23 @@ const FR = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'], say = (x) => { co
 
 // ---------- a landing in a run ----------
 // the points of the piece of a curve from a to b: its own dots there, and as many between as it takes to be the same curve and to set off and arrive the same way
-// (loose: a line that was eased anyway is described by as few dots as will do, that bend no more than it does or `loose`, see bends, lets them: few. hard: null where eight do not do)
+// (loose: a line that was eased anyway is described by as few dots as will do, that bend no more than it does or `loose`, see bends, lets them: few. hard: null where twelve do not do)
 function piece(C, own, a, b, loose = false, hard = false) {
-  if (loose) return few(C, a, b, { lim: loose, most: hard ? 8 : 0 }); let S = [a, ...own.filter((s) => s > a + 2.5 && s < b - 2.5), b]; if (S.length < 3) S = [a, (a + b) / 2, b];
+  if (loose) return few(C, a, b, { lim: loose, most: 12, any: !hard }); let S = [a, ...own.filter((s) => s > a + 2.5 && s < b - 2.5), b]; if (S.length < 3) S = [a, (a + b) / 2, b];
   for (let i = 0; ; i++) { const P = S.map((s) => C.at(s).p), c = curveOf(P), off = Math.max(...Array.from({ length: 25 }, (_, j) => len(sub(c.at((c.L * j) / 24).p, C.at(a + ((b - a) * j) / 24).p)))), w = Math.max(...[[0, a], [c.L, b]].map(([s, t]) => Math.abs(turnBy(c.at(s).d, C.at(t).d)))); if (i > 6 || (off < 0.05 && w < 0.02)) return P; let k = 1; for (let j = 2; j < S.length; j++) if (S[j] - S[j - 1] > S[k] - S[k - 1]) k = j; S.splice(k, 0, (S[k] + S[k - 1]) / 2); }
 }
 // the fewest dots whose curve is the piece of C from a to b: at most 1½ in beside it, setting off and arriving the same way within two degrees, and bending no tighter, or no tighter than lim lets it. The ends stay; the dots between are shifted
-// across the line until it fits best (least squares). most: no more dots than that; null where they do not do
-function few(C, a, b, { most = 0, off = 0.25, turn = 0.035, bent = 1.005, lim = null } = {}) {
+// across the line until it fits best (least squares). most: no more dots than that; null where they do not do, or, with any, the nearest they come
+function few(C, a, b, { most = 12, any = false, off = 0.25, turn = 0.035, bent = 1.005, lim = null } = {}) {
   const N = 32, ask = Array.from({ length: N + 1 }, (_, j) => C.at(a + ((b - a) * j) / N)), top = Math.max(...ask.map((q) => Math.abs(q.k))) * bent + 5e-4, TURN = 8, BEND = 12, near = Array.from({ length: 2 * N + 1 }, (_, j) => { const s = a + ((b - a) * j) / (2 * N); return lim ? [Math.max(Math.abs(C.at(s).k), lim(s / C.L, -1)), Math.max(Math.abs(C.at(s).k), lim(s / C.L, 1))] : [top, top]; });
   const over = (c, j) => { const { k } = c.at((c.L * j) / (2 * N)); return Math.abs(k) - near[j][k > 0 ? 1 : 0]; }; let P = null;
-  for (let n = 3; n <= (most || 9); n++) {
+  for (let n = 3; n <= most; n++) {
     const A = Array.from({ length: n }, (_, j) => C.at(a + ((b - a) * j) / (n - 1))), put = (x) => A.map((q, j) => (j && j < n - 1 ? add(q.p, right(q.d), x[j - 1]) : q.p));
     const miss = (c) => { const r = []; for (let j = 1; j < N; j++) { const q = c.at((c.L * j) / N), z = ask[j]; r.push(dot(sub(q.p, z.p), right(z.d))); } return [...r, ...near.map((_, j) => Math.max(0, over(c, j) + 0.0015) * BEND), turnBy(ask[0].d, c.at(0).d) * TURN, turnBy(ask[N].d, c.at(c.L).d) * TURN]; };
     let x = new Array(n - 2).fill(0); for (let g = 0; g < 3; g++) { const r = miss(curveOf(put(x))), J = x.map((_, i) => { const y = [...x]; y[i] += 0.05; return miss(curveOf(put(y))).map((v, j) => (v - r[j]) / 0.05); }), d = solve(J.map((u) => J.map((v) => u.reduce((t, q, j) => t + q * v[j], 0))), J.map((u) => -u.reduce((t, q, j) => t + q * r[j], 0))); if (!d) break; x = x.map((v, i) => clamp(v + d[i], -1.5, 1.5)); }
     P = put(x); const c = curveOf(P), r = miss(c); if (r.slice(0, N - 1).every((v) => Math.abs(v) < off) && r.slice(-2).every((v) => Math.abs(v) < turn * TURN) && near.every((_, j) => over(c, j) < 5e-4)) return P;
   }
-  return most ? null : P;
+  return any ? P : null;
 }
 // M x = v
 function solve(M, v) { const n = v.length, A = M.map((r, i) => [...r, v[i]]); for (let i = 0; i < n; i++) { let k = i; for (let j = i + 1; j < n; j++) if (Math.abs(A[j][i]) > Math.abs(A[k][i])) k = j; if (Math.abs(A[k][i]) < 1e-9) return null; [A[i], A[k]] = [A[k], A[i]]; for (let j = 0; j < n; j++) if (j !== i) { const f = A[j][i] / A[i][i]; for (let m = i; m <= n; m++) A[j][m] -= f * A[i][m]; } } return A.map((r, i) => r[n] / r[i]); }
