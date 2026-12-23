@@ -500,13 +500,14 @@ One looked for the dormer as a newcomer, one tried to break it. Each repair is a
 - **The edge of the ground floor slab is solid in 3D** (`view3d.js`). It lies under the floor, and the plane that catches the shadow lies at the floor and was painted after it, so the shadow showed through; and the edge was as pale as the paper. The shadow is painted first now, and the edge has a tone of its own. On a real site the ground still covers it, as before. SH115.
 - **A flat roof that falls to an open side** has its picture taken again: a parapet on three sides, 1/4 in 12. The parapet was right: its corners close and its top is level. SH116 keeps it so.
 
-**Still open.** First, because the owner's benchmark house needs them:
-1. Two storeys with an entrance of one storey: Roof on Level 1 takes the whole outline, also what lies under Level 2. Flat with a parapet, that gives a band round the whole house. 1.4, rule 1, says only what no higher floor covers.
-2. With an entrance roof drawn by hand there, opening Roof and clicking it takes the offer of a second roof over everything.
-3. A level added above a flat roof keeps the parapets inside the new storey.
-4. A wall typed higher than its storey is drawn at the height of the storey, and nothing is said (`follow.js`, `topOf`).
+**A floor above**, 23 December 2026, for the owner's benchmark house:
 
-Then:
+- **A roof covers only what no floor covers** (`follow.js`, `openTo` and `underSky`; `state[ABOVE]` is the outline of the next floor, set in `app.js`; it is worked out, never saved with the level). Where that floor begins the outline stops, and the side there meets the wall: upright, no eave, no parapet. Beside it, round its corner, on both sides of it or all round it (then the roof has an inner outline). Under a whole floor there is none, and it is said. SH117.
+- **A floor that comes later.** Check says that it goes through the roof. One press on Roof lays the roof again over what is left, with its pitch, eaves, thickness and parapet. What single sides were set to is not carried over, and a roof with dormers is left as it is. SH118.
+- **A roof drawn by hand over a part** claims that part: Roof offers only the rest (`drawnOver`). It ends at the face of the wall above. A lower roof beside a flat one that lies higher ends under it. SH119, SH120.
+- **A wall set higher than its storey** is told in Check (`tallWall`). It still stops at the slab.
+
+**Still open.** For the benchmark house: columns under the porches, folding doors, a chimney, wall materials, ground that slopes. Only the next floor up counts as cover, not one two floors up. When the upper walls move, the lower roof waits for Roof to be pressed.
 
 5. A drag mostly sideways that begins near the middle of a picked slope takes the bar for the second pitch, and makes 36 in 12.
 6. A number typed on the Height fader of the Wall tray is not taken; 3 goes to 3D.

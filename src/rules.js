@@ -57,6 +57,8 @@ export const RULES = {
   lowSlope:     { value: 2, text: 'A parapet stands on a roof that falls no more than 2 in 12', source: 'The usual line between a low slope and a steep one: recalled, not looked up', status: 'recalled, to verify' },
   parapetWall:  { value: 6, text: 'A new parapet is 6 in thick until another thickness is typed', source: 'Stroom default, chosen here. Not from a book', status: 'design judgement' },
   roofFall:     { value: 0.25, text: 'A flat roof falls at least 1/4 in 12 to where its water runs off', source: 'IBC 1507 and IRC R905, minimum slope of membrane roofs: recalled, not looked up', status: 'recalled, to verify' },
+  roofUnder:    { text: 'A roof covers only what no floor covers', source: 'Stroom design rule', status: 'design rule' },
+  tallWall:     { text: 'A wall goes no higher than its storey', source: 'Stroom design rule', status: 'design rule' },
   roofCut:      { text: 'A window is wholly under the roof over its wall', source: 'Stroom design rule', status: 'design rule' },
   standIn:      { text: 'A wall, window, door, column or chimney is a real part, not a plain shape that looks like one', source: 'Stroom hard rule, 22 December 2026', status: 'design rule' },
   stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
@@ -93,7 +95,7 @@ export const RULES = {
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
 const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape'];
-const NOTES = ['standIn', 'roofCut', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+const NOTES = ['roofUnder', 'tallWall', 'standIn', 'roofCut', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 
 export const CELL_IN = 6;          // one grid cell = 6 inches

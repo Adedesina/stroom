@@ -16,6 +16,8 @@ import { shapesOf } from './carve.js';
 import { shapeFoot } from './shapes.js';
 import { standIns } from './standin.js';
 import { overhead } from './dormer.js';
+import { underFloor } from './follow.js';
+import { fmtIn } from './units.js';
 
 // ---------- doors ----------
 export function entryDoor(s) {
@@ -816,6 +818,9 @@ export function analyze(s, opts = {}) {
   }
   // a shape that cannot be made, or that nothing is left of (carve.js)
   for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
+  // a roof that a floor was put over later (follow.js), and a wall that was told to be higher than its storey: it stops at the slab
+  { const L = underFloor(drawing); if (L.length) { const all = L.every((q) => q.all), p = shapeFoot(s.shapes[L[0].id]).rings[0] || [], mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `roofUnder:${L[0].id}`, level: 'soft', rule: 'roofUnder', n: L.length, msg: all ? 'This roof lies wholly under the floor above. Delete it, and put one on the top level' : 'The floor above goes through this roof. Press Roof to fit it to what is open to the sky', at: p.length ? { x: mid(0), y: mid(1) } : null, shape: L[0].id }); } }
+  { const tall = s.clearH ? walls.filter((w) => !w.stands && w.height != null && w.height > s.clearH + 0.5) : []; if (tall.length) { const w = tall.reduce((a, b) => (b.height > a.height ? b : a)), P = frame(w).at(0.5).p, ft = (x) => fmtIn(Math.round(x)); add({ key: `tallWall:${w.id}`, level: 'soft', rule: 'tallWall', n: tall.length, msg: `${tall.length > 1 ? `${tall.length} walls are` : 'A wall is'} set to ${ft(w.height)}, but this storey has room for ${ft(s.clearH)}: ${tall.length > 1 ? 'they stop' : 'it stops'} there. Make the storey higher to go on up`, at: { x: P[0], y: P[1] }, wall: w.id }); } }
   // a plain shape where a real part belongs (standin.js): one remark for each kind of part
   for (const w of standIns(s)) { const p = shapeFoot(s.shapes[w.ids[0]]).rings[0] || [], mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `standin:${w.kind}`, level: 'soft', rule: 'standIn', n: w.ids.length, msg: w.msg, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.ids[0], shapes: w.ids }); }
   const geoNow = () => solved || (solved = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]));

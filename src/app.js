@@ -1,6 +1,6 @@
 import { outsideOp } from './face.js';
 import { neighboursOf } from './shade.js';
-import { OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
+import { ABOVE, OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
 import { CATALOG, place } from './catalog.js';
@@ -14,7 +14,8 @@ import * as hist from './history.js';
 import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, floorOf, peers } from './walls.js';
 import { withDormers, dormersOf, upOf, wallsWith, dormerOf, standsOn, footAt } from './dormer.js';
 import { withParapets, parapetsOf } from './parapet.js';
-import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
+import { isSolid } from './form.js';
+import { frame, placeOn, upTo, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
@@ -38,7 +39,7 @@ import { Studio } from './studio/studio.js';
 import { around as seatRound } from './studio/seat.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, lengthAngleOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
 import { shapeTrouble, wordOf, shapeFoot, hangsOn, withCarried } from './shapes.js';
-import { leftBehind, withRoofs, outlinesOf as wallOutlines, straight, under, topOf, restarted, roofedOver } from './follow.js';
+import { leftBehind, withRoofs, outlinesOf as wallOutlines, straight, under, topOf, restarted, roofedOver, drawnOver } from './follow.js';
 import { middleOf } from './shapetool.js';
 import { RoofTool, isRoof } from './rooftool.js';
 import { footOf, offFoot, carving, cutLevel, roomOver, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
@@ -141,7 +142,7 @@ function recompute({ keepForks = false } = {}) {
   state = levelState(project.activeLevel);
   refreshSite();
   refreshAxes();
-  stack = levelStack();
+  stack = levelStack(); state[ABOVE] = stack.levels[stack.cur + 1]?.fp || null;      // a roof here covers only what no floor covers (follow.js)
   const t0 = performance.now(); A = analyze(state, aopts()); ui.slow = performance.now() - t0;
   finishStack(); ui.rev = (ui.rev || 0) + 1;
   for (const id of [...ui.selSet]) if (!entity(id)) ui.selSet.delete(id);
@@ -192,6 +193,8 @@ const curOver = () => lv.activeLevel(project).over;
 // and by tall openings: the floor stops at their glass (through.js)
 const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? lv.holesOf([...(levels[i - 1].stairPlans || []).map((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => [x.outline]), l.opens || [], atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])]) : []));
 // What of a level the slab above it has to cover: not its terraces, nor what a sloped roof of its own covers. The floor above still has its own walls' outline (slabsOf)
+// is there a floor over all that the walls of this level close round?
+const lidded = () => { const up = state[ABOVE]; if (!up?.length || !A?.geo) return false; const fp = lv.footprint(A.geo); return !fp.length || lv.slabArea(difference(fp, up)) < 0.02 * lv.slabArea(fp); };
 const coverOf = (s, geo, fp) => { const g = lv.openAbove(s), all = g.size ? lv.footprint(geo, g) : fp, own = roofedOver(s); return own.length && all.length ? difference(all, own) : all; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
@@ -815,7 +818,7 @@ function headMost(o, s = state) {
 }
 // what the Opening tray holds, as the edit that puts it at sc along a wall. null: no room there
 function inOp(kind, wallId, sc, id) {
-  const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const foot = footAt(state, wallId), width = Math.min(n.width / CELL_IN, w.stands ? Math.max(1, frame(w).L - 2 * wallT(w) - 1) : Infinity), pl = placeOn(state, wallId, sc, width, { tol: 8 / view.scale }); if (!pl) return null;
+  const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const foot = footAt(state, wallId), width = Math.min(n.width / CELL_IN, w.stands ? Math.max(1, frame(w).L - 2 * wallT(w) - 1) : Infinity), pl = placeOn(state, wallId, sc, width, { tol: 8 / view.scale, z: w.stands ? null : upTo(kind === 'door' ? {} : { sill: n.sill, head: n.head }) }); if (!pl) return null;
   if (kind === 'door') return { t: 'addDoor', id, wall: wallId, s: pl.s, width, swing: 1, hinge: 0 };
   // an opening in a guard or another wall lower than a person is a gap: there is no wall over it for an arch to spring in
   // in a wall that stands on a roof: as high as it is meant to be if there is room, and from the slope up
@@ -828,9 +831,11 @@ function placeIn(wallId, sc) {
   const kind = ui.setIn, id = rid(kind === 'door' ? 'd' : 'n'), op = inOp(kind, wallId, sc, id); if (!op) { paint(); if (kind === 'door' && state.walls[wallId]?.stands) return toast('The walls of a dormer take windows, not doors'); return toast(`No room for ${kind === 'arch' ? 'an arch' : `a ${kind}`} ${fmtIn(ui.openNext[kind].width)} wide on this wall`); }
   if (kind === 'door') ui.doorW = op.width; ui.selSet.clear(); ui.sel = id; commit(op);
 }
+// what lies under the pointer while the Opening tool holds something: an opening wholly over or under what it holds is not in its way, so there the wall is meant
+function underIn(p) { const n = ui.openNext?.[ui.setIn], z = n && upTo(ui.setIn === 'door' ? {} : { sill: n.sill, head: n.head }), clear = (x) => { const o = state.doors[x.id] || state.wins[x.id]; if (!o || !z || isSolid(o)) return false; const q = upTo(o); return q[0] >= z[1] - 0.01 || q[1] <= z[0] + 0.01; }; return pickAll(p).filter((x) => !clear(x)); }
 let tryingIn = '';
 function hoverIn(p) {
-  const L = pickAll(p), c = !L[0] || L[0].kind === 'wall' ? L.find((x) => x.kind === 'wall') : null, op = c && ui.slow < 60 ? inOp(ui.setIn, c.id, frame(state.walls[c.id]).along([p.x, p.y]), 'tryin') : null, key = op ? JSON.stringify(op) : '';
+  const L = underIn(p), c = !L[0] || L[0].kind === 'wall' ? L.find((x) => x.kind === 'wall') : null, op = c && ui.slow < 60 ? inOp(ui.setIn, c.id, frame(state.walls[c.id]).along([p.x, p.y]), 'tryin') : null, key = op ? JSON.stringify(op) : '';
   ui.hover = L[0] && L[0].kind !== 'wall' ? hoverHint(p) : null; cv.style.cursor = cursorFor(); if (key === tryingIn && (!key || preview)) return; tryingIn = key; if (op) previewOp(op); else { preview = null; paint(); renderTop(); }
 }
 function addOpening(kind, wallId, sc = null) {
@@ -1176,7 +1181,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (shaping() && shapes.down(e)) { drag = { mode: 'shape', start }; setState(shapes.drag ? 'drag:shape' : 'drawing'); return; }
   if (ui.tool === 'stair' || ui.tool === 'lift') { stairClick(p); studio?.tray?.say?.(); return; }
   if (ui.tool === 'circle') { circleClick(p); return; }
-  if (ui.setIn) { const L = pickAll(p), c = L.find((x) => x.kind === 'wall'); if (!L[0] || L[0].kind === 'wall') { preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } return; } }
+  if (ui.setIn) { const L = underIn(p), c = L.find((x) => x.kind === 'wall'); if (!L[0] || L[0].kind === 'wall') { preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } return; } }
   if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
     const a = snapPoint(p); ui.snap = a; acquire([a.x, a.y]);
@@ -2549,7 +2554,7 @@ const api = {
   // an edit tried in the plan and in 3D at once, drawn once a frame. Only shapes change, so the rooms and the checks are left for when it is kept. Gives the reason if it cannot be
   tryOp: (op) => { op = whole(op); const no = whole.no || shapeTrouble(state, op, solidFor); if (no) return no; const s = cloneState(state); applyOp(s, stamp(op)); preview = { s, A }; soon(); return null; }, drop3: () => { if (!preview) return; preview = null; soon(); }, paintSoon: () => soon(true),
   // where a roof goes: on top of the walls of this level. rings: what they stand round, or their own outline where they stand round nothing
-  roofSeat: () => { const L = Object.values(floorOf(state).walls).filter((w) => w.kind !== 'guard').map((w) => topOf(state, w)).filter(Number.isFinite); return { z: L.length ? Math.max(...L) : curHeight() }; }, roofRings: () => { const L = A?.geo ? wallOutlines(state, A.geo) : []; return L.length ? L : (A?.geo ? lv.footprint(A.geo) : []).filter((r) => r.length > 2).map((r) => ({ ring: straight(r).map(([x, y]) => [x * CELL_IN, y * CELL_IN]) })); }, wallsUnder: (P) => (A?.geo ? under(wallOutlines(state, A.geo), P) : null), onSlab: (P, F) => { const c = middleOf(P), x = (F.o[0] + F.u[0] * c[0] + F.v[0] * c[1]) / CELL_IN, y = (F.o[1] + F.u[1] * c[0] + F.v[1] * c[1]) / CELL_IN; return Math.abs(F.o[2]) < 1 && !!A?.geo && lv.footprint(A.geo).some((r) => pointIn(r, x, y)); },
+  roofSeat: () => { const L = Object.values(floorOf(state).walls).filter((w) => w.kind !== 'guard').map((w) => topOf(state, w)).filter(Number.isFinite); return { z: L.length ? Math.max(...L) : curHeight() }; }, roofRings: (free = false) => { const over = free ? drawnOver(state) : [], L = A?.geo ? wallOutlines(over.length ? { ...state, [ABOVE]: [...(state[ABOVE] || []), ...over] } : state, A.geo) : []; return L.length || over.length || lidded() ? L : (A?.geo ? lv.footprint(A.geo) : []).filter((r) => r.length > 2).map((r) => ({ ring: straight(r).map(([x, y]) => [x * CELL_IN, y * CELL_IN]) })); }, wallsUnder: (P) => (A?.geo ? under(wallOutlines(state, A.geo), P) : null), onSlab: (P, F) => { const c = middleOf(P), x = (F.o[0] + F.u[0] * c[0] + F.v[0] * c[1]) / CELL_IN, y = (F.o[1] + F.u[1] * c[0] + F.v[1] * c[1]) / CELL_IN; return Math.abs(F.o[2]) < 1 && !!A?.geo && lv.footprint(A.geo).some((r) => pointIn(r, x, y)); },
   heights: (skip) => { const L = [[state.clearH, 'the top of the walls'], [curHeight(), 'the top of this storey']].filter(([z]) => z > 0); for (const sh of Object.values(state.shapes || {})) if (sh.id !== skip && !sh.hide && !sh.cut) { const f = shapeFoot(sh), n = sh.name || wordOf(sh); L.push([f.z1, `the top of the ${n}`], [f.z0, `the foot of the ${n}`]); } for (const w of Object.values(floorOf(state).walls)) if (w.height) L.push([w.height, 'the top of a wall']); return L; }, openShape: () => studio?.use(isRoof(shapes.sh) ? 'roof' : 'shape', true), stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,
   own: (b) => { const g = ui.grip && px(ui.grip.at); return [{ x: b.x - 5, y: b.y - 5, w: b.w + 10, h: b.h + 10 }, ...(g ? [{ x: g[0] - 12, y: g[1] - 12, w: 24, h: 24 }] : []), ...(ui.texts || []).filter((t) => t.kind === 'dim').map((t) => ({ x: t.box[0] + view.ox, y: t.box[1] + view.oy, w: t.box[2] - t.box[0], h: t.box[3] - t.box[1] }))]; },
   near: (b, w, h) => { const on = new Set(selIds()); return seatRound({ view, px, sel: null, pieces: A.furn.filter((f) => !on.has(f.f.id) && !f.f.hide).map((f) => ({ id: f.f.id, r: f.draw })), corners: (p) => rectOf(p.r), names: (ui.texts || []).filter((t) => t.kind === 'room' && !t.off).map(({ box: [x0, y0, x1, y1] }) => [x0 / view.scale, y0 / view.scale, x1 / view.scale, y1 / view.scale]), lined_: () => [...A.geo.walls.entries()].filter(([id]) => !on.has(id)).map(([, g]) => ({ P: g.P, t: g.t })) }, null, b, w, h); },

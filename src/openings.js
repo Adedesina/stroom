@@ -18,7 +18,7 @@ import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wal
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
 export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
 export const PANE_MAX = 36 / CELL_IN;   // a flat-glazed window is split into panes no wider than 36 in
-export const DEF_SILL = 30, DEF_HEAD = 84;
+export const DEF_SILL = 30, DEF_HEAD = 84, DOOR_CUT = 80;      // a door is cut 6 ft 8 in high (prisms.js, DOOR_H)
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
@@ -192,10 +192,12 @@ export function faces(s, wallId) {
   return { F, L, ends, near, taken, body: body.sort((a, b) => a[0] - b[0]) };
 }
 // The free stretches of a wall, face to face: [a, b] pairs (cells along the wall).
+// z: [from, to], how high the opening goes that asks, in inches: one that stands wholly over or under it is not in its way, as in Check (openClash). Not said: that of skip, the opening that is moved
 // asDrawn: the older rule, kept for the glass of glass and curtain walls, so that no saved drawing changes by itself.
-export function stretches(s, wallId, skip = null, asDrawn = false) {
-  const fc = faces(s, wallId); if (!fc) return [];
-  const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null && !isSolid(o)) held.push(reachOf(s, o));
+export const upTo = (o) => (o.sill != null || o.head != null ? [o.sill ?? 0, o.head ?? DOOR_CUT] : [0, DOOR_CUT]);
+export function stretches(s, wallId, skip = null, asDrawn = false, z = null) {
+  const fc = faces(s, wallId); if (!fc) return []; if (!z && skip) { const me = s.doors[skip] || s.wins?.[skip]; if (me) z = upTo(me); }
+  const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null && !isSolid(o) && !(z && (upTo(o)[0] >= z[1] - 0.01 || upTo(o)[1] <= z[0] + 0.01))) held.push(reachOf(s, o));
   const runs = (ends, more) => {
     const blocks = [...fc.body, ...held, ...more].sort((a, b) => a[0] - b[0]), out = []; let cur = ends[0];
     for (const [a, b] of blocks) { if (a > cur) out.push([cur, a]); cur = Math.max(cur, b); }
@@ -210,9 +212,9 @@ export function stretches(s, wallId, skip = null, asDrawn = false) {
 // Place an opening of a given width so its middle is as near sc as the wall allows.
 // Snaps: to the middle of its free stretch (within tol), else to 2 in steps measured from the face before it.
 // Returns { s, a, b, dims: [to the face before, to the face after], centred } or null if it fits nowhere on this wall.
-export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false, body = isSolid(s.wins?.[skip]) } = {}) {
+export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false, body = isSolid(s.wins?.[skip]), z = null } = {}) {
   if (body) { const L = frame(s.walls[wallId]).L, x = Math.max(0, Math.min(L - width, sc - width / 2)), q = free ? x : Math.round(x / STEP) * STEP; return L < width - 1e-6 ? null : { s: q, a: 0, b: L, dims: [q, L - q - width], centred: false }; }      // a solid stands on the wall's face, over anything
-  const runs = stretches(s, wallId, skip).filter(([a, b]) => b - a - 2 * JAMB >= width - 1e-9);
+  const runs = stretches(s, wallId, skip, false, z).filter(([a, b]) => b - a - 2 * JAMB >= width - 1e-9);
   if (!runs.length) return null;
   const want = sc - width / 2;
   const fit = (r) => Math.max(r[0] + JAMB, Math.min(r[1] - JAMB - width, want));

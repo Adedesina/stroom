@@ -279,8 +279,10 @@ function applyOnly(s, op) {
   return s;
 }
 
+// The outline of the next floor up. It is worked out, not drawn, so it is kept under a symbol: copies of the state carry it, but it is never written out with the level or compared as part of it
+export const ABOVE = Symbol('above');
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), ...(s.rows ? { rows: structuredClone(s.rows) } : {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}), rooms: structuredClone(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}) };      // shapes are never changed in place, so a copy shares them
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), ...(s[ABOVE] ? { [ABOVE]: s[ABOVE] } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), ...(s.rows ? { rows: structuredClone(s.rows) } : {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}), rooms: structuredClone(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}) };      // shapes are never changed in place, so a copy shares them
 }
 
 export function describeOp(op, names = {}) {

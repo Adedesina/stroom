@@ -63,6 +63,8 @@ function ends(sh, side, J, make) {
 // How far a side that meets has to go on until its end is hidden: { run }, or { run: 0, open: true } if that never happens
 function runIn(sh, side, others, make) {
   const near = strip(side, 0, 3), J = others.filter((o) => Math.abs(area(intersect([near], union(outlines(o))))) > side.l * 0.5); if (!J.length) return { run: 0 };
+  // roofs on no walls of their own that lie higher than all of its end (a flat roof over an entrance): it ends under them, at the wall there. There is no slope for it to run into
+  { const m = bellyOf(sh, {}, make), z = m ? Math.max(-Infinity, ...m.v.filter((p) => Math.abs((p[0] - side.a[0]) * side.o[0] + (p[1] - side.a[1]) * side.o[1]) < 0.5).map((p) => p[2])) : Infinity; if (J.every((o) => !o.slope.on?.length && !o.slope.stands && frameOf(o).o[2] >= z - 0.01)) return { run: 0, J }; }
   // as far as the farthest of them goes
   const out = (p) => (p[0] - side.a[0]) * side.o[0] + (p[1] - side.a[1]) * side.o[1], far = Math.max(...J.flatMap((o) => outlines(o)[0].map(out))) + 12; let L = far, ext = bellyOf(sh, { [side.key]: L }, make);
   // round a corner of the house it cannot go on for longer than the side beside it, or the outline would turn over

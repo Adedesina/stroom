@@ -9,8 +9,9 @@ import { ShapeTool, normal, spot, onto, level, UNITS, parapet } from './shapetoo
 import { frameOf, flat } from './shapes.js';
 import { solidOf, faceOf, metOf } from './solids.js';
 import { sideOf, sideFrom, sideKey, withSide, returns, leveled, fallOf, fallTo, paraOf, withOwn } from './slope.js';
-import { inParts, outOfParts, straight, against } from './follow.js';
+import { inParts, outOfParts, straight, against, underFloor, clearOf, toFace } from './follow.js';
 import { moveOp } from './edit.js';
+import { ABOVE } from './model.js';
 import { joins } from './roofs.js';
 import { standsOn, dormerOf, dormersOf, dormerAt, frontOf, spotOn, AS_STEEP } from './dormer.js';
 import { RULES } from './rules.js';
@@ -19,6 +20,8 @@ import { DEF_T_IN } from './walls.js';
 import { oneSurface } from './loft.js';
 
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), tidy = (x) => { const r = Math.round(x); return (Math.abs(x - r) < 1e-6 ? r : Math.round(x * 1e5) / 1e5) + 0; }, fine = (x) => Math.round(x * 1e4) / 1e4, quarter = (x) => Math.round(x * 4) / 4;
+// does outline P lie over a part of the house R? Then R is what it covers, and no higher part it runs into
+const lies = (P, R) => { const c = [0, 1].map((k) => (Math.min(...P.map((p) => p[k])) + Math.max(...P.map((p) => p[k]))) / 2); let n = false; R.forEach((a, i) => { const b = R[(i + 1) % R.length]; if (a[1] > c[1] !== b[1] > c[1] && c[0] < ((b[0] - a[0]) * (c[1] - a[1])) / (b[1] - a[1]) + a[0]) n = !n; }); return n; };
 const swap = (p, i, q) => p.map((x, k) => (k === i ? q : x));
 const areaOf = (P) => P.reduce((s, a, i) => { const b = P[(i + 1) % P.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2, pts = (P) => ({ pts: P.map((p) => ({ p: [tidy(p[0]), tidy(p[1])] })) }), plus = (a, b, k) => a.map((x, i) => x + b[i] * k), one = (d) => { const l = Math.hypot(...d) || 1; return d.map((x) => x / l); };
 export const isRoof = (sh) => !!sh?.slope && (sh.as === 'roof' || !!sh.slope.on);
@@ -210,21 +213,24 @@ export class RoofTool extends ShapeTool {
   get form() { const sh = this.roof && this.now; return sh?.slope ? formOf(sh) : null; }
   busy() { return !!this.offer || super.busy(); }
   // ---------- a roof over the walls ----------
+  // roofs a floor was put over since: one press lays them again, over what is still open to the sky, with the numbers they had
+  old() { const s = this.S.state; return underFloor(s).filter((q) => !q.all && s.shapes[q.id].slope.on?.length && !dormersOf(s, q.id).length).map((q) => s.shapes[q.id]); }      // as it is kept: what is only offered has them gone already
   // what one press gives: a roof on the walls of each part of this level that has none yet
-  bare() { const L = Object.values(this.shapes).filter((q) => q.slope?.on?.length && !q.cut).flatMap((q) => q.slope.on); return this.S.roofRings().filter((r) => r.ids && !r.ids.some((id) => L.includes(id))); }
+  bare() { const no = this.old().map((q) => q.id), L = Object.values(this.shapes).filter((q) => q.slope?.on?.length && !q.cut && !no.includes(q.id)).flatMap((q) => q.slope.on); return this.S.roofRings(true).filter((r) => r.ids && !r.ids.some((id) => L.includes(id))); }
   roofOn(ring, z, ids, by, holes) { const { pitch, over, thick } = this.next.roof, sh = { make: 'extrude', as: 'roof', at: { o: [0, 0, z], u: [1, 0, 0], v: [0, 1, 0] }, profile: pts(ring), ...(holes?.length ? { holes: holes.map(pts) } : {}), slope: { pitch, over, thick, ...(ids ? { on: ids } : {}), ...(by ? { by } : {}) } }; return { ...sh, ...(this.ends === 'gable' ? endsSet(sh, true) || {} : {}) }; }
   overWalls() {
-    this.say_ = null; this.d = this.draw = null; this.out = []; const all = this.S.roofRings(), L = this.bare(); if (!L.length) { this.offer = null; this.S.drop3(); this.sync(); if (!all.length) this.warn('Draw the walls first, or draw the outline of a roof'); else if (!all.some((r) => r.ids)) this.warn('These walls do not close round anything yet. Close them, or draw the outline of a roof'); else if (!this.roof) { this.S.select([this.first()]); this.sync(); } else this.warn('There is a roof over these walls already'); return false; }
+    this.say_ = null; this.d = this.draw = null; this.out = []; const all = this.S.roofRings(), L = this.bare(); if (!L.length && !all.length && this.S.now?.[ABOVE]?.length && Object.keys(this.S.now.walls).length) { this.offer = null; this.S.drop3(); this.sync(); this.warn('There is a floor over all of this level. Go up a level to put a roof on it'); return false; } if (!L.length) { this.offer = null; this.S.drop3(); this.sync(); if (!all.length) this.warn('Draw the walls first, or draw the outline of a roof'); else if (!all.some((r) => r.ids)) this.warn('These walls do not close round anything yet. Close them, or draw the outline of a roof'); else if (!this.roof) { this.S.select([this.first()]); this.sync(); } else this.warn('There is a roof over these walls already'); return false; }
     this.S.select([]); this.side = null; this.offer = { rings: L.map((r) => ({ id: this.S.rid(), ...r, z: r.z ?? this.S.roofSeat().z })) }; this.reoffer(); this.sync(); return true;
   }
   first() { return Object.values(this.shapes).filter((q) => isRoof(q) && !q.hide).sort((a, b) => Math.abs(areaOf(flat(b.profile))) - Math.abs(areaOf(flat(a.profile))))[0]?.id; }
-  offered() { const L = this.offer.rings.map((r) => ({ t: 'addShape', id: r.id, shape: this.roofOn(r.ring, r.z, r.ids, r.by, r.holes) })); return L.length === 1 ? { ...L[0], label: 'Put a roof over the walls' } : { t: 'batch', ops: L, label: `Put ${L.length} roofs over the walls` }; }
+  offered() { const L = this.offer.rings.map((r) => ({ t: 'addShape', id: r.id, shape: this.relaid(this.roofOn(r.ring, r.z, r.ids, r.by, r.holes), r.ids) })), old = this.old(); if (old.length) return { t: 'batch', ops: [...old.map((q) => ({ t: 'delShape', id: q.id })), ...L], label: 'Fitted the roof to the floor above it' }; return L.length === 1 ? { ...L[0], label: 'Put a roof over the walls' } : { t: 'batch', ops: L, label: `Put ${L.length} roofs over the walls` }; }
+  relaid(sh, ids) { const was = this.old().find((q) => q.slope.on.some((id) => ids?.includes(id))); if (!was) return sh; const { on: _, by: _b, ...num } = was.slope; return { ...sh, ...(was.mat ? { mat: was.mat } : {}), ...(was.name ? { name: was.name } : {}), slope: { ...sh.slope, ...num } }; }
   // the walls changed under it while it was only offered: it is laid over them as they are now
   fresh_() { const O = this.offer; if (O.st === this.S.state) return; if (O.st) { const L = this.bare(); if (!L.length) { this.offer = null; return; } O.rings = L.map((r, i) => ({ id: O.rings[i]?.id || this.S.rid(), ...r, z: r.z ?? this.S.roofSeat().z })); } O.st = this.S.state; }
   reoffer() { if (this.offer) this.fresh_(); if (this.offer) { const no = this.S.tryOp(this.offered()); this.offer.no = no; this.trouble(no); } }
   accept() { const O = this.offer; if (!O) return false; const op = this.offered(), ids = O.rings.map((r) => r.id); this.offer = null; if (!this.S.commit(op)) { this.offer = O; this.reoffer(); return true; } this.S.select([ids.sort((a, b) => Math.abs(areaOf(flat(this.shapes[b].profile))) - Math.abs(areaOf(flat(this.shapes[a].profile))))[0]]); this.make = 'slope'; this.sync(); return true; }
   // the closed walls an outline was drawn round: it was drawn to their middle lines or to their inside, a wall's thickness off at most, and means them
-  wallsOf(P) { const Q = straight(P); return this.S.roofRings().find((r) => r.ids && r.ring.length === Q.length && Q.every((p) => r.ring.some((q) => far(p, q) < 18))) || null; }
+  wallsOf(P) { const Q = straight(P); return this.S.roofRings().find((r) => { const R = straight(r.ring); return r.ids && R.length === Q.length && Q.every((p) => R.some((q) => far(p, q) < 18)); }) || null; }
   rest(on) { const sh = this.sh; if (standsOn(sh)) { this.warn('A dormer has walls of its own, and they stand on the roof'); return; } if (!on || !sh?.slope || bends(sh)) return super.rest(on); const F = frameOf(sh), W = level(F) && this.wallsOf(flat(sh.profile).map((p) => spot(F, p).slice(0, 2))); if (!W || this.S.wallsUnder(flat(sh.profile).map((p) => spot(F, p).slice(0, 2)))) return super.rest(on); const L = inParts(flat(sh.profile), sh.slope.by || {}); L.forEach((s) => { const p = spot(F, s.a), q = W.ring.reduce((b, x) => (far(x, p) < far(b, p) ? x : b)); s.a = onto(F, [q[0], q[1], F.o[2]]).slice(0, 2); }); const set = written(sh, L); this.edit({ ...set, slope: { ...set.slope, on: W.ids } }, 'Set a roof on its walls'); }
   // all ends upright, or sloping. While a roof is only offered it is offered that way
   setEnds(up) { this.ends = up ? 'gable' : 'slope'; if (this.offer) { this.reoffer(); return this.sync(); } const sh = this.roof; if (!sh) return this.sync(); if (standsOn(sh)) return void this.frontEnd(up); const set = endsSet(sh, up); if (!set) return this.warn('It has no end where a ridge could come out: click one of its sides instead'); this.side = this.mark = null; if (!alike(sh, set)) this.edit(set, up ? 'Made the ends of a roof upright' : 'Made the ends of a roof slope'); else this.sync(); }
@@ -235,13 +241,13 @@ export class RoofTool extends ShapeTool {
   endsAre() { if (!this.offer && this.roof && standsOn(this.now)) { const f = frontOf(this.now), k = f && sideKey(0, f.at); return sidesOf(this.now).find((q) => q.key === k)?.S.p[0][1] == null ? 'up' : 'slope'; } return this.offer ? (this.ends === 'gable' ? 'up' : 'slope') : this.roof ? endsNow(this.now) : this.ends === 'gable' ? 'up' : 'slope'; }
   shaped(h) {
     if (!this.roofing || this.make !== 'slope') return super.shaped(h); const O = this.out[0]; if (!O) return null; const W = level(O.F) && !bends({ profile: O.profile }) ? this.wallsOf(flat(O.profile).map((p) => spot(O.F, p).slice(0, 2))) : null, z = W ? W.z : O.host && O.host.kind !== 'slab' ? O.F.o[2] : this.S.roofSeat().z;
-    if (!level(O.F)) return null; if (W) return this.roofOn(W.ring, z, W.ids, W.by, W.holes); const P = flat(O.profile).map((p) => spot(O.F, p).slice(0, 2)), A = bends({ profile: O.profile }) ? { P, by: {} } : against(P, this.S.roofRings().map((r) => r.ring)); return { ...this.roofOn(A.P, z, null, Object.keys(A.by).length < A.P.length && Object.keys(A.by).length ? A.by : null), ...(bends({ profile: O.profile }) ? { profile: O.profile, at: { o: [O.F.o[0], O.F.o[1], z], u: [...O.F.u], v: [...O.F.v] } } : {}) };
+    if (!level(O.F)) return null; if (W) return this.roofOn(W.ring, z, W.ids, W.by, W.holes); const Q = flat(O.profile).map((p) => spot(O.F, p).slice(0, 2)), P = clearOf(this.S.state, bends({ profile: O.profile }) ? Q : toFace(Q, this.S.roofRings().filter((r) => lies(Q, r.ring)).map((r) => r.ring))), A = bends({ profile: O.profile }) ? { P, by: {} } : against(P, [...this.S.roofRings().map((r) => r.ring).filter((r) => !lies(P, r)), ...(this.S.state[ABOVE] || []).map((r) => r.map(([x, y]) => [x * 6, y * 6]))]); return { ...this.roofOn(A.P, z, null, Object.keys(A.by).length < A.P.length && Object.keys(A.by).length ? A.by : null), ...(bends({ profile: O.profile }) ? { profile: O.profile, at: { o: [O.F.o[0], O.F.o[1], z], u: [...O.F.u], v: [...O.F.v] } } : {}) };
   }
   settle(h) { return this.offer ? this.accept() : super.settle(h); }
   take(k) { if (!this.roofing) return super.take(k); const on = this.draw === k; this.offer = null; this.side = this.mark = null; super.take(k); this.make = 'slope'; if (on) this.S.drop3(); this.sync(); }
   begin(roof = false) {
     this.roofing = !!roof; if (!roof) { this.offer = null; if (this.make0) this.make = this.make0; this.make0 = null; return super.begin(); } this.make0 ??= this.make; this.open = true; this.part = 0; this.mark = null; if (isRoof(this.sh)) { this.make = 'slope'; return this.sync(); }
-    this.make = 'slope'; if (this.S.ids().length) this.S.select([]); if (this.bare().length) return void this.overWalls(); const id = this.first(); if (id) this.S.select([id]); this.sync();
+    this.make = 'slope'; if (this.S.ids().length) this.S.select([]); const id = this.first(); if (this.bare().length || (!id && this.S.now?.[ABOVE]?.length)) return void this.overWalls(); if (id) this.S.select([id]); this.sync();
   }
   leave() { const was = this.offer; super.leave(); this.offer = null; this.roofing = false; if (was) this.S.drop3(); }
   drop() { this.offer = null; const r = super.drop(); if (this.roofing) { this.make = 'slope'; this.sync(); } return r; }
