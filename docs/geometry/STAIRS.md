@@ -92,3 +92,11 @@ The first photo stays useful for one thing only: a thin handrail on brackets, wh
 4. ~~A faint dotted line across the underside: a seam or a crack between two parts. Find the cause.~~ Right in 01-benchmark-3d-below.
 5. ~~The lower end of the handrail on the U stair is clumsy: a turned-down end is one clean bend of steady thickness that finishes in the wall or square.~~ Right in 04-half-turn-3d-above.
 6. ~~In the U, the side walls swell and pinch where they turn at the landing: one thickness, one clean turn.~~ Right in 04-half-turn-plan: one thickness, a clean corner; its top still rises in a bend beside the landing.
+
+## Results of the last full run
+
+- Random stairs, seeds 1 to 1360: 1,027 built, 333 refused with a reason (24.5 %), none threw. Of those built: no clash, no open solid. Two have a hairline strip of two faces in one plane: seed 1101 (handrail and bracket, 0.038 in wide) and seed 1246 (side wall and the handrail on it, 0.255 in wide). Not repaired.
+- Headroom of those built, which is measured and reported, not a reason to refuse: 723 have nothing overhead, 10 have 80 in or more, 172 have less, 122 would stop a person of 5 ft 8 in.
+- The four examples: no clash, no open solid, no flicker.
+- Old tests: 320 of 341 pass, the same 21 fail as on the code before the stairs. C01 to C11, M01, M02, TF04 and TF05 ran without the map and parcel sources (the network refused them), so they say nothing about the stairs either way. SH17 and X02 are speed limits on a machine without a graphics card. TF03, EL28, SP67 and SH61 fail for reasons not looked into.
+- New tests, SR: all 58 pass. SR34 and SR35 need `pytest` in the IfcOpenShell environment (see `tests/ifc/README.md`).
