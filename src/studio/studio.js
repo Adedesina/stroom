@@ -98,7 +98,7 @@ export class Studio {
     this.count = S.problems().length; this.badgeN.hidden = !this.count; this.badgeN.textContent = this.count > 99 ? '99+' : this.count; this.at('check').setAttribute('aria-label', this.count ? `Check. ${this.count} to look at` : 'Check');
     // drawing with a tool that was chosen by its key opens its tray; a drawing tool put away closes it
     const t = S.ui.tool; if (LINES.has(t) && k !== 'wall') this.open('wall'); else if ((t === 'stair' || t === 'lift') && k !== 'stairs') this.open('stairs'); else if (t === 'shape' && k !== 'shape') S.setTool('select');
-    if (S.ui.in3d) S.shapes.show(); this.tray?.sync(); this.reads?.sync(); this.start(); this.turn(); if (this.menuK === 'level') this.levels(); this.stood();
+    this.detail?.sync(); if (S.ui.in3d) S.shapes.show(); this.tray?.sync(); this.reads?.sync(); this.start(); this.turn(); if (this.menuK === 'level') this.levels(); this.stood();
   }
   forked() { this.tray?.sync(); if (this.sheetK === 'ideas') this.stood(); }
   held() { if (!this.card) return; this.card.show(); this.tray?.sync(); this.start(); this.stood(); }
@@ -174,6 +174,7 @@ export class Studio {
   alone(v) { if (v === !!this.solo) return; this.shutMenu(); this.shutFind(); this.shutTray(); this.shutShelf(); this.shutSheet(); this.solo = v; for (const p of [this.home, this.view, this.dock]) p.hidden = v; this.reads?.sync(); this.bead.hidden = !v; this.held(); this.glass.refresh(); if (v) this.say('Only the drawing. Press \\ for the tools'); else this.note.classList.remove('on'); }
   // ---- keys: the Studio's own first; every other key is the planner's, as it was ----
   key(e) {
+    if (this.detail?.key(e)) return;      // the stair's detail lies over everything (stairdetail.js)
     if (e.key === 'Tab') this.stage.classList.add('tabbed'); if (document.getElementById('ifcDlg') || document.querySelector('.lotmap')) return; const t = e.target, typing = t?.matches?.('input:not([type=range]):not([type=checkbox]), select, textarea'), S = this.api, k = e.key, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); }, turning = k === 'Escape' && this.tray?.knobs.find((q) => q.held); if (turning) { stop(); return turning.cancel(); }
     const dial = t?.matches?.('.kn[role=slider]') && this.tray?.knobs.find((q) => q.el === t); if (dial && !e.metaKey && !e.ctrlKey && !e.altKey && (dial.typed(k) || (k === 'Enter' && !dial.done && t.matches(':focus-visible') && dial.type() !== false && dial.field))) return stop();      // digits on a knob are its number; reached with Tab, Enter opens it
     if (!typing && !this.cmd && !this.menuP && !this.sheetP && !S.elev && S.shapes.key(e)) return stop();

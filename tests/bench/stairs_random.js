@@ -71,6 +71,7 @@ export function randomStair(seed) {
   else if (kind === 'mixed') { const [a, b] = share(2); if (g.maybe(0.5)) { line(a); step(g.in(36, 60, 1), 0, g.in(-0.6, 0.6)); run(b); } else { run(a); step(half, turn * half, turn * Math.PI / 2); line(b); } }
   else if (kind === 'spiral') { const pole = g.of([2, 2, 3, 5, 8]); if (pole === 2) cover('2 in pole'); run(N, () => turn / (half + pole)); }
   else { const len = (N - 1) * tread, r = Math.min(half + g.in(4, 20), len / 7.6); if (g.maybe(0.5)) run(N, () => turn / Math.max(r, half + 2.01)); else { cover('free line'); run(N, (t) => turn / (Math.max(r, half + 4) * (1 + 0.25 * t)), { line: true }); } }
+  if (runs[1]?.wide && kind === 'mixed' && Math.abs(runs[1].d) > 1.2) { const w = runs[1].wide[0], x = (turn > 0 ? w.r : w.l) - half; if (x > 8) bad('the foot of the next run reaches back over the one before it'); }
   if (runs.some((r) => r.line) && g.maybe(0.1)) { const q = runs.find((r) => r.line); if (runs.length === 1) { q.line.pts = [q.line.pts[0], [r4((N - 1) * tread / CELL), 0]]; strips.length = 0; cover('line of two points'); } }
 
   // ---------- how it is made ----------
@@ -88,22 +89,27 @@ export function randomStair(seed) {
       const W = walked(len, (t) => out * kk(t)), n = closes ? 12 : g.int(2, 6), pts = some(W, n).map(([a, b]) => [r4(-a), r4(b0 / CELL - b)]); if (closes) pts[n] = [...pts[0]]; s.on = { pts, up: g.in(4, 40, 1) }; cover('on wall', closes ? 'closed' : 'away');
       for (let i = 12; i < W.length; i += 6) { if (closes && i > W.length * 0.75) break; const [a, b] = [-W[i].p[0], b0 - W[i].p[1]], h = s.thick / 2, Q = [[a - h, b - h], [a + h, b - h], [a + h, b + h], [a - h, b + h]]; if (strips.some((q) => q.z < s.up + 24 && hit(q.P, Q))) { bad('a wall that runs on goes through the steps'); break; } } } }
   if (side.l?.on && side.r?.on) { const [A, B] = [side.l, side.r].map((s) => s.on.pts.map((p) => p.map((x) => x * CELL))), need = (side.l.thick + side.r.thick) / 2; if (A.some((p, i) => i && B.some((q, j) => j && Math.hypot(p[0] - q[0], p[1] - q[1]) < need + 12))) bad('the two walls that run on meet'); }
+  // asked for against itself: nothing there to hold it
+  for (const x of ['l', 'r']) if (build.rail[x] && !side[x] && build.rail[x].hold !== 'posts') bad('a handrail on a side wall that is not there');
+  if (build.light && !build.finish && build.hold === 'slab' && ['l', 'r'].some((x) => build.light[x] && !side[x])) bad('light under nosings that are not there');
+  if (build.hold === 'strings' && (kind === 'U' || kind === 'several') && runs.some((r, i) => i && Math.abs(Math.cos(r.d - runs[i - 1].d) + 1) < 1e-6 && Math.abs(Math.hypot(r.a - runs[i - 1].a - Math.cos(runs[i - 1].d) * (runs[i - 1].n - 1) * tread / CELL, r.b - runs[i - 1].b - Math.sin(runs[i - 1].d) * (runs[i - 1].n - 1) * tread / CELL) * CELL - width) < 2.6)) bad('no room for the stringers between two runs');
   for (let i = 0; i < strips.length && !trouble.includes('runs into itself'); i++) for (let j = i + 3; j < strips.length; j++) { const A = strips[i], B = strips[j], dz = B.z - A.z, tall = Math.max(side.l?.up || 0, side.r?.up || 0, build.rail.l?.up || 0, build.rail.r?.up || 0); if (dz < build.waist * 1.3 + 2 * R + tall && hit(A.P, B.P)) { bad('runs into itself'); break; } }
 
   const st = { id: `r${seed}`, x: g.in(-200, 200, 0.5), y: g.in(-200, 200, 0.5), a: g.maybe(0.4) ? g.of([0, 0.25, 0.5, 0.75]) * TAU : +g.in(0, TAU).toFixed(6), width, tread, riser: maxR, shape: 'runs', runs, side: 1, mat: g.of(mats), rail: { l: false, r: false, h: 36, mat: 'steel', kind: 'posts' }, build };
   const slab = g.of([8, 10, 12, 16]), room = [];
-  if (kind === 'straight' && !runs[0].wide && !side.l?.on && !side.r?.on && g.maybe(0.35)) { cover('a wall beside it'); const e = half + Math.max(side.r?.thick || 0, side.r?.thickEnd || 0) + 2, L = N * tread + 24, u = [Math.cos(st.a), Math.sin(st.a)], P = (a, b) => [st.x + (u[0] * a - u[1] * b) / CELL, st.y + (u[1] * a + u[0] * b) / CELL], ring = [P(-48, e), P(L, e), P(L, e + 5), P(-48, e + 5)];
+  if (kind === 'straight' && !runs[0].wide && !side.l?.on && !side.r?.on && g.maybe(0.35)) { cover('a wall beside it'); const e = half + Math.max(side.r?.thick || 0, side.r?.thickEnd || 0) + (side.r?.back?.thick || 0) + (build.hold === 'strings' ? 1.25 : 0) + 2, L = N * tread + 24, u = [Math.cos(st.a), Math.sin(st.a)], P = (a, b) => [st.x + (u[0] * a - u[1] * b) / CELL, st.y + (u[1] * a + u[0] * b) / CELL], ring = [P(-48, e), P(L, e), P(L, e + 5), P(-48, e + 5)];
     room.push({ id: 'room wall', v: [...ring.map((p) => [...p, 0]), ...ring.map((p) => [...p, rise - slab])], t: [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]] }); }
   return { seed, kind, st, rise, slab, walls: room, covers, trouble };
 }
 
 // ---------- one stair built and judged ----------
 const kindsOf = (parts) => { const m = {}; for (const p of parts) m[p.part] = (m[p.part] || 0) + 1; return m; };
-// asked for and not there. A stair may come in pieces of any number, so this only finds what is wholly left out
-function missingOf(q, pl, parts) {
+// asked for and not there. A stair may come in pieces of any number, so this only finds what is wholly left out.
+// One stand-in is taken: a handrail that was to have posts and hangs on brackets, when it says that the steps are too narrow for a post (the inside of a spiral). Without the brackets, or without the words, its posts are missing
+function missingOf(q, pl, parts, said = '') {
   const b = q.st.build, k = kindsOf(parts), out = [], n = (x) => k[x] || 0, sides = [b.side.l, b.side.r].filter(Boolean), rails = [b.rail.l, b.rail.r].filter(Boolean);
   if (b.finish && n('tread') < pl.steps.length) out.push('treads'); if (b.finish?.riser && n('riser') < pl.n - 1) out.push('risers'); if (!b.finish && !n('tread') && !n('waist')) out.push('steps'); if (b.hold === 'slab' && !n('waist')) out.push('waist'); if (b.hold === 'strings' && !n('stringer')) out.push('stringers');
-  if (pl.landings.length && !n('landing')) out.push('landings'); if (n('sidewall') < sides.length) out.push('side walls'); if (n('handrail') < rails.length) out.push('handrails'); if (rails.some((r) => r.hold === 'brackets') && !n('bracket')) out.push('brackets'); if (rails.some((r) => r.hold === 'posts') && !n('post')) out.push('posts'); if (b.light && !n('lightstrip')) out.push('light');
+  if (pl.landings.length && !n('landing')) out.push('landings'); if (n('sidewall') < sides.length) out.push('side walls'); if (n('handrail') < rails.length) out.push('handrails'); if (rails.some((r) => r.hold === 'brackets') && !n('bracket')) out.push('brackets'); if (rails.some((r) => r.hold === 'posts') && !n('post') && !(n('bracket') && /too narrow .*for posts/.test(said))) out.push('posts'); if (b.light && !n('lightstrip')) out.push('light');
   const c = Math.cos(q.st.a), s = Math.sin(q.st.a), W = parts.filter((p) => p.part === 'sidewall' || p.part === 'cap'); for (const x of sides) if (x.on) { const [a, e] = x.on.pts[x.on.pts.length >> 1], [z, w] = x.on.pts.at(-1), near = (a, e) => { const P = [q.st.x + c * a - s * e, q.st.y + s * a + c * e], d = (x.thick * 2 + 12) / CELL; return W.some((p) => p.v.some((v) => Math.hypot(v[0] - P[0], v[1] - P[1]) < d)); }; if (!near(a, e) || !near(z, w)) { out.push('the wall that runs on'); break; } }
   return out;
 }
@@ -116,7 +122,7 @@ export function judge(q, { stairPlan, partsOfStair, clashesOf }) {
   r.made = now() - t; if (!got?.parts?.length) return { ...r, state: got?.say ? 'refused' : 'silent', say: got?.say || 'no parts and no reason' };
   t = now(); let c; try { c = clashesOf(got.parts, { ...ctx, walk: pl.walk, width: q.st.width }); } catch (e) { return { ...r, state: 'threw', say: `the check: ${e.message}`, where: String(e.stack).split('\n')[1]?.trim() }; }
   const pair = (a, b) => [a, b].sort().join(' + '), said = `${got.say || ''} ${(got.notes || []).map((x) => x.say || x).join(' ')}`.trim();
-  return { ...r, state: 'built', checked: now() - t, n: got.parts.length, tris: got.parts.reduce((s, p) => s + p.t.length, 0), notes: said, missing: missingOf(q, pl, got.parts), sound: !c.clashes.length && !c.open.length && !c.flicker.length && !c.unsure.length,
+  return { ...r, state: 'built', checked: now() - t, n: got.parts.length, tris: got.parts.reduce((s, p) => s + p.t.length, 0), notes: said, missing: missingOf(q, pl, got.parts, said), sound: !c.clashes.length && !c.open.length && !c.flicker.length && !c.unsure.length,
     clashes: c.clashes.map((x) => ({ k: pair(x.ka, x.kb), depth: x.depth, volume: x.volume, say: x.say, at: x.at })), open: c.open.map((x) => ({ k: `${x.part}: ${x.why}`, say: x.say, at: x.at })), flicker: c.flicker.map((x) => ({ k: pair(x.ka, x.kb), depth: x.width, say: x.say, at: x.at })), unsure: c.unsure.map((x) => ({ k: x.say })), thin: c.thin.map((x) => ({ k: x.part })), head: c.head && { value: c.head.value, low: c.head.low, blocks: c.head.blocks, over: c.head.over }, say: c.say };
 }
 

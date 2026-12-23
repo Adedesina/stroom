@@ -1,4 +1,5 @@
 import { runPoint } from './stairs.js';
+import { drawPlan, isMade, cutFill, groundsOf } from './stairdraw.js';
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
 import { drawSite, drawAttribution, plainText } from './siterender.js';
@@ -119,8 +120,10 @@ export function draw(cv, view, s, A, ui) {
     if (say) fixed(say, X((a[0] + c[0]) / 2), Y((a[1] + c[1]) / 2), 9, INK, 600);
     g.restore();
   };
+  const stairGrips = (pl) => { g.setLineDash([]); g.lineWidth = 1.4; g.strokeStyle = HALO; g.fillStyle = '#fff'; const F = pl.frames.filter((f) => !f.line); for (const f of F) for (const at of f.k ? [f.s, f.e] : [f.e]) { g.beginPath(); g.arc(X(at[0]), Y(at[1]), 5, 0, 7); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const f of F) if (f.L > 0) { const m = runPoint(f, f.L / 2), x = X(m[0]), y = Y(m[1]); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 6, y); g.lineTo(x, y + 6); g.lineTo(x - 6, y); g.closePath(); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const l of pl.landings) if (l.grip) { const [x, y] = [X(l.grip[0]), Y(l.grip[1])]; g.beginPath(); g.rect(x - 4.5, y - 4.5, 9, 9); g.fill(); g.strokeStyle = INK; g.stroke(); } };
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost); return; }
+    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: INK, halo: HALO, paper: SH ? SHEET.paper : '#fbfbf9', hatched, fixed, sheet: SH || ui.print, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;
@@ -131,7 +134,7 @@ export function draw(cv, view, s, A, ui) {
     for (const st of steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); poly(g, st.poly, X, Y); g.stroke(); }
     for (const ld of lands) { g.setLineDash(up && ld.top > CUT ? [3, 3] : []); poly(g, ld.poly, X, Y); g.stroke(); }
     g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.6; if (!open) { poly(g, pl.outline, X, Y); g.stroke(); }
-    if (!ghost && up && pl.frames && isSel(pl.id)) { g.setLineDash([]); g.lineWidth = 1.4; g.strokeStyle = HALO; g.fillStyle = '#fff'; for (const f of pl.frames) for (const at of f.k ? [f.s, f.e] : [f.e]) { g.beginPath(); g.arc(X(at[0]), Y(at[1]), 5, 0, 7); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const f of pl.frames) if (f.L > 0) { const m = runPoint(f, f.L / 2), x = X(m[0]), y = Y(m[1]); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 6, y); g.lineTo(x, y + 6); g.lineTo(x - 6, y); g.closePath(); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const l of pl.landings) if (l.grip) { const [x, y] = [X(l.grip[0]), Y(l.grip[1])]; g.beginPath(); g.rect(x - 4.5, y - 4.5, 9, 9); g.fill(); g.strokeStyle = INK; g.stroke(); } }
+    if (!ghost && up && pl.frames && isSel(pl.id)) stairGrips(pl);
     // railings (a stair drawn run by run): a thin double line just inside each side it has one on
     for (const r of up ? pl.rails || [] : []) { g.setLineDash([]); g.lineWidth = 0.7; g.strokeStyle = INK; stairPath(r.pts); g.stroke(); }
     if (cutStep) {   // the break line, slanted across the stair where the cut plane meets it
@@ -151,7 +154,7 @@ export function draw(cv, view, s, A, ui) {
   for (const pl of ui.stairsDown || []) drawStair(pl, false);
   for (const pl of A.stairs || []) drawStair(pl, true);
   if (ui.stairGhost) drawStair(ui.stairGhost, true, true);
-  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16, 11, INK, 600);
+  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16, 11, ui.stairTip.bad ? RED : INK, 600);
 
   // daylight lens
   if (!SH && ui.lens.daylight) {
@@ -324,9 +327,9 @@ export function draw(cv, view, s, A, ui) {
   const solid = SH ? [] : bodies.flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
   const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
   if (ui.names && !SH && !ui.print) {
-    ui.names.on(A, reachIn, [...(A.stairs || []), ...(ui.stairsDown || []), ...solid.map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
+    ui.names.on(A, reachIn, [...groundsOf(A.stairs), ...(ui.stairsDown || []), ...solid.map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
     for (const q of ui.density === 'none' ? [] : ui.names.list) { const w = q.up ? 14 : q.w + 6, h = q.up || q.rows.length * 14, x = q.x * S, y = q.y * S; texts.push({ kind: 'room', id: q.id, rank: 0, text: q.rows.join(' / '), size: 11, box: [x - w / 2, y - h / 2, x + w / 2, y + h / 2] }); }
-  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...(A.stairs || []), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
@@ -454,7 +457,7 @@ export function draw(cv, view, s, A, ui) {
   if (ui.hover) {
     const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
     const w = g.measureText(ui.hover.text.toUpperCase()).width + 12; g.letterSpacing = '0px';
-    g.fillStyle = INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
+    g.fillStyle = ui.hover.bad ? RED : INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
     g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);
   }
 
@@ -761,7 +764,7 @@ function drawView(g, A, L, X, Y, S, ui, model, W, H) {
   for (const cls of ['sharp', 'silhouette', 'outline']) for (let b = 0; b < 4; b++) {      // four steps of distance
     const Q = R.lines.filter((l) => l.cls === cls && Math.min(3, Math.max(0, Math.floor((l.w / far) * 4))) === b); for (const m of [...new Set(Q.map((l) => l.mat))]) { g.beginPath(); for (const l of Q) if (l.mat === m) { g.moveTo(PX(l.a[0]), PY(l.a[1])); g.lineTo(PX(l.b[0]), PY(l.b[1])); } g.lineWidth = wt[cls] * (L.lw || 1) * (soft[m] || 1); g.strokeStyle = rgba(L.deep, (kind === 'section' ? 0.72 : 0.9) - b * 0.13); g.stroke(); }
   }
-  for (const c of R.cut) { path(c.rings); if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } g.fillStyle = c.mat === 'furn' ? P.furn : c.mat === 'mass' ? P.paper : P.ink; g.fill('evenodd'); if (c.mat === 'mass') { hatched(g, () => path(c.rings), c.rings, PX, PY, P.ink); path(c.rings); } g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
+  for (const c of R.cut) { path(c.rings); if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } const own = cutFill(c.mat); g.fillStyle = c.mat === 'furn' ? P.furn : c.mat === 'mass' || own ? P.paper : P.ink; g.fill('evenodd'); if (c.mat === 'mass' || own === 'hatch') { hatched(g, () => path(c.rings), c.rings, PX, PY, P.ink); path(c.rings); } g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' || own ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
   g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') line(g, left - 5 * S, PY(0), right + 5 * S, PY(0));
   const way = { up: 'N', down: 'S', left: 'W', right: 'E' }, name = kind === 'section' ? 'SECTION A–A' : kind === 'axon' ? 'AXONOMETRIC' : `ELEVATION, LOOKING ${{ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT' }[look]} THE PLAN`; void way;
   g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(name, left, PY(z1) - 1.2 * S - 8); g.letterSpacing = '0px';

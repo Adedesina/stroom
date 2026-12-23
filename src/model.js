@@ -138,6 +138,13 @@ function pinOpenings(s, ids) {
   };
 }
 
+// the make of a stair seen in a mirror: what was on its left is on its right
+function turnedOver(B) {
+  const swap = (q) => q && { ...q, l: q.r ?? null, r: q.l ?? null }, on = (w) => (w?.on?.pts ? { ...w, on: { ...w.on, pts: w.on.pts.map(([x, y]) => [x, -y]) } } : w), side = swap(B.side), rail = swap(B.rail);
+  const cut = (q) => (q?.prof?.pts ? { ...q, prof: { ...q.prof, pts: q.prof.pts.map(([x, y]) => [-x, y]).reverse() } } : q);      // a profile somebody drew
+  return { ...B, ...(B.side ? { side: { ...side, l: on(side.l), r: on(side.r) } } : {}), ...(B.rail ? { rail: { ...rail, l: cut(rail.l), r: cut(rail.r) } } : {}), ...(B.light ? { light: swap(B.light) } : {}) };
+}
+
 // Move, turn or mirror a set of walls, furniture, stairs and shapes by one affine map m = [a, b, c, d, e, f]
 // (x' = a x + c y + e, y' = b x + d y + f). Doors and windows ride on their walls (their distance along the wall is
 // kept); a mirror flips which side they open to and which way curves bow. Walls joined to the set but not in it
@@ -148,7 +155,9 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
     const st = s.stairs?.[id]; if (!st) continue;
     [st.x, st.y] = T(st.x, st.y);
     const du = [Math.cos(st.a), Math.sin(st.a)]; st.a = Math.atan2(b * du[0] + d * du[1], a * du[0] + c * du[1]);
-    if (det < 0) { st.side = -(st.side ?? 1); if (st.runs) st.runs = st.runs.map((r) => ({ ...r, b: -r.b, d: -r.d, ...(r.c ? { c: -r.c } : {}) })); }   // runs are kept in the stair's own frame: a mirror flips them across it
+    if (det < 0) { st.side = -(st.side ?? 1); if (st.runs) st.runs = st.runs.map((r) => ({ ...r, b: -r.b, d: -r.d, ...(r.c ? { c: -r.c } : {}),
+      ...(r.line ? { line: { ...r.line, pts: r.line.pts.map(([x, y]) => [x, -y]) } } : {}), ...(r.wide ? { wide: r.wide.map(({ l, r: q, ...w }) => ({ ...w, l: q, r: l })) } : {}) }));
+      if (st.build) st.build = turnedOver(st.build); }   // runs are kept in the stair's own frame: a mirror flips them across it
   }
   for (const id of rooms) { const t = s.rooms?.[id]; if (t) [t.x, t.y] = T(t.x, t.y); }
   for (const id of shapes) { const sh = s.shapes?.[id]; if (sh) s.shapes[id] = once(op || m, id, sh, m, () => moveShape(sh, m)); }
@@ -256,7 +265,7 @@ function applyOnly(s, op) {
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
-    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}) } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
+    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}), ...(op.build ? { build: structuredClone(op.build) } : {}) } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
     case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], structuredClone(op.set)); break;
     case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
     // what a person says about a room (spaces.js): a tag at a point on its floor. An empty value clears that part.

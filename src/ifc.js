@@ -20,6 +20,8 @@ import { raised } from './built.js';
 import { common } from './csg.js';
 import { wordOf } from './shapes.js';
 import { stairPlan, asRuns, flightProfile, railMesh, stairMesh } from './stairs.js';
+import { isMade } from './stairdraw.js';
+import { writeStair } from './stairifc.js';
 
 const MM = 152.4, IN = 25.4, C64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
 const s_ = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -110,7 +112,8 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb
   // through is in the slab of the level above, and so in that level's file)
   plan.stairs = (A.stairs || []).filter((p) => !p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
-  say(plan.inFile, plan.stairs.length, 'stair', 'its flights, landings and railings, with what they are made of', plan.stairs.map((p) => p.id));
+  const real_ = plan.stairs.filter((p) => isMade(p)), old_ = plan.stairs.filter((p) => !isMade(p)); say(plan.inFile, old_.length, 'stair', 'its flights, landings and railings, with what they are made of', old_.map((p) => p.id));
+  say(plan.inFile, real_.length, 'stair', 'every part of it, with its material and volume. Solid sides are written as guards, not walls. Not engineered: engineer to check', real_.map((p) => p.id));
   if (!sel || Object.keys(state.stairs || {}).some((i) => sel.has(i))) say(plan.out, lifts, 'lift', 'not supported yet');
   if (!sel) { const rooms = A.rooms.filter((r) => r.area >= 6 && !r.out).length; say(plan.out, rooms, 'room', 'names, uses and areas: not supported yet'); }
   say(plan.out, others, 'other level', 'one level per file for now');
@@ -384,12 +387,13 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   // A flight is its true side view (treads, risers and a waist slab under them) pushed across its width; a stair of fixed shape
   // goes as the runs it is made of. A stair that goes round several times has no runs: its treads go as blocks, as the 3D view shows them.
   for (const pl0 of plan.stairs || []) {
+    if (isMade(pl0)) { inStorey.push(await writeStair({ E, I, G, L, P, std, place, mesh, faceted, facts, psets, matOf, st, w, wd, elev, lv }, pl0)); await step(); continue; }      // made of real parts (stairdraw.js)
     const sst = state.stairs[pl0.id]; let pl = pl0;
     if (!pl.frames) { const r = asRuns(sst, pl.rise); if (r) pl = stairPlan({ ...sst, ...r, rail: { l: false, r: false } }, pl.rise); }
     const key = `${lv}/stair/${pl0.id}`, fS = place(st, w(pl.path[0]), wd(pl.u), elev), R = pl.R * IN, T = pl.T * IN, Wmm = pl.width * IN, waist = 6 * IN, body = [], rails = [];
     const blocks = (polys, top) => shape(polys.map((q) => solid(profile(refit(ringArea(q) < 0 ? [...q].reverse() : q), fS), Math.max(0, top - 10 * IN), Math.min(10 * IN, top))));
     // a bent run, a run the treads carry on from with no landing, or treads on a beam: the flight as the closed pieces the 3D view shows
-    const pieces = pl.frames && pl.shape === 'runs' ? stairMesh(pl) : null, asMesh = (fr) => pieces && (fr.c || pl.body === 'beam' || pl.steps.some((x) => x.join && x.run === fr.k));
+    const pieces = pl.frames && pl.shape === 'runs' ? stairMesh(pl) : null, asMesh = (fr) => pieces && (fr.c || fr.line || fr.half?.same === false || pl.body === 'beam' || pl.steps.some((x) => x.join && x.run === fr.k));
     const meshShape = (list) => faceted(mesh(list, (p) => [p[0], p[1]], fS, 0));
     if (pl.frames) for (const fr of pl.frames) {
       if (asMesh(fr)) { body.push(await std('IfcStairFlight', `${key}/flight/${fr.k}`, `${pl0.id}:flight:${fr.k + 1}`, `Flight ${fr.k + 1}`, place(fS, fS.o, fS.d, elev), meshShape(pieces.filter((x) => x.kind === 'tread' && x.run === fr.k)), new I.IfcInteger(fr.n), new I.IfcInteger(fr.n - 1 + (pl.steps.some((x) => x.join && x.run === fr.k) ? 1 : 0)), P(R), P(T), I.IfcStairFlightTypeEnum[fr.c ? 'CURVED' : 'STRAIGHT'])); continue; }

@@ -16,6 +16,8 @@ import { faceOf } from './solids.js';
 import { hitMesh } from './ray.js';
 import { clipMesh, normals } from './loft.js';
 import { railMesh, stairMesh } from './stairs.js';
+import { isMade } from './stairdraw.js';
+import { stairMeshes } from './stairlook.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -369,6 +371,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     const addStairs = (plans, y) => {
       for (const pl of plans || []) { if (pl.rails) addRails(pl, y);
+        if (isMade(pl)) { const q = stairMeshes(pl, y, { tint: active3dSel(pl.id) ? L.accent : null }); gFloor.add(...q.meshes); for (const l of q.lines) turned.push({ y: 0, m: l.m, cls: true, soft: true, at: l.matrix }); topFt = Math.max(topFt, y + pl.rise / 12 + 3); continue; }      // made of real parts (stairdraw.js)
         if (pl.shape === 'runs' && pl.body !== 'blocks') {   // a sculpted body, or treads floating on a beam
           const pieces = stairMesh(pl), geom = meshOf(pieces, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : stairM(pl.mat)); m.castShadow = true; m.receiveShadow = true; m.userData.stair = pl.id; m.userData.body = pl.body; gFloor.add(m);
           const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); continue;
@@ -411,8 +414,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const sl = fatLines(boxSegs(x0, z0, sw, sd, -0.62, -0.02), LM.silhouette); if (sl) gFloor.add(sl);
     }
     for (const c of Object.keys(wallCls)) { const wl = fatLines(wallCls[c], LM[c]); if (wl) gWall.add(wl); }
-    const lm = {}, way = (cls, turn) => (lm[cls + turn] ||= lineMat(L.lines[cls], cls, turn)); for (const { y, cutHere, m, cls, soft } of turned) for (const [g, k] of lineGeoms(m, y)) {
-      const c = cls === 'opening' && k !== 'curve' ? 'opening' : cls === 'slab' && k !== 'curve' ? 'silhouette' : { top: cutHere ? 'section' : 'silhouette', foot: 'silhouette', other: 'crease', curve: 'crease' }[k], wl = new THREE.Mesh(g, way(soft && c === 'section' && !m.cut4 ? 'silhouette' : c, k === 'curve' ? 'curve' : 'edge')); wl.frustumCulled = false; gWall.add(wl); }
+    const lm = {}, way = (cls, turn) => (lm[cls + turn] ||= lineMat(L.lines[cls], cls, turn)); for (const { y, cutHere, m, cls, soft, at } of turned) for (const [g, k] of lineGeoms(m, y)) {
+      const c = cls === 'opening' && k !== 'curve' ? 'opening' : cls === 'slab' && k !== 'curve' ? 'silhouette' : { top: cutHere ? 'section' : 'silhouette', foot: 'silhouette', other: 'crease', curve: 'crease' }[k], wl = new THREE.Mesh(g, way(soft && c === 'section' && !m.cut4 ? 'silhouette' : c, k === 'curve' ? 'curve' : 'edge')); wl.frustumCulled = false; if (at) { wl.matrixAutoUpdate = false; wl.matrix.copy(at); } (at ? gFloor : gWall).add(wl); }
     const fl = fatLines(furnSegs, LM.furniture); if (fl) gFurn.add(fl);
     // how far what is drawn reaches: the plan's grid where there are rooms, walls or furniture, and every shape; nothing built yet: the whole lot is what there is to look at
     const has = A.rooms.length || A.geo.walls.size || A.furn.length, lot = !has && !(reached.x1 > reached.x0) && G?.lot?.P, bare = !has && !lot && !(reached.x1 > reached.x0), E = bare ? { x0: -20, x1: 20, z0: -20, z1: 20 } : lot ? { x0: Math.min(...lot.map((q) => q[0])) * FT, x1: Math.max(...lot.map((q) => q[0])) * FT, z0: Math.min(...lot.map((q) => q[1])) * FT, z1: Math.max(...lot.map((q) => q[1])) * FT } : has || !(reached.x1 > reached.x0) ? { x0: Math.min(ox * FT, reached.x0), x1: Math.max((ox + W) * FT, reached.x1), z0: Math.min(oy * FT, reached.z0), z1: Math.max((oy + H) * FT, reached.z1) } : { x0: reached.x0 - 4, x1: reached.x1 + 4, z0: reached.z0 - 4, z1: reached.z1 + 4 };
@@ -596,6 +599,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   };
   const api = {
     ...tool,
+    get scene() { return scene; },
     // is all of the building in the picture?
     whole() { if (!extent) return true; camera.updateMatrixWorld(); const { x0, x1, z0, z1, top } = extent; return [x0, x1].every((x) => [z0, z1].every((z) => [0, top].every((y) => { const v = new THREE.Vector3(x, y, z).project(camera); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1; }))); },
     // more: points (inches) that have to be in the picture as well

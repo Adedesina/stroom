@@ -1155,6 +1155,383 @@ def _(a):
     a.reset(); a.key('x'); a.w(300); pickt(a, 'slope'); a.p.click('#shWalls'); a.w(300); z = one(a)['at']['o'][2]; a.key('Escape'); a.key('Escape'); a.key('Escape'); a.p.click('#sLevel'); a.w(300); a.p.click('#mThisLevel'); a.w(400); f = a.p.locator('#lvH'); f.fill("12'"); f.press('Enter'); a.w(500); q = one(a)['at']['o'][2]; o['the roof rose with the storey'] = q == a.ev('__rg.state.clearH') and q > z; a.shot('SH69-level')
     return res(o) if all(o.values()) else (False, f'{json.dumps(o)} {z} {q} {L}')
 
+# ---------- the stair's detail view (src/studio/stairdetail.js) ----------
+SD_HAND = {'prof': {'k': 'round', 'w': 1.5}, 'up': 34, 'off': 1.75, 'end': 'wall', 'hold': 'brackets', 'every': 36, 'mat': 'steel'}; SD_POST = {**SD_HAND, 'up': 36, 'off': 2, 'end': 'straight', 'hold': 'posts'}
+SD_WALL = {'thick': 7, 'up': 36, 'mat': 'plaster', 'cap': 'soft', 'end': 'round', 'past': 12}
+SD = {      # a sculpted stair, a straight one on strings, a spiral, a U with a landing: test data
+    'sculpted': ({'x': 10, 'y': 20, 'width': 48, 'tread': 11, 'mat': 'concrete', 'runs': [{'a': 0, 'b': 0, 'd': 0, 'n': 17, 'line': {'pts': [[0, 0], [8, .6], [16, 4.5], [21, 11.5], [23, 19]]}, 'wide': [{'t': 0, 'l': 42, 'r': 40}, {'t': .35, 'l': 26, 'r': 26}, {'t': 1, 'l': 24, 'r': 24}]}]},
+        {'hold': 'slab', 'under': 'smooth', 'waist': 8, 'finish': {'mat': 'stone', 'tread': 1.25, 'riser': .75, 'nose': 1, 'round': .25, 'gap': {'h': .5, 'd': 1}}, 'side': {'l': {**SD_WALL, 'groove': {'w': .75, 'd': .75, 'at': 1.5}}, 'r': SD_WALL}, 'rail': {'l': SD_HAND, 'r': None}, 'light': {'nose': True, 'w': .5, 'warm': 2700}}),
+    'strings': ({'x': 10, 'y': 16, 'width': 40, 'tread': 11, 'mat': 'wood', 'runs': [{'a': 0, 'b': 0, 'd': 0, 'n': 17}]}, {'hold': 'strings', 'under': 'open', 'waist': 8, 'finish': {'mat': 'wood', 'tread': 1.5, 'riser': 0, 'nose': 1, 'round': .25}, 'side': {'l': None, 'r': None}, 'rail': {'l': SD_POST, 'r': SD_POST}, 'light': None}),
+    'spiral': ({'x': 20, 'y': 12, 'width': 36, 'tread': 9, 'mat': 'steel', 'runs': [{'a': 0, 'b': 0, 'd': 0, 'n': 17, 'c': 1 / 3.6}]}, {'hold': 'slab', 'under': 'smooth', 'waist': 5, 'finish': {'mat': 'wood', 'tread': 1.25, 'riser': .5, 'nose': .75, 'round': .25}, 'side': {'l': None, 'r': None}, 'rail': {'l': SD_POST, 'r': None}, 'light': None}),
+    'u': ({'x': 10, 'y': 10, 'width': 42, 'tread': 11, 'mat': 'concrete', 'runs': [{'a': 0, 'b': 0, 'd': 0, 'n': 9}, {'a': 88 / 6, 'b': 50 / 6, 'd': math.pi, 'n': 8}]}, {'hold': 'slab', 'under': 'smooth', 'waist': 7, 'finish': {'mat': 'stone', 'tread': 1.25, 'riser': .75, 'nose': 1, 'round': .25}, 'side': {'l': {**SD_WALL, 'thick': 5, 'cap': 'flat', 'end': 'square', 'past': 2}, 'r': None}, 'rail': {'l': {**SD_HAND, 'prof': {'k': 'flat', 'w': 2, 'h': .5}}, 'r': None}, 'light': None}),
+}
+def sd_put(a, k, build=True, **o):
+    a.reset([{**w, 'thick': 12} for w in ROOM], **o); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); lvl(a, 0); st, b = SD[k]
+    a.ev('([st, b]) => (__rg.commit({ t: "batch", label: "Test stair", ops: [{ t: "addStair", id: "s1", a: 0, shape: "runs", side: 1, rail: { l: false, r: false }, ...st }, ...(b ? [{ t: "setStair", id: "s1", set: { build: b } }] : [])] }), __rg.studio.api.select(["s1"]), 0)', [st, b if build else None]); a.w(500)
+def sd_open(a): a.p.click('.ins [data-act=detail]'); a.p.wait_for_selector('.sd-page > svg', timeout=20000); a.w(700)
+def sd_mid(a, sel, n=0): b = a.p.locator(sel).nth(n).bounding_box(); return b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
+def sd_part(a, id, view='long'):      # a place on the screen where that part is the one pointed at
+    return a.ev('''([id, view]) => { for (const p of document.querySelectorAll(`.sd [data-view=${view}] [data-p="${id}"]`)) { const r = p.getBoundingClientRect(); for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) { const x = r.left + r.width * i / 24, y = r.top + r.height * j / 24; if (document.elementFromPoint(x, y)?.closest('[data-p]')?.dataset.p === id) return [x, y]; } } return null; }''', [id, view])
+sd_build = lambda a: a.st('stairs')['s1']['build']
+sd_field = lambda a, name: a.p.locator('.sd-ed').get_by_role('textbox', name=name, exact=True)
+# every pair of words on the page, as drawn: which of them lie over each other, and which run off the page
+SD_WORDS = '''(() => { const P = document.querySelector('.sd-page > svg').getBoundingClientRect(), T = [...document.querySelectorAll('.sd-page > svg text')].filter(t => t.textContent.trim()).map(t => { const r = t.getBoundingClientRect(); return [t.textContent, r.left, r.top, r.right, r.bottom]; }), bad = []; for (let i = 0; i < T.length; i++) { const a = T[i]; if (a[1] < P.left - 1 || a[3] > P.right + 1 || a[2] < P.top - 1 || a[4] > P.bottom + 1) bad.push([a[0], 'off the page']); for (let j = 0; j < i; j++) { const b = T[j], w = Math.min(a[3], b[3]) - Math.max(a[1], b[1]), h = Math.min(a[4], b[4]) - Math.max(a[2], b[2]); if (w > 1 && h > 4) bad.push([a[0], b[0]]); } } return { n: T.length, bad, mags: [...document.querySelectorAll('.sd .mag')].map(m => m.dataset.mag), text: T.map(t => t[0]).join(' | '), cut: document.querySelectorAll('.sd .long [data-p]').length, across: document.querySelectorAll('.sd .across [data-p]').length }; })()'''
+
+@test('SR60', 'The detail of a stair, opened from its card: a sculpted one, one on strings, a spiral, a U with a landing; both sections, the magnifiers, no words over each other, and the engineer named')
+def _(a):
+    o, ok = {}, True; want = {'sculpted': {'nosing', 'foot', 'head', 'rail', 'cap', 'under', 'light'}, 'strings': {'nosing', 'foot', 'head', 'rail', 'under'}, 'spiral': {'nosing', 'foot', 'head', 'rail', 'under'}, 'u': {'nosing', 'foot', 'head', 'rail', 'cap', 'under'}}
+    for k in SD:
+        sd_put(a, k); sd_open(a); q = a.ev(SD_WORDS); a.shot(f'SR60-{k}'); good = set(q['mags']) == want[k] and not q['bad'] and q['cut'] > 15 and q['across'] > 1 and 'Engineer to check' in q['text']; ok = ok and good; o[k] = (good, q['n'], q['bad'][:4], sorted(set(want[k]) ^ set(q['mags'])))
+    return ok, str(o)
+
+@test('SR61', 'A stair of plain steps has no detail and its card no button; Find opens the detail of the only made stair')
+def _(a):
+    o = {}; find = lambda: (a.p.keyboard.press('Control+k'), a.w(300), a.p.keyboard.type('stair detail', delay=15), a.w(300), a.key('Enter'), a.w(700))
+    sd_put(a, 'u', build=False); o['no button'] = a.p.locator('.ins [data-act=detail]').count() == 0; find(); o['says so'] = a.p.locator('.sd').count() == 0 and 'detail' in (a.p.locator('#say').text_content() or '')
+    sd_put(a, 'u'); a.key('Escape'); a.key('Escape'); o['nothing picked'] = a.ids() == []; find(); o['opened'] = a.p.locator('.sd-page > svg').count() == 1
+    return all(o.values()), str(o)
+
+@test('SR62', 'Pointing says what a part is, of what, and its sizes, measured from its solid')
+def _(a):
+    sd_put(a, 'sculpted'); sd_open(a); o = {}
+    for id, words in (('tread:4', ('Tread 4', 'Dark stone', '1¼″ thick')), ('riser:4', ('Riser 4', 'Dark stone', '¾″ thick')), ('waist:0', ('Slab', 'Concrete', '8″ thick'))): p = sd_part(a, id); a.p.mouse.move(*p, steps=3); a.w(500); t = a.p.locator('.sd-tip').inner_text() if a.p.is_visible('.sd-tip') else ''; o[id] = all(w in t for w in words) or t
+    for id, words in (('side:l', ('Plaster', '7″ thick')),): a.p.mouse.move(760, 25); a.w(600); p = sd_part(a, id, 'cross'); a.p.mouse.move(*p, steps=3); a.w(500); t = a.p.locator('.sd-tip').inner_text(); o[id] = all(w in t for w in words) or t
+    a.shot('SR62'); a.p.mouse.move(100, 400); a.w(400); o['gone'] = not a.p.is_visible('.sd-tip')
+    return all(v is True for v in o.values()), str(o)
+
+@test('SR63', 'A click on a tread changes its thickness: stored, cut again and measured at the new size; undo and redo; a stair made wider is wider in the plan behind')
+def _(a):
+    sd_put(a, 'u'); sd_open(a); o = {}; b0 = sd_build(a); key = lambda: a.p.locator('.sd .key[data-p^="tread"]').text_content(); o['before'] = '1¼″ thick' in key()
+    a.p.mouse.click(*sd_part(a, 'tread:5')); a.w(400); f = sd_field(a, 'Tread'); f.fill('2'); f.press('Enter'); a.w(900); b1 = sd_build(a); o['stored'] = b1['finish']['tread'] == 2 and {**b1, 'finish': None} == {**b0, 'finish': None}; o['measured'] = '2″ thick' in key(); a.shot('SR63')
+    a.p.mouse.move(700, 25); a.key('Escape'); a.p.keyboard.press('Control+z'); a.w(900); o['undone'] = sd_build(a) == b0 and '1¼″ thick' in key(); a.p.keyboard.press('Control+Shift+z'); a.w(900); o['done again'] = sd_build(a) == b1 and '2″ thick' in key()
+    wide = lambda: a.ev('(() => { const f = __rg.A.stairs.find(q => q.id === "s1"); return f.st?.width ?? __rg.state.stairs.s1.width; })()'); ink = lambda: a.ev('(() => { const c = [...document.querySelectorAll("canvas")].find(c => c.id === "cv" || c.id === "plan") || document.querySelector("canvas"); return c.toDataURL().length; })()'); i0 = ink()
+    a.p.mouse.click(*sd_part(a, 'tread:5')); a.w(400); a.p.locator('.sd-ed [data-g=Size]').click(); a.w(300); f = sd_field(a, 'Width'); f.fill('48'); f.press('Enter'); a.w(1000); o['wider'] = wide() == 48 and '4′ wide' in a.p.locator('.sd .key[data-p^="waist"]').text_content().replace("'", '′'); o['plan drawn again'] = ink() != i0
+    return all(o.values()), str(o)
+
+@test('SR64', 'A name pulled sideways turns the number: the page follows while it is held, and one undo takes it back')
+def _(a):
+    sd_put(a, 'u'); sd_open(a); o = {}; b0 = sd_build(a); key = lambda: a.p.locator('.sd .key[data-p^="waist"]').text_content(); k0 = key(); a.p.mouse.click(*sd_part(a, 'waist:0')); a.w(500); l = a.p.locator('.sd-ed .fl', has_text='Slab').first; b = l.bounding_box(); x, y = b['x'] + 12, b['y'] + b['height'] / 2
+    a.p.mouse.move(x, y); a.p.mouse.down(); a.p.mouse.move(x + 20, y, steps=6); a.w(900); o['follows'] = key() != k0; o['not yet stored'] = sd_build(a) == b0; mid = key(); a.p.mouse.up(); a.w(900); b1 = sd_build(a); o['stored'] = b1['waist'] > b0['waist']; a.p.mouse.move(700, 25); a.key('Escape'); a.p.keyboard.press('Control+z'); a.w(900); o['undone'] = sd_build(a) == b0 and key() == k0
+    return all(o.values()), f'{o} {k0} -> {mid}; slab {b0["waist"]} to {b1["waist"]}'
+
+@test('SR65', 'What cannot be built is not taken: the reason is said and nothing changes')
+def _(a):
+    sd_put(a, 'u'); sd_open(a); b0 = sd_build(a); out = []; a.p.mouse.click(*sd_part(a, 'tread:5')); a.w(400)
+    for v in ('99', 'hello'): f = sd_field(a, 'Tread'); f.fill(v); f.press('Enter'); a.w(500); said = a.p.evaluate("[document.querySelector('#say.on')?.textContent, document.querySelector('.toast')?.textContent, document.querySelector('#toast')?.textContent].filter(Boolean).join(' / ')"); out.append((v, said, sd_build(a) == b0, sd_field(a, 'Tread').input_value()))
+    a.shot('SR65'); return all(s and same for _, s, same, _ in out) and a.p.is_visible('.sd-page > svg'), str(out)
+
+@test('SR66', 'The filters: each takes its parts out of both sections, the magnifiers and the list, and brings them back')
+def _(a):
+    sd_put(a, 'sculpted'); sd_open(a); o = {}; n = lambda k: a.p.locator(f'.sd-page > svg [data-p^="{k}"]').count(); full = a.ev(SD_WORDS)
+    for f, gone, stays in (('structure', 'waist', 'tread'), ('finish', 'tread', 'waist'), ('rail', 'rail', 'tread'), ('light', 'light', 'tread')):
+        a.p.click(f'.sd [data-f={f}]'); a.w(500); q = a.ev(SD_WORDS); o[f] = n(gone) == 0 and n(stays) > 0 and not q['bad']; a.shot(f'SR66-{f}'); a.p.click(f'.sd [data-f={f}]'); a.w(500); o[f + ' back'] = n(gone) > 0
+    a.p.click('.sd [data-f=sizes]'); a.w(500); q = a.ev(SD_WORDS); o['no sizes'] = '1¼″' not in q['text'] and '1¼″' in full['text'] and 'Engineer to check' in q['text']
+    return all(o.values()), str(o)
+
+@test('SR67', 'The step the section across is taken at: pointed at along the stair, kept by a click, turned with the arrow keys')
+def _(a):
+    sd_put(a, 'strings'); sd_open(a); o = {}; step = lambda: a.p.locator('.sd-step').text_content(); s0 = step(); p = sd_part(a, 'tread:3'); a.p.mouse.move(*p, steps=4); a.w(700); o['pointed at'] = step().startswith('Step 3 ') and 'Across step 3' in a.ev(SD_WORDS)['text']; a.p.mouse.move(760, 25, steps=3); a.w(700); o['goes back'] = step() == s0
+    a.p.mouse.click(*sd_part(a, 'tread:3')); a.w(500); a.key('Escape'); a.p.mouse.move(760, 25); a.w(500); o['kept'] = step().startswith('Step 3 '); a.key('ArrowRight'); a.w(500); o['next'] = step().startswith('Step 4 '); a.key('Home'); a.w(500); o['first'] = step().startswith('Step 1 '); a.key('ArrowLeft'); o['no step before the first'] = step().startswith('Step 1 '); a.key('End'); a.w(500); o['last'] = step().startswith('Step 16 '); bad = a.ev(SD_WORDS)['bad']; o['words clear'] = not bad; a.shot('SR67')
+    return all(o.values()), f'{o} {bad[:3]}'
+
+@test('SR68', 'Saved as SVG and as PNG: the whole page on light paper, with the engineer named, also from the dark look')
+def _(a):
+    import xml.etree.ElementTree as ET
+    sd_put(a, 'u', dark=True); sd_open(a); o = {'dark': a.p.locator('.sd.night').count() == 1}; a.shot('SR68-dark')
+    with a.p.expect_download(timeout=20000) as d: a.p.click('#sdSvg')
+    d.value.save_as(SHOTS / 'SR68.svg'); t = (SHOTS / 'SR68.svg').read_text(); r = ET.fromstring(t); o['svg'] = r.tag.endswith('svg') and 'Engineer to check' in t and 'Handrail' in t and d.value.suggested_filename.endswith('.svg'); o['on light paper'] = '#faf9f5' in t.lower() or a.ev("import('/src/studio/staircut.js').then(m => m.INK.light.paper)") in t
+    with a.p.expect_download(timeout=30000) as d: a.p.click('#sdPng')
+    d.value.save_as(SHOTS / 'SR68.png'); b = (SHOTS / 'SR68.png').read_bytes(); w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big'); o['png'] = b[:4] == b'\x89PNG' and w > 2400 and h > 1500 and len(b) > 60000
+    return all(o.values()), f'{o} {w} by {h}, {len(b) // 1024} KB'
+
+@test('SR69', 'By the keyboard alone: Tab stays on the page, Enter opens a part, Esc closes its sizes and then the page, the button has the focus again, and no key reaches the drawing underneath')
+def _(a):
+    sd_put(a, 'u'); a.p.locator('.ins [data-act=detail]').focus(); a.key('Enter'); a.p.wait_for_selector('.sd-page > svg', timeout=20000); a.w(700); w0 = a.whole(); tool = a.ev('__rg.ui.tool'); o = {}
+    for k in ('Delete', 'Backspace', 'w', 'x', '3'): a.key(k)
+    o['drawing left alone'] = a.whole() == w0 and a.ev('__rg.ui.tool') == tool and a.p.is_visible('.sd'); inside, part = True, ''
+    for i in range(30):
+        a.p.keyboard.press('Tab'); q = a.ev("[!!document.activeElement.closest('.sd'), document.activeElement.dataset.p || '']"); inside = inside and q[0]
+        if q[1].startswith('riser') and not part: part = q[1]; a.key('Enter'); a.w(400); o['opened'] = a.p.is_visible('.sd-ed') and a.ev("!!document.activeElement.closest('.sd-ed')"); a.shot('SR69'); a.p.keyboard.press('Escape'); a.w(200)
+        if a.p.locator('.sd').count() == 0: break
+    o['tab stays'] = inside; o['found a riser'] = bool(part); a.key('Escape')
+    if a.p.locator('.sd').count(): a.key('Escape')
+    a.w(300); o['closed'] = a.p.locator('.sd').count() == 0; o['focus is back'] = a.ev("document.activeElement?.dataset?.act") == 'detail'; o['nothing changed'] = a.whole() == w0
+    return all(o.values()), str(o)
+
+@test('SR70', 'A stair undone away closes its page; a small window and a large one have no words over each other; opening and closing leaves the view where it was')
+def _(a):
+    sd_put(a, 'sculpted'); v = lambda: a.ev('(() => { const q = __rg.toScreen(0, 0).concat(__rg.toScreen(40, 32)); return q.map(Math.round); })()'); a.still(); v0 = v(); o = {}; sd_open(a); a.still(); o['plan beside it'] = v() != v0 and v()[2] < 310
+    for w, h in ((1024, 700), (1920, 1080)): a.p.set_viewport_size({'width': w, 'height': h}); a.w(900); q = a.ev(SD_WORDS); a.shot(f'SR70-{w}'); o[w] = not q['bad'] or q['bad'][:4]
+    a.p.set_viewport_size({'width': 1440, 'height': 900}); a.w(700); a.p.click('.sd [aria-label=Close]'); a.w(700); a.still(); o['view back'] = max(abs(p - q) for p, q in zip(v(), v0)) <= 2 or (v0, v()); sd_open(a); a.p.keyboard.press('Control+z'); a.w(700); o['gone with its stair'] = a.p.locator('.sd').count() == 0 and not a.st('stairs')
+    return all(x is True for x in o.values()), str(o)
+
+
+
+# ---- stairs along a free line, pulled by their dots (src/stairpull.js, src/studio/stairmake.js; docs/geometry/STAIRS.md, section 6): SR01 to SR29 ----
+def free(a, P=((12, 25), (20, 24), (27, 17), (27, 7)), end='dbl', make=None):      # two levels, the Free line tile, a click at each place, and a double-click (or Enter) at the top
+    two_levels(a); a.tool('stairs'); a.tile('Free line')
+    if make: page(a, 'Make'); a.tile(make)
+    for q in P[:-1]: a.click(*q)
+    if end == 'dbl': a.still(); x = a.at(*P[-1]); a.p.mouse.move(*x, steps=5); a.w(60); a.p.mouse.dblclick(*x)
+    else:
+        a.click(*P[-1])
+        if end: a.key(end)
+    a.w(300); return one_st(a)
+def page(a, n): a.p.locator('.tac').get_by_role('radiogroup', name='Show').get_by_role('radio', name=n, exact=True).click(); a.w(200)
+def one_st(a): L = list(a.st('stairs').values()); return L[0] if len(L) == 1 else None
+steps = lambda a: a.ev('__rg.studio.api.steps[0]')
+dots = lambda a, what, **q: [h for h in a.ev('__rg.studio.api.pull.handles().map(h => ({ kind: h.kind, k: h.k ?? null, i: h.i ?? null, t: h.t ?? null, side: h.side || null, x: h.x || null, p: h.p }))') if h['kind'] == what and all(h[c] == v for c, v in q.items())]
+sr_at = lambda p, q, d=0.05: math.dist(p, q) <= d
+heard = lambda a: a.ev("(document.querySelector('.toast') || document.querySelector('#toast') || {}).textContent || ''")
+line_of = lambda st: st['runs'][0]['line']['pts']
+def grab(a, p, q, mods=(), hold=False):      # takes hold at p and pulls to q, a real pointer
+    a.still(); x, y = a.at(*p), a.at(*q); a.p.mouse.move(*x, steps=3); a.w(60); [a.p.keyboard.down(m) for m in mods]; a.p.mouse.down(); a.p.mouse.move(*y, steps=8); a.w(150)
+    if not hold: a.p.mouse.up(); a.w(300)
+    [a.p.keyboard.up(m) for m in mods]
+
+@test('SR01', 'A stair along a free line: click along, double-click at the top. It stands at once, all the way up, in one step that undo takes back')
+def t(a):
+    two_levels(a); a.tool('stairs'); old = a.p.locator('.tac').get_by_role('radio', name='Straight', exact=True).get_attribute('aria-checked'); a.tile('Free line'); n0 = steps(a)
+    for q in [(12, 25), (20, 24), (27, 17)]: a.click(*q)
+    a.p.mouse.move(*a.at(27, 7), steps=5); a.w(200); tip = a.ev('__rg.ui.stairTip.text'); need = a.ev('__rg.ui.stairGhost.n'); a.shot('SR01-ghost'); x = a.at(27, 7); a.p.mouse.dblclick(*x); a.w(400); st = one_st(a); pl = PL(a, st['id']); D = dots(a, 'pt'); a.shot('SR01')
+    good = old == 'true' and f'{need} risers' in tip and len(line_of(st)) == 4 and all(sr_at(d['p'], q, 0.2) for d, q in zip(D, [(12, 25), (20, 24), (27, 17), (27, 7)])) and pl['n'] == need and steps(a) == n0 + 1 and a.ids() == [st['id']]; a.key('Control+z'); gone = a.n('stairs'); a.key('Control+y')
+    return good and gone == 0 and one_st(a) == st, f'the tray still starts with Straight: {old}. While drawing: "{tip}". {pl["n"]} risers through {len(D)} dots, one step; undone: {gone} stairs, redone the same: {one_st(a) == st}'
+
+@test('SR02', 'Two clicks make a straight stair, and Enter ends it as well')
+def t(a):
+    st = free(a, ((6, 16), (34, 16)), 'Enter'); f = a.ev('id => { const f = __rg.A.stairs.find((x) => x.id === id).frames[0]; return { L: f.L, n: f.n, w: f.w, we: f.we }; }', st['id'])
+    return abs(f['L'] - 28) < 1e-6 and sr_at(f['w'], (1, 0), 1e-9) and sr_at(f['we'], (1, 0), 1e-9), f'straight, {f["L"] / 2} ft long in {f["n"]} risers'
+
+@test('SR03', 'Backspace takes a point back, Esc drops it all, and a line that is too short says so in plain words and makes nothing')
+def t(a):
+    two_levels(a); a.tool('stairs'); a.tile('Free line'); [a.click(*q) for q in [(8, 24), (18, 24), (24, 16)]]; a.key('Backspace'); two = a.ev('__rg.ui.stairDraft.pts.length'); a.key('Backspace'); a.click(12, 24); a.p.mouse.move(*a.at(12, 22), steps=2); a.w(150)
+    tip = a.ev('__rg.ui.stairTip'); foot = a.p.inner_text('.tac .tr-f'); a.shot('SR03'); a.key('Enter'); none = a.n('stairs'); still = a.ev('!!__rg.ui.stairDraft'); a.key('Escape'); gone = a.ev('__rg.ui.stairDraft'); a.click(8, 16); a.click(34, 16); a.key('Enter')
+    return two == 2 and tip['bad'] and 'Too short' in tip['text'] and 'Too short' in foot and none == 0 and still and gone is None and a.n('stairs') == 1, f'{two} points after Backspace; "{tip["text"]}", nothing made: {none == 0}; Esc dropped it, and the next one was made'
+
+@test('SR04', 'While drawing, a typed length says how far the next point is')
+def t(a):
+    two_levels(a); a.tool('stairs'); a.tile('Free line'); a.click(6, 16); a.p.mouse.move(*a.at(20, 16), steps=5); a.w(150); a.p.keyboard.type("13'6"); a.w(100); a.shot('SR04'); a.key('Enter'); a.key('Enter'); st = one_st(a); P = line_of(st)
+    return sr_at(P[1], (27, 0), 1e-6), f'the line ends {P[1][0] / 2} ft from its foot'
+
+@test('SR05', 'It lives with stairs drawn run by run: a first run drawn as before, then a free line from its landing to the top')
+def t(a):
+    two_levels(a); a.tool('stairs'); a.tile('Stair, run by run'); a.click(4, 26); a.click(12, 26); left = a.ev('__rg.ui.stairTip.text'); a.tile('Free line'); a.p.mouse.move(*a.at(15.2, 22.8), steps=4); a.w(150); s = a.ev('__rg.ui.snap'); a.click(s['x'], s['y']); a.click(18, 14); a.click(26, 10); a.key('Enter'); a.w(300); st = one_st(a); a.shot('SR05')
+    R = st['runs']; pl = PL(a, st['id']); return len(R) == 2 and 'line' not in R[0] and len(R[1]['line']['pts']) == 3 and sum(pl['flights']) == pl['n'], f'"{left}"; {len(R)} runs of {pl["flights"]} risers, the second along {len(R[1]["line"]["pts"])} points'
+
+@test('SR06', 'Pull a dot of the line and it bends there; pull the line itself and it gets a dot; a double-click takes a dot away. One step each')
+def t(a):
+    st = free(a); n0 = steps(a); d = dots(a, 'pt')[1]['p']; grab(a, d, (21, 26)); s1 = one_st(a); moved = dots(a, 'pt')[1]['p']; n1 = steps(a); mid = a.ev('async (id) => { const m = await import("/src/stairline.js"), f = __rg.A.stairs.find((x) => x.id === id).frames[0]; return m.runPoint(f, f.L * 0.82); }', st['id'])
+    grab(a, mid, (mid[0] + 2, mid[1])); D = dots(a, 'pt'); n2 = steps(a); a.shot('SR06'); a.p.mouse.dblclick(*a.at(*D[3]['p'])); a.w(400); left = dots(a, 'pt'); n3 = steps(a); a.key('Control+z'); a.key('Control+z'); a.key('Control+z')
+    return sr_at(moved, (21, 26)) and len(D) == 5 and len(left) == 4 and [n1 - n0, n2 - n1, n3 - n2] == [1, 1, 1] and one_st(a) == st, f'dot at {moved}; {len(D)} dots after a pull on the line, {len(left)} after a double-click; three undos give back the first stair: {one_st(a) == st}'
+
+@test('SR07', 'The foot and the top move by their dots, on the grid; Alt leaves the grid. The other dots stay where they are')
+def t(a):
+    st = free(a); D0 = [d['p'] for d in dots(a, 'pt')]; grab(a, D0[0], (10.1, 23.2)); D1 = [d['p'] for d in dots(a, 'pt')]; grab(a, D1[3], (28.3, 6.35), ('Alt',)); D2 = [d['p'] for d in dots(a, 'pt')]
+    return sr_at(D1[0], (10, 23), 1e-4) and all(sr_at(p, q, 1e-4) for p, q in zip(D0[1:], D1[1:])) and sr_at(D2[3], (28.3, 6.35), 0.08) and all(sr_at(p, q, 1e-4) for p, q in zip(D1[:3], D2[:3])), f'foot to {D1[0]}, top to {[round(x, 3) for x in D2[3]]}, the others stood still'
+
+@test('SR08', 'The edges: a bar pulled out widens the stair there, Shift both sides, a typed number sets the whole width, a pull on the edge adds a bar and a double-click takes it away')
+def t(a):
+    st = free(a, make='Slab'); one = dots(a, 'wide', side='l', i=0)[0]['p']; f = a.ev('id => __rg.A.stairs.find((x) => x.id === id).frames[0].v', st['id']); out = lambda p, s, d: (p[0] + f[0] * s * d, p[1] + f[1] * s * d); grab(a, one, out(one, -1, 2)); W = one_st(a)['runs'][0]['wide']; h = st['width'] / 2; a1 = (W[0]['l'], W[0]['r'])
+    r = dots(a, 'wide', side='r', i=0)[0]['p']; grab(a, r, out(r, 1, 3), ('Shift',)); a2 = one_st(a)['runs'][0]['wide'][0]; r = dots(a, 'wide', side='r', i=0)[0]['p']; grab(a, r, out(r, -1, 1), hold=True); a.p.keyboard.type('66'); a.w(100); a.shot('SR08'); a.key('Enter'); a.p.mouse.up(); a.w(250); a3 = one_st(a)['runs'][0]['wide'][0]
+    e = a.ev('async (id) => { const m = await import("/src/stairline.js"), f = __rg.A.stairs.find((x) => x.id === id).frames[0], t = f.L * 0.28; return m.runPoint(f, t, m.halfAt(f, t)[1]); }', st['id']); n = len(one_st(a)['runs'][0]['wide']); grab(a, e, (e[0], e[1] + 1)); W2 = one_st(a)['runs'][0]['wide']; b = dots(a, 'wide', side='r', i=1)[0]['p']; a.p.mouse.dblclick(*a.at(*b)); a.w(400); W3 = one_st(a)['runs'][0]['wide']
+    return a1[0] > h + 9 and a1[1] == h and a2['l'] == a2['r'] > h + 10 and a3['l'] + a3['r'] == 66 and len(W2) == n + 1 and len(W3) == n, f'left {a1[0]} in, right {a1[1]}; with Shift {a2["l"]} and {a2["r"]}; typed: {a3["l"] + a3["r"]} in; {n} bars, {len(W2)}, {len(W3)}'
+
+@test('SR09', 'The round end of a side wall, pulled, runs the wall on over the floor as a low wall. It has dots of its own, and without them it stops at the foot again')
+def t(a):
+    st = free(a); e = dots(a, 'tail', x='l')[0]['p']; grab(a, e, (6, 15)); s1 = one_st(a)['build']['side']['l']; o = dots(a, 'on', x='l'); parts = a.ev('async (id) => { const m = await import("/src/stairdraw.js"), pl = __rg.A.stairs.find((x) => x.id === id); return m.partsFor(pl).say || m.partsFor(pl).parts.length; }', st['id']); a.shot('SR09')
+    m = a.ev('async (id) => { const m = await import("/src/stairline.js"), N = m.layoutOf(__rg.A.stairs.find((x) => x.id === id)).side.l.N.filter((q) => q.out), z = N[Math.round(N.length * 0.45)]; return [(z.i[0] + z.o[0]) / 2, (z.i[1] + z.o[1]) / 2]; }', st['id']); grab(a, m, (m[0], m[1] - 1.5)); two = dots(a, 'on', x='l'); a.shot('SR09-two')
+    for _ in range(2): d = dots(a, 'on', x='l')[0]['p']; a.p.mouse.dblclick(*a.at(*d)); a.w(400)
+    s3 = one_st(a)['build']['side']['l']; return sr_at(o[0]['p'], (6, 15)) and len(s1['on']['pts']) == 2 and isinstance(parts, int) and parts > 20 and len(two) == 2 and 'on' not in s3, f'it runs on to {o[0]["p"]}, {parts} parts; {len(two)} dots after a pull on it; none left after two double-clicks: {"on" not in s3}'
+
+@test('SR10', 'A number typed while pulling a dot says how far it goes')
+def t(a):
+    free(a); d = dots(a, 'pt')[3]['p']; grab(a, d, (d[0], d[1] + 1), hold=True); to = a.ev('__rg.ui.snap'); a.p.keyboard.type("2'"); a.w(100); a.key('Enter'); a.p.mouse.up(); a.w(300); q = dots(a, 'pt')[3]['p']; k = 4 / math.dist(d, (to['x'], to['y']))
+    return sr_at(q, (d[0] + (to['x'] - d[0]) * k, d[1] + (to['y'] - d[1]) * k), 1e-3), f'the top went from {d} to {[round(x, 3) for x in q]}: 2 ft'
+
+@test('SR11', 'Esc in the middle of a pull puts everything back, and nothing is added to the history')
+def t(a):
+    st = free(a); n = steps(a); d = dots(a, 'pt')[1]['p']; grab(a, d, (22, 28), hold=True); live = a.ev('!!__rg.preview'); a.key('Escape'); a.p.mouse.up(); a.w(300)
+    return live and one_st(a) == st and steps(a) == n and not a.ev('!!__rg.preview'), f'shown while pulling: {live}; after Esc the same stair: {one_st(a) == st}, no step more'
+
+@test('SR12', 'A pull to where nothing can be built says why in red, and letting go there changes nothing')
+def t(a):
+    st = free(a); d = dots(a, 'pt'); n = steps(a); grab(a, d[3]['p'], (20, 21), hold=True); say = a.ev('__rg.ui.hover'); foot = a.p.inner_text('.tac .tr-f'); a.shot('SR12'); a.p.mouse.up(); a.w(300)
+    return bool(say['bad']) and len(say['text']) > 10 and len(say['text']) < 60 and len(foot) > 40 and one_st(a) == st and steps(a) == n, f'"{say["text"]}", and in the tray "{foot}"; nothing changed: {one_st(a) == st}'
+
+@test('SR13', 'A stair drawn run by run is what it always was: no make of its own, and the handles it always had')
+def t(a):
+    two_levels(a); L_stair(a); st = one_st(a); H = a.ev('__rg.studio.api.pull.handles().length')
+    return 'build' not in st and all('line' not in r and 'wide' not in r for r in st['runs']) and H == 0, f'{sorted(st)}; no dots of the new kind'
+
+@test('SR14', 'The Make page: four looks, each one step, each a whole stair; back to the first look the foot opens out again')
+def t(a):
+    st = free(a); page(a, 'Make'); out = []; n = steps(a)
+    for t_, hold in (('On strings', 'strings'), ('Slab', 'slab'), ('As before', None), ('Sculpted', 'slab')):
+        a.tile(t_); a.w(300); q = one_st(a); k = a.ev('async (id) => { const m = await import("/src/stairdraw.js"), pl = __rg.A.stairs.find((x) => x.id === id), r = m.partsFor(pl); return [r.parts.length, r.parts.filter((p) => p.part === "sidewall").length, r.parts.filter((p) => p.part === "stringer").length, r.parts.filter((p) => p.part === "handrail").length]; }', st['id']); a.shot(f'SR14-{t_.replace(" ", "-")}'); out.append((t_, (q.get('build') or {}).get('hold') == hold, k, 'wide' in q['runs'][0]))
+    k = [o[2] for o in out]; return all(o[1] for o in out) and k[0][1:] == [0, 2, 2] and k[1][1:] == [0, 0, 2] and k[2] == [0, 0, 0, 0] and k[3][1:] == [2, 0, 0] and [o[3] for o in out] == [False, False, False, True] and steps(a) == n + 4, '; '.join(f'{o[0]}: {o[2][0]} parts' for o in out)
+
+@test('SR15', 'A look chosen before drawing is the look of the stair, also of one drawn run by run')
+def t(a):
+    st = free(a, ((6, 16), (34, 16)), 'Enter', make='On strings'); one = st['build']['hold']; two_levels(a); a.tool('stairs'); page(a, 'Make'); a.tile('Slab'); L_stair(a); q = one_st(a)
+    return one == 'strings' and q['build']['hold'] == 'slab' and len(q['runs']) == 2, f'free line: {one}; run by run: {q["build"]["hold"]}, {len(q["runs"])} runs'
+
+@test('SR16', 'The knobs of the Make page turn live and are kept as one step; width and tread turned on the Shape page take the whole line along')
+def t(a):
+    st = free(a); page(a, 'Make'); n = steps(a); a.knob('Sides high', ['ArrowUp'] * 3); s1 = one_st(a)['build']['side']; a.knob('Slab', ['ArrowUp']); w = one_st(a)['build']['waist']; page(a, 'Shape'); f0 = PL(a, st['id']); a.knob('Tread', ['ArrowDown'] * 2); L = a.ev('id => { const p = __rg.A.stairs.find((x) => x.id === id), f = p.frames[0]; return [f.L * 6 / (f.n - 1), p.n, f.s]; }', st['id']); T = one_st(a)['tread']; w0 = one_st(a); a.knob('Width', ['ArrowUp'] * 2); w1 = one_st(a)
+    d = w1['width'] - w0['width']; flare = [(q['l'] - p['l'], q['r'] - p['r']) for p, q in zip(w0['runs'][0]['wide'], w1['runs'][0]['wide'])]; return s1['l']['up'] == s1['r']['up'] > 38 and w > 8 and abs(L[0] - T) < 0.02 and L[1] == f0['n'] and sr_at(L[2], (12, 25), 1e-4) and d > 0 and all(abs(x - d / 2) < 1e-6 and abs(y - d / 2) < 1e-6 for x, y in flare), f'sides {s1["l"]["up"]} in, slab {w} in; treads of {T} in measured {L[0]:.3f}, still {L[1]} risers from the same foot; {d} in wider all along'
+
+@test('SR17', 'The card: every size of the make, in groups with one open at a time; a typed size is kept, a silly one refused with the reason')
+def t(a):
+    st = free(a); a.p.click('#sMoreSet'); a.w(300); heads = a.p.locator('.stg-h').all_inner_texts(); a.p.click('.stg-h[data-g="Left side"]'); a.w(200); opened = a.p.locator('.stg .fs').count(); shown_ = a.p.locator('.stg .f').count(); a.shot('SR17')
+    i = a.p.get_by_label('Thickness', exact=True); i.fill('10'); i.press('Enter'); a.w(300); th = one_st(a)['build']['side']['l']['thick']; a.p.get_by_label('Top edge', exact=True).select_option('round'); a.w(300); cap = one_st(a)['build']['side']['l']['cap']; i = a.p.get_by_label('Thickness', exact=True); i.fill('900'); i.press('Enter'); a.w(200); kept = one_st(a)['build']['side']['l']['thick']
+    a.p.click('.stg-h[data-g="Right handrail"]'); a.w(200); a.p.get_by_label('There is one', exact=True).select_option('yes'); a.w(400); r = one_st(a)['build']['rail']['r']; a.shot('SR17-rail'); return len(heads) == 8 and opened == 1 and shown_ <= 13 and th == 10 and cap == 'round' and kept == 10 and r['hold'] == 'brackets', f'{len(heads)} groups, {opened} open with {shown_} lines; left side {th} in, top {cap}; 900 in refused; a handrail on {r["hold"]}'
+
+@test('SR18', 'In 3D an arrow pulls the height of a side and the depth of the slab, live, one step each')
+def t(a):
+    st = free(a); a.p.mouse.move(700, 20); a.key('3'); a.w(1500); out = []
+    for k, dy in (('sidel', -45), ('waist', 40)):
+        n = steps(a); q = a.ev('k => { const t = __rg.studio.api.pull.targets().find((x) => x.k === k); return __rg.v3d.toClient(t.at); }', k); a.p.mouse.move(q[0] + 2, q[1] + 2, steps=4); a.w(300)
+        g = a.ev('([x, y]) => { for (let r = 6; r < 90; r += 3) for (let k = 0; k < 24; k++) { const q = [x + r * Math.cos(k * Math.PI / 12), y + r * Math.sin(k * Math.PI / 12)]; if (__rg.v3d.onArrow(...q)) return q; } return null; }', q); B0 = one_st(a)['build']; a.p.mouse.move(*g); a.w(100); a.p.mouse.down(); a.p.mouse.move(g[0], g[1] + dy, steps=6); a.w(300); a.shot(f'SR18-{k}'); live = a.ev('!!__rg.preview'); a.p.mouse.up(); a.w(500); B = one_st(a)['build']; out.append((B0['side']['l']['up'], B['side']['l']['up'], B0['waist'], B['waist'], live, steps(a) - n))
+    s, w = out; return s[1] > s[0] and s[2] == s[3] and s[4] and s[5] == 1 and w[3] > w[2] and w[0] == w[1] and w[5] == 1, f'left side {s[0]} to {s[1]} in, slab {w[2]} to {w[3]} in, one step each'
+
+def checked(a):      # the slow check has answered
+    for _ in range(40):
+        a.w(500)
+        if not a.ev('__rg.studio.api.pull.checking'): break
+    a.w(500); return a.ev("__rg.A.checks.filter((c) => c.made).map((c) => [c.kind, c.level, c.msg, c.at, c.stair])")
+
+@test('SR19', 'A stair that climbs over itself too low is found a moment later, as geometry, and said on the card and in the list')
+def t(a):
+    st = free(a, ((8, 24), (20, 26), (28, 18), (20, 10), (12, 16), (20, 24)), 'Enter'); C = checked(a); card = a.p.inner_text('.ctx'); a.shot('SR19'); L = a.ev('__rg.studio.api.problems().map((c) => c.msg)')
+    return len(C) == 1 and C[0][0] == 'geometry' and C[0][1] == 'hard' and C[0][4] == st['id'] and bool(C[0][3]) and 'cannot pass' in C[0][2] and C[0][2] in ' '.join(card.split()) and C[0][2] in L, f'{C[0][2] if C else "nothing found"}'
+
+@test('SR20', 'What passes through another part is said in red with its place, worked out while the pointer goes on; moved clear, the warning goes')
+def t(a):
+    two_levels(a); lvl(a, 1); a.ev('(o) => (__rg.commit({ t: "batch", ops: o, label: "A floor with a guard" }), 0)', ROOM + [W('g', (21, 13), (36, 13), kind='guard', height=42)]); lvl(a, 0); a.tool('stairs'); a.tile('Free line')
+    for q in [(12, 25), (20, 24), (27, 17)]: a.click(*q)
+    x = a.at(27, 7); a.p.mouse.move(*x, steps=4); a.p.mouse.dblclick(*x); a.w(300); early = a.ev('__rg.studio.api.pull.checking'); d = dots(a, 'pt')[1]['p']; grab(a, d, (20, 25)); moved = sr_at(dots(a, 'pt')[1]['p'], (20, 25)); C = checked(a); a.shot('SR20')
+    lvl(a, 1); a.ev('(__rg.commit({ t: "delWall", id: "g" }), 0)'); lvl(a, 0); C2 = checked(a); return early and moved and any('pass' in c[2] and 'guard' in c[2].lower() for c in C) and not any('guard' in c[2].lower() for c in C2), f'being checked while the dot was pulled: {early and moved}. {C[0][2] if C else "nothing found"}. Without the guard: {len(C2)}'
+
+@test('SR21', 'Pulling stays live: the work of one move of the pointer, plan and picture together, is well under a tenth of a second')
+def t(a):
+    free(a); a.ev('''() => { const P = __rg.studio.api.pull, S = __rg.studio.api, o = P.pull.bind(P); window.__ms = []; P.pull = (...q) => { const t = performance.now(); o(...q); S.paint(); __ms.push(performance.now() - t); }; return 0; }'''); d = dots(a, 'pt')[1]['p']; a.still(); x, y = a.at(*d), a.at(22, 27); a.p.mouse.move(*x); a.p.mouse.down(); a.p.mouse.move(*y, steps=40); a.p.mouse.up(); a.w(200)
+    m = sorted(a.ev('__ms')); med = m[len(m) // 2]; return len(m) > 10 and med < 100, f'{len(m)} moves drawn, {med:.0f} ms in the middle, {m[-1]:.0f} ms at most'
+
+@test('SR22', 'On a dark drawing, and on a laptop screen: the page fits and its words are all there')
+def t(a):
+    two_levels(a); a.p.set_viewport_size({'width': 1280, 'height': 720}); a.ev('(__rg.studio.setDark(true), 0)'); a.w(400); a.tool('stairs'); a.tile('Free line')
+    for q in [(12, 25), (20, 24), (27, 17)]: a.click(*q)
+    a.click(27, 7); a.key('Enter'); a.w(300); out = []
+    for pg in ('Shape', 'Make', 'Finish'): page(a, pg); a.w(300); b = a.p.locator('.tac').bounding_box(); out.append(b['x'] >= 0 and b['x'] + b['width'] <= 1280 and b['y'] + b['height'] <= 720); a.shot(f'SR22-{pg}')
+    a.p.click('#sMoreSet'); a.w(300); c = a.p.locator('.ctx').bounding_box(); a.shot('SR22-card'); return all(out) and c['y'] >= 0 and c['y'] + c['height'] <= 720 and one_st(a) is not None, f'three pages inside the screen: {out}; the card is {c["height"]:.0f} px high'
+
+
+# ---- how a stair made of real parts is drawn and written: plan, level above, 3D, sheet, IFC (src/stairdraw.js, stairlook.js, stairifc.js): SR30 to SR59. Drawn with the pointer, then read back ----
+SR_PARTS = "(async () => { const D = await import('/src/stairdraw.js'); return [D, __rg.A.stairs[0]]; })()"
+sr_near = lambda p, q, d: abs(p - q) <= d
+def sr_pix(a, p): x, y = a.at(*p); return a.ev("([x, y]) => { const c = document.querySelector('#plan'), r = c.getBoundingClientRect(), k = c.width / r.width; return [...c.getContext('2d').getImageData(Math.round((x - r.left) * k), Math.round((y - r.top) * k), 1, 1).data].slice(0, 3); }", [x, y])
+def sr_sheet(a, kind, look='up', pct=50): a.ev("([k, l, p]) => { const $ = (i) => document.querySelector(i), set = (i, v) => { $(i).value = v; $(i).dispatchEvent(new Event(i === '#stSec' ? 'input' : 'change')); }; if (!__rg.ui.sheet) $('#bSheet').click(); set('#stKind', k); set('#stLook', l); $('#stAll').checked = true; $('#stAll').dispatchEvent(new Event('change')); set('#stSec', p); return 0; }", [kind, look, pct]); a.w(1500)
+
+@test('SR30', 'The plan is a real cut at 4 ft: every cut face is where the solids are at that height, a side wall black, what is higher dashed; UP, and the steps numbered up to the cut')
+def t(a):
+    free(a); a.key('Escape'); a.w(900); a.shot('SR30')
+    r = a.ev('''async () => { const [D, pl] = await %s, C = await import('/src/csg.js'), L = await import('/src/loft.js'), W = await import('/src/walls.js'), q = D.planOf(pl, { exact: true }); let cut = 0, solid = 0;
+        for (const c of q.cut) cut += Math.abs(c.rings.reduce((s, r) => s + W.ringArea(r), 0)); const at = (z) => D.partsFor(pl).parts.reduce((s, p) => { let v = 0; for (const [a, b, c] of p.t) { const A = p.v[a], B = p.v[b], Q = p.v[c], f = [A, B, Q].map((k) => k[2] > z); if (f[0] === f[1] && f[1] === f[2]) continue; const X = []; for (const [m, n] of [[A, B], [B, Q], [Q, A]]) if ((m[2] > z) !== (n[2] > z)) { const u = (z - m[2]) / (n[2] - m[2]); X.push([m[0] + (n[0] - m[0]) * u, m[1] + (n[1] - m[1]) * u, m[2] < z]); } const [s0, s1] = X[0][2] ? X : [X[1], X[0]]; v += s0[0] * s1[1] - s0[1] * s1[0]; } return s + Math.abs(v) / 2; }, 0);
+        const w = q.cut.find((c) => c.id.startsWith('side:')), b = w.rings.flat().reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + 1], [0, 0, 0]); return { cut, solid: at(48), ids: q.cut.map((c) => c.id), low: q.low.length, over: q.over.length, say: q.say || null, num: q.num.filter((n) => n.z <= 48).length, n: pl.n, R: pl.R, wall: w.rings[0] }; }''' % SR_PARTS)
+    P = r['wall']; best = None      # a place well inside the cut of a side wall
+    for i in range(0, len(P), max(1, len(P) // 40)):
+        for j in range(i + 1, len(P), max(1, len(P) // 40)):
+            d = math.dist(P[i], P[j])
+            if 1.1 < d < 1.6: m = [(P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2]; c = min(math.dist(m, q) for q in P); best = max(best or (0, m), (c, m))
+    ink = sr_pix(a, best[1]); o = {'as much cut as the solids have there': sr_near(r['cut'], r['solid'], 0.02 * r['solid']), 'both sides cut': sum(i.startswith('side:') for i in r['ids']) == 2, 'black': max(ink) < 60, 'dashed above': r['over'] > 5, 'steps below': r['low'] > 5, 'no fault': r['say'] is None, 'numbers up to the cut': abs(r['num'] - 48 / r['R']) <= 1.5}
+    return all(o.values()), f'cut {r["cut"]:.3f} against {r["solid"]:.3f} squares of solid, {r["num"]} of {r["n"]} steps numbered, ink {ink}; {[k for k, v in o.items() if not v] or "all right"}'
+
+@test('SR31', 'The level above shows what its opening lets you see, down to the first step, and the opening has no solid of the stair in it left uncut')
+def t(a):
+    free(a); lvl(a, 1); a.w(900); a.shot('SR31')
+    r = a.ev('''async () => { const D = await import('/src/stairdraw.js'), W = await import('/src/walls.js'), S = __rg.stack, pl = S.levels[0].stairPlans[0], up = S.levels[1], z1 = up.elev, z0 = up.elev - up.slab, rings = S.slabs[1].flat ? S.slabs[1] : [];
+        const inR = (p) => { let k = 0; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k++; return k % 2 === 1; };
+        const edge = (p) => Math.min(...rings.flatMap((r) => r.map((a, i) => { const b = r[(i + 1) % r.length], d = [b[0] - a[0], b[1] - a[1]], q = d[0] ** 2 + d[1] ** 2, u = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / q)) : 0; return Math.hypot(a[0] + d[0] * u - p[0], a[1] + d[1] * u - p[1]); })));
+        let bad = 0, n = 0; for (const p of D.partsFor(pl).parts) for (const v of p.v) if (v[2] > z0 + 0.1 && v[2] < z1 - 0.1) { n++; if (inR(v) && edge(v) > 0.05) bad++; } const top = D.planOf(pl, { up: false, exact: true }); return { bad, n, seen: top.num.length, steps: pl.steps.length, cut: top.cut?.length || 0, rings: rings.length, far: inR([2, 30]) }; }''')
+    return r['bad'] == 0 and r['n'] > 20 and r['seen'] >= r['steps'] - 1 and not r['cut'] and r['far'], f'{r["n"]} corners of the stair within the thickness of the slab, {r["bad"]} of them in the slab; {r["seen"]} of {r["steps"]} steps numbered'
+
+@test('SR32', 'In 3D: a mesh and a finish for each material, round skins shaded smoothly and flat ones flat, hard edges kept; moving the stair makes no new geometry')
+def t(a):
+    st = free(a); a.p.mouse.move(700, 20); a.key('3'); a.w(1800); a.shot('SR32')
+    read = "() => { const out = []; __rg.v3d.scene.traverse((m) => { if (m.isMesh && m.userData.mat) out.push([m.userData.mat, m.geometry.uuid, m.material.roughness, m.castShadow]); }); return out; }"
+    if not a.ev('!!__rg.v3d.scene'): return False, 'the scene cannot be read'
+    one_ = a.ev(read); q = a.ev('''async () => { const [D, pl] = await %s; let bent = 0, flat = 0, off = 0; for (const B of D.bodiesFor(pl)) { const { pos: p, nor: n } = B; for (let i = 0; i < p.length; i += 9) { const u = [0, 1, 2].map((k) => p[i + 3 + k] - p[i + k]), w = [0, 1, 2].map((k) => p[i + 6 + k] - p[i + k]), N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...N); if (l < 1e-6) continue; let most = 1; for (let c = 0; c < 9; c += 3) most = Math.min(most, Math.abs(N[0] * n[i + c] + N[1] * n[i + c + 1] + N[2] * n[i + c + 2]) / l); if (most > 0.99999) flat++; else bent++; if (l > 0.02 && most < 0.72) off++; } } return { bent, flat, off }; }''' % SR_PARTS)
+    a.ev('(id) => (__rg.commit({ t: "setStair", id, set: { x: __rg.state.stairs[id].x - 2 }, label: "Moved" }), 0)', st['id']); a.w(900); two = a.ev(read); names = {m[0] for m in one_}
+    return {'plaster', 'marble'} <= names and len(one_) == len(names) and len({m[2] for m in one_ if m[0] in ('plaster', 'marble')}) == 2 and all(m[3] for m in one_ if m[0] != 'light') and sorted(m[1] for m in one_) == sorted(m[1] for m in two) and q['bent'] > 100 and q['flat'] > 20 and q['off'] == 0, f'{sorted(names)}; {q["bent"]} triangles shaded round, {q["flat"]} flat, {q["off"]} across a hard edge; after a move the same geometry: {sorted(m[1] for m in one_) == sorted(m[1] for m in two)}'
+
+@test('SR33', 'Section, elevation and axonometric on the sheet are made from the same parts as the plan: as many solids, all closed, and no line on the round edge of the opening but real ones')
+def t(a):
+    free(a); a.key('Escape'); out = {}
+    for kind, look, pct in (('section', 'up', 50), ('section', 'left', 60), ('elevation', 'up', 50), ('axon', 'up', 50)): sr_sheet(a, kind, look, pct); a.shot(f'SR33-{kind}-{look}')
+    r = a.ev('''async () => { const [D, pl] = await %s, B = await import('/src/built.js'), L = await import('/src/loft.js'), m = __rg.ui.model(__rg.A), own = m.parts.filter((p) => p.id === pl.id), all = D.partsFor(pl).parts, v = (g) => Math.abs(L.volume(g)), slab = m.parts.filter((p) => p.mat === 'slab'); let ribs = 0; for (const s of slab) for (const e of B.edgesOf(s.mesh).list) { const a = s.mesh.v[e.a], b = s.mesh.v[e.b]; if (e.cls !== 'curve' && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01) ribs++; }
+        return { own: own.length, all: all.length, open: own.filter((p) => !L.closed(p.mesh)).length, vol: own.reduce((s, p) => s + v(p.mesh), 0), want: all.reduce((s, p) => s + v(p) * 36, 0), ribs, round: slab.reduce((n, s) => n + B.edgesOf(s.mesh).list.filter((e) => e.cls === 'curve').length, 0) }; }''' % SR_PARTS)
+    return r['own'] == r['all'] and r['open'] == 0 and sr_near(r['vol'], r['want'], 1e-3 * r['want']) and r['ribs'] < 60 and r['round'] > 100, str(r)
+
+SR_IFC = r'''
+import sys, json, collections, ifcopenshell, ifcopenshell.validate as V, ifcopenshell.util.element as U
+f = ifcopenshell.open(sys.argv[1]); g = V.json_logger(); V.validate(f, g, express_rules=True); s, = f.by_type('IfcStair'); els, bad, vol = [], [], 0
+def go(e, up):
+    els.append((e, up)); [go(k, e) for r in e.IsDecomposedBy for k in r.RelatedObjects]
+go(s, None)
+for e, up in els:
+    if not e.Representation: continue
+    v = 0
+    for t in (i for r in e.Representation.Representations for i in r.Items):
+        P = t.Coordinates.CoordList; k = {}; ix = [k.setdefault(tuple(round(c, 4) for c in p), len(k)) for p in P]; n = collections.Counter()
+        for q in t.CoordIndex:
+            a, b, c = (P[i - 1] for i in q); v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6; w = [ix[i - 1] for i in q]
+            for i in range(3): n[(w[i], w[(i + 1) % 3])] += 1
+        if not t.Closed or any(n[(y, x)] != m for (x, y), m in n.items()): bad.append(['not closed', e.Name])
+    q = [d['NetVolume'] for d in U.get_psets(e, qtos_only=True).values() if 'NetVolume' in d]
+    if v <= 0 or not q or abs(q[0] * 1e9 - v) > 1e-3 * v: bad.append(['volume', e.Name, v, q])
+    if not U.get_material(e): bad.append(['no material', e.Name])
+    vol += v
+top = [e for e, up in els if up == s]; P = lambda e: U.get_psets(e)
+print(json.dumps(dict(invalid=[str(x['message'])[:160] for x in g.statements][:4], bad=bad[:5], vol=vol, top=[[e.is_a(), str(getattr(e, 'PredefinedType', '')), len([k for k, u in els if u == e])] for e in top], bodies=sum(bool(e.Representation) for e, _ in els), kind=s.PredefinedType,
+    where=U.get_container(s).Name, common=P(s)['Pset_StairCommon'], flights=[[e.NumberOfRisers, e.NumberOfTreads, e.RiserHeight, e.TreadLength] for e in top if e.is_a('IfcStairFlight')], engineer=all(P(e).get('Stroom_Engineering', {}).get('Status') == 'engineer to check' for e in [s] + [e for e in top if not e.is_a('IfcLightFixture')]))))
+'''
+def sr_ifc(a, n):      # through Export IFC in the menu, then read by IfcOpenShell without any Stroom code
+    a.p.click('#sMore') if not a.p.is_visible('#mIfc') else None; a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(500); say = a.ev("document.querySelector('#ifcDlg').innerText")
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    f = SHOTS / f'{n}.ifc'; d.value.save_as(f); r = subprocess.run([os.path.expanduser('~/.venvs/stroom-ifc/bin/python'), '-c', SR_IFC, str(f)], capture_output=True, text=True, timeout=200); assert r.returncode == 0, r.stderr[-240:]; return say, json.loads(r.stdout.strip().split('\n')[-1])
+def sr_want(a): return a.ev("async () => { const [D, pl] = await %s, L = await import('/src/loft.js'), P = D.partsFor(pl).parts; return { vol: P.reduce((s, p) => s + Math.abs(L.volume(p)) * 36 * 25.4 ** 3, 0), n: pl.n, steps: pl.steps.length, R: pl.R * 25.4, parts: P.length, holders: P.filter((p) => ['bracket', 'post'].includes(p.part)).length }; }" % SR_PARTS)
+
+@test('SR34', 'Export IFC, a sculpted stair, read by IfcOpenShell alone: valid, each solid closed, volumes as in the app, one flight with its parts, solid sides as guardrails, engineer to check')
+def t(a):
+    free(a); say, r = sr_ifc(a, 'SR34'); w = sr_want(a); k = [t[0] for t in r['top']]; o = {'valid': not r['invalid'], 'solids': not r['bad'], 'volume': abs(r['vol'] / w['vol'] - 1) < 1e-3, 'every part': r['bodies'] <= w['parts'] and r['bodies'] + w['holders'] >= w['parts'], 'flight': k.count('IfcStairFlight') == 1 and r['flights'][0][:2] == [w['n'], w['steps']] and sr_near(r['flights'][0][2], w['R'], 0.01), 'sides': sum(t[:2] == ['IfcRailing', 'GUARDRAIL'] for t in r['top']) == 2, 'risers': r['common']['NumberOfRiser'] == w['n'], 'level': r['where'] == 'Level 1', 'engineer': r['engineer'] and 'engineer to check' in say}
+    return all(o.values()), f'{r["kind"]}, {len(r["top"])} elements, {r["bodies"]} solids, volume off by {abs(r["vol"] / w["vol"] - 1):.1e}; {[k for k, v in o.items() if not v] or "all right"} {r["invalid"]} {r["bad"]}'
+
+@test('SR35', 'Export IFC, a stair on strings with handrails and one of two runs with a landing: stringers, landing, handrails and flights each as what they are')
+def t(a):
+    free(a, make='On strings'); _, r = sr_ifc(a, 'SR35a'); w = sr_want(a); T = [tuple(t[:2]) for t in r['top']]; one_ = not r['invalid'] and not r['bad'] and abs(r['vol'] / w['vol'] - 1) < 1e-3 and T.count(('IfcMember', 'STRINGER')) == 2 and T.count(('IfcRailing', 'HANDRAIL')) == 2 and r['engineer']
+    sd_put(a, 'u'); _, q = sr_ifc(a, 'SR35b'); w2 = sr_want(a); T2 = [tuple(t[:2]) for t in q['top']]; two = not q['invalid'] and not q['bad'] and abs(q['vol'] / w2['vol'] - 1) < 1e-3 and T2.count(('IfcSlab', 'LANDING')) == 1 and sum(t[0] == 'IfcStairFlight' for t in T2) == 2 and sum(f[0] for f in q['flights']) == w2['n'] and q['engineer'] and q['kind'] == 'HALF_TURN_STAIR'
+    return one_ and two, f'on strings: {T} {r["invalid"]} {r["bad"]}; two runs: {T2} {q["kind"]} {q["invalid"]} {q["bad"]}'
+
+@test('SR36', 'A stair without the new fields is drawn, modelled and exported by the same old code: no real parts, plain blocks in the section, its old elements in the file')
+def t(a):
+    two_levels(a); a.ev('(o) => (__rg.commit(o), 0)', STAIR_AT('s1', 20, 6)); a.w(500); a.shot('SR36')
+    r = a.ev('''async () => { const [D, pl] = await %s, m = __rg.ui.model(__rg.A), q = m.parts.filter((p) => p.id === 's1'); return { made: D.isMade(pl), same: D.groundsOf([pl])[0] === pl, view: D.inView(pl, 0), n: q.length, steps: pl.steps.length + pl.landings.length, mats: [...new Set(q.map((p) => p.mat))] }; }''' % SR_PARTS)
+    a.p.click('#sMore'); a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(400)
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    f = SHOTS / 'SR36.ifc'; d.value.save_as(f); x = f.read_text(); return not r['made'] and r['same'] and r['view'] is None and r['n'] == r['steps'] and r['mats'] == ['stair'] and 'IFCBUILDINGELEMENTPART' not in x and 'Stroom_Engineering' not in x and x.count('IFCSTAIRFLIGHT(') == 1, str(r)
+
+@test('SR23', 'The Finish page of such a stair: what its steps are of, and a hidden light. A stair as before keeps the tiles it had')
+def t(a):
+    st = free(a, make='Slab'); page(a, 'Finish'); a.tile('Steps of wood'); a.tile('Light at both sides'); q = one_st(a)['build']; k = a.ev('async (id) => { const m = await import("/src/stairdraw.js"), r = m.partsFor(__rg.A.stairs.find((x) => x.id === id)); return [r.say || "", r.parts.filter((p) => p.part === "lightstrip").length]; }', st['id']); a.shot('SR23')
+    old = a.p.locator('.tac').get_by_role('radio', name='Glass', exact=True).is_visible(); page(a, 'Make'); a.tile('As before'); page(a, 'Finish'); now = a.p.locator('.tac').get_by_role('radio', name='Glass', exact=True).is_visible()
+    return q['finish']['mat'] == 'wood' and q['light']['l'] and q['light']['r'] and k[0] == '' and k[1] > 0 and not old and now, f'steps of {q["finish"]["mat"]}, {k[1]} strips of light; the old tiles come back with As before: {now}'
+
+@test('SR24', 'A stair of runs and landings with a make: its runs are still pulled by the dots they always had, and its edges by bars of their own')
+def t(a):
+    two_levels(a); a.tool('stairs'); page(a, 'Make'); a.tile('Slab'); L_stair(a); st = one_st(a); n = steps(a); e = a.ev('id => __rg.A.stairs.find((x) => x.id === id).frames[0].e', st['id']); grab(a, e, (e[0] - 3.7, e[1])); s1 = one_st(a); b = dots(a, 'wide', k=1, side='r', i=2)[0]['p']; v = a.ev('id => __rg.A.stairs.find((x) => x.id === id).frames[1].v', st['id']); grab(a, b, (b[0] + v[0] * 1.5, b[1] + v[1] * 1.5)); s2 = one_st(a); a.shot('SR24')
+    return s1['runs'][0]['n'] == st['runs'][0]['n'] - 2 and 'wide' in s2['runs'][1] and s2['runs'][1]['wide'][2]['r'] > st['width'] / 2 + 6 and steps(a) == n + 2, f'first run {st["runs"][0]["n"]} to {s1["runs"][0]["n"]} risers; the second is {s2["runs"][1]["wide"][2]["r"] - st["width"] / 2} in wider at its right, at the top'
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
