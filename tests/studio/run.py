@@ -13,11 +13,13 @@ ROOM = [W('n', (0, 0), (40, 0)), W('e', (40, 0), (40, 32)), W('s', (40, 32), (0,
 SOLID = '''(async () => { const B = await import('/src/built.js'), L = await import('/src/loft.js'), b = B.builtLevel(__rg.A.geo, __rg.state.clearH); return { closed: !!b.list?.length && b.list.every(p => L.closed(p.mesh)), vol: b.vol, say: b.say || null, sharp: (b.list || []).reduce((n, p) => { const q = B.edgesOf(p.mesh); return n + q.list.filter(e => e.cls === 'sharp').reduce((d, e) => d + Math.hypot(...p.mesh.v[e.a].map((x, i) => x - p.mesh.v[e.b][i])), 0); }, 0) }; })()'''
 
 
+# Chrome on a Mac; elsewhere CHROME=path names the browser, drawn without a graphics card
+def launch(pw, *args): c = os.environ.get('CHROME'); return pw.chromium.launch(executable_path=c, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', *args]) if c else pw.chromium.launch(channel='chrome', args=['--use-angle=metal', *args])
 class App:
     def __init__(self, ctx, url): self.ctx, self.url, self.errors, self.p = ctx, url, [], None
     def reset(self, ops=ROOM, size=(1440, 900), dark=False, clear=True):
         if self.p: self.p.close()
-        self.p = p = self.ctx.new_page(); p.set_default_timeout(5000); p.set_viewport_size({'width': size[0], 'height': size[1]}); p.on('pageerror', lambda e: self.errors.append(str(e)[:300])); p.goto(self.url)
+        self.p = p = self.ctx.new_page(); p.set_default_timeout(int(os.environ.get('WAIT', 5000))); p.set_viewport_size({'width': size[0], 'height': size[1]}); p.on('pageerror', lambda e: self.errors.append(str(e)[:300])); p.goto(self.url)
         if clear: p.evaluate('localStorage.clear(); new Promise(r => { const q = indexedDB.deleteDatabase("stroom"); q.onsuccess = q.onerror = q.onblocked = () => r(1); })'); p.reload()
         p.wait_for_function('window.__rg && __rg.A && __rg.studio', timeout=20000)
         if ops: self.ev('(o) => (__rg.commit({ t: "batch", ops: o, label: "Test room" }), __rg.fit(), __rg.recompute(), 0)', ops)
@@ -1581,6 +1583,100 @@ def _(a):
         R = [a.ev('([s, k]) => FZ.random(s, k)', [s, kind]) for s in range(1, n + 1)]; B = {i + 1: r['bad'][0][:110] for i, r in enumerate(R) if r['bad']}; o[f'{kind}: none thrown, none refused'] = not any('THREW' in b or 'refused' in b or 'nothing offered' in b for b in B.values()); o[f'{kind}: at least {RIGHT[kind]} of {n}'] = n - len(B) >= RIGHT[kind]; seen[kind] = (n - len(B), n, B, round(max(r.get('ms', 0) for r in R)))
     return all(o.values()), f'{json.dumps(o)} {seen}'
 
+# ---------- columns and beams (docs/geometry/STRUCTURE.md) ----------
+def frame_(a, k): a.tool('frame') if not a.p.is_visible('.tac-frame') else None; a.p.locator('.tac-frame').get_by_role('radio', name=k, exact=True).click(); a.w(200)
+def fpage(a, k): a.p.locator('.tac-frame').get_by_role('radiogroup', name='Show').get_by_role('radio', name=k, exact=True).click(); a.w(200)
+def two_beams(a): a.reset(); frame_(a, 'Column'); a.click(20, 16); frame_(a, 'Beam'); a.click(0, 16); a.click(20, 16); frame_(a, 'Beam'); a.click(20, 16); a.click(40, 16); away(a, 3)
+def work_(a, i): return a.ev('i => { const r = __rg.studio.api.work(1).of(i); return { say: r.say || null, C: Object.fromEntries(r.checks.map(c => [c.k, c.use])), ends: r.line && (r.line.ends || []).map(e => e.p && e.p.k) } }', i)
+def faults_(a): return [c for c in a.ev('__rg.A.checks.map(c => c.msg)') if 'Beam' in c or 'Column' in c or 'lintel' in c or 'Joist' in c or 'joist' in c.lower()]
+def pick_beam(a, x, y): a.click(x, y); a.w(200); return a.ids()
+
+@test('FR01', 'Beams by hand: a column by a click, a beam by a click on one support and then the other. It knows what holds each end; its depth by the knob is one step back')
+def _(a):
+    two_beams(a); b = list(a.st('beams').values()); c = list(a.st('columns')); i = b[0]['id']; w = work_(a, i); ids = pick_beam(a, 10, 16); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; d0 = a.st('beams')[i]['sec']['d']; a.knob('Depth', ['ArrowUp']); d1 = a.st('beams')[i]['sec']['d']; a.shot('FR01'); [a.p.click('#sUndo') or a.w(120) for _ in range(12) if a.st('beams').get(i, {}).get('sec', {}).get('d') != d0]
+    return len(b) == 2 and len(c) == 1 and [b[0]['a'].get('on'), b[0]['b'].get('on'), b[1]['a'].get('on'), b[1]['b'].get('on')] == ['w', c[0], c[0], 'e'] and w['ends'] == ['wall', 'column'] and ids == [i] and d1 > d0 and a.st('beams')[i]['sec']['d'] == d0 and not faults_(a), f"held by {[(q['a'].get('on'), q['b'].get('on')) for q in b]}; depth {d0} to {d1} and back; said: {faults_(a)}"
+
+@test('FR02', 'A column is dragged: its beams follow. It is deleted: each beam says which end has nothing under it. One step back puts it all right')
+def _(a):
+    two_beams(a); c = list(a.st('columns'))[0]; a.click(20, 16); on = a.ids(); a.drag((20, 16), (24, 20)); B = [q for q in a.st('beams').values()]; at = a.st('columns')[c]['at']; good = B[0]['b']['at'] == at == B[1]['a']['at'] and at != [20, 16]; a.key('Escape'); a.click(*at); a.key('Delete'); f = faults_(a); a.shot('FR02'); a.p.click('#sUndo'); a.w(300)
+    return on == [c] and good and any('nothing under its right end' in q for q in f) and any('nothing under its left end' in q for q in f) and not faults_(a), f'column at {at}, ends {B[0]["b"]["at"]} {B[1]["a"]["at"]}; then: {f}; after undo {faults_(a)}'
+
+@test('FR03', 'A row of joists by one drag across the room, then how far apart, typed')
+def _(a):
+    a.reset(); frame_(a, 'Joists'); a.drag((12, 0), (12, 32)); j = list(a.st('beams').values()); a.p.keyboard.type('24'); a.key('Enter'); q = list(a.st('beams').values())[0]; n = a.ev('i => __rg.studio.api.work(1).frame.of(i).length', q['id']); w = work_(a, q['id']); a.shot('FR03')
+    return len(j) == 1 and j[0]['role'] == 'joist' and j[0]['row']['s'] == 16 and q['row']['s'] == 24 and n == 11 and w['ends'] == ['wall', 'wall'], f'{j[0]["row"]} then {q["row"]}: {n} joists, {w}'
+
+@test('FR04', 'An end pulled past its support hangs out over it, and is pulled at its top there; pulled back it rests again')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 8); a.click(40, 8); i = list(a.st('beams'))[0]; a.drag((40, 8), (48, 8)); q = a.st('beams')[i]; w = work_(a, i); t = a.p.inner_text('.ctx') if a.p.is_visible('.ctx') else ''; a.shot('FR04'); top = a.ev('i => __rg.studio.api.work(1).of(i).W.Mmin', i); a.drag((48, 8), (40, 8)); r = a.st('beams')[i]
+    return abs((q.get('over') or [0, 0])[1] - 48) <= 3 and top < -1 and not (r.get('over') or [0, 0])[1] and r['b'].get('on') == 'e', f'past its support by {q.get("over")} in; {top / 12:.0f} lb-ft over the wall; then {r.get("over")} on {r["b"]}; card: {t[:160]!r}'
+
+@test('FR05', 'In 3D the arrow under a beam is pulled down: it gets deeper by real sizes, its top stays')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = list(a.st('beams'))[0]; d0 = a.st('beams')[i]['sec']['d']; in3(a); a.w(900)
+    f = '''() => { const v = __rg.studio.api.v3d, S = []; for (let y = 60; y < 620; y += 5) for (let x = 200; x < 1240; x += 5) if (v.onArrow(x, y, 4)) S.push([x, y]); return S.length ? S.reduce((a, b) => (b[1] > a[1] ? b : a)) : null }'''; p = a.ev(f); a.shot('FR05a'); a.p.mouse.move(*p); a.p.mouse.down(); a.p.mouse.move(p[0], p[1] + 14, steps=6); a.w(200); a.p.mouse.up(); a.w(400); q = a.st('beams')[i]; a.shot('FR05'); top = a.ev('i => __rg.studio.api.work(1).frame.of(i)[0].top', i); a.p.click('#sUndo'); a.w(300)
+    return q['sec']['d'] > d0 and top == 108 and a.st('beams')[i]['sec']['d'] == d0, f'arrow at {p}; depth {d0} to {q["sec"]["d"]}, its top at {top}; back to {a.st("beams")[i]["sec"]["d"]}'
+
+@test('FR06', 'A door in a wall that holds joists: a lintel is asked for and offered, none is added by itself; a tap puts it in, and it goes with its door')
+def _(a):
+    a.reset(); frame_(a, 'Joists'); a.drag((12, 0), (12, 32)); away(a, 4); a.tool('opening'); a.click(20, 0); d = list(a.st('doors'))[0]; f = faults_(a); n = a.n('beams'); away(a, 2); a.click(20, 0); s = a.p.locator('.ctx [data-sug]'); t = s.inner_text() if s.count() else ''; a.shot('FR06a'); s.click(); a.w(400); L = [b for b in a.st('beams').values() if b['role'] == 'lintel']; g = faults_(a); a.shot('FR06'); w = L and work_(a, L[0]['id']); a.key('Escape'); a.click(20, 0); on = a.ids(); a.ev('i => 0', 0)
+    if on != [d]: a.click(20, 0); on = a.ids()
+    a.key('Delete'); left = [b['role'] for b in a.st('beams').values()]
+    return n == 1 and any('lintel' in q for q in f) and 'lintel' in t and len(L) == 1 and L[0]['of'] == d and not any('no lintel' in q for q in g) and w['C'] and max(w['C'].values()) <= 1, f'said {f}; offered {t!r}; then {len(L)}, {w and w["C"]}, said {g}; picked {on}, left {left}'
+
+@test('FR07', 'What is round it: boards, or the outline of a drawn shape, add no strength; only for show holds nothing')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = list(a.st('beams'))[0]; c0 = work_(a, i)['C']; fpage(a, 'Outside'); R_ = lambda k: (a.p.locator('.tac-frame').get_by_role('radio', name=k, exact=True).click(), a.w(300)); R_('Wrapped'); w1 = a.st('beams')[i].get('out'); c1 = work_(a, i)['C']; a.shot('FR07'); R_('Drawn'); say = tray(a) if 'tray' in globals() else ''; R_('Bare'); w2 = a.st('beams')[i].get('out'); R_('Only for show'); z = a.st('beams')[i].get('bears'); idle = a.ev('i => __rg.studio.api.work(1).of(i).idle', i)
+    return w1 and w1['k'] == 'wrap' and c0 == c1 and not w2 and z is False and idle, f'{w1}; checks the same {c0 == c1}; drawn with nothing drawn says {say!r}; for show {z} {idle}'
+
+@test('FR08', 'A beam set low over a door, a stair and the middle of a room is pointed out')
+def _(a):
+    a.reset(ROOM + [{'t': 'addDoor', 'id': 'd', 'wall': 'n', 's': 17, 'width': 6, 'swing': 1, 'hinge': 0}]); frame_(a, 'Beam'); a.click(0, 3); a.click(40, 3); i = list(a.st('beams'))[0]; f0 = faults_(a); s = a.p.locator('.tac').get_by_role('slider', name='Under ceiling', exact=True); s.focus(); a.key('Enter'); a.p.keyboard.type('26"'); a.key('Enter'); a.w(300); q = a.st('beams')[i].get('drop'); f = faults_(a); a.shot('FR08')
+    a.reset(ROOM + [STAIR_AT('st', 10, 8)]); frame_(a, 'Beam'); a.click(0, 20); a.click(40, 20); s = a.p.locator('.tac').get_by_role('slider', name='Under ceiling', exact=True); s.focus(); a.key('Enter'); a.p.keyboard.type('26"'); a.key('Enter'); a.w(300); off = faults_(a); a.ev('() => { __rg.ui.lens.code = true; __rg.recompute(); }'); a.w(300); on = faults_(a); card = a.p.inner_text('.ctx') if a.p.is_visible('.ctx') else ''; a.shot('FR08b')
+    return q and not f0 and any('way of a door' in x for x in f) and not any('too low' in x for x in off) and any('stair' in x for x in on) and any('too low to walk under' in x for x in on), f'at the ceiling: {f0}; {q} in under it: {f}; over a stair {off}, with code on {on}; card {card[-160:]!r}'
+
+@test('FR09', 'Picked by a box, copied, mirrored and taken back, like everything else')
+def _(a):
+    two_beams(a); a.drag((-3, 13), (37, 19)); ids = a.ids(); a.key('Escape'); a.click(10, 16); a.p.keyboard.press('Control+d'); a.w(300); n = a.n('beams'); a.shot('FR09'); a.p.click('#sUndo'); a.w(200); m = a.n('beams')
+    return len(ids) >= 2 and n == 3 and m == 2, f'box {ids}; copy {n}, back {m}'
+
+@test('FR10', 'Every view draws it: dashed in the plan, in the section, square on, in 3D')
+def _(a):
+    two_beams(a); a.shot('FR10-plan'); in3(a); a.w(900); a.shot('FR10-3d'); a.key('1'); a.w(500); a.ev('() => (__rg.studio.go("elev", "s"), 0)'); a.w(1200); a.shot('FR10-elev'); a.key('Escape'); a.w(500); a.key('/'); a.p.keyboard.type('section'); a.w(200); a.key('Enter'); a.w(700); a.shot('FR10-section')
+    return True, 'looked at'
+
+@test('FR11', 'Find knows the parts, and B opens the tool')
+def _(a):
+    a.reset(); a.key('b'); v = a.p.is_visible('.tac-frame'); away(a, 3); a.p.keyboard.press('Control+k'); a.w(300); a.p.keyboard.type('lintel'); a.w(300); a.key('Enter'); a.w(300); k = a.ev('__rg.studio.api.frames.kind'); return v and k == 'lintel', f'{v} {k}'
+
+@test('FR12', 'Play: the load is turned up, the beam that is too shallow sags more and is the first to reach its limit; Stop leaves the drawing as it was')
+def _(a):
+    a.reset(); frame_(a, 'Column'); a.click(20, 16); frame_(a, 'Column'); a.click(30, 24); frame_(a, 'Beam'); a.click(0, 16); a.click(20, 16); frame_(a, 'Beam'); a.click(30, 24); a.click(40, 24); away(a, 3); b = [q for q in a.st('beams')]; pick_beam(a, 10, 16); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; a.knob('Depth', ['ArrowDown'] * 2); was = a.whole() + json.dumps(a.st('beams')); a.p.click('#frPlay'); a.w(300); y = lambda t: a.ev('([i, t]) => { const r = __rg.studio.api.work(t).of(i); return r.W.y(60) }', [b[0], t]); a.p.locator('.tac').get_by_role('slider', name='People and furniture', exact=True).focus(); a.key('Enter'); a.p.keyboard.type('4'); a.key('Enter'); a.w(500); say = tray(a); a.shot('FR12'); f = a.ev('__rg.studio.api.firstOut()'); a.p.click('#frPlay'); a.w(300)
+    return f and f['id'] == b[0] and 'reaches its limit first' in say and y(4) > 2 * y(1) and was == a.whole() + json.dumps(a.st('beams')), f'{f}; sag {y(1):.2f} in, at 4 times {y(4):.2f}; {say!r}'
+
+@test('FR13', 'IFC: a wide flange, a channel, a tube, an angle, concrete, a wrapped beam and a lintel go in as IfcBeam with their real sections, a column as IfcColumn; measured again by IfcOpenShell (no Stroom code)')
+def _(a):
+    a.reset(); a.ev('''() => { const B = (id, y, sec, more = {}) => ({ t: 'addMember', kind: 'beam', id, el: { role: 'beam', a: { at: [0, y], on: 'w' }, b: { at: [40, y], on: 'e' }, sec, ...more } }); __rg.commit({ t: 'batch', ops: [
+      B('b1', 4, { mat: 'steel', grade: 'A992', name: 'W18X50' }), B('b2', 8, { mat: 'steel', grade: 'A36', name: 'C10X20' }), B('b3', 12, { mat: 'steel', grade: 'A500C', name: 'HSS8X4X1/4' }), B('b4', 16, { mat: 'steel', grade: 'A36', name: 'L4X4X1/4' }),
+      B('b5', 20, { mat: 'concrete', grade: 'C4', b: 12, d: 20, bars: { bot: [3, 8], top: [2, 6], tie: [3, 8], cover: 1.5 } }), B('b6', 24, { mat: 'glulam', grade: 'GL24', b: 5.125, d: 18 }, { out: { k: 'wrap', t: 0.75, mat: 'wood' } }), B('b7', 28, { mat: 'lvl', grade: 'LVL20', b: 1.75, d: 14, n: 2 }, { over: [0, 30] }),
+      { t: 'addMember', kind: 'column', id: 'c1', el: { at: [20, 20], sec: { mat: 'timber', grade: 'TDF1', b: 5.5, d: 5.5 } } }, { t: 'addDoor', id: 'd', wall: 'n', s: 10, width: 6, hinge: 0, swing: 1 }, { t: 'addMember', kind: 'beam', id: 'l1', el: { role: 'lintel', of: 'd', sec: { mat: 'built', grade: 'DF2', b: 1.5, d: 7.25, n: 2 }, seat: 3 } }] }); }'''); a.w(400)
+    a.key('Escape'); a.p.click('#sMore'); a.w(300); a.p.locator('#mIfc').click(); a.w(1000); a.shot('FR13'); say = a.p.locator('#ifcDlg').inner_text()
+    with a.p.expect_download(timeout=30000) as d: a.p.click('#ifcGo')
+    f = SHOTS / 'FR13.ifc'; d.value.save_as(f); code = '''
+import sys, json, logging, ifcopenshell, ifcopenshell.geom as G, ifcopenshell.util.element as U, ifcopenshell.validate as V, numpy as np
+f = ifcopenshell.open(sys.argv[1]); s = G.settings(); s.set('use-world-coords', True); bad = []
+class L(logging.Handler):
+    def emit(self, r): bad.append(str(r.msg)[:200])
+lg = logging.getLogger('v'); lg.addHandler(L()); lg.setLevel(logging.ERROR); lg.propagate = False; V.validate(f, lg); out = {}
+for e in f.by_type('IfcBeam') + f.by_type('IfcColumn') + f.by_type('IfcCovering'):
+    g = G.create_shape(s, e).geometry; v = np.array(g.verts).reshape(-1, 3) * 39.3700787; t = np.array(g.faces).reshape(-1, 3); a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; m = U.get_material(e); P = U.get_psets(e)
+    out[e.Tag or e.Name] = [e.is_a(), e.PredefinedType, abs(float(np.einsum('ij,ij->i', a, np.cross(b, c)).sum() / 6)), [round(float(x), 2) for x in [*v.min(0), *v.max(0)]], m.is_a() if m else None, {k: q.get('LoadBearing') for k, q in P.items() if k.endswith('Common')}]
+print(json.dumps([bad, out]))'''
+    import importlib.util; py = sys.executable if importlib.util.find_spec('ifcopenshell') else str(Path.home() / '.venvs/stroom-ifc/bin/python'); r = subprocess.run([py, '-c', code, str(f)], capture_output=True, text=True); bad, o = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else ([r.stderr[-300:]], {})
+    # how much of each there is, by the drawing's own solids
+    V = a.ev('''async () => { const F = await import('/src/framing.js'), Q = await import('/src/solids.js'), O = {}; for (const b of F.framingOf(__rg.state).bodies) O[b.id + (b.part === 'out' ? ':casing' : '')] = Q.quantities(b.mesh).volume; return O }'''); off = {k: round(o[k][2] / v - 1, 3) if k in o else 'missing' for k, v in V.items()}
+    return not bad and len(o) == len(V) == 10 and all(isinstance(q, float) and abs(q) < .02 for q in off.values()) and all(o[k][0] == 'IfcBeam' and o[k][4] == 'IfcMaterialProfileSetUsage' and o[k][5] for k in o if k[0] in 'bl' and ':' not in k) and o['c1'][0] == 'IfcColumn' and o['l1'][1] == 'LINTEL', f'faults {bad[:2]}; volumes off by {off}; lintel {o.get("l1")}; dialog: {" ".join(say.split())[:300]}'
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
@@ -1589,7 +1685,7 @@ def main():
         except Exception: time.sleep(.3)
     try:
         with sync_playwright() as pw:
-            b = pw.chromium.launch(channel='chrome', args=['--use-angle=metal', *(['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1, EXCLUDE localhost'] if os.environ.get('OFFLINE') else [])]); a = App(b.new_context(accept_downloads=True), url)
+            b = launch(pw, *(['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1, EXCLUDE localhost'] if os.environ.get('OFFLINE') else [])); a = App(b.new_context(accept_downloads=True), url)
             for i, (title, f) in TESTS.items():
                 if want and i not in want: continue
                 a.errors.clear(); n += 1

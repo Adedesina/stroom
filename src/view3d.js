@@ -12,6 +12,7 @@ import { furnArt } from './render.js';
 import { liftPiece } from './lift3d.js';
 import { builtSoon, edgesOf, fillOf, fittings } from './built.js';
 import { shapesOf as solidsOf, cutLevel, piecesOf, slabParts, slabMesh, solidOf, boxOf, seams } from './carve.js';
+import { framed as members, sagged } from './framing.js';
 import { faceOf } from './solids.js';
 import { hitMesh } from './ray.js';
 import { clipMesh, normals } from './loft.js';
@@ -263,7 +264,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       m.customProgramCacheKey = () => 'toned';
       return m;
     };
-    const wallM = toned(L.surfLit, L.surfShade), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
+    const wallM = toned(L.surfLit, L.surfShade), overM = mk(0xc4553f), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
     selM.polygonOffsetFactor = selM.polygonOffsetUnits = 0.4;      // a picked wall is drawn over the solid it is part of: just in front of it, and behind the lines
     // the lifted pieces (lift3d.js): cushions and crowns are soft and see-through, the bold stroke is ink
     const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }) };
@@ -341,6 +342,12 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       }
       // where separate ones stand in each other. A little at a time: the rest comes in the next picture
       if (!cutHere && Q.drawn.length > 1) { const t0 = performance.now(), w = seams(Q.drawn, () => performance.now() - t0 < 12); for (const [a, b] of w.lines) wallCls.crease.push(a[0] / 12, a[2] / 12 + y, a[1] / 12, b[0] / 12, b[2] / 12 + y, b[1] / 12); if (!w.all) setTimeout(again, 120); }
+      // columns and beams (framing.js). While Play is on (st.play) the beams are drawn as they sag
+      for (const b of st.play ? sagged(st, st.play) : members(st)) {
+        const { m, caps } = cutHere ? at4(b.mesh) : { m: b.mesh, caps: [] }, on = active && isSel(b.id), B = boxOf(b.mesh); if (!m.t.length) continue; topFt = Math.max(topFt, y + B.hi[2] / 12); reached.x0 = Math.min(reached.x0, B.lo[0] / 12); reached.x1 = Math.max(reached.x1, B.hi[0] / 12); reached.z0 = Math.min(reached.z0, B.lo[1] / 12); reached.z1 = Math.max(reached.z1, B.hi[1] / 12);
+        const mesh = new THREE.Mesh(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], st.play?.red?.(b.id) ? overM : on ? selM : stairM(b.mat)); mesh.castShadow = mesh.receiveShadow = true; mesh.userData.member = b.id; gWall.add(mesh); const inWall = b.el.role === 'lintel' && !b.el.hide && st.walls[(st.doors[b.el.of] || st.wins?.[b.el.of])?.wall]; if (!inWall || inWall.hide || cutHere) turned.push({ y, cutHere, m, cls: true, soft: true }); if (caps.length) caps4(caps, y);      // a lintel lies inside its wall: its lines would show through the thin cover
+        targets.push({ kind: 'member', id: b.id, y, lvl, mesh: m });
+      }
       if (active) for (const c of Q.cuts) if (isSel(c.id) && !st.shapes[c.id].hide) { const mesh = new THREE.Mesh(keepMade(c.mesh, `solid${y}`, () => lifted([builtGeometry(c.mesh)], y))[0], new THREE.MeshBasicMaterial({ color: L.lines.crease, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide })); mesh.userData.shape = c.id; gWall.add(mesh); turned.push({ y, m: c.mesh, cls: true, soft: true }); }
     };
     // a slab: the derived outline, extruded, with its outline drawn as silhouette

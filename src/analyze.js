@@ -13,6 +13,8 @@ import { overhangAt } from './levels.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
+import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, nameOf, checkSay, pct, CHECK } from './structure.js';
+import { footOfMember } from './framing.js';
 import { shapeFoot } from './shapes.js';
 
 // ---------- doors ----------
@@ -813,6 +815,7 @@ export function analyze(s, opts = {}) {
   }
   // a shape that cannot be made, or that nothing is left of (carve.js)
   for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
+  if (hasFrame(s) || needLintel(s).length) frameChecks(s, { add, doors, stairs: ownSt, cellAt, roomOf, rooms, opts });
   labelRooms(rooms, roomOf, occ, F);
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
@@ -836,6 +839,18 @@ export function analyze(s, opts = {}) {
   };
 }
 
+// Columns and beams (structure.js). What contradicts itself (an end in the air, a beam through a door) is geometry and always said; what they carry beside what they can take, and how low one
+// may hang, is code: only when asked for. A missing lintel is a remark
+function frameChecks(s, { add, doors, stairs, cellAt, roomOf, rooms, opts }) {
+  for (const [i, w] of standing(s, opts.frameBelow || null).entries()) add({ key: `held:${w.id}:${w.code}:${i}`, level: w.hard ? 'hard' : 'soft', rule: w.code === 'clash' ? 'beamClash' : 'held', msg: w.say, at: w.at, member: w.id });
+  for (const n of needLintel(s)) add({ key: `lintel:${n.o}`, level: 'soft', rule: 'lintel', msg: `${n.door ? 'A door' : 'A window'} stands in a wall that ${n.why}, with no lintel over it`, at: n.at, opening: n.o });
+  const f = membersOf(s), mid = (l) => { const x = (l.x0 + l.x1) / 12; return { x: l.A[0] + l.t[0] * x, y: l.A[1] + l.t[1] * x }; }, low = new Set();
+  for (const l of f.lines) { if (l.el.role === 'lintel') continue; const R = [footOfMember(s, l.id)[l.i]], once = (k, c) => { if (!low.has(l.id + k)) { low.add(l.id + k); add({ key: `beam:${l.id}:${k}`, member: l.id, ...c }); } }, N = nameOf(s, l.id);
+    for (const g of doors) { const P = g.arc && g.hingeP ? [g.hingeP, ...g.arc] : g.swingPoly, head = g.head || RULES.doorTall.value; if (P?.length > 2 && l.bot < head && l.top > 0 && overlapDepth(R, P) > RULES.doorGraze.value / CELL_IN) once(`door${g.id}`, { level: 'hard', rule: 'beamClash', msg: `${N} is in the way of a door: it hangs ${Math.round(l.bot)} in above the floor, and the door is ${Math.round(head)} in high`, at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] } }); }
+    for (const pl of stairs) if (!pl.lift) { let least = Infinity, at = null; for (const q of [...pl.steps, ...pl.landings]) if (overlapDepth(R, q.poly) > 0.05 && l.top > q.top) { const h = l.bot - q.top; if (h < least) { least = h; at = q.poly; } } if (least < RULES.stairHead.value) once(`stair${pl.id}`, { level: 'hard', rule: least <= 0 ? 'beamClash' : 'stairHead', msg: least <= 0 ? `${N} runs through the stair` : `${N} is too low over the stair: ${Math.floor(least)} in clear`, at: { x: at[0][0], y: at[0][1] } }); }
+    if (l.bot < RULES.beamHead.value && l.top > 1) { const n = 12; for (let i = 0; i <= n; i++) { const x = (l.x0 + ((l.x1 - l.x0) * i) / n) / 6, p = [l.A[0] + l.t[0] * x, l.A[1] + l.t[1] * x], c = cellAt(p[0], p[1]), r = c >= 0 ? roomOf[c] : -1; if (r >= 0 && !rooms[r].out) { once('head', { level: 'hard', rule: 'beamHead', msg: `${N} is too low to walk under: ${Math.floor(l.bot)} in above the floor`, at: { x: p[0], y: p[1] } }); break; } } } }
+  if (opts.code) for (const r of workOut(s, { above: opts.frameAbove || null }).all) { const P = r.line ? mid(r.line) : r.at ? { x: r.at[0], y: r.at[1] } : null, N = nameOf(s, r.id); if (r.say) { if (!standing(s).some((w) => w.id === r.id)) add({ key: `span:${r.id}`, level: 'soft', rule: 'spanAll', msg: `${N} was not worked out: ${r.say}`, at: P, member: r.id }); continue; } for (const c of r.checks) if (c.use > 1) add({ key: `span:${r.id}:${c.k}`, level: 'hard', rule: 'spanAll', msg: `${N}: ${CHECK[c.k].toLowerCase()} at ${pct(c.use)} of its limit (${checkSay(s, c)}). An engineer has to check it`, at: P, member: r.id }); }
+}
 function centre(rm, F) {
   return { x: (rm.minI + rm.maxI + 1) / 2 + F.ox, y: (rm.minJ + rm.maxJ + 1) / 2 + F.oy };
 }

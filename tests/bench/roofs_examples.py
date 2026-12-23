@@ -56,7 +56,7 @@ def main():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close(); srv = subprocess.Popen([sys.executable, str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.2)
     try:
         with sync_playwright() as pw:
-            b = pw.chromium.launch(channel='chrome', args=['--use-angle=metal'])
+            b = R.launch(pw)
             for k in sys.argv[1:] or MADE: name, f = MADE[k]; a = R.App(b.new_context(accept_downloads=True), f'http://127.0.0.1:{port}/'); f(a, R.HOUSES[k]); finish(a, k, name); a.ctx.close()
             b.close()
     finally: srv.terminate()

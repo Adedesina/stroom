@@ -17,6 +17,7 @@ import { wallPrisms } from './prisms.js';
 import { mapped } from './form.js';
 import { frame } from './openings.js';
 import { outline, facets } from './profile.js';
+import { framingOf } from './framing.js';
 
 export const PLAN_CUT = 48;      // inches above the floor: where a plan is cut
 const NONE = { bodies: [], cuts: [], wrong: [], drawn: [] }, uids = new WeakMap(); let last = 0; const uid = (o) => { if (!uids.has(o)) uids.set(o, ++last); return uids.get(o); };
@@ -125,13 +126,14 @@ export function roomOver(K, g, o) {
 // piece(mesh, wall id): one piece of a wall, fitted and cut, hits(wall id), changed(wall id): it is not the plain wall, heads(wall id): what a roof adds to it }. A cut made for some walls
 // is that cut less every other wall that stands in it, as an opening is (built.js): the walls are one solid, and the one behind keeps its own part
 const limited = new Map();
+// a beam that ends in a wall sits in a pocket of its own shape, cut in that wall alone (framing.js)
 export function cutLevel(state, geo, clearIn = null, { all = false } = {}) {
-  const { cuts } = shapesOf(state), roofs = roofsOn(state); if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${all && roofs.some((r) => r.hide)}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
+  const { pockets } = framingOf(state), { cuts: own } = shapesOf(state), cuts = pockets.length ? [...own, ...pockets] : own, roofs = roofsOn(state); if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${all && roofs.some((r) => r.hide)}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
     const W = [...geo.walls.values()], height = (g) => (g.w?.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h), fit = fitOf(state, geo, height, all), top = (g) => fit?.top(g.id) ?? height(g), C = [], hit = new Map();
     for (const c of cuts) {
       const B = box(c.mesh), at = W.filter((g) => (!c.only || c.only.includes(g.id)) && B.lo[2] < top(g) && B.hi[2] > 0 && near(ringBox(whole(g)), B)); if (!at.length) continue; for (const g of at) hit.set(g.id, [...(hit.get(g.id) || []), c.id]);
       let mesh = c.mesh; if (c.only) { const other = W.filter((g) => !c.only.includes(g.id) && near(ringBox(whole(g)), B)).flatMap(whole); if (other.length) { const k = `${uid(c.mesh)}|${JSON.stringify(other)}`; mesh = limited.get(k); if (!mesh) { const no = raised(union(other), -2, Math.max(2, B.hi[2]) + 2).filter((q) => !q.say), r = no.length ? minus(c.mesh, no) : c.mesh; mesh = r.say ? c.mesh : r === c.mesh ? r : { v: r.v, t: r.t, faces: Object.fromEntries([...new Set(r.t.map((t) => t.s))].map((s) => [s, r.from?.[s]?.[0] === 0 ? { ...c.mesh.faces?.[r.from[s][1]] } : {}])) }; if (limited.size > 60) limited.delete(limited.keys().next().value); limited.set(k, mesh); } } }
-      C.push({ id: c.id, mesh, only: c.only });
+      C.push({ id: c.id, mesh, only: c.only, ...(c.frame ? { frame: true } : {}) });
     }
     if (!C.length && !fit) return null; const mine = (id) => C.filter((c) => !c.only || c.only.includes(id)), piece = (m, id) => { const q = fit ? fit.piece(m, id) : m; return hit.has(id) && q.t.length ? carved(q, mine(id)) : q; };
     return { cuts: C, fit, hits: (id) => hit.get(id) || [], changed: (id) => hit.has(id) || !!fit?.own(id), heads: (id) => (fit?.heads.get(id) || []).map((m) => piece(m, id)).filter((m) => m.t.length), wall: (m, ids) => carved(m, ids && [...ids].every((i) => !geo.walls.has(i)) ? C.filter((c) => !c.only) : C), piece };
@@ -157,7 +159,7 @@ export const slabMesh = (rings, z0, z1, smooth) => by(rings, `slab${z0},${z1}`, 
 
 // The holes the cuts make in one straight wall, seen square on: [{ id, rings: [[along the wall in cells from its start, inches up]...] }], at the middle of its thickness
 export function cutsOnWall(K, g, F) {
-  if (!K || F.arc || F.spline) return []; const P = F.at(0), on = K.hits(g.id); return on.length ? by(g, `on${K.cuts.map((c) => uid(c.mesh))}`, () => K.cuts.filter((c) => on.includes(c.id)).map((c) => { const m = mapped(c.mesh, ([x, y, z]) => { const a = x / CELL_IN - P.p[0], b = y / CELL_IN - P.p[1]; return [(a * P.t[0] + b * P.t[1]) * CELL_IN, z, (a * P.n[0] + b * P.n[1]) * CELL_IN]; }); return { id: c.id, rings: sliceAt(m, 0).map((r) => r.map(([s, z]) => [s, z * CELL_IN])) }; }).filter((q) => q.rings.length)) : [];
+  if (!K || F.arc || F.spline) return []; const P = F.at(0), on = K.hits(g.id); return on.length ? by(g, `on${K.cuts.map((c) => uid(c.mesh))}`, () => K.cuts.filter((c) => !c.frame && on.includes(c.id)).map((c) => { const m = mapped(c.mesh, ([x, y, z]) => { const a = x / CELL_IN - P.p[0], b = y / CELL_IN - P.p[1]; return [(a * P.t[0] + b * P.t[1]) * CELL_IN, z, (a * P.n[0] + b * P.n[1]) * CELL_IN]; }); return { id: c.id, rings: sliceAt(m, 0).map((r) => r.map(([s, z]) => [s, z * CELL_IN])) }; }).filter((q) => q.rings.length)) : [];
 }
 // What a roof adds to a straight wall and what it takes off it, seen square on: { up, off }, the same kind of rings. side: from which side one looks, 1 the way its normal points. It is what
 // that face of the wall shows from a to b (cells along it): round an outside corner that is the end of the next wall
@@ -171,8 +173,8 @@ export function roofOnWall(K, geo, g, F, side = 1, [a, b] = [0, F.L]) {
 }
 // all of it for one level, for the drawings made from built.js (partsOf). null where there is nothing to add or take away
 export function carving(state, geo, clearIn = null) {
-  const q = shapesOf(state), K = geo ? cutLevel(state, geo, clearIn) : null; if (!q.drawn.length && !q.cuts.length && !K) return null; const smooth = geo ? smoothOf([...geo.walls.values()]) : undefined;
-  return { bodies: q.drawn, fit: K?.fit || null, wall: (m, ids) => (K ? K.wall(m, ids) : m), piece: (m, id) => (K ? K.piece(m, id) : m), slab: (rings, z0, z1, what) => slabParts(state, rings, z0, z1, what, smooth) };
+  const q = shapesOf(state), beams = framingOf(state).bodies.filter((b) => !b.hide), K = geo ? cutLevel(state, geo, clearIn) : null; if (!q.drawn.length && !q.cuts.length && !beams.length && !K) return null; const smooth = geo ? smoothOf([...geo.walls.values()]) : undefined;
+  return { bodies: beams.length ? [...q.drawn, ...beams] : q.drawn, fit: K?.fit || null, wall: (m, ids) => (K ? K.wall(m, ids) : m), piece: (m, id) => (K ? K.piece(m, id) : m), slab: (rings, z0, z1, what) => slabParts(state, rings, z0, z1, what, smooth) };
 }
 
 // ---------- what a plan needs of a solid ----------

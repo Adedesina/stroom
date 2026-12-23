@@ -78,6 +78,20 @@ export const RULES = {
   stairWinderWalk: r({ value: 10, text: 'A tread that turns at least 10 in deep measured 12 in in from its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
   stairRailH:   r({ value: 34, max: 38, text: 'Handrail 34 to 38 in above the nosings', source: 'IRC 2021 R311.7.8.1' }),
   guardGap:     r({ value: 4, text: 'A guard on an open side has no opening a 4 in sphere passes through', source: 'IRC 2021 R312.1.3' }),
+  // Columns and beams (2026-12-23, docs/geometry/STRUCTURE.md). The strength of what they are made of is in src/sections.js, each value with its source
+  loadFloor:    r({ value: 40, text: 'People and furniture on a floor: 40 lb on each square foot', source: 'IRC 2021 Table R301.5' }),
+  loadSleep:    r({ value: 30, text: 'The same in a bedroom: 30 lb', source: 'IRC 2021 Table R301.5' }),
+  loadDeck:     r({ value: 60, text: 'A balcony or deck: 60 lb', source: 'ASCE 7-16 Table 4.3-1: one and a half times the floor it serves' }),
+  loadRoof:     r({ value: 20, text: 'People working on a roof: 20 lb. Snow is not in it', source: 'IRC 2021 Table R301.6' }),
+  loadDead:     r({ value: 10, text: 'The floor or roof itself: 10 lb on each square foot', source: 'IRC 2021 joist tables R502.3.1; a concrete floor weighs far more' }),
+  sagLive:      r({ value: 360, text: 'Under people and furniture a beam sags at most a 360th of its length', source: 'IRC 2021 Table R301.7' }),
+  sagAll:       r({ value: 240, text: 'Under all of its load a beam sags at most a 240th of its length', source: 'IBC 2021 Table 1604.3' }),
+  beamHead:     r({ value: 80, text: 'At least 6 ft 8 in clear under a beam where one walks', source: 'IBC 2021 1003.3; houses IRC R305.1' }),
+  lintelSeat:   r({ value: 1.5, text: 'A lintel rests at least 1½ in on the wall at each side', source: 'IRC 2021 R502.6' }),
+  spanAll:      { text: 'What a column or beam is asked to carry beside what it can take. An engineer has to check it', source: 'NDS 2018, AISC 360-16 (ASD), ACI 318-19; matched to published examples in tests-structure.html', status: RECALLED },
+  held:         { text: 'Something holds each end of a beam, and a column stands on something', source: 'Physical', status: 'physical' },
+  beamClash:    { text: 'A beam does not run through a door, a stair or another beam', source: 'Physical', status: 'physical' },
+  lintel:       { text: 'An opening in a wall that holds weight needs a lintel', source: 'Structural judgement; IRC 2021 R602.7', status: 'design rule' },
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 
@@ -86,8 +100,8 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape'];
-const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash'];
+const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'lintel'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 
 export const CELL_IN = 6;          // one grid cell = 6 inches

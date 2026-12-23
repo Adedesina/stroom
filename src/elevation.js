@@ -18,6 +18,7 @@ import { isSolid, EXTRA } from './form.js';
 import { builtLevel, project } from './built.js';
 import { cutLevel, cutsOnWall, roofOnWall, roomOver } from './carve.js';
 import { fmtIn, parseLength } from './units.js';
+import { frameOf, holds } from './structure.js';
 
 const MIN = 6, DOOR_IN = 80, r6 = (v) => Math.round(v * 1e6) / 1e6, M = (inches) => (inches * 0.0254).toFixed(2) + ' m', both = (i) => `${fmtIn(i)} · ${M(i)}`;
 // as high as it is really built: a wall typed taller than its level stops under the slab above, in 3D and in IFC too
@@ -158,6 +159,8 @@ export function openElevation(app, wallId, sel = null) {
     g.strokeStyle = '#111211'; g.lineWidth = 2; line(Math.min(x0 - 40, 12), Z(0), Math.max(x1 + 40, V.w - 12), Z(0));
     // walls that meet this one half way: dashed
     g.lineWidth = 1; g.setLineDash([4, 4]); g.strokeStyle = '#8a8b86'; for (const q of T) for (const u of q.slice(0, 2)) line(X(u), Z(0), X(u), Z(H));
+    // inside this wall and not seen: the lintels over its openings, and the end of each beam that rests in it
+    { const f = frameOf(s), F = frame(w); g.strokeStyle = '#55564f'; g.fillStyle = '#55564f'; for (const l of f.lines) { const box = (u, half, up, down) => g.strokeRect(Math.min(X(u - half), X(u + half)), Z(up), Math.abs(X(u + half) - X(u - half)), Z(down) - Z(up)); if (l.el.role === 'lintel') { if (l.host?.w.id === wallId) { const m = (l.x0 + l.x1) / 2 / CELL_IN; box(F.along([l.A[0] + l.t[0] * m, l.A[1] + l.t[1] * m]), (l.x1 - l.x0) / 2 / CELL_IN, l.top, l.bot); } } else if (holds(l.el)) for (const p of l.props) if (p.k === 'wall' && p.id === wallId) { const x = p.x / CELL_IN; box(F.along([l.A[0] + l.t[0] * x, l.A[1] + l.t[1] * x]), l.w / 2 / CELL_IN, l.top, l.bot); } } }
     g.setLineDash([]);
     text(both((L + rc[0] + rc[1]) * CELL_IN), (x0 + x1) / 2, Z(0) + 38, { c: '#6b6c67' }); line(x0, Z(0) + 30, x1, Z(0) + 30); for (const x of [x0, x1]) line(x, Z(0) + 26, x, Z(0) + 34);
     if (!floors()) text(both(H), x0 - 8 > 70 ? x0 - 42 : 44, Z(H) - 12, { c: '#6b6c67' });
