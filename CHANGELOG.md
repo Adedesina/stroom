@@ -3,8 +3,18 @@
 ## Not released yet · two student houses near Ohio State
 - Two benchmarks on real lots in Columbus, Ohio that the county lists as vacant: a blue house and a cream house. Each has three floors, four bedrooms and gable roofs that cross. They have study rooms, a shared kitchen and living floor, laundry, bikes and parking off the alley.
 - Everything is made from Stroom's own walls, openings, roofs, siding, stairs and furniture, written by a script. The saved drawings, the lots, the pictures and a page are in `docs/houses/student-houses`.
-- The drawing checks find no clashes on any of the six floors. They make one remark on each second floor: its walls stand past the floor below.
-- The designs are made up. The lot lines are from the county tax map, not a survey, and zoning, building code and structure have not been checked. Closets and proper kitchen cabinets are still to come.
+- The drawing checks find no clashes on any of the six floors. They make one remark on each second floor: its walls stand past the floor below. One bed in the blue house gets low sun around waking time in June.
+- The kitchens, pantries and closets are drawn with the new closet and cabinet runs. Both kitchens, both pantries and three bedroom closets turn a corner in one piece.
+- The designs are made up. The lot lines are from the county tax map, not a survey, and zoning, building code and structure have not been checked.
+
+## Not released yet · closets and cabinets you draw
+- Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press J), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
+- It is one object. The rail, the shelf and the worktop run round a corner without a break, and the doors are shared out again whenever it changes. Drag either end along the wall and it carries on round the next corner, or type the length of a side.
+- It can stand on open floor too, like a kitchen island, and at any angle. Tab puts it on the other side of its line.
+- Sliding doors, hinged doors, drawers or no doors. An open closet shows its rail and the clothes on it. A counter can have a sink, a cooktop, or a gap for a fridge or a range.
+- The checks know about it: a run that is too short to turn its corner, that stands across a door, or that something else stands in, is flagged. Nothing is moved or corrected for you.
+- The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
+- Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
 
 ## Not released yet · pitched roofs, siding and paint (first version)
 - Gable, hip and single-slope roofs are real parts of the drawing. Open the levels menu and choose "Put a pitched roof on this level", or type "gable" in the search. Pitch, eave height, overhangs, thickness and the way the ridge runs can all be changed.

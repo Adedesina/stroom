@@ -5,7 +5,7 @@ import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { boxOf, isAxis, wallOutline, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
@@ -13,6 +13,7 @@ import { shadowsOf, shadedBy } from './shade.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { liftDoor, holds } from './lifts.js';
+import { solve as solveCase, KINDS as CASES, before, nameOf } from './casework.js';
 
 // ---------- doors ----------
 export function entryDoor(s) {
@@ -123,6 +124,7 @@ export function frameOf(s) {
   const at = (x, y, r = 0) => { x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); };
   for (const w of Object.values(s.walls)) { const r = wallT(w) / 2 + 1; for (const p of centerline(w)) at(p[0], p[1], r); }
   for (const f of Object.values(s.furn)) { const R = place(f).fp; at(R.x, R.y); at(R.x + R.w, R.y + R.h); }
+  for (const c of Object.values(s.cases || {})) for (const p of c.pts) at(p[0], p[1], c.d / CELL_IN);
   if (x0 === Infinity) { x0 = -32; y0 = -26; x1 = 32; y1 = 26; }
   const ox = Math.floor(x0) - MARGIN, oy = Math.floor(y0) - MARGIN;
   return { ox, oy, W: Math.ceil(x1) + MARGIN - ox, H: Math.ceil(y1) + MARGIN - oy };
@@ -305,6 +307,32 @@ export function analyze(s, opts = {}) {
     if (on) add({ key: `fp:${p.f.id}:stair`, level: 'hard', rule: 'overlap', msg: `${p.def.name} stands ${lifts.length && !(ownSt.length + inSt.length - lifts.length) ? 'in the lift shaft' : inSt.length && !ownSt.length ? 'over the stairwell' : 'on the stair'}`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
   });
 
+  // ---- closets and cabinets drawn as one run (casework.js) ----
+  // A run is taken out of the floor a body walks on, unless it hangs above head height. What it touches is measured on its true outline
+  const cases = Object.values(s.cases || {}).map((c) => ({ c, id: c.id, Q: solveCase(c), k: CASES[c.kind] || CASES.closet }));
+  const thing = (o) => furn[o] || cases[o - furn.length], cellsOf = (ring, on) => { const [x0, y0, x1, y1] = boxOf(ring); for (let j = Math.max(0, Math.floor(y0) - oy); j < Math.min(H, Math.ceil(y1) - oy); j++) for (let i = Math.max(0, Math.floor(x0) - ox); i < Math.min(W, Math.ceil(x1) - ox); i++) if (inPoly([i + ox + 0.5, j + oy + 0.5], ring)) on(j * W + i); };
+  if (cases.length) {
+    const wallRings = [...(open ? [] : shellWalls(s.shell)), ...walls].flatMap((w) => wallOutline(centerline(w), wallT(w)));
+    cases.forEach((p, k) => {
+      const { c, Q } = p, name = nameOf(c), top = (c.z || 0) + c.h, hob = c.fit?.some((f) => f.k === 'hob'), low = name.toLowerCase(), say = (key, level, rule, msg, at = p, more = {}) => add({ key: `case:${c.id}:${key}`, level, rule, msg, at: { x: at.cx, y: at.cy }, case: c.id, ...more });
+      p.def = { name, h: top, tag: hob ? 'kitchen' : p.k.tag, wet: !!c.fit?.some((f) => f.k === 'sink') }; let far = 0; for (let i = 1; i < Q.n; i++) if (Q.L[i] > Q.L[far]) far = i;
+      const mid = Q.n ? Q.at(far, Q.L[far] / 2, Q.D / 2) : c.pts[0] || [0, 0]; p.cx = mid[0]; p.cy = mid[1]; const B = Q.outline.length ? boxOf(Q.outline) : [mid[0], mid[1], mid[0], mid[1]]; p.fp = { x: Math.floor(B[0]), y: Math.floor(B[1]), w: Math.ceil(B[2]) - Math.floor(B[0]), h: Math.ceil(B[3]) - Math.floor(B[1]) };
+      if (Q.say) { say('shape', 'hard', 'caseShape', `${name}: ${Q.say[0].toLowerCase()}${Q.say.slice(1)}`); p.cells = []; if (!Q.n) return; }
+      const cells = (p.cells = []); if (!Q.say) for (const [p0, p1] of Q.spans) cellsOf(Q.band(-0.3, Q.D - 0.05, p0, p1), (i) => cells.push(i)); const hits = (R, deep) => Q.built.some((b) => overlapDepth(R, b) > deep); const ci = Math.floor(mid[0]) - ox, cj = Math.floor(mid[1]) - oy; p.room = ci >= 0 && cj >= 0 && ci < W && cj < H ? rooms[roomOf[cj * W + ci]] : undefined;
+      if (p.room) { (p.room.cases ||= []).push(p); const inside = cells.filter((i) => roomOf[i] === p.room.id).length; p.share = inside / Math.max(1, p.room.cells.length); p.niche = p.share > 0.6; }
+      if (cells.some((i) => stairCell[i])) say('stair', 'hard', 'overlap', `${name} stands on the stair or over its opening`);
+      if (hits(wallRings, 0.2)) say('wall', 'hard', 'overlap', `${name} cuts through a wall`);
+      const Z = [c.z || 0, top]; for (const f of furn) { if (f.flat || f.f.hide || f.def.h <= Z[0] + 0.5 || Q.say) continue; const R = f.draw; if (hits([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0.2)) say(f.f.id, 'hard', 'overlap', `${f.def.name} stands in the ${low}`, f, { furn: f.f.id }); }
+      for (const o of cases.slice(0, k)) if (!Q.say && !o.Q.say && o.def.h > Z[0] + 0.1 && Z[1] > (o.c.z || 0) + 0.1 && hits(o.Q.built, 0.15)) say(o.id, 'hard', 'overlap', `${name} overlaps ${o.def.name === name ? 'another one' : `the ${o.def.name.toLowerCase()}`}`);
+      for (const f of Q.fits) if (!f.ok) say(`fit${f.idx}`, 'hard', 'caseShape', `${{ sink: 'A sink', hob: 'A cooktop', gap: 'A gap for an appliance' }[f.k]} does not fit where it is on the ${low}`, p, { fit: f.idx });
+      // across a door or an open doorway, in the way of a door leaf, in front of a window
+      const facing = (g, deep) => { const a = g.P[0], b = g.P[g.P.length - 1], n = g.n || [-(b[1] - a[1]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1), (b[0] - a[0]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)], t = g.t / 2; return [1, -1].map((k) => [[a[0] + n[0] * t * k, a[1] + n[1] * t * k], [b[0] + n[0] * t * k, b[1] + n[1] * t * k], [b[0] + n[0] * (t + deep) * k, b[1] + n[1] * (t + deep) * k], [a[0] + n[0] * (t + deep) * k, a[1] + n[1] * (t + deep) * k]]); };
+      if (!Q.say) for (const g of [...doors, ...ways]) { if (!g.valid || !g.P || g.t == null || Z[0] >= (g.head || RULES.doorTall.value)) continue; const at = { cx: g.P[0][0] / 2 + g.P[g.P.length - 1][0] / 2, cy: g.P[0][1] / 2 + g.P[g.P.length - 1][1] / 2 }; if (!p.niche && facing(g, 1).some((q) => hits([q], 0.35))) say(`way:${g.id}`, 'hard', 'caseDoorway', `${name} stands across ${g.kind === 'window' || g.fill === 'none' ? 'an open doorway' : 'a door'}`, at); else if (g.arc && g.hingeP && hits([[g.hingeP, ...g.arc]], 0.2)) say(`swing:${g.id}`, 'hard', 'doorSwing', `A door swings into the ${low}`, at, { door: g.id }); }
+      if (!Q.say) for (const g of wins) if (g.valid && g.P && g.fill !== 'none' && g.fill !== 'solid' && Z[0] < (g.head ?? 84) - 1 && Z[1] > (g.sill ?? 30) + 2 && facing(g, 1).some((q) => hits([q], 0.5))) say(`win:${g.id}`, 'soft', 'caseWindow', `${name} stands in front of a window`, { cx: g.P[0][0], cy: g.P[0][1] });
+    });
+    cases.forEach((p, k) => { if ((p.c.z || 0) < 78) for (const i of p.cells) if (occ[i] < 0) occ[i] = furn.length + k; });
+  }
+
   // ---- room tags ----
   // A small room entered through a door in a glass partition (a shower enclosure, a glazed WC) belongs to the room
   // it opens into: its fixtures count for that room's name (a bath with a glass shower is a full bath).
@@ -314,7 +342,7 @@ export function analyze(s, opts = {}) {
     const [a, b] = rooms[ra].area <= rooms[rb].area ? [ra, rb] : [rb, ra];
     if (rooms[a].area <= 40) encl.set(a, b);
   });
-  const own = (rm, tag) => rm.furn.some((p) => p.def.tag === tag);
+  const own = (rm, tag) => rm.furn.some((p) => p.def.tag === tag) || !!rm.cases?.some((p) => p.def.tag === tag);
   const has = (rm, tag) => own(rm, tag) || [...encl].some(([a, b]) => b === rm.id && own(rooms[a], tag));
   for (const rm of rooms) {
     let tag;
@@ -325,7 +353,7 @@ export function analyze(s, opts = {}) {
     else if (has(rm, 'sofa')) tag = has(rm, 'dining') ? 'Living + dining' : 'Living';
     else if (has(rm, 'dining')) tag = 'Dining';
     else if (has(rm, 'desk')) tag = 'Study';
-    else if (rm.area <= 30) tag = 'Closet';
+    else if (rm.area <= 30 || !rm.furn.length && rm.cases?.some((p) => p.c.kind === 'closet') && rm.cases.reduce((a, p) => a + (p.share || 0), 0) >= 0.25) tag = 'Closet';
     else tag = 'Hall';
     rm.tag = tag;
     rm.habitable = /Bedroom|Living|Kitchen|Dining|Study/.test(tag);
@@ -462,7 +490,7 @@ export function analyze(s, opts = {}) {
         else if (wallInside(bbox(R, p.fp))) why = 'a wall';
         else {
           for (let j = R.y; j < R.y + R.h && !why; j++) for (let i = R.x; i < R.x + R.w; i++) {
-            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k && !(z.rule === 'bedSide' && byHead(p, furn[o]))) { why = furn[o].def.name; break; }
+            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k && !(z.rule === 'bedSide' && byHead(p, thing(o)))) { why = thing(o).def.name; break; }
           }
         }
         if (why) {
@@ -520,6 +548,12 @@ export function analyze(s, opts = {}) {
     for (const z of each) test([z], ` (${z.side} side)`, z.side);
     test(any, '', 'any');
   }
+  // a run needs the floor in front of it, and somebody has to get there. A closet that fills its own small room is used from outside its door
+  cases.forEach((p, k) => {
+    if (p.Q.say || !p.k.clear || p.niche) return; const rule = RULES[p.k.clear], near = [], look = (deep) => { let why = null; for (const quad of before(p.Q, deep - 1)) cellsOf(quad, (i) => { const x = (i % W) + ox + 0.5, y = ((i / W) | 0) + oy + 0.5; if (why || ![[0.06, 0.06], [-0.06, 0.06], [0.06, -0.06], [-0.06, -0.06]].every(([a, b]) => inPoly([x + a, y + b], quad))) return; if (deep === rule.hard) near.push(i); if (p.room && roomOf[i] !== p.room.id) why = 'a wall'; else if (occ[i] >= 0 && occ[i] !== furn.length + k) why = thing(occ[i]).def.name.toLowerCase(); if (why) why = { why, x, y }; }); return why; };
+    for (const [level, deep] of [['hard', rule.hard], ['soft', rule.soft]]) { const w = look(deep); if (w) { add({ key: `case:${p.id}:clear:${level}`, level, rule: p.k.clear, msg: `${p.def.name}: ${rule.text.toLowerCase()} (${deep} in) is blocked by ${w.why}`, at: { x: w.x, y: w.y }, case: p.id }); break; } }
+    if ((open && !front.length && !opts.upper) || (opts.upper && !arrivals.length) || !nav4 || !near.length) return; if (!near.some((i) => nav4.cover[i])) add({ key: `case:${p.id}:reach`, level: 'hard', rule: 'body', msg: `${p.def.name}: a person can't reach it from ${opts.upper ? 'the stair' : 'the front door'}`, at: { x: p.cx, y: p.cy }, case: p.id });
+  });
   const pinch = new Uint8Array(N);
   if (nav3 && nav4) for (let c = 0; c < N; c++) pinch[c] = nav3.cover[c] && !nav4.cover[c] && occ[c] < 0 ? 1 : 0;
 
@@ -821,6 +855,7 @@ export function analyze(s, opts = {}) {
     const flat = s.clearH ?? 96, low = (P) => P.reduce((m, [x, y]) => Math.min(m, underAt(roofs, x, y, flat) ?? Infinity), Infinity), feet = (v) => `${Math.floor(v / 12)} ft ${Math.max(0, Math.floor(v % 12))} in`;
     for (const g of [...doors, ...wins]) { if (!g.valid || g.entry || g.virtual || !g.mid && !g.P) continue; const w = s.walls[g.wall]; if (!w) continue; const F = frame(w), a = g.s0 ?? F.along(g.P[0]), b = g.s1 ?? F.along(g.P[g.P.length - 1]), h = low([F.at(a).p, F.at(b).p]), head = g.kind === 'window' ? g.head ?? 84 : g.head || RULES.doorTall.value; if (head > h + 0.05) add({ key: `roofOpening:${g.id}`, level: 'hard', rule: 'roofOpening', msg: `A ${g.kind === 'window' ? 'window' : 'door'} is ${feet(head)} tall at its top, but the roof comes down to ${feet(h)} there`, at: { x: F.at((a + b) / 2).p[0], y: F.at((a + b) / 2).p[1] }, [g.kind === 'window' ? 'win' : 'door']: g.id }); }
     for (const p of furn) { if (p.f.hide) continue; const R = p.draw, h = low([[R.x, R.y], [R.x + R.w, R.y], [R.x, R.y + R.h], [R.x + R.w, R.y + R.h]]); if (p.def.h > h + 0.5) add({ key: `roofPiece:${p.f.id}`, level: 'hard', rule: 'roofPiece', msg: `${p.def.name} is ${feet(p.def.h)} tall and stands up through the roof, which is ${feet(h)} high there`, at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id }); }
+    for (const p of cases) { if (p.c.hide || p.Q.say) continue; const h = Math.min(...p.Q.built.map(low)); if (p.def.h > h + 0.5) add({ key: `case:${p.id}:roof`, level: 'hard', rule: 'roofPiece', msg: `${p.def.name} is ${feet(p.def.h)} tall and stands up through the roof, which is ${feet(h)} high there`, at: { x: p.cx, y: p.cy }, case: p.id }); }
     for (const r of roofs) for (const k of eavesOf(r)) { const [a, b] = { n: [[r.x, r.y], [r.x + r.w, r.y]], s: [[r.x, r.y + r.d], [r.x + r.w, r.y + r.d]], w: [[r.x, r.y], [r.x, r.y + r.d]], e: [[r.x + r.w, r.y], [r.x + r.w, r.y + r.d]] }[k]; let on = false; for (let i = 0; i <= 24 && !on; i++) { const q = [a[0] + ((b[0] - a[0]) * i) / 24, a[1] + ((b[1] - a[1]) * i) / 24]; on = walls.some((w) => closest(centerline(w), q).d < 1.5) || roofs.some((o) => o !== r && (underAt([o], q[0], q[1], flat, 0) ?? -1) > (r.plate ?? flat) + 0.5); } if (!on) add({ key: `roofRest:${r.id}:${k}`, level: 'soft', rule: 'roofRest', msg: `Nothing stands under the ${{ n: 'upper', s: 'lower', e: 'right', w: 'left' }[k]} eave of a roof`, at: { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }, roof: r.id }); }
     for (const rm of rooms) { if (rm.open || rm.out || !/Bedroom|Living|Dining|Study|Office|Family/.test(rm.tag || '')) continue; let five = 0, seven = 0, any = false; for (const c of rm.cells) { const h = underAt(roofs, (c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, flat, 0); if (h != null) any = true; if ((h ?? flat) >= RULES.slopeCeil.low) five += 0.25; if ((h ?? flat) >= RULES.slopeCeil.value) seven += 0.25; } if (any && (five < RULES.slopeCeil.area || seven < RULES.slopeCeil.area / 2)) add({ key: `slopeCeil:${rm.minI + ox},${rm.minJ + oy}`, level: 'hard', rule: 'slopeCeil', msg: `${rm.name || 'A room'} has ${Math.round(five)} sf with a ceiling of 5 ft or more, ${Math.round(seven)} sf with 7 ft or more: at least ${RULES.slopeCeil.area} and ${RULES.slopeCeil.area / 2}`, at: { x: (rm.minI + rm.maxI + 1) / 2 + ox, y: (rm.minJ + rm.maxJ + 1) / 2 + oy } }); }
   }
@@ -832,7 +867,7 @@ export function analyze(s, opts = {}) {
   const tally = { geometry: 0, note: 0, code: 0 }; for (const c of shown) tally[c.kind]++;
   const hard = shown.filter((c) => c.level === 'hard').length, soft = shown.filter((c) => c.level === 'soft').length;
   return {
-    W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
+    W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, cases, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors])); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again

@@ -490,3 +490,7 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .tac-view .day-cv { cursor: ew-resize; touch-action: none; border-radius: 8px; }
 .studio .tac-view .day-cv:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 1100px) { .studio .tac-view .day-cv { width: 420px !important; } }
+/* closets and cabinets: on a screen as wide as a tablet the small front drawing goes, so that every button is in reach */
+.studio .tac-closet .who { width: 196px; } .studio .tac-closet .mid { min-width: 0; }
+@media (max-width: 1360px) { .studio .tac-closet .sh, .studio .tac-closet .sh + .vr { display: none; } }
+@media (max-width: 1100px) { .studio .tac-closet .tile { width: 55px; } }

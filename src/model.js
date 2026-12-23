@@ -1,5 +1,6 @@
 import { EXTRA } from './form.js';
 import { START as ROOF, mapped as mapRoof } from './roof.js';
+import { mapped as mapCase } from './casework.js';
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS, wallT } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
@@ -141,7 +142,7 @@ function pinOpenings(s, ids) {
 // (x' = a x + c y + e, y' = b x + d y + f). Doors and windows ride on their walls (their distance along the wall is
 // kept); a mirror flips which side they open to and which way curves bow. Walls joined to the set but not in it
 // stretch to stay joined, and their own openings keep their place in the room.
-function xform(s, { walls = [], furn = [], stairs = [], rooms = [], roofs = [], m, arcs = false }) {
+function xform(s, { walls = [], furn = [], stairs = [], rooms = [], roofs = [], cases = [], m, arcs = false }) {
   const [a, b, c, d, e, f] = m, det = a * d - b * c, T = (x, y) => [tidy6(a * x + c * y + e), tidy6(b * x + d * y + f)];
   for (const id of stairs) {     // a stair: its foot moves, its direction turns, a mirror swaps the side its landing turns to
     const st = s.stairs?.[id]; if (!st) continue;
@@ -151,6 +152,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], roofs = [], 
   }
   for (const id of rooms) { const t = s.rooms?.[id]; if (t) [t.x, t.y] = T(t.x, t.y); }
   for (const id of roofs) if (s.roofs?.[id]) Object.assign(s.roofs[id], mapRoof(s.roofs[id], m));
+  for (const id of cases) if (s.cases?.[id]) Object.assign(s.cases[id], mapCase(s.cases[id], m));
   const set = new Set(walls.filter((id) => s.walls[id]));
   // a curve held at both ends by walls that move together goes with them
   if (arcs) { const held = new Map(); for (const id of [...set]) for (const a of attachments(s, id)) if ((a.kind === 'end' || arcs >= 2) && !set.has(a.o) && isCurved(s.walls[a.o])) held.set(a.o, (held.get(a.o) || new Set()).add(a.e)); for (const [id, e] of held) if (e.size === 2) set.add(id); }
@@ -247,6 +249,10 @@ function applyOne(s, op) {
     case 'addRoof': (s.roofs ||= {})[op.id] = { id: op.id, ...ROOF, ...structuredClone(op.roof) }; break;
     case 'setRoof': if (s.roofs?.[op.id]) { const r = Object.assign(s.roofs[op.id], structuredClone(op.set)); for (const k of ['plate', 'look']) if (r[k] == null) delete r[k]; } break;
     case 'delRoof': if (s.roofs) delete s.roofs[op.id]; break;
+    // a run of closets or cabinets (casework.js): the line of its back, and which side it stands on
+    case 'addCase': (s.cases ||= {})[op.id] = { id: op.id, side: 1, ...structuredClone(op.run) }; break;
+    case 'setCase': if (s.cases?.[op.id]) { const c = Object.assign(s.cases[op.id], structuredClone(op.set)); for (const k of ['unit', 'two', 'fit', 'look']) if (c[k] == null || c[k].length === 0) delete c[k]; } break;
+    case 'delCase': if (s.cases) delete s.cases[op.id]; break;
     // what a person says about a room (spaces.js): a tag at a point on its floor. An empty value clears that part.
     case 'setRoom': {
       const t = ((s.rooms ||= {})[op.id] ||= { id: op.id, x: op.x, y: op.y });
@@ -258,13 +264,13 @@ function applyOne(s, op) {
     case 'splitWall': splitWall(s, op); break;
     case 'group': (s.groups ||= {})[op.id] = [...op.ids]; break;
     case 'ungroup': if (s.groups) delete s.groups[op.id]; break;
-    case 'setFlags': for (const id of op.ids) { const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id] || s.roofs?.[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
+    case 'setFlags': for (const id of op.ids) { const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id] || s.roofs?.[id] || s.cases?.[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
   }
   return s;
 }
 
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), ...(s.rows ? { rows: structuredClone(s.rows) } : {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}), rooms: structuredClone(s.rooms || {}), ...(s.roofs ? { roofs: structuredClone(s.roofs) } : {}) };
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), ...(s.rows ? { rows: structuredClone(s.rows) } : {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}), rooms: structuredClone(s.rooms || {}), ...(s.roofs ? { roofs: structuredClone(s.roofs) } : {}), ...(s.cases ? { cases: structuredClone(s.cases) } : {}) };
 }
 
 export function describeOp(op, names = {}) {
@@ -294,6 +300,9 @@ export function describeOp(op, names = {}) {
     case 'addRoof': return op.label || 'Put on a pitched roof';
     case 'setRoof': return op.label || 'Changed a roof';
     case 'delRoof': return 'Removed a roof';
+    case 'addCase': return op.label || 'Drew a closet';
+    case 'setCase': return op.label || 'Changed a closet';
+    case 'delCase': return op.label || 'Removed a closet';
     case 'setRoom': return op.label || 'Described a room';
     case 'batch': return op.label || 'Several changes';
     case 'xform': return op.label || 'Moved a selection';

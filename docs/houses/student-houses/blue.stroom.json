@@ -2329,7 +2329,7 @@
             "label": "Laid out the floor (from a script)"
           }
         ],
-        "created": 1798058601823,
+        "created": 1798060346777,
         "redo": []
       }
     },
@@ -9599,19 +9599,19 @@
               "warnings": []
             },
             "label": "Site: 318 CHITTENDEN AVE",
-            "at": 1798058604344
+            "at": 1798060349114
           },
           {
             "t": "placeUnit",
             "x": -8.608912231126055,
             "y": 5.399709950834643,
-            "at": 1798058604344
+            "at": 1798060349114
           }
         ],
         "head": 2
       },
-      "level-np7r29": {
-        "id": "level-np7r29",
+      "level-tfproe": {
+        "id": "level-tfproe",
         "kind": "level",
         "name": "Level 2",
         "levelName": "Share",
@@ -10203,7 +10203,7 @@
                     "t": "addDoor",
                     "id": "h1_d17",
                     "wall": "h1_bR",
-                    "s": 18.7333,
+                    "s": 16.6333,
                     "width": 5.333333333333333,
                     "swing": -1,
                     "hinge": 0
@@ -10259,34 +10259,38 @@
                     "name": "Bookcase"
                   },
                   {
-                    "t": "addFurn",
-                    "id": "h1_f22",
-                    "type": "block",
-                    "sym": "bookcase",
-                    "x": 57.6,
-                    "y": 2,
-                    "rot": 1,
-                    "w": 96,
-                    "d": 12,
-                    "h": 72,
-                    "name": "Pantry shelves"
+                    "t": "addCase",
+                    "id": "h1_k22",
+                    "run": {
+                      "kind": "shelves",
+                      "d": 12,
+                      "h": 52,
+                      "z": 0,
+                      "front": "open",
+                      "side": 1,
+                      "pts": [
+                        [
+                          44.375,
+                          14.5
+                        ],
+                        [
+                          44.375,
+                          0.6666666666666666
+                        ],
+                        [
+                          59.625,
+                          0.6666666666666666
+                        ],
+                        [
+                          59.625,
+                          20.6
+                        ]
+                      ]
+                    }
                   },
                   {
                     "t": "addFurn",
                     "id": "h1_f23",
-                    "type": "block",
-                    "sym": "bookcase",
-                    "x": 44.6,
-                    "y": 1,
-                    "rot": 3,
-                    "w": 72,
-                    "d": 12,
-                    "h": 72,
-                    "name": "Pantry shelves"
-                  },
-                  {
-                    "t": "addFurn",
-                    "id": "h1_f24",
                     "type": "toilet",
                     "sym": "wc_tank",
                     "x": 62,
@@ -10298,7 +10302,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f25",
+                    "id": "h1_f24",
                     "type": "vanity",
                     "sym": "sink_single",
                     "x": 67.7,
@@ -10309,11 +10313,84 @@
                     "h": 34
                   },
                   {
+                    "t": "addCase",
+                    "id": "h1_k25",
+                    "run": {
+                      "kind": "base",
+                      "d": 24,
+                      "h": 36,
+                      "z": 0,
+                      "front": "doors",
+                      "side": 1,
+                      "pts": [
+                        [
+                          71.33333333333333,
+                          21.375
+                        ],
+                        [
+                          71.33333333333333,
+                          49
+                        ],
+                        [
+                          64,
+                          49
+                        ]
+                      ],
+                      "fit": [
+                        {
+                          "k": "gap",
+                          "at": 18.5,
+                          "w": 37
+                        },
+                        {
+                          "k": "sink",
+                          "at": 69.75,
+                          "w": 33
+                        },
+                        {
+                          "k": "gap",
+                          "at": 114.75,
+                          "w": 30.5
+                        }
+                      ],
+                      "look": {
+                        "color": "#e6e0d2",
+                        "top": "#8d8f8e"
+                      }
+                    }
+                  },
+                  {
+                    "t": "addCase",
+                    "id": "h1_k26",
+                    "run": {
+                      "kind": "upper",
+                      "d": 13,
+                      "h": 24,
+                      "z": 66,
+                      "front": "doors",
+                      "side": 1,
+                      "pts": [
+                        [
+                          71.33333333333333,
+                          37.2
+                        ],
+                        [
+                          71.33333333333333,
+                          43.8
+                        ]
+                      ],
+                      "look": {
+                        "color": "#e6e0d2",
+                        "top": "#8d8f8e"
+                      }
+                    }
+                  },
+                  {
                     "t": "addFurn",
-                    "id": "h1_f26",
+                    "id": "h1_f27",
                     "type": "fridge",
-                    "x": 66.2,
-                    "y": 22,
+                    "x": 66.3,
+                    "y": 21.5,
                     "rot": 1,
                     "w": 36,
                     "d": 30,
@@ -10321,22 +10398,11 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f27",
-                    "type": "kitchen_run",
-                    "x": 67.3,
-                    "y": 28.2,
-                    "rot": 1,
-                    "w": 60,
-                    "d": 24,
-                    "h": 36
-                  },
-                  {
-                    "t": "addFurn",
                     "id": "h1_f28",
                     "type": "block",
                     "sym": "range",
                     "x": 66.8,
-                    "y": 38.3,
+                    "y": 38,
                     "rot": 1,
                     "w": 30,
                     "d": 27,
@@ -10345,21 +10411,10 @@
                   {
                     "t": "addFurn",
                     "id": "h1_f29",
-                    "type": "kitchen_run",
-                    "x": 67.3,
-                    "y": 43.4,
-                    "rot": 1,
-                    "w": 60,
-                    "d": 24,
-                    "h": 36
-                  },
-                  {
-                    "t": "addFurn",
-                    "id": "h1_f30",
                     "type": "block",
                     "sym": "island",
-                    "x": 53,
-                    "y": 31,
+                    "x": 52,
+                    "y": 30,
                     "rot": 1,
                     "w": 84,
                     "d": 38,
@@ -10367,7 +10422,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f31",
+                    "id": "h1_f30",
                     "type": "dining4",
                     "sym": "dine_rect8",
                     "x": 42,
@@ -10379,7 +10434,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f32",
+                    "id": "h1_f31",
                     "type": "sofa",
                     "x": 22,
                     "y": 34,
@@ -10390,7 +10445,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f33",
+                    "id": "h1_f32",
                     "type": "block",
                     "sym": "rug",
                     "x": 7,
@@ -10403,7 +10458,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f34",
+                    "id": "h1_f33",
                     "type": "block",
                     "sym": "coffee",
                     "x": 13,
@@ -10415,7 +10470,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f35",
+                    "id": "h1_f34",
                     "type": "armchair",
                     "sym": "chair_club",
                     "x": 11,
@@ -10427,7 +10482,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f36",
+                    "id": "h1_f35",
                     "type": "armchair",
                     "sym": "chair_club",
                     "x": 11,
@@ -10439,7 +10494,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f37",
+                    "id": "h1_f36",
                     "type": "block",
                     "sym": "dresser",
                     "x": 0.8,
@@ -10452,7 +10507,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f38",
+                    "id": "h1_f37",
                     "type": "block",
                     "sym": "plant",
                     "x": 1.2,
@@ -10464,7 +10519,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f39",
+                    "id": "h1_f38",
                     "type": "block",
                     "sym": "plant",
                     "x": 28,
@@ -10476,7 +10531,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h1_f40",
+                    "id": "h1_f39",
                     "type": "block",
                     "sym": "bookcase",
                     "x": 2,
@@ -10489,7 +10544,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h1_r41",
+                    "id": "h1_r40",
                     "x": 14,
                     "y": 10,
                     "set": {
@@ -10499,7 +10554,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h1_r42",
+                    "id": "h1_r41",
                     "x": 52,
                     "y": 10,
                     "set": {
@@ -10509,7 +10564,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h1_r43",
+                    "id": "h1_r42",
                     "x": 66,
                     "y": 14,
                     "set": {
@@ -10519,7 +10574,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h1_r44",
+                    "id": "h1_r43",
                     "x": 36,
                     "y": 45,
                     "set": {
@@ -10531,13 +10586,13 @@
                 "label": "Laid out the floor (from a script)"
               }
             ],
-            "created": 1798058604634,
+            "created": 1798060349317,
             "redo": []
           }
         }
       },
-      "level-jn1hok": {
-        "id": "level-jn1hok",
+      "level-gdctxz": {
+        "id": "level-gdctxz",
         "kind": "level",
         "name": "Level 3",
         "levelName": "Sleep",
@@ -11210,9 +11265,9 @@
                     "id": "h2_f23",
                     "type": "bed_queen",
                     "sym": "bed_full_made",
-                    "x": 12,
+                    "x": 0.8,
                     "y": 0.8,
-                    "rot": 0,
+                    "rot": 3,
                     "w": 54,
                     "d": 75,
                     "h": 24
@@ -11222,9 +11277,9 @@
                     "id": "h2_f24",
                     "type": "desk",
                     "sym": "desk_task",
-                    "x": 0.8,
-                    "y": 4,
-                    "rot": 3,
+                    "x": 13.5,
+                    "y": 0.8,
+                    "rot": 0,
                     "w": 60,
                     "d": 30,
                     "h": 30
@@ -11234,21 +11289,43 @@
                     "id": "h2_f25",
                     "type": "block",
                     "sym": "nightstand",
-                    "x": 21.4,
-                    "y": 0.8,
-                    "rot": 0,
+                    "x": 0.8,
+                    "y": 10.2,
+                    "rot": 3,
                     "w": 20,
                     "d": 18,
                     "h": 26
                   },
                   {
+                    "t": "addCase",
+                    "id": "h2_k26",
+                    "run": {
+                      "kind": "closet",
+                      "d": 24,
+                      "h": 90,
+                      "z": 0,
+                      "front": "slide",
+                      "side": 1,
+                      "pts": [
+                        [
+                          21.4,
+                          21.625
+                        ],
+                        [
+                          13.4,
+                          21.625
+                        ]
+                      ]
+                    }
+                  },
+                  {
                     "t": "addFurn",
-                    "id": "h2_f26",
+                    "id": "h2_f27",
                     "type": "block",
                     "sym": "bookcase",
-                    "x": 12,
-                    "y": 19.6,
-                    "rot": 2,
+                    "x": 25.6,
+                    "y": 7,
+                    "rot": 1,
                     "w": 48,
                     "d": 12,
                     "h": 72,
@@ -11256,48 +11333,70 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f27",
+                    "id": "h2_f28",
                     "type": "bed_queen",
                     "sym": "bed_full_made",
-                    "x": 51,
+                    "x": 58.6,
                     "y": 0.8,
-                    "rot": 0,
+                    "rot": 1,
                     "w": 54,
                     "d": 75,
                     "h": 24
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f28",
+                    "id": "h2_f29",
                     "type": "desk",
                     "sym": "desk_task",
-                    "x": 66.2,
-                    "y": 4,
-                    "rot": 1,
+                    "x": 48.5,
+                    "y": 0.8,
+                    "rot": 0,
                     "w": 60,
                     "d": 30,
                     "h": 30
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f29",
+                    "id": "h2_f30",
                     "type": "block",
                     "sym": "nightstand",
-                    "x": 47.2,
-                    "y": 0.8,
-                    "rot": 0,
+                    "x": 68.2,
+                    "y": 10.2,
+                    "rot": 1,
                     "w": 20,
                     "d": 18,
                     "h": 26
                   },
                   {
+                    "t": "addCase",
+                    "id": "h2_k31",
+                    "run": {
+                      "kind": "closet",
+                      "d": 24,
+                      "h": 90,
+                      "z": 0,
+                      "front": "slide",
+                      "side": 1,
+                      "pts": [
+                        [
+                          58.6,
+                          21.625
+                        ],
+                        [
+                          50.6,
+                          21.625
+                        ]
+                      ]
+                    }
+                  },
+                  {
                     "t": "addFurn",
-                    "id": "h2_f30",
+                    "id": "h2_f32",
                     "type": "block",
                     "sym": "bookcase",
-                    "x": 52,
-                    "y": 19.6,
-                    "rot": 2,
+                    "x": 44.4,
+                    "y": 7,
+                    "rot": 3,
                     "w": 48,
                     "d": 12,
                     "h": 72,
@@ -11305,7 +11404,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f31",
+                    "id": "h2_f33",
                     "type": "bed_queen",
                     "sym": "bed_full_made",
                     "x": 0.8,
@@ -11317,7 +11416,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f32",
+                    "id": "h2_f34",
                     "type": "desk",
                     "sym": "desk_task",
                     "x": 11,
@@ -11329,7 +11428,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f33",
+                    "id": "h2_f35",
                     "type": "block",
                     "sym": "nightstand",
                     "x": 0.8,
@@ -11340,8 +11439,34 @@
                     "h": 26
                   },
                   {
+                    "t": "addCase",
+                    "id": "h2_k36",
+                    "run": {
+                      "kind": "closet",
+                      "d": 24,
+                      "h": 90,
+                      "z": 0,
+                      "front": "doors",
+                      "side": -1,
+                      "pts": [
+                        [
+                          19.9,
+                          29.375
+                        ],
+                        [
+                          13.375,
+                          29.375
+                        ],
+                        [
+                          13.375,
+                          38.375
+                        ]
+                      ]
+                    }
+                  },
+                  {
                     "t": "addFurn",
-                    "id": "h2_f34",
+                    "id": "h2_f37",
                     "type": "block",
                     "sym": "bookcase",
                     "x": 24.6,
@@ -11354,7 +11479,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f35",
+                    "id": "h2_f38",
                     "type": "block",
                     "sym": "rug",
                     "x": 6,
@@ -11367,7 +11492,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f36",
+                    "id": "h2_f39",
                     "type": "bed_queen",
                     "sym": "bed_full_made",
                     "x": 58.6,
@@ -11379,7 +11504,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f37",
+                    "id": "h2_f40",
                     "type": "desk",
                     "sym": "desk_task",
                     "x": 51,
@@ -11391,7 +11516,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f38",
+                    "id": "h2_f41",
                     "type": "block",
                     "sym": "nightstand",
                     "x": 68.2,
@@ -11402,8 +11527,34 @@
                     "h": 26
                   },
                   {
+                    "t": "addCase",
+                    "id": "h2_k42",
+                    "run": {
+                      "kind": "closet",
+                      "d": 24,
+                      "h": 90,
+                      "z": 0,
+                      "front": "doors",
+                      "side": 1,
+                      "pts": [
+                        [
+                          52.1,
+                          29.375
+                        ],
+                        [
+                          58.625,
+                          29.375
+                        ],
+                        [
+                          58.625,
+                          38.375
+                        ]
+                      ]
+                    }
+                  },
+                  {
                     "t": "addFurn",
-                    "id": "h2_f39",
+                    "id": "h2_f43",
                     "type": "block",
                     "sym": "bookcase",
                     "x": 45.6,
@@ -11416,7 +11567,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f40",
+                    "id": "h2_f44",
                     "type": "block",
                     "sym": "rug",
                     "x": 52,
@@ -11428,7 +11579,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f41",
+                    "id": "h2_f45",
                     "type": "shower",
                     "sym": "shower_sq",
                     "x": 0.8,
@@ -11440,7 +11591,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f42",
+                    "id": "h2_f46",
                     "type": "vanity",
                     "sym": "sink_single",
                     "x": 0.8,
@@ -11452,7 +11603,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f43",
+                    "id": "h2_f47",
                     "type": "toilet",
                     "sym": "wc_tank",
                     "x": 8.3,
@@ -11464,7 +11615,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f44",
+                    "id": "h2_f48",
                     "type": "shower",
                     "sym": "shower_sq",
                     "x": 65.2,
@@ -11476,7 +11627,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f45",
+                    "id": "h2_f49",
                     "type": "vanity",
                     "sym": "sink_single",
                     "x": 67.7,
@@ -11488,7 +11639,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f46",
+                    "id": "h2_f50",
                     "type": "toilet",
                     "sym": "wc_tank",
                     "x": 60,
@@ -11500,7 +11651,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f47",
+                    "id": "h2_f51",
                     "type": "shower",
                     "sym": "shower_seat",
                     "x": 38.6,
@@ -11512,7 +11663,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f48",
+                    "id": "h2_f52",
                     "type": "vanity",
                     "sym": "sink_double",
                     "x": 28,
@@ -11525,7 +11676,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f49",
+                    "id": "h2_f53",
                     "type": "toilet",
                     "sym": "wc_tank",
                     "x": 29,
@@ -11537,7 +11688,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f50",
+                    "id": "h2_f54",
                     "type": "shower",
                     "sym": "shower_seat",
                     "x": 27.5,
@@ -11549,7 +11700,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f51",
+                    "id": "h2_f55",
                     "type": "vanity",
                     "sym": "sink_double",
                     "x": 28,
@@ -11562,7 +11713,7 @@
                   },
                   {
                     "t": "addFurn",
-                    "id": "h2_f52",
+                    "id": "h2_f56",
                     "type": "toilet",
                     "sym": "wc_tank",
                     "x": 40,
@@ -11574,7 +11725,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r53",
+                    "id": "h2_r57",
                     "x": 14,
                     "y": 14,
                     "set": {
@@ -11584,7 +11735,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r54",
+                    "id": "h2_r58",
                     "x": 58,
                     "y": 14,
                     "set": {
@@ -11594,7 +11745,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r55",
+                    "id": "h2_r59",
                     "x": 18,
                     "y": 56,
                     "set": {
@@ -11604,7 +11755,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r56",
+                    "id": "h2_r60",
                     "x": 54,
                     "y": 56,
                     "set": {
@@ -11614,7 +11765,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r57",
+                    "id": "h2_r61",
                     "x": 6,
                     "y": 28,
                     "set": {
@@ -11624,7 +11775,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r58",
+                    "id": "h2_r62",
                     "x": 66,
                     "y": 28,
                     "set": {
@@ -11634,7 +11785,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r59",
+                    "id": "h2_r63",
                     "x": 36,
                     "y": 56,
                     "set": {
@@ -11644,7 +11795,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r60",
+                    "id": "h2_r64",
                     "x": 40,
                     "y": 38,
                     "set": {
@@ -11654,7 +11805,7 @@
                   },
                   {
                     "t": "setRoom",
-                    "id": "h2_r61",
+                    "id": "h2_r65",
                     "x": 36,
                     "y": 25,
                     "set": {
@@ -11729,7 +11880,7 @@
                 "label": "Laid out the floor (from a script)"
               }
             ],
-            "created": 1798058604992,
+            "created": 1798060349537,
             "redo": []
           }
         }
@@ -11737,8 +11888,8 @@
     },
     "levelOrder": [
       "unit-1",
-      "level-np7r29",
-      "level-jn1hok"
+      "level-tfproe",
+      "level-gdctxz"
     ],
     "activeLevel": "unit-1",
     "axes": {

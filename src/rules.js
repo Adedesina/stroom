@@ -81,6 +81,16 @@ export const RULES = {
   guardGap:     r({ value: 4, text: 'A guard on an open side has no opening a 4 in sphere passes through', source: 'IRC 2021 R312.1.3' }),
   // Pitched roofs (2026-12-23)
   roofOpening:  { text: 'A window or a door ends below the underside of the roof over its wall', source: 'Physical', status: 'physical' },
+  // closets and cabinets drawn as one run (casework.js): how they are made. None of these is a code
+  caseToe:      { value: 4, depth: 3, text: 'Toe space under a cabinet that stands on the floor: 4 in high, 3 in deep', source: 'Typical cabinet sizes', status: 'recalled, to verify' },
+  caseTop:      { value: 1.5, over: 1, text: 'A worktop 1½ in thick, 1 in past the doors', source: 'Typical cabinet sizes', status: 'recalled, to verify' },
+  caseCorner:   { value: 3, text: 'A closed strip 3 in wide each side of an inside corner, so that the doors and drawers beside it clear each other', source: 'Typical filler strip', status: 'recalled, to verify' },
+  caseDoor:     { value: 24, slide: 48, drawer: 36, text: 'A door up to 24 in wide, a sliding door up to 48, a drawer up to 36', source: 'Typical cabinet sizes', status: 'recalled, to verify' },
+  caseSpan:     { value: 36, text: 'A closet shelf or rail is held up at least every 36 in', source: 'Typical closet fitting', status: 'recalled, to verify' },
+  caseRail:     { value: 66, two: [40, 80], text: 'A hanging rail 66 in above the floor, or two at 40 and 80 in', source: 'Typical closet fitting', status: 'recalled, to verify' },
+  caseShape:    { text: 'A run of closets or cabinets has room to turn its corners and never crosses itself', source: 'Physical', status: 'physical' },
+  caseDoorway:  { text: 'Nothing is built across a door or an open doorway', source: 'Physical', status: 'physical' },
+  caseWindow:   { text: 'A tall run stands in front of a window', source: 'Stroom design note', status: 'design rule' },
   roofPiece:    { text: 'Nothing stands higher than the underside of the roof over it', source: 'Physical', status: 'physical' },
   roofRest:     { text: 'Each eave of a roof has something under it: a wall, a post or a beam. Stroom only sees whether any wall is there, not whether it is strong enough', source: 'Stroom design note, not a structural check', status: 'design rule' },
   slopeCeil:    r({ value: 84, low: 60, area: 70, text: 'Under a sloping ceiling, a living room or bedroom needs 70 sf where the ceiling is at least 5 ft high, and 7 ft over at least half of that', source: 'IRC 2021 R304.1, R304.3 and R305.1 exception 1' }),
@@ -92,8 +102,8 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'roofOpening', 'roofPiece'];
-const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'roofRest'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'roofOpening', 'roofPiece', 'caseShape', 'caseDoorway'];
+const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'roofRest', 'caseWindow'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 
 export const CELL_IN = 6;          // one grid cell = 6 inches
