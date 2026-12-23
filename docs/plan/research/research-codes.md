@@ -127,3 +127,9 @@ Pickleball note: the 2025 and 2026 editions differ in what they list as the 10 f
 - Better: add a `verify_queue` list in `docs/reuse.md` with the exact URLs above so each item is closed by a person with browser access.
 - Existing tools: none read the ICC text for free here. Reuse the Washington WAC pages (they are plain HTML and fetchable) as the verification source for chapter 10 sections 1004 to 1020 where Washington does not amend.
 - Fast: ship Table 1004.5 as `occupantLoad(type, area)` first, then stairs and exits once verified.
+
+## Read on 23 December 2026
+- **Residential Code of Ohio, section 3** (Ohio Administrative Code 4101:8-3-01, in effect since 1 July 2019, 99-page PDF at `codes.ohio.gov/ohio-administrative-code/rule-4101:8-3-01`). Read: 303.1, 304.1 to 304.3, 305.1, Figure 307.1, 310.1, 310.2, 311.2, 311.7, 312.1. It is not the model code word for word: risers up to 8¼ in (311.7.5.1), treads from 9 in (311.7.5.2), a flight up to 148½ in (311.7.3).
+- **2010 ADA Standards** (`www.access-board.gov/ada`). Read: 304.3.1, 403.5.1 with its exception (32 in for at most 24 in), 404.2.3, Table 407.4.1 with its notes, 505.4, 604.2, 604.3.1.
+- **Not read:** the model codes (IRC, IBC). `codes.iccsafe.org` answers a program with "Request blocked". A person can open them in a browser.
+- Not used in Stroom yet, and worth adding: a bedroom's escape window opens at least 5.7 sq ft, 24 in high and 20 in wide, with its sill at most 44 in up (310.2.1, 310.2.2); glass at least 8% of a room's floor (303.1).

@@ -225,7 +225,7 @@ function applyOne(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;

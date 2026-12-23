@@ -4,16 +4,22 @@
 
 const RECALLED = 'recalled, to verify';
 const r = (o) => ({ status: RECALLED, ...o });
+// Texts read for these numbers. Ohio's house code is its own text, not the model code word for word: where the two differ, ohio holds Ohio's number.
+//   RCO  Residential Code of Ohio, section 3 (Ohio Administrative Code 4101:8-3-01, in effect since 1 July 2019), read 23 Dec 2026 at codes.ohio.gov/ohio-administrative-code/rule-4101:8-3-01
+//   ADA  2010 ADA Standards, read 23 Dec 2026 at access-board.gov/ada
+// The model code itself (IRC, IBC) could not be opened: its site turns programs away. A number that only the model code gives stays recalled.
+const RCO = (k) => `Residential Code of Ohio ${k}, read 23 Dec 2026`, ADA = (k) => `2010 ADA Standards ${k}, read 23 Dec 2026`;
+const read = (o) => ({ status: 'verified', ...o });
 
 export const RULES = {
   bedSide:      r({ hard: 24, soft: 30, text: 'Walkway beside the bed', source: 'Residential planning guidance (Neufert, common practice)' }),
   bedHead:      { value: 24, height: 30, text: 'A piece up to 30 in high may stand beside the bed within 24 in of its head', source: 'Design judgement: a nightstand belongs there', status: 'design rule' },
   bedFoot:      r({ hard: 0,  soft: 24, text: 'Walkway at the foot of the bed', source: 'Residential planning guidance' }),
-  wcFront:      r({ hard: 21, soft: 30, text: 'Clear space in front of the toilet', source: 'IRC R307.1, Figure R307.1' }),
-  wcSide:       r({ hard: 5,  soft: 5,  text: 'Toilet 15 in from centre to a side obstruction', source: 'IRC R307.1' }),
-  lavFront:     r({ hard: 21, soft: 30, text: 'Clear space in front of the basin', source: 'IRC R307.1' }),
-  showerFront:  r({ hard: 24, soft: 30, text: 'Clear space at the shower entry', source: 'IRC R307.1' }),
-  tubFront:     r({ hard: 21, soft: 30, text: 'Clear space beside the tub', source: 'IRC R307.1' }),
+  wcFront:      read({ hard: 21, soft: 30, text: 'Clear space in front of the toilet', source: `${RCO('Figure 307.1')} (21 in); 30 in is planning guidance`, status: '21 in verified, 30 in to verify' }),
+  wcSide:       read({ hard: 5,  soft: 5,  text: 'Toilet 15 in from centre to a side obstruction', source: RCO('Figure 307.1') }),
+  lavFront:     read({ hard: 21, soft: 30, text: 'Clear space in front of the basin', source: `${RCO('Figure 307.1')} (21 in); 30 in is planning guidance`, status: '21 in verified, 30 in to verify' }),
+  showerFront:  read({ hard: 24, soft: 30, text: 'Clear space at the shower entry', source: `${RCO('Figure 307.1')} (24 in); 30 in is planning guidance`, status: '24 in verified, 30 in to verify' }),
+  tubFront:     r({ hard: 21, soft: 30, text: 'Clear space beside the tub', source: 'Planning guidance, not a code number: Ohio’s Figure 307.1 gives 21 in only between a toilet and a tub facing it' }),
   counterFront: r({ hard: 36, soft: 42, text: 'Work aisle in front of the counter', source: 'NKBA kitchen planning guidelines' }),
   fridgeFront:  r({ hard: 36, soft: 36, text: 'Room for the fridge door to swing', source: 'Typical 36 in fridge door' }),
   tableChairs:  r({ hard: 30, soft: 36, text: 'Chair pull-out behind the table', source: 'Residential planning guidance' }),
@@ -21,14 +27,15 @@ export const RULES = {
   storageFront: r({ hard: 30, soft: 36, text: 'Standing space to open the wardrobe', source: 'Residential planning guidance' }),
   deskFront:    r({ hard: 30, soft: 36, text: 'Chair space at the desk', source: 'Residential planning guidance' }),
 
-  roomArea:     r({ value: 70, text: 'Habitable room at least 70 sf', source: 'IRC R304.1' }),
-  roomDim:      r({ value: 7, text: 'Habitable room fits 7 ft in every direction', source: 'IRC R304.2' }),
-  bedroomWindow:r({ text: 'Sleeping room needs an exterior window (escape and light)', source: 'IRC R310, R303.1' }),
-  livingWindow: r({ text: 'Living space should have an exterior window', source: 'IRC R303.1' }),
+  roomArea:     read({ value: 70, text: 'Habitable room at least 70 sf (not a kitchen)', source: RCO('304.1') }),
+  roomDim:      read({ value: 7, text: 'Habitable room fits 7 ft in every direction (not a kitchen)', source: RCO('304.2') }),
+  bedroomWindow:read({ text: 'Sleeping room needs an exterior window (escape and light)', source: RCO('310.1 and 303.1') }),
+  livingWindow: read({ text: 'Living space should have an exterior window (lamps and house ventilation can stand in for it)', source: RCO('303.1') }),
   daylightDepth:r({ value: 20, text: 'Living spaces within about 20 ft of glass (2.5 x head height)', source: 'Daylighting rule of thumb' }),
   roomDoor:     { text: 'Every room needs a way in', source: 'Physical', status: 'physical' },
   wayTall:      { value: 72, text: 'An opening with no glass that stands on the floor and is at least 6 ft high is a way through between two rooms', source: 'Stroom limit, physical, not a code value', status: 'physical' },
   lotLine:      { text: 'The building stays on its own lot', source: 'Lot line from the county parcel map (GIS, not a survey)', status: 'property line' },
+  nearHeight:   { storey: 3.5, roof: 5, storeys: 3, garage: 8, hut: 40, small: 250, above: 1.6, text: 'A neighbour’s mapped height is not believed when it is more than 3.5 m a storey and 5 m for the roof (a house with no storeys on record counts as 3; a garage 8 m at most)', source: 'Stroom’s own limits, for drawing the surroundings', status: 'design rule' },
   doorSwing:    { text: 'Door swing must stay clear', source: 'Physical', status: 'physical' },
   openClash:    { value: 0, text: 'Two openings do not share the same piece of wall, and an opening does not run across a wall that meets its own', source: 'Physical', status: 'physical' },
   doorWall:     { value: 3, text: 'No wall stands in a door (up to 3 in beside a jamb is let pass)', source: 'Physical; the 3 in is Stroom\'s own', status: 'physical' },
@@ -36,8 +43,8 @@ export const RULES = {
 
   body:         r({ value: 24, text: 'Adult walking width', source: 'Anthropometric planning guidance' }),
   squeeze:      r({ value: 18, text: 'Sideways squeeze width', source: 'Anthropometric planning guidance' }),
-  wheelchair:   r({ value: 36, text: 'Wheelchair route 36 in clear', source: '2010 ADA Standards 403.5.1' }),
-  turning:      r({ value: 60, text: 'Wheelchair turning circle 60 in', source: '2010 ADA Standards 304.3.1' }),
+  wheelchair:   read({ value: 36, text: 'Wheelchair route 36 in clear', source: ADA('403.5.1') }),
+  turning:      read({ value: 60, text: 'Wheelchair turning circle 60 in', source: ADA('304.3.1') }),
   stackReach:   r({ value: 6, text: 'Wet fixtures within about 6 ft of a stack can share it', source: 'Plumbing layout rule of thumb' }),
   privacy:      { text: 'Toilet not in view from the front door or the sofa', source: 'Design judgement', status: 'design rule' },
   bathPath:     { text: 'Route to the bath should not cut through the seating', source: 'Design judgement', status: 'design rule' },
@@ -60,25 +67,25 @@ export const RULES = {
   stairSize:    { value: 12, width: [12, 240], tread: [4, 36], riser: [4, 12], text: 'A typed stair width of 12 to 240 in, tread of 4 to 36 in and riser limit of 4 to 12 in; outside these no stair can be built (code limits stay advice)', source: 'Stroom limit, physical, not a code value', status: 'physical' },
   doorGraze:    { value: 2, text: 'A door leaf that reaches less than 2 in into a stair or stairwell only grazes its edge and is not flagged', source: 'Stroom tolerance (drawing precision, not code)', status: 'physical' },
   stairClash:   { text: 'Two stairs, or a stair and a lift, cannot stand in the same place', source: 'Physical', status: 'physical' },
-  // Stairs (2026-12-17): the residential code the plans are judged by (IRC 2021, adopted in Ohio as the RCO)
-  stairRiser:   r({ value: 7.75, text: 'Riser height at most 7¾ in', source: 'IRC 2021 R311.7.5.1' }),
+  // Stairs (2026-12-17). value is the model code's number (IRC 2021), ohio the one in Ohio's own house code, where it is another
+  stairRiser:   r({ value: 7.75, ohio: 8.25, text: 'Riser height at most 7¾ in (a house in Ohio: 8¼ in)', source: `IRC 2021 R311.7.5.1, recalled; ${RCO('311.7.5.1')}`, status: 'Ohio verified, the other to verify' }),
   stairRiserAll: { value: 7, text: 'Risers at most 7 in, except in houses and inside flats (7¾ in there)', source: '2024 Ohio Building Code 1011.5.2 and exception 3 (IBC 2021), read 21 Dec 2026 at codes.iccsafe.org/content/OHBC2024P2/chapter-10-means-of-egress', status: 'verified' },
-  stairTread:   r({ value: 10, text: 'Tread depth at least 10 in', source: 'IRC 2021 R311.7.5.2' }),
-  stairWidth:   r({ value: 36, text: 'Stair at least 36 in wide', source: 'IRC 2021 R311.7.1' }),
-  stairHead:    r({ value: 80, text: 'Headroom at least 6 ft 8 in over the stair', source: 'IRC 2021 R311.7.2' }),
-  stairFlight:  r({ value: 151, text: 'A flight rises at most 12 ft 7 in between floors or landings', source: 'IRC 2021 R311.7.3' }),
-  stairLanding: r({ value: 36, text: 'A landing at the top and bottom of each stair, as wide as the stair and at least 36 in deep', source: 'IRC 2021 R311.7.6' }),
-  guard:        r({ value: 42, text: 'Guard at least 42 in high at an open edge (houses: 36 in)', source: 'IBC 1015.3; houses IRC R312.1.2' }),
+  stairTread:   r({ value: 10, ohio: 9, text: 'Tread depth at least 10 in (a house in Ohio: 9 in)', source: `IRC 2021 R311.7.5.2, recalled; ${RCO('311.7.5.2')}`, status: 'Ohio verified, the other to verify' }),
+  stairWidth:   read({ value: 36, text: 'Stair at least 36 in wide', source: RCO('311.7.1') }),
+  stairHead:    read({ value: 80, text: 'Headroom at least 6 ft 8 in over the stair', source: RCO('311.7.2') }),
+  stairFlight:  r({ value: 151, ohio: 148.5, text: 'A flight rises at most 12 ft 7 in between floors or landings (a house in Ohio: 12 ft 4½ in)', source: `IRC 2021 R311.7.3, recalled; ${RCO('311.7.3')}`, status: 'Ohio verified, the other to verify' }),
+  stairLanding: read({ value: 36, text: 'A landing at the top and bottom of each stair, as wide as the stair and at least 36 in deep (an indoor stair may do without the one at the top if no door swings over it)', source: RCO('311.7.6') }),
+  guard:        r({ value: 42, ohio: 36, text: 'Guard at least 42 in high at an open edge (a house in Ohio: 36 in)', source: `IBC 1015.3, recalled; ${RCO('312.1.2')}`, status: 'Ohio verified, the other to verify' }),
   openEdge:     { text: 'Nothing stands on, and no door opens onto, a floor that is not there', source: 'Physical', status: 'physical' },
   // Lifts (2026-12-18)
-  liftCar:      r({ value: 80, depth: 54, text: 'Lift car at least 51 in deep and 80 in wide with a centred door', source: '2010 ADA Standards, Table 407.4.1' }),
-  liftDoor:     r({ value: 42, text: 'Lift door at least 42 in clear when centred', source: '2010 ADA Standards, Table 407.4.1' }),
+  liftCar:      read({ value: 80, depth: 54, cars: [[80, 51, 42], [54, 80, 36], [60, 60, 36]], text: 'Lift car 80 in wide and 51 deep with a 42 in door, or 54 wide and 80 deep or 60 × 60 with a 36 in door', source: ADA('Table 407.4.1') }),
+  liftDoor:     read({ value: 42, least: 36, text: 'Lift door at least 36 in clear, and 42 in a car wider than it is deep with its door in the middle', source: ADA('Table 407.4.1') }),
   liftStretcher: r({ value: 84, width: 24, text: 'In a building of four or more storeys one car holds a 24 × 84 in stretcher lying flat', source: 'IBC 3002.4' }),
   liftLanding:  { value: 60, text: 'Clear floor in front of a lift door, 60 in deep', source: 'Design default: a 60 in wheelchair turning circle', status: 'design rule' },
-  stairWinderNarrow: r({ value: 6, text: 'A tread that turns (a winder, or a curved stair) at least 6 in deep at its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
-  stairWinderWalk: r({ value: 10, text: 'A tread that turns at least 10 in deep measured 12 in in from its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
-  stairRailH:   r({ value: 34, max: 38, text: 'Handrail 34 to 38 in above the nosings', source: 'IRC 2021 R311.7.8.1' }),
-  guardGap:     r({ value: 4, text: 'A guard on an open side has no opening a 4 in sphere passes through', source: 'IRC 2021 R312.1.3' }),
+  stairWinderNarrow: read({ value: 6, text: 'A tread that turns (a winder, or a curved stair) at least 6 in deep at its narrow end', source: RCO('311.7.5.2.1') }),
+  stairWinderWalk: r({ value: 10, ohio: 9, text: 'A tread that turns at least 10 in deep measured 12 in in from its narrow end (a house in Ohio: 9 in)', source: `IRC 2021 R311.7.5.2.1, recalled; ${RCO('311.7.5.2.1')}`, status: 'Ohio verified, the other to verify' }),
+  stairRailH:   read({ value: 34, max: 38, text: 'Handrail 34 to 38 in above the nosings', source: RCO('311.7.8.1') }),
+  guardGap:     read({ value: 4, text: 'A guard on an open side has no opening a 4 in sphere passes through (4⅜ in beside a stair)', source: RCO('312.1.3') }),
   // Pitched roofs (2026-12-23)
   roofOpening:  { text: 'A window or a door ends below the underside of the roof over its wall', source: 'Physical', status: 'physical' },
   // closets and cabinets drawn as one run (casework.js): how they are made. None of these is a code
@@ -88,12 +95,13 @@ export const RULES = {
   caseDoor:     { value: 24, slide: 48, drawer: 36, text: 'A door up to 24 in wide, a sliding door up to 48, a drawer up to 36', source: 'Typical cabinet sizes', status: 'recalled, to verify' },
   caseSpan:     { value: 36, text: 'A closet shelf or rail is held up at least every 36 in', source: 'Typical closet fitting', status: 'recalled, to verify' },
   caseRail:     { value: 66, two: [40, 80], text: 'A hanging rail 66 in above the floor, or two at 40 and 80 in', source: 'Typical closet fitting', status: 'recalled, to verify' },
+  doorLeaf:     r({ value: 1.75, lining: 0.75, handle: 36, text: 'A door drawn in 3D: a leaf 1¾ in thick in a frame ¾ in thick, its handle 36 in up', source: 'Typical door sizes, for the drawing only: nothing is judged by them' }),
   caseShape:    { text: 'A run of closets or cabinets has room to turn its corners and never crosses itself', source: 'Physical', status: 'physical' },
   caseDoorway:  { text: 'Nothing is built across a door or an open doorway', source: 'Physical', status: 'physical' },
   caseWindow:   { text: 'A tall run stands in front of a window', source: 'Stroom design note', status: 'design rule' },
   roofPiece:    { text: 'Nothing stands higher than the underside of the roof over it', source: 'Physical', status: 'physical' },
   roofRest:     { text: 'Each eave of a roof has something under it: a wall, a post or a beam. Stroom only sees whether any wall is there, not whether it is strong enough', source: 'Stroom design note, not a structural check', status: 'design rule' },
-  slopeCeil:    r({ value: 84, low: 60, area: 70, text: 'Under a sloping ceiling, a living room or bedroom needs 70 sf where the ceiling is at least 5 ft high, and 7 ft over at least half of that', source: 'IRC 2021 R304.1, R304.3 and R305.1 exception 1' }),
+  slopeCeil:    read({ value: 84, low: 60, area: 70, text: 'Under a sloping ceiling, a living room or bedroom needs 70 sf where the ceiling is at least 5 ft high, and 7 ft over at least half of that', source: RCO('304.1, 304.3 and 305.1 exception 1') }),
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 
@@ -109,3 +117,6 @@ export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' :
 export const CELL_IN = 6;          // one grid cell = 6 inches
 export const CELL_FT = CELL_IN / 12;
 export const cellsFor = (inches) => Math.ceil(inches / CELL_IN - 1e-9);
+
+/** Ohio's own number for a house, added to a remark judged by the model code's: ' (a house in Ohio: 9 in)'. */
+export const inOhio = (k) => (RULES[k].ohio == null ? '' : ` (a house in Ohio: ${RULES[k].ohio} in)`);

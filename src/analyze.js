@@ -2,7 +2,7 @@
 // daylight and metrics. Pure function of the state; fast enough to run on every drag frame.
 import { underAt, eavesOf } from './roof.js';
 import { useOf, occupants } from './spaces.js';
-import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
+import { RULES, CELL_FT, cellsFor, kindOf, inOhio } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, wallOutline, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
@@ -469,7 +469,7 @@ export function analyze(s, opts = {}) {
   if (rooms.some((r) => r.open)) {
     for (const g of doors) if (g.valid && !g.entry) { let into = null; across(g, (ra, rb) => { if (ra !== rb) into ||= [ra, rb].map((r) => rooms[r]).find((r) => r?.open); }); if (into) add({ key: `open:${g.id}`, level: 'hard', rule: 'openEdge', msg: `A door leads into ${into.name}, where there is no floor`, at: { x: g.mid[0], y: g.mid[1] } }); }
     for (const p of furn) if (p.room?.open) add({ key: `open:${p.f.id}`, level: 'hard', rule: 'openEdge', msg: `${p.def.name} stands where there is no floor`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
-    for (const w of walls) if (w.kind === 'guard' && (w.height ?? 42) < RULES.guard.value) add({ key: `guard:${w.id}`, level: 'hard', rule: 'guard', msg: `Guard ${w.height} in high: at least ${RULES.guard.value} in`, at: { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 } });
+    for (const w of walls) if (w.kind === 'guard' && (w.height ?? 42) < RULES.guard.value) add({ key: `guard:${w.id}`, level: 'hard', rule: 'guard', msg: `Guard ${w.height} in high: at least ${RULES.guard.value} in${inOhio('guard')}`, at: { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 } });
   }
 
   // ---- clearance zones ----
@@ -480,7 +480,7 @@ export function analyze(s, opts = {}) {
     return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
   };
   furn.forEach((p, k) => {
-    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    if (!p.flat) for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
@@ -566,7 +566,7 @@ export function analyze(s, opts = {}) {
     }
     if (rm.habitable) {
       const side = cellsFor(RULES.roomDim.value * 12);
-      if (!fitsSquare(rm, roomOf, occ, F, side, false)) add({ key: `room:${rm.name}:dim`, level: rm.tag === 'Bedroom' ? 'hard' : 'soft', rule: 'roomDim', msg: `${rm.name} is narrower than 7 ft somewhere it matters`, at });
+      if (rm.tag !== 'Kitchen' && !fitsSquare(rm, roomOf, occ, F, side, false)) add({ key: `room:${rm.name}:dim`, level: rm.tag === 'Bedroom' ? 'hard' : 'soft', rule: 'roomDim', msg: `${rm.name} is narrower than 7 ft somewhere it matters`, at });
       if (!rm.windowCells.length && rm.tag !== 'Bedroom') add({ key: `room:${rm.name}:window`, level: 'soft', rule: 'livingWindow', msg: `${rm.name} has no window`, at });
     }
   }
@@ -794,8 +794,10 @@ export function analyze(s, opts = {}) {
       for (const o of lifts) if (o.id > pl.id && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:${o.id}`, level: 'hard', rule: 'liftCar', kind: 'geometry', msg: 'Two lifts overlap', at, stair: pl.id });
       if (pl.stop && blocked(pl.foot)) add({ key: `${k}:foot`, level: 'soft', rule: 'liftLanding', msg: `Less than ${RULES.liftLanding.value} in clear in front of the lift door`, at: ctr(pl.foot), stair: pl.id });
       if (!one) continue;
-      if (pl.width < RULES.liftCar.value || pl.depth < 51) add({ key: `${k}:car`, level: 'hard', rule: 'liftCar', msg: `Lift car ${pl.width} × ${pl.depth} in: at least 80 × 51 in with a centred door`, at, stair: pl.id });
-      if (pl.door < RULES.liftDoor.value) add({ key: `${k}:door`, level: 'hard', rule: 'liftDoor', msg: `Lift door ${pl.door} in: at least ${RULES.liftDoor.value} in`, at, stair: pl.id });
+      // the sizes of the table the standard allows (rules.js): the car has to be one of them, and its door as wide as that one asks
+      const cars = RULES.liftCar.cars.filter(([w, d]) => pl.width >= w && pl.depth >= d), wide = cars.length ? Math.min(...cars.map((c) => c[2])) : RULES.liftDoor.least;
+      if (!cars.length) add({ key: `${k}:car`, level: 'hard', rule: 'liftCar', msg: `Lift car ${pl.width} × ${pl.depth} in: at least 80 × 51, 60 × 60 or 54 × 80 in`, at, stair: pl.id });
+      if (pl.door < wide) add({ key: `${k}:door`, level: 'hard', rule: 'liftDoor', msg: `Lift door ${pl.door} in: at least ${wide} in${cars.length ? ' for a car of this size' : ''}`, at, stair: pl.id });
       if ((opts.tall || 1) >= 4 && pl === lifts[0] && !lifts.some((x) => holds(x.width, x.depth, RULES.liftStretcher.value, RULES.liftStretcher.width))) add({ key: 'lift:stretcher', level: 'hard', rule: 'liftStretcher', msg: 'No lift car here holds a 24 × 84 in stretcher', at, stair: pl.id });
     }
     for (const pl of ownSt) if (!pl.lift) {
@@ -805,13 +807,14 @@ export function analyze(s, opts = {}) {
       for (const f of pl.frames || []) if (f.c) {
         const hwc = pl.width / 12, rin = Math.max(2 / 6, 1 / Math.abs(f.c) - hwc), dphi = (pl.T / 6) * Math.abs(f.c), narrow = rin * dphi * 6, walk = (rin + 2) * dphi * 6, mid = ctr(pl.steps.find((x) => x.run === f.k)?.poly || pl.outline);
         if (narrow < RULES.stairWinderNarrow.value - 1e-9) add({ key: `${k}:narrow:${f.k}`, level: 'hard', rule: 'stairWinderNarrow', msg: `Run ${f.k + 1} turns so tightly its treads are ${Math.floor(narrow * 10) / 10} in at the narrow end: at least ${RULES.stairWinderNarrow.value} in`, at: mid, stair: pl.id });
-        if (walk < RULES.stairWinderWalk.value - 1e-9) add({ key: `${k}:walk:${f.k}`, level: 'hard', rule: 'stairWinderWalk', msg: `Run ${f.k + 1}: treads ${Math.floor(walk * 10) / 10} in deep 12 in from the narrow end: at least ${RULES.stairWinderWalk.value} in`, at: mid, stair: pl.id });
+        if (walk < RULES.stairWinderWalk.value - 1e-9) add({ key: `${k}:walk:${f.k}`, level: 'hard', rule: 'stairWinderWalk', msg: `Run ${f.k + 1}: treads ${Math.floor(walk * 10) / 10} in deep 12 in from the narrow end: at least ${RULES.stairWinderWalk.value} in${inOhio('stairWinderWalk')}`, at: mid, stair: pl.id });
       }
       if (pl.rails?.length && (pl.rails[0].h < RULES.stairRailH.value - 1e-9 || pl.rails[0].h > RULES.stairRailH.max + 1e-9)) add({ key: `${k}:railh`, level: 'soft', rule: 'stairRailH', msg: `Railing ${pl.rails[0].h} in above the nosings: ${RULES.stairRailH.value} to ${RULES.stairRailH.max} in`, at, stair: pl.id });
       if (pl.rails?.some((r) => (r.kind || 'posts') === 'posts')) add({ key: `${k}:gap`, level: 'soft', rule: 'guardGap', msg: `A railing of a top rail on posts leaves openings wider than ${RULES.guardGap.value} in: glass, slats or solid close them`, at, stair: pl.id });
-      if (pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
+      if (pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in${inOhio('stairTread')}`, at, stair: pl.id });
       if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
       if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : pl.shape === 'runs' ? 'a landing between two runs' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
+      else if (pl.flightRise > RULES.stairFlight.ohio + 1e-9) add({ key: `${k}:flight`, level: 'soft', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise * 10) / 10} in: over ${RULES.stairFlight.ohio} in, the limit for a house in Ohio`, at, stair: pl.id });
       if (blocked(pl.outline) || pl.near && blocked(pl.near)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });
       // the landing at the foot has to be floor: the opening of the stair (or lift) that arrives here may reach under it
