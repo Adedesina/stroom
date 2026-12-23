@@ -9,14 +9,20 @@
 // Only what is really let into something is cut out of it by csg.js: a tread's end in a stringer, a bracket's foot on a wall, its top under the rail.
 import * as csg from './csg.js';
 import { triangulate, volume, plate, mapped } from './loft.js';
-import { CELL, WRAP, layoutOf, plan, noseLine, under, capRound } from './stairline.js';
+import { CELL, WRAP, around, layoutOf, plan, noseLine, under, capRound } from './stairline.js';
 
 const { READY } = csg, minus = (a, l) => tidy(csg.minus(a, l)), joined = (l) => tidy(csg.joined(l));
 const I = (x) => x / CELL, lerp = (a, b, k) => a + (b - a) * k, mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)], clamp = (x, a, b) => Math.max(a, Math.min(b, x)), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (a) => Math.hypot(a[0], a[1]);
 const outward = (m) => (volume(m) < 0 ? { v: m.v, t: m.t.map(([a, b, c]) => [a, c, b]) } : m);
 
 // a ring in the plan from height a to height b
-const slabOf = (ring, a, b) => { const m = plate(ring, [], a, b); return m.say ? m : mapped(m, ([x, d, y]) => [x, y, d]); };
+const slabOf = (ring, a, b) => { const m = plate(ring, [], a, b); return m.say ? m : unslivered(mapped(m, ([x, d, y]) => [x, y, d])); };
+// an outline with several corners in one straight line can come cut into triangles without area: each of those and the one along its long edge are cut the other way
+function unslivered(m) {
+  const v = m.v, t = m.t.map((q) => [...q]), flat = ([a, b, c]) => Math.abs(v[a][2] - v[b][2]) < 1e-9 && Math.abs(v[a][2] - v[c][2]) < 1e-9, L = (a, b) => Math.hypot(v[a][0] - v[b][0], v[a][1] - v[b][1]), slim = (q) => { const [a, b, c] = q.map((i) => v[i]), l = Math.max(L(q[0], q[1]), L(q[1], q[2]), L(q[2], q[0])); return Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-5 * l; };
+  for (let n = 0, more = true; more && n < 60; n++) { more = false; for (let i = 0; i < t.length; i++) { const q = t[i]; if (!flat(q) || !slim(q)) continue; const e = [0, 1, 2].map((k) => L(q[k], q[(k + 1) % 3])), k = e.indexOf(Math.max(...e)), a = q[k], b = q[(k + 1) % 3], c = q[(k + 2) % 3], j = t.findIndex((r) => flat(r) && [0, 1, 2].some((h) => r[h] === b && r[(h + 1) % 3] === a)); if (j < 0) continue; const o = t[j].find((x) => x !== a && x !== b); t[i] = [c, a, o]; t[j] = [b, c, o]; more = true; } }
+  return { ...m, t };
+}
 
 // ---------- a zone between level lines ----------
 // zones: [{ a, b, lo, hi, more? }] one after another along t; lo and hi are heights, or functions of t. edge: the two lines its ends lie on; st: the places it is divided at.
@@ -96,9 +102,16 @@ function filleted(P, r) {
   out.push(P[P.length - 1]); return out;
 }
 
+// only the corners a line needs: what lies straight between two others (to 1/500 in) is left out, so that a long straight rail is light
+function sparse(L) {
+  const out = [L[0]]; let a = 0; const on = (i, j) => { const p = L[i], d = v3.sub(L[j], p), l = Math.hypot(...d); if (l < 1e-9 || l > 60) return false; for (let k = i + 1; k < j; k++) { const q = v3.sub(L[k], p), f = clamp(v3.dot(q, d) / (l * l), 0, 1); if (Math.hypot(q[0] - d[0] * f, q[1] - d[1] * f, q[2] - d[2] * f) > 0.002) return false; } return true; };
+  while (a < L.length - 1) { let b = a + 1; while (b + 1 < L.length && on(a, b + 1)) b++; out.push(L[b]); a = b; } return out;
+}
 // a cut can leave triangles of no area: corners in one place become one, and one whose middle corner lies on its long side is turned with its neighbour there
 function tidy(m) {
-  if (m.say) return m; const V = m.v.map(inch), T = m.t.map((t) => [...t]), h = ([a, b, c]) => { const e = [v3.sub(V[b], V[a]), v3.sub(V[c], V[b]), v3.sub(V[a], V[c])].map((x) => Math.hypot(...x)), n = v3.x(v3.sub(V[b], V[a]), v3.sub(V[c], V[a])), l = Math.max(...e); return { l, k: e.indexOf(l), s: Math.min(...e), j: e.indexOf(Math.min(...e)), h: Math.hypot(...n) / (l || 1) }; };
+  if (m.say) return m; const V = m.v.map(inch), T = m.t.map((t) => [...t]), d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2, h = ([a, b, c]) => {
+    const p = V[a], q = V[b], r = V[c], e0 = Math.sqrt(d2(p, q)), e1 = Math.sqrt(d2(q, r)), e2 = Math.sqrt(d2(r, p)), l = Math.max(e0, e1, e2), s = Math.min(e0, e1, e2), ux = q[0] - p[0], uy = q[1] - p[1], uz = q[2] - p[2], wx = r[0] - p[0], wy = r[1] - p[1], wz = r[2] - p[2], nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+    return { l, k: l === e0 ? 0 : l === e1 ? 1 : 2, s, j: s === e0 ? 0 : s === e1 ? 1 : 2, h: Math.sqrt(nx * nx + ny * ny + nz * nz) / (l || 1) }; };
   let any = false; for (let n = 0; n < 200; n++) {
     let i = -1, q; for (let j = 0; j < T.length; j++) { q = h(T[j]); if (q.h < 2e-6) { i = j; break; } } if (i < 0) break; any = true; const t = T[i];
     if (q.s < 1e-4) { const a = t[q.j], b = t[(q.j + 1) % 3]; for (let j = T.length - 1; j >= 0; j--) { T[j] = T[j].map((x) => (x === b ? a : x)); const [x, y, z] = T[j]; if (x === y || y === z || z === x) T.splice(j, 1); } continue; }
@@ -183,7 +196,7 @@ function build(pl, ctx) {
     else if (post) { const Z = wallSkin(lay, w, N), m = Z.say ? Z : joined([post, Z]); if (m.say) bad.push(`the wall that runs on from the pole: ${m.say}`); put(`side:${x}`, 'sidewall', 'structure', `${w.name}, a solid round pole that runs on as a wall`, mat, m.say ? post : m, sm); }
     else { w.mesh = through((q, n) => wallSkin(lay, q, n), wallSkin(lay, w, N)); put(`side:${x}`, 'sidewall', 'structure', w.name, mat, w.mesh, sm); if (w.mesh.say) w.mesh = null; }
     if (w.groove && s.groove.mat) for (const [i, Q] of runsOf(N, (q) => q.g?.f === 1).entries()) meet(put(`groove:${x}${i ? `.${i}` : ''}`, 'cap', 'finish', 'Strip in the groove', s.groove.mat, along(Q, (q) => [[q.g.y0, q.g.b], [q.g.y1, q.g.b], [q.g.y1, q.g.b + Math.min(0.2, w.groove.d / 2)], [q.g.y0, q.g.b + Math.min(0.2, w.groove.d / 2)]]), sm, post), `side:${x}`);
-    if (w.back) { const linings = (w, N) => runsOf(N, (q) => (q.h == null || q.h > WRAP) && (q.xe == null || q.xe * CELL >= capRound(w, q.th * CELL) - 1e-6) && !(w.on?.closes && (q.on ?? 0) > w.skipLining - I(1.6 * w.thick + 2))).map((Q) => along(Q, (q) => { const th = q.th * CELL, a = w.under(q) + (q.eb || 0), b = w.top(q.s) - Math.min(capRound(w, th), Math.max(0, (w.top(q.s) - w.under(q)) * 0.7)); const h = q.h ?? 1, y = th / 2 * (1 + h), y2 = y + w.back * h; return [[y, a], [y2, a], [y2, b], [y, b]]; })); linings(w, N).forEach((m, i) => meet(put(`lining:${x}${i ? `.${i}` : ''}`, 'cap', 'finish', `Lining of the ${x === 'l' ? 'left' : 'right'} side wall`, s.back.mat || 'steel', through((q, n) => linings(q, n)[i], m), sm, w.on?.closes ? wallM : post), `side:${x}`)); }
+    if (w.back) { const linings = (w, N) => runsOf(N, (q) => (q.h == null || q.h > WRAP) && (q.xe == null || q.xe * CELL >= capRound(w, q.th * CELL) - 1e-6) && !(w.on?.closes && (q.on ?? 0) > w.skipLining - I(1.6 * w.thick + 2))).map((Q) => along(Q, (q) => { const th = q.th * CELL, a = w.under(q) + (q.eb || 0), b = w.top(q.s) - Math.min(capRound(w, th), Math.max(0, (w.top(q.s) - w.under(q)) * 0.7)); const h = q.h ?? 1, y = th / 2 * (1 + h), y2 = y + around(w, th, h); return [[y, a], [y2, a], [y2, b], [y, b]]; })); linings(w, N).forEach((m, i) => meet(put(`lining:${x}${i ? `.${i}` : ''}`, 'cap', 'finish', `Lining of the ${x === 'l' ? 'left' : 'right'} side wall`, s.back.mat || 'steel', through((q, n) => linings(q, n)[i], m), sm, w.on?.closes ? wallM : post), `side:${x}`)); }
     if (lit) for (const [i, Q] of runsOf(N, (q) => w.lit(q) === 1).entries()) meet(put(`light:${x}${i ? `.${i}` : ''}`, 'lightstrip', 'light', `Light along the foot of the ${x === 'l' ? 'left' : 'right'} wall`, 'light', along(Q, (q) => { const z = w.litAt(q) + w.litH - 0.04, a = w.litD - M.lw - 0.04, b = w.litD - 0.04; return [[a, z - 0.15], [b, z - 0.15], [b, z], [a, z]]; }), { ...sm, warm: B.light.warm || 2700 }), `side:${x}`);
   }
 
@@ -195,7 +208,7 @@ function build(pl, ctx) {
     if (s0 < r.N[0].s) s0 = r.N[0].s; if (s1 > r.N[r.N.length - 1].s) s1 = r.N[r.N.length - 1].s;
     const V = r.N.filter((n) => n.s > s0 + 0.02 && n.s < s1 - 0.02), at = (s) => { let i = r.N.findIndex((n) => n.s > s); if (i < 0) i = r.N.length - 1; i = Math.max(1, i); const a = r.N[i - 1], b = r.N[i], f = clamp((s - a.s) / (b.s - a.s || 1), 0, 1); return { p: mix(a.o, b.o, f), over: mix(over(a), over(b), f), n: (f > 0.5 ? b : a).n, s, a: f > 0.5 ? b : a }; }; 
     const flat = [at(s0), ...V.map((n) => ({ p: n.o, over: over(n), n: n.n, s: n.s })), at(s1)].map((n) => Object.assign([n.p[0] * CELL, n.p[1] * CELL, r.z(n.s), n.s], { x: n.over })), up = flat.map((p, i) => { const a = flat[Math.max(0, i - 1)], b = flat[Math.min(flat.length - 1, i + 1)], h = len(sub(b, a)) || 1, k = (b[2] - a[2]) / h; return Object.assign([p[0], p[1], p[2], k], { x: p.x }); });
-    const line = r.hold === 'top' ? up : filleted(up, 2.5);
+    const line = r.hold === 'top' ? up : sparse(filleted(up, 2.5));
     // its two ends
     for (const z of [0, 1]) {
       const A = z ? line[line.length - 1] : line[0], b = z ? line[line.length - 2] : line[1], h = len(sub(A, b)) || 1, d = [(A[0] - b[0]) / h, (A[1] - b[1]) / h], k = (A[2] - b[2]) / h, add = [];
@@ -231,7 +244,7 @@ function build(pl, ctx) {
 const narrow = (lay, r, sg) => Math.min(...lay.flights.map((fl) => Math.min(...fl.ts.slice(0, -1).map((t, i) => { const h = fl.half(t)[sg < 0 ? 0 : 1] - r.inn; return (1 - sg * fl.bend(t) * h) * (fl.ts[i + 1] - t) * CELL; }))));
 const poleMesh = (p, z) => slabOf(Array.from({ length: 48 }, (_, j) => [p.at[0] + p.r * Math.cos(Math.PI * j / 24), p.at[1] + p.r * Math.sin(Math.PI * j / 24)]), z - 6, z + 6);
 // a short piece of a side wall round s, to cut a bracket's foot to: the same corners as the wall has
-function piece(lay, w, s, reach) { const N = plan(w); let i = N.findIndex((q) => q.s > s); if (i < 0) i = N.length - 1; const c = mix(N[i].i, N[i].o, 0.5); let a = Math.max(0, i - 1), b = i; const far = (q) => len(sub(mix(q.i, q.o, 0.5), c)) * CELL > reach; while (a > 0 && !far(N[a])) a--; while (b < N.length - 1 && !far(N[b])) b++; if (b - a < 1) return null; const m = wallSkin(lay, w, N.slice(a, b + 1)); return m.say ? null : m; }
+function piece(lay, w, s, reach) { const N = plan(w); let i = N.findIndex((q) => q.s > s); if (i < 0) i = N.length - 1; let a = Math.max(0, i - 1), b = i; const c = mix(mix(N[a].i, N[a].o, 0.5), mix(N[b].i, N[b].o, 0.5), clamp((s - N[a].s) / (N[b].s - N[a].s || 1), 0, 1)); const far = (q) => len(sub(mix(q.i, q.o, 0.5), c)) * CELL > reach; while (a > 0 && !far(N[a])) a--; while (b < N.length - 1 && !far(N[b])) b++; if (b - a < 1) return null; const m = wallSkin(lay, w, N.slice(a, b + 1)); return m.say ? null : m; }
 // of what is left after a cut, the piece that counts: crumbs on the far side of a rail or a wall are dropped
 function biggest(m) {
   const p = m.v.map((_, i) => i), find = (i) => { while (p[i] !== i) i = p[i] = p[p[i]]; return i; }; for (const [a, b, c] of m.t) { p[find(a)] = find(b); p[find(b)] = find(c); } const G = new Map(); for (const t of m.t) { const g = find(t[0]); if (!G.has(g)) G.set(g, []); G.get(g).push(t); } if (G.size < 2) return m;
@@ -244,7 +257,7 @@ function biggest(m) {
 export function shaded(part, deg = 32, FT = 0.5) {
   const V = part.v.map(([x, y, z]) => [x * FT, z / 12, y * FT]), T = part.t, N = [], C = Math.cos(deg * Math.PI / 180), pos = new Float32Array(T.length * 9), nor = new Float32Array(T.length * 9), at = V.map(() => []);
   T.forEach(([a, b, c], i) => { const p = V[a], q = V[b], r = V[c], n = v3.x(v3.sub(r, p), v3.sub(q, p)), l = Math.hypot(...n) || 1; N.push([n[0] / l, n[1] / l, n[2] / l]); at[a].push(i); at[b].push(i); at[c].push(i); });
-  const ang = (i, k) => { const t = T[i], p = V[t[k]], u = v3.unit(v3.sub(V[t[(k + 1) % 3]], p)), w = v3.unit(v3.sub(V[t[(k + 2) % 3]], p)); return Math.acos(clamp(v3.dot(u, w), -1, 1)); }, A = T.map((_, i) => [ang(i, 0), ang(i, 1), ang(i, 2)]);
+  const ang = (i, k) => { const t = T[i], p = V[t[k]], u = v3.unit(v3.sub(V[t[(k + 1) % 3]], p)), w = v3.unit(v3.sub(V[t[(k + 2) % 3]], p)); return Math.acos(clamp(v3.dot(u, w), -1, 1)); }, A = T.map(([a, b, c], i) => { const w = Math.min(0.08, Math.hypot(...v3.x(v3.sub(V[b], V[a]), v3.sub(V[c], V[a])))) + 1e-9; return [ang(i, 0) * w, ang(i, 1) * w, ang(i, 2) * w]; });      // a face of less than 6 square inches counts for less: a small round at its edge does not darken a whole wall
   T.forEach((t, i) => { for (let k = 0; k < 3; k++) { let s = [0, 0, 0]; for (const j of at[t[k]]) if (v3.dot(N[i], N[j]) > C) s = v3.add(s, N[j], A[j][T[j].indexOf(t[k])]); s = v3.unit(s); const o = i * 9 + (2 - k) * 3; pos.set(V[t[k]], o); nor.set(s, o); } });
   return { pos, nor };
 }

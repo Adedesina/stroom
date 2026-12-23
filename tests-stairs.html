@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Stroom stair tests</title>
 <style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
-<body><h1 style="font:600 18px sans-serif">Stair tests (S01 on): lines, widths, solids, holds, refusals, handles, mirror, well</h1><div id="sum"></div><div id="out"></div>
+<body><h1 style="font:600 18px sans-serif">Stair tests (S01 on): lines, widths, solids, holds, refusals, handles, mirror, well, random ones</h1><div id="sum"></div><div id="out"></div>
 <script type="module">
 // The engine of src/stairline.js, src/stairparts.js and the plan in src/stairs.js (docs/geometry/STAIRS.md). The stairs here are labelled test data.
 import * as S from './src/stairs.js';
@@ -11,6 +11,7 @@ import { clashesOf } from './src/stairclash.js';
 import { closed, volume } from './src/loft.js';
 import { applyOp, baseState, OPEN_SITE } from './src/model.js';
 import { ringArea } from './src/walls.js';
+import { randomStair, judge, missingOf } from './tests/bench/stairs_random.js';
 const out = document.getElementById('out'); let fails = 0, passes = 0; const results = {}; let cur = '';
 const sec = (id, title) => { cur = id; results[id] = results[id] ?? true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${title}</h2>`); };
 const ok = (name, cond, extra = '') => { cond ? passes++ : (fails++, results[cur] = false); const d = document.createElement('div'); d.className = cond ? 'p' : 'f'; d.textContent = `${cond ? 'PASS' : 'FAIL'} · ${name} ${extra}`; out.append(d); };
@@ -90,6 +91,21 @@ sec('S09', 'the opening in the floor above');
 
 sec('S10', 'the four looks');
 for (const [look, title] of S.LOOKS) for (const name of ['a U with a landing, walls, rails, light', 'a tight spiral, open risers', 'a free line round a bed, its wall running on']) { const [st, rise] = EX[name], b = S.buildDefaults(look, st, rise, 12), say = S.sayBuild({ ...st, build: b }, rise, 12); ok(`${title} on ${name}`, !say, say || (b ? `walls ${[b.side.l, b.side.r].map((x) => (x ? `${x.thick} in` : 'none')).join(' and ')}` : 'as it was')); }
+
+sec('S11', 'random stairs that once came out wrong');
+{ const deps = { stairPlan: S.stairPlan, partsOfStair, clashesOf };
+  for (const [seed, what] of [[62, 'an inner corner between two runs'], [368, 'a sharp one'], [470, 'a skew landing'], [543, 'two waists at a landing'], [576, 'a lined wall beside a room wall'], [118, 'a rail with no room for posts'], [34, 'a wall that runs on from the pole of a tight spiral'], [195, 'a landing much longer on one side'], [255, 'a wall that passes just over itself'], [875, 'a rail on a wall as steep as a ladder'], [971, 'another one']]) {
+    const r = judge(randomStair(seed), deps); ok(`${seed}: ${what}`, r.state === 'built' && r.sound && !r.missing.length, r.say || [...(r.clashes || []), ...(r.open || []), ...(r.flicker || [])].map((x) => x.say).concat(r.missing || []).join('; ')); }
+  for (const [seed, word] of [[84, 'runs into itself'], [656, 'wide'], [446, 'nothing between them']]) { const r = judge(randomStair(seed), deps); ok(`${seed} cannot be built and says so`, r.state === 'refused' && r.say.includes(word), r.say || r.state); }
+  { const q = randomStair(875); ok('a rail steeper than a ladder is made, and the stair says so', /steeper than a ladder/.test((partsOfStair(S.stairPlan(q.st, q.rise, q.slab)).notes || []).join(' '))); }
+  // a few steps up, under a floor that is lower than the handrail at the foot: nothing below the floor, and the opening goes round the rails and the walls that run on
+  const low = (runs, n, b, width = 36) => judge({ seed: 0, st: base({ width, runs, build: make(b) }), rise: n * 7.4, slab: 12, walls: [], covers: [], trouble: [] }, deps), good = (n, r) => ok(n, r.state === 'built' && r.sound && !r.missing.length, r.say || [...(r.clashes || []), ...(r.open || []), ...(r.flicker || [])].map((x) => x.say).join('; '));
+  const U = (gap, a, b) => [{ a: 0, b: 0, d: 0, n: a }, { a: (a - 1) * 11 / 6, b: (36 + gap) / 6, d: Math.PI, n: b }], two = (o, h) => ({ side: { l: W(o), r: W(o) }, rail: { l: HAND(h), r: HAND(h) } });
+  good('a U of two and three risers', low(U(20, 2, 3), 5, two({ thick: 8 }, { end: 'straight' }))); good('one with walls 5 in apart', low(U(8, 2, 3), 5, two({ thick: 1.5 }, { end: 'down' }))); good('three risers and a wall that runs on under the floor above', low([{ a: 0, b: 0, d: 0, n: 3 }], 3, { side: { l: W(), r: W({ past: 0, on: { pts: [[0, 4], [-6, 4.6], [-12, 8]], up: 24 } }) } }));
+  { const st = base({ width: 48, runs: [{ a: 0, b: 0, d: 0, n: 9 }, { a: 88 / 6, b: 68 / 6, d: Math.PI, n: 10 }], build: make({ side: { l: null, r: W({ thick: 8 }) } }) }), w = layoutOf(S.stairPlan(st, 144, 12)).side.r, c = w.N.filter((q) => q.cor), z = c.map((q) => w.top(q.s)); ok('the wall round the short inside of a U is level from corner to corner', c.length === 2 && near(z[0], z[1], 1e-3), z.map((v) => v.toFixed(3)).join(' and ')); }
+  // the one stand-in the judge takes: brackets for posts, and only with the words that say why
+  const q = randomStair(118), pl = S.stairPlan(q.st, q.rise, q.slab), g = partsOfStair(pl), said = [].concat(g.notes || []).join(' '), some = (k) => g.parts.filter((p) => p.part !== k);
+  ok('posts may be brackets where it says that there is no room', !missingOf(q, pl, some('post'), said).includes('posts') && /too narrow/.test(said), said); ok('not without the words', missingOf(q, pl, some('post'), '').includes('posts')); ok('not without the brackets', missingOf(q, pl, some('post').filter((p) => p.part !== 'bracket'), said).includes('posts')); }
 
 sec('PERF', 'quick enough to pull');
 for (const name of Object.keys(EX).slice(0, 5)) { const q = EX[name], ts = [], dr = []; for (let i = 0; i < 7; i++) { const st = structuredClone(q[0]); st.width += i / 8; let t = performance.now(); partsOfStair(S.stairPlan(st, q[1], 12)); ts.push(performance.now() - t); t = performance.now(); partsOfStair(S.stairPlan({ ...st }, q[1], 12), { draft: true }); dr.push(performance.now() - t); } const mid = (a) => a.sort((x, y) => x - y)[3]; ok(name, mid(dr) < 250, `whole ${mid(ts).toFixed(0)} ms, while pulled ${mid(dr).toFixed(0)} ms`); }
