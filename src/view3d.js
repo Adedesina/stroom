@@ -7,12 +7,21 @@ import { ringArea } from './walls.js';
 import { buildLook, loadStyle, saveStyle, hexStr, LINE_PX, labMix } from './style.js';
 
 const FT = 0.5;                    // cell -> ft
+// the joints between boards, bricks or shingles, darker under each course, fading out where they would be finer than the screen can show
+const LINES = `
+          float joint = 0.0; { vec3 nw = abs(vWay); float up = vAt.y / uStep, al = (nw.x > nw.z ? vAt.z : vAt.x);
+            if (uWay < 1.5) { float a = fwidth(up), f = fract(up); joint = ((1.0 - smoothstep(0.0, a * 1.3 + 0.03, f)) * 0.34 + smoothstep(0.55, 1.0, f) * 0.05) * (1.0 - smoothstep(0.25, 0.7, a)); }
+            else if (uWay < 2.5) { float q = al / uStep, a = fwidth(q), f = abs(fract(q) - 0.5); joint = (1.0 - smoothstep(0.04, 0.04 + a * 1.4, f)) * 0.3 * (1.0 - smoothstep(0.2, 0.6, a)); }
+            else { float a = fwidth(up), f = fract(up), q = al / 0.6667 + 0.5 * mod(floor(up), 2.0), b = fwidth(q), e = fract(q); joint = max((1.0 - smoothstep(0.08, 0.08 + a * 1.2, f)), (1.0 - smoothstep(0.03, 0.03 + b * 1.2, e))) * -0.22 * (1.0 - smoothstep(0.25, 0.8, a)); } }`;
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 import { furnArt } from './render.js';
 import { liftPiece } from './lift3d.js';
 import { builtSoon, edgesOf } from './built.js';
 import { clipMesh, normals } from './loft.js';
+import { footprint } from './levels.js';
 import { railMesh, stairMesh } from './stairs.js';
+import { roofOf } from './roofbuilt.js';
+import { dress, dressRoof, trims, okLook, FACES } from './finish.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -50,6 +59,14 @@ function shadeOf(m) {
   const wide = t.map((T) => [0, 1, 2].map((i) => { const a = v[T[i]], b = v[T[(i + 1) % 3]], c = v[T[(i + 2) % 3]], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; return Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / (Math.hypot(...u) * Math.hypot(...w) || 1)))); }));
   t.forEach((T, f) => { if (!N[f]) return; for (const i of [T[0], T[2], T[1]]) { const s = [0, 0, 0]; for (const [g, c] of at[i]) if (N[g]) { const dot = N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2]; if ((t[g].s === T.s && dot > 0.3) || dot > 0.9997) for (let k = 0; k < 3; k++) s[k] += N[g][k] * wide[g][c]; } const l = Math.hypot(...s) || 1; pos.push((v[i][0] / 6) * FT, v[i][2] / 12, (v[i][1] / 6) * FT); nor.push(s[0] / l, s[2] / l, s[1] / l); } });
   return { pos: Float32Array.from(pos), nor: Float32Array.from(nor) };
+}
+// the outline of what stands on a level, holes filled: what is outside it is outdoors
+const outs = new WeakMap(), fpOf = (LA) => { let f = outs.get(LA.geo); if (!f) outs.set(LA.geo, (f = footprint(LA.geo))); return f; };
+// thin boards as one mesh for each colour, with their edges
+function boards(list, y, cutHere) {
+  const by = new Map(); for (const { color, mesh } of list) { let m = mesh; if (cutHere && Math.max(...m.v.map((p) => p[2])) > CUT * 12) { m = clipMesh(m, 2, CUT * 12, -1).mesh; if (!m?.t.length) continue; } if (!by.has(color)) by.set(color, []); by.get(color).push(m); }
+  return [...by].map(([color, L]) => { const pos = [], p = []; for (const m of L) { for (const T of m.t) for (const i of [T[0], T[2], T[1]]) pos.push((m.v[i][0] / 6) * FT, m.v[i][2] / 12 + y, (m.v[i][1] / 6) * FT); for (const e of edgesOf(m).list) if (e.cls === 'sharp') for (const i of [e.a, e.b]) p.push((m.v[i][0] / 6) * FT, m.v[i][2] / 12 + y, (m.v[i][1] / 6) * FT); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return { color, g, p }; });
 }
 // What was made for a floor stays as long as the thing it was made from: an edit on one floor makes that floor again, not the thirteen others. k: at which height, cut or not
 const madeOf = new WeakMap();
@@ -231,13 +248,15 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const mk = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, ...o });
     // tone shader: Lambert gives how lit a face is; the shader turns that into a tone between 'lit' and 'shade' of the paper/ink ramp
     // (OKLab, from style.js), and in Illustration adds engraved hatching whose density follows the tone.
-    const toned = (light, dark, o = {}) => {
-      const m = mk(0xffffff, o), u = { uLight: { value: new THREE.Color(light) }, uDark: { value: new THREE.Color(dark) }, uInk: { value: new THREE.Color(L.lines.crease) }, uHatch: hatchU, uSp: spU, uRef: { value: 1.9 } };
+    // lines: { way: 1 courses, 2 upright boards, 3 bricks, step: inches between them }, drawn on the surface at its real height, so they run on round corners and from floor to floor
+    const toned = (light, dark, o = {}, lines = null) => {
+      const m = mk(0xffffff, o), u = { uWay: { value: lines?.way || 0 }, uStep: { value: Math.max(0.5, lines?.step || 6) / 12 }, uLight: { value: new THREE.Color(light) }, uDark: { value: new THREE.Color(dark) }, uInk: { value: new THREE.Color(L.lines.crease) }, uHatch: hatchU, uSp: spU, uRef: { value: 1.9 } };
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, u);
-        sh.fragmentShader = 'uniform vec3 uLight; uniform vec3 uDark; uniform vec3 uInk; uniform float uHatch; uniform float uSp; uniform float uRef;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+        if (lines?.way) sh.vertexShader = 'varying vec3 vAt; varying vec3 vWay;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAt = position; vWay = normal;');
+        sh.fragmentShader = `${lines?.way ? 'varying vec3 vAt; varying vec3 vWay; uniform float uWay; uniform float uStep;\n' : ''}uniform vec3 uLight; uniform vec3 uDark; uniform vec3 uInk; uniform float uHatch; uniform float uSp; uniform float uRef;\n` + sh.fragmentShader.replace('#include <opaque_fragment>', `${lines?.way ? LINES : ''}
           float tl = dot(outgoingLight, vec3(0.3333)); float tk = clamp(1.0 - tl / uRef, 0.0, 1.0);
-          outgoingLight = mix(uLight, uDark, tk);
+          outgoingLight = mix(uLight, uDark, tk)${lines?.way ? ' * (1.0 - joint)' : ''};
           if (uHatch > 0.001) {
             vec2 dir = normal.y > 0.6 ? vec2(0.0, 1.0) : (normal.x > 0.0 ? vec2(0.7071, -0.7071) : vec2(0.7071, 0.7071));
             float t1 = dot(gl_FragCoord.xy, dir) / uSp, t2 = dot(gl_FragCoord.xy, vec2(-dir.y, dir.x)) / uSp;
@@ -248,13 +267,15 @@ export function create3D(el, style = null) {      // style: the one chosen in th
           }
           #include <opaque_fragment>`);
       };
-      m.customProgramCacheKey = () => 'toned';
+      m.customProgramCacheKey = () => (lines?.way ? 'toned-lines' : 'toned');
       return m;
     };
     const wallM = toned(L.surfLit, L.surfShade), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
     // the lifted pieces (lift3d.js): cushions and crowns are soft and see-through, the bold stroke is ink
     const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }), paint: toned(labMixHex(L.furnLight, L.paper, 0.62), labMixHex(L.furnLight, L.furnDark, 0.35)), pane: toned(L.furnDark, L.furnDark), tyre: toned(labMixHex(L.furnDark, L.deep, 0.6), labMixHex(L.furnDark, L.deep, 0.85)) };
     const mullM = mk(L.lines.crease);
+    // paint (finish.js): the colour a person chose, in the light and the ink of the drawing style
+    const paints = new Map(), paint = (c, lines = null) => { const k = `${c}|${lines ? `${lines.way},${lines.step}` : ''}`; if (!paints.has(k)) { const h = parseInt(c.slice(1), 16); paints.set(k, toned(labMixHex(h, 0xffffff, 0.12), labMixHex(h, L.deep, 0.42), {}, lines)); } return paints.get(k); };
     const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
     const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [];
     const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
@@ -280,10 +301,13 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const addWalls = (LA, y, clearIn, active, cutHere) => {
       const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again), whole = built && !built.say.length && built.list.length ? built.list.map((p) => { if (!cutHere || Math.max(...p.mesh.v.map((q) => q[2])) <= CUT * 12) return { m: p.mesh, caps: [] }; const c = clipMesh(p.mesh, 2, CUT * 12, -1); return c.mesh && { m: c.mesh, caps: c.loops.map((r) => r.map(([a, b]) => [a / 6, b / 6])) }; }) : null, one = whole?.every(Boolean) ? whole : null;
       if (one) for (const { m, caps } of one) {
-        if (!m.t.length) continue; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, wallM); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh);
+        if (!m.t.length) continue; const worn = keepMade(m, `worn${y}`, () => dress(m, LA.geo, fpOf(LA)).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })));
+        for (const { look, g } of worn) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh); }
         turned.push({ y, cutHere, K: linesOf(m) });
         if (caps.length) { const pocheM = new THREE.MeshBasicMaterial({ color: L.poche, side: THREE.DoubleSide }); for (const { outer, holes } of shapesOf(caps)) { const sh = new THREE.Shape(outer.map(([x, z]) => new THREE.Vector2(x * FT, -z * FT))); for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x * FT, -z * FT)))); const cap = new THREE.Mesh(new THREE.ShapeGeometry(sh), pocheM); cap.rotation.x = -Math.PI / 2; cap.position.y = y + CUT + 0.02; gWall.add(cap); } }
       }
+      // the boards round the openings and at the corners
+      if (one && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look) && g.w.look.trim)) for (const { color, g, p } of keepMade(LA.geo, `trims${y},${!!cutHere},${clearIn}`, () => boards(trims(LA.geo, fpOf(LA), LA.geo.roofs || [], clearIn ?? 96), y, cutHere))) { const mesh = new THREE.Mesh(g, paint(color)); mesh.castShadow = false; mesh.receiveShadow = true; gWall.add(mesh); for (let i = 0; i < p.length; i++) wallCls.opening.push(p[i]); }
       const drawn = (pr) => !one || pr.part === 'glass' || pr.part === 'mull' || (active && isSel(pr.id));      // with one solid, a single piece is only drawn over it to show that it is selected
       for (const pr of prisms) if (drawn(pr)) for (const g of keepMade(pr, `piece${y}`, () => lifted(prismGeometry(pr), y))) {
         const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
@@ -309,6 +333,12 @@ export function create3D(el, style = null) {      // style: the one chosen in th
         furnSegs.push(...boxSegs(x, z, w, d, y, y + h));
       }
       topFt = Math.max(topFt, y + (clearIn ?? 96) / 12);
+    };
+    // the pitched roofs of a level: shingles on the slopes, a painted edge, and a plain underside
+    const addRoofs = (LA, y, clearIn, active) => {
+      const R = roofOf(LA.geo.roofs, clearIn ?? 96); if (!R?.mesh) return; const parts = keepMade(R.mesh, `roof${y},${JSON.stringify(LA.geo.roofs.map((r) => r.look || 0))}`, () => dressRoof(R.mesh, LA.geo.roofs, clearIn ?? 96).map((q) => ({ ...q, g: lifted([builtGeometry(q.mesh)], y)[0] })));
+      for (const q of parts) { const picked = active && isSel(q.roof), c = q.part === 'top' ? q.look.color : q.look.trim || q.look.color, mesh = new THREE.Mesh(q.g, picked && q.part === 'top' ? selM : paint(c, q.part === 'top' && q.rise > 0.3 ? { way: 1, step: q.rise } : null)); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh); }
+      turned.push({ y, cutHere: false, K: linesOf(R.mesh) }); topFt = Math.max(topFt, y + R.mesh.v.reduce((a, p) => Math.max(a, p[2]), 0) / 12);
     };
     // a slab: the derived outline, extruded, with its outline drawn as silhouette
     const slabSegs = [];
@@ -354,13 +384,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
       const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
     } };
-    if (!ST) { addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0); }
+    if (!ST) { if (!cut) addRoofs(A, 0, null, true); addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0); }
     else {
       ST.levels.forEach((l, i) => {
         if (i > ST.cur && (cut || !ST.whole && i > (ST.upto ?? 0))) return;
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
         addSlab(ST.slabs[i], y - l.slab / 12, y);
         if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur);
+        if (LA && !cut && (i < ST.cur || ST.whole)) addRoofs(LA, y, l.clear, i === ST.cur);      // the level being edited is open on top, unless the whole building is asked for
         addStairs(i === ST.cur ? A.stairs : l.stairs, y); addLifts(l.lifts, y);
       });
       const top = ST.levels[ST.levels.length - 1];

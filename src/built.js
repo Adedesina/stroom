@@ -14,6 +14,8 @@ import { frame } from './openings.js';
 import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
 import { wallPrisms, shapesOf, DOOR_H, CUT } from './prisms.js';
+import { roofOf, roomUnder, underRoof } from './roofbuilt.js';
+import { highest } from './roof.js';
 
 export { READY };
 export const SHARP = 1.5;      // degrees: two surfaces that turn by less than this at their joint run on into each other
@@ -63,7 +65,7 @@ export function builtSoon(geo, clearIn, ready) {
   waiting = true;
   due = setTimeout(() => { const L = asked; asked = []; const next = () => { if (turn !== mine) return; const q = L.shift(); if (!q) { waiting = false; ready(); return; } builtLevel(...q); setTimeout(next, 8); }; next(); }, 250); return null;
 }
-const keyOf = (geo, c) => JSON.stringify([c, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
+const keyOf = (geo, c) => JSON.stringify([c, geo.roofs || 0, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
 
 // Does a point lie nearer than r to a line of many short pieces? The pieces are sorted into squares first, so a point asks only the few beside it, not the whole curve
 function beside(P, r) {
@@ -82,7 +84,9 @@ function smoothOf(walls) {
 }
 
 function make(geo, clearIn) {
-  const G = [...geo.walls.values()].map((g) => ({ ...g, H: g.w && g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h })), wrong = [], list = [], solidsOf = new Map();
+  // under pitched roofs the walls are made too high, then everything over the roof's underside is cut away (roofbuilt.js): so gable ends, partitions and knee walls all come of one rule
+  const roofs = geo.roofs || [], flat = clearIn ?? 96, up = roofs.length ? highest(roofs, flat) + 1 : null, room = up == null ? null : roomUnder(roofs, flat, ringBox([...geo.walls.values()].flatMap((g) => g.rings)).map((x) => x * CELL_IN));
+  const G = [...geo.walls.values()].map((g) => ({ ...g, H: g.w && g.w.height != null ? Math.min(g.w.height, up ?? clearIn ?? Infinity) : up ?? clearIn ?? g.h })), wrong = [], list = [], solidsOf = new Map();
   for (const b of geo.solids || []) if (b.body && b.form?.ok && geo.walls.get(b.wall)?.w) solidsOf.set(b.id, b);
   // walls that are kept apart (an end set to "off") are a joint somebody asked for: they stay solids of their own
   const apart = G.filter((g) => g.off?.[0] || g.off?.[1]), one = G.filter((g) => !apart.includes(g));
@@ -102,6 +106,7 @@ function make(geo, clearIn) {
       if (m.t.length) holes.push(m);
     }
     let m = parts.length > 1 ? joined(parts) : parts[0]; if (!m.say && holes.length) m = minus(m, holes);
+    if (room && !m.say) { m = underRoof(m, room); if (m.say) { wrong.push(`under the roof: ${m.say}`); continue; } }
     // the bodies on them. One with a joint of its own stays apart
     const on = [...solidsOf.values()].filter((b) => ids.has(b.wall)), own = on.filter((b) => b.joint); let near = on.filter((b) => !b.joint).map((b) => sunk(b, geo.walls.get(b.wall)));
     if (!m.say && near.length) m = joined([m, ...near]);
@@ -201,6 +206,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   for (const st of LA.stairs || []) { for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
   if (furn) for (const p of LA.furn || []) { if (p.f?.hide) continue; const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (slab) for (const [rings, z0, z1] of slab) block(rings, z0, z1, 'slab');
+  const R = roofOf(LA.geo.roofs, clearIn ?? 96); if (R?.mesh) out.push({ mesh: up(R.mesh), mat: 'roof' });
   return out;
 }
 // glass, frames and leaves, as meshes in inches

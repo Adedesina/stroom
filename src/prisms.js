@@ -4,6 +4,7 @@ import { frame, FRAME, LEAF_MAX } from './openings.js';
 import { outline, facets, slices, widthIn, shaped } from './profile.js';
 import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
 import { creases } from './loft.js';
+import { topOver } from './roof.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
@@ -83,7 +84,8 @@ export const boxes = (prisms) => prisms.flatMap((p) => (p.mesh ? Array.from({ le
 export function wallPrisms(geo, cut = false, clearIn = null) {
   const out = [];
   for (const g0 of geo.walls.values()) {
-    const g = clearIn == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, clearIn) : clearIn };
+    // under a pitched roof it rises to the roof, and what fills its openings goes up as far. These separate pieces are flat on top: the gable itself is in the joined solid (built.js)
+    const free = geo.roofs?.length ? topOver(geo.roofs, g0.P, clearIn ?? g0.h) : clearIn, g = free == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, free) : free };
     const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {

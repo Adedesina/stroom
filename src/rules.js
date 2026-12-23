@@ -79,6 +79,11 @@ export const RULES = {
   stairWinderWalk: r({ value: 10, text: 'A tread that turns at least 10 in deep measured 12 in in from its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
   stairRailH:   r({ value: 34, max: 38, text: 'Handrail 34 to 38 in above the nosings', source: 'IRC 2021 R311.7.8.1' }),
   guardGap:     r({ value: 4, text: 'A guard on an open side has no opening a 4 in sphere passes through', source: 'IRC 2021 R312.1.3' }),
+  // Pitched roofs (2026-12-23)
+  roofOpening:  { text: 'A window or a door ends below the underside of the roof over its wall', source: 'Physical', status: 'physical' },
+  roofPiece:    { text: 'Nothing stands higher than the underside of the roof over it', source: 'Physical', status: 'physical' },
+  roofRest:     { text: 'Each eave of a roof has something under it: a wall, a post or a beam. Stroom only sees whether any wall is there, not whether it is strong enough', source: 'Stroom design note, not a structural check', status: 'design rule' },
+  slopeCeil:    r({ value: 84, low: 60, area: 70, text: 'Under a sloping ceiling, a living room or bedroom needs 70 sf where the ceiling is at least 5 ft high, and 7 ft over at least half of that', source: 'IRC 2021 R304.1, R304.3 and R305.1 exception 1' }),
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 
@@ -87,8 +92,8 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash'];
-const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'roofOpening', 'roofPiece'];
+const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'roofRest'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 
 export const CELL_IN = 6;          // one grid cell = 6 inches

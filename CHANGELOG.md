@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · pitched roofs, siding and paint (first version)
+- Gable, hip and single-slope roofs are real parts of the drawing. Open the levels menu and choose "Put a pitched roof on this level", or type "gable" in the search. Pitch, eave height, overhangs, thickness and the way the ridge runs can all be changed.
+- Walls with no height of their own rise to the roof, so gable ends and partitions need nothing drawn. Where two roofs cross they join in a valley, outside and inside.
+- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them.
+- A window or a piece of furniture that would go up through the roof is flagged. The plan shows eaves dashed, and ridges and valleys in light lines. Sections and elevations show the roof too, without its paint.
+- Not there yet: roofs in the IFC file (the export says so), dormers as one piece, gutters, and a flat ceiling under a pitched roof.
+
 ## Not released yet · cars, a bicycle and the corner house
 - Four cars and a bicycle are in the furniture shelf, under "Cars": a hatchback, a sedan, an SUV and a pickup. Each has its own plan drawing and its own body in 3D, with glass, wheels and mirrors. They can be turned, resized and moved like any other piece. Their sizes are typical ones, from memory, not a maker's.
 - An open archway at least 6 ft tall now counts as a way into a room. Before, a room reached only through an arch was said to have no way in. A low, raised or glazed opening still does not count.

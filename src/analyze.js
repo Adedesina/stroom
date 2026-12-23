@@ -1,5 +1,6 @@
 // Turns a state into everything the editor shows: rooms, tags, checks, walking reach,
 // daylight and metrics. Pure function of the state; fast enough to run on every drag frame.
+import { underAt, eavesOf } from './roof.js';
 import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
 import { CATALOG, place } from './catalog.js';
@@ -815,6 +816,14 @@ export function analyze(s, opts = {}) {
     if (over.length) add({ key: `overhang:${over[0].w.id}`, level: 'soft', rule: 'overhang', n: over.length, msg: over.length > 1 ? `${over.length} walls stand past the level below: the slab cantilevers to carry them` : 'A wall stands past the level below: the slab cantilevers to carry it', at: { x: over[0].q[0], y: over[0].q[1] } });
   }
   labelRooms(rooms, roomOf, occ, F);
+  // ---- pitched roofs (roof.js) ----
+  const roofs = Object.values(s.roofs || {}).filter((r) => !r.hide); if (roofs.length) {
+    const flat = s.clearH ?? 96, low = (P) => P.reduce((m, [x, y]) => Math.min(m, underAt(roofs, x, y, flat) ?? Infinity), Infinity), feet = (v) => `${Math.floor(v / 12)} ft ${Math.max(0, Math.floor(v % 12))} in`;
+    for (const g of [...doors, ...wins]) { if (!g.valid || g.entry || g.virtual || !g.mid && !g.P) continue; const w = s.walls[g.wall]; if (!w) continue; const F = frame(w), a = g.s0 ?? F.along(g.P[0]), b = g.s1 ?? F.along(g.P[g.P.length - 1]), h = low([F.at(a).p, F.at(b).p]), head = g.kind === 'window' ? g.head ?? 84 : g.head || RULES.doorTall.value; if (head > h + 0.05) add({ key: `roofOpening:${g.id}`, level: 'hard', rule: 'roofOpening', msg: `A ${g.kind === 'window' ? 'window' : 'door'} is ${feet(head)} tall at its top, but the roof comes down to ${feet(h)} there`, at: { x: F.at((a + b) / 2).p[0], y: F.at((a + b) / 2).p[1] }, [g.kind === 'window' ? 'win' : 'door']: g.id }); }
+    for (const p of furn) { if (p.f.hide) continue; const R = p.draw, h = low([[R.x, R.y], [R.x + R.w, R.y], [R.x, R.y + R.h], [R.x + R.w, R.y + R.h]]); if (p.def.h > h + 0.5) add({ key: `roofPiece:${p.f.id}`, level: 'hard', rule: 'roofPiece', msg: `${p.def.name} is ${feet(p.def.h)} tall and stands up through the roof, which is ${feet(h)} high there`, at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id }); }
+    for (const r of roofs) for (const k of eavesOf(r)) { const [a, b] = { n: [[r.x, r.y], [r.x + r.w, r.y]], s: [[r.x, r.y + r.d], [r.x + r.w, r.y + r.d]], w: [[r.x, r.y], [r.x, r.y + r.d]], e: [[r.x + r.w, r.y], [r.x + r.w, r.y + r.d]] }[k]; let on = false; for (let i = 0; i <= 24 && !on; i++) { const q = [a[0] + ((b[0] - a[0]) * i) / 24, a[1] + ((b[1] - a[1]) * i) / 24]; on = walls.some((w) => closest(centerline(w), q).d < 1.5) || roofs.some((o) => o !== r && (underAt([o], q[0], q[1], flat, 0) ?? -1) > (r.plate ?? flat) + 0.5); } if (!on) add({ key: `roofRest:${r.id}:${k}`, level: 'soft', rule: 'roofRest', msg: `Nothing stands under the ${{ n: 'upper', s: 'lower', e: 'right', w: 'left' }[k]} eave of a roof`, at: { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }, roof: r.id }); }
+    for (const rm of rooms) { if (rm.open || rm.out || !/Bedroom|Living|Dining|Study|Office|Family/.test(rm.tag || '')) continue; let five = 0, seven = 0, any = false; for (const c of rm.cells) { const h = underAt(roofs, (c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, flat, 0); if (h != null) any = true; if ((h ?? flat) >= RULES.slopeCeil.low) five += 0.25; if ((h ?? flat) >= RULES.slopeCeil.value) seven += 0.25; } if (any && (five < RULES.slopeCeil.area || seven < RULES.slopeCeil.area / 2)) add({ key: `slopeCeil:${rm.minI + ox},${rm.minJ + oy}`, level: 'hard', rule: 'slopeCeil', msg: `${rm.name || 'A room'} has ${Math.round(five)} sf with a ceiling of 5 ft or more, ${Math.round(seven)} sf with 7 ft or more: at least ${RULES.slopeCeil.area} and ${RULES.slopeCeil.area / 2}`, at: { x: (rm.minI + rm.maxI + 1) / 2 + ox, y: (rm.minJ + rm.maxJ + 1) / 2 + oy } }); }
+  }
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
   // hard and soft count geometry and design notes; counts keeps the three kinds apart.

@@ -372,7 +372,7 @@ export function solveWalls(s, doorGeoms = []) {
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);
   const bare = union(joined.flatMap((x) => x.rings)), jambs = items.flatMap((it) => it.jambs || []);
-  return { walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
+  return { roofs: Object.values(s.roofs || {}).filter((r) => !r.hide), walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
 }
 
 // Each wall is cut on its own, so at an angle two neighbours can land a rounding step (1e-4 cell) apart along the

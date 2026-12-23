@@ -10,7 +10,7 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, ringArea } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
@@ -22,6 +22,9 @@ import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAP
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
+import { KINDS as ROOFS, DIRS as ROOF_DIRS, LIMITS as ROOF_LIMITS, START as ROOF_START, over as roofOver, coverRings, asKind, nextDir, pitchName, slopeDeg, solved as roofNumbers } from './roof.js';
+import { roofOf } from './roofbuilt.js';
+import { FACES, PAINTS, WALL_LOOK, ROOF_LOOK, lookName, paintName } from './finish.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
 import { READY as BUILT, partsOf, builtLevel } from './built.js';
@@ -179,7 +182,8 @@ const curOver = () => lv.activeLevel(project).over;
 // and by the rooms on level i that are open to below
 // and by tall openings: the floor stops at their glass (through.js)
 const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? lv.holesOf([...(levels[i - 1].stairPlans || []).map((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => [x.outline]), l.opens || [], atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []])]) : []));
-const coverOf = (s, geo, fp) => { const g = lv.openAbove(s); return g.size ? lv.footprint(geo, g) : fp; };
+// what a level needs a flat slab over: all of it that stands under cover, less what a pitched roof covers
+const coverOf = (s, geo, fp) => { const g = lv.openAbove(s), all = g.size ? lv.footprint(geo, g) : fp, R = coverRings(geo.roofs); return R.length && BUILT ? difference(all, R).filter((r) => Math.abs(ringArea(r)) > 0.5) : all; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
 // ---------- levels ----------
@@ -214,7 +218,7 @@ let stack = null;
 // What a floor that is not being edited covers, kept as long as its solved walls are the same ones: an edit on Level 3 asks nothing new of Level 9
 const outlines = new WeakMap();
 function outlinesOf(s, geo) {
-  const k = JSON.stringify([[...lv.openAbove(s)], Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y])]), had = outlines.get(geo); if (had?.k === k) return had;
+  const k = JSON.stringify([geo.roofs || 0, [...lv.openAbove(s)], Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y])]), had = outlines.get(geo); if (had?.k === k) return had;
   const fp = lv.footprint(geo), o = { k, fp, cover: coverOf(s, geo, fp), opens: opensOf(s, geo) }; outlines.set(geo, o); return o;
 }
 // The whole stack: every level's elevation, height, geometry and footprint, and the slabs between them.
@@ -482,7 +486,12 @@ function paint() {
   ui.attrAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 40, (tc ? tc.getBoundingClientRect().bottom : 76) + 12];
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118]; }
   if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();
-  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (studio) studio.painted(); else tintBars(c.A); }
+  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; roofLines(c); draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (studio) studio.painted(); else tintBars(c.A); }
+// the lines of the pitched roofs over the level being drawn, in cells; and the ones that are picked
+function roofLines(c) {
+  const R = Object.values(c.s.roofs || {}).filter((r) => !r.hide); ui.roofPicked = R.filter((r) => ui.selSet.has(r.id)); ui.roofLines = null; if (!R.length) return;
+  const m = roofOf(R, c.s.clearH ?? 96); ui.roofLines = m && !m.say ? m.lines.map(({ a, b, k }) => ({ k, a: [a[0] / CELL_IN, a[1] / CELL_IN], b: [b[0] / CELL_IN, b[1] / CELL_IN] })) : R.flatMap((r) => { const q = [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.d], [r.x, r.y + r.d]]; return q.map((p, i) => ({ k: 'edge', a: p, b: q[(i + 1) % 4] })); });
+}
 // where an entrance stands now, and where the edit that is asked about would take it; a cross on an opening it would take away
 function drawWent(list) {
   const g = cv.getContext('2d'), d = cv.width / cv.clientWidth, at = ([x, y]) => [view.ox + x * view.scale, view.oy + y * view.scale]; g.save(); g.setTransform(d, 0, 0, d, 0, 0); g.strokeStyle = g.fillStyle = '#c8402f'; g.lineWidth = 2;
@@ -1071,14 +1080,16 @@ function pickAll(p) {
     if (c.d <= tol) out.push({ id: w.id, kind: 'wall', pri: 2, d: c.d });
   }
   for (const pl of A.stairs || []) if (inPoly(q, pl.outline)) out.push({ id: pl.id, kind: 'stair', pri: 2.5, d: 0 });
+  // a roof is picked by its ridge or by its eaves, a little outside the walls: the middle of the plan belongs to what stands in it
+  for (const r of Object.values(state.roofs || {})) { if (r.hide) continue; const n = roofNumbers(r, state.clearH ?? 96), [a, b, c2, d2] = n.out.map((v) => v / CELL_IN), S = [[[a, b], [c2, b]], [[c2, b], [c2, d2]], [[c2, d2], [a, d2]], [[a, d2], [a, b]]]; if (r.kind !== 'shed') S.push(r.dir === 'y' ? [[r.x + r.w / 2, b], [r.x + r.w / 2, d2]] : [[a, r.y + r.d / 2], [c2, r.y + r.d / 2]]); const d = Math.min(...S.map((P) => closest(P, q).d)); if (d <= 6 * px) out.push({ id: r.id, kind: 'roof', pri: 2.7, d }); }
   return out.filter((c) => mayPick(c.id)).sort((a, b) => a.pri - b.pri || a.d - b.d);
 }
 // only furniture, only walls: what the Select tray was set to
-const PICKS = { furniture: (id) => state.furn[id], wall: (id) => state.walls[id], opening: (id) => state.doors[id] || state.wins[id], stair: (id) => state.stairs?.[id] };
+const PICKS = { furniture: (id) => state.furn[id], wall: (id) => state.walls[id], opening: (id) => state.doors[id] || state.wins[id], stair: (id) => state.stairs?.[id], roof: (id) => state.roofs?.[id] };
 const mayPick = (id) => !PICKS[ui.pickOnly] || !!PICKS[ui.pickOnly](id);
 function inPoly([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
 const withGroup = (id) => { const g = groupOf(state, id); return g ? state.groups[g].filter((x) => entity(x)) : [id]; };
-const entity = (id) => state.walls[id] || state.doors[id] || state.wins[id] || state.furn[id] || state.stairs?.[id];
+const entity = (id) => state.walls[id] || state.doors[id] || state.wins[id] || state.furn[id] || state.stairs?.[id] || state.roofs?.[id];
 function selectIds(ids, how = 'replace') {
   if (how === 'replace') ui.selSet.clear();
   for (const id of ids) { if (how === 'remove') ui.selSet.delete(id); else if (how === 'toggle' && ui.selSet.has(id)) ui.selSet.delete(id); else ui.selSet.add(id); }
@@ -1159,6 +1170,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (ui.selSet.size > 1) { drag = { mode: 'moveSel', start, p0: p, ids: [...ui.selSet] }; setState('drag:selection'); return; }
   if (locked(state, top.id)) { toast('Locked. Press L to unlock it.'); return; }
   if (top.kind === 'door' || top.kind === 'window') { drag = { mode: 'opening', kind: top.kind === 'door' ? 'door' : 'window', id: top.id, part: top.part, wasSel, start }; setState('drag:opening'); return; }
+  if (top.kind === 'roof') { drag = { mode: 'moveSel', start, p0: p, ids: [top.id] }; setState('drag:roof'); return; }
   if (top.kind === 'stair') { drag = { mode: 'moveSel', start, p0: p, ids: [top.id] }; setState('drag:stair'); return; }
   if (top.kind === 'furniture') { const f = state.furn[top.id]; drag = { mode: 'furn', id: f.id, type: f.type, dx: p.x - f.x, dy: p.y - f.y, start, rot: f.rot }; setState('drag:furniture'); return; }
   const w = state.walls[top.id];
@@ -1182,6 +1194,7 @@ function hoverHint(p) {
     const more = list.length > 1 ? ` · Tab: ${list.length} here` : '';
     if (top.kind === 'door') return { x: p.x, y: p.y, text: (top.part === 'swing' ? 'door · click to select' : 'door · drag to move · click to flip') + more };
     if (top.kind === 'window') return { x: p.x, y: p.y, text: 'window · drag to move' + more };
+    if (top.kind === 'roof') return { x: p.x, y: p.y, text: `${ROOFS[state.roofs[top.id]?.kind] || 'roof'} · drag to move, R turns it` + more };
     if (top.kind === 'stair') return { x: p.x, y: p.y, text: (isLift(state.stairs[top.id] || {}) ? 'lift' : 'stair') + ' · drag to move · R turns, M mirrors' + more };
     if (top.kind === 'furniture') return { x: p.x, y: p.y, text: (names[state.furn[top.id].sym] || CATALOG[state.furn[top.id].type]?.name || 'furniture').toLowerCase() + ' · drag to move · R turns' + more };
     if (more) return { x: p.x, y: p.y, text: (state.walls[top.id]?.kind === 'curtain' ? 'curtain wall' : state.walls[top.id]?.kind === 'glass' ? 'glass wall' : 'wall') + more };
@@ -1770,7 +1783,7 @@ function delSelected() {
   const ids = selIds(); if (!ids.length) return;
   const L = ids.filter((id) => locked(state, id)); if (L.length) { toast('Locked items stay. Press L to unlock them first.'); return; }
   ui.selSet.clear();
-  const ops = ids.map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]) } : { t: 'delWin', id });
+  const ops = ids.map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]) } : state.roofs?.[id] ? { t: 'delRoof', id } : { t: 'delWin', id });
   commit(ops.length === 1 ? ops[0] : { t: 'batch', ops, label: `Deleted ${ids.length} items` });
 }
 // R turns one piece of furniture a quarter turn in place (as before); anything else turns 90 degrees about its middle
@@ -1873,6 +1886,7 @@ function panelBody() {
     return;
   }
   if (id && state.stairs?.[id]) { stairPanel(el, id); return; }
+  if (id && state.roofs?.[id]) { roofPanel(el, id); return; }
   if (id && state.furn[id]) {
     const p = A.furn.find((x) => x.f.id === id), mine = A.checks.filter((c) => c.furn === id);
     el.innerHTML = `<h3>${esc(p.def.name)}</h3><p class="muted">${p.win} × ${p.din} in · in ${p.room ? p.room.name : 'no room'}</p>
@@ -2077,11 +2091,47 @@ function wallExtra(id) {
       ${kind === 'glass' ? `<label>Frame<input id="gFr" type="number" min="0" max="6" step="0.25" value="${gl.frame ?? 0}"><em>in</em></label>` : ''}
       ${kind === 'curtain' ? `<label>Mullions every<input id="gDiv" type="number" min="12" max="240" step="1" value="${gl.div ?? 60}"><em>in</em></label><label>Mullion<input id="gMw" type="number" min="1" max="12" step="0.5" value="${gl.mull ?? 2.5}"><em>in</em></label><label>Transoms at<input id="gTr" type="text" value="${(gl.transoms ?? [84]).join(', ')}"><em>in</em></label>` : ''}
     </div>${qty}${(kind === 'curtain' || kind === 'glass') && isCurved(w) ? `<div class="row opts"><button id="gCv" class="${gl.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gFl" class="${gl.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>${stray >= 0.05 ? `<p class="muted">The flat panes leave the drawn curve by up to ${stray.toFixed(1)} in. Closer mullions follow it better; the curve itself is kept.</p>` : ''}` : ''}
-    <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${w.kind ? '' : `<div class="row">${btn('wElev', 'Open its elevation', 'I: see this wall square on, and draw arches and other openings in it')}</div>`}${common()}`;
+    <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${w.kind ? '' : `<div class="row">${btn('wElev', 'Open its elevation', 'I: see this wall square on, and draw arches and other openings in it')}</div>`}${['wall', undefined].includes(w.kind) ? lookRows(w) : ''}${common()}`;
 }
+// ---------- pitched roofs (roof.js) and what the outside wears (finish.js) ----------
+// A new roof stands over everything on this level that has a slab over it now, with its ridge along the long side
+function addRoof(kind = 'gable') {
+  const cover = lv.outersOf(coverOf(state, A.geo, lv.footprint(A.geo))); if (!cover.length) { toast(Object.keys(state.roofs || {}).length ? 'Every part of this level already has a pitched roof' : 'Draw the walls of this level first: the roof stands on them'); return null; }
+  const big = cover.reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a)), o = roofOver([big]), id = rid('rf'), was = Object.values(state.roofs || {}).at(-1), r = { ...ROOF_START, ...(was ? { pitch: was.pitch, over: was.over, rake: was.rake, thick: was.thick, ...(was.look ? { look: was.look } : {}) } : {}), kind, ...o }; r.dir = asKind(r, kind).dir;
+  commit({ t: 'addRoof', id, roof: r, label: `Put on a ${ROOFS[kind].toLowerCase()}` }); if (!state.roofs?.[id]) return null; setTool('select'); selectIds([id]); if (stack && stack.cur < stack.levels.length - 1) toast('This roof is on a level with others above it. It covers the parts they do not stand on'); return id;
+}
+function roofSet(id, set, label) { const r = state.roofs?.[id]; if (!r) return; if (r.lock) return toast('Locked. Press L to unlock it.'); for (const [k, v] of Object.entries(set)) { const L = ROOF_LIMITS[k]; if (L && v != null && !(v >= L[0] && v <= L[1])) return toast(`${{ pitch: 'A pitch', over: 'An eave overhang', rake: 'A gable overhang', thick: 'A thickness', plate: 'An eave height' }[k]} from ${L[0]} to ${L[1]} can be drawn`); } commit({ t: 'setRoof', id, set, label }); }
+const roofText = (id) => { const r = state.roofs[id], n = roofNumbers(r, state.clearH ?? 96); return `${pitchName(r.pitch)}, ${Math.round(slopeDeg(r.pitch))}° · ${fmtIn(Math.round(n.peak))} high inside at the top`; };
+const paintPick = (id, now) => `<select id="${id}">${PAINTS.map(([t, c]) => `<option value="${c}" ${c === now ? 'selected' : ''}>${t}</option>`).join('')}${PAINTS.some(([, c]) => c === now) ? '' : `<option value="${esc(now)}" selected>${esc(paintName(now))}</option>`}</select>`;
+function roofPanel(el, id) {
+  const r = state.roofs[id], look = { ...ROOF_LOOK, ...(r.look || {}) }, mine = A.checks.filter((c) => c.roof === id), dirs = ROOF_DIRS[r.kind], n = roofNumbers(r, state.clearH ?? 96);
+  el.innerHTML = `<h3>${ROOFS[r.kind]}</h3><p class="muted">${roofText(id)}</p><div class="props">
+      <label>Shape<select id="rfK">${Object.entries(ROOFS).map(([k, t]) => `<option value="${k}" ${k === r.kind ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      ${dirs.length > 1 ? `<label>${r.kind === 'shed' ? 'Low side' : 'Ridge runs'}<select id="rfD">${dirs.map((k) => `<option value="${k}" ${k === r.dir ? 'selected' : ''}>${{ x: 'left to right', y: 'up and down', n: 'top', e: 'right', s: 'bottom', w: 'left' }[k]}</option>`).join('')}</select></label>` : ''}
+      <label>Pitch<input id="rfP" type="number" step="0.5" value="${r.pitch}"><em>in 12</em></label>
+      <label title="From this floor to the underside of the roof over the outside face of the wall. Empty: the height of this level's walls">Eave height<input id="rfH" type="text" value="${r.plate == null ? '' : fmtIn(r.plate)}" placeholder="${fmtIn(n.plate)}"></label>
+      <label>Out past the eaves<input id="rfO" type="text" value="${fmtIn(r.over)}"></label><label>Out past the gables<input id="rfR" type="text" value="${fmtIn(r.rake)}"></label>
+      <label>Thickness<input id="rfT" type="text" value="${fmtIn(r.thick)}"></label>
+      <label>Width<input id="rfW" type="text" value="${fmtIn(r.w * CELL_IN)}"></label><label>Depth<input id="rfE" type="text" value="${fmtIn(r.d * CELL_IN)}"></label>
+      <label>Shingles${paintPick('rfC', look.color)}</label><label>Edges${paintPick('rfE2', look.trim)}</label></div>
+    <div class="row">${btn('rfFit', 'Fit to the walls', 'Over the whole level, to the outside faces of its walls')}${btn('rfDel', 'Delete')}</div>
+    ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
+    <p class="hint">Walls with no height of their own rise to the roof, so the gable ends are made for you. Where two roofs cross they join in a valley.${BUILT ? '' : ' The part that joins solids could not be loaded, so roofs are drawn on the plan only.'}</p>`;
+  const len = (k, key, label) => num2($(k), (v) => { if (key === 'plate' && !String(v).trim()) return roofSet(id, { plate: null }, 'Roof eaves back on top of the walls'); const i = lenIn(v); if (i == null) return toast('Type a size like 12, 1\'6 or 30cm'); roofSet(id, { [key]: i }, `${label} ${fmtIn(i)}`); });
+  $('rfK').onchange = (e) => roofSet(id, asKind(r, e.target.value), `Made it a ${ROOFS[e.target.value].toLowerCase()}`); if ($('rfD')) $('rfD').onchange = (e) => roofSet(id, { dir: e.target.value }, r.kind === 'shed' ? 'Turned the slope' : 'Turned the ridge');
+  num2($('rfP'), (v) => { const p = parseFloat(v); if (Number.isFinite(p)) roofSet(id, { pitch: p }, `Roof pitch ${pitchName(p)}`); }); len('rfH', 'plate', 'Eave height'); len('rfO', 'over', 'Eave overhang'); len('rfR', 'rake', 'Gable overhang'); len('rfT', 'thick', 'Roof thickness');
+  for (const [k, key] of [['rfW', 'w'], ['rfE', 'd']]) num2($(k), (v) => { const i = lenIn(v); if (!(i >= 12 && i <= 24000)) return toast('Type a size of 1 ft or more'); roofSet(id, { [key]: i / CELL_IN }, `Roof ${key === 'w' ? 'width' : 'depth'} ${fmtIn(i)}`); });
+  $('rfC').onchange = (e) => roofSet(id, { look: { ...look, color: e.target.value } }, `${paintName(e.target.value)} shingles`); $('rfE2').onchange = (e) => roofSet(id, { look: { ...look, trim: e.target.value } }, `${paintName(e.target.value)} roof edges`);
+  $('rfFit').onclick = () => { const o = roofOver(lv.outersOf(lv.footprint(A.geo))); if (o) roofSet(id, { x: o.x, y: o.y, w: o.w, d: o.d }, 'Fitted a roof to the walls'); }; $('rfDel').onclick = delSelected;
+}
+// paint and siding on one wall, or on every wall of this level that faces outdoors
+const wallLook = (id, look) => commit({ t: 'editWall', id, set: { look }, carry: false, label: look ? `${lookName(look)} on a wall` : 'Took the siding off a wall' });
+function levelLook(look) { const r = lv.outsideWalls(state, A); if (!r.length) return toast('No wall here faces outdoors yet'); commit({ t: 'batch', ops: r.map((id) => ({ t: 'editWall', id, set: { look }, carry: false })), label: look ? `${lookName(look)} on the outside walls` : 'Took the siding off the outside walls' }); }
+function lookRows(w) { const k = w.look || null; return `<h4>Outside</h4><div class="props"><label>Siding<select id="wlF"><option value="">None</option>${Object.entries(FACES).map(([v, f]) => `<option value="${v}" ${k?.face === v ? 'selected' : ''}>${f.t}</option>`).join('')}</select></label>${k ? `<label>Paint${paintPick('wlC', k.color)}</label><label>Boards round openings<select id="wlT"><option value="">None</option>${PAINTS.map(([t, c]) => `<option value="${c}" ${k.trim === c ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}</div>${k ? `<div class="row">${btn('wlAll', 'The same on every outside wall here')}</div>` : ''}`; }
+function wireLook(id) { const w = state.walls[id], k = w.look || WALL_LOOK; if (!$('wlF')) return; $('wlF').onchange = (e) => wallLook(id, e.target.value ? { ...k, face: e.target.value, course: FACES[e.target.value].course } : null); if ($('wlC')) $('wlC').onchange = (e) => wallLook(id, { ...k, color: e.target.value }); if ($('wlT')) $('wlT').onchange = (e) => wallLook(id, { ...k, trim: e.target.value || null }); if ($('wlAll')) $('wlAll').onclick = () => levelLook(k); }
 function wallKind(id, k) { const w = state.walls[id], kindNow = w.kind || 'wall', set = { kind: k === 'wall' ? undefined : k }; if (k === 'guard') { set.height = 42; set.thick = 2; } else if (kindNow === 'guard') { set.height = undefined; set.thick = DEF_T_IN; } if (k === 'glass' && (w.thick ?? DEF_T_IN) > 2) set.thick = 0.5; if (k === 'curtain' && (w.thick ?? DEF_T_IN) < 4) set.thick = 6; if (k === 'wall' && (w.thick ?? DEF_T_IN) < 2) set.thick = DEF_T_IN; commit({ t: 'editWall', id, set, carry: false, label: k === 'wall' ? 'Made a solid wall' : k === 'glass' ? 'Made a glass partition' : 'Made a curtain wall' }); }
 function wireWallExtra(id) {
-  const w = state.walls[id];
+  const w = state.walls[id]; wireLook(id);
   $('wKind').onchange = (e) => wallKind(id, e.target.value);
   num2($('wR'), (v) => { const i = lenIn(v), r = i == null ? { why: 'Type a radius like 4\' or 46.7"' } : cornerRadiusOp(state, id, i / CELL_IN); if (!r.op) return toast(r.why); commit(r.op); });
   num2($('wLen'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length like 12\'6 or 150"'); run(lengthAngleOp(state, id, { inches: i }), false); });
@@ -2425,7 +2475,7 @@ const pick = (id) => $(id).click(), one = () => { const i = selIds(); return i.l
 const px = ([x, y]) => [view.ox + x * view.scale, view.oy + y * view.scale];
 const around = (P) => { const q = P.map(px), xs = q.map((a) => a[0]), ys = q.map((a) => a[1]), x = Math.min(...xs), y = Math.min(...ys); return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }; };
 const rectOf = (r) => [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]];
-const outlineOf = (id, a = current().A, s = current().s) => { const f = a.furn.find((q) => q.f.id === id), g = a.geo.walls.get(id), o = [...a.doors, ...(a.wins || [])].find((q) => q.id === id), t = (a.stairs || []).find((q) => q.id === id); return f ? rectOf(f.draw) : g ? g.P : o ? (s.doors[id] && o.leaf ? o.P : o.P) : t ? t.outline : null; };
+const outlineOf = (id, a = current().A, s = current().s) => { const f = a.furn.find((q) => q.f.id === id), g = a.geo.walls.get(id), o = [...a.doors, ...(a.wins || [])].find((q) => q.id === id), t = (a.stairs || []).find((q) => q.id === id); const rf = s.roofs?.[id]; return rf ? rectOf({ x: rf.x, y: rf.y, w: rf.w, h: rf.d }) : f ? rectOf(f.draw) : g ? g.P : o ? (s.doors[id] && o.leaf ? o.P : o.P) : t ? t.outline : null; };
 const flashFor = (key) => { ui.flash = key; paint(); };
 const turned = (ids, d) => { const r = turnOp(ids, d); return r.op || null; };
 const turnWhy = { rev: -1, id: null, by: {} };
@@ -2441,7 +2491,8 @@ const api = {
   whole: (inset, v = view) => { const B = planBox(); if (!B) return false; const x0 = v.ox + B[0] * v.scale, x1 = v.ox + B[2] * v.scale, y0 = v.oy + B[1] * v.scale, y1 = v.oy + B[3] * v.scale, k = v.scale / api.fitted(inset).scale; return x0 > -2 && y0 > -2 && x1 < cv.clientWidth + 2 && y1 < cv.clientHeight + 2 && k > 0.55 && k < 1.6; },
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
   facing: () => { const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(state.walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
-  ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors)].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
+  addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook,
+  ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.roofs || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,
   // would the piece fit at this angle? The whole floor is checked once for each quarter, and kept until something changes

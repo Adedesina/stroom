@@ -88,6 +88,10 @@ export function draw(cv, view, s, A, ui) {
     g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); g.stroke(); g.restore();
   }
 
+  // a pitched roof is overhead: its eaves dashed, and its ridges, hips and valleys in light lines, so that the room under it stays readable
+  for (const r of ui.roofLines || []) { g.save(); g.strokeStyle = MUT; g.lineWidth = r.k === 'edge' ? 1.1 : 0.9; g.setLineDash(r.k === 'edge' ? [9, 5] : r.k === 'valley' ? [2, 3] : []); g.globalAlpha = r.k === 'edge' ? 0.9 : 0.55; line(g, X(r.a[0]), Y(r.a[1]), X(r.b[0]), Y(r.b[1])); g.restore(); }
+  for (const r of ui.roofPicked || []) { g.save(); g.setLineDash([]); g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.strokeStyle = INK; g.lineWidth = 1.6; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.restore(); }
+
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
   const stairPath = (P) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); };

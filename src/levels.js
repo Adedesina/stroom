@@ -141,7 +141,8 @@ export function putLevels(p, to, from) { let kept = 0; for (const [id, v] of Obj
 // windows in them. Doors are left out: a front door does not repeat on the floor above. If nothing is enclosed yet,
 // every wall is copied. New ids, so each level's elements are its own.
 // tall: the level's height. An opening that reaches past it comes up into the new level by itself (through.js), so it is not copied
-export function outsideWallOps(s, A, tall = Infinity) {
+// the walls with a room on one side and outdoors on the other
+export function outsideWalls(s, A) {
   const outside = new Set();
   const roomAt = (x, y) => { const i = Math.floor(x) - A.ox, j = Math.floor(y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H && !A.rooms[A.roomOf[j * A.W + i]]?.out ? A.roomOf[j * A.W + i] : -1; };
   for (const g of A.geo.walls.values()) {
@@ -154,7 +155,10 @@ export function outsideWallOps(s, A, tall = Infinity) {
       if ((roomAt(q[0] + n[0] * k, q[1] + n[1] * k) >= 0) !== (roomAt(q[0] - n[0] * k, q[1] - n[1] * k) >= 0)) { outside.add(g.id); break; }
     }
   }
-  const ids = outside.size ? [...outside] : Object.keys(s.walls), map = {}, ops = [];
+  return [...outside];
+}
+export function outsideWallOps(s, A, tall = Infinity) {
+  const outside = new Set(outsideWalls(s, A)), ids = outside.size ? [...outside] : Object.keys(s.walls), map = {}, ops = [];
   for (const id of ids) {
     const w = s.walls[id]; if (!w) continue;
     const nid = rid('w'); map[id] = nid;
