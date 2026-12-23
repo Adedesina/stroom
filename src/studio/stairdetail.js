@@ -49,8 +49,8 @@ export class StairDetail {
   // the drawing goes to what is left of the window, so that it is seen to follow; it goes back when this closes
   beside() { const s = this.s, S = s.api, left = innerWidth - this.el.offsetWidth; if (s.mode !== 'plan' || left < 220) return; this.was = { ...(s.goal || S.view) }; this.now = S.fitted({ L: 20, R: this.el.offsetWidth + 20, top: 76, bot: 90, pad: 8 }); s.fly(this.now); }
   close() { const s = this.s; if (s.detail !== this) return; s.detail = null; this.ro.disconnect(); this.el.remove(); const v = s.api.view; if (this.was && Math.abs(v.scale - this.now.scale) < 0.02) s.fly(this.was); s.sync(); s.held(); if (this.from?.isConnected && this.from !== document.body) this.from.focus({ preventScroll: true }); }
-  // something changed: the stair, the look, or nothing that matters here
-  sync() { const p = this.pl(); if (!p?.build || !this.s.api.state.stairs?.[this.id]) return this.close(); if (this.fields.held) return; this.draw(); if (this.part) this.edit(); }
+  // something changed: the stair, the look, or nothing that matters here. A menu opened beside it (the drawing, the levels) cannot be seen while this page is up, so the page makes way
+  sync() { const p = this.pl(); if (!p?.build || !this.s.api.state.stairs?.[this.id] || this.s.menuP) return this.close(); if (this.fields.held) return; this.draw(); if (this.part) this.edit(); }
   cuts(pl, draft) { try { return cutsOf(pl, draft, draft ? null : partsFor(pl)); } catch (e) { console.error(e); return { say: 'This stair could not be cut open' }; } }
   opts(w, hh, dark) { const S = this.s.api, st = S.state.stairs[this.id], up = S.above(), pl = this.shown; return { w, h: hh, dark, step: this.step, hide: this.hide, sizes: this.sizes, title: 'Stair, detail', sub: `${stairSummary(pl)}. ${S.level.name}${up ? ` to ${up}` : ', nothing above it yet'}`, floor: !!up, st }; }
   draw(force = false, pl = this.pl(), draft = false) {

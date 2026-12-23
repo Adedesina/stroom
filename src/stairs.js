@@ -262,10 +262,18 @@ function finished(pl, st, slab) {
   const lines = pl.frames.filter((f) => f.line); if (lines.length) { pl.T = lines[0].T * CELL; pl.run = pl.steps.reduce((a, x) => a + (pl.frames[x.run].T ?? pl.T / CELL) * CELL, 0); const k = pl.R / pl.T; pl.soffit = pl.R + 6 * Math.sqrt(1 + k * k); for (const r of pl.rails) r.low = pl.soffit; }
   pl.slab = slab; pl.at0 = { x: st.x, y: st.y, u: [Math.cos(st.a), Math.sin(st.a)], v: [-Math.sin(st.a), Math.cos(st.a)] }; if (st.build) { pl.build = st.build; pl.rails = []; }
   const lay = layoutOf(pl); pl.say = lay.say || null; if (!st.build) return pl; for (const l of lay.lands) if (l.l.cut) l.l.poly = l.l.cut;
-  const o = outsideOf(pl).filter((r) => ringArea(r) > 0).sort((a, b) => ringArea(b) - ringArea(a)); if (o.length) { pl.outline = o[0]; pl.wells = o; pl.pieces = o.length; }
+  const big = (R) => R.filter((r) => ringArea(r) > 0).sort((a, b) => ringArea(b) - ringArea(a)), all = outsideOf(pl), o = big(all); if (o.length) { pl.outline = o[0]; pl.wells = o; pl.pieces = o.length; }
   const z = lay.flights[lay.flights.length - 1], t = z.L + z.e, a = z.edge[0](t), b = z.edge[1](t), d = z.way(t), D = RULES.stairLanding.value / CELL; pl.arrive = { a, b, dir: d, mid: z.at(t) }; pl.top = [a, b, [b[0] + d[0] * D, b[1] + d[1] * D], [a[0] + d[0] * D, a[1] + d[1] * D]];
+  // a stair that goes all the way round comes up over its own foot. There the floor stays wherever a person below has the headroom under it: it is what one steps off on. (It opens as far before the first step without as a nosing stands out)
+  if (o.length && onto(pl, o)) {
+    const low = [...pl.steps, ...pl.landings].filter((x) => pl.rise - slab - x.top < RULES.stairHead.value).sort((p, q) => p.top - q.top)[0], fl = low && lay.flights.find((f) => (low.i ? low.i > f.i0 && low.i <= f.i0 + f.n : f.land === low)), t = fl && Math.max(0, (low.i ? fl.ts[low.i - fl.i0 - 1] : fl.L) - ((st.build.finish?.nose ?? 1) + 0.25) / CELL);
+    if (fl && (fl.k || t)) { const w = big(outsideOf(pl, 0, { run: fl.k, t })); if (w.length && onto(pl, w, [0.05, 0.15, 0.3]) < 0.3) { pl.wells = w; pl.from = { run: fl.k, t }; } }
+  }
   return pl;
 }
+const inRing = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+// how much of the floor past the head is opening, so that there is nothing to step off on (0 to 1)
+const onto = (pl, W, far = [0.1, 0.5, 1]) => { const { a, b, dir: d } = pl.arrive, D = RULES.stairLanding.value / CELL, X = far.flatMap((k) => [0.2, 0.5, 0.8].map((u) => [a[0] + (b[0] - a[0]) * u + d[0] * D * k, a[1] + (b[1] - a[1]) * u + d[1] * D * k])); return X.filter((p) => W.some((r) => inRing(p, r))).length / X.length; };
 // ---------- the four looks ----------
 // each is only a set of the values anybody can change afterwards (stairkinds.js); As before is none
 export const LOOKS = Object.entries(KINDS).map(([k, q]) => [k, q.t, q.build]);
@@ -280,7 +288,7 @@ export function buildDefaults(look, st, rise, slab) {
 }
 // The opening in the floor above follows the stair's whole outside, and joins the ones that are there already (a round one, a free one).
 // clear: so many inches more along the sides
-export function wellOf(pl, openings = [], clear = 0) { const W = pl.build ? (clear ? outsideOf(pl, clear) : pl.wells) : pl.wells || [pl.outline]; return union([...W, ...openings].map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))).filter((r) => ringArea(r) > 1e-6); }
+export function wellOf(pl, openings = [], clear = 0) { const W = pl.build ? (clear ? outsideOf(pl, clear, pl.from) : pl.wells) : pl.wells || [pl.outline]; return union([...W, ...openings].map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))).filter((r) => ringArea(r) > 1e-6); }
 // the walking line moved sideways by o cells (o > 0 to the right going up), corners mitred; each point keeps its height
 function offsetLine(line, o) {
   const P = [];

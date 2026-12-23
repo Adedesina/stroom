@@ -156,10 +156,12 @@ function breakLine({ g, X, Y, S, ink, paper, lw = 1 }, [a, b]) {
 
 // ---------- for 3D ----------
 // ink: the part of it whose edges are drawn (not what lies deep in a groove or a joint: its lines would only flicker). One mesh a material, in inches where the stair first stood, surfaces numbered on: [{ mat, look, m, ink, pos, nor, lit, warm }]. pos and nor in feet (x, up, y); lit: the light strips as straight pieces [a, b], for the light they throw on what is next to them
+// a post thinner than 1 3/4 in: its two edges on the screen would cover all of it, and a post of oak would look grey
+const slim = (q) => q.part === 'post' && [0, 1].every((k) => { let a = Infinity, b = -Infinity; for (const p of q.mesh.v) { if (p[k] < a) a = p[k]; if (p[k] > b) b = p[k]; } return b - a < 1.75; });
 export const bodiesFor = (pl) => worked(pl, 'bodies', (p) => {
   const L = solidsFor(p), by = new Map(), parts = new Map(partsFor(p).parts.map((q) => [q.id, q])); let warm = 2700;
   const add = (to, m) => { const at = to.v.length, n = to.n || 0; let hi = -1; for (const v of m.v) to.v.push(v); for (const T of m.t) { const t = [T[0] + at, T[1] + at, T[2] + at]; t.s = T.s + n; hi = Math.max(hi, T.s); to.t.push(t); } to.n = n + hi + 1; };
-  for (const q of L) { const k = q.part === 'lightstrip' ? 'light' : q.look; if (!by.has(k)) by.set(k, { mat: k, look: lookOf(k), m: { v: [], t: [] }, ink: { v: [], t: [] } }); const B = by.get(k); add(B.m, q.mesh); if (k !== 'light' && k !== 'joint' && !q.id.startsWith('groove:')) add(B.ink, q.mesh); if (k === 'light') warm = parts.get(q.id)?.warm || warm; }
+  for (const q of L) { const k = q.part === 'lightstrip' ? 'light' : q.look; if (!by.has(k)) by.set(k, { mat: k, look: lookOf(k), m: { v: [], t: [] }, ink: { v: [], t: [] } }); const B = by.get(k); add(B.m, q.mesh); if (k !== 'light' && k !== 'joint' && !q.id.startsWith('groove:') && !slim(q)) add(B.ink, q.mesh); if (k === 'light') warm = parts.get(q.id)?.warm || warm; }
   let tol = 0.3, lit; do { lit = L.filter((q) => q.part === 'lightstrip').flatMap((q) => stripOf(q.mesh, tol)); tol *= 2; } while (lit.length > 56 && tol < 40); lit = lit.slice(0, 56).map((q) => q.map(([x, y, z]) => [x / 12, z / 12, y / 12]));
   return [...by.values()].map((B) => ({ ...B, warm, lit: lit.length ? lit : null, ...shadedOf(B.m) }));
 });

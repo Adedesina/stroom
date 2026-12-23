@@ -44,7 +44,7 @@ Never touch `slope, follow, carve, solids, shapes, shapetool, shapetray` (anothe
 Everything else reads this: plan (cut at 48 in), section, elevation, axonometric, 3D, detail view, IFC, quantities.
 
 ## 4. Meeting floor and slab
-The first riser stands on the floor; the waist ends on the floor in a flat bearing. The top riser's finish comes level with the finished floor above, against the slab's edge, with a drawn joint. The well in the slab above follows the stair's whole outside (side walls and their clearance) and joins a round or free opening already there.
+The first riser stands on the floor; the waist ends on the floor in a flat bearing. The top riser's finish comes level with the finished floor above, against the slab's edge, with a drawn joint. The well in the slab above follows the stair's whole outside (side walls and their clearance) and joins a round or free opening already there. A stair that comes up over its own foot (a spiral that goes round once or more) opens the floor only where a person below has less than 80 in under it: the rest stays, to step off on.
 The top end of a side wall runs level into the guard of the floor above when one is in reach, else ends as `end` says. Loads, fixings, bolts, reinforcement: shown nowhere as designed; the detail view and IFC say **"engineer to check"**.
 
 ## 5. The check: `clashesOf(parts, ctx) -> { clashes, open, flicker, head, ok }`
@@ -86,9 +86,9 @@ A sweeping stair of white marble that turns up round a planted bed, to a gallery
 The first photo stays useful for one thing only: a thin handrail on brackets, which section 1 covers anyway.
 
 ### Seen in the first test views (23 December 2026), to put right. Strike a line out only when a picture shows it is right
-1. The steps hardly widen at the foot. In the photo they open out much more, one after the other. The look "Sculpted" must give a clear flare by itself.
-2. The outer wall ends in a plain round stub. It should come down in a longer curve and swell softly towards the floor (`thickEnd`, `endUp`, `past`).
-3. The inner wall ends at the head in an odd upright post that sticks out past the wall. It must run level into the guard above, or end as the wall itself ends.
-4. A faint dotted line across the underside: a seam or a crack between two parts. Find the cause.
-5. The lower end of the handrail on the U stair is clumsy: a turned-down end is one clean bend of steady thickness that finishes in the wall or square.
-6. In the U, the side walls swell and pinch where they turn at the landing: one thickness, one clean turn.
+1. ~~The steps hardly widen at the foot. In the photo they open out much more, one after the other. The look "Sculpted" must give a clear flare by itself.~~ Right in 01-benchmark-3d.
+2. ~~The outer wall ends in a plain round stub. It should come down in a longer curve and swell softly towards the floor (`thickEnd`, `endUp`, `past`).~~ Right in 01-benchmark-3d: it swells and stands wide on the floor; its end is still blunter than in the photo.
+3. ~~The inner wall ends at the head in an odd upright post that sticks out past the wall. It must run level into the guard above, or end as the wall itself ends.~~ Right in 01-benchmark-3d-above.
+4. ~~A faint dotted line across the underside: a seam or a crack between two parts. Find the cause.~~ Right in 01-benchmark-3d-below.
+5. ~~The lower end of the handrail on the U stair is clumsy: a turned-down end is one clean bend of steady thickness that finishes in the wall or square.~~ Right in 04-half-turn-3d-above.
+6. ~~In the U, the side walls swell and pinch where they turn at the landing: one thickness, one clean turn.~~ Right in 04-half-turn-plan: one thickness, a clean corner; its top still rises in a bend beside the landing.

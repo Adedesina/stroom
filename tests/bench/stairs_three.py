@@ -113,13 +113,11 @@ VIEW_02 = [('3d', False, -14, 9, .88), ('3d-above', False, -24, 46, .88), ('3d-h
 @example('03', 'spiral')
 def spiral(h):
     h.box(5, 5, '6', 10); h.level(1)
-    h.work('stair'); h.tool('stairs'); h.pick('straight'); h.num('Width', '29'); h.num('Tread', '8'); h.page('make'); h.pick('strings'); h.page('shape'); h.tap((.75, 1.25), (-.55, 2)); h.hit('Enter'); h.w(900)
-    h.press('#sMoreSet'); h.group('Size'); h.size('Run 1 turns', '390 right'); h.step('03-a'); h.group('Body'); h.choose('Made of', 'Steel'); h.group('Right handrail'); h.choose('There is one', 'No'); h.group('Left handrail'); h.size('Width', '1.25'); h.size('Apart', '8'); h.choose('Lower end', 'Turned down'); h.step('03-b'); h.off()
+    h.work('stair'); h.tool('stairs'); h.pick('straight'); h.num('Width', '32'); h.num('Tread', '8'); h.page('make'); h.pick('strings'); h.page('shape'); h.tap((.75, 1.25), (-.55, 2)); h.hit('Enter'); h.w(900)
+    h.press('#sMoreSet'); h.group('Size'); h.size('Run 1 turns', '360 right'); h.step('03-a'); h.group('Body'); h.choose('Made of', 'Steel'); h.group('Right handrail'); h.choose('There is one', 'No'); h.group('Left handrail'); h.size('Width', '1.25'); h.size('Apart', '8'); h.choose('Lower end', 'Turned down'); h.step('03-b'); h.off()
     h.work('room'); h.tool('opening'); h.pick('door'); h.num('Width', '30'); h.tap((5, -3.25)); h.off(); h.front((0, 5), '100', '104'); h.level(0); h.front((0, 5), '100', '104')
-    h.tool('wall'); h.pick('guard'); h.line('Straight'); h.tap((-3.5, .5), (-3.5, 0)); h.line('Curved'); h.tap((3.5, 0)); h.step('03-arc'); h.tap((0, 3.5)); h.hit('Escape'); h.off(); h.off()
-    # a steel plate to step off on, and an upright one along its open edge
-    h.work('stair'); h.tool('shape'); h.pick('poly'); h.p.keyboard.down('Alt'); h.tap((-.62, 3), (-3, 3), (-3, .25), (-.28, .25), (-.2, .9)); h.p.keyboard.up('Alt'); h.step('03-poly'); h.hit('Enter'); h.step('03-poly2'); h.say('0.5in'); h.pick('is'); h.pick('floor'); h.off(); h.off()
-    h.tool('shape'); h.pick('rect'); h.p.keyboard.down('Alt'); h.tap((-3, .25), (-.3, .17)); h.p.keyboard.up('Alt'); h.say('36in'); h.off(); h.off(); h.level(1)
+    # the low wall upstairs: along the open edge of the quarter one steps off on, then round the opening to the other side of the last step
+    h.tool('wall'); h.pick('guard'); h.line('Straight'); h.tap((-.25, .75), (-2, 3), (-3.5, 1), (-3.5, 0)); h.line('Curved'); h.tap((3.5, 0)); h.step('03-arc'); h.tap((1.25, 3.25)); h.hit('Escape'); h.off(); h.off(); h.level(1)
 VIEW_03 = [('3d', False, -14, 10, .88), ('3d-above', False, 25, 38, .88), ('3d-floors', True, -8, 7, .9)]
 
 # ---------- 04: a half turn in stone and plaster ----------
@@ -135,7 +133,7 @@ def uturn(h):
 VIEW_04 = [('3d', False, -13, 12, .88), ('3d-above', False, 35, 36, .88), ('3d-floors', True, -16, 8, .9)]
 VIEWS = {'02': VIEW_02, '03': VIEW_03, '04': VIEW_04}
 HALL = {'02': (10, 5.5), '03': (5, 5), '04': (9, 10)}
-CUT = {'02': ('up the plan', -3.4, (1, -3.6)), '03': ('up the plan', .4, (1.3, 1.3)), '04': ('left', 3, (-3, 2))}      # the section: which way one looks, where the cut is, and a place on the stair
+CUT = {'02': ('down the plan', -3.4, (1, -3.6)), '03': ('up the plan', .4, (1.3, 1.3)), '04': ('left', 3, (-3, 2))}      # the section: which way one looks, where the cut is, and a place on the stair
 
 
 def section(h, look, at, path, top=146):      # the sheet of the app: a section through every level, over the plan it is cut from

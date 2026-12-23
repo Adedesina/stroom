@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet · stairs: drawn along any line, built from real parts
+- **Free line**, in the Stairs tool: click along the way people walk, double-click at the top. The stair bends with it, may be wider at the foot, and is pulled into shape by its dots, in plan and in 3D, or by typing.
+- **Make**: Sculpted, On strings or Slab. Then change what you like: steps, side walls, underside, handrail, posts, lights. As before stays as before.
+- **See the detail** opens a page cut from the very same solids, with every size measured on the cut. Loads, bolts and reinforcement are not designed: the page says "Engineer to check".
+- Stroom checks that no part of a stair stands in another part, the floor, its opening, a guard or a wall, and that a person can pass under it. What is wrong is said in red, with its place.
+- Plan, section, elevation, 3D and IFC all come from the same solids.
+- A spiral that goes round once keeps the floor at its top to step off on.
+- Stairs can be copied, cut, pasted and duplicated. Ctrl+Z takes back the last point of a line while it is being drawn.
+- Four examples with their files, pictures and click counts are in `docs/geometry/examples/stairs`.
+
 ## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
 - A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope it into a roof. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.

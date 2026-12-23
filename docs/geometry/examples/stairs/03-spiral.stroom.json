@@ -18,32 +18,32 @@
       "north": 0
     },
     "walls": {
-      "w5elgld": {
-        "id": "w5elgld",
+      "w9cnh58": {
+        "id": "w9cnh58",
         "x1": -10,
         "y1": -10,
         "x2": 10,
         "y2": -10,
         "thick": 6
       },
-      "w3nwqps": {
-        "id": "w3nwqps",
+      "wznt4n7": {
+        "id": "wznt4n7",
         "x1": 10,
         "y1": -10,
         "x2": 10,
         "y2": 10,
         "thick": 6
       },
-      "woq0hbw": {
-        "id": "woq0hbw",
+      "whh7mqm": {
+        "id": "whh7mqm",
         "x1": 10,
         "y1": 10,
         "x2": -10,
         "y2": 10,
         "thick": 6
       },
-      "w37hx4r": {
-        "id": "w37hx4r",
+      "wstqgi8": {
+        "id": "wstqgi8",
         "x1": -10,
         "y1": 10,
         "x2": -10,
@@ -52,9 +52,9 @@
       }
     },
     "doors": {
-      "darpvw5": {
-        "id": "darpvw5",
-        "wall": "w3nwqps",
+      "d5lg2dj": {
+        "id": "d5lg2dj",
+        "wall": "wznt4n7",
         "s": 1.1666666666666665,
         "width": 5,
         "swing": 1,
@@ -62,9 +62,9 @@
       }
     },
     "wins": {
-      "n56e0rj": {
-        "id": "n56e0rj",
-        "wall": "woq0hbw",
+      "nkg39tq": {
+        "id": "nkg39tq",
+        "wall": "whh7mqm",
         "s": 1.666666666666666,
         "width": 16.666666666666668,
         "sill": 0,
@@ -76,12 +76,12 @@
     "furn": {},
     "groups": {},
     "stairs": {
-      "stp6jym6": {
-        "id": "stp6jym6",
+      "sttwdxqj": {
+        "id": "sttwdxqj",
         "x": 1.5,
         "y": 2.5,
         "a": 2.617993877991494,
-        "width": 29,
+        "width": 32,
         "tread": 8,
         "shape": "runs",
         "side": 1,
@@ -91,7 +91,7 @@
             "b": 0,
             "d": 0,
             "n": 16,
-            "c": 0.340339204
+            "c": 0.314159265
           }
         ],
         "mat": "steel",
@@ -164,7 +164,7 @@
         "ops": [
           {
             "t": "addWall",
-            "id": "w5elgld",
+            "id": "w9cnh58",
             "x1": -10,
             "y1": -10,
             "x2": 10,
@@ -173,7 +173,7 @@
           },
           {
             "t": "addWall",
-            "id": "w3nwqps",
+            "id": "wznt4n7",
             "x1": 10,
             "y1": -10,
             "x2": 10,
@@ -182,7 +182,7 @@
           },
           {
             "t": "addWall",
-            "id": "woq0hbw",
+            "id": "whh7mqm",
             "x1": 10,
             "y1": 10,
             "x2": -10,
@@ -191,7 +191,7 @@
           },
           {
             "t": "addWall",
-            "id": "w37hx4r",
+            "id": "wstqgi8",
             "x1": -10,
             "y1": 10,
             "x2": -10,
@@ -207,7 +207,7 @@
                 "x": 1.5,
                 "y": 2.5,
                 "a": 2.617993877991494,
-                "width": 29,
+                "width": 32,
                 "tread": 8,
                 "runs": [
                   {
@@ -226,11 +226,11 @@
                   "mat": "steel",
                   "kind": "posts"
                 },
-                "id": "stp6jym6"
+                "id": "sttwdxqj"
               },
               {
                 "t": "setStair",
-                "id": "stp6jym6",
+                "id": "sttwdxqj",
                 "set": {
                   "build": {
                     "hold": "strings",
@@ -284,7 +284,7 @@
           },
           {
             "t": "setStair",
-            "id": "stp6jym6",
+            "id": "sttwdxqj",
             "set": {
               "runs": [
                 {
@@ -292,15 +292,15 @@
                   "b": 0,
                   "d": 0,
                   "n": 16,
-                  "c": 0.340339204
+                  "c": 0.314159265
                 }
               ]
             },
-            "label": "Run 1 of a stair turns 390°"
+            "label": "Run 1 of a stair turns 360°"
           },
           {
             "t": "setStair",
-            "id": "stp6jym6",
+            "id": "sttwdxqj",
             "set": {
               "mat": "steel"
             },
@@ -308,7 +308,7 @@
           },
           {
             "t": "setStair",
-            "id": "stp6jym6",
+            "id": "sttwdxqj",
             "set": {
               "build": {
                 "hold": "strings",
@@ -348,7 +348,7 @@
           },
           {
             "t": "setStair",
-            "id": "stp6jym6",
+            "id": "sttwdxqj",
             "set": {
               "build": {
                 "hold": "strings",
@@ -388,7 +388,7 @@
           },
           {
             "t": "setStair",
-            "id": "stp6jym6",
+            "id": "sttwdxqj",
             "set": {
               "build": {
                 "hold": "strings",
@@ -428,7 +428,7 @@
           },
           {
             "t": "setStair",
-            "id": "stp6jym6",
+            "id": "sttwdxqj",
             "set": {
               "build": {
                 "hold": "strings",
@@ -468,8 +468,8 @@
           },
           {
             "t": "addDoor",
-            "id": "darpvw5",
-            "wall": "w3nwqps",
+            "id": "d5lg2dj",
+            "wall": "wznt4n7",
             "s": 1.1666666666666665,
             "width": 5,
             "swing": 1,
@@ -477,8 +477,8 @@
           },
           {
             "t": "addWin",
-            "id": "n56e0rj",
-            "wall": "woq0hbw",
+            "id": "nkg39tq",
+            "wall": "whh7mqm",
             "s": 1.666666666666666,
             "width": 16.666666666666668,
             "sill": 0,
@@ -492,14 +492,14 @@
           },
           {
             "t": "setWin",
-            "id": "n56e0rj",
+            "id": "nkg39tq",
             "set": {
               "shape": null
             },
             "label": "Changed the shape"
           }
         ],
-        "created": 1798003045377,
+        "created": 1798009425692,
         "redo": []
       }
     },
@@ -520,8 +520,8 @@
         "ops": [],
         "head": 0
       },
-      "level-c69q63": {
-        "id": "level-c69q63",
+      "level-7suarv": {
+        "id": "level-7suarv",
         "kind": "level",
         "name": "Level 2",
         "levelName": "Level 2",
@@ -539,7 +539,7 @@
           "neighbor": null
         },
         "current": "main",
-        "head": 9,
+        "head": 8,
         "branches": {
           "main": {
             "id": "main",
@@ -552,7 +552,7 @@
                 "ops": [
                   {
                     "t": "addWall",
-                    "id": "wn0uou5",
+                    "id": "wbxm4e3",
                     "x1": -10,
                     "y1": -10,
                     "x2": 10,
@@ -561,7 +561,7 @@
                   },
                   {
                     "t": "addWall",
-                    "id": "w0kl6db",
+                    "id": "wpmn3g3",
                     "x1": 10,
                     "y1": -10,
                     "x2": 10,
@@ -570,7 +570,7 @@
                   },
                   {
                     "t": "addWall",
-                    "id": "wz6oy06",
+                    "id": "w74mniy",
                     "x1": 10,
                     "y1": 10,
                     "x2": -10,
@@ -579,7 +579,7 @@
                   },
                   {
                     "t": "addWall",
-                    "id": "wli6yvk",
+                    "id": "ween4pp",
                     "x1": -10,
                     "y1": 10,
                     "x2": -10,
@@ -591,8 +591,8 @@
               },
               {
                 "t": "addWin",
-                "id": "nn4tb30",
-                "wall": "wz6oy06",
+                "id": "n4myf7r",
+                "wall": "w74mniy",
                 "s": 1.666666666666666,
                 "width": 16.666666666666668,
                 "sill": 0,
@@ -606,7 +606,7 @@
               },
               {
                 "t": "setWin",
-                "id": "nn4tb30",
+                "id": "n4myf7r",
                 "set": {
                   "shape": null
                 },
@@ -614,9 +614,31 @@
               },
               {
                 "t": "addWall",
-                "id": "w47p59g",
+                "id": "wq83x66",
+                "x1": -1,
+                "y1": 2,
+                "x2": -4,
+                "y2": 6,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "w2wdhsr",
+                "x1": -4,
+                "y1": 6,
+                "x2": -7,
+                "y2": 2,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "wl4hm6w",
                 "x1": -7,
-                "y1": 1,
+                "y1": 2,
                 "x2": -7,
                 "y2": 0,
                 "kind": "guard",
@@ -625,7 +647,7 @@
               },
               {
                 "t": "addWall",
-                "id": "wl9gva7",
+                "id": "wj9u1zv",
                 "x1": -7,
                 "y1": 0,
                 "x2": 7,
@@ -637,111 +659,18 @@
               },
               {
                 "t": "addWall",
-                "id": "w6o20qt",
+                "id": "w98yhg1",
                 "x1": 7,
                 "y1": 0,
-                "x2": -0.071068,
-                "y2": 7.071068,
+                "x2": 2.5,
+                "y2": 6,
                 "kind": "guard",
                 "height": 42,
                 "thick": 2,
-                "bulge": -2.0711
-              },
-              {
-                "t": "addShape",
-                "id": "sh1o9wyl",
-                "shape": {
-                  "make": "extrude",
-                  "profile": {
-                    "pts": [
-                      {
-                        "p": [
-                          -7.43999,
-                          36
-                        ]
-                      },
-                      {
-                        "p": [
-                          -36,
-                          36
-                        ]
-                      },
-                      {
-                        "p": [
-                          -36,
-                          3
-                        ]
-                      },
-                      {
-                        "p": [
-                          -3.35999,
-                          3
-                        ]
-                      },
-                      {
-                        "p": [
-                          -2.4,
-                          10.8
-                        ]
-                      }
-                    ]
-                  },
-                  "h": 0.5
-                },
-                "label": "Pulled a solid"
-              },
-              {
-                "t": "batch",
-                "ops": [
-                  {
-                    "t": "setShape",
-                    "id": "sh1o9wyl",
-                    "set": {
-                      "as": "floor"
-                    }
-                  }
-                ],
-                "label": "Made it a floor"
-              },
-              {
-                "t": "addShape",
-                "id": "shlayive",
-                "shape": {
-                  "make": "extrude",
-                  "profile": {
-                    "pts": [
-                      {
-                        "p": [
-                          -36,
-                          3
-                        ]
-                      },
-                      {
-                        "p": [
-                          -3.6,
-                          3
-                        ]
-                      },
-                      {
-                        "p": [
-                          -3.6,
-                          2.04
-                        ]
-                      },
-                      {
-                        "p": [
-                          -36,
-                          2.04
-                        ]
-                      }
-                    ]
-                  },
-                  "h": 36
-                },
-                "label": "Pulled a solid"
+                "bulge": -1.25
               }
             ],
-            "created": 1798003069371,
+            "created": 1798009456550,
             "redo": []
           }
         }
@@ -749,7 +678,7 @@
     },
     "levelOrder": [
       "unit-1",
-      "level-c69q63"
+      "level-7suarv"
     ],
     "activeLevel": "unit-1",
     "axes": {

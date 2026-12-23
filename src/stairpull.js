@@ -17,7 +17,7 @@ import { looksOf, flared, bodyOf, FIRST } from './stairkinds.js';
 
 const CELL = 6, r6 = (x) => +x.toFixed(6), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1], far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), dirOf = (a) => [Math.cos(a), Math.sin(a)], right = (d) => [-d[1], d[0]], angOf = (d) => Math.atan2(d[1], d[0]), inches = (t) => (/^\s*\d+(\.\d+)?\s*$/.test(t) ? parseFloat(t) : parseLength(t)?.inches ?? NaN);
-const STEP = RULES.stairSize.tread, SIDE = { l: 'left', r: 'right' }, SHARES = [0, 0.5, 1];
+const STEP = RULES.stairSize.tread, WIDE = RULES.stairSize.width[1], SIDE = { l: 'left', r: 'right' }, SHARES = [0, 0.5, 1];
 
 // ---------- the stair as places in the plan, and back ----------
 // where its runs stand: s, the way it sets off (ang), and the points of its line, if it has one
@@ -78,7 +78,7 @@ export class StairPull {
     for (const g of A.geo.walls.values()) { if (g.P.length !== 2) continue; const [a, b] = g.P, e = sub(b, a), l = Math.hypot(...e), u = [e[0] / l, e[1] / l], n = right(u), w = sub(q, a), t = dot(w, u), y = dot(w, n), k = g.t / 2 + half, o = Math.abs(Math.abs(y) - k); if (t < 0 || t > l || o > Math.max(8 * this.px, 0.35 * half) || (best && o > best.o)) continue; const s = Math.round(t * 2) / 2, p = add(add(a, u, s), n, Math.sign(y) * k); best = { o, x: r6(p[0]), y: r6(p[1]), kind: 'end', label: 'Against the wall' }; } return best;
   }
   hover(p, at = true) {
-    const { ui } = this.S, D = ui.stairDraft, q = [p.x, p.y]; ui.stairGhost = null;
+    const { ui } = this.S, D = ui.stairDraft, q = [p.x, p.y]; ui.stairGhost = ui.hover = null;      // a stair already there under the pointer is not to be moved now, so nothing is said of it
     if (!D?.pts?.length) {
       const c = D?.runs.length ? this.H.starts().filter((s) => s.say !== 'Carry on, no landing').map((s) => ({ ...s, k: far(s.p, q) })).sort((a, b) => a.k - b.k)[0] : null, on = c && c.k < Math.max(this.H.look().width / CELL * 0.45, 10 * this.px) ? c : null, sn = on ? { x: on.p[0], y: on.p[1], kind: 'end', label: on.say } : (!D?.runs.length && this.against(q)) || this.S.snapOn(p);
       ui.snap = sn; this.cur = [sn.x, sn.y]; if (D?.runs.length) ui.stairGhost = stairPlan({ id: 'ghost', ...this.H.draft(D.runs) }, this.S.rise(), this.S.over(), { draft: true }); this.why = null; ui.stairTip = { at: this.cur, text: D?.runs.length ? `${this.H.left()} risers to go: click where the next run starts` : `${this.H.need()} risers to the level above: click where the climb starts` }; this.S.paintNow(); return;
@@ -141,7 +141,7 @@ export class StairPull {
   setAt(d, p, { alt = false, shift = false } = {}) {
     const { st, pl } = d, T = (x, g = 1) => (alt ? Math.round(x * 8) / 8 : Math.round(x / g) * g);
     if (d.kind === 'wide') {
-      const f = pl.frames[d.k], tl = d.t * f.L, s = d.side === 'l' ? -1 : 1, y = dot(sub(add([p.x, p.y], d.grab), runPoint(f, tl)), right(wayAt(f, tl))) * s * CELL; this.S.ui.snap = null; return this.widened(d, Math.max(3, T(y)), shift);
+      const f = pl.frames[d.k], tl = d.t * f.L, s = d.side === 'l' ? -1 : 1, y = dot(sub(add([p.x, p.y], d.grab), runPoint(f, tl)), right(wayAt(f, tl))) * s * CELL; this.S.ui.snap = null; return this.widened(d, clamp(T(y), 3, WIDE), shift);
     }
     const sn = d.typed ? p : this.S.snapOn(p, null, d.kind === 'on' || d.kind === 'tail' ? { also: [d.foot ||= this.footOf(pl, d.x)?.at].filter(Boolean) } : {}); this.S.ui.snap = d.typed ? null : sn; const b = [sn.x, sn.y]; d.to = b;
     if (d.kind === 'pt') {
@@ -160,12 +160,14 @@ export class StairPull {
   // after how many of its points a place t along the line lies
   after(f, P, t) { let n = 0; for (const q of P) { let b = 0, m = Infinity; for (let i = 0; i <= 240; i++) { const s = (f.L * i) / 240, d = far(runPoint(f, s), q); if (d < m - 1e-9) { m = d; b = s; } } if (b < t) n++; } return clamp(n, 1, P.length - 1); }
   move(p, e) { const k = { alt: e.altKey, shift: e.shiftKey }; this.soon(() => this.pull(p, k)); }
+  // a key pressed while a dot or an arrow is held (Delete, M, R, L) may take the stair away or change it: what is pulled is then a stair that is no more, and the pull is dropped
+  get stale() { const st = (this.d || this.p3)?.st, q = st && this.S.state.stairs?.[st.id]; return !!st && q !== st && JSON.stringify(q) !== JSON.stringify(st); }
   pull(p, k = {}) {
-    const d = this.d; if (!d) return; d.k0 = k; const set = this.setAt(d, p, k); if (!set) { this.op = null; this.S.drop3(); return; } this.op = { t: 'setStair', id: d.st.id, set, label: this.name(d) }; const pl = this.S.tryStair(this.op), was = this.why; this.why = wrongWith(pl); this.S.ui.hover = { x: p.x, y: p.y, text: (this.why && brief(this.why)) || this.read(d, pl), bad: !!this.why }; if (was !== this.why) this.tell();
+    const d = this.d; if (!d) return; if (this.stale) return this.cancel(); d.k0 = k; const set = this.setAt(d, p, k); if (!set) { this.op = null; if (d.kind === 'pt') this.S.ui.hover = { x: p.x, y: p.y, text: 'Two dots of a line cannot stand in one place', bad: true }; this.S.drop3(); this.S.paintSoon(); return; } this.op = { t: 'setStair', id: d.st.id, set, label: this.name(d) }; const pl = this.S.tryStair(this.op), was = this.why; this.why = wrongWith(pl); this.S.ui.hover = { x: p.x, y: p.y, text: (this.why && brief(this.why)) || this.read(d, pl), bad: !!this.why }; if (was !== this.why) this.tell();
   }
   name(d) { return d.kind === 'wide' ? 'Changed the width of a stair' : d.kind === 'tail' ? 'Ran a side wall on past the foot' : d.kind === 'on' ? (d.add ? 'Added a dot to the wall of a stair' : 'Bent the wall of a stair') : d.add ? 'Added a dot to a stair' : d.i === 0 ? 'Moved the foot of a stair' : d.i === d.st.runs[d.k].line.pts.length - 1 ? 'Moved the top of a stair' : 'Bent a stair'; }
   read(d, pl) { if (d.kind === 'wide') return `${fmtIn(d.w.l + d.w.r)} wide here`; if (d.kind === 'pt') { const f = pl.frames[d.k]; return `${fmtIn(f.L * CELL)} long, ${fmtIn((f.L * CELL) / (f.n - 1)).replace(/^0′-/, '')} a step`; } const w = layoutOf(pl).side[d.x]; return `runs on ${fmtIn((w?.on?.L || 0) * CELL)}`; }
-  up() { this.now(); const op = this.op, no = op && (this.why || this.refuse(op)); this.end(); if (no) this.S.toast(no); else if (op) this.S.commit(op); this.tell(); }
+  up() { this.now(); const op = this.stale ? null : this.op, no = op && (this.why || this.refuse(op)); this.end(); if (no) this.S.toast(no); else if (op) this.S.commit(op); this.tell(); }
   end() { this.d = this.op = this.job = this.hot = null; this.why = null; this.S.ui.snap = this.S.ui.hover = null; this.S.drop3(); }
   cancel() { if (this.d) { this.end(); this.tell(); } }
   // a double-click on a dot takes it away
@@ -180,7 +182,7 @@ export class StairPull {
   asks() { if (this.free && this.S.ui.stairDraft?.pts?.length) return 'Length'; if (this.d && this.S.ui.hover) return this.d.kind === 'wide' ? 'Width' : 'Move'; return null; }
   typed(t) {
     const d = this.d; if (!d) { const v = parseLength(t)?.inches, L = this.S.ui.stairDraft.pts, a = L[L.length - 1]; if (!(v > 0)) return this.S.toast('Type a length like 6, 6\'6 or 2m'); const w = sub(this.cur, a), l = Math.hypot(...w) || 1, q = far(this.cur, a) > 0.01 ? add(a, w, v / CELL / l) : add(a, [1, 0], v / CELL); L.push(q); this.cur = q; this.hover({ x: q[0], y: q[1] }, false); this.tell(); return null; }
-    this.now(); let set; if (d.kind === 'wide') { const v = inches(t); if (!(v >= 6)) return this.S.toast('Type a width like 60 or 5\''); const o = d.side === 'l' ? 'r' : 'l', both = d.k0?.shift; set = this.widened(d, both ? v / 2 : Math.max(3, v - d.w[o]), both); }
+    this.now(); let set; if (d.kind === 'wide') { const v = inches(t); if (!(v >= 6 && v <= WIDE)) return this.S.toast(`Type a width like 60 or 5', up to ${fmtIn(WIDE)}`); const o = d.side === 'l' ? 'r' : 'l', both = d.k0?.shift; set = this.widened(d, both ? v / 2 : Math.max(3, v - d.w[o]), both); }
     else { const v = parseLength(t)?.inches, w = sub(d.to || d.p, d.p), l = Math.hypot(...w); if (!(v > 0) || !l) return this.S.toast('Type a length like 1, 1\'6 or 30in'); const q = add(d.p, w, v / CELL / l); d.typed = true; set = this.setAt(d, { x: q[0], y: q[1] }); }
     const op = set && { t: 'setStair', id: d.st.id, set, label: this.name(d) }; this.end(); if (op) this.S.commit(op); this.tell(); return null;
   }
@@ -207,14 +209,14 @@ export class StairPull {
   }
   mount(el) {
     if (this.el) return; this.el = el; let took = null; const ok = (e) => (e.target === el || e.target.tagName === 'CANVAS') && this.in3d && !this.S.elev && !this.S.shapes?.open, stop = (e) => { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); };
-    el.addEventListener('pointerdown', (e) => { if (!ok(e) || e.button || this.S.space) return; const v = this.S.v3d, a = this.aimed(e); if (!a || !v.onArrow(e.clientX, e.clientY, e.pointerType === 'touch' ? 22 : 12)) return; took = e.pointerId; el.setPointerCapture(took); this.p3 = { a, s0: v.along(e.clientX, e.clientY, a.at, a.dir), x: e.clientX, y: e.clientY }; v.orbit(false); stop(e); }, true);
+    el.addEventListener('pointerdown', (e) => { if (!ok(e) || e.button || this.S.space) return; const v = this.S.v3d, a = this.aimed(e); if (!a || !v.onArrow(e.clientX, e.clientY, e.pointerType === 'touch' ? 22 : 12)) return; took = e.pointerId; el.setPointerCapture(took); this.p3 = { a, st: this.st, s0: v.along(e.clientX, e.clientY, a.at, a.dir), x: e.clientX, y: e.clientY }; v.orbit(false); stop(e); }, true);
     el.addEventListener('pointermove', (e) => { if (!ok(e)) return; if (took === e.pointerId) { stop(e); const k = { x: e.clientX, y: e.clientY, alt: e.altKey }; this.soon(() => this.pull3(k)); return; } if (e.buttons) return; const a = this.aimed(e); if (a?.k !== this.at3) { this.at3 = a?.k || null; this.show3(); } if (this.at3) this.chip(this.S.v3d.onArrow(e.clientX, e.clientY) ? a.say(a.v) : '', e); }, true);
-    const end = (keep) => (e) => { if (took !== e.pointerId) return; took = null; stop(e); if (keep) this.now(); this.job = null; const op = this.op, no = keep && op && (this.why || this.refuse(op)); this.S.v3d.orbit(true); this.p3 = this.op = this.why = null; this.S.drop3(); this.chip(''); if (no) this.S.toast(no); else if (keep && op) this.S.commit(op); this.show3(); this.tell(); }; el.addEventListener('pointerup', end(true), true); el.addEventListener('pointercancel', end(false), true);
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.p3) { stop(e); end(false)({ pointerId: took, stopImmediatePropagation() {}, preventDefault() {} }); } }, true);
+    const end = (keep) => (e) => { if (took !== e.pointerId) return; took = null; stop(e); if (keep) this.now(); this.job = null; const op = this.stale ? null : this.op, no = keep && op && (this.why || this.refuse(op)); this.S.v3d.orbit(true); this.p3 = this.op = this.why = null; this.S.drop3(); this.chip(''); if (no) this.S.toast(no); else if (keep && op) this.S.commit(op); this.show3(); this.tell(); }; el.addEventListener('pointerup', end(true), true); el.addEventListener('pointercancel', end(false), true);
+    addEventListener('keydown', (e) => { if (this.p3 && (e.key === 'Escape' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z'))) { stop(e); end(false)({ pointerId: took, stopImmediatePropagation() {}, preventDefault() {} }); } }, true);
   }
   aimed(e) { const v = this.S.v3d; let b = null, m = 150; if (!v?.toClient) return null; for (const t of this.targets()) { const p = v.toClient(t.at), d = Math.hypot(p[0] - e.clientX, p[1] - e.clientY); if (d < m) { m = d; b = t; } } return b || this.targets().find((t) => t.k === this.at3) || null; }
   pull3(e) {
-    const P = this.p3; if (!P) return; const s = this.S.v3d.along(e.x, e.y, P.a.at, P.a.dir); if (s == null || P.s0 == null) return; if (Math.hypot(e.x - P.x, e.y - P.y) < 3 && !this.op) return; const g = e.alt ? 0.125 : 1, v = clamp(Math.round((P.a.v + (s - P.s0) * P.a.per) / g) * g, P.a.min, P.a.max);
+    const P = this.p3; if (!P) return; if (this.stale) { this.op = this.why = null; this.S.drop3(); this.chip(''); return; } const s = this.S.v3d.along(e.x, e.y, P.a.at, P.a.dir); if (s == null || P.s0 == null) return; if (Math.hypot(e.x - P.x, e.y - P.y) < 3 && !this.op) return; const g = e.alt ? 0.125 : 1, v = clamp(Math.round((P.a.v + (s - P.s0) * P.a.per) / g) * g, P.a.min, P.a.max);
     this.op = { t: 'setStair', id: this.id, set: P.a.set(v), label: `${P.a.label} ${fmtIn(v)}` }; const was = this.why; this.why = wrongWith(this.S.tryStair(this.op)); if (was !== this.why) this.tell(); this.chip((this.why && brief(this.why)) || P.a.say(v), { clientX: e.x, clientY: e.y }); this.show3();
   }
   show3() {

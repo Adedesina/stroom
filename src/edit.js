@@ -110,9 +110,14 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, ...winLook(o) });
   }
   for (const id of P.furn) { const f = s.furn[id], nid = rid('f'); out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
+  ops.push(...stairCopies(P.stairs.map((id) => s.stairs[id]), Math.round(dx), Math.round(dy), out));
   ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come));
   if (!ops.length) return { error: 'Nothing to duplicate' };
   return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out };
+}
+// Copies of stairs. addStair does not carry all that a stair can hold, so the rest is set after it, in the same step
+function stairCopies(stairs, dx, dy, out) {
+  return stairs.flatMap((q) => { const { id: _, lock, hide, ...st } = structuredClone(q), id = rid('st'); out.push(id); st.x = tidy(st.x + dx); st.y = tidy(st.y + dy); return [{ t: 'addStair', ...st, id }, { t: 'setStair', id, set: st }]; });
 }
 // Copies of shapes, moved by dx, dy cells. What a shape is joined to, and what a cut reaches, is the copy where that was copied too. Otherwise it
 // stays the original, if that is here (s); pasted where it is not, the shape stands by itself and the cut takes what it touches.
@@ -133,7 +138,7 @@ export function copyOf(s, ids) {
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), b = bounds(s, ids); if (!b) return null;
   const walls = P.walls.map((id) => structuredClone(s.walls[id])), wset = new Set(P.walls);
   const opens = [...Object.values(s.doors).map((o) => ({ ...o, door: true })), ...Object.values(s.wins)].filter((o) => wset.has(o.wall)).map((o) => structuredClone(o));
-  return { walls, opens, furn: P.furn.map((id) => structuredClone(s.furn[id])), ...(P.shapes.length ? { shapes: P.shapes.map((id) => structuredClone(s.shapes[id])), come } : {}), cx: b.cx, cy: b.cy };
+  return { walls, opens, furn: P.furn.map((id) => structuredClone(s.furn[id])), ...(P.stairs.length ? { stairs: P.stairs.map((id) => structuredClone(s.stairs[id])) } : {}), ...(P.shapes.length ? { shapes: P.shapes.map((id) => structuredClone(s.shapes[id])), come } : {}), cx: b.cx, cy: b.cy };
 }
 // s: the floor it is pasted on
 export function pasteOp(clip, at, s = null) {
@@ -141,6 +146,7 @@ export function pasteOp(clip, at, s = null) {
   for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
   for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
   for (const f of clip.furn) { const nid = rid('f'); out.push(nid); const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
+  ops.push(...stairCopies(clip.stairs || [], dx, dy, out));
   ops.push(...shapeCopies(clip.shapes || [], dx, dy, map, out, s, clip.come));
   return { op: { t: 'batch', ops, label: 'Pasted' }, ids: out };
 }

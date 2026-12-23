@@ -949,9 +949,9 @@ function runWay(from, p) {
 }
 // where the next run can start: the places that make a square landing, beside the last run or straight on from it
 function nextStarts() {
-  const r = ui.stairDraft.runs.at(-1); if (!r) return []; const d = stairLook(), W = d.width / CELL_IN, hw = W / 2, T = d.tread / CELL_IN, L = (r.n - 1) * T, { e, we: rw, ve: v } = runEnd(r.s, r.w, r.c || 0, L);
+  const r = ui.stairDraft.runs.at(-1); if (!r) return []; const d = stairLook(), W = d.width / CELL_IN, hw = W / 2, T = d.tread / CELL_IN, L = (r.n - 1) * T, { e, we: rw, ve: v } = runEnd(r.s, r.w, r.c || 0, L), B = W + (pull.look().build ? 1 : 0);      // side by side, a stair with sides or a rail of its own keeps 6 in between its runs
   const P = (a, b) => [e[0] + rw[0] * a + v[0] * b, e[1] + rw[1] * a + v[1] * b];
-  return [{ p: P(T, 0), w: rw, say: 'Carry on, no landing' }, { p: P(hw, hw), w: v, say: 'Turn right' }, { p: P(hw, -hw), w: [-v[0], -v[1]], say: 'Turn left' }, { p: P(0, W), w: [-rw[0], -rw[1]], say: 'Turn back, right' }, { p: P(0, -W), w: [-rw[0], -rw[1]], say: 'Turn back, left' }, { p: P(W, 0), w: rw, say: 'Straight on' }];
+  return [{ p: P(T, 0), w: rw, say: 'Carry on, no landing' }, { p: P(hw, hw), w: v, say: 'Turn right' }, { p: P(hw, -hw), w: [-v[0], -v[1]], say: 'Turn left' }, { p: P(0, B), w: [-rw[0], -rw[1]], say: 'Turn back, right' }, { p: P(0, -B), w: [-rw[0], -rw[1]], say: 'Turn back, left' }, { p: P(W, 0), w: rw, say: 'Straight on' }];
 }
 function stairHover(p) {
   if (ui.tool === 'lift') { if (!ui.stairDraft) { const sn = snapPoint(p); ui.snap = sn; ui.stairGhost = stairGhostAt([sn.x, sn.y], ui.cs?.a || 0); } else { const f = ui.stairDraft.foot, sn = snapPoint(p, f); ui.snap = sn; if (dist(f, [sn.x, sn.y]) > 0.5) ui.stairDraft.a = Math.atan2(sn.y - f[1], sn.x - f[0]); ui.stairGhost = stairGhostAt(f, ui.stairDraft.a); } paint(); return; }
@@ -1023,7 +1023,7 @@ function finishStair() {
   const st = draftStair(D.runs), id = rid('st'); st.runs = st.runs.map((r, k, all) => (k === all.length - 1 ? { ...r, n: fitRuns(all.map((x) => x.n), stairNeed()).at(-1) } : r));
   ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null;
   commit(ui.stairLast?.build ? pull.added(pull.dressed(st).st, id) : { t: 'addStair', id, ...st }); setTool('select'); selectIds([id]);
-  const pl = (A.stairs || []).find((x) => x.id === id); if (pl) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
+  const pl = (A.stairs || []).find((x) => x.id === id); const no = pl && pull.saying(pl); if (no) toast(no); else if (pl) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
   studio?.tray?.say?.(); return true;
 }
 function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
@@ -1719,7 +1719,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && catalog.open) { catalog.show(false); return; }
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
-  if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } doUndo(); return; }
+  if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } doUndo(); return; }
   if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn), ...Object.keys(state.shapes || {})].filter((id) => !entity(id).hide)); return; }
   if (mod && k === 'd') { e.preventDefault(); run(duplicateOp(state, selIds())); return; }
   if (mod && k === 'c') { const c = copyOf(state, selIds()); if (c) { clip = c; toast(`Copied ${what(state, selIds())}`); } return; }

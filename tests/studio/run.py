@@ -1426,6 +1426,13 @@ def t(a):
     a.p.click('#sMoreSet'); a.w(300); c = a.p.locator('.ctx').bounding_box(); a.shot('SR22-card'); return all(out) and c['y'] >= 0 and c['y'] + c['height'] <= 720 and one_st(a) is not None, f'three pages inside the screen: {out}; the card is {c["height"]:.0f} px high'
 
 
+@test('SR29', 'A stair that goes all the way round leaves the floor where it arrives: the floor above opens only where a person below lacks 80 in of headroom, and a stair that does not come over itself opens as before')
+def t(a):
+    two_levels(a); a.tool('stairs'); a.tile('Straight'); page(a, 'Make'); a.tile('On strings'); a.click(20, 20); a.click(18, 21); a.key('Enter'); a.w(300); s = one_st(a); a.p.click('#sMoreSet'); a.w(300); f = lambda n: a.p.locator('.ctx .stg').get_by_label(n, exact=True).first
+    q = "async (id) => { const p = __rg.A.stairs.find((x) => x.id === id), { b, a, dir: d } = p.arrive, on = (v, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > v[1]) !== (r[j][1] > v[1]) && v[0] < (r[j][0] - r[i][0]) * (v[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }, m = [(a[0] + b[0]) / 2 + d[0] * 1.5, (a[1] + b[1]) / 2 + d[1] * 1.5], area = (r) => Math.abs(r.reduce((s, p, i) => { const n = r[(i + 1) % r.length]; return s + p[0] * n[1] - n[0] * p[1]; }, 0) / 2); return { floor: !p.wells.some((r) => on(m, r)), whole: Math.abs(area(p.wells[0]) - area(p.outline)) < 1e-6, high: p.steps.filter((x) => p.rise - p.slab - x.top < 80).every((x) => p.wells.some((r) => on([(x.poly[0][0] + x.poly[2][0]) / 2, (x.poly[0][1] + x.poly[2][1]) / 2], r))) }; }"
+    one = a.ev(q, s['id']); (a.p.click('.stg-h[data-g="Size"]') if not f('Run 1 turns').count() else None); f('Run 1 turns').fill('360 right'); f('Run 1 turns').press('Enter'); a.w(600); two = a.ev(q, s['id']); a.shot('SR29')
+    return one['whole'] and one['floor'] and two['floor'] and not two['whole'] and two['high'], f'straight {one}; once round {two}'
+
 # ---- how a stair made of real parts is drawn and written: plan, level above, 3D, sheet, IFC (src/stairdraw.js, stairlook.js, stairifc.js): SR30 to SR59. Drawn with the pointer, then read back ----
 SR_PARTS = "(async () => { const D = await import('/src/stairdraw.js'); return [D, __rg.A.stairs[0]]; })()"
 sr_near = lambda p, q, d: abs(p - q) <= d
@@ -1519,6 +1526,74 @@ def t(a):
     a.p.click('#sMore'); a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(400)
     with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
     f = SHOTS / 'SR36.ifc'; d.value.save_as(f); x = f.read_text(); return not r['made'] and r['same'] and r['view'] is None and r['n'] == r['steps'] and r['mats'] == ['stair'] and 'IFCBUILDINGELEMENTPART' not in x and 'Stroom_Engineering' not in x and x.count('IFCSTAIRFLIGHT(') == 1, str(r)
+
+@test('SR37', 'Delete or M pressed while a dot is held: the pull is dropped, nothing breaks, and the stair is taken away or mirrored whole, as if no dot was held')
+def t(a):
+    free(a); s0 = one_st(a); a.key('m'); want = one_st(a); a.key('Control+z'); same = one_st(a) == s0; out = {}
+    for k in ('m', 'Delete'): grab(a, dots(a, 'pt')[1]['p'], (22, 27), hold=True); a.key(k); a.p.mouse.move(*a.at(23, 26), steps=3); a.w(200); a.p.mouse.up(); a.w(400); out[k] = one_st(a); a.key('Control+z'); same = same and one_st(a) == s0
+    return same and out['m'] == want and out['Delete'] is None and not a.errors, f'mirrored whole: {out["m"] == want}; taken away: {out["Delete"] is None}; one undo each brings it back: {same}'
+
+@test('SR38', 'A dot pulled onto the next one says in red why nothing comes of it, and letting go there changes nothing')
+def t(a):
+    free(a); s0 = one_st(a); d = dots(a, 'pt'); grab(a, d[1]['p'], d[2]['p'], hold=True); h = a.ev('__rg.ui.hover'); a.shot('SR38'); a.p.mouse.up(); a.w(300)
+    return bool(h) and h['bad'] and 'one place' in h['text'] and one_st(a) == s0 and not a.ev('__rg.ui.hover'), f'said: {h and h["text"]}'
+
+@test('SR39', 'Drawing a free line over a stair that stands there: beside the pointer stands what the line needs, and nothing about moving the other stair')
+def t(a):
+    free(a); a.key('Escape'); a.key('Escape'); a.still(); a.p.mouse.move(*a.at(24, 22), steps=4); a.w(200); before = a.ev('__rg.ui.hover?.text'); a.key('t'); a.w(500); a.click(8, 8); a.p.mouse.move(*a.at(24, 22), steps=4); a.w(300); after = a.ev('__rg.ui.hover?.text'); tip = a.ev('__rg.ui.stairTip?.text'); a.shot('SR39')
+    return 'drag to move' in (before or '') and not after and 'risers' in (tip or ''), f'with nothing in hand: {before}; while drawing: {after or "nothing"}, and beside the pointer: {tip}'
+
+@test('SR40', 'In 3D, Delete or M pressed while an arrow is held: that pull is dropped as well, and nothing breaks; Ctrl+Z puts back what was pulled, not the step before it')
+def t(a):
+    free(a); s0 = one_st(a); a.key('m'); want = one_st(a); a.key('Control+z'); a.p.mouse.move(700, 20); a.key('3'); a.w(1500); out = {}; same = True
+    for k in ('Control+z', 'm', 'Delete'):
+        q = a.ev("() => { const t = __rg.studio.api.pull.targets().find((x) => x.k === 'sidel'); return __rg.v3d.toClient(t.at); }"); a.p.mouse.move(q[0] + 2, q[1] + 2, steps=4); a.w(300)
+        g = a.ev('([x, y]) => { for (let r = 6; r < 90; r += 3) for (let k = 0; k < 24; k++) { const q = [x + r * Math.cos(k * Math.PI / 12), y + r * Math.sin(k * Math.PI / 12)]; if (__rg.v3d.onArrow(...q)) return q; } return null; }', q); a.p.mouse.move(*g); a.w(100); a.p.mouse.down(); a.p.mouse.move(g[0], g[1] - 40, steps=6); a.w(200); live = a.ev('!!__rg.preview')
+        a.key(k); a.p.mouse.move(g[0], g[1] - 60, steps=3); a.w(200); a.p.mouse.up(); a.w(400); out[k] = (live, one_st(a)); (a.key('Control+z') if k != 'Control+z' else None); a.w(400); same = same and one_st(a) == s0
+    return same and out['Control+z'] == (True, s0) and out['m'] == (True, want) and out['Delete'] == (True, None) and not a.errors, f'Ctrl+Z puts it back: {out["Control+z"][1] == s0}; pulled when the key came: {out["m"][0] and out["Delete"][0]}; mirrored whole: {out["m"][1] == want}; taken away: {out["Delete"][1] is None}; one undo each brings it back: {same}'
+
+@test('SR41', 'The levels and the drawing menu, clicked beside the open detail of a stair: the page makes way and the menu is there to be used')
+def t(a):
+    free(a); o = {}
+    for b, row in (('#sLevel', '.lvls .lv-r >> nth=0'), ('#sJob', '#mSave')): sd_open(a); a.p.click(b); a.w(700); o[b] = a.p.locator('.sd').count() == 0 and a.p.locator(row).is_visible(); a.shot(f'SR41-{b[1:]}'); a.key('Escape'); a.w(300)
+    a.p.click('#sLevel'); a.w(300); a.p.locator('.lvls .lv-r').first.click(); a.w(500); o['level'] = a.ev('__rg.studio.api.level.name') == 'Level 2'; return all(o.values()), str(o)
+
+@test('SR42', 'A width typed while an edge is pulled that no stair can have (99999) is refused with the reason, and a pull far off the page stops at 20 ft a side')
+def t(a):
+    free(a, ((12, 16), (30, 16)), 'Enter', 'Slab'); s0 = one_st(a); r = lambda: dots(a, 'wide', side='r', i=1)[0]['p']; q = r(); grab(a, q, (q[0], q[1] + 1), hold=True); a.p.keyboard.type('99999'); a.key('Enter'); a.w(200); why = said(a); held = one_st(a) == s0; a.key('Escape'); a.p.mouse.up(); a.w(200)
+    for _ in range(4): a.p.mouse.move(720, 300); a.p.mouse.wheel(0, 500); a.w(200)
+    a.still(); q = r(); y = (580 - a.at(*q)[1]) / (a.at(0, 1)[1] - a.at(0, 0)[1]); grab(a, q, (q[0], q[1] + y)); w = max(v['r'] for v in (one_st(a)['runs'][0].get('wide') or [{'r': 0}])); a.shot('SR42')
+    return '20' in why and held and y * 6 > 400 and w == 240 and not a.errors, f'said: {why}; the pointer went {y * 6 / 12:.0f} ft out, the stair is {w / 12:.0f} ft wide at that side'
+
+@test('SR43', 'The detail of a stair on a free line gives every riser its real thickness, wherever the line is cut')
+def t(a):
+    free(a); sd_open(a); a.shot('SR43'); w = a.ev("""async () => { const D = await import('/src/studio/staircut.js'), A = __rg.studio.api, pl = A.solved.stairs[0]; return D.cutsOf(pl).long.filter((q) => q.m.kind === 'riser').map((q) => { const x = q.loops.flat().map((p) => p[0]); return +(Math.max(...x) - Math.min(...x)).toFixed(2); }); }""")
+    return len(w) == 16 and min(w) >= 0.75 and max(w) <= 0.8, f'{len(w)} risers, {min(w)} to {max(w)} in thick'
+
+@test('SR44', 'Run by run in each make, a second run started at the places offered beside the first: a turn and a turn back can both be built')
+def t(a):
+    out = {}
+    for make in ('Sculpted', 'On strings', 'Slab'):
+        for say in ('Turn left', 'Turn back, left'):
+            two_levels(a); a.tool('stairs'); a.tile('Stair, run by run'); a.tile('Straight'); page(a, 'Make'); a.tile(make); T = a.ev("__rg.ui.stairLast?.tread || 11") / 6; a.click(6, 26); a.click(6 + 7 * T, 26); c = next(q for q in a.ev('__rg.studio.api.pull.H.starts()') if q['say'] == say)
+            a.click(*c['p']); a.click(c['p'][0] + c['w'][0] * 7 * T, c['p'][1] + c['w'][1] * 7 * T); a.w(500); st = one_st(a); a.shot(f'SR44-{make.split()[-1]}-{say.split()[1].strip(",")}'); why = a.ev("__rg.studio.api.pull.saying(__rg.studio.api.solved.stairs[0])") if st else 'nothing drawn'; out[f'{make}, {say}'] = why or f"{len(st['runs'])} runs"
+    return all(v == '2 runs' for v in out.values()) and not a.errors, str(out)
+
+@test('SR45', 'A stair copied and pasted, and duplicated: the copy has the same line, make and sizes; one undo takes it away; cut and pasted, it is whole again')
+def t(a):
+    free(a); s0 = one_st(a); same = lambda q: {k: v for k, v in q.items() if k not in ('id', 'x', 'y')} == {k: v for k, v in s0.items() if k not in ('id', 'x', 'y')}; o = {}; L = lambda: list(a.st('stairs').values())
+    a.key('Control+c'); a.key('Control+v'); a.w(500); o['pasted'] = len(L()) == 2 and all(same(q) for q in L()); a.shot('SR45'); a.key('Control+z'); a.w(400); o['undone'] = one_st(a) == s0
+    a.click(*a.ev('(() => { const f = __rg.studio.api.solved.stairs[0].frames[0]; return [f.s[0] + f.w[0], f.s[1] + f.w[1]]; })()')); a.w(300); a.key('Control+d'); a.w(500); o['duplicated'] = len(L()) == 2 and all(same(q) for q in L()); a.key('Control+z'); a.w(400)
+    a.click(*a.ev('(() => { const f = __rg.studio.api.solved.stairs[0].frames[0]; return [f.s[0] + f.w[0], f.s[1] + f.w[1]]; })()')); a.w(300); a.key('Control+x'); a.w(300); gone = not L(); a.key('Control+v'); a.w(500); o['cut and pasted'] = gone and len(L()) == 1 and same(L()[0]); return all(o.values()) and not a.errors, str(o)
+
+@test('SR46', 'Ctrl+Z while a free line is being drawn takes its last point back, and leaves what was finished before alone')
+def t(a):
+    two_levels(a); n = a.ev('__rg.studio.api.steps[0]'); a.tool('stairs'); a.tile('Free line'); [a.click(*q) for q in ((12, 25), (20, 24), (27, 17))]; p = lambda: len(a.ev('__rg.ui.stairDraft?.pts || []')); b = p(); a.key('Control+z'); a.w(200); c = p(); a.key('Control+z'); a.key('Control+z'); a.w(200); d = p()
+    return (b, c, d) == (3, 2, 0) and a.ev('__rg.studio.api.steps[0]') == n, f'points: {b}, then {c}, then {d}; finished steps before and after: {n}, {a.ev("__rg.studio.api.steps[0]")}'
+
+@test('SR47', 'The tray shows the tread a drawn line really has, to an eighth of an inch, as the card does')
+def t(a):
+    free(a, ((12, 25), (20, 24), (25, 17), (25, 13))); T = a.ev('__rg.studio.api.solved.stairs[0].T'); s = a.ev('__rg.studio.tray.tread.v'); a.shot('SR47'); return abs(T - s) <= 0.0626, f'the stair: {T:.3f} in, the tray: {s} in'
 
 @test('SR23', 'The Finish page of such a stair: what its steps are of, and a hidden light. A stair as before keeps the tiles it had')
 def t(a):
