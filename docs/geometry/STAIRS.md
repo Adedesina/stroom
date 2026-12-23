@@ -84,3 +84,11 @@ A sweeping stair of white marble that turns up round a planted bed, to a gallery
 - **A flat marble apron** on the floor sweeps round the foot of the stair and the low wall. That is a floor shape drawn with the Shape tool (`as: 'floor'`), not a part of the stair. The bed is a real planter drawn with the Shape tool. The tree cannot be made: left out, and said.
 - The opening above is a free curve with a deep, smooth edge, drawn as a real opening in the floor. If the soft roll of its edge cannot be made with what the editor has, it is left square and said.
 The first photo stays useful for one thing only: a thin handrail on brackets, which section 1 covers anyway.
+
+### Seen in the first test views (23 December 2026), to put right. Strike a line out only when a picture shows it is right
+1. The steps hardly widen at the foot. In the photo they open out much more, one after the other. The look "Sculpted" must give a clear flare by itself.
+2. The outer wall ends in a plain round stub. It should come down in a longer curve and swell softly towards the floor (`thickEnd`, `endUp`, `past`).
+3. The inner wall ends at the head in an odd upright post that sticks out past the wall. It must run level into the guard above, or end as the wall itself ends.
+4. A faint dotted line across the underside: a seam or a crack between two parts. Find the cause.
+5. The lower end of the handrail on the U stair is clumsy: a turned-down end is one clean bend of steady thickness that finishes in the wall or square.
+6. In the U, the side walls swell and pinch where they turn at the landing: one thickness, one clean turn.
