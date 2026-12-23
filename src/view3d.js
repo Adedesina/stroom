@@ -253,7 +253,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     const wallM = toned(L.surfLit, L.surfShade), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
     // the lifted pieces (lift3d.js): cushions and crowns are soft and see-through, the bold stroke is ink
-    const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }) };
+    const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }), paint: toned(labMixHex(L.furnLight, L.paper, 0.62), labMixHex(L.furnLight, L.furnDark, 0.35)), pane: toned(L.furnDark, L.furnDark), tyre: toned(labMixHex(L.furnDark, L.deep, 0.6), labMixHex(L.furnDark, L.deep, 0.85)) };
     const mullM = mk(L.lines.crease);
     const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
     const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [];
@@ -383,8 +383,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (!framed) {
       let cx0 = ox + W / 2, cz0 = oy + H / 2, w0 = W, h0 = H; const Lt = !A.rooms.length && G?.lot?.P;      // nothing built yet: the whole lot is what there is to look at
       if (Lt) { const X = Lt.map((q) => q[0]), Y = Lt.map((q) => q[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y); cx0 = (a + b) / 2; cz0 = (c + d) / 2; w0 = b - a; h0 = d - c; }
-      // a building taller than it is wide is looked at with its whole height in the part of the picture above the tray: on paper a height is 0.816 of itself, the floor's diagonal 0.577
-      const wide = Math.hypot(w0, h0) * FT / 2, tall = !Lt && topFt > wide * 2, half = topFt * 0.408 + wide * 0.577; reach = tall ? half * 1.35 : Math.max(wide * 1.05, topFt * 0.75);
+      // a building whose top would not fit in the picture is looked at with its whole height in the part of the picture above the tray: on paper a height is 0.816 of itself, the floor's diagonal 0.577
+      const wide = Math.hypot(w0, h0) * FT / 2, tall = !Lt && (topFt > wide * 2 || topFt * 0.816 + wide * 0.577 > Math.max(wide * 1.05, topFt * 0.75) * 1.15), half = topFt * 0.408 + wide * 0.577; reach = tall ? half * 1.35 : Math.max(wide * 1.05, topFt * 0.75);
       const eye = eyeY = tall ? topFt / 2 - half * 0.5 : 0; controls.target.set(cx0 * FT, eye, cz0 * FT); fitFrustum(aspect);
       const d = reach * 3; camera.position.set(cx0 * FT - d * 0.577, eye + d * 0.577, cz0 * FT + d * 0.577); // true isometric
       camera.zoom = 1; camera.updateProjectionMatrix();

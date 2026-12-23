@@ -90,7 +90,7 @@ export class Studio {
   // ---- what the planner tells it ----
   sync() {
     const S = this.api; if (!S.A || !this.home) return; for (const [b, on] of this.lamps) b.setAttribute('aria-pressed', `${!!on()}`);
-    const d = S.site, name = d ? nice(d.lot?.address || d.query?.matched || (d.lot ? `Lot ${d.lot.id}` : 'Site')) : 'New drawing'; this.job.textContent = name; this.job.parentElement.setAttribute('aria-label', `${name}. Site, files and versions`); this.where.textContent = S.level.name; this.where.parentElement.setAttribute('aria-label', `${S.level.name}. Levels`);
+    const d = S.site, name = d ? nice(d.lot?.address || d.query?.matched || (d.lot ? `Lot ${d.lot.id}` : 'Site')) : S.called || 'New drawing'; this.job.textContent = name; this.job.parentElement.setAttribute('aria-label', `${name}. Site, files and versions`); this.where.textContent = S.level.name; this.where.parentElement.setAttribute('aria-label', `${S.level.name}. Levels`);
     const [n, of] = S.steps; this.undoB.disabled = !n; this.redoB.disabled = n >= of; const m = this.mode, k = this.trayK;
     for (const b of this.B) { const q = b.dataset.k, on = q === 'furniture' ? !!this.libP : k ? k === q : q === 'select' && !this.libP && S.ui.tool === 'select' && m === 'plan'; b.setAttribute('aria-pressed', `${on}`); b.setAttribute('aria-expanded', `${q === 'furniture' ? !!this.libP : k === q}`); }
     this.count = S.problems().length; this.badgeN.hidden = !this.count; this.badgeN.textContent = this.count > 99 ? '99+' : this.count; this.at('check').setAttribute('aria-label', this.count ? `Check. ${this.count} to look at` : 'Check');

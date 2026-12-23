@@ -213,12 +213,12 @@ export function analyze(s, opts = {}) {
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
   const force = (k, arr) => { arr[k] = 2; };
-  for (const g of doors) {
-    if (!g.valid) continue;
+  const walkThrough = (g) => {
     if (g.v != null && g.c === Math.round(g.c)) { const lo = Math.round(g.lo), hi = Math.round(g.hi); setSeg(g.v, g.c, lo, Math.max(hi, lo + 1), 2); }
     else for (let k = 1; k < g.Pg.length; k++) rasterSeg(g.Pg[k - 1], g.Pg[k], force);
     for (const b of g.also || []) for (let k = 1; k < b.P.length; k++) rasterSeg(b.P[k - 1], b.P[k], force);
-  }
+  };
+  for (const g of doors) if (g.valid) walkThrough(g);
 
   // ---- rooms by flood fill ----
   const roomOf = new Int16Array(N).fill(-1), rooms = [];
@@ -256,6 +256,10 @@ export function analyze(s, opts = {}) {
       cb(roomAt(a), roomAt(b), q, a, b);
     }
   };
+  // An arch or a wide opening with no glass, standing on the floor between two rooms, is a way from one to the other, as a door is. One in an outside
+  // wall is left as it was: the entrance is the door a person places.
+  const ways = wins.filter((g) => { if (!g.valid || g.fill !== 'none' || g.from || g.sill > 0.05 || g.head < RULES.wayTall.value) return false; let two = false; across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb) two = true; }); return two; });
+  ways.forEach(walkThrough);
   const windowPts = [];
   for (const win of s.shell.windows) for (let a = win.a; a < win.b; a++) {
     const [i, j, px, py] = win.side === 'N' ? [a, 0, a + 0.5, 0] : win.side === 'S' ? [a, H - 1, a + 0.5, H] : win.side === 'W' ? [0, a, 0, a + 0.5] : [W - 1, a, W, a + 0.5];
@@ -380,6 +384,7 @@ export function analyze(s, opts = {}) {
     });
     if (ext) { g.front = true; front.push(ext); }
   }
+  for (const g of ways) across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb && !rooms[ra].open && !rooms[rb].open) { adj[ra].add(rb); adj[rb].add(ra); } });
   if (open && front.length) entryRoom = front[0].room;
   const linked = new Set(entryRoom >= 0 ? [entryRoom] : []);
   for (const f of front) linked.add(f.room);

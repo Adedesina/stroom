@@ -12,7 +12,7 @@ const TWIN = new Set(['bed_queen', 'bed_twin', 'wardrobe', 'desk', 'toilet', 'va
 // what a piece is, in the words of the chips, from the kinds the list already has
 export const GROUPS = [
   ['Seating', ['Seating']], ['Beds', ['Beds']], ['Tables', ['Tables', 'Dining tables', 'Meeting tables', 'Desks']], ['Bath', ['Toilets', 'Sinks', 'Showers and tubs']],
-  ['Kitchen', ['Appliances', 'Counters']], ['Storage', ['Storage']], ['Trees', ['Trees']], ['Planting', ['Planting', 'Rugs']], ['Lights', ['Lanterns']], ['Signs', ['Lift signs']],
+  ['Kitchen', ['Appliances', 'Counters']], ['Storage', ['Storage']], ['Trees', ['Trees']], ['Planting', ['Planting', 'Rugs']], ['Cars', ['Cars and bikes']], ['Lights', ['Lanterns']], ['Signs', ['Lift signs']],
 ];
 const groupOf = (kind) => GROUPS.find(([, k]) => k.includes(kind))?.[0] || 'Other';
 const SAY = { Trees: 'Every tree grows from its own seed, so no two you place are alike. Crowns are typical sizes, not surveyed.' };

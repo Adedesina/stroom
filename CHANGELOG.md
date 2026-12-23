@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · cars, a bicycle and the corner house
+- Four cars and a bicycle are in the furniture shelf, under "Cars": a hatchback, a sedan, an SUV and a pickup. Each has its own plan drawing and its own body in 3D, with glass, wheels and mirrors. They can be turned, resized and moved like any other piece. Their sizes are typical ones, from memory, not a maker's.
+- An open archway at least 6 ft tall now counts as a way into a room. Before, a room reached only through an arch was said to have no way in. A low, raised or glazed opening still does not count.
+- 3D frames a building whole when its top would not fit in the picture, also when it is only a little taller than wide.
+- A drawing without a real site shows its own name at the top left, in place of "New drawing".
+- A benchmark: a five-storey family house on a street corner, built from a hand sketch signed "Terasak" (seen on Pinterest) with nothing but Stroom's own walls, windows, stairs, lift and furniture. The drawing and its pictures are in `docs/houses/corner-house`. The house, its inside and its story are made up, and it stands on no real site.
+
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.
 - Large buildings open sooner in 3D. The building is there to look at first, then its floors are joined one by one in the background. On a 14-storey test tower it was 17.7 seconds before anything could be seen; now it is about 3.

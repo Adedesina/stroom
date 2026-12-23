@@ -2959,7 +2959,7 @@ def ct01(app):
     app.p.fill('#catQ', ''); app.p.select_option('#catRoom', 'Bath'); bath = ids(); app.p.select_option('#catKind', 'Sinks'); sinks = ids(); app.p.select_option('#catRoom', ''); app.p.select_option('#catKind', ''); app.p.wait_for_timeout(200)
     text = app.p.inner_text('#catGrid [data-asset="bed_king_made"]'); drawn = app.ev("[...document.querySelectorAll('#catGrid canvas')].filter(c => c.dataset.s).length"); shot = app.shot('CT01_catalog')
     app.p.click('#catX'); app.lib(); app.p.fill('#catQ', 'sink'); rows = ids()
-    ok = compact and n == 105 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer', 'tree_cypress', 'tree_olive'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
+    ok = compact and n == 110 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer', 'tree_cypress', 'tree_olive'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
     return ok, f'{n} pieces; {got}; bath {len(bath)}; sinks {sinks}; pictures drawn so far {drawn}; panel list {rows}', shot
 
 

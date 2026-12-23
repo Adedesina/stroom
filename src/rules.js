@@ -27,6 +27,7 @@ export const RULES = {
   livingWindow: r({ text: 'Living space should have an exterior window', source: 'IRC R303.1' }),
   daylightDepth:r({ value: 20, text: 'Living spaces within about 20 ft of glass (2.5 x head height)', source: 'Daylighting rule of thumb' }),
   roomDoor:     { text: 'Every room needs a way in', source: 'Physical', status: 'physical' },
+  wayTall:      { value: 72, text: 'An opening with no glass that stands on the floor and is at least 6 ft high is a way through between two rooms', source: 'Stroom limit, physical, not a code value', status: 'physical' },
   lotLine:      { text: 'The building stays on its own lot', source: 'Lot line from the county parcel map (GIS, not a survey)', status: 'property line' },
   doorSwing:    { text: 'Door swing must stay clear', source: 'Physical', status: 'physical' },
   openClash:    { value: 0, text: 'Two openings do not share the same piece of wall, and an opening does not run across a wall that meets its own', source: 'Physical', status: 'physical' },

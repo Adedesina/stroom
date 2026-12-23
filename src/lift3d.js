@@ -2,7 +2,7 @@
 // the top or the whole case; the bold stroke stands up as the back or the headboard; soft fills become cushions and pillows; dots become stool
 // posts and trunks; a tree's crown floats, frosted, over its trunk. Hairlines stay on the plan. Heights come from the piece's own height.
 import * as THREE from '../vendor/three.module.js';
-import { markOf, seedOf } from './marks.js';
+import { CARS, carHalf, markOf, seedOf } from './marks.js';
 
 const BACKS = new Set(['bed', 'bunk', 'crib', 'sofa', 'armchair', 'lounge', 'seat', 'daybed', 'booth']);
 const TOPS = new Set(['table', 'meeting', 'coffee', 'side', 'desk', 'deskL', 'deskPair', 'drafting', 'reception']);
@@ -16,7 +16,7 @@ function framer(p) {
 }
 const centre = (P) => { let x = 0, y = 0; for (const q of P) { x += q[0]; y += q[1]; } return [x / P.length, y / P.length]; };
 
-/** The meshes and edge segments of one placed piece. FT: feet a cell; y: the floor it stands on (ft); M: { body, soft, bold, crown }. */
+/** The meshes and edge segments of one placed piece. FT: feet a cell; y: the floor it stands on (ft); M: { body, soft, bold, crown, and for cars paint, pane, tyre }. */
 export function liftPiece(p, art, y, M, FT) {
   const [fam, opt = {}] = art, at = framer(p), H = Math.max(0.05, (p.f?.h ?? p.def.h) / 12), meshes = [], segs = [], seed = p.f?.id ? seedOf(p.f.id) : 0;
   const marks = markOf(art, p.win, p.din, seed), W = (u, v) => { const [x, z] = at(u, v); return [x * FT, z * FT]; };
@@ -31,6 +31,8 @@ export function liftPiece(p, art, y, M, FT) {
   const fence = (pts, y0, y1, t = 0.11) => { for (let i = 0; i < pts.length - 1; i++) { const [ax, az] = W(...pts[i]), [bx, bz] = W(...pts[i + 1]), l = Math.hypot(bx - ax, bz - az); if (l < 0.01) continue; const g = new THREE.BoxGeometry(l + t * 0.6, y1 - y0, t); g.rotateY(-Math.atan2(bz - az, bx - ax)); g.translate((ax + bx) / 2, y + (y0 + y1) / 2, (az + bz) / 2); const m = new THREE.Mesh(g, M.bold); m.castShadow = true; meshes.push(m); } };
   const post = ([u, v], r, y0, y1, mat = M.bold) => { const [x, z] = W(u, v), g = new THREE.CylinderGeometry(r, r, y1 - y0, 18); g.translate(x, y + (y0 + y1) / 2, z); const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; meshes.push(m); return g; };
 
+  if (fam === 'car') return car(p, opt, W, y, H, M, meshes, segs);
+  if (fam === 'bike') return bike(p, W, y, H, M, meshes, segs);
   if (fam === 'tree') return tree(p, opt, marks, W, y, M, post, fence, meshes, segs, seed);
   if (fam === 'rug') { slab(marks[0].p, 0, 0.03, M.soft, false); return { meshes, segs }; }
   if (fam === 'liftMark') { slab(marks[0].p, 0, 0.03, M.soft); return { meshes, segs }; }
@@ -77,6 +79,55 @@ export function liftPiece(p, art, y, M, FT) {
     }
   }
   return { meshes, segs };
+}
+
+// triangles in the piece's own inches (u across, v along, z up) as one closed body, turned the right way out
+function body(tris, W, y, mat, meshes, segs, crease = 0) {
+  const at = ([u, v, z]) => { const [x, q] = W(u, v); return [x, y + z / 12, q]; }, T = tris.map((t) => t.map(at)); let vol = 0;
+  for (const [a, b, c] of T) vol += a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(T.flatMap(([a, b, c]) => (vol < 0 ? [...a, ...c, ...b] : [...a, ...b, ...c])), 3)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; meshes.push(m); if (crease) { const e = new THREE.EdgesGeometry(g, crease).attributes.position.array; for (let i = 0; i < e.length; i++) segs.push(e[i]); } return m;
+}
+// rings of the same number of points joined into a skin, the first and last closed
+function skin(rings) {
+  const o = [], n = rings[0].length; for (let k = 0; k + 1 < rings.length; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, [a, b, c, d] = [rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]]; o.push([a, b, c], [a, c, d]); }
+  for (const [r, s] of [[rings[0], 1], [rings[rings.length - 1], 0]]) for (let i = 1; i + 1 < n; i++) o.push(s ? [r[0], r[i + 1], r[i]] : [r[0], r[i], r[i + 1]]); return o;
+}
+const boxOf = (u0, u1, v0, v1, z0, z1) => skin([z0, z1].map((z) => [[u0, v0, z], [u1, v0, z], [u1, v1, z], [u0, v1, z]]));
+// a round bar from a to b, r inches thick
+const bar = (a, b, r, n = 10) => { const d = [0, 1, 2].map((i) => b[i] - a[i]), l = Math.hypot(...d) || 1, q = d.map((x) => x / l), s = Math.abs(q[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], X = (p, o) => [p[1] * o[2] - p[2] * o[1], p[2] * o[0] - p[0] * o[2], p[0] * o[1] - p[1] * o[0]], e = X(q, s), k = Math.hypot(...e), f = e.map((x) => x / k), g = X(q, f); return skin([a, b].map((c) => Array.from({ length: n }, (_, i) => { const t = (i / n) * Math.PI * 2; return c.map((x, j) => x + r * (Math.cos(t) * f[j] + Math.sin(t) * g[j])); }))); };
+
+// A car: the body is one skin through sections from nose to tail, the glass a smaller one above the belt line, the roof a panel on posts, and four wheels
+function car(p, { kind = 'sedan' }, W, y, Hft, M, meshes, segs) {
+  const K = CARS[kind] || CARS.sedan, w = p.win, d = p.din, H = Hft * 12, v = (t) => d * (1 - t), c = w / 2, half = (t) => carHalf(w, d, t), lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t)), ease = (t) => { const q = Math.max(0, Math.min(1, t)); return q * q * (3 - 2 * q); };
+  const sill = H * 0.15, belt = K.belt * H, top = (t) => (t < K.cowl ? lerp(K.nose * H * 0.86, K.nose * H, ease(t / 0.045)) + (belt - K.nose * H) * Math.max(0, (t - 0.03) / (K.cowl - 0.03)) : t > K.deck ? lerp(belt, K.tail * H * 0.94, ease((t - K.deck) / Math.max(0.01, 1 - K.deck))) : belt);
+  const S = [0, 0.004, 0.012, 0.025, 0.045, 0.08, 0.13, 0.2, K.cowl, 0.36, 0.5, 0.64, 0.76, K.deck, ...[0.89, 0.93, 0.96, 0.975, 0.988, 0.996, 1].filter((t) => t > K.deck + 0.004)];
+  // one section, from under the left side over the top to under the right: the sides lean in above the shoulder
+  const ring = (t) => { const h = half(t), z = top(t), end = Math.min(t, 1 - t) < 0.01 ? 1.5 : 0, L = [[-h * 0.93, sill + end * 2], [-h, sill + (z - sill) * 0.2 + end], [-h, sill + (z - sill) * 0.66], [-(h - 1.6), z - 2.2 - end], [-(h - 6), z - end], [-h * 0.45, z + 0.7 - end]]; return [...L, ...L.map(([a, b]) => [-a, b]).reverse()].map(([u, z1]) => [c + u, v(t), z1]); };
+  body(skin(S.map(ring)), W, y, (M.paint || M.body), meshes, segs, 34);
+  // the glass: a ring at the belt line and one under the roof, both a little round at the corners
+  const loop = (t0, t1, k0, k1, z) => [[t0, -k0 * 0.8], [t0, k0 * 0.8], [t0 + (t1 - t0) * 0.05, k0], [t1 - (t1 - t0) * 0.05, k1], [t1, k1 * 0.8], [t1, -k1 * 0.8], [t1 - (t1 - t0) * 0.05, -k1], [t0 + (t1 - t0) * 0.05, -k0]].map(([t, q]) => [c + q, v(t), z]);
+  const kb = half(0.5) - 2.6, kr = half(0.5) * 0.79, low = loop(K.cowl, K.deck, kb - 1.5, kb - 1.5, belt - 0.5), high = loop(K.r0, K.r1, kr, kr * 0.98, H - 2.6); body(skin([low, high]), W, y, M.pane || M.soft, meshes, segs, 0);
+  body(skin([high, loop(K.r0 + 0.006, K.r1 - 0.006, kr - 0.6, kr * 0.98 - 0.6, H - 0.7), loop(K.r0 + 0.05, K.r1 - 0.05, kr * 0.8, kr * 0.8, H)]), W, y, (M.paint || M.body), meshes, segs, 0); for (let i = 0; i < 8; i++) for (const q of [high, low]) for (const [u, s, z] of [q[i], q[(i + 1) % 8]]) { const [x, k] = W(u, s); segs.push(x, y + z / 12, k); }
+  const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t), post = (a, b, r = 1.1) => body(bar(a, b, r, 6), W, y, (M.paint || M.body), meshes, segs, 0);
+  for (const [i, j] of [[1, 2], [0, 7], [3, 4], [6, 5]]) post(mix(low[i], low[j], 0.5), mix(high[i], high[j], 0.5));
+  for (const t of K.posts) for (const [i, j] of [[2, 3], [7, 6]]) { const at = (q) => { const s = (v(t) - q[i][1]) / (q[j][1] - q[i][1]); return mix(q[i], q[j], s); }; post(at(low), at(high), 0.9); }
+  // doors: the lines where they open; lights, mirrors and wheels
+  const say = (a, b) => { for (const [u, s, z] of [a, b]) { const [x, k] = W(u, s); segs.push(x, y + z / 12, k); } }, doors = [K.cowl + 0.045, ...K.posts.filter((t) => t < K.r1), Math.min(0.74, K.deck - 0.02)].slice(0, kind === 'pickup' ? 3 : 4), h1 = half(0.5) + 0.15;
+  for (const s of [-1, 1]) {
+    for (const t of doors) say([c + s * h1, v(t), sill + 2], [c + s * h1, v(t), belt - 3]); say([c + s * h1, v(doors[0]), sill + 2], [c + s * h1, v(doors[doors.length - 1]), sill + 2]);
+    body(boxOf(...(s < 0 ? [c - w / 2 - 6, c - w / 2 + 2] : [c + w / 2 - 2, c + w / 2 + 6]), v(K.cowl + 0.085), v(K.cowl + 0.05), belt - 1, belt + 5), W, y, (M.paint || M.body), meshes, segs, 30);
+    const hl = half(0.012), ht = half(0.99); body(boxOf(...(s < 0 ? [c - hl * 0.98, c - hl * 0.58] : [c + hl * 0.58, c + hl * 0.98]), v(0.03), v(-0.003), K.nose * H * 0.68, K.nose * H * 0.84), W, y, M.soft, meshes, segs, 30); body(boxOf(...(s < 0 ? [c - ht, c - ht * 0.7] : [c + ht * 0.7, c + ht]), v(1.003), v(0.975), K.tail * H * 0.66, K.tail * H * 0.88), W, y, M.bold, meshes, segs, 30);
+    for (const t of [0.185, 0.815]) { const r = H * 0.225, q = v(t), a = c + s * (w / 2 - 9), b = c + s * (w / 2 - 0.4); body(bar([a, q, r], [b, q, r], r, 28), W, y, M.tyre || M.bold, meshes, segs, 40); body(bar([b, q, r], [b + s * 0.3, q, r], r * 0.62, 20), W, y, M.soft, meshes, segs, 40); }
+  }
+  if (K.bed) body(boxOf(5, w - 5, 4, v(K.deck) - 4, belt - 1, belt + 1), W, y, M.tyre || M.bold, meshes, segs, 30);
+  return { meshes, segs };
+}
+// a bicycle: two wheels, its frame, the bars and the saddle, all thin round bars
+function bike(p, W, y, Hft, M, meshes, segs) {
+  const w = p.win, d = p.din, H = Hft * 12, x = w / 2, r = d * 0.2, b = [x, r, r], f = [x, d - r, r], seat = [x, d * 0.35, H * 0.88], pedal = [x, d * 0.46, r * 0.85], head = [x, d - r * 1.55, H * 0.82], tube = (a, q, k = 0.7) => body(bar(a, q, k, 8), W, y, M.bold, meshes, segs, 0);
+  for (const h of [b, f]) { const P = Array.from({ length: 24 }, (_, i) => { const t = (i / 24) * Math.PI * 2; return [x, h[1] + r * Math.cos(t), r + (r - 0.6) * Math.sin(t)]; }); P.forEach((q, i) => tube(q, P[(i + 1) % 24], 0.8)); for (let i = 0; i < 6; i++) tube(P[i * 2], P[i * 2 + 12], 0.18); }
+  for (const [a, q] of [[b, pedal], [b, seat], [seat, pedal], [pedal, head], [[x, d * 0.36, H * 0.76], head], [f, [x, d - r * 1.7, H]]]) tube(a, q); tube([1, d - r * 1.8, H], [w - 1, d - r * 1.8, H]); body(boxOf(x - 3, x + 3, d * 0.27, d * 0.42, H * 0.88, H * 0.93), W, y, M.bold, meshes, segs, 30); return { meshes, segs };
 }
 
 // a tree: its trunk where the plan has the dot, its crown a frosted body at the height its kind grows to (typical, not surveyed)

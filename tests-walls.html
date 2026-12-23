@@ -266,6 +266,9 @@ sec('W17', 'curved and angled walls close rooms; their doors connect them');
   ok('a slanted wall drawn to another wall\'s face leaves no slot between them', A2.roomOf[10 * A2.W + 5] !== A2.roomOf[45 * A2.W + 5]);
   const s3 = build([...base, { t: 'addWin', id: 'n', wall: 'arc', s: 18, width: 8 }]), A3 = analyze(s3);
   ok('a window does not let you walk through', A3.checks.some((c) => c.rule === 'roomDoor'));
+  const arch = (o) => analyze(build([...base, { t: 'addWin', id: 'n', wall: 'arc', s: 8, width: 8, sill: 0, head: 84, fill: 'none', ...o }])).checks.some((c) => c.rule === 'roomDoor');
+  ok('an arch, an opening with no glass that stands on the floor, is a way in as a door is', !arch({}));
+  ok('it is not when it starts above the floor, is lower than 6 ft or has glass', arch({ sill: 30 }) && arch({ head: 60 }) && arch({ fill: undefined }));
   pic('W17 curve closes a room', s, 40, 26, 6); }
 
 // ---------- W18 placing and dragging openings ----------
