@@ -782,7 +782,7 @@ export function analyze(s, opts = {}) {
       if (!opts.above) add({ key: `${k}:above`, level: 'soft', rule: 'stairUp', msg: 'This stair climbs to no level yet: add a level above', at, stair: pl.id });
       else if (aboveRings.length && overlapArea(aboveRings, pl.top) > 0.15) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `At the top, a wall on ${opts.aboveName || 'the level above'} blocks the ${RULES.stairLanding.value} in landing`, at: ctr(pl.top), stair: pl.id });
       // two stairs, or a stair and a lift, in the same place
-      for (const o of ownSt) if (o !== pl && (o.lift || o.id > pl.id) && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:on:${o.id}`, level: 'hard', rule: 'stairClash', msg: o.lift ? 'The stair runs into a lift' : 'Two stairs overlap', at, stair: pl.id });
+      for (const o of ownSt) if (o !== pl && (o.lift || o.id > pl.id) && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:on:${o.id}`, level: 'hard', rule: 'stairClash', msg: o.lift ? 'The stair runs into a lift' : 'Two stairs overlap', at, stair: pl.id, ...(o.lift ? {} : { with: o.id }) });
       // each end on a floor: the foot on this level's floor (on Level 1 the ground carries it), the top on the floor above
       const floorHere = (q) => { const c = cellAt(q[0], q[1]), r = c >= 0 ? roomOf[c] : -1; return (r >= 0 && !rooms[r].open) || (opts.belowCover || []).some((g) => inPoly(q, g)); };
       // the place a foot first lands: a tenth of the landing's depth off the first or last riser
@@ -795,9 +795,17 @@ export function analyze(s, opts = {}) {
     const graze = RULES.doorGraze.value / CELL_IN, sweep = (g) => { const P = g.arc && g.hingeP ? [g.hingeP, ...g.arc] : g.swingPoly; return P && P.length > 2 ? P : null; };
     for (const g of doors) { const P = sweep(g); if (!P || !g.valid) continue; const head = g.head || RULES.doorTall.value, hit = ownSt.find((pl) => !pl.lift && [...pl.steps, ...pl.landings].some((q) => q.top < head && overlapDepth([q.poly], P) > graze)), well = !hit && inSt.find((pl) => !pl.lift && (pl.wells || [pl.outline]).some((r) => overlapDepth([r], P) > graze));
       if (hit || well) add({ key: `swing:${g.id}:${(hit || well).id}`, level: 'soft', rule: 'doorSwing', msg: hit ? 'A door swings over the stair' : 'A door opens over the stairwell', at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] }, stair: (hit || well).id, door: g.id }); }
+    // the edge of a stair's opening: how much of it is floor somebody could fall from. Not where a wall, a guard or a shape stands along it, and not beside the last steps, less than 30 in down
+    const toLine = (p, L) => { let d = Infinity; for (let i = 1; i < L.length; i++) { const a = L[i - 1], ux = L[i][0] - a[0], uy = L[i][1] - a[1], q = ux * ux + uy * uy, t = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * ux + (p[1] - a[1]) * uy) / q)) : 0; d = Math.min(d, Math.hypot(a[0] + ux * t - p[0], a[1] + uy * t - p[1])); } return d; };
+    const openEdge = (pl) => {
+      const wells = pl.wells || [pl.outline], held = walls.filter((w) => w.height == null || w.height >= 34).map((w) => [centerline(w), (w.thick ?? 6) / 2 / CELL_IN + 1.5]), body = Object.values(s.shapes || {}).filter((q) => !q.cut).flatMap((q) => shapeFoot(q).rings.map((r) => [...r, r[0]])), last = [...pl.steps, ...pl.landings].filter((q) => q.top > pl.rise - 30).map((q) => [...q.poly, q.poly[0]]), side = Math.max(0, ...['l', 'r'].map((x) => +pl.build?.side?.[x]?.thick || 0)) / CELL_IN + 1;
+      let long = 0, at = null; for (const r of wells) r.forEach((a, i) => { const b = r[(i + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.ceil(l); if (l < 1e-6) return; for (let j = 0; j < m; j++) { const f = (j + 0.5) / m, p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l];
+        const floor = [1, -1].some((z) => { const q = [p[0] + n[0] * z, p[1] + n[1] * z], c = cellAt(q[0], q[1]), k = c >= 0 ? roomOf[c] : -1; return k >= 0 && !rooms[k].open && !wells.some((g) => inPoly(q, g)); }); if (!floor || held.some(([L, d]) => toLine(p, L) < d) || body.some((L) => toLine(p, L) < 1.5) || last.some((L) => toLine(p, L) < side || inPoly(p, L))) continue; long += l / m; at ||= p; } });
+      return long > 4 ? { long, at } : null; };
     for (const { pl } of arrivals) if (!pl.lift) {
       const k = `stairIn:${pl.id}`;
       if ((pl.wells || [pl.outline]).some(blocked)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', kind: 'geometry', msg: 'A wall stands over the stairwell', at: ctr(pl.outline), stair: pl.id });
+      const bare = openEdge(pl); if (bare) add({ key: `${k}:guard`, level: 'soft', rule: 'guard', msg: `${Math.round(bare.long * CELL_IN / 12)} ft of the edge of the opening over the stair has no guard: draw a guard along it`, at: { x: bare.at[0], y: bare.at[1] }, stair: pl.id });
       if (blocked(pl.top)) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing where the stair arrives: a wall is in the way`, at: ctr(pl.top), stair: pl.id });
     }
   }

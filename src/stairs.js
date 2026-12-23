@@ -206,6 +206,13 @@ export function arcRun(s, e, m) {
   const th = 4 * Math.atan(2 * h / cl), r = cl / (2 * Math.sin(Math.abs(th) / 2)), w = rot(u, th / 2);
   return { w, c: -Math.sign(th) / r, L: r * Math.abs(th) };
 }
+// the runs of a stair whose landing after run k is to be so many inches deep. Where the way turns or goes on, what follows moves with it; between two flights side by side the landing alone grows, and they stay where they are
+export function landingRuns(st, pl, k, inches) {
+  const f = pl.frames[k], g = pl.frames[k + 1], l = pl.landings.find((x) => x.run === k), w = f.we, back = w[0] * g.w[0] + w[1] * g.w[1] < -0.999, plain = ({ deep, ...r }) => r;
+  if (back && made(st)) return st.runs.map((r, j) => (j === k ? { ...plain(r), deep: +inches.toFixed(4) } : { ...r }));
+  const hs = g.half ? halfAt(g, 0) : [st.width / CELL / 2, st.width / CELL / 2], W = hs[0] + hs[1], P = [[-hs[0], 0], [hs[1], 0], ...(l.turn ? [[-hs[0], W], [hs[1], W]] : [])].map(([y, b]) => [g.s[0] + g.v[0] * y - g.w[0] * b, g.s[1] + g.v[1] * y - g.w[1] * b]), far = Math.max(...P.map((p) => (p[0] - f.e[0]) * w[0] + (p[1] - f.e[1]) * w[1]));      // how far the next run reaches over it
+  const dd = inches / CELL - far, a = (st.runs[k].d || 0) + (st.runs[k].c || 0) * f.L; return st.runs.map((r, j) => (j > k ? { ...r, a: +(r.a + Math.cos(a) * dd).toFixed(6), b: +(r.b + Math.sin(a) * dd).toFixed(6) } : { ...r }));
+}
 function runsPlan(st, rise, opts = {}, slab = RULES.slabDepth.value) {
   const maxR = st.riser || RULES.stairRiser.value, N = Math.max(2, Math.ceil(rise / maxR - 1e-9)), R = rise / N, T = st.tread / CELL, hw = st.width / CELL / 2, Wd = 2 * hw;
   const drawn = (st.runs || []).map((r) => r.n), counts = opts.draft ? drawn.map((n) => Math.max(2, n)) : fitRuns(drawn, N), F = runFrames(st, counts, R);
@@ -226,7 +233,10 @@ function runsPlan(st, rise, opts = {}, slab = RULES.slabDepth.value) {
       const fe = { s: f.e, w: fw, v: fv, c: 0, ...(own ? { L: T, half: { l: (u) => hE[0] + (hS[0] - hE[0]) * u, r: (u) => hE[1] + (hS[1] - hE[1]) * u } } : {}) }; steps.push({ poly: rect(fe, 0, T), top, i: f.i0 + f.n, run: f.k, join: true }); continue;
     }
     const turn = dot < 0.999, pts = [...E, ...S, ...(turn ? [...E.map((p) => [p[0] + fw[0] * WE, p[1] + fw[1] * WE]), ...S.map((p) => [p[0] - g.w[0] * WS, p[1] - g.w[1] * WS])] : [])];
-    const poly = hull(pts); if (ringArea(poly) < 0) poly.reverse();
+    let poly = hull(pts); if (ringArea(poly) < 0) poly.reverse();
+    // two flights side by side, the second one back the other way and not starting level with the end of the first: each lane reaches to its own flight
+    if (own && dot < -0.999) { const along = (p) => (p[0] - f.e[0]) * fw[0] + (p[1] - f.e[1]) * fw[1], over = (p) => (p[0] - f.e[0]) * fv[0] + (p[1] - f.e[1]) * fv[1], z = over(S[0]) + over(S[1]) > over(E[0]) + over(E[1]) ? 1 : 0, mine = Math.max(...pts.map(along)), far = Math.max(mine, (st.runs[f.k].deep || 0) / CELL), to = (p) => [p[0] + fw[0] * (far - along(p)), p[1] + fw[1] * (far - along(p))], gap = (over(S[z]) - over(E[z])) * (z ? 1 : -1);
+      if ((Math.abs(along(S[0]) - along(E[0])) > 1e-3 || far > mine + 1e-3) && gap > -1e-6 && far > along(S[0]) + 1e-3) { poly = [E[z], E[1 - z], to(E[1 - z]), to(S[1 - z]), S[1 - z], ...(gap > 1e-6 ? [S[z]] : [])].map((p) => [...p]); if (ringArea(poly) < 0) poly.reverse(); } }
     const depth = Math.max(...poly.map((p) => (p[0] - f.e[0]) * fw[0] + (p[1] - f.e[1]) * fw[1]));
     // the middle of its far edge (the side the incoming run heads for): dragging it makes the landing deeper
     const acr = poly.map((p) => (p[0] - f.e[0]) * fv[0] + (p[1] - f.e[1]) * fv[1]), mc = (Math.min(...acr) + Math.max(...acr)) / 2;

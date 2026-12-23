@@ -89,6 +89,14 @@ export function mirrorOp(s, ids, axis = 'x') {
   return xformOp(s, ids, m, `Mirrored ${what(s, ids)} ${axis === 'x' ? 'left to right' : 'top to bottom'}`);
 }
 
+// A stair of runs turned the other way: it climbs on from the same first step, and what lay to its left lies to its right
+export function otherWayOp(s, id) {
+  const q = s.stairs?.[id]; if (!q) return { error: 'Nothing to turn' }; const c = tidy(Math.cos(2 * q.a)), n = tidy(Math.sin(2 * q.a)), x = tidy(q.x - c * q.x - n * q.y), y = tidy(q.y - n * q.x + c * q.y);
+  const r = q.runs || [], B = q.build || {}, same = (a) => JSON.stringify(a?.l ?? null) === JSON.stringify(a?.r ?? null);
+  if (q.shape === 'runs' && r.length === 1 && !r[0].c && !r[0].wide && !(r[0].line?.pts || []).some((p) => Math.abs(p[1]) > 1e-6) && same(B.side) && same(B.rail) && same(q.rail)) return { error: 'This stair goes straight up and is the same on both sides: there is no other way to turn it' };
+  const o = xformOp(s, [id], [c, n, n, -c, x, y], 'Turned the stair the other way'); return o;
+}
+
 // ---------- duplicate ----------
 // Copies walls (with the doors and windows on them), furniture, and openings selected alone (placed in the next free
 // spot along their own wall). Returns the op and the new ids, so the copies become the selection.

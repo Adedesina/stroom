@@ -20,7 +20,7 @@ import * as ax from './axes.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary } from './lifts.js';
 import { planned, whenReady } from './stairdraw.js';
 import { StairPull, treadSet, widthSet } from './stairpull.js';
-import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, BODIES, RAIL_KINDS } from './stairs.js';
+import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, landingRuns, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
@@ -605,7 +605,7 @@ const solidFor = (sh) => { if (!solidOf) return null; try { return solidOf(sh); 
 // a step with all it brings along: what hangs on a shape (shapes.js, carried), and the roofs that rest on walls (follow.js)
 const whole = (op) => { const q = withRoofs(state, withCarried(state.shapes, op), (o) => { const s = cloneState(state); applyOp(s, stamp(o)); return s; }); if (q !== op && !q.label) q.label = describeOp(op, names); return q; };
 function commit(op, first = null) {
-  op = whole(op); const no = shapeTrouble(state, op, solidFor) || pull?.refuse(op); if (no) { if (preview) { preview = null; recompute({ keepForks: true }); } toast(no); return false; }      // a shape that cannot exist: said, and the last good one stays
+  op = whole(op); const no = (op.t === 'setStair' && locked(state, op.id) && 'Locked. Press L to unlock it.') || shapeTrouble(state, op, solidFor) || pull?.refuse(op); if (no) { if (preview) { preview = null; recompute({ keepForks: true }); } toast(no); return false; }      // a shape that cannot exist: said, and the last good one stays
   op = keepTags(stamp(op)); closeAsk();
   const s = cloneState(state), u = upset(state, applyOp(s, op), op); if (u) { ask(op, u, s, first); return false; }
   first?.(); put(op); return true;
@@ -1354,8 +1354,8 @@ cv.addEventListener('pointermove', (e) => {
   }
   if (drag.mode === 'landing') {     // the far edge of a landing: deeper or shallower along the way in, the runs after it follow
     const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k], l = pl?.landings.find((x) => x.run === drag.k); if (!l) return;
-    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.we[0] + (p.y - l.grip[1]) * f.we[1]) * CELL_IN, want = Math.max(l.turn ? st.width : 12, altDown ? raw : Math.round(raw / g) * g), dd = (want - l.depth) / CELL_IN, ang = (st.runs[drag.k].d || 0) + (st.runs[drag.k].c || 0) * f.L, d = [Math.cos(ang), Math.sin(ang)];
-    const runs = st.runs.map((r, j) => (j > drag.k ? { ...r, a: +(r.a + d[0] * dd).toFixed(6), b: +(r.b + d[1] * dd).toFixed(6) } : { ...r }));
+    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.we[0] + (p.y - l.grip[1]) * f.we[1]) * CELL_IN, want = Math.max(l.turn ? st.width : 12, altDown ? raw : Math.round(raw / g) * g);
+    const runs = landingRuns(st, pl, drag.k, want);
     ui.hover = { x: l.grip[0], y: l.grip[1], text: `landing ${ftIn(Math.round(want))} deep` };
     drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Landing ${drag.k + 1} of a stair ${Math.round(want)} in deep` }; previewOp(drag.op); return;
   }
@@ -1720,7 +1720,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
   if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } doUndo(); return; }
-  if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn), ...Object.keys(state.shapes || {})].filter((id) => !entity(id).hide)); return; }
+  if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn), ...Object.keys(state.stairs || {}), ...Object.keys(state.shapes || {})].filter((id) => !entity(id).hide)); return; }
   if (mod && k === 'd') { e.preventDefault(); run(duplicateOp(state, selIds())); return; }
   if (mod && k === 'c') { const c = copyOf(state, selIds()); if (c) { clip = c; toast(`Copied ${what(state, selIds())}`); } return; }
   if (mod && k === 'x') { const c = copyOf(state, selIds()); if (c) { clip = c; delSelected(); } return; }
@@ -1792,7 +1792,7 @@ window.addEventListener('keydown', (e) => {
       return;
     }
     if (f) commit({ t: 'moveFurn', id: f.id, type: f.type, x: f.x + dx, y: f.y + dy, rot: f.rot });
-    if (state.shapes?.[ui.sel]) run(moveOp(state, [ui.sel], dx, dy), false);
+    if (state.shapes?.[ui.sel] || state.stairs?.[ui.sel]) run(moveOp(state, [ui.sel], dx, dy), false);
     if (w && isAxis(w)) { const R = slideRange(state, w.id), to = R.cur + (R.v ? dx : dy); if (to !== R.cur && to >= R.lo && to <= R.hi) commit({ t: 'moveWall', id: w.id, to }); }
     else if (w) run(moveOp(state, [w.id], dx, dy), false);
   }
@@ -2429,7 +2429,7 @@ $('bSheet').onclick = () => {
 const SCALES = [[1 / 4, '1/4'], [3 / 16, '3/16'], [1 / 8, '1/8'], [3 / 32, '3/32'], [1 / 16, '1/16'], [1 / 32, '1/32'], [1 / 64, '1/64'], [1 / 128, '1/128']], PAPER = [[17, 11], [36, 24]], PX = 96;      // 96 px to the inch
 const printPlan = () => exactly(printNow);      // with every solid as it really is, however long that takes
 function printNow() {
-  const c = current(), B = (state.shell.open ? planBox() : null) || [0, 0, state.shell.w || 64, state.shell.h || 64], w = B[2] - B[0], h = B[3] - B[1];
+  const c = current(); let B = (state.shell.open ? planBox() : null) || [0, 0, state.shell.w || 64, state.shell.h || 64]; if (secRoom()) B = [B[0], Math.min(c.A.oy || 0, B[1]) - secRoom(), B[2], B[3]]; const w = B[2] - B[0], h = B[3] - B[1];      // with the section or elevation that stands over the plan on a drawing sheet
   const fits = ([pw, ph], k) => w / 2 * k <= pw - 1.6 && h / 2 * k <= ph - 2.6;      // a cell is half a foot
   const pick = SCALES.filter(([k]) => k >= 1 / 8).map((s) => [PAPER[0], s]).concat(SCALES.map((s) => [PAPER[1], s])).find(([p, s]) => fits(p, s[0])) || [PAPER[1], SCALES[SCALES.length - 1]];
   const [[pw, ph], [k, name]] = pick, S = (k * PX) / 2, W = pw * PX, H = ph * PX, page = document.createElement('canvas');

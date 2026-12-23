@@ -532,9 +532,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (loop.lastEx !== ex) { loop.lastEx = ex; fitFrustum(aspect); buildGuides(); }
     const kd = key.userData.dir || [0.6, 0.6, -0.5], t = controls.target;
     const kr = Math.max(reach * 5, shadeR * 2.8); key.position.set(t.x + kd[0] * kr, t.y + kd[1] * kr, t.z + kd[2] * kr); key.target.position.copy(t);
-    if (aim != null) {      // settling onto the corner
+    const was = loop.at ?? performance.now(), dt = Math.min(250, (loop.at = performance.now()) - was);
+    if (aim != null) {      // settling onto the corner, as fast on a slow machine as on a quick one
       let d = aim - controls.getAzimuthalAngle(); d = Math.atan2(Math.sin(d), Math.cos(d));
-      const q = Math.abs(d) < 0.002 ? d : d * 0.22, v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
+      const q = Math.abs(d) < 0.002 ? d : d * (1 - 0.78 ** Math.max(1, dt / 16.7)), v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
     if (arrow) arrow.fit(); layout(); controls.update(); renderer.render(scene, camera); if (api.onframe) told(); requestAnimationFrame(loop);

@@ -10,6 +10,16 @@
 - Stairs can be copied, cut, pasted and duplicated. Ctrl+Z takes back the last point of a line while it is being drawn.
 - Four examples with their files, pictures and click counts are in `docs/geometry/examples/stairs`.
 
+Then the loose ends:
+- In a stair that turns back beside itself, the side wall between the flights keeps its height at the landing (it fell to 31 in where 38 was asked, now at least 35), and a handrail dips 2 in at most where a climb ends in a level.
+- A handrail on top of a side wall, and a bracket beside a post, no longer share a face with what they touch, so nothing flickers.
+- The two flights of such a stair need not end level with each other, and its landing can be made deeper by typing or by its handle while both flights stay where they are.
+- Stroom tells you when the opening over a stair has an edge without a guard. It is advice, shown with the code checks on.
+- Arrow keys move a stair, Ctrl+A takes stairs along, and a locked stair stays as it is until you unlock it. "Turn the other way" works for every stair that has another way to turn.
+- When two stairs overlap, both say so.
+- "Save a picture" of a drawing sheet has the whole section on it. It used to cut the top off.
+- In 3D the view settles on its corner as fast on a slow computer as on a quick one.
+
 ## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
 - A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope it into a roof. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.

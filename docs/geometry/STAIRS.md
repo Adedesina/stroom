@@ -12,6 +12,7 @@ Only a stair with `shape: 'runs'` changes. Everything below is optional: a stair
     runs[k].line = { pts: [[a, b], ...] }     a run that follows a free line: one smooth curve through the points, in the run's own frame (cells; first point [0, 0], +a = the way it sets off, +b = right going up).
                                              Its radius may change all along. The first and last tangent are the way it sets off and arrives. Two points = straight.
     runs[k].wide = [{ t, l, r }, ...]         half-widths left and right of the walking line, inches, at shares t (0..1) of the line, eased smoothly between (no overshoot). Absent: width / 2 all along
+    runs[k].deep                              how deep (inches) the landing after it is at least, where the next flight goes back beside it (a U). Elsewhere a landing is as deep as the runs leave it
     build = {                                 how it is made. Absent = as before
       hold: 'slab' | 'strings',               one waist slab, or a stringer at each side with open air (or a flat lining) between
       under: 'smooth' | 'stepped', waist,     the underside of a slab, and its thickness square to the slope (inches)
@@ -95,8 +96,13 @@ The first photo stays useful for one thing only: a thin handrail on brackets, wh
 
 ## Results of the last full run
 
-- Random stairs, seeds 1 to 1360: 1,027 built, 333 refused with a reason (24.5 %), none threw. Of those built: no clash, no open solid. Two have a hairline strip of two faces in one plane: seed 1101 (handrail and bracket, 0.038 in wide) and seed 1246 (side wall and the handrail on it, 0.255 in wide). Not repaired.
+- Random stairs, seeds 1 to 1360: 1,027 built, 333 refused with a reason (24.5 %), none threw. Of those built: no clash, no open solid, no two faces in one plane.
 - Headroom of those built, which is measured and reported, not a reason to refuse: 723 have nothing overhead, 10 have 80 in or more, 172 have less, 122 would stop a person of 5 ft 8 in.
-- The four examples: no clash, no open solid, no flicker.
-- Old tests: 320 of 341 pass, the same 21 fail as on the code before the stairs. C01 to C11, M01, M02, TF04 and TF05 ran without the map and parcel sources (the network refused them), so they say nothing about the stairs either way. SH17 and X02 are speed limits on a machine without a graphics card. TF03, EL28, SP67 and SH61 fail for reasons not looked into.
-- New tests, SR: all 58 pass. SR34 and SR35 need `pytest` in the IfcOpenShell environment (see `tests/ifc/README.md`).
+- A landing made deeper in a stair that turns back beside itself (48, 60 and 96 in; walls, bare, strings; either side; flights level or 6 in out of line): 36 of 36 sound. Random stairs do not cover this yet.
+- The four examples: no clash, no open solid, no flicker. Each opens again the same, and its IFC file is valid.
+- Old tests: 320 of 341 pass, the same 21 fail as on the code before the stairs.
+  - C01 to C11, M01, M02, TF04 and TF05 ran without the map and parcel sources (the network refused them), so they say nothing about the stairs either way.
+  - SH17, X02 and TF03 are speed limits, on a machine without a graphics card.
+  - SP67 and SH61 look before the 3D view stands still: at so few frames a second it needs longer than the test waits. Given longer, the storeys of SH61 are in the picture and the view of SP67 closes in on its corner.
+  - EL28 measures that the drawing keeps its height when a line of text comes over it. The fonts of this machine are wider and the line wraps. With the letters 0.35 px closer it passes.
+- New tests, SR: all 64 pass. SR34 and SR35 need `pytest` in the IfcOpenShell environment (see `tests/ifc/README.md`).
