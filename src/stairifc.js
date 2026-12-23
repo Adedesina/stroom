@@ -17,8 +17,10 @@ const IN = 25.4, CHECK = 'engineer to check', SIDE = { l: 'left', r: 'right' };
 const KIND = { waist: 'Waist', tread: 'Tread', riser: 'Riser', slabedge: 'Joint', landing: 'Landing', cap: 'Lining' };
 // how far it turns in all, in degrees
 const turnOf = (pl) => { let a = 0; const W = pl.walk; for (let i = 2; i < W.length; i++) { const u = [W[i - 1][0] - W[i - 2][0], W[i - 1][1] - W[i - 2][1]], v = [W[i][0] - W[i - 1][0], W[i][1] - W[i - 1][1]]; if (Math.hypot(...u) < 1e-6 || Math.hypot(...v) < 1e-6) continue; a += Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]); } return Math.abs(a) * 180 / Math.PI; };
+// a free line drawn straight is a straight flight, whatever it was drawn with: no step of it turns by more than a tenth of a degree
+const curves = (f, pl) => !!f.c || (!!f.line && pl.walk.some((p, i, W) => { if (i < 2) return false; const u = [W[i - 1][0] - W[i - 2][0], W[i - 1][1] - W[i - 2][1]], v = [p[0] - W[i - 1][0], p[1] - W[i - 1][1]], l = Math.hypot(...u) * Math.hypot(...v); return l > 1e-9 && Math.abs(u[0] * v[1] - u[1] * v[0]) / l > 0.0018; }));
 export function stairType(pl) {
-  const t = turnOf(pl), bent = pl.frames.some((f) => f.c || f.line), n = pl.flights.length, lands = pl.landings.length; if (bent) return t > 270 && !lands ? 'SPIRAL_STAIR' : lands ? 'NOTDEFINED' : 'CURVED_RUN_STAIR';
+  const t = turnOf(pl), bent = pl.frames.some((f) => curves(f, pl)), n = pl.flights.length, lands = pl.landings.length; if (bent) return t > 270 && !lands ? 'SPIRAL_STAIR' : lands ? 'NOTDEFINED' : 'CURVED_RUN_STAIR';
   if (!lands) return 'STRAIGHT_RUN_STAIR'; if (n !== 2) return 'NOTDEFINED'; return Math.abs(t) < 5 ? 'TWO_STRAIGHT_RUN_STAIR' : Math.abs(t - 90) < 5 ? 'QUARTER_TURN_STAIR' : Math.abs(t - 180) < 5 ? 'HALF_TURN_STAIR' : 'NOTDEFINED';
 }
 
@@ -44,7 +46,7 @@ export async function writeStair(H, pl) {
   for (const [k, runs] of flights.entries()) {
     const ks = new Set(runs.map((f) => f.k)), n = runs.reduce((a, f) => a + f.n, 0), list = take((p) => ks.has(p.run) && ['waist', 'tread', 'riser'].includes(p.part)), last = k === flights.length - 1; if (last) list.push(...take((p) => p.id === 'joint'));
     // treads as the app counts them: the last riser comes up to the landing or the floor above, whose nosing piece is a part here but no tread
-    const treads = pl.steps.filter((q) => ks.has(q.run)).length, T = (runs[0].T ? runs[0].T * 6 : pl.T) * IN, len = runs.reduce((a, f) => a + f.L, 0) * 6 * IN, bent = runs.some((f) => f.c || f.line), wind = bent ? (!lands0 && turnOf(pl) > 270 ? 'SPIRAL' : 'CURVED') : 'STRAIGHT';
+    const treads = pl.steps.filter((q) => ks.has(q.run)).length, T = (runs[0].T ? runs[0].T * 6 : pl.T) * IN, len = runs.reduce((a, f) => a + f.L, 0) * 6 * IN, bent = runs.some((f) => curves(f, pl)), wind = bent ? (!lands0 && turnOf(pl) > 270 ? 'SPIRAL' : 'CURVED') : 'STRAIGHT';
     if (!list.length) continue; const h = await group('IfcStairFlight', `flight/${k + 1}`, `Flight ${k + 1}`, list, [new I.IfcInteger(n), new I.IfcInteger(treads), P(R), P(T), I.IfcStairFlightTypeEnum[wind]], {}, 'Qto_StairFlightBaseQuantities', { Length: Math.hypot(len, n * R) });
     await pset(`${key}/flight/${k + 1}/common`, h, 'Pset_StairFlightCommon', { NumberOfRiser: new I.IfcCountMeasure(n), NumberOfTreads: new I.IfcCountMeasure(treads), RiserHeight: P(R), TreadLength: P(T), ...(pl.build.finish?.nose > 0 ? { NosingLength: new I.IfcLengthMeasure(pl.build.finish.nose * IN) } : {}) }); await check(`${key}/flight/${k + 1}`, h); top.push(h);
   }

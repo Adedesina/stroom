@@ -1,0 +1,767 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "w5elgld": {
+        "id": "w5elgld",
+        "x1": -10,
+        "y1": -10,
+        "x2": 10,
+        "y2": -10,
+        "thick": 6
+      },
+      "w3nwqps": {
+        "id": "w3nwqps",
+        "x1": 10,
+        "y1": -10,
+        "x2": 10,
+        "y2": 10,
+        "thick": 6
+      },
+      "woq0hbw": {
+        "id": "woq0hbw",
+        "x1": 10,
+        "y1": 10,
+        "x2": -10,
+        "y2": 10,
+        "thick": 6
+      },
+      "w37hx4r": {
+        "id": "w37hx4r",
+        "x1": -10,
+        "y1": 10,
+        "x2": -10,
+        "y2": -10,
+        "thick": 6
+      }
+    },
+    "doors": {
+      "darpvw5": {
+        "id": "darpvw5",
+        "wall": "w3nwqps",
+        "s": 1.1666666666666665,
+        "width": 5,
+        "swing": 1,
+        "hinge": 0
+      }
+    },
+    "wins": {
+      "n56e0rj": {
+        "id": "n56e0rj",
+        "wall": "woq0hbw",
+        "s": 1.666666666666666,
+        "width": 16.666666666666668,
+        "sill": 0,
+        "head": 104,
+        "glaze": "curved",
+        "fill": "none"
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {
+      "stp6jym6": {
+        "id": "stp6jym6",
+        "x": 1.5,
+        "y": 2.5,
+        "a": 2.617993877991494,
+        "width": 29,
+        "tread": 8,
+        "shape": "runs",
+        "side": 1,
+        "runs": [
+          {
+            "a": 0,
+            "b": 0,
+            "d": 0,
+            "n": 16,
+            "c": 0.340339204
+          }
+        ],
+        "mat": "steel",
+        "rail": {
+          "l": true,
+          "r": true,
+          "h": 36,
+          "mat": "steel",
+          "kind": "posts"
+        },
+        "body": "solid",
+        "build": {
+          "hold": "strings",
+          "under": "open",
+          "waist": 8,
+          "finish": {
+            "mat": "wood",
+            "tread": 1.5,
+            "riser": 0,
+            "nose": 1,
+            "round": 0.25
+          },
+          "side": {
+            "l": null,
+            "r": null
+          },
+          "rail": {
+            "l": {
+              "prof": {
+                "k": "round",
+                "w": 1.25,
+                "h": 1.25
+              },
+              "up": 36,
+              "off": 1.5,
+              "end": "down",
+              "hold": "posts",
+              "every": 8,
+              "mat": "steel"
+            },
+            "r": null
+          },
+          "light": null
+        }
+      }
+    },
+    "rooms": {},
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 14,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "w5elgld",
+            "x1": -10,
+            "y1": -10,
+            "x2": 10,
+            "y2": -10,
+            "thick": 6
+          },
+          {
+            "t": "addWall",
+            "id": "w3nwqps",
+            "x1": 10,
+            "y1": -10,
+            "x2": 10,
+            "y2": 10,
+            "thick": 6
+          },
+          {
+            "t": "addWall",
+            "id": "woq0hbw",
+            "x1": 10,
+            "y1": 10,
+            "x2": -10,
+            "y2": 10,
+            "thick": 6
+          },
+          {
+            "t": "addWall",
+            "id": "w37hx4r",
+            "x1": -10,
+            "y1": 10,
+            "x2": -10,
+            "y2": -10,
+            "thick": 6
+          },
+          {
+            "t": "batch",
+            "ops": [
+              {
+                "t": "addStair",
+                "shape": "runs",
+                "x": 1.5,
+                "y": 2.5,
+                "a": 2.617993877991494,
+                "width": 29,
+                "tread": 8,
+                "runs": [
+                  {
+                    "a": 0,
+                    "b": 0,
+                    "d": 0,
+                    "n": 16
+                  }
+                ],
+                "mat": "wood",
+                "body": "solid",
+                "rail": {
+                  "l": true,
+                  "r": true,
+                  "h": 36,
+                  "mat": "steel",
+                  "kind": "posts"
+                },
+                "id": "stp6jym6"
+              },
+              {
+                "t": "setStair",
+                "id": "stp6jym6",
+                "set": {
+                  "build": {
+                    "hold": "strings",
+                    "under": "open",
+                    "waist": 8,
+                    "finish": {
+                      "mat": "wood",
+                      "tread": 1.5,
+                      "riser": 0,
+                      "nose": 1,
+                      "round": 0.25
+                    },
+                    "side": {
+                      "l": null,
+                      "r": null
+                    },
+                    "rail": {
+                      "l": {
+                        "prof": {
+                          "k": "round",
+                          "w": 1.5,
+                          "h": 1.5
+                        },
+                        "up": 36,
+                        "off": 1.5,
+                        "end": "straight",
+                        "hold": "posts",
+                        "every": 36,
+                        "mat": "steel"
+                      },
+                      "r": {
+                        "prof": {
+                          "k": "round",
+                          "w": 1.5,
+                          "h": 1.5
+                        },
+                        "up": 36,
+                        "off": 1.5,
+                        "end": "straight",
+                        "hold": "posts",
+                        "every": 36,
+                        "mat": "steel"
+                      }
+                    },
+                    "light": null
+                  }
+                }
+              }
+            ],
+            "label": "Drew a stair"
+          },
+          {
+            "t": "setStair",
+            "id": "stp6jym6",
+            "set": {
+              "runs": [
+                {
+                  "a": 0,
+                  "b": 0,
+                  "d": 0,
+                  "n": 16,
+                  "c": 0.340339204
+                }
+              ]
+            },
+            "label": "Run 1 of a stair turns 390°"
+          },
+          {
+            "t": "setStair",
+            "id": "stp6jym6",
+            "set": {
+              "mat": "steel"
+            },
+            "label": "Stair held by steel"
+          },
+          {
+            "t": "setStair",
+            "id": "stp6jym6",
+            "set": {
+              "build": {
+                "hold": "strings",
+                "under": "open",
+                "waist": 8,
+                "finish": {
+                  "mat": "wood",
+                  "tread": 1.5,
+                  "riser": 0,
+                  "nose": 1,
+                  "round": 0.25
+                },
+                "side": {
+                  "l": null,
+                  "r": null
+                },
+                "rail": {
+                  "l": {
+                    "prof": {
+                      "k": "round",
+                      "w": 1.5,
+                      "h": 1.5
+                    },
+                    "up": 36,
+                    "off": 1.5,
+                    "end": "straight",
+                    "hold": "posts",
+                    "every": 36,
+                    "mat": "steel"
+                  },
+                  "r": null
+                },
+                "light": null
+              }
+            },
+            "label": "Right handrail: no"
+          },
+          {
+            "t": "setStair",
+            "id": "stp6jym6",
+            "set": {
+              "build": {
+                "hold": "strings",
+                "under": "open",
+                "waist": 8,
+                "finish": {
+                  "mat": "wood",
+                  "tread": 1.5,
+                  "riser": 0,
+                  "nose": 1,
+                  "round": 0.25
+                },
+                "side": {
+                  "l": null,
+                  "r": null
+                },
+                "rail": {
+                  "l": {
+                    "prof": {
+                      "k": "round",
+                      "w": 1.25,
+                      "h": 1.25
+                    },
+                    "up": 36,
+                    "off": 1.5,
+                    "end": "straight",
+                    "hold": "posts",
+                    "every": 36,
+                    "mat": "steel"
+                  },
+                  "r": null
+                },
+                "light": null
+              }
+            },
+            "label": "Left handrail width 0′-1¼″"
+          },
+          {
+            "t": "setStair",
+            "id": "stp6jym6",
+            "set": {
+              "build": {
+                "hold": "strings",
+                "under": "open",
+                "waist": 8,
+                "finish": {
+                  "mat": "wood",
+                  "tread": 1.5,
+                  "riser": 0,
+                  "nose": 1,
+                  "round": 0.25
+                },
+                "side": {
+                  "l": null,
+                  "r": null
+                },
+                "rail": {
+                  "l": {
+                    "prof": {
+                      "k": "round",
+                      "w": 1.25,
+                      "h": 1.25
+                    },
+                    "up": 36,
+                    "off": 1.5,
+                    "end": "straight",
+                    "hold": "posts",
+                    "every": 8,
+                    "mat": "steel"
+                  },
+                  "r": null
+                },
+                "light": null
+              }
+            },
+            "label": "Left handrail: supports 0′-8″"
+          },
+          {
+            "t": "setStair",
+            "id": "stp6jym6",
+            "set": {
+              "build": {
+                "hold": "strings",
+                "under": "open",
+                "waist": 8,
+                "finish": {
+                  "mat": "wood",
+                  "tread": 1.5,
+                  "riser": 0,
+                  "nose": 1,
+                  "round": 0.25
+                },
+                "side": {
+                  "l": null,
+                  "r": null
+                },
+                "rail": {
+                  "l": {
+                    "prof": {
+                      "k": "round",
+                      "w": 1.25,
+                      "h": 1.25
+                    },
+                    "up": 36,
+                    "off": 1.5,
+                    "end": "down",
+                    "hold": "posts",
+                    "every": 8,
+                    "mat": "steel"
+                  },
+                  "r": null
+                },
+                "light": null
+              }
+            },
+            "label": "Left handrail end: turned down"
+          },
+          {
+            "t": "addDoor",
+            "id": "darpvw5",
+            "wall": "w3nwqps",
+            "s": 1.1666666666666665,
+            "width": 5,
+            "swing": 1,
+            "hinge": 0
+          },
+          {
+            "t": "addWin",
+            "id": "n56e0rj",
+            "wall": "woq0hbw",
+            "s": 1.666666666666666,
+            "width": 16.666666666666668,
+            "sill": 0,
+            "head": 104,
+            "glaze": "curved",
+            "fill": "none",
+            "shape": {
+              "k": "arch",
+              "rise": 50
+            }
+          },
+          {
+            "t": "setWin",
+            "id": "n56e0rj",
+            "set": {
+              "shape": null
+            },
+            "label": "Changed the shape"
+          }
+        ],
+        "created": 1798003045377,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      },
+      "level-c69q63": {
+        "id": "level-c69q63",
+        "kind": "level",
+        "name": "Level 2",
+        "levelName": "Level 2",
+        "height": 120,
+        "access": "edit",
+        "v": 1,
+        "shell": {
+          "name": "Open site",
+          "open": true,
+          "w": 0,
+          "h": 0,
+          "windows": [],
+          "entry": null,
+          "stacks": [],
+          "neighbor": null
+        },
+        "current": "main",
+        "head": 9,
+        "branches": {
+          "main": {
+            "id": "main",
+            "name": "main",
+            "parent": null,
+            "forkAt": 0,
+            "ops": [
+              {
+                "t": "batch",
+                "ops": [
+                  {
+                    "t": "addWall",
+                    "id": "wn0uou5",
+                    "x1": -10,
+                    "y1": -10,
+                    "x2": 10,
+                    "y2": -10,
+                    "thick": 6
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "w0kl6db",
+                    "x1": 10,
+                    "y1": -10,
+                    "x2": 10,
+                    "y2": 10,
+                    "thick": 6
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wz6oy06",
+                    "x1": 10,
+                    "y1": 10,
+                    "x2": -10,
+                    "y2": 10,
+                    "thick": 6
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wli6yvk",
+                    "x1": -10,
+                    "y1": 10,
+                    "x2": -10,
+                    "y2": -10,
+                    "thick": 6
+                  }
+                ],
+                "label": "Copied the outside walls of Level 1"
+              },
+              {
+                "t": "addWin",
+                "id": "nn4tb30",
+                "wall": "wz6oy06",
+                "s": 1.666666666666666,
+                "width": 16.666666666666668,
+                "sill": 0,
+                "head": 104,
+                "glaze": "curved",
+                "fill": "none",
+                "shape": {
+                  "k": "arch",
+                  "rise": 50
+                }
+              },
+              {
+                "t": "setWin",
+                "id": "nn4tb30",
+                "set": {
+                  "shape": null
+                },
+                "label": "Changed the shape"
+              },
+              {
+                "t": "addWall",
+                "id": "w47p59g",
+                "x1": -7,
+                "y1": 1,
+                "x2": -7,
+                "y2": 0,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "wl9gva7",
+                "x1": -7,
+                "y1": 0,
+                "x2": 7,
+                "y2": 0,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2,
+                "bulge": -7
+              },
+              {
+                "t": "addWall",
+                "id": "w6o20qt",
+                "x1": 7,
+                "y1": 0,
+                "x2": -0.071068,
+                "y2": 7.071068,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2,
+                "bulge": -2.0711
+              },
+              {
+                "t": "addShape",
+                "id": "sh1o9wyl",
+                "shape": {
+                  "make": "extrude",
+                  "profile": {
+                    "pts": [
+                      {
+                        "p": [
+                          -7.43999,
+                          36
+                        ]
+                      },
+                      {
+                        "p": [
+                          -36,
+                          36
+                        ]
+                      },
+                      {
+                        "p": [
+                          -36,
+                          3
+                        ]
+                      },
+                      {
+                        "p": [
+                          -3.35999,
+                          3
+                        ]
+                      },
+                      {
+                        "p": [
+                          -2.4,
+                          10.8
+                        ]
+                      }
+                    ]
+                  },
+                  "h": 0.5
+                },
+                "label": "Pulled a solid"
+              },
+              {
+                "t": "batch",
+                "ops": [
+                  {
+                    "t": "setShape",
+                    "id": "sh1o9wyl",
+                    "set": {
+                      "as": "floor"
+                    }
+                  }
+                ],
+                "label": "Made it a floor"
+              },
+              {
+                "t": "addShape",
+                "id": "shlayive",
+                "shape": {
+                  "make": "extrude",
+                  "profile": {
+                    "pts": [
+                      {
+                        "p": [
+                          -36,
+                          3
+                        ]
+                      },
+                      {
+                        "p": [
+                          -3.6,
+                          3
+                        ]
+                      },
+                      {
+                        "p": [
+                          -3.6,
+                          2.04
+                        ]
+                      },
+                      {
+                        "p": [
+                          -36,
+                          2.04
+                        ]
+                      }
+                    ]
+                  },
+                  "h": 36
+                },
+                "label": "Pulled a solid"
+              }
+            ],
+            "created": 1798003069371,
+            "redo": []
+          }
+        }
+      }
+    },
+    "levelOrder": [
+      "unit-1",
+      "level-c69q63"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    }
+  }
+}

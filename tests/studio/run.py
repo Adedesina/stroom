@@ -1531,6 +1531,34 @@ def t(a):
     two_levels(a); a.tool('stairs'); page(a, 'Make'); a.tile('Slab'); L_stair(a); st = one_st(a); n = steps(a); e = a.ev('id => __rg.A.stairs.find((x) => x.id === id).frames[0].e', st['id']); grab(a, e, (e[0] - 3.7, e[1])); s1 = one_st(a); b = dots(a, 'wide', k=1, side='r', i=2)[0]['p']; v = a.ev('id => __rg.A.stairs.find((x) => x.id === id).frames[1].v', st['id']); grab(a, b, (b[0] + v[0] * 1.5, b[1] + v[1] * 1.5)); s2 = one_st(a); a.shot('SR24')
     return s1['runs'][0]['n'] == st['runs'][0]['n'] - 2 and 'wide' in s2['runs'][1] and s2['runs'][1]['wide'][2]['r'] > st['width'] / 2 + 6 and steps(a) == n + 2, f'first run {st["runs"][0]["n"]} to {s1["runs"][0]["n"]} risers; the second is {s2["runs"][1]["wide"][2]["r"] - st["width"] / 2} in wider at its right, at the top'
 
+@test('SR25', 'A double-click on a slow machine: the second half of it is heard long after the stair was made, and still takes no dot out of its line; a later double-click on a dot does')
+def t(a):
+    two_levels(a); a.tool('stairs'); a.tile('Free line'); P = ((12, 25), (20, 24), (27, 17), (27, 7))
+    for q in P[:-1]: a.click(*q)
+    a.ev("(addEventListener('dblclick', () => { const t = performance.now(); while (performance.now() - t < 900); }, { capture: true, once: true }), 0)"); a.still(); x = a.at(*P[-1]); a.p.mouse.move(*x, steps=5); a.w(60); a.p.mouse.dblclick(*x); a.w(400); made = len(one_st(a)['runs'][0]['line']['pts'])
+    a.p.mouse.dblclick(*a.at(20, 24)); a.w(400); return made == 4 and len(one_st(a)['runs'][0]['line']['pts']) == 3, f'{made} dots in the line that was drawn with 4; {len(one_st(a)["runs"][0]["line"]["pts"])} after a double-click on one of them'
+
+@test('SR26', 'A stair that comes up through a free opening wider than itself is not said to run through the floor there: its own well and that opening are one opening')
+def t(a):
+    free(a); lvl(a, 1); a.tool('wall'); a.tile('Guard (low wall)')
+    for q in ((6, 2), (34, 2), (34, 30.5), (6, 30.5), (6, 2)): a.click(*q)
+    a.key('Escape'); a.key('Escape'); a.click(10, 12); a.p.click('.ctx #rmO'); a.w(500); a.key('Escape'); lvl(a, 0); bad = [c[2] for c in checked(a)]; a.shot('SR26')
+    return not any('slab' in m for m in bad), f'said: {bad or "nothing"} (the guard round the opening touches the head of this stair: that one is true)'
+
+@test('SR27', 'The first click of a free line near a straight wall stands the stair against it, side board and all; well away from it the stair stays where it is put')
+def t(a):
+    want = (6 + 18 + 1.25) / 6; at = {}      # half the wall, half of 36 in, and the board
+    for k, x in (('near', want + 0.4), ('clear', 9.1)):      # 9 is a point of the grid
+        a.reset(ROOM); two_levels(a); a.tool('stairs'); page(a, 'Make'); a.tile('On strings'); page(a, 'Shape'); a.tile('Free line'); a.click(x, 25.5); a.click(x, 1.5); a.key('Enter'); a.w(300); a.shot(f'SR27-{k}'); st = one_st(a); at[k] = st and (st['x'], st['width'], st['mat'])
+    ok = all(at.values()); return ok and abs(at['near'][0] - want) < 0.01 and abs(at['clear'][0] - 9) < 0.01 and at['near'][1:] == (36, 'wood'), f'its line is {want:.3f} cells from the wall when it stands against it: {at}'
+
+@test('SR28', 'A stair on strings goes round its pole more than once; its risers may be of another material than its treads; and a free line drawn straight is a straight flight in IFC')
+def t(a):
+    two_levels(a); a.tool('stairs'); a.tile('Free line'); page(a, 'Make'); a.tile('On strings'); a.click(12, 25); a.click(27, 25); a.key('Enter'); a.w(300); st = one_st(a); a.p.click('#sMoreSet'); a.w(300); a.p.click('.stg-h[data-g="Steps"]'); a.w(200); f = lambda n: a.p.locator('.ctx .stg').get_by_label(n, exact=True).first
+    f('Riser').fill('0.75'); f('Riser').press('Enter'); a.w(300); f('Risers of').select_option(label='Painted wood'); a.w(400); mats = a.ev("async (id) => { const D = await import('/src/stairdraw.js'), P = D.partsFor(__rg.A.stairs.find((x) => x.id === id)).parts; return ['tread', 'riser'].map((k) => [...new Set(P.filter((p) => p.part === k).map((p) => p.mat))]); }", st['id']); kind = a.ev("async (id) => (await import('/src/stairifc.js')).stairType(__rg.A.stairs.find((x) => x.id === id))", st['id']); a.shot('SR28')
+    a.reset(ROOM); two_levels(a); a.tool('stairs'); a.tile('Straight'); page(a, 'Make'); a.tile('On strings'); a.click(20, 20); a.click(18, 21); a.key('Enter'); a.w(300); s2 = one_st(a); a.p.click('#sMoreSet'); a.w(300); (a.p.click('.stg-h[data-g="Size"]') if not f('Run 1 turns').count() else None); f('Run 1 turns').fill('390 right'); f('Run 1 turns').press('Enter'); a.w(500); q = one_st(a)['runs'][0]; T = a.ev("async (id) => { const p = __rg.A.stairs.find((x) => x.id === id), f = p.frames[0]; return [Math.abs(f.c * f.L) * 180 / Math.PI, (await import('/src/stairifc.js')).stairType(p), p.say || '']; }", s2['id'])
+    return mats == [['wood'], ['paint']] and kind == 'STRAIGHT_RUN_STAIR' and abs(T[0] - 390) < 1 and T[1] == 'SPIRAL_STAIR' and not T[2], f'treads {mats[0]}, risers {mats[1]}, {kind}; typed 390 it turns {T[0]:.1f} degrees, {T[1]} {T[2]}'
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

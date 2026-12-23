@@ -19,9 +19,9 @@ const CELL = 6, HARD = Math.cos(32 * Math.PI / 180);
 // what each material is in a drawing. cut: how its cut face is filled ('ink', 'hatch' or 'paper'); the colours and finish are those of 3D
 export const LOOKS = {
   plaster: { cut: 'ink', color: 0xdddcd9, rough: 0.92 }, concrete: { cut: 'hatch', color: 0xc3bfb6, rough: 0.9 }, marble: { cut: 'paper', color: 0xe6e4e1, rough: 0.34, vein: 0.5 }, stone: { cut: 'paper', color: 0x4d4b49, rough: 0.55, vein: 0.16 },
-  wood: { cut: 'paper', color: 0xb09372, rough: 0.6, grain: 0.5 }, steel: { cut: 'ink', color: 0xc6cacc, rough: 0.36, metal: 0.55 }, brass: { cut: 'ink', color: 0xb9985a, rough: 0.34, metal: 0.55 }, black: { cut: 'ink', color: 0x2a2b2c, rough: 0.5 }, glass: { cut: 'paper', color: 0xcfe3e6, rough: 0.1 }, joint: { cut: 'ink', color: 0x3a3835, rough: 1 }, light: { cut: 'paper', color: 0xffe2b8, glow: true },
+  wood: { cut: 'paper', color: 0xb09372, rough: 0.6, grain: 0.5 }, paint: { cut: 'paper', color: 0xefede8, rough: 0.55 }, steel: { cut: 'ink', color: 0xc6cacc, rough: 0.36, metal: 0.55 }, brass: { cut: 'ink', color: 0xb9985a, rough: 0.34, metal: 0.55 }, black: { cut: 'ink', color: 0x2a2b2c, rough: 0.5 }, glass: { cut: 'paper', color: 0xcfe3e6, rough: 0.1 }, joint: { cut: 'ink', color: 0x3a3835, rough: 1 }, light: { cut: 'paper', color: 0xffe2b8, glow: true },
 };
-const ALIAS = { oak: 'wood', walnut: 'wood', metal: 'steel', satin: 'steel', darkstone: 'stone', white: 'plaster', paint: 'plaster', bronze: 'brass' };
+const ALIAS = { oak: 'wood', walnut: 'wood', metal: 'steel', satin: 'steel', darkstone: 'stone', white: 'plaster', bronze: 'brass' };
 export const lookOf = (mat) => LOOKS[mat] || LOOKS[ALIAS[mat]] || LOOKS.concrete;
 
 // ---------- its plan, kept ----------
@@ -50,10 +50,12 @@ export function moveOf(pl) {
 }
 const mover = (pl) => { const M = moveOf(pl); return M ? (p) => { const q = [p[0] * M.c - p[1] * M.s + M.x, p[0] * M.s + p[1] * M.c + M.y]; if (p.length > 2) q.push(p[2]); return q; } : null; };
 
+// the parts of it as they are made; the risers may be of another material than the treads (finish.front: painted boards under oak)
+const partsOf = (pl) => { const r = partsOfStair(pl, ctxOf(pl)), m = pl.build?.finish?.front; return m ? { ...r, parts: r.parts.map((p) => (p.part === 'riser' ? { ...p, mat: m } : p)) } : r; };
 const placed = new WeakMap();
 export function partsFor(pl) {
   if (!pl?.build) return { parts: [], notes: [] }; let r = placed.get(pl); if (r) return r;
-  r = worked(pl, 'parts', (p) => partsOfStair(p, ctxOf(p))); const f = mover(pl); if (f) r = { ...r, parts: r.parts.map((p) => ({ ...p, v: p.v.map(f) })) }; placed.set(pl, r); return r;
+  r = worked(pl, 'parts', partsOf); const f = mover(pl); if (f) r = { ...r, parts: r.parts.map((p) => ({ ...p, v: p.v.map(f) })) }; placed.set(pl, r); return r;
 }
 // the ground it covers, for what steps aside for it
 export const groundsOf = (list) => (list || []).flatMap((pl) => (pl.build && !pl.draft ? planOf(pl, { exact: false }).ground.map((outline) => ({ outline })) : [pl]));
@@ -70,7 +72,7 @@ function surfaced(p) {
 const code = (p) => ({ ink: 'stair', hatch: 'stair-hatch', paper: 'stair-paper' })[p.part === 'lightstrip' ? 'paper' : lookOf(p.mat).cut];
 // for project(): [{ mesh, mat, id, part, group, look }]. mat says how a section fills it (render.js)
 export function solidsFor(pl) {
-  const L = worked(pl, 'solids', (p) => worked(p, 'parts', (q) => partsOfStair(q, ctxOf(q))).parts.map((q) => ({ mesh: surfaced(q), mat: code(q), id: q.id, part: q.part, group: q.group, look: q.mat }))), M = moveOf(pl); if (!M) return L;
+  const L = worked(pl, 'solids', (p) => worked(p, 'parts', partsOf).parts.map((q) => ({ mesh: surfaced(q), mat: code(q), id: q.id, part: q.part, group: q.group, look: q.mat }))), M = moveOf(pl); if (!M) return L;
   return L.map((q) => ({ ...q, mesh: { v: q.mesh.v.map(([x, y, z]) => [x * M.c - y * M.s + M.x * CELL, x * M.s + y * M.c + M.y * CELL, z]), t: q.mesh.t } }));
 }
 export const cutFill = (mat) => ({ 'stair-hatch': 'hatch', 'stair-paper': 'paper' })[mat] || null;

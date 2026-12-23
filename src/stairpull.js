@@ -12,7 +12,8 @@ import { stairPlan, wellOf } from './stairs.js';
 import { partsFor } from './stairdraw.js';
 import { curveOf, layoutOf, lineFrom, nearest, runPoint, halfAt, wayAt, stretched } from './stairline.js';
 import { builtLevel } from './built.js';
-import { looksOf, flared, FIRST } from './stairkinds.js';
+import { union } from './walls.js';
+import { looksOf, flared, bodyOf, FIRST } from './stairkinds.js';
 
 const CELL = 6, r6 = (x) => +x.toFixed(6), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1], far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), dirOf = (a) => [Math.cos(a), Math.sin(a)], right = (d) => [-d[1], d[0]], angOf = (d) => Math.atan2(d[1], d[0]), inches = (t) => (/^\s*\d+(\.\d+)?\s*$/.test(t) ? parseFloat(t) : parseLength(t)?.inches ?? NaN);
@@ -65,16 +66,21 @@ export class StairPull {
   look() { const d = this.H.look(), b = d.build === undefined ? looksOf(FIRST) : d.build ? { build: d.build, flare: d.kind ? looksOf(d.kind).flare : null } : {}; return { d, build: b.build || null, flare: b.flare || null }; }
   // the stair with the look in hand: how it is made, and a foot that opens out as far as there is room for it
   dressed(st, look = this.look()) {
-    const { build, flare, d } = look, q = { ...st, ...(build ? { build } : {}) }, plan = (x) => stairPlan(x, this.S.rise(), this.S.over()); if (flare) for (const j of [1, 0.6, 0.3]) { const x = { ...q, runs: q.runs.map((r, k) => (k ? r : { ...r, wide: flare(d.width / 2, j) })) }, pl = plan(x); if (!pl.say) return { st: x, pl }; } return { st: q, pl: plan(q) };
+    const { build, flare, d } = look, q = { ...st, ...(build ? { build, mat: bodyOf(build, st.mat) } : {}) }, plan = (x) => stairPlan(x, this.S.rise(), this.S.over()); if (flare) for (const j of [1, 0.6, 0.3]) { const x = { ...q, runs: q.runs.map((r, k) => (k ? r : { ...r, wide: flare(d.width / 2, j) })) }, pl = plan(x); if (!pl.say) return { st: x, pl }; } return { st: q, pl: plan(q) };
   }
   // the stair these points make, all the way up: { st, pl, say }
   made(P) {
     const D = this.S.ui.stairDraft, n = Math.max(2, this.H.left()), f = lineFrom(P), run = { s: P[0], w: dirOf(f.a), n, line: f.line }, look = this.look(), { st, pl } = this.dressed(this.H.draft([...(D?.runs || []), run]), D?.runs.length ? { ...look, flare: null } : look); st.id = pl.id = 'ghost'; return { st, pl, say: wrongWith(pl) };
   }
+  // the first click near a straight wall: the stair stands against it, with all of its side. A foot that opens out needs its room, and is left where it is
+  against(q) {
+    const { d, build: B, flare } = this.look(), A = this.S.A || this.S.solved; if (flare || !A?.geo) return null; const out = !B ? 0 : B.hold === 'strings' ? +B.string?.thick || 1.25 : Math.max(+B.side?.l?.thick || 0, +B.side?.r?.thick || 0), half = (d.width / 2 + out) / CELL; let best = null;
+    for (const g of A.geo.walls.values()) { if (g.P.length !== 2) continue; const [a, b] = g.P, e = sub(b, a), l = Math.hypot(...e), u = [e[0] / l, e[1] / l], n = right(u), w = sub(q, a), t = dot(w, u), y = dot(w, n), k = g.t / 2 + half, o = Math.abs(Math.abs(y) - k); if (t < 0 || t > l || o > Math.max(8 * this.px, 0.35 * half) || (best && o > best.o)) continue; const s = Math.round(t * 2) / 2, p = add(add(a, u, s), n, Math.sign(y) * k); best = { o, x: r6(p[0]), y: r6(p[1]), kind: 'end', label: 'Against the wall' }; } return best;
+  }
   hover(p, at = true) {
     const { ui } = this.S, D = ui.stairDraft, q = [p.x, p.y]; ui.stairGhost = null;
     if (!D?.pts?.length) {
-      const c = D?.runs.length ? this.H.starts().filter((s) => s.say !== 'Carry on, no landing').map((s) => ({ ...s, k: far(s.p, q) })).sort((a, b) => a.k - b.k)[0] : null, on = c && c.k < Math.max(this.H.look().width / CELL * 0.45, 10 * this.px) ? c : null, sn = on ? { x: on.p[0], y: on.p[1], kind: 'end', label: on.say } : this.S.snapOn(p);
+      const c = D?.runs.length ? this.H.starts().filter((s) => s.say !== 'Carry on, no landing').map((s) => ({ ...s, k: far(s.p, q) })).sort((a, b) => a.k - b.k)[0] : null, on = c && c.k < Math.max(this.H.look().width / CELL * 0.45, 10 * this.px) ? c : null, sn = on ? { x: on.p[0], y: on.p[1], kind: 'end', label: on.say } : (!D?.runs.length && this.against(q)) || this.S.snapOn(p);
       ui.snap = sn; this.cur = [sn.x, sn.y]; if (D?.runs.length) ui.stairGhost = stairPlan({ id: 'ghost', ...this.H.draft(D.runs) }, this.S.rise(), this.S.over(), { draft: true }); this.why = null; ui.stairTip = { at: this.cur, text: D?.runs.length ? `${this.H.left()} risers to go: click where the next run starts` : `${this.H.need()} risers to the level above: click where the climb starts` }; this.S.paintNow(); return;
     }
     const last = D.pts[D.pts.length - 1]; if (at && far(q, last) < Math.max(0.35, 8 * this.px)) at = false; const sn = at ? this.S.snapOn(p, last) : { x: last[0], y: last[1] }, to = [sn.x, sn.y], on = far(to, last) > 0.35; ui.snap = at ? sn : null; this.cur = to; const P = on ? [...D.pts, to] : D.pts;
@@ -90,14 +96,14 @@ export class StairPull {
   finish() {
     const { ui } = this.S, D = ui.stairDraft, P = D?.pts || []; if (P.length < 2) { if (D?.runs.length && !P.length) return false; this.S.toast('Click where it arrives as well, then press Enter'); return true; }
     const { st, pl, say } = this.made(P), no = say || wrongWith(pl, true); if (no) { this.why = no; this.S.toast(no); this.hover({ x: P[P.length - 1][0], y: P[P.length - 1][1] }, false); this.tell(); return true; }
-    const id = this.S.rid().replace(/^sh/, 'st'), _ = null; ui.stairDraft = null; ui.stairGhost = ui.snap = ui.stairTip = null; this.why = null; this.doneAt = performance.now();
+    const id = this.S.rid().replace(/^sh/, 'st'), _ = null; ui.stairDraft = null; ui.stairGhost = ui.snap = ui.stairTip = null; this.why = null; this.fresh = true;      // the double-click that made it is not one on its top dot, however long making it took
     if (!this.S.commit(this.added(st, id))) return true;
     this.S.setTool('select'); this.S.select([id]); this.S.toast(`Stair: ${pl.n} risers, ${pl.n - 1} treads of ${fmtIn(pl.T).replace(/^0′-/, '')}. Pull its dots to change it`); this.tell(); return true;
   }
 
   // another of the four looks for a stair that stands there: how it is made, and the foot that goes with it, unless somebody gave it widths of its own
   kindSet(st, k) {
-    const { build, flare } = looksOf(k), plain = (r) => { const { wide, ...q } = r; return q; }, own = !!st.runs[0].wide; const set = { build }; if (flare && !own) { for (const j of [1, 0.6, 0.3]) { const runs = st.runs.map((r, i) => (i ? r : { ...r, wide: flare(st.width / 2, j) })); if (!this.S.planFor({ ...st, build, runs }).say) { set.runs = runs; break; } } }
+    const { build, flare } = looksOf(k), plain = (r) => { const { wide, ...q } = r; return q; }, own = !!st.runs[0].wide; const set = { build, ...(build && bodyOf(build, st.mat) !== st.mat ? { mat: bodyOf(build, st.mat) } : {}) }; if (flare && !own) { for (const j of [1, 0.6, 0.3]) { const runs = st.runs.map((r, i) => (i ? r : { ...r, wide: flare(st.width / 2, j) })); if (!this.S.planFor({ ...st, build, runs }).say) { set.runs = runs; break; } } }
     else if (!flare && own && JSON.stringify(st.runs[0].wide) === JSON.stringify([1, 0.6, 0.3].map((j) => looksOf(FIRST).flare(st.width / 2, j)).find((w) => JSON.stringify(w) === JSON.stringify(st.runs[0].wide)))) set.runs = st.runs.map((r, i) => (i ? r : plain(r))); return set;
   }
   // how wide it is at the first riser: what widens towards it keeps its shape
@@ -129,7 +135,7 @@ export class StairPull {
   }
   hint(p) { const h = this.hit(p); const was = this.hot; this.hot = h; if (!h) { if (was) this.S.paintSoon(); return null; } return { x: p.x, y: p.y, text: h.kind === 'tail' ? 'pull to run this wall on' : h.kind === 'wide' ? `${h.add ? 'pull the edge out here' : 'pull to widen'} · Shift both sides` : h.add ? 'pull to add a dot' : h.kind === 'pt' && (h.i === 0 || h.i === this.st.runs[h.k].line.pts.length - 1) ? `pull the ${h.i ? 'top' : 'foot'}` : 'pull to bend · double-click takes it away' }; }
   down(p, e) {
-    const h = this.hit(p, e.pointerType === 'touch' ? 18 : 9); if (!h) return false; const pl = this.plan(), st = this.st; if (st.lock) { this.S.toast('Locked. Press L to unlock it.'); return true; } this.d = { ...h, st, pl, grab: sub(h.p, [p.x, p.y]) }; this.why = null; return true;
+    this.fresh = false; const h = this.hit(p, e.pointerType === 'touch' ? 18 : 9); if (!h) return false; const pl = this.plan(), st = this.st; if (st.lock) { this.S.toast('Locked. Press L to unlock it.'); return true; } this.d = { ...h, st, pl, grab: sub(h.p, [p.x, p.y]) }; this.why = null; return true;
   }
   // the set this pull makes with the pointer at p
   setAt(d, p, { alt = false, shift = false } = {}) {
@@ -164,7 +170,7 @@ export class StairPull {
   cancel() { if (this.d) { this.end(); this.tell(); } }
   // a double-click on a dot takes it away
   dbl(p) {
-    if (performance.now() - (this.doneAt ?? -1e9) < 700) return true; const h = this.hit(p); if (!h) return false; if (h.add || h.kind === 'tail') return true; const st = this.st, pl = this.plan(); if (st.lock) return true; let set = null, label = 'Took a dot out of a stair';
+    if (this.fresh) { this.fresh = false; return true; } const h = this.hit(p); if (!h) return false; if (h.add || h.kind === 'tail') return true; const st = this.st, pl = this.plan(); if (st.lock) return true; let set = null, label = 'Took a dot out of a stair';
     if (h.kind === 'pt') { const P = placed(st)[h.k].P; if (P.length < 3) { this.S.toast('A line needs its two ends'); return true; } set = lined(st, pl, h.k, P.filter((_, i) => i !== h.i)); }
     else if (h.kind === 'wide') { const L = st.runs[h.k].wide; if (!L) return true; const N = L.length > 1 ? L.filter((_, i) => i !== h.i) : null, h0 = st.width / 2, plain = !N || N.every((w) => w.l === h0 && w.r === h0); set = { runs: st.runs.map((r, k) => { if (k !== h.k) return r; const { wide, ...q } = r; return plain ? q : { ...q, wide: N }; }) }; label = 'Took a width out of a stair'; }
     else { const S = st.build.side[h.x], pts = S.on.pts.filter((_, i) => i !== h.i), { on, ...rest } = S; set = { build: { ...st.build, side: { ...st.build.side, [h.x]: pts.length > 1 ? { ...S, on: { ...on, pts } } : rest } } }; label = pts.length > 1 ? 'Took a dot out of the wall of a stair' : 'The side wall stops at the foot again'; }
@@ -221,9 +227,10 @@ export class StairPull {
   // the place a stair of the level being edited stands in: the floor above with its openings, and the guards there within reach. above: { fp, geo, clear, openings }
   static around(pl, above, slab) {
     if (!above) return { floor: 0 }; const rise = pl.rise, X = pl.outline.map((p) => p[0]), Y = pl.outline.map((p) => p[1]), b = [Math.min(...X) - 6, Math.min(...Y) - 6, Math.max(...X) + 6, Math.max(...Y) + 6], area = (r) => Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)), outer = [...(above.fp || [])].sort((p, q) => area(q) - area(p))[0];
+    // the openings of that floor may lie over each other (the stair's own well, a free one): together they are one opening, or the check would take what they share for floor
     // the walls and guards that stand on that floor within reach. A piece that holds both is a wall
     let guards = [], walls = []; if (above.geo?.walls.size) try { for (const q of builtLevel(above.geo, above.clear)?.list || []) { const m = { v: q.mesh.v.map(([x, y, z]) => [x / CELL, y / CELL, z + rise]), t: q.mesh.t.map((t) => [...t]) }, lo = [0, 1].map((k) => Math.min(...m.v.map((p) => p[k]))), hi = [0, 1].map((k) => Math.max(...m.v.map((p) => p[k]))); if (lo[0] > b[2] || lo[1] > b[3] || hi[0] < b[0] || hi[1] < b[1]) continue; const K = [...(q.ids || [])].map((id) => above.kind(id) === 'guard'), all = K.every(Boolean); m.name = all ? 'A guard above' : K.some(Boolean) ? 'A wall or guard above' : 'A wall above'; (all ? guards : walls).push(m); } } catch (e) { console.warn(e); }
-    return { floor: 0, guards, walls, ...(outer ? { slab: { z0: rise - slab, z1: rise, rings: above.openings?.length ? above.openings : wellOf(pl), outer } } : {}) };
+    return { floor: 0, guards, walls, ...(outer ? { slab: { z0: rise - slab, z1: rise, rings: above.openings?.length ? union(above.openings) : wellOf(pl), outer } } : {}) };
   }
   // the warnings that are known for the stairs as they are, and a question about those that are not. done(): there is an answer
   warnings(stairs, state, ctxOf, done) {

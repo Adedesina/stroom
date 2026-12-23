@@ -106,7 +106,7 @@ export function randomStair(seed) {
 const kindsOf = (parts) => { const m = {}; for (const p of parts) m[p.part] = (m[p.part] || 0) + 1; return m; };
 // asked for and not there. A stair may come in pieces of any number, so this only finds what is wholly left out.
 // One stand-in is taken: a handrail that was to have posts and hangs on brackets, when it says that the steps are too narrow for a post (the inside of a spiral). Without the brackets, or without the words, its posts are missing
-function missingOf(q, pl, parts, said = '') {
+export function missingOf(q, pl, parts, said = '') {
   const b = q.st.build, k = kindsOf(parts), out = [], n = (x) => k[x] || 0, sides = [b.side.l, b.side.r].filter(Boolean), rails = [b.rail.l, b.rail.r].filter(Boolean);
   if (b.finish && n('tread') < pl.steps.length) out.push('treads'); if (b.finish?.riser && n('riser') < pl.n - 1) out.push('risers'); if (!b.finish && !n('tread') && !n('waist')) out.push('steps'); if (b.hold === 'slab' && !n('waist')) out.push('waist'); if (b.hold === 'strings' && !n('stringer')) out.push('stringers');
   if (pl.landings.length && !n('landing')) out.push('landings'); if (n('sidewall') < sides.length) out.push('side walls'); if (n('handrail') < rails.length) out.push('handrails'); if (rails.some((r) => r.hold === 'brackets') && !n('bracket')) out.push('brackets'); if (rails.some((r) => r.hold === 'posts') && !n('post') && !(n('bracket') && /too narrow .*for posts/.test(said))) out.push('posts'); if (b.light && !n('lightstrip')) out.push('light');

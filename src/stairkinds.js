@@ -16,3 +16,5 @@ export const flared = (open, half, k = 1) => (Math.abs(open * k) > 0.01 ? [[0, 1
 export const looksOf = (k) => ({ kind: k, build: copy(KINDS[k].build), flare: KINDS[k].open ? (half, j = 1) => flared(KINDS[k].open, half, j) : null });
 // which of the four a stair was made as: what holds it up, and whether it has walls at its sides
 export const kindOf = (st) => { const B = st?.build; return !B ? 'before' : B.hold === 'strings' ? 'strings' : B.side?.l || B.side?.r ? 'sculpted' : 'slab'; };
+// what holds it up is of something it can be made of: boards at the sides of wood or steel, a slab of concrete or stone. mat: what was chosen, or what the last stair was of
+export const bodyOf = (B, mat) => (B.hold === 'strings' ? (['wood', 'paint', 'steel'].includes(mat) ? mat : 'wood') : ['wood', 'paint', undefined].includes(mat) ? 'concrete' : mat);

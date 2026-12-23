@@ -1,0 +1,746 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "w62xhdz": {
+        "id": "w62xhdz",
+        "x1": -18,
+        "y1": -20,
+        "x2": 18,
+        "y2": -20,
+        "thick": 8
+      },
+      "wzyztlj": {
+        "id": "wzyztlj",
+        "x1": 18,
+        "y1": -20,
+        "x2": 18,
+        "y2": 20,
+        "thick": 8
+      },
+      "wxtjr65": {
+        "id": "wxtjr65",
+        "x1": 18,
+        "y1": 20,
+        "x2": -18,
+        "y2": 20,
+        "thick": 8
+      },
+      "wlv9y7m": {
+        "id": "wlv9y7m",
+        "x1": -18,
+        "y1": 20,
+        "x2": -18,
+        "y2": -20,
+        "thick": 8
+      }
+    },
+    "doors": {
+      "drumtcd": {
+        "id": "drumtcd",
+        "wall": "wzyztlj",
+        "s": 23,
+        "width": 6,
+        "swing": 1,
+        "hinge": 0
+      }
+    },
+    "wins": {
+      "nm6a9zk": {
+        "id": "nm6a9zk",
+        "wall": "wxtjr65",
+        "s": 4,
+        "width": 28,
+        "sill": 0,
+        "head": 104,
+        "glaze": "curved",
+        "fill": "none"
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {
+      "staeg27r": {
+        "id": "staeg27r",
+        "x": -6,
+        "y": 10,
+        "a": -1.5707963267948966,
+        "width": 44,
+        "tread": 12,
+        "shape": "runs",
+        "side": 1,
+        "runs": [
+          {
+            "a": 0,
+            "b": 0,
+            "d": 0,
+            "n": 8
+          },
+          {
+            "a": 14,
+            "b": 12,
+            "d": 3.141592654,
+            "n": 8
+          }
+        ],
+        "mat": "concrete",
+        "rail": {
+          "l": true,
+          "r": true,
+          "h": 36,
+          "mat": "steel",
+          "kind": "posts"
+        },
+        "body": "solid",
+        "build": {
+          "hold": "slab",
+          "under": "smooth",
+          "waist": 8,
+          "finish": {
+            "tread": 1.25,
+            "riser": 0.75,
+            "nose": 1,
+            "round": 0.375,
+            "mat": "stone",
+            "gap": {
+              "h": 0.5,
+              "d": 0.5
+            }
+          },
+          "side": {
+            "l": {
+              "thick": 8,
+              "up": 38,
+              "mat": "plaster",
+              "cap": "soft",
+              "end": "round",
+              "past": 14,
+              "thickEnd": 11,
+              "endUp": 34
+            },
+            "r": {
+              "thick": 8,
+              "up": 38,
+              "mat": "plaster",
+              "cap": "soft",
+              "end": "round",
+              "past": 14,
+              "thickEnd": 11,
+              "endUp": 34
+            }
+          },
+          "rail": {
+            "l": {
+              "prof": {
+                "k": "round",
+                "w": 1.5,
+                "h": 1.5
+              },
+              "up": 36,
+              "off": 1.5,
+              "end": "wall",
+              "hold": "brackets",
+              "every": 36,
+              "mat": "steel"
+            },
+            "r": {
+              "prof": {
+                "k": "round",
+                "w": 1.5,
+                "h": 1.5
+              },
+              "up": 36,
+              "off": 1.5,
+              "end": "wall",
+              "hold": "brackets",
+              "every": 36,
+              "mat": "steel"
+            }
+          },
+          "light": {
+            "w": 0.5,
+            "warm": 2700,
+            "l": true,
+            "r": true
+          }
+        }
+      }
+    },
+    "rooms": {},
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 11,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "w62xhdz",
+            "x1": -18,
+            "y1": -20,
+            "x2": 18,
+            "y2": -20,
+            "thick": 8
+          },
+          {
+            "t": "addWall",
+            "id": "wzyztlj",
+            "x1": 18,
+            "y1": -20,
+            "x2": 18,
+            "y2": 20,
+            "thick": 8
+          },
+          {
+            "t": "addWall",
+            "id": "wxtjr65",
+            "x1": 18,
+            "y1": 20,
+            "x2": -18,
+            "y2": 20,
+            "thick": 8
+          },
+          {
+            "t": "addWall",
+            "id": "wlv9y7m",
+            "x1": -18,
+            "y1": 20,
+            "x2": -18,
+            "y2": -20,
+            "thick": 8
+          },
+          {
+            "t": "batch",
+            "ops": [
+              {
+                "t": "addStair",
+                "shape": "runs",
+                "x": -6,
+                "y": 10,
+                "a": -1.5707963267948966,
+                "width": 44,
+                "tread": 12,
+                "runs": [
+                  {
+                    "a": 0,
+                    "b": 0,
+                    "d": 0,
+                    "n": 8,
+                    "wide": [
+                      {
+                        "t": 0,
+                        "l": 38.5,
+                        "r": 38.5
+                      },
+                      {
+                        "t": 0.18,
+                        "l": 30.625,
+                        "r": 30.625
+                      },
+                      {
+                        "t": 0.36,
+                        "l": 24.75,
+                        "r": 24.75
+                      },
+                      {
+                        "t": 0.55,
+                        "l": 22,
+                        "r": 22
+                      },
+                      {
+                        "t": 1,
+                        "l": 22,
+                        "r": 22
+                      }
+                    ]
+                  },
+                  {
+                    "a": 14,
+                    "b": 12,
+                    "d": 3.141592654,
+                    "n": 8
+                  }
+                ],
+                "mat": "concrete",
+                "body": "solid",
+                "rail": {
+                  "l": true,
+                  "r": true,
+                  "h": 36,
+                  "mat": "steel",
+                  "kind": "posts"
+                },
+                "id": "staeg27r"
+              },
+              {
+                "t": "setStair",
+                "id": "staeg27r",
+                "set": {
+                  "build": {
+                    "hold": "slab",
+                    "under": "smooth",
+                    "waist": 8,
+                    "finish": {
+                      "tread": 1.25,
+                      "riser": 0.75,
+                      "nose": 1,
+                      "round": 0.375,
+                      "mat": "stone",
+                      "gap": {
+                        "h": 0.5,
+                        "d": 0.5
+                      }
+                    },
+                    "side": {
+                      "l": {
+                        "thick": 8,
+                        "up": 38,
+                        "mat": "plaster",
+                        "cap": "soft",
+                        "end": "round",
+                        "past": 14,
+                        "thickEnd": 11,
+                        "endUp": 34
+                      },
+                      "r": {
+                        "thick": 8,
+                        "up": 38,
+                        "mat": "plaster",
+                        "cap": "soft",
+                        "end": "round",
+                        "past": 14,
+                        "thickEnd": 11,
+                        "endUp": 34
+                      }
+                    },
+                    "rail": {
+                      "l": null,
+                      "r": null
+                    },
+                    "light": {
+                      "w": 0.5,
+                      "warm": 2700,
+                      "l": true,
+                      "r": true
+                    }
+                  }
+                }
+              }
+            ],
+            "label": "Drew a stair"
+          },
+          {
+            "t": "setStair",
+            "id": "staeg27r",
+            "set": {
+              "runs": [
+                {
+                  "a": 0,
+                  "b": 0,
+                  "d": 0,
+                  "n": 8
+                },
+                {
+                  "a": 14,
+                  "b": 12,
+                  "d": 3.141592654,
+                  "n": 8
+                }
+              ]
+            },
+            "label": "Foot of a stair 3′-8″"
+          },
+          {
+            "t": "setStair",
+            "id": "staeg27r",
+            "set": {
+              "build": {
+                "hold": "slab",
+                "under": "smooth",
+                "waist": 8,
+                "finish": {
+                  "tread": 1.25,
+                  "riser": 0.75,
+                  "nose": 1,
+                  "round": 0.375,
+                  "mat": "stone",
+                  "gap": {
+                    "h": 0.5,
+                    "d": 0.5
+                  }
+                },
+                "side": {
+                  "l": {
+                    "thick": 8,
+                    "up": 38,
+                    "mat": "plaster",
+                    "cap": "soft",
+                    "end": "round",
+                    "past": 14,
+                    "thickEnd": 11,
+                    "endUp": 34
+                  },
+                  "r": {
+                    "thick": 8,
+                    "up": 38,
+                    "mat": "plaster",
+                    "cap": "soft",
+                    "end": "round",
+                    "past": 14,
+                    "thickEnd": 11,
+                    "endUp": 34
+                  }
+                },
+                "rail": {
+                  "l": {
+                    "prof": {
+                      "k": "round",
+                      "w": 1.5,
+                      "h": 1.5
+                    },
+                    "up": 36,
+                    "off": 1.5,
+                    "end": "wall",
+                    "hold": "brackets",
+                    "every": 36,
+                    "mat": "steel"
+                  },
+                  "r": null
+                },
+                "light": {
+                  "w": 0.5,
+                  "warm": 2700,
+                  "l": true,
+                  "r": true
+                }
+              }
+            },
+            "label": "Left handrail: yes"
+          },
+          {
+            "t": "setStair",
+            "id": "staeg27r",
+            "set": {
+              "build": {
+                "hold": "slab",
+                "under": "smooth",
+                "waist": 8,
+                "finish": {
+                  "tread": 1.25,
+                  "riser": 0.75,
+                  "nose": 1,
+                  "round": 0.375,
+                  "mat": "stone",
+                  "gap": {
+                    "h": 0.5,
+                    "d": 0.5
+                  }
+                },
+                "side": {
+                  "l": {
+                    "thick": 8,
+                    "up": 38,
+                    "mat": "plaster",
+                    "cap": "soft",
+                    "end": "round",
+                    "past": 14,
+                    "thickEnd": 11,
+                    "endUp": 34
+                  },
+                  "r": {
+                    "thick": 8,
+                    "up": 38,
+                    "mat": "plaster",
+                    "cap": "soft",
+                    "end": "round",
+                    "past": 14,
+                    "thickEnd": 11,
+                    "endUp": 34
+                  }
+                },
+                "rail": {
+                  "l": {
+                    "prof": {
+                      "k": "round",
+                      "w": 1.5,
+                      "h": 1.5
+                    },
+                    "up": 36,
+                    "off": 1.5,
+                    "end": "wall",
+                    "hold": "brackets",
+                    "every": 36,
+                    "mat": "steel"
+                  },
+                  "r": {
+                    "prof": {
+                      "k": "round",
+                      "w": 1.5,
+                      "h": 1.5
+                    },
+                    "up": 36,
+                    "off": 1.5,
+                    "end": "wall",
+                    "hold": "brackets",
+                    "every": 36,
+                    "mat": "steel"
+                  }
+                },
+                "light": {
+                  "w": 0.5,
+                  "warm": 2700,
+                  "l": true,
+                  "r": true
+                }
+              }
+            },
+            "label": "Right handrail: yes"
+          },
+          {
+            "t": "addDoor",
+            "id": "drumtcd",
+            "wall": "wzyztlj",
+            "s": 23,
+            "width": 6,
+            "swing": 1,
+            "hinge": 0
+          },
+          {
+            "t": "addWin",
+            "id": "nm6a9zk",
+            "wall": "wxtjr65",
+            "s": 4,
+            "width": 28,
+            "sill": 0,
+            "head": 104,
+            "glaze": "curved",
+            "fill": "none",
+            "shape": {
+              "k": "arch",
+              "rise": 84
+            }
+          },
+          {
+            "t": "setWin",
+            "id": "nm6a9zk",
+            "set": {
+              "shape": null
+            },
+            "label": "Changed the shape"
+          }
+        ],
+        "created": 1798005809457,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      },
+      "level-h6hn2p": {
+        "id": "level-h6hn2p",
+        "kind": "level",
+        "name": "Level 2",
+        "levelName": "Level 2",
+        "height": 120,
+        "access": "edit",
+        "v": 1,
+        "shell": {
+          "name": "Open site",
+          "open": true,
+          "w": 0,
+          "h": 0,
+          "windows": [],
+          "entry": null,
+          "stacks": [],
+          "neighbor": null
+        },
+        "current": "main",
+        "head": 7,
+        "branches": {
+          "main": {
+            "id": "main",
+            "name": "main",
+            "parent": null,
+            "forkAt": 0,
+            "ops": [
+              {
+                "t": "batch",
+                "ops": [
+                  {
+                    "t": "addWall",
+                    "id": "wz4j0mt",
+                    "x1": -18,
+                    "y1": -20,
+                    "x2": 18,
+                    "y2": -20,
+                    "thick": 8
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wz25nrq",
+                    "x1": 18,
+                    "y1": -20,
+                    "x2": 18,
+                    "y2": 20,
+                    "thick": 8
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wosccq6",
+                    "x1": 18,
+                    "y1": 20,
+                    "x2": -18,
+                    "y2": 20,
+                    "thick": 8
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "w0nf1hm",
+                    "x1": -18,
+                    "y1": 20,
+                    "x2": -18,
+                    "y2": -20,
+                    "thick": 8
+                  }
+                ],
+                "label": "Copied the outside walls of Level 1"
+              },
+              {
+                "t": "addWin",
+                "id": "ni41az6",
+                "wall": "wosccq6",
+                "s": 4,
+                "width": 28,
+                "sill": 0,
+                "head": 104,
+                "glaze": "curved",
+                "fill": "none",
+                "shape": {
+                  "k": "arch",
+                  "rise": 84
+                }
+              },
+              {
+                "t": "setWin",
+                "id": "ni41az6",
+                "set": {
+                  "shape": null
+                },
+                "label": "Changed the shape"
+              },
+              {
+                "t": "addWall",
+                "id": "wogxhm9",
+                "x1": 1,
+                "y1": 13,
+                "x2": -12,
+                "y2": 13,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "wdu8ntx",
+                "x1": -12,
+                "y1": 13,
+                "x2": -12,
+                "y2": -13,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "w9m82xo",
+                "x1": -12,
+                "y1": -13,
+                "x2": 12,
+                "y2": -13,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "w6ylvj0",
+                "x1": 12,
+                "y1": -13,
+                "x2": 12,
+                "y2": 13,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              }
+            ],
+            "created": 1798005835877,
+            "redo": []
+          }
+        }
+      }
+    },
+    "levelOrder": [
+      "unit-1",
+      "level-h6hn2p"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    }
+  }
+}
