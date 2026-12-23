@@ -1,0 +1,158 @@
+// LABELLED MADE-UP DESIGNS on two real lots near Ohio State University, Columbus, Ohio (lot lines: county tax map, not a survey).
+// Two student houses, each three floors, four bedrooms and gable roofs. The looks follow two photographs the owner sent; the rooms are made up.
+// Plan units are cells of 6 in. The street is at the bottom of each plan. HOUSES says where each one stands; floor(house, k) returns the edits of one floor.
+import { frame } from '/src/openings.js';
+import { SYMBOLS } from '/src/symbolset.js';
+import { CATALOG } from '/src/catalog.js';
+import { M_PER_CELL } from '/src/site.js';
+
+export const H = 112;                                 // floor to floor, inches
+const OUT = 8, IN = 4.5;                              // inches: outside walls, walls inside
+const WHITE = '#f4f3ee', lap = (color) => ({ face: 'lap', color, course: 6, trim: WHITE, casing: 4 });
+export const HOUSES = {
+  blue: { name: 'Blue student house (made up), 318 Chittenden Ave', lot: '010-015063', site: 'chittenden-318', upFrom: 0, west: 16, back: 62, floors: ['Arrive', 'Share', 'Sleep'] },
+  cream: { name: 'Cream student house (made up), 121 W Norwich Ave', lot: '010-056511', site: 'norwich-121', upFrom: 180, west: 9, back: 142, floors: ['Arrive', 'Share', 'Sleep'] },
+};
+// Which way is up on the plan, and where the plan's corner stands: square to the lot's long side, `west` cells in from its left line and `back` cells from its rear line
+export function stand(data, h) {
+  const R = data.lot.outline.map((p) => [...p]), n = R.length, E = R.map((p, i) => [p, R[(i + 1) % n]]).sort((a, b) => len(b) - len(a));
+  const side = E.filter(([a, b]) => Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]))[0], d = side[1][1] > side[0][1] ? [side[1][0] - side[0][0], side[1][1] - side[0][1]] : [side[0][0] - side[1][0], side[0][1] - side[1][1]];
+  const north = (Math.atan2(d[0], d[1]) * 180) / Math.PI + h.upFrom, b = (north * Math.PI) / 180, right = [Math.cos(b), -Math.sin(b)], up = [Math.sin(b), Math.cos(b)], dot = (p, q) => p[0] * q[0] + p[1] * q[1];
+  const l = Math.max(...R.map((p) => dot(p, right)).sort((a, b) => a - b).slice(0, 2)), t = Math.min(...R.map((p) => dot(p, up)).sort((a, b) => b - a).slice(0, 2)), u = l + h.west * M_PER_CELL, v = t - h.back * M_PER_CELL;
+  return { north: Math.round(north * 100) / 100, x: right[0] * u + up[0] * v, y: right[1] * u + up[1] * v };
+}
+const len = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+
+function pen(k) {
+  const out = [], W = {}, L = `h${k}_`; let n = 0;
+  const wall = (id, x1, y1, x2, y2, o = {}) => { const w = { t: 'addWall', id: L + id, x1, y1, x2, y2, thick: IN, ...o }; out.push(w); return (W[id] = w); };
+  // a door by its middle, its width in inches, a point at its hinge and a point it opens towards
+  const door = (w, at, inches, hinge, to, o = {}) => { const F = frame(w), wd = inches / 6, s = F.along(at) - wd / 2, q = F.at(s + wd / 2), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); out.push({ t: 'addDoor', id: `${L}d${n++}`, wall: w.id, s: Math.round(s * 1e4) / 1e4, width: wd, swing: (to[0] - q.p[0]) * q.n[0] + (to[1] - q.p[1]) * q.n[1] > 0 ? 1 : -1, hinge: d(F.at(s).p, hinge) < d(F.at(s + wd).p, hinge) ? 0 : 1, ...o }); };
+  const bars = (posts, rails, w) => ({ edge: 2.5, bar: 2, depth: 4, posts: Array.from({ length: posts }, (_, i) => ({ id: `p${i}`, u: Math.round(((i + 1) / (posts + 1) - 0.5) * w * 6 * 100) / 100 })), rails: rails.map((z, i) => ({ id: `r${i}`, z })) });
+  // a window between two places on the plan's own axis (x on a wall that runs across, y on one that runs up)
+  const along = (w, a, b) => { const c = w.y1 === w.y2 ? w.x1 : w.y1, S = [Math.abs(a - c), Math.abs(b - c)]; return [Math.min(...S), Math.max(...S)]; };
+  const win = (w, a, b, sill, head, posts = 0, rails = [(sill + head) / 2]) => { const [s, e] = along(w, a, b); out.push({ t: 'addWin', id: `${L}n${n++}`, wall: w.id, s, width: e - s, sill, head, frame: bars(posts, rails, e - s) }); };
+  const way = (w, a, b, head = 90) => { const [s, e] = along(w, a, b); out.push({ t: 'addWin', id: `${L}n${n++}`, wall: w.id, s, width: e - s, sill: 0, head, fill: 'none' }); };
+  // a flat white board on the outside face of a wall, d inches out. more, on: how far it runs on round the corner at its start and end (cells). Outside walls run W to E along the street, then N: side 1 is outdoors
+  const band = (w, z0, z1, more = 0, on = more, d = 1.5) => out.push({ t: 'addWin', id: `${L}n${n++}`, wall: w.id, s: -more, width: frame(w).L + more + on, sill: z0, head: z1, fill: 'solid', side: 1, outs: [{ id: 'e', d, l: 0, r: 0, b: 0, t: 0 }], ...(more || on ? { round: true } : {}) });
+  const piece = (sym, x, y, rot = 0, o = {}) => { const q = SYMBOLS[sym], b = q || CATALOG[sym]; out.push({ t: 'addFurn', id: `${L}f${n++}`, type: q ? q.base : sym, ...(q ? { sym } : {}), x, y, rot, w: b.w, d: b.d, h: b.h, ...(q && (o.w ?? q.w) !== q.w ? { name: q.name } : {}), ...o }); };
+  const block = (name, x, y, w, d, h, rot = 0) => piece('block', x, y, rot, { name, w, d, h });
+  const room = (x, y, name, use, more = {}) => out.push({ t: 'setRoom', id: `${L}r${n++}`, x, y, set: { name, use, ...more } });
+  const roof = (id, r) => out.push({ t: 'addRoof', id, roof: { kind: 'gable', pitch: 10, over: 10, rake: 10, thick: 9, look: { color: '#565b60', trim: WHITE, course: 5 }, ...r } });
+  // the stair: two runs of eight steps and a landing against the back, the same on every floor. x: the middle of its box; y: its foot. It climbs up the page on the right and comes back on the left
+  const stair = (x, y) => {
+    if (k < 2) out.push({ t: 'addStair', id: `${L}stair`, x: x + 3.8, y, a: -Math.PI / 2, width: 42, tread: 11, shape: 'runs', riser: 7, mat: 'wood', body: 'solid', rail: { l: true, r: true, h: 36, mat: 'steel', kind: 'slats' }, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 12.8333, b: -7.6, d: Math.PI, n: 8 }] });
+    else wall('guard', x + 0.2, y + 0.6, x + 7.6, y + 0.6, { kind: 'guard', height: 42, thick: 2 });
+  };
+  return { out, W, wall, door, win, way, band, piece, block, room, roof, stair };
+}
+
+// ---------- 1, blue: two front gables, a valley between them, a cross ridge behind; a car between two front doors ----------
+function blue(k) {
+  const P = pen(k), { out, W, wall, door, win, way, band, piece, block, room, roof, stair } = P, F = k ? 64 : 60, o = { thick: OUT, look: lap(k ? '#5f8fb4' : '#8f9698') };
+  wall('S', 0, F, 72, F, o); wall('E', 72, F, 72, 0, o); wall('N', 72, 0, 0, 0, o); wall('W', 0, 0, 0, F, o);
+  const back = k === 2 ? 22 : 21; wall('stW', 28, 0, 28, back); wall('stE', 44, 0, 44, back); stair(36, 20.6);
+  if (k) band(W.S, 0, 9, F + 38.6);
+  if (k < 2) win(W.N, 32, 40, 70, 98, 1, []); else win(W.N, 32, 40, 40, 92, 1);
+  if (k === 0) {
+    const c = { thick: 6 }; wall('carL', 25, 28, 25, 60, c); wall('carR', 47, 28, 47, 60, c); wall('carN', 25, 28, 47, 28, c); way(W.S, 26, 46, 94);
+    wall('bL', 0, 21, 28, 21); wall('bR', 44, 21, 72, 21); wall('wcW', 17, 9, 17, 21); wall('wcN', 17, 9, 28, 9); wall('loN', 0, 28, 10, 28); wall('loE', 10, 28, 10, 46); wall('loS', 0, 46, 10, 46); wall('stN', 47, 28, 72, 28);
+    door(W.S, [17.5, 60], 38, [14.4, 60], [17.5, 54]); win(W.S, 11, 13.2, 4, 80, 0, []); win(W.S, 21.8, 24, 4, 80, 0, []); win(W.S, 2.2, 8.4, 30, 84, 1);
+    door(W.S, [53.5, 60], 38, [50.4, 60], [53.5, 54]); win(W.S, 57.8, 60, 4, 80, 0, []); win(W.S, 63.4, 70.6, 30, 84, 1); win(W.E, 51.4, 58.6, 30, 84, 1); win(W.E, 34, 44, 30, 84, 1);
+    door(W.E, [72, 24.5], 36, [72, 21.6], [66, 24.5]); door(W.bR, [66, 21], 36, [63, 21], [66, 15]); door(W.stN, [51, 28], 34, [48.2, 28], [51, 34]); door(W.bL, [6, 21], 34, [3.2, 21], [6, 15]); door(W.bL, [22, 21], 30, [19.5, 21], [22, 15]); door(W.loE, [10, 33], 32, [10, 30.4], [16, 33]);
+    door(W.carN, [44, 28], 34, [41.2, 28], [44, 24]);
+    win(W.N, 4, 12, 40, 84, 1); win(W.N, 50, 66, 48, 84, 2, []); win(W.W, 4, 10, 40, 84, 0); win(W.W, 34, 40, 54, 84, 0, []);
+    piece('car_hatch', 30.2, 31, 2);
+    piece('bench_plain', 1, 47, 0, { w: 48, name: 'Bench for shoes' }); piece('plant', 1, 55); block('Coat hooks and shelf', 10.6, 36.4, 54, 10, 72, 3);
+    for (let q = 0; q < 4; q++) block(`Locker ${q + 1}`, 0.7, 28.4 + q * 4, 24, 24, 78, 3); block('Suitcase shelf', 0.7, 44, 54, 9, 78);
+    block('Washer 1', 1, 0.8, 27, 30, 38); block('Washer 2', 6, 0.8, 27, 30, 38); block('Dryer 1', 11, 0.8, 27, 30, 38); block('Dryer 2', 16, 0.8, 27, 30, 38); block('Folding table', 12.6, 10, 60, 24, 36, 1); block('Water heater', 22.8, 1.2, 24, 24, 60);
+    piece('wc_tank', 17.4, 9.4, 0); piece('sink_pedestal', 24.6, 9.6, 1);
+    for (let q = 0; q < 5; q++) piece('bike', 45 + q * 4.4, 1); block('Bike tools and pump', 67.2, 1, 24, 24, 72);
+    piece('dine_round4', 52, 42, 0, { name: 'Table for group work' }); piece('desk_task', 66.4, 39, 1); piece('desk_task', 66.4, 28.6, 1); piece('bookcase', 47.6, 34, 3, { w: 60 }); piece('chair_barrel', 65, 54.6, 2); piece('rug', 50.6, 40.6, 0, { w: 60, d: 60 });
+    room(17, 40, 'Hall', 'Corridor'); room(4, 36, 'Lockers and suitcases', 'Storage'); room(8, 14, 'Laundry', 'Storage'); room(22, 15, 'WC', 'Toilets'); room(58, 10, 'Bikes', 'Storage'); room(62, 50, 'Study room', 'Study'); room(36, 50, 'Carport', 'Parking');
+    // outside, inside the lot: the drive, two paths, a table under a tree, two more cars off the alley
+    block('Drive', 26, 61, 120, 246, 0); block('Path', 15, 61, 30, 246, 0); block('Path', 51, 61, 30, 246, 0); block('Path to the alley', 73, 22, 84, 30, 0); block('Parking off the alley', 42, -40, 270, 220, 0); piece('car_sedan', 53, -39, 1); piece('car_suv', 53, -22, 1);
+    piece('dine_rect8', 6, -22, 0, { name: 'Garden table' }); piece('tree_maple', -13, -59, 0, { w: 210, d: 210 }); piece('tree_flowering', -15, 82, 0, { w: 114, d: 114 }); piece('tree_round', 62, 72, 0, { w: 150, d: 150 }); for (const x of [0, 5, 60, 65]) piece('shrub', x, 61.4, 0, { w: 28, d: 28 });
+  }
+  if (k === 1) {
+    wall('bL', 0, 21, 28, 21); wall('bR', 44, 21, 72, 21); wall('wcW', 60, 0, 60, 21);
+    for (const c of [18, 54]) win(W.S, c - 8, c + 8, 18, 90, 3); win(W.S, 32, 40, 18, 90, 1); win(W.S, 64.4, 70.8, 18, 90, 0); win(W.E, 56.4, 62.8, 18, 90, 0); win(W.E, 29, 37, 44, 84, 1); win(W.E, 44, 52, 44, 84, 1); win(W.W, 30, 40, 30, 90, 1); win(W.W, 48, 58, 30, 90, 1);
+    win(W.N, 5, 21, 30, 90, 3); win(W.W, 6, 14, 30, 90, 1); win(W.N, 63, 68, 54, 90, 0); win(W.N, 48, 56, 54, 90, 1);
+    door(W.bL, [23, 21], 34, [25.8, 21], [23, 15], { glass: true }); door(W.bR, [49, 21], 34, [46.2, 21], [49, 15]); door(W.bR, [65.4, 21], 32, [62.8, 21], [65.4, 15]);
+    piece('desk_task', 1, 11, 3, { w: 42 }); piece('desk_task', 5, 0.8, 0); piece('desk_task', 16, 0.8, 0); piece('bookcase', 1, 18.6, 2, { w: 96 });
+    piece('bookcase', 57.6, 2, 1, { w: 96, name: 'Pantry shelves' }); piece('bookcase', 44.6, 1, 3, { w: 72, name: 'Pantry shelves' }); piece('wc_tank', 62, 0.9, 0); piece('sink_single', 67.7, 7, 1);
+    // the kitchen: pieces for now, along the east wall
+    piece('fridge', 66.2, 22, 1); piece('kitchen_run', 67.3, 28.2, 1, { w: 60 }); piece('range', 66.8, 38.3, 1); piece('kitchen_run', 67.3, 43.4, 1, { w: 60 }); piece('island', 53, 31, 1);
+    piece('dine_rect8', 42, 51); piece('sofa', 22, 34, 1, { w: 108 }); piece('rug', 7, 32, 0, { w: 108, d: 132 }); piece('coffee', 13, 39, 1); piece('chair_club', 11, 27, 0); piece('chair_club', 11, 52, 2); piece('dresser', 0.8, 39, 3, { name: 'Screen on a low cabinet' }); piece('plant', 1.2, 58.4); piece('plant', 28, 58.4); piece('bookcase', 2, 21.5, 0, { w: 84 });
+    room(14, 10, 'Quiet study', 'Study'); room(52, 10, 'Pantry', 'Storage'); room(66, 14, 'WC', 'Toilets'); room(36, 45, 'Living, dining and kitchen', 'Living');
+  }
+  if (k === 2) {
+    wall('aS', 0, 22, 28, 22); wall('bS', 44, 22, 72, 22); wall('hS', 13, 29, 59, 29); wall('hW', 13, 22, 13, 38); wall('hE', 59, 22, 59, 38); wall('baS', 0, 38, 13, 38); wall('bbS', 59, 38, 72, 38); wall('mW', 27, 29, 27, 64); wall('mE', 45, 29, 45, 64); wall('mid', 27, 47, 45, 47);
+    for (const c of [16, 56]) win(W.S, c - 7, c + 7, 24, 94, 2); win(W.S, 33, 39, 48, 90, 0); win(W.S, 65.4, 70.8, 24, 94, 0); win(W.E, 56.4, 62.8, 24, 94, 0);
+    win(W.W, 44, 54, 30, 90, 1); win(W.E, 42, 50, 30, 90, 1); win(W.W, 26, 31, 54, 90, 0); win(W.E, 26, 31, 54, 90, 0); win(W.N, 8, 20, 30, 90, 2); win(W.N, 52, 64, 30, 90, 2); win(W.W, 6, 14, 30, 90, 1); win(W.E, 6, 14, 30, 90, 1);
+    door(W.aS, [24.4, 22], 32, [27, 22], [24.4, 16]); door(W.aS, [8.6, 22], 32, [6, 22], [8.6, 16]); door(W.bS, [47.6, 22], 32, [45, 22], [47.6, 16]); door(W.bS, [63.4, 22], 32, [66, 22], [63.4, 16]);
+    door(W.hS, [23.4, 29], 32, [26, 29], [23.4, 35]); door(W.hS, [48.6, 29], 32, [46, 29], [48.6, 35]); door(W.mW, [27, 54.4], 32, [27, 57], [21, 54.4]); door(W.mE, [45, 41.4], 32, [45, 44], [51, 41.4]);
+    const sleeper = (n, bed, desk, more) => { piece('bed_full_made', ...bed); piece('desk_task', ...desk); more(); };
+    sleeper(1, [12, 0.8, 0], [0.8, 4, 3], () => { piece('nightstand', 21.4, 0.8); piece('bookcase', 12, 19.6, 2, { w: 48 }); });
+    sleeper(2, [51, 0.8, 0], [66.2, 4, 1], () => { piece('nightstand', 47.2, 0.8); piece('bookcase', 52, 19.6, 2, { w: 48 }); });
+    sleeper(3, [0.8, 43, 3], [11, 58.2, 2], () => { piece('nightstand', 0.8, 39, 3); piece('bookcase', 24.6, 38, 1, { w: 48 }); piece('rug', 6, 42, 0, { w: 84, d: 72 }); });
+    sleeper(4, [58.6, 43, 1], [51, 58.2, 2], () => { piece('nightstand', 68.2, 39, 1); piece('bookcase', 45.6, 47, 3, { w: 48 }); piece('rug', 52, 40, 0, { w: 96, d: 72 }); });
+    piece('shower_sq', 0.8, 31.6, 2); piece('sink_single', 0.8, 22.6, 3); piece('wc_tank', 8.3, 32.9, 2); piece('shower_sq', 65.2, 31.6, 2); piece('sink_single', 67.7, 22.6, 1); piece('wc_tank', 60, 32.9, 2);
+    piece('shower_seat', 38.6, 48, 1); piece('sink_double', 28, 59.6, 2, { w: 54 }); piece('wc_tank', 29, 47.5, 0); piece('shower_seat', 27.5, 29.4, 3); piece('sink_double', 28, 42.8, 2, { w: 54 }); piece('wc_tank', 40, 29.5, 0);
+    room(14, 14, 'Bedroom 1', 'Bedroom'); room(58, 14, 'Bedroom 2', 'Bedroom'); room(18, 56, 'Bedroom 3', 'Bedroom'); room(54, 56, 'Bedroom 4', 'Bedroom'); room(6, 28, 'Bath 1', 'Bath'); room(66, 28, 'Bath 2', 'Bath'); room(36, 56, 'Bath 3', 'Bath'); room(40, 38, 'Bath 4', 'Bath'); room(36, 25, 'Landing', 'Corridor');
+    const e = OUT / 12, w = 36 + e;      // half a wall out to the outside face; the three gables are equally wide, so their ridges are level
+    roof('back', { dir: 'x', rake: 16, x: -e, y: -e, w: 72 + 2 * e, d: w }); roof('left', { dir: 'y', x: -e, y: 19.2, w, d: 64 + e - 19.2 }); roof('right', { dir: 'y', x: 36, y: 19.2, w, d: 64 + e - 19.2 });
+  }
+  return out;
+}
+
+// ---------- 2, cream: a tall cross gable, a wide front gable that reaches out over the drive, and a small one over the door ----------
+function cream(k) {
+  const P = pen(k), { out, W, wall, door, win, way, band, piece, block, room, roof, stair } = P, o = { thick: OUT, look: lap('#e9e4c9') };
+  stair(44, 40.6); wall('stW', 36, 20, 36, 42); wall('stN', 36, 20, 52, 20);
+  if (k === 0) {      // the ground floor stands 2 ft in from the side and the front of the floors above it
+    wall('S', 4, 69, 52, 69, o); wall('E', 52, 69, 52, 0, o); wall('N', 52, 0, 4, 0, o); wall('W', 4, 0, 4, 69, o); win(W.E, 24, 30, 70, 98, 0, []);
+    const c = { thick: 6 }; wall('carE', 25, 38, 25, 69, c); wall('carN', 4, 38, 25, 38, c); way(W.S, 5.4, 23.6, 94);
+    wall('biN', 4, 25, 30, 25); wall('corW', 30, 0, 30, 38); wall('laW', 24, 25, 24, 38); wall('laE', 30, 38, 25, 38); wall('stS', 38, 49, 52, 49); wall('stW2', 38, 49, 38, 69); wall('baW', 36, 0, 36, 20);
+    door(W.S, [31, 69], 38, [28, 69], [31, 63]); win(W.S, 34.8, 37, 4, 80, 0, []); win(W.S, 40.6, 50.6, 30, 84, 1); win(W.E, 59, 67.6, 30, 84, 1);
+    door(W.N, [33, 0], 34, [30.6, 0], [33, 6]); door(W.stW2, [38, 54], 34, [38, 51.2], [32, 54]); door(W.corW, [30, 20], 32, [30, 23], [24, 20]); door(W.baW, [36, 15], 32, [36, 17.8], [42, 15]); way(W.corW, 26.4, 35.6, 84); door(W.carN, [20, 38], 36, [23, 38], [20, 32]); door(W.carE, [25, 44], 32, [25, 41.4], [31, 44]);
+    win(W.N, 11, 23, 30, 84, 2); win(W.W, 8, 16, 30, 84, 1); win(W.N, 41, 47, 54, 84, 0, []); win(W.W, 28.6, 34, 60, 84, 0, []);
+    piece('car_hatch', 8.6, 41, 2); for (let q = 0; q < 4; q++) piece('bike', 4.8, 25.4 + q * 3, 3, { w: 18 }); block('Bike tools and pump', 18.6, 25.4, 24, 18, 72);
+    piece('bed_full_made', 4.8, 11, 3); piece('nightstand', 4.8, 7.4, 3); piece('desk_task', 13, 0.8, 0); piece('bookcase', 23.4, 0.8, 0, { w: 36 }); piece('rug', 10, 9, 0, { w: 84, d: 78 });
+    piece('shower_seat', 41, 0.8, 0); piece('wc_tank', 46.8, 11.4, 1); piece('sink_single', 47.7, 15.4, 1, { w: 24 }); block('Washer', 24.4, 26.4, 27, 27, 38, 3); block('Dryer', 24.4, 31.4, 27, 27, 38, 3);
+    piece('desk_task', 46.3, 49.6, 1, { w: 48 }); piece('desk_task', 40.4, 63.2, 2); piece('bench_plain', 25.7, 47.4, 3, { w: 60, name: 'Bench for shoes' }); block('Coat hooks and shelf', 25.7, 57.6, 24, 10, 72, 3);
+    room(16, 14, 'Bedroom 1', 'Bedroom'); room(44, 10, 'Bath 1', 'Bath'); room(33, 14, 'Hall', 'Corridor'); room(29, 37, 'Laundry', 'Storage'); room(12, 33, 'Bikes', 'Storage'); room(14, 60, 'Carport', 'Parking'); room(42, 60, 'Study room', 'Study');
+    block('Drive', 5, 70, 114, 168, 0); block('Path', 28.6, 70, 30, 170, 0); block('Path to the garden', 30, -36, 36, 210, 0); block('Parking off the alley', -7, -140.6, 390, 240, 0); piece('car_sedan', -3, -134, 0); piece('car_pickup', 11, -140, 0, {}); piece('car_suv', 26, -134, 0); piece('car_hatch', 41, -133, 0);
+    piece('dine_rect8', 8, -30, 0, { name: 'Garden table' }); piece('tree_oak', -8, -98, 0, { w: 330, d: 330 }); piece('tree_flowering', 38, -44, 0, { w: 132, d: 132 }); piece('tree_round', 38, 76, 0, { w: 120, d: 120 }); for (const x of [40, 45]) piece('shrub', x, 70.4, 0, { w: 28, d: 28 });
+    return out;
+  }
+  // the upper floors: a front gable 15 ft wide, 2 ft further out than the rest
+  wall('S', 0, 73, 30, 73, o); wall('step', 30, 73, 30, 69, o); wall('S2', 30, 69, 52, 69, o); wall('E', 52, 69, 52, 0, o); wall('N', 52, 0, 0, 0, o); wall('W', 0, 0, 0, 73, o);
+  band(W.S, 0, 9, 73 + 28.7, 3); band(W.S2, 0, 9, 0, 69 + 28.7);
+  win(W.S, 7, 23, 18, 90, 3); win(W.S2, 32.8, 40, 18, 90, 1); win(W.S2, 44.6, 50.8, 18, 90, 0); win(W.E, 61.4, 67.8, 18, 90, 0); win(W.E, 27, 33, 40, 92, 0);
+  if (k === 1) {
+    wall('panS', 36, 9, 52, 9); wall('corE', 36, 0, 36, 20);
+    win(W.W, 50, 58, 18, 90, 1); win(W.W, 62, 70, 18, 90, 1); win(W.W, 26, 34, 44, 84, 1); win(W.W, 12, 20, 44, 84, 1); win(W.N, 6, 14, 18, 90, 1); win(W.N, 18, 26, 18, 90, 1); win(W.N, 42, 47, 54, 90, 0); win(W.E, 12, 16, 54, 90, 0, []);
+    door(W.corE, [36, 4.6], 32, [36, 1.8], [42, 4.6]); door(W.corE, [36, 14.6], 30, [36, 12], [42, 14.6]);
+    piece('bookcase', 49.2, 1, 1, { w: 42, name: 'Pantry shelves' }); piece('bookcase', 42, 0.8, 0, { w: 42, h: 48, name: 'Pantry shelves' }); piece('wc_tank', 46.8, 10.4, 1); piece('sink_pedestal', 48, 15.4, 1);
+    piece('fridge', 0.8, 3, 3); piece('kitchen_run', 0.8, 9.4, 3, { w: 66 }); piece('range', 0.8, 20.6, 3); piece('kitchen_run', 0.8, 25.8, 3, { w: 60 }); piece('island', 12, 12, 3); piece('dine_rect8', 13, 32, 0);
+    piece('sofa_l', 8, 45, 0); piece('coffee', 13, 59.6, 0); piece('rug', 6, 52, 0, { w: 132, d: 108 }); piece('chair_club', 3, 65, 2); piece('chair_club', 21, 65, 2); piece('dresser', 34, 65, 2, { w: 60, name: 'Screen on a low cabinet' }); piece('dine_round4', 42, 52, 0);  piece('bookcase', 33.6, 22, 1, { w: 96 });
+    room(18, 60, 'Living, dining and kitchen', 'Living'); room(44, 5, 'Pantry', 'Storage'); room(42, 15, 'WC', 'Toilets');
+  } else {
+    wall('b4S', 0, 22, 36, 22); wall('b4E', 36, 0, 36, 20); wall('b4E2', 36, 20, 36, 22); wall('nookS', 0, 37, 19, 37); wall('baE', 19, 37, 19, 49); wall('fS', 0, 49, 52, 49); wall('mid', 30, 49, 30, 69);
+    win(W.W, 25, 34, 30, 90, 1); win(W.W, 41, 46, 54, 90, 0); win(W.W, 6, 16, 30, 90, 1); win(W.W, 58, 68, 30, 90, 1); win(W.N, 6, 14, 30, 90, 1); win(W.N, 18, 26, 30, 90, 1); win(W.N, 41, 47, 54, 90, 0); win(W.E, 8, 14, 54, 90, 0);
+    door(W.fS, [26, 49], 32, [28.8, 49], [26, 55]); door(W.fS, [34, 49], 32, [31.2, 49], [34, 55]); door(W.baE, [19, 45.4], 32, [19, 42.6], [25, 45.4]); door(W.b4S, [31, 22], 32, [28.2, 22], [31, 16]); door(W.b4E, [36, 8], 32, [36, 10.6], [42, 8]);
+    piece('bed_full_made', 13, 0.8, 0); piece('nightstand', 9, 0.8); piece('nightstand', 22.4, 0.8); piece('desk_task', 0.8, 6, 3); piece('bookcase', 4, 19.6, 2, { w: 60 }); piece('rug', 11, 6, 0, { w: 90, d: 66 });
+    piece('shower_seat', 45.4, 9, 1); piece('sink_double', 40, 0.8, 0, { w: 54 }); piece('wc_tank', 37, 14.8, 2);
+    piece('desk_dual', 0.8, 23, 3, { w: 66 }); piece('desk_task', 12, 22.4, 0, { w: 54 }); piece('chair_barrel', 23, 22.6, 0); piece('bookcase', 6, 34.6, 2, { w: 60 });
+    piece('tub_alcove', 0.7, 38, 3); piece('wc_tank', 14.8, 37.5, 0); piece('sink_pedestal', 11, 37.4, 0);
+    piece('bed_full_made', 0.8, 54, 3); piece('nightstand', 0.8, 50.2, 3); piece('desk_task', 14.4, 67.2, 2); piece('bookcase', 27.5, 56, 1, { w: 60 }); piece('rug', 6, 53, 0, { w: 96, d: 72 });
+    piece('bed_twin_made', 38.6, 49.6, 1); piece('nightstand', 48.2, 56.6, 1); piece('desk_task', 32, 63.2, 2); piece('rug', 38, 54, 0, { w: 60, d: 48 });
+    room(16, 12, 'Bedroom 4', 'Bedroom'); room(42, 11, 'Bath 3', 'Bath'); room(24, 40, 'Landing and study', 'Study'); room(12, 43, 'Bath 2', 'Bath'); room(16, 60, 'Bedroom 2', 'Bedroom'); room(38, 60, 'Bedroom 3', 'Bedroom');
+    const e = OUT / 12;
+    roof('cross', { dir: 'x', rake: 16, x: -e, y: -e, w: 52 + 2 * e, d: 48 + 2 * e }); roof('front', { dir: 'y', x: -e, y: 30, w: 30 + 2 * e, d: 43 + e }); roof('small', { dir: 'y', x: 30 - e, y: 34, w: 22 + 2 * e, d: 35 + e });
+  }
+  return out;
+}
+
+export const floor = (house, k) => ({ blue, cream })[house](k);

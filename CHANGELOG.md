@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · two student houses near Ohio State
+- Two benchmarks on real lots in Columbus, Ohio that the county lists as vacant: a blue house and a cream house. Each has three floors, four bedrooms and gable roofs that cross. They have study rooms, a shared kitchen and living floor, laundry, bikes and parking off the alley.
+- Everything is made from Stroom's own walls, openings, roofs, siding, stairs and furniture, written by a script. The saved drawings, the lots, the pictures and a page are in `docs/houses/student-houses`.
+- The drawing checks find no clashes on any of the six floors. They make one remark on each second floor: its walls stand past the floor below.
+- The designs are made up. The lot lines are from the county tax map, not a survey, and zoning, building code and structure have not been checked. Closets and proper kitchen cabinets are still to come.
+
 ## Not released yet · pitched roofs, siding and paint (first version)
 - Gable, hip and single-slope roofs are real parts of the drawing. Open the levels menu and choose "Put a pitched roof on this level", or type "gable" in the search. Pitch, eave height, overhangs, thickness and the way the ridge runs can all be changed.
 - Walls with no height of their own rise to the roof, so gable ends and partitions need nothing drawn. Where two roofs cross they join in a valley, outside and inside.
