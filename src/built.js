@@ -11,6 +11,7 @@ import { minus, joined, READY } from './csg.js';
 import { closed, volume, clipMesh, plate, areaOf, normals, named } from './loft.js';
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
 import { frame } from './openings.js';
+import { doorPieces } from './doors.js';
 import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
 import { wallPrisms, shapesOf, DOOR_H, CUT } from './prisms.js';
@@ -204,6 +205,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   const b = builtLevel(LA.geo, clearIn); if (!b || b.say.length) return null; const up = (m) => (base ? { v: m.v.map(([x, y, z]) => [x, y, z + base]), t: m.t } : m), out = b.list.map((p) => ({ mesh: up(p.mesh), mat: 'wall' }));
   const smooth = smoothOf([...LA.geo.walls.values()]), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
   for (const p of fillOf(LA.geo, clearIn)) out.push({ ...p, mesh: up(p.mesh) });
+  if (furn) for (const q of doorPieces(LA.geo, { clearIn })) block([q.ring], q.z0, q.z1, q.m === 'glass' ? 'glass' : 'frame', q.id);
   for (const st of LA.stairs || []) { for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
   if (furn) for (const p of LA.furn || []) { if (p.f?.hide) continue; const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (furn) for (const p of LA.cases || []) if (!p.c.hide && !p.Q.say) for (const q of caseParts(p.c, p.Q)) block([q.ring], q.z0, q.z1, 'furn', p.id);

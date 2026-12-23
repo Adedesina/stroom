@@ -15,6 +15,7 @@ import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions,
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
+import { doubted } from './heights.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary } from './lifts.js';
@@ -1294,7 +1295,7 @@ function siteHint(p) {
   if (inPlan(p)) { ui.siteHover = null; return null; }
   const b = buildingAt(p); ui.siteHover = b?.id || null;
   if (!b) return null;
-  return { x: p.x, y: p.y, text: b.way ? `${b.name ? b.name + ': t' : 'T'}here today, where your building stands` : b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${BASIS[b.height.basis]}` };
+  return { x: p.x, y: p.y, text: b.way ? `${b.name ? b.name + ': t' : 'T'}here today, where your building stands` : b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${b.height.said ? b.height.note : BASIS[b.height.basis]}` };
 }
 cv.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch' && touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2068,7 +2069,7 @@ function sitePanel() {
   if (busy) return box + '<p class="muted">Looking up the lot, the buildings around it and the streets. The county and OpenStreetMap can take up to half a minute.</p>';
   let h = box + (ui.siteErr ? `<p class="site-err">${esc(ui.siteErr)}</p>` : '');
   if (!d) return h + '<div class="row opts"><button id="siteMap">Browse the map</button></div><p class="muted">Find a real lot. Lots are on the map for Franklin and Hamilton Counties, Ohio (Columbus, Cincinnati, with building heights and pavement), Cook County, Illinois (Chicago) and Harris County, Texas (Houston); anywhere else gets buildings and streets from OpenStreetMap.</p>';
-  const L = d.lot, hb = d.summary.heights || {};
+  const L = d.lot, hb = { ...(d.summary.heights || {}) }; for (const q of doubted(d).values()) { hb[q.height.was]--; hb.assumed = (hb.assumed || 0) + 1; }
   const hTxt = ['measured', 'estimated', 'tagged', 'storeys', 'assumed'].filter((k) => hb[k]).map((k) => `${hb[k]} ${k === 'storeys' ? 'from storeys' : k}`).join(' · ');
   h += L ? `<div class="site-lot"><b>Lot ${esc(L.id)}</b><span>${esc(L.address || '')}</span><span>${fmt(L.area_m2)} m² · ${fmt(L.area_m2 * 10.7639)} sf${L.stated_acres ? ` · ${L.stated_acres.toFixed(3)} ac on record` : ''}</span><span class="muted">${esc(L.use || '')} · ${esc(L.basis)}</span></div>`
          : `<div class="site-lot"><b>No lot line</b><span>${esc(d.query.matched || '')}</span></div>`;
@@ -2076,7 +2077,7 @@ function sitePanel() {
   h += `<div class="row opts site-act"><button id="siteFit">Fit the site</button><button id="siteMove" class="${ui.siteMove ? 'on' : ''}">${ui.siteMove ? 'Done moving' : 'Move the plan'}</button><button id="siteMap">Map</button><button id="sitePick" class="${ui.sitePick ? 'on' : ''}">${ui.sitePick ? 'Click a parcel…' : 'Next door'}</button><button id="siteClear">Remove</button></div>`;
   const inWay = (ui.siteGeo?.buildings || []).filter((b) => b.way), notes = [...(inWay.length ? [`${inWay.length === 1 ? 'One building' : `${inWay.length} buildings`} on the map ${inWay.length === 1 ? 'stands' : 'stand'} where yours does${inWay.some((b) => b.name) ? ` (${inWay.map((b) => b.name).filter(Boolean).join(', ')})` : ''}. Shown as a dashed outline only. If the place is wrong, use Move the plan.`] : []), ...d.warnings, ...(ui.siteGeo?.notes || [])];
   if (notes.length) h += `<ul class="site-warn">${notes.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
-  h += `<details class="site-src"><summary>Sources</summary><ul>${Object.values(d.sources).map((s) => `<li><b>${esc(s.name)}</b><small>${esc(s.licence)}${s.via ? ' · via ' + esc(s.via) : ''} · ${esc(s.accuracy)}</small></li>`).join('')}</ul><p class="muted">Heights: measured = county roof height; from storeys = storeys × ${d.assumptions.storey_m} m; assumed = no data (dashed outline, marked *). ${d.summary.surfaces ? 'Pavement, sidewalks and parking are the county’s mapped areas.' : 'Street widths are estimates' + (d.summary.pavement_edges ? '; the solid grey lines are the county’s real pavement edges.' : '.')}${d.origin.tz ? ` Sun: ${esc(d.origin.tz)} (${esc(d.origin.tz_basis || '')}).` : ''}</p></details>`;
+  h += `<details class="site-src"><summary>Sources</summary><ul>${Object.values(d.sources).map((s) => `<li><b>${esc(s.name)}</b><small>${esc(s.licence)}${s.via ? ' · via ' + esc(s.via) : ''} · ${esc(s.accuracy)}</small></li>`).join('')}</ul><p class="muted">Heights: measured = county roof height; from storeys = storeys × ${d.assumptions.storey_m} m; assumed = no data, or a mapped height no such building can have (dashed outline, marked *). ${d.summary.surfaces ? 'Pavement, sidewalks and parking are the county’s mapped areas.' : 'Street widths are estimates' + (d.summary.pavement_edges ? '; the solid grey lines are the county’s real pavement edges.' : '.')}${d.origin.tz ? ` Sun: ${esc(d.origin.tz)} (${esc(d.origin.tz_basis || '')}).` : ''}</p></details>`;
   if (c.ops.length) h += `<div class="row site-hist"><button id="siteUndo" ${c.head ? '' : 'disabled'} title="Undo a site change">↶</button><button id="siteRedo" ${c.head < c.ops.length ? '' : 'disabled'} title="Redo a site change">↷</button><span class="muted">Site step ${c.head} / ${c.ops.length}${c.head ? ' · ' + esc(c.ops[c.head - 1].label || '') : ''}</span></div>`;
   return h;
 }
@@ -2263,7 +2264,7 @@ function openExtra(id, kind) {
   const o = kind === 'door' ? state.doors[id] : state.wins[id], F = frame(state.walls[o.wall]), fc = stretchOf(o);
   const a = fc ? (o.s - fc[0]) * CELL_IN : o.s * CELL_IN, b = fc ? (fc[1] - o.s - o.width) * CELL_IN : (F.L - o.s - o.width) * CELL_IN;
   return `<div class="props"><label>From start<input id="oA" type="text" value="${fmtIn(a)}"></label><label>From end<input id="oB" type="text" value="${fmtIn(b)}"></label>
-    ${kind === 'door' ? `<label>Leaf<select id="oGl"><option value="" ${o.glass ? '' : 'selected'}>Solid</option><option value="1" ${o.glass ? 'selected' : ''}>Glass</option></select></label>` : ''}</div>
+    ${kind === 'door' ? `<label>Leaf<select id="oGl"><option value="" ${o.glass ? '' : 'selected'}>Solid</option><option value="1" ${o.glass ? 'selected' : ''}>Glass</option></select></label><label>Paint<select id="oPt"><option value="">As drawn</option>${PAINTS.map(([t, c]) => `<option value="${c}" ${c === o.look?.color ? 'selected' : ''}>${t}</option>`).join('')}${o.look?.color && !PAINTS.some(([, c]) => c === o.look.color) ? `<option value="${esc(o.look.color)}" selected>${esc(paintName(o.look.color))}</option>` : ''}</select></label>` : ''}</div>
     <p class="muted">Measured to the face of the wall or opening each side.</p>
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D: the next free spot on this wall')}${kind === 'door' ? btn('xMir', 'Mirror', 'M: hinge to the other jamb') : ''}${btn('xLock', o.lock ? 'Unlock' : 'Lock', 'L')}${kind === 'door' ? btn('oHide', 'Hide', 'H') : ''}</div>`;
 }
@@ -2279,6 +2280,7 @@ function wireOpenExtra(id, kind) {
   num2($('oA'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[0] : 0) + i / CELL_IN); });
   num2($('oB'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[1] : end) - o.width - i / CELL_IN); });
   if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });
+  if ($('oPt')) $('oPt').onchange = (e) => commit({ t: 'setDoor', id, set: { look: e.target.value ? { color: e.target.value } : undefined }, label: e.target.value ? `Painted a door ${paintName(e.target.value).toLowerCase()}` : 'Took the paint off a door' });
   if ($('oHide')) $('oHide').onclick = () => toggleFlag('hide');
   wireCommon();
 }

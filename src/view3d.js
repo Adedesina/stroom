@@ -14,6 +14,7 @@ const LINES = `
             else if (uWay < 2.5) { float q = al / uStep, a = fwidth(q), f = abs(fract(q) - 0.5); joint = (1.0 - smoothstep(0.04, 0.04 + a * 1.4, f)) * 0.3 * (1.0 - smoothstep(0.2, 0.6, a)); }
             else { float a = fwidth(up), f = fract(up), q = al / 0.6667 + 0.5 * mod(floor(up), 2.0), b = fwidth(q), e = fract(q); joint = max((1.0 - smoothstep(0.08, 0.08 + a * 1.2, f)), (1.0 - smoothstep(0.03, 0.03 + b * 1.2, e))) * -0.22 * (1.0 - smoothstep(0.25, 0.8, a)); } }`;
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
+import { doorPieces } from './doors.js';
 import { furnArt } from './render.js';
 import { liftPiece } from './lift3d.js';
 import { builtSoon, edgesOf } from './built.js';
@@ -152,6 +153,16 @@ function fatLines(segs, mat) {
   g.instanceCount = n;
   const m = new THREE.Mesh(g, mat); m.frustumCulled = false; return m;
 }
+// upright pieces { ring in cells, z0, z1 in inches, bare?, lines? } at a floor y feet up, one geometry for each kind that `of` tells apart, and the lines on them
+function merged(list, y, of) {
+  const by = new Map(), segs = []; for (const q of list) {
+    const sh = new THREE.Shape(q.ring.map(([a, b]) => new THREE.Vector2(a * FT, -b * FT))), g = new THREE.ExtrudeGeometry(sh, { depth: (q.z1 - q.z0) / 12, bevelEnabled: false, curveSegments: 1 }); g.rotateX(-Math.PI / 2); g.translate(0, y + q.z0 / 12, 0);
+    const k = of(q), to = by.get(k) || by.set(k, []).get(k), p = g.attributes.position.array; for (let i = 0; i < p.length; i++) to.push(p[i]);
+    if (!q.bare) { const e = new THREE.EdgesGeometry(g, 20), a = e.attributes.position.array; for (let i = 0; i < a.length; i++) segs.push(a[i]); e.dispose(); } g.dispose();
+    for (const [a, b] of q.lines || []) segs.push(a[0] * FT, y + a[2] / 12, a[1] * FT, b[0] * FT, y + b[2] / 12, b[1] * FT);
+  }
+  return { segs, by: [...by].map(([k, pos]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return [k, g]; }) };
+}
 const boxSegs = (x, z, w, d, y0, y1) => {
   const X = [x, x + w], Z = [z, z + d], out = [];
   for (const y of [y0, y1]) { out.push(X[0], y, Z[0], X[1], y, Z[0], X[1], y, Z[0], X[1], y, Z[1], X[1], y, Z[1], X[0], y, Z[1], X[0], y, Z[1], X[0], y, Z[0]); }
@@ -188,7 +199,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   scene.add(gFloor, gFurn, gWall, gGuide, gSite);
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
   let S = style || loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
-  let site = {}, kept = null, last = null, running = false, framed = false, eyeY = 0, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 };
+  let site = {}, kept = null, last = null, running = false, framed = false, eyeY = 0, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 }, near = null; const eyeV = new THREE.Vector3();
   let ex = 0, exV = 0, exTarget = 0;
   const lineMats = [], hatchU = { value: 0 }, spU = { value: 4.2 };
   const labMixHex = (a, b, t) => labMix(a, b, t);
@@ -237,7 +248,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     let topFt = 0;
     const L = L0; applyQuality();
     // the surroundings are only built again when they or the style change
-    const sameSite = site.m && site.G === G && site.L === L; for (const g of [gFloor, gFurn, gWall]) clear(g); if (!sameSite) clear(gSite); lineMats.length = 0; const ox = A.ox || 0, oy = A.oy || 0;
+    const sameSite = site.m && site.G === G && site.L === L; for (const g of [gFloor, gFurn, gWall]) clear(g); if (!sameSite) { if (near) clear(near.group); clear(gSite); near = null; } lineMats.length = 0; const ox = A.ox || 0, oy = A.oy || 0;
     const W = A.W, H = A.H;
     renderer.setClearColor(L.bg); ground.material.color.setHex(L.dark ? 0x050a20 : 0x1a1a18); ground.material.opacity = L.shade * 0.75;
     key.castShadow = L.F.shadows; ground.visible = L.F.shadows; if (key.shadow.mapSize.x !== L.F.shadowRes) { key.shadow.mapSize.set(L.F.shadowRes, L.F.shadowRes); key.shadow.map?.dispose(); key.shadow.map = null; }
@@ -274,11 +285,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const wallM = toned(L.surfLit, L.surfShade), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
     // the lifted pieces (lift3d.js): cushions and crowns are soft and see-through, the bold stroke is ink
     const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }), paint: toned(labMixHex(L.furnLight, L.paper, 0.62), labMixHex(L.furnLight, L.furnDark, 0.35)), pane: toned(L.furnDark, L.furnDark), tyre: toned(labMixHex(L.furnDark, L.deep, 0.6), labMixHex(L.furnDark, L.deep, 0.85)) };
-    const mullM = mk(L.lines.crease);
+    const mullM = mk(L.lines.crease), doorM = toned(labMixHex(L.surfLit, 0xffffff, 0.4), labMixHex(L.surfShade, L.furnDark, 0.1));
     // paint (finish.js): the colour a person chose, in the light and the ink of the drawing style
     const paints = new Map(), paint = (c, lines = null) => { const k = `${c}|${lines ? `${lines.way},${lines.step}` : ''}`; if (!paints.has(k)) { const h = parseInt(c.slice(1), 16); paints.set(k, toned(labMixHex(h, 0xffffff, 0.12), labMixHex(h, L.deep, 0.42), {}, lines)); } return paints.get(k); };
     const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
-    const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [];
+    const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [], doorSegs = [];
     const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
     // floors (flat, pale: the walls and furniture carry the colour); the level being edited shows its rooms, the others stand on their slabs
     const floorPos = new Map();      // one mesh per floor material, not one per strip: a big hall is thousands of strips
@@ -325,10 +336,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       }
       if (one) { for (const pr of prisms) if (pr.part === 'mull' && pr.edges) for (const [a, b] of pr.edges) wallCls.opening.push(a[0] * FT, a[2] + y, a[1] * FT, b[0] * FT, b[2] + y, b[1] * FT); }
       else for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
+      // the doors (doors.js): shut in their frames; open, as on the plan, where the walls are cut. All the pieces of one colour are one mesh
+      const lit = active ? [...LA.geo.walls.values()].flatMap((g) => g.openings).filter((o) => isSel(o.id)).map((o) => o.id) : [], D = keepMade(LA.geo, `doors${y},${!!cutHere},${clearIn},${lit}`, () => merged(doorPieces(LA.geo, { open: !!cutHere, cut: !!cutHere, clearIn }), y, (q) => `${q.m}|${q.color || ''}|${lit.includes(q.id) ? 1 : ''}`));
+      for (const [k, g] of D.by) { const [m, color, on] = k.split('|'), mesh = new THREE.Mesh(g, m === 'glass' ? glassM : m === 'metal' ? liftM.bold : on ? selM : color ? paint(color) : doorM); mesh.castShadow = m !== 'glass'; mesh.receiveShadow = true; mesh.userData.door = m; gWall.add(mesh); }
+      for (let i = 0; i < D.segs.length; i++) doorSegs.push(D.segs[i]);
       // closets and cabinets drawn as one run: all the pieces of one colour are one mesh
       for (const p of LA.cases || []) {
-        if (p.c.hide || p.Q.say) continue; const sel = one && active3dSel(p.id), look = p.c.look || {}, o = keepMade(p, `case${y}`, () => { const by = {}, segs = []; for (const q of caseParts(p.c, p.Q)) { const sh = new THREE.Shape(q.ring.map(([a, b]) => new THREE.Vector2(a * FT, -b * FT))), g = new THREE.ExtrudeGeometry(sh, { depth: (q.z1 - q.z0) / 12, bevelEnabled: false, curveSegments: 1 }); g.rotateX(-Math.PI / 2); g.translate(0, y + q.z0 / 12, 0); (by[q.m] ||= []).push(...g.attributes.position.array); if (!q.bare) { const e = new THREE.EdgesGeometry(g, 20).attributes.position.array; for (let i = 0; i < e.length; i++) segs.push(e[i]); } g.dispose(); } return { segs, by: Object.entries(by).map(([m, pos]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return { m, g }; }) }; });
-        for (const { m, g } of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, sel && m !== 'metal' && m !== 'dark' ? selM : tint ? toned(tint, labMixHex(tint, '#000000', 0.25)) : { body: furnM, front: liftM.paint, top: liftM.soft, metal: liftM.bold, dark: liftM.bold, cloth: liftM.soft }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
+        if (p.c.hide || p.Q.say) continue; const sel = one && active3dSel(p.id), look = p.c.look || {}, o = keepMade(p, `case${y}`, () => merged(caseParts(p.c, p.Q), y, (q) => q.m));
+        for (const [m, g] of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, sel && m !== 'metal' && m !== 'dark' ? selM : tint ? toned(tint, labMixHex(tint, '#000000', 0.25)) : { body: furnM, front: liftM.paint, top: liftM.soft, metal: liftM.bold, dark: liftM.bold, cloth: liftM.soft }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
       }
       for (const p of LA.furn) {
         if (p.f.hide) continue;
@@ -417,6 +432,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     for (const { y, cutHere, K } of turned) for (const [G, cls, way] of [[K.top, cutHere ? 'section' : 'silhouette', 'edge'], [K.foot, 'silhouette', 'edge'], [K.other, 'crease', 'edge'], [K.curve, 'crease', 'curve']]) {
       if (!G.p.length) continue; const wl = fatLines(y ? G.p.map((x, i) => (i % 3 === 1 ? x + y : x)) : G.p, lineMat(L.lines[cls], cls, way)); for (const n of ['nA', 'nB']) wl.geometry.setAttribute(n, new THREE.InstancedBufferAttribute(G[n], 3)); gWall.add(wl); }
     const fl = fatLines(furnSegs, LM.furniture); if (fl) gFurn.add(fl);
+    const doorL = fatLines(doorSegs, LM.furniture); if (doorL) gWall.add(doorL);
     if (!framed) {
       let cx0 = ox + W / 2, cz0 = oy + H / 2, w0 = W, h0 = H; const Lt = !A.rooms.length && G?.lot?.P;      // nothing built yet: the whole lot is what there is to look at
       if (Lt) { const X = Lt.map((q) => q[0]), Y = Lt.map((q) => q[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y); cx0 = (a + b) / 2; cz0 = (c + d) / 2; w0 = b - a; h0 = d - c; }
@@ -480,21 +496,31 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     lines(G.edges.map((e) => e.P), false, tone(0.28), -0.02);
     lines(G.buildings.filter((b) => b.way).map((b) => b.P), true, tone(0.3), 0.01);      // in the design's own place: an outline on the ground, no volume
     if (G.lot) lines([G.lot.P], true, L.deep, 0.02);
-    // the neighbours in three meshes (known height, assumed height, on the lot), however many there are
-    const solid = new Map(), edge = new Map(), into = (M, k, geom) => { if (!M.has(k)) M.set(k, []); const a = M.get(k), g = geom.index ? geom.toNonIndexed() : geom, p = g.attributes.position.array; for (let i = 0; i < p.length; i++) a.push(p[i]); if (g !== geom) g.dispose(); };
+    // the neighbours in a few meshes (known height, assumed height, on the lot, in front of the building), however many there are
+    const flatOf = (geom) => { const g = geom.index ? geom.toNonIndexed() : geom, p = Array.from(g.attributes.position.array); if (g !== geom) g.dispose(); return p; }, list = [];
     for (const b of G.buildings) {
-      if (b.way) continue;
-      for (const geom of prismGeometry({ rings: [b.P], y0: 0, y1: b.height_m * M_FT })) {
-        into(solid, b.onLot ? exM : b.height.basis === 'assumed' ? bGuessM : bM, geom);
-        const eg = new THREE.EdgesGeometry(geom, 25); into(edge, b.onLot ? 0.2 : 0.34, eg); eg.dispose(); geom.dispose();
-      }
+      if (b.way) continue; const q = { P: b.P.map(([x, y]) => [x * FT, y * FT]), h: b.height_m * M_FT, on: b.onLot, m: b.onLot ? exM : b.height.basis === 'assumed' ? bGuessM : bM, solid: [], edge: [] };
+      for (const geom of prismGeometry({ rings: [b.P], y0: 0, y1: q.h })) { const eg = new THREE.EdgesGeometry(geom, 25); q.solid.push(...flatOf(geom)); q.edge.push(...flatOf(eg)); eg.dispose(); geom.dispose(); }
+      list.push(q);
     }
-    for (const [m, pos] of solid) group.add(new THREE.Mesh(soup(pos), m));
-    for (const [t, pos] of edge) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: tone(t) }))); }
+    near = { list, group: new THREE.Group(), line: (t) => new THREE.LineBasicMaterial({ color: tone(t) }), key: '' }; group.add(near.group);
   }
 
+  // A neighbour that stands between the eye and the building would hide it, so it is drawn as an outline there. Which ones do changes as the view turns. In a parallel
+  // view the line of sight climbs by tan(tilt) a foot, so one of height h only hides what is less than h / tan(tilt) behind it, and what is level with it from side to side.
+  function sortNear() {
+    if (!near?.list.length) return; camera.getWorldDirection(eyeV); const flat = Math.hypot(eyeV.x, eyeV.z), up = -eyeV.y, step = Math.PI / 60, az = Math.round(Math.atan2(-eyeV.z, -eyeV.x) / step) * step, B = bounds, key = `${az.toFixed(3)}|${Math.round(Math.atan2(up, flat) / step)}|${B.x0},${B.x1},${B.z0},${B.z1}`; if (key === near.key) return; near.key = key;
+    const e = [Math.cos(az), Math.sin(az)], far = (h) => (up < 0.02 ? Infinity : (h * flat) / up), span = (P) => { const a = P.map(([x, z]) => x * e[0] + z * e[1]), s = P.map(([x, z]) => x * e[1] - z * e[0]); return [Math.min(...a), Math.max(...a), Math.min(...s), Math.max(...s)]; };
+    const D = span([[B.x0, B.z0], [B.x1, B.z0], [B.x1, B.z1], [B.x0, B.z1]]), hides = (q) => { const S = span(q.P); return !q.on && S[1] > D[0] + 1 && S[0] - D[1] < far(q.h) && S[3] > D[2] + 1 && S[2] < D[3] - 1; };
+    for (const c of [...near.group.children]) { c.geometry.dispose(); near.group.remove(c); }
+    const solid = new Map(), edge = new Map(), into = (M, k, L) => { if (!M.has(k)) M.set(k, []); const a = M.get(k); for (const x of L) a.push(x); };
+    near.hidden = 0; for (const q of near.list) { const f = hides(q); if (f) near.hidden++; else into(solid, q.m, q.solid); into(edge, f || q.on ? 0.2 : 0.34, q.edge); }
+    for (const [m, pos] of solid) near.group.add(new THREE.Mesh(soup(pos), m));
+    for (const [t, pos] of edge) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); near.group.add(new THREE.LineSegments(g, near.line(t))); }
+  }
   const proj = new THREE.Vector3();
   function layout() {
+    sortNear();
     gFloor.position.y = 0; gFurn.position.y = ex * GAP; gWall.position.y = ex * 2 * GAP;
     const t = controls.target, ny = eyeY + ex * GAP;  // keep the stack centred and the view angle unchanged while it opens
     if (Math.abs(t.y - ny) > 1e-4) { const dy = ny - t.y; t.y += dy; camera.position.y += dy; }
@@ -554,6 +580,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     eye: () => ({ az: (controls.getAzimuthalAngle() * 180) / Math.PI, tilt: 90 - (controls.getPolarAngle() * 180) / Math.PI }),      // which way the eye looks from, and how far down
     setIso(on) { iso = !!on; if (kept) return; lockIso(iso); if (iso) { const v = camera.position.clone().sub(controls.target), d = v.length(), a = controls.getAzimuthalAngle(); camera.position.set(controls.target.x + d * Math.sin(ISO) * Math.sin(a), controls.target.y + d * Math.cos(ISO), controls.target.z + d * Math.sin(ISO) * Math.cos(a)); controls.enableDamping = false; aim = corner(a); aimTo = performance.now() + 300; } bump(); },
     // a presentable PNG at 3x, with a small title line; the viewport is restored afterwards
+    near: () => near && { outlined: near.hidden, of: near.list.length },
     exportPNG(title = 'Stroom · test shell') {
       const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio(), wasMoving = moving; moving = false; api.noAdapt = true;
       renderer.setPixelRatio(3); renderer.setSize(w, h, false); hatchU.value = L0.F.hatch; spU.value = 4.2 * 3; setWidths();

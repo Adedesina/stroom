@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · real doors in 3D, and neighbours you can trust
+- Doors are doors in 3D now, not holes in the wall: a frame, a leaf with its panels, and a handle on the side away from the hinge. A wide door is a pair, a glass door has glass in a rim, a lift has two sliding panels. They stand shut; where the walls are cut open at 4 ft they stand open, the way the plan draws them. Elevations and sections show them too.
+- A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint.
+- Around a real site, some mapped roof heights cannot be right: a two-storey house 88 ft high, perhaps because a tree over it was measured. Such a height is no longer drawn. The house is drawn as high as the ones like it nearby, marked as assumed, and pointing at it shows what the map says. This looks at houses, garages and other small buildings only; the site's own data is not changed.
+- In 3D, a neighbour that stands between you and your building is drawn as an outline, so it no longer hides it. Which ones changes as you turn the view.
+
 ## Not released yet · closets and cabinets you draw
 - Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press J), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
 - It is one object. The rail, the shelf and the worktop run round a corner without a break, and the doors are shared out again whenever it changes. Drag either end along the wall and it carries on round the next corner, or type the length of a side.

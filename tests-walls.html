@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Stroom wall junction tests</title>
 <style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}
 #sheet canvas{display:block;margin:12px 0;max-width:100%}</style></head>
-<body><h1 style="font:600 18px sans-serif">Wall and opening acceptance tests (W01–W24)</h1><div id="sum"></div><div id="out"></div><div id="sheet"></div>
+<body><h1 style="font:600 18px sans-serif">Wall and opening acceptance tests (W01–W26)</h1><div id="sum"></div><div id="out"></div><div id="sheet"></div>
 <script type="module">
 // Every test builds a state from ops, solves it with the real engine (walls.js through analyze), and checks the
 // evaluated geometry with exact numbers: no overlap between walls, the junction outline, where trimmed ends land,
@@ -12,6 +12,8 @@ import { analyze } from './src/analyze.js';
 import { draw } from './src/render.js';
 import { intersect, union, ringArea, arcInfo, centerline, closest, tidyRing, boxOf } from './src/walls.js';
 import { wallPrisms, prismGeometry, wallEdges } from './src/view3d.js';
+import { doorPieces } from './src/doors.js';
+import { partsOf as levelParts, project } from './src/built.js';
 import * as THREE from './vendor/three.module.js';
 import * as hist from './src/history.js';
 import { frame, placeOn, JAMB, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit } from './src/openings.js';
@@ -416,6 +418,24 @@ sec('W25', 'a rug under a door');
 { // the same piece on the floor in the way of a door: a rug (nothing high) lets it open, a box does not
   const at = (h) => { const s = baseState(OPEN_SITE); [W('n', 0, 0, 30, 0), W('e', 30, 0, 30, 30), W('s', 30, 30, 0, 30), W('w', 0, 30, 0, 0), { t: 'addDoor', id: 'd', wall: 's', s: 12, width: 6 }].forEach((o) => applyOp(s, o)); const g = analyze(s).doors[0], P = g.swingPoly, x = Math.round(P.reduce((a, q) => a + q[0], 0) / P.length) - 2, y = Math.round(P.reduce((a, q) => a + q[1], 0) / P.length) - 2; applyOp(s, { t: 'addFurn', id: 'b', type: 'block', x, y, rot: 0, w: 30, d: 30, h }); return analyze(s).checks.filter((c) => c.rule === 'doorSwing' && c.furn === 'b').length; };
   ok('a rug under it: nothing to say', at(0) === 0, `${at(0)}`); ok('a box 30 in high in the same place: red', at(30) === 1, `${at(30)}`); }
+
+sec('W26', 'doors are there in 3D: a frame, a leaf and a handle');
+{ // 15 by 15 ft, walls 6 in thick; the door is 6 cells (36 in) wide in the south wall, whose middle is y = 30: it stands from x = 12 to 18, the wall from y = 29.5 to 30.5
+  const go = (d = {}, more = [], opt = {}) => { const s = baseState(OPEN_SITE); [W('n', 0, 0, 30, 0, { thick: 6 }), W('e', 30, 0, 30, 30, { thick: 6 }), W('s', 30, 30, 0, 30, { thick: 6 }), W('w', 0, 30, 0, 0, { thick: 6 }), { t: 'addDoor', id: 'd', wall: 's', s: 12, width: 6, ...d }, ...more].forEach((o) => applyOp(s, structuredClone(o))); const A = analyze(s); return { s, A, g: A.doors[0], P: doorPieces(A.geo, opt) }; };
+  const box = (L) => { const q = L.flatMap((p) => p.ring); return { x0: Math.min(...q.map((p) => p[0])), x1: Math.max(...q.map((p) => p[0])), y0: Math.min(...q.map((p) => p[1])), y1: Math.max(...q.map((p) => p[1])), z0: Math.min(...L.map((p) => p.z0)), z1: Math.max(...L.map((p) => p.z1)) }; }, of = (P, m) => P.filter((p) => p.m === m);
+  const a = go(), f = box(of(a.P, 'frame')), l = box(of(a.P, 'leaf')), into = Math.sign(a.g.tip[1] - 30);
+  ok('the frame fills the hole: 36 in wide, 6 in deep, 80 in high', near(f.x0, 12) && near(f.x1, 18) && near(f.y0, 29.5) && near(f.y1, 30.5) && f.z0 === 0 && f.z1 === 80, JSON.stringify(f));
+  ok('shut, the leaf stands in it: 1 3/4 in thick, less than 1 in short of the frame', near((l.y1 - l.y0) * 6, 1.75) && (l.x1 - l.x0) * 6 > 33.5 && (l.x1 - l.x0) * 6 < 34.5 && l.z1 > 78, JSON.stringify(l));
+  ok('and on the side it opens to', into > 0 ? l.y0 > 30 && l.y1 < 30.5 : l.y1 < 30 && l.y0 > 29.5); ok('nothing of it stands in the wall', Math.abs(intersect(of(a.P, 'leaf').concat(of(a.P, 'frame')).map((p) => p.ring), a.A.geo.plan).reduce((t, r) => t + ringArea(r), 0)) < 1e-4);
+  const hx = (q) => { const b = box(of(q.P, 'metal')); return (b.x0 + b.x1) / 2; }, h = box(of(a.P, 'metal')); ok('its handle is at the jamb across from the hinge, 3 ft up', Math.abs(hx(a) - a.g.otherP[0]) < 1 && near((h.z0 + h.z1) / 2, 36)); const b = go({ hinge: 1 }); ok('hinged at the other jamb, the handle changes sides', Math.abs(hx(b) - hx(a)) > 3 && Math.abs(hx(b) - b.g.otherP[0]) < 1);
+  const b2 = box(of(go({ swing: -1 }).P, 'leaf')); ok('opening the other way it stands at the other face', Math.sign(b2.y0 - 30) !== Math.sign(l.y0 - 30));
+  const c = go({}, [], { open: true, cut: true }), o = box(of(c.P, 'leaf')), t = c.g.tip; ok('cut open at 4 ft it stands open where the plan draws it, and ends at the cut', o.z1 === 48 && Math.abs((into > 0 ? o.y1 : o.y0) - t[1]) < 0.35 && Math.min(Math.abs(o.x0 - t[0]), Math.abs(o.x1 - t[0])) < 0.2 && (o.x1 - o.x0) * 6 < 1.76, JSON.stringify([o, t]));
+  const d = go({ width: 10, s: 10 }), dl = of(d.P, 'leaf'); ok('5 ft wide it is a pair: two leaves that meet and do not overlap', dl.length === 2 && dl.every((p) => { const q = box([p]); return (q.x1 - q.x0) * 6 > 28 && (q.x1 - q.x0) * 6 < 30; }) && !intersect([dl[0].ring], [dl[1].ring]).length);
+  const gl = go({ glass: true }).P; ok('a glass door has glass in a rim', of(gl, 'glass').length === 1 && of(gl, 'leaf').length === 4 && !of(a.P, 'glass').length);
+  ok('painted: the leaf only', go({}, [{ t: 'setDoor', id: 'd', set: { look: { color: '#8f4336' } } }]).P.every((p) => (p.color === '#8f4336') === (p.m === 'leaf'))); ok('hidden: nothing', go({}, [{ t: 'setFlags', ids: ['d'], set: { hide: true } }]).P.length === 0);
+  ok('in a wall 5 ft high it is no higher than the wall', box(go({}, [{ t: 'editWall', id: 's', set: { height: 60 } }]).P).z1 === 60);
+  const v = go({}, [{ t: 'delDoor', id: 'd' }, W('arc', 5, 10, 25, 10, { bulge: 4, thick: 6 }), { t: 'addDoor', id: 'k', wall: 'arc', s: 8, width: 6 }]); { const L = of(v.P, 'leaf'), F = box(of(v.P, 'frame')), g = v.A.doors[0], m = L.length ? L[0].ring.reduce((q, p) => [q[0] + p[0] / 4, q[1] + p[1] / 4], [0, 0]) : [99, 99]; ok('in a curved wall it stands straight from jamb to jamb', L.length === 1 && Math.hypot(m[0] - (g.hingeP[0] + g.otherP[0]) / 2, m[1] - (g.hingeP[1] + g.otherP[1]) / 2) < 0.6, JSON.stringify(m)); void F; }
+  const E = project(levelParts(a.A, { clearIn: 96 }).filter((p) => p.mat === 'frame'), { o: [0, 600, 0], r: [1, 0, 0], u: [0, 0, 1], d: [0, -1, 0] }, { cut: false }), ex = E.lines.flatMap((q) => [q.a[0], q.b[0]]), ez = E.lines.flatMap((q) => [q.a[1], q.b[1]]); ok('an elevation shows it, 36 in wide and 80 in high', E.lines.length > 4 && near(Math.max(...ex) - Math.min(...ex), 36, 0.05) && near(Math.max(...ez), 80, 0.05), `${E.lines.length} lines`); }
 
 const ids = Object.keys(results);
 document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass: ${ids.map((k) => `${k} ${results[k] ? '✓' : '✗'}`).join(' · ')}</p>`;

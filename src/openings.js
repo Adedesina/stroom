@@ -358,7 +358,7 @@ export function openingGeom(s, o, kind) {
   const ax = !isCurved(w) && (w.x1 === w.x2 || w.y1 === w.y2);
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
   if (o.off) for (const p of [A, B]) { const n = F.at(p === A ? s0 : s1).n; p[0] += n[0] * o.off; p[1] += n[1] * o.off; }      // a door that stands with its glass, off the wall's middle
-  if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
+  if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; if (o.glass) g.glazed = true; if (o.look) g.look = o.look; if (o.hide) g.bare = true; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
     if (o.width * CELL_IN <= LEAF_MAX) doorShape(g, A, B, side);
     else {      // a pair: one leaf hung on each jamb, meeting in the middle
       const M = mul(add(A, B), 0.5); g.hinge = 0; doorShape(g, A, M, side);
