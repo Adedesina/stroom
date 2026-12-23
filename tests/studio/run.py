@@ -1792,7 +1792,7 @@ def t(a):
 
 @test('SR77', 'With a landing in it a free line is still one line: a dot past the landing bends it, the landing stays, and all of it can be built')
 def t(a):
-    free(a); a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(300); v0 = a.ev(STAIR); D = dots(a, 'pt'); o = {'dots on both sides': len(D) >= 3}; d = D[-2]['p'] if len(D) > 3 else D[1]['p']; grab(a, d, (d[0] + 1.5, d[1])); v = a.ev(STAIR); o['bent'] = len(v['land']) == 1 and v['climbs'] == v0['climbs'] and max(math.dist(v[k], v0[k]) for k in ('foot', 'top')) < .02 and v['T'] != v0['T'] or v; o['sound'] = sound(a) == [] or sound(a); a.shot('SR77')
+    free(a); a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(300); v0 = a.ev(STAIR); D = dots(a, 'pt'); o = {'dots on both sides': len(D) >= 3, 'no more dots than one can pull': len(D) <= 8}; d = D[-2]['p'] if len(D) > 3 else D[1]['p']; grab(a, d, (d[0] + 1.5, d[1])); v = a.ev(STAIR); o['bent'] = len(v['land']) == 1 and v['climbs'] == v0['climbs'] and max(math.dist(v[k], v0[k]) for k in ('foot', 'top')) < .02 and v['T'] != v0['T'] or v; o['sound'] = sound(a) == [] or sound(a); a.shot('SR77')
     return yes(o)
 
 @test('SR78', 'A landing in a straight stair and in a stair drawn run by run: the treads keep their depth and the top moves on. A locked stair says why not')

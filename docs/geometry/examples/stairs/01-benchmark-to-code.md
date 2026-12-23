@@ -9,13 +9,13 @@ Done by `tests/bench/stairs_to_code.py` in the visible app: open the file, Check
 | | Before | After |
 | --- | --- | --- |
 | Risers | 25 of 7.68 in | 28 of 6.86 in |
-| Treads on the line walked | 13 in | 11.09 in |
-| Landing | none | 36 in deep, half way up |
+| Treads on the line walked | 13 in | 11.1 in |
+| Landing | none | 36 in deep, in the middle: after 14 risers |
 | Highest climb without a landing | 192 in | 96 in |
 | Handrails | none | one along each side wall, on brackets |
 | What the code checks say | four things | nothing |
 
-The foot and the top stay where they were. To make room for the landing the line bends a little more: it lies at most 15 in beside the one drawn, and it turns more tightly on the landing than on the steps, which can be seen in the inner wall.
+The foot and the top stay where they were. To make room for the landing the line bends a little more: it lies at most 14½ in beside the one drawn, and it turns more tightly on the landing (27 degrees) than on the steps, which can be seen in the inner wall. The floor in front was drawn along the old line of the walls, so a narrow gap shows beside them.
 
 - The app's own check: no part runs through another, nothing red.
 - Saved and opened again: the same.
