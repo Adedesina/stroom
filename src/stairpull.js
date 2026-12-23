@@ -166,6 +166,8 @@ export class StairPull {
   }
   // only what is other than it was: a pull that changes nothing is none
   kept(st, set) { const s = set && changed(st, { ...st, ...set }); return s && Object.keys(s).length ? s : set && { runs: st.runs }; }
+  // a landing in a free line set by typing, how deep it is or after how many risers it comes: the line keeps its two ends
+  cut(id, k, to, label) { const S = this.S, st = S.state.stairs?.[id], pl = S.planFor(st), set = cutSet(st, pl, k, to), op = set && { t: 'setStair', id, set: this.kept(st, set), label }, no = op ? this.refuse(op) : 'The stair leaves no room for the landing there'; no ? S.toast(no) : S.commit(op); }
   // a landing asked for: in the middle of the longest climb
   land(id = this.id) { const S = this.S, st = S.state.stairs?.[id]; if (!st) return; if (st.lock) return S.toast('Locked. Press L to unlock it.'); const set = withLanding(st, S.rise(), S.over()), op = set && { t: 'setStair', id, set, label: 'Put a landing in a stair' }, no = op ? this.refuse(op) : 'There is no room for a landing: a climb needs four risers or more'; if (no) return S.toast(no); S.commit(op); S.toast('Pull the square on the landing to move it. Double-click takes it out'); this.tell(); }
   widened(d, v, both) {

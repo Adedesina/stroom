@@ -47,7 +47,7 @@ export class Card {
     const out = [], last = q.runs.length - 1, put = (runs, label) => S.commit({ t: 'setStair', id, set: { runs }, label });
     pl.frames.forEach((f, k) => {
       out.push(F(`Run ${k + 1} risers`, String(f.n), (t) => {
-        const n = Math.round(+t); if (!(n >= 2)) return S.toast('Type a whole number of risers, 2 or more'); const runs = q.runs.map((r, j) => ({ ...r, n: pl.flights[j] }));
+        const n = Math.round(+t); if (!(n >= 2)) return S.toast('Type a whole number of risers, 2 or more'); { const on = [k, k - 1].find((j) => q.runs[j]?.line && pl.landings.some((x) => x.run === j && x.flow)); if (on != null) return S.pull.cut(id, on, { i: on === k ? n : pl.flights[on] + f.n - n }, `Run ${k + 1} of a stair with ${n} risers`); } const runs = q.runs.map((r, j) => ({ ...r, n: pl.flights[j] }));
         if (k === last && last > 0) runs[k - 1].n = Math.max(2, runs[k - 1].n - (n - f.n)); runs[k].n = n;
         if (runs.slice(0, -1).reduce((a, r) => a + r.n, 0) + 2 > pl.n && k !== last) return S.toast(`That leaves the last run fewer than 2 of the ${pl.n} risers`);
         put(runs, `Run ${k + 1} of a stair: ${n} risers`);
@@ -62,7 +62,7 @@ export class Card {
       const l = pl.landings.find((x) => x.run === k); if (!l) return;
       out.push(len(`Landing ${k + 1} depth`, Math.round(l.depth * 8) / 8, (i) => {
         if (!(i >= 12 && i <= 600)) return S.toast('Type a depth from 1 ft to 50 ft'); const least = l.turn ? (f.half ? f.half.l(1) + f.half.r(1) : q.width / 6) * 6 : 0; if (i < least - 0.01) return S.toast(`A landing that turns is as deep as the stair is wide at least: ${fmtIn(Math.round(least * 8) / 8)}`);
-        put(landingRuns(q, pl, k, i), `Landing ${k + 1} of a stair ${Math.round(i)} in deep`);
+        if (l.flow && q.runs[k].line) return S.pull.cut(id, k, { D: i / 6 }, `Landing ${k + 1} of a stair ${Math.round(i)} in deep`); put(landingRuns(q, pl, k, i), `Landing ${k + 1} of a stair ${Math.round(i)} in deep`);
       }));
     });
     if (!q.build && q.rail && (q.rail.l || q.rail.r)) out.push(len('Railing height', q.rail.h ?? 36, (i) => { if (!(i >= 24 && i <= 72)) return S.toast('Type a railing height from 2 ft to 6 ft'); S.commit({ t: 'setStair', id, set: { rail: { ...q.rail, h: Math.round(i * 4) / 4 } }, label: `Railing ${Math.round(i)} in high` }); }));

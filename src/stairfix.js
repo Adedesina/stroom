@@ -2,7 +2,7 @@
 // Pure: a stair goes in, the `set` of a setStair comes out. The foot and the top stay where they are wherever the treads that leaves are deep enough; else the foot stays and the rest moves on.
 import { RULES } from './rules.js';
 import { stairPlan, runEnd, movedRuns, made, asRuns } from './stairs.js';
-import { curveOf, widthsOf } from './stairline.js';
+import { curveOf, widthsOf, runPoint, wayAt } from './stairline.js';
 import { onArc } from './stairflow.js';
 import { placed, stored, treadSet, widthSet } from './stairpull.js';
 import { HAND, POSTS, WALL } from './stairkinds.js';
@@ -19,11 +19,13 @@ function piece(C, own, a, b) {
 }
 const whereOn = (C, P) => P.map((p) => { let b = 0, m = Infinity; for (let i = 0; i <= 480; i++) { const s = (C.L * i) / 480, d = len(sub(C.at(s).p, p)); if (d < m) { m = d; b = s; } } return b; });
 // a line C with another length and the same two ends, the same ways there. Between a and b (a landing: nobody climbs there) it may turn as tightly as it takes; before and after it keeps its own bends,
-// eased a little where they are strongest. { L, at } or null where no such line is near. Three numbers are looked for: how much to ease each side, and the bend between a and b
-function eased(C, L, a, b) {
-  const N = Math.max(60, Math.ceil(L * 4)), h = L / N, z = C.L / L, K0 = Array.from({ length: N }, (_, i) => C.at((i + 0.5) * h * z).k * z), mean = K0.reduce((x, k) => x + Math.abs(k), 0) / N, W = K0.map((k) => (Math.abs(k) + 0.2 * mean + 1e-4) / (mean + 1e-4)), zone = Array.from({ length: N }, (_, i) => { const s = (i + 0.5) * h; return s < a ? 0 : s > b ? 1 : 2; });
-  const s0 = C.at(0), s1 = C.at(C.L), t0 = Math.atan2(s0.d[1], s0.d[0]), turn = K0.reduce((x, k) => x + k * h, 0), run = (V) => { let t = t0, p = [...s0.p]; const T = [{ p, t }]; for (let i = 0; i < N; i++) { const k = zone[i] === 2 ? V[2] : K0[i] + V[zone[i]] * W[i], m = t + (k * h) / 2; p = [p[0] + Math.cos(m) * h, p[1] + Math.sin(m) * h]; t += k * h; T.push({ p, t }); } return T; }, miss = (T) => { const e = T[N]; return [e.p[0] - s1.p[0], e.p[1] - s1.p[1], (e.t - t0 - turn) * 20]; };
-  let V = [0, 0, K0.filter((_, i) => zone[i] === 2).reduce((x, k, _, A) => x + k / A.length, 0)], T = run(V), M = miss(T); const size = (m) => Math.hypot(...m);
+// eased a little where they are strongest. { L, at } or null where no such line is near. Three numbers are looked for: how much to ease each side, and the bend between a and b.
+// old: where a landing was that is there no more: the bend it had taken goes with it. a null: no landing at all, that bend is spread over the whole line
+function eased(C, L, a, b, old = null) {
+  const N = Math.max(60, Math.ceil(L * 4)), h = L / N, z = C.L / L, K0 = Array.from({ length: N }, (_, i) => C.at((i + 0.5) * h * z).k * z), turn = K0.reduce((x, k) => x + k * h, 0); if (old) { const [i0, i1] = old.map((s) => clamp(Math.round(s / z / h), 0, N)), m = Math.max(2, Math.round(1.5 / h)), av = (x, y) => { const A = K0.slice(Math.max(0, x), Math.min(N, y)); return A.length > 1 ? A.reduce((p, q) => p + q, 0) / A.length : null; }, u = av(i0 - m, i0), v = av(i1, i1 + m); for (let i = i0; i < i1; i++) K0[i] = (u ?? v ?? 0) + ((v ?? u ?? 0) - (u ?? v ?? 0)) * (i + 0.5 - i0) / (i1 - i0); }
+  const mean = K0.reduce((x, k) => x + Math.abs(k), 0) / N, W = K0.map((k) => (Math.abs(k) + 0.2 * mean + 1e-4) / (mean + 1e-4)), zone = Array.from({ length: N }, (_, i) => { const s = (i + 0.5) * h; return s < a ? 0 : s > b ? 1 : 2; });
+  const s0 = C.at(0), s1 = C.at(C.L), t0 = Math.atan2(s0.d[1], s0.d[0]), run = (V) => { let t = t0, p = [...s0.p]; const T = [{ p, t }]; for (let i = 0; i < N; i++) { const x = (2 * i + 1) / N - 1, k = a == null ? K0[i] + V[0] + V[1] * x + V[2] * (x * x - 1 / 3) : zone[i] === 2 ? V[2] : K0[i] + V[zone[i]] * W[i], m = t + (k * h) / 2; p = [p[0] + Math.cos(m) * h, p[1] + Math.sin(m) * h]; t += k * h; T.push({ p, t }); } return T; }, miss = (T) => { const e = T[N]; return [e.p[0] - s1.p[0], e.p[1] - s1.p[1], (e.t - t0 - turn) * 20]; };
+  let V = [0, 0, a == null ? 0 : (turn - K0.reduce((x, k, i) => x + (zone[i] === 2 ? 0 : k * h), 0)) / Math.max(h, b - a)], T = run(V), M = miss(T); const size = (m) => Math.hypot(...m);
   for (let c = 0; c < 25 && size(M) > 1e-7; c++) {
     const J = [0, 1, 2].map((j) => { const Q = [...V]; Q[j] += 1e-6; return miss(run(Q)).map((x, i) => (x - M[i]) / 1e-6); }), A = [0, 1, 2].map((i) => [...[0, 1, 2].map((j) => J[j][i]), -M[i]]); for (let i = 0; i < 3; i++) { let q = i; for (let j = i + 1; j < 3; j++) if (Math.abs(A[j][i]) > Math.abs(A[q][i])) q = j; [A[i], A[q]] = [A[q], A[i]]; if (Math.abs(A[i][i]) < 1e-9) return null; for (let j = 0; j < 3; j++) if (j !== i) { const f = A[j][i] / A[i][i]; for (let k = i; k < 4; k++) A[j][k] -= f * A[i][k]; } }
     const d = [0, 1, 2].map((i) => A[i][3] / A[i][i]); let g = 1, Q, R, S; do { Q = V.map((v, i) => v + d[i] * g); R = run(Q); S = miss(R); g /= 2; } while (size(S) > size(M) && g > 1e-3); if (size(S) >= size(M)) break; V = Q; T = R; M = S;
@@ -78,8 +80,21 @@ export function relanded(st, pl, cuts) {
   }
   const W = placed({ ...st, runs: st.runs.map((q, j) => ({ ...q, n: pl.flights[j] ?? q.n })) }), out = []; for (let k = 0; k < W.length; k++) { const c = cuts[k]; if (!c.length) { out.push(W[k]); continue; } const n = pl.frames[k].n, C = curveOf(W[k].P), T = (C.L - c.reduce((a, q) => a + q.D, 0)) / (n - 1 - c.length); if (!(T > 0.1)) return null; const L = divided(st, W[k], st.runs[k], n, C, whereOn(C, W[k].P), T, c); if (!L) return null; out.push(...L); } return stored(st, out);
 }
+// the one landing of a line moved, made deeper or taken out: the line keeps its ends and its length, and the bend that a landing takes on the inside of a turn goes along with it. null: it is done the plain way
+function led(st, pl, u, k, m, to) {
+  const r = u.st.runs[m], f = u.pl.frames[m], g = pl.frames[k], l = pl.landings.find((x) => x.run === k); if (!r.line || !l?.flow || u.cuts[m].length !== 1 || u.cuts.some((c, x) => x !== m && c.length)) return null;
+  // the way as it is: the first run, the landing, the second run, each by its own curve
+  const h = pl.frames[k + 1], La = g.L, Lb = La + l.flow.L, L = Lb + h.L, at = (s) => (s <= La ? { p: runPoint(g, Math.max(0, s)), d: wayAt(g, Math.max(0, s)) } : s >= Lb ? { p: runPoint(h, Math.min(h.L, s - Lb)), d: wayAt(h, Math.min(h.L, s - Lb)) } : l.flow.at(s - La)), C0 = { L, at: (s) => { const [x, y] = s <= La ? [0, La] : s >= Lb ? [Lb, L] : [La, Lb], u = Math.max(x, s - 0.05), v = Math.min(y, s + 0.05); return { ...at(s), k: turnBy(at(u).d, at(v).d) / (v - u || 1) }; } };
+  const n = f.n, q = to && { ...u.cuts[m][0], ...to }; if (q && !(q.i >= 2 && n - q.i >= 2)) return null; const W = placed({ ...u.st, runs: u.st.runs.map((x, i) => ({ ...x, n: u.pl.flights[i] ?? x.n })) }), Z = placed({ ...st, runs: st.runs.map((x, i) => ({ ...x, n: pl.flights[i] ?? x.n })) }), own = whereOn({ L, at }, [...Z[k].P.slice(0, -1), ...Z[k + 1].P.slice(1)]), was = new Set(wrongs(st, pl.rise, pl.slab) || []); let first = null;
+  // as long as it is; and where the steps would come out too narrow on the inside of the bend, a little longer
+  for (const more of [0, 0.25, 0.5, 1]) {
+    const M = L + (more / CELL) * (n - 1), T = q ? (M - q.D) / (n - 2) : 0; if (q && T * CELL < RULES.stairSize.tread[0]) return null; const a = q ? T * (q.i - 1) : null, C = eased(C0, M, a, q ? a + q.D : null, [La, Lb]), two = C && divided(u.st, W[m], r, n, C, own.map((s) => (s * M) / L), T, q ? [q] : []), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]); if (!set) continue;
+    const now = wrongs({ ...u.st, ...set }, pl.rise, pl.slab); if (!now) continue; first ||= set; if (now.every((x) => was.has(x) || !/^(narrow|walk)/.test(x))) return set;
+  }
+  return first;
+}
 // one of them moved to after its i-th riser, made D cells deep, or (null) taken out
-export function cutSet(st, pl, k, to) { const u = unlanded(st, pl); if (!u) return null; const { m } = u.at[k], j = u.at.slice(0, k).filter((q) => q.m === m).length, cuts = u.cuts.map((c, x) => (x !== m ? c : to ? c.map((q, y) => (y === j ? { ...q, ...to } : q)) : c.filter((_, y) => y !== j))), set = relanded(u.st, u.pl, cuts); return set && { x: u.st.x, y: u.st.y, a: u.st.a, tread: u.st.tread, ...(u.st.build ? { build: u.st.build } : {}), ...set }; }
+export function cutSet(st, pl, k, to) { const u = unlanded(st, pl); if (!u) return null; const { m } = u.at[k], j = u.at.slice(0, k).filter((q) => q.m === m).length, cuts = u.cuts.map((c, x) => (x !== m ? c : to ? c.map((q, y) => (y === j ? { ...q, ...to } : q)) : c.filter((_, y) => y !== j))), set = led(st, pl, u, k, m, to) || relanded(u.st, u.pl, cuts); return set && { x: u.st.x, y: u.st.y, a: u.st.a, tread: u.st.tread, ...(u.st.build ? { build: u.st.build } : {}), ...set }; }
 // the climb with no landing in it that has the most risers: { n, at(j): the run and the riser in it that is its j-th }
 export function longest(pl) { let best = null, cur = []; const end = () => { const n = cur.reduce((a, f) => a + f.n, 0); if (n && (!best || n > best.n)) { const L = cur; best = { n, at: (j) => { let k = 0, i = j; while (k < L.length - 1 && i > L[k].n) i -= L[k++].n; return { k: L[k].k, i }; } }; } cur = []; }; for (const f of pl.frames || []) { cur.push(f); if (pl.landings.some((l) => l.run === f.k)) end(); } end(); return best; }
 // ways to put a landing in the middle of the longest climb, or as many as it takes to have none over `most` inches, one at a time. First with both ends where they are: in the middle, then a little below and

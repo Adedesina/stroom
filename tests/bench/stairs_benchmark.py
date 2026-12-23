@@ -107,15 +107,10 @@ def floor(h):      # the flat stone in front: its inner edge follows the low wal
     pw = lambda v: math.copysign(abs(v) ** (2 / 2.4), v); E = [(4.2 + 15.4 * pw(math.cos(t)), 1.5 + 12.1 * pw(math.sin(t))) for t in [math.radians(-4 + 188 * i / 12) for i in range(13)]]
     h.tool('shape'); h.pick('poly'); h.pick('line'); near(h, (3, 7)); W = along(wall, 8); trace(h, W[0]); h.pick('arc'); arcs(h, W); h.pick('line'); trace(h, inn[0]); h.pick('arc'); arcs(h, along(inn, 2)); trace(h, out[0], tip); arcs(h, along(out, 2)); h.pick('line'); trace(h, E[0]); h.pick('arc'); arcs(h, E); h.pick('line'); h.tap(W[0])
     h.say('0.5in'); h.pick('is'); h.pick('floor'); h.let_go()
-def bed(h):      # the planter, three inches inside the low wall and the stair, and its hollow for the soil
+def bed(h):      # the planter, three inches inside the low wall and the stair, and its hollow for the soil: that outline again, further in
     h.work('room'); L = faces(h, 'l'); P = [q[2] for q in L]; n = next(i for i, q in enumerate(L) if q[0] > 0 and q[2][0] < 1.5); near(h, (1.5, 2)); P = P[6:n]; k = 1 if math.dist(off(P, .25)[len(P) // 2], (0, 0)) < math.dist(P[len(P) // 2], (0, 0)) else -1
-    for d, up, h_ in ((3, None, '14in'), (7, '11', '8in')):
-        C = along(off(P, k * d / 12), 14)
-        if up: h.press('#shCut')
-        h.pick('curve'); trace(h, *C); h.tap(C[0]); h.say(h_)
-        if up: h.press('#sMoreSet'); h.card('Above floor', up)
-        else: h.pick('is'); h.pick('planter')
-        h.let_go()
+    C = along(off(P, k * 3 / 12), 14); h.pick('curve'); trace(h, *C); h.tap(C[0]); h.say('14in'); h.pick('is'); h.pick('planter')
+    h.hit('o'); h.say('4in'); h.say('3in'); h.let_go()      # Offset: the same outline 4 in further in, pushed 3 in down
 def gap(h):      # where one steps off the stair the low wall of the gallery is open: as wide as the stair with its walls, and an inch at either side
     h.work('room'); g = [q for q in ([f[1], f[2]] for f in faces(h, 'l'))], [q for q in ([f[1], f[2]] for f in faces(h, 'r'))]; h.level(0); w = next(k for k, q in h.st('walls').items() if q.get('via'))
     s = h.ev('async ([id, A, B]) => { const { splineFrame } = await import("/src/curve.js"), F = splineFrame(__rg.state.walls[id]), near = (P) => { let m = 1e9, at = 0; for (let s = 0; s < 40; s += 0.01) { const p = F.at(s).p; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], l = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, u = l ? Math.max(0, Math.min(1, ((p[0] / 2 - a[0]) * (b[0] - a[0]) + (p[1] / 2 - a[1]) * (b[1] - a[1])) / l)) : 0, d = Math.hypot(a[0] + (b[0] - a[0]) * u - p[0] / 2, a[1] + (b[1] - a[1]) * u - p[1] / 2); if (d < m) { m = d; at = s; } } } return at * 6; }; return [near(A), near(B)]; }', [w, [q[1] for q in g[0]], [q[1] for q in g[1]]])
