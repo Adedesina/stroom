@@ -3,9 +3,9 @@
 ## Not released yet · two student houses near Ohio State
 - Two benchmarks on real lots in Columbus, Ohio that the county lists as vacant: a blue house and a cream house. Each has three floors, four bedrooms and gable roofs that cross. They have study rooms, a shared kitchen and living floor, laundry, bikes and parking off the alley.
 - Everything is made from Stroom's own walls, openings, roofs, siding, stairs and furniture, written by a script. The saved drawings, the lots, the pictures and a page are in `docs/houses/student-houses`.
-- The drawing checks find no clashes on any of the six floors. They make one remark on each second floor: its walls stand past the floor below. One bed in the blue house gets low sun around waking time in June.
+- The drawing checks find no clashes on any of the six floors, and every upper wall stands on a wall below. The optional advice went from 14 and 13 remarks to one for each stair, about a limit that does not apply inside houses. One bed in the blue house gets about 20 minutes of low sun around waking time in June.
 - The kitchens, pantries and closets are drawn with the new closet and cabinet runs. Both kitchens, both pantries and three bedroom closets turn a corner in one piece.
-- The designs are made up. The lot lines are from the county tax map, not a survey, and zoning, building code and structure have not been checked.
+- The designs are made up. The lot lines are from the county tax map, not a survey, and building code, structure, fire safety and cost have not been checked. The zoning districts were looked up, but the code text could not be read. The houses may well be too big for their lots (`docs/site/zoning-two-columbus-lots.md`).
 
 ## Not released yet · advice checked against the code itself
 - Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.

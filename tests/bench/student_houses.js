@@ -53,37 +53,37 @@ function pen(k) {
 
 // ---------- 1, blue: two front gables, a valley between them, a cross ridge behind; a car between two front doors ----------
 function blue(k) {
-  const P = pen(k), { out, W, run, wall, door, win, way, band, piece, block, room, roof, stair } = P, F = k ? 64 : 60, o = { thick: OUT, look: lap(k ? '#5f8fb4' : '#8f9698') };
+  const P = pen(k), { out, W, run, wall, door, win, way, band, piece, block, room, roof, stair } = P, F = 64, o = { thick: OUT, look: lap(k ? '#5f8fb4' : '#8f9698') };
   wall('S', 0, F, 72, F, o); wall('E', 72, F, 72, 0, o); wall('N', 72, 0, 0, 0, o); wall('W', 0, 0, 0, F, o);
   const back = k === 2 ? 22 : 21; wall('stW', 28, 0, 28, back); wall('stE', 44, 0, 44, back); stair(36, 20.6);
   if (k) band(W.S, 0, 9, F + 38.6);
   if (k < 2) win(W.N, 32, 40, 70, 98, 1, []); else win(W.N, 32, 40, 40, 92, 1);
   if (k === 0) {
-    const c = { thick: 6 }; wall('carL', 25, 28, 25, 60, c); wall('carR', 47, 28, 47, 60, c); wall('carN', 25, 28, 47, 28, c); way(W.S, 26, 46, 94);
+    const c = { thick: 6 }; wall('carL', 25, 28, 25, F, c); wall('carR', 47, 28, 47, F, c); wall('carN', 25, 28, 47, 28, c); way(W.S, 26, 46, 94);
     wall('bL', 0, 21, 28, 21); wall('bR', 44, 21, 72, 21); wall('wcW', 17, 9, 17, 21); wall('wcN', 17, 9, 28, 9); wall('loN', 0, 28, 10, 28); wall('loE', 10, 28, 10, 46); wall('loS', 0, 46, 10, 46); wall('stN', 47, 28, 72, 28);
-    door(W.S, [17.5, 60], 38, [14.4, 60], [17.5, 54]); win(W.S, 11, 13.2, 4, 80, 0, []); win(W.S, 21.8, 24, 4, 80, 0, []); win(W.S, 2.2, 8.4, 30, 84, 1);
-    door(W.S, [53.5, 60], 38, [50.4, 60], [53.5, 54]); win(W.S, 57.8, 60, 4, 80, 0, []); win(W.S, 63.4, 70.6, 30, 84, 1); win(W.E, 51.4, 58.6, 30, 84, 1); win(W.E, 34, 44, 30, 84, 1);
-    door(W.E, [72, 24.5], 36, [72, 21.6], [66, 24.5]); door(W.bR, [66, 21], 36, [63, 21], [66, 15]); door(W.stN, [51, 28], 34, [48.2, 28], [51, 34]); door(W.bL, [6, 21], 34, [3.2, 21], [6, 15]); door(W.bL, [22, 21], 30, [19.5, 21], [22, 15]); door(W.loE, [10, 33], 32, [10, 30.4], [16, 33]);
+    door(W.S, [17.5, F], 38, [14.4, F], [17.5, F - 6], { look: { color: '#8a3b2f' } }); win(W.S, 11, 13.2, 4, 80, 0, []); win(W.S, 21.8, 24, 4, 80, 0, []); win(W.S, 2.2, 8.4, 30, 84, 1);
+    door(W.S, [53.5, F], 38, [50.4, F], [53.5, F - 6], { look: { color: '#8a3b2f' } }); win(W.S, 57.8, 60, 4, 80, 0, []); win(W.S, 63.4, 70.6, 30, 84, 1); win(W.E, 55.4, 62.6, 30, 84, 1); win(W.E, 34, 44, 30, 84, 1);
+    door(W.E, [72, 24.5], 36, [72, 21.6], [66, 24.5]); door(W.bR, [66, 21], 36, [63, 21], [66, 15]); door(W.stN, [51, 28], 34, [48.2, 28], [51, 34]); door(W.bL, [6, 21], 34, [3.2, 21], [6, 15]); door(W.bL, [24.3, 21], 30, [26.8, 21], [24.3, 27]); door(W.loE, [10, 33], 32, [10, 30.4], [16, 33]);
     door(W.carN, [44, 28], 34, [41.2, 28], [44, 24]);
     win(W.N, 4, 12, 40, 84, 1); win(W.N, 50, 66, 48, 84, 2, []); win(W.W, 4, 10, 40, 84, 0); win(W.W, 34, 40, 54, 84, 0, []);
-    piece('car_hatch', 30.2, 31, 2);
-    piece('bench_plain', 1, 47, 0, { w: 48, name: 'Bench for shoes' }); piece('plant', 1, 55); block('Coat hooks and shelf', 10.6, 36.4, 54, 10, 72, 3);
+    piece('car_hatch', 30.2, 34, 2);
+    piece('bench_plain', 1, 47, 0, { w: 48, name: 'Bench for shoes' }); piece('plant', 1, 59); block('Coat hooks and shelf', 10.6, 36.4, 54, 10, 72, 3);
     for (let q = 0; q < 4; q++) block(`Locker ${q + 1}`, 0.7, 28.4 + q * 4, 24, 24, 78, 3); block('Suitcase shelf', 0.7, 44, 54, 9, 78);
     block('Washer 1', 1, 0.8, 27, 30, 38); block('Washer 2', 6, 0.8, 27, 30, 38); block('Dryer 1', 11, 0.8, 27, 30, 38); block('Dryer 2', 16, 0.8, 27, 30, 38); block('Folding table', 12.6, 10, 60, 24, 36, 1); block('Water heater', 22.8, 1.2, 24, 24, 60);
-    piece('wc_tank', 17.4, 9.4, 0); piece('sink_pedestal', 24.6, 9.6, 1);
+    piece('wc_tank', 17.4, 13.3, 3); piece('sink_pedestal', 23.6, 9.4, 0);
     for (let q = 0; q < 5; q++) piece('bike', 45 + q * 4.4, 1); block('Bike tools and pump', 67.2, 1, 24, 24, 72);
-    piece('dine_round4', 52, 42, 0, { name: 'Table for group work' }); piece('desk_task', 66.4, 39, 1); piece('desk_task', 66.4, 28.6, 1); piece('bookcase', 47.6, 34, 3, { w: 60 }); piece('chair_barrel', 65, 54.6, 2); piece('rug', 50.6, 40.6, 0, { w: 60, d: 60 });
+    piece('dine_round4', 52, 42, 0, { name: 'Table for group work' }); piece('desk_task', 66.4, 39, 1); piece('desk_task', 66.4, 28.6, 1); piece('bookcase', 47.6, 34, 3, { w: 60 }); piece('chair_barrel', 65, 58.4, 2); piece('rug', 50.6, 40.6, 0, { w: 60, d: 60 });
     room(17, 40, 'Hall', 'Corridor'); room(4, 36, 'Lockers and suitcases', 'Storage'); room(8, 14, 'Laundry', 'Storage'); room(22, 15, 'WC', 'Toilets'); room(58, 10, 'Bikes', 'Storage'); room(62, 50, 'Study room', 'Study'); room(36, 50, 'Carport', 'Parking');
     // outside, inside the lot: the drive, two paths, a table under a tree, two more cars off the alley
-    block('Drive', 26, 61, 120, 246, 0); block('Path', 15, 61, 30, 246, 0); block('Path', 51, 61, 30, 246, 0); block('Path to the alley', 73, 22, 84, 30, 0); block('Parking off the alley', 42, -40, 270, 220, 0); piece('car_sedan', 53, -39, 1); piece('car_suv', 53, -22, 1);
-    piece('dine_rect8', 6, -22, 0, { name: 'Garden table' }); piece('tree_maple', -13, -59, 0, { w: 210, d: 210 }); piece('tree_flowering', -15, 82, 0, { w: 114, d: 114 }); piece('tree_round', 62, 72, 0, { w: 150, d: 150 }); for (const x of [0, 5, 60, 65]) piece('shrub', x, 61.4, 0, { w: 28, d: 28 });
+    block('Drive', 26, 65, 120, 222, 0); block('Path', 15, 65, 30, 222, 0); block('Path', 51, 65, 30, 222, 0); block('Path to the alley', 73, 22, 84, 30, 0); block('Parking off the alley', 42, -40, 270, 220, 0); piece('car_sedan', 53, -39, 1); piece('car_suv', 53, -22, 1);
+    piece('dine_rect8', 6, -22, 0, { name: 'Garden table' }); piece('tree_maple', -13, -59, 0, { w: 210, d: 210 }); piece('tree_flowering', -15, 82, 0, { w: 114, d: 114 }); piece('tree_round', 62, 72, 0, { w: 150, d: 150 }); for (const x of [0, 5, 60, 65]) piece('shrub', x, 65.4, 0, { w: 28, d: 28 });
   }
   if (k === 1) {
     wall('bL', 0, 21, 28, 21); wall('bR', 44, 21, 72, 21); wall('wcW', 60, 0, 60, 21);
     for (const c of [18, 54]) win(W.S, c - 8, c + 8, 18, 90, 3); win(W.S, 32, 40, 18, 90, 1); win(W.S, 64.4, 70.8, 18, 90, 0); win(W.E, 56.4, 62.8, 18, 90, 0); win(W.E, 29, 37, 44, 84, 1); win(W.E, 44, 52, 44, 84, 1); win(W.W, 30, 40, 30, 90, 1); win(W.W, 48, 58, 30, 90, 1);
     win(W.N, 5, 21, 30, 90, 3); win(W.W, 6, 14, 30, 90, 1); win(W.N, 63, 68, 54, 90, 0); win(W.N, 48, 56, 54, 90, 1);
     door(W.bL, [23, 21], 34, [25.8, 21], [23, 15], { glass: true }); door(W.bR, [49, 21], 34, [46.2, 21], [49, 15]); door(W.bR, [63.3, 21], 32, [60.6, 21], [63.3, 15]);
-    piece('desk_task', 1, 11, 3, { w: 42 }); piece('desk_task', 5, 0.8, 0); piece('desk_task', 16, 0.8, 0); piece('bookcase', 1, 18.6, 2, { w: 96 });
+    piece('desk_task', 0.8, 11.4, 3, { w: 42 }); piece('desk_task', 6.1, 0.8, 0); piece('desk_task', 17, 0.8, 0); piece('bookcase', 1, 18.6, 2, { w: 96 });
     run('shelves', 1, [[44.375, 14.5], [44.375, A], [59.625, A], [59.625, 20.6]], { h: 52 }); piece('wc_tank', 62, 0.9, 0); piece('sink_single', 67.7, 7, 1);
     // the kitchen: one counter down the east wall that turns a corner towards the table, a gap for the fridge and one for the range
     run('base', 1, [[72 - A, 21.375], [72 - A, 49], [64, 49]], { fit: [{ k: 'gap', at: 18.5, w: 37 }, { k: 'sink', at: 69.75, w: 33 }, { k: 'gap', at: 114.75, w: 30.5 }], look: WOOD });
@@ -97,13 +97,13 @@ function blue(k) {
     win(W.W, 44, 54, 30, 90, 1); win(W.E, 42, 50, 30, 90, 1); win(W.W, 26, 31, 54, 90, 0); win(W.E, 26, 31, 54, 90, 0); win(W.N, 8, 20, 30, 90, 2); win(W.N, 52, 64, 30, 90, 2); win(W.W, 6, 14, 30, 90, 1); win(W.E, 6, 14, 30, 90, 1);
     door(W.aS, [24.4, 22], 32, [27, 22], [24.4, 16]); door(W.aS, [8.6, 22], 32, [6, 22], [8.6, 16]); door(W.bS, [47.6, 22], 32, [45, 22], [47.6, 16]); door(W.bS, [63.4, 22], 32, [66, 22], [63.4, 16]);
     door(W.hS, [23.4, 29], 32, [26, 29], [23.4, 35]); door(W.hS, [48.6, 29], 32, [46, 29], [48.6, 35]); door(W.mW, [27, 54.4], 32, [27, 57], [21, 54.4]); door(W.mE, [45, 41.4], 32, [45, 44], [51, 41.4]);
-    const sleeper = (n, bed, desk, more) => { piece('bed_full_made', ...bed); piece('desk_task', ...desk); more(); };
-    sleeper(1, [0.8, 0.8, 3], [13.5, 0.8, 0], () => { piece('nightstand', 0.8, 10.2, 3); run('closet', 1, [[21.4, 21.625], [13.4, 21.625]]); piece('bookcase', 25.6, 7, 1, { w: 48 }); });
-    sleeper(2, [58.6, 0.8, 1], [48.5, 0.8, 0], () => { piece('nightstand', 68.2, 10.2, 1); run('closet', 1, [[58.6, 21.625], [50.6, 21.625]]); piece('bookcase', 44.4, 7, 3, { w: 48 }); });
+    const sleeper = (n, bed, desk, more) => { piece('bed_full_made', ...bed); piece('desk_task', ...desk, n < 3 ? { w: 54 } : {}); more(); };
+    sleeper(1, [0.8, 4.5, 3], [18.4, 0.8, 0], () => { piece('nightstand', 0.8, 0.8, 3); run('closet', 1, [[21.4, 21.625], [14.2, 21.625]]); piece('bookcase', 25.6, 11.9, 1, { w: 24 }); });
+    sleeper(2, [58.6, 4.5, 1], [44.6, 0.8, 0], () => { piece('nightstand', 68.2, 0.8, 1); run('closet', 1, [[57.8, 21.625], [50.6, 21.625]]); piece('bookcase', 44.4, 11.9, 3, { w: 24 }); });
     sleeper(3, [0.8, 43, 3], [11, 58.2, 2], () => { piece('nightstand', 0.8, 39, 3); run('closet', -1, [[19.9, 29.375], [13.375, 29.375], [13.375, 38.375]], { front: 'doors' }); piece('bookcase', 24.6, 38, 1, { w: 48 }); piece('rug', 6, 42, 0, { w: 84, d: 72 }); });
     sleeper(4, [58.6, 43, 1], [51, 58.2, 2], () => { piece('nightstand', 68.2, 39, 1); run('closet', 1, [[52.1, 29.375], [58.625, 29.375], [58.625, 38.375]], { front: 'doors' }); piece('bookcase', 45.6, 47, 3, { w: 48 }); piece('rug', 52, 40, 0, { w: 96, d: 72 }); });
-    piece('shower_sq', 0.8, 31.6, 2); piece('sink_single', 0.8, 22.6, 3); piece('wc_tank', 8.3, 32.9, 2); piece('shower_sq', 65.2, 31.6, 2); piece('sink_single', 67.7, 22.6, 1); piece('wc_tank', 60, 32.9, 2);
-    piece('shower_seat', 38.6, 48, 1); piece('sink_double', 28, 59.6, 2, { w: 54 }); piece('wc_tank', 29, 47.5, 0); piece('shower_seat', 27.5, 29.4, 3); piece('sink_double', 28, 42.8, 2, { w: 54 }); piece('wc_tank', 40, 29.5, 0);
+    piece('shower_sq', 0.8, 31.6, 2); piece('sink_single', 0.8, 22.5, 3, { w: 24 }); piece('wc_tank', 8.3, 32.9, 2); piece('shower_sq', 65.2, 31.6, 2); piece('sink_single', 67.7, 22.5, 1, { w: 24 }); piece('wc_tank', 60, 32.9, 2);
+    piece('shower_seat', 38.6, 48, 1); piece('sink_double', 28, 59.6, 2, { w: 54 }); piece('wc_tank', 29, 47.5, 0); piece('shower_seat', 27.5, 29.4, 3); piece('sink_double', 34, 42.8, 2, { w: 48 }); piece('wc_tank', 40, 29.5, 0);
     room(14, 14, 'Bedroom 1', 'Bedroom'); room(58, 14, 'Bedroom 2', 'Bedroom'); room(18, 56, 'Bedroom 3', 'Bedroom'); room(54, 56, 'Bedroom 4', 'Bedroom'); room(6, 28, 'Bath 1', 'Bath'); room(66, 28, 'Bath 2', 'Bath'); room(36, 56, 'Bath 3', 'Bath'); room(40, 38, 'Bath 4', 'Bath'); room(36, 25, 'Landing', 'Corridor');
     const e = OUT / 12, w = 36 + e;      // half a wall out to the outside face; the three gables are equally wide, so their ridges are level
     roof('back', { dir: 'x', rake: 16, x: -e, y: -e, w: 72 + 2 * e, d: w }); roof('left', { dir: 'y', x: -e, y: 19.2, w, d: 64 + e - 19.2 }); roof('right', { dir: 'y', x: 36, y: 19.2, w, d: 64 + e - 19.2 });
@@ -115,19 +115,19 @@ function blue(k) {
 function cream(k) {
   const P = pen(k), { out, W, run, wall, door, win, way, band, piece, block, room, roof, stair } = P, o = { thick: OUT, look: lap('#e9e4c9') };
   stair(44, 40.6); wall('stW', 36, 20, 36, 42); wall('stN', 36, 20, 52, 20);
-  if (k === 0) {      // the ground floor stands 2 ft in from the side and the front of the floors above it
-    wall('S', 4, 69, 52, 69, o); wall('E', 52, 69, 52, 0, o); wall('N', 52, 0, 4, 0, o); wall('W', 4, 0, 4, 69, o); win(W.E, 24, 30, 70, 98, 0, []);
-    const c = { thick: 6 }; wall('carE', 25, 38, 25, 69, c); wall('carN', 4, 38, 25, 38, c); way(W.S, 5.4, 23.6, 94);
-    wall('biN', 4, 25, 30, 25); wall('corW', 30, 0, 30, 38); wall('laW', 24, 25, 24, 38); wall('laE', 30, 38, 25, 38); wall('stS', 38, 49, 52, 49); wall('stW2', 38, 49, 38, 69); wall('baW', 36, 0, 36, 20);
-    door(W.S, [31, 69], 38, [28, 69], [31, 63]); win(W.S, 34.8, 37, 4, 80, 0, []); win(W.S, 40.6, 50.6, 30, 84, 1); win(W.E, 59, 67.6, 30, 84, 1);
+  if (k === 0) {      // the ground floor stands under the floors above it, step and all
+    wall('S', 0, 73, 30, 73, o); wall('step', 30, 73, 30, 69, o); wall('S2', 30, 69, 52, 69, o); wall('E', 52, 69, 52, 0, o); wall('N', 52, 0, 0, 0, o); wall('W', 0, 0, 0, 73, o); win(W.E, 24, 30, 70, 98, 0, []);
+    const c = { thick: 6 }; wall('carE', 25, 38, 25, 73, c); wall('carN', 0, 38, 25, 38, c); way(W.S, 3, 23, 94);
+    wall('biN', 0, 25, 30, 25); wall('corW', 30, 0, 30, 38); wall('laW', 24, 25, 24, 38); wall('laE', 30, 38, 25, 38); wall('stS', 38, 49, 52, 49); wall('stW2', 38, 49, 38, 69); wall('baW', 36, 0, 36, 20);
+    door(W.S2, [33.95, 69], 36, [36.9, 69], [33.95, 63], { look: { color: '#3f5a4c' } }); win(W.S, 26.2, 28.8, 4, 80, 0, []); win(W.S2, 40.6, 50.6, 30, 84, 1); win(W.E, 59, 67.6, 30, 84, 1);
     door(W.N, [33, 0], 34, [30.6, 0], [33, 6]); door(W.stW2, [38, 54], 34, [38, 51.2], [32, 54]); door(W.corW, [30, 20], 32, [30, 23], [24, 20]); door(W.baW, [36, 15], 32, [36, 17.8], [42, 15]); way(W.corW, 26.4, 35.6, 84); door(W.carN, [20, 38], 36, [23, 38], [20, 32]); door(W.carE, [25, 44], 32, [25, 41.4], [31, 44]);
     win(W.N, 11, 23, 30, 84, 2); win(W.W, 8, 16, 30, 84, 1); win(W.N, 41, 47, 54, 84, 0, []); win(W.W, 28.6, 34, 60, 84, 0, []);
-    piece('car_hatch', 8.6, 41, 2); for (let q = 0; q < 4; q++) piece('bike', 4.8, 25.4 + q * 3, 3, { w: 18 }); block('Bike tools and pump', 18.6, 25.4, 24, 18, 72);
-    piece('bed_full_made', 4.8, 5.6, 3); piece('nightstand', 4.8, 1.9, 3); piece('desk_task', 17.5, 0.8, 0); piece('bookcase', 27.5, 8, 1, { w: 36 }); run('closet', 1, [[23.9, 24.625], [4 + A, 24.625]]); piece('rug', 10, 6, 0, { w: 84, d: 78 });
-    piece('shower_seat', 41, 0.8, 0); piece('wc_tank', 46.8, 11.4, 1); piece('sink_single', 47.7, 15.4, 1, { w: 24 }); block('Washer', 24.4, 26.4, 27, 27, 38, 3); block('Dryer', 24.4, 31.4, 27, 27, 38, 3);
-    piece('desk_task', 46.3, 49.6, 1, { w: 48 }); piece('desk_task', 40.4, 63.2, 2); piece('bench_plain', 25.7, 47.4, 3, { w: 60, name: 'Bench for shoes' }); block('Coat hooks and shelf', 25.7, 57.6, 24, 10, 72, 3);
+    piece('car_hatch', 6.8, 43, 2); for (let q = 0; q < 4; q++) piece('bike', 0.8, 25.4 + q * 3, 3, { w: 18 }); block('Bike tools and pump', 18.6, 25.4, 24, 18, 72);
+    piece('bed_full_made', 0.8, 5, 3); piece('nightstand', 0.8, 1.2, 3); piece('desk_task', 17.5, 0.8, 0); piece('bookcase', 27.5, 8, 1, { w: 36 }); run('closet', 1, [[23.9, 24.625], [A, 24.625]]); piece('rug', 6, 5, 0, { w: 84, d: 78 });
+    piece('shower_seat', 41, 0.8, 0); piece('wc_tank', 46.8, 13.4, 1); piece('sink_single', 36.6, 0.8, 0, { w: 24 }); block('Washer', 24.4, 26.4, 27, 27, 38, 3); block('Dryer', 24.4, 31.4, 27, 27, 38, 3);
+    piece('desk_task', 46.3, 49.5, 1, { w: 42 }); piece('desk_task', 40.4, 63.3, 2); piece('bench_plain', 25.7, 47.4, 3, { w: 60, name: 'Bench for shoes' }); block('Coat hooks and shelf', 25.7, 57.6, 24, 10, 72, 3);
     room(16, 14, 'Bedroom 1', 'Bedroom'); room(44, 10, 'Bath 1', 'Bath'); room(33, 14, 'Hall', 'Corridor'); room(29, 37, 'Laundry', 'Storage'); room(12, 33, 'Bikes', 'Storage'); room(14, 60, 'Carport', 'Parking'); room(42, 60, 'Study room', 'Study');
-    block('Drive', 5, 70, 114, 168, 0); block('Path', 28.6, 70, 30, 170, 0); block('Path to the garden', 30, -36, 36, 210, 0); block('Parking off the alley', -7, -140.6, 390, 240, 0); piece('car_sedan', -3, -134, 0); piece('car_pickup', 11, -140, 0, {}); piece('car_suv', 26, -134, 0); piece('car_hatch', 41, -133, 0);
+    block('Drive', 3, 74, 120, 144, 0); block('Path', 31.4, 70, 30, 170, 0); block('Path to the garden', 30, -36, 36, 210, 0); block('Parking off the alley', -7, -140.6, 390, 240, 0); piece('car_sedan', -3, -134, 0); piece('car_pickup', 11, -140, 0, {}); piece('car_suv', 26, -134, 0); piece('car_hatch', 41, -133, 0);
     piece('dine_rect8', 8, -30, 0, { name: 'Garden table' }); piece('tree_oak', -8, -98, 0, { w: 330, d: 330 }); piece('tree_flowering', 38, -44, 0, { w: 132, d: 132 }); piece('tree_round', 38, 76, 0, { w: 120, d: 120 }); for (const x of [40, 45]) piece('shrub', x, 70.4, 0, { w: 28, d: 28 });
     return out;
   }
@@ -143,16 +143,16 @@ function cream(k) {
     // one counter along the back wall, round the corner and down the west wall
     run('base', -1, [[15.5, A], [A, A], [A, 41.07]], { fit: [{ k: 'sink', at: 181, w: 33 }, { k: 'gap', at: 223, w: 30.5 }, { k: 'gap', at: 312.8, w: 37 }], look: WOOD }); run('upper', -1, [[5.8, A], [A, A], [A, 11.7]], { look: WOOD }); run('upper', -1, [[A, 20.2], [A, 25.8]], { z: 66, h: 24, look: WOOD });
     piece('range', 0.8, 20.5, 3); piece('fridge', 0.8, 35, 3); piece('island', 12, 12, 3); piece('dine_rect8', 13, 32, 0);
-    piece('sofa_l', 8, 45, 0); piece('coffee', 13, 59.6, 0); piece('rug', 6, 52, 0, { w: 132, d: 108 }); piece('chair_club', 3, 65, 2); piece('chair_club', 21, 65, 2); piece('dresser', 34, 65, 2, { w: 60, name: 'Screen on a low cabinet' }); piece('dine_round4', 42, 52, 0);  piece('bookcase', 33.6, 22, 1, { w: 96 });
+    piece('sofa_l', 8, 45, 0); piece('coffee', 12, 61, 0); piece('rug', 6, 52, 0, { w: 132, d: 108 }); piece('chair_club', 3, 65, 2); piece('chair_club', 21, 65, 2); piece('dresser', 34, 65, 2, { w: 60, name: 'Screen on a low cabinet' }); piece('dine_round4', 42, 51.2, 0);  piece('bookcase', 33.6, 22, 1, { w: 96 });
     room(18, 60, 'Living, dining and kitchen', 'Living'); room(44, 5, 'Pantry', 'Storage'); room(42, 15, 'WC', 'Toilets');
   } else {
-    wall('b4S', 0, 22, 36, 22); wall('b4E', 36, 0, 36, 20); wall('b4E2', 36, 20, 36, 22); wall('nookS', 0, 37, 19, 37); wall('baE', 19, 37, 19, 49); wall('fS', 0, 49, 52, 49); wall('mid', 30, 49, 30, 69);
+    wall('b4S', 0, 22, 36, 22); wall('b4E', 36, 0, 36, 20); wall('b4E2', 36, 20, 36, 22); wall('nookS', 0, 37, 20.7, 37); wall('baE', 20.7, 37, 20.7, 49); wall('fS', 0, 49, 52, 49); wall('mid', 30, 49, 30, 69);
     win(W.W, 25, 34, 30, 90, 1); win(W.W, 41, 46, 54, 90, 0); win(W.W, 5, 13, 30, 90, 1); win(W.W, 58, 68, 30, 90, 1); win(W.N, 6, 14, 30, 90, 1); win(W.N, 18, 26, 30, 90, 1); win(W.N, 41, 47, 54, 90, 0); win(W.E, 8, 14, 54, 90, 0);
-    door(W.fS, [26, 49], 32, [28.8, 49], [26, 55]); door(W.fS, [34, 49], 32, [31.2, 49], [34, 55]); door(W.baE, [19, 45.4], 32, [19, 42.6], [25, 45.4]); door(W.b4S, [31, 22], 32, [28.2, 22], [31, 16]); door(W.b4E, [36, 8], 32, [36, 10.6], [42, 8]);
+    door(W.fS, [26, 49], 32, [28.8, 49], [26, 55]); door(W.fS, [34, 49], 32, [31.2, 49], [34, 55]); door(W.baE, [20.7, 45.4], 32, [20.7, 42.6], [26, 45.4]); door(W.b4S, [31, 22], 32, [28.2, 22], [31, 16]); door(W.b4E, [36, 8], 32, [36, 10.6], [42, 8]);
     piece('bed_full_made', 16, 0.8, 0); piece('nightstand', 25.4, 0.8); piece('desk_task', 0.8, 3.4, 3); run('closet', -1, [[A, 13.6], [A, 21.625], [12.8, 21.625]], { front: 'doors' }); piece('rug', 13, 6, 0, { w: 90, d: 60 });
-    piece('shower_seat', 45.4, 9, 1); piece('sink_double', 40, 0.8, 0, { w: 54 }); piece('wc_tank', 37, 14.8, 2);
+    piece('shower_seat', 45.7, 9.55, 1, { d: 34 }); piece('sink_double', 40, 0.8, 0, { w: 54 }); piece('wc_tank', 37.25, 14.8, 2);
     piece('desk_dual', 0.8, 23, 3, { w: 66 }); piece('desk_task', 12, 22.4, 0, { w: 54 }); piece('chair_barrel', 23, 22.6, 0); piece('bookcase', 6, 34.6, 2, { w: 60 });
-    piece('tub_alcove', 0.7, 38, 3); piece('wc_tank', 14.8, 37.5, 0); piece('sink_pedestal', 11, 37.4, 0);
+    piece('tub_alcove', 0.7, 38, 3); piece('wc_tank', 16.1, 37.5, 0); piece('sink_pedestal', 11.5, 37.4, 0, { w: 18 });
     piece('bed_full_made', 0.8, 54, 3); piece('nightstand', 0.8, 50.2, 3); piece('desk_task', 14.4, 67.2, 2); run('closet', 1, [[29.625, 56], [29.625, 66.6]]); piece('rug', 6, 53, 0, { w: 96, d: 72 });
     piece('bed_twin_made', 38.6, 49.6, 1); piece('nightstand', 48.2, 56.6, 1); piece('desk_task', 37.6, 63.2, 2); run('closet', -1, [[30.375, 56.9], [30.375, 63.1]]); piece('rug', 38, 54, 0, { w: 60, d: 48 });
     room(16, 12, 'Bedroom 4', 'Bedroom'); room(42, 11, 'Bath 3', 'Bath'); room(24, 40, 'Landing and study', 'Study'); room(12, 43, 'Bath 2', 'Bath'); room(16, 60, 'Bedroom 2', 'Bedroom'); room(38, 60, 'Bedroom 3', 'Bedroom');

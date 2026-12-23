@@ -31,10 +31,10 @@ Which of these holds on Chittenden Ave is not known: its overlay carries its own
 | | Blue | Cream |
 |---|---|---|
 | Lot (county map, not a survey) | 4,326 sq ft | 4,270 sq ft |
-| Floor area drawn, carport included | 3,384 sq ft, 0.78 of the lot | 2,682 sq ft, 0.63 of the lot |
+| Floor area drawn, carport included | 3,456 sq ft, 0.80 of the lot | 2,781 sq ft, 0.65 of the lot |
 | Floor area at 0.40 | about 1,730 sq ft | about 1,710 sq ft |
 
-**If 0.40 is right for these lots, both houses are much too big to be built without a variance.** Both cover about a quarter or a fifth of their lot, close to the 25%. Both have more than two places to park.
+**If 0.40 is right for these lots, both houses are much too big to be built without a variance.** The blue house covers about 27% of its lot and the cream house about 22%, close to the 25%. The top of the roof is about 35.6 ft up on the blue house and 38.3 ft on the cream one; how the city measures that was not read. Both have more than two places to park.
 
 ## Not found or not looked at
 - The text of chapters 3325, 3332 and 3312: `www.columbus.gov`, `library.municode.com` and `columbus.legistar.com` turn programs away. A person can open them in a browser.

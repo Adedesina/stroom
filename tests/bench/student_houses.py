@@ -38,14 +38,12 @@ def plans(a, house):
 def turn(a, quarters):      # drag the 3D view round by quarter turns; it settles on the nearest corner
     w, h = a.p.viewport_size['width'], a.p.viewport_size['height']
     for _ in range(quarters): a.p.mouse.move(w * .3, h * .1); a.p.mouse.down(); a.p.mouse.move(w * .3 + h / 4, h * .1, steps=12); a.p.mouse.up(); a.w(1500)
-def alone(a):      # for a picture only: the neighbours left out, so that they do not hide the house. The drawing keeps them
-    a.ev("() => { __rg.ui.siteGeo = { ...__rg.ui.siteGeo, buildings: [] }; return 0 }")
 def whole(a, house):
     build(a, house, (1200, 1200)); f = str(DOCS / f'{house}.stroom.json'); a.p.click('#sJob'); a.w()
     with a.p.expect_download() as d: a.p.click('#mSave')
     d.value.save_as(f); a.key('Escape'); a.w(300); L = levels(a)
     in3d(a, L[-1], True); look(a); a.key('\\'); a.w(1500); a.shot(f'{house}-street')
-    alone(a); in3d(a, L[0], False); a.ev("__rg.api.see3('cut')"); a.p.mouse.move(600, 600); a.p.mouse.wheel(0, -260); a.w(900)
+    in3d(a, L[0], False); a.ev("__rg.api.see3('cut')"); a.p.mouse.move(600, 600); a.p.mouse.wheel(0, -260); a.w(900)
     for n, i in enumerate(L): in3d(a, i, False); look(a); a.w(1500); a.shot(f'{house}-open-{n + 1}')
     a.ev("__rg.api.see3('cut')")
     in3d(a, L[-1], True); look(a); a.w(1500); eyes = []
