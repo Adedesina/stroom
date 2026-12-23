@@ -6,7 +6,7 @@ import { raised } from './built.js';
 import { solidOf, boxOf } from './solids.js';
 import { mapped } from './form.js';
 import { minus, READY } from './csg.js';
-import { CELL_IN } from './walls.js';
+import { CELL_IN, wallT } from './walls.js';
 
 const cells = (R) => R.map((r) => r.map(([x, y]) => [x / CELL_IN, y / CELL_IN]));
 // a ring [across, up] run from x0 to x1 along a line (inches). One mesh, its pieces side by side
@@ -31,7 +31,7 @@ export function framingOf(state) {
   }
   for (const l of f.lines) {
     if (l.bent) continue; const el = l.el, key = [l.i, 'beam', l.A, l.B, l.x0, l.x1, l.top]; put(el, 'beam', 'core', key, () => run(outlineOf(el.sec), l, l.x0, l.x1, l.top)); const o = outRings(el); if (o) put(el, 'beam', 'out', key, () => run(o, l, l.x0, l.x1, l.top));
-    const walls = el.role === 'lintel' ? [l.host.w.id] : [...new Set([...l.props.map((p) => (p.k === 'wall' ? p.id : p.wall)), ...(l.through || [])].filter(Boolean))]; for (const w of walls) { const W = f.walls.find((q) => q.w.id === w); if (W && l.bot < W.top) pockets.push({ id: el.id, frame: true, only: [w], mesh: once(JSON.stringify(['pocket', key, el.sec, el.out]), () => run([o ? o[0] : rect(-l.w / 2, l.bot - l.top, l.w / 2, 0)], l, l.x0, l.x1, l.top)) }); }
+    const walls = el.role === 'lintel' ? [l.host.w.id] : [...new Set([...l.props.map((p) => (p.k === 'wall' ? p.id : p.wall)), ...(l.through || [])].filter(Boolean))]; for (const w of walls) { const W = f.walls.find((q) => q.w.id === w); if (W && l.bot < W.top) pockets.push({ id: el.id, frame: true, inside: el.role === 'lintel' && l.w < wallT(W.w) * CELL_IN - 0.1, only: [w], mesh: once(JSON.stringify(['pocket', key, el.sec, el.out]), () => run([o ? o[0] : rect(-l.w / 2, l.bot - l.top, l.w / 2, 0)], l, l.x0, l.x1, l.top)) }); }
   }
   const r = { bodies, pockets }; if (seen.size > 40) seen.delete(seen.keys().next().value); seen.set(f, { r, roofs }); return r;
 }

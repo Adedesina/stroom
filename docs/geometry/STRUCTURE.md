@@ -62,6 +62,7 @@ Each gives what there is, what may be, and the one divided by the other. Wood by
 - **Load**: joists hand theirs on. A beam with no joists carries half way to the next beam or wall at each side, or a strip that is typed. Where nothing is found beside it, no floor is counted and the card says so.
 - **Held from tipping** by joists that rest on it or by the floor it carries, unless the drawing says it is not (`brace: 'ends'`; there is no button for that yet, nor for `more`).
 - An opening in a wall that holds a beam, joists or a roof, or that was said to hold weight, needs a lintel. It is said, and the least deep one that carries what is counted is offered.
+- Solid and built-up wood no deeper than twice its whole width needs nothing to keep it from tipping (NDS 4.4.1, **recalled, to verify**).
 
 ## Play
 Turn *People and furniture* up from 1. Each part shows its part of the limit, beams sag more, and the first to reach a limit of strength is named, with the load at which it does. The sag is drawn **25 times larger**, and that is said on the screen. "Reaches its limit" is not "breaks": limits hold a margin.
@@ -74,6 +75,11 @@ Turn *People and furniture* up from 1. Each part shows its part of the limit, be
 
 ## Worked examples
 `tests-structure.html` matches 25 worked examples within 1 in 100: 4 of them read in the published sheet itself (three from the WoodWorks Sizer tutorials, one from a ClearCalcs report; both are printed by engineering programs), and 21 **copied** out of other people's open test code that names the book (AISC Design Examples, NDS and ACI textbooks). A copied one is not proof that the book was read: check them against the books before relying on them. Steel examples print nominal strength; Stroom's allowable is that over 1.67.
+
+## Two examples, made by hand
+`tests/bench/structure_examples.py` draws them in Stroom with the pointer and the keyboard; the files are in `examples/`.
+- **11, two-storey house**: joists 16 in apart on one long beam over two columns. The beam, three plies of 2×8, is too shallow on purpose: it reaches its limit in bending at 0.60 times the load of people and furniture, before anything else does.
+- **12, balcony**: five beams run 4 ft out past the wall and carry the balcony floor with its low wall. The first would reach its limit at 1.29 times. The weight of that low wall is **not counted**.
 
 ## Not done
 - **Not counted**: the weight of walls that stand on a beam, wind, earthquake, snow, concrete floors heavier than 10 lb a square foot, holes and notches, how long the load lasts, wet wood.

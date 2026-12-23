@@ -1,0 +1,954 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "w8kg0ru": {
+        "id": "w8kg0ru",
+        "x1": -27.625,
+        "y1": -36.625,
+        "x2": 27.625,
+        "y2": -36.625
+      },
+      "wop43f7": {
+        "id": "wop43f7",
+        "x1": 27.625,
+        "y1": -36.625,
+        "x2": 27.625,
+        "y2": 10.625
+      },
+      "w02c67x": {
+        "id": "w02c67x",
+        "x1": 27.625,
+        "y1": 10.625,
+        "x2": -27.625,
+        "y2": 10.625
+      },
+      "wf7ndyx": {
+        "id": "wf7ndyx",
+        "x1": -27.625,
+        "y1": 10.625,
+        "x2": -27.625,
+        "y2": -36.625
+      }
+    },
+    "doors": {},
+    "wins": {
+      "nfw8vrt": {
+        "id": "nfw8vrt",
+        "wall": "w02c67x",
+        "s": 42.791666666666664,
+        "width": 6,
+        "sill": 30,
+        "head": 84,
+        "glaze": "curved"
+      },
+      "nqxdfe3": {
+        "id": "nqxdfe3",
+        "wall": "w02c67x",
+        "s": 6.708333333333333,
+        "width": 6,
+        "sill": 30,
+        "head": 84,
+        "glaze": "curved"
+      },
+      "nshrvvj": {
+        "id": "nshrvvj",
+        "wall": "w8kg0ru",
+        "s": 10.708333333333332,
+        "width": 6,
+        "sill": 30,
+        "head": 84,
+        "glaze": "curved"
+      },
+      "n9hxpzc": {
+        "id": "n9hxpzc",
+        "wall": "w8kg0ru",
+        "s": 38.70833333333333,
+        "width": 6,
+        "sill": 30,
+        "head": 84,
+        "glaze": "curved"
+      },
+      "n8ocnel": {
+        "id": "n8ocnel",
+        "wall": "w02c67x",
+        "s": 24.75,
+        "width": 6,
+        "sill": 30,
+        "head": 84,
+        "glaze": "curved"
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "columns": {
+      "covtjohb": {
+        "at": [
+          -9,
+          -13
+        ],
+        "sec": {
+          "mat": "timber",
+          "grade": "TDF1",
+          "b": 5.5,
+          "d": 5.5
+        },
+        "id": "covtjohb"
+      },
+      "covlz06l": {
+        "at": [
+          9,
+          -13
+        ],
+        "sec": {
+          "mat": "timber",
+          "grade": "TDF1",
+          "b": 5.5,
+          "d": 5.5
+        },
+        "id": "covlz06l"
+      }
+    },
+    "beams": {
+      "bezag0fp": {
+        "role": "beam",
+        "a": {
+          "at": [
+            -27.625,
+            -13
+          ],
+          "on": "wf7ndyx"
+        },
+        "b": {
+          "at": [
+            27.625,
+            -13
+          ],
+          "on": "wop43f7"
+        },
+        "sec": {
+          "mat": "built",
+          "grade": "DF2",
+          "b": 1.5,
+          "d": 7.25,
+          "n": 3
+        },
+        "id": "bezag0fp",
+        "use": "roof"
+      }
+    },
+    "shapes": {
+      "sha33uh7": {
+        "make": "extrude",
+        "as": "roof",
+        "at": {
+          "o": [
+            0,
+            0,
+            108
+          ],
+          "u": [
+            1,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            1,
+            0
+          ]
+        },
+        "profile": {
+          "pts": [
+            {
+              "p": [
+                168,
+                -222
+              ]
+            },
+            {
+              "p": [
+                168,
+                66
+              ]
+            },
+            {
+              "p": [
+                -168,
+                66
+              ]
+            },
+            {
+              "p": [
+                -168,
+                -222
+              ]
+            }
+          ]
+        },
+        "slope": {
+          "pitch": 6,
+          "over": 12,
+          "thick": 8,
+          "on": [
+            "w8kg0ru",
+            "wop43f7",
+            "w02c67x",
+            "wf7ndyx"
+          ],
+          "by": {
+            "0": null,
+            "2": null
+          }
+        },
+        "id": "sha33uh7"
+      }
+    },
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 23,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "wswrw9m",
+            "x1": -28,
+            "y1": -37,
+            "x2": 28,
+            "y2": -37
+          },
+          {
+            "t": "addWall",
+            "id": "wcg5m5c",
+            "x1": 28,
+            "y1": -37,
+            "x2": 28,
+            "y2": 11
+          },
+          {
+            "t": "addWall",
+            "id": "w8htc64",
+            "x1": 28,
+            "y1": 11,
+            "x2": -28,
+            "y2": 11
+          },
+          {
+            "t": "addWall",
+            "id": "wgx7ev8",
+            "x1": -28,
+            "y1": 11,
+            "x2": -28,
+            "y2": -37
+          },
+          {
+            "t": "batch",
+            "ops": [
+              {
+                "t": "editWall",
+                "id": "wswrw9m",
+                "set": {
+                  "x1": -27.625,
+                  "y1": -36.625,
+                  "x2": 27.625,
+                  "y2": -36.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wcg5m5c",
+                "set": {
+                  "x1": 27.625,
+                  "y1": -36.625,
+                  "x2": 27.625,
+                  "y2": 10.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "w8htc64",
+                "set": {
+                  "x1": 27.625,
+                  "y1": 10.625,
+                  "x2": -27.625,
+                  "y2": 10.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wgx7ev8",
+                "set": {
+                  "x1": -27.625,
+                  "y1": 10.625,
+                  "x2": -27.625,
+                  "y2": -36.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              }
+            ],
+            "label": "The line drawn is the outside of the walls"
+          },
+          {
+            "t": "setLevel",
+            "set": {
+              "unit-1": {
+                "height": 108
+              }
+            },
+            "was": {
+              "unit-1": {
+                "height": 120
+              }
+            },
+            "label": "Level 1: 9′ floor to floor"
+          },
+          {
+            "t": "addMember",
+            "kind": "column",
+            "id": "coh5s4ru",
+            "el": {
+              "at": [
+                -9,
+                -13
+              ],
+              "sec": {
+                "mat": "timber",
+                "grade": "TDF1",
+                "b": 5.5,
+                "d": 5.5
+              }
+            },
+            "label": "Placed a column"
+          },
+          {
+            "t": "addMember",
+            "kind": "column",
+            "id": "co6mjo2o",
+            "el": {
+              "at": [
+                9,
+                -13
+              ],
+              "sec": {
+                "mat": "timber",
+                "grade": "TDF1",
+                "b": 5.5,
+                "d": 5.5
+              }
+            },
+            "label": "Placed a column"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "behbm47o",
+            "el": {
+              "role": "beam",
+              "a": {
+                "at": [
+                  -27.625,
+                  -13
+                ],
+                "on": "wgx7ev8"
+              },
+              "b": {
+                "at": [
+                  27.625,
+                  -13
+                ],
+                "on": "wcg5m5c"
+              },
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 3
+              }
+            },
+            "label": "Drew a beam"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be7usgw1",
+            "el": {
+              "role": "joist",
+              "a": {
+                "at": [
+                  27.125,
+                  -36.625
+                ],
+                "on": "wswrw9m"
+              },
+              "b": {
+                "at": [
+                  27.125,
+                  -13
+                ],
+                "on": "behbm47o"
+              },
+              "sec": {
+                "mat": "sawn",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 9.25
+              },
+              "row": {
+                "w": 54.25,
+                "s": 16
+              }
+            },
+            "label": "Drew a row of joists, 1′-4″ apart"
+          },
+          {
+            "t": "setMember",
+            "id": "be7usgw1",
+            "set": {
+              "row": {
+                "w": 54.25,
+                "s": 16
+              }
+            },
+            "label": "Joists 1′-4″ apart"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be2hnxq4",
+            "el": {
+              "role": "joist",
+              "a": {
+                "at": [
+                  27.125,
+                  -13
+                ],
+                "on": "behbm47o"
+              },
+              "b": {
+                "at": [
+                  27.125,
+                  10.625
+                ],
+                "on": "w8htc64"
+              },
+              "sec": {
+                "mat": "sawn",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 9.25
+              },
+              "row": {
+                "w": 54.25,
+                "s": 16
+              }
+            },
+            "label": "Drew a row of joists, 1′-4″ apart"
+          },
+          {
+            "t": "setMember",
+            "id": "be2hnxq4",
+            "set": {
+              "row": {
+                "w": 54.25,
+                "s": 16
+              }
+            },
+            "label": "Joists 1′-4″ apart"
+          },
+          {
+            "t": "addDoor",
+            "id": "dbp3qq8",
+            "wall": "w8htc64",
+            "s": 25.125,
+            "width": 5,
+            "swing": 1,
+            "hinge": 0
+          },
+          {
+            "t": "addWin",
+            "id": "ng9mdyj",
+            "wall": "w8htc64",
+            "s": 42.791666666666664,
+            "width": 6,
+            "sill": 30,
+            "head": 84,
+            "glaze": "curved"
+          },
+          {
+            "t": "addWin",
+            "id": "nw50drq",
+            "wall": "w8htc64",
+            "s": 6.708333333333333,
+            "width": 6,
+            "sill": 30,
+            "head": 84,
+            "glaze": "curved"
+          },
+          {
+            "t": "addWin",
+            "id": "nb35sz9",
+            "wall": "wswrw9m",
+            "s": 10.708333333333332,
+            "width": 6,
+            "sill": 30,
+            "head": 84,
+            "glaze": "curved"
+          },
+          {
+            "t": "addWin",
+            "id": "n0hl3ku",
+            "wall": "wswrw9m",
+            "s": 38.70833333333333,
+            "width": 6,
+            "sill": 30,
+            "head": 84,
+            "glaze": "curved"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be5jvzax",
+            "el": {
+              "role": "lintel",
+              "of": "dbp3qq8",
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 2
+              },
+              "seat": 3
+            },
+            "label": "Put in a lintel"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be9w78g9",
+            "el": {
+              "role": "lintel",
+              "of": "ng9mdyj",
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 2
+              },
+              "seat": 3
+            },
+            "label": "Put in a lintel"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be3n8myg",
+            "el": {
+              "role": "lintel",
+              "of": "nw50drq",
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 2
+              },
+              "seat": 3
+            },
+            "label": "Put in a lintel"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "bezwuvb7",
+            "el": {
+              "role": "lintel",
+              "of": "nb35sz9",
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 2
+              },
+              "seat": 3
+            },
+            "label": "Put in a lintel"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "ber5mswe",
+            "el": {
+              "role": "lintel",
+              "of": "n0hl3ku",
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 2
+              },
+              "seat": 3
+            },
+            "label": "Put in a lintel"
+          }
+        ],
+        "created": 1798048121901,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 108
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      },
+      "level-30n971": {
+        "id": "level-30n971",
+        "kind": "level",
+        "name": "Level 2",
+        "levelName": "Level 2",
+        "height": 120,
+        "access": "edit",
+        "v": 1,
+        "shell": {
+          "name": "Open site",
+          "open": true,
+          "w": 0,
+          "h": 0,
+          "windows": [],
+          "entry": null,
+          "stacks": [],
+          "neighbor": null
+        },
+        "current": "main",
+        "head": 7,
+        "branches": {
+          "main": {
+            "id": "main",
+            "name": "main",
+            "parent": null,
+            "forkAt": 0,
+            "ops": [
+              {
+                "t": "batch",
+                "ops": [
+                  {
+                    "t": "addWall",
+                    "id": "w8kg0ru",
+                    "x1": -27.625,
+                    "y1": -36.625,
+                    "x2": 27.625,
+                    "y2": -36.625
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wop43f7",
+                    "x1": 27.625,
+                    "y1": -36.625,
+                    "x2": 27.625,
+                    "y2": 10.625
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "w02c67x",
+                    "x1": 27.625,
+                    "y1": 10.625,
+                    "x2": -27.625,
+                    "y2": 10.625
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wf7ndyx",
+                    "x1": -27.625,
+                    "y1": 10.625,
+                    "x2": -27.625,
+                    "y2": -36.625
+                  },
+                  {
+                    "t": "addWin",
+                    "id": "nfw8vrt",
+                    "wall": "w02c67x",
+                    "s": 42.791666666666664,
+                    "width": 6,
+                    "sill": 30,
+                    "head": 84,
+                    "glaze": "curved"
+                  },
+                  {
+                    "t": "addWin",
+                    "id": "nqxdfe3",
+                    "wall": "w02c67x",
+                    "s": 6.708333333333333,
+                    "width": 6,
+                    "sill": 30,
+                    "head": 84,
+                    "glaze": "curved"
+                  },
+                  {
+                    "t": "addWin",
+                    "id": "nshrvvj",
+                    "wall": "w8kg0ru",
+                    "s": 10.708333333333332,
+                    "width": 6,
+                    "sill": 30,
+                    "head": 84,
+                    "glaze": "curved"
+                  },
+                  {
+                    "t": "addWin",
+                    "id": "n9hxpzc",
+                    "wall": "w8kg0ru",
+                    "s": 38.70833333333333,
+                    "width": 6,
+                    "sill": 30,
+                    "head": 84,
+                    "glaze": "curved"
+                  }
+                ],
+                "label": "Copied the outside walls of Level 1"
+              },
+              {
+                "t": "addMember",
+                "kind": "column",
+                "id": "covtjohb",
+                "el": {
+                  "at": [
+                    -9,
+                    -13
+                  ],
+                  "sec": {
+                    "mat": "timber",
+                    "grade": "TDF1",
+                    "b": 5.5,
+                    "d": 5.5
+                  }
+                },
+                "label": "Placed a column"
+              },
+              {
+                "t": "addMember",
+                "kind": "column",
+                "id": "covlz06l",
+                "el": {
+                  "at": [
+                    9,
+                    -13
+                  ],
+                  "sec": {
+                    "mat": "timber",
+                    "grade": "TDF1",
+                    "b": 5.5,
+                    "d": 5.5
+                  }
+                },
+                "label": "Placed a column"
+              },
+              {
+                "t": "addMember",
+                "kind": "beam",
+                "id": "bezag0fp",
+                "el": {
+                  "role": "beam",
+                  "a": {
+                    "at": [
+                      -27.625,
+                      -13
+                    ],
+                    "on": "wf7ndyx"
+                  },
+                  "b": {
+                    "at": [
+                      27.625,
+                      -13
+                    ],
+                    "on": "wop43f7"
+                  },
+                  "sec": {
+                    "mat": "built",
+                    "grade": "DF2",
+                    "b": 1.5,
+                    "d": 7.25,
+                    "n": 3
+                  }
+                },
+                "label": "Drew a beam"
+              },
+              {
+                "t": "setMember",
+                "id": "bezag0fp",
+                "set": {
+                  "use": "roof"
+                },
+                "label": "Load: roof"
+              },
+              {
+                "t": "addWin",
+                "id": "n8ocnel",
+                "wall": "w02c67x",
+                "s": 24.75,
+                "width": 6,
+                "sill": 30,
+                "head": 84,
+                "glaze": "curved"
+              },
+              {
+                "t": "addShape",
+                "id": "sha33uh7",
+                "shape": {
+                  "make": "extrude",
+                  "as": "roof",
+                  "at": {
+                    "o": [
+                      0,
+                      0,
+                      108
+                    ],
+                    "u": [
+                      1,
+                      0,
+                      0
+                    ],
+                    "v": [
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  "profile": {
+                    "pts": [
+                      {
+                        "p": [
+                          168,
+                          -222
+                        ]
+                      },
+                      {
+                        "p": [
+                          168,
+                          66
+                        ]
+                      },
+                      {
+                        "p": [
+                          -168,
+                          66
+                        ]
+                      },
+                      {
+                        "p": [
+                          -168,
+                          -222
+                        ]
+                      }
+                    ]
+                  },
+                  "slope": {
+                    "pitch": 6,
+                    "over": 12,
+                    "thick": 8,
+                    "on": [
+                      "w8kg0ru",
+                      "wop43f7",
+                      "w02c67x",
+                      "wf7ndyx"
+                    ],
+                    "by": {
+                      "0": null,
+                      "2": null
+                    }
+                  }
+                },
+                "label": "Put a roof over the walls"
+              }
+            ],
+            "created": 1798048278385,
+            "redo": []
+          }
+        }
+      }
+    },
+    "levelOrder": [
+      "unit-1",
+      "level-30n971"
+    ],
+    "activeLevel": "level-30n971",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    },
+    "name": "Test, two-storey house, its beam too shallow"
+  }
+}
