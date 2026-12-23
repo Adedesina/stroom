@@ -1088,8 +1088,8 @@ function stairPanel(el, id) {
       <li class="${pl && pl.R <= RULES.stairRiser.value + 1e-9 ? 'fix' : 'code'}">${esc(RULES.stairRiser.text)}: ${pl ? (Math.round(pl.R * 100) / 100) : '–'} in${R('stairRiser')}</li>
       <li class="${st.tread >= RULES.stairTread.value ? 'fix' : 'code'}">${esc(RULES.stairTread.text)}: ${st.tread} in${R('stairTread')}</li>
       <li class="${st.width >= RULES.stairWidth.value ? 'fix' : 'code'}">${esc(RULES.stairWidth.text)}: ${st.width} in${R('stairWidth')}</li>
-      <li class="${pl && pl.flightRise <= RULES.stairFlight.value ? 'fix' : 'code'}">${esc(RULES.stairFlight.text)}: ${pl ? Math.round(pl.flightRise) : '–'} in${R('stairFlight')}</li>
-      <li class="fix">${esc(RULES.stairHead.text)}: ${pl?.clear != null ? `${Math.floor(pl.clear)} in at the lowest point; the slab above opens over the last part of the climb` : 'the slab above is open over the whole stair'}${R('stairHead')}</li>
+      <li class="${pl && pl.flightRise <= RULES.stairFlight.ohio ? 'fix' : 'code'}">${esc(RULES.stairFlight.text)}: ${pl ? Math.round(pl.flightRise) : '–'} in${R('stairFlight')}</li>
+      <li class="${pl?.clear != null && pl.clear < RULES.stairHead.value ? 'code' : 'fix'}">${esc(RULES.stairHead.text)}: ${pl?.clear != null ? `${Math.floor(pl.clear)} in at the lowest point; the slab above opens over the last part of the climb` : 'the slab above is open over the whole stair'}${R('stairHead')}</li>
       <li class="${mine.some((c) => c.rule === 'stairLanding') ? 'code' : 'fix'}">${esc(RULES.stairLanding.text)}${R('stairLanding')}</li></ul>` : ''}
     ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
     <div class="row"><button id="stRot">Rotate (R)</button><button id="stDel">Delete</button></div>`;

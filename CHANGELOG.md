@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · advice checked against the code itself
+- Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.
+- Ohio's house code differs from the national model code on stairs, and Stroom now says both: steps up to 8¼ in high (the model code: 7¾), treads from 9 in deep (10), and at most 12 ft 4½ in climbed in one flight (12 ft 7 in). The model code's own numbers could not be opened, so they still say "to verify".
+- Corrected: a kitchen of its own is no longer told to be 7 ft wide. A 60 × 60 in lift car with a 36 in door is no longer called too small; the standard allows it. The 21 in beside a bathtub was called a code number and is not one.
+- In a stair's settings, headroom under 6 ft 8 in no longer gets a tick.
+
 ## Not released yet · real doors in 3D, and neighbours you can trust
 - Doors are doors in 3D now, not holes in the wall: a frame, a leaf with its panels, and a handle on the side away from the hinge. A wide door is a pair, a glass door has glass in a rim, a lift has two sliding panels. They stand shut; where the walls are cut open at 4 ft they stand open, the way the plan draws them. Elevations and sections show them too.
 - A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint.
