@@ -10,7 +10,7 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, ringArea } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, union, ringArea } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
@@ -24,6 +24,7 @@ import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
 import { KINDS as ROOFS, DIRS as ROOF_DIRS, LIMITS as ROOF_LIMITS, START as ROOF_START, over as roofOver, coverRings, asKind, nextDir, pitchName, slopeDeg, solved as roofNumbers } from './roof.js';
 import { roofOf } from './roofbuilt.js';
+import { KINDS as CASES, FRONTS, FITS, LIMITS as CASE_LIMITS, START as caseStart, asKind as caseKind, solve as solveCase, lineOf as caseLine, onFace, along as alongFace, wayRound, freeSide, stretched as caseStretched, shifted as caseShifted, nameOf as caseName } from './casework.js';
 import { FACES, PAINTS, WALL_LOOK, ROOF_LOOK, lookName, paintName } from './finish.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
@@ -659,6 +660,7 @@ function planBox() {
   const at = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
   for (const w of Object.values(state.walls)) for (const p of centerline(w)) at(p[0], p[1]);
   for (const f of A ? A.furn : []) { at(f.fp.x, f.fp.y); at(f.fp.x + f.fp.w, f.fp.y + f.fp.h); }
+  for (const r of A?.cases || []) for (const q of r.Q.outline) at(q[0], q[1]);
   return x0 === Infinity ? null : [x0, y0, x1, y1];
 }
 // how far above the drawing area the section on the sheet reaches, in cells: 3 of gap, the walls it cuts, its title (see drawSection)
@@ -713,6 +715,7 @@ function hitHandle(p) {
   if (spl) for (const l of spl.landings) if (dist(q, l.grip) < tol) return { kind: 'landing', id: sst.id, k: l.run };
   if (spl) for (const f of spl.frames) if (f.L > 0 && dist(q, runPoint(f, f.L / 2)) < tol) return { kind: 'runBend', id: sst.id, k: f.k };
   if (spl) for (const f of spl.frames) { if (dist(q, f.e) < tol) return { kind: 'runEnd', id: sst.id, k: f.k }; if (f.k > 0 && dist(q, f.s) < tol) return { kind: 'runStart', id: sst.id, k: f.k }; }
+  const run = ui.sel && state.cases?.[ui.sel]; if (run) { const P = caseLine(run.pts); for (let i = 0; i < P.length; i++) if (dist(q, P[i]) < tol * 1.2) return { kind: 'casePt', id: run.id, i }; }
   for (const r of ui.rounds || []) if (dist(q, r.at) < tol) return { kind: 'round', r };
   if (w) {
     const P = centerline(w);
@@ -996,6 +999,75 @@ function finishStair() {
   studio?.tray?.say?.(); return true;
 }
 function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
+// ---- closets and cabinets, drawn as one line along the walls (casework.js) ----
+// Press on a wall and drag, or click where it starts and where it ends: it follows the faces of the walls and turns every corner between them.
+// On open floor every click adds a side, and Enter, a double-click or a second click in the same place ends it. ui.caseDraft = { pts, on, was }: the
+// line so far, the place on a wall its last point stands on, and the steps before it, for Backspace. Nothing is added to the drawing until it ends.
+const caseLook = (kind = ui.caseKind || 'closet') => ({ ...caseStart(kind), ...(ui.caseLast?.[kind] || {}) });
+let faceSet = null;
+function wallFaces() { const geo = A.geo; if (faceSet?.geo !== geo) { const W = [...geo.walls.values()]; faceSet = { geo, R: W.length ? union(W.flatMap((w) => [...w.rings, ...w.openings.flatMap((o) => o.rings)].map((r) => (ringArea(r) < 0 ? [...r].reverse() : r)))) : [] }; } return faceSet.R; }
+function caseSpot(p, from = null) {
+  const q = [p.x, p.y], f = altDown ? null : onFace(wallFaces(), q, (lastPointerType === 'touch' ? 24 : 16) / view.scale, gridStep()); if (f) return f; if (altDown) return { p: q };
+  const g = gridStep(); if (!from) return { p: q.map((v) => snapTo(v, g)) }; const a = ui.cs?.a || 0, raw = Math.atan2(q[1] - from[1], q[0] - from[0]) - a, sq = Math.round(raw / (Math.PI / 4)) * (Math.PI / 4), an = Math.abs(raw - sq) < 0.2 ? sq + a : raw + a, L = snapTo((q[0] - from[0]) * Math.cos(an) + (q[1] - from[1]) * Math.sin(an), g); return { p: [from[0] + Math.cos(an) * L, from[1] + Math.sin(an) * L] };
+}
+const lengthOf = (P) => P.reduce((a, q, i) => (i ? a + dist(P[i - 1], q) : 0), 0);
+function caseLeg(D, h, exact = null) {
+  const R = D.on && h.r === D.on.r ? wallFaces()[h.r] : null, a = D.pts[D.pts.length - 1]; if (R) { const w = wayRound(R, D.on, h, D.way); if (exact == null) D.way = w; return alongFace(R, D.on, exact == null ? w : { ...w, len: exact }); }
+  D.way = null; if (exact == null) return [a, h.p]; const l = dist(a, h.p) || 1; return [a, [a[0] + ((h.p[0] - a[0]) * exact) / l, a[1] + ((h.p[1] - a[1]) * exact) / l]];
+}
+function caseRun(D, leg) { const pts = caseLine([...D.pts, ...leg.slice(1)]), free = pts.length > 1 ? freeSide(pts, wallFaces(), D.toward) : 1; return { ...caseLook(), pts, side: D.flip ? -free : free }; }
+const caseSays = (c, Q) => (Q.say ? Q.say : `${fmtIn(Math.round(Q.length * 2) / 2)}${Q.corners.length ? ` · ${Q.corners.length} corner${Q.corners.length > 1 ? 's' : ''}` : ''}`);
+function caseHover(p) {
+  const D = ui.caseDraft, h = caseSpot(p, D?.pts.at(-1)); ui.snap = null; if (!D) { ui.caseGhost = null; ui.stairTip = { at: h.p, text: h.r != null ? (h.corner ? 'Start in this corner' : 'Start on this wall') : 'Start here' }; ui.caseAt = h; paint(); return; }
+  const leg = caseLeg(D, h); D.here = h; D.leg = lengthOf(leg); const c = caseRun(D, leg); if (c.pts.length < 2) { ui.caseGhost = null; ui.stairTip = { at: h.p, text: 'Now where it ends: it turns the corners by itself' }; paint(); return; }
+  const Q = solveCase(c); ui.caseGhost = { id: 'ghost', c, Q }; ui.caseAt = h; ui.stairTip = { at: h.p, text: caseSays(c, Q) }; paint();
+}
+function caseTake(p, { more = false, end = false } = {}) {
+  const D = ui.caseDraft, h = caseSpot(p, D.pts.at(-1)), leg = caseLeg(D, h); if (lengthOf(leg) < 0.25) { if (D.pts.length > 1) return caseFinish(); return caseHover(p); }
+  D.was.push({ pts: D.pts, on: D.on }); const same = D.on && h.r === D.on.r; D.pts = caseLine([...D.pts, ...leg.slice(1)]); D.on = h.r != null ? h : null; D.way = null; D.leg = 0; if ((same && !more) || end) return caseFinish(); caseHover(p); studio?.tray?.say?.();
+}
+function caseDrop() { ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); }
+function caseBack() { const D = ui.caseDraft; if (!D) return false; const w = D.was.pop(); if (!w) { caseDrop(); return true; } D.pts = w.pts; D.on = w.on; D.way = null; D.leg = 0; if (lastMove) caseHover(toCell(lastMove)); else paint(); return true; }
+function caseFinish() {
+  const D = ui.caseDraft; if (!D || D.pts.length < 2) { caseDrop(); return false; } const c = caseRun({ ...D, pts: D.pts }, [D.pts.at(-1)]), Q = solveCase(c); if (Q.say) { toast(`Not drawn: ${Q.say[0].toLowerCase()}${Q.say.slice(1)}`); caseDrop(); return false; }
+  const id = rid('cs'); ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; ui.stairTip = null; commit({ t: 'addCase', id, run: c, label: `Drew ${/^[aeiou]/i.test(caseName(c)) ? 'an' : 'a'} ${caseName(c).toLowerCase()}` }); if (!state.cases?.[id]) return false; setTool('select'); selectIds([id]); return true;
+}
+// one end of a run dragged along the walls: it turns on round the next corner, or back. A corner, or an end on open floor (or with Alt), goes where it is put
+function casePoint(D, c, p) {
+  const P = caseLine(c.pts), n = P.length - 1, i = D.i, last = i === n, F = wallFaces(), E = last ? P[0] : P[n], free = () => ({ pts: P.map((q, j) => (j === i ? caseSpot(p, P[i ? i - 1 : 1]).p : q)), side: c.side }); if (altDown || (i && !last)) return free();
+  const e = onFace(F, E, 0.02, 0); if (!e || !P.every((q) => onFace([F[e.r]], q, 0.02, 0))) return free(); const R = F[e.r], g = gridStep(); let h = onFace([R], [p.x, p.y], 1e6, 0); const v = R[(h.i + 1) % R.length], l = dist(R[h.i], v) || 1, near = Math.min(l / 3, 16 / view.scale), t = h.t < near ? 0 : l - h.t < near ? l : Math.round(h.t / g) * g; h = { ...h, t };
+  D.way = wayRound(R, e, h, D.way || wayOf(R, e, P, last)); const pts = alongFace(R, e, D.way); return pts.length < 2 ? null : { pts: last ? pts : pts.reverse(), side: freeSide(pts, F) };
+}
+// which way round the walls a run goes now, from its still end: the way that passes through its own corners
+const wayOf = (R, e, P, last) => { const o = onFace([R], last ? P[P.length - 1] : P[0], 0.02, 0), L = lengthOf(P); if (!o) return null; const a = wayRound(R, e, o), b = wayRound(R, e, o, { dir: -a.dir, len: 1e9 }); return Math.abs(a.len - L) <= Math.abs(b.len - L) ? a : b; };
+function caseSet(id, set, label) {
+  const c = state.cases?.[id]; if (!c) return false; if (c.lock) { toast('Locked. Press L to unlock it.'); return false; } for (const [k, v] of Object.entries(set)) { const L = CASE_LIMITS[k]; if (L && v != null && !(v >= L[0] && v <= L[1])) { toast(`${{ d: 'A depth', h: 'A height', z: 'A height off the floor', unit: 'A door width' }[k] || 'A size'} from ${fmtIn(L[0])} to ${fmtIn(L[1])} can be built`); return false; } }
+  const next = { ...c, ...set }, Q = solveCase(next); if (Q.say && !solveCase(c).say) { toast(`Not changed: ${Q.say[0].toLowerCase()}${Q.say.slice(1)}`); return false; } if (!set.pts && !set.fit) { const keep = Object.fromEntries(['d', 'h', 'z', 'front', 'unit', 'two', 'look'].filter((k) => k in set).map((k) => [k, set[k]])); if (set.kind) ui.caseKind = set.kind; else (ui.caseLast ||= {})[c.kind] = { ...(ui.caseLast[c.kind] || {}), ...keep }; } return commit({ t: 'setCase', id, set, label });
+}
+// a sink, a cooktop or a gap let into a run: in the middle of the longest free stretch of its front
+function caseFit(id, k) {
+  const c = state.cases[id], Q = solveCase(c), w = FITS[k].w, free = [], over = (f) => f.w / CELL_IN / 2; for (let i = 0; i < Q.n; i++) { let a = Math.max(0, Q.lo(i, Q.D)); for (const f of Q.fits.filter((f) => f.i === i && f.ok).sort((p, q) => p.a - q.a)) { free.push([i, a, f.a]); a = f.b; } free.push([i, a, Math.min(Q.L[i], Q.hi(i, Q.D))]); } void over;
+  const best = free.sort((a, b) => b[2] - b[1] - (a[2] - a[1]))[0]; if (!best || (best[2] - best[1]) * CELL_IN < w + 0.01) return toast(`No free stretch of ${fmtIn(w)} for ${k === 'gap' ? 'a gap' : `a ${FITS[k].t.toLowerCase()}`}`); const at = Math.round((Q.S[best[0]] + (best[1] + best[2]) / 2) * CELL_IN * 2) / 2; caseSet(id, { fit: [...(c.fit || []), { k, at, w }] }, k === 'gap' ? 'Left a gap for an appliance' : `Let in a ${FITS[k].t.toLowerCase()}`);
+}
+const caseText = (id) => { const c = state.cases[id], Q = A.cases.find((x) => x.id === id)?.Q || solveCase(c), n = Q.units.filter((u) => ['doors', 'slide', 'drawers'].includes(u.k)).length; return `${caseSays(c, Q)}${n && !Q.say ? ` · ${n} ${c.front === 'drawers' ? (n > 1 ? 'drawer stacks' : 'drawer stack') : n > 1 ? 'doors' : 'door'}` : ''}`; };
+function casePanel(el, id) {
+  const c = state.cases[id], K = CASES[c.kind], Q = solveCase(c), mine = A.checks.filter((x) => x.case === id && (x.kind !== 'code' || ui.lens.code)), look = c.look || {}, opt = (L, now) => L.map(([k, t]) => `<option value="${k}" ${k === (now ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join(''), paint = (i, now) => `<select id="${i}">${opt([['', 'As drawn'], ...PAINTS.map(([t, v]) => [v, t]), ...(now && !PAINTS.some(([, v]) => v === now) ? [[now, now]] : [])], now)}</select>`;
+  el.innerHTML = `<h3>${esc(caseName(c))}</h3><p class="muted">${esc(caseText(id))}</p><div class="props">
+      <label>Kind<select id="csK">${opt(Object.entries(CASES).map(([k, v]) => [k, v.t]), c.kind)}</select></label><label>Front<select id="csF">${opt(K.fronts.map((k) => [k, FRONTS[k]]), c.front)}</select></label>
+      <label>Depth<input id="csD" type="text" value="${fmtIn(c.d)}"></label><label>Height<input id="csH" type="text" value="${fmtIn(c.h)}"></label><label title="How far off the floor it hangs">Off the floor<input id="csZ" type="text" value="${fmtIn(c.z || 0)}"></label>
+      <label title="No door, drawer or shelf is wider than this. Empty: what is usual">${c.front === 'open' ? 'Bays up to' : 'Doors up to'}<input id="csU" type="text" value="${c.unit ? fmtIn(c.unit) : ''}" placeholder="usual"></label>
+      ${c.kind === 'closet' ? `<label>Hanging rails<select id="csT">${opt([['', 'One'], ['2', 'Two, one over the other']], c.two ? '2' : '')}</select></label>` : ''}<label>Paint${paint('csC', look.color)}</label>${K.top ? `<label>Worktop${paint('csW', look.top)}</label>` : ''}</div>
+    <h4>Its sides, along the back</h4><div class="props">${Q.L.map((l, i) => `<label>Side ${i + 1}<input data-side="${i}" type="text" value="${fmtIn(Math.round(l * CELL_IN * 8) / 8)}"></label>`).join('')}</div>
+    ${(c.fit || []).length ? `<h4>Let into it</h4><div class="props">${c.fit.map((f, i) => `<label title="From the start of the run to its middle">${FITS[f.k].t} at<input data-at="${i}" type="text" value="${fmtIn(f.at)}"></label><label>${FITS[f.k].t} width<input data-wide="${i}" type="text" value="${fmtIn(f.w)}"></label><button data-out="${i}">Take it out</button>`).join('')}</div>` : ''}
+    ${c.kind === 'base' ? `<div class="row">${Object.entries(FITS).map(([k, v]) => btn(`csAdd_${k}`, `+ ${v.t}`)).join('')}</div>` : ''}<div class="row">${btn('csFlip', 'Other side of its line')}${btn('csDel', 'Delete')}</div>
+    ${mine.length ? `<h4>Issues</h4><ul>${mine.map((x) => `<li class="${x.level}">${esc(x.msg)}</li>`).join('')}</ul>` : ''}<p class="hint">One piece from end to end. Drag either end along the wall and it turns the next corner by itself; the doors are shared out again every time.</p>`;
+  const size = (i, k, t, zero = false) => num2($(i), (v) => { if (k === 'unit' && !String(v).trim()) return caseSet(id, { unit: null }, 'Doors of the usual width'); const n = /^\s*0\s*$/.test(v) && zero ? 0 : /^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v); if (n == null) return toast('Type a size like 24, 2\'6 or 60cm'); caseSet(id, { [k]: n }, `${t} ${fmtIn(n)}`); });
+  $('csK').onchange = (e) => caseSet(id, { kind: e.target.value, ...caseKind(c, e.target.value) }, `Made it ${CASES[e.target.value].t.toLowerCase()}`); $('csF').onchange = (e) => caseSet(id, { front: e.target.value }, `Front: ${FRONTS[e.target.value].toLowerCase()}`); size('csD', 'd', 'Depth'); size('csH', 'h', 'Height'); size('csZ', 'z', 'Off the floor', true); size('csU', 'unit', 'Doors up to'); if ($('csT')) $('csT').onchange = (e) => caseSet(id, { two: e.target.value ? true : null }, e.target.value ? 'Two hanging rails' : 'One hanging rail');
+  for (const [i, k] of [['csC', 'color'], ['csW', 'top']]) if ($(i)) $(i).onchange = (e) => { const n = { ...look, [k]: e.target.value }; if (!n[k]) delete n[k]; caseSet(id, { look: Object.keys(n).length ? n : null }, 'Painted it'); };
+  el.querySelectorAll('[data-side]').forEach((b) => num2(b, (v) => caseSide(id, +b.dataset.side, lenIn(v)))); el.querySelectorAll('[data-at]').forEach((b) => num2(b, (v) => { const n = lenIn(v); if (n != null) caseSet(id, { fit: c.fit.map((f, i) => (i === +b.dataset.at ? { ...f, at: n } : f)) }, `Moved a ${FITS[c.fit[+b.dataset.at].k].t.toLowerCase()}`); })); el.querySelectorAll('[data-wide]').forEach((b) => num2(b, (v) => { const n = /^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v); if (!(n >= CASE_LIMITS.w[0] && n <= CASE_LIMITS.w[1])) return toast('Type a width from 9 in to 8 ft'); caseSet(id, { fit: c.fit.map((f, i) => (i === +b.dataset.wide ? { ...f, w: n } : f)) }, 'Changed a width'); })); el.querySelectorAll('[data-out]').forEach((b) => (b.onclick = () => caseSet(id, { fit: c.fit.filter((_, i) => i !== +b.dataset.out) }, `Took out a ${FITS[c.fit[+b.dataset.out].k].t.toLowerCase()}`)));
+  for (const k of Object.keys(FITS)) if ($(`csAdd_${k}`)) $(`csAdd_${k}`).onclick = () => caseFit(id, k); $('csFlip').onclick = () => caseSet(id, { side: -(c.side || 1) }, 'Put it on the other side of its line'); $('csDel').onclick = delSelected;
+}
+function caseSide(id, i, inches) { if (!(inches >= 6 && inches <= 12000)) return toast('Type a length like 8, 8\'6 or 2.4m'); caseSet(id, caseStretched(state.cases[id], i, inches), `Side ${i + 1} of it ${fmtIn(inches)}`); }
 function stairPanel(el, id) {
   if (isLift(state.stairs[id])) { liftPanel(el, id); return; }
   const st = state.stairs[id], pl = (A.stairs || []).find((x) => x.id === id), mine = A.checks.filter((c) => c.stair === id);
@@ -1075,6 +1147,7 @@ function pickAll(p) {
   }
   // overlapping pieces: the selected one first (so a fresh copy can be dragged off its original), then the one drawn on top
   for (let i = A.furn.length - 1; i >= 0; i--) { const f = A.furn[i], R = f.fp; if (f.f.hide) continue; if (p.x >= R.x && p.x <= R.x + R.w && p.y >= R.y && p.y <= R.y + R.h) out.push({ id: f.f.id, kind: 'furniture', pri: 1, d: (ui.selSet.has(f.f.id) ? 0 : 1) + (A.furn.length - i) * 1e-4 }); }
+  for (const r of A.cases || []) if (!r.c.hide && (r.Q.built.length ? r.Q.built : [r.Q.outline]).some((R) => R.length && inPoly(q, R))) out.push({ id: r.id, kind: 'case', pri: 1, d: 1.5 - ((r.c.z || 0) > 40 ? 0.1 : 0) - (ui.selSet.has(r.id) ? 1 : 0) });
   for (const w of Object.values(state.walls)) {
     const c = closest(centerline(w), q), tol = Math.max(wallT(w) / 2 + 2 * px, 6 * px);
     if (c.d <= tol) out.push({ id: w.id, kind: 'wall', pri: 2, d: c.d });
@@ -1085,11 +1158,11 @@ function pickAll(p) {
   return out.filter((c) => mayPick(c.id)).sort((a, b) => a.pri - b.pri || a.d - b.d);
 }
 // only furniture, only walls: what the Select tray was set to
-const PICKS = { furniture: (id) => state.furn[id], wall: (id) => state.walls[id], opening: (id) => state.doors[id] || state.wins[id], stair: (id) => state.stairs?.[id], roof: (id) => state.roofs?.[id] };
+const PICKS = { furniture: (id) => state.furn[id], wall: (id) => state.walls[id], opening: (id) => state.doors[id] || state.wins[id], stair: (id) => state.stairs?.[id], roof: (id) => state.roofs?.[id], case: (id) => state.cases?.[id] };
 const mayPick = (id) => !PICKS[ui.pickOnly] || !!PICKS[ui.pickOnly](id);
 function inPoly([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
 const withGroup = (id) => { const g = groupOf(state, id); return g ? state.groups[g].filter((x) => entity(x)) : [id]; };
-const entity = (id) => state.walls[id] || state.doors[id] || state.wins[id] || state.furn[id] || state.stairs?.[id] || state.roofs?.[id];
+const entity = (id) => state.walls[id] || state.doors[id] || state.wins[id] || state.furn[id] || state.stairs?.[id] || state.roofs?.[id] || state.cases?.[id];
 function selectIds(ids, how = 'replace') {
   if (how === 'replace') ui.selSet.clear();
   for (const id of ids) { if (how === 'remove') ui.selSet.delete(id); else if (how === 'toggle' && ui.selSet.has(id)) ui.selSet.delete(id); else ui.selSet.add(id); }
@@ -1108,6 +1181,7 @@ function boxPick(b) {
   for (const w of Object.values(state.walls)) { const P = centerline(w); if (b.crossing ? touches(P) : P.every(inside)) ids.push(w.id); }
   for (const g of [...A.doors, ...(A.wins || [])]) { if (g.entry || g.virtual) continue; if (b.crossing ? touches(g.P) : g.P.every(inside)) ids.push(g.id); }
   for (const f of A.furn) { if (f.f.hide) continue; const F = f.fp, C = [[F.x, F.y], [F.x + F.w, F.y], [F.x + F.w, F.y + F.h], [F.x, F.y + F.h]]; if (b.crossing ? (C.some(inside) || (F.x <= x0 && F.x + F.w >= x1 && F.y <= y0 && F.y + F.h >= y1) || touches([...C, C[0]])) : C.every(inside)) ids.push(f.f.id); }
+  for (const r of A.cases || []) { if (r.c.hide || !r.Q.n) continue; const O = r.Q.outline; if (b.crossing ? touches([...O, O[0]]) : O.every(inside)) ids.push(r.id); }
   return [...new Set(ids.filter(mayPick).flatMap(withGroup))];
 }
 function segHit(a, b, c, d) { const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]], den = r[0] * s[1] - r[1] * s[0]; if (Math.abs(den) < 1e-12) return false; const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / den, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den; return t >= 0 && t <= 1 && u >= 0 && u <= 1; }
@@ -1135,6 +1209,7 @@ cv.addEventListener('pointerdown', (e) => {
   ui.hover = null;
   if (ui.tool === 'stair' || ui.tool === 'lift') { stairClick(p); studio?.tray?.say?.(); return; }
   if (ui.tool === 'circle') { circleClick(p); return; }
+  if (ui.tool === 'case') { if (!ui.caseDraft) { const h = caseSpot(p); ui.caseDraft = { pts: [h.p], on: h.r != null ? h : null, was: [], leg: 0, toward: null }; drag = { mode: 'caseDraw', start }; caseHover(p); studio?.tray?.say?.(); } else { drag = { mode: 'caseDraw', start, next: true }; caseHover(p); } return; }
   if (ui.setIn) { const L = pickAll(p), c = L.find((x) => x.kind === 'wall'); if (!L[0] || L[0].kind === 'wall') { preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } return; } }
   if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
@@ -1148,6 +1223,7 @@ cv.addEventListener('pointerdown', (e) => {
     drag = { mode: 'rotate', start, ids: gp.ids, c: gp.c, furnOnly: gp.furnOnly, a0: Math.atan2(gp.at[1] - gp.c[1], gp.at[0] - gp.c[0]) }; setState('drag:rotate'); return;
   }
   const hd = hitHandle(p);
+  if (hd && hd.kind === 'casePt') { if (locked(state, hd.id)) { toast('Locked. Press L to unlock it.'); return; } drag = { mode: 'casePt', id: hd.id, i: hd.i, start }; setState('drag:end'); return; }
   if (hd && hd.kind === 'round') { drag = { mode: 'round', r: hd.r, start, id: rid('w') }; setState('drag:round'); return; }
   if (hd) {
     if (locked(state, hd.id)) { selectIds([hd.id]); toast('The wall is locked. Press L to unlock it.'); return; }
@@ -1170,6 +1246,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (ui.selSet.size > 1) { drag = { mode: 'moveSel', start, p0: p, ids: [...ui.selSet] }; setState('drag:selection'); return; }
   if (locked(state, top.id)) { toast('Locked. Press L to unlock it.'); return; }
   if (top.kind === 'door' || top.kind === 'window') { drag = { mode: 'opening', kind: top.kind === 'door' ? 'door' : 'window', id: top.id, part: top.part, wasSel, start }; setState('drag:opening'); return; }
+  if (top.kind === 'case') { drag = { mode: 'moveSel', start, p0: p, ids: [top.id] }; setState('drag:case'); return; }
   if (top.kind === 'roof') { drag = { mode: 'moveSel', start, p0: p, ids: [top.id] }; setState('drag:roof'); return; }
   if (top.kind === 'stair') { drag = { mode: 'moveSel', start, p0: p, ids: [top.id] }; setState('drag:stair'); return; }
   if (top.kind === 'furniture') { const f = state.furn[top.id]; drag = { mode: 'furn', id: f.id, type: f.type, dx: p.x - f.x, dy: p.y - f.y, start, rot: f.rot }; setState('drag:furniture'); return; }
@@ -1187,13 +1264,14 @@ function hoverHint(p) {
   }
   if (ui.grip && dist([p.x, p.y], ui.grip.at) < 10 / view.scale) return { x: p.x, y: p.y, text: ui.grip.furnOnly ? 'drag to turn · quarter turns' : 'drag to turn · 15° steps, walls · Alt free' };
   const hd = hitHandle(p);
-  if (hd) return { x: p.x, y: p.y, text: hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.kind === 'via' ? (hd.add ? 'drag to add a point' : 'drag to reshape · double-click to remove') : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
+  if (hd) return { x: p.x, y: p.y, text: hd.kind === 'casePt' ? 'drag along the wall: it turns the corners' : hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.kind === 'via' ? (hd.add ? 'drag to add a point' : 'drag to reshape · double-click to remove') : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
   const list = pickAll(p), top = list[0];
   ui.hoverId = top?.id || null;
   if (top) {
     const more = list.length > 1 ? ` · Tab: ${list.length} here` : '';
     if (top.kind === 'door') return { x: p.x, y: p.y, text: (top.part === 'swing' ? 'door · click to select' : 'door · drag to move · click to flip') + more };
     if (top.kind === 'window') return { x: p.x, y: p.y, text: 'window · drag to move' + more };
+    if (top.kind === 'case') return { x: p.x, y: p.y, text: `${caseName(state.cases[top.id]).toLowerCase()} · drag to move, or drag an end` + more };
     if (top.kind === 'roof') return { x: p.x, y: p.y, text: `${ROOFS[state.roofs[top.id]?.kind] || 'roof'} · drag to move, R turns it` + more };
     if (top.kind === 'stair') return { x: p.x, y: p.y, text: (isLift(state.stairs[top.id] || {}) ? 'lift' : 'stair') + ' · drag to move · R turns, M mirrors' + more };
     if (top.kind === 'furniture') return { x: p.x, y: p.y, text: (names[state.furn[top.id].sym] || CATALOG[state.furn[top.id].type]?.name || 'furniture').toLowerCase() + ' · drag to move · R turns' + more };
@@ -1238,6 +1316,7 @@ cv.addEventListener('pointermove', (e) => {
     if (DRAWS.has(ui.tool)) { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
     if (ui.tool === 'stair' || ui.tool === 'lift') { stairHover(p); return; }
     if (ui.tool === 'circle') { circleHover(p); return; }
+    if (ui.tool === 'case') { caseHover(p); return; }
     if (h || was) paint();
     return;
   }
@@ -1261,6 +1340,8 @@ cv.addEventListener('pointermove', (e) => {
   const W = state.shell.w, H = state.shell.h;
   if (drag.mode === 'pan') { view.ox = drag.ox + e.clientX - drag.start.x; view.oy = drag.oy + e.clientY - drag.start.y; ui.rounds = roundHandles(); paint(); return; }
   if (drag.mode === 'chainClick') { chainPreview(e); return; }
+  if (drag.mode === 'caseDraw') { if (ui.caseDraft) caseHover(toCell(e)); return; }
+  if (drag.mode === 'casePt') { const c = state.cases[drag.id], q = casePoint(drag, c, toCell(e)); if (!q) return; if (drag.i === 0) Object.assign(q, caseShifted(c, (lengthOf(q.pts) - lengthOf(c.pts)) * CELL_IN)); const Q = solveCase({ ...c, ...q }); ui.stairTip = { plate: true, at: q.pts[drag.i === 0 ? 0 : q.pts.length - 1], text: caseSays({ ...c, ...q }, Q) }; drag.op = Q.say ? null : { t: 'setCase', id: drag.id, set: q, label: 'Drew it longer or shorter' }; if (drag.op) previewOp(drag.op); else { ui.hover = { x: p.x, y: p.y, text: Q.say }; paint(); } return; }
   if (drag.mode === 'box') {
     ui.box = { x0: drag.x0, y0: drag.y0, x1: p.x, y1: p.y, crossing: p.x < drag.x0 };
     ui.hover = { x: p.x, y: p.y, text: ui.box.crossing ? 'crossing · touches' : 'window · wholly inside' }; paint(); return;
@@ -1453,6 +1534,8 @@ cv.addEventListener('pointerup', (e) => {
     if (d.op) { ui.selSet.clear(); ui.selSet.add(d.op.id); commit(d.op); } else paint();
     return;
   }
+  if (d.mode === 'caseDraw') { setState('idle'); if (!ui.caseDraft) return; const far = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) > 8; if (d.next || far) caseTake(toCell(e), { more: e.shiftKey, end: far && !d.next }); return; }
+  if (d.mode === 'casePt') { ui.stairTip = null; preview = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'chainClick') {
     if (!chain) return;
     chainPreview(e);      // the wall ends where you clicked, not where the pointer last hovered
@@ -1490,7 +1573,7 @@ function cancelDrag() {
   setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
 }
 cv.addEventListener('dblclick', (e) => {
-  if (chain) { endChain(); return; }
+  if (chain) { endChain(); return; } if (ui.caseDraft) { caseFinish(); return; }
   if (ui.tool !== 'select') return;
   const p = toCell(e), hd = hitHandle(p);
   if (hd?.kind === 'via') {      // a point of a curve: a double-click takes it out
@@ -1616,7 +1699,7 @@ let clip = null;
 // a number typed while drawing or moving (no field to click first): Enter applies it, Esc clears it
 const NUMKEY = /^[0-9.'"\-\/<a-z ]$/i;   // (a turn takes degrees: 30, -45)
 function numericTarget() {
-  if (chain) return 'Length';
+  if (chain || ui.caseDraft) return 'Length';
   if (drag && (drag.mode === 'wallDraw')) return 'Length';
   if (drag && drag.mode === 'rotate') return 'Turn';
   if (drag && ['moveSel', 'furn', 'translate', 'wall'].includes(drag.mode) && drag.dv) return 'Move';
@@ -1643,6 +1726,7 @@ function applyNumeric() {
   }
   const v = parseLength(ui.numeric), kind = numericTarget(); ui.numeric = null;
   if (!v) { toast('Type a length like 12, 12\'6, 150", 3.2m (add <45 for an angle)'); paint(); return; }
+  if (kind === 'Length' && ui.caseDraft) { const D = ui.caseDraft, far = v.inches / CELL_IN; if (!D.here || !(D.leg > 0.05)) { toast('Point the way it goes, then type its length'); return; } const leg = caseLeg(D, D.here, far), same = D.on && D.here.r === D.on.r; D.was.push({ pts: D.pts, on: D.on }); D.pts = caseLine([...D.pts, ...leg.slice(1)]); D.on = null; D.way = null; D.leg = 0; if (drag?.mode === 'caseDraw') drag = null; if (same) caseFinish(); else if (lastMove) caseHover(toCell(lastMove)); return; }
   if (kind === 'Length') {
     const from = chain ? chain.a : drag.a, toward = ui.snap ? [ui.snap.x, ui.snap.y] : [from[0] + 1, from[1]];
     const b0 = atLength(from, toward, v.inches, v.angle, ui.cs);
@@ -1682,7 +1766,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
   if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } doUndo(); return; }
-  if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn)].filter((id) => !entity(id).hide)); return; }
+  if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn), ...Object.keys(state.cases || {})].filter((id) => !entity(id).hide)); return; }
   if (mod && k === 'd') { e.preventDefault(); run(duplicateOp(state, selIds())); return; }
   if (mod && k === 'c') { const c = copyOf(state, selIds()); if (c) { clip = c; toast(`Copied ${what(state, selIds())}`); } return; }
   if (mod && k === 'x') { const c = copyOf(state, selIds()); if (c) { clip = c; delSelected(); } return; }
@@ -1700,12 +1784,14 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (ui.tool === 'circle' && ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
     if ((ui.tool === 'stair' || ui.tool === 'lift') && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return; }
+    if (ui.caseDraft) { if (drag?.mode === 'caseDraw') { drag = null; setState('idle'); } caseDrop(); return; }
     if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; }
     if (cancelDrag()) return;
     if (chain) { endChain(); return; }
     ui.cycle = null; selectIds([]); return;
   }
   if (e.key === 'Enter' && chain) { endChain(); return; }
+  if (ui.caseDraft) { if (e.key === 'Enter') { e.preventDefault(); if (ui.caseDraft.pts.length < 2 && ui.caseGhost && lastMove) caseTake(toCell(lastMove), { end: true }); else caseFinish(); return; } if (e.key === 'Backspace') { e.preventDefault(); caseBack(); return; } if (e.key === 'Tab') { e.preventDefault(); ui.caseDraft.flip = !ui.caseDraft.flip; if (lastMove) caseHover(toCell(lastMove)); return; } }
   if (ui.tool === 'stair' && ui.stairDraft) { if (e.key === 'Enter') { e.preventDefault(); finishStair(); return; } if (e.key === 'Backspace') { e.preventDefault(); stairBack(); return; } }
   if (e.key === 'Backspace' && chain?.pts) { e.preventDefault(); curveBack(); return; }
   if (e.key === 'Tab' && chain && ui.snap?.alt > 1) {   // while drawing: the next of several directions a hair apart
@@ -1723,6 +1809,7 @@ window.addEventListener('keydown', (e) => {
   if (k === 'a') setTool('arc');
   if (k === 'c') setTool('curve');
   if (k === 't' && !mod) setTool('stair');
+  if (k === 'j' && !mod) setTool('case');
   if (k === 'u' && !mod) setTool('lift');
   if (k === 'i' && !mod) { showElevation(); return; }
   if (e.key === 'Delete' || e.key === 'Backspace') delSelected();
@@ -1777,13 +1864,13 @@ function toggleFlag(flag) {
   commit({ t: 'setFlags', ids, set: { [flag]: on }, label: `${on ? (flag === 'lock' ? 'Locked' : 'Hid') : (flag === 'lock' ? 'Unlocked' : 'Showed')} ${what(state, ids)}` });
   if (flag === 'hide' && on) selectIds([]);
 }
-function showAll() { const ids = [...Object.values(state.furn), ...Object.values(state.doors)].filter((x) => x.hide).map((x) => x.id); if (!ids.length) { toast('Nothing is hidden'); return; } commit({ t: 'setFlags', ids, set: { hide: false }, label: `Showed ${ids.length} hidden item${ids.length > 1 ? 's' : ''}` }); }
+function showAll() { const ids = [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].filter((x) => x.hide).map((x) => x.id); if (!ids.length) { toast('Nothing is hidden'); return; } commit({ t: 'setFlags', ids, set: { hide: false }, label: `Showed ${ids.length} hidden item${ids.length > 1 ? 's' : ''}` }); }
 
 function delSelected() {
   const ids = selIds(); if (!ids.length) return;
   const L = ids.filter((id) => locked(state, id)); if (L.length) { toast('Locked items stay. Press L to unlock them first.'); return; }
   ui.selSet.clear();
-  const ops = ids.map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]) } : state.roofs?.[id] ? { t: 'delRoof', id } : { t: 'delWin', id });
+  const ops = ids.map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]) } : state.roofs?.[id] ? { t: 'delRoof', id } : state.cases?.[id] ? { t: 'delCase', id, label: `Removed a ${caseName(state.cases[id]).toLowerCase()}` } : { t: 'delWin', id });
   commit(ops.length === 1 ? ops[0] : { t: 'batch', ops, label: `Deleted ${ids.length} items` });
 }
 // R turns one piece of furniture a quarter turn in place (as before); anything else turns 90 degrees about its middle
@@ -1813,7 +1900,7 @@ function setTool(t) {
   if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
   if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
-  ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
+  ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }
   renderDraw(); syncInsp(); paint();
@@ -1887,6 +1974,7 @@ function panelBody() {
   }
   if (id && state.stairs?.[id]) { stairPanel(el, id); return; }
   if (id && state.roofs?.[id]) { roofPanel(el, id); return; }
+  if (id && state.cases?.[id]) { casePanel(el, id); return; }
   if (id && state.furn[id]) {
     const p = A.furn.find((x) => x.f.id === id), mine = A.checks.filter((c) => c.furn === id);
     el.innerHTML = `<h3>${esc(p.def.name)}</h3><p class="muted">${p.win} × ${p.din} in · in ${p.room ? p.room.name : 'no room'}</p>
@@ -2475,7 +2563,7 @@ const pick = (id) => $(id).click(), one = () => { const i = selIds(); return i.l
 const px = ([x, y]) => [view.ox + x * view.scale, view.oy + y * view.scale];
 const around = (P) => { const q = P.map(px), xs = q.map((a) => a[0]), ys = q.map((a) => a[1]), x = Math.min(...xs), y = Math.min(...ys); return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }; };
 const rectOf = (r) => [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]];
-const outlineOf = (id, a = current().A, s = current().s) => { const f = a.furn.find((q) => q.f.id === id), g = a.geo.walls.get(id), o = [...a.doors, ...(a.wins || [])].find((q) => q.id === id), t = (a.stairs || []).find((q) => q.id === id); const rf = s.roofs?.[id]; return rf ? rectOf({ x: rf.x, y: rf.y, w: rf.w, h: rf.d }) : f ? rectOf(f.draw) : g ? g.P : o ? (s.doors[id] && o.leaf ? o.P : o.P) : t ? t.outline : null; };
+const outlineOf = (id, a = current().A, s = current().s) => { const f = a.furn.find((q) => q.f.id === id), g = a.geo.walls.get(id), o = [...a.doors, ...(a.wins || [])].find((q) => q.id === id), t = (a.stairs || []).find((q) => q.id === id); const rf = s.roofs?.[id], cs = (a.cases || []).find((q) => q.id === id); return cs ? cs.Q.outline : rf ? rectOf({ x: rf.x, y: rf.y, w: rf.w, h: rf.d }) : f ? rectOf(f.draw) : g ? g.P : o ? (s.doors[id] && o.leaf ? o.P : o.P) : t ? t.outline : null; };
 const flashFor = (key) => { ui.flash = key; paint(); };
 const turned = (ids, d) => { const r = turnOp(ids, d); return r.op || null; };
 const turnWhy = { rev: -1, id: null, by: {} };
@@ -2491,8 +2579,8 @@ const api = {
   whole: (inset, v = view) => { const B = planBox(); if (!B) return false; const x0 = v.ox + B[0] * v.scale, x1 = v.ox + B[2] * v.scale, y0 = v.oy + B[1] * v.scale, y1 = v.oy + B[3] * v.scale, k = v.scale / api.fitted(inset).scale; return x0 > -2 && y0 > -2 && x1 < cv.clientWidth + 2 && y1 < cv.clientHeight + 2 && k > 0.55 && k < 1.6; },
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
   facing: () => { const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(state.walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
-  addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook,
-  ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.roofs || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
+  caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook,
+  ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,
   // would the piece fit at this angle? The whole floor is checked once for each quarter, and kept until something changes
@@ -2509,7 +2597,7 @@ const api = {
   see3: (k) => { pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, play: () => pick('play'), fork: doFork,
   roofOpen: () => !!stack?.sky?.length, switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
-  empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || drag || chain || ui.stairDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,
+  empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || drag || chain || ui.stairDraft || ui.caseDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,
   // where the card may stand: the thing itself, what belongs to it, and what lies round it, in pixels
   box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   dragging: () => !!(drag && drag.moved && drag.mode !== 'pan') || !!placing, stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,

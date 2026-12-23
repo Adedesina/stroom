@@ -599,6 +599,45 @@ def _(a):
     ok = on and size == [-.5, -.5, 41, 33, 'x'] and pick and turned['dir'] == 'y' and back == 'x' and v0['closed'] and v1['closed'] and v1['vol'] > v0['vol'] and abs(top - (a.ev('__rg.state.clearH ?? 96') + 99)) < .01 and gone == 0 and again == 1
     return ok, f'over the walls {size}; picked by its ridge {pick}; R turned the ridge to {turned["dir"]}, undone to {back}; walls {round(v0["vol"])} then {round(v1["vol"])} cu in, the gable {top:.1f} in high; deleted to {gone}, undone to {again}'
 
+@test('SP70', 'A closet is drawn, not placed: press on one wall, drag round the corner, and it is one piece; its end dragged on turns the next corner too')
+def _(a):
+    a.reset(); a.tool('closet'); on = a.ev('__rg.ui.tool'); a.drag((.8, 20), (24, .8)); C = a.st('cases'); i = next(iter(C), None); held = i and a.ids() == [i]; p0 = i and C[i]['pts']; a.shot('SP70')
+    Q = "i => { const r = __rg.A.cases.find(q => q.id === i); return { n: __rg.A.cases.length, corners: r.Q.corners.length, len: r.Q.length, doors: r.Q.units.filter(u => u.k === 'slide').length, hard: __rg.A.checks.filter(c => c.case === i && c.level === 'hard').length } }"
+    q0 = a.ev(Q, i); a.drag((24, .5), (39.5, 14)); p1 = a.st('cases')[i]['pts']; q1 = a.ev(Q, i); a.shot('SP70-round'); a.key('Control+z'); back = a.st('cases')[i]['pts']; a.key('Control+z'); none = a.n('cases'); a.key('Control+Shift+z'); again = a.n('cases')
+    ok = on == 'case' and held and p0 == [[.5, 19.5], [.5, .5], [24.5, .5]] and q0['n'] == 1 and q0['corners'] == 1 and q0['doors'] >= 4 and not q0['hard']
+    ok = ok and p1[0] == p0[0] and p1[1:3] == [[.5, .5], [39.5, .5]] and len(p1) == 4 and q1['corners'] == 2 and q1['n'] == 1 and back == p0 and none == 0 and again == 1
+    return ok, f'{p0}: {q0}; its end dragged on: {p1}: {q1}; undone to {back}, to {none}, redone to {again}'
+
+@test('SP71', 'Closets click by click: a typed length, Backspace, Esc, a counter on open floor put on its other side with Tab, and a peninsula with Shift')
+def _(a):
+    a.reset(); a.key('j'); a.click(.6, 24); p = a.at(.6, 12); a.p.mouse.move(*p, steps=5); a.w(100); a.p.keyboard.type("6'"); a.key('Enter'); C = a.st('cases'); i = next(iter(C), None); L = i and a.ev('i => __rg.A.cases.find(q => q.id === i).Q.length', i)
+    a.key('Escape'); a.key('j'); a.click(20, .7); a.key('Escape'); left = a.n('cases'); draft = a.ev('!!__rg.ui.caseDraft'); tool = a.ev('__rg.ui.tool')
+    a.p.click('.tac .tile[data-k=base]'); a.w(200); a.click(14, 14); a.click(24, 14); q = a.at(24, 20); a.p.mouse.move(*q, steps=5); a.w(80); s0 = a.ev('__rg.ui.caseGhost.c.side'); a.key('Tab'); s1 = a.ev('__rg.ui.caseGhost.c.side'); a.click(24, 20); a.key('Backspace'); n0 = a.ev('__rg.ui.caseDraft.pts.length'); a.key('Enter'); w = a.ids()[0]; isl = a.st('cases')[w]
+    a.key('Escape'); a.key('j'); a.p.keyboard.down('Shift'); a.click(39.4, 20); a.click(39.4, 31.4); a.p.keyboard.up('Shift'); mid = a.ev('__rg.ui.caseDraft?.pts'); a.key('Enter'); pen = a.st('cases')[a.ids()[0]]; a.shot('SP71')
+    q = "__rg.ui.names.list.map(q => [q.x, q.y])[0]"; n1 = a.ev(q); a.ev("(__rg.commit({ t: 'addCase', id: 'mid', run: { kind: 'base', pts: [[14, 18], [26, 18]], side: -1, d: 24, h: 36, z: 0, front: 'doors' } }), 0)"); a.w(400); n2 = a.ev(q); off = 14 < n1[0] < 26 and 14 < n1[1] < 18 and not (14 < n2[0] < 26 and 14 < n2[1] < 18)
+    ok = L == 72 and left == 1 and not draft and tool == 'case' and s0 == -s1 and n0 == 2 and isl['pts'] == [[14, 14], [24, 14]] and isl['side'] == s1 and isl['kind'] == 'base' and mid == [[39.5, 19.5], [39.5, 31.5]] and pen['pts'] == mid and a.n('cases') == 4 and off
+    return ok, f"typed 6 ft: {L} in; Esc leaves {left} drawn, still drawing {draft}, tool {tool}; on open floor {isl['pts']}, side {s0} then {isl['side']}; Shift carried on from {mid}; the room's name stood at {n1}, and at {n2} once a counter stood there"
+
+@test('SP72', 'A kitchen in one piece: a sink, a cooktop and a gap let in, its front changed, a size typed on its card, and only closets picked')
+def _(a):
+    a.reset(); a.key('/'); a.p.fill('#fndQ', 'counter'); a.key('Enter'); a.w(300); a.drag((.6, 26), (30, .6)); i = a.ids()[0]
+    for t in ('+ Sink', '+ Cooktop', '+ Gap'): a.p.locator('.tac').get_by_text(t, exact=True).click(); a.w(250)
+    fit = a.st('cases')[i]['fit']; F = a.ev('i => __rg.A.cases.find(q => q.id === i).Q.fits.map(f => [f.k, f.ok])', i); a.p.click('.tac .tile[data-k=drawers]'); a.w(250); front = a.st('cases')[i]['front']; a.shot('SP72')
+    f = a.p.locator('.ctx input').nth(1); f.fill("12'"); f.press('Enter'); a.w(300); pts = a.st('cases')[i]['pts']; hard = a.ev("__rg.A.checks.filter(c => c.case && c.kind !== 'code').map(c => c.msg)"); room = a.ev('__rg.A.rooms.map(r => r.name)')
+    a.key('Escape'); a.tool('select'); a.p.click('.tac .tile[data-k=case]'); a.w(200); a.click(2, 14); got = a.ids() == [i]; a.key('Escape'); a.click(20, 0); wall = a.ids(); a.p.click('.tac .tile[data-k=""]') if a.p.locator('.tac .tile[data-k=""]').count() else None
+    a.key('3'); a.w(1200); a.key('\\'); a.w(1200); pic = lambda: a.p.screenshot(clip={'x': 300, 'y': 150, 'width': 840, 'height': 560}, timeout=20000); p1 = pic(); a.w(300); p2 = pic(); a.shot('SP72-3d'); a.ev("i => (__rg.commit({ t: 'setFlags', ids: [i], set: { hide: true }, label: 'Hid it' }), 0)", i); a.w(900); p3 = pic(); a.key('Control+z'); a.w(900); p4 = pic(); solid = p1 == p2 == p4 and p1 != p3; a.key('\\'); a.ev('(__rg.studio.go("plan"), 0)'); a.w(600)
+    ok = [x[0] for x in F] == ['sink', 'hob', 'gap'] and all(x[1] for x in F) and len(fit) == 3 and front == 'drawers' and pts[1] == [.5, .5] and pts[2] == [24.5, .5] and not hard and room == ['Kitchen'] and got and wall == [] and solid
+    return ok, f'let in {F}, front {front}; side 2 typed 12 ft: {pts}; checks {hard}; the room is called {room}; picked {got}, the wall not {wall}; in 3D it is there, gone when hidden, back with undo: {solid}'
+
+@test('SP73', 'Every button of the closet tray is on its glass and in reach, from a tablet to a desktop')
+def _(a):
+    bad = []
+    for w, h in ((1024, 768), (1194, 834), (1366, 900), (1440, 900)):
+        a.reset(size=(w, h)); a.tool('closet'); a.p.click('.tac .tile[data-k=base]'); a.w(200); a.drag((1, 24), (28, 1)); a.w(300)
+        bad += a.ev("""w => { const t = document.querySelector('.tac').getBoundingClientRect(), L = [...document.querySelectorAll('.tac button, .tac .big, .tac .who span')].filter(e => e.offsetParent); return L.length < 14 ? [w + ': only ' + L.length] : L.map(e => [e.getAttribute('aria-label') || e.textContent, e.getBoundingClientRect()]).filter(([n, b]) => b.right > t.right - 4 || b.left < t.left + 4 || b.right > innerWidth).map(([n, b]) => w + ': ' + n) }""", w)
+        if w == 1194: a.shot('SP73')
+    return not bad, f'out of reach: {bad}'
+
 @test('SP68', "Under the live site's own security rules: solids are cut and an IFC file is written")
 def _(a):
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close(); p = None

@@ -88,6 +88,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
     const other = all.length - want.length; say(plan.out, other, 'other wall on this level', 'not selected'); say(plan.out, [...doorsAll, ...winsAll].filter((g) => !sel.has(g.id) && !sel.has(g.wall)).length, 'door or window', 'in walls that are not selected'); if (slabRings.length) say(plan.out, 1, 'floor slab', 'goes with a whole level only');
     if (plan.walls.length && other) plan.simpler.push({ n: 0, what: 'Corners', why: 'ends stay cut to fit the neighbours that are not in the file', ids: [] });
   }
+  const runs = Object.keys(state.cases || {}).filter((i) => !sel || sel.has(i)); say(plan.out, runs.length, 'closet or cabinet run', 'not supported yet', runs);
   const roofs = Object.keys(state.roofs || {}).filter((i) => !sel || sel.has(i)); say(plan.out, roofs.length, 'pitched roof', 'not supported yet. The walls under it are in the file at their flat height, without gables', roofs);
   const furn = Object.keys(state.furn); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
   // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb

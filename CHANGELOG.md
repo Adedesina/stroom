@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet · closets and cabinets you draw
+- Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press J), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
+- It is one object. The rail, the shelf and the worktop run round a corner without a break, and the doors are shared out again whenever it changes. Drag either end along the wall and it carries on round the next corner, or type the length of a side.
+- It can stand on open floor too, like a kitchen island, and at any angle. Tab puts it on the other side of its line.
+- Sliding doors, hinged doors, drawers or no doors. An open closet shows its rail and the clothes on it. A counter can have a sink, a cooktop, or a gap for a fridge or a range.
+- The checks know about it: a run that is too short to turn its corner, that stands across a door, or that something else stands in, is flagged. Nothing is moved or corrected for you.
+- The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
+- Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
+
 ## Not released yet · pitched roofs, siding and paint (first version)
 - Gable, hip and single-slope roofs are real parts of the drawing. Open the levels menu and choose "Put a pitched roof on this level", or type "gable" in the search. Pitch, eave height, overhangs, thickness and the way the ridge runs can all be changed.
 - Walls with no height of their own rise to the roof, so gable ends and partitions need nothing drawn. Where two roofs cross they join in a valley, outside and inside.

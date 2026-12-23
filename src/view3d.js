@@ -20,6 +20,7 @@ import { builtSoon, edgesOf } from './built.js';
 import { clipMesh, normals } from './loft.js';
 import { footprint } from './levels.js';
 import { railMesh, stairMesh } from './stairs.js';
+import { partsOf as caseParts } from './casework.js';
 import { roofOf } from './roofbuilt.js';
 import { dress, dressRoof, trims, okLook, FACES } from './finish.js';
 export { shapesOf, wallPrisms };
@@ -324,6 +325,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       }
       if (one) { for (const pr of prisms) if (pr.part === 'mull' && pr.edges) for (const [a, b] of pr.edges) wallCls.opening.push(a[0] * FT, a[2] + y, a[1] * FT, b[0] * FT, b[2] + y, b[1] * FT); }
       else for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
+      // closets and cabinets drawn as one run: all the pieces of one colour are one mesh
+      for (const p of LA.cases || []) {
+        if (p.c.hide || p.Q.say) continue; const sel = one && active3dSel(p.id), look = p.c.look || {}, o = keepMade(p, `case${y}`, () => { const by = {}, segs = []; for (const q of caseParts(p.c, p.Q)) { const sh = new THREE.Shape(q.ring.map(([a, b]) => new THREE.Vector2(a * FT, -b * FT))), g = new THREE.ExtrudeGeometry(sh, { depth: (q.z1 - q.z0) / 12, bevelEnabled: false, curveSegments: 1 }); g.rotateX(-Math.PI / 2); g.translate(0, y + q.z0 / 12, 0); (by[q.m] ||= []).push(...g.attributes.position.array); if (!q.bare) { const e = new THREE.EdgesGeometry(g, 20).attributes.position.array; for (let i = 0; i < e.length; i++) segs.push(e[i]); } g.dispose(); } return { segs, by: Object.entries(by).map(([m, pos]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return { m, g }; }) }; });
+        for (const { m, g } of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, sel && m !== 'metal' && m !== 'dark' ? selM : tint ? toned(tint, labMixHex(tint, '#000000', 0.25)) : { body: furnM, front: liftM.paint, top: liftM.soft, metal: liftM.bold, dark: liftM.bold, cloth: liftM.soft }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
+      }
       for (const p of LA.furn) {
         if (p.f.hide) continue;
         const art = furnArt(p); if (art) { const o = keepMade(p, `lift${y}`, () => { const q = liftPiece(p, art, y, liftM, FT); return { segs: q.segs, parts: q.meshes.map((m) => ({ g: m.geometry, mat: Object.keys(liftM).find((n) => liftM[n] === m.material), cast: m.castShadow, takes: m.receiveShadow, order: m.renderOrder })) }; });
