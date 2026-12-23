@@ -53,7 +53,7 @@ Files saved before shapes open unchanged. An op that would give a shape that can
 - `src/shapetool.js` (new): the drawing and pulling logic, apart from the DOM. `src/studio/trays.js`, `studio.js`, `icons.js`: the tray.
 
 ## Added 22 December 2026: slope (roofs)
-`src/slope.js` is finished and tested (tests/bench/slopes.js): `sloped(outline, { holes, pitch, thick })`, `roofOver(walls, { z, pitch, over, thick })`, `outward`. **Do not rewrite it.**
+`src/slope.js` is finished and tested (tests/bench/slopes.js, run by tests-shapes.html): `sloped(outline, { holes, pitch, thick, walls })`, `roofOver(walls, { z, pitch, over, thick })`, `outward`. **Do not rewrite it.**
 An extrude may have `slope: { pitch, by?: { [edge]: pitch | null }, thick?, over? }` instead of `h`: every edge leans in at `pitch` (rise in 12) until the sides meet in hips, valleys and ridges;
 `by` gives one edge its own pitch, null = upright (a gable end); `thick` makes a sheet that thick (a roof), without it the whole body; `over` = eaves past the outline. `at.o` z = the top of the walls.
 - **Whoever works on Drawing:** wire it into `solids.js` (solidOf, for make 'extrude' with slope), map it to the shape's plane, keep its surface numbers and its reasons (`say`), and test it.
@@ -122,8 +122,9 @@ Cut in poché in plan. IfcColumn with LoadBearing, profile, material and quantit
 
 ## Built 22 December 2026: what belongs together goes together
 - **What hangs on a solid** (a hole made for it alone, a piece joined to it; `hangsOn` in `shapes.js`) is moved, turned, copied and deleted with it. What was drawn on a face goes along when that face moves, by the arrow, a knob or a typed number (`carried`). A hole made for a wall goes with the wall.
-- **A roof rests on its walls** (`slope.on`, `src/follow.js`): "Over the walls" sets it on top of them. Move a wall, or make the storey higher, and the roof goes along in the same step. "Let go of the walls" in the tray ends that, "Rest on the walls" starts it again. Every change is written into the drawing's steps, so an old file replays as it was.
-- **Gables close**: a wall under a roof rises to the underside of that roof (`headsOf` in `carve.js`), in 3D, square on and in IFC.
+- **A roof rests on its walls** (`slope.on`, `src/follow.js`): the Roof tool (key J, `docs/geometry/ROOFS.md` step 3) sets it on top of them. Move a wall, or make the storey higher, and the roof goes along in the same step. "Let go of the walls" in the tray ends that, "Rest on the walls" starts it again. Every change is written into the drawing's steps, so an old file replays as it was.
+- **Roofs meet** (`src/roofs.js`, `metOf` in `solids.js`, `docs/geometry/ROOFS.md` step 4): sloped roofs of one level that touch are fitted to each other: valleys, no hidden parts, a low one stops at the wall of the house. Parts of a house with walls of their own height get a roof each. `slope.by[e] = { meets: true }` marks a side that runs into another roof.
+- **Gables close**: a wall under a roof rises to the underside of that roof (`fitOf` in `carve.js`), and a wall that would stand through it is cut there: in 3D, square on and in IFC.
 - **One arrow**, that of the shape on the card. It is taken before anything under it.
 - **Pushing a side** stops half an inch short of where the outline would run into itself (`roomFor`).
 - **Drawing on a face** takes that face from up to 9 pixels outside its edge, and its corners, the middles of its sides and the sides themselves come before the grid. Off the axes the grid comes before a slanted direction; Shift holds the direction.

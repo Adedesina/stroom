@@ -491,12 +491,15 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .tac-view .day-cv:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 1100px) { .studio .tac-view .day-cv { width: 420px !important; } }
 /* shapes: the tray, and the number beside the pointer */
-.studio .tac-shape .mid { display: flex; align-items: center; gap: 12px; min-height: 100px; } .studio .tac-shape .mid:empty, .studio .tac-shape .mid:empty + .vr { display: none; } .studio .tac-shape .go { white-space: nowrap; } .studio .tac-shape .tx { white-space: nowrap; }
-.studio .tac-shape .tls.quad .tile { width: 80px; height: 58px; } .studio .tac-shape .tile { width: 60px; } .studio .tac-shape .kn-l { margin-bottom: 4px; }
+.studio .tac:is(.tac-shape, .tac-roof) .mid { display: flex; align-items: center; gap: 12px; min-height: 100px; } .studio .tac:is(.tac-shape, .tac-roof) .mid:empty, .studio .tac:is(.tac-shape, .tac-roof) .mid:empty + .vr { display: none; } .studio .tac:is(.tac-shape, .tac-roof) .go { white-space: nowrap; } .studio .tac:is(.tac-shape, .tac-roof) .tx { white-space: nowrap; }
+.studio .tac:is(.tac-shape, .tac-roof) .tls.quad .tile { width: 80px; height: 58px; } .studio .tac:is(.tac-shape, .tac-roof) .tile { width: 60px; } .studio .tac:is(.tac-shape, .tac-roof) .kn-l { margin-bottom: 4px; }
 .studio .wds.twos { display: grid; grid-template-columns: repeat(2, auto); justify-items: stretch; } .studio .wds.fours { display: grid; grid-template-columns: repeat(4, auto); justify-items: stretch; }
-.studio .tac-shape .secs { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; max-width: 230px; } .studio .tac-shape .secs .b { min-width: 28px; font: 600 13px/28px var(--sans); } .studio .tac-shape .step { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 12px; } .studio .tac-shape .step .b { font-size: 18px; }
+.studio .tac:is(.tac-shape, .tac-roof) .secs { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; max-width: 230px; } .studio .tac:is(.tac-shape, .tac-roof) .secs .b { min-width: 28px; font: 600 13px/28px var(--sans); } .studio .tac:is(.tac-shape, .tac-roof) .step { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 12px; } .studio .tac:is(.tac-shape, .tac-roof) .step .b { font-size: 18px; }
 .sh-num { position: fixed; z-index: 30; pointer-events: none; padding: 5px 9px; border-radius: 9px; background: #111211; color: #fff; font: 600 12.5px/16px "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; } .sh-num[hidden] { display: none; }
-.studio .tac-shape .tray-r > * { flex: none; }
-@media (max-width: 1160px), (max-height: 720px) { .studio .tac-shape .tls.quad .tile { width: 66px; height: 54px; } .studio .tac-shape .tile { width: 50px; } .studio .tac-shape .tray-r { gap: 9px; } .studio .tac-shape .mid { gap: 4px; } .studio .tac-shape .kn { min-width: 0; padding: 0; } .studio .tac-shape .kn canvas { margin: -2px -3px -3px; } }
+.studio .tac:is(.tac-shape, .tac-roof) .tray-r > * { flex: none; }
+@media (max-width: 1160px), (max-height: 720px) { .studio .tac:is(.tac-shape, .tac-roof) .tls.quad .tile { width: 66px; height: 54px; } .studio .tac:is(.tac-shape, .tac-roof) .tile { width: 50px; } .studio .tac:is(.tac-shape, .tac-roof) .tray-r { gap: 9px; } .studio .tac:is(.tac-shape, .tac-roof) .mid { gap: 4px; } .studio .tac:is(.tac-shape, .tac-roof) .kn { min-width: 0; padding: 0; } .studio .tac:is(.tac-shape, .tac-roof) .kn canvas { margin: -2px -3px -3px; } }
 .night .sh-num { background: #fff; color: #111211; }
 .studio .ctx.over { background: color-mix(in srgb, var(--paper) 88%, transparent); } .night .studio .ctx.over, .studio.night .ctx.over { background: rgba(28,29,31,.88); }
+
+.studio .rd.under { visibility: hidden; }
+.studio .mi.nm { cursor: text; } .studio .mi.nm input { width: 100%; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: none; color: inherit; font: inherit; padding: 3px 0; outline: none; } .studio .mi.nm input:focus { border-bottom: 2px solid var(--ink); }

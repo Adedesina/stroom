@@ -8,6 +8,7 @@ import { isSpline, isCurved, isLoop, knotsOf, splineFrame, pieceOf, offsetCurve,
 import { centerline, dist, wallT, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS } from './walls.js';
 import { frame, placeOn } from './openings.js';
 import { moveShape, shapeFoot, wordOf, hangsOn } from './shapes.js';
+import { against } from './roofs.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
@@ -123,6 +124,10 @@ function shapeCopies(shapes, dx, dy, map, out, s, come = []) {
     const { id, lock, hide, ...rest } = structuredClone(moveShape(sh, [1, 0, 0, 1, dx, dy])), to = (x) => map[x] || (!s || kindOf(s, x) || x === 'slab' || x === 'roof' ? x : null);
     if (rest.join) { rest.join = to(rest.join); if (!rest.join) delete rest.join; }
     if (rest.only?.length) { rest.only = rest.only.map(to).filter(Boolean); if (!rest.only.length) delete rest.only; }
+    // a roof goes with the copies of its walls. Copied without them it stands by itself, or two roofs would follow the same walls
+    if (rest.slope?.on) { const on = rest.slope.on.filter((x) => !s || kindOf(s, x) || map[x]); if (on.length && on.every((x) => map[x])) rest.slope.on = on.map((x) => map[x]); else delete rest.slope.on; }
+    // and a side that ran into another roof ends by itself where that one was not copied
+    if (rest.slope?.by && !shapes.some((o) => o !== sh && o.slope && against(sh, o))) for (const [k, v] of Object.entries(rest.slope.by)) if (v?.meets) { const { meets, ...q } = v; rest.slope.by[k] = Object.keys(q).length ? { p: null, ...q } : null; }
     return { t: 'addShape', id: map[id], shape: rest };
   });
 }

@@ -1,12 +1,28 @@
 # Changelog
 
 ## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
-- A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope it into a roof. Cut with it, join it, wave its edge, repeat it.
+- A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope its sides. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.
 
 Three people then tried it as newcomers. What they ran into, and how it is now:
 - A roof put "over the walls" sat a foot above them. It sits on them, and it goes along when a wall is moved or the storey is made higher, until you press "Let go of the walls".
 - A gable stood open. The wall under it now rises to the roof: in 3D, square on, and in the IFC file.
+- Walls and roofs now agree. An inner wall that is higher than the outer ones stops at the underside of the roof instead of standing through it. A window can go up into a gable, as high as the roof lets it, and has glass to its real top. A glass wall under a gable is glass all the way up. Hide the roof and the wall it added is hidden too. The same in 3D, square on and in the IFC file.
+- Each side of a roof can now be made on its own. Click a side: set its pitch, how far its eave reaches, the height it starts at, and a height from which it goes on at another pitch or stands up. That makes roofs that are steep below and flat above, gables with their peak cut off, and roofs with one side lower than the other. Three real houses from 1921 and 1951 are drawn this way in the tests.
+- A side with its own pitch floated above its wall or sank into it. Every side now passes over its own wall, and all eaves stay at one height: a steeper side reaches less far, a flatter one further. Type the eaves of one side and only that one steps; the tray says by how much.
+- Where a gable ran on over a lower wing, the roof had a hole. It is closed.
+- A low wing beside a two-storey part kept a flat slab, and its edge stuck out through the sloped roof. Where a sloped roof covers a floor there is no flat slab any more, on every level.
+- A new tool, **Roof** (key J). Press it and the roof over your walls is there to see. Click, and it is made. One more click on Gable and every end of the house stands up, with the valleys where the wings meet. It works in the plan and in 3D.
+- Three things to pull: the ridge, an eave, and a small bar in the middle of a slope that makes the roof steep below and flat above, or the other way round. Sides that are set alike change together; click one side first and only that one changes. Click it again and it stands up, or slopes again. Every pull can be typed instead.
+- A gable can stand over a part of a straight wall: drag along the wall in the plan, or along the eave in 3D.
+- **Roofs meet.** Parts of a house with walls of different heights each get a roof of their own, from the same one press, and the roofs fit each other: valleys where they cross, the hidden part taken away, and a low roof stops at the wall of the house. You see it before you click. Raise the walls of a wing and its roof climbs into the other one by itself.
+- This changes older drawings on purpose: two roofs that cross used to go through each other. Now they meet.
+- A wall that is lower on one side of the house brings the roof further down on that side, with one ridge (a saltbox).
+- A roof that stands too high to run into the one beside it ends in a wall there. The wall is made, and the Roof tray says why.
+- A roof that rests on no walls, such as one over a porch, has a number for how high it stands. Drawn against the house, it joins the house.
+- Making roofs has moved from Shape to Roof. Slope in the Shape tool is for things that are not roofs, such as a heap of ground.
+- A roof drawn by hand round closed walls now rests on them. It used to lie 3 inches inside them and stay behind when they moved.
+- When the walls change and a side of the roof is gone, Stroom says that what was set for it is gone too. It used to disappear, or move to another side, without a word.
 - A solid that was moved, copied or deleted left its holes and joined pieces behind. They go with it. A hole made in a wall goes with the wall. A solid made higher takes the holes in its top along.
 - An outline you gave up on became a solid. It is now let go, and there is a Cancel button for tablets.
 - Pushing a side past the side across from it turned the solid inside out. It stops just short.
@@ -21,6 +37,16 @@ Three people then tried it as newcomers. What they ran into, and how it is now:
 - Exact solids no longer stay rough after quick edits, and prints, pictures and IFC files are made from exact ones.
 - After a wall was dragged, a green band stayed on the plan. It shows only while the wall is in your hand. Room names step aside for solids, and the card can be read over black walls.
 - Still missing: a real column that carries weight. On a tablet up to 1100 pixels wide Stroom still says that it needs a computer.
+
+Two more people then tried to break the roofs and drew six real houses with them. How it is now:
+- Some houses had a hole, or got no roof at all: a tall narrow wing, wings with walls a little higher, gables over unlike wings, wings at an angle, wall heights changed one by one. The rules behind them are mended.
+- A copied house has a roof on its own walls. A wall dragged into line with another can be dragged out again.
+- Walls can be drawn **along the outside**, so 24 by 20 ft is what the house measures outside. The card of a wall gives both lengths.
+- Doors in 3D have a leaf and a frame, roofs a tone of their own, and the light no longer changes with the tool.
+- A wall seen square on has the rest of the house behind it, with its roof.
+- **New drawing**, names for drawings, and **Kept drawings**, in the menu at the top left. A saved 3D picture goes to the house and carries its name.
+- The Roof tray shows less at a time, in plainer words. Type 8/12 or 34 deg. A number that cannot be is refused with the reason.
+- Six houses drawn as tests, with their sources, are in `docs/geometry/examples/roofs`.
 
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.

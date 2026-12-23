@@ -10,7 +10,7 @@ const FT = 0.5;                    // cell -> ft
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 import { furnArt } from './render.js';
 import { liftPiece } from './lift3d.js';
-import { builtSoon, edgesOf, fillOf } from './built.js';
+import { builtSoon, edgesOf, fillOf, fittings } from './built.js';
 import { shapesOf as solidsOf, cutLevel, piecesOf, slabParts, slabMesh, solidOf, boxOf, seams } from './carve.js';
 import { faceOf } from './solids.js';
 import { hitMesh } from './ray.js';
@@ -243,12 +243,12 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const mk = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, ...o });
     // tone shader: Lambert gives how lit a face is; the shader turns that into a tone between 'lit' and 'shade' of the paper/ink ramp
     // (OKLab, from style.js), and in Illustration adds engraved hatching whose density follows the tone.
-    const toned = (light, dark, o = {}) => {
-      const m = mk(0xffffff, o), u = { uLight: { value: new THREE.Color(light) }, uDark: { value: new THREE.Color(dark) }, uInk: { value: new THREE.Color(L.lines.crease) }, uHatch: hatchU, uSp: spU, uRef: { value: 1.9 } };
+    const toned = (light, dark, o = {}, slant = 0) => {
+      const m = mk(0xffffff, o), u = { uLight: { value: new THREE.Color(light) }, uDark: { value: new THREE.Color(dark) }, uInk: { value: new THREE.Color(L.lines.crease) }, uHatch: hatchU, uSp: spU, uRef: { value: 1.9 }, uSlant: { value: slant } };
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, u);
-        sh.fragmentShader = 'uniform vec3 uLight; uniform vec3 uDark; uniform vec3 uInk; uniform float uHatch; uniform float uSp; uniform float uRef;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
-          float tl = dot(outgoingLight, vec3(0.3333)); float tk = clamp(1.0 - tl / uRef, 0.0, 1.0);
+        sh.fragmentShader = 'uniform vec3 uLight; uniform vec3 uDark; uniform vec3 uInk; uniform float uHatch; uniform float uSp; uniform float uRef; uniform float uSlant;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+          float tl = dot(outgoingLight, vec3(0.3333)); float tk = clamp(1.0 - tl / uRef + uSlant * (0.6 - normal.x * 0.8), 0.0, 1.0);
           outgoingLight = mix(uLight, uDark, tk);
           if (uHatch > 0.001) {
             vec2 dir = normal.y > 0.6 ? vec2(0.0, 1.0) : (normal.x > 0.0 ? vec2(0.7071, -0.7071) : vec2(0.7071, 0.7071));
@@ -267,7 +267,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     selM.polygonOffsetFactor = selM.polygonOffsetUnits = 0.4;      // a picked wall is drawn over the solid it is part of: just in front of it, and behind the lines
     // the lifted pieces (lift3d.js): cushions and crowns are soft and see-through, the bold stroke is ink
     const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }) };
-    const mullM = mk(L.lines.crease);
+    const mullM = mk(L.lines.crease), sashM = toned(labMixHex(L.surfLit, L.lines.crease, 0.38), labMixHex(L.surfShade, L.lines.crease, 0.5)), roofM = toned(labMixHex(L.surfLit, L.lines.crease, 0.06), labMixHex(L.surfShade, L.lines.crease, 0.16), {}, 0.42), leafM = toned(labMixHex(L.surfLit, L.lines.crease, 0.14), labMixHex(L.surfShade, L.lines.crease, 0.2));
     const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
     const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [];
     const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
@@ -293,19 +293,21 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const turned = [];      // the edges of the finished solids, with the ways their faces look
     const addWalls = (LA, y, clearIn, active, cutHere, st, lvl) => {
       const K = st ? cutLevel(st, LA.geo, clearIn) : null, cut4 = (m) => (cutHere ? at4(m) : { m, caps: [] });      // K: what the level's cuts take out of its walls (carve.js)
-      const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again), one = built && !built.say.length && built.list.length ? built.list.map((p) => cut4(K ? K.wall(p.mesh, p.ids) : p.mesh)) : null;
+      const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again, K?.fit), one = built && !built.say.length && built.list.length ? built.list.map((p) => cut4(K ? K.wall(p.mesh, p.ids) : p.mesh)) : null;
       const solid = (m, mat, cls) => { if (!m.t.length) return; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mat !== glassM; mesh.receiveShadow = true; gWall.add(mesh); if (cls) turned.push({ y, cutHere, m, cls }); };
       if (one) for (const { m, caps } of one) { if (!m.t.length) continue; solid(m, wallM, true); if (caps.length) caps4(caps, y); targets.push({ kind: 'wall', y, lvl, geo: LA.geo, mesh: m }); }
-      else if (LA.geo.walls.size) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `pieces${clearIn}`, make: () => gathered([...LA.geo.walls.keys()].flatMap((id) => [...piecesOf(LA.geo, id, clearIn).map((m) => [K ? K.piece(m, id) : m, id]), ...(K ? K.heads(id).map((m) => [m, id]) : [])])) });
-      if (prisms.some((p) => p.part === 'glass' || p.part === 'mull')) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `fill${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}`, own: K, make: () => gathered(fillOf(LA.geo, clearIn).map((p) => [K ? K.piece(p.mesh, p.id) : p.mesh, p.id])) });
+      else if (LA.geo.walls.size) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `pieces${clearIn}|${K?.fit?.key || ''}`, make: () => gathered([...LA.geo.walls.keys()].flatMap((id) => piecesOf(LA.geo, id, clearIn, K?.fit).map((m) => [K ? K.piece(m, id) : m, id]))) });
+      if (prisms.some((p) => p.part === 'glass' || p.part === 'mull')) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `fill${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`, own: K, make: () => gathered(fillOf(LA.geo, clearIn, K?.fit).map((p) => [K ? K.piece(p.mesh, p.id) : p.mesh, p.id])) });
       // a wall that is cut: its glass and frames less the cut, and itself when it is picked or while the whole solid is not ready
       const open = K ? new Set([...LA.geo.walls.keys()].filter((id) => K.changed(id))) : null;
-      if (open?.size) { for (const id of open) if (!one || (active && isSel(id))) for (const m of [...piecesOf(LA.geo, id, clearIn).map((q) => K.piece(q, id)), ...K.heads(id)]) solid(cut4(m).m, active && isSel(id) ? selM : wallM); for (const p of fillOf(LA.geo, clearIn)) if (open.has(p.id)) solid(cut4(K.piece(p.mesh, p.id)).m, p.mat === 'glass' ? glassM : mullM, p.mat === 'glass' ? null : 'opening'); }
+      if (open?.size) { for (const id of open) if (!one || (active && isSel(id))) for (const m of piecesOf(LA.geo, id, clearIn, K.fit).map((q) => K.piece(q, id))) solid(cut4(m).m, active && isSel(id) ? selM : wallM); for (const p of fillOf(LA.geo, clearIn, K.fit)) if (open.has(p.id)) solid(cut4(K.piece(p.mesh, p.id)).m, p.mat === 'glass' ? glassM : mullM, p.mat === 'glass' ? null : 'opening'); }
       const drawn = (pr) => !open?.has(pr.id) && (!one || pr.part === 'glass' || pr.part === 'mull' || (active && isSel(pr.id)));      // with one solid, a single piece is only drawn over it to show that it is selected
       for (const pr of prisms) if (drawn(pr)) for (const g of keepMade(pr, `piece${y}`, () => lifted(prismGeometry(pr), y))) {
         const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
         mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh);
       }
+      // doors and windows as they are built: leaf, frame, lever, threshold (built.js)
+      { const f = fittings(LA.geo, clearIn, K); for (const [m, mat] of [[f.frame, sashM], [f.leaf, leafM], [f.pane, glassM]]) if (m.t.length) solid(cutHere ? cut4(m).m : m, mat, mat === glassM ? null : 'opening'); }
       // section poché: when the walls are cut, the cut faces are solid ink, like a drawn section
       if (cutHere && !one) {
         const pocheM = new THREE.MeshBasicMaterial({ color: L.poche, side: THREE.DoubleSide });
@@ -330,7 +332,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // shapes (solids.js): each body with its joins and cuts made, as it is in plan and section. A cut is seen as what it takes away; picked, it is shown itself, see-through
     const addShapes = (st, y, active, cutHere, lvl) => {
       const Q = solidsOf(st); for (const b of Q.drawn) {
-        const { m, caps } = cutHere ? at4(b.mesh) : { m: b.mesh, caps: [] }, on = active && b.ids.some(isSel), all = on && b.ids.every(isSel), mat = b.look === 'glass' ? glassM : ['concrete', 'wood', 'steel', 'stone'].includes(b.mat) ? stairM(b.mat) : b.look === 'slab' ? floorM : b.look === 'furn' ? furnM : wallM, B = boxOf(b.mesh);
+        const { m, caps } = cutHere ? at4(b.mesh) : { m: b.mesh, caps: [] }, on = active && b.ids.some(isSel), all = on && b.ids.every(isSel), mat = b.look === 'glass' ? glassM : ['concrete', 'wood', 'steel', 'stone'].includes(b.mat) ? stairM(b.mat) : b.as === 'roof' ? roofM : b.look === 'slab' ? floorM : b.look === 'furn' ? furnM : wallM, B = boxOf(b.mesh);
         reached.x0 = Math.min(reached.x0, B.lo[0] / 12); reached.x1 = Math.max(reached.x1, B.hi[0] / 12); reached.z0 = Math.min(reached.z0, B.lo[1] / 12); reached.z1 = Math.max(reached.z1, B.hi[1] / 12); topFt = Math.max(topFt, y + B.hi[2] / 12); if (!m.t.length) continue;
         const put = (g, mt) => { const mesh = new THREE.Mesh(g, mt); mesh.castShadow = mt !== glassM; mesh.receiveShadow = true; mesh.userData.shape = b.id; gWall.add(mesh); };
         if (!on || all) put(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], on ? selM : mat);
@@ -572,6 +574,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const ink = (o) => new THREE.MeshBasicMaterial({ color: L0.deep, transparent: true, side: THREE.DoubleSide, depthWrite: false, ...o });
   const tool = {
     pick, ray: rayAt, toClient,
+    // whether something drawn stands between the eye and a place (inches): a mark on the far side of a house is not shown through it
+    covered: (p) => { const c = toClient(p), h = pick(...c); if (!h || h.kind === 'ground') return false; const { d } = rayAt(...c); return (p[0] - h.point[0]) * d[0] + (p[1] - h.point[1]) * d[1] + (p[2] - h.point[2]) * d[2] > 6; },
     // where the pointer is on a plane { o, u, v }: [a, b], or null when one looks along it
     onPlane(x, y, at) { const { o, d } = rayAt(x, y), u = at.u || [1, 0, 0], v = at.v || [0, 1, 0], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], k = D3(d, n), q = at.o || [0, 0, 0]; if (Math.abs(k) < 1e-3) return null; const p = S3(on3(o, d, D3(S3(q, o), n) / k), q); return [D3(p, u), D3(p, v)]; },
     // how far along a line (from o, the way dir) the pointer is, in inches: what a pull measures. null when one looks along that line
@@ -626,7 +630,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       gTool.visible = false;
       const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio(), wasMoving = moving; moving = false; api.noAdapt = true;
       renderer.setPixelRatio(3); renderer.setSize(w, h, false); hatchU.value = L0.F.hatch; spU.value = 4.2 * 3; setWidths();
-      layout(); renderer.render(scene, camera);
+      // the picture goes to the building: what is empty round it is left out, where all of the building is in view
+      let near = null; if (extent && bounds && !extent.lot && !extent.bare && this.whole()) { camera.updateMatrixWorld(); const { x0, x1, z0, z1 } = bounds, { top } = extent, P = [x0, x1].flatMap((X) => [z0, z1].flatMap((Z) => [0, top].map((Y) => { const v = new THREE.Vector3(X, Y, Z).project(camera); return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]; }))), a = [0, 1].map((k) => Math.min(...P.map((p) => p[k]))), b = [0, 1].map((k) => Math.max(...P.map((p) => p[k]))), k = Math.max((b[0] - a[0]) / w, (b[1] - a[1]) / h) * 1.5; if (k > 0.05 && k < 0.95) { near = [w * k, h * k]; camera.setViewOffset(w, h, (a[0] + b[0]) / 2 - near[0] / 2, (a[1] + b[1]) / 2 - near[1] / 2, near[0], near[1]); camera.updateProjectionMatrix(); } }
+      layout(); renderer.render(scene, camera); if (near) { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);

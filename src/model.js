@@ -51,8 +51,8 @@ export function wallRange(w) {
 export function stamp(op) {
   // "back to the default" is written as null: undefined is dropped when a drawing is saved, and the change would be lost
   if (op.set) for (const k of Object.keys(op.set)) if (op.set[k] === undefined) op.set[k] = null;
-  // cuts: 1 (22 December 2026): a hole cut in a wall goes with its wall
-  if (op.t === 'batch') op.ops.forEach(stamp); else if (op.t === 'moveWall' || op.t === 'editWall' || op.t === 'xform') { op.arcs = 2; op.cuts = 1; }
+  // cuts: 1 (22 December 2026): a hole cut in a wall goes with its wall. line: 1 (the same day): a wall that is moved out of a line leaves the wall it was in line with where it is (walls.js, carry)
+  if (op.t === 'batch') op.ops.forEach(stamp); else if (op.t === 'moveWall' || op.t === 'editWall' || op.t === 'xform') { op.arcs = 2; op.cuts = 1; op.line = 1; }
   return op;
 }
 const NEARLY = 0.17;      // about 10 degrees: a curve whose end was left to find its own direction
@@ -90,13 +90,13 @@ function moveCorners(s, id, list) {
 }
 
 // Slide a square wall perpendicular to itself; walls joined to it (ends on its ends or its body) stretch with it.
-export function slideWall(s, id, to, arcs = false) {
+export function slideWall(s, id, to, arcs = false, line = false) {
   const w = s.walls[id]; if (!w) return;
   const att = attachments(s, id), r = wallRange(w);
   const cs = arcs ? corners(s, id, att, arcs) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   if (r.v) { w.x1 = w.x2 = to; } else { w.y1 = w.y2 = to; }
   const gone = moveCorners(s, id, cs);
-  carry(s, id, att.filter((a) => !gone.has(a.o)), { keepParallel: true, along: arcs });
+  carry(s, id, att.filter((a) => !gone.has(a.o)), { keepParallel: true, along: arcs, line });
   keep(gone);
   prune(s);
 }
@@ -142,7 +142,7 @@ function pinOpenings(s, ids) {
 // (x' = a x + c y + e, y' = b x + d y + f). Doors and windows ride on their walls (their distance along the wall is
 // kept); a mirror flips which side they open to and which way curves bow. Walls joined to the set but not in it
 // stretch to stay joined, and their own openings keep their place in the room.
-function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [], m, arcs = false }, op = null) {
+function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [], m, arcs = false, line = false }, op = null) {
   const [a, b, c, d, e, f] = m, det = a * d - b * c, T = (x, y) => [tidy6(a * x + c * y + e), tidy6(b * x + d * y + f)];
   for (const id of stairs) {     // a stair: its foot moves, its direction turns, a mirror swaps the side its landing turns to
     const st = s.stairs?.[id]; if (!st) continue;
@@ -166,7 +166,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
     const T = s.walls[o.wall].thick ?? 4.5, q = o.v || o; if (q.deep != null) q.deep = tidy6(T - q.deep); if (q.side) q.side = -q.side; if (q.outs && o.fill !== 'solid') q.outs = q.outs.map((e) => ({ ...e, d: tidy6(T - e.d) }));
   }
   if (det < 0) for (const o of Object.values(s.doors)) if (set.has(o.wall)) o.swing = -(o.swing ?? 1);
-  for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); carry(s, id, at.filter((a) => !gone.has(a.o)), { along: arcs }); }
+  for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); const u = s.walls[id] && dirOf(s.walls[id]); carry(s, id, at.filter((a) => !gone.has(a.o)), { along: arcs, line: line && !!u && a === 1 && d === 1 && !b && !c && Math.abs(u[0] * e + u[1] * f) < 1e-6 && Math.hypot(e, f) > 1e-6 }); }
   keep(rode); prune(s);
   for (const id of furn) {
     const fu = s.furn[id]; if (!fu) continue;
@@ -234,7 +234,7 @@ function applyOnly(s, op) {
       for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass']) if (op[k] != null) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
-    case 'moveWall': slideWall(s, op.id, op.to, op.arcs); break;
+    case 'moveWall': slideWall(s, op.id, op.to, op.arcs, op.line); break;
     case 'editWall': editWall(s, op.id, structuredClone(op.set), op.carry !== false, op.arcs); break;
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {

@@ -1,0 +1,458 @@
+{
+ "about": "Real houses for the roof tests (docs/geometry/ROOFS.md, section 8). Outlines in inches, outside of the walls, x to the right and y towards the front. Every number says where it comes from: printed (written on the source), scaled (measured off the drawing) or estimated. What no source gives is a test choice and says so.",
+ "H12": {
+  "name": "Gordon-Van Tine Home No. 587 (1921)",
+  "source": "https://archive.org/details/GordonVanTineCoGordonvantinehomes19210001/page/n56/mode/1up",
+  "page": 51,
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    336,
+    0
+   ],
+   [
+    336,
+    504
+   ],
+   [
+    168,
+    504
+   ],
+   [
+    168,
+    433
+   ],
+   [
+    0,
+    433
+   ]
+  ],
+  "sizes": {
+   "28 ft 0 in x 42 ft 0 in": "printed",
+   "14 ft 0 in wide porch, so the front room is the other 14 ft": "printed",
+   "depth of the notch, 71 in (5.9 ft)": "estimated"
+  },
+  "roof": "Main ridge front to back, the peak of the front gable cut off by a small hip. In front of it at the right a lower, narrower gable, cut off the same way. The rear end is not shown.",
+  "left out": "the small side porch, the pergola over the front porch, open rafter ends",
+  "pitch": 8,
+  "pitchFrom": "test choice",
+  "clips": {
+   "main": 72,
+   "front room": 32
+  },
+  "clipsFrom": "test choice",
+  "rear": "upright, test choice"
+ },
+ "H15": {
+  "name": "Gordon-Van Tine Home No. 704 (1921)",
+  "source": "https://archive.org/details/GordonVanTineCoGordonvantinehomes19210001/page/n37/mode/1up",
+  "page": 32,
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    432,
+    0
+   ],
+   [
+    432,
+    264
+   ],
+   [
+    0,
+    264
+   ]
+  ],
+  "sizes": {
+   "36 ft 0 in x 22 ft 0 in": "printed"
+  },
+  "roof": "Two pitches on the long sides, ridge left to right, upright ends.",
+  "left out": "the long front dormer, the dormer walls at the back, the hipped side porch, the front step",
+  "lower": 20,
+  "changesAt": 72,
+  "upper": 6,
+  "pitchFrom": "test choice"
+ },
+ "H22": {
+  "name": "USDA Plan 7076 (1951)",
+  "source": "https://archive.org/details/farmhousesfornor311unit/page/n5/mode/1up",
+  "page": "Leaflet 311",
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    280,
+    0
+   ],
+   [
+    280,
+    256
+   ],
+   [
+    392,
+    256
+   ],
+   [
+    392,
+    424
+   ],
+   [
+    0,
+    424
+   ]
+  ],
+  "sizes": {
+   "23 ft 4 in, 21 ft 4 in, 32 ft 8 in, 14 ft 0 in, 35 ft 4 in": "printed"
+  },
+  "roof": "Slopes all round, one valley at the inside corner. The higher ridge runs front to back; at its front end the slope stops short and a small gable stands above it. The ridge of the living room wing is lower.",
+  "left out": "nothing of the roof",
+  "pitch": 5,
+  "pitchFrom": "test choice",
+  "gableFrom": 44,
+  "gableFromFrom": "test choice"
+ },
+ "H1": {
+  "name": "Ohler Farmstead, main house (HABS PA-6748)",
+  "source": "https://commons.wikimedia.org/wiki/File:House-_West_and_South_Elevations,_Second_Floor_Plan,_Roof_Plan,_and_Section_-_Ohler_Farmstead,_1375_Mill_Run_Road,_Mill_Run,_Fayette_County,_PA_HABS_PA-6748_(sheet_3_of_6).tif",
+  "page": "sheet 3 of 6",
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    366.5,
+    0
+   ],
+   [
+    366.5,
+    220.5
+   ],
+   [
+    221.5,
+    220.5
+   ],
+   [
+    221.5,
+    293.5
+   ],
+   [
+    0,
+    293.5
+   ]
+  ],
+  "sizes": {
+   "30 ft 6 1/2 in, 24 ft 5 1/2 in": "printed",
+   "18 ft 4 1/2 in deep main part, 6 ft 1 in notch": "printed",
+   "18.46 ft wide wing": "scaled"
+  },
+  "roof": "Main ridge left to right with a gable at both ends. The wing runs into it from the front with a gable of its own; its two valleys go up to the main ridge.",
+  "left out": "the porches",
+  "pitch": 9,
+  "pitchFrom": "scaled: 9.1 and 9.2 in 12 off the drawing, the nearest quarter inch",
+  "eaves": 12,
+  "eavesFrom": "scaled",
+  "ridgeOverEave": 92.4,
+  "ridgeOverEaveFrom": "scaled, 7.7 ft"
+ },
+ "H24": {
+  "name": "USDA Plan 7046 (1956)",
+  "source": "https://archive.org/details/farmhousesforsou724unit/page/n23/mode/1up",
+  "page": "Leaflet, plan 7046",
+  "outline": [
+   [
+    0,
+    178
+   ],
+   [
+    592,
+    178
+   ],
+   [
+    592,
+    0
+   ],
+   [
+    784,
+    0
+   ],
+   [
+    784,
+    496
+   ],
+   [
+    592,
+    496
+   ],
+   [
+    592,
+    370
+   ],
+   [
+    0,
+    370
+   ]
+  ],
+  "sizes": {
+   "65 ft 4 in overall, both wings 16 ft 0 in wide, 41 ft 4 in long bedroom wing": "printed",
+   "where the main wing meets the bedroom wing, 178 in from its back end (14.8 ft)": "estimated"
+  },
+  "roof": "Two wings of one width, their ridges at one height, gables at the three free ends, a valley on each side where they meet.",
+  "left out": "nothing of the roof",
+  "pitch": 6,
+  "pitchFrom": "test choice",
+  "eaves": 12,
+  "eavesFrom": "test choice"
+ },
+ "H9": {
+  "name": "Gordon-Van Tine Home No. 710 (1921)",
+  "source": "https://archive.org/details/GordonVanTineCoGordonvantinehomes19210001/page/n104/mode/1up",
+  "page": 95,
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    288,
+    0
+   ],
+   [
+    288,
+    152.4
+   ],
+   [
+    202.8,
+    152.4
+   ],
+   [
+    202.8,
+    288
+   ],
+   [
+    0,
+    288
+   ]
+  ],
+  "sizes": {
+   "24 ft 0 in x 24 ft 0 in": "printed",
+   "front gable 16.9 ft wide, side wing 12.7 ft deep": "estimated"
+  },
+  "roof": "A wide front gable with its ridge front to back, and a narrower side wing with its ridge left to right. The eaves line up, the side ridge is lower and its valley stops below the main ridge.",
+  "left out": "the porch round the front corner, the pantry and the porch at the back; whether there is a gable at the back is not shown: upright here, a test choice",
+  "pitch": 8,
+  "pitchFrom": "test choice",
+  "eaves": 12,
+  "eavesFrom": "test choice"
+ },
+ "H8": {
+  "name": "Gordon-Van Tine Home No. 709 (1921)",
+  "source": "https://archive.org/details/GordonVanTineCoGordonvantinehomes19210001/page/n107/mode/1up",
+  "page": 98,
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    312,
+    0
+   ],
+   [
+    312,
+    186.0
+   ],
+   [
+    253.2,
+    186.0
+   ],
+   [
+    253.2,
+    336
+   ],
+   [
+    86.4,
+    336
+   ],
+   [
+    86.4,
+    186.0
+   ],
+   [
+    0,
+    186.0
+   ]
+  ],
+  "sizes": {
+   "26 ft wide, 28 ft deep": "printed",
+   "bar 15.5 ft deep, stem 13.9 ft wide and where it stands": "estimated"
+  },
+  "roof": "A bar at the back with its ridge left to right and a gable at both ends. A stem with a front gable, its ridge slightly lower, a valley on each side.",
+  "left out": "the two porches, one floor down",
+  "pitch": 8,
+  "pitchFrom": "test choice",
+  "eaves": 12,
+  "eavesFrom": "test choice"
+ },
+ "H2": {
+  "name": "Bridge Tender's House, Fort Fred Steele, Wyoming (HABS WYO,4-FOFEST,1D)",
+  "source": "https://commons.wikimedia.org/wiki/File:West_Elevation_and_Section_-_Fort_Fred_Steele,_Bridge_Tenders_House,_Fort_Steele,_Carbon_County,_WY_HABS_WYO,4-FOFEST,1D-_(sheet_3_of_3).tif",
+  "page": "sheets 1 to 3",
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    294.0,
+    0
+   ],
+   [
+    294.0,
+    324
+   ],
+   [
+    355.2,
+    324
+   ],
+   [
+    355.2,
+    398.4
+   ],
+   [
+    294.0,
+    398.4
+   ],
+   [
+    294.0,
+    402.0
+   ],
+   [
+    0,
+    402.0
+   ]
+  ],
+  "parts": {
+   "main": [
+    0,
+    112.8,
+    294,
+    402
+   ],
+   "shed": [
+    0,
+    0,
+    294,
+    112.8
+   ],
+   "entry": [
+    294,
+    324,
+    355.2,
+    398.4
+   ]
+  },
+  "partsFrom": "scaled",
+  "sizes": {
+   "24 ft 6 in, 33 ft 6 in": "printed",
+   "shed 9.4 ft deep, entry box 5.1 by 6.2 ft": "scaled"
+  },
+  "roof": "The ridge parallel to the front, 8.1 ft behind it, the back slope twice as long and its eave much lower. Behind it a shed with less pitch carries on from the back eave. The entry box has a shed roof of its own, falling away from the house.",
+  "ridgeBehindFront": 97.2,
+  "ridgeFrom": "scaled",
+  "pitches": {
+   "main": 7,
+   "shed": 2.5,
+   "entry": 4.5
+  },
+  "pitchesFrom": "scaled: about 7, 2.6 and 4.4 in 12, the nearest quarter or half",
+  "eaves": 12,
+  "eavesFrom": "scaled, about 1 ft",
+  "walls": {
+   "front": 144,
+   "back": 88,
+   "shed": 64,
+   "entry": 84
+  },
+  "wallsFrom": "test choice; the back one so that both slopes at 7 in 12 give the ridge where the drawing has it",
+  "left out": "nothing of the roof"
+ },
+ "H3": {
+  "name": "Garden Valley Work Station, Large Bungalow, Idaho (HABS ID,8-GARVA,2A)",
+  "source": "https://commons.wikimedia.org/wiki/File:Garden_Valley_Work_Station,_Large_Bungalow,_Garden_Valley,_Boise_County,_ID_HABS_ID,8-GARVA,2A-_(sheet_1_of_1).png",
+  "page": "sheet 1 of 1",
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    294.0,
+    0
+   ],
+   [
+    294.0,
+    169.2
+   ],
+   [
+    318.0,
+    169.2
+   ],
+   [
+    318.0,
+    312
+   ],
+   [
+    294.0,
+    312
+   ],
+   [
+    294.0,
+    453.6
+   ],
+   [
+    0,
+    453.6
+   ],
+   [
+    0,
+    312
+   ],
+   [
+    -24,
+    312
+   ],
+   [
+    -24,
+    169.2
+   ],
+   [
+    0,
+    169.2
+   ]
+  ],
+  "porch": {
+   "deep": 102,
+   "wide": 252
+  },
+  "porchFrom": "scaled: about 8.5 ft deep and 21 ft wide over its piers; in the middle of the front is a test choice",
+  "sizes": {
+   "all of them": "scaled, nothing is printed; that the left bay stands across from the right one is assumed"
+  },
+  "roof": "The main ridge front to back with a gable at both ends. On each side a bay with a lower gable of its own, its ridge at right angles, a valley on each side. In front a porch with a lower, narrower gable.",
+  "left out": "the enclosed porch at the back: its width cannot be seen",
+  "pitch": 8,
+  "pitchFrom": "scaled",
+  "eaves": 23,
+  "eavesFrom": "scaled, about 1.9 ft",
+  "porchPlate": 84,
+  "porchPlateFrom": "test choice"
+ }
+}
