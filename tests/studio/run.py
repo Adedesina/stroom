@@ -589,6 +589,16 @@ def _(a):
     ok = cards == 2 and iso0 and iso1 and abs(m - 720) <= 5 and lens and '12:' in now and se == 2 and 'h' in inside and off and back and gone and not lens2 and shOk
     return ok, f'cards {cards}; isometric {e0} -> {e1} ({iso0}, {iso1}); strip -> {m} min, lens {lens}, card "{now[:40]}"; 21 Jun: "{inside[:80]}"; switch off {off}, back {back}; plan hides cards {gone}, lens back {lens2}; test-block shadows {sh}'
 
+@test('SP69', 'A pitched roof: put on from the level menu, picked by its ridge, turned, pitched, taken off; the walls follow it and undo brings everything back')
+def _(a):
+    a.reset(); a.p.click('#sLevel'); a.w(); a.p.click('#mAddRoof'); a.w(500); r = a.st('roofs'); i = next(iter(r), None); on = i and a.ids() == [i]; a.shot('SP69')
+    size = i and [r[i][k] for k in ('x', 'y', 'w', 'd', 'dir')]; v0 = a.solid(); a.key('Escape'); a.key('Escape'); a.click(10, 16); pick = a.ids() == [i]
+    a.key('r'); a.w(200); turned = a.st('roofs')[i]; a.key('Control+z'); a.w(200); back = a.st('roofs')[i]['dir']
+    a.ev('i => (__rg.studio.api.roofSet(i, { pitch: 12 }, "Pitch"), 0)', i); a.w(500); v1 = a.solid(); top = a.ev("import('/src/built.js').then(B => Math.max(...B.builtLevel(__rg.A.geo, __rg.state.clearH).list.flatMap(p => p.mesh.v.map(q => q[2]))))")
+    a.key('3'); a.w(1200); a.shot('SP69-3d'); a.ev('(__rg.studio.go("plan"), 0)'); a.w(700); a.ev('i => (__rg.studio.api.select([i]), 0)', i); a.key('Delete'); a.w(300); gone = a.n('roofs'); a.key('Control+z'); a.w(300); again = a.n('roofs')
+    ok = on and size == [-.5, -.5, 41, 33, 'x'] and pick and turned['dir'] == 'y' and back == 'x' and v0['closed'] and v1['closed'] and v1['vol'] > v0['vol'] and abs(top - (a.ev('__rg.state.clearH ?? 96') + 99)) < .01 and gone == 0 and again == 1
+    return ok, f'over the walls {size}; picked by its ridge {pick}; R turned the ridge to {turned["dir"]}, undone to {back}; walls {round(v0["vol"])} then {round(v1["vol"])} cu in, the gable {top:.1f} in high; deleted to {gone}, undone to {again}'
+
 @test('SP68', "Under the live site's own security rules: solids are cut and an IFC file is written")
 def _(a):
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close(); p = None
