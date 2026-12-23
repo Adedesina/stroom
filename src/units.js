@@ -43,3 +43,12 @@ export function fmtIn(inches) {
   const fr = r ? ({ 1: '⅛', 2: '¼', 3: '⅜', 4: '½', 5: '⅝', 6: '¾', 7: '⅞' })[r] : '';
   return (neg ? '−' : '') + (w || fr ? `${f}′-${w}${fr}″` : `${f}′`);
 }
+
+// ---------- what a number was taken for ----------
+// A bare number is feet where one draws and inches in a card or on a dial. That is a habit of the trade and it stays, but nobody can see it: so what it is read as stands beside it while it is typed, and is said again
+// when it is refused. unit: 'in' or 'ft', what a bare number is there
+export const bareNo = (t) => /^\s*[-−]?\d+(\.\d+)?\s*$/.test(String(t));
+export function readOf(t, unit = 'in') { const s = String(t || '').trim(); if (!s) return ''; if (bareNo(s)) return `= ${s.replace('-', '−')} ${unit}`; const neg = /^[-−]/.test(s), v = parseLength(s.replace(/^[-−]/, ''))?.inches; return v == null ? '' : `= ${neg ? '−' : ''}${fmtIn(v)}`; }
+let bare = null;
+export function taken(t) { bare = bareNo(t) ? { t: String(t).trim(), at: Date.now() } : null; return t; }      // a card or a dial has read this just now, in inches
+export const asTyped = (within = 60) => (bare && Date.now() - bare.at <= within ? ` ${bare.t} was read as ${bare.t} in. For feet type ${bare.t}'` : '');

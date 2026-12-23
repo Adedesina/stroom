@@ -1,6 +1,6 @@
 // A wall is kept as the line along its middle. Drawings of real houses give sizes over the outside, so this file goes from the one to the other:
 // which side of a wall is outside, how long its outside face is, and where the middles have to go so that the line somebody drew is the outside.
-import { CELL_IN, DEF_T_IN, centerline } from './walls.js';
+import { CELL_IN, DEF_T_IN, centerline, peers } from './walls.js';
 import { isCurved } from './curve.js';
 const half = (w) => (w.thick ?? DEF_T_IN) / CELL_IN / 2, tidy = (x) => Math.round(x * 1e6) / 1e6, gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const along = (w) => { const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1) || 1; return { t: [(w.x2 - w.x1) / L, (w.y2 - w.y1) / L], n: [-(w.y2 - w.y1) / L, (w.x2 - w.x1) / L], L }; };
@@ -14,7 +14,7 @@ export function outSide(w, A) {
 export function faceReach(s, w, side) {
   const { t, n } = along(w), out = [0, 0];
   for (const e of [0, 1]) { const p = e ? [w.x2, w.y2] : [w.x1, w.y1], away = e ? t : [-t[0], -t[1]];
-    for (const o of Object.values(s.walls)) { if (o.id === w.id) continue; const P = centerline(o), k = gap(P[0], p) < 0.05 ? 1 : gap(P[P.length - 1], p) < 0.05 ? -1 : 0; if (!k) continue;
+    for (const o of peers(s, w)) { if (o.id === w.id) continue; const P = centerline(o), k = gap(P[0], p) < 0.05 ? 1 : gap(P[P.length - 1], p) < 0.05 ? -1 : 0; if (!k) continue;
       const a = k > 0 ? P[0] : P[P.length - 1], b = k > 0 ? P[1] : P[P.length - 2], l = gap(a, b) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], sq = Math.abs(u[0] * away[1] - u[1] * away[0]); if (sq < 0.3) continue;
       const turn = (u[0] * n[0] + u[1] * n[1]) * side < 0 ? 1 : -1, cos = u[0] * away[0] + u[1] * away[1]; out[e] = (turn * (half(o) - half(w) * cos)) / sq; } }
   return out;
@@ -32,7 +32,7 @@ export function outsideOp(s, A, ids) {
   const mine = new Set(ids), end = (i, e) => {
     const w = W[i], p = e ? [w.x2, w.y2] : [w.x1, w.y1], l = lines[i], straight = [p[0] - l.n[0] * l.h, p[1] - l.n[1] * l.h];
     const next = W.findIndex((o, j) => j !== i && [[o.x1, o.y1], [o.x2, o.y2]].some((q) => gap(p, q) < 0.05)); if (next >= 0) return cross(l, lines[next]) || straight;
-    for (const o of Object.values(s.walls)) { if (mine.has(o.id) || isCurved(o)) continue; const u = along(o), x = (p[0] - o.x1) * u.t[0] + (p[1] - o.y1) * u.t[1], y = Math.abs((p[0] - o.x1) * u.n[0] + (p[1] - o.y1) * u.n[1]); if (y < 0.1 && x > -0.1 && x < u.L + 0.1) { const c = cross(l, { p: [o.x1, o.y1], t: u.t }); if (c) return c; } }
+    for (const o of peers(s, w)) { if (mine.has(o.id) || isCurved(o)) continue; const u = along(o), x = (p[0] - o.x1) * u.t[0] + (p[1] - o.y1) * u.t[1], y = Math.abs((p[0] - o.x1) * u.n[0] + (p[1] - o.y1) * u.n[1]); if (y < 0.1 && x > -0.1 && x < u.L + 0.1) { const c = cross(l, { p: [o.x1, o.y1], t: u.t }); if (c) return c; } }
     return straight;
   };
   const ops = W.map((w, i) => { const a = end(i, 0), b = end(i, 1); return { t: 'editWall', id: w.id, set: { x1: tidy(a[0]), y1: tidy(a[1]), x2: tidy(b[0]), y2: tidy(b[1]) }, carry: false }; });

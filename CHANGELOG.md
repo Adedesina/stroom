@@ -36,6 +36,30 @@ Three people then tried it as newcomers. What they ran into, and how it is now:
 - Lines: a square that becomes a circle keeps its corner lines whole, and two solids that stand in each other show where they meet.
 - Exact solids no longer stay rough after quick edits, and prints, pictures and IFC files are made from exact ones.
 - After a wall was dragged, a green band stayed on the plan. It shows only while the wall is in your hand. Room names step aside for solids, and the card can be read over black walls.
+- **Dormers.** With the Roof tool open, drag sideways across a slope, in 3D or in the plan. A dormer stands there while you drag: a front wall, two side walls, a roof of its own and the opening in the roof behind it, so you can look up into it from the room. Type a number while you drag and that is its width. One step back takes all of it away.
+- Its walls are real walls. Click the front, look at it square on, and draw a window in it as in any wall. They are walls and windows in the IFC file too.
+- Click its front and the front slopes as well. Make its two sides upright and it has one long slope. Where one side alone cannot stand up, the other goes with it, and Stroom says so.
+- Drag it along the slope or up and down it: the opening and the windows go with it. Its width, the height of its front, its place and its pitch can be typed. Copy, mirror and delete take it as one thing.
+- Change the roof under it, a wall or the height of the storey, and the dormer stays on it and stays shut. If it cannot, nothing changes and the reason is there to read.
+- A number typed for a roof or a shape that cannot be went back without a word. The reason is now shown.
+- Still missing: a dormer that begins at the eave (dragging along the eave makes a gable, as before).
+- **Flat roofs.** Set the pitch to 0 and the roof is flat, over any outline. Give it a parapet with a height and a thickness, all round or on one side: those are real walls that stand on the roof. Click a side and the roof falls towards it, so the water runs off. The tray says when it is dead level.
+- **One slope** is one press now: click the low side of any roof, then One slope.
+- A pitch under 0 falls inward, to a valley (a butterfly roof).
+
+Two people then tried the dormers. What is different now:
+- Search for "dormer", "gable" or "flat" and it takes you to the Roof tool and says how. The tray says it too.
+- A slightly slanting drag on a roof makes a dormer. It used to throw the pitch of the whole roof. A drag straight up still changes the pitch, and says what it was. A rectangle drawn on a slope is a dormer as well.
+- Splitting the front of a dormer took the whole dormer away. Making it narrower took its windows away. Both are refused now, with the reason.
+- A whole house with a dormer can be copied. The copy stands beside it.
+- Some round houses got no roof ("The sides could not be closed"). They do now, at every size, also with rounded corners and curtain walls.
+- A roof over a curved wall is drawn as one curved surface. It had a line for each of its many flat pieces, black at the top.
+- In 3D the edge of the ground floor slab is solid. The shadow of the house used to show through it.
+- A window goes where the pointer is: into the dormer you draw on, trimmed at its edge, also from the plan. Paste in 3D goes under the pointer too.
+- While you type a number, how it is read stands beside it, such as "= 10 in".
+- Seen square on, pale pieces of wall no longer show through roofs.
+- Check says when a roof cuts off the top of a window.
+- The remark on a plain shape says it more plainly: "This is a plain shape, not a real column."
 - Still missing: a real column that carries weight. On a tablet up to 1100 pixels wide Stroom still says that it needs a computer.
 
 Two more people then tried to break the roofs and drew six real houses with them. How it is now:

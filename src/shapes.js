@@ -10,7 +10,7 @@ const CELL = 6, TAU = Math.PI * 2;
 export const MAKES = ['extrude', 'loft', 'sweep', 'revolve'];
 export const KINDS = ['mass', 'floor', 'roof', 'wall', 'column', 'beam', 'rail', 'trim', 'planter', 'bench', 'panel'];
 const WORD = { mass: 'solid' };
-export const wordOf = (sh) => (sh?.cut ? 'cut' : WORD[sh?.as] || sh?.as || 'solid');
+export const wordOf = (sh) => (sh?.cut ? 'cut' : sh?.slope?.stands ? 'dormer' : WORD[sh?.as] || sh?.as || 'solid');
 export const MAX_COPIES = 1000;      // as many as solids.js makes
 
 const num = (x) => typeof x === 'number' && isFinite(x), list = (p, n) => Array.isArray(p) && p.length === n && p.every(num);
@@ -48,8 +48,9 @@ export function shapeSay(sh) {
   const say = tip(sh.profile) ? null : outlineSay(sh.profile, 'The outline', sh.make === 'revolve'); if (say) return say;
   if (sh.holes != null) { if (!Array.isArray(sh.holes)) return 'The holes have to be outlines'; for (const h of sh.holes) { const s = outlineSay(h, 'A hole', sh.make === 'revolve'); if (s) return s; } }
   if (sh.make === 'extrude' && sh.slope != null) {
-    const q = sh.slope, ok = (x) => num(x) && x > 0; if (!ok(q.pitch)) return 'The slope needs a pitch: how far it rises in 12';
+    const q = sh.slope, ok = (x) => num(x) && x > 0; if (!num(q.pitch)) return 'The slope needs a pitch: how far it rises in 12';
     for (const x of Object.values(q.by || {})) { const say = sideSay(x); if (say) return say[0].toUpperCase() + say.slice(1); } if ([q.thick, q.over, q.rake].some((x) => x != null && (!num(x) || x < 0))) return 'The eaves and the thickness cannot be less than nothing';
+    if (q.stands && (typeof q.stands.on !== 'string' || !ok(q.stands.h) || !num(q.stands.wall ?? 0) || q.stands.on === sh.id)) return 'A dormer has to say on which roof it stands, and how high its front is';
   } else if (sh.make === 'extrude') {
     if (!num(sh.h) || Math.abs(sh.h) < 0.01) return 'It has no height yet: pull it up or down';
     if (sh.taper != null && (!num(sh.taper) || sh.taper < 0)) return 'The far end cannot be smaller than a point';
@@ -137,9 +138,10 @@ export function moveShape(sh, m) {
 }
 
 // ---------- what goes with what ----------
-// What hangs on these shapes and walls, and so goes wherever they go: the pieces joined to them, the cuts made for them alone, and what hangs on those. Gives the ids that come along
+// What hangs on these shapes and walls, and so goes wherever they go: the pieces joined to them, the cuts made for them alone, and what hangs on those.
+// A dormer (slope.stands) is one thing: its roof and its three walls, whichever of them was picked, and it goes with the roof it stands on. Gives the ids that come along
 export function hangsOn(s, ids) {
-  const on = new Set(ids), S = Object.values(s.shapes || {}); if (!S.length) return []; for (let more = true; more;) { more = false; for (const sh of S) if (!on.has(sh.id) && ((sh.join && on.has(sh.join)) || (sh.cut && sh.only?.length && sh.only.every((x) => on.has(x))))) { on.add(sh.id); more = true; } }
+  const on = new Set(ids), S = Object.values(s.shapes || {}); if (!S.length) return []; for (let more = true; more;) { more = false; for (const sh of S) if (!on.has(sh.id) && ((sh.join && on.has(sh.join)) || (sh.cut && sh.only?.length && sh.only.every((x) => on.has(x))) || (s.walls && sh.slope?.stands && (on.has(sh.slope.stands.on) || sh.slope.on?.some((x) => on.has(x)))))) { on.add(sh.id); more = true; } for (const sh of S) if (s.walls && sh.slope?.stands && on.has(sh.id)) for (const w of sh.slope.on || []) if (s.walls[w] && !on.has(w)) { on.add(w); more = true; } }
   for (const id of ids) on.delete(id); return [...on];
 }
 // the same shape, somewhere else (inches)
@@ -215,7 +217,7 @@ export function shapeFoot(sh) {
   const mid = (Q) => { const x = Q.map((p) => p[0]), y = Q.map((p) => p[1]); return [(Math.min(...x) + Math.max(...x)) / 2, (Math.min(...y) + Math.max(...y)) / 2]; };
   const along = (Q) => { let L = 0; const c = [0, 0]; for (let i = 1; i < Q.length; i++) { const l = len(Q[i].map((x, k) => x - Q[i - 1][k])); L += l; for (const k of [0, 1]) c[k] += ((Q[i][k] + Q[i - 1][k]) / 2) * l; } return L ? c.map((x) => x / L) : Q[0]; };      // the middle of a path by its length, as in solids.js
   if (sh.make === 'extrude') {
-    if (sh.slope) { const { pitch } = sh.slope, S = [pitch, ...Object.keys(sh.slope.by || {})].map((k, i) => sideOf(sh.slope, i ? k : '')), over = Math.max(...S.map((q) => q.over)), foot = Math.min(...S.map((q) => q.eave ?? 0)), x = P.map((p) => p[0]), y = P.map((p) => p[1]), w = Math.min(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) / 2, c = mid(P), far = P.map((p) => [p[0] + Math.sign(p[0] - c[0]) * over, p[1] + Math.sign(p[1] - c[1]) * over]); put([...far.map((p) => inSpace(F, p[0], p[1], foot)), inSpace(F, c[0], c[1], (w * pitch) / 12)]); } else {
+    if (sh.slope) { const { pitch } = sh.slope, S = [pitch, ...Object.keys(sh.slope.by || {})].map((k, i) => sideOf(sh.slope, i ? k : '')), over = Math.max(...S.map((q) => q.over)), foot = Math.min(...S.map((q) => q.eave ?? 0)), x = P.map((p) => p[0]), y = P.map((p) => p[1]), w = Math.min(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) / 2, c = mid(P), far = P.map((p) => [p[0] + Math.sign(p[0] - c[0]) * over, p[1] + Math.sign(p[1] - c[1]) * over]); put([...far.map((p) => inSpace(F, p[0], p[1], foot)), inSpace(F, c[0], c[1], (w * Math.abs(pitch)) / 12)]); } else {
     const [ca, cb] = mid(P), k = sh.taper ?? 1, t = ((sh.twist || 0) * Math.PI) / 180, far = P.map(([x, y]) => { const X = (x - ca) * k, Y = (y - cb) * k; return [ca + X * Math.cos(t) - Y * Math.sin(t), cb + X * Math.sin(t) + Y * Math.cos(t)]; });
     const lo = P.map((p) => inSpace(F, p[0], p[1])), hi = far.map((p) => inSpace(F, p[0], p[1], sh.h)); put([...lo, ...hi], k === 1 && !t && Math.abs(F.n[2]) > 1 - 1e-9 ? lo.map((p) => [p[0], p[1]]) : null); }
   } else if (sh.make === 'loft') put([...P.map((p) => inSpace(F, p[0], p[1])), ...sh.sections.flatMap((c) => flat(c.profile).map((p) => inSpace(F, p[0], p[1], c.d)))]);

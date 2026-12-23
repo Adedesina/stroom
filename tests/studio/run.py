@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Studio in the real planner, driven as a person would: mouse and keys only, then the drawing itself is read to see what happened.
 Run: ~/.venvs/stroom-e2e/bin/python tests/studio/run.py [ids]      The rooms used here are labelled test data, not real buildings."""
-import json, math, os, socket, subprocess, sys, time, traceback, urllib.request
+import json, math, os, re, socket, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]; SHOTS = Path(os.environ.get('SHOTS', '/tmp/studio-shots')); SHOTS.mkdir(parents=True, exist_ok=True); TESTS = {}
@@ -782,8 +782,8 @@ def _(a):
     out_ = [{'p': [0, 0]}, {'p': [240, 0]}, {'p': [240, 120]}, {'p': [120, 120]}, {'p': [120, 200]}, {'p': [0, 200]}]; roof = lambda **k: shape('r', make='extrude', kind='roof', profile={'pts': out_}, at={'o': [0, 0, 108], 'u': [1, 0, 0], 'v': [0, 1, 0]}, slope=k)
     M = "async () => { const S = await import('/src/solids.js'), L = await import('/src/loft.js'), m = S.solidOf(__rg.state.shapes.r); if (m.say) return m; const q = S.quantities(m); return { shut: L.closed(m), vol: L.volume(m), lo: q.box.lo, hi: q.box.hi, foot: q.footprint, sides: [...new Set(Object.values(m.faces).filter(f => f.edge != null).map(f => f.edge))].length }; }"
     a.reset(ROOM); ok = [commit(a, roof(pitch=8))]; h = a.ev(M); a.ev('(__rg.undo(), 0)'); ok.append(commit(a, roof(pitch=8, thick=8, over=18, by={'1': None}))); g = a.ev(M); go3(a); a.shot('SH15'); a.key('1'); a.w(400); a.ev('(__rg.undo(), 0)')
-    bad = []
-    for k in (dict(pitch=0), dict(pitch=8, thick=-2), dict(pitch=8, by={'0': -3})): bad.append((commit(a, roof(**k)), said(a)))
+    bad = []; ok.append(commit(a, roof(pitch=0))); a.ev('(__rg.undo(), 0)')      # a flat one is a roof since 23 December 2026 (ROOFS.md, 1.6)
+    for k in (dict(pitch=8, thick=-2), dict(pitch=8, by={'0': -3})): bad.append((commit(a, roof(**k)), said(a)))
     tip = commit(a, shape('r', make='loft', profile=SQ(0, 0, 60, 60), sections=[{'d': 90, 'profile': {'pts': [{'p': [30, 30]}]}}])); t = a.ev(M)
     return all(ok) and h['shut'] and abs(h['hi'][2] - (108 + 60 * 8 / 12)) < .1 and h['lo'][2] == 108 and h['sides'] == 6 and g['shut'] and abs(g['lo'][0] + 18) < .01 and abs(g['lo'][2] - (108 - 18 * 8 / 12)) < .01 and g['vol'] > 0 and all(r is False and len(w) > 12 for r, w in bad) and tip and t['shut'] and abs(t['vol'] - 60 * 60 * 90 / 3) < 1, f'hipped: ridge {h["hi"][2]:.1f}, {h["sides"]} sides, closed {h["shut"]}; with eaves from {g["lo"][0]:.1f}, {g["lo"][2]:.1f} up, closed {g["shut"]}; refused {[w for _, w in bad]}; a pyramid holds {t["vol"]:.0f}'
 
@@ -845,6 +845,7 @@ LONE = [W('z', (-16, 0), (-16, 8)), W('y', (36, 24), (36, 28))]      # two short
 VOL = '''async () => { const S = await import('/src/solids.js'), out = {}; for (const [k, s] of Object.entries(__rg.state.shapes || {})) { const m = S.exactly(() => S.solidOf(s)); out[k] = m.say ? m.say : S.quantities(m).volume; } return out; }'''
 BODY = '''async () => { const C = await import('/src/carve.js'), S = await import('/src/solids.js'); return S.exactly(() => C.shapesOf(__rg.state).bodies.map((b) => { const q = S.quantities(b.mesh); return { ids: b.ids, vol: q.volume, lo: q.box.lo, hi: q.box.hi }; })); }'''
 near = lambda a, b, e=.01: abs(a - b) <= max(abs(b), 1) * e
+nigh = lambda a, b, e: abs(a - b) <= e      # the same in inches, or cells: near() is a share of the number, so near(x, 400, 6) is always true
 def make(a, size=(1440, 900), ops=LONE): a.reset(ops, size=size); a.key('x'); a.w(450)
 def all_(a): return list(a.st('shapes').values())
 def one(a): L = all_(a); assert len(L) == 1, f'{len(L)} shapes, not one: {tray(a)}'; return L[0]
@@ -1241,7 +1242,7 @@ ROOF = """async () => { const S = await import('/src/solids.js'), L = await impo
 # Is the house shut? From points inside its rooms, 1 ft over the floor, lines go out level and upwards all round; each has to meet a wall or the roof, as they are drawn. Returns how many got out, and where
 LEAKS = """async () => { const C = await import('/src/carve.js'), B = await import('/src/built.js'), A = __rg.A, h = __rg.state.clearH ?? null, K = C.cutLevel(__rg.state, A.geo, h), b = B.builtLevel(A.geo, h, K?.fit), M = [...b.list.map(p => K ? K.wall(p.mesh, p.ids) : p.mesh), ...C.shapesOf(__rg.state).bodies.map(q => q.mesh)], tri = [], out = [];
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; for (const m of M) for (const t of m.t) { const [p, q, r] = t.map(i => m.v[i]); tri.push([p, sub(q, p), sub(r, p)]); }
-  let rays = 0; for (const r of A.rooms.filter(r => !r.out)) for (const f of [.12, .5, .88]) { const c = r.cells[Math.floor(r.cells.length * f)], o = [(c % A.W + .5 + A.ox) * 6, (Math.floor(c / A.W) + .5 + A.oy) * 6, 12]; for (let i = 0; i < 1500; i++) { const z = (i + .5) / 1500, t = i * 2.399963, s = Math.sqrt(1 - z * z), d = [s * Math.cos(t), s * Math.sin(t), z]; rays++; let hit = false;
+  let rays = 0; for (const r of A.rooms.filter(r => !r.out && !r.said?.sky)) for (const f of [.12, .5, .88]) { const c = r.cells[Math.floor(r.cells.length * f)], o = [(c % A.W + .5 + A.ox) * 6, (Math.floor(c / A.W) + .5 + A.oy) * 6, 12]; for (let i = 0; i < 1500; i++) { const z = (i + .5) / 1500, t = i * 2.399963, s = Math.sqrt(1 - z * z), d = [s * Math.cos(t), s * Math.sin(t), z]; rays++; let hit = false;
     for (const [a, u, w] of tri) { const p = X(d, w), e = D(u, p); if (Math.abs(e) < 1e-12) continue; const q = sub(o, a), l = D(q, p) / e; if (l < 0 || l > 1) continue; const g = X(q, u), n = D(d, g) / e; if (n < 0 || l + n > 1) continue; if (D(w, g) / e > 1e-6) { hit = true; break; } } if (!hit) out.push([...o.map(k => k / 6), ...d.map(k => +k.toFixed(2))]); } }
   return { rays, out: out.length, some: out.slice(0, 3) }; }"""
 def shut(a): q = a.ev(LEAKS); return q['rays'] > 1000 and q['out'] == 0
@@ -1509,7 +1510,7 @@ def _(a):
 def _(a):
     a.reset(R6('m', (0, 0, 360, 240), 108)); storey(a, "12'"); over_walls(a); o, seen = {}, {}; P = lambda: slope_of(a)['pitch']
     for v, x in (('8/12', 8), ('8:12', 8), ('9 in 12', 9), ('45 deg', 12), ('30°', 12 * math.tan(math.pi / 6)), ('7.3', 7.3)): t = refuse(a, 'Pitch', v); o[f'pitch {v}'] = near(P(), x, .001); seen[v] = (P(), t)
-    for v in ('0', '-3', '50', 'abc'): t = refuse(a, 'Pitch', v); o[f'pitch {v} refused with a reason'] = near(P(), 7.3, .001) and ('Nothing has changed' in t or 'type a number' in t.lower()); seen[v] = t
+    for v in ('-50', '50', 'abc'): t = refuse(a, 'Pitch', v); o[f'pitch {v} refused with a reason'] = near(P(), 7.3, .001) and ('Nothing has changed' in t or 'type a number' in t.lower()); seen[v] = t
     was = slope_of(a); t = refuse(a, 'New pitch from', '300'); o['no new pitch from above the ridge'] = slope_of(a) == was and 'Nothing has changed' in t; seen['turn'] = t; t = refuse(a, 'Thickness', '0'); o['no roof without a thickness'] = slope_of(a) == was and 'Nothing has changed' in t
     a.ev('document.activeElement.blur()'); a.click(15 + 10, 38 + 10); away(a, 1); was = slope_of(a); a.p.mouse.dblclick(*a.at(25, 48)); a.w(400); o['a double-click picks'] = slope_of(a) == was and a.n('shapes') == 1; e = a.p.locator('.tac').get_by_role('slider', name='Pitch', exact=True); e.focus(); a.p.keyboard.type('8'); a.p.keyboard.type('w'); a.w(200); o['a letter is no other tool'] = a.p.locator('.tac-roof').count() == 1; a.shot('SH82h')
     return res(o) if all(o.values()) else (False, f'{json.dumps(o)} {seen}')
@@ -1580,6 +1581,268 @@ def _(a):
     for kind, n in (('same', 40), ('diff', 40), ('angled', 24)):
         R = [a.ev('([s, k]) => FZ.random(s, k)', [s, kind]) for s in range(1, n + 1)]; B = {i + 1: r['bad'][0][:110] for i, r in enumerate(R) if r['bad']}; o[f'{kind}: none thrown, none refused'] = not any('THREW' in b or 'refused' in b or 'nothing offered' in b for b in B.values()); o[f'{kind}: at least {RIGHT[kind]} of {n}'] = n - len(B) >= RIGHT[kind]; seen[kind] = (n - len(B), n, B, round(max(r.get('ms', 0) for r in R)))
     return all(o.values()), f'{json.dumps(o)} {seen}'
+
+# ---------- dormers (docs/geometry/ROOFS.md, step 6) ----------
+# All that is asked of a house with dormers (tests/bench/dormers.js): the five checks of roofs, the walls of every dormer closed and shut between the slope and its own roof, no line of sight out. []: right
+DORM = "async () => (await import('/tests/bench/dormers.js')).sound(__rg.state)"
+def dorm(a): return a.ev(DORM)
+def dormers(a): return a.ev("""async () => { const { frontOf } = await import('/src/dormer.js'), S = __rg.state; return Object.values(S.shapes).filter((q) => q.slope?.stands).map((q) => { const f = frontOf(q); return { id: q.id, M: f.M, o: f.o, d: f.d, w: f.w, h: q.slope.stands.h, z: q.at.o[2], pitch: q.slope.pitch, by: q.slope.by, on: q.slope.on, foot: q.at.o[2] - q.slope.stands.h, wins: Object.values(S.wins).filter((n) => q.slope.on.includes(n.wall)).map((n) => ({ id: n.id, s: n.s, width: n.width, sill: n.sill, head: n.head })) }; }); }""")
+def on_slope(a, x, y): z = a.ev("async ([x, y]) => { const { spotOn } = await import('/src/dormer.js'); return Object.values(__rg.state.shapes).filter((q) => q.slope && !q.slope.stands).map((q) => spotOn(q, [x, y])?.z ?? -1).reduce((p, q) => Math.max(p, q), -1); }", [x, y]); return (x, y, z)      # a place on the main roof, as it is seen
+def front_at(D, up=.35, side=0, out=.2): return (D['M'][0] + D['d'][0] * side + D['o'][0] * out, D['M'][1] + D['d'][1] * side + D['o'][1] * out, D['foot'] + D['h'] * up)      # a place on its front
+def window_in(a, D, p, q):      # its front is picked in 3D, looked at square on, and a window drawn on it with the pointer: p, q in inches from its left end and over the slope at its foot
+    a.ev('document.activeElement.blur()'); a.key('v'); a.key('Escape'); a.w(200); click3(a, front_at(D)); assert a.ids() == [D['on'][0]], (a.ids(), D['on']); a.key('2'); a.w(900); a.p.locator('.tac').get_by_role('radio', name='Flat', exact=True).click(); a.w(150); a.pull(p, q); a.w(250)
+def lies(a, D):      # how much of the main roof is open over the middle of a dormer, looked at from below: the number of its faces a line straight up goes through there (0: open), and on the far slope of the same roof (more than 0)
+    return a.ev("""async ([x, y, X, Y]) => { const S = await import('/src/solids.js'), { through } = await import('/tests/bench/roofs.js'), st = __rg.state, q = S.metOf(st.shapes), id = Object.values(st.shapes).find((q) => q.slope && !q.slope.stands).id, m = q.parts.get(id); return [through(m, x, y).length, through(m, X, Y).length]; }""", D)
+
+@test('SH86', 'Gordon-Van Tine 562, walls drawn from its sizes, on the second level: one drag across the front slope is a gabled dormer, one step back; its front made to slope, it is hipped. A real window drawn in its front, seen in 3D and written to IFC')
+def _(a):
+    H = HOUSES['H5']; o = {}; draw_house(a, H['outline']); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(600); [a.key('Escape') for _ in range(2)]; rooms = a.ev('__rg.A.rooms.length'); over_walls(a); kn(a, 'Pitch', H['pitch']); kn(a, 'Eaves', f"{H['eaves']}\""); n0 = a.n('shapes'), a.n('walls'); in3(a)
+    P = [q['p'] for q in one(a)['profile']['pts']]; x = sum(p[0] for p in P) / 4; y = max(p[1] for p in P) - 30; w = H['dormer']['wide']; A, B = on_slope(a, x - w / 2, y), on_slope(a, x + w / 2, y); c = pull3(a, A, B, hold=True); live = a.ev("Object.values(__rg.studio.api.now.shapes).filter(q => q.slope?.stands).length"); a.shot('SH86-drag'); a.p.mouse.up(); a.w(400)
+    o['live while it is dragged, its width said'] = live == 1 and c.startswith('Dormer 8') and 'wide' in c; D = dormers(a); o['one roof and three real walls'] = len(D) == 1 and (a.n('shapes'), a.n('walls')) == (n0[0] + 1, n0[1] + 3) and all(a.st('walls')[i]['stands'] == one_main(a) for i in D[0]['on']); o['gabled, 8 ft wide'] = D[0]['by']['0'] is None and nigh(D[0]['w'], 96, .1); o['sound'] = dorm(a) == []
+    undo1(a); o['one step back'] = (a.n('shapes'), a.n('walls')) == n0; a.key('Meta+Shift+z'); a.w(300); D = dormers(a)[0]; click3(a, on_slope(a, x - 40, y + 20)); click3(a, front_at(D)); o['a click picks it'] = a.ids() == [D['id']]; click3(a, front_at(D)); t = tray(a); click3(a, front_at(D)); D = dormers(a)[0]; o['its front clicked: hipped'] = 'This side' in t and D['by'] == {'2': {'meets': True}}; a.p.click('#rfAll') if a.p.is_visible('#rfAll') else None; a.shot('SH86-hip'); seen = [t, D]
+    window_in(a, D, (24, 9), (72, 30)); a.shot('SH86-window'); D = dormers(a)[0]; o['a window in its front'] = len(D['wins']) == 1 and nigh(D['wins'][0]['width'], 8, .6) and D['wins'][0]['sill'] > D['foot']; a.key('Escape'); a.key('Escape'); see3(a); a.shot('SH86-3d')
+    o['still sound, the main roof open under it'] = dorm(a) == [] and (lambda q: q[0] == 0 and q[1] > 0)(lies(a, [D['M'][0] - D['o'][0] * 14, D['M'][1] - D['o'][1] * 14, D['M'][0], min(p[1] for p in P) + 40])); o['no room of its own, no wall in the plan'] = a.ev('__rg.A.rooms.length') == rooms and not any(a.ev("[...__rg.A.geo.walls.keys()]").count(i) for i in D['on'])
+    _, f = ifc_of(a, 'SH86'); z0 = a.ev('__rg.stack.levels[__rg.stack.cur].elev'); top = [V for V in f['walls'] if min(p[2] for p in V) > z0 + 60]; o['IFC: its walls as walls, its window as a window'] = len(f['walls']) == 7 and len(top) == 3 and len(f['windows']) == 1 and nigh(max(p[2] for p in f['windows'][0]) - min(p[2] for p in f['windows'][0]), D['wins'][0]['head'] - D['wins'][0]['sill'], .1); seen += [len(f['walls']), len(top), len(f['windows'])]; return all(o.values()), f'{json.dumps(o)} {"" if all(o.values()) else [seen, dorm(a)]}'
+def see3(a): a.p.click('#sPlan'); a.w(700); a.key('v'); in3(a)      # to 3D with nothing picked and no tray of a tool
+def one_main(a): return next(k for k, q in a.st('shapes').items() if q.get('slope') and not q['slope'].get('stands'))
+
+@test('SH87', 'USDA 6534, walls drawn from its sizes: a gabled dormer by one drag with its width typed, a window in it, the second one by copy; moved along the slope and up it, the hole and the windows go with it; mirrored, deleted and brought back as one thing')
+def _(a):
+    H = HOUSES['H18']; q = H['dormers']; o = {}; draw_house(a, H['outline']); over_walls(a); sides_words(a, 'Ends', 'Gable'); kn(a, 'Pitch', H['pitch']); a.key('Escape'); in3(a); P = [q['p'] for q in one(a)['profile']['pts']]; x0, y1 = min(p[0] for p in P), max(p[1] for p in P); X = lambda k: x0 + q['middles'][k]; y = y1 - q['in']
+    pull3(a, on_slope(a, X(0) - 20, y), on_slope(a, X(0) + 30, y), hold=True); hold_type(a, f"{q['wide']}\""); D = dormers(a)[0]; o['its width typed while it is dragged'] = nigh(D['w'], q['wide'], .05) and D['by']['0'] is None; o['sound'] = dorm(a) == []; window_in(a, D, (9, 8), (32, 33)); a.key('Escape'); a.key('Escape'); see3(a); a.shot('SH87-one'); D = dormers(a)[0]; W = D['wins'][0]
+    a.tool('roof'); a.w(300); click3(a, front_at(D)); assert a.ids() == [D['id']]; n = a.n('walls'); a.key('Meta+d'); a.w(400); L = dormers(a); E = next(q for q in L if q['id'] != D['id']); seen = [E, said(a), dorm(a), a.n('walls') - n]; o['the second one by copy, with its window'] = len(L) == 2 and len(E['wins']) == 1 and nigh(E['w'], D['w'], .01) and a.n('walls') == n + 3 and dorm(a) == []; a.shot('SH87-copy')
+    go = q['middles'][1] - q['middles'][0] - (E['M'][0] - D['M'][0]); p = front_at(E); pull3(a, p, (p[0] + go, p[1], p[2])); L = {q['id']: q for q in dormers(a)}; F = L[E['id']]; o['moved along the slope, its window with it'] = abs(F['M'][0] - E['M'][0] - go) <= 6 and nigh(F['M'][1], E['M'][1], .01) and nigh(F['wins'][0]['s'], W['s'], .01) and L[D['id']]['M'] == D['M']; far_ = [D['M'][0] + 120, D['M'][1] - 60]
+    open_ = lambda q: lies(a, [q['M'][0], q['M'][1] - 12, E['M'][0], E['M'][1] - 12]); moved = open_(F); o['the hole goes with it, and is shut where it was'] = moved[0] == 0 and (moved[1] > 0 or abs(go) < 40) and dorm(a) == []; a.shot('SH87-two')
+    a.w(200); K0 = {q['id']: q for q in dormers(a)}[D['id']]; p = front_at(K0); pull3(a, p, (p[0], p[1] - 24, p[2] + 2 * H['pitch'])); G = {q['id']: q for q in dormers(a)}[D['id']]; seen.append([moved, F, G, said(a)]); o['up the slope: the window as high over the slope as before'] = G['M'][1] < K0['M'][1] - 11 and nigh(G['wins'][0]['sill'] - G['foot'], K0['wins'][0]['sill'] - K0['foot'], .01) and G['foot'] > K0['foot'] + 9 and dorm(a) == []; undo1(a); click3(a, front_at(F))
+    a.key('m'); a.w(300); o['mirrored where it stands'] = len(dormers(a)) == 2 and dorm(a) == []; undo1(a); a.key('Delete'); a.w(300); o['deleted as one thing'] = len(dormers(a)) == 1 and a.n('walls') == n and a.n('wins') == 1; undo1(a); o['and back'] = len(dormers(a)) == 2 and a.n('wins') == 2
+    # the numbers of the tray, and the roof under them
+    click3(a, front_at(D)); assert a.ids() == [D['id']], a.ids(); kn(a, 'Front height', '40"'); kn(a, 'Pitch', '12'); kn(a, 'Width', "4'"); kn(a, 'In from the wall', '2\''); kn(a, 'Along the wall', "5'"); G = {q['id']: q for q in dormers(a)}[D['id']]; o['front height, pitch, width and place typed'] = nigh(G['h'], 40, .01) and G['pitch'] == 12 and nigh(G['w'], 48, .01) and nigh(G['M'][1], y1 - 24, .05) and nigh(G['M'][0] - 24, x0 + 60, .05) and dorm(a) == []; seen += [G, x0, y1]
+    a.p.click('#sPlan'); a.w(900); a.shot('SH87-plan'); plan_drag(a, (G['M'][0] + 8, G['M'][1] - 44), (G['M'][0] + 44, G['M'][1] - 44)); K = {q['id']: q for q in dormers(a)}[D['id']]; o['moved in the plan'] = nigh(K['M'][0], G['M'][0] + 36, 6) and dorm(a) == []; a.key('Escape')
+    return all(o.values()), f'{json.dumps(o)} {"" if all(o.values()) else [seen, go, K, dorm(a)]}'
+
+@test('SH87b', 'Gordon-Van Tine 542: the front slope carries on over the porch, and on it a long dormer in one slope: the front made to slope, then its cheeks clicked. Two windows in it. Then the roof under it is changed: pitch, eaves, a wall, the height of the storey')
+def _(a):
+    H = HOUSES['H13']; o, seen = {}, {}; C = draw_house(a, H['outline']); storey(a, f"{H['storey']}\""); over_walls(a); sides_words(a, 'Ends', 'Gable'); kn(a, 'Pitch', H['pitch']); side(a, mid(C, 2), eaves='96"'); a.key('Escape'); in3(a); P = [q['p'] for q in one(a)['profile']['pts']]; x0, y1 = min(p[0] for p in P), max(p[1] for p in P); w, f = H['dormer']['wide'], H['dormer']['from']
+    a.p.click('#sPlan'); a.w(700); q = pull = plan_drag(a, (x0 + f, y1 - 8), (x0 + f + 90, y1 - 8), hold=True); a.shot('SH87b-drag'); a.p.mouse.up(); a.w(300); D = dormers(a); o['a drag in the plan is a dormer too'] = len(D) == 1 and dorm(a) == []; D = D[0]; kn(a, 'In from the wall', '0'); kn(a, 'Front height', '36"'); sides_words(a, 'Ends', 'Slope'); o['its front slopes'] = '0' not in dormers(a)[0]['by']
+    D = dormers(a)[0]; S = a.st('shapes')[D['id']]['profile']['pts']; xs, ys = [p['p'][0] for p in S], [p['p'][1] for p in S]; plan_tap(a, (min(xs) + 4, (min(ys) + max(ys)) / 2)); t1 = tray(a); plan_tap(a, (min(xs) + 4, (min(ys) + max(ys)) / 2)); D = dormers(a)[0]; S = a.st('shapes')[D['id']]['profile']['pts']; ys = [p['p'][1] for p in S]; seen['words'] = [t1, tray(a), said(a)]
+    if D['by'].get('3', 1) is not None or D['by'].get('1', 1) is not None: a.p.click('#rfAll') if a.p.is_visible('#rfAll') else None; plan_tap(a, (max(xs) - 4, (min(ys) + max(ys)) / 2)); plan_tap(a, (max(xs) - 4, (min(ys) + max(ys)) / 2))
+    D = dormers(a)[0]; a.p.click('#rfAll') if a.p.is_visible('#rfAll') else None; o['both cheeks upright: one slope'] = D['by'].get('1', 1) is None and D['by'].get('3', 1) is None and '0' not in D['by'] and dorm(a) == []; kn(a, 'Pitch', '3'); kn(a, 'Width', f'{w}"'); kn(a, 'Along the wall', f'{f}"'); D = dormers(a)[0]; o['as wide as in the plan of the house'] = nigh(D['w'], w, .05) and nigh(D['M'][0] - w / 2, x0 + f, .05) and D['pitch'] == 3 and dorm(a) == []
+    in3(a); window_in(a, D, (30, 8), (100, 28)); a.key('Escape'); a.pull((150, 8), (220, 28)); a.w(200); a.shot('SH87b-window'); a.key('Escape'); a.key('Escape'); see3(a); a.shot('SH87b'); o['two windows'] = len(dormers(a)[0]['wins']) == 2; rel = lambda q: [round(n['sill'] - q['foot'], 2) for n in q['wins']]; r0 = rel(dormers(a)[0])
+    look = lambda k: o.__setitem__(k, dorm(a) == [] and len(dormers(a)) == 1 and rel(dormers(a)[0]) == r0); a.p.click('#sPlan'); a.w(700); a.tool('roof'); a.key('Escape'); T0 = dormers(a)[0]; take_roof(a, (x0 + 200) / 6, (min(p[1] for p in P) + 40) / 6); assert a.ids() == [one_main(a)], a.ids(); kn(a, 'Pitch', '10'); look('a steeper roof'); T1 = dormers(a)[0]; o['it stands where it stood, and is less deep'] = nigh(T1['M'][1], T0['M'][1], .1) and T1['M'][0] == T0['M'][0]
+    kn(a, 'Pitch', '2'); seen['flat'] = said(a); o['too flat for it: refused, with the reason'] = seen['flat'].startswith('The dormer on this roof cannot stay as it is.') and a.st('shapes')[one_main(a)]['slope']['pitch'] == 10; [a.key('Escape') for _ in range(3)]; a.tool('select'); m = mid(C, 2); a.w(2500); a.drag((m[0] - 20, m[1]), (m[0] - 20, m[1] + 4)); a.w(300); look('the front wall 2 ft out'); T2 = dormers(a)[0]; seen['y'] = [T1['M'], T2['M']]; o['it goes with that wall'] = nigh(T2['M'][1] - T1['M'][1], 24, .1)
+    storey(a, f"{H['storey'] + 12}\""); look('a higher storey'); o['and up with the roof'] = nigh(dormers(a)[0]['foot'] - T2['foot'], 12, .1); n = a.n('walls'), a.n('shapes'), a.n('wins'); a.p.reload(); a.w(2500); o['the same after the file is opened again'] = (a.n('walls'), a.n('shapes'), a.n('wins')) == n and dorm(a) == []; see3(a); a.shot('SH87b-after'); return all(o.values()), f'{json.dumps(o)} {seen}'
+
+@test('SH88', 'What a dormer cannot be is not made, and why is said: a ridge higher than the main roof, one slope as steep as the roof behind it, one over the edge of the slope, one on another. The last good one stays. And a drag of under 4 px is a click, a drag along the eave still a gable over a part of the wall')
+def _(a):
+    a.reset(GVT()); over_walls(a); sides_words(a, 'Ends', 'Gable'); kn(a, 'Pitch', '8'); a.key('Escape'); in3(a); o, seen = {}, {}; HIGH_, STEEP_ = 'Its ridge would stand higher than the main roof. Make it lower or narrower.', 'It is as steep as the roof behind it, so they never meet. Make it flatter than 8 in 12.'
+    A, B = on_slope(a, 125, 100), on_slope(a, 125, 200); r = pull3(a, A, B, hold=True); n = a.ev("Object.values(__rg.studio.api.now.shapes).filter(q => q.slope?.stands).length"); a.shot('SH88-high'); a.p.mouse.up(); a.w(300); seen['too high'] = [r, said(a)]; o['too near the ridge: not made, the reason at the pointer and after it'] = HIGH_ in r and said(a) == HIGH_ and n == 0 and len(dormers(a)) == 0
+    a.w(2500); a.key('Escape'); A = on_slope(a, 24, 100); q = to3(a, A); a.p.mouse.down(); a.p.mouse.move(q[0] + 2, q[1] + 1); a.p.mouse.up(); a.w(300); o['under 4 px: a click, no dormer'] = len(dormers(a)) == 0 and len(a.ids()) == 1
+    pull3(a, A, on_slope(a, 24, 184)); D = dormers(a)[0]; o['lower down it is made'] = nigh(D['w'], 84, .1) and dorm(a) == []; kn(a, 'Width', "20'"); seen['wide'] = said(a); o['typed too wide'] = seen['wide'] == HIGH_ and nigh(dormers(a)[0]['w'], 84, .1)
+    p = front_at(D); a.w(2500); r = pull3(a, p, (p[0] + 60, p[1], p[2] + 40)); E = dormers(a)[0]; seen['up'] = r; o['dragged up too far: it stays at the last place it could be'] = HIGH_ in r and dorm(a) == [] and E['M'][0] >= D['M'][0]; [undo1(a) for _ in range(E['M'] != D['M'])]
+    o['in one slope, as steep as the roof: refused'] = False; sides_words(a, 'Ends', 'Slope'); a.p.click('#sPlan'); a.w(700); S = [q['p'] for q in a.st('shapes')[D['id']]['profile']['pts']]; xm, y0 = max(p[0] for p in S) - 14, min(p[1] for p in S); [plan_tap(a, (xm + 8, y0 + 5)) for _ in range(2)]; a.p.click('#rfAll') if a.p.is_visible('#rfAll') else None; q = dormers(a)[0]['by']
+    if q.get('3', 1) is not None or q.get('1', 1) is not None: [plan_tap(a, (xm + 8, max(p[1] for p in S) - 5)) for _ in range(2)]; a.p.click('#rfAll') if a.p.is_visible('#rfAll') else None
+    D = dormers(a)[0]; a.w(2500); kn(a, 'Pitch', '8'); seen['steep'] = said(a), D['by'], tray(a); o['in one slope, as steep as the roof: refused'] = seen['steep'][0] == STEEP_ and dormers(a)[0] == D and D['by'].get('1', 1) is None and D['by'].get('3', 1) is None; a.shot('SH88-steep')
+    a.w(2500); n = len(dormers(a)); r = plan_drag(a, (200, 380), (200, 330)); seen['second'] = r; o['a second one, on the other slope'] = len(dormers(a)) == n + 1 and dorm(a) == []; F = next(q for q in dormers(a) if q['id'] != D['id']); a.w(300); r = plan_drag(a, (F['M'][0], F['M'][1] + 5), (F['M'][0], F['M'][1] + 5 - 700)); o['not past the end of the slope'] = 'reach past the end' in r or 'dormer' in r.lower(); seen['past'] = r; o['and still sound'] = dorm(a) == []
+    # the older gesture on the line of the eave is as it was (SH82)
+    a.w(200); n = len(dormers(a)); main = one_main(a); take_roof(a, 250 / 6, 60 / 6); r = plan_drag(a, (288, 60), (288, 150)); o['along the line of the eave: a gable over that part, no dormer'] = r.startswith('Gable') and len(dormers(a)) == n; return all(o.values()), f'{json.dumps(o)} {seen}'
+
+@test('SH88b', '60 random dormers, one to four on a house, gabled, hipped and in one slope, on gables, hips, sheds and roofs of two pitches: closed, one sheet, walls shut, no line of sight out. The control, a dormer without a cheek and one that is lifted off its roof, has to fail. TEST houses')
+def _(a):
+    a.reset([]); r = a.ev("async () => { const D = await import('/tests/bench/dormers.js'), q = D.run(60, 7); return { ...q, control: D.control() }; }"); c = r.pop('control'); o = {'at least 60': r['dormers'] >= 60, 'all right': r['good'] == r['houses'] and not r['wrong'], 'every kind of roof under them': len(r['mains']) == 4, 'every kind of dormer': len(r['kinds']) == 3, 'the control: a sound one is right': c['good'] == [], 'one without a cheek is seen': len(c['cheek']) > 0, 'one lifted off its roof is seen': len(c['lifted']) > 0}; return all(o.values()), f'{json.dumps(o)} {json.dumps(r)[:900]}'
+
+# ---- flat roofs, parapets, a fall, one slope, slopes that fall inward (ROOFS.md, 1.6) ----
+PARAS = "Object.values(__rg.state.walls).filter(w => w.para != null).map(w => ({ id: w.id, side: w.para, top: w.height, t: w.thick, b: w.bulge || 0, p: [w.x1, w.y1, w.x2, w.y2] }))"
+FLATS = lambda n, seed: f"async () => {{ const D = await import('/tests/bench/flats.js'); return D.run({n}, {seed}); }}"
+def flat_roof(a, para=None): a.key('j'); a.w(450); kn(a, 'Pitch', 0); a.key('Enter'); a.w(450); para and kn(a, 'Parapet', para)      # the Roof tool, its pitch typed 0, Enter
+def right(a): return met(a)['bad'] == [] and shut(a)
+def lowest(a, n): f = SHOTS / f'{n}.ifc'; return f.read_text()
+
+@test('SH97', 'A flat roof by hand: Pitch 0 in the Roof tool. A parapet all round is four real walls on the roof, with a typed height and thickness; one side can go without, or have its own. It is counted, square on, in the IFC file as PARAPET, goes with a wall that is moved, and one step back takes it away')
+def _(a):
+    a.reset(GVT()); o = {}; flat_roof(a); s = one(a)['slope']; o['made with pitch 0'] = s['pitch'] == 0 and len(s['on']) == 4 and right(a); o['said that it is dead level'] = 'dead level' in tray(a) and 'Falls here' in tray(a); o['no second slab'] = a.ev('__rg.stack.roof.length') == 0; o['no ends to choose'] = not a.p.locator('.tac').get_by_role('radiogroup', name='Ends').is_visible()
+    kn(a, 'Parapet', '30"'); L = a.ev(PARAS); o['a parapet all round'] = len(L) == 4 and all(nigh(w['top'], 116 + 30, .001) and w['t'] == 6 for w in L) and one(a)['slope']['over'] == 0; kn(a, 'Parapet thickness', '8"'); L = a.ev(PARAS); o['its thickness'] = [w['t'] for w in L] == [8] * 4 and right(a); in3(a); a.shot('SH97-3d')
+    ex = next(w for w in L if w['side'] == '1'); away(a); see3(a); click3(a, [(ex['p'][0] + ex['p'][2]) * 3, (ex['p'][1] + ex['p'][3]) * 3, 146]); o['it is a wall one can click'] = a.ids() == [ex['id']] and 'Parapet' in a.p.inner_text('body'); a.key('Delete'); a.w(400); o['taken away as a wall: that side has none'] = {w['side'] for w in a.ev(PARAS)} == {'0', '2', '3'} and one(a)['slope']['by']['1']['para']['h'] == 0 and right(a); a.shot('SH97-open'); undo1(a); o['one step back'] = len(a.ev(PARAS)) == 4
+    wall_shot(a, 'w'); a.shot('SH97-square'); a.key('Escape'); t, r = ifc_of(a, 'SH97'); z = sorted((round(min(p[2] for p in v), 1), round(tops(v), 1)) for v in r['walls']); f = lowest(a, 'SH97'); o['IFC: four walls from the roof up'] = z.count((116.0, 146.0)) == 4 and f.count('.PARAPET.') == 4 and '.ROOF.' in f
+    a.p.click('#sPlan'); a.w(500); away(a); a.drag((48, 50), (54, 50)); a.w(500); o['a wall moved: roof and parapets go along'] = right(a) and max(w['p'][0] for w in a.ev(PARAS)) > 50 and len(a.ev(PARAS)) == 4; a.tool('roof'); a.w(300); a.click(24, 20); a.w(250); a.click(0, 34); a.w(250); kn(a, 'Parapet', "4'"); L = {w['side']: w['top'] for w in a.ev(PARAS)}; o['one side higher'] = sorted(L.values()) == [146, 146, 146, 164] and right(a); a.click(24, 20); kn(a, 'Parapet', 0) if 'This side' in tray(a) else None; return res(o)
+
+@test('SH98', 'A flat roof falls to the side that is clicked, 1/4 in 12 unless another is typed; too steep for a parapet is said; and any roof is one slope in one press: a side, then One slope')
+def _(a):
+    a.reset(GVT()); o = {}; flat_roof(a); a.click(24, 68); a.w(200); sides_words(a, 'Water', 'Falls here'); q = met(a)['roofs'][0]; o['it falls to that side'] = one(a)['slope']['by']['0']['p'] == .25 and nigh(q['hi'][2] - q['lo'][2], 8 + (408 + 6 + 24) / 48, .1) and right(a) and 'runs to this side' in tray(a)
+    a.click(24, 0); a.w(200); sides_words(a, 'Water', 'Falls here'); b = one(a)['slope']['by']; o['one side at a time'] = [k for k, v in b.items() if v.get('p')] == ['2']; kn(a, 'Fall', .1); a.click(24, 30); a.key('Escape'); o['less than the usual least is said, and where that comes from'] = 'not checked' in tray(a) and right(a); undo1(a)
+    a.click(0, 34); a.w(200) if 'This side' in tray(a) else None; kn(a, 'Parapet', '24"') if 'This side' in tray(a) else None; n = len(a.ev(PARAS)); a.click(24, 0); a.w(200); kn(a, 'Fall', 4); o['too steep for a parapet: gone, and said'] = n == 1 and a.ev(PARAS) == [] and 'too steep for a parapet' in tray(a); kn(a, 'Fall', 1); o['flatter again: it is back'] = len(a.ev(PARAS)) == 1 and right(a); in3(a); a.shot('SH98-fall'); a.key('1'); a.w(400); away(a)
+    a.reset(GVT()); over_walls(a); a.click(0, 34); a.w(200); a.p.click('#rfOne'); a.w(300); b = by_mid(a); o['one slope: a side and one press'] = sorted(str(v) for v in b.values()) == ['6', 'None', 'None', 'None'] and right(a) and sound(roof_of(a)); in3(a); a.shot('SH98-one'); return res(o)
+
+@test('SH99', 'A negative pitch falls inward: gable ends and Pitch -3 make a butterfly with one valley, walls up to it and shut; sides that fall both ways are refused in words, and the roof stays as it was')
+def _(a):
+    a.reset(GVT()); o = {}; over_walls(a); sides_words(a, 'Ends', 'Gable'); kn(a, 'Pitch', -3); q = met(a); V = [l for l in q['roofs'][0]['lines'] if l['kind'] == 'valley']; o['one valley, no ridge'] = len(V) == 1 and not [l for l in q['roofs'][0]['lines'] if l['kind'] == 'ridge']; o['sound and shut'] = right(a); o['where its water goes is said'] = 'valley' in tray(a); in3(a); a.shot('SH99-3d'); a.key('1'); a.w(400); wall_shot(a, 'n'); a.shot('SH99-square'); a.key('Escape'); a.key('1'); a.w(300); away(a)
+    a.tool('roof'); a.w(300); a.click(12, 34); a.w(200); assert 'This side' in tray(a); was = json.dumps(one(a)['slope'], sort_keys=True); w = refuse(a, 'Pitch', '6') + said(a); o['both ways: refused in words'] = 'inward' in w or 'fall' in w; o['and nothing changed'] = json.dumps(one(a)['slope'], sort_keys=True) == was; return (True, json.dumps(o)) if all(o.values()) else (False, f'{json.dumps(o)} {w[-200:]}')
+
+@test('SH100', 'Flat roofs with parapets on other ground: round a court that is open to the sky, on a round house (two curved walls), on a lower wing beside a hip, and on the second level')
+def _(a):
+    o = {}; a.reset(room_walls('o', (0, 0, 480, 420), 108, k=(4, 4)) + room_walls('c', (160, 140, 320, 280), 108, k=(4, 4))); a.click(44, 39); a.w(300); a.p.click('.ctx #rmS'); a.w(400); away(a, 2); flat_roof(a, '24"'); o['court: a hole, and walls round it too'] = len(one(a).get('holes') or []) == 1 and len(a.ev(PARAS)) == 8 and right(a); in3(a); a.shot('SH100-court'); a.key('1'); a.w(300)
+    kn(a, 'Pitch', 6); o['the same house with slopes'] = right(a) and a.ev(PARAS) == []; away(a); a.reset([]); a.tool('wall'); a.tile('Circle'); a.click(24, 24); a.click(40, 24); away(a); flat_roof(a, '24"'); L = a.ev(PARAS); o['round: two curved walls'] = len(L) == 2 and all(abs(w['b']) > 10 for w in L) and right(a); in3(a); a.shot('SH100-round'); a.key('1'); a.w(300); away(a)
+    a.reset(WING); over_walls(a); away(a); a.tool('roof'); a.w(300); a.click(4 + 400 / 6, 4 + 120 / 6); a.w(250); kn(a, 'Pitch', 0); kn(a, 'Parapet', '18"'); o['on the wing, none where it meets the house'] = len(a.ev(PARAS)) == 3 and right(a); in3(a); a.shot('SH100-wing'); a.key('1'); a.w(300); away(a)
+    a.reset(GVT()); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(700); away(a, 2); flat_roof(a, '30"'); o['on level 2, no second slab'] = len(a.ev(PARAS)) == 4 and right(a) and a.ev('__rg.stack.roof.length') == 0; return res(o)
+
+@test('SH101', '60 random flat and inward roofs on seven outlines, with parapets, falls and courts: closed, one sheet, walls shut, every parapet asked for there and no other. The control, one parapet gone, one off its side, one wall of the house gone, has to fail. TEST houses')
+def _(a):
+    a.reset([]); r = a.ev(FLATS(60, 5)); c = a.ev("async () => (await import('/tests/bench/flats.js')).control()"); o = {'60': r['n'] == 60, 'all right': r['good'] == 60 and not r['wrong'], 'every outline': len(r['forms']) == 7, 'the control: a sound one is right': c['good'] == [], 'parapet gone is seen': len(c['gone']) > 0, 'parapet off its side is seen': len(c['off']) > 0, 'a wall gone is seen': len(c['open']) > 0}; return all(o.values()), f'{json.dumps(o)} {json.dumps(r)[:600]}'
+
+# ---- repairs after two people tried the dormers (docs/geometry/ROOFS.md, 1.7). Sizes that are not named are test choices ----
+def plainhouse(a, pitch='10'):      # 40 by 26 ft, walls 9 ft, a gable roof: its outline in inches
+    x, y = 4, 4; W_ = lambda i, p, q: W(i, p, q, height=108); a.reset([W_('n', (x, y), (x + 80, y)), W_('e', (x + 80, y), (x + 80, y + 52)), W_('s', (x + 80, y + 52), (x, y + 52)), W_('w', (x, y + 52), (x, y))]); over_walls(a); sides_words(a, 'Ends', 'Gable'); kn(a, 'Pitch', pitch); a.key('Escape'); in3(a)
+    P = [q['p'] for q in a.st('shapes')[one_main(a)]['profile']['pts']]; return min(p[0] for p in P), max(p[1] for p in P)
+def across(a, x, y, w=84): return pull3(a, on_slope(a, x - w / 2, y), on_slope(a, x + w / 2, y))
+def pickd(a, D): a.key('v'); a.key('Escape'); a.key('Escape'); a.w(200); a.tool('roof'); a.w(200); click3(a, front_at(D))
+def frontwall(a, D): see3(a); click3(a, front_at(D)); assert a.ids() == [D['on'][0]], a.ids()
+def flatwin(a): a.p.locator('.tac').get_by_role('radio', name='Flat', exact=True).click()
+def dots(a, P):      # the colour of places on the screen as it is seen: a picture of it, read back
+    import base64; return a.ev('''async ([b, P]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'), k = i.width / innerWidth; g.drawImage(i, 0, 0); return P.map(([x, y]) => [...g.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data].slice(0, 3)); }''', [base64.b64encode(a.p.screenshot()).decode(), [list(p) for p in P]])
+def house_is(a): return a.ev('JSON.stringify([__rg.state.walls, __rg.state.wins, __rg.state.shapes])')
+
+@test('SH102', 'The front of a dormer is one wall: S on it, a copy of a parapet alone and R on the front are refused with a reason and nothing is lost')
+def _(a):
+    o = {}; x, y = plainhouse(a); across(a, x + 160, y - 40); D = dormers(a)[0]; frontwall(a, D); s = house_is(a); a.key('s'); t = said(a); o['split refused, still picked'] = house_is(a) == s and 'one wall' in t and a.ids() == [D['on'][0]]; a.w(2500); a.key('r'); a.w(200); t2 = said(a); o['turn refused'] = house_is(a) == s and 'faces the way' in t2; a.shot('SH102')
+    a.reset([W('n', (4, 4), (84, 4), height=108), W('e', (84, 4), (84, 56), height=108), W('s', (84, 56), (4, 56), height=108), W('w', (4, 56), (4, 4), height=108)]); flat_roof(a); kn(a, 'Parapet', "2'"); p = a.ev(PARAS)[0]['id']; see3(a); a.ev('i => (__rg.studio.api.select([i]), 0)', p); s = house_is(a); a.key('Meta+d'); t3 = said(a); o['a parapet is not copied alone'] = house_is(a) == s and 'parapet' in t3.lower(); return all(o.values()), f'{o} {[t, t2, t3]}'
+
+@test('SH103', 'A whole house with a dormer is copied: the copy stands clear of the first, dormer and all, and the first is as it was')
+def _(a):
+    x, y = plainhouse(a); across(a, x + 160, y - 40); n = a.n('walls'), a.n('shapes'); s = a.st('shapes'); a.p.click('#sPlan'); a.w(700); a.key('v'); a.key('Meta+a'); a.key('Meta+d'); a.w(500); t = said(a); D = dormers(a); now = a.st('shapes'); a.shot('SH103'); return (a.n('walls'), a.n('shapes')) == (n[0] * 2, n[1] * 2) and len(D) == 2 and abs(D[0]['M'][0] - D[1]['M'][0]) > 480 and all(now[k] == v for k, v in s.items()) and dorm(a) == [], f"{n} to {(a.n('walls'), a.n('shapes'))}, fronts at {[d['M'] for d in D]}, said {t!r}, wrong: {dorm(a)}"
+
+@test('SH104', 'What is drawn in a dormer is not lost by the way: a row does not vanish when the dormer is made narrower, and a lower front or a flatter roof does not cut the top off a window. In a house wall under a roof that comes lower, Check says so')
+def _(a):
+    o = {}; x, y = plainhouse(a); across(a, x + 200, y - 40, 120); D = dormers(a)[0]; frontwall(a, D); a.key('2'); a.w(900); flatwin(a); a.pull((10, 8), (26, 28)); a.knob('How many', ['ArrowUp', 'ArrowUp']); a.key('Escape'); n = a.n('wins'); s = house_is(a); see3(a); pickd(a, D); T = []
+    for v in ("6'", "3'"): kn(a, 'Width', v); T.append(said(a))
+    o['the row stays'] = n == 3 and house_is(a) == s and all('would not fit' in t for t in T)
+    x, y = plainhouse(a); across(a, x + 160, y - 40); D = dormers(a)[0]; frontwall(a, D); a.key('2'); a.w(900); flatwin(a); a.pull((24, 8), (56, 54)); a.key('Escape'); s = house_is(a); see3(a); pickd(a, D)
+    for k, v in (('Front height', '18"'), ('Pitch', '2')): kn(a, k, v); T.append(said(a))
+    o['the top of the window stays'] = a.n('wins') == 1 and house_is(a) == s and all('cut off the top' in t for t in T[2:]); a.shot('SH104')
+    x, y = plainhouse(a, '12'); see3(a); a.p.click('#sPlan'); a.w(600); a.key('v'); a.click(4, 30); a.key('2'); a.w(900); flatwin(a); a.pull((140, 60), (172, 190)); a.key('Escape'); a.w(300); m = lambda: a.ev("__rg.A.checks.filter(c => c.rule === 'roofCut').map(c => c.msg)"); m0 = m(); h = [q['head'] for q in a.st('wins').values()]; see3(a); a.tool('roof'); click3(a, on_slope(a, 400, 300)); kn(a, 'Pitch', '4'); m1 = m(); o['said in Check'] = m0 == [] and len(m1) == 1 and 'off the top' in m1[0]; return all(o.values()), f'{o} {T} {h} {m0} {m1}'
+
+@test('SH105', 'On a house turned by 27 degrees every one of 1,248 places is answered: a dormer, or a reason. None breaks')
+def _(a):
+    c, s = math.cos(math.radians(27)), math.sin(math.radians(27)); T = lambda x, y: (30 + x * c - y * s, 4 + x * s + y * c); K = [T(0, 0), T(80, 0), T(80, 50), T(0, 50)]; a.reset([W(i, K[k], K[(k + 1) % 4], height=108) for k, i in enumerate('nesw')]); over_walls(a); sides_words(a, 'Ends', 'Gable'); kn(a, 'Pitch', '10')
+    r = a.ev("""async () => { const D = await import('/src/dormer.js'), R = await import('/src/roofs.js'), m = Object.values(__rg.state.shapes).find(q => q.slope), l = R.linesUnder(m).find(l => l.S.p[0][1] != null), d = [(l.b[0]-l.a[0])/l.l, (l.b[1]-l.a[1])/l.l], out = { n: 0, ok: 0, no: 0, broke: [] };
+      for (let t = 60; t < l.l - 60; t += 24) for (let f = 12; f < 90; f += 6) for (const w of [36, 48, 60, 84, 96, 120]) { const M = [0, 1].map(k => l.a[k] + d[k]*t - l.o[k]*f); out.n++; try { const r = D.dormerAt(m, [0, 1].map(k => M[k] - d[k]*w/2), [0, 1].map(k => M[k] + d[k]*w/2), { roof: 'z' + out.n, walls: ['z1', 'z2', 'z3'] }, { over: 8, thick: 8, wall: 6, h: null }); r.say ? out.no++ : out.ok++; } catch (e) { out.broke.push([t, f, w, e.message]); } } return out; }""")
+    return r['n'] == 1248 and r['ok'] > 900 and not r['broke'], f'{r}'
+
+@test('SH106', 'The wall tray says how high the front of a dormer stands over the slope, as its card does, and lowers it')
+def _(a):
+    x, y = plainhouse(a); across(a, x + 160, y - 40); D = dormers(a)[0]; frontwall(a, D); a.tool('wall'); a.w(400); e = a.p.locator('.tac').get_by_role('slider', name='Height', exact=True); t0 = e.get_attribute('aria-valuetext'); e.focus(); [a.key('ArrowDown') for _ in range(6)]; a.w(400); t1 = e.get_attribute('aria-valuetext'); h = dormers(a)[0]['h']; return t0.startswith('3′-6″') and t1.startswith('3′') and nigh(h, 36, .1) and dorm(a) == [], f'{t0} to {t1}, the front is {h} in'
+
+@test('SH107', 'Pasted in 3D, a dormer goes under the pointer. Drawn past the edge, a window is trimmed to the front. Drawn on another dormer seen in the same view, it goes into that one. With the Window tool in the plan, a click on a front puts one there')
+def _(a):
+    o = {}; x, y = plainhouse(a); across(a, x + 110, y - 40); a.key('Meta+c'); a.key('Escape'); see3(a); to3(a, on_slope(a, x + 340, y - 50)); a.key('Meta+v'); a.w(400); D = sorted(dormers(a), key=lambda d: d['M'][0]); o['pasted under the pointer'] = len(D) == 2 and nigh(D[1]['M'][0], x + 340, 6)
+    frontwall(a, D[0]); a.key('2'); a.w(900); flatwin(a); a.pull((-20, 8), (100, 30)); w = list(a.st('wins').values()); o['trimmed'] = len(w) == 1 and nigh(w[0]['width'] * 6, 72, .1); d = D[1]['M'][0] - D[0]['M'][0]; d = d if a.on(d, 8)[0] > a.on(0, 8)[0] else -d
+    a.shot('SH107-a'); a.pull((24 + d, 8), (54 + d, 30)); a.w(600); w = [q for q in a.st('wins').values() if q['wall'] == D[1]['on'][0]]; o['on the one under the pointer'] = len(w) == 1 and nigh(w[0]['width'], 5, .1) and nigh(w[0]['sill'], D[0]['foot'] + 8, 1.5); a.shot('SH107-b')
+    x, y = plainhouse(a); across(a, x + 160, y - 40); D = dormers(a)[0]; a.p.click('#sPlan'); a.w(700); a.key('v'); a.key('Escape'); a.tool('opening'); a.tile('Window'); a.click(D['M'][0] / 6, D['M'][1] / 6 - .5); a.w(300); w = list(a.st('wins').values()); g = a.ev("document.querySelector('.tac').innerText"); o['from the plan'] = len(w) == 1 and w[0]['wall'] == D['on'][0]; o['its sill read over the slope'] = any(q in g for q in ('Sill\n' + f for f in ("0′-6″", "0′-3″"))); a.shot('SH107-c'); return all(o.values()) and dorm(a) == [], f'{o} {dorm(a)}'
+
+@test('SH108', 'Square on, each place of the house behind shows what is nearest there: no pale wall comes through a roof')
+def _(a):
+    a.reset(ops=None); a.p.click('#sJob'); a.w(200)
+    with a.p.expect_file_chooser() as c: a.p.click('#mOpen')
+    c.value.set_files(str(ROOT / 'docs/geometry/examples/roofs/H1.stroom.json')); a.w(1200); w = a.ev("Object.values(__rg.state.walls).sort((p, q) => Math.hypot(q.x2 - q.x1, q.y2 - q.y1) - Math.hypot(p.x2 - p.x1, p.y2 - p.y1))[0]"); a.ev("i => (__rg.studio.go('elev', i), 0)", w['id']); a.w(1200); a.shot('SH108-H1'); L = 6 * math.hypot(w['x2'] - w['x1'], w['y2'] - w['y1']); T = {}      # its one plain slope over its long wall
+    for q in dots(a, [a.on(u, z) for u in range(-4, int(L) + 4, 2) for z in range(118, 180, 6)]): T[tuple(q)] = T.get(tuple(q), 0) + 1
+    x, y = plainhouse(a); across(a, x + 110, y - 40); across(a, x + 330, y - 40); D = dormers(a); frontwall(a, D[0]); a.key('2'); a.w(1000); a.shot('SH108')
+    r = a.ev("""() => { const c = document.getElementById('evC'), g = c.getContext('2d'), d = c.width / c.clientWidth, E = __rg.studio.api.elev, b = c.getBoundingClientRect(), at = (u, z) => { const p = E.at(u, z), q = g.getImageData(Math.round((p[0] - b.left) * d), Math.round((p[1] - b.top) * d), 1, 1).data; return [q[0], q[1], q[2], q[3]].join(); }, out = {}; for (let u = -90; u <= 340; u += 3) for (let z = 82; z <= 96; z += 2) for (const s of [1, -1]) { const p = E.at(u * s, z); if (p[0] < b.left + 100 || p[0] > b.left + 1300) continue; const k = at(u * s, z); out[k] = (out[k] || 0) + 1; } return out; }""")
+    roof, wall = r.get('226,224,218,255', 0), r.get('234,232,227,255', 0); return len(T) == 1 and roof > 200 and wall == 0, f'the slope of the farmhouse over its long wall, by tone: {T}; over the dormers, in the slope: {roof} places in the tone of the roof, {wall} in that of a wall'
+
+@test('SH109', 'A drag on a slope that is not clearly up or down it is a dormer and leaves the pitch alone; clearly up it is the pitch, and the new one is said. Drawn on a slope, a rectangle is a dormer, in 3D and in the plan; too narrow, it says why not')
+def _(a):
+    o = {}; L = []
+    for dx, dy in ((90, 25), (60, 40), (40, 40), (0, 60)):
+        x, y = plainhouse(a); a.tool('roof'); click3(a, on_slope(a, x + 200, y - 60)); pull3(a, on_slope(a, x + 200, y - 50), on_slope(a, x + 200 + dx, y - 50 - dy)); L.append((a.st('shapes')[one_main(a)]['slope']['pitch'], len(dormers(a)), said(a)))
+    o['a dormer, the pitch as it was'] = all(q[:2] == (10, 1) for q in L[:3]); o['up the slope: the pitch, said'] = L[3][1] == 0 and L[3][0] > 10 and 'It was 10' in L[3][2]
+    x, y = plainhouse(a); a.key('v'); a.tool('roof'); a.tile('Rectangle'); click3(a, on_slope(a, x + 150, y - 90)); click3(a, on_slope(a, x + 230, y - 40)); a.w(400); D = dormers(a); o['rectangle in 3D'] = len(D) == 1 and nigh(D[0]['w'], 80, 7) and dorm(a) == []; a.shot('SH109')
+    x, y = plainhouse(a); a.p.click('#sPlan'); a.w(700); a.key('v'); a.tool('roof'); a.tile('Rectangle'); a.drag(((x + 150) / 6, (y - 90) / 6), ((x + 234) / 6, (y - 40) / 6)); a.w(400); D = dormers(a); o['rectangle in the plan'] = len(D) == 1 and nigh(D[0]['w'], 84, 7) and dorm(a) == []
+    x, y = plainhouse(a); a.key('v'); a.tool('roof'); a.tile('Rectangle'); s = house_is(a); click3(a, on_slope(a, x + 150, y - 60)); click3(a, on_slope(a, x + 156, y - 40)); t = said(a); o['too narrow: said'] = house_is(a) == s and 'at least 24 in' in t; return all(o.values()), f'{o} {L} {t!r}'
+
+@test('SH110', 'Along the eave of an L-shaped house a dormer stops where its slope ends, and does not turn onto the next one')
+def _(a):
+    K = [(4, 4), (84, 4), (84, 44), (44, 44), (44, 84), (4, 84)]; a.reset([W(f'q{k}', K[k], K[(k + 1) % 6], height=108) for k in range(6)]); over_walls(a); sides_words(a, 'Ends', 'Gable'); kn(a, 'Pitch', '10'); a.key('Escape'); in3(a); m = a.st('shapes')[one_main(a)]; across(a, 420, 240, 60); D = dormers(a)[0]; pickd(a, D); S = []
+    for dx in (-40, -80, -130, -200, -260): a.p.mouse.move(700, 120); q = dormers(a)[0]; f = front_at(q); pull3(a, f, (f[0] + dx, f[1], f[2])); a.w(300); S.append(dormers(a)[0])
+    a.shot('SH110'); return all(nigh(q['o'][1], D['o'][1], .01) and nigh(q['M'][1], D['M'][1], 1) for q in S) and S[-1]['M'][0] < D['M'][0] - 20 and dorm(a) == [], f"its front from {D['M']} to {[q['M'] for q in S]}, facing {[q['o'] for q in S]}, wrong: {dorm(a)}"
+
+@test('SH111', 'Somebody who looks for "dormer", "flat" or "parapet" finds the Roof tool and how it is done; the tray says how a dormer is made. What a bare number is read as stands beside it while it is typed, and again when it is refused')
+def _(a):
+    o = {}; x, y = plainhouse(a); F = {}
+    for w in ('dormer', 'gable', 'hip', 'shed', 'flat', 'parapet', 'butterfly'): a.key('Meta+k'); a.w(200); a.p.locator('#fndQ').fill(w); a.w(150); F[w] = a.ev("[...document.querySelectorAll('#hits .hit')].map(e => e.innerText.replace(/\\n/g, ' '))[0] || ''"); a.key('Escape')
+    o['found, with how'] = all(v.startswith('Roof ') and len(v) > 9 for v in F.values()); a.key('v'); a.tool('roof'); click3(a, on_slope(a, x + 300, y - 60)); t = tray(a); o['the tray says how'] = 'ormer' in t and 'across' in t.lower(); across(a, x + 160, y - 40)
+    e = a.p.locator('.tac').get_by_role('slider', name='Width', exact=True); e.focus(); a.key('1'); a.key('0'); a.w(200); r = a.ev("document.querySelector('.reads:not([hidden])')?.textContent || ''"); a.shot('SH111'); a.key('Enter'); a.w(300); t2 = tray(a); o['read as inches, said'] = r == '= 10 in' and "For feet type 10'" in t2; return all(o.values()), f'{o} {F} {t!r} {r!r} {t2!r}'
+
+@test('SH112', 'A level is added after a dormer was made: nothing of the slope that was lit stays behind. The ridge of the house is pulled up with a dormer on it and the dormer stays sound; an earlier version is as it was after a fork')
+def _(a):
+    o = {}; x, y = plainhouse(a); across(a, x + 160, y - 40); up = on_slope(a, x + 470, y - 160); a.key('v'); a.key('Escape'); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(1500); a.p.mouse.move(300, 700); a.w(500); a.shot('SH112-level'); q = dots(a, [px(a, up), (1300, 700)]); o['nothing lit is left in the air'] = q[0] == q[1]; seen = q
+    x, y = plainhouse(a); across(a, x + 160, y - 40); s = house_is(a); a.key('v'); a.key('Escape'); a.key('f'); a.w(500); a.key('v'); a.tool('roof'); a.w(300); click3(a, on_slope(a, x + 330, y - 60)); m = a.ev('(m => m && m.at)(__rg.studio.api.shapes.arrowAt())'); p0 = dormers(a)[0]['foot']; r = pull3(a, (m[0], m[1], m[2] + 6), (m[0], m[1], m[2] + 40)); p1 = dormers(a)[0]['foot']; o['ridge pulled'] = r.startswith('Pitch') and p1 > p0 + 5 and len(dormers(a)) == 1 and dorm(a) == []; a.shot('SH112-ridge')
+    versions = lambda: (a.key('v'), a.key('Escape'), a.p.click('#sJob'), a.w(200), a.p.click('#mVersions'), a.w(500)); x, y = plainhouse(a); across(a, x + 160, y - 40); s = house_is(a); versions(); a.p.click('#bFork2'); a.w(500); n = a.ev('Object.keys(__rg.project.branches).length'); a.p.locator('.sheet .x:visible, .b.sm:visible').first.click(); a.w(300); pickd(a, dormers(a)[0]); kn(a, 'Width', "5'"); o['the new version changed'] = n == 2 and nigh(dormers(a)[0]['w'], 60, .1)
+    versions(); a.p.locator('#branches li').filter(has_text='main').first.click(); a.w(700); o['the earlier version as it was'] = house_is(a) == s and dorm(a) == []; return all(o.values()), f'{o} the slope at the foot of the dormer from {p0} to {p1} in up, {r}, {seen}'
+
+# ---- plain shapes that stand in for a real part (standin.js, the hard rule) ----
+STANDIN = "async () => { const M = await import('/src/standin.js'); return Object.fromEntries(Object.values(__rg.state.shapes || {}).map((q) => [q.id, M.standsFor(__rg.state, q)])); }"
+UPR = lambda x, y, z=0: {'o': [x, y, z], 'u': [1, 0, 0], 'v': [0, 0, 1]}
+FAKE = {'wall': [shape('wl', make='extrude', profile=SQ(60, 60, 96, 6), h=96), shape('wL', make='extrude', profile={'pts': [{'p': q} for q in ([30, 90], [130, 90], [130, 170], [122, 170], [122, 98], [30, 98])]}, h=108), shape('ws', make='extrude', profile=SQ(60, 0, 120, 100), at=UPR(0, 120), h=-8), shape('wa', make='extrude', kind='wall', profile=SQ(20, 60, 6, 40), h=96)],
+    'column': [shape('cq', make='extrude', profile=SQ(100, 60, 12, 12), h=120), shape('cr', make='extrude', profile=CIRC(160, 60, 9), h=108), shape('ct', make='revolve', at=UPR(200, 100), profile={'pts': [{'p': [0, 0]}, {'p': [8, 0]}, {'p': [6, 100]}, {'p': [0, 100]}]}), shape('ck', make='extrude', kind='column', profile=SQ(20, 20, 10, 10), h=96), shape('cn', make='extrude', profile=SQ(30, 160, 8, 8), h=96, repeat={'n': 5, 'step': [40, 0, 0]})],
+    'window': [shape('gl', make='extrude', mat='glass', profile=SQ(70, 30, 60, 48), at=UPR(0, 100), h=1)], 'door': [shape('dr', make='extrude', profile=SQ(70, 0, 36, 80), at=UPR(0, 1), h=-2)]}
+REAL = [shape('tb', make='extrude', profile=SQ(60, 60, 60, 36), h=30), shape('tw2', make='extrude', profile=SQ(100, 60, 60, 60), h=600), shape('lean', make='extrude', kind='wall', profile=SQ(20, 60, 100, 8), h=108, taper=.5), shape('fl', make='extrude', kind='floor', profile=SQ(20, 60, 100, 60), h=8), shape('bm', make='extrude', kind='beam', profile=SQ(20, 60, 100, 8), at={'o': [0, 0, 96], 'u': [1, 0, 0], 'v': [0, 1, 0]}, h=10),
+    shape('cv2', make='extrude', profile=SQ(60, 60, 96, 6), h=96, cut=True), shape('rl', make='extrude', kind='rail', profile=SQ(60, 90, 96, 3), h=42), shape('kerb', make='extrude', profile=SQ(20, 60, 140, 8), h=24)]
+@test('SH94', 'A plain shape that stands in for a wall, a window, a door, a column or a chimney is named as one; a table, a tower, a leaning wall, a floor, a beam, a rail, a kerb and a cut are not. It is a remark: nothing is blocked. TEST shapes')
+def _(a):
+    bad = {}
+    for k, L in FAKE.items():
+        shapes(a, L); r = a.ev(STANDIN); bad.update({i: v for i, v in r.items() if v != k}); c = [c for c in a.ev('__rg.studio.api.problems().map(c => [c.rule, c.kind, c.level, c.n, c.msg])') if c[0] == 'standIn']
+        if len(c) != 1 or c[0][1:4] != ['note', 'soft', len(L)]: bad[k] = c
+    shapes(a, REAL); r = a.ev(STANDIN); wrong = {i: v for i, v in r.items() if v}
+    a.reset([{**w, 'height': 108} for w in ROOM]); a.tool('roof'); a.key('Enter'); a.w(400); [a.key('Escape') for _ in range(3)]; commit(a, shape('ch', make='extrude', profile=SQ(90, 70, 30, 30), h=260)); commit(a, shape('in', make='extrude', profile=SQ(150, 70, 60, 30), h=40)); r = a.ev(STANDIN); return not bad and not wrong and r.pop('ch') == 'chimney' and not any(r.values()), f'not named: {bad}; named wrongly: {wrong}; in a house with a roof, the others: {r}'
+@test('SH95', 'By hand: a tall thin block drawn with Shape is remarked on in its card and in the list of findings; a wall drawn with Wall is not')
+def _(a):
+    a.reset([]); a.key('w'); a.w(200); a.click(4, 4); a.click(24, 4); [a.key('Escape') for _ in range(3)]; n0 = a.ev("__rg.studio.api.problems().filter(c => c.rule === 'standIn').length")
+    a.tool('shape'); rect(a, (4, 12), (24, 13)); typed(a, "8'"); [a.key('Escape') for _ in range(3)]; a.tool('select'); a.click(14, 12.5); a.w(300); t = a.ev("document.querySelector('.ctx')?.textContent || ''"); n1 = a.ev("__rg.studio.api.problems().filter(c => c.rule === 'standIn').length"); a.shot('SH95'); return n0 == 0 and n1 == 1 and 'not a real wall' in t, f'before {n0}, after {n1}; the card: {t[:240]}'
+def round_house(a, c, e, tile='Wall'):      # a round house by hand: the Wall tool, Circle, its middle and a place on it
+    a.reset(GVT()); a.key('Meta+a'); a.key('Delete'); a.w(250); a.tool('wall'); a.tile(tile) if tile != 'Wall' else None; a.tile('Circle'); a.click(*c); a.click(*e); away(a, 2); a.key('v'); a.w(200)
+def round_corners(q=8, x0=6, y0=6, x1=46, y1=60):      # a house whose corners are quarter circles (q cells)
+    P = [(x0 + q, y0), (x1 - q, y0), (x1, y0 + q), (x1, y1 - q), (x1 - q, y1), (x0 + q, y1), (x0, y1 - q), (x0, y0 + q)]; return [W('abcdefgh'[i], P[i], P[(i + 1) % 8], height=108, **({'bulge': -q * (1 - math.sqrt(.5))} if i % 2 else {})) for i in range(8)]
+# the edges that are drawn on the roof between two of its upper faces, or two of its lower ones, or two of its rim
+SEAMS = "async () => { const S = await import('/src/solids.js'), B = await import('/src/built.js'), out = [0, 0, 0]; for (const sh of Object.values(__rg.state.shapes)) { const m = S.solidOf(sh); for (const e of B.edgesOf(m).list) { const [f, g] = e.f.map((i) => m.faces[m.t[i].s]); if (e.cls !== 'curve' && f.k === 'side' && f.part === g.part) out[f.part]++; } } return out; }"
+
+@test('SH113', 'A round house gets its roof at every size: the circle that had none (8 ft across its half) by hand, in solid walls and in curtain walls; then circles, half circles, ovals and rounded corners of 5 to 40 ft, two thicknesses, four pitches')
+def _(a):
+    o = {}
+    for t in ('Wall', 'Curtain wall'): round_house(a, (24, 34), (40, 34), t); over_walls(a); o[f'{t}: a roof'] = a.n('shapes') == 1 and met(a)['bad'] == [] and (t != 'Wall' or shut(a))      # (one sees out through a curtain wall)
+    r = a.ev("async () => { const B = await import('/tests/bench/rounds.js'); return B.run({ by: 33, mids: [[24, 34], [27.5, 31.5]] }); }"); bad = {k: v['some'] for k, v in r.items() if k != 'ms' and v['wrong']}; n = sum(v['n'] for k, v in r.items() if k != 'ms'); o['every size'] = not bad and n > 900; return all(o.values()), f'{json.dumps(o)} {n} roofs {json.dumps(bad)[:300]}'
+
+@test('SH114', 'A roof over a curved wall is one curved surface: no line between its pieces on top, underneath or round its rim, and none in the list of its lines; its shade changes evenly. The hips and the ridge of a house with round corners stay, and so do the 40 hips of a roof with 40 sides')
+def _(a):
+    o = {}; round_house(a, (24, 34), (44, 34)); over_walls(a); kn(a, 'Pitch', 14); q = met(a)['roofs'][0]; o['no line between its pieces'] = a.ev(SEAMS) == [0, 0, 0]; o['no hip in its lines'] = not [l for l in q['lines'] if l['kind'] in ('hip', 'ridge', 'valley')]; see3(a); a.shot('SH114-round')
+    top = q['hi'][2]; P = [px(a, [144 + 60 * math.cos(math.radians(t)), 204 + 60 * math.sin(math.radians(t)), 116 + 14 / 12 * 63]) for t in range(100, 171)]; C = [sum(c) for c in dots(a, P)]; o['an even shade'] = max(abs(x - y) for x, y in zip(C, C[1:])) <= 9 and max(C) - min(C) > 12
+    a.reset(round_corners()); over_walls(a); L = met(a)['roofs'][0]['lines']; o['round corners: four hips and a ridge'] = [sum(l['kind'] == k and math.dist(l['a'], l['b']) > 12 for l in L) for k in ('hip', 'ridge')] == [4, 1] and right(a); see3(a); a.shot('SH114-corners')
+    n = a.ev("async () => { const S = await import('/src/solids.js'), B = await import('/src/built.js'), m = S.solidOf({ id: 'a', make: 'extrude', as: 'roof', at: { o: [0, 0, 108], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [...Array(40)].map((_, i) => ({ p: [120 * Math.cos(i * Math.PI / 20), 120 * Math.sin(i * Math.PI / 20)] })) }, slope: { pitch: 14, over: 12, thick: 8 } }); return B.edgesOf(m).list.filter((e) => e.cls !== 'curve' && e.f.every((i) => m.faces[m.t[i].s].part === 0 && m.faces[m.t[i].s].k === 'side')).length; }"); o['forty sides: forty hips'] = n == 40; return all(o.values()), f'{json.dumps(o)} seams {n} shade {max(abs(x - y) for x, y in zip(C, C[1:]))}'
+
+@test('SH115', 'The edge of the ground floor slab is solid in 3D: the shadow of the house does not show through it, and it has a tone of its own beside the paper, on a square house and on a round one')
+def _(a):
+    o = {}; d = lambda p, q: max(abs(x - y) for x, y in zip(p, q))
+    for n in ('square', 'round'):
+        if n == 'square': a.reset(GVT()); w = [(-3, y, 0) for y in (120, 200, 300)]; g = [(-60, y, 0) for y in (120, 200, 300)]; s = [(x, 411, 0) for x in (80, 150, 220)]; f = (330, 470, 0)
+        else: round_house(a, (24, 34), (44, 34)); R = 123; at = lambda t, r=R: (144 + r * math.cos(math.radians(t)), 204 + r * math.sin(math.radians(t)), 0); w = [at(t) for t in (160, 170, 180)]; g = [at(t, 170) for t in (178, 184)]; s = [at(t) for t in (80, 90, 100)]; f = (330, 470, 0)
+        over_walls(a); see3(a); a.shot(f'SH115-{n}'); low = lambda L, z: dots(a, [px(a, [p[0], p[1], z]) for p in L]); E, Gr, So, Pa = low(w, -6), low(g, 0), low(s, -6), low([f], 0)[0]
+        o[f'{n}: a shadow lies on the ground there'] = min(d(c, Pa) for c in Gr) > 20; o[f'{n}: it does not show through the edge'] = min(d(c, Gr[0]) for c in E) > 8; o[f'{n}: the edge is not the paper'] = min(d(c, Pa) for c in E + So) > 8
+    return all(o.values()), f'{json.dumps(o)} edge {E} {So} ground {Gr} paper {Pa}'
+
+@test('SH116', 'A flat roof that falls 1/4 in 12 to an open side, with a parapet on the other three: its corners close and its top is level all the way, though the roof under it falls')
+def _(a):
+    o = {}; a.reset(GVT()); flat_roof(a, '24"'); a.click(48, 34); a.w(250); sides_words(a, 'Water', 'Falls here'); kn(a, 'Parapet', 0); L = a.ev(PARAS); b = next(v for v in one(a)['slope']['by'].values() if v.get('p')); o['1/4 in 12, a parapet on three sides'] = b['p'] == .25 and len(L) == 3 and right(a)
+    o['one height'] = max(w['top'] for w in L) - min(w['top'] for w in L) < .001; E = [tuple(w['p'][i:i + 2]) for w in L for i in (0, 2)]; o['two corners that meet'] = sum(E.count(e) == 2 for e in set(E)) == 2
+    top = L[0]['top']; r = a.ev("async (z) => { const C = await import('/src/carve.js'), D = await import('/src/dormer.js'), L = await import('/src/loft.js'), out = []; for (const u of D.upOf(__rg.state)) { const K = await import('/src/built.js'), B = K.builtLevel(u.geo, null); for (const q of B.list) out.push([L.closed(q.mesh), Math.max(...q.mesh.v.map((p) => p[2])), q.mesh.t.length]); } return out; }", top)
+    o['one closed body, level on top'] = len(r) == 1 and r[0][0] and nigh(r[0][1], top, .001); see3(a); a.shot('SH116'); return all(o.values()), f'{json.dumps(o)} {r} {top}'
+
+@test('SH96', 'Every example file is opened and gone through, level by level: what is a stand-in in it is known and named here, and no example script places a part itself')
+def _(a):
+    known = {'10-long-house': {'chimney'}}; out = {}; D = ROOT / 'docs/geometry/examples'
+    for f in sorted(D.glob('**/*.stroom.json')):
+        a.reset(ops=None); a.p.click('#sJob'); a.w(200)
+        with a.p.expect_file_chooser() as c: a.p.click('#mOpen')
+        c.value.set_files(str(f)); a.w(900); r = a.ev("async () => { const M = await import('/src/standin.js'); return __rg.stack.levels.flatMap((l) => M.standIns(__rg.levelState(l.id)).map((q) => q.kind)); }"); n = a.ev("__rg.stack.levels.reduce((n, l) => { const s = __rg.levelState(l.id); return n + Object.keys(s.shapes || {}).length + Object.keys(s.walls || {}).length; }, 0)"); out[f.name.split('.')[0]] = (n, sorted(set(r)))
+    placed = [str(f.name) for f in (ROOT / 'tests/bench').glob('*_examples.py') if re.search(r"__rg\.commit\(|addShape|addWall|a\.commit|commit\(a", f.read_text())]
+    wrong = {k: v for k, v in out.items() if set(v[1]) != known.get(k, set()) or not v[0]}; return not wrong and not placed and len(out) > 14, f'{len(out)} files; not as known: {wrong}; scripts that place parts: {placed}; known stand-ins, still to be made real: {known}'
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

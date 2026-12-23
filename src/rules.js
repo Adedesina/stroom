@@ -53,6 +53,12 @@ export const RULES = {
   floorToFloor: r({ value: 120, text: 'Floor-to-floor height of a new level (10 ft)', source: 'Stroom default, agreed with the owner 2026-12-17; typical residential 9 to 10 ft' }),
   slabDepth:    r({ value: 12, text: 'Floor structure depth between levels (12 in)', source: 'Typical wood-joist or thin concrete floor depth' }),
   overhang:     { text: 'A wall past the level below stands on a cantilevered slab: it needs structure to carry it', source: 'Structural judgement', status: 'design rule' },
+  dormerFront:  { value: 42, short: 18, least: 12, width: 24, text: 'A new dormer has a front 42 in high over the slope, less where the ridge is near; its front is never lower than 12 in, and it is never narrower than 24 in', source: 'Stroom default, chosen here: room for a small window. Not from a book', status: 'design judgement' },
+  lowSlope:     { value: 2, text: 'A parapet stands on a roof that falls no more than 2 in 12', source: 'The usual line between a low slope and a steep one: recalled, not looked up', status: 'recalled, to verify' },
+  parapetWall:  { value: 6, text: 'A new parapet is 6 in thick until another thickness is typed', source: 'Stroom default, chosen here. Not from a book', status: 'design judgement' },
+  roofFall:     { value: 0.25, text: 'A flat roof falls at least 1/4 in 12 to where its water runs off', source: 'IBC 1507 and IRC R905, minimum slope of membrane roofs: recalled, not looked up', status: 'recalled, to verify' },
+  roofCut:      { text: 'A window is wholly under the roof over its wall', source: 'Stroom design rule', status: 'design rule' },
+  standIn:      { text: 'A wall, window, door, column or chimney is a real part, not a plain shape that looks like one', source: 'Stroom hard rule, 22 December 2026', status: 'design rule' },
   stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
   stairRest:    { text: 'A stair starts on a floor and arrives on a floor', source: 'Physical', status: 'physical' },
   doorTall:     { value: 80, text: 'A door with no height of its own is taken as 6 ft 8 in tall, for what its leaf can hit', source: 'Common door size (6 ft 8 in)', status: 'physical' },
@@ -87,7 +93,7 @@ export const RULES = {
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
 const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape'];
-const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+const NOTES = ['standIn', 'roofCut', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 
 export const CELL_IN = 6;          // one grid cell = 6 inches

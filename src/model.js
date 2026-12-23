@@ -1,6 +1,6 @@
 import { EXTRA } from './form.js';
 import { DEFAULT_SITE } from './sun.js';
-import { attachments, carry, centerline, pathLength, GEO_EPS, wallT } from './walls.js';
+import { attachments, carry, centerline, pathLength, GEO_EPS, wallT, peers } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
 import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
@@ -68,7 +68,7 @@ function corners(s, id, att, arcs, moving = new Set([id])) {
     if ((a.kind !== 'end' && !loose) || !isCurved(c) || isLoop(c) || moving.has(c.id)) continue;
     const F = frame(c), at = (e) => F.at(e ? F.L : 0).t; if (Math.abs(crossOf(at(a.e), wd)) > (loose ? NEARLY : SMOOTH)) continue;
     const far = endOf(c, 1 - a.e);
-    for (const o of Object.values(s.walls)) {
+    for (const o of peers(s, w)) {
       if (o.id === c.id || moving.has(o.id) || isCurved(o)) continue;
       const oe = [0, 1].find((e) => Math.hypot(endOf(o, e)[0] - far[0], endOf(o, e)[1] - far[1]) < 1e-3); if (oe == null || Math.abs(crossOf(at(1 - a.e), dirOf(o))) > SMOOTH) continue;
       out.push({ c: c.id, we, p: endOf(c, a.e), far, o: o.id, oe, wd }); break;
@@ -231,7 +231,7 @@ function applyOnly(s, op) {
     case 'setLevel': case 'dropLevel': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
-      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass']) if (op[k] != null) w[k] = structuredClone(op[k]);
+      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'stands', 'para']) if (op[k] != null) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
     case 'moveWall': slideWall(s, op.id, op.to, op.arcs, op.line); break;

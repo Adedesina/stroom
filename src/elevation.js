@@ -4,7 +4,7 @@
 // only tried (preview), so plan and 3D show it on the real building. x runs along the wall in cells, z is inches above the floor.
 // Every drag has a field or a button that does the same.
 import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
-import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
+import { wallT, wallHs, centerline, dist, CELL_IN, peers } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
 import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, shrunk, refusal, NONE, slides, keepPlaces } from './rows.js';
 import { ENDS } from './distribute.js';
@@ -18,6 +18,8 @@ import { isSolid, EXTRA } from './form.js';
 import { builtLevel, project } from './built.js';
 import { cutLevel, cutsOnWall, roofOnWall, roomOver } from './carve.js';
 import { fmtIn, parseLength } from './units.js';
+import { linesUnder } from './roofs.js';
+import { upOf, footAt, lowered, lifted, dormerOf, frontOf, overhead } from './dormer.js';
 
 const MIN = 6, DOOR_IN = 80, r6 = (v) => Math.round(v * 1e6) / 1e6, M = (inches) => (inches * 0.0254).toFixed(2) + ' m', both = (i) => `${fmtIn(i)} · ${M(i)}`;
 // as high as it is really built: a wall typed taller than its level stops under the slab above, in 3D and in IFC too
@@ -27,12 +29,15 @@ const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.tri
 
 // app: { state(), A(), sel(), select(id), commit(op), preview(op | null), toast(t), closed() }
 export function openElevation(app, wallId, sel = null) {
+  // A wall that stands on a roof (dormer.js): its heights are read from the slope at its foot, and the walls it is solved with are those of its dormer
+  const real = app, foot = () => footAt(real.state(), wallId), up_ = !!real.state().walls[wallId]?.stands; if (up_) { let was = null; const low = (s) => lowered(s, wallId), lift = (op) => lifted(op, real.state(), wallId);
+    app = { ...real, state: () => low(real.state()), A: () => { const A = real.A(), s = real.state(); if (was?.A !== A || was.s !== s) was = { A, s, q: A && { ...A, geo: upOf(s).find((u) => u.geo.walls.has(wallId))?.geo || A.geo } }; return was.q; }, commit: (op) => real.commit(lift(op)), preview: (op) => low(real.preview(lift(op))), trial: (op) => low(real.trial(lift(op))), above: () => [], house: real.house && (() => real.house(real.A())), face: (P, n, high) => real.face(P, n, high + foot() / 12) }; }
   const box = el(`<section id="elev" class="float elev" aria-label="Elevation of one wall">
     <header><b id="evT"></b><span class="segs" role="group" aria-label="Shape to draw">
       <button data-sh="arch" title="Drag on the wall to draw an arch">Arch</button><button data-sh="rect" title="Drag on the wall to draw a rectangle">Rectangle</button><button data-sh="free" title="Click corner after corner to draw any outline">Draw</button></span>
       <span class="segs" role="group" aria-label="What fills it"><button data-fi="glass">Glass</button><button data-fi="none">Open</button><button data-fi="solid" title="A body that stands on the face of the wall, instead of a cut in it">Solid</button></span>
       <i></i><label class="ev-up" hidden>Show <select id="evUp" title="How far up this wall is drawn"></select></label><button id="evSide" title="Look at the wall from its other side">Other side</button><button id="evBig" title="Give the elevation more room">Larger</button><button id="evX" title="Back to the plan (Esc)" aria-label="Close the elevation">Close</button></header>
-    <div class="ev-main"><canvas id="evC" aria-label="The wall, seen square on. Drag on it to draw an opening."></canvas><input id="evIn" type="text" hidden aria-label="Exact size"></div>
+    <div class="ev-main"><canvas id="evC" aria-label="The wall, seen square on. Drag on it to draw an opening."></canvas><input id="evIn" data-len="ft" type="text" hidden aria-label="Exact size"></div>
     <div id="evP" class="ev-p"></div><div id="evS" class="ev-p" aria-label="Outlines and frame" hidden></div><div id="evO" class="ev-o" hidden></div></section>`);
   document.body.appendChild(box); if (app.studio) app.studio.take(box);
   const $ = (id) => box.querySelector('#' + id) || document.getElementById(id), full = app.studio, BLUE = full ? '#111211' : '#1f6feb', cv = $('evC'), g = cv.getContext('2d');
@@ -46,7 +51,7 @@ export function openElevation(app, wallId, sel = null) {
   // A roof over this wall (carve.js): the wall is as high as the roof lets it be, and that is not the same all along it. room(o): how much higher an opening could go before it meets the roof;
   // null: no roof changes this wall. A hidden roof still counts, though neither it nor what it adds to the wall is drawn
   const roofed = (all, s = st()) => { const A = app.A(), G = A?.geo.walls.get(wallId); return G ? { G, K: cutLevel(s, A.geo, s.clearH ?? null, { all }) } : null; };
-  const tallH = () => { const q = roofed(true), H = builtH(st(), wall()); return q?.K?.fit?.taller(wallId) ? q.K.fit.top(wallId) : H; }, room = (o) => { if (up.length) return null; const q = roofed(true); return q ? roomOver(q.K, q.G, o) : null; };
+  const tallH = () => { const q = roofed(true), H = builtH(st(), wall()); return q?.K?.fit?.taller(wallId) ? q.K.fit.top(wallId) - foot() : H; }, room = (o) => { if (up.length) return null; const q = roofed(true); return q ? roomOver(q.K, q.G, up_ ? { ...o, sill: (o.sill ?? 0) + foot(), head: o.head + foot() } : o) : null; };
   // the highest value up to v at which what make(v) gives still is under the roof
   const underRoof = (v, low, make) => { const ok = (x) => { const r = room(make(x)); return r == null || r >= -0.01; }; if (v <= low || ok(v) || !ok(low)) return v; let a = low, b = v; for (let i = 0; i < 16; i++) { const m = (a + b) / 2; if (ok(m)) a = m; else b = m; } return Math.max(low, Math.floor(a * 8 + 1e-3) / 8); };
   const opens = (s = st()) => [...Object.values(s.wins).filter((o) => o.wall === wallId), ...Object.values(s.doors).filter((o) => o.wall === wallId).map((o) => ({ ...o, door: true, sill: 0, head: DOOR_IN }))];
@@ -56,6 +61,7 @@ export function openElevation(app, wallId, sel = null) {
   // ---- which way we look: from outside, if one side of the wall is outside ----
   function outside() {
     const F = frame(wall()), m = F.at(F.L / 2), A = app.A(), t = wallT(wall()) / 2 + 0.75;
+    if (up_) { const sh = real.state().shapes?.[real.state().walls[wallId].para != null ? real.state().walls[wallId].stands : ''] || null, q = sh ? { L: linesUnder(sh).filter((l) => !l.ring) } : frontOf(dormerOf(real.state(), wallId)), P = q && q.L.reduce((c, l) => [c[0] + l.a[0] / q.L.length, c[1] + l.a[1] / q.L.length], [0, 0]); return P && (P[0] / CELL_IN - m.p[0]) * m.n[0] + (P[1] / CELL_IN - m.p[1]) * m.n[1] > 0 ? -1 : 1; }      // away from the middle of the dormer
     const isIn = (k) => { const i = Math.floor(m.p[0] + m.n[0] * k) - (A.ox || 0), j = Math.floor(m.p[1] + m.n[1] * k) - (A.oy || 0); const r = i >= 0 && j >= 0 && i < A.W && j < A.H ? A.rooms[A.roomOf[j * A.W + i]] : null; return !!r && !r.out; };
     return isIn(t) && !isIn(-t) ? -1 : 1;
   }
@@ -63,7 +69,7 @@ export function openElevation(app, wallId, sel = null) {
   function reach() {
     const s = st(), w = wall(), F = frame(w), out = [0, 0];
     for (const e of [0, 1]) { const p = e ? F.at(F.L) : F.at(0), side = flip ? -1 : 1, away = e ? p.t : [-p.t[0], -p.t[1]];
-      for (const o of Object.values(s.walls)) { if (o.id === w.id) continue; const P = centerline(o), k = dist(P[0], p.p) < 0.05 ? 1 : dist(P[P.length - 1], p.p) < 0.05 ? -1 : 0; if (!k) continue;
+      for (const o of peers(s, w)) { if (o.id === w.id) continue; const P = centerline(o), k = dist(P[0], p.p) < 0.05 ? 1 : dist(P[P.length - 1], p.p) < 0.05 ? -1 : 0; if (!k) continue;
         const a = k > 0 ? P[0] : P[P.length - 1], b = k > 0 ? P[1] : P[P.length - 2], l = dist(a, b) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], sq = Math.abs(u[0] * away[1] - u[1] * away[0]); if (sq < 0.3) continue;
         out[e] = (u[0] * p.n[0] + u[1] * p.n[1]) * side < 0 ? wallT(o) / 2 / sq : -wallT(o) / 2 / sq; } }
     return out;
@@ -74,10 +80,23 @@ export function openElevation(app, wallId, sel = null) {
   // The rest of the house, seen from the same side: its roof, and the walls that stand back or go on beside this one. Pale, to see and not to edit. Only from outside; from inside it would hide the wall
   let houseAt = null, houseKey = ''; const house = () => {
     const w = wall(), A = app.A(), F = frame(w); if (!full || !app.house || F.arc || F.spline || !A) return null; const key = `${wallId}|${!!flip}`; if (houseAt === A && houseKey === key) return house.had; if (trial && house.had && houseKey === key) return house.had; houseAt = A; houseKey = key; house.had = null;
-    const m = F.at(F.L / 2), t = (wallT(w) / 2 + 0.75) * (flip ? -1 : 1), i = Math.floor(m.p[0] + m.n[0] * t) - (A.ox || 0), j = Math.floor(m.p[1] + m.n[1] * t) - (A.oy || 0), rm = i >= 0 && j >= 0 && i < A.W && j < A.H ? A.rooms[A.roomOf[j * A.W + i]] : null; if (rm && !rm.out) return null;
-    const M = app.house(A); if (!M) return null; const k = flip ? -1 : 1, P = F.at(0), r = project(M.parts.filter((p) => !['furn', 'stair'].includes(p.mat)), { o: [P.p[0] * CELL_IN, P.p[1] * CELL_IN, 0], r: [P.t[0], P.t[1], 0], u: [0, 0, 1], d: [-P.n[0] * k, -P.n[1] * k, 0] }, { cut: false }); if (!r.lines.length) return null;
-    const U = r.lines.flatMap((l) => [l.a[0], l.b[0]]), top = Math.max(...r.lines.flatMap((l) => [l.a[1], l.b[1]])), half = (wallT(w) * CELL_IN) / 2; return (house.had = { lines: r.lines, faces: r.faces.filter((f) => f.mat !== 'glass').sort((a, b) => b.w - a.w), before: r.lines.filter((l) => l.w < -half - 0.5), u0: Math.min(0, ...U) / CELL_IN, u1: Math.max(F.L * CELL_IN, ...U) / CELL_IN, top });
+    const m = F.at(F.L / 2), t = (wallT(w) / 2 + 0.75) * (flip ? -1 : 1), i = Math.floor(m.p[0] + m.n[0] * t) - (A.ox || 0), j = Math.floor(m.p[1] + m.n[1] * t) - (A.oy || 0), rm = i >= 0 && j >= 0 && i < A.W && j < A.H ? A.rooms[A.roomOf[j * A.W + i]] : null; if (up_ ? outside() !== (flip ? -1 : 1) : rm && !rm.out) return null;
+    const M = app.house(A); if (!M) return null; const k = flip ? -1 : 1, P = F.at(0), r = project(M.parts.filter((p) => !['furn', 'stair'].includes(p.mat)), { o: [P.p[0] * CELL_IN, P.p[1] * CELL_IN, foot()], r: [P.t[0], P.t[1], 0], u: [0, 0, 1], d: [-P.n[0] * k, -P.n[1] * k, 0] }, { cut: false }); if (!r.lines.length) return null;
+    const U = r.lines.flatMap((l) => [l.a[0], l.b[0]]), top = Math.max(...r.lines.flatMap((l) => [l.a[1], l.b[1]])), half = (wallT(w) * CELL_IN) / 2; return (house.had = { lines: r.lines, faces: r.faces.filter((f) => f.mat !== 'glass'), before: r.lines.filter((l) => l.w < -half - 0.5), u0: Math.min(0, ...U) / CELL_IN, u1: Math.max(F.L * CELL_IN, ...U) / CELL_IN, top });
   };
+  // The faces of the house, each place showing the one that is nearest there. Put on top of each other in the order of their farthest corner, a long wall that begins near and ends far came through a roof that
+  // lies before it in places: there is no order for two such faces, only one for each point. Worked out once for a house in a frame, at the size of the screen
+  const TONE = [[234, 232, 227], [226, 224, 218]]; let toned = null;
+  function tones(b) {
+    const w = Math.max(1, Math.round(V.w)), h = Math.max(1, Math.round(V.h)), key = [w, h, V.x0, V.y0, V.k, !!flip].join(); if (toned?.b === b && toned.key === key) return toned.c; const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), I = q.createImageData(w, h), px = I.data, near = new Float32Array(w * h).fill(Infinity);
+    for (const f of b.faces) {
+      const [A, B, C] = f.p.map(([u, z], i) => [X(u / CELL_IN), Z(z), f.z[i]]), det = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]); if (Math.abs(det) < 1e-6) continue; const t = TONE[f.mat === 'wall' ? 0 : 1], y0 = Math.max(0, Math.floor(Math.min(A[1], B[1], C[1]) - 0.5)), y1 = Math.min(h - 1, Math.ceil(Math.max(A[1], B[1], C[1]) - 0.5)), e = 1e-6;
+      // row by row: from where to where the triangle crosses it
+      const gx = ((B[2] - A[2]) * (C[1] - A[1]) - (C[2] - A[2]) * (B[1] - A[1])) / det, gy = ((B[0] - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (B[2] - A[2])) / det;
+      for (let y = y0; y <= y1; y++) { const v = y + 0.5; let lo = Infinity, hi = -Infinity; for (const [p, r] of [[A, B], [B, C], [C, A]]) { if ((p[1] < v) === (r[1] < v)) continue; const x = p[0] + ((r[0] - p[0]) * (v - p[1])) / (r[1] - p[1]); lo = Math.min(lo, x); hi = Math.max(hi, x); } for (let x = Math.max(0, Math.ceil(lo - 0.5 - e)); x <= Math.min(w - 1, Math.floor(hi - 0.5 + e)); x++) { const d = A[2] + gx * (x + 0.5 - A[0]) + gy * (v - A[1]), i = y * w + x; if (d < near[i] - 0.02) { near[i] = d; px[i * 4] = t[0]; px[i * 4 + 1] = t[1]; px[i * 4 + 2] = t[2]; px[i * 4 + 3] = 255; } } }
+    }
+    q.putImageData(I, 0, 0); toned = { b, key, c }; return c;
+  }
   const houseLines = (L, c, wd) => { g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); for (const l of L) { g.moveTo(X(l.a[0] / CELL_IN), Z(l.a[1])); g.lineTo(X(l.b[0] / CELL_IN), Z(l.b[1])); } g.stroke(); };
   function fit() {
     const r = cv.parentElement.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
@@ -110,7 +129,7 @@ export function openElevation(app, wallId, sel = null) {
     const w = wall(), F = frame(w), A = app.A(), s = st(); if (trial || F.arc || F.spline || !(opens(s).some((o) => isSolid(o) || o.outs?.length) || Object.values(s.wins || {}).some((o) => isSolid(o) && o.round))) return null;      // or one that comes round the corner from another wall
     const fit_ = roofed(false)?.K?.fit, key = `${wallId}|${!!flip}|${s.clearH}|${fit_?.key || ''}`; if (sawAt === A && sawKey === key) return seen.had;
     sawAt = A; sawKey = key; const b = builtLevel(A.geo, s.clearH ?? null, fit_), k = flip ? -1 : 1, P = F.at(0), t = wallT(w) * CELL_IN; if (!b || b.say.length) return (seen.had = null);
-    const r = project(b.list.map((p) => ({ mesh: p.mesh, mat: 'wall' })), { o: [P.p[0] * CELL_IN, P.p[1] * CELL_IN, 0], r: [P.t[0], P.t[1], 0], u: [0, 0, 1], d: [-P.n[0] * k, -P.n[1] * k, 0] }, { cut: false, faces: false }); return (seen.had = r.lines.filter((l) => l.w < t / 2 + 0.5));
+    const r = project(b.list.map((p) => ({ mesh: p.mesh, mat: 'wall' })), { o: [P.p[0] * CELL_IN, P.p[1] * CELL_IN, foot()], r: [P.t[0], P.t[1], 0], u: [0, 0, 1], d: [-P.n[0] * k, -P.n[1] * k, 0] }, { cut: false, faces: false }); return (seen.had = r.lines.filter((l) => l.w < t / 2 + 0.5));
   };
   const bodyOn = (s, o) => { const G = openingGeom(s, o, 'window'), F = frame(wall()), P = F.at(0); if (!G?.body || F.arc || F.spline) return false; const q = G.body.v.map(([x, y, z]) => [X(((x / CELL_IN - P.p[0]) * P.t[0]) + ((y / CELL_IN - P.p[1]) * P.t[1])), Z(z)]); g.beginPath(); for (const t of G.body.t) { const [a, b, c] = t.map((i) => q[i]); if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) <= 1e-9) continue; g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.closePath(); } return true; };
   const line = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -119,7 +138,7 @@ export function openElevation(app, wallId, sel = null) {
     const L = frame(w).L; V.L = L; V.x0 = V.mid - (L * V.k) / 2; g.setTransform(V.d, 0, 0, V.d, 0, 0); g.clearRect(0, 0, V.w, V.h);
     const rc = reach(), a = X(-rc[0]), b = X(L + rc[1]), x0 = Math.min(a, b), x1 = Math.max(a, b);
     const list = opens(s), me = app.sel(), T = tees(s), ux = ([p, q]) => { const m = X(p <= 0.05 ? p - rc[0] : p), n = X(q >= L - 0.05 ? q + rc[1] : q); return [Math.min(m, n), Math.max(m, n)]; };
-    const back = house(); if (back) { for (const f of back.faces) { g.fillStyle = g.strokeStyle = f.mat === 'wall' ? '#eae8e3' : '#e2e0da'; g.lineWidth = 0.7; g.beginPath(); f.p.forEach(([u, z], i) => g[i ? 'lineTo' : 'moveTo'](X(u / CELL_IN), Z(z))); g.closePath(); g.fill(); g.stroke(); } houseLines(back.lines, '#a3a29b', 0.9); }
+    const back = house(), behind = () => { g.drawImage(tones(back), 0, 0, V.w, V.h); houseLines(back.lines, '#a3a29b', 0.9); }; if (back) behind();
     g.fillStyle = '#dddbd5'; g.fillRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); g.fillStyle = '#e7e5e0'; for (const u of shownUp()) for (const q of u.spans) { const [m, n] = ux(q); g.fillRect(m, Z(u.z1), n - m, Z(u.z0) - Z(u.z1)); }
     // Each opening is drawn as a hole only where it is really cut, storey by storey: on this level as the plan, 3D and IFC cut it (openings.js,
     // 'valid'); in a wall above, unless a wall meeting that one has its centre line inside it (the same rule, through.js). Where it is not cut,
@@ -128,8 +147,10 @@ export function openElevation(app, wallId, sel = null) {
     const here = (o) => { const q = o.door === true ? s.doors[o.id] : s.wins[o.id], k = q && openingGeom(s, q, o.door === true ? 'door' : 'window'); return !k || k.valid; };
     const bands = (o, from = -1) => { const z = [-1e4, ...ups.map((u) => u.z0), 1e5]; return z.slice(0, -1).map((lo, i) => ({ lo, hi: z[i + 1], ok: i === 0 ? here(o) : rule(o, ups[i - 1].tees) })).filter((b, i) => i > from && b.hi > (o.sill ?? 0) + 0.05 && b.lo < o.head - 0.05); };
     const clipTo = (b, fn) => { g.save(); g.beginPath(); g.rect(x0 - 50, Z(b.hi), x1 - x0 + 100, Z(b.lo) - Z(b.hi)); g.clip(); fn(); g.restore(); };
-    const { G: G_, K: K_ } = roofed(false, s) || {}, cutOut = cutsOnWall(K_, G_, frame(w)), { up: tops, off: lost } = roofOnWall(K_, app.A().geo, G_, frame(w), flip ? -1 : 1, [-rc[0], L + rc[1]]), rings = (L) => { for (const r of L) { r.forEach(([u, z], i) => g[i ? 'lineTo' : 'moveTo'](X(u), Z(z))); g.closePath(); } };
+    const { G: G_, K: K_ } = roofed(false, s) || {}, dz = foot(), dn = (R) => (dz ? R.map((r) => r.map(([u, z]) => [u, z - dz])) : R), cutOut = cutsOnWall(K_, G_, frame(w)).map((c) => (dz ? { ...c, rings: dn(c.rings) } : c)), { up: tops, off: lost, feet } = ((q) => { const L = dn(q.off), foot_ = (r) => up_ && r.some((p) => p[1] < 0.5 && p[1] < H - 1); return { up: dn(q.up), off: L.filter((r) => !foot_(r)), feet: L.filter(foot_).map((r) => r.map(([u, z]) => [u, Math.max(0, z)])).filter((r) => Math.max(...r.map((p) => p[1])) > 0.5) }; })(roofOnWall(K_, app.A().geo, G_, frame(w), flip ? -1 : 1, [-rc[0], L + rc[1]])), rings = (L) => { for (const r of L) { r.forEach(([u, z], i) => g[i ? 'lineTo' : 'moveTo'](X(u), Z(z))); g.closePath(); } };
     if (tops.length) { g.beginPath(); rings(tops); g.fillStyle = '#dddbd5'; g.fill(); } if (lost.length) { g.beginPath(); rings(lost); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.fill(); g.globalCompositeOperation = 'source-over'; }
+    // what the slope it stands on covers of it: there one sees the roof before it
+    if (feet.length) { g.save(); g.beginPath(); rings(feet); g.clip(); g.clearRect(0, 0, V.w, V.h); if (back) behind(); g.restore(); g.strokeStyle = '#111211'; g.lineWidth = 1.2; for (const r of feet) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; if (Math.max(p[1], q[1]) > 0.05 && Math.abs(p[0] - q[0]) > 0.05) line(X(p[0]), Z(p[1]), X(q[0]), Z(q[1])); }); }
     // its edge under the roof: each side of those outlines that is not the top the wall has without them
     g.strokeStyle = '#111211'; g.lineWidth = 1.2; for (const r of [...tops, ...lost]) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; if (Math.abs(p[1] - H) < 0.05 && Math.abs(q[1] - H) < 0.05) return; if (Math.abs(p[0] - q[0]) < 0.05 && lost.includes(r)) return; line(X(p[0]), Z(p[1]), X(q[0]), Z(q[1])); });
     const drawn = [...list.filter((o) => !isSolid(o)).map((o) => ({ o, B: bands(o) })), ...ups.flatMap((u, i) => u.opens.map((o) => ({ o, B: bands(o, i).filter((b, k) => k === 0) })))];
@@ -149,9 +170,9 @@ export function openElevation(app, wallId, sel = null) {
       g.setLineDash(B && B.some((b) => !b.ok) ? [5, 3] : []); g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = !!B?.some((b) => !b.ok) || c && inBad({ ...c, walls: 0 }); g.strokeStyle = bad ? '#c8402f' : mine ? BLUE : kin ? (full ? '#6b6c67' : '#7fabf0') : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; if (!quiet(o) || bad) g.stroke(); g.setLineDash([]); if (B?.some((b) => !b.ok)) text('not cut', X(o.s + o.width / 2), Z(Math.max(o.sill ?? 0, Math.min(...B.filter((b) => !b.ok).map((b) => Math.max(b.lo, o.sill ?? 0)))) + 14), { c: '#c8402f', size: 10 }); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
     if (see) for (const [heavy, wd, c] of [[false, 0.8, '#55564f'], [true, 1.2, '#111211']]) { g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); for (const l of see) if ((l.cls !== 'sharp') === heavy) { g.moveTo(X(l.a[0] / CELL_IN), Z(l.a[1])); g.lineTo(X(l.b[0] / CELL_IN), Z(l.b[1])); } g.stroke(); }
     g.strokeStyle = '#111211'; g.lineWidth = 1.2;
-    if (!tops.length && !lost.length) g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); else {      // under a roof: its top line only where the wall ends there, its sides as high as they are
+    if (!tops.length && !lost.length && !feet.length) g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); else {      // under a roof: its top line only where the wall ends there, its sides as high as they are
       let left = [[-rc[0], L + rc[1]]]; for (const r of [...tops, ...lost]) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; if (Math.abs(p[1] - H) > 0.05 || Math.abs(q[1] - H) > 0.05) return; const [m, n] = [p[0], q[0]].sort((x, y) => x - y); left = left.flatMap(([u, v]) => (n <= u || m >= v ? [[u, v]] : [[u, m], [n, v]].filter(([x, y]) => y - x > 0.02))); });
-      for (const [u, v] of left) line(X(u), Z(H), X(v), Z(H)); for (const u of [-rc[0], L + rc[1]]) line(X(u), Z(0), X(u), Z(Math.min(H, ...lost.flatMap((r) => r.filter((p) => Math.abs(p[0] - u) < 0.05).map((p) => p[1]))))); line(x0, Z(0), x1, Z(0));
+      for (const [u, v] of left) line(X(u), Z(H), X(v), Z(H)); for (const u of [-rc[0], L + rc[1]]) line(X(u), Z(Math.max(0, ...feet.flatMap((r) => r.filter((p) => Math.abs(p[0] - u) < 0.05).map((p) => p[1])))), X(u), Z(Math.min(H, ...lost.flatMap((r) => r.filter((p) => Math.abs(p[0] - u) < 0.05).map((p) => p[1]))))); if (!feet.length) line(x0, Z(0), x1, Z(0));
       const top = tops.flat().reduce((m, p) => (!m || p[1] > m[1] ? p : m), null); if (top && !floors() && Math.abs(top[1] - H) > 3) text(both(top[1]), X(top[0]), Z(top[1]) - 12, { c: '#6b6c67' });
     }
     if (back) houseLines(back.before, '#8d8c86', 0.9);      // an eave stands before the wall
@@ -161,7 +182,7 @@ export function openElevation(app, wallId, sel = null) {
     g.setLineDash([]);
     text(both((L + rc[0] + rc[1]) * CELL_IN), (x0 + x1) / 2, Z(0) + 38, { c: '#6b6c67' }); line(x0, Z(0) + 30, x1, Z(0) + 30); for (const x of [x0, x1]) line(x, Z(0) + 26, x, Z(0) + 34);
     if (!floors()) text(both(H), x0 - 8 > 70 ? x0 - 42 : 44, Z(H) - 12, { c: '#6b6c67' });
-    const o = drag?.make || list.find((q) => q.id === me && q.door !== true); if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = BLUE; g.lineWidth = 2; g.stroke(); }
+    const o = drag?.make || list.find((q) => q.id === me && q.door !== true); if (drag?.there) { const q = drag.there, x = (s) => X(back0(drag.other, s)), z = (v) => Z(v - foot()); g.strokeStyle = BLUE; g.lineWidth = 2; g.strokeRect(Math.min(x(q.s), x(q.s + q.width)), z(q.head), Math.abs(x(q.s + q.width) - x(q.s)), z(q.sill) - z(q.head)); text(`${fmtIn(q.width * CELL_IN)} × ${fmtIn(q.head - q.sill)}`, (x(q.s) + x(q.s + q.width)) / 2, z(q.head) - 12); } if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = BLUE; g.lineWidth = 2; g.stroke(); }
     if (o && !rep) marks(o, list); outs.penMarks(); if (rep?.plan) repMarks(H);
     // while an arrangement is tried: how far each entrance would go, before it is kept
     const go = trial && !drag ? slides(st(), trial).filter((m) => m.o.wall === wallId) : []; cv.dataset.moves = JSON.stringify(go.map((m) => [m.o.id, fmtIn(m.by * CELL_IN)]));
@@ -222,7 +243,7 @@ export function openElevation(app, wallId, sel = null) {
   const outs = outlineEditor({ g, X, Z, V: () => V, T: () => wallT(wall()) * CELL_IN, L: () => frame(wall()).L, H: () => reachH(), flip: () => flip, cur, change, keep, tryIt, refresh, paint, toast: app.toast, blue: BLUE, hits: () => hits,
     made: (v) => { const id = rid('n'); app.select(id, true); const ok = keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...v, ...(fill === 'none' ? { fill: 'none' } : fill === 'solid' ? solidOn() : {}), label: fill === 'solid' ? 'Drew a solid' : 'Drew an opening' }); if (ok) shape = 'free'; else app.select(null, true); return ok; } });
   function newShape(a, b, free) {
-    const s0 = snapS(Math.max(0, Math.min(a.s, b.s)), free), s1 = snapS(Math.min(V.L, Math.max(a.s, b.s)), free), near = 9 / V.k * CELL_IN, H = reachH();
+    const e0 = up_ ? wallT(wall()) / 2 : 0, s0 = Math.max(e0, snapS(Math.max(0, Math.min(a.s, b.s)), free)), s1 = Math.min(V.L - e0, snapS(Math.min(V.L, Math.max(a.s, b.s)), free)), near = 9 / V.k * CELL_IN, H = reachH();
     let lo = Math.max(0, Math.min(a.z, b.z)), hi = Math.min(H, Math.max(a.z, b.z)); if (lo < near) lo = 0; for (const h of [builtH(st(), wall()), ...shownUp().map((u) => u.z1)]) if (Math.abs(h - hi) < near / 2) { hi = h; break; } lo = snapZ(lo, free); hi = snapZ(hi, free); const width = s1 - s0;
     const v = (z) => ({ s: r6(s0), width: r6(width), sill: lo, head: z, ...(shape === 'arch' ? { shape: { k: 'arch', rise: r6(Math.min(width * 3, z - lo)) } } : {}) }); hi = underRoof(hi, lo + MIN, v);
     return { s: r6(s0), width: r6(width), sill: lo, head: hi, ...(shape === 'arch' ? { shape: { k: 'arch', rise: r6(Math.min(width * 3, hi - lo)) } } : {}), ...(fill === 'none' ? { fill: 'none' } : fill === 'solid' ? solidOn() : {}) };
@@ -240,10 +261,26 @@ export function openElevation(app, wallId, sel = null) {
   }
   const at = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return { x, y, s: S(x), z: ZI(y) }; };
   const hit = (p, dim) => [...hits].reverse().find((h) => !!h.dim === dim && p.x >= h.x0 && p.x <= h.x1 && p.y >= h.y0 && p.y <= h.y1);
+  // Another wall of the house that is seen here beside this one, square on as well: what is drawn on it is an opening in that wall. p: a place on the drawing, off this wall. { id, F, z0: how high its foot is over the foot of this
+  // one, at(s): how far along that wall a place of this drawing is, L }, the nearest of them, or null
+  function beyond(p) {
+    if (!full || !house() || (p.s >= 0 && p.s <= V.L && p.z >= 0 && p.z <= reachH())) return null; const s = real.state(), F = frame(wall()), P = F.at(0), k = flip ? -1 : 1, z = p.z + foot(); let best = null;
+    for (const w of Object.values(s.walls)) {
+      if (w.id === wallId || w.kind || w.para != null || (w.stands && s.shapes?.[w.stands]?.hide)) continue; const G = frame(w); if (G.arc || G.spline) continue; const Q = G.at(0); if (Math.abs(Q.t[0] * P.t[1] - Q.t[1] * P.t[0]) > 0.02) continue; const sg = Q.t[0] * P.t[0] + Q.t[1] * P.t[1], d = [Q.p[0] - P.p[0], Q.p[1] - P.p[1]], s0 = d[0] * P.t[0] + d[1] * P.t[1], at = (x) => (x - s0) * sg, x = at(p.s), z0 = footAt(s, w.id), deep = -(d[0] * P.n[0] + d[1] * P.n[1]) * k;
+      if (x < 0 || x > G.L || z < z0) continue; const A = real.A(), g = w.stands ? upOf(s).find((u) => u.geo.walls.has(w.id))?.geo : A?.geo, K = g && cutLevel(s, g, w.stands ? null : s.clearH ?? null, { all: true }), top = K?.fit?.own(w.id) ? K.fit.top(w.id) : builtH(s, w); if (z > top) continue; if (!best || deep < best.deep) best = { id: w.id, z0: z0 - foot(), at, L: G.L, e: w.stands ? wallT(w) / 2 : 0, stands: !!w.stands, top: top - foot(), deep };
+    } return best;
+  }
+  // a place along that wall, as a place along this one
+  const back0 = (o, s) => { const a = o.at(0), sg = o.at(1) - a; return (s - a) / sg; };
+  // that opening, from a to b on this drawing: trimmed to that wall and to the roof over it
+  function onOther(o, a, b, free) {
+    const s = [o.at(a.s), o.at(b.s)].sort((x, y) => x - y), s0 = Math.max(o.e, snapS(s[0], free)), s1 = Math.min(o.L - o.e, snapS(s[1], free)), lo = snapZ(Math.max(o.z0, Math.min(a.z, b.z)), free) + foot(), hi = Math.min(o.top, Math.max(a.z, b.z)) + foot(), width = r6(s1 - s0), v = (h) => ({ wall: o.id, s: r6(s0), width, sill: r6(lo), head: r6(h), ...(shape === 'arch' ? { shape: { k: 'arch', rise: r6(Math.min(width * 3, h - lo)) } } : {}) }); if (width * CELL_IN < MIN) return null;
+    const st_ = real.state(), ok = (h) => { const r = overhead(st_, v(h), real.A()); return r == null || r >= -0.01; }; let h = snapZ(hi, free); if (!ok(h)) { let x = lo + MIN, y = h; if (!ok(x)) return null; for (let i = 0; i < 16; i++) { const m = (x + y) / 2; if (ok(m)) x = m; else y = m; } h = Math.floor(x * 8 + 1e-3) / 8; } if (h - lo < MIN) return null; return { ...v(h), ...(fill === 'none' ? { fill: 'none' } : fill === 'solid' ? { ...solidOn(), side: solidOn().side * Math.sign(o.at(1) - o.at(0)) } : {}) };
+  }
   const under = (p) => opens().find((o) => p.s >= o.s && p.s <= o.s + o.width && p.z >= o.sill && p.z <= o.head);
   cv.addEventListener('pointerdown', (e) => {
     if (e.button) return; if (rep) { const p = at(e), h = hit(p, false); if (h) { cv.setPointerCapture(e.pointerId); drag = { ext: h.key, p }; } return; } const p = at(e); if (outs.down(p, e)) return; const o = cur(), h = o && hit(p, false); cv.setPointerCapture(e.pointerId); closeInput(); if (h && outs.mine(h.key)) { outs.pick(h.key); paint(); }
-    if (h) drag = { h: h.key, o: structuredClone(o), p }; else { const u = under(p); drag = u && u.door !== true ? { move: structuredClone(u), p } : { a: p, p }; }
+    if (h) drag = { h: h.key, o: structuredClone(o), p }; else { const u = under(p); drag = u && u.door !== true ? { move: structuredClone(u), p } : { a: p, p, other: beyond(p) }; }
   });
   cv.addEventListener('pointermove', (e) => {
     const p = at(e);
@@ -255,12 +292,15 @@ export function openElevation(app, wallId, sel = null) {
     if (drag.h && outs.mine(drag.h)) { drag.op = outs.drag(drag.o, drag.h, p, e.altKey); if (!drag.op.say) tryIt(drag.op); }
     else if (drag.h) { const set = pulled(drag.h, drag.o, p, e.altKey); if (!Object.keys(set).length) return; drag.op = change(drag.o, set, { crown: 'Reshaped an arch', spring: 'Moved the spring line', sill: 'Moved a sill', j0: 'Changed a width', j1: 'Changed a width' }[drag.h]); tryIt(drag.op); }
     else if (drag.move) { const o = drag.move, s = snapS(Math.max(0, Math.min(V.L - o.width, o.s + p.s - drag.p.s)), e.altKey); if (rowOf(o) && !only) { drag.told ||= (app.toast('It is one of a row. Tick "Only this one" to move it by itself'), 1); return; } drag.op = { t: 'setWin', id: o.id, set: { s: r6(s) }, label: 'Moved an opening' }; tryIt(drag.op); }
+    else if (drag.other) { drag.there = onOther(drag.other, drag.a, p, e.altKey); drag.b = p; paint(); }
     else { drag.make = newShape(drag.a, p, e.altKey); if (drag.make.width * CELL_IN < MIN || drag.make.head - drag.make.sill < MIN) drag.make = null; paint(); }
   });
   cv.addEventListener('pointerup', (e) => {
     const d = drag, p = at(e); drag = null; if (!d) return; if (d.ext) return replan(cur());
     if (d.op) { if (d.move) app.select(d.move.id); keep(d.op); }
     else if (d.make) { const id = rid('n'); app.select(id, true); keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...d.make, label: fill === 'solid' ? 'Drew a solid' : 'Drew an opening' }); }
+    else if (d.there) { const id = rid('n'); real.select(id, true); if (real.commit({ t: 'addWin', id, glaze: 'curved', ...d.there, label: 'Drew an opening' })) { real.toast('Drawn in the wall under the pointer. This is that wall now'); return real.look?.(id); } }
+    else if (d.on && d.other) app.toast(`No room for an opening there: at least ${MIN} in each way`);
     else if (!d.on && !d.h) { const u = under(p); only = only && u?.row === cur()?.row; app.select(u ? u.id : null); }
     refresh();
   });
@@ -398,9 +438,9 @@ export function openElevation(app, wallId, sel = null) {
   function fields() {
     const o = cur(), P = $('evP'); if (!o) { P.innerHTML = `<span class="mut">Drag on the wall to draw ${shape === 'arch' ? 'an arch' : 'a rectangle'}. Start at the floor for a doorway. Click one to change it. Alt: no rounding to the inch.</span>`; return; }
     if (rep) { P.innerHTML = `<b>${nameOf(o)}, ${fmtIn(rep.plan.W * CELL_IN)} wide</b><span class="mut">Drag the two blue handles to say how far it repeats. Red: what stands in an opening. Green line: clear spaces.</span>`; return; }
-    const r = rowOf(o), R = radiusOf(o), f = (k, t, v) => `<label>${t}<input data-f="${k}" type="text" value="${fmtIn(v)}" title="${M(v)}"></label>`;
+    const r = rowOf(o), R = radiusOf(o), f = (k, t, v) => `<label>${t}<input data-f="${k}" data-len="ft" type="text" value="${fmtIn(v)}" title="${M(v)}"></label>`;
     P.innerHTML = `<b>${nameOf(o)}</b>${f('width', 'Width', widthIn(o))}${f('sill', 'Sill', o.sill)}${f('head', shaped(o) ? 'Crown' : 'Head', o.head)}${o.shape?.k === 'free' ? '' : f('rise', 'Rise', riseOf(o))}${riseOf(o) > 0.01 ? `<span class="mut">spring ${fmtIn(springOf(o))}${R ? ` · radius ${fmtIn(R)}` : ''}</span>` : ''}
-      <button id="evSemi" title="Make the rise half the width">Semicircle</button>${r ? `<label class="ck"><input type="checkbox" id="evOnly" ${only ? 'checked' : ''}>Only this one</label>${r.own?.[o.i] ? '<button id="evSame" title="Give up what this one has of its own">Like the others</button>' : ''}<button id="evFreeRow" title="Keep the openings, forget the rule">Let the row go</button>` : ''}${o.sill <= 0.05 && o.fill !== 'none' && !isSolid(o) ? (o.door ? `${f('dw', 'Door', (doorIn(o) || o.door).width * CELL_IN)}${f('dh', 'high', (doorIn(o) || o.door).head)}<button id="evSwing" title="Which way it opens">Opens ${o.door.swing === outside() ? 'out' : 'in'}</button><button id="evNoDoor">Take the door out</button>` : '<button id="evDoor" title="Put a door in the middle of this one, with glass around it">Make it an entrance</button>') : ''}${deep || extra(o) ? '' : '<button id="evMore" title="Glass depth, outlines at other depths, corners, posts and rails">Depth, corners, frame…</button>'}<button id="evDel">${r && !only ? 'Delete the row' : 'Delete'}</button>`;
+      <button id="evSemi" title="Make the rise half the width">Semicircle</button>${r ? `<label class="ck"><input type="checkbox" id="evOnly" ${only ? 'checked' : ''}>Only this one</label>${r.own?.[o.i] ? '<button id="evSame" title="Give up what this one has of its own">Like the others</button>' : ''}<button id="evFreeRow" title="Keep the openings, forget the rule">Let the row go</button>` : ''}${o.sill <= 0.05 && o.fill !== 'none' && !isSolid(o) && !up_ ? (o.door ? `${f('dw', 'Door', (doorIn(o) || o.door).width * CELL_IN)}${f('dh', 'high', (doorIn(o) || o.door).head)}<button id="evSwing" title="Which way it opens">Opens ${o.door.swing === outside() ? 'out' : 'in'}</button><button id="evNoDoor">Take the door out</button>` : '<button id="evDoor" title="Put a door in the middle of this one, with glass around it">Make it an entrance</button>') : ''}${deep || extra(o) ? '' : '<button id="evMore" title="Glass depth, outlines at other depths, corners, posts and rails">Depth, corners, frame…</button>'}<button id="evDel">${r && !only ? 'Delete the row' : 'Delete'}</button>`;
     P.querySelectorAll('[data-f]').forEach((i) => { i.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') i.blur(); if (e.key === 'Escape') { i.value = i.defaultValue; i.blur(); } }; i.onchange = () => { exact(i.dataset.f, i.value); refresh(); }; });
     $('evSemi').onclick = () => { const h = widthIn(o) / 2, H = mostH({ ...o, head: springOf(o) + h, shape: { k: 'arch', rise: h } }), sp = Math.max(o.sill, Math.min(springOf(o), H - h)); if (sp + h > H + 1e-6) return app.toast('The wall is too low for a semicircle this wide'); keep(change(o, { head: r6(sp + h), shape: { k: 'arch', rise: r6(h) } }, 'Made it a semicircle')); refresh(); };
     if (r) { $('evOnly').onchange = (e) => { only = e.target.checked; refresh(); }; $('evFreeRow').onclick = () => { keep({ t: 'delRow', id: r.id, keep: true }); refresh(); };

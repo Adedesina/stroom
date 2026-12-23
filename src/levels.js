@@ -18,7 +18,7 @@
 // any level, the slab follows it to the outside face of the walls, with no gap and no overhang left behind.
 import { OPEN_SITE, rid } from './model.js';
 import { newProject } from './history.js';
-import { union, difference, ringArea, centerline, pathLength, pointAt, closest } from './walls.js';
+import { union, difference, ringArea, centerline, pathLength, pointAt, closest, floorOf } from './walls.js';
 import { RULES } from './rules.js';
 
 export const L1 = 'unit-1';
@@ -154,7 +154,7 @@ export function outsideWallOps(s, A, tall = Infinity) {
       if ((roomAt(q[0] + n[0] * k, q[1] + n[1] * k) >= 0) !== (roomAt(q[0] - n[0] * k, q[1] - n[1] * k) >= 0)) { outside.add(g.id); break; }
     }
   }
-  const ids = outside.size ? [...outside] : Object.keys(s.walls), map = {}, ops = [];
+  const ids = outside.size ? [...outside] : Object.keys(floorOf(s).walls), map = {}, ops = [];
   for (const id of ids) {
     const w = s.walls[id]; if (!w) continue;
     const nid = rid('w'); map[id] = nid;
@@ -173,7 +173,7 @@ export function outsideWallOps(s, A, tall = Infinity) {
 // under a doorway), and holes filled (every hole a ring of walls closes is floor).
 // skip: walls to leave out. Without its guards a floor is what stands under cover: a balcony or a terrace drops out, so
 // nothing is built over it unless the level above reaches that far.
-export const guardsOf = (s) => new Set(Object.values(s.walls).filter((w) => w.kind === 'guard').map((w) => w.id));
+export const guardsOf = (s) => new Set(Object.values(floorOf(s).walls).filter((w) => w.kind === 'guard').map((w) => w.id));
 export function footprint(geo, skip = null) {
   const rings = [];
   for (const g of geo.walls.values()) { if (skip?.has(g.id)) continue; rings.push(...g.rings); for (const o of g.openings || []) if (o.rings) rings.push(...o.rings); }
@@ -227,7 +227,7 @@ export function slabsOf(fps, wells = [], covers = fps) {
 }
 // A wall lower than this has no roof on it: a planter, a parapet, a counter. One that is lower than its storey but taller than this still has.
 export const COVER_MIN = 72;
-export const openAbove = (s) => { const g = guardsOf(s); for (const w of Object.values(s.walls)) if (w.height != null && w.height < COVER_MIN) g.add(w.id); return g; };
+export const openAbove = (s) => { const g = guardsOf(s); for (const w of Object.values(floorOf(s).walls)) if (w.height != null && w.height < COVER_MIN) g.add(w.id); return g; };
 export const slabArea = (rings) => Math.abs(rings.reduce((a, r) => a + ringArea(r), 0));      // holes count against it
 
 export function insideAny([x, y], rings) {

@@ -503,3 +503,5 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 
 .studio .rd.under { visibility: hidden; }
 .studio .mi.nm { cursor: text; } .studio .mi.nm input { width: 100%; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: none; color: inherit; font: inherit; padding: 3px 0; outline: none; } .studio .mi.nm input:focus { border-bottom: 2px solid var(--ink); }
+/* what a size that is being typed is read as (reading.js) */
+.reads { position: fixed; z-index: 95; pointer-events: none; background: #111211; color: #fff; padding: 3px 8px; border-radius: 7px; font: 500 12px "Helvetica Neue", Helvetica, Arial, sans-serif; white-space: nowrap; } .reads[hidden] { display: none; }

@@ -9,7 +9,7 @@
 // are spread out in; the first and the last stay where they are.
 import { isCurved } from './curve.js';
 import { place } from './catalog.js';
-import { centerline, wallT, CELL_IN } from './walls.js';
+import { centerline, wallT, CELL_IN, floorOf } from './walls.js';
 import { bounds, moveOp } from './edit.js';
 import { fmtIn } from './units.js';
 
@@ -19,7 +19,7 @@ const overlap = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0);
 function obstacles(s, A, skip) {
   const out = [];
   for (const p of A.furn) if (p.f.id !== skip && !p.f.hide) out.push({ x: p.fp.x, y: p.fp.y, w: p.fp.w, h: p.fp.h, kind: 'furn' });
-  for (const w of Object.values(s.walls)) {
+  for (const w of Object.values(floorOf(s).walls)) {
     if (isCurved(w)) continue; const t = wallT(w) / 2;
     if (w.x1 === w.x2) out.push({ x: w.x1 - t, y: Math.min(w.y1, w.y2), w: 2 * t, h: Math.abs(w.y2 - w.y1), kind: 'wall' });
     else if (w.y1 === w.y2) out.push({ x: Math.min(w.x1, w.x2), y: w.y1 - t, w: Math.abs(w.x2 - w.x1), h: 2 * t, kind: 'wall' });

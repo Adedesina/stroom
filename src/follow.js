@@ -3,11 +3,12 @@
 // that nothing stays open under a gable. What follows is written into the step itself: a saved drawing plays back without any of this.
 import { solveWalls, closest, wallHs, ringArea, union, difference, CELL_IN } from './walls.js';
 import { footprint } from './levels.js';
+import { enclosure } from './spaces.js';
 import { frameOf, flat, inSpace } from './shapes.js';
 import { outward, sideOf, withSide } from './slope.js';
 import { against as beside, into } from './roofs.js';
 
-const tidy = (x) => Math.round(x * 1e5) / 1e5 + 0, far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), rests = (sh) => sh?.slope?.on?.length > 0;
+const tidy = (x) => Math.round(x * 1e5) / 1e5 + 0, far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), rests = (sh) => sh?.slope?.on?.length > 0 && !sh.slope.stands;      // what stands on another roof goes by that one (dormer.js)
 // an outline without the points that lie in one line with their neighbours
 export const straight = (r) => r.filter((q, i) => { const a = r[(i + r.length - 1) % r.length], b = r[(i + 1) % r.length], l = far(a, b); return l < 1e-6 || Math.abs((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])) / l > 1e-3; });
 // an outline without its jogs of less than an inch, where a thin wall goes on from a thick one: the eave runs straight on, along the outer of the two
@@ -75,8 +76,19 @@ function starts(s, geo, P, z, ids, others = []) {
 }
 // a wall with a face that lies on this line, an inch off at most, for more than its own thickness
 const onLine = (g, [a, b]) => { const l = far(a, b) || 1, d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], at = (p) => [(p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1], Math.abs((p[1] - a[1]) * d[0] - (p[0] - a[0]) * d[1])]; return bodies(g).some((r) => r.some((p, i) => { const x = at(p), y = at(r[(i + 1) % r.length]); return x[1] < JOG && y[1] < JOG && Math.min(l, Math.max(x[0], y[0])) - Math.max(0, Math.min(x[0], y[0])) > Math.min(g.t * 1.2, l / 2); })); };
+// ---------- courts ----------
+// A room that is open to the sky has no roof: a roof over the walls round it has a hole there, along the faces of the walls that look into the court, with eaves of its own. Those walls carry it as the outer ones do.
+// [{ ring (inches), ids }], inside this outline (inches)
+function courtsOf(s, geo, within) {
+  const at = Object.values(s.rooms || {}).filter((r) => r.sky); if (!at.length) return []; const G = { walls: new Map([...geo.walls].filter(([id, g]) => s.walls[id] && !s.walls[id].stands && g.w?.kind !== 'guard')) }, out = []; if (!G.walls.size) return out;
+  for (const r of at) { const [q] = enclosure(G, [[r.x, r.y]]).filter((q) => holds(q, [r.x, r.y])); if (!q) continue; const c = mid(q), ring = straight(q).map((p) => [p[0] * CELL_IN, p[1] * CELL_IN]); if (ring.length > 2 && holds(within, [c[0] * CELL_IN, c[1] * CELL_IN]) && !out.some((o) => same(o.ring, ring))) out.push({ ring, ids: [...G.walls.values()].filter((g) => along(g, [...q, q[0]])).map((g) => g.id) }); }
+  return out;
+}
+const floorGeo = (s) => geoOf(s, Object.keys(s.walls).filter((id) => !s.walls[id].stands)).geo, skies = (s) => Object.values(s.rooms || {}).some((r) => r.sky);
+const holed = (q, L) => (L.length ? { ...q, holes: L.map((c) => c.ring), ids: [...new Set([...q.ids, ...L.flatMap((c) => c.ids)])] } : q);
 // The outlines a roof would be put on, one for each part of each house: [{ ring, ids, z, by }]. by: what is known of its sides before anyone has touched them: where it meets a higher part, and where it starts lower
-export function outlinesOf(s, geo) {
+export function outlinesOf(s, geo) { const L = partedOf(s, geo); return skies(s) ? L.map((q) => holed(q, courtsOf(s, geo, q.ring))) : L; }
+function partedOf(s, geo) {
   return wholeOf(s, geo).flatMap((q) => {
     const make = (ring, ids, higher, all = higher) => { const z = seatOf(s, ids), { P, by } = higher.length ? against(flush(ring, higher), higher) : { P: ring, by: {} }; for (const [k, d] of Object.entries(starts(s, geo, P, z, ids, all))) if (!by[k]) by[k] = { p: [[d]] }; return { ring: P, ids, z, ...(Object.keys(by).length ? { by } : {}) }; };
     const L = partsByHeight(s, geo, q.cells), taken = new Set(), all = []; for (const r of L || []) { const R = [...r, r[0]], ids = [...geo.walls.values()].filter((g) => wall(s.walls[g.id], g) && !taken.has(g.id) && along(g, R, g.t * 1.1)).map((g) => g.id), ring = inches(r); if (!ids.length || ring.length < 3) return [make(q.ring, q.ids, [])]; all.push({ ring, ids, z: seatOf(s, ids) }); ids.forEach((id) => taken.add(id)); }
@@ -145,7 +157,7 @@ export function restarted(s, t, sh, n = sh, a = null, b = null) {
 const bends = (sh) => sh.profile.smooth || sh.profile.pts.some((c) => c.mid);
 // A step, with what it does to the roofs that rest on walls. after(op): the state it leads to. lost: a list that is given the roofs of which a side with a setting of its own is gone
 export function withRoofs(s, op, after, lost = []) {
-  const R = Object.values(s.shapes || {}).filter(rests); if (!R.length) return op; const t = after(op), more = [], T = Object.values(t.shapes || {}).filter(rests), M0 = new Map(), M1 = new Map();
+  const R = Object.values(s.shapes || {}).filter(rests); if (!R.length) return op; const t = after(op), more = [], T = Object.values(t.shapes || {}).filter(rests), M0 = new Map(), M1 = new Map(); let G0, G1;
   for (const sh of R) {
     const n = t.shapes?.[sh.id]; if (!rests(n)) continue; const a = groundOf(s, sh, R, M0); let b = groundOf(t, n, T, M1), P0 = straight(world(sh)), P1 = straight(world(n)); const loose = () => { const { on, ...q } = n.slope; more.push({ t: 'setShape', id: sh.id, set: { slope: q } }); };
     if (!b) { if (!n.slope.on.some((id) => t.walls[id])) { loose(); continue; } const { geo } = geoOf(t, Object.keys(t.walls)), all = (Object.values(n.slope.by || {}).some((v) => v?.meets) ? outlinesOf(t, geo) : wholeOf(t, geo)).map((q) => ({ q, n: q.ids.filter((id) => n.slope.on.includes(id)).length })).sort((x, y) => y.n - x.n)[0]; if (!all?.n) continue; b = { ...all.q, others: null }; }
@@ -155,7 +167,11 @@ export function withRoofs(s, op, after, lost = []) {
       if (b.others) { const m = remet({ ...n, ...set }, b.others); if (m) Object.assign(set, m); } }
     if (moved && a || !fits || Math.abs(dz) > 0.01 || a) { const q = restarted(s, t, sh, { ...n, ...set }, a?.z, b.z); if (q) set.slope = q; }
     if (Math.abs(dz) > 0.01 && Math.abs(o[2] - frameOf(sh).o[2]) < 1e-6) { const F = frameOf(n); set.at = { o: [F.o[0], F.o[1], tidy(F.o[2] + dz)], u: [...F.u], v: [...F.v] }; }
-    if (moved && b.ids.some((id) => !n.slope.on.includes(id)) && !b.others?.length) set.slope = { ...(set.slope || n.slope), on: b.ids }; if (Object.keys(set).length) more.push({ t: 'setShape', id: sh.id, set });
+    // the courts in it: only when they changed, so that a hole that was put in otherwise stays
+    const C0 = a && skies(s) ? courtsOf(s, G0 ||= floorGeo(s), a.ring) : [], C1 = skies(t) ? courtsOf(t, G1 ||= floorGeo(t), b.ring) : [], new_ = C0.length !== C1.length || C1.some((c, i) => !same(c.ring, C0[i].ring, 0.01)), court = C1.flatMap((c) => c.ids);
+    if (moved && b.ids.some((id) => !n.slope.on.includes(id)) && !b.others?.length) set.slope = { ...(set.slope || n.slope), on: [...new Set([...b.ids, ...court])] };
+    if (new_) { const F = frameOf({ ...n, ...set }), q = set.slope || n.slope, was = n.holes || [], fits = (k) => { const m = /^(\d+):/.exec(k); return !m || (was[m[1] - 1] && C1[m[1] - 1] && was[m[1] - 1].pts.length === C1[m[1] - 1].ring.length); }, by = Object.fromEntries(Object.entries(q.by || {}).filter(([k]) => fits(k))), { by: _, ...rest } = q, old = C0.flatMap((c) => c.ids);
+      set.holes = C1.length ? C1.map((c) => ({ pts: c.ring.map(([x, y]) => { const u = x - F.o[0], v = y - F.o[1]; return { p: [tidy(u * F.u[0] + v * F.u[1]), tidy(u * F.v[0] + v * F.v[1])] }; }) })) : null; set.slope = { ...rest, ...(Object.keys(by).length ? { by } : {}), on: [...new Set([...q.on.filter((id) => !old.includes(id) || b.ids.includes(id)), ...court])] }; } if (Object.keys(set).length) more.push({ t: 'setShape', id: sh.id, set });
   }
   return more.length ? { t: 'batch', ops: [...(op.t === 'batch' ? op.ops : [op]), ...more], ...(op.label ? { label: op.label } : {}) } : op;
 }
@@ -181,6 +197,6 @@ export function roofedOver(s) {
     if (covers.has(sh)) return covers.get(sh);
     const F = frameOf(sh), P = flat(sh.profile).map((p) => { const q = inSpace(F, p[0], p[1]); return [q[0] / CELL_IN, q[1] / CELL_IN]; }), w = (sh.slope.on?.length ? 0.1 : Math.max(0.1, Math.min(12, sh.slope.over ?? 0))) / CELL_IN, out = [P];
     P.forEach((a, i) => { const b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-6) return; const u = [((b[0] - a[0]) / L) * w, ((b[1] - a[1]) / L) * w], c = [a[0] - u[0], a[1] - u[1]], d = [b[0] + u[0], b[1] + u[1]]; out.push([[c[0] + u[1], c[1] - u[0]], [d[0] + u[1], d[1] - u[0]], [d[0] - u[1], d[1] + u[0]], [c[0] - u[1], c[1] + u[0]]]); });
-    const r = union(out.map((q) => (ringArea(q) < 0 ? [...q].reverse() : q))); covers.set(sh, r); return r;
+    let r = union(out.map((q) => (ringArea(q) < 0 ? [...q].reverse() : q))); const no = (sh.holes || []).map((h) => flat(h).map((p) => { const q = inSpace(F, p[0], p[1]); return [q[0] / CELL_IN, q[1] / CELL_IN]; })); if (no.length) r = difference(r, no.map((q) => (ringArea(q) < 0 ? [...q].reverse() : q))); covers.set(sh, r); return r;
   }));
 }

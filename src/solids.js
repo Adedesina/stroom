@@ -22,7 +22,7 @@ import { arcOf } from './profile.js';
 import { splineOf } from './curve.js';
 import { loft, matched, curved, triangulate, areaOf, closed } from './loft.js';
 import { minus, joined, shadow, READY } from './csg.js';
-import { sloped, eaved, returns, sideSay, trued } from './slope.js';
+import { laid, sideSay, trued, rounded, curves, sideOf, sideKey } from './slope.js';
 import { roofsOf, joins } from './roofs.js';
 
 let TOL = 0.04, STEP = (7.5 * Math.PI) / 180, FIT = 0.05, WAVE = 48, COARSE = false;      // how fine; coarsely() makes them loose for as long as it runs
@@ -116,7 +116,7 @@ function builder() {
   const cap = (T, idx, s, up) => { for (const [a, b, c] of T) if (up) tri(idx[a], idx[b], idx[c], s); else tri(idx[a], idx[c], idx[b], s); };
   // checked: every number a number, closed, facing outwards. Measured from one of its own points, so that far from the origin nothing is lost
   const done = () => { if (v.some((p) => !vec(p, 3))) no('it is too large, or a number in it is not a number'); const m = { v, t, faces }; if (!closed(m)) no('its surface could not be closed'); const V = bulk(m), size = boxOf(m), big = Math.max(...size.hi.map((x, i) => x - size.lo[i])); if (Math.abs(V) < Math.max(1e-6, big ** 3 * 1e-12)) no('it holds no volume'); if (V < 0) turned(m); return m; };
-  return { v, t, put, surf, skin, cap, done };
+  return { v, t, faces, put, surf, skin, cap, done };
 }
 const turned = (m) => { m.t = m.t.map((q) => { const r = [q[0], q[2], q[1]]; r.s = q.s; return r; }); return m; };
 function bulk(m) { const o = m.v[0] || [0, 0, 0]; let s = 0; for (const [i, j, k] of m.t) { const a = m.v[i], b = m.v[j], c = m.v[k], ax = a[0] - o[0], ay = a[1] - o[1], az = a[2] - o[2], bx = b[0] - o[0], by = b[1] - o[1], bz = b[2] - o[2], cx = c[0] - o[0], cy = c[1] - o[1], cz = c[2] - o[2]; s += ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx); } return s / 6; }
@@ -136,13 +136,19 @@ const grown = (k) => { if (!num(k) || k < 0) no('a size cannot be less than noth
 // Every edge leans in at a pitch until the sides meet (slope.js does that, on the outline as flat points). over: eaves past the outline, going on down, so that each slope passes over
 // the drawn outline at the plane it was drawn on. by: { [edge of the outline]: how that side goes up, if not like the rest: sideOf in slope.js }
 function slope(sh, wave) {
-  const { pitch, by, thick = 0, over = 0, rake } = sh.slope, P = planeOf(sh.at), fit = (x) => num(x) && x > 0 && x <= 1200; if (!fit(pitch)) no('the slope needs a pitch: how far it rises in 12'); if ([thick, over, rake ?? 0].some((x) => !num(x) || x < 0)) no('the eaves and the thickness cannot be less than nothing');
+  const { pitch, by, thick = 0, over = 0, rake } = sh.slope, P = planeOf(sh.at), fit = (x) => num(x) && Math.abs(x) <= 1200; if (!fit(pitch)) no('the slope needs a pitch: how far it rises in 12'); if ([thick, over, rake ?? 0].some((x) => !num(x) || x < 0)) no('the eaves and the thickness cannot be less than nothing');
   if (sh.taper != null && sh.taper !== 1 || sh.twist) no('a slope cannot also taper or twist'); for (const x of Object.values(by || {})) { const say = sideSay(x); if (say) no(say); }
-  const Q = ready(sh.profile, sh.holes, wave).loops, T = ![sh.profile, ...(sh.holes || [])].some((q) => q.smooth || q.pts.some((c) => c.mid)) && !wave ? trued(Q.map((l) => l.p)) : null, R = { loops: returns(sh.slope, T ? Q.map((l, i) => ({ ...l, p: T[i] })) : Q) }, E = eaved(sh.slope, R.loops); if (E.say) no(E.say); const m = sloped(E.L[0], { holes: E.L.slice(1), pitch: E.up, thick, walls: R.loops.map((l) => l.p) }); if (m.say) no(m.say);
+  // the outline put right where it was stored a hair off: its curves back on their circles, its straight sides in line. The first of these that closes is the roof
+  const Q = ready(sh.profile, sh.holes, wave).loops, drawn = [sh.profile, ...(sh.holes || [])].some((q) => q.smooth || q.pts.some((c) => c.mid)) || wave, P0 = Q.map((l) => l.p), B = P0.map(rounded), bent = B.some((p, i) => p !== P0[i]);
+  let m = null; for (const f of bent ? [() => B, () => trued(B), () => trued(P0), () => null] : [() => (drawn ? null : trued(P0))]) { const T = f(), x = laid(sh.slope, T ? Q.map((l, i) => ({ ...l, p: T[i] })) : Q, thick); if (!m || !x.say) m = x; if (!x.say) break; } if (m.say) no(m.say);
+  // The sides over one curved wall are one curved surface, above, below and round its rim (loft.js, oneSurface). A curve drawn as one says so itself; one that comes from a wall is told by its many small turns
+  const alike = (k, r) => (i, j) => { const f = (x) => JSON.stringify({ ...sideOf(sh.slope, sideKey(k, r.edge[x])) }); return m.plane || r.edge[i] === r.edge[j] || f(i) === f(j); }, ways = m.R.map((r) => r.p.map((a, i) => { const b = r.p[(i + 1) % r.p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return l > 1e-9 ? [(b[0] - a[0]) / l, (b[1] - a[1]) / l] : a.d || [0, 0]; }));
+  const bends = m.R.map((r, k) => { const C = curves(r.p, alike(k, r)); return r.p.map((_, i) => (r.tag && r.tag.indexOf(r.tag[i]) !== r.tag.lastIndexOf(r.tag[i]) ? { of: `${k}~${r.tag[i]}`, d: ways[k][i] } : C[i] == null ? null : { of: `${k}:${C[i]}`, d: ways[k][i] })); });
+  const rimAt = (t) => { const [a, b] = [m.v[t[0]], m.v[t.find((i) => Math.hypot(m.v[i][0] - m.v[t[0]][0], m.v[i][1] - m.v[t[0]][1]) > 1e-6) ?? t[1]]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!(l > 1e-6)) return null; const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2; let best = null; m.L.forEach((L, k) => { if (bends[k].some((q) => q)) L.forEach((p, i) => { const q = L[(i + 1) % L.length], d = ways[k][i], s = (x - p[0]) * d[0] + (y - p[1]) * d[1], e = Math.abs((x - p[0]) * d[1] - (y - p[1]) * d[0]); if (bends[k][i] && e < 0.02 && s > -0.01 && s < Math.hypot(q[0] - p[0], q[1] - p[1]) + 0.01 && Math.abs(((b[0] - a[0]) * d[1] - (b[1] - a[1]) * d[0]) / l) < 1e-3 && (!best || e < best.e)) best = { e, b: bends[k][i] }; }); }); return best?.b || null; };
   // slope.js counts its sides through all the loops. Here a side is known by its loop, its edge and which of its pitches it is
-  const at = E.L.flatMap((l, k) => l.map((_, i) => [k, i])), b = builder(), idx = m.v.map(([x, y, z]) => b.put(inPlane(P, x, y, z + E.z)));
-  for (const t of m.t) { const q = t.map((i) => idx[i]); if (t.s >= 10 && t.s < 2e5) { const under = t.s >= 1e5, { e, step } = m.sides[(under ? t.s - 1e5 : t.s) - 10], [k, i] = at[e]; q.s = b.surf('side', k, R.loops[k].edge[i], under ? 1 : 0, R.loops[k].tag[i], E.step(k, i, step)); } else q.s = t.s ? b.surf('side', 0, null, 2, t.s) : b.surf('near'); b.t.push(q); }
-  const M = b.done(); if (E.short) M.short = true; return M;      // short: its eaves had no room somewhere
+  const at = m.L.flatMap((l, k) => l.map((_, i) => [k, i])), b = builder(), idx = m.v.map(([x, y, z]) => b.put(inPlane(P, x, y, z + m.z)));
+  for (const t of m.t) { const q = t.map((i) => idx[i]); if (t.s >= 10 && t.s < 2e5) { const under = t.s >= 1e5, { e, step } = m.sides[(under ? t.s - 1e5 : t.s) - 10], [k, i] = at[e]; q.s = b.surf('side', k, m.R[k].edge[i], under ? 1 : 0, m.R[k].tag[i], m.step(k, i, step)); if (bends[k][i]) b.faces[q.s].bend ||= bends[k][i]; } else { q.s = t.s ? b.surf('side', 0, null, 2, t.s) : b.surf('near'); if (t.s && b.faces[q.s].bend === undefined) { const g = rimAt(t); if (g) b.faces[q.s].bend = g; } } b.t.push(q); }
+  const M = b.done(); if (m.short) M.short = true; if (m.rise) M.rise = m.rise; if (m.plane) M.plane = true; return M;      // short: its eaves had no room somewhere
 }
 function extrude(sh, wave) {
   if (sh.slope) return slope(sh, wave);
@@ -329,7 +335,7 @@ function placing(S, c, make) {
 }
 // Several solids as one mesh, their surfaces numbered apart. L: [{ mesh, tell }]; tell is added to what is known of every surface
 function gather(L) {
-  const v = [], t = [], faces = {}; let n = 0; for (const { mesh: m, tell } of L) { const at = v.length, to = new Map(); for (const p of m.v) v.push(p); for (const T of m.t) { if (!to.has(T.s)) { to.set(T.s, n); faces[n++] = { ...m.faces?.[T.s], ...tell }; } const q = [T[0] + at, T[1] + at, T[2] + at]; q.s = to.get(T.s); t.push(q); } } return { v, t, faces };
+  const v = [], t = [], faces = {}; let n = 0; for (const { mesh: m, tell } of L) { const at = v.length, to = new Map(); for (const p of m.v) v.push(p); for (const T of m.t) { if (!to.has(T.s)) { to.set(T.s, n); faces[n++] = { ...m.faces?.[T.s], ...tell }; } const q = [T[0] + at, T[1] + at, T[2] + at]; q.s = to.get(T.s); t.push(q); } } return Object.assign({ v, t, faces }, L.length === 1 ? Object.fromEntries(['short', 'rise', 'plane'].flatMap((k) => (L[0].mesh[k] ? [[k, L[0].mesh[k]]] : []))) : {});
 }
 // after a cut or a join, every surface still says what it was
 const traced = (m, from) => { if (m.say || !m.from) return m; const faces = {}; for (const T of m.t) if (!(T.s in faces)) { const q = m.from[T.s]; faces[T.s] = (q && from[q[0]].faces?.[q[1]]) || {}; } return { v: m.v, t: m.t, faces }; };

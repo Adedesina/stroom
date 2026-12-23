@@ -4,7 +4,7 @@ import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
@@ -14,6 +14,8 @@ import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
 import { shapeFoot } from './shapes.js';
+import { standIns } from './standin.js';
+import { overhead } from './dormer.js';
 
 // ---------- doors ----------
 export function entryDoor(s) {
@@ -141,6 +143,7 @@ function raysFor(solids, roomOf, size) {
 // ---------- main ----------
 const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o.base ? { ...o, mates: list } : o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
 export function analyze(s, opts = {}) {
+  const drawing = s; let solved = null; s = floorOf(s);      // the walls that stand on a roof bound no room and stand on no floor: they are worked out by themselves (dormer.js, upOf)
   const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
   const vE = new Uint8Array((W + 1) * H), hE = new Uint8Array((H + 1) * W);
   for (let j = 0; j < H; j++) { vE[j] = 1; vE[W * H + j] = 1; }
@@ -813,6 +816,11 @@ export function analyze(s, opts = {}) {
   }
   // a shape that cannot be made, or that nothing is left of (carve.js)
   for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
+  // a plain shape where a real part belongs (standin.js): one remark for each kind of part
+  for (const w of standIns(s)) { const p = shapeFoot(s.shapes[w.ids[0]]).rings[0] || [], mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `standin:${w.kind}`, level: 'soft', rule: 'standIn', n: w.ids.length, msg: w.msg, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.ids[0], shapes: w.ids }); }
+  const geoNow = () => solved || (solved = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]));
+  // a roof that comes down over a window: the opening is cut there as it is built, and nobody would know. One rule for every wall under every roof, on the floor or on a slope
+  { const cut = Object.values(drawing.shapes || {}).some((sh) => sh.slope) && Object.values(drawing.wins).map((o) => ({ o, by: overhead(drawing, o, { get geo() { return geoNow(); } }) })).filter((q) => q.by != null && q.by < -0.5 && drawing.walls[q.o.wall]); if (cut?.length) { const w = cut.sort((a, b) => a.by - b.by)[0], P = frame(drawing.walls[w.o.wall]).at(w.o.s + w.o.width / 2).p, by = Math.round(-w.by); add({ key: `roofCut:${w.o.id}`, level: 'soft', rule: 'roofCut', n: cut.length, msg: cut.length > 1 ? `The roof cuts off the top of ${cut.length} windows, up to ${by} in` : `The roof cuts ${by} in off the top of a window`, at: { x: P[0], y: P[1] }, win: w.o.id }); } }
   labelRooms(rooms, roomOf, occ, F);
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
@@ -824,7 +832,7 @@ export function analyze(s, opts = {}) {
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
-    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors])); }, solids,   // solved wall geometry, only when something draws it
+    get geo() { return this._geo || (this._geo = geoNow()); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
     navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
     sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment

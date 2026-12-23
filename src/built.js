@@ -8,7 +8,7 @@
 //   project  what is seen from one side, lines behind anything taken out; with a plane, what it cuts and what is seen beyond it
 // Works only with the library of csg.js. Without it READY is false and the drawings fall back on the separate pieces of prisms.js, as before.
 import { minus, joined, READY } from './csg.js';
-import { closed, volume, clipMesh, plate, areaOf, normals, named } from './loft.js';
+import { closed, volume, clipMesh, plate, areaOf, normals, named, oneSurface } from './loft.js';
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
 import { frame, LEAF_MAX } from './openings.js';
 import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
@@ -124,7 +124,7 @@ export function edgesOf(m) {
   if (seen.has(m)) return seen.get(m); const N = normals(m), at = new Map(), out = [], flat = [];
   m.t.forEach((T, f) => { for (let i = 0; i < 3; i++) { const a = T[i], b = T[(i + 1) % 3], k = a < b ? a * 1e7 + b : b * 1e7 + a, e = at.get(k); if (e) e.f.push(f); else at.set(k, { a, b, f: [f] }); } });
   const deg = (n, k) => Math.atan2(Math.hypot(n[1] * k[2] - n[2] * k[1], n[2] * k[0] - n[0] * k[2], n[0] * k[1] - n[1] * k[0]), n[0] * k[0] + n[1] * k[1] + n[2] * k[2]) / RAD;
-  for (const e of at.values()) for (let i = 1; i < e.f.length; i += 2) { const [f, g] = [e.f[i - 1], e.f[i]]; if (!N[f] || !N[g]) continue; const turn = deg(N[f], N[g]); if (turn < 0.02 && m.t[f].s === m.t[g].s) continue; const len = Math.hypot(...[0, 1, 2].map((k) => m.v[e.a][k] - m.v[e.b][k])); if (len < 1e-4) continue; (turn < 0.02 ? flat : out).push({ a: e.a, b: e.b, f: [f, g], turn, cls: m.t[f].s === m.t[g].s ? 'curve' : turn < SHARP ? 'tangent' : 'sharp' }); }
+  for (const e of at.values()) for (let i = 1; i < e.f.length; i += 2) { const [f, g] = [e.f[i - 1], e.f[i]]; if (!N[f] || !N[g]) continue; const turn = deg(N[f], N[g]); const same = oneSurface(m, m.t[f].s, m.t[g].s); if (turn < 0.02 && same) continue; const len = Math.hypot(...[0, 1, 2].map((k) => m.v[e.a][k] - m.v[e.b][k])); if (len < 1e-4) continue; (turn < 0.02 ? flat : out).push({ a: e.a, b: e.b, f: [f, g], turn, cls: same ? 'curve' : turn < SHARP ? 'tangent' : 'sharp' }); }
   whole(m, out, flat); const r = { N, list: out }; seen.set(m, r); return r;
 }
 // An edge that flattens out on its way (a square that becomes a circle) turns less and less, not at all, and more again: between two pieces of it that are drawn, it is drawn too. flat: those that do not turn at all
@@ -144,11 +144,11 @@ export const hardEdges = (m) => edgesOf(m).list.filter((e) => e.cls === 'sharp')
 export function project(parts, view, { cut = true, hide = true, faces = true } = {}) {
   const { o, r, u, d } = view, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], to = (p) => { const q = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [dot(q, r), dot(q, u), dot(q, d)]; }, out = { cut: [], lines: [], faces: [], glass: [] }, G = new Map(), T = [], E = [];
   for (const { mesh, mat, id } of parts) {
-    let m = { v: mesh.v.map(to), t: mesh.t }; const w = m.v.reduce((a, p) => [Math.min(a[0], p[2]), Math.max(a[1], p[2])], [Infinity, -Infinity]); if (cut && w[1] < 1e-6) continue;
+    let m = { v: mesh.v.map(to), t: mesh.t, faces: mesh.faces }; const w = m.v.reduce((a, p) => [Math.min(a[0], p[2]), Math.max(a[1], p[2])], [Infinity, -Infinity]); if (cut && w[1] < 1e-6) continue;
     if (cut && w[0] < -1e-6) { const c = clipMesh(m, 2, 0, 1, true, -1); if (!c.mesh) { const j = clipMesh({ v: m.v.map((p) => [p[0], p[1], p[2] - 1.7e-4]), t: m.t }, 2, 0, 1, true, -1); if (!j.mesh) { (out.say ||= []).push(`${id || mat}: could not be cut`); continue; } m = j.mesh; out.cut.push({ mat, id, rings: j.loops.map((l) => l.map(([x, y]) => [x, y])) }); } else { m = c.mesh; if (c.loops.length) out.cut.push({ mat, id, rings: c.loops.map((l) => l.map(([x, y]) => [x, y])) }); } }
-    if (!m.t.length) continue; if (Math.sign(volume(m)) !== Math.sign(volume(mesh)) && volume(mesh)) m = { v: m.v, t: m.t };
+    if (!m.t.length) continue; m = { v: m.v, t: m.t, faces: mesh.faces }; if (Math.sign(volume(m)) !== Math.sign(volume(mesh)) && volume(mesh)) m = { v: m.v, t: m.t, faces: mesh.faces };
     const { N, list } = edgesOf(m), way = volume(m) < 0 ? -1 : 1, front = N.map((n) => n && n[2] * way < -1e-7);
-    m.t.forEach((t, i) => { if (!front[i] || t.s === -1) return; const p = t.map((k) => m.v[k]); if (mat !== 'glass') T.push(p); else if (faces) { const n = N[i], c = n[0] * p[0][0] + n[1] * p[0][1] + n[2] * p[0][2], key = [...n.map((x) => x.toFixed(4)), c.toFixed(2)].join(); if (!G.has(key)) G.set(key, { n, c, tris: [] }); G.get(key).tris.push(p.map((q) => [q[0], q[1]])); } if (faces) out.faces.push({ p: p.map((q) => [q[0], q[1]]), w: Math.max(...p.map((q) => q[2])), n: N[i][2] * way, up: 0, mat }); });
+    m.t.forEach((t, i) => { if (!front[i] || t.s === -1) return; const p = t.map((k) => m.v[k]); if (mat !== 'glass') T.push(p); else if (faces) { const n = N[i], c = n[0] * p[0][0] + n[1] * p[0][1] + n[2] * p[0][2], key = [...n.map((x) => x.toFixed(4)), c.toFixed(2)].join(); if (!G.has(key)) G.set(key, { n, c, tris: [] }); G.get(key).tris.push(p.map((q) => [q[0], q[1]])); } if (faces) out.faces.push({ p: p.map((q) => [q[0], q[1]]), w: Math.max(...p.map((q) => q[2])), z: p.map((q) => q[2]), n: N[i][2] * way, up: 0, mat }); });
     // the face the plane made hides what is behind it as well
     if (mat !== 'glass') m.t.forEach((t, i) => { if (t.s === -1) T.push(t.map((k) => m.v[k])); });
     for (const e of list) {

@@ -4,6 +4,7 @@
 // It edits nothing itself. Everything it does goes through the planner (api, made at the end of app.js), so undo, versions, saving and the checks
 // are the same whoever asks. The planner tells it when to look again: places() before a drawing, painted() after it, sync() when something changed,
 // held() when something was picked, forked() when there are suggestions, opened() when an elevation opens or closes.
+import { reading } from './reading.js';
 import { SunDay, Readings } from './sunday.js';
 import { Names } from './names.js';
 import { setFine } from '../render.js';
@@ -46,7 +47,7 @@ export const nice = (t) => String(t || '').split(',')[0].toLowerCase().replace(/
 export class Studio {
   constructor(api) {
     this.api = api; this.dark = read('dark', false); this.look = LOOKS.some(([k]) => k === read('look', 'clear')) ? read('look', 'clear') : 'clear'; wear(this.look); const sig = { signal: (this.ac = new AbortController()).signal };
-    this.stage = h('div', { id: 'studio', class: `stage shell studio tactile${this.dark ? ' dark' : ''}` }); this.note = h('div', { id: 'say', class: 'say', role: 'status' }); document.body.append(this.stage, this.note); document.body.classList.toggle('night', this.dark);
+    this.stage = h('div', { id: 'studio', class: `stage shell studio tactile${this.dark ? ' dark' : ''}` }); this.note = h('div', { id: 'say', class: 'say', role: 'status' }); document.body.append(this.stage, this.note); reading(document.body); document.body.classList.toggle('night', this.dark);
     setFine(true); api.ui.names = new Names(); api.ui.lens.sight = false; this.plan = api.cv; this.plan.getContext('2d').strokeText = () => {};      // the room names have no outline
     this.seen = document.createElement('canvas'); this.was = document.createElement('canvas');      // the last frame of the 3D view, which cannot be read back once it is shown
     this.glass = new Optic(this.stage, () => this.source(), { params: { ...current, mode: this.dark ? 'light' : 'dark' }, impl: lookOf(this.look).mist ? 'css' : 'optic' }); this.stage.prepend(this.glass.cv); this.glass.onadapt = () => { this.gaps?.fresh(); this.rested(); };

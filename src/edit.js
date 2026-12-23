@@ -5,10 +5,11 @@
 import { rid } from './model.js';
 import { place } from './catalog.js';
 import { isSpline, isCurved, isLoop, knotsOf, splineFrame, pieceOf, offsetCurve, mapCurve } from './curve.js';
-import { centerline, dist, wallT, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS } from './walls.js';
+import { centerline, peers, dist, wallT, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS, floorOf } from './walls.js';
 import { frame, placeOn } from './openings.js';
 import { moveShape, shapeFoot, wordOf, hangsOn } from './shapes.js';
 import { against } from './roofs.js';
+import { loneDormer, beside, mainAt, frontOf } from './dormer.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
@@ -45,7 +46,7 @@ function refuseLocked(s, ids) { const L = ids.filter((id) => locked(s, id)); ret
 // room tags that go along: those whose nearest wall, looking left, right, up and down, is moving on every side
 function tagsWithin(s, ids) {
   if (ids.length < 2) return [];
-  const set = new Set(ids), paths = Object.values(s.walls).map((w) => [w.id, centerline(w)]);
+  const set = new Set(ids), paths = Object.values(floorOf(s).walls).map((w) => [w.id, centerline(w)]);
   return Object.values(s.rooms || {}).filter((t) => [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => {
     let best = Infinity, hit = null;
     for (const [id, P] of paths) for (let i = 1; i < P.length; i++) {
@@ -72,7 +73,10 @@ export function xformOp(s, ids, m, label) {
   return { op: ops.length === 1 && ops[0].t === 'xform' ? { ...ops[0], label } : { t: 'batch', ops, label } };
 }
 export const moveOp = (s, ids, dx, dy) => xformOp(s, ids, [1, 0, 0, 1, tidy(dx), tidy(dy)], 'Moved ' + what(s, ids));
+// A wall on a roof has no direction and no place of its own: a dormer faces the way its slope does, and a parapet follows the edge. Turned by itself it would only be put back
+const bound = (s, ids) => (loneDormer(s, ids) ? 'A dormer faces the way its slope does. It turns with the roof it stands on.' : ids.length && ids.every((id) => s.walls[id]?.para != null) ? 'A parapet follows the edge of its roof. It turns with the roof it stands on.' : null);
 export function rotateOp(s, ids, deg, about = null) {
+  const no = bound(s, ids); if (no) return { error: no };
   const b = about || bounds(s, ids); if (!b) return { error: 'Nothing to turn' };
   const cx = about ? about[0] : Math.round(b.cx * 2) / 2, cy = about ? about[1] : Math.round(b.cy * 2) / 2, a = (deg * Math.PI) / 180, c = tidy(Math.cos(a)), sn = tidy(Math.sin(a));
   return xformOp(s, ids, [c, sn, -sn, c, tidy(cx - c * cx + sn * cy), tidy(cy - sn * cx - c * cy)], `Turned ${what(s, ids)} ${deg}°`);
@@ -85,6 +89,7 @@ export function mirrorOp(s, ids, axis = 'x') {
   const only = !P.walls.length && !P.furn.length && !P.stairs.length && !P.shapes.length;
   if (only && P.doors.length) return { op: { t: 'batch', ops: P.doors.map((id) => ({ t: 'setDoor', id, set: { hinge: 1 - s.doors[id].hinge } })), label: 'Mirrored a door' } };
   if (only) return { error: 'A window is the same either way round' };
+  const up = loneDormer(s, ids), q = up && frontOf(up); if (q) { const [a, c] = q.o, [x, y] = q.M.map((v) => v / CELL_IN), r = [2 * a * a - 1, 2 * a * c, 2 * a * c, 2 * c * c - 1]; return xformOp(s, ids, [...r, tidy(x - r[0] * x - r[2] * y), tidy(y - r[1] * x - r[3] * y)], 'Mirrored a dormer'); }      // left for right, as one stands before it
   const cx = Math.round(b.cx * 2) / 2, cy = Math.round(b.cy * 2) / 2;
   const m = axis === 'x' ? [-1, 0, 0, 1, 2 * cx, 0] : [1, 0, 0, -1, 0, 2 * cy];
   return xformOp(s, ids, m, `Mirrored ${what(s, ids)} ${axis === 'x' ? 'left to right' : 'top to bottom'}`);
@@ -93,9 +98,15 @@ export function mirrorOp(s, ids, axis = 'x') {
 // ---------- duplicate ----------
 // Copies walls (with the doors and windows on them), furniture, and openings selected alone (placed in the next free
 // spot along their own wall). Returns the op and the new ids, so the copies become the selection.
+// Where a copy goes. Four cells away is enough to see and to take hold of. But two houses in one place are one roof cut to pieces by the other: with a roof in it the copy goes clear of the first, eaves and all
+export function clearOf(s, ids, dx = 4, dy = 4) {
+  const R = ids.map((id) => s.shapes?.[id]).filter((sh) => sh?.slope && !sh.slope.stands); if (!R.length) return { dx, dy }; let x0 = Infinity, x1 = -Infinity; const at = (x) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }; for (const sh of R) for (const r of shapeFoot(sh).rings) for (const p of r) at(p[0]); for (const id of ids) if (s.walls[id]) for (const p of centerline(s.walls[id])) at(p[0]); return { dx: Math.ceil(x1 - x0) + dx, dy: 0, say: 'The copy stands beside it, clear of its roof' };
+}
 export function duplicateOp(s, ids, dx = 4, dy = 4) {
+  let say = ''; const up = arguments.length < 3 && loneDormer(s, ids); if (up) { const q = beside(s, up); if (q.say) return { error: q.say }; ({ dx, dy } = q); }      // a dormer: beside it on the same slope
+  else if (arguments.length < 3) ({ dx, dy, say } = clearOf(s, ids, dx, dy));
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), ops = [], map = {}, out = [];
-  for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
+  for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; if (!come.includes(id)) out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
   for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (map[o.wall]) {
     const door = !!s.doors[o.id], nid = rid(door ? 'd' : 'n');
     ops.push(door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) });
@@ -111,9 +122,9 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, ...winLook(o) });
   }
   for (const id of P.furn) { const f = s.furn[id], nid = rid('f'); out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
-  ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come));
+  ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come)); for (const o of ops) if (o.t === 'addWall' && map[o.stands]) o.stands = map[o.stands];
   if (!ops.length) return { error: 'Nothing to duplicate' };
-  return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out };
+  return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out, say };
 }
 // Copies of shapes, moved by dx, dy cells. What a shape is joined to, and what a cut reaches, is the copy where that was copied too. Otherwise it
 // stays the original, if that is here (s); pasted where it is not, the shape stands by itself and the cut takes what it touches.
@@ -124,6 +135,7 @@ function shapeCopies(shapes, dx, dy, map, out, s, come = []) {
     const { id, lock, hide, ...rest } = structuredClone(moveShape(sh, [1, 0, 0, 1, dx, dy])), to = (x) => map[x] || (!s || kindOf(s, x) || x === 'slab' || x === 'roof' ? x : null);
     if (rest.join) { rest.join = to(rest.join); if (!rest.join) delete rest.join; }
     if (rest.only?.length) { rest.only = rest.only.map(to).filter(Boolean); if (!rest.only.length) delete rest.only; }
+    if (rest.slope?.stands) { rest.slope.stands = { ...rest.slope.stands, on: map[rest.slope.stands.on] || rest.slope.stands.on }; rest.slope.on = rest.slope.on.map((x) => map[x] || x); return { t: 'addShape', id: map[id], shape: rest }; }      // a dormer: on the copy of its roof, or on the same one, further along (dormer.js finds the slope that is there)
     // a roof goes with the copies of its walls. Copied without them it stands by itself, or two roofs would follow the same walls
     if (rest.slope?.on) { const on = rest.slope.on.filter((x) => !s || kindOf(s, x) || map[x]); if (on.length && on.every((x) => map[x])) rest.slope.on = on.map((x) => map[x]); else delete rest.slope.on; }
     // and a side that ran into another roof ends by itself where that one was not copied
@@ -143,10 +155,12 @@ export function copyOf(s, ids) {
 // s: the floor it is pasted on
 export function pasteOp(clip, at, s = null) {
   const dx = Math.round(at[0] - clip.cx), dy = Math.round(at[1] - clip.cy), ops = [], map = {}, out = [];
-  for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
+  for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; if (!clip.come?.includes(w.id)) out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
   for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
   for (const f of clip.furn) { const nid = rid('f'); out.push(nid); const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
   ops.push(...shapeCopies(clip.shapes || [], dx, dy, map, out, s, clip.come));
+  // a dormer without its roof: on the roof that is where it is put
+  for (const o of ops) if (o.t === 'addWall' && map[o.stands]) o.stands = map[o.stands]; for (const o of ops) { const on = o.t === 'addShape' && o.shape.slope?.stands?.on; if (!on || Object.values(map).includes(on)) continue; const q = frontOf(o.shape), id = q && mainAt(s, q.M); if (!id) return { error: 'A dormer stands on the slope of a roof. Point at one, then paste' }; o.shape.slope.stands.on = id; for (const w of ops) if (w.t === 'addWall' && o.shape.slope.on.includes(w.id)) w.stands = id; }
   return { op: { t: 'batch', ops, label: 'Pasted' }, ids: out };
 }
 
@@ -166,7 +180,7 @@ export function splitOp(s, id, at = null) {
 // circle with circle, each kept only where it lies on the other wall's path.
 export function extendOp(s, id, mode = 'extend') {
   const w = s.walls[id]; if (!w) return { error: 'Pick a wall' };
-  const others = Object.values(s.walls).filter((o) => o.id !== id);
+  const others = peers(s, w).filter((o) => o.id !== id);
   const free = (p) => !others.some((o) => dist([o.x1, o.y1], p) < JOIN_EPS || dist([o.x2, o.y2], p) < JOIN_EPS || centerlineNear(o, p));
   if (isSpline(w)) return extendCurve(s, w, others, free, mode);
   const hitsPts = [];
@@ -317,7 +331,7 @@ export function alignToWallOp(s, A, id) {
   const f = s.furn[id]; if (!f) return { error: 'Pick a piece of furniture' };
   const P = place(f), c = [P.cx, P.cy];
   let best = null;
-  for (const w of Object.values(s.walls)) {
+  for (const w of Object.values(floorOf(s).walls)) {
     if (isCurved(w)) continue;
     const a = [w.x1, w.y1], ab = sub([w.x2, w.y2], a), L2 = dot(ab, ab); if (L2 < 1e-9) continue;
     const t = Math.max(0, Math.min(1, dot(sub(c, a), ab) / L2)), q = [a[0] + ab[0] * t, a[1] + ab[1] * t], d = dist(c, q);

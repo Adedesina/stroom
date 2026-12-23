@@ -167,10 +167,22 @@ export function shellWalls(shell) {
 export const boxOf = (P) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of P) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [a, b, c, d]; };
 const inBox = (p, b, k) => p[0] >= b[0] - k && p[0] <= b[2] + k && p[1] >= b[1] - k && p[1] <= b[3] + k;
 
+// ---------- walls that stand on a roof ----------
+// The front and the cheeks of a dormer (dormer.js) are walls like any other, but they stand on a roof and not on the floor: wall.stands = the id of that roof. They bound no room of this
+// level, and a wall of the floor that happens to be under them has nothing to do with them.
+// floorOf: the same state with only what stands on the floor. The very same object where there is nothing else, so nothing is worked out twice
+const floors = new WeakMap();
+export function floorOf(s) {
+  const W = Object.values(s.walls); if (!W.some((w) => w.stands)) return s; const n = [s.walls, s.wins, s.doors].map((o) => Object.keys(o || {}).join()).join('|'); let r = floors.get(s); if (r && r.n === n && r.W === s.walls) return r.q;
+  const on = (L) => Object.fromEntries(Object.entries(L || {}).filter(([, o]) => !s.walls[o.wall]?.stands)); r = { n, W: s.walls, q: { ...s, walls: Object.fromEntries(W.filter((w) => !w.stands).map((w) => [w.id, w])), doors: on(s.doors), wins: on(s.wins) } }; floors.set(s, r); return r.q;
+}
+// the walls this one can touch: those that stand on the same roof, or those on the floor
+export const peers = (s, w) => Object.values(s.walls).filter((o) => (o.stands || null) === (w?.stands || null));
+
 // ---------- solve ----------
 // Returns { walls: Map(id -> { w, P, t, h, rings, raw, ends: [junction|null, junction|null], openings }), joins: [...], plan: rings }
 export function solveWalls(s, doorGeoms = []) {
-  const items = [...shellWalls(s.shell), ...Object.values(s.walls)].map((w, order) => {
+  const items = [...shellWalls(s.shell), ...Object.values(s.up ? s.walls : floorOf(s).walls)].map((w, order) => {
     const P = centerline(w);
     return { w, id: w.id, P, t: wallT(w), h: wallH(w), shell: !!w.shell, order, ext: [0, 0], cuts: [], ends: [null, null], cutBy: new Set() };
   }).filter((it) => pathLength(it.P) > GEO_EPS);
@@ -404,7 +416,7 @@ function weld(items) {
 export function attachments(s, id) {
   const w = s.walls[id]; if (!w) return [];
   const P = centerline(w), out = [];
-  const others = [...Object.values(s.walls)];
+  const others = peers(s, w);
   for (const o of others) {
     if (o.id === id) continue;
     for (const e of [0, 1]) {

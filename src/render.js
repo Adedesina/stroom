@@ -1,3 +1,4 @@
+import { readOf } from './units.js';
 import { runPoint } from './stairs.js';
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
@@ -5,6 +6,7 @@ import { drawSite, drawAttribution, plainText } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
+import { upOf } from './dormer.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
 import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
@@ -256,6 +258,8 @@ export function draw(cv, view, s, A, ui) {
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
   for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = INK; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
+  // the walls of a dormer stand over the cut of the plan, on the roof: an outline, dashed like all that is overhead
+  for (const u of upOf(s)) if (!u.hide) { const on = [...u.geo.walls.keys()].some(isSel); if (on) { ringPath(u.geo.plan); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } ringPath(u.geo.plan); g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
   // windows: two glazing lines along each pane (following a curved wall, or straight panes)
   for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
     g.strokeStyle = INK; g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
@@ -409,7 +413,7 @@ export function draw(cv, view, s, A, ui) {
   }
   // a number being typed: the field next to the cursor (Enter applies, Esc clears)
   if (ui.numeric != null && ui.numAt) {
-    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏';
+    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏' + (ui.numPrompt === 'Turn' ? '' : `  ${readOf(ui.numeric, 'ft')}`);
     g.font = `400 11px ${FACE}`; const w = g.measureText(t).width + 14;
     g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.roundRect(x, y - 10, w, 20, 5); g.fill(); g.stroke();
     g.textAlign = 'left'; g.fillStyle = INK; g.textBaseline = 'middle'; g.fillText(t, x + 7, y); g.textAlign = 'center';

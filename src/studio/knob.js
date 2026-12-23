@@ -6,6 +6,7 @@ import { h, clamp } from './dom.js';
 import { force, calm } from './prefs.js';
 import { drawCap } from './cap.js';
 import { tick } from './sound.js';
+import { fmtIn, asTyped } from '../units.js';
 const still = () => force.calm || calm.matches, TAU = Math.PI * 2, RED = (d) => (d ? '#ff7a66' : '#c2301d');
 class Control {
   constructor(o) {
@@ -32,13 +33,13 @@ class Control {
     e.addEventListener('dblclick', (ev) => { ev.preventDefault(); this.type(); });
   }
   // why a typed number was not taken, in words
-  why(v) { const f = this.format; return Number.isFinite(v) ? `${this.label}: anything from ${f(this.min)} to ${f(this.max)}${this.also ? ` (${this.also(this.max)})` : ''}. Nothing has changed` : `${this.label}: type a number${this.like ? `, for example ${this.like}` : ''}. Nothing has changed`; }
+  why(v) { const f = this.format, as = this.format === fmtIn || this.len ? asTyped() : ''; return Number.isFinite(v) ? `${this.label}: anything from ${f(this.min)} to ${f(this.max)}${this.also ? ` (${this.also(this.max)})` : ''}. Nothing has changed${as ? `.${as}` : ''}` : `${this.label}: type a number${this.like ? `, for example ${this.like}` : ''}. Nothing has changed`; }
   // a digit pressed while it has the keyboard starts its number
   typed(k) { if (this.done || !/^[0-9.−-]$/.test(k) || this.off || this.field || !this.out) return false; this.type(k); return true; }
   // Esc while it is held: back to where it was, and nothing is kept
   cancel() { if (!this.held) return; this.held = false; this.raw = this.was; this.el.classList.remove('held'); this.onhold?.(false); this.take(this.was); this.oncancel?.(); this.go(); }
   type(first = null) {
-    if (this.off || this.field || !this.out) return; const i = (this.field = h('input', { class: 'kn-in', value: this.format(this.v), 'aria-label': `${this.label}, type a value`, spellcheck: 'false' })); this.out.replaceChildren(i); i.focus(); if (first == null) i.select(); else i.value = first; const shut = (back) => { if (!this.field) return; this.field = null; i.remove(); this.tell(); if (back) this.el.focus({ preventScroll: true }); };
+    if (this.off || this.field || !this.out) return; const i = (this.field = h('input', { class: 'kn-in', 'data-len': this.format === fmtIn || this.len ? 'in' : null, value: this.format(this.v), 'aria-label': `${this.label}, type a value`, spellcheck: 'false' })); this.out.replaceChildren(i); i.focus(); if (first == null) i.select(); else { i.value = first; i.dispatchEvent(new Event('input', { bubbles: true })); } const shut = (back) => { if (!this.field) return; this.field = null; i.remove(); this.tell(); if (back) this.el.focus({ preventScroll: true }); };
     i.addEventListener('pointerdown', (e) => e.stopPropagation()); i.addEventListener('blur', () => shut(false)); i.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') shut(true); if (e.key === 'Enter') { const v = this.parse(i.value); if (!Number.isFinite(v) || v < this.min - 1e-6 || v > this.max + 1e-6) { i.classList.remove('no'); void i.offsetWidth; i.classList.add('no'); i.setAttribute('aria-invalid', 'true'); i.select(); this.onrefuse?.(this.why(v)); return; } shut(true); this.done = true; this.take(v, true, this.exact); this.ontyped?.(); } });      // a number was given: the next digit is a shortcut again (1, 2, 3), until the knob is taken up anew
   }
   go() { if (this.raf) return; this.last = 0; this.raf = requestAnimationFrame((t) => this.run(t)); }

@@ -15,8 +15,9 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] -
 // Plans on a grid make many sides meet at one and the same moment. Where the order then matters and the plain run cannot tell it, the sides are let go at speeds a hair
 // apart (a millionth, or more if that does not tell them apart), and every corner found is put back exactly where its own sides cross. What comes out is checked all the same.
 const LET = [[0, 0], ...[1e-6, 1e-5, 1e-4, 1e-7, 1e-3].flatMap((off) => [1, 2, 3, 4].map((jog) => [jog, off]))];
-export function slopes(outer, holes, run) {
-  let first = null; for (const [jog, off] of LET) { const r = follow(outer, holes, run, jog, off); if (!r.say) return r; first ||= r; if (r.final) return r; } return first;
+// made(what was found): the solid of it. If that does not close, the next run is tried as well
+export function slopes(outer, holes, run, made = (r) => r) {
+  let first = null; for (const [jog, off] of LET) { const r = follow(outer, holes, run, jog, off); if (r.final) return r; const m = r.say ? r : made(r); if (!m.say) return m; first ||= m; } return first;
 }
 // how a side goes up, from the ground: [[height, run]...], without steps that change nothing
 const steps = (g) => (Array.isArray(g) ? g : [[0, g]]).map(([z, w]) => [z, Math.max(0, w)]).reduce((L, q) => { const o = L.at(-1); if (o && q[0] <= o[0] + 1e-9) L.pop(); if (!L.length || Math.abs(L.at(-1)[1] - q[1]) > 1e-9) L.push(q); return L; }, []);
@@ -121,7 +122,9 @@ const rotate = (L, n) => { const k = n % L.length; return [...L.slice(k), ...L.s
 // sheet that thick, measured straight up (a roof); without it the whole body under the slopes. { v, t, sides } like loft.js, or { say }. A triangle's surface s: 10 + n is the
 // top of side n and 1e5 more its underside, sides[n] = { e, step }: which edge of the outlines, counted through them all, and which of its pitches. From 2e5 on, a rim
 export function sloped(outer, { holes = [], pitch = 6, thick = 0, walls = null } = {}) {
-  const W = (y) => (y == null ? 0 : 12 / Math.max(0.01, y)), P = (k, i, p, q) => { const x = typeof pitch === 'function' ? pitch(k, i, p, q) : pitch; return Array.isArray(x) ? x.map(([z, y]) => [z, W(y)]) : W(x); }, S = slopes(outer, holes, P); if (S.say) return S;
+  const W = (y) => (y == null ? 0 : 12 / Math.max(0.01, y)), P = (k, i, p, q) => { const x = typeof pitch === 'function' ? pitch(k, i, p, q) : pitch; return Array.isArray(x) ? x.map(([z, y]) => [z, W(y)]) : W(x); }; return slopes(outer, holes, P, (S) => solid(S, thick, walls));
+}
+function solid(S, thick, walls) {
   const up = [], stand = [], sides = {}, lone = []; for (const f of S.faces) {
     const flat = (i) => (f.w > 0 ? [S.nodes[i][0], S.nodes[i][1], i] : [dot(S.nodes[i], f.d), S.nodes[i][2], i]), T = triangulate(f.ring.map(flat), f.holes.map((h) => h.map(flat)))?.filter(([a, b, c]) => a !== b && b !== c && c !== a); if (!T) return { say: 'a side could not be closed' };
     sides[f.at] = { e: f.e, step: f.step }; for (const t of T) { t.s = 10 + f.at; (f.w > 0 ? up : stand).push(t); } if (thick && f.w === 0) for (const q of f.set ? [f] : beyond(S, f, walls)) lone.push(q === f ? [f, T] : [q, triangulate(q.ring.map((i) => [dot(S.nodes[i], q.d), S.nodes[i][2], i]))]);
@@ -129,7 +132,7 @@ export function sloped(outer, { holes = [], pitch = 6, thick = 0, walls = null }
   let m; if (!thick) { const flat = S.rings.map((r) => r.filter((i, k) => i !== r[(k + 1) % r.length]).map((i) => [S.nodes[i][0], S.nodes[i][1], i])), lo = triangulate(flat[0], flat.slice(1)); if (!lo) return { say: 'its underside could not be closed' }; m = { v: S.nodes, t: [...up, ...stand, ...lo.map((t) => Object.assign([t[0], t[2], t[1]], { s: 0 }))] }; }
   else {
     const n = S.nodes.length, v = [...S.nodes, ...S.nodes.map(([x, y, z]) => [x, y, z + thick])], t = [...up.map((q) => Object.assign(q.map((i) => i + n), { s: q.s })), ...up.map((q) => Object.assign([q[0], q[2], q[1]], { s: q.s + 1e5 }))];
-    const dir = new Map(); for (const [a, b] of rimOf(up)) { const x = sub(S.nodes[b], S.nodes[a]), l = len(x) || 1, k = [x[0] / l, x[1] / l, dot(S.nodes[a], [-x[1] / l, x[0] / l])].map((q) => q.toFixed(4)).join(); if (!dir.has(k)) dir.set(k, 2e5 + dir.size); const s = dir.get(k); t.push(Object.assign([a, b, b + n], { s }), Object.assign([a, b + n, a + n], { s })); }
+    t.push(...rims(up, S.nodes, n));
     // where a side stands up in the middle of a roof, or past the end of its own edge, no wall can close it: it is closed by a panel as thick as the roof, fitted under the slopes beside it
     for (const [f, T] of lone) { const Q = T?.length && panel(S, f, T, thick); if (!Q) continue; const at = v.length; v.push(...Q.v); t.push(...Q.t.map((q) => Object.assign(q.map((i) => i + at), { s: q.s }))); }
     m = { v, t };
@@ -224,32 +227,74 @@ export const sideKey = (ring, edge) => (ring ? `${ring}:${edge}` : `${edge}`);
 // reaches less far, so that all eaves are level
 export function sideOf(slope, key) {
   if (`${key}`.endsWith('=')) return { p: [[0, null]], over: 0, own: true, eave: null, rises: [] };
-  const { pitch, by, over = 0, rake } = slope, x = by && Object.hasOwn(by, key) ? by[key] : undefined, o = x && typeof x === 'object' ? x : { p: x }, p = (Array.isArray(o.p) ? o.p : [[0, o.p === undefined ? (o.meets ? null : pitch) : o.p]]).reduce((L, [z, q = pitch]) => (L.length && (L.at(-1)[1] ?? null) === (q ?? null) ? L : [...L, [z, q ?? null]]), []);
-  const f = p.findIndex((q) => q[1] != null), own = o.over != null, out = own ? o.over : o.meets ? 0 : p[0][1] == null ? rake ?? over : (over * pitch) / p[0][1]; if (f < 0) return { p, over: out, own, eave: null, rises: [], ...(o.meets ? { meets: true } : {}) };
+  // Pitch 0: the whole roof lies level, so a side that says nothing of its own leans no way. Less than 0: it falls in from its wall, and has no eave
+  const { by, over = 0, rake } = slope, pitch = slope.pitch || null, x = by && Object.hasOwn(by, key) ? by[key] : undefined, o = x && typeof x === 'object' ? x : { p: x }, p = (Array.isArray(o.p) ? o.p : [[0, o.p === undefined ? (o.meets ? null : pitch) : o.p]]).reduce((L, [z, q = pitch]) => (L.length && (L.at(-1)[1] ?? null) === (q ?? null) ? L : [...L, [z, q ?? null]]), []);
+  const f = p.findIndex((q) => q[1] != null), own = o.over != null, out = own ? o.over : o.meets ? 0 : p[0][1] == null ? (pitch ? rake : null) ?? over : pitch ? over * Math.abs(pitch / p[0][1]) : over; if (f < 0 || p[f][1] < 0) return { p, over: out, own, eave: null, rises: [], ...(f < 0 ? {} : { inn: true }), ...(o.meets ? { meets: true } : {}) };
   const eave = p[f][0] - (out * p[f][1]) / 12; return { p, over: out, own, eave, rises: [[eave, p[f][1]], ...p.slice(f + 1)], ...(o.meets ? { meets: true } : {}) };
 }
 // the same, written as short as it goes: what to put in slope.by, or undefined where it is as the rest of the roof
 export function sideFrom(p, over = null) { const one = p.length === 1 && !p[0][0] ? p[0][1] : p; return over == null ? (Array.isArray(one) ? { p: one } : one) : { p: one, over }; }
 export function withSide(slope, key, v) { const { by, ...rest } = slope, { [key]: _, ...b } = by || {}; if (_?.meets) { const { meets, ...o } = v && typeof v === 'object' ? v : { p: v === undefined ? rest.pitch : v }; b[key] = o.p === null && o.over == null ? { meets: true } : { ...o, meets: true }; } else if (v !== undefined) b[key] = v; return Object.keys(b).length ? { ...rest, by: b } : rest; }
+// ---------- a flat roof ----------
+// The parapet of a side: { h, t }, or null where there is none. What a side says goes before what the whole roof says (parapet.js)
+export function paraOf(slope, key) { const q = slope.by?.[key]?.para ?? slope.para; return q && q.h > 0 ? q : null; }
+// one side set otherwise, all else it says kept. What is undefined is taken out of it
+export function withOwn(slope, key, set) { const { by, ...rest } = slope, was = by?.[key], v = { ...(was && typeof was === 'object' ? was : was === undefined ? {} : { p: was }), ...set }, b = { ...(by || {}) }; for (const k of Object.keys(v)) if (v[k] === undefined) delete v[k]; if (Object.keys(v).length) b[key] = v; else delete b[key]; return Object.keys(b).length ? { ...rest, by: b } : rest; }
+export const withPara = (slope, key, para) => withOwn(slope, key, { para });
+// The whole roof laid level: no side keeps a slope of its own. Which ones stood up stays written, for when it slopes again
+export function leveled(slope) { let s = { ...slope, pitch: 0 }; for (const [k, v] of Object.entries(slope.by || {})) { const p = v && typeof v === 'object' ? v.p : v, z = Array.isArray(p) ? p[0] : null; if (p != null) s = withOwn(s, k, { p: z && z[0] ? (z[1] === null ? [[z[0], null]] : [[z[0]]]) : z && z[1] === null ? null : undefined }); } return s; }
+// A flat roof falls to one side at a time. key: that side, p: how steep (0 or null: none, it lies level)
+export function fallTo(slope, key, p) { const s = leveled(slope); return p ? withOwn(s, key, { p }) : s; }
+// the side a flat roof falls to: { key, p }, or null: it is dead level
+export function fallOf(slope) { if (slope.pitch) return null; for (const [key, v] of Object.entries(slope.by || {})) { const S = sideOf(slope, key), q = S.p.find((x) => x[1] != null); if (q) return { key, p: q[1] }; } return null; }
 // what is wrong with a side as it was written, or null
 export function sideSay(v) {
-  const num = Number.isFinite, ok = (x) => x == null || (num(x) && x > 0 && x <= 1200); if (v == null || typeof v !== 'object') return ok(v) ? null : 'one edge has a pitch it cannot have';
+  const num = Number.isFinite, ok = (x) => x == null || (num(x) && x !== 0 && Math.abs(x) <= 1200); if (v === 0 || v?.p === 0) return 'only a whole roof can lie level: set its pitch to 0 with no side picked'; if (v == null || typeof v !== 'object') return ok(v) ? null : 'one edge has a pitch it cannot have';
   if (Array.isArray(v)) return 'one edge has a slope that cannot be read'; if (v.meets != null && v.meets !== true) return 'one edge has a slope that cannot be read'; if (v.over != null && !(num(v.over) && v.over >= 0)) return 'the eaves and the thickness cannot be less than nothing'; if (!Array.isArray(v.p)) return ok(v.p) ? null : 'one edge has a pitch it cannot have';
   if (!v.p.length || v.p.some((q) => !Array.isArray(q) || !num(q[0]) || Math.abs(q[0]) > 1e5 || !ok(q[1]))) return 'one edge has a pitch it cannot have'; return v.p.every((q, i) => !i || q[0] > v.p[i - 1][0]) ? null : 'on one side the slope changes at heights that do not go up';
 }
 // The outlines of a roof with its eaves, and how each edge goes up from the lowest of them: { L: [outline...], z: how high that is, up(ring, edge) }, or { say }. R: [{ p: [[x, y]...], edge: [number...] }...],
 // the first one round the way areaOf counts, the inner courts the other way
-export function eaved(slope, R) {
+export function eaved(slope, R, lies = false) {
   const S = R.map((r, h) => r.edge.map((e) => sideOf(slope, sideKey(h, e))));
   // a gable over a part of a straight wall reaches out at least as far as the eave beside it
   R.forEach((r, h) => { const n = r.p.length; r.p.forEach((p, i) => { if (!p.d || `${r.edge[i]}`.endsWith('=')) return; const a = (i + n - 1) % n, b = (i + 1) % n, g = `${r.edge[i]}`.slice(0, -1) === `${r.edge[a]}` && S[h][a].p[0][1] == null ? a : b, s = S[h][g], o = S[h][g === a ? b : a].over; if (s.eave == null && s.over < o) S[h][g] = { ...s, over: o }; }); });
   // Between two walls that stand close together there is no room for the eaves of both: there they reach only as far as they can, and sit higher for it
   const D = roomy(R[0].p, S[0].map((s) => s.over), S[0].map((s) => s.eave != null || !s.own)), short = !!D && D.some((x, i) => Math.abs(x - S[0][i].over) > 1e-9); if (short) S[0] = S[0].map((s, i) => { if (D[i] === s.over) return s; if (s.eave == null) return { ...s, over: D[i] }; const [[a, p], ...more] = s.rises, eave = a + ((s.over - D[i]) * p) / 12; return { ...s, over: D[i], eave, rises: [[eave, p], ...more] }; });
-  const z = Math.min(...S.flat().filter((s) => s.eave != null).map((s) => s.eave)); if (!Number.isFinite(z)) return { say: 'at least one side has to lean in' };
+  const z = Math.min(...S.flat().filter((s) => s.eave != null).map((s) => s.eave)); if (!Number.isFinite(z) && !lies) return { say: 'at least one side has to lean in' };
   const L = []; for (const [h, r] of R.entries()) { const d = S[h].map((s) => s.over); if (d.every((x) => !x)) { L.push(r.p); continue; } if (r.p.some((_, i) => { const j = (i + d.length - 1) % d.length; if (r.p[i].d || r.p[j].d) return false; const a = sub(r.p[(i + 1) % d.length], r.p[i]), b = sub(r.p[i], r.p[j]); return Math.abs(cross(a, b)) < 1e-6 * len(a) * len(b) && Math.abs(d[i] - d[j]) > 1e-9; })) return { say: 'one straight side can hold one slope: put a corner in it to give a part of it another' }; const q = moved(r.p, h ? d.map((x) => -x) : d, h > 0); if (!q) return { say: h ? 'the eaves close an inner court: make them shorter' : 'the eaves run into each other: make them shorter' }; L.push(q); }
   const up = (h, i) => { const s = S[h][i]; if (s.eave == null) return null; const [[a, p], ...more] = s.rises, low = a - z; return low > 1e-6 ? [[0, null], [low, p], ...more.map(([y, q]) => [y - z, q])] : more.length ? [[0, p], ...more.map(([y, q]) => [y - z, q])] : p; };
   // which number of the profile a step of the finished roof is: -1 is the upright bit under a side that starts higher
   const step = (h, i, k) => { const s = S[h][i]; if (s.eave == null) return 0; const f = s.p.length - s.rises.length; return s.eave - z > 1e-6 ? (k ? f + k - 1 : f ? f - 1 : -1) : f + k; }; return { L, z, up, step, S, short };
+}
+// ---------- what the sides together make ----------
+// None leans and the whole roof lies level (pitch 0), or only one leans: then it is one plane, over any outline whatever. Water runs to the side that leans, or away from it if that one falls in. All lean in: the
+// slopes above, up to where they meet. All fall in from their walls: the same turned over, a valley where there was a ridge. Both at once is refused: between a side that goes up and one that goes down
+// there is no line they meet in.
+// { v, t, sides, z: add this to every height, L: the outlines with eaves, R: those without, step, short, rise: how high the line of the walls is over the plate where the sides fall in }, or { say }.
+// The lowest place over the walls of a plane, or of a roof that falls in, lies at the plate: no room gets lower than its walls were
+export const BOTH = 'some of its sides go up and others fall in: make them all go one way, or stand the others up first';
+export function laid(slope, R0, thick = 0) {
+  const S = new Map(), at = []; R0.forEach((r, h) => r.edge.forEach((e, i) => { const k = sideKey(h, e); if (!S.has(k)) S.set(k, { ...sideOf(slope, k), k, on: [] }); S.get(k).on.push([h, i]); at.push(k); })); const lean = [...S.values()].filter((s) => s.p.some((q) => q[1] != null)), inn = lean.filter((s) => s.inn);
+  if (lean.some((s) => s.p.length > 1 && s.p.some((q) => q[1] < 0))) return { say: 'a side that falls in has one pitch from its wall to where it ends' }; if (inn.length && inn.length < lean.length) return { say: BOTH };
+  const way = (s) => { const W = s.on.map(([h, i]) => { const p = R0[h].p, a = p[i], b = p[(i + 1) % p.length], l = len(sub(b, a)); return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; }); return W.every((w) => dot(w, W[0]) > 1 - 1e-9) ? W[0] : null; }, one = lean.length === 1 && lean[0].p.length === 1 ? way(lean[0]) : null;
+  if (!slope.pitch && !lean.length) return plane(slope, R0, thick, [1, 0], 0, 0); if (one && (!slope.pitch || inn.length)) return plane(slope, R0, thick, one, lean[0].p[0][1], at.indexOf(lean[0].k));
+  const up = inn.length ? { ...slope, pitch: Math.abs(slope.pitch) || 1, by: Object.fromEntries(Object.entries(slope.by || {}).map(([k, v]) => { const o = v && typeof v === 'object' ? v : { p: v }, p = Array.isArray(o.p) ? o.p[0][1] : o.p; return [k, { ...o, p: p === undefined ? undefined : p && Math.abs(p) }]; })) } : slope;
+  const R = returns(up, R0), E = eaved(up, R), m = E.say ? E : sloped(E.L[0], { holes: E.L.slice(1), pitch: E.up, thick, walls: R.map((l) => l.p) });
+  if (m.say) return one ? plane(slope, R0, thick, one, lean[0].p[0][1], at.indexOf(lean[0].k)) : m; const more = { R, L: E.L, step: E.step, short: E.short }; if (!inn.length) return { ...m, z: E.z, ...more };
+  const top = m.v.reduce((h, p) => Math.max(h, p[2]), -Infinity); return { v: m.v.map(([x, y, z]) => [x, y, top - z]), t: m.t.map((q) => Object.assign([q[0], q[2], q[1]], { s: q.s >= 10 && q.s < 2e5 ? (q.s >= 1e5 ? q.s - 1e5 : q.s + 1e5) : q.s })), sides: m.sides, z: 0, rise: top + E.z - thick, ...more };
+}
+// One plane over a whole outline. o: the way out of the side it leans from, pitch: how it goes up from there, e: which side that is, counted through all the outlines
+function plane(slope, R, thick, o, pitch, e) {
+  const E = eaved(slope, R, true); if (E.say) return E; const k = pitch / 12, D = R.flatMap((r) => r.p.map((p) => dot(p, o))), c = k > 0 ? Math.max(...D) : Math.min(...D), P = E.L.flat(), n = P.length, z = P.map((p) => (c - dot(p, o)) * k), foot = Math.min(...z) - 1; let i = 0;
+  const T = triangulate(...((L) => [L[0], L.slice(1)])(E.L.map((r) => r.map(([x, y]) => [x, y, i++]))))?.filter(([a, b, d]) => a !== b && b !== d && d !== a); if (!T) return { say: 'the outline could not be closed' };
+  // the body under it goes down to an inch below its lowest place: a level one would hold nothing otherwise
+  const v = [...P.map(([x, y], j) => [x, y, thick ? z[j] : foot]), ...P.map(([x, y], j) => [x, y, z[j] + thick])], t = [...T.map((q) => Object.assign(q.map((j) => j + n), { s: 10 })), ...T.map((q) => Object.assign([q[0], q[2], q[1]], { s: thick ? 1e5 + 10 : 0 })), ...rims(T, P, n)];
+  if (!closed({ v, t }) || volume({ v, t }) <= 0) return { say: 'the shape is not closed' }; return { v, t, sides: [{ e, step: 0 }], z: 0, L: E.L, R, step: () => 0, short: E.short, plane: true };
+}
+// the upright faces round a sheet: from its lower corners to those n further on. Those in one line are one face
+function rims(T, P, n) {
+  const dir = new Map(), t = []; for (const [a, b] of rimOf(T)) { const x = sub(P[b], P[a]), l = len(x) || 1, k = [x[0] / l, x[1] / l, dot(P[a], [-x[1] / l, x[0] / l])].map((q) => q.toFixed(4)).join(); if (!dir.has(k)) dir.set(k, 2e5 + dir.size); const s = dir.get(k); t.push(Object.assign([a, b, b + n], { s }), Object.assign([a, b + n, a + n], { s })); } return t;
 }
 // The outlines of a house that was turned come with their corners a hair off: rounded where they were stored. Sides that were meant to run in one line, or square to each other, or to come to one place, then
 // miss by a thousandth, and nothing meets where it should. Here they are put back: directions, and the lines the sides lie on, that differ by less than a 50th of an inch are one. Outlines that lie square already stay as they are
@@ -260,6 +305,32 @@ export function trued(R) {
   const out = E.map((L) => L.map((e, i) => { const h = L[(i + L.length - 1) % L.length], c = cross(h.n, e.n); if (Math.abs(c) > 1e-3) return [(h.c * e.n[1] - e.c * h.n[1]) / c, (e.c * h.n[0] - h.c * e.n[0]) / c]; if (h.g !== e.g) return null;      // a corner within one straight side: on its line, and across from another corner if it was
     const u = [-Math.sin(e.g.t + (1 - e.f) * Q), Math.cos(e.g.t + (1 - e.f) * Q)], x = dot(u, e.a), w = e.g.on[1 - e.f].find((y) => Math.abs(x - y) < HAIR) ?? x; return [e.n[0] * e.c + u[0] * w, e.n[1] * e.c + u[1] * w]; }));
   return out.every((L, k) => L.every((q, i) => q && len(sub(q, R[k][i])) < HAIR * 5)) ? out : R;
+}
+// ---------- what is round ----------
+// A curved wall comes as many flat pieces, each turned from the last by 4 degrees at most (walls.js, arcStep). Which sides of an outline are pieces of one curve: a number for each, or null. Three small turns or
+// more on end are a curve; a house with one or two walls a little out of line is not, nor is an outline somebody drew with 40 sides, which turns by 9 degrees at each. as(i, j): do these two go up alike?
+const BEND = (4.2 * Math.PI) / 180;
+export function curves(P, as = () => true) {
+  const n = P.length, way = P.map((a, i) => { const b = P[(i + 1) % n], l = len(sub(b, a)); return l > 1e-9 ? [(b[0] - a[0]) / l, (b[1] - a[1]) / l] : a.d || null; }), soft = way.map((d, i) => { const h = (i + n - 1) % n, u = way[h]; return !!u && !!d && !P[i].d && !P[h].d && dot(u, d) > 0 && Math.abs(cross(u, d)) < Math.sin(BEND) && as(h, i); }), out = P.map(() => null);
+  if (n < 8) return out; const s0 = soft.findIndex((x) => !x); if (s0 < 0) return out.map(() => 0); let id = 0;
+  for (let k = 0; k < n;) { const i = (s0 + k) % n; let m = 1, turns = 0; while (k + m < n && soft[(i + m) % n]) { if (Math.abs(cross(way[(i + m - 1) % n], way[(i + m) % n])) > 1e-4) turns++; m++; } if (turns > 2) { for (let q = 0; q < m; q++) out[(i + q) % n] = id; id++; } k += m; } return out;
+}
+// The points of a curve were stored rounded, and the pieces at its ends are shorter than the others. So the sides of a circle all but come to one point, and dozens of them meet in a thousand places a hair
+// apart, which no rule can put in order. Here they are put back on their circle, at even steps: then they do come to one point, all at once. As many sides as before; nothing moves by more than such a piece stands off its curve
+export function rounded(P) {
+  const n = P.length, C = curves(P); if (C.every((c) => c == null)) return P; const out = P.map((p) => p), at = (i) => P[((i % n) + n) % n], OFF = 0.01;
+  // the circle through three of the points from i to j, if all of them lie on it
+  const ring = (i, j) => { const a = at(i), b = at(i + Math.round((j - i) / 2)), c = at(j), u = sub(b, a), v = sub(c, a), k = 2 * cross(u, v); if (Math.abs(k) < 1e-9) return null; const x = (v[1] * dot(u, u) - u[1] * dot(v, v)) / k, y = (u[0] * dot(v, v) - v[0] * dot(u, u)) / k, o = [a[0] + x, a[1] + y], R = Math.hypot(x, y); for (let q = i; q <= j; q++) if (Math.abs(len(sub(at(q), o)) - R) > OFF) return null; return { o, R }; };
+  const put = (i, j) => { const k = j - i, r = ring(i, j); if (k < 4 || !r) return; const a = at(i), b = at(j), v = sub(b, a), l = len(v), way = Math.sign(cross(sub(at(i + 1), at(i)), sub(at(i + 2), at(i + 1)))) || 1, big = (() => { let s = 0; for (let q = i; q < j; q++) { const x = sub(at(q), r.o), y = sub(at(q + 1), r.o); s += Math.atan2(cross(x, y), dot(x, y)); } return s; })(), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], h = Math.sqrt(Math.max(0, r.R * r.R - (l * l) / 4)) * (Math.abs(big) > Math.PI ? -1 : 1) * way, o = [m[0] - (v[1] / l) * h, m[1] + (v[0] / l) * h], t0 = Math.atan2(a[1] - o[1], a[0] - o[0]); for (let q = 1; q < k; q++) { const t = t0 + (big * q) / k; out[(i + q) % n] = [o[0] + r.R * Math.cos(t), o[1] + r.R * Math.sin(t)]; } };
+  if (C.every((c) => c === 0)) {      // round all the way
+    let c = [0, 0]; for (const p of P) c = [c[0] + p[0] / n, c[1] + p[1] / n]; const third = Math.round(n / 3), r = (() => { const a = P[0], b = P[third], d = P[2 * third], u = sub(b, a), v = sub(d, a), k = 2 * cross(u, v); if (Math.abs(k) < 1e-9) return null; const x = (v[1] * dot(u, u) - u[1] * dot(v, v)) / k, y = (u[0] * dot(v, v) - v[0] * dot(u, u)) / k; return { o: [a[0] + x, a[1] + y], R: Math.hypot(x, y) }; })();
+    if (r && P.every((p) => Math.abs(len(sub(p, r.o)) - r.R) < OFF)) { const s = Math.sign(areaOf(P)), t = P.map((p, i) => { const x = Math.atan2(p[1] - r.o[1], p[0] - r.o[0]) - (s * 2 * Math.PI * i) / n; return [Math.cos(x), Math.sin(x)]; }).reduce((m, x) => [m[0] + x[0], m[1] + x[1]], [0, 0]), t0 = Math.atan2(t[1], t[0]); return P.map((_, i) => [r.o[0] + r.R * Math.cos(t0 + (s * 2 * Math.PI * i) / n), r.o[1] + r.R * Math.sin(t0 + (s * 2 * Math.PI * i) / n)]); }
+  }
+  // each run of pieces, taken apart into its circles: as far on as one goes. A run all the way round begins where one circle gives way to the next
+  const far = (i, end) => { let j = Math.min(i + 4, end); if (!ring(i, j)) return i; while (j < end && ring(i, j + 1)) j++; return j; }, runs = []; let s0 = C.findIndex((c, i) => c !== C[(i + n - 1) % n]); if (s0 < 0) { let k = 0; while (k < n && far(k, k + n) === k) k++; s0 = k < n ? far(k, k + n) : 0; }
+  for (let k = 0; k < n;) { let m = 1; while (k + m < n && C[(s0 + k + m) % n] === C[(s0 + k) % n]) m++; if (C[(s0 + k) % n] != null) runs.push([s0 + k, s0 + k + m]); k += m; }
+  for (const [i0, end] of runs) for (let i = i0; i < end;) { const j = far(i, end); if (j - i >= 4) { put(i, j); i = j; } else i++; }
+  return out;
 }
 // a court is an outline seen from its other side: moved the other way, and handed back as it was given
 const moved = (P, d, court) => { const q = outward(P, d); return q && court ? round(q) : q; };
