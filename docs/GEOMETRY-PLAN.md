@@ -74,7 +74,7 @@ These are all the shape tools there will be. Each works on anything: a floor, a 
 |---|---|---|
 | **Draw** | A path of lines, arcs and smooth curves, open or closed, on any flat surface | Walls and wall openings only |
 | **Shape** | Grab a face, edge or point and pull, split or round it, or type the number | Walls and openings only |
-| **Offset** | The same line, a set distance in or out | Walls only |
+| **Offset** | The same line, a set distance in or out | Walls, and any shape or flat face (key O) |
 | **Extrude** | Give an outline a thickness or height | On walls only |
 | **Repeat** | Up the levels, along a line, round a point, mirrored. One original drives the copies | Whole levels, and openings in a row |
 | **Vary** | Let any number behind a shape (size, wave, turn) change by level, along a line, or near something | **Missing. This is what makes your tower** |

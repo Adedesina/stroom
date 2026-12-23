@@ -120,6 +120,13 @@ Cut in poché in plan. IfcColumn with LoadBearing, profile, material and quantit
 - Not built: the Column.
 - Tests: `SH21` to `SH69` in `tests/studio/run.py`, by real pointer and keys.
 
+## Built 23 December 2026: Offset
+The same outline, a set distance further in or out: `src/shapeoffset.js`, wrapped round the shape tool (`withOffset`), so that `shapetool.js` is as it was. One button in the tray and one key, **O**.
+- Pick a shape (or point at a flat face in 3D: the top of a solid, the side of a wall), O, then point or type how far, then how high. Further in, over a solid, it is a hollow in that solid alone; further out it stands by itself. `4in` Enter `3in` Enter is a planter with its bed.
+- What comes out is an outline like any other: circles stay circles, straight sides stay straight, a curve drawn through points stays a smooth curve through few points, never more than 1/16 in from the true distance. It is measured from the outline the solid has, not from a rougher picture of it.
+- Too far in for the shape to have an inside is said, with how far one can go, and nothing is made.
+- Clipper's own offset (`InflatePaths` of the port used here) gives wrong outlines on tight curves and is not used.
+
 ## Built 22 December 2026: what belongs together goes together
 - **What hangs on a solid** (a hole made for it alone, a piece joined to it; `hangsOn` in `shapes.js`) is moved, turned, copied and deleted with it. What was drawn on a face goes along when that face moves, by the arrow, a knob or a typed number (`carried`). A hole made for a wall goes with the wall.
 - **A roof rests on its walls** (`slope.on`, `src/follow.js`): "Over the walls" sets it on top of them. Move a wall, or make the storey higher, and the roof goes along in the same step. "Let go of the walls" in the tray ends that, "Rest on the walls" starts it again. Every change is written into the drawing's steps, so an old file replays as it was.

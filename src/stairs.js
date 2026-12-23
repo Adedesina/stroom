@@ -16,6 +16,7 @@ import { RULES } from './rules.js';
 import { intersect, ringArea, union } from './walls.js';
 import { liftPlan } from './lifts.js';
 import { runPoint, halfAt, widthsOf, lineRun, outsideOf, layoutOf, nearest } from './stairline.js';
+import { flowOf, onArc } from './stairflow.js';
 import { KINDS } from './stairkinds.js';
 export { runPoint, nearest };
 export { pointAt, halfAt, wayAt, lineFrom, stretched } from './stairline.js';
@@ -162,7 +163,7 @@ const hull = (pts) => {
   return [...lo.slice(0, -1), ...hi.slice(0, -1)];
 };
 // has it anything of STAIRS.md section 1: a line of its own, widths that change, or a way it is made? Without, it is planned as it always was
-export const made = (st) => !!st.build || (st.runs || []).some((r) => r.line || r.wide);
+export const made = (st) => !!st.build || (st.runs || []).some((r) => r.line || r.wide || r.flow);
 // the frame of each run, in plan cells: start s, way w, right-hand side v, length L, risers n, height of its floor h0
 export function runFrames(st, counts, R) {
   const U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]], T = st.tread / CELL; let done = 0;
@@ -210,6 +211,7 @@ export function arcRun(s, e, m) {
 export function landingRuns(st, pl, k, inches) {
   const f = pl.frames[k], g = pl.frames[k + 1], l = pl.landings.find((x) => x.run === k), w = f.we, back = w[0] * g.w[0] + w[1] * g.w[1] < -0.999, plain = ({ deep, ...r }) => r;
   if (back && made(st)) return st.runs.map((r, j) => (j === k ? { ...plain(r), deep: +inches.toFixed(4) } : { ...r }));
+  if (l.flow) { const q = onArc(f.e, w, l.flow.th / l.flow.L, inches / CELL); return movedRuns(st, k + 1, g.s, g.w, q.p, q.d); }      // it bends on as much as it did
   const hs = g.half ? halfAt(g, 0) : [st.width / CELL / 2, st.width / CELL / 2], W = hs[0] + hs[1], P = [[-hs[0], 0], [hs[1], 0], ...(l.turn ? [[-hs[0], W], [hs[1], W]] : [])].map(([y, b]) => [g.s[0] + g.v[0] * y - g.w[0] * b, g.s[1] + g.v[1] * y - g.w[1] * b]), far = Math.max(...P.map((p) => (p[0] - f.e[0]) * w[0] + (p[1] - f.e[1]) * w[1]));      // how far the next run reaches over it
   const dd = inches / CELL - far, a = (st.runs[k].d || 0) + (st.runs[k].c || 0) * f.L; return st.runs.map((r, j) => (j > k ? { ...r, a: +(r.a + Math.cos(a) * dd).toFixed(6), b: +(r.b + Math.sin(a) * dd).toFixed(6) } : { ...r }));
 }
@@ -232,6 +234,9 @@ function runsPlan(st, rise, opts = {}, slab = RULES.slabDepth.value) {
     if (dot > 0.9999 && Math.hypot(g.s[0] - on[0], g.s[1] - on[1]) < 0.02) {
       const fe = { s: f.e, w: fw, v: fv, c: 0, ...(own ? { L: T, half: { l: (u) => hE[0] + (hS[0] - hE[0]) * u, r: (u) => hE[1] + (hS[1] - hE[1]) * u } } : {}) }; steps.push({ poly: rect(fe, 0, T), top, i: f.i0 + f.n, run: f.k, join: true }); continue;
     }
+    // a landing that goes on with the line (stairflow.js)
+    const flow = own && st.runs[f.k].flow ? flowOf(f.e, fw, hE, g.s, g.w, hS, ...[[f, f.L - 1e-3, f.L], [g, 0, 1e-3]].map(([q, a, b]) => [0, 1].map((x) => (q.half.same || q.L < 1 ? 0 : (halfAt(q, b)[x] - halfAt(q, a)[x]) / 1e-3)))) : null;
+    if (flow) { const poly = [...flow.l, ...[...flow.r].reverse()].map((p) => [...p]); if (ringArea(poly) < 0) poly.reverse(); landings.push({ poly, top, run: f.k, depth: flow.L * CELL, turn: false, flow, grip: [...g.s] }); for (const p of flow.pts.slice(1, -1)) line.push({ p, z: top, run: f.k, land: true }); continue; }
     const turn = dot < 0.999, pts = [...E, ...S, ...(turn ? [...E.map((p) => [p[0] + fw[0] * WE, p[1] + fw[1] * WE]), ...S.map((p) => [p[0] - g.w[0] * WS, p[1] - g.w[1] * WS])] : [])];
     let poly = hull(pts); if (ringArea(poly) < 0) poly.reverse();
     // two flights side by side, the second one back the other way and not starting level with the end of the first: each lane reaches to its own flight
@@ -296,6 +301,11 @@ export function buildDefaults(look, st, rise, slab) {
   const F = runFrames(st, fitRuns(st.runs.map((r) => r.n), stairPlan({ ...st, build: null }, rise, slab).n), 1), turn = F.reduce((a, f) => { const w = Math.atan2(f.w[0] * f.we[1] - f.w[1] * f.we[0], f.w[0] * f.we[0] + f.w[1] * f.we[1]); return a + (f.c ? f.c * f.L : w); }, 0), inn = turn > 0 ? 'r' : 'l', out = inn === 'r' ? 'l' : 'r', tight = F.some((f) => f.c && 1 / Math.abs(f.c) - st.width / CELL / 2 < 2);
   const thin = (b) => { for (const x of ['l', 'r']) if (b.side[x]) { b.side[x].thick = Math.min(b.side[x].thick, 5); if (b.side[x].thickEnd) b.side[x].thickEnd = Math.min(b.side[x].thickEnd, 6); } }, one = (b) => { b.side[inn] = null; }, posts = (b) => { b.side = { l: null, r: null }; b.rail = { l: null, r: null, [out]: structuredClone(KINDS.slab.build.rail.l) }; };
   const tries = [...(tight ? [] : [B, but(thin)]), but(one), but((b) => { thin(b); one(b); }), but(posts)]; if (!B.side.l && !B.side.r) tries.unshift(...(tight ? [but((b) => { b.rail[inn] = null; })] : [B])); return tries.find(fits) || B;
+}
+// the runs from the j-th on, moved as one piece from where p and the way w are to q and the way z
+export function movedRuns(st, j0, p, w, q, z) {
+  const U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]], a = Math.atan2(w[0] * z[1] - w[1] * z[0], w[0] * z[0] + w[1] * z[1]), C = Math.cos(a), D = Math.sin(a);
+  return st.runs.map((r, j) => { if (j < j0) return { ...r }; const s = [st.x + U[0] * r.a + V[0] * r.b - p[0], st.y + U[1] * r.a + V[1] * r.b - p[1]], d = [q[0] + s[0] * C - s[1] * D - st.x, q[1] + s[0] * D + s[1] * C - st.y]; return { ...r, a: +(d[0] * U[0] + d[1] * U[1]).toFixed(6), b: +(d[0] * V[0] + d[1] * V[1]).toFixed(6), d: +((r.d || 0) + a).toFixed(9) }; });
 }
 // The opening in the floor above follows the stair's whole outside, and joins the ones that are there already (a round one, a free one).
 // clear: so many inches more along the sides

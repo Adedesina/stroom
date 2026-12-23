@@ -39,6 +39,7 @@ import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp, splitOp, exte
 import { shapeTrouble, wordOf, shapeFoot, hangsOn, withCarried } from './shapes.js';
 import { withRoofs, outlinesOf as wallOutlines, straight, under, topOf } from './follow.js';
 import { ShapeTool, middleOf } from './shapetool.js';
+import { withOffset } from './shapeoffset.js';
 import { footOf, offFoot, carving, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
@@ -2568,7 +2569,7 @@ $('inspX').onclick = closeInsp; $('bHelp').onclick = () => toggleHelp();
 $('inspTips').onclick = () => { const on = $('insp').classList.toggle('tips'); $('inspTips').setAttribute('aria-pressed', on); };
 // the history bar ends where the render bar begins, however wide that is
 new ResizeObserver(() => document.documentElement.style.setProperty('--rb', $('rbar').offsetWidth + 'px')).observe($('rbar'));
-shapes = new ShapeTool(api, () => { if (studio?.trayK === 'shape') studio.tray.sync(); }); document.body.append(shapes.chip);
+shapes = new (withOffset(ShapeTool))(api, () => { if (studio?.trayK === 'shape') studio.tray.sync(); }); document.body.append(shapes.chip);
 pull = new StairPull(api, { look: stairLook, need: stairNeed, left: runsLeft, draft: (runs) => draftStair(runs), starts: nextStarts });
 if (STUDIO) studio = new Studio(api);
 renderLevels();

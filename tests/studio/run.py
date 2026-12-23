@@ -1740,6 +1740,66 @@ def t(a):
     return mats == [['wood'], ['paint']] and kind == 'STRAIGHT_RUN_STAIR' and abs(T[0] - 390) < 1 and T[1] == 'SPIRAL_STAIR' and not T[2], f'treads {mats[0]}, risers {mats[1]}, {kind}; typed 390 it turns {T[0]:.1f} degrees, {T[1]} {T[2]}'
 
 
+# ---- the same outline further in or out (src/shapeoffset.js): SR71 to SR73 ----
+AWAY = """async ([a, b, d]) => { const O = await import('/src/shapeoffset.js'), S = await import('/src/solids.js'), F = await import('/src/shapes.js'), at = (h) => { const f = F.frameOf(h); return S.exactly(() => S.outlineOf(h.profile)).map(([x, y]) => [f.o[0] + f.u[0] * x + f.v[0] * y, f.o[1] + f.u[1] * x + f.v[1] * y]); }, L = at(a), N = at(b); return Math.max(...N.map((q) => Math.abs(O.apart(L, q) - d))); }"""      # how far any place on the real outline of b is from being d from that of a
+@test('SR71', 'Offset in the plan: a round bed, O, 4, 3, and it has its hollow; the curb round it by pointing; nothing is drawn a second time')
+def _(a):
+    make(a); pickt(a, 'circle'); a.click(10, 10); a.click(16, 10); typed(a, '14in'); o = {'the bed': near(sum(a.ev(VOL).values()), math.pi * 36 ** 2 * 14, .01)}; a.key('o'); o['it asks how far'] = 'type how far' in tray(a); a.p.keyboard.type('4"'); a.w(150); o['it says which way'] = '4″ in' in chip(a); a.shot('SR71-in'); a.key('Enter'); a.w(250); o['how deep'] = 'How deep' in tray(a); a.shot('SR71-deep'); typed(a, '3in')
+    A, B = all_(a); b = a.ev(BODY); o['a hole in the bed alone'] = B.get('cut') is True and B['only'] == [A['id']]; o['4 in from its edge all round'] = [math.dist(*[c['p'] for c in q['profile']['pts']]) for q in (A, B)] == [72, 64] and len(B['profile']['pts']) == 2; o['3 in deep'] = len(b) == 1 and near(b[0]['vol'], math.pi * (36 ** 2 * 14 - 32 ** 2 * 3), .01)
+    a.key('Escape'); a.click(10, 15.6); o['the bed is picked'] = a.ids() == [A['id']]; a.p.click('#shOffset'); a.w(150); a.p.mouse.move(*a.at(10, 17), steps=5); a.w(150); o['out where one points'] = '6″ out' in chip(a); a.shot('SR71-out'); a.click(10, 17); o['how high'] = 'How high' in tray(a); typed(a, '6in'); C = all_(a)[2]; o['the curb'] = 'cut' not in C and C['h'] == 6 and math.dist(*[c['p'] for c in C['profile']['pts']]) == 84; a.shot('SR71')
+    n = a.ev('__rg.studio.api.steps[0]'); a.click(10, 15.6); a.key('o'); a.key('Escape'); o['Esc lets it be'] = len(all_(a)) == 3 and a.ids() == [A['id']] and a.ev('__rg.studio.api.steps[0]') == n; return res(o)
+
+@test('SR72', 'Offset in 3D: from the flat face under the pointer, the top of a solid or the side of a wall, then pushed in')
+def _(a):
+    make(a); box(a, '3', (4, 4), (14, 12)); in3(a); to3(a, (54, 48, 36)); a.key('o'); to3(a, (30, 48, 36)); a.w(200); o = {'in where one points': 'in' in chip(a)}; a.shot('SR72-in'); a.p.keyboard.type('5in'); a.key('Enter'); a.w(250); typed(a, '2'); A, B = all_(a); b = a.ev(BODY); o['a basin'] = B.get('cut') is True and near(b[0]['vol'], 60 * 48 * 36 - 50 * 38 * 24, .01); a.shot('SR72')
+    a.reset(ROOM); a.key('x'); a.w(400); in3(a); f = a.ev("""() => { const v = __rg.v3d, r = document.querySelector('#v3d canvas, canvas.v3, #three canvas')?.getBoundingClientRect() || { left: 200, top: 100, width: 900, height: 600 }; for (let y = r.top + 60; y < r.top + r.height - 160; y += 24) for (let x = r.left + 60; x < r.left + r.width - 60; x += 24) { const h = v.pick(x, y); if (h?.kind === 'wall' && h.mine && h.face && !h.face.curved && Math.abs(h.normal[2]) < .1) { const L = h.face.outline, X = L.map((p) => p[0]), Y = L.map((p) => p[1]); if (Math.max(...X) - Math.min(...X) > 60 && Math.max(...Y) - Math.min(...Y) > 60) return [x, y, h.id]; } } return null; }""")
+    a.p.mouse.move(f[0], f[1], steps=4); a.w(150); a.key('o'); a.p.keyboard.type('12in'); a.w(150); a.shot('SR72-wall0'); a.key('Enter'); a.w(250); o['into the wall'] = 'How deep' in tray(a); typed(a, '2in'); L = all_(a); o['a panel cut into that wall only'] = len(L) == 1 and L[0].get('cut') is True and L[0].get('only') == [f[2]] and abs(L[0]['h']) == 2; a.shot('SR72-wall'); return res(o)
+
+@test('SR73', 'Offset of an outline drawn through points and of one with a bowed side; too far in it says how far one can go')
+def _(a):
+    make(a); pickt(a, 'curve'); [a.click(*p) for p in ((4, 6), (12, 3), (20, 6), (22, 13), (15, 16), (8, 15))]; a.click(4, 6); typed(a, '14in'); A = one(a); a.key('o'); typed(a, '4in'); typed(a, '3in'); B = all_(a)[1]; o = {'the curve, 4 in in': a.ev(AWAY, [A, B, -4]) < .15 and len(B['profile']['pts']) <= 24 and B['profile'].get('smooth') is True}; b = a.ev(BODY); o['its hollow'] = len(b) == 1 and all_(a)[1].get('cut') is True; a.shot('SR73')
+    a.key('Escape'); a.click(4.3, 6.15); a.key('o'); a.p.keyboard.type("6'"); a.w(150); a.shot('SR73-far'); o['too far is told, and how far one can go'] = 'Go less than' in tray(a); a.key('Enter'); a.w(150); o['and not made'] = len(all_(a)) == 2; a.key('Escape'); a.key('Escape'); o['picked again'] = a.ids() == [A['id']]; return res(o)
+
+
+# ---- a landing in a stair, and what the code speaks against put right (src/stairflow.js, src/stairfix.js; docs/geometry/STAIRS.md, section 6): SR74 to SR78 ----
+STAIR = """(() => { const p = __rg.A.stairs.find((q) => q.frames), f = (v) => +v.toFixed(3); return { n: p.n, R: f(p.R), T: f(p.T), climbs: p.flights, land: p.landings.map((l) => f(l.depth)), foot: p.frames[0].s.map(f), top: p.frames.at(-1).e.map(f), say: p.say || null, bad: __rg.A.checks.filter((c) => c.stair).map((c) => c.key.split(':').slice(2).join(':')) }; })()"""
+code = lambda a: a.ev('(__rg.ui.lens.code = true, __rg.recompute(), 0)')
+def fixes(a, n=1):      # waits till the card offers something: worked out beside the drawing, which goes on meanwhile
+    a.p.wait_for_function("(n) => document.querySelectorAll('.ctx .sug').length >= n", arg=n, timeout=30000); return a.p.locator('.ctx .sug')
+yes = lambda o: (all(v is True for v in o.values()), json.dumps(o))      # true and nothing else: what is wrong is written there instead
+def sound(a): a.p.wait_for_function("() => !__rg.studio.api.pull.checking", timeout=60000); return a.ev('__rg.A.checks.filter((c) => c.made && c.stair).map((c) => c.msg)')
+def bench(a):
+    a.reset([]); a.p.set_input_files('input[type=file]', str(ROOT / 'docs/geometry/examples/stairs/01-benchmark.stroom.json')); a.p.wait_for_function("() => Object.keys(__rg.state.stairs || {}).length === 1"); a.w(500); k = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200)
+@test('SR74', 'The benchmark stair and the code: four things are wrong, one tap puts all of them right. Its foot and its top stay where they are, no part runs through another, and one undo brings it back')
+def t(a):
+    bench(a); code(a); v0, st, n = a.ev(STAIR), one_st(a), steps(a); L = fixes(a, 4); o = {'four faults': sorted(v0['bad']) == ['flight', 'norail', 'pace', 'riser'] or v0['bad'], 'each has its Fix, and all at once': L.all_inner_texts() == ['Fix', 'Fix', 'Fix', 'Fix all 4'] or L.all_inner_texts()}; a.shot('SR74-card')
+    L.nth(3).hover(); a.w(400); o['pointing shows it and changes nothing'] = a.ev('!!__rg.preview') and one_st(a) == st and steps(a) == n; a.shot('SR74-over'); L.nth(3).click(); a.w(400); v = a.ev(STAIR); o['nothing is wrong'] = v['bad'] == [] or v['bad']; o['by the rules'] = v['R'] <= 7 and 11 <= v['T'] and 24 <= 2 * v['R'] + v['T'] <= 27.5 and v['land'][0] >= 36 and max(v['climbs']) * v['R'] <= 151 or v
+    o['foot and top stay'] = max(math.dist(v[k], v0[k]) for k in ('foot', 'top')) < .01; o['one step'] = steps(a) != n; o['sound'] = sound(a) == [] or sound(a); a.shot('SR74'); a.key('Meta+z'); a.w(300); o['undo'] = one_st(a) == st; return yes(o)
+
+@test('SR75', 'A stair along a free line without a handrail: the tap at that line puts one on both sides and touches nothing else. A stair with nothing wrong is offered nothing')
+def t(a):
+    free(a); a.ev("(() => { const [k, s] = Object.entries(__rg.state.stairs)[0], b = structuredClone(s.build); b.rail = { l: null, r: null }; __rg.commit({ t: 'setStair', id: k, set: { build: b }, label: 'No rails' }); })()"); a.w(200); code(a); st = one_st(a); v0 = a.ev(STAIR); o = {'it is said': 'norail' in v0['bad'] or v0['bad']}; fixes(a); f = a.p.locator('.ctx .fault-t', has_text='no handrail').locator('.sug'); o['what it does'] = f.get_attribute('data-tip') == 'A handrail on both sides'; f.click(); a.w(400); s = one_st(a); v = a.ev(STAIR)
+    o['rails'] = all(s['build']['rail'][k] for k in 'lr') and 'norail' not in v['bad']; o['nothing else'] = {k: q for k, q in s.items() if k != 'build'} == {k: q for k, q in st.items() if k != 'build'} and {k: q for k, q in s['build'].items() if k != 'rail'} == {k: q for k, q in st['build'].items() if k != 'rail'}; o['no other fault'] = set(v['bad']) <= set(v0['bad']); return yes(o)
+
+@test('SR76', 'A landing in a free line: one tap puts it in, the square slides it along, the dot at its end makes it deeper, a double-click takes it out. Foot and top never move')
+def t(a):
+    st = free(a); v0 = a.ev(STAIR); n = steps(a); a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(400); v1 = a.ev(STAIR); same = lambda v: max(math.dist(v[k], v0[k]) for k in ('foot', 'top')) < .02 and v['n'] == v0['n']; o = {'in the middle': len(v1['land']) == 1 and v1['land'][0] >= 36 and abs(v1['climbs'][0] - v1['climbs'][1]) <= 1 and same(v1) or v1, 'its marks': (len(dots(a, 'land')), len(dots(a, 'deep'))) == (1, 1)}; a.shot('SR76-in')
+    p = dots(a, 'land')[0]['p']; q = dots(a, 'pt')[-2]['p']; grab(a, p, q, hold=True); o['says where'] = (a.ev('__rg.ui.hover') or {}).get('text', '').startswith('after riser'); a.shot('SR76-slide'); a.p.mouse.up(); a.w(400); v2 = a.ev(STAIR); o['further up'] = v2['climbs'][0] > v1['climbs'][0] and same(v2) and abs(v2['land'][0] - v1['land'][0]) < 1 or v2
+    p = dots(a, 'deep')[0]['p']; c = dots(a, 'land')[0]['p']; grab(a, p, (p[0] + (p[0] - c[0]) * .5, p[1] + (p[1] - c[1]) * .5)); v3 = a.ev(STAIR); o['deeper'] = v3['land'][0] > v2['land'][0] + 4 and same(v3) or v3; a.shot('SR76-deep'); a.p.mouse.dblclick(*a.at(*dots(a, 'land')[0]['p'])); a.w(400); v4 = a.ev(STAIR); o['out'] = v4['land'] == [] and same(v4) and len(one_st(a)['runs']) == 1 or v4
+    [(a.key('Meta+z'), a.w(120)) for _ in range(4)]; o['four steps back'] = one_st(a) == st and steps(a) == n; return yes(o)
+
+@test('SR77', 'With a landing in it a free line is still one line: a dot past the landing bends it, the landing stays, and all of it can be built')
+def t(a):
+    free(a); a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(300); v0 = a.ev(STAIR); D = dots(a, 'pt'); o = {'dots on both sides': len(D) >= 3}; d = D[-2]['p'] if len(D) > 3 else D[1]['p']; grab(a, d, (d[0] + 1.5, d[1])); v = a.ev(STAIR); o['bent'] = len(v['land']) == 1 and v['climbs'] == v0['climbs'] and max(math.dist(v[k], v0[k]) for k in ('foot', 'top')) < .02 and v['T'] != v0['T'] or v; o['sound'] = sound(a) == [] or sound(a); a.shot('SR77')
+    return yes(o)
+
+@test('SR78', 'A landing in a straight stair and in a stair drawn run by run: the treads keep their depth and the top moves on. A locked stair says why not')
+def t(a):
+    o = {}; two_levels(a); a.tool('stairs'); a.tile('Straight'); a.click(20, 28); a.click(20, 26); a.key('Enter'); a.w(400); k = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200); v0 = a.ev("(() => { const p = __rg.A.stairs[0]; return p && [p.n, p.T]; })()"); a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(400); v = a.ev(STAIR); o['straight'] = v['n'] == v0[0] and abs(v['T'] - v0[1]) < .01 and v['land'][0] >= 36 and len(v['climbs']) == 2 or (v0, v); a.shot('SR78')
+    two_levels(a); L_stair(a); v1 = a.ev(STAIR); a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(400); v2 = a.ev(STAIR); o['run by run'] = len(v2['land']) == len(v1['land']) + 1 and v2['n'] == v1['n'] and abs(v2['T'] - v1['T']) < .01 or (v1, v2)
+    k = list(a.st('stairs'))[0]; a.ev(f"__rg.commit({{ t: 'setStair', id: '{k}', set: {{ lock: true }}, label: 'Lock' }}), 0"); a.w(200); st = one_st(a); a.ev(f"__rg.studio.api.pull.land('{k}'), 0"); a.w(200); o['locked'] = one_st(a) == st and 'Locked' in a.ev('__rg.studio.note.textContent'); return yes(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

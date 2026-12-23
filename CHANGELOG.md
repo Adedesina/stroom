@@ -10,6 +10,11 @@
 - Stairs can be copied, cut, pasted and duplicated. Ctrl+Z takes back the last point of a line while it is being drawn.
 - Four examples with their files, pictures and click counts are in `docs/geometry/examples/stairs`.
 
+Offset, landings and fixes:
+- **Offset** (O) for shapes: the same outline further in or out, by pointing or by a number. A planter is one outline now and its hollow is that outline 4 in further in: nothing is drawn twice. Works on a picked shape, and in 3D on a flat face or the side of a wall.
+- **Put in a landing** in any stair, a curved one too. Slide it along the stair, pull it deeper, double-click it away. The foot and the top of a curved stair stay where they are.
+- **Fix** beside each thing the code speaks against in a stair, and **Fix all**. Point to see it, tap to do it.
+
 Then the loose ends:
 - In a stair that turns back beside itself, the side wall between the flights keeps its height at the landing (it fell to 31 in where 38 was asked, now at least 35), and a handrail dips 2 in at most where a climb ends in a level.
 - A handrail on top of a side wall, and a bracket beside a post, no longer share a face with what they touch, so nothing flickers.

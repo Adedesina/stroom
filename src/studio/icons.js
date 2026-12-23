@@ -27,6 +27,7 @@ export const ICONS = Object.fromEntries([
   A('grid', { t: 'Structural grid', c: `${circ(8, 5, 2.4)}${circ(17, 5, 2.4)}`, s: 'M8 7.4v14M17 7.4v14M3 12h18.5M3 18h18.5', f: 1 }),
   // circulation
   A('stair', { t: 'Stair', c: 'M2.8 20.2h4.6v-4H12v-4h4.6v-4h4.6v12z', s: 'M4.5 11.6 14.4 3', f: 1 }),
+  A('landing', { t: 'Landing', c: 'M2.8 20.5v-3.4h3.6v-3.4h9.8v-3.4h3.6V6.900h1.400v13.600z', s: 'M6.8 8.300h9M6.8 8.300l2-2M6.8 8.300l2 2M15.800 8.300l-2-2M15.800 8.300l-2 2', f: 1 }),
   A('ramp', { t: 'Ramp', c: 'M2.8 19.5 21.2 11.5v8z', s: 'M4.5 14 19.5 7.4M4.5 14v4M19.5 7.4v4', f: 1 }),
   A('lift', { t: 'Elevator', c: 'M4.5 3.5h15v14h-15z', s: 'M4.5 3.5 19.5 17.5M19.5 3.5 4.5 17.5', f: 'M7.5 19.6h9v1.8h-9z', k: 'M7.5 19.6h9v1.8h-9z' }),
   // floors
