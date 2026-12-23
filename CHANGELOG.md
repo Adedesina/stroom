@@ -6,6 +6,7 @@
 - It can stand on open floor too, like a kitchen island, and at any angle. Tab puts it on the other side of its line.
 - Sliding doors, hinged doors, drawers or no doors. An open closet shows its rail and the clothes on it. A counter can have a sink, a cooktop, or a gap for a fridge or a range.
 - The checks know about it: a run that is too short to turn its corner, that stands across a door, or that something else stands in, is flagged. Nothing is moved or corrected for you.
+- A flat rug under a door is no longer said to block it.
 - The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
 - Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
 

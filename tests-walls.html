@@ -7,7 +7,7 @@
 // Every test builds a state from ops, solves it with the real engine (walls.js through analyze), and checks the
 // evaluated geometry with exact numbers: no overlap between walls, the junction outline, where trimmed ends land,
 // and that the 3D solids are the plan outlines extruded. Pictures are rendered with the app's own renderer.
-import { TEST_SHELL, baseState, applyOp, cloneState } from './src/model.js';
+import { OPEN_SITE, TEST_SHELL, baseState, applyOp, cloneState } from './src/model.js';
 import { analyze } from './src/analyze.js';
 import { draw } from './src/render.js';
 import { intersect, union, ringArea, arcInfo, centerline, closest, tidyRing, boxOf } from './src/walls.js';
@@ -412,6 +412,11 @@ sec('PERF', 'fast enough to solve on every drag frame');
   });
   cv.remove(); document.getElementById('sheet').append(outC); window.__sheet = outC;
 }
+sec('W25', 'a rug under a door');
+{ // the same piece on the floor in the way of a door: a rug (nothing high) lets it open, a box does not
+  const at = (h) => { const s = baseState(OPEN_SITE); [W('n', 0, 0, 30, 0), W('e', 30, 0, 30, 30), W('s', 30, 30, 0, 30), W('w', 0, 30, 0, 0), { t: 'addDoor', id: 'd', wall: 's', s: 12, width: 6 }].forEach((o) => applyOp(s, o)); const g = analyze(s).doors[0], P = g.swingPoly, x = Math.round(P.reduce((a, q) => a + q[0], 0) / P.length) - 2, y = Math.round(P.reduce((a, q) => a + q[1], 0) / P.length) - 2; applyOp(s, { t: 'addFurn', id: 'b', type: 'block', x, y, rot: 0, w: 30, d: 30, h }); return analyze(s).checks.filter((c) => c.rule === 'doorSwing' && c.furn === 'b').length; };
+  ok('a rug under it: nothing to say', at(0) === 0, `${at(0)}`); ok('a box 30 in high in the same place: red', at(30) === 1, `${at(30)}`); }
+
 const ids = Object.keys(results);
 document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass: ${ids.map((k) => `${k} ${results[k] ? '✓' : '✗'}`).join(' · ')}</p>`;
 window.__wallTests = { passes, fails, results };
