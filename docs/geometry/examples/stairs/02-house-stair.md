@@ -28,16 +28,17 @@ The first click near the wall stands the stair against it; the second place is t
 ## What the checks said
 
 - The app's own check, with its clash check: nothing on either level, no red and no advice.
+- With the code checks on, which are advice: 9 in open under the handrail (posts 5 in apart close it), risers over 7 in, and a wall upstairs in the landing at the top.
 - Saved, opened again on an empty table: every level and all 53 parts of the stair the same, and the check still says nothing.
 - IFC, read by IfcOpenShell: valid, 37 closed solids for 53 parts, volume off by less than one part in a million. The kind of stair: `STRAIGHT_RUN_STAIR`; IfcStairFlight STRAIGHT, IfcMember STRINGER, IfcMember MEMBER, IfcRailing HANDRAIL.
 
 ## Left out
 
 - **A handrail at the wall.** There is one rail, at the open side.
-- **A newel post, and two or three balusters to a tread.** The app sets at most one post on a tread. The gaps between posts are about 10 in: too wide for a house with children, and the app does not say so.
+- **A newel post, and two or three balusters to a tread.** The posts here stand one to a tread, about 10 in apart: too wide for a house with children. The app now says so with the code checks on, and sets them as close as one asks (Apart). This example was drawn before that and is left as it was.
 - **The rail going on over the guard upstairs.** The guard is a low wall, not a railing like that of the stair.
 - **Oak as a word.** The material is called Wood.
 
 ## Pictures
 
-`3d`, `3d-above`, `3d-hall` (both floors), `plan`, `section` (through the stair), `detail`, and the file itself, `02-house-stair.stroom.json`. The plan and the section are the app's window with only the drawing left on it (its own key `\`), in the saved file opened again, at two pixels to a point. The 3D views and the detail are the app's own saved pictures, cut to what is drawn and made smaller. The view has no perspective, so the picture from eye height is a low view from outside; the open front is there to look in. At this size the outline of the posts is as wide as they are, so they look grey; they are of wood.
+`inside` (the app's Stand inside), `3d`, `3d-above`, `3d-hall` (both floors), `plan`, `section` (through the stair), `detail`, and the file itself, `02-house-stair.stroom.json`. The plan and the section are the app's window with only the drawing left on it (its own key `\`), in the saved file opened again, at two pixels to a point. The 3D views and the detail are the app's own saved pictures, cut to what is drawn and made smaller. The view has no perspective, so the picture from eye height is a low view from outside; the open front is there to look in. At this size the outline of the posts is as wide as they are, so they look grey; they are of wood.

@@ -18,6 +18,7 @@ import { clipMesh, normals } from './loft.js';
 import { railMesh, stairMesh } from './stairs.js';
 import { isMade } from './stairdraw.js';
 import { stairMeshes } from './stairlook.js';
+import { createInside } from './inside.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -192,13 +193,15 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const m = new THREE.ShaderMaterial({
       uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1 }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
       vertexShader: `uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB; ${turn ? 'attribute vec3 nA; attribute vec3 nB;' : ''}
-        void main(){ ${turn ? `float za = (modelViewMatrix*vec4(nA,0.0)).z, zb = (modelViewMatrix*vec4(nB,0.0)).z; if (${turn === 'edge' ? 'max(za, zb) < 1e-4' : 'za * zb > 0.0'}) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''} vec4 a = projectionMatrix*modelViewMatrix*vec4(iA,1.0); vec4 b = projectionMatrix*modelViewMatrix*vec4(iB,1.0);
+        void main(){ vec4 va = modelViewMatrix*vec4(iA,1.0), vb = modelViewMatrix*vec4(iB,1.0); bool eye = projectionMatrix[2][3] < -0.5; vec3 to = eye ? -0.5*(va.xyz+vb.xyz) : vec3(0.0,0.0,1.0);      // eye: seen from a place (inside.js), not from far away
+          if (eye) { float n = -0.16; if (va.z > n && vb.z > n) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; } if (va.z > n) va = mix(va, vb, (n-va.z)/(vb.z-va.z)); else if (vb.z > n) vb = mix(vb, va, (n-vb.z)/(va.z-vb.z)); }
+          ${turn ? `float za = dot((modelViewMatrix*vec4(nA,0.0)).xyz, to), zb = dot((modelViewMatrix*vec4(nB,0.0)).xyz, to); if (${turn === 'edge' ? 'max(za, zb) < 1e-4' : 'za * zb > 0.0'}) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''} vec4 a = projectionMatrix*va; vec4 b = projectionMatrix*vb;
           vec2 na = a.xy/a.w, nb = b.xy/b.w; vec2 d = (nb-na)*uRes; float L = length(d); vec2 dir = L>1e-4 ? d/L : vec2(1.0,0.0); vec2 nrm = vec2(-dir.y, dir.x);
           float t = position.x; vec2 px = mix(na,nb,t)*uRes*0.5; px += nrm*position.y*uWidth*0.5 + dir*(t*2.0-1.0)*uWidth*0.5;
           // pulled toward the eye by about a pixel and a half of real distance, never over 6 in: a share of the view depth
           // would be several feet with a large site loaded, and the walls would show through the roof
           float lift = clamp(3.0/(projectionMatrix[1][1]*uRes.y), 0.05, 0.5) * abs(projectionMatrix[2][2]);
-          float z = mix(a.z/a.w, b.z/b.w, t) - min(lift, 0.0004); gl_Position = vec4(px*2.0/uRes, z, 1.0); }`,
+          float z = mix(a.z/a.w, b.z/b.w, t) - min(lift, 0.0004); if (eye) { vec2 d2 = -vec2(va.z, vb.z), l2 = min(min(vec2(0.02) + d2*3.0/(projectionMatrix[1][1]*uRes.y), vec2(0.5)), d2*0.3); vec2 q = -projectionMatrix[2][2] + projectionMatrix[3][2]/(d2-l2); z = mix(q.x, q.y, t); } gl_Position = vec4(px*2.0/uRes, z, 1.0); }`,
       fragmentShader: `uniform vec3 uColor; void main(){ gl_FragColor = vec4(uColor, 1.0); }`,
     });
     m.userData.w = LINE_PX[cls];
@@ -215,7 +218,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   function resize() {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
-    setWidths(); fitFrustum(w / h);
+    setWidths(); fitFrustum(w / h); inside.size(w / h);
   }
   const clear = (g) => { for (const c of [...g.children]) { g.remove(c); c.geometry?.dispose(); if (c.material && !lineMats.includes(c.material)) c.material.dispose(); } };
 
@@ -229,7 +232,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   }
 
   function update(s, A, cut, sel, G, ST) {
-    last = [s, A, cut, sel, G, ST]; const now = last, again = () => { if (last === now) update(...now); };
+    last = [s, A, cut, sel, G, ST]; inside.stale(); const now = last, again = () => { if (last === now) update(...now); };
     let topFt = 0;
     const L = L0; applyQuality();
     // the surroundings are only built again when they or the style change
@@ -508,7 +511,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (Math.abs(t.y - ny) > 1e-4) { const dy = ny - t.y; t.y += dy; camera.position.y += dy; }
     const ty = [0, ex * GAP + 1, ex * 2 * GAP + 4];
     labels.forEach((l, i) => {
-      proj.set(bounds.x1 + 5, ty[i], (bounds.z0 + bounds.z1) / 2).project(camera);
+      proj.set(bounds.x1 + 5, ty[i], (bounds.z0 + bounds.z1) / 2).project(lens());
       l.style.opacity = String(Math.max(0, Math.min(1, (ex - 0.25) * 1.6)));
       l.style.left = ((proj.x * 0.5 + 0.5) * el.clientWidth + 8) + 'px'; l.style.top = ((-proj.y * 0.5 + 0.5) * el.clientHeight - 6) + 'px';
     });
@@ -523,7 +526,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   controls.addEventListener('change', () => { if (!api.noAdapt) bump(); });
   // whoever shows something over the view hears of a frame that differs from the one before it
   let seen = '', turn = 0;
-  const told = () => { const k = `${turn}|${ex}|${moving}|${camera.zoom}|${camera.matrixWorld.elements.map((n) => n.toFixed(3))}|${el.clientWidth}x${el.clientHeight}`; if (k !== seen) { seen = k; api.onframe(renderer.domElement); } };
+  const told = () => { const k = `${turn}|${ex}|${moving}|${camera.zoom}|${lens().fov}|${lens().matrixWorld.elements.map((n) => n.toFixed(3))}|${el.clientWidth}x${el.clientHeight}`; if (k !== seen) { seen = k; api.onframe(renderer.domElement); } };
   function loop() {
     if (!running) return;
     // a lightly underdamped spring: the stack opens with a small settle, so it feels physical
@@ -538,14 +541,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const q = Math.abs(d) < 0.002 ? d : d * (1 - 0.78 ** Math.max(1, dt / 16.7)), v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
-    if (arrow) arrow.fit(); layout(); controls.update(); renderer.render(scene, camera); if (api.onframe) told(); requestAnimationFrame(loop);
+    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); renderer.render(scene, lens()); if (api.onframe) told(); requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
   // Everything here is in inches, in the space of the level being edited: x right, y down the plan, z up from its floor. clientX and clientY are the pointer's.
   const at3 = ([x, y, z]) => new THREE.Vector3(x / 12, z / 12, y / 12), S3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], D3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], on3 = (o, d, t) => [o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t];
   const wallsUp = () => gWall.position.y;      // how far the walls and shapes are lifted off their floor, when the layers are drawn apart
   function rayAt(x, y) {      // the line of sight under the pointer: { o, d }, d one inch long
-    const r = renderer.domElement.getBoundingClientRect(), a = ((x - r.left) / r.width) * 2 - 1, b = 1 - ((y - r.top) / r.height) * 2; camera.updateMatrixWorld(); const p = new THREE.Vector3(a, b, -1).unproject(camera), q = new THREE.Vector3(a, b, 1).unproject(camera).sub(p).normalize();
+    const r = renderer.domElement.getBoundingClientRect(), a = ((x - r.left) / r.width) * 2 - 1, b = 1 - ((y - r.top) / r.height) * 2; const cam = lens(); cam.updateMatrixWorld(); const p = new THREE.Vector3(a, b, -1).unproject(cam), q = new THREE.Vector3(a, b, inside.on ? 0.5 : 1).unproject(cam).sub(p).normalize();
     return { o: [p.x * 12, p.z * 12, (p.y - toolY) * 12], d: [q.x, q.z, q.y] };
   }
   const meshOfT = (t) => t.mesh || (t.mesh = keepMade(t.of, t.key + (t.own ? `|${t.own.cuts.map((c) => c.mesh.t.length)}` : ''), t.make));
@@ -568,7 +571,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       return (face = { frame: { o: q, u, v }, n: F.n, outline: set(F.outline), holes: F.holes.map(set), area: F.area, curved: F.curved, of: F.of });
     } }); return out;
   }
-  const toClient = (p) => { const v = at3(p); v.y += toolY; v.project(camera); const r = renderer.domElement.getBoundingClientRect(); return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height]; };
+  const toClient = (p) => { const v = at3(p); v.y += toolY; const cam = lens(); if (cam !== camera && v.clone().applyMatrix4(cam.matrixWorldInverse).z > -0.15) return [-1e5, -1e5]; v.project(cam); const r = renderer.domElement.getBoundingClientRect(); return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height]; };
   // what a tool shows: one thing in each place, gone when set to null. It lies over the building and stays when the building is drawn again
   const shown = { ghost: null, face: null, draft: null, arrow: null }; let arrow = null;
   function put(k, make) { const was = shown[k]; if (was) { gTool.remove(was); was.traverse((q) => { if (!q.userData.kept) q.geometry?.dispose(); if (q.material) { const i = toolMats.indexOf(q.material); if (i >= 0) toolMats.splice(i, 1); q.material.dispose(); } }); } shown[k] = make ? make() : null; if (shown[k]) { gTool.add(shown[k]); setWidths(); } turn++; }
@@ -591,26 +594,33 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     draft(P, { closed = false, dots = P, small = [], more = [] } = {}) { put('draft', P?.length && (() => { const g = new THREE.Group(), segs = []; for (const [L, shut] of [[P, closed], ...more.map((q) => [q.L, q.closed])]) { const Q = L.map(at3); Q.forEach((a, i) => { const b = Q[i + 1] || (shut && Q.length > 2 ? Q[0] : null); if (b) segs.push(a.x, a.y, a.z, b.x, b.y, b.z); }); } dots = [...(dots || []), ...more.flatMap((q) => q.dots || [])]; const l = toolLine(segs, 'section', true); if (l) g.add(l);
       for (const [size, color, L] of [[9, L0.deep, dots], [6, L0.paper, dots], [5, L0.deep, small]]) { if (!L.length) continue; const p = new THREE.Points(new THREE.BufferGeometry().setFromPoints(L.map(at3)), new THREE.PointsMaterial({ color, size: size * PR, sizeAttenuation: false, depthTest: false, transparent: true })); p.renderOrder = size > 8 ? 21 : 22; p.frustumCulled = false; g.add(p); } return g; })); },
     // the arrow one takes hold of to pull: at a point, the way dir. It keeps its size on the screen
-    arrow(at, dir) { arrow = null; put('arrow', at && (() => { const g = new THREE.Group(), v = at3(dir).normalize(), M = () => ink({ depthTest: false }), a = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.7, 10), M()), b = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.32, 20), M()); a.position.y = 0.35; b.position.y = 0.84; a.renderOrder = b.renderOrder = 23; g.add(a, b); g.position.copy(at3(at)); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v); g.fit = () => g.scale.setScalar((58 * (camera.right - camera.left)) / camera.zoom / (el.clientWidth || 1)); g.fit(); g.at = at; g.dir = dir; arrow = g; return g; })); },
+    arrow(at, dir) { arrow = null; put('arrow', at && (() => { const g = new THREE.Group(), v = at3(dir).normalize(), M = () => ink({ depthTest: false }), a = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.7, 10), M()), b = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.32, 20), M()); a.position.y = 0.35; b.position.y = 0.84; a.renderOrder = b.renderOrder = 23; g.add(a, b); g.position.copy(at3(at)); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v); g.fit = () => g.scale.setScalar(inside.on ? (116 * Math.tan(lens().fov * Math.PI / 360) * lens().position.distanceTo(g.getWorldPosition(new THREE.Vector3()))) / (el.clientHeight || 1) : (58 * (camera.right - camera.left)) / camera.zoom / (el.clientWidth || 1)); g.fit(); g.at = at; g.dir = dir; arrow = g; return g; })); },
     // is the pointer on that arrow?
     onArrow(x, y, near = 12) { if (!arrow) return false; const a = toClient(arrow.at), l = Math.hypot(...arrow.dir) || 1, b = toClient(on3(arrow.at, arrow.dir, (arrow.scale.x * 12) / l)), w = [b[0] - a[0], b[1] - a[1]], q = w[0] ** 2 + w[1] ** 2, t = q ? Math.max(0, Math.min(1, ((x - a[0]) * w[0] + (y - a[1]) * w[1]) / q)) : 0; return Math.hypot(x - a[0] - w[0] * t, y - a[1] - w[1] * t) < near; },
     // false while something is dragged, so that the view keeps still. Say it before the view hears of the pointer going down (a listener that captures), or in the middle of a turn
-    orbit(on) { controls.enabled = !!on; if (!on) aim = null; },
-    clear() { for (const k of Object.keys(shown)) put(k, null); arrow = null; controls.enabled = true; },
+    orbit(on) { controls.enabled = !!on && !inside.on; inside.hold(!on); if (!on) aim = null; },
+    clear() { for (const k of Object.keys(shown)) put(k, null); arrow = null; controls.enabled = !inside.on; inside.hold(false); },
   };
+  // ---------- standing inside ----------
+  const inside = createInside({
+    canvas: renderer.domElement, groups: () => [gFloor, gFurn, gWall], ground: () => toolY, busy: () => !controls || !!api.busy?.(), moved: (say) => { bump(); api.inside?.(true, say ?? ''); }, out: () => api.letOut?.(), extent: () => extent,
+    // the stairs of this level, the picked one first, then the longest
+    stairs: () => { const sel = last?.[3], L = (last?.[1]?.stairs || []).filter((p) => !p.lift && p.path?.length > 1); return L.sort((a, b) => (sel?.has?.(b.id) ? 1 : 0) - (sel?.has?.(a.id) ? 1 : 0) || b.n - a.n).map((p) => { const [a, b] = p.path, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, X = p.path.map((q) => q[0]), Z = p.path.map((q) => q[1]), mid = (Q) => (Math.min(...Q) + Math.max(...Q)) / 2; return { foot: new THREE.Vector3(a[0] * FT, toolY, a[1] * FT), way: new THREE.Vector3((b[0] - a[0]) / l, 0, (b[1] - a[1]) / l), mid: new THREE.Vector3(mid(X) * FT, toolY + p.rise / 24, mid(Z) * FT) }; }); },
+  });
+  const lens = () => (inside.on && !kept ? inside.cam : camera);
   const api = {
     ...tool,
     get scene() { return scene; },
     // is all of the building in the picture?
-    whole() { if (!extent) return true; camera.updateMatrixWorld(); const { x0, x1, z0, z1, top } = extent; return [x0, x1].every((x) => [z0, z1].every((z) => [0, top].every((y) => { const v = new THREE.Vector3(x, y, z).project(camera); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1; }))); },
+    whole() { if (!extent || inside.on) return true; camera.updateMatrixWorld(); const { x0, x1, z0, z1, top } = extent; return [x0, x1].every((x) => [z0, z1].every((z) => [0, top].every((y) => { const v = new THREE.Vector3(x, y, z).project(camera); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1; }))); },
     // more: points (inches) that have to be in the picture as well
-    frame: (more) => { if (kept) return; aim = null; const was = extent; if (extent && Array.isArray(more) && more.length) { const x = more.map((p) => p[0] / 12), z = more.map((p) => p[1] / 12), y = more.map((p) => p[2] / 12 + toolY), on = !extent.bare && !extent.lot; extent = { x0: Math.min(...x, ...(on ? [extent.x0] : [])), x1: Math.max(...x, ...(on ? [extent.x1] : [])), z0: Math.min(...z, ...(on ? [extent.z0] : [])), z1: Math.max(...z, ...(on ? [extent.z1] : [])), top: Math.max(...y, on ? extent.top : 0, 1), lot: false, low: true }; } frameUp(true); extent = was; bump(); },
+    frame: (more) => { if (kept) return; if (inside.on) { inside.again(); return; } aim = null; const was = extent; if (extent && Array.isArray(more) && more.length) { const x = more.map((p) => p[0] / 12), z = more.map((p) => p[1] / 12), y = more.map((p) => p[2] / 12 + toolY), on = !extent.bare && !extent.lot; extent = { x0: Math.min(...x, ...(on ? [extent.x0] : [])), x1: Math.max(...x, ...(on ? [extent.x1] : [])), z0: Math.min(...z, ...(on ? [extent.z0] : [])), z1: Math.max(...z, ...(on ? [extent.z1] : [])), top: Math.max(...y, on ? extent.top : 0, 1), lot: false, low: true }; } frameUp(true); extent = was; bump(); },
     show(s, A, cut, sel, G, ST) { turn++; resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
     face(P, n, room, high = 0) {
-      if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; lockIso(iso); } return; }
+      if (P) this.stand(false); if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; lockIso(iso); } return; }
       if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null;
       const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, Math.max(5, high / 2 - 2), (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
       const along = [(b[0] - a[0]) * FT / len, (b[1] - a[1]) * FT / len], v = new THREE.Vector3(n[0] + along[0] * 0.32, 0.42, n[1] + along[1] * 0.32).normalize();
@@ -621,8 +631,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     look: () => L0,
     setStyle(next) { turn++; S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },
     bump,
-    setExploded(on) { exTarget = on ? 1 : 0; },
+    setExploded(on) { if (on) this.stand(false); exTarget = on ? 1 : 0; },
     exploded: () => exTarget === 1,
+    // stand in the building, seen in perspective (inside.js), or come out again. api.inside hears of every change: whether one is in, and what stands in the way
+    stand(on) { if (!!on === inside.on || (on && !extent)) return; if (on) { aim = null; exTarget = ex = exV = 0; layout(); controls.enabled = false; inside.enter(); } else { inside.leave(); controls.enabled = true; } setWidths(); bump(); api.inside?.(inside.on, ''); },
+    standing: () => inside.on, eyes: () => ({ wide: inside.wide, tall: inside.tall, ...inside.where() }), setLens: (v) => inside.lens(v), setEyes: (v) => inside.eyes(v),
     iso: () => iso,
     eye: () => ({ az: (controls.getAzimuthalAngle() * 180) / Math.PI, tilt: 90 - (controls.getPolarAngle() * 180) / Math.PI }),      // which way the eye looks from, and how far down
     setIso(on) { iso = !!on; if (kept) return; lockIso(iso); if (iso) { const v = camera.position.clone().sub(controls.target), d = v.length(), a = controls.getAzimuthalAngle(); camera.position.set(controls.target.x + d * Math.sin(ISO) * Math.sin(a), controls.target.y + d * Math.cos(ISO), controls.target.z + d * Math.sin(ISO) * Math.cos(a)); controls.enableDamping = false; aim = corner(a); aimTo = performance.now() + 300; } bump(); },
@@ -631,7 +644,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       gTool.visible = false;
       const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio(), wasMoving = moving; moving = false; api.noAdapt = true;
       renderer.setPixelRatio(3); renderer.setSize(w, h, false); hatchU.value = L0.F.hatch; spU.value = 4.2 * 3; setWidths();
-      layout(); renderer.render(scene, camera);
+      layout(); inside.frame(); renderer.render(scene, lens());
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);

@@ -20,6 +20,15 @@ Then the loose ends:
 - "Save a picture" of a drawing sheet has the whole section on it. It used to cut the top off.
 - In 3D the view settles on its corner as fast on a slow computer as on a quick one.
 
+Standing inside, and what a stair has to be to be climbed:
+- **Stand inside**, a tile in the 3D view: the building seen in perspective by somebody standing in it, eyes 64 in up. Drag to look, click a floor or a step to go there, or walk with the wheel or the arrow keys, up the stairs too. Walls stop you, and so does an edge without a guard. Lens and Eye height are two knobs. Esc comes out again. "Save a picture" saves what you see.
+- A stair that turns so far that it comes out over its own steps, with no floor to step off on, now says so.
+- With the code checks on, a stair is measured where it is narrowest: treads on the inside of a free line, a foot that is pulled in, each run's own tread. New advice: no handrail, a handrail too low or too high, a side that is open where one can fall, treads that change within one climb, open risers, an uncomfortable step. A stair round a pole is held to the numbers for spiral stairs.
+- Posts under a handrail can stand as close as you ask (type Apart): several on each tread, a row of balusters.
+- A low wall under the high end of a stair is no longer called a wall in the stair, and two stairs that pass well over each other no longer count as overlapping.
+- The card of a stair shows up to three problems, and says how many more there are.
+- Repaired: a handrail on top of a steep wall hung above it, some brackets held on to nothing, a rail stood on one post, and the landing of a stair on strings with plain treads lay 1½ in too low.
+
 ## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
 - A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope it into a roof. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.

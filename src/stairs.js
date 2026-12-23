@@ -278,6 +278,7 @@ function finished(pl, st, slab) {
   if (o.length && onto(pl, o)) {
     const low = [...pl.steps, ...pl.landings].filter((x) => pl.rise - slab - x.top < RULES.stairHead.value).sort((p, q) => p.top - q.top)[0], fl = low && lay.flights.find((f) => (low.i ? low.i > f.i0 && low.i <= f.i0 + f.n : f.land === low)), t = fl && Math.max(0, (low.i ? fl.ts[low.i - fl.i0 - 1] : fl.L) - ((st.build.finish?.nose ?? 1) + 0.25) / CELL);
     if (fl && (fl.k || t)) { const w = big(outsideOf(pl, 0, { run: fl.k, t })); if (w.length && onto(pl, w, [0.05, 0.15, 0.3]) < 0.3) { pl.wells = w; pl.from = { run: fl.k, t }; } }
+    if (onto(pl, pl.wells, [0.05, 0.15, 0.3]) >= 0.3) pl.noFloor = true;      // staircheck.js says it
   }
   return pl;
 }

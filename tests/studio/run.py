@@ -1650,6 +1650,56 @@ def t(a):
             out.push([hold, da, '', c.clashes.length + c.open.length + c.flicker.length, +wall.toFixed(2), +rail.toFixed(2)]); } return out; }""")
     return len(r) == 21 and all(q[2] == '' and q[3] == 0 and q[4] >= 35 and q[5] >= 33.95 for q in r), str(r)
 
+# ---- standing inside, and what a staircase has to be to be climbed (src/inside.js, src/staircheck.js): SR54 to SR59 ----
+def sr_in(a):      # a stair, then inside through the 3D view's own tile
+    free(a, ((12, 16), (30, 16)), 'Enter', 'Slab'); st = one_st(a); a.key('Escape'); a.key('3'); a.w(900); a.p.click('.tac [data-k=inside]'); a.w(700); a.p.set_viewport_size({'width': 900, 'height': 620}); a.w(500); return st      # small, so that a computer without a graphics card draws it in time
+sr_eye = lambda a: a.ev('__rg.v3d.eyes()')
+sr_wheel = lambda a, n: [(a.p.mouse.wheel(0, -100), a.w(40)) for _ in range(n)]
+
+@test('SR54', 'Stand inside: the 3D view is seen from 64 in over the floor, a few paces before the foot of the stair and facing it, in perspective; Escape comes out of it, the building cut or whole as it was, and the view outside is where it was')
+def t(a):
+    free(a, ((12, 16), (30, 16)), 'Enter', 'Slab'); st = one_st(a); a.key('Escape'); a.key('3'); a.w(900); a.p.click('.tac [data-k=cut]'); a.w(400); was = a.ev('[__rg.ui.whole, __rg.ui.cut]'); p0 = a.ev('__rg.v3d.toClient([60, 60, 0])'); a.p.click('.tac [data-k=inside]'); a.w(700); e = sr_eye(a); a.shot('SR54'); o = {}
+    foot = (st['x'] * 6, st['y'] * 6); d = ((e['x'] - foot[0]) ** 2 + (e['y'] - foot[1]) ** 2) ** .5; o['before the foot'] = e['x'] < foot[0] and 30 < d < 400; o['on the floor, eyes at 64 in'] = abs(e['z']) < .3 and abs(e['eye'][2] - 64) < .5; o['whole, not cut'] = a.ev('[__rg.ui.whole, __rg.ui.cut]') == [True, False]
+    near, far = [a.ev("([x, y]) => { const a = __rg.v3d.toClient([x, y, 0]), b = __rg.v3d.toClient([x, y, 60]); return Math.hypot(a[0] - b[0], a[1] - b[1]); }", [e['x'] + (foot[0] - e['x']) * k, e['y'] + (foot[1] - e['y']) * k]) for k in (.5, 1.5)]; o['perspective: what is near is larger'] = near > 1.8 * far > 0
+    a.key('Escape'); a.w(600); p1 = a.ev('__rg.v3d.toClient([60, 60, 0])'); o['out again'] = not a.ev('__rg.v3d.standing()') and a.ev('__rg.ui.in3d') and a.ev('[__rg.ui.whole, __rg.ui.cut]') == was; o['the view outside is as it was'] = abs(p0[0] - p1[0]) < 1 and abs(p0[1] - p1[1]) < 1; return all(o.values()) and not a.errors, str(o)
+
+@test('SR55', 'Inside, the wheel walks: up the stair step by step, no step higher than a riser, to the floor above; back down again; a wall stops you, and dragging turns the head without moving the feet')
+def t(a):
+    st = sr_in(a); o = {}; pl = a.ev('(() => { const p = __rg.A.stairs[0]; return { R: p.R, rise: p.rise }; })()'); Z = [sr_eye(a)['z']]; x, y = a.ev("(() => { const r = document.querySelector('#view3d canvas').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()"); a.p.mouse.move(x, y)
+    for _ in range(45): a.p.mouse.wheel(0, -60); a.w(20); Z.append(sr_eye(a)['z'])      # nine inches at a time
+    a.shot('SR55'); o['climbs to the floor above'] = abs(max(Z) - pl['rise']) < .2; o['nine inches on is two risers at most'] = all(b - c < 2 * pl['R'] + .2 for c, b in zip(Z, Z[1:]))
+    e = sr_eye(a); a.p.mouse.down(); a.p.mouse.move(x + 200, y + 30, steps=6); a.p.mouse.up(); a.w(200); f = sr_eye(a); o['dragging only turns'] = abs(e['x'] - f['x']) < .01 and abs(e['z'] - f['z']) < .01 and abs(e['yaw'] - f['yaw']) > 5
+    return all(o.values()) and not a.errors, f"{o}; heights {[round(z) for z in Z[::7]]}"
+
+@test('SR56', 'Inside, a click on the floor goes there, the arrow keys walk and turn, and Lens and Eye height are typed or turned; walls stop you before you are in them')
+def t(a):
+    sr_in(a); o = {}; e = sr_eye(a); x, y = a.ev("(() => { const r = document.querySelector('#view3d canvas').getBoundingClientRect(); for (let v = .7; v > .5; v -= .02) { const q = [r.x + r.width * .3, r.y + r.height * v]; if (document.elementFromPoint(...q)?.closest('#view3d canvas')) return q; } })()"); a.p.mouse.click(x, y); a.w(900); f = sr_eye(a); o['a click goes there'] = ((e['x'] - f['x']) ** 2 + (e['y'] - f['y']) ** 2) ** .5 > 12 and abs(f['z']) < .3
+    a.p.keyboard.down('ArrowLeft'); a.w(500); a.p.keyboard.up('ArrowLeft'); a.w(150); g = sr_eye(a); o['the arrow turns'] = g['yaw'] < f['yaw'] - 5 and abs(g['x'] - f['x']) < .01
+    for _ in range(18): a.p.mouse.wheel(0, -200); a.w(20)
+    h = sr_eye(a); R = a.ev("(() => { const X = Object.values(__rg.state.walls).flatMap((w) => [w.x1, w.x2]), Y = Object.values(__rg.state.walls).flatMap((w) => [w.y1, w.y2]); return [Math.min(...X) * 6, Math.min(...Y) * 6, Math.max(...X) * 6, Math.max(...Y) * 6]; })()"); o['a wall stops you'] = R[0] < h['x'] < R[2] and R[1] < h['y'] < R[3]
+    a.p.locator('.kn[aria-label="Lens"]').first.focus(); a.p.keyboard.press('ArrowRight'); a.w(150); o['lens'] = sr_eye(a)['wide'] == 76; k = a.p.locator('.kn[aria-label="Eye height"]').first; k.focus(); a.p.keyboard.type('44'); a.p.keyboard.press('Enter'); a.w(500); o['eyes at 44'] = abs(sr_eye(a)['eye'][2] - sr_eye(a)['z'] - 44) < .5; a.shot('SR56'); return all(o.values()) and not a.errors, f'{o} walls {R}, stopped at {h["x"]:.0f}, {h["y"]:.0f}'
+
+@test('SR57', 'Save a picture, while one stands inside, saves what is seen from there; the plan, the elevation and the tools still open from inside')
+def t(a):
+    sr_in(a); o = {}
+    with a.p.expect_download() as d: a.p.click('#sShot')
+    f = SHOTS / 'SR57-saved.png'; d.value.save_as(f); o['a picture'] = f.stat().st_size > 20000; a.key('1'); a.w(500); o['plan'] = not a.ev('__rg.ui.in3d'); a.shot('SR57-plan'); a.key('3'); a.w(700); o['outside again in 3D, or still inside'] = a.ev('__rg.ui.in3d'); a.ev("(__rg.v3d.standing() || document.querySelector('[data-k=inside]').click(), 0)"); a.w(400); a.key('2'); a.w(700); a.shot('SR57-elevation'); o['elevation'] = bool(a.ev('!!__rg.studio.api.elev')); a.key('Escape'); a.w(300); a.key('t'); a.w(400); o['stair tool'] = a.ev('__rg.ui.tool') == 'stair' and not a.ev('__rg.ui.in3d'); return all(o.values()) and not a.errors, str(o)
+
+SR_SENSE = "(() => __rg.A.checks.filter((c) => c.stair).map((c) => ({ key: c.key.split(':').slice(2).join(':'), msg: c.msg, kind: c.kind || '', rule: c.rule })))()"
+@test('SR58', 'A stair is checked where it is narrowest: treads on the inside of a free line, a foot pulled in, a missing handrail, an open side more than 30 in up, uneven treads; all as code advice, only when it is asked for')
+def t(a):
+    free(a, ((12, 25), (24, 24), (27, 18), (27, 7)), 'Enter', 'Slab'); o = {}; code = lambda on: a.ev('(v) => (__rg.ui.lens.code = v, __rg.recompute(), 0)', on); keys = lambda: [c['key'] for c in a.ev(SR_SENSE)]; set_ = lambda b: a.ev("(b) => { const s = Object.values(__rg.state.stairs)[0]; __rg.commit({ t: 'setStair', id: s.id, set: b(s) }); return 0; }".replace('b(s)', b), 0)
+    code(False); o['nothing unless asked'] = not any(k.split(':')[0] in ('open', 'gap', 'norail', 'walk', 'narrow', 'pace', 'even') for k in keys()); code(True); k0 = keys(); set_("{ build: { ...s.build, side: { l: null, r: null }, rail: { l: null, r: null } } }"); a.w(300); k1 = keys(); o['no handrail, both sides open'] = 'norail' in k1 and 'open:l' in k1 and 'open:r' in k1
+    set_("{ runs: s.runs.map((r) => ({ ...r, wide: [{ u: 0, l: 12, r: 12 }, { u: .5, l: 18, r: 18 }, { u: 1, l: 18, r: 18 }] })) }"); a.w(300); m = [c['msg'] for c in a.ev(SR_SENSE) if c['key'] == 'width']; o['narrowest place'] = bool(m) and '24 in' in m[0]; a.shot('SR58')
+    set_("{ build: { ...s.build, rail: { l: { prof: { k: 'round', w: 1.5, h: 1.5 }, up: 36, off: 1.5, end: 'straight', hold: 'posts', every: 5, mat: 'steel' }, r: null } } }"); a.w(700); n = a.ev("async () => { const D = await import('/src/stairdraw.js'), K = await import('/src/stairclash.js'), p = __rg.A.stairs[0], P = D.partsFor(p).parts, c = K.clashesOf(P); return [P.filter((q) => q.part === 'post').length, p.n, c.clashes.length + c.open.length + c.flicker.length]; }"); k2 = keys(); o['posts 5 in apart are balusters, and close that side'] = n[0] > 1.6 * n[1] and n[2] == 0 and 'gap:l' not in k2 and 'open:l' not in k2 and 'open:r' in k2; a.shot('SR58-balusters')
+    o['walls 36 in high close the sides'] = (set_("{ build: { ...s.build, side: { l: { thick: 5, up: 36, mat: 'plaster', cap: 'soft', end: 'round', past: 0 }, r: { thick: 5, up: 36, mat: 'plaster', cap: 'soft', end: 'round', past: 0 } } } }"), a.w(300), not any(k.startswith('open') for k in keys()))[2]; return all(o.values()) and not a.errors, f'{o}; as drawn {k0}; bare {k1}'
+
+@test('SR59', 'A stair that turns so far that it comes out over its own steps, with nothing to step off on, is told so as geometry; a low wall under the high end of a stair is no wall in the stair, one as high as the room is')
+def t(a):
+    two_levels(a); a.tool('stairs'); a.tile('Straight'); page(a, 'Make'); a.tile('On strings'); a.click(20, 20); a.click(18, 21); a.key('Enter'); a.w(300); a.p.click('#sMoreSet'); a.w(300); f = lambda n: a.p.locator('.ctx .stg').get_by_label(n, exact=True).first; o = {}; off = lambda: [c for c in a.ev(SR_SENSE) if c['key'] == 'off']
+    (a.p.click('.stg-h[data-g="Size"]') if not f('Run 1 turns').count() else None); f('Run 1 turns').fill('360 right'); f('Run 1 turns').press('Enter'); a.w(600); o['once round is fine'] = off() == []; f('Run 1 turns').fill('470 right'); f('Run 1 turns').press('Enter'); a.w(600); q = off(); o['too far round is told'] = len(q) == 1 and q[0]['kind'] == 'geometry'; a.shot('SR59')
+    free(a, ((12, 16), (30, 16)), 'Enter', 'Slab'); way = lambda h: (a.ev("(o) => (__rg.commit(o), 0)", {'t': 'addWall', 'id': 'u', 'x1': 27, 'y1': 11, 'x2': 27, 'y2': 21, 'thick': 4, 'kind': 'wall', **({'height': h} if h else {})}), a.w(400), any(c['key'] == 'wall' for c in a.ev(SR_SENSE)), a.ev("(__rg.commit({ t: 'delWall', id: 'u' }), 0)"))[2]; o['a low wall under it'] = not way(36); o['a wall through it'] = way(None); return all(o.values()) and not a.errors, f'{o}; {q}'
+
 @test('SR23', 'The Finish page of such a stair: what its steps are of, and a hidden light. A stair as before keeps the tiles it had')
 def t(a):
     st = free(a, make='Slab'); page(a, 'Finish'); a.tile('Steps of wood'); a.tile('Light at both sides'); q = one_st(a)['build']; k = a.ev('async (id) => { const m = await import("/src/stairdraw.js"), r = m.partsFor(__rg.A.stairs.find((x) => x.id === id)); return [r.say || "", r.parts.filter((p) => p.part === "lightstrip").length]; }', st['id']); a.shot('SR23')

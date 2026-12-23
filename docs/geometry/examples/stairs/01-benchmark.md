@@ -30,6 +30,8 @@ The script reads places from the drawing to know where to point: the faces of th
 ## What the checks said
 
 - The app's own check: nothing on either level, no red and no advice. As a control, with the gap in the gallery wall taken away the same check turns red.
+- With the code checks on, which are advice: no handrail, risers over 7 in, two risers and a tread come to 28.3 in, and one flight climbs 16 ft where the code wants a landing.
+- While it is drawn, the stair is told in red to run into the low wall of the gallery, until the gap in that wall is made.
 - Saved, opened again on an empty table: every level and all 57 parts of the stair the same.
 - IFC, read by IfcOpenShell: valid, 57 closed solids as in the app, volume off by less than one part in ten million; one curved flight, two guardrails, two lights.
 
@@ -38,10 +40,9 @@ The script reads places from the drawing to know where to point: the faces of th
 - **The tree.** The app has no plants.
 - **The soft roll of the ceiling edge** at the opening. The edge of a floor is square.
 - **Marble on the floor in front.** Shapes have no marble, so it is plain.
-- **The eye inside the room.** The 3D view has no perspective and always looks from outside. The main picture looks in from the front, 9° down; `3d-below` looks 8° up, to show the opening. No single picture shows both the bed and the opening, as a photo from inside would.
 
 The door on the left and the open front are only there to get in and to look in.
 
 ## Pictures
 
-`3d`, `3d-below`, `3d-above` (the arrival at the gallery), `plan`, `plan-gallery`, `section` (through the bed, over the plan), `detail`, and the file itself, `01-benchmark.stroom.json`.
+`inside` (somebody standing in the room, eyes 5 ft 4 in up: the app's Stand inside, saved with its Save a picture), `inside-app` (the same with the app's panels), `3d`, `3d-below`, `3d-above` (the arrival at the gallery), `plan`, `plan-gallery`, `section` (through the bed, over the plan), `detail`, and the file itself, `01-benchmark.stroom.json`.

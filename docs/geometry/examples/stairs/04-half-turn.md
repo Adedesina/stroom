@@ -30,6 +30,7 @@ The stair itself, with its landing, its walls and its light, is four clicks on t
 ## What the checks said
 
 - The app's own check, with its clash check: nothing on either level, no red and no advice.
+- With the code checks on, which are advice: risers over 7 in, and 19 ft of the opening upstairs with no guard.
 - Saved, opened again on an empty table: every level and all 60 parts of the stair the same, and the check still says nothing.
 - IFC, read by IfcOpenShell: valid, 43 closed solids for 60 parts, volume off by less than one part in a million. The kind of stair: `HALF_TURN_STAIR`; IfcStairFlight STRAIGHT, IfcSlab LANDING, IfcRailing GUARDRAIL, IfcRailing HANDRAIL, IfcLightFixture NOTDEFINED.
 

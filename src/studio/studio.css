@@ -504,3 +504,5 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .stg { display: grid; max-height: min(52vh, 430px); overflow-y: auto; scrollbar-width: none; margin: 0 -8px; padding: 0 8px; } .studio .stg section + section { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); } .studio .stg-h { display: flex; justify-content: space-between; width: 100%; min-height: 29px; align-items: center; border: 0; background: none; padding: 0; font-weight: 500; text-align: left; cursor: pointer; } .studio .stg-h .quiet { font-weight: 400; } .studio .stg .fs { padding: 0 0 6px 10px; }
 .studio .stg-s { appearance: none; -webkit-appearance: none; text-align-last: right; cursor: pointer; } .studio .stg-s option { color: #111211; background: #fff; }
 .studio .gone { display: none !important; } .studio .tac-stairs .tr-f.bad { max-width: none; }
+.studio .eyes { display: flex; gap: 6px; } .studio .eyes[hidden] { display: none; }
+.studio .tr-in > [hidden] { display: none; }

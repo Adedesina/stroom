@@ -28,6 +28,7 @@ The stair is drawn as a short straight one with two clicks, then told to turn: "
 ## What the checks said
 
 - The app's own check, with its clash check: nothing on either level, no red and no advice.
+- With the code checks on, which are advice: treads 6.3 in deep where a spiral stair needs 6.75, 12.8 in open under the handrail, 6 in open between the treads, risers over 7 in, a wall upstairs in the landing at the top, and no way from the front door to the foot.
 - Saved, opened again on an empty table: every level and all 37 parts of the stair the same, and the check still says nothing.
 - IFC, read by IfcOpenShell: valid, 21 closed solids for 37 parts, volume off by less than one part in a million. The kind of stair: `SPIRAL_STAIR`; IfcStairFlight SPIRAL, IfcMember STRINGER, IfcMember POST, IfcMember MEMBER, IfcRailing HANDRAIL.
 - The check does not look at shapes one draws oneself. There are none here.

@@ -9,7 +9,7 @@
 // Only what is really let into something is cut out of it by csg.js: a tread's end in a stringer, a bracket's foot on a wall, its top under the rail.
 import * as csg from './csg.js';
 import { triangulate, volume, plate, mapped } from './loft.js';
-import { CELL, WRAP, around, layoutOf, plan, noseLine, under, capRound } from './stairline.js';
+import { CELL, WRAP, around, layoutOf, plan, noseLine, under, capRound, postsAt } from './stairline.js';
 
 const { READY } = csg, minus = (a, l) => tidy(csg.minus(a, l)), joined = (l) => tidy(csg.joined(l));
 const I = (x) => x / CELL, lerp = (a, b, k) => a + (b - a) * k, mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)], clamp = (x, a, b) => Math.max(a, Math.min(b, x)), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (a) => Math.hypot(a[0], a[1]);
@@ -173,7 +173,7 @@ function build(pl, ctx) {
   for (const l of lay.lands) {
     const fl = lay.flights[l.k], low = M.strings ? l.top - tt - 6 : M.stepped ? Math.max(0, l.top - tt - M.waist) : Math.max(0, l.level);
     l.less(M.strings ? Math.max(I(rt), gap ? I(gap.d) : 0) : fl.e).forEach((r, i) => meet(put(`landing:${l.k}${i ? `.${i}` : ''}`, 'landing', 'structure', `Landing ${l.k + 1}`, own, slabOf(pinned(r), low, l.top - tt), { run: fl.runs[fl.runs.length - 1] }), `waist:${l.k}`, `waist:${l.k + 1}`));
-    if (F && tt) l.less(fl.e).forEach((r, i) => put(`landtop:${l.k}${i ? `.${i}` : ''}`, 'landing', 'finish', `Floor of landing ${l.k + 1}`, stone, slabOf(pinned(r), l.top - tt, l.top), { run: fl.runs[fl.runs.length - 1] }));
+    if (tt) l.less(fl.e).forEach((r, i) => put(`landtop:${l.k}${i ? `.${i}` : ''}`, 'landing', F ? 'finish' : 'structure', `Floor of landing ${l.k + 1}`, stone, slabOf(pinned(r), l.top - tt, l.top), { run: fl.runs[fl.runs.length - 1] }));
   }
   // ----- the pole a tight spiral turns round -----
   for (const [i, p] of lay.poles.entries()) { if (lay.wing[p.wall]) continue; const O = Array.from({ length: 48 }, (_, j) => [p.at[0] + p.r * Math.cos(Math.PI * j / 24), p.at[1] + p.r * Math.sin(Math.PI * j / 24)]); put(p.wall ? `side:${p.wall}` : `pole:${i}`, p.wall ? 'sidewall' : 'post', 'structure', p.wall ? `${p.wall === 'l' ? 'Left' : 'Right'} side wall, a solid round pole` : 'Pole', p.mat || own, slabOf(O, 0, p.top), { smooth: true }); }
@@ -223,18 +223,20 @@ function build(pl, ctx) {
     // ----- brackets off a wall, or posts on the steps -----
     const c = (s) => { const a = at(s), e = at(s + 0.05), f = at(s - 0.05), k = (r.z(s + 0.05) - r.z(s - 0.05)) / (len(sub(e.p, f.p)) * CELL || 1); return { ...a, k, x: a.p[0] * CELL, y: a.p[1] * CELL, top: r.z(s), mid: r.z(s) - P.h / 2 * Math.sqrt(1 + k * k), low: r.z(s) - P.h * Math.sqrt(1 + k * k) }; };
     const pole = lay.poles.find((p) => p.wall === x || p.side === x);
-    if (r.hold === 'brackets' || (pole && r.inn < I(6) && narrow(lay, r, sg) < 2.2)) {
-      if (r.hold !== 'brackets') notes.push(`${r.name} is held off the pole: the steps are too narrow there for posts.`);
+    const S = r.hold === 'brackets' ? [] : postsAt(lay, r, sg), slim = r.hold !== 'brackets' && S.length < 2;
+    if (slim && !w && !pole) { parts.splice(parts.findIndex((p) => p.id === id), 1); notes.push(`${r.name} is left out: the steps are too narrow for posts there, and no wall stands beside them to hold it.`); continue; }
+    if (r.hold === 'brackets' || slim || (pole && r.inn < I(6) && narrow(lay, r, sg) < 2.2)) {
+      if (r.hold !== 'brackets') notes.push(`${r.name} is held off the ${pole ? 'pole' : 'wall'}: the steps are too narrow there for posts.`);
       const L0 = s0 + Math.min(I(9), (s1 - s0) * 0.12), L1 = s1 - Math.min(I(9), (s1 - s0) * 0.12), dist = flat.reduce((a, p, i) => a + (i ? len(sub(p, flat[i - 1])) : 0), 0), num = Math.max(2, Math.ceil(dist * 0.8 / clamp(+q.every || 36, 8, 96)) + 1);
       for (let i = 0; i < num; i++) {
         let s = lerp(L0, L1, i / (num - 1)); const near = r.N.find((n) => n.cor && Math.abs(n.s - s) < I(5)); if (near) s = near.s + (s < near.s ? -1 : 1) * I(5); const a = c(s), nn = [a.n[0], a.n[1], 0], zb = a.low - 1.9, host = pole ? null : piece(lay, w, s, 7), face = pole ? len(sub(a.p, pole.at)) * CELL - pole.r * CELL : D, topw = pole ? 1e9 : w.top(s) - capRound(w, w.thick); if (!pole && !host) continue; let L, foot;
-        if (a.k > 1.2) { L = [[a.x + nn[0] * (face + 0.25), a.y + nn[1] * (face + 0.25), a.mid], [a.x, a.y, a.mid]]; foot = disc([a.x + nn[0] * face, a.y + nn[1] * face, a.mid], nn.map((v) => -v), 1.25, -0.2, 0.25); }      // beside a pole it climbs steeply: straight out to it
+        if (a.k > 1.2 && a.mid + 1.4 < topw) { L = [[a.x + nn[0] * (face + 0.25), a.y + nn[1] * (face + 0.25), a.mid], [a.x, a.y, a.mid]]; foot = disc([a.x + nn[0] * face, a.y + nn[1] * face, a.mid], nn.map((v) => -v), 1.25, -0.2, 0.25); }      // beside a pole it climbs steeply: straight out to it
         else if (zb + 1.4 < topw) { const rr = Math.min(1.25, face * 0.6), F0 = [a.x + nn[0] * (face + 0.25), a.y + nn[1] * (face + 0.25), zb], e = [a.x + nn[0] * rr, a.y + nn[1] * rr, zb]; L = [F0, e, ...[1, 2, 3, 4].map((j) => { const g = Math.PI / 8 * j; return [a.x + nn[0] * rr * (1 - Math.sin(g)), a.y + nn[1] * rr * (1 - Math.sin(g)), zb + rr * (1 - Math.cos(g))]; }), [a.x, a.y, a.mid]]; foot = disc([a.x + nn[0] * face, a.y + nn[1] * face, zb], nn.map((v) => -v), 1.25, -0.2, 0.25); }
         else { const wd = D + w.thick / 2, c0 = [a.x + nn[0] * wd, a.y + nn[1] * wd], zt = w.top(s), rr = Math.min(1.25, wd * 0.45, Math.max(0.3, (zb - zt) * 0.8)); if (zb < zt + 0.6) L = [[c0[0], c0[1], zt - 1], [c0[0], c0[1], Math.max(zt + 0.4, a.mid)], [a.x, a.y, a.mid]]; else L = [[c0[0], c0[1], zt - 1], [c0[0], c0[1], zb - rr], ...[1, 2, 3].map((j) => { const g = Math.PI / 8 * j; return [c0[0] - nn[0] * rr * (1 - Math.cos(g)), c0[1] - nn[1] * rr * (1 - Math.cos(g)), zb - rr + rr * Math.sin(g)]; }), [c0[0] - nn[0] * rr, c0[1] - nn[1] * rr, zb], [a.x + nn[0] * 0.8, a.y + nn[1] * 0.8, zb], [a.x + nn[0] * 0.23, a.y + nn[1] * 0.23, zb + 0.23], [a.x, a.y, zb + 0.8], [a.x, a.y, a.mid]]; foot = disc([c0[0], c0[1], zt], [0, 0, 1], Math.min(1.25, w.thick * 0.38), -1, 0.25); }
         const side = [-nn[1], nn[0], 0]; let g = joined([foot, rod(L, a.k > 1.2 ? Math.min(0.25, 0.3 * P.h) : 0.25, side)]); if (!g.say) g = minus(g, [local(s, 5), pole ? poleMesh(pole, a.k > 1.2 ? a.mid : zb) : host]); const b = put(`bracket:${x}:${i + 1}`, 'bracket', 'rail', `Bracket ${i + 1}`, mat, g.say ? g : biggest(g), { smooth: true }); meet(b, id, `side:${x}`); }
     } else {
-      const rad = 0.5, S = [], every = Math.max(I(6), I(+q.every || 36)); lay.flights.forEach((fl, fi) => { const s = r.marks[fi].s0, ok = []; for (let i = 0; i < fl.n - 1; i++) { const t = (fl.ts[i] + fl.ts[i + 1]) / 2 - nt, h = fl.half(t)[sg < 0 ? 0 : 1] - r.inn, g = (1 - sg * fl.bend(t) * h) * (fl.ts[i + 1] - fl.ts[i]) * CELL; if (g > Math.max(2 * rad + 0.35, R / 1.7)) ok.push([s + t, fl.h0 + (i + 1) * R]); } let at0 = -1e9; ok.forEach((o, i) => { if (o[0] - at0 >= every - fl.T * 0.5 || i === ok.length - 1) { if (i === ok.length - 1 && o[0] - at0 < fl.T * 0.9 && at0 > -1e8) return; S.push(o); at0 = o[0]; } }); const l = lay.lands[fi]; if (l) { const a = r.marks[fi].s1, b = r.marks[fi + 1].s0, g = b - a, m = Math.floor(g / every); for (let j = 1; j <= m; j++) S.push([a + g * j / (m + 1), l.top]); } if (fl.last && fl.e > I(2)) S.push([r.marks[fi].s1 + Math.max(fl.e / 2, I(1)), fl.top]); });
-      if (S.length < 2) notes.push(`${r.name} has steps too narrow for posts there.`); const o = RODS.map(([a, b]) => [a * rad, b * rad]);
+      const rad = 0.5;
+      const o = RODS.map(([a, b]) => [a * rad, b * rad]);
       S.forEach(([s, z0], i) => { const a = c(s), seg = [[a.x, a.y, z0], [a.x, a.y, a.mid]]; if (a.mid - z0 < 4) return; const g = minus(skin(seg.map((p) => o.map(([u, v]) => back([p[0] + u, p[1] + v, p[2]]))), [o, o]), [local(s, 5)]); meet(put(`post:${x}:${i + 1}`, 'post', 'rail', `Post ${i + 1}`, mat, g.say ? g : biggest(g), { smooth: true }), id); });
     }
   }

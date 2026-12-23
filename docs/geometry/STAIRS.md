@@ -30,7 +30,7 @@ Mirror, turn, move, copy, split over levels, save, undo and branch must carry th
 
 ## 2. The files
 New: `src/stairline.js` (the line, the widths, the map from (along, across) to plan; pure), `src/stairparts.js` (the solids; pure), `src/stairclash.js` (the check; pure, written apart from the solids),
-`src/stairdraw.js` (plan lines cut from the solids), `src/stairpull.js` (drawing and pulling by pointer), `src/studio/stairdetail.js` (the detail view), `src/studio/stairmake.js` (the tray page).
+`src/staircheck.js` (what a stair has to be to be climbed; pure), `src/inside.js` (the eye inside the building), `src/stairdraw.js` (plan lines cut from the solids), `src/stairpull.js` (drawing and pulling by pointer), `src/studio/stairdetail.js` (the detail view), `src/studio/stairmake.js` (the tray page).
 Stairs' own: `src/stairs.js`, the stair tray and stair card. Edits to `app, view3d, render, elevation, built, ifc, model, studio.js, card.js, trays.js` are **a few lines that call the new files**.
 Never touch `slope, follow, carve, solids, shapes, shapetool, shapetray` (another session works there).
 
@@ -56,12 +56,24 @@ Written from this page alone, never by reading how the parts are made.
 - Red in the app as **geometry** when a part passes through another (`kindOf`), in plain words, and shown where. Headroom is geometry only when somebody of 5 ft 8 in cannot pass; the code number is advice.
 - Run on the benchmark, the examples, and 1,000 random stairs (seeded, repeatable; the seeds and what they cover are written down). A random stair that cannot be built must be **refused with a reason**, and the share refused is reported; refusing is not a way to pass.
 
+### Can it be climbed: `stairSense(pl, walled)`
+`src/staircheck.js`, asked by `analyze.js`. Measured on the line and the widths as drawn, at every tread, not on the numbers typed in.
+- **Geometry, always said:** a stair that comes out over its own steps, where the opening leaves no floor to step off on.
+- **Code, only when the code checks are on** (`rules.js` has each number and its source): the narrow end of a turning tread and its depth 12 in in; the narrowest width; the shallowest run; treads that change by more than 3/8 in within one climb; no handrail; a handrail outside 34 to 38 in; a side open where the drop is over 30 in and no wall, guard or shape stands along it; more than 4 in open under a handrail, between posts, or between treads without risers. A stair of one run round a pole has the numbers for spiral stairs.
+- **A rule of thumb,** labelled so: two risers and a tread come to 22 to 27 1/2 in.
+- Walls lower than the stair above them stand under it, not in it. Two stairs over one place count as overlapping only where they do meet in height; where one passes less than 80 in over the other, the headroom is told.
+- Posts asked for closer than a tread is deep are balusters: alike on every tread, evenly round a landing, each whole on one step.
+- `tests/bench/stairs_audit.mjs` measures the made solids: every part held down to the floor, every step one riser, landings on their height, slab as thick as asked.
+
 ## 6. The tool (one way)
 Stairs, then on the plan: **click along where people walk, double-click or Enter at the top.** Two clicks = a straight stair. More = one smooth line through them. It stands at once, whole, with the look last used. No choosing of kind first.
 - Pull: a dot on the line bends it; a dot at either edge widens it there; the foot and the top move. A dot can be added by pulling the line and taken away by a double-click. Live, snapped, number shown while pulling, a typed number sets it. Undo is one step per pull. In plan and in 3D (side height, underside depth, rail height).
 - Landings: the way runs are drawn today keeps working (start, end, next start). A U with a landing is that.
 - The tray's **Make** page: four looks in plain words, each only a set of the values above (all still editable): Sculpted, On strings, Slab, As before. Then few values, those used most; the rest on the card or by clicking the part itself in the detail view.
 - Follow the Studio's look exactly (glass, monochrome, no emoji, short labels, existing tray, knob and card parts).
+
+### Standing inside
+A tile of the 3D view, `src/inside.js`: a perspective camera at the eyes of somebody of 5 ft 8 in (64 in), the lens 75 degrees wide, both to be turned. Every step is measured on the solids that are drawn, so stairs are climbed riser by riser; a wall, a ceiling lower than the head and an edge without a guard stop you. First place: a few paces before the foot of the stair, facing it.
 
 ## 7. The detail view
 Opened from the stair card. The stair's own section, cut through the **real parts** along the walking line (unrolled where it is curved) and across it at any step, with a round "magnifier" for: nosing, foot, head, handrail and bracket, side wall cap, underside, light. Filters: **Structure, Finish, Rail, Light, Sizes**. Point at a part: its name, material and sizes; click it: change them there.
