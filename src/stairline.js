@@ -182,7 +182,7 @@ function layout(pl, ctx) {
     const s = S[x], base = I(M.ts), all = lay.flights.flatMap((fl) => fl.bits.map((b) => ({ ...b, fl }))), P = all.filter((b) => tight(b, sg));
     for (const b of P) { const q = 1 / Math.abs(b.f.c), O = add(b.f.s, b.f.v, 1 / b.f.c), rad = q - halfAt(b.f, 0)[sg < 0 ? 0 : 1], hi = pl.rise + Math.max(36, s?.up || 0, (B.rail?.[x]?.up || 0) + 2); if (!lay.poles.some((p) => len(sub(p.at, O)) < 0.05)) lay.poles.push({ at: O, r: rad, top: hi, side: x, wall: s && P.length === all.length ? x : null, mat: s?.mat || (s ? 'plaster' : null) }); }
     if (P.length && P.length === all.length) { if (s) notes.push(`The ${SIDE[x]} side wall is a solid round pole: the turn leaves no room for more.`); if (s?.on?.pts?.length > 1 && !lay.say) wing(lay, x, sg, s, lay.poles[0], no); continue; }
-    if (M.strings) { const w = offset(lay, sg, () => base, { from: -I(M.lead), base: 0 }); if (w.bad) { if (!P.length) no(`There is no room for the ${SIDE[x]} stringer: ${w.bad}.`); } else lay.side[`string-${x}`] = w; }
+    if (M.strings) { const w = offset(lay, sg, () => base, { from: -I(M.lead), base: 0 }); if (w.bad) { if (!P.length) no(`There is no room for the ${SIDE[x]} stringer: ${w.bad}.`); } else { w.soft = 1.3; lay.side[`string-${x}`] = w; } }      // its top rounds off tighter than a rail's: at the head it would dip below the last nosing
     if (s) wall(lay, x, sg, s, base, no, ctx); 
   }
   for (const [x, sg] of [['l', -1], ['r', 1]]) if (B.rail?.[x]) railing(lay, x, sg, B.rail[x], no);
@@ -373,7 +373,7 @@ function meets(lay, no) {
   }
 }
 const I_ = (v) => v / CELL, near = (lay, k, step) => { const a = lay.flights[k - 1], n = a.i0 + a.n; return step >= n - 2 && step <= n + 2; }, beside = (lay, k, n) => n && (n.land === k - 1 || (n.fl && ((n.fl.k === k - 1 && n.t > n.fl.L - 3) || (n.fl.k === k && n.t < 3))));
-const nose = (lay, w, n) => { w.N0 ||= noseLine(lay, w.marks, 2.6 * lay.flights[0].T); return w.N0(n.s); };
+const nose = (lay, w, n) => { w.N0 ||= noseLine(lay, w.marks, (w.soft || 2.6) * lay.flights[0].T); return w.N0(n.s); };
 
 // how far the top edge of a wall is rounded over (inches), for a wall th thick
 export const capRound = (w, th) => (w.spec.cap === 'round' ? th / 2 : w.spec.cap === 'flat' ? 0 : Math.min(1.5, th * 0.22));

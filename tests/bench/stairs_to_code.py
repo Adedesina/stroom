@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stair example 01 put right by the building code, in the app as anybody sees it: opened, code advice switched on, the stair picked, "Fix all" tapped, saved (CLAUDE.md, HARD RULE: nothing is changed by the script itself).
 The photo it is made after has no landing and no handrail, so 01-benchmark stays as it is and this is a second file beside it.
-Run: ~/.venvs/stroom-e2e/bin/python tests/bench/stairs_to_code.py      OUT=folder writes elsewhere.   The sizes are test choices: this is not a real building, and what the app calls code is advice"""
+Run: ~/.venvs/stroom-e2e/bin/python tests/bench/stairs_to_code.py [pictures]      OUT=folder writes elsewhere.   The sizes are test choices: this is not a real building, and what the app calls code is advice"""
 import json, sys, time
 import stairs_benchmark as B
 from stairs_benchmark import OUT, T, X0, X1, Y0, Y1, Bench, look, sync_playwright
@@ -30,8 +30,9 @@ def main():
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch(channel='chrome', args=['--use-angle=metal']); new = lambda **k: Bench(b.new_context(viewport={'width': 1600, 'height': 1000}, accept_downloads=True, **k), url)
+            if 'pictures' in sys.argv: q = new(device_scale_factor=2); q.start(); pictures(q); r['errors'] = q.errors; b.close(); return bool(q.errors)
             h = new(); h.start(); r.update(fix(h)); print(json.dumps(r, indent=1, ensure_ascii=False), flush=True); was = h.ev(T.SAME); h.p.context.close(); q = new(device_scale_factor=2); q.start(); q.p.set_input_files('#file', str(OUT / f'{NAME}.stroom.json')); q.w(2500); q.level(1); q.w(500); r['opens the same'] = q.ev(T.SAME) == was; print('opens the same', r['opens the same'], flush=True); q.p.context.close()
-            q = new(); q.start(); pictures(q); r['errors'] = h.errors + q.errors; b.close()
+            q = new(device_scale_factor=2); q.start(); pictures(q); r['errors'] = h.errors + q.errors; b.close()
     finally: srv.terminate(); print('errors', r.get('errors'), round(time.time() - t), 's', flush=True)
     return bool(r.get('checks')) or r.get('after', {}).get('said') != []
 if __name__ == '__main__': sys.exit(main())
