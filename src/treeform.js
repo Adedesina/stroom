@@ -63,15 +63,16 @@ export function grow({ kind, r, h, seed = 7, free = null, d = null }) {
   // ---- the leaves, on the last twigs, turned to the light and hanging a little
   if (H.leaf) {
     const T = []; for (let i = 1; i < n; i++) if (deep[i] < (H.weep ? 9 : 4) && P[i].p[1] > y0 * 0.7) T.push(i); const want = T.length * H.tuft, take = Math.min(1, MOST / want), size = (H.size / 12) * clamp(Math.sqrt((r * h) / (H.stems > 1 ? 130 : 190)), 0.55, 2.6) / Math.sqrt(take);
-    for (const i of T) { const q = P[i].q || P[i].p, along = unit(sub(q, P[P[i].up].q || P[P[i].up].p)), a0 = g() * TAU, lit = clamp(0.6 * (q[1] - y0) / ch + 0.4 * Math.hypot(q[0], q[2]) / r, 0, 1); for (let m = 0; m < H.tuft; m++) { if (g() > take) continue; leafOn(out, q, along, a0 + m * 2.4, size * (0.7 + 0.55 * g()), g, D, H, deep[i] === 0 && !m, lit); } }
+    for (const i of T) { const q = P[i].q || P[i].p, along = unit(sub(q, P[P[i].up].q || P[P[i].up].p)), a0 = g() * TAU, lit = clamp(0.6 * (q[1] - y0) / ch + 0.4 * Math.hypot(q[0], q[2]) / r, 0, 1); for (let m = 0; m < H.tuft; m++) { if (g() > take) continue; leafOn(out, q, along, a0 + m * 2.4, size * (0.7 + 0.55 * g()), g, D, H, deep[i] === 0 && !m, lit, may); } }
   }
   return out;
 }
 // one leaf at a twig: a little away from it, its face towards the sky
-function leafOn(out, q, along, a, s, g, D, H, last, lit = 0.5) {      // lit: how near the light it hangs, 0 deep in the crown, 1 at its top and outside
+function leafOn(out, q, along, a, s, g, D, H, last, lit = 0.5, may = () => true) {      // lit: how near the light it hangs, 0 deep in the crown, 1 at its top and outside; may: where there is room
   const side = unit(Math.abs(along[1]) > 0.9 ? [1, 0, 0] : [along[2], 0, -along[0]]), up = [along[1] * side[2] - along[2] * side[1], along[2] * side[0] - along[0] * side[2], along[0] * side[1] - along[1] * side[0]];
   const o = last ? along : add(add([0, 0, 0], side, Math.cos(a)), up, Math.sin(a)), hang = H.weep ? 0.9 : 0.34, d = unit(add(add(o, along, 0.55), [g() - 0.5, -hang - g() * 0.4, g() - 0.5], 0.8)); let n = [0.5 * (g() - 0.5) + d[0] * 0.2, 1, 0.5 * (g() - 0.5) + d[2] * 0.2]; const f = n[0] * d[0] + n[1] * d[1] + n[2] * d[2]; n = unit(add(n, d, -f)); if (!Number.isFinite(n[0])) n = side;
-  out.leaves.push({ p: add(add(q, along, D * (g() - 0.5)), d, s * (0.25 + (H.spread || 0) * g())), d, n, s, c: clamp(0.02 + 0.5 * g() + 0.42 * lit + (last ? 0.12 : 0), 0, 1) });
+  const on = add(q, along, D * (g() - 0.5)), far = (H.spread || 0) * g(), fits = (p) => may(...p) && may(...add(p, d, s)), p = [far, 0].map((k) => add(on, d, s * (0.25 + k))).find(fits); const c = 0.02 + 0.5 * g(); if (!p) return;      // no room for it: it does not grow there
+  out.leaves.push({ p, d, n, s, c: clamp(c + 0.42 * lit + (last ? 0.12 : 0), 0, 1) });
 }
 const leaf = (out, p, d, n, s, c) => { d = unit(d); const f = n[0] * d[0] + n[1] * d[1] + n[2] * d[2]; out.leaves.push({ p, d, n: unit(add(n, d, -f)), s, c }); };
 
