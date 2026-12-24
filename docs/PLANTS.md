@@ -8,6 +8,10 @@ Every plant with a name can be found in Stroom, seen beside a person, turned in 
 - **Form, leaf, flower, season and size:** rows of our own (`tools/plants/rows`), written from general knowledge by a team of agents and checked by machine for form and for impossible sizes. **Recalled, to verify.** They are typical sizes, not a promise: the sheet of each plant says so.
 - **Not used:** Trefle's database. Its licence (ODbL) asks that everything built on it is shared the same way.
 
+62,210 plants have a row of their own: 27,937 species, 33,158 garden varieties, and forms and subspecies. 5,040 genera and every family have one too. So of all species 317,844 are grown from their genus and 20,029 from their family. Of the species with a row, 27,497 could be held against what Kew says of how they live; ten differed, and in those the row was right (a climbing paper mulberry, a rowan that lies on the ground).
+
+True mosses are not on Kew's list, which has only plants with veins. The ones used in gardens and on roofs are in `s-mosses.txt`.
+
 A plant without a row of its own is grown from its genus, or from its family, together with what Kew says of how it lives. The sheet says which: "It is grown from what is usual for Acer".
 
 ## A row
@@ -35,5 +39,7 @@ Add its row to a file in `tools/plants/rows`, then:
 | `src/plantpic.js` | draws it, beside a person 5 ft 8 in tall, on the same ground and in the same feet |
 | `src/plants.js`, `plantplan.js` | a plant in a drawing: its piece, and its sign in the plan |
 | `src/studio/flora.js`, `plant3d.js` | the shelf, the sheet of one plant, and View in 3D |
+
+The search also takes what a plant is for or like: `hedge`, `lawn`, `roof`, `shade tree`, `evergreen climber`, `white flowers`. A row that names a use first in its last field is shown before one that names it later.
 
 A drawing keeps the facts of its own plants in one line each, so it opens the same without the list, and also when the list has changed.

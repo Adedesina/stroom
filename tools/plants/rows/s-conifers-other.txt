@@ -11,12 +11,12 @@ Cupressus sempervirens 'Bolgheri'|Bolgheri Italian cypress, canker resistant Tus
 Cupressus sempervirens 'Garda'|Garda Italian cypress|flame|scale|0.1|E|green|||||25|3|40|medium|grey|screen native-eu native-as z7-10 street
 Cupressus sempervirens 'Gracilis'|Gracilis Italian cypress, slender pencil pine|flame|scale|0.1|E|green|||||20|3|30|slow|grey|screen native-eu native-as z7-10 pot
 Cupressus cashmeriana|Kashmir cypress, Bhutan weeping cypress, weeping blue cypress|weep|scale|0.1|E|blue|||||35|20|70|medium|brown|native-as z8-10
-Cupressus torulosa|Himalayan cypress, Bhutan cypress, West Himalayan cypress|pyramid|scale|0.1|E|green|||||50|20|90|medium|brown|native-as screen z8-10
-Cupressus funebris|Chinese weeping cypress, mourning cypress, funeral cypress|weep|scale|0.1|E|grey|||||45|25|65|medium|brown|native-as z7-9
+Cupressus torulosa|Himalayan cypress, Bhutan cypress, West Himalayan cypress|spire|scale|0.1|E|green|||||50|20|90|medium|brown|native-as screen z8-10
+Cupressus funebris|Chinese weeping cypress, mourning cypress, funeral cypress|weep|scale|0.1|E|green|||||45|25|65|medium|brown|native-as z7-9
 Cupressus duclouxiana|Yunnan cypress, Chinese blue cypress|flame|scale|0.1|E|blue|||||45|15|80|medium|brown|native-as z8-10
 Cupressus chengiana|Cheng's cypress, Minjiang cypress|pyramid|scale|0.1|E|green|||||35|15|60|medium|brown|native-as z7-9
 Cupressus dupreziana|Saharan cypress, Tassili cypress, tarout|pyramid|scale|0.1|E|grey|||||35|18|60|slow|brown|native-af z8-11
-Cupressus atlantica|Moroccan cypress, Atlas cypress, Cupressus dupreziana var. atlantica|pyramid|scale|0.1|E|blue|||||40|15|70|medium|brown|native-af z8-10
+Cupressus atlantica|Moroccan cypress, Atlas cypress, Cupressus dupreziana var. atlantica|spire|scale|0.1|E|blue|||||40|15|70|medium|brown|native-af z8-10
 Cupressus tonkinensis|Tonkin cypress, Vietnamese cypress|pyramid|scale|0.1|E|green|||||35|15|50|medium|brown|native-as z9-11
 Cupressus corneyana|Bhutan cypress, Corney's cypress|weep|scale|0.1|E|green|||||45|25|80|medium|brown|native-as z8-10
 Cupressus gansuensis|Gansu cypress|pyramid|scale|0.1|E|grey|||||35|15|60|medium|brown|native-as z7-9
@@ -24,7 +24,7 @@ Cupressus austrotibetica|South Tibet cypress|pyramid|scale|0.1|E|grey|||||40|18|
 Hesperocyparis macrocarpa|Monterey cypress, Cupressus macrocarpa, macrocarpa, Lambert cypress|cedar|scale|0.1|E|green|||||55|40|100|fast|brown|native-na z7-10 screen hedge
 Hesperocyparis macrocarpa 'Goldcrest'|Goldcrest cypress, Goldcrest Wilma, lemon cypress, Cupressus macrocarpa Goldcrest|flame|needle|0.3|E|lime|||||15|4|30|medium|brown|native-na z7-10 pot indoor hedge
 Hesperocyparis macrocarpa 'Wilma'|Wilma cypress, Wilma Goldcrest, lemon cypress, lemon scented cypress|flame|needle|0.3|E|lime|||||6|2|12|medium|brown|native-na z7-10 pot indoor
-Hesperocyparis macrocarpa 'Lutea'|golden Monterey cypress, Cupressus macrocarpa Lutea|pyramid|scale|0.1|E|gold|||||40|20|70|fast|brown|native-na z7-10 screen
+Hesperocyparis macrocarpa 'Lutea'|golden Monterey cypress, Cupressus macrocarpa Lutea|spire|scale|0.1|E|gold|||||40|20|70|fast|brown|native-na z7-10 screen
 Hesperocyparis macrocarpa 'Donard Gold'|Donard Gold Monterey cypress|flame|scale|0.1|E|gold|||||35|15|60|fast|brown|native-na z7-10 screen hedge
 Hesperocyparis macrocarpa 'Golden Pillar'|Golden Pillar Monterey cypress|flame|scale|0.1|E|gold|||||15|4|25|medium|brown|native-na z7-10 pot
 Hesperocyparis macrocarpa 'Golden Cone'|Golden Cone Monterey cypress|flame|scale|0.1|E|gold|||||20|6|35|medium|brown|native-na z7-10 screen
@@ -36,29 +36,29 @@ Hesperocyparis macrocarpa 'Greenstead Magnificent'|Greenstead Magnificent cypres
 Hesperocyparis macrocarpa 'Gold Spread'|Gold Spread cypress, golden groundcover macrocarpa|sprawl|scale|0.1|E|gold|||||3|8|4|medium|brown|native-na z7-10 groundcover
 Hesperocyparis macrocarpa 'Woking'|Woking dwarf Monterey cypress|mound|scale|0.1|E|green|||||3|2|5|slow|brown|native-na z7-10 pot
 Hesperocyparis macrocarpa 'Pygmaea'|dwarf Monterey cypress|cushion|scale|0.1|E|green|||||1.5|2|3|slow|brown|native-na z7-10 pot
-Hesperocyparis arizonica|Arizona cypress, rough-barked Arizona cypress, Cupressus arizonica|pyramid|scale|0.1|E|grey|||||40|22|60|medium|peeling|screen native-na z7-9 hedge
+Hesperocyparis arizonica|Arizona cypress, rough-barked Arizona cypress, Cupressus arizonica|spire|scale|0.1|E|grey|||||40|22|60|medium|peeling|screen native-na z7-9 hedge
 Hesperocyparis arizonica 'Fastigiata'|upright Arizona cypress, Cupressus arizonica Fastigiata|flame|scale|0.1|E|blue|||||30|8|45|medium|peeling|screen native-na z7-9 hedge
 Hesperocyparis arizonica 'Conica Glauca'|Conica Glauca Arizona cypress|flame|scale|0.1|E|blue|||||25|10|40|medium|peeling|screen native-na z7-9 hedge
-Hesperocyparis arizonica 'Glauca'|blue Arizona cypress, Cupressus arizonica Glauca|pyramid|scale|0.1|E|blue|||||35|18|55|medium|peeling|screen native-na z7-9 hedge
+Hesperocyparis arizonica 'Glauca'|blue Arizona cypress, Cupressus arizonica Glauca|spire|scale|0.1|E|blue|||||35|18|55|medium|peeling|screen native-na z7-9 hedge
 Hesperocyparis arizonica 'Clemson Greenspire'|Clemson Greenspire Arizona cypress|flame|scale|0.1|E|green|||||25|12|35|fast|peeling|screen native-na z7-9 hedge
-Hesperocyparis arizonica 'Golden Pyramid'|Golden Pyramid Arizona cypress|pyramid|scale|0.1|E|gold|||||18|10|30|medium|peeling|screen native-na z7-9
+Hesperocyparis arizonica 'Golden Pyramid'|Golden Pyramid Arizona cypress|spire|scale|0.1|E|gold|||||18|10|30|medium|peeling|screen native-na z7-9
 Hesperocyparis arizonica 'Chaparral'|Chaparral Arizona cypress|flame|scale|0.1|E|blue|||||20|8|30|medium|peeling|screen native-na z7-9
 Hesperocyparis arizonica 'Sulfurea'|Sulfurea Arizona cypress, sulphur Arizona cypress|flame|scale|0.1|E|lime|||||18|7|30|slow|peeling|screen native-na z7-9
 Hesperocyparis arizonica 'Raywood's Weeping'|Raywood's Weeping Arizona cypress, weeping Arizona cypress|weep|scale|0.1|E|blue|||||18|5|30|medium|peeling|screen native-na z7-9
-Hesperocyparis glabra|smooth Arizona cypress, smooth-barked Arizona cypress, Cupressus glabra, Cupressus arizonica var. glabra|pyramid|scale|0.1|E|blue|||||35|18|55|medium|red|screen native-na z6-9 hedge
+Hesperocyparis glabra|smooth Arizona cypress, smooth-barked Arizona cypress, Cupressus glabra, Cupressus arizonica var. glabra|spire|scale|0.1|E|blue|||||35|18|55|medium|red|screen native-na z6-9 hedge
 Hesperocyparis glabra 'Blue Ice'|Blue Ice cypress, Blue Ice Arizona cypress, Cupressus arizonica Blue Ice|flame|scale|0.1|E|silver|||||22|8|45|medium|red|screen native-na z6-9 hedge pot
 Hesperocyparis glabra 'Blue Pyramid'|Blue Pyramid Arizona cypress|flame|scale|0.1|E|blue|||||22|11|35|medium|red|screen native-na z6-9 hedge
-Hesperocyparis glabra 'Carolina Sapphire'|Carolina Sapphire cypress, Carolina Sapphire Arizona cypress|pyramid|scale|0.1|E|blue|||||28|14|40|fast|red|screen native-na z6-9 hedge cutflower
-Hesperocyparis glabra 'Silver Smoke'|Silver Smoke Arizona cypress|pyramid|scale|0.1|E|silver|||||25|14|35|medium|red|screen native-na z6-9
+Hesperocyparis glabra 'Carolina Sapphire'|Carolina Sapphire cypress, Carolina Sapphire Arizona cypress|spire|scale|0.1|E|blue|||||28|14|40|fast|red|screen native-na z6-9 hedge cutflower
+Hesperocyparis glabra 'Silver Smoke'|Silver Smoke Arizona cypress|spire|scale|0.1|E|silver|||||25|14|35|medium|red|screen native-na z6-9
 Hesperocyparis glabra 'Pyramidalis'|pyramidal Arizona cypress, Cupressus arizonica Pyramidalis|flame|scale|0.1|E|blue|||||30|10|50|medium|red|screen native-na z6-9 hedge
 Hesperocyparis glabra 'Limelight'|Limelight Arizona cypress|flame|scale|0.1|E|lime|||||15|5|22|slow|red|screen native-na z6-9 pot
 Hesperocyparis glabra 'Compacta'|dwarf Arizona cypress|mound|scale|0.1|E|blue|||||4|4|6|slow|red|screen native-na z6-9 pot
 Hesperocyparis lusitanica|Mexican cypress, cedar of Goa, Portuguese cypress, Cupressus lusitanica, ciprés mexicano|pyramid|scale|0.1|E|grey|||||55|30|95|fast|brown|screen native-na z8-11 hedge
 Hesperocyparis lusitanica 'Glauca Pendula'|weeping Mexican cypress, blue weeping Mexican cypress|weep|scale|0.1|E|blue|||||30|25|50|medium|brown|screen native-na z8-11
 Hesperocyparis lusitanica 'Brice's Weeping'|Brice's Weeping cypress|weep|scale|0.1|E|blue|||||30|20|45|medium|brown|screen native-na z8-11
-Hesperocyparis benthamii|Bentham's cypress, Mexican white cedar, Cupressus lusitanica var. benthamii|pyramid|scale|0.1|E|green|||||50|22|90|fast|brown|native-na screen z8-10
-Hesperocyparis abramsiana|Santa Cruz cypress, Cupressus abramsiana|pyramid|scale|0.1|E|green|||||30|18|50|fast|grey|native-na screen z8-10
-Hesperocyparis bakeri|Modoc cypress, Baker cypress, Siskiyou cypress, Cupressus bakeri|pyramid|scale|0.1|E|grey|||||30|15|60|slow|peeling|native-na z5-9
+Hesperocyparis benthamii|Bentham's cypress, Mexican white cedar, Cupressus lusitanica var. benthamii|spire|scale|0.1|E|green|||||50|22|90|fast|brown|native-na screen z8-10
+Hesperocyparis abramsiana|Santa Cruz cypress, Cupressus abramsiana|spire|scale|0.1|E|green|||||30|18|50|fast|grey|native-na screen z8-10
+Hesperocyparis bakeri|Modoc cypress, Baker cypress, Siskiyou cypress, Cupressus bakeri|spire|scale|0.1|E|grey|||||30|15|60|slow|peeling|native-na z5-9
 Hesperocyparis forbesii|Tecate cypress, Forbes cypress, Cupressus forbesii|open|scale|0.1|E|green|||||20|15|30|medium|red|native-na screen z8-10
 Hesperocyparis goveniana|Gowen cypress, Californian cypress, Cupressus goveniana|pyramid|scale|0.1|E|green|||||25|14|50|medium|brown|native-na z8-10
 Hesperocyparis guadalupensis|Guadalupe cypress, Guadalupe Island cypress, Cupressus guadalupensis|pyramid|scale|0.1|E|blue|||||40|25|60|fast|red|native-na screen z8-10
@@ -87,20 +87,20 @@ Hesperocyparis stephensonii|Cuyamaca cypress, Stephenson's cypress, Cupressus st
 × Hesperotropsis leylandii 'Hyde Hall'|Hyde Hall dwarf Leyland cypress|flame|scale|0.1|E|green|||||6|3|10|slow|brown|hedge z6-10 pot
 × Hesperotropsis leylandii 'Irish Mint'|Irish Mint Leyland cypress, Drabb|flame|scale|0.1|E|green|||||25|8|40|fast|brown|screen hedge z6-10
 × Hesperotropsis notabilis|Alice Holt cypress, Cupressocyparis notabilis|flame|scale|0.1|E|grey|||||40|15|75|fast|brown|screen z7-9
-× Hesperotropsis ovensii|Ovens cypress, Westonbirt cypress, Cupressocyparis ovensii|pyramid|scale|0.1|E|green|||||40|18|65|fast|brown|screen z7-9
-Callitropsis nootkatensis|Nootka cypress, Alaskan yellow cedar, yellow cypress, Alaska cedar, Xanthocyparis nootkatensis, Chamaecyparis nootkatensis, Cupressus nootkatensis|weep|scale|0.1|E|green|||||50|20|95|slow|grey|native-na z4-8 screen
+× Hesperotropsis ovensii|Ovens cypress, Westonbirt cypress, Cupressocyparis ovensii|spire|scale|0.1|E|green|||||40|18|65|fast|brown|screen z7-9
+Callitropsis nootkatensis|Nootka cypress, Alaskan yellow cedar, yellow cypress, Alaska cedar, Xanthocyparis nootkatensis, Chamaecyparis nootkatensis, Cupressus nootkatensis|spire|scale|0.1|E|green|||||50|20|95|slow|grey|native-na z4-8 screen
 Callitropsis nootkatensis 'Pendula'|weeping Nootka cypress, weeping Alaskan cedar, weeping yellow cedar|weep|scale|0.1|E|green|||||35|14|75|medium|grey|native-na z4-8
 Callitropsis nootkatensis 'Glauca Pendula'|blue weeping Alaskan cedar|weep|scale|0.1|E|blue|||||30|12|60|medium|grey|native-na z4-8
-Callitropsis nootkatensis 'Glauca'|blue Nootka cypress|pyramid|scale|0.1|E|blue|||||35|16|65|slow|grey|native-na z4-8 screen
+Callitropsis nootkatensis 'Glauca'|blue Nootka cypress|spire|scale|0.1|E|blue|||||35|16|65|slow|grey|native-na z4-8 screen
 Callitropsis nootkatensis 'Green Arrow'|Green Arrow weeping Alaskan cedar, narrow weeping Alaska cedar|weep|scale|0.1|E|green|||||25|4|40|medium|grey|native-na z4-8
 Callitropsis nootkatensis 'Van den Akker'|Van den Akker weeping Alaskan cedar|weep|scale|0.1|E|green|||||22|2.5|40|medium|grey|native-na z4-8
 Callitropsis nootkatensis 'Strict Weeper'|Strict Weeper Alaskan cedar|weep|scale|0.1|E|green|||||20|2.5|35|medium|grey|native-na z4-8
 Callitropsis nootkatensis 'Jubilee'|Jubilee weeping Alaskan cedar|weep|scale|0.1|E|green|||||25|6|45|medium|grey|native-na z4-8
 Callitropsis nootkatensis 'Sparkling Arrow'|Sparkling Arrow Alaskan cedar, variegated weeping Alaskan cedar|weep|scale|0.1|E|variegated|||||15|3|30|medium|grey|native-na z4-8
-Callitropsis nootkatensis 'Lutea'|golden Nootka cypress, Aurea|pyramid|scale|0.1|E|gold|||||35|15|65|slow|grey|native-na z4-8 screen
-Callitropsis nootkatensis 'Variegata'|variegated Nootka cypress, Argenteovariegata|pyramid|scale|0.1|E|variegated|||||30|14|50|slow|grey|native-na z4-8
+Callitropsis nootkatensis 'Lutea'|golden Nootka cypress, Aurea|spire|scale|0.1|E|gold|||||35|15|65|slow|grey|native-na z4-8 screen
+Callitropsis nootkatensis 'Variegata'|variegated Nootka cypress, Argenteovariegata|spire|scale|0.1|E|variegated|||||30|14|50|slow|grey|native-na z4-8
 Callitropsis nootkatensis 'Compacta'|dwarf Nootka cypress|mound|scale|0.1|E|green|||||5|5|8|slow|grey|native-na z4-8 pot
-Chamaecyparis lawsoniana|Lawson cypress, Lawson's cypress, Port Orford cedar, Oregon cedar|pyramid|scale|0.1|E|green|||||50|18|120|medium|brown|native-na z5-8 screen hedge
+Chamaecyparis lawsoniana|Lawson cypress, Lawson's cypress, Port Orford cedar, Oregon cedar|spire|scale|0.1|E|green|||||50|18|120|medium|brown|native-na z5-8 screen hedge
 Chamaecyparis lawsoniana 'Ellwoodii'|Ellwood's cypress, Ellwoodii Lawson cypress|flame|needle|0.2|E|grey|||||9|4|25|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Ellwood's Gold'|Ellwood's Gold Lawson cypress|flame|needle|0.2|E|lime|||||7|3|16|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Ellwood's Pillar'|Ellwood's Pillar Lawson cypress|flame|needle|0.2|E|blue|||||4|1.2|8|slow|brown|native-na z5-8 pot
@@ -117,8 +117,8 @@ Chamaecyparis lawsoniana 'Lanei Aurea'|Lane's golden Lawson cypress, Lane, Lanei
 Chamaecyparis lawsoniana 'Lutea'|golden Lawson cypress Lutea|flame|scale|0.1|E|gold|||||35|10|60|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Hillieri'|Hillier's golden Lawson cypress|flame|scale|0.1|E|gold|||||30|10|50|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Winston Churchill'|Winston Churchill Lawson cypress|flame|scale|0.1|E|gold|||||25|9|45|slow|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Stewartii'|Stewart's golden Lawson cypress|pyramid|scale|0.1|E|gold|||||35|14|55|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Westermannii'|Westermann's golden Lawson cypress|pyramid|scale|0.1|E|lime|||||35|14|55|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Stewartii'|Stewart's golden Lawson cypress|spire|scale|0.1|E|gold|||||35|14|55|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Westermannii'|Westermann's golden Lawson cypress|spire|scale|0.1|E|lime|||||35|14|55|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Smithii'|Smith's golden Lawson cypress, Lutea Smithii|flame|scale|0.1|E|gold|||||35|12|55|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Moerheimii'|Moerheim golden Lawson cypress|flame|scale|0.1|E|lime|||||35|12|55|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Southern Gold'|Southern Gold Lawson cypress|flame|scale|0.1|E|gold|||||20|7|35|medium|brown|native-na z5-8 screen
@@ -137,22 +137,22 @@ Chamaecyparis lawsoniana 'Fraseri'|Fraser's Lawson cypress|flame|scale|0.1|E|gre
 Chamaecyparis lawsoniana 'Witzeliana'|Witzel's Lawson cypress|flame|scale|0.1|E|dark|||||25|5|40|medium|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Grayswood Pillar'|Grayswood Pillar Lawson cypress|flame|scale|0.1|E|grey|||||22|3|45|medium|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Grayswood Feather'|Grayswood Feather Lawson cypress|flame|scale|0.1|E|green|||||22|5|35|medium|brown|native-na z5-8
-Chamaecyparis lawsoniana 'Pembury Blue'|Pembury Blue Lawson cypress|pyramid|scale|0.1|E|blue|||||28|12|50|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Triomf van Boskoop'|Triumph of Boskoop Lawson cypress, Triomphe de Boskoop|pyramid|scale|0.1|E|blue|||||40|15|80|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Pembury Blue'|Pembury Blue Lawson cypress|spire|scale|0.1|E|blue|||||28|12|50|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Triomf van Boskoop'|Triumph of Boskoop Lawson cypress, Triomphe de Boskoop|spire|scale|0.1|E|blue|||||40|15|80|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Van Pelt's Blue'|Van Pelt's Blue Lawson cypress|flame|scale|0.1|E|blue|||||20|6|35|medium|brown|native-na z5-8 hedge
-Chamaecyparis lawsoniana 'Blue Jacket'|Blue Jacket Lawson cypress, Milford Blue Jacket|pyramid|scale|0.1|E|blue|||||35|13|60|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Blue Gown'|Blue Gown Lawson cypress|pyramid|scale|0.1|E|blue|||||30|12|50|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Blue Jacket'|Blue Jacket Lawson cypress, Milford Blue Jacket|spire|scale|0.1|E|blue|||||35|13|60|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Blue Gown'|Blue Gown Lawson cypress|spire|scale|0.1|E|blue|||||30|12|50|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Bleu Nantais'|Bleu Nantais Lawson cypress, Nantes blue cypress|flame|scale|0.1|E|blue|||||7|4|15|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Blue Surprise'|Blue Surprise Lawson cypress|flame|needle|0.2|E|blue|||||7|3|15|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Blom'|Blom Lawson cypress|flame|scale|0.1|E|blue|||||20|6|35|medium|brown|native-na z5-8
-Chamaecyparis lawsoniana 'Spek'|Spek's blue Lawson cypress, Glauca Spek|pyramid|scale|0.1|E|blue|||||32|13|55|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Glauca'|blue Port Orford cedar, glaucous Lawson cypress|pyramid|scale|0.1|E|blue|||||40|16|80|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Oregon Blue'|Oregon Blue Port Orford cedar, Oregon Blue Lawson cypress|pyramid|scale|0.1|E|blue|||||30|12|50|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Spek'|Spek's blue Lawson cypress, Glauca Spek|spire|scale|0.1|E|blue|||||32|13|55|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Glauca'|blue Port Orford cedar, glaucous Lawson cypress|spire|scale|0.1|E|blue|||||40|16|80|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Oregon Blue'|Oregon Blue Port Orford cedar, Oregon Blue Lawson cypress|spire|scale|0.1|E|blue|||||30|12|50|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Chilworth Silver'|Chilworth Silver Lawson cypress|flame|needle|0.2|E|silver|||||7|3.5|15|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Fletcheri'|Fletcher's Lawson cypress|flame|needle|0.2|E|grey|||||18|7|40|slow|brown|native-na z5-8 hedge
 Chamaecyparis lawsoniana 'Fletcher's White'|Fletcher's White Lawson cypress|flame|needle|0.2|E|variegated|||||15|6|25|slow|brown|native-na z5-8
-Chamaecyparis lawsoniana 'Silver Queen'|Silver Queen Lawson cypress|pyramid|scale|0.1|E|variegated|||||35|14|65|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Elegantissima'|Elegantissima Lawson cypress|pyramid|scale|0.1|E|silver|||||25|12|40|medium|brown|native-na z5-8
+Chamaecyparis lawsoniana 'Silver Queen'|Silver Queen Lawson cypress|spire|scale|0.1|E|variegated|||||35|14|65|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Elegantissima'|Elegantissima Lawson cypress|spire|scale|0.1|E|silver|||||25|12|40|medium|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Silver Threads'|Silver Threads Lawson cypress|flame|scale|0.1|E|striped|||||6|3|12|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Snow White'|Snow White Lawson cypress, Hogger|flame|needle|0.2|E|variegated|||||5|2.5|10|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Summer Snow'|Summer Snow Lawson cypress|bush|scale|0.1|E|variegated|||||7|5|14|slow|brown|native-na z5-8 pot
@@ -188,16 +188,16 @@ Chamaecyparis lawsoniana 'Little Spire'|Little Spire Lawson cypress|flame|scale|
 Chamaecyparis lawsoniana 'Treasure'|Treasure Lawson cypress|flame|scale|0.1|E|striped|||||6|2|12|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Somerset'|Somerset Lawson cypress|flame|scale|0.1|E|gold|||||20|7|35|medium|brown|native-na z5-8
 Chamaecyparis lawsoniana 'New Silver'|New Silver Lawson cypress|flame|scale|0.1|E|silver|||||18|6|30|medium|brown|native-na z5-8
-Chamaecyparis lawsoniana 'Naberi'|Naber's Lawson cypress|pyramid|scale|0.1|E|lime|||||28|12|45|medium|brown|native-na z5-8
+Chamaecyparis lawsoniana 'Naberi'|Naber's Lawson cypress|spire|scale|0.1|E|lime|||||28|12|45|medium|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Royal Gold'|Royal Gold Lawson cypress|flame|scale|0.1|E|gold|||||7|3|14|slow|brown|native-na z5-8 pot
-Chamaecyparis lawsoniana 'Cream Crackers'|Cream Crackers Lawson cypress|pyramid|scale|0.1|E|variegated|||||5|4|10|slow|brown|native-na z5-8 pot
+Chamaecyparis lawsoniana 'Cream Crackers'|Cream Crackers Lawson cypress|spire|scale|0.1|E|variegated|||||5|4|10|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Caudata'|Caudata bird's nest Lawson cypress|mound|scale|0.1|E|green|||||3|4|5|slow|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Knowefieldensis'|Knowefield Lawson cypress|sprawl|scale|0.1|E|green|||||4|7|6|slow|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Krameri'|Kramer's Lawson cypress|sprawl|scale|0.1|E|green|||||5|6|10|slow|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Duncanii'|Duncan's Lawson cypress|mound|scale|0.1|E|blue|||||5|7|10|slow|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Globosa'|globe Lawson cypress|mound|scale|0.1|E|green|||||6|6|10|slow|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Wyevale Silver'|Wyevale Silver Lawson cypress|flame|scale|0.1|E|silver|||||15|6|30|medium|brown|native-na z5-8
-Chamaecyparis lawsoniana 'Yellow Transparent'|Yellow Transparent Lawson cypress|pyramid|scale|0.1|E|lime|||||8|4|18|slow|brown|native-na z5-8
+Chamaecyparis lawsoniana 'Yellow Transparent'|Yellow Transparent Lawson cypress|spire|scale|0.1|E|lime|||||8|4|18|slow|brown|native-na z5-8
 Chamaecyparis thyoides|Atlantic white cedar, white cypress, southern white cedar, swamp cedar|flame|scale|0.1|E|green|||||40|14|70|medium|brown|native-na z4-8 screen water
 Chamaecyparis thyoides var. henryae|Gulf white cedar, southern Atlantic white cedar, Chamaecyparis henryae|flame|scale|0.1|E|green|||||40|14|65|medium|brown|native-na screen water z7-9
 Chamaecyparis thyoides 'Andelyensis'|Andely white cypress, Andelyensis Atlantic white cedar|flame|scale|0.1|E|blue|||||9|3.5|20|slow|brown|native-na z4-8 pot
@@ -205,23 +205,23 @@ Chamaecyparis thyoides 'Andelyensis Nana'|dwarf Andely white cypress, Conica|fla
 Chamaecyparis thyoides 'Ericoides'|heath white cypress, Ericoides Atlantic white cedar|mound|needle|0.2|E|grey|||||4|3|7|slow|brown|native-na z4-8 pot
 Chamaecyparis thyoides 'Heatherbun'|Heatherbun Atlantic white cedar, Heather Bun|mound|needle|0.2|E|blue|||||5|5|8|slow|brown|native-na z4-8 pot hedge
 Chamaecyparis thyoides 'Rubicon'|Red Star white cypress, Red Star Atlantic white cedar|flame|needle|0.2|E|blue|||||10|4|20|medium|brown|native-na z4-8 pot
-Chamaecyparis thyoides 'Glauca'|blue Atlantic white cedar, Kewensis|pyramid|scale|0.1|E|blue|||||20|10|35|medium|brown|native-na z4-8 screen
+Chamaecyparis thyoides 'Glauca'|blue Atlantic white cedar, Kewensis|spire|scale|0.1|E|blue|||||20|10|35|medium|brown|native-na z4-8 screen
 Chamaecyparis thyoides 'Top Point'|Top Point white cypress|flame|needle|0.2|E|grey|||||3|1.5|5|slow|brown|native-na z4-8 pot
 Chamaecyparis thyoides 'Blue Sport'|Blue Sport Atlantic white cedar|mound|needle|0.2|E|blue|||||4|3|6|slow|brown|native-na z4-8 pot
 Chamaecyparis thyoides 'Little Jamie'|Little Jamie white cypress|flame|scale|0.1|E|green|||||4|1.2|6|slow|brown|native-na z4-8 pot
 Chamaecyparis thyoides 'Variegata'|variegated Atlantic white cedar|flame|scale|0.1|E|striped|||||20|8|35|medium|brown|native-na z4-8
-Chamaecyparis thyoides 'Hopkinton'|Hopkinton Atlantic white cedar|pyramid|scale|0.1|E|blue|||||28|12|45|fast|brown|native-na z4-8 screen
-Chamaecyparis thyoides 'Shiva'|Shiva Atlantic white cedar|pyramid|scale|0.1|E|blue|||||5|3.5|8|slow|brown|native-na z4-8 pot
+Chamaecyparis thyoides 'Hopkinton'|Hopkinton Atlantic white cedar|spire|scale|0.1|E|blue|||||28|12|45|fast|brown|native-na z4-8 screen
+Chamaecyparis thyoides 'Shiva'|Shiva Atlantic white cedar|spire|scale|0.1|E|blue|||||5|3.5|8|slow|brown|native-na z4-8 pot
 Chamaecyparis thyoides 'Aurea'|golden Atlantic white cedar|flame|scale|0.1|E|gold|||||15|7|30|slow|brown|native-na z4-8
-Chamaecyparis formosensis|Taiwan red cypress, Formosan cypress, Meniki|pyramid|scale|0.1|E|green|||||40|22|70|slow|red|native-as z8-9
-Chamaecyparis obtusa var. formosana|Taiwan yellow cypress, Taiwan hinoki, Chamaecyparis taiwanensis|pyramid|scale|0.1|E|green|||||35|16|60|slow|red|native-as z7-9
-Chamaecyparis obtusa|hinoki cypress, hinoki, Japanese cypress, hinoki false cypress|pyramid|scale|0.1|E|dark|||||45|18|80|slow|red|native-as z4-8 screen
-Chamaecyparis obtusa 'Gracilis'|slender hinoki cypress, Gracilis hinoki|pyramid|scale|0.1|E|dark|||||15|6|25|slow|red|native-as z4-8 screen
-Chamaecyparis obtusa 'Nana Gracilis'|dwarf hinoki cypress, Nana Gracilis hinoki|pyramid|scale|0.1|E|dark|||||6|4|14|slow|red|native-as z4-8 pot
+Chamaecyparis formosensis|Taiwan red cypress, Formosan cypress, Meniki|spire|scale|0.1|E|green|||||40|22|70|slow|red|native-as z8-9
+Chamaecyparis obtusa var. formosana|Taiwan yellow cypress, Taiwan hinoki, Chamaecyparis taiwanensis|spire|scale|0.1|E|green|||||35|16|60|slow|red|native-as z7-9
+Chamaecyparis obtusa|hinoki cypress, hinoki, Japanese cypress, hinoki false cypress|spire|scale|0.1|E|dark|||||45|18|80|slow|red|native-as z4-8 screen
+Chamaecyparis obtusa 'Gracilis'|slender hinoki cypress, Gracilis hinoki|spire|scale|0.1|E|dark|||||15|6|25|slow|red|native-as z4-8 screen
+Chamaecyparis obtusa 'Nana Gracilis'|dwarf hinoki cypress, Nana Gracilis hinoki|spire|scale|0.1|E|dark|||||6|4|14|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Nana'|true dwarf hinoki cypress|mound|scale|0.1|E|dark|||||2|2.5|4|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Nana Aurea'|dwarf golden hinoki cypress|mound|scale|0.1|E|gold|||||4|3|8|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Nana Lutea'|Nana Lutea golden dwarf hinoki cypress|mound|scale|0.1|E|gold|||||4|3|7|slow|red|native-as z4-8 pot
-Chamaecyparis obtusa 'Crippsii'|Cripps golden hinoki cypress, Crippsii|pyramid|scale|0.1|E|gold|||||18|10|45|slow|red|native-as z4-8 screen
+Chamaecyparis obtusa 'Crippsii'|Cripps golden hinoki cypress, Crippsii|spire|scale|0.1|E|gold|||||18|10|45|slow|red|native-as z4-8 screen
 Chamaecyparis obtusa 'Kosteri'|Koster's dwarf hinoki cypress|mound|scale|0.1|E|green|||||4|4|8|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Tetragona Aurea'|golden fernspray hinoki cypress, Tetragona Aurea|open|scale|0.1|E|gold|||||15|8|35|slow|red|native-as z4-8
 Chamaecyparis obtusa 'Fernspray Gold'|Fernspray Gold hinoki cypress|bush|scale|0.1|E|gold|||||9|6|18|slow|red|native-as z4-8 screen pot
@@ -254,7 +254,7 @@ Chamaecyparis obtusa 'Chirimen'|Chirimen hinoki cypress|upright|scale|0.1|E|dark
 Chamaecyparis obtusa 'Bess'|Bess hinoki cypress|upright|scale|0.1|E|dark|||||2|1.2|4|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Aurora'|Aurora golden hinoki cypress|bush|scale|0.1|E|gold|||||5|4|9|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Confucius'|Confucius golden hinoki cypress|bush|scale|0.1|E|gold|||||7|5|12|slow|red|native-as z4-8 pot
-Chamaecyparis obtusa 'Goldilocks'|Goldilocks hinoki cypress|pyramid|scale|0.1|E|gold|||||7|4.5|12|slow|red|native-as z4-8 pot
+Chamaecyparis obtusa 'Goldilocks'|Goldilocks hinoki cypress|spire|scale|0.1|E|gold|||||7|4.5|12|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Graciosa'|Graciosa hinoki cypress, Loenik|bush|scale|0.1|E|green|||||7|5|12|slow|red|native-as z4-8
 Chamaecyparis obtusa 'Just Dandy'|Just Dandy hinoki cypress|mound|scale|0.1|E|dark|||||3|2.5|5|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Kamarachiba'|Kamarachiba hinoki cypress, Kamakurahiba|sprawl|scale|0.1|E|gold|||||2.5|4|4|slow|red|native-as z4-8 pot
@@ -275,7 +275,7 @@ Chamaecyparis obtusa 'Thoweil'|Thoweil hinoki cypress|upright|scale|0.1|E|dark||
 Chamaecyparis obtusa 'Tsatsumi'|Tsatsumi hinoki cypress|bush|scale|0.1|E|green|||||4|3|8|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Tsatsumi Gold'|Tsatsumi Gold hinoki cypress, golden threadleaf hinoki|bush|scale|0.1|E|gold|||||4|3.5|8|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Verdon'|Verdoni golden hinoki cypress, Verdoni|upright|scale|0.1|E|gold|||||5|2.5|10|slow|red|native-as z4-8 pot
-Chamaecyparis obtusa 'Well's Special'|Well's Special hinoki cypress, Wells Special|pyramid|scale|0.1|E|dark|||||7|4|15|slow|red|native-as z4-8 pot
+Chamaecyparis obtusa 'Well's Special'|Well's Special hinoki cypress, Wells Special|spire|scale|0.1|E|dark|||||7|4|15|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Vokel's Upright'|Vokel's Upright hinoki cypress|upright|scale|0.1|E|dark|||||6|3|10|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Barkenny'|Barkenny golden hinoki cypress|bush|scale|0.1|E|gold|||||4|3|7|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Butter Ball'|Butter Ball hinoki cypress|cushion|scale|0.1|E|gold|||||1.8|1.8|3|slow|red|native-as z4-8 pot
@@ -300,15 +300,15 @@ Chamaecyparis obtusa 'Hypnoides Nana'|moss dwarf hinoki cypress|cushion|scale|0.
 Chamaecyparis obtusa 'Laxa'|Laxa dwarf hinoki cypress|cushion|scale|0.1|E|dark|||||1|1.2|2|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Opaal'|Opaal hinoki cypress|mound|scale|0.1|E|lime|||||4|3|8|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Breviramea'|Breviramea hinoki cypress|flame|scale|0.1|E|green|||||22|6|40|slow|red|native-as z4-8
-Chamaecyparis obtusa 'Magnifica'|Magnifica hinoki cypress|pyramid|scale|0.1|E|dark|||||22|12|40|slow|red|native-as z4-8 screen
+Chamaecyparis obtusa 'Magnifica'|Magnifica hinoki cypress|spire|scale|0.1|E|dark|||||22|12|40|slow|red|native-as z4-8 screen
 Chamaecyparis obtusa 'Nana Rigida'|stiff dwarf hinoki cypress|upright|scale|0.1|E|dark|||||4|2|8|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Gold Spire'|Gold Spire hinoki cypress|flame|scale|0.1|E|gold|||||12|5|20|medium|red|native-as z4-8 screen
-Chamaecyparis obtusa 'Gracilis Aurea'|golden slender hinoki cypress|pyramid|scale|0.1|E|gold|||||15|8|30|slow|red|native-as z4-8
+Chamaecyparis obtusa 'Gracilis Aurea'|golden slender hinoki cypress|spire|scale|0.1|E|gold|||||15|8|30|slow|red|native-as z4-8
 Chamaecyparis obtusa 'Chilworth'|Chilworth hinoki cypress|upright|scale|0.1|E|dark|||||3|2|5|slow|red|native-as z4-8 pot
 Chamaecyparis obtusa 'Lutea Nova'|Lutea Nova golden hinoki cypress|bush|scale|0.1|E|gold|||||7|5|12|slow|red|native-as z4-8
 Chamaecyparis obtusa 'Kojolcohiba'|Kojolcohiba hinoki cypress|bush|scale|0.1|E|gold|||||5|4|9|slow|red|native-as z4-8 pot
-Chamaecyparis pisifera|sawara cypress, sawara, Japanese false cypress, sawara false cypress|pyramid|scale|0.1|E|green|||||45|18|75|medium|red|native-as z4-8 screen
-Chamaecyparis pisifera 'Boulevard'|Boulevard cypress, Boulevard sawara cypress, blue moss cypress, Cyanoviridis|pyramid|needle|0.25|E|blue|||||9|5|20|medium|red|native-as z4-8 pot
+Chamaecyparis pisifera|sawara cypress, sawara, Japanese false cypress, sawara false cypress|spire|scale|0.1|E|green|||||45|18|75|medium|red|native-as z4-8 screen
+Chamaecyparis pisifera 'Boulevard'|Boulevard cypress, Boulevard sawara cypress, blue moss cypress, Cyanoviridis|spire|needle|0.25|E|blue|||||9|5|20|medium|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Filifera'|threadleaf sawara cypress, thread cypress|weep|scale|0.1|E|green|||||18|14|40|slow|red|native-as z4-8
 Chamaecyparis pisifera 'Filifera Aurea'|golden thread cypress, gold thread sawara cypress|weep|scale|0.1|E|gold|||||12|11|30|slow|red|native-as z4-8
 Chamaecyparis pisifera 'Filifera Aurea Nana'|dwarf golden thread cypress|mound|scale|0.1|E|gold|||||3|4|6|slow|red|native-as z4-8 pot
@@ -321,18 +321,18 @@ Chamaecyparis pisifera 'Lemon Thread'|Lemon Thread cypress|mound|scale|0.1|E|lim
 Chamaecyparis pisifera 'Vintage Gold'|Vintage Gold false cypress|bush|scale|0.1|E|gold|||||5|5|10|slow|red|native-as z4-8
 Chamaecyparis pisifera 'Paul's Gold'|Paul's Gold thread cypress|mound|scale|0.1|E|gold|||||4|5|7|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Harvard Gold'|Harvard Gold sawara cypress|mound|scale|0.1|E|gold|||||3|3|6|medium|red|native-as z4-8
-Chamaecyparis pisifera 'Squarrosa'|moss cypress, moss sawara cypress, Squarrosa|pyramid|needle|0.25|E|grey|||||30|20|60|medium|red|native-as z4-8 screen
-Chamaecyparis pisifera 'Squarrosa Sulphurea'|sulphur moss cypress|pyramid|needle|0.25|E|lime|||||15|10|35|slow|red|native-as z4-8
+Chamaecyparis pisifera 'Squarrosa'|moss cypress, moss sawara cypress, Squarrosa|spire|needle|0.25|E|grey|||||30|20|60|medium|red|native-as z4-8 screen
+Chamaecyparis pisifera 'Squarrosa Sulphurea'|sulphur moss cypress|spire|needle|0.25|E|lime|||||15|10|35|slow|red|native-as z4-8
 Chamaecyparis pisifera 'Squarrosa Lutea'|golden moss cypress|mound|needle|0.25|E|lime|||||4|4|9|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Squarrosa Dumosa'|dwarf moss cypress|mound|needle|0.25|E|grey|||||3|3.5|6|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Squarrosa Intermedia'|Intermedia moss cypress, Dwarf Blue, Tama-himuro|mound|needle|0.2|E|blue|||||2|2.5|4|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Squarrosa Minima'|pygmy moss cypress|cushion|needle|0.2|E|grey|||||1.2|1.5|2.5|slow|red|native-as z4-8 pot
-Chamaecyparis pisifera 'Plumosa'|plume cypress, plume sawara cypress|pyramid|needle|0.15|E|green|||||25|14|60|medium|red|native-as z4-8 screen
-Chamaecyparis pisifera 'Plumosa Aurea'|golden plume cypress|pyramid|needle|0.15|E|gold|||||22|12|50|medium|red|native-as z4-8 screen
+Chamaecyparis pisifera 'Plumosa'|plume cypress, plume sawara cypress|spire|needle|0.15|E|green|||||25|14|60|medium|red|native-as z4-8 screen
+Chamaecyparis pisifera 'Plumosa Aurea'|golden plume cypress|spire|needle|0.15|E|gold|||||22|12|50|medium|red|native-as z4-8 screen
 Chamaecyparis pisifera 'Plumosa Aurea Nana'|dwarf golden plume cypress|mound|needle|0.15|E|gold|||||3|3|6|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Plumosa Compressa'|Plumosa Compressa false cypress, bun plume cypress|cushion|needle|0.15|E|lime|||||1.2|1.6|2.5|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Plumosa Rogersii'|Rogers' golden plume cypress|upright|needle|0.15|E|gold|||||3|2|5|slow|red|native-as z4-8 pot
-Chamaecyparis pisifera 'Plumosa Albopicta'|white-flecked plume cypress|pyramid|needle|0.15|E|variegated|||||8|5|18|slow|red|native-as z4-8
+Chamaecyparis pisifera 'Plumosa Albopicta'|white-flecked plume cypress|spire|needle|0.15|E|variegated|||||8|5|18|slow|red|native-as z4-8
 Chamaecyparis pisifera 'Plumosa Flavescens'|dwarf cream plume cypress|mound|needle|0.15|E|lime|||||3|3|5|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Plumosa Juniperoides Aurea'|Juniperoides Aurea plume cypress|mound|needle|0.15|E|gold|||||2.5|2.5|5|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Nana'|dwarf sawara cypress|cushion|scale|0.1|E|dark|||||1.5|2|3|slow|red|native-as z4-8 pot
@@ -340,7 +340,7 @@ Chamaecyparis pisifera 'Nana Aureovariegata'|dwarf golden sawara cypress|cushion
 Chamaecyparis pisifera 'Nana Variegata'|dwarf variegated sawara cypress|cushion|scale|0.1|E|variegated|||||1.5|2|3|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Compacta'|compact sawara cypress|mound|scale|0.1|E|green|||||2.5|4|4|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Compacta Variegata'|compact variegated sawara cypress|mound|scale|0.1|E|striped|||||2.5|4|4|slow|red|native-as z4-8 pot
-Chamaecyparis pisifera 'Baby Blue'|Baby Blue sawara cypress|pyramid|needle|0.25|E|blue|||||6|4|10|slow|red|native-as z4-8 pot
+Chamaecyparis pisifera 'Baby Blue'|Baby Blue sawara cypress|spire|needle|0.25|E|blue|||||6|4|10|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Baby Blue Ice'|Baby Blue Ice false cypress|upright|needle|0.2|E|blue|||||4|2.5|8|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Curly Tops'|Curly Tops false cypress|bush|needle|0.25|E|blue|||||6|5|10|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'True Blue'|True Blue sawara cypress|bush|needle|0.25|E|blue|||||7|6|12|slow|red|native-as z4-8 pot
@@ -348,13 +348,13 @@ Chamaecyparis pisifera 'Cream Ball'|Cream Ball false cypress|cushion|scale|0.1|E
 Chamaecyparis pisifera 'Snow'|Snow sawara cypress|cushion|needle|0.15|E|variegated|||||2|2.5|4|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Tsukumo'|Tsukumo sawara cypress|cushion|scale|0.1|E|green|||||0.7|1.2|1.2|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Gold Dust'|Gold Dust sawara cypress|cushion|scale|0.1|E|striped|||||1.5|2|3|slow|red|native-as z4-8 pot
-Chamaecyparis pisifera 'Devon Cream'|Devon Cream sawara cypress|pyramid|needle|0.15|E|lime|||||7|4|12|slow|red|native-as z4-8 pot
+Chamaecyparis pisifera 'Devon Cream'|Devon Cream sawara cypress|spire|needle|0.15|E|lime|||||7|4|12|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'White Pygmy'|White Pygmy sawara cypress|cushion|scale|0.1|E|variegated|||||0.8|1.2|1.6|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'White Beauty'|White Beauty sawara cypress|bush|needle|0.15|E|variegated|||||4|3.5|8|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Silver Lode'|Silver Lode sawara cypress|cushion|scale|0.1|E|variegated|||||1|1.5|2|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Silver and Gold'|Silver and Gold sawara cypress|mound|scale|0.1|E|variegated|||||2.5|2.5|5|slow|red|native-as z4-8 pot
-Chamaecyparis pisifera 'Soft Serve'|Soft Serve false cypress, Dow Whiting|pyramid|scale|0.1|E|green|||||7|4.5|10|slow|red|native-as z4-8 pot hedge
-Chamaecyparis pisifera 'Soft Serve Gold'|Soft Serve Gold false cypress|pyramid|scale|0.1|E|gold|||||7|4.5|10|slow|red|native-as z4-8 pot hedge
+Chamaecyparis pisifera 'Soft Serve'|Soft Serve false cypress, Dow Whiting|spire|scale|0.1|E|green|||||7|4.5|10|slow|red|native-as z4-8 pot hedge
+Chamaecyparis pisifera 'Soft Serve Gold'|Soft Serve Gold false cypress|spire|scale|0.1|E|gold|||||7|4.5|10|slow|red|native-as z4-8 pot hedge
 Chamaecyparis pisifera 'Spaan's Cannon Ball'|Spaan's Cannon Ball sawara cypress|cushion|scale|0.1|E|green|||||1.3|1.6|2.5|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Hime-himuro'|Hime-himuro sawara cypress|cushion|needle|0.15|E|blue|||||0.7|0.9|1.3|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Hime-sawara'|Hime-sawara dwarf false cypress|cushion|scale|0.1|E|green|||||1|1.5|2|slow|red|native-as z4-8 pot
@@ -397,7 +397,7 @@ Thuja occidentalis 'Little Gem'|Little Gem globe arborvitae|mound|scale|0.1|E|da
 Thuja occidentalis 'Little Champion'|Little Champion globe arborvitae|mound|scale|0.1|E|green|||||3|3|4.5|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Recurva Nana'|Recurva Nana arborvitae|mound|scale|0.1|E|green|||||2.5|4|6|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Filiformis'|threadleaf arborvitae, whipcord arborvitae|weep|scale|0.1|E|green|||||10|8|20|slow|brown|native-na toxic z3-7
-Thuja occidentalis 'Umbraculifera'|umbrella globe arborvitae|mound|scale|0.1|E|blue|||||3|4.5|5|slow|brown|native-na toxic z3-7 pot
+Thuja occidentalis 'Umbraculifera'|umbrella globe arborvitae|mound|scale|0.1|E|green|||||3|4.5|5|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Ericoides'|heath arborvitae|bush|needle|0.3|E|bronze|||||4|3.5|8|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Tiny Tim'|Tiny Tim arborvitae|cushion|scale|0.1|E|green|||||1.3|1.6|2.5|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Art Boe'|North Pole arborvitae, Art Boe|flame|scale|0.1|E|green|||||10|4|15|medium|brown|native-na toxic z3-7 hedge screen
@@ -449,40 +449,40 @@ Thuja occidentalis 'Tom Thumb'|Tom Thumb arborvitae|mound|scale|0.1|E|green|||||
 Thuja occidentalis 'Sherwood Moss'|Sherwood Moss arborvitae|flame|needle|0.2|E|green|||||6|4|9|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Green Egg'|Green Egg arborvitae|cushion|scale|0.1|E|dark|||||2.5|2|4|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Woodwardii Aurea'|golden Woodward globe arborvitae|mound|scale|0.1|E|gold|||||4|4|7|slow|brown|native-na toxic z3-7
-Thuja plicata|western red cedar, giant arborvitae, western redcedar, giant cedar, Pacific red cedar|pyramid|scale|0.1|E|green|||||65|25|140|fast|red|native-na z5-8 hedge screen shade
-Thuja plicata 'Atrovirens'|Atrovirens western red cedar, dark hedge thuja|flame|scale|0.1|E|dark|||||45|15|90|fast|red|native-na z5-8 hedge screen
-Thuja plicata 'Excelsa'|Excelsa western red cedar|flame|scale|0.1|E|green|||||45|14|80|fast|red|native-na z5-8 hedge screen
-Thuja plicata 'Fastigiata'|Hogan cedar, columnar western red cedar, Stricta|flame|scale|0.1|E|green|||||45|11|90|fast|red|native-na z5-8 hedge screen
-Thuja plicata 'Virescens'|Virescens western red cedar|flame|scale|0.1|E|green|||||28|9|40|fast|red|native-na z5-8 hedge screen
-Thuja plicata 'Spring Grove'|Spring Grove western arborvitae, Grovpli|flame|scale|0.1|E|green|||||22|9|35|fast|red|native-na z5-8 hedge screen
-Thuja plicata 'Martin'|Martin hedge thuja, Martin western red cedar|flame|scale|0.1|E|dark|||||28|9|50|fast|red|native-na z5-8 hedge screen
-Thuja plicata 'Gelderland'|Gelderland hedge thuja|flame|scale|0.1|E|green|||||25|9|45|fast|red|native-na z5-8 hedge screen
-Thuja plicata 'Can-Can'|Can-Can hedge thuja, Can Can western red cedar|flame|scale|0.1|E|green|||||16|5|30|medium|red|native-na z5-8 hedge
-Thuja plicata '4ever'|4EVER Goldy, Forever Goldy golden western red cedar|flame|scale|0.1|E|gold|||||14|4|20|medium|red|native-na z5-8 hedge pot
-Thuja plicata 'Zebrina'|zebra cedar, zebra western red cedar, gold-striped red cedar|pyramid|scale|0.1|E|striped|||||35|15|75|medium|red|native-na z5-8 screen
-Thuja plicata 'Zebrina Extra Gold'|Extra Gold western red cedar|pyramid|scale|0.1|E|gold|||||20|9|35|medium|red|native-na z5-8 screen
-Thuja plicata 'Irish Gold'|Irish Gold western red cedar|pyramid|scale|0.1|E|gold|||||18|9|40|medium|red|native-na z5-8
-Thuja plicata 'Sunshine'|Sunshine western red cedar|pyramid|scale|0.1|E|gold|||||18|8|35|medium|red|native-na z5-8 screen
-Thuja plicata 'Aurea'|golden western red cedar|pyramid|scale|0.1|E|gold|||||35|14|65|medium|red|native-na z5-8 screen
-Thuja plicata 'Semperaurescens'|Semperaurescens western red cedar|pyramid|scale|0.1|E|lime|||||40|15|75|medium|red|native-na z5-8 screen
-Thuja plicata 'Whipcord'|Whipcord western red cedar, Whipcord arborvitae|mound|scale|0.1|E|green|||||4|4.5|6|slow|red|native-na z5-8 pot
-Thuja plicata 'Stoneham Gold'|Stoneham Gold western red cedar|bush|scale|0.1|E|gold|||||4|3|10|slow|red|native-na z5-8 pot
-Thuja plicata 'Rogersii'|Rogers' dwarf western red cedar, Aurea Rogersii|mound|scale|0.1|E|gold|||||2.5|2.5|5|slow|red|native-na z5-8 pot
-Thuja plicata 'Cuprea'|copper dwarf western red cedar|mound|scale|0.1|E|bronze|||||3|3|6|slow|red|native-na z5-8 pot
-Thuja plicata 'Hillieri'|Hillier's dwarf western red cedar|mound|scale|0.1|E|blue|||||5|4|10|slow|red|native-na z5-8 pot
-Thuja plicata 'Gracilis'|slender western red cedar|pyramid|scale|0.1|E|green|||||18|10|35|slow|red|native-na z5-8
-Thuja plicata 'Gracilis Aurea'|golden slender western red cedar|pyramid|scale|0.1|E|gold|||||8|5|16|slow|red|native-na z5-8 pot
-Thuja plicata 'Collyer's Gold'|Collyer's Gold western red cedar|bush|scale|0.1|E|gold|||||5|3|10|slow|red|native-na z5-8 pot
-Thuja plicata 'Dura'|Dura hedge thuja|flame|scale|0.1|E|dark|||||22|9|40|medium|red|native-na z5-8 hedge screen
-Thuja plicata 'Pendula'|weeping western red cedar|weep|scale|0.1|E|green|||||20|10|40|medium|red|native-na z5-8
-Thuja plicata 'Doone Valley'|Doone Valley western red cedar|mound|scale|0.1|E|gold|||||2.5|2|4|slow|red|native-na z5-8 pot
-Thuja plicata 'Winter Pink'|Winter Pink western red cedar|mound|scale|0.1|E|variegated|||||3|2.5|5|slow|red|native-na z5-8 pot
+Thuja plicata|western red cedar, giant arborvitae, western redcedar, giant cedar, Pacific red cedar|spire|scale|0.1|E|green|||||65|25|140|fast|red|native-na z5-8 hedge screen shade toxic
+Thuja plicata 'Atrovirens'|Atrovirens western red cedar, dark hedge thuja|flame|scale|0.1|E|dark|||||45|15|90|fast|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Excelsa'|Excelsa western red cedar|flame|scale|0.1|E|green|||||45|14|80|fast|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Fastigiata'|Hogan cedar, columnar western red cedar, Stricta|flame|scale|0.1|E|green|||||45|11|90|fast|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Virescens'|Virescens western red cedar|flame|scale|0.1|E|green|||||28|9|40|fast|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Spring Grove'|Spring Grove western arborvitae, Grovpli|flame|scale|0.1|E|green|||||22|9|35|fast|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Martin'|Martin hedge thuja, Martin western red cedar|flame|scale|0.1|E|dark|||||28|9|50|fast|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Gelderland'|Gelderland hedge thuja|flame|scale|0.1|E|green|||||25|9|45|fast|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Can-Can'|Can-Can hedge thuja, Can Can western red cedar|flame|scale|0.1|E|green|||||16|5|30|medium|red|native-na z5-8 hedge toxic
+Thuja plicata '4ever'|4EVER Goldy, Forever Goldy golden western red cedar|flame|scale|0.1|E|gold|||||14|4|20|medium|red|native-na z5-8 hedge pot toxic
+Thuja plicata 'Zebrina'|zebra cedar, zebra western red cedar, gold-striped red cedar|spire|scale|0.1|E|striped|||||35|15|75|medium|red|native-na z5-8 screen toxic
+Thuja plicata 'Zebrina Extra Gold'|Extra Gold western red cedar|spire|scale|0.1|E|gold|||||20|9|35|medium|red|native-na z5-8 screen toxic
+Thuja plicata 'Irish Gold'|Irish Gold western red cedar|spire|scale|0.1|E|gold|||||18|9|40|medium|red|native-na z5-8 toxic
+Thuja plicata 'Sunshine'|Sunshine western red cedar|spire|scale|0.1|E|gold|||||18|8|35|medium|red|native-na z5-8 screen toxic
+Thuja plicata 'Aurea'|golden western red cedar|spire|scale|0.1|E|gold|||||35|14|65|medium|red|native-na z5-8 screen toxic
+Thuja plicata 'Semperaurescens'|Semperaurescens western red cedar|spire|scale|0.1|E|lime|||||40|15|75|medium|red|native-na z5-8 screen toxic
+Thuja plicata 'Whipcord'|Whipcord western red cedar, Whipcord arborvitae|mound|scale|0.1|E|green|||||4|4.5|6|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Stoneham Gold'|Stoneham Gold western red cedar|bush|scale|0.1|E|gold|||||4|3|10|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Rogersii'|Rogers' dwarf western red cedar, Aurea Rogersii|mound|scale|0.1|E|gold|||||2.5|2.5|5|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Cuprea'|copper dwarf western red cedar|mound|scale|0.1|E|bronze|||||3|3|6|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Hillieri'|Hillier's dwarf western red cedar|mound|scale|0.1|E|blue|||||5|4|10|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Gracilis'|slender western red cedar|spire|scale|0.1|E|green|||||18|10|35|slow|red|native-na z5-8 toxic
+Thuja plicata 'Gracilis Aurea'|golden slender western red cedar|spire|scale|0.1|E|gold|||||8|5|16|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Collyer's Gold'|Collyer's Gold western red cedar|bush|scale|0.1|E|gold|||||5|3|10|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Dura'|Dura hedge thuja|flame|scale|0.1|E|dark|||||22|9|40|medium|red|native-na z5-8 hedge screen toxic
+Thuja plicata 'Pendula'|weeping western red cedar|weep|scale|0.1|E|green|||||20|10|40|medium|red|native-na z5-8 toxic
+Thuja plicata 'Doone Valley'|Doone Valley western red cedar|mound|scale|0.1|E|gold|||||2.5|2|4|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Winter Pink'|Winter Pink western red cedar|mound|scale|0.1|E|variegated|||||3|2.5|5|slow|red|native-na z5-8 pot toxic
 Thuja 'Green Giant'|Green Giant arborvitae, Thuja Green Giant, Thuja standishii × plicata Green Giant|flame|scale|0.1|E|green|||||45|14|60|fast|brown|hedge screen z5-8
 Thuja 'Steeplechase'|Steeplechase arborvitae, Thuja standishii × plicata Steeplechase|flame|scale|0.1|E|green|||||28|9|35|fast|brown|hedge screen z5-8
-Thuja standishii|Japanese arborvitae, nezuko, Standish thuja|pyramid|scale|0.1|E|green|||||35|20|65|slow|brown|screen native-as z5-8
-Thuja koraiensis|Korean arborvitae, Korean thuja|flame|scale|0.1|E|silver|||||18|9|33|slow|brown|native-as z5-8
+Thuja standishii|Japanese arborvitae, nezuko, Standish thuja|spire|scale|0.1|E|green|||||35|20|65|slow|brown|screen native-as z5-8
+Thuja koraiensis|Korean arborvitae, Korean thuja|flame|scale|0.1|E|green|||||18|9|33|slow|brown|native-as z5-8
 Thuja koraiensis 'Glauca Prostrata'|Glauca Prostrata Korean arborvitae|sprawl|scale|0.1|E|silver|||||1.8|4|2.5|slow|brown|native-as groundcover z5-8
-Thuja sutchuenensis|Sichuan thuja, Szechuan arborvitae|pyramid|scale|0.1|E|green|||||18|10|35|slow|brown|native-as z6-9
+Thuja sutchuenensis|Sichuan thuja, Szechuan arborvitae|spire|scale|0.1|E|green|||||18|10|35|slow|brown|native-as z6-9
 Platycladus orientalis|oriental arborvitae, Chinese arborvitae, biota, Thuja orientalis, Biota orientalis, tree of life|flame|scale|0.1|E|green|||||22|13|45|slow|red|native-as z6-9 hedge screen
 Platycladus orientalis 'Aurea Nana'|Berckmans golden arborvitae, golden biota, dwarf golden oriental arborvitae, Berckman's Gold|flame|scale|0.1|E|gold|||||4.5|3|7|slow|red|native-as z6-9 pot hedge
 Platycladus orientalis 'Elegantissima'|Elegantissima oriental arborvitae|flame|scale|0.1|E|gold|||||10|5|16|slow|red|native-as z6-9 pot screen
@@ -513,11 +513,11 @@ Platycladus orientalis 'Purple King'|Purple King oriental arborvitae|flame|scale
 Platycladus orientalis 'Green Cone'|Green Cone oriental arborvitae|flame|scale|0.1|E|green|||||7|4|12|medium|red|native-as z6-9 hedge
 Platycladus orientalis 'Pyramidalis'|pyramidal oriental arborvitae, Stricta|flame|scale|0.1|E|green|||||15|6|25|medium|red|native-as z6-9 hedge screen
 Platycladus orientalis 'Flagelliformis'|threadleaf oriental arborvitae, Filiformis Erecta|flame|scale|0.1|E|green|||||6|4|12|slow|red|native-as z6-9
-Thujopsis dolabrata|hiba arborvitae, hiba, asunaro, false arborvitae, staghorn cedar, elkhorn cypress|pyramid|scale|0.2|E|dark|||||28|16|65|slow|red|native-as z5-8 screen
+Thujopsis dolabrata|hiba arborvitae, hiba, asunaro, false arborvitae, staghorn cedar, elkhorn cypress|spire|scale|0.2|E|dark|||||28|16|65|slow|red|native-as z5-8 screen
 Thujopsis dolabrata 'Nana'|dwarf hiba arborvitae, Laetevirens|mound|scale|0.1|E|green|||||3|4.5|5|slow|red|native-as z5-8 pot
-Thujopsis dolabrata 'Variegata'|variegated hiba arborvitae|pyramid|scale|0.2|E|variegated|||||20|12|45|slow|red|native-as z5-8 screen
-Thujopsis dolabrata 'Aurea'|golden hiba arborvitae|pyramid|scale|0.2|E|gold|||||15|10|35|slow|red|native-as z5-8
-Thujopsis dolabrata var. hondae|Hondo hiba, hinoki asunaro, northern hiba|pyramid|scale|0.15|E|dark|||||32|15|70|slow|red|native-as z5-8 screen
+Thujopsis dolabrata 'Variegata'|variegated hiba arborvitae|spire|scale|0.2|E|variegated|||||20|12|45|slow|red|native-as z5-8 screen
+Thujopsis dolabrata 'Aurea'|golden hiba arborvitae|spire|scale|0.2|E|gold|||||15|10|35|slow|red|native-as z5-8
+Thujopsis dolabrata var. hondae|Hondo hiba, hinoki asunaro, northern hiba|spire|scale|0.15|E|dark|||||32|15|70|slow|red|native-as z5-8 screen
 Microbiota decussata|Siberian cypress, Russian arborvitae, Russian cypress, Siberian carpet cypress|sprawl|scale|0.1|E|green|||||1.3|8|2|medium|brown|native-as groundcover z3-7
 Microbiota decussata 'Prides'|Celtic Pride Siberian cypress, Prides Siberian carpet|sprawl|scale|0.1|E|green|||||1.3|7|2|medium|brown|native-as groundcover z3-7
 Microbiota decussata 'Jakobsen'|Jakobsen Siberian cypress|bush|scale|0.1|E|green|||||2.5|2.5|4|slow|brown|native-as z3-7 pot
@@ -549,9 +549,9 @@ Taxodium distichum 'Secrest'|Secrest dwarf bald cypress|sprawl|needle|0.6|D|gree
 Taxodium distichum 'Pendens'|Pendens bald cypress, drooping swamp cypress|spire|needle|0.6|D|green|orange||||45|20|75|medium|brown|native-na z4-10 water shade
 Taxodium distichum 'Lindsey's Skyward'|Lindsey's Skyward bald cypress, Skyward|flame|needle|0.6|D|green|orange||||18|5|25|medium|brown|native-na z4-10 street water
 Taxodium distichum 'Hursley Park'|Hursley Park dwarf swamp cypress|mound|needle|0.6|D|green|orange||||3.5|4.5|6|slow|brown|native-na z4-10 pot
-Taxodium distichum var. imbricarium 'Nutans'|Nutans pond cypress, Taxodium ascendens Nutans|column|scale|0.3|D|green|orange||||40|13|75|medium|brown|native-na street water z5-10
-Taxodium distichum var. imbricarium 'Prairie Sentinel'|Prairie Sentinel pond cypress|column|scale|0.3|D|green|orange||||45|9|65|medium|brown|native-na street water z5-10
-Taxodium distichum var. imbricarium 'Morris'|Debonair pond cypress|column|scale|0.3|D|green|orange||||45|14|65|medium|brown|native-na street water z5-10
+Taxodium distichum var. imbricarium 'Nutans'|Nutans pond cypress, Taxodium ascendens Nutans|spire|scale|0.3|D|green|orange||||40|13|75|medium|brown|native-na street water z5-10
+Taxodium distichum var. imbricarium 'Prairie Sentinel'|Prairie Sentinel pond cypress|spire|scale|0.3|D|green|orange||||45|9|65|medium|brown|native-na street water z5-10
+Taxodium distichum var. imbricarium 'Morris'|Debonair pond cypress|spire|scale|0.3|D|green|orange||||45|14|65|medium|brown|native-na street water z5-10
 Taxodium 'Nanjing Beauty'|Nanjing Beauty cypress, Zhongshansha|spire|needle|0.6|D|green|orange||||50|20|75|fast|brown|native-na street water z6-10
 Glyptostrobus pensilis|Chinese swamp cypress, Chinese water pine, water pine|spire|needle|0.5|D|green|orange||||35|15|65|medium|grey|native-as z8-11 water
 Glyptostrobus pensilis 'Woolly Mammoth'|Woolly Mammoth Chinese swamp cypress|spire|needle|0.5|D|green|orange||||25|12|40|medium|grey|native-as z8-11 water
@@ -561,7 +561,7 @@ Metasequoia glyptostroboides 'Amber Glow'|Amber Glow dawn redwood, WAH-08AG|spir
 Metasequoia glyptostroboides 'Jack Frost'|Jack Frost dawn redwood|spire|needle|0.8|D|variegated|orange||||30|12|50|medium|red|native-as z4-8
 Metasequoia glyptostroboides 'White Spot'|White Spot dawn redwood|spire|needle|0.8|D|variegated|orange||||35|15|60|medium|red|native-as z4-8
 Metasequoia glyptostroboides 'National'|National dawn redwood|spire|needle|0.8|D|green|orange||||55|13|100|fast|red|native-as z4-8 street
-Metasequoia glyptostroboides 'Sheridan Spire'|Sheridan Spire dawn redwood|column|needle|0.8|D|green|orange||||50|13|85|fast|red|native-as z4-8 street
+Metasequoia glyptostroboides 'Sheridan Spire'|Sheridan Spire dawn redwood|spire|needle|0.8|D|green|orange||||50|13|85|fast|red|native-as z4-8 street
 Metasequoia glyptostroboides 'Miss Grace'|Miss Grace weeping dawn redwood|weep|needle|0.8|D|blue|orange||||9|4|12|slow|red|native-as z4-8 pot
 Metasequoia glyptostroboides 'Matthaei Broom'|Matthaei Broom dwarf dawn redwood|mound|needle|0.8|D|green|orange||||6|6|12|slow|red|native-as z4-8 pot
 Metasequoia glyptostroboides 'Schirrmann's Nordlicht'|North Light dawn redwood, Schirrmann's Nordlicht|mound|needle|0.8|D|variegated|orange||||3.5|3.5|6|slow|red|native-as z4-8 pot
@@ -583,7 +583,7 @@ Sequoia sempervirens 'Adpressa'|white-tipped dwarf redwood, Albospica|bush|needl
 Sequoia sempervirens 'Henderson Blue'|Henderson Blue coast redwood|spire|needle|0.7|E|blue|||||45|18|80|fast|red|native-na z7-10 screen
 Sequoia sempervirens 'Mount Loma Prieta Spike'|Mount Loma Prieta Spike coast redwood|weep|needle|0.7|E|blue|||||15|3|30|medium|red|native-na z7-10
 Sequoia sempervirens 'Pendula'|weeping coast redwood|weep|needle|0.7|E|dark|||||35|12|70|medium|red|native-na z7-10
-Sequoiadendron giganteum|giant sequoia, Sierra redwood, wellingtonia, big tree, giant redwood, Sequoia gigantea|spire|scale|0.25|E|grey|||||80|28|160|fast|red|native-na z6-8
+Sequoiadendron giganteum|giant sequoia, Sierra redwood, wellingtonia, big tree, giant redwood, Sequoia gigantea|spire|scale|0.25|E|green|||||80|28|160|fast|red|native-na z6-8
 Sequoiadendron giganteum 'Pendulum'|weeping giant sequoia, weeping wellingtonia|weep|scale|0.25|E|green|||||30|6|70|medium|red|native-na z6-8
 Sequoiadendron giganteum 'Glaucum'|blue giant sequoia, blue wellingtonia|spire|scale|0.25|E|blue|||||60|18|110|fast|red|native-na z6-8
 Sequoiadendron giganteum 'Hazel Smith'|Hazel Smith giant sequoia, Hazel Smith blue sequoia|spire|scale|0.25|E|blue|||||55|20|90|fast|red|native-na z6-8
@@ -599,7 +599,7 @@ Sequoiadendron giganteum 'Barabits Requiem'|Barabits Requiem weeping giant sequo
 Sequoiadendron giganteum 'Philip Curtis'|Philip Curtis compact giant sequoia|spire|scale|0.25|E|blue|||||16|9|30|slow|red|native-na z6-8
 Cryptomeria japonica|Japanese cedar, sugi, Japanese red cedar, cryptomeria|spire|needle|0.5|E|green|||||50|22|110|medium|red|native-as z6-9 screen shade
 Cryptomeria japonica 'Yoshino'|Yoshino Japanese cedar, Yoshino cryptomeria|spire|needle|0.5|E|green|||||35|18|60|fast|red|native-as z6-9 screen hedge
-Cryptomeria japonica 'Radicans'|Radicans Japanese cedar, Radicans cryptomeria|spire|needle|0.5|E|blue|||||35|16|60|fast|red|native-as z6-9 screen hedge
+Cryptomeria japonica 'Radicans'|Radicans Japanese cedar, Radicans cryptomeria|spire|needle|0.5|E|green|||||35|16|60|fast|red|native-as z6-9 screen hedge
 Cryptomeria japonica 'Elegans'|plume cedar, plume cryptomeria, Elegans Japanese cedar|bush|needle|1|E|green|||||18|13|45|medium|red|native-as z6-9 screen
 Cryptomeria japonica 'Elegans Aurea'|golden plume cedar|bush|needle|1|E|lime|||||12|9|25|slow|red|native-as z6-9
 Cryptomeria japonica 'Elegans Compacta'|dwarf plume cedar|mound|needle|0.8|E|green|||||6|6|13|slow|red|native-as z6-9 pot
@@ -611,7 +611,7 @@ Cryptomeria japonica 'Black Dragon'|Black Dragon Japanese cedar, Black Dragon cr
 Cryptomeria japonica 'Sekkan-sugi'|Sekkan Japanese cedar, golden Japanese cedar, Sekkan|spire|needle|0.5|E|gold|||||25|12|45|medium|red|native-as z6-9 screen
 Cryptomeria japonica 'Spiralis'|Granny's Ringlets, spiral Japanese cedar, Yore-sugi|mound|needle|0.4|E|green|||||5|5|12|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Spiraliter Falcata'|corkscrew Japanese cedar|bush|needle|0.4|E|green|||||6|4|15|slow|red|native-as z6-9 pot
-Cryptomeria japonica 'Cristata'|cockscomb Japanese cedar, crested cryptomeria, Sekka-sugi|pyramid|needle|0.5|E|green|||||16|8|35|slow|red|native-as z6-9
+Cryptomeria japonica 'Cristata'|cockscomb Japanese cedar, crested cryptomeria, Sekka-sugi|spire|needle|0.5|E|green|||||16|8|35|slow|red|native-as z6-9
 Cryptomeria japonica 'Araucarioides'|monkey puzzle Japanese cedar, Araucarioides cryptomeria|open|needle|0.5|E|dark|||||14|9|28|slow|red|native-as z6-9
 Cryptomeria japonica 'Dacrydioides'|whipcord Japanese cedar|open|needle|0.5|E|dark|||||12|8|25|slow|red|native-as z6-9
 Cryptomeria japonica 'Lobbii'|Lobb's Japanese cedar|spire|needle|0.5|E|green|||||45|16|85|medium|red|native-as z6-9 screen
@@ -627,15 +627,15 @@ Cryptomeria japonica 'Compressa'|Compressa Japanese cedar|cushion|needle|0.2|E|g
 Cryptomeria japonica 'Knaptonensis'|Knapton Japanese cedar, white-tipped cryptomeria|mound|needle|0.25|E|variegated|||||3|3|8|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Nana Albospica'|white-tipped dwarf Japanese cedar, Argenteovariegata|mound|needle|0.25|E|variegated|||||3|3|6|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Pygmaea'|pygmy Japanese cedar|mound|needle|0.3|E|green|||||3|3|6|slow|red|native-as z6-9 pot
-Cryptomeria japonica 'Jindai-sugi'|Jindai-sugi Japanese cedar|pyramid|needle|0.5|E|green|||||9|6|20|slow|red|native-as z6-9 pot
+Cryptomeria japonica 'Jindai-sugi'|Jindai-sugi Japanese cedar|spire|needle|0.5|E|green|||||9|6|20|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Kilmacurragh'|Kilmacurragh Japanese cedar|bush|needle|0.5|E|green|||||8|7|16|slow|red|native-as z6-9
-Cryptomeria japonica 'Monstrosa'|Monstrosa Japanese cedar|pyramid|needle|0.5|E|green|||||12|7|25|slow|red|native-as z6-9
+Cryptomeria japonica 'Monstrosa'|Monstrosa Japanese cedar|spire|needle|0.5|E|green|||||12|7|25|slow|red|native-as z6-9
 Cryptomeria japonica 'Lycopodioides'|clubmoss Japanese cedar|open|needle|0.5|E|dark|||||12|8|25|slow|red|native-as z6-9
-Cryptomeria japonica 'Chapel View'|Chapel View Japanese cedar|pyramid|needle|0.5|E|dark|||||7|4.5|14|slow|red|native-as z6-9 pot
+Cryptomeria japonica 'Chapel View'|Chapel View Japanese cedar|spire|needle|0.5|E|dark|||||7|4.5|14|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Mushroom'|Mushroom Japanese cedar|mound|needle|0.3|E|green|||||2.5|3.5|5|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Compacta'|compact Japanese cedar|spire|needle|0.5|E|green|||||35|14|55|medium|red|native-as z6-9 screen
-Cryptomeria japonica 'Buckiscope'|Buckiscope Japanese cedar|pyramid|needle|0.5|E|green|||||10|6|20|slow|red|native-as z6-9
-Cryptomeria japonica 'Barabits Gold'|Barabits Gold Japanese cedar|pyramid|needle|0.5|E|gold|||||14|8|28|slow|red|native-as z6-9
+Cryptomeria japonica 'Buckiscope'|Buckiscope Japanese cedar|spire|needle|0.5|E|green|||||10|6|20|slow|red|native-as z6-9
+Cryptomeria japonica 'Barabits Gold'|Barabits Gold Japanese cedar|spire|needle|0.5|E|gold|||||14|8|28|slow|red|native-as z6-9
 Cryptomeria japonica 'Winter Bronze'|Winter Bronze Japanese cedar|mound|needle|0.5|E|green|||||4|4|6|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Birodo'|Birodo Japanese cedar, Birodo-sugi|cushion|needle|0.2|E|green|||||1.5|1.8|2.5|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Littleworth Dwarf'|Littleworth Dwarf Japanese cedar|mound|needle|0.3|E|green|||||2|2.5|4|slow|red|native-as z6-9 pot
@@ -647,10 +647,10 @@ Cunninghamia lanceolata 'Chason's Gift'|Chason's Gift China fir|spire|linear|2|E
 Cunninghamia lanceolata 'Samurai'|Samurai China fir|spire|linear|2|E|green|||||30|14|50|medium|red|native-as z7-9 screen
 Cunninghamia lanceolata 'Little Leo'|Little Leo dwarf China fir|mound|linear|1|E|green|||||1.5|2.5|2.5|slow|red|native-as z7-9 pot
 Cunninghamia konishii|Taiwan fir, Taiwan China fir, Konishi fir|spire|linear|1.2|E|green|||||45|18|80|medium|red|native-as z7-10
-Taiwania cryptomerioides|Taiwania, coffin tree, Taiwan cedar|weep|needle|0.6|E|blue|||||45|22|80|medium|grey|native-as z8-10
+Taiwania cryptomerioides|Taiwania, coffin tree, Taiwan cedar|spire|needle|0.6|E|blue|||||45|22|80|medium|grey|native-as z8-10
 Sciadopitys verticillata|Japanese umbrella pine, umbrella pine, koyamaki, parasol pine|spire|linear|4|E|dark|||||25|14|65|slow|red|native-as z5-8 screen
 Sciadopitys verticillata 'Wintergreen'|Wintergreen umbrella pine, Winter Green|spire|linear|4|E|green|||||18|7|30|slow|red|native-as z5-8
-Sciadopitys verticillata 'Joe Kozey'|Joe Kozey umbrella pine|column|linear|4|E|dark|||||18|6|30|slow|red|native-as z5-8
+Sciadopitys verticillata 'Joe Kozey'|Joe Kozey umbrella pine|spire|linear|4|E|dark|||||18|6|30|slow|red|native-as z5-8
 Sciadopitys verticillata 'Sternschnuppe'|Shooting Star umbrella pine, Sternschnuppe|spire|linear|2.5|E|dark|||||9|4|18|slow|red|native-as z5-8 pot
 Sciadopitys verticillata 'Picola'|Picola dwarf umbrella pine|mound|linear|2|E|green|||||4|2.5|7|slow|red|native-as z5-8 pot
 Sciadopitys verticillata 'Richie's Cushion'|Richie's Cushion umbrella pine|cushion|linear|2|E|green|||||1.5|2.5|3|slow|red|native-as z5-8 pot
@@ -660,13 +660,13 @@ Sciadopitys verticillata 'Aurea'|golden umbrella pine|spire|linear|4|E|gold|||||
 Sciadopitys verticillata 'Grüne Kugel'|Green Ball umbrella pine, Grüne Kugel|mound|linear|2.5|E|green|||||3|3|5|slow|red|native-as z5-8 pot
 Sciadopitys verticillata 'Mecki'|Mecki dwarf umbrella pine|mound|linear|2|E|green|||||3|2.5|5|slow|red|native-as z5-8 pot
 Athrotaxis cupressoides|pencil pine, Tasmanian pencil pine|flame|scale|0.2|E|green|||||18|7|45|slow|red|native-au z8-9
-Athrotaxis selaginoides|King Billy pine, King William pine, King Billy|pyramid|needle|0.45|E|green|||||25|11|65|slow|red|native-au z8-9
-Athrotaxis × laxifolia|summit cedar, Tasmanian cedar, hybrid pencil pine|pyramid|scale|0.25|E|lime|||||28|13|60|slow|red|native-au z7-9
-Fitzroya cupressoides|alerce, Patagonian cypress, lahuén, lawal|pyramid|scale|0.15|E|grey|||||30|16|60|slow|red|native-sa z8-9
+Athrotaxis selaginoides|King Billy pine, King William pine, King Billy|spire|needle|0.45|E|green|||||25|11|65|slow|red|native-au z8-9
+Athrotaxis × laxifolia|summit cedar, Tasmanian cedar, hybrid pencil pine|spire|scale|0.25|E|light|||||28|13|60|slow|red|native-au z7-9
+Fitzroya cupressoides|alerce, Patagonian cypress, lahuén, lawal|pyramid|scale|0.15|E|green|||||30|16|60|slow|red|native-sa z8-9
 Diselma archeri|Cheshunt pine, dwarf pine of Tasmania|bush|scale|0.1|E|green|||||6|5|15|slow|grey|native-au z8-9 pot
 Austrocedrus chilensis|Chilean cedar, Patagonian cedar, ciprés de la cordillera, Chilean incense cedar|flame|scale|0.1|E|grey|||||28|10|50|slow|grey|native-sa z7-9
 Pilgerodendron uviferum|Guaitecas cypress, ciprés de las Guaitecas, Chilotan cedar|flame|scale|0.2|E|green|||||15|5|35|slow|brown|native-sa z8-9
-Papuacedrus papuana|Papuan cedar, New Guinea cedar, Libocedrus papuana|pyramid|scale|0.15|E|green|||||30|15|55|slow|red|native-as native-au z10-11
+Papuacedrus papuana|Papuan cedar, New Guinea cedar, Libocedrus papuana|spire|scale|0.15|E|green|||||30|15|55|slow|red|native-as native-au z10-11
 Libocedrus plumosa|kawaka, New Zealand cedar, plume incense cedar|flame|scale|0.1|E|green|||||22|9|50|slow|peeling|native-au z8-10 screen
 Libocedrus bidwillii|pahautea, kaikawaka, mountain cedar, New Zealand mountain cedar|flame|scale|0.1|E|green|||||20|7|45|slow|peeling|native-au z8-10
 Libocedrus austrocaledonica|New Caledonian cedar|bush|scale|0.1|E|green|||||12|7|22|slow|peeling|native-au z10-11
@@ -875,7 +875,7 @@ Juniperus sabina 'Mas'|Mas savin juniper|sprawl|scale|0.1|E|blue|||||4|8|6|mediu
 Juniperus sabina 'Cupressifolia'|cypress savin juniper|sprawl|scale|0.1|E|dark|||||2|6|4|medium|brown|native-eu native-as toxic z3-7 groundcover
 Juniperus sabina 'Blue Haven'|Blue Haven juniper|sprawl|scale|0.1|E|blue|||||2.5|6|4|medium|brown|native-eu native-as toxic z3-7 groundcover
 Juniperus sabina 'Mini Arcade'|Mini Arcade juniper|sprawl|scale|0.1|E|green|||||1|5|1.5|medium|brown|native-eu native-as toxic z3-7 groundcover
-Juniperus scopulorum|Rocky Mountain juniper, Rocky Mountain red cedar, Colorado red cedar|pyramid|scale|0.1|E|grey|||||22|12|40|slow|red|native-na z3-7 screen
+Juniperus scopulorum|Rocky Mountain juniper, Rocky Mountain red cedar, Colorado red cedar|spire|scale|0.1|E|grey|||||22|12|40|slow|red|native-na z3-7 screen
 Juniperus scopulorum 'Skyrocket'|Skyrocket juniper, rocket juniper, Juniperus virginiana Skyrocket|flame|scale|0.1|E|blue|||||14|2|25|medium|red|native-na z3-7 hedge screen pot
 Juniperus scopulorum 'Blue Arrow'|Blue Arrow juniper, Juniperus virginiana Blue Arrow|flame|scale|0.1|E|blue|||||13|2|20|medium|red|native-na z3-7 hedge screen pot
 Juniperus scopulorum 'Wichita Blue'|Wichita Blue juniper|flame|scale|0.1|E|blue|||||12|5|18|medium|red|native-na z3-7 hedge screen
@@ -901,27 +901,27 @@ Juniperus scopulorum 'Woodward'|Woodward juniper, Woodward columnar juniper|flam
 Juniperus scopulorum 'Monam'|Blue Creeper juniper|sprawl|scale|0.1|E|blue|||||2|7|3|medium|red|native-na z3-7 groundcover
 Juniperus scopulorum 'Erecta Glauca'|Erecta Glauca juniper|flame|scale|0.1|E|silver|||||15|6|25|medium|red|native-na z3-7 screen
 Juniperus scopulorum 'Blue Trail'|Blue Trail juniper|flame|scale|0.1|E|blue|||||15|4|22|medium|red|native-na z3-7 screen
-Juniperus scopulorum 'Admiral'|Admiral juniper|pyramid|scale|0.1|E|grey|||||15|8|22|medium|red|native-na z3-7 screen
-Juniperus virginiana|eastern red cedar, eastern redcedar, red cedar, Virginia juniper, pencil cedar|pyramid|scale|0.1|E|green|||||38|16|65|medium|red|native-na z3-9 screen hedge
+Juniperus scopulorum 'Admiral'|Admiral juniper|spire|scale|0.1|E|grey|||||15|8|22|medium|red|native-na z3-7 screen
+Juniperus virginiana|eastern red cedar, eastern redcedar, red cedar, Virginia juniper, pencil cedar|spire|scale|0.1|E|green|||||38|16|65|medium|red|native-na z3-9 screen hedge
 Juniperus virginiana var. silicicola|southern red cedar, coastal red cedar, Juniperus silicicola|pyramid|scale|0.1|E|green|||||30|20|50|medium|red|native-na screen hedge z7-10
 Juniperus virginiana 'Grey Owl'|Grey Owl juniper, Gray Owl juniper|sprawl|scale|0.1|E|silver|||||3|6|6|medium|red|native-na z3-9 groundcover hedge
-Juniperus virginiana 'Canaertii'|Canaert red cedar, Canaert juniper|pyramid|scale|0.1|E|dark|||||22|12|35|medium|red|native-na z3-9 screen
+Juniperus virginiana 'Canaertii'|Canaert red cedar, Canaert juniper|spire|scale|0.1|E|dark|||||22|12|35|medium|red|native-na z3-9 screen
 Juniperus virginiana 'Burkii'|Burk's red cedar|flame|scale|0.1|E|blue|||||16|8|28|medium|red|native-na z3-9 screen hedge
 Juniperus virginiana 'Glauca'|silver red cedar, blue red cedar|flame|scale|0.1|E|silver|||||20|8|30|medium|red|native-na z3-9 screen
 Juniperus virginiana 'Hillspire'|Hillspire juniper, Cupressifolia red cedar|flame|scale|0.1|E|green|||||18|7|30|medium|red|native-na z3-9 screen hedge
-Juniperus virginiana 'Manhattan Blue'|Manhattan Blue juniper|pyramid|scale|0.1|E|blue|||||13|7|20|medium|red|native-na z3-9 screen
+Juniperus virginiana 'Manhattan Blue'|Manhattan Blue juniper|spire|scale|0.1|E|blue|||||13|7|20|medium|red|native-na z3-9 screen
 Juniperus virginiana 'Corcorcor'|Emerald Sentinel red cedar, Corcorcor|flame|scale|0.1|E|dark|||||18|7|28|medium|red|native-na z3-9 screen hedge
 Juniperus virginiana 'Brodie'|Brodie red cedar, Brodie juniper|flame|scale|0.1|E|green|||||22|5|30|medium|red|native-na z3-9 screen hedge
 Juniperus virginiana 'Taylor'|Taylor juniper, Taylor red cedar|flame|scale|0.1|E|green|||||18|3|28|medium|red|native-na z3-9 screen hedge
-Juniperus virginiana 'Idyllwild'|Idyllwild red cedar, Idylwild juniper|pyramid|scale|0.1|E|green|||||15|6|25|medium|red|native-na z3-9 screen hedge
-Juniperus virginiana 'Royco'|Royco red cedar|pyramid|scale|0.1|E|dark|||||18|10|28|medium|red|native-na z3-9 screen
+Juniperus virginiana 'Idyllwild'|Idyllwild red cedar, Idylwild juniper|spire|scale|0.1|E|green|||||15|6|25|medium|red|native-na z3-9 screen hedge
+Juniperus virginiana 'Royco'|Royco red cedar|spire|scale|0.1|E|dark|||||18|10|28|medium|red|native-na z3-9 screen
 Juniperus virginiana 'Globosa'|globe red cedar|mound|scale|0.1|E|green|||||5|5|12|slow|red|native-na z3-9
 Juniperus virginiana 'Kosteri'|Koster's juniper|sprawl|scale|0.1|E|grey|||||3|9|5|medium|red|native-na z3-9 groundcover
 Juniperus virginiana 'Silver Spreader'|Silver Spreader juniper|sprawl|scale|0.1|E|silver|||||2|7|3|medium|red|native-na z3-9 groundcover
 Juniperus virginiana 'Blue Mountain'|Blue Mountain juniper|sprawl|scale|0.1|E|blue|||||3|7|4|medium|red|native-na z3-9 groundcover
 Juniperus virginiana 'Pendula'|weeping red cedar, weeping eastern red cedar|weep|scale|0.1|E|green|||||25|16|40|medium|red|native-na z3-9
 Juniperus virginiana 'Princeton Sentry'|Princeton Sentry red cedar|flame|scale|0.1|E|green|||||20|5|28|medium|red|native-na z3-9 screen
-Juniperus virginiana 'Elegantissima'|golden-tipped red cedar|pyramid|scale|0.1|E|lime|||||15|8|25|medium|red|native-na z3-9 screen
+Juniperus virginiana 'Elegantissima'|golden-tipped red cedar|spire|scale|0.1|E|lime|||||15|8|25|medium|red|native-na z3-9 screen
 Juniperus virginiana 'Tripartita'|fountain red cedar|bush|scale|0.1|E|green|||||5|7|9|medium|red|native-na z3-9
 Juniperus virginiana 'Helle'|Helle red cedar|flame|scale|0.1|E|green|||||14|5|22|medium|red|native-na z3-9 screen
 Juniperus virginiana 'Blue Cloud'|Blue Cloud red cedar|sprawl|scale|0.1|E|blue|||||3.5|6|5|medium|red|native-na z3-9
@@ -970,20 +970,20 @@ Juniperus coxii|coffin juniper, Cox's juniper, Juniperus recurva var. coxii|weep
 Juniperus ashei|Ashe juniper, mountain cedar, Texas cedar, blueberry juniper|multi|scale|0.1|E|green|||||18|15|30|slow|brown|native-na screen z6-9
 Juniperus barbadensis|West Indian juniper, Bermuda-type cedar, Caribbean juniper|pyramid|scale|0.1|E|green|||||28|14|45|medium|brown|native-na screen z9-11
 Juniperus barbadensis subsp. lucayana|Bahama juniper, Bahamian cedar, Cuban juniper, Juniperus lucayana|pyramid|scale|0.1|E|green|||||28|14|45|medium|brown|native-na screen z9-11
-Juniperus bermudiana|Bermuda cedar, Bermuda juniper|pyramid|scale|0.1|E|blue|||||28|16|45|slow|brown|native-na screen hedge z9-11
+Juniperus bermudiana|Bermuda cedar, Bermuda juniper|pyramid|scale|0.1|E|green|||||28|16|45|slow|brown|native-na screen hedge z9-11
 Juniperus californica|California juniper|bush|scale|0.1|E|grey|||||12|12|22|slow|brown|native-na screen z7-10
 Juniperus coahuilensis|redberry juniper, roseberry juniper, Coahuila juniper|bush|scale|0.1|E|grey|||||12|11|22|slow|brown|native-na z7-9
 Juniperus arizonica|Arizona juniper, redberry juniper|multi|scale|0.1|E|grey|||||13|12|22|slow|brown|native-na z7-9
-Juniperus deppeana|alligator juniper, checkerbark juniper, táscate, sabino|round|scale|0.1|E|blue|||||28|20|50|slow|brown|native-na shade screen z7-9
-Juniperus deppeana 'McFetter'|McFetter alligator juniper, McFetter's juniper|pyramid|scale|0.1|E|silver|||||20|10|35|slow|brown|native-na screen z7-9
+Juniperus deppeana|alligator juniper, checkerbark juniper, táscate, sabino|round|scale|0.1|E|blue|||||28|20|50|slow|grey|native-na shade screen z7-9
+Juniperus deppeana 'McFetter'|McFetter alligator juniper, McFetter's juniper|spire|scale|0.1|E|silver|||||20|10|35|slow|brown|native-na screen z7-9
 Juniperus flaccida|drooping juniper, weeping juniper, Mexican weeping juniper, tascate|weep|scale|0.1|E|green|||||22|18|40|slow|brown|native-na z8-10
 Juniperus poblana|Puebla juniper, cedro liso|weep|scale|0.1|E|green|||||25|18|45|slow|brown|native-na z8-10
 Juniperus grandis|Sierra juniper, western Sierra juniper, Juniperus occidentalis var. australis|spread|scale|0.1|E|grey|||||25|20|50|slow|red|native-na z5-9
 Juniperus occidentalis|western juniper|pyramid|scale|0.1|E|grey|||||25|18|45|slow|brown|native-na screen z5-9
 Juniperus occidentalis 'Sierra Silver'|Sierra Silver western juniper|sprawl|scale|0.1|E|silver|||||3|6|5|slow|brown|native-na z5-9
-Juniperus osteosperma|Utah juniper, Juniperus utahensis|bush|scale|0.1|E|lime|||||15|13|25|slow|grey|native-na z5-8
+Juniperus osteosperma|Utah juniper, Juniperus utahensis|bush|scale|0.1|E|light|||||15|13|25|slow|grey|native-na z5-8
 Juniperus monosperma|one-seed juniper, oneseed juniper, New Mexico juniper|multi|scale|0.1|E|grey|||||14|14|28|slow|grey|native-na z5-9
-Juniperus pinchotii|Pinchot juniper, redberry juniper|multi|scale|0.1|E|lime|||||10|12|20|slow|brown|native-na z6-9
+Juniperus pinchotii|Pinchot juniper, redberry juniper|multi|scale|0.1|E|light|||||10|12|20|slow|brown|native-na z6-9
 Juniperus maritima|seaside juniper, Puget Sound juniper|pyramid|scale|0.1|E|blue|||||25|14|40|slow|brown|native-na z7-9
 Juniperus monticola|mountain juniper of Mexico, tláscal|sprawl|scale|0.1|E|green|||||4|7|15|slow|brown|native-na z7-9
 Juniperus blancoi|Blanco's juniper|pyramid|scale|0.1|E|green|||||22|13|40|medium|brown|native-na z7-9
@@ -1022,7 +1022,7 @@ Juniperus taxifolia var. lutchuensis|Ryukyu juniper, Luchu juniper, Okinawa hai-
 Juniperus pingii|Ping juniper, Ping's juniper|weep|needle|0.15|E|green|||||18|10|40|slow|brown|native-as z6-8
 Juniperus pingii var. wilsonii|Wilson's juniper, Juniperus squamata var. fargesii|bush|needle|0.15|E|grey|||||4|5|8|slow|brown|native-as z6-8
 Juniperus tsukusiensis|Yakushima juniper, Tsukushi juniper|sprawl|scale|0.1|E|green|||||2|6|4|slow|brown|native-as groundcover z7-9
-Juniperus procera|African pencil cedar, East African juniper, African juniper|pyramid|scale|0.1|E|green|||||40|20|90|medium|brown|native-af screen z9-11
+Juniperus procera|African pencil cedar, East African juniper, African juniper|pyramid|scale|0.1|E|green|||||38|19|75|medium|brown|native-af screen z9-11
 Taxus baccata|English yew, common yew, European yew, yew, if commun, tejo, Eibe|spread|needle|1|E|dark|||||28|26|55|slow|red|native-eu toxic z6-8 hedge screen shade
 Taxus baccata 'Fastigiata'|Irish yew, Florence Court yew, churchyard yew, Hibernica|flame|needle|1|E|dark|||||14|5|32|slow|red|native-eu toxic z6-8 hedge pot
 Taxus baccata 'Fastigiata Aurea'|golden Irish yew, Fastigiata Aureomarginata, Aurea|flame|needle|1|E|striped|||||12|4|24|slow|red|native-eu toxic z6-8 hedge pot
@@ -1047,7 +1047,7 @@ Taxus baccata 'Dwarf White'|Dwarf White yew, Argentea Minor|mound|needle|0.7|E|v
 Taxus baccata 'Nutans'|Nutans dwarf yew|cushion|needle|0.7|E|dark|||||2|2|3.5|slow|red|native-eu toxic z6-8 pot
 Taxus baccata 'Pygmaea'|pygmy yew|cushion|needle|0.4|E|dark|||||1|1|1.6|slow|red|native-eu toxic z6-8 pot
 Taxus baccata 'Compacta'|compact yew|mound|needle|0.6|E|dark|||||3.5|3.5|6|slow|red|native-eu toxic z6-8 pot hedge
-Taxus baccata 'Overeynderi'|Overeynder's yew|pyramid|needle|1|E|dark|||||10|7|18|slow|red|native-eu toxic z6-8 hedge
+Taxus baccata 'Overeynderi'|Overeynder's yew|spire|needle|1|E|dark|||||10|7|18|slow|red|native-eu toxic z6-8 hedge
 Taxus baccata 'Icicle'|Icicle variegated yew|bush|needle|0.8|E|variegated|||||5|4|8|slow|red|native-eu toxic z6-8 pot
 Taxus baccata 'Ivory Tower'|Ivory Tower yew|flame|needle|1|E|variegated|||||5|2|8|slow|red|native-eu toxic z6-8 pot
 Taxus baccata 'Micro Green'|Micro Green yew|cushion|needle|0.3|E|dark|||||1|1.2|1.8|slow|red|native-eu toxic z6-8 pot
@@ -1070,7 +1070,7 @@ Taxus × media 'Densiformis'|dense yew, Densiformis yew, Dense spreading yew|bus
 Taxus × media 'Wardii'|Ward's yew|sprawl|needle|1|E|dark|||||4|10|7|slow|red|toxic z4-7 hedge
 Taxus × media 'Tauntonii'|Taunton yew, Taunton's spreading yew|sprawl|needle|1|E|dark|||||3.5|5|5|slow|red|toxic z4-7 hedge
 Taxus × media 'Brownii'|Brown's yew|bush|needle|1|E|dark|||||8|9|12|slow|red|toxic z4-7 hedge
-Taxus × media 'Hatfieldii'|Hatfield yew|pyramid|needle|1|E|dark|||||10|8|16|slow|red|toxic z4-7 hedge screen
+Taxus × media 'Hatfieldii'|Hatfield yew|spire|needle|1|E|dark|||||10|8|16|slow|red|toxic z4-7 hedge screen
 Taxus × media 'Kelseyi'|Kelsey yew, berrybush yew|upright|needle|1|E|dark|||||9|7|14|medium|red|toxic z4-7 hedge
 Taxus × media 'Stricta Viridis'|narrow yew, Stricta Viridis yew, Viridis|flame|needle|1|E|green|||||9|1.8|14|slow|red|toxic z4-7 hedge pot
 Taxus × media 'Everlow'|Everlow yew|sprawl|needle|1|E|dark|||||1.7|4|2.5|slow|red|toxic z4-7 groundcover hedge
@@ -1093,7 +1093,7 @@ Taxus × media 'Moon'|Moon's columnar yew|flame|needle|1|E|dark|||||9|3|14|slow|
 Taxus × media 'Thayerae'|Thayer yew|sprawl|needle|1|E|green|||||6|12|9|medium|red|toxic z4-7 hedge
 Taxus cuspidata|Japanese yew, ichii, spreading yew|bush|needle|0.9|E|dark|||||14|14|40|slow|red|native-as toxic z4-7 hedge screen
 Taxus cuspidata var. nana|dwarf Japanese yew, kyaraboku, Taxus cuspidata Nana|sprawl|needle|0.7|E|dark|||||4|8|9|slow|red|native-as toxic z4-7 hedge pot
-Taxus cuspidata 'Capitata'|upright Japanese yew, pyramid yew, Capitata yew|pyramid|needle|0.9|E|dark|||||18|12|38|medium|red|native-as toxic z4-7 hedge screen
+Taxus cuspidata 'Capitata'|upright Japanese yew, pyramid yew, Capitata yew|spire|needle|0.9|E|dark|||||18|12|38|medium|red|native-as toxic z4-7 hedge screen
 Taxus cuspidata 'Aurescens'|golden dwarf Japanese yew, Nana Aurescens|sprawl|needle|0.7|E|striped|||||2|4|3|slow|red|native-as toxic z4-7 pot groundcover
 Taxus cuspidata 'Bright Gold'|Bright Gold Japanese yew|bush|needle|0.9|E|gold|||||5|6|8|slow|red|native-as toxic z4-7
 Taxus cuspidata 'Dwarf Bright Gold'|Dwarf Bright Gold yew|mound|needle|0.9|E|gold|||||3.5|5|5|slow|red|native-as toxic z4-7
@@ -1129,14 +1129,14 @@ Cephalotaxus hainanensis|Hainan plum yew|pyramid|linear|1.5|E|green|||||20|15|40
 Cephalotaxus mannii|Mann's plum yew|pyramid|linear|1.4|E|green|||||20|15|35|slow|brown|native-as medicinal z8-10
 Cephalotaxus griffithii|Griffith's plum yew|open|linear|2.5|E|dark|||||16|13|30|slow|brown|native-as z7-9
 Cephalotaxus alpina|alpine plum yew, Sichuan plum yew|bush|linear|1.6|E|green|||||10|9|20|slow|brown|native-as z7-9
-Torreya nucifera|Japanese nutmeg yew, kaya, Japanese torreya|pyramid|linear|1|E|dark|||||25|17|60|slow|brown|native-as edible z6-9
+Torreya nucifera|Japanese nutmeg yew, kaya, Japanese torreya|spire|linear|1|E|dark|||||25|17|60|slow|brown|native-as edible z6-9
 Torreya nucifera 'Prostrata'|prostrate Japanese torreya|sprawl|linear|1|E|dark|||||2.5|8|4|slow|brown|native-as groundcover z6-9
 Torreya nucifera 'Gold Strike'|Gold Strike Japanese torreya|bush|linear|1|E|striped|||||6|5|12|slow|brown|native-as z6-9
-Torreya californica|California nutmeg, California torreya, stinking yew|pyramid|linear|2.2|E|dark|||||35|22|65|slow|brown|native-na z7-10
-Torreya taxifolia|Florida torreya, gopher wood, stinking cedar|pyramid|linear|1.3|E|dark|||||22|14|45|slow|brown|native-na z6-9
-Torreya grandis|Chinese nutmeg yew, Chinese torreya, fei, xiangfei|pyramid|linear|0.9|E|green|||||32|22|65|slow|brown|native-as edible z7-10
+Torreya californica|California nutmeg, California torreya, stinking yew|spire|linear|2.2|E|dark|||||35|22|65|slow|brown|native-na z7-10
+Torreya taxifolia|Florida torreya, gopher wood, stinking cedar|spire|linear|1.3|E|dark|||||22|14|45|slow|brown|native-na z6-9
+Torreya grandis|Chinese nutmeg yew, Chinese torreya, fei, xiangfei|spire|linear|0.9|E|green|||||32|22|65|slow|brown|native-as edible z7-10
 Torreya jackii|weeping torreya, Jack's nutmeg yew, longleaf torreya|weep|linear|3|E|dark|||||15|12|28|slow|brown|native-as z7-9
-Torreya fargesii|Farges nutmeg yew|pyramid|linear|1.2|E|green|||||25|17|50|slow|brown|native-as z7-9
+Torreya fargesii|Farges nutmeg yew|spire|linear|1.2|E|green|||||25|17|50|slow|brown|native-as z7-9
 Amentotaxus argotaenia|catkin yew, silver-lined catkin yew|bush|linear|2.7|E|dark|||||9|7|18|slow|brown|native-as z8-10 pot
 Amentotaxus formosana|Taiwan catkin yew|bush|linear|2.7|E|dark|||||11|8|22|slow|brown|native-as z9-10
 Amentotaxus yunnanensis|Yunnan catkin yew|open|linear|3|E|dark|||||15|11|30|slow|brown|native-as z8-10
@@ -1147,21 +1147,21 @@ Araucaria araucana|monkey puzzle tree, monkey tail tree, Chilean pine, pehuén, 
 Araucaria bidwillii|bunya pine, bunya bunya, false monkey puzzle|pyramid|lance|1.8|E|dark|||||55|33|110|medium|dark|native-au edible z9-11
 Araucaria cunninghamii|hoop pine, Moreton Bay pine, colonial pine, Richmond River pine|spire|needle|0.5|E|dark|||||65|25|130|medium|dark|native-au screen z9-11
 Araucaria cunninghamii 'Glauca'|blue hoop pine|spire|needle|0.5|E|blue|||||50|20|90|medium|dark|native-au z9-11
-Araucaria columnaris|Cook pine, New Caledonia pine, Cook Island pine, coral reef araucaria, Araucaria cookii|column|needle|0.35|E|green|||||70|14|140|medium|grey|native-au screen street z10-11
+Araucaria columnaris|Cook pine, New Caledonia pine, Cook Island pine, coral reef araucaria, Araucaria cookii|spire|needle|0.35|E|green|||||70|14|140|medium|grey|native-au screen street z10-11
 Araucaria angustifolia|Paraná pine, Brazilian pine, candelabra tree, pinheiro-do-paraná, pinhão|umbrella|lance|2|E|dark|||||50|32|90|medium|grey|native-sa edible shade z8-11
 Araucaria hunsteinii|klinki pine, klinkii|spire|lance|3.5|E|green|||||65|28|140|fast|grey|native-as z10-11
 Araucaria luxurians|Sapin de Noël, coast araucaria, New Caledonian Christmas pine|spire|needle|0.45|E|green|||||30|13|65|medium|grey|native-au pot screen z10-11
-Araucaria montana|mountain araucaria of New Caledonia|column|needle|0.7|E|green|||||30|13|60|slow|grey|native-au z10-11
+Araucaria montana|mountain araucaria of New Caledonia|spire|needle|0.7|E|green|||||30|13|60|slow|grey|native-au z10-11
 Araucaria rulei|Rule's araucaria, candelabra araucaria|open|needle|0.9|E|dark|||||25|16|50|slow|grey|native-au z10-11
 Araucaria muelleri|Mueller's araucaria|open|needle|1.3|E|dark|||||25|15|50|slow|grey|native-au z10-11
-Araucaria biramulata|two-branched araucaria|column|needle|0.7|E|green|||||28|13|55|slow|grey|native-au z10-11
+Araucaria biramulata|two-branched araucaria|spire|needle|0.7|E|green|||||28|13|55|slow|grey|native-au z10-11
 Araucaria laubenfelsii|de Laubenfels' araucaria|open|needle|0.8|E|green|||||28|15|60|slow|grey|native-au z10-11
 Araucaria nemorosa|Port Boisé araucaria, boise araucaria|open|needle|0.4|E|green|||||22|13|45|slow|grey|native-au z10-11
-Araucaria scopulorum|rock araucaria|column|needle|0.25|E|green|||||20|8|40|slow|grey|native-au z10-11
+Araucaria scopulorum|rock araucaria|spire|needle|0.25|E|green|||||20|8|40|slow|grey|native-au z10-11
 Araucaria humboldtensis|Mont Humboldt araucaria|umbrella|needle|0.3|E|green|||||18|13|35|slow|grey|native-au z10-11
-Araucaria bernieri|Bernier's araucaria|column|needle|0.2|E|green|||||40|11|90|slow|grey|native-au z10-11
-Araucaria subulata|slender araucaria, fine-leaved araucaria|column|needle|0.2|E|green|||||40|11|90|slow|grey|native-au z10-11
-Araucaria schmidii|Mont Panié araucaria|column|needle|0.4|E|green|||||28|13|60|slow|grey|native-au z10-11
+Araucaria bernieri|Bernier's araucaria|spire|needle|0.2|E|green|||||35|10|70|slow|grey|native-au z10-11
+Araucaria subulata|slender araucaria, fine-leaved araucaria|spire|needle|0.2|E|green|||||35|10|70|slow|grey|native-au z10-11
+Araucaria schmidii|Mont Panié araucaria|spire|needle|0.4|E|green|||||28|13|60|slow|grey|native-au z10-11
 Agathis robusta|Queensland kauri, kauri pine, smooth-barked kauri, South Queensland kauri|column|lance|4|E|dark|||||65|25|120|medium|peeling|native-au street screen shade z9-11
 Agathis robusta subsp. nesophila|New Guinea kauri, Agathis spathulata|column|lance|3|E|dark|||||60|25|110|medium|peeling|z10-11 native-as shade
 Agathis australis|New Zealand kauri, kauri, southern kauri|column|lance|1.5|E|green|||||45|18|85|slow|grey|native-au shade z9-11
@@ -1176,22 +1176,22 @@ Agathis atropurpurea|black kauri, blue kauri, blue pine of Queensland|column|lan
 Agathis montana|Mont Panié kauri|spread|lance|2.8|E|green|||||25|22|50|slow|peeling|z10-11 native-au
 Agathis labillardierei|Papuan kauri, New Guinea damar|column|lance|3|E|green|||||60|28|115|medium|peeling|z10-11 native-as shade
 Wollemia nobilis|Wollemi pine, dinosaur tree|spire|linear|2|E|green|||||22|9|60|slow|dark|native-au z8-11 pot indoor
-Podocarpus macrophyllus|yew plum pine, yew podocarpus, Buddhist pine, kusamaki, inumaki, Southern yew, fern pine|upright|linear|3|E|dark|||||15|8|40|slow|grey|native-as z7-11 hedge screen pot
-Podocarpus macrophyllus var. maki|shrubby yew podocarpus, maki, shrubby podocarpus, Chinese podocarpus, Podocarpus chinensis|upright|linear|2|E|dark|||||10|5|18|slow|grey|native-as z7-11 hedge screen pot indoor
-Podocarpus macrophyllus 'Pringles'|Pringles dwarf podocarpus|mound|linear|1.2|E|dark|||||3.5|3.5|5|slow|grey|native-as z7-11 hedge pot
-Podocarpus macrophyllus 'Miu'|Roman Candle podocarpus, Miu|flame|linear|2|E|light|||||8|3|14|slow|grey|native-as z7-11 hedge pot
-Podocarpus macrophyllus 'Argenteus'|white-edged yew podocarpus|bush|linear|3|E|variegated|||||5|3|9|slow|grey|native-as z7-11 pot
-Podocarpus elongatus|Breede River yellowwood, Cape yellowwood, African yellowwood|bush|linear|2|E|blue|||||14|13|25|medium|brown|native-af hedge screen z9-11
+Podocarpus macrophyllus|yew plum pine, yew podocarpus, Buddhist pine, kusamaki, inumaki, Southern yew, fern pine|upright|linear|3|E|dark|||||15|8|40|slow|grey|native-as z7-11 hedge screen pot toxic
+Podocarpus macrophyllus var. maki|shrubby yew podocarpus, maki, shrubby podocarpus, Chinese podocarpus, Podocarpus chinensis|upright|linear|2|E|dark|||||10|5|18|slow|grey|native-as z7-11 hedge screen pot indoor toxic
+Podocarpus macrophyllus 'Pringles'|Pringles dwarf podocarpus|mound|linear|1.2|E|dark|||||3.5|3.5|5|slow|grey|native-as z7-11 hedge pot toxic
+Podocarpus macrophyllus 'Miu'|Roman Candle podocarpus, Miu|flame|linear|2|E|light|||||8|3|14|slow|grey|native-as z7-11 hedge pot toxic
+Podocarpus macrophyllus 'Argenteus'|white-edged yew podocarpus|bush|linear|3|E|variegated|||||5|3|9|slow|grey|native-as z7-11 pot toxic
+Podocarpus elongatus|Breede River yellowwood, Cape yellowwood, African yellowwood|bush|linear|2|E|grey|||||14|13|25|medium|brown|native-af hedge screen z9-11
 Podocarpus elongatus 'Monmal'|Icee Blue yellowwood, Icee Blue podocarpus, Monmal|pyramid|linear|2|E|blue|||||14|9|25|slow|brown|native-af hedge screen pot z9-11
 Podocarpus elatus|plum pine, Illawarra plum, brown pine, daalgaal|round|linear|4|E|dark|||||32|22|75|medium|brown|native-au edible screen street hedge z9-11
-Podocarpus henkelii|long-leaved yellowwood, Henkel's yellowwood, East Griqualand yellowwood, falcate yellowwood|weep|linear|5|E|dark|||||28|15|60|slow|grey|native-af screen street hedge pot z9-11
+Podocarpus henkelii|long-leaved yellowwood, Henkel's yellowwood, East Griqualand yellowwood, falcate yellowwood|weep|linear|5|E|dark|||||22|12|45|slow|grey|native-af screen street hedge pot z9-11
 Podocarpus latifolius|real yellowwood, broad-leaved yellowwood, opregte geelhout, umkhoba|round|linear|2.5|E|dark|||||32|22|65|slow|grey|native-af shade z9-11
 Podocarpus milanjianus|East African yellowwood, Milanji podo, Mulanje yellowwood|round|linear|4|E|dark|||||35|25|75|slow|brown|native-af shade z10-11
 Podocarpus totara|totara, New Zealand totara|round|needle|0.8|E|green|||||32|20|70|slow|red|native-au hedge screen shade z8-10
-Podocarpus totara 'Aurea'|golden totara, Podocarpus totara Aureus|pyramid|needle|0.8|E|gold|||||14|9|28|slow|red|native-au hedge screen z8-10
+Podocarpus totara 'Aurea'|golden totara, Podocarpus totara Aureus|pyramid|needle|0.8|E|gold|||||22|10|33|slow|red|native-au hedge screen z8-10
 Podocarpus totara 'Pendula'|weeping totara, Pendulus|weep|needle|0.7|E|green|||||12|10|22|slow|red|native-au z8-10
-Podocarpus totara 'Albany Gold'|Albany Gold totara|bush|needle|0.7|E|gold|||||9|7|16|slow|brown|native-au hedge z8-10
-Podocarpus totara 'Silver Falls'|Silver Falls variegated totara|bush|needle|0.7|E|variegated|||||6|6|12|slow|brown|native-au pot z8-10
+Podocarpus totara 'Albany Gold'|Albany Gold totara|bush|needle|0.7|E|gold|||||9|7|16|slow|red|native-au hedge z8-10
+Podocarpus totara 'Silver Falls'|Silver Falls variegated totara|bush|needle|0.7|E|variegated|||||6|6|12|slow|red|native-au pot z8-10
 Podocarpus laetus|Hall's totara, thin-barked totara, mountain totara, Podocarpus cunninghamii, Podocarpus hallii|round|needle|1|E|green|||||25|15|55|slow|peeling|native-au z8-10
 Podocarpus acutifolius|needle-leaved totara, westland totara|bush|needle|0.7|E|green|||||10|8|25|slow|brown|native-au hedge z7-9
 Podocarpus nivalis|snow totara, alpine totara, mountain totara|sprawl|needle|0.5|E|green|||||2|6|5|slow|brown|native-au groundcover z7-9
@@ -1224,7 +1224,7 @@ Podocarpus coriaceus|yacca, yucca plum pine, weedee, caobilla, laurel de poyo|ro
 Podocarpus purdieanus|Jamaican yacca, Saint Ann yacca|round|linear|4|E|dark|||||25|16|45|slow|brown|native-na z10-11
 Podocarpus trinitensis|Trinidad podocarp|round|linear|3|E|dark|||||20|13|35|slow|brown|native-na native-sa z10-11
 Podocarpus matudae|Matuda's podocarp, palmillo|round|linear|4|E|dark|||||28|18|60|slow|brown|native-na z9-11
-Podocarpus neriifolius|oleander podocarp, brown pine of Malaysia, thitmin, oleander-leaved podocarp|round|linear|5|E|dark|||||35|22|75|medium|brown|native-as shade screen z9-11
+Podocarpus neriifolius|oleander podocarp, brown pine of Malaysia, thitmin, oleander-leaved podocarp|round|linear|5|E|dark|||||30|20|60|medium|brown|native-as shade screen z9-11
 Podocarpus rumphii|Rumphius podocarp, malakauayan|round|linear|5|E|dark|||||32|20|70|medium|brown|native-as shade z10-11
 Podocarpus polystachyus|sea teak, jati bukit, jati laut|bush|linear|3|E|dark|||||15|10|40|slow|brown|native-as hedge pot screen z10-11
 Podocarpus costalis|Lanyu podocarp, Batanes pine, arius|bush|linear|2|E|dark|||||9|7|18|slow|brown|native-as hedge pot edible z9-11
@@ -1239,17 +1239,17 @@ Podocarpus novae-caledoniae|New Caledonia podocarp|bush|linear|2.5|E|dark|||||7|
 Podocarpus sylvestris|New Caledonian forest podocarp|round|linear|3|E|dark|||||18|12|40|slow|brown|native-au z10-11
 Podocarpus lucienii|Lucien's podocarp|round|linear|4|E|dark|||||20|13|45|slow|brown|native-au z10-11
 Podocarpus madagascariensis|Madagascar podocarp, hetatra|round|linear|4|E|dark|||||25|16|50|slow|brown|native-af z10-11
-Afrocarpus falcatus|common yellowwood, Outeniqua yellowwood, bastard yellowwood, Outeniekwa-geelhout, Podocarpus falcatus|round|linear|1.6|E|green|||||42|25|95|medium|peeling|native-af z9-11 street shade hedge screen
+Afrocarpus falcatus|common yellowwood, Outeniqua yellowwood, bastard yellowwood, Outeniekwa-geelhout, Podocarpus falcatus|round|linear|1.6|E|green|||||40|25|75|medium|peeling|native-af z9-11 street shade hedge screen
 Afrocarpus gracilior|African fern pine, weeping podocarpus, fern podocarpus, Podocarpus gracilior, East African yellowwood|round|linear|2|E|green|||||32|22|65|medium|peeling|native-af z9-11 street shade hedge screen pot indoor
 Afrocarpus mannii|São Tomé fern pine, São Tomé podo, Podocarpus mannii|round|linear|3.5|E|dark|||||28|18|50|slow|peeling|native-af screen z10-11
-Afrocarpus usambarensis|Usambara podo, Usambara yellowwood|column|linear|2|E|green|||||45|25|95|medium|peeling|native-af shade z10-11
-Afrocarpus dawei|Dawe's podo, Katera podo|round|linear|2|E|green|||||40|24|80|medium|peeling|native-af shade z10-11
+Afrocarpus usambarensis|Usambara podo, Usambara yellowwood|column|linear|2|E|green|||||40|23|80|medium|peeling|native-af shade z10-11
+Afrocarpus dawei|Dawe's podo, Katera podo|round|linear|2|E|green|||||35|22|65|medium|peeling|native-af shade z10-11
 Nageia nagi|nagi, Asian bayberry, broadleaf podocarpus, Podocarpus nagi|pyramid|lance|2.5|E|dark|||||30|16|65|slow|peeling|native-as z8-11 screen pot indoor street
 Nageia nagi 'Variegata'|variegated nagi|pyramid|lance|2.5|E|variegated|||||8|4|16|slow|peeling|native-as z8-11 pot indoor
-Nageia wallichiana|Wallich's nagi, Malayan nagi, Podocarpus wallichianus|column|lance|4.5|E|dark|||||40|20|90|slow|peeling|native-as shade z10-11
+Nageia wallichiana|Wallich's nagi, Malayan nagi, Podocarpus wallichianus|column|lance|4.5|E|dark|||||35|18|70|slow|peeling|native-as shade z10-11
 Nageia fleuryi|Fleury's nagi, long-leaf nagi|round|lance|5|E|dark|||||25|15|55|slow|peeling|native-as pot indoor z9-11
 Dacrycarpus dacrydioides|kahikatea, white pine of New Zealand, Podocarpus dacrydioides|spire|scale|0.1|E|green|||||45|17|100|medium|grey|native-au water screen z8-10
-Dacrycarpus imbricatus|Java podocarp, Malayan yellowwood, ru bukit, Podocarpus imbricatus|pyramid|scale|0.1|E|green|||||45|22|95|medium|grey|native-as shade screen z9-11
+Dacrycarpus imbricatus|Java podocarp, Malayan yellowwood, ru bukit, Podocarpus imbricatus|pyramid|scale|0.1|E|green|||||40|20|75|medium|grey|native-as shade screen z9-11
 Dacrydium cupressinum|rimu, red pine of New Zealand|weep|scale|0.12|E|green|||||32|15|80|slow|dark|native-au pot z8-10
 Dacrydium araucarioides|araucaria-like rimu|umbrella|scale|0.2|E|dark|||||9|6|18|slow|brown|native-au z10-11
 Dacrydium balansae|Balansa's rimu, New Caledonia rimu|round|scale|0.12|E|green|||||18|11|35|slow|brown|native-au z10-11
@@ -1267,8 +1267,8 @@ Microcachrys tetragona|creeping pine, creeping strawberry pine, strawberry pine|
 Pherosphaera hookeriana|drooping pine, mount Mawson pine, Microstrobos niphophilus|bush|scale|0.1|E|green|||||4|4|8|slow|brown|native-au z8-9 pot
 Pherosphaera fitzgeraldii|Blue Mountains pine, dwarf mountain pine, waterfall pine, Microstrobos fitzgeraldii|sprawl|scale|0.1|E|grey|||||2|3|4|slow|brown|native-au z8-9 pot
 Phyllocladus trichomanoides|tanekaha, celery pine, New Zealand celery pine|spire|cut|2.5|E|green|||||25|12|60|slow|grey|native-au z8-10
-Phyllocladus trichomanoides var. alpinus|mountain toatoa, alpine celery pine, Phyllocladus alpinus|bush|cut|1.5|E|blue|||||8|5|22|slow|brown|native-au pot z7-9
-Phyllocladus toatoa|toatoa, blue celery pine, Phyllocladus glaucus|spire|cut|5|E|blue|||||20|10|42|slow|brown|native-au z9-10
+Phyllocladus trichomanoides var. alpinus|mountain toatoa, alpine celery pine, Phyllocladus alpinus|bush|cut|1.5|E|green|||||8|5|22|slow|brown|native-au pot z7-9
+Phyllocladus toatoa|toatoa, blue celery pine, Phyllocladus glaucus|spire|cut|5|E|green|||||20|10|42|slow|brown|native-au z9-10
 Phyllocladus aspleniifolius|celery top pine, celery-top pine, Tasmanian celery pine|spire|toothed|1.6|E|green|||||22|11|55|slow|brown|native-au z8-9
 Phyllocladus hypophyllus|Malesian celery pine, Borneo celery pine|open|cut|2.5|E|green|||||18|12|50|slow|brown|native-as z9-11
 Prumnopitys andina|plum-fruited yew, Chilean plum yew, lleuque, Podocarpus andinus|bush|linear|1|E|dark|||||20|14|45|slow|grey|native-sa edible hedge screen z8-9
@@ -1277,11 +1277,11 @@ Prumnopitys montana|mountain podocarp of the Andes, romerillo, pino colombiano|r
 Pectinopitys ferruginea|miro, brown pine of New Zealand, Prumnopitys ferruginea, Podocarpus ferrugineus|round|linear|0.9|E|dark|||||28|16|65|slow|grey|native-au z8-10
 Pectinopitys ladei|Mount Spurgeon black pine, Mt Spurgeon brown pine, Prumnopitys ladei|round|linear|0.7|E|dark|||||18|12|40|slow|brown|native-au pot screen z9-11
 Saxegothaea conspicua|Prince Albert's yew, female mañío, mañío hembra|open|linear|0.9|E|dark|||||18|12|45|slow|peeling|native-sa z8-9 screen
-Sundacarpus amarus|black pine of Queensland, bitter black pine, Prumnopitys amara|round|linear|3.5|E|dark|||||42|25|100|medium|brown|native-as native-au z10-11 shade
-Retrophyllum rospigliosii|romerillo colorado, pino romerón, ulcumano, Colombian podocarp, Podocarpus rospigliosii|pyramid|lance|0.8|E|green|||||40|20|85|medium|brown|native-sa street shade z9-11
+Sundacarpus amarus|black pine of Queensland, bitter black pine, Prumnopitys amara|round|linear|3.5|E|dark|||||38|24|80|medium|brown|native-as native-au z10-11 shade
+Retrophyllum rospigliosii|romerillo colorado, pino romerón, ulcumano, Colombian podocarp, Podocarpus rospigliosii|pyramid|lance|0.8|E|green|||||35|18|65|medium|brown|native-sa street shade z9-11
 Retrophyllum comptonii|Compton's podocarp|round|lance|0.8|E|green|||||25|15|55|slow|brown|native-au z10-11
 Retrophyllum minus|New Caledonian corkwood, bois bouchon|open|lance|0.8|E|green|||||6|4|10|slow|pale|native-au water z10-11
-Retrophyllum vitiense|dakua salusalu, Fijian podocarp|round|lance|0.8|E|green|||||45|22|95|medium|brown|native-au shade z10-11
+Retrophyllum vitiense|dakua salusalu, Fijian podocarp|round|lance|0.8|E|green|||||38|20|75|medium|brown|native-au shade z10-11
 Acmopyle pancheri|New Caledonian acmopyle, Pancher's acmopyle|round|linear|0.7|E|blue|||||22|12|50|slow|grey|native-au z10-11
 Falcatifolium taxoides|New Caledonian sickle pine, yew-like sickle pine|bush|linear|0.6|E|green|||||10|7|25|slow|brown|native-au z10-11
 Cycas revoluta|sago palm, king sago palm, Japanese sago palm, sotetsu, sago cycad, emperor sago palm, Cycas taitungensis|cycad|frond|42|E|dark|||||5|6|13|slow|brown|toxic indoor pot native-as z8-11
@@ -1416,7 +1416,7 @@ Encephalartos longifolius|Suurberg cycad, thunder-bread tree, Uitenhage cycad|cy
 Encephalartos latifrons|Albany cycad, Bathurst cycad|cycad|frond|44|E|dark|||||5|6|9|slow|brown|toxic native-af z9-11 pot
 Encephalartos natalensis|Natal giant cycad, Natal cycad|cycad|frond|90|E|green|||||10|12|19|slow|brown|toxic native-af z9-11
 Encephalartos woodii|Wood's cycad, loneliest plant in the world|cycad|frond|90|E|dark|||||11|13|20|slow|brown|toxic native-af z9-11
-Encephalartos transvenosus|Modjadji cycad, rain queen cycad, Modjadji's palm, Transvaal giant cycad|cycad|frond|88|E|green|||||15|14|36|slow|brown|toxic native-af z9-11
+Encephalartos transvenosus|Modjadji cycad, rain queen cycad, Modjadji's palm, Transvaal giant cycad|cycad|frond|88|E|green|||||13|14|26|slow|brown|toxic native-af z9-11
 Encephalartos ferox|Zululand cycad, Tongaland cycad, Maputaland cycad, holly cycad|cycad|frond|62|E|dark|||||4.5|8|7|slow|brown|toxic native-af pot z10-11
 Encephalartos ferox subsp. emersus|erect Zululand cycad|cycad|frond|58|E|dark|||||4.5|7|7|slow|brown|toxic native-af pot z10-11
 Encephalartos villosus|poor man's cycad, ground cycad|cycad|frond|78|E|green|||||4|8|5|slow|brown|toxic native-af z9-11 pot
@@ -1470,7 +1470,7 @@ Encephalartos schaijesii|Schaijes' cycad, Kolwezi cycad|cycad|frond|36|E|blue|||
 Encephalartos marunguensis|Marungu cycad|cycad|frond|28|E|blue|||||2.5|3.5|3.5|slow|brown|toxic native-af z9-11 pot
 Encephalartos relictus|Mbuluzi cycad, relict cycad|cycad|frond|70|E|green|||||8|10|14|slow|brown|toxic native-af z9-11
 Dioon edule|chestnut dioon, virgin's palm, palma de la Virgen, Mexican sago, chamal|cycad|frond|42|E|grey|||||4|5.5|10|slow|brown|toxic native-na pot z8-11
-Dioon spinulosum|giant dioon, gum palm, coyolillo|cycad|frond|66|E|green|||||13|11|38|medium|brown|toxic native-na z10-11
+Dioon spinulosum|giant dioon, gum palm, coyolillo|cycad|frond|66|E|green|||||10|10|25|medium|brown|toxic native-na z10-11
 Dioon pectinatum|teosinte palm, Honduran dioon, Dioon mejiae|cycad|frond|60|E|green|||||6|8|16|slow|brown|toxic native-na z9-11
 Dioon merolae|espadaña, Chiapas dioon, Merola's dioon|cycad|frond|38|E|green|||||5|6|13|slow|brown|toxic native-na z9-11
 Dioon califanoi|Califano's dioon|cycad|frond|33|E|grey|||||5|5|10|slow|brown|toxic native-na z9-11
@@ -1534,7 +1534,7 @@ Macrozamia cardiacensis|Mount Cardiac cycad|cycad|frond|36|E|green|||||3|4|3.5|s
 Macrozamia conferta|crowded macrozamia, Thane burrawang|cycad|frond|24|E|green|||||2|3|2.5|slow|brown|toxic native-au z9-11 pot
 Macrozamia longispina|long-spined macrozamia|cycad|frond|46|E|dark|||||3|5|4|slow|brown|toxic native-au z9-11 pot
 Lepidozamia peroffskyana|scaly zamia, pineapple cycad, pineapple palm, scaly burrawang|cycad|frond|78|E|dark|||||8|10|20|slow|dark|toxic native-au z9-11 pot indoor shade
-Lepidozamia hopei|Hope's cycad, zamia palm of north Queensland, giant scaly zamia|cycad|frond|82|E|dark|||||12|11|35|slow|dark|toxic native-au pot indoor z10-11
+Lepidozamia hopei|Hope's cycad, zamia palm of north Queensland, giant scaly zamia|cycad|frond|82|E|dark|||||9|11|20|slow|dark|toxic native-au pot indoor z10-11
 Bowenia spectabilis|zamia fern, Cooktown bowenia, bowenia|cycad|frond|50|E|dark|||||3.5|5|5|slow|brown|toxic native-au z10-11 pot indoor cutflower
 Bowenia serrulata|Byfield fern, Byfield bowenia, serrated bowenia|cycad|frond|46|E|dark|||||3.5|5|5|slow|brown|toxic native-au z10-11 pot indoor cutflower
 Stangeria eriopus|Natal grass cycad, fern-leaved cycad, stangeria|cycad|frond|34|E|green|||||2|3|3|slow|brown|toxic native-af z9-11 pot indoor medicinal
@@ -1563,7 +1563,7 @@ Sphaeropteris robusta|Lord Howe Island tree fern, Cyathea robusta|treefern|frond
 Sphaeropteris glauca|blue tree fern, giant mountain tree fern, paku pohon, Cyathea contaminans|treefern|frond|130|E|grey|||||20|18|45|medium|brown|native-as shade z10-11
 Sphaeropteris lepifera|flying spider-monkey tree fern, brush pot tree, Cyathea lepifera|treefern|frond|115|E|green|||||14|15|28|fast|brown|native-as shade z9-11
 Sphaeropteris horrida|giant Mexican tree fern, malque, Cyathea princeps, Cyathea bourgeaui|treefern|frond|140|E|grey|||||18|18|45|fast|brown|native-na shade z9-11
-Sphaeropteris intermedia|New Caledonian giant tree fern, Cyathea intermedia|treefern|frond|140|E|green|||||28|20|70|fast|brown|native-au shade z10-11
+Sphaeropteris intermedia|New Caledonian giant tree fern, Cyathea intermedia|treefern|frond|140|E|green|||||20|17|45|fast|brown|native-au shade z10-11
 Sphaeropteris novae-caledoniae|New Caledonia tree fern, Cyathea novae-caledoniae|treefern|frond|110|E|green|||||16|15|35|medium|brown|native-au shade z10-11
 Sphaeropteris lunulata|South Pacific tree fern, balabala, Cyathea lunulata|treefern|frond|110|E|green|||||15|15|33|fast|brown|native-au shade z10-11
 Sphaeropteris celebica|Celebes tree fern, silver-scaled tree fern, Cyathea celebica|treefern|frond|100|E|green|||||10|13|20|medium|brown|native-au native-as z10-11
@@ -1575,10 +1575,10 @@ Sphaeropteris mertensiana|Bonin tree fern, maruhachi, Cyathea mertensiana|treefe
 Alsophila australis|rough tree fern, black tree fern, Cyathea australis|treefern|frond|110|E|green|||||12|14|33|medium|dark|native-au pot shade z8-11
 Alsophila dealbata|silver fern, ponga, silver tree fern, Cyathea dealbata|treefern|frond|100|E|silver|||||10|13|26|slow|brown|native-au pot shade z9-10
 Alsophila smithii|soft tree fern of New Zealand, kātote, Smith's tree fern, Cyathea smithii|treefern|frond|84|E|green|||||9|11|22|slow|brown|native-au pot z8-10
-Alsophila cunninghamii|gully tree fern, slender tree fern, pūnui, Cyathea cunninghamii|treefern|frond|90|E|green|||||16|11|42|medium|dark|native-au z9-10
+Alsophila cunninghamii|gully tree fern, slender tree fern, pūnui, Cyathea cunninghamii|treefern|frond|90|E|green|||||14|11|35|medium|dark|native-au z9-10
 Alsophila colensoi|creeping tree fern, mountain tree fern, Cyathea colensoi|treefern|frond|54|E|green|||||2.5|7|4|slow|brown|native-au pot z8-10
 Alsophila milnei|Milne's tree fern, Cyathea milnei|treefern|frond|100|E|green|||||9|12|20|medium|brown|native-au pot z9-11
-Alsophila kermadecensis|Kermadec tree fern, Cyathea kermadecensis|treefern|frond|105|E|green|||||15|13|45|medium|brown|native-au z9-11
+Alsophila kermadecensis|Kermadec tree fern, Cyathea kermadecensis|treefern|frond|105|E|green|||||13|13|32|medium|brown|native-au z9-11
 Alsophila ferdinandii|MacArthur's tree fern, Lord Howe gully tree fern, Cyathea macarthurii|treefern|frond|90|E|green|||||8|11|14|medium|brown|native-au z10-11
 Alsophila woollsiana|Wooll's tree fern, Atherton tree fern, Cyathea woollsiana|treefern|frond|85|E|green|||||9|10|17|medium|brown|native-au pot z10-11
 Alsophila spinulosa|spiny tree fern, flying spider monkey tree fern, suoluo, Cyathea spinulosa|treefern|frond|95|E|green|||||11|13|23|medium|dark|native-as pot shade z9-11
@@ -1625,13 +1625,13 @@ Cibotium glaucum|hāpuʻu, Hawaiian tree fern, blond tree fern, hapuu pulu|treef
 Cibotium menziesii|hāpuʻu ʻiʻi, Hawaiian giant tree fern, male tree fern, Menzies' tree fern|treefern|frond|110|E|green|||||10|15|24|slow|brown|native-na pot shade z10-11
 Cibotium chamissoi|Chamisso's manfern, hāpuʻu of Oahu, Cibotium splendens|treefern|frond|80|E|green|||||6|10|15|slow|brown|native-na pot indoor shade z10-11
 Cibotium nealiae|Kauai hāpuʻu, small hāpuʻu|treefern|frond|54|E|green|||||4|7|8|slow|brown|native-na z10-11
-Cibotium schiedei|Mexican tree fern, Mexican tree-fern, male fern of Veracruz|treefern|frond|70|E|lime|||||5|9|14|slow|brown|native-na pot indoor shade z9-11
+Cibotium schiedei|Mexican tree fern, Mexican tree-fern, male fern of Veracruz|treefern|frond|70|E|light|||||5|9|14|slow|brown|native-na pot indoor shade z9-11
 Cibotium regale|royal tree fern, Mexican royal cibotium|treefern|frond|115|E|green|||||10|15|25|slow|brown|native-na z9-11
 Cibotium barometz|golden chicken fern, Scythian lamb, woolly fern, vegetable lamb of Tartary, gou ji|treefern|frond|84|E|green|||||4|11|7|medium|brown|native-as medicinal pot z9-11
 Cibotium cumingii|Philippine woolly tree fern, Cuming's cibotium|treefern|frond|72|E|green|||||4|9|6|medium|brown|native-as pot z10-11
 Cibotium taiwanense|Taiwan golden chicken fern|treefern|frond|72|E|green|||||4|9|6|medium|brown|native-as z9-11
 Thyrsopteris elegans|Robinson Crusoe tree fern, Juan Fernández elegant fern|treefern|frond|70|E|green|||||5|9|8|slow|brown|native-sa z9-10
-Calochlaena dubia|common ground fern, rainbow fern, false bracken, soft bracken, Culcita dubia|fern|frond|34|E|lime|||||3|5|5|fast||native-au z9-11 groundcover pot
+Calochlaena dubia|common ground fern, rainbow fern, false bracken, soft bracken, Culcita dubia|fern|frond|34|E|light|||||3|5|5|fast||native-au z9-11 groundcover pot
 Culcita macrocarpa|woolly tree fern of Galicia, feto-de-cabelinho|fern|frond|50|E|dark|||||3.5|6|5|slow||native-eu native-af z9-10 pot
 Lophosoria quadripinnata|diamondleaf fern, ampe, palmilla, Chilean tree fern|treefern|frond|80|E|light|||||5|10|9|medium|brown|native-sa native-na z8-10 pot
 Welwitschia mirabilis|welwitschia, tree tumbo, tumboa, onion of the desert|rosette|strap|80|E|grey|||||1.5|7|3|slow|brown|native-af z10-11 pot
@@ -1679,7 +1679,7 @@ Gnetum africanum|eru, okok, African gnetum, koko, okazi|vine|oval|5|E|dark|||||1
 Gnetum buchholzianum|broad-leaved eru, eru, okok|vine|oval|5|E|dark|||||12|5|28|medium|grey|z10-11 native-af edible
 Gnetum latifolium|broadleaf gnetum, kulyat, bago vine|vine|oval|7|E|dark|||||20|8|40|medium|grey|native-as z10-11 edible
 Gnetum urens|Amazon gnetum, itua|vine|oval|5|E|dark|||||15|6|30|medium|grey|z10-11 native-sa
-Podocarpus macrophyllus 'Sosa'|Mood Ring podocarpus, Sosa|upright|linear|3|E|green|||||6|3.5|10|slow|grey|native-as z7-11 hedge screen pot
+Podocarpus macrophyllus 'Sosa'|Mood Ring podocarpus, Sosa|upright|linear|3|E|green|||||6|3.5|10|slow|grey|native-as z7-11 hedge screen pot toxic
 Podocarpus lawrencii 'Alpine Lass'|Alpine Lass podocarpus, Alpine Lass mountain plum pine|mound|needle|0.3|E|green|||||1.3|1.4|2|slow|brown|pot z7-9 native-au
 Podocarpus nivalis 'Moffat'|Moffat snow totara|sprawl|needle|0.5|E|bronze|||||2|4|3|slow|brown|pot z7-9 native-au
 Podocarpus nivalis 'Little Lady'|Little Lady snow totara|mound|needle|0.5|E|green|||||1.3|2.5|2|slow|brown|pot z7-9 native-au
@@ -1690,7 +1690,7 @@ Podocarpus 'County Park Treasure'|County Park Treasure podocarpus|sprawl|needle|
 Sciadopitys verticillata 'Goldammer'|Goldammer umbrella pine|spire|linear|3.5|E|gold|||||9|4|18|slow|red|native-as z5-8 pot
 Metasequoia glyptostroboides 'Raven'|Shaw's Legacy dawn redwood, Raven dawn redwood|spire|needle|0.8|D|green|orange||||60|20|95|fast|red|native-as z4-8 street shade screen
 Metasequoia glyptostroboides 'Waasland'|Waasland dawn redwood|spire|needle|0.8|D|green|orange||||50|18|85|fast|red|native-as z4-8 street
-Metasequoia glyptostroboides 'Urban Spire'|Urban Spire dawn redwood|column|needle|0.8|D|green|orange||||45|11|70|fast|red|native-as z4-8 street
+Metasequoia glyptostroboides 'Urban Spire'|Urban Spire dawn redwood|spire|needle|0.8|D|green|orange||||45|11|70|fast|red|native-as z4-8 street
 Taxodium distichum 'Cody's Feathers'|Cody's Feathers bald cypress|mound|needle|0.6|D|green|orange||||6|6|10|slow|brown|native-na z5-10 pot
 Taxodium distichum 'Emerald Shadow'|Emerald Shadow bald cypress|spire|needle|0.6|D|dark|orange||||45|22|65|medium|brown|native-na z5-10 street shade water
 Taxodium distichum 'Cave Hill'|Cave Hill dwarf bald cypress|mound|needle|0.6|D|green|orange||||5|7|9|slow|brown|native-na z5-10 pot
@@ -1714,39 +1714,39 @@ Cryptomeria japonica 'Vilmorin Gold'|Vilmorin Gold Japanese cedar|cushion|needle
 Cryptomeria japonica 'Cristata Compacta'|compact cockscomb Japanese cedar|bush|needle|0.5|E|green|||||6|4|12|slow|red|native-as z6-9 pot
 Cryptomeria japonica 'Viminalis'|whip Japanese cedar, Viminalis|open|needle|0.5|E|green|||||9|7|20|slow|red|native-as z6-9
 Cryptomeria japonica 'Gracilis'|slender Japanese cedar|spire|needle|0.5|E|green|||||25|10|45|medium|red|native-as z6-9
-Chamaecyparis obtusa 'Teddy Bear'|Teddy Bear hinoki cypress|pyramid|scale|0.1|E|green|||||5.5|3.5|8|slow|red|native-as z4-8 pot
-Chamaecyparis obtusa 'Aurea'|golden hinoki cypress, Aurea hinoki|pyramid|scale|0.1|E|gold|||||22|12|45|slow|red|native-as z4-8 screen
-Chamaecyparis pisifera 'Aurea'|golden sawara cypress, Aurea sawara|pyramid|scale|0.1|E|gold|||||30|14|60|medium|red|native-as z4-8 screen
-Chamaecyparis pisifera 'Golden Girl'|Golden Girl sawara cypress|pyramid|needle|0.15|E|gold|||||4|3|8|slow|red|native-as z4-8 pot
+Chamaecyparis obtusa 'Teddy Bear'|Teddy Bear hinoki cypress|spire|scale|0.1|E|green|||||5.5|3.5|8|slow|red|native-as z4-8 pot
+Chamaecyparis obtusa 'Aurea'|golden hinoki cypress, Aurea hinoki|spire|scale|0.1|E|gold|||||22|12|45|slow|red|native-as z4-8 screen
+Chamaecyparis pisifera 'Aurea'|golden sawara cypress, Aurea sawara|spire|scale|0.1|E|gold|||||30|14|60|medium|red|native-as z4-8 screen
+Chamaecyparis pisifera 'Golden Girl'|Golden Girl sawara cypress|spire|needle|0.15|E|gold|||||4|3|8|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Plumosa Compressa Aurea'|golden bun plume cypress|cushion|needle|0.15|E|gold|||||1|1.5|2|slow|red|native-as z4-8 pot
 Chamaecyparis pisifera 'Filifera Argenteovariegata'|silver variegated thread cypress|mound|scale|0.1|E|variegated|||||6|6|12|slow|red|native-as z4-8
 Chamaecyparis pisifera 'Filifera Gracilis'|slender thread cypress|weep|scale|0.1|E|lime|||||9|8|18|slow|red|native-as z4-8
 Chamaecyparis thyoides 'Glauca Pendula'|weeping blue Atlantic white cedar|weep|scale|0.1|E|blue|||||18|9|30|medium|brown|native-na z4-8
 Chamaecyparis lawsoniana 'Kelleriis Gold'|Kelleriis Gold Lawson cypress|flame|scale|0.1|E|lime|||||28|8|45|medium|brown|native-na z5-8 hedge screen
 Chamaecyparis lawsoniana 'Filip's Golden Tears'|Filip's Golden Tears Lawson cypress, golden weeping Lawson cypress|weep|scale|0.1|E|gold|||||10|2.5|18|medium|brown|native-na z5-8 pot
-Chamaecyparis lawsoniana 'Aureovariegata'|gold-splashed Lawson cypress|pyramid|scale|0.1|E|striped|||||25|10|45|medium|brown|native-na z5-8
-Chamaecyparis lawsoniana 'Golden King'|Golden King Lawson cypress|pyramid|scale|0.1|E|gold|||||28|11|45|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Golden Triumph'|Golden Triumph Lawson cypress|pyramid|scale|0.1|E|gold|||||25|10|40|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Aureovariegata'|gold-splashed Lawson cypress|spire|scale|0.1|E|striped|||||25|10|45|medium|brown|native-na z5-8
+Chamaecyparis lawsoniana 'Golden King'|Golden King Lawson cypress|spire|scale|0.1|E|gold|||||28|11|45|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Golden Triumph'|Golden Triumph Lawson cypress|spire|scale|0.1|E|gold|||||25|10|40|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Grayswood Gold'|Grayswood Gold Lawson cypress|flame|scale|0.1|E|gold|||||18|5|35|medium|brown|native-na z5-8
-Chamaecyparis lawsoniana 'Kooy'|Kooy's blue Lawson cypress|pyramid|scale|0.1|E|blue|||||35|13|60|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Youngii'|Young's Lawson cypress|pyramid|scale|0.1|E|dark|||||35|13|60|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Kooy'|Kooy's blue Lawson cypress|spire|scale|0.1|E|blue|||||35|13|60|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Youngii'|Young's Lawson cypress|spire|scale|0.1|E|dark|||||35|13|60|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Rosenthalii'|Rosenthal's Lawson cypress|flame|scale|0.1|E|green|||||30|9|50|medium|brown|native-na z5-8 screen
-Chamaecyparis lawsoniana 'Hollandia'|Hollandia Lawson cypress|pyramid|scale|0.1|E|dark|||||40|16|70|medium|brown|native-na z5-8 screen
+Chamaecyparis lawsoniana 'Hollandia'|Hollandia Lawson cypress|spire|scale|0.1|E|dark|||||40|16|70|medium|brown|native-na z5-8 screen
 Chamaecyparis lawsoniana 'Erecta Alba'|Erecta Alba Lawson cypress|flame|scale|0.1|E|variegated|||||20|8|40|medium|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Shawii'|Shaw's dwarf Lawson cypress|mound|scale|0.1|E|blue|||||4|4|7|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Rogersii'|Rogers' dwarf Lawson cypress, Nana Rogersii|mound|scale|0.1|E|grey|||||4|3.5|7|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Schneeball'|Schneeball Lawson cypress, Snowball Lawson cypress|mound|scale|0.1|E|variegated|||||2|2|4|slow|brown|native-na z5-8 pot
 Chamaecyparis lawsoniana 'Luteocompacta'|Luteocompacta golden Lawson cypress|flame|scale|0.1|E|gold|||||14|6|28|slow|brown|native-na z5-8
 Chamaecyparis lawsoniana 'Moonshine'|Moonshine Lawson cypress|flame|scale|0.1|E|gold|||||20|7|35|medium|brown|native-na z5-8
-Hesperocyparis macrocarpa 'Crippsii'|Cripps' Monterey cypress|pyramid|scale|0.1|E|lime|||||20|10|40|medium|brown|native-na z7-10
+Hesperocyparis macrocarpa 'Crippsii'|Cripps' Monterey cypress|spire|scale|0.1|E|lime|||||20|10|40|medium|brown|native-na z7-10
 Hesperocyparis macrocarpa 'Greenstead Variegated'|variegated Greenstead cypress|sprawl|scale|0.1|E|variegated|||||1.7|7|3|medium|brown|native-na z7-10 groundcover
 Hesperocyparis macrocarpa 'Golden Halo'|Golden Halo Monterey cypress|sprawl|scale|0.1|E|gold|||||2|6|3|medium|brown|native-na z7-10 groundcover
 Thuja occidentalis 'Hollandica'|Holland arborvitae, Hollandica|flame|scale|0.1|E|green|||||22|9|35|medium|brown|native-na toxic z3-7 hedge screen
 Thuja occidentalis 'Minima'|Minima dwarf arborvitae|cushion|scale|0.1|E|green|||||2|2|3.5|slow|brown|native-na toxic z3-7 pot
 Thuja occidentalis 'Green Globe'|Green Globe arborvitae|mound|scale|0.1|E|dark|||||2.5|2.5|4|slow|brown|native-na toxic z3-7 pot
-Thuja plicata 'Copper Kettle'|Copper Kettle western red cedar|bush|scale|0.1|E|bronze|||||4|3|7|slow|red|native-na z5-8 pot
-Thuja plicata 'Old Gold'|Old Gold western red cedar|bush|scale|0.1|E|gold|||||5|3.5|10|slow|red|native-na z5-8
-Thuja plicata 'Pumila'|dwarf western red cedar|mound|scale|0.1|E|dark|||||3|3|6|slow|red|native-na z5-8 pot
+Thuja plicata 'Copper Kettle'|Copper Kettle western red cedar|bush|scale|0.1|E|bronze|||||4|3|7|slow|red|native-na z5-8 pot toxic
+Thuja plicata 'Old Gold'|Old Gold western red cedar|bush|scale|0.1|E|gold|||||5|3.5|10|slow|red|native-na z5-8 toxic
+Thuja plicata 'Pumila'|dwarf western red cedar|mound|scale|0.1|E|dark|||||3|3|6|slow|red|native-na z5-8 pot toxic
 Platycladus orientalis 'Compacta Nana'|Compacta Nana oriental arborvitae|mound|scale|0.1|E|green|||||3.5|3|6|slow|red|native-as z6-9 pot hedge
 Taxus baccata 'Fowle'|Midget Boxleaf English yew, Fowle yew, Adpressa Fowle|mound|needle|0.4|E|dark|||||4|6|8|slow|red|native-eu toxic z6-8 hedge pot
 Taxus baccata 'Litfass'|Litfass column yew|flame|needle|1|E|dark|||||9|4|14|medium|red|native-eu toxic z6-8 hedge screen
@@ -1769,14 +1769,14 @@ Juniperus chinensis 'Blue Vase'|Blue Vase juniper, Texas Star juniper|vase|scale
 Juniperus × pfitzeriana 'Mordigan Gold'|Mordigan Gold juniper, Pfitzeriana Mordigan Aurea|sprawl|scale|0.1|E|gold|||||3.5|5|5|medium|brown|z4-9
 Juniperus horizontalis 'Hegedus'|Good Vibrations juniper, Hegedus|sprawl|scale|0.1|E|gold|||||1.3|7|1.8|medium|brown|native-na groundcover z3-9
 Juniperus davurica 'Leningrad'|Leningrad juniper|sprawl|scale|0.1|E|grey|||||1.5|7|2.5|medium|brown|native-as groundcover z3-8
-Juniperus scopulorum 'Moffettii'|Moffett juniper|flame|scale|0.1|E|silver|||||15|6|22|medium|brown|native-na screen z3-7
-Juniperus scopulorum 'Lakewood Globe'|Lakewood Globe juniper|mound|scale|0.1|E|silver|||||5|5.5|8|slow|brown|native-na z3-7
-Juniperus scopulorum 'Montana Green'|Montana Green juniper|flame|scale|0.1|E|green|||||13|5|20|slow|brown|native-na screen z3-7
-Juniperus virginiana 'Hillii'|Hill's Dundee juniper, Hill Dundee|flame|scale|0.1|E|blue|||||14|5|22|slow|brown|native-na screen z4-9
-Juniperus virginiana 'Nova'|Nova red cedar|flame|scale|0.1|E|green|||||11|4|16|medium|brown|native-na screen z3-9
-Juniperus virginiana 'Chamberlaynii'|Chamberlayn's weeping red cedar|weep|scale|0.1|E|grey|||||10|14|18|medium|brown|native-na z4-9
-Juniperus virginiana 'Reptans'|creeping red cedar|sprawl|scale|0.1|E|green|||||3|9|5|medium|brown|native-na groundcover z4-9
-Juniperus communis 'Pyramidalis'|pyramidal common juniper|flame|needle|0.5|E|grey|||||8|2.5|15|slow|brown|native-eu z3-7
-Juniperus communis 'Nana Aurea'|dwarf golden common juniper|sprawl|needle|0.4|E|gold|||||1.5|4|2.5|slow|brown|native-eu groundcover z3-7
+Juniperus scopulorum 'Moffettii'|Moffett juniper|flame|scale|0.1|E|silver|||||15|6|22|medium|red|native-na screen z3-7
+Juniperus scopulorum 'Lakewood Globe'|Lakewood Globe juniper|mound|scale|0.1|E|silver|||||5|5.5|8|slow|red|native-na z3-7
+Juniperus scopulorum 'Montana Green'|Montana Green juniper|flame|scale|0.1|E|green|||||13|5|20|slow|red|native-na screen z3-7
+Juniperus virginiana 'Hillii'|Hill's Dundee juniper, Hill Dundee|flame|scale|0.1|E|blue|||||14|5|22|slow|red|native-na screen z4-9
+Juniperus virginiana 'Nova'|Nova red cedar|flame|scale|0.1|E|green|||||11|4|16|medium|red|native-na screen z3-9
+Juniperus virginiana 'Chamberlaynii'|Chamberlayn's weeping red cedar|weep|scale|0.1|E|grey|||||10|14|18|medium|red|native-na z4-9
+Juniperus virginiana 'Reptans'|creeping red cedar|sprawl|scale|0.1|E|green|||||3|9|5|medium|red|native-na groundcover z4-9
+Juniperus communis 'Pyramidalis'|pyramidal common juniper|flame|needle|0.5|E|grey|||||8|2.5|15|slow|red|z3-7 native-eu native-na native-as
+Juniperus communis 'Nana Aurea'|dwarf golden common juniper|sprawl|needle|0.4|E|gold|||||1.5|4|2.5|slow|red|groundcover z3-7 native-eu native-na native-as
 Juniperus rigida var. conferta 'Akebono'|Akebono shore juniper|sprawl|needle|0.4|E|variegated|||||0.9|4|1.4|medium|brown|native-as groundcover z6-9
 Juniperus rigida var. conferta 'Boulevard'|Boulevard shore juniper|sprawl|needle|0.5|E|green|||||0.8|6|1.2|medium|brown|native-as groundcover wall z6-9

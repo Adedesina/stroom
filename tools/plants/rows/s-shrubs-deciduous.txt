@@ -1,3 +1,4 @@
+Hydrangea macrophylla|bigleaf hydrangea, mophead hydrangea, hortensia, French hydrangea, lacecap hydrangea|mound|toothed|6|D|green||ball|blue|6-8|5|5|7|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Bailmer'|Endless Summer hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|5-9|4|4|5|medium|brown|native-as toxic pot z4-9
 Hydrangea macrophylla 'Nikko Blue'|Nikko Blue hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Blushing Bride'|Blushing Bride hydrangea, Endless Summer Blushing Bride, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|white|5-9|4|4|5|medium|brown|native-as toxic pot z4-9
@@ -70,7 +71,7 @@ Hydrangea macrophylla 'Merveille Sanguine'|Merveille Sanguine hydrangea, burgund
 Hydrangea macrophylla 'Leuchtfeuer'|Leuchtfeuer hydrangea, Lighthouse hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|red|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Bodensee'|Bodensee hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Heinrich Seidel'|Heinrich Seidel hydrangea, Glory of Aalsmeer, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|crimson|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
-Hydrangea macrophylla 'Joseph Banks'|Joseph Banks hydrangea, Sir Joseph Banks hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|6|6|8|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Joseph Banks'|Joseph Banks hydrangea, Sir Joseph Banks hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|6|6|8|medium|brown|z6-9 native-as toxic
 Hydrangea macrophylla 'Otaksa'|Otaksa hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Niedersachsen'|Niedersachsen hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Souvenir du Président Paul Doumer'|Souvenir du Président Paul Doumer hydrangea, President Doumer hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|crimson|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
@@ -100,15 +101,15 @@ Hydrangea macrophylla 'PIIHM-I'|Twist-n-Shout hydrangea, Endless Summer Twist-n-
 Hydrangea macrophylla 'Bailmacsix'|Pop Star hydrangea, Endless Summer Pop Star, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|blue|5-9|2.5|3|3|medium|brown|native-as toxic pot z4-9
 Hydrangea macrophylla 'Bailday'|Light-O-Day hydrangea, variegated hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|variegated||flat|blue|6-8|4|4|5|medium|brown|native-as toxic pot z5-9
 Hydrangea macrophylla 'McKay'|Cherry Explosion hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|red|6-8|3.5|4|4|medium|brown|native-as toxic pot z5-9
-Hydrangea macrophylla 'Mariesii Perfecta'|Blue Wave hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|blue|6-8|6|6|7|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Mariesii Perfecta'|Blue Wave hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|blue|6-8|6|6|7|medium|brown|z6-9 native-as toxic
 Hydrangea macrophylla 'Mariesii Grandiflora'|White Wave hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|white|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
-Hydrangea macrophylla 'Mariesii Lilacina'|Lilacina hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|lavender|6-8|6|6|7|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Mariesii Lilacina'|Lilacina hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|lavender|6-8|6|6|7|medium|brown|z6-9 native-as toxic
 Hydrangea macrophylla 'Mariesii Variegata'|Mariesii Variegata hydrangea, variegated hydrangea, Mariesii, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|variegated||flat|blue|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Tricolor'|Tricolor hydrangea, variegated hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|variegated||flat|white|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Quadricolor'|Quadricolor hydrangea, variegated hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|variegated||flat|pink|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Lemon Wave'|Lemon Wave hydrangea, variegated hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|variegated||flat|blue|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Lanarth White'|Lanarth White hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|white|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
-Hydrangea macrophylla 'Veitchii'|Veitchii hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|white|6-8|6|7|8|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Veitchii'|Veitchii hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|white|6-8|6|7|8|medium|brown|z6-9 native-as toxic
 Hydrangea macrophylla 'Libelle'|Teller White hydrangea, Dragonfly hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|white|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Möwe'|Geoffrey Chadbund hydrangea, Teller Red, Mowe hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|crimson|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Blaumeise'|Teller Blue hydrangea, Blue Tit hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|blue|6-8|4.5|5|6|medium|brown|z6-9 native-as toxic pot
@@ -122,7 +123,7 @@ Hydrangea macrophylla 'Rotkehlchen'|Rotkehlchen hydrangea, Redbreast hydrangea, 
 Hydrangea macrophylla 'Rotdrossel'|Rotdrossel hydrangea, Redwing hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|magenta|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Zorro'|Zorro hydrangea, black-stemmed hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|blue|6-8|4|4|5|medium|dark|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Lady in Red'|Lady in Red hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green|purple|flat|pink|6-8|3|3|4|medium|red|z6-9 native-as toxic pot
-Hydrangea macrophylla 'Beauté Vendômoise'|Beauté Vendômoise hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|pink|6-8|6|6|7|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Beauté Vendômoise'|Beauté Vendômoise hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|pink|6-8|6|6|7|medium|brown|z6-9 native-as toxic
 Hydrangea macrophylla 'Seafoam'|Seafoam hydrangea, Sea Foam hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|blue|6-8|5|5|6|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Wave Hill'|Wave Hill hydrangea, variegated hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|variegated||flat|blue|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
 Hydrangea macrophylla 'Sandra'|Sandra hydrangea, Dutch Ladies hydrangea, lacecap hydrangea, bigleaf hydrangea|mound|toothed|6|D|green||flat|pink|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
@@ -170,7 +171,6 @@ Hydrangea paniculata 'Renhy'|Vanilla Strawberry hydrangea, Vanille Fraise, panic
 Hydrangea paniculata 'Rensun'|Strawberry Sundae hydrangea, Sundae Fraise, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|4.5|4|5|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Rendia'|Diamant Rouge hydrangea, Diamond Rouge, Red Diamond, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|rose|7-9|5|4.5|6|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Renba'|Berry White hydrangea, Fraise Melba, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|6.5|5|7|fast|brown|z3-8 native-as cutflower
-Hydrangea paniculata 'Rencolor'|Fresh Fraise hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|5|4.5|6|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'SMNHPRZEP'|Zinfin Doll hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|6|6|8|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Phantom'|Phantom hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green|yellow|panicle|cream|7-9|7|6.5|9|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Grandiflora'|Grandiflora hydrangea, PeeGee, Pee Gee hydrangea, snowball panicle hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|10|8|18|fast|brown|z3-8 native-as cutflower
@@ -193,12 +193,12 @@ Hydrangea paniculata 'Bokraflame'|Magical Candle hydrangea, panicle hydrangea, P
 Hydrangea paniculata 'Bokraplume'|Magical Fire hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|5|4|6|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Kolmagimo'|Magical Moonlight hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|green|7-9|7|6|8|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Bokrathirteen'|Magical Sweet Summer hydrangea, Sweet Summer hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|green|7-9|4|4|5|fast|brown|z3-8 native-as cutflower
-Hydrangea paniculata 'HPOPR013'|Candlelight hydrangea, Living Royal Flower hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|cream|7-9|4.5|4|5.5|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'HPOPR013'|Candlelight hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|cream|7-9|4.5|4|5.5|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'HYPMAD I'|White Diamonds hydrangea, First Editions White Diamonds, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|4.5|4.5|6|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'HYPMAD II'|Tickled Pink hydrangea, First Editions Tickled Pink, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|5|4.5|6|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'PIIHPI'|Baby Lace hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|4|3.5|5|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'ILVOMINDY'|Mega Mindy hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|6|5|7|fast|brown|z3-8 native-as cutflower
-Hydrangea paniculata 'VLASVELD002'|Confetti hydrangea, Living Summer Snow hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|5|4.5|6|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'VLASVELD002'|Confetti hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|5|4.5|6|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Levana'|Levana hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|6-8|8|7|10|fast|brown|z3-8 native-as cutflower
 Hydrangea paniculata 'Big Ben'|Big Ben hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|7|6|9|fast|red|z3-8 native-as cutflower
 Hydrangea paniculata 'Brussels Lace'|Brussels Lace hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|6|6|8|fast|brown|native-as cutflower z4-8
@@ -225,7 +225,7 @@ Hydrangea arborescens 'NCHA1'|Invincibelle Spirit smooth hydrangea, Pink Annabel
 Hydrangea arborescens 'NCHA2'|Invincibelle Spirit II smooth hydrangea, pink Annabelle, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|pink|6-9|3.5|4|4|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'NCHA3'|Invincibelle Ruby smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|dark||ball|rose|6-9|3|3|3.5|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'NCHA5'|Invincibelle Wee White smooth hydrangea, dwarf Annabelle, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|white|6-9|2|2.5|2.5|fast|brown|z3-9 native-na cutflower
-Hydrangea arborescens 'NCHA6'|Invincibelle Garnet smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|rose|6-9|2.5|3|3|fast|brown|z3-9 native-na cutflower
+Hydrangea arborescens 'NCHA6'|Invincibelle Garnetta smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|rose|6-9|2.5|3|3|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'NCHA7'|Invincibelle Mini Mauvette smooth hydrangea, dwarf pink Annabelle, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|pink|6-9|2.5|3|3|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'NCHA8'|Invincibelle Limetta smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|green|6-9|3|3|3.5|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'PIIHA-I'|Bella Anna smooth hydrangea, Endless Summer Bella Anna, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|magenta|6-9|3|3.5|4|fast|brown|z3-9 native-na cutflower
@@ -234,8 +234,8 @@ Hydrangea arborescens 'Dardom'|White Dome smooth hydrangea, lacecap smooth hydra
 Hydrangea arborescens 'Grandiflora'|Grandiflora smooth hydrangea, hills of snow, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|white|6-9|4.5|5|5|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'Hayes Starburst'|Hayes Starburst smooth hydrangea, double smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|white|6-9|3|3.5|4|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'Bounty'|Bounty smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|white|6-9|4|5|5|fast|brown|z3-9 native-na cutflower
-Hydrangea arborescens 'Grhyar1407'|Candybelle Marshmallow smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|pink|6-9|3|3.5|3.5|fast|brown|z3-9 native-na cutflower
-Hydrangea arborescens 'Grhyar1406'|Candybelle Bubblegum smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|pink|6-9|3|3.5|3.5|fast|brown|z3-9 native-na cutflower
+Hydrangea arborescens 'Candybelle Marshmallow'|Candybelle Marshmallow smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|pink|6-9|3|3.5|3.5|fast|brown|z3-9 native-na cutflower
+Hydrangea arborescens 'Candybelle Bubblegum'|Candybelle Bubblegum smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||ball|pink|6-9|3|3.5|3.5|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'Emerald Lace'|Emerald Lace smooth hydrangea, Riven Lace, cut-leaved smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||flat|white|6-9|4|4|5|fast|brown|z3-9 native-na cutflower
 Hydrangea arborescens 'Pink Pincushion'|Pink Pincushion smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||flat|pink|6-9|4|4|5|fast|brown|z3-9 native-na cutflower
 Hydrangea radiata|silverleaf hydrangea, silver-leaved hydrangea, Hydrangea arborescens subsp. radiata|mound|toothed|6|D|green|yellow|flat|white|6-7|5|5|6|medium|brown|z4-8 native-na shade
@@ -322,7 +322,8 @@ Viburnum plicatum|Japanese snowball, doublefile viburnum, Viburnum plicatum f. t
 Viburnum plicatum 'Mariesii'|Mariesii doublefile viburnum, Maries' doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|white|5|8|11|12|medium|grey|z5-8 native-as screen
 Viburnum plicatum 'Shasta'|Shasta doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|white|5|6|11|8|medium|grey|z5-8 native-as screen
 Viburnum plicatum 'Shoshoni'|Shoshoni doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|white|5|5|8|5.5|medium|grey|z5-8 native-as screen
-Viburnum plicatum 'Fujisanensis'|Summer Snowflake doublefile viburnum, Nanum Semperflorens, Watanabe, everblooming doublefile viburnum, Japanese snowball|upright|toothed|4|D|green|purple|flat|white|5-9|6|5|8|medium|grey|z5-8 native-as screen
+Viburnum plicatum 'Summer Snowflake'|Summer Snowflake doublefile viburnum, everblooming doublefile viburnum, Japanese snowball|upright|toothed|4|D|green|purple|flat|white|5-9|6|5|8|medium|grey|z5-8 native-as screen
+Viburnum plicatum 'Nanum Semperflorens'|Nanum Semperflorens doublefile viburnum, Watanabe viburnum, Fujisanensis, Japanese snowball|upright|toothed|4|D|green|purple|flat|white|5-9|5|4|6|medium|grey|z5-8 native-as screen
 Viburnum plicatum 'Lanarth'|Lanarth doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|white|5|8|11|12|medium|grey|z5-8 native-as screen
 Viburnum plicatum 'Pink Beauty'|Pink Beauty doublefile viburnum, pink doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|pink|5|8|9|12|medium|grey|z5-8 native-as screen
 Viburnum plicatum 'Cascade'|Cascade doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|white|5|8|11|11|medium|grey|z5-8 native-as screen
@@ -341,7 +342,7 @@ Viburnum plicatum 'Opening Day'|Opening Day doublefile viburnum, snowball viburn
 Viburnum plicatum 'Trizam'|Triumph doublefile viburnum, snowball viburnum, Japanese snowball|bush|toothed|4|D|green|purple|ball|white|5|7|7|9|medium|grey|z5-8 native-as screen
 Viburnum plicatum 'Jww1'|Kilimanjaro doublefile viburnum, Kilimandjaro, Japanese snowball|upright|toothed|4|D|green|purple|flat|white|5|8|6|10|medium|grey|z5-8 native-as screen
 Viburnum plicatum 'Jww5'|Kilimanjaro Sunrise doublefile viburnum, Kilimandjaro Sunrise, Japanese snowball|upright|toothed|4|D|green|red|flat|pink|5|8|6|10|medium|grey|z5-8 native-as screen
-Viburnum plicatum 'SMVPLFD'|Wabi-Sabi doublefile viburnum, dwarf doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|white|5|2.5|5|3|medium|grey|z5-8 native-as screen
+Viburnum plicatum 'SMVPLFD'|Wabi-Sabi doublefile viburnum, dwarf doublefile viburnum, Japanese snowball|spread|toothed|4|D|green|purple|flat|white|5|2.5|5|3|medium|grey|z5-8 native-as
 Viburnum carlesii|Koreanspice viburnum, Korean spice viburnum, arrowwood|bush|oval|3|D|green|red|ball|pink|4-5|5.5|5.5|8|slow|brown|z4-8 native-as cutflower
 Viburnum carlesii 'Compactum'|Compactum Koreanspice viburnum, dwarf Koreanspice viburnum, fragrant viburnum|bush|oval|3|D|green|red|ball|white|4-5|3.5|3.5|4|slow|brown|z4-8 native-as cutflower
 Viburnum carlesii 'Aurora'|Aurora Koreanspice viburnum, fragrant viburnum|bush|oval|3|D|green|red|ball|pink|4-5|5.5|5.5|7|slow|brown|z4-8 native-as cutflower
@@ -383,7 +384,7 @@ Viburnum dentatum 'KLMseventeen'|Little Joe arrowwood viburnum, southern arrowwo
 Viburnum dentatum 'J.N. Select'|Red Feather arrowwood viburnum, southern arrowwood|bush|toothed|3|D|bronze|purple|flat|white|5-6|9|7|10|medium|grey|z3-8 native-na hedge screen
 Viburnum dentatum 'SMVDLS'|All That Glitters arrowwood viburnum, southern arrowwood|bush|toothed|3|D|dark|red|flat|white|5-6|5|5|6|medium|grey|z3-8 native-na hedge screen
 Viburnum dentatum 'SMVDBL'|All That Glows arrowwood viburnum, southern arrowwood|bush|toothed|3|D|dark|red|flat|white|5-6|5|5|6|medium|grey|z3-8 native-na hedge screen
-Viburnum dentatum 'Crpuizam'|Cream Puff arrowwood viburnum, southern arrowwood|bush|toothed|3|D|dark|red|flat|white|5-6|5|5|6|medium|grey|z3-8 native-na hedge screen
+Viburnum dentatum 'Cream Puff'|Cream Puff arrowwood viburnum, southern arrowwood|bush|toothed|3|D|dark|red|flat|white|5-6|5|5|6|medium|grey|z3-8 native-na hedge screen
 Viburnum dentatum 'Crimson Tide'|Crimson Tide arrowwood viburnum, southern arrowwood|bush|toothed|3|D|dark|red|flat|white|5-6|6|6|7|medium|grey|z3-8 native-na hedge screen
 Viburnum recognitum|smooth arrowwood, northern arrowwood|bush|toothed|3|D|dark|red|flat|white|5-6|9|9|13|medium|grey|z3-8 native-na hedge
 Viburnum acerifolium|mapleleaf viburnum, dockmackie, maple-leaved arrowwood|bush|maple|3.5|D|green|purple|flat|white|5-6|4|4|6|slow|brown|z3-8 native-na shade
@@ -402,7 +403,7 @@ Viburnum dilatatum 'Catskill'|Catskill linden viburnum|bush|round|4|D|dark|red|f
 Viburnum dilatatum 'Asian Beauty'|Asian Beauty linden viburnum|bush|round|4|D|dark|red|flat|white|5-6|9|8|11|medium|grey|z5-7 native-as
 Viburnum dilatatum 'Michael Dodge'|Michael Dodge linden viburnum, yellow-berried linden viburnum|bush|round|4|D|dark|orange|flat|white|5-6|8|8|10|medium|grey|z5-7 native-as
 Viburnum dilatatum 'Henneke'|Cardinal Candy linden viburnum|bush|round|4|D|dark|red|flat|white|5-6|6|6|7|medium|grey|z5-7 native-as
-Viburnum dilatatum 'Tandoori Orange'|Tandoori Orange linden viburnum, orange-berried linden viburnum|bush|round|4|D|dark|red|flat|white|5-6|8|6|9|medium|grey|z5-7 native-as
+Viburnum dilatatum 'SMNVDMDO'|Tandoori Orange linden viburnum, orange-berried linden viburnum|bush|round|4|D|dark|red|flat|white|5-6|8|6|9|medium|grey|z5-7 native-as
 Viburnum dilatatum 'Sealing Wax'|Sealing Wax linden viburnum|bush|round|4|D|dark|red|flat|white|5-6|8|8|10|medium|grey|z5-7 native-as
 Viburnum 'Oneida'|Oneida viburnum|bush|oval|3|D|dark|red|flat|white|5-8|8|7|10|medium|grey|z5-8
 Viburnum lantana 'Mohican'|Mohican wayfaring tree|bush|toothed|4|D|dark|purple|flat|white|5|8|9|9|medium|brown|z4-7 native-eu hedge screen
@@ -452,7 +453,7 @@ Spiraea japonica 'Anthony Waterer'|Anthony Waterer spirea, Japanese spirea, spir
 Spiraea japonica 'Goldflame'|Goldflame spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|gold|orange|flat|pink|6-8|3|3.5|4|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'Goldmound'|Goldmound spirea, Japanese spirea, spiraea|mound|toothed|1.5|D|gold|orange|flat|pink|6-8|3|3.5|3.5|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'Little Princess'|Little Princess spirea, Japanese spirea, spiraea|mound|toothed|1.5|D|green|orange|flat|pink|6-8|2|3|2.5|fast|brown|z4-8 native-as hedge
-Spiraea japonica 'Nana'|Nana spirea, Alpina, daphne spirea, dwarf spirea, Japanese spirea, spiraea|mound|toothed|0.75|D|green|orange|flat|pink|6-8|1.25|2.5|1.5|fast|brown|z4-8 native-as hedge
+Spiraea japonica 'Nana'|Nana spirea, Alpina, daphne spirea, dwarf spirea, Japanese spirea, spiraea|mound|toothed|0.75|D|green|orange|flat|pink|6-8|1.25|2.5|1.5|fast|brown|z4-8 native-as
 Spiraea japonica 'Shirobana'|Shirobana spirea, Genpei, tricolour spirea, Shibori spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|green|orange|flat|mixed|6-8|3|3.5|3.5|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'Albiflora'|Albiflora spirea, white Japanese spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|light|orange|flat|white|6-8|2.5|3|3|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'Froebelii'|Froebelii spirea, Froebel spirea, Japanese spirea, spiraea|mound|toothed|3|D|green|orange|flat|magenta|6-8|3.5|4|4|fast|brown|z4-8 native-as hedge
@@ -473,8 +474,8 @@ Spiraea japonica 'Ruberrima'|Ruberrima spirea, Japanese spirea, spiraea|mound|to
 Spiraea japonica 'Coccinea'|Coccinea spirea, Bumald spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|green|orange|flat|crimson|6-8|3|3.5|3.5|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'Country Red'|Country Red spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|green|red|flat|crimson|6-8|2.5|3|3|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'White Gold'|White Gold spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|gold|orange|flat|white|6-8|3|3.5|3.5|fast|brown|z4-8 native-as hedge
-Spiraea japonica 'Golden Elf'|Golden Elf spirea, dwarf golden spirea, Japanese spirea, spiraea|mound|toothed|0.75|D|gold|orange||||0.8|2|1|fast|brown|z4-8 native-as hedge
-Spiraea japonica 'Golden Carpet'|Golden Carpet spirea, creeping golden spirea, Japanese spirea, spiraea|sprawl|toothed|0.75|D|gold|orange|flat|pink|6-8|0.8|2|1|fast|brown|z4-8 native-as hedge
+Spiraea japonica 'Golden Elf'|Golden Elf spirea, dwarf golden spirea, Japanese spirea, spiraea|mound|toothed|0.75|D|gold|orange||||0.8|2|1|fast|brown|z4-8 native-as
+Spiraea japonica 'Golden Carpet'|Golden Carpet spirea, creeping golden spirea, Japanese spirea, spiraea|sprawl|toothed|0.75|D|gold|orange|flat|pink|6-8|0.8|2|1|fast|brown|z4-8 native-as
 Spiraea japonica 'Tracy'|Double Play Big Bang spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|gold|orange|flat|pink|6-8|2.5|3|3|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'Yan'|Double Play Gold spirea, Japanese spirea, spiraea|mound|toothed|1.5|D|gold|orange|flat|pink|6-8|2|2|2.5|fast|brown|z4-8 native-as hedge
 Spiraea japonica 'Galen'|Double Play Artisan spirea, Japanese spirea, spiraea|mound|toothed|2.5|D|purple|orange|flat|rose|6-8|2.5|3|3|fast|brown|z4-8 native-as hedge
@@ -655,8 +656,8 @@ Syringa 'Bailina'|Thumbelina lilac, Fairytale Thumbelina|mound|oval|2|D|green||p
 Syringa 'Bailsugar'|Sugar Plum Fairy lilac, Fairytale Sugar Plum Fairy|mound|oval|2|D|green||panicle|pink|5-6|4.5|5|5|medium|brown|z3-7 hedge
 Syringa 'Baildust'|Fairy Dust lilac, Fairytale Fairy Dust|mound|oval|2|D|green||panicle|pink|5-6|5|5|6|medium|brown|z3-7 hedge
 Syringa 'Bailming'|Prince Charming lilac, Fairytale Prince Charming|mound|oval|2|D|green||panicle|lavender|5-6|4|5|5|medium|brown|z3-7 hedge
-Syringa 'SMNSHSO'|Scentara Double Blue lilac|upright|heart|3.5|D|green||panicle|blue|5|8|6|9|medium|brown|z3-7 hedge
-Syringa 'SMNSHBBL'|Scentara Pura lilac|upright|heart|3.5|D|green||panicle|purple|5|7|7|8|medium|brown|z3-7 hedge
+Syringa 'SMNSHBBL'|Scentara Double Blue lilac|upright|heart|3.5|D|green||panicle|blue|5|8|6|9|medium|brown|z3-7 hedge
+Syringa 'SMNSHSO'|Scentara Pura lilac|upright|heart|3.5|D|green||panicle|purple|5|7|7|8|medium|brown|z3-7 hedge
 Syringa pubescens subsp. pubescens|Meyer lilac, dwarf Korean lilac, hairy lilac, Syringa meyeri|bush|oval|1.75|D|green||panicle|lavender|5|5|6|7|slow|brown|z3-7 native-as hedge
 Syringa pubescens subsp. pubescens 'Palibin'|Palibin lilac, dwarf Korean lilac, Meyer lilac, Syringa meyeri 'Palibin'|mound|round|1.25|D|dark||panicle|pink|5|4.5|5.5|6|slow|brown|z3-7 native-as hedge
 Syringa pubescens subsp. microphylla|littleleaf lilac, small-leaved lilac, daphne lilac, Syringa microphylla|bush|oval|1.5|D|green||panicle|pink|5-6|6|8|8|medium|brown|z4-7 native-as
@@ -709,10 +710,10 @@ Weigela florida 'Elvera'|Midnight Wine weigela, dwarf purple weigela|mound|oval|
 Weigela florida 'Bramwell'|Fine Wine weigela|mound|oval|2.5|D|purple||trumpet|pink|5-6|2.5|3|3|fast|brown|z4-8
 Weigela florida 'Bokraspiwi'|Spilled Wine weigela|mound|oval|2.5|D|purple||trumpet|magenta|5-6|2|3|2.5|fast|brown|z4-8
 Weigela florida 'Verweig'|My Monet weigela, variegated dwarf weigela|mound|oval|2|D|variegated||trumpet|pink|5-6|1.5|2|2|fast|brown|z4-8
-Weigela florida 'Verweig 3'|My Monet Purple Effect weigela|mound|oval|2|D|purple||trumpet|pink|5-6|2|2.5|2.5|fast|brown|z4-8
+Weigela florida 'My Monet Purple Effect'|My Monet Purple Effect weigela|mound|oval|2|D|purple||trumpet|pink|5-6|2|2.5|2.5|fast|brown|z4-8
 Weigela florida 'Bokrashine'|Shining Sensation weigela, Naomi Campbell|arch|oval|3|D|purple||trumpet|pink|5-6|5|4|6|fast|brown|z4-8
 Weigela florida 'Bokrasopin'|Sonic Bloom Pink weigela, reblooming weigela|arch|oval|3|D|green||trumpet|pink|5-9|4.5|4.5|5|fast|brown|z4-8
-Weigela florida 'Verweig 6'|Sonic Bloom Red weigela, reblooming weigela|arch|oval|3|D|green||trumpet|red|5-9|4.5|4.5|5|fast|brown|z4-8
+Weigela florida 'Sonic Bloom Red'|Sonic Bloom Red weigela, reblooming weigela|arch|oval|3|D|green||trumpet|red|5-9|4.5|4.5|5|fast|brown|z4-8
 Weigela florida 'Sonic Bloom Pearl'|Sonic Bloom Pearl weigela, reblooming weigela|arch|oval|3|D|green||trumpet|white|5-9|4.5|4.5|5|fast|brown|z4-8
 Weigela florida 'Brigela'|French Lace weigela|arch|oval|3|D|striped||trumpet|crimson|5-6|5|5|6|fast|brown|z4-8
 Weigela florida 'Slingco 1'|Crimson Kisses weigela|arch|oval|3|D|green||trumpet|crimson|5-6|3|3.5|3.5|fast|brown|z4-8
@@ -763,7 +764,7 @@ Weigela 'Bouquet Rose'|Bouquet Rose weigela|arch|oval|3.5|D|green||trumpet|pink|
 Weigela 'Evita'|Evita weigela, dwarf red weigela|arch|oval|3.5|D|green||trumpet|red|5-8|2.5|3|3|fast|brown|z5-8
 Weigela 'Cardinal'|Cardinal weigela|arch|oval|3.5|D|green||trumpet|red|5-6|5|5|6|fast|brown|z5-8
 Weigela 'Courtalor'|Carnaval weigela, tricolour weigela|arch|oval|3.5|D|green||trumpet|mixed|5-6|4|4|5|fast|brown|z5-8
-Weigela 'Courtamon'|Merlot Pink weigela|arch|oval|3.5|D|green||trumpet|pink|5-6|3|3|4|fast|brown|z5-8
+Weigela 'Courtamon'|Féline weigela, Feline weigela|arch|oval|3.5|D|green||trumpet|pink|5-6|3|3|4|fast|brown|z5-8
 Weigela 'Courtared'|Lucifer weigela|arch|oval|3.5|D|green||trumpet|red|5-6|4|4|5|fast|brown|z5-8
 Weigela 'Nana Purpurea'|dwarf purple-leaved weigela|mound|oval|3.5|D|bronze||trumpet|pink|5-6|2.5|3|3|fast|brown|z5-8
 Weigela 'Floréal'|Floreal weigela|arch|oval|3.5|D|green||trumpet|pink|5-6|6|6|7|fast|brown|z5-8
@@ -788,10 +789,10 @@ Forsythia × intermedia 'Goldrausch'|Goldrausch forsythia, golden bells|arch|too
 Forsythia × intermedia 'Flojor'|Minigold forsythia, dwarf forsythia, golden bells|upright|toothed|3.5|D|green||star|yellow|3-4|5|4|6|fast|yellow|z5-8 hedge screen cutflower
 Forsythia × intermedia 'Mindor'|Show Off forsythia, golden bells|arch|toothed|3.5|D|green||star|yellow|3-4|5.5|5.5|6|fast|yellow|z5-8 hedge screen cutflower
 Forsythia × intermedia 'NIMBUS'|Show Off Sugar Baby forsythia, dwarf forsythia, golden bells|upright|toothed|3.5|D|green||star|yellow|3-4|2.5|2.5|3|fast|yellow|z5-8 hedge cutflower
-Forsythia × intermedia 'Minfor6'|Show Off Starlet forsythia, dwarf forsythia, golden bells|upright|toothed|3.5|D|green||star|yellow|3-4|2.5|3|3|fast|yellow|z5-8 hedge cutflower
+Forsythia × intermedia 'Show Off Starlet'|Show Off Starlet forsythia, dwarf forsythia, golden bells|upright|toothed|3.5|D|green||star|yellow|3-4|2.5|3|3|fast|yellow|z5-8 hedge cutflower
 Forsythia × intermedia 'Kolgold'|Magical Gold forsythia, golden bells|upright|toothed|3.5|D|green||star|gold|3-4|5|4|6|fast|yellow|z5-8 hedge screen cutflower
 Forsythia × intermedia 'Courtalyn'|Week-End forsythia, Weekend forsythia, golden bells|upright|toothed|3.5|D|green||star|yellow|3-4|5.5|5|7|fast|yellow|z5-8 hedge screen cutflower
-Forsythia × intermedia 'Courtadur'|Golden Peep forsythia, Boucle d'Or, dwarf forsythia, golden bells|mound|toothed|3.5|D|green||star|yellow|3-4|2|2.5|2.5|fast|yellow|z5-8 hedge cutflower
+Forsythia × intermedia 'Golden Peep'|Golden Peep forsythia, dwarf forsythia, golden bells|mound|toothed|3.5|D|green||star|yellow|3-4|2|2.5|2.5|fast|yellow|z5-8 hedge cutflower
 Forsythia × intermedia 'Arnold Giant'|Arnold Giant forsythia, golden bells|arch|toothed|3.5|D|green||star|yellow|3-4|7|7|9|fast|yellow|z5-8 hedge screen cutflower
 Forsythia × intermedia 'Densiflora'|Densiflora forsythia, golden bells|arch|toothed|3.5|D|green||star|yellow|3-4|7|7|9|fast|yellow|z5-8 hedge screen cutflower
 Forsythia × intermedia 'Primulina'|Primulina forsythia, pale forsythia, golden bells|arch|toothed|3.5|D|green||star|yellow|3-4|6|7|8|fast|yellow|z5-8 hedge screen cutflower
@@ -831,7 +832,7 @@ Deutzia gracilis 'Nikko'|Nikko deutzia, Nikko slender deutzia, slender deutzia|s
 Deutzia gracilis 'Duncan'|Chardonnay Pearls deutzia, golden deutzia, slender deutzia|mound|lance|2|D|lime||star|white|5|2.5|2.5|3|medium|brown|z5-8 native-as hedge
 Deutzia gracilis 'NCDX1'|Yuki Snowflake deutzia, slender deutzia|mound|lance|2|D|green|purple|star|white|5|1.5|2|2|medium|brown|z5-8 native-as hedge
 Deutzia gracilis 'NCDX2'|Yuki Cherry Blossom deutzia, slender deutzia|mound|lance|2|D|green|purple|star|pink|5|1.5|2|2|medium|brown|z5-8 native-as hedge
-Deutzia gracilis 'NCDX3'|Yuki Kabuki deutzia, slender deutzia|mound|lance|2|D|green|purple|star|pink|5|1.5|2|2|medium|brown|z5-8 native-as hedge
+Deutzia gracilis 'Yuki Kabuki'|Yuki Kabuki deutzia, slender deutzia|mound|lance|2|D|green|purple|star|pink|5|1.5|2|2|medium|brown|z5-8 native-as hedge
 Deutzia gracilis 'Aurea'|Aurea deutzia, golden slender deutzia, slender deutzia|mound|lance|2|D|gold||star|white|5|2|2.5|3|medium|brown|z5-8 native-as hedge
 Deutzia scabra|fuzzy deutzia, rough-leaved deutzia, snowflake|arch|toothed|3|D|green||panicle|white|5-6|8|7|10|fast|peeling|z5-8 native-as
 Deutzia scabra 'Codsall Pink'|Codsall Pink fuzzy deutzia, double pink deutzia|arch|toothed|3|D|green||panicle|pink|5-6|9|7|11|fast|peeling|z5-8 native-as
@@ -951,7 +952,6 @@ Zabelia triflora|Indian abelia, Himalayan abelia|upright|lance|2.5|D|dark||ball|
 Zabelia biflora|Chinese six-ribbed abelia, Manchurian abelia|bush|oval|2|D|green||bell|white|5|7|6|10|slow|grey|z4-8 native-as
 Abelia chinensis|Chinese abelia|arch|oval|1.5|D|green|bronze|panicle|white|7-10|5.5|5.5|7|fast|brown|z6-9 native-as
 Abelia chinensis 'Canyon Creek'|Canyon Creek abelia|arch|oval|1.5|S|bronze|bronze|trumpet|pink|6-10|5|5|6|medium|brown|z6-9
-Vesalea floribunda|Mexican abelia, Abelia floribunda|arch|oval|1.25|S|dark||trumpet|magenta|5-7|6|6|10|medium|brown|z8-10 native-na wall
 Dipelta floribunda|rosy dipelta, Chinese dipelta|arch|lance|3.5|D|green||bell|pink|5-6|10|9|15|medium|peeling|z5-8 native-as
 Dipelta yunnanensis|Yunnan honeysuckle, Yunnan dipelta|arch|lance|3.5|D|green||bell|cream|5-6|8|8|12|medium|peeling|z6-8 native-as
 Dipelta ventricosa|swollen dipelta|arch|lance|4|D|green||bell|pink|5-6|9|8|15|medium|peeling|z6-8 native-as
@@ -984,7 +984,7 @@ Symphoricarpos × doorenbosii 'Magic Berry'|Magic Berry coralberry|bush|round|1.
 Symphoricarpos × doorenbosii 'Mother of Pearl'|Mother of Pearl snowberry|arch|round|1.5|D|dark||bell|pink|6-8|5|5|6|medium|brown|z3-7 native-na hedge shade toxic
 Symphoricarpos × doorenbosii 'White Hedge'|White Hedge snowberry|upright|round|1.5|D|dark||bell|pink|6-8|4.5|3.5|5|medium|brown|z3-7 native-na hedge shade toxic
 Symphoricarpos × doorenbosii 'Amethyst'|Amethyst coralberry|bush|round|1.5|D|dark||bell|pink|6-8|3.5|4|5|medium|brown|z3-7 native-na hedge shade toxic
-Symphoricarpos × doorenbosii 'Kolmcan'|Candy Sensation coralberry, pink snowberry|bush|round|1.5|D|dark||bell|pink|6-8|3.5|3.5|4|medium|brown|z3-7 native-na hedge shade toxic
+Symphoricarpos × doorenbosii 'Candy Sensation'|Candy Sensation coralberry, pink snowberry|bush|round|1.5|D|dark||bell|pink|6-8|3.5|3.5|4|medium|brown|z3-7 native-na hedge shade toxic
 Symphoricarpos occidentalis|western snowberry, wolfberry, buckbrush|bush|round|2|D|grey||bell|pink|6-8|3|4|4.5|medium|brown|native-na hedge shade toxic z3-7
 Symphoricarpos oreophilus|mountain snowberry|arch|round|0.75|D|blue||bell|pink|6-8|3|4|5|medium|brown|native-na hedge shade toxic z3-8
 Lonicera fragrantissima|winter honeysuckle, sweet breath of spring, fragrant honeysuckle|bush|oval|2|S|green||lip|white|1-3|7|8|10|fast|peeling|hedge native-as z5-8
@@ -1012,7 +1012,7 @@ Lonicera caerulea 'Berry Blue'|Berry Blue honeyberry, Czech 17|upright|oval|2|D|
 Lonicera caerulea 'Boreal Beauty'|Boreal Beauty haskap, honeyberry|bush|oval|2|D|green||bell|cream|5|5|5|6|medium|peeling|hedge z2-7 edible
 Lonicera caerulea 'Boreal Blizzard'|Boreal Blizzard haskap, honeyberry|bush|oval|2|D|green||bell|cream|4-5|5|5|6|medium|peeling|hedge z2-7 edible
 Lonicera canadensis|American fly honeysuckle, Canada fly honeysuckle|open|oval|2.5|D|green||bell|yellow|4-5|4|4|6|slow|peeling|hedge z3-6 native-na shade
-Lonicera villosa|mountain fly honeysuckle, waterberry|bush|oval|1.25|D|green||bell|cream|5-6|2|2|3|slow|peeling|hedge z2-6 native-na
+Lonicera villosa|mountain fly honeysuckle, waterberry|bush|oval|1.25|D|green||bell|cream|5-6|2|2|3|slow|peeling|z2-6 native-na
 Lonicera oblongifolia|swamp fly honeysuckle|bush|oval|2|D|green||lip|cream|5-6|3.5|3.5|5|slow|peeling|hedge z3-6 native-na water
 Lonicera utahensis|Utah honeysuckle, red twinberry|bush|oval|1.75|D|green||bell|cream|5-6|3.5|3.5|5|slow|peeling|hedge z4-7 native-na
 Lonicera conjugialis|purpleflower honeysuckle, double honeysuckle|bush|oval|2|D|green||lip|purple|5-6|3.5|3.5|5|slow|peeling|hedge z5-8 native-na
@@ -1072,10 +1072,10 @@ Cornus sanguinea 'Magic Flame'|Magic Flame bloodtwig dogwood, winter dogwood|upr
 Cornus sanguinea 'Compressa'|Compressa bloodtwig dogwood, compressed dogwood, winter dogwood|upright|oval|1.25|D|dark|purple||||4.5|2.5|6|slow|red|z4-7 native-eu hedge
 Cornus sanguinea 'Viridissima'|Viridissima bloodtwig dogwood, green-stemmed dogwood, winter dogwood|upright|oval|2.75|D|green||flat|white|5-6|8|7|11|medium|green|z4-7 native-eu hedge
 Cornus racemosa 'Hurzam'|Huron gray dogwood|bush|oval|3|D|green|purple|flat|white|5-6|4.5|5|5.5|medium|grey|z3-8 native-na hedge screen
-Cornus racemosa 'Muszam'|Muskingum gray dogwood|mound|oval|3|D|green|purple|flat|white|5-6|2|4|2.5|medium|grey|z3-8 native-na hedge screen groundcover
+Cornus racemosa 'Muszam'|Muskingum gray dogwood|mound|oval|3|D|green|purple|flat|white|5-6|2|4|2.5|medium|grey|z3-8 native-na hedge groundcover
 Cornus racemosa 'Ottzam'|Ottawa gray dogwood|upright|oval|3|D|green|purple|flat|white|5-6|10|7|12|medium|grey|z3-8 native-na hedge screen
 Cornus racemosa 'Geauzam'|Geauga gray dogwood|bush|oval|3|D|green|purple|flat|white|5-6|5|6|6|medium|grey|z3-8 native-na hedge screen
-Cornus racemosa 'Slavinii'|Slavinii gray dogwood, dwarf gray dogwood|mound|oval|3|D|green|purple|flat|white|5-6|2.5|4|3|medium|grey|z3-8 native-na hedge screen
+Cornus racemosa 'Slavinii'|Slavinii gray dogwood, dwarf gray dogwood|mound|oval|3|D|green|purple|flat|white|5-6|2.5|4|3|medium|grey|z3-8 native-na hedge
 Cornus amomum|silky dogwood, kinnikinnik, red willow, swamp dogwood|bush|oval|3.5|D|green|purple|flat|cream|5-6|8|8|11|medium|red|z4-8 native-na water hedge
 Cornus amomum 'Indigo'|Indigo silky dogwood|bush|oval|3.5|D|green|purple|flat|cream|5-6|8|8|10|medium|red|z4-8 native-na water
 Cornus obliqua|pale dogwood, silky dogwood, narrowleaf dogwood|bush|lance|3|D|green|orange|flat|cream|5-6|7|7|11|medium|red|z3-8 native-na water
@@ -1089,11 +1089,11 @@ Berberis thunbergii 'Atropurpurea Nana'|Crimson Pygmy barberry, Little Favourite
 Berberis thunbergii 'Rose Glow'|Rose Glow barberry, Rosy Glow, pink variegated barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|purple|red|bell|yellow|4-5|5|4.5|6|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Aurea'|Aurea barberry, golden barberry, yellow Japanese barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|gold|orange|bell|yellow|4-5|3.5|3.5|5|slow|brown|z4-8 native-as hedge
 Berberis thunbergii 'Helmond Pillar'|Helmond Pillar barberry, columnar purple barberry, Japanese barberry, Thunberg barberry|upright|spoon|1|D|purple|red|bell|yellow|4-5|4.5|1.5|6|medium|brown|z4-8 native-as hedge
-Berberis thunbergii 'Bagatelle'|Bagatelle barberry, dwarf red barberry, Japanese barberry, Thunberg barberry|cushion|spoon|0.75|D|purple|red||||1.25|1.5|1.5|slow|brown|z4-8 native-as hedge
+Berberis thunbergii 'Bagatelle'|Bagatelle barberry, dwarf red barberry, Japanese barberry, Thunberg barberry|cushion|spoon|0.75|D|purple|red||||1.25|1.5|1.5|slow|brown|z4-8 native-as
 Berberis thunbergii 'Concorde'|Concorde barberry, dwarf purple barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|purple|red||||1.75|2.5|2|slow|brown|z4-8 native-as hedge
 Berberis thunbergii 'Gentry'|Royal Burgundy barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|purple|red|bell|yellow|4-5|2|2.5|2.5|slow|brown|z4-8 native-as hedge
 Berberis thunbergii 'Admiration'|Admiration barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|red|red|bell|yellow|4-5|1.5|1.75|2|slow|brown|z4-8 native-as hedge
-Berberis thunbergii 'Monlers'|Golden Nugget barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|gold|orange||||1.25|1.5|1.5|slow|brown|z4-8 native-as hedge
+Berberis thunbergii 'Monlers'|Golden Nugget barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|gold|orange||||1.25|1.5|1.5|slow|brown|z4-8 native-as
 Berberis thunbergii 'Monry'|Sunsation barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|gold|orange|bell|yellow|4-5|3|3|4|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Monomb'|Cherry Bomb barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|purple|red|bell|yellow|4-5|3.5|3.5|4|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Bailone'|Ruby Carousel barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|purple|red|bell|yellow|4-5|3.5|3.5|4|medium|brown|z4-8 native-as hedge
@@ -1102,7 +1102,7 @@ Berberis thunbergii 'Bailgreen'|Jade Carousel barberry, Japanese barberry, Thunb
 Berberis thunbergii 'Tara'|Emerald Carousel barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|green|red|bell|yellow|4-5|4.5|4.5|5|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Maria'|Gold Pillar barberry, Sunjoy Gold Pillar, columnar golden barberry, Japanese barberry, Thunberg barberry|upright|spoon|1|D|gold|orange|bell|yellow|4-5|4|2|5|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'O'Byrne'|Sunjoy Tangelo barberry, Tangelo barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|bronze|orange|bell|yellow|4-5|4|4|4.5|medium|brown|z4-8 native-as hedge
-Berberis thunbergii 'Talago'|Sunjoy Gold Beret barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|cushion|spoon|0.75|D|gold|red||||1|2|1.25|slow|brown|z4-8 native-as hedge
+Berberis thunbergii 'Talago'|Sunjoy Gold Beret barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|cushion|spoon|0.75|D|gold|red||||1|2|1.25|slow|brown|z4-8 native-as
 Berberis thunbergii 'Orange Rocket'|Orange Rocket barberry, columnar orange barberry, Japanese barberry, Thunberg barberry|upright|spoon|1|D|bronze|red|bell|yellow|4-5|4|2|5|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Golden Rocket'|Golden Rocket barberry, columnar golden barberry, Japanese barberry, Thunberg barberry|upright|spoon|1|D|gold|orange|bell|yellow|4-5|4|2|5|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Red Rocket'|Red Rocket barberry, columnar red barberry, Japanese barberry, Thunberg barberry|upright|spoon|1|D|purple|red|bell|yellow|4-5|4.5|2|5.5|medium|brown|z4-8 native-as hedge
@@ -1129,7 +1129,7 @@ Berberis thunbergii 'Silver Beauty'|Silver Beauty barberry, variegated barberry,
 Berberis thunbergii 'Kelleriis'|Kelleriis barberry, variegated barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|variegated|red|bell|yellow|4-5|4|5|5|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Vermilion'|Vermilion barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|green|red|bell|yellow|4-5|3.5|3.5|4|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Crimson Ruby'|Crimson Ruby barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|purple|red|bell|yellow|4-5|2|3|2.5|medium|brown|z4-8 native-as hedge
-Berberis thunbergii 'Tiny Gold'|Tiny Gold barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|cushion|spoon|1|D|gold|red||||1.25|1.25|1.5|slow|brown|z4-8 native-as hedge
+Berberis thunbergii 'Tiny Gold'|Tiny Gold barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|cushion|spoon|1|D|gold|red||||1.25|1.25|1.5|slow|brown|z4-8 native-as
 Berberis thunbergii 'Goldalita'|Goldalita barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|cushion|spoon|1|D|gold|red||||1.5|1.5|2|slow|brown|z4-8 native-as hedge
 Berberis thunbergii 'Golden Torch'|Golden Torch barberry, columnar golden barberry, Japanese barberry, Thunberg barberry|upright|spoon|1|D|gold|orange|bell|yellow|4-5|3.5|2|4.5|medium|brown|z4-8 native-as hedge
 Berberis thunbergii 'Bogozam'|Bonanza Gold barberry, dwarf golden barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|gold|red|bell|yellow|4-5|1.5|3|2|slow|brown|z4-8 native-as hedge
@@ -1154,7 +1154,6 @@ Berberis × rubrostilla|ruby barberry, Berberis × carminea|arch|spoon|1|D|grey|
 Berberis 'Pirate King'|Pirate King barberry|arch|spoon|1|D|green|red|bell|yellow|5|5|6|7|medium|yellow|z5-8 hedge
 Berberis 'Buccaneer'|Buccaneer barberry|arch|spoon|1|D|green|red|bell|yellow|5|4|5|5|medium|yellow|z5-8 hedge
 Berberis 'Barbarossa'|Barbarossa barberry|arch|spoon|1|D|green|red|bell|yellow|5|5|6|6.5|medium|yellow|z5-8 hedge
-Berberis 'Georgei'|Georgei barberry, George's barberry|arch|spoon|1.75|D|green|red|bell|yellow|5|7|7|9|medium|yellow|z5-8 hedge
 Berberis aggregata|salmon barberry, clustered barberry|arch|spoon|0.8|D|grey|red|bell|yellow|5|4|5|6|medium|yellow|hedge native-as z6-8
 Berberis dictyophylla|netvein barberry, chalkleaf barberry|arch|spoon|0.75|D|grey|red|bell|yellow|5|5|5|7|medium|white|hedge native-as z6-8
 Berberis temolaica|blue barberry, Temo-la barberry|arch|spoon|1.5|D|blue|red|bell|yellow|5|5.5|6|8|slow|white|hedge native-as z6-8
@@ -1223,7 +1222,7 @@ Buddleja davidii 'Border Beauty'|Border Beauty butterfly bush, buddleia, summer 
 Buddleja davidii 'White Bouquet'|White Bouquet butterfly bush, buddleia, summer lilac|arch|lance|7|D|grey||panicle|white|7-9|7|6|9|fast|brown|z5-9 native-as cutflower
 Buddleja davidii 'White Ball'|White Ball butterfly bush, dwarf white butterfly bush, buddleia, summer lilac|arch|lance|4|D|grey||panicle|white|7-9|3.5|4|4|fast|brown|z5-9 native-as cutflower
 Buddleja davidii 'Potter's Purple'|Potter's Purple butterfly bush, buddleia, summer lilac|arch|lance|7|D|grey||panicle|purple|7-9|7|6|9|fast|brown|z5-9 native-as cutflower
-Buddleja davidii 'Thia'|Santana butterfly bush, variegated butterfly bush, buddleia, summer lilac|arch|lance|7|D|striped||panicle|magenta|7-9|5.5|5|7|fast|brown|z5-9 native-as cutflower
+Buddleja davidii 'Santana'|Santana butterfly bush, variegated butterfly bush, buddleia, summer lilac|arch|lance|7|D|striped||panicle|magenta|7-9|5.5|5|7|fast|brown|z5-9 native-as cutflower
 Buddleja davidii 'Dubonnet'|Dubonnet butterfly bush, buddleia, summer lilac|arch|lance|7|D|grey||panicle|purple|7-9|8|7|10|fast|brown|z5-9 native-as cutflower
 Buddleja davidii 'Charming'|Charming butterfly bush, buddleia, summer lilac|arch|lance|7|D|grey||panicle|pink|7-9|7|6|9|fast|brown|z5-9 native-as cutflower
 Buddleja davidii 'Peace'|Peace butterfly bush, buddleia, summer lilac|arch|lance|7|D|grey||panicle|white|7-9|7|7|9|fast|brown|z5-9 native-as cutflower
@@ -1274,7 +1273,7 @@ Buddleja 'Princess Pink'|Princess Pink butterfly bush, Monarch Princess Pink|arc
 Buddleja 'Blue Knight'|Blue Knight butterfly bush, Monarch Blue Knight|arch|lance|5|D|grey||panicle|blue|6-10|4|4|5|medium|brown|z5-9 pot
 Buddleja 'Glass Slippers'|Glass Slippers butterfly bush, Monarch Glass Slippers|arch|lance|5|D|silver||panicle|lavender|6-10|4|4|5|medium|brown|z5-9 pot
 Buddleja 'Little Angel'|Little Angel butterfly bush, Humdinger Little Angel|mound|lance|2.5|D|grey||panicle|white|6-10|2|3|2.5|medium|brown|z5-9 pot
-Buddleja 'Grand Cascade'|Grand Cascade butterfly bush, weeping butterfly bush|arch|lance|7|D|grey||panicle|lavender|6-10|6|7|7|medium|brown|z5-9 pot
+Buddleja 'Grand Cascade'|Grand Cascade butterfly bush, weeping butterfly bush|arch|lance|7|D|grey||panicle|lavender|6-10|6|7|7|medium|brown|z5-9
 Buddleja 'Lochinch'|Lochinch butterfly bush, silver-leaved butterfly bush|arch|lance|7|D|silver||panicle|lavender|6-10|7|7|9|fast|brown|z6-9
 Buddleja 'West Hill'|West Hill butterfly bush|arch|lance|6|D|silver||panicle|lavender|6-10|7|7|9|fast|brown|z7-9
 Buddleja 'Pink Pagoda'|Pink Pagoda butterfly bush|arch|lance|6|D|grey||panicle|pink|6-10|7|6|9|fast|brown|z6-9
@@ -1335,7 +1334,7 @@ Dasiphora fruticosa 'Manchu'|Manchu potentilla, Mandshurica, white potentilla, s
 Dasiphora fruticosa 'Beesii'|Beesii potentilla, Nana Argentea, silver potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|mound|pinnate|1.25|D|silver||star|gold|6-10|2|2.5|2.5|slow|brown|z2-7 native-na hedge
 Dasiphora fruticosa 'Tilford Cream'|Tilford Cream potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|mound|pinnate|1.25|D|green||star|white|6-10|2|3|2.5|medium|brown|z2-7 native-na hedge
 Dasiphora fruticosa 'Vilmoriniana'|Vilmoriniana potentilla, silver potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|upright|pinnate|1.25|D|silver||star|cream|6-10|3.5|3|5|medium|brown|z2-7 native-na hedge
-Dasiphora fruticosa 'Medicine Wheel Mountain'|Medicine Wheel Mountain potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|sprawl|pinnate|1.25|D|green||star|yellow|6-10|1.25|3.5|1.5|medium|brown|z2-7 native-na hedge groundcover
+Dasiphora fruticosa 'Medicine Wheel Mountain'|Medicine Wheel Mountain potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|sprawl|pinnate|1.25|D|green||star|yellow|6-10|1.25|3.5|1.5|medium|brown|z2-7 native-na groundcover
 Dasiphora fruticosa 'Limelight'|Limelight potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|mound|pinnate|1.25|D|green||star|yellow|6-10|2.5|3|3|medium|brown|z2-7 native-na hedge
 Dasiphora fruticosa 'UMan'|Mango Tango potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|mound|pinnate|1.25|D|green||star|orange|6-10|2|2.5|2.5|medium|brown|z2-7 native-na hedge
 Dasiphora fruticosa 'Pink Whisper'|Pink Whisper potentilla, shrubby cinquefoil, bush cinquefoil, Potentilla fruticosa|mound|pinnate|1.25|D|green||star|pink|6-10|2|2.5|2.5|medium|brown|z2-7 native-na hedge
@@ -1377,9 +1376,9 @@ Physocarpus opulifolius 'UMNHarpell'|Fireside ninebark, common ninebark, eastern
 Physocarpus opulifolius 'Hoogi016'|Little Angel ninebark, dwarf purple ninebark, common ninebark, eastern ninebark|mound|maple|1.25|D|purple|bronze|ball|pink|5-6|2.5|3|3.5|fast|peeling|z2-8 native-na hedge
 Physocarpus opulifolius 'Hoogi021'|Little Joker ninebark, dwarf purple ninebark, common ninebark, eastern ninebark|mound|maple|1|D|purple|bronze|ball|pink|5-6|2.5|2.5|3|fast|peeling|z2-8 native-na hedge
 Physocarpus opulifolius 'N5'|Panther ninebark, common ninebark, eastern ninebark|upright|maple|3|D|purple|bronze|ball|pink|5-6|5|4|6|fast|peeling|z2-8 native-na hedge screen
-Physocarpus opulifolius 'Little Greenie'|Festivus Gold ninebark, dwarf golden ninebark, common ninebark, eastern ninebark|mound|maple|1.5|D|gold|bronze|ball|white|5-6|3|3.5|4|fast|peeling|z2-8 native-na hedge
-Physocarpus opulifolius 'ZLEYel2'|Sweet Cherry Tea ninebark, common ninebark, eastern ninebark|arch|maple|3|D|red|bronze|ball|pink|5-6|4|4|5|fast|peeling|z2-8 native-na hedge screen
-Physocarpus opulifolius 'Raspberry Lemonade'|Raspberry Lemonade ninebark, common ninebark, eastern ninebark|arch|maple|3|D|lime|bronze|ball|white|5-6|3.5|3.5|4|fast|peeling|z2-8 native-na hedge screen
+Physocarpus opulifolius 'Festivus Gold'|Festivus Gold ninebark, dwarf golden ninebark, common ninebark, eastern ninebark|mound|maple|1.5|D|gold|bronze|ball|white|5-6|3|3.5|4|fast|peeling|z2-8 native-na hedge
+Physocarpus opulifolius 'Zlebic5'|Sweet Cherry Tea ninebark, common ninebark, eastern ninebark|arch|maple|3|D|red|bronze|ball|pink|5-6|4|4|5|fast|peeling|z2-8 native-na hedge screen
+Physocarpus opulifolius 'Raspberry Lemonade'|Raspberry Lemonade ninebark, common ninebark, eastern ninebark|arch|maple|3|D|lime|bronze|ball|white|5-6|3.5|3.5|4|fast|peeling|z2-8 native-na hedge
 Physocarpus opulifolius 'Red Baron'|Red Baron ninebark, common ninebark, eastern ninebark|arch|maple|3|D|purple|bronze|ball|pink|5-6|6|6|7|fast|peeling|z2-8 native-na hedge screen
 Physocarpus opulifolius 'Schuch'|Schuch ninebark, common ninebark, eastern ninebark|arch|maple|3|D|purple|bronze|ball|pink|5-6|7|6|8|fast|peeling|z2-8 native-na hedge screen
 Physocarpus opulifolius 'Burgundy Candy'|Burgundy Candy ninebark, dwarf purple ninebark, common ninebark, eastern ninebark|upright|maple|1.5|D|purple|bronze|ball|pink|5-6|3.5|2.5|4.5|fast|peeling|z2-8 native-na hedge
@@ -1388,8 +1387,8 @@ Physocarpus opulifolius 'Minange'|Angel Gold ninebark, common ninebark, eastern 
 Physocarpus opulifolius 'Minall2'|All Black ninebark, common ninebark, eastern ninebark|arch|maple|2|D|purple|bronze|ball|pink|5-6|4.5|4.5|5|fast|peeling|z2-8 native-na hedge screen
 Physocarpus opulifolius 'Jonight'|Midnight ninebark, common ninebark, eastern ninebark|arch|maple|3|D|purple|bronze|ball|pink|5-6|6|5|7|fast|peeling|z2-8 native-na hedge screen
 Physocarpus opulifolius 'Snowfall'|Snowfall ninebark, common ninebark, eastern ninebark|arch|maple|3|D|green|bronze|ball|white|5-6|6|6|8|fast|peeling|z2-8 native-na hedge screen
-Physocarpus opulifolius 'Lemon Candy'|Lemon Candy ninebark, common ninebark, eastern ninebark|mound|maple|1.5|D|lime|bronze|ball|white|5-6|3|3|4|fast|peeling|z2-8 native-na hedge screen
-Physocarpus opulifolius 'Nanus'|Nanus ninebark, dwarf ninebark, common ninebark, eastern ninebark|mound|maple|1.25|D|green|bronze|ball|white|5-6|3|3|4|fast|peeling|z2-8 native-na hedge screen
+Physocarpus opulifolius 'Lemon Candy'|Lemon Candy ninebark, common ninebark, eastern ninebark|mound|maple|1.5|D|lime|bronze|ball|white|5-6|3|3|4|fast|peeling|z2-8 native-na hedge
+Physocarpus opulifolius 'Nanus'|Nanus ninebark, dwarf ninebark, common ninebark, eastern ninebark|mound|maple|1.25|D|green|bronze|ball|white|5-6|3|3|4|fast|peeling|z2-8 native-na hedge
 Physocarpus intermedius|Illinois ninebark, dwarf ninebark, Physocarpus opulifolius var. intermedius|bush|maple|2|D|green|yellow|ball|white|5-6|4|4|5|medium|peeling|z3-8 native-na hedge
 Physocarpus capitatus 'Tilden Park'|Tilden Park Pacific ninebark|sprawl|maple|2.5|D|green|yellow|ball|white|5-6|3|7|4|medium|peeling|z6-9 native-na groundcover
 Physocarpus malvaceus|mallow ninebark, mallowleaf ninebark|bush|maple|2|D|green|orange|ball|white|5-7|4.5|4.5|6|medium|peeling|z4-7 native-na
@@ -1412,12 +1411,11 @@ Sambucus nigra 'Eiffel 1'|Black Tower elderberry, columnar purple elder, black e
 Sambucus nigra 'Jonseren'|Serenade elderberry, purple cut-leaved elder, black elder, European elder|bush|pinnate|8|D|purple|yellow|flat|pink|6-7|7|6|9|fast|brown|z5-8 native-eu
 Sambucus nigra 'SNR1292'|Laced Up elderberry, columnar purple cut-leaved elder, black elder, European elder|upright|cut|8|D|purple|yellow|flat|pink|6-7|8|3.5|10|fast|brown|z5-8 native-eu
 Sambucus nigra 'Sanivalk'|Instant Karma elderberry, variegated elder, black elder, European elder|bush|pinnate|8|D|variegated|yellow|flat|cream|6-7|7|7|9|fast|brown|z5-8 native-eu
-Sambucus nigra 'Haschberg'|Haschberg elderberry, elderberry for fruit, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|14|fast|brown|z5-8 native-eu edible
-Sambucus nigra 'Samocco'|Samocco elderberry, elderberry for fruit, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|12|fast|brown|z5-8 native-eu edible
-Sambucus nigra 'Samdal'|Samdal elderberry, elderberry for fruit, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|13|fast|brown|z5-8 native-eu edible
-Sambucus nigra 'Samyl'|Samyl elderberry, elderberry for fruit, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|13|fast|brown|z5-8 native-eu edible
-Sambucus nigra 'Korsør'|Korsør elderberry, Korsor elderberry for fruit, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|11|10|14|fast|brown|z5-8 native-eu edible
-Sambucus nigra 'Ina'|Ina elderberry, elderberry for fruit, scented elder, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|13|fast|brown|z5-8 native-eu edible
+Sambucus nigra 'Haschberg'|Haschberg elderberry, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|14|fast|brown|z5-8 native-eu edible
+Sambucus nigra 'Samocco'|Samocco elderberry, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|12|fast|brown|z5-8 native-eu edible
+Sambucus nigra 'Samdal'|Samdal elderberry, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|13|fast|brown|z5-8 native-eu edible
+Sambucus nigra 'Samyl'|Samyl elderberry, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|10|9|13|fast|brown|z5-8 native-eu edible
+Sambucus nigra 'Korsør'|Korsør elderberry, Korsor elderberry, black elder, European elder|bush|pinnate|8|D|green|yellow|flat|cream|6-7|11|10|14|fast|brown|z5-8 native-eu edible
 Sambucus canadensis 'Adams'|Adams American elderberry, sweet elder|bush|pinnate|9|D|green|yellow|flat|white|6-7|8|8|10|fast|brown|z3-9 native-na edible water medicinal
 Sambucus canadensis 'York'|York American elderberry, sweet elder|bush|pinnate|9|D|green|yellow|flat|white|6-7|6|6|8|fast|brown|z3-9 native-na edible water medicinal
 Sambucus canadensis 'Nova'|Nova American elderberry, sweet elder|bush|pinnate|9|D|green|yellow|flat|white|6-7|6|6|8|fast|brown|z3-9 native-na edible water medicinal
@@ -1443,7 +1441,7 @@ Sambucus williamsii|Chinese red elder, Williams elder|bush|pinnate|7|D|green|yel
 Sambucus ebulus|dwarf elder, danewort, dane weed, walewort|leafy|pinnate|9|D|green||flat|white|6-8|4|4|6|fast||z4-8 native-eu toxic
 Sambucus adnata|Asian red elder, stalkless elder|leafy|pinnate|9|D|green||flat|white|6-8|4|4|6|fast||z6-9 native-as
 Sambucus javanica|Chinese elder, Javanese elder|leafy|pinnate|10|S|green||flat|white|5-9|5|4|7|fast||z8-11 native-as medicinal
-Rhus aromatica 'Green Globe'|Green Globe fragrant sumac|mound|three|2.5|D|green|red|spike|yellow|3-4|5.5|5.5|6|medium|brown|z3-9 native-na groundcover
+Rhus aromatica 'Green Globe'|Green Globe fragrant sumac|mound|three|2.5|D|green|red|spike|yellow|3-4|5.5|5.5|6|medium|brown|z3-9 native-na
 Rhus aromatica 'Konza'|Konza fragrant sumac, dwarf fragrant sumac|mound|three|2.5|D|green|red|spike|yellow|3-4|2|3|2.5|medium|brown|z3-9 native-na groundcover
 Rhus michauxii|false poison sumac, dwarf sumac, Michaux's sumac|upright|pinnate|9|D|green|red|panicle|green|6-7|2|3|3|medium|brown|z6-8 native-na
 Toxicodendron pubescens|Atlantic poison oak, eastern poison oak|upright|three|5|D|green|red|||5|2|2|3|medium|brown|z5-9 native-na toxic
@@ -1461,7 +1459,6 @@ Ribes sanguineum 'Atrorubens'|Atrorubens flowering currant, red-flowering curran
 Ribes sanguineum 'Elkington's White'|Elkington's White flowering currant, white flowering currant, red-flowering currant, winter currant|bush|maple|2.5|D|green|yellow|panicle|white|3-4|6|6|8|fast|brown|z6-8 native-na hedge
 Ribes sanguineum 'Amore'|Amore flowering currant, red-flowering currant, winter currant|bush|maple|2.5|D|green|yellow|panicle|rose|3-4|4.5|4|5.5|fast|brown|z6-8 native-na hedge
 Ribes sanguineum 'Red Bross'|Red Bross flowering currant, red-flowering currant, winter currant|bush|maple|2.5|D|green|yellow|panicle|rose|3-4|6|6|7|fast|brown|z6-8 native-na hedge
-Ribes sanguineum 'Porky Pink'|Porky Pink flowering currant, Porky's Pink, red-flowering currant, winter currant|bush|maple|2.5|D|green|yellow|panicle|pink|3-4|7|6|9|fast|brown|z6-8 native-na hedge
 Ribes sanguineum 'Lombartsii'|Lombartsii flowering currant, red-flowering currant, winter currant|bush|maple|2.5|D|green|yellow|panicle|pink|3-4|6|6|8|fast|brown|z6-8 native-na hedge
 Ribes sanguineum var. glutinosum 'Barrie Coate'|Barrie Coate pink-flowering currant|bush|maple|2.5|D|green|yellow|panicle|rose|2-4|6|5|8|fast|brown|native-na hedge z7-9
 Ribes sanguineum var. glutinosum 'Spring Showers'|Spring Showers pink-flowering currant|bush|maple|2.5|D|green|yellow|panicle|pink|2-4|6|5|8|fast|brown|native-na hedge z7-9
@@ -1563,7 +1560,7 @@ Callicarpa americana 'Lactea'|white American beautyberry, white beautyberry, Cal
 Callicarpa americana 'Welch's Pink'|Welch's Pink American beautyberry, pink beautyberry|arch|toothed|5|D|light|yellow|ball|pink|6-8|5|5|7|fast|brown|z7-10 native-na shade
 Callicarpa giraldii|Bodinier beautyberry, Girald's beautyberry, Callicarpa bodinieri var. giraldii|upright|oval|4|D|green|purple|ball|lavender|6-7|7|6|10|medium|brown|z6-8 native-as
 Callicarpa giraldii 'Profusion'|Profusion beautyberry, Callicarpa bodinieri 'Profusion', Bodinier's beautyberry|upright|oval|4|D|bronze|purple|ball|lavender|6-7|6.5|6|9|medium|brown|z6-8 native-as cutflower
-Callicarpa giraldii 'KLMG01'|Magical Snowqueen beautyberry, white beautyberry|upright|oval|4|D|green|yellow|ball|white|6-7|5|4.5|6|medium|brown|z6-8
+Callicarpa giraldii 'Kolmsqueen'|Magical Snowqueen beautyberry, white beautyberry|upright|oval|4|D|green|yellow|ball|white|6-7|5|4.5|6|medium|brown|z6-8
 Callicarpa bodinieri|Bodinier's beautyberry|upright|oval|4|D|green|purple|ball|lavender|6-7|7|6|10|medium|brown|z6-8 native-as
 Callicarpa japonica|Japanese beautyberry, murasaki-shikibu|arch|oval|3.5|D|green|yellow|ball|pink|6-8|5|5|7|medium|brown|z5-8 native-as
 Callicarpa japonica 'Leucocarpa'|white Japanese beautyberry|arch|oval|3.5|D|green|yellow|ball|white|6-8|5|5|6|medium|brown|z5-8 native-as
@@ -1632,3 +1629,843 @@ Corylopsis glabrescens 'Longwood Chimes'|Longwood Chimes winterhazel|open|heart|
 Corylopsis gotoana|fragrant winterhazel, Goto winterhazel|open|heart|3|D|green|yellow|bell|yellow|3-4|9|9|13|slow|brown|native-as shade z5-8
 Corylopsis willmottiae|Willmott's winterhazel|open|heart|3|D|green|yellow|bell|yellow|3-4|9|8|13|slow|brown|z6-8 native-as shade
 Corylopsis veitchiana|Veitch's winterhazel|open|heart|3|D|green|yellow|bell|yellow|3-4|7|6|9|slow|brown|z6-8 native-as shade
+Chaenomeles speciosa|flowering quince, common flowering quince, Japanese quince, japonica, Chinese quince|bush|oval|2.75|D|green|yellow|cup|red|3-4|7|7|10|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Nivalis'|Nivalis flowering quince, white flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|white|3-4|7|7|9|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Moerloosei'|Moerloosei flowering quince, Apple Blossom, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|pink|3-4|7|7|9|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Geisha Girl'|Geisha Girl flowering quince, double flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|apricot|3-4|3.5|4|4|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Toyo-Nishiki'|Toyo-Nishiki flowering quince, bicolour flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|mixed|3-4|7|7|9|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Umbilicata'|Umbilicata flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|rose|3-4|7|7|9|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Kinshiden'|Kinshiden flowering quince, double yellow flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|cream|3-4|4|5|5|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Contorta'|Contorta flowering quince, corkscrew flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|white|3-4|4.5|5|6|slow|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Falconnet Charlet'|Falconnet Charlet flowering quince, double flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|pink|3-4|6|6|8|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Phylis Moore'|Phylis Moore flowering quince, double flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|pink|3-4|6|6|7|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Simonii'|Simonii flowering quince, dwarf flowering quince, Japanese quince, japonica|sprawl|oval|2.75|D|green|yellow|rose|crimson|3-4|2.5|4.5|3|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Snow'|Snow flowering quince, white flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|white|3-4|6|6|8|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Atrococcinea'|Atrococcinea flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|crimson|3-4|6|6|8|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Friesdorfer Typ'|Friesdorfer Typ flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|cup|red|3-4|5|5|6|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Orange Storm'|Orange Storm flowering quince, Double Take Orange, double flowering quince, thornless quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|orange|3-4|4|4|5|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Scarlet Storm'|Scarlet Storm flowering quince, Double Take Scarlet, double flowering quince, thornless quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|red|3-4|4|4|5|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Pink Storm'|Pink Storm flowering quince, Double Take Pink, double flowering quince, thornless quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|rose|3-4|4|4|5|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Peach Storm'|Peach Storm flowering quince, Double Take Peach, double flowering quince, thornless quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|apricot|3-4|4|4|5|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles speciosa 'Eternal White'|Eternal White flowering quince, Double Take Eternal White, double flowering quince, Japanese quince, japonica|bush|oval|2.75|D|green|yellow|rose|white|3-4|4|4|5|medium|brown|z5-8 native-as hedge cutflower edible
+Chaenomeles × superba|hybrid flowering quince, flowering quince, japonica|bush|oval|2.25|D|green||cup|red|3-4|4.5|5.5|6|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Crimson and Gold'|Crimson and Gold flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|crimson|3-4|3.5|5.5|4.5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Pink Lady'|Pink Lady flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|rose|3-4|4|5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Nicoline'|Nicoline flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|red|3-4|3.5|5|4.5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Jet Trail'|Jet Trail flowering quince, white flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|white|3-4|3|4|3.5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Knap Hill Scarlet'|Knap Hill Scarlet flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|orange|3-4|4.5|5.5|5.5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Fire Dance'|Fire Dance flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|red|3-4|4|5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Rowallane'|Rowallane flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|crimson|3-4|3.5|5|4.5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Cameo'|Cameo flowering quince, double flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||rose|apricot|3-4|3.5|4.5|4.5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Hollandia'|Hollandia flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|red|3-4|5|5.5|6|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Etna'|Etna flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|red|3-4|4|4.5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Lemon and Lime'|Lemon and Lime flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|cream|3-4|4|4.5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Issai White'|Issai White flowering quince, white flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|white|3-4|3.5|4|4|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Boule de Feu'|Boule de Feu flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|orange|3-4|5|5|6|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Elly Mossel'|Elly Mossel flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|red|3-4|4|5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Texas Scarlet'|Texas Scarlet flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|red|3-4|3.5|4.5|4.5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Clementine'|Clementine flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|orange|3-4|4|5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Salmon Horizon'|Salmon Horizon flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|pink|3-4|4|4.5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Tortuosa'|Tortuosa flowering quince, corkscrew quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|pink|3-4|4|4.5|5|slow|brown|z5-8 hedge cutflower edible
+Chaenomeles × superba 'Vermilion'|Vermilion flowering quince, hybrid quince, japonica|bush|oval|2.25|D|green||cup|orange|3-4|4|5|5|medium|brown|z5-8 hedge cutflower edible
+Chaenomeles japonica|Japanese quince, Maule's quince, dwarf flowering quince, japonica|sprawl|spoon|1.75|D|green||cup|orange|3-4|3|4.5|4|medium|brown|z5-8 native-as hedge edible
+Chaenomeles japonica 'Sargentii'|Sargent quince, dwarf Japanese quince|sprawl|spoon|1.5|D|green||cup|orange|3-4|2|4.5|3|slow|brown|z5-8 native-as groundcover
+Chaenomeles japonica 'Cido'|Cido quince, Nordic lemon, thornless Japanese quince|bush|spoon|1.75|D|green||cup|orange|4-5|3.5|4|4|medium|brown|z4-8 edible hedge
+Chaenomeles japonica 'Orange Beauty'|Orange Beauty flowering quince|bush|spoon|1.75|D|green||cup|orange|3-4|3|4|4|medium|brown|z5-8 hedge
+Chaenomeles cathayensis|Chinese quince, Cathay quince|upright|lance|4|D|green||cup|pink|3-4|9|8|12|medium|brown|z6-8 native-as edible
+Exochorda × macrantha|hybrid pearlbush|arch|oval|2.5|D|green||star|white|4-5|7|7|9|medium|brown|z5-8
+Exochorda × macrantha 'The Bride'|The Bride pearlbush|mound|oval|2.5|D|green||star|white|4-5|4.5|6|6|medium|brown|z5-8
+Exochorda 'Niagara'|Snow Day Surprise pearlbush, dwarf pearlbush|mound|oval|2.5|D|green||star|white|4-5|4|4|4.5|medium|brown|z4-8
+Exochorda 'Blushing Pearl'|Blushing Pearl pearlbush|arch|oval|2.5|D|green||star|pink|4-5|5.5|4.5|6|medium|brown|z5-8
+Exochorda 'Bailmoon'|Lotus Moon pearlbush|arch|oval|2.5|D|green||star|white|4-5|6.5|6|7.5|medium|brown|z5-8
+Exochorda racemosa subsp. giraldii|redbud pearlbush, Wilson pearlbush, Exochorda giraldii|arch|oval|2.5|D|green||star|white|4-5|10|10|14|medium|brown|native-as z4-8
+Exochorda 'Irish Pearl'|Irish Pearl pearlbush|arch|oval|2.5|D|green||star|white|4-5|9|9|11|medium|brown|z5-8 native-as
+Exochorda racemosa subsp. serratifolia|Korean pearlbush, Exochorda serratifolia|arch|oval|2.5|D|green||star|white|4-5|7|7|10|medium|brown|native-as z4-8
+Exochorda racemosa subsp. serratifolia 'Northern Pearls'|Northern Pearls pearlbush, Korean pearlbush|upright|oval|2.5|D|green||star|white|4-5|7|6|8|medium|brown|native-as z4-8
+Exochorda racemosa subsp. serratifolia 'Snow White'|Snow White pearlbush|arch|oval|2.5|D|green||star|white|4-5|6|5|8|medium|brown|native-as z4-8
+Kerria japonica|Japanese kerria, Japanese rose, kerria, Jew's mallow, yamabuki|arch|toothed|2.75|D|green|yellow|star|yellow|4-5|5|6|7|fast|green|z4-9 native-as shade
+Kerria japonica 'Pleniflora'|double kerria, bachelor's buttons, double Japanese kerria, Jew's mallow, yellow rose of Texas|upright|toothed|2.75|D|green|yellow|rose|yellow|4-5|7|6|9|fast|green|z4-9 native-as shade
+Kerria japonica 'Golden Guinea'|Golden Guinea kerria, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|green|yellow|star|gold|4-5|5|5.5|7|fast|green|z4-9 native-as shade
+Kerria japonica 'Picta'|Picta kerria, variegated kerria, Variegata, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|variegated|yellow|star|yellow|4-5|3.5|4.5|5|medium|green|z4-9 native-as shade
+Kerria japonica 'Albescens'|Albescens kerria, white kerria, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|green|yellow|star|cream|4-5|5|5|6|fast|green|z4-9 native-as shade
+Kerria japonica 'Honshu'|Honshu kerria, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|green|yellow|star|yellow|4-5|5|5|6|fast|green|z4-9 native-as shade
+Kerria japonica 'Superba'|Superba kerria, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|green|yellow|star|gold|4-5|5|5|6|fast|green|z4-9 native-as shade
+Kerria japonica 'Simplex'|Simplex kerria, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|green|yellow|star|yellow|4-5|5|6|6|fast|green|z4-9 native-as shade
+Kerria japonica 'Shannon'|Shannon kerria, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|green|yellow|star|yellow|4-5|5.5|6|7|fast|green|z4-9 native-as shade
+Kerria japonica 'Kin Kan'|Kin Kan kerria, golden-striped kerria stems, Japanese kerria, Japanese rose, yamabuki, jew's mallow|arch|toothed|2.75|D|green|yellow|star|yellow|4-5|4.5|5|6|fast|green|z4-9 native-as shade
+Rhodotypos scandens|jetbead, black jetbead, white kerria|arch|toothed|3|D|green|yellow|star|white|4-6|4.5|5.5|6|medium|brown|z4-8 native-as shade
+Neviusia alabamensis|Alabama snow wreath, snow wreath|arch|toothed|2.5|D|green|yellow|brush|white|4-5|4.5|5|6|medium|brown|z5-8 native-na shade
+Neviusia cliftonii|Shasta snow wreath|arch|toothed|2|D|green|yellow|brush|white|4-5|4|4.5|6|medium|brown|z7-9 native-na shade
+Neillia incisa|lace shrub, cutleaf stephanandra, Stephanandra incisa|arch|maple|2|D|green|orange|panicle|white|5-6|5|6|7|fast|brown|z4-8 native-as
+Neillia incisa 'Crispa'|dwarf cutleaf stephanandra, Crispa lace shrub, Stephanandra incisa 'Crispa'|sprawl|maple|1.5|D|green|orange|panicle|white|5-6|2.25|4|3|fast|brown|z4-8 native-as groundcover
+Neillia tanakae|Tanaka's stephanandra, Japanese stephanandra, Stephanandra tanakae|arch|maple|3.5|D|green|gold|panicle|white|6-7|6|6.5|9|fast|brown|z5-8 native-as
+Neillia thibetica|Tibetan neillia, pink neillia, Neillia longiracemosa|arch|toothed|3.5|D|green|yellow|spike|pink|5-6|6|6|8|fast|brown|z6-8 native-as
+Neillia sinensis|Chinese neillia|arch|toothed|3|D|green|yellow|spike|pink|5-6|6|6|8|fast|peeling|z5-8 native-as
+Neillia affinis|Sichuan neillia|arch|toothed|3|D|green|yellow|spike|rose|5-6|6|6|7|fast|brown|z6-8 native-as
+Neillia thyrsiflora|Himalayan neillia|arch|toothed|3.5|D|green||panicle|white|7-9|5|5|6|fast|brown|z7-9 native-as
+Neillia uekii|Korean neillia|arch|toothed|2.5|D|green|yellow|spike|white|5-6|5|5|7|fast|brown|z5-8 native-as
+Holodiscus australis|rockspirea, rock spirea, mountain spray, Holodiscus dumosus|bush|toothed|1|D|green|red|plume|cream|6-8|4|4|6|slow|grey|z4-8 native-na
+Sorbaria sorbifolia|false spirea, Ural false spirea, false goat's beard, ash-leaved spirea|bush|pinnate|10|D|green||panicle|white|6-8|6|8|9|fast|brown|native-as z2-7 hedge
+Sorbaria sorbifolia 'Sem'|Sem false spirea, Sem ash leaf spirea|mound|pinnate|7|D|lime||panicle|white|6-8|3.5|3.5|4|fast|brown|native-as z2-7
+Sorbaria sorbifolia 'Levgreen'|Mr. Mustard false spirea|mound|pinnate|7|D|lime||panicle|white|6-8|3|3|3.5|fast|brown|native-as z2-7
+Sorbaria kirilowii|giant false spirea, Kirilow's false spirea|bush|pinnate|13|D|green||panicle|white|6-8|10|10|16|fast|brown|native-as z5-8
+Sorbaria kirilowii var. arborea|tree false spirea, Sorbaria arborea|arch|pinnate|14|D|green||panicle|white|6-8|12|12|18|fast|brown|native-as z5-8
+Sorbaria tomentosa|Himalayan false spirea, Lindley's false spirea|arch|pinnate|13|D|green||panicle|white|6-8|9|9|16|fast|brown|native-as z6-8
+Sorbaria tomentosa var. angustifolia|Kashmir false spirea, Aitchison's false spirea, Sorbaria aitchisonii|arch|pinnate|12|D|green||panicle|white|6-8|9|9|13|fast|red|native-as z5-8
+Sorbaria grandiflora|large-flowered false spirea|bush|pinnate|6|D|green||panicle|white|6-8|2.5|3|3.5|fast|brown|native-as z2-6
+Aronia arbutifolia|red chokeberry|upright|spoon|2.5|D|dark|crimson|flat|white|5|7|4.5|10|medium|brown|native-na edible hedge z4-9
+Aronia arbutifolia 'Brilliantissima'|Brilliant red chokeberry, Brilliantissima chokeberry|upright|spoon|2.5|D|dark|crimson|flat|white|5|7|4.5|9|medium|brown|native-na edible hedge z4-9
+Aronia arbutifolia 'Erecta'|upright red chokeberry|upright|spoon|2.5|D|dark|crimson|flat|white|5|8|4|10|medium|brown|native-na edible hedge z4-9
+Aronia melanocarpa|black chokeberry, aronia berry, chokeberry|bush|spoon|2.5|D|dark|red|flat|white|5|4.5|5|7|medium|brown|z3-8 native-na edible hedge water
+Aronia melanocarpa 'Morton'|Iroquois Beauty chokeberry, black chokeberry|mound|spoon|2.5|D|dark|red|flat|white|5|3|4|4|medium|brown|z3-8 native-na edible hedge
+Aronia melanocarpa 'Autumn Magic'|Autumn Magic black chokeberry|upright|spoon|2.5|D|dark|purple|flat|white|5|4.5|4|6|medium|brown|z3-8 native-na edible hedge
+Aronia melanocarpa 'UCONNAM165'|Low Scape Mound chokeberry, dwarf aronia|mound|spoon|1.5|D|dark|red|flat|white|5|1.5|2|2|medium|brown|z3-8 native-na edible hedge groundcover
+Aronia melanocarpa 'UCONNAM166'|Low Scape Hedger chokeberry, columnar aronia|upright|spoon|2.5|D|dark|red|flat|white|5|4|2.5|5|medium|brown|z3-8 native-na edible hedge
+Aronia melanocarpa 'UCONNAM012'|Ground Hug chokeberry, groundcover aronia|sprawl|spoon|1.25|D|dark|red|flat|white|5|1|3|1.25|medium|brown|z3-8 native-na edible groundcover
+Aronia melanocarpa 'SMNAMPEM'|Low Scape Snowfire chokeberry|mound|spoon|2.5|D|dark|red|flat|white|5|3|3|4|medium|brown|z3-8 native-na edible hedge
+Aronia melanocarpa 'Hugin'|Hugin black chokeberry, dwarf aronia|mound|spoon|2.5|D|dark|red|flat|white|5|3|3|4|medium|brown|z3-8 native-na edible hedge
+Aronia × prunifolia|purple chokeberry|upright|spoon|2.5|D|dark|red|flat|white|5|6|5|9|medium|brown|z3-8 native-na edible hedge
+Aronia × prunifolia 'Viking'|Viking chokeberry, Viking aronia berry|upright|spoon|3|D|dark|red|flat|white|5|5.5|5|7|medium|brown|z3-8 native-na edible hedge
+Aronia × prunifolia 'Nero'|Nero chokeberry, Nero aronia berry|upright|spoon|3|D|dark|red|flat|white|5|4.5|4|5.5|medium|brown|z3-8 native-na edible hedge
+Aronia × prunifolia 'Galicjanka'|Galicjanka chokeberry, aronia berry|upright|spoon|3|D|dark|red|flat|white|5|5.5|5|7|medium|brown|z3-8 native-na edible hedge
+Aronia × prunifolia 'Aron'|Aron chokeberry, aronia berry|upright|spoon|3|D|dark|red|flat|white|5|5|4|6|medium|brown|z3-8 native-na edible hedge
+× Sorbaronia fallax|Mitschurin's chokeberry, cultivated aronia, Aronia mitschurinii|bush|spoon|3|D|dark|red|flat|white|5|6|6|8|medium|brown|z3-8 edible hedge
+Ilex verticillata|winterberry, common winterberry, winterberry holly, black alder, coralberry holly, fever bush|bush|toothed|2.75|D|green|yellow||||8|7|12|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Winter Red'|Winter Red winterberry, winterberry holly, black alder|bush|toothed|2.75|D|dark|yellow||||8|8|10|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Red Sprite'|Red Sprite winterberry, dwarf winterberry, Nana, Compacta, winterberry holly, black alder|mound|toothed|2.75|D|green|yellow||||3.5|3.5|4.5|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Spravy'|Berry Heavy winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|7|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Spriber'|Berry Nice winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|7|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'FARROWBPOP'|Berry Poppins winterberry, dwarf winterberry, winterberry holly, black alder|mound|toothed|2.75|D|green|yellow||||3.5|3.5|4|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'FARROWMRP'|Mr. Poppins winterberry, male winterberry, dwarf winterberry, winterberry holly, black alder|mound|toothed|2.75|D|green|yellow||||3.5|3.5|4|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Roberta Case'|Berry Heavy Gold winterberry, golden winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|7|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Jim Dandy'|Jim Dandy winterberry, male winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||5|5|6.5|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Southern Gentleman'|Southern Gentleman winterberry, male winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|7|9|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Winter Gold'|Winter Gold winterberry, golden winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|7|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Cacapon'|Cacapon winterberry, winterberry holly, black alder|bush|toothed|2.75|D|dark|yellow||||7|6|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Afterglow'|Afterglow winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||5|5|6|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Maryland Beauty'|Maryland Beauty winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||5|5|7|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Shaver'|Shaver winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||5|5|6|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Stoplight'|Stoplight winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||6|6|7|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Sunset'|Sunset winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|7|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Oosterwijk'|Oosterwijk winterberry, Dutch cut winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|6|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'NCIV1'|Little Goblin Red winterberry, dwarf winterberry, winterberry holly, black alder|mound|toothed|2.75|D|green|yellow||||3.5|3.5|4|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'NCIV2'|Little Goblin Orange winterberry, dwarf winterberry, orange winterberry, winterberry holly, black alder|mound|toothed|2.75|D|green|yellow||||3.5|3.5|4|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Tiasquam'|Tiasquam winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||6|6|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Chrysocarpa'|Chrysocarpa winterberry, yellow winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|6|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Aurantiaca'|Aurantiaca winterberry, orange winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||5|5|6|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Bailfire'|Wildfire winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||7|7|8|slow|grey|z3-9 native-na water cutflower
+Ilex verticillata 'Raritan Chief'|Raritan Chief winterberry, male winterberry, winterberry holly, black alder|bush|toothed|2.75|D|green|yellow||||6|7|7|slow|grey|z3-9 native-na water cutflower
+Ilex 'Sparkleberry'|Sparkleberry winterberry, deciduous holly|upright|toothed|2.75|D|dark|yellow||||11|9|14|medium|grey|z5-9 native-na cutflower
+Ilex 'Apollo'|Apollo winterberry, male deciduous holly|upright|toothed|2.75|D|dark|yellow||||10|9|13|medium|grey|z5-9
+Ilex 'Harvest Red'|Harvest Red winterberry, deciduous holly|bush|toothed|2.5|D|dark|purple||||8|9|10|medium|grey|z5-9 cutflower
+Ilex 'Autumn Glow'|Autumn Glow winterberry, deciduous holly|bush|toothed|2.5|D|green|yellow||||8|8|10|medium|grey|z5-9
+Ilex 'Bonfire'|Bonfire winterberry, deciduous holly|bush|toothed|2.5|D|green|yellow||||8|8|11|medium|grey|z5-9
+Ilex serrata|Japanese winterberry, fine-tooth holly, ume-modoki|bush|toothed|2|D|green|yellow||||7|6|11|slow|grey|z5-8 native-as cutflower
+Ilex laevigata|smooth winterberry|bush|toothed|2.5|D|green|yellow||||7|6|10|slow|grey|z5-8 native-na water
+Prunus glandulosa|dwarf flowering almond, Chinese bush cherry, Korean cherry|upright|lance|2.5|D|green|orange|star|pink|4-5|4|4|5|fast|brown|z4-8 native-as cutflower
+Prunus glandulosa 'Rosea Plena'|pink dwarf flowering almond, double pink flowering almond, Sinensis|upright|lance|2.5|D|green|orange|rose|pink|4-5|4|4|5|fast|brown|z4-8 native-as cutflower
+Prunus glandulosa 'Alba Plena'|white dwarf flowering almond, double white flowering almond|upright|lance|2.5|D|green|orange|rose|white|4-5|4|4|5|fast|brown|z4-8 native-as cutflower
+Prunus triloba|flowering plum, flowering almond, rose tree of China, Chinese plum|bush|toothed|2.25|D|green|yellow|star|pink|4|8|8|12|medium|brown|z3-7 native-as cutflower
+Prunus pumila var. besseyi 'P011S'|Pawnee Buttes sand cherry, creeping western sand cherry|sprawl|oval|2|D|green|red|star|white|4-5|1.5|5|2|medium|brown|z3-7 native-na groundcover
+Prunus jacquemontii|Afghan bush cherry, flowering almond|bush|toothed|1.5|D|green|yellow|star|pink|4-5|6|7|10|medium|brown|z5-8 native-as
+Rhododendron arborescens|sweet azalea, smooth azalea, tree azalea|open|lance|2.75|D|green|red|trumpet|white|6-7|8|7|13|slow|brown|native-na shade toxic z4-7
+Rhododendron atlanticum|coastal azalea, dwarf azalea, Atlantic azalea|open|lance|1.75|D|blue|orange|trumpet|white|4-5|3|4|4|slow|brown|z5-8 native-na shade toxic
+Rhododendron atlanticum 'Marydel'|Marydel azalea, Marydel coastal azalea|open|lance|1.75|D|green|orange|trumpet|pink|4-5|4|4|5|slow|brown|z5-8 native-na shade toxic
+Rhododendron austrinum|Florida azalea, orange azalea, Florida flame azalea|open|lance|2.75|D|green|orange|trumpet|yellow|3-4|8|7|12|slow|brown|native-na shade toxic z6-10
+Rhododendron austrinum 'Millie Mac'|Millie Mac azalea, Florida flame azalea|open|lance|2.75|D|green|orange|trumpet|orange|3-4|8|6|10|slow|brown|native-na shade toxic z6-10
+Rhododendron calendulaceum|flame azalea|open|lance|2.75|D|green|orange|trumpet|orange|5-6|7|8|12|slow|brown|native-na shade toxic z5-7
+Rhododendron canadense|rhodora|upright|lance|1.75|D|blue|orange|trumpet|rose|4-5|2.5|3|4|slow|brown|native-na shade toxic z3-6
+Rhododendron canescens|Piedmont azalea, Florida pinxter azalea, honeysuckle azalea, mountain azalea|open|lance|2.75|D|green|orange|trumpet|pink|3-4|8|7|14|slow|brown|native-na shade toxic z5-9
+Rhododendron canescens 'Varnadoe's Phlox Pink'|Varnadoe's Phlox Pink azalea, Piedmont azalea|open|lance|2.75|D|green|orange|trumpet|pink|3-4|8|7|12|slow|brown|native-na shade toxic z5-9
+Rhododendron cumberlandense|Cumberland azalea, Baker's azalea, Rhododendron bakeri|open|lance|2.75|D|green|orange|trumpet|orange|6-7|5|5|8|slow|brown|native-na shade toxic z5-7
+Rhododendron cumberlandense 'Camp's Red'|Camp's Red azalea|open|lance|2.75|D|green|orange|trumpet|red|6|6|6|8|slow|brown|native-na shade toxic z5-7
+Rhododendron flammeum|Oconee azalea|open|lance|2.75|D|green|orange|trumpet|orange|4-5|6|6|8|slow|brown|native-na shade toxic z6-8
+Rhododendron periclymenoides|pinxterbloom azalea, pinxter azalea, pink azalea, wild honeysuckle, Rhododendron nudiflorum|open|lance|2.75|D|green|orange|trumpet|pink|4-5|5|6|9|slow|brown|native-na shade toxic z4-8
+Rhododendron prinophyllum|roseshell azalea, early azalea, Rhododendron roseum|open|lance|2.75|D|green|bronze|trumpet|pink|5|6|6|9|slow|brown|native-na shade toxic z3-8
+Rhododendron prinophyllum 'Marie Hoffman'|Marie Hoffman azalea, roseshell azalea|open|lance|2.75|D|green|orange|trumpet|pink|5|7|7|10|slow|brown|native-na shade toxic z3-8
+Rhododendron prunifolium|plumleaf azalea|open|lance|2.75|D|green|orange|trumpet|orange|7-8|9|8|14|slow|brown|native-na shade toxic z5-9
+Rhododendron prunifolium 'Cherry-bomb'|Cherry-bomb plumleaf azalea|open|lance|2.75|D|green|orange|trumpet|red|7-8|8|8|11|slow|brown|native-na shade toxic z6-9
+Rhododendron vaseyi|pinkshell azalea|upright|lance|4|D|green|red|trumpet|pink|4-5|7|6|13|slow|brown|native-na shade toxic z4-7
+Rhododendron vaseyi 'White Find'|White Find azalea, white pinkshell azalea|upright|lance|4|D|green|red|trumpet|white|4-5|6|5|9|slow|brown|native-na shade toxic z4-7
+Rhododendron viscosum|swamp azalea, swamp honeysuckle, clammy azalea|open|lance|2|D|green|orange|trumpet|white|6-7|5|5|9|slow|brown|native-na shade toxic z4-9 water
+Rhododendron alabamense|Alabama azalea|open|lance|2.75|D|green|orange|trumpet|white|4-5|5|6|9|slow|brown|native-na shade toxic z6-8
+Rhododendron eastmanii|Eastman's azalea, May white azalea|open|lance|2.75|D|green|orange|trumpet|white|5|8|7|12|slow|brown|native-na shade toxic z7-9
+Rhododendron colemanii|Red Hills azalea, Coleman's azalea|open|lance|2.75|D|green|orange|trumpet|pink|5|9|7|14|slow|brown|native-na shade toxic z7-9
+Rhododendron albiflorum|Cascade azalea, white-flowered rhododendron, mountain misery|upright|lance|2.75|D|green|orange|bell|white|6-8|4|4|6|slow|brown|native-na shade toxic z4-7
+Rhododendron menziesii|false azalea, fool's huckleberry, rusty menziesia, Menziesia ferruginea|open|lance|2|D|green|orange|bell|cream|5-7|5|5|9|slow|brown|native-na shade toxic z4-7
+Rhododendron pilosum|minniebush, Allegheny menziesia, Menziesia pilosa|open|lance|2|D|green|orange|bell|cream|5-6|4|4|6|slow|brown|native-na shade toxic z5-7
+Rhododendron luteum|yellow azalea, pontic azalea, honeysuckle azalea, common yellow azalea|open|lance|3.5|D|green|red|trumpet|yellow|5-6|8|8|12|slow|brown|z5-8 native-as shade toxic native-eu
+Rhododendron schlippenbachii|royal azalea|open|spoon|3.5|D|green|orange|trumpet|pink|5|7|6|12|slow|brown|native-as shade toxic z4-7
+Rhododendron schlippenbachii 'Sid's Royal Pink'|Sid's Royal Pink azalea, royal azalea|open|spoon|3.5|D|green|orange|trumpet|rose|5|6|6|8|slow|brown|native-as shade toxic z4-7
+Rhododendron japonicum|Japanese azalea, renge-tsutsuji, Rhododendron molle subsp. japonicum|open|lance|3|D|green|orange|trumpet|orange|5|4.5|5|6|slow|brown|z5-8 native-as shade toxic
+Rhododendron molle|Chinese azalea|open|lance|4|D|green|orange|trumpet|yellow|4-5|4|4|6|slow|brown|native-as shade toxic z6-8
+Rhododendron albrechtii|Albrecht's azalea|open|lance|3.5|D|green|orange|trumpet|magenta|4-5|5|5|8|slow|brown|native-as shade toxic z5-7
+Rhododendron quinquefolium|cork azalea, five-leaf azalea|open|round|1.75|D|green|orange|trumpet|white|4-5|6|5|13|slow|brown|native-as shade toxic z6-8
+Rhododendron pentaphyllum|five-leaf azalea, akebono azalea|open|lance|1.75|D|green|orange|trumpet|pink|4|7|6|13|slow|brown|native-as shade toxic z6-8
+Rhododendron reticulatum|rose azalea, mitsuba-tsutsuji, reticulate azalea|open|lance|2|D|green|purple|trumpet|magenta|4-5|6|5|12|slow|brown|native-as shade toxic z6-8
+Rhododendron dilatatum|mitsuba azalea, trillium azalea|open|lance|2|D|green|orange|trumpet|rose|4|6|5|10|slow|brown|native-as shade toxic z6-8
+Rhododendron weyrichii|Weyrich's azalea|open|round|2.5|D|green|orange|trumpet|red|5|6|5|12|slow|brown|native-as shade toxic z6-9
+Rhododendron mucronulatum|Korean rhododendron, Korean azalea|upright|lance|2.5|D|green|orange|trumpet|magenta|2-3|6|5|8|slow|brown|native-as shade toxic z4-7
+Rhododendron mucronulatum 'Cornell Pink'|Cornell Pink azalea, Korean rhododendron|upright|lance|2.5|D|green|orange|trumpet|pink|2-3|6|5|8|slow|brown|native-as shade toxic z4-7
+Rhododendron mucronulatum 'Mahogany Red'|Mahogany Red Korean rhododendron|upright|lance|2.5|D|green|orange|trumpet|crimson|3|5|5|7|slow|brown|native-as shade toxic z4-7
+Rhododendron mucronulatum 'Crater's Edge'|Crater's Edge Korean rhododendron, dwarf Korean rhododendron|mound|lance|1.75|D|green|red|trumpet|magenta|3-4|2|3|2.5|slow|brown|native-as shade toxic z4-7
+Rhododendron semibarbatum|honey-scented azalea, baika-tsutsuji|open|lance|1.75|D|green|red|trumpet|white|6|5|5|8|slow|brown|native-as shade toxic z6-8
+Rhododendron pentandrum|kobai azalea|open|lance|1.75|D|green|orange|trumpet|cream|5-6|4|4|6|slow|brown|native-as shade toxic z5-8
+Rhododendron 'Rosy Lights'|Rosy Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|rose|5-6|5.5|5.5|7|slow|brown|z3-7 toxic
+Rhododendron 'White Lights'|White Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|white|5-6|5|5|6|slow|brown|z3-7 toxic
+Rhododendron 'Golden Lights'|Golden Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|gold|5-6|4|4|5|slow|brown|z3-7 toxic
+Rhododendron 'Orchid Lights'|Orchid Lights azalea, Northern Lights azalea|mound|lance|2.5|D|green|bronze|trumpet|lavender|5-6|3|3|4|slow|brown|z3-7 toxic
+Rhododendron 'Mandarin Lights'|Mandarin Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|red|trumpet|orange|5-6|5|4.5|6|slow|brown|z3-7 toxic
+Rhododendron 'Lemon Lights'|Lemon Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|yellow|5-6|4|4|5|slow|brown|z3-7 toxic
+Rhododendron 'Candy Lights'|Candy Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|5-6|4.5|4.5|5.5|slow|brown|z3-7 toxic
+Rhododendron 'Spicy Lights'|Spicy Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|apricot|5-6|5|6|6|slow|brown|z3-7 toxic
+Rhododendron 'Northern Hi-Lights'|Northern Hi-Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|purple|trumpet|cream|5-6|4|4.5|5|slow|brown|z3-7 toxic
+Rhododendron 'Tri-Lights'|Tri-Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|mixed|5-6|4|4|5|slow|brown|z3-7 toxic
+Rhododendron 'Lilac Lights'|Lilac Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|lavender|5-6|4|4|5|slow|brown|z3-7 toxic
+Rhododendron 'Pink Lights'|Pink Lights azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|5-6|7|7|8|slow|brown|z3-7 toxic
+Rhododendron 'UMNAZ 502'|Electric Lights Red azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|trumpet|red|5-6|4.5|4|5|slow|brown|z3-7 toxic
+Rhododendron 'UMNAZ 493'|Electric Lights Double Pink azalea, Northern Lights azalea|bush|lance|2.5|D|green|bronze|rose|pink|5-6|4.5|4.5|5|slow|brown|z3-7 toxic
+Rhododendron 'Weston's Innocence'|Weston's Innocence azalea, summer azalea|bush|lance|2.5|D|green|red|trumpet|white|6-7|4|4|5|slow|brown|toxic z4-8
+Rhododendron 'Lemon Drop'|Lemon Drop azalea, Weston summer azalea|bush|lance|2.5|D|green|red|trumpet|yellow|7|5|4|6|slow|brown|toxic z4-8
+Rhododendron 'Golden Showers'|Golden Showers azalea, Weston summer azalea|bush|lance|2.5|D|green|bronze|trumpet|yellow|7|5|5|6|slow|brown|toxic z4-8
+Rhododendron 'Parade'|Parade azalea, Weston summer azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|6-7|5|5|7|slow|brown|toxic z4-8
+Rhododendron 'Pink and Sweet'|Pink and Sweet azalea, Weston summer azalea|bush|lance|2.5|D|green|purple|trumpet|pink|6-7|4|5|6|slow|brown|toxic z4-8
+Rhododendron 'Ribbon Candy'|Ribbon Candy azalea, Weston summer azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|6-7|5|5|6|slow|brown|toxic z4-8
+Rhododendron 'Popsicle'|Popsicle azalea, Weston azalea|bush|lance|2.5|D|green|red|trumpet|rose|6|6|5|7|slow|brown|toxic z4-8
+Rhododendron 'Lollipop'|Lollipop azalea, Weston azalea|bush|lance|2.5|D|green|orange|trumpet|pink|6|5|5|6|slow|brown|toxic z4-8
+Rhododendron 'Pennsylvania'|Pennsylvania azalea, summer azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|7-8|7|6|9|slow|brown|toxic z5-8
+Rhododendron 'Millennium'|Millennium azalea, Weston summer azalea|bush|lance|2.5|D|blue|bronze|trumpet|red|7|5|5|7|slow|brown|toxic z4-8
+Rhododendron 'Jane Abbott'|Jane Abbott azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|5|7|6|9|slow|brown|toxic z3-7
+Rhododendron 'Jolie Madame'|Jolie Madame azalea, viscosum hybrid azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|5-6|5|5|6|slow|brown|toxic z5-8
+Rhododendron 'Soir de Paris'|Soir de Paris azalea, viscosum hybrid azalea|bush|lance|2.5|D|green|red|trumpet|pink|5-6|5|5|6|slow|brown|toxic z5-8
+Rhododendron 'My Mary'|My Mary azalea, native hybrid azalea|bush|lance|2.5|D|green|bronze|trumpet|yellow|4-5|4.5|4.5|6|slow|brown|toxic z5-9
+Rhododendron 'Admiral Semmes'|Admiral Semmes azalea, Confederate azalea|bush|lance|2.5|D|green|bronze|trumpet|yellow|4-5|6|5|8|slow|brown|toxic z6-9
+Rhododendron 'Stonewall Jackson'|Stonewall Jackson azalea, Confederate azalea|bush|lance|2.5|D|green|bronze|trumpet|orange|4-5|6|5|8|slow|brown|toxic z6-9
+Rhododendron 'Colonel Mosby'|Colonel Mosby azalea, Confederate azalea|bush|lance|2.5|D|green|bronze|trumpet|pink|4-5|6|5|8|slow|brown|toxic z6-9
+Rhododendron 'Robert E. Lee'|Robert E. Lee azalea, Confederate azalea|bush|lance|2.5|D|green|bronze|trumpet|red|4-5|6|5|7|slow|brown|toxic z6-9
+Rhododendron 'Nacoochee'|Nacoochee azalea, native hybrid azalea|bush|lance|2.5|D|green|bronze|trumpet|white|4-5|5|5|7|slow|brown|toxic z5-9
+Rhododendron 'Choptank'|Choptank azalea, Choptank River azalea|bush|lance|2.5|D|green|bronze|trumpet|white|5|5|6|7|slow|brown|toxic z5-9
+Rhododendron 'Kennell's Gold'|Kennell's Gold azalea, native hybrid azalea|bush|lance|2.5|D|green|bronze|trumpet|gold|4|7|6|9|slow|brown|toxic z6-9
+Rhododendron 'Gibraltar'|Gibraltar azalea, Exbury azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|5.5|5.5|7|slow|brown|z5-7 toxic
+Rhododendron 'Klondyke'|Klondyke azalea, Exbury azalea|bush|lance|3|D|bronze|orange|trumpet|gold|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Golden Eagle'|Golden Eagle azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Cannon's Double'|Cannon's Double azalea, double deciduous azalea|bush|lance|3|D|green|orange|rose|apricot|5-6|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Homebush'|Homebush azalea, Knap Hill azalea|bush|lance|3|D|green|orange|rose|rose|5-6|5.5|5.5|7|slow|brown|z5-7 toxic
+Rhododendron 'Fireball'|Fireball azalea, Exbury azalea|bush|lance|3|D|bronze|red|trumpet|red|5-6|6|5.5|8|slow|brown|z5-7 toxic
+Rhododendron 'Strawberry Ice'|Strawberry Ice azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|pink|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Cecile'|Cecile azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|pink|5-6|6.5|6.5|8|slow|brown|z5-7 toxic
+Rhododendron 'Berryrose'|Berryrose azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|pink|5-6|5|5|7|slow|brown|z5-7 toxic
+Rhododendron 'Persil'|Persil azalea, white Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|white|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Oxydol'|Oxydol azalea, white Exbury azalea|bush|lance|3|D|green|orange|trumpet|white|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Silver Slipper'|Silver Slipper azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|white|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Satan'|Satan azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|red|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Royal Command'|Royal Command azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Golden Sunset'|Golden Sunset azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|yellow|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Sun Chariot'|Sun Chariot azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|yellow|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Tunis'|Tunis azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|red|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Ginger'|Ginger azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|5|5|7|slow|brown|z5-7 toxic
+Rhododendron 'George Reynolds'|George Reynolds azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|yellow|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Brazil'|Brazil azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Balzac'|Balzac azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|red|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Hotspur Red'|Hotspur Red azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|red|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Toucan'|Toucan azalea, Knap Hill azalea|bush|lance|3|D|green|orange|trumpet|cream|5-6|6|6|7|slow|brown|z5-7 toxic
+Rhododendron 'Old Gold'|Old Gold azalea, Exbury azalea|bush|lance|3|D|green|orange|trumpet|apricot|5-6|5.5|5.5|7|slow|brown|z5-7 toxic
+Rhododendron 'Mount Saint Helens'|Mount Saint Helens azalea, Mt. St. Helens azalea|bush|lance|3|D|green|orange|trumpet|pink|5-6|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Arneson Gem'|Arneson Gem azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|4|4|5|slow|brown|z5-7 toxic
+Rhododendron 'Washington State Centennial'|Washington State Centennial azalea|bush|lance|3|D|green|orange|trumpet|yellow|5-6|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Koster's Brilliant Red'|Koster's Brilliant Red azalea, Mollis azalea|bush|lance|3|D|green|orange|trumpet|red|5|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Directeur Moerlands'|Directeur Moerlands azalea, Golden Sunlight, Mollis azalea|bush|lance|3|D|green|orange|trumpet|gold|5|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Christopher Wren'|Christopher Wren azalea, Goldball, Mollis azalea|bush|lance|3|D|green|orange|trumpet|yellow|5|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Dr M. Oosthoek'|Dr. M. Oosthoek azalea, Mevrouw van Krugten, Mollis azalea|bush|lance|3|D|green|orange|trumpet|orange|5|5|5|7|slow|brown|z5-7 toxic
+Rhododendron 'Apple Blossom'|Apple Blossom azalea, Mollis azalea|bush|lance|3|D|green|orange|trumpet|pink|5|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Winston Churchill'|Winston Churchill azalea, Mollis azalea|bush|lance|3|D|green|orange|trumpet|red|5|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Lemonora'|Lemonora azalea, Mollis azalea|bush|lance|3|D|green|orange|trumpet|yellow|5|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Spek's Orange'|Spek's Orange azalea, Mollis azalea|bush|lance|3|D|green|orange|trumpet|orange|5|4|4|5|slow|brown|z5-7 toxic
+Rhododendron 'Hamlet'|Hamlet azalea, Mollis azalea|bush|lance|3|D|green|orange|trumpet|orange|5|5|5|6|slow|brown|z5-7 toxic
+Rhododendron 'Coccinea Speciosa'|Coccinea Speciosa azalea, Ghent azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Narcissiflorum'|Narcissiflorum azalea, double yellow Ghent azalea|bush|lance|3|D|green|bronze|rose|yellow|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Daviesii'|Daviesii azalea, Ghent azalea|bush|lance|3|D|blue|orange|trumpet|cream|5-6|5.5|5|7|slow|brown|z5-7 toxic
+Rhododendron 'Nancy Waterer'|Nancy Waterer azalea, Ghent azalea|bush|lance|3|D|green|orange|trumpet|yellow|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Corneille'|Corneille azalea, double Ghent azalea|bush|lance|3|D|green|orange|rose|pink|5-6|5|5|7|slow|brown|z5-7 toxic
+Rhododendron 'Gloria Mundi'|Gloria Mundi azalea, Ghent azalea|bush|lance|3|D|green|orange|trumpet|orange|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Fanny'|Fanny azalea, Pucella azalea, Ghent azalea|bush|lance|3|D|green|orange|trumpet|magenta|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Norma'|Norma azalea, Rustica azalea|bush|lance|3|D|green|orange|rose|rose|5-6|4.5|4.5|6|slow|brown|z5-7 toxic
+Rhododendron 'Freya'|Freya azalea, Rustica azalea|bush|lance|3|D|green|orange|rose|apricot|5-6|4.5|4.5|6|slow|brown|z5-7 toxic
+Rhododendron 'Irene Koster'|Irene Koster azalea, Occidentale hybrid azalea|bush|lance|3|D|green|orange|trumpet|pink|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Exquisitum'|Exquisitum azalea, Exquisita, Occidentale hybrid azalea|bush|lance|3|D|green|orange|trumpet|pink|5-6|6|6|8|slow|brown|z5-7 toxic
+Rhododendron 'Delicatissimum'|Delicatissimum azalea, Occidentale hybrid azalea|bush|lance|3|D|green|orange|trumpet|cream|5-6|6|6|8|slow|brown|z5-7 toxic
+Euonymus alatus|burning bush, winged euonymus, winged spindle, winged burning bush|bush|oval|2|D|green|crimson||||9|10|16|slow|green|z4-8 native-as hedge screen toxic
+Euonymus alatus 'Compactus'|dwarf burning bush, compact winged euonymus|bush|oval|2|D|green|crimson||||7|7|10|slow|green|z4-8 native-as hedge toxic
+Euonymus alatus 'Rudy Haag'|Rudy Haag burning bush, dwarf burning bush|mound|oval|1.75|D|green|crimson||||4|4.5|5|slow|green|z4-8 hedge toxic
+Euonymus alatus 'Select'|Fire Ball burning bush, hardy burning bush|bush|oval|2|D|green|crimson||||6|6|7|slow|green|z4-8 hedge toxic
+Euonymus alatus 'Chicago Fire'|Chicago Fire burning bush|bush|oval|2|D|green|crimson||||7|7|9|slow|green|z4-8 hedge toxic
+Euonymus alatus 'Odom'|Little Moses burning bush, dwarf burning bush|mound|oval|1.75|D|green|crimson||||3|3|3.5|slow|green|z4-8 hedge toxic
+Euonymus alatus 'Blade Runner'|Blade Runner burning bush|bush|oval|2|D|green|crimson||||4|4|5|slow|green|z5-8 toxic
+Euonymus americanus|strawberry bush, hearts-a-bursting, bursting-heart, brook euonymus|upright|lance|2.5|D|green|red|star|green|5-6|4.5|4|6|slow|green|z6-9 native-na shade toxic
+Euonymus obovatus|running strawberry bush, running euonymus|mat|spoon|2|D|green|orange||||0.7|5|1|medium|green|z4-7 native-na groundcover shade
+Euonymus phellomanus|corktree euonymus, cork-barked spindle|bush|oval|3|D|green|red||||8|8|12|medium|brown|z5-8 native-as
+Euonymus verrucosus|warty spindle, warty-barked spindle|bush|oval|2|D|green|red||||6|5|8|slow|dark|z4-7 native-eu
+Euonymus nanus|dwarf euonymus, dwarf spindle|sprawl|linear|1.25|S|green|red|star|purple|5-6|2|3|3|slow|green|z3-7 native-as native-eu
+Euonymus nanus 'Turkestanicus'|Turkestan burning bush, dwarf narrow-leaved spindle|upright|linear|1.75|D|green|red|star|purple|5-6|4|4|5|slow|green|z3-7 native-as
+Euonymus cornutus|horned spindle, long-horned euonymus|open|lance|3.5|D|green|red||||6|6|9|slow|green|z6-8 native-as
+Euonymus sanguineus|bloodred spindle|bush|oval|3|D|green|red||||8|7|13|medium|red|z5-8 native-as
+Euonymus macropterus|broad-winged spindle, large-winged spindle|bush|oval|4|D|green|red||||9|8|14|slow|brown|z5-7 native-as
+Enkianthus campanulatus 'Red Velvet'|Red Velvet enkianthus, red bell enkianthus|upright|oval|2|D|green|red|bell|pink|5-6|7|5|9|slow|brown|z5-7 native-as shade
+Enkianthus campanulatus 'Bruce Briggs'|Bruce Briggs enkianthus|upright|oval|2|D|green|red|bell|red|5-6|7|5|9|slow|brown|z5-7 native-as shade
+Enkianthus campanulatus 'Hollandia'|Hollandia enkianthus|upright|oval|2|D|green|red|bell|red|5-6|7|5|9|slow|brown|z5-7 native-as shade
+Enkianthus campanulatus 'Wallaby'|Wallaby enkianthus, dwarf enkianthus|upright|oval|2|D|green|red|bell|pink|5-6|3.5|3.5|4|slow|brown|z5-7 native-as shade
+Enkianthus campanulatus 'Venus'|Venus enkianthus|upright|oval|2|D|green|red|bell|pink|5-6|6|4|8|slow|brown|z5-7 native-as shade
+Enkianthus campanulatus 'Ruby Glow'|Ruby Glow enkianthus|upright|oval|2|D|green|red|bell|red|5-6|5|4|6|slow|brown|z5-7 native-as shade
+Enkianthus campanulatus 'Victoria'|Victoria enkianthus, dwarf redvein enkianthus|upright|oval|2|D|green|red|bell|rose|5-6|4|4|5|slow|brown|z5-7 native-as shade
+Enkianthus cernuus f. rubens|red nodding bells, red-flowered enkianthus|upright|oval|1.5|D|green|red|bell|crimson|5-6|7|6|9|slow|brown|z5-7 native-as shade
+Enkianthus perulatus 'J.L. Pennock'|J.L. Pennock white enkianthus|mound|oval|1.5|D|green|red|bell|white|4-5|5|5|6|slow|brown|z5-7 native-as shade
+Enkianthus deflexus|Himalayan enkianthus|upright|oval|2.5|D|green|red|bell|orange|5-6|10|7|16|slow|brown|native-as shade z6-8
+Enkianthus chinensis|Chinese enkianthus|upright|oval|2.5|D|green|red|bell|orange|5-6|10|7|16|slow|brown|native-as shade z7-8
+Enkianthus serrulatus|serrulate enkianthus|upright|oval|2.5|D|green|red|bell|white|4|9|7|14|slow|brown|native-as shade z7-8
+Vaccinium corymbosum|highbush blueberry, northern highbush blueberry, swamp blueberry, blueberry|upright|oval|2|D|green|red|bell|white|4-5|6|5|9|medium|brown|z4-7 native-na edible water hedge
+Vaccinium angustifolium|lowbush blueberry, wild blueberry, late lowbush blueberry|sprawl|oval|0.9|D|green|red|bell|white|4-5|1|2|1.5|slow|brown|native-na edible z2-6 groundcover
+Vaccinium virgatum|rabbiteye blueberry, smallflower blueberry, Vaccinium ashei|upright|oval|2|D|green|red|bell|white|4-5|7|6|12|medium|brown|native-na edible z7-9
+Vaccinium stamineum|deerberry, squaw huckleberry|bush|oval|2|D|green|red|bell|white|5-6|5|5|9|medium|brown|native-na edible z5-9
+Vaccinium pallidum|hillside blueberry, Blue Ridge blueberry, dryland blueberry|mound|oval|1.5|D|green|red|bell|white|4-5|2|3|3|slow|brown|native-na edible z4-8
+Vaccinium myrtillus|bilberry, European blueberry, whortleberry, blaeberry, wimberry, dwarf bilberry|mound|oval|0.9|D|green|red|bell|pink|4-5|1|1.5|1.5|slow|brown|native-na edible z3-7 native-eu
+Vaccinium uliginosum|bog bilberry, bog blueberry, northern bilberry|mound|round|0.8|D|blue|red|bell|pink|5-6|1.5|2|2.5|slow|brown|native-na edible z2-6 native-eu
+Vaccinium parvifolium|red huckleberry|open|oval|0.8|D|light|red|bell|pink|4-5|5|4|9|medium|green|native-na edible z6-8 shade
+Vaccinium ovalifolium|oval-leaf blueberry, Alaska blueberry, early blueberry|bush|oval|1.25|D|blue|red|bell|pink|4-5|4|4|7|medium|red|native-na edible z3-8
+Vaccinium membranaceum|black huckleberry, thinleaf huckleberry, mountain huckleberry, big huckleberry|bush|oval|1.5|D|green|red|bell|pink|5-6|3|3|5|slow|brown|native-na edible z3-7
+Vaccinium elliottii|Mayberry, Elliott's blueberry|open|oval|0.75|D|green|red|bell|pink|3-4|7|5|10|medium|green|native-na edible z6-9
+Vaccinium myrtilloides|velvetleaf blueberry, Canadian blueberry, sourtop blueberry|mound|oval|1.25|D|green|red|bell|white|5-6|1.5|2|2.5|slow|brown|native-na edible z2-6
+Vaccinium scoparium|grouse whortleberry, grouseberry, whortleberry|mat|oval|0.4|D|green|red|bell|pink|6|0.8|1.5|1.25|slow|green|native-na edible z3-7 groundcover
+Vaccinium cespitosum|dwarf bilberry, dwarf blueberry|mound|oval|0.8|D|green|red|bell|pink|5-6|1|1.5|1.5|slow|brown|native-na edible z2-7
+Vaccinium deliciosum|Cascade bilberry, blueleaf huckleberry|mound|oval|1|D|blue|red|bell|pink|5-6|1|2|2|slow|brown|native-na edible z5-7
+Vaccinium erythrocarpum|southern mountain cranberry, bearberry|bush|oval|2|D|green|red|lily|pink|6-7|4|4|6|slow|brown|native-na edible z5-7
+Vaccinium fuscatum|black highbush blueberry, hairy highbush blueberry|upright|oval|2|D|green|red|bell|pink|4-5|7|6|11|medium|brown|native-na edible z5-9 water
+Vaccinium tenellum|small black blueberry, southern dwarf blueberry|mound|oval|0.8|D|green|red|bell|pink|4-5|1|2|2|slow|brown|native-na edible z6-9
+Vaccinium arctostaphylos|Caucasian whortleberry, Caucasian bilberry|open|oval|3|D|green|red|bell|white|5-6|7|6|10|slow|brown|edible z6-8 native-as
+Vaccinium praestans|Kamchatka bilberry, krasnika, redberry|mat|oval|1.5|D|green|red|bell|white|6|0.4|1.5|0.5|slow|brown|edible z3-6 native-as groundcover
+Gaylussacia baccata|black huckleberry|bush|oval|1.75|D|green|red|bell|pink|5|2.5|3|3.5|slow|brown|z3-7 native-na edible
+Gaylussacia frondosa|dangleberry, blue huckleberry, blue tangle|bush|oval|2.25|D|blue|orange|bell|pink|5|4|4|6|slow|brown|native-na edible z5-8
+Gaylussacia dumosa|dwarf huckleberry|mound|oval|1.25|D|green|red|bell|white|5|1.25|2|2|slow|brown|native-na edible z5-9
+Gaylussacia ursina|bear huckleberry, buckberry|bush|oval|2.75|D|green|red|bell|pink|5|3|4|5|slow|brown|native-na edible z6-8
+Lindera benzoin|northern spicebush, spicebush, wild allspice, Benjamin bush, fever bush|bush|oval|4|D|green|yellow|star|yellow|3-4|9|9|13|medium|grey|z4-9 native-na shade water edible
+Lindera benzoin 'Rubra'|Rubra spicebush, red-brown flowered spicebush, northern spicebush, wild allspice|bush|oval|4|D|green|yellow|star|red|3-4|8|7|10|medium|grey|z4-9 native-na shade water edible
+Lindera benzoin 'Xanthocarpa'|Xanthocarpa spicebush, yellow-berried spicebush, northern spicebush, wild allspice|bush|oval|4|D|green|yellow|star|yellow|3-4|8|7|11|medium|grey|z4-9 native-na shade water edible
+Lindera benzoin 'Green Gold'|Green Gold spicebush, male spicebush, northern spicebush, wild allspice|bush|oval|4|D|green|yellow|star|yellow|3-4|9|9|11|medium|grey|z4-9 native-na shade water edible
+Lindera melissifolia|pondberry, southern spicebush|upright|oval|4|D|green|yellow|star|yellow|2-3|3|3|5|slow|brown|z6-9 native-na water shade
+Comptonia peregrina|sweetfern, sweet fern, sweet bush|mound|linear|4|D|dark|brown|catkin|brown|4-5|3|5|4|slow|brown|z2-6 native-na groundcover
+Myrica gale|sweet gale, bog myrtle, sweetgale, meadow fern|bush|spoon|2|D|blue||catkin|orange|4-5|3|3.5|5|slow|dark|z2-7 native-na native-eu water herb
+Myrica pensylvanica|northern bayberry, bayberry, candleberry, small waxberry, Morella pensylvanica|mound|spoon|3|S|dark|||||6|7|10|medium|grey|z3-7 native-na hedge
+Myrica pensylvanica 'Morton'|Silver Sprite bayberry, northern bayberry|mound|spoon|3|S|grey|||||5|6|6|medium|grey|z4-7 native-na hedge
+Myrica pensylvanica 'Bobzam'|Bobbee bayberry, northern bayberry|mound|spoon|3|S|dark|||||5.5|6|7|medium|grey|z4-7 native-na hedge
+Myrica caroliniensis|southern bayberry, evergreen bayberry, swamp candleberry|bush|spoon|3|S|dark|||||7|7|11|medium|grey|z6-9 native-na water
+Dirca palustris|leatherwood, eastern leatherwood, moosewood, ropebark, wicopy|mound|oval|2.75|D|light|yellow|bell|yellow|3-4|4.5|4.5|6|slow|grey|z4-9 native-na shade toxic
+Dirca occidentalis|western leatherwood|bush|oval|2.25|D|light|yellow|bell|yellow|1-3|4.5|4.5|7|slow|grey|z7-9 native-na shade toxic
+Cephalanthus occidentalis|buttonbush, common buttonbush, button willow, honeyballs, riverbush|bush|oval|4.5|D|green||globe|white|6-8|8|8|15|medium|brown|z5-9 native-na water
+Cephalanthus occidentalis 'SMCOSS'|Sugar Shack buttonbush, dwarf buttonbush|bush|oval|4.5|D|dark|red|globe|white|6-8|4|4|5|medium|brown|z5-9 native-na water
+Cephalanthus occidentalis 'Bailoptics'|Fiber Optics buttonbush|bush|oval|4.5|D|green||globe|white|6-8|5.5|5.5|6|medium|brown|z5-9 native-na water
+Cephalanthus occidentalis 'Kolmoon'|Magical Moonlight buttonbush|bush|oval|4.5|D|green||globe|white|6-8|6|6|7|medium|brown|z5-9 native-na water
+Decodon verticillatus|swamp loosestrife, water willow, whorled loosestrife|arch|lance|4|D|green|red|star|magenta|7-9|4|5|6|fast|brown|z3-9 native-na water
+Ditrysinia fruticosa|Gulf Sebastian-bush, Sebastian bush, Sebastiania fruticosa|open|oval|2.5|S|green|red|spike|yellow|5-7|5|4|8|medium|brown|z7-9 native-na shade
+Croton alabamensis|Alabama croton|bush|oval|3|S|silver|orange|spike|white|3-4|7|7|10|medium|brown|z6-9 native-na shade
+Buckleya distichophylla|piratebush, pirate bush|bush|lance|2.5|D|light|yellow|star|green|4-5|6|6|10|slow|grey|z6-7 native-na
+Pyrularia pubera|buffalo nut, oil nut, rabbitwood|open|oval|4|D|green|yellow|spike|green|5|6|6|12|slow|brown|z6-8 native-na shade toxic
+Xanthorhiza simplicissima|yellowroot, shrub yellowroot|upright|pinnate|7|D|green|purple|panicle|purple|4|2|4|3|medium|yellow|z3-9 native-na groundcover shade water
+Baccharis halimifolia|groundsel bush, eastern baccharis, sea myrtle, saltbush, groundsel tree|bush|toothed|2|S|grey||brush|white|9-10|8|7|13|fast|brown|z5-9 native-na water
+Iva frutescens|marsh elder, high-tide bush, Jesuit's bark|bush|lance|3|D|green||spike|green|8-10|5|5|9|fast|brown|z5-9 native-na water
+Lyonia ligustrina|maleberry, he-huckleberry, male blueberry|bush|oval|2.5|D|green|red|bell|white|5-7|6|5|11|slow|brown|z3-8 native-na water
+Lyonia mariana|staggerbush, Piedmont staggerbush|upright|oval|2.25|D|green|red|bell|white|5-6|3.5|3|6|slow|brown|z5-9 native-na toxic
+Eubotrys racemosus|swamp doghobble, fetterbush, sweetbells, Leucothoe racemosa|arch|oval|2.25|D|green|red|spike|white|4-6|5|5|10|slow|brown|z5-9 native-na water shade
+Eubotrys recurvus|redtwig doghobble, mountain sweetbells|arch|oval|3|D|green|red|spike|white|4-6|5|5|9|slow|red|z5-7 native-na shade
+Zenobia pulverulenta|honeycup, dusty zenobia, honeycups|arch|oval|2|S|blue|purple|bell|white|5-6|4|4|6|slow|brown|z5-9 native-na
+Zenobia pulverulenta 'Woodlander's Blue'|Woodlander's Blue honeycup, dusty zenobia|arch|oval|2|S|blue|purple|bell|white|5-6|4|4|6|slow|brown|z5-9 native-na
+Zenobia pulverulenta 'Blue Sky'|Blue Sky honeycup, dusty zenobia|arch|oval|2|S|blue|purple|bell|white|5-6|4|4|5|slow|brown|z5-9 native-na
+Zenobia pulverulenta 'Raspberry Ripple'|Raspberry Ripple honeycup, dusty zenobia|arch|oval|2|S|blue|purple|bell|pink|5-6|3.5|3|4|slow|brown|z5-9 native-na
+Betula pumila|bog birch, low birch, dwarf birch|bush|round|1.25|D|green|orange|catkin|brown|5|5|5|10|medium|brown|z2-6 native-na water
+Betula glandulosa|resin birch, dwarf birch, shrub birch|bush|round|0.9|D|dark|orange|catkin|brown|5-6|3|4|6|slow|brown|z1-5 native-na
+Rhamnus alnifolia|alderleaf buckthorn, American alder buckthorn|bush|toothed|3|D|green|yellow||||2.5|3|3|medium|grey|z3-6 native-na water
+Rhamnus lanceolata|lanceleaf buckthorn|bush|lance|2.5|D|green|yellow||||5|5|7|medium|grey|z5-8 native-na
+Rhamnus pumila|dwarf buckthorn|mat|round|1.25|D|green|yellow||||0.4|2|0.6|slow|grey|z5-7 native-eu groundcover
+Oemleria cerasiformis|osoberry, Indian plum, oso berry|open|lance|3.5|D|light|yellow|star|white|2-4|8|7|14|fast|brown|z6-9 native-na shade edible
+Oplopanax horridus|devil's club, devil's walking stick|upright|maple|12|D|green|yellow|panicle|white|6-7|5|5|9|medium|brown|z4-7 native-na shade medicinal water
+Oplopanax elatus|Asian devil's club|upright|maple|10|D|green|yellow|panicle|white|6-7|3.5|3|4|slow|brown|z4-6 native-as shade medicinal
+Shepherdia canadensis|buffaloberry, russet buffaloberry, soapberry, soopolallie, Canada buffaloberry|mound|oval|1.5|D|dark||star|yellow|4-5|4|5|7|slow|brown|z2-6 native-na edible
+Elaeagnus commutata|silverberry, wolf willow, American silverberry|upright|oval|2.5|D|silver||star|yellow|5-6|6|6|10|medium|brown|z2-6 native-na
+Elaeagnus commutata 'Zempin'|Zempin silverberry|upright|oval|2.5|D|silver||star|yellow|5-6|6|6|9|medium|brown|z2-6
+Elaeagnus multiflora|goumi, cherry elaeagnus, cherry silverberry, gumi, longpipe|bush|oval|2.25|D|green||star|cream|4-5|7|7|10|medium|brown|z5-8 native-as edible
+Elaeagnus multiflora 'Sweet Scarlet'|Sweet Scarlet goumi|bush|oval|2.25|D|green||star|cream|4-5|6|6|7|medium|brown|z5-8 edible
+Tetradymia canescens|spineless horsebrush, gray horsebrush|mound|linear|1|D|silver||head|yellow|6-9|2|2.5|3|slow|white|z4-8 native-na
+Symphoricarpos microphyllus|pink snowberry, littleleaf snowberry|arch|oval|0.75|D|blue||bell|pink|6-8|4|4|6|medium|brown|z7-9 native-na
+Suaeda nigra|bush seepweed, Mojave sea-blite|bush|linear|0.75|S|blue|||||3|3|5|medium|grey|z6-10 native-na
+Amorpha nana|dwarf indigo bush, fragrant false indigo, dwarf wild indigo|mound|feathery|2.5|D|green||spike|purple|5-6|1.75|2|3|slow|brown|z3-7 native-na
+Amorpha herbacea|clusterspike false indigo, dwarf indigobush|upright|feathery|4|D|grey||spike|lavender|5-7|2.5|3|4|medium|brown|z6-9 native-na
+Amorpha ouachitensis|Ouachita indigo bush|upright|feathery|5|D|green||spike|purple|5-6|5|5|7|medium|brown|z6-8 native-na
+Fendlerella utahensis|Utah fendlerbush, yerba desierto|mound|lance|0.5|D|green||flat|white|6-8|2|2|3|slow|brown|z5-8 native-na
+Mimosa aculeaticarpa|catclaw mimosa, wait-a-minute bush, gatuño|bush|twice|2|D|green||globe|pink|5-8|5|5|7|medium|brown|z7-10 native-na
+Condalia ericoides|javelina bush, tecomblate|bush|linear|0.3|D|green||star|yellow|4-6|3|4|5|slow|grey|z8-10 native-na
+Rubus odoratus|purple-flowering raspberry, flowering raspberry, thimbleberry, Virginia raspberry|upright|maple|8|D|green|yellow|star|rose|6-8|5|6|7|fast|peeling|z3-7 native-na shade edible
+Rubus parviflorus|thimbleberry, salmonberry, western thimbleberry|upright|maple|7|D|green|yellow|star|white|5-7|5|6|8|fast|peeling|z3-9 native-na shade edible
+Rubus spectabilis|salmonberry|upright|three|5|D|green|yellow|star|magenta|3-5|7|8|11|fast|yellow|z5-9 native-na shade edible water
+Rubus spectabilis 'Olympic Double'|Olympic Double salmonberry, double salmonberry, Flore Pleno|upright|three|5|D|green|yellow|rose|magenta|4-5|6|7|9|fast|yellow|z5-9 shade
+Rubus deliciosus|Boulder raspberry, Rocky Mountain raspberry, delicious raspberry|arch|maple|2|D|green|yellow|star|white|5-6|5|5|8|fast|peeling|z4-8 native-na
+Rubus trilobus|Mexican flowering raspberry|arch|maple|2.5|D|green|yellow|star|white|5-6|5|5|8|fast|peeling|z7-9 native-na
+Rubus 'Benenden'|Benenden raspberry, Tridel bramble, ornamental bramble|arch|maple|2.5|D|green|yellow|star|white|5|8|8|10|fast|peeling|z5-8
+Rubus cockburnianus|white-stemmed bramble, ghost bramble|arch|pinnate|5|D|green|yellow|star|magenta|6|7|7|9|fast|white|z5-8 native-as
+Rubus cockburnianus 'Goldenvale'|Goldenvale bramble, golden ghost bramble, Wyego|arch|pinnate|5|D|gold|yellow|star|magenta|6|4|5|5|fast|white|z5-8
+Rubus thibetanus|ghost bramble, Tibetan bramble|arch|feathery|6|D|silver|yellow|star|magenta|6-7|6|6|8|fast|white|native-as z6-8
+Rubus thibetanus 'Silver Fern'|Silver Fern bramble, ghost bramble|arch|feathery|6|D|silver|yellow|star|magenta|6-7|5|5|7|fast|white|z6-8
+Rubus biflorus|two-flowered raspberry, white-stemmed raspberry|arch|pinnate|5|D|green|yellow|star|white|5-6|8|7|11|fast|white|native-as z7-9
+Rubus phoenicolasius|wineberry, Japanese wineberry, wine raspberry|arch|three|6|D|green|yellow|star|pink|5-7|6|7|9|fast|red|z5-8 native-as edible
+Rubus crataegifolius|hawthorn-leaved raspberry, Korean raspberry, Asian raspberry|upright|maple|4|D|green|red|star|white|5-6|6|6|8|fast|red|z5-8 native-as edible
+Rubus palmatus|Japanese yellow raspberry, momiji-ichigo|arch|maple|2.5|D|green|yellow|star|white|4|5|5|6|fast|brown|z5-8 native-as edible
+Rubus occidentalis|black raspberry, blackcap, thimbleberry|arch|three|5|D|green|yellow|star|white|5-6|4.5|5|6|fast|white|z3-8 native-na edible
+Rubus leucodermis|whitebark raspberry, western black raspberry, blackcap raspberry|arch|three|5|D|green|yellow|star|white|5-6|5|5|7|fast|white|z4-8 native-na edible
+Rubus allegheniensis|Allegheny blackberry, common blackberry|arch|hand|7|D|green|red|star|white|5-6|5|6|8|fast|red|z3-8 native-na edible
+Rubus ursinus|California blackberry, trailing blackberry, Pacific dewberry|sprawl|three|5|S|green||star|white|3-5|2|6|4|fast|brown|z7-10 native-na edible
+Rubus flagellaris|northern dewberry, common dewberry|trail|hand|4|D|green|red|star|white|5-6|1|5|1.5|fast|brown|z3-8 native-na edible groundcover
+Rubus hispidus|swamp dewberry, bristly dewberry, creeping blackberry|trail|three|3|S|green|purple|star|white|6-8|0.7|4|1|fast|brown|z3-8 native-na groundcover
+Rubus idaeus 'Aureus'|golden raspberry shrub, gold-leaved raspberry|mound|pinnate|5|D|gold||star|white|6|1.5|3|2|fast|brown|z4-8 groundcover
+Rubus rosifolius 'Coronarius'|bridal bramble, double rose-leaved bramble, Mauritius raspberry|upright|pinnate|5|D|green||rose|white|4-9|4|4|5|fast|brown|z7-10
+Daphne mezereum|February daphne, mezereon, spurge laurel, spurge olive|upright|lance|2.5|D|green||star|magenta|2-4|3.5|3|5|slow|brown|toxic z4-7 native-eu medicinal
+Daphne mezereum 'Alba'|white February daphne, white mezereon|upright|lance|2.5|D|green||star|white|2-4|3.5|3|5|slow|brown|toxic z4-7 native-eu
+Daphne mezereum 'Bowles's Variety'|Bowles's white daphne, Bowles's White mezereon|upright|lance|2.5|D|green||star|white|2-4|4.5|3|6|slow|brown|toxic z4-7
+Daphne mezereum 'Rubra'|red mezereon, red February daphne|upright|lance|2.5|D|green||star|crimson|2-4|3.5|3|5|slow|brown|toxic z4-7
+Daphne genkwa|lilac daphne, yuan hua|arch|lance|2|D|green||star|lavender|4|3|3|4|slow|brown|z5-8 toxic native-as medicinal
+Daphne giraldii|Girald daphne, Girald's daphne|upright|lance|2|D|green||star|yellow|5-6|2.5|2.5|3|slow|brown|toxic native-as z4-7
+Daphne alpina|alpine daphne|mound|lance|1.25|D|grey||star|white|5-6|1.25|1.5|1.75|slow|brown|toxic native-eu z5-7
+Daphne altaica|Altai daphne|upright|lance|2|D|green||star|white|5-6|2.5|2.5|4|slow|brown|toxic native-as z4-7
+Daphne caucasica|Caucasian daphne|bush|lance|1.5|S|green||star|white|5-8|4|4|5|slow|brown|toxic native-as z5-7
+Daphne jezoensis|Hokkaido daphne|mound|lance|2|D|green||star|yellow|1-3|1|1.5|1.5|slow|brown|toxic native-as z6-8
+Edgeworthia chrysantha|paperbush, Oriental paperbush, mitsumata, edgeworthia, Edgeworthia papyrifera|open|lance|5|D|green|yellow|ball|yellow|2-3|5|6|7|medium|red|z7-9 native-as shade cutflower
+Edgeworthia chrysantha 'Red Dragon'|Red Dragon paperbush, orange paperbush, edgeworthia, mitsumata|open|lance|5|D|green|yellow|ball|orange|2-3|4|4|5|medium|red|z7-9 native-as shade cutflower
+Edgeworthia chrysantha 'Akebono'|Akebono paperbush, red paperbush, edgeworthia, mitsumata|open|lance|5|D|green|yellow|ball|orange|2-3|4|4|5|medium|red|z7-9 native-as shade cutflower
+Edgeworthia chrysantha 'Snow Cream'|Snow Cream paperbush, edgeworthia, mitsumata|open|lance|7|D|green|yellow|ball|yellow|2-3|6|6|8|medium|red|z7-9 native-as shade cutflower
+Edgeworthia chrysantha 'Grandiflora'|Grandiflora paperbush, edgeworthia, mitsumata|open|lance|7|D|green|yellow|ball|yellow|2-3|6|6|8|medium|red|z7-9 native-as shade cutflower
+Edgeworthia chrysantha 'Winter Gold'|Winter Gold paperbush, edgeworthia, mitsumata|open|lance|5|D|green|yellow|ball|yellow|2-3|5|5.5|7|medium|red|z7-9 native-as shade cutflower
+Edgeworthia gardneri|Himalayan paperbush, Nepalese paperbush, evergreen paperbush|open|lance|4.5|S|green||ball|yellow|2-4|7|7|10|medium|brown|z8-10 native-as
+Paeonia × suffruticosa 'Renkaku'|Renkaku tree peony, Flight of Cranes, white tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|white|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Shima-nishiki'|Shima-nishiki tree peony, striped tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|mixed|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Kamada-fuji'|Kamada-fuji tree peony, Wisteria at Kamada, moutan peony, mudan|open|cut|10|D|green|bronze|rose|lavender|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Kamata-nishiki'|Kamata-nishiki tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|lavender|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Hana-kisoi'|Hana-kisoi tree peony, Floral Rivalry, moutan peony, mudan|open|cut|10|D|green|bronze|rose|pink|4-5|5|4|6|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Shimadaijin'|Shimadaijin tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|purple|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Taiyo'|Taiyo tree peony, The Sun, moutan peony, mudan|open|cut|10|D|green|bronze|rose|red|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Yachiyo-tsubaki'|Yachiyo-tsubaki tree peony, Long Hedge of Camellias, moutan peony, mudan|open|cut|10|D|green|bronze|rose|pink|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Godaishu'|Godaishu tree peony, Five Continents, white tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|white|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Luoyang Hong'|Luoyang Hong tree peony, Luoyang Red, moutan peony, mudan|open|cut|10|D|green|bronze|rose|magenta|4-5|5|5|6|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Yao Huang'|Yao Huang tree peony, Yao's Yellow, yellow tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|cream|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Zhao Fen'|Zhao Fen tree peony, Zhao's Pink, moutan peony, mudan|open|cut|10|D|green|bronze|rose|pink|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Er Qiao'|Er Qiao tree peony, Twin Beauty, two-coloured tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|mixed|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Dou Lü'|Dou Lü tree peony, Pea Green, green tree peony, moutan peony, mudan|open|cut|10|D|green|bronze|rose|green|4-5|3.5|3.5|4|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Wei Zi'|Wei Zi tree peony, Wei's Purple, moutan peony, mudan|open|cut|10|D|green|bronze|rose|magenta|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × suffruticosa 'Kokuryu-nishiki'|Kokuryu-nishiki tree peony, Black Dragon Brocade, moutan peony, mudan|open|cut|10|D|green|bronze|rose|purple|4-5|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Age of Gold'|Age of Gold tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|rose|gold|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Alice Harding'|Alice Harding tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|rose|yellow|5-6|3.5|4|4.5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Chromatella'|Chromatella tree peony, Kinshi, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|rose|yellow|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Souvenir de Maxime Cornu'|Souvenir de Maxime Cornu tree peony, Kinkaku, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|rose|orange|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Black Pirate'|Black Pirate tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|cup|crimson|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Leda'|Leda tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|cup|pink|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Hephestos'|Hephestos tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|rose|crimson|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Boreas'|Boreas tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|rose|crimson|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Zephyrus'|Zephyrus tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|rose|pink|5-6|4|4|5|slow|brown|z4-8 cutflower
+Paeonia × lemoinei 'Golden Bowl'|Golden Bowl tree peony, hybrid tree peony, yellow tree peony|open|cut|11|D|green|bronze|cup|yellow|5-6|4|4|5|slow|brown|z4-8 cutflower
+Lespedeza thunbergii|Thunberg bush clover, bush clover, Miyagi bush clover, hagi|arch|three|2.5|D|green||pea|rose|8-10|5|6|7|fast|brown|z5-8 native-as
+Lespedeza thunbergii 'Gibraltar'|Gibraltar bush clover|arch|three|2.5|D|green||pea|rose|8-10|5|7|6|fast|brown|z5-8 native-as
+Lespedeza thunbergii 'White Fountain'|White Fountain bush clover, white bush clover|arch|three|2.5|D|green||pea|white|8-10|5|6|6|fast|brown|z5-8 native-as
+Lespedeza thunbergii 'Albiflora'|white bush clover|arch|three|2.5|D|green||pea|white|8-10|5|6|6|fast|brown|z5-8 native-as
+Lespedeza thunbergii 'Avalanche'|Avalanche bush clover, white bush clover|arch|three|2.5|D|green||pea|white|8-10|5|5|6|fast|brown|z5-8 native-as
+Lespedeza thunbergii 'Edo Shibori'|Edo Shibori bush clover, bicolour bush clover|arch|three|2.5|D|green||pea|mixed|8-10|4|6|5|fast|brown|z5-8 native-as
+Lespedeza thunbergii 'Spring Grove'|Spring Grove bush clover|arch|three|2.5|D|green||pea|rose|8-10|4|5|5|fast|brown|z5-8 native-as
+Lespedeza thunbergii 'Pink Fountain'|Pink Fountain bush clover|arch|three|2.5|D|green||pea|pink|8-10|5|6|6|fast|brown|z5-8 native-as
+Lespedeza bicolor|shrub bush clover, shrubby bushclover, ezo-yama-hagi, bicolor lespedeza|bush|three|2.5|D|green||pea|rose|7-9|7|6|10|fast|brown|native-as z4-8
+Lespedeza bicolor 'Li'l Buddy'|Li'l Buddy bush clover, dwarf bush clover|mound|three|2.5|D|green||pea|rose|7-9|2.5|3|3|fast|brown|native-as z4-8
+Lespedeza bicolor 'Yakushima'|Yakushima bush clover, dwarf bush clover|mound|three|1|D|green||pea|rose|8-10|1|1.5|1.25|fast|brown|native-as z5-8
+Lespedeza cyrtobotrya|leafy lespedeza, maruba-hagi|bush|three|2.5|D|green||pea|rose|8-10|5|5|7|fast|brown|z5-8 native-as
+Lespedeza japonica|Japanese bush clover, shiro-hagi|arch|three|2.5|D|green||pea|white|8-10|5|6|7|fast|brown|z5-8 native-as
+Lespedeza buergeri|Buerger's bush clover, ki-hagi|bush|three|2.5|D|green||pea|purple|7-9|5|5|8|fast|brown|z5-8 native-as
+Lespedeza maximowiczii|Korean bush clover|bush|three|2.5|D|green||pea|rose|7-8|6|6|9|fast|brown|z5-8 native-as
+Lespedeza capitata|roundhead bush clover, round-headed lespedeza|leafy|three|2.5|D|grey||head|cream|8-10|3.5|1.5|5|||z3-8 native-na
+Campylotropis macrocarpa|clover shrub, Chinese clover shrub|bush|three|2.5|D|green||pea|purple|8-10|4|4|6|medium|brown|z5-8 native-as
+Sunhangia elegans|elegant tick-trefoil, Desmodium elegans, tick trefoil shrub|arch|three|4|D|green||pea|lavender|8-10|5|5|6|fast|brown|z6-9 native-as
+Indigofera heterantha|Himalayan indigo, indigo bush, Indigofera gerardiana|arch|feathery|4|D|grey||pea|rose|6-9|5|5|8|fast|brown|z6-9 native-as
+Indigofera amblyantha|pink-flowered indigo, Chinese indigo, pink indigo|arch|feathery|4|D|grey||pea|pink|6-9|5|5|6.5|fast|brown|native-as z5-9
+Indigofera kirilowii|Kirilow's indigo, Chinese indigo|mound|feathery|5|D|green||pea|pink|5-7|2.5|3.5|3|fast|brown|native-as z5-8
+Indigofera kirilowii 'Alba'|white Kirilow's indigo|mound|feathery|5|D|green||pea|white|5-7|2.5|3.5|3|fast|brown|native-as z5-8
+Indigofera pendula|weeping indigo|arch|feathery|7|D|grey||pea|rose|7-9|6|7|9|fast|brown|native-as z7-9
+Indigofera decora|Chinese indigo, summer wisteria, Indigofera incarnata|mound|feathery|6|D|green||pea|pink|5-8|2|3|3|fast|brown|native-as z5-9 groundcover
+Indigofera decora 'Rosea'|Rosea Chinese indigo, pink summer wisteria|mound|feathery|6|D|green||pea|pink|5-8|2|3|3|fast|brown|native-as z5-9 groundcover
+Indigofera bungeana|dwarf false indigo, Bunge's indigo, Indigofera pseudotinctoria|arch|feathery|2.5|D|grey||pea|pink|6-9|3|5|4|fast|brown|native-as z5-8
+Indigofera 'Rose Carpet'|Rose Carpet dwarf indigo, creeping indigo|mat|feathery|2.5|D|grey||pea|rose|6-9|1|3|1.25|fast|brown|native-as z5-8 groundcover
+Indigofera himalayensis|Himalayan indigo|arch|feathery|4|D|grey||pea|rose|6-9|4|4|5|fast|brown|native-as z6-9
+Indigofera himalayensis 'Silk Road'|Silk Road Himalayan indigo|arch|feathery|4|D|grey||pea|pink|6-9|4|4|5|fast|brown|native-as z6-9
+Indigofera hebepetala|red-winged indigo|arch|feathery|8|D|grey||pea|crimson|8-9|5|6|9|fast|brown|native-as z7-9
+Indigofera howellii|Howell's indigo|arch|feathery|4|D|grey||pea|pink|6-9|5|5|7|fast|brown|native-as z6-9
+Indigofera szechuensis|Potanin's indigo, Sichuan indigo, Indigofera potaninii|arch|feathery|4|D|grey||pea|pink|6-9|4.5|5|6|fast|brown|native-as z6-9
+Caragana frutex|Russian peashrub, Russian pea shrub|upright|three|1.25|D|green|yellow|pea|yellow|5-6|6|6|9|medium|brown|native-as hedge z2-7 native-eu
+Caragana frutex 'Globosa'|globe peashrub, globe caragana|mound|three|1.25|D|green|yellow||||2.5|2.5|3|slow|brown|native-as hedge z2-7
+Caragana pygmaea|pygmy peashrub, pygmy caragana|arch|three|0.75|D|green|yellow|pea|yellow|5-6|2.5|4|3.5|slow|brown|z3-7 native-as hedge
+Caragana microphylla|littleleaf peashrub, small-leaved peashrub|arch|feathery|2|D|grey|yellow|pea|yellow|5-6|5|6|9|medium|brown|z3-7 native-as hedge
+Caragana sinica|Chinese peashrub, Mongolian redshrub|bush|three|1.5|D|green|yellow|pea|yellow|5-6|4|4|5|medium|brown|native-as hedge z5-8 medicinal
+Caragana jubata|shag-spine peashrub, shagspine|upright|feathery|2|D|green|yellow|pea|pink|5-6|3|3|5|slow|brown|native-as hedge z3-6
+Caragana aurantiaca|dwarf peashrub, orange peashrub|arch|three|0.75|D|green|yellow|pea|orange|5-6|3|4|4|medium|brown|z3-7 native-as hedge
+Caragana rosea|red-flowered peashrub, rose peashrub|bush|three|1.25|D|green|yellow|pea|yellow|5-6|4|4|5|medium|brown|native-as hedge z3-7
+Caragana brevispina|long-stalked peashrub, Himalayan peashrub|bush|feathery|3|D|green|yellow|pea|yellow|5-6|6|6|8|medium|brown|native-as hedge z6-8
+Colutea orientalis|oriental bladder senna|bush|feathery|3.5|D|blue||pea|orange|6-9|5|5|6.5|fast|brown|z6-8 native-as toxic
+Sophora davidii|David's mountain laurel, vetch-leaved sophora, David's pagoda bush|arch|feathery|2.5|D|grey||pea|lavender|5-6|6|7|9|medium|brown|z6-9 native-as
+Petteria ramentacea|Dalmatian laburnum|upright|three|2.5|D|green||pea|yellow|5-6|5|4|7|medium|green|z6-8 native-eu toxic
+Chamaecytisus ratisbonensis|Regensburg broom, clustered broom, Cytisus supinus|sprawl|three|1.25|D|green||pea|yellow|5-7|1.5|2.5|2|medium|green|z5-8 native-eu
+Chamaecytisus austriacus|Austrian broom|mound|three|1.25|D|silver||pea|yellow|7-9|2|2.5|3|medium|green|z5-8 native-eu
+Hypericum frondosum|golden St. John's wort, cedarglade St. John's wort|mound|oval|2|D|blue||brush|gold|6-7|3|3.5|4|medium|peeling|z5-8 native-na
+Hypericum frondosum 'Sunburst'|Sunburst St. John's wort|mound|oval|2|D|blue||brush|gold|6-8|2.5|3.5|3|medium|peeling|z5-8 native-na
+Hypericum kalmianum|Kalm's St. John's wort|mound|linear|1.5|D|blue||star|yellow|7-8|2.5|2.5|3|medium|brown|z4-7 native-na
+Hypericum kalmianum 'Ames'|Ames St. John's wort|mound|linear|1.5|D|blue||star|yellow|7-8|2|2.5|2.5|medium|brown|z4-7 native-na
+Hypericum kalmianum 'Cfflpc-1'|Blue Velvet St. John's wort|mound|lance|1.75|S|blue||star|yellow|6-9|2.5|3|3|medium|brown|z5-9 native-na
+Hypericum kalmianum 'Deppe'|Sunny Boulevard St. John's wort|mound|linear|1.5|D|green||star|yellow|6-9|2.5|3|3|medium|brown|z4-8 native-na
+Hypericum kalmianum 'Gemo'|Gemo St. John's wort|mound|linear|1.75|D|green||star|yellow|6-9|3|3|3.5|medium|brown|z4-8 native-na
+Hypericum prolificum|shrubby St. John's wort, broombrush|mound|lance|2|D|green||star|yellow|6-8|3.5|3.5|5|medium|peeling|z4-8 native-na
+Hypericum densiflorum|bushy St. John's wort, dense St. John's wort|upright|linear|1.5|D|green||star|yellow|6-9|4|3.5|6|medium|peeling|z5-8 native-na
+Hypericum densiflorum 'Creel's Gold Star'|Creel's Gold Star St. John's wort|mound|linear|1.5|D|green||star|yellow|6-9|3|3|4|medium|brown|z5-8 native-na
+Hypericum buckleyi|Blue Ridge St. John's wort, granite dome St. John's wort|mat|oval|0.7|D|green|red|star|yellow|6-9|0.8|1.5|1|slow|brown|z5-7 native-na groundcover
+Hypericum lobocarpum|fivelobe St. John's wort|mound|linear|2|D|green||star|yellow|6-9|3.5|3.5|6|medium|brown|z5-8 native-na
+Hypericum fasciculatum|sandweed, peelbark St. John's wort|upright|needle|0.8|E|green||star|yellow|6-9|3|3|6|medium|peeling|z7-10 native-na water
+Hypericum galioides|bedstraw St. John's wort|mound|linear|1|S|green||star|yellow|6-9|3|3.5|4|medium|brown|z6-9 native-na
+Hypericum hypericoides|St. Andrew's cross|mound|linear|0.8|E|green||star|yellow|6-9|2.5|2.5|4|medium|peeling|z6-9 native-na
+Hypericum androsaemum 'Golden Tutsan'|golden tutsan|mound|oval|3|S|gold||star|yellow|6-9|2.5|2.5|3|medium|brown|z6-8
+Hypericum × inodorum|tall tutsan, tall St. John's wort|mound|oval|2.75|S|green||star|yellow|6-9|3.5|3.5|5|medium|brown|z6-8 cutflower
+Hypericum 'Hidcote'|Hidcote St. John's wort, Hypericum patulum 'Hidcote'|mound|oval|2|S|green||star|gold|6-10|3.5|4|4.5|medium|brown|z5-9 hedge
+Abelia 'Keiser'|Ruby Anniversary abelia|arch|oval|1.5|S|dark|bronze|trumpet|white|6-10|4.5|4.5|5|fast|brown|z5-9
+Abelia 'Pinky Bells'|Pinky Bells abelia|mound|oval|1.5|S|dark|bronze|trumpet|pink|5-9|3|4|3.5|medium|brown|z6-9
+Abelia parvifolia|Schumann abelia, small-leaved abelia, Abelia schumannii|arch|oval|1|S|green|bronze|trumpet|pink|6-9|4|4|6|medium|brown|z7-9 native-as
+Abelia parvifolia 'Bumblebee'|Bumblebee abelia, Schumann abelia|arch|oval|1|S|green|bronze|trumpet|lavender|6-9|4|4|5|medium|brown|z7-9
+Fuchsia magellanica|hardy fuchsia, lady's eardrops, chilco, hummingbird fuchsia|arch|oval|1.75|D|green||bell|red|6-10|5|4.5|9|fast|peeling|native-sa hedge z7-10
+Fuchsia magellanica 'Hawkshead'|Hawkshead fuchsia, white hardy fuchsia|arch|oval|1.25|D|green||bell|white|6-10|3.5|3|5|fast|peeling|z7-10
+Fuchsia magellanica 'Alba'|pale pink hardy fuchsia, Fuchsia magellanica var. molinae, maiden's blush fuchsia|arch|oval|1.5|D|light||bell|pink|6-10|5|4.5|9|fast|peeling|z7-10
+Fuchsia magellanica 'Aurea'|golden hardy fuchsia|arch|oval|1.5|D|gold||bell|red|6-10|2.5|3|3.5|fast|peeling|z7-10
+Fuchsia magellanica 'Versicolor'|Versicolor fuchsia, variegated hardy fuchsia|arch|oval|1.5|D|variegated||bell|red|6-10|3|3.5|4|fast|peeling|z7-10
+Fuchsia 'Riccartonii'|Riccarton fuchsia, hedge fuchsia|arch|oval|1.5|D|green||bell|red|6-10|5|4.5|9|fast|peeling|z7-10 hedge
+Fuchsia 'Mrs Popple'|Mrs. Popple fuchsia, hardy fuchsia|arch|oval|2|D|green||bell|crimson|6-10|3.5|3.5|4|fast|peeling|z7-10
+Fuchsia 'Genii'|Genii fuchsia, golden hardy fuchsia|arch|oval|1.5|D|lime||bell|crimson|6-10|2.5|2.5|3|fast|peeling|z7-10
+Fuchsia 'Tom Thumb'|Tom Thumb fuchsia, dwarf hardy fuchsia|mound|oval|1|D|green||bell|crimson|6-10|1|1|1.25|fast|peeling|z7-10 pot
+Fuchsia 'Lady Thumb'|Lady Thumb fuchsia, dwarf hardy fuchsia|mound|oval|1|D|green||bell|rose|6-10|1|1|1.25|fast|peeling|z7-10 pot
+Fuchsia 'Army Nurse'|Army Nurse fuchsia|arch|oval|1.5|D|green||bell|crimson|6-10|4|3.5|5|fast|peeling|z7-10
+Fuchsia 'Alice Hoffman'|Alice Hoffman fuchsia|mound|oval|1.5|D|bronze||bell|rose|6-10|1.75|1.75|2.5|fast|peeling|z7-10 pot
+Fuchsia 'Lady Boothby'|Lady Boothby fuchsia, climbing fuchsia|upright|oval|1.5|D|green||bell|crimson|6-10|6|3|10|fast|peeling|z7-10 wall
+Fuchsia 'Dollar Princess'|Dollar Princess fuchsia, Dollar Prinzessin|mound|oval|1.5|D|green||bell|crimson|6-10|1.75|1.5|2.5|fast|peeling|z7-10 pot
+Fuchsia 'Garden News'|Garden News fuchsia|arch|oval|2|D|green||bell|pink|6-10|2|2|2.5|fast|peeling|z7-10 pot
+Fuchsia 'Margaret'|Margaret fuchsia, hardy fuchsia|arch|oval|1.5|D|green||bell|crimson|6-10|4|3.5|5|fast|peeling|z7-10
+Fuchsia 'Margaret Brown'|Margaret Brown fuchsia|arch|oval|1.5|D|green||bell|rose|6-10|2.5|2.5|3|fast|peeling|z7-10
+Fuchsia 'Delta's Sarah'|Delta's Sarah fuchsia|arch|oval|2|D|green||bell|violet|6-10|3|3|3.5|fast|peeling|z7-10
+Fuchsia regia|climbing hardy fuchsia, Brazilian fuchsia|arch|oval|2.5|D|green||bell|red|6-10|6|5|12|fast|peeling|native-sa wall z8-10
+Stachyurus praecox|early stachyurus, spiketail, stachyurus, kibushi|arch|oval|4.5|D|green|red|spike|yellow|2-4|6|7|10|medium|red|z7-9 native-as shade
+Stachyurus praecox 'Issai'|Issai stachyurus|arch|oval|4.5|D|green|red|spike|yellow|2-4|6|7|9|medium|red|z7-9 native-as shade
+Stachyurus praecox 'Rubriflorus'|pink-flowered stachyurus|arch|oval|4.5|D|green|red|spike|rose|2-4|6|6|8|medium|red|z7-9 native-as shade
+Stachyurus praecox var. matsuzakii|broad-leaved stachyurus|arch|oval|6|D|green|red|spike|yellow|2-4|7|7|10|medium|red|z7-9 native-as shade
+Stachyurus chinensis|Chinese stachyurus|arch|oval|4.5|D|green|red|spike|yellow|2-4|7|7|10|medium|red|z7-9 native-as shade
+Stachyurus chinensis 'Celina'|Celina stachyurus|arch|oval|4.5|D|green|red|spike|yellow|2-4|6|6|9|medium|red|z7-9 native-as shade
+Stachyurus chinensis 'Joy Forever'|Joy Forever stachyurus, variegated stachyurus, Magpie|arch|oval|4.5|D|striped|red|spike|yellow|2-4|6|6|8|medium|red|z7-9 native-as shade
+Clerodendrum bungei|rose glory bower, glory flower, Mexican hydrangea, cashmere bouquet, Kashmir bouquet|upright|heart|8|D|dark||ball|rose|7-9|6|6|8|fast|brown|z7-10 native-as
+Clerodendrum bungei 'Pink Diamond'|Pink Diamond glory bower, variegated glory bower, rose glory bower, Mexican hydrangea|upright|heart|8|D|variegated||ball|pink|7-9|5|4|6|fast|brown|z7-10 native-as
+Elsholtzia stauntonii|mint shrub, Chinese mint shrub, Staunton elsholtzia|bush|lance|4|D|green|red|spike|magenta|9-10|4|4|5|fast|brown|z4-8 native-as herb
+Elsholtzia fruticosa|shrubby elsholtzia, cream elsholtzia|bush|lance|4|D|green||spike|cream|8-10|6|5|8|fast|brown|z7-9 native-as
+Rostrinucula dependens|weeping buddleja mint, Chinese pendulous mint shrub|arch|lance|3|D|grey||spike|pink|8-10|3.5|4|5|medium|brown|z6-9 native-as
+Colquhounia coccinea|scarlet colquhounia, Himalayan mint shrub|bush|heart|4|S|grey||trumpet|orange|8-11|6|6|9|fast|brown|z8-10 native-as wall
+Leptodermis oblonga|Chinese leptodermis|mound|oval|0.75|D|green|yellow|trumpet|lavender|5-9|1.5|1.75|3|slow|brown|z5-8 native-as
+Jasminum nudiflorum|winter jasmine, winter-flowering jasmine|arch|three|1|D|green||star|yellow|1-3|4|6|10|fast|green|z6-10 native-as wall groundcover
+Jasminum nudiflorum 'Aureum'|golden winter jasmine|arch|three|1|D|gold||star|yellow|1-3|3.5|5|6|medium|green|z6-9 wall
+Chrysojasminum humile|Italian jasmine, yellow bush jasmine, Jasminum humile|bush|pinnate|2.5|S|green||trumpet|yellow|5-8|6|6|9|medium|green|z7-10 native-as
+Chrysojasminum humile 'Revolutum'|Revolutum yellow jasmine, Himalayan jasmine, Jasminum humile 'Revolutum'|bush|pinnate|3.5|S|green||trumpet|yellow|5-8|6|6|8|medium|green|z7-10
+Orixa japonica|Japanese orixa, East Asian orixa, kokusagi|bush|oval|3.5|D|green|yellow||||7|8|10|medium|brown|z6-8 native-as hedge
+Orixa japonica 'Variegata'|variegated orixa|bush|oval|3|D|variegated|yellow||||5|5|7|slow|brown|z6-8
+Flueggea suffruticosa|shrubby securinega, Chinese securinega, Securinega suffruticosa|arch|oval|1.75|D|light|yellow||||4.5|5|6|medium|brown|z4-8 native-as
+Leptopus chinensis|Colchis bush, Andrachne colchica, leptopus|mound|oval|0.75|D|green||star|green|6-9|2|2.5|3|medium|brown|z5-8 native-as
+Prinsepia sinensis|cherry prinsepia, Manchurian prinsepia|arch|lance|2.75|D|light|yellow|star|yellow|3-4|7|7|10|medium|peeling|z3-7 native-as hedge
+Prinsepia uniflora|Chinese prinsepia, hedge prinsepia|arch|linear|2|D|dark|yellow|star|white|4-5|5|5|6|medium|grey|z3-7 native-as hedge
+Prinsepia utilis|Himalayan cherry prinsepia, Himalayan prinsepia, bhekal|arch|lance|2.5|S|dark||star|white|2-4|7|7|11|medium|green|z7-9 native-as hedge
+Sibiraea laevigata|Siberian spirea, sibiraea|bush|lance|3|D|blue||panicle|white|5-6|3.5|5|5|slow|brown|z3-7 native-as native-eu
+Myricaria germanica|German tamarisk, false tamarisk|upright|scale|0.15|D|blue||spike|pink|5-8|5|4|7|fast|brown|z5-8 native-eu native-as water
+Eleutherococcus sieboldianus|fiveleaf aralia, five-fingered aralia, Acanthopanax sieboldianus|arch|hand|3|D|green|yellow|globe|green|6-7|7|7|10|medium|brown|z4-8 native-as hedge shade screen
+Eleutherococcus sieboldianus 'Variegatus'|variegated fiveleaf aralia|arch|hand|3|D|variegated||globe|green|6-7|5|5|7|slow|brown|z4-8 native-as shade
+Eleutherococcus senticosus|Siberian ginseng, eleuthero, devil's shrub, Acanthopanax senticosus|upright|hand|7|D|green|yellow|globe|lavender|7|6|5|9|medium|brown|native-as z3-7 medicinal
+Eleutherococcus sessiliflorus|sessileflower aralia, sessile-flowered eleuthero|bush|three|6|D|green|yellow|globe|purple|7-8|8|8|13|medium|brown|native-as z3-7 medicinal
+Eleutherococcus simonii|Simon's aralia|arch|hand|5|D|green|yellow|globe|green|6-7|6|6|9|medium|brown|native-as z5-8
+Eleutherococcus henryi|Henry's aralia|arch|hand|5|D|dark|yellow|globe|green|8-9|7|8|10|medium|brown|native-as z5-8
+Eleutherococcus divaricatus|spreading aralia|arch|hand|5|D|green|yellow|globe|purple|8-9|7|7|9|medium|brown|native-as z5-8
+Eleutherococcus nodiflorus|slenderstyle acanthopanax, wu jia pi, Eleutherococcus gracilistylus|arch|hand|3|D|green|yellow|globe|green|6-7|6|7|9|medium|brown|native-as medicinal z6-8
+Eubotryoides grayana|Japanese deciduous leucothoe, Leucothoe grayana, hana-hiri-no-ki|upright|oval|2.5|D|green|orange|spike|green|6-7|3|3|4|slow|red|z5-7 native-as
+Helwingia japonica|Japanese helwingia, flowering rafts, hana-ikada|bush|oval|3|D|green|yellow|star|green|5-6|4|4|5|medium|green|z6-8 native-as shade
+Coriaria myrtifolia|redoul, myrtle-leaved coriaria, tanner's sumac|arch|oval|1.75|D|green||spike|green|4-5|5|5|9|fast|brown|z7-9 native-eu toxic
+Coriaria japonica|Japanese coriaria, tannerbush, dokuutsugi|arch|oval|3|D|green|red|spike|green|5|4|4|7|fast|brown|z7-9 native-as toxic
+Coriaria terminalis|Himalayan coriaria|sprawl|oval|2|D|green|red|spike|green|5-6|2.5|4|4|fast|green|z7-9 native-as toxic
+Coriaria terminalis 'Xanthocarpa'|yellow-fruited coriaria|sprawl|oval|2|D|green|red|spike|green|5-6|2.5|4|4|fast|green|z7-9 native-as toxic
+Broussonetia monoica|kozo, dwarf paper mulberry, hime-kozo|bush|heart|4|D|green|yellow|globe|purple|4-5|8|8|14|fast|brown|z6-9 native-as
+Hydrangea platyarguta|platycrater, Platycrater arguta, baika-amacha|sprawl|lance|5|D|green||flat|white|6-7|2.5|4|4|medium|brown|z7-9 native-as shade
+Corynabutilon vitifolium|tree mallow, vine-leaved abutilon, Abutilon vitifolium, Chilean tree mallow|upright|maple|5|S|grey||cup|lavender|5-7|11|7|15|fast|grey|z8-9 native-sa wall
+Corynabutilon vitifolium 'Album'|white tree mallow, white vine-leaved abutilon, Abutilon vitifolium 'Album'|upright|maple|5|S|grey||cup|white|5-7|11|7|15|fast|grey|z8-9 native-sa wall
+Corynabutilon vitifolium 'Tennant's White'|Tennant's White abutilon, Abutilon vitifolium 'Tennant's White'|upright|maple|5|S|grey||cup|white|5-7|11|7|15|fast|grey|z8-9 wall
+Corynabutilon vitifolium 'Veronica Tennant'|Veronica Tennant abutilon, Abutilon vitifolium 'Veronica Tennant'|upright|maple|5|S|grey||cup|lavender|5-7|11|7|15|fast|grey|z8-9 wall
+Corynabutilon × suntense|Suntense abutilon, hybrid tree mallow, Abutilon × suntense|upright|maple|4.5|S|grey||cup|purple|5-7|10|7|13|fast|grey|z8-9 wall
+Corynabutilon × suntense 'Jermyns'|Jermyns abutilon, Abutilon × suntense 'Jermyns'|upright|maple|4.5|S|grey||cup|violet|5-7|10|7|13|fast|grey|z8-9 wall
+Ribes nigrum|blackcurrant, black currant, cassis, European black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4.5|4.5|6|fast|brown|z4-7 edible native-eu medicinal
+Ribes nigrum 'Ben Lomond'|Ben Lomond blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4.5|4.5|5|fast|brown|z4-7 edible
+Ribes nigrum 'Ben Sarek'|Ben Sarek blackcurrant, compact blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|3.5|3.5|4|fast|brown|z4-7 edible
+Ribes nigrum 'Ben Connan'|Ben Connan blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|3.75|4|4|fast|brown|z4-7 edible
+Ribes nigrum 'Ben Hope'|Ben Hope blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|5|4.5|6|fast|brown|z4-7 edible
+Ribes nigrum 'Ben Alder'|Ben Alder blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4.5|4.5|5|fast|brown|z4-7 edible
+Ribes nigrum 'Ben Nevis'|Ben Nevis blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4.5|4.5|5|fast|brown|z4-7 edible
+Ribes nigrum 'Ben Tirran'|Ben Tirran blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|5|4.5|6|fast|brown|z4-7 edible
+Ribes nigrum 'Big Ben'|Big Ben blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4.5|4.5|5|fast|brown|z4-7 edible
+Ribes nigrum 'Titania'|Titania blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|5.5|5|6|fast|brown|z4-7 edible
+Ribes nigrum 'Consort'|Consort blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|5|5|6|fast|brown|z4-7 edible
+Ribes nigrum 'Crusader'|Crusader blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|5|5|6|fast|brown|z4-7 edible
+Ribes nigrum 'Minaj Smyriou'|Minaj Smyriou blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4.5|4|5|fast|brown|z4-7 edible
+Ribes nigrum 'Wellington XXX'|Wellington XXX blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|5|5.5|6|fast|brown|z4-7 edible
+Ribes nigrum 'Baldwin'|Baldwin blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4.5|4.5|5|fast|brown|z4-7 edible
+Ribes nigrum 'Boskoop Giant'|Boskoop Giant blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|6|5.5|7|fast|brown|z4-7 edible
+Ribes nigrum 'Ebony'|Ebony blackcurrant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|3.5|3.5|4|fast|brown|z4-7 edible
+Ribes nigrum 'Öjebyn'|Öjebyn blackcurrant, Ojebyn black currant, black currant|upright|maple|3.5|D|green|yellow|bell|green|4-5|4|4.5|5|fast|brown|z4-7 edible
+Ribes rubrum|redcurrant, red currant, garden currant, northern redcurrant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|6|medium|brown|z3-7 edible native-eu
+Ribes rubrum 'Red Lake'|Red Lake redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|5|medium|brown|z3-7 edible
+Ribes rubrum 'Jonkheer van Tets'|Jonkheer van Tets redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|5|4.5|6|medium|brown|z3-7 edible
+Ribes rubrum 'Laxton's No. 1'|Laxton's No. 1 redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|5|medium|brown|z3-7 edible
+Ribes rubrum 'Rovada'|Rovada redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|5.5|medium|brown|z3-7 edible
+Ribes rubrum 'Stanza'|Stanza redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4|4|5|medium|brown|z3-7 edible
+Ribes rubrum 'Junifer'|Junifer redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|5|medium|brown|z3-7 edible
+Ribes rubrum 'Rolan'|Rolan redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|5|5|6|medium|brown|z3-7 edible
+Ribes rubrum 'Cherry Red'|Cherry Red redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|5|medium|brown|z3-7 edible
+Ribes rubrum 'Perfection'|Perfection redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4|4|5|medium|brown|z3-7 edible
+Ribes rubrum 'Wilder'|Wilder redcurrant, red currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|5|5|6|medium|brown|z3-7 edible
+Ribes rubrum 'White Grape'|White Grape whitecurrant, white currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4|4|5|medium|brown|z3-7 edible
+Ribes rubrum 'White Versailles'|White Versailles whitecurrant, white currant, Versailles Blanche|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|5|medium|brown|z3-7 edible
+Ribes rubrum 'White Imperial'|White Imperial whitecurrant, white currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4|4.5|5|medium|brown|z3-7 edible
+Ribes rubrum 'Blanka'|Blanka whitecurrant, white currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|5|5.5|medium|brown|z3-7 edible
+Ribes rubrum 'Primus'|Primus whitecurrant, white currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4|5|medium|brown|z3-7 edible
+Ribes rubrum 'Pink Champagne'|Pink Champagne currant, pink currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|5|4.5|5.5|medium|brown|z3-7 edible
+Ribes rubrum 'Gloire de Sablons'|Gloire de Sablons currant, pink currant|bush|maple|2.75|D|green|yellow|spike|green|4-5|4.5|4.5|5|medium|brown|z3-7 edible
+Ribes uva-crispa|gooseberry, European gooseberry, English gooseberry, groseille à maquereau, Ribes grossularia|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|5|medium|brown|z3-8 edible native-eu
+Ribes uva-crispa 'Invicta'|Invicta gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|4|4|5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Careless'|Careless gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4|medium|brown|z3-8 edible
+Ribes uva-crispa 'Leveller'|Leveller gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4|medium|brown|z3-8 edible
+Ribes uva-crispa 'Hinnonmäki Röd'|Hinnonmäki Röd gooseberry, Hinnomaki Red gooseberry, Hinnonmaki Red, Lepaan Punainen, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4.5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Hinnonmäki Gul'|Hinnonmäki Gul gooseberry, Hinnomaki Yellow gooseberry, Hinnonmaki Yellow, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4|medium|brown|z3-8 edible
+Ribes uva-crispa 'Whinham's Industry'|Whinham's Industry gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|4|4|5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Pax'|Pax gooseberry, nearly thornless gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4.5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Greenfinch'|Greenfinch gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4|medium|brown|z3-8 edible
+Ribes uva-crispa 'Xenia'|Xenia gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|4|3.5|4.5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Captivator'|Captivator gooseberry, nearly thornless gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|4.5|4.5|5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Pixwell'|Pixwell gooseberry, American hybrid gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|4|4|5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Poorman'|Poorman gooseberry, American hybrid gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|4.5|4.5|5|medium|brown|z3-8 edible
+Ribes uva-crispa 'Achilles'|Achilles gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4|medium|brown|z3-8 edible
+Ribes uva-crispa 'Whitesmith'|Whitesmith gooseberry, European gooseberry|bush|maple|1.75|D|green|yellow|bell|green|3-4|3.5|3.5|4|medium|brown|z3-8 edible
+Ribes × nidigrolaria|jostaberry, josta|bush|maple|2.5|D|green|yellow|bell|pink|4-5|5.5|6|7|fast|brown|z3-8 edible
+Ribes × nidigrolaria 'Josta'|Josta jostaberry, jostaberry|bush|maple|2.5|D|green|yellow|bell|pink|4-5|5.5|6|7|fast|brown|z3-8 edible
+Ribes divaricatum|spreading gooseberry, coastal black gooseberry, wild gooseberry|arch|maple|1.75|D|green|red|bell|purple|4-5|5|5|8|fast|brown|z5-8 native-na edible
+Ribes lobbii|gummy gooseberry, pioneer gooseberry|arch|maple|1.25|D|green|yellow|bell|crimson|4-5|4|4|6|medium|brown|z6-8 native-na
+Ribes menziesii|canyon gooseberry, coast prickly-fruited gooseberry|arch|maple|1.25|D|green||bell|crimson|2-4|5|4.5|7|medium|brown|z7-9 native-na shade
+Ribes nevadense|Sierra currant, mountain pink currant|open|maple|2.25|D|green|yellow|panicle|pink|4-6|4.5|4|6|medium|brown|z6-8 native-na
+Ribes montigenum|mountain gooseberry, gooseberry currant, alpine prickly currant|sprawl|maple|0.9|D|green|red|star|orange|6-7|2|3|3|slow|brown|z3-7 native-na edible
+Ribes rotundifolium|Appalachian gooseberry, roundleaf gooseberry|arch|maple|1.25|D|green|red|bell|green|4-5|3|4|5|medium|brown|z4-7 native-na edible
+Ribes hudsonianum|northern black currant, Hudson Bay currant|bush|maple|3|D|green|yellow|spike|white|5-6|3.5|3.5|6|medium|brown|z2-6 native-na water
+Ribes orientale|oriental currant|bush|maple|1.25|D|green||spike|green|4-5|4|4|6|medium|brown|z5-7 native-as native-eu
+Ribes magellanicum|Magellan currant, zarzaparrilla|bush|maple|2|D|green||spike|yellow|10-11|5|4.5|7|medium|brown|z7-8 native-sa edible
+Ribes maximoviczianum|Maximowicz's currant|bush|maple|1.75|D|green|yellow||||4|4|5|medium|brown|z4-7 native-as
+Hydrangea macrophylla 'Bela'|Bela hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Sibilla'|Sibilla hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Rosita'|Rosita hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|3.5|3.5|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Ave Maria'|Ave Maria hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|white|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Benelux'|Benelux hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Rheinland'|Rheinland hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|red|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Schöne Bautznerin'|Schöne Bautznerin hydrangea, Red Baron hydrangea, Schone Bautznerin, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|red|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Messalina'|Messalina hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|purple|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Mirai'|Mirai hydrangea, bicolour hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|red|6-8|3|3|3.5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Tivoli'|Tivoli hydrangea, bicolour hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|rose|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Early Blue'|Early Blue hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|3|3|3.5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Schloss Wackerbarth'|Schloss Wackerbarth hydrangea, tricolour hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|mixed|6-8|3.5|3.5|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Elbtal'|Elbtal hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|3.5|3.5|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Green Shadows'|Green Shadows hydrangea, green and red hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|mixed|6-8|3|3|3.5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Doppio Bianco'|Doppio Bianco hydrangea, double white hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||flat|white|6-8|3|3|3.5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Romance'|Romance hydrangea, You and Me Romance hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||flat|pink|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Together'|Together hydrangea, You and Me Together hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Expression'|Expression hydrangea, You and Me Expression hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Eternity'|Eternity hydrangea, You and Me Eternity hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Forever'|Forever hydrangea, You and Me Forever hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Tokyo Delight'|Tokyo Delight hydrangea, lacecap hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||flat|white|6-8|5|5|7|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Amethyst'|Amethyst hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|lavender|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Sadie Ray'|Sadie Ray hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|5-9|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Papillon'|Papillon hydrangea, double hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Star Gazer'|Star Gazer hydrangea, Kompeito, Double Delights Star Gazer, picotee lacecap hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||flat|violet|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Royal Red'|Royal Red hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|red|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Brestenberg'|Brestenberg hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Marie Claire'|Marie Claire hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|pink|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Princess Beatrix'|Princess Beatrix hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|rose|6-8|4|4|5|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Hatsu-shimo'|Hatsu-shimo hydrangea, variegated hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|variegated||flat|blue|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Ripple'|Ripple hydrangea, picotee hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|mixed|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Hopaline'|Hopaline hydrangea, Hovaria Hopaline, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||flat|pink|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Homigo'|Homigo hydrangea, Hovaria Homigo, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|blue|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Hobergine'|Hobergine hydrangea, Hovaria Hobergine, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|purple|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Green Lips'|Green Lips hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||flat|mixed|6-8|3.5|3.5|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea macrophylla 'Wedding Ring'|Wedding Ring hydrangea, picotee hydrangea, bigleaf hydrangea, mophead hydrangea|mound|toothed|6|D|green||ball|mixed|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea serrata 'Amagi Amacha'|Amagi Amacha mountain hydrangea, tea of heaven, lacecap hydrangea|mound|toothed|4|D|green|red|flat|white|6-8|3|3.5|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea serrata 'Beni-yama'|Beni-yama mountain hydrangea, lacecap hydrangea|mound|toothed|4|D|green|red|flat|red|6-8|3|3|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea serrata 'Kurenai'|Kurenai mountain hydrangea, lacecap hydrangea|mound|toothed|4|D|green|red|flat|red|6-8|3|3|3.5|medium|brown|z6-9 native-as toxic pot
+Hydrangea serrata 'Hallasan'|Hallasan mountain hydrangea, lacecap hydrangea|mound|toothed|4|D|green|red|flat|lavender|6-8|1.5|2.5|2|medium|brown|z6-9 native-as toxic pot
+Hydrangea serrata 'Aigaku'|Aigaku mountain hydrangea, lacecap hydrangea|mound|toothed|4|D|green|red|flat|blue|6-8|3.5|3.5|4|medium|brown|z6-9 native-as toxic pot
+Hydrangea serrata 'Spreading Beauty'|Spreading Beauty mountain hydrangea, lacecap hydrangea|mound|toothed|4|D|green|red|flat|blue|6-8|2.5|4|3|medium|brown|z6-9 native-as toxic pot
+Hydrangea paniculata 'Little Fresco'|Little Fresco hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|4|4|4.5|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Renxolor'|Pastelgreen hydrangea, Pastel Green hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|green|7-9|5|4.5|6|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Everest'|Everest hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|6|5|8|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Compact Grandiflora'|Compact Grandiflora hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|5|5|7|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Early Harry'|Early Harry hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|6-8|6|5|7|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Butterfly'|Butterfly hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|6|5.5|8|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Bridal Veil'|Bridal Veil hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|7|6|9|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Polestar'|Polestar hydrangea, dwarf panicle hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|6-9|2.5|2.5|3|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Little Spooky'|Little Spooky hydrangea, dwarf panicle hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|3|3|4|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Bailpanone'|Little Hottie hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|4.5|4|5|fast|brown|z3-8 native-as cutflower pot
+Hydrangea paniculata 'Moonrock'|Moonrock hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|green|7-9|6|5|7|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Prim White'|Prim White hydrangea, Prim'White, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|6|5|7|fast|brown|z3-8 native-as cutflower
+Syringa vulgaris 'De Miribel'|De Miribel lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|violet|4-5|11|8|14|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Night'|Night lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|violet|4-5|10|8|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Mood Indigo'|Mood Indigo lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|violet|4-5|10|8|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Jacques Callot'|Jacques Callot lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|lavender|4-5|10|8|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Léon Simon'|Léon Simon lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|lavender|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'William Robinson'|William Robinson lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|lavender|4-5|10|8|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Mme Abel Chatenay'|Mme Abel Chatenay lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|white|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Mme F. Morel'|Mme F. Morel lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|pink|4-5|11|9|14|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Lamartine'|Lamartine lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|pink|4-5|11|9|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Vauban'|Vauban lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|pink|4-5|10|8|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Romance'|Romance lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|pink|4-5|8|7|10|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Maud Notcutt'|Maud Notcutt lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|white|4-5|11|9|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Professor Sargent'|Professor Sargent lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|purple|4-5|10|8|13|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Réaumur'|Réaumur lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|magenta|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Etna'|Etna lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|purple|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Violetta'|Violetta lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|violet|4-5|8|7|11|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'True Blue'|True Blue lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|blue|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Mary Short'|Mary Short lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|pink|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Woodland Blue'|Woodland Blue lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|blue|4-5|8|7|10|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Heavenly Blue'|Heavenly Blue lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|blue|4-5|8|7|10|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Saint Margaret'|Saint Margaret lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|white|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Siebold'|Siebold lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|white|4-5|8|7|11|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Slater's Elegance'|Slater's Elegance lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|white|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Silver King'|Silver King lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|lavender|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Sovetskaya Arktika'|Sovetskaya Arktika lilac, Soviet Arctic, common lilac, French lilac|upright|heart|4|D|green||panicle|white|4-5|9|7|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'P.P. Konchalovskii'|P.P. Konchalovskii lilac, Konchalovsky lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|blue|4-5|10|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Indiya'|Indiya lilac, India lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|violet|4-5|10|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Leonid Leonov'|Leonid Leonov lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|violet|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Mechta'|Mechta lilac, Dream lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|lavender|4-5|9|7|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Galina Ulanova'|Galina Ulanova lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|white|4-5|9|7|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Aloise'|Aloise lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|lavender|4-5|8|7|10|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Dwight D. Eisenhower'|Dwight D. Eisenhower lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|blue|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Lilac Sunday'|Lilac Sunday lilac, Syringa Lilac Sunday, common lilac, French lilac|upright|heart|4|D|green||panicle|lavender|4-5|9|9|11|medium|brown|z3-7 native-eu cutflower
+Syringa vulgaris 'Lois Amee Utley'|Lois Amee Utley lilac, common lilac, French lilac|upright|heart|4|D|green||panicle|pink|4-5|9|8|12|medium|brown|z3-7 native-eu cutflower
+Spiraea stevenii|Beauverd spirea, Steven's spirea|mound|oval|1.25|D|green|orange|flat|white|6-8|2|2.5|3|slow|brown|z1-5 native-na native-as
+Spiraea wilsonii|Wilson's spirea|arch|oval|1.75|D|green||flat|white|6|6|6|8|fast|brown|z6-8 native-as
+Spiraea miyabei|Miyabe's spirea|bush|toothed|2|D|green||flat|white|6|3|3|4|medium|brown|z5-8 native-as
+Spiraea longigemmis|long-bud spirea|arch|lance|2|D|green||flat|white|6|4|5|5|medium|brown|z5-8 native-as
+Spiraea crenata|scalloped spirea|bush|spoon|1|D|grey||flat|white|5|3|3|4|medium|brown|z5-7 native-eu
+Spiraea dasyantha|downy-flowered spirea|arch|toothed|1.25|D|grey||flat|white|5|4|4.5|6|medium|brown|z5-8 native-as
+Cotoneaster ambiguus|doubtful cotoneaster, ambiguous cotoneaster|bush|oval|1.75|D|green|orange|cup|pink|5-6|6|6|8|medium|dark|z5-7 native-as
+Cotoneaster obscurus|bloodberry cotoneaster|bush|oval|1.5|D|green|yellow|cup|pink|5-6|5|5|9|medium|dark|z5-7 native-as
+Cotoneaster ignavus|black-fruited cotoneaster, Tien Shan cotoneaster|arch|oval|1.75|D|green|yellow|cup|pink|5-6|6|6|8|medium|dark|z4-7 native-as
+Cotoneaster laxiflorus|loose-flowered cotoneaster, black-berried cotoneaster, Cotoneaster melanocarpus|arch|oval|1.5|D|green|yellow|cup|pink|5-6|5|5|7|medium|dark|z3-7 native-as native-eu
+Cotoneaster soongoricus|Sungari redbead cotoneaster, Songar cotoneaster|arch|oval|1.25|D|grey|yellow|star|white|5-6|6|7|8|medium|dark|z4-7 native-as
+Berberis yunnanensis|Yunnan barberry|bush|spoon|1.25|D|green|red|bell|yellow|5|4|5|6|medium|yellow|z6-8 native-as
+Berberis henryana|Henry's barberry|bush|spoon|1.75|D|green|red|bell|yellow|5|6|6|8|medium|brown|z6-8 native-as
+Berberis virescens|greenish barberry|arch|spoon|1|D|green|red|bell|yellow|5-6|6|6|9|medium|red|z6-8 native-as
+Berberis nummularia|Turkestan barberry, coin-leaved barberry|arch|spoon|1.25|D|blue||bell|yellow|5|5|5|7|medium|red|z5-8 native-as
+Berberis heteropoda|black Turkestan barberry, Turkestan barberry|bush|spoon|1.5|D|blue|yellow|bell|orange|5|5|5|7|medium|brown|z5-8 native-as edible
+Viburnum melanocarpum|black-fruited linden viburnum|bush|toothed|3.5|D|green|yellow|flat|white|5|7|7|10|medium|brown|z6-8 native-as
+Viburnum urceolatum|urn-flowered viburnum|sprawl|lance|4|D|green|red|flat|pink|6-7|2|4|3|slow|brown|z6-8 native-as
+Viburnum corylifolium|hazel-leaved viburnum|bush|round|2.75|D|green|red|flat|white|5|7|7|9|medium|brown|z6-8 native-as
+Lonicera albiflora|white honeysuckle, western white honeysuckle, white bush honeysuckle|bush|round|1.25|D|blue||lip|white|4-5|5|6|8|medium|brown|z6-9 native-na
+Lonicera gracilipes|Japanese spangle honeysuckle, uguisu-kagura|bush|oval|1.75|D|green||bell|pink|3-4|5|5|7|medium|brown|z6-8 native-as
+Lonicera microphylla|small-leaved honeysuckle|bush|oval|0.75|D|blue||bell|yellow|5-6|3|3|5|slow|brown|z3-7 native-as
+Lonicera × muendeniensis|Münden honeysuckle, Lonicera × notha|bush|oval|2|D|green||lip|pink|5|8|8|10|fast|peeling|z4-7 hedge
+Philadelphus × nivalis|snowy mock orange|bush|oval|2.75|D|green||rose|white|6|7|6|9|fast|brown|z5-8
+Philadelphus × polyanthus 'Boule de Neige'|Boule de Neige mock orange|bush|oval|2|D|green||rose|white|6|5|5|6|fast|brown|z5-8
+Weigela decora|Nikko weigela, nishiki-utsugi|arch|oval|3.5|D|green||trumpet|pink|5-6|9|8|14|fast|brown|z6-8 native-as
+Forsythia japonica|Japanese forsythia, yama-rengyo|arch|oval|3.5|D|green||star|yellow|3-4|5|6|7|fast|yellow|z5-8 native-as
+Deutzia corymbosa|Himalayan deutzia, corymb deutzia|bush|lance|3|D|green||flat|white|6-7|7|6|9|medium|peeling|z7-8 native-as
+Deutzia staminea|broad-leaved Himalayan deutzia|bush|lance|2|D|grey||star|white|5-6|4|4|6|medium|brown|z7-8 native-as
+Deutzia glomeruliflora|clustered deutzia|arch|lance|1.75|D|grey||star|white|5|5|5|7|medium|brown|z6-8 native-as
+Deutzia uniflora|single-flowered deutzia, Korean deutzia|bush|toothed|2|D|green||star|white|4-5|4|4|5|medium|brown|z6-8 native-as
+Buddleja salviifolia|sagewood, South African sage wood, winter buddleja|bush|lance|4|E|grey||panicle|lavender|8-10|10|9|15|fast|brown|z8-10 native-af hedge
+Buddleja asiatica|Asian butterfly bush, dog tail, white butterfly bush|arch|lance|6|E|green||spike|white|1-4|8|8|15|fast|white|z8-11 native-as
+Buddleja auriculata|weeping sage, eared butterfly bush|arch|lance|3.5|E|dark||panicle|cream|9-1|9|9|13|fast|brown|z8-10 native-af
+Buddleja madagascariensis|smokebush buddleja, Madagascar butterfly bush, orange buddleja|arch|lance|4|E|green||panicle|orange|12-4|9|10|16|fast|white|z9-11 native-af
+Buddleja loricata|mountain sagewood, hardy white butterfly bush|bush|lance|2.75|E|grey||panicle|cream|5-7|8|8|12|medium|brown|z7-9 native-af
+Hydrangea davidii|David's hydrangea|arch|lance|5|D|green||flat|white|5-6|5|5|7|medium|brown|z8-9 native-as shade
+Hydrangea stylosa|styled hydrangea, Himalayan lacecap hydrangea|mound|toothed|4|D|green||flat|blue|7-8|4|4|5|medium|brown|z8-9 native-as shade
+Fothergilla milleri|Miller's witch alder, coastal witch alder|bush|round|2.25|D|green|orange|brush|white|3-4|3.5|3.5|5|slow|brown|z7-9 native-na
+Corylopsis platypetala|broad-petaled winterhazel, Wilson winterhazel|open|heart|3.5|D|green|yellow|bell|yellow|3-4|8|8|11|slow|brown|z6-8 native-as
+Rhododendron wadanum|Wada's azalea, Tokyo mitsuba azalea|bush|oval|2|D|green|red|trumpet|rose|4-5|6|5|10|slow|brown|z6-8 native-as
+Rhododendron amagianum|Mount Amagi azalea|bush|round|3.5|D|green|red|trumpet|orange|6-7|8|7|14|slow|brown|z6-8 native-as
+Rhododendron nudipes|western mitsuba azalea, saikoku-mitsuba-tsutsuji|bush|oval|2|D|green|red|trumpet|rose|4-5|6|5|10|slow|brown|z6-8 native-as
+Hydrangea arborescens 'Invincibelle Sublime'|Invincibelle Sublime smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|dark||ball|green|6-9|3.5|4|4|fast|brown|z3-9 native-na cutflower
+Hydrangea arborescens 'Invincibelle Lace'|Invincibelle Lace smooth hydrangea, lacecap smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||flat|pink|6-9|4|4.5|5|fast|brown|z3-9 native-na cutflower
+Hydrangea arborescens 'Terre Blanche'|Terre Blanche smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||flat|white|6-9|4|4.5|5|fast|brown|z3-9 native-na cutflower
+Hydrangea arborescens 'Eco Pink Puff'|Eco Pink Puff smooth hydrangea, snowball hydrangea, wild hydrangea|mound|toothed|6|D|green||flat|pink|6-9|3|3.5|4|fast|brown|z3-9 native-na cutflower
+Hydrangea paniculata 'Bokratorch'|Torch hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|pink|7-9|4.5|4|5|fast|brown|z3-8 native-as cutflower
+Hydrangea paniculata 'Puffer Fish'|Puffer Fish hydrangea, dwarf panicle hydrangea, panicle hydrangea, PG hydrangea, hardy hydrangea|bush|toothed|5|D|green||panicle|white|7-9|4|4|5|fast|brown|z3-8 native-as cutflower
+Hydrangea 'Fairytrail Green'|Fairytrail Green hydrangea, cascade hydrangea|arch|toothed|4|D|green||flat|green|5-7|3|4|4|fast|brown|z5-9 pot
+Hydrangea 'Fairytrail Fresco'|Fairytrail Fresco hydrangea, cascade hydrangea|arch|toothed|4|D|green||flat|mixed|5-7|3|4|4|fast|brown|z5-9 pot
+Hydrangea 'Fairytrail White'|Fairytrail White hydrangea, cascade hydrangea|arch|toothed|4|D|green||flat|white|5-7|3|4|4|fast|brown|z5-9 pot
+Hibiscus syriacus 'Paraplu Violet'|Paraplu Violet rose of Sharon, althea, hardy hibiscus, shrub althea|upright|toothed|3|D|green|yellow|trumpet|violet|7-9|8|6|10|medium|grey|z5-9 native-as hedge screen
+Hibiscus syriacus 'Paraplu Rouge'|Paraplu Rouge rose of Sharon, althea, hardy hibiscus, shrub althea|upright|toothed|3|D|green|yellow|trumpet|rose|7-9|8|6|10|medium|grey|z5-9 native-as hedge screen
+Hibiscus syriacus 'Paraplu Adorned'|Paraplu Adorned rose of Sharon, althea, hardy hibiscus, shrub althea|upright|toothed|3|D|green|yellow|trumpet|pink|7-9|8|6|10|medium|grey|z5-9 native-as hedge screen
+Hibiscus syriacus 'Paraplu Pink Ink'|Paraplu Pink Ink rose of Sharon, althea, hardy hibiscus, shrub althea|upright|toothed|3|D|green|yellow|trumpet|pink|7-9|8|6|10|medium|grey|z5-9 native-as hedge screen
+Hibiscus syriacus 'Rosina'|Pollypetite rose of Sharon, dwarf rose of Sharon, althea, hardy hibiscus, shrub althea|mound|toothed|2|D|dark|yellow|trumpet|lavender|7-9|3.5|4|4|medium|grey|z5-9 native-as hedge
+Hibiscus syriacus 'Dark Lavender Chiffon'|Dark Lavender Chiffon rose of Sharon, double rose of Sharon, althea, hardy hibiscus, shrub althea|upright|toothed|3|D|green|yellow|rose|lavender|7-9|8|6|11|medium|grey|z5-9 native-as hedge screen
+Weigela florida 'Midnight Sun'|Midnight Sun weigela, dwarf weigela|mound|oval|2|D|bronze||trumpet|pink|5-6|1.25|2.25|1.5|fast|brown|z4-8
+Weigela florida 'Snippet Dark Pink'|Snippet Dark Pink weigela, dwarf reblooming weigela|mound|oval|2|D|green||trumpet|rose|5-9|2|2|2.5|fast|brown|z4-8
+Weigela florida 'Snippet Lime'|Snippet Lime weigela, dwarf reblooming weigela|mound|oval|2|D|lime||trumpet|rose|5-9|2|2|2.5|fast|brown|z4-8
+Weigela florida 'Maroon Swoon'|Maroon Swoon weigela|arch|oval|3|D|green||trumpet|crimson|5-9|4|4|5|fast|brown|z4-8
+Weigela florida 'Date Night Stunner'|Date Night Stunner weigela|arch|oval|3|D|purple||trumpet|crimson|5-6|4|4|5|fast|brown|z4-8
+Weigela florida 'Date Night Electric Love'|Date Night Electric Love weigela, dwarf weigela|mound|oval|3|D|purple||trumpet|crimson|5-6|1.5|2.5|2|fast|brown|z4-8
+Weigela florida 'Vinho Verde'|Vinho Verde weigela, variegated weigela|arch|oval|3|D|striped||trumpet|rose|5-6|4|4|5|fast|brown|z4-8
+Weigela florida 'Wine and Spirits'|Wine and Spirits weigela, white-flowered purple weigela|arch|oval|3|D|purple||trumpet|white|5-6|4|4|5|fast|brown|z4-8
+Syringa 'Bloomerang Dwarf Pink'|Bloomerang Dwarf Pink lilac, reblooming lilac|mound|oval|2|D|green||panicle|pink|5-9|3|3|3.5|medium|brown|z3-7 hedge
+Syringa 'Showmound'|Bloomerang Showmound lilac, reblooming lilac|mound|oval|2|D|green||panicle|lavender|5-9|3.5|4|4|medium|brown|z3-7 hedge
+Buddleja 'Podaras 4'|Flutterby Grande Blueberry Cobbler butterfly bush|arch|lance|4|D|silver||panicle|blue|6-10|5|5|6|medium|brown|z5-9 pot
+Buddleja 'Podaras 5'|Flutterby Grande Peach Cobbler butterfly bush|arch|lance|4|D|silver||panicle|apricot|6-10|5|5|6|medium|brown|z5-9 pot
+Buddleja 'Podaras 8'|Flutterby Petite Blue Heaven butterfly bush, Free Petite Blue Heaven, dwarf butterfly bush|mound|lance|4|D|silver||panicle|blue|6-10|2.5|2.5|3|medium|brown|z5-9 pot
+Buddleja 'Podaras 13'|Flutterby Petite Tutti Fruitti Pink butterfly bush, dwarf butterfly bush|mound|lance|4|D|silver||panicle|magenta|6-10|2.5|2.5|3|medium|brown|z5-9 pot
+Buddleja 'Podaras 15'|Flutterby Petite Snow White butterfly bush, dwarf butterfly bush|mound|lance|4|D|silver||panicle|white|6-10|2.5|2.5|3|medium|brown|z5-9 pot
+Buddleja 'InSpired Pink'|InSpired Pink butterfly bush, seedless butterfly bush|arch|lance|6|D|silver||panicle|pink|6-10|6|5|8|medium|brown|z5-9
+Buddleja 'InSpired Violet'|InSpired Violet butterfly bush, seedless butterfly bush|arch|lance|6|D|silver||panicle|violet|6-10|6|5|8|medium|brown|z5-9
+Buddleja 'InSpired White'|InSpired White butterfly bush, seedless butterfly bush|arch|lance|6|D|silver||panicle|white|6-10|6|5|8|medium|brown|z5-9
+Buddleja 'Birthday Cake'|Birthday Cake butterfly bush|mound|lance|5|D|silver||panicle|magenta|6-10|4|4|4.5|medium|brown|z5-9 pot
+Buddleja 'Lavender Cupcake'|Lavender Cupcake butterfly bush, Humdinger Lavender Cupcake|mound|lance|3|D|silver||panicle|lavender|6-10|2|3|2.5|medium|brown|z5-9 pot
+Buddleja 'Funky Fuchsia'|Funky Fuchsia butterfly bush|mound|lance|5|D|silver||panicle|magenta|6-10|4|4|5|medium|brown|z5-9 pot
+Lonicera caerulea 'Eisbar'|Sugar Mountain Blue honeyberry, Sugar Mountain haskap, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|5|5|6|medium|brown|z2-7 edible
+Lonicera caerulea 'Kaido'|Sugar Mountain Kaido honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|5|4.5|6|medium|brown|z2-7 edible
+Lonicera caerulea 'Maxie'|Yezberry Maxie honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|5|5|6|medium|brown|z2-7 edible
+Lonicera caerulea 'Balalaika'|Sugar Mountain Balalaika honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|4.5|4.5|5.5|medium|brown|z2-7 edible
+Lonicera caerulea 'Blue Belle'|Blue Belle honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|4|4.5|5|medium|brown|z2-7 edible
+Lonicera caerulea 'Blue Moon'|Blue Moon honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|4|4.5|5|medium|brown|z2-7 edible
+Lonicera caerulea 'Blue Velvet'|Blue Velvet honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|4|4.5|5|medium|brown|z2-7 edible
+Lonicera caerulea 'Blue Banana'|Blue Banana honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|5|4.5|6|medium|brown|z2-7 edible
+Lonicera caerulea 'Wojtek'|Wojtek honeyberry, haskap, blue honeysuckle|bush|oval|2|D|green||bell|cream|4-5|5.5|5|6.5|medium|brown|z2-7 edible
+Lonicera caerulea 'Zojka'|Zojka honeyberry, haskap, blue honeysuckle|mound|oval|2|D|green||bell|cream|4-5|5|4.5|6|medium|brown|z2-7 edible
+Lonicera caerulea 'Honey Bee'|Honey Bee honeyberry, haskap, blue honeysuckle|bush|oval|2|D|green||bell|cream|4-5|5.5|5|7|medium|brown|z2-7 edible
+Physocarpus opulifolius 'Black Light'|Black Light ninebark, common ninebark, eastern ninebark|arch|maple|3|D|purple|red|ball|white|5-6|5|4.5|6|fast|peeling|z3-8 hedge screen
+Physocarpus opulifolius 'Mahogany Magic'|Mahogany Magic ninebark, common ninebark, eastern ninebark|arch|maple|3|D|bronze|red|ball|white|5-6|5|5|6|fast|peeling|z3-8 hedge screen
+Physocarpus opulifolius 'Magic Ball'|Magic Ball ninebark, dwarf ninebark, common ninebark, eastern ninebark|mound|maple|1.5|D|lime|red|ball|white|5-6|3|3|4|fast|peeling|z3-8 hedge
+Physocarpus opulifolius 'Chameleon'|Chameleon ninebark, variegated ninebark, common ninebark, eastern ninebark|arch|maple|3|D|purple|red|ball|white|5-6|4|4|5|fast|peeling|z3-8 hedge screen
+Physocarpus opulifolius 'Royalty'|Royalty ninebark, common ninebark, eastern ninebark|arch|maple|3|D|purple|red|ball|white|5-6|6|6|7|fast|peeling|z3-8 hedge screen
+Berberis thunbergii 'Toscana'|Toscana barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|purple|red|bell|yellow|4-5|2.5|3|3|medium|brown|z4-8 native-as hedge
+Berberis thunbergii 'Daybreak'|Daybreak barberry, variegated barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|red|red|bell|yellow|4-5|2.5|3|3.5|medium|brown|z4-8 native-as hedge
+Berberis thunbergii 'Boum'|Boum barberry, dwarf variegated barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|red|red|bell|yellow|4-5|1.5|1.5|2|slow|brown|z4-8 native-as hedge
+Berberis thunbergii 'Sunjoy Mini Maroon'|Sunjoy Mini Maroon barberry, dwarf purple barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|purple|red|bell|yellow|4-5|2|3|2.5|slow|brown|z4-8 native-as hedge
+Berberis thunbergii 'Sunjoy Todo'|Sunjoy Todo barberry, dwarf purple barberry, Japanese barberry, Thunberg barberry|mound|spoon|0.75|D|purple|red|bell|yellow|4-5|2|2.5|2.5|slow|brown|z4-8 native-as hedge
+Berberis thunbergii 'Sunjoy Neo'|Sunjoy Neo barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|red|red|bell|yellow|4-5|3.5|3.5|4|medium|brown|z4-8 native-as hedge
+Berberis thunbergii 'Sunjoy Orange Pillar'|Sunjoy Orange Pillar barberry, columnar orange barberry, Japanese barberry, Thunberg barberry|upright|spoon|1|D|bronze|orange|bell|yellow|4-5|4|2|5|medium|brown|z4-8 native-as hedge
+Berberis thunbergii 'Diabolicum'|Diabolicum barberry, Japanese barberry, Thunberg barberry|mound|spoon|1|D|purple|red|bell|yellow|4-5|4|4|5|medium|brown|z4-8 native-as hedge
+Spiraea japonica 'Double Play Dolly'|Double Play Dolly spirea, Japanese spirea|mound|toothed|2|D|dark|orange|flat|purple|6-8|2.5|2.5|3|fast|brown|z4-8 hedge
+Spiraea japonica 'Nyewoods'|Nyewoods spirea, Japanese spirea|mound|toothed|1|D|green|orange|flat|pink|6-8|1.5|2.5|2|fast|brown|z4-8 hedge
+Spiraea japonica 'Bumalda'|Bumald spirea, Spiraea × bumalda, Japanese spirea|mound|toothed|2|D|green|orange|flat|pink|6-8|2.5|3|3|fast|brown|z4-8 hedge
+Spiraea × superba|superb spirea, Spiraea × margaritae|mound|toothed|2.5|D|green|orange|flat|pink|6-8|3.5|3.5|4|fast|brown|z4-8 hedge
+Spiraea × watsoniana|Watson's spirea|mound|toothed|2|D|green|orange|plume|rose|6-8|4|4|5|fast|brown|z4-8 hedge
+Cornus sericea 'Coral Red'|Coral Red red-osier dogwood, red-twig dogwood, redtwig dogwood, Cornus stolonifera|upright|oval|3.5|D|green|red|flat|white|5-6|6|6|7|fast|red|z2-7 water hedge
+Cornus sericea 'Nitida'|Nitida red-osier dogwood, green-stemmed dogwood, red-twig dogwood, redtwig dogwood, Cornus stolonifera|upright|oval|3.5|D|green|red|flat|white|5-6|7|7|9|fast|green|z2-7 water hedge
+Cornus alba 'Garden Glow'|Garden Glow dogwood, golden red-twig dogwood, Cornus hessei 'Garden Glow'|upright|oval|3.5|D|gold|red|flat|white|5-6|4.5|4.5|5|fast|red|z2-7 water hedge native-as
+Viburnum 'Shiny Dancer'|Shiny Dancer viburnum|bush|toothed|3.5|S|dark|red|flat|white|5-6|5|5|6|medium|brown|z5-8
+Viburnum betulifolium 'Hohuanshan'|Hohuanshan birchleaf viburnum|bush|toothed|3.5|D|dark|red|flat|white|5-6|10|9|13|medium|brown|z5-8
+Viburnum dentatum 'Raspberry Tart'|Raspberry Tart arrowwood viburnum, arrowwood viburnum|bush|toothed|3.5|D|dark|crimson|flat|white|5-6|5|4.5|6|medium|brown|z3-8 native-na hedge
+Kerria japonica 'Geisha'|Geisha kerria, variegated kerria, double kerria, Japanese kerria|arch|toothed|2.75|D|striped|yellow|rose|yellow|4-5|4.5|4.5|6|medium|green|z4-9 native-as shade

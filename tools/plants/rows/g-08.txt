@@ -1,0 +1,420 @@
+Colona||round|toothed|7|E|green||panicle|yellow|7-12|28|20|60|fast|grey|native-as z10-12
+Commersonia|kurrajong, blackfellow's hemp|bush|toothed|3|E|green||star|white|2-5|7|6|20|fast|grey|native-au z9-12
+Corchorus|jute, jute mallow|upright|toothed|3|E|green||star|yellow|6-11|4|2.5|8|fast|green|native-af native-as native-au z10-12
+Cristaria|malvilla|leafy|cut|1.5|D|green||cup|lavender|3-6|0.8|1|1.8|||native-sa z8-10
+Decaschistia||bush|lance|3.5|E|green||cup|pink|8-1|4|3|8|medium|brown|native-as z10-12
+Diplodiscus|barobo|round|oval|6|E|dark||panicle|white|3-7|38|25|65|medium|grey|native-as z10-12
+Dombeya|dombeya, tropical hydrangea, wild pear|multi|heart|5|E|green||ball|white|11-4|12|10|28|fast|grey|native-af z9-11
+Durio|durian|pyramid|oval|6|E|dark||cup|white|3-7|50|28|110|medium|brown|edible shade native-as z11-12
+Eriolaena||round|heart|6|D|green|yellow|cup|yellow|4-7|28|20|50|medium|grey|native-as z10-12
+Eriotheca||round|hand|7|D|green||star|white|6-10|28|20|65|medium|grey|native-sa z10-12
+Firmiana|parasol tree|round|maple|9|D|green|yellow|panicle|red|3-6|40|28|65|fast|green|shade native-as z9-12
+Fuertesimalva||leafy|fig|1.2|D|green||cup|lavender|1-6|0.8|0.8|1.6|||native-sa z9-11
+Gaya||bush|toothed|2|E|green||cup|yellow|1-12|3|2.5|6|medium|brown|native-sa z9-11
+Gossypium|cotton|bush|fig|3|E|green||cup|yellow|6-11|4.5|4|7|medium|brown|native-af native-au native-na native-sa z9-11
+Grewia|crossberry, grewia, raisin bush|bush|toothed|2.5|S|green||star|yellow|3-10|9|8|20|medium|grey|edible native-af native-as z9-12
+Guichenotia|guichenotia|bush|linear|1.2|E|grey||bell|pink|1-4|2.5|2.5|4|medium|brown|pot native-au z9-11
+Hampea|majahua|round|heart|6|E|green||star|cream|6-11|20|14|45|fast|grey|native-na z10-12
+Helicteres|screw tree, screw-pod|bush|toothed|3.5|E|green||trumpet|red|5-12|5|4|12|medium|brown|native-as native-sa z10-12
+Heliocarpus|sunfruit, white moho|spread|toothed|7|S|green||panicle|green|10-2|28|24|55|fast|pale|native-na native-sa z10-12
+Heritiera|looking-glass tree, mengkulang|round|oval|8|E|dark||panicle|green|3-6|45|28|100|medium|grey|native-as native-af z10-12
+Hermannia|dolls' roses, honeybells|sprawl|toothed|0.8|E|green||bell|yellow|3-9|1.3|1.6|3|medium|brown|pot roof native-af z8-11
+Hibiscadelphus|hau kuahiwi|round|heart|5|E|green||trumpet|green|1-12|15|12|22|medium|pale|z10-12
+Hibiscus|hibiscus, rose mallow, rosemallow|bush|toothed|3|E|green||cup|pink|5-11|6|5|12|fast|brown|hedge pot z9-12
+Hildegardia||round|heart|7|D|green|yellow|panicle|red|2-5|45|28|85|fast|pale|native-af native-as z10-12
+Hoheria|lacebark, ribbonwood, houhere|column|toothed|3|E|green||star|white|7-9|18|11|32|fast|grey|native-au z8-10
+Kosteletzkya|seashore mallow, saltmarsh mallow, fen-rose|leafy|heart|3|D|green||cup|pink|7-10|3.5|2.5|6|fast|green|water native-na native-af z7-11
+Lasiopetalum|velvet bush|bush|lance|2.3|E|green||bell|pink|2-5|3|2.7|5|medium|brown|pot native-au z9-11
+Lawrencia||sprawl|spoon|0.5|E|grey||star|cream|2-6|1|1.3|3|slow|pale|native-au z9-11
+Leptonychia||round|oval|5|E|dark||star|white|1-12|14|9|30|slow|grey|native-af native-as z10-12
+Luehea|whiptree, açoita-cavalo|round|toothed|4.5|S|green||cup|white|12-5|30|24|60|medium|grey|shade native-sa z10-12
+Malachra|leafbract|leafy|fig|3.5|S|green||head|yellow|8-1|3.5|2.5|7|||native-sa native-na z10-12
+Malacothamnus|bush mallow, California bushmallow|upright|fig|1.8|S|grey||cup|pink|5-9|6|6|11|fast|grey|native-na z8-10
+Malva|mallow|leafy|fig|3|D|green||cup|purple|5-9|2.5|1.8|4.5|||herb edible medicinal native-eu native-as z5-9
+Malvastrum|false mallow|leafy|toothed|1.7|S|green||cup|yellow|1-12|2.2|1.5|4|medium|green|native-sa native-na z9-12
+Malvaviscus|Turk's cap, wax mallow, sleeping hibiscus|bush|toothed|3.5|E|green||trumpet|red|6-12|6|5|11|fast|grey|hedge native-na native-sa z9-12
+Matisia|South American sapote, chupa-chupa|pyramid|heart|9|E|dark||trumpet|cream|7-12|40|24|85|medium|grey|native-sa native-na z11-12
+Melhania||bush|oval|1.5|E|grey||cup|yellow|1-12|1.8|1.6|3.5|medium|brown|native-af native-as z10-12
+Melochia|chocolateweed, broomwood|leafy|toothed|1.8|E|green||ball|pink|1-12|3|2|7|fast|brown|native-sa native-na z10-12
+Microcos||round|oval|6|E|green||panicle|cream|4-9|28|20|65|medium|grey|native-as z10-12
+Mollia||oval|lance|4|E|dark||star|white|6-11|45|26|90|medium|grey|native-sa z11-12
+Monteiroa||bush|fig|2|E|green||cup|yellow|3-9|3.5|3|7|medium|brown|native-sa z9-11
+Mortoniodendron||oval|oval|5|E|dark||star|white|1-12|42|24|85|medium|grey|native-na z11-12
+Nesogordonia|danta|oval|oval|3.5|E|dark||star|cream|1-5|45|26|100|slow|grey|native-af z10-12
+Nototriche||cushion|cut|0.5|E|grey||cup|white|11-4|0.12|0.7|0.2|||wall native-sa z7-9
+Pachira|money tree, Guiana chestnut, pochote|round|hand|10|E|green||brush|cream|1-12|32|22|70|fast|grey|native-sa native-na z10-12
+Palaua||leafy|cut|1.7|D|green||cup|pink|8-12|0.8|1|1.8|||native-sa z9-11
+Pavonia|swampmallow, rock rose, pavonia|bush|toothed|2.5|E|green||cup|pink|1-12|3|2.5|6|medium|brown|pot native-sa native-na native-af z9-12
+Peltaea||bush|toothed|2|E|green||cup|pink|11-5|2|1.8|4|medium|brown|native-sa z10-12
+Pentace|melunak, thitka|oval|oval|4|E|dark||panicle|white|1-5|65|35|120|medium|grey|native-as z11-12
+Perrierophytum||bush|heart|2|S|green||cup|pink|1-6|5|4|10|medium|brown|native-af z10-12
+Phragmotheca||pyramid|oval|7|E|bronze||cup|yellow|7-12|45|25|90|medium|brown|native-sa z11-12
+Phymosia|Mexican bush mallow|multi|maple|5|E|green||cup|rose|11-6|11|8|20|fast|grey|native-na z9-11
+Pseudabutilon|false Indian mallow|bush|heart|3|E|green||cup|yellow|1-12|4|2.8|8|fast|green|native-na native-sa z9-12
+Pseudobombax|shaving brush tree|round|hand|11|D|green|yellow|brush|white|2-8|28|22|55|medium|grey|native-sa native-na z10-12
+Pterocymbium|winged-boat tree, amberoi|oval|heart|6|D|green|yellow|panicle|green|1-4|60|32|115|fast|pale|native-as z10-12
+Pterospermum|bayur tree, bayur|oval|oval|6|E|green||star|white|3-8|40|25|80|medium|grey|shade native-as z10-12
+Pterygota|koto|oval|heart|8|S|green||panicle|brown|1-5|60|35|115|fast|grey|shade native-as native-af z10-12
+Quararibea|molinillo, swizzlestick tree|pyramid|oval|6|E|dark||trumpet|white|1-12|22|15|50|medium|grey|native-sa native-na z10-12
+Reevesia||round|oval|5|E|dark||ball|white|4-7|25|17|48|medium|grey|native-as z8-11
+Robinsonella|flor blanca|round|heart|3.5|D|green||cup|white|12-4|19|14|38|fast|grey|native-na z9-11
+Ruizia||round|heart|4|E|green||star|pink|1-12|14|10|28|medium|grey|native-af z10-12
+Sabdariffa|roselle, kenaf|upright|maple|4|S|green||cup|yellow|8-1|5|3.5|9|fast|green|native-af native-au native-as z10-12
+Scaphopetalum||multi|oval|7|E|dark||cup|yellow|1-12|11|8|22|slow|brown|native-af z11-12
+Schoutenia||oval|oval|3.5|E|green||star|yellow|7-12|32|20|60|medium|grey|native-as z10-12
+Seringia|fire-bush|bush|lance|1.5|E|grey||star|purple|1-4|2.5|2.5|5|medium|brown|native-au z9-11
+Sida|fanpetals, sida|leafy|toothed|1.5|E|green||star|yellow|1-12|2.2|1.6|4.5|medium|green|medicinal native-sa native-na native-au z9-12
+Sidalcea|checkermallow, checkerbloom, prairie mallow|clump|fig|3|D|green||spike|pink|5-8|2.5|1.5|4|||cutflower native-na z5-9
+Sidastrum|sand mallow|leafy|toothed|2.5|E|green||star|yellow|1-12|3.5|2.2|7|fast|green|native-na native-sa z9-12
+Sphaeralcea|globemallow|leafy|fig|1.6|S|grey||cup|orange|4-10|2.3|2|4|medium|green|native-na z6-10
+Spirotheca||round|hand|7|D|green||star|pink|4-9|32|24|70|medium|grey|native-sa z10-12
+Sterculia|sterculia, tropical chestnut|round|oval|8|E|green||panicle|red|1-5|34|25|65|medium|grey|shade native-as native-af native-sa z10-12
+Tarasa||leafy|fig|1.3|D|grey||cup|violet|1-6|1.5|1.2|4|||native-sa z8-10
+Theobroma|cacao, cocoa tree, cupuaçu|round|oval|10|E|dark||star|red|1-12|20|15|42|medium|brown|edible shade native-sa z11-12
+Thespesia|portia tree, Indian tulip tree|round|heart|4|E|green||cup|yellow|1-12|20|17|40|medium|grey|shade native-as native-af z10-12
+Thomasia|paper flower|bush|fig|1|E|green||bell|lavender|2-5|2.3|2.3|4.5|medium|brown|pot native-au z9-11
+Tilia|linden, lime tree, basswood|oval|heart|4|D|green|yellow|star|cream|6-7|50|34|80|medium|grey|street shade lawn z4-8
+Trichospermum||spread|toothed|5|E|green||panicle|white|1-12|32|26|65|fast|grey|native-as native-sa z10-12
+Triumfetta|burbark|bush|toothed|3|E|green||star|yellow|1-12|4|3|9|fast|brown|native-af native-sa native-as native-au z10-12
+Waltheria|sleepy morning, uhaloa|leafy|toothed|1.7|E|grey||ball|yellow|1-12|2.8|2|6|medium|brown|medicinal native-sa z10-12
+Wercklea||round|heart|11|E|green||cup|yellow|1-12|22|16|42|fast|grey|native-na native-sa z10-12
+Wissadula|velvetleaf mallow|upright|heart|4|E|green||star|yellow|1-12|4.5|2.5|8.5|fast|green|native-sa native-na native-af z10-12
+Calathea|calathea, rattlesnake plant, rattle shaker|petiole|oval|24|E|green||spike|yellow|1-12|4|3.2|8|slow||indoor pot native-na native-sa z10-12
+Ctenanthe|never never plant, bamburanta|petiole|lance|10|E|green|||||2.4|2|4|medium||indoor pot shade native-sa z10-12
+Goeppertia|calathea, prayer plant, peacock plant|petiole|oval|10|E|green|||||2|1.8|3.5|slow||indoor pot shade native-sa native-na z10-12
+Hypselodelphys||vine|oval|7|E|green||panicle|white|1-12|14|6|28|fast|green|native-af z10-12
+Ischnosiphon|arumã, guarumo|cane|lance|11|E|green||spike|cream|1-12|5|3|12|medium|green|native-sa native-na z11-12
+Maranta|prayer plant, arrowroot|petiole|oval|6|E|green||star|white|1-12|1.2|1.4|2.4|medium||indoor pot shade native-sa z10-12
+Marantochloa|yoruba soft cane|cane|oval|11|E|green||panicle|pink|1-12|6|4|13|fast|green|native-af z10-12
+Monotagma||petiole|lance|14|E|green||spike|white|1-12|2.8|2.2|5|slow||shade native-sa z11-12
+Phrynium|packing leaf, phrynium|petiole|oval|15|E|green||head|red|5-9|3.8|3|6.5|medium||shade native-as z10-12
+Saranthe||petiole|oval|9|E|green||spike|white|10-3|2.8|2.2|4.5|medium||shade native-sa z10-12
+Stachyphrynium||petiole|lance|11|E|green||spike|white|4-9|1.8|1.8|3|slow||shade native-as z10-12
+Stromanthe|stromanthe|petiole|lance|13|E|dark||panicle|red|12-6|3.2|2.4|5.5|medium||indoor pot shade native-sa z10-12
+Angiopteris|giant fern, king fern, mule's foot fern|fern|frond|96|E|green|||||8|11|15|slow||shade native-as native-au z9-12
+Danaea||fern|frond|22|E|dark|||||1.7|2|3.5|slow||shade native-sa native-na z10-12
+Ptisana|king fern, para, potato fern|fern|frond|72|E|dark|||||6|8|12|slow||shade native-au native-as native-af z9-12
+Marcgravia|shingle plant, shingle vine|vine|oval|4|E|dark||ball|green|1-12|14|5|40|medium|brown|wall native-sa native-na z10-12
+Marcgraviastrum||sprawl|spoon|4|E|dark||ball|red|1-12|7|7|20|medium|brown|native-sa z10-12
+Ruyschia||vine|spoon|3.5|E|dark||spike|red|1-12|16|7|38|medium|brown|native-sa native-na z10-12
+Schwartzia||vine|spoon|3.5|E|dark||spike|red|1-12|13|6|30|medium|brown|native-sa z10-12
+Souroubea||vine|spoon|3.5|E|dark||spike|yellow|1-12|13|6|32|medium|brown|native-sa native-na z10-12
+Marsilea|water clover, pepperwort, nardoo|mat|three|1.2|S|green|||||0.4|1.8|0.7|fast||water z6-12
+Mazus|mazus, creeping mazus|mat|toothed|1.3|D|green||lip|lavender|4-8|0.2|0.9|0.4|||groundcover native-as z5-9
+Anticlea|death camas, mountain deathcamas|bulb|blade|12|D|green||spike|cream|6-8|1.7|0.7|2.5|||toxic native-na z3-8
+Chamaelirium|fairy wand, devil's bit|rosette|spoon|2.5|E|green||spike|white|4-6|0.8|0.6|1.5|||shade native-as native-na z6-9
+Helonias|swamp pink|rosette|spoon|5|E|green||ball|pink|3-5|0.7|0.8|1.2|||shade native-as z5-9
+Paris|herb Paris|petiole|hand|9|D|green||star|green|4-6|1.6|1|2|||shade medicinal toxic native-as z6-9
+Schoenocaulon|feathershank, sabadilla|bulb|blade|18|S|green||spike|green|3-7|2.2|1.1|4|||toxic native-na z8-11
+Toxicoscordion|death camas|bulb|blade|11|D|green||spike|cream|3-6|1.5|0.6|2.3|||toxic native-na z4-9
+Trillium|trillium, wakerobin, toadshade|petiole|oval|5|D|green||star|white|3-5|1.1|0.9|1.6|||shade native-na z4-8
+Veratrum|false hellebore, corn lily|clump|oval|11|D|green||plume|green|6-8|3.8|2|6|||shade toxic native-as native-na z4-7
+Aciotis||leafy|oval|3|E|green||panicle|white|1-12|1.6|1.2|3.5|||native-sa native-na z10-12
+Acisanthera||leafy|oval|0.5|E|green||star|pink|1-12|1.1|0.8|2.5|||water native-sa z10-12
+Adelobotrys||vine|oval|5|E|green||panicle|white|1-12|13|5|32|medium|brown|native-sa native-na z11-12
+Allomaieta||upright|oval|9|E|dark||panicle|pink|1-12|7|5|16|medium|brown|native-sa z10-12
+Amphiblemma||leafy|heart|5|E|green||star|magenta|1-12|2.3|1.8|5|medium|red|shade native-af z11-12
+Andesanthus|siete cueros|round|lance|2.8|E|dark||star|purple|1-12|22|16|42|medium|brown|native-sa z9-11
+Anerincleistus||bush|oval|4.5|E|green||star|pink|1-12|3|2.5|7|medium|brown|shade native-as z11-12
+Antherotoma||leafy|oval|0.7|D|green||head|purple|2-7|0.5|0.3|1.1|||native-af z10-12
+Astronia||oval|oval|6|E|dark||panicle|white|1-12|28|18|60|medium|grey|native-as z10-12
+Astronidium||round|oval|4.5|E|dark||panicle|white|1-12|20|13|45|medium|grey|native-au native-as z10-12
+Axinaea||round|oval|5|E|dark||bell|pink|1-12|15|10|33|medium|grey|native-sa z9-11
+Beccarianthus||multi|oval|8|E|dark||star|pink|1-12|13|9|28|medium|brown|native-as z10-12
+Bellucia|mess apple|round|oval|10|E|green||star|white|1-12|26|18|50|fast|brown|edible native-sa native-na z10-12
+Bertolonia|jewel plant, bertolonia|rosette|heart|4|E|dark||star|pink|1-12|0.4|0.6|0.8|slow||indoor pot shade native-sa z10-12
+Blakea||bush|oval|5|E|dark||cup|white|1-12|9|7|22|medium|brown|native-sa native-na z10-12
+Blastus||bush|lance|4|E|green||panicle|pink|6-9|4.5|3.5|9|medium|brown|shade native-as z9-11
+Brachyotum||bush|oval|0.8|E|dark||bell|purple|1-12|5|4|11|medium|brown|native-sa z8-10
+Bredia||leafy|oval|3|E|green||star|pink|6-9|1.6|1.4|3.5|medium|red|shade native-as z8-10
+Calvoa||leafy|oval|2|E|green||star|pink|1-12|0.9|0.8|2|medium||shade native-af z10-12
+Cambessedesia||leafy|lance|0.7|E|green||star|orange|1-12|1.8|1.1|3.5|||native-sa z10-11
+Catanthera||vine|oval|4|E|dark||flat|pink|1-12|7|3|16|medium|brown|shade native-as z11-12
+Chaetogastra|tibouchina, glory bush|bush|lance|2|E|green||star|pink|1-12|3.5|3|8|medium|brown|native-sa native-na z9-11
+Chaetolepis||bush|needle|0.35|E|green||star|pink|1-12|2.3|2|5|slow|brown|native-sa native-na z8-10
+Chalybea||multi|oval|6|E|green||bell|pink|1-12|12|8|25|medium|brown|native-sa z9-11
+Comolia||mound|oval|0.7|E|green||star|purple|1-12|1.8|1.6|4|medium|brown|native-sa z10-12
+Creochiton||vine|oval|3.5|E|dark||flat|white|1-12|9|4|22|medium|brown|native-as z11-12
+Dalenia||vine|oval|5|E|green||panicle|pink|1-12|14|5|33|fast|brown|native-as z11-12
+Dichaetanthera||round|oval|4|S|green||panicle|purple|10-4|18|13|38|medium|brown|native-af z10-12
+Dissochaeta||vine|oval|4.5|E|green||panicle|white|1-12|14|5|35|fast|brown|native-as z11-12
+Dissotidendron||multi|oval|4|E|green||star|purple|2-7|9|7|20|medium|brown|native-af z10-12
+Driessenia||leafy|toothed|4|E|dark||star|pink|1-12|1|0.9|2.2|||shade native-as z11-12
+Ernestia||bush|oval|2.8|E|green||star|white|1-12|3.5|2.5|7|medium|brown|native-sa z11-12
+Feliciotis||upright|lance|2|E|green||star|purple|2-7|3.3|2|6.5|medium|brown|native-af z10-12
+Fordiophyton||leafy|heart|4|D|green||star|pink|6-9|1.4|1.2|3|||shade native-as z8-10
+Fritzschia||sprawl|oval|0.4|E|green||star|pink|1-12|0.9|1.2|2|slow|brown|native-sa z10-11
+Graffenrieda||multi|oval|6|E|dark||panicle|white|1-12|14|10|34|medium|brown|native-sa z10-12
+Gravesia||leafy|oval|5|E|dark||star|pink|1-12|1.6|1.4|4|slow|brown|shade native-af z10-12
+Guyonia||mat|oval|0.6|E|green||star|white|1-12|0.25|1|0.5|||water shade native-af z11-12
+Henriettea|camasey|round|oval|5|E|green||star|white|1-12|17|12|36|medium|brown|native-sa native-na z10-12
+Heteroblemma||vine|oval|6|E|dark||ball|pink|1-12|6|2.5|13|medium|brown|shade native-as z11-12
+Heterocentron|pearlflower, Spanish shawl|bush|oval|2|E|green||star|pink|9-3|2.2|2|4.5|fast|red|pot native-na z9-11
+Huberia||bush|lance|3|E|green||star|white|1-12|7|5|16|medium|brown|native-sa z10-12
+Lijndenia||multi|oval|4|E|dark||ball|blue|1-12|13|9|30|slow|grey|native-af native-as z10-12
+Macairea||bush|oval|2.7|E|bronze||star|pink|1-12|4.5|3.5|10|medium|brown|native-sa z10-12
+Macrocentrum||leafy|oval|1.6|E|green||star|white|1-12|0.5|0.5|1.2|||shade native-sa z11-12
+Macrolenes||vine|oval|3.5|E|green||panicle|pink|1-12|12|4.5|30|fast|brown|native-as z11-12
+Marcetia||bush|needle|0.4|E|green||star|white|1-12|2.6|2|6|medium|brown|native-sa z10-11
+Medinilla|medinilla, rose grape|bush|oval|5|E|dark||panicle|pink|1-12|4|3.5|10|medium|brown|indoor pot native-as native-af z10-12
+Melastoma|Malabar melastome, senduduk, Singapore rhododendron|bush|oval|3.5|E|green||star|purple|1-12|5|4.5|11|fast|brown|native-as native-au z9-12
+Memecylon|ironwood, blue mist|multi|oval|3|E|dark||ball|blue|1-12|12|9|26|slow|grey|native-as native-af z10-12
+Meriania||round|oval|6|E|dark||cup|rose|1-12|18|12|40|medium|brown|native-sa native-na z9-12
+Merianthera||bush|round|3|D|green||star|purple|10-3|4|3.5|8|slow|pale|native-sa z10-12
+Miconia|miconia, johnnyberry|bush|oval|5|E|green||panicle|white|1-12|8|6|20|medium|brown|native-sa native-na z10-12
+Microlicia||bush|oval|0.35|E|green||star|pink|1-12|2.1|1.6|4.5|slow|brown|native-sa z10-11
+Monochaetum||bush|oval|1|E|green||star|rose|10-4|3.8|3|8|medium|red|pot native-sa native-na z9-11
+Monolena||petiole|oval|6|S|green||star|pink|1-12|0.7|0.9|1.2|slow||pot shade native-sa z10-12
+Mouriri||round|oval|3.5|E|dark||star|white|1-12|23|16|50|slow|grey|edible native-sa native-na z10-12
+Nerophila||leafy|lance|1.5|D|green||star|purple|1-8|1.6|1|3.5|||native-af z10-12
+Ochthocharis||bush|toothed|4|E|green||flat|white|1-12|3.5|2.7|7|medium|brown|water native-as native-af z11-12
+Osbeckia|osbeckia|bush|lance|2|E|green||star|purple|6-12|2.5|2.2|5|medium|brown|pot native-as native-af z9-12
+Oxyspora||arch|oval|6|E|green||panicle|pink|7-12|5.5|5.5|11|fast|brown|shade native-as z9-11
+Perilimnastes||leafy|oval|4.5|E|dark||star|pink|1-12|1.6|1.4|4|slow|brown|shade native-as z10-12
+Phyllagathis||petiole|round|7|E|dark||head|pink|4-10|0.9|1.2|2|slow||shade pot native-as z10-12
+Pleroma|princess flower, glory bush, quaresmeira|bush|oval|3|E|green||star|purple|1-12|6|5|14|fast|brown|pot native-sa z9-12
+Poikilogyne||bush|oval|4|E|dark||star|pink|1-12|6|4.5|15|medium|brown|native-as z10-12
+Pternandra||oval|oval|4|E|dark||star|white|1-12|26|16|60|medium|grey|native-as native-au z10-12
+Pterolepis||leafy|lance|1.2|S|green||star|pink|1-12|1.5|1|3|||native-sa native-na z10-12
+Rhexia|meadow beauty|leafy|lance|1.3|D|green||star|pink|6-9|1.4|0.8|2.3|||water native-na z6-10
+Rhynchanthera||upright|heart|2.5|E|green||star|magenta|1-12|4|2.6|7.5|fast|brown|water native-sa z10-12
+Rosettea|purple wild tibouchina, dissotis|upright|lance|3|E|green||star|purple|2-8|4.5|3|9|fast|brown|water native-af z9-12
+Rousseauxia||bush|lance|1.2|E|green||star|purple|10-4|3.5|2.8|7.5|slow|brown|native-af z10-12
+Salpinga||leafy|oval|4|E|dark||star|white|1-12|0.9|0.8|1.8|||shade native-sa z11-12
+Siphanthera||leafy|oval|0.4|D|green||star|pink|1-7|0.5|0.3|1.2|||native-sa z10-12
+Sonerila|sonerila|leafy|oval|2.4|E|green||star|pink|6-11|0.7|0.7|1.5|||indoor pot shade native-as z10-12
+Sporoxeia||bush|oval|6|E|green||flat|pink|5-9|3.7|3|7|medium|brown|shade native-as z9-11
+Tashiroea||bush|oval|2.8|E|green||star|pink|5-9|2|1.8|4.5|medium|brown|shade native-as z8-10
+Tibouchina|tibouchina, glory bush|bush|lance|2.7|E|bronze||star|purple|1-12|4.5|3.5|9|medium|brown|native-sa z10-12
+Triolena||leafy|oval|4|E|dark||star|pink|1-12|0.7|0.8|1.5|slow||shade pot native-sa native-na z11-12
+Tristemma||leafy|oval|4|E|green||head|pink|1-12|2.8|1.8|6|fast|brown|water native-af z10-12
+Votomita||oval|oval|5|E|dark||star|white|1-12|23|14|50|slow|grey|native-sa z11-12
+Warneckea||multi|oval|3.5|E|dark||ball|blue|1-12|13|9|32|slow|grey|native-af z10-12
+Aglaia|Chinese perfume plant, langsat|round|pinnate|11|E|dark||panicle|yellow|1-12|25|20|52|medium|grey|native-as native-au z10-12
+Astrotrichilia||round|pinnate|8|E|green||panicle|cream|9-2|24|17|48|medium|grey|native-af z10-12
+Carapa|andiroba, crabwood|round|pinnate|26|E|dark||panicle|cream|1-12|42|28|95|medium|grey|shade medicinal native-sa native-af z10-12
+Cedrela|Spanish cedar, cedro|round|pinnate|18|D|green|yellow|panicle|cream|3-8|48|33|95|fast|brown|shade native-sa native-na z10-12
+Chisocheton||oval|pinnate|26|E|dark||panicle|cream|1-12|30|20|70|medium|grey|native-as z10-12
+Didymocheton|kohekohe, stringybark cedar|round|pinnate|16|E|dark||panicle|cream|1-12|35|25|75|medium|grey|native-au native-as z9-12
+Dysoxylum|stinkwood, rosewood, mararin|round|pinnate|17|E|dark||panicle|cream|1-12|42|28|85|medium|grey|native-as native-au z10-12
+Entandrophragma|sapele, utile|round|pinnate|16|D|green||panicle|green|9-2|60|42|140|medium|grey|shade native-af z10-12
+Guarea|muskwood, American muskwood|round|pinnate|14|E|dark||panicle|cream|1-12|28|20|65|medium|brown|shade native-sa native-na z10-12
+Khaya|African mahogany|round|pinnate|11|E|dark||panicle|white|3-8|50|38|95|fast|grey|shade street native-af z10-12
+Malleastrum||round|pinnate|6|E|green||panicle|white|9-3|13|9|32|medium|grey|native-af z10-12
+Munronia||leafy|pinnate|6|E|green||trumpet|white|5-9|0.8|0.8|1.6|slow|green|shade medicinal native-as z9-11
+Ruagea||round|pinnate|12|E|dark||panicle|cream|1-12|28|20|60|medium|grey|native-sa native-na z10-12
+Trichilia|trichilia, Natal mahogany|round|pinnate|9|E|dark||panicle|cream|1-12|25|19|52|medium|grey|shade native-sa native-na native-af z10-12
+Turraea|star bush, honeysuckle tree|multi|oval|2.5|E|green||star|white|1-12|9|7|22|medium|grey|pot native-af z9-12
+Walsura||round|pinnate|7|E|dark||panicle|cream|2-6|26|18|58|medium|grey|native-as z10-12
+Abuta|false pareira|vine|oval|7|E|dark|||||20|7|55|medium|grey|medicinal native-sa z11-12
+Albertisia||vine|oval|5.5|E|dark|||||12|4.5|32|slow|grey|native-af native-as z10-12
+Anomospermum||vine|oval|6|E|dark|||||20|7|55|medium|grey|native-sa z11-12
+Cissampelos|velvetleaf, false pareira|vine|heart|2.8|E|green|||||8|3.5|18|fast|green|medicinal native-sa native-af z10-12
+Curarea|curare vine|vine|heart|6|E|dark|||||25|8|65|medium|grey|toxic medicinal native-sa z11-12
+Cyclea|grass jelly vine|vine|shield|3.5|E|green|||||8|3.5|19|fast|green|medicinal native-as z10-12
+Disciphania||vine|heart|5|E|green|||||9|4|24|medium|green|native-sa native-na z10-12
+Hyperbaena||round|oval|5|E|dark|||||17|13|38|slow|grey|native-na native-sa z10-12
+Hypserpa||vine|oval|3|E|dark|||||12|4.5|32|medium|grey|native-as native-au z10-12
+Odontocarya||vine|heart|4.5|E|green|||||10|4|26|medium|green|native-sa native-na z10-12
+Pachygone||vine|oval|3.3|E|dark|||||10|4.5|24|medium|grey|native-as native-au z10-12
+Pycnarrhena||vine|oval|6|E|dark|||||12|5|30|medium|grey|native-as native-au z10-12
+Sciadotenia||vine|oval|5|E|dark|||||18|6|50|medium|grey|native-sa z11-12
+Stephania|stephania, snake vine, tape vine|vine|shield|4|S|green|||||8|3.5|18|fast|green|indoor pot medicinal toxic native-as native-af native-au z9-12
+Telitoxicum||vine|oval|5|E|dark|||||22|7|60|medium|grey|toxic native-sa z11-12
+Tiliacora|yanang|vine|oval|4|E|dark|||||13|5|35|medium|grey|native-as native-af z10-12
+Tinospora|moonseed, guduchi, snake vine|vine|heart|4|S|green|||||13|5|33|fast|pale|medicinal native-as native-af native-au z10-12
+Triclisia||vine|oval|5|E|dark|||||18|6|50|medium|grey|medicinal native-af z10-12
+Nymphoides|floating heart, water snowflake|float|pad|3|D|green||star|white|5-10|0.25|2.5|0.4|fast||water native-as native-af native-au native-sa z8-12
+Apodytes|white pear|round|oval|3.3|E|dark||panicle|white|3-10|24|18|48|medium|grey|native-af native-as z9-12
+Emmotum||round|oval|4.5|E|dark||star|cream|1-12|24|17|52|slow|grey|native-sa z10-12
+Platea||oval|oval|5|E|dark|||||36|22|80|slow|grey|native-as z10-12
+Rhaphiostylis||vine|oval|4|E|dark||ball|white|1-12|11|5|26|medium|green|native-af z10-12
+Microtea|jumby pepper|leafy|lance|1.2|D|green||spike|white|1-12|0.8|0.8|1.6|||medicinal native-sa native-na z10-12
+Misodendrum|feathery mistletoe|mound|lance|0.5|S|lime||brush|silver|5-8|1.4|1.6|2.5|slow|green|native-sa z7-9
+Adenogramma||mat|linear|0.5|D|green|||||0.25|0.5|0.7|||native-af z9-11
+Glinus|sweetjuice|mat|spoon|0.7|D|grey||star|cream|1-12|0.25|1.2|0.6|||native-af native-as native-au native-sa z8-12
+Mollugo|carpetweed|mat|spoon|0.8|D|green||star|white|6-10|0.35|1|0.8|||native-sa native-na z8-12
+Paramollugo|threadstem carpetweed|rosette|spoon|1.1|D|green||star|white|1-12|0.6|0.6|1.2|||native-sa native-af z9-12
+Pharnaceum||mound|needle|0.7|E|green||star|white|2-6|0.8|0.9|1.8|medium|brown|native-af z9-10
+Psammotropha||cushion|linear|0.9|E|green||flat|cream|4-9|0.5|0.6|1.2|slow|brown|native-af z8-10
+Hedycarya|pigeonwood, native mulberry|round|toothed|4|E|dark||star|green|2-6|16|11|33|slow|brown|shade native-au z9-11
+Kibara||multi|oval|6|E|dark||star|yellow|1-12|14|10|35|slow|brown|native-as native-au z10-12
+Mollinedia||round|toothed|4|E|dark||star|yellow|1-12|17|12|40|slow|grey|native-sa native-na z10-12
+Palmeria|anchor vine|vine|oval|4|E|green||panicle|cream|1-12|13|5|33|medium|brown|native-au native-as z10-12
+Steganthera||multi|oval|5|E|dark||star|yellow|1-12|13|9|32|slow|grey|native-as native-au z10-12
+Tambourissa||round|oval|4.5|E|dark||cup|cream|1-12|25|18|55|slow|grey|native-af z10-12
+Wilkiea||multi|toothed|4.5|E|dark||star|yellow|8-1|11|8|24|slow|brown|shade native-au z10-12
+Calandrinia|redmaids, rock purslane|mat|linear|1.6|D|green||cup|magenta|2-6|0.45|0.9|1|||native-na native-sa z8-10
+Calyptridium|pussypaws|rosette|spoon|1|D|green||ball|pink|4-8|0.25|0.6|0.6|||wall native-na z5-9
+Cistanthe|rock purslane, pata de guanaco|rosette|spoon|2.5|D|grey||cup|magenta|2-6|1|1.1|2|||roof native-sa z8-11
+Claytonia|spring beauty|clump|lance|2|D|green||star|white|3-6|0.4|0.5|0.9|||shade edible native-na z4-9
+Lewisia|lewisia, bitterroot|rosette|thick|2.3|S|green||star|pink|4-7|0.4|0.6|0.8|slow||roof wall pot native-na z4-8
+Montia|blinks, candyflower|mat|spoon|0.7|D|green||star|white|3-7|0.25|0.6|0.7|||water edible native-na z4-9
+Montiopsis||rosette|linear|1|D|grey||cup|pink|4-7|0.3|0.5|0.7|||wall native-sa z7-9
+Parakeelya|parakeelya|rosette|thick|2|D|green||cup|magenta|1-5|0.6|0.7|1.3|||roof native-au z9-11
+Phemeranthus|fameflower, rock pink|clump|needle|1.3|D|green||star|pink|5-9|0.45|0.5|0.8|||roof wall pot native-na z5-9
+Philippiamra||rosette|spoon|1|D|green||star|pink|2-6|0.25|0.5|0.6|||native-sa z9-10
+Artocarpus|breadfruit, jackfruit|round|oval|10|E|dark|||||42|30|85|fast|brown|edible shade native-as z10-12
+Brosimum|breadnut, ramón|round|oval|5|E|dark|||||48|34|100|medium|grey|edible shade native-na native-sa z10-12
+Dorstenia|dorstenia, contrayerva, shield flower|leafy|oval|5|E|green||star|green|1-12|0.9|0.9|2|slow||indoor pot shade native-af native-sa z10-12
+Ficus|fig|round|oval|5|E|dark|||||32|28|72|fast|grey|shade native-as native-af native-au native-sa z10-12
+Helicostylis||round|oval|5|E|dark|||||42|27|88|medium|grey|native-sa z11-12
+Maclura|osage orange, cockspur thorn, fustic|round|oval|3.5|S|green|yellow||||25|22|48|medium|brown|native-as native-af native-na z8-12
+Morus|mulberry|round|heart|4.5|D|green|yellow||||28|26|48|fast|brown|shade edible native-as z5-9
+Naucleopsis||round|oval|9|E|dark|||||34|22|72|medium|grey|native-sa z11-12
+Paratrophis|milk tree, tūrepo, ewekuri|round|toothed|3|E|green||catkin|green|1-12|16|11|36|medium|pale|native-au native-as z9-12
+Perebea||round|oval|9|E|green|||||22|15|52|medium|grey|native-sa z11-12
+Pseudolmedia||oval|oval|5|E|dark|||||38|24|80|medium|grey|edible native-sa native-na z10-12
+Sorocea||round|holly|5|E|dark|||||15|11|35|slow|grey|native-sa native-na z10-12
+Moringa|moringa, drumstick tree|open|twice|14|D|green||panicle|cream|3-9|18|14|33|fast|pale|edible native-af z10-12
+Musa|banana, plantain|banana|paddle|66|E|green||spike|purple|1-12|11|8|19|fast|green|native-as z9-12
+Myodocarpus||open|pinnate|9|E|dark||flat|white|1-12|15|10|32|slow|grey|native-au z10-12
+Myrica|bayberry, wax myrtle|bush|lance|3|E|green|||||9|8|20|medium|grey|hedge screen native-na native-af native-as z8-11
+Compsoneura||pyramid|oval|6|E|dark||panicle|cream|1-12|22|14|45|medium|brown|native-sa native-na z11-12
+Horsfieldia||pyramid|oval|7.5|E|dark||panicle|yellow|1-12|34|20|75|medium|brown|native-as native-au z10-12
+Iryanthera||pyramid|oval|7.5|E|dark||panicle|yellow|1-12|38|21|80|medium|brown|medicinal native-sa z11-12
+Knema||pyramid|oval|7|E|dark|||||28|17|62|slow|brown|native-as z10-12
+Mauloutchia||pyramid|oval|4|E|dark|||||27|17|60|slow|brown|native-af z10-12
+Myristica|nutmeg|pyramid|oval|7|E|dark||bell|cream|1-12|32|20|72|medium|brown|native-as native-au z10-12
+Otoba|otoba|pyramid|oval|7|E|dark|||||45|26|100|medium|brown|medicinal native-sa native-na z10-12
+Virola|virola, wild nutmeg|pyramid|oval|8|E|dark||panicle|yellow|1-12|48|28|110|fast|brown|medicinal native-sa native-na z10-12
+Aggreflorum|tea tree|multi|lance|1.3|E|green||star|white|4-8|9|7|18|medium|peeling|screen water native-au z9-11
+Angophora|apple myrtle, smooth-barked apple, rough-barked apple|spread|lance|4|E|green||brush|white|4-8|36|32|72|medium|brown|shade native-au z9-11
+Astartea||bush|needle|0.3|E|green||star|white|3-9|4|3.5|8|medium|brown|water native-au z9-11
+Austrobaeckea||bush|needle|0.25|E|green||star|white|2-5|2.7|2.6|5|medium|brown|native-au z9-11
+Babingtonia||bush|needle|0.35|E|green||star|pink|3-7|3.8|3.2|7|medium|brown|native-au z9-11
+Backhousia|lemon myrtle, cinnamon myrtle|round|oval|2.3|E|dark||ball|white|4-8|17|11|38|medium|brown|hedge screen native-au z9-12
+Baeckea|heath myrtle|bush|needle|0.35|E|green||star|white|3-8|3.5|3|7|medium|brown|native-au native-as z9-11
+Balaustion|native pomegranate|sprawl|needle|0.25|E|green||star|pink|1-5|0.9|2.3|1.8|medium|brown|pot native-au z9-11
+Calycolpus||round|oval|2.7|E|dark||star|white|1-12|13|10|28|slow|peeling|edible native-sa z10-12
+Calytrix|fringe myrtle, starflower|bush|needle|0.25|E|green||star|pink|1-6|2.7|2.5|6|medium|brown|pot native-au z9-11
+Campomanesia|gabiroba, guabiroba|round|oval|3|S|green||star|white|9-11|13|10|30|medium|peeling|edible native-sa z9-12
+Chamelaucium|waxflower, Geraldton wax|bush|needle|0.6|E|green||star|pink|1-5|4.5|4.5|8|medium|brown|cutflower pot native-au z9-11
+Corymbia|bloodwood, ghost gum, spotted gum|round|lance|6|E|green||brush|cream|1-12|38|28|78|fast|pale|shade street native-au z9-12
+Darwinia|mountain bell, darwinia|bush|needle|0.4|E|green||bell|red|1-6|2.2|2.5|4.5|medium|brown|pot native-au z9-11
+Decaspermum|silky myrtle|round|oval|2.3|E|dark||star|white|1-12|13|9|34|medium|grey|native-as native-au z10-12
+Enekbatus||bush|needle|0.2|E|green||star|pink|2-5|2.4|2.4|4.5|medium|brown|native-au z9-11
+Eucalyptus|eucalyptus, gum tree, mallee, ironbark, stringybark|open|lance|4.5|E|green||brush|cream|1-12|36|27|80|fast|peeling|shade native-au z9-11
+Eugenia|stopper, eugenia|round|oval|2.6|E|dark||star|white|1-12|14|10|34|slow|grey|hedge edible native-sa native-na native-af z10-12
+Gaudium|coastal tea tree|bush|spoon|0.8|E|grey||star|white|2-6|8|7|17|medium|brown|hedge screen native-au z9-11
+Gossia|lignum, python tree|round|oval|2|E|dark||star|white|4-8|19|12|45|slow|peeling|native-au z10-12
+Homalocalyx||bush|needle|0.2|E|green||star|purple|4-10|2.4|2.2|5|medium|brown|native-au z10-12
+Homoranthus|mouse bush|sprawl|needle|0.35|E|blue||star|yellow|2-7|1.8|3|4|medium|brown|groundcover pot native-au z9-11
+Hypocalymma|myrtle, peach myrtle|bush|linear|0.7|E|green||star|pink|1-4|2.4|2.4|4.5|medium|brown|pot native-au z9-11
+Hysterobaeckea||bush|needle|0.2|E|green||star|white|2-6|3.3|3|6|medium|brown|native-au z9-11
+Kunzea|kunzea, kānuka, muntries|bush|needle|0.35|E|green||brush|white|3-6|7|6|15|fast|peeling|screen native-au z8-11
+Leptospermopsis|tea tree|bush|spoon|0.4|E|grey||star|white|1-4|5|4.5|9|medium|brown|native-au z9-11
+Leptospermum|tea tree|bush|lance|0.6|E|green||star|white|3-6|7|6|14|medium|peeling|hedge screen native-au z8-11
+Lithomyrtus||bush|lance|1|E|green||star|pink|1-12|2.8|2.3|7|slow|brown|native-au z10-12
+Malleostemon||bush|needle|0.2|E|green||star|pink|2-5|2.6|2.6|5|medium|brown|native-au z9-11
+Melaleuca|paperbark, bottlebrush, honey myrtle, tea tree|bush|linear|1.2|E|green||brush|cream|2-7|8|7|20|medium|peeling|hedge screen native-au z9-11
+Metrosideros|rātā, pōhutukawa, 'ōhi'a|round|oval|2|E|dark||brush|red|1-12|20|16|45|slow|grey|shade native-au z9-12
+Micromyrtus|fringed heath myrtle|bush|needle|0.13|E|green||star|white|1-5|2.4|2.4|5|medium|brown|pot native-au z9-11
+Mosiera||bush|oval|1|E|dark||star|white|1-12|6.5|5|14|slow|pale|hedge native-na z10-12
+Myrceugenia|pitra, pitrilla|round|oval|1.7|E|dark||star|white|5-10|13|9|30|slow|brown|hedge native-sa z8-11
+Myrcia|rodwood, guamirim|round|oval|3|E|dark||panicle|white|1-12|15|10|36|slow|peeling|native-sa native-na z10-12
+Myrcianthes|twinberry, Simpson's stopper, arrayán|round|oval|1.7|E|dark||ball|white|1-12|17|13|38|slow|peeling|hedge edible native-sa native-na z9-12
+Myrciaria|guavaberry, camu camu, cambuí|multi|lance|1.7|E|dark||brush|white|1-12|12|9|27|slow|peeling|hedge edible native-sa native-na z10-12
+Neomitranthes||round|oval|3|E|dark||star|white|1-12|19|13|42|slow|grey|native-sa z10-12
+Pileanthus|coppercups|bush|needle|0.2|E|green||star|orange|2-5|2.6|2.6|5|slow|brown|native-au z9-11
+Pimenta|allspice, bay rum tree|column|oval|3.4|E|dark||panicle|white|4-8|20|12|42|slow|peeling|herb native-na z10-12
+Plinia|jaboticaba|round|lance|3.2|E|dark||brush|white|1-12|15|12|36|slow|peeling|edible native-sa native-na z10-12
+Psidium|guava|round|oval|2.8|E|green||star|white|1-12|11|9|24|medium|peeling|edible native-sa native-na z9-12
+Rhodamnia|malletwood, silver myrtle|round|oval|3|E|dark||star|white|1-12|17|11|40|medium|grey|native-au native-as z10-12
+Rhodomyrtus|rose myrtle|bush|oval|3|E|green||star|pink|1-12|9|7|22|medium|brown|edible native-au native-as z9-12
+Rinzia||mound|needle|0.25|E|green||star|white|1-4|1.2|1.9|2.5|medium|brown|native-au z9-11
+Sannantha|heath myrtle|bush|lance|0.9|E|green||star|white|4-9|7.5|6.5|14|fast|brown|hedge screen native-au z9-11
+Scholtzia||bush|round|0.2|E|green||star|pink|2-6|3|3|6|medium|brown|native-au z9-11
+Siphoneugena||round|oval|2.2|E|dark||star|white|1-12|18|12|42|slow|grey|native-sa z10-12
+Syzygium|lilly pilly, rose apple, brush cherry, water berry|round|oval|4|E|dark||brush|white|1-12|30|20|70|medium|brown|hedge screen shade native-as native-au native-af z10-12
+Taxandria|juniper myrtle, wattie, tea myrtle|upright|linear|0.8|E|green||star|white|2-6|7.5|5.5|15|fast|brown|screen water native-au z9-11
+Thryptomene|thryptomene|bush|needle|0.2|E|green||star|pink|11-4|2.8|3|5|medium|brown|cutflower pot native-au z9-11
+Tristaniopsis|water gum, kanuka box|round|lance|4|E|dark||star|yellow|4-9|24|16|55|slow|peeling|street native-as native-au z9-12
+Uromyrtus||multi|lance|1.2|E|dark||star|pink|1-12|8|6|22|slow|grey|native-au native-as z10-12
+Verticordia|featherflower, morrison|bush|needle|0.3|E|green||flat|pink|2-6|2|2|4|medium|brown|cutflower pot native-au z9-11
+Xanthomyrtus||multi|oval|1.1|E|dark||star|yellow|1-12|13|9|34|slow|brown|native-as native-au z10-12
+Xanthostemon|penda|round|spoon|3.8|E|dark||brush|yellow|1-12|22|15|48|medium|grey|native-au native-as z10-12
+Aletris|colicroot, stargrass|rosette|blade|5|S|green||spike|white|5-8|1.3|0.6|2.3|||medicinal native-as native-na z6-9
+Narthecium|bog asphodel|clump|sword|6|D|green|orange|spike|yellow|6-8|0.9|0.6|1.4|||water native-eu native-na native-as z5-9
+Nepenthes|tropical pitcher plant, monkey cups|trail|lance|8|E|green|||||1.8|1.8|9|slow||pot indoor native-as z10-12
+Nitraria|nitre bush|sprawl|spoon|1|D|grey||star|white|5-6|3.5|5.5|6.5|slow|pale|edible native-as native-af native-au z5-10
+Nothofagus|southern beech|round|oval|2.4|E|dark|||||45|32|95|medium|grey|shade native-au native-as native-sa z8-10
+Abronia|sand verbena|mat|oval|1.6|S|green||ball|pink|4-9|0.5|2|1|||groundcover native-na z7-10
+Acleisanthes|trumpets, angel trumpets|sprawl|oval|1|D|grey||trumpet|white|4-10|0.8|2|2|||native-na z7-10
+Boerhavia|spiderling, hogweed, tarvine|mat|oval|1.2|D|green||ball|pink|6-10|0.9|2.3|2|||native-na native-au native-af z8-12
+Bougainvillea|bougainvillea, paper flower|vine|oval|2.8|E|green||flat|magenta|1-12|11|9|25|fast|brown|pot wall screen native-sa z9-12
+Ceodes|bird-catcher tree, parapara|round|oval|8|E|green||panicle|white|1-12|26|18|55|medium|pale|shade native-au native-as z10-12
+Commicarpus||sprawl|heart|1.5|S|green||flat|pink|1-12|2|3|4.5|fast|green|native-af native-as z9-12
+Guapira|blolly, beefwood|round|oval|3.2|E|green||panicle|green|1-12|19|14|45|medium|pale|native-sa native-na z10-12
+Mirabilis|four o'clock, umbrellawort|leafy|heart|2.5|D|green||trumpet|magenta|6-10|1.8|1.8|3.5|||native-na native-sa z6-10
+Neea|saltwood|round|oval|4|E|dark||panicle|pink|1-12|15|10|36|medium|grey|native-sa native-na z10-12
+Pisonia|catchbird tree, cockspur|round|oval|4|E|green||panicle|green|1-12|23|18|50|medium|grey|native-sa native-na native-as z10-12
+Barclaya|orchid lily|under|lance|7|E|bronze||cup|crimson|1-12|0.8|1|1.5|slow||water indoor native-as z10-12
+Nuphar|pond lily, spatterdock, yellow water lily|float|pad|9|D|green||cup|yellow|5-9|0.5|4.5|0.8|fast||water native-na native-as native-eu z4-9
+Nymphaea|water lily|float|pad|9|D|green||star|white|1-12|0.6|5|1|fast||water native-af native-sa native-au native-as z9-12
+Mastixia||pyramid|oval|5|E|dark||panicle|green|1-12|50|28|100|medium|grey|native-as z10-12
+Nyssa|tupelo, black gum|oval|oval|5|D|green|red||||42|26|85|medium|grey|shade native-na native-as z6-10
+Brackenridgea||round|oval|3.5|E|dark||star|pink|1-12|15|10|36|slow|brown|native-as native-au native-af z10-12
+Campylospermum||multi|toothed|6|E|dark||panicle|yellow|1-12|9|7|24|slow|brown|native-af native-as z10-12
+Elvasia||round|oval|4.5|E|dark||panicle|yellow|1-12|19|13|45|slow|grey|native-sa z11-12
+Luxemburgia||upright|toothed|2|E|green||star|yellow|1-12|4.5|3|9|slow|brown|native-sa z10-11
+Ochna|Mickey Mouse plant, ochna, bird's eye bush|bush|toothed|2.7|S|green||star|yellow|8-4|7.5|6|18|slow|brown|pot native-af native-as z9-12
+Ouratea||round|toothed|5|E|dark||panicle|yellow|1-12|13|10|28|slow|grey|native-sa native-na z10-12
+Philomeda||multi|toothed|3.5|E|dark||panicle|yellow|8-2|9|7|22|slow|brown|native-af z10-12
+Quiina||round|toothed|6|E|dark||panicle|cream|1-12|22|14|52|slow|grey|native-sa native-na z11-12
+Rhabdophyllum||multi|oval|3.6|E|dark||panicle|white|1-12|10|7|26|slow|brown|native-af z10-12
+Sauvagesia||leafy|lance|0.8|E|green||star|white|1-12|0.9|0.7|2.5|||water native-sa z10-12
+Tyleria||upright|oval|3.5|E|dark||star|pink|1-12|5.5|3.8|13|slow|brown|native-sa z9-11
+Anacolosa||round|oval|4|E|dark|||||19|13|48|slow|grey|native-as native-af z10-12
+Heisteria||round|oval|5|E|dark||star|red|1-12|22|15|48|medium|grey|native-sa native-na z10-12
+Octoknema||round|oval|8|E|green|||||26|17|62|medium|grey|native-af z10-12
+Olax||multi|oval|2.6|E|green||star|white|1-12|11|8|28|slow|grey|native-af native-as native-au z10-12
+Strombosia||oval|oval|5.5|E|dark|||||38|22|80|slow|grey|native-af native-as z10-12
+Ximenia|sour plum, tallow wood, hog plum|bush|oval|1.9|S|grey||star|white|2-10|9|8|18|slow|grey|edible native-af native-na native-sa z10-12
+Chionanthus|fringe tree|round|oval|4.5|E|dark||panicle|white|1-12|25|17|55|slow|grey|native-as native-af native-sa z9-12
+Chrysojasminum|yellow jasmine|arch|three|1.8|S|green||trumpet|yellow|4-7|4.5|4.5|9|medium|green|native-as native-eu z7-10
+Forestiera|swamp privet, desert olive|bush|oval|1.4|S|green|yellow|ball|yellow|2-5|8|8|15|medium|pale|hedge screen native-na z7-11
+Forsythia|forsythia, golden bells|arch|toothed|3.5|D|green|purple|star|yellow|3-4|7|7|10|fast|yellow|hedge screen cutflower native-as z5-8
+Fraxinus|ash|oval|pinnate|10|D|green|yellow||||48|34|80|medium|grey|shade street native-na native-as native-eu z5-9
+Jasminum|jasmine|vine|oval|2.3|E|green||star|white|1-12|9|5|20|fast|green|pot wall native-as native-af native-au z9-12
+Ligustrum|privet|bush|oval|2.2|E|green||panicle|white|5-7|9|7.5|17|fast|grey|hedge screen toxic native-as z7-10
+Menodora|menodora, twinberry|leafy|lance|0.8|D|green||star|yellow|4-9|1|1.2|2|||native-na native-sa native-af z7-10
+Noronhia|Madagascar olive|round|oval|3.3|E|dark||star|cream|1-12|15|11|34|slow|grey|native-af z10-12
+Notelaea|mock olive, maire|round|lance|3|E|dark||star|cream|3-10|13|9|32|slow|grey|native-au z9-12
+Olea|olive, ironwood|round|lance|3|E|dark||panicle|white|1-12|25|20|50|slow|grey|hedge shade native-af native-as z9-12
+Osmanthus|tea olive, sweet olive, devilwood|bush|oval|3.4|E|dark||ball|white|9-4|11|8.5|22|slow|grey|hedge screen native-as z7-10
+Schrebera|weaver's beam tree, wooden pear|round|pinnate|7|S|green||trumpet|white|1-12|25|19|50|medium|grey|native-af native-as native-sa z10-12
+Syringa|lilac|bush|heart|3.3|D|green||panicle|lavender|5-6|10|9|15|medium|grey|hedge screen cutflower native-as z3-7
+Tetrapilus||round|oval|3.8|E|dark||panicle|cream|1-12|15|11|34|slow|grey|native-as z9-12
+Camissonia|suncup|leafy|linear|0.9|D|green||star|yellow|3-6|0.5|0.4|1.1|||native-na z7-10
+Camissoniopsis|suncup, beach suncup|mat|lance|1.2|D|grey||star|yellow|3-7|0.4|1.3|1|||native-na z8-10
+Chylismia|browneyes, suncup|rosette|pinnate|3.5|D|green||star|yellow|2-5|1.2|0.7|2.5|||native-na z7-10
+Circaea|enchanter's nightshade|leafy|heart|2.5|D|green||spike|white|6-8|1.2|0.9|2.2|||shade native-as native-na native-eu z4-8
+Clarkia|clarkia, godetia, farewell-to-spring|leafy|lance|1.7|D|green||cup|pink|5-7|1.6|0.9|2.8|||cutflower pot native-na z8-10
+Epilobium|willowherb|leafy|lance|1.3|D|green||star|pink|6-9|1|0.8|2.3|||water native-na native-eu native-as native-au native-sa z4-9
+Fuchsia|fuchsia|bush|oval|2.7|E|green||bell|red|1-12|5|4|11|fast|brown|pot shade native-sa z9-11
+Gayophytum|groundsmoke|leafy|linear|1.1|D|green||star|white|6-8|0.9|0.7|2|||native-na z4-8
+Lopezia|mosquito flower|leafy|oval|1.4|D|green||star|pink|9-3|1.8|1.3|4|||pot native-na z9-11
+Ludwigia|primrose-willow, water primrose, seedbox|leafy|lance|3|S|green||star|yellow|6-10|2.7|1.8|6|fast||water native-sa native-na z8-12
+Oenothera|evening primrose, sundrops|leafy|lance|2.7|D|green||cup|yellow|5-9|1.4|1.2|3.2|||native-na native-sa z5-9
+Botrychium|moonwort, grape fern|fern|frond|3|D|green|||||0.45|0.35|0.9|slow||shade native-na native-as z3-8
+Ophioglossum|adder's-tongue fern|petiole|oval|2|D|green|||||0.35|0.3|0.8|slow||native-as native-af native-au native-sa native-na z8-12
+Agonandra|ivorywood, pau-marfim|round|oval|2.8|E|green|||||24|18|48|slow|grey|native-sa native-na z10-12
+Aa||rosette|lance|2.5|E|green||spike|white|1-12|0.9|0.4|1.5|||native-sa z7-9
+Acanthophippium||petiole|oval|13|E|green||orchid|yellow|4-7|1.6|1.5|2.6|||indoor pot shade native-as native-au z10-12
+Acianthera||spray|oval|3|E|green||orchid|crimson|1-12|0.4|0.5|1.2|||indoor pot native-sa native-na z10-12
+Acianthus|mosquito orchid, gnat orchid|rosette|heart|1.1|D|green||orchid|crimson|10-3|0.35|0.2|0.7|||shade native-au z9-11
+Acineta||spray|oval|16|E|green||orchid|yellow|3-8|1.6|1.8|2.4|||indoor pot native-na native-sa z10-12
+Acriopsis||spray|linear|5.5|E|green||orchid|cream|1-12|0.9|0.8|1.6|||indoor pot native-as native-au z11-12
+Adenoncos||leafy|thick|0.9|E|green||orchid|green|1-12|0.35|0.35|0.9|slow||indoor pot native-as z11-12
+Aerangis|aerangis, angraecoid orchid|spray|oval|4.2|E|dark||orchid|white|1-12|0.6|0.7|1.1|||indoor pot native-af z10-12
+Aeranthes||spray|strap|8|E|green||orchid|green|1-12|0.8|1.1|1.8|||indoor pot native-af z10-12
+Aerides|fox brush orchid, cat's-tail orchid|spray|strap|9|E|green||spike|pink|4-9|1.3|1.3|2.8|||indoor pot native-as z10-12
+Aeridostachya||spray|strap|9|E|green||spike|crimson|1-12|0.9|0.9|1.6|||indoor pot native-as native-au z10-12
+Aglossorrhyncha||leafy|lance|1.4|E|green||orchid|green|1-12|0.9|0.8|2|||native-as native-au z10-12
+Agrostophyllum||leafy|linear|4.5|E|green||ball|white|1-12|1.5|1.1|3|||native-as native-au native-af z10-12
+Alatiliparis||spray|strap|4|E|green||orchid|orange|1-12|0.5|0.5|1|||native-as z10-12
+Altensteinia||rosette|strap|9|E|green||spike|green|1-12|1.7|0.9|3|||native-sa z8-10
+Anacamptis|pyramidal orchid, green-winged orchid|rosette|lance|4.5|D|green||spike|purple|4-6|0.9|0.4|1.6|||lawn native-eu native-as z6-9
+Anacamptorchis||rosette|lance|4.5|D|green||spike|pink|4-6|1|0.45|1.6|||native-eu z7-9
+Anathallis||spray|oval|1.5|E|green||orchid|crimson|1-12|0.3|0.35|0.7|||indoor pot native-sa native-na z10-12

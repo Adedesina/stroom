@@ -1,0 +1,420 @@
+Calocephalus|beauty-heads, cushion bush|leafy|linear|1.3|E|silver||head|yellow|4-8|1|0.9|1.8|||native-au z8-11
+Calotis|burr-daisy|leafy|spoon|1|S|green||daisy|yellow|3-9|0.8|0.8|1.5|||native-au z8-11
+Calycadenia|western rosinweed, calycadenia|leafy|linear|2|D|green||daisy|white|5-9|1.3|0.6|2.3|||native-na z7-10
+Camchaya||leafy|oval|2.5|D|green||head|purple|9-12|1.5|0.9|3|||native-as z10-12
+Campuloclinium|pompom weed|leafy|toothed|3|D|green||head|pink|6-10|3|1.2|5|||native-sa z8-11
+Carduncellus|blue thistle|rosette|pinnate|4.5|D|green||head|lavender|5-7|0.5|0.9|1.2|||native-eu z6-9
+Carduus|thistle, plumeless thistle, musk thistle|leafy|holly|6|D|green||head|magenta|5-8|2.8|1.2|5.5|||native-eu z4-9
+Carlina|carline thistle|rosette|holly|5|D|green||daisy|silver|7-9|0.9|0.9|1.8|||cutflower native-eu z4-8
+Carpesium|carpesium|leafy|oval|6|D|green||head|yellow|7-10|2|1.3|4|||shade native-as z6-9
+Carthamus|safflower, distaff thistle|leafy|holly|3.5|D|green||head|yellow|6-8|2|1|3.5|||cutflower native-eu z6-10
+Cassinia|cassinia, cauliflower bush|bush|needle|0.6|E|dark||flat|white|10-3|5.5|4.5|10|medium|brown|native-au z8-10
+Celmisia|New Zealand daisy, mountain daisy, tikumu|clump|lance|6.5|E|silver||daisy|white|5-8|0.9|1.1|1.4|||native-au z6-8
+Centaurea|knapweed, cornflower, star-thistle, centaury|leafy|lance|5|D|green||head|purple|6-8|1.9|1.3|3.2|||cutflower native-eu z4-9
+Centauropsis||bush|lance|3|E|green||head|purple|1-12|5|4|10|medium|brown|native-af z10-12
+Centipeda|sneezeweed, sneezewort|mat|toothed|0.5|D|green|||||0.25|0.9|0.6|||medicinal native-au z8-12
+Chaenactis|pincushion, dustymaiden|leafy|cut|2|D|grey||head|white|3-7|0.9|0.6|1.6|||native-na z5-10
+Chaetanthera||leafy|spoon|0.8|D|green||daisy|yellow|4-7|0.5|0.5|1|||native-sa z8-10
+Chaetopappa|least daisy, white aster|clump|linear|0.6|D|grey||daisy|white|3-8|0.5|0.5|0.9|||native-na z5-10
+Chaptalia|sunbonnets, chaptalia|rosette|spoon|4|E|green||daisy|white|2-9|0.8|0.6|1.3|||native-sa native-na z8-12
+Cheirolophus|cheirolophus, Canary knapweed|bush|lance|4.5|E|green||head|pink|4-8|3.5|3|7|medium|pale|native-eu native-af z9-11
+Chersodoma||bush|oval|1.2|E|silver||head|yellow|5-9|1.3|1.3|2.5|slow|pale|native-sa z8-10
+Chiliadenus|goldy-locks, stinkaster|mound|oval|0.8|E|grey||head|yellow|7-12|1.1|1.4|2|medium|brown|native-eu z8-11
+Chimantaea||yucca|linear|4.5|E|dark||head|yellow|1-12|4.5|1.8|10|slow|grey|native-sa z9-11
+Chionolaena||bush|linear|0.9|E|silver||head|white|1-12|1.5|1.3|3|slow|pale|native-sa z9-11
+Chondrilla|skeletonweed, gum succory|leafy|linear|2.2|D|green||daisy|yellow|7-9|2.5|1.5|4|||native-eu z5-9
+Chresta||clump|lance|7|E|silver||globe|purple|1-12|2.3|1.5|5|medium|grey|native-sa z10-12
+Chromolaena|Siam weed, thoroughwort|bush|toothed|3|E|green||flat|lavender|9-2|4.5|3.5|9|fast|green|native-sa native-na z9-12
+Chrysanthellum||leafy|cut|1.5|D|green||daisy|yellow|1-12|0.7|0.7|1.4|||medicinal z10-12
+Chrysanthemum|chrysanthemum, mum|mound|oak|2|D|green||daisy|white|9-11|1.8|2|3|||cutflower pot native-as z5-9
+Chrysocephalum|everlasting, yellow buttons, common everlasting|leafy|lance|1.4|E|silver||flat|gold|3-10|1.1|1.5|2|||groundcover native-au z8-11
+Chrysocoma|bitterbush, goldilocks|bush|linear|0.6|E|green||head|yellow|3-8|1.6|1.7|3|medium|brown|native-af z9-11
+Chrysolaena||leafy|lance|3|D|green||head|purple|1-12|2.5|1.3|5|||native-sa z9-12
+Chrysopsis|golden aster|leafy|lance|3|D|green||daisy|yellow|8-11|1.8|1.3|3|||native-na z6-10
+Chrysothamnus|rabbitbrush|bush|linear|1.3|D|green||panicle|yellow|7-10|2.2|2.3|4|medium|pale|native-na z4-9
+Chuquiraga|flower of the Andes, chuquiraga|bush|holly|0.6|E|dark||head|orange|5-9|2.7|2.7|6|slow|brown|native-sa z8-10
+Cicerbita|blue sow-thistle|leafy|pinoak|7|D|green||daisy|blue|7-9|3.8|1.9|6|||native-eu z4-8
+Cineraria|wild cineraria|leafy|maple|1.4|E|green||daisy|yellow|1-12|1.4|1.6|2.8|medium|green|native-af z9-11
+Cirsium|thistle, plume thistle|leafy|holly|8|D|green||head|purple|6-9|3|1.7|5|||z4-9
+Cissampelopsis||vine|heart|4.5|E|green||panicle|cream|10-3|15|7|35|fast|green|native-as z9-12
+Clibadium|guaco, jackass breadnut|bush|toothed|6.5|E|green||flat|white|1-12|7|6|15|fast|brown|native-sa toxic z10-12
+Coreopsis|tickseed, coreopsis|clump|lance|3.2|D|green||daisy|yellow|6-9|2|1.4|3.5|||cutflower native-na z4-9
+Coronidium|everlasting, paper daisy|clump|lance|2.7|E|grey||daisy|yellow|3-8|1.3|1|2.5|||native-au z8-11
+Corymbium|plampers|clump|linear|8|E|green||flat|purple|4-7|0.9|0.7|1.5|||native-af z9-10
+Cosmos|cosmos|leafy|cut|4.5|D|green||daisy|pink|7-10|3|1.6|6|||cutflower native-na z8-11
+Cota|dyer's chamomile, golden marguerite|leafy|cut|2.2|D|green||daisy|white|5-8|1.5|1.2|2.5|||native-eu z5-9
+Cotula|water buttons, buttonweed, brass buttons|mat|cut|1|E|green||head|yellow|3-10|0.4|0.9|0.9|||groundcover z8-10
+Cousinia||leafy|holly|6|D|grey||head|purple|6-8|2|1.2|4|||native-as z5-9
+Craspedia|billy buttons, woollyheads, drumsticks|clump|lance|5|D|green||globe|yellow|4-8|1.4|0.8|2.2|||cutflower native-au z7-10
+Crassocephalum|fireweed, ebolo, thickhead|leafy|toothed|4.2|D|green||head|orange|1-12|2.4|1.1|4.5|||edible native-af z10-12
+Crassothonna|ruby necklace|mat|thick|1.2|E|blue||daisy|yellow|5-10|0.5|1.2|1.2|medium||pot native-af z9-11
+Cremanthodium|nodding Himalayan daisy|petiole|heart|3|D|green||daisy|yellow|6-9|0.9|0.7|1.6|||native-as z5-7
+Crepidiastrum||rosette|spoon|3.5|D|green||daisy|yellow|8-11|0.9|0.8|2|||native-as z7-10
+Crepis|hawksbeard|rosette|pinoak|5|D|green||daisy|yellow|5-8|1.5|0.8|2.7|||z4-9
+Critonia||bush|oval|6|E|green||panicle|white|11-4|10|7|20|fast|brown|native-na z10-12
+Critoniopsis||multi|oval|5|E|green||panicle|lavender|1-12|18|13|40|medium|brown|native-sa z10-12
+Cronquistianthus||bush|toothed|2|E|green||flat|pink|4-9|5|4|9|medium|brown|native-sa z9-11
+Culcitium||clump|lance|6|E|silver||head|yellow|1-12|1|0.8|2.3|||native-sa z8-10
+Cullumia|snakethistle|bush|holly|0.5|E|green||daisy|yellow|1-7|1.6|1.8|3|medium|brown|native-af z9-10
+Curio|string of pearls, blue chalksticks, Senecio|mat|thick|2|E|blue||head|white|6-12|0.8|1.8|1.8|medium|green|pot indoor native-af z9-11
+Cyanthillium|little ironweed|leafy|oval|1.7|D|green||head|lavender|1-12|1.7|0.9|3.5|||medicinal native-as z10-12
+Cynara|artichoke, cardoon, wild artichoke|clump|cut|18|D|grey||head|violet|5-8|2.8|2.8|5.5|||native-eu z7-10
+Dahlia|dahlia|leafy|pinnate|9|D|green||daisy|lavender|7-10|4|2.3|8|||cutflower native-na z8-11
+Dasycondylus||bush|toothed|4|E|green||flat|lavender|1-12|4.5|3.5|8|medium|brown|native-sa z10-12
+Dasyphyllum||multi|oval|1.8|E|green||head|white|1-12|9|7|25|medium|grey|native-sa z9-12
+Decachaeta||bush|toothed|4.5|E|green||panicle|white|11-4|5|4|9|fast|brown|native-na z10-12
+Decaneuropsis|curtain creeper, vernonia creeper|vine|lance|3.5|E|green||panicle|lavender|10-3|14|8|35|fast|brown|wall native-as z10-12
+Deinandra|tarweed, tarplant|leafy|linear|1.8|D|green||daisy|yellow|5-10|1.6|1.2|3|||native-na z8-10
+Dendrophorbium||bush|lance|7|E|green||flat|yellow|1-12|7|5.5|14|fast|green|native-sa z9-11
+Dendrosenecio|giant groundsel, tree groundsel|yucca|spoon|22|E|green||panicle|yellow|1-12|13|6|25|slow|dark|native-af z9-10
+Dendroviguiera||bush|lance|4|E|green||daisy|yellow|9-2|6.5|5.5|13|fast|brown|native-na z9-12
+Desmanthodium||bush|oval|4|D|green||head|white|7-11|4|3|7|medium|green|native-na z9-11
+Dicoma||clump|lance|2.5|D|grey||head|white|1-12|0.9|1|2|||medicinal native-af z9-12
+Dimerostemma||leafy|oval|3.5|D|green||daisy|yellow|1-12|3|1.8|6|||native-sa z10-12
+Dimorphotheca|African daisy, Cape marigold, rain daisy|mound|toothed|2.4|E|green||daisy|white|2-8|1|1.6|1.8|fast|green|pot native-af z9-11
+Diplostephium||bush|linear|1|E|dark||daisy|white|1-12|3.5|3|8|slow|brown|native-sa z8-10
+Distephanus||bush|oval|2.3|E|grey||head|yellow|1-12|6|5|14|medium|pale|native-af z10-12
+Disynaphia||bush|linear|1.6|E|green||flat|pink|1-12|3.5|2.5|6|medium|brown|native-sa z9-11
+Dolomiaea||rosette|pinoak|7|D|green||head|purple|7-9|0.5|1.2|1.2|||medicinal native-as z5-7
+Doronicum|leopard's bane|clump|heart|4|D|green||daisy|yellow|4-7|1.8|1.3|3|||cutflower native-eu z4-8
+Dubautia|naenae, kupaoa|bush|lance|3|E|green||panicle|yellow|1-12|6|4.5|15|slow|brown|z10-12
+Dubyaea||leafy|toothed|4|D|green||daisy|yellow|7-10|1.3|0.8|2.5|||native-as z6-8
+Duhaldea||bush|oval|5.5|E|grey||flat|yellow|8-12|5|4|9|medium|brown|medicinal native-as z8-11
+Echinacea|coneflower, purple coneflower|clump|lance|7|D|green||daisy|pink|6-9|2.8|1.4|4|||cutflower medicinal native-na z3-9
+Echinops|globe thistle|leafy|pinoak|9|D|grey||globe|blue|7-9|3.3|1.8|5.5|||cutflower native-eu native-as z3-9
+Elaphandra||sprawl|oval|3|E|green||daisy|yellow|1-12|2.5|4|6|medium|green|native-sa z10-12
+Elekmania||bush|toothed|2.5|E|dark||flat|yellow|1-12|5|4|10|medium|brown|native-na z10-11
+Elephantopus|elephant's foot|rosette|spoon|6.5|D|green||head|lavender|8-11|1.4|1.2|2.8|||medicinal z7-12
+Emilia|tassel flower, Flora's paintbrush, lilac tasselflower|leafy|oak|3|D|green||head|magenta|1-12|1.2|0.6|2.2|||native-af z10-12
+Encelia|brittlebush, bush sunflower, encelia|mound|oval|1.7|E|grey||daisy|yellow|2-7|3|3.3|5|fast|pale|native-na native-sa z8-11
+Epilepis||bush|cut|2.5|D|green||daisy|yellow|7-11|2|1.8|4|medium|green|native-na z9-11
+Erechtites|burnweed, fireweed|leafy|pinoak|5.5|D|green||head|cream|7-11|3.3|1.1|6.5|||z5-12
+Eremanthus|candeia|multi|oval|4|E|silver||panicle|lavender|6-10|14|10|28|slow|pale|native-sa z10-12
+Eremosis||multi|oval|4.5|D|green||panicle|lavender|11-4|12|9|23|medium|brown|native-na z10-12
+Ericameria|goldenbush, turpentine bush, rubber rabbitbrush|bush|linear|1.4|E|green||panicle|yellow|8-11|2.6|3|4.5|medium|brown|native-na z5-10
+Erigeron|fleabane|leafy|spoon|2.2|D|green||daisy|lavender|5-8|0.9|0.9|1.6|||native-na z4-9
+Eriocephalus|Cape snow bush, wild rosemary|bush|needle|0.4|E|silver||daisy|white|11-4|2.4|2.6|4|medium|brown|native-af z9-11
+Eriophyllum|woolly sunflower, golden yarrow|mound|cut|1.4|E|silver||daisy|yellow|4-8|1.1|1.4|2|medium|pale|native-na z6-10
+Erlangea||leafy|lance|2.5|D|green||head|purple|1-12|1.7|1|3.5|||native-af z10-12
+Erythrocephalum||leafy|lance|4|D|green||head|red|1-12|1.6|0.9|3|||native-af z10-12
+Eschenbachia||leafy|oak|3|D|green||head|cream|1-12|1.8|0.8|3.5|||z9-12
+Espeletia|frailejon, big monk|yucca|lance|15|E|silver||daisy|yellow|8-1|4.5|2.6|11|slow|dark|native-sa z9-10
+Ethulia||leafy|lance|3|D|green||flat|lavender|1-12|2.3|1.2|4|||native-af z10-12
+Eucephalus|aster, eucephalus|leafy|lance|2.6|D|green||daisy|violet|7-9|2.5|1.6|4.5|||native-na z5-8
+Euchiton|cudweed, creeping cudweed|rosette|lance|2|S|silver||head|brown|5-9|0.6|0.5|1.3|||native-au z7-11
+Eupatoriastrum||leafy|heart|5|D|green||head|white|10-3|3.5|2|6|||native-na z10-12
+Eupatorium|thoroughwort, boneset, hemp agrimony|leafy|lance|4|D|green||flat|white|7-10|3.7|2|6|||native-na native-as z4-9
+Eurybia|wood aster, aster|clump|lance|4|D|green||daisy|lavender|8-10|1.9|1.5|3.2|||shade native-na z4-8
+Euryops|bush daisy, euryops|mound|feathery|1.2|E|green||daisy|yellow|1-7|3|3|6|medium|brown|native-af z8-11
+Euthamia|grass-leaved goldenrod, goldentop|leafy|linear|3|D|green||flat|yellow|8-10|2.6|2|4|||native-na z4-9
+Faberia||clump|oval|5|D|dark||head|purple|7-10|1.6|1|3|||shade native-as z8-10
+Felicia|blue daisy, felicia, kingfisher daisy|mound|lance|0.9|E|green||daisy|blue|3-10|1.2|1.5|2.3|medium|green|pot native-af z9-11
+Filago|cudweed, cottonrose|leafy|lance|0.7|D|silver||globe|cream|5-8|0.5|0.4|1|||native-eu z6-10
+Flaveria|yellowtops|leafy|lance|3|D|green||flat|yellow|1-12|2.2|1.7|4|||native-na z8-12
+Fleischmannia|slender thoroughwort|leafy|toothed|2|D|green||flat|lavender|1-12|2|1.6|4|||native-na native-sa z9-12
+Flourensia|tarbush, tarwort|bush|oval|2|S|green||daisy|yellow|8-12|3.5|3.3|6|slow|dark|native-na native-sa z8-10
+Frappieria||bush|lance|3|E|green||flat|white|1-12|4.5|4|9|medium|brown|native-af z10-12
+Gaillardia|blanket flower, Indian blanket|clump|lance|4|D|grey||daisy|orange|5-9|1.4|1.1|2.2|||cutflower native-na z3-10
+Galatella|goldilocks aster, galatella|leafy|linear|1.8|D|green||daisy|lavender|7-10|1.8|1.3|3|||native-eu native-as z4-8
+Galinsoga|gallant soldier, quickweed|leafy|toothed|1.8|D|green||daisy|white|5-11|1.1|0.9|2|||edible native-sa z6-12
+Galinsogeopsis|rock daisy|leafy|toothed|1.6|D|green||daisy|yellow|1-12|1|1.1|2|||native-na z9-11
+Gamochaeta|cudweed, everlasting|rosette|spoon|2.2|D|silver||spike|brown|3-8|0.8|0.5|1.6|||native-sa native-na z6-11
+Gazania|gazania, treasure flower|rosette|lance|4|E|green||daisy|orange|3-11|0.6|0.9|0.9|||groundcover pot native-af z8-11
+Geigeria|vomitbush, vermeerbos|leafy|linear|1.6|D|grey||daisy|yellow|1-12|0.8|0.9|1.8|||toxic native-af z9-12
+Gelasia|viper's grass|clump|linear|6|D|grey||daisy|yellow|5-7|0.7|0.6|1.6|||native-as native-eu z5-9
+Gerbera|gerbera, Barberton daisy, Transvaal daisy|rosette|lance|6|E|green||daisy|white|3-10|1|0.8|1.7|||cutflower native-af z8-11
+Glossocardia||clump|cut|1.8|D|green||daisy|yellow|1-12|0.5|0.5|1.1|||z10-12
+Gnaphaliothamnus||mound|linear|0.7|E|silver||head|white|10-4|1|1.2|2.2|slow|pale|native-na z8-10
+Gnaphalium|cudweed|leafy|linear|1.3|D|silver||head|brown|6-10|0.6|0.5|1.4|||z4-10
+Gnephosis||leafy|linear|0.6|D|green||head|yellow|2-6|0.4|0.4|0.9|||native-au z8-10
+Gochnatia||bush|oval|1.6|E|green||head|yellow|1-12|5.5|4.5|13|slow|grey|native-sa native-na z9-12
+Gongylolepis||bush|spoon|5|E|dark||head|white|1-12|7|5.5|18|slow|brown|native-sa z10-12
+Gorteria|beetle daisy|mat|linear|1.5|D|green||daisy|orange|2-5|0.4|0.9|0.7|||native-af z9-10
+Grangea||mat|oak|2|D|green||globe|yellow|11-5|0.5|1.3|1.2|||medicinal native-as native-af z10-12
+Graphistylis||leafy|heart|5|E|green||flat|yellow|11-4|4.3|2.5|8|||native-sa z9-11
+Grazielia||bush|lance|2|E|green||flat|white|1-12|4|3|7|medium|brown|native-sa z9-11
+Grindelia|gumweed, gumplant|leafy|spoon|2.8|D|green||daisy|yellow|6-10|1.9|1.5|3.2|||medicinal native-na native-sa z4-9
+Guardiola|Apache plant|leafy|oval|2|D|blue||head|white|3-10|2.5|2.2|4.5|||native-na z8-11
+Gundelia|tumble thistle, akkoub|clump|cut|10|D|green||head|purple|3-6|1.4|1.4|2.2|||edible native-as z6-9
+Gutenbergia||leafy|lance|1.8|D|green||head|purple|1-12|1.4|0.9|3|||native-af z10-12
+Gutierrezia|snakeweed, matchweed|mound|linear|1.1|S|green||panicle|yellow|7-11|1.5|1.8|2.6|medium|pale|native-na native-sa z4-10
+Gymnanthemum|bitterleaf, tree vernonia|multi|oval|5.5|E|green||panicle|white|10-3|11|9|23|fast|grey|medicinal native-af z9-12
+Gynoxys||multi|oval|3.3|E|dark||flat|yellow|1-12|11|8|24|slow|brown|native-sa z9-10
+Gynura|velvet plant, purple passion plant, gynura|leafy|toothed|4|E|green||head|orange|10-5|1.8|1.8|3.5|||pot indoor native-as z9-12
+Haplocarpha|one-fruit daisy|rosette|oval|6|E|green||daisy|yellow|8-4|0.7|0.9|1.2|||groundcover native-af z7-11
+Haplopappus||mound|toothed|1.3|E|green||daisy|yellow|4-10|1.5|1.6|3|medium|brown|native-sa z8-10
+Hazardia|bristleweed, goldenbush|bush|toothed|1.6|E|grey||head|yellow|7-11|2.4|2.6|4|medium|brown|native-na z8-10
+Hebeclinium||bush|heart|5|E|green||flat|lavender|1-12|5|4|10|fast|green|native-sa z10-12
+Helenium|sneezeweed, Helen's flower|leafy|lance|3.6|D|green||daisy|yellow|6-9|2.3|1.3|4|||cutflower native-na z4-9
+Helianthella|little sunflower, helianthella|clump|lance|8|D|green||daisy|yellow|5-8|2.3|1.5|3.5|||native-na z4-8
+Helianthus|sunflower|leafy|lance|6|D|green||daisy|yellow|7-10|5|2.3|7.5|||cutflower native-na z4-9
+Helichrysum|everlasting, curry plant, licorice plant, strawflower|mound|spoon|1.4|E|silver||flat|yellow|5-9|1.3|1.6|2.5|medium|pale|native-af native-eu z8-11
+Heliopsis|oxeye, false sunflower|leafy|toothed|3.7|D|green||daisy|yellow|6-9|2.7|1.8|3.8|||cutflower native-na z4-9
+Helminthotheca|oxtongue|leafy|lance|5|D|green||daisy|yellow|6-10|2|1.1|3|||native-eu z6-10
+Helogyne||bush|linear|0.8|E|green||head|white|11-5|2.5|2.2|5|slow|brown|native-sa z9-10
+Hertia||sprawl|spoon|1.7|E|blue||daisy|yellow|3-7|1.2|2.3|2.2|medium|pale|native-af native-as z8-11
+Heterocondylus||sprawl|toothed|3.5|E|green||flat|lavender|1-12|3.7|3.5|8|medium|green|native-sa z10-12
+Heterosperma||leafy|cut|1.5|D|green||daisy|yellow|8-11|0.9|0.6|1.8|||native-na z8-11
+Heterotheca|golden aster, camphorweed, telegraph weed|leafy|lance|1.6|D|grey||daisy|yellow|6-10|1.4|1.4|2.4|||native-na z4-10
+Hieracium|hawkweed|clump|lance|4|D|green||daisy|yellow|6-9|1.8|0.7|3.2|||native-eu z4-8
+Hilliardiella|silver vernonia|clump|oval|1.7|D|silver||flat|purple|9-3|1.8|1.2|3.2|||medicinal native-af z9-11
+Hinterhubera||bush|needle|0.35|E|grey||head|white|1-12|1.5|1.4|3|slow|brown|native-sa z9-10
+Hippia|rankals|sprawl|cut|1.5|E|green||flat|yellow|7-12|1.7|2.2|3|medium|green|native-af z9-10
+Hippolytia||clump|cut|1.4|D|silver||flat|yellow|7-9|0.5|0.6|1|||native-as z4-7
+Hofmeisteria||mound|pinoak|1.3|S|green||head|lavender|1-12|1.3|1.6|2.5|||native-na z9-11
+Hubertia|ambaville|bush|toothed|0.9|E|green||flat|yellow|9-3|4.3|3.5|10|medium|brown|native-af z10-11
+Humbertacalia||vine|toothed|2.5|E|green||panicle|yellow|1-12|10|5|22|medium|green|native-af z10-12
+Hyalosperma|sunray|leafy|linear|0.6|D|green||daisy|white|2-6|0.4|0.3|0.8|||native-au z8-10
+Hymenolepis|coulterbush|bush|feathery|2|E|green||flat|yellow|4-8|3.5|2.8|6|fast|brown|native-af z9-10
+Hymenopappus|woollywhite, hymenopappus|clump|cut|4|D|grey||flat|white|4-7|1.7|0.8|3|||native-na z4-9
+Hymenostephium||leafy|oval|2.4|D|green||daisy|yellow|8-12|2|1.4|4|||native-na z10-12
+Hymenothrix|thimblehead|leafy|cut|2.4|D|green||daisy|yellow|7-11|1.7|0.8|3|||native-na z7-10
+Hymenoxys|rubberweed, bitterweed|clump|cut|3.5|D|green||daisy|yellow|5-9|1.3|1|2.4|||toxic native-na z4-9
+Hypericophyllum||leafy|oval|4|D|green||head|orange|1-12|3|1.5|5|||native-af z10-12
+Hypochaeris|cat's ear|rosette|pinoak|4.6|S|green||daisy|yellow|5-10|0.9|0.8|1.8|||native-sa native-eu z5-9
+Hysterionica||clump|linear|1.3|E|green||daisy|yellow|9-4|0.8|0.8|1.5|||native-sa z8-11
+Ichthyothere||bush|oval|4.5|E|green||head|white|1-12|3.8|2.5|7.5|medium|green|toxic native-sa z10-12
+Ifloga||leafy|linear|0.5|D|silver|||||0.3|0.3|0.6|||z8-11
+Inula|elecampane, inula|leafy|lance|6|D|green||daisy|yellow|6-9|2|1.5|4.5|||native-eu native-as z4-8
+Inulanthera||bush|cut|1.6|E|green||flat|yellow|10-4|3.5|2.8|6|medium|brown|native-af z9-10
+Iphiona||mound|linear|0.8|E|grey||head|yellow|3-9|1.2|1.4|2.4|medium|pale|native-as native-af z8-11
+Isocoma|jimmyweed, goldenbush|bush|linear|1.3|E|green||flat|yellow|7-11|2|2.3|4|medium|pale|native-na z7-10
+Isostigma||clump|cut|4|D|green||daisy|crimson|9-3|1.2|0.7|2.3|||native-sa z9-11
+Iva|marsh elder, sumpweed|leafy|lance|2.4|D|green|||||2.8|2.5|5|||native-na z6-10
+Ixeridium||clump|lance|4|D|green||daisy|yellow|4-8|0.9|0.6|1.6|||native-as z6-10
+Ixeris|rabbit milkweed, creeping lettuce|rosette|lance|2.5|D|green||daisy|yellow|4-8|0.5|0.9|1|||native-as z5-9
+Jacobaea|ragwort, dusty miller|clump|pinnate|5|D|green||daisy|yellow|6-9|2.2|1.2|4|||toxic native-eu native-as z5-9
+Jaegeria||leafy|oval|1.2|D|green||daisy|yellow|6-12|0.8|0.7|1.6|||native-na native-sa z9-12
+Jungia||vine|fig|4|E|green||panicle|cream|1-12|8|4.5|18|medium|green|native-sa z9-11
+Jurinea|jurinea|clump|pinnate|5|D|grey||head|purple|5-8|1.4|0.9|2.7|||native-as native-eu z4-8
+Kaunia||bush|toothed|4.5|E|green||panicle|white|5-10|7.5|6|15|fast|brown|native-sa z9-11
+Keysseria||mat|spoon|0.8|E|green||daisy|white|1-12|0.35|0.5|0.8|||z9-11
+Klasea|saw-wort|clump|pinnate|6|D|green||head|purple|5-8|1.8|1|3|||native-as native-eu z5-9
+Kleinia|candle plant, spear head, cocoon plant|bush|thick|2.6|E|blue||head|red|6-10|1.5|1.8|3.5|slow|green|pot indoor native-af z10-12
+Koanophyllon||bush|oval|3.6|E|green||panicle|white|9-4|6.5|5|14|medium|brown|native-sa native-na z10-12
+Lactuca|lettuce, wild lettuce|leafy|pinoak|7|D|green||daisy|yellow|6-9|2.6|1|4.8|||z4-9
+Laennecia||leafy|oak|1.8|D|grey||head|cream|7-11|1.3|0.7|2.5|||native-na native-sa z7-10
+Lagascea|silkleaf|bush|oval|3|S|green||head|white|8-1|3.8|3|8|fast|green|native-na z10-12
+Lagenophora|lagenophora, bottle-daisy|rosette|toothed|1.5|E|green||daisy|white|4-9|0.4|0.5|0.8|||native-au z7-10
+Laggera||leafy|lance|4|D|green||head|purple|11-4|3|1.5|6|||medicinal native-af z9-12
+Landerolaria|splendid daisy|bush|toothed|0.8|E|green||daisy|violet|3-9|1.7|1.7|3|medium|brown|native-au z9-11
+Laphamia|rock daisy|cushion|toothed|0.7|E|green||head|yellow|5-10|0.7|1|1.2|slow|pale|native-na z7-10
+Lasianthaea||bush|toothed|3|D|green||daisy|yellow|7-12|5|4|11|fast|brown|native-na z9-12
+Lasthenia|goldfields|leafy|linear|1.5|D|green||daisy|gold|3-5|0.7|0.5|1.2|||native-na z7-10
+Launaea||clump|pinoak|4.5|D|green||daisy|yellow|1-12|1|1|2|||native-af native-as z8-12
+Layia|tidy-tips, layia|leafy|lance|1.8|D|green||daisy|yellow|3-6|0.9|0.6|1.6|||cutflower native-na z8-10
+Leiocarpa|plover daisy|mound|linear|0.9|E|grey||head|yellow|3-10|1.1|1.2|2|medium|pale|native-au z8-11
+Leontodon|hawkbit|rosette|pinoak|4.5|D|green||daisy|yellow|6-9|0.8|0.7|1.5|||native-eu z5-9
+Leontopodium|edelweiss|clump|lance|1.6|D|silver||star|white|6-8|0.5|0.6|1|||native-as native-eu z4-7
+Lepidaploa|ironweed|bush|oval|3|E|green||head|purple|1-12|4.3|3.3|8.5|medium|brown|native-sa z10-12
+Lepidolopha||mound|cut|2|D|green||head|yellow|6-8|1.3|1.3|2.2|||native-as z5-8
+Lepidonia||multi|oval|6.5|E|green||head|purple|12-4|12|8.5|24|medium|brown|native-na z10-11
+Leptinella|brass buttons|mat|feathery|1|E|green||head|yellow|5-8|0.15|1|0.3|||groundcover native-au z6-10
+Leptorhynchos|scaly buttons|leafy|linear|1|E|grey||daisy|yellow|3-7|0.8|0.7|1.4|||native-au z8-10
+Leptosyne|tickseed, sea dahlia|leafy|cut|2.8|D|green||daisy|yellow|2-5|1.4|1|2.6|||native-na z8-10
+Lessingia|lessingia, vinegar weed|leafy|linear|0.9|D|grey||head|lavender|6-10|0.9|0.7|1.8|||native-na z8-10
+Lessingianthus|ironweed|leafy|lance|2.9|D|green||head|purple|1-12|2.8|1.6|5.5|||native-sa z9-12
+Leucanthemopsis|alpine moon-daisy|mat|oak|1.1|S|grey||daisy|white|6-8|0.35|0.6|0.6|||native-eu z4-7
+Leucanthemum|oxeye daisy, moon daisy, Shasta daisy|clump|toothed|4.3|S|dark||daisy|white|5-8|2|1.4|3|||cutflower native-eu z4-9
+Leucheria||rosette|cut|4|D|grey||head|white|11-3|0.9|0.6|1.8|||native-sa z7-9
+Leucosyris||leafy|linear|1.1|D|green||daisy|lavender|4-10|1.2|1|2.4|||native-na z7-10
+Liabum||bush|oval|5.5|E|green||daisy|yellow|1-12|3.8|3|7|medium|green|native-sa z10-12
+Liatris|blazing star, gayfeather|clump|linear|6.5|D|green||spike|purple|7-10|2.2|0.9|3.5|||cutflower native-na z4-9
+Libinhania||mound|spoon|1.1|E|silver||flat|yellow|1-12|0.9|1.1|1.8|slow|pale|native-af z10-12
+Ligularia|leopard plant, ligularia|petiole|heart|10|D|green||spike|yellow|7-9|3.5|2.5|5.5|||shade native-as z4-8
+Linochilus||bush|linear|1.1|E|dark||daisy|white|1-12|4.5|3.7|11|slow|brown|native-sa z9-10
+Linzia||leafy|lance|5.5|D|green||head|purple|1-12|3|1.6|6|||native-af z10-12
+Lipochaeta|nehe|sprawl|lance|2|E|green||daisy|yellow|1-12|1.3|3|2.8|fast|green|groundcover z10-12
+Lipotriche||leafy|lance|3|D|green||daisy|yellow|1-12|2.3|1.9|4.5|||native-af z10-12
+Llerasia||bush|oval|2.2|E|dark||head|yellow|1-12|5.5|4.5|12|medium|brown|native-sa z9-11
+Lomanthus||bush|heart|2.8|E|green||daisy|yellow|2-8|2.6|2.1|5|medium|green|native-sa z9-11
+Lopholaena|pluisbossie|bush|thick|1.9|D|blue||head|pink|1-6|3|2.7|5.5|slow|grey|native-af z9-11
+Lourteigia||bush|toothed|1.3|E|green||flat|lavender|1-12|2.6|2.2|5|medium|brown|native-sa z9-11
+Lucilia||clump|lance|0.7|E|silver||head|white|9-3|0.7|0.6|1.3|||native-sa z8-11
+Lychnocephalus||bush|linear|2.2|E|silver||globe|purple|1-12|3.8|2.4|8|slow|pale|native-sa z10-11
+Lychnophora|arnica-da-serra, false arnica|bush|linear|1.7|E|grey||globe|purple|1-12|4.8|3.2|10|slow|pale|medicinal native-sa z10-11
+Lychnophorella||bush|linear|0.8|E|grey||head|purple|1-12|3.6|2.6|7.5|slow|pale|native-sa z10-11
+Lycoseris||vine|oval|4|D|green||daisy|orange|11-4|8|5|18|medium|brown|native-sa z10-12
+Macledium|doll's protea|clump|oval|1.3|E|silver||head|pink|1-12|1.2|1.1|2.5|slow|pale|medicinal native-af z9-11
+Madia|tarweed, madia|leafy|linear|3.2|D|green||daisy|yellow|5-9|1.5|0.7|3|||native-na native-sa z6-10
+Malacothrix|desert dandelion|rosette|cut|2.8|D|green||daisy|yellow|3-6|0.8|0.6|1.4|||native-na z7-10
+Marasmodes||bush|needle|0.3|E|green||head|yellow|3-7|1.2|1.1|2|slow|brown|native-af z9-10
+Marshallia|Barbara's buttons|clump|lance|4.5|D|green||head|pink|4-7|1.4|0.9|2.3|||native-na z5-9
+Melampodium|blackfoot daisy, butter daisy, melampodium|leafy|lance|1.9|D|green||daisy|yellow|6-11|1|1|2|||native-na z8-12
+Melanoseris||leafy|pinoak|7|D|green||panicle|purple|7-10|3.3|1.2|5.5|||native-as z6-9
+Metalasia|blombush|bush|needle|0.35|E|grey||flat|white|3-10|3.3|3|7|medium|brown|native-af z9-10
+Microglossa|trailing plume, kwakwa|vine|oval|3.5|E|green||flat|cream|10-4|8|5|16|fast|brown|medicinal native-af native-as z9-12
+Microseris|silverpuffs, microseris, murnong|rosette|linear|6|D|green||daisy|yellow|4-7|1|0.6|2|||native-na z5-10
+Mikania|hempvine, climbing hempweed|vine|heart|3.6|E|green||panicle|white|9-1|10|6|24|fast|green|native-sa z9-12
+Mikaniopsis||vine|heart|4|E|green||panicle|white|10-3|14|7|32|medium|brown|native-af z10-12
+Millotia||leafy|linear|0.7|D|grey||head|white|2-5|0.4|0.4|0.8|||native-au z8-10
+Minuria|minnie daisy|mound|linear|0.7|E|green||daisy|lavender|3-10|0.8|0.9|1.5|medium|pale|pot native-au z8-11
+Mniodes||cushion|oval|0.2|E|silver||head|white|1-6|0.25|0.7|0.5|slow|pale|native-sa z8-9
+Monactis||multi|oval|5|E|green||flat|yellow|1-12|9.5|7.5|20|fast|brown|native-sa z10-11
+Monosis||round|oval|7|E|green||panicle|white|12-4|22|15|42|medium|brown|native-as z10-12
+Montanoa|daisy tree, tree daisy|multi|pinoak|9|E|green||daisy|white|10-1|11|9|20|fast|pale|native-na z9-12
+Monticalia||bush|oval|0.7|E|dark||flat|yellow|1-12|4.3|3.5|11|slow|dark|native-sa z9-10
+Moquiniastrum|cambara|multi|oval|3.5|E|grey||panicle|cream|8-1|14|11|27|medium|grey|native-sa z9-11
+Munnozia||sprawl|arrow|5|E|green||daisy|yellow|1-12|3.8|4|8.5|fast|green|native-sa z9-11
+Mutisia|climbing gazania, mutisia|vine|lance|2.3|E|dark||daisy|orange|6-10|7.5|4.5|13|medium|brown|native-sa z8-10
+Myriactis||leafy|toothed|4|D|green||daisy|white|6-11|1.4|0.9|2.8|||native-as z7-10
+Myriocephalus|woolly-heads|leafy|linear|1.5|D|grey||head|white|3-7|0.8|0.7|1.6|||native-au z9-11
+Nabalus|rattlesnake root|leafy|arrow|5.5|D|green||bell|cream|8-10|3|0.9|5|||native-na native-as z4-8
+Nannoglottis||leafy|lance|7|D|green||daisy|yellow|6-8|1.8|1.1|3.2|||native-as z5-7
+Nassauvia||cushion|holly|0.4|E|green||head|white|11-3|0.5|0.7|1|slow|brown|native-sa z7-9
+Neocuatrecasia||bush|toothed|1.8|E|green||flat|lavender|1-12|3.3|2.7|6|medium|brown|native-sa z9-11
+Neomirandea||bush|oval|4.6|E|green||flat|pink|1-12|4.8|3.5|10|medium|green|native-na native-sa z10-12
+Neurolaena|jackass bitters|upright|lance|7|E|green||flat|yellow|1-12|6|3|12|fast|green|medicinal native-na z10-12
+Nidorella||leafy|lance|2.4|D|green||flat|yellow|1-12|2.1|1.1|4|||native-af z9-12
+Nolletia||leafy|linear|0.9|D|green||head|yellow|1-12|1|0.9|2|||native-af z9-11
+Noticastrum||rosette|spoon|1.7|E|grey||daisy|white|9-4|0.8|0.7|1.5|||native-sa z8-11
+Oedera||bush|lance|0.4|E|green||daisy|yellow|1-6|1.5|1.7|2.8|slow|brown|native-af z9-10
+Olearia|daisy bush, tree daisy|bush|linear|0.8|E|grey||daisy|white|3-7|4|3.6|7.5|medium|brown|native-au z8-10
+Olgaea||leafy|holly|5.5|D|green||head|purple|7-9|1.7|0.9|3|||native-as z4-8
+Oliganthes||bush|oval|3|E|green||panicle|purple|1-12|7|5|16|medium|brown|native-af z10-12
+Omalotheca|cudweed, dwarf cudweed|clump|lance|2|D|silver||spike|brown|7-9|0.6|0.4|1.4|||native-eu z3-7
+Oncosiphon|stinknet, globe chamomile|leafy|cut|1.4|D|green||globe|yellow|2-6|1|0.8|1.8|||native-af z8-11
+Onopordum|cotton thistle, Scotch thistle|leafy|holly|13|D|silver||head|purple|6-8|5.5|3|9|||native-eu native-as z6-9
+Onoseris||bush|arrow|6|E|green||daisy|pink|1-12|3.8|2.7|8|medium|pale|native-sa z10-12
+Ophryosporus||bush|toothed|1.6|E|green||panicle|cream|1-12|4.5|3.7|8.5|medium|brown|native-sa z9-11
+Orbivestus||bush|oval|3.8|E|green||flat|lavender|1-12|3.8|2.8|8|medium|brown|native-af z10-12
+Oreoseris|Himalayan gerbera|rosette|oval|5|D|green||daisy|white|2-6|0.7|0.7|1.3|||native-as z7-10
+Oriastrum||cushion|spoon|0.35|E|green||daisy|white|12-3|0.12|0.35|0.25|||native-sa z6-8
+Oritrophium||rosette|linear|4|E|green||daisy|white|1-12|0.6|0.5|1.1|||native-sa z8-10
+Osmitopsis|swamp daisy, belskruie|upright|lance|1.3|E|green||daisy|white|8-2|3.3|1.9|6|medium|brown|medicinal native-af z9-10
+Osteospermum|African daisy, osteospermum|mound|lance|2|E|green||daisy|yellow|3-10|1.4|1.5|3|medium|green|pot native-af z9-11
+Othonna|othonna|bush|thick|1.9|D|blue||daisy|yellow|11-4|0.8|0.8|1.8|slow|pale|pot native-af z9-11
+Otopappus||arch|oval|4.5|E|green||daisy|yellow|1-12|9|7|18|fast|brown|native-na z10-12
+Oyedaea||bush|lance|4.6|E|green||daisy|yellow|1-12|8|6|17|fast|brown|native-sa z10-12
+Ozothamnus|everlasting bush, tree everlasting|bush|needle|0.5|E|silver||flat|white|5-8|3.4|3|7|medium|brown|cutflower native-au z8-10
+Packera|ragwort, groundsel, golden ragwort|clump|spoon|2.6|D|green||daisy|yellow|4-7|1.2|0.8|2|||native-na z3-8
+Palafoxia|Spanish needles, palafox|leafy|lance|2.2|D|green||head|pink|5-11|1.9|1|3.2|||native-na z7-10
+Panphalea||clump|fig|1.8|D|green||head|white|9-12|0.9|0.5|1.6|||native-sa z8-11
+Pappobolus||bush|lance|3|E|green||daisy|yellow|1-12|5.3|4.3|10|medium|brown|native-sa z9-11
+Pappochroma|alpine fleabane|rosette|spoon|0.9|E|green||daisy|white|6-8|0.3|0.5|0.6|||native-au z7-8
+Papuacalia||bush|lance|2.4|E|green||flat|yellow|1-12|6|4.8|13|medium|brown|native-as z10-11
+Paragynoxys||multi|oval|9|E|green||panicle|white|1-12|17|12|34|medium|pale|native-sa z10-11
+Paraprenanthes||leafy|arrow|5.5|D|green||panicle|purple|5-8|3|1|5.5|||native-as z7-10
+Parasenecio|Indian plantain, cacalia|leafy|arrow|7.5|D|green||panicle|cream|7-10|2.7|1.5|4.5|||shade native-as z5-8
+Parthenium|guayule, mariola, wild quinine, feverfew|leafy|oak|2.6|D|green||flat|white|4-10|2|1.7|3.8|||native-na z5-10
+Pectis|chinchweed, lemonscent|mat|linear|1.1|D|green||daisy|yellow|6-11|0.5|0.8|1|||native-na native-sa z8-12
+Pegolettia||leafy|lance|1|D|green||head|yellow|1-12|1.2|1|2|||native-af z9-11
+Pentacalia||vine|oval|3|E|dark||panicle|yellow|1-12|13|7|33|medium|brown|native-sa z10-11
+Pentanema|willowleaf inula, fleabane, British yellowhead|leafy|lance|2.7|D|green||daisy|yellow|6-9|1.5|1.1|2.4|||native-eu native-as z4-9
+Pentzia|African sheepbush, Karoo bush|mound|cut|0.4|E|grey||globe|yellow|3-10|1.3|1.5|2.4|medium|brown|native-af z8-10
+Perezia||clump|pinoak|3.5|D|green||daisy|blue|11-3|0.8|0.7|1.6|||native-sa z7-9
+Pericallis|cineraria, Canary cineraria|leafy|maple|3.8|E|green||daisy|purple|1-6|1.8|1.4|3.3|||pot native-af z9-11
+Peripleura||leafy|spoon|0.9|S|grey||head|lavender|3-10|0.9|0.8|1.6|||native-au z9-11
+Perityle|rock daisy|leafy|maple|1.5|D|green||daisy|white|1-10|0.9|1|1.9|||native-na native-sa z9-11
+Pertya||arch|oval|2.2|D|green||head|white|7-10|3.2|2.8|6|medium|brown|native-as z6-9
+Perymenium||bush|oval|2.7|S|green||daisy|yellow|7-1|5|4|12|medium|brown|native-na native-sa z9-12
+Petasites|butterbur, sweet coltsfoot|petiole|round|13|D|green||spike|white|2-5|1.7|3.8|3.2|||groundcover shade z4-8
+Phagnalon|phagnalon|mound|linear|1|E|grey||head|yellow|3-7|1|1.1|1.7|medium|pale|native-eu native-af z8-11
+Phymaspermum|curry bush|bush|cut|0.8|E|green||daisy|white|9-4|2|1.8|4.5|medium|brown|native-af z8-10
+Picradeniopsis|bahia|clump|cut|1.4|D|grey||daisy|yellow|5-10|0.8|0.9|1.4|||native-na z4-9
+Picris|hawkweed oxtongue, oxtongue|leafy|lance|5|D|green||daisy|yellow|6-10|1.9|0.9|3.2|||native-eu native-as z5-9
+Pilosella|mouse-ear hawkweed, hawkweed, fox-and-cubs|rosette|spoon|3|S|green||daisy|yellow|5-8|0.9|0.6|1.8|||groundcover native-eu z3-8
+Pinaropappus|rock lettuce, white dandelion|clump|linear|3|D|green||daisy|white|3-6|0.7|0.5|1.2|||native-na z7-10
+Piptocarpha||arch|oval|4.5|E|green||panicle|cream|1-12|14|9|38|fast|brown|native-sa z10-12
+Piptocoma|ash daisy, pigue|round|oval|4.5|E|green||panicle|lavender|1-12|25|18|55|fast|grey|native-sa z10-12
+Piptolepis||bush|linear|0.6|E|grey||head|purple|1-12|3.8|2.6|8.5|slow|pale|native-sa z10-11
+Pityopsis|silkgrass, narrowleaf silkgrass, golden aster|clump|linear|6|D|silver||daisy|yellow|8-10|1.4|1|2.5|||native-na z6-10
+Plectocephalus|basketflower, American basketflower|leafy|lance|3.8|D|green||head|pink|5-9|2.6|1.5|4.2|||cutflower native-na native-sa z7-10
+Pleiotaxis||leafy|lance|5.5|D|green||head|red|1-12|2.6|1.4|5.5|||native-af z10-12
+Pluchea|camphorweed, marsh fleabane, sourbush|bush|oval|3.6|E|green||flat|pink|6-11|3.7|2.4|7|fast|green|z8-12
+Podolepis|copper-wire daisy, podolepis|leafy|lance|2.6|D|green||daisy|yellow|3-8|1.2|0.8|2|||cutflower native-au z8-10
+Porophyllum|poreleaf, papalo, quilquina|leafy|oval|1.5|D|blue||head|purple|7-11|2.4|1.3|4.2|||edible herb native-na native-sa z8-12
+Praxelis|praxelis|leafy|toothed|1.7|D|green||head|lavender|1-12|2|1.3|3.8|||native-sa z9-12
+Prenanthes|purple lettuce|leafy|arrow|5.5|D|green||panicle|purple|7-9|3.3|1.4|5|||shade native-eu z5-9
+Psacalium|Indian bush, matarique|petiole|lacemaple|9|D|green||panicle|cream|7-11|3.8|2|7|||medicinal native-na z8-11
+Psephellus|whitewash cornflower, Persian cornflower|clump|pinnate|5.5|D|grey||head|pink|5-8|1.2|1.2|2.1|||native-as z4-8
+Pseudognaphalium|cudweed, rabbit tobacco, everlasting|leafy|lance|2|D|silver||head|cream|5-10|1.6|0.9|2.8|||medicinal z6-11
+Pseudogynoxys|Mexican flame vine|vine|lance|3|E|green||daisy|orange|1-12|9|5.5|18|fast|green|wall native-na native-sa z9-12
+Pseudopodospermum|black salsify, viper's grass|clump|lance|7|D|green||daisy|yellow|5-7|1.1|0.8|2.6|||native-as native-eu z5-9
+Psiadia||bush|lance|3|E|green||flat|yellow|1-12|4.8|4|10|medium|brown|native-af z10-12
+Psychrogeton||rosette|spoon|1.6|D|grey||daisy|yellow|5-8|0.35|0.4|0.7|||native-as z5-8
+Pterocaulon|blackroot|leafy|lance|3.3|D|grey||spike|cream|4-11|2|0.9|4|||medicinal native-sa z8-12
+Pteronia|gombos, scholtzbos|bush|needle|0.45|E|grey||head|yellow|2-6|2|2.1|3.7|slow|pale|native-af z9-10
+Pterothrix||bush|needle|0.15|E|grey||head|pink|1-6|1.2|1.2|2|slow|brown|native-af z9-10
+Ptilostemon|ivory thistle, ptilostemon|rosette|holly|7|D|green||head|purple|5-8|1.9|1.6|3|||native-eu z6-10
+Pulicaria|fleabane|leafy|lance|1.7|D|grey||daisy|yellow|6-10|1.3|1.1|2.2|||native-eu native-af z6-11
+Pyrrocoma|goldenweed|clump|lance|6|D|green||daisy|yellow|6-9|1|0.9|2|||native-na z4-8
+Ramaliella||mound|linear|2|D|grey||daisy|yellow|4-6|0.8|0.8|1.5|slow|pale|native-as z6-9
+Raoulia|mat daisy, vegetable sheep, scabweed|mat|spoon|0.12|E|silver||head|cream|5-8|0.1|1.4|0.2|||groundcover native-au z7-9
+Reichardia|brighteyes, French scorzonera|clump|pinoak|4.5|S|blue||daisy|yellow|3-9|0.9|0.8|1.5|||edible native-eu z8-11
+Rhaponticoides|giant knapweed|leafy|pinnate|13|D|green||head|yellow|6-8|3.6|1.9|5.5|||native-as native-eu z4-8
+Rhaponticum|maral root, giant scabious, cardoon knapweed|clump|pinoak|12|D|grey||head|pink|5-8|2.8|1.8|4.2|||native-as native-eu z4-8
+Rhodanthe|paper daisy, everlasting, sunray|leafy|linear|1.2|D|green||daisy|white|2-7|0.9|0.6|1.5|||cutflower native-au z9-11
+Rhodanthemum|Moroccan daisy|mound|cut|1.1|E|silver||daisy|white|3-7|0.7|1.1|1.1|medium|pale|pot native-af z7-10
+Richterago||rosette|spoon|4|E|green||head|white|1-12|1.1|0.7|2|||native-sa z10-11
+Richteria||clump|cut|2.4|D|green||daisy|white|6-9|0.8|0.7|1.4|||native-as z4-7
+Robinsonia||multi|lance|5.5|E|green||panicle|yellow|10-3|10|7|18|slow|grey|native-sa z9-11
+Roebuckiella||leafy|cut|1|D|green||daisy|white|2-6|0.4|0.4|0.8|||native-au z8-10
+Roldana|velvet groundsel, roldana|bush|fig|6.5|E|green||panicle|yellow|11-5|5|4.6|9|fast|green|native-na z9-11
+Rudbeckia|coneflower, black-eyed Susan|clump|oval|6|D|green||daisy|yellow|7-10|2.9|1.8|4.5|||cutflower native-na z3-9
+Rutidosis|wrinklewort|clump|linear|1.7|E|green||head|yellow|4-8|0.9|0.8|1.5|||native-au z8-10
+Sabazia||leafy|oval|1.3|D|green||daisy|white|7-12|0.8|0.8|1.6|||native-na z9-11
+Salmea||arch|oval|3.4|E|green||panicle|white|11-4|7.5|6|17|fast|brown|native-na native-sa z10-12
+Santolina|cotton lavender, lavender cotton|mound|needle|1.2|E|silver||head|yellow|6-8|1.6|2.2|2.6|medium|brown|groundcover hedge herb native-eu z6-9
+Saussurea|saw-wort, snow lotus|clump|pinoak|5|D|green||head|purple|7-9|1|0.7|2.4|||native-as z4-7
+Scalesia|Galapagos daisy tree, scalesia|multi|lance|4|E|green||head|white|1-12|10|7|26|fast|grey|native-sa z10-12
+Schistocarpha||upright|toothed|6.5|E|green||panicle|cream|1-12|6|4|12|fast|green|native-na native-sa z10-12
+Schistostephium|golden flat-flower|bush|maple|1.3|E|grey||flat|yellow|11-5|2.2|1.9|4.5|medium|brown|native-af z9-11
+Sclerocarpus|bonebract|leafy|oval|2.2|D|green||daisy|yellow|6-12|1.7|1.4|3|||native-na z9-12
+Sclerorhachis||clump|cut|3|D|green||head|yellow|5-8|1.2|0.9|2|||native-as z5-8
+Scorzonera|viper's grass|clump|linear|7|D|green||daisy|yellow|5-7|0.9|0.7|1.8|||native-as native-eu z4-8
+Scorzoneroides|autumn hawkbit|rosette|pinoak|4|D|green||daisy|yellow|6-10|0.6|0.6|1.4|||native-eu z4-8
+Senecio|ragwort, groundsel, senecio|leafy|lance|3|D|green||daisy|yellow|5-9|1.9|1.3|3.8|||z7-11
+Shawia|New Zealand tree daisy, daisy bush, akeake|bush|oval|2.5|E|dark||flat|white|5-8|8.5|7.5|16|medium|brown|hedge native-au z8-10
+Sideranthus|spiny goldenweed, sleepy daisy, lacy tansyaster|leafy|cut|1.4|D|grey||daisy|yellow|4-10|1|1|2|||native-na z4-10
+Sigesbeckia|St. Paul's wort|leafy|oval|4|D|green||daisy|yellow|7-11|2.1|1.5|3.8|||medicinal native-as z7-12
+Silphium|rosinweed, compass plant, cup plant|leafy|toothed|9|D|green||daisy|yellow|7-9|4.5|2.1|7|||native-na z4-9
+Simsia|bushsunflower|leafy|heart|3|D|green||daisy|yellow|7-1|3.1|2.1|6.5|||native-na z8-12
+Sinclairia||bush|heart|6|D|green||panicle|yellow|12-4|9|7|20|medium|pale|native-na z10-12
+Sinosenecio||petiole|round|2.6|D|green||daisy|yellow|3-7|0.8|0.7|1.5|||shade native-as z7-9
+Smallanthus|yacon, leafcup|leafy|arrow|9.5|D|green||daisy|yellow|7-11|5.5|3.2|10|||native-sa native-na z8-11
+Solanecio||bush|toothed|4.6|E|green||panicle|yellow|10-4|4.5|3.2|13|fast|green|native-af z10-12
+Solidago|goldenrod|leafy|lance|4|D|green||plume|yellow|8-10|2.5|1.5|4|||cutflower native-na z3-9
+Sonchus|sow thistle, tree sow thistle|rosette|cut|8|S|green||daisy|yellow|3-9|2.5|1.6|5|||edible native-af native-eu z6-11
+Soroseris||rosette|pinoak|2.6|D|green||head|yellow|6-9|0.4|0.45|0.8|||native-as z4-6
+Sphaeranthus|East Indian globe thistle|sprawl|toothed|2|D|green||globe|purple|11-4|1|1.2|2|||medicinal native-as native-af z10-12
+Steiractinia||bush|oval|4|E|green||daisy|yellow|1-12|6|4.8|12|fast|brown|native-sa z10-12
+Stenocephalum||upright|lance|3.2|E|green||head|purple|1-12|3.2|1.7|6|medium|green|native-sa z9-12
+Stenopadus||bush|spoon|4.5|E|dark||head|red|1-12|8|6|20|slow|brown|native-sa z10-12
+Stephanomeria|wirelettuce, stephanomeria|leafy|linear|1.2|D|green||star|pink|5-10|2|1.3|3.6|||native-na z5-10
+Stevia|stevia, candyleaf, sweetleaf|leafy|toothed|2|D|green||flat|white|7-11|2|1.4|3.7|||native-na native-sa z8-11
+Stilpnopappus||leafy|lance|2|D|green||head|purple|1-12|1.3|0.9|2.5|||native-sa z10-12
+Stoebe||bush|needle|0.2|E|grey||head|purple|2-7|2.4|2.3|5|medium|brown|native-af z9-10
+Stomatanthes||upright|oval|2.3|D|green||flat|white|1-12|2.4|1.4|4.5|||native-sa native-af z9-12
+Strobocalyx|tree vernonia|round|oval|6|E|green||panicle|lavender|12-6|35|23|75|fast|grey|native-as z10-12
+Symphyopappus||bush|toothed|2.5|E|green||flat|white|1-12|5|4|10|medium|brown|native-sa z9-11
+Symphyotrichum|aster, American aster, Michaelmas daisy|leafy|lance|3|D|green||daisy|violet|8-10|2.4|1.7|4|||cutflower native-na z4-9
+Syncarpha|Cape everlasting, Cape snow, sewejaartjie|bush|lance|1.7|E|silver||daisy|white|5-10|1.6|1.4|3|medium|pale|cutflower native-af z9-10
+Synotis||leafy|toothed|5|D|green||panicle|yellow|8-2|2.9|1.5|5.5|||native-as z8-10
+Tagetes|marigold|leafy|pinnate|2.6|D|green||daisy|yellow|7-11|1.6|1.1|3|||cutflower native-na native-sa z8-11
+Takhtajaniantha|viper's grass|clump|linear|5.5|D|blue||daisy|yellow|4-6|0.5|0.5|1|||native-as native-eu z4-8
+Tanacetopsis||cushion|cut|1.6|D|grey||head|yellow|6-8|0.6|0.7|1.1|||native-as z5-7
+Tanacetum|tansy, pyrethrum, feverfew|clump|cut|4|S|grey||flat|yellow|6-8|1.6|1.4|2.8|||herb native-eu native-as z4-8
+Taraxacum|dandelion|rosette|pinoak|6|D|green||daisy|yellow|4-6|0.6|0.8|1.1|||edible native-eu native-as z3-9
+Telanthophora||multi|oak|10|E|green||flat|yellow|12-4|10|6.5|20|medium|green|native-na z10-11
+Tephroseris|fleawort|clump|spoon|3.5|D|grey||daisy|yellow|5-7|1.3|0.7|2.4|||native-eu native-as z3-8
+Tetrachyron||bush|lance|4.5|E|green||daisy|yellow|8-2|5.8|4.6|12|medium|brown|native-na z9-11
+Tetradymia|horsebrush|bush|linear|0.7|D|silver||head|yellow|4-8|2.6|2.8|4|slow|pale|toxic native-na z4-9
+Tetramolopium|pamakani|bush|linear|0.8|E|green||daisy|white|1-12|1.2|1.2|2.6|medium|brown|z10-11
+Tetraneuris|four-nerve daisy, angelita daisy|clump|linear|2.4|E|green||daisy|yellow|4-9|0.8|0.7|1.2|||native-na z4-9
+Thelesperma|greenthread, Navajo tea|leafy|cut|2.8|D|green||daisy|yellow|5-9|1.6|0.8|2.5|||native-na z5-10
+Thymophylla|dogweed, Dahlberg daisy, pricklyleaf|mound|cut|0.7|D|green||daisy|yellow|4-11|0.6|0.8|1|||pot native-na z7-11
+Tibetiodes|Himalayan aster, Tibetan aster|clump|spoon|2.8|D|green||daisy|violet|6-9|0.7|0.6|1.2|||native-as z4-7
+Tithonia|Mexican sunflower|bush|oak|7|D|green||daisy|orange|7-12|6|4.4|11|fast|green|cutflower native-na z9-12
+Tolpis|tolpis, umbrella milkwort|leafy|lance|3.5|S|green||daisy|yellow|4-9|1.5|1.1|2.8|||native-eu native-af z8-11
+Townsendia|Easter daisy, townsendia|cushion|spoon|1.3|D|grey||daisy|white|4-7|0.25|0.4|0.5|||native-na z4-8
+Tragopogon|goatsbeard, salsify|leafy|linear|9|D|blue||daisy|yellow|5-7|1.8|0.8|2.8|||native-eu native-as z4-9
+Trichocline||rosette|pinoak|4.5|E|green||daisy|yellow|9-2|0.9|0.8|1.5|||native-sa z8-10
+Trichogonia||leafy|toothed|2|E|green||flat|pink|1-12|2.2|1.3|4|medium|green|native-sa z10-12
+Tricholepis||leafy|lance|3.4|D|green||head|purple|9-1|2.6|1.5|4.5|||medicinal native-as z9-12
+Tridax|coat buttons, tridax daisy|sprawl|toothed|1.8|D|green||daisy|white|1-12|0.9|1.3|1.8|||native-na z9-12
+Tripleurospermum|mayweed, scentless mayweed|leafy|cut|2.3|D|green||daisy|white|5-9|1.1|1.1|2.2|||native-eu native-as z4-8
+Trixis|threefold, trixis|bush|lance|3|E|green||head|yellow|1-12|3.4|3|7|medium|pale|native-na native-sa z9-12
+Turanecio||clump|heart|3|D|grey||daisy|yellow|6-8|1|0.8|1.9|||native-as z5-8
+Uniyala||leafy|oval|4.8|D|green||head|purple|10-3|3.1|1.7|6|||native-as z10-12
+Ursinia|parachute daisy, bergmagriet|leafy|cut|1.7|E|green||daisy|yellow|1-6|1.1|0.9|2|||pot native-af z9-10

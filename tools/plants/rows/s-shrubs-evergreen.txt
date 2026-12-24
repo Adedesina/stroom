@@ -144,7 +144,6 @@ Ilex × altaclerensis 'James G. Esson'|James G. Esson holly, Highclere holly|pyr
 Ilex × altaclerensis 'Balearica'|Balearica holly, Highclere holly|pyramid|oval|3.5|E|dark||star|white|5|15|9|32|medium|grey|hedge screen toxic z7-9
 Ilex × altaclerensis 'Hendersonii'|Hendersonii holly, Highclere holly|pyramid|oval|3.5|E|dark||star|white|5|14|11|32|medium|grey|hedge screen toxic z7-9
 Ilex × altaclerensis 'Camelliifolia Variegata'|Camelliifolia Variegata holly, Highclere holly|pyramid|oval|3.5|E|striped||star|white|5|12|8|24|medium|grey|hedge screen toxic z7-9
-Ilex paraguariensis|yerba mate, mate, maté tree|oval|spoon|3.5|E|green||star|white|10-11|12|8|30|medium|grey|edible medicinal pot native-sa z9-11
 Ilex fargesii|Farges' holly|multi|lance|4|E|dark||star|white|5|12|10|20|slow|grey|screen toxic native-as z7-8
 Ilex bioritsensis|Bioritsu holly, Ilex ciliospinosa|bush|holly|1.6|E|dark||star|white|4-5|10|7|18|slow|grey|hedge screen toxic native-as z7-9
 Ilex yunnanensis|Yunnan holly|bush|toothed|1.2|E|green||star|white|5-6|9|7|15|slow|grey|hedge screen toxic native-as z6-8
@@ -157,7 +156,6 @@ Ilex colchica|Black Sea holly|sprawl|holly|2.5|E|dark||star|white|5|4|6|8|slow|g
 Ilex corallina|coral holly, Chinese coral holly|bush|lance|3.5|E|dark||star|white|4|10|8|20|medium|grey|screen toxic native-as z7-9
 Ilex wilsonii|Wilson's holly, Taiwanese holly|bush|oval|2|E|green||star|white|5|12|9|25|slow|grey|hedge screen toxic native-as z8-9
 Ilex centrochinensis|central Chinese holly|bush|holly|3|E|dark||star|yellow|4|7|5|10|slow|grey|hedge screen toxic native-as z7-9
-Ilex mitis|African holly, Cape holly, without, waterboom|oval|lance|3.5|E|dark||star|white|10-2|22|15|45|medium|pale|screen shade native-af z9-11
 Ilex kingiana|King's holly, Ilex insignis|multi|holly|7|E|dark||star|cream|4|12|9|25|medium|grey|toxic native-as z8-9
 Ilex georgei|George's holly|bush|holly|1.5|E|dark||star|cream|4|8|6|15|slow|grey|toxic native-as z8-9
 Buxus sempervirens 'Suffruticosa'|dwarf box, edging box, true dwarf English boxwood, Suffruticosa boxwood|mound|oval|0.6|E|dark|||||2|2|5|slow|pale|hedge pot toxic native-eu z6-8
@@ -317,8 +315,6 @@ Prunus lusitanica 'Lolita'|Lolita Portugal laurel, Lolita Portuguese laurel|upri
 Prunus lusitanica 'Brenelia'|Brenelia Portugal laurel, Brenelia Portuguese laurel|upright|oval|2.5|E|dark||spike|white|6|7|4|10|slow|dark|hedge screen pot toxic native-eu z7-9
 Prunus lusitanica 'Tico'|Tico Portugal laurel, Tico Portuguese laurel|upright|oval|3|E|dark||spike|white|6|8|5|12|medium|dark|hedge screen pot toxic native-eu z7-9
 Prunus lusitanica subsp. azorica|Azores cherry laurel, Azores laurel, ginja do mato|bush|oval|4|E|dark||spike|white|6|13|10|25|medium|dark|hedge screen pot toxic native-eu z7-9
-Laurus nobilis 'Aurea'|Aurea bay laurel, golden bay, golden bay laurel|pyramid|oval|3|E|gold||ball|yellow|4-5|10|7|18|slow|grey|hedge screen pot edible herb native-eu z8-10
-Laurus nobilis 'Angustifolia'|Angustifolia bay laurel, willow-leaf bay, narrow-leaved bay|bush|lance|3|E|dark||ball|yellow|4-5|12|8|20|slow|grey|hedge screen pot edible herb native-eu z8-10
 Rhododendron 'Roseum Elegans'|Roseum Elegans rhododendron, Catawba rhododendron|mound|lance|5|E|dark||ball|lavender|5-6|6|6.5|12|medium|brown|screen toxic z4-8
 Rhododendron 'Nova Zembla'|Nova Zembla rhododendron|mound|lance|5|E|dark||ball|red|5-6|5|5|9|slow|brown|screen toxic z4-8
 Rhododendron 'Catawbiense Grandiflorum'|Catawbiense Grandiflorum rhododendron, Catawba rhododendron|mound|lance|5|E|dark||ball|lavender|5-6|7|7.5|13|slow|brown|screen toxic z4-8
@@ -1604,9 +1600,9 @@ Pyracantha 'Gnome'|Gnome pyracantha, Gnome firethorn|mound|lance|1.7|E|dark||fla
 Pyracantha 'Fiery Cascade'|Fiery Cascade pyracantha, Fiery Cascade firethorn|upright|lance|1.7|E|dark||flat|white|5-6|7|7|10|fast|brown|hedge screen wall z6-9
 Pyracantha 'Fireside'|Fireside pyracantha, Fireside firethorn|mound|lance|1.7|E|dark||flat|white|5-6|4|5|6|fast|brown|hedge screen wall z6-9
 Pyracantha 'Ruby Mound'|Ruby Mound pyracantha, Ruby Mound firethorn|mound|lance|1.4|E|dark||flat|white|5-6|2.5|6|4|fast|brown|hedge screen wall z7-9
-Pyracantha 'Saphyr Orange'|Saphyr Orange pyracantha, Saphyr Orange firethorn, Cadange|bush|lance|1.7|E|dark||flat|white|5-6|8|7|12|fast|brown|hedge screen wall z6-9
-Pyracantha 'Saphyr Rouge'|Saphyr Rouge pyracantha, Saphyr Rouge firethorn, Cadrou|bush|lance|1.7|E|dark||flat|white|5-6|8|7|12|fast|brown|hedge screen wall z6-9
-Pyracantha 'Saphyr Jaune'|Saphyr Jaune pyracantha, Saphyr Jaune firethorn, Cadaune|bush|lance|1.7|E|dark||flat|white|5-6|8|7|12|fast|brown|hedge screen wall z6-9
+Pyracantha 'Cadange'|Saphyr Orange pyracantha, Saphyr Orange firethorn|bush|lance|1.7|E|dark||flat|white|5-6|8|7|12|fast|brown|hedge screen wall z6-9
+Pyracantha 'Cadrou'|Saphyr Rouge pyracantha, Saphyr Rouge firethorn, Saphyr Red|bush|lance|1.7|E|dark||flat|white|5-6|8|7|12|fast|brown|hedge screen wall z6-9
+Pyracantha 'Cadaune'|Saphyr Jaune pyracantha, Saphyr Jaune firethorn, Saphyr Yellow|bush|lance|1.7|E|dark||flat|white|5-6|8|7|12|fast|brown|hedge screen wall z6-9
 Pyracantha 'Dart's Red'|Dart's Red pyracantha, Dart's Red firethorn|bush|lance|1.7|E|dark||flat|white|5-6|7|6.5|11|fast|brown|hedge screen wall z6-9
 Pyracantha 'Golden Dome'|Golden Dome pyracantha, Golden Dome firethorn|mound|lance|1.7|E|dark||flat|white|5-6|5|7|7|fast|brown|hedge screen wall z6-9
 Pyracantha 'Golden Sun'|Golden Sun pyracantha, Golden Sun firethorn, Yellow Sun|bush|lance|1.7|E|dark||flat|white|5-6|8|7|12|fast|brown|hedge screen wall z6-9
@@ -1630,3 +1626,940 @@ Pyracantha crenulata|Nepal firethorn, Himalayan firethorn, Chinese firethorn, Py
 Pyracantha crenulata 'Flava'|yellow Rogers firethorn, Pyracantha rogersiana Flava|upright|lance|1.2|E|dark||flat|white|5-6|8|7|13|fast|brown|hedge screen wall z7-9
 Pyracantha crenulata 'Aurea'|golden-berried Gibbs firethorn, Pyracantha atalantioides Aurea|bush|lance|2.2|E|dark||flat|white|5-6|9|8|14|fast|brown|hedge screen wall z7-9
 Pyracantha crenulata 'Graberi'|Graber's firethorn, Graberi pyracantha, Pyracantha fortuneana Graberi|upright|lance|1.8|E|dark||flat|white|5-6|10|8|15|fast|brown|hedge screen wall z7-9
+Skimmia japonica|Japanese skimmia, miyama-shikimi|mound|oval|3.5|E|dark||panicle|white|3-5|3.5|4|6|slow|brown|pot hedge toxic native-as z6-8
+Skimmia japonica 'Rubella'|Rubella skimmia, Rubella Japanese skimmia, male skimmia, red-budded skimmia|mound|oval|3.5|E|dark||panicle|pink|3-5|3|3|4.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Veitchii'|Foremanii skimmia, Veitch's skimmia, Skimmia × foremannii|mound|oval|3.5|E|dark||panicle|white|3-5|4|4|5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Kew White'|Kew White skimmia, Kew White Japanese skimmia, white-berried skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|3|3.5|4|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Fragrans'|Fragrans skimmia, Fragrans Japanese skimmia, scented male skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|3|3.5|4.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Fragrant Cloud'|Fragrant Cloud skimmia, Fragrant Cloud Japanese skimmia, male skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|3|3.5|4|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Magic Marlot'|Magic Marlot skimmia, Magic Marlot Japanese skimmia, variegated skimmia|mound|oval|2.5|E|variegated||panicle|white|3-5|1.8|2|2.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Mystic Marlot'|Mystic Marlot skimmia, Mystic Marlot Japanese skimmia, variegated skimmia|mound|oval|2.8|E|variegated||panicle|white|3-5|1.8|2|2.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Nymans'|Nymans skimmia, Nymans Japanese skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|3|3.5|4|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Pabella'|Pabella skimmia, Pabella Japanese skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|2.5|2.5|3.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Temptation'|Temptation skimmia, Temptation Japanese skimmia, self-fertile skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|2|2|3|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Obsession'|Obsession skimmia, Obsession Japanese skimmia, self-fertile skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|2|2.3|3|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Finchy'|Finchy skimmia, Finchy Japanese skimmia, male skimmia|mound|oval|3.5|E|green||panicle|cream|3-5|2.5|2.5|3.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Bronze Knight'|Bronze Knight skimmia, Bronze Knight Japanese skimmia|mound|oval|3.5|E|dark||panicle|pink|3-5|3|3|4.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Emerald King'|Emerald King skimmia, Emerald King Japanese skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|3|3|5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Red Princess'|Red Princess skimmia, Red Princess Japanese skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|2.5|2.5|3.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Redruth'|Redruth skimmia, Redruth Japanese skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|3|3.5|5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Rubinetta'|Rubinetta skimmia, Rubinetta Japanese skimmia|mound|oval|2.5|E|dark||panicle|pink|3-5|1.8|2|2.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Thelma King'|Thelma King skimmia, Thelma King Japanese skimmia|mound|oval|3.5|E|green||panicle|white|3-5|3|3|4.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Tansley Gem'|Tansley Gem skimmia, Tansley Gem Japanese skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|2.5|2.5|3.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Wakehurst White'|Wakehurst White skimmia, Wakehurst White Japanese skimmia, white-berried skimmia, Fructu Albo|mound|oval|3.5|E|dark||panicle|white|3-5|1.8|2|3|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Ruby King'|Ruby King skimmia, Ruby King Japanese skimmia, male skimmia|mound|oval|3.5|E|dark||panicle|pink|3-5|2.8|2.8|4|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Marlot'|Marlot skimmia, dwarf skimmia|mound|oval|2|E|dark||panicle|pink|3-5|1.5|2|2.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Bowles's Dwarf Female'|Bowles's Dwarf Female skimmia, Bowles's Dwarf Female Japanese skimmia, Bowles' Dwarf|mound|oval|1.5|E|dark||panicle|white|3-5|1|1.5|1.5|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Godrie's Dwarf'|Godrie's Dwarf skimmia, Olympic Flame|mound|oval|3.5|E|dark||panicle|pink|3-5|1.8|2|2.5|slow|brown|pot hedge toxic z6-8
+Skimmia reevesiana|Reeves's skimmia, hermaphrodite skimmia, Skimmia japonica subsp. reevesiana|mound|lance|3|E|dark||panicle|white|3-5|2.2|2.5|3|slow|brown|pot hedge toxic native-as z6-8
+Skimmia × confusa|confused skimmia|mound|lance|5|E|dark||panicle|cream|3-5|3.5|4.5|6|slow|brown|pot hedge toxic z6-8
+Skimmia × confusa 'Kew Green'|Kew Green skimmia|mound|oval|5|E|green||panicle|cream|3-5|3|4|5|slow|brown|pot hedge toxic z6-8
+Skimmia laureola|Himalayan skimmia, ner|sprawl|lance|5|E|dark||panicle|cream|3-5|2.5|4|4.5|slow|brown|pot hedge toxic native-as z7-8
+Skimmia anquetilia|western Himalayan skimmia|mound|lance|5|E|dark||panicle|yellow|3-5|3.5|4|6|slow|brown|pot hedge toxic native-as z6-8
+Osmanthus heterophyllus 'Goshiki'|Goshiki holly osmanthus, Goshiki false holly, variegated false holly, five-coloured osmanthus, Tricolor|bush|holly|2|E|striped||ball|white|9-11|4|4|7|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Variegatus'|Variegatus holly osmanthus, Variegatus false holly, variegated false holly|bush|holly|2|E|variegated||ball|white|9-11|6|5|10|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Gulftide'|Gulftide holly osmanthus, Gulftide false holly|bush|holly|2|E|dark||ball|white|9-11|7|6|12|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Purpureus'|Purpureus holly osmanthus, Purpureus false holly, purple holly osmanthus|bush|holly|2|E|dark||ball|white|9-11|8|7|12|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Aureomarginatus'|Aureomarginatus holly osmanthus, Aureomarginatus false holly, gold-edged false holly|bush|holly|2|E|striped||ball|white|9-11|7|6|11|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Sasaba'|Sasaba holly osmanthus, Sasaba false holly, bamboo holly osmanthus|bush|pinoak|2.2|E|dark||ball|white|9-11|5|4|9|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Rotundifolius'|Rotundifolius holly osmanthus, Rotundifolius false holly, round-leaved false holly|bush|round|1.4|E|dark||ball|white|9-11|4|4|6|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Kembu'|Kembu holly osmanthus, Kembu false holly, white-splashed false holly|bush|holly|2|E|variegated||ball|white|9-11|3.5|3.5|5|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Myrtifolius'|Myrtifolius holly osmanthus, Myrtifolius false holly, myrtle-leaved osmanthus|bush|oval|1.7|E|dark||ball|white|9-11|6|6|10|slow|grey|hedge screen pot z7-9
+Osmanthus heterophyllus 'Ogon'|Ogon holly osmanthus, Ogon false holly, golden false holly|bush|holly|2|E|gold||ball|white|9-11|4|3.5|6|slow|grey|hedge screen pot z7-9
+Osmanthus × fortunei 'San Jose'|San Jose osmanthus, San Jose tea olive|bush|holly|3|E|dark||ball|white|9-11|10|8|16|slow|grey|hedge screen pot z7-9
+Osmanthus × fortunei 'Fruitlandii'|Fruitlandii tea olive, Fruitland osmanthus|bush|holly|3|E|dark||ball|white|9-11|8|7|13|slow|grey|hedge screen pot z7-9
+Osmanthus × burkwoodii|Burkwood osmanthus, Osmarea|bush|oval|1.5|E|dark||ball|white|4-5|7|7|11|slow|grey|hedge screen pot z6-8
+Osmanthus delavayi|Delavay osmanthus, Delavay tea olive|arch|oval|0.9|E|dark||ball|white|3-4|6|6|12|slow|grey|hedge screen pot native-as z7-9
+Osmanthus delavayi 'Latifolius'|broad-leaved Delavay osmanthus|upright|round|1|E|dark||ball|white|3-4|7|5.5|12|slow|grey|hedge screen pot z7-9
+Osmanthus delavayi 'Pearly Gates'|Pearly Gates Delavay osmanthus|arch|oval|0.9|E|dark||ball|white|3-4|6|6|10|slow|grey|hedge screen pot z7-9
+Osmanthus suavis|Himalayan osmanthus|upright|lance|2.5|E|dark||ball|white|3-4|8|6|13|slow|grey|hedge screen pot native-as z7-9
+Osmanthus serrulatus|Sichuan osmanthus|bush|holly|3.5|E|dark||ball|white|3-4|7|7|12|slow|grey|hedge screen pot native-as z7-9
+Osmanthus insularis|island osmanthus|bush|oval|3.5|E|dark||ball|white|10-11|9|7|22|slow|grey|hedge screen pot native-as z7-9
+Osmanthus fragrans 'Fudingzhu'|Fudingzhu sweet olive, Nanjing Beauty tea olive, everblooming tea olive|bush|lance|3.5|E|dark||ball|white|9-3|7|5|11|slow|grey|hedge screen pot z7-10
+Osmanthus fragrans 'Butter Yellow'|Butter Yellow sweet olive|bush|oval|4|E|dark||ball|yellow|9-11|10|8|18|slow|grey|hedge screen pot z7-10
+Osmanthus fragrans 'Conger Yellow'|Conger Yellow sweet olive|bush|oval|4|E|dark||ball|yellow|9-11|10|8|16|slow|grey|hedge screen pot z7-10
+Osmanthus fragrans 'Apricot Echo'|Apricot Echo tea olive|bush|oval|4|E|dark||ball|apricot|9-11|8|6|12|slow|grey|hedge screen pot z7-10
+Aucuba japonica|spotted laurel, Japanese aucuba, Japanese laurel, aoki, gold dust plant|bush|oval|6|E|dark|||||7|6.5|12|medium|green|hedge screen pot indoor toxic native-as z7-10
+Aucuba japonica 'Variegata'|gold dust aucuba, gold dust plant, spotted laurel, Maculata aucuba|bush|oval|6|E|striped|||||5.5|5|9|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Crotonifolia'|Crotonifolia aucuba, Crotonifolia spotted laurel, spotted laurel|bush|oval|6|E|striped|||||6|5.5|9|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Picturata'|Picturata aucuba, Picturata spotted laurel, gold-centred aucuba|bush|oval|6|E|striped|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Golden King'|Golden King aucuba, Golden King spotted laurel|bush|oval|6|E|striped|||||5.5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Gold Dust'|Gold Dust aucuba, Gold Dust spotted laurel|bush|oval|6|E|striped|||||5.5|5|9|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Mr. Goldstrike'|Mr. Goldstrike aucuba, Mr. Goldstrike spotted laurel, Mr Goldstrike|bush|oval|6|E|striped|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Sulphurea Marginata'|Sulphurea Marginata aucuba, Sulphurea Marginata spotted laurel, yellow-edged aucuba|bush|oval|6|E|striped|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Rozannie'|Rozannie aucuba, Rozannie spotted laurel, dwarf self-fertile aucuba|mound|oval|5|E|dark|||||3|3|4|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Serratifolia'|Serratifolia aucuba, Serratifolia spotted laurel, saw-toothed aucuba|bush|toothed|6|E|dark|||||5.5|5|9|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Salicifolia'|Salicifolia aucuba, Salicifolia spotted laurel, willow-leaved aucuba|bush|lance|6|E|dark|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Longifolia'|Longifolia aucuba, Longifolia spotted laurel, long-leaved aucuba|bush|lance|7|E|dark|||||5.5|5|9|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Lance Leaf'|Lance Leaf aucuba, Lance Leaf spotted laurel, narrow-leaved male aucuba|bush|lance|7|E|dark|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Nana'|Nana aucuba, Nana spotted laurel, dwarf Japanese aucuba|mound|oval|6|E|dark|||||3|3|4.5|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Marmorata'|Marmorata aucuba, Marmorata spotted laurel|bush|oval|6|E|striped|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Golden Spangles'|Golden Spangles aucuba, Golden Spangles spotted laurel|bush|oval|6|E|striped|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Petite Jade'|Petite Jade aucuba, Petite Jade spotted laurel|mound|lance|5|E|dark|||||3|3|5|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Hosoba Hoshifu'|Hosoba Hoshifu aucuba, Hosoba Hoshifu spotted laurel, narrow spotted aucuba|bush|lance|6|E|striped|||||5|4.5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Pepper Pot'|Pepper Pot aucuba, Pepper Pot spotted laurel|bush|oval|4.5|E|striped|||||4|3.5|6|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica var. borealis|northern aucuba, hime-aoki|sprawl|oval|4|E|dark|||||2.5|3|4|slow|green|hedge screen pot indoor toxic native-as z6-8
+Aucuba chinensis|Chinese aucuba, Aucuba omeiensis|bush|oval|6.5|E|dark|||||7|6|15|medium|green|hedge screen pot indoor toxic native-as z8-10
+Aucuba himalaica|Himalayan laurel|bush|lance|6|E|dark|||||6|5|11|medium|green|hedge screen pot indoor toxic native-as z8-9
+Aucuba obcordata|heart-tipped aucuba|bush|spoon|4|E|dark|||||5|4.5|9|medium|green|hedge screen pot indoor toxic native-as z8-9
+Fatsia japonica|Japanese aralia, fatsia, castor oil plant of gardens, false castor oil plant, paper plant, yatsude, Aralia sieboldii|bush|lacemaple|13|E|dark||globe|white|10-12|6|6|12|medium|brown|pot indoor shade native-as z8-10
+Fatsia japonica 'Spider's Web'|Spider's Web fatsia, Spiderweb fatsia, Tsumugi-shibori|bush|lacemaple|13|E|variegated||globe|white|10-12|4.5|4.5|7|slow|brown|pot indoor shade z8-10
+Fatsia japonica 'Variegata'|Variegata fatsia, Variegata Japanese aralia, variegated Japanese aralia|bush|lacemaple|13|E|variegated||globe|white|10-12|5|5|8|slow|brown|pot indoor shade z8-10
+Fatsia japonica 'Murakumo Nishiki'|Murakumo Nishiki fatsia, Murakumo Nishiki Japanese aralia, Camouflage fatsia|bush|lacemaple|13|E|striped||globe|white|10-12|4.5|4.5|7|slow|brown|pot indoor shade z8-10
+Fatsia japonica 'Moseri'|Moseri fatsia, Moseri Japanese aralia, compact Japanese aralia|bush|lacemaple|13|E|dark||globe|white|10-12|5|5|7|medium|brown|pot indoor shade z8-10
+Fatsia polycarpa|Formosan fatsia, Taiwan aralia|bush|lacemaple|16|E|dark||globe|white|10-12|7|6|13|medium|brown|pot indoor shade native-as z8-10
+Fatsia polycarpa 'Green Fingers'|Green Fingers fatsia|bush|lacemaple|15|E|dark||globe|white|10-12|7|6|12|medium|brown|pot indoor shade z8-10
+× Fatshedera lizei|tree ivy, aralia ivy, bush ivy, fatshedera, botanical wonder|sprawl|maple|7|E|dark||globe|green|10-11|4|5|9|medium|green|pot indoor wall groundcover toxic z8-10
+× Fatshedera lizei 'Annemieke'|Annemieke tree ivy, Lemon and Lime fatshedera, Aureomaculata|sprawl|maple|7|E|striped||globe|green|10-11|3.5|4|7|medium|green|pot indoor wall groundcover toxic z8-10
+× Fatshedera lizei 'Variegata'|Variegata tree ivy, Variegata fatshedera, variegated tree ivy|sprawl|maple|7|E|variegated||globe|green|10-11|3.5|4|7|slow|green|pot indoor wall groundcover toxic z8-10
+× Fatshedera lizei 'Angyo Star'|Angyo Star tree ivy, Angyo Star fatshedera|sprawl|maple|7|E|variegated||globe|green|10-11|3.5|4|7|slow|green|pot indoor wall groundcover toxic z8-10
+Sarcococca confusa|sweet box, Christmas box, winter box, sweet Christmas box|mound|oval|2|E|dark||star|white|12-3|3.5|3|6|slow|green|hedge pot groundcover native-as z7-9
+Sarcococca hookeriana|Himalayan sweet box, Himalayan Christmas box|upright|lance|2.8|E|dark||star|white|12-3|3.5|3|5.5|slow|green|hedge pot groundcover native-as z6-9
+Sarcococca hookeriana var. digyna|narrow-leaved sweet box, dwarf sweet box, Sarcococca humilis, Sarcococca hookeriana var. humilis|mound|lance|2.5|E|dark||star|white|12-3|2.5|3|4.5|slow|green|hedge pot groundcover native-as z6-8
+Sarcococca hookeriana var. digyna 'Purple Stem'|Purple Stem sweet box|upright|lance|2.5|E|dark||star|white|12-3|3.5|2.8|5|slow|green|hedge pot groundcover z6-8
+Sarcococca hookeriana 'Winter Gem'|Winter Gem sweet box, Pmoore03|mound|oval|2.5|E|dark||star|white|12-3|2|2|2.8|slow|green|hedge pot groundcover z6-9
+Sarcococca hookeriana 'Fragrant Valley'|Fragrant Valley sweet box, Sarsid 1|sprawl|lance|2.5|E|dark||star|white|12-3|1.3|3|1.7|slow|green|hedge pot groundcover z6-9
+Sarcococca hookeriana 'Fragrant Mountain'|Fragrant Mountain sweet box, Sarsid 2|mound|lance|3|E|dark||star|white|12-3|3.5|3.5|5|slow|green|hedge pot groundcover z6-9
+Sarcococca ruscifolia|fragrant sweet box, fragrant sarcococca|mound|oval|2|E|dark||star|white|12-3|3.5|3|5|slow|green|hedge pot groundcover native-as z7-9
+Sarcococca ruscifolia 'Dragon Gate'|Dragon Gate sweet box|mound|lance|1.2|E|dark||star|white|12-3|2.8|2.5|4|slow|green|hedge pot groundcover z7-9
+Sarcococca saligna|willow-leaved sweet box|arch|lance|4.5|E|green||star|green|12-2|3|3|4.5|slow|green|hedge pot groundcover native-as z8-9
+Sarcococca orientalis|oriental sweet box|upright|oval|2.8|E|dark||star|white|12-2|3|2.5|4.5|slow|green|hedge pot groundcover native-as z7-9
+Sarcococca wallichii|Wallich's sweet box|upright|lance|4|E|dark||star|white|11-1|4.5|4|7|slow|green|hedge pot groundcover native-as z8-9
+Daphne odora|winter daphne, fragrant daphne, jinchoge, sweet daphne|mound|lance|3|E|dark||ball|pink|1-3|3.5|3.5|5|slow|brown|pot toxic native-as z7-9
+Daphne odora 'Aureomarginata'|gold-edged winter daphne, variegated winter daphne, Marginata|mound|lance|3|E|striped||ball|pink|1-3|3.5|4|5|slow|brown|pot toxic z7-9
+Daphne odora 'Perfume Princess'|Perfume Princess daphne, Dapjur01|mound|lance|3.5|E|dark||ball|pink|1-3|3.5|3.5|4.5|medium|brown|pot toxic z7-10
+Daphne odora 'Rebecca'|Rebecca daphne|mound|lance|3|E|striped||ball|pink|1-3|3|3|4|slow|brown|pot toxic z7-9
+Daphne odora 'Mae-jima'|Maejima daphne, Mae-jima variegated daphne|mound|lance|3|E|striped||ball|pink|1-3|3|3|4|slow|brown|pot toxic z7-9
+Daphne odora 'Alba'|white winter daphne, Alba|mound|lance|3|E|dark||ball|white|1-3|3.5|3.5|5|slow|brown|pot toxic z7-9
+Daphne bholua|Nepalese paper plant, Himalayan daphne, lokta|upright|lance|3.5|S|dark||ball|pink|12-3|6|4|11|medium|brown|pot toxic native-as z7-9
+Daphne bholua 'Jacqueline Postill'|Jacqueline Postill daphne|upright|lance|3.5|E|dark||ball|pink|12-3|7|4|11|medium|brown|pot toxic z7-9
+Daphne bholua 'Darjeeling'|Darjeeling daphne|upright|lance|3.5|E|dark||ball|pink|11-2|6|4|10|medium|brown|pot toxic z8-9
+Daphne bholua 'Gurkha'|Gurkha daphne|upright|lance|3|D|dark||ball|pink|12-2|6|4|9|slow|brown|pot toxic z7-8
+Daphne bholua 'Peter Smithers'|Peter Smithers daphne|upright|lance|3.5|E|dark||ball|pink|1-3|7|4|10|slow|brown|pot toxic z8-9
+Daphne bholua 'Limpsfield'|Limpsfield daphne|upright|lance|3.5|E|dark||ball|pink|1-3|7|4|10|slow|brown|pot toxic z8-9
+Daphne bholua 'Mary Rose'|Mary Rose daphne|upright|lance|3.5|E|dark||ball|pink|1-3|6|3.5|9|slow|brown|pot toxic z8-9
+Daphne bholua 'Garden House Enchantress'|Garden House Enchantress daphne|upright|lance|3.5|E|dark||ball|pink|12-3|6|3.5|9|slow|brown|pot toxic z8-9
+Daphne cneorum|garland flower, rose daphne, garland daphne|mat|linear|0.8|E|dark||ball|rose|4-5|0.6|2.5|1|slow|brown|pot toxic native-eu z4-7
+Daphne cneorum 'Eximia'|Eximia garland flower|mat|linear|0.9|E|dark||ball|rose|4-5|0.8|3|1|slow|brown|pot toxic z4-7
+Daphne cneorum 'Ruby Glow'|Ruby Glow garland flower|mat|linear|0.8|E|dark||ball|rose|4-5|0.6|2.5|1|slow|brown|pot toxic z4-7
+Daphne cneorum 'Variegata'|variegated garland flower|mat|linear|0.8|E|striped||ball|rose|4-5|0.7|2.5|1|slow|brown|pot toxic z4-7
+Daphne × transatlantica|transatlantic daphne|mound|lance|1.3|S|dark||ball|white|4-10|3|3.5|4.5|medium|brown|pot toxic z5-9
+Daphne × transatlantica 'Blafra'|Eternal Fragrance daphne|mound|lance|1.3|S|dark||ball|white|4-10|2.5|2.5|3.5|medium|brown|pot toxic z6-9
+Daphne × transatlantica 'Pink Fragrance'|Pink Fragrance daphne, Blapink|mound|lance|1.3|S|dark||ball|pink|4-10|2.5|2.5|3.5|medium|brown|pot toxic z6-9
+Daphne × transatlantica 'Jim's Pride'|Jim's Pride daphne|mound|lance|1.3|S|dark||ball|white|4-10|3|3.5|4.5|medium|brown|pot toxic z5-9
+Daphne × transatlantica 'Summer Ice'|Summer Ice daphne, variegated daphne|mound|lance|1.3|S|variegated||ball|pink|4-10|3|3.5|4.5|slow|brown|pot toxic z5-9
+Daphne × burkwoodii|Burkwood daphne|mound|lance|1.4|S|dark||ball|pink|4-6|3.5|3.5|5|medium|brown|pot toxic z4-8
+Daphne × burkwoodii 'Carol Mackie'|Carol Mackie daphne, variegated daphne|mound|lance|1.4|S|striped||ball|pink|4-6|3|3.5|4.5|slow|brown|pot toxic z4-8
+Daphne × burkwoodii 'Somerset'|Somerset daphne|mound|lance|1.4|S|dark||ball|pink|4-6|4|4|5.5|medium|brown|pot toxic z4-8
+Daphne × burkwoodii 'Briggs Moonlight'|Briggs Moonlight daphne|mound|lance|1.4|S|variegated||ball|pink|4-6|2.5|3|3.5|slow|brown|pot toxic z5-8
+Daphne × burkwoodii 'Somerset Gold Edge'|Somerset Gold Edge daphne|mound|lance|1.4|S|striped||ball|pink|4-6|3|3|4.5|slow|brown|pot toxic z5-8
+Daphne tangutica|Tangut daphne, Gansu daphne|mound|lance|2|E|dark||ball|white|4-5|3|3|4.5|slow|brown|pot toxic native-as z6-8
+Daphne retusa|retuse daphne|mound|lance|1.5|E|dark||ball|pink|4-5|2|2.2|3|slow|brown|pot toxic native-as z6-8
+Daphne laureola subsp. philippi|Pyrenean spurge laurel, dwarf spurge laurel|mound|lance|2.5|E|dark||bell|green|1-4|1.3|2|2|slow|brown|pot toxic native-eu z7-8
+Daphne pontica|twin-flowered daphne, Pontic daphne|mound|lance|3|E|dark||star|green|4-5|3|3.5|4.5|slow|brown|pot toxic native-as native-eu z6-8
+Daphne arbuscula|Slovak daphne, shrubby daphne|cushion|linear|0.7|E|dark||ball|rose|5-6|0.5|1|0.8|slow|brown|pot toxic native-eu z5-7
+Daphne × neapolitana|Neapolitan daphne, Daphne × napolitana|mound|lance|1.2|E|dark||ball|pink|3-5|2|2.5|3.2|slow|brown|pot toxic z6-8
+Daphne acutiloba|sharp-lobed daphne|mound|lance|3|E|dark||ball|white|5-7|3.5|3.5|5|slow|brown|pot toxic native-as z6-8
+Daphne acutiloba 'Fragrant Cloud'|Fragrant Cloud daphne|mound|lance|3|E|dark||ball|white|5-7|3.5|3.5|5|slow|brown|pot toxic z6-8
+Daphne × rollsdorfii 'Wilhelm Schacht'|Wilhelm Schacht daphne|mound|lance|1.3|E|dark||ball|rose|4-5|1.8|2|2.8|slow|brown|pot toxic z6-8
+Daphne × susannae 'Cheriton'|Cheriton daphne|cushion|lance|0.9|E|dark||ball|rose|4-5|0.9|1.8|1.4|slow|brown|pot toxic z6-8
+Daphne × susannae 'Tichborne'|Tichborne daphne|cushion|lance|0.9|E|dark||ball|rose|4-5|0.9|1.8|1.4|slow|brown|pot toxic z6-8
+Daphne × susannae 'Anton Fahndrich'|Anton Fahndrich daphne|cushion|lance|0.9|E|dark||ball|rose|4-5|0.9|1.5|1.4|slow|brown|pot toxic z6-8
+Daphne × hendersonii 'Ernst Hauser'|Ernst Hauser daphne|cushion|lance|0.7|E|dark||ball|pink|4-5|0.6|1.2|1|slow|brown|pot toxic z5-7
+Daphne × whiteorum 'Beauworth'|Beauworth daphne|cushion|lance|0.7|E|dark||ball|pink|4-5|0.6|1.2|1|slow|brown|pot toxic z6-7
+Daphne × whiteorum 'Kilmeston'|Kilmeston daphne|cushion|lance|0.7|E|dark||ball|pink|4-5|0.7|1.2|1|slow|brown|pot toxic z6-7
+Daphne petraea|rock daphne, Tyrolean daphne|cushion|linear|0.4|E|dark||ball|rose|5-6|0.3|0.7|0.5|slow|brown|pot toxic native-eu z5-7
+Daphne petraea 'Grandiflora'|Grandiflora rock daphne|cushion|linear|0.4|E|dark||ball|rose|5-6|0.3|0.7|0.5|slow|brown|pot toxic z5-7
+Daphne blagayana|Balkan daphne, King's daphne|mat|spoon|1.6|E|dark||ball|cream|3-4|0.8|2.5|1.2|slow|brown|pot toxic native-eu z5-7
+Daphne striata|striated daphne, Alpine garland flower|mat|linear|0.8|E|dark||ball|pink|6-7|0.6|1.5|1|slow|brown|pot toxic native-eu z4-6
+Daphne longilobata|long-lobed daphne, Tibetan daphne|upright|lance|2.5|E|dark||ball|white|6-8|4|3.5|6|slow|brown|pot toxic native-as z6-8
+Daphne papyracea|Indian paper plant, white daphne of the Himalaya|upright|lance|4|E|dark||ball|white|11-3|4.5|3.5|7|slow|brown|pot toxic native-as z8-9
+Daphne wolongensis|Wolong daphne|mound|linear|1.3|E|dark||ball|pink|4-6|2.5|2.5|4|slow|brown|pot toxic native-as z6-8
+Daphne × mantensiana 'Manten'|Manten daphne|mound|lance|1.3|E|dark||ball|purple|4-9|2|2|3|slow|brown|pot toxic z6-8
+Daphne × houtteana|purple-leaved daphne, Houtte's daphne|mound|lance|3|S|purple||ball|purple|3-4|2.8|2.5|4|slow|brown|pot toxic z6-8
+Daphne × hybrida|hybrid daphne, Dauphin daphne|mound|lance|2.5|E|dark||ball|pink|10-5|3.5|3|5|slow|brown|pot toxic z7-9
+Daphne 'Spring Beauty'|Spring Beauty daphne|upright|lance|3|E|dark||ball|pink|2-3|5|3.5|7|slow|brown|pot toxic z7-9
+Daphne 'Spring Herald'|Spring Herald daphne|upright|lance|3|E|dark||ball|pink|1-3|5|3.5|7|slow|brown|pot toxic z7-9
+Daphne 'Valerie Hillier'|Valerie Hillier daphne|mound|lance|2|E|dark||ball|pink|5-9|3|3|4|slow|brown|pot toxic z7-8
+Leucothoe fontanesiana|doghobble, drooping leucothoe, fetterbush, mountain doghobble, Leucothoe walteri of gardens|arch|lance|4|E|dark||spike|white|4-5|4|5|6|medium|green|pot groundcover toxic native-na z5-8
+Leucothoe fontanesiana 'Rainbow'|Rainbow leucothoe, Girard's Rainbow, variegated doghobble|arch|lance|4|E|variegated||spike|white|4-5|3.5|4|5|medium|green|pot groundcover toxic z5-8
+Leucothoe fontanesiana 'Scarletta'|Scarletta leucothoe, Zeblid|mound|lance|2.8|E|dark||spike|white|4-5|1.8|2.5|2.5|medium|green|pot groundcover toxic z5-8
+Leucothoe fontanesiana 'Whitewater'|Whitewater leucothoe, Whitewater doghobble|arch|lance|4|E|variegated||spike|white|4-5|2.5|3|4|medium|green|pot groundcover toxic z5-8
+Leucothoe fontanesiana 'Nana'|Nana leucothoe, Nana doghobble, dwarf leucothoe|sprawl|lance|4|E|dark||spike|white|4-5|2|4|2.5|medium|green|pot groundcover toxic z5-8
+Leucothoe fontanesiana 'Makijaz'|Makijaz leucothoe|arch|lance|4|E|variegated||spike|white|4-5|2|2.5|3|medium|green|pot groundcover toxic z5-8
+Leucothoe fontanesiana 'Zebonard'|Lovita leucothoe, dwarf leucothoe|mound|lance|2.5|E|dark||spike|white|4-5|1.5|2.5|2.2|medium|green|pot groundcover toxic z5-8
+Leucothoe axillaris|coastal doghobble, coast leucothoe, swamp dog-hobble|arch|lance|3.5|E|dark||spike|white|4-5|3|4|5|medium|green|pot groundcover toxic native-na z6-9
+Leucothoe axillaris 'Curly Red'|Curly Red leucothoe|mound|lance|2|E|dark|||||1.5|1.5|2.2|slow|green|pot groundcover toxic z6-9
+Leucothoe axillaris 'Twisting Red'|Twisting Red leucothoe|mound|lance|2|E|dark|||||1.5|1.5|2.2|slow|green|pot groundcover toxic z6-9
+Leucothoe axillaris 'Curly Gold'|Curly Gold leucothoe|mound|lance|2|E|gold|||||1.5|1.5|2.2|slow|green|pot groundcover toxic z6-9
+Leucothoe 'Zebekot'|Carinella leucothoe|arch|lance|2.8|E|dark||spike|white|4-5|2|2.5|3|medium|green|pot groundcover toxic z6-9
+Leucothoe keiskei|Keiske's leucothoe, iwa-nanten|arch|lance|2.5|E|dark||bell|white|6-7|1.8|2.5|2.5|slow|green|pot groundcover toxic native-as z6-8
+Leucothoe keiskei 'Royal Ruby'|Royal Ruby leucothoe|arch|lance|2.5|E|dark||bell|white|6-7|1.8|2.2|2.5|slow|green|pot groundcover toxic z6-9
+Leucothoe keiskei 'Burning Love'|Burning Love leucothoe|arch|lance|2.2|E|dark||bell|white|6-7|1.3|1.8|2|slow|green|pot groundcover toxic z6-9
+Leucothoe davisiae|Sierra laurel, western leucothoe|upright|oval|2.2|E|dark||spike|white|6-7|2.5|2.5|4.5|slow|green|pot groundcover toxic native-na z6-8
+Gaultheria procumbens|wintergreen, checkerberry, teaberry, boxberry, eastern teaberry|mat|oval|1.3|E|dark||bell|white|6-8|0.4|1|0.5|slow|brown|groundcover pot edible medicinal native-na z3-8
+Gaultheria procumbens 'Very Berry'|Very Berry wintergreen, Very Berry checkerberry|mat|oval|1.3|E|dark||bell|white|6-8|0.5|1|0.6|slow|brown|groundcover pot edible medicinal z3-8
+Gaultheria procumbens 'Big Berry'|Big Berry wintergreen, Big Berry checkerberry|mat|oval|1.3|E|dark||bell|white|6-8|0.5|1|0.6|slow|brown|groundcover pot edible medicinal z3-8
+Gaultheria procumbens 'Gaulbrei'|Peppermint Pearl wintergreen, white-berried checkerberry|mat|oval|1.3|E|dark||bell|white|6-8|0.5|1|0.6|slow|brown|groundcover pot edible medicinal z3-8
+Gaultheria procumbens 'Redwood'|Redwood wintergreen, Redwood checkerberry|mat|oval|1.3|E|dark||bell|white|6-8|0.5|1|0.6|slow|brown|groundcover pot edible medicinal z3-8
+Gaultheria mucronata|prickly heath, pernettya, chaura, Pernettya mucronata|bush|holly|0.5|E|dark||bell|white|5-6|3|4|5|medium|brown|hedge pot groundcover toxic native-sa z7-8
+Gaultheria mucronata 'Bell's Seedling'|Bell's Seedling prickly heath, Bell's Seedling pernettya, red-berried pernettya|bush|holly|0.5|E|dark||bell|white|5-6|3|3.5|4.5|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Alba'|Alba prickly heath, Alba pernettya, white-berried pernettya|bush|holly|0.5|E|dark||bell|white|5-6|2.5|3|3.5|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Mulberry Wine'|Mulberry Wine prickly heath, Mulberry Wine pernettya, purple-berried pernettya|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Wintertime'|Wintertime prickly heath, Wintertime pernettya, white-berried pernettya|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Crimsonia'|Crimsonia prickly heath, Crimsonia pernettya|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Pink Pearl'|Pink Pearl prickly heath, Pink Pearl pernettya, pink-berried pernettya|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Lilian'|Lilian prickly heath, Lilian pernettya|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Sneeuwwitje'|Sneeuwwitje prickly heath, Sneeuwwitje pernettya, Snow White|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Cherry Ripe'|Cherry Ripe prickly heath, Cherry Ripe pernettya|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria mucronata 'Signaal'|Signaal prickly heath, Signaal pernettya, Signal|bush|holly|0.5|E|dark||bell|white|5-6|2.8|3|4|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria × wisleyensis|Wisley pearl, gaulnettya|bush|oval|1.2|E|dark||bell|white|5-6|3|3.5|5|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria × wisleyensis 'Wisley Pearl'|Wisley Pearl gaultheria, gaulnettya Wisley Pearl|bush|oval|1.2|E|dark||bell|white|5-6|3|3.5|4.5|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria × wisleyensis 'Pink Pixie'|Pink Pixie gaultheria|sprawl|oval|1|E|dark||bell|pink|5-6|1|1.8|1.5|medium|brown|hedge pot groundcover toxic z7-8
+Gaultheria cuneata|wedge-leaved gaultheria, white-berried gaultheria|mound|spoon|0.9|E|dark||bell|white|6-7|1|2|1.5|slow|brown|pot groundcover toxic native-as z6-8
+Gaultheria trichophylla|Himalayan snowberry|mat|oval|0.4|E|dark||bell|pink|5-6|0.3|1.2|0.5|slow|brown|pot groundcover toxic native-as z7-8
+Gaultheria pyroloides|Miquel berry, Gaultheria miqueliana, shiratama-no-ki|mat|oval|1.2|E|dark||bell|white|6-7|0.7|2.5|1|slow|brown|pot groundcover toxic native-as z5-7
+Gaultheria nummularioides|coin-leaved gaultheria|mat|round|0.5|E|dark||bell|white|5-6|0.4|2|0.6|slow|brown|pot groundcover toxic native-as z8-9
+Gaultheria hookeri|Hooker's gaultheria|sprawl|oval|2.2|E|dark||spike|pink|5-6|2.5|4|5|medium|brown|hedge pot groundcover toxic native-as z7-8
+Gaultheria fragrantissima|fragrant wintergreen, Indian wintergreen|bush|lance|3|E|dark||spike|white|4-5|5|4|10|medium|brown|hedge pot groundcover toxic medicinal native-as z8-10
+Gaultheria hispidula|creeping snowberry, moxie plum|mat|round|0.3|E|dark||bell|white|5|0.2|2|0.3|slow|brown|pot groundcover edible native-na z2-6
+Gaultheria hispida|Tasmanian snowberry, copperleaf snowberry|bush|lance|1.8|E|dark||panicle|white|6-7|2.5|2.5|5|slow|brown|hedge pot groundcover toxic native-au z8-9
+Gaultheria antipoda|New Zealand snowberry, bush snowberry, takapo|bush|toothed|0.5|E|dark||bell|white|11-2|2.5|2.5|5|slow|brown|hedge pot groundcover toxic native-au z8-9
+Gaultheria depressa|mountain snowberry, alpine snowberry|mat|round|0.3|E|dark||bell|white|5-6|0.3|1.5|0.4|slow|brown|pot groundcover toxic native-au z7-8
+Gaultheria pumila|dwarf pernettya|mat|oval|0.3|E|dark||bell|white|5-6|0.4|1.5|0.8|slow|brown|pot groundcover toxic native-sa z6-8
+Kalmia latifolia 'Olympic Fire'|Olympic Fire mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Minuet'|Minuet mountain laurel, dwarf mountain laurel|mound|oval|2|E|dark||ball|pink|5-6|2.5|2.5|3.5|slow|brown|hedge toxic z4-9
+Kalmia latifolia 'Elf'|Elf mountain laurel, dwarf mountain laurel|mound|oval|1.8|E|dark||ball|pink|5-6|2.5|2.5|3.5|slow|brown|hedge toxic z4-9
+Kalmia latifolia 'Tiddlywinks'|Tiddlywinks mountain laurel, dwarf mountain laurel|mound|oval|2|E|dark||ball|pink|5-6|2.2|2.8|3.5|slow|brown|hedge toxic z4-9
+Kalmia latifolia 'Tinkerbell'|Tinkerbell mountain laurel, dwarf mountain laurel|mound|oval|2|E|dark||ball|pink|5-6|2.5|3|3.5|slow|brown|hedge toxic z4-9
+Kalmia latifolia 'Ostbo Red'|Ostbo Red mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Nipmuck'|Nipmuck mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Carousel'|Carousel mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Bullseye'|Bullseye mountain laurel|bush|oval|3.3|E|dark||ball|purple|5-6|5|5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Kaleidoscope'|Kaleidoscope mountain laurel|bush|oval|3.3|E|dark||ball|red|5-6|4|4|6|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Pristine'|Pristine mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4|4|6|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Snowdrift'|Snowdrift mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|3.5|4|5.5|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Sarah'|Sarah mountain laurel|bush|oval|3.3|E|dark||ball|red|5-6|4|4|6|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Raspberry Glow'|Raspberry Glow mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Pink Charm'|Pink Charm mountain laurel|bush|oval|3.3|E|dark||ball|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Heart's Desire'|Heart's Desire mountain laurel|bush|oval|3.3|E|dark||ball|red|5-6|4|4|6|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Freckles'|Freckles mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Keepsake'|Keepsake mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4|4|6|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Peppermint'|Peppermint mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Firecracker'|Firecracker mountain laurel|mound|oval|2.5|E|dark||ball|pink|5-6|3|3|4.5|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Little Linda'|Little Linda mountain laurel, dwarf mountain laurel|mound|oval|2|E|dark||ball|pink|5-6|2.5|3|3.5|slow|brown|hedge toxic z4-9
+Kalmia latifolia 'Galaxy'|Galaxy mountain laurel, star-flowered mountain laurel|bush|oval|3.3|E|dark||star|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Yankee Doodle'|Yankee Doodle mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Clementine Churchill'|Clementine Churchill mountain laurel|bush|oval|3.3|E|dark||ball|rose|5-6|5|5|8|slow|brown|hedge screen toxic z4-9
+Kalmia angustifolia|sheep laurel, lambkill, sheepkill|upright|lance|1.8|E|dark||ball|rose|6-7|2|3|3.5|slow|brown|hedge toxic native-na z2-7
+Kalmia angustifolia 'Rubra'|red sheep laurel|upright|lance|1.8|E|dark||ball|magenta|6-7|2|3|3.5|slow|brown|hedge toxic z3-7
+Kalmia angustifolia 'Candida'|white sheep laurel|upright|lance|1.8|E|dark||ball|white|6-7|1.8|2.5|3|slow|brown|hedge toxic z3-7
+Kalmia polifolia|bog laurel, swamp laurel, pale laurel|upright|linear|1.2|E|dark||cup|magenta|5-6|1.2|1.5|2|slow|brown|toxic native-na z2-6
+Kalmia microphylla|alpine laurel, western bog laurel|mat|lance|0.7|E|dark||cup|rose|6-7|0.5|0.8|1|slow|brown|toxic native-na z3-6
+Kalmia procumbens|alpine azalea, trailing azalea, Loiseleuria procumbens|mat|lance|0.3|E|dark||star|pink|5-7|0.2|0.8|0.3|slow|brown|toxic native-na native-eu native-as z2-5
+Kalmia buxifolia|sand myrtle, box sandmyrtle, Leiophyllum buxifolium|mound|oval|0.4|E|dark||ball|white|4-6|1.3|2|2.5|slow|brown|hedge toxic native-na groundcover z5-8
+Andromeda polifolia|bog rosemary, common bog rosemary, marsh andromeda|mound|linear|1.2|E|blue||bell|pink|4-6|1.2|1.8|2|slow|brown|pot groundcover toxic native-eu native-na native-as z2-6
+Andromeda polifolia 'Blue Ice'|Blue Ice bog rosemary|mound|linear|1.2|E|blue||bell|pink|4-6|1|1.5|1.5|slow|brown|pot groundcover toxic z2-6
+Andromeda polifolia 'Compacta'|Compacta bog rosemary|mound|linear|1.2|E|blue||bell|pink|4-6|0.8|1.2|1.2|slow|brown|pot groundcover toxic z2-6
+Andromeda polifolia 'Nikko'|Nikko bog rosemary|mound|linear|1.2|E|blue||bell|pink|4-6|0.8|1|1.2|slow|brown|pot groundcover toxic z2-6
+Andromeda polifolia 'Alba'|Alba bog rosemary, white bog rosemary|mound|linear|1.2|E|blue||bell|white|4-6|0.8|1.2|1.2|slow|brown|pot groundcover toxic z2-6
+Chamaedaphne calyculata|leatherleaf, cassandra|bush|lance|1.3|E|green||bell|white|4-5|2.5|3|4|slow|brown|groundcover toxic native-na native-eu native-as z2-6
+Kalmiopsis leachiana|kalmiopsis, Siskiyou kalmiopsis|mound|oval|0.8|E|dark||cup|rose|4-5|0.9|1.2|1.3|slow|brown|pot toxic native-na z6-8
+Epigaea repens|trailing arbutus, mayflower, ground laurel|mat|oval|2|E|green||star|pink|3-5|0.3|1.5|0.4|slow||groundcover native-na z3-8
+Rhodothamnus chamaecistus|ground cistus, dwarf Alpenrose|mound|oval|0.4|E|dark||cup|pink|5-6|0.7|0.9|1.1|slow|brown|pot native-eu z5-7
+Empetrum nigrum|crowberry, black crowberry|mat|needle|0.2|E|dark|||||0.7|2.5|1|slow|brown|groundcover edible native-eu native-na native-as z2-6
+Empetrum nigrum 'Bernstein'|golden crowberry|mat|needle|0.2|E|gold|||||0.6|2|0.8|slow|brown|groundcover z3-7
+Vaccinium vitis-idaea|lingonberry, cowberry, mountain cranberry, partridgeberry, lingon, Preiselbeere|mat|oval|0.8|E|dark||bell|pink|5-6|0.8|1.5|1.3|slow|brown|groundcover edible native-eu native-na native-as z2-7
+Vaccinium vitis-idaea 'Koralle'|Koralle lingonberry|mat|oval|0.8|E|dark||bell|pink|5-8|1|1.5|1.3|slow|brown|groundcover edible pot z3-7
+Vaccinium vitis-idaea 'Red Pearl'|Red Pearl lingonberry|mat|oval|0.9|E|dark||bell|pink|5-8|1|1.5|1.5|slow|brown|groundcover edible pot z3-7
+Vaccinium glaucoalbum|glaucous blueberry, Himalayan blueberry|bush|oval|2.2|E|grey||bell|pink|5-6|2.5|3|4|slow|brown|pot edible native-as z8-9
+Vaccinium moupinense|Himalayan dwarf blueberry, Baoxing blueberry|mound|oval|0.5|E|dark||bell|crimson|5-6|2|2.5|3|slow|brown|pot edible native-as z7-9
+Vaccinium delavayi|Delavay's blueberry|mound|spoon|0.5|E|dark||bell|cream|5-6|2|2|3.5|slow|brown|pot edible native-as z7-9
+Vaccinium nummularia|coin whortleberry|arch|round|0.6|E|dark||bell|pink|4-5|1.2|1.5|1.8|slow|brown|pot edible native-as z8-9
+Vaccinium darrowii|Darrow's blueberry, evergreen blueberry|mound|oval|0.5|E|blue||bell|pink|3-4|2.2|2.2|4|slow|brown|hedge pot edible native-na z7-10
+Vaccinium darrowii 'Rosa's Blush'|Rosa's Blush blueberry|mound|oval|0.5|E|blue||bell|pink|3-4|2|2|3|slow|brown|hedge pot edible z7-10
+Vaccinium crassifolium|creeping blueberry|mat|oval|0.5|E|dark||bell|pink|4-5|0.5|3|0.8|slow|brown|groundcover native-na z7-9
+Vaccinium crassifolium 'Wells Delight'|Well's Delight creeping blueberry|mat|oval|0.5|E|dark||bell|pink|4-5|0.5|3|0.7|slow|brown|groundcover z7-9
+Vaccinium bracteatum|sea bilberry, Asiatic bilberry, shashanbo|bush|oval|1.8|E|dark||spike|white|6-7|7|6|15|slow|brown|edible native-as z7-10
+Vaccinium floribundum|mortiño, Colombian blueberry, Andean blueberry|mound|oval|0.6|E|dark||spike|pink|5-7|2.5|3|4.5|slow|brown|pot edible native-sa z8-10
+Calluna vulgaris|heather, ling, common heather, Scotch heather, Heidekraut, bruyère|mound|needle|0.12|E|green||spike|lavender|8-9|1.3|1.7|3|slow|brown|groundcover pot native-eu medicinal z4-7
+Calluna vulgaris 'H.E. Beale'|H.E. Beale heather, ling, double heather|mound|needle|0.12|E|green||spike|pink|8-11|1.3|1.8|2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Peter Sparkes'|Peter Sparkes heather, ling, double heather|mound|needle|0.12|E|green||spike|pink|8-11|1.1|1.8|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Elsie Purnell'|Elsie Purnell heather, ling, double heather|mound|needle|0.12|E|grey||spike|pink|8-11|1.3|2|2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'J.H. Hamilton'|J.H. Hamilton heather, ling, dwarf double heather|mound|needle|0.12|E|green||spike|pink|8-9|0.5|0.9|0.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'County Wicklow'|County Wicklow heather, ling, double heather|mound|needle|0.12|E|green||spike|pink|8-9|0.8|1.2|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Kinlochruel'|Kinlochruel heather, ling, double white heather|mound|needle|0.12|E|green||spike|white|8-9|0.8|1.3|1.1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Dark Beauty'|Dark Beauty heather, ling, double red heather|mound|needle|0.12|E|green||spike|crimson|8-10|0.9|1.2|1.2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Dark Star'|Dark Star heather, ling, double heather|mound|needle|0.12|E|green||spike|crimson|8-10|0.7|1.2|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Radnor'|Radnor heather, ling, double heather|mound|needle|0.12|E|green||spike|pink|8-9|0.8|1.4|1.1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Tib'|Tib heather, ling, early double heather|mound|needle|0.12|E|green||spike|magenta|7-10|1|1.3|1.4|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Alba Plena'|Alba Plena heather, ling, double white heather|mound|needle|0.12|E|green||spike|white|8-9|1.2|1.3|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Annemarie'|Annemarie heather, ling, double heather|mound|needle|0.12|E|green||spike|rose|8-11|1.4|1.8|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Red Star'|Red Star heather, ling, double red heather|mound|needle|0.12|E|green||spike|crimson|9-10|1.3|1.8|1.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Schurig's Sensation'|Schurig's Sensation heather, ling, double heather|mound|needle|0.12|E|green||spike|pink|8-11|1.3|1.8|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Silver Queen'|Silver Queen heather, ling, silver heather|mound|needle|0.12|E|silver||spike|lavender|8-9|1.2|1.7|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Silver Knight'|Silver Knight heather, ling, silver heather|upright|needle|0.12|E|silver||spike|lavender|8-9|1.2|1.5|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Silver Rose'|Silver Rose heather, ling, silver heather|upright|needle|0.12|E|silver||spike|pink|8-9|1.2|1.5|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Sister Anne'|Sister Anne heather, ling, woolly heather|mat|needle|0.12|E|grey||spike|pink|8-9|0.4|0.9|0.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Robert Chapman'|Robert Chapman heather, ling, golden heather|mound|needle|0.12|E|gold||spike|lavender|8-9|0.9|1.8|1.2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Firefly'|Firefly heather, ling, orange-leaved heather|upright|needle|0.12|E|bronze||spike|lavender|8-9|1.4|1.6|1.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Wickwar Flame'|Wickwar Flame heather, ling, orange-leaved heather|mound|needle|0.12|E|gold||spike|lavender|8-9|1.5|2|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Gold Haze'|Gold Haze heather, ling, golden heather|mound|needle|0.12|E|gold||spike|white|8-9|1.5|1.6|2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Beoley Gold'|Beoley Gold heather, ling, golden heather|mound|needle|0.12|E|gold||spike|white|8-9|1.2|1.8|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Beoley Crimson'|Beoley Crimson heather, ling|upright|needle|0.12|E|green||spike|crimson|8-9|1.1|1.5|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Golden Carpet'|Golden Carpet heather, ling, creeping golden heather|mat|needle|0.12|E|gold||spike|lavender|8-9|0.35|1.5|0.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Golden Feather'|Golden Feather heather, ling, feathery golden heather|mound|needle|0.12|E|gold||spike|lavender|8-9|0.8|2|1.1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Blazeaway'|Blazeaway heather, ling, red-leaved heather|mound|needle|0.12|E|gold||spike|lavender|8-9|1.1|1.8|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Joy Vanstone'|Joy Vanstone heather, ling, golden heather|mound|needle|0.12|E|gold||spike|pink|8-9|1.4|1.8|1.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Orange Queen'|Orange Queen heather, ling|mound|needle|0.12|E|gold||spike|lavender|8-9|1|1.6|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Sir John Charrington'|Sir John Charrington heather, ling, golden heather|mound|needle|0.12|E|gold||spike|crimson|8-9|1.2|1.9|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Sunset'|Sunset heather, ling|mound|needle|0.12|E|gold||spike|pink|8-9|0.8|1.5|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Boskoop'|Boskoop heather, ling, orange-leaved heather|mound|needle|0.12|E|bronze||spike|lavender|8-9|1|1.6|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Cuprea'|Cuprea heather, ling, copper heather|mound|needle|0.12|E|bronze||spike|lavender|8-9|1|1.4|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Spring Cream'|Spring Cream heather, ling, cream-tipped heather|upright|needle|0.12|E|green||spike|white|8-9|1.2|1.5|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Spring Torch'|Spring Torch heather, ling, pink-tipped heather|mound|needle|0.12|E|green||spike|lavender|8-9|1.2|1.8|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'White Lawn'|White Lawn heather, ling, creeping white heather|mat|needle|0.12|E|green||spike|white|8-9|0.2|1.4|0.35|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Mair's Variety'|Mair's Variety heather, ling, white heather|upright|needle|0.12|E|green||spike|white|8-9|1.4|1.8|2|slow|brown|groundcover pot cutflower z4-7
+Calluna vulgaris 'Serlei'|Serlei heather, ling, late white heather|upright|needle|0.12|E|green||spike|white|9-11|1.8|1.7|2.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Serlei Aurea'|Serlei Aurea heather, ling, late golden heather|upright|needle|0.12|E|gold||spike|white|9-11|1.6|1.4|2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'White Coral'|White Coral heather, ling, double white heather|mound|needle|0.12|E|green||spike|white|8-9|0.8|1.4|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Alportii'|Alportii heather, ling|upright|needle|0.12|E|green||spike|crimson|8-9|1.7|1.6|2.2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Allegro'|Allegro heather, ling, red heather|mound|needle|0.12|E|green||spike|crimson|8-9|1.4|1.8|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Con Brio'|Con Brio heather, ling, bronze-leaved heather|mound|needle|0.12|E|bronze||spike|crimson|8-9|1.1|1.4|1.4|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Darkness'|Darkness heather, ling|mound|needle|0.12|E|green||spike|crimson|8-9|0.9|1.2|1.2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Tenuis'|Tenuis heather, ling, early red heather|mound|needle|0.12|E|green||spike|crimson|7-10|0.8|1.4|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Battle of Arnhem'|Battle of Arnhem heather, ling|upright|needle|0.12|E|green||spike|purple|9-11|1.8|2|2.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'C.W. Nix'|C.W. Nix heather, ling|mound|needle|0.12|E|green||spike|crimson|8-9|1.5|1.6|2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Barnett Anley'|Barnett Anley heather, ling|upright|needle|0.12|E|green||spike|lavender|8-9|1.4|1.6|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Hammondii'|Hammondii heather, ling, tall white heather|upright|needle|0.12|E|green||spike|white|8-9|2|2|2.7|slow|brown|groundcover pot cutflower z4-7
+Calluna vulgaris 'Hammondii Aureifolia'|Hammondii Aureifolia heather, ling|upright|needle|0.12|E|green||spike|white|8-9|1|1.3|1.4|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Long White'|Long White heather, ling|upright|needle|0.12|E|green||spike|white|9-10|1.8|1.8|2.3|slow|brown|groundcover pot cutflower z4-7
+Calluna vulgaris 'Foxii Nana'|Foxii Nana heather, ling, bun heather|cushion|needle|0.12|E|green|||||0.4|0.9|0.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Mullion'|Mullion heather, ling, creeping heather|mat|needle|0.12|E|green||spike|lavender|8-9|0.6|1.5|0.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Humpty Dumpty'|Humpty Dumpty heather, ling, dwarf hummock heather|cushion|needle|0.12|E|green|||||0.5|0.8|0.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Californian Midge'|Californian Midge heather, ling, dwarf heather|cushion|needle|0.12|E|green||spike|lavender|8-9|0.3|0.7|0.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Velvet Fascination'|Velvet Fascination heather, ling, silver white heather|upright|needle|0.12|E|silver||spike|white|8-9|1.6|2|2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Anthony Davis'|Anthony Davis heather, ling, silver white heather|upright|needle|0.12|E|grey||spike|white|8-9|1.4|1.6|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Kerstin'|Kerstin heather, ling, lilac-tipped heather|mound|needle|0.12|E|grey||spike|lavender|8-9|1|1.5|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Multicolor'|Multicolor heather, ling, rainbow heather|mat|needle|0.12|E|gold||spike|lavender|8-9|0.4|0.9|0.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Melanie'|Melanie heather, ling, bud-blooming white heather, Gardengirls heather|upright|needle|0.12|E|green||spike|white|9-12|1|1.2|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Marleen'|Marleen heather, ling, bud-blooming heather|mound|needle|0.12|E|green||spike|lavender|9-12|0.9|1.4|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Alexandra'|Alexandra heather, ling, bud-blooming heather, Gardengirls heather|upright|needle|0.12|E|green||spike|crimson|9-12|1|1.2|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Alicia'|Alicia heather, ling, bud-blooming white heather, Gardengirls heather|upright|needle|0.12|E|green||spike|white|9-12|1|1.2|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Amethyst'|Amethyst heather, ling, bud-blooming heather, Gardengirls heather|upright|needle|0.12|E|green||spike|purple|8-11|1|1.2|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Anette'|Anette heather, ling, bud-blooming heather, Gardengirls heather|upright|needle|0.12|E|green||spike|pink|9-12|1.1|1.3|1.4|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Athene'|Athene heather, ling, bud-blooming heather, Gardengirls heather|upright|needle|0.12|E|green||spike|crimson|9-12|1|1.2|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Aphrodite'|Aphrodite heather, ling, bud-blooming heather, Gardengirls heather|upright|needle|0.12|E|green||spike|crimson|9-12|1|1.2|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Fritz Kircher'|Fritz Kircher heather, ling, bud-blooming heather|mound|needle|0.12|E|green||spike|pink|9-12|1.1|1.3|1.4|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Romina'|Romina heather, ling, bud-blooming heather|mound|needle|0.12|E|green||spike|purple|9-12|1.2|1.3|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Sandy'|Sandy heather, ling, golden bud-blooming heather, Gardengirls heather|upright|needle|0.12|E|gold||spike|white|9-12|0.9|1.2|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Underwoodii'|Underwoodii heather, ling, bud-blooming heather|mound|needle|0.12|E|green||spike|lavender|9-11|0.9|1.4|1.2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Fred J. Chapple'|Fred J. Chapple heather, ling|mound|needle|0.12|E|green||spike|purple|8-9|0.9|1.4|1.2|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Red Haze'|Red Haze heather, ling|mound|needle|0.12|E|gold||spike|lavender|8-9|1.4|1.6|1.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Red Carpet'|Red Carpet heather, ling|mat|needle|0.12|E|gold||spike|lavender|8-9|0.6|1.5|0.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Arran Gold'|Arran Gold heather, ling|mound|needle|0.12|E|gold||spike|purple|8-9|0.6|1.2|0.8|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Glenfiddich'|Glenfiddich heather, ling|upright|needle|0.12|E|bronze||spike|purple|8-9|1|1.4|1.3|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Heidezwerg'|Heidezwerg heather, ling, creeping heather|mat|needle|0.12|E|green||spike|lavender|8-9|0.25|1.2|0.4|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Mrs Ronald Gray'|Mrs Ronald Gray heather, ling, creeping heather, Mrs Ronald Gray's prostrate heather|mat|needle|0.12|E|green||spike|lavender|8-9|0.2|1.2|0.35|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Ruth Sparkes'|Ruth Sparkes heather, ling, golden double heather|mound|needle|0.12|E|gold||spike|white|8-9|0.7|1.2|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Winter Chocolate'|Winter Chocolate heather, ling|mound|needle|0.12|E|gold||spike|lavender|8-9|0.7|1.4|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Roter Oktober'|Roter Oktober heather, ling|upright|needle|0.12|E|green||spike|crimson|9-10|1.3|1.6|1.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Johnson's Variety'|Johnson's Variety heather, ling, late heather|mound|needle|0.12|E|green||spike|lavender|10-12|1.1|1.6|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Easter-bonfire'|Easter-bonfire heather, ling, Easter Bonfire|mound|needle|0.12|E|green||spike|purple|8-9|1.1|1.5|1.4|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Hirsuta Typica'|Hirsuta Typica heather, ling, grey woolly heather|mound|needle|0.12|E|grey||spike|lavender|8-9|1.2|1.8|1.6|slow|brown|groundcover pot z4-7
+Erica carnea|winter heath, winter heather, snow heath, alpine heath, Schneeheide, Erica herbacea|mat|needle|0.25|E|dark||spike|pink|1-4|0.8|1.7|1|slow|brown|groundcover pot native-eu z5-7
+Erica carnea 'Springwood White'|Springwood White winter heath, Springwood White winter heather, white winter heather|mat|needle|0.25|E|dark||spike|white|1-4|0.6|1.8|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Springwood Pink'|Springwood Pink winter heath, Springwood Pink winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.6|1.6|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Vivellii'|Vivellii winter heath, Vivellii winter heather, Urville|mat|needle|0.25|E|bronze||spike|crimson|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Myretoun Ruby'|Myretoun Ruby winter heath, Myretoun Ruby winter heather, Myreton Ruby|mat|needle|0.25|E|dark||spike|crimson|1-5|0.5|1.5|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Ann Sparkes'|Ann Sparkes winter heath, Ann Sparkes winter heather, golden winter heather|mat|needle|0.25|E|gold||spike|rose|2-5|0.5|0.9|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Foxhollow'|Foxhollow winter heath, Foxhollow winter heather, golden winter heather|mat|needle|0.25|E|gold||spike|pink|1-4|0.6|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Aurea'|Aurea winter heath, Aurea winter heather|mat|needle|0.25|E|gold||spike|pink|1-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'December Red'|December Red winter heath, December Red winter heather|mat|needle|0.25|E|dark||spike|rose|12-4|0.5|1.5|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'King George'|King George winter heath, King George winter heather|mat|needle|0.25|E|dark||spike|rose|12-3|0.5|0.9|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Pink Spangles'|Pink Spangles winter heath, Pink Spangles winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.5|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Ruby Glow'|Ruby Glow winter heath, Ruby Glow winter heather|mat|needle|0.25|E|dark||spike|crimson|1-4|0.6|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Loughrigg'|Loughrigg winter heath, Loughrigg winter heather|mat|needle|0.25|E|dark||spike|rose|1-4|0.5|1.6|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Rosalie'|Rosalie winter heath, Rosalie winter heather|mat|needle|0.25|E|dark||spike|rose|11-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Winter Beauty'|Winter Beauty winter heath, Winter Beauty winter heather|mat|needle|0.25|E|dark||spike|pink|12-3|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Challenger'|Challenger winter heath, Challenger winter heather|mat|needle|0.25|E|dark||spike|crimson|1-4|0.5|1.5|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Eileen Porter'|Eileen Porter winter heath, Eileen Porter winter heather|mat|needle|0.25|E|dark||spike|crimson|11-4|0.5|0.7|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Nathalie'|Nathalie winter heath, Nathalie winter heather|mat|needle|0.25|E|dark||spike|crimson|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Golden Starlet'|Golden Starlet winter heath, Golden Starlet winter heather, golden white winter heather|mat|needle|0.25|E|gold||spike|white|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Ice Princess'|Ice Princess winter heath, Ice Princess winter heather|mat|needle|0.25|E|dark||spike|white|2-5|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Isabell'|Isabell winter heath, Isabell winter heather|upright|needle|0.25|E|dark||spike|white|2-5|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Westwood Yellow'|Westwood Yellow winter heath, Westwood Yellow winter heather|mat|needle|0.25|E|gold||spike|pink|1-4|0.5|1|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'March Seedling'|March Seedling winter heath, March Seedling winter heather|mat|needle|0.25|E|dark||spike|lavender|2-5|0.6|1.7|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Praecox Rubra'|Praecox Rubra winter heath, Praecox Rubra winter heather|mat|needle|0.25|E|dark||spike|rose|12-3|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Pink Mist'|Pink Mist winter heath, Pink Mist winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'R.B. Cooke'|R.B. Cooke winter heath, R.B. Cooke winter heather|mat|needle|0.25|E|dark||spike|pink|12-4|0.6|1.5|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Snow Queen'|Snow Queen winter heath, Snow Queen winter heather|mat|needle|0.25|E|dark||spike|white|1-4|0.4|0.9|0.6|slow|brown|groundcover pot z5-7
+Erica carnea 'Schneekuppe'|Schneekuppe winter heath, Schneekuppe winter heather|mat|needle|0.25|E|dark||spike|white|1-4|0.4|1.3|0.6|slow|brown|groundcover pot z5-7
+Erica carnea 'Schneesturm'|Schneesturm winter heath, Schneesturm winter heather|mat|needle|0.25|E|dark||spike|white|1-4|0.5|1.5|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Sherwood Creeping'|Sherwood Creeping winter heath, Sherwood Creeping winter heather|mat|needle|0.25|E|dark||spike|rose|1-4|0.4|1.3|0.6|slow|brown|groundcover pot z5-7
+Erica carnea 'Tanja'|Tanja winter heath, Tanja winter heather|mat|needle|0.25|E|dark||spike|crimson|1-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Wintersonne'|Wintersonne winter heath, Wintersonne winter heather, Winter Sun|mat|needle|0.25|E|bronze||spike|crimson|1-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Winterfreude'|Winterfreude winter heath, Winterfreude winter heather|mat|needle|0.25|E|bronze||spike|crimson|1-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Adrienne Duncan'|Adrienne Duncan winter heath, Adrienne Duncan winter heather|mat|needle|0.25|E|bronze||spike|rose|1-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Atrorubra'|Atrorubra winter heath, Atrorubra winter heather|mat|needle|0.25|E|dark||spike|rose|3-5|0.5|1.4|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'C.J. Backhouse'|C.J. Backhouse winter heath, C.J. Backhouse winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.1|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Sunshine Rambler'|Sunshine Rambler winter heath, Sunshine Rambler winter heather|mat|needle|0.25|E|gold||spike|pink|1-4|0.5|1.5|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Bell's Extra Special'|Bell's Extra Special winter heath, Bell's Extra Special winter heather|mat|needle|0.25|E|bronze||spike|crimson|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Heathwood'|Heathwood winter heath, Heathwood winter heather|mat|needle|0.25|E|bronze||spike|lavender|1-4|0.6|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Lohse's Rubin'|Lohse's Rubin winter heath, Lohse's Rubin winter heather|mat|needle|0.25|E|dark||spike|crimson|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Jennifer Anne'|Jennifer Anne winter heath, Jennifer Anne winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Saskia'|Saskia winter heath, Saskia winter heather|mat|needle|0.25|E|dark||spike|pink|12-4|0.5|1.1|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Rosalinde Schorn'|Rosalinde Schorn winter heath, Rosalinde Schorn winter heather|mat|needle|0.25|E|dark||spike|crimson|2-4|0.6|1.3|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Whisky'|Whisky winter heath, Whisky winter heather|mat|needle|0.25|E|bronze||spike|rose|2-5|0.5|1.1|0.7|slow|brown|groundcover pot z5-7
+Erica × darleyensis|Darley Dale heath, winter heath, hybrid winter heather|mound|needle|0.4|E|green||spike|pink|11-4|1.3|2|2|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Darley Dale'|Darley Dale heath, Darley Dale heath Darley Dale|mound|needle|0.4|E|green||spike|pink|11-5|1.2|1.9|1.7|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Silberschmelze'|Silberschmelze heath, Darley Dale heath Silberschmelze, Molten Silver, Silver Beads|mound|needle|0.4|E|green||spike|white|12-5|1.2|2.3|1.7|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Arthur Johnson'|Arthur Johnson heath, Darley Dale heath Arthur Johnson|mound|needle|0.4|E|green||spike|pink|11-5|1.8|2.4|2.6|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Furzey'|Furzey heath, Darley Dale heath Furzey|mound|needle|0.4|E|dark||spike|rose|12-5|1.1|1.9|1.6|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Jack H. Brummage'|Jack H. Brummage heath, Darley Dale heath Jack H. Brummage|mound|needle|0.4|E|gold||spike|pink|1-5|1|1.8|1.4|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'George Rendall'|George Rendall heath, Darley Dale heath George Rendall|mound|needle|0.4|E|green||spike|pink|11-5|1|1.7|1.4|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Ghost Hills'|Ghost Hills heath, Darley Dale heath Ghost Hills|mound|needle|0.4|E|green||spike|pink|11-5|1.2|2.3|1.7|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'J.W. Porter'|J.W. Porter heath, Darley Dale heath J.W. Porter, red-tipped winter heather|mound|needle|0.4|E|green||spike|magenta|1-5|0.9|1.4|1.3|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Jenny Porter'|Jenny Porter heath, Darley Dale heath Jenny Porter|mound|needle|0.4|E|green||spike|lavender|12-5|1.3|1.8|1.9|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Kramer's Rote'|Kramer's Rote heath, Darley Dale heath Kramer's Rote, Kramer's Red|mound|needle|0.4|E|bronze||spike|magenta|11-4|1.2|1.9|1.6|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Mary Helen'|Mary Helen heath, Darley Dale heath Mary Helen|mound|needle|0.4|E|gold||spike|pink|2-4|0.8|1.4|1.1|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Margaret Porter'|Margaret Porter heath, Darley Dale heath Margaret Porter|mound|needle|0.4|E|green||spike|lavender|11-5|0.8|1.5|1.1|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'White Perfection'|White Perfection heath, Darley Dale heath White Perfection|mound|needle|0.4|E|green||spike|white|11-5|1.3|2.2|1.8|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'White Glow'|White Glow heath, Darley Dale heath White Glow|mound|needle|0.4|E|green||spike|white|1-4|0.9|1.6|1.2|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Ada S. Collings'|Ada S. Collings heath, Darley Dale heath Ada S. Collings|mound|needle|0.4|E|green||spike|white|12-4|0.8|1.4|1.1|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Phoebe'|Phoebe heath, Darley Dale heath Phoebe|mound|needle|0.4|E|green||spike|pink|12-4|1|1.6|1.4|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Eva Gold'|Eva Gold heath, Darley Dale heath Eva Gold|mound|needle|0.4|E|gold||spike|pink|1-4|1|1.5|1.3|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Lucie'|Lucie heath, Darley Dale heath Lucie|mound|needle|0.4|E|green||spike|magenta|12-4|1|1.5|1.4|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Tweety'|Tweety heath, Darley Dale heath Tweety|mound|needle|0.4|E|gold||spike|magenta|1-4|1|1.5|1.3|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Katia'|Katia heath, Darley Dale heath Katia, Winter Belles Katia|mound|needle|0.4|E|green||spike|white|12-4|1|1.5|1.4|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Rubina'|Rubina heath, Darley Dale heath Rubina|mound|needle|0.4|E|green||spike|magenta|12-4|1|1.5|1.4|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Moonshine'|Moonshine heath, Darley Dale heath Moonshine|mound|needle|0.4|E|lime||spike|pink|1-4|1|1.5|1.3|medium|brown|groundcover pot hedge z6-8
+Erica × darleyensis 'Mediterranean Pink'|Mediterranean Pink heath, Darley Dale heath Mediterranean Pink|mound|needle|0.4|E|green||spike|pink|12-4|1.3|2|1.8|medium|brown|groundcover pot hedge z6-8
+Erica cinerea|bell heather, twisted heath, grey heath, Scotch heath|mound|needle|0.2|E|dark||spike|purple|6-9|1|1.6|1.6|slow|brown|groundcover pot native-eu z5-8
+Erica cinerea 'C.D. Eason'|C.D. Eason bell heather|mound|needle|0.2|E|dark||spike|magenta|6-9|0.8|1.6|1.1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Pink Ice'|Pink Ice bell heather|mound|needle|0.2|E|dark||spike|pink|6-9|0.7|1.2|0.9|slow|brown|groundcover pot z5-8
+Erica cinerea 'Velvet Night'|Velvet Night bell heather, black heather|mound|needle|0.2|E|dark||spike|crimson|6-9|0.9|1.7|1.2|slow|brown|groundcover pot z5-8
+Erica cinerea 'P.S. Patrick'|P.S. Patrick bell heather|mound|needle|0.2|E|dark||spike|purple|6-9|1|1.4|1.3|slow|brown|groundcover pot z5-8
+Erica cinerea 'Eden Valley'|Eden Valley bell heather|mound|needle|0.2|E|dark||spike|lavender|6-9|0.7|1.6|0.9|slow|brown|groundcover pot z5-8
+Erica cinerea 'Golden Drop'|Golden Drop bell heather, copper-leaved bell heather|mound|needle|0.2|E|bronze||spike|lavender|6-9|0.6|1.8|0.8|slow|brown|groundcover pot z5-8
+Erica cinerea 'Golden Hue'|Golden Hue bell heather|upright|needle|0.2|E|gold||spike|lavender|6-9|1.1|1.9|1.4|slow|brown|groundcover pot z5-8
+Erica cinerea 'Stephen Davis'|Stephen Davis bell heather|mound|needle|0.2|E|dark||spike|magenta|6-9|0.7|1.4|1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Hookstone White'|Hookstone White bell heather|mound|needle|0.2|E|dark||spike|white|6-9|1.1|2|1.4|slow|brown|groundcover pot z5-8
+Erica cinerea 'Alba Minor'|Alba Minor bell heather, dwarf white bell heather|mound|needle|0.2|E|dark||spike|white|6-9|0.6|0.9|0.8|slow|brown|groundcover pot z5-8
+Erica cinerea 'Atrorubens'|Atrorubens bell heather|mound|needle|0.2|E|dark||spike|magenta|6-9|0.8|1.7|1.1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Purple Beauty'|Purple Beauty bell heather|mound|needle|0.2|E|dark||spike|purple|6-9|1|1.8|1.4|slow|brown|groundcover pot z5-8
+Erica cinerea 'Katinka'|Katinka bell heather, black heather|mound|needle|0.2|E|dark||spike|crimson|6-9|1|1.8|1.3|slow|brown|groundcover pot z5-8
+Erica cinerea 'Cindy'|Cindy bell heather|mound|needle|0.2|E|dark||spike|purple|6-9|0.8|1.5|1.1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Windlebrooke'|Windlebrooke bell heather|mound|needle|0.2|E|gold||spike|lavender|6-9|0.6|1.5|0.8|slow|brown|groundcover pot z5-8
+Erica cinerea 'Rock Pool'|Rock Pool bell heather|mound|needle|0.2|E|gold||spike|purple|6-9|0.5|1.1|0.7|slow|brown|groundcover pot z5-8
+Erica cinerea 'C.G. Best'|C.G. Best bell heather|upright|needle|0.2|E|dark||spike|pink|6-9|1|2|1.3|slow|brown|groundcover pot z5-8
+Erica cinerea 'Lime Soda'|Lime Soda bell heather|mound|needle|0.2|E|lime||spike|lavender|6-9|1|1.6|1.3|slow|brown|groundcover pot z5-8
+Erica cinerea 'Fiddler's Gold'|Fiddler's Gold bell heather|mound|needle|0.2|E|gold||spike|lavender|6-9|0.8|1.4|1.1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Ann Berry'|Ann Berry bell heather|mound|needle|0.2|E|gold||spike|magenta|6-9|0.8|1.6|1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Knap Hill Pink'|Knap Hill Pink bell heather|mound|needle|0.2|E|dark||spike|magenta|6-9|0.9|1.7|1.2|slow|brown|groundcover pot z5-8
+Erica cinerea 'Champs Hill'|Champs Hill bell heather|mound|needle|0.2|E|dark||spike|pink|6-9|1|1.4|1.3|slow|brown|groundcover pot z5-8
+Erica cinerea 'Cevennes'|Cevennes bell heather|upright|needle|0.2|E|dark||spike|lavender|6-9|0.8|1.5|1.1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Coccinea'|Coccinea bell heather, dwarf red bell heather|mat|needle|0.2|E|dark||spike|crimson|6-9|0.4|1|0.6|slow|brown|groundcover pot z5-8
+Erica cinerea 'Splendens'|Splendens bell heather|mound|needle|0.2|E|dark||spike|magenta|6-9|0.9|1.6|1.2|slow|brown|groundcover pot z5-8
+Erica cinerea 'Celebration'|Celebration bell heather, golden white bell heather|mound|needle|0.2|E|gold||spike|white|6-9|0.7|1.3|0.9|slow|brown|groundcover pot z5-8
+Erica cinerea 'Providence'|Providence bell heather|mound|needle|0.2|E|dark||spike|crimson|6-9|0.9|1.5|1.2|slow|brown|groundcover pot z5-8
+Erica cinerea 'Heidebrand'|Heidebrand bell heather|mound|needle|0.2|E|dark||spike|red|6-9|0.7|1.2|0.9|slow|brown|groundcover pot z5-8
+Erica tetralix|cross-leaved heath, bog heather, Glockenheide|mound|needle|0.2|E|grey||bell|pink|6-10|1|1.5|2|slow|brown|groundcover pot native-eu z4-7
+Erica tetralix 'Con Underwood'|Con Underwood cross-leaved heath|mound|needle|0.2|E|grey||bell|crimson|6-10|0.8|1.6|1.1|slow|brown|groundcover pot z4-7
+Erica tetralix 'Alba Mollis'|Alba Mollis cross-leaved heath, white cross-leaved heath|mound|needle|0.2|E|silver||bell|white|6-10|0.7|1|1|slow|brown|groundcover pot z4-7
+Erica tetralix 'Pink Star'|Pink Star cross-leaved heath|mound|needle|0.2|E|grey||bell|lavender|6-10|0.7|1.3|0.9|slow|brown|groundcover pot z4-7
+Erica tetralix 'Hookstone Pink'|Hookstone Pink cross-leaved heath|mound|needle|0.2|E|grey||bell|pink|6-10|1|1.6|1.3|slow|brown|groundcover pot z4-7
+Erica tetralix 'Ken Underwood'|Ken Underwood cross-leaved heath|mound|needle|0.2|E|grey||bell|magenta|6-10|1|1.6|1.3|slow|brown|groundcover pot z4-7
+Erica tetralix 'L.E. Underwood'|L.E. Underwood cross-leaved heath, apricot-budded heath|mound|needle|0.2|E|silver||bell|pink|6-10|0.8|1.6|1.1|slow|brown|groundcover pot z4-7
+Erica tetralix 'Helma'|Helma cross-leaved heath|mound|needle|0.2|E|grey||bell|pink|6-10|0.9|1.2|1.2|slow|brown|groundcover pot z4-7
+Erica tetralix 'Riko'|Riko cross-leaved heath|mound|needle|0.2|E|grey||bell|magenta|6-10|0.8|1.2|1|slow|brown|groundcover pot z4-7
+Erica vagans|Cornish heath, wandering heath|mound|needle|0.35|E|dark||spike|pink|8-10|1.6|2.2|2.5|medium|brown|groundcover hedge native-eu z5-8
+Erica vagans 'Mrs. D.F. Maxwell'|Mrs. D.F. Maxwell Cornish heath|mound|needle|0.35|E|dark||spike|rose|8-10|1|1.5|1.5|medium|brown|groundcover hedge z5-8
+Erica vagans 'Lyonesse'|Lyonesse Cornish heath, white Cornish heath|mound|needle|0.35|E|dark||spike|white|8-10|0.9|1.7|1.4|medium|brown|groundcover hedge z5-8
+Erica vagans 'Saint Keverne'|Saint Keverne Cornish heath, St Keverne, Kevernensis|mound|needle|0.35|E|dark||spike|pink|8-10|1|1.6|1.5|medium|brown|groundcover hedge z5-8
+Erica vagans 'Valerie Proudley'|Valerie Proudley Cornish heath, golden Cornish heath|mound|needle|0.35|E|gold||spike|white|8-10|0.6|1|0.8|medium|brown|groundcover hedge z5-8
+Erica vagans 'Birch Glow'|Birch Glow Cornish heath|mound|needle|0.35|E|dark||spike|rose|8-10|1|1.7|1.4|medium|brown|groundcover hedge z5-8
+Erica vagans 'Cornish Cream'|Cornish Cream Cornish heath|mound|needle|0.35|E|dark||spike|white|8-10|1.1|2|1.6|medium|brown|groundcover hedge z5-8
+Erica vagans 'Fiddlestone'|Fiddlestone Cornish heath|mound|needle|0.35|E|dark||spike|rose|8-10|1|1.6|1.4|medium|brown|groundcover hedge z5-8
+Erica vagans 'Kevernensis Alba'|Kevernensis Alba Cornish heath|mound|needle|0.35|E|dark||spike|white|8-10|0.9|1.4|1.2|medium|brown|groundcover hedge z5-8
+Erica vagans 'Viridiflora'|Viridiflora Cornish heath, green-flowered Cornish heath|mound|needle|0.35|E|dark||spike|green|8-10|1.1|1.8|1.5|medium|brown|groundcover hedge z5-8
+Erica vagans 'Yellow John'|Yellow John Cornish heath|mound|needle|0.35|E|gold||spike|pink|8-10|0.7|1|0.9|medium|brown|groundcover hedge z5-8
+Erica vagans 'Pyrenees Pink'|Pyrenees Pink Cornish heath|mound|needle|0.35|E|dark||spike|pink|8-10|1.2|1.8|1.7|medium|brown|groundcover hedge z5-8
+Erica vagans 'Holden Pink'|Holden Pink Cornish heath|mound|needle|0.35|E|dark||spike|pink|8-10|1.1|1.9|1.6|medium|brown|groundcover hedge z5-8
+Erica vagans 'George Underwood'|George Underwood Cornish heath|mound|needle|0.35|E|dark||spike|pink|8-10|1.5|2.2|2.1|medium|brown|groundcover hedge z5-8
+Erica vagans 'Grandiflora'|Grandiflora Cornish heath|mound|needle|0.35|E|dark||spike|pink|8-10|2|2.8|2.8|medium|brown|groundcover hedge z5-8
+Erica vagans 'White Rocket'|White Rocket Cornish heath|mound|needle|0.35|E|dark||spike|white|8-10|1.4|1.8|2|medium|brown|groundcover hedge z5-8
+Erica vagans 'Diana Hornibrook'|Diana Hornibrook Cornish heath|mound|needle|0.35|E|dark||spike|rose|8-10|0.9|1.4|1.2|medium|brown|groundcover hedge z5-8
+Erica ciliaris|Dorset heath, fringed heath|sprawl|needle|0.15|E|green||bell|pink|7-10|1.3|1.7|2|slow|brown|groundcover pot native-eu z7-8
+Erica ciliaris 'Corfe Castle'|Corfe Castle Dorset heath|sprawl|needle|0.15|E|dark||bell|pink|7-10|0.7|1.2|1|slow|brown|groundcover pot z7-8
+Erica ciliaris 'David McClintock'|David McClintock Dorset heath|sprawl|needle|0.15|E|grey||bell|white|7-10|1.2|1.5|1.6|slow|brown|groundcover pot z7-8
+Erica ciliaris 'Mrs. C.H. Gill'|Mrs. C.H. Gill Dorset heath|sprawl|needle|0.15|E|dark||bell|crimson|7-10|1|1.6|1.4|slow|brown|groundcover pot z7-8
+Erica ciliaris 'Stoborough'|Stoborough Dorset heath, white Dorset heath|sprawl|needle|0.15|E|green||bell|white|7-10|1.5|1.6|2.1|slow|brown|groundcover pot z7-8
+Erica ciliaris 'Globosa'|Globosa Dorset heath|sprawl|needle|0.15|E|grey||bell|pink|7-10|1.2|1.6|1.7|slow|brown|groundcover pot z7-8
+Erica ciliaris 'Aurea'|Aurea Dorset heath|sprawl|needle|0.15|E|gold||bell|pink|7-10|0.8|1.2|1.1|slow|brown|groundcover pot z7-8
+Erica erigena 'W.T. Rackliff'|W.T. Rackliff Irish heath, white Irish heath|mound|needle|0.3|E|dark||spike|white|2-5|2.2|1.8|2.8|slow|brown|hedge pot z7-9
+Erica erigena 'Irish Dusk'|Irish Dusk Irish heath, salmon Irish heath|upright|needle|0.3|E|grey||spike|pink|11-5|1.8|1.5|2.2|slow|brown|hedge pot z7-9
+Erica erigena 'Brightness'|Brightness Irish heath|upright|needle|0.3|E|dark||spike|lavender|2-5|2.4|1.5|3|slow|brown|hedge pot z7-9
+Erica erigena 'Golden Lady'|Golden Lady Irish heath, golden Irish heath|upright|needle|0.3|E|gold||spike|white|2-5|1|1.3|1.6|slow|brown|hedge pot z7-9
+Erica erigena 'Superba'|Superba Irish heath|upright|needle|0.3|E|dark||spike|pink|2-5|4|3|6.5|slow|brown|hedge pot z7-9
+Erica erigena 'Alba'|Alba Irish heath|upright|needle|0.3|E|dark||spike|white|2-5|3|2|4.5|slow|brown|hedge pot z7-9
+Erica erigena 'Ewan Jones'|Ewan Jones Irish heath|upright|needle|0.3|E|dark||spike|lavender|2-5|2.5|2.5|3.5|slow|brown|hedge pot z7-9
+Erica erigena 'Irish Salmon'|Irish Salmon Irish heath|upright|needle|0.3|E|dark||spike|pink|2-5|2|1.6|2.8|slow|brown|hedge pot z7-9
+Erica erigena 'Coccinea'|Coccinea Irish heath|upright|needle|0.3|E|dark||spike|magenta|2-5|2|1.6|2.8|slow|brown|hedge pot z7-9
+Erica arborea 'Alpina'|Alpina tree heath, Alpina tree heather, hardy tree heath, Erica arborea var. alpina|upright|needle|0.25|E|green||panicle|white|3-5|5.5|3.5|8|medium|brown|hedge screen z7-10
+Erica arborea 'Spring Smile'|Spring Smile tree heath, Spring Smile tree heather, cream-tipped tree heath|upright|needle|0.25|E|green||panicle|white|3-5|5|3|7|medium|brown|hedge screen z7-10
+Erica lusitanica 'George Hunt'|George Hunt Portuguese heath, golden tree heath|upright|needle|0.25|E|gold||panicle|white|2-5|4|2.5|6.5|medium|brown|hedge screen z8-10
+Erica lusitanica 'Sheffield Park'|Sheffield Park Portuguese heath|upright|needle|0.25|E|green||panicle|white|1-4|6|3.5|9|medium|brown|hedge screen z8-10
+Erica australis 'Riverslea'|Riverslea Spanish heath|upright|needle|0.25|E|dark||bell|lavender|4-6|4|3|6.5|medium|brown|hedge screen z8-10
+Erica australis 'Mr. Robert'|Mr Robert white Spanish heath|upright|needle|0.25|E|green||bell|white|4-6|5|3|7|medium|brown|hedge screen z8-10
+Erica × veitchii 'Gold Tips'|Gold Tips tree heath|upright|needle|0.25|E|green||panicle|white|3-5|4|2.5|6.5|medium|brown|hedge screen z8-10
+Erica × veitchii 'Pink Joy'|Pink Joy tree heath|upright|needle|0.25|E|green||panicle|pink|2-5|4|2.5|6.5|medium|brown|hedge screen z8-10
+Erica terminalis 'Thelma Woolner'|Thelma Woolner Corsican heath|upright|needle|0.25|E|dark||ball|rose|6-9|1.6|1.6|2.3|medium|brown|hedge screen z8-9
+Erica × watsonii 'Dawn'|Dawn hybrid heath, Watson's heath|mound|needle|0.2|E|lime||bell|pink|7-10|0.7|1.3|1|slow|brown|groundcover pot z6-8
+Erica × watsonii 'Pink Pacific'|Pink Pacific heath|mound|needle|0.2|E|green||bell|rose|7-10|0.7|1.2|0.9|slow|brown|groundcover pot z6-8
+Erica × watsonii 'Cherry Turpin'|Cherry Turpin heath|mound|needle|0.2|E|green||bell|pink|7-10|0.7|1.3|1|slow|brown|groundcover pot z6-8
+Erica × williamsii 'P.D. Williams'|P.D. Williams heath, Williams' heath|mound|needle|0.2|E|light||spike|pink|7-10|1|1.5|1.4|slow|brown|groundcover pot z6-8
+Erica × williamsii 'Ken Wilson'|Ken Wilson heath|mound|needle|0.2|E|green||spike|magenta|7-10|1|1.8|1.4|slow|brown|groundcover pot z6-8
+Erica × stuartii|Stuart's heath, Praeger's heath, Erica × praegeri|mound|needle|0.2|E|green||bell|pink|6-9|0.9|1.6|1.3|slow|brown|groundcover pot z5-7
+Erica × stuartii 'Irish Lemon'|Irish Lemon heath|mound|needle|0.2|E|green||bell|lavender|5-9|0.8|1.6|1.1|slow|brown|groundcover pot z5-7
+Erica × stuartii 'Irish Orange'|Irish Orange heath|mound|needle|0.2|E|green||bell|lavender|5-9|0.8|1.6|1.1|slow|brown|groundcover pot z5-7
+Erica × griffithsii 'Valerie Griffiths'|Valerie Griffiths heath|mound|needle|0.2|E|gold||spike|pink|8-10|1.3|1.7|1.8|slow|brown|groundcover pot z6-8
+Erica × griffithsii 'Heaven Scent'|Heaven Scent heath|mound|needle|0.2|E|green||spike|lavender|8-12|2.5|2|3.3|slow|brown|groundcover pot z6-8
+Erica × griffithsii 'Jaqueline'|Jaqueline heath|mound|needle|0.2|E|green||spike|rose|8-11|1.8|1.7|2.4|slow|brown|groundcover pot z6-8
+Erica × krameri 'Rudi'|Rudi heath|mound|needle|0.2|E|green||spike|crimson|8-12|0.9|1.5|1.2|slow|brown|groundcover pot z6-8
+Erica × oldenburgensis 'Ammerland'|Ammerland heath|upright|needle|0.2|E|green||spike|pink|3-5|2|2|2.8|slow|brown|groundcover pot hedge z6-8
+Erica × oldenburgensis 'Oldenburg'|Oldenburg heath|upright|needle|0.2|E|green||spike|white|3-5|2|2|2.8|slow|brown|groundcover pot hedge z6-8
+Erica × garforthensis 'Tracy Wilson'|Tracy Wilson heath|mound|needle|0.2|E|green||bell|pink|6-10|0.9|1.3|1.2|slow|brown|groundcover pot z6-8
+Erica mackayana|Mackay's heath|mound|needle|0.2|E|green||bell|pink|7-9|0.8|1.4|1.3|slow|brown|groundcover pot native-eu z5-7
+Erica mackayana 'Shining Light'|Shining Light heath|mound|needle|0.2|E|green||bell|white|7-9|0.8|1.7|1.1|slow|brown|groundcover pot z5-7
+Erica mackayana 'Plena'|double Mackay's heath, Crawfordii|mound|needle|0.2|E|green||bell|magenta|7-9|0.6|1.3|0.8|slow|brown|groundcover pot z5-7
+Erica mackayana 'Dr. Ronald Gray'|Dr Ronald Gray heath|mound|needle|0.2|E|green||bell|white|7-9|0.6|1.1|0.8|slow|brown|groundcover pot z5-7
+Erica umbellata|dwarf Spanish heath, Portuguese umbel heath|mound|needle|0.2|E|green||bell|magenta|4-6|1.3|1.6|2.2|slow|brown|groundcover pot native-eu native-af z8-9
+Erica spiculifolia|Balkan heath, spike heath, Bruckenthalia spiculifolia|mound|needle|0.2|E|green||spike|pink|6-7|0.6|1|0.9|slow|brown|groundcover pot native-eu native-as z5-7
+Erica spiculifolia 'Balkan Rose'|Balkan Rose spike heath|mound|needle|0.2|E|green||spike|rose|6-7|0.6|1|0.8|slow|brown|groundcover pot z5-7
+Erica maderensis|Madeira heath, Madeiran bell heather|mound|needle|0.2|E|grey||spike|pink|6-8|1|1.5|2|slow|brown|groundcover pot z9-10
+Erica azorica|Azores heath, urze|upright|needle|0.2|E|green||panicle|white|3-6|6|4|13|slow|brown|groundcover pot hedge z9-10
+Erica platycodon|Canary broom heath, tejo|upright|needle|0.2|E|green||panicle|pink|3-6|7|5|15|slow|brown|groundcover pot hedge z9-10
+Daboecia cantabrica|St Dabeoc's heath, Irish heath, Cantabrian heath, St Daboec's heath|bush|lance|0.4|E|dark||bell|purple|6-10|1.3|2|2|slow|brown|groundcover pot native-eu z6-8
+Daboecia cantabrica 'Atropurpurea'|Atropurpurea Irish heath, Atropurpurea St Dabeoc's heath|bush|lance|0.4|E|dark||bell|purple|6-10|1.3|2|1.8|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Alba'|Alba Irish heath, Alba St Dabeoc's heath, white St Dabeoc's heath|bush|lance|0.4|E|dark||bell|white|6-10|1.3|2|1.8|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Bicolor'|Bicolor Irish heath, Bicolor St Dabeoc's heath|bush|lance|0.4|E|dark||bell|mixed|6-10|1|2|1.4|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Praegerae'|Praegerae Irish heath, Praegerae St Dabeoc's heath|bush|lance|0.4|E|dark||bell|rose|6-10|1.2|1.7|1.6|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Waley's Red'|Waley's Red Irish heath, Waley's Red St Dabeoc's heath, Whally|bush|lance|0.4|E|dark||bell|magenta|6-10|1.1|1.6|1.5|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Hookstone Purple'|Hookstone Purple Irish heath, Hookstone Purple St Dabeoc's heath|bush|lance|0.4|E|dark||bell|purple|6-10|1.3|2|1.8|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Rainbow'|Rainbow Irish heath, Rainbow St Dabeoc's heath, variegated St Dabeoc's heath|bush|lance|0.4|E|striped||bell|purple|6-10|0.9|2|1.3|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Vanessa'|Vanessa Irish heath, Vanessa St Dabeoc's heath|bush|lance|0.4|E|dark||bell|magenta|6-10|1|1.6|1.3|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Amelie'|Amelie Irish heath, Amelie St Dabeoc's heath|bush|lance|0.4|E|dark||bell|magenta|6-10|1|1.5|1.3|slow|brown|groundcover pot z6-8
+Daboecia cantabrica 'Snowdrift'|Snowdrift Irish heath, Snowdrift St Dabeoc's heath|bush|lance|0.4|E|dark||bell|white|6-10|1|1.6|1.4|slow|brown|groundcover pot z6-8
+Daboecia × scotica 'William Buchanan'|William Buchanan heath, William Buchanan Daboecia|mound|oval|0.3|E|dark||bell|crimson|5-10|1|1.7|1.3|slow|brown|groundcover pot z6-8
+Daboecia × scotica 'Jack Drake'|Jack Drake heath, Jack Drake Daboecia|mound|oval|0.3|E|dark||bell|crimson|5-10|0.5|1|0.7|slow|brown|groundcover pot z6-8
+Daboecia × scotica 'Silverwells'|Silverwells heath, Silverwells Daboecia|mound|oval|0.3|E|dark||bell|white|5-10|0.5|1.1|0.7|slow|brown|groundcover pot z6-8
+Daboecia × scotica 'Golden Imp'|Golden Imp heath, Golden Imp Daboecia|mound|oval|0.3|E|gold||bell|lavender|5-10|0.6|1|0.8|slow|brown|groundcover pot z6-8
+Daboecia × scotica 'Tabramhill'|Tabramhill heath, Tabramhill Daboecia|mound|oval|0.3|E|dark||bell|purple|5-10|0.9|1.5|1.2|slow|brown|groundcover pot z6-8
+Daboecia azorica|Azores heath, Azorean St Dabeoc's heath|mound|oval|0.3|E|dark||bell|crimson|6-7|0.5|0.8|0.7|slow|brown|groundcover pot z8-9
+Cassiope lycopodioides|clubmoss mountain heather, clubmoss cassiope, iwahige|mat|scale|0.12|E|dark||bell|white|4-5|0.25|1|0.4|slow|brown|pot native-as native-na z3-7
+Cassiope lycopodioides 'Beatrice Lilley'|Beatrice Lilley cassiope|mat|scale|0.12|E|dark||bell|white|4-5|0.25|0.9|0.4|slow|brown|pot z3-7
+Cassiope tetragona|Arctic white heather, white Arctic bell-heather, four-angled mountain heather|upright|scale|0.12|E|dark||bell|white|5-7|0.6|0.8|0.9|slow|brown|pot native-na native-eu native-as z1-5
+Cassiope mertensiana|western moss heather, white mountain heather|mound|scale|0.12|E|dark||bell|white|6-8|0.7|1|1|slow|brown|pot native-na z3-6
+Cassiope selaginoides|Himalayan heather, selago-like cassiope|mound|scale|0.12|E|dark||bell|white|4-6|0.6|0.7|0.8|slow|brown|pot native-as z5-7
+Cassiope 'Muirhead'|Muirhead cassiope|mound|scale|0.12|E|dark||bell|white|4-5|0.6|0.7|0.8|slow|brown|pot z5-7
+Cassiope 'Edinburgh'|Edinburgh cassiope|upright|scale|0.12|E|dark||bell|white|4-5|0.8|0.7|1|slow|brown|pot z4-7
+Cassiope 'Randle Cooke'|Randle Cooke cassiope|mat|scale|0.12|E|dark||bell|white|4-5|0.6|0.9|0.7|slow|brown|pot z5-7
+Cassiope 'Badenoch'|Badenoch cassiope|mound|scale|0.12|E|dark||bell|white|4-5|0.4|0.8|0.5|slow|brown|pot z5-7
+Phyllodoce caerulea|blue heath, purple mountain heather, blue mountain heath|mound|needle|0.3|E|dark||bell|purple|5-7|0.6|0.9|1|slow|brown|pot native-na native-eu native-as z2-5
+Phyllodoce empetriformis|pink mountain heather, pink mountain-heath|mound|needle|0.3|E|dark||bell|rose|5-8|0.8|1.1|1.4|slow|brown|pot native-na z3-6
+Phyllodoce aleutica|Aleutian mountain heath|mound|needle|0.3|E|dark||bell|cream|5-7|0.6|0.9|0.9|slow|brown|pot native-na native-as z2-5
+Phyllodoce breweri|purple mountain heath, Brewer's mountain heather|mound|needle|0.3|E|dark||cup|pink|6-8|0.7|1|1.2|slow|brown|pot native-na z5-7
+Phyllodoce × intermedia 'Fred Stoker'|Fred Stoker mountain heath|mound|needle|0.3|E|dark||bell|purple|5-6|0.7|1|1|slow|brown|pot z3-6
+Phyllodoce × intermedia 'Drummondii'|Drummond's mountain heath|mound|needle|0.3|E|dark||bell|purple|5-6|0.7|1|1|slow|brown|pot z3-6
+Loropetalum chinense var. rubrum|Chinese fringe flower, purple loropetalum, pink fringe flower, red witch hazel|arch|oval|1.8|E|purple||star|pink|3-5|7|6|14|fast|brown|hedge screen pot native-as z7-9
+Loropetalum chinense var. rubrum 'Burgundy'|Burgundy loropetalum, purple fringe flower|arch|oval|1.8|E|purple||star|pink|3-5|7|6.5|13|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Monraz'|Razzleberri loropetalum, Razzleberri fringe flower|arch|oval|1.8|E|dark||star|pink|3-5|5|5|7|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Shang-hi'|Purple Diamond loropetalum, Purple Diamond fringe flower|arch|oval|1.8|E|purple||star|pink|3-5|4.5|4.5|6|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Peack'|Purple Pixie loropetalum, weeping fringe flower, dwarf loropetalum|sprawl|oval|1.4|E|purple||star|pink|3-5|1.5|4|2.2|medium|brown|pot groundcover z7-9
+Loropetalum chinense var. rubrum 'Zhuzhou Fuchsia'|Zhuzhou Fuchsia loropetalum, purple fringe flower|upright|oval|1.8|E|purple||star|pink|3-5|8|6|16|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Chang Nian Hong'|Ever Red loropetalum, Ever Red fringe flower|arch|oval|1.8|E|purple||star|red|3-5|4.5|4.5|6|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'PIILC-I'|Crimson Fire loropetalum, Crimson Fire fringe flower|mound|oval|1.8|E|purple||star|magenta|3-5|3.5|4|5|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Shang-red'|Red Diamond loropetalum, Red Diamond fringe flower|arch|oval|1.8|E|purple||star|red|3-5|6|5|8|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Daruma'|Daruma loropetalum, purple fringe flower|mound|oval|1.8|E|purple||star|pink|3-5|3.5|4|6|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Carolina Midnight'|Carolina Midnight loropetalum, purple fringe flower|upright|oval|1.8|E|purple||star|pink|3-5|8|7|13|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Hines Purpleleaf'|Plum Delight loropetalum, Pizzazz loropetalum, Hines Purple Leaf|arch|oval|1.8|E|purple||star|pink|3-5|6|6|10|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Fire Dance'|Fire Dance loropetalum, purple fringe flower|arch|oval|1.8|E|purple||star|rose|3-5|4.5|4.5|7|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Ruby'|Ruby loropetalum, purple fringe flower|mound|oval|1.8|E|purple||star|rose|3-5|3.5|4|5|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Sizzling Pink'|Sizzling Pink loropetalum, purple fringe flower|arch|oval|1.8|E|purple||star|pink|3-5|4.5|5|7|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Black Pearl'|Black Pearl loropetalum, purple fringe flower|arch|oval|1.8|E|purple||star|rose|3-5|5|5|7|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Cerise Charm'|Cerise Charm loropetalum, purple fringe flower|mound|oval|1.8|E|purple||star|pink|3-5|4|5|5.5|fast|brown|hedge screen pot z7-9
+Loropetalum chinense 'Snow Dance'|Snow Dance loropetalum, white fringe flower|bush|oval|1.8|E|green||star|white|3-4|3.5|4|5|medium|brown|hedge pot z7-9
+Loropetalum chinense 'Snow Muffin'|Snow Muffin loropetalum, white fringe flower|mound|oval|1.3|E|green||star|white|3-4|1.8|2.8|2.5|medium|brown|hedge pot z7-9
+Loropetalum chinense 'Carolina Moonlight'|Carolina Moonlight loropetalum, white fringe flower|bush|oval|1.8|E|green||star|white|3-4|5|5|7|medium|brown|hedge pot z7-9
+Loropetalum chinense 'Shang-white'|Emerald Snow loropetalum, Emerald Snow fringe flower|mound|oval|1.8|E|green||star|white|3-4|3.5|3.5|4.5|medium|brown|hedge pot z7-9
+Distylium 'Vintage Jade'|Vintage Jade distylium|sprawl|oval|2|E|dark|||||2|4.5|2.5|medium|brown|hedge groundcover z7-9
+Distylium 'PIIDIST-I'|Emerald Heights distylium|upright|oval|2|E|dark|||||5|5|6.5|medium|brown|hedge screen z7-9
+Distylium 'PIIDIST-II'|Blue Cascade distylium|arch|oval|2|E|blue|||||3|4|4|medium|brown|hedge screen z7-9
+Distylium 'PIIDIST-III'|Coppertone distylium|mound|oval|2|E|blue|||||3|4|4.5|medium|brown|hedge screen z7-9
+Distylium 'PIIDIST-IV'|Linebacker distylium|upright|oval|2|E|dark|||||8|6|11|fast|brown|hedge screen z7-9
+Distylium 'PIIDIST-V'|Cinnamon Girl distylium|sprawl|oval|1.3|E|bronze|||||2.2|3.2|3|medium|brown|hedge screen z7-9
+Distylium 'PIIDIST-VI'|Swing Low distylium|sprawl|oval|2|E|blue|||||2|4.5|3|medium|brown|hedge groundcover z7-9
+Distylium 'Jewel Box'|Jewel Box distylium|mound|oval|1|E|blue|||||2.5|3|3|medium|brown|hedge screen z7-9
+Distylium myricoides|blue-leaf Chinese distylium|arch|oval|2.5|E|blue|||||6|7|12|medium|brown|hedge screen native-as z7-9
+Distylium buxifolium|box-leaved distylium|sprawl|lance|1.3|E|green|||||3|4|7|medium|brown|hedge screen native-as z7-9
+Rhaphiolepis indica|Indian hawthorn, Hong Kong hawthorn, India hawthorn|bush|oval|2.3|E|dark||panicle|white|3-5|4.5|4.5|8|medium|grey|hedge pot native-as z8-10
+Rhaphiolepis umbellata|Yeddo hawthorn, Japanese hawthorn, sharinbai|mound|round|2.8|E|dark||panicle|white|4-6|5|5|9|slow|grey|hedge pot native-as z8-10
+Rhaphiolepis umbellata 'Minor'|dwarf Yeddo hawthorn, Gulf Green Indian hawthorn|upright|round|1.5|E|dark||panicle|white|4-5|3.5|3|5|slow|grey|hedge pot z7-10
+Rhaphiolepis umbellata 'Blueberry Muffin'|Blueberry Muffin Indian hawthorn|mound|round|2|E|dark||panicle|white|4-5|2.5|3|3.5|slow|grey|hedge pot z7-10
+Rhaphiolepis umbellata 'RutRhaph1'|Southern Moon Indian hawthorn|mound|round|2.2|E|dark||panicle|white|4-5|4|4.5|6|medium|grey|hedge pot z7-10
+Rhaphiolepis × delacourii|hybrid Indian hawthorn, Delacour's hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|4.5|4.5|7|medium|grey|hedge pot z8-10
+Rhaphiolepis × delacourii 'Coates' Crimson'|Coates' Crimson Indian hawthorn|mound|oval|2.3|E|dark||panicle|rose|4-5|4|4|6|slow|grey|hedge pot z8-10
+Rhaphiolepis × delacourii 'Snow White'|Snow White Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|3.5|4.5|5|medium|grey|hedge pot z7-10
+Rhaphiolepis × delacourii 'Georgia Petite'|Georgia Petite Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|2.2|3|3|slow|grey|hedge pot z7-10
+Rhaphiolepis × delacourii 'Georgia Charm'|Georgia Charm Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|3|4|4|medium|grey|hedge pot z7-10
+Rhaphiolepis × delacourii 'Indian Princess'|Indian Princess Indian hawthorn, Monto|mound|oval|2.3|E|dark||panicle|pink|4-5|2.8|4|3.8|medium|grey|hedge pot z7-10
+Rhaphiolepis × delacourii 'Snowcap'|Snowcap Indian hawthorn, Corleyscourt|mound|oval|2.3|E|dark||panicle|white|4-5|3|3.5|4.5|medium|grey|hedge pot z8-10
+Rhaphiolepis integerrima|entire-leaved Yeddo hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|4.5|4.5|7|medium|grey|hedge pot native-as z8-10
+Rhaphiolepis 'Ballerina'|Ballerina Indian hawthorn|mound|oval|2.3|E|dark||panicle|rose|4-5|2.2|3.5|3|medium|grey|hedge pot z7-10
+Rhaphiolepis 'Clara'|Clara Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|3.5|3.5|5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Jack Evans'|Jack Evans Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|4|4|5.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Pinkie'|Pinkie Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|3|4|4.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Monme'|Springtime Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|5|5|6.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Moness'|Enchantress Indian hawthorn|mound|oval|2.3|E|dark||panicle|rose|4-5|2.8|4|4|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Monant'|White Enchantress Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|3|3.5|4|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Snow Maiden'|Snow Maiden Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|2.5|3.5|3.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Conor'|Eleanor Taber Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|3.2|3.8|4.5|medium|grey|hedge pot z7-10
+Rhaphiolepis 'Conia'|Olivia Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|3.5|4|5|medium|grey|hedge pot z7-10
+Rhaphiolepis 'Montic'|Majestic Beauty Indian hawthorn, Indian hawthorn tree|round|oval|4|E|dark||panicle|pink|4-5|13|9|22|medium|grey|hedge pot street z8-10
+Rhaphiolepis 'Spring Rapture'|Spring Rapture Indian hawthorn|mound|oval|2.3|E|dark||panicle|rose|4-5|4|4|5.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Pink Dancer'|Pink Dancer Indian hawthorn|mound|oval|2.3|E|dark||panicle|rose|4-5|1.5|3|2.2|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Oriental Pearl'|Oriental Pearl Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|2.5|2.8|3.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Cosmic White'|Cosmic White Indian hawthorn|mound|oval|3|E|dark||panicle|white|4-5|4|4|5.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Cosmic Pink'|Cosmic Pink Indian hawthorn|mound|oval|3|E|dark||panicle|pink|4-5|2.5|3|3.5|medium|grey|hedge pot z8-10
+Gardenia jasminoides|gardenia, Cape jasmine, common gardenia, zhi zi, kuchinashi, Gardenia augusta|bush|oval|3|E|dark||star|white|5-7|5|4.5|9|medium|grey|hedge pot indoor toxic cutflower native-as z8-10
+Gardenia jasminoides 'August Beauty'|August Beauty gardenia|bush|oval|3|E|dark||rose|white|5-10|5|4|8|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Mystery'|Mystery gardenia|bush|oval|4|E|dark||rose|white|5-7|5.5|4.5|8|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Veitchii'|Veitchii gardenia, everblooming gardenia, Veitch's gardenia|bush|oval|3|E|dark||rose|white|5-10|4|3.5|6|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Radicans'|Radicans gardenia, dwarf gardenia, creeping gardenia|sprawl|lance|1.8|E|dark||rose|white|5-7|1|2.5|2|slow|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Radicans Variegata'|Radicans Variegata gardenia, variegated dwarf gardenia|sprawl|lance|1.8|E|variegated||rose|white|5-7|1|2|1.5|slow|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Kleim's Hardy'|Kleim's Hardy gardenia, single hardy gardenia|mound|oval|2|E|dark||star|white|5-7|2.5|3|4|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Frostproof'|Frostproof gardenia|bush|oval|3|E|dark||rose|white|5-6|4|4|6|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Frost Proof Chuck Hayes'|Chuck Hayes gardenia, hardy gardenia|bush|oval|3|E|dark||rose|white|5-9|4|4|5.5|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Crown Jewel'|Crown Jewel gardenia|mound|oval|2.5|E|dark||rose|white|6-9|2.5|4.5|3.5|medium|grey|hedge pot indoor toxic cutflower z6-10
+Gardenia jasminoides 'Miami Supreme'|Miami Supreme gardenia|bush|oval|4|E|dark||rose|white|5-7|5.5|5|9|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Aimee'|First Love gardenia, Aimee Yoshioka gardenia|bush|oval|4|E|dark||rose|white|4-5|5|4|8|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Fortuniana'|Fortuniana gardenia|bush|oval|4|E|dark||rose|white|5-7|5|4|8|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Variegata'|Variegata gardenia, variegated gardenia|bush|oval|3|E|variegated||rose|white|5-7|4|3.5|6|slow|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'BAB1183'|Summer Snow gardenia|bush|oval|3|E|dark||rose|white|5-9|4|4|5|medium|grey|hedge pot indoor toxic cutflower z6-10
+Gardenia jasminoides 'Leeone'|Jubilation gardenia|bush|oval|3|E|dark||rose|white|5-9|3.2|3.2|4|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Leefive'|Diamond Spire gardenia, columnar gardenia|column|oval|1.8|E|dark||star|white|5-7|3.3|1.8|4|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Double Mint'|Double Mint gardenia|bush|oval|2|E|dark||rose|white|5-9|2.5|2.5|3.5|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'MADGA I'|Heaven Scent gardenia, Heaven Scent dwarf gardenia|bush|oval|2|E|dark||star|white|5-8|3|3|4|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Shooting Star'|Shooting Star gardenia|bush|oval|3|E|dark||star|white|5-7|5.5|5|8|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Daisy'|Daisy gardenia|mound|oval|2|E|dark||star|white|5-7|2.5|3|3.5|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'White Gem'|White Gem gardenia|mound|oval|1.6|E|dark||star|white|5-7|1.8|1.8|2.5|slow|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Golden Magic'|Golden Magic gardenia|bush|oval|3|E|dark||rose|cream|4-6|3.5|2.8|5|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Four Seasons'|Four Seasons gardenia|bush|oval|2.8|E|dark||rose|white|5-10|3|3|4|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Belmont'|Belmont gardenia, florist gardenia|bush|oval|4|E|dark||rose|white|5-7|4|3.5|6|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Professor Pucci'|Professor Pucci gardenia|bush|oval|4|E|dark||rose|white|5-9|5|4|7|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Buttons'|Buttons gardenia|mound|oval|1.8|E|dark||rose|white|5-7|2|2.5|3|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Pinwheel'|Pinwheel gardenia|bush|oval|2.2|E|dark||star|white|5-9|4|4|5|medium|grey|hedge pot indoor toxic cutflower z7-10
+Gardenia jasminoides 'Magnifica'|Magnifica gardenia|bush|oval|4|E|dark||rose|white|5-7|5|4|8|medium|grey|hedge pot indoor toxic cutflower z8-10
+Gardenia jasminoides 'Grandiflora'|Grandiflora gardenia|bush|oval|4.5|E|dark||rose|white|5-7|5.5|4.5|8|medium|grey|hedge pot indoor toxic cutflower z8-10
+Pittosporum tobira|Japanese mock orange, Japanese pittosporum, mock orange, Australian laurel, tobira|bush|spoon|2.8|E|dark||ball|cream|4-6|7.5|7.5|16|medium|grey|hedge screen pot native-as z8-10
+Pittosporum tobira 'Variegatum'|Variegatum mock orange, Variegatum pittosporum, variegated Japanese mock orange|bush|spoon|2.8|E|variegated||ball|cream|4-6|6|6|11|medium|grey|hedge screen pot z8-10
+Pittosporum tobira 'Nanum'|Nanum mock orange, Nanum pittosporum, dwarf Japanese mock orange, Nana|mound|spoon|2|E|dark||ball|cream|4-6|2.3|3|3.5|slow|grey|hedge screen pot z8-10
+Pittosporum tobira 'Wheeler's Dwarf'|Wheeler's Dwarf pittosporum, Wheeleri, dwarf mock orange|mound|spoon|2.8|E|dark||ball|cream|4-6|2.5|3.5|4|slow|grey|hedge screen pot z8-11
+Pittosporum tobira 'Shima'|Cream de Mint pittosporum, dwarf variegated mock orange|mound|spoon|2.8|E|variegated||ball|cream|4-6|2.2|2.3|3|slow|grey|hedge screen pot z8-10
+Pittosporum tobira 'CIPDOW'|Mojo pittosporum, Mojo Japanese pittosporum|mound|spoon|2.8|E|variegated||ball|cream|4-6|2.5|3|3.5|slow|grey|hedge screen pot z7-10
+Pittosporum tobira 'Turner's Variegated'|Turner's Variegated mock orange, Turner's Variegated pittosporum|mound|spoon|2.8|E|variegated||ball|cream|4-6|3.5|4|5|slow|grey|hedge screen pot z8-10
+Pittosporum tobira 'Green Compacta'|Green Compacta mock orange, Green Compacta pittosporum|mound|spoon|2.8|E|dark||ball|cream|4-6|4.5|5|7|medium|grey|hedge screen pot z8-10
+Pittosporum tobira 'Tall 'n' Tough'|Tall 'n' Tough mock orange, Tall 'n' Tough pittosporum|bush|spoon|2.8|E|dark||ball|cream|4-6|7|6|11|medium|grey|hedge screen pot z7-10
+Pittosporum truncatum|Chinese pittosporum, truncate-leaved pittosporum|bush|spoon|2.3|E|green||ball|yellow|4-6|6|5|10|medium|grey|hedge screen pot native-as z8-9
+Pittosporum heterophyllum|Chinese pittosporum, variable-leaved pittosporum|bush|lance|1.8|E|green||ball|yellow|4-6|6|6|11|medium|grey|hedge screen pot native-as z7-9
+Pittosporum illicioides|anise-leaved pittosporum, Japanese pittosporum of Taiwan, kobanotobera|bush|lance|3.5|E|dark||star|yellow|4-6|6|5|14|medium|grey|hedge screen pot native-as z8-10
+Pittosporum glabratum|smooth pittosporum|bush|lance|4|E|dark||star|yellow|4-6|5|4|9|medium|grey|hedge screen pot native-as z8-10
+Viburnum davidii|David viburnum, David's viburnum|mound|oval|5|E|dark||flat|white|5-6|3|4|5|slow|brown|hedge groundcover native-as z7-9
+Viburnum davidii 'Angustifolium'|narrow-leaved David viburnum|mound|lance|5|E|dark||flat|white|5-6|3|4|5|slow|brown|hedge z7-9
+Viburnum cinnamomifolium|cinnamon-leaved viburnum|bush|oval|5|E|dark||flat|white|5-6|8|8|17|medium|brown|hedge screen native-as z7-9
+Viburnum suspensum|Sandankwa viburnum, sandankwa|bush|oval|3|E|dark||panicle|white|2-5|7|7|11|medium|brown|hedge screen native-as z8-10
+Viburnum awabuki 'Chindo'|Chindo viburnum, Chindo sweet viburnum|upright|oval|6|E|dark||panicle|white|5-6|14|9|22|fast|brown|hedge screen z7-9
+Viburnum odoratissimum 'Coppertop'|Coppertop sweet viburnum, Brant01|bush|oval|5|E|dark||panicle|white|5-6|9|7|14|fast|brown|hedge screen z8-10
+Viburnum odoratissimum 'Red Tip'|Red Tip sweet viburnum|upright|oval|6|E|dark||panicle|white|5-6|13|8|20|fast|brown|hedge screen z8-10
+Viburnum utile|service viburnum, handy viburnum|bush|lance|2.2|E|dark||ball|white|4-5|5|5|8|medium|brown|hedge screen native-as z6-8
+Viburnum propinquum|Chinese evergreen viburnum, threenerve viburnum|mound|lance|3|E|dark||flat|white|5|5|5|9|medium|brown|hedge screen native-as z7-9
+Viburnum propinquum 'Lanceolatum'|lance-leaved viburnum|mound|lance|3|E|dark||flat|white|5|5|5|8|medium|brown|hedge screen z7-9
+Viburnum japonicum|Japanese viburnum, hakusanboku|bush|round|5|E|dark||flat|white|4-5|7|7|12|medium|brown|hedge screen native-as z7-9
+Viburnum henryi|Henry viburnum|upright|lance|4|E|dark||panicle|white|6|8|6|13|medium|brown|hedge screen native-as z7-9
+Viburnum × hillieri 'Winton'|Winton viburnum, Hillier viburnum|bush|oval|4|S|dark||panicle|cream|6|7|7|11|medium|brown|hedge screen z6-8
+Viburnum harryanum|Sir Harry Veitch's viburnum|bush|round|0.8|E|dark||flat|white|5-6|5|4.5|8|slow|brown|hedge screen native-as z8-9
+Viburnum × globosum 'Jermyns Globe'|Jermyns Globe viburnum|mound|lance|4|E|dark||flat|white|5|5.5|6|9|medium|brown|hedge screen z7-9
+Viburnum atrocyaneum|blue-berried viburnum, dark-blue viburnum, Viburnum calvum|bush|oval|2|E|dark||flat|white|6|7|6|11|medium|brown|hedge screen native-as z7-9
+Viburnum sempervirens|evergreen Chinese viburnum|bush|oval|3.5|E|dark||flat|white|5|6|5.5|12|medium|brown|hedge screen native-as z8-10
+Viburnum 'Moonlit Lace'|Moonlit Lace viburnum|mound|lance|3|E|dark||flat|white|3-5|4|4.5|5|medium|brown|hedge screen z7-9
+Viburnum 'Le Bois Marquis'|Le Bois Marquis viburnum|mound|oval|4|E|dark||flat|white|4-6|4.5|4.5|6|medium|brown|hedge screen z7-9
+Viburnum tinus 'Compactum'|Compactum laurustinus, compact laurustinus, Spring Bouquet of gardens|bush|oval|2.2|E|dark||flat|white|1-4|5|4.5|7|medium|brown|hedge screen native-eu z8-10
+Viburnum tinus 'Bewley's Variegated'|Bewley's Variegated laurustinus|bush|oval|2.8|E|variegated||flat|white|12-4|5|5|8|medium|brown|hedge screen z8-10
+Viburnum tinus 'Pink Prelude'|Pink Prelude laurustinus|bush|oval|2.8|E|dark||flat|pink|11-4|6|5|9|medium|brown|hedge screen z8-10
+Viburnum tinus 'Macrophyllum'|large-leaved laurustinus|bush|oval|3.8|E|dark||flat|white|12-4|7|6|12|medium|brown|hedge screen z8-10
+Viburnum tinus 'Ladybird'|Ladybird laurustinus|mound|oval|2.2|E|dark||flat|white|11-4|3.5|3.5|5|medium|brown|hedge screen z8-10
+Viburnum obovatum 'Mrs. Schiller's Delight'|Mrs. Schiller's Delight Walter's viburnum, dwarf Walter's viburnum|mound|spoon|0.9|E|dark||flat|white|2-4|3|4|5|medium|brown|hedge z7-10
+Viburnum obovatum 'Reifler's Dwarf'|Reifler's Dwarf Walter's viburnum|mound|spoon|1|E|dark||flat|white|2-4|5|5|7|medium|brown|hedge screen z7-10
+Viburnum obovatum 'Densa'|Densa Walter's viburnum|mound|spoon|1|E|dark||flat|white|2-4|4.5|5|7|medium|brown|hedge screen z7-10
+Viburnum obovatum 'Whorled Class'|Whorled Class Walter's viburnum|mound|spoon|0.9|E|dark||flat|white|2-4|4|5|6|medium|brown|hedge screen z7-10
+Cotoneaster dammeri|bearberry cotoneaster, Dammer's cotoneaster|mat|oval|1|E|dark||star|white|5-6|0.7|5.5|1.3|fast|brown|groundcover toxic native-as z5-8
+Cotoneaster dammeri 'Major'|Major bearberry cotoneaster|mat|oval|1.3|E|dark||star|white|5-6|0.8|6|1.3|fast|brown|groundcover toxic z5-8
+Cotoneaster dammeri 'Mooncreeper'|Mooncreeper cotoneaster, Moon Creeper|mat|oval|1|E|dark||star|white|5-6|0.4|5|0.6|fast|brown|groundcover toxic z5-8
+Cotoneaster dammeri 'Eichholz'|Eichholz bearberry cotoneaster|mat|oval|1|E|dark||star|white|5-6|0.8|5|1.3|fast|brown|groundcover toxic z5-8
+Cotoneaster dammeri 'Lowfast'|Lowfast cotoneaster|mat|oval|1|E|dark||star|white|5-6|1|7|1.3|fast|brown|groundcover toxic z5-8
+Cotoneaster × suecicus 'Coral Beauty'|Coral Beauty cotoneaster, Royal Beauty cotoneaster, Cotoneaster dammeri Coral Beauty|sprawl|oval|1|E|dark||star|white|5-6|1.7|5.5|2.8|fast|brown|groundcover toxic z5-8
+Cotoneaster × suecicus 'Skogholm'|Skogholm cotoneaster, Swedish cotoneaster|sprawl|oval|1|E|dark||star|white|5-6|1.8|7|3|fast|brown|groundcover toxic z5-8
+Cotoneaster × suecicus 'Juliette'|Juliette cotoneaster, variegated cotoneaster|sprawl|oval|1|E|variegated||star|white|5-6|1.2|3.5|2|medium|brown|groundcover toxic pot z5-8
+Cotoneaster microphyllus|small-leaved cotoneaster, rockspray, littleleaf cotoneaster|sprawl|oval|0.4|E|dark||star|white|5-6|2|5|3.2|slow|brown|groundcover toxic wall native-as z6-8
+Cotoneaster microphyllus 'Queen of Carpets'|Queen of Carpets cotoneaster, Cotoneaster procumbens Queen of Carpets|mat|oval|0.4|E|dark||star|white|5-6|0.5|5|0.8|medium|brown|groundcover toxic z5-8
+Cotoneaster microphyllus 'Streib's Findling'|Streib's Findling cotoneaster, Streibs Findling, Cotoneaster procumbens|mat|oval|0.4|E|dark||star|white|5-6|0.4|4.5|0.6|medium|brown|groundcover toxic z5-8
+Cotoneaster integrifolius|entire-leaved cotoneaster, thyme-leaved cotoneaster, Cotoneaster thymifolius|sprawl|linear|0.4|E|dark||star|white|5-6|2|4|3.2|slow|brown|groundcover toxic native-as z5-8
+Cotoneaster congestus|Pyrenees cotoneaster, congested cotoneaster|cushion|oval|0.4|E|dark||star|white|5-6|1|2.5|2|slow|brown|groundcover toxic pot native-as z6-8
+Cotoneaster congestus 'Nanus'|Nanus dwarf cotoneaster, Likiang cotoneaster|cushion|oval|0.3|E|dark||star|white|5-6|0.4|1.8|0.7|slow|brown|groundcover toxic pot z6-8
+Cotoneaster cochleatus|spoon-leaved cotoneaster|sprawl|spoon|0.4|E|dark||star|white|5-6|1|4|1.6|slow|brown|groundcover toxic native-as z6-8
+Cotoneaster conspicuus|Tibetan cotoneaster, wintergreen cotoneaster|arch|oval|0.4|E|dark||star|white|5-6|4.5|6|7|medium|brown|groundcover toxic native-as z6-8
+Cotoneaster conspicuus 'Decorus'|Decorus necklace cotoneaster|mound|oval|0.4|E|dark||star|white|5-6|2.5|5.5|4|medium|brown|groundcover toxic z6-8
+Cotoneaster radicans|rooting cotoneaster|mat|oval|0.7|E|dark||star|white|5-6|0.6|4.5|1|fast|brown|groundcover toxic native-as z5-8
+Cotoneaster salicifolius|willowleaf cotoneaster, willow-leaved cotoneaster|arch|lance|3|E|dark||flat|white|6|9|9|16|fast|brown|toxic screen hedge native-as z6-8
+Cotoneaster salicifolius var. rugosus|wrinkled willowleaf cotoneaster, Cotoneaster rugosus|arch|oval|3|E|dark||flat|white|6|8|8|13|fast|brown|toxic screen native-as z6-8
+Cotoneaster salicifolius 'Repens'|creeping willowleaf cotoneaster, Avondrood, Repandens|sprawl|lance|1.7|E|dark||flat|white|6|1.3|6.5|2|fast|brown|groundcover toxic z6-8
+Cotoneaster salicifolius 'Gnom'|Gnom willowleaf cotoneaster, Gnome cotoneaster|mat|lance|1.3|E|dark||flat|white|6|0.8|5.5|1.3|fast|brown|groundcover toxic z6-8
+Cotoneaster salicifolius 'Parkteppich'|Park Carpet cotoneaster, Parkteppich|sprawl|lance|1.6|E|dark||flat|white|6|2|6.5|3.2|fast|brown|groundcover toxic z6-8
+Cotoneaster salicifolius 'Herbstfeuer'|Autumn Fire cotoneaster, Herbstfeuer|sprawl|lance|2|E|dark||flat|white|6|2.3|7|3.2|fast|brown|groundcover toxic z6-8
+Cotoneaster salicifolius 'Scarlet Leader'|Scarlet Leader cotoneaster|sprawl|lance|1.8|E|dark||flat|white|6|1.8|7|2.8|fast|brown|groundcover toxic z6-8
+Cotoneaster 'Rothschildianus'|Rothschildianus cotoneaster, yellow-berried cotoneaster|arch|lance|3.5|E|light||flat|white|6|10|10|16|fast|brown|screen toxic z7-8
+Cotoneaster 'Exburyensis'|Exburyensis cotoneaster, yellow-berried cotoneaster|arch|lance|3.5|E|light||flat|white|6|10|10|16|fast|brown|screen toxic z7-8
+Cotoneaster 'Pink Champagne'|Pink Champagne cotoneaster|arch|lance|3.5|E|green||flat|white|6|8|8|13|fast|brown|screen toxic z7-8
+Cotoneaster coriaceus|milkflower cotoneaster, late cotoneaster, Parney cotoneaster, Cotoneaster lacteus, Cotoneaster parneyi|arch|oval|2.2|E|dark||flat|white|6|8|8|14|fast|brown|screen toxic hedge wall native-as z7-9
+Cotoneaster glaucophyllus|grey-leaved cotoneaster, bright bead cotoneaster|arch|oval|1.8|E|grey||flat|white|7|7|7|13|fast|brown|screen toxic native-as z7-9
+Cotoneaster serotinus|late-flowering cotoneaster|arch|oval|2|E|grey||flat|white|7|9|9|18|fast|brown|screen toxic native-as z7-9
+Cotoneaster pannosus|silverleaf cotoneaster, velvet cotoneaster|arch|oval|1|E|grey||flat|white|5-6|8|8|13|fast|brown|screen toxic native-as z7-9
+Cotoneaster wardii|Ward's cotoneaster|arch|oval|1.6|E|dark||star|white|6|6|6|9|fast|brown|screen toxic native-as z7-8
+Cotoneaster turbinatus|top-shaped cotoneaster|arch|oval|2|E|grey||flat|white|7|8|7|14|fast|brown|screen toxic native-as z7-8
+Escallonia 'Apple Blossom'|Apple Blossom escallonia|bush|oval|1|E|dark||panicle|pink|6-9|5.5|5.5|8|medium|brown|hedge screen wall z8-9
+Escallonia 'Donard Seedling'|Donard Seedling escallonia|arch|oval|1|E|dark||panicle|white|6-9|7|7|9|fast|brown|hedge screen wall z8-9
+Escallonia 'Donard Radiance'|Donard Radiance escallonia|bush|oval|1.3|E|dark||panicle|rose|6-9|5.5|5.5|8|fast|brown|hedge screen wall z8-9
+Escallonia 'Donard Star'|Donard Star escallonia|upright|oval|1|E|dark||panicle|rose|6-9|5|5|7|fast|brown|hedge screen wall z8-9
+Escallonia 'Donard Beauty'|Donard Beauty escallonia|arch|oval|1|E|dark||panicle|rose|6-9|5|5|7|fast|brown|hedge screen wall z8-9
+Escallonia 'Pride of Donard'|Pride of Donard escallonia|bush|oval|1.4|E|dark||panicle|rose|6-9|5.5|5|8|fast|brown|hedge screen wall z8-9
+Escallonia 'C.F. Ball'|C.F. Ball escallonia|upright|oval|1.6|E|dark||panicle|red|6-9|7|7|10|fast|brown|hedge screen wall z8-9
+Escallonia 'Iveyi'|Iveyi escallonia, Ivey's escallonia|upright|oval|2.3|E|dark||panicle|white|7-9|8|6.5|13|fast|brown|hedge screen wall z8-9
+Escallonia 'Crimson Spire'|Crimson Spire escallonia, Crimson Sentry|upright|oval|1.4|E|dark||panicle|red|6-9|7|5|10|fast|brown|hedge screen wall z8-9
+Escallonia 'Red Dream'|Red Dream escallonia|mound|oval|0.8|E|dark||panicle|red|6-9|2.5|3|4|medium|brown|hedge wall pot z8-9
+Escallonia 'Red Elf'|Red Elf escallonia|bush|oval|1|E|dark||panicle|red|6-9|5|5|8|fast|brown|hedge screen wall z8-9
+Escallonia 'Peach Blossom'|Peach Blossom escallonia|bush|oval|1|E|dark||panicle|pink|6-9|5.5|5.5|8|medium|brown|hedge screen wall z8-9
+Escallonia 'Slieve Donard'|Slieve Donard escallonia|arch|oval|1|E|dark||panicle|pink|6-9|5.5|6|8|fast|brown|hedge screen wall z8-9
+Escallonia 'Edinensis'|Edinensis escallonia, Edinburgh escallonia|arch|oval|1|E|dark||panicle|pink|6-9|6|6|9|fast|brown|hedge screen wall z8-9
+Escallonia 'Gwendolyn Anley'|Gwendolyn Anley escallonia|mound|oval|0.6|E|dark||panicle|pink|6-9|3.5|4|5|medium|brown|hedge screen wall z8-9
+Escallonia 'Golden Carpet'|Golden Carpet escallonia|mound|oval|1|E|gold||panicle|pink|6-9|1.5|2.2|2|slow|brown|hedge wall z8-9
+Escallonia 'Gold Brian'|Gold Brian escallonia|mound|oval|1|E|gold||panicle|rose|6-9|2.5|2.5|3.5|slow|brown|hedge wall pot z8-9
+Escallonia 'Gold Ellen'|Gold Ellen escallonia|bush|oval|1|E|striped||panicle|red|6-9|4|4|6|medium|brown|hedge screen wall z8-9
+Escallonia 'Lades'|Pink Elle escallonia|mound|oval|1|E|dark||panicle|pink|6-9|3.5|3.5|5|medium|brown|hedge screen wall z8-9
+Escallonia 'Pink Princess'|Pink Princess escallonia|upright|oval|1.5|E|dark||panicle|pink|6-9|6|5.5|9|fast|brown|hedge screen wall z8-9
+Escallonia 'Fradesii'|Frades escallonia|bush|oval|1.4|E|dark||panicle|pink|1-12|5|5|7|fast|brown|hedge screen wall z8-10
+Escallonia 'Newport Dwarf'|Newport Dwarf escallonia, Compakta|mound|oval|1|E|dark||panicle|rose|6-9|2.5|3|3.5|medium|brown|hedge wall z8-10
+Escallonia 'Hopleys Gold'|Hopleys Gold escallonia, Laevis Gold Brian|mound|oval|1|E|gold||panicle|pink|6-9|2.8|2.8|4|slow|brown|hedge screen wall z8-9
+Escallonia 'E.G. Cheeseman'|E.G. Cheeseman escallonia|bush|oval|1.5|E|dark||bell|red|6-9|8|7|12|fast|brown|hedge screen wall z8-9
+Escallonia 'William Watson'|William Watson escallonia|bush|oval|1|E|dark||panicle|red|6-9|6|6|8|fast|brown|hedge screen wall z8-9
+Escallonia 'Red Carpet'|Red Carpet escallonia|mound|oval|1|E|dark||panicle|red|6-9|1.5|2.5|2.2|slow|brown|hedge wall z8-9
+Escallonia × langleyensis|Langley escallonia, Veitch's escallonia|arch|oval|1|E|dark||panicle|rose|6-7|7|7|10|fast|brown|hedge screen wall z8-9
+Escallonia × exoniensis|Exeter escallonia|bush|oval|1.4|E|dark||panicle|pink|6-9|9|8|16|fast|brown|hedge screen wall z8-9
+Escallonia rubra|redclaws, red escallonia, siete camisas|bush|oval|1.7|E|dark||panicle|red|6-9|7|7|13|fast|brown|hedge screen wall native-sa z8-9
+Escallonia rubra var. macrantha|hedge escallonia, coastal escallonia, Escallonia macrantha|bush|oval|2.3|E|dark||panicle|rose|6-9|8|8|13|fast|brown|hedge screen wall native-sa z8-9
+Escallonia rubra 'Woodside'|Woodside dwarf escallonia, Pygmaea|mound|oval|0.6|E|dark||panicle|red|6-9|2|3|3.5|slow|brown|hedge wall pot z8-9
+Escallonia rubra 'Ingramii'|Ingram's escallonia|bush|oval|1.5|E|dark||panicle|rose|6-9|7|6|11|fast|brown|hedge screen wall z8-9
+Escallonia bifida|white escallonia, Escallonia montevidensis|bush|oval|2.5|E|dark||panicle|white|8-10|9|8|20|fast|brown|hedge screen wall native-sa z8-10
+Escallonia laevis|pink escallonia, Organ Mountain escallonia, Escallonia organensis|bush|oval|2.5|E|dark||panicle|pink|7-9|6|6|10|fast|brown|hedge screen wall native-sa z9-10
+Escallonia virgata|deciduous escallonia|arch|oval|0.6|D|dark||panicle|white|6-7|5.5|5.5|8|fast|brown|hedge screen wall native-sa z7-9
+Escallonia rosea|white Chilean escallonia, Escallonia pterocladon|bush|oval|0.9|E|dark||panicle|white|6-8|7|6|12|fast|brown|hedge screen wall native-sa z8-9
+Escallonia illinita|curry escallonia, barraco|bush|oval|1.5|E|dark||panicle|white|6-8|8|6.5|14|fast|brown|hedge screen wall native-sa z8-9
+Escallonia revoluta|grey escallonia, lun|bush|oval|1.6|E|grey||panicle|white|8-10|9|7.5|18|fast|brown|hedge screen wall native-sa z8-10
+Griselinia littoralis 'Green Horizon'|Green Horizon griselinia|bush|oval|3|E|light|||||9|6.5|18|fast|brown|hedge screen pot z8-10
+Lonicera ligustrina var. yunnanensis|box honeysuckle, box-leaved honeysuckle, poor man's box, Lonicera nitida, Wilson's honeysuckle|bush|oval|0.5|E|dark|||||5|5|10|fast|brown|hedge pot native-as z7-9
+Lonicera ligustrina var. yunnanensis 'Baggesen's Gold'|Baggesen's Gold box honeysuckle, Lonicera nitida Baggesen's Gold, golden box honeysuckle|arch|oval|0.5|E|gold|||||4|4|7|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Maigrün'|Maigrün box honeysuckle, Lonicera nitida Maigrün, Maygreen, Maigrun|mound|oval|0.5|E|dark|||||2.8|4|4|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Elegant'|Elegant box honeysuckle, Lonicera nitida Elegant|bush|oval|0.5|E|dark|||||3|4|5|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Lemon Beauty'|Lemon Beauty box honeysuckle, Lonicera nitida Lemon Beauty|bush|oval|0.5|E|striped|||||3|3.5|5|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Silver Beauty'|Silver Beauty box honeysuckle, Lonicera nitida Silver Beauty|bush|oval|0.5|E|variegated|||||3.5|4|5|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Red Tips'|Red Tips box honeysuckle, Lonicera nitida Red Tips|bush|oval|0.5|E|dark|||||3.5|4|5|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Edmée Gold'|Edmée Gold box honeysuckle, Lonicera nitida Edmée Gold, Edmee Gold|bush|oval|0.5|E|gold|||||2.5|3.5|4|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Twiggy'|Twiggy box honeysuckle, Lonicera nitida Twiggy|mound|oval|0.5|E|gold|||||1.8|2.2|3|medium|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Tidy Tips'|Tidy Tips box honeysuckle, Lonicera nitida Tidy Tips|mound|oval|0.5|E|dark|||||2.5|3|4|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Scoop'|Scoop box honeysuckle, Lonicera nitida Scoop|mound|oval|0.5|E|dark|||||1.5|2|2|slow|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Briloni'|Briloni box honeysuckle, Lonicera nitida Briloni|mound|oval|0.5|E|dark|||||2|2.5|3|medium|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Hohenheimer Findling'|Hohenheimer Findling box honeysuckle, Lonicera nitida Hohenheimer Findling|sprawl|oval|0.5|E|dark|||||2.5|4|4|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Ernest Wilson'|Ernest Wilson box honeysuckle, Lonicera nitida Ernest Wilson|arch|oval|0.5|E|dark|||||5|5|9|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. yunnanensis 'Fertilis'|Fertilis box honeysuckle, Lonicera nitida Fertilis|upright|oval|0.7|E|dark|||||6|5|10|fast|brown|hedge pot z6-9
+Lonicera ligustrina var. pileata|privet honeysuckle, box-leaved honeysuckle, Lonicera pileata|sprawl|lance|1|E|green|||||2.2|5|3.5|medium|brown|hedge pot groundcover native-as z6-8
+Lonicera ligustrina var. pileata 'Moss Green'|Moss Green privet honeysuckle, Lonicera pileata Moss Green|sprawl|lance|1|E|dark|||||1.8|4.5|2.8|medium|brown|hedge pot groundcover z6-8
+Abelia × grandiflora|glossy abelia, abelia|arch|oval|1.2|S|dark||bell|white|6-10|4.5|4.5|8|fast|brown|hedge pot z6-9
+Abelia × grandiflora 'Kaleidoscope'|Kaleidoscope abelia, variegated abelia|mound|oval|1.2|S|striped||bell|white|6-10|2|3|3|slow|brown|hedge pot z6-9
+Abelia × grandiflora 'Rose Creek'|Rose Creek abelia|mound|oval|1.2|S|dark||bell|white|6-10|2.2|3|3|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Little Richard'|Little Richard abelia|mound|oval|1.2|S|dark||bell|white|6-10|2.5|3|3.5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Sherwoodii'|Sherwoodii abelia, Sherwood, dwarf glossy abelia|mound|oval|0.9|S|dark||bell|white|6-10|2.8|3.8|4|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Prostrata'|Prostrata abelia|sprawl|oval|1.2|S|dark||bell|white|6-10|1.8|4|2.5|medium|brown|hedge pot groundcover z6-9
+Abelia × grandiflora 'Francis Mason'|Francis Mason abelia, golden abelia|mound|oval|1.2|S|gold||bell|white|6-10|3.2|3.5|5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Conti'|Confetti abelia, variegated abelia|mound|oval|0.9|S|variegated||bell|white|6-10|2|2.5|3|slow|brown|hedge pot z6-9
+Abelia × grandiflora 'Radiance'|Radiance abelia, variegated abelia|mound|oval|1.2|S|variegated||bell|white|6-10|2.5|3.2|3.5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Hopleys'|Hopleys abelia, variegated abelia|mound|oval|1.2|S|striped||bell|pink|6-10|3|3.5|5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Twist of Lime'|Twist of Lime abelia, variegated abelia|mound|oval|1.2|S|striped||bell|white|6-10|3|3.5|4|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Mardi Gras'|Mardi Gras abelia, variegated abelia|mound|oval|1.2|S|variegated||bell|lavender|6-10|2|2.5|3|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Panache'|Silver Anniversary abelia, variegated abelia|mound|oval|1.2|S|variegated||bell|white|6-10|2.2|2.5|3|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Minipan'|Sunny Anniversary abelia, yellow abelia|mound|oval|1.2|S|dark||bell|yellow|6-10|3|3.5|4|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Rika1'|Bronze Anniversary abelia|mound|oval|1.2|S|bronze||bell|white|6-10|2.5|3|3.5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Sunrise'|Sunrise abelia, variegated abelia|arch|oval|1.2|S|striped||bell|white|6-10|3|3.5|4.5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Compacta'|Compacta abelia|mound|oval|1.2|S|dark||bell|white|6-10|2.5|3.2|3.8|medium|brown|hedge pot z6-9
+Abelia 'Edward Goucher'|Edward Goucher abelia, pink abelia|arch|oval|1.2|S|green||bell|pink|6-10|3.8|4|5.5|medium|brown|hedge pot z6-9
+Abelia uniflora|one-flowered abelia|arch|oval|1.2|S|green||bell|pink|5-7|4|4|6.5|medium|brown|hedge pot native-as z7-9
+Abelia schumannii|Schumann abelia|arch|oval|1.2|S|green||bell|pink|6-10|4|4.5|6|medium|brown|hedge pot native-as z7-9
+Vesalea floribunda|Mexican abelia, Abelia floribunda|arch|oval|1.2|E|dark||trumpet|magenta|5-7|5|5|9|medium|brown|hedge pot wall native-na z8-10
+Itea ilicifolia|hollyleaf sweetspire, holly-leaved sweetspire|arch|holly|3.5|E|dark||spike|green|7-9|7|7|13|medium|brown|screen wall native-as z7-9
+Itea ilicifolia 'Rubrifolia'|red-shooted hollyleaf sweetspire|arch|holly|3.5|E|dark||spike|green|7-9|7|6.5|12|medium|brown|screen wall z7-9
+Itea yunnanensis|Yunnan sweetspire|arch|holly|3.5|E|dark||spike|white|7-8|7|6|13|medium|brown|screen wall native-as z7-9
+Azara microphylla|boxleaf azara, vanilla tree, chinchin|upright|round|0.6|E|dark||star|yellow|2-3|10|7|22|medium|brown|wall screen native-sa z8-10
+Azara microphylla 'Variegata'|variegated boxleaf azara|upright|round|0.6|E|variegated||star|yellow|2-3|7|5|14|slow|brown|wall native-sa z8-10
+Azara serrata|saw-toothed azara, corcolén|bush|toothed|1.5|E|green||globe|yellow|6-7|8|6.5|13|medium|brown|wall screen native-sa z8-10
+Azara dentata|toothed azara|bush|toothed|1.2|E|dark||globe|yellow|5-6|7|6|10|medium|brown|wall screen native-sa z8-10
+Azara lanceolata|lance-leaved azara, aromo|arch|lance|2|E|green||globe|yellow|4-5|9|7|18|medium|brown|wall screen native-sa z8-10
+Azara petiolaris|holly azara, goldspire|bush|holly|1.6|E|dark||catkin|yellow|3-4|9|7|15|medium|brown|wall screen native-sa z8-10
+Azara integrifolia|goldspire azara, entire-leaved azara|bush|oval|1.4|E|dark||ball|yellow|2-4|10|8|20|medium|brown|wall screen native-sa z8-10
+Eurya japonica|Japanese eurya, hisakaki|bush|toothed|2|E|dark|||||6|5|18|slow|brown|hedge screen pot cutflower native-as z7-10
+Eurya japonica 'Winter Wine'|Winter Wine eurya, purple winter eurya|sprawl|toothed|1.8|E|dark|||||2.5|4.5|4|slow|brown|hedge groundcover z7-9
+Eurya emarginata|shore eurya, hama-hisakaki|bush|spoon|1.1|E|dark|||||4|4|9|slow|brown|hedge pot native-as z8-10
+Cleyera japonica 'Fortunei'|variegated sakaki, Tricolor cleyera, Cleyera fortunei|bush|oval|3|E|variegated||star|cream|5-6|5|5|9|slow|brown|hedge screen pot z8-10
+Cleyera japonica 'Bigfoot'|Bigfoot cleyera|upright|oval|3.5|E|dark||star|cream|5-6|10|5|16|medium|brown|hedge screen z7-9
+Ternstroemia gymnanthera 'Conthery'|Bronze Beauty cleyera, Bronze Beauty ternstroemia|bush|oval|3|E|dark||star|cream|5-6|6|5|9|slow|brown|hedge screen z7-10
+Ternstroemia gymnanthera 'Burnished Gold'|Burnished Gold ternstroemia, golden cleyera|bush|oval|3|E|gold||star|cream|5-6|5|4|8|slow|brown|hedge pot z7-10
+Illicium floridanum|Florida anise, purple anise, stink bush, Florida anise tree, Illicium mexicanum|bush|lance|5|E|green||star|crimson|3-5|7|6|12|medium|brown|hedge screen toxic native-na z7-9
+Illicium floridanum 'Halley's Comet'|Halley's Comet Florida anise|bush|lance|5|E|green||star|red|3-9|6|5.5|9|medium|brown|hedge screen toxic z7-9
+Illicium floridanum 'Pebblebrook'|Pebblebrook Florida anise, dwarf Florida anise|mound|lance|4|E|green||star|crimson|3-5|4|4|6|medium|brown|hedge screen toxic z7-9
+Illicium floridanum 'Shady Lady'|Shady Lady Florida anise, variegated Florida anise|bush|lance|4.5|E|variegated||star|pink|3-5|5|4.5|8|slow|brown|hedge screen toxic z7-9
+Illicium floridanum 'Swamp Hobbit'|Swamp Hobbit dwarf anise|mound|lance|3.5|E|green||star|crimson|3-5|2.5|3|3.5|slow|brown|hedge screen toxic z7-9
+Illicium floridanum 'Miss Scarlet'|Miss Scarlet Florida anise|bush|lance|4.5|E|green||star|red|3-5|5.5|5|7|medium|brown|hedge screen toxic z7-9
+Illicium floridanum 'Semmes'|Semmes white Florida anise, Alba|bush|lance|5|E|green||star|white|3-5|6|5.5|9|medium|brown|hedge screen toxic z7-9
+Illicium parviflorum|yellow anise, small anise tree, swamp star anise, ocala anise|bush|oval|4|E|light||star|yellow|5-6|10|8|17|fast|brown|hedge screen toxic native-na z7-10
+Illicium parviflorum 'Florida Sunshine'|Florida Sunshine anise, golden anise shrub|upright|oval|3.5|E|gold|||||4.5|3|6|medium|brown|hedge screen toxic z7-9
+Illicium 'Woodland Ruby'|Woodland Ruby anise shrub, Woodland Ruby star anise|bush|lance|5|E|green||star|rose|4-10|7|6|11|medium|brown|hedge screen toxic z7-9
+Illicium lanceolatum|lance-leaved anise tree, Chinese anise|upright|lance|4.5|E|dark||star|red|3-5|8|6.5|17|medium|brown|hedge screen toxic native-as z7-9
+Illicium simonsii|Simons' anise, creamy anise tree|upright|lance|3.5|E|dark||star|cream|2-4|8|6|17|medium|brown|hedge screen toxic native-as z7-9
+Illicium anisatum 'Pink Stars'|Pink Stars Japanese star anise|bush|oval|3.5|E|green||star|pink|3-5|7|5|11|medium|brown|hedge screen toxic z7-9
+Ardisia crenata|coralberry, coral ardisia, Christmas berry, hen's eyes, manryo|upright|toothed|5|E|dark||star|white|6-7|2.8|1.5|5|slow|brown|pot indoor native-as z8-11
+Ardisia japonica|marlberry, Japanese ardisia, yabukoji|mat|toothed|3|E|dark||star|white|7-8|0.7|1.5|1|slow|brown|groundcover pot native-as z7-9
+Ardisia japonica 'Hakuokan'|Hakuokan marlberry, variegated marlberry|mat|toothed|2.5|E|variegated||star|white|7-8|0.6|1.2|0.8|slow|brown|groundcover pot z7-9
+Ardisia crispa|Chinese ardisia, coral bush, karatachibana|upright|lance|5|E|dark||star|white|6-7|2|1.2|4|slow|brown|pot indoor native-as z8-10
+Ardisia pusilla|tiny ardisia, tsuru-koji|mat|toothed|1.5|E|green||star|white|6-7|0.4|1|0.6|slow|brown|groundcover pot indoor native-as z8-10
+Serissa japonica|snowrose, tree of a thousand stars, Japanese boxthorn, Serissa foetida|bush|oval|0.6|E|dark||star|white|5-9|1.8|1.8|3.5|slow|grey|hedge pot indoor native-as z7-10
+Serissa japonica 'Variegata'|variegated snowrose|bush|oval|0.6|E|variegated||star|white|5-9|1.5|1.5|3|slow|grey|hedge pot indoor z7-10
+Serissa japonica 'Pink Mystic'|pink snowrose|bush|oval|0.6|E|variegated||star|pink|5-9|1.5|1.5|3|slow|grey|hedge pot indoor z7-10
+Damnacanthus indicus|false holly, Indian damnacanthus, aridoshi|mound|oval|0.8|E|dark||trumpet|white|5|1.8|2|3.5|slow|grey|pot native-as z7-9
+Damnacanthus indicus 'Tight-Fisted'|Tight-Fisted damnacanthus|mound|oval|0.5|E|dark||trumpet|white|5|1.5|1.8|3|slow|grey|pot z7-9
+Sarcandra glabra|herba sarcandrae, senryo, coral berry spice|bush|toothed|4.5|E|green||spike|green|6-7|2.5|2.5|4|medium|green|pot indoor medicinal native-as z8-11
+Myrsine africana|Cape myrtle, African boxwood|bush|round|0.5|E|dark|||||3.5|2.8|7|slow|brown|hedge pot native-af native-as z8-10
+Paxistima canbyi|cliff green, Canby's mountain lover, rat-stripper|mat|linear|0.7|E|dark|||||0.9|3|1.2|slow|brown|groundcover native-na z3-7
+Paxistima myrsinites|Oregon boxwood, mountain lover, myrtle boxwood|mound|oval|0.9|E|dark|||||1.8|2.5|3.5|slow|brown|groundcover hedge cutflower native-na z4-8
+Stachyurus salicifolius|willow-leaved stachyurus|arch|linear|5|E|dark||catkin|yellow|3|5.5|5.5|9|medium|brown|native-as z7-9
+Stachyurus himalaicus|Himalayan stachyurus|arch|lance|5|S|dark||catkin|yellow|2-3|7|7|11|medium|red|native-as z8-9
+Desfontainia spinosa|Chilean holly, desfontainia, taique|bush|holly|1.6|E|dark||trumpet|red|7-10|4|3.5|8|slow|brown|toxic native-sa z8-9
+Desfontainia spinosa 'Harold Comber'|Harold Comber Chilean holly|bush|holly|1.6|E|dark||trumpet|red|7-10|4|3.5|7|slow|brown|toxic z8-9
+Philesia magellanica|Magellan box lily, coicopihue|mound|linear|1.2|E|dark||trumpet|rose|7-9|1.8|2.5|3.3|slow|green|pot native-sa z8-9
+Ugni molinae|Chilean guava, ugniberry, strawberry myrtle, Myrtus ugni|bush|oval|0.8|E|dark||bell|pink|5-7|3.5|3|6|slow|brown|hedge pot edible native-sa z8-10
+Ugni molinae 'Flambeau'|variegated Chilean guava|bush|oval|0.8|E|variegated||bell|pink|5-7|2.5|2|4|slow|brown|pot edible z8-10
+Drimys andina|dwarf winter's bark, mountain drimys|mound|lance|2.5|E|dark||star|white|4-6|2.8|3|4.5|slow|grey|pot native-sa z7-9
+Berberidopsis corallina|coral plant, coral vine, Chilean coral plant|vine|holly|3|E|dark||cup|red|7-9|8|5|15|slow|brown|wall native-sa z8-9
+Ruscus aculeatus|butcher's broom, knee holly, box holly, Mäusedorn|upright|oval|1|E|dark||star|green|2-4|2.2|2.2|3.3|slow|green|groundcover cutflower medicinal native-eu native-af native-as z7-9
+Ruscus aculeatus 'John Redmond'|John Redmond butcher's broom, hermaphrodite butcher's broom|mound|oval|0.9|E|dark||star|green|2-4|1.3|1.8|1.8|slow|green|groundcover pot z7-9
+Ruscus aculeatus 'Wheeler's Variety'|Wheeler's Variety butcher's broom|mound|oval|1|E|dark||star|green|2-4|1.8|1.8|2.5|slow|green|groundcover pot z7-9
+Ruscus aculeatus 'Elizabeth Lawrence'|Elizabeth Lawrence butcher's broom|upright|oval|1|E|dark||star|green|2-4|2.2|2|3|slow|green|groundcover cutflower z7-9
+Ruscus hypoglossum|spineless butcher's broom, mouse thorn, horse tongue lily|mound|lance|3.5|E|dark||star|green|3-4|1.3|2|1.7|slow|green|groundcover cutflower native-eu native-as z7-9
+Ruscus hypophyllum|broad-leaved butcher's broom, Israeli ruscus, florist's ruscus|upright|oval|3|E|dark||star|white|3-4|2|2|3.3|slow|green|cutflower groundcover native-eu native-af z8-10
+Ruscus × microglossus|hybrid butcher's broom|mound|oval|3|E|dark||star|green|3-4|1.7|2.2|2.3|slow|green|groundcover cutflower z7-9
+Danae racemosa|Alexandrian laurel, poet's laurel, soft ruscus|arch|lance|2.8|E|green||star|cream|5-6|2.8|2.8|4|slow|green|cutflower groundcover native-as z7-9
+Hypericum × moserianum|gold flower, Moser's St John's wort|arch|oval|1.8|S|green||cup|yellow|7-9|1.8|2.2|2.8|medium|brown|hedge groundcover z7-9
+Hypericum × moserianum 'Tricolor'|tricolor St John's wort, variegated gold flower|arch|oval|1.3|S|variegated||cup|yellow|7-9|1.3|1.8|2|medium|brown|hedge groundcover pot z7-9
+Hypericum calycinum|rose of Sharon, Aaron's beard, creeping St John's wort, great St John's wort|mat|oval|3|E|green||cup|yellow|6-9|1.2|3.5|1.8|fast|brown|groundcover native-eu native-as z5-9
+Hypericum calycinum 'Brigadoon'|Brigadoon St John's wort, golden Aaron's beard|mat|oval|2.5|S|gold||cup|yellow|6-9|1|2.5|1.4|medium|brown|groundcover z5-9
+Hypericum 'Rowallane'|Rowallane St John's wort|arch|oval|2|S|green||cup|yellow|7-10|5|4|7|medium|brown|hedge z8-9
+Hypericum patulum|goldencup St John's wort, spreading St John's wort|arch|oval|1.5|S|green||cup|yellow|7-9|3|3.5|4|medium|brown|hedge groundcover native-as z7-9
+Hypericum forrestii|Forrest's tutsan, Forrest's St John's wort|mound|oval|1.5|S|green|orange|cup|yellow|7-9|3|3.5|4.5|medium|brown|hedge groundcover native-as z6-8
+Hypericum kouytchense|Chinese St John's wort, Kouytchou St John's wort, golden St John's wort|arch|oval|1.6|S|green||cup|yellow|6-9|3|4|4.5|medium|brown|hedge groundcover native-as z6-8
+Hypericum beanii|Bean's St John's wort|mound|oval|1.7|S|green||cup|yellow|7-9|3.5|3.5|5|medium|brown|hedge groundcover native-as z6-8
+Hypericum hookerianum|Hooker's St John's wort|mound|oval|2|S|green||cup|yellow|7-9|4|4|6|medium|brown|hedge groundcover native-as z8-9
+Hypericum monogynum|Chinese hypericum, Chinese St John's wort, biyo-yanagi|mound|lance|2.3|S|green||star|yellow|6-8|2.5|2.5|4|medium|brown|hedge groundcover native-as z7-9
+Hypericum androsaemum|tutsan, sweet-amber, shrubby St John's wort|mound|oval|3|D|green||star|yellow|6-8|2.3|2.8|3.3|medium|brown|hedge groundcover medicinal native-eu native-af z6-8
+Hypericum androsaemum 'Albury Purple'|Albury Purple tutsan|mound|oval|3|D|purple||star|yellow|6-8|2.2|2.5|3|medium|brown|hedge groundcover z6-8
+Hypericum × inodorum 'Elstead'|Elstead St John's wort, tall tutsan|mound|oval|2.5|D|green||star|yellow|7-9|3|3|4.5|medium|brown|hedge groundcover cutflower z6-8
+Hypericum × inodorum 'Rheingold'|Rheingold St John's wort|mound|oval|2.5|D|green||star|yellow|7-9|3|3|4|medium|brown|hedge groundcover cutflower z6-8
+Rhododendron ponticum 'Variegatum'|variegated rhododendron, Silver Edge rhododendron|mound|lance|4|E|variegated||ball|lavender|5-6|4.5|4.5|8|slow|brown|screen toxic z6-8
+Rhododendron 'President Roosevelt'|President Roosevelt rhododendron, variegated rhododendron, President Roosevelt variegated rhododendron|mound|lance|5|E|striped||ball|red|4-5|4|4|7|slow|brown|screen toxic z7-8
+Rhododendron 'Goldflimmer'|Goldflimmer rhododendron, variegated rhododendron|mound|lance|4|E|striped||ball|lavender|6|3.5|4|6|slow|brown|screen toxic z5-8
+Rhododendron 'Molten Gold'|Molten Gold rhododendron, variegated rhododendron|mound|lance|4|E|striped||ball|lavender|6|3.5|4|5.5|slow|brown|screen toxic z6-8
+Rhododendron 'Dexter's Purple'|Dexter's Purple rhododendron|mound|lance|5|E|dark||ball|purple|5|5.5|5.5|9|slow|brown|screen toxic z5-8
+Rhododendron 'Pearce's American Beauty'|Pearce's American Beauty rhododendron|mound|lance|5|E|dark||ball|magenta|6|5.5|5.5|9|slow|brown|screen toxic z4-8
+Rhododendron 'Maximum Roseum'|Maximum Roseum rhododendron, Ponticum Roseum of the American trade|mound|lance|6|E|dark||ball|pink|6|7.5|7.5|14|medium|brown|screen toxic z4-8
+Rhododendron 'Black Eye'|Black Eye rhododendron|mound|lance|5|E|dark||ball|purple|5|5|5|7|slow|brown|screen toxic z6-8
+Rhododendron 'Kabarett'|Kabarett rhododendron|mound|lance|5|E|dark||ball|purple|5-6|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Hachmann's Junifeuer'|Hachmann's Junifeuer rhododendron|mound|lance|5|E|dark||ball|red|6|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Nicoletta'|Nicoletta rhododendron|mound|lance|5|E|dark||ball|pink|5|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Dagmar'|Dagmar rhododendron|mound|lance|5|E|dark||ball|pink|5-6|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Simona'|Simona rhododendron|mound|lance|5|E|dark||ball|cream|5|4|4.5|6|slow|brown|screen toxic z6-8
+Rhododendron 'Bernstein'|Bernstein rhododendron|mound|lance|5|E|dark||ball|orange|5-6|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Brasilia'|Brasilia rhododendron|mound|lance|5|E|dark||ball|apricot|5-6|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Sun Fire'|Sun Fire rhododendron|mound|lance|5|E|dark||ball|orange|5|3.5|4|5.5|slow|brown|screen toxic z7-8
+Rhododendron 'September Song'|September Song rhododendron|mound|lance|5|E|dark||ball|orange|5|3.5|4|5.5|slow|brown|screen toxic z7-8
+Rhododendron 'Fred Peste'|Fred Peste rhododendron|mound|lance|5|E|dark||ball|red|4-5|3|3.5|4.5|slow|brown|screen toxic z7-8
+Rhododendron 'Unknown Warrior'|Unknown Warrior rhododendron|mound|lance|5|E|dark||ball|rose|4|5|5|9|slow|brown|screen toxic z7-8
+Rhododendron 'Alice'|Alice rhododendron, Alice pink rhododendron|upright|lance|6|E|dark||ball|pink|5|7|6|13|slow|brown|screen toxic z6-8
+Rhododendron 'Beauty of Littleworth'|Beauty of Littleworth rhododendron|upright|lance|7|E|dark||ball|white|5|8|7|15|slow|brown|screen toxic z6-8
+Rhododendron 'Souvenir de Doctor S. Endtz'|Souvenir de Doctor S. Endtz rhododendron, Dr Endtz|mound|lance|6|E|dark||ball|pink|5|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Professor Hugo de Vries'|Professor Hugo de Vries rhododendron|mound|lance|6|E|dark||ball|rose|5|7|6.5|12|slow|brown|screen toxic z6-8
+Rhododendron 'Betty Wormald'|Betty Wormald rhododendron|mound|lance|6|E|dark||ball|pink|5|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Marinus Koster'|Marinus Koster rhododendron|mound|lance|6|E|dark||ball|pink|5|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Doncaster'|Doncaster rhododendron|mound|lance|5|E|dark||ball|crimson|5-6|4|4.5|7|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. R.S. Holford'|Mrs. R.S. Holford rhododendron|mound|lance|5|E|dark||ball|pink|6|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Old Copper'|Old Copper rhododendron|upright|lance|5|E|dark||ball|orange|5-6|5|4.5|8|slow|brown|screen toxic z7-8
+Rhododendron 'Medusa'|Medusa rhododendron|mound|lance|5|E|dark||bell|orange|5|3.5|4|6|slow|brown|screen toxic z7-8
+Rhododendron 'Fabia'|Fabia rhododendron|mound|lance|5|E|dark||bell|orange|5-6|4|4.5|7|slow|brown|screen toxic z7-8
+Rhododendron 'Tortoiseshell Orange'|Tortoiseshell Orange rhododendron|mound|lance|5|E|dark||ball|orange|6|5|5|9|slow|brown|screen toxic z7-8
+Rhododendron 'Purple Passion'|Purple Passion rhododendron|mound|lance|5|E|dark||ball|purple|5-6|5.5|5.5|9|slow|brown|screen toxic z5-8
+Rhododendron 'Daphnoides'|Daphnoides rhododendron, Imbricatum, tight-leaved rhododendron|mound|oval|2.8|E|dark||ball|lavender|5-6|4|4|6.5|slow|brown|screen toxic z5-8
+Camellia japonica 'Tama Electra'|Tama Electra camellia, Tama Electra Japanese camellia|bush|oval|3.5|E|dark||cup|red|2-4|6|5|9|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Black Domino'|Black Domino camellia, Black Domino Japanese camellia|bush|oval|3.5|E|dark||rose|crimson|2-4|7|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Cile Mitchell'|Cile Mitchell camellia, Cile Mitchell Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'General Coletti'|General Coletti camellia, General Coletti Japanese camellia|bush|oval|3.5|E|dark||rose|red|2-4|6|5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Dr. J.C. Raulston'|Dr. J.C. Raulston camellia, Dr. J.C. Raulston Japanese camellia|upright|oval|3.5|E|dark||rose|red|1-4|7|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Easter Morn'|Easter Morn camellia, Easter Morn Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|8|6|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Ballet Dancer'|Ballet Dancer camellia, Ballet Dancer Japanese camellia|upright|oval|3.5|E|dark||rose|cream|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Ilex vomitoria 'Micron'|Micron dwarf yaupon holly, Micron holly|mound|oval|0.4|E|dark|||||2|3|3.5|slow|pale|hedge pot toxic z7-10
+Erica gracilis|florist's heather, winter heather for pots, Cape heath, rose heath|mound|needle|0.25|E|green||bell|rose|9-12|1.2|1.2|2.5|medium|brown|pot native-af z9-11
+Erica × hiemalis|winter heath of florists, French heather, Christmas heather|upright|needle|0.25|E|green||trumpet|pink|11-2|1.7|1.3|2.8|medium|brown|pot z9-11
+Erica × willmorei|Willmore's heath, French heather|upright|needle|0.25|E|green||trumpet|pink|2-5|1.8|1.4|3|medium|brown|pot z9-11
+Erica canaliculata|channelled heath, hairy grey heather, Christmas heather, black-eyed heath|upright|needle|0.25|E|green||panicle|pink|11-4|5|3.5|10|medium|brown|pot native-af hedge cutflower z9-11
+Erica cerinthoides|fire heath, red hairy heath, rooihaartjie|upright|needle|0.25|E|green||trumpet|red|1-12|2|1.6|3.5|slow|brown|pot native-af z9-11
+Erica ventricosa|wax heath, Franschhoek heath|upright|needle|0.25|E|green||bell|pink|9-4|1.8|1.6|3.3|slow|brown|pot native-af z9-11
+Erica verticillata|whorled heath, marsh heath|upright|needle|0.25|E|green||trumpet|pink|1-12|4|2.5|6|medium|brown|pot native-af cutflower z9-11
+Erica bauera|bridal heath, Albertinia heath, witheide|upright|needle|0.25|E|green||trumpet|white|1-12|3|2|5|medium|brown|pot native-af cutflower z9-11
+Erica mammosa|nipple heath, ninepin heath, rooiklossieheide, Erica speciosa|upright|needle|0.25|E|green||trumpet|red|9-4|3|2|5|medium|brown|pot native-af cutflower z9-11
+Erica regia|Elim heath, royal heath|upright|needle|0.25|E|green||trumpet|red|1-12|3|2.5|6|medium|brown|pot native-af z9-11
+Erica versicolor|variable heath, rooihaartjieheide|upright|needle|0.25|E|green||trumpet|red|1-12|4.5|3|8|medium|brown|pot native-af z9-11
+Erica discolor|two-coloured heath|upright|needle|0.25|E|green||trumpet|crimson|1-12|2.5|2.3|4|medium|brown|pot native-af z9-11
+Erica quadrangularis|angled heath, pink-shower heath|upright|needle|0.25|E|green||bell|pink|8-11|1.5|1.3|2.5|medium|brown|pot native-af z9-11
+Erica baccans|berry heath, bessieheide|upright|needle|0.25|E|green||bell|rose|8-12|4.5|3|7.5|medium|brown|pot native-af hedge cutflower z9-11
+Erica perspicua|Prince of Wales heath, veerheide|upright|needle|0.25|E|green||trumpet|pink|9-4|3|1.8|6|medium|brown|pot native-af z9-11
+Erica glandulosa|glandular heath, sticky heath|upright|needle|0.25|E|green||trumpet|orange|1-12|3|2.5|5|medium|brown|pot native-af z9-11
+Erica densifolia|Knysna heath, dense-leaved heath|upright|needle|0.25|E|green||trumpet|red|9-3|3|2|5|medium|brown|pot native-af z9-11
+Erica plukenetii|Plukenet's heath, hangertjie|upright|needle|0.25|E|green||trumpet|red|1-12|2.5|2|5|medium|brown|pot native-af z9-11
+Erica sparsa|sparse heath, ker-ker|upright|needle|0.25|E|green||panicle|pink|3-8|3.5|2.5|7|medium|brown|pot native-af z9-11
+Erica formosa|white heath, nine-pin bell heath|upright|needle|0.25|E|green||bell|white|8-12|1.8|1.5|3|medium|brown|pot native-af z9-11
+Erica curviflora|water heath, waterbos|upright|needle|0.25|E|green||trumpet|orange|1-12|3|2|5|medium|brown|pot native-af z9-11
+Erica abietina|red heath, fir-leaved heath|upright|needle|0.25|E|green||trumpet|red|1-12|2.5|2|4.5|medium|brown|pot native-af z9-11
+Erica cubica|cube heath|mound|needle|0.25|E|green||bell|pink|9-1|1|1|1.6|medium|brown|pot native-af z9-11
+Erica melanthera|black-anthered heath|upright|needle|0.25|E|green||panicle|pink|5-8|2|1.8|3.3|medium|brown|pot native-af z9-11
+Erica nana|dwarf yellow heath|sprawl|needle|0.25|E|green||trumpet|yellow|7-10|0.8|1.6|1.2|slow|brown|pot native-af z9-11
+Erica sessiliflora|green heath, groenheide|upright|needle|0.25|E|green||spike|green|4-9|3.5|2|6.5|medium|brown|pot native-af z9-11
+Erica colorans|white-pink heath, colouring heath|upright|needle|0.25|E|green||trumpet|pink|1-12|3|2|5|medium|brown|pot native-af z9-11
+Erica pageana|Page's yellow heath|upright|needle|0.25|E|green||bell|yellow|8-11|2|1.4|3.3|medium|brown|pot native-af z9-11
+Erica diaphana|translucent heath|upright|needle|0.25|E|green||trumpet|pink|1-6|3|2|5.5|medium|brown|pot native-af z9-11
+Erica chamissonis|Grahamstown heath|upright|needle|0.25|E|green||bell|pink|8-12|1.8|1.5|2.6|medium|brown|pot native-af z9-11
+Erica subdivaricata|snow heath of the Cape, Erica persoluta|upright|needle|0.25|E|green||bell|white|2-6|2|1.8|3|medium|brown|pot native-af z9-11
+Erica blandfordia|Blandford's yellow heath|upright|needle|0.25|E|green||bell|yellow|8-11|2|1.5|3.5|medium|brown|pot native-af z9-11

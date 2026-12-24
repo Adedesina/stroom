@@ -1,0 +1,35 @@
+Leucobryum glaucum|cushion moss, pincushion moss, large white-moss, bun moss, moss|cushion|needle|0.3|E|light|||||0.25|0.5|0.4|slow||shade groundcover indoor native-na native-eu z3-8
+Thuidium delicatulum|delicate fern moss, fern moss, log moss, moss|mat|feathery|1.5|E|green|||||0.15|1|0.2|medium||shade groundcover native-na native-eu z3-9
+Hypnum cupressiforme|sheet moss, cypress-leaved plait-moss, hypnum moss, moss|mat|scale|0.1|E|green|||||0.1|1|0.15|medium||shade groundcover roof wall native-na native-eu z3-9
+Hypnum curvifolium|curved-leaf plait moss, sheet moss, moss|mat|scale|0.1|E|light|||||0.1|1|0.15|medium||shade groundcover native-na z4-8
+Polytrichum commune|common haircap moss, haircap moss, great golden maidenhair, moss|mat|needle|0.4|E|dark|||||0.5|1|1|slow||shade groundcover native-na native-eu native-as z2-9
+Polytrichum juniperinum|juniper haircap moss, moss|mat|needle|0.3|E|blue|||||0.2|1|0.35|slow||groundcover roof native-na native-eu z2-9
+Polytrichum piliferum|bristly haircap moss, moss|mat|needle|0.2|E|grey|||||0.1|0.75|0.15|slow||groundcover roof native-na native-eu z2-9
+Dicranum scoparium|mood moss, windswept broom moss, broom fork-moss, moss|cushion|needle|0.4|E|green|||||0.25|0.75|0.35|slow||shade groundcover native-na native-eu z3-8
+Climacium americanum|American tree moss, tree moss, moss|mat|scale|0.15|E|green|||||0.25|1|0.35|slow||shade groundcover native-na z3-8
+Climacium dendroides|tree climacium moss, palm-tree moss, moss|mat|scale|0.15|E|green|||||0.25|1|0.35|slow||shade groundcover native-eu native-na native-as z2-8
+Rhodobryum roseum|rose moss, moss|mat|spoon|0.4|E|dark|||||0.15|0.75|0.25|slow||shade groundcover native-eu native-na z3-8
+Atrichum undulatum|common smoothcap, Catherine's moss, star moss, moss|mat|lance|0.3|E|dark|||||0.15|0.75|0.25|medium||shade groundcover native-eu native-na z3-8
+Niphotrichum canescens|hoary fringe-moss, rock moss, sunagoke, Racomitrium canescens, moss|mat|needle|0.15|E|silver|||||0.1|1|0.15|slow||groundcover roof wall native-eu native-na native-as z2-9
+Racomitrium lanuginosum|woolly fringe-moss, Icelandic lava moss, moss|mat|needle|0.2|E|silver|||||0.25|1.5|0.5|slow||groundcover native-eu native-na z1-7
+Ceratodon purpureus|fire moss, redshank, purple horn-toothed moss, moss|mat|needle|0.1|E|bronze|||||0.06|1|0.1|medium||groundcover roof wall native-na native-eu z2-10
+Bryum argenteum|silvergreen moss, silver-moss, sidewalk moss, moss|mat|scale|0.05|E|silver|||||0.04|0.75|0.05|medium||groundcover roof wall native-na native-eu native-as z2-11
+Brachythecium rutabulum|rough-stalked feather-moss, moss|mat|scale|0.12|E|light|||||0.12|1|0.2|fast||shade groundcover native-eu native-na z3-9
+Hylocomium splendens|stairstep moss, glittering wood-moss, moss|mat|feathery|2|E|green|||||0.3|1.5|0.5|slow||shade groundcover native-eu native-na native-as z2-7
+Pleurozium schreberi|red-stemmed feathermoss, big red stem moss, moss|mat|scale|0.12|E|light|||||0.25|1.5|0.4|medium||shade groundcover native-eu native-na z2-7
+Rhytidiadelphus squarrosus|springy turf-moss, square goose neck moss, moss|mat|scale|0.15|E|light|||||0.25|1.5|0.4|medium||shade groundcover lawn native-eu native-na z3-8
+Rhytidiadelphus triquetrus|big shaggy-moss, electrified cat's tail moss, moss|mat|scale|0.2|E|light|||||0.4|1.5|0.6|medium||shade groundcover native-eu native-na z3-8
+Plagiomnium undulatum|hart's-tongue thyme-moss, palm tree moss, moss|mat|lance|0.4|E|light|||||0.2|1|0.4|medium||shade groundcover native-eu z4-8
+Plagiomnium cuspidatum|baby tooth moss, woodsy thyme moss, moss|mat|oval|0.12|E|green|||||0.08|1|0.12|medium||shade groundcover native-na native-eu z3-8
+Entodon seductrix|cord glaze moss, seductive entodon, moss|mat|scale|0.08|E|gold|||||0.06|1|0.1|medium||shade groundcover roof native-na z4-9
+Bartramia pomiformis|common apple-moss, apple moss, moss|cushion|needle|0.3|E|light|||||0.2|0.4|0.3|slow||shade native-na native-eu z3-8
+Grimmia pulvinata|grey-cushioned grimmia, hedgehog moss, moss|cushion|needle|0.1|E|silver|||||0.08|0.15|0.1|slow||roof wall native-eu native-na z4-9
+Tortula muralis|wall screw-moss, moss|cushion|spoon|0.1|E|grey|||||0.06|0.25|0.08|medium||roof wall native-eu native-na z4-9
+Sphagnum palustre|blunt-leaved bog-moss, sphagnum moss, peat moss, moss|mat|scale|0.15|E|light|||||0.4|1|0.8|medium||water groundcover native-eu native-na native-as z3-9
+Sphagnum capillifolium|red bog-moss, acute-leaved bog-moss, sphagnum moss, peat moss, moss|cushion|scale|0.08|E|red|||||0.3|1|0.5|medium||water native-eu native-na z2-7
+Sphagnum fimbriatum|fringed bog-moss, sphagnum moss, moss|mat|scale|0.08|E|light|||||0.35|1|0.6|medium||water native-eu native-na z2-8
+Fontinalis antipyretica|greater water-moss, willow moss, moss|under|scale|0.2|E|dark|||||0.6|1|1.5|medium||water native-eu native-na z4-9
+Taxiphyllum barbieri|Java moss, aquarium moss, Vesicularia dubyana, moss|under|scale|0.06|E|green|||||0.3|0.6|0.4|medium||water indoor native-as z10-12
+Marchantia polymorpha|common liverwort, umbrella liverwort|mat|round|0.6|E|green|||||0.08|0.5|0.1|fast||shade native-eu native-na z3-10
+Cladonia rangiferina|reindeer moss, grey reindeer lichen, caribou moss, moss wall|cushion|needle|0.15|E|silver|||||0.25|0.6|0.35|slow||groundcover wall indoor native-eu native-na z1-6
+Cladonia stellaris|star-tipped reindeer lichen, reindeer moss, Icelandic moss wall, moss wall|cushion|needle|0.12|E|silver|||||0.25|0.5|0.35|slow||groundcover wall indoor native-eu native-na z1-6

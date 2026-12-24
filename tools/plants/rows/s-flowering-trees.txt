@@ -532,30 +532,30 @@ Cercis glabra|Yunnan redbud, Cercis yunnanensis|round|heart|4.5|D|dark|yellow|pe
 Cercis chingii|Ching's redbud|multi|heart|3.5|D|dark|yellow|pea|pink|3|12|12|16|medium|grey|native-as z6-9
 Cercis griffithii|Afghan redbud, Griffith's redbud|multi|heart|3|D|blue|yellow|pea|magenta|4|12|12|20|slow|grey|native-as z7-9
 Magnolia stellata|star magnolia, Magnolia kobus var. stellata, Shide-kobushi|bush|spoon|4|D|green|yellow|star|white|3-4|10|11|18|slow|pale|native-as z4-8
-Magnolia stellata 'Royal Star'|Royal Star star magnolia, white star magnolia|bush|spoon|4|D|green||star|white|3-4|11|11|18|slow|pale|native-as z4-8
-Magnolia stellata 'Centennial'|Centennial star magnolia, Centennial Blush|multi|spoon|4|D|green||star|white|3-4|14|12|22|medium|pale|native-as z4-8
-Magnolia stellata 'Water Lily'|Water Lily star magnolia, Waterlily|bush|spoon|4|D|green||star|white|3-4|11|10|18|slow|pale|native-as z4-8
-Magnolia stellata 'Rosea'|Rosea star magnolia, pink star magnolia|bush|spoon|4|D|green||star|pink|3-4|10|10|16|slow|pale|native-as z4-8
-Magnolia stellata 'Rubra'|Rubra star magnolia, red star magnolia, pink star magnolia|bush|spoon|4|D|green||star|pink|3-4|10|10|15|slow|pale|native-as z4-8
-Magnolia stellata 'Jane Platt'|Jane Platt star magnolia, pink star magnolia|bush|spoon|4|D|green||star|pink|3-4|11|10|16|slow|pale|native-as z4-8
-Magnolia stellata 'King Rose'|King Rose star magnolia, pink star magnolia|bush|spoon|4|D|green||star|pink|3-4|9|9|14|slow|pale|native-as z4-8
-Magnolia stellata 'Chrysanthemumiflora'|Chrysanthemumiflora star magnolia, many-petalled pink star magnolia|bush|spoon|4|D|green||star|pink|3-4|10|10|14|slow|pale|native-as z4-8
-Magnolia stellata 'Dawn'|Dawn star magnolia, pink star magnolia|bush|spoon|4|D|green||star|pink|3-4|11|9|16|slow|pale|native-as z4-8
-Magnolia stellata 'Scented Silver'|Scented Silver star magnolia, white star magnolia|multi|spoon|4|D|green||star|white|3-4|13|10|20|slow|pale|native-as z4-8
+Magnolia stellata 'Royal Star'|Royal Star star magnolia, white star magnolia|bush|spoon|4|D|green|yellow|star|white|3-4|11|11|18|slow|pale|native-as z4-8
+Magnolia stellata 'Centennial'|Centennial star magnolia, Centennial Blush|multi|spoon|4|D|green|yellow|star|white|3-4|14|12|22|medium|pale|native-as z4-8
+Magnolia stellata 'Water Lily'|Water Lily star magnolia, Waterlily|bush|spoon|4|D|green|yellow|star|white|3-4|11|10|18|slow|pale|native-as z4-8
+Magnolia stellata 'Rosea'|Rosea star magnolia, pink star magnolia|bush|spoon|4|D|green|yellow|star|pink|3-4|10|10|16|slow|pale|native-as z4-8
+Magnolia stellata 'Rubra'|Rubra star magnolia, red star magnolia, pink star magnolia|bush|spoon|4|D|green|yellow|star|pink|3-4|10|10|15|slow|pale|native-as z4-8
+Magnolia stellata 'Jane Platt'|Jane Platt star magnolia, pink star magnolia|bush|spoon|4|D|green|yellow|star|pink|3-4|11|10|16|slow|pale|native-as z4-8
+Magnolia stellata 'King Rose'|King Rose star magnolia, pink star magnolia|bush|spoon|4|D|green|yellow|star|pink|3-4|9|9|14|slow|pale|native-as z4-8
+Magnolia stellata 'Chrysanthemumiflora'|Chrysanthemumiflora star magnolia, many-petalled pink star magnolia|bush|spoon|4|D|green|yellow|star|pink|3-4|10|10|14|slow|pale|native-as z4-8
+Magnolia stellata 'Dawn'|Dawn star magnolia, pink star magnolia|bush|spoon|4|D|green|yellow|star|pink|3-4|11|9|16|slow|pale|native-as z4-8
+Magnolia stellata 'Scented Silver'|Scented Silver star magnolia, white star magnolia|multi|spoon|4|D|green|yellow|star|white|3-4|13|10|20|slow|pale|native-as z4-8
 Magnolia × loebneri|Loebner magnolia, Magnolia kobus × stellata|multi|spoon|4.5|D|green|yellow|star|white|3-4|20|20|30|medium|pale|z4-9
-Magnolia × loebneri 'Leonard Messel'|Leonard Messel Loebner magnolia, pink Loebner magnolia|multi|spoon|4.5|D|green||star|pink|3-4|15|15|25|medium|pale|z4-9
-Magnolia × loebneri 'Merrill'|Merrill Loebner magnolia, Dr. Merrill|round|spoon|4.5|D|green||star|white|3-4|24|22|35|medium|pale|z4-9
-Magnolia × loebneri 'Ballerina'|Ballerina Loebner magnolia|round|spoon|4.5|D|green||star|white|3-4|16|15|22|medium|pale|z4-9
-Magnolia × loebneri 'Spring Snow'|Spring Snow Loebner magnolia|round|spoon|4.5|D|green||star|white|3-4|22|22|30|medium|pale|z4-9
-Magnolia × loebneri 'Donna'|Donna Loebner magnolia|multi|spoon|4.5|D|green||star|white|3-4|14|14|20|medium|pale|z4-9
-Magnolia × loebneri 'Encore'|Encore Loebner magnolia|multi|spoon|4.5|D|green||star|white|3-4|14|14|20|medium|pale|z4-9
-Magnolia × loebneri 'Wildcat'|Wildcat Loebner magnolia|multi|spoon|4.5|D|green||star|white|3-4|14|13|20|medium|pale|z4-9
-Magnolia × loebneri 'Raspberry Fun'|Raspberry Fun Loebner magnolia, pink Loebner magnolia|multi|spoon|4.5|D|green||star|pink|3-4|14|13|22|medium|pale|z4-9
-Magnolia × loebneri 'Snowdrift'|Snowdrift Loebner magnolia|round|spoon|4.5|D|green||star|white|3-4|18|16|26|medium|pale|z4-9
-Magnolia × loebneri 'Mags Pirouette'|Mags Pirouette Loebner magnolia|bush|spoon|4.5|D|green||star|white|3-4|9|9|14|slow|pale|z4-9
-Magnolia × loebneri 'White Stardust'|White Stardust Loebner magnolia|bush|spoon|4.5|D|green||star|white|3-4|11|11|15|medium|pale|z4-9
-Magnolia × loebneri 'Powder Puff'|Powder Puff Loebner magnolia|multi|spoon|4.5|D|green||star|white|3-4|14|14|20|medium|pale|z4-9
-Magnolia × loebneri 'Neil McEacharn'|Neil McEacharn Loebner magnolia|round|spoon|4.5|D|green||star|pink|3-4|20|17|28|medium|pale|z4-9
+Magnolia × loebneri 'Leonard Messel'|Leonard Messel Loebner magnolia, pink Loebner magnolia|multi|spoon|4.5|D|green|yellow|star|pink|3-4|15|15|25|medium|pale|z4-9
+Magnolia × loebneri 'Merrill'|Merrill Loebner magnolia, Dr. Merrill|round|spoon|4.5|D|green|yellow|star|white|3-4|24|22|35|medium|pale|z4-9
+Magnolia × loebneri 'Ballerina'|Ballerina Loebner magnolia|round|spoon|4.5|D|green|yellow|star|white|3-4|16|15|22|medium|pale|z4-9
+Magnolia × loebneri 'Spring Snow'|Spring Snow Loebner magnolia|round|spoon|4.5|D|green|yellow|star|white|3-4|22|22|30|medium|pale|z4-9
+Magnolia × loebneri 'Donna'|Donna Loebner magnolia|multi|spoon|4.5|D|green|yellow|star|white|3-4|14|14|20|medium|pale|z4-9
+Magnolia × loebneri 'Encore'|Encore Loebner magnolia|multi|spoon|4.5|D|green|yellow|star|white|3-4|14|14|20|medium|pale|z4-9
+Magnolia × loebneri 'Wildcat'|Wildcat Loebner magnolia|multi|spoon|4.5|D|green|yellow|star|white|3-4|14|13|20|medium|pale|z4-9
+Magnolia × loebneri 'Raspberry Fun'|Raspberry Fun Loebner magnolia, pink Loebner magnolia|multi|spoon|4.5|D|green|yellow|star|pink|3-4|14|13|22|medium|pale|z4-9
+Magnolia × loebneri 'Snowdrift'|Snowdrift Loebner magnolia|round|spoon|4.5|D|green|yellow|star|white|3-4|18|16|26|medium|pale|z4-9
+Magnolia × loebneri 'Mags Pirouette'|Mags Pirouette Loebner magnolia|bush|spoon|4.5|D|green|yellow|star|white|3-4|9|9|14|slow|pale|z4-9
+Magnolia × loebneri 'White Stardust'|White Stardust Loebner magnolia|bush|spoon|4.5|D|green|yellow|star|white|3-4|11|11|15|medium|pale|z4-9
+Magnolia × loebneri 'Powder Puff'|Powder Puff Loebner magnolia|multi|spoon|4.5|D|green|yellow|star|white|3-4|14|14|20|medium|pale|z4-9
+Magnolia × loebneri 'Neil McEacharn'|Neil McEacharn Loebner magnolia|round|spoon|4.5|D|green|yellow|star|pink|3-4|20|17|28|medium|pale|z4-9
 Magnolia kobus|Kobus magnolia, Kobushi magnolia, northern Japanese magnolia|round|spoon|5|D|green|yellow|star|white|3-4|30|26|45|medium|pale|native-as shade z4-8
 Magnolia salicifolia|anise magnolia, willow-leaf magnolia, Japanese willow-leaf magnolia|pyramid|lance|4.5|D|green|yellow|star|white|3-4|25|16|40|medium|pale|native-as z5-8
 Magnolia salicifolia 'Wada's Memory'|Wada's Memory magnolia, Magnolia × kewensis 'Wada's Memory'|pyramid|lance|5|D|green|yellow|star|white|3-4|25|14|33|medium|pale|z5-8
@@ -1272,7 +1272,7 @@ Crataegus laevigata|English hawthorn, Midland hawthorn, woodland hawthorn, may, 
 Crataegus laevigata 'Paul's Scarlet'|Paul's Scarlet hawthorn, red hawthorn, double red may, Coccinea Plena, Crataegus × media 'Paul's Scarlet'|round|oak|2|D|dark||rose|red|5|18|18|26|medium|brown|street z4-8
 Crataegus laevigata 'Rosea Flore Pleno'|double pink hawthorn, double pink may, Crataegus × media 'Rosea Flore Pleno'|round|oak|2|D|dark||rose|pink|5|18|18|26|medium|brown|street z4-8
 Crataegus laevigata 'Plena'|double white hawthorn, double white may|round|oak|2|D|dark||rose|white|5|18|18|26|medium|brown|street z4-8
-Crataegus laevigata 'Punicea'|Crimson Cloud hawthorn, Superba, Crimson Cloud|oval|oak|2|D|dark||star|crimson|5|20|16|25|medium|brown|street z4-8
+Crataegus laevigata 'Superba'|Crimson Cloud hawthorn, Crimson Cloud, Superba, Punicea|oval|oak|2|D|dark||star|crimson|5|20|16|25|medium|brown|street z4-8
 Crataegus laevigata 'Rosea'|pink hawthorn, pink may|round|oak|2|D|dark||star|pink|5|18|18|26|medium|brown|z4-8
 Crataegus laevigata 'Gireoudii'|variegated hawthorn, pink new-leaf hawthorn|round|oak|2|D|variegated||star|white|5|12|12|18|slow|brown|z5-8
 Crataegus × media|hybrid hawthorn, common hybrid may|round|oak|2|D|dark||star|white|5|20|18|30|medium|brown|z4-8
@@ -1665,10 +1665,10 @@ Parkinsonia microphylla|foothill palo verde, little-leaf palo verde, yellow palo
 Dermatophyllum secundiflorum|Texas mountain laurel, mescal bean, frijolito, Sophora secundiflora|multi|pinnate|5|E|dark||pea|purple|2-4|13|10|25|slow|grey|native-na toxic z7-10
 Dermatophyllum secundiflorum 'Silver Peso'|Silver Peso Texas mountain laurel, silver mescal bean|multi|pinnate|5|E|silver||pea|purple|2-4|9|8|14|slow|grey|native-na toxic z8-10
 Ungnadia speciosa|Mexican buckeye, Texas buckeye, monilla|multi|pinnate|9|D|green|yellow|star|pink|3-4|12|11|22|medium|grey|native-na toxic z7-9
-Sophora microphylla|kowhai, small-leaved kowhai, weeping kowhai|open|feathery|4|S|grey||pea|yellow|8-10|18|14|32|slow|brown|native-au z8-10
+Sophora microphylla|kowhai, small-leaved kowhai, weeping kowhai, South Island kowhai|open|feathery|4|S|grey||pea|yellow|4-5|18|14|32|slow|brown|native-au z8-10
 Sophora microphylla 'Sun King'|Sun King kowhai, Sophora 'Hilsop'|bush|feathery|3|E|dark||pea|yellow|2-4|9|9|12|medium|brown|z8-10
-Sophora microphylla 'Dragon's Gold'|Dragon's Gold kowhai|bush|feathery|3|E|green||pea|yellow|7-9|7|6|10|medium|brown|native-au z8-10
-Sophora tetraptera|large-leaved kowhai, New Zealand laburnum, North Island kowhai|open|feathery|5|S|grey||pea|yellow|9-10|20|15|35|medium|brown|native-au z8-10
+Sophora microphylla 'Dragon's Gold'|Dragon's Gold kowhai, dwarf kowhai, Sophora molloyi 'Dragon's Gold'|bush|feathery|3|E|green||pea|yellow|1-4|6|6|8|medium|brown|native-au z8-10
+Sophora tetraptera|large-leaved kowhai, New Zealand laburnum, North Island kowhai|open|feathery|5|S|grey||pea|yellow|4-5|20|15|35|medium|brown|native-au z8-10
 Pyrus calleryana|Callery pear, ornamental pear, flowering pear, Bradford pear|pyramid|toothed|3|D|dark|red|star|white|3-4|32|24|45|fast|grey|native-as street z5-9
 Pyrus calleryana 'Bradford'|Bradford flowering pear, Bradford pear, Callery pear|round|toothed|3|D|dark|red|star|white|3-4|35|30|45|fast|grey|street z5-9
 Pyrus calleryana 'Chanticleer'|Chanticleer flowering pear, Cleveland Select, Chanticleer pear, Stone Hill, Select, ornamental pear|pyramid|toothed|3|D|dark|red|star|white|3-4|32|15|42|fast|grey|street z5-9
@@ -1750,7 +1750,7 @@ Corylopsis glabrescens|fragrant winter hazel, fragrant winterhazel|spread|heart|
 Corylopsis 'Winterthur'|Winterthur winter hazel|bush|heart|2.5|D|green|yellow|bell|yellow|3-4|7|8|9|medium|brown|z5-8
 Disanthus cercidifolius|redbud hazel, redbud disanthus|bush|heart|4|D|blue|crimson|star|purple|10|9|9|13|slow|brown|native-as z5-8
 Fothergilla latifolia|large fothergilla, mountain witch alder, Fothergilla major|bush|oval|3.5|D|dark|orange|brush|white|4-5|8|7|11|slow|grey|native-na z4-8
-Trochodendron aralioides|wheel tree, yama-guruma|oval|oval|4.5|E|lime||star|green|5-6|16|11|30|slow|brown|native-as z6-9
+Trochodendron aralioides|wheel tree, yama-guruma|oval|oval|4.5|E|green||star|green|5-6|16|11|30|slow|brown|native-as z6-9
 Tetracentron sinense|spur leaf, tetracentron|spread|heart|4|D|green|red|spike|yellow|6-7|22|22|35|medium|grey|native-as z6-8
 Poliothyrsis sinensis|Chinese pearlbloom tree, pearl-bloom tree|round|heart|5|D|dark|yellow|panicle|cream|7|26|20|38|medium|grey|native-as z5-8
 Emmenopterys henryi|Emmenopterys, scented Chinese tree|round|oval|7|D|dark|yellow|panicle|white|6-7|30|25|48|medium|grey|native-as z6-9
@@ -1783,7 +1783,7 @@ Photinia × fraseri|red tip photinia, Fraser photinia, redtip|bush|oval|4|E|dark
 Photinia × fraseri 'Red Robin'|Red Robin photinia, Christmas berry, lollipop photinia|round|oval|4|E|dark||flat|white|4-5|12|9|16|fast|grey|hedge screen z7-9
 Heteromeles arbutifolia|toyon, California holly, Christmas berry|round|toothed|3|E|dark||flat|white|6-7|13|12|25|medium|grey|native-na hedge screen z8-10
 Daphniphyllum macropodum|false daphne, yuzuriha, daphniphyllum|round|lance|7|E|dark|||||18|16|30|slow|brown|native-as z7-9
-Bursaria spinosa|sweet bursaria, Christmas bush, blackthorn of Australia, prickly box|multi|spoon|1.25|E|dark||panicle|white|12-2|12|9|24|medium|grey|native-au z8-10
+Bursaria spinosa|sweet bursaria, Christmas bush, blackthorn of Australia, prickly box|multi|spoon|1.25|E|dark||panicle|white|7-9|12|9|24|medium|grey|native-au z8-10
 Exochorda racemosa|common pearlbush, pearl bush|upright|oval|2.25|D|green|yellow|star|white|4|11|11|15|medium|brown|native-as z4-8
 Euonymus atropurpureus|eastern wahoo, burning bush, wahoo|multi|oval|3.5|D|dark|red|star|purple|6|14|13|22|medium|grey|native-na toxic z4-7
 Euonymus europaeus 'Aldenhamensis'|Aldenham spindle tree|multi|oval|3|D|green|crimson|star|white|5|12|10|17|medium|green|hedge toxic z4-7
