@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bathroom rule maker</title>
+<meta name="claude:search" content="A tool for architects to turn how they plan a bathroom into rules another architect can use. You draw a bathroom in plan, pick what matters, finish a sentence, judge a few test rooms, and copy the rules as text. The next person judges the rooms, checks their own bathroom, and sends notes back. Black walls on warm grey paper, like a floor plan sheet; a rule builder or design checker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#ecebe8,#161716);--leaf:light-dark(#f8f7f4,#1f2120);--ink:light-dark(#111211,#f1f0ec);--quiet:light-dark(#5c5d58,#a9aaa3);
+  --hair:light-dark(rgba(17,18,17,.16),rgba(241,240,236,.2));--wash:light-dark(rgba(17,18,17,.06),rgba(241,240,236,.09));
+  --red:light-dark(#b93525,#ff9c8c);--green:light-dark(#23704a,#7fd0a4);--sun:light-dark(#8a5a0c,#e7b45c);--fit:light-dark(#fff,#2b2d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid var(--hair);border-radius:11px;min-height:44px;padding:8px 14px;text-align:center}
+button:hover{background:var(--wash)}
+button.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.main:hover{opacity:.86}
+button[disabled]{opacity:.45;cursor:default}
+button.link{border:0;padding:0 2px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+button[aria-pressed=true],[role=tab][aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+input,select,textarea{background:var(--fit);border:1px solid var(--hair);border-radius:9px;min-height:44px;padding:8px 10px;font-size:16px}
+textarea{width:100%;resize:vertical;line-height:1.45}
+input[type=number]{width:74px;text-align:center;appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{display:none}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--ink);margin:0}
+h1{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.2}
+h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+.q{color:var(--quiet)}.s{font-size:14px;line-height:1.45}
+.bad{color:var(--red)}.ok{color:var(--green)}.un{color:var(--sun)}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px max(16px,3vw)}
+header svg{width:30px;height:30px;flex:none}
+.who{display:flex;gap:6px;margin-left:auto}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:0 max(16px,3vw) 12px;scrollbar-width:none}
+.steps button{flex:none}
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0;border-top:1px solid var(--hair);min-height:calc(100vh - 130px)}
+.plan{background:var(--leaf);padding:18px max(16px,3vw) 24px;border-right:1px solid var(--hair)}
+.hold{position:sticky;top:12px}
+.plan svg.room{display:block;width:100%;height:clamp(260px,56vh,600px);touch-action:none;user-select:none;-webkit-user-select:none}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:0 0 8px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.bar button{padding:8px 11px;font-size:15px}
+.side{padding:24px max(16px,3vw) 60px}
+.num{display:inline-flex;align-items:center;gap:4px}
+.num button{width:44px;padding:0;font-size:19px}
+.num input{width:66px}
+.field{display:grid;gap:5px;margin:0 0 14px}
+.field>span,.field>label{font-size:14px;color:var(--quiet)}
+.field input[type=text],.field input[type=url],.field select{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.list{list-style:none;margin:16px 0;padding:0;border-top:1px solid var(--hair)}
+.list>li{border-bottom:1px solid var(--hair);padding:12px 0}
+.fact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.fact b{font-weight:600}
+.said{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:18px;line-height:1.5;margin:10px 0}
+.res{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px}
+.res>svg{width:20px;height:20px;margin-top:3px}
+.res p{margin:2px 0 6px}
+.score{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 4px}
+.score div{font-size:14px;color:var(--quiet)}.score b{display:block;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.score .bad b{color:var(--red)}.score .un b{color:var(--sun)}.score .ok b{color:var(--green)}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.ask button{min-height:58px;font-size:17px}
+.code{font-size:13px;overflow-wrap:anywhere;word-break:break-all}
+.note{background:var(--wash);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.note p:last-child{margin:0}
+s{color:var(--quiet)}
+#say{position:fixed;left:50%;bottom:20px;transform:translate(-50%,10px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:11px;max-width:min(520px,88vw);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;z-index:9;text-align:center}
+#say.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:14px max(16px,3vw) 26px;border-top:1px solid var(--hair);font-size:14px;color:var(--quiet)}
+footer p{max-width:80ch;margin:0}
+.pc{cursor:grab;outline:none}.pc:focus-visible .sel,.pc.on .sel{stroke:var(--ink);stroke-dasharray:3 2}
+@media(max-width:819px){main{grid-template-columns:minmax(0,1fr)}.plan{border-right:0;border-bottom:1px solid var(--hair)}.hold{position:static}.plan svg.room{height:min(46vh,380px)}.who{margin-left:0;width:100%}.who button{flex:1}
+  body:not([data-step=draw],[data-step=check]) #tools,body:is([data-step=share],[data-step=open],[data-step=reply]) .plan{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#17211b"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="13" y="13" width="38" height="38"/><path d="M33 13v15M33 40v11M13 33h12"/></g><path d="M33 28a12 12 0 0 1 12 12" fill="none" stroke="#ddc49b" stroke-width="3"/></svg>
+  <h1>Bathroom rule maker</h1>
+  <div class="who" role="group" aria-label="What you are doing"><button id="sideWrite">Write my rules</button><button id="sideUse">Use someone’s rules</button></div>
+</header>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+<main>
+  <section class="plan" aria-label="Plan"><div class="hold">
+    <div class="cap"><span id="capL"></span><span id="capR" class="q"></span></div>
+    <svg class="room" id="room" role="group" aria-label="Bathroom plan"></svg>
+    <div class="bar" id="tools"></div>
+  </div></section>
+  <section class="side" id="side" aria-live="off"></section>
+</main>
+<footer><p>First version, for testing. Your work stays in this browser until you copy it out. The checks here are design advice, not a code review or a permit check.</p></footer>
+<div id="say" role="status"></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rid = () => Math.random().toString(36).slice(2, 8), copy = (o) => JSON.parse(JSON.stringify(o));
+const EPS = .01, T = 5;                                   // walls are 5 in thick; every length is in inches
+const PIECES = { toilet: { n: 'Toilet', w: 20, d: 28 }, basin: { n: 'Basin', w: 24, d: 20 }, shower: { n: 'Shower', w: 36, d: 36 }, tub: { n: 'Bathtub', w: 60, d: 30 }, wcroom: { n: 'Toilet in its own room', w: 40, d: 62 } };
+const ftin = (v) => { const r = Math.round(v * 10) / 10, f = Math.floor(r / 12 + 1e-9), i = Math.round((r - f * 12) * 10) / 10; return f ? `${f} ft${i ? ` ${i} in` : ''}` : `${i} in`; };
+
+// ---------- the room: pieces, walls that nothing can enter, and what can be measured ----------
+const box = (it) => { const p = PIECES[it.t], s = it.r % 2; return { x: it.x, y: it.y, w: s ? p.d : p.w, h: s ? p.w : p.d }; };
+const hit = (a, b) => a.x < b.x + b.w - EPS && b.x < a.x + a.w - EPS && a.y < b.y + b.h - EPS && b.y < a.y + a.h - EPS;
+const inside = (b, R) => b.x >= -EPS && b.y >= -EPS && b.x + b.w <= R.w + EPS && b.y + b.h <= R.d + EPS;
+const free = (R, it, skip = it.id) => inside(box(it), R) && !R.items.some((o) => o.id !== skip && hit(box(o), box(it)));
+const DIR = [[0, 1], [-1, 0], [0, -1], [1, 0]];            // which way a piece faces, by quarter turns
+// how far you can go from one side of a piece before a wall or another piece stops you
+function reach(R, it, dir) {
+  const b = box(it), [dx, dy] = DIR[dir], across = dx ? [b.y, b.y + b.h] : [b.x, b.x + b.w];
+  let far = dx > 0 ? R.w - b.x - b.w : dx < 0 ? b.x : dy > 0 ? R.d - b.y - b.h : b.y;
+  for (const o of R.items) { if (o.id === it.id) continue; const q = box(o), a = dx ? [q.y, q.y + q.h] : [q.x, q.x + q.w];
+    if (a[0] >= across[1] - EPS || a[1] <= across[0] + EPS) continue;
+    const g = dx > 0 ? q.x - b.x - b.w : dx < 0 ? b.x - q.x - q.w : dy > 0 ? q.y - b.y - b.h : b.y - q.y - q.h; if (g >= -EPS) far = Math.min(far, g); }
+  return Math.max(0, far);
+}
+const strip = (R, it, dir, far) => { const b = box(it), [dx, dy] = DIR[dir]; return dx > 0 ? { x: b.x + b.w, y: b.y, w: far, h: b.h } : dx < 0 ? { x: b.x - far, y: b.y, w: far, h: b.h } : dy > 0 ? { x: b.x, y: b.y + b.h, w: b.w, h: far } : { x: b.x, y: b.y - far, w: b.w, h: far }; };
+const least = (L) => L.reduce((a, b) => (b.v < a.v - EPS ? b : a));
+const count = (...ts) => (R) => ({ v: R.items.filter((i) => ts.includes(i.t)).length, at: R.items.filter((i) => ts.includes(i.t)).map((i) => i.id) });
+const front = (t, name) => (R) => { const L = R.items.filter((i) => i.t === t); if (!L.length) return { na: `There is no ${name} in this room.` }; const m = least(L.map((i) => ({ i, v: reach(R, i, i.r) }))); return { v: m.v, at: [m.i.id], zone: strip(R, m.i, m.i.r, m.v) }; };
+const M = {
+  basins: { n: 'basins', one: 'basin', count: 1, get: count('basin') },
+  toilets: { n: 'toilets', one: 'toilet', count: 1, get: count('toilet', 'wcroom') },
+  own: { n: 'toilets in their own room', one: 'toilet in its own room', count: 1, get: count('wcroom') },
+  wash: { n: 'showers or bathtubs', one: 'shower or bathtub', count: 1, get: count('shower', 'tub') },
+  tubs: { n: 'bathtubs', one: 'bathtub', count: 1, get: count('tub') },
+  windows: { n: 'windows', one: 'window', count: 1, get: (R) => ({ v: R.win, at: [] }) },
+  frontToilet: { n: 'clear in front of the toilet', get: front('toilet', 'open toilet'), low: 9 },
+  frontBasin: { n: 'clear in front of the basin', get: front('basin', 'basin'), low: 9 },
+  frontShower: { n: 'clear in front of the shower', get: front('shower', 'shower'), low: 9 },
+  frontTub: { n: 'clear along the bathtub', get: front('tub', 'bathtub'), low: 9 },
+  side: { n: 'from the middle of the toilet to whatever is beside it', low: 11, get: (R) => { const L = R.items.filter((i) => i.t === 'toilet'); if (!L.length) return { na: 'There is no open toilet in this room.' };
+    const m = least(L.flatMap((i) => [(i.r + 1) % 4, (i.r + 3) % 4].map((k) => ({ i, k, v: reach(R, i, k) + 10 })))); return { v: m.v, at: [m.i.id], zone: strip(R, m.i, m.k, m.v - 10) }; } },
+  narrow: { n: 'across the room at its narrowest', low: 36, get: (R) => ({ v: Math.min(R.w, R.d), at: [] }) },
+  area: { n: 'of floor', sf: 1, low: 18, get: (R) => ({ v: Math.round(R.w * R.d / 14.4) / 10, at: [] }) },
+};
+const amount = (m, v) => { const q = M[m]; return q.count ? `${v} ${v === 1 ? q.one : q.n}` : `${short(m, v)} ${q.n}`; };
+const short = (m, v) => (M[m].count ? String(v) : M[m].sf ? `${v} sq ft` : `${Math.round(v * 10) / 10} in`);
+const doorBlocked = (R) => R.items.some((i) => { const b = box(i), x0 = Math.max(b.x, R.door), x1 = Math.min(b.x + b.w, R.door + 30), y1 = Math.min(b.y + b.h, R.d), y0 = Math.max(b.y, R.d - 30); return x1 > x0 + EPS && y1 > y0 + EPS && Math.hypot(x0 - R.door, R.d - y1) < 30 - EPS; });
+
+// ---------- rules: one measure, one limit or a small table by people, and four possible results ----------
+const limitOf = (r, people) => {
+  if (!r.table) return { v: r.is };
+  if (people == null) return { un: 'Nobody has said how many people use this bathroom.' };
+  const i = r.table.findIndex(([a, b]) => people >= a && people <= b); if (i >= 0) return { v: r.table[i][2], band: i };
+  const top = Math.max(...r.table.map((t) => t[1])), low = Math.min(...r.table.map((t) => t[0]));
+  return { un: people > top ? `This rule stops at ${top} people.` : people < low ? `This rule starts at ${low} people.` : `This rule says nothing about ${people} people.` };
+};
+function verdict(r, R, change = null) {
+  const g = M[r.m].get(R); if (g.na) return { s: 'na', say: g.na, at: [] };
+  const L = limitOf(r, R.people); if (L.un) return { s: 'un', say: L.un, at: g.at, has: g.v };
+  const need = change && (change.band ?? null) === (L.band ?? null) ? change.to : L.v, good = r.max ? g.v <= need + EPS : g.v >= need - EPS;
+  return { s: good ? 'ok' : 'bad', at: g.at, zone: g.zone, has: g.v, need, was: need !== L.v ? L.v : null, band: L.band ?? null, say: `Has ${short(r.m, g.v)}, asks for ${r.max ? 'at most' : 'at least'} ${short(r.m, need)}.` };
+}
+const span = ([a, b]) => (a === b ? `${a}` : `${a} to ${b}`);
+const sentence = (r) => (r.table ? r.table.map((t) => `For ${span(t)} ${t[1] === 1 ? 'person' : 'people'}: ${r.max ? 'at most' : 'at least'} ${amount(r.m, t[2])}`).join('. ') : `${r.max ? 'At most' : 'At least'} ${amount(r.m, r.is)}`) + '.';
+const clash = (r) => { if (!r.table) return ''; for (let i = 0; i < r.table.length; i++) { const [a, b] = r.table[i]; if (b < a) return `The row “${a} to ${b}” runs backwards.`; for (let j = i + 1; j < r.table.length; j++) { const [c, d] = r.table[j]; if (Math.max(a, c) <= Math.min(b, d)) return `Two rows both cover ${Math.max(a, c)} people. Only one can be right.`; } } return ''; };
+const srcSay = (r) => (r.src.t === 'pub' ? `${esc(r.src.name || 'Published source, not named yet')}${/^https:\/\//.test(r.src.url || '') ? ` · <a href="${esc(r.src.url)}" target="_blank" rel="noopener">source</a>` : ''}` : r.src.t === 'office' ? 'Office practice' : 'The author’s own judgement');
+
+// ---------- test rooms: drawn just inside and just outside a rule's limit ----------
+function testRoom(m, v, people) {
+  const R = { w: 0, d: 84, people, win: 1, door: 6, items: [] }, put = (t, x, y, r) => R.items.push({ id: rid(), t, x, y, r });
+  const q = M[m];
+  if (q.count) {
+    const n = { toilet: 1, basin: 1, shower: 1, tub: 0, wcroom: 0 };
+    if (m === 'basins') n.basin = v; if (m === 'toilets') n.toilet = v; if (m === 'own') { n.wcroom = v; n.toilet = v ? 0 : 1; } if (m === 'tubs') { n.tub = v; n.shower = v ? 0 : 1; } if (m === 'wash') n.shower = v; if (m === 'windows') R.win = v;
+    let x = 0; for (const t of ['toilet', 'wcroom', 'basin', 'shower', 'tub']) for (let i = 0; i < n[t]; i++) { const g = t === 'toilet' ? 8 : t === 'basin' ? 4 : 0; x += g; put(t, x, 0, 0); x += PIECES[t].w + g; }
+    R.w = Math.max(72, x); R.d = n.wcroom ? 104 : 84; R.door = Math.max(4, R.w - 40); return R;
+  }
+  if (m === 'side') { R.w = v - 10 + 20 + 14 + 24 + 34; R.d = 72; put('toilet', v - 10, 0, 0); put('basin', v + 24, 0, 0); R.door = R.w - 36; return R; }
+  if (m === 'narrow') { R.w = v; R.d = Math.max(110, v + 12); put('toilet', Math.max(0, (v - 20) / 2), 0, 0); put('basin', 0, 44, 3); R.door = Math.max(2, v - 34); return R; }
+  if (m === 'area') { R.w = Math.round(Math.sqrt(v * 144 * .72)); R.d = v * 144 / R.w; let x = 0; for (const [t, g] of [['toilet', 8], ['basin', 4], ['shower', 0]]) { if (x + g * 2 + PIECES[t].w > R.w) continue; put(t, x + g, 0, 0); x += g * 2 + PIECES[t].w; } R.door = Math.max(2, R.w - 36); return R; }
+  const [a, b] = { frontToilet: ['toilet', 'basin'], frontBasin: ['basin', 'tub'], frontShower: ['shower', 'basin'], frontTub: ['tub', 'toilet'] }[m], A = PIECES[a], B = PIECES[b];
+  R.d = A.d + v + B.d; put(a, 6, 0, 0); put(b, a === 'basin' ? 0 : 6, A.d + v, 2); R.w = Math.max(A.w, B.w) + 50; R.door = R.w - 36; return R;
+}
+// the rooms a rule should be tried on: for each row, one at the limit and one just short of it
+function trials(r) {
+  if (clash(r)) return []; const out = [], q = M[r.m], gap = q.count ? 1 : q.sf ? Math.max(3, Math.round((r.is || 30) * .1)) : 3;
+  for (const [p, v] of r.table ? r.table.map((t) => [t[1], t[2]]) : [[2, r.is]]) for (const d of [0, r.max ? gap : -gap]) { const x = v + d; if (x < (q.count ? 0 : q.low)) continue; out.push({ rule: r.id, m: r.m, v: x, people: p, key: `${r.m}|${p}|${x}` }); }
+  return out;
+}
+const mix = (L) => { const h = (s) => { let n = 7; for (const c of s) n = (n * 31 + c.charCodeAt(0)) % 9973; return n; }; return [...L].sort((a, b) => h(a.key) - h(b.key)); };
+
+// ---------- packs travel as text ----------
+const b64 = (u) => { let s = ''; for (const c of u) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const un64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+async function pipe(u, S) { const out = [], rd = new Blob([u]).stream().pipeThrough(S).getReader(); let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > 300000) { rd.cancel(); throw Error('too large'); } out.push(value); } const all = new Uint8Array(n); let i = 0; for (const c of out) { all.set(c, i); i += c.length; } return all; }
+async function encode(kind, o) { const raw = new TextEncoder().encode(JSON.stringify(o)); try { return `stroom-${kind}.z${b64(await pipe(raw, new CompressionStream('deflate-raw')))}`; } catch { return `stroom-${kind}.j${b64(raw)}`; } }
+async function decode(text) {
+  const m = String(text).slice(0, 90000).replace(/\s+/g, '').match(/stroom-(pack|notes)\.([zj])([A-Za-z0-9_-]+)/); if (!m) throw Error('none');
+  const u = un64(m[3]), raw = m[2] === 'z' ? await pipe(u, new DecompressionStream('deflate-raw')) : u; return { kind: m[1], o: JSON.parse(new TextDecoder().decode(raw)) };
+}
+const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : ''), num = (v, a, b) => { const n = Number(v); return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : null; };
+// a pack from someone else is only data: every field is checked, and anything unknown is refused, never guessed
+function cleanRule(r) {
+  if (!r || !Object.hasOwn(M, r.m)) return null; const table = Array.isArray(r.table) ? r.table.slice(0, 12).map((t) => [num(t?.[0], 1, 99), num(t?.[1], 1, 99), num(t?.[2], 0, 999)]) : null, is = num(r.is, 0, 9999);
+  if (table ? !table.length || table.flat().includes(null) : is == null) return null;
+  const s = r.src || {}, out = { id: str(r.id, 20) || rid(), m: r.m, max: !!r.max, must: r.must !== false, is: is ?? 1, table, why: str(r.why, 400), src: { t: ['pub', 'office', 'own'].includes(s.t) ? s.t : 'own', name: str(s.name, 200), url: str(s.url, 300) }, judged: {} };
+  for (const [k, v] of Object.entries(r.judged || {}).slice(0, 40)) if (v === 'yes' || v === 'no') out.judged[str(k, 40)] = v;
+  return out;
+}
+function cleanPack(p) { const rules = Array.isArray(p?.rules) ? p.rules.slice(0, 40).map(cleanRule) : []; const good = rules.filter(Boolean); if (!good.length) return null; return { id: str(p.id, 20) || rid(), name: str(p.name, 80) || 'Unnamed rules', author: str(p.author, 80), about: str(p.about, 400), version: num(p.version, 1, 999) || 1, dropped: rules.length - good.length, rules: good }; }
+function cleanNotes(p) { const items = (Array.isArray(p?.items) ? p.items : []).slice(0, 80).filter((i) => i && ['off', 'changed', 'differ'].includes(i.t)).map((i) => ({ rule: str(i.rule, 20), t: i.t, why: str(i.why, 400), to: num(i.to, 0, 9999), what: str(i.what, 160) })); return { id: str(p?.id, 20) || rid(), pack: str(p?.pack, 20), version: num(p?.version, 1, 999) || 1, from: str(p?.from, 80) || 'Someone', items }; }
+
+// ---------- what is on screen ----------
+const RCO = { t: 'pub', name: 'Ohio residential code, Figure 307.1. Read from a drawing: have an architect confirm it', url: 'https://codes.ohio.gov/ohio-administrative-code/rule-4101:8-3-01' };
+const SAMPLE = () => ({ id: 'sample', name: 'Everyday bathroom', author: 'Stroom, sample pack', about: 'Basic clear space from Ohio’s residential code, one preference from London, and one house rule about basins that nobody has published.', version: 1, rules: [
+  { id: 's1', m: 'frontToilet', must: true, is: 21, table: null, why: 'Room to sit down and stand up.', src: { ...RCO }, judged: {} },
+  { id: 's2', m: 'side', must: true, is: 15, table: null, why: 'Room for your shoulders.', src: { ...RCO }, judged: {} },
+  { id: 's3', m: 'frontBasin', must: true, is: 21, table: null, why: '', src: { ...RCO }, judged: {} },
+  { id: 's4', m: 'frontShower', must: true, is: 24, table: null, why: '', src: { ...RCO }, judged: {} },
+  { id: 's5', m: 'basins', must: true, is: 1, table: [[1, 3, 1], [4, 6, 2]], why: 'Two people can get ready at the same time on a weekday morning.', src: { t: 'own', name: '', url: '' }, judged: {} },
+  { id: 's6', m: 'windows', must: false, is: 1, table: null, why: 'Daylight, and moist air can leave.', src: { t: 'pub', name: 'London housing design standards, C4.8, best practice', url: 'https://www.london.gov.uk/sites/default/files/2023-06/Housing%20design%20standards%20LPG.pdf' }, judged: {} }] });
+const START = () => ({ v: 1, side: 'write', step: 'draw', use: 'open',
+  mine: { w: 126, d: 96, people: 4, win: 1, door: 88, items: [{ id: 'a', t: 'toilet', x: 8, y: 0, r: 0 }, { id: 'b', t: 'basin', x: 40, y: 0, r: 0 }, { id: 'c', t: 'basin', x: 66, y: 0, r: 0 }, { id: 'e', t: 'tub', x: 0, y: 66, r: 2 }] },
+  pack: { id: rid(), name: '', author: '', about: '', version: 1, rules: [] }, sel: null, notes: [],
+  got: SAMPLE(), room2: { w: 102, d: 66, people: null, win: 0, door: 66, items: [{ id: 'k', t: 'toilet', x: 9, y: 0, r: 0 }, { id: 'l', t: 'basin', x: 34, y: 0, r: 0 }, { id: 'm', t: 'shower', x: 66, y: 0, r: 0 }] },
+  blind: {}, off: {}, change: {}, me: '' });
+let S = START(), undo = [], redo = [], look = null, code = '', noteCode = '', tell = null, open = null;
+const KEY = 'stroom-rule-maker-1', rules = () => S.pack.rules, room = () => (S.side === 'write' ? S.mine : S.room2);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const say = (t) => { const e = $('#say'); e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 3600); };
+const hold = () => { undo.push([S.side, JSON.stringify(room())]); if (undo.length > 60) undo.shift(); redo = []; };
+const back = (from, to) => { const i = from.findLastIndex((q) => q[0] === S.side); if (i < 0) return; const [q] = from.splice(i, 1); to.push([S.side, JSON.stringify(room())]); if (S.side === 'write') S.mine = JSON.parse(q[1]); else S.room2 = JSON.parse(q[1]); S.sel = null; draw(); };
+
+const WRITE = [['draw', 'Draw a bathroom'], ['pick', 'Pick what matters'], ['word', 'Finish the rules'], ['judge', 'Test them'], ['share', 'Share']];
+const USE = [['open', 'Open rules'], ['blind', 'Judge first'], ['check', 'Check my bathroom'], ['reply', 'Send notes back']];
+const at = () => (S.side === 'write' ? S.step : S.use);
+const go = (k) => { if (S.side === 'write') S.step = k; else S.use = k; look = null; open = null; tell = null; draw(); if ($('#side').getBoundingClientRect().top < 0) $('#steps').scrollIntoView(); };
+const waiting = () => mix(rules().flatMap(trials)).filter((t) => { const r = rules().find((q) => q.id === t.rule); return !r.judged[t.key]; });
+const blindSet = () => mix(S.got.rules.flatMap(trials)).filter((t, i, L) => L.findIndex((q) => q.key === t.key) === i).slice(0, 8);
+const icon = { ok: '<svg viewBox="0 0 20 20" class="ok"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.4l2.8 2.8L14 7.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>', bad: '<svg viewBox="0 0 20 20" class="bad"><circle cx="10" cy="10" r="9.4" fill="currentColor"/><path d="M6.6 6.6l6.8 6.8m0-6.8l-6.8 6.8" stroke="var(--paper)" stroke-width="1.9"/></svg>', un: '<svg viewBox="0 0 20 20" class="un"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.4"/><path d="M7.6 8a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .7-1 1.5M10 14.2v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>', na: '<svg viewBox="0 0 20 20" class="q"><path d="M5 10h10" stroke="currentColor" stroke-width="1.7"/></svg>', off: '<svg viewBox="0 0 20 20" class="q"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.2 15.8L15.8 4.2" stroke="currentColor" stroke-width="1.6"/></svg>' };
+const numField = (id, v, label, a, b, step = 1) => `<span class="num"><button data-n="${id}" data-d="${-step}" aria-label="Less: ${esc(label)}">−</button><input id="${id}" type="number" inputmode="decimal" min="${a}" max="${b}" value="${v ?? ''}" aria-label="${esc(label)}"><button data-n="${id}" data-d="${step}" aria-label="More: ${esc(label)}">+</button></span>`;
+
+// ---------- the plan ----------
+const SYM = {
+  toilet: '<rect x="1" y="0" width="18" height="8" rx="1.6"/><path d="M3.5 9.5h13c1.6 4 1.4 18-6.5 18S1.9 13.5 3.5 9.5z"/><ellipse cx="10" cy="17.6" rx="4.4" ry="6.4"/>',
+  basin: '<rect width="24" height="20" rx="1"/><ellipse cx="12" cy="11.6" rx="8" ry="5.6"/><path d="M12 2.2v4.4"/><circle cx="12" cy="11.6" r=".9"/>',
+  shower: '<rect width="36" height="36"/><path d="M0 0l36 36M36 0L0 36"/><circle cx="18" cy="18" r="2.4" class="fill"/>',
+  tub: '<rect width="60" height="30" rx="1"/><rect x="4" y="4" width="52" height="22" rx="9"/><circle cx="10" cy="15" r="1.4"/>',
+  wcroom: '<rect width="40" height="62"/><path class="wall" d="M1.5 0v60.5h5M34 60.5h4.5V0"/><path d="M6.5 60.5v-27a27 27 0 0 1 27 27" stroke-width=".7"/><g transform="translate(10 0)"><rect x="1" y="0" width="18" height="8" rx="1.6"/><path d="M3.5 9.5h13c1.6 4 1.4 18-6.5 18S1.9 13.5 3.5 9.5z"/><ellipse cx="10" cy="17.6" rx="4.4" ry="6.4"/></g>' };
+let shown = null, scale = 1;
+function current() {
+  const k = at();
+  if (S.side === 'write' && k === 'judge') { if (tell) return { R: tell.room, fixed: 1, mark: tell.mark }; const t = waiting()[0]; if (t) return { R: testRoom(t.m, t.v, t.people), fixed: 1, t }; return { R: S.mine, fixed: 1 }; }
+  if (S.side === 'use' && k === 'blind') { const L = blindSet(), t = open ? L.find((q) => q.key === open) : L.find((q) => !S.blind[q.key]); if (t) { const R = testRoom(t.m, t.v, t.people), r = S.got.rules.find((q) => q.id === t.rule); return { R, fixed: 1, t, mark: open ? verdict(r, R) : null }; } }
+  if (S.side === 'use' && k === 'check' && look) { const r = S.got.rules.find((q) => q.id === look); if (r) return { R: S.room2, mark: verdict(r, S.room2, S.change[r.id]) }; }
+  if (S.side === 'write' && k === 'word' && look) { const r = rules().find((q) => q.id === look); if (r) return { R: S.mine, mark: verdict(r, S.mine) }; }
+  return { R: room() };
+}
+function drawRoom() {
+  const C = shown?.live ? { ...shown, R: room() } : current(), { R, fixed, mark } = C, el = $('#room'), m = 24; shown = { ...C, live: false };
+  const vw = R.w + 2 * m, vh = R.d + 2 * m, bw = el.clientWidth || 600, bh = el.clientHeight || 400; scale = Math.min(bw / vw, bh / vh); const px = 1 / scale;
+  el.setAttribute('viewBox', `${-m} ${-m} ${vw} ${vh}`);
+  const on = new Set(mark?.at || []), tone = mark ? { ok: 'var(--green)', bad: 'var(--red)', un: 'var(--sun)' }[mark.s] || 'var(--ink)' : 'var(--ink)', D = R.door, H = R.d;
+  const wins = Array.from({ length: Math.min(3, R.win) }, (_, i) => { const n = Math.min(3, R.win), w = Math.min(36, (R.w - 16) / n - 8), x = (R.w / n) * (i + .5) - w / 2; return `<g><rect x="${x}" y="${-T}" width="${w}" height="${T}" fill="var(--leaf)"/><path d="M${x} ${-T}h${w}M${x} ${-T / 2}h${w}M${x} 0h${w}" stroke="var(--ink)" stroke-width="${px}" fill="none"/></g>`; }).join('');
+  el.innerHTML = `<style>.room .p{fill:var(--fit);stroke:var(--ink);stroke-width:${1.5 * px};stroke-linejoin:round}.room .p .fill{fill:var(--ink)}.room .p .wall{stroke-width:3;fill:none}.room text{font-size:${14 * px}px;fill:var(--ink)}</style>
+    <defs><pattern id="hat" width="${7 * px}" height="${7 * px}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v${7 * px}" stroke="${tone}" stroke-width="${1.5 * px}"/></pattern></defs>
+    <path d="M${-T} ${-T}H${R.w + T}V${H + T}H${-T}zM0 0V${H}H${R.w}V0z" fill="var(--ink)" fill-rule="evenodd"/>${wins}
+    <rect x="${D}" y="${H - .5 * px}" width="30" height="${T + px}" fill="var(--leaf)"/>
+    <g id="door"${fixed ? '' : ' class="pc" tabindex="0" role="button" aria-label="Door. Left and right arrows move it"'}><path d="M${D} ${H}v-30a30 30 0 0 1 30 30" fill="transparent" stroke="var(--ink)" stroke-width="${px}"/><path d="M${D} ${H}v-30" stroke="var(--ink)" stroke-width="${2.6 * px}"/></g>
+    ${R.items.map((i) => { const p = PIECES[i.t], b = box(i), hot = on.has(i.id); return `<g class="pc${S.sel === i.id && !fixed ? ' on' : ''}" data-id="${i.id}"${fixed ? ' style="cursor:default"' : ` tabindex="0" role="button" aria-label="${p.n}, ${ftin(i.x)} from the left, ${ftin(i.y)} from the top. Arrows move it, R turns it, Delete removes it"`}><g class="p" transform="translate(${b.x + b.w / 2} ${b.y + b.h / 2}) rotate(${i.r * 90}) translate(${-p.w / 2} ${-p.d / 2})"${hot ? ` style="stroke:${tone};stroke-width:${2.6 * px}"` : ''}>${SYM[i.t]}</g><rect class="sel" x="${b.x - 3 * px}" y="${b.y - 3 * px}" width="${b.w + 6 * px}" height="${b.h + 6 * px}" fill="none" stroke="none" stroke-width="${1.4 * px}" vector-effect="none"/></g>`; }).join('')}
+    ${mark?.zone && mark.zone.w > 0 && mark.zone.h > 0 ? `<g pointer-events="none"><rect x="${mark.zone.x}" y="${mark.zone.y}" width="${mark.zone.w}" height="${mark.zone.h}" fill="url(#hat)" opacity=".5"/><rect x="${mark.zone.x + mark.zone.w / 2 - 24 * px}" y="${mark.zone.y + mark.zone.h / 2 - 11 * px}" width="${48 * px}" height="${22 * px}" rx="${6 * px}" fill="var(--leaf)"/><text x="${mark.zone.x + mark.zone.w / 2}" y="${mark.zone.y + mark.zone.h / 2 + 5 * px}" text-anchor="middle" style="fill:${tone};font-weight:600">${Math.round(mark.has * 10) / 10} in</text></g>` : ''}
+    <text x="${R.w / 2}" y="${-T - 7 * px}" text-anchor="middle">${ftin(R.w)}</text><text transform="translate(${-T - 7 * px} ${H / 2}) rotate(-90)" text-anchor="middle">${ftin(R.d)}</text>`;
+  $('#capL').textContent = R.people == null ? 'Number of people not said' : `Used by ${R.people} ${R.people === 1 ? 'person' : 'people'}`;
+  $('#capR').innerHTML = !fixed && doorBlocked(R) ? '<span class="bad">A piece stands in the door’s way</span>' : fixed && (C.t || tell) ? 'Test room, drawn for you' : `${Math.round(R.w * R.d / 144)} sq ft inside the walls`;
+}
+function drawTools() {
+  const fixed = shown.fixed, e = $('#tools'); e.hidden = !!fixed; if (fixed) { e.innerHTML = ''; return; } const R = room();
+  e.innerHTML = `${Object.entries(PIECES).map(([k, p]) => `<button data-add="${k}">+ ${p.n}</button>`).join('')}<button id="tTurn"${S.sel ? '' : ' disabled'}>Turn</button><button id="tDel"${S.sel ? '' : ' disabled'}>Remove</button><button id="tUndo"${undo.some((q) => q[0] === S.side) ? '' : ' disabled'}>Undo</button><button id="tRedo"${redo.some((q) => q[0] === S.side) ? '' : ' disabled'}>Redo</button>
+  <div class="row" style="flex-basis:100%;gap:8px 20px;margin-top:4px"><label class="row s">Width ${numField('rW', R.w, 'room width in inches', 36, 300, 6)} in</label><label class="row s">Depth ${numField('rD', R.d, 'room depth in inches', 36, 300, 6)} in</label><label class="row s">Windows ${numField('rN', R.win, 'windows', 0, 3)}</label></div>`;
+}
+function live() { shown = { ...shown, live: true, mark: shown.mark ? current().mark : null }; drawRoom(); }
+
+// the force field: a piece slides along walls and other pieces, and never enters either
+function slide(R, it, x, y) {
+  const b = box(it); x = Math.min(R.w - b.w, Math.max(0, x)); y = Math.min(R.d - b.h, Math.max(0, y)); const near = 3;
+  if (x < near) x = 0; if (R.w - b.w - x < near) x = R.w - b.w; if (y < near) y = 0; if (R.d - b.h - y < near) y = R.d - b.h;
+  for (const [a, c] of [[x, y], [x, it.y], [it.x, y]]) if (free(R, { ...it, x: a, y: c })) { it.x = a; it.y = c; return true; }
+  return false;
+}
+function turn(it, R) { const b = box(it), t = { ...it, r: (it.r + 1) % 4 }, c = box(t); for (const [x, y] of [[b.x + (b.w - c.w) / 2, b.y + (b.h - c.h) / 2], [b.x, b.y], [b.x + b.w - c.w, b.y], [b.x, b.y + b.h - c.h], [b.x + b.w - c.w, b.y + b.h - c.h]]) { t.x = Math.round(Math.min(R.w - c.w, Math.max(0, x))); t.y = Math.round(Math.min(R.d - c.h, Math.max(0, y))); if (free(R, t, it.id)) { hold(); Object.assign(it, t); return true; } } return false; }
+function add(t) {
+  const R = room(); let best = null;
+  for (let r = 0; r < 4; r++) { const it = { id: rid(), t, x: 0, y: 0, r }, b = box(it), L = r % 2 ? R.d - b.h : R.w - b.w; for (let p = 0; p <= L; p += 2) { if (r % 2) { it.y = p; it.x = r === 1 ? R.w - b.w : 0; } else { it.x = p; it.y = r === 0 ? 0 : R.d - b.h; } if (!free(R, it)) continue; const c = reach(R, it, r), n = { ...R, items: [...R.items, it] }, sc = Math.min(c, 30) - (doorBlocked(n) ? 100 : 0) - (R.items.some((o) => reach(n, o, o.r) < Math.min(20, reach(R, o, o.r))) ? 60 : 0); if (!best || sc > best.sc) best = { sc, it: { ...it } }; } }
+  if (!best) return say(`There is no free wall long enough for that. Make the room larger first.`); hold(); R.items.push(best.it); S.sel = best.it.id; draw();
+}
+function resize(k, v) {
+  const R = room(), n = copy(R); n[k] = v; n.door = Math.min(n.door, n.w - 32); for (const i of n.items) { const b = box(i), was = k === 'w' ? Math.abs(R.w - b.x - b.w) < EPS && b.x > EPS : Math.abs(R.d - b.y - b.h) < EPS && b.y > EPS; if (k === 'w') i.x = was ? v - b.w : Math.min(i.x, v - b.w); else i.y = was ? v - b.h : Math.min(i.y, v - b.h); }
+  if (n.door < 2 || n.items.some((i) => !free(n, i))) { say('The pieces do not fit in a room that size. Move or remove one first.'); return false; } hold(); Object.assign(R, n); return true;
+}
+let drag = null;
+const cell = (e) => { const p = $('#room').createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform($('#room').getScreenCTM().inverse()); };
+$('#room').addEventListener('pointerdown', (e) => { if (shown.fixed) return; const g = e.target.closest('.pc'); if (!g) { if (S.sel) { S.sel = null; drawRoom(); drawTools(); } return; } const p = cell(e), R = room(); $('#room').setPointerCapture(e.pointerId); if (g.id === 'door') { drag = { door: p.x - R.door }; hold(); return; } const it = R.items.find((i) => i.id === g.dataset.id); S.sel = it.id; drag = { it, dx: p.x - it.x, dy: p.y - it.y, was: JSON.stringify(R), moved: false }; live(); drawTools(); });
+$('#room').addEventListener('pointermove', (e) => { if (!drag) return; const p = cell(e), R = room(); if (drag.door != null) { R.door = Math.round(Math.min(R.w - 32, Math.max(2, p.x - drag.door))); live(); return; } const x = Math.round(p.x - drag.dx), y = Math.round(p.y - drag.dy); if (x === drag.it.x && y === drag.it.y) return; if (slide(R, drag.it, x, y)) { drag.moved = true; live(); } });
+for (const k of ['pointerup', 'pointercancel']) $('#room').addEventListener(k, () => { if (!drag) return; if (drag.moved) { undo.push([S.side, drag.was]); redo = []; } drag = null; draw(); });
+$('#room').addEventListener('focusin', (e) => { const g = e.target.closest('[data-id]'); if (g && !shown.fixed && S.sel !== g.dataset.id) { S.sel = g.dataset.id; $$('#room .pc').forEach((q) => q.classList.toggle('on', q === g)); drawTools(); } });
+$('#room').addEventListener('keydown', (e) => {
+  if (shown.fixed) return; const g = e.target.closest('.pc'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!g) return; const R = room(), n = e.shiftKey ? 6 : 1;
+  const again = () => { draw(); (g.id === 'door' ? $('#door') : $(`#room [data-id="${g.dataset.id}"]`))?.focus(); };
+  if (g.id === 'door') { if (d && d[0]) { e.preventDefault(); hold(); R.door = Math.min(R.w - 32, Math.max(2, R.door + d[0] * n)); again(); } return; }
+  const it = R.items.find((i) => i.id === g.dataset.id); if (!it) return;
+  if (d) { e.preventDefault(); const t = { ...it, x: it.x + d[0] * n, y: it.y + d[1] * n }; if (free(R, t)) { hold(); Object.assign(it, t); again(); } else say('A wall or another piece is in the way.'); }
+  else if (/^r$/i.test(e.key)) { if (turn(it, R)) again(); else say('There is no room to turn it here.'); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); hold(); R.items = R.items.filter((i) => i !== it); S.sel = null; draw(); }
+});
+
+// ---------- the panels ----------
+const ruleItem = (r, extra = '') => `<p style="font-weight:600;margin:0 0 2px">${esc(sentence(r))}</p><p class="s q" style="margin:0">${r.must ? 'Must have' : 'Nice to have'} · ${srcSay(r)}${r.why ? `<br>${esc(r.why)}` : '<br>No reason given'}</p>${extra}`;
+const P = {
+  draw: () => `<h2>Draw a bathroom you would be proud of</h2><p>In five short steps, you turn the way you plan a bathroom into rules another architect can use.</p><p>Drag the pieces around. They stop at walls and at each other, and you can turn them with R. The bathroom on the left is a sample: change it, or start with an empty room.</p>
+    <div class="field"><span>How many people use this bathroom?</span><div class="row">${numField('pp', S.mine.people, 'people using this bathroom', 1, 12)}<button data-do="nopeople"${S.mine.people == null ? ' aria-pressed="true"' : ''}>Not said</button></div></div>
+    <div class="row"><button class="main" data-go="pick">Next: pick what matters</button><button data-do="empty">Empty room</button></div>`,
+  pick: () => { const L = Object.keys(M).map((m) => [m, M[m].get(S.mine)]).filter(([m, g]) => !g.na && !(M[m].count && !g.v && m !== 'own' && m !== 'windows'));
+    return `<h2>Which of these did you mean?</h2><p>This is what your drawing measures. A drawing cannot say which numbers were on purpose, so nothing is chosen for you.</p>
+    <ul class="list">${L.map(([m, g]) => { const has = rules().some((r) => r.m === m); return `<li class="fact"><span><b>${esc(short(m, g.v))}</b> ${esc(M[m].count && g.v === 1 ? M[m].one : M[m].n)}</span>${has ? '<span class="q s">In your rules</span>' : `<button data-rule="${m}" aria-label="Make a rule about ${esc(M[m].n)}">Make a rule</button>`}</li>`; }).join('')}</ul>
+    <button class="main" data-go="word"${rules().length ? '' : ' disabled'}>Next: finish ${rules().length === 1 ? 'the rule' : 'the rules'}</button>`; },
+  word: () => (!rules().length ? `<h2>No rules yet</h2><p>Pick something your drawing measures, and it becomes a sentence to finish here.</p><button class="main" data-go="pick">Pick what matters</button>` : `<h2>Finish the sentence</h2><p>Your drawing filled in the first number. Is it the least you would accept, or just what you happened to draw?</p>
+    <ul class="list">${rules().map((r) => { const q = M[r.m], bad = clash(r), f = `f_${r.id}_`; return `<li data-look="${r.id}">
+      ${r.table ? r.table.map((t, i) => `<div class="said">For <input type="number" id="${f}a${i}" data-t="${r.id},${i},0" min="1" max="99" value="${t[0]}" aria-label="from this many people"> to <input type="number" id="${f}b${i}" data-t="${r.id},${i},1" min="1" max="99" value="${t[1]}" aria-label="to this many people"> people, at least <input type="number" id="${f}c${i}" data-t="${r.id},${i},2" min="0" max="999" value="${t[2]}" aria-label="at least"> ${q.count ? '' : q.sf ? 'sq ft ' : 'in '}${esc(q.count && t[2] === 1 ? q.one : q.n)}${r.table.length > 1 ? `<button class="link s" data-cut="${r.id},${i}">Remove row</button>` : ''}</div>`).join('') + `<button class="link s" data-more="${r.id}">Add a row for more people</button>` : `<div class="said">At least <input type="number" id="${f}is" data-is="${r.id}" min="0" max="9999" value="${r.is}" aria-label="at least"> ${q.count ? '' : q.sf ? 'sq ft ' : 'in '}${esc(q.count && r.is === 1 ? q.one : q.n)}</div>`}
+      ${bad ? `<p class="bad s">${esc(bad)}</p>` : ''}
+      <div class="row" style="margin:6px 0 12px"><label class="row s"><input type="checkbox" id="${f}t" data-by="${r.id}"${r.table ? ' checked' : ''}> Depends on how many people</label><span class="row" role="group" aria-label="How strong"><button data-must="${r.id},1" aria-pressed="${r.must}">Must have</button><button data-must="${r.id},0" aria-pressed="${!r.must}">Nice to have</button></span></div>
+      <div class="field"><label for="${f}w">Why? One line helps the next person decide</label><input type="text" id="${f}w" data-why="${r.id}" maxlength="400" value="${esc(r.why)}" placeholder="Such as: two people can get ready at once"></div>
+      <div class="field"><label for="${f}s">Who says so?</label><select id="${f}s" data-src="${r.id}"><option value="own"${r.src.t === 'own' ? ' selected' : ''}>My own judgement</option><option value="office"${r.src.t === 'office' ? ' selected' : ''}>How our office does it</option><option value="pub"${r.src.t === 'pub' ? ' selected' : ''}>A published source</option></select></div>
+      ${r.src.t === 'pub' ? `<div class="field"><label for="${f}n">Source and section</label><input type="text" id="${f}n" data-sn="${r.id}" maxlength="200" value="${esc(r.src.name)}"></div><div class="field"><label for="${f}u">Link, starting with https://</label><input type="url" id="${f}u" data-su="${r.id}" maxlength="300" value="${esc(r.src.url)}"></div>` : ''}
+      <button class="link s" data-del="${r.id}">Delete this rule</button></li>`; }).join('')}</ul>
+    <button class="main" data-go="judge"${rules().some(clash) ? ' disabled' : ''}>Next: test ${rules().length === 1 ? 'it' : 'them'}</button>`),
+  judge: () => { if (!rules().length) return P.word(); const L = waiting(), all = rules().flatMap(trials).length;
+    if (tell) return `<h2>You and your rule disagree</h2><p>You said <b>${tell.said === 'yes' ? 'yes, this room works' : 'no, this room does not work'}</b>. Your rule says the opposite: <b>${esc(tell.mark.say)}</b></p><div class="note"><p>${esc(sentence(tell.r))}</p></div><div class="row"><button class="main" data-do="fixrule">The rule is wrong: change it</button><button data-do="fixme">The rule is right</button></div>`;
+    if (!L.length) return `<h2>Your rules match your eye</h2><p>You judged ${all} test rooms, and every answer agrees with what you wrote. They travel with your rules, so the next person can see what you meant.</p><button class="main" data-go="share">Next: share</button>`;
+    const t = L[0], R = shown?.R; return `<h2>Would you accept this bathroom?</h2><p>${t.people} ${t.people === 1 ? 'person uses' : 'people use'} it. Look at <b>${esc(M[t.m].count ? M[t.m].n : M[t.m].sf ? 'the size of the room' : M[t.m].n.replace(/^clear/, 'the clear space'))}</b>: this room has <b>${esc(short(t.m, t.v))}</b>.</p><p class="q s">Go with your eye, not with what you wrote.</p><div class="ask"><button data-ans="yes">Yes, it works</button><button data-ans="no">No</button></div><p class="q s">${L.length} of ${all} rooms left</p>`; },
+  share: () => { if (!rules().length) return P.word(); const L = waiting().length, bad = rules().some(clash), g = {};
+    for (const n of S.notes) for (const i of n.items) (g[i.rule] ||= []).push({ ...i, from: n.from });
+    const back = S.notes.length ? `<ul class="list">${rules().map((r) => { const q = g[r.id] || [], off = q.filter((i) => i.t === 'off').length; if (!q.length) return ''; return `<li><h3>${esc(sentence(r))}</h3>${off > 1 ? `<p class="bad s" style="margin:4px 0">${off} people switched this off. It may be wrong, or too broad.</p>` : ''}${q.map((i) => `<p class="s" style="margin:4px 0"><b>${esc(i.from)}</b> ${i.t === 'off' ? 'switched it off' : i.t === 'changed' ? `changed it to ${esc(short(r.m, i.to))}` : `judged a room differently (${esc(i.what)})`}${i.why ? `: “${esc(i.why)}”` : '.'}</p>`).join('')}<button class="link s" data-go="word">Change this rule</button></li>`; }).join('') || '<li class="q">They used every rule as you wrote it.</li>'}</ul>` : '';
+    return `<h2>Hand your rules to someone</h2><div class="field"><label for="pN">Name these rules</label><input type="text" id="pN" data-p="name" maxlength="80" value="${esc(S.pack.name)}" placeholder="Such as: Family bathroom, compact"></div><div class="field"><label for="pA">Your name, as the author</label><input type="text" id="pA" data-p="author" maxlength="80" value="${esc(S.pack.author)}"></div><div class="field"><label for="pB">When should someone use them, and when not?</label><textarea id="pB" data-p="about" rows="2" maxlength="400">${esc(S.pack.about)}</textarea></div>
+    ${bad ? '<p class="bad">One rule has rows that overlap. Fix it before you share.</p>' : L ? `<p class="un">${L} test ${L === 1 ? 'room is' : 'rooms are'} not judged yet. You can still share, and the next person will be told.</p>` : ''}
+    <div class="row" style="margin-bottom:14px"><button class="main" data-do="copy"${bad ? ' disabled' : ''}>Copy my rules</button><button data-do="asnext"${bad ? ' disabled' : ''}>See them as the next person</button></div>
+    ${code ? `<div class="field"><label for="cO">Send this text. The next person pastes it under “Use someone’s rules”</label><textarea id="cO" class="code" rows="4" readonly>${esc(code)}</textarea></div>` : ''}
+    <h3 style="margin-top:26px">What came back</h3><p class="q s">When people use your rules, ask them for their notes and paste them here. A rule that several people switch off is worth a second look.</p>${back}
+    <div class="field"><label for="nI">Paste someone’s notes</label><textarea id="nI" class="code" rows="2"></textarea></div><button data-do="notes">Add these notes</button>`; },
+  open: () => { const p = S.got, pub = p.rules.filter((r) => r.src.t === 'pub').length, all = p.rules.flatMap(trials), done = p.rules.reduce((n, r) => n + trials(r).filter((t) => r.judged[t.key]).length, 0);
+    return `<h2>${esc(p.name)}</h2><p>By ${esc(p.author || 'someone who left no name')}, version ${p.version}</p>${p.about ? `<p>${esc(p.about)}</p>` : ''}
+    <ul class="list"><li>${p.rules.length} ${p.rules.length === 1 ? 'rule' : 'rules'}: ${p.rules.filter((r) => r.must).length} must have, ${p.rules.filter((r) => !r.must).length} nice to have</li><li>${pub} from a published source, ${p.rules.length - pub} from the author or their office</li><li>${done ? `The author judged ${done} of ${all.length} test rooms` : '<span class="un">The author has not judged any test rooms</span>'}</li>${p.dropped ? `<li class="bad">${p.dropped} ${p.dropped === 1 ? 'rule' : 'rules'} could not be read and ${p.dropped === 1 ? 'was' : 'were'} left out</li>` : ''}</ul>
+    <button class="main" data-go="blind">Next: judge a few rooms first</button>
+    <h3 style="margin-top:28px">Open other rules</h3><div class="field"><label for="gI">Paste the text someone sent you</label><textarea id="gI" class="code" rows="3"></textarea></div><div class="row"><button data-do="open">Open these rules</button><button class="link" data-do="sample">Back to the sample</button></div>`; },
+  blind: () => { const L = blindSet(), left = L.filter((t) => !S.blind[t.key]);
+    if (left.length) { const t = left[0]; return `<h2>Would you accept this bathroom?</h2><p>${t.people} ${t.people === 1 ? 'person uses' : 'people use'} it. Look at <b>${esc(M[t.m].count ? M[t.m].n : M[t.m].sf ? 'the size of the room' : M[t.m].n.replace(/^clear/, 'the clear space'))}</b>: this room has <b>${esc(short(t.m, t.v))}</b>.</p><p class="q s">You see what ${esc(S.got.author || 'the author')} thinks after the last room, so it does not sway you.</p><div class="ask"><button data-bl="yes">Yes, it works</button><button data-bl="no">No</button></div><div class="row"><span class="q s">${left.length} of ${L.length} rooms left</span><button class="link s" data-go="check">Skip</button></div>`; }
+    const D = L.map((t) => { const r = S.got.rules.find((q) => q.id === t.rule), v = verdict(r, testRoom(t.m, t.v, t.people)); return { t, r, v, same: (v.s === 'ok') === (S.blind[t.key] === 'yes') }; }), dif = D.filter((q) => !q.same);
+    return `<h2>${dif.length ? `You agree on ${D.length - dif.length} of ${D.length} rooms` : `You agree on all ${D.length} rooms`}</h2><p>${dif.length ? 'These are the rooms where you and the author see it differently. Neither of you is wrong. It shows which rules to look at before you use them.' : 'You judge these bathrooms the way the author does.'}</p>${dif.length ? `<ul class="list">${dif.map(({ t, r, v }) => `<li><button class="link" data-see="${esc(t.key)}" style="text-align:left">${esc(amount(t.m, t.v))}, ${t.people} ${t.people === 1 ? 'person' : 'people'}</button><p class="s" style="margin:0">You said ${S.blind[t.key]}. The author says ${v.s === 'ok' ? 'yes' : 'no'}: ${esc(sentence(r))}</p></li>`).join('')}</ul>` : ''}<div class="row"><button class="main" data-go="check">Next: check my bathroom</button><button data-do="reblind">Judge again</button></div>`; },
+  check: () => { const R = S.room2, L = S.got.rules.map((r) => ({ r, v: S.off[r.id] ? { s: 'off' } : verdict(r, R, S.change[r.id]) })), n = (k) => L.filter((q) => q.v.s === k).length, order = ['bad', 'un', 'ok', 'off', 'na'], name = { bad: 'Not met', un: 'Could not check', ok: 'Met', off: 'Switched off here', na: 'Does not apply' };
+    return `<h2>Your bathroom, their rules</h2><div class="field"><span>How many people use this bathroom?</span><div class="row">${numField('pp', R.people, 'people using this bathroom', 1, 12)}<button data-do="nopeople"${R.people == null ? ' aria-pressed="true"' : ''}>Not said</button></div></div>
+    <div class="score"><div class="${n('bad') ? 'bad' : ''}"><b>${n('bad')}</b>not met</div><div class="${n('un') ? 'un' : ''}"><b>${n('un')}</b>could not check</div><div class="${n('ok') ? 'ok' : ''}"><b>${n('ok')}</b>met</div>${n('off') ? `<div><b>${n('off')}</b>switched off</div>` : ''}</div><p class="q s">This is advice. Nothing in your drawing changes unless you change it.</p>
+    <ul class="list">${order.flatMap((k) => L.filter((q) => q.v.s === k)).map(({ r, v }) => { const c = S.change[r.id], o = S.off[r.id], f = open === `c${r.id}` ? 'c' : open === `o${r.id}` ? 'o' : '';
+      return `<li class="res" data-look="${r.id}">${icon[v.s]}<div><p style="margin:0"><b>${name[v.s]}${!r.must && v.s === 'bad' ? ', nice to have' : ''}.</b> ${esc(sentence(r))}</p>${v.say ? `<p class="${v.s === 'bad' ? 'bad' : v.s === 'un' ? 'un' : 'q'} s">${esc(v.say)}${v.was != null ? ` <s>${esc(short(r.m, v.was))}</s> is the author’s number.` : ''}</p>` : ''}${o ? `<p class="s">Your reason: “${esc(o.why)}”</p>` : ''}${c ? `<p class="s">You changed it to ${esc(short(r.m, c.to))}: “${esc(c.why)}”</p>` : ''}<p class="q s">${srcSay(r)}. ${r.why ? esc(r.why) : 'No reason given.'}</p>
+      ${f ? `<div class="note">${f === 'c' ? `<div class="field"><label for="cT">What would you ask for instead?</label><input type="number" id="cT" min="0" max="999" value="${c ? c.to : v.need ?? r.is}"></div>` : ''}<div class="field"><label for="cW">Why? The author will want to know</label><input type="text" id="cW" maxlength="400" value="${esc((f === 'c' ? c?.why : o?.why) || '')}"></div><div class="row"><button class="main" data-ok="${f}${r.id}">${f === 'c' ? 'Use my number' : 'Switch it off'}</button><button data-do="close">Cancel</button></div></div>` : `<div class="row">${o ? `<button class="link s" data-undo="o${r.id}">Switch it back on</button>` : `${v.s === 'ok' || v.s === 'bad' ? `<button class="link s" data-ed="c${r.id}">Change the number</button>` : ''}${c ? `<button class="link s" data-undo="c${r.id}">Use the author’s number</button>` : ''}${v.s !== 'na' ? `<button class="link s" data-ed="o${r.id}">Switch off here</button>` : ''}`}</div>`}</div></li>`; }).join('')}</ul><button class="main" data-go="reply">Next: tell the author</button>`; },
+  reply: () => { const L = noteItems(); return `<h2>Tell the author what you changed</h2><p>Rules get better when the reasons come back. If several people switch off the same rule, its author learns that it is wrong or too broad.</p>
+    ${L.length ? `<ul class="list">${L.map((i) => { const r = S.got.rules.find((q) => q.id === i.rule); return `<li><p style="margin:0"><b>${i.t === 'off' ? 'Switched off' : i.t === 'changed' ? `Changed to ${esc(short(r.m, i.to))}` : 'Judged differently'}.</b> ${esc(sentence(r))}</p><p class="q s" style="margin:2px 0 0">${i.t === 'differ' ? `${esc(i.what)}` : `“${esc(i.why)}”`}</p></li>`; }).join('')}</ul><div class="field"><label for="me">Your name</label><input type="text" id="me" maxlength="80" value="${esc(S.me)}"></div><button class="main" data-do="send">Copy my notes</button>${noteCode ? `<div class="field" style="margin-top:14px"><label for="nO">Send this text to ${esc(S.got.author || 'the author')}. They paste it under “Share”</label><textarea id="nO" class="code" rows="4" readonly>${esc(noteCode)}</textarea></div>` : ''}` : `<p class="note">Nothing to send yet. Judge the rooms, or change or switch off a rule, and it is listed here with your reason.</p><button class="main" data-go="check">Check my bathroom</button>`}`; },
+};
+function noteItems() {
+  const L = []; for (const r of S.got.rules) { if (S.off[r.id]) L.push({ rule: r.id, t: 'off', why: S.off[r.id].why }); if (S.change[r.id]) L.push({ rule: r.id, t: 'changed', to: S.change[r.id].to, why: S.change[r.id].why }); }
+  for (const t of blindSet()) { const a = S.blind[t.key], r = S.got.rules.find((q) => q.id === t.rule); if (a && (verdict(r, testRoom(t.m, t.v, t.people)).s === 'ok') !== (a === 'yes')) L.push({ rule: r.id, t: 'differ', why: '', what: `${amount(t.m, t.v)}, ${t.people} ${t.people === 1 ? 'person' : 'people'}: said ${a}` }); } return L;
+}
+function draw() {
+  save(); document.body.dataset.step = at(); const f = document.activeElement?.id, c = f && document.activeElement.selectionStart, write = S.side === 'write', L = write ? WRITE : USE, k = at();
+  $('#sideWrite').setAttribute('aria-pressed', write); $('#sideUse').setAttribute('aria-pressed', !write);
+  $('#steps').innerHTML = L.map(([id, n]) => `<button data-go="${id}"${id === k ? ' aria-current="step" aria-pressed="true"' : ''}>${n}</button>`).join('');
+  shown = null; drawRoom(); drawTools(); $('#side').innerHTML = P[k]();
+  if (f) { const e = document.getElementById(f); if (e && e !== document.activeElement) { e.focus({ preventScroll: true }); try { if (c != null) e.setSelectionRange(c, c); } catch {} } }
+}
+
+// ---------- what each control does ----------
+const byId = (id) => rules().find((r) => r.id === id), fresh = () => { code = ''; S.pack.touched = true; };
+const setPeople = (v) => { hold(); room().people = v; draw(); };
+function setNum(id, v) {
+  if (id === 'pp') return setPeople(v == null ? null : Math.min(12, Math.max(1, Math.round(v)))); if (v == null) return draw();
+  if (id === 'rN') { hold(); room().win = Math.min(3, Math.max(0, Math.round(v))); return draw(); }
+  if (id === 'rW' || id === 'rD') { resize(id === 'rW' ? 'w' : 'd', Math.min(300, Math.max(36, Math.round(v)))); draw(); }
+}
+async function put(text) { try { await navigator.clipboard.writeText(text); say('Copied. Paste it into a message.'); } catch { const e = $('#cO') || $('#nO'); if (e) { e.focus(); e.select(); } say('Select the text and copy it.'); } }
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, R = room();
+  if (b.id === 'sideWrite' || b.id === 'sideUse') { S.side = b.id === 'sideWrite' ? 'write' : 'use'; S.sel = null; look = open = tell = null; return draw(); }
+  if (d.go) return go(d.go);
+  if (d.n) { const i = $('#' + d.n), was = i.value === '' ? null : +i.value; return setNum(d.n, was == null ? 1 : was + +d.d); }
+  if (d.add) return add(d.add);
+  if (b.id === 'tUndo') return back(undo, redo); if (b.id === 'tRedo') return back(redo, undo);
+  const it = R.items.find((i) => i.id === S.sel); if (b.id === 'tTurn' && it) { if (!turn(it, R)) say('There is no room to turn it here.'); return draw(); } if (b.id === 'tDel' && it) { hold(); R.items = R.items.filter((i) => i !== it); S.sel = null; return draw(); }
+  if (d.rule) { const g = M[d.rule].get(S.mine), v = M[d.rule].sf ? Math.round(g.v) : Math.floor(g.v + EPS), n = S.mine.people; rules().push({ id: rid(), m: d.rule, max: false, must: true, is: v, table: M[d.rule].count && n && d.rule !== 'windows' ? [[n, n, v]] : null, why: '', src: { t: 'own', name: '', url: '' }, judged: {} }); fresh(); return draw(); }
+  if (d.cut) { const [id, i] = d.cut.split(','); byId(id).table.splice(+i, 1); byId(id).judged = {}; fresh(); return draw(); }
+  if (d.more) { const r = byId(d.more), l = r.table.reduce((a, t) => (t[1] > a[1] ? t : a)); r.table.push([l[1] + 1, l[1] + 2, l[2] + (M[r.m].count ? 1 : 0)]); fresh(); return draw(); }
+  if (d.must) { const [id, v] = d.must.split(','); byId(id).must = v === '1'; fresh(); return draw(); }
+  if (d.del) { const i = rules().findIndex((r) => r.id === d.del); rules().splice(i, 1); fresh(); return draw(); }
+  if (d.ans) { const t = waiting()[0], r = byId(t.rule), rm = testRoom(t.m, t.v, t.people), v = verdict(r, rm); if ((v.s === 'ok') === (d.ans === 'yes')) { r.judged[t.key] = d.ans; fresh(); } else tell = { r, t, said: d.ans, room: rm, mark: v }; return draw(); }
+  if (d.bl) { const t = blindSet().find((q) => !S.blind[q.key]); S.blind[t.key] = d.bl; noteCode = ''; return draw(); }
+  if (d.see) { open = open === d.see ? null : d.see; return draw(); }
+  if (d.ed) { open = d.ed; look = d.ed.slice(1); draw(); ($('#cT') || $('#cW'))?.focus(); return; }
+  if (d.undo) { delete (d.undo[0] === 'o' ? S.off : S.change)[d.undo.slice(1)]; noteCode = ''; return draw(); }
+  if (d.ok) { const id = d.ok.slice(1), why = $('#cW').value.trim(); if (!why) { say('Add a reason first. It is what makes the rule better.'); return $('#cW').focus(); } if (d.ok[0] === 'o') S.off[id] = { why }; else { const r = S.got.rules.find((q) => q.id === id), to = $('#cT').value; if (to === '' || !(+to >= 0)) return say('Type a number.'); S.change[id] = { to: +to, why, band: verdict(r, S.room2).band ?? null }; } open = null; noteCode = ''; return draw(); }
+  switch (d.do) {
+    case 'nopeople': return setPeople(null);
+    case 'empty': hold(); S.mine = { w: 96, d: 84, people: S.mine.people, win: 1, door: 58, items: [] }; S.sel = null; return draw();
+    case 'fixrule': { const id = tell.r.id; tell = null; S.step = 'word'; draw(); look = id; return $(`[data-look="${id}"]`)?.scrollIntoView({ block: 'center' }); }
+    case 'fixme': tell.r.judged[tell.t.key] = tell.said === 'yes' ? 'no' : 'yes'; tell = null; fresh(); return draw();
+    case 'close': open = null; return draw();
+    case 'copy': if (S.pack.sent && S.pack.touched) S.pack.version++; S.pack.sent = true; S.pack.touched = false; code = await encode('pack', { ...S.pack, sent: undefined, touched: undefined }); draw(); return put(code);
+    case 'asnext': S.got = cleanPack(copy(S.pack)); S.blind = {}; S.off = {}; S.change = {}; S.side = 'use'; S.use = 'open'; return draw();
+    case 'sample': S.got = SAMPLE(); S.blind = {}; S.off = {}; S.change = {}; return draw();
+    case 'reblind': S.blind = {}; open = null; return draw();
+    case 'open': try { const { kind, o } = await decode($('#gI').value); if (kind === 'notes') return say('Those are notes for an author. Paste them under Write my rules, Share.'); const p = cleanPack(o); if (!p) return say('No rules could be read in that text.'); S.got = p; S.blind = {}; S.off = {}; S.change = {}; noteCode = ''; draw(); return say(`Opened ${p.name}.`); } catch { return say('That text does not hold rules. Copy all of it, from “stroom-pack” to the end.'); }
+    case 'send': S.me = $('#me').value.trim(); noteCode = await encode('notes', { id: rid(), pack: S.got.id, version: S.got.version, from: S.me || 'Someone', items: noteItems() }); draw(); return put(noteCode);
+    case 'notes': try { const { kind, o } = await decode($('#nI').value); if (kind !== 'notes') return say('That text holds rules, not notes. Paste it under Use someone’s rules.'); const n = cleanNotes(o); if (n.pack !== S.pack.id) return say('Those notes are about a different set of rules.'); if (S.notes.some((q) => q.id === n.id)) return say('You already added those notes.'); S.notes.push(n); draw(); return say(`Added notes from ${n.from}.`); } catch { return say('That text does not hold notes. Copy all of it, from “stroom-notes” to the end.'); }
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target, d = t.dataset; if (['pp', 'rW', 'rD', 'rN'].includes(t.id)) return setNum(t.id, t.value === '' ? null : +t.value);
+  if (d.t) { const [id, i, k] = d.t.split(','), r = byId(id), v = num(t.value, +k === 2 ? 0 : 1, 999); if (v != null && t.value !== '') { r.table[+i][+k] = Math.round(v); r.judged = {}; } fresh(); return draw(); }
+  if (d.is) { const r = byId(d.is), v = num(t.value, 0, 9999); if (v != null && t.value !== '') { r.is = v; r.judged = {}; } fresh(); return draw(); }
+  if (d.by) { const r = byId(d.by), n = S.mine.people || 2; if (t.checked) r.table = [[n, n, r.is]]; else { r.is = r.table[0][2]; r.table = null; } r.judged = {}; fresh(); return draw(); }
+  if (d.src) { byId(d.src).src.t = t.value; fresh(); return draw(); }
+});
+document.addEventListener('input', (e) => { const t = e.target, d = t.dataset; if (d.why) byId(d.why).why = t.value; else if (d.sn) byId(d.sn).src.name = t.value; else if (d.su) byId(d.su).src.url = t.value; else if (d.p) S.pack[d.p] = t.value; else if (t.id === 'me') S.me = t.value; else return; fresh(); save(); });
+for (const k of ['pointerover', 'focusin']) $('#side').addEventListener(k, (e) => { const l = e.target.closest('[data-look]')?.dataset.look; if (!l || l === look) return; look = l; shown = null; drawRoom(); });
+
+const ro = new ResizeObserver(() => { if (!drag && shown) { shown = null; drawRoom(); } }); ro.observe($('#room'));
+const start = (d) => { if (d?.S?.v === 1) S = { ...START(), ...d.S }; draw(); };
+try { const was = JSON.parse(localStorage.getItem(KEY)); if (was?.v === 1) S = { ...START(), ...was }; } catch {}   // read before the first draw, which saves
+if (location.hash === '#use') S.side = 'use'; if (location.hash === '#write') S.side = 'write';
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S })); draw(); if (hot?.ready) hot.ready(start); else if (hot?.data) start(hot.data);
+window.ruleMaker = { M, testRoom, trials, verdict, encode, decode, cleanPack, slide, box, get S() { return S; } };
+}
+</script>
+</body>
+</html>

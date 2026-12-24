@@ -34,3 +34,6 @@ The Studio page (`#studio`) opens `lab/tactile/tactile.js`; the Studio as it was
 - `fit.js` measures how deep a thing is in a wall, a door's way or another piece, and the shortest move that clears it (up to 2 ft). The engine's 6 in grid both flags pieces that are clear and misses some that are not.
 - `light.js`: sun, daylight and routes. The sun follows true heights: `src/analyze.js` lets a 42 in railing stop the sun like a full wall and takes floor-to-ceiling glass for a 30 to 84 in window. Shade from the floor above is not counted.
 - `tests/lab/tactile.py` checks it in light and dark. Not tried by people yet, nor in Safari or Firefox.
+
+## Rule maker (24 Dec 2026, first version, for testing with architects)
+`lab/rules/index.html`: one page that needs nothing else. One architect draws a bathroom, picks what matters, finishes the sentence and judges test rooms; another opens those rules, judges first, checks their own bathroom, and sends their reasons back. Rules travel as pasted text, so nobody needs an account. It covers one bathroom and the number of people using it, and does not use the planner's engine. Checked by `node tests/lab/rules.cjs`.

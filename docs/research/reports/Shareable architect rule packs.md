@@ -21,6 +21,9 @@ These layers are for storing knowledge, not for interviewing people. Architects 
 
 ## Finch already shares adapting plans; we found none that share the rules
 
+**Sharing a plan that adapts is not the same as sharing a system** (owner's point, 24 December 2026). A plan that adapts is one answer that stretches. Hand it on, and the next architect can reuse that answer, but not make a different one and know it is still right. A system is the reasoning that produced the answer: what must be true, how much of it, why, and who says so. It can judge a room its author never drew, and it can say where it stops applying. The test is simple: throw the original plan away. If the next architect can still design a good bathroom from what is left, a system was shared.
+
+
 | What you want | Nearest thing found | What is missing |
 |---|---|---|
 | Save a home that adapts | Finch: each wall is Stretchable, Fixed length or Extendable. This controls the wall's length, not its position ([Finch docs](https://docs.finch3d.com/docs/plan-library/manage-the-plan-library), read) | Little. Borrow the idea |
@@ -91,6 +94,10 @@ The project keeps its own copy of the version it used, so an old drawing never c
 | **Waiver** | The second architect | One rule in one room | A reason. It has its own count, never looks like a pass, and is flagged when no longer needed |
 
 All three attach to the rule's permanent name, not to its place in a list. PlanX, used by UK planning authorities, adds something worth copying: the author marks which parts others may edit and which they must fill in ([PlanX code](https://github.com/theopensystemslab/planx-new/blob/main/apps/editor.planx.uk/src/ui/editor/TemplatedNodeConfiguration.tsx), read).
+
+### Waivers go back to the author
+
+This is part of the format, not a later extra (owner's decision, 24 December 2026). When an architect switches a rule off, changes its number or judges a test room differently, Stroom keeps the reason and offers to send it to the rule's author. Nothing is sent without a tap, and the notes hold the rule, the change, the reason and a name the sender types. They hold no drawing. The author sees the reasons listed under each rule. When several people switch off the same rule, the author is told that it may be wrong or too broad, and decides whether to publish a new version.
 
 ### When two packs disagree
 
@@ -203,7 +210,7 @@ Everything in that table was read or run in the code ([code notes](../research_n
 
 | # | Try | What it proves | Size | Done when | Stop or change course if |
 |---|---|---|---|---|---|
-| 1 | **Paper swap.** 3 to 5 housing architects write bathroom rules, then use each other's | Architects can write rules and read a stranger's | No code | Most finish 4 rules in 30 minutes alone, predict 7 of 8 verdicts, and nobody reads "could not check" as a pass | They keep saying "it depends", or rewrite most of each other's rules |
+| 1 | **The swap.** 3 to 5 housing architects write bathroom rules in the rule maker (`lab/rules/index.html`), use each other's, and send their reasons back | Architects can write rules and read a stranger's, and the reasons are worth having | First version made. It is one page, separate from the planner | Most finish 4 rules in 30 minutes alone, agree with the author on 7 of 8 test rooms or can say why not, nobody reads "could not check" as a pass, and each author gets at least one reason they would act on | They keep saying "it depends", or rewrite most of each other's rules |
 | 2 | **"This bathroom is for 4 people."** Stroom's five room rules become data, and a room takes a number of people | Your example, from start to finish | Small, about 105 lines | All tests pass, a typed number beats Stroom's estimate, no number says "could not check", and old projects open unchanged | Architects decide by bedrooms, not head count. Then use bedrooms |
 | 3 | **Two rival packs.** Ohio's and New York's housing funders on one 3-bed flat | The format survives real disagreement | Small, mostly data; not estimated | Both answers show with their sources, New York's trade of bedroom area for living area can be written, and area rules say "could not check" until Stroom measures area their way | Most rules need arithmetic. Then add the library |
 | 4 | **A pack that travels.** Open, save, pin a version, change a rule | The same drawing gives the same answer later, with the author named | Medium, about 120 lines | It is stored once, undo removes it, and a tampered file is refused | People always want the newest version. Then design the offer to update |
@@ -211,7 +218,7 @@ Everything in that table was read or run in the code ([code notes](../research_n
 | 6 | **What is on each side of a wall** | Placement rules can be stated and checked | Small, about 80 lines | The tower floor shows two homes, its corners, and the riser and lift difference | Homes cannot be told apart. Then ask for a corridor tag |
 | 7 | **The tower's homes on a second building.** Needs 5 and 6 | Your big idea | Large, 300 lines or more | Data redraws today's floor, then places homes on a new outline as ghosts, and what does not fit is left empty and explained | The new floor needs hand-set positions. Then it is a drawing, not a system |
 
-**Ship number 2 first, and run number 1 alongside it.** After number 4, repeat the swap inside Stroom with two real architects. Before number 5, spend an hour stretching a plan in Finch's free edition, which appears to allow it, and look inside its public library.
+**Ship number 2 first, and run number 1 alongside it.** The swap was planned on paper. The owner asked for something the architects can use, so it now has a page of its own. After number 4, repeat the swap inside Stroom with two real architects. Before number 5, spend an hour stretching a plan in Finch's free edition, which appears to allow it, and look inside its public library.
 
 ### Faults found in Stroom that matter here
 
@@ -223,14 +230,23 @@ Smaller ones: clearances round up to 6 inches, so 21 is tested as 24 (`src/rules
 
 ## Your decisions, and what would prove this wrong
 
+**Decided by the owner on 24 December 2026:**
+
+| Decision | Answer |
+|---|---|
+| Is "people" said of a bathroom or of a home? | The bathroom first: "people using this bathroom". Homes come with number 6 |
+| Do waivers go back to the author? | Yes, as part of the format |
+| How do the architects take part? | Through an interface, not on paper. The owner can bring 3 to 5, and may ask on LinkedIn |
+| May furniture stand inside a wall? | Never. It may touch the face of the wall and go no further, unless the person deliberately makes it their own exception |
+
+**Still open:**
+
 | Decision | My suggestion |
 |---|---|
-| Where does this sit in `docs/PLAN.md`? The plan parks new ideas and takes one step at a time | Run the paper swap now. Build number 2 with step 3, "Why is this wall here?", since both show sources |
-| Is "people" said of a bathroom or of a home? | Bathroom first, labelled "people using this bathroom". Add homes with number 6 |
+| Where does this sit in `docs/PLAN.md`? The plan parks new ideas and takes one step at a time | Run the swap now. Build number 2 with step 3, "Why is this wall here?", since both show sources |
 | Which sources go in the first public pack? | The Ohio code basics and England's openly licensed rules. Use the two US funders to test the format |
 | How does sharing start? | Files, private by default, with open starter packs |
 | Who may mark a rule "verified"? | You, or a named reviewer, with a date |
-| How far may a piece overlap a wall before Stroom warns? | About a baseboard's depth |
 | Which architects join the swap? | At least two who do not use Grasshopper or Dynamo |
 
 If you agree to a format of Stroom's own, record that choice in `docs/reuse.md`, with the formats and libraries turned down here.
@@ -243,7 +259,7 @@ If you agree to a format of Stroom's own, record that choice in `docs/reuse.md`,
 
 The idea gets stronger when the pack admits what it does not know. Published standards disagree, count different things and never ask for that second basin, so a pack that pretended to hold *the* rules would be wrong on its first page. A pack that says "this is Ohio's number, this is mine, and this one I could not check" gives the second architect something to argue with. That is how a system passes between professionals, and it is Stroom's own thesis applied to rules: every rule knows why it is what it is.
 
-One improvement to plan for: send waivers back. If several architects waive the same rule and say why, its author learns that the rule is wrong or too broad, and the pack gets better with each building it meets.
+Sending waivers back is what keeps such a pack alive. If several architects waive the same rule and say why, its author learns that the rule is wrong or too broad, and the pack gets better with each building it meets.
 
 ## Appendix A: the 14 rules of the first pack
 
