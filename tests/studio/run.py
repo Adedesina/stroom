@@ -1700,6 +1700,36 @@ def _(a):
     fpage(a, 'Ends'); kn(a, 'The ground holds', '1500'); a.shot('FR21'); t1 = tells_(a, c); g = a.ev('__rg.state.site.loads'); away(a, 3); pick_beam(a, 10, 16); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; u0 = work_(a, b)['C']; fpage(a, 'Material'); word_(a, 'Gets wet'); a.shot('FR21b'); u1 = work_(a, b)['C']; wet = a.st('beams')[b]['sec'].get('wet'); word_(a, 'Kept dry'); dry = 'wet' in a.st('beams')[b]['sec']; fpage(a, 'Load'); kn(a, 'Floor weighs', '100'); a.shot('FR21c'); u2 = work_(a, b)['C']
     return any('Say what the ground holds' in x for x in t0) and any('footing has to be at least' in x for x in t1) and g.get('ground') == 1500 and wet and not dry and u1['crush'] > u0['crush'] * 1.4 and u2['bend'] > u0['bend'] * 1.5, f'{[x for x in t1 if "footing" in x]}; crushing {u0["crush"]:.2f} dry, {u1["crush"]:.2f} wet; bending {u0["bend"]:.2f}, {u2["bend"]:.2f} under a floor of 100 lb'
 
+SIM = """() => { const q = __rg.studio.api.sim, n = q.now; return n && { faults: n.R.faults.map(f => [f.level, f.kind, f.why]), end: n.plan.end, done: q.done, low: __rg.v3d.fallen() } }"""
+def sim_(a, end=True):      # what Simulate found; with end: once everything has come to rest
+    if end: a.p.wait_for_function('() => __rg.studio.api.sim.done', timeout=30000); a.w(600)
+    return a.ev(SIM)
+def walls_(a, *P): a.tool('wall') if not a.p.is_visible('.tac-wall') else None; [a.click(*p) for p in P]; away(a, 3); a.w(200)
+def house_(a, w=80, h=60): a.reset([]); a.p.click('#sNoSite') if a.p.is_visible('#sNoSite') else None; a.p.mouse.move(300, 140); [(a.p.mouse.wheel(0, 240), a.w(60)) for _ in range(14) if a.at(w, h)[1] > 560]; a.w(300); walls_(a, (0, 0), (w, 0), (w, h), (0, h), (0, 0)); a.key('0'); a.w(500)
+
+@test('FR22', 'Simulate, from a house drawn by the pointer with nothing inside: the roof falls to the floor, it says why, Escape goes back to the plan and nothing in the drawing has changed')
+def _(a):
+    house_(a); before = a.whole(); steps = a.ev('__rg.studio.api.steps[0]'); a.tool('sim'); a.w(500); t = a.p.inner_text('.tac'); r = sim_(a); a.shot('FR22'); low = r['low']['low']; again = a.ev("(document.querySelector('#simAgain').click(), __rg.studio.api.sim.done)"); away(a, 1); a.w(700)
+    o = {'said': '29 ft 8 in with nothing under it' in t and 'The roof' in t, 'one fault': len(r['faults']) == 1, 'on the floor': all(0 <= v < 14 for v in low.values()) and len(low) == 1, 'plays again': not again, 'the plan again': a.ev('!__rg.ui.in3d && !__rg.ui.sim'), 'nothing changed': a.whole() == before and a.ev('__rg.studio.api.steps[0]') == steps, 'no errors': not a.errors}; return all(o.values()), f'{o}; {low}; {t[:160]!r}'
+
+@test('FR23', 'The offer under Simulate: nothing is put there until it is tapped; then beams and columns stand under the roof, nothing falls, and one step back takes them away')
+def _(a):
+    house_(a); a.tool('sim'); a.p.wait_for_selector('#simFix'); n0 = a.n('beams'); w = a.p.inner_text('#simFix'); a.p.click('#simFix'); a.w(1500); n1, c1 = a.n('beams'), a.n('columns'); r = sim_(a); t = a.p.inner_text('.tac'); a.shot('FR23'); a.key('Control+z'); a.w(1200); n2 = a.n('beams'); back = sim_(a, False)
+    o = {'offered only': n0 == 0 and 'Put 4 beams and 3 columns' in w, 'there': (n1, c1) == (4, 3), 'nothing falls': not r['faults'] and 'Nothing fell' in t and 'an engineer decides' in t, 'never safe': 'safe' not in t.lower(), 'one step back': n2 == 0 and len(back['faults']) == 1, 'no errors': not a.errors}; return all(o.values()), f'{o}; {w!r}; {t[:200]!r}'
+
+@test('FR24', 'Two storeys: the floor over Level 1 falls and the wall upstairs goes down with it; the offer goes on Level 1; a wall drawn there instead holds it too')
+def _(a):
+    house_(a); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(900); away(a, 2); walls_(a, (0, 30), (80, 30)); a.tool('sim'); a.w(400); r = sim_(a); t = a.p.inner_text('.tac'); a.shot('FR24'); wall = a.ev('__rg.studio.api.sim.now.R.levels[1].walls.length'); low = r['low']['low']; a.p.click('[data-st=n]'); a.w(400); t2 = a.p.inner_text('.tac'); a.shot('FR24b')
+    away(a, 1); a.w(500); level_(a, 'Level 1'); walls_(a, (0, 30), (80, 30)); a.tool('sim'); a.w(600); r3 = a.ev(SIM); a.shot('FR24c')
+    o = {'both fall': [f[:2] for f in r['faults']] == [[0, 'floor'], [1, 'roof']] and 'Level 1' in t, 'the wall too': wall == 1, 'the roof lies on the fallen floor': low['1:0'] < low['0:0'] + 40, 'the second one': 'First the one below it' in t2 and 'Level 2' in t2, 'a wall holds it': not r3['faults'], 'no errors': not a.errors}; return all(o.values()), f'{o}; {r["faults"]}; {low}; {r3["faults"]}'
+
+@test('FR25', 'Simulate by its key and from Find; how far floors reach is typed; it says so on an empty drawing; the tools and the tray fit small screens; it stops when another tool is taken')
+def _(a):
+    house_(a); a.key('y'); a.w(900); k = a.ev('!!__rg.ui.sim'); kn(a, 'Floors reach', "40'"); a.w(500); r = a.ev(SIM); t = tray(a); a.tool('wall'); a.w(900); off = a.ev('!__rg.ui.sim && !__rg.ui.in3d'); away(a, 3); a.key('/'); a.p.keyboard.type('will it stand'); a.w(300); a.key('Enter'); a.w(900); f = a.ev('!!__rg.ui.sim'); fit = {}
+    for w, h in ((1100, 720), (820, 900)): a.p.set_viewport_size({'width': w, 'height': h}); a.w(600); a.shot(f'FR25-{w}'); fit[w] = a.ev("() => [...document.querySelectorAll('.dock, .tac, .tac .go, .dock .ti')].map(e => e.getBoundingClientRect()).every(q => q.left >= -1 && q.right <= innerWidth + 1) && [...document.querySelectorAll('.tac .who, .tac .kn, .tac .num')].every(e => { const q = e.getBoundingClientRect(), t = document.querySelector('.tac').getBoundingClientRect(); return q.right <= t.right + 1 && q.left >= t.left - 1 && q.bottom <= t.bottom + 1; })")
+    a.reset([]); a.p.click('#sNoSite') if a.p.is_visible('#sNoSite') else None; a.tool('sim'); a.w(700); e = a.p.inner_text('.tac')
+    o = {'key': k, 'typed': not r['faults'] and '40' in t, 'another tool': off, 'find': f, 'fits': all(fit.values()), 'empty': 'Nothing to try yet' in e, 'no errors': not a.errors}; return all(o.values()), f'{o}; {fit}; {t!r}; {a.errors}'
+
 @test('FR14', 'The place: snow, wind and earthquake are typed, not guessed. They are for the whole building; how much wall it takes against a push is said; one step back takes the last away')
 def _(a):
     a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; fpage(a, 'Load'); word_(a, 'Roof'); t0 = tells_(a, i); m0 = work_(a, i)['C']['bend']; fpage(a, 'Place'); way0 = a.p.inner_text('.fr-way'); kn(a, 'Snow on the ground', '60'); kn(a, 'Wind', '115'); word_(a, 'Built up'); kn(a, 'Earthquake', '0.5'); L = a.ev('__rg.state.site.loads'); t1 = tells_(a, i); m1 = work_(a, i)['C']['bend']; way = a.p.inner_text('.fr-way'); a.shot('FR14'); a.p.click('#sUndo'); a.w(250); L2 = a.ev('__rg.state.site.loads')

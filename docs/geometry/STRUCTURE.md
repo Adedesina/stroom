@@ -96,6 +96,15 @@ For each level and each way, Stroom counts the length of outer wall that goes fr
 ## Play
 Turn *People and furniture* up from 1. Each part shows its part of the limit, beams sag more, and the first to reach a limit of strength is named, with the load at which it does. The sag is drawn **25 times larger**, and that is said on the screen. "Reaches its limit" is not "breaks": limits hold a margin.
 
+## Simulate: what would fall
+A button for everybody, also with no beam drawn (key Y; `src/stand.js` finds it, `src/fall.js` puts it in time). It works its way up from the ground:
+- **What holds.** Walls that go from floor to top, unless they are of glass, low, or set to hold nothing. Upstairs, only those with a wall, beam or column right under them, or beside it by no more than the floor is deep, 12 in (IRC R502.4, recalled, to verify). Beams and joists that have something under both ends and are within their limits; a row of joists falls when more than half of it has no seat. Columns only through the beams on them.
+- **What a floor reaches.** Every square foot of a floor or roof is asked for the shortest clear way across it between two things that hold, along the main walls or across them. Where no joists are drawn, it is taken to be made of 2×12 fir No. 2, 16 in apart. By the sums above they reach their limit at 17 ft 6 in under a floor and 24 ft 10 in under a light roof, less with much snow. That is where they would be overloaded; a floor that feels stiff reaches less. *Floors reach* sets another length for trusses, steel or concrete. A floor may stick out half as far as it reaches.
+- **What follows.** A wall, column or piece of furniture on a floor that falls goes with it, and so does what they held. A drawn roof falls when most of the walls it rests on fall or hold nothing.
+- **What is offered.** Beams across the middle with columns no more than 12 ft apart, each the least deep size within its limits; a frame a foot inside the edges of a glass box; a larger beam in place of one that gives way, with a column under its middle if no size is enough. Only what then makes at least half of that floor hold is offered. Nothing goes in without a tap.
+- **What is drawn.** The sag is larger than it would be, the fall slower. Floors break into pieces 4 ft square. What falls comes to rest on the floor below it.
+- **Not in it**: what a falling floor does to the one it lands on, wind and earthquake (see *Held against being pushed over*), openings without a lintel (they are counted and said), whether a wall is strong enough, flat concrete slabs on columns alone, and shapes that hold something up. A drawn roof is not asked how far it reaches. So nothing falling is no proof, and it says so.
+
 ## Drawings
 - **Plan**: a column is cut and filled. Beams are above the cut: dashed on both sides. Joists: their middle lines.
 - **3D and section**: the real section, run along its length. Angles and wide flanges have square inner corners; the small rounds of rolled steel are left out, under 5 in 100 of the area.

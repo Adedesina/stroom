@@ -88,6 +88,7 @@ export const RULES = {
   sagAll:       r({ value: 240, text: 'Under all of its load a beam sags at most a 240th of its length', source: 'IBC 2021 Table 1604.3' }),
   beamHead:     r({ value: 80, text: 'At least 6 ft 8 in clear under a beam where one walks', source: 'IBC 2021 1003.3; houses IRC R305.1' }),
   lintelSeat:   r({ value: 1.5, text: 'A lintel rests at least 1½ in on the wall at each side', source: 'IRC 2021 R502.6' }),
+  wallSet:      r({ value: 12, text: 'A wall that carries may stand beside the wall or beam under it by as much as the floor is deep: 12 in', source: 'IRC R502.4: no more than the depth of the joists', status: 'recalled, to verify' }),
   wetBolt:      r({ value: 0.7, text: 'A bolt in wood that stays wet holds 0.7 of what it holds in dry wood', source: 'NDS 2018 Table 11.3.3', status: 'recalled, to verify' }),
   shakes:       r({ value: 8, text: 'A floor that shakes fewer than 8 times a second lets people feel others walk', source: 'ASCE 7-02 CB.1.3: a sag of 5 mm under its load, which is 8 times a second by its formula', status: 'verified' }),
   wallLb:       r({ value: 11, thick: 12, text: 'What a wall of wood studs weighs: 11 lb on each square foot of its face, 12 when it is thicker than 6½ in. Openings are not taken off. For brick, block and concrete see MADE in loads.js', source: 'ASCE 7-02 Table C3-1: exterior stud walls, 2×4 and 2×6', status: 'verified' }),

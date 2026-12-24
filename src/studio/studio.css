@@ -511,3 +511,5 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 
 /* what a wall is made of */ .studio .made { display: grid; gap: 4px; justify-items: center; } .studio .made[hidden] { display: none; }
 /* eight buttons go over two rows, never past the card */ .studio .ctx .acts { flex-wrap: wrap; }
+/* Simulate: what falls, why, and what could go under it */
+.studio .tac-sim { width: 730px; } .studio .tac-sim .who { width: 186px; } .studio .tac-sim .fix { gap: 7px; } .studio .tac-sim .go { height: auto; min-height: 34px; padding: 7px 14px; line-height: 1.25; text-align: center; white-space: normal; } .studio .tac-sim .tr-f { white-space: normal; height: 32px; }

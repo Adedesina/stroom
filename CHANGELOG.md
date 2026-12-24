@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · Simulate: will it stand?
+- A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
+- It says why in plain words: "It reaches 29 ft 6 in with nothing under it." Step through each thing that falls.
+- It offers what could go under it, already sized: beams with columns, a frame for a glass box, or a larger beam in place of one that gives way. It goes in when you tap it, and one step back takes it out.
+- Where you drew no joists, floors are taken as ordinary wood ones, which reach about 17 ft 6 in. For trusses, steel or concrete, set how far your floors reach.
+- When nothing falls it says so, and that this is not proof. It never says a building is safe: an engineer decides.
+
 ## Not released yet · columns and beams
 - A new tool, **Structure** (key B): columns, beams, rows of joists and lintels, each a thing of its own. Click one support and then the other for a beam. Drag across a room for joists and type how far apart. Pull an end past its support to hang it out. In 3D, pull the arrow under a beam to make it deeper.
 - A beam knows what holds each end and what rests on it. Move a column and its beams go along. Take one away and Stroom says which end has nothing under it.

@@ -43,6 +43,9 @@ import { FrameTool, lintelFor, offerLintel } from './frametool.js';
 import { sideways } from './sideways.js';
 import { memberOf, isColumn, frameOf, workOut, workAll, firstOf, placeOf, nameOf as memberName, wordFor, CHECK, pct, needLintel, hasFrame } from './structure.js';
 import { footOfMember } from './framing.js';
+import { standUp, offerFor } from './stand.js';
+import { fallPlan, parted, without } from './fall.js';
+import { FIRST, inMat } from './frametool.js';
 import { footOf, offFoot, carving, cutLevel, roomOver, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
@@ -286,6 +289,29 @@ function stack3d() {
   return { cur: stack.cur, upto: stack.cur + (elev?.floors() || 0), whole: !!ui.whole, slabs, roof: stack.roof,
     levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, st: played(i === stack.cur ? sx : levelState(l.id), i), A: i === stack.cur ? null : cutOf(l, i), stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
+// Simulate (stand.js says what nothing carries, fall.js puts it in time): the whole building with what stands and what comes down apart. A look only: nothing of it is kept, and an edit starts it again
+let simIs = null, simN = 0;
+function simNow() {
+  const L = frameLevels(), key = JSON.stringify([L, ui.sim?.reach, project.activeLevel, stack?.levels.map((l) => [l.elev, l.height, l.over])]); if (simIs?.key === key) return simIs; const list = stack.levels, n = list.length, over = list.map((_, i) => (i < n - 1 ? stack.slabs[i + 1] : stack.roof)), t0 = performance.now(), R = standUp(L, over, { rise: risesOf(), reach: ui.sim?.reach || null }), plan = fallPlan(R, list), any = R.faults.length > 0; simIs = { key, id: ++simN, R, plan, any, list, over, t0: null, offers: new Map(), ms: 0 };
+  if (any) { const halves = L.map((s, i) => parted(s, R.levels[i], frameOf(s))), solve = (s, l, i) => analyze({ ...s, clearH: l.height - l.over }, i === stack.cur ? aopts() : { lifts: l.lifts }); simIs.parts = halves.map((h, i) => { const l = list[i], r = R.levels[i], bare = !h.fall || !(Object.keys(h.fall.walls).length || Object.keys(h.fall.furn).length); return { stand: h.stand, A: h.fall ? solve(h.stand, l, i) : i === stack.cur ? A : l.A, fall: { i, elev: l.elev, height: l.height, over: l.over, clear: l.height - l.over, hang: r.hang, st: h.fall, A: bare ? null : solve(h.fall, l, i), own: (id) => (r.members.some((m) => m.id === id && !/stood on a floor that fell/.test(m.why)) ? (L[i].columns?.[id] ? 'column' : 'beam') : r.shapes.some((q) => q.id === id && q.roof) ? 'roof' : null) } }; }); }
+  simIs.ms = performance.now() - t0; return simIs;
+}
+const simTime = () => (!simIs ? 0 : ui.sim?.still != null ? ui.sim.still : ui.sim?.calm ? simIs.plan.end : simIs.t0 == null ? 0 : (performance.now() - simIs.t0) / 1000);      // it runs from the first picture on, not from the click
+function show3() {
+  if (!ui.sim || !stack?.slabs) return v3d.show(played(current().s, curLevel()), current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d());
+  const Q = simNow(), ST = stack3d(), F = { any: Q.any, plan: Q.plan, now: (only) => { if (!only && Q.t0 == null) Q.t0 = performance.now(); return simTime(); }, lit: () => ui.sim?.at ?? 0, levels: Q.parts?.map((p) => p.fall), faultOf: (i, k) => Math.max(0, Q.R.faults.findIndex((f) => f.level === i && (typeof k === 'number' ? f.n === k : f.id === k || f.by?.includes(k)))), moved: () => studio?.tray?.live?.() }; ST.whole = true; ST.fall = F;
+  if (Q.any) { ST.levels = ST.levels.map((l, i) => ({ ...l, st: Q.parts[i].stand, A: i === ST.cur ? null : Q.parts[i].A })); ST.slabs = ST.slabs.map((r, i) => (i ? without(r, Q.R.levels[i - 1].patches) : r)); ST.roof = without(ST.roof, Q.R.levels.at(-1).patches); }
+  v3d.show(Q.any ? Q.parts[ST.cur].stand : state, Q.any ? Q.parts[ST.cur].A : A, false, new Set(), ui.siteGeo, ST);
+}
+// what to put under a floor that falls, worked out when it is asked for
+function simOffer(n) { const Q = simNow(), f = Q.R.faults[n]; if (!f) return null; if (!Q.offers.has(n)) Q.offers.set(n, f.kind === 'floor' || f.kind === 'roof' ? offerFor(Q.R, f, FIRST(), { apply: (s, op) => { const c = cloneState(s); c.clearH = s.clearH; applyOp(c, stamp(op)); return c; }, id: rid, inMat }) : null); return Q.offers.get(n); }
+const simApi = {
+  get on() { return !!ui.sim; }, get now() { return ui.sim ? simNow() : null; }, time: simTime, get done() { return !!ui.sim && simTime() >= simNow().plan.end - 1e-9 && (simNow().any ? simIs.t0 != null || ui.sim.calm || ui.sim.still != null : true); }, get at() { return ui.sim?.at || 0; },
+  start(o = {}) { ui.sim = { reach: null, at: 0, still: null, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, ...o }; simIs = null; if (preview) preview = null; ui.play = null; ui.selSet.clear(); renderAll(); if (v3d && !v3d.whole()) v3d.frame(); }, stop() { if (!ui.sim) return; ui.sim = null; simIs = null; renderAll(); },
+  again() { if (!simIs) return; ui.sim.still = null; ui.sim.calm = false; simIs.t0 = null; soon(true); }, still(t) { ui.sim.still = t; soon(); }, look(n) { ui.sim.at = n; soon(true); }, reach(v) { ui.sim.reach = v; ui.sim.at = 0; soon(); }, offer: simOffer,
+  levelName: (i) => lv.levelList(project)[i]?.name || '', many: () => (stack?.levels?.length || 1) > 1,
+  take(n) { const f = simNow().R.faults[n], q = simOffer(n); if (!q) return false; const id = lv.levelList(project)[f.level].id, beams = `${q.beams} beam${q.beams > 1 ? 's' : ''}`, cols = q.columns ? ` and ${q.columns} column${q.columns > 1 ? 's' : ''}` : ''; if (id !== project.activeLevel) switchLevel(id); return commit({ t: 'batch', ops: q.ops, label: q.larger ? `Made ${beams} larger${q.columns ? `, with ${cols.slice(5)}` : ''}` : `Put ${beams}${cols} under the ${f.kind}` }); },
+};
 // What the drawings on the sheet are made from (built.js): this level, or all of them, each on its slab. Kept until something changes
 const models = new WeakMap();
 ui.model = (LA) => {
@@ -516,7 +542,7 @@ function fitSite() {
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
 }
 function current() { return preview || { s: state, A }; }
-function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); if (ui.in3d && v3d) v3d.show(played(current().s, curLevel()), current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
+function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); if (ui.in3d && v3d) show3(); }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
@@ -669,7 +695,7 @@ function showElevation(id = ui.sel) {
   if (studio && ui.in3d) toggle3D();
   const top = 70, room = innerHeight * 0.46 - top - 24, x0 = 14, x1 = innerWidth - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R')) - 28, P = centerline(w), bw = Math.max(...P.map((p) => p[0])) - Math.min(...P.map((p) => p[0])), bh = Math.max(...P.map((p) => p[1])) - Math.min(...P.map((p) => p[1]));
   if (!studio) { view.scale = Math.min(view.scale, (x1 - x0 - 330) / Math.max(bw, 1), (room - 30) / Math.max(bh, 1)); view.ox = (x0 + x1) / 2 - m[0] * view.scale; view.oy = top + room * (bh > bw ? 0.5 : 0.62) - m[1] * view.scale; v3d?.resize(); }
-  const show3d = () => { if (ui.in3d && v3d) v3d.show(played(current().s, curLevel()), current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); };
+  const show3d = () => { if (ui.in3d && v3d) show3(); };
   elev = openElevation({ studio: studio?.facade, house: (LA) => ui.model(LA), state: () => state, A: () => A, sel: () => ui.sel, toast, commit,
     // quiet: the op that makes it comes next, so nothing is redrawn yet
     select: (x, quiet) => { if (quiet) { ui.selSet.clear(); if (x) { ui.selSet.add(x); ui.sel = x; } else ui.sel = null; } else selectIds(x ? [x] : []); },
@@ -2523,7 +2549,7 @@ const turned = (ids, d) => { const r = turnOp(ids, d); return r.op || null; };
 const turnWhy = { rev: -1, id: null, by: {} };
 const pointIn = (r, x, y) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 
-let soonAt = 0, soonFlat = true; const soon = (flat = false) => { if (!flat) soonFlat = false; soonAt ||= requestAnimationFrame(() => { const only = soonFlat; soonAt = 0; soonFlat = true; if (ui.in3d) { if (!only && v3d) v3d.show(played(current().s, curLevel()), current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); } else paint(); if (!only) studio?.tray?.live?.(); }); };
+let soonAt = 0, soonFlat = true; const soon = (flat = false) => { if (!flat) soonFlat = false; soonAt ||= requestAnimationFrame(() => { const only = soonFlat; soonAt = 0; soonFlat = true; if (ui.in3d) { if (!only && v3d) show3(); } else paint(); if (!only) studio?.tray?.live?.(); }); };
 const api = {
   cv, ui, view, get A() { return A; }, get state() { return state; }, get now() { return current().s; }, get solved() { return A && current().A; }, get rev() { return ui.rev; }, get elev() { return elev; }, get v3d() { return v3d; }, get placing() { return placing; }, get chain() { return chain; }, get drawingNow() { return !!chain || drag?.mode === 'wallDraw'; }, get project() { return project; },
   get site() { return siteSt.data; }, get level() { return lv.activeLevel(project); }, get canRedo() { return L().head < hist.branch(L()).ops.length || !!hist.branch(L()).redo?.length; }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
@@ -2559,7 +2585,7 @@ const api = {
   box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   dragging: () => !!(drag && drag.moved && drag.mode !== 'pan') || !!placing || !!shapes.drag?.live,
   // for columns and beams (frametool.js)
-  get frames() { return frames; }, rid2: (k) => rid(k), playing_: (p) => { ui.play = p; soon(); }, firstOut, work: (times = 1) => workAll(frameLevels(), times, risesOf())[curLevel()], air_: () => placeOf(frameLevels(), risesOf()), pushed, place_: (set, label) => { if (project.levelOrder?.length && project.activeLevel !== lv.L1) { toast('Snow, wind and earthquake belong to the whole building: set them on Level 1'); return false; } const loads = { ...(state.site?.loads || {}), ...set }; for (const k of Object.keys(loads)) if (loads[k] == null) delete loads[k]; commit({ t: 'setSite', set: { loads }, label }); return true; }, offerLintel: (o) => offerLintel(state, o, { above: aboveWork(true), air: placeOf(frameLevels(), risesOf()) }), lintelFor: (o) => lintelFor(state, o), needs: (o) => (o ? needLintel(state).find((n) => n.o === o) || null : needLintel(state)), above_: () => aboveWork(true),
+  sim: simApi, get frames() { return frames; }, rid2: (k) => rid(k), playing_: (p) => { ui.play = p; soon(); }, firstOut, work: (times = 1) => workAll(frameLevels(), times, risesOf())[curLevel()], air_: () => placeOf(frameLevels(), risesOf()), pushed, place_: (set, label) => { if (project.levelOrder?.length && project.activeLevel !== lv.L1) { toast('Snow, wind and earthquake belong to the whole building: set them on Level 1'); return false; } const loads = { ...(state.site?.loads || {}), ...set }; for (const k of Object.keys(loads)) if (loads[k] == null) delete loads[k]; commit({ t: 'setSite', set: { loads }, label }); return true; }, offerLintel: (o) => offerLintel(state, o, { above: aboveWork(true), air: placeOf(frameLevels(), risesOf()) }), lintelFor: (o) => lintelFor(state, o), needs: (o) => (o ? needLintel(state).find((n) => n.o === o) || null : needLintel(state)), above_: () => aboveWork(true),
   playSays: () => { const f = firstOut(), t = ui.play.times, L = frameLevels(), lvl = f && stack?.levels?.length > 1 && f.level !== curLevel() ? ` (${lv.levelList(project)[f.level]?.name})` : ''; if (!L.some(hasFrame)) return ['Nothing to load yet: draw a beam']; if (!f) return [`No part reaches its limit at up to 40 times the load Stroom counts. Sag is drawn ${SAG} times larger`]; const n = memberName(L[f.level], f.id) + lvl, how = CHECK[f.k].toLowerCase(), at = f.times === 0 ? 'under its own weight and the floor alone' : `at ${f.times.toFixed(2)} times the load of people and furniture`; return t >= f.times - 1e-9 ? [`${n} reaches its limit first: ${how}, ${at}. Sag is drawn ${SAG} times larger`, true] : [`${n} would be the first to reach its limit, ${at}. Sag is drawn ${SAG} times larger`]; },
   // for the shape tool (shapetool.js)
   get shapes() { return shapes; }, get space() { return spaceDown; }, rid: () => rid('sh'), moving: () => !!(drag && drag.moved && drag.mode !== 'shape'), snap: (p, from, scale) => snapPoint(p, from, { scale }), why: (op) => shapeTrouble(state, op, solidFor), under: (e) => pickAll(toCell(e)), wallPath: (id) => centerline(state.walls[id]),

@@ -20,7 +20,7 @@ import { riseOf } from '../profile.js';
 import { RULES } from '../rules.js';
 import { STYLES, STYLE_ORDER } from '../style.js';
 import * as ax from '../axes.js';
-const inches = (t) => (/^\s*\d+(\.\d+)?\s*$/.test(t) ? parseFloat(t) : parseLength(t)?.inches ?? NaN), RED = (d) => (d ? '#ff7a66' : '#c2301d'), FONT = (n, w = 500) => `${w} ${n}px "Helvetica Neue", Helvetica, Arial, sans-serif`, sf = (n) => Math.round(n).toLocaleString('en-US');
+export const inches = (t) => (/^\s*\d+(\.\d+)?\s*$/.test(t) ? parseFloat(t) : parseLength(t)?.inches ?? NaN), RED = (d) => (d ? '#ff7a66' : '#c2301d'), FONT = (n, w = 500) => `${w} ${n}px "Helvetica Neue", Helvetica, Arial, sans-serif`, sf = (n) => Math.round(n).toLocaleString('en-US');
 export const svg = (body, w = 44, hh = 30) => `<svg viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
 export class Tray {
   constructor(s, name) { this.s = s; this.S = s.api; this.name = name; this.foot = h('p', { class: 'tr-f', role: 'status' }); this.row = h('div', { class: 'tray-r' }); this.el = h('div', { class: 'tr-in' }, this.row, this.foot); this.dark = () => this.s.white; this.knobs = []; }
