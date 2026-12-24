@@ -7,6 +7,7 @@
 // Walls go out as extruded outlines with an axis, true arcs as arcs, openings as voids in their host with the door or window in them,
 // glass walls as an assembly of panes and members. Stroom measures in 6 in cells with y down the page; IFC here is in millimetres
 // with y up, so y changes sign (a flip of the page, not a mirror of the building). Checked by tests/ifc/verify.py with another library.
+import { isGrown, treeOf, treeSolids } from './trees.js';
 import { wallT, wallHs, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
 import { frame, subPath } from './openings.js';
 import { DOOR_H, shapedCut, wallPrisms, shapesOf } from './prisms.js';
@@ -108,7 +109,9 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
     const other = all.length - want.length; say(plan.out, other, 'other wall on this level', 'not selected'); say(plan.out, [...doorsAll, ...winsAll].filter((g) => !sel.has(g.id) && !sel.has(g.wall)).length, 'door or window', 'in walls that are not selected'); if (slabRings.length) say(plan.out, 1, 'floor slab', 'goes with a whole level only');
     if (plan.walls.length && other) plan.simpler.push({ n: 0, what: 'Corners', why: 'ends stay cut to fit the neighbours that are not in the file', ids: [] });
   }
-  const furn = Object.keys(state.furn); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
+  // grown trees (trees.js): the limbs and one soft body for the leaves
+  plan.trees = A.furn.filter((p) => isGrown(p.f) && !p.f.hide && (!sel || sel.has(p.f.id))); say(plan.inFile, plan.trees.length, 'tree', 'its stems and limbs, and its crown as one soft body: single leaves are not written', plan.trees.map((p) => p.f.id));
+  const furn = Object.keys(state.furn).filter((i) => !isGrown(state.furn[i])); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
   // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb
   // through is in the slab of the level above, and so in that level's file)
   plan.stairs = (A.stairs || []).filter((p) => !p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
@@ -140,7 +143,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const api = new W.IfcAPI(); api.SetWasmPath(new URL('../vendor/web-ifc/', import.meta.url).pathname, true); await api.Init(undefined, true);
   const m = api.CreateModel({ schema: W.Schemas.IFC4, name: `${name}.ifc`, description: ['ViewDefinition [notYetAssigned]'], authors: [''], organizations: [''], authorization: '' });
   try {
-  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.shapes || []).length + 1; let done = 0;
+  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.shapes || []).length + (plan.trees || []).length + 1; let done = 0;
   const step = async () => { done++; if (onStep) await onStep(done, total); if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
   const E = (cls, ...a) => { const o = new I[cls](...a); try { api.WriteLine(m, o); } catch (e) { throw new Error(`Could not write ${cls}: ${e.message}`); } return new W.Handle(o.expressID); };
   const L = (v) => new I.IfcLabel(v), T = (v) => (v ? new I.IfcText(v) : null), N = (v) => new I.IfcLengthMeasure(v), P = (v) => new I.IfcPositiveLengthMeasure(v), R = (v) => new I.IfcReal(v);
@@ -375,6 +378,12 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const vol = q.volume * IN ** 3, area = q.footprint * IN * IN, up = q.height * IN; await facts(key, h, b.id, qto, qto === 'Qto_SlabBaseQuantities' ? { NetArea: area, NetVolume: vol } : { ...(cls === 'IfcWall' ? { Height: up } : {}), NetVolume: vol }, { Made: sh.make, Kind: b.as || 'mass', Height: up, FootprintArea: area / 1e6, ...(b.ids.length > 1 ? { JoinedFrom: b.ids.join(' ') } : {}) });
     if (b.mat) E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, [h], matOf(b.mat)); await step();
   }
+  // ---- grown trees: IFC4 has no kind for a plant, so each is a geographic element that says VEGETATION, as IFC4.3 calls it ----
+  for (const p of plan.trees || []) {
+    const { at, stand, h: tall, T } = treeOf(p, state), key = `${lv}/tree/${p.f.id}`, f = place(st, w([at[0] * 12 / CELL_IN, at[1] * 12 / CELL_IN]), [1, 0], elev), S = treeSolids(p, state), of = (k) => S.filter((q) => q.what === k).map((q) => q.mesh);
+    const h = E('IfcGeographicElement', await G(key), null, L(p.def.name), null, L('VEGETATION'), f.h, faceted([...mesh(of('wood'), inchTo, f, 0), ...mesh(of('leaves'), inchTo, f, 0)]), new I.IfcIdentifier(p.f.id), I.IfcGeographicElementTypeEnum.USERDEFINED); made.push({ cls: 'IfcGeographicElement', id: p.f.id }); inStorey.push(h);
+    await facts(key, h, p.f.id, null, null, { Kind: 'tree', Height: tall * 12 * IN, Crown: Math.min(p.win, p.din) * IN, StandsAbove: stand * IN, Leaves: T.leaves.length, Placeholder: 'Typical size and habit of its kind: not a surveyed tree' }); await step();
+  }
   // the part of a cut that is near what it cuts, so that an opening does not reach across the building
   const nearTo = (m, rings, z0, z1) => { const B = raised(rings, z0, z1).filter((q) => !q.say); if (B.length !== 1) return m; const r = common(m, B[0]); return r.say || !r.t.length ? m : r; };
   const voidOf = async (q, host, m, f) => { const k = `${lv}/cut/${q.id}/${q.wall}`, id = `${q.id}:cut:${q.wall}`, o = await std('IfcOpeningElement', k, id, `Cut ${q.id}`, f, m && faceted(mesh([m], inchTo, f, 0)), I.IfcOpeningElementTypeEnum.OPENING); E('IfcRelVoidsElement', await G(`${k}/voids`), null, null, null, host, o); };
@@ -444,7 +453,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(t), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
-  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id)].filter((id) => !there.has(id));
+  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id), ...(plan.trees || []).map((p) => p.f.id)].filter((id) => !there.has(id));
   if (lost.length) throw new Error(`${lost.length} of the promised elements did not get written (${lost.slice(0, 3).join(', ')})`);
   await step();
   // web-ifc 0.0.81 leaves the header's last field empty ($) where the standard wants text

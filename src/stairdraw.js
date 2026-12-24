@@ -14,19 +14,26 @@ import { project } from './built.js';
 import { frame } from './openings.js';
 import { wallHs, union } from './walls.js';
 import { PLAN_CUT } from './carve.js';
+import { READY, trimmed, shadow } from './csg.js';
 
 const CELL = 6, HARD = Math.cos(32 * Math.PI / 180);
 // what each material is in a drawing. cut: how its cut face is filled ('ink', 'hatch' or 'paper'); the colours and finish are those of 3D
 export const LOOKS = {
   plaster: { cut: 'ink', color: 0xdddcd9, rough: 0.92 }, concrete: { cut: 'hatch', color: 0xc3bfb6, rough: 0.9 }, marble: { cut: 'paper', color: 0xe6e4e1, rough: 0.34, vein: 0.5 }, stone: { cut: 'paper', color: 0x4d4b49, rough: 0.55, vein: 0.16 },
   wood: { cut: 'paper', color: 0xb09372, rough: 0.6, grain: 0.5 }, paint: { cut: 'paper', color: 0xefede8, rough: 0.55 }, steel: { cut: 'ink', color: 0xc6cacc, rough: 0.36, metal: 0.55 }, brass: { cut: 'ink', color: 0xb9985a, rough: 0.34, metal: 0.55 }, black: { cut: 'ink', color: 0x2a2b2c, rough: 0.5 }, glass: { cut: 'paper', color: 0xcfe3e6, rough: 0.1 }, joint: { cut: 'ink', color: 0x3a3835, rough: 1 }, light: { cut: 'paper', color: 0xffe2b8, glow: true },
+  // what a hollow can be filled with
+  soil: { cut: 'hatch', color: 0x4a4038, rough: 1, grit: 0.75, fine: 5 }, gravel: { cut: 'hatch', color: 0xa39d92, rough: 1, grit: 0.6, fine: 9 }, water: { cut: 'paper', color: 0x7f9aa0, rough: 0.12 },
 };
 const ALIAS = { oak: 'wood', walnut: 'wood', metal: 'steel', satin: 'steel', darkstone: 'stone', white: 'plaster', bronze: 'brass' };
 export const lookOf = (mat) => LOOKS[mat] || LOOKS[ALIAS[mat]] || LOOKS.concrete;
 
 // ---------- its plan, kept ----------
 const plans = new Map(), keep = (map, k, make, most) => { if (map.has(k)) { const v = map.get(k); map.delete(k); map.set(k, v); return v; } const v = make(); map.set(k, v); if (map.size > most) map.delete(map.keys().next().value); return v; };
-export function planned(st, rise, slab, up = null) {
+// the plan of a stair for whoever does not know its level (fitted.js): the last one made of it, if it is still that stair
+const latest = new Map(), lookNow = ({ id, lock, hide, ...st }) => JSON.stringify(st);
+export function planOn(st) { const L = latest.get(st.id); return L && L.look === lookNow(st) ? L.pl : planned(st, L?.rise ?? 120, L?.slab ?? 12); }
+export function planned(st, rise, slab, up = null) { const pl = plannedNow(st, rise, slab, up); latest.set(st.id, { look: lookNow(st), rise, slab, pl }); if (latest.size > 300) latest.delete(latest.keys().next().value); return pl; }
+function plannedNow(st, rise, slab, up) {
   if (st.shape !== 'runs' || !made(st)) return stairPlan(st, rise, slab); const { x, y, a, id, lock, hide, ...rest } = st, guards = st.build ? guardsOf(up, rise) : [], own = JSON.stringify([rest, rise, slab]), at = JSON.stringify([x, y, a, guards]);
   return keep(plans, `${id}|${own}|${at}`, () => { const pl = stairPlan(st, rise, slab); if (st.build) { pl.same = guards.length ? `${own}|${at}` : own; pl.guards = guards; } return pl; }, 80);
 }
@@ -118,6 +125,12 @@ const cutOf = (pl) => worked(pl, 'cut', (p) => {
 const seen = new Map(); let timer = 0, tell = null; export const whenReady = (f) => { tell = f; };
 function soonOf(pl, k) { if (has(pl, k)) return true; const t = performance.now(), was = seen.get(pl.id); seen.set(pl.id, t); if (seen.size > 200) seen.clear(); if (was === undefined || t - was > 450) return true; clearTimeout(timer); timer = setTimeout(() => { seen.clear(); tell?.(); }, 180); return false; }
 const stand = (pl) => { const F = quick(pl), E = (R) => R.flatMap((s) => { const P = s.poly, m = P.length; return P.map((a, i) => ({ a, b: P[(i + 1) % m], heavy: false, z: 0 })); }), G = F.ground.flatMap((r) => r.map((a, i) => ({ a, b: r[(i + 1) % r.length], heavy: true, z: 0 }))); return { cut: [], low: [...E(F.S.filter((s) => s.top <= PLAN_CUT)), ...G], over: F.up.map((s) => [...s.poly, s.poly[0]]) }; };
+// what of it stands on the floor, up to z inches: { rings, exact }, in inches where it stands now. While it is being pulled its walls and its first step stand in
+export function footAt(pl, z) {
+  if (!pl.build || !READY) return { rings: [(pl.body === 'blocks' || !pl.steps?.length) && pl.outline ? pl.outline : pl.steps[0].ring || pl.steps[0].poly].map((r) => r.map(([x, y]) => [x * CELL, y * CELL])), exact: true };
+  const k = `foot${z}`, ok = has(pl, k) || soonOf(pl, 'solids'), f = mover(pl), L = ok ? worked(pl, k, (p) => { const R = solidsFor(p).flatMap((q) => { if (!q.mesh.v.some((v) => v[2] < z - 1e-3)) return []; const m = trimmed(q.mesh, [0, 0, -1], -z); return m.say || !m.t.length ? [] : shadow(m); }); return union(R.map((r) => r.map(([x, y]) => [x / CELL, y / CELL]))); }) : [...wallsOf(home(pl).pl).map(ccw), ccw(home(pl).pl.steps[0].poly)];
+  return { rings: L.map((r) => (f ? r.map(f) : r).map(([x, y]) => [x * CELL, y * CELL])), exact: ok };
+}
 // { cut, low, over, top, ... } where it stands now. up: seen from its own level; else from the one above. exact: never the quick one
 export function planOf(pl, { up = true, exact = true } = {}) {
   const ok = exact || soonOf(pl, up ? 'cut' : 'top'), F = quick(pl), q = ok ? (up ? cutOf(pl) : { cut: [], low: topOf(pl), over: [] }) : stand(home(pl).pl), f = mover(pl), k = `at${up}${ok}`, by = placedPlan.get(pl) || placedPlan.set(pl, new Map()).get(pl); if (by.has(k)) return by.get(k);

@@ -408,6 +408,9 @@ function simple(r) { const n = r.length, B = r.map((p, i) => { const q = r[(i + 
 // how far a lining stands out sideways where a rounded end has left the share h of the wall: as thick, square to the round face, as everywhere
 export const around = (w, th, h) => (h >= 1 ? w.back : Math.sqrt((th / 2 + w.back) ** 2 - (th / 2) ** 2 * (1 - h * h)) - th / 2 * h);
 export function plan(w) { if (w.plan) return w.plan; const N = w.N.map((q) => ({ ...q, x0: 0 })), out = ends(w, N); return (w.plan = out.map((q) => { const v = sub(q.o, q.i), h = q.h ?? 1; return { ...q, a: add(q.i, v, (1 - h) / 2), b: add(q.i, v, (1 + h) / 2 + (w.back && h > WRAP ? around(w, q.th * CELL, h) / CELL / q.th : 0)) }; })); }
+// the same at a place along the wall: towards a soft end the top rolls over more and more, until it goes round the end in one soft shoulder. s: along the stair, cells
+const ROLL = 0.94, OVER = 34;
+export const capAt = (w, th, s) => { const r = capRound(w, th); if (w.spec.end !== 'soft' || s == null) return r; const u = clamp(1 - ((s - w.s0) * CELL) / OVER, 0, 1), k = u * u * (3 - 2 * u); return r + Math.max(0, (th / 2) * ROLL - r) * k; };
 // the ends of a wall: 'round' is half a circle in plan. Nodes are added so that it turns by no more than 15 degrees at a time. h: how much of the thickness is left there; d: how far from the end (cells)
 export function ends(w, N) {
   if (!w.spec) return N; let out = N; const round = w.round; for (const z of [0, 1]) {

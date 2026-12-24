@@ -47,6 +47,7 @@ X0, X1, Y0, Y1 = -18, 21, -21, 18      # the room, feet, to the middle of its wa
 GUARD = [(-7, -6), (-7, -10.5), (-7, -15), (-3.5, -18), (4, -19), (12, -16.5), (17, -10.5), (18.5, -3), (18.5, 5), (15.5, 11.5), (9, 13.5), (1.5, 13), (-5, 10), (-8.5, 4.5), (-8.5, -1.5)]      # the opening holds the whole stair, its foot too: the app opens the floor over all of a stair
 WAY = [(9.5, 4.5), (9.5, -1.5), (6.5, -7.5), (1.5, -10.5), (-2.5, -11), (-6, -11)]
 BARS = [('l', 0, 82.5), ('l', 1, 71.75), ('l', 2, 63.875), ('r', 0, 100), ('r', 1, 85), ('r', 2, 72)]      # how wide it is there, left and right together, inches
+TRUNK = (0.25, 2.5)      # where the tree stands, about the middle of the bed
 LOW = [(3, 9), (-2, 9), (-6, 5.5), (-6.5, 0.5), (-4.5, -4.5)]      # the inner wall runs on over the floor, round the bed
 
 
@@ -55,7 +56,7 @@ def room(h):
     h.press('#sLevel'); h.press('#mThisLevel'); h.field(h.p.locator('#lvH'), "16'"); h.hit('Escape'); h.press('#sLevel'); h.press('#mAddLevel'); h.hit('Escape')
 def gallery(h):
     h.work('room'); h.tool('wall'); h.pick('guard'); h.num('Thickness', '6'); h.pick('curve'); h.tap(*GUARD, GUARD[0]); h.hit('Escape'); h.hit('Escape')
-    h.tap((3, 0)); h.press('.ctx #rmO'); h.hit('Escape')
+    h.tap((3, 0)); h.press('.ctx #rmO'); h.field(h.p.locator('.ctx #rmE'), '5in'); h.hit('Escape')
 def front(h):      # the side one looks in from: a real opening in the wall below, a real low wall above
     h.work('room'); h.tap((0, Y1)); h.p.is_visible('.tac-wall') or h.tool('wall'); h.pick('guard'); h.hit('Escape'); h.hit('Escape'); h.level(1)
     h.tap((0, Y1)); h.press('#sElev'); h.w(900); L = (X1 - X0) * 12; A, B = h.on(12, 2), h.on(L - 12, 150); h.p.mouse.move(*A); h.p.mouse.down(); h.p.mouse.move(*B, steps=8); h.p.mouse.up(); h.w(500)
@@ -77,7 +78,7 @@ def on_wall(h, k):      # a place on the low wall, half way between its dot k an
 def make(h):      # the values of the make, typed on the stair's card
     h.work('stair'); h.press('#sMoreSet'); h.w(300)
     h.group('Left side'); [h.size(*q) for q in (('Thickness', 9), ('Height', 36), ('Height at the foot', 26), ('Groove', 0.75))]; h.choose('Lining', 'Steel')
-    h.group('Right side'); [h.size(*q) for q in (('Thickness', 9), ('Height', 36), ('Height at the foot', 30), ('Thickness at the foot', 17), ('Runs past the foot', 30))]
+    h.group('Right side'); [h.size(*q) for q in (('Thickness', 9), ('Height', 36), ('Height at the foot', 30), ('Thickness at the foot', 17), ('Runs past the foot', 30))]; h.choose('End', 'Soft')
     h.group('Light'); h.choose('Hidden strip', 'Both sides'); h.hit('Escape')
 # the floor and the bed, with the Shape tool. What they stand against is read from the drawing, and the pointer follows it with Alt held (the app's own "Snapping off")
 def faces(h, x):      # both faces of a side wall from its far end up the stair: how far along, and the two places in feet
@@ -99,18 +100,15 @@ def near(h, c, px=36):      # the wheel, until a foot is so many pixels; then tw
     h.w(300); h.slide(h.at(c[0] * 2, c[1] * 2)[1] - 385); h.still()
 def trace(h, *P):
     h.p.keyboard.down('Alt'); h.tap(*P); h.p.keyboard.up('Alt')
-def arcs(h, P): [trace(h, P[i + 2], P[i + 1]) for i in range(0, len(P) - 2, 2)]      # an arc: where it ends, then a place on it
-def floor(h):      # the flat stone in front: its inner edge follows the low wall, the first riser and the outer wall half an inch away, its outer edge is one long sweep
-    h.work('room'); g, J = 0.5 / 12, 1.25; L, Q = faces(h, 'l'), faces(h, 'r'); wall = [q[1] for q in L if q[0] <= -J and q[1][1] > 0.5]; wall = off(wall, g if off(wall, g)[len(wall) // 2][1] > wall[len(wall) // 2][1] else -g)
-    far = [(Q[0][1][k] + Q[0][2][k]) / 2 for k in (0, 1)]; r = math.dist(Q[0][1], Q[0][2]) / 2; Q = [q for q in Q if math.dist(far, [(q[1][k] + q[2][k]) / 2 for k in (0, 1)]) > r]; back = [(Q[0][1][k] + Q[0][2][k]) / 2 for k in (0, 1)]; tip = [far[k] + (far[k] - back[k]) / math.dist(far, back) * g for k in (0, 1)]      # the round end of the outer wall
-    inn = [q[1] for q in Q if q[0] <= -J][::-1]; out = [q[2] for q in Q if q[0] <= 30]; side = lambda P, k: off(P, g) if (off(P, g)[len(P) // 2][0] - P[len(P) // 2][0]) * k > 0 else off(P, -g); inn, out = side(inn, -1), side(out, 1)
-    pw = lambda v: math.copysign(abs(v) ** (2 / 2.4), v); E = [(4.2 + 15.4 * pw(math.cos(t)), 1.5 + 12.1 * pw(math.sin(t))) for t in [math.radians(-4 + 188 * i / 12) for i in range(13)]]
-    h.tool('shape'); h.pick('poly'); h.pick('line'); near(h, (3, 7)); W = along(wall, 8); trace(h, W[0]); h.pick('arc'); arcs(h, W); h.pick('line'); trace(h, inn[0]); h.pick('arc'); arcs(h, along(inn, 2)); trace(h, out[0], tip); arcs(h, along(out, 2)); h.pick('line'); trace(h, E[0]); h.pick('arc'); arcs(h, E); h.pick('line'); h.tap(W[0])
-    h.say('0.5in'); h.pick('is'); h.pick('floor'); h.let_go()
-def bed(h):      # the planter, three inches inside the low wall and the stair, and its hollow for the soil: that outline again, further in
+def floor(h):      # the flat stone in front: one long sweep, drawn right over the foot of the stair and the low wall. It is laid up to them by itself
+    h.work('room'); pw = lambda v: math.copysign(abs(v) ** (2 / 2.4), v); E = [(4.2 + 15.4 * pw(math.cos(t)), 1.5 + 12.1 * pw(math.sin(t))) for t in [2 * math.pi * i / 12 for i in range(12)]]
+    h.tool('shape'); h.pick('curve'); near(h, (4, 1.5), 24); trace(h, *E); h.tap(E[0]); h.say('0.5in'); h.pick('is'); h.pick('floor'); h.pick('marble'); h.let_go()
+def bed(h):      # the planter, three inches inside the low wall and the stair, its hollow (that outline again, further in) and the soil in it
     h.work('room'); L = faces(h, 'l'); P = [q[2] for q in L]; n = next(i for i, q in enumerate(L) if q[0] > 0 and q[2][0] < 1.5); near(h, (1.5, 2)); P = P[6:n]; k = 1 if math.dist(off(P, .25)[len(P) // 2], (0, 0)) < math.dist(P[len(P) // 2], (0, 0)) else -1
     C = along(off(P, k * 3 / 12), 14); h.pick('curve'); trace(h, *C); h.tap(C[0]); h.say('14in'); h.pick('is'); h.pick('planter')
-    h.hit('o'); h.say('4in'); h.say('3in'); h.let_go()      # Offset: the same outline 4 in further in, pushed 3 in down
+    h.hit('o'); h.say('4in'); h.say('11in'); h.pick('is'); h.pick('soil'); h.num('Below the rim', '1.5'); h.let_go()      # Offset: the same outline 4 in further in, pushed 11 in down
+def tree(h):      # a Japanese maple from the shelf, in the middle of the bed
+    h.work('room'); h.tool('furniture'); h.over(h.p.locator('.shelf input').first); h.p.locator('.shelf input').first.click(); h.write('japanese maple'); h.w(400); h.press('.shelf .pc'); h.tap(TRUNK); h.hit('Escape'); h.hit('Escape'); h.tap(TRUNK); h.card('Height', "22'-6\""); h.hit('Escape')
 def gap(h):      # where one steps off the stair the low wall of the gallery is open: as wide as the stair with its walls, and an inch at either side
     h.work('room'); g = [q for q in ([f[1], f[2]] for f in faces(h, 'l'))], [q for q in ([f[1], f[2]] for f in faces(h, 'r'))]; h.level(0); w = next(k for k, q in h.st('walls').items() if q.get('via'))
     s = h.ev('async ([id, A, B]) => { const { splineFrame } = await import("/src/curve.js"), F = splineFrame(__rg.state.walls[id]), near = (P) => { let m = 1e9, at = 0; for (let s = 0; s < 40; s += 0.01) { const p = F.at(s).p; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], l = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, u = l ? Math.max(0, Math.min(1, ((p[0] / 2 - a[0]) * (b[0] - a[0]) + (p[1] / 2 - a[1]) * (b[1] - a[1])) / l)) : 0, d = Math.hypot(a[0] + (b[0] - a[0]) * u - p[0] / 2, a[1] + (b[1] - a[1]) * u - p[1] / 2); if (d < m) { m = d; at = s; } } } return at * 6; }; return [near(A), near(B)]; }', [w, [q[1] for q in g[0]], [q[1] for q in g[1]]])
@@ -160,7 +158,7 @@ def look(h, path, whole, turn, tilt, p, q, size=(1500, 1500), day=None):
     h.p.set_viewport_size({'width': size[0], 'height': size[1]}); in3(h, whole); shadows(h, False); e = turned(h, turn, tilt); k = frame(h, p, q); shadows(h, True); day and sun(h, *day); W, H = size; a = spots(h, p, q); box = [max(0, min(a[0], a[2]) / W), max(0, min(a[1], a[3]) / H), min(1, max(a[0], a[2]) / W), min(.94, max(a[1], a[3]) / H)]
     if not day: h.hit('\\'); h.w(900); h.hit('\\'); h.w(1500)      # the bar of the 3D view put away: the light is then the soft one of the drawing, not the sun of an hour
     r = T.saved(h, lambda: h.press('#sShot') if day else h.more('#mShot'), path, lambda im: im.crop([round(v * (im.width if i % 2 == 0 else im.height)) for i, v in enumerate(box)])); return [e, k, r]
-PARTS = ('room', 'gallery', 'front', 'door', 'climb', 'bend', 'make', 'gap', 'floor', 'bed')
+PARTS = ('room', 'gallery', 'front', 'door', 'climb', 'bend', 'make', 'gap', 'floor', 'bed', 'tree')
 VIEWS = [('3d', 0, 9, (-14, 18, -1.3), (20.9, 18, 17.6)), ('3d-below', -6, -8, (-17, 18, -1), (21, 18, 19)), ('3d-above', 12, 50, (-21, 18, 14), (23, -21, 24))]      # which way one looks, how far down, and the two corners of the picture
 def draw(h):
     for f in PARTS:

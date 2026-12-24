@@ -1,6 +1,7 @@
 // One-tap 2.5D cutaway (1 unit = 1 ft). Walls are not boxes: each wall is its solved plan outline
 // (walls.js, the same polygons the plan draws) extruded to its own height. Joined walls touch face to face and
 // never overlap, so the 3D is a set of separate, clean solids that agree with the plan exactly.
+import { resting } from './rest.js';
 import * as THREE from '../vendor/three.module.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { ringArea, closest } from './walls.js';
@@ -9,6 +10,8 @@ import { buildLook, loadStyle, saveStyle, hexStr, LINE_PX, labMix } from './styl
 const FT = 0.5;                    // cell -> ft
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 import { furnArt } from './render.js';
+import { isGrown, treeOf } from './trees.js';
+import { treeMeshes } from './treelook.js';
 import { liftPiece } from './lift3d.js';
 import { builtSoon, edgesOf, fillOf } from './built.js';
 import { shapesOf as solidsOf, cutLevel, piecesOf, slabParts, slabMesh, solidOf, boxOf, seams } from './carve.js';
@@ -16,8 +19,8 @@ import { faceOf } from './solids.js';
 import { hitMesh } from './ray.js';
 import { clipMesh, normals } from './loft.js';
 import { railMesh, stairMesh } from './stairs.js';
-import { isMade } from './stairdraw.js';
-import { stairMeshes } from './stairlook.js';
+import { isMade, LOOKS } from './stairdraw.js';
+import { stairMeshes, finishOf } from './stairlook.js';
 import { createInside } from './inside.js';
 export { shapesOf, wallPrisms };
 
@@ -322,8 +325,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       }
       if (one) { for (const pr of prisms) if (pr.part === 'mull' && pr.edges && !open?.has(pr.id)) for (const [a, b] of pr.edges) wallCls.opening.push(a[0] * FT, a[2] + y, a[1] * FT, b[0] * FT, b[2] + y, b[1] * FT); }
       else for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
+      const trees = LA.furn.filter((p) => isGrown(p.f)).length;
       for (const p of LA.furn) {
         if (p.f.hide) continue;
+        if (isGrown(p.f)) { const q = treeOf(p, st), M = treeMeshes(q, y, { many: trees, tint: active && isSel(p.f.id) ? L.accent : null }); gFurn.add(...M); topFt = Math.max(topFt, y + q.stand / 12 + q.h); continue; }
         const art = furnArt(p); if (art) { const o = keepMade(p, `lift${y}`, () => { const q = liftPiece(p, art, y, liftM, FT); return { segs: q.segs, parts: q.meshes.map((m) => ({ g: m.geometry, mat: Object.keys(liftM).find((n) => liftM[n] === m.material), cast: m.castShadow, takes: m.receiveShadow, order: m.renderOrder })) }; });
           for (const q of o.parts) { const m = new THREE.Mesh(q.g, liftM[q.mat]); m.castShadow = q.cast; m.receiveShadow = q.takes; m.renderOrder = q.order; gFurn.add(m); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); continue; }
         const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = Math.max(0.04, p.def.h / 12);
@@ -335,7 +340,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // shapes (solids.js): each body with its joins and cuts made, as it is in plan and section. A cut is seen as what it takes away; picked, it is shown itself, see-through
     const addShapes = (st, y, active, cutHere, lvl) => {
       const Q = solidsOf(st); for (const b of Q.drawn) {
-        const { m, caps } = cutHere ? at4(b.mesh) : { m: b.mesh, caps: [] }, on = active && b.ids.some(isSel), all = on && b.ids.every(isSel), mat = b.look === 'glass' ? glassM : ['concrete', 'wood', 'steel', 'stone'].includes(b.mat) ? stairM(b.mat) : b.look === 'slab' ? floorM : b.look === 'furn' ? furnM : wallM, B = boxOf(b.mesh);
+        const { m, caps } = cutHere ? at4(b.mesh) : { m: b.mesh, caps: [] }, on = active && b.ids.some(isSel), all = on && b.ids.every(isSel), mat = b.look === 'glass' ? glassM : LOOKS[b.mat] ? finishOf(b.mat) : b.look === 'slab' ? floorM : b.look === 'furn' ? furnM : wallM, B = boxOf(b.mesh);
         reached.x0 = Math.min(reached.x0, B.lo[0] / 12); reached.x1 = Math.max(reached.x1, B.hi[0] / 12); reached.z0 = Math.min(reached.z0, B.lo[1] / 12); reached.z1 = Math.max(reached.z1, B.hi[1] / 12); topFt = Math.max(topFt, y + B.hi[2] / 12); if (!m.t.length) continue;
         const put = (g, mt) => { const mesh = new THREE.Mesh(g, mt); mesh.castShadow = mt !== glassM; mesh.receiveShadow = true; mesh.userData.shape = b.id; gWall.add(mesh); };
         if (!on || all) put(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], on ? selM : mat);
@@ -525,7 +530,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const bump = () => { moving = true; applyQuality(); clearTimeout(calmT); calmT = setTimeout(() => { moving = false; applyQuality(); }, 220); };
   controls.addEventListener('change', () => { if (!api.noAdapt) bump(); });
   // whoever shows something over the view hears of a frame that differs from the one before it
-  let seen = '', turn = 0;
+  let seen = '', turn = 0; const rest = resting(scene, renderer.domElement);      // rest.js: a frame is drawn only when it differs from the last
   const told = () => { const k = `${turn}|${ex}|${moving}|${camera.zoom}|${lens().fov}|${lens().matrixWorld.elements.map((n) => n.toFixed(3))}|${el.clientWidth}x${el.clientHeight}`; if (k !== seen) { seen = k; api.onframe(renderer.domElement); } };
   function loop() {
     if (!running) return;
@@ -541,7 +546,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const q = Math.abs(d) < 0.002 ? d : d * (1 - 0.78 ** Math.max(1, dt / 16.7)), v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
-    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); renderer.render(scene, lens()); if (api.onframe) told(); requestAnimationFrame(loop);
+    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { renderer.render(scene, c); if (api.onframe) told(); } requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
   // Everything here is in inches, in the space of the level being edited: x right, y down the plan, z up from its floor. clientX and clientY are the pointer's.
@@ -652,5 +657,5 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       return c.toDataURL('image/png');
     },
   };
-  return api;
+  return rest.heard(api, ['whole', 'style', 'look', 'exploded', 'standing', 'eyes', 'iso', 'eye', 'pick', 'ray', 'toClient', 'onPlane', 'along']);
 }

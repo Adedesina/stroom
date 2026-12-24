@@ -28,7 +28,7 @@ export const ROOMS = [...new Set(ASSETS.flatMap((a) => a.rooms))].filter((r) => 
 // what is stored for a new piece: only what differs from its type, so the engine's own pieces are stored exactly as before
 export function pieceOf(id, last = {}) {
   const a = BY.get(id), c = CATALOG[a.type]; if (a.own) return { type: a.type, ...last };
-  return { type: a.type, sym: id, ...(a.w !== c.w ? { w: a.w } : {}), ...(a.d !== c.d ? { d: a.d } : {}), ...(a.h !== c.h ? { h: a.h } : {}), ...(a.type === 'block' ? { name: a.name } : {}), ...last };
+  return { type: a.type, sym: id, ...(a.w !== c.w ? { w: a.w } : {}), ...(a.d !== c.d ? { d: a.d } : {}), ...(a.h !== c.h ? { h: a.h } : {}), ...(a.type === 'block' ? { name: a.name } : {}), ...(SYMBOLS[id]?.art?.[0] === 'tree' ? { grown: true } : {}), ...last };
 }
 
 const plain = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ');
