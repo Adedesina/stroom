@@ -10,7 +10,7 @@
 import { isCurved } from './curve.js';
 import { place } from './catalog.js';
 import { centerline, wallT, CELL_IN } from './walls.js';
-import { bounds, moveOp } from './edit.js';
+import { bounds, moveOp, standing } from './edit.js';
 import { fmtIn } from './units.js';
 
 const overlap = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0);
@@ -18,7 +18,7 @@ const overlap = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0);
 // everything a piece can space itself against: other pieces' footprints and square walls (by their faces)
 function obstacles(s, A, skip) {
   const out = [];
-  for (const p of A.furn) if (p.f.id !== skip && !p.f.hide) out.push({ x: p.fp.x, y: p.fp.y, w: p.fp.w, h: p.fp.h, kind: 'furn' });
+  for (const p of A.furn) if (p.f.id !== skip && !p.f.hide) { const R = standing(p); out.push({ x: R.x, y: R.y, w: R.w, h: R.h, kind: 'furn' }); }
   for (const w of Object.values(s.walls)) {
     if (isCurved(w)) continue; const t = wallT(w) / 2;
     if (w.x1 === w.x2) out.push({ x: w.x1 - t, y: Math.min(w.y1, w.y2), w: 2 * t, h: Math.abs(w.y2 - w.y1), kind: 'wall' });
@@ -79,7 +79,7 @@ export function spacingSnap(s, A, f, x, y, scale) {
 export function distributeOp(s, A, ids) {
   const items = [];
   for (const id of ids) {
-    if (s.furn[id]) { const p = A.furn.find((q) => q.f.id === id); if (p) items.push({ id, x0: p.fp.x, y0: p.fp.y, x1: p.fp.x + p.fp.w, y1: p.fp.y + p.fp.h }); }
+    if (s.furn[id]) { const p = A.furn.find((q) => q.f.id === id); if (p) { const R = standing(p); items.push({ id, x0: R.x, y0: R.y, x1: R.x + R.w, y1: R.y + R.h }); } }
     else if (s.walls[id] && !isCurved(s.walls[id])) { const b = bounds(s, [id]); items.push({ id, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }); }
   }
   if (items.length < 3) return { error: 'Select three or more pieces or walls to space them evenly' };

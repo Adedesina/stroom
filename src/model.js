@@ -167,7 +167,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], m, arcs = fa
   keep(rode); prune(s);
   for (const id of furn) {
     const fu = s.furn[id]; if (!fu) continue;
-    const P = place(fu), [cx, cy] = T(P.cx, P.cy);
+    const P = place({ ...fu, x: Math.round(fu.x), y: Math.round(fu.y) }), [cx, cy] = T(P.cx, P.cy);      // whole cells, as every drawing kept so far was made (field.js puts a piece that stands off them right)
     // which way the piece faces after the map: its front and its own x axis, turned (and maybe mirrored)
     const FR = [[0, 1], [-1, 0], [0, -1], [1, 0]], lin = (v) => [a * v[0] + c * v[1], b * v[0] + d * v[1]];
     const fr = lin(FR[P.rot]); let r = 0, bd = -Infinity; FR.forEach((v, i) => { const dd = v[0] * fr[0] + v[1] * fr[1]; if (dd > bd) { bd = dd; r = i; } });
@@ -233,7 +233,7 @@ function applyOne(s, op) {
     case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;
     case 'setRow': if (s.rows?.[op.id]) { Object.assign(s.rows[op.id], structuredClone(op.set)); for (const [k, v] of Object.entries(op.set)) if (v === null) delete s.rows[op.id][k]; } break;
     case 'delRow': dropRow(s, op.id, op.keep); break;
-    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun', 'sym']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
+    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun', 'sym', 'built']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
     case 'moveFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], { x: op.x, y: op.y, rot: op.rot ?? s.furn[op.id].rot }); break;
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
@@ -303,15 +303,16 @@ export function sampleOps() {
   const W = (id, x1, y1, x2, y2) => ({ t: 'addWall', id, x1, y1, x2, y2 });
   const D = (id, wall, at, width, swing, hinge = 0) => ({ t: 'addDoor', id, wall, at, width, swing, hinge });
   const F = (id, type, x, y, rot) => ({ t: 'addFurn', id, type, x, y, rot });
+  const S = 0.5, P = 0.375;      // from a wall's line to its face, in cells: the shell is 6 in thick, a wall drawn in it 4.5 in
   return [
     // Test shell turned so its west windows face true east (plan up = true south). Not a real site.
     { t: 'setSite', set: { north: 180 }, label: 'Set north: plan up faces south' },
     W('wA', 24, 0, 24, 52), W('wB', 0, 25, 24, 25),
-    W('wC', 34, 0, 34, 20), W('wD', 24, 20, 34, 20),
+    W('wC', 35, 0, 35, 20), W('wD', 24, 20, 35, 20),      // the bath is 61.5 in clear between its walls: a 60 in tub fits
     D('d1', 'wA', 20, 5, -1), D('d2', 'wA', 27, 5, -1), D('d3', 'wD', 5, 5, 1),
-    F('f1', 'bed_queen', 0, 7, 3), F('f2', 'bed_queen', 0, 33, 3),
-    F('f3', 'tub', 24, 0, 0), F('f4', 'toilet', 24, 9, 3), F('f5', 'vanity', 24, 14, 3),
-    F('f6', 'kitchen_run', 60, 16, 1), F('f7', 'fridge', 59, 32, 1),
+    F('f1', 'bed_queen', S, 7, 3), F('f2', 'bed_queen', S, 33, 3),
+    F('f3', 'tub', 24 + P, S, 0), F('f4', 'toilet', 24 + P, 9, 3), F('f5', 'vanity', 24 + P, 14, 3),
+    F('f6', 'kitchen_run', 60 - S, 16, 1), F('f7', 'fridge', 59 - S, 32, 1),
     F('f8', 'sofa', 38, 20, 2), F('f9', 'dining4', 40, 38, 0),
   ];
 }

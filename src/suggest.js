@@ -1,8 +1,15 @@
 // Feasible bands, "why is this wall here", and ghost forks (nearby moves that score better).
 import { analyze, frameOf } from './analyze.js';
-import { applyOp, stamp, cloneState, wallRange } from './model.js';
-import { isAxis } from './walls.js';
+import { stamp, wallRange } from './model.js';
+import { isAxis, CELL_IN } from './walls.js';
 import { CATALOG, place } from './catalog.js';
+import { solidsNear } from './analyze.js';
+import { standsIn, nearest } from './solid.js';
+import { hold } from './field.js';
+import { inWords } from './units.js';
+
+// The plan as it would be kept after a move: furniture on the walls' faces, never in them (field.js), exactly as if somebody had made it
+const tried = (s, op, opts = {}, how = {}) => hold(s, stamp(op), { opts: () => opts, near: true, ...how });
 
 export function score(A) {
   const below = A.checks.filter((c) => c.below).length;      // code advice (only when it is on) never outweighs a geometry problem
@@ -29,8 +36,7 @@ export function slideRange(s, id) {
 export function feasibleBand(s, id, opts = {}) {
   const R = slideRange(s, id), out = [];
   for (let p = R.lo; p <= R.hi; p++) {
-    const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: p, arcs: 2 });
-    const A = analyze(t, opts);
+    const A = analyze(tried(s, { t: 'moveWall', id, to: p }, opts).s, opts);
     out.push({ pos: p, hard: A.hard, soft: A.soft + A.counts.code, keys: new Map(A.checks.map((c) => [c.key, c])) });
   }
   return { ...R, cells: classify(out) };
@@ -51,8 +57,7 @@ export function bandLater(s, id, opts, { near, done, delay = 120, budgetMs = 8 }
   const step = () => {
     const t0 = performance.now();
     while (i < todo.length && performance.now() - t0 < budgetMs) {
-      const t = cloneState(s); applyOp(t, { t: 'moveWall', id, to: todo[i++], arcs: 2 });
-      const A = analyze(t, opts || {}); out.push({ pos: todo[i - 1], hard: A.hard, soft: A.soft + A.counts.code, keys: new Map(A.checks.map((c) => [c.key, c])) });
+      const A = analyze(tried(s, { t: 'moveWall', id, to: todo[i++] }, opts || {}).s, opts || {}); out.push({ pos: todo[i - 1], hard: A.hard, soft: A.soft + A.counts.code, keys: new Map(A.checks.map((c) => [c.key, c])) });
       if (!told && (i >= 3 || i === todo.length)) { told = true; near({ ...R, cells: classify(out.slice()) }); }
     }
     if (i < todo.length) timer = setTimeout(step, 4); else done({ ...R, cells: classify(out).sort((a, b) => a.pos - b.pos) });
@@ -76,7 +81,7 @@ export function wallWhy(band) {
 }
 
 // Candidate small moves around the current plan; scored in idle chunks.
-export function candidateMoves(s) {
+export function candidateMoves(s, opts = {}) {
   const moves = [];
   for (const w of Object.values(s.walls)) {
     if (!isAxis(w)) continue;   // ghost forks slide square walls only
@@ -90,12 +95,12 @@ export function candidateMoves(s) {
   for (const f of Object.values(s.furn)) {
     const name = CATALOG[f.type].name;
     for (const [dx, dy, dir] of [[1, 0, 'right'], [-1, 0, 'left'], [0, 1, 'down'], [0, -1, 'up']]) for (const n of [1, 2, 3, 4, 6]) {
-      moves.push({ op: { t: 'moveFurn', id: f.id, type: f.type, x: f.x + dx * n, y: f.y + dy * n, rot: f.rot }, el: f.id, label: `Move ${name.toLowerCase()} ${n * 6} in ${dir}` });
+      moves.push({ op: { t: 'moveFurn', id: f.id, type: f.type, x: f.x + dx * n, y: f.y + dy * n, rot: f.rot }, el: f.id, label: `Move ${name.toLowerCase()} ${n * 6} in ${dir}`, slide: [f, name.toLowerCase(), dir, n, dx, dy] });
     }
     for (const r of [1, 2, 3]) moves.push({ op: { t: 'moveFurn', id: f.id, type: f.type, x: f.x, y: f.y, rot: (f.rot + r) % 4 }, el: f.id, label: `Turn ${name.toLowerCase()} ${r * 90} degrees` });
     // pieces with a back (beds, sofas, desks...): turn, then set the back against the nearest wall behind
     if (['bed', 'sofa', 'desk', 'storage'].includes(CATALOG[f.type].tag)) for (const r of [1, 2, 3]) {
-      const m = turnToWall(s, f, (f.rot + r) % 4);
+      const m = turnToWall(s, f, (f.rot + r) % 4, opts);
       if (m) moves.push({ op: { t: 'moveFurn', id: f.id, type: f.type, ...m }, el: f.id, label: `Turn ${name.toLowerCase()} ${r * 90} degrees, back to the wall` });
     }
   }
@@ -106,27 +111,24 @@ export function candidateMoves(s) {
 }
 
 const BACK = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-function blocked(s, R) {
-  if (!s.shell.open && (R.x < 0 || R.y < 0 || R.x + R.w > s.shell.w || R.y + R.h > s.shell.h)) return true;
-  return Object.values(s.walls).filter(isAxis).some((w) => { const r = wallRange(w); return r.v ? r.c > R.x && r.c < R.x + R.w && r.hi > R.y && r.lo < R.y + R.h : r.c > R.y && r.c < R.y + R.h && r.hi > R.x && r.lo < R.x + R.w; });
-}
-// Turn about the centre, then slide backwards until the back meets a wall.
-export function turnToWall(s, f, rot) {
-  const p0 = place(f), g = { ...f, rot }, q = place(g);
-  g.x = Math.round(f.x + p0.cx - q.cx); g.y = Math.round(f.y + p0.cy - q.cy);
-  const [bx, by] = BACK[rot];
-  let last = null;
-  for (let n = -12; n <= 40; n++) {
-    const h = { ...g, x: g.x + bx * n, y: g.y + by * n };
-    if (blocked(s, place(h).fp)) { if (last) break; continue; }
-    last = h;
+// Turn about the centre, then slide backwards until the back stands exactly on a wall's face. null: no wall behind it.
+export function turnToWall(s, f, rot, opts = {}) {
+  const p0 = place(f), q = place({ ...f, rot }), h = p0.def.h, [bx, by] = BACK[rot], FAR = 40;
+  const x0 = p0.whole ? Math.round(f.x + p0.cx - q.cx) : p0.draw.x + (p0.draw.w - q.draw.w) / 2, y0 = p0.whole ? Math.round(f.y + p0.cy - q.cy) : p0.draw.y + (p0.draw.h - q.draw.h) / 2;
+  const at = (n) => ({ ...q.draw, x: x0 + bx * n, y: y0 + by * n }), a = at(-12), b = at(FAR), S = solidsNear(s, opts, [[Math.min(a.x, b.x) - 1, Math.min(a.y, b.y) - 1, Math.max(a.x, b.x) + a.w + 1, Math.max(a.y, b.y) + a.h + 1]]);
+  let was = null;
+  for (let n = -12; n <= FAR; n++) {
+    if (!standsIn(S, at(n), h)) { was = n; continue; } if (was == null) continue;
+    // clear at n - 1, in a wall at n: the face is between the two, straight behind it
+    const r = at(n), v = nearest(S, [{ r, h }], [([dx, dy]) => Math.abs(bx ? dy : dx) < 1e-3 && dx * bx + dy * by < 0], 1.5); return v ? { x: tidy(r.x + (bx ? v[0] : 0)), y: tidy(r.y + (by ? v[1] : 0)), rot } : null;
   }
-  return last ? { x: last.x, y: last.y, rot } : null;
+  return null;
 }
+const tidy = (v) => { const r = Math.round(v * 1e6) / 1e6; return Math.abs(r - Math.round(r)) < 1e-6 ? Math.round(r) : r; };
 
 // Runs the search in small slices so the editor stays responsive. Returns a cancel function.
 export function ghostForks(s, base, onDone, budgetMs = 8, opts = {}) {
-  const moves = candidateMoves(s), baseScore = score(base), best = new Map();
+  const moves = candidateMoves(s, opts), baseScore = score(base), best = new Map();
   let i = 0, cancelled = false;
   const baseKeys = new Set(base.checks.map((c) => c.key));
   const step = () => {
@@ -134,9 +136,11 @@ export function ghostForks(s, base, onDone, budgetMs = 8, opts = {}) {
     const t0 = performance.now();
     while (i < moves.length && performance.now() - t0 < budgetMs) {
       const m = moves[i++];
-      const t = cloneState(s); applyOp(t, stamp(m.op));
-      const A = analyze(t, opts), sc = score(A);
-      if (sc < baseScore - 1) {
+      // what is offered is what would be kept, and it never puts a piece in a wall
+      const h = tried(s, m.op, opts, { stay: true }); if (h.error || h.same) continue; m.op = h.op;
+      if (m.slide && h.shifted) { const [f, name, dir, , dx, dy] = m.slide, g = h.s.furn[f.id], d = (g.x - f.x) * dx + (g.y - f.y) * dy; if (d < 1 / CELL_IN) continue; m.label = `Move ${name} ${inWords(d * CELL_IN)} ${dir}, against the wall`; }
+      const A = analyze(h.s, opts), sc = score(A);
+      if (sc < baseScore - 1 && !A.checks.some((c) => c.key.endsWith(':wall') && c.key.startsWith('fp:') && !baseKeys.has(c.key))) {
         const prev = best.get(m.el);
         if (!prev || sc < prev.score) {
           const keys = new Set(A.checks.map((c) => c.key));

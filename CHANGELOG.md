@@ -1,5 +1,17 @@
 # Changelog
 
+## Not released yet · furniture stays out of the walls
+- A piece of furniture can no longer stand inside a wall. It stops exactly on the wall's face, slides along it, and goes into a corner until it touches both walls. This holds for straight, angled, curved, thick, glass and low walls, however you move the piece: dragging, arrow keys, turning, typing a size or a place, copying, pasting, or moving several at once.
+- While you drag, the piece stays on your side of the wall. It goes through only when your pointer does. Where there is no room for it, the edit is refused in plain words and nothing changes.
+- Several pieces moved together stop together. They are never pulled apart.
+- Move, draw or thicken a wall where furniture stands, and the furniture gives way to the wall's new face in the same step, so one undo brings both back. A locked piece is never pushed. If there is no room, the wall still goes where you put it and the piece is marked red.
+- The check now measures the piece's true size against the wall as it is drawn, with its thickness. Before, it only asked whether a piece crossed the middle of a wall, so a piece could stand a few inches inside one and nothing was said. It now says which piece, and how far in: "Sofa stands 9 in inside a wall".
+- "Back onto the wall" and the suggestions put a piece on the wall's face. Before, they put it on the wall's middle line.
+- For a recessed cabinet or a niche there is a switch on the piece's card, "Built into the wall". It is off unless you turn it on.
+- Your earlier drawings open exactly as you left them. A piece that stands in a wall in one of them is shown in red, and comes out to the face the next time you move it.
+- Pieces that stand off the 6 in grid, as they do against a wall, are measured against each other by their true sizes. Two of them side by side are not reported as overlapping, or as too close.
+- The sample plan (test data) had a 60 in tub in a bath 55½ in wide. The bath is 6 in wider now, and its furniture stands on the faces of the walls.
+
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.
 - Large buildings open sooner in 3D. The building is there to look at first, then its floors are joined one by one in the background. On a 14-storey test tower it was 17.7 seconds before anything could be seen; now it is about 3.

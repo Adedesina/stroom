@@ -606,6 +606,87 @@ def _(a):
         return bool(head) and cut and n == 4 and not said, f'rules sent {bool(head)}; solids {cut}; {n} walls in the IFC file; refused: {said[:2]}'
     finally: p and p.close(); srv.terminate()
 
+# ---- walls are solid to furniture. ROOM's walls are 6 in thick on lines 0, 40 and 32, so its floor runs from 0.5 to 39.5 and from 0.5 to 31.5 squares: worked out here, not asked of the engine
+F = lambda i, t, x, y, r=0, **k: {'t': 'addFurn', 'id': i, 'type': t, 'x': x, 'y': y, 'rot': r, **k}
+SIZE = {'bed_queen': (60, 80), 'sofa': (84, 36), 'armchair': (32, 34), 'block': (60, 30)}
+def rect(f): w, d = f.get('w') or SIZE[f['type']][0], f.get('d') or SIZE[f['type']][1]; w, d = (d, w) if f['rot'] % 2 else (w, d); return f['x'], f['y'], f['x'] + w / 6, f['y'] + d / 6
+def clear_of(f, x0=0.5, y0=0.5, x1=39.5, y1=31.5): a, b, c, d = rect(f); e = 1e-4; return a >= x0 - e and b >= y0 - e and c <= x1 + e and d <= y1 + e
+near = lambda a, b: abs(a - b) < 1e-4
+def in_wall(a): return a.ev("__rg.A.checks.filter(c => /^fp:.*:wall$/.test(c.key)).map(c => c.msg)")
+def held_drag(a, path):      # the pointer goes along the path with the button down; where the piece is shown after every step
+    a.still(); a.p.mouse.move(*a.at(*path[0]), steps=3); a.p.mouse.down(); seen = []
+    for (x0, y0), (x1, y1) in zip(path, path[1:]):
+        for k in range(1, 13): a.p.mouse.move(*a.at(x0 + (x1 - x0) * k / 12, y0 + (y1 - y0) * k / 12)); a.w(20); seen.append(a.ev("JSON.parse(JSON.stringify((__rg.preview && __rg.preview.s || __rg.state).furn))"))
+    a.p.mouse.up(); a.w(200); return seen
+
+@test('SP69', 'A bed dragged hard into a wall stops on its face, slides along it into the corner, and never shows inside it on the way; one undo')
+def _(a):
+    a.reset(ROOM + [F('b', 'bed_queen', 14, 8)]); seen = held_drag(a, [(19, 12), (0.3, 12), (0.3, 31.8)]); f = a.st('furn')['b']; a.shot('SP69'); red = in_wall(a)
+    out = [rect(q['b']) for q in seen if not clear_of(q['b'])]; jumps = max(abs(p['b']['y'] - q['b']['y']) + abs(p['b']['x'] - q['b']['x']) for p, q in zip(seen, seen[1:])); a.key('Meta+z'); u = a.st('furn')['b']
+    return near(f['x'], .5) and near(rect(f)[3], 31.5) and not out and not red and jumps < 4 and (u['x'], u['y']) == (14, 8), f'ends at {rect(f)}; shown in a wall {len(out)} times of {len(seen)}; biggest step {jumps:.1f} squares; undone to {u["x"], u["y"]}'
+
+@test('SP70', 'Dragged on through a wall, the piece follows only when the pointer is through; let go inside the wall it stands on a face; Esc puts it back')
+def _(a):
+    a.reset(ROOM + [W('m', (20, 0), (20, 32)), F('c', 'armchair', 8, 10)]); seen = held_drag(a, [(10, 12), (32, 12)]); xs = [q['c']['x'] for q in seen]; f = a.st('furn')['c']; w = 32 / 6
+    cut = [x for x in xs if x + w > 19.5 + 1e-4 and x < 20.5 - 1e-4]; turns = sum(1 for p, q in zip(xs, xs[1:]) if q < p - 1e-6) - (xs[0] < 8)
+    a.still(); a.p.mouse.move(*a.at(f['x'] + 2, 12)); a.p.mouse.down(); a.p.mouse.move(*a.at(39.9, 12), steps=8); a.p.keyboard.press('Escape'); a.w(150); a.p.mouse.up(); a.w(150); e = a.st('furn')['c']
+    a.shot('SP70'); return f['x'] > 24 and not cut and turns <= 0 and e == f, f'x while dragged {xs[0]} to {xs[-1]}; in the wall {len(cut)} times; went backwards {max(0, turns)} times; after Esc {e["x"]}'
+
+@test('SP71', 'Beside a wall: arrow keys, R, the turning handle, typed sizes, a typed place and Back onto the wall all leave the piece clear of it')
+def _(a):
+    got = {}; a.reset(ROOM + [F('c', 'armchair', 2, 10)]); a.click(4, 12); [a.key('ArrowLeft') for _ in range(4)]; got['arrows'] = a.st('furn')['c']
+    ok = near(got['arrows']['x'], .5) and got['arrows']['y'] == 10; a.key('ArrowRight'); ok = ok and a.st('furn')['c']['x'] > 1
+    a.reset(ROOM + [F('so', 'sofa', 1, 0.5)]); a.click(8, 3); a.key('r'); got['R'] = q = a.st('furn')['so']; ok = ok and q['rot'] == 1 and clear_of(q)
+    a.reset(ROOM + [F('so', 'sofa', 25.5, 14)]); a.click(32, 17); a.w(300); g = a.ev('JSON.parse(JSON.stringify(__rg.ui.grip))'); a.p.mouse.move(*a.at(*g['at']), steps=3); a.w(80); a.p.mouse.down(); a.p.mouse.move(*a.at(g['c'][0] + 8, g['c'][1]), steps=10); a.p.mouse.up(); a.w(250); got['handle'] = q = a.st('furn')['so']; ok = ok and q['rot'] == 1 and clear_of(q)
+    a.reset(ROOM + [F('b', 'block', 0.5, 0.5)]); a.click(4, 2); i = a.p.locator('.ctx .fi').first; i.fill("12'"); i.press('Enter'); a.w(300); i = a.p.locator('.ctx .fi').nth(1); i.fill("6'"); i.press('Enter'); a.w(300); got['typed'] = q = a.st('furn')['b']; ok = ok and q['w'] == 144 and q['d'] == 72 and clear_of(q)
+    a.reset(ROOM + [F('so', 'sofa', 14, 4, 1)]); a.click(17, 9); a.w(200); a.p.click('.ctx [data-act=wall]'); a.w(300); got['back'] = q = a.st('furn')['so']; ok = ok and clear_of(q) and near(rect(q)[1], .5); red = in_wall(a)
+    a.reset(ROOM + [F('b', 'block', 20, 14)]); a.click(24, 16); a.p.click('#sMoreSet'); a.w(400); x = a.p.locator('#fX'); x.fill('0'); x.press('Enter'); a.w(300); y = a.p.locator('#fY'); y.fill("13'6"); y.press('Enter'); a.w(300); got['place typed'] = q = a.st('furn')['b']; ok = ok and near(q['x'], .5) and near(rect(q)[3], 31.5); red += in_wall(a)
+    a.shot('SP71'); return ok and not red, '; '.join(f'{k} {[round(v, 3) for v in rect(q)]} turned {q["rot"]}' for k, q in got.items()) + f'; {red}'
+
+@test('SP72', 'Put down from the panel: by a click and by dragging it onto a wall it stands on the face; with Enter it takes a place that is clear; where there is no room it stays in the hand')
+def _(a):
+    pick = lambda n: (a.key('p') if not a.p.locator('.shelf').is_visible() else None, a.w(500), a.p.locator('.shelf input').first.fill(n), a.w(350))
+    a.reset(); pick('queen'); a.p.locator('.shelf .pc').first.click(); a.w(200); a.click(1, 14); f = list(a.st('furn').values()); a.key('Escape'); a.key('Escape')
+    a.reset(); pick('queen'); c = a.p.locator('.shelf .pc').first.bounding_box(); a.p.mouse.move(c['x'] + 20, c['y'] + 20); a.p.mouse.down(); a.p.mouse.move(700, 400, steps=6); a.still(); a.p.mouse.move(*a.at(20, 31), steps=6); a.w(150); a.p.mouse.up(); a.w(300); g = list(a.st('furn').values()); a.key('Escape'); a.key('Escape')
+    small = [W('n', (0, 0), (12, 0)), W('e', (12, 0), (12, 15)), W('s', (12, 15), (0, 15)), W('w', (0, 15), (0, 0))]      # 5 ft 6 by 7 ft clear: a queen bed just fits
+    a.reset(small); pick('queen'); a.p.locator('.shelf .pc').first.click(); a.key('Enter'); a.w(300); h = list(a.st('furn').values()); a.key('Escape'); a.key('Escape')
+    a.reset([{**o, 'x2': 9, 'x1': 9} if o['id'] == 'e' else {**o, 'x2': min(o['x2'], 9), 'x1': min(o['x1'], 9)} for o in small]); pick('queen'); a.p.locator('.shelf .pc').first.click(); a.w(200); a.click(4.5, 7.5); n0 = a.n('furn'); hand = a.ev('!!__rg.placing'); say = a.p.inner_text('.say') if a.p.locator('.say').count() else ''; a.shot('SP72')
+    ok = len(f) == 1 and clear_of(f[0]) and near(f[0]['x'], .5) and len(g) == 1 and clear_of(g[0]) and near(rect(g[0])[3], 31.5) and len(h) == 1 and clear_of(h[0], .5, .5, 11.5, 14.5) and n0 == 0 and hand and 'wall' in say
+    return ok, f'clicked {[rect(q) for q in f]}; dragged {[rect(q) for q in g]}; Enter {[rect(q) for q in h]}; a room 4 ft wide: {n0} pieces, still in hand {hand}, says "{say}"'
+
+@test('SP73', 'Copies and selections: pasted, doubled, moved, turned and mirrored beside a wall they stay clear of it and keep their distances')
+def _(a):
+    two = ROOM + [F('b', 'armchair', 6, 6), F('c', 'armchair', 14, 9)]; gap = lambda p, q: (round(abs(p['x'] - q['x']), 4), round(abs(p['y'] - q['y']), 4)); ok = True; got = []
+    sel = lambda: (a.drag((3, 3), (22, 17)), a.w(150)); a.reset(two); sel(); a.key('Meta+c'); a.p.mouse.move(*a.at(39, 30), steps=4); a.w(80); a.key('Meta+v'); f = a.st('furn'); new = [q for k, q in f.items() if k not in 'bc']; ok = ok and len(new) == 2 and gap(*new) == (8, 3) and all(clear_of(q) for q in f.values()); got.append(('pasted', new and [rect(q)[2:] for q in new]))
+    a.reset(ROOM + [F('b', 'armchair', 34, 27)]); a.click(36, 29); a.key('Meta+d'); a.w(200); f = a.st('furn'); ok = ok and len(f) == 2 and all(clear_of(q) for q in f.values()); got.append(('doubled', [rect(q) for q in f.values()]))
+    a.reset(two); sel(); a.drag((8, 8), (0.2, 8)); f = a.st('furn'); ok = ok and near(f['b']['x'], .5) and gap(f['b'], f['c']) == (8, 3); got.append(('moved', gap(f['b'], f['c'])))
+    for k in ('r', 'Shift+X'): a.key(k); a.w(150); f = a.st('furn'); ok = ok and all(clear_of(q) for q in f.values()) and sorted(gap(f['b'], f['c'])) == [3, 8]; got.append((k, gap(f['b'], f['c'])))
+    red = in_wall(a); a.shot('SP73'); return ok and not red, '; '.join(map(str, got)) + f'; {red}'
+
+@test('SP74', 'A wall dragged onto a piece, or made thicker beside it, pushes it to the face in the same step: one undo puts both back. A locked piece stays, and is red')
+def _(a):
+    M = ROOM + [W('m', (20, 0), (20, 32)), F('c', 'armchair', 22, 10)]; a.reset(M); a.drag((20, 4), (25, 4)); w, f = a.st('walls')['m'], a.st('furn')['c']; a.shot('SP74'); r1 = in_wall(a); a.key('Meta+z'); w0, f0 = a.st('walls')['m'], a.st('furn')['c']
+    a.reset(ROOM + [W('m', (20, 0), (20, 32)), F('c', 'armchair', 20.5, 10)]); a.click(20, 4); a.tool('wall'); a.knob('Thickness', ['ArrowUp'] * 4); t, g = a.st('walls')['m']['thick'], a.st('furn')['c']; r2 = in_wall(a)
+    a.reset(M); a.ev('(__rg.commit({ t: "setFlags", ids: ["c"], set: { lock: true } }), 0)'); a.drag((20, 4), (25, 4)); k, h = a.st('walls')['m'], a.st('furn')['c']; r3 = in_wall(a)
+    ok = w['x1'] == 25 and near(f['x'], 25.5) and not r1 and w0['x1'] == 20 and f0['x'] == 22 and t > 6 and near(g['x'], 20 + t / 12) and not r2 and k['x1'] == 25 and h['x'] == 22 and len(r3) == 1 and 'inside a wall' in r3[0]
+    return ok, f'wall to {w["x1"]}, chair at {f["x"]}; undone to {w0["x1"]} and {f0["x"]}; {t} in thick, chair at {g["x"]}; locked: chair at {h["x"]}, {r3}'
+
+@test('SP75', 'Built into the wall: off by default, one switch on the card; on, the piece may stand in the wall and is no problem, after a reload and in its copy too; off, it comes out')
+def _(a):
+    a.reset(ROOM + [F('b', 'block', 14, 0.5)]); a.click(18, 2); a.w(200); sw = a.p.locator('.ctx').get_by_role('switch', name='Built into the wall'); off = sw.get_attribute('aria-checked'); sw.click(); a.w(250); on = a.p.locator('.ctx').get_by_role('switch', name='Built into the wall').get_attribute('aria-checked')
+    a.drag((18, 2), (18, 0.6)); f = a.st('furn')['b']; r1 = in_wall(a); a.shot('SP75'); a.w(1500); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio'); a.w(900); g, r2 = a.st('furn')['b'], in_wall(a)
+    a.click(18, 1.5); a.key('Meta+c'); a.p.mouse.move(*a.at(30, 2), steps=4); a.w(80); a.key('Meta+v'); a.w(200); cp = [q for k, q in a.st('furn').items() if k != 'b']; a.key('Meta+z'); a.key('Escape'); a.click(18, 1.5); a.w(250)
+    a.p.locator('.ctx').get_by_role('switch', name='Built into the wall').click(); a.w(250); h = a.st('furn')['b']; r3 = in_wall(a); a.key('Meta+z'); u = a.st('furn')['b']
+    ok = off == 'false' and on == 'true' and f['y'] < 0 and f.get('built') is True and not r1 and g == f and not r2 and len(cp) == 1 and cp[0].get('built') is True and near(h['y'], .5) and 'built' not in h and not r3 and u == f
+    return ok, f'switch {off} then {on}; at y {f["y"]}, problems {r1}; reloaded {g["y"]}, {r2}; copy built {[q.get("built") for q in cp]}; off: y {h["y"]}; undone y {u["y"]}'
+
+@test('SP76', 'A drawing from before, with a sofa in a wall: it opens as it was, says so in red, and the sofa comes out to the face when it is next moved')
+def _(a):
+    a.reset(ROOM + [F('so', 'sofa', 14, 10)]); a.w(1200)
+    a.ev("""() => { const K = 'stroom.project.v2', p = JSON.parse(localStorage.getItem(K)), S = JSON.stringify(p), T = S.replace('"type":"sofa","x":14,"y":10', '"type":"sofa","x":14,"y":-1'); if (S === T) throw new Error('not found'); localStorage.setItem(K, T); localStorage.setItem('stroom.project.v2.at', `${Date.now() + 5}/older`); }""")
+    a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio'); a.w(900); f, r = a.st('furn')['so'], in_wall(a); a.click(20, 1.5); a.w(300); card = a.p.inner_text('.ctx'); a.shot('SP76'); a.drag((20, 1.5), (22, 1.5)); g, q = a.st('furn')['so'], in_wall(a)
+    return f['y'] == -1 and r == ['Sofa stands 9 in inside a wall'] and 'Sofa stands 9 in inside a wall' in card and near(g['y'], .5) and g['x'] == 16 and not q, f'opened at y {f["y"]}: {r}; on its card {"9 in inside a wall" in card}; moved: y {g["y"]}, x {g["x"]}, {q}'
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

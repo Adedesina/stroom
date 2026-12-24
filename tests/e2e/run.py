@@ -609,7 +609,8 @@ def r05(app):
     s1 = t.ev('window.__rg.view.scale')
     shot = t.shot('R05_touch')
     ctx.close()
-    ok = sel1 == ['f1'] and (f['x'], f['y']) == (26, 18) and nw == 1 and s1 > s0 * 1.5
+    # the sofa is 14 squares wide: at 26 it would stand 2 1/4 in inside the right wall (4 1/2 in thick, on line 40), so it stops on its face
+    ok = sel1 == ['f1'] and (f['x'], f['y']) == (40 - 0.375 - 14, 18) and nw == 1 and s1 > s0 * 1.5
     return ok, f'tap selects={sel1}, one-finger drag moved the sofa to ({f["x"]}, {f["y"]}), taps drew {nw} wall, pinch zoom {s0:.1f} -> {s1:.1f} px/cell', shot
 
 
@@ -1974,10 +1975,13 @@ def ck02(app):
             had = set(app.state()['furn']); app.lib(); app.p.click('[data-type="sofa"]'); app.key('Enter'); st = app.state(); new = [k for k in st['furn'] if k not in had]
             q = st['furn'][new[0]] if new else None; got.append((q['x'], q['y']) if q else None); code = app.ev("__rg.A.counts.code"); geo = app.ev(f"__rg.A.checks.filter(c => c.kind === 'geometry' && c.furn === '{new[0] if new else ''}').length")
             out.append((name, 'on' if on else 'off', got[-1], code, geo))
-        # worked out here, without the engine: the sofa is 14 x 6 cells; the first free spot going out from the middle, ring by ring
+        # worked out here, without the engine: the sofa is 14 x 6 cells; the first free spot going out from the middle, ring by ring. The walls are 4 1/2 in
+        # thick on the lines, so their faces are T in from them: a spot against a wall is one with the sofa exactly on the face
+        T = 0.375; onface = lambda x, y: (min(max(x, T), 20 - T - 14), min(max(y, T), H - T - 6))
         H = 10 if name == 'tight' else 20; hit = lambda x, y: name != 'tight' and x < 13 and x + 14 > 7 and y < 12 and y + 6 > 8
         free = lambda x, y: x >= 0 and y >= 0 and x + 14 <= 20 and y + 6 <= H and not hit(x, y)
         want = next((cen[0] + dx - 7, cen[1] + dy - 3) for r in range(30) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if max(abs(dx), abs(dy)) == r and free(cen[0] + dx - 7, cen[1] + dy - 3))
+        want = onface(*want)
         if got != [want, want]: return False, f'{name}: placed at {got}, the nearest free spot is {want}', app.shot('CK02_placed')
     ok = all(g == 0 for *_, g in out) and all(c == 0 for _, m, _, c, _ in out if m == 'off') and any(c > 0 for _, m, _, c, _ in out if m == 'on')
     return ok, 'room, code checks, placed at, code notes, geometry issues: ' + '; '.join(map(str, out)), app.shot('CK02_placed')

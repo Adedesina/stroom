@@ -172,8 +172,8 @@ def main():
         if len(shut) > len(baths): say(i, 'Openings', 'A way into every other room', 'missing', f"{len(shut) - len(baths)} rooms or shafts closed on all sides: {', '.join(x for x in shut if x not in baths)[:90]}", 'design')
         if m['furn_ref']:
             say(i, 'Furniture', f"{m['furn_ref']} pieces", 'present' if m['furn_3in'] == m['furn_ref'] and not m['furn_extra'] else 'incorrect', f"{m['furn_3in']} within {TOL['place']} in, {m['furn_extra']} extra")
-            clash = Counter('overlap' if ' overlaps ' in x[2] else 'cut' for x in D['marks'] if ' overlaps ' in x[2] or 'cuts through a wall' in x[2])
-            if clash: say(i, 'Furniture', 'Pieces clear of each other and of walls', 'incorrect', f"{clash['overlap']} overlap another piece, {clash['cut']} cut a wall; they are placed as in the reference", 'design')
+            clash = Counter('overlap' if ' overlaps ' in x[2] else 'cut' for x in D['marks'] if ' overlaps ' in x[2] or 'inside a wall' in x[2])
+            if clash: say(i, 'Furniture', 'Pieces clear of each other and of walls', 'incorrect', f"{clash['overlap']} overlap another piece, {clash['cut']} stand partly in a wall; they are placed as in the reference", 'design')
             king = sum(e.get('fam') == 'bedK' for e in mine)
             if king: say(i, 'Furniture', f'{king} king beds', 'present', 'drawn at king size, but Stroom calls them Queen bed', 'editor')
         else: say(i, 'Furniture', 'Furniture', 'missing', 'the reference has none on this level', 'design')

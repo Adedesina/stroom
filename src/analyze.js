@@ -11,6 +11,8 @@ import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { shadowsOf, shadedBy } from './shade.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
+import { bodiesOf, standsIn, depthIn, TOL } from './solid.js';
+import { inWords } from './units.js';
 import { liftDoor, holds } from './lifts.js';
 
 // ---------- doors ----------
@@ -99,6 +101,7 @@ function prefix2(cols, rows, get, ox = 0, oy = 0) {
   };
 }
 const hits = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+const meets = (a, b) => a.x < b.x + b.w - TOL && a.x + a.w > b.x + TOL && a.y < b.y + b.h - TOL && a.y + a.h > b.y + TOL;      // true rectangles that share more than a rounding error
 const bbox = (a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; };
 
 function segRect(px, py, qx, qy, R) {
@@ -136,8 +139,94 @@ function raysFor(solids, roomOf, size) {
   if (book.rays.size > 400000) book.rays.clear();
   rayBooks.unshift(book); rayBooks.length = Math.min(rayBooks.length, 3); return book.rays;
 }
-// ---------- main ----------
+const hostsOf = (s) => [...shellWalls(s.shell), ...Object.values(s.walls)].map((o) => ({ id: o.id, P: centerline(o), t: wallT(o) }));
+// Could a piece stand in a wall? Quick, and never no when it does: its rectangle against each wall as a plain band, run on past an end as far as the wall
+// it meets there can ask for. Only for the pieces it says yes to are the walls worked out in full. band: against the plain bands alone, ends as drawn.
+function mayStandIn(p, hosts, solids, band = false) {
+  const e = TOL / 2, R = p.draw, x0 = R.x + e, y0 = R.y + e, x1 = R.x + R.w - e, y1 = R.y + R.h - e;
+  for (const g of solids) if (g.foot?.length) { const b = (g.footBox ||= boxOf(g.foot.flat())); if (b[0] < x1 && b[2] > x0 && b[1] < y1 && b[3] > y0) return true; }
+  const thick = (hosts.thick ||= Math.max(0, ...hosts.map((h) => h.t)));
+  for (const h of hosts) {
+    const b = (h.box ||= boxOf(h.P)), far = h.t / 2 + (band ? 0 : 4 * (h.t + thick)); if (b[0] - far > x1 || b[2] + far < x0 || b[1] - far > y1 || b[3] + far < y0) continue;
+    for (let i = 1, n = h.P.length; i < n; i++) {
+      const a = h.P[i - 1], c = h.P[i], m = i === 1 || i === n - 1 ? far : 0.6 * h.t; if ((a[0] < c[0] ? a[0] : c[0]) - m > x1 || (a[0] > c[0] ? a[0] : c[0]) + m < x0 || (a[1] < c[1] ? a[1] : c[1]) - m > y1 || (a[1] > c[1] ? a[1] : c[1]) + m < y0) continue;
+      const L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 1e-9) continue;
+      const d = [(c[0] - a[0]) / L, (c[1] - a[1]) / L], k = h.t / 2, bend = 0.05 * h.t, run = band ? [0, 0] : endRun(h, hosts), s0 = band ? 0 : i > 1 ? -bend : -run[0], s1 = band ? L : L + (i < n - 1 ? bend : run[1]);
+      const along = [], off = []; for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { along.push((x - a[0]) * d[0] + (y - a[1]) * d[1]); off.push((y - a[1]) * d[0] - (x - a[0]) * d[1]); }
+      if (Math.max(...along) <= s0 || Math.min(...along) >= s1 || Math.max(...off) <= -k || Math.min(...off) >= k) continue;
+      const q = [[s0, -k], [s1, -k], [s1, k], [s0, k]].map(([u, v]) => [a[0] + d[0] * u - d[1] * v, a[1] + d[1] * u + d[0] * v]), Q = boxOf(q); if (Q[0] < x1 && Q[2] > x0 && Q[1] < y1 && Q[3] > y0) return true;
+    }
+  }
+  return false;
+}
+// how far past each of its ends a wall can reach: half of a wall it meets squarely, more where they meet at an angle
+function endRun(h, hosts) {
+  const n = h.P.length;
+  return (h.run ||= [0, 1].map((e) => {
+    const p = e ? h.P[n - 1] : h.P[0], q = e ? h.P[n - 2] : h.P[1], L = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, d = [(p[0] - q[0]) / L, (p[1] - q[1]) / L]; let run = 0;
+    for (const o of hosts) {
+      if (o === h) continue; const b = (o.box ||= boxOf(o.P)), k = o.t / 2 + JOIN_EPS + 1e-6; if (p[0] < b[0] - k || p[0] > b[2] + k || p[1] < b[1] - k || p[1] > b[3] + k) continue;
+      const c = closest(o.P, p); if (c.d > k) continue; const a = o.P[c.seg], z = o.P[c.seg + 1], l = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1, turn = Math.abs(d[0] * (z[1] - a[1]) - d[1] * (z[0] - a[0])) / l;
+      run = Math.max(run, turn > 0.9999 ? o.t / 2 : turn < 0.05 ? 0.05 : 4 * (h.t + o.t));
+    }
+    return run;
+  }));
+}
+
+// ---------- the walls, solved ----------
 const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o.base ? { ...o, mates: list } : o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
+// every opening in the walls of a level, and what is built on them
+function openingsOf(s, opts = {}) {
+  const doors = s.shell.open ? [] : [entryDoor(s)];
+  for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
+  // the doors the lifts cut on this level (lifts.js): openings in the walls, not doors a person placed
+  const liftDoors = (opts.lifts || []).map((pl) => liftDoor(s, pl)).filter(Boolean);
+  const wins = [], solids = [];      // solids: bodies that stand on a wall's face. They cut nothing and bound no room
+  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) (g.kind === 'solid' ? solids : wins).push(g); }
+  wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
+  // the doors in glazed openings (openings.js, doorIn): a way through like any door, but the wall is already open there
+  // It is a way through only where its opening is really cut: an opening a wall runs across is not cut (openings.js), and the door in it
+  // stands in solid wall. It keeps its place and its id, and comes back by itself when the opening is cut again.
+  const cutHere = new Map(wins.filter((g) => !g.virtual).map((g) => [g.id, g.valid]));
+  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), T = d && d.deep != null ? wallT(s.walls[o.wall]) * CELL_IN : 0, g = d && doorGeom(s, T ? { ...d, off: (T / 2 - glassAt(o, T)) / CELL_IN } : d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
+  return { doors, liftDoors, wins, solids, all: [...doors.filter((g) => !g.inside), ...wins, ...solids, ...liftDoors] };      // all: what the walls are cut by
+}
+// The walls worked out once (walls.js) and kept for the last few plans asked about, so moving furniture never works them out again. boxes: only what
+// stands near these places is needed; then, if the whole plan is not at hand, just the walls around them are worked out.
+const solvedBook = [], partBook = [];
+function keptAt(book, key, make, most = 6) {
+  const i = book.findIndex((b) => b.key === key), b = i < 0 ? { key, ...make() } : book.splice(i, 1)[0];
+  book.unshift(b); book.length = Math.min(book.length, most); return b;
+}
+const wallKey = (s, opts) => JSON.stringify([s.shell, s.walls, s.doors, s.wins, s.clearH ?? null, opts.through || 0, opts.lifts || 0]);
+const whole = (s, O, key) => keptAt(solvedBook, key, () => { const q = O(); return { geo: solveWalls(s, q.all), doors: q.doors }; });
+// What stands in the way of a piece (solid.js), as a function of the places looked at. Without places: the whole plan. The walls round a place are kept
+// by what they are themselves, so when one wall moves, only what is near that one is worked out again. ready(places): all of these at once, which is
+// quicker than one after the other.
+export function solidsOf(s, opts = {}, O = () => openingsOf(s, opts), key = wallKey(s, opts)) {
+  const full = () => { const b = whole(s, O, key); return (b.S ||= bodiesOf(b.geo, b.doors)); }, solved = () => solvedBook.some((b) => b.key === key); let L = null, m = 0;
+  // A wall's shape hangs on the walls it meets, so those that meet just out of reach come along
+  const round = (boxes) => {
+    if (!L) { L = Object.values(s.walls).map((w) => [w, boxOf(centerline(w))]); m = 3 + 6 * Math.max(0.75, ...L.map(([w]) => wallT(w))); }
+    const on = L.filter(([, b]) => boxes.some((q) => b[0] < q[2] + m && b[2] > q[0] - m && b[1] < q[3] + m && b[3] > q[1] - m)).map(([w]) => w), ids = new Set(on.map((w) => w.id)), its = (k) => Object.values(s[k] || {}).filter((o) => ids.has(o.wall));
+    return { on, ids, key: JSON.stringify([s.shell, on, its('doors'), its('wins'), s.clearH ?? null, opts.through || 0, opts.lifts || 0]) };
+  };
+  const part = ({ on, ids }) => { const q = O(); return { plan: key, ids, S: bodiesOf(solveWalls({ ...s, walls: Object.fromEntries(on.map((w) => [w.id, w])) }, q.all.filter((g) => g.entry || ids.has(g.wall))), q.doors) }; };
+  const known = (a) => { const b = partBook.find((b) => b.key === a.key || (b.plan === key && [...a.ids].every((id) => b.ids.has(id)))); if (!b) return null; return keptAt(partBook, b.key, null, 48); };      // the same walls, or more of the same plan
+  const at = (boxes = null) => { if (!boxes || solved()) return full(); const a = round(boxes); return a.on.length === L.length ? full() : (known(a) || keptAt(partBook, a.key, () => part(a), 48)).S; };
+  at.ready = (boxes) => {
+    if (solved()) return; const todo = boxes.map((b) => [b, round([b])]).filter(([, a]) => !known(a)); if (todo.length < 2) return;
+    const all = round(todo.map(([b]) => b)); if (all.on.length === L.length) { full(); return; } const got = part(all); for (const [, a] of todo) keptAt(partBook, a.key, () => got, 48);
+  };
+  return at;
+}
+export const solidsNear = (s, opts = {}, boxes = null) => solidsOf(s, opts)(boxes);
+// which pieces of a plan have to be looked at: (its place) => could it stand in a wall?
+export function suspects(s, opts = {}) {
+  const hosts = hostsOf(s), solids = Object.values(s.wins || {}).some((o) => o.fill === 'solid') ? openingsOf(s, opts).solids : []; return (p) => mayStandIn(p, hosts, solids);
+}
+
+// ---------- main ----------
 export function analyze(s, opts = {}) {
   const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
   const vE = new Uint8Array((W + 1) * H), hE = new Uint8Array((H + 1) * W);
@@ -173,7 +262,7 @@ export function analyze(s, opts = {}) {
       for (let i = Math.max(0, Math.floor(x0 - 0.5)); i <= Math.min(W - 1, Math.floor(x1 + 0.5)); i++)
         if (cut(i + 0.5, j - 0.5, i + 0.5, j + 0.5)) set(j * W + i, hE);
   }
-  const hostsAll = [...shellWalls(s.shell), ...walls].map((o) => ({ id: o.id, P: centerline(o), t: wallT(o) }));
+  const hostsAll = hostsOf(s);
   for (const w of walls) {
     if (isAxis(w)) { const r = wallRange(w); setSeg(r.v, r.c, r.lo, r.hi, 1); }
     else { const P = reachJoins(w); for (let k = 1; k < P.length; k++) blockSeg(P[k - 1], P[k]); }
@@ -197,19 +286,7 @@ export function analyze(s, opts = {}) {
     }
     return P;
   }
-  const doors = open ? [] : [entryDoor(s)];
-  for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
-  // the doors the lifts cut on this level (lifts.js): openings in the walls, not doors a person placed
-  const lifts = opts.lifts || [], liftDoors = lifts.map((pl) => liftDoor(s, pl)).filter(Boolean);
-  const wins = [], solids = [];      // solids: bodies that stand on a wall's face. They cut nothing and bound no room
-  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) (g.kind === 'solid' ? solids : wins).push(g); }
-  wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
-  // the doors in glazed openings (openings.js, doorIn): a way through like any door, but the wall is already open there
-  // It is a way through only where its opening is really cut: an opening a wall runs across is not cut (openings.js), and the door in it
-  // stands in solid wall. It keeps its place and its id, and comes back by itself when the opening is cut again.
-  const cutHere = new Map(wins.filter((g) => !g.virtual).map((g) => [g.id, g.valid]));
-  for (const o of Object.values(s.wins || {})) { const d = doorIn(o), T = d && d.deep != null ? wallT(s.walls[o.wall]) * CELL_IN : 0, g = d && doorGeom(s, T ? { ...d, off: (T / 2 - glassAt(o, T)) / CELL_IN } : d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
-  const ownDoors = doors.filter((g) => !g.inside);
+  const lifts = opts.lifts || [], O = openingsOf(s, opts), { doors, liftDoors, wins, solids } = O;
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
   const force = (k, arr) => { arr[k] = 2; };
@@ -273,17 +350,18 @@ export function analyze(s, opts = {}) {
   const inBounds = (R) => R.x >= ox && R.y >= oy && R.x + R.w <= ox + W && R.y + R.h <= oy + H;
 
   furn.forEach((p, k) => {
-    const R = p.fp; let clash = null;
-    for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) {
-      const c = j * W + i; if (p.flat) continue; if (occ[c] >= 0 && clash == null) clash = occ[c]; else occ[c] = k;
-    }
+    const R = p.fp, D = p.draw;
+    if (!p.flat) for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) { const c = j * W + i; if (occ[c] < 0) occ[c] = k; }
+    const clash = p.flat ? null : furn.find((q, i) => i < k && !q.flat && meets(q.draw, D));      // by their true sizes: two pieces side by side may share a 6 in square and still not touch
     p.room = rooms[roomOf[Math.min(H - 1, Math.max(0, Math.floor(p.cy) - oy)) * W + Math.min(W - 1, Math.max(0, Math.floor(p.cx) - ox))]];
     if (p.room) p.room.furn.push(p);
     const at = { x: p.cx, y: p.cy };
     if (!inBounds(R)) add({ key: `fp:${p.f.id}:out`, level: 'hard', rule: 'overlap', msg: `${p.def.name} sits outside the unit`, at, furn: p.f.id });
-    else if (wallInside(R)) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} cuts through a wall`, at, furn: p.f.id });
-    if (clash != null) add({ key: `fp:${p.f.id}:clash`, level: 'hard', rule: 'overlap', msg: `${p.def.name} overlaps ${furn[clash].def.name}`, at, furn: p.f.id });
+    if (clash) add({ key: `fp:${p.f.id}:clash`, level: 'hard', rule: 'overlap', msg: `${p.def.name} overlaps ${clash.def.name}`, at, furn: p.f.id });
   });
+  // No part of a piece may be inside a wall (solid.js): its true size against the walls as they are drawn. A piece that is built into the wall says so itself.
+  const nearWall = furn.filter((p) => !p.f.built && inBounds(p.fp) && mayStandIn(p, hostsAll, solids)), wallKeyed = wallKey(s, opts), sizeOf = (p) => [p.draw.x, p.draw.y, p.draw.x + p.draw.w, p.draw.y + p.draw.h];
+  if (nearWall.length) { const near = solidsOf(s, opts, () => O, wallKeyed); near.ready(nearWall.map((p) => sizeOf(p))); for (const p of nearWall) { const S = near([sizeOf(p)]); if (standsIn(S, p.draw, p.def.h)) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} stands ${inWords(depthIn(S, p.draw, p.def.h) * CELL_IN)} inside a wall`, at: { x: p.cx, y: p.cy }, furn: p.f.id }); } }
   // ---- stairs (stairs.js): this level's own (climbing up) and the ones arriving from the level below (their well) ----
   // Both are taken out of the floor a body walks on; furniture standing on them is a problem.
   const ownSt = opts.stairs || [], inSt = opts.stairsIn || [];
@@ -442,22 +520,31 @@ export function analyze(s, opts = {}) {
   // a low piece standing beside the head of a bed (a nightstand) is where it belongs: the walkway runs past the rest of the bed
   const byHead = (bed, o) => {
     if (!bed.face || !(o.def.h > 0 && o.def.h <= RULES.bedHead.height)) return false;
-    const { gx, gy } = bed.face, B = bed.fp, R = o.fp, d = cellsFor(RULES.bedHead.value);
+    const { gx, gy } = bed.face, B = bed.draw, R = o.draw, d = cellsFor(RULES.bedHead.value) + TOL;
     return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
   };
-  furn.forEach((p, k) => {
-    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+  // the floor in front of a piece (or beside or behind it), from its own edge, as wide as it is and as deep as the rule asks
+  const trueZone = (p, R, inches) => {
+    const D = p.draw, F = p.fp, d = inches / CELL_IN;
+    return R.y >= F.y + F.h ? { x: D.x, y: D.y + D.h, w: D.w, h: d } : R.y + R.h <= F.y ? { x: D.x, y: D.y - d, w: D.w, h: d } : R.x >= F.x + F.w ? { x: D.x + D.w, y: D.y, w: d, h: D.h } : { x: D.x - d, y: D.y, w: d, h: D.h };
+  };
+  furn.forEach((p) => {
+    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.whole ? p.fp : p.draw)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
         if (!R) continue;
         let why = null;
-        if (!inBounds(R)) why = 'the exterior wall';
-        else if (wallInside(bbox(R, p.fp))) why = 'a wall';
+        const mine = (o) => o === p || (z.rule === 'bedSide' && byHead(p, o));
+        // a piece off the whole 6 in squares (against a wall's face, say) is measured as it stands: by squares, its neighbour or the wall across from it could seem to be in the way
+        const T = trueZone(p, R, lvl === 'hard' ? z.hardIn : z.softIn), real = p.whole || mayStandIn({ draw: T }, hostsAll, [], true);
+        if (real && !inBounds(R)) why = 'the exterior wall';
+        else if (real && wallInside(bbox(R, p.fp))) why = 'a wall';
         else {
           for (let j = R.y; j < R.y + R.h && !why; j++) for (let i = R.x; i < R.x + R.w; i++) {
-            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k && !(z.rule === 'bedSide' && byHead(p, furn[o]))) { why = furn[o].def.name; break; }
+            const o = furn[occ[(j - oy) * W + i - ox]]; if (o && p.whole && o.whole && !mine(o)) { why = o.def.name; break; }
           }
+          if (!why) why = furn.find((o) => !o.flat && !(p.whole && o.whole) && !mine(o) && meets(o.draw, T))?.def.name || null;
         }
         if (why) {
           const rule = RULES[z.rule], inch = lvl === 'hard' ? rule.hard : rule.soft;
@@ -744,7 +831,7 @@ export function analyze(s, opts = {}) {
   // ---- stairs: the code (rules.js, IRC R311.7) and what stands in their way ----
   let geoS = null;
   if (ownSt.length || inSt.length) {
-    geoS = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]);
+    geoS = whole(s, () => O, wallKeyed).geo;
     const rings = [...geoS.walls.values()].flatMap((g) => g.rings), blocked = (poly) => overlapArea(rings, poly) > 0.15;
     const ctr = (poly) => ({ x: poly.reduce((a, q) => a + q[0], 0) / poly.length, y: poly.reduce((a, q) => a + q[1], 0) / poly.length });
     const aboveRings = opts.aboveRings || [];
@@ -820,13 +907,13 @@ export function analyze(s, opts = {}) {
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
-    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors])); }, solids,   // solved wall geometry, only when something draws it
+    get geo() { return this._geo || (this._geo = whole(s, () => O, wallKeyed).geo); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
     navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
     sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment
     // square feet in the sun, room by room (every stride-th square), with the neighbours and as if they were not there
     sunRooms: (sun, stride = 1) => { const on = new Float64Array(rooms.length), bare = new Float64Array(rooms.length), a = stride * CELL_FT * CELL_FT; if (sun.up) for (let c = 0; c < N; c += stride) { const r = roomOf[c]; if (r < 0 || rooms[r].out) continue; const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy; if (sunny(x, y, 0, sun, false) == null) continue; bare[r] += a; if (!nbr || !inNbr(x, y, 0, sun)) on[r] += a; } return { on, bare }; },
-    through: (list) => ({ furn, geo: solveWalls(s, [...ownDoors, ...wins, ...solids, ...upGeoms(s, list), ...liftDoors]) }),
+    through: (list) => ({ furn, geo: solveWalls(s, [...O.all, ...upGeoms(s, list)]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
     metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };

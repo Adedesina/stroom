@@ -367,7 +367,7 @@ export function solveWalls(s, doorGeoms = []) {
     const others = items.filter((x) => x !== it && nearBox(o.rings, x)).flatMap((x) => x.solid);
     if (others.length) o.rings = difference(o.rings, others);
   }
-  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, shell: it.shell, rings: it.solid, primary: it.primary, ends: it.ends, openings: it.openings, off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
+  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, shell: it.shell, rings: it.solid, primary: it.primary, ends: it.ends, openings: it.openings, ...(it.jambs ? { jambs: it.jambs } : {}), off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
   // the plan's poché: walls that join are one continuous solid on paper (no line between them).
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);

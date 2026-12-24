@@ -43,3 +43,5 @@ export function fmtIn(inches) {
   const fr = r ? ({ 1: '⅛', 2: '¼', 3: '⅜', 4: '½', 5: '⅝', 6: '¾', 7: '⅞' })[r] : '';
   return (neg ? '−' : '') + (w || fr ? `${f}′-${w}${fr}″` : `${f}′`);
 }
+// a small distance in words: 2¼ in, and feet from one foot up
+export const inWords = (inches) => { const e = Math.round(Math.abs(inches) * 8); return e < 1 ? 'less than ⅛ in' : e < 96 ? `${fmtIn(e / 8).replace(/^0′-|″$/g, '').replace(/^0(?=\D)/, '')} in` : fmtIn(inches); };
