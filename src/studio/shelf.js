@@ -2,6 +2,7 @@
 // size, sorted by what it is: seating, beds, tables, bath, kitchen, storage, trees, planting, lights. A click picks a piece up and it follows the
 // pointer; a drag takes it straight to the plan. A smaller single row is one press away. The list, the favourites and the last ones used are the
 // planner's own (assets.js).
+import { say as said } from '../finger.js';
 import { h, read, write } from './dom.js';
 import { icon } from './icons.js';
 import { picture } from './pic.js';
@@ -59,7 +60,7 @@ export class Shelf {
   love(id, b) { star(id); b.setAttribute('aria-pressed', `${shelf.fav.includes(id)}`); if (this.only === 'fav') this.show(); }
   tell(a) {
     const all = ASSETS.length - TWIN.size, n = this.found.length;
-    this.foot.replaceChildren(...(a ? [h('b', {}, a.name), h('span', { class: 'quiet' }, `${fmtIn(a.w)} × ${fmtIn(a.d)}. ${SAY[groupOf(a.kind)] || 'Typical size, check before you order'}`)] : [h('span', { class: 'quiet' }, SAY[this.group] && !this.only ? `${n} kinds. ${SAY[this.group]}` : n === all ? `${n} pieces. Click one, or drag it onto the plan` : `${n} of ${all}`)]));
+    this.foot.replaceChildren(...(a ? [h('b', {}, a.name), h('span', { class: 'quiet' }, `${fmtIn(a.w)} × ${fmtIn(a.d)}. ${SAY[groupOf(a.kind)] || 'Typical size, check before you order'}`)] : [h('span', { class: 'quiet' }, SAY[this.group] && !this.only ? `${n} kinds. ${SAY[this.group]}` : n === all ? said(`${n} pieces. Click one, or drag it onto the plan`) : `${n} of ${all}`)]));
   }
   keys(e) { const L = [...this.list.querySelectorAll('.pc')], i = L.indexOf(e.target.closest('.pc')); if (i < 0) return; const row = this.tall ? Math.max(1, L.filter((c) => c.offsetTop === L[i].offsetTop).length) : 1, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: row, ArrowUp: -row }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); const n = L[Math.max(0, Math.min(L.length - 1, i + d))]; L[i].tabIndex = -1; n.tabIndex = 0; n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.s.api.arm(L[i].dataset.asset); this.mark(L[i].dataset.asset); this.hold(); } }
   close() { this.io?.disconnect(); }

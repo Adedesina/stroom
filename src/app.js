@@ -41,6 +41,7 @@ import { withRoofs, outlinesOf as wallOutlines, straight, under, topOf } from '.
 import { ShapeTool, middleOf } from './shapetool.js';
 import { withOffset } from './shapeoffset.js';
 import { PX, pngOf, give, isBlank, onSheet, printing } from './paper.js';
+import { finger, reach, slop, held, say as said } from './finger.js';
 import { footOf, offFoot, carving, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
@@ -507,9 +508,10 @@ function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); rend
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
-  if (studio) studio.places(); else {
+  if (studio) { studio.places(); studio.fing?.sync(); } else {
   ui.attrAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 40, (tc ? tc.getBoundingClientRect().bottom : 76) + 12];
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118]; }
+  ui.lift = finger.on ? 26 : 0; if (finger.on) { for (const q of [ui.stairTip, ui.hover]) if (q?.text) q.text = said(q.text); if (ui.snap?.label) ui.snap.label = said(ui.snap.label); }      // in the words of a finger, and clear of it
   if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();
   const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (pull) overPlan((...q) => pull.paint(...q)); if (studio) studio.painted(); else tintBars(c.A); }
 // where an entrance stands now, and where the edit that is asked about would take it; a cross on an opening it would take away
@@ -736,7 +738,7 @@ function hitWall(p) {
 // handles: the selected wall's middle ('mid'), its round-corner handles ('r0' / 'r1'), and the end of ANY wall
 // (pressing an end with the select tool always stretches it; with the wall tool it starts a new wall there)
 function hitHandle(p) {
-  const tol = 9 / view.scale, q = [p.x, p.y], w = ui.sel && state.walls[ui.sel];
+  const tol = 9 * reach() / view.scale, q = [p.x, p.y], w = ui.sel && state.walls[ui.sel];
   // a stair drawn run by run: the end of each run (drag it to add or take away risers) and the start of every run after the first (drag it to move that run and those after it)
   const sst = ui.sel && state.stairs?.[ui.sel], spl = sst?.shape === 'runs' && (A.stairs || []).find((x) => x.id === sst.id);
   if (spl) for (const l of spl.landings) if (dist(q, l.grip) < tol) return { kind: 'landing', id: sst.id, k: l.run };
@@ -1161,19 +1163,21 @@ cv.addEventListener('pointerdown', (e) => {
   }
   cv.setPointerCapture(e.pointerId);
   const p = toCell(e), start = { x: e.clientX, y: e.clientY };
+  // what one click puts down goes down where a finger is lifted; until then it slides, and a second finger calls it off (finger.js)
+  const put = (f, seen) => { if (e.pointerType !== 'touch') return f(p, e); drag = { mode: 'put', start, f, seen }; seen?.(p, e); };
   if (e.button === 2 && chain) { endChain(); return; }
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
-  if (placing) { placing.at = p; ghost(); putDown(e.shiftKey); return; }
-  if (ui.axesPick) { axesClick(p); return; }
-  if (ui.sitePick) { const pc = parcelAt(p), sk = Object.keys(siteSt.data?.sources || {}).find((k) => k.endsWith(':parcels'))?.split(':')[0] || null; if (pc) findSite(pc.id, sk); else toast('Click inside a parcel to use it as the lot'); return; }
+  if (placing) { const see = (p) => { if (placing) { placing.at = p; ghost(); } }; put((p) => { see(p); putDown(e.shiftKey); }, see); return; }
+  if (ui.axesPick) { put(axesClick, axesHover); return; }
+  if (ui.sitePick) { put((p) => { const pc = parcelAt(p), sk = Object.keys(siteSt.data?.sources || {}).find((k) => k.endsWith(':parcels'))?.split(':')[0] || null; if (pc) findSite(pc.id, sk); else toast('Click inside a parcel to use it as the lot'); }); return; }
   if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; setState('drag:site'); return; }
   if (L().head < hist.branch(L()).ops.length) toast('Viewing the past: your next edit starts a new branch');
   ui.hover = null;
   if (shaping() && shapes.down(e)) { drag = { mode: 'shape', start }; setState(shapes.drag ? 'drag:shape' : 'drawing'); return; }
   if (pull.down(p, e)) { drag = { mode: 'pull', start }; setState('drag:stair'); return; }
-  if (ui.tool === 'stair' || ui.tool === 'lift') { stairClick(p); studio?.tray?.say?.(); return; }
-  if (ui.tool === 'circle') { circleClick(p); return; }
-  if (ui.setIn) { const L = pickAll(p), c = L.find((x) => x.kind === 'wall'); if (!L[0] || L[0].kind === 'wall') { preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } return; } }
+  if (ui.tool === 'stair' || ui.tool === 'lift') { put((p) => { stairClick(p); studio?.tray?.say?.(); }, stairHover); return; }
+  if (ui.tool === 'circle') { put(circleClick, circleHover); return; }
+  if (ui.setIn) { const L = pickAll(p); if (!L[0] || L[0].kind === 'wall') { put((p) => { const c = pickAll(p).find((x) => x.kind === 'wall'); preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } }, hoverIn); return; } }
   if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
     const a = snapPoint(p); ui.snap = a; acquire([a.x, a.y]);
@@ -1181,7 +1185,7 @@ cv.addEventListener('pointerdown', (e) => {
   }
   // the select tool: handles first (they edit, they never start a tool), then what is under the pointer
   const gp = ui.grip;
-  if (gp && dist([p.x, p.y], gp.at) < 10 / view.scale) {
+  if (gp && dist([p.x, p.y], gp.at) < 10 * reach() / view.scale) {
     if (gp.ids.some((id) => locked(state, id))) { toast('Locked. Press L to unlock it.'); return; }
     drag = { mode: 'rotate', start, ids: gp.ids, c: gp.c, furnOnly: gp.furnOnly, a0: Math.atan2(gp.at[1] - gp.c[1], gp.at[0] - gp.c[0]) }; setState('drag:rotate'); return;
   }
@@ -1203,7 +1207,9 @@ cv.addEventListener('pointerdown', (e) => {
   const ids = withGroup(top.id);
   if (e.shiftKey) { selectIds(ids, 'toggle'); return; }
   if (e.altKey && ui.selSet.has(top.id)) { selectIds(ids, 'remove'); return; }
-  const wasSel = ui.selSet.has(top.id);
+  const wasSel = ui.selSet.has(top.id), had = [...ui.selSet];
+  // a finger held still: this one more, or this one less (Shift-click)
+  if (e.pointerType === 'touch') held(() => { if (drag?.start !== start || drag.moved) return; cancelDrag(); navigator.vibrate?.(12); selectIds(wasSel ? had.filter((id) => !ids.includes(id)) : [...had, ...ids]); });
   if (!wasSel) selectIds(ids);
   if (ui.selSet.size > 1) { drag = { mode: 'moveSel', start, p0: p, ids: [...ui.selSet] }; setState('drag:selection'); return; }
   if (locked(state, top.id)) { toast('Locked. Press L to unlock it.'); return; }
@@ -1264,10 +1270,11 @@ cv.addEventListener('pointermove', (e) => {
     view.scale = ns; view.ox = mx - (mx - pinch.ox) * (ns / pinch.s0) + (m[0] - pinch.m0[0]); view.oy = my - (my - pinch.oy) * (ns / pinch.s0) + (m[1] - pinch.m0[1]);
     ui.rounds = roundHandles(); paint(); return;
   }
+  if (drag?.mode === 'put') { drag.seen?.(toCell(e), e); return; }
   if (placing && !drag) return;      // the picked piece follows the pointer (see arm)
   if (drag?.mode === 'shape') { shapes.move(e); return; } if (!drag && shaping() && shapes.move(e)) return;
   ui.numAt = [toCell(e).x, toCell(e).y];
-  if (drag?.mode === 'pull') { drag.moved ||= Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > 3; if (drag.moved) pull.move(toCell(e), e); return; }
+  if (drag?.mode === 'pull') { drag.moved ||= Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > slop(e) - 1; if (drag.moved) pull.move(toCell(e), e); return; }
   if (!drag && ui.axesPick) { axesHover(toCell(e)); return; }
   if (!drag) {
     const p = toCell(e); if (ui.setIn && !ui.in3d) { hoverIn(p); return; }
@@ -1294,7 +1301,7 @@ cv.addEventListener('pointermove', (e) => {
     drag.op = nw.op; if (nw.tangent) ui.snap = { ...b, label: (b.label ? b.label + ' · ' : '') + 'tangent' };
     previewOp(drag.op); return;    // the preview is fully solved: the junction shows resolved before you let go
   }
-  const p = toCell(e), moved = Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > 4;
+  const p = toCell(e), moved = Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > slop(e);
   if (!moved && !drag.moved) return;
   drag.moved = true; drag.last = p;
   const W = state.shell.w, H = state.shell.h;
@@ -1471,17 +1478,17 @@ function chainCommit(op, snapKind) {
   preview = null; if (!commit(op)) { endChain(); asking.show(); return; } acquire(b);
   const done = snapKind === 'end' || snapKind === 'on' || snapKind === 'perp' || dist(b, chain.first) < JOIN_EPS;
   if (done) { endChain(); ui.selSet.clear(); ui.selSet.add(op.id); recompute({ keepForks: true }); return; }
-  chain = { a: b, into: travelAt(state.walls[op.id], 1), id: rid('w'), first: chain.first, lastLen: dist([op.x1, op.y1], b) }; ui.chain = b; setState('chain'); paint();
+  chain = { a: b, into: travelAt(state.walls[op.id], 1), id: rid('w'), first: chain.first, was: chain, lastLen: dist([op.x1, op.y1], b) }; ui.chain = b; setState('chain'); paint();
 }
 cv.addEventListener('pointerup', (e) => {
   if (e.pointerType === 'touch') { touches.delete(e.pointerId); if (pinch) { if (touches.size < 2) { pinch = null; setState('idle'); } return; } }
-  const d = drag; drag = null; if (!d) return;
+  const d = drag; drag = null; if (!d) return; if (d.mode === 'put') { d.f(toCell(e), e); return; }
   const del = ui.deleting; ui.deleting = false;
   setState(chain ? 'chain' : 'idle');
   if (d.mode === 'pan') return; if (d.mode === 'shape') { shapes.up(e); return; } if (d.mode === 'pull') { pull.up(); return; }
   if (d.mode === 'siteMove') { if (d.place) siteOp({ t: 'placeUnit', x: d.place.x, y: d.place.y, label: 'Moved the plan on the lot' }); return; }
   if (d.mode === 'wallDraw') {
-    const clicked = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) <= 4;
+    const clicked = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) <= slop(e);
     if (clicked) {   // a click (no drag) starts a chain: each click ends one wall and starts the next; Esc, a double-click or a right-click ends it
       preview = null; chain = { a: d.a, into: d.into, id: rid('w'), first: d.a, ...(ui.tool === 'curve' ? { pts: [d.a] } : {}) }; ui.chain = d.a; ui.chainPts = chain.pts || null; setState('chain'); paint(); return;
     }
@@ -1721,7 +1728,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && catalog.open) { catalog.show(false); return; }
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
-  if (mod && k === 'z') { e.preventDefault(); if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } doUndo(); return; }
+  if (mod && k === 'z') { e.preventDefault(); backOne(); return; }
   if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn), ...Object.keys(state.stairs || {}), ...Object.keys(state.shapes || {})].filter((id) => !entity(id).hide)); return; }
   if (mod && k === 'd') { e.preventDefault(); run(duplicateOp(state, selIds())); return; }
   if (mod && k === 'c') { const c = copyOf(state, selIds()); if (c) { clip = c; toast(`Copied ${what(state, selIds())}`); } return; }
@@ -1844,6 +1851,17 @@ function rotateSelected(dir = 1) {
   run(rotateOp(state, ids, dir > 0 ? -90 : 90), false);
 }
 
+// what a finger ends with a button (finger.js): Enter while a line, a stair or a curve is under way, Esc for what is only being held
+function underWay() {
+  if (ui.in3d || drag || elev) return null; if (ui.numPrompt === 'Offset' && ui.sel && state.walls[ui.sel]) return { t: 'Done', field: 'How far, like 12 or 3\'6', go: (v) => { if (!v.trim()) { ui.numeric = null; ui.numPrompt = null; paint(); studio.sync(); return; } ui.numeric = v; applyNumeric(); studio.sync(); } };
+  if (placing) return { t: 'Cancel', go: disarm }; if (chain) return { t: chain.was || chain.pts?.length > 1 ? 'Done' : 'Cancel', go: endChain };
+  const D = ui.stairDraft, end = () => { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; pull.why = null; paint(); studio?.tray?.say?.(); };
+  if (D && ui.tool === 'stair') return D.pts?.length > 1 || D.runs?.length ? { t: 'Done', go: () => { if (!ui.stairFree || !pull.finish()) finishStair(); } } : { t: 'Cancel', go: end };
+  if (D && ui.tool === 'lift') return { t: 'Cancel', go: end }; if (ui.circle) return { t: 'Cancel', go: backOne }; return null;
+}
+// Undo while something is being drawn takes the last point of it back
+function backOne() { if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } if (ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
+  if (chain) { const { was } = chain; if (!was) { endChain(); return; } doUndo(); chain = { ...was, id: rid('w'), op: null }; ui.chain = was.a; ui.snap = null; setState('chain'); paint(); return; } doUndo(); }
 function doUndo() { if (asking) { leaveIt(); return; } const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set'); }
 function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo'); }
 // the newest step, when that is where we stand; and a level's height, slab or name put back or done again with its step
@@ -2486,7 +2504,7 @@ $('file').onchange = async (e) => {
     // the drawing that was open is put aside first, and offered again: opening a file never replaces work
     const blank = project.levelOrder.length === 1 && !hist.branch(L()).ops.length && Object.keys(project.branches).length === 1;
     if (!blank) { hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not opened: no room to keep the drawing you have'); return; } }
-    openProject(p); renderLevels(); ui.sel = null; recompute(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar();
+    openProject(p); renderLevels(); ui.sel = null; recompute(); fit(); paint(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar();
   } catch { toast("That file isn't a Stroom project"); }
 };
 
@@ -2507,7 +2525,7 @@ const api = {
   get site() { return siteSt.data; }, get level() { return lv.activeLevel(project); }, get canRedo() { return L().head < hist.branch(L()).ops.length || !!hist.branch(L()).redo?.length; }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
   problems: () => { const rank = (c) => (c.level === 'hard' ? 0 : c.kind === 'geometry' ? 1 : c.kind === 'note' ? 2 : 3); return A.checks.filter((c) => (c.kind !== 'code' || ui.lens.code || c.tag === 'access') && (c.tag !== 'access' || ui.lens.access)).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]); },
   rooms: () => A.rooms.filter((r) => r.area >= 6 && !r.out), levels: () => lv.levelList(project).map((l) => ({ id: l.id, name: l.name, height: l.height, index: l.index, up: l.elev ? `+${ftIn(l.elev)}` : '0', twin: lv.twinsOf(project, l.id).length > 1 && l.id !== project.activeLevel && lv.sourceOf(project, l.id) === lv.sourceOf(project, project.activeLevel) })),
-  undo: doUndo, redo: doRedo, disarm, toggle3D, showElevation, setTool, arm, run, commit, previewOp, drop: () => { preview = null; paint(); renderTop(); },
+  undo: backOne, redo: doRedo, underWay, get reach() { return reach(); }, disarm, toggle3D, showElevation, setTool, arm, run, commit, previewOp, drop: () => { preview = null; paint(); renderTop(); },
   // what the checks would say after an op, without making it: for the suggestions the card offers
   after: (op) => { const s = cloneState(state); applyOp(s, stamp(op)); return analyze(s, aopts(s)); }, paint, renderAll, toast, fit: () => { fit(); if (ui.in3d) { v3d?.resize(); v3d?.frame(shapes.spread()); } paint(); }, settled: () => { ui.rounds = roundHandles(); paint(); },
   // all of the plan is in the window, at about the size it would be shown at: nobody zoomed in on a part of it, or far out
@@ -2550,7 +2568,7 @@ const api = {
 };
 
 // ---------- misc ----------
-function toast(t) { if (studio) return studio.say(t); const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
+function toast(t) { t = said(t); if (studio) return studio.say(t); const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function ftIn(inches) { const f = Math.floor(inches / 12), i = inches % 12; return i ? `${f}′-${i}″` : `${f}′`; }
 // to the nearest quarter inch: 2′-7½″

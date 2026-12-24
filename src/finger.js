@@ -1,0 +1,48 @@
+// finger.js: Stroom by finger, on a tablet or a phone (docs/geometry/STAIRS.md, section 9). What a mouse does with a double-click, a right-click, Shift or a key has one way here:
+//   a tap                 a click. What is put down with one tap goes down where the finger is lifted, so it can slide to its place first, and a second finger zooms instead
+//   two taps              a double-click, also in browsers that do not say so
+//   Done, or Cancel       Enter, Esc and the right-click: a button over the tray while something is being drawn or placed. Undo takes the last point back meanwhile
+//   a finger held still   on the plan: Shift-click, one more thing picked or one less. On a button: its name, and the button is not pressed
+import { h } from './studio/dom.js';
+export const finger = { on: matchMedia('(pointer: coarse)').matches };
+const SLOP = 10, HOLD = 480;
+// how much farther a finger reaches than the pointer of a mouse, and how far either moves before it drags
+export const reach = () => (finger.on ? 1.9 : 1), slop = (e) => (e.pointerType === 'touch' ? SLOP : 4);
+addEventListener('pointerdown', (e) => { finger.on = e.pointerType === 'touch'; }, true);
+
+// two taps on one spot. The browser's own double-click after a touch is dropped, so that it is never made twice
+{
+  let last = null, down = null, until = 0;
+  addEventListener('pointerdown', (e) => { down = e.pointerType === 'touch' && e.isPrimary ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
+  addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'touch') return; until = performance.now() + 700; const d = down; down = null; if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > SLOP || e.timeStamp - d.t > 350) { last = null; return; }
+    if (!last || e.timeStamp - last.t > 380 || Math.hypot(e.clientX - last.x, e.clientY - last.y) > 26) { last = { x: e.clientX, y: e.clientY, t: e.timeStamp }; return; }
+    last = null; const to = e.target, at = { bubbles: true, cancelable: true, view: window, detail: 2, clientX: e.clientX, clientY: e.clientY }; setTimeout(() => to.isConnected && to.dispatchEvent(new MouseEvent('dblclick', at)));
+  }, true);
+  addEventListener('pointercancel', () => { last = down = null; }, true);
+  addEventListener('dblclick', (e) => { if (e.isTrusted && performance.now() < until) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+}
+
+// a finger that stays where it is; whoever asked calls the answer off when it moves
+export function held(f) { const t = setTimeout(f, HOLD); return () => clearTimeout(t); }
+
+// what is said on the screen, in the words of a finger
+const WORDS = [
+  [/Double-click or press Enter at the top\. Backspace takes a point back/, 'Done ends it at the top. Undo takes a point back'], [/Enter finishes the stair, Backspace takes back a run/, 'Done finishes the stair, Undo takes back a run'], [/, or press Enter: the last run takes the rest/, ', or tap Done: the last run takes the rest'],
+  [/\. Type a number for an exact length, Shift holds the direction/, '. Slide to the spot and let go. Done ends it'], [/\. (Enter|Esc) ends it/, '. Done ends it'], [/ Esc (lets go of it|puts it away|stops)/, ''], [/Type how far, then Enter/, 'Type how far, then Done'], [/⌘Z undoes it/, 'Undo takes it back'],
+  [/Press L to unlock (it|the wall)\.?/, 'Unlock it first'], [/ · R turns · Esc cancels/, ''], [/ · R turns(, M mirrors)?/, ''], [/ · Tab: \d+ here/, ''], [/ \(Tab: \d+ of \d+\)/i, ''], [/ · (Shift both sides|Alt free)/, ''], [/Enter or a click on the number keeps it\. Esc goes back/, 'A tap on the number keeps it'], [/Press \\ for the tools/, 'The round button brings the tools back'], [/Drag to move, or use the buttons/, 'Drag to move. Hold a finger on one more to add it'],
+  [/Point at a wall and click to put it there/, 'Tap a wall to put it there'], [/Click one, or drag it onto the plan/, 'Tap one, then the plan'],
+  [/\bDouble-click\b/g, 'Tap twice'], [/\bdouble-click\b/g, 'tap twice'], [/\bClick(?=\b)/g, 'Tap'], [/\bclick(?=\b)/g, 'tap'], [/\bclicks\b/g, 'taps'], [/\bclicked\b/g, 'tapped'], [/\bPoint at\b/g, 'Slide to'],
+];
+export const say = (t) => (finger.on && t ? WORDS.reduce((s, [a, b]) => s.replace(a, b), `${t}`) : t);
+
+// the button over the tray. `now` says what is under way: { t: 'Done', go }, with `field` when a number has to be typed
+export function bar(stage, now, place) {
+  const go = h('button', { class: 'go', type: 'button' }), i = h('input', { class: 'fi', inputmode: 'text', enterkeyhint: 'done', autocomplete: 'off', spellcheck: 'false' }), el = h('div', { class: 'fing', hidden: true, role: 'group', 'aria-label': 'What you are drawing' }, i, go); stage.append(el); let is = null;
+  const run = () => { const n = is; if (!n) return; n.go(i.value); };
+  go.addEventListener('click', run); i.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); run(); } if (e.key === 'Escape') is?.off?.(); });
+  return { el, sync() {
+    const n = finger.on ? now() : null, was = is; is = n; if (!n) { if (!el.hidden) { el.hidden = true; i.blur(); } return; } if (go.textContent !== n.t) go.textContent = n.t;
+    if (!n.field !== !was?.field || !was) { i.hidden = !n.field; i.value = ''; if (n.field) { i.placeholder = n.field; i.setAttribute('aria-label', n.field); } } const fresh = el.hidden; el.hidden = false; place(el); if (n.field && (fresh || !was?.field)) i.focus({ preventScroll: true });
+  } };
+}

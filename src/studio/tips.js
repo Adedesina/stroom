@@ -1,6 +1,7 @@
 // tips.js: the name of a control, beside the glass it is on and never on it, so it cannot cover the tool next to it. If there is no such
 // place, or another panel is open there, no tip is shown: the controls in an open family carry their names already.
 import { h } from './dom.js';
+import { held } from '../finger.js';
 export function studioTips(stage, signal, rects) {
   const el = h('div', { class: 'tip', 'aria-hidden': 'true' }); stage.append(el); let on = null, wait = 0, last = 0;
   const hide = () => { if (on) last = performance.now(); on = null; clearTimeout(wait); el.classList.remove('on'); };
@@ -10,5 +11,9 @@ export function studioTips(stage, signal, rects) {
     on = b; el.style.left = `${free[0]}px`; el.style.top = `${free[1]}px`; el.classList.add('on');
   };
   const o = { signal }; stage.addEventListener('pointerover', (e) => { const b = e.target.closest?.('[data-tip]'); if (b === on) return; hide(); if (b && e.pointerType !== 'touch') { if (performance.now() - last < 300) show(b); else wait = setTimeout(() => show(b), 420); } }, o);
+  // a finger held on a button: its name, and the button is not pressed when the finger goes
+  let off = null, told = 0; stage.addEventListener('pointerdown', (e) => { const b = e.pointerType === 'touch' && e.target.closest?.('[data-tip]'); off?.(); if (b) off = held(() => { hide(); show(b); told = performance.now(); setTimeout(() => { if (on === b) hide(); }, 2600); }); }, { ...o, capture: true });
+  for (const k of ['pointerup', 'pointercancel', 'pointermove']) stage.addEventListener(k, (e) => { if (e.pointerType === 'touch' && (k !== 'pointermove' || Math.hypot(e.movementX, e.movementY) > 6)) { off?.(); if (told && k === 'pointerup') { told = performance.now(); setTimeout(() => (told = 0), 80); } } }, { ...o, capture: true });
+  stage.addEventListener('click', (e) => { if (told) { told = 0; e.stopPropagation(); e.preventDefault(); } }, { ...o, capture: true });
   stage.addEventListener('focusin', (e) => { const b = e.target.closest?.('[data-tip]'); hide(); if (b?.matches(':focus-visible')) show(b); }, o); for (const k of ['pointerdown', 'pointerleave', 'focusout', 'keydown']) stage.addEventListener(k, (e) => { if (k !== 'keydown' || e.key === 'Escape') hide(); }, o); return { hide, el };
 }

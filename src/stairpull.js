@@ -129,10 +129,10 @@ export class StairPull {
   }
   over(pl, p) { return pl.landings.some((l) => l.flow && l.flow.pts.some((q, i, all) => i && far(q, p) + far(all[i - 1], p) < far(q, all[i - 1]) + 0.4)); }      // on the way over a landing: its own dots are there
   // what the pointer would take hold of there
-  hit(p, tol = 9) {
+  hit(p, tol = 9 * (this.S.reach || 1)) {
     if (!this.id || !this.mine || this.S.ui.tool !== 'select' || this.in3d) return null; const q = [p.x, p.y], t = tol * this.px, pl = this.plan(); if (!pl) return null; let best = null; const RANK = { pt: 0, on: 0, land: 0, deep: 0.1, tail: 0.15, wide: 0.3 };
     for (const h of this.handles(pl)) { const d = far(h.p, q) / t + RANK[h.kind]; if (far(h.p, q) < t && (!best || d < best.d)) best = { ...h, d }; } if (best) return best;
-    const n = nearest(pl, q), f = n && pl.frames[n.run], y = n?.y, l = 6 * this.px; if (!n) return null;
+    const n = nearest(pl, q), f = n && pl.frames[n.run], y = n?.y, l = 6 * (this.S.reach || 1) * this.px; if (!n) return null;
     if (f.line && n.u > 0.02 && n.u < 0.98 && n.d < l) return { kind: 'pt', add: true, k: n.run, t: n.t, p: runPoint(f, n.t) };
     if (n.u > 0.02 && n.u < 0.98) for (const [side, h, s] of [['l', n.half[0], -1], ['r', n.half[1], 1]]) if (Math.abs(y * s - h) < l) return { kind: 'wide', add: true, k: n.run, side, t: n.u, p: runPoint(f, n.t, s * h) };
     if (!pl.say) for (const x of ['l', 'r']) { const F = this.st.build?.side?.[x]?.on && this.footOf(pl, x); if (!F) continue; const N = F.w.N.filter((z) => z.out).map((z) => mix(z.i, z.o, 0.5)); let b = Infinity, at = 0; N.forEach((z, i) => { const d = far(z, q); if (d < b) { b = d; at = i; } }); if (b < Math.max(l, F.th / 2)) return { kind: 'on', add: true, x, p: N[at], j: at, N }; }
@@ -140,7 +140,7 @@ export class StairPull {
   }
   hint(p) { const h = this.hit(p); const was = this.hot; this.hot = h; if (!h) { if (was) this.S.paintSoon(); return null; } return { x: p.x, y: p.y, text: h.kind === 'land' ? 'pull to move the landing along · double-click takes it out' : h.kind === 'deep' ? 'pull to make the landing deeper' : h.kind === 'tail' ? 'pull to run this wall on' : h.kind === 'wide' ? `${h.add ? 'pull the edge out here' : 'pull to widen'} · Shift both sides` : h.add ? 'pull to add a dot' : h.kind === 'pt' && (h.i === 0 || h.i === h.last) ? `pull the ${h.i ? 'top' : 'foot'}` : 'pull to bend · double-click takes it away' }; }
   down(p, e) {
-    this.fresh = false; const h = this.hit(p, e.pointerType === 'touch' ? 18 : 9); if (!h) return false; const pl = this.plan(), st = this.st; if (st.lock) { this.S.toast('Locked. Press L to unlock it.'); return true; } this.d = { ...h, st, pl, grab: sub(h.p, [p.x, p.y]) }; this.why = null; return true;
+    this.fresh = false; const h = this.hit(p); if (!h) return false; const pl = this.plan(), st = this.st; if (st.lock) { this.S.toast('Locked. Press L to unlock it.'); return true; } this.d = { ...h, st, pl, grab: sub(h.p, [p.x, p.y]) }; this.why = null; return true;
   }
   // the set this pull makes with the pointer at p
   setAt(d, p, { alt = false, shift = false } = {}) {

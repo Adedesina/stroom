@@ -156,7 +156,7 @@ export function draw(cv, view, s, A, ui) {
   for (const pl of ui.stairsDown || []) drawStair(pl, false);
   for (const pl of A.stairs || []) drawStair(pl, true);
   if (ui.stairGhost) drawStair(ui.stairGhost, true, true);
-  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16, 11, ui.stairTip.bad ? RED : INK, 600);
+  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16 - (ui.lift || 0), 11, ui.stairTip.bad ? RED : INK, 600);
 
   // daylight lens
   if (!SH && ui.lens.daylight) {
@@ -459,7 +459,7 @@ export function draw(cv, view, s, A, ui) {
   if (ui.chainPts) for (const q of ui.chainPts) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(X(q[0]), Y(q[1]), 4, 0, Math.PI * 2); g.fill(); g.stroke(); }
   if (ui.chain) { const x = X(ui.chain[0]), y = Y(ui.chain[1]); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }
   if (ui.hover) {
-    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
+    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14 - (ui.lift || 0); g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
     const w = g.measureText(ui.hover.text.toUpperCase()).width + 12; g.letterSpacing = '0px';
     g.fillStyle = ui.hover.bad ? RED : INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
     g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);

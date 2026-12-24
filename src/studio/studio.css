@@ -506,3 +506,20 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .gone { display: none !important; } .studio .tac-stairs .tr-f.bad { max-width: none; }
 .studio .eyes { display: flex; gap: 6px; } .studio .eyes[hidden] { display: none; }
 .studio .tr-in > [hidden] { display: none; }
+
+/* ---- by finger, and on a narrow screen (finger.js) ---- */
+.fing { position: absolute; z-index: 6; translate: -50% -100%; display: flex; align-items: center; gap: 6px; pointer-events: auto; } .fing[hidden], .fing [hidden] { display: none; }
+.studio .fing .go { height: 44px; min-width: 96px; margin: 0; border: 0; border-radius: 22px; padding: 0 22px; background: #111211; color: #fff !important; font: 600 15px/44px var(--sans); box-shadow: 0 2px 10px rgba(17, 18, 17, .22); } .night .studio .fing .go, .studio.dark .fing .go { background: #fff; color: #111211 !important; }
+.studio .fing .fi { width: 190px; height: 44px; margin: 0; padding: 0 16px; border-radius: 22px; text-align: left; font: 500 16px/44px var(--sans); background: #fff; color: #111211; box-shadow: 0 2px 10px rgba(17, 18, 17, .22); }
+.studio .kn-v { cursor: text; }
+@media (pointer: coarse) { .studio .fi, .studio .kn-in, .studio .find { font-size: 16px; } }      /* below 16 px an iPad zooms the page when a field is tapped */
+@media (max-width: 1100px) { .studio .home .lvl .quiet { display: inline; } }
+@media (max-width: 860px) {
+  .studio .tac { left: 8px !important; right: 8px; max-width: none; width: auto; } .studio .tray-r { justify-content: safe center; padding: 9px 0 3px; margin-top: -7px; } .studio .tac-view .day-r { overflow-x: auto; scrollbar-width: none; justify-content: safe center; } .studio .tac-view .day-r > * { flex: none; } .studio .tr-in { min-width: 0; grid-template-columns: minmax(0, 1fr); } .studio .tray-r > *, .studio .tac .mid > * { flex: none; }
+}
+@media (max-width: 620px) {
+  .studio .home { left: 8px; top: 8px; padding: 0 4px; } .studio .home #sJob { padding: 0 4px; } .studio .home #sJob b { display: none; } .studio .home .lvl { padding: 0 4px; } .studio .home .lvl .quiet { max-width: 74px; } .studio .views { right: 8px; top: 8px; padding: 0 4px; gap: 0; } .studio .views .rule { margin: 12px 1px; } .studio .views .b { width: 33px; } .studio .home .b { width: 32px; }
+  .studio .dock { bottom: 8px; width: calc(100vw - 16px); padding: 5px 4px; gap: 0; } .studio .dock .ti { flex: 1 1 0; width: auto; min-width: 0; } .studio .dock .ti > span { font-size: 9px; letter-spacing: -.02em; }
+  body .studio.tactile ~ .say { top: 60px; width: max-content; max-width: calc(100vw - 24px); } .studio .tac { bottom: 72px; } .studio .shelf-p { bottom: 72px; }
+  .studio .ctx, .studio .ctx.more { width: calc(100vw - 16px); padding: 11px 14px 9px; } .studio .ctx .fs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; } .studio .ctx.more .fs { grid-template-columns: minmax(0, 1fr); } .studio:has(.tac) .ctx:not(.more) .fs { display: none; } .studio .ctx .fi { width: 84px; }
+}
