@@ -14,6 +14,7 @@ import { builtSoon, edgesOf } from './built.js';
 import { clipMesh, normals } from './loft.js';
 import { railMesh, stairMesh } from './stairs.js';
 import { liftMesh } from './liftparts.js';
+import { garagesOf, garageMesh } from './garage.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -351,7 +352,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     const active3dSel = (id) => isSel(id);
     // a lift: its car standing at the lowest level; the shaft shows as the holes through the slabs and the walls around it
-    const liftMats = { car: 0xe3e1db, door: 0xaeb3b6, steel: 0x7d8287, weight: 0x5f6468, machine: 0x4f5357 }, liftMt = {}, liftM3 = (k) => (liftMt[k] ||= mk(liftMats[k] ?? 0xc9c5bc));
+    const liftMats = { car: 0xe3e1db, door: 0xaeb3b6, steel: 0x7d8287, weight: 0x5f6468, machine: 0x4f5357, track: 0x8b9094, spring: 0x5f6468 }, liftMt = {}, liftM3 = (k) => (liftMt[k] ||= mk(liftMats[k] ?? 0xc9c5bc));
+    const addGarages = (geo, y, up) => { for (const g of garagesOf(geo)) { const by = {}; for (const q of garageMesh(g, { top: up })) (by[q.part] ||= []).push(q);
+      for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(g.id) ? selM : part === 'leaf' ? wallM : liftM3(part)); m.castShadow = m.receiveShadow = true; m.userData.garage = g.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } } };
     // a lift with a drive: its real parts (liftparts.js); one from an older drawing: its car, as it always was. up: nothing higher than this
     const addLifts = (plans, y, up = null) => { for (const pl of (plans || []).filter((p) => p.drive)) { const by = {}; for (const q of liftMesh(pl, { top: up == null ? null : up - y * 12 })) (by[q.part] ||= []).push(q);
       for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : ['pit', 'head', 'room'].includes(part) ? floorM : liftM3(part)); if (up == null) topFt = Math.max(topFt, y + Math.max(...list.flatMap((q) => q.v.map((p) => p[2]))) / 12); m.castShadow = m.receiveShadow = true; m.userData.lift = pl.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } }
@@ -359,13 +362,13 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
       const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
     } };
-    if (!ST) { addWalls(A, 0, null, true, cut); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0, cut ? 100 : null); }
+    if (!ST) { addWalls(A, 0, null, true, cut); addGarages(A.geo, 0, cut ? CUT * 12 : null); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0, cut ? 100 : null); }
     else {
       ST.levels.forEach((l, i) => {
         if (i > ST.cur && (cut || !ST.whole && i > (ST.upto ?? 0))) return;
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
         addSlab(ST.slabs[i], y - l.slab / 12, y);
-        if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur);
+        if (LA) { addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur); addGarages(LA.geo, y, cut && i === ST.cur ? CUT * 12 : null); }
         addStairs(i === ST.cur ? A.stairs : l.stairs, y); addLifts(l.lifts, y, ST.whole && !cut ? null : ST.levels[cut ? ST.cur : Math.max(ST.cur, ST.upto ?? 0)].elev + (cut ? 100 : ST.levels[Math.max(ST.cur, ST.upto ?? 0)].clear));
       });
       const top = ST.levels[ST.levels.length - 1];

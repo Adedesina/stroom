@@ -18,6 +18,7 @@ import { isSolid, EXTRA } from './form.js';
 import { builtLevel, project } from './built.js';
 import { fmtIn, parseLength } from './units.js';
 import { DOOR_H } from './prisms.js';
+import { RULES } from './rules.js';
 
 const MIN = 6, DOOR_IN = 80, r6 = (v) => Math.round(v * 1e6) / 1e6, M = (inches) => (inches * 0.0254).toFixed(2) + ' m', both = (i) => `${fmtIn(i)} · ${M(i)}`;
 // as high as it is really built: a wall typed taller than its level stops under the slab above, in 3D and in IFC too
@@ -43,7 +44,7 @@ export function openElevation(app, wallId, sel = null) {
   // the solid walls in line on the levels above, and how many of those levels are drawn here: as many as an opening reaches, or as asked for
   let up = [], asked = null; const floors = () => Math.min(up.length, Math.max(asked ?? 1, ...opens().map((o) => up.filter((u) => o.head > u.z0 + 0.05).length)));
   const shownUp = () => up.slice(0, floors()), reachH = () => { const u = shownUp(); return u.length ? u[u.length - 1].z1 : builtH(st(), wall()); }, mostH = () => (up.length ? up[up.length - 1].z1 : builtH(st(), wall()));
-  const opens = (s = st()) => [...Object.values(s.wins).filter((o) => o.wall === wallId), ...Object.values(s.doors).filter((o) => o.wall === wallId).map((o) => ({ ...o, door: true, sill: 0, head: DOOR_IN }))];
+  const opens = (s = st()) => [...Object.values(s.wins).filter((o) => o.wall === wallId), ...Object.values(s.doors).filter((o) => o.wall === wallId).map((o) => ({ ...o, door: true, sill: 0, head: o.up ? o.head : DOOR_IN }))];
   const cur = () => { const id = app.sel(), o = id && st().wins[id]; return o && o.wall === wallId ? o : null; };
   const rowOf = (o) => (o?.row ? st().rows?.[o.row] : null);
 
@@ -126,6 +127,8 @@ export function openElevation(app, wallId, sel = null) {
       g.setLineDash(B && B.some((b) => !b.ok) ? [5, 3] : []); g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = !!B?.some((b) => !b.ok) || c && inBad({ ...c, walls: 0 }); g.strokeStyle = bad ? '#c8402f' : mine ? BLUE : kin ? (full ? '#6b6c67' : '#7fabf0') : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; if (!quiet(o) || bad) g.stroke(); g.setLineDash([]); if (B?.some((b) => !b.ok)) text('not cut', X(o.s + o.width / 2), Z(Math.max(o.sill ?? 0, Math.min(...B.filter((b) => !b.ok).map((b) => Math.max(b.lo, o.sill ?? 0)))) + 14), { c: '#c8402f', size: 10 }); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
     if (see) for (const [heavy, wd, c] of [[false, 0.8, '#55564f'], [true, 1.2, '#111211']]) { g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); for (const l of see) if ((l.cls !== 'sharp') === heavy) { g.moveTo(X(l.a[0] / CELL_IN), Z(l.a[1])); g.lineTo(X(l.b[0] / CELL_IN), Z(l.b[1])); } g.stroke(); }
     g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); g.lineWidth = 2; line(Math.min(x0 - 40, 12), Z(0), Math.max(x1 + 40, V.w - 12), Z(0));
+    // a garage door, square on: the lines between its sections, the ribs of a curtain, or one leaf with its handle
+    for (const o of list) if (o.up) { const a = X(o.s), b = X(o.s + o.width), l = Math.min(a, b), r = Math.max(a, b), m = (l + r) / 2, D = RULES.garageDrawn; g.save(); g.globalAlpha = 0.7; g.strokeStyle = '#111211'; g.lineWidth = 0.8; const n = o.up === 'sectional' ? Math.max(3, Math.ceil(o.head / D.section)) : o.up === 'rollup' ? Math.round(o.head / 3) : 1; for (let i = 1; i < n; i++) line(l, Z((o.head * i) / n), r, Z((o.head * i) / n)); g.lineWidth = 2.2; if (o.up === 'swingup') line(m - 8, Z(36), m + 8, Z(36)); g.restore(); }
     // the doors the lifts cut here (lifts.js), square on: two leaves that meet in the middle. They belong to the lift, so they are seen, not picked
     for (const q of app.A()?.liftDoors || []) if (q.wall === wallId && q.valid) { const p = X(q.s0), n = X(q.s1), z = Z(DOOR_H * 12), l = Math.min(p, n), k = Math.abs(n - p); g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.fillRect(l, z, k, Z(0) - z); g.restore(); g.fillStyle = 'rgba(125,130,135,.22)'; g.fillRect(l, z, k, Z(0) - z); g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.strokeRect(l, z, k, Z(0) - z); line(l + k / 2, z, l + k / 2, Z(0)); text('Lift', l + k / 2, z + 14, { size: 10 }); }
     // walls that meet this one half way: dashed

@@ -13,8 +13,9 @@ import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
 import { frame } from './openings.js';
 import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
-import { wallPrisms, shapesOf, DOOR_H, CUT } from './prisms.js';
+import { wallPrisms, shapesOf, doorTop, CUT } from './prisms.js';
 import { liftMesh } from './liftparts.js';
+import { garagesOf, garageMesh } from './garage.js';
 
 export { READY };
 export const SHARP = 1.5;      // degrees: two surfaces that turn by less than this at their joint run on into each other
@@ -38,7 +39,7 @@ const inch = ([x, y]) => [x * CELL_IN, y * CELL_IN];
 function holeOf(g, o, H) {
   // where it is along the wall: as solved, or read off its cut (an opening in a square wall is kept as places on the grid)
   const F = frame(g.w), T = g.t * CELL_IN, on = o.s0 != null && (o.s1 ?? o.width) != null ? [o.s0, o.s1 ?? o.s0 + o.width] : (o.cut || o.rings?.flat() || []).map((p) => F.along(p)), s0 = Math.min(...on), s1 = Math.max(...on); if (!o.form?.ok && !(s1 > s0)) return { say: 'its place on the wall is not known' };
-  const q = o.form?.ok ? o.form.o : { s: s0, s0, width: s1 - s0, sill: o.kind === 'window' ? o.sill ?? 30 : 0, head: o.kind === 'window' ? o.head ?? 84 : DOOR_H * 12, ...(o.shape ? { shape: o.shape } : {}) };
+  const q = o.form?.ok ? o.form.o : { s: s0, s0, width: s1 - s0, sill: o.kind === 'window' ? o.sill ?? 30 : 0, head: o.kind === 'window' ? o.head ?? 84 : doorTop(o) * 12, ...(o.shape ? { shape: o.shape } : {}) };
   const f = formOf(q, T); if (f.say) return f; const past = Math.max(0.6, T * 0.02), m = cutSolid(q, T, bends(F, q, f.lo, f.hi), past); return m.say ? m : inches(mapped(m, inWall(F, q, T)));
 }
 const flatBox = (m) => m.v.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
@@ -95,7 +96,7 @@ function make(geo, clearIn) {
     let z = 0; for (const h of hs) { if (h - z < 1e-6) continue; const R = union(set.filter((g) => g.H >= h).flatMap(whole)); for (const m of raised(R, z, h, smooth)) if (m.say) wrong.push(m.say); else parts.push(m); z = h; }
     if (!parts.length) continue; const holes = [];
     for (const g of set) for (const o of g.openings) {
-      if (!g.w || (o.form && !o.form.ok)) { if (!g.w || !o.rings?.length) { if (o.rings?.length) for (const m of raised(o.rings, o.kind === 'window' ? o.sill ?? 30 : -1, o.kind === 'window' ? o.head ?? 84 : DOOR_H * 12, () => false)) if (!m.say) holes.push(m); continue; } }
+      if (!g.w || (o.form && !o.form.ok)) { if (!g.w || !o.rings?.length) { if (o.rings?.length) for (const m of raised(o.rings, o.kind === 'window' ? o.sill ?? 30 : -1, o.kind === 'window' ? o.head ?? 84 : doorTop(o) * 12, () => false)) if (!m.say) holes.push(m); continue; } }
       let m = holeOf(g, o, g.H); if (m.say) { wrong.push(`${o.id}: ${m.say}`); continue; }
       // a wall that stands in the way keeps its own part: the opening is in its host only
       const box = flatBox(m).map((x) => x / CELL_IN), other = G.filter((x) => x.id !== g.id && !o.also?.some((a) => (a.id || a) === x.id) && x.rings.length && meet(ringBox(x.rings), box)).flatMap((x) => { const R = intersect(x.rings, [[[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]]); return R.filter((r) => Math.abs(ringArea(r)) > 1e-3); });
@@ -200,7 +201,9 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   const smooth = smoothOf([...LA.geo.walls.values()]), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
   for (const p of fillOf(LA.geo, clearIn)) out.push({ ...p, mesh: up(p.mesh) });
   for (const st of LA.stairs || []) { for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
-  for (const pl of LA.lifts || []) for (const q of liftMesh(pl, { top: LA.liftTop ?? null })) out.push({ mesh: up({ v: q.v.map(([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]), t: q.t.map((t) => { const n = [...t]; n.s = 1; return n; }) }), mat: 'stair', id: pl.id });
+  const solid = (q, mat, id) => out.push({ mesh: up({ v: q.v.map(([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]), t: q.t.map((t) => { const n = [...t]; n.s = 1; return n; }) }), mat, id });
+  for (const pl of LA.lifts || []) for (const q of liftMesh(pl, { top: LA.liftTop ?? null })) solid(q, 'stair', pl.id);
+  for (const g of garagesOf(LA.geo)) for (const q of garageMesh(g)) solid(q, 'frame', g.id);
   if (furn) for (const p of LA.furn || []) { if (p.f?.hide) continue; const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (slab) for (const [rings, z0, z1] of slab) block(rings, z0, z1, 'slab');
   return out;

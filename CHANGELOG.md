@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet · garage doors
+- **Garage door** is a new tile in Opening, next to Door, Window and Arch. Choose how it opens: **sectional** (panels that run back under the ceiling), **roll-up** (a curtain that rolls onto a barrel) or **swing-up** (one leaf that tilts out and up). Then click a wall.
+- It starts at 9 ft by 7 ft. Turn the knobs or type its width and height. You can change how it opens, or which side it opens into, at any time.
+- The plan shows the door closed, and dashed the place it takes overhead when it is open. A swing-up door also shows the ground its foot swings over in front.
+- 3D, the section and the wall square on show the real parts: panels, curtain, tracks, barrel, spring. The hole in the wall is as high as the door.
+- When the door has no room to open, Stroom says so in amber: too little height over it, or a wall beside or behind it. The room each kind needs comes from makers' published sheets. Nothing is stopped or moved.
+- Garage doors go into the IFC file as doors that roll up, run overhead or swing up.
+- Doors in older drawings are as they were.
+
 ## Not released yet · lifts of their own
 - **Lifts** has its own button, next to Stairs (press U). The lift is no longer a choice inside Stairs.
 - A lift now has a kind: **machine-room-less** (its machine hangs in the top of the shaft), **traction** (a machine room above the shaft) or **hydraulic** (two jacks push the car, with a machine room beside the shaft). Pick it before you place the lift, or change it later. Each kind brings its own shaft size, pit and height over the top floor, taken from published planning sheets, and the tray shows the lift cut through, to scale in your building.

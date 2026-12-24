@@ -74,6 +74,13 @@ export const RULES = {
   liftDoor:     r({ value: 42, text: 'Lift door at least 42 in clear when centred', source: '2010 ADA Standards, Table 407.4.1' }),
   liftStretcher: r({ value: 84, width: 24, text: 'In a building of four or more storeys one car holds a 24 × 84 in stretcher lying flat', source: 'IBC 3002.4' }),
   liftLanding:  { value: 60, text: 'Clear floor in front of a lift door, 60 in deep', source: 'Design default: a 60 in wheelchair turning circle', status: 'design rule' },
+  // Garage doors (2026-12-24): the room each kind needs. value = over the opening. Read 24 Dec 2026
+  garageSectional: { value: 12, side: 4.5, back: 16, radius: 12, text: 'Sectional garage door on a 12 in track: 12 in over the opening, 4½ in each side, and its own height plus 16 in behind it', source: 'Clopay, garage door track options: standard radius track', status: 'read on the maker\'s page' },
+  garageRollup:  { value: 19, side: 6, steps: [[96, 19], [120, 20], [168, 20.5]], text: 'Roll-up garage door: 19 in over an opening up to 8 ft high, 20 in up to 10 ft, 20½ in up to 14 ft, and 6 in each side', source: 'Janus International, 1950HD rolling sheet door installation instructions (pushed up by hand)', status: 'read in the maker\'s sheet' },
+  garageSwing:   { value: 5.5, side: 2, out: 0.5, text: 'Swing-up garage door: 5½ in over the opening (140 mm; the maker has fittings for less), 2 in each side (50 mm), and clear ground in front, as its foot swings out', source: 'B&D Tilt-A-Dor fittings guide. It gives no figure for the swing: half the door\'s height is worked out here for a leaf hung at its middle', status: 'headroom and sideroom read in the maker\'s guide; the swing is to verify with the maker' },
+  garageSize:    { value: 108, height: 84, text: 'A garage door for one car starts at 9 ft wide and 7 ft high', source: 'usual US sizes, recalled', status: 'recalled, to verify' },
+  garageDrawn:   { value: 2, leaf: 2, section: 21, curtain: 1, lap: 1.2, track: 3.5, text: 'Parts of a garage door drawn at a usual size: a 2 in leaf in sections of at most 21 in, a 1 in curtain, 2 in tracks', source: 'Stroom drawing sizes; the 30 mm a swing-up leaf laps its opening each side is from the B&D guide. Not for ordering', status: 'drawing size, not from a maker' },
+  garageRoom:    { value: 0, text: 'A garage door needs free room over it, beside it and behind it to open', source: 'the maker\'s figures for its kind, above', status: 'worked out from the drawing' },
   // How a lift is driven (2026-12-24): the room each kind needs round its car. All from published planning sheets, read 24 Dec 2026.
   //   wide, deep   the shaft's clear inside over the car's clear inside     pit   below the lowest floor
   //   over         from the top floor it serves to the shaft's ceiling, or to the machine room's floor
@@ -96,7 +103,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'garageRoom'];
 const NOTES = ['liftTravel', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 

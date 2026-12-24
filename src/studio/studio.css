@@ -279,6 +279,7 @@ body .studio ~ .say { top: 74px; }
 :where(.studio) .tls.two { flex-direction: column; }
 :where(.studio) .tile { display: grid; justify-items: center; align-content: center; gap: 5px; width: 66px; height: 74px; border-radius: 18px; transition: background 120ms, transform 160ms var(--ease); }
 :where(.studio) .tls.two .tile { width: 78px; height: 46px; gap: 2px; }
+.studio .tile[data-k=garage] { width: 80px; }
 :where(.studio) .tl-a { display: grid; place-items: center; height: 38px; }
 :where(.studio) .tls.two .tl-a { height: 24px; }
 :where(.studio) .tl-t { font: 500 11px/1 var(--sans); }

@@ -1,4 +1,5 @@
 import { EXTRA } from './form.js';
+import { RULES } from './rules.js';
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS, wallT } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
@@ -221,7 +222,7 @@ function applyOne(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
@@ -268,7 +269,7 @@ export function describeOp(op, names = {}) {
     case 'moveWall': return 'Moved a wall';
     case 'editWall': return op.label || 'Changed a wall';
     case 'delWall': return 'Removed a wall';
-    case 'addDoor': return 'Added a door';
+    case 'addDoor': return op.up ? 'Added a garage door' : 'Added a door';
     case 'setDoor': return op.label || (op.set && (op.set.s != null || op.set.wall) ? 'Moved a door' : op.set && op.set.width ? 'Changed a door width' : 'Flipped a door');
     case 'delDoor': return 'Removed a door';
     case 'addWin': return 'Added a window';

@@ -11,6 +11,7 @@
 //              or 'flat' (straight panes, each at most 36 in).
 import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
 import { minus, joined, shadow } from './csg.js';
+import { garageShape } from './garage.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
 import { shaped, outline, facets } from './profile.js';
 import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
@@ -308,7 +309,7 @@ function cutters(s, w, side, far) {
   const F = frame(w), T = wallT(w) * CELL_IN, out = [];
   for (const [q, kind] of [...Object.values(s.wins || {}).filter((q) => !isSolid(q)).map((q) => [q, 'window']), ...Object.values(s.doors).map((q) => [q, 'door'])]) {
     if (q.wall !== w.id || q.s == null) continue; const g = openingGeom(s, q, kind); if (!g?.valid) continue;
-    const W = q.width * CELL_IN, P = kind === 'door' ? [[0, 0], [W, 0], [W, 80], [0, 80]] : g.form?.ok ? formOf(g.form.o, g.form.T).L.at(side === 1 ? 0 : T) : facets(outline(q), 0.05), m = plate(P, [], -1, far); if (m.say) continue;
+    const W = q.width * CELL_IN, P = kind === 'door' ? [[0, 0], [W, 0], [W, q.up ? q.head : 80], [0, q.up ? q.head : 80]] : g.form?.ok ? formOf(g.form.o, g.form.T).L.at(side === 1 ? 0 : T) : facets(outline(q), 0.05), m = plate(P, [], -1, far); if (m.say) continue;
     const us = P.map((p) => p[0]), o = { s0: q.s, side }, to = onFace(F, o, T); out.push(mapped(split(m, 0, bends(F, o, Math.min(...us), Math.max(...us))), (p) => { const r = to(p); return [r[0] * CELL_IN, r[1] * CELL_IN, r[2]]; }));
   }
   return out;
@@ -359,7 +360,8 @@ export function openingGeom(s, o, kind) {
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
   if (o.off) for (const p of [A, B]) { const n = F.at(p === A ? s0 : s1).n; p[0] += n[0] * o.off; p[1] += n[1] * o.off; }      // a door that stands with its glass, off the wall's middle
   if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
-    if (o.width * CELL_IN <= LEAF_MAX) doorShape(g, A, B, side);
+    if (o.up) garageShape(g, o, A, B, side);
+    else if (o.width * CELL_IN <= LEAF_MAX) doorShape(g, A, B, side);
     else {      // a pair: one leaf hung on each jamb, meeting in the middle
       const M = mul(add(A, B), 0.5); g.hinge = 0; doorShape(g, A, M, side);
       const tw = doorShape({ hinge: 1 }, M, B, side), nc = norm(sub(g.tip, g.hingeP));

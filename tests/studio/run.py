@@ -676,6 +676,51 @@ def _(a):
     return ok, '; '.join(out)
 
 
+UPS = [('Sectional', 'sectional'), ('Roll-up', 'rollup'), ('Swing-up', 'swingup')]
+def put_garage(a, name, at=(20, 32)):      # by hand: Opening, Garage door, how it opens, a click on the lower wall
+    a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Garage door'); a.tile(name); a.click(*at); a.w(300); return a.ids()[0]
+OF = lambda a, i: a.ev("i => { const g = __rg.A.doors.find(q => q.id === i), y = r => [Math.min(...r.map(p => p[1])), Math.max(...r.map(p => p[1]))].map(v => Math.round((v - 32) * 60) / 10); return { up: g.up, need: g.need, open: y(g.open), out: g.outward ? y(g.outward) : null, valid: g.valid }; }", i)
+
+@test('SP75', 'A garage door is a tile in Opening: each kind is picked, placed by hand and opens into the garage; its width and height are typed')
+def _(a):
+    out, ok = [], True
+    for name, k in UPS:
+        a.reset([{**o, 'thick': 12} for o in ROOM]); i = put_garage(a, name); q = a.st('doors')[i]; g = OF(a, i); a.shot('SP75-' + k); size = RULE(a, 'garageSize'); f = a.p.locator('.ctx .fi').nth(1); f.fill("8'"); f.press('Enter'); a.w(300); f = a.p.locator('.ctx .fi').first; f.fill("10'"); f.press('Enter'); a.w(300); r = a.st('doors')[i]
+        good = q['up'] == k and q['wall'] == 's' and abs(q['width'] * 6 - size['value']) < .01 and q['head'] == size['height'] and g['valid'] and abs(g['open'][1] + 6) < .2 and abs(g['open'][0] + 6 + g['need']['back']) < .2 and (abs(g['out'][0] - 6) < .2 and abs(g['out'][1] - 6 - g['need']['out']) < .2 if k == 'swingup' else g['out'] is None) and r['head'] == 96 and abs(r['width'] - 20) < .01
+        a.key('Meta+z'); a.key('Meta+z'); a.key('Meta+z'); a.w(200); gone = a.n('doors') == 0; ok = ok and good and gone; out.append(f'{k} {good} {g}, typed to {r["width"] * 6:.0f} x {r["head"]}')
+    return ok, '; '.join(out)
+
+@test('SP76', 'A garage door picked again: another way to open, the other side, the head by its knob, a copy; a plain door is stored as it always was')
+def _(a):
+    a.reset([{**o, 'thick': 12} for o in ROOM]); i = put_garage(a, 'Sectional', (30, 32)); f = a.p.locator('.ctx .fi').first; f.fill("7'"); f.press('Enter'); a.w(300); q0 = a.st('doors')[i]; a.tile('Roll-up'); a.knob('Head', ['ArrowUp']); a.p.click('#sSwing'); a.w(200); q = a.st('doors')[i]; off = a.p.is_disabled('#sHinge'); a.key('Meta+d'); a.w(300); D = a.st('doors'); c = [v for k, v in D.items() if k != i]
+    a.key('Escape'); a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Door'); a.click(20, 0); d = a.st('doors')[a.ids()[0]]
+    ok = q['up'] == 'rollup' and q['head'] == 85 and q['swing'] == -q0['swing'] and off and len(c) == 1 and c[0]['up'] == 'rollup' and c[0]['head'] == 85 and set(d) == {'id', 'wall', 's', 'width', 'swing', 'hinge'}
+    return ok, f'{q0} -> {q}; copy {c}; a plain door: {sorted(d)}'
+
+def garage3(a, name, k):
+    a.reset([{**o, 'thick': 12} for o in ROOM]); a.ev(SCENE3); i = put_garage(a, name); a.key('Escape'); a.key('Escape'); a.key('3'); a.w(1200); p = a.ev(PARTS3); a.shot('SP77-3d-' + k); a.key('1'); a.w(500); g = OF(a, i)
+    cut = a.ev("""(id) => import('/src/render.js').then(async R => { const m = __rg.ui.model(__rg.A), own = m.parts.filter(p => p.id === id), v = own.flatMap(p => p.mesh.v), r = R.viewOf(m, 'section', 'right', 120), L = await import('/src/loft.js'), W = m.parts.filter(p => p.mat === 'wall').flatMap(p => p.mesh.v).filter(p => p[1] > 180 && p[0] > 20 && p[0] < 220).map(p => Math.round(p[2] * 10) / 10); return { parts: own.length, closed: own.every(p => L.closed(p.mesh)), top: Math.max(...v.map(p => p[2])), cut: r.cut.length, head: W.includes(84) }; })""", i)
+    a.ev('(__rg.studio.go("elev", "s"), 0)'); a.w(900); a.shot('SP77-square-' + k); hole = a.ev("document.querySelector('#evC').dataset.cut")
+    ok = 'leaf' in p and 'track' in p and p['leaf'][0] == 0 and p['leaf'][1] >= 6.9 and cut['closed'] and cut['head'] and cut['top'] <= 84 + g['need']['over'] + 1e-6 and cut['cut'] > 0 and i in hole
+    return ok, f'3D {p}; section {cut}; square on {hole}'
+for _i, _k in enumerate(UPS): test('SP77' + 'abc'[_i], f'{_k[0]} garage door in 3D, cut through and square on: closed parts under the height its kind asks')(lambda a, k=_k: garage3(a, *k))
+
+@test('SP78', 'A garage door with no room to open is said, in amber, and is still drawn: a low ceiling, a wall behind it, a wall beside it')
+def _(a):
+    say = lambda: a.ev("__rg.A.checks.filter(c => c.rule === 'garageRoom').map(c => c.level + ': ' + c.msg)"); got = {}
+    thick = [{**o, 'thick': 12} for o in ROOM]; a.reset(thick); i = put_garage(a, 'Sectional'); got['free'] = say(); f = a.p.locator('.ctx .fi').nth(1); f.fill("8'6"); f.press('Enter'); a.w(300); got['high'] = say(); a.key('Meta+z'); a.key('Escape')
+    a.ev("(__rg.commit({ t: 'addWall', id: 'mid', x1: 0, y1: 20, x2: 40, y2: 20, thick: 6 }), 0)"); a.w(300); got['behind'] = say(); a.click(20, 32) if not a.ids() else None; a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Roll-up'); a.w(200); got['roll-up'] = say(); a.shot('SP78')
+    ok = not got['free'] and len(got['high']) == 1 and 'over it' in got['high'][0] and len(got['behind']) == 1 and 'behind' in got['behind'][0] and not got['roll-up'] and all(x.startswith('soft') for v in got.values() for x in v) and a.n('doors') == 1
+    return ok, str(got)
+
+@test('SP79', 'Export IFC: each garage door goes in as a door that rolls or lifts up, checked by IfcOpenShell')
+def _(a):
+    out, ok = [], True
+    for name, k in UPS:
+        a.reset([{**o, 'thick': 12} for o in ROOM]); i = put_garage(a, name); n = OF(a, i)['need']; good, go, say = ifc_check(a, f'SP79-{k}', 'garage.py', {'door': a.st('doors')[i], 'wall': a.st('walls')['s'], 'over': n['over'], 'side': n['side']}); ok = ok and good; out.append(f'{k}: {say}')
+    return ok, '; '.join(out)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

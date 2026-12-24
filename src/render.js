@@ -473,7 +473,14 @@ export function draw(cv, view, s, A, ui) {
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
+// a garage door: closed on its line, its tracks, and dashed the place it takes overhead when it is open; a swing-up one also comes out in front
+function drawGarage(g, d, X, Y, S, sel) {
+  const ring = (r) => poly(g, r, X, Y), [a, b] = d.leafLine; g.save(); if (sel) { g.fillStyle = 'rgba(17,18,17,0.07)'; ring(d.open); g.fill(); if (d.outward) { ring(d.outward); g.fill(); } g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.lineCap = 'butt'; }
+  g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = Math.max(2, (S * 2) / 6); line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.setLineDash([6, 4]); g.lineWidth = 1; ring(d.open); g.stroke(); if (d.up !== 'rollup') { g.lineWidth = 0.7; for (const r of d.guides) { const p = [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2], q = [(r[2][0] + r[3][0]) / 2, (r[2][1] + r[3][1]) / 2]; line(g, X(p[0]), Y(p[1]), X(q[0]), Y(q[1])); } }
+  if (d.outward) { g.setLineDash([2, 3]); ring(d.outward); g.stroke(); } g.restore();
+}
 function drawDoor(g, d, X, Y, S, sel, glass) {
+  if (d.up) return drawGarage(g, d, X, Y, S, sel);
   if (d.twin) drawDoor(g, { ...d, ...d.twin, twin: null }, X, Y, S, sel, glass);
   const h = d.hingeP, tip = d.tip;
   if (sel) { g.save(); g.fillStyle = 'rgba(17,18,17,0.07)'; g.beginPath(); g.moveTo(X(h[0]), Y(h[1])); d.arc.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); g.fill(); g.restore(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }
