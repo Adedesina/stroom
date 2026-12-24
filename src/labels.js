@@ -60,15 +60,20 @@ function spotsIn(rm, { W, ox = 0, oy = 0 }, wall) {
   q.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y)); q.unshift([x, y]); q.widest = every > 1 ? Infinity : widest; SPOTS.set(rm, q); return q;
 }
 
+// does a line run through a box
+function through([x0, y0, x1, y1], b) {
+  let lo = 0, hi = 1; for (const [d, a, c] of [[x1 - x0, b[0] - x0, b[2] - x0], [y1 - y0, b[1] - y0, b[3] - y0]]) { if (!d) { if (a > 0 || c < 0) return false; continue; } const u = a / d, v = c / d; lo = Math.max(lo, Math.min(u, v)); hi = Math.min(hi, Math.max(u, v)); if (lo > hi) return false; } return true;
+}
 // Lay the room labels out.
 //   A: the analysis (rooms, roomOf, W, H, ox, oy, furn); S: pixels a cell; mode: a density; sel: the selected room's id
 //   blocks: boxes already taken (LIFT, UP, ENTRY); soft: points better left clear (warnings)
 //   busy: outlines a label would rather not lie on (stairs, lifts), as it would rather not lie on furniture
+//   lines: outlines (cells) that must not run through a name where there is room beside them (the edge of a drawn floor)
 //   measure(text, size, kind): its width; was: a Map kept between frames, so a label does not blink at a threshold
 // Returns [{ id, rank, at: [x, y] (cells), box, rows }]
-export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft = [], busy = [], measure, was = new Map(), print = false }) {
+export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft = [], busy = [], lines = [], measure, was = new Map(), print = false }) {
   // panning, hovering and pressing keys ask the same question again: the last answer is kept
-  const ask = print ? null : JSON.stringify([S, mode, sel, blocks.map((b) => b.map(Math.round)), soft.length, busy.length]); if (ask && was.A === A && was.ask === ask) return was.out;
+  const ask = print ? null : JSON.stringify([S, mode, sel, blocks.map((b) => b.map(Math.round)), soft.length, busy.length, lines.length]); if (ask && was.A === A && was.ask === ask) return was.out;
   if (mode === 'none') { const only = A.rooms[sel]; if (!only) return []; }
   const { roomOf, W, H, ox = 0, oy = 0 } = A, n = nameSize(S, print), taken = nearby(blocks), out = [], next = new Map(), wall = walled(A);
   const inside = (id, b) => {
@@ -82,6 +87,7 @@ export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft =
   const rooms = A.rooms.filter((r) => r.area >= 6 && r.label && r.name && (mode !== 'none' || r.id === sel)).sort((a, b) => (b.id === sel) - (a.id === sel) || b.area - a.area || a.id - b.id);
   const furnIn = new Map(); for (const p of A.furn || []) { const R = p.draw, i = Math.floor(R.x + R.w / 2) - ox, j = Math.floor(R.y + R.h / 2) - oy, r = i >= 0 && j >= 0 && i < W && j < H ? roomOf[j * W + i] : -1; if (r >= 0) (furnIn.get(r) || furnIn.set(r, []).get(r)).push([R.x * S, R.y * S, (R.x + R.w) * S, (R.y + R.h) * S]); }
   const over = busy.map((P) => { const xs = P.map((q) => q[0] * S), ys = P.map((q) => q[1] * S); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; });
+  const edges = lines.flatMap((P) => P.map((p, i) => { const q = P[(i + 1) % P.length]; return [p[0] * S, p[1] * S, q[0] * S, q[1] * S]; }));
   for (const rm of rooms) {
     const key = `${rm.name}|${Math.round(rm.label.x / 4)},${Math.round(rm.label.y / 4)}`, old = was.get(key), must = rm.id === sel;
     const all = spotsIn(rm, A, wall), spots = old ? [old.at, ...all] : all;
@@ -98,7 +104,7 @@ export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft =
         const area = (b[2] - b[0]) * (b[3] - b[1]); let on = 0;
         for (const p of pieces) { const ix = Math.min(b[2], p[2]) - Math.max(b[0], p[0]), iy = Math.min(b[3], p[3]) - Math.max(b[1], p[1]); if (ix > 0 && iy > 0) on += (ix * iy) / area; }
         if (on > 0.35 && mode !== 'more' && say.lines.length > 1 && say.lines[1].kind === 'area') continue;      // rather no area than one lost among the furniture
-        cost += on;
+        cost += on; if (edges.some((e) => through(e, b))) cost += 0.6;
         for (const q of soft) if (q[0] * S > b[0] - 8 && q[0] * S < b[2] + 8 && q[1] * S > b[1] - 8 && q[1] * S < b[3] + 8) cost += 0.5;
         if (cost < best) { best = cost; got = { id: rm.id, rank: say.rank, at: [x, y], rows: z.rows, box: boxAt(x * S, y * S, z.w + PAD * 2, z.h + PAD) }; }
       }

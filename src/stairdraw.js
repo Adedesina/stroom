@@ -113,6 +113,16 @@ function chained(L) {
   const go = (l, p) => { const out = []; for (;;) { const from = p === l.a ? l.b : l.a, d = [p.p[0] - from.p[0], p.p[1] - from.p[1]], dl = Math.hypot(...d) || 1; let best = null, bc = 0.8; for (const q of p.on) { if (used.has(q)) continue; const e = q.a === p ? q.b : q.a, v = [e.p[0] - p.p[0], e.p[1] - p.p[1]], c = (v[0] * d[0] + v[1] * d[1]) / dl / (Math.hypot(...v) || 1); if (c > bc) { bc = c; best = [q, e]; } } if (!best) return out; used.add(best[0]); out.push(best[1].p); [l, p] = best; } };
   return Q.flatMap((l) => { if (used.has(l)) return []; used.add(l); return [[...go(l, l.a).reverse(), l.a.p, l.b.p, ...go(l, l.b)]]; });
 }
+// a dashed line on top of another fills its gaps and reads as a heavy one: the nose of a step and its underside, one above the other. Where a line lies on a longer one it is left out
+function once(L) {
+  const E = 0.04, len = (l) => l.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - l[i - 1][0], p[1] - l[i - 1][1]) : 0), 0), kept = [], out = [];
+  const on = (p, [a, b]) => { const dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy, u = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / q)) : 0; return Math.hypot(a[0] + dx * u - p[0], a[1] + dy * u - p[1]) < E; };
+  for (const l of [...L].sort((a, b) => len(b) - len(a))) {
+    let run = []; const mine = [], end = () => { if (run.length > 1) out.push(run); run = []; };
+    l.forEach((p, i) => { if (!i) return; const o = l[i - 1], m = [(o[0] + p[0]) / 2, (o[1] + p[1]) / 2]; if ([o, m, p].every((q) => kept.some((s) => on(q, s)))) return end(); if (!run.length) run = [o]; run.push(p); mine.push([o, p]); }); end(); kept.push(...mine);
+  }
+  return out;
+}
 // from right above, whole: what the opening in the floor above shows of it
 const topOf = (pl) => worked(pl, 'top', (p) => { const Z = 1e4; return lines(p, project(shown(p), DOWN(Z), { cut: false, faces: false }), Z); });
 // cut 4 ft up: the cut faces by material, what is seen below, and what lies above the cut
@@ -121,7 +131,7 @@ const cutOf = (pl) => worked(pl, 'cut', (p) => {
   // dashed: only where nothing of the stair is seen below it, so that a stair that comes over itself can be read
   // of a side wall only its two faces, not the groove along its top. A handrail over the steps it belongs to is always seen: it is above the cut from the second step on
   const rim = (l) => { const m = mix(l.a, l.b, 0.5); return W.some((w) => w.some((a, i) => { const b = w[(i + 1) % w.length], d = [b[0] - a[0], b[1] - a[1]], q = d[0] ** 2 + d[1] ** 2, u = q ? Math.max(0, Math.min(1, ((m[0] - a[0]) * d[0] + (m[1] - a[1]) * d[1]) / q)) : 0; return Math.hypot(a[0] + d[0] * u - m[0], a[1] + d[1] * u - m[1]) < 0.03; })); };
-  const over = chained(topOf(p).filter((l) => l.z > PLAN_CUT + 0.05 && (!l.side || rim(l)) && !F.low.some((s, i) => inside(mix(l.a, l.b, 0.5), s) && !(l.rail && l.z - F.S[i].top < 54))));
+  const over = once(chained(topOf(p).filter((l) => l.z > PLAN_CUT + 0.05 && (!l.side || rim(l)) && !F.low.some((s, i) => inside(mix(l.a, l.b, 0.5), s) && !(l.rail && l.z - F.S[i].top < 54)))));
   return { cut: r.cut.map((c) => ({ rings: ring(c.rings), fill: by.get(c.id)?.part === 'waist' || by.get(c.id)?.part === 'landing' ? 'hatch' : cutFill(by.get(c.id)?.was || c.mat) || 'ink', id: c.id, look: by.get(c.id)?.look })), low: lines(p, r, PLAN_CUT), over, say: r.say || null };
 });
 // while it is being pulled its solids are not looked at: its steps and walls stand in, and the true plan comes a moment later
