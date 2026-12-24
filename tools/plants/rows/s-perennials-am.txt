@@ -53,14 +53,14 @@ Aquilegia vulgaris|granny's bonnet, common columbine, European columbine, Europe
 Aquilegia vulgaris 'Nora Barlow'|Nora Barlow columbine, Nora Barlow double columbine|clump|three|8|D|green||rose|pink|5-6|2.5|1.5|2.5|||cutflower toxic native-eu z3-8
 Aquilegia vulgaris 'Black Barlow'|Black Barlow columbine|clump|three|8|D|green||rose|black|5-6|2.5|1.5|2.5|||cutflower toxic native-eu z3-8
 Aquilegia vulgaris 'William Guiness'|William Guiness columbine, Magpie columbine, William Guinness columbine|clump|three|8|D|green||bell|mixed|5-6|2.5|1.5|2.5|||cutflower toxic native-eu z3-8
-Aquilegia canadensis|wild columbine, eastern red columbine, Canadian columbine, red columbine|clump|three|7|D|green||bell|red|4-6|2|1.3|3|||shade native-na z3-8
-Aquilegia canadensis 'Little Lanterns'|Little Lanterns columbine|clump|three|7|D|green||bell|red|4-6|0.9|0.9|0.9|||shade native-na z3-8
-Aquilegia chrysantha|golden columbine, yellow columbine|clump|three|8|D|green||star|yellow|5-8|2.7|2|3.5|||cutflower native-na z3-9
-Aquilegia chrysantha 'Yellow Queen'|Yellow Queen columbine|clump|three|8|D|green||star|yellow|5-8|2.5|1.7|2.5|||cutflower native-na z3-9
-Aquilegia coerulea|Colorado blue columbine, Rocky Mountain columbine, blue columbine, Aquilegia caerulea|clump|three|7|D|green||star|blue|5-7|2|1.5|2.5|||cutflower native-na z3-8
-Aquilegia coerulea 'McKana Giants'|McKana Giants columbine, McKana hybrids columbine, McKana's Giant|clump|three|7|D|green||star|mixed|5-7|2.5|1.5|2.5|||cutflower native-na z3-8
-Aquilegia formosa|western columbine, crimson columbine, red columbine|clump|three|7|D|green||bell|red|5-7|2.3|1.5|3|||native-na z3-9
-Aquilegia flabellata 'Cameo Blue and White'|Cameo Blue and White fan columbine, Cameo columbine|clump|three|5|D|blue||bell|blue|4-6|0.6|0.7|0.6|||native-as z3-8
+Aquilegia canadensis|wild columbine, eastern red columbine, Canadian columbine, red columbine|clump|three|7|D|green||bell|red|4-6|2|1.3|3|||toxic shade native-na z3-8
+Aquilegia canadensis 'Little Lanterns'|Little Lanterns columbine|clump|three|7|D|green||bell|red|4-6|0.9|0.9|0.9|||toxic shade native-na z3-8
+Aquilegia chrysantha|golden columbine, yellow columbine|clump|three|8|D|green||star|yellow|5-8|2.7|2|3.5|||toxic cutflower native-na z3-9
+Aquilegia chrysantha 'Yellow Queen'|Yellow Queen columbine|clump|three|8|D|green||star|yellow|5-8|2.5|1.7|2.5|||toxic cutflower native-na z3-9
+Aquilegia coerulea|Colorado blue columbine, Rocky Mountain columbine, blue columbine, Aquilegia caerulea|clump|three|7|D|green||star|blue|5-7|2|1.5|2.5|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'McKana Giants'|McKana Giants columbine, McKana hybrids columbine, McKana's Giant|clump|three|7|D|green||star|mixed|5-7|2.5|1.5|2.5|||toxic cutflower native-na z3-8
+Aquilegia formosa|western columbine, crimson columbine, red columbine|clump|three|7|D|green||bell|red|5-7|2.3|1.5|3|||toxic native-na z3-9
+Aquilegia flabellata 'Cameo Blue and White'|Cameo Blue and White fan columbine, Cameo columbine|clump|three|5|D|blue||bell|blue|4-6|0.6|0.7|0.6|||toxic native-as z3-8
 Arabis caucasica|wall rockcress, mountain rockcress, white rock cress, garden arabis|mat|spoon|1.5|E|grey||star|white|3-5|0.7|1.5|1|||groundcover native-eu native-as z4-8
 Arabis caucasica 'Snowcap'|Snowcap rockcress, Schneehaube rockcress, Snow Cap arabis|mat|spoon|1.5|E|grey||star|white|3-5|0.6|1.5|0.6|||groundcover native-eu native-as z4-8
 Aralia racemosa|American spikenard, spikenard, life of man|leafy|twice|26|D|green|yellow|panicle|white|6-8|4|4|6|||shade herb medicinal native-na z3-8
@@ -437,7 +437,7 @@ Eryngium yuccifolium|rattlesnake master, button eryngo, button snakeroot|clump|s
 Eryngium agavifolium|agave-leaved sea holly, agave-leaf sea holly|rosette|sword|20|E|green||head|green|7-9|3.5|2|5|||native-sa z7-10
 Eryngium maritimum|sea holly, seaside eryngo, eringo root, seaside holly|clump|holly|3.5|D|silver||head|blue|6-9|1|1.2|1.7|||edible medicinal native-eu z5-9
 Eryngium variifolium|marbled sea holly, Moroccan sea holly|rosette|round|2|E|variegated||head|silver|6-8|1.3|0.9|1.7|||native-af z5-9
-Eryngium pandanifolium|giant sea holly, giant eryngo, pampas eryngo|rosette|sword|50|E|blue||head|purple|7-10|7|5|10|||native-sa z8-10
+Eryngium pandanifolium|giant sea holly, giant eryngo, pampas eryngo|rosette|sword|50|E|blue||head|purple|7-10|7|4.5|8.5|||native-sa z8-10
 Erysimum × cheiri|wallflower, English wallflower, gillyflower, Cheiranthus cheiri, Erysimum cheiri|leafy|lance|3|E|green||star|orange|3-6|1.3|1|2|||cutflower native-eu z7-9
 Erysimum × cheiri 'Blood Red'|Blood Red wallflower|leafy|lance|3|E|green||star|crimson|3-6|1.5|1|1.5|||cutflower native-eu z7-9
 Erysimum × cheiri 'Cloth of Gold'|Cloth of Gold wallflower|leafy|lance|3|E|green||star|gold|3-6|1.5|1|1.5|||cutflower native-eu z7-9
@@ -485,8 +485,8 @@ Euphorbia dulcis 'Chameleon'|Chameleon sweet spurge, Chameleon purple spurge|lea
 Euphorbia pseudosikkimensis|Schilling's spurge, Schilling spurge, Euphorbia schillingii, Euphorbia donii|leafy|lance|5|D|green|orange|head|yellow|7-9|3.3|2.5|4|||toxic native-as z5-8
 Euphorbia corollata|flowering spurge, prairie baby's breath|leafy|linear|1.7|D|green|red|star|white|6-9|2.5|1.7|3.3|||cutflower toxic native-na z3-8
 Euphorbia cornigera|horned spurge, Himalayan horned spurge|leafy|lance|4|D|green|yellow|head|yellow|6-8|3|2.5|3.7|||cutflower toxic native-as z5-8
-Euphorbia hypericifolia|graceful spurge, chickenweed, baby's breath euphorbia|mound|oval|1.2|S|green||star|white|1-12|1.2|1.3|1.5|||pot native-na native-sa z10-12
-Euphorbia hypericifolia 'Inneuphdia'|Diamond Frost euphorbia, Euphorbia Diamond Frost|mound|oval|1.2|S|green||star|white|1-12|1.3|1.3|1.3|||pot native-na native-sa z10-12
+Euphorbia hypericifolia|graceful spurge, chickenweed, baby's breath euphorbia|mound|oval|1.2|S|green||star|white|1-12|1.2|1.3|1.5|||toxic pot native-na native-sa z10-12
+Euphorbia hypericifolia 'Inneuphdia'|Diamond Frost euphorbia, Euphorbia Diamond Frost|mound|oval|1.2|S|green||star|white|1-12|1.3|1.3|1.3|||toxic pot native-na native-sa z10-12
 Euthamia graminifolia|grass-leaved goldenrod, flat-top goldentop, lance-leaved goldenrod, Solidago graminifolia|leafy|linear|4|D|green||flat|yellow|8-10|3|2.5|4.5|||native-na z3-8
 Ferula communis|giant fennel, common giant fennel|clump|cut|28|D|green||flat|yellow|5-7|8|4|11|||toxic native-eu native-af z7-10
 Filipendula ulmaria|meadowsweet, queen of the meadow, mead wort, Spiraea ulmaria|leafy|pinnate|13|D|green||plume|cream|6-8|3.5|2|5|||water herb medicinal cutflower native-eu native-as z3-8
@@ -628,7 +628,7 @@ Anemonopsis macrophylla|false anemone, renge-shoma|clump|cut|16|D|dark||bell|lav
 Agrimonia eupatoria|common agrimony, church steeples, sticklewort|leafy|pinnate|7|D|green||spike|yellow|6-8|2|1.2|3|||herb medicinal native-eu native-as native-af z4-8
 Amicia zygomeris|yoke-leaved amicia, amicia|leafy|pinnate|5|D|green||pea|yellow|8-10|6|4|8|||native-na z8-10
 Boenninghausenia albiflora|white Himalayan rue, matsukaze-so|leafy|cut|6|D|blue||panicle|white|7-10|2.3|1.7|3|||herb native-as z6-9
-Cardiocrinum giganteum|giant Himalayan lily, giant lily|leafy|heart|14|D|green||trumpet|white|6-7|8|2.5|11|||shade cutflower native-as z7-9
+Cardiocrinum giganteum|giant Himalayan lily, giant lily|leafy|heart|14|D|green||trumpet|white|6-7|7.5|2.5|10|||shade cutflower native-as z7-9
 Epipactis gigantea 'Serpentine Night'|Serpentine Night stream orchid|leafy|lance|6|D|purple||orchid|orange|4-7|1.3|1.5|1.3|||water shade native-na z4-9
 Delosperma cooperi 'Jewel of Desert Garnet'|Jewel of Desert Garnet hardy ice plant, Jewel of Desert Garnet ice plant|mat|thick|1.3|E|green||daisy|red|5-10|0.3|1.7|0.3|||groundcover wall native-af z5-10
 Athamanta turbith 'Snow Sensation'|Snow Sensation fern-leaved athamanta|clump|cut|8|D|green||flat|white|6-7|1.5|1.5|1.5|||native-eu z5-8
@@ -636,9 +636,9 @@ Cenolophium fischeri|Baltic parsley, Cenolophium denudatum|clump|cut|14|D|green|
 Cerinthe major|honeywort, blue shrimp plant, lesser honeywort|leafy|spoon|2.3|D|blue||bell|purple|4-8|1.5|1|2|||cutflower native-eu z7-10
 Cerinthe major 'Purpurascens'|Purpurascens honeywort, purple honeywort, blue shrimp plant|leafy|spoon|2.3|D|blue||bell|purple|4-8|1.7|1|1.7|||cutflower native-eu z7-10
 Anacyclus pyrethrum|Mount Atlas daisy, pellitory, Spanish chamomile, Anacyclus pyrethrum var. depressus, Anacyclus depressus|mat|cut|2|E|grey||daisy|white|4-7|0.3|1|0.4|||medicinal native-af native-eu z6-9
-Aspidistra elatior|cast iron plant, bar-room plant, iron plant, haran|clump|paddle|18|E|dark||flat|purple|2-4|2.5|2|3|||indoor pot shade cutflower native-as z7-11
-Aspidistra elatior 'Variegata'|Variegata cast iron plant, variegated cast iron plant|clump|paddle|18|E|striped||flat|purple|2-4|2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
-Aspidistra elatior 'Milky Way'|Milky Way cast iron plant, Minor cast iron plant, Amanogawa cast iron plant|clump|paddle|18|E|variegated||flat|purple|2-4|1.7|1.7|1.7|||indoor pot shade cutflower native-as z7-11
+Aspidistra elatior|cast iron plant, bar-room plant, iron plant, haran|clump|paddle|18|E|dark|||||2.5|2|3|||indoor pot shade cutflower native-as z7-11
+Aspidistra elatior 'Variegata'|Variegata cast iron plant, variegated cast iron plant|clump|paddle|18|E|striped|||||2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
+Aspidistra elatior 'Milky Way'|Milky Way cast iron plant, Minor cast iron plant, Amanogawa cast iron plant|clump|paddle|18|E|variegated|||||1.7|1.7|1.7|||indoor pot shade cutflower native-as z7-11
 Calceolaria uniflora|Darwin's slipper flower, topa-topa, capachito, Calceolaria darwinii|rosette|spoon|1|E|green||lip|yellow|5-7|0.3|0.4|0.4|||native-sa z6-8
 Alonsoa meridionalis|mask flower, Alonsoa warscewiczii|bush|toothed|1.2|S|green||lip|orange|6-10|1.7|1|2.7|||pot native-sa z9-11
 Evolvulus glomeratus|blue daze, Brazilian dwarf morning glory, Hawaiian blue eyes|mat|oval|0.9|E|grey||cup|blue|4-11|0.8|2|1.2|||groundcover pot native-sa z9-11
@@ -660,10 +660,10 @@ Achillea millefolium 'Lansdorferglut'|Lansdorferglut yarrow|clump|cut|6|S|green|
 Achillea millefolium 'Kelwayi'|Kelwayi yarrow|clump|cut|6|S|green||flat|crimson|6-9|2|2|2|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
 Achillea millefolium 'Sammetriese'|Sammetriese yarrow|clump|cut|6|S|green||flat|crimson|6-9|3|2|3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
 Achillea millefolium 'Cassis'|Cassis yarrow|clump|cut|6|S|green||flat|crimson|6-9|2|1.5|2|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
-Achillea millefolium 'New Vintage Red'|New Vintage Red yarrow|clump|cut|6|S|green||flat|red|6-9|1.2|1.5|1.2|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
-Achillea millefolium 'New Vintage Rose'|New Vintage Rose yarrow|clump|cut|6|S|green||flat|rose|6-9|1.2|1.5|1.2|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
-Achillea millefolium 'New Vintage Violet'|New Vintage Violet yarrow|clump|cut|6|S|green||flat|violet|6-9|1.2|1.5|1.2|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
-Achillea millefolium 'New Vintage White'|New Vintage White yarrow|clump|cut|6|S|green||flat|white|6-9|1.2|1.5|1.2|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
+Achillea millefolium 'New Vintage Red'|New Vintage Red yarrow|clump|cut|6|S|green||flat|red|6-9|1.8|1.3|2.3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
+Achillea millefolium 'New Vintage Rose'|New Vintage Rose yarrow|clump|cut|6|S|green||flat|rose|6-9|1.8|1.3|2.3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
+Achillea millefolium 'New Vintage Violet'|New Vintage Violet yarrow|clump|cut|6|S|green||flat|violet|6-9|1.8|1.3|2.3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
+Achillea millefolium 'New Vintage White'|New Vintage White yarrow|clump|cut|6|S|green||flat|white|6-9|1.8|1.3|2.3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
 Achillea millefolium 'Milly Rock Red'|Milly Rock Red yarrow|clump|cut|6|S|green||flat|red|6-9|1.3|1.5|1.3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
 Achillea millefolium 'Milly Rock Rose'|Milly Rock Rose yarrow|clump|cut|6|S|green||flat|rose|6-9|1.3|1.5|1.3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
 Achillea millefolium 'Milly Rock Yellow'|Milly Rock Yellow yarrow, Milly Rock Yellow Terracotta yarrow|clump|cut|6|S|green||flat|yellow|6-9|1.3|1.5|1.3|||cutflower lawn medicinal herb native-eu native-na native-as z3-9
@@ -709,7 +709,7 @@ Achillea 'Heinrich Vogeler'|Heinrich Vogeler yarrow|clump|cut|6|S|grey||flat|whi
 Achillea 'Lucky Break'|Lucky Break yarrow|clump|cut|6|S|grey||flat|cream|6-9|3|2.5|3|||cutflower medicinal herb native-eu native-na native-as z3-9
 Achillea 'Moon Dust'|Moon Dust yarrow|clump|cut|6|S|silver||flat|yellow|6-9|1|1.2|1|||cutflower medicinal herb native-eu native-na native-as z3-9
 Achillea 'Firefly Sunshine'|Firefly Sunshine yarrow|clump|cut|6|S|grey||flat|yellow|6-9|2.7|3|2.7|||cutflower medicinal herb native-eu native-na native-as z3-9
-Achillea 'Firefly Amethyst'|Firefly Amethyst yarrow|clump|cut|6|S|green||flat|purple|6-9|2.5|3|2.5|||cutflower medicinal herb native-eu native-na native-as z3-9
+Achillea 'Firefly Amethyst'|Firefly Amethyst yarrow|clump|cut|6|S|green||flat|purple|6-9|1.7|2.8|1.7|||cutflower medicinal herb native-eu native-na native-as z3-9
 Achillea 'Firefly Peach Sky'|Firefly Peach Sky yarrow|clump|cut|6|S|green||flat|apricot|6-9|2.7|3|2.7|||cutflower medicinal herb native-eu native-na native-as z3-9
 Achillea 'Firefly Diamond'|Firefly Diamond yarrow|clump|cut|6|S|green||flat|white|6-9|2.5|3|2.5|||cutflower medicinal herb native-eu native-na native-as z3-9
 Achillea 'Firefly Fuchsia'|Firefly Fuchsia yarrow|clump|cut|6|S|green||flat|magenta|6-9|2.5|3|2.5|||cutflower medicinal herb native-eu native-na native-as z3-9
@@ -1104,7 +1104,7 @@ Angelica acutiloba|Japanese angelica, toki|clump|pinnate|12|D|green||flat|white|
 Angelica dahurica|Chinese angelica, bai zhi, Dahurian angelica|clump|pinnate|24|D|green||flat|white|7-8|6|3|8|||herb medicinal native-as z4-8
 Angelica sinensis|dong quai, dang gui, female ginseng|clump|pinnate|14|D|green||flat|white|6-7|2.5|2|3.5|||herb medicinal native-as z5-8
 Angelica lucida|seacoast angelica, sea-watch|clump|pinnate|14|D|green||flat|white|6-8|2.5|2|4|||native-na native-as z3-7
-Angelica ursina|bear angelica|clump|pinnate|36|D|green||flat|white|7-8|8|5|11|||native-as z4-7
+Angelica ursina|bear angelica|clump|pinnate|36|D|green||flat|white|7-8|7|4.5|9|||native-as z4-7
 Angelica venenosa|hairy angelica, deadly angelica|clump|pinnate|10|D|green||flat|white|7-9|3|1.5|5|||native-na z5-8
 Antennaria dioica 'Rosea'|Rosea pussytoes, pink pussytoes|mat|spoon|1|E|silver||head|pink|5-6|0.4|1|0.4|||groundcover native-eu native-as z2-8
 Antennaria dioica 'Minima'|Minima pussytoes|mat|spoon|1|E|silver||head|pink|5-6|0.2|0.8|0.2|||groundcover native-eu native-as z2-8
@@ -1168,83 +1168,83 @@ Aquilegia vulgaris 'Tower Pink'|Tower Pink columbine|clump|three|8|D|green||rose
 Aquilegia vulgaris 'Pink Petticoat'|Pink Petticoat columbine|clump|three|8|D|green||rose|pink|5-6|2|1.5|2|||cutflower toxic native-eu z3-8
 Aquilegia vulgaris 'Lime Sorbet'|Lime Sorbet columbine|clump|three|8|D|green||rose|green|5-6|2.3|1.5|2.3|||cutflower toxic native-eu z3-8
 Aquilegia vulgaris 'Hensol Harebell'|Hensol Harebell columbine|clump|three|8|D|green||bell|blue|5-6|2.5|1.5|2.5|||cutflower toxic native-eu z3-8
-Aquilegia canadensis 'Corbett'|Corbett columbine|clump|three|7|D|green||bell|yellow|4-6|1.2|1|1.2|||shade native-na z3-8
-Aquilegia canadensis 'Pink Lanterns'|Pink Lanterns columbine|clump|three|7|D|green||bell|pink|4-6|1.5|1.2|1.5|||shade native-na z3-8
-Aquilegia canadensis 'Canyon Vista'|Canyon Vista columbine|clump|three|7|D|green||bell|red|4-6|0.8|0.8|0.8|||shade native-na z3-8
-Aquilegia chrysantha 'Denver Gold'|Denver Gold columbine|clump|three|8|D|green||star|yellow|5-8|2.7|2|2.7|||cutflower native-na z3-9
-Aquilegia chrysantha 'Silver Queen'|Silver Queen columbine|clump|three|8|D|green||star|white|5-8|2.5|1.7|2.5|||cutflower native-na z3-9
-Aquilegia coerulea 'Crimson Star'|Crimson Star columbine|clump|three|7|D|green||star|red|5-7|2|1.3|2|||cutflower native-na z3-8
-Aquilegia coerulea 'Blue Star'|Blue Star columbine|clump|three|7|D|green||star|blue|5-7|2.2|1.3|2.2|||cutflower native-na z3-8
-Aquilegia coerulea 'Kristall'|Kristall columbine, Crystal columbine|clump|three|7|D|green||star|white|5-7|2.2|1.3|2.2|||cutflower native-na z3-8
-Aquilegia coerulea 'Rotstern'|Rotstern columbine, Red Star columbine|clump|three|7|D|green||star|red|5-7|2.2|1.3|2.2|||cutflower native-na z3-8
-Aquilegia coerulea 'Dragonfly'|Dragonfly columbine, Dragonfly hybrids columbine|clump|three|7|D|green||star|mixed|5-7|1.7|1.2|1.7|||cutflower native-na z3-8
-Aquilegia coerulea 'Mrs. Scott-Elliot'|Mrs. Scott-Elliot columbine, Mrs Scott Elliott's hybrids columbine|clump|three|7|D|green||star|mixed|5-7|2.5|1.5|2.5|||cutflower native-na z3-8
-Aquilegia coerulea 'Origami Blue and White'|Origami Blue and White columbine|clump|three|7|D|green||star|blue|5-7|1.4|1.2|1.4|||cutflower native-na z3-8
-Aquilegia coerulea 'Origami Red and White'|Origami Red and White columbine|clump|three|7|D|green||star|red|5-7|1.4|1.2|1.4|||cutflower native-na z3-8
-Aquilegia coerulea 'Origami Rose and White'|Origami Rose and White columbine|clump|three|7|D|green||star|pink|5-7|1.4|1.2|1.4|||cutflower native-na z3-8
-Aquilegia coerulea 'Origami Yellow'|Origami Yellow columbine|clump|three|7|D|green||star|yellow|5-7|1.4|1.2|1.4|||cutflower native-na z3-8
-Aquilegia coerulea 'Origami White'|Origami White columbine|clump|three|7|D|green||star|white|5-7|1.4|1.2|1.4|||cutflower native-na z3-8
-Aquilegia 'Songbird Bluebird'|Songbird Bluebird columbine, Bluebird columbine|clump|three|7|D|green||star|blue|5-7|2.2|1.5|2.2|||cutflower native-na z3-8
-Aquilegia 'Songbird Cardinal'|Songbird Cardinal columbine, Cardinal columbine|clump|three|7|D|green||star|red|5-7|2|1.5|2|||cutflower native-na z3-8
-Aquilegia 'Songbird Dove'|Songbird Dove columbine, Dove columbine|clump|three|7|D|green||star|white|5-7|2.2|1.5|2.2|||cutflower native-na z3-8
-Aquilegia 'Songbird Goldfinch'|Songbird Goldfinch columbine, Goldfinch columbine|clump|three|7|D|green||star|yellow|5-7|2.2|1.5|2.2|||cutflower native-na z3-8
-Aquilegia 'Songbird Robin'|Songbird Robin columbine, Robin columbine|clump|three|7|D|green||star|pink|5-7|2.2|1.5|2.2|||cutflower native-na z3-8
-Aquilegia 'Songbird Bunting'|Songbird Bunting columbine, Bunting columbine|clump|three|7|D|green||star|blue|5-7|1.5|1.3|1.5|||cutflower native-na z3-8
-Aquilegia 'Swan Pink and Yellow'|Swan Pink and Yellow columbine|clump|three|7|D|green||star|pink|5-7|1.7|1.4|1.7|||cutflower native-na z3-8
-Aquilegia 'Swan Blue and White'|Swan Blue and White columbine|clump|three|7|D|green||star|blue|5-7|1.7|1.4|1.7|||cutflower native-na z3-8
-Aquilegia 'Swan Red and White'|Swan Red and White columbine|clump|three|7|D|green||star|red|5-7|1.7|1.4|1.7|||cutflower native-na z3-8
-Aquilegia 'Swan Burgundy and White'|Swan Burgundy and White columbine|clump|three|7|D|green||star|crimson|5-7|1.7|1.4|1.7|||cutflower native-na z3-8
-Aquilegia 'Swan Yellow'|Swan Yellow columbine|clump|three|7|D|green||star|yellow|5-7|1.7|1.4|1.7|||cutflower native-na z3-8
-Aquilegia 'Swan White'|Swan White columbine|clump|three|7|D|green||star|white|5-7|1.7|1.4|1.7|||cutflower native-na z3-8
-Aquilegia 'Earlybird Purple Blue'|Earlybird Purple Blue columbine|clump|three|7|D|green||star|violet|5-7|0.9|0.9|0.9|||cutflower native-na z3-8
-Aquilegia 'Earlybird Red White'|Earlybird Red White columbine|clump|three|7|D|green||star|red|5-7|0.9|0.9|0.9|||cutflower native-na z3-8
-Aquilegia 'Kirigami Mixed'|Kirigami Mixed columbine|clump|three|7|D|green||star|mixed|5-7|1.7|1.3|1.7|||cutflower native-na z3-8
-Aquilegia 'Spring Magic Blue and White'|Spring Magic Blue and White columbine|clump|three|7|D|green||star|blue|5-7|1.2|1|1.2|||cutflower native-na z3-8
-Aquilegia 'Spring Magic Rose and White'|Spring Magic Rose and White columbine|clump|three|7|D|green||star|rose|5-7|1.2|1|1.2|||cutflower native-na z3-8
-Aquilegia 'Biedermeier'|Biedermeier columbine, Biedermeier columbine, dwarf mixed columbine|clump|three|7|D|green||bell|mixed|5-7|1.2|1|1.2|||cutflower native-na z3-8
-Aquilegia 'Chocolate Soldier'|Chocolate Soldier columbine|clump|three|7|D|green||bell|green|5-7|1.2|1|1.2|||cutflower native-na z3-8
-Aquilegia 'Melba Higgins'|Melba Higgins columbine|clump|three|7|D|green||star|blue|5-7|2.5|1.5|2.5|||cutflower native-na z3-8
-Aquilegia 'Louisiana'|Louisiana columbine|clump|three|7|D|green||bell|red|5-7|1.2|1|1.2|||cutflower native-na z3-8
-Aquilegia 'Koralle'|Koralle columbine|clump|three|7|D|green||star|apricot|5-7|2.2|1.5|2.2|||cutflower native-na z3-8
-Aquilegia flabellata|fan columbine, Japanese columbine, dwarf columbine|clump|three|5|D|blue||bell|blue|4-6|0.9|0.9|1.3|||native-as z3-8
-Aquilegia flabellata 'Ministar'|Ministar fan columbine|clump|three|5|D|blue||bell|blue|4-6|0.6|0.7|0.6|||native-as z3-8
-Aquilegia flabellata 'Cameo Pink and White'|Cameo Pink and White fan columbine|clump|three|5|D|blue||bell|pink|4-6|0.6|0.7|0.6|||native-as z3-8
-Aquilegia flabellata 'Cameo Rose and White'|Cameo Rose and White fan columbine|clump|three|5|D|blue||bell|rose|4-6|0.6|0.7|0.6|||native-as z3-8
-Aquilegia flabellata 'Cameo White'|Cameo White fan columbine|clump|three|5|D|blue||bell|white|4-6|0.6|0.7|0.6|||native-as z3-8
-Aquilegia flabellata 'Blue Angel'|Blue Angel fan columbine|clump|three|5|D|blue||bell|blue|4-6|0.8|0.8|0.8|||native-as z3-8
-Aquilegia flabellata 'Nana Alba'|Nana Alba fan columbine, dwarf white columbine|clump|three|5|D|blue||bell|white|4-6|0.6|0.7|0.6|||native-as z3-8
-Aquilegia alpina|alpine columbine, breath of God|clump|three|7|D|green||bell|blue|5-7|1.7|1|2|||native-eu z3-8
-Aquilegia atrata|dark columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.5|||native-eu z3-8
-Aquilegia viridiflora|green columbine, green-flowered columbine|clump|three|5|D|green||bell|green|4-6|1|0.8|1.5|||native-as z3-8
-Aquilegia skinneri|Mexican columbine, Skinner's columbine|clump|three|9|D|blue||bell|orange|4-7|3|1.5|4|||native-na z6-10
-Aquilegia skinneri 'Tequila Sunrise'|Tequila Sunrise fan columbine|clump|three|9|D|blue||bell|orange|4-7|1.7|1.3|1.7|||native-na z4-9
-Aquilegia longissima|longspur columbine, long-spurred columbine|clump|three|8|D|green||star|yellow|6-9|2.5|1.5|3|||native-na z4-9
-Aquilegia hinckleyana|Hinckley's columbine, Texas gold columbine, Aquilegia chrysantha var. hinckleyana|clump|three|8|S|blue||star|yellow|3-5|2.5|2|3|||shade native-na z6-9
-Aquilegia hinckleyana 'Texas Gold'|Texas Gold columbine|clump|three|8|S|blue||star|yellow|3-5|2.5|2|2.5|||shade native-na z6-9
-Aquilegia desertorum|desert columbine, Arizona columbine|clump|three|5|D|green||bell|red|5-9|1.5|1.2|2|||native-na z4-9
-Aquilegia fragrans|fragrant columbine|clump|three|7|D|blue||bell|white|5-7|1.5|1|2|||native-as z5-8
-Aquilegia bertolonii|Bertoloni columbine, alpine rock columbine|clump|three|3|D|green||bell|blue|5-6|0.7|0.7|1|||native-eu z3-8
-Aquilegia saximontana|Rocky Mountain blue columbine, dwarf blue columbine|clump|three|3|D|blue||bell|blue|5-7|0.5|0.6|0.8|||native-na z3-7
-Aquilegia olympica|Caucasian columbine|clump|three|7|D|green||bell|blue|5-6|2|1.2|2.5|||native-as z4-8
-Aquilegia buergeriana|Japanese woodland columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.5|||native-as z4-8
-Aquilegia buergeriana 'Calimero'|Calimero columbine|clump|three|7|D|green||bell|purple|5-7|0.7|0.7|0.7|||native-as z4-8
-Aquilegia oxysepala|purple-sepaled columbine|clump|three|7|D|green||bell|purple|4-6|2.3|1.3|3|||native-as z3-8
-Aquilegia pyrenaica|Pyrenean columbine|clump|three|4|D|green||bell|blue|6-7|0.9|0.8|1.2|||native-eu z4-7
-Aquilegia barnebyi|oil shale columbine, Barneby's columbine|clump|three|6|D|blue||bell|pink|5-7|1.7|1.2|2.3|||native-na z4-8
-Aquilegia scopulorum|Utah columbine, blue limestone columbine|clump|three|2|D|blue||star|blue|6-8|0.6|0.6|0.8|||native-na z4-8
-Aquilegia jonesii|Jones' columbine, limestone columbine|cushion|three|1.3|D|blue||star|blue|5-7|0.3|0.4|0.4|||native-na z3-7
-Aquilegia discolor|Spanish alpine columbine|clump|three|2|D|green||bell|blue|5-6|0.4|0.5|0.6|||native-eu z5-8
-Aquilegia glandulosa|Altai columbine, Siberian columbine|clump|three|5|D|green||bell|blue|5-6|1|0.8|1.3|||native-as z3-7
-Aquilegia sibirica|Siberian columbine|clump|three|5|D|green||bell|violet|5-6|1.5|1|2|||native-as z3-7
-Aquilegia rockii|Rock's columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.7|||native-as z5-8
-Aquilegia yabeana|Yabe's columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.5|||native-as z4-8
-Aquilegia ecalcarata|false columbine, spurless columbine, Semiaquilegia ecalcarata|clump|three|4|D|green||bell|purple|5-6|1.2|0.8|1.5|||native-as z4-8
-Aquilegia pubescens|Sierra columbine, Coville's columbine|clump|three|3|D|green||star|cream|6-8|1|1|1.5|||native-na z4-7
-Aquilegia flavescens|yellow columbine, golden columbine|clump|three|6|D|green||bell|yellow|6-8|1.7|1.2|2.5|||native-na z3-7
-Aquilegia eximia|serpentine columbine, Van Houtte's columbine|clump|three|8|D|green||bell|red|5-10|2.5|1.7|3.5|||native-na z6-9
-Aquilegia elegantula|western red columbine, comet columbine|clump|three|4|D|green||bell|red|5-7|1|0.8|1.5|||native-na z3-8
-Aquilegia laramiensis|Laramie columbine|clump|three|2.5|D|green||bell|white|5-7|0.6|0.8|0.8|||native-na z3-7
-Aquilegia nigricans|dark-flowered columbine, Bulgarian columbine|clump|three|7|D|green||bell|violet|5-6|1.7|1|2|||native-eu z4-8
+Aquilegia canadensis 'Corbett'|Corbett columbine|clump|three|7|D|green||bell|yellow|4-6|1.2|1|1.2|||toxic shade native-na z3-8
+Aquilegia canadensis 'Pink Lanterns'|Pink Lanterns columbine|clump|three|7|D|green||bell|pink|4-6|1.5|1.2|1.5|||toxic shade native-na z3-8
+Aquilegia canadensis 'Canyon Vista'|Canyon Vista columbine|clump|three|7|D|green||bell|red|4-6|0.8|0.8|0.8|||toxic shade native-na z3-8
+Aquilegia chrysantha 'Denver Gold'|Denver Gold columbine|clump|three|8|D|green||star|yellow|5-8|2.7|2|2.7|||toxic cutflower native-na z3-9
+Aquilegia chrysantha 'Silver Queen'|Silver Queen columbine|clump|three|8|D|green||star|white|5-8|2.5|1.7|2.5|||toxic cutflower native-na z3-9
+Aquilegia coerulea 'Crimson Star'|Crimson Star columbine|clump|three|7|D|green||star|red|5-7|2|1.3|2|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Blue Star'|Blue Star columbine|clump|three|7|D|green||star|blue|5-7|2.2|1.3|2.2|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Kristall'|Kristall columbine, Crystal columbine|clump|three|7|D|green||star|white|5-7|2.2|1.3|2.2|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Rotstern'|Rotstern columbine, Red Star columbine|clump|three|7|D|green||star|red|5-7|2.2|1.3|2.2|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Dragonfly'|Dragonfly columbine, Dragonfly hybrids columbine|clump|three|7|D|green||star|mixed|5-7|1.7|1.2|1.7|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Mrs. Scott-Elliot'|Mrs. Scott-Elliot columbine, Mrs Scott Elliott's hybrids columbine|clump|three|7|D|green||star|mixed|5-7|2.5|1.5|2.5|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Origami Blue and White'|Origami Blue and White columbine|clump|three|7|D|green||star|blue|5-7|1.4|1.2|1.4|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Origami Red and White'|Origami Red and White columbine|clump|three|7|D|green||star|red|5-7|1.4|1.2|1.4|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Origami Rose and White'|Origami Rose and White columbine|clump|three|7|D|green||star|pink|5-7|1.4|1.2|1.4|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Origami Yellow'|Origami Yellow columbine|clump|three|7|D|green||star|yellow|5-7|1.4|1.2|1.4|||toxic cutflower native-na z3-8
+Aquilegia coerulea 'Origami White'|Origami White columbine|clump|three|7|D|green||star|white|5-7|1.4|1.2|1.4|||toxic cutflower native-na z3-8
+Aquilegia 'Songbird Bluebird'|Songbird Bluebird columbine, Bluebird columbine|clump|three|7|D|green||star|blue|5-7|2.2|1.5|2.2|||toxic cutflower native-na z3-8
+Aquilegia 'Songbird Cardinal'|Songbird Cardinal columbine, Cardinal columbine|clump|three|7|D|green||star|red|5-7|2|1.5|2|||toxic cutflower native-na z3-8
+Aquilegia 'Songbird Dove'|Songbird Dove columbine, Dove columbine|clump|three|7|D|green||star|white|5-7|2.2|1.5|2.2|||toxic cutflower native-na z3-8
+Aquilegia 'Songbird Goldfinch'|Songbird Goldfinch columbine, Goldfinch columbine|clump|three|7|D|green||star|yellow|5-7|2.2|1.5|2.2|||toxic cutflower native-na z3-8
+Aquilegia 'Songbird Robin'|Songbird Robin columbine, Robin columbine|clump|three|7|D|green||star|pink|5-7|2.2|1.5|2.2|||toxic cutflower native-na z3-8
+Aquilegia 'Songbird Bunting'|Songbird Bunting columbine, Bunting columbine|clump|three|7|D|green||star|blue|5-7|1.5|1.3|1.5|||toxic cutflower native-na z3-8
+Aquilegia 'Swan Pink and Yellow'|Swan Pink and Yellow columbine|clump|three|7|D|green||star|pink|5-7|1.7|1.4|1.7|||toxic cutflower native-na z3-8
+Aquilegia 'Swan Blue and White'|Swan Blue and White columbine|clump|three|7|D|green||star|blue|5-7|1.7|1.4|1.7|||toxic cutflower native-na z3-8
+Aquilegia 'Swan Red and White'|Swan Red and White columbine|clump|three|7|D|green||star|red|5-7|1.7|1.4|1.7|||toxic cutflower native-na z3-8
+Aquilegia 'Swan Burgundy and White'|Swan Burgundy and White columbine|clump|three|7|D|green||star|crimson|5-7|1.7|1.4|1.7|||toxic cutflower native-na z3-8
+Aquilegia 'Swan Yellow'|Swan Yellow columbine|clump|three|7|D|green||star|yellow|5-7|1.7|1.4|1.7|||toxic cutflower native-na z3-8
+Aquilegia 'Swan White'|Swan White columbine|clump|three|7|D|green||star|white|5-7|1.7|1.4|1.7|||toxic cutflower native-na z3-8
+Aquilegia 'Earlybird Purple Blue'|Earlybird Purple Blue columbine|clump|three|7|D|green||star|violet|5-7|0.9|0.9|0.9|||toxic cutflower native-na z3-8
+Aquilegia 'Earlybird Red White'|Earlybird Red White columbine|clump|three|7|D|green||star|red|5-7|0.9|0.9|0.9|||toxic cutflower native-na z3-8
+Aquilegia 'Kirigami Mixed'|Kirigami Mixed columbine|clump|three|7|D|green||star|mixed|5-7|1.7|1.3|1.7|||toxic cutflower native-na z3-8
+Aquilegia 'Spring Magic Blue and White'|Spring Magic Blue and White columbine|clump|three|7|D|green||star|blue|5-7|1.2|1|1.2|||toxic cutflower native-na z3-8
+Aquilegia 'Spring Magic Rose and White'|Spring Magic Rose and White columbine|clump|three|7|D|green||star|rose|5-7|1.2|1|1.2|||toxic cutflower native-na z3-8
+Aquilegia 'Biedermeier'|Biedermeier columbine, Biedermeier columbine, dwarf mixed columbine|clump|three|7|D|green||bell|mixed|5-7|1.2|1|1.2|||toxic cutflower native-na z3-8
+Aquilegia 'Chocolate Soldier'|Chocolate Soldier columbine|clump|three|7|D|green||bell|green|5-7|1.2|1|1.2|||toxic cutflower native-na z3-8
+Aquilegia 'Melba Higgins'|Melba Higgins columbine|clump|three|7|D|green||star|blue|5-7|2.5|1.5|2.5|||toxic cutflower native-na z3-8
+Aquilegia 'Louisiana'|Louisiana columbine|clump|three|7|D|green||bell|red|5-7|1.2|1|1.2|||toxic cutflower native-na z3-8
+Aquilegia 'Koralle'|Koralle columbine|clump|three|7|D|green||star|apricot|5-7|2.2|1.5|2.2|||toxic cutflower native-na z3-8
+Aquilegia flabellata|fan columbine, Japanese columbine, dwarf columbine|clump|three|5|D|blue||bell|blue|4-6|0.9|0.9|1.3|||toxic native-as z3-8
+Aquilegia flabellata 'Ministar'|Ministar fan columbine|clump|three|5|D|blue||bell|blue|4-6|0.6|0.7|0.6|||toxic native-as z3-8
+Aquilegia flabellata 'Cameo Pink and White'|Cameo Pink and White fan columbine|clump|three|5|D|blue||bell|pink|4-6|0.6|0.7|0.6|||toxic native-as z3-8
+Aquilegia flabellata 'Cameo Rose and White'|Cameo Rose and White fan columbine|clump|three|5|D|blue||bell|rose|4-6|0.6|0.7|0.6|||toxic native-as z3-8
+Aquilegia flabellata 'Cameo White'|Cameo White fan columbine|clump|three|5|D|blue||bell|white|4-6|0.6|0.7|0.6|||toxic native-as z3-8
+Aquilegia flabellata 'Blue Angel'|Blue Angel fan columbine|clump|three|5|D|blue||bell|blue|4-6|0.8|0.8|0.8|||toxic native-as z3-8
+Aquilegia flabellata 'Nana Alba'|Nana Alba fan columbine, dwarf white columbine|clump|three|5|D|blue||bell|white|4-6|0.6|0.7|0.6|||toxic native-as z3-8
+Aquilegia alpina|alpine columbine, breath of God|clump|three|7|D|green||bell|blue|5-7|1.7|1|2|||toxic native-eu z3-8
+Aquilegia atrata|dark columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.5|||toxic native-eu z3-8
+Aquilegia viridiflora|green columbine, green-flowered columbine|clump|three|5|D|green||bell|green|4-6|1|0.8|1.5|||toxic native-as z3-8
+Aquilegia skinneri|Mexican columbine, Skinner's columbine|clump|three|9|D|blue||bell|orange|4-7|3|1.5|4|||toxic native-na z6-10
+Aquilegia skinneri 'Tequila Sunrise'|Tequila Sunrise fan columbine|clump|three|9|D|blue||bell|orange|4-7|1.7|1.3|1.7|||toxic native-na z4-9
+Aquilegia longissima|longspur columbine, long-spurred columbine|clump|three|8|D|green||star|yellow|6-9|2.5|1.5|3|||toxic native-na z4-9
+Aquilegia hinckleyana|Hinckley's columbine, Texas gold columbine, Aquilegia chrysantha var. hinckleyana|clump|three|8|S|blue||star|yellow|3-5|2.5|2|3|||toxic shade native-na z6-9
+Aquilegia hinckleyana 'Texas Gold'|Texas Gold columbine|clump|three|8|S|blue||star|yellow|3-5|2.5|2|2.5|||toxic shade native-na z6-9
+Aquilegia desertorum|desert columbine, Arizona columbine|clump|three|5|D|green||bell|red|5-9|1.5|1.2|2|||toxic native-na z4-9
+Aquilegia fragrans|fragrant columbine|clump|three|7|D|blue||bell|white|5-7|1.5|1|2|||toxic native-as z5-8
+Aquilegia bertolonii|Bertoloni columbine, alpine rock columbine|clump|three|3|D|green||bell|blue|5-6|0.7|0.7|1|||toxic native-eu z3-8
+Aquilegia saximontana|Rocky Mountain blue columbine, dwarf blue columbine|clump|three|3|D|blue||bell|blue|5-7|0.5|0.6|0.8|||toxic native-na z3-7
+Aquilegia olympica|Caucasian columbine|clump|three|7|D|green||bell|blue|5-6|2|1.2|2.5|||toxic native-as z4-8
+Aquilegia buergeriana|Japanese woodland columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.5|||toxic native-as z4-8
+Aquilegia buergeriana 'Calimero'|Calimero columbine|clump|three|7|D|green||bell|purple|5-7|0.7|0.7|0.7|||toxic native-as z4-8
+Aquilegia oxysepala|purple-sepaled columbine|clump|three|7|D|green||bell|purple|4-6|2.3|1.3|3|||toxic native-as z3-8
+Aquilegia pyrenaica|Pyrenean columbine|clump|three|4|D|green||bell|blue|6-7|0.9|0.8|1.2|||toxic native-eu z4-7
+Aquilegia barnebyi|oil shale columbine, Barneby's columbine|clump|three|6|D|blue||bell|pink|5-7|1.7|1.2|2.3|||toxic native-na z4-8
+Aquilegia scopulorum|Utah columbine, blue limestone columbine|clump|three|2|D|blue||star|blue|6-8|0.6|0.6|0.8|||toxic native-na z4-8
+Aquilegia jonesii|Jones' columbine, limestone columbine|cushion|three|1.3|D|blue||star|blue|5-7|0.3|0.4|0.4|||toxic native-na z3-7
+Aquilegia discolor|Spanish alpine columbine|clump|three|2|D|green||bell|blue|5-6|0.4|0.5|0.6|||toxic native-eu z5-8
+Aquilegia glandulosa|Altai columbine, Siberian columbine|clump|three|5|D|green||bell|blue|5-6|1|0.8|1.3|||toxic native-as z3-7
+Aquilegia sibirica|Siberian columbine|clump|three|5|D|green||bell|violet|5-6|1.5|1|2|||toxic native-as z3-7
+Aquilegia rockii|Rock's columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.7|||toxic native-as z5-8
+Aquilegia yabeana|Yabe's columbine|clump|three|7|D|green||bell|purple|5-7|2|1.2|2.5|||toxic native-as z4-8
+Aquilegia ecalcarata|false columbine, spurless columbine, Semiaquilegia ecalcarata|clump|three|4|D|green||bell|purple|5-6|1.2|0.8|1.5|||toxic native-as z4-8
+Aquilegia pubescens|Sierra columbine, Coville's columbine|clump|three|3|D|green||star|cream|6-8|1|1|1.5|||toxic native-na z4-7
+Aquilegia flavescens|yellow columbine, golden columbine|clump|three|6|D|green||bell|yellow|6-8|1.7|1.2|2.5|||toxic native-na z3-7
+Aquilegia eximia|serpentine columbine, Van Houtte's columbine|clump|three|8|D|green||bell|red|5-10|2.5|1.7|3.5|||toxic native-na z6-9
+Aquilegia elegantula|western red columbine, comet columbine|clump|three|4|D|green||bell|red|5-7|1|0.8|1.5|||toxic native-na z3-8
+Aquilegia laramiensis|Laramie columbine|clump|three|2.5|D|green||bell|white|5-7|0.6|0.8|0.8|||toxic native-na z3-7
+Aquilegia nigricans|dark-flowered columbine, Bulgarian columbine|clump|three|7|D|green||bell|violet|5-6|1.7|1|2|||toxic native-eu z4-8
 Arabis caucasica 'Flore Pleno'|Flore Pleno rockcress, double rockcress, Plena arabis|mat|spoon|1.5|E|grey||rose|white|3-5|0.7|1.5|0.7|||groundcover native-eu native-as z4-8
 Arabis caucasica 'Variegata'|Variegata rockcress, variegated rockcress|mat|spoon|1.5|E|variegated||star|white|3-5|0.6|1.3|0.6|||groundcover native-eu native-as z4-8
 Arabis caucasica 'Little Treasure White'|Little Treasure White rockcress|mat|spoon|1.5|E|grey||star|white|3-5|0.6|1|0.6|||groundcover native-eu native-as z4-8
@@ -1336,8 +1336,8 @@ Artemisia alpina|Caucasian wormwood, silver spreader, Artemisia caucasica|mat|cu
 Artemisia douglasiana|California mugwort, Douglas' sagewort|leafy|pinoak|4|D|grey||panicle|cream|5-10|4|3|6|||medicinal native-na z6-10
 Artemisia michauxiana|Michaux's wormwood, lemon sagewort|clump|cut|2|D|green||spike|yellow|7-9|1|1|1.5|||native-na z3-7
 Artemisia gmelinii|Gmelin's wormwood, Russian wormwood|bush|cut|3|D|green|||||4|3|5|medium|brown|native-as z3-7
-Artemisia gmelinii 'SunFern Olympia'|SunFern Olympia mugwort|bush|cut|3|D|green|||||3|2.5|3|medium|brown|native-as z3-7
-Artemisia gmelinii 'SunFern Arcadia'|SunFern Arcadia mugwort|bush|cut|3|D|green|||||2.5|2.5|2.5|medium|brown|native-as z3-7
+Artemisia gmelinii 'SunFern Olympia'|SunFern Olympia mugwort|bush|cut|3|D|green|||||1.5|1.4|1.7|medium|brown|native-as z3-7
+Artemisia gmelinii 'SunFern Arcadia'|SunFern Arcadia mugwort|bush|cut|3|D|green|||||1.3|1.3|1.5|medium|brown|native-as z3-7
 Artemisia princeps|Japanese mugwort, yomogi, Korean wormwood, ssuk|leafy|pinoak|4|D|green||panicle|brown|8-10|3|2|4|||herb edible medicinal native-as z5-9
 Artemisia capillaris|capillary wormwood, yin chen|bush|cut|2|D|grey|||||2.5|2|3|medium||medicinal native-as z5-9
 Artemisia mauiensis|Maui wormwood, ahinahina|bush|cut|2|E|silver|||||2|3|3|medium||native-na z9-11
@@ -1822,7 +1822,7 @@ Bergenia stracheyi|Strachey's bergenia, Himalayan bergenia|clump|spoon|5|E|green
 Bergenia × schmidtii|Schmidt's bergenia, early bergenia|clump|toothed|8|E|green||panicle|pink|2-4|1|1.7|1.3|||shade groundcover z5-8
 Bergenia emeiensis|Omei bergenia, Mount Emei bergenia|clump|spoon|6|E|green||panicle|white|3-5|1|1.3|1.3|||shade native-as z6-8
 Bistorta amplexicaulis 'Orangofield'|Orangofield mountain fleece, Orange Field fleeceflower, Persicaria Orangofield|leafy|heart|8|D|green||spike|orange|7-10|3.5|3|3.5|||shade cutflower native-as z4-8
-Bistorta amplexicaulis 'High Society'|High Society mountain fleece, Persicaria High Society|leafy|heart|8|D|green||spike|pink|7-10|4.5|3.5|4.5|||shade cutflower native-as z4-8
+Bistorta amplexicaulis 'High Society'|High Society mountain fleece, Persicaria High Society|leafy|heart|8|D|green||spike|pink|7-10|4|3.3|5|||shade cutflower native-as z4-8
 Bistorta amplexicaulis 'Pink Mist'|Pink Mist mountain fleece, Persicaria Pink Mist|leafy|heart|8|D|green||spike|pink|7-10|2.5|2.5|2.5|||shade cutflower native-as z4-8
 Bistorta amplexicaulis 'Summer Dance'|Summer Dance mountain fleece, Persicaria Summer Dance|leafy|heart|8|D|green||spike|pink|7-10|3|3|3|||shade cutflower native-as z4-8
 Bistorta amplexicaulis 'Dikke Floskes'|Dikke Floskes mountain fleece, Persicaria Dikke Floskes|leafy|heart|8|D|green||spike|red|7-10|3.5|3|3.5|||shade cutflower native-as z4-8
@@ -2475,7 +2475,7 @@ Coreopsis rosea 'Sweet Dreams'|Sweet Dreams coreopsis|leafy|linear|1.5|D|green||
 Coreopsis rosea 'Heaven's Gate'|Heaven's Gate coreopsis|leafy|linear|1.5|D|green||daisy|pink|6-9|1.3|2|1.3|||water groundcover native-na z4-8
 Coreopsis rosea 'Nana'|Nana coreopsis|leafy|linear|1.5|D|green||daisy|pink|6-9|0.6|1.5|0.6|||water groundcover native-na z4-8
 Anacis tripteris 'Gold Standard'|Gold Standard tall coreopsis|leafy|three|5|D|green|yellow|daisy|yellow|7-9|5.5|2.5|5.5|||cutflower native-na z3-8
-Anacis tripteris 'Mostenveld'|Mostenveld tall coreopsis|leafy|three|5|D|green|yellow|daisy|yellow|7-9|7|3|7|||cutflower native-na z3-8
+Anacis tripteris 'Mostenveld'|Mostenveld tall coreopsis|leafy|three|5|D|green|yellow|daisy|yellow|7-9|5.5|2.5|7|||cutflower native-na z3-8
 Anacis palmata|prairie coreopsis, stiff tickseed, finger coreopsis, Coreopsis palmata|leafy|pinoak|2.5|D|green||daisy|yellow|6-8|2|2|2.7|||native-na z3-8
 Anacis major|greater tickseed, forest tickseed, whorled coreopsis, Coreopsis major|leafy|three|3|D|green||daisy|yellow|5-8|2.3|1.5|3|||shade native-na z5-9
 Anacis pulchra|woodland tickseed, Coreopsis pulchra|leafy|cut|2|D|green||daisy|yellow|6-8|1.7|1.5|2|||native-na z6-9
@@ -2646,8 +2646,8 @@ Delphinium 'Aurora Deep Purple'|Aurora Deep Purple delphinium|clump|maple|7|D|gr
 Delphinium 'Aurora Lavender'|Aurora Lavender delphinium|clump|maple|7|D|green||spike|lavender|6-7|3.7|1.5|3.7|||cutflower toxic native-eu native-as z3-7
 Delphinium 'Aurora Light Blue'|Aurora Light Blue delphinium|clump|maple|7|D|green||spike|blue|6-7|3.7|1.5|3.7|||cutflower toxic native-eu native-as z3-7
 Delphinium 'Aurora White'|Aurora White delphinium|clump|maple|7|D|green||spike|white|6-7|3.7|1.5|3.7|||cutflower toxic native-eu native-as z3-7
-Delphinium 'Red Caroline'|Red Caroline delphinium|clump|maple|7|D|green||spike|red|6-7|4|2|4|||cutflower toxic native-eu native-as z3-7
-Delphinium 'Princess Caroline'|Princess Caroline delphinium|clump|maple|7|D|green||spike|apricot|6-7|4|2|4|||cutflower toxic native-eu native-as z3-7
+Delphinium 'Red Caroline'|Red Caroline delphinium|clump|maple|7|D|green||spike|red|6-7|3.5|1.7|4|||cutflower toxic native-eu native-as z3-7
+Delphinium 'Princess Caroline'|Princess Caroline delphinium|clump|maple|7|D|green||spike|apricot|6-7|3|1.7|4|||cutflower toxic native-eu native-as z3-7
 Delphinium 'Red Lark'|Red Lark delphinium|clump|maple|7|D|green||spike|red|6-7|3|1.5|3|||cutflower toxic native-eu native-as z3-7
 Delphinium 'Highlander Flamenco'|Highlander Flamenco delphinium|clump|maple|7|D|green||spike|lavender|6-7|4.5|2|4.5|||cutflower toxic native-eu native-as z3-7
 Delphinium 'Highlander Blueberry Pie'|Highlander Blueberry Pie delphinium|clump|maple|7|D|green||spike|mixed|6-7|4|2|4|||cutflower toxic native-eu native-as z3-7
@@ -3264,7 +3264,7 @@ Echinops ritro 'Platinum Blue'|Platinum Blue globe thistle|leafy|pinoak|8|D|grey
 Echinops bannaticus 'Blue Glow'|Blue Glow globe thistle|leafy|pinoak|9|D|grey||globe|blue|7-9|3.3|2|3.3|||cutflower native-eu z3-8
 Echinops bannaticus 'Star Frost'|Star Frost globe thistle, Star Frost white globe thistle|leafy|pinoak|9|D|grey||globe|white|7-9|3|2|3|||cutflower native-eu z3-8
 Echinops bannaticus 'Albus'|Albus globe thistle, white globe thistle|leafy|pinoak|9|D|grey||globe|white|7-9|4|2|4|||cutflower native-eu z3-8
-Echinops bannaticus 'The Giant'|The Giant globe thistle|leafy|pinoak|9|D|grey||globe|blue|7-9|5.5|2.5|5.5|||cutflower native-eu z3-8
+Echinops bannaticus 'The Giant'|The Giant globe thistle|leafy|pinoak|9|D|grey||globe|blue|7-9|6|2.5|7|||cutflower native-eu z3-8
 Echinops sphaerocephalus|great globe thistle, pale globe thistle|leafy|pinoak|12|D|grey||globe|white|7-9|5|2.7|7|||cutflower native-eu native-as z3-8
 Echinops davuricus|southern globe thistle, Dahurian globe thistle, Echinops ruthenicus|leafy|pinoak|8|D|grey||globe|blue|7-9|3|1.7|4|||cutflower native-as z3-8
 Echinops ritro subsp. ruthenicus|Ruthenian globe thistle, Echinops ruthenicus|leafy|pinoak|9|D|silver||globe|blue|7-9|3.3|2|4|||cutflower native-eu z3-8
@@ -3272,7 +3272,7 @@ Echinops exaltatus|Russian globe thistle, tall globe thistle|leafy|pinoak|11|D|g
 Echinops tjanschanicus|Tian Shan globe thistle|leafy|pinoak|9|D|grey||globe|white|7-9|4|2|5|||cutflower native-as z4-8
 Echinops setifer|Japanese globe thistle, higotai|leafy|pinoak|9|D|green||globe|blue|8-10|3|1.5|4|||cutflower native-as z5-8
 Echinops maracandicus|Samarkand globe thistle|leafy|pinoak|9|D|silver||globe|blue|7-9|4|2|5|||cutflower native-as z5-8
-Echinops giganteus|giant globe thistle, Ethiopian globe thistle|leafy|pinoak|14|D|grey||globe|blue|8-11|7|4|12|||native-af z8-10
+Echinops giganteus|giant globe thistle, Ethiopian globe thistle|leafy|pinoak|14|D|grey||globe|blue|8-11|7|4|10|||native-af z8-10
 Echium vulgare 'Blue Bedder'|Blue Bedder viper's bugloss|leafy|lance|5|D|green||spike|blue|6-9|1.3|1.2|1.3|||medicinal toxic native-eu z4-8
 Echium amoenum|red feathers, Caucasian bugloss, gav-zaban|rosette|lance|5|S|green||spike|crimson|5-8|1|1|1.5|||medicinal native-as z4-8
 Echium amoenum 'Red Feathers'|Red Feathers red feathers echium|rosette|lance|5|S|green||spike|crimson|5-8|1|1|1|||medicinal native-as z4-8
@@ -3467,7 +3467,7 @@ Eryngium × tripartitum|tripartite eryngo, three-parted sea holly|clump|oak|4|D|
 Eryngium yuccifolium 'Prairie Moon'|Prairie Moon rattlesnake master|clump|sword|22|D|blue||globe|white|7-9|2.7|1.7|2.7|||cutflower native-na z3-8
 Eryngium yuccifolium 'Kershaw Blue'|Kershaw Blue rattlesnake master|clump|sword|22|D|blue||globe|white|7-9|4|2|4|||cutflower native-na z3-8
 Eryngium variifolium 'Miss Marble'|Miss Marble marbled sea holly|rosette|round|2|E|variegated||head|blue|6-8|1.3|0.9|1.3|||native-af z5-9
-Eryngium pandanifolium 'Physic Purple'|Physic Purple giant eryngo, Chelsea Physic Purple eryngo|rosette|sword|50|E|blue||head|purple|7-10|7|5|10|||native-sa z8-10
+Eryngium pandanifolium 'Physic Purple'|Physic Purple giant eryngo, Chelsea Physic Purple eryngo|rosette|sword|50|E|blue||head|purple|7-10|8|4.5|10|||native-sa z8-10
 Eryngium eburneum|pampas sea holly, ivory eryngo, Eryngium paniculatum|rosette|blade|36|E|green||head|cream|7-9|4.5|3|6|||native-sa z8-10
 Eryngium proteiflorum|Mexican sea holly, Delaroux's eryngo, Eryngium delaroux|rosette|sword|12|E|blue||head|silver|7-9|2.3|1.7|3|||cutflower native-na z8-10
 Eryngium horridum|caraguatá, horrid eryngo|rosette|sword|26|E|green||head|white|7-9|4.5|3|6.5|||native-sa z7-10
@@ -3611,12 +3611,12 @@ Euphorbia purpurea|Darlington's glade spurge, glade spurge|leafy|lance|4|D|green
 Euphorbia verrucosa|warty spurge, Euphorbia flavicoma|mat|oval|0.8|D|green||head|yellow|5-7|1|1.3|1.3|||toxic native-eu z5-8
 Euphorbia barrelieri|Barrelier's spurge|mat|linear|0.8|S|blue||head|yellow|4-6|0.8|1.2|1|||toxic native-eu z6-8
 Euphorbia soongarica|Dzungarian spurge|leafy|lance|4|D|green|red|head|yellow|6-8|3.5|2|5|||toxic native-as z5-8
-Euphorbia hypericifolia 'Balbrewite'|Breathless White euphorbia, Euphorbia Breathless White|mound|oval|1.2|S|green||star|white|1-12|1.2|1.5|1.2|||pot native-na native-sa z10-12
-Euphorbia hypericifolia 'Diamond Mountain'|Diamond Mountain euphorbia|mound|oval|1.2|S|green||star|white|1-12|2|2|2|||pot native-na native-sa z10-12
-Euphorbia hypericifolia 'Diamond Delight'|Diamond Delight euphorbia|mound|oval|1.2|S|green||rose|white|1-12|1.2|1.3|1.2|||pot native-na native-sa z10-12
-Euphorbia hypericifolia 'Stardust White Sparkle'|Stardust White Sparkle euphorbia|mound|oval|1.2|S|green||star|white|1-12|1.2|1.3|1.2|||pot native-na native-sa z10-12
-Euphorbia × pasteurii 'John Phillips'|John Phillips euphorbia, John Phillips spurge|bush|lance|6|E|dark||head|orange|4-6|5|5|5|medium|brown|toxic z8-10
-Euphorbia × pasteurii 'Roundway Titan'|Roundway Titan euphorbia, Roundway Titan spurge|bush|lance|6|E|dark||head|orange|4-6|5.5|6|5.5|medium|brown|toxic z8-10
+Euphorbia hypericifolia 'Balbrewite'|Breathless White euphorbia, Euphorbia Breathless White|mound|oval|1.2|S|green||star|white|1-12|1.2|1.5|1.2|||toxic pot native-na native-sa z10-12
+Euphorbia hypericifolia 'Diamond Mountain'|Diamond Mountain euphorbia|mound|oval|1.2|S|green||star|white|1-12|2|2|2|||toxic pot native-na native-sa z10-12
+Euphorbia hypericifolia 'Diamond Delight'|Diamond Delight euphorbia|mound|oval|1.2|S|green||rose|white|1-12|1.2|1.3|1.2|||toxic pot native-na native-sa z10-12
+Euphorbia hypericifolia 'Stardust White Sparkle'|Stardust White Sparkle euphorbia|mound|oval|1.2|S|green||star|white|1-12|1.2|1.3|1.2|||toxic pot native-na native-sa z10-12
+Euphorbia × pasteurii 'John Phillips'|John Phillips euphorbia, John Phillips spurge|bush|lance|6|E|dark||head|yellow|4-6|3.5|5.5|5|medium|brown|toxic z8-10
+Euphorbia × pasteurii 'Roundway Titan'|Roundway Titan euphorbia, Roundway Titan spurge|bush|lance|6|E|dark||head|yellow|4-6|3.5|5.5|5|medium|brown|toxic z8-10
 Euthamia caroliniana|slender goldentop, slender flattop goldenrod, coastal plain goldentop|leafy|linear|2|D|green||flat|yellow|8-11|2|2|3|||native-na z4-9
 Euthamia gymnospermoides|Texas goldentop, Great Plains goldentop|leafy|linear|3|D|green||flat|yellow|8-10|2.5|2|3.3|||native-na z3-8
 Euthamia occidentalis|western goldentop, western goldenrod|leafy|linear|3.5|D|green||flat|yellow|7-11|4|2.5|6|||water native-na z5-9
@@ -3637,7 +3637,7 @@ Filipendula glaberrima 'Alba'|Alba Japanese meadowsweet, Filipendula purpurea Al
 Filipendula digitata|Siberian meadowsweet, palmate meadowsweet, Filipendula palmata|leafy|maple|9|D|green||plume|pink|6-8|3|2|4|||water native-as z3-8
 Filipendula digitata 'Elegantissima'|Elegantissima Siberian meadowsweet, Elegans meadowsweet, Filipendula palmata Elegantissima|leafy|maple|9|D|green||plume|rose|6-8|3|2|3|||water native-as z3-8
 Filipendula digitata 'Rubra'|Rubra Siberian meadowsweet, Filipendula palmata Rubra|leafy|maple|9|D|green||plume|rose|6-8|3.5|2|3.5|||water native-as z3-8
-Filipendula camtschatica|giant meadowsweet, Kamchatka meadowsweet, Filipendula kamtschatica|leafy|maple|14|D|green||plume|white|7-8|7|4|10|||water native-as z3-8
+Filipendula camtschatica|giant meadowsweet, Kamchatka meadowsweet, Filipendula kamtschatica|leafy|maple|14|D|green||plume|white|7-8|6.5|4|9|||water native-as z3-8
 Filipendula multijuga|many-paired meadowsweet, shimotsuke-so|clump|maple|7|D|green||plume|pink|6-8|1.7|1.5|2.5|||water native-as z4-8
 Foeniculum vulgare 'Rubrum'|Rubrum fennel, red fennel|leafy|cut|14|D|bronze||flat|yellow|7-9|5|2|5|||herb edible medicinal native-eu z5-9
 Francoa appendiculata var. ramosa|white bridal wreath, Francoa ramosa|clump|oak|10|E|green||spike|white|6-9|3|1.7|3.3|||cutflower native-sa z7-10
@@ -4323,16 +4323,16 @@ Artemisia indica|Indian wormwood, titepati|leafy|pinoak|3.5|D|green||panicle|bro
 Artemisia splendens|resplendent wormwood|mat|cut|0.8|E|silver||head|yellow|7-8|0.6|1|0.8|||native-as z5-8
 Desmodium illinoense|Illinois tick trefoil|leafy|three|4|D|green||spike|pink|6-8|3.5|1.7|5|||native-na z4-8
 Anacyclus pyrethrum 'Garden Gnome'|Garden Gnome Mount Atlas daisy|mat|cut|2|E|grey||daisy|white|4-7|0.3|1|0.3|||medicinal native-af native-eu z6-9
-Aspidistra elatior 'Asahi'|Asahi cast iron plant|clump|paddle|18|E|variegated||flat|purple|2-4|2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
-Aspidistra elatior 'Lennon's Song'|Lennon's Song cast iron plant, Lennon's Song barroom plant|clump|paddle|18|E|striped||flat|purple|2-4|2|1.7|2|||indoor pot shade cutflower native-as z7-11
-Aspidistra elatior 'Okame'|Okame cast iron plant|clump|paddle|18|E|striped||flat|purple|2-4|2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
-Aspidistra elatior 'Hoshi-zora'|Hoshi-zora cast iron plant, Starry Sky cast iron plant|clump|paddle|18|E|variegated||flat|purple|2-4|2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
-Aspidistra elatior 'Snow Cap'|Snow Cap cast iron plant|clump|paddle|18|E|variegated||flat|purple|2-4|2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
-Aspidistra lurida|lurid cast iron plant, small cast iron plant|clump|paddle|12|E|dark||flat|purple|2-5|1.7|1.7|2|||indoor pot shade native-as z8-11
-Aspidistra minutiflora|little cast iron plant, small-flowered aspidistra|clump|blade|16|E|dark||flat|purple|3-6|1.5|1.7|1.7|||pot shade native-as z8-11
-Aspidistra linearifolia|narrow-leaved cast iron plant, linear-leaf aspidistra|clump|blade|24|E|dark||flat|purple|2-5|2|2|2.5|||pot shade native-as z8-11
-Aspidistra sichuanensis|Sichuan cast iron plant|clump|paddle|16|E|dark||flat|purple|12-3|2|2|2.5|||pot shade native-as z7-10
-Aspidistra sichuanensis 'Spek-tacular'|Spek-tacular Sichuan cast iron plant, Spektacular cast iron plant|clump|paddle|16|E|variegated||flat|purple|12-3|2|2|2|||pot shade native-as z7-10
+Aspidistra elatior 'Asahi'|Asahi cast iron plant|clump|paddle|18|E|variegated|||||2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
+Aspidistra elatior 'Lennon's Song'|Lennon's Song cast iron plant, Lennon's Song barroom plant|clump|paddle|18|E|striped|||||2|1.7|2|||indoor pot shade cutflower native-as z7-11
+Aspidistra elatior 'Okame'|Okame cast iron plant|clump|paddle|18|E|striped|||||2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
+Aspidistra elatior 'Hoshi-zora'|Hoshi-zora cast iron plant, Starry Sky cast iron plant|clump|paddle|18|E|variegated|||||2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
+Aspidistra elatior 'Snow Cap'|Snow Cap cast iron plant|clump|paddle|18|E|variegated|||||2.3|1.8|2.3|||indoor pot shade cutflower native-as z7-11
+Aspidistra lurida|lurid cast iron plant, small cast iron plant|clump|paddle|12|E|dark|||||1.7|1.7|2|||indoor pot shade native-as z8-11
+Aspidistra minutiflora|little cast iron plant, small-flowered aspidistra|clump|blade|16|E|dark|||||1.5|1.7|1.7|||pot shade native-as z8-11
+Aspidistra linearifolia|narrow-leaved cast iron plant, linear-leaf aspidistra|clump|blade|24|E|dark|||||2|2|2.5|||pot shade native-as z8-11
+Aspidistra sichuanensis|Sichuan cast iron plant|clump|paddle|16|E|dark|||||2|2|2.5|||pot shade native-as z7-10
+Aspidistra sichuanensis 'Spek-tacular'|Spek-tacular Sichuan cast iron plant, Spektacular cast iron plant|clump|paddle|16|E|variegated|||||2|2|2|||pot shade native-as z7-10
 Argemone polyanthemos|crested prickly poppy, white prickly poppy, bluestem pricklypoppy|leafy|holly|5|D|blue||cup|white|5-9|2.5|1.3|4|||toxic native-na z4-9
 Argemone munita|flatbud prickly poppy, chicalote|leafy|holly|5|S|blue||cup|white|4-8|3|1.7|5|||toxic native-na z5-9
 Argemone grandiflora|white Mexican poppy, large-flowered prickly poppy|leafy|holly|6|D|blue||cup|white|6-9|3|1.3|5|||toxic native-na z8-11

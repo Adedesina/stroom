@@ -169,7 +169,7 @@ Salvia rosmarinus 'Majorca Pink'|Majorca Pink rosemary, pink rosemary|upright|ne
 Salvia rosmarinus 'Roseus'|pink rosemary, Roseus rosemary|bush|needle|1|E|grey||lip|pink|2-5|4|3.5|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
 Salvia rosmarinus 'Albiflorus'|white rosemary, Albus|bush|needle|1|E|grey||lip|white|2-5|4|3.5|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
 Salvia rosmarinus 'Roman Beauty'|Roman Beauty rosemary, Chule|arch|needle|1|E|grey||lip|violet|2-5|2|2|3|medium|brown|herb edible medicinal hedge pot native-eu z7-10
-Salvia rosmarinus 'Boule'|Boule rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1.5|4|2|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Boule'|Boule rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1.5|4|2|medium|brown|groundcover herb edible medicinal pot native-eu z7-10
 Salvia rosmarinus 'Foxtail'|Foxtail rosemary|bush|needle|1|E|grey||lip|blue|2-5|3|3|4|medium|brown|herb edible medicinal hedge pot native-eu z7-10
 Salvia rosmarinus 'Haifa'|Haifa rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1|3|1.5|medium|brown|groundcover wall pot herb edible native-eu z8-10
 Salvia rosmarinus 'Prostratus'|trailing rosemary, creeping rosemary, prostrate rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1.5|5|2|medium|brown|groundcover wall pot herb edible native-eu z8-10
@@ -204,12 +204,12 @@ Cistus 'Snow Fire'|Snow Fire rockrose, Snowfire|mound|lance|2|E|dark||star|white
 Cistus × aguilari 'Maculatus'|Maculatus rockrose, spotted Aguilar's rockrose|upright|lance|3.5|E|green||star|white|5-7|6|4|7|fast|brown|hedge native-eu z8-10
 Cistus × cyprius|Cyprus rockrose, gum cistus hybrid|bush|lance|3|E|dark||star|white|5-7|6|6|7|fast|brown|hedge native-eu z7-10
 Cistus × dansereaui|Dansereau's rockrose, Cistus × lusitanicus|bush|lance|2|E|dark||star|white|5-7|3.5|4|4.5|fast|brown|hedge native-eu z7-10
-Cistus × dansereaui 'Decumbens'|Decumbens rockrose|sprawl|lance|2|E|dark||star|white|5-7|2|4.5|2.5|fast|brown|hedge native-eu z7-10
+Cistus × dansereaui 'Decumbens'|Decumbens rockrose|sprawl|lance|2|E|dark||star|white|5-7|2|4.5|2.5|fast|brown|groundcover native-eu z7-10
 Cistus × dansereaui 'Jenkyn Place'|Jenkyn Place rockrose|bush|lance|2|E|dark||star|white|5-7|2.5|3.5|3.5|fast|brown|hedge native-eu z7-10
-Cistus × lenis 'Grayswood Pink'|Grayswood Pink rockrose|sprawl|oval|1|E|grey||star|pink|5-7|2|4|3|fast|brown|hedge native-eu z7-10
+Cistus × lenis 'Grayswood Pink'|Grayswood Pink rockrose|sprawl|oval|1|E|grey||star|pink|5-7|2|4|3|fast|brown|groundcover native-eu z7-10
 Cistus × obtusifolius 'Thrive'|Thrive rockrose|mound|lance|1.2|E|dark||star|white|5-7|2.5|3.5|3|fast|brown|hedge native-eu z7-10
 Cistus × canescens 'Albus'|white hoary rockrose|bush|lance|2|E|grey||star|white|5-7|4|4|5|fast|brown|hedge native-eu z8-10
-Cistus × crispatus 'Warley Rose'|Warley Rose rockrose|sprawl|lance|1.2|E|grey||star|magenta|5-7|2|3.5|2.5|fast|brown|hedge native-eu z8-10
+Cistus × crispatus 'Warley Rose'|Warley Rose rockrose|sprawl|lance|1.2|E|grey||star|magenta|5-7|2|3.5|2.5|fast|brown|groundcover native-eu z8-10
 Cistus × platysepalus|broad-sepalled rockrose|bush|lance|2|E|green||star|white|5-7|3.5|4|4|fast|brown|hedge native-eu z8-10
 Cistus × florentinus|Florentine rockrose|mound|lance|1.2|E|green||star|white|4-6|3|4|3|fast|brown|hedge native-eu z8-10
 Cistus × heterocalyx 'Chelsea Bonnet'|Chelsea Bonnet rockrose|bush|lance|2|E|green||star|white|5-7|3|3|3.5|fast|brown|hedge native-eu z8-10
@@ -223,7 +223,7 @@ Cistus ladanifer subsp. sulcatus|Cape St Vincent rockrose, dwarf gum cistus, Cis
 Cistus laurifolius|laurel-leaved rockrose, laurel rockrose|upright|oval|3|E|dark||star|white|6-8|5|5|7|fast|brown|hedge native-eu z7-10
 Cistus populifolius|poplar-leaved rockrose|upright|heart|3|E|green||star|white|4-7|5|4.5|7|fast|brown|hedge native-eu z8-10
 Cistus monspeliensis|Montpellier rockrose, narrow-leaved rockrose|bush|linear|1.5|E|dark||star|white|4-7|3.5|4|5|fast|brown|hedge native-eu z8-10
-Cistus salviifolius|sageleaf rockrose, sage-leaved rockrose|sprawl|oval|1|E|grey||star|white|4-7|2|4|3|fast|brown|hedge native-eu z8-10
+Cistus salviifolius|sageleaf rockrose, sage-leaved rockrose|sprawl|oval|1|E|grey||star|white|4-7|2|4|3|fast|brown|groundcover native-eu z8-10
 Cistus salviifolius 'Prostratus'|prostrate sageleaf rockrose, creeping rockrose|sprawl|oval|0.8|E|grey||star|white|4-7|1|5|1.5|fast|brown|groundcover native-eu z8-10
 Cistus clusii|Clusius's rockrose, rosemary-leaved rockrose|bush|needle|0.8|E|dark||star|white|4-7|2.5|2.5|3.5|fast|brown|hedge native-eu z8-10
 Cistus libanotis|dwarf rosemary-leaved rockrose, Cape St Vincent white rockrose|bush|needle|1.2|E|dark||star|white|4-7|2|2.5|3|fast|brown|hedge native-eu z8-10
@@ -297,7 +297,7 @@ Phlomis grandiflora|large-flowered Jerusalem sage|bush|lance|3|E|grey||lip|yello
 Phlomis longifolia|long-leaved Jerusalem sage, Lebanon phlomis, Phlomis bailanica|bush|lance|3|E|green||lip|yellow|5-7|3.5|3.5|5|medium|grey|hedge native-as z8-10
 Phlomis bourgaei|Bourgeau's Jerusalem sage|bush|lance|2.5|E|green||lip|yellow|5-7|4|3.5|5|medium|grey|hedge native-as z8-10
 Phlomis cretica|Cretan Jerusalem sage|mound|lance|2|E|grey||lip|yellow|5-7|2|2.5|2.5|medium|grey|hedge native-eu z8-10
-Phlomis lycia|Lycian Jerusalem sage|bush|lance|2|E|gold||lip|yellow|5-7|3.5|3.5|5|medium|grey|hedge native-as z8-10
+Phlomis lycia|Lycian Jerusalem sage|bush|lance|2|E|grey||lip|yellow|5-7|4|3.5|5|medium|grey|hedge native-as z8-10
 Phlomis leucophracta|Turkish Jerusalem sage|bush|lance|2.5|E|grey||lip|yellow|5-7|3|3|4|medium|grey|hedge native-as z8-10
 Phlomis leucophracta 'Golden Janissary'|Golden Janissary phlomis|bush|lance|2.5|E|gold||lip|yellow|5-7|3.5|3|4|medium|grey|hedge native-as z8-10
 Phlomis viscosa|sticky Jerusalem sage|bush|lance|3|E|green||lip|yellow|5-7|4|3.5|5|medium|grey|hedge native-as z8-10
@@ -307,7 +307,7 @@ Santolina chamaecyparissus|cotton lavender, lavender cotton, grey santolina, gra
 Santolina chamaecyparissus 'Nana'|dwarf lavender cotton|mound|needle|1|E|silver||head|yellow|6-8|1|1.5|1.25|medium|grey|herb hedge groundcover native-eu z6-9
 Santolina chamaecyparissus 'Pretty Carol'|Pretty Carol santolina|mound|needle|1|E|silver||head|yellow|6-8|1.25|1.75|1.5|medium|grey|herb hedge groundcover native-eu z6-9
 Santolina chamaecyparissus 'Lemon Queen'|Lemon Queen santolina|mound|needle|1|E|silver||head|cream|6-8|1.75|2.5|2|medium|grey|herb hedge groundcover native-eu z6-9
-Santolina chamaecyparissus 'Small-Ness'|Small-Ness santolina|cushion|needle|1|E|silver||head|yellow|6-8|0.6|1|0.8|medium|grey|herb hedge groundcover native-eu z6-9
+Santolina chamaecyparissus 'Small-Ness'|Small-Ness santolina|cushion|needle|1|E|silver||head|yellow|6-8|0.6|1|0.8|medium|grey|herb groundcover native-eu z6-9
 Santolina rosmarinifolia|green santolina, green lavender cotton, holy flax, Santolina virens|mound|needle|1|E|green||head|yellow|6-8|1.75|2.5|2.5|medium|grey|herb hedge groundcover native-eu z7-9
 Santolina rosmarinifolia 'Primrose Gem'|Primrose Gem santolina|mound|needle|1|E|green||head|cream|6-8|1.75|2.25|2|medium|grey|herb hedge groundcover native-eu z7-9
 Santolina rosmarinifolia 'Morning Mist'|Morning Mist santolina|mound|needle|1|E|green||head|yellow|6-8|1.25|2|1.5|medium|grey|herb hedge groundcover native-eu z7-9
@@ -371,25 +371,25 @@ Euphorbia nicaeensis|Nice spurge|leafy|lance|2|E|blue||head|yellow|5-8|1.75|1.75
 Euphorbia ceratocarpa|Sicilian spurge, horned spurge|leafy|lance|3|E|green||head|yellow|4-11|4|4.5|5|medium|green|toxic native-eu z8-10
 Bupleurum fruticosum|shrubby hare's ear, shrubby bupleurum|bush|lance|3|E|blue||flat|yellow|6-9|5|6|7|medium|brown|hedge screen native-eu z7-10
 Spartium junceum|Spanish broom, weaver's broom, rush broom, ginesta|upright|linear|0.8|D|green||pea|yellow|5-8|8|6|11|fast|green|screen toxic native-eu z7-10
-Genista lydia|Lydian broom, hardy gorse|sprawl|linear|0.4|D|green||pea|yellow|5-6|2|3.5|2.5|medium|green|groundcover wall native-eu native-as z6-9
-Genista hispanica|Spanish gorse|cushion|linear|0.4|D|green||pea|yellow|5-6|2|3.5|3|medium|green|groundcover native-eu z7-9
-Genista tenera|Madeira broom, Genista virgata|arch|linear|0.5|D|grey||pea|yellow|6-7|9|9|13|fast|green|screen native-af z8-10
-Genista tenera 'Golden Shower'|Golden Shower broom|arch|linear|0.5|D|grey||pea|yellow|6-7|8|9|11|fast|green|screen native-af z8-10
-Genista pilosa|hairy greenweed, silky-leaf woadwaxen|mat|oval|0.4|D|green||pea|yellow|5-6|0.8|3.5|1.25|medium|green|groundcover wall native-eu z5-8
-Genista pilosa 'Vancouver Gold'|Vancouver Gold broom|mat|oval|0.4|D|green||pea|yellow|5-6|0.6|3.5|0.8|medium|green|groundcover wall native-eu z5-8
-Genista tinctoria|dyer's greenweed, dyer's broom, woadwaxen|upright|lance|0.9|D|green||pea|yellow|6-8|2.25|2.5|3.5|medium|green|native-eu native-as medicinal z4-8
-Genista tinctoria 'Royal Gold'|Royal Gold dyer's greenweed|upright|lance|0.9|D|green||pea|yellow|6-8|2.25|2.5|3|medium|green|native-eu z4-8
-Genista sagittalis|winged broom, arrow broom|mat|oval|0.6|D|green||pea|yellow|5-6|0.6|2.5|0.8|medium|green|groundcover wall native-eu z4-8
-Genista spachiana|sweet broom, Easter broom, florist's genista, Cytisus racemosus|bush|three|0.7|E|green||pea|yellow|2-5|6|5|9|fast|green|pot indoor z9-11
-Genista stenopetala|leafy broom, gacia blanca|bush|three|1.2|E|green||pea|yellow|2-5|6|6|9|fast|green|screen native-af z9-11
-Genista canariensis|Canary broom, florist's broom|bush|three|0.6|E|green||pea|yellow|2-6|6|6|8|fast|green|native-af z9-11
+Genista lydia|Lydian broom, hardy gorse|sprawl|linear|0.4|D|green||pea|yellow|5-6|2|3.5|2.5|medium|green|groundcover wall toxic native-eu native-as z6-9
+Genista hispanica|Spanish gorse|cushion|linear|0.4|D|green||pea|yellow|5-6|2|3.5|3|medium|green|groundcover toxic native-eu z7-9
+Genista tenera|Madeira broom, Genista virgata|arch|linear|0.5|D|grey||pea|yellow|6-7|9|9|13|fast|green|screen toxic native-af z8-10
+Genista tenera 'Golden Shower'|Golden Shower broom|arch|linear|0.5|D|grey||pea|yellow|6-7|8|9|11|fast|green|screen toxic native-af z8-10
+Genista pilosa|hairy greenweed, silky-leaf woadwaxen|mat|oval|0.4|D|green||pea|yellow|5-6|0.8|3.5|1.25|medium|green|groundcover wall toxic native-eu z5-8
+Genista pilosa 'Vancouver Gold'|Vancouver Gold broom|mat|oval|0.4|D|green||pea|yellow|5-6|0.6|3.5|0.8|medium|green|groundcover wall toxic native-eu z5-8
+Genista tinctoria|dyer's greenweed, dyer's broom, woadwaxen|upright|lance|0.9|D|green||pea|yellow|6-8|2.25|2.5|3.5|medium|green|toxic native-eu native-as medicinal z4-8
+Genista tinctoria 'Royal Gold'|Royal Gold dyer's greenweed|upright|lance|0.9|D|green||pea|yellow|6-8|2.25|2.5|3|medium|green|toxic native-eu z4-8
+Genista sagittalis|winged broom, arrow broom|mat|oval|0.6|D|green||pea|yellow|5-6|0.6|2.5|0.8|medium|green|groundcover wall toxic native-eu z4-8
+Genista spachiana|sweet broom, Easter broom, florist's genista, Cytisus racemosus|bush|three|0.7|E|green||pea|yellow|2-5|6|5|9|fast|green|pot indoor toxic z9-11
+Genista stenopetala|leafy broom, gacia blanca|bush|three|1.2|E|green||pea|yellow|2-5|6|6|9|fast|green|screen toxic native-af z9-11
+Genista canariensis|Canary broom, florist's broom|bush|three|0.6|E|green||pea|yellow|2-6|6|6|8|fast|green|toxic native-af z9-11
 Genista monspessulana|French broom, Montpellier broom, Teline monspessulana|upright|three|0.8|E|green||pea|yellow|3-6|6|5|9|fast|green|toxic native-eu z8-10
-Genista linifolia|Mediterranean broom, flax broom, Teline linifolia|upright|three|1|E|silver||pea|yellow|3-6|5|4|7|fast|green|native-eu native-af z9-10
-Genista florida|silver broom, piorno|upright|lance|0.6|D|silver||pea|yellow|5-7|6|5|9|medium|green|native-eu z7-9
-Genista cinerea|ashy broom, ashen woadwaxen|arch|linear|0.5|D|grey||pea|yellow|5-7|6|6|9|medium|green|native-eu z7-9
+Genista linifolia|Mediterranean broom, flax broom, Teline linifolia|upright|three|1|E|silver||pea|yellow|3-6|5|4|7|fast|green|toxic native-eu native-af z9-10
+Genista florida|silver broom, piorno|upright|lance|0.6|D|silver||pea|yellow|5-7|6|5|9|medium|green|toxic native-eu z7-9
+Genista cinerea|ashy broom, ashen woadwaxen|arch|linear|0.5|D|grey||pea|yellow|5-7|6|6|9|medium|green|toxic native-eu z7-9
 Retama monosperma|bridal veil broom, white weeping broom, white broom|weep|linear|0.4|D|silver||pea|white|1-4|8|9|12|fast|grey|screen toxic native-eu native-af z9-11
-Retama raetam|white broom, desert broom, rotem|arch|linear|0.4|D|silver||pea|white|1-4|6|7|10|fast|grey|native-as native-af z9-11
-Retama sphaerocarpa|yellow retama, retama amarilla|arch|linear|0.4|D|grey||pea|yellow|5-7|6|6|10|fast|grey|native-eu native-af z8-10
+Retama raetam|white broom, desert broom, rotem|arch|linear|0.4|D|silver||pea|white|1-4|6|7|10|fast|grey|toxic native-as native-af z9-11
+Retama sphaerocarpa|yellow retama, retama amarilla|arch|linear|0.4|D|grey||pea|yellow|5-7|6|6|10|fast|grey|toxic native-eu native-af z8-10
 Cytisus × praecox|Warminster broom, early broom|arch|linear|0.5|D|green||pea|cream|4-5|4|4.5|5|fast|green|hedge toxic z6-9
 Cytisus × praecox 'Allgold'|Allgold broom|arch|linear|0.5|D|green||pea|yellow|4-5|4|4.5|5|fast|green|hedge toxic z6-9
 Cytisus × praecox 'Albus'|white Warminster broom|arch|linear|0.5|D|green||pea|white|4-5|3.5|4|4.5|fast|green|hedge toxic z6-9
@@ -416,15 +416,15 @@ Erinacea anthyllis|hedgehog broom, blue broom, branch thorn|cushion|linear|0.3|D
 Anthyllis barba-jovis|Jupiter's beard|bush|pinnate|2|E|silver||pea|cream|3-5|5|5|8|medium|grey|native-eu z8-10
 Anthyllis hermanniae|lesser Jupiter's beard|mound|linear|0.6|E|silver||pea|yellow|4-6|1.25|2|2|medium|grey|native-eu z7-10
 Anthyllis cytisoides|albaida, false albaida|upright|three|1|E|silver||pea|yellow|4-6|2.5|2.5|4|medium|grey|native-eu z8-10
-Coronilla valentina|scorpion vetch, shrubby scorpion vetch, bastard senna|mound|pinnate|1.75|E|blue||pea|yellow|12-5|3|3.5|5|medium|green|wall native-eu z8-10
-Coronilla valentina 'Variegata'|variegated scorpion vetch|mound|pinnate|1.75|E|variegated||pea|yellow|12-5|2.5|2.5|3.5|medium|green|wall native-eu z8-10
-Coronilla valentina subsp. glauca|glaucous scorpion vetch, Coronilla glauca|mound|pinnate|1.75|E|blue||pea|yellow|12-5|4|4|6|medium|green|wall native-eu z8-10
-Coronilla valentina subsp. glauca 'Citrina'|Citrina scorpion vetch, lemon coronilla|mound|pinnate|1.75|E|blue||pea|cream|12-5|3.5|3.5|5|medium|green|wall native-eu z8-10
-Coronilla juncea|rush-like scorpion vetch|upright|pinnate|1|E|green||pea|yellow|3-6|2.5|2.5|3.5|medium|green|wall native-eu z8-10
-Hippocrepis emerus|scorpion senna, Coronilla emerus|bush|pinnate|2|D|green||pea|yellow|4-6|5|5|7|medium|green|wall native-eu z6-9
-Colutea arborescens|bladder senna|bush|pinnate|4|D|green||pea|yellow|5-8|8|8|12|fast|brown|screen native-eu z6-9
-Colutea × media|orange bladder senna|bush|pinnate|4|D|blue||pea|orange|5-8|8|8|11|fast|brown|screen native-eu z6-9
-Colutea × media 'Copper Beauty'|Copper Beauty bladder senna|bush|pinnate|4|D|blue||pea|orange|5-8|8|8|10|fast|brown|screen native-eu z6-9
+Coronilla valentina|scorpion vetch, shrubby scorpion vetch, bastard senna|mound|pinnate|1.75|E|blue||pea|yellow|12-5|3|3.5|5|medium|green|wall toxic native-eu z8-10
+Coronilla valentina 'Variegata'|variegated scorpion vetch|mound|pinnate|1.75|E|variegated||pea|yellow|12-5|2.5|2.5|3.5|medium|green|wall toxic native-eu z8-10
+Coronilla valentina subsp. glauca|glaucous scorpion vetch, Coronilla glauca|mound|pinnate|1.75|E|blue||pea|yellow|12-5|4|4|6|medium|green|wall toxic native-eu z8-10
+Coronilla valentina subsp. glauca 'Citrina'|Citrina scorpion vetch, lemon coronilla|mound|pinnate|1.75|E|blue||pea|cream|12-5|3.5|3.5|5|medium|green|wall toxic native-eu z8-10
+Coronilla juncea|rush-like scorpion vetch|upright|pinnate|1|E|green||pea|yellow|3-6|2.5|2.5|3.5|medium|green|wall toxic native-eu z8-10
+Hippocrepis emerus|scorpion senna, Coronilla emerus|bush|pinnate|2|D|green||pea|yellow|4-6|5|5|7|medium|green|wall toxic native-eu z6-9
+Colutea arborescens|bladder senna|bush|pinnate|4|D|green||pea|yellow|5-8|8|8|12|fast|brown|screen toxic native-eu z6-9
+Colutea × media|orange bladder senna|bush|pinnate|4|D|blue||pea|orange|5-8|8|8|11|fast|brown|screen toxic native-eu z6-9
+Colutea × media 'Copper Beauty'|Copper Beauty bladder senna|bush|pinnate|4|D|blue||pea|orange|5-8|8|8|10|fast|brown|screen toxic native-eu z6-9
 Medicago arborea|moon trefoil, tree medick, tree alfalfa|bush|three|1.25|E|grey||pea|gold|1-12|5|5|8|medium|brown|native-eu z8-10
 Lotus hirsutus|hairy canary clover, Dorycnium hirsutum, hairy dorycnium|mound|three|0.8|S|grey||pea|white|6-9|1.5|2.5|2|fast|brown|groundcover native-eu z7-10
 Lotus hirsutus 'Little Boy Blue'|Little Boy Blue canary clover|mound|three|0.8|S|blue||pea|white|6-9|1.25|1.75|1.5|fast|brown|groundcover native-eu z7-10
@@ -621,14 +621,14 @@ Sonchus canariensis|Canary Island tree dandelion, Canary sow thistle|yucca|cut|1
 Sonchus congestus|crowded sow thistle, cerraja|rosette|oak|8|E|green||daisy|yellow|2-6|2.5|2.5|3.5|medium|brown|native-af z9-11
 Limonium arboreum|tree sea lavender, siempreviva arbórea, Limonium arborescens|clump|oval|7|E|blue||panicle|lavender|3-8|2.5|2|3|medium||cutflower pot native-af z9-11
 Limoniastrum monopetalum|grand statice, shrubby sea lavender|mound|spoon|1.5|E|silver||panicle|pink|5-8|2.75|3.5|4|slow|brown|hedge native-eu native-af z8-10
-Kleinia neriifolia|verode, mountain grass, Canary candle plant, Senecio kleinia|candelabra|lance|4|D|blue||daisy|cream|8-11|4|4|8|slow|green|pot native-af z10-11
+Kleinia neriifolia|verode, mountain grass, Canary candle plant, Senecio kleinia|candelabra|lance|4|D|blue||daisy|cream|8-11|4|4|8|slow|green|pot toxic native-af z10-11
 Bosea yervamora|hediondo, Canary bosea|bush|oval|3|E|green||spike|green|11-5|7|7|10|medium|grey|native-af z9-10
 Bosea amherstiana|Himalayan bosea|bush|oval|3|E|green||spike|green|5-7|6|7|9|medium|grey|native-as z8-10
 Bosea amherstiana 'Variegata'|variegated bosea|bush|oval|3|E|variegated||spike|green|5-7|5|5|7|medium|grey|pot native-as z8-10
 Digitalis canariensis|Canary Island foxglove, Isoplexis canariensis|bush|lance|5|E|dark||spike|orange|4-8|4|3|5|medium|brown|pot toxic native-af z9-11
 Digitalis sceptrum|Madeira foxglove, yellow foxglove tree, Isoplexis sceptrum|bush|oval|8|E|dark||spike|orange|4-8|5|4.5|8|medium|brown|pot toxic native-af z9-11
 Digitalis obscura|willow-leaved foxglove, sunset foxglove, Spanish rusty foxglove|bush|linear|3|E|dark||spike|brown|5-7|1.5|1.25|2|medium|brown|toxic native-eu z5-9
-Ocotea foetens|stinkwood, til, tilo|oval|oval|4.5|E|dark||panicle|cream|5-8|30|25|80|slow|brown|shade native-af z9-11
+Ocotea foetens|stinkwood, til, tilo|oval|oval|4.5|E|dark||panicle|cream|5-8|30|25|60|slow|brown|shade native-af z9-11
 Rhamnus glandulosa|Madeira buckthorn, sanguino|oval|toothed|2.75|E|green|||||15|12|28|medium|grey|native-af z9-10
 Gymnosporia cassinoides|peralillo, Canary spindle tree, Maytenus canariensis|multi|toothed|2.5|E|green||star|green|10-4|12|10|22|slow|brown|native-af z9-10
 Hypericum canariense|Canary Island St John's wort, granadillo|bush|lance|2.25|S|green||star|yellow|5-8|8|7|13|fast|brown|native-af z9-10
@@ -648,7 +648,7 @@ Vella pseudocytisus|false cytisus vella, pítano|bush|spoon|0.7|E|grey||star|yel
 Vella spinosa|spiny vella, piorno de crucecitas|cushion|linear|0.7|E|grey||star|cream|4-6|0.9|1.5|1.25|slow|grey|native-eu z8-10
 Lonicera etrusca|Etruscan honeysuckle|vine|oval|3|S|grey||trumpet|cream|5-7|11|6|14|fast|brown|wall native-eu z7-9
 Lonicera implexa|evergreen honeysuckle, Mediterranean honeysuckle, Minorca honeysuckle|vine|oval|2|E|blue||trumpet|cream|5-7|6|4|9|fast|brown|wall native-eu z8-10
-Periploca laevigata|cornical, smooth silk-vine|bush|lance|1.75|E|dark||star|purple|3-8|5|5|9|medium|grey|native-af native-eu z9-11
+Periploca laevigata|cornical, smooth silk-vine|bush|lance|1.75|E|dark||star|purple|3-8|5|5|9|medium|grey|toxic native-af native-eu z9-11
 Periploca graeca|silk vine, Grecian silk vine|vine|oval|3.5|D|dark|yellow|star|purple|6-7|22|8|35|fast|grey|wall toxic native-eu native-as z6-9
 Senna alexandrina|Alexandrian senna, senna, Tinnevelly senna|bush|pinnate|4|S|grey||cup|yellow|4-10|2.75|2.5|4|fast|green|medicinal native-af native-as z10-12
 Vachellia gerrardi|grey-haired acacia, talh, red thorn, Vachellia gerrardii, Acacia gerrardii|vase|twice|2.5|S|grey||head|cream|5-9|18|18|30|medium|grey|shade native-af native-as z9-12
@@ -894,7 +894,7 @@ Salvia 'Vicki Romo'|Vicki Romo sage|bush|lance|2.75|E|silver||lip|lavender|4-7|4
 Salvia mellifera|black sage, California black sage|bush|lance|2|E|dark||lip|white|3-6|4|4.5|6|fast|grey|hedge native-na z8-10
 Salvia mellifera 'Terra Seca'|Terra Seca black sage|sprawl|lance|1.5|E|dark||lip|white|3-6|1.75|7|2.25|fast|grey|groundcover native-na z8-10
 Salvia munzii|Munz's sage, San Miguel Mountain sage|mound|lance|1|E|green||lip|blue|2-5|3.5|4|5|fast|grey|hedge native-na z9-10
-Salvia munzii 'Emerald Cascade'|Emerald Cascade sage|sprawl|lance|1|E|green||lip|blue|2-5|2.5|5|3|fast|grey|hedge native-na z9-10
+Salvia munzii 'Emerald Cascade'|Emerald Cascade sage|sprawl|lance|1|E|green||lip|blue|2-5|2.5|5|3|fast|grey|groundcover native-na z9-10
 Salvia brandegeei|Santa Rosa Island sage, Brandegee's sage|mound|linear|2.5|E|dark||lip|lavender|3-6|3.5|5|5|fast|grey|hedge native-na z9-10
 Salvia brandegeei 'Pacific Blue'|Pacific Blue sage|mound|linear|2.5|E|dark||lip|blue|3-6|3.5|5|5|fast|grey|hedge native-na z9-10
 Salvia cedrosensis|Cedros Island sage|mound|oval|1|E|silver||lip|violet|1-12|2|2.25|2.5|fast|grey|hedge native-na z9-11
@@ -1006,7 +1006,7 @@ Garrya flavescens|ashy silktassel, yellowleaf silktassel|bush|oval|2|E|grey||cat
 Garrya veatchii|Veatch silktassel, southern silktassel|bush|lance|2|E|grey||catkin|silver|1-4|5|5|7|medium|grey|hedge screen wall native-na z8-10
 Garrya wrightii|Wright's silktassel|bush|oval|1.75|E|grey||catkin|green|3-6|7|6|14|slow|grey|hedge screen wall native-na z6-9
 Garrya lindheimeri|Lindheimer's silktassel, Texas silktassel|bush|oval|2|E|grey||catkin|green|2-4|8|7|12|slow|grey|hedge screen wall native-na z7-9
-Calycanthus occidentalis|western spicebush, California spicebush, sweetshrub, spice bush|bush|oval|5|D|green|yellow|star|red|5-8|7.5|8|12|medium|brown|hedge native-na z6-9
+Calycanthus occidentalis|western spicebush, California spicebush, sweetshrub, spice bush|bush|oval|5|D|green|yellow|star|red|5-8|7.5|8|12|medium|brown|hedge toxic native-na z6-9
 Artemisia californica|California sagebrush, coastal sagebrush, cowboy cologne|mound|needle|1.25|E|grey|||||3.5|4.5|6|fast|grey|medicinal native-na z8-10
 Artemisia californica 'Canyon Gray'|Canyon Gray sagebrush|sprawl|needle|1.25|E|grey|||||1.25|7|2|fast|grey|groundcover medicinal native-na z8-10
 Artemisia californica 'Montara'|Montara sagebrush|mound|needle|1.25|E|grey|||||2|4|2.75|fast|grey|groundcover medicinal native-na z8-10
@@ -1184,9 +1184,9 @@ Dermatophyllum arizonicum|Arizona mescal bean, Arizona sophora, Sophora arizonic
 Dermatophyllum gypsophilum|Guadalupe Mountain laurel, gypsum mescalbean|mound|pinnate|5|E|silver||spike|violet|3-5|4|4|6|slow|dark|toxic native-na z7-9
 Erythrostemon gilliesii|yellow bird of paradise, desert bird of paradise, Caesalpinia gilliesii|open|twice|6|S|grey||spike|yellow|5-9|7|6|11|fast|brown|toxic native-sa z7-11
 Caesalpinia pulcherrima 'Phoenix'|Phoenix bird of paradise, yellow pride of Barbados|bush|twice|11|S|green||spike|yellow|5-10|5.5|5.5|9|fast|brown|toxic native-na z9-12
-Tara cacalaco 'Smoothie'|Smoothie thornless cascalote|round|pinnate|5|E|green||spike|yellow|10-3|15|14|22|medium|brown|street screen native-na z9-11
+Tara cacalaco 'Smoothie'|Smoothie thornless cascalote|round|twice|5|E|green||spike|yellow|10-3|15|14|22|medium|brown|street screen native-na z9-11
 Fouquieria splendens|ocotillo, coachwhip, candlewood, vine cactus|vase|spoon|0.9|D|green||spike|red|3-6|13|10|22|slow|green|native-na z8-11
-Fouquieria columnaris|boojum tree, cirio, boojum|column|spoon|0.9|D|green||spike|cream|7-9|9|3|22|slow|pale|native-na z9-11
+Fouquieria columnaris|boojum tree, cirio, boojum|column|spoon|0.9|D|green||spike|cream|7-9|9|3|34|slow|pale|native-na z9-11
 Fouquieria diguetii|Baja ocotillo, Adam's tree, palo adán|vase|spoon|0.9|D|green||spike|red|1-5|8|7|14|slow|green|native-na z9-11
 Fouquieria macdougalii|tree ocotillo, jaboncillo, Mexican tree ocotillo|open|spoon|0.9|D|green||spike|red|2-9|12|9|20|slow|green|native-na z9-11
 Fouquieria burragei|pink ocotillo, Burrage ocotillo|vase|spoon|0.9|D|green||spike|pink|3-6|7|6|12|slow|green|native-na z10-11
@@ -1270,9 +1270,9 @@ Choisya × dewitteana 'Aztec Gold'|Aztec Gold Mexican orange, Limegold|mound|han
 Choisya dumosa|starleaf Mexican orange, zorrillo, starleaf|mound|hand|1.5|E|green||flat|white|6-9|2.75|3|4.5|slow|green|native-na z7-10
 Choisya arizonica|Arizona starleaf, Arizona Mexican orange, Choisya dumosa var. arizonica|mound|hand|1.5|E|green||flat|white|3-9|2.75|3|4|slow|green|native-na z7-10
 Erythrina americana 'Bicolor'|Bicolor naked coral tree, Erythrina coralloides Bicolor|spread|three|6|D|green||spike|pink|2-5|22|24|33|medium|pale|street shade toxic native-na z9-11
-Ipomoea arborescens|tree morning glory, palo blanco, casahuate, cazahuate|open|heart|6|D|light||trumpet|white|11-3|18|14|30|fast|pale|native-na z10-11
+Ipomoea arborescens|tree morning glory, palo blanco, casahuate, cazahuate|open|heart|6|D|light||trumpet|white|11-3|18|14|30|fast|pale|toxic native-na z10-11
 Ipomoea carnea subsp. fistulosa|bush morning glory, tree morning glory|bush|heart|6|E|green||trumpet|pink|5-11|6.5|6|9|fast|green|toxic native-sa z9-11
-Ipomoea murucoides|casahuate, cazahuate, palo bobo|open|lance|5|D|light||trumpet|white|10-2|17|15|28|fast|pale|native-na z10-11
+Ipomoea murucoides|casahuate, cazahuate, palo bobo|open|lance|5|D|light||trumpet|white|10-2|17|15|28|fast|pale|toxic native-na z10-11
 Montanoa bipinnatifida|Mexican tree daisy, tree daisy|bush|cut|14|E|green||daisy|white|10-1|11|8|18|fast|green|screen native-na z9-11
 Lantana camara|lantana, common lantana, shrub verbena, yellow sage, cinco negritos|mound|toothed|2.5|E|green||ball|mixed|3-11|4|4.5|7|fast|brown|hedge pot toxic native-na native-sa z8-11
 Lantana camara 'Miss Huff'|Miss Huff lantana, hardy lantana|mound|toothed|2.5|E|green||ball|mixed|3-11|4.5|6|6|fast|brown|hedge pot toxic native-na native-sa z7-11
@@ -1288,7 +1288,7 @@ Lantana 'New Gold'|New Gold lantana|sprawl|toothed|2.5|E|green||ball|gold|4-11|1
 Lantana montevidensis|trailing lantana, weeping lantana, purple trailing lantana|sprawl|toothed|1.1|E|green||ball|lavender|1-12|1.25|5|2|fast|brown|groundcover wall pot toxic native-sa z8-11
 Lantana montevidensis 'Alba'|white trailing lantana, White Lightnin' lantana|sprawl|toothed|1.1|E|green||ball|white|1-12|1.25|5|1.75|fast|brown|groundcover wall pot toxic native-sa z8-11
 Lantana urticoides|Texas lantana, calico bush, West Indian shrubverbena|bush|toothed|2|E|green||ball|orange|4-11|3.5|4|5|fast|brown|toxic native-na z8-11
-Lantana achyranthifolia|desert lantana, veinyleaf lantana, brushland shrubverbena|bush|toothed|1.25|E|green||ball|white|3-10|2.5|2.5|4|fast|brown|native-na z8-11
+Lantana achyranthifolia|desert lantana, veinyleaf lantana, brushland shrubverbena|bush|toothed|1.25|E|green||ball|white|3-10|2.5|2.5|4|fast|brown|toxic native-na z8-11
 Hamelia patens 'Compacta'|dwarf firebush, compact firebush|bush|oval|4.5|S|green||trumpet|orange|4-11|4|4|5.5|fast|brown|hedge native-na native-sa z8-11
 Bouvardia ternifolia|scarlet bouvardia, firecracker bush, smooth bouvardia|bush|lance|1.75|S|green||trumpet|red|5-11|2.25|2|3.5|medium|brown|pot native-na z8-11
 Gossypium thurberi|desert cotton, Thurber's cotton, wild cotton, algodoncillo|upright|lacemaple|4.5|D|green|red|cup|cream|8-10|5.5|4|9|fast|brown|native-na z8-11
@@ -1300,13 +1300,13 @@ Pavonia lasiopetala|rock rose, Texas rock rose, rose pavonia, Wright's pavonia|b
 Malvaviscus arboreus var. drummondii|Turk's cap, Drummond's wax mallow, Texas mallow, Turk's cap mallow|bush|fig|3.5|S|green||bell|red|5-11|4|4.5|7|fast|green|edible native-na z7-11
 Galphimia gracilis|thryallis, golden thryallis, golden showers, rain of gold, Galphimia glauca|bush|oval|1.75|E|green||spike|yellow|4-11|5|4.5|8|medium|red|hedge screen medicinal native-na z9-11
 Malpighia glabra|Barbados cherry, wild crape myrtle, manzanita, acerola|bush|oval|1.6|E|green||star|pink|4-10|5.5|5.5|10|medium|brown|hedge screen edible native-na z8-11
-Jatropha cinerea|ashy limberbush, lomboy, sangrengado|multi|heart|2.25|D|grey||bell|pink|7-10|7|7|12|slow|pale|native-na z9-11
-Jatropha cuneata|limberbush, leatherplant, sangre de cristo, matacora|bush|spoon|0.6|D|green||bell|white|7-10|4|4.5|6.5|slow|pale|native-na z9-11
-Jatropha cardiophylla|limberbush, sangre de cristo, torote|bush|heart|1.5|D|green||bell|white|7-10|2.25|2.75|3.5|slow|pale|native-na z9-11
-Jatropha dioica|leatherstem, sangre de drago, dragon's blood|upright|linear|1.5|D|green||bell|white|4-9|1.75|2.5|2.5|slow|red|medicinal native-na z8-11
+Jatropha cinerea|ashy limberbush, lomboy, sangrengado|multi|heart|2.25|D|grey||bell|pink|7-10|7|7|12|slow|pale|toxic native-na z9-11
+Jatropha cuneata|limberbush, leatherplant, sangre de cristo, matacora|bush|spoon|0.6|D|green||bell|white|7-10|4|4.5|6.5|slow|pale|toxic native-na z9-11
+Jatropha cardiophylla|limberbush, sangre de cristo, torote|bush|heart|1.5|D|green||bell|white|7-10|2.25|2.75|3.5|slow|pale|toxic native-na z9-11
+Jatropha dioica|leatherstem, sangre de drago, dragon's blood|upright|linear|1.5|D|green||bell|white|4-9|1.75|2.5|2.5|slow|red|medicinal toxic native-na z8-11
 Euphorbia antisyphilitica|candelilla, wax plant, wax euphorbia|upright|none|0|E|blue||star|white|4-10|1.5|2|2|slow|green|toxic native-na z8-11
 Euphorbia lomelii|lady's slipper, slipper plant, tall slipper plant, candelilla, Pedilanthus macrocarpus|upright|none|0|E|blue||lip|red|4-10|3|2.5|4.5|slow|green|pot toxic native-na z9-11
-Croton ciliatoglandulifer|Mexican croton, dominguilla|bush|heart|2|S|green||spike|white|1-12|2.5|2.5|4|medium|brown|native-na z9-11
+Croton ciliatoglandulifer|Mexican croton, dominguilla|bush|heart|2|S|green||spike|white|1-12|2.5|2.5|4|medium|brown|toxic native-na z9-11
 Bernardia myricifolia|oreja de ratón, mouse ear, southwestern bernardia, bernardia|bush|oval|1|S|grey|||||5|5|9|slow|grey|native-na z8-11
 Flourensia cernua|tarbush, American tarwort, hojasé, blackbrush|bush|oval|0.8|S|green||head|yellow|9-12|3|3|5|medium|grey|medicinal native-na z7-10
 Trixis californica|American threefold, trixis, arrowleaf, California trixis|bush|lance|2|E|green||head|yellow|2-10|2|2.25|3|medium|white|native-na z9-11
@@ -1323,7 +1323,7 @@ Ageratina ligustrina|privet-leaved snakeroot, white snakeroot shrub, Eupatorium 
 Dahlia imperialis|tree dahlia, bell tree dahlia|cane|pinnate|22|D|green||star|lavender|10-12|11|5|17|fast||native-na z8-11
 Prunus havardii|Havard plum, Havard's plum|bush|toothed|0.5|D|green||star|white|3-6|4.5|5|7|slow|grey|native-na z7-9
 Symphoricarpos albus|common snowberry, snowberry, waxberry|bush|oval|1.25|D|green||bell|pink|5-7|3.5|4|6|fast|brown|hedge toxic native-na z3-7
-Symphoricarpos mollis|creeping snowberry, trip vine, southern California snowberry|sprawl|oval|0.8|D|green||bell|pink|5-7|1.25|4|2|fast|brown|groundcover native-na z7-10
+Symphoricarpos mollis|creeping snowberry, trip vine, southern California snowberry|sprawl|oval|0.8|D|green||bell|pink|5-7|1.25|4|2|fast|brown|groundcover toxic native-na z7-10
 Physocarpus capitatus|Pacific ninebark, western ninebark|arch|fig|2.75|D|green|yellow|ball|white|5-6|8|7|12|fast|peeling|native-na z5-9
 Vaccinium ovatum|evergreen huckleberry, California huckleberry, box blueberry|bush|toothed|1.1|E|dark||bell|pink|3-6|5|4.5|10|slow|brown|hedge edible native-na z7-9
 Vaccinium ovatum 'Thunderbird'|Thunderbird evergreen huckleberry|bush|toothed|1.1|E|dark||bell|pink|3-6|4.5|4|7|slow|brown|hedge edible native-na z7-9
@@ -1331,13 +1331,13 @@ Vaccinium ovatum 'Scarlet Ovation'|Scarlet Ovation evergreen huckleberry|bush|to
 Gaultheria shallon|salal, lemon leaf, shallon|sprawl|oval|3.5|E|dark||bell|white|4-7|3|5|6|medium|brown|cutflower edible native-na z6-9
 Rhododendron occidentale|western azalea, California azalea|bush|lance|3|D|green|orange|trumpet|white|5-7|6|6|12|slow|grey|toxic native-na z6-9
 Cornus torreyi|creek dogwood, Cornus sericea subsp. occidentalis, western dogwood, western red-osier|bush|oval|3|D|green|red|flat|white|4-7|8|8|14|fast|red|hedge native-na z4-9
-Cytisus supranubius|Teide broom, Teide white broom, retama del Teide, Spartocytisus supranubius|bush|linear|0.4|D|grey||pea|white|5-6|6|8|11|slow|green|native-af z8-10
-Cytisus villosus|hairy broom, three-flowered broom|bush|three|1|D|green||pea|yellow|3-5|4.5|4|6.5|fast|green|native-eu native-af z8-10
-Cytisus striatus|Portuguese broom, hairy-fruited broom, Cytisus pendulinus|upright|three|0.4|D|green||pea|yellow|4-6|7|6|10|fast|green|native-eu z7-10
-Cytisus grandiflorus|large-flowered broom, woolly-podded broom|upright|three|0.4|D|green||pea|yellow|3-5|6|5|9|fast|green|native-eu native-af z8-10
-Cytisus decumbens|prostrate broom, creeping broom|mat|spoon|0.5|D|green||pea|yellow|5-6|0.5|3|0.7|slow|green|groundcover wall native-eu z5-8
-Cytisus nigricans|black broom, spike broom|upright|three|1|D|dark||pea|yellow|7-8|3|2.75|4.5|medium|green|native-eu z5-8
-Cytisus nigricans 'Cyni'|Cyni black broom|bush|three|1|D|dark||pea|yellow|7-8|2.5|2.5|3.5|medium|green|native-eu z5-8
+Cytisus supranubius|Teide broom, Teide white broom, retama del Teide, Spartocytisus supranubius|bush|linear|0.4|D|grey||pea|white|5-6|6|8|11|slow|green|toxic native-af z8-10
+Cytisus villosus|hairy broom, three-flowered broom|bush|three|1|D|green||pea|yellow|3-5|4.5|4|6.5|fast|green|toxic native-eu native-af z8-10
+Cytisus striatus|Portuguese broom, hairy-fruited broom, Cytisus pendulinus|upright|three|0.4|D|green||pea|yellow|4-6|7|6|10|fast|green|toxic native-eu z7-10
+Cytisus grandiflorus|large-flowered broom, woolly-podded broom|upright|three|0.4|D|green||pea|yellow|3-5|6|5|9|fast|green|toxic native-eu native-af z8-10
+Cytisus decumbens|prostrate broom, creeping broom|mat|spoon|0.5|D|green||pea|yellow|5-6|0.5|3|0.7|slow|green|groundcover wall toxic native-eu z5-8
+Cytisus nigricans|black broom, spike broom|upright|three|1|D|dark||pea|yellow|7-8|3|2.75|4.5|medium|green|toxic native-eu z5-8
+Cytisus nigricans 'Cyni'|Cyni black broom|bush|three|1|D|dark||pea|yellow|7-8|2.5|2.5|3.5|medium|green|toxic native-eu z5-8
 Chamaecytisus purpureus|purple broom, Cytisus purpureus|mound|three|0.8|D|green||pea|purple|5-6|1.5|2|1.75|medium|green|wall native-eu z6-8
 Chamaecytisus hirsutus|hairy broom, clustered broom, Cytisus hirsutus|mound|three|0.8|D|green||pea|yellow|4-6|2|2.25|2.75|medium|green|native-eu z6-8
 Adenocarpus viscosus|codeso del pico, Teide codeso|bush|three|0.3|E|green||pea|yellow|4-7|3|3.5|5|medium|grey|native-af z9-10
@@ -1353,7 +1353,7 @@ Glandora diffusa 'Heavenly Blue'|Heavenly Blue lithodora|mat|linear|0.9|E|dark||
 Glandora diffusa 'Grace Ward'|Grace Ward lithodora|mat|linear|0.9|E|dark||star|blue|4-7|0.5|2|0.7|medium||groundcover wall native-eu z6-9
 Glandora diffusa 'Star'|Star lithodora|mat|linear|0.9|E|dark||star|mixed|4-7|0.5|1.75|0.6|medium||groundcover wall native-eu z6-9
 Echinospartum horridum|erizón, hedgehog broom, Genista horrida|cushion|three|0.3|D|grey||pea|yellow|6-8|1.25|2.5|2|slow|green|native-eu z6-9
-Heliotropium messerschmidioides|duraznillo, Canary heliotrope bush, Ceballosia fruticosa|bush|lance|2.75|S|green||flat|white|2-7|5|5|9|medium|pale|native-af z9-11
+Heliotropium messerschmidioides|duraznillo, Canary heliotrope bush, Ceballosia fruticosa|bush|lance|2.75|S|green||flat|white|2-7|5|5|9|medium|pale|toxic native-af z9-11
 Rumex lunaria|vinagrera, Canary Island sorrel, calcosa|bush|round|2.25|E|green||panicle|green|12-5|5|5|8|fast|green|edible native-af z9-11
 Descurainia bourgaeana|hierba pajonera, Teide flixweed, pajonera del Teide|mound|cut|2|E|green||panicle|yellow|4-7|2|2.5|3|medium||native-af z9-10
 Pterocephalus lasiospermus|rosalillo de cumbre, Teide scabious|mound|lance|2|E|grey||head|pink|5-8|2|2.75|3|medium|grey|native-af z9-10
@@ -1399,7 +1399,7 @@ Chiliadenus iphionoides|goldy-locks, Varthemia iphionoides, Israel varthemia|mou
 Zygophyllum dumosum|bushy bean-caper, Tetraena dumosa|bush|thick|0.6|S|blue||star|white|2-4|1.75|2.5|3|slow|grey|native-as native-af z9-11
 Astragalus tragacantha|Marseille tragacanth, coussin de belle-mère, astragale de Marseille|cushion|pinnate|1.75|E|silver||pea|white|4-6|0.9|1.75|1.25|slow|brown|native-eu z8-10
 Astragalus angustifolius|narrow-leaved milkvetch, cushion milkvetch|cushion|pinnate|1.5|E|silver||pea|cream|5-7|0.7|1.5|1|slow|brown|wall native-eu native-as z6-9
-Hippocrepis balearica|Balearic horseshoe vetch, violeta de penyal|mound|pinnate|2|E|green||pea|yellow|2-5|1.25|1.75|1.75|medium|brown|wall native-eu z8-10
+Hippocrepis balearica|Balearic horseshoe vetch, violeta de penyal|mound|pinnate|2|E|green||pea|yellow|2-5|1.25|1.75|1.75|medium|brown|wall toxic native-eu z8-10
 Euphorbia × pasteurii|Pasteur's spurge, giant honey spurge|mound|linear|8|E|green||head|brown|4-6|5.5|6|8|fast|green|toxic z8-11
 Euphorbia 'Blackbird'|Blackbird spurge, Nothowlee|mound|lance|2.5|E|purple||head|green|3-6|1.75|1.75|2|fast|green|toxic pot z6-9
 Euphorbia 'Copton Ash'|Copton Ash spurge|leafy|linear|2.5|E|blue||head|yellow|5-9|2|2.25|2.5|fast|green|toxic z7-10
@@ -1420,7 +1420,7 @@ Thymus mastichina|Spanish marjoram, mastic thyme, wood marjoram|upright|lance|0.
 Thymus camphoratus|camphor thyme|mound|needle|0.35|E|grey||head|pink|5-7|0.7|1|1.2|medium|brown|herb edible medicinal groundcover pot native-eu z8-10
 Thymus zygis|sauce thyme, red thyme, tomillo salsero|mound|needle|0.35|E|grey||head|white|5-7|0.7|0.9|1|medium|brown|herb edible medicinal groundcover pot native-eu z7-10
 Cotoneaster nummularius|nummular cotoneaster, coin-leaf cotoneaster|bush|round|0.9|D|grey|yellow|star|pink|4-6|5|5|9|medium|brown|native-as z5-9
-Clematis cirrhosa|early virgin's bower, evergreen clematis, freckles clematis, winter clematis|vine|three|2|E|dark||bell|cream|11-3|12|6|18|fast|brown|wall native-eu native-as z7-10
+Clematis cirrhosa|early virgin's bower, evergreen clematis, freckles clematis, winter clematis|vine|three|2|E|dark||bell|cream|11-3|12|6|18|fast|brown|wall toxic native-eu native-as z7-10
 Rubus ulmifolius|elmleaf blackberry, thornless blackberry, zarzamora|arch|hand|5|S|dark||star|pink|5-8|6|9|9|fast|green|edible native-eu z6-9
 Halocnemum strobilaceum|jointed glasswort shrub|bush|none|0|E|blue|||||1.25|2|2.5|slow|green|native-eu native-as native-af z8-11
 Brickellia californica|California brickellbush, pachaba|bush|heart|1|D|green||head|white|8-10|2.5|2.75|4.5|medium|brown|native-na z6-10
@@ -1472,8 +1472,8 @@ Vitis girdiana|desert wild grape, southern California grape, valley grape|vine|f
 Lonicera hispidula|pink honeysuckle, California honeysuckle, hairy honeysuckle|vine|oval|2|E|green||trumpet|pink|4-7|8|5|16|medium|brown|wall native-na z7-10
 Lonicera subspicata var. denudata|southern honeysuckle, chaparral honeysuckle, Johnston's honeysuckle|bush|oval|1.25|E|green||trumpet|cream|4-7|5|5|8|medium|brown|wall native-na z8-10
 Lonicera interrupta|chaparral honeysuckle, interrupted honeysuckle|bush|round|1.1|E|blue||trumpet|yellow|5-7|6|6|10|medium|brown|wall native-na z7-10
-Clematis lasiantha|pipestem clematis, chaparral clematis|vine|three|4|D|green||star|cream|2-6|11|6|17|fast|brown|wall native-na z7-10
-Clematis ligusticifolia|western virgin's bower, western white clematis, old man's beard|vine|pinnate|6|D|green||star|white|6-9|18|8|33|fast|brown|wall native-na z4-9
+Clematis lasiantha|pipestem clematis, chaparral clematis|vine|three|4|D|green||star|cream|2-6|11|6|17|fast|brown|wall toxic native-na z7-10
+Clematis ligusticifolia|western virgin's bower, western white clematis, old man's beard|vine|pinnate|6|D|green||star|white|6-9|18|8|33|fast|brown|wall toxic native-na z4-9
 Aristolochia californica|California pipevine, California Dutchman's pipe|vine|heart|4.5|D|green||trumpet|green|1-4|12|6|20|medium|brown|wall toxic native-na z7-10
 Convolvulus macrostegius|island morning glory, Calystegia macrostegia, Channel Island morning glory|vine|arrow|3|E|green||trumpet|pink|1-12|12|8|25|fast|green|wall native-na z9-10
 Convolvulus macrostegius 'Anacapa Pink'|Anacapa Pink island morning glory|vine|arrow|3|E|green||trumpet|pink|1-12|12|8|20|fast|green|wall native-na z9-10
@@ -1561,9 +1561,9 @@ Salvia rosmarinus 'Corsican Blue'|Corsican Blue rosemary|bush|needle|1|E|green||
 Salvia rosmarinus 'Fota Blue'|Fota Blue rosemary|arch|needle|1|E|grey||lip|violet|2-5|2|3|3|medium|brown|herb edible medicinal hedge pot native-eu z7-10
 Salvia rosmarinus 'Shady Acres'|Shady Acres rosemary|upright|needle|1|E|grey||lip|blue|2-5|4|3|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
 Salvia rosmarinus 'Nancy Howard'|Nancy Howard rosemary, white-flowered rosemary|bush|needle|1|E|grey||lip|white|2-5|4.5|4|5.5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
-Salvia rosmarinus 'Dancing Waters'|Dancing Waters rosemary|sprawl|needle|1|E|grey||lip|violet|2-5|1.75|4|2.5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Dancing Waters'|Dancing Waters rosemary|sprawl|needle|1|E|grey||lip|violet|2-5|1.75|4|2.5|medium|brown|groundcover herb edible medicinal pot native-eu z7-10
 Salvia rosmarinus 'Mozart'|Mozart rosemary|bush|needle|1|E|grey||lip|violet|2-5|3|4|4|medium|brown|herb edible medicinal hedge pot native-eu z7-10
-Salvia rosmarinus 'Mrs. Howard's'|Mrs. Howard's rosemary, Mrs. Howard's Creeping|sprawl|needle|1|E|grey||lip|blue|2-5|2|6|3|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Mrs. Howard's'|Mrs. Howard's rosemary, Mrs. Howard's Creeping|sprawl|needle|1|E|grey||lip|blue|2-5|2|6|3|medium|brown|groundcover herb edible medicinal pot native-eu z7-10
 Salvia rosmarinus 'Bonnie Jean'|Bonnie Jean rosemary|bush|needle|1|E|grey||lip|blue|2-5|3|3.5|4|medium|brown|herb edible medicinal hedge pot native-eu z7-10
 Salvia rosmarinus 'Chef's Choice'|Chef's Choice rosemary|bush|needle|1|E|green||lip|blue|2-5|1.75|2|2|medium|brown|herb edible medicinal hedge pot native-eu z7-10
 Salvia rosmarinus 'Sawyer's Selection'|Sawyer's Selection rosemary|upright|needle|1|E|grey||lip|lavender|2-5|6|5|8|medium|brown|herb edible medicinal hedge pot native-eu z7-10
@@ -1696,7 +1696,7 @@ Cestrum aurantiacum|orange cestrum, yellow cestrum, orange jessamine|bush|lance|
 Cestrum parqui|willow-leaved jessamine, Chilean cestrum, green cestrum|bush|lance|4|S|green||trumpet|yellow|6-10|6.5|5|10|fast|green|toxic native-sa z7-11
 Tithonia diversifolia|Mexican tree sunflower, bolivian sunflower, tree marigold, Mexican sunflower|bush|fig|8|E|green||daisy|gold|9-1|9|9|15|fast|green|screen medicinal native-na z9-11
 Lobelia laxiflora|Mexican lobelia, torch lobelia, looseflower lobelia, Sierra Madre lobelia|bush|linear|3|E|green||trumpet|red|4-10|2.5|3.5|4|fast|green|toxic native-na z8-11
-Roldana petasitis|velvet groundsel, California geranium, Senecio petasitis, Mexican groundsel|bush|fig|7|E|green||daisy|yellow|12-4|6|6|9|fast|green|native-na z9-11
+Roldana petasitis|velvet groundsel, California geranium, Senecio petasitis, Mexican groundsel|bush|fig|7|E|green||daisy|yellow|12-4|6|6|9|fast|green|toxic native-na z9-11
 Pittocaulon praecox|palo loco, candelero, Senecio praecox|candelabra|maple|5|D|green||daisy|yellow|12-3|6|5|13|medium|grey|toxic native-na z9-11
 Tagetes lucida|Mexican tarragon, Mexican mint marigold, Texas tarragon, pericón, yerbaniz|upright|lance|2.25|D|green||daisy|gold|8-11|2|1.5|2.75|||herb edible medicinal native-na z8-11
 Loeselia mexicana|espinosilla, Mexican false calico, huachichile|bush|holly|1.25|E|green||trumpet|red|8-3|2.5|2.5|5|medium|brown|medicinal native-na z9-11
@@ -1741,7 +1741,7 @@ Cytisus 'Windlesham Ruby'|Windlesham Ruby broom|upright|three|0.5|D|green||pea|c
 Cytisus 'Luna'|Luna broom|upright|three|0.5|D|green||pea|cream|4-6|5|4.5|6|fast|green|toxic z6-9
 Cytisus 'Compact Crimson'|Compact Crimson broom|upright|three|0.5|D|green||pea|crimson|4-6|2.5|2.5|3|fast|green|toxic z6-9
 Cytisus 'Minstead'|Minstead broom|upright|three|0.5|D|green||pea|lavender|4-6|6|5|8|fast|green|toxic z6-9
-Genista 'Porlock'|Porlock broom, Cytisus Porlock|bush|three|0.8|E|green||pea|yellow|2-5|8|7|11|fast|green|wall z8-10
+Genista 'Porlock'|Porlock broom, Cytisus Porlock|bush|three|0.8|E|green||pea|yellow|2-5|8|7|11|fast|green|wall toxic z8-10
 Ceanothus thyrsiflorus 'Pershore Zanzibar'|Zanzibar ceanothus, Pershore Zanzibar ceanothus, golden variegated ceanothus|bush|oval|1.25|E|striped||panicle|blue|5-6|7|6.5|10|fast|green|wall hedge native-na z8-10
 Ceanothus thyrsiflorus 'Silver Surprise'|Silver Surprise ceanothus, Brass, variegated California lilac|bush|oval|1.25|E|variegated||panicle|blue|5-6|6|5|8|fast|green|wall hedge native-na z8-10
 Ceanothus 'Eleanor Taylor'|Eleanor Taylor ceanothus, variegated blue ceanothus|bush|oval|1.25|E|striped||ball|blue|5-6|5|5|7|fast|green|wall hedge native-na z8-10
@@ -1771,3 +1771,867 @@ Frankenia salina|alkali heath, alkali sea-heath|mat|needle|0.4|E|grey||star|pink
 Euphorbia pithyusa|Balearic spurge, Pityusic spurge, hierba de lechetrezna|mound|linear|0.9|E|blue||head|green|4-8|1.25|1.5|1.75|medium|green|toxic native-eu z8-10
 Euphorbia paralias|sea spurge|leafy|linear|1|E|blue||head|green|6-9|1.25|1.25|2|medium|green|toxic native-eu z7-10
 Euphorbia hierosolymitana|Jerusalem spurge, shrubby spurge of the Levant|bush|linear|1.5|D|green||head|yellow|3-5|2.5|3|5|medium|green|toxic native-as z8-10
+Quercus eduardi|Eduard's oak, encino colorado, Quercus eduardii|round|toothed|2|S|dark|||||18|15|30|slow|dark|shade native-na z8-10
+Quercus microphylla|little-leaf Mexican oak, encinillo, capulincillo|mound|toothed|1|S|green|||||1.5|3|3|slow|brown|native-na z7-10
+Quercus striatula|dwarf Mexican oak, encino chaparro|mound|oval|1.1|E|grey|||||2|3|3.5|slow|grey|native-na z7-10
+Quercus potosina|San Luis Potosí oak, encino negrito|bush|spoon|2.5|D|green|||||8|8|20|slow|grey|native-na z8-10
+Quercus laeta|white Mexican oak, encino blanco|round|toothed|4|S|green|||||22|20|35|slow|grey|shade native-na z8-10
+Quercus hypoxantha|yellow-felt oak, encino prieto|bush|holly|1.4|E|dark|||||5|5|10|slow|dark|native-na z8-10
+Quercus sideroxyla|red Sierra Madre oak, encino colorado|round|spoon|3|S|dark|||||32|26|55|slow|dark|shade native-na z8-10
+Quercus scytophylla|leather-leaf Mexican oak, encino prieto|round|holly|5|S|dark|||||35|28|55|medium|dark|shade native-na z8-10
+Quercus urbani|big-leaf Mexican oak, encino cucharo, hand-basin oak|open|round|10|S|dark|||||18|15|30|slow|dark|native-na z8-10
+Quercus albocincta|cusi, Sonoran black oak, encino negro|round|pinoak|5.5|D|green|bronze||||30|26|50|medium|dark|shade native-na z9-11
+Quercus miquihuanensis|Miquihuana oak|bush|spoon|2.5|S|grey|||||9|8|16|slow|grey|native-na z7-10
+Quercus sebifera|holly-leaf Mexican oak, encinillo|bush|holly|1.2|E|dark|||||5|5|8|slow|grey|native-na z8-10
+Quercus peduncularis|Central American white oak, encino avellano|round|toothed|5|S|green|||||32|28|55|medium|pale|shade native-na z9-11
+Quercus corrugata|corrugated-acorn oak, chicalaba oak|oval|toothed|5|S|green|||||42|30|80|medium|dark|shade native-na z9-11
+Arctostaphylos peninsularis|peninsular manzanita|bush|oval|1.4|E|grey||bell|white|12-3|6|7|12|slow|red|native-na z8-10
+Arctostaphylos nissenana|Nissenan manzanita, El Dorado manzanita|bush|oval|0.7|E|grey||bell|white|2-3|3|4|5|slow|grey|native-na z8-10
+Arctostaphylos osoensis|Oso manzanita|bush|heart|1.1|E|green||bell|white|2-3|6|6|12|slow|red|native-na z8-10
+Arctostaphylos pilosula|La Panza manzanita, Santa Margarita manzanita|bush|oval|1|E|grey||bell|white|12-3|6|6|12|slow|red|native-na z8-10
+Arctostaphylos myrtifolia|Ione manzanita|mound|oval|0.4|E|bronze||bell|white|1-3|2.5|3|4|slow|red|native-na z8-9
+Arctostaphylos imbricata|San Bruno Mountain manzanita|mat|round|1|E|lime||bell|white|2-4|0.9|5|2.5|slow|red|groundcover native-na z9-10
+Arctostaphylos montaraensis|Montara manzanita|bush|heart|1.3|E|green||bell|white|1-3|5|6|12|slow|red|hedge native-na z8-10
+Arctostaphylos klamathensis|Klamath manzanita|sprawl|round|1|E|grey||bell|pink|5-6|1.5|4|2.5|slow|red|groundcover native-na z5-8
+Arctostaphylos hispidula|Howell's manzanita, gasquet manzanita|bush|lance|0.9|E|green||bell|white|3-4|4|4|7|slow|red|native-na z7-9
+Arctostaphylos sensitiva|shatterberry, glossyleaf manzanita, Mount Tamalpais dwarf manzanita|bush|oval|0.6|E|dark||bell|white|1-4|4|4|8|slow|brown|hedge native-na z8-10
+Arctostaphylos glutinosa|Schreiber's manzanita, Santa Cruz glandular manzanita|bush|heart|1.5|E|grey||bell|pink|1-4|5|6|8|slow|red|native-na z8-10
+Arctostaphylos 'Ian Bush'|Ian Bush manzanita|bush|oval|1|E|green||bell|pink|1-3|5|4.5|6|medium|red|hedge native-na z7-10
+Arctostaphylos pajaroensis 'Lutsko's Pink'|Lutsko's Pink manzanita|bush|heart|1.2|E|bronze||bell|pink|11-3|5.5|6|7|medium|red|screen edible native-na z8-10
+Arctostaphylos pajaroensis 'Myrtle Wolf'|Myrtle Wolf manzanita|mound|heart|1.2|E|bronze||bell|pink|11-3|4|6|5|medium|red|edible native-na z8-10
+Arctostaphylos edmundsii 'Little Sur'|Little Sur manzanita|sprawl|round|1|E|green||bell|pink|11-3|1.25|6|2|medium|red|groundcover native-na z8-10
+Arctostaphylos manzanita 'Monica'|Monica manzanita, Monica Fletcher manzanita|multi|oval|2|E|green||bell|pink|1-4|11|10|15|slow|red|screen native-na z7-10
+Arctostaphylos uva-ursi 'Green Supreme'|Green Supreme kinnikinnick, Green Supreme bearberry|mat|spoon|0.8|E|dark||bell|pink|3-5|0.5|5|0.75|slow|red|groundcover medicinal native-na native-eu native-as z2-7
+Arctostaphylos uva-ursi 'Vulcan's Peak'|Vulcan's Peak kinnikinnick, Vulcan's Peak bearberry|mat|spoon|0.8|E|dark||bell|pink|3-5|0.5|5|0.8|slow|red|groundcover medicinal native-na native-eu native-as z2-7
+Arctostaphylos uva-ursi 'Alaska'|Alaska kinnikinnick, Alaska bearberry|mat|round|0.6|E|dark||bell|pink|3-5|0.4|4|0.5|slow|red|groundcover medicinal native-na native-eu native-as z2-7
+Ceanothus 'Joan Mirov'|Joan Mirov ceanothus, Joan Mirov California lilac|mound|oval|0.7|E|dark||ball|blue|3-4|3.5|8|5|fast|green|native-na z8-10
+Ceanothus thyrsiflorus 'Victoria'|Victoria ceanothus, Victoria California lilac, Ceanothus impressus 'Victoria'|mound|oval|1.2|E|dark||panicle|blue|4-6|6|8|9|fast|green|hedge native-na z7-10
+Ceanothus 'Blue Cushion'|Blue Cushion ceanothus, Blue Cushion California lilac|mound|oval|1|E|dark||ball|blue|5-6|2.5|5|3.5|fast|green|hedge native-na z8-10
+Ceanothus 'Pin Cushion'|Pin Cushion ceanothus|mound|oval|0.5|E|dark||ball|blue|5-6|2.5|4|3.5|fast|green|hedge native-na z8-10
+Ceanothus 'White Cascade'|White Cascade ceanothus, white Californian lilac|arch|oval|1.5|E|dark||panicle|white|4-6|9|8|13|fast|green|wall screen z8-10
+Ceanothus × delileanus 'Indigo'|Indigo ceanothus, French hybrid ceanothus|bush|oval|3|D|green||panicle|violet|7-10|5|5|6.5|medium|brown|wall z7-10
+Ceanothus × pallidus 'Ceres'|Ceres ceanothus, pink deciduous ceanothus|bush|oval|3|D|green||panicle|pink|7-10|4.5|4.5|6|medium|brown|wall z7-10
+Ceanothus × pallidus 'Marie Blue'|Marie Blue ceanothus|bush|oval|3|D|green||panicle|blue|7-10|2.75|3|3.5|medium|brown|wall z7-10
+Ceanothus arcuatus|arching ceanothus|sprawl|spoon|0.5|E|grey||ball|white|4-5|1.5|5|2.5|slow|grey|groundcover native-na z6-9
+Ceanothus fresnensis|Fresno mat, Fresno ceanothus|mat|spoon|0.4|E|dark||ball|blue|4-6|0.8|5|1|slow|grey|groundcover native-na z6-9
+Ceanothus pinetorum|Kern ceanothus, Coville ceanothus|sprawl|holly|0.7|E|green||ball|blue|4-6|1.25|5|2.5|slow|grey|groundcover native-na z6-9
+Ceanothus ophiochilus|Vail Lake ceanothus|bush|spoon|0.25|E|dark||ball|lavender|2-3|4|4|5|slow|grey|native-na z8-10
+Ceanothus otayensis|Otay Mountain ceanothus|bush|spoon|0.6|E|grey||ball|white|1-4|5|5|8|medium|grey|native-na z9-10
+Ceanothus cuneatus var. rigidus|Monterey ceanothus, Ceanothus rigidus|bush|spoon|0.5|E|dark||ball|violet|2-4|4|6|6|medium|grey|hedge native-na z8-10
+Ceanothus cuneatus var. rigidus 'Markleeville'|Markleeville ceanothus, Ceanothus rigidus 'Markleeville'|bush|spoon|0.5|E|dark||ball|violet|2-4|3|6|4|medium|grey|hedge native-na z8-10
+Ceanothus megacarpus var. insularis|island ceanothus, Santa Cruz Island ceanothus, Ceanothus insularis|bush|spoon|0.9|E|dark||ball|white|12-3|9|9|14|medium|grey|screen native-na z9-10
+Ceanothus gloriosus var. exaltatus|glory bush ceanothus, Navarro ceanothus|bush|holly|1.3|E|dark||ball|violet|3-5|5|6|9|medium|green|hedge native-na z8-10
+Ceanothus gloriosus var. porrectus|Mount Vision ceanothus|mat|holly|0.7|E|dark||ball|violet|3-4|1|5|2|medium|green|groundcover native-na z8-10
+Cercocarpus fothergilloides|Mexican mountain mahogany, ramoncillo|bush|toothed|1.5|E|green|||||9|7|16|slow|grey|native-na z8-10
+Cercocarpus macrophyllus|large-leaf mountain mahogany, ramón colorado|multi|toothed|2.5|E|dark|||||12|9|22|slow|grey|native-na z8-10
+Frangula rubra|Sierra coffeeberry, red-stem coffeeberry, Rhamnus rubra|bush|oval|1.75|D|green|yellow||||3.5|4|6|slow|red|native-na z6-9
+Garrya longifolia|long-leaf silktassel, cuauchichic|multi|lance|5|E|dark||catkin|green|12-4|11|9|20|medium|grey|native-na z8-10
+Garrya glaberrima|smooth silktassel, Coahuila silktassel|bush|oval|2|E|blue||catkin|green|3-5|7|6|12|slow|grey|native-na z8-10
+Chrysolepis sempervirens|bush chinquapin, Sierra chinquapin|mound|oval|2.25|E|grey||catkin|cream|7-9|4|6|8|slow|grey|native-na z5-8
+Berberis harrisoniana|Kofa barberry, red barberry, Kofa Mountain barberry|bush|three|3|E|blue||spike|yellow|1-3|4|4|6|slow|brown|native-na z8-10
+Berberis libanotica|Lebanon barberry|bush|spoon|1|D|green|red|star|yellow|4-6|4|4|6|medium|brown|native-as z6-9
+Berberis vulgaris subsp. australis|Spanish barberry, Berberis hispanica, bérbero|bush|spoon|1|D|green|red|star|yellow|4-6|5|5|9|medium|yellow|hedge native-eu native-af z6-9
+Berberis gracilis|slender Mexican barberry, Mahonia gracilis, palo amarillo|bush|pinnate|5|E|green||spike|yellow|11-3|5|5|9|medium|brown|native-na z8-10
+Berberis lanceolata|lanceleaf Mexican barberry, Mahonia lanceolata|bush|pinnate|12|E|dark||spike|yellow|9-12|6|5|10|medium|brown|native-na z8-10
+Berberis longipes|Chihuahuan barberry, Mahonia longipes|bush|pinnate|9|E|dark||panicle|yellow|10-2|7|6|12|medium|brown|native-na z8-10
+Berberis pallida|pallid Mexican barberry, Mahonia pallida|bush|pinnate|12|E|green||panicle|cream|11-3|7|6|13|medium|brown|native-na z8-10
+Berberis eutriphylla|three-leaf Mexican barberry, Mahonia eutriphylla|mound|three|2.5|E|dark||spike|yellow|2-4|1.75|3|3|slow|brown|native-na z8-10
+Symphoricarpos rotundifolius|roundleaf snowberry, mountain snowberry|bush|round|0.8|D|green|yellow|bell|pink|5-8|3|3.5|5|medium|brown|toxic native-na z4-8
+Symphoricarpos longiflorus|desert snowberry, long-flower snowberry|bush|oval|0.5|D|grey||trumpet|pink|5-7|2.5|3|4|slow|grey|toxic native-na z5-9
+Purshia glandulosa|desert bitterbrush, antelope brush|bush|spoon|0.4|E|green||star|cream|4-6|5|6|12|slow|grey|native-na z6-9
+Purshia ericifolia|heath cliffrose, Big Bend cliffrose|bush|needle|0.3|E|green||star|white|4-9|2|2.5|4|slow|grey|native-na z7-9
+Keckiella breviflora|bush beardtongue, gaping penstemon|bush|lance|1.25|S|green||trumpet|white|5-7|4|4|6|medium|brown|native-na z7-10
+Keckiella corymbosa|redwood keckiella, red bush penstemon|sprawl|oval|1|S|green||trumpet|red|6-9|1.5|2.5|2.5|medium|brown|wall native-na z7-9
+Diplacus clevelandii|Cleveland's monkeyflower, bush monkeyflower, Mimulus clevelandii|upright|lance|3|D|green||trumpet|yellow|5-7|2|1.75|3|medium|green|native-na z8-10
+Diplacus rutilus|velvety red monkeyflower, Santa Susana monkeyflower|bush|lance|2|E|green||trumpet|crimson|3-7|2.5|2.5|4|fast|green|native-na z9-10
+Diplacus 'Fiesta Marigold'|Fiesta Marigold monkeyflower, Mimulus 'Fiesta Marigold'|bush|lance|2|E|green||trumpet|orange|3-7|2|2.25|3|fast|green|pot native-na z8-10
+Diplacus 'Valentine'|Valentine monkeyflower, red shrubby monkeyflower|bush|lance|2|E|green||trumpet|red|3-7|2.25|2.5|3|fast|green|pot native-na z9-10
+Diplacus 'Verity White'|Verity White monkeyflower, white bush monkeyflower|bush|lance|2|E|green||trumpet|white|3-7|2.25|2.5|3|fast|green|pot native-na z9-10
+Diplacus 'Verity Buff'|Verity Buff monkeyflower|bush|lance|2|E|green||trumpet|apricot|3-7|2.25|2.5|3|fast|green|pot native-na z9-10
+Eriodictyon tomentosum|woolly yerba santa, Coast Range yerba santa|upright|oval|2.5|E|silver||trumpet|lavender|5-7|5|5|8|medium|white|medicinal native-na z8-10
+Eriodictyon angustifolium|narrowleaf yerba santa|upright|linear|3|E|green||trumpet|white|5-7|3.5|3|6|medium|brown|medicinal native-na z6-10
+Eriodictyon altissimum|Indian Knob mountainbalm|upright|linear|3|E|dark||trumpet|lavender|3-6|6|4|11|medium|brown|native-na z9-10
+Eriodictyon parryi|poodle-dog bush, Turricula parryi|upright|lance|5|S|green||trumpet|violet|6-8|4.5|3.5|8|fast|brown|toxic native-na z7-10
+Eriodictyon capitatum|Lompoc yerba santa|upright|linear|3|E|dark||trumpet|lavender|5-8|5|4|9|medium|brown|native-na z9-10
+Strombocarpa reptans|tornillo, creeping screwbean, Prosopis reptans, Prosopis cinerascens|sprawl|twice|1|D|grey||head|yellow|4-7|1|3|2|slow|grey|groundcover native-na native-sa z8-11
+Bursera laxiflora|torote prieto, copal, torote papelillo|open|feathery|1.75|D|green||star|white|6-7|10|10|20|slow|dark|native-na z10-11
+Lysiloma candidum|palo blanco|open|twice|5|S|green||ball|white|3-5|20|14|32|medium|white|street shade native-na z9-11
+Vachellia californica|Baja California acacia, Vachellia brandegeeana|bush|twice|2|D|green||spike|yellow|3-6|8|8|15|medium|grey|native-na z9-11
+Mariosousa millefolia|Santa Rita acacia, milfoil wattle, Senegalia millefolia|bush|twice|4|D|green||spike|white|6-8|5|5|10|medium|grey|native-na z8-11
+Erythrostemon palmeri|Palmer's bird of paradise, piojo, Caesalpinia palmeri|open|twice|3|D|green||spike|yellow|2-5|9|7|15|medium|grey|native-na z9-11
+Condalia warnockii|Mexican crucillo, Kearney snakewood, squawbush|bush|spoon|0.3|E|grey|||||5|5|8|slow|grey|native-na z8-11
+Condalia viridis|green snakewood, green condalia|bush|spoon|0.5|E|green|||||5|5|9|slow|grey|native-na z8-11
+Forestiera reticulata|netleaf swampprivet, netleaf forestiera|bush|oval|1.5|E|green|||||8|6|14|medium|grey|native-na z8-10
+Forestiera shrevei|desert olive, Shreve's forestiera, narrowleaf forestiera|bush|linear|1|S|green|||||6|6|10|slow|grey|native-na z8-11
+Bauhinia macranthera|Chihuahuan orchid tree, pata de vaca|multi|shield|3|D|green||orchid|pink|4-9|10|8|16|medium|grey|native-na z8-11
+Leucaena greggii|Gregg's leadtree|multi|twice|6|D|green||ball|yellow|4-7|10|8|15|medium|brown|native-na z7-10
+Mimosa grahamii|Graham's mimosa|bush|twice|3|D|green||head|white|5-7|2|2.5|3|medium|grey|native-na z8-10
+Mimosa emoryana|Emory's mimosa|bush|twice|1.5|D|grey||head|pink|4-8|2.5|3|4|slow|grey|native-na z8-10
+Mimosa benthamii|Bentham's mimosa, tecolhuixtle, herrero|multi|twice|5|D|green||head|white|6-8|12|11|20|medium|brown|native-na z10-11
+Calliandra peninsularis|Baja fairy duster, tabardillo de Baja|bush|twice|1.75|E|green||brush|red|1-12|4|4|6|medium|grey|native-na z9-11
+Calliandra humilis|dwarf stickpea, fairy duster groundcover|mat|twice|3|D|green||brush|white|5-9|0.4|1|0.6|slow|brown|native-na z7-10
+Leucophyllum minus|Big Bend silverleaf, Big Bend barometer bush|bush|spoon|0.4|E|silver||trumpet|violet|6-9|2.5|2.5|3.5|slow|grey|native-na z7-10
+Leucophyllum ambiguum|Hidalgo cenizo|bush|oval|0.8|E|green||bell|purple|6-10|4|4|6|medium|grey|native-na z8-10
+Leucophyllum frutescens 'Lynn's Lowboy'|Lynn's Lowboy Texas sage, dwarf cenizo|bush|oval|0.9|E|silver||bell|pink|6-10|3.5|3.5|4.5|medium|grey|hedge native-na z8-10
+Leucophyllum revolutum 'Houdini'|Houdini sage, Houdini Texas ranger|bush|oval|0.6|E|green||bell|magenta|6-10|4|4|5|medium|grey|hedge native-na z8-10
+Leucophyllum zygophyllum 'Cimarron'|Cimarron sage, Cimarron blue ranger|bush|oval|0.5|E|grey||bell|lavender|6-10|3|3|3.5|medium|grey|hedge native-na z8-10
+Leucophyllum laevigatum 'Summer Snow'|Summer Snow Chihuahuan sage, white Chihuahuan rain sage|open|oval|0.5|E|green||bell|white|6-10|4|4.5|5|medium|grey|hedge native-na z8-10
+Dalea lutea|yellow dalea|bush|pinnate|1.75|D|green||head|yellow|9-11|3.5|3|5|medium|grey|native-na z8-10
+Dalea sericea|silky dalea, silver smoke tree dalea|bush|pinnate|1|E|silver||head|violet|8-11|4|4|6|medium|grey|native-na z8-10
+Dalea lachnostachys|glandleaf prairie clover|mound|pinnate|1.5|D|grey||spike|violet|4-10|1|1.5|1.5|medium|brown|native-na z8-10
+Dalea bicolor var. orcuttiana|Baja dalea, Orcutt's dalea, Baja indigo bush|bush|pinnate|0.75|E|silver||head|purple|2-6|3|4|4.5|medium|grey|native-na z9-11
+Dalea mollissima|silky dalea, soft prairie clover, silk dalea|mat|pinnate|0.75|D|silver||head|white|3-6|0.4|1.25|0.6|medium|brown|native-na z8-11
+Psorothamnus emoryi|dyebush, Emory's dalea, white dalea, Emory's indigo bush|mound|pinnate|0.8|S|silver||head|purple|3-6|2|3.5|3.5|medium|white|native-na z8-11
+Psorodendron arborescens|Mojave indigo bush, California dalea, Psorothamnus arborescens|bush|pinnate|1|D|grey||spike|violet|4-5|2.5|3|3.5|slow|grey|native-na z7-10
+Psorodendron fremontii|Fremont's dalea, Fremont's indigo bush, Psorothamnus fremontii|bush|pinnate|1.25|D|grey||spike|violet|4-6|3|3.5|5|slow|grey|native-na z7-10
+Psorothamnus polydenius|Nevada dalea, dotted dalea, smokebush|bush|pinnate|0.6|D|grey||head|purple|5-9|2.5|3|4.5|slow|grey|native-na z6-9
+Amorpha roemeriana|Texas false indigo, Roemer's false indigo|bush|pinnate|6|D|green|yellow|spike|violet|4-6|6|5|9|medium|brown|native-na z7-9
+Coursetia axillaris|baby bonnets, Texas baby-bonnets|bush|pinnate|1.25|D|grey||pea|pink|2-5|3.5|3.5|6|slow|grey|native-na z9-11
+Lupinus albifrons var. collinus|creeping silver lupine, mat silver bush lupine|mat|hand|1.5|E|silver||spike|violet|3-6|0.75|2|1.25|medium|brown|groundcover toxic native-na z7-10
+Acmispon glaber|deerweed, California broom, Lotus scoparius|bush|three|0.6|S|green||pea|gold|3-8|2.5|3.5|4|fast|green|native-na z8-10
+Acmispon dendroideus|island deerweed, island broom, Lotus dendroideus|bush|three|0.6|E|green||pea|yellow|2-8|3.5|4|6|fast|green|native-na z9-10
+Adolphia californica|California adolphia, spineshrub|bush|spoon|0.3|D|green||bell|white|12-4|2|2.5|3|slow|green|native-na z9-10
+Adolphia infesta|Texas adolphia, junco|bush|linear|0.4|D|green||bell|white|3-9|3|3|5|slow|green|native-na z8-10
+Choisya 'Royal Lace'|Royal Lace Mexican orange|mound|hand|2.5|E|green||flat|white|4-9|3.5|3.5|5|medium|green|hedge pot z7-10
+Choisya 'Apple Blossom'|Apple Blossom Mexican orange, pink-budded Mexican orange|mound|hand|3|E|green||flat|pink|4-9|3.5|3.5|4.5|medium|green|hedge native-na z7-10
+Esenbeckia berlandieri|Berlandier's jopoy, runyon's esenbeckia, limoncillo|oval|three|5|E|dark||panicle|cream|5-9|16|12|28|slow|grey|native-na z9-11
+Amyris madrensis|mountain torchwood, Sierra Madre torchwood|bush|pinnate|2|E|dark||panicle|cream|1-12|8|6|15|slow|grey|native-na z9-11
+Casimiroa greggii|chapote amarillo, yellow chapote, Sargentia greggii|round|hand|4|E|dark||panicle|cream|3-5|22|20|38|medium|grey|shade edible native-na z9-11
+Decatropis bicolor|bicolor decatropis, xarhuata|bush|pinnate|5|E|dark||panicle|white|9-12|7|6|12|medium|grey|native-na z8-10
+Encelia palmeri|Magdalena Plain encelia, Palmer's encelia, incienso|mound|oval|1.75|E|silver||daisy|yellow|12-5|2.5|3|4|fast|white|native-na z9-11
+Encelia ventorum|Baja bush sunflower, dune encelia|bush|cut|2.5|S|green||daisy|yellow|3-8|4|5|5|fast|green|native-na z9-11
+Encelia asperifolia|rough-leaved encelia, Baja sunflower|mound|oval|1.5|E|green||daisy|yellow|1-6|3|3.5|4|fast|brown|native-na z9-11
+Encelia halimifolia|dune bush sunflower, saltbush encelia|mound|oval|1.25|E|green||daisy|yellow|11-5|2.25|3|3.5|fast|brown|native-na z9-11
+Encelia resinifera|sticky brittlebush, button brittlebush|mound|oval|0.75|D|green||daisy|yellow|4-7|2.5|3|4|medium|brown|native-na z6-9
+Encelia californica 'El Dorado'|El Dorado bush sunflower, El Dorado encelia|mound|oval|2|E|green||daisy|gold|2-8|3.5|4.5|4.5|fast|brown|native-na z9-11
+Encelia californica 'Paleo Yellow'|Paleo Yellow bush sunflower, pale yellow encelia|mound|oval|2|E|green||daisy|cream|2-7|3|4|4|fast|brown|native-na z9-11
+Bahiopsis deltoidea|triangle goldeneye, delta-leaf goldeneye, Viguiera deltoidea|bush|heart|1.25|S|green||daisy|yellow|1-10|2.5|3|4|medium|brown|native-na z9-11
+Bahiopsis tomentosa|woolly goldeneye, tacote de San Lucas, Viguiera tomentosa|bush|oval|3.5|E|grey||daisy|yellow|9-3|5|5|9|fast|brown|native-na z10-11
+Viguiera dentata|goldeneye, sunflower goldeneye, plateau goldeneye, chimalacate|leafy|toothed|3.5|D|green||daisy|yellow|9-11|3.5|2.5|6|||native-na z8-11
+Isocoma tenuisecta|burroweed, shrine jimmyweed|mound|cut|1|S|green||head|yellow|8-10|1.75|2|2.75|medium|brown|toxic native-na z7-10
+Isocoma acradenia|alkali goldenbush, alkali jimmyweed|mound|linear|1.25|S|green||head|yellow|8-11|2.25|2.5|4|medium|white|native-na z8-10
+Isocoma menziesii var. vernonioides|coastal goldenbush, white-flowered goldenbush|bush|toothed|1.5|E|green||head|yellow|4-12|2.5|3|4|medium|brown|native-na z9-10
+Ericameria cooperi|Cooper's goldenbush|mound|needle|0.5|S|green||head|yellow|3-6|1.5|2|2|medium|pale|native-na z7-10
+Ericameria cuneata|cliff goldenbush, wedgeleaf goldenbush|mound|spoon|0.6|E|dark||head|yellow|9-11|1.25|2|2.5|slow|brown|wall native-na z6-10
+Ericameria palmeri|Palmer's goldenbush, Grapevine goldenbush|bush|needle|0.8|E|green||panicle|gold|8-11|4|4.5|7|medium|brown|native-na z9-10
+Ericameria parishii|Parish's goldenbush, Parish's rabbitbrush|upright|lance|1.75|E|green||flat|gold|7-10|6|5|12|medium|brown|native-na z8-10
+Ericameria pinifolia|pinebush, pine-leaved goldenbush|bush|needle|1|E|green||panicle|gold|8-12|4|4|7|medium|brown|native-na z8-10
+Ericameria brachylepis|chaparral goldenbush, boundary goldenbush|bush|needle|0.7|E|green||panicle|gold|9-12|3.5|3.5|6|medium|brown|native-na z8-10
+Ericameria bloomeri|Bloomer's goldenbush, rabbitbush|mound|linear|1.5|E|green||head|yellow|7-10|1.5|2|2|medium|brown|native-na z4-8
+Ericameria nana|dwarf goldenbush, rubberweed|mound|linear|0.5|E|green||head|yellow|7-10|0.8|1.25|1.5|slow|brown|wall native-na z4-8
+Ericameria discoidea|whitestem goldenbush, sharp-scale goldenweed|mound|oval|0.9|D|grey||head|yellow|7-9|0.8|1|1.25|slow|white|native-na z3-7
+Ericameria parryi|Parry's rabbitbrush|bush|linear|2|D|green||spike|yellow|7-9|1.75|2|3|medium|pale|native-na z3-7
+Ericameria nauseosa var. graveolens|green plume rabbitbrush, tall green rabbitbrush, chamisa|bush|linear|2|D|green||panicle|gold|8-10|4|4.5|6|fast|green|native-na z4-9
+Gutierrezia californica|San Joaquin snakeweed, California matchweed|mound|linear|0.8|S|green||panicle|yellow|5-11|1.25|1.5|2|medium|brown|native-na z7-10
+Gutierrezia microcephala|threadleaf snakeweed, sticky snakeweed|mound|needle|1.25|S|green||panicle|yellow|6-11|1.5|2|2.75|medium|brown|toxic native-na z6-10
+Lepidospartum latisquamum|Nevada broomsage, scalebroom|upright|needle|1|S|green||panicle|yellow|6-10|4|4|6|medium|white|native-na z6-9
+Tetradymia spinosa|shortspine horsebrush, catclaw horsebrush|bush|linear|0.5|D|silver||head|yellow|4-7|2|2.5|3.5|slow|white|native-na z4-8
+Tetradymia comosa|hairy horsebrush, cotton-thorn|bush|linear|1.5|D|silver||head|yellow|6-9|2.5|3|4|slow|white|native-na z8-10
+Baccharis plummerae|Plummer's baccharis|upright|toothed|1.25|E|green||panicle|white|8-10|3|3|6|medium|green|native-na z9-10
+Baccharis malibuensis|Malibu baccharis|bush|linear|2|S|green||panicle|white|8-10|4|4|6|medium|green|native-na z9-10
+Baccharis thesioides|Arizona baccharis|bush|lance|1.5|E|green||panicle|white|8-10|4|4|6.5|medium|green|native-na z7-10
+Baccharis pteronioides|yerba de pasmo|bush|spoon|0.5|S|green||head|white|4-9|2|2.5|3|medium|brown|toxic native-na z7-10
+Baccharis brachyphylla|shortleaf baccharis|mound|linear|0.6|D|green||panicle|white|7-11|1.75|2.5|3|medium|green|native-na z8-10
+Baccharis neglecta|false willow, Roosevelt weed, poverty weed, jara dulce|upright|linear|2.5|S|green||panicle|white|9-11|8|6|13|fast|brown|screen native-na z7-11
+Baccharis heterophylla|mixed-leaf baccharis, escobilla|bush|toothed|0.8|E|green||head|white|10-3|3|3|5|medium|brown|native-na z8-10
+Ambrosia monogyra|singlewhorl burrobush, cheeseweed, romerillo, Hymenoclea monogyra|upright|needle|2|S|green||spike|cream|8-11|5|4.5|10|fast|brown|native-na z8-11
+Ambrosia chenopodiifolia|San Diego bur-sage, San Diego bursage|mound|oval|1|S|silver|||||2|2.5|3|slow|pale|native-na z9-11
+Ambrosia bryantii|Bryant's bursage, Baja bursage|mound|cut|0.8|D|green|||||1.5|2|2.5|slow|pale|native-na z9-11
+Ambrosia eriocentra|woolly bursage, woolly fruit bursage|mound|lance|1.5|S|grey|||||2.5|3|4.5|slow|pale|native-na z6-10
+Ambrosia ambrosioides|canyon ragweed, chicura, ambrosia leaf bur ragweed|leafy|lance|6|S|green|||||3|3.5|5|medium|brown|native-na z8-11
+Ambrosia cordifolia|Sonoran bursage, heartleaf bursage|bush|heart|1.5|D|green|||||2|2|3.5|medium|brown|native-na z8-11
+Artemisia arbuscula|little sagebrush, low sagebrush|mound|spoon|0.5|E|grey|||||1|1.5|1.5|slow|grey|groundcover native-na z3-7
+Artemisia rothrockii|timberline sagebrush, Rothrock's sagebrush|mound|spoon|0.75|E|grey|||||1.25|1.75|1.75|slow|grey|native-na z3-7
+Artemisia bigelovii|Bigelow's sagebrush, flat sagebrush|mound|spoon|0.6|E|silver|||||1.25|1.5|1.75|slow|grey|native-na z4-8
+Artemisia spinescens|budsage, bud sagebrush, Picrothamnus desertorum|mound|cut|0.6|D|silver||head|yellow|3-5|0.8|1|1.25|slow|grey|native-na z4-8
+Artemisia tripartita|threetip sagebrush, cutleaf sagebrush|bush|cut|1|E|grey|||||2.5|3|5|medium|grey|native-na z3-7
+Artemisia rigida|scabland sagebrush, stiff sagebrush|mound|cut|1|D|silver|||||1|1.25|1.5|slow|grey|native-na z4-7
+Artemisia suksdorfii|coastal mugwort, Suksdorf's sagewort|leafy|cut|4.5|D|green|||||4|3|5.5|||native-na z7-10
+Artemisia tridentata subsp. wyomingensis|Wyoming big sagebrush|bush|spoon|0.6|E|silver|||||2.25|2.25|3.5|medium|grey|medicinal native-na z3-8
+Artemisia tridentata subsp. parishii|Mojave sagebrush, Parish's sagebrush|bush|spoon|0.8|E|silver|||||5|5|8|medium|grey|screen medicinal native-na z7-10
+Eriogonum elongatum|longstem buckwheat, wand buckwheat|clump|oval|1|S|grey||ball|white|8-11|3|2|4.5|||native-na z7-10
+Eriogonum heermannii|Heermann's buckwheat, molecule buckwheat|mound|lance|0.8|S|grey||panicle|cream|7-10|2|3|4|slow|grey|native-na z6-9
+Eriogonum inflatum|desert trumpet, Indian pipeweed, bladder stem|rosette|round|1.25|S|green||panicle|yellow|3-10|2|1.5|3.5|||native-na z6-10
+Eriogonum saxatile|hoary buckwheat, rock buckwheat|clump|round|0.8|E|silver||ball|cream|5-10|0.8|1|1.25|||wall native-na z5-9
+Eriogonum compositum|arrowleaf buckwheat, northern buckwheat|clump|heart|3|D|green||flat|cream|5-7|1.25|1.5|1.75|||native-na z4-8
+Eriogonum niveum|snow buckwheat, canyon heather|mound|oval|1.25|E|silver||ball|white|7-10|1.25|1.75|1.75|medium|brown|native-na z4-8
+Eriogonum jamesii|James' buckwheat, antelope sage|mat|spoon|1|E|grey||ball|cream|7-9|0.7|1.75|1|||groundcover native-na z4-8
+Eriogonum allenii|shale barren buckwheat, yellow buckwheat, umbrella plant|clump|oval|5|D|green||flat|yellow|7-9|1.25|1.5|1.75|||native-na z4-8
+Eriogonum allenii 'Little Rascal'|Little Rascal buckwheat, dwarf shale barren buckwheat|clump|oval|5|D|green||flat|yellow|7-9|1|1.25|1.25|||native-na z4-8
+Eriogonum ovalifolium|cushion buckwheat, silver plant|cushion|round|0.4|E|silver||ball|cream|5-7|0.4|0.8|0.7|||wall native-na z3-7
+Eriogonum kennedyi|Kennedy's buckwheat, alpine buckwheat|cushion|linear|0.25|E|silver||ball|white|4-7|0.3|0.8|0.5|||wall native-na z5-8
+Eriogonum lobbii|Lobb's buckwheat, prostrate buckwheat, granite buckwheat|rosette|round|1.5|E|grey||ball|pink|6-8|0.3|0.8|0.5|||wall native-na z5-7
+Eriogonum sphaerocephalum|rock buckwheat, roundheaded eriogonum|mound|lance|1|E|grey||ball|yellow|5-7|0.8|1.25|1.25|slow|brown|native-na z4-8
+Eriogonum heracleoides|parsnip-flowered buckwheat, Wyeth buckwheat|mat|lance|1.5|E|green||ball|cream|5-8|1|1.5|1.5|||native-na z3-7
+Eriogonum fasciculatum var. polifolium|Mojave buckwheat, rosemary buckwheat, eastern Mojave buckwheat|mound|needle|0.6|E|grey||ball|pink|5-10|2|2.75|3|medium|brown|edible native-na z6-10
+Eriogonum fasciculatum var. foliolosum|leafy California buckwheat, inland California buckwheat|mound|needle|0.6|E|green||ball|pink|5-10|3|4|4.5|medium|brown|edible native-na z7-10
+Eriogonum deserticola|Colorado Desert buckwheat, sand buckwheat|bush|round|0.6|D|silver||star|yellow|8-12|3|3.5|5|medium|white|native-na z9-11
+Eriogonum nudum|naked buckwheat, nude buckwheat|clump|oval|2|S|green||ball|white|6-10|2.5|1.5|5|||native-na z5-10
+Eriogonum nudum 'Ella Nelson's Yellow'|Ella Nelson's Yellow buckwheat, yellow naked buckwheat|clump|oval|2|S|green||ball|yellow|6-10|2.5|2|3|||native-na z5-10
+Eriogonum grande|island buckwheat, San Miguel Island buckwheat|mound|oval|2|E|grey||ball|white|5-9|1.75|2.5|3|medium|brown|groundcover native-na z8-10
+Eriogonum wrightii var. subscaposum|mat Wright's buckwheat, short-stemmed buckwheat|mat|lance|0.4|E|silver||ball|white|7-10|0.6|1.5|1|medium|brown|groundcover native-na z5-9
+Eriogonum plumatella|yucca buckwheat, flat-topped buckwheat|bush|lance|0.5|E|green||panicle|cream|4-10|1.5|1.75|2.5|slow|green|native-na z7-10
+Eriogonum leptocladon|sand buckwheat, dune buckwheat|bush|linear|1|D|grey||panicle|cream|6-10|2|2.5|3.25|medium|white|native-na z6-8
+Eriogonum umbellatum 'Alturas Red'|Alturas Red sulphur buckwheat|mat|spoon|0.8|E|grey||ball|yellow|5-9|0.8|1.5|1|medium|brown|groundcover native-na z4-9
+Eriogonum umbellatum var. polyanthum|Sierra sulphur buckwheat, American River buckwheat|mound|spoon|1|E|grey||ball|yellow|6-9|1.5|2.5|2|medium|brown|groundcover native-na z5-9
+Eriogonum caespitosum|matted buckwheat, mat buckwheat|cushion|spoon|0.3|E|silver||ball|yellow|4-7|0.2|0.8|0.3|||wall native-na z4-8
+Eriogonum strictum|strict buckwheat, Blue Mountain buckwheat|clump|oval|0.9|E|silver||ball|white|6-9|1|1.25|1.5|||native-na z4-8
+Eriogonum tomentosum|dog-tongue buckwheat, sandhill wild buckwheat|clump|oval|3|D|green||ball|white|7-9|2.5|1.75|4|||native-na z7-10
+Hazardia cana|San Clemente Island hazardia, Guadalupe hazardia|bush|lance|3|E|silver||head|yellow|6-10|2.75|3|5|medium|brown|native-na z9-10
+Hazardia orcuttii|Orcutt's hazardia, Orcutt's goldenbush|bush|spoon|1.25|E|green||head|yellow|8-10|2|2|3|medium|brown|native-na z9-10
+Malacothamnus davidsonii|Davidson's bushmallow|upright|fig|3|S|grey||cup|pink|6-9|8|8|14|fast|green|native-na z8-10
+Malacothamnus clementinus|San Clemente Island bushmallow|upright|fig|1.75|S|green||cup|pink|3-8|3|4|4|fast|green|native-na z9-11
+Malacothamnus densiflorus|many-flowered bushmallow, Yaqui bushmallow|upright|round|1.75|S|green||cup|rose|4-7|5|4|7|fast|green|native-na z8-10
+Malacothamnus marrubioides|horehound bushmallow, pink-flowered bushmallow|upright|round|1.75|S|grey||cup|pink|5-8|5|5|9|fast|green|native-na z8-10
+Malacothamnus aboriginum|Indian Valley bushmallow, gray bushmallow|upright|round|1.75|S|grey||cup|pink|5-9|5|5|9|fast|green|native-na z8-10
+Malacothamnus arcuatus|arcuate bushmallow, northern chaparral mallow|upright|fig|1.75|S|silver||cup|pink|4-9|6|6|10|fast|green|native-na z8-10
+Malacothamnus fasciculatus 'Edgewood'|Edgewood bushmallow, Edgewood chaparral mallow|upright|fig|1.5|S|silver||cup|pink|5-9|7|7|10|fast|green|screen native-na z8-10
+Sphaeralcea emoryi|Emory's globemallow|leafy|fig|2|S|grey||cup|orange|2-6|2.5|2|4|||native-na z8-11
+Sphaeralcea fendleri|Fendler's globemallow, thicket globemallow|leafy|fig|1.75|D|green||cup|orange|6-10|2.5|2|4|||native-na z5-9
+Sphaeralcea grossulariifolia|gooseberry-leaf globemallow, currant-leaf globemallow|leafy|fig|1.25|D|grey||cup|orange|5-8|2|1.75|3|||native-na z4-9
+Sphaeralcea laxa|caliche globemallow|leafy|fig|1.75|S|grey||cup|orange|3-10|2|2|3|||native-na z8-11
+Sphaeralcea ambigua var. rosacea|pink desert mallow, rose mallow, Parish mallow|bush|fig|1.5|E|grey||cup|pink|2-6|3|3|4|fast|green|native-na z6-10
+Malva acerifolia|white-throated Canary mallow, malva de risco, Lavatera acerifolia|bush|maple|4|E|green||cup|pink|11-5|6|5|10|fast|grey|native-af z9-11
+Malva phoenicea|red Canary mallow, malva de risco roja, Lavatera phoenicea|bush|maple|4|E|green||cup|orange|3-6|6|5|10|medium|grey|native-af z10-11
+Hibiscus biseptus|Arizona rosemallow|leafy|lacemaple|2.5|D|green||cup|cream|7-10|2|1.5|3|||native-na z9-11
+Abutilon hypoleucum|white-leaf Indian mallow|bush|heart|3|E|grey||cup|gold|3-11|4|3|6|fast|green|native-na z9-11
+Abutilon incanum|pelotazo, hoary abutilon, Indian mallow|bush|heart|1.5|S|grey||cup|orange|1-12|2.5|2|4.5|fast|green|native-na z8-11
+Abutilon pannosum|desert mallow, hareer|bush|heart|3|E|silver||cup|yellow|9-4|4|3|6|fast|green|native-af native-as z10-12
+Allowissadula holosericea|velvetleaf mallow, Chisos Mountain false Indian mallow, Wissadula holosericea|bush|heart|4.5|S|grey||cup|yellow|5-11|4|3|6|fast|green|native-na z8-10
+Lepechinia hastata|pakaha, Mexican pitcher sage, Baja pitcher sage|clump|arrow|9|D|grey||spike|magenta|7-10|5|3.5|7|fast|green|native-na z7-10
+Lepechinia salviae|Chilean pitcher sage, salvia blanca|bush|arrow|4|E|grey||spike|crimson|5-10|4.5|4|6|fast|green|native-sa z8-10
+Lepechinia cardiophylla|heartleaf pitcher sage|bush|heart|3.5|S|green||bell|lavender|4-7|4|4|6|medium|green|native-na z9-10
+Lepechinia rossii|Ross's pitcher sage|bush|arrow|4|S|green||bell|lavender|5-7|3.5|4|5|medium|green|native-na z8-10
+Lepechinia calycina 'Rocky Point'|Rocky Point pitcher sage|bush|toothed|2.75|S|green||bell|lavender|3-6|3|3|4|fast|brown|native-na z7-10
+Monardella hypoleuca|white-leaf monardella, thickleaf monardella|mound|lance|1.25|S|green||head|white|6-8|1.25|1.75|1.75|medium|brown|herb native-na z8-10
+Monardella purpurea|Siskiyou monardella, purple monardella|mound|lance|0.9|E|dark||head|purple|6-9|0.8|1.25|1.25|medium|brown|herb wall native-na z7-9
+Monardella viridis|green monardella|mound|lance|0.9|E|green||head|lavender|6-9|1.1|1.5|1.5|medium|brown|herb native-na z7-9
+Monardella odoratissima subsp. villosa 'Russian River'|Russian River coyote mint, Monardella villosa 'Russian River'|mound|oval|1|E|grey||head|purple|6-8|1.5|2|2|medium|brown|herb medicinal native-na z7-10
+Pycnanthemum californicum|California mountain mint, Sierra mint|leafy|lance|2.5|D|grey||head|white|6-9|2.25|2.5|3.25|||herb edible native-na z6-10
+Clinopodium chandleri|San Miguel savory, Satureja chandleri|mound|round|0.5|E|green||lip|white|3-7|1.25|1.5|2|medium|brown|herb native-na z9-10
+Clinopodium mexicanum|poleo mint, red shrub mint, Satureja mexicana|bush|oval|1|S|green||trumpet|red|8-2|2.5|2.5|4|medium|brown|herb native-na z8-10
+Penstemon newberryi|mountain pride, Newberry's penstemon|mat|oval|1|E|green||trumpet|rose|6-8|0.8|2|1|||wall native-na z5-8
+Penstemon clevelandii|Cleveland's beardtongue|clump|lance|2|S|grey||trumpet|magenta|3-6|2|1.5|2.75|||native-na z8-10
+Penstemon incertus|western Mojave beardtongue, Mojave beardtongue|bush|linear|1.75|S|blue||trumpet|violet|5-7|2|2.5|3|medium|green|native-na z7-9
+Penstemon grinnellii|southern woodland penstemon, Grinnell's beardtongue|clump|holly|3|S|grey||trumpet|lavender|4-8|2|2|3|||native-na z6-9
+Penstemon thurberi|Thurber's penstemon, sand penstemon|bush|needle|0.8|D|green||trumpet|pink|5-8|1.25|1.5|2|medium|green|native-na z6-9
+Penstemon barrettiae|Barrett's penstemon|mat|oval|2.5|E|blue||trumpet|magenta|4-6|1|1.75|1.25|||wall native-na z6-8
+Solanum wallacei|Catalina nightshade, wild tomato, Wallace's nightshade, Solanum umbelliferum var. wallacei|bush|oval|3.5|S|green||star|violet|3-8|3.5|4|6|fast|green|toxic native-na z9-10
+Solanum hindsianum|Baja nightshade, mariola, Hinds' nightshade|bush|oval|1.5|S|grey||star|lavender|1-12|5|4.5|9|medium|brown|toxic native-na z9-11
+Lycium parishii|Parish's desert-thorn, Parish's box-thorn|bush|spoon|0.5|D|green||trumpet|violet|3-4|4|5|8|slow|grey|native-na z8-11
+Lycium schweinfurthii|Schweinfurth's boxthorn|bush|spoon|0.75|S|green||trumpet|lavender|9-4|5|6|9|medium|pale|native-af native-as native-eu z9-11
+Lycium depressum|Turkestan boxthorn, camel boxthorn|bush|lance|1.5|D|blue||trumpet|violet|5-8|5|6|9|fast|pale|native-as z7-10
+Rosa californica 'Elsie'|Elsie California rose|bush|pinnate|3.5|D|green|yellow|star|pink|4-9|3.5|5|5|fast|brown|hedge native-na z7-10
+Glossopetalon spinescens|spiny greasebush, spring greasewood, Forsellesia spinescens|bush|spoon|0.4|D|green||star|white|4-6|3|3.5|7|slow|green|native-na z5-9
+Ribes thacherianum|Santa Cruz Island gooseberry|bush|fig|1.5|D|green||bell|pink|2-4|5|4.5|8|medium|brown|native-na z9-10
+Ribes malvaceum 'Montara Rose'|Montara Rose chaparral currant|bush|maple|2.5|D|grey||spike|rose|11-3|6|5|8|fast|brown|native-na z8-10
+Ribes malvaceum 'Christie Ridge'|Christie Ridge chaparral currant|bush|maple|2.5|D|grey||spike|pink|11-3|5|4.5|7|fast|brown|native-na z8-10
+Ribes malvaceum 'Ortega Beauty'|Ortega Beauty chaparral currant|bush|maple|2.5|D|grey||spike|rose|11-3|6|5|8|fast|brown|native-na z8-10
+Ribes sanguineum 'Red Pimpernel'|Red Pimpernel flowering currant|bush|maple|2.5|D|green|yellow|spike|red|3-4|4.5|4|5.5|fast|brown|hedge native-na z6-9
+Ribes sanguineum var. glutinosum 'Heart's Delight'|Heart's Delight pink flowering currant|bush|maple|2.5|D|green|yellow|spike|rose|1-3|7|6|9|fast|brown|hedge native-na z7-10
+Ribes sanguineum var. glutinosum 'Joyce Rose'|Joyce Rose pink flowering currant|bush|maple|2.5|D|green|yellow|spike|rose|1-3|7|6|9|fast|brown|hedge native-na z7-10
+Ribes sanguineum 'Hannaman White'|Hannaman White flowering currant|bush|maple|2.5|D|green|yellow|spike|white|3-4|6|5|8|fast|brown|hedge native-na z6-9
+Ribes sanguineum 'Oregon Snowflake'|Oregon Snowflake flowering currant, cut-leaf flowering currant|bush|lacemaple|2|D|green|yellow|spike|white|3-4|3.5|3.5|4.5|fast|brown|hedge native-na z6-9
+Baccharis pilularis 'Santa Ana'|Santa Ana coyote brush|sprawl|toothed|0.8|E|green||head|white|8-12|2|8|3|fast|brown|groundcover native-na z7-10
+Frangula californica 'Little Sur'|Little Sur coffeeberry|mound|oval|1.5|E|dark|||||3.5|3.5|5|medium|grey|hedge native-na z7-10
+Frangula californica 'Tranquil Margarita'|Tranquil Margarita coffeeberry|mound|oval|1.5|E|dark|||||4|6|5|medium|grey|hedge native-na z7-10
+Vaccinium ovatum 'Cascade Sunburst'|Cascade Sunburst evergreen huckleberry, variegated evergreen huckleberry|bush|toothed|1.1|E|variegated||bell|pink|3-6|4|4|5|slow|brown|hedge edible native-na z7-9
+Gaultheria shallon 'Snoqualmie Pass'|Snoqualmie Pass salal|sprawl|oval|3.5|E|dark||bell|white|4-7|2.5|4|4|medium|brown|groundcover cutflower edible native-na z6-9
+Baccharis glutinosa|saltmarsh baccharis, Douglas' baccharis, marsh baccharis|leafy|lance|4|D|green||flat|white|7-10|3.5|3|6|||native-na native-sa z7-10
+Pluchea carolinensis|cure-for-all, sourbush, bushy fleabane|bush|oval|5|E|grey||flat|pink|1-12|5|5|9|fast|brown|medicinal native-na native-sa z9-12
+Atriplex barclayana|Barclay's saltbush, dwarf saltbush, Baja saltbush|mat|oval|1|E|silver|||||0.8|4|1.5|fast|pale|groundcover native-na z9-11
+Atriplex gardneri|Gardner's saltbush, moundscale|mound|spoon|1.25|E|silver|||||1|1.75|1.5|slow|grey|native-na z3-7
+Atriplex obovata|mound saltbush, broadscale|mound|round|0.9|E|silver|||||1.25|2|2.5|slow|grey|native-na z5-8
+Atriplex turcomanica|white orache, Atriplex leucoclada, raghal|leafy|arrow|1.25|S|silver|||||1.75|2.25|3|fast|white|native-as native-af z9-11
+Allenrolfea occidentalis|iodine bush, pickleweed, burroweed|bush|none|0|E|green|||||3|4|5|slow|brown|edible native-na z6-10
+Bassia prostrata|forage kochia, prostrate summer cypress, Kochia prostrata|mound|linear|0.6|S|grey|||||1.5|2|3|medium|brown|groundcover native-as native-eu z3-8
+Arthrocaulon macrostachyum|glaucous glasswort, Arthrocnemum macrostachyum, shrubby samphire|mound|none|0|E|blue|||||1.75|3|3|slow|brown|edible native-eu native-af native-as z9-11
+Salicornia fruticosa|shrubby glasswort, shrubby swampfire, Sarcocornia fruticosa|bush|none|0|E|green|||||1.75|2.5|3|slow|brown|edible native-eu native-af z8-11
+Suaeda vermiculata|suaid, desert seablite|bush|thick|0.5|E|blue|||||2.5|3|5|medium|pale|native-as native-af z9-12
+Soda rosmarinus|Seidlitzia, ushnan, Seidlitzia rosmarinus|bush|thick|0.75|S|blue|||||2|3|3|medium|pale|native-as native-af z9-11
+Haloxylon scoparium|remth, Hammada scoparia, Haloxylon articulatum|bush|none|0|E|green|||||1.5|2|2.5|slow|pale|medicinal native-af native-as native-eu z8-11
+Anabasis articulata|jointed anabasis, ajram, berry-bearing glasswort|bush|none|0|E|blue||star|pink|9-12|1.5|2|2.5|slow|pale|native-af native-as native-eu z9-11
+Traganum nudatum|damran, thamran|mound|thick|0.4|E|blue|||||1.5|2|2.5|slow|white|native-af native-as z9-11
+Cornulaca monacantha|had, hadh|bush|needle|0.4|S|blue|||||1.75|2|2.5|slow|pale|native-af native-as z9-12
+Noaea mucronata|thorny saltwort, sirr|cushion|needle|0.5|D|blue|||||1.25|1.5|2|slow|pale|native-as native-af native-eu z7-10
+Zygophyllum qatarense|Qatar bean caper, harm, Tetraena qatarensis|mound|thick|0.5|E|green||star|white|1-5|1.5|2.25|2.5|slow|white|groundcover native-as z10-12
+Zygophyllum coccineum|red bean caper, rutrit, Tetraena coccinea|mound|thick|0.6|E|green||star|white|2-5|1.75|2.25|2.5|slow|white|native-af native-as z10-12
+Zygophyllum fabago|Syrian bean-caper|leafy|spoon|1.5|D|blue||star|orange|5-8|2.5|2.5|4|fast|green|toxic native-as native-eu native-af z6-9
+Zygophyllum creticum|virgin's mantle, Fagonia cretica, khashkhash bahri|mat|three|0.8|S|green||star|purple|1-6|0.6|2|1|medium|green|groundcover native-eu native-af z9-11
+Zygophyllum indicum|Indian fagonbush, Fagonia indica, shoka'a|mound|linear|0.6|E|green||star|pink|10-4|1|2|2|medium|green|medicinal native-as native-af z9-12
+Limoniastrum guyonianum|zeita, pink zeita bush|bush|linear|1.5|E|blue||panicle|pink|3-6|3|3.5|5|medium|grey|native-af z9-11
+Capparis cartilaginea|cartilage caper, lasaf|sprawl|round|2|E|blue||star|white|3-10|2.5|5|4|medium|green|wall edible native-as native-af z10-12
+Capparis spinosa subsp. rupestris|spineless Mediterranean caper, rock caper, Capparis orientalis|sprawl|round|1.75|D|blue||star|white|5-9|2|4.5|3|medium|green|edible wall groundcover native-eu native-as z8-11
+Capparis spinosa subsp. aegyptia|Egyptian caper, Capparis aegyptia|sprawl|round|0.9|D|blue||star|white|5-9|2.5|4|4|medium|green|groundcover wall edible native-af native-as z9-12
+Cleome droserifolia|samwah, sticky spider flower|mound|round|0.5|E|green||star|yellow|3-9|1.25|1.75|1.75|medium|green|medicinal native-af native-as z10-12
+Forsskaolea tenacissima|lussaq, stick-tight nettle|leafy|holly|1.25|S|grey|||||1.5|1.5|3|fast|pale|native-af native-as native-eu z10-12
+Ficus palmata subsp. virgata|Bedouin fig, wild desert fig, hamat, Ficus pseudosycomorus|bush|toothed|3|D|green|||||10|10|22|medium|grey|edible native-as native-af z8-11
+Crotalaria aegyptiaca|Egyptian rattlepod, natash|bush|oval|0.4|S|grey||pea|yellow|3-6|1.75|2|2.5|medium|green|native-as native-af z10-12
+Pulicaria undulata|jathjath, crisp-leaved fleabane, Pulicaria crispa|mound|linear|0.8|S|silver||daisy|yellow|3-9|1.25|1.5|2|medium|white|medicinal native-af native-as z9-12
+Otostegia fruticosa|sharm, white desert sage bush|bush|oval|1.5|E|grey||lip|white|3-8|4|3.5|6|medium|pale|native-as native-af z10-12
+Stachys aegyptiaca|Egyptian woundwort, qartam, rughl|mound|lance|1.25|E|silver||lip|pink|3-7|1.25|1.5|1.75|medium|white|native-af native-as z9-11
+Euphorbia larica|isbaq, Omani broom spurge|upright|none|0|E|blue||star|green|11-4|4|4|6|slow|green|toxic native-as z10-12
+Cebatha pendula|leaf-of-the-rock creeper, Cocculus pendulus, lizzaq|vine|lance|1.25|E|green|||||12|7|25|medium|grey|native-as native-af z10-12
+Cocculus hirsutus|broom creeper, ink berry, monkey rope|vine|heart|2|E|grey|||||9|5|15|fast|grey|medicinal native-as native-af z9-12
+Artemisia monosperma|sand wormwood, adhir|bush|linear|0.8|E|green|||||2.5|3|4|medium|brown|native-as native-af z9-11
+Artemisia sieberi|white wormwood, shih, dermane|bush|cut|0.5|E|grey|||||1.25|1.5|1.75|slow|grey|medicinal native-as z6-10
+Artemisia judaica|Judean wormwood, ba'atharan|mound|cut|0.5|E|silver||panicle|yellow|3-6|1.75|2|2.75|medium|grey|medicinal native-as native-af z9-11
+Convolvulus lanatus|woolly bindweed, rukhama|mound|lance|1|E|silver||trumpet|pink|3-6|1.25|1.75|1.75|medium|white|native-as native-af z9-11
+Convolvulus oxyphyllus|Kuwait bindweed, pointed-leaf bindweed|mound|linear|1|S|silver||trumpet|pink|3-6|1.5|2|2|medium|white|native-as z9-11
+Deverra tortuosa|qazzuh, shabat el-gabal, Pituranthos tortuosus|upright|none|0|E|green||flat|cream|3-8|2|2|3|medium|green|medicinal native-af native-as z9-11
+Moltkiopsis ciliata|halam, Echiochilon callosum|mound|lance|0.5|E|grey||trumpet|blue|2-5|0.7|1|1|medium|pale|native-as native-af z9-12
+Indigofera oblongifolia|hasar, forage indigo|bush|pinnate|1.5|E|grey||pea|crimson|1-12|3.5|4|6|medium|grey|native-as native-af z10-12
+Farsetia aegyptia|white flowered farsetia, jurayba|mound|linear|1|S|grey||star|cream|2-5|1.25|1.5|1.75|medium|pale|native-af native-as z9-12
+Astragalus spinosus|kidad, spiny milkvetch, qatad|cushion|pinnate|1.5|D|grey||pea|white|3-5|1.5|2.5|2.5|slow|pale|native-as native-af z8-11
+Achillea fragrantissima|qaysum, lavender cotton yarrow|mound|linear|0.6|E|silver||head|yellow|5-9|2|2|3|medium|white|medicinal native-as native-af z9-11
+Zygophyllum arabicum|shuka'a, Arabian fagonbush, Fagonia arabica|cushion|linear|0.5|S|green||star|pink|2-6|0.7|1.25|1.25|medium|green|native-af native-as z9-12
+Helianthemum lippii|raqraq, Lippi's rock rose|mound|lance|0.6|E|grey||star|yellow|2-5|1|1.25|1.5|medium|pale|native-as native-af z9-12
+Iphiona mucronata|dhafra, toothed iphiona|mound|cut|0.8|E|green||head|yellow|3-7|1.25|1.5|2|medium|pale|native-af native-as z9-11
+Lavandula subnuda|Arabian lavender, sawmar|upright|cut|1.5|S|green||spike|violet|11-4|1.75|1.5|2|medium|green|native-as z10-12
+Lavandula nimmoi|Socotra lavender|mound|cut|1.75|S|green||spike|lavender|10-3|1.25|1.25|1.75|medium|green|native-as z10-12
+Pergularia tomentosa|ghalqa, pergularia|vine|heart|1.5|S|silver||star|cream|2-9|4|3|7|medium|green|toxic native-af native-as z9-12
+Gomphocarpus sinaicus|Sinai milkweed, harjal|upright|lance|2.5|E|green||star|white|3-9|3|2.5|4.5|medium|green|toxic native-as native-af z9-11
+Solenostemma arghel|argel, hargal, arghel|bush|lance|1.5|E|grey||star|white|3-6|2|2|3|medium|pale|medicinal native-af native-as z10-12
+Haplophyllum tuberculatum|zuqayqa, meseika, warty rue|leafy|linear|1.25|D|grey||flat|yellow|3-7|1|1|2|medium|pale|medicinal native-af native-as z9-12
+Barleria trispinosa|yellow three-spined barleria|bush|oval|1|S|green||trumpet|yellow|9-4|2|2|3|medium|pale|native-as native-af z10-12
+Euryops arabicus|Arabian euryops, Arabian resin bush|mound|linear|1.25|E|green||daisy|yellow|1-5|2.5|2.75|4|medium|brown|native-as native-af z9-11
+Ziziphus hajarensis|qasam, Hajar jujube|bush|round|1.25|S|green||star|yellow|9-12|9|9|18|slow|grey|native-as z9-11
+Sideroxylon mascatense|boot, gurgura, Monotheca buxifolia, Sideroxylon buxifolium|round|spoon|1|E|dark|||||14|12|28|slow|dark|edible native-as native-af z9-11
+Periploca aphylla|milk broom, sulah, leafless silk vine|upright|none|0|E|green||star|purple|3-5|4|4|7|medium|green|toxic native-as native-af z9-11
+Prunus korshinskyi|Korshinsky's almond, Syrian almond|bush|lance|2|D|green||star|pink|3|9|9|15|medium|brown|native-as z7-9
+Prunus bucharica|Bukharan almond, bitter almond of Bukhara|multi|oval|2.5|D|green||star|pink|3|10|10|18|medium|brown|native-as z6-9
+Zygophyllum atriplicoides|Persian bean caper, qich|bush|thick|1|D|blue||star|yellow|3-5|3.5|4|6|slow|white|native-as z7-10
+Hertia angustifolia|Persian hertia, karghich|bush|lance|1.75|S|blue||head|yellow|4-6|1.5|2|2|medium|green|native-as z7-9
+Astragalus gossypinus|white gum tragacanth, cottony milkvetch|cushion|pinnate|1.25|S|silver||pea|cream|5-7|1|1.75|1.5|slow|brown|medicinal native-as z5-8
+Pteropyrum aucheri|parand, winged buckwheat bush|bush|linear|0.8|D|blue||star|white|3-6|3|3.5|5|slow|white|native-as z7-10
+Colutea persica|Persian bladder senna|bush|pinnate|2.5|D|blue||pea|yellow|4-7|6|6|10|fast|brown|toxic native-as z6-9
+Ebenus stellata|starry ebenus, Persian silver bush|cushion|three|1.25|S|silver||head|pink|4-6|1.5|2|3|slow|brown|native-as z8-10
+Mortonia sempervirens|Rio Grande saddlebush, afinador|bush|oval|0.3|E|green||star|white|3-9|3|2.5|5|slow|grey|native-na z7-10
+Mortonia utahensis|Utah mortonia, saddle bush|bush|oval|0.5|E|lime||star|white|3-9|2|2.25|4|slow|white|native-na z7-10
+Menodora scabra|rough menodora, broom twinberry, yellow menodora|leafy|linear|0.9|S|green||trumpet|yellow|4-10|1.25|1.5|2|medium|green|native-na z7-10
+Menodora spinescens|spiny menodora, greenfire|mound|linear|0.4|D|green||trumpet|white|3-6|1.75|2.5|3|slow|grey|native-na z7-9
+Fouquieria shrevei|Shreve's ocotillo, gypsum ocotillo|upright|spoon|0.7|D|green||spike|white|6-9|4|3|7|slow|green|native-na z9-11
+Fouquieria ochoterenae|Ochoterena's ocotillo|open|spoon|1|D|green||trumpet|pink|7-11|9|7|18|slow|green|native-na z10-12
+Fouquieria purpusii|Purpus's ocotillo, Oaxacan boojum|upright|linear|1|D|green||trumpet|white|2-4|5|3|12|slow|green|native-na z10-11
+Bernardia incana|hoary myrtlecroton, desert bernardia, western bernardia|bush|oval|0.7|E|grey|||||4|4|8|slow|grey|native-na z8-11
+Acalypha monostachya|raspberry fuzzies, round copperleaf|mat|round|0.8|S|green||catkin|red|4-11|0.4|1.5|0.6|medium|green|groundcover native-na z7-10
+Krameria lanceolata|trailing ratany, trailing krameria|mat|linear|0.7|D|grey||star|crimson|4-9|0.3|2.5|0.5|slow|grey|native-na z6-10
+Buddleja racemosa|wand butterfly bush, Texas butterfly bush|bush|lance|2.5|S|grey||spike|cream|4-6|2.5|3|4|medium|pale|wall native-na z7-10
+Buddleja scordioides|escobilla butterfly bush, escobillón|mound|linear|1|E|grey||spike|yellow|6-10|2|2.25|4|medium|grey|native-na z7-10
+Buddleja perfoliata|salvia bola, salvia real|bush|lance|2.5|E|grey||head|orange|1-12|3|3|5|fast|grey|medicinal native-na z8-10
+Anisacanthus puberulus|pinky anisacanth, Chihuahuan desert honeysuckle|arch|oval|1.75|D|green||trumpet|pink|3-6|4.5|4|7|medium|pale|native-na z8-10
+Anisacanthus linearis|narrowleaf desert honeysuckle, dwarf anisacanth|bush|linear|1.75|D|green||trumpet|orange|5-10|3|3|4.5|medium|pale|native-na z8-10
+Anisacanthus andersonii|Anderson's desert honeysuckle, limita|upright|lance|3|S|green||trumpet|orange|11-5|7|5|12|fast|pale|native-na z9-11
+Anisacanthus quadrifidus|hummingbird bush, muicle, colibrí|bush|lance|2|D|green||trumpet|red|6-10|4|4|6|medium|pale|native-na z8-11
+Ruellia californica|rama parda, Sonoran Desert ruellia, California ruellia|mound|oval|1.1|E|green||trumpet|violet|3-11|4|4|6|medium|pale|hedge native-na z9-11
+Justicia sonorae|Sonoran water-willow, palm canyon justicia|bush|linear|1.25|S|green||lip|violet|3-5|2.5|2.5|4|medium|green|native-na z9-11
+Carlowrightia arizonica|Arizona wrightwort, lemilla|leafy|lance|1.25|D|green||star|white|4-10|1.75|1.75|3|medium|green|native-na z9-11
+Aloysia macrostachya|vara dulce, Rio Grande beebrush, sweet-stem|bush|toothed|1.25|S|grey||spike|lavender|3-11|4.5|4|7|medium|brown|native-na z9-11
+Condea albida|desert lavender bush, orégano cimarrón, Hyptis albida, white desert-lavender|bush|oval|1.25|S|silver||spike|lavender|8-4|6|5|10|medium|grey|native-na z9-11
+Poliomintha glabrescens|leafy rosemary mint, oregano de sierra|bush|oval|0.7|E|green||trumpet|lavender|5-10|3|3|4|medium|brown|herb native-na z8-10
+Poliomintha marifolia|marjoram-leaved poliomintha, mejorana de monte, Hesperozygis marifolia|bush|round|0.4|E|green||lip|white|6-10|1.75|2|3|medium|brown|herb native-na z8-10
+Senna lindheimeriana|velvetleaf senna, Lindheimer's senna, puppy dog ears|leafy|pinnate|6|D|grey||cup|yellow|6-10|3.5|2.5|6|||native-na z7-10
+Senna purpusii|Purpus' senna, Baja senna|mound|pinnate|2.5|E|blue||cup|yellow|12-5|4|5|6|medium|dark|native-na z9-11
+Senna armata|desert cassia, spiny senna, desert senna|bush|none|0|D|green||cup|yellow|4-7|2.5|3|4|medium|green|native-na z8-11
+Senna polyantha|quebracho, Mexican senna tree|multi|pinnate|3.5|D|green||cup|yellow|8-12|12|11|22|medium|grey|street native-na z9-11
+Viburnum acutifolium|acute-leaf Mexican viburnum|bush|oval|2.5|E|dark||flat|white|3-6|7|6|12|medium|grey|screen native-na z8-10
+Viburnum elatum|tall Mexican viburnum|multi|oval|2|E|dark||flat|white|4-7|12|10|22|medium|grey|native-na z8-10
+Lonicera pilosa|Mexican honeysuckle, madreselva, bracelet honeysuckle|vine|oval|3|E|green||trumpet|orange|6-10|11|6|18|medium|brown|wall native-na z8-10
+Lonicera mexicana|Mexican bush honeysuckle|bush|oval|1.5|D|green||trumpet|pink|5-7|5|5|8|medium|brown|native-na z8-10
+Philadelphus coulteri|Coulter's mock orange, rose syringa|arch|oval|2|S|green||star|white|6-7|6|6|9|medium|brown|native-na z8-10
+Philadelphus maculatus|spotted Mexican mock orange|arch|oval|1.5|D|green||star|white|6-7|5|6|9|medium|brown|native-na z7-9
+Philadelphus karwinskyanus|evergreen Mexican mock orange, jazmín del monte|arch|oval|3|E|green||star|white|5-9|10|9|20|fast|brown|wall native-na z9-11
+Fendlera linearis|narrowleaf fendlerbush, Fendlera rigida|bush|linear|0.8|D|green||star|white|3-6|4|4|7|slow|grey|native-na z7-9
+Malacomeles denticulata|tlaxistle, Mexican serviceberry, Amelanchier denticulata|bush|toothed|0.9|S|grey||star|white|3-9|6|5|12|slow|grey|edible native-na z7-10
+Lindleya mespiloides|barreta, Lindley's false hawthorn|bush|toothed|0.9|E|green||star|white|5-9|7|6|14|slow|grey|native-na z8-10
+Rhus standleyi|Standley's sumac, saladito|bush|pinnate|5|E|dark||panicle|cream|7-11|7|7|13|medium|grey|native-na z8-10
+Rhus pachyrrhachis|lantrisco, thick-rachis sumac|bush|pinnate|5|E|green||panicle|cream|7-10|7|7|14|medium|grey|native-na z8-10
+Comarostaphylis glaucescens|madroño borracho, blue-leaf summer holly|bush|toothed|2.5|E|blue||bell|white|2-6|7|6|14|slow|brown|native-na z9-10
+Styrax argenteus var. ramirezii|Ramírez snowbell, chilacuate, hojalama|multi|oval|4|E|green||bell|white|1-4|16|12|32|medium|grey|native-na z9-11
+Fuchsia thymifolia|thyme-leaved fuchsia|bush|oval|0.7|D|green||bell|pink|5-11|3|3|5|medium|brown|pot native-na z8-10
+Fuchsia × bacillaris|bacillaris fuchsia, small-flowered hybrid fuchsia|bush|oval|0.9|D|green||bell|rose|6-11|3|3|5|medium|brown|pot hedge native-na z8-10
+Fuchsia × bacillaris 'Cottinghamii'|Cottingham fuchsia|bush|oval|0.9|D|green||bell|rose|6-11|3|3|4|medium|brown|pot hedge native-na z8-10
+Verbesina virgata|teclacote, wandlike crownbeard|leafy|lance|5|S|green||flat|yellow|7-12|5|4|8|fast|green|native-na z8-10
+Ageratina petiolaris|yolochichotl, hierba del ángel, Eupatorium petiolare|bush|heart|2.5|S|green||flat|white|12-4|4.5|4|7|fast|green|medicinal native-na z8-10
+Ageratina glabrata|chamisa mexicana, hierba del golpe, Eupatorium glabratum|bush|lance|2.5|E|green||flat|white|10-4|5|4.5|9|fast|brown|native-na z8-10
+Stevia salicifolia|la hierba del aire, willow-leaf stevia|bush|linear|2.5|S|dark||flat|white|8-11|2.5|2.5|4|medium|brown|native-na z8-10
+Stevia serrata|sawtooth candyleaf|leafy|lance|1.5|D|green||flat|white|8-10|2|1.25|3|||native-na z6-10
+Montanoa frutescens|teresita, shrub daisy tree|bush|heart|4|S|green||daisy|white|9-12|7|6|13|fast|brown|native-na z9-11
+Monnina xalapensis|hierba de la mula, agracejo|bush|lance|3|E|green||spike|violet|1-12|6|5|12|medium|green|native-na z9-10
+Lopezia racemosa|mosquito flower, perlilla|leafy|toothed|1.25|D|green||panicle|pink|7-3|1.75|1.75|3|||native-na z9-11
+Bouvardia laevis|smooth firecracker bush|bush|oval|2|S|green||trumpet|red|6-12|3|2.5|5|medium|brown|native-na z9-11
+Bouvardia multiflora|many-flowered bouvardia|bush|oval|0.7|S|green||trumpet|pink|6-10|3|3|5|medium|brown|native-na z9-11
+Cuphea schumannii|orange cigar plant, Schumann's cuphea|bush|oval|1.25|E|green||trumpet|orange|3-11|3|3.5|5|fast|brown|native-na z8-11
+Cuphea ignea 'Variegata'|variegated cigar plant|mound|lance|1.75|E|striped||trumpet|orange|4-11|1.25|1.5|2|fast|red|pot native-na z9-11
+Cuphea hyssopifolia 'Alba'|white Mexican heather, white false heather|mound|linear|0.6|E|green||star|white|1-12|1.25|1.75|1.75|fast|red|pot groundcover native-na z9-11
+Cuphea hyssopifolia 'Desert Snow'|Desert Snow Mexican heather|mound|linear|0.6|E|green||star|white|1-12|1.25|1.75|1.5|fast|red|pot groundcover native-na z9-11
+Cuphea cyanea 'Caribbean Sunset'|Caribbean Sunset cuphea, black eyed cuphea|mound|oval|1.75|E|green||trumpet|apricot|5-11|2|2.5|2.5|fast|red|pot native-na z8-11
+Cuphea cyanea 'Strybing Sunset'|Strybing Sunset cuphea|mound|oval|1.75|E|green||trumpet|apricot|5-11|2.25|2.5|3|fast|red|pot native-na z8-11
+Solanum lanceolatum|orangeberry nightshade, berenjena de monte|bush|lance|6|E|grey||star|violet|3-11|6|5|10|fast|green|toxic native-na native-sa z9-11
+Cestrum × cultum 'Cretan Purple'|Cretan Purple cestrum, purple cestrum|upright|lance|4|E|green||trumpet|purple|1-12|7|5|10|fast|green|screen wall toxic native-na z8-11
+Cestrum 'Orange Peel'|Orange Peel cestrum, orange jessamine|bush|lance|4|S|green||trumpet|orange|6-10|7|6|10|fast|green|toxic native-sa z7-11
+Bonellia macrocarpa subsp. pungens|San Juanico, Jacquinia pungens, cudjoewood|bush|holly|2|E|dark||star|orange|10-5|8|7|16|slow|grey|native-na z10-12
+Morisonia incana|vomitbush, hoary caper, Capparis incana, matagallina|bush|oval|1.25|E|grey||star|cream|3-8|6|6|12|slow|grey|native-na z9-11
+Cnidoscolus angustidens|mala mujer, purple bull-nettle|leafy|maple|6|D|green||star|white|6-10|2|2|4|||toxic native-na z9-11
+Euphorbia tanquahuete|pega hueso, tanquahuete|multi|oval|4|D|light||star|yellow|11-3|16|13|28|fast|peeling|toxic native-na z10-12
+Euphorbia californica|liga, Baja spurge bush|bush|round|1|D|green||star|green|9-3|5|5|9|slow|pale|toxic native-na z10-11
+Croton fruticulosus|bush croton, encinilla|bush|oval|2|D|green|orange|spike|green|5-10|2.5|2.5|3.5|medium|grey|native-na z7-10
+Croton incanus|Torrey's croton, salvia|bush|oval|1.75|S|grey||spike|green|4-11|4|4|7|medium|grey|native-na z8-11
+Croton suaveolens|scented croton|mound|oval|1.25|S|silver||spike|white|6-9|2|2.5|3.5|medium|grey|native-na z8-10
+Castela erecta|goatbush, amargosa, chaparro amargoso, Castela texana|bush|linear|0.8|E|green||star|red|3-5|4|4|7|slow|grey|medicinal native-na native-sa z8-11
+Melampodium cinereum|hoary blackfoot daisy|mound|linear|1.5|S|grey||daisy|white|2-11|0.7|1.25|1|||wall native-na z8-10
+Acourtia wrightii|brownfoot, desert holly peony, pink perezia|clump|holly|4|D|green||panicle|pink|3-10|2|1.5|3.5|||native-na z7-10
+Hintonia latiflora|copalchi, palo amargo|multi|oval|4|D|green||trumpet|white|6-9|10|9|18|medium|pale|medicinal native-na z10-12
+Coutarea hexandra|copalchi de jojutla, palo de quina|multi|oval|4|S|green||trumpet|pink|5-10|11|9|20|medium|grey|medicinal native-na native-sa z10-12
+Senna wislizeni var. pringlei|Pringle's shrubby senna, palo prieto|open|pinnate|2|D|green||cup|yellow|6-10|9|8|13|medium|dark|native-na z9-11
+Desmanthus fruticosus|frutillo, Baja bundleflower|bush|twice|2.5|S|green||head|cream|1-12|4|4|7|fast|brown|native-na z9-11
+Mimosa distachya var. laxiflora|uña de gato, garabatillo, Mimosa laxiflora|bush|twice|2|D|green||spike|pink|7-9|7|7|13|medium|grey|native-na z9-11
+Mimosa texana|Texas mimosa, Wherry mimosa, catclaw|bush|twice|1|D|green||head|white|4-6|4|4|7|slow|grey|native-na z8-11
+Brongniartia alamosana|palo piojo, vara prieta|multi|pinnate|5|D|green||pea|purple|7-9|11|9|18|medium|grey|native-na z10-11
+Brongniartia minutifolia|littleleaf brongniartia, Big Bend greentwig|bush|feathery|1.5|D|green||pea|pink|6-9|2|2.5|3.5|slow|grey|native-na z8-10
+Diphysa occidentalis|güiloche, western diphysa|multi|pinnate|2.5|D|green||pea|yellow|5-8|11|10|20|medium|brown|native-na z10-12
+Diphysa suberosa|corcho, corky diphysa|multi|pinnate|2.5|D|green||pea|yellow|5-7|11|10|18|slow|pale|native-na z10-11
+Lonchocarpus hermannii|palo nescafé, nesco, Willardia mexicana|oval|pinnate|6|D|green||spike|lavender|3-5|24|16|38|medium|grey|street native-na z10-12
+Ebenopsis caesalpinioides|palo pinto, Sonoran ebony|round|twice|3|S|green||head|cream|5-8|14|14|24|slow|grey|native-na z10-11
+Pseudalbizzia sinaloensis|palo joso, Sinaloa albizia, Albizia sinaloensis|spread|twice|7|D|green||ball|cream|5-7|38|35|65|fast|white|shade native-na z10-12
+Astianthus viminalis|palo de agua, azúchil, Mexican willow trumpet|oval|linear|7|E|green||trumpet|yellow|2-10|28|20|45|fast|pale|street native-na z10-12
+Viscainoa pinnata|pinnate guayacán|bush|pinnate|2|S|grey||star|cream|11-5|5|5|9|medium|pale|native-na z10-11
+Morkillia acuminata|puntero morado|bush|pinnate|3|S|grey||star|violet|3-8|6|6|11|medium|brown|native-na z9-11
+Stegnosperma halimifolium|amole, chapacolor|bush|spoon|1.5|E|blue||star|white|9-6|6|8|12|fast|pale|native-na z9-11
+Podopterus mexicanus|rompe capa, wing-seed bush|bush|spoon|1.5|D|green||star|white|3-6|9|8|17|medium|grey|native-na z10-12
+Phippsiomeles mexicana|Mexican photinia, Photinia mexicana|oval|toothed|5|E|dark||flat|white|3-5|20|15|36|medium|grey|native-na z8-10
+Litsea novoleontis|Nuevo León laurel, laurel de la sierra|bush|lance|2|E|green||ball|yellow|1-4|7|6|12|medium|brown|edible native-na z8-10
+Ilex rubra|Mexican red holly, naranjillo|oval|oval|2.5|E|green|||||18|13|32|slow|grey|native-na z8-10
+Bocconia arborea|tree celandine, palo llora sangre|multi|oak|14|D|green||panicle|cream|11-3|14|12|24|fast|brown|toxic native-na z10-11
+Zapoteca formosa|white zapoteca, white powder puff|bush|twice|3|S|green||brush|white|6-10|5|5|9|fast|brown|native-na z9-11
+Zapoteca portoricensis|white powder puff, white calliandra, snowflake acacia, Calliandra portoricensis|bush|twice|5|E|green||brush|white|1-12|7|7|14|fast|brown|native-na native-sa z10-12
+Leucaena lanceolata|guajillo, palo de zorrillo|multi|twice|8|D|green||ball|white|10-3|14|11|26|fast|brown|native-na z10-12
+Malvaviscus arboreus var. drummondii 'Pam Puryear'|Pam Puryear Turk's cap, pink Turk's cap|bush|fig|3.5|S|green||bell|pink|5-11|5|5|7|fast|green|edible native-na z7-11
+Malvaviscus arboreus 'Big Momma'|Big Momma Turk's cap, giant Turk's cap|bush|heart|5|E|green||bell|red|1-12|6|6|9|fast|brown|indoor pot z8-12 native-na native-sa
+Genista tinctoria 'Flore Pleno'|double dyer's greenweed, Plena|mat|lance|0.9|D|green||rose|yellow|6-8|0.8|2.5|1|medium|green|groundcover wall toxic native-eu z4-8
+Genista tinctoria 'Golden Plate'|Golden Plate dyer's greenweed|mat|lance|0.9|D|green||pea|yellow|6-8|0.6|3|1|medium|green|groundcover toxic native-eu z4-8
+Genista lydia 'Bangle'|Bangle broom, Select Lydia broom|sprawl|linear|0.4|D|green||pea|yellow|5-6|2|4|2.5|medium|green|groundcover wall toxic native-eu native-as z6-9
+Genista pilosa 'Procumbens'|prostrate hairy greenweed, creeping silky-leaf broom|mat|oval|0.4|D|green||pea|yellow|5-6|0.3|3|0.5|medium|green|groundcover wall toxic native-eu z5-8
+Genista pilosa 'Goldilocks'|Goldilocks broom|mat|oval|0.4|D|green||pea|yellow|5-6|1.5|4|2|medium|green|groundcover wall toxic native-eu z5-8
+Genista hispanica 'Compacta'|compact Spanish gorse|cushion|linear|0.4|D|green||pea|yellow|5-6|1.25|2.5|1.75|medium|green|groundcover toxic native-eu z7-9
+Genista spachiana 'Yellow Imp'|Yellow Imp genista, florist's genista|bush|three|0.7|E|green||pea|yellow|2-5|2.5|2.5|4|fast|green|pot indoor toxic z9-11
+Genista falcata|sickle-leaved gorse, tojo gateño|bush|lance|0.5|D|green||pea|yellow|3-5|3|3.5|5|medium|green|toxic native-eu z8-10
+Genista fasselata|spiny Cypriot broom, Genista sphacelata|bush|linear|0.4|D|grey||pea|yellow|2-5|3.5|4|6|medium|green|toxic native-as native-eu z9-11
+Genista albida|white-leaved greenweed, silvery Crimean broom|mat|oval|0.3|D|silver||pea|yellow|5-6|0.5|1.5|0.8|slow|green|groundcover wall toxic native-eu native-as z5-8
+Genista ephedroides|ephedra-like broom, ginestra di Gasparrini|bush|linear|0.4|D|green||pea|yellow|4-6|4|4|8|medium|green|toxic native-eu z9-10
+Genista ramosissima|Andalusian branched broom, genista de Almería|bush|linear|0.4|D|grey||pea|yellow|4-6|3.5|4|6|medium|green|toxic native-eu native-af z8-10
+Genista hirsuta|hairy Iberian gorse, aulaga negra|mound|lance|0.5|D|green||pea|yellow|3-6|2|2|3|medium|green|toxic native-eu native-af z8-10
+Genista tridentata|carqueja, winged Iberian broom, Pterospartum tridentatum|mound|none|0|D|green||pea|gold|3-7|1.75|2.5|3|medium|green|toxic herb native-eu native-af z8-10
+Genista maderensis|Madeira broom, piorno, Teline maderensis|bush|three|1|E|dark||pea|yellow|3-6|7|6|13|fast|brown|toxic native-af z9-11
+Genista benehoavensis|La Palma mountain broom, retamón, Teline benehoavensis|bush|three|0.6|E|silver||pea|yellow|5-7|6|6|10|fast|brown|toxic native-af z9-10
+Ononis tridentata|gypsum restharrow, garbancillera|bush|thick|0.8|S|blue||pea|pink|5-9|2.5|2.5|4.5|slow|grey|native-eu native-af z8-10
+Bupleurum rigidum|stiff hare's ear, oreja de liebre|clump|lance|6|E|blue||flat|yellow|7-9|2|1.25|3.5|||native-eu native-af z8-10
+Rhamnus oleoides|olive-leaved buckthorn, espino negro|bush|spoon|0.8|E|dark|||||5|5|9|slow|dark|hedge screen native-eu native-af native-as z8-11
+Flueggea tinctoria|tamujo, dyer's flueggea, Securinega tinctoria|bush|spoon|0.6|D|green|yellow||||5|5|8|medium|brown|native-eu z7-10
+Asteriscus sericeus|Canary Island daisy, jorao, Nauplius sericeus|mound|spoon|2.5|E|silver||daisy|gold|3-9|2.5|3|4|medium|grey|native-af z9-11
+Convolvulus boissieri|silver mat bindweed, malvilla|cushion|oval|0.4|E|silver||trumpet|white|5-7|0.2|1.25|0.3|slow|grey|wall native-eu z7-9
+Convolvulus libanoticus|Lebanon silver bindweed|cushion|linear|0.6|E|silver||trumpet|pink|5-7|0.4|1|0.6|slow|grey|wall native-as z7-9
+Coronilla ramosissima|branched Iberian crownvetch, coronilla ramosa|mound|pinnate|1|E|blue||pea|yellow|3-6|1.25|1.5|2|medium|green|toxic native-eu z8-10
+Euphorbia biumbellata|double-umbel spurge|clump|linear|1.5|E|blue||head|yellow|4-7|1.5|1.25|2|||toxic native-eu native-af z8-10
+Euphorbia veneris|Aphrodite's spurge, Cyprus spurge|clump|oval|1.1|E|blue||head|yellow|1-4|0.6|1.25|0.8|||wall toxic native-as native-eu z8-10
+Euphorbia bivonae|Bivona's spurge|bush|lance|1.75|E|green||head|yellow|2-5|3|3|4.5|medium|brown|toxic native-eu native-af z9-11
+Euphorbia lamarckii|bitter tabaiba, tabaiba amarga, Euphorbia broussonetii|mound|linear|3|S|green||head|yellow|12-5|4|4.5|7|fast|grey|toxic native-af z9-11
+Euphorbia piscatoria|Madeira fish-stunning spurge, figueira do inferno|mound|lance|2|E|blue||head|yellow|1-6|3.5|4|6.5|medium|grey|toxic native-af z9-11
+Euphorbia azorica|Azores beach spurge|mound|lance|0.8|E|blue||head|yellow|5-8|1|1.75|1.5|||toxic native-eu z9-10
+Cytisophyllum sessilifolium|Italian broom, sessile-leaved broom, Cytisus sessilifolius|bush|three|1|D|light||pea|yellow|5-6|5|4.5|7|medium|green|hedge toxic native-eu z6-9
+Cytisus × praecox 'Warminster'|Warminster broom|arch|linear|0.5|D|green||pea|cream|4-5|4.5|5|6|fast|green|hedge toxic z6-9
+Cytisus 'Maria Burkwood'|Maria Burkwood broom|upright|three|0.5|D|green||pea|crimson|4-6|4.5|4|5.5|fast|green|toxic native-eu z6-9
+Cytisus 'Palette'|Palette broom|upright|three|0.5|D|green||pea|mixed|4-6|4.5|4.5|6|fast|green|toxic native-eu z6-9
+Cytisus 'Red Wings'|Red Wings broom|upright|three|0.5|D|green||pea|crimson|4-6|4|4|5|fast|green|toxic native-eu z6-9
+Cytisus 'Donard Seedling'|Donard Seedling broom|upright|three|0.5|D|green||pea|mixed|4-6|4.5|4.5|5.5|fast|green|toxic native-eu z6-9
+Cytisus 'Dorothy Walpole'|Dorothy Walpole broom|upright|three|0.5|D|green||pea|crimson|4-6|4|4|5|fast|green|toxic native-eu z6-9
+Cytisus 'Johnson's Crimson'|Johnson's Crimson broom|upright|three|0.5|D|green||pea|crimson|4-6|4|4|5|fast|green|toxic native-eu z6-9
+Cytisus 'Criterion'|Criterion broom|upright|three|0.5|D|green||pea|orange|4-6|4|4|5|fast|green|toxic native-eu z6-9
+Cytisus 'Roter Favorit'|Red Favourite broom, Roter Favorit|upright|three|0.5|D|green||pea|red|4-6|4|4|5|fast|green|toxic native-eu z6-9
+Cytisus scoparius 'Golden Sunlight'|Golden Sunlight broom|upright|three|0.5|D|green||pea|gold|4-6|5|4.5|6|fast|green|toxic native-eu z6-9
+Cytisus scoparius 'Apricot Gem'|Apricot Gem broom|upright|three|0.5|D|green||pea|apricot|4-6|4|4|5|fast|green|toxic native-eu z6-9
+Cytisus scoparius 'Sister Disaster'|Sister Disaster Scotch broom, SMNCSAB|upright|three|0.5|D|green||pea|mixed|4-6|3.5|3.5|4|fast|green|toxic native-eu z6-9
+Cytisus scoparius 'Sister Golden Hair'|Sister Golden Hair Scotch broom|upright|three|0.5|D|green||pea|gold|4-6|3.5|3.5|4|fast|green|toxic native-eu z6-9
+Cytisus scoparius 'Sister Redhead'|Sister Redhead Scotch broom, SMNCSRAB|upright|three|0.5|D|green||pea|red|4-6|3.5|3.5|4|fast|green|toxic native-eu z6-9
+Cytisus scoparius 'Sister Rosie'|Sister Rosie Scotch broom, SMSCGCP|upright|three|0.5|D|green||pea|rose|4-6|3.5|3.5|4|fast|green|toxic native-eu z6-9
+Spartium junceum 'Compactum'|compact Spanish broom, dwarf Spanish broom|upright|linear|0.8|D|green||pea|yellow|5-8|4|4|5|fast|green|toxic native-eu z7-10
+Adenocarpus telonensis|silver-lead broom, French adenocarpus|bush|three|0.6|D|green||pea|gold|5-7|4|4|6.5|medium|grey|native-eu native-af z8-10
+Adenocarpus hispanicus|Spanish adenocarpus, rascaviejas, cambroño|bush|three|1.1|D|grey||pea|yellow|5-8|6|6|11|medium|grey|native-eu z7-9
+Hesperolaburnum platycarpum|Moroccan laburnum|multi|three|1.75|D|grey||pea|cream|3-5|12|10|22|medium|green|toxic native-af z8-10
+Ulex argenteus|silver gorse, Algarve gorse, tojo-prateado|bush|needle|0.5|E|silver||pea|yellow|1-5|2.5|2.5|3.5|medium|green|native-eu z8-10
+Ulex densus|cushion gorse, tojo-da-charneca|cushion|needle|0.4|E|green||pea|yellow|2-5|1|1.5|1.5|slow|green|native-eu z8-10
+Gonocytisus angulatus|angled Turkish broom|bush|three|0.8|D|green||pea|yellow|5-7|6|5|9|medium|green|native-as native-eu z7-10
+Ebenus boissieri|Boissier's silver bush|mound|pinnate|2|E|silver||head|pink|5-7|1|1.5|1.5|slow|brown|wall native-as z8-10
+Bystropogon canariensis|Canary Islands smoke bush, poleo de monte|bush|oval|2|E|green||panicle|lavender|5-8|5|4.5|8|medium|brown|herb native-af z9-10
+Bystropogon origanifolius|poleo de pinar, oregano-leaved bystropogon|bush|oval|0.6|E|silver||panicle|white|5-8|3.5|3.5|6|medium|brown|herb native-af z9-10
+Cedronella canariensis|balm of Gilead, Canary balm, algaritofe|leafy|three|3.5|S|green||head|lavender|6-9|4|3|5|fast|green|herb medicinal native-af z9-11
+Digitalis chalcantha|Gran Canaria foxglove, cresta de gallo, Isoplexis chalcantha|bush|lance|6|E|dark||spike|orange|4-7|4|3|6|medium|brown|toxic native-af z10-11
+Parolinia ornata|dama, Gran Canaria parolinia|bush|linear|2|E|grey||star|lavender|11-5|3.5|3.5|5|medium|grey|native-af z10-11
+Schizogyne sericea|salado blanco, silver sea bush|bush|linear|1|E|silver||flat|yellow|5-9|2.5|3|3.5|medium|grey|native-af z10-11
+Schizogyne glaberrima|salado verde, salado canario|bush|linear|1.25|E|green||flat|yellow|5-9|2.5|3|3.5|medium|brown|native-af z10-11
+Vieraea laevigata|amargosa, Teno daisy bush|bush|oval|1.75|E|blue||daisy|gold|4-8|2.5|3|4|medium|grey|native-af z10-11
+Allagopappus canariensis|madama, Canary golden button bush, Allagopappus dichotomus|bush|lance|1.75|E|green||flat|yellow|5-8|2|2.5|3|medium|brown|native-af z10-11
+Crambe strigosa|colino de monte, Canary bush kale|bush|oval|6|E|dark||panicle|white|2-6|5|4.5|8|fast|pale|native-af z9-11
+Ruta pinnata|tedera de monte, Canary rue|bush|pinnate|4|E|dark||flat|yellow|2-5|4|3.5|6|medium|green|toxic native-af z9-11
+Ruta oreojasme|Gran Canaria rue, ruda de Tirajana|mound|cut|1.25|E|blue||star|yellow|2-6|1.25|1.75|2|medium|green|wall toxic native-af z10-11
+Ruta montana|mountain rue|mound|cut|2|E|blue||flat|yellow|6-8|1.5|1.25|2|medium|green|toxic native-eu native-af native-as z7-10
+Ruta corsica|Corsican rue|mound|cut|3|E|blue||star|yellow|6-8|1.25|1.5|1.75|medium|green|toxic native-eu z7-9
+Carlina salicifolia|cabezote, willow-leaved carline thistle|bush|lance|4|E|green||head|cream|5-9|2|2.5|3|medium|white|native-af z9-11
+Cneorum pulverulentum|leña buena, Neochamaelea pulverulenta|bush|spoon|1.1|E|grey||star|yellow|11-4|3|3.5|5|slow|grey|native-af z10-11
+Justicia hyssopifolia|snapdragon Canary justicia, mataprieta|bush|lance|1.75|E|green||lip|cream|2-7|2.5|3|4|medium|green|native-af z9-11
+Traganum moquinii|balancón|bush|thick|0.4|E|blue|||||3.5|6|7|medium|pale|native-af z10-11
+Launaea arborescens|aulaga, barbed-wire bush, ahulaga|cushion|none|0|D|green||daisy|yellow|1-12|1.75|2.5|3.5|slow|green|native-af native-eu z9-11
+Polycarpaea nivea|saladillo blanco|mat|oval|0.3|E|silver||ball|silver|2-8|0.4|1.25|0.7|slow|grey|groundcover native-af z10-11
+Salvia herbanica|Fuerteventura sage, conservilla majorera|mound|pinnate|2|E|grey||lip|violet|2-5|2|2.5|3|medium|green|native-af z10-11
+Limonium dendroides|tree sea lavender, siempreviva de Guarga|upright|oval|4|E|blue||panicle|pink|4-8|4.5|3|8|slow|brown|native-af z10-11
+Limonium redivivum|La Gomera sea lavender, siempreviva gomera|clump|oak|6|E|green||panicle|violet|3-7|1.5|1.5|2|||pot native-af z10-11
+Convolvulus canariensis|Canary Islands bindweed, corregüelón de monte|vine|oval|2.5|E|green||trumpet|lavender|3-7|15|7|30|fast|brown|native-af z9-11
+Convolvulus caput-medusae|Medusa's head bindweed, chaparro|cushion|linear|0.5|D|silver||trumpet|white|2-5|0.8|1.5|1.25|slow|pale|native-af z10-11
+Argyranthemum haematomma|purple-centred Madeira marguerite|mound|cut|2|E|blue||daisy|pink|3-9|2.5|3|3.5|fast|green|native-af z9-11
+Argyranthemum broussonetii|Broussonet's marguerite, magarza de monteverde|bush|cut|4|E|dark||daisy|white|3-8|3.5|3.5|5|fast|green|native-af z9-11
+Argyranthemum adauctum|high-mountain marguerite, magarza peluda|mound|cut|1.5|E|grey||daisy|white|4-8|2|2.5|3|fast|green|native-af z9-11
+Argyranthemum callichrysum|golden Gomera marguerite, Argyranthemum haouarytheum|mound|cut|2.5|E|green||daisy|yellow|2-7|2|2.5|3|fast|green|native-af z10-11
+Argyranthemum coronopifolium|Teno marguerite, magarza de costa|mound|cut|1.25|E|blue||daisy|white|2-6|1.25|2|2|medium|green|native-af z10-11
+Argyranthemum pinnatifidum|giant Madeira marguerite, estreleira|bush|cut|6|E|green||daisy|white|3-7|3.5|3.5|5|fast|green|native-af z9-11
+Argyranthemum gracile|slender marguerite, magarza fina|mound|needle|2|E|blue||daisy|white|12-6|2.25|2.5|3|fast|green|native-af z9-11
+Pericallis cruenta|purple cineraria, Canary cineraria|clump|heart|5|S|green||daisy|magenta|3-6|2|1.75|2.75|||native-af z9-11
+Pericallis lanata|flor de mayo leñosa, woolly cineraria|bush|heart|2.5|E|grey||daisy|violet|2-6|2|2.25|3|medium|white|pot native-af z9-11
+Pericallis webbii|Webb's cineraria, flor de mayo|clump|heart|4|S|green||daisy|pink|2-6|2|1.75|3|||native-af z9-11
+Pericallis appendiculata|alamillo de Doramas, white cineraria|bush|round|4.5|E|dark||daisy|white|2-6|3|3|4.5|medium|brown|native-af z9-11
+Sonchus fruticosus|Madeira giant sow thistle, leituga|yucca|oak|16|E|green||daisy|yellow|3-7|6|5|11|fast|brown|native-af z9-11
+Sonchus acaulis|stemless giant sow thistle, cerrajón de monte|rosette|cut|18|E|green||daisy|gold|2-6|3.5|3|5|fast||native-af z9-11
+Sonchus leptocephalus|balillo, threadleaf tree sow thistle|bush|needle|6|E|green||daisy|yellow|3-8|3.5|3|5|fast|green|native-af z9-11
+Sonchus capillaris|balillón, feathery tree sow thistle|yucca|cut|7|E|green||daisy|yellow|3-6|3.5|3|5|fast|brown|pot native-af z9-11
+Sonchus palmensis|La Palma tree sow thistle, cerrajón arbóreo|yucca|cut|14|E|green||daisy|yellow|4-8|5|4.5|8|fast|brown|native-af z9-11
+Cheirolophus canariensis|cabezón de Teno, Canary shrub knapweed|bush|lance|5|E|green||head|lavender|4-8|4|4|6|medium|brown|native-af z10-11
+Cheirolophus teydis|cabezón del Teide, Teide knapweed|bush|toothed|4.5|S|green||head|cream|6-8|4|3.5|6|medium|brown|native-af z9-10
+Marcetella maderensis|Madeira burnet tree, sanguinho|bush|pinnate|6|E|blue||spike|green|2-5|5|4|8|medium|red|native-af z9-11
+Sanguisorba menendezii|algafitón de La Gomera, tree burnet, Dendriopoterium menendezii|bush|pinnate|10|E|green||spike|green|12-4|4|4|7|medium|brown|native-af z10-11
+Rhamnus crenulata|Canary buckthorn, espinero, leña negra|bush|toothed|1.25|E|dark|||||6|5|13|slow|grey|hedge screen native-af z9-11
+Rhamnus integrifolia|moralito, Teide buckthorn|bush|oval|2|E|grey|||||5|4.5|9|slow|red|native-af z9-10
+Maytenus umbellata|Madeira spindle, buxo-da-rocha, Gymnosporia dryandri|bush|toothed|2|E|dark||star|green|1-5|6|6|12|slow|grey|hedge native-af z10-11
+Withania aristata|orobal, Canary withania|bush|oval|4.5|E|green||bell|green|1-6|7|6|13|fast|grey|toxic medicinal native-af z9-11
+Solanum vespertilio|rejalgadera, bat nightshade|bush|heart|4|E|green||star|violet|1-6|4.5|4|7|fast|green|toxic native-af z10-11
+Solanum lidii|pimentero de Temisas|bush|oval|3|E|grey||star|violet|2-7|4|3.5|6|fast|green|toxic native-af z10-11
+Descurainia millefolia|hierba pajonera, Canary mountain mustard|mound|cut|2|E|green||panicle|yellow|3-7|2|2|3|medium|green|native-af z9-11
+Descurainia gonzalezii|pajonera picuda, Teide pajonera|mound|cut|1.5|E|grey||panicle|yellow|4-6|1.75|2|2.5|medium|green|native-af z9-10
+Phyllis nobla|capitana, Canary phyllis|bush|lance|4|E|green||panicle|green|3-6|2|2|3.5|medium|green|native-af z9-11
+Viburnum treleasei|Azores viburnum, folhado|bush|oval|4|E|dark||flat|white|3-7|11|9|22|medium|brown|screen native-eu z9-10
+Frangula azorica|Azores buckthorn, sanguinho|multi|oval|5.5|D|green|yellow|star|green|4-6|16|13|30|medium|grey|native-eu z9-10
+Picconia azorica|pau-branco, Azores picconia|oval|lance|2.25|E|dark||panicle|white|3-5|16|12|26|slow|white|hedge screen native-eu z9-11
+Pleiomeris canariensis|delfino, Canary myrsine|oval|oval|5|E|dark||star|cream|1-3|16|12|28|slow|grey|native-af z10-11
+Prunus lusitanica subsp. hixa|hija, Canary cherry laurel|oval|oval|5|E|dark||spike|white|3-6|24|18|45|medium|dark|street shade toxic native-af z9-10
+Salvia greatae|Orocopia sage|bush|holly|1|E|grey||lip|lavender|3-5|2.5|3|3.5|slow|grey|native-na z9-11
+Salvia funerea|Death Valley sage, woolly sage|mound|holly|0.7|E|silver||lip|violet|3-5|2|2.5|4|slow|white|native-na z8-10
+Salvia chionopeplica|white Baja sage, San Quintín sage|bush|lance|1.5|E|silver||lip|lavender|3-6|4|4|5.5|medium|grey|native-na z9-11
+Salvia californica|Baja California sage|bush|oval|1.25|E|grey||lip|lavender|2-5|2.75|3|4|medium|grey|native-na z9-11
+Salvia keerlii|Keerl's sage, Mexican lavender-flowered sage|bush|oval|1.5|E|grey||lip|lavender|9-12|4|4|5|fast|brown|native-na z8-10
+Salvia puberula|downy rosebud sage, Mexican hot-pink sage|bush|heart|4|S|green||spike|magenta|9-12|4.5|4|6|fast|green|native-na z8-11
+Salvia urica|blue bush sage, Guatemalan sage|bush|heart|2|E|green||lip|blue|7-2|4|4|5.5|fast|green|native-na z9-11
+Salvia adenophora|glandular red sage, Oaxacan red winter sage|bush|heart|4|E|green||lip|red|10-3|6.5|5|10|fast|green|native-na z9-11
+Salvia disjuncta|Guatemalan red sage, mountain sage of Chiapas|bush|heart|2.5|E|dark||lip|red|10-3|5|4|7|fast|green|native-na z9-11
+Salvia roscida|fall-blooming blue sage, Salvia fallax|bush|heart|3|E|green||spike|blue|10-1|4.5|4|6|fast|green|native-na z9-11
+Salvia longistyla|long-styled sage, Mexican crimson sage|bush|heart|5|E|green||spike|crimson|10-2|6.5|5|9|fast|green|native-na z9-11
+Salvia multicaulis|many-stemmed sage, Syrian sage|mat|round|1.25|S|grey||lip|violet|4-6|1|1.5|1.5|||wall herb native-as z6-9
+Salvia blancoana|Blanco's sage, creeping Spanish sage|sprawl|lance|2|E|silver||lip|lavender|5-7|1.5|3.5|2|medium|grey|groundcover herb native-eu native-af z7-10
+Salvia palaestina|Palestine sage|rosette|cut|5|D|green||spike|white|3-5|1.5|1.25|2.25|||native-as native-af z8-10
+Salvia cadmica|Cadmic sage, Anatolian sage|leafy|oval|3|D|grey||spike|violet|5-7|1.25|1.25|1.75|||native-as z7-9
+Salvia aucheri|Aucher's sage, dağ çayı sage|bush|lance|2.5|E|grey||lip|lavender|5-7|2|2|3|medium|brown|herb native-as z8-10
+Salvia microstegia|silver Anatolian sage|rosette|cut|7|D|silver||panicle|white|5-7|1.75|1.75|2.5|||native-as z6-9
+Salvia sonomensis 'Hobbit Toes'|Hobbit Toes creeping sage|mat|lance|2|E|grey||lip|lavender|3-6|0.7|3|1|fast|grey|groundcover native-na z7-10
+Salvia sonomensis 'Cambria'|Cambria creeping sage|mat|lance|2|E|grey||lip|lavender|3-6|0.8|4|1.25|fast|grey|groundcover native-na z7-10
+Salvia sonomensis 'Greenberg Grey'|Greenberg Grey creeping sage|mat|lance|2|E|silver||lip|lavender|3-6|0.8|4|1.25|fast|grey|groundcover native-na z7-10
+Salvia clevelandii 'Santa Rosa Island'|Santa Rosa Island Cleveland sage|mound|lance|1.25|E|grey||lip|violet|5-8|4|5|5|fast|grey|hedge native-na z8-10
+Salvia clevelandii 'Alpine'|Alpine Cleveland sage|mound|lance|1.25|E|grey||lip|lavender|5-8|3.5|4.5|5|fast|grey|hedge native-na z8-10
+Salvia munzii 'Baja Blue'|Baja Blue Munz's sage|mound|lance|1|E|green||lip|blue|2-5|2.5|3.5|3.5|fast|grey|hedge native-na z9-10
+Salvia aurea 'Kirstenbosch'|Kirstenbosch brown sage, Kirstenbosch beach sage|bush|oval|1.2|E|grey||lip|brown|1-12|4|4|5|fast|brown|hedge native-af z9-11
+Salvia 'Christine Yeo'|Christine Yeo sage|bush|oval|0.9|E|green||lip|purple|3-11|2|2.5|2.5|fast|brown|hedge pot z7-10
+Salvia 'Flower Child'|Flower Child sage|bush|oval|0.9|E|green||lip|lavender|3-11|1.25|1.5|1.5|fast|brown|hedge pot z7-10
+Salvia 'Purple Majesty'|Purple Majesty sage|bush|oval|4|D|green||spike|purple|6-11|4|3.5|5|fast|green|cutflower z8-11
+Salvia greggii 'Peach'|Peach autumn sage|bush|oval|0.9|E|green||lip|apricot|3-11|2.5|2.5|3|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Sierra Linda'|Sierra Linda autumn sage|bush|oval|0.9|E|green||lip|red|3-11|3|3|4|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Nuevo Leon'|Nuevo León autumn sage|bush|oval|0.9|E|green||lip|violet|3-11|1.75|2|2.5|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Mirage Burgundy'|Mirage Burgundy autumn sage|bush|oval|0.9|E|green||lip|crimson|3-11|1.2|1.3|1.5|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Mirage Cream'|Mirage Cream autumn sage|bush|oval|0.9|E|green||lip|cream|3-11|1.2|1.3|1.5|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Mirage Hot Pink'|Mirage Hot Pink autumn sage|bush|oval|0.9|E|green||lip|magenta|3-11|1.2|1.3|1.5|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Mirage Neon Rose'|Mirage Neon Rose autumn sage|bush|oval|0.9|E|green||lip|rose|3-11|1.2|1.3|1.5|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Mirage Salmon'|Mirage Salmon autumn sage|bush|oval|0.9|E|green||lip|apricot|3-11|1.2|1.3|1.5|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Mirage Violet'|Mirage Violet autumn sage|bush|oval|0.9|E|green||lip|violet|3-11|1.2|1.3|1.5|fast|brown|hedge pot native-na z7-10
+Salvia greggii 'Mirage White'|Mirage White autumn sage|bush|oval|0.9|E|green||lip|white|3-11|1.2|1.3|1.5|fast|brown|hedge pot native-na z7-10
+Salvia microphylla 'Trewithen Cerise'|Trewithen Cerise baby sage|bush|oval|1.25|E|green||lip|rose|3-11|2.75|3|3.5|fast|brown|hedge pot native-na z7-10
+Salvia microphylla 'Red Bumble'|Red Bumble baby sage|bush|oval|1.25|E|green||lip|red|3-11|2.5|2.75|3|fast|brown|hedge pot native-na z7-10
+Salvia microphylla 'Killer Cranberry'|Killer Cranberry baby sage|bush|oval|1.25|E|green||lip|crimson|3-11|2.5|3|3.5|fast|brown|hedge pot native-na z7-10
+Salvia microphylla 'Orange Door'|Orange Door baby sage|bush|oval|1.25|E|green||lip|orange|3-11|2.75|3|3.5|fast|brown|hedge pot native-na z7-10
+Salvia × jamensis 'Pat Vlasto'|Pat Vlasto sage|bush|oval|0.9|E|green||lip|apricot|3-11|2|2.25|3|fast|brown|hedge pot native-na z7-10
+Salvia × jamensis 'Moonlight Serenade'|Moonlight Serenade sage|bush|oval|0.9|E|green||lip|cream|3-11|2|2.25|2.75|fast|brown|hedge pot native-na z7-10
+Salvia × jamensis 'Violette de Loire'|Violette de Loire sage, Barsal|bush|oval|0.9|E|green||lip|violet|3-11|2.25|2.25|2.75|fast|brown|hedge pot native-na z7-10
+Salvia involucrata 'Hadspen'|Hadspen rosebud sage|bush|oval|4|E|green||spike|magenta|7-12|4.5|4|6|fast|green|native-na z8-11
+Salvia involucrata 'Boutin'|Boutin rosebud sage|bush|oval|4|E|green||spike|magenta|7-12|4.5|4|6|fast|green|native-na z8-11
+Salvia mexicana 'Lollie Jackson'|Lollie Jackson Mexican sage|bush|oval|4|E|green||spike|violet|9-3|3.5|3.5|4.5|fast|green|native-na z9-11
+Salvia mexicana 'Ocampo'|Ocampo Mexican sage|bush|oval|4|E|green||spike|violet|9-3|7|5|9|fast|green|native-na z9-11
+Salvia elegans 'Honey Melon'|Honey Melon pineapple sage, honeydew melon sage|bush|oval|3|E|green||lip|red|8-1|1.75|2.5|2.5|fast|green|herb edible pot native-na z8-11
+Salvia elegans 'Tangerine'|tangerine sage|bush|oval|3|E|green||lip|red|8-1|2.5|2.5|3.5|fast|green|herb edible pot native-na z8-11
+Salvia elegans 'Frieda Dixon'|Frieda Dixon pineapple sage, pink pineapple sage|bush|oval|3|E|green||lip|pink|8-1|3|3|4|fast|green|herb edible pot native-na z8-11
+Salvia elegans 'Scarlet Pineapple'|Scarlet Pineapple sage|bush|oval|3|E|green||lip|red|8-1|3.5|3|4.5|fast|green|herb edible pot native-na z8-11
+Salvia iodantha 'Louis Saso'|Louis Saso Mexican fuchsia sage|bush|oval|3|E|green||spike|pink|11-3|6|5|9|fast|green|native-na z9-11
+Salvia madrensis 'Dunham'|Dunham forsythia sage|upright|heart|6|D|green||spike|yellow|9-12|6|5|8|fast|green|native-na z8-11
+Salvia officinalis 'Kew Gold'|Kew Gold sage, golden sage|mound|oval|2.5|E|gold||lip|violet|5-7|1.25|1.5|1.5|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia officinalis 'Aurea'|golden-leaved sage|mound|oval|2.5|E|gold||lip|violet|5-7|1.75|2|2.25|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia officinalis 'Nazareth'|Nazareth sage, Silver Leaf sage|mound|oval|2.5|E|silver||lip|violet|5-7|1.5|1.75|2|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia officinalis 'Extrakta'|Extrakta sage, Extrakta culinary sage|mound|oval|2.5|E|grey||lip|violet|5-7|2|2.25|2.75|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia officinalis 'Rosea'|pink-flowered sage|mound|oval|2.5|E|grey||lip|pink|5-7|1.75|2|2.5|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia officinalis 'Crispa'|crisped sage, curly sage|mound|oval|2.5|E|grey||lip|violet|5-7|1.75|2|2.25|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia officinalis 'La Crema'|La Crema sage, cream variegated sage|mound|oval|2.5|E|variegated||lip|violet|5-7|1.5|1.75|2|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia officinalis 'Growers Friend'|Growers Friend sage|mound|oval|2.5|E|grey||lip|violet|5-7|1.75|2|2.25|medium|green|herb edible medicinal pot native-eu z5-9
+Salvia rosmarinus 'Rex'|Rex rosemary|upright|needle|1|E|green||lip|blue|2-5|4|2.75|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Blue Lagoon'|Blue Lagoon rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1.75|3|2.5|medium|brown|groundcover wall pot herb edible native-eu z8-10
+Salvia rosmarinus 'Pointe du Raz'|Pointe du Raz rosemary, Capercaillie|sprawl|needle|1|E|grey||lip|blue|2-5|1.5|3|2|medium|brown|groundcover wall pot herb edible native-eu z8-10
+Salvia rosmarinus 'Blue Rain'|Blue Rain rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1|3|1.5|medium|brown|groundcover wall pot herb edible native-eu z8-10
+Salvia rosmarinus 'Farinole'|Farinole rosemary, Corsican prostrate rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1.25|3.5|1.75|medium|brown|groundcover wall pot herb edible native-eu z8-10
+Salvia rosmarinus 'Marshall Street'|Marshall Street rosemary|sprawl|needle|1|E|grey||lip|blue|2-5|1.5|4|2|medium|brown|groundcover wall pot herb edible native-eu z8-10
+Salvia rosmarinus 'Aureus'|gilded rosemary, golden variegated rosemary, Aureovariegatus|bush|needle|1|E|variegated||lip|blue|3-6|2.75|3|4|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Punta di Canelle'|Punta di Canelle rosemary|bush|needle|1|E|grey||lip|blue|3-6|2.75|3|3.5|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Vicomte de Noailles'|Vicomte de Noailles rosemary|upright|needle|1|E|green||lip|blue|2-5|4|3|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Portuguese Pink'|Portuguese Pink rosemary|upright|needle|1|E|grey||lip|pink|2-5|3.5|3|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Gethsemane'|Gethsemane rosemary|bush|needle|1|E|grey||lip|blue|3-6|4|3.5|5|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Ulysse'|Ulysse rosemary|bush|needle|1|E|grey||lip|blue|3-6|3.5|3|4.5|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Heavenly Blue'|Heavenly Blue rosemary|upright|needle|1|E|green||lip|blue|2-5|4|2.75|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Blue Boy'|Blue Boy rosemary, dwarf rosemary|mound|needle|1|E|grey||lip|blue|3-6|1.5|1.75|2|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Logee Blue'|Logee Blue rosemary|upright|needle|1|E|green||lip|blue|2-5|4|3|5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Trusty'|Trusty rosemary|bush|needle|1|E|grey||lip|blue|3-6|3|3|4|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Pinkie'|Pinkie rosemary|bush|needle|1|E|grey||lip|pink|2-5|2.75|2.5|3.5|medium|brown|herb edible medicinal hedge pot native-eu z7-10
+Salvia rosmarinus 'Silver Spires'|Silver Spires rosemary, silver-striped rosemary|bush|needle|1|E|striped||lip|blue|3-6|3.5|2.5|4.5|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Sheila Dore'|Sheila Dore rosemary|bush|needle|1|E|grey||lip|blue|3-6|3.5|3|4.5|medium|brown|herb edible hedge native-eu z7-10
+Salvia rosmarinus 'Taylor's Blue'|Taylor's Blue rosemary|bush|needle|1|E|grey||lip|blue|3-6|3|3|4|medium|brown|herb edible hedge native-eu z7-10
+Lavandula stoechas 'Papillon'|Papillon French lavender|bush|linear|1.2|E|grey||spike|purple|3-6|1.75|1.75|2|medium|grey|herb hedge pot native-eu z7-10
+Lavandula stoechas 'Bandera Purple'|Bandera Purple Spanish lavender|bush|linear|1.2|E|grey||spike|purple|3-6|0.8|0.8|1|medium|grey|herb hedge pot native-eu z7-10
+Lavandula stoechas 'Bandera Pink'|Bandera Pink Spanish lavender|bush|linear|1.2|E|grey||spike|pink|3-6|0.8|0.8|1|medium|grey|herb hedge pot native-eu z7-10
+Lavandula stoechas 'Primavera'|Primavera Spanish lavender|bush|linear|1.2|E|grey||spike|purple|3-6|1.75|2|2.25|medium|grey|herb hedge pot native-eu z7-10
+Lavandula stoechas 'LaVela Purple'|LaVela Purple Spanish lavender|bush|linear|1.2|E|grey||spike|purple|3-6|1.25|1.25|1.5|medium|grey|herb hedge pot native-eu z7-10
+Lavandula stoechas 'Javelin Forte Deep Purple'|Javelin Forte Deep Purple Spanish lavender|bush|linear|1.2|E|grey||spike|purple|3-6|1.75|1.75|2.25|medium|grey|herb hedge pot native-eu z7-10
+Lavandula stoechas 'Hazel'|Hazel Spanish lavender, Larkman Hazel|bush|linear|1.2|E|grey||spike|violet|3-6|2.25|2.25|2.75|medium|grey|herb hedge pot native-eu z7-10
+Lavandula 'Ghostly Princess'|Ghostly Princess lavender|bush|linear|1.2|E|grey||spike|pink|4-7|2|2|2.25|medium|grey|herb hedge pot native-eu z7-10
+Lavandula 'Night of Passion'|Night of Passion lavender|bush|linear|1.2|E|grey||spike|violet|4-7|2|2|2.5|medium|grey|herb hedge pot native-eu z7-10
+Lavandula 'Bee Happy'|Bee Happy lavender|bush|linear|1.2|E|grey||spike|purple|4-7|1.75|1.75|2.25|medium|grey|herb hedge pot native-eu z7-10
+Lavandula 'Bee Pretty'|Bee Pretty lavender|bush|linear|1.2|E|grey||spike|magenta|4-7|1.75|1.75|2.25|medium|grey|herb hedge pot native-eu z7-10
+Lavandula 'Sidonie'|Sidonie lavender|mound|cut|1.5|E|grey||spike|blue|1-12|2.75|2.5|3.5|fast|grey|herb pot z9-11
+Lavandula 'Blue Canaries'|Blue Canaries lavender|mound|cut|1.5|E|grey||spike|blue|1-12|2.5|2.25|3|fast|grey|herb pot z9-11
+Lavandula multifida 'Spanish Eyes'|Spanish Eyes fern-leaf lavender|mound|cut|1.5|E|grey||spike|violet|1-12|1.5|1.5|2|fast|grey|herb hedge pot native-eu native-af z9-11
+Lavandula multifida 'Torch Blue'|Torch Blue fern-leaf lavender|mound|cut|1.5|E|grey||spike|blue|1-12|1.5|1.5|2|fast|grey|herb hedge pot native-eu native-af z9-11
+Lavandula × intermedia 'Bridestowe'|Bridestowe lavandin, Bridestowe lavender|mound|linear|2|E|grey||spike|purple|6-8|3|3|3.5|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Scottish Cottage'|Scottish Cottage lavandin|mound|linear|2|E|grey||spike|purple|6-8|2.25|2.5|2.75|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Sumian'|Sumian lavandin, Sumiens lavandin|mound|linear|2|E|grey||spike|purple|6-8|2.75|3|3.25|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Margaret Roberts'|Margaret Roberts lavandin, Margaret Roberts lavender|mound|linear|2|E|grey||spike|lavender|6-8|2.5|2.75|3|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Fragrant Memories'|Fragrant Memories lavandin|mound|linear|2|E|grey||spike|lavender|6-8|2.75|3|3.25|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Fat Spike'|Fat Spike lavandin|mound|linear|2|E|grey||spike|purple|6-8|2.5|2.75|3|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'White Spikes'|White Spikes lavandin, white lavandin|mound|linear|2|E|grey||spike|white|6-8|2.5|2.5|3|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Yuulong'|Yuulong lavandin, Yuulong lavender|mound|linear|2|E|grey||spike|lavender|6-8|2.75|3|3.25|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Nizza'|Nizza lavandin|mound|linear|2|E|grey||spike|purple|6-8|2.5|2.75|3|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × intermedia 'Exceptional'|Exceptional lavandin, Heavenly Scent|mound|linear|2|E|grey||spike|purple|6-8|2|2.25|2.5|medium|grey|herb hedge cutflower pot native-eu z5-9
+Lavandula × chaytoriae 'Silver Sands'|Silver Sands lavender|mound|linear|2|E|silver||spike|purple|6-8|1.75|2|2.25|medium|grey|herb hedge cutflower pot native-eu z6-9
+Lavandula × chaytoriae 'Joan Head'|Joan Head lavender|mound|linear|2|E|silver||spike|purple|6-8|2.25|2.5|2.75|medium|grey|herb hedge cutflower pot native-eu z6-9
+Lavandula × chaytoriae 'Gorgeous'|Gorgeous lavender|mound|linear|2|E|silver||spike|violet|6-8|2.25|2.25|2.5|medium|grey|herb hedge cutflower pot native-eu z6-9
+Lavandula × chaytoriae 'Molten Silver'|Molten Silver lavender|mound|linear|2|E|silver||spike|purple|6-8|2|2|2.25|medium|grey|herb hedge cutflower pot native-eu z6-9
+Lavandula × chaytoriae 'Bridehead Silver'|Bridehead Silver lavender|mound|linear|2|E|silver||spike|purple|6-8|2|2|2.5|medium|grey|herb hedge cutflower pot native-eu z6-9
+Lavandula × chaytoriae 'Silver Frost'|Silver Frost lavender, Kathleen Elizabeth|mound|linear|2|E|silver||spike|violet|6-8|1.75|2|2.25|medium|grey|herb hedge cutflower pot native-eu z6-9
+Lavandula dentata 'Royal Crown'|Royal Crown fringed lavender|mound|linear|1.4|E|grey||spike|violet|3-10|2.5|3|3.5|fast|grey|herb hedge pot native-eu native-af z8-11
+Lavandula dentata 'Ploughman's Blue'|Ploughman's Blue fringed lavender|mound|linear|1.4|E|grey||spike|blue|3-10|2.75|3|3.5|fast|grey|herb hedge pot native-eu native-af z8-11
+Lavandula dentata 'Dusky Maiden'|Dusky Maiden fringed lavender|mound|linear|1.4|E|grey||spike|lavender|3-10|2.5|2.75|3.25|fast|grey|herb hedge pot native-eu native-af z8-11
+Lavandula dentata 'Pure Harmony'|Pure Harmony fringed lavender, white fringed lavender|mound|linear|1.4|E|grey||spike|white|3-10|2.5|2.75|3|fast|grey|herb hedge pot native-eu native-af z8-11
+Lavandula dentata 'Linda Ligon'|Linda Ligon variegated French lavender|mound|linear|1.4|E|variegated||spike|lavender|3-10|2.25|2.5|3|fast|grey|herb hedge pot native-eu native-af z8-11
+Lavandula dentata 'Monet'|Monet fringed lavender|mound|linear|1.4|E|grey||spike|lavender|3-10|2.5|2.75|3|fast|grey|herb hedge pot native-eu native-af z8-11
+Lavandula dentata 'Allwood'|Allwood fringed lavender|mound|linear|1.4|E|grey||spike|lavender|3-10|2.5|3|3.5|fast|grey|herb hedge pot native-eu native-af z8-11
+Lavandula angustifolia 'Dwarf Blue'|Dwarf Blue lavender|mound|linear|1.5|E|grey||spike|violet|6-7|1.25|1.25|1.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Blue Mountain White'|Blue Mountain White lavender|mound|linear|1.5|E|grey||spike|white|6-7|1.75|2|2.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Granny's Bouquet'|Granny's Bouquet lavender|mound|linear|1.5|E|grey||spike|purple|6-7|1.75|1.75|2|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Forever Blue'|Forever Blue lavender|mound|linear|1.5|E|grey||spike|violet|6-7|1.25|1.5|1.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Premier'|Premier lavender|mound|linear|1.5|E|grey||spike|violet|6-7|1.75|2|2.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Purple Bouquet'|Purple Bouquet lavender|mound|linear|1.5|E|grey||spike|purple|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Pastor's Pride'|Pastor's Pride lavender|mound|linear|1.5|E|grey||spike|lavender|6-7|1.5|1.5|2|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Seal's Seven Oaks'|Seal's Seven Oaks lavender|mound|linear|1.5|E|grey||spike|purple|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Otago Haze'|Otago Haze lavender|mound|linear|1.5|E|grey||spike|violet|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Foveaux Storm'|Foveaux Storm lavender|mound|linear|1.5|E|grey||spike|lavender|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Heacham Blue'|Heacham Blue lavender|mound|linear|1.5|E|grey||spike|violet|6-7|1.5|1.5|1.75|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Elizabeth'|Elizabeth lavender|mound|linear|1.5|E|grey||spike|violet|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Bridget Chloe'|Bridget Chloe lavender|mound|linear|1.5|E|grey||spike|lavender|6-7|1.75|2|2.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Matheronne'|Matheronne lavender|mound|linear|1.5|E|grey||spike|purple|6-7|1.75|2|2.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Rapido'|Rapido lavender|mound|linear|1.5|E|grey||spike|purple|6-7|1.75|2|2.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Okamurasaki'|Okamurasaki lavender, Okamurasaki Hokkaido lavender|mound|linear|1.5|E|grey||spike|purple|6-7|2|2|2.75|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Hanamoiwa'|Hanamoiwa lavender, Hanamoiwa Hokkaido lavender|mound|linear|1.5|E|grey||spike|lavender|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Hemus'|Hemus lavender, Bulgarian oil lavender|mound|linear|1.5|E|grey||spike|purple|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Sevtopolis'|Sevtopolis lavender, Bulgarian lavender|mound|linear|1.5|E|grey||spike|purple|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Raya'|Raya lavender, Bulgarian Raya lavender|mound|linear|1.5|E|grey||spike|purple|6-7|2|2|2.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Ellagance Ice'|Ellagance Ice lavender|mound|linear|1.5|E|grey||spike|white|6-7|1|1.25|1.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Ellagance Pink'|Ellagance Pink lavender|mound|linear|1.5|E|grey||spike|pink|6-7|1|1.25|1.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Ellagance Sky'|Ellagance Sky lavender|mound|linear|1.5|E|grey||spike|lavender|6-7|1|1.25|1.25|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Aromatico Silver'|Aromatico Silver lavender|mound|linear|1.5|E|silver||spike|lavender|6-7|1.25|1.5|1.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Lavandula angustifolia 'Felice'|Felice lavender|mound|linear|1.5|E|grey||spike|violet|6-7|1.25|1.25|1.5|medium|grey|herb edible medicinal hedge cutflower pot native-eu z5-9
+Olea europaea 'Barouni'|Barouni olive, Tunisian table olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|16|20|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Nevadillo Blanco'|Nevadillo Blanco olive, Nevadillo olive|round|lance|2.5|E|grey||panicle|cream|5-6|18|15|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Sikitita'|Sikitita olive, Chiquitita olive|round|lance|2.5|E|grey||panicle|cream|5-6|8|7|11|slow|grey|screen hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Oliana'|Oliana olive|round|lance|2.5|E|grey||panicle|cream|5-6|9|7|12|slow|grey|screen hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Lecciana'|Lecciana olive|round|lance|2.5|E|grey||panicle|cream|5-6|12|9|16|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Cerasuola'|Cerasuola olive, Sicilian oil olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|25|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Olivastra Seggianese'|Olivastra Seggianese olive, Seggiano olive|round|lance|2.5|E|grey||panicle|cream|5-6|22|18|38|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Correggiolo'|Correggiolo olive, Correggiola olive|round|lance|2.5|E|grey||panicle|cream|5-6|18|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Casaliva'|Casaliva olive, Drizzar olive, Lake Garda olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|25|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Nocellara Etnea'|Nocellara Etnea olive, Etna olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|24|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Tonda Iblea'|Tonda Iblea olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|15|25|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Peranzana'|Peranzana olive, Provenzale olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|14|22|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Canino'|Canino olive, Caninese olive|round|lance|2.5|E|grey||panicle|cream|5-6|20|18|32|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Bianchera'|Bianchera olive, Istrian Bianchera, Belica|round|lance|2.5|E|grey||panicle|cream|5-6|17|15|25|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Istarska Bjelica'|Istarska Bjelica olive, Istrian white olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|15|25|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Buža'|Buža olive, Buga olive|round|lance|2.5|E|grey||panicle|cream|5-6|18|17|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Lastovka'|Lastovka olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|15|22|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Levantinka'|Levantinka olive, Šoltanka olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|15|25|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Drobnica'|Drobnica olive|round|lance|2.5|E|grey||panicle|cream|5-6|16|15|24|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Morrut'|Morrut olive|round|lance|2.5|E|grey||panicle|cream|5-6|18|17|28|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Picudo'|Picudo olive|round|lance|2.5|E|grey||panicle|cream|5-6|18|17|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Olivière'|Olivière olive, Oliviera olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|15|22|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Petit Ribier'|Petit Ribier olive|round|lance|2.5|E|grey||panicle|cream|5-6|16|14|23|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Salonenque'|Salonenque olive|round|lance|2.5|E|grey||panicle|cream|5-6|12|14|17|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Cayanne'|Cayanne olive|round|lance|2.5|E|grey||panicle|cream|5-6|16|15|23|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Chondrolia Chalkidikis'|Chalkidiki olive, Halkidiki olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|14|23|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Mastoidis'|Mastoidis olive, Tsounati olive, Athinolia olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|15|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Manaki'|Manaki olive, Kothreiki olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Throumbolia'|Throumbolia olive, Throuba olive|round|lance|2.5|E|grey||panicle|cream|5-6|18|18|30|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Kolovi'|Kolovi olive, Lesbos olive, Valanolia|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Adramitini'|Adramitini olive, Aivaliotiki olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Uslu'|Uslu olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|14|21|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Erkence'|Erkence olive, Hurma olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|17|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Halhali'|Halhali olive|round|lance|2.5|E|grey||panicle|cream|5-6|16|16|24|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Sorani'|Sorani olive, Soorani olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Zaity'|Zaity olive, Zeiti olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Maalot'|Maalot olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|14|21|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Askal'|Askal olive|round|lance|2.5|E|grey||panicle|cream|5-6|13|11|18|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Toffahi'|Toffahi olive, Tofahi olive, Egyptian apple olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|15|22|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Aggizi Shami'|Aggizi Shami olive, Aggezi olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|15|22|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Hamed'|Hamed olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|14|22|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Meski'|Meski olive|round|lance|2.5|E|grey||panicle|cream|5-6|16|16|24|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Haouzia'|Haouzia olive|round|lance|2.5|E|grey||panicle|cream|5-6|16|14|23|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Menara'|Menara olive|round|lance|2.5|E|grey||panicle|cream|5-6|16|14|23|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Azeradj'|Azeradj olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Sigoise'|Sigoise olive, Picholine de Tlemcen|round|lance|2.5|E|grey||panicle|cream|5-6|16|15|24|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Zard'|Zard olive, Zard Zeitoun|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|25|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Hardy's Mammoth'|Hardy's Mammoth olive|round|lance|2.5|E|grey||panicle|cream|5-6|17|16|26|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Arauco'|Arauco olive, Criolla olive|round|lance|2.5|E|grey||panicle|cream|5-6|18|17|30|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Azapa'|Azapa olive|round|lance|2.5|E|grey||panicle|cream|5-6|15|14|22|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Garden Harvest'|Garden Harvest olive|round|lance|2.5|E|grey||panicle|cream|5-6|6.5|5|8|slow|grey|screen hedge edible medicinal pot native-eu z8-11
+Olea europaea 'Piccolo'|Piccolo dwarf olive|bush|lance|2.5|E|grey||panicle|cream|5-6|6|5.5|7|slow|grey|screen hedge medicinal pot native-eu z8-11
+Olea europaea 'Tolley's Upright'|Tolley's Upright olive|column|lance|2.5|E|grey||panicle|cream|5-6|18|10|23|slow|grey|screen street shade hedge edible medicinal pot native-eu z8-11
+Olea europaea subsp. cerasiformis|Madeira olive, zambujeiro da Madeira|round|lance|2.5|E|grey||panicle|white|5-6|12|12|20|slow|grey|hedge native-af z9-11
+Olea europaea subsp. guanchica|Canary wild olive, acebuche canario|round|lance|3|E|grey||panicle|cream|5-6|14|13|24|slow|grey|hedge native-af z9-11
+Olea europaea subsp. laperrinei|Laperrine's olive, Saharan olive, aleo|round|lance|2|E|grey||panicle|cream|5-6|14|13|22|slow|grey|native-af z9-11
+Olea europaea subsp. maroccana|Moroccan wild olive|round|lance|2.5|E|grey||panicle|cream|5-6|13|12|20|slow|grey|native-af z9-11
+Pistacia lentiscus 'Chia'|Chios mastic tree, mastic tree|multi|pinnate|3.5|E|dark|||||8|9|14|slow|brown|hedge screen pot native-eu native-as native-af z8-11
+Laurus nobilis 'Baby Bay'|Baby Bay laurel, dwarf bay laurel|bush|oval|3.5|E|dark||ball|yellow|4|6|3.5|9|slow|dark|herb edible hedge screen pot native-eu native-as native-af z8-10
+Laurus nobilis 'Sicilian Sunshine'|Sicilian Sunshine bay laurel, golden bay|bush|oval|3.5|E|gold||ball|yellow|4|7|6.5|10|slow|dark|herb edible hedge screen pot native-eu native-as native-af z8-10
+Cistus × canescens|purple hybrid rockrose, gray-leaf rockrose|bush|oval|1.75|E|grey||star|magenta|4-6|3|3.5|4|fast|brown|hedge native-eu z8-10
+Cistus × argenteus|silver-leaf hybrid rockrose|bush|oval|1.75|E|silver||star|pink|5-7|3|3.5|3.5|fast|brown|hedge z7-10
+Cistus × laxus|Snow White rockrose, loose rockrose|bush|oval|2|E|green||star|white|5-7|3|3.5|4|fast|brown|hedge native-eu z8-10
+Cistus × aguilari|Aguilar's rockrose, Cistus × aguilarii|bush|lance|3|E|green||star|white|5-7|5|4.5|7|fast|brown|hedge screen native-eu native-af z8-10
+Cistus × verguinii|Verguin's rockrose|bush|lance|2|E|dark||star|white|5-7|2.5|3.5|3.5|fast|brown|hedge native-eu z8-10
+Cistus × obtusifolius|blunt-leaved rockrose|mound|oval|1.25|E|dark||star|white|5-7|2|3.5|2.75|fast|brown|native-eu z7-10
+Cistus × stenophyllus|narrow-leaved hybrid rockrose|bush|linear|2.5|E|dark||star|white|4-6|4|4|5|fast|brown|hedge native-eu native-af z8-10
+Cistus × pauranthus|Pauranthus rockrose|bush|lance|1.75|E|dark||star|white|4-6|3|3.5|4|fast|brown|hedge native-eu z8-10
+Cistus × cheiranthoides|Halimium × pauanum, hybrid halimium|bush|oval|1|E|grey||star|yellow|5-7|3|3.5|4|fast|brown|native-eu z8-10
+Cistus munbyi|Munby's rockrose, Cistus sericeus|mound|oval|1|E|grey||star|pink|4-6|2.25|2.75|3|medium|brown|native-af z9-10
+Cistus inflatus|hispid rockrose, Cistus psilosepalus, sanganho|mound|lance|2|E|green||star|white|5-7|2.5|3.5|3.5|fast|brown|hedge native-eu z8-10
+Cistus tauricus|Crimean rockrose, Cistus creticus subsp. eriocephalus|mound|oval|1.25|E|grey||star|rose|4-6|2.25|3|3|medium|brown|native-eu native-as z7-10
+Cistus × fernandesiae 'Anne Palmer'|Anne Palmer rockrose, Cistus 'Anne Palmer'|bush|oval|1.75|E|dark||star|pink|5-7|2.75|4.5|3.25|fast|brown|hedge z7-10
+Cistus × cyprius 'Albiflorus'|unspotted Cyprus rockrose, white gum rockrose|bush|lance|3|E|dark||star|white|5-7|5|5|7|fast|brown|hedge native-eu z7-10
+Cistus monspeliensis 'Vicar's Mead'|Vicar's Mead Montpellier rockrose|bush|linear|1.5|E|dark||star|white|4-7|2.75|3.5|3.5|fast|brown|hedge native-eu z8-10
+Cistus laurifolius subsp. atlanticus|Atlas laurel-leaved rockrose|upright|oval|3|E|dark||star|white|6-8|3|3.5|4.5|fast|brown|native-af z7-9
+Helianthemum canariense|Canary sun rose, jarilla|mat|oval|0.4|E|grey||star|yellow|1-5|0.7|1.25|1|medium|brown|groundcover native-af z9-11
+Helianthemum nummularium 'Bunbury'|Bunbury sun rose|mat|lance|1|E|green||star|pink|5-7|0.75|2|1|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Coppernob'|Coppernob sun rose|mat|lance|1|E|grey||star|orange|5-7|0.75|2|1|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Ben Attow'|Ben Attow sun rose|mat|lance|1|E|green||star|cream|5-7|0.75|2|1|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Tigrinum Plenum'|Tigrinum Plenum sun rose, double orange sun rose|mat|lance|1|E|green||rose|orange|5-7|0.7|1.75|0.9|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Watergate Rose'|Watergate Rose sun rose|mat|lance|1|E|grey||star|rose|5-7|0.75|2|1|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Welsh Flame'|Welsh Flame sun rose|mat|lance|1|E|green||star|orange|5-7|0.7|1.75|0.9|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Orange Surprise'|Orange Surprise sun rose|mat|lance|1|E|grey||star|orange|5-7|0.75|2|1|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Elfenbeinglanz'|Elfenbeinglanz sun rose, ivory sun rose|mat|lance|1|E|grey||star|cream|5-7|0.7|1.75|0.9|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Highdown Apricot'|Highdown Apricot sun rose|mat|lance|1|E|grey||star|apricot|5-7|0.75|2|1|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Sterntaler'|Sterntaler sun rose|mat|lance|1|E|green||star|gold|5-7|0.5|2|0.7|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Sulphureum Plenum'|double primrose sun rose|mat|lance|1|E|green||rose|yellow|5-7|0.7|1.75|0.9|medium|brown|groundcover wall native-eu z5-8
+Helianthemum nummularium 'Everton Ruby'|Everton Ruby sun rose|mat|lance|1|E|grey||star|crimson|5-7|0.75|2|1|medium|brown|groundcover wall native-eu z5-8
+Phlomis platystegia|Dead Sea Jerusalem sage|bush|lance|2|E|grey||lip|yellow|3-5|2|2.5|3|medium|grey|native-as z9-10
+Phlomis floccosa|woolly North African phlomis|bush|heart|2|E|silver||lip|yellow|3-5|3|3|4.5|medium|grey|native-af native-as native-eu z9-11
+Phlomis cypria|Cyprus Jerusalem sage|bush|oval|2|E|grey||lip|yellow|4-6|3|3.5|5|medium|grey|native-as native-eu z8-10
+Phlomis lunariifolia|honesty-leaved Jerusalem sage|bush|oval|3|E|green||lip|yellow|4-7|4.5|4|6.5|medium|grey|native-as native-eu z8-10
+Phlomis olivieri|Olivier's Jerusalem sage|clump|lance|6|D|grey||lip|yellow|5-7|1.75|1.5|2.5|||native-as z6-9
+Phlomis purpurea 'Alba'|white-flowered purple phlomis|bush|lance|3|E|grey||lip|white|4-7|3.5|3.5|5|medium|grey|hedge native-eu native-af z8-10
+Phlomis bourgaei 'Whirling Dervish'|Whirling Dervish Jerusalem sage|bush|lance|2.5|E|green||lip|yellow|5-7|4|4|5.5|medium|grey|hedge native-as z8-10
+Phlomis 'Le Sud'|Le Sud Jerusalem sage|mound|oval|2.5|E|grey||lip|yellow|4-6|3|3.5|4|medium|grey|z8-10
+Santolina virens|green lavender cotton, holy flax, Santolina rosmarinifolia hort.|mound|needle|1.25|E|green||ball|yellow|6-8|1.5|2.5|2|medium|brown|hedge groundcover herb native-eu z6-10
+Santolina africana|Moroccan cotton lavender, Algerian lavender cotton|mound|needle|1|E|grey||ball|yellow|5-7|1.25|2|2|medium|brown|native-af z8-10
+Santolina ligustica|Ligurian cotton lavender|mound|needle|1|E|green||ball|cream|5-7|1.5|2|2|medium|brown|native-eu z8-10
+Santolina magonica|Menorca cotton lavender, camamil·la de Maó|cushion|needle|0.6|E|silver||ball|yellow|5-7|1|1.75|1.5|medium|brown|native-eu z8-10
+Santolina villosa|woolly cotton lavender|mound|needle|0.7|E|silver||ball|yellow|5-7|1|1.5|1.5|medium|brown|native-eu z7-10
+Teucrium heterophyllum|jocama, Canary red germander|bush|oval|1.5|E|silver||lip|red|2-7|4.5|4|7|medium|grey|native-af z9-11
+Teucrium brevifolium|short-leaved germander|mound|spoon|0.5|E|silver||lip|blue|3-5|1.5|2|2|medium|grey|native-eu native-af z9-10
+Teucrium balearicum|Balearic hedgehog germander, eixorba-rates|cushion|spoon|0.2|E|green||lip|pink|5-7|0.8|1.5|1.25|slow|grey|wall native-eu z8-10
+Teucrium orientale|oriental germander|mound|cut|1|D|grey||lip|blue|5-7|1|1.25|1.5|||native-as z7-9
+Teucrium fruticans 'Drysdale'|Drysdale bush germander|bush|lance|1.25|E|silver||lip|blue|3-9|2|3|3|fast|white|hedge native-eu z8-10
+Helichrysum saxatile|rock everlasting, Sardinian everlasting|mound|spoon|1|E|silver||flat|yellow|5-7|1|1.5|1.5|medium|grey|wall native-eu z9-10
+Helichrysum crassifolium|Balearic everlasting, sempreviva borda, Helichrysum pendulum|mound|spoon|1.5|E|silver||flat|yellow|5-7|1.25|1.75|1.75|medium|grey|wall native-eu z9-10
+Helichrysum monogynum|red-flowered Lanzarote everlasting, yesquera roja|mound|linear|1|E|silver||flat|red|2-5|1|1.5|1.5|medium|grey|native-af z10-11
+Sideritis oroteneriffae|Teide mountain tea, chajorra de Agüímes|bush|heart|2.5|E|silver||spike|yellow|5-7|2|2|3|medium|white|native-af z9-10
+Sideritis dasygnaphala|salvia blanca de Gran Canaria|bush|heart|3|E|silver||spike|cream|3-7|3|3|4.5|medium|white|native-af z9-11
+Sideritis macrostachyos|chahorra, white mountain tea of Tenerife|bush|heart|5|E|silver||spike|cream|3-7|3|3|4.5|medium|white|native-af z9-11
+Sideritis nutans|nodding ironwort, salvia de Gomera|bush|lance|1.75|E|silver||spike|yellow|3-6|1.5|1.75|2.25|medium|white|native-af z10-11
+Thymus baeticus|Andalusian thyme, tomillo limonero|mound|linear|0.3|E|grey||head|cream|4-6|1|1.25|1.25|slow|brown|herb native-eu z8-10
+Thymus broussonetii|Moroccan thyme, zaitra, Broussonet's thyme|mound|oval|0.5|E|green||head|purple|4-6|1|1.5|1.25|medium|brown|herb medicinal native-af z8-10
+Thymus nitens|shining thyme, Gorges du Tarn thyme|mound|linear|0.4|E|grey||head|pink|5-7|0.8|1.25|1|medium|brown|herb wall native-eu z7-9
+Thymus lotocephalus|Algarve thyme, tomilho-cabeçudo|mound|linear|0.4|E|green||head|purple|4-6|0.7|1.25|1|slow|brown|herb native-eu z9-10
+Echium perezii|Pérez's bugloss, tajinaste rosado de La Palma, Echium wildpretii subsp. trichosiphon|rosette|lance|10|S|silver||spike|pink|5-6|5|2.5|7|medium||toxic native-af z9-11
+Echium giganteum|giant white echium, taginaste gigante, white Tenerife bugloss|bush|lance|7|E|green||spike|white|2-5|6|6|8|fast|pale|toxic native-af z9-11
+Echium strictum|tajinaste of monteverde, stiff bugloss|bush|lance|5|E|green||panicle|blue|12-6|3|3|5|fast|pale|toxic native-af z9-11
+Echium brevirame|arrebol, white La Palma bugloss|bush|linear|4|E|grey||head|white|1-5|4.5|4.5|7|fast|pale|toxic native-af z9-11
+Echium leucophaeum|white Anaga bugloss, taginaste blanco de Anaga|bush|linear|5|E|grey||spike|white|3-5|4.5|4.5|7|fast|pale|toxic native-af z9-11
+Echium aculeatum|ajinajo, prickly white bugloss|bush|linear|4|E|green||head|white|2-6|4|5|6|fast|pale|toxic native-af z9-11
+Echium virescens|taginaste azul, Tenerife pink-blue bugloss|bush|lance|7|E|grey||spike|lavender|3-6|5|5|7|fast|pale|toxic native-af z9-11
+Echium callithyrsum|tajinaste azul de Gran Canaria|bush|lance|6|E|green||spike|blue|2-5|5|5|8|fast|pale|toxic native-af z9-11
+Echium acanthocarpum|tajinaste azul de La Gomera, Gomera bugloss|bush|lance|7|E|grey||spike|blue|3-5|5|5|7|fast|pale|toxic native-af z9-11
+Echium stenosiphon|língua-de-vaca, Cape Verde bugloss|bush|lance|5|E|grey||spike|lavender|10-3|3.5|3.5|5|fast|pale|toxic native-af z10-12
+Echium lusitanicum|Iberian white bugloss, soagem-dos-prados|rosette|lance|10|S|green||spike|white|5-7|2.5|1.5|3.5|||toxic native-eu z8-9
+Echium 'Pink Fountain'|Pink Fountain tower of jewels, pink tree echium|rosette|lance|14|E|green||spike|pink|4-6|10|3|13|fast||toxic native-af z9-11
+Echium 'Blue Steeple'|Blue Steeple tower of jewels, blue tree echium|rosette|lance|14|E|green||spike|blue|4-6|10|3|13|fast||toxic native-af z9-11
+Echium 'Red Rocket'|Red Rocket tower of jewels, red bugloss|rosette|lance|12|E|silver||spike|rose|4-6|5|2.5|6|fast||toxic native-af z9-11
+Lotus sessilifolius|sessile-leaved Canary trefoil, corazoncillo|mat|needle|0.4|E|silver||pea|yellow|1-6|0.7|2|1.25|medium|brown|groundcover native-af z10-11
+Lotus mascaensis|Masca lotus, corazoncillo de Masca|mat|needle|0.4|E|silver||pea|yellow|1-6|0.8|2|1.25|medium|brown|groundcover pot native-af z10-11
+Lotus campylocladus|Canary mountain trefoil, corazoncillo del monte|mat|three|0.5|E|grey||pea|yellow|3-7|0.6|2|0.9|medium|green|groundcover native-af z9-10
+Lotus hirsutus 'Lois'|Lois hairy canary clover, dwarf hairy canary clover|mound|three|0.8|S|grey||pea|white|6-9|1|1.5|1.25|fast|brown|groundcover native-eu z7-10
+Erica × griffithsii|Griffiths's heath, hybrid Mediterranean heath|bush|needle|0.3|E|green||panicle|pink|7-10|2.5|2.5|3.5|medium|brown|hedge z7-9
+Prunus lycioides|Zagros wild almond, thorny Persian almond, badamak|bush|spoon|0.7|D|grey||star|pink|3-4|5|5|9|slow|grey|native-as z7-9
+Pyrus bourgaeana|Iberian wild pear, piruétano, galapero|round|oval|1.75|D|green|yellow|flat|white|3-4|17|14|32|medium|dark|native-eu native-af z7-10
+Crataegus azarolus var. aronia|yellow azarole, spiny hawthorn, za'rur, Crataegus aronia|round|maple|1.5|D|grey|yellow|flat|white|3-5|14|13|26|slow|grey|edible medicinal native-as native-eu z7-10
+Crataegus pycnoloba|yellow-fruited Greek hawthorn, Peloponnese hawthorn|bush|maple|1|D|green|yellow|flat|white|5|8|8|14|slow|grey|edible native-eu z6-8
+Myrtus nivellei|Saharan myrtle, tefeltest|bush|linear|1.5|E|green||star|white|6-8|5|4|9|slow|brown|medicinal native-af z9-11
+Tamarix smyrnensis|Smyrna tamarisk, Turkish tamarisk, Tamarix hohenackeri|multi|scale|0.1|D|blue|yellow|panicle|pink|4-8|10|10|16|fast|red|screen native-as native-eu z7-9
+Tamarix hampeana|Hampe's tamarisk, almyriki|multi|scale|0.1|D|green|yellow|spike|white|4-6|11|10|18|fast|brown|screen native-as native-eu z8-10
+Tamarix dalmatica|Dalmatian tamarisk|multi|scale|0.1|D|green|yellow|spike|white|3-6|11|10|18|fast|dark|screen native-eu z8-10
+Tamarix boveana|taray, Bové's tamarisk|bush|scale|0.1|D|blue|yellow|spike|white|3-5|9|9|14|medium|brown|screen native-eu native-af z8-10
+Tamarix jordanis|Jordan tamarisk, eshel hayarden|multi|scale|0.1|S|green|yellow|panicle|white|4-10|15|13|26|fast|brown|screen native-as z8-11
+Tamarix passerinoides|abal tamarisk, sparrow-wort tamarisk|bush|scale|0.1|E|grey||spike|pink|9-12|6|6|10|medium|brown|native-as native-af z9-11
+Tamarix laxa|loose tamarisk, early tamarisk|bush|scale|0.1|D|blue|yellow|spike|pink|4-5|8|8|15|medium|brown|native-as native-eu z5-8
+Tamarix ramosissima 'Hulsdonk White'|Hulsdonk White tamarisk, white saltcedar|arch|scale|0.1|D|blue|yellow|plume|white|7-9|9|8|12|fast|brown|screen lawn z3-8
+Tamarix ramosissima 'Rosea'|rose saltcedar, rose tamarisk|arch|scale|0.1|D|blue|yellow|plume|rose|7-9|9|9|13|fast|brown|screen lawn z3-8
+Salix pedicellata subsp. canariensis|Canary willow, sauce canario, Salix canariensis|multi|lance|3|S|grey|yellow|catkin|yellow|12-3|15|12|30|fast|grey|screen native-af z9-11
+Limonium frutescens|siempreviva del Fraile, Teno shrub sea lavender|clump|oval|4|E|blue||panicle|violet|3-7|2|1.75|3|||native-af z10-11
+Hypericum coadunatum|pelotilla de risco, Gran Canaria cliff St John's wort|sprawl|oval|1|E|grey||star|yellow|3-6|1|2|1.5|medium|green|wall native-af z10-11
+Bencomia exstipulata|bencomia de cumbre, Teide bencomia|bush|pinnate|5|E|green||spike|green|3-5|4|3.5|7|slow|red|native-af z9-10
+Osyris lanceolata|African sandalwood, wild tamarisk osyris, bayón, Osyris quadripartita|bush|lance|1.5|E|green||star|green|4-8|7|6|13|slow|dark|medicinal native-af native-eu native-as z9-11
+Sonchus gummifer|cerraja de Tenerife, sticky Canary sow thistle|clump|cut|7|E|green||daisy|yellow|3-7|1.75|1.75|2.5|||native-af z9-11
+Convolvulus fruticulosus|correhuela fina, slender Canary bindweed|sprawl|oval|1|S|green||trumpet|lavender|3-7|1.5|3|2.5|medium|green|native-af z10-11
+Cheirolophus burchardii|cardomanso, Teno coastal knapweed|bush|lance|4|E|green||head|white|5-7|3|3|4|medium|brown|native-af z10-11
+Micromeria ericifolia|tomillo canario, Canary savory thyme, Micromeria varia|mat|oval|0.3|E|green||lip|pink|1-6|0.4|1.25|0.7|medium|brown|herb wall native-af z9-11
+Origanum dayi|desert oregano, Day's marjoram, ezovit Dayi|mound|oval|0.6|E|grey||spike|white|5-9|1.25|1.75|2|medium|brown|herb native-as z8-10
+Rhamnus lycioides subsp. graeca|Greek buckthorn, Palestine buckthorn, Rhamnus palaestina|bush|spoon|0.7|S|green|||||4.5|4.5|8|slow|grey|native-eu native-as z8-10
+Choisya × dewitteana 'Greenfingers'|Greenfingers Mexican orange|mound|hand|3|E|green||flat|white|4-9|3.5|3.5|4.5|medium|green|hedge native-na z7-10
+Choisya ternata 'Moonsleeper'|Moonsleeper Mexican orange, golden Mexican orange|mound|three|3|E|gold||flat|white|4-6|5|5|7|medium|green|hedge screen native-na z7-10
+Euphorbia clementei|Clemente's spurge, lechetrezna de los Alcornocales|clump|lance|2.5|E|green||head|yellow|4-7|2|1.75|2.75|||toxic native-eu native-af z8-10
+Helichrysum 'Schwefellicht'|Schwefellicht everlasting, sulphur light everlasting, Helichrysum 'Sulphur Light'|clump|linear|2|D|silver||flat|yellow|7-8|1.25|1|1.5|||cutflower z5-9
+Pistacia vera 'Antep'|Antep pistachio, Gaziantep pistachio, Uzun|round|pinnate|6|D|green|yellow|panicle|green|4-5|15|15|25|slow|grey|edible native-as z7-10
+Pistacia 'UCB-1'|UCB-1 pistachio, UCB1 pistachio rootstock|round|pinnate|7|D|green|orange|panicle|green|4-5|26|26|38|medium|grey|shade z7-10
+Bursera penicillata|torote copal, torote incienso|open|pinnate|7|D|green||star|white|6-7|14|13|28|medium|grey|native-na z10-12

@@ -1,4 +1,4 @@
-Picea abies|Norway spruce, Christmas tree, common spruce, European spruce, Picea excelsa|spire|needle|0.7|E|dark|||||60|28|110|medium|brown|screen shade native-eu z3-7
+Picea abies|Norway spruce, Christmas tree, common spruce, European spruce, Picea excelsa|spire|needle|0.7|E|dark|||||60|28|110|medium|brown|hedge screen shade native-eu z3-7
 Picea abies 'Acrocona'|Acrocona Norway spruce, red-cone Norway spruce, coned Norway spruce|spire|needle|0.7|E|dark|||||10|10|20|slow|brown|screen native-eu z3-7
 Picea abies 'Pusch'|Pusch Norway spruce, dwarf red-cone spruce|mound|needle|0.7|E|dark|||||2.5|3|4|slow|brown|pot native-eu z3-7
 Picea abies 'Argenteospica'|Argenteospica Norway spruce, white-tipped Norway spruce|spire|needle|0.7|E|dark|||||30|18|50|medium|brown|screen native-eu z3-7
@@ -62,7 +62,7 @@ Picea abies 'Pyramidata'|Pyramidata Norway spruce, pyramid Norway spruce|spire|n
 Picea abies 'Reflexa'|weeping Norway spruce, trailing Norway spruce, Reflexa Norway spruce|sprawl|needle|0.7|E|dark|||||2|10|4|slow|brown|groundcover native-eu z3-7
 Picea abies 'Remontii'|Remontii Norway spruce, dwarf Norway spruce|spire|needle|0.7|E|dark|||||5|4|15|slow|brown|pot native-eu z3-7
 Picea abies 'Repens'|creeping spruce, Repens Norway spruce|sprawl|needle|0.7|E|dark|||||1.5|6|2.5|slow|brown|groundcover native-eu z3-7
-Picea abies 'Rothenhaus'|Rothenhaus Norway spruce, weeping Norway spruce|weep|needle|0.7|E|dark|||||15|8|30|medium|brown|native-eu z3-7
+Picea abies 'Rothenhaus'|Rothenhaus Norway spruce, weeping Norway spruce, Rothenhausii|weep|needle|0.7|E|dark|||||15|8|30|medium|brown|native-eu z3-7
 Picea abies 'Rubra Spicata'|red-tipped Norway spruce, Rubra Spicata Norway spruce|spire|needle|0.7|E|dark|||||25|14|45|medium|brown|screen native-eu z3-7
 Picea abies 'Rydal'|Rydal Norway spruce, red-tipped Norway spruce|spire|needle|0.7|E|dark|||||10|7|20|slow|brown|screen native-eu z3-7
 Picea abies 'Sherwood Compact'|Sherwood Compact Norway spruce|mound|needle|0.7|E|dark|||||3|3|5|slow|brown|pot native-eu z3-7
@@ -143,7 +143,7 @@ Picea pungens 'Waldbrunn'|Waldbrunn blue spruce, dwarf blue spruce|mound|needle|
 Picea pungens 'Walnut Glen'|Walnut Glen blue spruce, gold and blue spruce|spire|needle|1.1|E|blue|||||6|5|12|slow|grey|native-na z2-7
 Picea pungens 'Wendy'|Wendy blue spruce|mound|needle|1.1|E|blue|||||2|3|4|slow|grey|pot native-na z2-7
 Picea laxa|white spruce, Canadian spruce, skunk spruce, cat spruce, Picea glauca, Picea alba|spire|needle|0.6|E|green|||||45|16|80|medium|grey|screen shade native-na z2-6
-Picea laxa 'Conica'|dwarf Alberta spruce, Alberta spruce, Christmas spruce, Picea glauca var. albertiana Conica, Conica white spruce, Picea glauca Conica|spire|needle|0.5|E|light|||||7|4|13|slow|grey|native-na z2-6
+Picea laxa 'Conica'|dwarf Alberta spruce, Alberta spruce, Christmas spruce, Picea glauca var. albertiana Conica, Conica white spruce, Picea glauca Conica|spire|needle|0.5|E|light|||||7|4|13|slow|grey|pot native-na z2-6
 Picea laxa 'Alberta Globe'|Alberta Globe white spruce, globe Alberta spruce, Picea glauca Alberta Globe|mound|needle|0.5|E|light|||||2.5|2.5|4|slow|grey|pot native-na z2-6
 Picea laxa 'Arneson's Blue Variegated'|Arneson's Blue Variegated white spruce, Arneson's Blue Alberta spruce, Picea glauca Arneson's Blue Variegated|spire|needle|0.5|E|blue|||||4|2.5|8|slow|grey|pot native-na z2-6
 Picea laxa 'Biesenthaler Frühling'|Biesenthaler Frühling white spruce, Biesenthal Spring spruce, Picea glauca Biesenthaler Frühling|spire|needle|0.5|E|light|||||4|3|7|slow|grey|pot native-na z2-6
@@ -200,7 +200,7 @@ Picea orientalis 'Bergman's Gem'|Bergman's Gem oriental spruce|mound|needle|0.3|
 Picea orientalis 'Connecticut Turnpike'|Connecticut Turnpike oriental spruce|spire|needle|0.3|E|dark|||||6|5|12|slow|brown|native-as z4-7
 Picea orientalis 'Early Gold'|Early Gold oriental spruce, spring gold oriental spruce|spire|needle|0.3|E|dark|||||25|11|50|slow|brown|screen native-as z4-7
 Picea orientalis 'Firefly'|Firefly oriental spruce, dwarf golden oriental spruce|spire|needle|0.3|E|gold|||||7|5|15|slow|brown|native-as z4-7
-Picea orientalis 'Gowdy'|Gowdy oriental spruce, narrow oriental spruce|flame|needle|0.3|E|dark|||||12|4|25|slow|brown|screen native-as z4-7
+Picea orientalis 'Gowdy'|Gowdy oriental spruce, narrow oriental spruce|flame|needle|0.3|E|dark|||||10|4|22|slow|brown|screen native-as z4-7
 Picea orientalis 'Gracilis'|Gracilis oriental spruce, dwarf oriental spruce|spire|needle|0.3|E|dark|||||10|8|18|slow|brown|screen native-as z4-7
 Picea orientalis 'Green Knight'|Green Knight oriental spruce, narrow oriental spruce|spire|needle|0.3|E|dark|||||15|6|30|medium|brown|screen native-as z4-7
 Picea orientalis 'Kenwith'|Kenwith oriental spruce|mound|needle|0.3|E|dark|||||2|2.5|4|slow|brown|pot native-as z4-7
@@ -213,7 +213,7 @@ Picea orientalis 'Pendula'|Pendula oriental spruce, weeping oriental spruce|spir
 Picea orientalis 'Shadow's Broom'|Shadow's Broom oriental spruce|bush|needle|0.3|E|dark|||||4|4|8|slow|brown|pot native-as z4-7
 Picea orientalis 'Silver Seedling'|Silver Seedling oriental spruce, white oriental spruce|spire|needle|0.3|E|light|||||3|2.5|6|slow|brown|pot native-as z4-7
 Picea orientalis 'Tom Thumb'|Tom Thumb oriental spruce, Tom Thumb Gold, golden globe oriental spruce|cushion|needle|0.3|E|gold|||||1.2|1.5|2|slow|brown|pot native-as z4-7
-Picea orientalis 'Wittboldt'|Wittboldt oriental spruce|spire|needle|0.3|E|dark|||||8|5|15|slow|brown|native-as z4-7
+Picea orientalis 'Wittboldt'|Wittboldt oriental spruce, Golden Start, Wittboldt Compact|spire|needle|0.3|E|dark|||||5|3.5|10|slow|brown|native-as z4-7
 Picea sitchensis|Sitka spruce, coast spruce, tideland spruce, silver spruce|spire|needle|0.8|E|blue|||||75|30|160|fast|grey|screen shade native-na z6-8
 Picea sitchensis 'Papoose'|Papoose Sitka spruce, Tenas, dwarf Sitka spruce|mound|needle|0.6|E|blue|||||4|4|8|slow|grey|pot native-na z6-8
 Picea sitchensis 'Silberzwerg'|Silberzwerg Sitka spruce, silver dwarf Sitka spruce|mound|needle|0.6|E|silver|||||2.5|3|5|slow|grey|pot native-na z6-8
@@ -347,7 +347,7 @@ Abies concolor 'Swift's Silver'|Swift's Silver white fir|spire|needle|1.8|E|silv
 Abies concolor 'Violacea'|purple-cone white fir, blue white fir, Violacea white fir|spire|needle|1.8|E|blue|||||35|16|75|medium|grey|screen native-na z4-7
 Abies concolor 'Violacea Prostrata'|Violacea Prostrata white fir, creeping blue white fir|sprawl|needle|1.8|E|blue|||||2|7|3|slow|grey|groundcover native-na z4-7
 Abies concolor 'Wattezii'|Wattezii white fir|spire|needle|1.8|E|silver|||||18|11|35|slow|grey|screen native-na z4-7
-Abies concolor 'Winter Gold'|Winter Gold white fir, Wintergold, golden white fir|spire|needle|1.8|E|gold|||||10|6|25|slow|grey|screen native-na z4-7
+Abies concolor 'Wintergold'|Wintergold white fir, Winter Gold white fir, golden white fir|spire|needle|1.8|E|light|||||8|5|18|slow|grey|screen native-na z4-7
 Abies balsamea|balsam fir, balm of Gilead, Christmas tree, eastern fir|spire|needle|0.8|E|dark|||||45|18|70|medium|grey|screen native-na z3-5
 Abies balsamea var. phanerolepis|Canaan fir, bracted balsam fir, blister pine|spire|needle|0.8|E|dark|||||40|18|65|medium|grey|screen native-na z4-6
 Abies balsamea 'Nana'|dwarf balsam fir, Nana balsam fir|mound|needle|0.5|E|dark|||||2|3|4|slow|grey|pot native-na z3-6
@@ -369,7 +369,7 @@ Abies fraseri 'Klein's Nest'|Klein's Nest Fraser fir, Kline's Nest, dwarf Fraser
 Abies fraseri 'Prostrata'|prostrate Fraser fir, Prostrata Fraser fir|sprawl|needle|0.6|E|dark|||||2.5|7|4|slow|grey|groundcover native-na z4-7
 Abies nordmanniana|Nordmann fir, Caucasian fir, Christmas tree|spire|needle|1.2|E|dark|||||50|22|110|medium|grey|screen shade native-eu native-as z4-7
 Abies nordmanniana subsp. equi-trojani|Turkish fir, Bornmueller's fir, Trojan fir, Abies bornmuelleriana, Abies equi-trojani|spire|needle|1.1|E|dark|||||45|20|90|medium|grey|screen native-as z5-7
-Abies nordmanniana 'Golden Spreader'|Golden Spreader Nordmann fir, Aurea Nana, golden Nordmann fir, dwarf golden fir|sprawl|needle|1|E|gold|||||2.5|4|5|slow|grey|groundcover native-as z4-7
+Abies nordmanniana 'Golden Spreader'|Golden Spreader Nordmann fir, Aurea Nana, golden Nordmann fir, dwarf golden fir|sprawl|needle|1|E|gold|||||3.5|5|6|slow|grey|groundcover native-as z4-7
 Abies nordmanniana 'Aurea'|Aurea Nordmann fir, golden Nordmann fir|spire|needle|1|E|gold|||||20|12|45|slow|grey|screen native-as z4-7
 Abies nordmanniana 'Barabits' Compact'|Barabits' Compact Nordmann fir, Barabits Compact|mound|needle|1|E|dark|||||4|5|7|slow|grey|pot native-as z4-7
 Abies nordmanniana 'Berlin'|Berlin Nordmann fir|mound|needle|1|E|dark|||||2.5|4|5|slow|grey|pot native-as z4-7
@@ -488,7 +488,7 @@ Abies beshanzuensis|Baishanzu fir|spire|needle|1.1|E|green|||||30|18|50|slow|gre
 Abies ziyuanensis|Ziyuan fir|spire|needle|1.2|E|dark|||||30|18|50|slow|grey|native-as z7-9
 Abies fanjingshanensis|Fanjingshan fir|spire|needle|1|E|dark|||||30|16|50|slow|grey|native-as z7-9
 Tsuga canadensis|eastern hemlock, Canadian hemlock, Canada hemlock, hemlock spruce, hemlock|spire|needle|0.5|E|dark|||||45|28|85|medium|brown|hedge screen shade native-na z3-7
-Tsuga canadensis 'Pendula'|weeping hemlock, Sargent's weeping hemlock, Sargentii, weeping Canadian hemlock, Pendula hemlock|weep|needle|0.4|E|green|||||7|12|15|slow|brown|native-na z4-7
+Tsuga canadensis 'Pendula'|weeping hemlock, Sargent's weeping hemlock, Sargentii, weeping Canadian hemlock, Pendula hemlock|weep|needle|0.4|E|green|||||8|15|15|slow|brown|native-na z4-7
 Tsuga canadensis 'Abbott's Pygmy'|Abbott's Pygmy hemlock, Abbott Pygmy|cushion|needle|0.4|E|green|||||0.8|1|1.5|slow|brown|pot native-na z4-7
 Tsuga canadensis 'Abbott's Weeping'|Abbott's Weeping hemlock|weep|needle|0.4|E|green|||||5|5|10|slow|brown|pot native-na z4-7
 Tsuga canadensis 'Albospica'|white-tipped hemlock, Albospica hemlock|spire|needle|0.4|E|light|||||10|7|20|slow|brown|screen native-na z4-7
@@ -507,7 +507,7 @@ Tsuga canadensis 'Compacta'|Compacta hemlock|spire|needle|0.4|E|green|||||10|9|1
 Tsuga canadensis 'Curly'|Curly hemlock|bush|needle|0.4|E|green|||||6|4|12|slow|brown|native-na z4-7
 Tsuga canadensis 'Dawsoniana'|Dawsoniana hemlock|bush|needle|0.4|E|green|||||6|9|10|slow|brown|native-na z4-7
 Tsuga canadensis 'Dwarf Whitetip'|Dwarf Whitetip hemlock, white-tipped hemlock|spire|needle|0.4|E|green|||||8|7|15|slow|brown|native-na z4-7
-Tsuga canadensis 'Monjers'|Emerald Fountain hemlock, Monjers|flame|needle|0.4|E|green|||||10|4|18|slow|brown|screen native-na z4-7
+Tsuga canadensis 'Monler'|Emerald Fountain hemlock, Monler hemlock, columnar Canadian hemlock|flame|needle|0.4|E|dark|||||8|3|14|slow|brown|screen native-na z4-7
 Tsuga canadensis 'Fantana'|Fantana hemlock|sprawl|needle|0.4|E|green|||||3|6|6|slow|brown|groundcover native-na z4-7
 Tsuga canadensis 'Fastigiata'|Fastigiata hemlock, columnar hemlock|flame|needle|0.4|E|green|||||25|8|45|medium|brown|screen native-na z4-7
 Tsuga canadensis 'Fremdii'|Fremdii hemlock|spire|needle|0.4|E|dark|||||15|10|30|slow|brown|screen native-na z4-7
@@ -515,7 +515,7 @@ Tsuga canadensis 'Frosty'|Frosty hemlock, white hemlock|mound|needle|0.4|E|varie
 Tsuga canadensis 'Geneva'|Geneva hemlock|spire|needle|0.4|E|green|||||8|7|18|slow|brown|native-na z4-7
 Tsuga canadensis 'Gentsch White'|white-tipped hemlock, Gentsch White Tip, Gentsch Variegated, Gentsch White hemlock|mound|needle|0.4|E|variegated|||||4|4.5|8|slow|brown|pot native-na z4-7
 Tsuga canadensis 'Golden Duchess'|Golden Duchess hemlock, golden weeping hemlock|sprawl|needle|0.4|E|gold|||||2.5|4|5|slow|brown|groundcover native-na z4-7
-Tsuga canadensis 'Golden Duke'|Golden Duke hemlock, golden hemlock|bush|needle|0.4|E|gold|||||5|4|9|slow|brown|pot native-na z4-7
+Tsuga canadensis 'Monjers'|Golden Duke hemlock, golden Canadian hemlock, Monjers hemlock|spire|needle|0.4|E|gold|||||7|5|14|slow|brown|pot native-na z4-7
 Tsuga canadensis 'Golden Splendor'|Golden Splendor hemlock, golden hemlock|spire|needle|0.4|E|gold|||||15|9|35|medium|brown|screen native-na z4-7
 Tsuga canadensis 'Gracilis'|Gracilis hemlock, dwarf hemlock|mound|needle|0.4|E|green|||||4|6|10|slow|brown|pot native-na z4-7
 Tsuga canadensis 'Green Cascade'|Green Cascade hemlock, weeping dwarf hemlock|weep|needle|0.4|E|green|||||4|5|7|slow|brown|pot native-na z4-7
@@ -587,7 +587,7 @@ Larix decidua 'Krejci'|Krejci European larch|mound|needle|1.2|D|light|gold||||3|
 Larix decidua 'Little Bogle'|Little Bogle European larch, dwarf European larch|open|needle|1.2|D|light|gold||||6|4|12|slow|grey|native-eu z3-6
 Larix decidua 'Puli'|Puli European larch, weeping larch|weep|needle|1.2|D|light|gold||||7|3|10|slow|grey|native-eu z3-6
 Larix decidua 'Repens'|Repens European larch, creeping larch|sprawl|needle|1.2|D|light|gold||||1.5|8|3|slow|grey|groundcover native-eu z3-6
-Larix decidua 'Varied Directions'|Varied Directions European larch, spreading weeping larch|sprawl|needle|1.2|D|light|gold||||6|15|10|fast|grey|native-eu z3-6
+Larix decidua 'Varied Directions'|Varied Directions European larch, spreading weeping larch, Larix × marschlinsii Varied Directions|sprawl|needle|1.2|D|light|gold||||7|12|10|fast|grey|native-eu z3-6
 Larix decidua var. polonica|Polish larch|spire|needle|1.1|D|light|gold||||55|25|95|fast|grey|native-eu z3-6
 Larix decidua var. carpatica|Carpathian larch, Sudeten larch|spire|needle|1.2|D|light|gold||||60|25|110|fast|grey|native-eu z3-6
 Larix kaempferi|Japanese larch, red larch, karamatsu, Larix leptolepis|spire|needle|1.4|D|blue|gold||||55|28|100|fast|brown|screen native-as z4-7
@@ -609,14 +609,14 @@ Larix kaempferi 'Hobbit'|Hobbit Japanese larch|mound|needle|1.2|D|blue|gold||||2
 Larix kaempferi 'Jakobsen's Pyramid'|Jakobsen's Pyramid Japanese larch, Jacobsen's Pyramid, columnar Japanese larch|flame|needle|1.2|D|green|gold||||15|4|28|medium|brown|screen native-as z4-7
 Larix kaempferi 'Little Blue Star'|Little Blue Star Japanese larch|mound|needle|1.2|D|blue|gold||||2.5|3|4|slow|brown|pot native-as z4-7
 Larix kaempferi 'Nana'|dwarf Japanese larch, Nana Japanese larch|mound|needle|1.2|D|blue|gold||||2|3|4|slow|brown|pot native-as z4-7
-Larix kaempferi 'Peve Tunnis'|Peve Tunnis Japanese larch|mound|needle|1.2|D|blue|gold||||3|3|5|slow|brown|pot native-as z4-7
+Larix kaempferi 'Peve Tunnis'|Peve Tunnis Japanese larch|cushion|needle|1.2|D|blue|gold||||1.5|2.5|3|slow|brown|pot native-as z4-7
 Larix kaempferi 'Swallow Falls'|Swallow Falls Japanese larch, creeping Japanese larch|sprawl|needle|1.2|D|blue|gold||||2|6|4|slow|brown|groundcover native-as z4-7
 Larix kaempferi 'Varley'|Varley Japanese larch|mound|needle|1.2|D|blue|gold||||2.5|3|4|slow|brown|pot native-as z4-7
 Larix kaempferi 'Wehlen'|Wehlen Japanese larch|mound|needle|1.2|D|blue|gold||||2.5|3|4|slow|brown|pot native-as z4-7
-Larix kaempferi 'Wolterdingen'|Wolterdingen Japanese larch, dwarf Japanese larch|mound|needle|1.2|D|blue|gold||||2.5|3.5|4|slow|brown|pot native-as z4-7
+Larix kaempferi 'Wolterdingen'|Wolterdingen Japanese larch, dwarf Japanese larch, Schneverdingen|mound|needle|1.2|D|blue|gold||||2|2.5|4|slow|brown|pot native-as z4-7
 Larix laricina|tamarack, American larch, eastern larch, hackmatack, black larch|spire|needle|0.9|D|light|gold||||42|18|70|medium|brown|water native-na z2-5
 Larix laricina 'Arethusa Bog'|Arethusa Bog tamarack, dwarf tamarack|sprawl|needle|0.7|D|green|gold||||3|5|5|slow|brown|groundcover native-na z2-5
-Larix laricina 'Blue Sparkler'|Blue Sparkler tamarack, dwarf blue tamarack|mound|needle|0.7|D|blue|gold||||3.5|3.5|6|slow|brown|pot native-na z2-5
+Larix laricina 'Blue Sparkler'|Blue Sparkler tamarack, dwarf blue tamarack|spire|needle|0.7|D|blue|gold||||4|3|8|slow|brown|pot native-na z2-5
 Larix laricina 'Deborah Waxman'|Deborah Waxman tamarack, compact tamarack|spire|needle|0.7|D|blue|gold||||5|4|11|slow|brown|pot native-na z2-5
 Larix laricina 'Lanark'|Lanark tamarack, creeping tamarack|sprawl|needle|0.7|D|green|gold||||1.5|4|2|slow|brown|groundcover native-na z2-5
 Larix laricina 'Newport Beauty'|Newport Beauty tamarack, dwarf tamarack|mound|needle|0.7|D|blue|gold||||2|2|3|slow|brown|pot native-na z2-5
@@ -634,7 +634,7 @@ Larix gmelinii var. principis-rupprechtii|Prince Rupprecht's larch, North China 
 Larix griffithii|Sikkim larch, Himalayan larch, langtang larch, Larix griffithiana|weep|needle|1.3|D|light|gold||||35|22|60|medium|brown|native-as z7-9
 Larix potaninii|Chinese larch, Sichuan larch|spire|needle|1|D|blue|gold||||35|20|65|medium|grey|native-as z5-7
 Larix mastersiana|Masters' larch, Masters larch|spire|needle|1|D|light|gold||||30|18|50|medium|grey|native-as z6-8
-Larix × pendula|weeping hybrid larch, Newfoundland larch|spire|needle|1.2|D|light|gold||||45|26|80|medium|brown|native-na z3-6
+Larix × pendula|weeping hybrid larch, Newfoundland larch|spire|needle|1.2|D|light|gold||||45|26|80|medium|brown|z3-6
 Pseudolarix amabilis|golden larch, Pseudolarix kaempferi, Chrysolarix|cedar|needle|2|D|light|gold||||35|32|65|slow|grey|shade native-as z4-7
 Pseudolarix amabilis 'Nana'|dwarf golden larch, Nana golden larch|bush|needle|1.5|D|light|gold||||3|4|6|slow|grey|pot native-as z5-7
 Cedrus atlantica|Atlas cedar|cedar|needle|0.8|E|green|||||55|38|110|medium|grey|shade native-af z6-9
@@ -664,7 +664,7 @@ Cedrus deodara 'Descanso Dwarf'|Descanso Dwarf deodar cedar, dwarf deodar|spire|
 Cedrus deodara 'Devinely Blue'|Devinely Blue deodar cedar, Divinely Blue, spreading blue deodar|sprawl|needle|1.5|E|blue|||||4|7|7|slow|grey|pot native-as z7-9
 Cedrus deodara 'Eisregen'|Eisregen deodar cedar, Ice Rain|weep|needle|1.5|E|blue|||||15|10|35|medium|grey|native-as z7-9
 Cedrus deodara 'Eiswinter'|Eiswinter deodar cedar|spire|needle|1.5|E|blue|||||18|9|40|medium|grey|screen native-as z7-9
-Cedrus deodara 'Feelin' Blue'|Feelin' Blue deodar cedar, Feeling Blue, spreading blue deodar, dwarf blue deodar|sprawl|needle|1.5|E|blue|||||2.5|6|5|slow|grey|groundcover native-as z7-9
+Cedrus deodara 'Feelin' Blue'|Feelin' Blue deodar cedar, Feeling Blue, spreading blue deodar, dwarf blue deodar|sprawl|needle|1.5|E|blue|||||2|6|4|slow|grey|groundcover native-as z7-9
 Cedrus deodara 'Gold Cascade'|Gold Cascade deodar cedar, golden weeping deodar|weep|needle|1.5|E|gold|||||4|3|8|slow|grey|pot native-as z7-9
 Cedrus deodara 'Gold Cone'|Gold Cone deodar cedar, golden deodar|spire|needle|1.5|E|gold|||||12|6|28|medium|grey|screen native-as z7-9
 Cedrus deodara 'Gold Mound'|Gold Mound deodar cedar, golden dwarf deodar|bush|needle|1.5|E|gold|||||5|5|10|slow|grey|pot native-as z7-9
@@ -720,7 +720,7 @@ Pseudotsuga menziesii 'Brevifolia'|Brevifolia Douglas fir, short-leaved Douglas 
 Pseudotsuga menziesii 'Compacta'|Compacta Douglas fir|spire|needle|0.9|E|green|||||10|7|20|slow|brown|screen native-na z5-7
 Pseudotsuga menziesii 'Densa'|Densa Douglas fir|bush|needle|0.9|E|green|||||3|4|6|slow|brown|pot native-na z5-7
 Pseudotsuga menziesii 'Elegans'|Elegans Douglas fir|spire|needle|0.9|E|blue|||||30|14|60|medium|brown|screen native-na z5-7
-Pseudotsuga menziesii 'Emerald Twister'|Emerald Twister Douglas fir, contorted Douglas fir|mound|needle|0.9|E|green|||||3|3|6|slow|brown|pot native-na z5-7
+Pseudotsuga menziesii 'Torquis'|Emerald Twister Douglas fir, corkscrew Douglas fir, contorted Douglas fir, Torquis Douglas fir|open|needle|0.9|E|dark|||||15|10|25|medium|brown|native-na z5-7
 Pseudotsuga menziesii 'Fastigiata'|columnar Douglas fir, Fastigiata Douglas fir|flame|needle|0.9|E|blue|||||30|9|60|medium|brown|screen native-na z5-7
 Pseudotsuga menziesii 'Fletcheri'|dwarf Douglas fir, Fletcher's Douglas fir, Fletcheri Douglas fir|bush|needle|0.9|E|blue|||||4|5.5|8|slow|brown|pot native-na z5-7
 Pseudotsuga menziesii 'Graceful Grace'|Graceful Grace Douglas fir, weeping Douglas fir|weep|needle|0.9|E|blue|||||20|7|45|fast|brown|native-na z5-7
@@ -740,7 +740,7 @@ Pseudotsuga menziesii 'Stairii'|Stairii Douglas fir, variegated Douglas fir|spir
 Pseudotsuga menziesii 'Tempelhof Compact'|Tempelhof Compact Douglas fir|mound|needle|0.9|E|green|||||3|4|5|slow|brown|pot native-na z5-7
 Pseudotsuga menziesii 'Vail'|Vail Douglas fir|mound|needle|0.9|E|green|||||3|3|5|slow|brown|pot native-na z5-7
 Pseudotsuga menziesii 'Virgata'|Virgata Douglas fir, snake branch Douglas fir|open|needle|0.9|E|green|||||25|13|50|medium|brown|native-na z5-7
-Pseudotsuga menziesii 'Waggin' Tongue'|Waggin' Tongue Douglas fir|mound|needle|0.9|E|green|||||3|3|5|slow|brown|pot native-na z5-7
+Pseudotsuga menziesii 'Waggin Tails'|Waggin' Tails Douglas fir, twisted dwarf Douglas fir|spire|needle|0.9|E|dark|||||9|6|13|slow|brown|native-na z5-7
 Pseudotsuga macrocarpa|bigcone Douglas fir, big-cone spruce, bigcone spruce|spire|needle|1.3|E|green|||||45|28|80|medium|brown|native-na z7-9
 Pseudotsuga japonica|Japanese Douglas fir, togasawara|spire|needle|0.9|E|green|||||35|22|60|slow|brown|native-as z6-8
 Pseudotsuga sinensis|Chinese Douglas fir, Taiwan Douglas fir, Pseudotsuga wilsoniana|spire|needle|1.1|E|green|||||35|22|65|medium|brown|native-as z7-9
@@ -751,18 +751,18 @@ Keteleeria fortunei|Fortune's keteleeria, Fortune keteleeria|cedar|needle|1|E|da
 Cathaya argyrophylla|cathaya, Cathay silver fir, yin shan|spire|needle|1.6|E|green|||||18|12|45|slow|grey|native-as z7-9
 Tsuga mertensiana 'Argentea'|Argentea mountain hemlock, silver mountain hemlock|spire|needle|0.6|E|silver|||||15|7|35|slow|brown|screen native-na z5-7
 Tsuga mertensiana 'Blue Star'|Blue Star mountain hemlock, blue mountain hemlock|spire|needle|0.6|E|silver|||||10|5|25|slow|brown|screen native-na z5-7
-Cedrus atlantica 'Silberspitz'|Silberspitz Atlas cedar, silver-tipped Atlas cedar|bush|needle|0.8|E|silver|||||8|6|16|slow|grey|native-af z6-9
+Cedrus atlantica 'Horstmann's Silberspitz'|Silberspitz Atlas cedar, silver-tipped Atlas cedar, Horstmann's Silberspitz Atlas cedar|spire|needle|0.8|E|silver|||||14|7|28|medium|grey|native-af z6-9
 Pinus sylvestris|Scots pine, Scotch pine, Christmas tree|pine|bundle|2.2|E|blue|||||50|30|80|medium|red|screen shade native-eu native-as z3-7
 Pinus sylvestris var. mongholica|Mongolian Scots pine, Mongolian pine|pine|bundle|2.5|E|green|||||45|28|75|medium|red|screen native-as z2-7
 Pinus sylvestris 'Watereri'|dwarf Scots pine, Waterer Scots pine, Pumila, Nana, Watereri Scots pine|bush|bundle|1.8|E|blue|||||8|9|20|slow|red|native-eu z3-7
 Pinus sylvestris 'Albyns'|Albyns Scots pine, Albyn, Albyn's Prostrate, creeping Scots pine|sprawl|bundle|1.8|E|blue|||||1|6|2|slow|red|groundcover native-eu z3-7
 Pinus sylvestris 'Argentea'|Argentea Scots pine, silver Scots pine|pine|bundle|1.8|E|silver|||||35|22|65|medium|red|native-eu z3-7
 Pinus sylvestris 'Argentea Compacta'|Argentea Compacta Scots pine|bush|bundle|1.8|E|blue|||||5|5|10|slow|red|pot native-eu z3-7
-Pinus sylvestris 'Aurea'|golden Scots pine, winter gold Scots pine, Aurea Scots pine|pine|bundle|1.8|E|lime|||||18|12|40|slow|red|native-eu z3-7
+Pinus sylvestris 'Aurea'|golden Scots pine, winter gold Scots pine, Aurea Scots pine|pine|bundle|1.8|E|light|||||18|12|40|slow|red|native-eu z3-7
 Pinus sylvestris 'Beuvronensis'|dwarf Scots pine, Beuvron pine, Beuvronensis Scots pine|mound|bundle|1.8|E|blue|||||3|4.5|7|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Bonna'|Bonna Scots pine, blue Scots pine|pine|bundle|1.8|E|blue|||||35|20|60|medium|red|native-eu z3-7
 Pinus sylvestris 'Burghfield'|Burghfield Scots pine|mound|bundle|1.8|E|blue|||||3|4|6|slow|red|pot native-eu z3-7
-Pinus sylvestris 'Chantry Blue'|Chantry Blue Scots pine, dwarf blue Scots pine|mound|bundle|1.8|E|blue|||||3.5|4|6|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Chantry Blue'|Chantry Blue Scots pine, dwarf blue Scots pine|bush|bundle|1.8|E|blue|||||5|4|12|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Compressa'|Compressa Scots pine, compressed Scots pine|flame|bundle|1.8|E|blue|||||4|1.3|8|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Doone Valley'|Doone Valley Scots pine, dwarf Scots pine|spire|bundle|1.8|E|blue|||||3.5|3|7|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Fastigiata'|columnar Scots pine, sentinel pine, pencil pine, Fastigiata Scots pine|flame|bundle|1.8|E|blue|||||18|4|30|medium|red|screen native-eu z3-7
@@ -771,8 +771,8 @@ Pinus sylvestris 'Frensham'|Frensham Scots pine|mound|bundle|1.8|E|blue|||||3|3|
 Pinus sylvestris 'Genevensis'|Genevensis Scots pine|mound|bundle|1.8|E|blue|||||3|5|6|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Glauca Nana'|dwarf blue Scots pine, Glauca Nana Scots pine|mound|bundle|1.8|E|blue|||||6|7|12|slow|red|native-eu z3-7
 Pinus sylvestris 'Globosa Viridis'|Globosa Viridis Scots pine, green globe Scots pine, Pinus nigra Globosa|mound|bundle|1.8|E|green|||||5|4.5|9|slow|red|pot native-eu z3-7
-Pinus sylvestris 'Gold Coin'|Gold Coin Scots pine, dwarf golden Scots pine|bush|bundle|1.8|E|lime|||||8|6|15|slow|red|native-eu z3-7
-Pinus sylvestris 'Gold Medal'|Gold Medal Scots pine, dwarf golden Scots pine|bush|bundle|1.8|E|lime|||||4|4|8|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Gold Coin'|Gold Coin Scots pine, dwarf golden Scots pine|bush|bundle|1.8|E|light|||||8|6|15|slow|red|native-eu z3-7
+Pinus sylvestris 'Gold Medal'|Gold Medal Scots pine, dwarf golden Scots pine|bush|bundle|1.8|E|light|||||4|4|8|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Grand Rapids'|Grand Rapids Scots pine|bush|bundle|1.8|E|blue|||||5|5|10|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Hillside Creeper'|creeping Scots pine, prostrate Scots pine, Hillside Creeper Scots pine|sprawl|bundle|1.8|E|green|||||1.2|9|2.5|medium|red|groundcover native-eu z3-7
 Pinus sylvestris 'Inverleith'|Inverleith Scots pine, variegated Scots pine|pine|bundle|1.8|E|variegated|||||12|9|30|slow|red|native-eu z3-7
@@ -783,7 +783,7 @@ Pinus sylvestris 'Little Ann'|Little Ann Scots pine|mound|bundle|1.8|E|blue|||||
 Pinus sylvestris 'Lodge Hill'|Lodge Hill Scots pine|mound|bundle|1.8|E|blue|||||2.5|3|5|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Longmoor'|Longmoor Scots pine|mound|bundle|1.8|E|blue|||||2|3|4|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Mitsch Weeping'|Mitsch Weeping Scots pine, weeping Scots pine|weep|bundle|1.8|E|blue|||||5|7|12|slow|red|pot native-eu z3-7
-Pinus sylvestris 'Moseri'|Moseri Scots pine, Moser's golden pine, Pinus nigra Moseri|mound|bundle|1.8|E|lime|||||4|4|8|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Moseri'|Moseri Scots pine, Moser's golden pine, Pinus nigra Moseri|mound|bundle|1.8|E|light|||||4|4|8|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Nisbet's Gem'|Nisbet's Gem Scots pine|spire|bundle|1.8|E|blue|||||5|4|11|slow|red|pot native-eu z3-7
 Pinus sylvestris 'Norske Typ'|Norske Typ Scots pine, Norwegian Scots pine|pine|bundle|1.8|E|blue|||||25|14|50|medium|red|native-eu z3-7
 Pinus sylvestris 'Pendula'|weeping Scots pine, Pendula Scots pine|weep|bundle|1.8|E|blue|||||8|8|16|slow|red|native-eu z3-7
@@ -795,11 +795,11 @@ Pinus sylvestris 'Saxatilis'|Saxatilis Scots pine, rock Scots pine|sprawl|bundle
 Pinus sylvestris 'Sentinel'|Sentinel Scots pine, columnar Scots pine|flame|bundle|1.8|E|blue|||||10|3|20|slow|red|screen native-eu z3-7
 Pinus sylvestris 'Spaan's Slow Column'|Spaan's Slow Column Scots pine, columnar dwarf Scots pine|flame|bundle|1.8|E|green|||||9|2.5|18|slow|red|native-eu z3-7
 Pinus sylvestris 'Tabuliformis'|Tabuliformis Scots pine, flat-topped Scots pine|sprawl|bundle|1.8|E|blue|||||4|9|9|slow|red|pot native-eu z3-7
-Pinus sylvestris 'Trollguld'|Trollguld Scots pine, Troll's Gold, golden Scots pine|bush|bundle|1.8|E|lime|||||6|4|14|slow|red|native-eu z3-7
+Pinus sylvestris 'Trollguld'|Trollguld Scots pine, Troll's Gold, golden Scots pine|bush|bundle|1.8|E|gold|||||4|3.5|9|slow|red|native-eu z3-7
 Pinus sylvestris 'Umbraculifera'|Umbraculifera Scots pine, umbrella Scots pine|mound|bundle|1.8|E|blue|||||7|8|14|slow|red|native-eu z3-7
 Pinus sylvestris 'Variegata'|Variegata Scots pine, variegated Scots pine|pine|bundle|1.8|E|light|||||20|14|40|slow|red|native-eu z3-7
 Pinus sylvestris 'Windsor'|Windsor Scots pine|cushion|bundle|1.8|E|blue|||||1.5|2|3|slow|red|pot native-eu z3-7
-Pinus strobus|eastern white pine, white pine, Weymouth pine, northern white pine, soft pine|pine|bundle|4|E|green|||||60|32|110|fast|grey|screen shade native-na z3-8
+Pinus strobus|eastern white pine, white pine, Weymouth pine, northern white pine, soft pine|pine|bundle|4|E|green|||||60|32|110|fast|grey|hedge screen shade native-na z3-8
 Pinus strobus 'Fastigiata'|columnar white pine, pillar white pine, Fastigiata white pine|flame|bundle|3.5|E|green|||||38|12|70|medium|grey|screen native-na z3-8
 Pinus strobus 'Pendula'|weeping white pine, Pendula white pine|weep|bundle|3.5|E|green|||||9|12|18|medium|grey|native-na z3-8
 Pinus strobus 'Alba'|Alba white pine, Nivea, silver white pine|pine|bundle|3.5|E|silver|||||35|20|65|medium|grey|native-na z3-8
@@ -847,7 +847,7 @@ Pinus strobus 'Secrest'|Secrest white pine|mound|bundle|3.5|E|green|||||5|6|10|s
 Pinus strobus 'Shaggy Dog'|Shaggy Dog white pine|mound|bundle|3.5|E|green|||||4|5|8|slow|grey|pot native-na z3-8
 Pinus strobus 'Soft Touch'|Soft Touch white pine, dwarf blue white pine|mound|bundle|3.5|E|blue|||||2|3|4|slow|grey|pot native-na z3-8
 Pinus strobus 'Squiggles'|Squiggles white pine|bush|bundle|3.5|E|green|||||5|5|10|slow|grey|pot native-na z3-8
-Pinus strobus 'Stowe Pillar'|columnar white pine, narrow white pine, Stowe Pillar white pine|flame|bundle|3.5|E|green|||||22|4|45|medium|grey|screen native-na z3-8
+Pinus strobus 'Stowe Pillar'|columnar white pine, narrow white pine, Stowe Pillar white pine|flame|bundle|3.5|E|green|||||20|5|35|medium|grey|screen native-na z3-8
 Pinus strobus 'Tiny Kurls'|Tiny Kurls white pine, curly dwarf white pine|bush|bundle|3.5|E|green|||||5|4.5|10|slow|grey|pot native-na z3-8
 Pinus strobus 'Torulosa'|twisted white pine, Torulosa white pine|open|bundle|3.5|E|blue|||||18|12|40|medium|grey|native-na z3-8
 Pinus strobus 'UConn'|UConn white pine, dwarf white pine|mound|bundle|3.5|E|green|||||10|10|20|medium|grey|native-na z3-8
@@ -885,11 +885,11 @@ Pinus mugo|mugo pine, mountain pine, dwarf mountain pine, Swiss mountain pine, m
 Pinus mugo 'Pumilio'|dwarf mugo pine, dwarf mountain pine, Pinus mugo var. pumilio, Pumilio Group, Pumilio mugo pine|mound|bundle|1.3|E|dark|||||4|6|8|slow|brown|pot native-eu z2-7
 Pinus mugo 'Mops'|Mops mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||3|3.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Allgäu'|Allgäu mugo pine, Allgau|mound|bundle|1.3|E|dark|||||3|4|5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Amber Gold'|Amber Gold mugo pine, golden mugo pine|mound|bundle|1.3|E|lime|||||3|3.5|5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Aurea'|Aurea mugo pine, golden mugo pine|mound|bundle|1.3|E|lime|||||4|5|8|slow|brown|pot native-eu z2-7
+Pinus mugo 'Amber Gold'|Amber Gold mugo pine, golden mugo pine|mound|bundle|1.3|E|light|||||3|3.5|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Aurea'|Aurea mugo pine, golden mugo pine|mound|bundle|1.3|E|light|||||4|5|8|slow|brown|pot native-eu z2-7
 Pinus mugo 'Benjamin'|Benjamin mugo pine, dwarf mugo pine|cushion|bundle|1.3|E|dark|||||1.5|2|2.5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Big Tuna'|Big Tuna mugo pine, upright mugo pine|bush|bundle|1.3|E|dark|||||7|5|13|slow|brown|native-eu z2-7
-Pinus mugo 'Carsten'|golden mugo pine, Carsten's Wintergold, Carstens Wintergold, Carsten mugo pine|mound|bundle|1.3|E|lime|||||2|3|4|slow|brown|pot native-eu z2-7
+Pinus mugo 'Carstens'|golden mugo pine, Carstens mugo pine, Carsten's Wintergold, Carstens Wintergold, Carsten|mound|bundle|1.3|E|light|||||2|3|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Columnaris'|Columnaris mugo pine, columnar mugo pine|flame|bundle|1.3|E|dark|||||7|3|13|slow|brown|native-eu z2-7
 Pinus mugo 'Compacta'|Compacta mugo pine, compact mugo pine|mound|bundle|1.3|E|dark|||||4|5|6|slow|brown|pot native-eu z2-7
 Pinus mugo 'Corley's Mat'|Corley's Mat mugo pine, creeping mugo pine|sprawl|bundle|1.3|E|dark|||||1.5|6|2.5|slow|brown|groundcover native-eu z2-7
@@ -897,17 +897,17 @@ Pinus mugo 'Fischleinboden'|Fischleinboden mugo pine|mound|bundle|1.3|E|dark||||
 Pinus mugo 'Frisia'|Frisia mugo pine|bush|bundle|1.3|E|dark|||||5|4|9|slow|brown|pot native-eu z2-7
 Pinus mugo 'Fructata'|Fructata mugo pine, coned mugo pine|bush|bundle|1.3|E|dark|||||5|5|9|slow|brown|pot native-eu z2-7
 Pinus mugo 'Gnom'|Gnom mugo pine, gnome mugo pine|mound|bundle|1.3|E|dark|||||4|5|7|slow|brown|pot native-eu z2-7
-Pinus mugo 'Golden Glow'|Golden Glow mugo pine, golden mugo pine|mound|bundle|1.3|E|lime|||||3|3.5|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Golden Glow'|Golden Glow mugo pine, golden mugo pine|mound|bundle|1.3|E|light|||||3|3.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Green Candle'|Green Candle mugo pine|bush|bundle|1.3|E|dark|||||5|4|9|slow|brown|pot native-eu z2-7
 Pinus mugo 'Hesse'|Hesse mugo pine|mound|bundle|1.3|E|dark|||||2.5|4|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Humpy'|Humpy mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||1.8|2.5|3.5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Jakobsen'|Jakobsen mugo pine, bonsai mugo pine|bush|bundle|1.3|E|dark|||||3.3|4.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Kissen'|Kissen mugo pine, cushion mugo pine|cushion|bundle|1.3|E|dark|||||1.3|2|2.5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Klostergrün'|Klostergrün mugo pine, Klostergrun|mound|bundle|1.3|E|dark|||||2|3|4|slow|brown|pot native-eu z2-7
+Pinus mugo 'Klostergrün'|Klostergrün mugo pine, Klostergrun, Klosterkötter|mound|bundle|1.3|E|dark|||||2|3|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Kobold'|Kobold mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||3|4|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Krauskopf'|Krauskopf mugo pine|mound|bundle|1.3|E|dark|||||2|4|3.5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Laurin'|Laurin mugo pine|mound|bundle|1.3|E|dark|||||3|3|5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Little Gold Star'|Little Gold Star mugo pine, golden mugo pine|mound|bundle|1.3|E|lime|||||2.5|3|4|slow|brown|pot native-eu z2-7
+Pinus mugo 'Little Gold Star'|Little Gold Star mugo pine, golden mugo pine|mound|bundle|1.3|E|light|||||2.5|3|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Little Lady'|Little Lady mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||1.8|2.5|3|slow|brown|pot native-eu z2-7
 Pinus mugo 'March'|March mugo pine|mound|bundle|1.3|E|dark|||||2.5|3|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Michelle'|Michelle mugo pine|mound|bundle|1.3|E|dark|||||2|2.5|3.5|slow|brown|pot native-eu z2-7
@@ -915,15 +915,15 @@ Pinus mugo 'Mini Mops'|Mini Mops mugo pine|cushion|bundle|1.3|E|dark|||||1.5|2|2
 Pinus mugo 'Minikin'|Minikin mugo pine|cushion|bundle|1.3|E|dark|||||1|1.6|2|slow|brown|pot native-eu z2-7
 Pinus mugo 'Mitsch Mini'|Mitsch Mini mugo pine|cushion|bundle|1.3|E|dark|||||1.2|2|2.5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Mumpitz'|Mumpitz mugo pine|mound|bundle|1.3|E|dark|||||3|3|5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Northern Lights'|Northern Lights mugo pine, golden mugo pine|mound|bundle|1.3|E|lime|||||2.5|3|5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Ophir'|golden mugo pine, winter gold mugo pine, Ophir mugo pine|mound|bundle|1.3|E|lime|||||2.5|3.5|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Northern Lights'|Northern Lights mugo pine, golden mugo pine|mound|bundle|1.3|E|light|||||2.5|3|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Ophir'|golden mugo pine, winter gold mugo pine, Ophir mugo pine|mound|bundle|1.3|E|light|||||2.5|3.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Oregon Jade'|Oregon Jade mugo pine|mound|bundle|1.3|E|green|||||2.5|3.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Pal Maleter'|Pal Maleter mugo pine, Pál Maléter, gold-tipped mugo pine|bush|bundle|1.3|E|light|||||4|4|8|slow|brown|pot native-eu z2-7
 Pinus mugo 'Paul's Dwarf'|Paul's Dwarf mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||2|3|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Picobello'|Picobello mugo pine|cushion|bundle|1.3|E|dark|||||1.4|2|2.5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Prostrata'|Prostrata mugo pine, creeping mugo pine|sprawl|bundle|1.3|E|dark|||||2|6|3|slow|brown|groundcover native-eu z2-7
 Pinus mugo 'Rock Garden'|Rock Garden mugo pine|mound|bundle|1.3|E|dark|||||2|3|4|slow|brown|pot native-eu z2-7
-Pinus mugo 'Schweizer Tourist'|Schweizer Tourist mugo pine, Swiss Tourist|bush|bundle|1.3|E|dark|||||3|3|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Schweizer Tourist'|Schweizer Tourist mugo pine, Swiss Tourist|mound|bundle|1.3|E|light|||||2.5|3.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Sherwood Compact'|Sherwood Compact mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||2.5|3|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Slowmound'|Slowmound mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||2.5|3.5|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Spaan'|Spaan mugo pine|cushion|bundle|1.3|E|dark|||||1.5|3|2.5|slow|brown|pot native-eu z2-7
@@ -934,9 +934,9 @@ Pinus mugo 'Trompenburg'|Trompenburg mugo pine|mound|bundle|1.3|E|dark|||||3|6|5
 Pinus mugo 'Valley Cushion'|Valley Cushion mugo pine, dwarf mugo pine|cushion|bundle|1.3|E|dark|||||1.2|2|2.5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Varella'|Varella mugo pine, globe mugo pine|mound|bundle|1.3|E|dark|||||2.5|2.8|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'White Bud'|White Bud mugo pine, white-bud mugo pine, White Bud mountain pine|mound|bundle|1.3|E|dark|||||3|4|5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Winter Gold'|Winter Gold mugo pine, Wintergold, golden mugo pine|mound|bundle|1.3|E|lime|||||3|4.5|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Winter Gold'|Winter Gold mugo pine, Wintergold, golden mugo pine|mound|bundle|1.3|E|light|||||3|4.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Winzig'|Winzig mugo pine|cushion|bundle|1.3|E|dark|||||1|1.4|1.5|slow|brown|pot native-eu z2-7
-Pinus mugo 'Zundert'|Zundert mugo pine, golden mugo pine|mound|bundle|1.3|E|lime|||||3|3.5|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Zundert'|Zundert mugo pine, golden mugo pine|mound|bundle|1.3|E|light|||||3|3.5|5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Zwergkugel'|Zwergkugel mugo pine, globe mugo pine|mound|bundle|1.3|E|dark|||||2|2.5|3.5|slow|brown|pot native-eu z2-7
 Pinus thunbergii|Japanese black pine, black pine, kuromatsu, bonsai pine, Pinus thunbergiana|pine|bundle|4|E|dark|||||28|22|60|medium|dark|screen native-as z5-9
 Pinus thunbergii 'Thunderhead'|Thunderhead pine, Thunderhead Japanese black pine|bush|bundle|2.8|E|dark|||||8|11|16|medium|dark|native-as z5-8
@@ -958,14 +958,14 @@ Pinus thunbergii 'Yatsubusa'|Yatsubusa Japanese black pine, dwarf Japanese black
 Pinus densiflora|Japanese red pine, akamatsu, Korean red pine, sonamu|pine|bundle|4|E|green|||||38|35|70|medium|red|shade native-as z4-7
 Pinus densiflora 'Umbraculifera'|Tanyosho pine, Japanese umbrella pine, table pine, Tagyosho, Umbraculifera Japanese red pine|umbrella|bundle|3|E|green|||||12|15|22|slow|red|shade native-as z4-7
 Pinus densiflora 'Alice Verkade'|Alice Verkade Japanese red pine, dwarf Japanese red pine|mound|bundle|3|E|green|||||4|5|7|slow|red|pot native-as z4-7
-Pinus densiflora 'Aurea'|Aurea Japanese red pine, golden Japanese red pine|pine|bundle|3|E|lime|||||15|12|30|slow|red|native-as z4-7
+Pinus densiflora 'Aurea'|Aurea Japanese red pine, golden Japanese red pine|pine|bundle|3|E|light|||||15|12|30|slow|red|native-as z4-7
 Pinus densiflora 'Burke's Red Variegated'|Burke's Red Variegated Japanese red pine, dragon's eye red pine, variegated Japanese red pine|pine|bundle|3|E|striped|||||15|12|30|slow|red|native-as z4-7
 Pinus densiflora 'Cesarini's Variegated'|Cesarini's Variegated Japanese red pine, variegated Japanese red pine|pine|bundle|3|E|striped|||||10|8|22|slow|red|native-as z4-7
 Pinus densiflora 'Globosa'|Globosa Japanese red pine, globe Japanese red pine|mound|bundle|3|E|green|||||5|6|10|slow|red|pot native-as z4-7
 Pinus densiflora 'Golden Ghost'|Golden Ghost Japanese red pine, variegated Japanese red pine|pine|bundle|3|E|striped|||||12|10|25|slow|red|native-as z4-7
 Pinus densiflora 'Haybud'|Haybud Japanese red pine|pine|bundle|3|E|green|||||18|15|35|medium|red|native-as z4-7
 Pinus densiflora 'Heavy Bud'|Heavy Bud Japanese red pine, dwarf Japanese red pine|mound|bundle|3|E|green|||||4|5|9|slow|red|pot native-as z4-7
-Pinus densiflora 'Jane Kluis'|Jane Kluis pine, dwarf Japanese red pine, Jane Kluis Japanese red pine|mound|bundle|3|E|dark|||||3|4.5|5|slow|red|pot native-as z4-7
+Pinus densiflora 'Jane Kluis'|Jane Kluis pine, dwarf Japanese red pine, Jane Kluis Japanese red pine, Pinus × densithunbergii Jane Kluis|mound|bundle|3|E|dark|||||3|4.5|5|slow|red|pot native-as z4-7
 Pinus densiflora 'Jim Cross'|Jim Cross Japanese red pine|mound|bundle|3|E|green|||||3|4|6|slow|red|pot native-as z4-7
 Pinus densiflora 'Little Christopher'|Little Christopher Japanese red pine|mound|bundle|3|E|green|||||2|2.5|4|slow|red|pot native-as z4-7
 Pinus densiflora 'Low Glow'|Low Glow pine, dwarf Japanese red pine, Low Glow Japanese red pine|mound|bundle|3|E|light|||||3|5|5|slow|red|pot native-as z4-7
@@ -1051,7 +1051,7 @@ Pinus pumila 'Jermyns'|Jermyns Japanese stone pine|mound|bundle|2.3|E|blue|||||2
 Pinus pumila 'Säntis'|Säntis Japanese stone pine, Santis, Saentis|bush|bundle|2.3|E|blue|||||3|4|7|slow|grey|pot native-as z4-6
 Pinus pumila 'Saphir'|Saphir Japanese stone pine|mound|bundle|2.3|E|blue|||||2.5|3|5|slow|grey|pot native-as z4-6
 Pinus flexilis|limber pine, Rocky Mountain white pine|pine|bundle|2.6|E|blue|||||30|20|55|slow|grey|screen native-na z4-7
-Pinus flexilis 'Vanderwolf's Pyramid'|Vanderwolf's Pyramid pine, Vanderwolf limber pine, Vanderwolf pine, Vanderwolf's Pyramid limber pine|pine|bundle|2.8|E|blue|||||22|13|38|medium|grey|screen street native-na z4-7
+Pinus flexilis 'Vanderwolf's Pyramid'|Vanderwolf's Pyramid pine, Vanderwolf limber pine, Vanderwolf pine, Vanderwolf's Pyramid limber pine|pine|bundle|2.8|E|blue|||||25|14|45|medium|grey|screen street native-na z4-7
 Pinus flexilis 'Bergman's Dwarf'|Bergman's Dwarf limber pine|mound|bundle|2.8|E|blue|||||3|3.5|6|slow|grey|pot native-na z4-7
 Pinus flexilis 'Cesarini Blue'|Cesarini Blue limber pine, blue limber pine|spire|bundle|2.8|E|silver|||||16|7|32|slow|grey|screen native-na z4-7
 Pinus flexilis 'Extra Blue'|Extra Blue limber pine, blue limber pine|pine|bundle|2.8|E|silver|||||16|10|32|medium|grey|native-na z4-7
@@ -1135,7 +1135,7 @@ Pinus jeffreyi 'Joppi'|Joppi Jeffrey pine, dwarf Jeffrey pine|mound|bundle|7|E|g
 Pinus contorta|shore pine, beach pine, coast pine, lodgepole pine, twisted pine|pine|bundle|1.8|E|dark|||||25|20|50|medium|brown|screen native-na z6-8
 Pinus contorta var. latifolia|lodgepole pine, Rocky Mountain lodgepole pine|pine|bundle|2.3|E|green|||||45|15|80|medium|brown|screen native-na z4-7
 Pinus contorta var. murrayana|Sierra lodgepole pine, tamarack pine|pine|bundle|2.2|E|green|||||45|16|85|medium|brown|native-na z5-7
-Pinus contorta 'Chief Joseph'|golden lodgepole pine, winter gold lodgepole pine, Chief Joseph lodgepole pine|pine|bundle|1.8|E|lime|||||6|4|15|slow|brown|native-na z5-8
+Pinus contorta 'Chief Joseph'|golden lodgepole pine, winter gold lodgepole pine, Chief Joseph lodgepole pine|pine|bundle|1.8|E|light|||||6|4|12|slow|brown|native-na z5-8
 Pinus contorta 'Compacta'|Compacta lodgepole pine|bush|bundle|1.8|E|green|||||6|5|14|slow|brown|native-na z5-8
 Pinus contorta 'Frisian Gold'|Frisian Gold lodgepole pine, dwarf golden shore pine|mound|bundle|1.8|E|gold|||||3|3.5|5|slow|brown|pot native-na z5-8
 Pinus contorta 'Spaan's Dwarf'|dwarf shore pine, Spaan's Dwarf lodgepole pine|bush|bundle|1.8|E|dark|||||4|4|9|slow|brown|pot native-na z5-8
@@ -1157,7 +1157,7 @@ Pinus rigida|pitch pine|open|bundle|4|E|green|||||40|30|65|medium|brown|native-n
 Pinus rigida 'Sand Beach'|Sand Beach pitch pine, creeping pitch pine|sprawl|bundle|3|E|green|||||1.5|8|3|slow|brown|groundcover native-na z4-7
 Pinus rigida 'Sherman Eddy'|dwarf pitch pine, Little Giant, Sherman Eddy pitch pine|bush|bundle|3|E|green|||||8|6|15|slow|brown|native-na z4-7
 Pinus virginiana|Virginia pine, scrub pine, Jersey pine, Christmas tree|open|bundle|2.2|E|green|||||32|25|60|medium|brown|screen native-na z4-8
-Pinus virginiana 'Wate's Golden'|winter gold Virginia pine, Wates Golden, Wate's Golden Virginia pine|pine|bundle|2|E|lime|||||14|10|28|slow|brown|native-na z5-8
+Pinus virginiana 'Wate's Golden'|winter gold Virginia pine, Wates Golden, Wate's Golden Virginia pine|pine|bundle|2|E|light|||||14|10|28|slow|brown|native-na z5-8
 Pinus virginiana 'Driscoll'|Driscoll Virginia pine, dwarf Virginia pine|bush|bundle|2|E|green|||||5|5|10|slow|brown|pot native-na z5-8
 Pinus virginiana 'Nashawena'|Nashawena Virginia pine, dwarf Virginia pine|mound|bundle|2|E|green|||||4|5|8|slow|brown|pot native-na z5-8
 Pinus × murraybanksiana|lodgepole-jack pine hybrid|pine|bundle|1.8|E|green|||||38|18|65|medium|brown|native-na z3-6
@@ -1201,7 +1201,7 @@ Pinus maximartinezii|bigcone pinyon, Martinez pinyon, blue pinyon, Maxipiñon|op
 Pinus nelsonii|Nelson's pinyon, Nelson pinyon|bush|bundle|2.5|E|green|||||12|12|25|slow|grey|edible native-na z8-10
 Pinus rzedowskii|Rzedowski's pine|pine|bundle|3.5|E|green|||||28|20|60|medium|brown|native-na z9-11
 Pinus pinea|Italian stone pine, stone pine, umbrella pine, Mediterranean stone pine, parasol pine, pinolo|umbrella|bundle|5|E|green|||||42|42|75|medium|red|shade street edible native-eu z8-10
-Pinus halepensis|Aleppo pine, Jerusalem pine|open|bundle|3|E|light|||||40|32|70|fast|grey|shade native-eu z8-11
+Pinus halepensis|Aleppo pine, Jerusalem pine|open|bundle|3|E|light|||||40|32|70|fast|grey|native-af shade native-eu z8-11
 Pinus brutia|Turkish pine, Calabrian pine, East Mediterranean pine|pine|bundle|5|E|green|||||45|30|85|fast|red|shade native-as native-eu z7-10
 Pinus brutia var. eldarica|Afghan pine, Eldarica pine, Mondell pine, Pinus eldarica, Quetta pine|pine|bundle|4.5|E|green|||||40|22|65|fast|brown|screen native-as z6-9
 Pinus brutia var. pityusa|Pitsunda pine, Pityusa pine, Pinus pityusa|pine|bundle|5|E|green|||||42|28|75|medium|brown|native-as native-eu z7-9
@@ -1288,7 +1288,7 @@ Picea abies 'Pyramidalis Gracilis'|Pyramidalis Gracilis Norway spruce|bush|needl
 Picea abies 'Veitchii'|Veitchii Norway spruce|mound|needle|0.6|E|dark|||||3|3.5|6|slow|brown|pot native-eu z3-7
 Picea abies 'Wagner'|Wagner Norway spruce|cushion|needle|0.6|E|dark|||||1|1.3|2|slow|brown|pot native-eu z3-7
 Picea pungens 'Blaukissen'|Blaukissen blue spruce, Blue Cushion|cushion|needle|0.9|E|blue|||||1|1.4|2|slow|grey|pot native-na z3-7
-Picea pungens 'Blue Kiss'|Blue Kiss blue spruce|mound|needle|0.9|E|blue|||||4|4|8|slow|grey|pot native-na z3-7
+Picea pungens 'Blue Kiss'|Blue Kiss blue spruce|mound|needle|0.9|E|blue|||||4|6|8|slow|grey|pot native-na z3-7
 Picea pungens 'Blue Stoplight'|Blue Stoplight blue spruce|cushion|needle|0.9|E|blue|||||1.2|1.6|2.5|slow|grey|pot native-na z3-7
 Picea pungens 'C Blue'|C Blue blue spruce|spire|needle|0.9|E|blue|||||2.5|1.5|6|slow|grey|pot native-na z3-7
 Picea pungens 'Early Cones'|Early Cones blue spruce, coned dwarf blue spruce|spire|needle|0.9|E|blue|||||8|6|16|slow|grey|native-na z3-7
@@ -1303,11 +1303,11 @@ Pinus sylvestris 'Silver Column'|Silver Column Scots pine, columnar Scots pine|f
 Pinus sylvestris 'Viridis Compacta'|Viridis Compacta Scots pine, green dwarf Scots pine|bush|bundle|1.8|E|green|||||4|3.5|8|slow|red|pot native-eu z3-7
 Pinus sylvestris var. hamata|Caucasian Scots pine, Crimean Scots pine, Turkish Scots pine|pine|bundle|2|E|blue|||||45|28|75|medium|red|native-as native-eu z4-7
 Pinus sylvestris var. lapponica|Lapland pine, Lapland Scots pine|pine|bundle|1.6|E|green|||||35|16|60|slow|red|native-eu z2-5
-Pinus mugo 'Aurea Fastigiata'|Aurea Fastigiata mugo pine, golden columnar mugo pine|flame|bundle|1.3|E|lime|||||5|2|9|slow|brown|pot native-eu z2-7
+Pinus mugo 'Aurea Fastigiata'|Aurea Fastigiata mugo pine, golden columnar mugo pine|flame|bundle|1.3|E|light|||||5|2|9|slow|brown|pot native-eu z2-7
 Pinus mugo 'Dave's Choice'|Dave's Choice mugo pine, dwarf mugo pine|cushion|bundle|1.3|E|dark|||||1.3|1.8|2.5|slow|brown|pot native-eu z2-7
 Pinus mugo 'Enci'|Enci mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||2.5|3.5|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Fastigiata'|columnar mugo pine, Fastigiata mugo pine|flame|bundle|1.3|E|dark|||||7|3|13|slow|brown|native-eu z2-7
-Pinus mugo 'Golden Mound'|Golden Mound mugo pine, golden mugo pine|mound|bundle|1.3|E|lime|||||2.5|2.8|4|slow|brown|pot native-eu z2-7
+Pinus mugo 'Golden Mound'|Golden Mound mugo pine, golden mugo pine|mound|bundle|1.3|E|light|||||2.5|2.8|4|slow|brown|pot native-eu z2-7
 Pinus mugo 'Moppet'|Moppet mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||2|2.5|3|slow|brown|pot native-eu z2-7
 Pinus parviflora 'Arnold Arboretum Dwarf'|Arnold Arboretum Dwarf Japanese white pine, dwarf Japanese white pine|bush|bundle|1.6|E|blue|||||8|6|14|slow|grey|native-as z5-7
 Pinus parviflora 'Azuma'|Azuma Japanese white pine|pine|bundle|1.6|E|blue|||||10|7|20|slow|grey|native-as z5-7
@@ -1329,3 +1329,171 @@ Tsuga canadensis 'West Coast Creeper'|West Coast Creeper hemlock, creeping hemlo
 Cedrus deodara 'Sander's Blue'|Sander's Blue deodar cedar, blue deodar|cedar|needle|1.5|E|blue|||||22|13|45|fast|grey|native-as z7-9
 Abies koreana 'Vengels'|Vengels Korean fir|spire|needle|0.6|E|dark|||||6|2.7|15|slow|grey|native-as z5-7
 Pinus × densithunbergii 'Edsal Wood'|Edsal Wood hybrid Japanese red-black pine, Pinus densiflora Edsal Wood, dwarf Japanese red pine|cushion|bundle|2.5|E|dark|||||1.3|2.2|2.5|slow|red|pot native-as z5-8
+Picea abies 'Bennett's Miniature'|Bennett's Miniature Norway spruce, dwarf Norway spruce|spire|needle|0.7|E|green|||||2.5|1.8|4|slow|brown|pot native-eu z3-7
+Picea abies 'Beissneri'|Beissneri Norway spruce, snake-branched dwarf spruce|bush|needle|0.7|E|green|||||4|4.5|8|slow|brown|native-eu z3-7
+Picea abies 'Denudata'|Denudata Norway spruce, dwarf snake branch spruce|open|needle|0.7|E|green|||||6|4|12|slow|brown|native-eu z3-7
+Picea abies 'Parviformis'|Parviformis Norway spruce, dwarf Norway spruce|mound|needle|0.7|E|dark|||||2.5|3|5|slow|brown|pot native-eu z3-7
+Picea abies 'Pendula Bohemica'|Pendula Bohemica Norway spruce, weeping Norway spruce, Bohemian weeping spruce|weep|needle|0.7|E|dark|||||15|7|35|medium|brown|native-eu z3-7
+Picea abies 'Pruhoniceana'|Pruhoniceana Norway spruce, weeping Norway spruce|weep|needle|0.7|E|dark|||||15|7|30|medium|brown|native-eu z3-7
+Picea abies 'Wingle's Weeper'|Wingle's Weeper Norway spruce, weeping Norway spruce|weep|needle|0.7|E|dark|||||6|6|12|medium|brown|native-eu z3-7
+Picea abies 'Gold Dust'|Gold Dust Norway spruce, gold-tipped Norway spruce|spire|needle|0.7|E|light|||||8|3.5|16|slow|brown|native-eu z3-7
+Picea abies 'Norrköping'|Norrköping Norway spruce, Norrkoping, golden-flushed Norway spruce|spire|needle|0.7|E|light|||||10|6|25|slow|brown|screen native-eu z3-7
+Picea abies 'Lemonade'|Lemonade Norway spruce, golden Norway spruce|spire|needle|0.7|E|gold|||||25|14|50|medium|brown|screen native-eu z3-7
+Picea abies 'Horace Wilson'|Horace Wilson Norway spruce, miniature Norway spruce|cushion|needle|0.7|E|green|||||0.8|1.2|2|slow|brown|pot native-eu z3-7
+Picea abies 'Van Bemmel'|Van Bemmel Norway spruce, Van Bemmel's spruce, cushion spruce|cushion|needle|0.7|E|green|||||1|1.4|2|slow|brown|pot native-eu z3-7
+Picea abies 'Holy Family No. 1'|Holy Family No. 1 Norway spruce, Holy Family, miniature Norway spruce|cushion|needle|0.7|E|green|||||1|1.2|2|slow|brown|pot native-eu z3-7
+Picea abies 'Wichtel'|Wichtel Norway spruce, miniature Norway spruce|cushion|needle|0.7|E|green|||||0.8|1|1.8|slow|brown|pot native-eu z3-7
+Picea abies 'Ripley Broom'|Ripley Broom Norway spruce, miniature globe spruce|cushion|needle|0.7|E|green|||||1|1.2|2|slow|brown|pot native-eu z3-7
+Picea abies 'Arnold Special'|Arnold Special Norway spruce, narrow Norway spruce|flame|needle|0.7|E|dark|||||14|4|35|medium|brown|screen native-eu z3-7
+Picea abies 'Gold Finch'|Gold Finch Norway spruce, dwarf golden Norway spruce|sprawl|needle|0.7|E|gold|||||2|3|4|slow|brown|pot native-eu z3-7
+Picea abies 'Lemon Drop'|Lemon Drop Norway spruce, dwarf golden weeping spruce|mound|needle|0.7|E|gold|||||2.5|2.5|4|slow|brown|pot native-eu z3-7
+Picea abies 'Ripplebrook'|Ripplebrook Norway spruce, spreading Norway spruce|sprawl|needle|0.7|E|dark|||||1.8|4|3|slow|brown|groundcover native-eu z3-7
+Picea abies 'Calvary'|Calvary Norway spruce, nest-like Norway spruce|mound|needle|0.7|E|dark|||||4|8|7|slow|brown|native-eu z3-7
+Picea abies 'Wild Strawberry'|Wild Strawberry Norway spruce, red-coned dwarf spruce|bush|needle|0.7|E|dark|||||2.5|2.5|5|slow|brown|pot native-eu z3-7
+Picea abies 'Dumpy'|Dumpy Norway spruce, dwarf round Norway spruce|mound|needle|0.7|E|light|||||2.5|3|4|slow|brown|pot native-eu z3-7
+Picea abies 'Crusita'|Crusita Norway spruce, red-cone Norway spruce, dwarf red-shoot spruce|spire|needle|0.7|E|dark|||||5|4|11|slow|brown|pot native-eu z3-7
+Picea abies 'Cincinnata'|Cincinnata Norway spruce, weeping Norway spruce|weep|needle|0.7|E|dark|||||22|13|45|medium|brown|native-eu z3-7
+Picea pungens 'Frieda'|Frieda blue spruce, miniature blue spruce|cushion|needle|1.1|E|blue|||||1|1.2|2|slow|grey|pot native-na z2-7
+Picea pungens 'Ruby Teardrops'|Ruby Teardrops blue spruce, red-coned dwarf blue spruce|mound|needle|1.1|E|blue|||||3|5|6|slow|grey|pot native-na z2-7
+Picea pungens 'Ed Wood'|Ed Wood blue spruce, miniature blue spruce|bush|needle|1.1|E|blue|||||1.3|0.8|2.5|slow|grey|pot native-na z2-7
+Picea pungens 'Jan Byczkowski'|Jan Byczkowski blue spruce, yellow spring blue spruce|spire|needle|1.1|E|blue|||||5|4|10|slow|grey|pot native-na z2-7
+Picea pungens 'Bialobok'|Bialobok blue spruce, Białobok, golden spring blue spruce|spire|needle|1.1|E|blue|||||9|6|20|slow|grey|native-na z2-7
+Picea pungens 'Glauca Compacta'|Glauca Compacta blue spruce, compact blue spruce|mound|needle|1.1|E|blue|||||4|4.5|8|slow|grey|pot native-na z2-7
+Picea pungens 'Super Blue'|Super Blue blue spruce, compact blue spruce, Super Blue Seedling|spire|needle|1.1|E|blue|||||8|5|18|slow|grey|native-na z2-7
+Picea pungens 'All Spruced Up'|All Spruced Up blue spruce, Colorado blue spruce|spire|needle|1.1|E|blue|||||25|15|45|medium|grey|screen native-na z2-7
+Picea pungens 'Avatar'|Avatar blue spruce, Colorado blue spruce|spire|needle|1.1|E|blue|||||20|15|40|medium|grey|screen native-na z2-7
+Picea pungens 'Bonny Blue'|Bonny Blue blue spruce, short-needled blue spruce|spire|needle|1.1|E|blue|||||35|18|55|medium|grey|screen native-na z2-7
+Picea pungens 'Hoto'|Hoto blue spruce, Colorado blue spruce|spire|needle|1.1|E|blue|||||35|18|65|medium|grey|screen native-na z2-7
+Picea pungens 'Spek'|Spek blue spruce, Glauca Spek, Colorado blue spruce|spire|needle|1.1|E|blue|||||35|18|65|medium|grey|screen native-na z2-7
+Picea pungens 'Pali'|Pali blue spruce, nest blue spruce|mound|needle|1.1|E|blue|||||2|2.5|4|slow|grey|pot native-na z2-7
+Picea pungens 'Lundeby's Dwarf'|Lundeby's Dwarf blue spruce, dwarf blue spruce|mound|needle|1.1|E|blue|||||2.5|3.5|5|slow|grey|pot native-na z2-7
+Picea pungens 'Dietz Prostrate'|Dietz Prostrate blue spruce, creeping blue spruce|sprawl|needle|1.1|E|blue|||||1.8|7|3|slow|grey|groundcover native-na z2-7
+Picea laxa 'Haal'|Haal white spruce, Picea glauca Haal, Alberta Blue spruce, Alberta Blue, blue Alberta spruce, Picea glauca Alberta Blue|spire|needle|0.5|E|blue|||||5|2.5|10|slow|grey|pot native-na z2-6
+Picea laxa 'Ducharme'|Ducharme white spruce, Picea glauca Ducharme, cushion white spruce|cushion|needle|0.5|E|blue|||||1.2|1.8|2.5|slow|grey|pot native-na z2-6
+Picea laxa 'Girard's Monstrosa Nana'|Girard's Monstrosa Nana white spruce, Picea glauca Girard's Monstrosa Nana, dwarf globe white spruce|cushion|needle|0.5|E|blue|||||1.2|1.2|2.5|slow|grey|pot native-na z2-6
+Picea laxa 'Hobbit'|Hobbit white spruce, Picea glauca Hobbit, dwarf white spruce|bush|needle|0.5|E|light|||||3|2.2|5|slow|grey|pot native-na z2-6
+Picea laxa 'Humpty Dumpty'|Humpty Dumpty white spruce, Picea glauca Humpty Dumpty, dwarf Alberta spruce|bush|needle|0.5|E|light|||||3|2.5|5|slow|grey|pot native-na z2-6
+Picea laxa 'Nana'|Nana white spruce, Picea glauca Nana, dwarf white spruce|mound|needle|0.5|E|grey|||||4|5|7|slow|grey|pot native-na z2-6
+Picea laxa 'Aurea'|Aurea white spruce, Picea glauca Aurea, golden white spruce|spire|needle|0.5|E|light|||||20|11|45|medium|grey|native-na z2-6
+Picea omorika 'Sky Trails'|Sky Trails Serbian spruce, weeping Serbian spruce|weep|needle|0.7|E|dark|||||22|7|45|medium|brown|native-eu z4-7
+Picea omorika 'Günter'|Günter Serbian spruce, Gunter, dwarf Serbian spruce|bush|needle|0.7|E|dark|||||2|1.5|4|slow|brown|pot native-eu z4-7
+Picea omorika 'Minima'|Minima Serbian spruce, dwarf Serbian spruce|mound|needle|0.7|E|dark|||||2|2.5|4|slow|brown|pot native-eu z4-7
+Picea orientalis 'Sunrise'|Sunrise oriental spruce, gold-tipped dwarf oriental spruce|spire|needle|0.3|E|dark|||||6|4|12|slow|brown|native-as z4-7
+Picea mariana 'Craig'|Craig black spruce, dwarf beehive black spruce|mound|needle|0.35|E|blue|||||2|2|3.5|slow|grey|pot native-na z2-6
+Picea mariana 'Beissneri Compacta'|Beissneri Compacta black spruce, dwarf black spruce, Compacta|mound|needle|0.35|E|blue|||||3.5|4|6|slow|grey|pot native-na z2-6
+Picea mariana 'Argenteovariegata'|Argenteovariegata black spruce, variegated black spruce|spire|needle|0.35|E|variegated|||||20|9|40|slow|grey|native-na z2-6
+Picea sitchensis 'Peve Wiesje'|Peve Wiesje Sitka spruce, dwarf blue Sitka spruce|mound|needle|0.6|E|blue|||||2.5|3|4|slow|grey|pot native-na z6-8
+Picea rubens 'Shane'|Shane red spruce, dwarf red spruce|mound|needle|0.4|E|green|||||3|2.8|5|slow|brown|pot native-na z3-5
+Picea breweriana 'Emerald Midget'|Emerald Midget Brewer spruce, dwarf Brewer spruce|bush|needle|1|E|blue|||||3.5|2.5|6|slow|grey|pot native-na z5-8
+Abies concolor 'Frosty'|Frosty white fir, dwarf golden white fir|spire|needle|1.8|E|gold|||||5|4|11|slow|grey|native-na z4-7
+Abies concolor 'Tubby'|Tubby white fir, dwarf white fir|mound|needle|1.8|E|blue|||||2.5|2.8|5|slow|grey|pot native-na z4-7
+Abies concolor 'Eagle Point'|Eagle Point white fir, dwarf globe white fir|mound|needle|1.8|E|grey|||||2|2.2|4|slow|grey|pot native-na z4-7
+Abies concolor 'Mora'|Mora white fir, miniature blue white fir|cushion|needle|1.8|E|blue|||||1|1.2|2|slow|grey|pot native-na z4-7
+Abies koreana 'Wellenseind'|Wellenseind Korean fir, dwarf mounding Korean fir|mound|needle|0.6|E|dark|||||2|3.5|4|slow|grey|pot native-as z5-7
+Abies koreana 'Fliegende Untertasse'|Fliegende Untertasse Korean fir, Flying Saucer Korean fir, Flying Saucer|mound|needle|0.6|E|dark|||||1.5|3.5|3|slow|grey|pot native-as z5-7
+Abies koreana 'Blue Standard'|Blue Standard Korean fir, purple-coned Korean fir|spire|needle|0.6|E|blue|||||12|7|28|slow|grey|screen native-as z5-7
+Abies koreana 'Kohout's Hexe'|Kohout's Hexe Korean fir, dwarf round Korean fir|cushion|needle|0.6|E|light|||||1|1.4|2|slow|grey|pot native-as z5-7
+Abies koreana 'Nanaimo'|Nanaimo Korean fir, Korean fir from Nanaimo|spire|needle|0.6|E|dark|||||12|7|28|slow|grey|native-as z5-7
+Abies koreana 'Žehušice'|Žehušice Korean fir, Zehusice, dwarf Korean fir|bush|needle|0.6|E|dark|||||2.5|3|6|slow|grey|pot native-as z5-7
+Abies balsamea 'Renswoude'|Renswoude balsam fir, dwarf ball balsam fir|cushion|needle|0.5|E|dark|||||1.2|1.4|2.5|slow|grey|pot native-na z3-6
+Abies balsamea 'Cree's Blue'|Cree's Blue balsam fir, blue balsam fir|spire|needle|0.5|E|blue|||||12|7|28|slow|grey|screen native-na z3-6
+Abies nordmanniana 'Münsterland'|Münsterland Nordmann fir, Munsterland, nest Nordmann fir|mound|needle|1|E|dark|||||2|3|4|slow|grey|pot native-as z4-7
+Abies nordmanniana 'Starker's Dwarf'|Starker's Dwarf Nordmann fir, flat-topped Nordmann fir|mound|needle|1|E|dark|||||2.5|4|5|slow|grey|pot native-as z4-7
+Abies nordmanniana 'Kilian'|Kilian Nordmann fir, dwarf Nordmann fir|mound|needle|1|E|dark|||||2|2.5|4|slow|grey|pot native-as z4-7
+Abies procera 'Noble's Dwarf'|Noble's Dwarf noble fir, dwarf blue noble fir|mound|needle|1|E|blue|||||2.5|6|4|slow|grey|pot native-na z5-7
+Abies squamata 'Flaky'|Flaky flaky fir, peeling bark fir|spire|needle|0.8|E|blue|||||10|6|25|slow|peeling|native-as z5-7
+Tsuga canadensis 'Hebefolia'|Hebefolia Canadian hemlock, dwarf Canadian hemlock|mound|needle|0.4|E|dark|||||1.5|2.5|3|slow|brown|pot native-na z4-7
+Tsuga canadensis 'Harmon'|Harmon Canadian hemlock, narrow Canadian hemlock|flame|needle|0.4|E|dark|||||9|4|20|slow|brown|screen native-na z4-7
+Tsuga canadensis 'Fryburg'|Fryburg Canadian hemlock, miniature Canadian hemlock|cushion|needle|0.4|E|green|||||1|1.3|2.2|slow|brown|pot native-na z4-7
+Tsuga canadensis 'Globosa'|Globosa Canadian hemlock, globe Canadian hemlock|mound|needle|0.4|E|green|||||4|5|8|slow|brown|native-na z4-7
+Tsuga canadensis 'Gable Weeping'|Gable Weeping Canadian hemlock, Gable's weeping hemlock|weep|needle|0.4|E|green|||||4|6|9|slow|brown|native-na z4-7
+Larix laricina 'Stubby'|Stubby tamarack, dwarf tamarack, dwarf eastern larch|cushion|needle|0.7|D|blue|gold||||1.5|2|3|slow|brown|pot native-na z2-5
+Larix laricina 'Craftsbury Flats'|Craftsbury Flats tamarack, low spreading tamarack|sprawl|needle|0.7|D|light|gold||||1.5|4|3|slow|brown|groundcover native-na z2-5
+Larix laricina 'Nash Pendula'|Nash Pendula tamarack, weeping tamarack, weeping eastern larch|weep|needle|0.7|D|green|gold||||8|6|18|medium|brown|native-na z2-5
+Larix kaempferi 'Dervaes'|Dervaes Japanese larch, weeping Japanese larch|weep|needle|1.2|D|light|gold||||28|15|50|medium|brown|native-as z4-7
+Pseudotsuga menziesii 'Hvozdany'|Hvozdany Douglas fir, globe blue Douglas fir|mound|needle|0.9|E|blue|||||3|3|6|slow|brown|pot native-na z5-7
+Pseudotsuga menziesii 'Wycoff's Dwarf'|Wycoff's Dwarf Douglas fir, dwarf Douglas fir|mound|needle|0.9|E|dark|||||2|3|4|slow|brown|pot native-na z5-7
+Pseudotsuga menziesii 'Fretsii'|Fretsii Douglas fir, short-needled Douglas fir|bush|needle|0.9|E|dark|||||8|7|20|slow|brown|native-na z5-7
+Pseudotsuga menziesii 'Argentea'|Argentea Douglas fir, silver Douglas fir|spire|needle|0.9|E|silver|||||45|20|85|medium|brown|screen native-na z5-7
+Cedrus deodara 'Monkinn'|Monkinn deodar cedar, Feelin' Sunny deodar cedar, Feelin' Sunny, dwarf golden deodar|cedar|needle|1.5|E|gold|||||10|7|14|medium|grey|native-as z7-9
+Cedrus deodara 'Patti Faye'|Patti Faye deodar cedar, blue deodar cedar, Pattie Faye|cedar|needle|1.5|E|blue|||||42|22|65|medium|grey|screen native-as z7-9
+Cedrus deodara 'Wells Golden'|Wells Golden deodar cedar, golden deodar cedar, Well's Golden|cedar|needle|1.5|E|gold|||||28|17|45|medium|grey|screen native-as z7-9
+Cedrus deodara 'Waverly Ridge'|Waverly Ridge deodar cedar, dwarf deodar cedar|mound|needle|1.5|E|lime|||||2.5|4|5|slow|grey|pot native-as z7-9
+Cedrus libani 'Gold Tip'|Gold Tip cedar of Lebanon, golden cedar of Lebanon|cedar|needle|0.9|E|gold|||||25|18|55|medium|brown|native-as z6-9
+Cedrus atlantica 'Aurea Robusta'|Aurea Robusta Atlas cedar, golden Atlas cedar|spire|needle|0.8|E|gold|||||32|20|60|medium|grey|native-af z6-9
+Pinus mugo 'Winter Sun'|Winter Sun mugo pine, Wintersonne, winter gold mugo pine|mound|bundle|1.3|E|light|||||2.5|5|4|slow|brown|pot native-eu z2-7
+Pinus mugo 'Honeycomb'|Honeycomb mugo pine, winter gold mugo pine|mound|bundle|1.3|E|green|||||3.5|4.5|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Laarheide'|Laarheide mugo pine, dwarf mugo pine|mound|bundle|1.3|E|dark|||||3|4|5|slow|brown|pot native-eu z2-7
+Pinus mugo 'Dezember Gold'|Dezember Gold mugo pine, winter gold mugo pine, Dezembergold|bush|bundle|1.3|E|light|||||6|4|13|slow|brown|native-eu z2-7
+Pinus mugo 'Minima Kalouš'|Minima Kalouš mugo pine, Minima Kalous, miniature mugo pine|cushion|bundle|1.3|E|dark|||||1|1.2|2|slow|brown|pot native-eu z2-7
+Pinus mugo 'Hana'|Hana mugo pine, miniature mugo pine|cushion|bundle|1.3|E|dark|||||1.2|1.4|2.2|slow|brown|pot native-eu z2-7
+Pinus mugo 'Kokarde'|Kokarde mugo pine, variegated mugo pine, dragon eye mugo pine|bush|bundle|1.3|E|variegated|||||4|5|8|slow|brown|native-eu z2-7
+Pinus uncinata 'Hnízdo'|Hnízdo mountain pine, Hnizdo, nest mountain pine, Pinus mugo Hnizdo|cushion|bundle|1.3|E|dark|||||1.5|2.5|3|slow|dark|pot native-eu z3-7
+Pinus strobus 'Outreach'|Outreach eastern white pine, semi-dwarf white pine|bush|bundle|3.5|E|green|||||6|5|14|slow|grey|native-na z3-8
+Pinus strobus 'Himmelblau'|Himmelblau eastern white pine, blue white pine|pine|bundle|3.5|E|blue|||||12|8|28|medium|grey|native-na z3-8
+Pinus sylvestris 'Nisbet's Gold'|Nisbet's Gold Scots pine, winter gold Scots pine|pine|bundle|1.8|E|light|||||15|10|32|medium|red|native-eu z3-7
+Pinus sylvestris 'Globosa Nana'|Globosa Nana Scots pine, dwarf globe Scots pine|mound|bundle|1.8|E|light|||||3|3|5|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Bennett Compact'|Bennett Compact Scots pine, compact Scots pine|mound|bundle|1.8|E|blue|||||4|4|9|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Humble Pie'|Humble Pie Scots pine, dwarf Scots pine|mound|bundle|1.8|E|blue|||||2.5|2.5|4.5|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Dereham'|Dereham Scots pine, dwarf Scots pine|mound|bundle|1.8|E|blue|||||4|5|8|slow|red|native-eu z3-7
+Pinus sylvestris 'Little Brolly'|Little Brolly Scots pine, flat-topped dwarf Scots pine|mound|bundle|1.8|E|blue|||||2.5|4|5|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Calle'|Calle Scots pine, miniature Scots pine|cushion|bundle|1.8|E|green|||||1|1.2|2|slow|red|pot native-eu z3-7
+Pinus sylvestris 'Bexel'|Bexel Scots pine, bun Scots pine|cushion|bundle|1.8|E|light|||||1.2|1.5|2.5|slow|red|pot native-eu z3-7
+Pinus nigra 'Marie Brégeon'|Marie Brégeon Austrian pine, Marie Bregeon, narrow dwarf Austrian pine|flame|bundle|3.5|E|dark|||||5|2.5|10|slow|dark|pot native-eu z4-7
+Pinus parviflora 'Shiobara'|Shiobara Japanese white pine, upright Japanese white pine|pine|bundle|1.8|E|light|||||22|14|45|medium|grey|native-as z5-7
+Pinus parviflora 'Regenhold Broom'|Regenhold Broom Japanese white pine, cushion Japanese white pine|cushion|bundle|1.8|E|silver|||||1.2|1.5|2.5|slow|grey|pot native-as z5-7
+Pinus parviflora 'Al Fordham'|Al Fordham Japanese white pine, dwarf Japanese white pine|open|bundle|1.8|E|blue|||||5|4|11|slow|grey|native-as z5-7
+Pinus parviflora 'Ibo-can'|Ibo-can Japanese white pine, Ibo-kan, dwarf Japanese white pine|bush|bundle|1.8|E|blue|||||4|3.5|9|slow|grey|pot native-as z5-7
+Pinus densiflora 'Rainbow'|Rainbow Japanese red pine, banded Japanese red pine, dragon's eye pine|bush|bundle|3|E|variegated|||||5|5|14|slow|red|native-as z4-7
+Pinus thunbergii 'Emery's Dwarf'|Emery's Dwarf Japanese black pine, dwarf Japanese black pine|mound|bundle|2.8|E|dark|||||1.8|1.8|3.5|slow|dark|pot native-as z5-8
+Pinus heldreichii 'Pirin No. 3'|Pirin No. 3 Bosnian pine, Pinus leucodermis Pirin No. 3, dwarf globe Bosnian pine|mound|bundle|2.5|E|dark|||||1.8|2.2|3.5|slow|grey|pot native-eu z5-8
+Pinus heldreichii 'Schneverdingen'|Schneverdingen Bosnian pine, Pinus leucodermis Schneverdingen, compact Bosnian pine|spire|bundle|2.5|E|dark|||||5|4|11|slow|grey|native-eu z5-8
+Pinus heldreichii 'Lindenhof'|Lindenhof Bosnian pine, Pinus leucodermis Lindenhof, narrow Bosnian pine|pine|bundle|2.5|E|dark|||||22|11|30|slow|grey|screen native-eu z5-8
+Pinus banksiana 'H.J. Welch'|H.J. Welch jack pine, H. J. Welch, dwarf globe jack pine|mound|bundle|1.3|E|green|||||2|2.2|4|slow|brown|pot native-na z2-7
+Pinus banksiana 'Angell'|Angell jack pine, narrow dwarf jack pine|flame|bundle|1.3|E|green|||||5|2.5|10|slow|brown|pot native-na z2-7
+Pinus ponderosa 'The Sphinx'|The Sphinx ponderosa pine, dwarf ponderosa pine|mound|bundle|6|E|green|||||4|4|8|slow|red|native-na z4-7
+Pinus ponderosa 'Pondy'|Pondy ponderosa pine, dwarf globe ponderosa pine|mound|bundle|6|E|green|||||3|3.2|6|slow|red|pot native-na z4-7
+Pinus edulis 'Tiny Pout'|Tiny Pout pinyon pine, dwarf pinyon pine|spire|bundle|1.2|E|green|||||4|2|7|slow|brown|pot native-na z5-8
+Pinus edulis 'Fancy Nancy'|Fancy Nancy pinyon pine, cushion pinyon pine|cushion|bundle|1.2|E|green|||||1|1.3|2|slow|brown|pot native-na z5-8
+Pinus cembra 'Westerstede'|Westerstede Swiss stone pine, narrow Swiss stone pine|pine|bundle|2.8|E|blue|||||8|4|20|slow|grey|native-eu z3-7
+Pinus cembra 'Ortler'|Ortler Swiss stone pine, dwarf Swiss stone pine|mound|bundle|2.8|E|dark|||||2|2|4|slow|grey|pot native-eu z3-7
+Tsuga 'Traveler'|Traveler hemlock, hybrid hemlock, adelgid-resistant hemlock|spire|needle|0.6|E|green|||||32|18|55|medium|brown|screen z6-7
+Tsuga 'Crossroad'|Crossroad hemlock, hybrid hemlock, adelgid-resistant hemlock|spire|needle|0.6|E|green|||||30|17|55|medium|brown|screen z6-7
+Tsuga chinensis var. robusta|stout Chinese hemlock|spire|needle|0.7|E|green|||||32|20|60|medium|grey|native-as z6-8
+Tsuga chinensis var. oblongisquamata|long-scaled Chinese hemlock|spire|needle|0.6|E|green|||||32|20|60|slow|grey|native-as z6-8
+Tsuga mertensiana subsp. grandicona|California mountain hemlock, Sierra mountain hemlock|spire|needle|0.7|E|blue|||||22|11|60|slow|brown|native-na z5-7
+Picea likiangensis var. hirtella|hairy Lijiang spruce, Picea balfouriana var. hirtella|spire|needle|0.5|E|blue|||||35|19|60|medium|grey|native-as z6-8
+Picea likiangensis var. montigena|candelabra spruce, Picea montigena|spire|needle|0.5|E|blue|||||35|19|60|medium|grey|native-as z6-8
+Picea linzhiensis|Linzhi spruce, Nyingchi spruce, Tibetan spruce|spire|needle|0.5|E|blue|||||35|19|65|medium|grey|native-as z7-8
+Picea jezoensis var. koreana|Korean Yezo spruce|spire|needle|0.6|E|dark|||||42|19|80|medium|grey|native-as z4-7
+Picea × moseri|Moser's spruce, Moser spruce|spire|needle|0.5|E|blue|||||30|16|50|slow|brown|z4-6
+Abies magnifica var. critchfieldii|southern Sierra red fir, Critchfield red fir|spire|needle|1.2|E|blue|||||45|18|105|slow|red|native-na z6-8
+Abies pindrow var. brevifolia|Gamble's fir, short-leaved pindrow fir, Abies gamblei|spire|needle|1.2|E|dark|||||40|18|75|medium|grey|native-as z6-8
+Abies durangensis var. coahuilensis|Coahuila fir|spire|needle|1.3|E|green|||||35|18|60|medium|grey|native-na z7-9
+Abies hidalgensis|Hidalgo fir|spire|needle|1|E|dark|||||32|17|55|medium|grey|native-na z8-9
+Abies neodurangensis|Durango mountain fir, new Durango fir|spire|needle|1.3|E|green|||||38|19|65|medium|grey|native-na z8-9
+Abies vejarii var. macrocarpa|large-coned Vejar fir|spire|needle|0.8|E|blue|||||35|18|65|medium|grey|native-na z6-8
+Abies religiosa subsp. mexicana|Nuevo Leon fir, Mexican fir, Abies mexicana|spire|needle|1|E|blue|||||38|19|70|medium|grey|native-na z7-9
+Abies sachalinensis var. nemorensis|Kuril fir, forest Sakhalin fir|spire|needle|1|E|green|||||32|15|55|medium|grey|native-as z4-6
+Abies × masjoannis|Masjoan fir, Catalan hybrid fir|spire|needle|0.8|E|dark|||||45|22|85|medium|grey|z6-8
+Abies yuanbaoshanensis|Yuanbaoshan fir|spire|needle|1|E|dark|||||30|16|55|slow|grey|native-as z7-9
+Larix × czekanowskii|Czekanowski's larch, Baikal hybrid larch|spire|needle|1.2|D|light|gold||||45|22|75|medium|red|native-as z1-5
+Larix potaninii var. macrocarpa|large-coned Chinese larch|spire|needle|1|D|blue|gold||||35|20|65|medium|grey|native-as z5-7
+Larix potaninii var. chinensis|Qinling larch, Taibai larch, Larix chinensis|spire|needle|0.9|D|light|gold||||25|15|45|slow|grey|native-as z5-7
+Larix potaninii var. himalaica|Langtang larch, Himalayan larch, Larix himalaica|spire|needle|0.9|D|light|gold||||35|20|65|medium|grey|native-as z6-7
+Pseudotsuga sinensis var. brevifolia|short-leaved Chinese Douglas fir, Pseudotsuga brevifolia|spire|needle|0.7|E|green|||||25|16|45|slow|brown|native-as z8-9
+Pseudotsuga sinensis var. gaussenii|Huadong Douglas fir, Gaussen's Douglas fir, Pseudotsuga gaussenii|spire|needle|1|E|green|||||35|22|65|medium|brown|native-as z7-9
+Pinus veitchii|Veitch's white pine, Mexican white pine, Pinus ayacahuite var. veitchii|pine|bundle|5|E|blue|||||45|32|90|fast|grey|shade native-na z7-9
+Pinus gordoniana|Douglas's Mexican pine, Pinus douglasiana, pino blanco|pine|bundle|11|E|green|||||48|30|95|fast|red|shade native-na z9-10
+Pinus praetermissa|Styles' pine, McVaugh's pine|open|bundle|5|E|green|||||28|22|50|medium|brown|native-na z9-11
+Pinus luzmariae|Luz Maria's pine|open|bundle|7|E|green|||||32|22|60|medium|brown|native-na z9-11
+Pinus torreyana subsp. insularis|Santa Rosa Island Torrey pine, island Torrey pine|open|bundle|10|E|grey|||||28|30|50|medium|brown|native-na z9-10
+Pinus radiata var. binata|Guadalupe Island pine, two-needled Monterey pine|pine|bundle|4.5|E|green|||||50|32|95|fast|dark|native-na z9-10
+Pinus greggii var. australis|southern Gregg's pine|open|bundle|4.8|E|light|||||38|25|65|fast|grey|native-na z8-10
+Pinus armandi var. dabeshanensis|Dabieshan white pine, Dabie Mountains pine, Pinus dabeshanensis|pine|bundle|4|E|green|||||35|25|60|medium|grey|native-as z6-9
+Pinus yunnanensis var. pygmaea|dwarf Yunnan pine|bush|bundle|4|E|green|||||4.5|6|7|slow|red|native-as z8-9
+Pinus massoniana var. hainanensis|Hainan pine|pine|bundle|5|E|green|||||45|28|80|fast|red|native-as z9-11
+Pinus taiwanensis var. damingshanensis|Damingshan pine|pine|bundle|4.5|E|green|||||38|28|70|medium|grey|native-as z8-10
+Pinus pinaster subsp. escarena|mountain maritime pine, Corsican maritime pine|pine|bundle|6|E|green|||||55|30|95|fast|red|native-eu z7-10
+Pinus pinaster subsp. renoui|Moroccan maritime pine, Tunisian maritime pine|pine|bundle|6|E|green|||||45|27|80|fast|red|native-af z8-10
+Pinus × neilreichiana|Neilreich's pine, Austrian-Scots hybrid pine|pine|bundle|3|E|dark|||||45|26|80|medium|red|native-eu z4-7

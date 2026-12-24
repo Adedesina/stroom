@@ -55,7 +55,7 @@ Tilia miqueliana|Miquel's lime, bodaiju, Miquel linden|oval|heart|4|D|dark|yello
 Tilia chinensis|Chinese lime, Chinese linden|oval|heart|3.5|D|green|yellow|star|yellow|7|35|25|50|medium|brown|lawn native-as z5-8
 Tilia tuan|Tuan lime, Tuan linden|oval|heart|4|D|green|yellow|star|cream|7|45|32|65|medium|grey|shade native-as z6-8
 Tilia chingiana|Ching's lime|oval|heart|4|D|dark|yellow|star|yellow|7|35|25|50|medium|grey|lawn native-as z6-8
-Tilia endochrysea|white-backed Chinese lime|oval|heart|5|D|bronze|yellow|star|cream|7-8|35|25|50|medium|grey|lawn native-as z7-9
+Tilia endochrysea|white-backed Chinese lime|oval|heart|5|D|green|yellow|star|cream|7-8|35|25|50|medium|grey|lawn native-as z7-9
 Tilia kiusiana|Kyushu lime, birch-leaved linden|multi|oval|2|D|green|yellow|star|yellow|7|18|15|30|slow|peeling|lawn native-as z6-8
 Tilia maximowicziana|Maximowicz's lime, Hokkaido lime|oval|heart|5|D|green|yellow|star|yellow|6-7|45|32|75|medium|grey|shade native-as z5-7
 Tilia paucicostata|few-ribbed lime|oval|heart|2.5|D|green|yellow|star|cream|7|35|25|50|medium|grey|lawn native-as z6-8
@@ -121,15 +121,15 @@ Carpinus betulus 'Variegata'|variegated hornbeam|oval|toothed|3|D|variegated|yel
 Carpinus japonica|Japanese hornbeam, kumashide|spread|toothed|4|D|dark|yellow|catkin|green|4-6|25|28|45|slow|grey|lawn hedge native-as z4-8
 Carpinus cordata|heartleaf hornbeam, sawashiba|round|toothed|4.5|D|green|yellow|catkin|green|4-6|28|24|45|slow|grey|lawn native-as z5-8
 Carpinus fangiana|monkey-tail hornbeam, Fang's hornbeam|multi|toothed|8|D|green|yellow|catkin|green|4-7|22|18|35|slow|grey|lawn native-as z6-8
-Carpinus laxiflora|loose-flower hornbeam, aka-shide, red-leaved hornbeam|round|toothed|2.5|D|bronze|red|catkin|green|4|30|25|45|slow|grey|lawn native-as z5-8
+Carpinus laxiflora|loose-flower hornbeam, aka-shide, red-leaved hornbeam|round|toothed|2.5|D|green|red|catkin|green|4|30|25|45|slow|grey|lawn native-as z5-8
 Carpinus tschonoskii|Chonowski's hornbeam, Yeddo hornbeam, inu-shide|round|toothed|2.5|D|green|yellow|catkin|yellow|4|32|28|50|medium|grey|shade native-as z5-8
-Carpinus turczaninovii|rock hornbeam, Korean hornbeam, Turczaninow hornbeam|multi|toothed|1.8|D|bronze|orange|catkin|green|4|20|18|35|slow|grey|lawn hedge pot native-as z5-8
+Carpinus turczaninovii|rock hornbeam, Korean hornbeam, Turczaninow hornbeam|multi|toothed|1.8|D|green|orange|catkin|green|4|20|18|35|slow|grey|lawn hedge pot native-as z5-8
 Carpinus orientalis|Oriental hornbeam, eastern hornbeam|multi|toothed|1.7|D|dark|yellow|catkin|yellow|4|20|20|40|slow|grey|hedge lawn native-eu native-as z5-8
-Carpinus henryana|Henry's hornbeam|oval|toothed|2.8|D|bronze|orange|catkin|green|4|25|20|40|slow|grey|lawn native-as z6-8
-Carpinus fargesiana|Farges hornbeam|oval|toothed|2.8|D|bronze|orange|catkin|green|4|25|20|40|slow|grey|lawn native-as z6-8
-Carpinus pubescens|downy Chinese hornbeam|oval|toothed|3|D|bronze|orange|catkin|green|4|25|20|40|slow|grey|lawn native-as z7-9
-Carpinus viminea|Himalayan hornbeam|round|toothed|3|D|bronze|yellow|catkin|green|3-4|30|26|45|medium|grey|lawn native-as z7-9
-Carpinus kawakamii|Taiwan hornbeam|oval|toothed|2|D|bronze|orange|catkin|green|4|20|18|35|slow|grey|lawn pot native-as z7-9
+Carpinus henryana|Henry's hornbeam|oval|toothed|2.8|D|green|orange|catkin|green|4|25|20|40|slow|grey|lawn native-as z6-8
+Carpinus fargesiana|Farges hornbeam|oval|toothed|2.8|D|green|orange|catkin|green|4|25|20|40|slow|grey|lawn native-as z6-8
+Carpinus pubescens|downy Chinese hornbeam|oval|toothed|3|D|green|orange|catkin|green|4|25|20|40|slow|grey|lawn native-as z7-9
+Carpinus viminea|Himalayan hornbeam|round|toothed|3|D|green|yellow|catkin|green|3-4|30|26|45|medium|grey|lawn native-as z7-9
+Carpinus kawakamii|Taiwan hornbeam|oval|toothed|2|D|green|orange|catkin|green|4|20|18|35|slow|grey|lawn pot native-as z7-9
 Carpinus rankanensis|Rankan hornbeam, Taiwanese hornbeam|multi|toothed|4|S|green|yellow|catkin|green|4|18|16|28|slow|grey|lawn native-as z7-9
 Carpinus polyneura|many-nerved hornbeam|oval|toothed|2.3|D|green|yellow|catkin|green|4|25|20|35|slow|grey|lawn native-as z6-8
 Ostrya carpinifolia|European hop hornbeam, hop-hornbeam, carpino nero|oval|toothed|4|D|dark|yellow|catkin|yellow|4|40|32|65|medium|brown|street shade native-eu z5-9
@@ -169,7 +169,7 @@ Quercus × warei 'Long'|Regal Prince oak, Regal Prince English oak|column|oak|5|
 Quercus × warei 'Nadler'|Kindred Spirit oak|column|oak|4|D|green|brown|catkin|green|4-5|30|6|35|medium|grey|street screen z4-8
 Quercus petraea|sessile oak, durmast oak, Traubeneiche, Cornish oak|oval|oak|5|D|dark|brown|catkin|green|4-5|70|55|120|slow|grey|shade street native-eu z4-8
 Quercus petraea 'Mespilifolia'|medlar-leaved oak|oval|lance|6|D|dark|brown|catkin|green|4-5|50|38|75|slow|grey|lawn native-eu z5-8
-Quercus petraea 'Purpurea'|purple sessile oak|oval|oak|5|D|purple|brown||||35|28|55|slow|grey|lawn native-eu z5-8
+Quercus petraea 'Purpurea'|purple sessile oak|oval|oak|5|D|bronze|brown||||35|28|55|slow|grey|lawn native-eu z5-8
 Quercus petraea 'Laciniata Crispa'|cut-leaved sessile oak, Insecata oak|oval|pinoak|4|D|dark|brown||||35|25|55|slow|grey|lawn native-eu z5-8
 Quercus × rosacea|hybrid oak, English-sessile hybrid oak|oval|oak|4.5|D|green|brown|catkin|green|4-5|65|55|110|slow|grey|shade native-eu z5-8
 Quercus × rosacea 'Columna'|Columna oak, upright sessile oak|column|oak|4.5|D|dark|brown|catkin|green|4-5|45|18|65|medium|grey|street screen native-eu z5-8
@@ -222,7 +222,7 @@ Quercus acutissima 'Gobbler'|Gobbler sawtooth oak|round|toothed|6|D|green|yellow
 Quercus variabilis|Chinese cork oak, Oriental oak, abemaki|oval|toothed|6|D|green|yellow|catkin|yellow|5|48|38|80|medium|grey|shade street native-as z5-9
 Quercus dentata|daimyo oak, Japanese emperor oak, kashiwa|open|oak|11|D|green|brown|catkin|yellow|5|35|32|55|slow|dark|shade edible native-as z5-8
 Quercus dentata 'Pinnatifida'|cut-leaved daimyo oak|open|cut|9|D|green|brown||||13|11|20|slow|dark|lawn native-as z5-8
-Quercus dentata 'Carl Ferris Miller'|Carl Ferris Miller oak|open|oak|11|D|green|orange||||28|24|40|slow|dark|lawn native-as z5-8
+Quercus dentata 'Carl Ferris Miller'|Carl Ferris Miller oak|open|oak|11|D|green|gold||||28|24|40|slow|dark|lawn native-as z5-8
 Quercus mongolica|Mongolian oak|round|oak|7|D|green|brown|catkin|yellow|5|50|45|80|medium|grey|shade street native-as z3-7
 Quercus mongolica var. crispula|mizunara oak, Japanese oak, Quercus crispula|round|toothed|6|D|green|orange|catkin|yellow|5|55|45|90|medium|grey|shade native-as z4-7
 Quercus aliena|Oriental white oak, galcham oak, naragashiwa|oval|toothed|7|D|green|yellow|catkin|yellow|4-5|48|38|75|medium|grey|shade street native-as z5-8
@@ -249,7 +249,7 @@ Lithocarpus edulis|Japanese stone oak, matebashii, Japanese tan oak|multi|oval|6
 Lithocarpus henryi|Henry's stone oak, Henry tanbark oak|round|lance|8|E|dark||spike|cream|8-10|32|25|50|slow|grey|screen shade native-as z7-9
 Lithocarpus glaber|Japanese tanoak, shiribukagashi|round|oval|4.5|E|dark||spike|cream|9-10|25|22|40|slow|grey|screen native-as z8-10
 Lithocarpus pachyphyllus|thick-leaved stone oak|round|oval|6|E|dark||spike|cream|6-7|30|28|50|slow|grey|shade native-as z8-10
-Castanopsis sieboldii|Japanese chinquapin, sudajii, itajii|round|oval|4|E|dark||spike|cream|5-6|38|34|65|medium|dark|street shade edible native-as z8-10
+Castanopsis sieboldii|sudajii, Siebold's chinquapin, itajii, Japanese chinquapin|round|oval|4|E|dark||spike|cream|5-6|38|34|65|medium|dark|street shade edible native-as z8-10
 Castanopsis cuspidata|Japanese chinquapin, tsuburajii, kojii|round|oval|3|E|dark||spike|cream|5-6|35|30|65|medium|dark|shade edible native-as z8-10
 Castanopsis sclerophylla|Chinese evergreen chinkapin|round|toothed|5|E|dark||spike|cream|4-5|32|28|55|medium|grey|shade edible native-as z7-10
 Castanopsis eyrei|Eyre's evergreen chinkapin|round|oval|3.5|E|dark||spike|cream|4-5|32|28|55|medium|grey|shade native-as z8-10
@@ -301,13 +301,13 @@ Acer pseudoplatanus 'Spaethii'|Spaeth's purple sycamore, Atropurpureum Spaethii|
 Acer pseudoplatanus 'Leopoldii'|Leopold's sycamore, variegated sycamore|round|maple|6|D|variegated|yellow|panicle|green|4-5|45|38|75|medium|grey|lawn shade native-eu z4-7
 Acer pseudoplatanus 'Simon Louis Frères'|Simon Louis Freres sycamore, pink variegated sycamore|round|maple|5.5|D|variegated|yellow|panicle|green|5|35|28|55|medium|grey|lawn native-eu z4-7
 Acer pseudoplatanus 'Worley'|golden sycamore, Worleei sycamore, Worley's golden sycamore|round|maple|6|D|gold|yellow|panicle|green|5|40|34|65|medium|grey|lawn native-eu z4-7
-Acer pseudoplatanus 'Corstorphinense'|Corstorphine plane, Corstorphine sycamore|round|maple|6|D|lime|yellow|panicle|green|5|45|38|60|medium|grey|lawn native-eu z4-7
+Acer pseudoplatanus 'Corstorphinense'|Corstorphine plane, Corstorphine sycamore|round|maple|6|D|light|yellow|panicle|green|5|45|38|60|medium|grey|lawn native-eu z4-7
 Acer pseudoplatanus 'Erectum'|upright sycamore|column|maple|6|D|dark|yellow|panicle|green|5|55|25|75|fast|grey|street screen native-eu z4-7
 Acer pseudoplatanus 'Rotterdam'|Rotterdam sycamore|pyramid|maple|6|D|dark|yellow|panicle|green|5|60|38|85|fast|grey|street shade native-eu z4-7
 Acer pseudoplatanus 'Negenia'|Negenia sycamore|pyramid|maple|6.5|D|dark|yellow|panicle|green|5|65|42|90|fast|grey|street shade native-eu z4-7
 Acer pseudoplatanus 'Bruchem'|Bruchem sycamore|pyramid|maple|6|D|dark|yellow|panicle|green|5|60|32|80|fast|grey|street native-eu z4-7
 Acer pseudoplatanus 'Esk Sunset'|Esk Sunset sycamore, Eskimo Sunset maple|oval|maple|5|D|variegated|yellow||||16|12|28|slow|grey|lawn native-eu z5-7
-Acer pseudoplatanus 'Puget Pink'|Puget Pink sycamore|round|maple|5|D|pink|yellow||||28|22|40|medium|grey|lawn native-eu z5-7
+Acer pseudoplatanus 'Puget Pink'|Puget Pink sycamore|round|maple|5|D|light|yellow||||28|22|40|medium|grey|lawn native-eu z5-7
 Acer pseudoplatanus 'Erythrocarpum'|red-fruited sycamore|round|maple|6|D|dark|yellow|panicle|green|5|55|42|80|fast|grey|shade native-eu z4-7
 Acer pseudoplatanus 'Nizetii'|Nizet's sycamore|round|maple|6|D|variegated|yellow||||38|32|60|medium|grey|lawn native-eu z5-7
 Acer campestre|field maple, hedge maple, Feldahorn, érable champêtre|round|maple|2.5|D|green|yellow|flat|green|4-5|32|28|65|medium|brown|street hedge shade screen native-eu z4-8
@@ -331,7 +331,7 @@ Acer tataricum subsp. ginnala 'Flame'|Flame Amur maple|multi|maple|3|D|green|red
 Acer tataricum subsp. semenovii|Semenov maple, Turkestan shrub maple|multi|maple|2|D|green|yellow|panicle|cream|5|13|13|20|medium|grey|hedge screen native-as z4-8
 Acer opalus|Italian maple|round|maple|4|D|dark|yellow|flat|yellow|4|38|34|60|medium|grey|street shade native-eu z5-8
 Acer opalus subsp. obtusatum|Bosnian maple, Neapolitan maple, Acer obtusatum|round|maple|4.5|D|dark|orange|flat|yellow|4|42|36|65|medium|grey|street shade native-eu z6-8
-Acer monspessulanum|Montpellier maple, Montpelier maple|round|three|2|D|dark|yellow|flat|yellow|4|26|25|50|slow|dark|street hedge native-eu z5-9
+Acer monspessulanum|Montpellier maple, Montpelier maple|round|maple|2|D|dark|yellow|flat|yellow|4|26|25|50|slow|dark|street hedge native-eu z5-9
 Acer hyrcanum|Balkan maple|round|maple|3|D|green|yellow|flat|yellow|4-5|28|25|45|slow|grey|lawn native-eu native-as z5-8
 Acer sempervirens|Cretan maple|bush|maple|1.3|S|dark||flat|green|4|13|13|25|slow|grey|lawn native-eu z7-9
 Acer heldreichii|Heldreich's maple, Greek maple|oval|maple|5.5|D|green|yellow|panicle|yellow|5|42|32|65|medium|grey|shade native-eu z5-7
@@ -353,7 +353,7 @@ Acer miyabei 'Morton'|State Street maple, State Street Miyabe maple|oval|maple|5
 Acer × zoeschense 'Annae'|Annae maple, Zoeschen maple|round|maple|4|D|dark|yellow|flat|green|5|35|30|50|medium|grey|street shade z5-8
 Acer × coriaceum|leathery hybrid maple|round|maple|3|S|dark||flat|yellow|4|22|20|35|slow|grey|lawn z6-8
 Acer × hillieri 'Summergold'|Summergold maple|oval|maple|4|D|gold|yellow||||18|14|25|slow|grey|lawn z6-8
-Acer griseum|paperbark maple, blood-bark maple, Chinese paperbark maple|oval|three|4|D|grey|red|bell|yellow|4-5|24|18|40|slow|red|lawn street pot native-as z4-8
+Acer griseum|paperbark maple, blood-bark maple, Chinese paperbark maple|oval|three|4|D|green|red|bell|yellow|4-5|24|18|40|slow|red|lawn street pot native-as z4-8
 Acer maximowiczianum|Nikko maple, Acer nikoense, megusurinoki|round|three|5|D|green|red|bell|yellow|5|28|25|50|slow|grey|lawn shade native-as z4-8
 Acer triflorum|three-flowered maple, rough-barked maple|round|three|4|D|green|orange|bell|yellow|4-5|24|22|40|slow|peeling|lawn street native-as z4-7
 Acer triflorum 'Jackpot'|Jackpot three-flower maple|pyramid|three|4|D|dark|orange|bell|yellow|4-5|24|16|28|slow|peeling|street lawn native-as z4-7
@@ -410,9 +410,9 @@ Acer coriaceifolium|leathery-leaved maple, Acer cinnamomifolium|round|oval|3.5|E
 Acer fabri|Faber's maple, luofu maple|round|lance|3.5|E|dark||flat|cream|3-4|25|20|40|medium|grey|lawn native-as z8-10
 Acer laevigatum|smooth maple|round|lance|4.5|S|green|yellow|flat|cream|4|25|22|40|medium|green|lawn native-as z7-9
 Acer oliverianum|Oliver's maple|spread|maple|3.5|D|green|orange|flat|cream|5|24|24|38|medium|green|lawn native-as z6-9
-Acer wilsonii|Wilson's maple|round|maple|4|D|bronze|orange|panicle|cream|5|24|20|38|medium|green|lawn native-as z6-8
-Acer campbellii|Campbell's maple|round|lacemaple|5.5|D|bronze|orange|panicle|cream|4-5|32|28|50|medium|green|lawn native-as z7-9
-Acer campbellii subsp. flabellatum|fan-leaf maple|round|lacemaple|5|D|bronze|orange|panicle|cream|5|25|22|38|medium|green|lawn native-as z7-9
+Acer wilsonii|Wilson's maple|round|maple|4|D|green|orange|panicle|cream|5|24|20|38|medium|green|lawn native-as z6-8
+Acer campbellii|Campbell's maple|round|lacemaple|5.5|D|green|orange|panicle|cream|4-5|32|28|50|medium|green|lawn native-as z7-9
+Acer campbellii subsp. flabellatum|fan-leaf maple|round|lacemaple|5|D|green|orange|panicle|cream|5|25|22|38|medium|green|lawn native-as z7-9
 Acer sinense|Chinese maple|round|maple|4|D|green|orange|panicle|cream|5|24|20|35|medium|green|lawn native-as z6-8
 Acer erianthum|hairy-flowered maple|round|maple|4|D|green|yellow|panicle|cream|5|22|18|32|medium|grey|lawn native-as z6-8
 Acer elegantulum|elegant Chinese maple|round|maple|3.5|D|green|orange|panicle|cream|4-5|26|24|35|medium|green|street lawn native-as z7-9
@@ -533,7 +533,7 @@ Ulmus 'Rebona'|Rebona elm, Resista Rebona|pyramid|toothed|3.5|D|dark|yellow||||4
 Ulmus 'Regal'|Regal elm|column|toothed|3.5|D|dark|yellow||||48|25|60|fast|grey|street z4-7
 Ulmus 'Sapporo Autumn Gold'|Sapporo Autumn Gold elm, Resista Sapporo Gold|vase|toothed|3|D|green|gold||||48|34|60|fast|grey|street shade z4-7
 Ulmus 'Nanguen'|Lutèce elm, Lutece elm|vase|toothed|3|D|dark|yellow||||48|32|65|medium|dark|street shade z5-7
-Ulmus 'Wanoux'|Vada elm|column|toothed|3|D|dark|yellow||||45|22|60|medium|dark|street z5-7
+Ulmus 'Wanoux'|Vada elm|column|toothed|3|D|dark|yellow||||42|17|55|medium|dark|street z5-7
 Ulmus 'San Zanobi'|San Zanobi elm|column|toothed|3.5|D|dark|yellow||||50|22|65|fast|dark|street z6-8
 Ulmus 'Plinio'|Plinio elm|vase|toothed|3|D|dark|yellow||||45|30|60|fast|dark|street z6-8
 Ulmus 'Morton'|Accolade elm|vase|toothed|3|D|dark|yellow||||58|42|70|fast|grey|street shade z4-8
@@ -590,7 +590,7 @@ Platanus × hispanica 'Liberty'|Liberty London plane|pyramid|maple|7|D|dark|yell
 Platanus × hispanica 'Yarwood'|Yarwood London plane|round|maple|9|D|dark|yellow|globe|red|5|50|40|65|fast|peeling|street shade z6-9
 Platanus × hispanica 'Morton Circle'|Exclamation London plane, Exclamation planetree|pyramid|maple|7|D|green|yellow|globe|red|5|55|38|70|fast|peeling|street shade z4-8
 Platanus × hispanica 'Morton Euclid'|Ovation London plane|pyramid|maple|7|D|dark|yellow|globe|red|5|55|45|70|fast|peeling|street shade z4-8
-Platanus × hispanica 'Metroshade'|Metroshade London plane|pyramid|maple|7|D|bronze|yellow|globe|red|5|60|42|75|fast|peeling|street shade z5-9
+Platanus × hispanica 'Metroshade'|Metroshade London plane|pyramid|maple|7|D|dark|yellow|globe|red|5|60|42|75|fast|peeling|street shade z5-9
 Platanus × hispanica 'Suttneri'|variegated London plane|round|maple|7|D|variegated|yellow||||42|34|65|medium|peeling|lawn shade z6-9
 Platanus × hispanica 'Pyramidalis'|pyramidal London plane|pyramid|maple|7|D|green|yellow|globe|red|5|65|42|95|fast|peeling|street shade z5-9
 Platanus × hispanica 'Alphen's Globe'|globe plane, Alphen's Globe plane, Kugelplatane|round|maple|6|D|green|yellow||||16|14|20|slow|peeling|street shade z5-9
@@ -608,9 +608,9 @@ Populus nigra 'Italica'|Lombardy poplar, Italian poplar, Pyramidenpappel, Populu
 Populus nigra f. betulifolia|Manchester poplar, downy black poplar, Atlantic poplar|spread|heart|2.7|D|green|yellow|catkin|red|3-4|70|55|105|fast|dark|shade water native-eu z4-8
 Populus nigra 'Afghanica'|Afghan poplar, Theves poplar, ghost poplar, Thevestina|column|heart|2.7|D|green|yellow|catkin|red|3-4|70|15|100|fast|pale|screen street native-as z3-9
 Populus nigra 'Lombardy Gold'|golden Lombardy poplar|column|heart|2.7|D|gold|yellow||||50|12|75|fast|dark|lawn screen z4-9
-Populus alba|white poplar, silver poplar, abele, Silberpappel|round|maple|3.5|D|silver|yellow|catkin|red|3-4|60|50|85|fast|pale|shade screen native-eu native-as z3-9
-Populus alba 'Pyramidalis'|Bolleana poplar, Bolle's poplar, columnar white poplar|column|maple|3.5|D|silver|yellow|catkin|red|3-4|60|18|80|fast|pale|screen street native-as z3-9
-Populus alba 'Raket'|Rocket poplar, Raket white poplar|column|maple|3.5|D|silver|yellow|catkin|red|3-4|55|15|75|fast|pale|screen street z4-9
+Populus alba|white poplar, silver poplar, abele, Silberpappel|round|maple|3.5|D|grey|yellow|catkin|red|3-4|60|50|85|fast|pale|shade screen native-eu native-as z3-9
+Populus alba 'Pyramidalis'|Bolleana poplar, Bolle's poplar, columnar white poplar|column|maple|3.5|D|grey|yellow|catkin|red|3-4|60|18|80|fast|pale|screen street native-as z3-9
+Populus alba 'Raket'|Rocket poplar, Raket white poplar|column|maple|3.5|D|grey|yellow|catkin|red|3-4|55|15|75|fast|pale|screen street z4-9
 Populus alba 'Nivea'|Arembergica white poplar, snowy white poplar|round|maple|3.5|D|silver|yellow|catkin|red|3-4|55|45|80|fast|pale|screen shade native-eu z4-9
 Populus alba 'Richardii'|golden white poplar, Richard's poplar|oval|maple|3.5|D|gold|yellow||||38|28|55|medium|pale|lawn native-eu z4-9
 Populus × canescens|grey poplar, Graupappel|round|round|3|D|grey|yellow|catkin|red|3|75|55|110|fast|pale|shade screen water native-eu z4-8
@@ -627,7 +627,7 @@ Populus × canadensis 'Marilandica'|May poplar, Marilandica poplar|round|heart|3
 Populus × canadensis 'Regenerata'|railway poplar|vase|heart|3.2|D|green|yellow||||80|48|110|fast|dark|screen z4-9
 Populus × canadensis 'I-214'|I-214 poplar, Italian poplar hybrid|oval|heart|4|D|green|yellow||||85|42|110|fast|pale|screen z5-9
 Populus × canadensis 'Prairie Sky'|Prairie Sky poplar|column|heart|3.5|D|green|yellow||||55|12|70|fast|grey|screen z3-8
-Populus deltoides 'Purple Tower'|Purple Tower poplar|column|heart|6|D|purple|yellow||||45|15|65|fast|grey|lawn screen z4-9
+Populus deltoides 'Purple Tower'|Purple Tower poplar|column|heart|6|D|purple|yellow||||45|12|65|fast|grey|lawn screen z4-9
 Populus × berolinensis|Berlin poplar, Russian poplar|column|heart|4|D|green|yellow|catkin|red|4|60|22|85|fast|grey|street screen z2-7
 Populus simonii|Simon's poplar, Chinese cottonwood|oval|oval|3|D|green|yellow|catkin|red|3|42|26|60|fast|grey|screen street native-as z3-7
 Populus simonii 'Fastigiata'|upright Simon poplar, pyramidal Simon poplar|column|oval|3|D|green|yellow|catkin|red|3|42|14|55|fast|grey|screen native-as z3-7
@@ -705,8 +705,8 @@ Salix udensis 'Sekka'|Japanese fantail willow, dragon willow|bush|lance|4.5|D|da
 Salix koriyanagi|Korean basket willow, kori-yanagi|upright|linear|3.5|D|green|yellow|catkin|red|3|10|10|14|fast|brown|water native-as z5-8
 Salix koriyanagi 'Rubikins'|Rubikins willow|bush|linear|3.5|D|green|yellow|catkin|red|3|9|9|12|fast|brown|water cutflower native-as z5-8
 Salix integra|Japanese shrub willow, inukoriyanagi|bush|lance|2|D|green|yellow|catkin|yellow|3-4|8|8|15|fast|red|water native-as z5-8
-Salix integra 'Hakuro-nishiki'|dappled willow, nishiki willow, flamingo willow, Japanese variegated willow|mound|lance|2|D|pink|yellow|catkin|yellow|4|6|6|10|fast|red|water hedge pot native-as z5-8
-Salix integra 'Flamingo'|Flamingo willow, dappled Flamingo willow|mound|lance|2|D|pink|yellow|catkin|yellow|4|5|5|8|fast|red|water hedge pot native-as z5-8
+Salix integra 'Hakuro-nishiki'|dappled willow, nishiki willow, flamingo willow, Japanese variegated willow|mound|lance|2|D|variegated|yellow|catkin|yellow|4|6|6|10|fast|red|water hedge pot native-as z5-8
+Salix integra 'Flamingo'|Flamingo willow, dappled Flamingo willow|mound|lance|2|D|variegated|yellow|catkin|yellow|4|5|5|8|fast|red|water hedge pot native-as z5-8
 Salix integra 'Pendula'|weeping dappled willow, weeping Japanese willow|weep|lance|2|D|green|yellow|catkin|yellow|4|5|6|7|medium|red|lawn pot native-as z5-8
 Salix aegyptiaca|musk willow, Egyptian willow, bidmeshk|multi|oval|4.5|D|grey|yellow|catkin|yellow|2-3|15|15|25|fast|brown|water cutflower native-as z6-9
 Salix magnifica|magnolia-leaf willow|open|oval|7|D|blue|yellow|catkin|green|5|12|10|20|slow|red|lawn native-as z7-9
@@ -795,8 +795,8 @@ Aesculus × carnea 'O'Neill'|O'Neill red horse chestnut, O'Neill's Red|round|han
 Aesculus indica|Indian horse chestnut, Himalayan horse chestnut|round|hand|11|D|dark|orange|panicle|pink|6-7|55|45|90|medium|grey|street shade native-as toxic z7-9
 Aesculus indica 'Sydney Pearce'|Sydney Pearce horse chestnut|round|hand|10|D|dark|orange|panicle|pink|6-7|45|36|65|medium|grey|street shade native-as toxic z7-9
 Aesculus turbinata|Japanese horse chestnut, tochinoki|round|hand|18|D|green|orange|panicle|cream|5-6|55|45|95|medium|grey|shade street native-as toxic z5-7
-Aesculus chinensis|Chinese horse chestnut, Wilson's horse chestnut, suo luo shu|oval|hand|11|D|green|yellow|spike|white|5-6|42|34|75|slow|grey|street shade native-as z6-8
-Aesculus assamica|Assam horse chestnut|oval|hand|14|D|green|yellow|spike|white|2-5|42|34|65|medium|grey|shade native-as z9-11
+Aesculus chinensis|Chinese horse chestnut, Wilson's horse chestnut, suo luo shu|oval|hand|11|D|green|yellow|spike|white|5-6|42|34|75|slow|grey|street shade toxic native-as z6-8
+Aesculus assamica|Assam horse chestnut|oval|hand|14|D|green|yellow|spike|white|2-5|42|34|65|medium|grey|shade toxic native-as z9-11
 Aesculus + dallimorei|Dallimore's horse chestnut, graft hybrid horse chestnut|round|hand|10|D|dark|yellow|panicle|cream|5-6|38|32|55|medium|grey|lawn toxic z5-7
 Aesculus × neglecta 'Erythroblastos'|sunrise horse chestnut, pink-leaf horse chestnut|round|hand|8|D|lime|orange|panicle|yellow|5-6|20|18|32|slow|grey|lawn toxic z5-8
 Juglans regia|English walnut, common walnut, Persian walnut, Walnuss, noyer|round|pinnate|13|D|green|yellow|catkin|green|4-5|52|48|90|medium|pale|shade edible native-eu native-as z4-8
@@ -886,11 +886,11 @@ Paulownia catalpifolia|catalpa-leaved paulownia, Chinese princess tree|oval|hear
 Catalpa ovata|Chinese catalpa, yellow catalpa, kisasage|round|heart|8|D|green|yellow|panicle|cream|7-8|28|28|45|medium|grey|lawn shade native-as medicinal z5-8
 Catalpa bungei|Manchurian catalpa, Chinese pink catalpa, Farges catalpa, Catalpa fargesii, qiu|oval|heart|5.5|D|green|yellow|panicle|pink|5-6|40|28|70|medium|grey|street lawn shade native-as z5-8
 Catalpa bungei 'Duclouxii'|Ducloux catalpa, Yunnan catalpa, Catalpa fargesii f. duclouxii|oval|heart|6|D|green|yellow|panicle|pink|5-6|45|30|70|medium|grey|lawn shade native-as z6-9
-Catalpa × erubescens 'Purpurea'|purple catalpa, purple Indian bean tree|round|heart|9|D|purple|yellow|panicle|white|7|36|34|50|medium|brown|lawn shade z5-8
+Catalpa × erubescens 'Purpurea'|purple catalpa, purple Indian bean tree|round|heart|9|D|dark|yellow|panicle|white|7|36|34|50|medium|brown|lawn shade z5-8
 Cercidiphyllum japonicum|katsura, katsura tree, caramel tree, Kuchenbaum|pyramid|heart|3|D|blue|orange||||45|34|75|medium|brown|street shade lawn native-as z4-8
 Cercidiphyllum japonicum 'Pendulum'|weeping katsura, Amazing Grace katsura|weep|heart|3|D|blue|yellow||||18|22|35|medium|brown|lawn water native-as z4-8
 Cercidiphyllum japonicum 'Morioka Weeping'|Morioka weeping katsura|weep|heart|3|D|blue|yellow||||32|26|48|fast|brown|lawn native-as z4-8
-Cercidiphyllum japonicum 'Rotfuchs'|Red Fox katsura, purple katsura, Rotfuchs|oval|heart|3|D|purple|orange||||26|14|35|medium|brown|lawn native-as z4-8
+Cercidiphyllum japonicum 'Rotfuchs'|Red Fox katsura, purple katsura, Rotfuchs|oval|heart|3|D|bronze|orange||||26|14|35|medium|brown|lawn native-as z4-8
 Cercidiphyllum japonicum 'Heronswood Globe'|Heronswood Globe katsura|round|heart|2.5|D|blue|yellow||||13|13|20|slow|brown|lawn native-as z4-8
 Cercidiphyllum japonicum 'Strawberry'|Strawberry katsura|oval|heart|3|D|green|yellow||||28|18|38|medium|brown|lawn native-as z5-8
 Cercidiphyllum japonicum 'Boyd's Dwarf'|Boyd's Dwarf katsura|bush|heart|2.5|D|blue|orange||||7|6|12|slow|brown|lawn pot native-as z5-8
@@ -998,23 +998,23 @@ Micromeles thibetica|Tibetan whitebeam, Sorbus thibetica|oval|toothed|5|D|grey|y
 Micromeles thibetica 'John Mitchell'|John Mitchell whitebeam, Mitchellii whitebeam, Sorbus John Mitchell|round|round|7|D|grey|yellow|flat|white|5|42|34|60|medium|grey|shade lawn native-as z6-8
 Micromeles vestita|Himalayan whitebeam, Sorbus vestita, Sorbus cuspidata|pyramid|toothed|7|D|grey|yellow|flat|white|5-6|38|24|55|medium|grey|lawn native-as z6-8
 Micromeles hedlundii|Hedlund's whitebeam, Sorbus hedlundii|pyramid|toothed|8|D|grey|yellow|flat|white|5|32|22|45|medium|grey|lawn native-as z7-8
-Micromeles megalocarpa|large-fruited whitebeam, Sorbus megalocarpa|open|toothed|7|D|bronze|crimson|flat|cream|3-4|20|18|30|slow|grey|lawn native-as z6-8
+Micromeles megalocarpa|large-fruited whitebeam, Sorbus megalocarpa|open|toothed|7|D|green|crimson|flat|cream|3-4|20|18|30|slow|grey|lawn native-as z6-8
 Micromeles caloneura|beautiful-nerved whitebeam, Sorbus caloneura|bush|toothed|4|D|green|orange|flat|white|5|15|14|22|slow|grey|lawn native-as z6-8
 Parrotia persica|Persian ironwood, Persian witch hazel, Eisenholzbaum|spread|oval|4|D|green|mixed|brush|red|1-3|26|28|50|slow|peeling|street lawn shade native-as z5-8
 Parrotia persica 'Vanessa'|Vanessa Persian ironwood|vase|oval|4|D|green|mixed|brush|red|1-3|28|16|38|medium|peeling|street screen native-as z5-8
 Parrotia persica 'Pendula'|weeping Persian ironwood, Kew's Weeping|weep|oval|3.5|D|green|mixed|brush|red|1-3|8|10|13|slow|peeling|lawn native-as z5-8
 Parrotia persica 'JLPN01'|Persian Spire ironwood|column|oval|3.5|D|green|mixed|brush|red|2-3|22|10|28|medium|peeling|street screen native-as z5-8
 Parrotia persica 'Inge'|Ruby Vase Persian ironwood, Ruby Vase parrotia|vase|oval|4|D|green|mixed|brush|red|2-3|26|15|32|medium|peeling|street native-as z5-8
-Parrotia persica 'Bella'|Bella Persian ironwood|spread|oval|4|D|purple|mixed|brush|red|1-3|22|22|35|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Bella'|Bella Persian ironwood|spread|oval|4|D|dark|mixed|brush|red|1-3|22|22|35|slow|peeling|lawn native-as z5-8
 Parrotia subaequalis|Chinese ironwood, Chinese parrotia|multi|oval|3|D|green|crimson|brush|red|2-3|18|15|28|slow|peeling|lawn native-as z6-8
 Parrotiopsis jacquemontiana|Kashmir parrotia, Himalayan hazel witch hazel|multi|round|3|D|green|yellow|brush|cream|4-5|14|11|20|slow|grey|lawn native-as z6-8
 Sycopsis sinensis|Chinese fighazel|multi|oval|3.5|E|dark||brush|yellow|2-3|14|10|22|slow|grey|screen hedge native-as z7-9
 × Sycoparrotia semidecidua|hybrid fighazel, sycoparrotia|multi|oval|4|S|dark|yellow|brush|yellow|2-3|12|13|18|slow|grey|screen lawn z7-9
 Distylium racemosum|isu tree, isunoki, evergreen witch hazel|spread|oval|2.7|E|dark||brush|red|3-4|14|14|40|slow|grey|hedge screen native-as z7-9
 Liquidambar formosana|Formosan sweetgum, Chinese sweetgum, fu|pyramid|maple|4.5|D|green|mixed|globe|green|4|48|34|90|medium|grey|street shade native-as z6-9
-Liquidambar formosana 'Afterglow'|Afterglow Formosan sweetgum|pyramid|maple|4.5|D|bronze|red|globe|green|4|45|32|65|medium|grey|street shade native-as z7-9
-Liquidambar acalycina|Chang's sweetgum, Chinese sweet gum|pyramid|maple|4.5|D|bronze|crimson|globe|green|4|42|28|60|medium|grey|street lawn native-as z6-8
-Liquidambar acalycina 'Burgundy Flush'|Burgundy Flush sweetgum|pyramid|maple|4.5|D|bronze|crimson|globe|green|4|38|26|50|medium|grey|lawn native-as z6-8
+Liquidambar formosana 'Afterglow'|Afterglow Formosan sweetgum|pyramid|maple|4.5|D|green|red|globe|green|4|45|32|65|medium|grey|street shade native-as z7-9
+Liquidambar acalycina|Chang's sweetgum, Chinese sweet gum|pyramid|maple|4.5|D|dark|crimson|globe|green|4|42|28|60|medium|grey|street lawn native-as z6-8
+Liquidambar acalycina 'Burgundy Flush'|Burgundy Flush sweetgum|pyramid|maple|4.5|D|dark|crimson|globe|green|4|38|26|50|medium|grey|lawn native-as z6-8
 Liquidambar orientalis|Oriental sweetgum, Turkish sweetgum, sığla|round|maple|2.7|D|green|orange|globe|green|4-5|26|20|60|slow|grey|street lawn native-as z7-9
 Liriodendron chinense|Chinese tulip tree|pyramid|tuliptree|5.5|D|green|yellow|cup|green|5-6|52|34|85|fast|grey|shade lawn street native-as z6-9
 Koelreuteria paniculata|golden rain tree, pride of India, varnish tree, Blasenbaum|round|pinnate|14|D|green|yellow|panicle|yellow|6-7|32|32|45|medium|brown|street shade lawn native-as z5-9
@@ -1024,8 +1024,8 @@ Koelreuteria paniculata 'JFS-Sunleaf'|Summerburst goldenrain tree|round|pinnate|
 Koelreuteria bipinnata|Chinese flame tree, bougainvillea goldenrain tree, Chinese lantern tree|round|twice|22|D|dark|yellow|panicle|yellow|8-9|34|32|50|medium|brown|street shade native-as z7-10
 Koelreuteria elegans subsp. formosana|flamegold, Taiwanese rain tree, flamegold rain tree|round|twice|20|D|green|yellow|panicle|yellow|9-10|36|30|50|fast|brown|street shade native-as z9-11
 Toona sinensis|Chinese mahogany, Chinese toon, Chinese cedar, xiang chun, Cedrela sinensis|oval|pinnate|22|D|green|yellow|panicle|white|6-7|42|28|70|medium|peeling|shade street edible native-as z5-9
-Toona sinensis 'Flamingo'|Flamingo toon, pink Chinese cedar|column|pinnate|18|D|pink|yellow|panicle|white|7|18|10|28|medium|brown|lawn pot native-as z6-9
-Toona ciliata|Australian red cedar, Indian mahogany, toon tree|round|pinnate|24|D|green|yellow|panicle|white|10-11|50|36|85|fast|grey|shade street native-as native-au z9-11
+Toona sinensis 'Flamingo'|Flamingo toon, pink Chinese cedar|column|pinnate|18|D|light|yellow|panicle|white|7|18|10|28|medium|brown|lawn pot native-as z6-9
+Toona ciliata|Australian red cedar, Indian mahogany, toon tree|round|pinnate|24|D|green|yellow|panicle|white|3-5|50|36|85|fast|grey|shade street native-as native-au z9-11
 Ailanthus altissima|tree of heaven, Chinese sumac, Götterbaum, ailante|open|pinnate|24|D|green|yellow|panicle|green|6-7|55|42|80|fast|grey|street shade native-as z4-9
 Ailanthus altissima 'Pendulifolia'|weeping tree of heaven|round|pinnate|30|D|green|yellow|panicle|green|7|45|36|65|fast|grey|shade native-as z5-9
 Ailanthus altissima 'Purple Dragon'|Purple Dragon tree of heaven|open|pinnate|24|D|bronze|yellow|panicle|green|7|40|32|60|fast|grey|lawn native-as z6-9
@@ -1099,9 +1099,9 @@ Ziziphus jujuba 'Lang'|Lang jujube|oval|oval|2|D|green|yellow||||18|11|28|medium
 Ziziphus jujuba 'So'|So jujube, contorted jujube|open|oval|2|D|green|yellow||||11|9|18|slow|grey|edible lawn pot native-as z6-9
 Paliurus spina-christi|Christ's thorn, Jerusalem thorn, garland thorn|bush|oval|1.3|D|green|yellow|star|yellow|6-8|11|11|20|medium|grey|hedge native-eu native-as z7-10
 Rhamnus cathartica|common buckthorn, purging buckthorn, Kreuzdorn|multi|toothed|2.3|D|dark|yellow||||16|15|25|medium|dark|hedge toxic native-eu native-as z3-7
-Rhamnus alaternus|Italian buckthorn, Mediterranean buckthorn, aladierna|upright|oval|1.7|E|dark|||||12|10|18|fast|dark|hedge screen native-eu native-af z7-10
-Rhamnus alaternus 'Argenteovariegata'|variegated Italian buckthorn|upright|oval|1.3|E|variegated|||||10|7|15|fast|dark|hedge screen wall native-eu z7-10
-Rhamnus imeretina|Caucasian buckthorn, Imeretian buckthorn|multi|oval|8|D|dark|purple||||9|11|15|medium|brown|lawn native-as z6-8
+Rhamnus alaternus|Italian buckthorn, Mediterranean buckthorn, aladierna|upright|oval|1.7|E|dark|||||12|10|18|fast|dark|hedge screen toxic native-eu native-af z7-10
+Rhamnus alaternus 'Argenteovariegata'|variegated Italian buckthorn|upright|oval|1.3|E|variegated|||||10|7|15|fast|dark|hedge screen wall toxic native-eu z7-10
+Rhamnus imeretina|Caucasian buckthorn, Imeretian buckthorn|multi|oval|8|D|dark|purple||||9|11|15|medium|brown|lawn toxic native-as z6-8
 Rhamnus davurica|Dahurian buckthorn|multi|oval|4|D|green|yellow||||20|18|28|medium|grey|screen toxic native-as z2-6
 Frangula alnus|alder buckthorn, glossy buckthorn, black dogwood, Faulbaum|upright|oval|2.3|D|green|yellow||||13|9|20|fast|grey|hedge water toxic medicinal native-eu native-as z3-7
 Frangula alnus 'Aspleniifolia'|fern-leaved buckthorn, cut-leaf alder buckthorn|bush|linear|2.5|D|green|yellow||||9|7|12|slow|grey|screen water toxic native-eu z3-7
@@ -1152,20 +1152,20 @@ Ilex × altaclerensis 'Golden King'|Golden King holly|pyramid|oval|3.5|E|striped
 Ilex × altaclerensis 'Lawsoniana'|Lawson's holly|bush|oval|3.5|E|striped||star|white|5|13|11|20|slow|grey|hedge screen toxic z7-9
 Ilex × altaclerensis 'Camelliifolia'|camellia-leaved holly|pyramid|oval|4.5|E|dark||star|white|5|28|15|45|medium|grey|screen hedge toxic z7-9
 Ilex × altaclerensis 'Belgica Aurea'|Belgica Aurea holly, Silver Sentinel|column|oval|4|E|variegated||star|white|5|24|11|38|slow|grey|hedge screen toxic z7-9
-Ilex latifolia|lusterleaf holly, lustreleaf holly, tarajo, ku ding cha|pyramid|toothed|6|E|dark||star|yellow|4-5|24|15|45|medium|grey|screen street native-as z7-9
-Ilex × koehneana|Koehne holly, chestnut leaf holly|pyramid|toothed|5|E|dark||star|cream|4-5|24|15|38|medium|grey|screen hedge z7-9
-Ilex rotunda|round holly, kurogane holly, Kurogane-mochi|round|oval|3|E|dark||star|white|5-6|28|22|50|medium|grey|street shade screen native-as z8-10
-Ilex integra|mochi tree, mochi holly, Nepal holly of Japan|oval|oval|2.7|E|dark||star|yellow|4|22|15|40|slow|grey|hedge screen street native-as z7-10
-Ilex pernyi|Perny's holly|pyramid|holly|1|E|dark||star|yellow|4-5|16|8|26|slow|grey|hedge screen native-as z6-9
+Ilex latifolia|lusterleaf holly, lustreleaf holly, tarajo, ku ding cha|pyramid|toothed|6|E|dark||star|yellow|4-5|24|15|45|medium|grey|screen street toxic native-as z7-9
+Ilex × koehneana|Koehne holly, chestnut leaf holly|pyramid|toothed|5|E|dark||star|cream|4-5|24|15|38|medium|grey|screen hedge toxic z7-9
+Ilex rotunda|round holly, kurogane holly, Kurogane-mochi|round|oval|3|E|dark||star|white|5-6|28|22|50|medium|grey|street shade screen toxic native-as z8-10
+Ilex integra|mochi tree, mochi holly, Nepal holly of Japan|oval|oval|2.7|E|dark||star|yellow|4|22|15|40|slow|grey|hedge screen street toxic native-as z7-10
+Ilex pernyi|Perny's holly|pyramid|holly|1|E|dark||star|yellow|4-5|16|8|26|slow|grey|hedge screen toxic native-as z6-9
 Ilex cornuta|Chinese holly, horned holly|bush|holly|3|E|dark||star|cream|4|10|11|18|slow|grey|hedge screen toxic native-as z7-9
-Ilex pedunculosa|longstalk holly, soyogo|multi|oval|2.7|E|dark||star|white|6|16|12|28|slow|grey|hedge screen lawn native-as z5-8
-Ilex macrocarpa|large-fruited Chinese holly|round|oval|4|D|green|yellow|star|white|5|26|22|42|medium|grey|lawn shade native-as z7-9
-Ilex macropoda|Japanese deciduous holly, aohada|round|toothed|2.5|D|green|yellow|star|white|5-6|20|17|38|slow|grey|lawn native-as z5-8
-Ilex micrococca|tama-mizuki, small-berried deciduous holly|round|toothed|5|D|green|yellow|star|white|5-6|32|25|50|medium|grey|lawn street native-as z8-10
-Ilex chinensis|Kashi holly, purple holly, Oriental holly, Ilex purpurea|oval|oval|4|E|dark||star|lavender|5-6|32|20|45|medium|grey|street screen native-as z7-9
+Ilex pedunculosa|longstalk holly, soyogo|multi|oval|2.7|E|dark||star|white|6|16|12|28|slow|grey|hedge screen lawn toxic native-as z5-8
+Ilex macrocarpa|large-fruited Chinese holly|round|oval|4|D|green|yellow|star|white|5|26|22|42|medium|grey|lawn shade toxic native-as z7-9
+Ilex macropoda|Japanese deciduous holly, aohada|round|toothed|2.5|D|green|yellow|star|white|5-6|20|17|38|slow|grey|lawn toxic native-as z5-8
+Ilex micrococca|tama-mizuki, small-berried deciduous holly|round|toothed|5|D|green|yellow|star|white|5-6|32|25|50|medium|grey|lawn street toxic native-as z8-10
+Ilex chinensis|Kashi holly, purple holly, Oriental holly, Ilex purpurea|oval|oval|4|E|dark||star|lavender|5-6|32|20|45|medium|grey|street screen toxic native-as z7-9
 Ilex dipyrena|Himalayan holly|oval|holly|3.5|E|dark||star|white|4-5|24|15|40|slow|grey|screen toxic native-as z7-9
-Ilex perado|Madeiran holly, Azorean holly, Canary holly|oval|oval|3|E|dark||star|white|4-5|18|12|30|slow|grey|screen hedge native-eu z8-10
-Ilex canariensis|small-leaved Canary holly, acebiño|oval|oval|2.5|E|dark||star|white|4-5|18|12|30|slow|grey|screen hedge native-eu z9-10
+Ilex perado|Madeiran holly, Azorean holly, Canary holly|oval|oval|3|E|dark||star|white|4-5|18|12|30|slow|grey|screen hedge toxic native-eu z8-10
+Ilex canariensis|small-leaved Canary holly, acebiño|oval|oval|2.5|E|dark||star|white|4-5|18|12|30|slow|grey|screen hedge toxic native-eu z9-10
 Arbutus unedo|strawberry tree, Killarney strawberry tree, madroño, Erdbeerbaum, corbezzolo|round|toothed|3|E|dark||bell|white|10-12|16|15|35|slow|red|lawn screen hedge edible native-eu native-af z7-10
 Arbutus unedo 'Compacta'|compact strawberry tree|bush|toothed|2.5|E|dark||bell|white|10-12|6|6|10|slow|red|hedge pot screen native-eu z7-10
 Arbutus unedo 'Elfin King'|Elfin King strawberry tree|mound|toothed|2.5|E|dark||bell|white|9-12|4|4|6|slow|red|pot hedge native-eu z7-10
@@ -1193,7 +1193,7 @@ Phoebe sheareri|purple nanmu, Shearer's phoebe|oval|spoon|6|E|dark||panicle|crea
 Phoebe chekiangensis|Zhejiang nanmu, Zhejiang phoebe|oval|lance|4.5|E|dark||panicle|cream|4-5|36|20|60|medium|grey|street screen native-as z7-9
 Neolitsea sericea|Japanese silver tree, shirodamo|round|oval|5|E|dark||ball|yellow|10-11|20|16|40|slow|grey|screen native-as z8-10
 Lindera megaphylla|black-fruited spicebush, da ye wu yao|round|lance|7|E|dark||ball|yellow|2-4|32|28|55|medium|dark|screen shade native-as z8-9
-Lindera obtusiloba|Japanese spicebush, blunt-lobed spice bush, dankobai|multi|three|4|D|green|gold|ball|yellow|3-4|13|12|22|slow|grey|lawn native-as z6-8
+Lindera obtusiloba|Japanese spicebush, blunt-lobed spice bush, dankobai|multi|fig|4|D|green|gold|ball|yellow|3-4|13|12|22|slow|grey|lawn native-as z6-8
 Lindera erythrocarpa|red-berried spicebush, kanakuginoki|oval|spoon|4.5|D|green|yellow|ball|yellow|4|18|14|30|medium|peeling|lawn native-as z6-8
 Lindera praecox|early spicebush, aburachan|multi|oval|3|D|green|yellow|ball|yellow|3|13|12|20|medium|grey|lawn native-as z6-8
 Lindera triloba|three-lobed spicebush, shiromoji|multi|maple|4|D|green|yellow|ball|yellow|4|13|12|20|medium|grey|lawn native-as z6-8
@@ -1224,7 +1224,7 @@ Weniomeles bodinieri|Bodinier's photinia, Davidson's photinia, Photinia davidson
 Pourthiaea villosa|Oriental photinia, deciduous photinia, Photinia villosa, kamatsuka|multi|oval|2.7|D|green|orange|flat|white|5|13|12|18|medium|grey|lawn screen native-as z4-7
 Pourthiaea beauverdiana|Beauverd's photinia, Photinia beauverdiana|round|oval|3.5|D|green|orange|flat|white|5|18|15|28|medium|grey|lawn native-as z6-8
 Eriobotrya japonica|loquat, Japanese medlar, nispero, Wollmispel, biwa|round|toothed|9|E|dark||flat|cream|10-1|18|18|28|medium|grey|edible street screen pot native-as z8-10
-Eriobotrya deflexa|bronze loquat, Taiwan loquat|round|toothed|8|E|bronze||flat|cream|3-5|17|15|25|medium|grey|screen street pot native-as z8-11
+Eriobotrya deflexa|bronze loquat, Taiwan loquat|round|toothed|8|E|dark||flat|cream|3-5|17|15|25|medium|grey|screen street pot native-as z8-11
 Diospyros kaki|Japanese persimmon, Oriental persimmon, kaki, Kakibaum|round|oval|5.5|D|dark|orange|bell|cream|5-6|22|20|35|medium|grey|edible lawn native-as z7-10
 Diospyros kaki 'Fuyu'|Fuyu persimmon, Jiro persimmon type|round|oval|5.5|D|dark|orange|bell|cream|5-6|16|15|25|medium|grey|edible native-as z7-10
 Diospyros kaki 'Hachiya'|Hachiya persimmon|oval|oval|6|D|dark|orange|bell|cream|5-6|22|18|30|medium|grey|edible native-as z7-10
@@ -1246,7 +1246,7 @@ Styrax wilsonii|Wilson's snowbell|bush|oval|1|D|green|yellow|bell|white|5-6|6|6|
 Styrax shiraianus|Shirai's snowbell, ko-hakuunboku|multi|round|3|D|green|yellow|bell|white|6|15|12|25|slow|grey|lawn native-as z6-8
 Pterostyrax hispidus|epaulette tree, fragrant epaulette tree, oba-asagara|spread|oval|6|D|green|yellow|panicle|white|6-7|24|24|40|fast|grey|lawn shade native-as z5-8
 Pterostyrax corymbosus|little epaulette tree, asagara|multi|oval|4|D|green|yellow|panicle|white|5-6|18|18|32|fast|grey|lawn native-as z6-8
-Sinojackia rehderiana|jacktree, Chinese jacktree|multi|oval|2.5|D|green|yellow|star|white|4-5|14|13|20|medium|grey|lawn native-as z6-8
+Sinojackia rehderiana|Rehder jacktree, Chinese jacktree, jacktree|multi|oval|2.5|D|green|yellow|star|white|4-5|14|13|20|medium|grey|lawn native-as z6-8
 Sinojackia xylocarpa|jacktree, pendent jacktree, cheng chui shu|multi|oval|3|D|green|yellow|star|white|4-5|15|14|22|medium|grey|lawn native-as z6-8
 Rehderodendron macrocarpum|Rehder tree, Chinese rehderodendron|oval|oval|4.5|D|green|red|bell|white|5|22|18|35|slow|grey|lawn native-as z7-8
 Melliodendron xylocarpum|Chinese parasol storax, honey-tree storax|oval|oval|5|D|green|yellow|star|pink|3-4|24|18|45|medium|grey|lawn native-as z8-9
@@ -1269,7 +1269,7 @@ Firmiana simplex|Chinese parasol tree, phoenix tree, wutong, aogiri|oval|fig|10|
 Trochodendron aralioides|wheel tree, yamaguruma, Radbaum|oval|oval|4.5|E|dark||flat|green|5-6|16|12|35|slow|grey|screen lawn native-as z6-8
 Tetracentron sinense|spur-leaf, Chinese spur leaf tree|spread|heart|4|D|green|orange|catkin|yellow|6-7|24|22|45|medium|grey|lawn native-as z6-8
 Euptelea polyandra|Japanese euptelea, fusazakura|multi|round|4.5|D|green|red|brush|red|4|18|15|30|medium|grey|lawn native-as z6-8
-Euptelea pleiosperma|Chinese euptelea|multi|round|4|D|bronze|red|brush|red|4|18|15|30|medium|grey|lawn native-as z6-8
+Euptelea pleiosperma|Chinese euptelea|multi|round|4|D|green|red|brush|red|4|18|15|30|medium|grey|lawn native-as z6-8
 Kalopanax septemlobus|castor aralia, prickly castor-oil tree, harigiri, Kalopanax pictus|round|maple|10|D|dark|yellow|flat|white|7-8|45|42|70|medium|dark|shade street native-as z4-7
 Kalopanax septemlobus 'Maximowiczii'|deep-lobed castor aralia, Maximowicz's castor aralia|round|lacemaple|10|D|dark|yellow|flat|white|7-8|40|36|60|medium|dark|shade native-as z4-7
 Aralia elata|Japanese angelica tree, Japanese aralia, taranoki, devil's walking stick of Asia|umbrella|twice|36|D|green|orange|panicle|white|8-9|15|14|32|fast|grey|lawn edible native-as z4-8
@@ -1300,18 +1300,18 @@ Melia azedarach 'Umbraculiformis'|Texas umbrella tree, umbrella chinaberry|umbre
 Melia azedarach 'Jade Snowflake'|Jade Snowflake chinaberry, variegated chinaberry|round|twice|15|D|variegated|yellow|panicle|lavender|5|17|14|25|fast|brown|lawn toxic native-as z7-10
 Bischofia polycarpa|Chinese bishopwood, chong yang mu|round|three|7|D|green|orange|panicle|green|4-5|38|32|60|fast|brown|street shade native-as z8-10
 Meliosma veitchiorum|Veitch's meliosma|open|pinnate|24|D|green|yellow|panicle|white|5|28|22|42|slow|grey|lawn native-as z6-8
-Meliosma beaniana|Bean's meliosma|round|pinnate|10|D|bronze|yellow|panicle|white|4-5|34|30|55|medium|grey|lawn native-as z7-8
+Meliosma beaniana|Bean's meliosma|round|pinnate|10|D|green|yellow|panicle|white|4-5|34|30|55|medium|grey|lawn native-as z7-8
 Meliosma myriantha|awabuki, many-flowered meliosma|multi|oval|7|D|green|yellow|panicle|white|6-7|18|18|32|medium|grey|lawn native-as z6-8
 Meliosma cuneifolia|wedge-leaved meliosma, Meliosma dilleniifolia subsp. cuneifolia|bush|spoon|5|D|green|yellow|panicle|cream|7|14|12|22|medium|grey|lawn native-as z6-8
 Meliosma parviflora|small-flowered meliosma|round|spoon|3.5|D|green|yellow|panicle|white|6-7|20|20|32|medium|peeling|lawn native-as z7-8
 Alangium platanifolium|lobed-leaf alangium, plane-leaved alangium, uri-no-ki|multi|maple|6|D|green|yellow|star|white|6-7|9|8|14|medium|grey|lawn native-as z7-9
 Alangium chinense|Chinese alangium, ba jiao feng|round|maple|7|D|green|yellow|star|white|6-8|18|18|38|fast|grey|lawn medicinal native-as z8-11
 Camptotheca acuminata|happy tree, cancer tree, tree of life, xi shu|oval|oval|6|D|green|yellow|globe|white|7-8|45|28|70|fast|grey|street shade medicinal toxic native-as z7-10
-Emmenopterys henryi|emmenopterys, xiang guo shu, Henry's emmenopterys|oval|oval|7|D|bronze|yellow|panicle|white|6-8|34|24|60|slow|grey|lawn shade native-as z6-8
+Emmenopterys henryi|emmenopterys, xiang guo shu, Henry's emmenopterys|oval|oval|7|D|dark|yellow|panicle|white|6-8|34|24|60|slow|grey|lawn shade native-as z6-8
 Staphylea japonica|Korean sweetheart tree, gonzui, Euscaphis japonica|oval|pinnate|9|D|dark|red|panicle|cream|5-6|18|15|28|medium|grey|lawn native-as z6-8
 Staphylea pinnata|European bladdernut, bladdernut, Pimpernuss|multi|pinnate|8|D|green|yellow|panicle|white|5|12|11|18|medium|grey|lawn screen native-eu native-as z5-8
 Staphylea holocarpa|Chinese bladdernut|multi|three|6|D|green|orange|panicle|white|4-5|16|14|28|medium|grey|lawn native-as z6-8
-Staphylea holocarpa 'Rosea'|pink Chinese bladdernut|multi|three|6|D|bronze|orange|panicle|pink|4-5|15|14|26|medium|grey|lawn native-as z6-8
+Staphylea holocarpa 'Rosea'|pink Chinese bladdernut|multi|three|6|D|green|orange|panicle|pink|4-5|15|14|26|medium|grey|lawn native-as z6-8
 Staphylea colchica|Caucasian bladdernut, Colchis bladdernut|upright|pinnate|7|D|green|yellow|panicle|white|5|10|9|14|medium|grey|lawn native-as z6-8
 Staphylea bumalda|Bumald bladdernut, mitsuba-utsugi|bush|three|4|D|green|yellow|panicle|white|5-6|7|7|10|medium|grey|lawn native-as z5-8
 Tapiscia sinensis|Chinese false pistache, ying jiao shu|round|pinnate|11|D|dark|yellow|panicle|yellow|6-7|36|30|60|medium|grey|shade native-as z7-9
@@ -1360,14 +1360,14 @@ Carpinus betulus 'Chartreuse'|Chartreuse hornbeam|oval|toothed|3|D|lime|yellow||
 Carpinus cordata var. chinensis|Chinese heartleaf hornbeam|round|toothed|4|D|green|yellow|catkin|green|4-6|26|22|40|slow|grey|lawn native-as z6-8
 Carpinus londoniana|London's hornbeam, southern hornbeam|oval|toothed|3|D|green|yellow|catkin|green|3-4|28|22|42|slow|grey|shade native-as z8-9
 Carpinus shensiensis|Shaanxi hornbeam|oval|toothed|3|D|green|yellow|catkin|green|4|32|24|48|slow|grey|shade native-as z6-8
-Carpinus monbeigiana|Monbeig's hornbeam|multi|toothed|3|D|bronze|orange|catkin|green|4|20|18|35|slow|grey|lawn native-as z7-8
-Carpinus omeiensis|Emei hornbeam|multi|toothed|2.7|D|bronze|orange|catkin|green|4|16|14|28|slow|grey|lawn native-as z7-8
+Carpinus monbeigiana|Monbeig's hornbeam|multi|toothed|3|D|green|orange|catkin|green|4|20|18|35|slow|grey|lawn native-as z7-8
+Carpinus omeiensis|Emei hornbeam|multi|toothed|2.7|D|green|orange|catkin|green|4|16|14|28|slow|grey|lawn native-as z7-8
 Corylus ferox|Himalayan hazel, spiny hazel|round|toothed|4|D|green|yellow|catkin|red|3|22|18|40|medium|brown|edible native-as z6-8
 Corylus × colurnoides 'Te Terra Red'|Te Terra Red hazel, red tree hazel, trazel|round|toothed|4.5|D|bronze|yellow|catkin|purple|2-3|20|16|30|medium|brown|street lawn edible z4-7
 Corylus × colurnoides|trazel, hybrid tree hazel|oval|toothed|4.5|D|green|yellow|catkin|yellow|2-3|32|24|50|medium|brown|shade edible z4-7
 Ostrya chinensis|Chinese hop hornbeam|oval|toothed|3.5|D|green|yellow|catkin|yellow|4|32|24|48|medium|brown|shade native-as z6-8
 Corylus avellana 'Fuscorubra'|purple-leaved hazel, red-leaved hazel|multi|round|3|D|purple|bronze|catkin|purple|1-3|12|11|18|medium|brown|hedge screen edible native-eu z4-8
-Corylus avellana 'Rode Zellernoot'|Red Zellernut, red filbert, Zellernuss, red-leaved cobnut|multi|round|3.5|D|purple|bronze|catkin|purple|1-3|12|12|18|medium|brown|hedge screen edible native-eu z4-8
+Corylus avellana 'Rode Zellernoot'|Red Zellernut, red filbert, Zellernuss, red-leaved cobnut|multi|round|3.5|D|bronze|bronze|catkin|purple|1-3|12|12|18|medium|brown|hedge screen edible native-eu z4-8
 Corylus avellana 'Twister'|Twister hazel, Twister corkscrew hazel|bush|round|3|D|green|yellow|catkin|yellow|2-3|7|7|10|slow|brown|pot cutflower native-eu z4-8
 Corylus avellana 'Webb's Prize Cob'|Webb's Prize Cob nut|multi|round|3.5|D|green|yellow|catkin|yellow|1-3|13|13|18|fast|brown|edible hedge native-eu z4-8
 Corylus avellana 'Cosford'|Cosford cobnut|multi|round|3.5|D|green|yellow|catkin|yellow|1-3|14|13|20|fast|brown|edible hedge native-eu z4-8
@@ -1577,7 +1577,7 @@ Prunus laurocerasus 'Schipkaensis'|Schip laurel, skip laurel, Schipka laurel|upr
 Prunus laurocerasus 'Zabeliana'|Zabel's laurel|sprawl|lance|4.5|E|dark||spike|white|4-5|3.5|9|5|medium|dark|groundcover hedge toxic z6-9
 Prunus laurocerasus 'Novita'|Novita cherry laurel|upright|oval|5.5|E|dark||spike|white|4|11|8|16|fast|dark|hedge screen toxic z6-9
 Prunus laurocerasus 'Caucasica'|Caucasica cherry laurel|upright|lance|6|E|dark||spike|white|4|12|8|18|fast|dark|hedge screen toxic z6-9
-Prunus laurocerasus 'Etna'|Etna cherry laurel|bush|oval|5|E|dark||spike|white|4|6|6|9|medium|dark|hedge toxic z6-9
+Prunus laurocerasus 'Etna'|Etna cherry laurel|bush|oval|5|E|dark||spike|white|4|8|6|15|medium|dark|hedge toxic z6-9
 Prunus spinulosa|spinulose cherry laurel, rinboku|oval|oval|3|E|dark||spike|white|9-10|18|13|32|medium|dark|screen native-as z8-10
 Prunus zippeliana|big-leaf cherry laurel, bakuchi-no-ki|round|oval|6|E|dark||spike|white|8-10|28|22|45|medium|peeling|screen shade native-as z9-10
 Cydonia oblonga|quince, common quince, Quitte, membrillo, coing|round|oval|3.5|D|grey|yellow|star|pink|4-5|14|14|22|medium|brown|edible lawn native-as z5-8
@@ -1613,7 +1613,7 @@ Loropetalum chinense|Chinese fringe flower, Chinese witch hazel, tokiwa-mansaku|
 Sinowilsonia henryi|Henry's Wilson tree, Sinowilsonia|multi|toothed|5|D|green|yellow|catkin|green|4-5|14|13|24|medium|grey|lawn native-as z6-8
 Fortunearia sinensis|Fortunearia, niu bi shuan|multi|toothed|4.5|D|green|yellow|spike|green|4|13|12|24|slow|grey|lawn native-as z7-8
 Alniphyllum fortunei|Fortune's alniphyllum, chi yang ye|oval|oval|5|D|green|yellow|panicle|white|4-6|34|22|55|medium|grey|lawn native-as z8-9
-Sloanea sinensis|Chinese sloanea, hou huan pi|oval|oval|5|E|bronze||star|green|9-10|36|26|60|medium|grey|street shade native-as z8-10
+Sloanea sinensis|Chinese sloanea, hou huan pi|oval|oval|5|E|dark||star|green|9-10|36|26|60|medium|grey|street shade native-as z8-10
 Elaeocarpus sylvestris|woodland elaeocarpus, Japanese blueberry tree of the south, horutonoki|oval|lance|4.5|E|dark||spike|white|6-7|34|24|50|medium|grey|street screen native-as z8-11
 Elaeocarpus japonicus|Japanese elaeocarpus, kobanmochi|oval|oval|4|E|dark||spike|white|5-6|28|20|45|medium|grey|street native-as z8-10
 Machilus chinensis|Chinese machilus, hua run nan|oval|lance|3.5|E|dark||panicle|cream|11-2|28|22|42|medium|grey|street screen native-as z9-10
@@ -1640,3 +1640,476 @@ Rhododendron ponticum|common rhododendron, Pontic rhododendron|bush|lance|5.5|E|
 Rhododendron sinogrande|great-leaf rhododendron, big-leaf rhododendron|open|oval|20|E|dark||ball|cream|4|13|12|28|slow|brown|lawn toxic native-as z8-9
 Decaisnea insignis|blue bean shrub, dead man's fingers, blue sausage fruit, Decaisnea fargesii|upright|pinnate|28|D|blue|yellow|bell|green|5-6|11|10|17|medium|grey|lawn edible native-as z6-8
 Citrus trifoliata|hardy orange, trifoliate orange, Japanese bitter orange, Poncirus trifoliata, karatachi|bush|three|2|D|dark|yellow|star|white|4-5|11|10|18|slow|green|hedge native-as z6-9
+Acer campestre 'Ruby Glow'|Ruby Glow field maple|round|maple|2.5|D|dark|yellow|flat|green|5|28|22|40|medium|brown|street hedge native-eu z5-8
+Acer campestre 'Baronne'|Baronne field maple|oval|maple|2.5|D|green|yellow|flat|green|4-5|32|20|42|medium|brown|street hedge native-eu z4-8
+Acer campestre 'JFS-Schichtel2'|Streetside maple, Streetside hedge maple|oval|maple|2.5|D|dark|yellow|flat|green|4-5|32|20|40|medium|brown|street native-eu z4-8
+Acer campestre 'Microphyllum'|small-leaved field maple|round|maple|1.3|D|green|yellow|flat|green|5|18|15|28|slow|brown|hedge lawn native-eu z5-8
+Acer campestre 'Eastleigh Weeping'|weeping field maple|weep|maple|2.5|D|green|yellow||||14|14|22|slow|brown|lawn native-eu z5-8
+Acer campestre 'Silver Celebration'|Silver Celebration field maple|round|maple|2.2|D|variegated|yellow||||13|11|20|slow|brown|lawn pot native-eu z5-8
+Acer platanoides 'Allershausen'|Allershausen Norway maple|oval|maple|5.5|D|dark|yellow|flat|yellow|4|50|35|65|fast|grey|street shade native-eu z4-7
+Acer platanoides 'Apollo'|Apollo Norway maple|oval|maple|5|D|dark|yellow|flat|yellow|4|42|26|55|medium|grey|street native-eu z4-7
+Acer platanoides 'Conzam'|Conquest Norway maple|oval|maple|5|D|dark|orange|flat|yellow|4|42|28|52|medium|grey|street shade native-eu z4-7
+Acer platanoides 'Jade Gem'|Jade Glen Norway maple, Jade Gem Norway maple|round|maple|5.5|D|green|yellow|flat|yellow|4|45|40|60|fast|grey|street shade native-eu z4-7
+Acer platanoides 'Oregon Pride'|Oregon Pride Norway maple|round|lacemaple|5|D|light|gold|flat|yellow|4|40|35|52|medium|grey|lawn shade native-eu z4-7
+Acer platanoides 'Stollii'|Stoll's Norway maple|oval|maple|6|D|dark|yellow|flat|yellow|4|42|28|60|slow|grey|lawn native-eu z4-7
+Acer platanoides 'Purple Globe'|Purple Globe Norway maple, red globe Norway maple|round|maple|4.5|D|purple|bronze||||13|13|18|slow|grey|street lawn native-eu z4-7
+Acer platanoides 'Charles F. Irish'|Charles F. Irish Norway maple|round|maple|4.5|D|green|yellow|flat|yellow|4|42|38|60|medium|grey|street shade native-eu z4-7
+Acer platanoides 'Alberta Park'|Alberta Park Norway maple|round|maple|5|D|dark|yellow|flat|yellow|5|38|34|48|medium|grey|street shade z3-6
+Acer platanoides 'Undulatum'|wavy-leaved Norway maple|oval|maple|4.5|D|dark|yellow|flat|yellow|4|34|24|50|slow|grey|lawn native-eu z4-7
+Acer pseudoplatanus 'Amry'|Amry sycamore|oval|maple|6|D|dark|yellow|panicle|green|5|50|32|70|medium|grey|street shade native-eu z4-7
+Acer pseudoplatanus 'Constant P.'|Constant P sycamore|pyramid|maple|6|D|dark|yellow|panicle|green|5|58|34|80|fast|grey|street shade native-eu z4-7
+Acer pseudoplatanus 'Regal Petticoat'|Regal Petticoat maple, purple-backed sycamore|round|maple|6|D|variegated|yellow|panicle|green|5|38|32|55|medium|grey|shade lawn z4-7
+Acer pseudoplatanus 'Spring Gold'|Spring Gold sycamore|round|maple|5|D|lime|yellow||||18|15|30|slow|grey|lawn native-eu z5-7
+Acer pseudoplatanus 'Variegatum'|white-variegated sycamore|round|maple|6|D|variegated|yellow|panicle|green|5|45|38|75|medium|grey|lawn shade native-eu z4-7
+Acer pseudoplatanus 'Sunshine'|Sunshine sycamore|round|maple|5|D|gold|yellow||||20|17|32|slow|grey|lawn native-eu z5-7
+Acer davidii 'Cascade'|Cascade snakebark maple, weeping snakebark maple|weep|oval|5|D|green|orange|catkin|yellow|5|10|12|15|medium|green|lawn native-as z6-8
+Acer 'Cinzam'|Cinnamon Girl maple, Acer griseum Cinnamon Girl|oval|three|4|D|green|red|bell|yellow|5|20|15|28|medium|red|lawn street z5-8
+Acer griseum 'JFS KW8AGRI'|Fireburst paperbark maple|oval|three|4|D|green|red|bell|yellow|5|25|18|32|slow|red|lawn street native-as z5-8
+Aesculus × carnea 'Aureomarginata'|variegated red horse chestnut|round|hand|9|D|striped|yellow|panicle|red|5|28|24|42|slow|grey|lawn toxic z5-8
+Aesculus × mutabilis 'Penduliflora'|drooping-flowered buckeye|round|hand|6|D|green|yellow|panicle|orange|5-6|14|13|22|slow|grey|lawn toxic z5-8
+Aesculus hippocastanum 'Wisselink'|Wisselink horse chestnut, white-leaved horse chestnut|oval|hand|8|D|variegated|yellow|panicle|white|5|18|13|32|slow|grey|lawn toxic native-eu z5-7
+Aesculus hippocastanum 'Memmingeri'|Memminger's horse chestnut, white-dusted horse chestnut|oval|hand|9|D|variegated|yellow|panicle|white|5|45|34|65|slow|grey|lawn toxic native-eu z4-7
+Ailanthus altissima 'Erythrocarpa'|red-fruited tree of heaven|open|pinnate|24|D|dark|yellow|panicle|green|7|50|38|70|fast|grey|shade native-as z5-9
+Alnus glutinosa subsp. barbata|bearded alder, Caucasian black alder|oval|spoon|3.5|D|dark||catkin|purple|3|42|26|70|fast|dark|water screen native-as z5-8
+Alnus glutinosa 'Incisa'|hawthorn-leaved alder, cut-leaved alder|oval|pinoak|1.7|D|dark||catkin|purple|3-4|22|14|38|slow|dark|lawn water native-eu z4-7
+Betula utilis 'Dark-Ness'|Dark-Ness birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|34|22|50|medium|dark|lawn native-as z5-7
+Betula utilis 'Forrest's Blush'|Forrest's Blush birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|35|22|50|medium|peeling|lawn native-as z5-7
+Betula utilis 'Nepalese Orange'|Nepalese Orange birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|35|22|50|medium|peeling|lawn native-as z6-7
+Betula utilis 'Mount Luoji'|Mount Luoji birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|34|20|48|medium|red|lawn native-as z6-7
+Betula utilis 'Sichuan Red'|Sichuan Red birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|34|20|48|medium|red|lawn native-as z6-7
+Betula utilis 'Park Wood'|Park Wood birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|34|20|48|medium|dark|lawn native-as z5-7
+Betula utilis subsp. jacquemontii 'Inverleith'|Inverleith Himalayan birch|pyramid|toothed|2.7|D|dark|yellow|catkin|yellow|4-5|38|22|55|medium|white|lawn z5-7
+Betula utilis subsp. jacquemontii 'McBeath'|McBeath Himalayan birch|pyramid|toothed|2.7|D|dark|yellow|catkin|yellow|4-5|35|20|50|medium|white|lawn native-as z5-7
+Betula utilis subsp. jacquemontii 'Knightshayes'|Knightshayes Himalayan birch|pyramid|toothed|2.7|D|dark|yellow|catkin|yellow|4-5|36|22|52|medium|white|lawn z5-7
+Betula 'White Light'|White Light birch|pyramid|toothed|2.7|D|dark|yellow|catkin|yellow|4|40|22|55|fast|white|lawn street z4-7
+Betula utilis subsp. albosinensis 'China Rose'|China Rose birch|oval|toothed|3|D|green|yellow|catkin|yellow|4-5|34|20|48|medium|red|lawn native-as z5-7
+Betula utilis subsp. albosinensis 'China Ruby'|China Ruby birch|oval|toothed|3|D|green|yellow|catkin|yellow|4-5|34|20|48|medium|red|lawn native-as z5-7
+Betula utilis subsp. albosinensis 'Kansu'|Kansu birch, Gansu birch|oval|toothed|3|D|green|yellow|catkin|yellow|4-5|38|24|55|medium|peeling|lawn native-as z5-7
+Betula utilis subsp. albosinensis 'Chinese Garden'|Chinese Garden birch|oval|toothed|3|D|green|yellow|catkin|yellow|4-5|34|20|48|medium|peeling|lawn native-as z5-7
+Betula utilis subsp. albosinensis 'Kenneth Ashburner'|Kenneth Ashburner birch|oval|toothed|3|D|green|yellow|catkin|yellow|4-5|34|20|48|medium|peeling|lawn native-as z5-7
+Betula ermanii 'Polar Bear'|Polar Bear birch|oval|toothed|3|D|green|yellow|catkin|yellow|4-5|35|24|50|medium|white|lawn z5-7
+Betula ermanii 'Hakkoda Orange'|Hakkoda Orange birch|round|toothed|3|D|green|yellow|catkin|yellow|4-5|32|24|48|medium|peeling|lawn native-as z5-7
+Betula ermanii 'Pendula'|weeping Erman's birch|weep|toothed|3|D|green|yellow|catkin|yellow|4-5|18|16|30|slow|peeling|lawn native-as z5-7
+Betula pendula 'Carelica'|curly birch, Karelian birch, visakoivu, masur birch, Betula pendula var. carelica|open|toothed|2|D|green|yellow|catkin|yellow|4|24|18|45|slow|white|lawn native-eu z2-6
+Betula pubescens 'Rubra'|red-leaved downy birch, punakoivu|oval|toothed|2|D|purple|orange|catkin|yellow|4|25|15|40|medium|pale|lawn native-eu z3-6
+Betula pubescens 'Arnold Brembo'|Arnold Brembo birch, aromatic downy birch|oval|toothed|2|D|green|yellow|catkin|yellow|4|32|20|48|medium|dark|lawn z4-7
+Betula kweichowensis subsp. fansipanensis|Fansipan birch, Betula insignis subsp. fansipanensis|oval|lance|5|D|dark|gold|catkin|yellow|3-4|28|20|45|medium|grey|lawn native-as z8-9
+Betula skvortsovii|Skvortsov's birch|oval|toothed|3|D|green|yellow|catkin|yellow|4|34|24|50|medium|peeling|lawn native-as z5-7
+Betula gmelinii|Gmelin's birch, Mount Apoi birch, Betula apoiensis|bush|toothed|1.3|D|green|yellow|catkin|yellow|4-5|5|5|9|slow|brown|wall native-as z3-7
+Betula divaricata|Middendorff's birch, Betula middendorffii|bush|round|1.2|D|green|orange|catkin|yellow|5|6|6|10|slow|brown|native-as z2-6
+Betula davurica 'Maurice Foster'|Maurice Foster birch|round|toothed|3|D|dark|yellow|catkin|yellow|4|36|28|50|medium|peeling|lawn native-as z4-7
+Betula medwediewii 'Gold Bark'|Gold Bark Transcaucasian birch|multi|round|4|D|dark|gold|catkin|yellow|4|14|16|24|slow|yellow|lawn native-as z5-8
+Betula nana 'Glengarry'|Glengarry dwarf birch|sprawl|round|0.5|D|green|red|catkin|yellow|4-5|1.5|3.5|2.5|slow|brown|wall groundcover native-eu z2-6
+Broussonetia papyrifera 'Golden Shadow'|Golden Shadow paper mulberry|bush|heart|7|D|gold|yellow||||12|12|20|medium|grey|lawn native-as z6-9
+Broussonetia papyrifera 'Laciniata'|cut-leaved paper mulberry|bush|cut|5|D|grey|yellow||||6|6|10|slow|grey|lawn pot native-as z6-9
+Carpinus betulus 'Compacta'|compact hornbeam|round|toothed|2.5|D|green|yellow||||10|9|14|slow|grey|lawn hedge native-eu z4-8
+Carpinus betulus 'Cornerstone'|Cornerstone hornbeam|round|toothed|3|D|dark|yellow|catkin|yellow|4|35|30|45|medium|grey|street shade native-eu z4-8
+Carpinus betulus 'Dervaes'|Dervaes hornbeam|column|toothed|2.5|D|green|yellow||||18|7|26|slow|grey|hedge screen native-eu z4-8
+Carpinus betulus 'Asplenifolia'|fern-leaved hornbeam|oval|cut|2.5|D|green|yellow||||32|25|48|slow|grey|lawn native-eu z4-8
+Carpinus betulus 'Stegemanns Primus'|Stegemann's Primus hornbeam|column|toothed|3|D|green|yellow|catkin|yellow|4|35|15|45|medium|grey|street screen native-eu z4-8
+Carpinus betulus 'Columnaris Nana'|dwarf columnar hornbeam|cushion|toothed|2|D|green|yellow||||4|3|6|slow|grey|pot native-eu z4-8
+Carpinus betulus 'Pinocchio'|Pinocchio hornbeam|column|toothed|3|D|dark|yellow||||25|9|35|slow|grey|street screen native-eu z4-8
+Carpinus betulus 'Ornament'|Ornament hornbeam|pyramid|toothed|3|D|dark|yellow|catkin|yellow|4|30|18|42|slow|grey|street native-eu z4-8
+Carpinus japonica 'Ebi Odori'|dancing shrimp hornbeam, Ebi Odori hornbeam|spread|toothed|4|D|dark|yellow|catkin|green|4-6|12|14|20|slow|grey|lawn native-as z5-8
+Carpinus japonica 'Chinese Lantern'|Chinese Lantern hornbeam|round|toothed|4|D|dark|yellow|catkin|green|4-6|18|18|28|slow|grey|lawn native-as z5-8
+Carpinus tsaiana|Tsai's hornbeam|oval|toothed|5|D|green|yellow|catkin|green|3-4|32|26|55|medium|grey|lawn native-as z8-9
+Carpinus × schuschaensis|Shusha hornbeam|round|toothed|2.3|D|green|yellow|catkin|yellow|4|26|24|40|slow|grey|hedge lawn native-as z5-8
+Castanea sativa 'Glabra'|glossy-leaved sweet chestnut|round|toothed|8|D|dark|yellow|catkin|cream|7|50|38|75|medium|brown|shade native-eu z5-8
+Castanea sativa 'Anny's Summer Red'|Anny's Summer Red chestnut|oval|toothed|6.5|D|bronze|yellow|catkin|cream|7|14|10|24|medium|brown|lawn z6-8
+Castanea sativa 'Vincent van Gogh'|contorted sweet chestnut, corkscrew chestnut|open|toothed|6|D|green|yellow|catkin|cream|7|16|14|28|slow|brown|lawn z6-8
+Castanea sativa 'Doré de Lyon'|Dore de Lyon chestnut|round|toothed|8|D|dark|yellow|catkin|cream|6-7|34|28|50|medium|brown|edible native-eu z5-8
+Castanea sativa 'Numbo'|Numbo chestnut|round|toothed|8|D|dark|yellow|catkin|cream|6-7|34|28|50|medium|brown|edible native-eu z5-8
+Catalpa ovata 'Slender Silhouette'|Slender Silhouette catalpa|column|heart|7|D|dark|yellow|panicle|cream|7|22|8|32|medium|grey|street native-as z5-8
+Catalpa × erubescens 'Victoria'|Victoria catalpa|round|heart|10|D|green|yellow|panicle|white|7|36|34|50|medium|brown|lawn shade z5-9
+Catalpa × erubescens 'Adrienne'|Adrienne hybrid catalpa|round|heart|10|D|green|yellow|panicle|white|7|34|32|48|medium|brown|lawn shade z5-9
+Cercidiphyllum japonicum 'Raspberry'|Raspberry katsura|oval|heart|3|D|green|orange||||28|18|40|medium|brown|lawn native-as z5-8
+Cercidiphyllum japonicum 'Tidal Wave'|Tidal Wave weeping katsura|weep|heart|3|D|blue|orange||||14|22|24|medium|brown|lawn native-as z5-8
+Cercidiphyllum japonicum 'Kreukenberg Dwarf'|Kreukenberg dwarf katsura|bush|heart|2.5|D|green|orange||||8|7|13|slow|brown|lawn pot native-as z5-8
+Cercidiphyllum japonicum 'Ruby'|Ruby katsura|multi|heart|2.7|D|bronze|orange||||22|16|32|medium|brown|lawn native-as z5-8
+Cercidiphyllum japonicum 'Glowball'|Glowball katsura|round|heart|2.7|D|blue|orange||||14|12|20|slow|brown|lawn street native-as z5-8
+Cercidiphyllum japonicum 'Peach'|Peach katsura|oval|heart|3|D|green|orange||||24|15|35|medium|brown|lawn native-as z5-8
+Cercidiphyllum japonicum 'Herkenrode Dwarf'|Herkenrode dwarf katsura|bush|heart|2|D|green|orange||||6|5|10|slow|brown|pot lawn native-as z5-8
+Cercidiphyllum japonicum 'Hanna's Heart'|Hanna's Heart katsura|round|heart|3|D|blue|yellow||||18|15|28|medium|brown|lawn native-as z5-8
+Chionanthus retusus 'Ashford'|Ashford Chinese fringe tree|vase|oval|3.5|D|dark|yellow|panicle|white|5-6|18|15|26|slow|peeling|lawn street native-as z6-9
+Chionanthus retusus 'Serrulatus'|Taiwan fringe tree, Chionanthus retusus var. serrulatus|round|lance|3.5|D|dark|yellow|panicle|white|5|18|16|28|slow|peeling|lawn street native-as z7-9
+Corylus avellana 'Red Dragon'|Red Dragon contorted filbert, purple corkscrew hazel|bush|round|3|D|purple|bronze|catkin|purple|2-3|7|6|10|medium|brown|lawn pot cutflower z4-8
+Corylus avellana 'Scooter'|Scooter dwarf contorted hazel|bush|round|2|D|green|yellow|catkin|yellow|2-3|4|4|6|slow|brown|pot lawn native-eu z4-8
+Corylus avellana 'Medusa'|Medusa contorted hazel|bush|round|3|D|green|yellow|catkin|yellow|2-3|9|8|14|medium|brown|lawn native-eu z4-8
+Corylus avellana 'Lang Tidlig Zeller'|Lang Tidlig Zeller hazelnut|multi|round|3.5|D|green|yellow|catkin|yellow|1-3|13|13|18|fast|brown|edible native-eu z5-8
+Corylus avellana 'Anny's Compact Red'|Anny's Compact Red hazel|bush|round|2.7|D|purple|bronze|catkin|purple|2-3|5|5|8|slow|brown|pot lawn z5-8
+Corylus avellana 'Syrena'|Syrena red hazel|multi|round|3|D|purple|bronze|catkin|purple|2-3|10|9|15|medium|brown|edible lawn z4-8
+Corylus maxima 'White Filbert'|White Filbert, Lambert's white filbert|multi|heart|4.5|D|green|yellow|catkin|yellow|2-3|14|13|20|fast|brown|edible native-eu z4-8
+Davidia involucrata 'Aya Nishiki'|Aya Nishiki handkerchief tree, variegated dove tree|oval|heart|5|D|variegated|yellow|spathe|white|5|14|10|25|slow|brown|lawn native-as z6-8
+Davidia involucrata 'Crimson Spring'|Crimson Spring dove tree|oval|heart|5|D|green|orange|spathe|white|5|20|14|34|slow|brown|lawn native-as z6-8
+Euonymus europaeus 'Albus'|white-fruited spindle|multi|oval|2.5|D|green|yellow||||10|9|16|medium|green|hedge lawn toxic native-eu z4-7
+Euonymus europaeus 'Thornhayes'|Thornhayes spindle|multi|oval|2.7|D|green|crimson||||11|10|17|medium|green|lawn hedge toxic native-eu z4-7
+Euonymus europaeus 'Atropurpureus'|purple-leaved spindle|multi|oval|2.5|D|purple|red||||9|8|14|medium|green|lawn toxic native-eu z4-7
+Euonymus hamiltonianus 'Indian Summer'|Indian Summer spindle|multi|oval|3.5|D|green|red||||10|9|15|medium|green|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Winter Glory'|Winter Glory spindle|multi|oval|3.5|D|green|red||||10|9|15|medium|green|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Coral Charm'|Coral Charm spindle|multi|oval|3.5|D|green|yellow||||11|11|16|medium|grey|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Coral Chief'|Coral Chief spindle|multi|oval|3.5|D|green|yellow||||11|10|16|medium|grey|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Rising Sun'|Rising Sun spindle|multi|oval|3.5|D|green|red||||10|9|15|medium|grey|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Miss Pinkie'|Miss Pinkie spindle|multi|oval|3.5|D|green|red||||9|8|14|medium|grey|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Popcorn'|Popcorn spindle, white-fruited Hamilton's spindle|multi|oval|3.5|D|green|yellow||||10|9|14|medium|grey|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Red Elf'|Red Elf spindle|multi|oval|3.5|D|green|red||||10|9|14|medium|grey|lawn toxic native-as z5-8
+Euonymus hamiltonianus 'Poort Bulten'|Poort Bulten spindle|multi|oval|3.5|D|green|red||||10|9|15|medium|grey|lawn toxic native-as z5-8
+Euonymus sachalinensis 'Sancho'|Sancho flat-stalked spindle|multi|oval|4|D|green|crimson||||10|9|14|medium|grey|lawn toxic native-as z5-8
+Euonymus clivicola|slope-loving spindle|bush|oval|3|D|green|crimson||||7|7|11|medium|green|lawn toxic native-as z6-8
+Fagus sylvatica 'Cochleata'|spoon-leaved beech, snail-leaved beech|oval|spoon|2.5|D|green|bronze||||18|13|30|slow|grey|lawn native-eu z4-7
+Fagus sylvatica 'Felderbach'|Felderbach beech|column|oval|3.5|D|green|bronze||||40|20|60|medium|grey|lawn street native-eu z4-7
+Fagus sylvatica 'Silver Wood'|Silver Wood beech|column|oval|2|D|variegated|yellow||||12|6|22|slow|grey|lawn native-eu z5-7
+Fagus sylvatica 'Striata'|striped beech|round|oval|3.5|D|striped|bronze||||45|35|65|slow|grey|lawn native-eu z4-7
+Fagus sylvatica 'Birr Zebra'|Birr Zebra beech|oval|oval|3.5|D|striped|yellow||||28|20|45|slow|grey|lawn native-eu z4-7
+Fagus sylvatica 'Rohan Green Weeping'|Rohan Green Weeping beech, green cut-leaf weeping beech|weep|toothed|3|D|green|bronze||||15|12|24|slow|grey|lawn native-eu z4-7
+Fagus sylvatica 'Rohan Minaret'|Rohan Minaret beech|column|toothed|3|D|purple|bronze||||22|6|35|slow|grey|lawn native-eu z4-7
+Fagus sylvatica 'Purpurea Nana'|dwarf copper beech|round|oval|2.7|D|purple|bronze||||10|9|15|slow|grey|lawn native-eu z4-7
+Fagus sylvatica 'Pagnyensis'|parasol beech, Pagny beech|umbrella|oval|3|D|green|bronze||||18|24|30|slow|grey|lawn native-eu z4-7
+Fagus crenata 'Mount Fuji'|Mount Fuji Siebold's beech|round|oval|3|D|striped|yellow||||18|14|30|slow|grey|lawn native-as z5-7
+Fraxinus excelsior 'Doorenbos'|Doorenbos ash|oval|pinnate|11|D|dark|yellow||||60|40|80|fast|grey|street shade native-eu z5-7
+Fraxinus excelsior 'Aurea'|slow golden ash|round|pinnate|8|D|lime|yellow||||22|18|35|slow|yellow|lawn native-eu z5-7
+Fraxinus excelsior 'Pendula Wentworthii'|Wentworth weeping ash|weep|pinnate|11|D|green|yellow||||45|25|65|medium|grey|lawn native-eu z5-7
+Fraxinus excelsior 'Variegata'|variegated ash, white-margined ash, Argenteovariegata ash|round|pinnate|9|D|variegated|yellow||||38|30|55|medium|grey|lawn native-eu z5-7
+Fraxinus ornus 'Paus Johannes-Paulus II'|Pope John Paul II manna ash|round|pinnate|8|D|green|purple|panicle|cream|5|28|22|38|medium|grey|street lawn native-eu z5-8
+Fraxinus ornus 'Emerald Elegance'|Emerald Elegance flowering ash|oval|pinnate|8|D|dark|purple|panicle|cream|5|32|24|42|medium|grey|street lawn z5-8
+Fraxinus pallisiae 'Moraine'|Moraine ash, Fraxinus holotricha Moraine|round|pinnate|8|D|green|yellow||||38|32|50|fast|grey|street shade z5-8
+Fraxinus excelsior 'Golden Desert'|Golden Desert ash|round|pinnate|7|D|lime|gold||||20|18|28|medium|yellow|street lawn native-eu z5-8
+Fraxinus angustifolia 'Dr. Pirone'|Dr. Pirone ash|oval|pinnate|8|D|dark|yellow||||38|28|50|fast|grey|street shade z5-8
+Ginkgo biloba 'Barabits Nana'|Barabits dwarf ginkgo|bush|fan|2|D|light|gold||||6|5|10|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Barabits Fastigiata'|Barabits columnar ginkgo|column|fan|2.7|D|light|gold||||32|12|48|slow|grey|street native-as z4-8
+Ginkgo biloba 'Chase Manhattan'|Chase Manhattan dwarf ginkgo|bush|fan|1.3|D|dark|gold||||5|4|8|slow|grey|pot native-as z4-8
+Ginkgo biloba 'Chi-chi'|Chi Chi ginkgo, Tschi Tschi ginkgo, Chichi Icicles|bush|fan|2|D|light|gold||||7|6|13|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Elmwood'|Elmwood ginkgo|column|fan|2.7|D|light|gold||||38|12|55|slow|grey|street native-as z4-8
+Ginkgo biloba 'Golden Globe'|Golden Globe ginkgo|round|fan|2.7|D|light|gold||||34|28|48|slow|grey|street shade native-as z4-8
+Ginkgo biloba 'Globosa'|globe ginkgo|round|fan|2.3|D|light|gold||||12|10|18|slow|grey|street pot native-as z4-8
+Ginkgo biloba 'Gnome'|Gnome ginkgo|bush|fan|1.7|D|light|gold||||5|4|8|slow|grey|pot native-as z4-8
+Ginkgo biloba 'Munchkin'|Munchkin ginkgo|bush|fan|0.7|D|light|gold||||4|3|7|slow|grey|pot native-as z4-8
+Ginkgo biloba 'Mutant Weeper'|Mutant Weeper ginkgo|weep|fan|2.7|D|light|gold||||8|7|14|slow|grey|lawn native-as z4-8
+Ginkgo biloba 'Rainbow'|Rainbow variegated ginkgo|vase|fan|2.5|D|striped|gold||||9|6|15|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Spring Grove'|Spring Grove ginkgo|bush|fan|1.7|D|light|gold||||5|4|9|slow|grey|pot native-as z4-8
+Ginkgo biloba 'Weeping Wonder'|Weeping Wonder ginkgo|weep|fan|2|D|light|gold||||5|6|9|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Everton Broom'|Everton Broom ginkgo|bush|fan|1.7|D|light|gold||||4|4|7|slow|grey|pot native-as z4-8
+Ginkgo biloba 'Salem Lady'|Salem Lady ginkgo, female ginkgo|spread|fan|2.7|D|light|gold||||38|36|55|slow|grey|shade edible native-as z4-8
+Ginkgo biloba 'Sinclair'|Sinclair ginkgo|pyramid|fan|2.7|D|light|gold||||38|26|50|slow|grey|street native-as z4-8
+Ginkgo biloba 'Mayfield'|Mayfield ginkgo|column|fan|2.7|D|light|gold||||38|9|55|slow|grey|street native-as z4-8
+Ginkgo biloba 'Canopy'|Canopy ginkgo|umbrella|fan|2.7|D|light|gold||||20|24|32|slow|grey|street shade native-as z4-8
+Ginkgo biloba 'David'|David ginkgo|column|fan|2.3|D|light|gold||||18|7|28|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Robbie's Twist'|Robbie's Twist ginkgo, contorted ginkgo|open|fan|2|D|light|gold||||9|6|15|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Sky Tower'|Sky Tower ginkgo|column|fan|2.7|D|light|gold||||17|8|28|slow|grey|street pot native-as z4-8
+Ginkgo biloba 'Obelisk'|Obelisk ginkgo|column|fan|2.7|D|light|gold||||25|8|38|slow|grey|street native-as z4-8
+Ginkgo biloba 'Umbrella'|Umbrella ginkgo|umbrella|fan|2.5|D|light|gold||||14|18|22|slow|grey|lawn native-as z4-8
+Ginkgo biloba 'W.B.'|W.B. ginkgo|round|fan|2.7|D|light|gold||||32|26|45|slow|grey|street shade native-as z4-8
+Ginkgo biloba 'Windover Gold'|Windover Gold ginkgo|pyramid|fan|2.7|D|light|gold||||38|26|52|slow|grey|street shade native-as z4-8
+Ginkgo biloba 'Pixie'|Pixie dwarf ginkgo|mound|fan|1.5|D|light|gold||||2.5|2.5|4|slow|grey|pot native-as z4-8
+Ginkgo biloba 'Snow Cloud'|Snow Cloud variegated ginkgo|oval|fan|2.3|D|variegated|gold||||12|8|20|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Summer Rainbow'|Summer Rainbow ginkgo|bush|fan|2.3|D|striped|gold||||8|6|14|slow|grey|pot lawn native-as z4-8
+Ginkgo biloba 'Eastern Star'|Eastern Star ginkgo, ginkgo nut tree|round|fan|2.7|D|light|gold||||35|30|50|slow|grey|edible shade native-as z4-8
+Ginkgo biloba 'Ohazuki'|Ohazuki ginkgo, seed-on-leaf ginkgo|oval|fan|2.7|D|light|gold||||32|22|50|slow|grey|edible shade native-as z4-8
+Ginkgo biloba 'Laciniata'|cut-leaved ginkgo|open|fan|3.5|D|light|gold||||38|26|60|slow|grey|shade lawn native-as z4-8
+Ginkgo biloba 'Anny's Dwarf'|Anny's Dwarf ginkgo|bush|fan|1.7|D|light|gold||||4|3.5|7|slow|grey|pot native-as z4-8
+Ginkgo biloba 'Prague'|Prague umbrella ginkgo, Pragense ginkgo|umbrella|fan|2.5|D|light|gold||||12|15|20|slow|grey|lawn native-as z4-8
+Ginkgo biloba 'Golden Dragon'|Golden Dragon ginkgo|vase|fan|3|D|light|gold||||18|14|30|slow|grey|edible lawn native-as z4-8
+Ilex × altaclerensis 'Maderensis Variegata'|Madeiran variegated holly|pyramid|oval|3|E|striped||star|white|5|20|12|32|slow|grey|hedge screen toxic z7-9
+Ilex × koehneana 'Wirt L. Winn'|Wirt L. Winn holly|pyramid|toothed|4.5|E|dark||star|cream|4|20|12|32|medium|grey|screen hedge toxic z7-9
+Ilex × koehneana 'San Jose'|San Jose holly|pyramid|toothed|4|E|dark||star|cream|4|18|11|28|medium|grey|screen hedge toxic z6-9
+Ilex × koehneana 'Ruby'|Ruby Koehne holly|pyramid|toothed|4.5|E|dark||star|cream|4|17|10|27|medium|grey|screen hedge toxic z6-9
+Ilex aquifolium 'Crispa'|screw-leaved holly, twisted-leaf holly|pyramid|oval|2.3|E|dark||star|white|5|14|9|24|slow|grey|hedge lawn toxic native-eu z7-9
+Ilex aquifolium 'Myrtifolia Aurea Maculata'|small-leaved golden holly|bush|holly|1.5|E|striped||star|white|5|8|5|14|slow|grey|hedge pot toxic native-eu z7-9
+Koelreuteria paniculata 'September'|September golden rain tree|round|pinnate|15|D|green|yellow|panicle|yellow|8-9|28|28|38|medium|brown|street shade lawn native-as z6-9
+Koelreuteria paniculata 'Rose Lantern'|Rose Lantern golden rain tree|round|pinnate|14|D|green|yellow|panicle|yellow|8-9|28|26|38|medium|brown|street lawn native-as z6-9
+Koelreuteria paniculata 'Beachmaster'|Beachmaster dwarf golden rain tree|round|pinnate|11|D|green|yellow|panicle|yellow|7|10|10|15|slow|brown|pot lawn native-as z6-9
+Laburnum × watereri 'Alford's Weeping'|Alford's weeping laburnum|weep|three|3.5|D|green||pea|yellow|5-6|14|16|22|medium|green|lawn toxic z5-7
+Laurus nobilis 'Undulata'|wavy-leaved bay|pyramid|oval|3.3|E|dark||ball|yellow|4|15|10|28|slow|dark|herb edible hedge pot native-eu z8-10
+Ligustrum lucidum 'Golden Wax'|Golden Wax privet|oval|oval|3.7|E|gold||panicle|white|8-9|16|12|26|medium|grey|lawn screen toxic native-as z8-10
+Liquidambar formosana 'Ellen'|Ellen Chinese sweetgum|pyramid|maple|4.5|D|green|crimson|globe|green|4|34|22|50|medium|grey|lawn native-as z7-9
+Liquidambar acalycina 'Spinners'|Spinners sweetgum|pyramid|maple|4.5|D|dark|crimson|globe|green|4|38|25|52|medium|grey|lawn native-as z6-8
+Liriodendron × sinoamericanum|hybrid tulip tree, Chinese-American tulip tree|pyramid|tuliptree|6|D|green|yellow|cup|orange|5-6|60|36|95|fast|grey|street shade z6-9
+Liriodendron × sinoamericanum 'Chapel Hill'|Chapel Hill tulip tree|pyramid|tuliptree|6|D|green|yellow|cup|orange|5-6|58|34|90|fast|grey|shade lawn z6-9
+Liriodendron × sinoamericanum 'Doc Deforce's Delight'|Doc Deforce's Delight tulip tree|pyramid|tuliptree|6|D|green|yellow|cup|orange|5-6|58|34|90|fast|grey|shade lawn z6-9
+Parrotia persica 'Biltmore'|Biltmore Persian ironwood|round|oval|4|D|green|mixed|brush|red|1-3|28|28|42|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Jodrell Bank'|Jodrell Bank Persian ironwood|vase|oval|4|D|green|mixed|brush|red|1-3|22|15|32|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Horizontalis'|horizontal Persian ironwood|sprawl|oval|4|D|green|mixed|brush|red|1-3|9|16|14|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Het Plantsoen'|Het Plantsoen Persian ironwood|vase|oval|4|D|green|mixed|brush|red|1-3|22|16|32|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Felicie'|Felicie Persian ironwood|open|oval|4|D|green|mixed|brush|red|1-3|18|17|28|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Jennifer Teates'|Jennifer Teates Persian ironwood|oval|oval|4|D|dark|mixed|brush|red|1-3|22|13|32|slow|peeling|lawn street native-as z5-8
+Parrotia persica 'Chrishaven1'|Golden BellTower parrotia, Golden Belltower Persian ironwood|column|oval|3.7|D|green|gold|brush|red|2-3|22|11|30|medium|peeling|street lawn native-as z5-8
+Parrotia persica 'Burgundy'|Burgundy Persian ironwood|spread|oval|4|D|green|crimson|brush|red|1-3|18|18|28|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Persian Lace'|Persian Lace ironwood, variegated parrotia|bush|oval|3|D|variegated|mixed|brush|red|1-3|9|8|15|slow|peeling|lawn native-as z5-8
+Parrotia persica 'Select'|Select Persian ironwood|oval|oval|4|D|green|mixed|brush|red|1-3|20|14|30|slow|peeling|lawn native-as z5-8
+Paulownia 'Shan Tong'|Shan Tong foxglove tree, hybrid empress tree|round|heart|11|D|light|brown|panicle|lavender|4-5|42|30|60|fast|grey|shade lawn z6-9
+Paulownia × taiwaniana|Taiwan hybrid paulownia, Taiwan empress tree|spread|heart|11|D|light|brown|panicle|lavender|3-4|38|30|55|fast|grey|shade native-as z8-10
+Phellodendron amurense 'Shademaster'|Shademaster Amur cork tree|round|pinnate|12|D|dark|yellow|panicle|green|6|36|36|45|medium|pale|street shade native-as z4-7
+Platanus × hispanica 'Augustine Henry'|Augustine Henry plane|pyramid|maple|9|D|blue|yellow|globe|red|5|70|50|110|fast|peeling|street shade z6-9
+Platanus × hispanica 'Morton Naper'|Monumental planetree|pyramid|maple|7|D|dark|yellow|globe|red|5|55|42|70|fast|peeling|street shade z5-8
+Platanus × hispanica 'Louisa Lead'|Louisa Lead plane|oval|maple|7|D|dark|yellow|globe|red|5|55|38|75|fast|peeling|street shade z5-9
+Populus × canadensis 'Blanc du Poitou'|Blanc du Poitou poplar|oval|heart|3.5|D|green|yellow||||80|45|105|fast|pale|screen z5-8
+Populus × canadensis 'Ghoy'|Ghoy poplar|oval|heart|4|D|green|yellow||||80|38|105|fast|grey|screen z5-8
+Populus × canadensis 'Dorskamp'|Dorskamp poplar|oval|heart|4|D|green|yellow||||80|45|100|fast|dark|screen z5-8
+Populus × canadensis 'Agathe F'|Agathe poplar|pyramid|heart|4|D|green|yellow||||80|38|105|fast|dark|screen z5-8
+Populus × canadensis 'Heidemij'|Heidemij poplar|vase|heart|3.5|D|green|yellow||||85|48|110|fast|dark|screen z5-8
+Populus × canadensis 'Harff'|Harff poplar|oval|heart|3.5|D|green|yellow||||85|42|110|fast|dark|screen z5-8
+Populus × canadensis 'Flevo'|Flevo poplar|oval|heart|4|D|green|yellow||||80|45|100|fast|grey|screen z5-8
+Populus × canadensis 'Spijk'|Spijk poplar|oval|heart|4|D|green|yellow||||80|42|100|fast|grey|screen z5-8
+Populus × canescens 'Tower'|Tower poplar|column|round|3|D|dark|yellow||||42|8|52|fast|pale|screen z3-7
+Populus × canescens 'Enniger'|Enniger grey poplar|oval|round|3|D|grey|yellow|catkin|red|3|75|42|95|fast|pale|screen street z4-8
+Populus × canescens 'Limbricht'|Limbricht grey poplar|pyramid|round|3|D|grey|yellow|catkin|red|3|70|38|90|fast|pale|street screen z4-8
+Populus × canescens 'Bunderbos'|Bunderbos grey poplar|pyramid|round|3|D|grey|yellow|catkin|red|3|75|42|95|fast|pale|screen street z4-8
+Populus × canescens 'Witte van Haamstede'|Witte van Haamstede white poplar|oval|round|3|D|silver|yellow|catkin|red|3|70|42|90|fast|pale|screen z4-8
+Populus 'Fritzi Pauley'|Fritzi Pauley poplar, black cottonwood Fritzi Pauley|pyramid|heart|5.5|D|dark|yellow||||85|38|115|fast|grey|screen z5-8
+Populus 'Muhle Larsen'|Muhle Larsen poplar|pyramid|heart|5|D|dark|yellow||||80|35|110|fast|grey|screen z5-8
+Populus 'Androscoggin'|Androscoggin poplar|pyramid|heart|5|D|green|yellow|catkin|red|3|80|38|105|fast|grey|screen z4-7
+Populus × generosa 'Raspalje'|Raspalje poplar|oval|heart|7|D|green|yellow||||85|38|110|fast|grey|screen z5-8
+Populus 'Hybride 275'|hybrid 275 poplar, NE-42 poplar, balsam poplar hybrid 275|oval|heart|4.5|D|green|yellow||||75|38|100|fast|grey|screen z4-8
+Populus nigra 'Vereecken'|Vereecken black poplar|pyramid|heart|2.7|D|green|yellow|catkin|red|3-4|70|28|95|fast|pale|screen street native-eu z4-8
+Populus nigra 'Loenen'|Loenen black poplar|pyramid|heart|2.7|D|green|yellow|catkin|red|3-4|70|28|95|fast|dark|screen street native-eu z4-8
+Populus nigra 'Wolterson'|Wolterson black poplar|oval|heart|2.7|D|green|yellow||||70|38|95|fast|dark|screen native-eu z4-8
+Populus alba 'Globosa'|globe white poplar|round|maple|3.5|D|grey|yellow||||22|22|32|medium|pale|street lawn native-eu z4-8
+Populus usbekistanica|Ili poplar, Uzbek black poplar, Populus iliensis|oval|heart|3|D|green|yellow|catkin|red|4|60|32|85|fast|pale|screen native-as z5-8
+Populus pruinosa|desert poplar, hoary poplar|round|round|2.3|D|grey|gold|catkin|red|4|32|28|45|medium|brown|native-as z5-8
+Pterocarya macroptera var. insignis|Hupeh large-winged wingnut, Chinese winged wingnut|oval|pinnate|16|D|green|yellow|catkin|green|5|46|36|70|fast|grey|shade native-as z6-8
+Pyrus 'Edgedell'|Edgewood pear|round|oval|2.7|D|grey|purple|flat|white|4|28|22|35|medium|brown|street lawn z5-8
+Pyrus calleryana 'Burgundy Snow'|Burgundy Snow pear|pyramid|heart|2.7|D|dark|crimson|flat|white|3-4|34|24|42|fast|brown|street z5-8
+Pyrus 'NCPX2'|Chastity pear, sterile flowering pear|oval|heart|2.7|D|dark|orange|flat|white|3-4|28|20|35|medium|brown|street lawn z5-9
+Pyrus 'NCPX1'|Javelin pear, columnar flowering pear|column|heart|2.5|D|dark|red|flat|white|3-4|30|8|36|medium|brown|street screen z5-9
+Pyrus ussuriensis var. hondoensis|Hondo pear, ao-nashi, Pyrus hondoensis|round|round|2.7|D|green|orange|flat|white|4|24|20|38|medium|brown|lawn edible native-as z5-7
+Quercus robur 'Timuki'|Timuki purple oak|oval|oak|4.5|D|purple|bronze||||42|28|60|medium|grey|street shade native-eu z5-7
+Quercus robur 'Facrist'|Facrist oak, crested columnar oak|column|oak|3|D|dark|brown||||26|9|35|slow|grey|street native-eu z5-8
+Quercus robur 'Totem'|Totem oak, dwarf columnar English oak|column|oak|3|D|dark|brown||||14|3.5|22|slow|grey|pot lawn native-eu z5-8
+Quercus robur 'Fürst Schwarzenberg'|Prince Schwarzenberg oak, Furst Schwarzenberg oak|round|oak|4|D|variegated|brown||||38|32|58|slow|grey|lawn native-eu z5-7
+Quercus robur 'Hungaria'|Hungarian columnar oak, poplar-like oak|column|oak|4|D|green|brown|catkin|yellow|5|48|15|70|medium|grey|street native-eu z5-8
+Quercus robur 'Umbraculifera'|globe English oak, mop-head oak|round|oak|4|D|green|brown||||20|18|30|slow|grey|street lawn native-eu z5-8
+Quercus robur 'Wandell'|Attention English oak|column|oak|4|D|dark|brown|catkin|yellow|5|42|13|55|medium|grey|street native-eu z5-8
+Quercus robur 'Pyramich'|Skymaster English oak|pyramid|oak|4|D|dark|brown|catkin|yellow|5|46|24|58|medium|grey|street shade native-eu z5-8
+Quercus robur 'Westminster Globe'|Westminster Globe English oak|round|oak|4.5|D|green|brown|catkin|yellow|5|42|40|58|medium|grey|street shade native-eu z4-8
+Quercus robur subsp. imeretina|Imeretian oak, Georgian oak|round|oak|5|D|green|brown|catkin|yellow|4-5|55|45|85|slow|grey|shade native-as z6-8
+Quercus petraea subsp. pinnatiloba|Anatolian sessile oak|round|oak|5|D|green|brown|catkin|yellow|4-5|48|38|75|slow|grey|shade native-as z6-8
+Quercus petraea subsp. huguetiana|Pyrenean sessile oak|round|oak|4.5|D|green|brown|catkin|yellow|4-5|58|45|90|slow|grey|shade native-eu z6-8
+Quercus cerris 'Afyon Lace'|Afyon Lace Turkey oak|oval|cut|4.5|D|dark|brown||||34|24|52|medium|dark|lawn z6-8
+Quercus ilex 'Bicton'|Bicton holm oak, broad-leaved holm oak|round|oval|4|E|dark||catkin|yellow|5-6|45|42|70|slow|dark|shade hedge native-eu z7-9
+Quercus macranthera subsp. syspirensis|Turkish Caucasian oak, Ispir oak|round|oak|5.5|D|dark|brown|catkin|yellow|5|42|36|62|medium|grey|shade native-as z6-8
+Quercus 'Pondaim'|Pondaim oak|round|oak|9|D|dark|brown|catkin|yellow|5|20|17|32|medium|grey|lawn z6-8
+Quercus × hickelii|Hickel's oak|round|oak|6.5|D|dark|yellow|catkin|yellow|5|18|16|30|slow|grey|lawn z6-8
+Quercus × hickelii 'Gieszelhorst'|Gieszelhorst oak|round|oak|7|D|dark|yellow|catkin|yellow|5|18|15|28|slow|grey|lawn z6-8
+Quercus × hispanica 'Waasland'|Waasland Spanish oak, Waasland Select oak|oval|oak|3|S|dark||catkin|yellow|5|35|26|52|medium|dark|lawn street shade z6-9
+Quercus × hispanica 'Suberosa'|cork-barked Spanish oak|round|oak|3|S|dark||catkin|yellow|5|50|42|78|slow|grey|shade lawn z7-9
+Quercus × streimii|Streim's oak|round|oak|4.5|D|green|brown|catkin|yellow|4-5|48|40|75|slow|grey|shade native-eu z5-8
+Quercus × andegavensis|Anjou oak|round|oak|5|D|green|brown|catkin|yellow|5|48|38|72|medium|grey|shade native-eu z6-8
+Quercus × kerneri|Kerner's oak|round|oak|4|D|green|brown|catkin|yellow|4-5|45|38|70|slow|grey|shade native-eu z5-8
+Quercus × cerrioides|Catalan oak, roure cerrioide|round|oak|3|S|green||catkin|yellow|4-5|34|28|50|slow|grey|shade native-eu z7-9
+Quercus kotschyana|Kotschy's oak, Lebanese mountain oak|round|oak|3.5|D|grey|brown|catkin|yellow|4-5|36|30|58|slow|grey|shade native-as z7-9
+Quercus look|Mount Hermon oak, look oak|round|toothed|3|D|green|brown|catkin|yellow|4-5|28|25|46|slow|grey|shade native-as z7-9
+Quercus infectoria subsp. veneris|Cyprus oak, Boissier's oak, Quercus boissieri|round|toothed|2.5|S|grey||catkin|yellow|4|28|26|50|slow|grey|shade medicinal native-as z7-10
+Quercus mongolica var. mongolicoides|Teshio oak, Mongolian oak of Japan|round|oak|5|D|dark|brown|catkin|yellow|5|36|34|55|slow|grey|shade native-as z5-7
+Quercus ichnusae|Sardinian oak|round|oak|3.5|D|green|brown|catkin|yellow|4-5|38|34|58|slow|grey|shade native-eu z8-9
+Quercus orocantabrica|Cantabrian mountain oak|bush|oak|2.5|D|green|brown|catkin|yellow|5|7|7|14|slow|grey|native-eu z6-8
+Quercus bella|graceful ring-cup oak|round|lance|4|E|dark||catkin|yellow|3-4|42|34|75|medium|grey|shade native-as z9-10
+Quercus lineata|Javanese oak, line-veined oak|round|lance|4.5|E|dark||catkin|yellow|4-5|48|38|80|medium|grey|shade native-as z9-10
+Quercus litseoides|litsea-leaved oak|round|lance|2.5|E|dark||catkin|yellow|3-4|18|15|32|slow|grey|native-as z9-10
+Quercus pachyloma|thick-cupped oak|round|oval|4|E|dark||catkin|yellow|3-4|36|30|54|medium|grey|shade native-as z9-10
+Quercus sichourensis|Xichou oak|round|oval|7|E|dark||catkin|yellow|4|42|34|64|medium|grey|shade native-as z9-10
+Quercus jenseniana|Jensen's oak|round|oval|6|E|dark||catkin|yellow|4-5|32|26|48|medium|grey|shade native-as z9-10
+Quercus blakei|Blake's oak|round|lance|5|E|dark||catkin|yellow|3-4|48|36|90|medium|grey|shade native-as z9-11
+Salix alba 'Belders'|Belders white willow|pyramid|lance|3.5|D|silver|yellow|catkin|yellow|4|58|36|80|fast|grey|street screen water native-eu z4-8
+Salix alba 'Lichtenvoorde'|Lichtenvoorde white willow|pyramid|lance|3.5|D|grey|yellow|catkin|yellow|4|58|32|80|fast|grey|street screen water native-eu z4-8
+Salix alba 'Rockanje'|Rockanje white willow|pyramid|lance|3.5|D|grey|yellow|catkin|yellow|4|50|28|70|fast|grey|screen water native-eu z4-8
+Salix alba 'Drakenburg'|Drakenburg white willow|pyramid|lance|3.5|D|grey|yellow|catkin|yellow|4|60|38|82|fast|grey|screen water native-eu z4-8
+Salix alba 'Bredevoort'|Bredevoort white willow|pyramid|lance|3.5|D|grey|yellow|catkin|yellow|4|58|32|80|fast|grey|street screen water native-eu z4-8
+Salix alba 'Het Goor'|Het Goor white willow|oval|lance|3.5|D|grey|yellow|catkin|yellow|4|58|36|80|fast|grey|screen water native-eu z4-8
+Salix alba 'Cardinalis'|cardinal willow, red-stemmed white willow|oval|lance|3.5|D|green|yellow|catkin|yellow|4|42|30|65|fast|red|water lawn cutflower z4-8
+Salix alba 'Hutchinson's Yellow'|Hutchinson's Yellow willow|oval|lance|3.5|D|green|yellow|catkin|yellow|4|40|28|62|fast|yellow|water lawn cutflower z4-8
+Salix × fragilis 'Flanders Red'|Flanders Red willow|multi|lance|4|D|green|yellow|catkin|yellow|4|18|14|35|fast|red|water cutflower z4-8
+Salix × fragilis 'Bouton Aigu'|Bouton Aigu willow, basket willow|multi|lance|4|D|green|yellow|catkin|yellow|4|18|14|35|fast|brown|water cutflower z4-8
+Salix × fragilis 'Rouge Ardennais'|Rouge Ardennais willow|multi|lance|4|D|green|yellow|catkin|yellow|4|18|14|35|fast|red|water cutflower z4-8
+Salix triandra 'Semperflorens'|repeat-flowering almond willow|multi|lance|3.5|D|dark|yellow|catkin|yellow|4-7|14|13|24|fast|peeling|water native-eu z4-8
+Salix triandra 'Whissender'|Whissender willow, Long Bud basket willow|multi|lance|3.5|D|dark|yellow|catkin|yellow|4-5|12|11|20|fast|brown|water cutflower native-eu z4-8
+Salix viminalis 'Brown Merrin'|Brown Merrin osier|multi|linear|5|D|green|yellow|catkin|yellow|3-4|14|12|22|fast|brown|water cutflower screen native-eu z4-8
+Salix viminalis 'Riefenweide'|Riefenweide osier|multi|linear|5|D|green|yellow|catkin|yellow|3-4|15|12|22|fast|brown|water cutflower screen z4-8
+Salix viminalis 'Reader's Red'|Reader's Red osier|multi|linear|5|D|green|yellow|catkin|yellow|3-4|14|11|20|fast|red|water cutflower z4-8
+Salix viminalis 'Bowles's Hybrid'|Bowles Hybrid willow, Bowles' hybrid osier|multi|linear|5.5|D|green|yellow|catkin|yellow|3|18|14|28|fast|green|water screen z4-8
+Salix purpurea 'Nancy Saunders'|Nancy Saunders willow|bush|linear|1.7|D|blue|yellow|catkin|red|3-4|7|7|10|fast|red|water cutflower hedge native-eu z4-8
+Salix purpurea 'Howki'|Howki purple willow|bush|linear|2.5|D|blue|yellow|catkin|red|3-4|8|8|12|fast|red|water cutflower native-eu z4-8
+Salix purpurea 'Jagiellonka'|Jagiellonka purple willow|bush|linear|3|D|blue|yellow|catkin|red|3-4|9|8|14|fast|red|water cutflower native-eu z4-8
+Salix purpurea 'Irette'|Irette purple willow|bush|linear|2.5|D|blue|yellow|catkin|red|3-4|9|8|13|fast|brown|water cutflower native-eu z4-8
+Salix purpurea 'Goldstones'|Goldstones purple willow|bush|linear|2.5|D|blue|yellow|catkin|red|3-4|9|8|13|fast|brown|water cutflower native-eu z4-8
+Salix purpurea 'Lambertiana'|Lambert's purple willow|bush|linear|3|D|blue|yellow|catkin|red|3-4|10|10|16|fast|red|water cutflower native-eu z4-8
+Salix purpurea 'Green Dicks'|Green Dicks basket willow|bush|linear|2.5|D|blue|yellow|catkin|red|3-4|8|7|12|fast|green|water cutflower native-eu z4-8
+Salix purpurea 'Leicestershire Dicks'|Leicestershire Dicks basket willow|bush|linear|2.5|D|blue|yellow|catkin|red|3-4|8|7|12|fast|brown|water cutflower native-eu z4-8
+Salix purpurea 'Brittany Blue'|Brittany Blue basket willow|bush|linear|2.5|D|blue|yellow|catkin|red|3-4|8|7|12|fast|red|water cutflower native-eu z4-8
+Salix purpurea 'Light Dicks'|Light Dicks basket willow|bush|linear|2.5|D|blue|yellow|catkin|red|3-4|8|7|12|fast|brown|water cutflower native-eu z4-8
+Salix purpurea 'Streamco'|Streamco purple osier, streambank willow|bush|linear|2.7|D|blue|yellow|catkin|red|3-4|13|13|18|fast|red|water native-eu z4-7
+Salix × capreola|goat-eared willow hybrid|multi|oval|2.5|D|grey|yellow|catkin|yellow|3-4|14|13|24|fast|grey|water native-eu z4-8
+Salix × reichardtii|Reichardt's willow|multi|oval|2.7|D|grey|yellow|catkin|yellow|3-4|18|15|30|fast|grey|water screen native-eu z4-8
+Salix × multinervis|many-nerved willow|multi|oval|2|D|grey|yellow|catkin|yellow|3-4|11|12|18|fast|grey|water native-eu z4-8
+Salix × rubra|green-leaved willow|multi|linear|4|D|green|yellow|catkin|yellow|3-4|13|12|20|fast|brown|water cutflower native-eu z4-8
+Salix × forbyana|fine osier, Forby's willow|multi|linear|3.5|D|dark|yellow|catkin|yellow|3-4|13|12|20|fast|yellow|water cutflower native-eu z4-8
+Salix × doniana|Don's willow|bush|lance|2|D|blue|yellow|catkin|red|3-4|7|7|11|medium|brown|water native-eu z4-8
+Salix × ambigua|ambiguous willow|bush|oval|1|D|grey|yellow|catkin|yellow|4|3|4|5|medium|grey|water native-eu z4-7
+Salix × friesiana|Friesian willow|bush|linear|1.5|D|silver|yellow|catkin|yellow|4|4|5|7|medium|brown|water native-eu z4-7
+Salix × finnmarchica|Finnmark willow|mat|oval|0.8|D|green|yellow|catkin|silver|4|0.8|3|1.5|medium|brown|groundcover water native-eu z3-6
+Salix 'Hagensis'|The Hague willow|bush|oval|3|D|green|yellow|catkin|silver|2-3|10|13|17|fast|brown|water cutflower z5-8
+Salix 'Stuartii'|Stuart's dwarf willow|mound|oval|1.2|D|grey|yellow|catkin|yellow|4|3|4|5|slow|yellow|wall pot z4-7
+Salix 'Austree'|Austree hybrid willow, hybrid willow|column|lance|4|D|green|yellow||||50|22|75|fast|grey|screen water z4-9
+Salix 'Tangoio'|Tangoio willow|pyramid|lance|4.5|D|green|yellow|catkin|yellow|3-4|50|26|72|fast|grey|screen water z6-9
+Salix glauca|grayleaf willow, glaucous willow, blue-green willow|bush|oval|2|D|grey|yellow|catkin|yellow|5-6|4|5|9|slow|grey|water native-na native-eu native-as z1-5
+Salix sieboldiana|yama-yanagi, Siebold's willow|multi|oval|4|D|green|yellow|catkin|yellow|3-4|13|11|22|medium|grey|water native-as z6-9
+Salix psammophila|desert willow of the Ordos, sha liu|bush|linear|2|D|blue|yellow|catkin|purple|4|9|9|14|fast|yellow|hedge native-as z4-7
+Salix caspica|Caspian willow|bush|linear|2.5|D|grey|yellow|catkin|yellow|4|11|10|16|fast|yellow|water native-as native-eu z4-7
+Salix gmelinii|Siberian basket willow, Gmelin's osier|multi|linear|4.5|D|green|yellow|catkin|yellow|4-5|15|12|22|fast|yellow|water cutflower native-as z2-6
+Salix cantabrica|Cantabrian willow|bush|oval|1.7|D|silver|yellow|catkin|yellow|3-4|6|6|11|medium|brown|water native-eu z6-8
+Salix sinica|Chinese goat willow, huang hua liu|multi|oval|2.5|D|green|yellow|catkin|yellow|4|18|15|30|medium|grey|water native-as z5-8
+Salix repens 'Armando'|Armando creeping willow|bush|oval|0.8|D|silver|yellow|catkin|yellow|4|2|3.5|3|medium|brown|pot groundcover native-eu z4-7
+Salix repens 'Green Carpet'|Green Carpet creeping willow|mat|oval|0.8|D|green|yellow|catkin|yellow|4|0.8|4|1.5|medium|brown|groundcover native-eu z4-7
+Salix udensis 'Golden Sunshine'|Golden Sunshine willow|multi|lance|4|D|gold|yellow|catkin|yellow|3-4|14|12|20|fast|brown|water lawn screen native-as z4-8
+Sorbus aucuparia 'Rosina'|Rosina rowan, edible rowan|oval|pinnate|8|D|green|orange|flat|white|5|28|18|40|medium|grey|edible lawn native-eu z3-6
+Sorbus aucuparia 'Nevezhinskaya'|Nevezhino rowan, sweet Russian rowan|oval|pinnate|8|D|green|red|flat|white|5|28|18|40|medium|grey|edible lawn native-eu z2-6
+Sorbus aucuparia 'Rossica'|Russian edible rowan, Ukrainian rowan|oval|pinnate|8|D|green|orange|flat|white|5|32|22|45|medium|grey|edible street native-eu z2-6
+Sorbus aucuparia 'Hilling's Spire'|Hilling's Spire rowan|column|pinnate|7|D|dark|orange|flat|white|5|20|8|30|medium|grey|street lawn native-eu z3-6
+Sorbus aucuparia 'Red Copper Glow'|Red Copper Glow rowan|oval|pinnate|7|D|green|red|flat|white|5|24|15|34|medium|grey|street lawn native-eu z3-6
+Sorbus 'Burka'|Burka rowan, Michurin's Burka mountain ash|bush|pinnate|5|D|dark|red|flat|white|5|8|8|12|medium|brown|edible lawn z3-6
+Sorbus 'Titan'|Titan rowan, Michurin's Titan mountain ash|round|pinnate|6|D|dark|red|flat|white|5|13|12|18|medium|brown|edible lawn z3-6
+Sorbus 'Granatnaya'|Granatnaya rowan, Ivan's Belle mountain ash|round|pinnate|6|D|dark|orange|flat|white|5|11|9|16|medium|brown|edible lawn z3-6
+Sorbus 'Rubinovaya'|Rubinovaya rowan, Rubin mountain ash|umbrella|pinnate|6|D|green|red|flat|white|5|9|9|14|medium|brown|edible lawn z3-6
+Sorbus commixta 'Carmencita'|Carmencita Japanese rowan|oval|pinnate|8|D|green|red|flat|white|5|20|13|28|medium|grey|street lawn native-as z5-7
+Sorbus commixta 'Serotina'|late Japanese rowan|oval|pinnate|8|D|dark|red|flat|white|5-6|24|15|34|medium|grey|lawn native-as z5-7
+Sorbus 'Pink-Ness'|Pink-Ness rowan|oval|pinnate|6|D|green|red|flat|cream|5|16|11|26|medium|grey|lawn z5-7
+Sorbus 'White Wax'|White Wax rowan|pyramid|pinnate|7|D|dark|orange|flat|white|5|18|11|28|medium|grey|lawn z5-7
+Sorbus 'Coral Fire'|Coral Fire rowan|oval|pinnate|8|D|dark|red|flat|white|5|18|11|28|medium|red|lawn z5-7
+Sorbus 'Rowancroft Pink Coral'|Rowancroft Pink Coral rowan|oval|pinnate|7|D|green|red|flat|white|5|24|16|34|medium|grey|lawn z5-7
+Sorbus 'Kirsten Pink'|Kirsten Pink rowan|bush|pinnate|6|D|green|red|flat|white|5|13|10|18|medium|grey|lawn z5-7
+Sorbus 'Red Tip'|Red Tip rowan|oval|pinnate|6|D|green|red|flat|white|5|18|11|26|medium|grey|lawn z5-7
+Sorbus 'Maidenblush'|Maidenblush rowan|oval|pinnate|7|D|dark|red|flat|white|5|20|13|30|medium|grey|lawn z5-7
+Sorbus × kewensis|Kew rowan, Kew hybrid mountain ash|round|pinnate|8|D|green|red|flat|white|5|28|22|40|medium|grey|lawn z5-7
+Sorbus × arnoldiana|Arnold rowan, Arnold hybrid mountain ash|oval|pinnate|7|D|green|orange|flat|white|5|26|18|38|medium|grey|lawn z4-7
+Sorbus glabriuscula|Hubei white-fruited rowan|round|pinnate|6.5|D|blue|orange|flat|white|5|26|20|38|medium|brown|lawn native-as z6-7
+Sorbus gonggashanica|Gongga Shan rowan|round|pinnate|6|D|green|red|flat|white|5|13|11|20|medium|grey|lawn native-as z6-7
+Sorbus randaiensis|Taiwan rowan, Randai mountain ash|oval|pinnate|7|D|green|red|flat|white|5|20|15|32|medium|grey|lawn native-as z7-9
+Hedlundia persica|Persian whitebeam, Sorbus persica|round|toothed|2.3|D|grey|yellow|flat|white|5|15|13|28|slow|grey|lawn native-as z5-8
+Hedlundia armeniaca|Armenian whitebeam, Sorbus armeniaca|round|toothed|2.7|D|grey|yellow|flat|white|5|16|14|28|slow|grey|lawn native-as z5-8
+Aria edulis 'Gigantea'|large-leaved whitebeam, Sorbus aria Gigantea|oval|oval|6|D|grey|yellow|flat|white|5|34|24|48|medium|grey|lawn street native-eu z5-7
+Stewartia rostrata 'Hulsdonk Pink'|Hulsdonk Pink stewartia, pink beaked stewartia|round|oval|3.5|D|green|crimson|cup|pink|6|15|13|26|slow|brown|lawn native-as z5-8
+Stewartia monadelpha 'Pendula'|weeping tall stewartia|weep|oval|2|D|green|red|cup|white|6-7|8|9|14|slow|red|lawn pot native-as z6-8
+Stewartia pseudocamellia 'Harold Hillier'|Harold Hillier stewartia|oval|oval|3|D|green|red|cup|white|6-7|28|18|42|slow|peeling|lawn native-as z5-8
+Styphnolobium japonicum 'Winter Gold'|Winter Gold pagoda tree, golden-stemmed pagoda tree|round|pinnate|7|D|lime|yellow||||26|24|38|medium|yellow|lawn native-as z5-8
+Styphnolobium japonicum 'Gold Standard'|Gold Standard pagoda tree|round|pinnate|8|D|green|yellow|panicle|cream|7-8|34|32|45|medium|yellow|lawn street native-as z5-8
+Styphnolobium japonicum 'Columnaris'|columnar pagoda tree|column|pinnate|8|D|dark|yellow|panicle|cream|8|42|15|60|medium|grey|street native-as z5-8
+Styphnolobium japonicum 'Violaceum'|violet-flowered pagoda tree|round|pinnate|8|D|dark|yellow|panicle|lavender|8-9|42|40|65|medium|grey|shade lawn native-as z5-8
+Styphnolobium japonicum 'Variegatum'|variegated pagoda tree|round|pinnate|7|D|variegated|yellow|panicle|cream|8|28|25|42|slow|grey|lawn native-as z6-8
+Styrax japonicus 'Prystine Spire'|Prystine Spire snowbell|column|oval|2.7|D|dark|yellow|bell|white|5-6|18|9|24|medium|grey|lawn street native-as z6-8
+Tilia 'Moltkei'|Moltke's lime, Moltke linden|round|heart|6|D|dark|yellow|star|yellow|7|55|42|80|medium|grey|shade lawn z5-7
+Tilia cordata 'Monto'|Monto dwarf lime|round|heart|1.7|D|dark|yellow||||10|9|15|slow|grey|pot street native-eu z4-7
+Tilia cordata 'Plymtree Gold'|Plymtree Gold lime, golden small-leaved lime|oval|heart|2.5|D|lime|yellow|star|cream|6-7|34|26|50|medium|grey|lawn native-eu z4-7
+Tilia cordata 'Dainty Leaf'|Dainty Leaf lime, Westonbirt Dainty Leaf lime|round|heart|1.2|D|dark|yellow|star|cream|6-7|18|13|32|slow|grey|lawn native-eu z4-7
+Tilia cordata 'Morden'|Morden littleleaf linden|pyramid|heart|2.5|D|dark|yellow|star|cream|6-7|34|24|48|slow|grey|street shade native-eu z3-7
+Tilia cordata 'Prestige'|Prestige littleleaf linden|pyramid|heart|2.7|D|dark|yellow|star|cream|6-7|45|30|58|fast|grey|street shade native-eu z4-7
+Tilia cordata 'Bicentennial'|Bicentennial littleleaf linden|pyramid|heart|2.5|D|dark|yellow|star|cream|6-7|38|22|50|medium|grey|street native-eu z4-7
+Tilia platyphyllos subsp. cordifolia|downy large-leaved lime, hairy large-leaved lime|round|heart|4.5|D|green|yellow|star|cream|6|65|45|100|medium|grey|shade street native-eu z4-7
+Tilia platyphyllos 'Barocco'|Barocco large-leaved lime|oval|heart|4.5|D|green|yellow|star|cream|6|58|40|80|medium|grey|shade street native-eu z4-7
+Tilia tomentosa 'Teleki'|Teleki silver lime|pyramid|heart|4|D|dark|yellow|star|yellow|7|48|34|70|medium|grey|street shade native-eu z5-8
+Tilia tomentosa 'Doornik'|Doornik silver lime|pyramid|heart|4|D|dark|yellow|star|yellow|7|50|34|70|medium|grey|street shade native-eu z5-8
+Tilia 'Harold Hillier'|Harold Hillier lime|pyramid|maple|3.5|D|green|gold|star|cream|7|42|26|60|medium|grey|street lawn z5-7
+Ulmus minor 'Christine Buisman'|Christine Buisman elm|oval|toothed|3|D|dark|yellow||||48|34|65|fast|grey|shade street z5-8
+Ulmus minor 'Ademuz'|Ademuz elm|oval|toothed|2.7|D|dark|yellow||||48|30|70|fast|grey|shade street native-eu z5-9
+Ulmus minor 'Dehesa de Amaniel'|Dehesa de Amaniel elm|oval|toothed|2.7|D|dark|yellow||||46|30|68|fast|grey|shade street native-eu z5-9
+Ulmus minor 'Majadahonda'|Majadahonda elm|oval|toothed|2.7|D|dark|yellow||||46|30|68|fast|grey|shade street native-eu z5-9
+Ulmus minor 'Toledo'|Toledo elm|oval|toothed|2.7|D|dark|yellow||||46|30|68|fast|grey|shade street native-eu z5-9
+Ulmus minor 'Umbraculifera Gracilis'|slender globe elm, small-leaved mop-head elm|round|toothed|1.5|D|dark|yellow||||22|19|32|medium|grey|street lawn z5-8
+Ulmus minor 'Webbiana'|Webb's elm, folded-leaf elm|oval|toothed|2|D|dark|yellow||||42|24|65|medium|grey|lawn native-eu z5-8
+Ulmus minor 'Dicksonii'|Dickson's golden elm, golden Cornish elm|column|toothed|2|D|gold|yellow||||28|13|45|slow|grey|lawn native-eu z5-7
+Ulmus × hollandica 'Hillieri'|Hillier's dwarf elm|mound|toothed|1.2|D|dark|gold||||4|5|7|slow|grey|pot wall z5-8
+Ulmus × hollandica 'Smithii'|Downton elm|round|toothed|3.5|D|dark|yellow||||45|38|70|medium|grey|shade lawn z5-7
+Ulmus × hollandica 'Klemmer'|Klemmer elm, Flanders elm|pyramid|toothed|3.5|D|dark|yellow||||65|30|100|fast|grey|shade screen z5-7
+Ulmus × hollandica 'Superba'|Blandford elm, superb Dutch elm|oval|toothed|4|D|dark|yellow||||65|42|95|fast|grey|shade z5-7
+Ulmus × hollandica 'Den Haag'|The Hague elm|open|toothed|2.7|D|green|yellow||||52|38|72|fast|grey|shade street z5-8
+Ulmus glabra 'Cornuta'|horned elm, three-horned wych elm|round|toothed|6|D|dark|yellow||||60|50|95|medium|grey|shade native-eu z4-7
+Ulmus 'Rebella'|Rebella elm, Resista Rebella|oval|toothed|3|D|dark|yellow||||32|14|42|fast|grey|street z5-8
+Ulmus 'Urban'|Urban elm|oval|toothed|3|D|dark|yellow||||45|32|58|fast|grey|street shade z4-8
+Ulmus × intermedia 'Coolshade'|Coolshade elm|round|toothed|3|D|dark|yellow||||40|32|55|medium|grey|shade street z4-8
+Ulmus × intermedia 'Rosehill'|Rosehill elm|round|toothed|3|D|green|yellow||||45|35|60|fast|grey|shade street z4-8
+Ulmus × intermedia 'Lincoln'|Lincoln elm|oval|toothed|3.3|D|green|yellow||||45|34|60|fast|grey|shade z4-8
+Ulmus × intermedia 'Willis'|Willis elm|round|toothed|3|D|green|yellow||||42|34|58|fast|grey|shade z4-8
+Ulmus pumila 'Pendula'|weeping Siberian elm|weep|toothed|2|D|green|yellow||||32|28|50|fast|grey|lawn z4-9
+Ulmus pumila 'Park Royal'|Park Royal elm|oval|toothed|2.5|D|dark|yellow||||38|28|52|fast|grey|shade street z4-8
+Ulmus pumila 'Dropmore'|Dropmore elm|round|toothed|1.7|D|green|yellow||||32|26|45|fast|grey|shade hedge z3-8
+Ulmus pumila 'Chinkota'|Chinkota elm|round|toothed|2|D|green|yellow||||38|32|52|fast|grey|shade screen z3-8
+Ulmus pumila 'Hansen'|Hansen elm|round|toothed|2.7|D|green|yellow||||42|34|58|fast|grey|shade z4-8
+Ulmus pumila 'Pinnato-ramosa'|Turkestan elm, feather-branched elm|open|toothed|2|D|green|yellow||||42|32|60|fast|grey|shade hedge native-as z4-9
+Ulmus pumila 'Zhonghua Jinye'|golden Siberian elm, Jinye elm, Chinese golden-leaf elm|round|toothed|1.7|D|gold|yellow||||14|12|24|medium|grey|lawn hedge native-as z4-8
+Ulmus davidiana var. japonica 'Discovery'|Discovery Japanese elm|vase|toothed|3|D|dark|yellow||||38|36|48|medium|grey|street shade native-as z3-7
+Ulmus parvifolia 'Pathfinder'|Pathfinder lacebark elm|vase|toothed|2|D|dark|red||||38|34|45|medium|peeling|street shade native-as z6-9
+Ulmus parvifolia 'Ohio'|Ohio lacebark elm|round|toothed|2|D|dark|red||||38|33|45|medium|peeling|street shade native-as z5-9
+Ulmus parvifolia 'King's Choice'|King's Choice elm|round|toothed|2|D|dark|yellow||||38|32|50|fast|peeling|street shade native-as z5-9
+Ulmus parvifolia 'Zettler'|Heritage lacebark elm|round|toothed|2.3|D|dark|yellow||||45|34|55|fast|peeling|street shade native-as z6-9
+Ulmus parvifolia 'Milliken'|Milliken lacebark elm|round|toothed|2|D|dark|yellow||||45|36|55|medium|peeling|street shade native-as z6-9
+Ulmus parvifolia 'Small Frye'|Small Frye elm|umbrella|toothed|1.7|D|dark|yellow||||22|26|32|medium|peeling|street shade native-as z6-9
+Ulmus parvifolia 'A. Ross Central Park'|Central Park Splendor elm|spread|toothed|2|D|dark|gold||||40|48|55|medium|peeling|shade lawn native-as z5-9
+Ulmus parvifolia 'Corticosa'|corkbark Chinese elm|round|toothed|1.5|D|dark|yellow||||18|16|30|slow|grey|pot lawn native-as z6-9
+Ulmus parvifolia 'Emerald Prairie'|Emerald Prairie lacebark elm|vase|toothed|2|D|dark|yellow||||42|34|50|medium|peeling|street shade native-as z5-9
+Zelkova serrata 'Spring Grove'|Spring Grove zelkova|vase|toothed|3|D|dark|red||||50|36|70|medium|grey|street shade native-as z5-8
+Zelkova serrata 'Parkview'|Parkview zelkova|vase|toothed|3|D|green|bronze||||48|38|65|medium|grey|street shade native-as z5-8
+Zelkova serrata 'Kiwi Sunset'|Kiwi Sunset zelkova|umbrella|toothed|3|D|gold|orange||||16|14|28|medium|grey|lawn native-as z6-8
+Zelkova serrata 'Urban Ruby'|Urban Ruby zelkova|vase|toothed|3|D|dark|red||||35|19|42|medium|grey|street lawn native-as z6-8
+Zelkova serrata 'Variegata'|white-edged zelkova|round|toothed|2|D|variegated|yellow||||24|20|38|slow|grey|lawn native-as z6-8
+Zelkova serrata 'Goblin'|Goblin dwarf zelkova|bush|toothed|2|D|green|red||||3|3|5|slow|grey|pot native-as z5-8
+Morus alba 'Tatarica'|Russian mulberry, Tatarian mulberry|round|heart|3|D|green|yellow|catkin|green|5|22|22|36|fast|brown|edible hedge screen z4-8
+Morus alba 'Urbana'|Urban weeping mulberry, fruitless weeping mulberry|weep|heart|4|D|green|yellow||||12|13|18|medium|brown|lawn native-as z5-8
+Morus alba 'Venosa'|veined mulberry, white-veined mulberry|round|heart|3|D|variegated|yellow||||20|18|32|medium|brown|lawn native-as z5-8
+Morus alba 'Laciniata'|cut-leaved white mulberry|round|cut|3.5|D|green|yellow|catkin|green|5|24|22|36|medium|brown|lawn shade native-as z5-8
+Juglans regia 'Esterhazy II'|Esterhazy walnut|round|pinnate|14|D|green|yellow|catkin|yellow|4-5|42|40|65|medium|grey|edible shade z6-8
+Juglans regia 'Jupiter'|Jupiter walnut|round|pinnate|14|D|green|yellow|catkin|yellow|5|38|36|55|medium|grey|edible shade z5-8
+Juglans regia 'Mars'|Mars walnut|round|pinnate|13|D|green|yellow|catkin|yellow|5|34|30|50|medium|grey|edible shade z5-8
+Juglans regia 'Red Danube'|Red Danube walnut, Rote Donaunuss|round|pinnate|13|D|green|yellow|catkin|yellow|5|30|28|45|medium|grey|edible shade z5-8
+Juglans regia 'Weinsberg 1'|Weinsberg walnut|round|pinnate|14|D|green|yellow|catkin|yellow|4-5|32|30|45|medium|grey|edible z6-8
+Juglans regia 'Plovdiv'|Plovdiv walnut, Plovdivski walnut|round|pinnate|14|D|green|yellow|catkin|yellow|4-5|36|34|50|fast|grey|edible shade z6-8
+Juglans regia 'Europa'|Europa dwarf walnut|round|pinnate|12|D|green|yellow|catkin|yellow|4-5|12|11|18|slow|grey|edible pot z6-8
+Juglans regia 'Monophylla'|single-leaved walnut|round|oval|6|D|green|yellow|catkin|yellow|5|34|32|52|medium|grey|lawn edible z5-8
+Prunus lusitanica 'Myrtifolia'|myrtle-leaved Portugal laurel|pyramid|oval|2|E|dark||spike|white|6|11|7|18|slow|dark|hedge pot toxic native-eu z7-9
+Arbutus unedo 'Quercifolia'|oak-leaved strawberry tree|bush|toothed|2.5|E|dark||bell|white|10-11|10|10|18|slow|peeling|lawn edible native-eu z7-10
+Arbutus unedo 'Integerrima'|entire-leaved strawberry tree|bush|oval|2.5|E|dark||bell|white|10-11|8|8|14|slow|peeling|lawn pot native-eu z8-10
+Arbutus unedo 'Roselily'|Roselily strawberry tree, pink strawberry tree|bush|oval|3|E|dark||bell|pink|10-12|9|7|14|slow|peeling|pot lawn edible native-eu z7-10
+Arbutus pavarii|Libyan strawberry tree, shmari|bush|oval|3|E|dark||bell|white|11-3|11|10|18|slow|peeling|edible medicinal native-af z9-10
+Acer × pseudoheldreichii|hybrid Heldreich's maple, Balkan hybrid sycamore|round|maple|5.5|D|dark|yellow|panicle|yellow|5|42|32|65|medium|grey|shade lawn native-eu z5-7
+Acer × veitchii|Veitch's snakebark maple|vase|maple|4|D|green|orange|catkin|yellow|5|22|17|34|medium|green|lawn z6-8
+Acer × hybridum|hybrid maple of gardens|round|maple|4.5|D|green|yellow|panicle|yellow|5|42|34|68|medium|grey|shade lawn z5-7
+Acer tonkinense|Tonkin maple|round|maple|4|D|green|red|panicle|red|4|22|18|38|medium|grey|lawn native-as z9-10
+Acer buergerianum 'Valynor'|Valynor trident maple|oval|maple|2.7|D|dark|red|flat|yellow|4-5|24|20|32|medium|peeling|street lawn native-as z5-8
+Maackia amurensis 'Magnificent'|Magnificent Amur maackia|vase|pinnate|9|D|dark|yellow|spike|white|7|24|22|34|slow|brown|street lawn native-as z4-7
+Osmanthus fragrans 'Thunbergii'|yellow sweet olive, Thunberg's sweet olive|bush|oval|3.5|E|dark||star|yellow|9-10|11|10|18|medium|grey|hedge screen cutflower native-as z8-10
+Osmanthus fragrans 'Semperflorens'|ever-flowering sweet olive, si ji gui|bush|oval|3|E|dark||star|cream|9-4|9|8|15|medium|grey|hedge pot native-as z8-10
+Osmanthus fragrans 'Latifolius'|broad-leaved sweet olive, silver osmanthus|round|oval|4.5|E|dark||star|white|9-10|16|14|28|medium|grey|lawn screen native-as z8-10
+Camphora parthenoxylon|yellow camphor wood, selasian wood, Martaban camphor wood, Cinnamomum parthenoxylon|round|oval|4|E|dark||panicle|yellow|3-5|50|38|85|medium|grey|shade street medicinal native-as z9-11
+Machilus zuihoensis|incense nanmu, xiang nan|round|lance|5|E|dark||panicle|yellow|2-4|38|28|60|medium|grey|shade street native-as z9-11
+Elaeocarpus glabripetalus|bald-petalled elaeocarpus, tu ban du ying|pyramid|lance|5.5|E|dark||bell|white|6-7|40|24|60|fast|grey|street shade native-as z9-10
+Elaeocarpus chinensis|Chinese elaeocarpus, hua du ying|round|lance|3|E|dark||bell|white|5-6|26|20|40|medium|grey|street shade native-as z9-10
+Triadica cochinchinensis|mountain tallow tree, Sapium discolor|round|oval|3.5|D|dark|red|spike|yellow|4-6|34|28|60|fast|grey|shade toxic native-as z9-11
+Staphylea emodi|Himalayan bladdernut|multi|three|4.5|D|green|yellow|panicle|white|5|14|12|24|medium|grey|lawn native-as z6-8
+Tamarix hispida|Kashgar tamarisk|bush|scale|0.1|D|blue||plume|pink|8-9|7|7|12|medium|red|lawn native-as z5-9
+Tamarix canariensis|Canary tamarisk|multi|scale|0.1|D|grey||plume|pink|4-8|13|12|22|fast|brown|screen hedge native-eu native-af z8-10
+Phillyrea latifolia 'Rodrigueziensis'|Menorcan mock privet, round-leaved mock privet|bush|round|1|E|dark||star|cream|4-5|9|9|16|slow|grey|hedge pot native-eu z8-10
+Phillyrea angustifolia 'Rosmarinifolia'|rosemary-leaved mock privet|bush|linear|2|E|grey||star|cream|4-5|7|6|10|slow|grey|hedge pot native-eu z7-9
+Aralia elata 'Silver Umbrella'|Silver Umbrella angelica tree|umbrella|twice|28|D|variegated|yellow|panicle|white|8-9|10|10|16|slow|grey|lawn native-as z4-8
+Clerodendrum trichotomum 'Purple Blaze'|Purple Blaze glory bower|multi|heart|5|D|bronze||star|white|8-9|10|9|15|fast|grey|lawn native-as z6-9
+Pyrus salviifolia|sage-leaved pear|round|oval|2.5|D|grey|yellow|flat|white|4|22|18|34|medium|dark|lawn native-eu z6-8
+Pyrus × canescens|hoary pear|round|lance|2.5|D|grey|yellow|flat|white|4|20|16|30|medium|dark|lawn z6-8
+Pyrus × michauxii|Michaux's pear|round|oval|2.5|D|grey|yellow|flat|white|4|20|18|32|medium|dark|lawn z6-9
+Pyrus korshinskyi|Korshinsky's pear, Bucharan pear|round|lance|3|D|grey|yellow|flat|white|4|24|20|38|medium|dark|native-as z6-8
+Ilex aquifolium 'Balkans'|Balkans English holly|pyramid|holly|2.5|E|dark||star|white|5|18|9|28|medium|grey|hedge screen toxic native-eu z6-9
+Ilex aquifolium 'Whitesail'|Whitesail holly, variegated English holly|pyramid|holly|2.3|E|variegated||star|white|5|16|9|26|slow|grey|hedge screen toxic native-eu z7-9
+Ulmus parvifolia 'Burnley Select'|Burnley Select elm|spread|toothed|2|S|dark|||||30|34|42|medium|peeling|street shade native-as z6-9
+Ulmus parvifolia 'Todd'|Todd elm|round|toothed|2|S|dark|||||32|36|42|medium|peeling|street shade native-as z6-9
+Ulmus parvifolia 'Sempervirens'|evergreen elm, evergreen Chinese elm|spread|toothed|1.7|S|dark|||||32|36|45|fast|peeling|street shade native-as z8-10
+Ulmus parvifolia 'Reynolds'|Reynolds elm|vase|toothed|1.7|S|dark|||||30|24|40|medium|peeling|street shade native-as z7-9
+Tilia platyphyllos 'Tiltstone Filigree'|Tiltstone Filigree lime, cut-leaved large lime|oval|cut|4|D|green|yellow|star|cream|6-7|32|22|48|slow|grey|lawn native-eu z4-7
+Tilia × europaea 'Goldcrown'|Goldcrown lime, golden-crowned common lime|oval|heart|3.5|D|lime|yellow|star|cream|6-7|50|34|75|medium|grey|lawn shade native-eu z4-7
+Fraxinus ornus 'Urban Bouquet'|Urban Bouquet flowering ash|pyramid|pinnate|8|D|dark|purple|panicle|cream|5|32|22|40|medium|grey|street lawn z5-8
+Betula utilis 'Ramdana River'|Ramdana River birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|34|20|48|medium|peeling|lawn native-as z5-7
+Betula utilis 'Himalayan Pink'|Himalayan Pink birch|oval|toothed|3|D|dark|yellow|catkin|yellow|4-5|34|20|48|medium|peeling|lawn native-as z5-7
+Betula utilis 'Moonbeam'|Moonbeam birch, Moonbeam Himalayan birch|oval|toothed|2.7|D|dark|yellow|catkin|yellow|4-5|30|18|42|medium|white|lawn native-as z5-7
+Betula pendula 'Trost's Dwarf'|Trost's Dwarf birch, thread-leaf dwarf birch|mound|cut|1.7|D|green|yellow||||3.5|4|5.5|slow|brown|pot wall lawn native-eu z3-6
+Betula pendula 'Bircalensis'|Birkala birch, Finnish cut-leaved birch|pyramid|cut|2.2|D|green|yellow|catkin|yellow|4|42|20|62|fast|white|lawn native-eu z2-6
+Fagus sylvatica 'Interrupta'|interrupted-leaf beech|round|cut|3|D|green|bronze||||34|26|52|slow|grey|lawn native-eu z4-7
+Fagus sylvatica 'Marmorata'|marbled beech|round|oval|3|D|variegated|yellow||||32|26|50|slow|grey|lawn native-eu z4-7
+Davidia involucrata 'Lady Dahlia'|Lady Dahlia handkerchief tree|oval|heart|5|D|green|orange|spathe|white|5|20|14|34|slow|brown|lawn native-as z6-8
+Paulownia fortunei 'Minfast'|Fast Blue foxglove tree, Fast Blue empress tree|round|heart|10|D|light|brown|panicle|lavender|4-5|34|25|50|fast|grey|lawn shade native-as z6-9
+Koelreuteria paniculata 'Rosseels'|Rosseels golden rain tree|round|pinnate|14|D|green|yellow|panicle|yellow|7|26|25|38|medium|brown|street lawn native-as z6-9
+Carpinus betulus 'Monumentalis'|Monumentalis hornbeam, dense columnar hornbeam|column|toothed|2.5|D|green|yellow||||13|5|20|slow|grey|pot hedge street native-eu z4-8
+Salix alba 'Raesfeld'|Raesfeld white willow|pyramid|lance|3.5|D|grey|yellow|catkin|yellow|4|58|34|80|fast|grey|screen water native-eu z4-8
+Pistacia chinensis 'Pearl Street'|Pearl Street Chinese pistache|oval|pinnate|10|D|dark|red||||32|26|42|medium|grey|street shade native-as z7-9

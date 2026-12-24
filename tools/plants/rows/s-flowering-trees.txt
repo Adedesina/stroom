@@ -406,7 +406,7 @@ Cornus kousa 'Galzam'|Galilean dogwood, large-leaved kousa dogwood|round|oval|5|
 Cornus kousa 'Greensleeves'|Greensleeves kousa dogwood|round|oval|3.5|D|dark|crimson|star|white|5-6|20|17|28|medium|peeling|native-as z5-8
 Cornus kousa 'Blue Shadow'|Blue Shadow kousa dogwood|round|oval|4|D|dark|crimson|star|white|5-6|18|16|25|slow|peeling|native-as z5-8
 Cornus kousa 'Temple Jewel'|Temple Jewel kousa dogwood, variegated kousa dogwood|round|oval|3.5|D|striped|red|star|white|5-6|16|15|22|slow|peeling|native-as z5-8
-Cornus kousa 'Elizabeth Lustgarten'|Elizabeth Lustgarten kousa dogwood, weeping kousa dogwood, Lustgarten Weeping|weep|oval|3.5|D|green|red|star|white|5-6|10|9|16|slow|peeling|native-as z5-8
+Cornus kousa 'Elizabeth Lustgarten'|Elizabeth Lustgarten kousa dogwood, weeping kousa dogwood|weep|oval|3.5|D|green|red|star|white|5-6|10|9|16|slow|peeling|native-as z5-8
 Cornus kousa 'Weisse Fontäne'|Weisse Fontäne kousa dogwood, White Fountain, white fountain kousa dogwood|round|oval|3.5|D|green|crimson|star|white|5-6|16|14|22|slow|peeling|native-as z5-8
 Cornus kousa 'Wieting's Select'|Wieting's Select kousa dogwood|round|oval|4|D|green|crimson|star|white|5-6|17|14|24|slow|peeling|native-as z5-8
 Cornus kousa 'Teutonia'|Teutonia kousa dogwood|round|oval|3.5|D|green|crimson|star|white|5-6|17|15|24|slow|peeling|native-as z5-8
@@ -894,7 +894,7 @@ Prunus 'Shizuka'|Shizuka flowering cherry, Fragrant Cloud cherry|vase|toothed|5|
 Prunus 'Beni-yutaka'|Beni-yutaka flowering cherry, Japanese flowering cherry|vase|toothed|5|D|green|orange|rose|pink|4|17|15|23|medium|brown|z5-8
 Prunus 'Matsumae-hanagasa'|Matsumae-hanagasa flowering cherry, Matsumae cherry, Hanagasa|spread|toothed|5|D|green|orange|rose|pink|4-5|14|17|20|medium|brown|z5-8
 Prunus 'Matsumae-fuki'|Matsumae-fuki flowering cherry, Chocolate Ice cherry|round|toothed|5|D|bronze|orange|rose|white|4|17|15|23|medium|brown|z5-8
-Prunus 'Matsumae-beni-murasaki'|Matsumae-beni-murasaki flowering cherry, Matsumae cherry|round|toothed|5|D|green|orange|rose|rose|4-5|15|14|20|medium|brown|z5-8
+Prunus 'Matsumae-beni-murasaki'|Matsumae-beni-murasaki flowering cherry, Candy Floss cherry, Matsumae cherry|round|toothed|5|D|green|orange|rose|rose|4-5|15|14|20|medium|brown|z5-8
 Prunus 'Ichihara-tora-no-o'|Ichihara-tora-no-o flowering cherry, Albo-plena of gardens, tiger's tail cherry|vase|toothed|4|D|green|orange|rose|white|4|18|16|24|medium|brown|z5-8
 Prunus 'Kenrokuen-kikuzakura'|Kenrokuen-kikuzakura flowering cherry, chrysanthemum cherry of Kenrokuen|oval|toothed|4.5|D|green|orange|rose|pink|5|15|12|20|medium|brown|z5-8
 Prunus 'Hiyodori-zakura'|Hiyodori-zakura flowering cherry, chrysanthemum cherry|round|toothed|4.5|D|green|orange|rose|rose|4-5|15|13|20|medium|brown|z5-8
@@ -1395,7 +1395,7 @@ Lagerstroemia 'Basham's Party Pink'|Basham's Party Pink crape myrtle, Bashams Pa
 Lagerstroemia 'Near East'|Near East crape myrtle, soft pink crape myrtle, Shell Pink|spread|oval|2.5|D|green|yellow|panicle|pink|7-9|15|14|22|fast|peeling|z7-9
 Lagerstroemia 'Chocolate Mocha'|Chocolate Mocha crape myrtle, Delta Jazz crape myrtle, burgundy leaf crape myrtle|upright|oval|2|D|purple|orange|panicle|pink|7-9|8|5|11|medium|peeling|z7-9
 Lagerstroemia 'Ebony Embers'|Ebony Embers crape myrtle, Black Diamond Red Hot crape myrtle, black leaf crape myrtle|upright|oval|2|D|purple|orange|panicle|red|7-9|10|7|13|medium|peeling|z7-9
-Lagerstroemia 'Ebony Fire'|Ebony Fire crape myrtle, black leaf crape myrtle|upright|oval|2|D|purple|orange|panicle|red|7-9|10|7|13|medium|peeling|z7-9
+Lagerstroemia 'Ebony Fire'|Ebony Fire crape myrtle, Black Diamond Crimson Red crape myrtle, black leaf crape myrtle|upright|oval|2|D|purple|orange|panicle|red|7-9|10|7|13|medium|peeling|z7-9
 Lagerstroemia 'Ebony Flame'|Ebony Flame crape myrtle, Black Diamond Best Red crape myrtle, black leaf crape myrtle|upright|oval|2|D|purple|orange|panicle|red|7-9|10|7|13|medium|peeling|z7-9
 Lagerstroemia 'Ebony Glow'|Ebony Glow crape myrtle, Black Diamond Blush crape myrtle, black leaf crape myrtle|upright|oval|2|D|purple|orange|panicle|pink|7-9|10|7|13|medium|peeling|z7-9
 Lagerstroemia 'Ebony and Ivory'|Ebony and Ivory crape myrtle, Black Diamond Pure White crape myrtle, black leaf crape myrtle|upright|oval|2|D|purple|orange|panicle|white|7-9|10|7|13|medium|peeling|z7-9
@@ -1865,3 +1865,434 @@ Acer campestre 'Nanum'|Compactum, dwarf globe field maple, ball field maple|roun
 Acer campestre 'Royal Ruby'|Royal Ruby field maple|round|maple|3|D|purple|yellow|ball|yellow|4|18|15|25|medium|brown|hedge z5-8
 Acer campestre 'Panacek'|Metro Gold hedge maple, upright field maple|oval|maple|3|D|dark|yellow|ball|yellow|4|30|18|38|medium|brown|street z5-8
 Acer campestre 'William Caldwell'|William Caldwell field maple|column|maple|3|D|dark|orange|ball|yellow|4|24|10|35|medium|brown|street z5-8
+Acer palmatum 'Akegarasu'|Akegarasu Japanese maple, red Japanese maple|multi|lacemaple|4|D|purple|crimson||||13|12|18|slow|grey|native-as z5-8
+Acer palmatum 'Akita-yatsubusa'|Akita-yatsubusa Japanese maple, dwarf Japanese maple|bush|lacemaple|1.5|D|light|orange||||5|5|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Alpenweiss'|Alpenweiss Japanese maple, variegated Japanese maple|vase|lacemaple|2.5|D|variegated|gold||||8|6|12|slow|grey|native-as pot z5-8
+Acer palmatum 'Aoba-jo'|Aoba-jo Japanese maple, dwarf Japanese maple|bush|lacemaple|2.5|D|green|orange||||4|4|6|slow|grey|native-as pot z5-8
+Acer palmatum 'Ao-shidare'|Ao-shidare Japanese maple, Aoshidare, green laceleaf maple|weep|lacemaple|3.5|D|green|gold||||7|9|11|slow|grey|native-as pot z5-8
+Acer palmatum 'Attraction'|Attraction Japanese maple, red Japanese maple|multi|lacemaple|4|D|purple|crimson||||13|12|18|slow|grey|native-as z5-8
+Acer palmatum 'Azuma-murasaki'|Azuma-murasaki Japanese maple, purple of the east, red Japanese maple|multi|lacemaple|4|D|purple|red||||13|12|18|slow|grey|native-as z5-8
+Acer palmatum 'Beni-chidori'|Beni-chidori Japanese maple, Benichidori, dwarf Japanese maple|bush|lacemaple|1.5|D|green|orange||||6|5|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Beni-fushigi'|Beni-fushigi Japanese maple, red mystery maple, dwarf Japanese maple|bush|lacemaple|2|D|purple|red||||6|6|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Beni-gasa'|Beni-gasa Japanese maple, red Japanese maple|multi|lacemaple|4|D|purple|crimson||||10|9|14|slow|grey|native-as z5-8
+Acer palmatum 'Beni-hoshi'|Beni-hoshi Japanese maple, red star maple, dwarf Japanese maple|bush|lacemaple|1.5|D|red|red||||4|4|6|slow|grey|native-as pot z5-8
+Acer palmatum 'Beni-kagami'|Beni-kagami Japanese maple, red mirror maple, red Japanese maple|multi|lacemaple|4|D|purple|crimson||||12|12|17|slow|grey|native-as z5-8
+Acer palmatum 'Beni-shidare'|Beni-shidare Japanese maple, Dissectum Rubrum, red laceleaf maple|weep|lacemaple|3.5|D|purple|crimson||||7|9|11|slow|grey|native-as pot z5-8
+Acer palmatum 'Beni-tsukasa-shidare'|Beni-tsukasa-shidare Japanese maple, weeping red commander maple|weep|lacemaple|3|D|green|orange||||5|7|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Black Lace'|Black Lace Japanese maple, red Japanese maple|vase|lacemaple|3.5|D|purple|crimson||||8|7|12|slow|grey|native-as pot z5-8
+Acer palmatum 'Chiyo-hime'|Chiyo-hime Japanese maple, Chiyohime, dwarf Japanese maple|mound|lacemaple|1.5|D|green|gold||||3|4|5|slow|grey|native-as pot z5-8
+Acer palmatum 'Coral Pink'|Coral Pink Japanese maple, pink dwarf Japanese maple|bush|lacemaple|2|D|light|orange||||5|4|7|slow|grey|native-as pot z5-8
+Acer palmatum 'Crippsii'|Crippsii Japanese maple, dwarf Japanese maple|bush|lacemaple|2|D|green|red||||5|4|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Curtis Strapleaf'|Curtis Strapleaf Japanese maple, red Japanese maple|multi|lacemaple|4.5|D|purple|crimson||||9|7|12|slow|grey|native-as z5-8
+Acer palmatum 'Emery's Dwarf'|Emery's Dwarf Japanese maple, dwarf red Japanese maple|bush|lacemaple|2.5|D|purple|red||||5|5|7|slow|grey|native-as pot z5-8
+Acer palmatum 'Englishtown'|Englishtown Japanese maple, dwarf red Japanese maple|bush|lacemaple|1.5|D|purple|red||||5|4|7|slow|grey|native-as pot z5-8
+Acer palmatum 'Fall's Fire'|Fall's Fire Japanese maple|multi|lacemaple|4|D|green|orange||||19|17|25|slow|grey|native-as z5-8
+Acer palmatum 'Fascination'|Fascination Japanese maple|multi|lacemaple|4.5|D|green|orange||||11|12|15|slow|grey|native-as z5-8
+Acer palmatum 'Garyu'|Garyu Japanese maple, dwarf Japanese maple|bush|lacemaple|2|D|green|orange||||3|3|4|slow|grey|native-as pot z5-8
+Acer palmatum 'Hessei'|Hessei Japanese maple, red Japanese maple|multi|lacemaple|4|D|purple|crimson||||12|12|16|slow|grey|native-as z5-8
+Acer palmatum 'Japanese Princess'|Japanese Princess Japanese maple, dwarf Japanese maple|mound|lacemaple|1.5|D|green|orange||||3|3|5|slow|grey|native-as pot z5-8
+Acer palmatum 'Koya-san'|Koya-san Japanese maple, dwarf Japanese maple|bush|lacemaple|1.5|D|green|gold||||4|4|6|slow|grey|native-as pot z5-8
+Acer palmatum 'Kurabu-yama'|Kurabu-yama Japanese maple|multi|lacemaple|4|D|bronze|orange||||10|10|14|slow|grey|native-as z5-8
+Acer palmatum 'Kurenai-jishi'|Kurenai-jishi Japanese maple, red lion maple, dwarf red Japanese maple|bush|lacemaple|2|D|purple|red||||6|5|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Lozita'|Lozita Japanese maple, red Japanese maple|multi|lacemaple|3.5|D|purple|crimson||||12|10|16|slow|grey|native-as z5-8
+Acer palmatum 'Masukagami'|Masukagami Japanese maple, variegated Japanese maple|multi|lacemaple|3.5|D|striped|red||||10|8|14|slow|grey|native-as z5-8
+Acer palmatum 'Matsuyoi'|Matsuyoi Japanese maple|multi|lacemaple|4|D|light|orange||||9|10|13|slow|grey|native-as z5-8
+Acer palmatum 'Mikazuki'|Mikazuki Japanese maple, crescent moon maple|bush|lacemaple|3|D|pink|orange||||6|5|9|slow|grey|native-as pot z5-8
+Acer palmatum 'Mizu-kuguri'|Mizu-kuguri Japanese maple|multi|lacemaple|3.5|D|green|orange||||9|10|13|slow|grey|native-as z5-8
+Acer palmatum 'Oregon Sunset'|Oregon Sunset Japanese maple, red Japanese maple|bush|lacemaple|2.5|D|purple|crimson||||6|6|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Pink Filigree'|Pink Filigree Japanese maple, laceleaf maple|weep|lacemaple|3.5|D|bronze|orange||||5|7|7|slow|grey|native-as pot z5-8
+Acer palmatum 'Rubrum'|Rubrum Japanese maple, red Japanese maple|round|lacemaple|4|D|purple|crimson||||18|18|24|slow|grey|native-as z5-8
+Acer palmatum 'Satsuki-beni'|Satsuki-beni Japanese maple|multi|lacemaple|4|D|green|crimson||||15|14|20|slow|grey|native-as z5-8
+Acer palmatum 'Seiun-kaku'|Seiun-kaku Japanese maple|vase|lacemaple|2|D|dark|orange||||8|6|11|slow|grey|native-as pot z5-8
+Acer palmatum 'Shojo-shidare'|Shojo-shidare Japanese maple, red laceleaf maple|weep|lacemaple|3.5|D|purple|crimson||||5|8|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Shin-chishio'|Shin-chishio Japanese maple, Shin Chishio, red spring Japanese maple|multi|lacemaple|2|D|green|orange||||8|7|11|slow|grey|native-as pot z5-8
+Acer palmatum 'Squitty'|Squitty Japanese maple, dwarf Japanese maple|mound|lacemaple|1.5|D|light|gold||||3|3|4|slow|grey|native-as pot z5-8
+Acer palmatum 'Tama-hime'|Tama-hime Japanese maple, Tamahime, small gem maple, dwarf Japanese maple|bush|lacemaple|1|D|green|orange||||5|5|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Tana'|Tana Japanese maple|multi|lacemaple|3.5|D|light|orange||||14|13|20|slow|grey|native-as z5-8
+Acer palmatum 'Tennyo-no-hoshi'|Tennyo-no-hoshi Japanese maple, variegated Japanese maple|vase|lacemaple|2.5|D|variegated|orange||||9|7|13|slow|grey|native-as z5-8
+Acer palmatum 'Tiny Tim'|Tiny Tim Japanese maple, dwarf Japanese maple|mound|lacemaple|1.5|D|green|orange||||3|3.5|4|slow|grey|native-as pot z5-8
+Acer palmatum 'Tsukushi-gata'|Tsukushi-gata Japanese maple, red Japanese maple|round|lacemaple|3.5|D|purple|crimson||||10|12|14|slow|grey|native-as z5-8
+Acer palmatum 'Umegae'|Umegae Japanese maple, red Japanese maple|multi|lacemaple|3.5|D|purple|crimson||||10|9|14|slow|grey|native-as z5-8
+Acer palmatum 'Wabito'|Wabito Japanese maple|upright|lacemaple|2|D|green|red||||4|3|6|slow|grey|native-as pot z5-8
+Acer palmatum 'Lileeanne's Jewel'|Lileeanne's Jewel Japanese maple, variegated Japanese maple|vase|lacemaple|3|D|purple|crimson||||8|6|11|slow|grey|native-as pot z5-8
+Acer palmatum 'Tatsuta'|Tatsuta Japanese maple|multi|lacemaple|3|D|light|orange||||11|10|15|slow|grey|native-as z5-8
+Acer palmatum 'Tsukubane'|Tsukubane Japanese maple|multi|lacemaple|3|D|green|crimson||||12|11|17|slow|grey|native-as z5-8
+Acer palmatum 'Hoshi-kuzu'|Hoshi-kuzu Japanese maple, star dust maple, variegated Japanese maple|bush|lacemaple|2|D|variegated|gold||||5|4|8|slow|grey|native-as pot z5-8
+Acer palmatum 'Takao'|Takao Japanese maple, iroha maple, iroha-momiji|round|lacemaple|2.5|D|green|orange||||20|20|28|slow|grey|native-as z5-8
+Acer palmatum 'Nomura-nishiki'|Nomura-nishiki Japanese maple, red laceleaf maple|weep|lacemaple|3.5|D|purple|crimson||||6|8|9|slow|grey|native-as pot z5-8
+Acer shirasawanum 'Mikado'|Mikado full moon maple, Shirasawa's maple|multi|lacemaple|4|D|green|red||||11|9|15|slow|grey|native-as z5-7
+Acer shirasawanum 'Susanne'|Susanne full moon maple|vase|lacemaple|4|D|green|orange||||10|8|14|slow|grey|native-as z5-7
+Acer shirasawanum 'Helena'|Helena full moon maple|multi|lacemaple|5|D|green|orange||||12|11|17|slow|grey|native-as z5-7
+Acer shirasawanum 'Ezo-no-momiji'|Ezo-no-momiji full moon maple|round|lacemaple|5|D|green|orange||||16|16|22|slow|grey|native-as z5-7
+Acer japonicum 'Abby's Weeping'|Abby's Weeping full moon maple, weeping fernleaf maple|weep|lacemaple|5|D|green|red||||8|9|12|slow|grey|native-as z5-7
+Acer japonicum 'Ao-jutan'|Aojutan full moon maple, green carpet maple|multi|lacemaple|4|D|green|orange||||9|9|13|slow|grey|native-as z5-7
+Acer japonicum 'Giant Moon'|Giant Moon full moon maple|round|lacemaple|8|D|green|orange||||15|14|20|slow|grey|native-as z5-7
+Acer japonicum 'Itaya'|Itaya full moon maple|round|lacemaple|6|D|green|orange||||18|17|25|slow|grey|native-as z5-7
+Acer japonicum 'Oregon Fern'|Oregon Fern full moon maple, fernleaf maple|multi|lacemaple|5|D|green|crimson||||12|12|17|slow|grey|native-as z5-7
+Acer japonicum 'Rising Sun'|Rising Sun full moon maple|multi|lacemaple|5|D|green|crimson||||12|11|17|slow|grey|native-as z5-7
+Acer japonicum 'Ed Wood #2'|Ed Wood number 2 full moon maple|multi|lacemaple|6|D|green|red||||14|14|19|slow|grey|native-as z5-7
+Acer circinatum 'Baby Buttons'|Baby Buttons vine maple, dwarf vine maple|cushion|lacemaple|1.25|D|green|orange||||2|2.5|3|slow|green|native-na pot z6-9
+Acer circinatum 'Hoyt's Witches' Broom'|Hoyt's Witches Broom vine maple, dwarf vine maple|mound|lacemaple|2|D|green|orange||||4|5|6|slow|green|native-na z6-9
+Acer griseum 'Copper Rocket'|Copper Rocket paperbark maple, columnar paperbark maple|column|three|4|D|green|red||||20|9|27|slow|peeling|native-as street z4-8
+Acer rufinerve 'Winter Gold'|Winter Gold snakebark maple, yellow-stemmed snakebark maple|vase|maple|4.5|D|green|gold||||18|13|25|medium|yellow|native-as z6-8
+Acer × conspicuum 'Candy Stripe'|Candy Stripe snakebark maple|vase|maple|5|D|dark|yellow||||16|12|23|medium|red|z5-8
+Acer davidii 'Hagelunie'|Hagelunie snakebark maple, David's maple|vase|toothed|6|D|dark|orange||||25|18|33|medium|green|native-as street z6-8
+Acer davidii 'Cantonspark'|Cantonspark snakebark maple, Canton David's maple|vase|toothed|6|D|dark|orange||||26|20|35|medium|green|native-as z6-8
+Acer tataricum subsp. ginnala 'Betzam'|Beethoven Amur maple, upright Amur maple|column|maple|3|D|dark|red|panicle|cream|5|18|10|22|medium|grey|native-as z3-7
+Acer tataricum subsp. ginnala 'Mondy'|Red Rhapsody Amur maple|multi|maple|3|D|dark|red|panicle|cream|5|18|18|22|medium|grey|native-as screen z3-7
+Cornus florida 'Bay Beauty'|Bay Beauty dogwood, double white flowering dogwood|round|oval|4.5|D|green|red|rose|white|4-5|18|16|25|slow|dark|native-na z5-9
+Cornus florida 'Fircomz'|Fircomz dogwood, Firebird dogwood, variegated flowering dogwood|round|oval|4.5|D|variegated|crimson|star|red|4-5|15|14|22|slow|dark|native-na z5-9
+Cornus florida 'Golden Nugget'|Golden Nugget dogwood, variegated flowering dogwood|round|oval|4.5|D|striped|crimson|star|white|4-5|18|16|25|slow|dark|native-na z5-9
+Cornus florida 'Green Glow'|Green Glow dogwood|oval|oval|4.5|D|dark|red|star|white|4-5|18|15|24|slow|dark|native-na z5-9
+Cornus florida 'Imperial White'|Imperial White dogwood, large-flowered white dogwood|round|oval|4.5|D|green|red|star|white|4-5|20|18|28|slow|dark|native-na z5-9
+Cornus florida 'Gigantea'|Gigantea dogwood, large-flowered white dogwood|round|oval|4.5|D|green|red|star|white|4-5|20|20|28|slow|dark|native-na z5-9
+Cornus florida 'New Hampshire'|New Hampshire dogwood, hardy flowering dogwood|round|oval|4.5|D|green|red|star|white|4-5|18|18|25|slow|dark|native-na z4-8
+Cornus florida 'Pink Flame'|Pink Flame dogwood, variegated pink flowering dogwood|round|oval|4.5|D|variegated|crimson|star|pink|4-5|12|11|18|slow|dark|native-na z5-9
+Cornus florida 'Red Giant'|Red Giant dogwood, red flowering dogwood|round|oval|4.5|D|green|crimson|star|red|4-5|18|18|26|slow|dark|native-na z5-9
+Cornus florida 'Salicifolia'|Salicifolia dogwood, willow-leaved flowering dogwood|round|lance|4|D|green|red|star|white|4-5|12|12|17|slow|dark|native-na z5-9
+Cornus kousa 'Lustgarten Weeping'|Lustgarten Weeping kousa dogwood, weeping kousa dogwood|weep|oval|3.5|D|green|crimson|star|white|5-6|9|11|15|slow|peeling|native-as z5-8
+Cornus kousa 'Kristin Lipka's Variegated Weeper'|Kristin Lipka's Variegated Weeper kousa dogwood, variegated weeping kousa dogwood|weep|oval|3.5|D|variegated|crimson|star|white|5-6|8|8|12|slow|peeling|native-as z5-8
+Cornus kousa 'Girard's Nana'|Girard's Nana kousa dogwood, Girard's Dwarf kousa dogwood, dwarf kousa dogwood|bush|oval|2.5|D|green|red|star|white|5-6|4|5|7|slow|peeling|native-as z5-8
+Cornus kousa 'Pevé Satomi Compact'|Pevé Satomi Compact kousa dogwood, Satomi Compact dogwood, dwarf pink kousa dogwood|bush|oval|3|D|green|crimson|star|pink|5-6|7|6|10|slow|peeling|native-as z5-8
+Cornus kousa 'Fanfare'|Fanfare kousa dogwood, vase-shaped kousa dogwood|vase|oval|3.5|D|green|crimson|star|white|5-6|20|15|28|medium|peeling|native-as z5-8
+Cornus kousa 'Silverstar'|Silverstar kousa dogwood, silver-barked kousa dogwood|vase|oval|3.5|D|green|crimson|star|white|5-6|20|17|28|slow|peeling|native-as z5-8
+Cornus kousa 'Summer Stars'|Summer Stars kousa dogwood, long-flowering kousa dogwood|round|oval|3.5|D|green|crimson|star|white|6-8|18|17|25|slow|peeling|native-as z5-8
+Cornus kousa 'Sunsplash'|Sunsplash kousa dogwood, variegated kousa dogwood|round|oval|3.5|D|striped|crimson|star|white|5-6|14|12|20|slow|peeling|native-as z5-8
+Cornus kousa 'Bush's Pink'|Bush's Pink kousa dogwood, pink kousa dogwood|round|oval|3.5|D|green|crimson|star|pink|5-6|16|15|22|slow|peeling|native-as z5-8
+Cornus kousa 'Rel Whirlwind'|Rel Whirlwind kousa dogwood, twisted-leaf kousa dogwood|round|oval|3.5|D|green|red|star|white|5-6|12|12|18|slow|peeling|native-as z5-8
+Cornus kousa 'Ticknor's Choice'|Ticknor's Choice kousa dogwood|round|oval|3.5|D|green|red|star|white|5-6|18|17|25|slow|peeling|native-as z5-8
+Cornus kousa 'Madame Butterfly'|Madame Butterfly kousa dogwood|vase|oval|3.5|D|green|crimson|star|white|5-6|18|16|25|slow|peeling|native-as z5-8
+Cornus kousa 'Wisley Queen'|Wisley Queen kousa dogwood|round|oval|3.5|D|green|crimson|star|white|5-6|18|16|25|slow|peeling|native-as z5-8
+Cornus kousa 'Rosea'|Rosea kousa dogwood, pink kousa dogwood|round|oval|3.5|D|green|crimson|star|pink|5-6|17|16|25|slow|peeling|native-as z5-8
+Cornus kousa 'Highland'|Highland kousa dogwood|round|oval|3.5|D|green|red|star|white|5-6|14|14|20|slow|peeling|native-as z5-8
+Cornus kousa 'Endurance'|Endurance kousa dogwood, long-flowering kousa dogwood|round|oval|3.5|D|green|crimson|star|white|5-6|18|16|25|slow|peeling|native-as z5-8
+Cornus kousa 'Fernie's Favorite'|Fernie's Favorite kousa dogwood|round|oval|3.5|D|green|crimson|star|white|5-6|18|17|25|slow|peeling|native-as z5-8
+Cornus kousa 'Snowbird'|Snowbird kousa dogwood, dwarf white kousa dogwood|bush|oval|3|D|green|crimson|star|white|5-6|8|7|12|slow|peeling|native-as z5-8
+Cornus kousa 'Rutglow'|Eternal Scarlet dogwood, red-pink kousa dogwood|round|oval|3.5|D|green|crimson|star|rose|5-6|17|16|24|slow|peeling|native-as z5-8
+Cornus kousa 'Melissa's Mountain Snowfall'|Melissa's Mountain Snowfall kousa dogwood|round|oval|3.5|D|green|red|star|white|5-6|17|17|23|slow|peeling|native-as z5-8
+Cornus kousa 'Sarah's Mountain Pixie'|Sarah's Mountain Pixie kousa dogwood, dwarf kousa dogwood|bush|oval|3|D|green|red|star|white|5-6|8|8|12|slow|peeling|native-as z5-8
+Cornus kousa 'Greta's Gold'|Greta's Gold kousa dogwood, variegated kousa dogwood|round|oval|3.5|D|striped|crimson|star|white|5-6|13|12|18|slow|peeling|native-as z5-8
+Cornus 'NCCH1'|Little Ruby dogwood, dwarf pink evergreen dogwood|bush|oval|3|S|dark|crimson|star|pink|5-7|9|8|13|medium|brown|z7-9
+Cornus 'KV10-105v1'|Variegated Stellar Pink dogwood, Rutgers hybrid dogwood|round|oval|4.5|D|variegated|red|star|pink|5|19|18|26|medium|grey|z5-8
+Cornus 'Celestial Shadow'|Celestial Shadow dogwood, variegated hybrid dogwood|oval|oval|4.5|D|striped|red|star|white|5|18|15|25|medium|grey|z5-8
+Cornus controversa 'Pagoda'|Pagoda giant dogwood, table dogwood|spread|oval|5|D|dark|red|flat|white|5-6|28|30|42|medium|grey|native-as shade z5-8
+Cornus mas 'Kasanlaker'|Kasanlaker cornelian cherry, large-fruited cornelian cherry|multi|oval|3|D|dark|purple|ball|yellow|2-3|14|13|20|slow|peeling|native-eu edible hedge z4-8
+Cornus mas 'Schönbrunner Gourmetdirndl'|Schönbrunner Gourmetdirndl cornelian cherry, large-fruited cornelian cherry|multi|oval|3|D|dark|purple|ball|yellow|2-3|15|14|20|slow|peeling|native-eu edible hedge z4-8
+Cornus mas 'Titus'|Titus cornelian cherry|multi|oval|3|D|dark|purple|ball|yellow|2-3|14|13|20|slow|peeling|native-eu edible hedge z4-8
+Cornus mas 'Devin'|Devin cornelian cherry|multi|oval|3|D|dark|purple|ball|yellow|2-3|14|13|20|slow|peeling|native-eu edible hedge z4-8
+Cornus mas 'Alba'|white-fruited cornelian cherry, white cornelian cherry|multi|oval|3|D|dark|purple|ball|yellow|2-3|15|14|20|slow|peeling|native-eu edible z4-8
+Cornus mas 'Nana'|dwarf cornelian cherry|mound|oval|2.5|D|dark|purple|ball|yellow|2-3|5|5|8|slow|peeling|native-eu hedge z4-8
+Cornus officinalis 'Lemon Zest'|Lemon Zest Japanese cornel, pale yellow Japanese cornelian cherry|multi|oval|3.5|D|green|red|ball|yellow|2-3|17|17|23|medium|peeling|native-as z5-8
+Cornus officinalis 'Robin's Pride'|Robin's Pride Japanese cornel, Japanese cornelian cherry|multi|oval|3.5|D|green|red|ball|yellow|2-3|18|17|24|medium|peeling|native-as z5-8
+Cercis canadensis 'NC2017-6'|Garden Gems Amethyst redbud, dwarf purple-leaf redbud|round|heart|3|D|purple|yellow|pea|pink|3-5|9|8|12|medium|dark|native-na z5-9
+Cercis canadensis 'NC2014-5'|Garden Gems Emerald redbud, dwarf redbud|round|heart|3|D|dark|yellow|pea|pink|3-5|9|9|12|medium|dark|native-na z5-9
+Cercis canadensis 'Pinkbud'|Pinkbud redbud, clear pink redbud|spread|heart|4|D|green|yellow|pea|pink|3-5|22|23|28|medium|dark|native-na z5-9
+Cercis canadensis 'Rubye Atkinson'|Rubye Atkinson redbud, shell pink redbud|spread|heart|4|D|green|yellow|pea|pink|3-5|20|22|26|medium|dark|native-na z5-9
+Cercis siliquastrum 'Rubra'|red Judas tree, dark-flowered Judas tree|multi|heart|4|D|blue|yellow|pea|purple|4-5|18|18|28|medium|brown|native-eu z7-9
+Crataegus 'Autumn Glory'|Autumn Glory hawthorn|round|oak|2|D|dark|orange|star|white|5|15|13|20|medium|brown|z6-9
+Crataegus monogyna 'Flexuosa'|corkscrew hawthorn, contorted hawthorn, Tortuosa|bush|oak|1.5|D|dark||star|white|5|9|8|14|slow|brown|native-eu z5-8
+Crataegus monogyna 'Pendula Rosea'|weeping pink hawthorn|weep|oak|1.75|D|dark||star|pink|5|13|14|20|medium|brown|native-eu z5-8
+Crataegus monogyna 'Rosea'|pink common hawthorn, pink may|round|oak|1.75|D|dark||star|pink|5|19|17|28|medium|brown|native-eu hedge z5-8
+Crataegus monogyna 'Variegata'|variegated common hawthorn|round|oak|1.75|D|variegated||star|white|5|14|13|20|medium|brown|native-eu hedge z5-8
+Crataegus laevigata 'Aurea'|yellow-berried hawthorn, yellow-fruited Midland hawthorn|round|oak|2|D|dark||star|white|5|18|17|26|medium|brown|native-eu hedge z5-8
+Crataegus × media 'Masekii'|double pale pink hawthorn|round|oak|2|D|dark||rose|pink|5|18|17|25|medium|brown|z5-8
+Crataegus × dippeliana|Dippel's hawthorn|round|oak|2|D|grey||star|white|6|17|16|25|medium|grey|z5-8
+Crataegus dsungarica|Dzungarian hawthorn|round|oak|2.5|D|dark|red|star|white|5|16|14|23|medium|brown|native-as hedge z4-7
+Crataegus × sinaica|Sinai hawthorn, zaarour|bush|oak|1.5|D|grey||star|white|4-5|12|11|20|medium|grey|native-as edible z7-9
+Amelanchier arborea 'Autumn Sunset'|Autumn Sunset serviceberry|round|oval|2.5|D|green|orange|star|white|4|22|20|28|medium|grey|native-na edible z4-9
+Amelanchier canadensis 'White Pillar'|White Pillar serviceberry, columnar serviceberry|column|oval|2|D|green|red|star|white|4|16|6|20|medium|grey|native-na edible screen z4-8
+Amelanchier ovalis 'Helvetia'|Helvetia snowy mespilus, dwarf snowy mespilus|bush|round|1.5|D|green|orange|star|white|4-5|4.5|4.5|6|slow|grey|native-eu edible pot z4-8
+Amelanchier 'Edelweiss'|Edelweiss serviceberry, large-flowered snowy mespilus|bush|oval|2.5|D|green|orange|star|white|4|9|8|13|medium|grey|edible z4-8
+Amelanchier 'Snowflakes'|Snowflakes serviceberry, pink-budded snowy mespilus|multi|oval|2.5|D|bronze|orange|star|white|4|16|13|22|medium|grey|edible street z4-8
+Amelanchier alnifolia 'Success'|Success serviceberry|bush|round|2|D|green|yellow|star|white|4-5|6|6|8|medium|grey|native-na edible z3-7
+Amelanchier alnifolia 'Nelson'|Nelson saskatoon|bush|round|2|D|green|yellow|star|white|4-5|9|8|13|medium|grey|native-na edible z2-7
+Amelanchier alnifolia 'Parkhill'|Parkhill saskatoon|bush|round|2|D|green|yellow|star|white|4-5|5|5|7|medium|grey|native-na edible z2-7
+Amelanchier confusa|confused serviceberry, Swedish snowy mespilus|multi|oval|2.5|D|green|orange|star|white|5|12|10|18|medium|grey|edible z4-8
+Amelanchier nantucketensis|Nantucket serviceberry, Nantucket shadbush|bush|oval|1.5|D|green|orange|star|white|5|4|4|6|slow|grey|native-na edible z5-7
+Magnolia 'Aurora'|Aurora magnolia, pink magnolia|oval|oval|8|D|green||cup|pink|3-4|26|18|36|medium|grey|z7-9
+Magnolia 'Black Beauty'|Black Beauty magnolia, purple and white magnolia, Magnolia × brooklynensis|oval|oval|7|D|green||cup|purple|4-5|22|14|30|medium|grey|z4-8
+Magnolia 'First Flush'|First Flush magnolia, pink magnolia|round|oval|7|D|green||cup|pink|3-4|20|15|28|medium|grey|z7-9
+Magnolia 'Forrest's Pink'|Forrest's Pink magnolia, pink Yulan magnolia|round|oval|6|D|green||cup|pink|3-4|22|18|30|medium|grey|z5-9
+Magnolia 'George Henry Kern'|George Henry Kern magnolia, pink star magnolia|bush|oval|4.5|D|green|yellow|star|pink|4-6|10|9|14|slow|grey|pot z4-8
+Magnolia 'Golden Rain'|Golden Rain magnolia, weeping yellow magnolia, yellow magnolia|oval|oval|7|D|green||cup|yellow|4-5|24|16|32|medium|grey|z4-8
+Magnolia 'Helen Fogg'|Helen Fogg magnolia, pink magnolia|round|oval|7|D|green||cup|pink|3-4|22|18|30|medium|grey|z6-9
+Magnolia 'Hong Yun'|Hong Yun magnolia, Red Lucky magnolia, reblooming magnolia|oval|oval|7|D|green||cup|rose|3-8|15|11|22|medium|grey|z5-9
+Magnolia 'Joli Pompom'|Joli Pompom magnolia, many-petalled pink magnolia|bush|oval|5|D|green||star|pink|3-4|12|9|18|slow|grey|pot z5-8
+Magnolia 'Leda'|Leda magnolia, white magnolia|round|oval|7|D|green||cup|white|3-4|24|20|33|medium|grey|z7-9
+Magnolia 'Livingstone'|Livingstone magnolia|round|oval|6|D|green||cup|white|4|16|13|24|medium|grey|z5-8
+Magnolia 'Marillyn'|Marillyn magnolia, purple magnolia|upright|oval|5.5|D|green||cup|purple|4-5|14|10|20|medium|grey|z4-8
+Magnolia 'Maris'|Maris magnolia, compact yellow magnolia|oval|oval|5.5|D|green||star|yellow|4-5|14|8|20|slow|grey|z4-8
+Magnolia 'Mossman's Giant'|Mossman's Giant magnolia, giant-flowered magnolia|round|oval|9|D|green||cup|white|3-4|26|20|35|medium|grey|z6-9
+Magnolia 'Orchid'|Orchid magnolia, purple magnolia|bush|oval|5|D|green||cup|purple|4-5|10|9|14|slow|grey|z5-8
+Magnolia denudata 'Purple Eye'|Purple Eye magnolia, Purple Eye Yulan magnolia|spread|oval|6.5|D|green||cup|white|3-4|22|24|30|medium|grey|native-as z5-9
+Magnolia 'Stellar Ruby'|Stellar Ruby magnolia, red evergreen magnolia, Stellar Ruby michelia|bush|oval|4|E|dark||cup|magenta|3-5|10|6|14|medium|grey|hedge screen pot z7-10
+Magnolia 'Purple Sensation'|Purple Sensation magnolia, purple magnolia|oval|oval|7|D|green||cup|purple|3-4|22|16|30|medium|grey|z7-9
+Magnolia 'Red Lion'|Red Lion magnolia, red magnolia|oval|oval|7|D|green||cup|crimson|4|22|15|30|medium|grey|z7-9
+Magnolia 'Sweet Merlot'|Sweet Merlot magnolia, wine-red magnolia|oval|oval|7|D|green||cup|magenta|4-5|20|14|28|medium|grey|z5-8
+Magnolia 'Sweet Valentine'|Sweet Valentine magnolia, pink magnolia|round|oval|7|D|green||cup|pink|3-4|14|11|20|slow|grey|z6-9
+Magnolia 'Trelissick Alabaster'|Trelissick Alabaster magnolia, white magnolia|oval|oval|8|D|green||cup|white|3-4|26|20|38|medium|grey|z7-9
+Magnolia 'Pickard's Opal'|Pickard's Opal magnolia|round|oval|6|D|green||cup|white|4|18|15|26|medium|grey|z6-9
+Magnolia 'Pickard's Garnet'|Pickard's Garnet magnolia, purple magnolia|round|oval|6|D|green||cup|purple|4|18|15|26|medium|grey|z6-9
+Magnolia 'Freeman'|Freeman magnolia, hybrid evergreen magnolia, Magnolia virginiana × grandiflora|column|oval|6.5|E|dark||cup|white|5-8|32|14|42|medium|grey|screen hedge z7-9
+Magnolia 'Porcelain Dove'|Porcelain Dove magnolia, fragrant white magnolia|multi|oval|6|D|green||cup|white|5-6|15|14|22|medium|grey|z6-9
+Magnolia 'Katie-O'|Katie-O magnolia, pink evergreen magnolia|oval|lance|7|E|dark||cup|pink|5-6|22|12|32|medium|grey|z7-9
+Magnolia 'White Caviar'|White Caviar magnolia, White Caviar michelia, evergreen magnolia|bush|oval|3|E|dark||cup|white|3-4|11|8|17|fast|grey|hedge screen pot z8-10
+Magnolia × loebneri 'Willowwood'|Willowwood magnolia, Willowwood Loebner magnolia|round|spoon|4.5|D|green|yellow|star|white|3-4|22|20|30|medium|pale|z4-9
+Magnolia × loebneri 'Star Bright'|Star Bright magnolia, Star Bright Loebner magnolia|round|spoon|4.5|D|green|yellow|star|white|3-4|16|15|23|medium|pale|z4-9
+Magnolia × loebneri 'Lesley Jane'|Lesley Jane magnolia, Lesley Jane Loebner magnolia, pink Loebner magnolia|multi|spoon|4.5|D|green|yellow|star|pink|3-4|16|13|24|medium|pale|z4-9
+Magnolia kobus 'Norman Gould'|Norman Gould magnolia, large-flowered star magnolia|bush|spoon|4.5|D|green|yellow|star|white|3-4|13|12|20|slow|pale|native-as z4-8
+Magnolia campbellii 'Alba'|Alba magnolia, white Campbell's magnolia|oval|oval|9|D|green||cup|white|3-4|40|28|60|medium|grey|native-as z7-9
+Magnolia campbellii 'Ethel Hillier'|Ethel Hillier magnolia, Campbell's magnolia|oval|oval|9|D|green||cup|white|3-4|35|25|50|medium|grey|native-as z7-9
+Magnolia campbellii 'Werrington'|Werrington magnolia, Campbell's magnolia|oval|oval|9|D|green||cup|lavender|3-4|38|27|55|medium|grey|native-as z7-9
+Magnolia campbellii 'Maharanee'|Maharanee magnolia, Campbell's magnolia|oval|oval|9|D|green||cup|white|3-4|35|25|50|medium|grey|native-as z7-9
+Magnolia campbellii 'Landicla'|Landicla magnolia, Campbell's magnolia|oval|oval|9|D|green||cup|rose|3-4|35|25|50|medium|grey|native-as z7-9
+Magnolia campbellii 'Piet van Veen'|Piet van Veen magnolia, Campbell's magnolia|oval|oval|9|D|green||cup|pink|3-4|35|25|50|medium|grey|native-as z7-9
+Magnolia campbellii 'Sir Harold Hillier'|Sir Harold Hillier magnolia, giant white magnolia|oval|oval|9|D|green||cup|white|3-4|33|25|48|medium|grey|native-as z7-9
+Magnolia campbellii 'Lanarth Surprise'|Lanarth Surprise magnolia, Campbell's magnolia|oval|oval|9|D|green||cup|magenta|3-4|35|25|50|medium|grey|native-as z7-9
+Magnolia campbellii 'Borde Hill'|Borde Hill magnolia, Campbell's magnolia|oval|oval|9|D|green||cup|lavender|3-4|38|27|55|medium|grey|native-as z7-9
+Magnolia sprengeri 'Marwood Spring'|Marwood Spring magnolia, Sprenger's magnolia|round|spoon|6|D|green||cup|rose|3-4|28|20|42|medium|grey|native-as z7-9
+Magnolia sprengeri 'Lanhydrock'|Lanhydrock magnolia, Sprenger's magnolia|round|spoon|6|D|green||cup|magenta|3-4|30|20|43|medium|grey|native-as z7-9
+Magnolia sprengeri 'Claret Cup'|Claret Cup magnolia, Sprenger's magnolia|round|spoon|6|D|green||cup|rose|3-4|28|21|42|medium|grey|native-as z7-9
+Magnolia sieboldii 'Genesis'|Genesis magnolia, Genesis Oyama magnolia|bush|oval|6|D|green|yellow|cup|white|5-6|12|13|18|slow|grey|native-as z6-8
+Magnolia × wieseneri 'Charm and Fragrance'|Charm and Fragrance magnolia, fragrant summer magnolia|multi|oval|8|D|green||cup|white|5-6|17|16|24|slow|grey|z6-8
+Magnolia grandiflora 'Gloriosa'|Gloriosa magnolia, large-flowered southern magnolia|round|oval|10|E|dark||cup|white|5-8|28|24|42|medium|grey|native-na screen z7-9
+Magnolia grandiflora 'San Marino'|San Marino magnolia, compact southern magnolia|pyramid|oval|7|E|dark||cup|white|5-8|20|14|28|slow|grey|native-na pot z8-10
+Magnolia grandiflora 'Charles Dickens'|Charles Dickens magnolia, broad-leaved southern magnolia|pyramid|oval|8|E|dark||cup|white|5-8|28|20|42|medium|grey|native-na screen z7-9
+Magnolia grandiflora 'Simpson's Hardy'|Simpson's Hardy magnolia, cold-hardy southern magnolia|pyramid|oval|7|E|dark||cup|white|5-8|30|18|42|medium|grey|native-na screen z6-9
+Magnolia grandiflora 'Satin Leaf'|Satin Leaf magnolia, southern magnolia|pyramid|oval|7|E|dark||cup|white|5-8|32|18|45|medium|grey|native-na screen z7-9
+Magnolia grandiflora 'Harold Poole'|Harold Poole magnolia, dwarf southern magnolia, narrow-leaved southern magnolia|bush|lance|8|E|dark||cup|white|5-8|10|9|16|slow|grey|native-na pot z7-9
+Magnolia grandiflora 'Purpan'|Purpan magnolia, compact southern magnolia|oval|oval|7|E|dark||cup|white|5-8|18|12|28|slow|grey|native-na pot z7-9
+Magnolia grandiflora 'Saint George'|Saint George magnolia, double southern magnolia|oval|oval|8|E|dark||cup|white|5-8|28|18|40|medium|grey|native-na screen z7-9
+Magnolia grandiflora 'Nain Bleu'|Nain Bleu magnolia, dwarf southern magnolia|bush|oval|5.5|E|dark||cup|white|5-8|9|8|12|slow|grey|native-na pot z7-9
+Magnolia grandiflora 'Sweet Summer'|Sweet Summer magnolia, long-flowering southern magnolia|pyramid|oval|7|E|dark||cup|white|5-8|30|16|42|medium|grey|native-na screen z7-9
+Magnolia grandiflora 'Tulsa'|Tulsa magnolia|pyramid|oval|8|E|dark||cup|white|5-8|32|20|45|medium|grey|native-na screen z7-9
+Magnolia laevifolia 'Velvet and Cream'|Velvet and Cream michelia, Yunnan michelia, evergreen michelia|bush|oval|2|E|dark||cup|white|3-4|10|7|14|medium|grey|native-as hedge pot z8-10
+Magnolia laevifolia 'Vanilla Pearls'|Vanilla Pearls michelia, Yunnan michelia, evergreen michelia|bush|oval|2|E|dark||cup|white|3-4|3.5|3.5|6|medium|grey|native-as hedge pot z8-10
+Magnolia kwangtungensis|Moto's manglietia, Manglietia moto, red-felted manglietia|oval|lance|6|E|dark||cup|white|5-6|28|16|45|medium|grey|native-as z7-10
+Magnolia hodgsonii|Hodgson's magnolia, Talauma hodgsonii|round|oval|12|E|dark||cup|cream|4-5|25|20|40|medium|grey|native-as z9-11
+Magnolia sharpii|Sharp's magnolia, Chiapas magnolia|round|oval|9|E|dark||cup|white|4-7|28|18|45|medium|grey|native-na z9-11
+Magnolia dawsoniana 'Clarke'|Clarke Dawson's magnolia, Dawson's magnolia|round|spoon|5|D|dark||cup|pink|3-4|28|22|40|medium|grey|native-as z7-9
+Prunus 'Beni-tamanishiki'|Beni-tamanishiki flowering cherry, Japanese flowering cherry|round|toothed|5|D|green|orange|rose|pink|4|14|13|20|medium|brown|z5-8
+Prunus 'Edo-zakura'|Edo-zakura flowering cherry, Japanese flowering cherry, Edo|spread|toothed|5|D|green|orange|rose|pink|4|18|20|25|medium|brown|z5-8
+Prunus 'Fuki'|Fuki flowering cherry, Japanese flowering cherry|vase|toothed|5|D|green|orange|star|pink|4|18|14|24|medium|brown|z5-8
+Prunus 'Ito-kukuri'|Ito-kukuri flowering cherry, Japanese flowering cherry|vase|toothed|5|D|green|orange|rose|pink|4|18|16|24|medium|brown|z5-8
+Prunus 'Baigoji-juzukake'|Baigoji-juzukake flowering cherry, Japanese flowering cherry, many-petalled cherry|vase|toothed|5|D|green|orange|rose|pink|4-5|18|16|24|medium|brown|z5-8
+Prunus 'Shujaku'|Shujaku flowering cherry, Japanese flowering cherry|round|toothed|5|D|green|orange|rose|pink|4|13|13|18|medium|brown|z5-8
+Prunus 'Omuro-ariake'|Omuro-ariake flowering cherry, Omuro cherry, Japanese flowering cherry|bush|toothed|5|D|green|orange|rose|white|4|10|12|15|medium|brown|z5-8
+Prunus 'Arashiyama'|Arashiyama flowering cherry, Japanese flowering cherry|vase|toothed|5|D|green|orange|star|pink|4|18|16|25|medium|brown|z5-8
+Prunus 'Surugadai-nioi'|Surugadai-nioi flowering cherry, fragrant Japanese flowering cherry|round|toothed|5|D|green|orange|star|white|4|20|20|28|medium|brown|z5-8
+Prunus 'Kirin'|Kirin flowering cherry, Japanese flowering cherry|vase|toothed|5|D|green|orange|rose|pink|4-5|18|16|25|medium|brown|z5-8
+Prunus 'Temari'|Temari flowering cherry, Japanese flowering cherry|vase|toothed|5|D|green|orange|rose|pink|4|18|17|25|medium|brown|z5-8
+Prunus 'Kokonoe'|Kokonoe flowering cherry, Japanese flowering cherry|round|toothed|5|D|green|orange|rose|pink|4|15|13|20|medium|brown|z5-8
+Prunus × parvifolia 'Fuyu-zakura'|winter cherry, Fuyu-zakura cherry, Konoha-zakura, winter-flowering cherry|round|toothed|3|D|green|orange|star|white|11-3|14|14|20|medium|brown|z5-8
+Prunus 'Atami-zakura'|Atami-zakura flowering cherry, Atami cherry, early sakura|round|toothed|4.5|D|green|orange|star|pink|1-2|18|18|26|medium|brown|z7-9
+Prunus 'Yoko'|Yoko flowering cherry, Youkou cherry, Yoko-zakura|vase|toothed|4.5|D|green|orange|star|pink|3-4|20|18|27|medium|brown|street z6-9
+Prunus 'Shuzenji-kanzakura'|Shuzenji-kanzakura flowering cherry, early sakura|round|toothed|4.5|D|green|orange|star|pink|3|22|20|30|medium|brown|z6-9
+Prunus 'Oh-kanzakura'|Oh-kanzakura flowering cherry, Okan-zakura, early sakura|spread|toothed|4.5|D|green|orange|star|pink|3|20|21|28|medium|brown|z6-9
+Prunus 'Mieke'|Royal Flame flowering cherry, white flowering cherry|pyramid|toothed|5|D|green|orange|star|white|4|18|11|26|medium|brown|street z5-8
+Prunus 'JFS-KW14'|First Blush flowering cherry, narrow double pink cherry|oval|toothed|5|D|green|orange|rose|pink|4|24|12|28|medium|brown|street z5-8
+Prunus 'NCPH1'|Pink Cascade weeping cherry, weeping cherry|weep|toothed|3.5|D|green|orange|star|pink|3-4|11|12|14|slow|brown|z5-8
+Prunus 'Extrazam'|Weeping Extraordinaire cherry, double pink weeping cherry|weep|toothed|3.5|D|green|orange|rose|pink|3-4|17|17|24|medium|brown|z5-8
+Prunus 'Pisnshzam'|Pink Snow Showers weeping cherry|weep|toothed|3.5|D|green|orange|star|pink|3-4|26|24|34|medium|brown|z5-8
+Prunus 'Berry'|Cascade Snow cherry, white flowering cherry|round|toothed|4|D|dark|orange|star|white|4|23|19|28|medium|brown|street z5-8
+Prunus sargentii 'Hokkaido Normandale'|Spring Wonder Sargent cherry, hardy pink cherry|vase|toothed|4.5|D|dark|red|star|pink|4|26|20|35|medium|red|native-as street z3-7
+Prunus 'Awanui'|Awanui flowering cherry, Awanui Yoshino cherry|spread|toothed|4.5|D|green|orange|star|pink|3-4|20|23|28|medium|brown|z6-9
+Prunus 'Te Mara'|Te Mara flowering cherry|vase|toothed|4|D|green|orange|star|rose|3|20|12|26|medium|brown|z6-9
+Prunus 'Hilling's Weeping'|Hilling's Weeping flowering cherry, white weeping cherry|weep|toothed|3.5|D|green|orange|star|white|4|11|9|15|medium|brown|z5-8
+Prunus incisa 'Moerheimii'|Moerheim weeping cherry, weeping Fuji cherry|weep|toothed|2|D|green|red|star|pink|3|11|12|15|medium|grey|z5-8
+Prunus 'Little Pink Perfection'|Little Pink Perfection flowering cherry, dwarf flowering cherry|bush|toothed|4|D|green|orange|rose|pink|4|7|6|10|slow|brown|pot z5-8
+Prunus cerasifera 'Festeri'|Festeri purple-leaf plum, large-leaved purple plum|round|toothed|3.5|D|purple|red|star|pink|3-4|18|16|24|medium|dark|street z5-9
+Prunus cerasifera 'Allred'|Allred purple-leaf plum, edible purple plum|round|toothed|3|D|purple|red|star|white|3-4|17|16|22|medium|dark|edible z5-9
+Prunus persica 'Terute-beni'|Terute-beni flowering peach, columnar red flowering peach, broom peach|column|lance|5.5|D|green|yellow|rose|rose|3-4|17|6|22|fast|brown|z6-9
+Prunus persica 'Terute-momo'|Terute-momo flowering peach, columnar pink flowering peach, broom peach, Pillar peach|column|lance|5.5|D|green|yellow|rose|pink|3-4|17|6|22|fast|brown|z6-9
+Prunus persica 'Terute-shiro'|Terute-shiro flowering peach, columnar white flowering peach, broom peach|column|lance|5.5|D|green|yellow|rose|white|3-4|17|6|22|fast|brown|z6-9
+Prunus persica 'Kikumomo'|Kikumomo flowering peach, chrysanthemum peach, Kikumomo peach|round|lance|5.5|D|green|yellow|rose|rose|3-4|12|11|16|fast|brown|z6-9
+Prunus persica 'Weeping Double Pink'|Weeping Double Pink flowering peach, double pink weeping peach|weep|lance|5.5|D|green|yellow|rose|pink|3-4|10|10|14|fast|brown|z6-9
+Prunus persica 'Weeping Double Red'|Weeping Double Red flowering peach, double red weeping peach|weep|lance|5.5|D|green|yellow|rose|red|3-4|10|10|14|fast|brown|z6-9
+Prunus persica 'Weeping Double White'|Weeping Double White flowering peach, double white weeping peach|weep|lance|5.5|D|green|yellow|rose|white|3-4|10|10|14|fast|brown|z6-9
+Prunus persica 'Palace Peach'|Palace Peach flowering peach|round|lance|5.5|D|green|yellow|rose|crimson|3-4|10|9|14|fast|brown|z6-9
+Prunus persica 'Russell's Red'|Russell's Red flowering peach, red flowering peach|round|lance|5.5|D|green|yellow|rose|crimson|3-4|12|12|17|fast|brown|z6-9
+Prunus persica 'Prince Charming'|Prince Charming flowering peach|vase|lance|5.5|D|green|yellow|rose|rose|3-4|11|9|15|fast|brown|z6-9
+Prunus persica 'Alboplena'|Alboplena flowering peach, double white flowering peach|round|lance|5.5|D|green|yellow|rose|white|3-4|14|13|20|fast|brown|z6-9
+Prunus persica 'Rubroplena'|Rubroplena flowering peach, double red flowering peach|round|lance|5.5|D|green|yellow|rose|red|3-4|13|13|18|fast|brown|z6-9
+Prunus persica 'Foliis Rubris'|Foliis Rubris flowering peach, purple-leaf peach, blood-leaf peach|round|lance|5.5|D|purple|yellow|star|pink|3-4|14|13|19|fast|brown|z6-9
+Prunus mume 'Alphandii'|Alphandii flowering apricot, double pink flowering apricot|round|oval|3|D|green|yellow|rose|pink|1-3|15|14|20|medium|dark|native-as z6-9
+Prunus mume 'Charles Abraham'|Charles Abraham flowering apricot, double red flowering apricot|round|oval|3|D|green|yellow|rose|rose|1-3|16|15|22|medium|green|native-as z6-9
+Prunus mume 'Ryokugaku'|Ryokugaku flowering apricot, Ryokugaku-ume, green-calyx apricot, white Japanese apricot|round|oval|3|D|green|yellow|rose|white|1-3|15|14|20|medium|green|native-as z6-9
+Prunus mume 'Kenkyo'|Kenkyo flowering apricot, red Japanese apricot|round|oval|3|D|green|yellow|rose|crimson|1-3|11|10|15|medium|green|native-as z6-9
+Prunus mume 'Nicholas'|Nicholas flowering apricot|round|oval|3|D|green|yellow|rose|pink|1-3|15|14|20|medium|green|native-as z6-9
+Malus 'Amaszam'|American Masterpiece crabapple, purple-leaf crabapple|pyramid|toothed|3|D|purple|yellow|star|red|4-5|22|18|26|medium|grey|street z4-8
+Malus 'Amerspirzam'|American Spirit crabapple|round|toothed|3|D|bronze|yellow|star|rose|4-5|17|17|20|medium|grey|z4-8
+Malus 'Kinarzam'|King Arthur crabapple, dwarf crabapple|round|toothed|3|D|dark|yellow|star|white|4-5|10|11|13|medium|grey|pot z4-8
+Malus 'Canterzam'|Canterbury crabapple, dwarf spreading crabapple|spread|toothed|3|D|bronze|yellow|star|pink|4-5|10|14|12|medium|grey|z4-8
+Malus 'Huber'|Royal Fountain crabapple, weeping purple crabapple|weep|toothed|3|D|bronze|yellow|star|rose|4-5|14|13|18|medium|grey|z4-8
+Malus 'Anne E'|Anne E crabapple, weeping crabapple|weep|toothed|3|D|green|yellow|star|white|4-5|11|13|14|medium|grey|z4-8
+Malus 'Luwick'|Luwick crabapple, weeping pink crabapple|weep|toothed|3|D|green|yellow|star|pink|4-5|6|10|8|medium|grey|z4-8
+Malus 'Dorothea'|Dorothea crabapple, double pink crabapple|spread|toothed|3|D|green|yellow|rose|pink|4-5|18|21|24|medium|grey|z4-8
+Malus 'Blanche Ames'|Blanche Ames crabapple|round|toothed|3|D|green|yellow|rose|pink|4-5|20|20|24|medium|grey|z4-8
+Malus 'Henrietta Crosby'|Henrietta Crosby crabapple|round|toothed|3|D|bronze|yellow|star|pink|4-5|20|20|25|medium|grey|z4-8
+Malus 'Baskatong'|Baskatong crabapple|round|toothed|3|D|bronze|yellow|star|magenta|4-5|22|22|28|medium|grey|z4-8
+Malus 'Pink Satin'|Pink Satin crabapple|oval|toothed|3|D|bronze|yellow|star|pink|4-5|18|15|23|medium|grey|z4-8
+Malus 'Silver Moon'|Silver Moon crabapple, late-flowering white crabapple|oval|toothed|3|D|green|yellow|star|white|5|19|14|24|medium|grey|z4-8
+Malus 'Silver Drift'|Silver Drift crabapple, white crabapple|round|toothed|3|D|green|yellow|star|white|4-5|18|18|22|medium|grey|z4-8
+Malus 'Narragansett'|Narragansett crabapple|round|toothed|3|D|dark|yellow|star|white|4-5|13|12|16|medium|grey|z4-8
+Malus 'Christmas Holly'|Christmas Holly crabapple|round|toothed|3|D|green|yellow|star|white|4-5|12|14|16|medium|grey|z4-8
+Malus 'Little Troll'|Little Troll crabapple, weeping crabapple|weep|toothed|3|D|green|yellow|star|white|4-5|12|14|15|medium|grey|z4-8
+Malus 'Prairie Maid'|Prairie Maid crabapple|round|toothed|3|D|green|yellow|star|pink|4-5|18|18|22|medium|grey|z4-8
+Malus 'Red Silver'|Red Silver crabapple, purple silver-leaved crabapple|round|toothed|3|D|purple|yellow|star|rose|4-5|22|24|28|medium|grey|z4-8
+Malus 'Sparkler'|Sparkler crabapple, flat-topped crabapple|spread|toothed|3|D|bronze|yellow|star|rose|4-5|14|22|18|medium|grey|z4-8
+Malus 'Sissipuk'|Sissipuk crabapple, late rosybloom crabapple|round|toothed|3|D|bronze|yellow|star|rose|5|26|28|33|medium|grey|z4-8
+Malus 'Flame'|Flame crabapple|round|toothed|3|D|green|yellow|star|white|4-5|22|22|27|medium|grey|z4-8
+Malus 'Evelyn'|Evelyn crabapple|round|toothed|3|D|bronze|orange|star|rose|4-5|20|20|25|medium|grey|z4-8
+Malus 'Gibbs' Golden Gage'|Gibbs' Golden Gage crabapple, Gibb's Golden Gage crab apple, yellow-fruited crabapple|round|toothed|3|D|green|yellow|star|white|4-5|18|18|24|medium|grey|z4-8
+Malus 'Exzellenz Thiel'|Exzellenz Thiel crabapple, weeping crabapple, Excellenz Thiel|weep|toothed|3|D|green|yellow|rose|pink|4-5|9|11|13|medium|grey|z4-8
+Malus 'Cheal's Weeping'|Cheal's Weeping crabapple, weeping crab apple|weep|toothed|3|D|bronze|yellow|star|rose|4-5|11|12|15|medium|grey|z4-8
+Malus 'Cheal's Crimson'|Cheal's Crimson crabapple|round|toothed|3|D|green|yellow|star|white|4-5|19|18|25|medium|grey|z4-8
+Malus 'Veitch's Scarlet'|Veitch's Scarlet crabapple, red-fruited crab apple|round|toothed|3|D|green|yellow|star|white|4-5|19|17|26|medium|grey|edible z4-8
+Malus 'Montreal Beauty'|Montreal Beauty crabapple, edible crabapple|round|toothed|3|D|green|yellow|star|white|4-5|22|18|29|medium|grey|edible z4-8
+Malus 'Crimson Cascade'|Crimson Cascade crabapple, weeping purple crab apple|weep|toothed|3|D|purple|yellow|star|rose|4-5|9|9|13|medium|grey|z4-8
+Malus 'Dreamweaver'|Dreamweaver crabapple, columnar purple crabapple, Dream Weaver|column|toothed|3|D|purple|yellow|star|pink|4-5|9|3|12|medium|grey|pot screen z4-8
+Malus 'Rosseau'|Rosseau crabapple, rosybloom crabapple|round|toothed|3|D|bronze|yellow|star|rose|4-5|26|26|33|medium|grey|z4-8
+Malus 'Sundog'|Sundog crabapple, upright pink crabapple|oval|toothed|3|D|green|yellow|star|pink|4-5|19|13|24|medium|grey|z4-8
+Malus 'Satin Cloud'|Satin Cloud crabapple, dwarf fragrant crabapple|round|toothed|3|D|green|orange|star|white|4-5|10|10|13|medium|grey|z4-8
+Malus 'Garry'|Garry crabapple, rosybloom crabapple|round|toothed|3|D|bronze|yellow|star|rose|4-5|21|20|26|medium|grey|z3-8
+Malus × magdeburgensis|Magdeburg crabapple, Magdeburg apple|round|toothed|3.5|D|green|yellow|rose|pink|4-5|20|18|27|medium|grey|z4-8
+Lagerstroemia indica 'Gamad II'|Raspberry Dazzle crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|purple|red|panicle|rose|7-9|4|4|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Gamad III'|Snow Dazzle crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|red|panicle|white|7-9|4|4|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Gamad IV'|Ruby Dazzle crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|bronze|red|panicle|pink|7-9|4|4|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Gamad V'|Dazzle Me Pink crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|red|panicle|pink|7-9|3|4|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Gamad VIII'|Pink Pig crape myrtle, pale pink crape myrtle|bush|oval|2.25|D|green|red|panicle|pink|7-9|7|7|10|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Whit IX'|Double Feature crape myrtle, sterile red crape myrtle|bush|oval|2.25|D|green|red|panicle|red|7-9|7|7|9|medium|peeling|native-as z7-10
+Lagerstroemia indica 'JD818'|Early Bird Lavender crape myrtle, long-blooming crape myrtle|bush|oval|2.25|D|green|orange|panicle|lavender|5-9|6|4|8|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'JD827'|Early Bird Purple crape myrtle, long-blooming crape myrtle|bush|oval|2.25|D|green|orange|panicle|purple|5-9|6|4|8|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'JD900'|Early Bird White crape myrtle, long-blooming crape myrtle|bush|oval|2.25|D|green|orange|panicle|white|5-9|6|4|8|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Deleb'|Delta Eclipse crape myrtle, purple-leaved crape myrtle|vase|oval|2.25|D|purple|red|panicle|lavender|7-9|9|5|12|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Delea'|Delta Moonlight crape myrtle, burgundy-leaved crape myrtle|vase|oval|2.25|D|purple|red|panicle|white|7-9|9|6|12|medium|peeling|native-as z7-10
+Lagerstroemia indica 'G2X133181'|Infinitini Watermelon crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|orange|panicle|rose|7-9|3|3|4|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'SMNLCIBF'|Center Stage Red crape myrtle, black-leaved crape myrtle|bush|oval|2.25|D|purple|red|panicle|red|7-9|9|8|12|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Glendora White'|Glendora White crape myrtle, white crape myrtle|vase|oval|2.25|D|green|orange|panicle|white|7-9|14|11|20|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Majestic Orchid'|Majestic Orchid crape myrtle, orchid-purple crape myrtle|vase|oval|2.25|D|green|orange|panicle|purple|7-9|15|12|20|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Lafayette'|Lafayette crape myrtle, dwarf crape myrtle, weeping miniature crape myrtle|mound|oval|2.25|D|green|orange|panicle|lavender|7-9|3|3.5|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Delta Blush'|Delta Blush crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|sprawl|oval|2.25|D|green|orange|panicle|pink|7-9|2.5|4|4|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Cordon Bleu'|Cordon Bleu crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|sprawl|oval|2.25|D|green|orange|panicle|lavender|7-9|2|3.5|4|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Mardi Gras'|Mardi Gras crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|orange|panicle|purple|7-9|3|3.5|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Bourbon Street'|Bourbon Street crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|orange|panicle|rose|7-9|3|3.5|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Baton Rouge'|Baton Rouge crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|orange|panicle|red|7-9|3|3.5|5|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Sacramento'|Sacramento crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|sprawl|oval|2.25|D|green|orange|panicle|red|7-9|2|3|4|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Houston'|Houston crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|sprawl|oval|2.25|D|green|orange|panicle|red|7-9|2|3.5|4|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'World's Fair'|World's Fair crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|orange|panicle|red|7-9|2.5|3.5|4|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Pixie White'|Pixie White crape myrtle, weeping miniature crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|green|orange|panicle|white|7-9|2|3|4|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Rosey Carpet'|Rosey Carpet crape myrtle, ground cover crape myrtle, dwarf crape myrtle|sprawl|oval|2.25|D|green|orange|panicle|rose|7-9|1.5|4|2|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Okmulgee'|Okmulgee crape myrtle, dark red dwarf crape myrtle|bush|oval|2.25|D|green|orange|panicle|red|7-9|4|4|6|medium|peeling|native-as pot z7-10
+Lagerstroemia indica 'Nivea'|Nivea crape myrtle, white crape myrtle, lilas des Indes|vase|oval|2.25|D|green|orange|panicle|white|7-9|13|9|18|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Violacea'|Violacea crape myrtle, violet crape myrtle, lilas des Indes|vase|oval|2.25|D|green|orange|panicle|purple|7-9|14|11|20|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Coccinea'|Coccinea crape myrtle, red crape myrtle, lilas des Indes|vase|oval|2.25|D|green|orange|panicle|red|7-9|17|14|20|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Rubra Magnifica'|Rubra Magnifica crape myrtle, red crape myrtle, lilas des Indes|vase|oval|2.25|D|green|orange|panicle|red|7-9|13|9|18|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Red Imperator'|Red Imperator crape myrtle, red crape myrtle|vase|oval|2.25|D|green|orange|panicle|red|7-9|12|9|17|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Berlingot Menthe'|Berlingot Menthe crape myrtle, striped crape myrtle, bicolored crape myrtle|vase|oval|2.25|D|green|orange|panicle|mixed|7-9|11|8|16|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Indybra'|Braise d'Été crape myrtle, Ember of Summer crape myrtle|vase|oval|2.25|D|green|orange|panicle|red|7-9|9|6|13|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Indyfus'|Fuchsia d'Été crape myrtle|vase|oval|2.25|D|bronze|orange|panicle|magenta|7-9|9|7|13|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Indycam'|Camaïeu d'Été crape myrtle|vase|oval|2.25|D|dark|orange|panicle|mixed|7-9|8|7|13|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Indynei'|Neige d'Été crape myrtle, white crape myrtle|vase|oval|2.25|D|green|orange|panicle|white|7-9|8|6|13|medium|peeling|native-as z7-10
+Lagerstroemia indica 'Indyvio'|Violet d'Été crape myrtle|vase|oval|2.25|D|green|orange|panicle|violet|7-9|9|7|13|medium|peeling|native-as z7-10
+Lagerstroemia 'Lunar Magic'|Lunar Magic crape myrtle, dark-leaved white crape myrtle|upright|oval|2.25|D|purple|red|panicle|white|7-9|8|6|11|medium|peeling|z7-9
+Lagerstroemia 'PIILAG-VI'|Red Magic crape myrtle|bush|oval|2.25|D|green|red|panicle|red|7-9|8|8|11|medium|peeling|z6-9
+Lagerstroemia 'PIILAG-IX'|Sunset Magic crape myrtle, dark-leaved crape myrtle|bush|oval|2.25|D|purple|red|panicle|red|7-9|8|6|11|medium|peeling|z7-9
+Lagerstroemia 'PIILAG B5'|Enduring Summer Red crape myrtle, reblooming crape myrtle|bush|oval|2.25|D|green|orange|panicle|red|6-10|5|5|8|medium|peeling|pot z7-9
+Lagerstroemia 'PIILAG B2'|Enduring Summer Pink crape myrtle, reblooming crape myrtle|bush|oval|2.25|D|green|orange|panicle|pink|6-10|5|5|8|medium|peeling|pot z7-9
+Lagerstroemia 'Cherry Mocha'|Cherry Mocha crape myrtle, Barista Cherry Mocha crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|dark|red|panicle|red|7-9|3|3|4|medium|peeling|pot z7-9
+Lagerstroemia 'Like a Latte'|Like a Latte crape myrtle, Barista Like A Latte crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|purple|red|panicle|white|7-9|2.5|2.5|3.5|medium|peeling|pot z7-9
+Lagerstroemia 'Sweet Macchiato'|Sweet Macchiato crape myrtle, Barista Sweet Macchiato crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|dark|red|panicle|rose|7-9|2.5|2.5|3.5|medium|peeling|pot z7-9
+Lagerstroemia 'Peppermint Mocha'|Peppermint Mocha crape myrtle, Barista Peppermint Mocha crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|bronze|red|panicle|pink|7-9|2.5|3|3.5|medium|peeling|pot z7-9
+Lagerstroemia 'Dark Roast'|Dark Roast crape myrtle, Barista Dark Roast crape myrtle, dwarf crape myrtle|mound|oval|2.25|D|purple|red|panicle|magenta|7-9|2|2|3|medium|peeling|pot z7-9
+Lagerstroemia 'JM3'|Thunderstruck Lavender Blast crape myrtle, black-leaved crape myrtle|vase|oval|2.25|D|purple|red|panicle|lavender|7-9|14|10|19|fast|peeling|z7-9
+Lagerstroemia 'JM4'|Thunderstruck White Lightning crape myrtle, black-leaved white crape myrtle|vase|oval|2.25|D|purple|red|panicle|white|7-9|24|13|30|fast|peeling|z7-9
+Lagerstroemia 'JM6'|Thunderstruck White Flash crape myrtle, black-leaved crape myrtle|vase|oval|2.25|D|purple|red|panicle|white|7-9|17|11|23|fast|peeling|z7-9
+Lagerstroemia 'JM8'|Thunderstruck Lavender Skies crape myrtle, black-leaved crape myrtle|vase|oval|2.25|D|purple|red|panicle|lavender|7-9|14|9|20|fast|peeling|z7-9
+Hamamelis × intermedia 'Yamina'|Yamina witch hazel, pale yellow witch hazel|vase|round|4.5|D|green|yellow|star|yellow|1-3|10|9|13|slow|grey|z5-8
+Hamamelis × intermedia 'Rubinstar'|Rubinstar witch hazel, red witch hazel|vase|round|4.5|D|green|red|star|red|1-3|9|9|13|slow|grey|z5-8
+Hamamelis × intermedia 'Georges'|Georges witch hazel, red witch hazel|vase|round|4.5|D|green|orange|star|red|1-3|9|9|13|slow|grey|z5-8
+Hamamelis × intermedia 'Treasure Trove'|Treasure Trove witch hazel, yellow witch hazel|spread|round|4.5|D|green|yellow|star|yellow|1-3|10|11|14|slow|grey|z5-8
+Hamamelis × intermedia 'Sarah'|Sarah witch hazel, red witch hazel|vase|round|4.5|D|green|orange|star|red|1-3|9|9|13|slow|grey|z5-8
+Hamamelis × intermedia 'New Red'|New Red witch hazel, red witch hazel|vase|round|4.5|D|green|orange|star|red|1-3|9|9|13|slow|grey|z5-8
+Hamamelis 'Brevipetala'|Brevipetala witch hazel, orange-yellow Chinese witch hazel, short-petalled witch hazel|vase|round|4.5|D|green|yellow|star|gold|1-3|12|11|16|slow|grey|z5-8
+Hamamelis 'Doerak'|Doerak witch hazel, compact witch hazel|round|round|4.5|D|green|yellow|star|yellow|1-3|8|8|11|slow|grey|z5-8
+Hamamelis mollis 'Iwado'|Iwado witch hazel, Chinese witch hazel, fragrant witch hazel|spread|round|4.5|D|green|yellow|star|yellow|1-3|11|11|15|slow|grey|native-as z5-8
+Hamamelis mollis 'Kort's Yellow'|Kort's Yellow witch hazel, Chinese witch hazel, fragrant witch hazel|spread|round|4.5|D|green|yellow|star|yellow|1-3|11|11|15|slow|grey|native-as z5-8
+Hamamelis mollis 'Gold Edge'|Gold Edge witch hazel, variegated Chinese witch hazel|spread|round|4.5|D|variegated|yellow|star|yellow|1-3|9|9|13|slow|grey|native-as z5-8
+Hamamelis mollis 'James Wells'|James Wells witch hazel, Chinese witch hazel|spread|round|4.5|D|green|yellow|star|yellow|1-3|9|9|13|slow|grey|native-as z5-8
+Hamamelis mollis 'Superba'|Superba witch hazel, Chinese witch hazel|spread|round|4.5|D|green|yellow|star|yellow|1-3|11|11|15|slow|grey|native-as z5-8
+Hamamelis virginiana 'Rubescens'|Rubescens witch hazel, red-tinged American witch hazel|spread|round|4.5|D|green|yellow|star|orange|10-11|14|14|20|slow|grey|native-na shade medicinal z3-8
+Hamamelis virginiana 'Lemon Queen'|Lemon Queen witch hazel, pale yellow American witch hazel|spread|round|4.5|D|green|yellow|star|yellow|10-11|14|14|20|slow|grey|native-na shade medicinal z3-8
+Hamamelis vernalis 'Christmas Cheer'|Christmas Cheer witch hazel, Ozark witch hazel, vernal witch hazel|bush|round|4|D|green|yellow|star|red|12-1|8|9|11|slow|grey|native-na z4-8
+Hamamelis vernalis 'Carnea'|Carnea witch hazel, Ozark witch hazel, vernal witch hazel|bush|round|4|D|green|yellow|star|pink|1-3|7|8|10|slow|grey|native-na z4-8
+Hamamelis vernalis 'Red Imp'|Red Imp witch hazel, Ozark witch hazel, vernal witch hazel|bush|round|4|D|green|yellow|star|red|1-3|7|8|10|slow|grey|native-na z4-8
+Hamamelis vernalis 'Squib'|Squib witch hazel, Ozark witch hazel, vernal witch hazel|bush|round|4|D|green|yellow|star|yellow|1-3|7|8|10|slow|grey|native-na z4-8
+Hamamelis vernalis 'New Year's Gold'|New Year's Gold witch hazel, Ozark witch hazel, vernal witch hazel|bush|round|4|D|green|yellow|star|gold|12-2|8|9|11|slow|grey|native-na z4-8
+Hamamelis vernalis 'Kohankie Red'|Kohankie Red witch hazel, Ozark witch hazel, vernal witch hazel|bush|round|4|D|green|yellow|star|red|1-3|8|9|11|slow|grey|native-na z4-8
+Hamamelis vernalis 'Washington Park'|Washington Park witch hazel, Ozark witch hazel, vernal witch hazel|bush|round|4|D|green|yellow|star|red|1-3|7|8|10|slow|grey|native-na z4-8
+Hamamelis virginiana var. mexicana|Mexican witch hazel|spread|round|3|D|green|yellow|star|yellow|11-1|13|12|20|slow|grey|native-na shade z7-9
+Hamamelis japonica var. megalophylla|large-leaved Japanese witch hazel|spread|round|5|D|green|yellow|star|yellow|1-3|12|13|18|slow|grey|native-as z5-8
+Cotinus coggygria 'Old Fashioned'|Old Fashioned smokebush, blue-leaved smokebush|bush|round|2.5|D|blue|red|plume|pink|6-8|8|8|13|medium|brown|native-eu native-as hedge z5-8
+Cotinus coggygria 'Kolcot'|Kolcot smokebush, Green Fountain smokebush|bush|round|2.5|D|dark|red|plume|cream|6-8|5|6|8|medium|brown|native-eu native-as hedge z5-8
+Cotinus coggygria 'Golden Lady'|Golden Lady smokebush, golden smokebush|bush|round|2.5|D|lime|orange|plume|cream|6-8|6|5|9|medium|brown|native-eu native-as hedge z5-8
+Cotinus coggygria 'The Velvet Fog'|The Velvet Fog smokebush, smoke tree|bush|round|2.5|D|blue|red|plume|rose|6-8|11|11|16|medium|brown|native-eu native-as hedge z5-8
+Cotinus coggygria 'Red Spirit'|Red Spirit smokebush, Red Spirit smoke tree|bush|round|2.5|D|green|orange|plume|rose|6-8|10|10|15|medium|brown|native-eu native-as hedge z5-8
+Cotinus coggygria 'Rubrifolius'|Rubrifolius smokebush, purple smokebush|bush|round|2.5|D|purple|red|plume|pink|6-8|11|11|16|medium|brown|native-eu native-as hedge z5-8
+Cotinus coggygria 'Pendulus'|Pendulus smokebush, weeping smokebush|weep|round|2.5|D|green|orange|plume|pink|6-8|8|10|12|medium|brown|native-eu native-as hedge z5-8
+Styrax japonicus 'Spring Showers'|Spring Showers snowbell, Japanese snowbell, late-flowering snowbell|oval|oval|2.5|D|dark|yellow|bell|white|5-6|20|15|27|slow|grey|native-as z6-8
+Styrax japonicus 'Angyo Dwarf'|Angyo Dwarf snowbell, Japanese snowbell, dwarf snowbell|bush|oval|2.5|D|dark|yellow|bell|white|5-6|9|8|12|slow|grey|native-as z6-8
+Styrax japonicus 'Nightfall'|Nightfall snowbell, Japanese snowbell, weeping purple-leaf snowbell|weep|oval|2.5|D|purple|yellow|bell|white|5-6|5|5|8|slow|grey|native-as z6-8
+Styrax japonicus 'Frosted Emerald'|Frosted Emerald snowbell, Japanese snowbell, variegated snowbell|oval|oval|2.5|D|variegated|yellow|bell|white|5-6|13|10|20|slow|grey|native-as z6-8
+Styrax japonicus 'June Snow'|June Snow snowbell, Japanese snowbell, street snowbell|oval|oval|2.5|D|dark|yellow|bell|white|5-6|20|16|28|slow|grey|native-as z6-8
+Halesia carolina 'Crushed Velvet'|Crushed Velvet silverbell, crinkled-leaf silverbell|bush|oval|3.5|D|dark|yellow|bell|white|4-5|9|8|14|slow|grey|native-na z5-8
+Stewartia × henryae 'Skyrocket'|Skyrocket stewartia, columnar stewartia|column|oval|3|D|green|red|cup|white|6-7|26|10|34|slow|peeling|street z5-8
+Stewartia pseudocamellia 'Pilar Bella'|Pilar Bella stewartia, columnar Japanese stewartia|column|oval|3|D|green|red|cup|white|6-7|20|8|30|slow|peeling|native-as z5-8
+Chionanthus retusus 'Confucius'|Confucius Chinese fringetree|round|oval|3.5|D|dark|yellow|panicle|white|5-6|18|17|25|slow|peeling|native-as z6-9
+Chionanthus virginicus 'Dirr'|Dirr fringetree, white fringetree|multi|oval|5|D|dark|yellow|panicle|white|5-6|14|13|20|slow|grey|native-na z4-9
+Chionanthus virginicus 'Serenity'|Serenity fringetree, white fringetree|multi|oval|5|D|dark|yellow|panicle|white|5-6|14|13|20|slow|grey|native-na z4-9
+Laburnum anagyroides 'Autumnale'|autumn-flowering golden chain, common laburnum|vase|three|3|D|green|yellow|pea|yellow|5-6|18|14|25|medium|green|native-eu toxic z5-7
+Syringa reticulata 'Sigzam'|Signature tree lilac, Japanese tree lilac|oval|heart|4|D|green|yellow|panicle|cream|6|21|16|27|medium|brown|native-as street z3-7
+Syringa reticulata 'Regent'|Regent tree lilac, Japanese tree lilac|oval|heart|4|D|green|yellow|panicle|cream|6|24|15|32|medium|brown|native-as street z3-7
+Syringa reticulata 'Cameo's Jewel'|Cameo's Jewel tree lilac, variegated Japanese tree lilac|oval|heart|4|D|variegated|yellow|panicle|cream|6|20|15|26|medium|brown|native-as street z3-7
+Syringa reticulata subsp. pekinensis 'DTR 124'|Summer Charm Peking lilac, Peking tree lilac|oval|oval|3|D|green|yellow|panicle|cream|6|20|15|27|medium|peeling|native-as street z3-7
+Pyrus calleryana 'Valzam'|Valiant pear, Valiant flowering pear, compact ornamental pear|pyramid|oval|3|D|dark|red|star|white|3-4|28|20|36|fast|grey|native-as street z5-8
+Pyrus calleryana 'Cambridge'|Cambridge pear, narrow ornamental pear|oval|oval|3|D|dark|orange|star|white|3-4|36|16|44|fast|grey|native-as street z5-8
+Eucryphia lucida 'Pink Whisper'|Pink Whisper leatherwood, pink leatherwood|oval|oval|1.5|E|dark||cup|pink|6-8|12|6|20|slow|grey|native-au z8-9
+Eucryphia lucida 'Leatherwood Cream'|Leatherwood Cream, variegated leatherwood|oval|oval|1.5|E|variegated||cup|white|6-8|11|5|18|slow|grey|native-au z8-9
+Eucryphia lucida 'Spring Glow'|Spring Glow leatherwood, variegated leatherwood|oval|oval|1.5|E|variegated||cup|white|6-8|11|5|18|slow|grey|native-au z8-9
+Eucryphia × nymansensis 'Mount Usher'|Mount Usher eucryphia, double white eucryphia|column|oval|2.5|E|dark||rose|white|8-9|26|13|48|medium|grey|z8-9
+Eucryphia × nymansensis 'Nymans Silver'|Nymans Silver eucryphia, variegated eucryphia|column|oval|2.5|E|variegated||cup|white|8-9|18|9|30|slow|grey|z8-9
+Eucryphia × hillieri|Hillier's eucryphia|column|oval|2|E|dark||cup|white|7-9|17|9|30|medium|grey|z8-9
+Eucryphia × hillieri 'Winton'|Winton eucryphia|column|oval|2|E|dark||cup|white|7-9|17|9|30|medium|grey|z8-9
+Embothrium coccineum 'Eliot Hodgkin'|Eliot Hodgkin fire bush, yellow Chilean fire bush|upright|lance|4|S|dark||spike|yellow|5-6|18|11|30|medium|grey|native-sa z8-9
+Hoheria populnea 'Variegata'|variegated lacebark, variegated houhere|oval|toothed|4|E|variegated||star|white|8-9|16|11|28|fast|grey|native-au z8-10
+Hoheria populnea 'Osbornei'|Osborne's lacebark, purple-leaved lacebark|oval|toothed|4|E|bronze||star|white|8-9|20|13|33|fast|grey|native-au z8-10
+Davidia involucrata 'Iseli Fastigiate'|Iseli Fastigiate dove tree, upright handkerchief tree|column|heart|5|D|green|yellow|spathe|white|5|28|14|45|slow|brown|native-as z6-8
+Davidia involucrata 'Platt's Variegated'|Platt's Variegated dove tree, variegated handkerchief tree|pyramid|heart|5|D|variegated|yellow|spathe|white|5|20|15|35|slow|brown|native-as z6-8
+Cladrastis kentukea 'Sweetshade'|Sweetshade yellowwood, American yellowwood|vase|pinnate|9|D|green|yellow|panicle|white|5-6|35|38|50|medium|grey|native-na shade z4-8
+Xanthoceras sorbifolium 'Psgan'|Clear Creek yellowhorn, hardy yellowhorn|multi|pinnate|8|D|dark|yellow|panicle|white|4-5|16|11|24|slow|brown|native-as edible z4-7
+Sophora microphylla 'Goldies Mantle'|Goldies Mantle kowhai|spread|feathery|4|S|dark||pea|yellow|4-5|14|12|20|medium|grey|native-au toxic z8-10
+Sophora tetraptera 'Gnome'|Gnome kowhai, dwarf kowhai|bush|feathery|5|S|green||pea|yellow|4-5|7|5|10|slow|grey|native-au pot toxic z8-10
+Staphylea colchica 'Black Beauty'|Black Beauty bladdernut, purple-leaved Caucasian bladdernut|upright|pinnate|5|D|purple|yellow|panicle|white|4-5|10|7|14|medium|grey|native-as z6-8
+Vitex agnus-castus 'Latifolia'|broad-leaved chaste tree, hardy chaste tree|multi|hand|4.5|D|grey||spike|blue|7-9|12|13|18|fast|grey|native-eu z6-9
+Vitex agnus-castus 'Blushing Spires'|Blushing Spires chaste tree, pink chaste tree|multi|hand|4|D|grey||spike|pink|7-9|9|10|14|fast|grey|native-eu z7-9
+Albizia julibrissin 'NCAJ1'|Chocolate Fountain mimosa, weeping purple mimosa, weeping silk tree|weep|twice|10|D|purple||brush|pink|6-8|12|12|20|medium|grey|native-as z6-9
+Albizia julibrissin 'Merribrooke'|Merribrooke mimosa, coral silk tree|umbrella|twice|12|D|green||brush|red|6-8|22|26|32|fast|grey|native-as z7-9
+Huodendron biaristatum|huodendron, Chinese huodendron|oval|oval|4.5|E|dark||panicle|white|3-5|26|15|45|medium|peeling|native-as z9-10
+Huodendron tibeticum|Tibetan huodendron|oval|oval|3.5|E|dark||panicle|white|3-5|25|14|50|medium|peeling|native-as z8-10
+Bruinsmia styracoides|Bruinsma's snowbell|oval|oval|5|E|green||bell|white|2-5|50|25|100|medium|grey|native-as z11-12
+Wightia speciosissima|wightia, lakori|round|oval|8|S|dark|yellow|panicle|pink|9-11|35|25|65|medium|grey|native-as z9-11
+Magnolia montana|mountain magnolia, Aromadendron nutans|oval|oval|6|E|dark||cup|cream|3-6|60|30|100|medium|grey|native-as z11-12
+Magnolia yunnanensis|Yunnan parakmeria, Parakmeria yunnanensis|oval|oval|4|E|dark||cup|white|4-5|35|20|95|medium|grey|native-as z8-10
+Malus × kaido|Kaido crabapple, midget crabapple, Malus micromalus, Malus × micromalus|vase|toothed|3|D|dark|yellow|star|pink|4-5|14|12|20|medium|grey|native-as z4-8
+Malus × adstringens|rosybloom crabapple, Hopa crabapple hybrid|round|toothed|3.5|D|bronze|yellow|star|rose|4-5|22|23|30|medium|grey|z3-8
+Prunus × hybrida 'Pollardii'|Pollard almond, flowering almond, peach-almond hybrid, Prunus × persicoides|round|lance|4.5|D|green|yellow|star|pink|2-3|18|17|25|medium|dark|z6-9
+Hamamelis × intermedia 'Chris'|Chris witch hazel, golden witch hazel|vase|round|4.5|D|green|yellow|star|gold|1-3|9|10|13|slow|grey|z5-8
+Lagerstroemia 'GA 0701'|Princess Holly Ann crape myrtle, dwarf crape myrtle|mound|oval|1.75|D|green|orange|panicle|red|6-9|4|3.5|5|medium|peeling|pot z7-9
+Lagerstroemia 'GA 0702'|Princess Zoey crape myrtle, dwarf crape myrtle|mound|oval|1.75|D|green|orange|panicle|red|6-9|4|4|5|medium|peeling|pot z7-9
+Lagerstroemia 'GA 0803'|Princess Kylie crape myrtle, dwarf crape myrtle|mound|oval|1.75|D|green|orange|panicle|magenta|6-9|3|3|5|medium|peeling|pot z7-9
+Lagerstroemia 'GA 0804'|Princess Lyla crape myrtle, dwarf crape myrtle|mound|oval|1.75|D|green|orange|panicle|rose|6-9|2|2|3|medium|peeling|pot z7-9
+Lagerstroemia 'GA 0810'|Princess Jaden crape myrtle, dwarf crape myrtle|mound|oval|1.75|D|green|orange|panicle|lavender|6-9|2|2|3|medium|peeling|pot z7-9
+Prunus incisa 'CarltonLT'|Little Twist cherry, twisted dwarf Fuji cherry|bush|toothed|1.5|D|green|red|star|pink|3-4|6|5|8|slow|grey|pot z5-8
+Prunus incisa 'Lotte'|Lotte Fuji cherry|upright|toothed|2|D|green|red|star|white|3-4|7|5|10|slow|grey|pot z6-8

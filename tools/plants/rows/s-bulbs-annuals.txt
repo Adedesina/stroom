@@ -475,7 +475,7 @@ Gomphrena globosa|globe amaranth, bachelor's button, gomphrena|leafy|lance|2.5|D
 Gomphrena globosa 'Audray Purple Red'|Audray Purple Red globe amaranth, Audray Purple Red gomphrena|leafy|lance|2.5|D|green||globe|magenta|6-10|2.2|1|2.5|||cutflower pot native-na native-sa z9-11
 Gomphrena globosa 'QIS Purple'|QIS Purple globe amaranth, QIS Purple gomphrena|leafy|lance|2.5|D|green||globe|purple|6-10|2|1|2.25|||cutflower pot native-na native-sa z9-11
 Gomphrena globosa 'Gnome Purple'|Gnome Purple globe amaranth, Gnome Purple gomphrena|leafy|lance|2.5|D|green||globe|purple|6-10|0.6|0.7|0.7|||pot native-na native-sa z9-11
-Gomphrena haageana|Rio Grande globe amaranth, Haage's globe amaranth|leafy|lance|2.5|D|green||globe|red|6-10|2|1.2|2.6|||cutflower pot native-na native-sa z9-11
+Gomphrena haageana|Rio Grande globe amaranth, Haage's globe amaranth|leafy|lance|2.5|D|green||globe|red|6-10|2|1.2|2.6|||cutflower pot native-na z9-11
 Nicotiana × sanderi|flowering tobacco, bedding tobacco plant, nicotiana, Sander's tobacco|rosette|oval|5|D|green||star|red|6-10|1.6|1|2.5|||pot toxic z10-11
 Nicotiana × sanderi 'Domino Mix'|Domino Mix nicotiana, Domino Mix flowering tobacco, Domino nicotiana|rosette|oval|5|D|green||star|mixed|6-10|1.2|1|1.4|||pot toxic z10-11
 Nicotiana × sanderi 'Lime Green'|Lime Green nicotiana, Lime Green flowering tobacco, lime green tobacco plant|rosette|oval|5|D|green||star|green|6-10|2|1|2.25|||pot toxic z10-11
@@ -858,7 +858,7 @@ Tulipa 'Atlantis'|Atlantis tulip, Atlantis single late tulip|bulb|strap|9|D|gree
 Tulipa 'Ravana'|Ravana tulip, Ravana single late tulip|bulb|strap|9|D|green||cup|yellow|5|1.7|0.5|2|||cutflower toxic z3-8
 Tulipa 'Antoinette'|Antoinette tulip, Antoinette single late tulip, chameleon tulip|bulb|strap|9|D|green||cup|yellow|5|1.7|0.5|2|||cutflower toxic z3-8
 Tulipa 'Silverstream'|Silverstream tulip, Silverstream single late tulip|bulb|strap|9|D|variegated||cup|cream|5|1.8|0.5|2|||cutflower toxic z3-8
-Tulipa 'Lilac Time'|Lilac Time tulip, Lilac Time single late tulip|bulb|strap|9|D|green||cup|purple|5|1.6|0.5|1.8|||cutflower toxic z3-8
+Tulipa 'Lilac Time'|Lilac Time tulip, Lilac Time lily-flowered tulip|bulb|strap|9|D|green||lily|violet|5|1.7|0.5|1.9|||cutflower toxic z3-8
 Tulipa 'Queen of Sheba'|Queen of Sheba tulip, Queen of Sheba lily-flowered tulip|bulb|strap|9|D|green||lily|red|5|1.9|0.5|2.25|||cutflower toxic z3-8
 Tulipa 'Mariette'|Mariette tulip, Mariette lily-flowered tulip|bulb|strap|9|D|green||lily|rose|5|2|0.5|2.25|||cutflower toxic z3-8
 Tulipa 'Maytime'|Maytime tulip, Maytime lily-flowered tulip|bulb|strap|9|D|green||lily|purple|5|1.8|0.5|2|||cutflower toxic z3-8
@@ -893,7 +893,7 @@ Tulipa 'Captain Fryatt'|Captain Fryatt tulip, Captain Fryatt lily-flowered tulip
 Tulipa 'Mona Lisa'|Mona Lisa tulip, Mona Lisa lily-flowered tulip|bulb|strap|9|D|green||lily|yellow|5|1.8|0.5|2|||cutflower toxic z3-8
 Tulipa 'Astor'|Astor tulip, Astor lily-flowered tulip|bulb|strap|9|D|green||lily|orange|5|1.8|0.5|2|||cutflower toxic z3-8
 Tulipa 'Isaak Chic'|Isaak Chic tulip, Isaak Chic lily-flowered tulip|bulb|strap|9|D|green||lily|cream|5|1.7|0.5|2|||cutflower toxic z3-8
-Tulipa 'Paul Richter'|Paul Richter tulip, Paul Richter lily-flowered tulip|bulb|strap|9|D|green||lily|red|5|1.8|0.5|2|||cutflower toxic z3-8
+Tulipa 'Paul Richter'|Paul Richter tulip, Paul Richter Triumph tulip|bulb|strap|9|D|green||cup|red|4-5|1.5|0.5|1.8|||cutflower toxic z3-8
 Tulipa 'Royal Design'|Royal Design tulip, Royal Design lily-flowered tulip|bulb|strap|9|D|green||lily|pink|5|1.8|0.5|2|||cutflower toxic z3-8
 Tulipa 'Blue Heron'|Blue Heron tulip, Blue Heron fringed tulip|bulb|strap|9|D|green||cup|violet|5|2|0.5|2.25|||cutflower toxic z3-8
 Tulipa 'Burgundy Lace'|Burgundy Lace tulip, Burgundy Lace fringed tulip|bulb|strap|9|D|green||cup|crimson|5|2.1|0.5|2.5|||cutflower toxic z3-8
@@ -2100,10 +2100,10 @@ Ornithogalum ponticum|Pontic star of Bethlehem, Sochi ornithogalum|bulb|strap|18
 Ornithogalum ponticum 'Sochi'|Sochi star of Bethlehem|bulb|strap|18|D|green||spike|white|5-6|2.2|0.5|2.5|||toxic cutflower z5-9
 Ornithogalum oligophyllum|few-leaved star of Bethlehem, Ornithogalum balansae|bulb|strap|5|D|green||star|white|3-4|0.35|0.3|0.5|||toxic pot native-eu native-as z5-9
 Ornithogalum orthophyllum|narrow-leaved star of Bethlehem|bulb|linear|8|D|green||star|white|4-5|0.5|0.4|0.7|||toxic native-eu native-as z5-9
-Albuca namaquensis|spiral grass, Namaqua slime lily|bulb|linear|6|D|green||bell|yellow|8-10|0.6|0.6|0.8|||toxic pot native-af z9-11
+Albuca namaquensis|spiral grass, Namaqua slime lily|bulb|linear|6|D|green||bell|yellow|2-4|0.6|0.6|0.8|||toxic pot native-af z9-11
 Albuca batteniana|sea-cliff slime lily|bulb|strap|18|E|green||spike|white|4-6|1.3|2|1.8|||toxic pot native-af z9-11
 Albuca shawii|small yellow albuca, Shaw's slime lily|bulb|linear|10|D|green||bell|yellow|7-9|1|0.7|1.5|||toxic pot native-af z7-10
-Albuca canadensis|Cape slime lily, geldbeursie|bulb|linear|16|D|green||bell|yellow|8-10|2|0.7|3|||toxic native-af z9-11
+Albuca canadensis|Cape slime lily, geldbeursie|bulb|linear|16|D|green||bell|yellow|2-4|2|0.7|3|||toxic native-af z9-11
 Albuca humilis|dwarf slime lily|bulb|linear|6|D|green||bell|white|6-8|0.35|0.4|0.5|||toxic pot native-af z7-10
 Lilium 'Tiny Bee'|Tiny Bee lily, Tiny Bee Asiatic lily, Lily Looks Tiny Bee|leafy|lance|4|D|green||lily|yellow|6-7|1.2|0.8|1.4|||cutflower pot toxic z3-9
 Lilium 'Tiny Ghost'|Tiny Ghost lily, Tiny Ghost Asiatic lily, Lily Looks Tiny Ghost|leafy|lance|4|D|green||lily|crimson|6-7|1.2|0.8|1.4|||cutflower pot toxic z3-9
@@ -2819,15 +2819,15 @@ Gladiolus italicus|field gladiolus, Italian gladiolus, common sword-lily|bulb|sw
 Gladiolus illyricus|wild gladiolus|bulb|sword|12|D|green||spike|rose|6-7|1.5|0.4|2|||native-eu z6-9
 Gladiolus imbricatus|Turkish marsh gladiolus|bulb|sword|14|D|green||spike|purple|6-7|2|0.4|2.8|||native-eu z5-8
 Gladiolus palustris|marsh gladiolus|bulb|sword|13|D|green||spike|purple|6-7|1.6|0.4|2|||native-eu z5-8
-Gladiolus watsonius|Watson's gladiolus, red kalkoentjie|bulb|linear|20|D|green||spike|orange|8-9|1.6|0.4|2.2|||native-af z9-10
-Gladiolus angustus|long-tubed painted lily|bulb|linear|20|D|green||spike|cream|10-11|2|0.4|2.8|||native-af z9-10
-Gladiolus caryophyllaceus|pink gladiolus, sandpypie|bulb|sword|20|D|green||spike|pink|9-10|1.8|0.4|2.5|||native-af z9-10
-Gladiolus carinatus|blue Afrikaner, mauve Afrikaner|bulb|linear|20|D|green||spike|lavender|8-9|1.5|0.4|2.2|||native-af z9-10
-Gladiolus geardii|Geard's gladiolus|bulb|sword|20|D|green||spike|pink|11-1|4|0.4|5|||native-af z9-10
-Gladiolus ecklonii|speckled gladiolus, sheathed gladiolus|bulb|sword|20|D|green||spike|pink|12-3|1.3|0.4|2|||native-af z8-10
-Gladiolus crassifolius|thick-leaved gladiolus|bulb|sword|20|D|green||spike|lavender|1-4|2|0.4|2.8|||native-af z8-10
-Gladiolus sericeovillosus|large speckled gladiolus|bulb|sword|20|D|green||spike|pink|12-3|3|0.4|4.5|||native-af z8-10
-Gladiolus undulatus|large painted lady, vleipypie|bulb|sword|20|D|green||spike|cream|11-12|2.5|0.4|3.5|||water native-af z9-10
+Gladiolus watsonius|Watson's gladiolus, red kalkoentjie|bulb|linear|20|D|green||spike|orange|2-3|1.6|0.4|2.2|||native-af z9-10
+Gladiolus angustus|long-tubed painted lily|bulb|linear|20|D|green||spike|cream|4-5|2|0.4|2.8|||native-af z9-10
+Gladiolus caryophyllaceus|pink gladiolus, sandpypie|bulb|sword|20|D|green||spike|pink|3-4|1.8|0.4|2.5|||native-af z9-10
+Gladiolus carinatus|blue Afrikaner, mauve Afrikaner|bulb|linear|20|D|green||spike|lavender|2-3|1.5|0.4|2.2|||native-af z9-10
+Gladiolus geardii|Geard's gladiolus|bulb|sword|20|D|green||spike|pink|5-7|4|0.4|5|||native-af z9-10
+Gladiolus ecklonii|speckled gladiolus, sheathed gladiolus|bulb|sword|20|D|green||spike|pink|6-9|1.3|0.4|2|||native-af z8-10
+Gladiolus crassifolius|thick-leaved gladiolus|bulb|sword|20|D|green||spike|lavender|7-10|2|0.4|2.8|||native-af z8-10
+Gladiolus sericeovillosus|large speckled gladiolus|bulb|sword|20|D|green||spike|pink|6-9|3|0.4|4.5|||native-af z8-10
+Gladiolus undulatus|large painted lady, vleipypie|bulb|sword|20|D|green||spike|cream|5-6|2.5|0.4|3.5|||water native-af z9-10
 Canna 'Cleopatra'|Cleopatra canna, Cleopatra canna lily|cane|paddle|18|D|green||lily|yellow|7-10|4.5|2|5|||pot water z8-11
 Canna 'Stuttgart'|Stuttgart canna, Stuttgart canna lily|cane|paddle|18|D|variegated||lily|apricot|7-10|6|2|7|||pot water z8-11
 Canna 'Musifolia'|Musifolia canna, Musifolia canna lily, banana canna, giant canna, Canna musifolia|cane|paddle|30|D|green||lily|red|7-10|9|4|12|||pot water z8-11
@@ -3110,10 +3110,10 @@ Tigridia pavonia 'Lilacea'|Lilacea tiger flower, Lilacea shell flower|bulb|sword
 Tigridia pavonia 'Speciosa'|Speciosa tiger flower, Speciosa shell flower|bulb|sword|14|D|green||iris|red|7-9|1.5|0.4|2|||pot native-na z8-10
 Bessera elegans|coral drops|bulb|linear|14|D|green||bell|red|8-9|1.8|0.4|2.3|||pot native-na z8-10
 Milla biflora|Mexican star, star lily|bulb|linear|14|D|green||star|white|8-9|1.2|0.4|1.6|||pot native-na z8-10
-Tecophilaea cyanocrocus|Chilean blue crocus|bulb|linear|5|D|green||cup|blue|3-4|0.35|0.25|0.4|||pot native-na native-sa z7-9
-Leucocoryne ixioides|glory of the sun|bulb|linear|14|D|green||star|blue|3-4|1.2|0.4|1.5|||pot native-na cutflower native-sa z9-10
-Leucocoryne purpurea|purple glory-of-the-sun|bulb|linear|14|D|green||star|lavender|3-4|1.3|0.4|1.6|||pot native-na cutflower native-sa z9-10
-Leucocoryne 'Andes'|Andes tiger flower, Andes shell flower, glory of the sun|bulb|linear|14|D|green||star|violet|3-4|1.4|0.4|1.6|||pot native-na cutflower native-sa z9-10
+Tecophilaea cyanocrocus|Chilean blue crocus|bulb|linear|5|D|green||cup|blue|3-4|0.35|0.25|0.4|||pot native-sa z7-9
+Leucocoryne ixioides|glory of the sun|bulb|linear|14|D|green||star|blue|3-4|1.2|0.4|1.5|||pot cutflower native-sa z9-10
+Leucocoryne purpurea|purple glory-of-the-sun|bulb|linear|14|D|green||star|lavender|3-4|1.3|0.4|1.6|||pot cutflower native-sa z9-10
+Leucocoryne 'Andes'|Andes tiger flower, Andes shell flower, glory of the sun|bulb|linear|14|D|green||star|violet|3-4|1.4|0.4|1.6|||pot cutflower native-sa z9-10
 Polianthes tuberosa 'Mexican Single'|Mexican Single tuberose, single tuberose|rosette|linear|18|D|green||spike|white|7-9|3.3|1|4|||cutflower pot native-na z8-11
 Polianthes 'Pink Sapphire'|Pink Sapphire tuberose|rosette|linear|18|D|green||spike|pink|7-9|2.5|1|3|||cutflower pot native-na z8-11
 Polianthes 'Super Gold'|Super Gold tuberose|rosette|linear|18|D|green||spike|yellow|7-9|2.5|1|3|||cutflower pot native-na z8-11
@@ -3139,7 +3139,7 @@ Freesia 'Marianne'|Marianne freesia|bulb|sword|8|D|green||trumpet|pink|2-4|1.2|0
 Freesia 'Single Mixed'|Single Mixed freesia|bulb|sword|8|D|green||trumpet|mixed|2-4|1.2|0.4|1.5|||cutflower pot native-af z9-10
 Freesia 'Double Mixed'|Double Mixed freesia|bulb|sword|8|D|green||rose|mixed|2-4|1.2|0.4|1.5|||cutflower pot native-af z9-10
 Moraea sisyrinchium|Barbary nut, Gynandriris sisyrinchium|bulb|linear|9|D|green||iris|blue|3-5|0.6|0.3|1|||cutflower native-af native-eu z8-10
-Moraea collina|Cape tulip, apricot tulp, Homeria collina|bulb|linear|20|D|green||cup|apricot|8-10|1.3|0.4|1.8|||cutflower native-af toxic z9-10
+Moraea collina|Cape tulip, apricot tulp, Homeria collina|bulb|linear|20|D|green||cup|apricot|2-4|1.3|0.4|1.8|||cutflower native-af toxic z9-10
 Romulea bulbocodium|crocus-leaved romulea, spring sand crocus|bulb|linear|6|D|green||cup|lavender|2-4|0.3|0.25|0.4|||cutflower native-af pot native-eu z7-9
 Lachenalia 'Namakwa'|Namakwa lachenalia, Namakwa Cape cowslip, African Beauty lachenalia|bulb|strap|7|D|green||spike|orange|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
 Lachenalia 'Romaud'|Romaud lachenalia, Romaud Cape cowslip|bulb|strap|7|D|green||spike|yellow|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
@@ -3147,9 +3147,9 @@ Lachenalia 'Ronina'|Ronina lachenalia, Ronina Cape cowslip|bulb|strap|7|D|green|
 Lachenalia 'Rupert'|Rupert lachenalia, Rupert Cape cowslip|bulb|strap|7|D|green||spike|lavender|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
 Lachenalia 'Rosabeth'|Rosabeth lachenalia, Rosabeth Cape cowslip|bulb|strap|7|D|green||spike|red|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
 Lachenalia 'Romelia'|Romelia lachenalia, Romelia Cape cowslip|bulb|strap|7|D|green||spike|yellow|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
-Lachenalia mutabilis|fairy lachenalia, bontviooltjie|bulb|strap|7|D|green||spike|blue|7-9|0.8|0.4|1.2|||pot cutflower native-af z9-11
-Lachenalia orchioides|wild hyacinth, wildeviooltjie|bulb|strap|7|D|green||spike|cream|8-10|0.8|0.4|1.2|||pot cutflower native-af z9-11
-Lachenalia pallida|fragrant lachenalia, Lachenalia pustulata|bulb|strap|7|D|green||spike|cream|8-10|0.8|0.4|1.1|||pot cutflower native-af z9-11
+Lachenalia mutabilis|fairy lachenalia, bontviooltjie|bulb|strap|7|D|green||spike|blue|1-3|0.8|0.4|1.2|||pot cutflower native-af z9-11
+Lachenalia orchioides|wild hyacinth, wildeviooltjie|bulb|strap|7|D|green||spike|cream|2-4|0.8|0.4|1.2|||pot cutflower native-af z9-11
+Lachenalia pallida|fragrant lachenalia, Lachenalia pustulata|bulb|strap|7|D|green||spike|cream|2-4|0.8|0.4|1.1|||pot cutflower native-af z9-11
 Ranunculus asiaticus 'Tecolote Pink'|Tecolote Pink ranunculus, Tecolote Pink Persian buttercup|clump|three|5|D|green||rose|pink|3-5|1.2|0.7|1.5|||cutflower pot toxic native-as z8-11
 Ranunculus asiaticus 'Tecolote Red'|Tecolote Red ranunculus, Tecolote Red Persian buttercup|clump|three|5|D|green||rose|red|3-5|1.2|0.7|1.5|||cutflower pot toxic native-as z8-11
 Ranunculus asiaticus 'Tecolote Gold'|Tecolote Gold ranunculus, Tecolote Gold Persian buttercup|clump|three|5|D|green||rose|gold|3-5|1.2|0.7|1.5|||cutflower pot toxic native-as z8-11
@@ -3206,7 +3206,7 @@ Achimenes 'Tarantella'|Tarantella achimenes, Tarantella hot water plant|leafy|to
 Achimenes 'Cascade Violet Night'|Cascade Violet Night achimenes, Cascade Violet Night hot water plant|leafy|toothed|2|D|dark||trumpet|violet|6-10|0.9|1|1.2|||pot indoor shade native-na z10-12
 Achimenes 'Harry Williams'|Harry Williams achimenes, Harry Williams hot water plant|leafy|toothed|2|D|dark||trumpet|rose|6-10|0.9|1|1.2|||pot indoor shade native-na z10-12
 Achimenes 'Desirée'|Desirée achimenes, Desirée hot water plant, Desiree achimenes|leafy|toothed|2|D|dark||trumpet|yellow|6-10|0.9|1|1.2|||pot indoor shade native-na z10-12
-Seemannia sylvatica|Bolivian sunset, hardy gloxinia, Gloxinia sylvatica|leafy|lance|4|S|dark||bell|red|9-2|1.2|1|1.6|||pot indoor shade native-na native-sa z8-11
+Seemannia sylvatica|Bolivian sunset, hardy gloxinia, Gloxinia sylvatica|leafy|lance|4|S|dark||bell|red|9-2|1.2|1|1.6|||pot indoor shade native-sa z8-11
 Smithiantha zebrina|temple bells|leafy|heart|5|D|dark||bell|orange|8-11|1.6|1|2.3|||pot indoor shade native-na z10-12
 Zantedeschia 'Captain Amigo'|Captain Amigo calla, Captain Amigo calla lily|clump|arrow|10|D|green||spathe|rose|6-8|1.6|1.1|2|||cutflower pot toxic native-af z8-11
 Zantedeschia 'Captain Safari'|Captain Safari calla, Captain Safari calla lily|clump|arrow|10|D|green||spathe|orange|6-8|1.6|1.1|2|||cutflower pot toxic native-af z8-11
@@ -3304,7 +3304,7 @@ Colocasia esculenta 'Painted Black Gecko'|Painted Black Gecko elephant ear, Pain
 Colocasia esculenta 'Milky Way'|Milky Way elephant ear, Milky Way taro|petiole|shield|18|D|variegated|||||4|3|5|||pot water toxic native-as z8-11
 Colocasia fallax|silver leaf dwarf elephant ear, Colocasia heterochroma|petiole|shield|12|D|green|||||1.8|2|2.3|||pot water toxic native-as z8-11
 Colocasia affinis|Jeningsii, dwarf elephant ear, black leaf taro|petiole|shield|9|D|dark|||||1.6|1.6|2|||pot water toxic native-as z7-10
-Xanthosoma sagittifolium 'Lime Zinger'|Lime Zinger elephant ear, Lime Zinger taro, golden elephant ear, Xanthosoma mafaffa 'Lime Zinger', Lime Ginger|petiole|arrow|18|D|gold|||||3.5|3.5|4.5|||pot water toxic native-as z9-12
+Xanthosoma sagittifolium 'Lime Zinger'|Lime Zinger elephant ear, Lime Zinger taro, golden elephant ear, Xanthosoma mafaffa 'Lime Zinger', Lime Ginger|petiole|arrow|18|D|gold|||||3.5|3.5|4.5|||pot water toxic native-sa z9-12
 Alocasia longiloba 'Pink Dragon'|Pink Dragon alocasia, Pink Dragon elephant ear, Morocco alocasia, Alocasia lowii|petiole|arrow|16|E|green|||||2.5|2|3|medium||pot indoor toxic native-as z9-12
 Curcuma petiolata|hidden lily, jewel of Thailand, queen lily, hidden ginger|cane|paddle|18|D|green||spike|pink|7-9|2.4|1.5|3|||pot shade cutflower native-as z8-11
 Curcuma petiolata 'Emperor'|Emperor curcuma, Emperor hidden ginger, variegated hidden ginger|cane|paddle|18|D|variegated||spike|white|7-9|2.3|1.5|2.75|||pot shade cutflower native-as z8-11
@@ -3330,7 +3330,7 @@ Globba schomburgkii|golden dancing girl, yellow dancing ladies|cane|lance|8|D|gr
 Amorphophallus bulbifer|devil's tongue, voodoo lily|petiole|twice|32|D|green||spathe|pink|5-6|2.6|3|3.5|||pot shade native-as indoor z8-11
 Amorphophallus kiusianus|Japanese voodoo lily|petiole|twice|30|D|green||spathe|purple|6|2.5|2.5|3.5|||pot shade native-as z7-10
 Amorphophallus dunnii|Dunn's voodoo lily|petiole|twice|26|D|green||spathe|green|5-6|2|2.2|2.6|||pot shade native-as z8-10
-Dracunculus canariensis|Canary dragon arum, tacarontilla|petiole|cut|18|D|green||spathe|white|4-6|3.3|2|4.5|||pot shade native-as toxic native-af z9-10
+Dracunculus canariensis|Canary dragon arum, tacarontilla|petiole|cut|18|D|green||spathe|white|4-6|3.3|2|4.5|||pot shade toxic native-af z9-10
 Begonia × tuberhybrida 'Nonstop Apricot'|Nonstop Apricot begonia, Nonstop Apricot tuberous begonia|leafy|heart|6|D|green||rose|apricot|6-10|0.8|1|0.9|||pot shade toxic native-sa z9-11
 Begonia × tuberhybrida 'Nonstop Rose Petticoat'|Nonstop Rose Petticoat begonia, Nonstop Rose Petticoat tuberous begonia|leafy|heart|6|D|green||rose|pink|6-10|0.8|1|0.9|||pot shade toxic native-sa z9-11
 Begonia × tuberhybrida 'Nonstop Mocca Deep Orange'|Nonstop Mocca Deep Orange begonia, Nonstop Mocca Deep Orange tuberous begonia|leafy|heart|6|D|bronze||rose|orange|6-10|0.8|1|0.9|||pot shade toxic native-sa z9-11
@@ -4497,10 +4497,10 @@ Gomphrena globosa 'Gnome Pink'|Gnome Pink globe amaranth, Gnome Pink gomphrena|l
 Gomphrena globosa 'Gnome White'|Gnome White globe amaranth, Gnome White gomphrena|leafy|lance|2.5|D|green||globe|white|6-10|0.6|0.7|0.7|||pot native-na native-sa z9-11
 Gomphrena globosa 'Buddy Purple'|Buddy Purple globe amaranth, Buddy Purple gomphrena|leafy|lance|2.5|D|green||globe|purple|6-10|0.7|0.7|0.8|||pot native-na native-sa z9-11
 Gomphrena globosa 'Las Vegas Mix'|Las Vegas Mix globe amaranth, Las Vegas Mix gomphrena|leafy|lance|2.5|D|green||globe|mixed|6-10|1.6|1|1.8|||cutflower pot native-na native-sa z9-11
-Gomphrena 'Truffula Pink'|Truffula Pink globe amaranth, Truffula Pink gomphrena|leafy|lance|2.5|D|green||globe|pink|6-10|2.6|2.6|3|||cutflower pot native-na native-sa z9-11
-Gomphrena pulchella 'Fireworks'|Fireworks globe amaranth, Fireworks gomphrena|leafy|lance|2.5|D|green||globe|rose|6-10|3.6|2.6|4|||cutflower pot native-na native-sa z9-11
-Gomphrena haageana 'Strawberry Fields'|Strawberry Fields globe amaranth, Strawberry Fields gomphrena|leafy|lance|2.5|D|green||globe|red|6-10|2|1.2|2.25|||cutflower pot native-na native-sa z9-11
-Gomphrena haageana 'Carmine'|Carmine globe amaranth, Carmine gomphrena|leafy|lance|2.5|D|green||globe|crimson|6-10|2|1.2|2.25|||cutflower pot native-na native-sa z9-11
+Gomphrena 'Truffula Pink'|Truffula Pink globe amaranth, Truffula Pink gomphrena|leafy|lance|2.5|D|green||globe|pink|6-10|2.6|2.6|3|||cutflower pot native-sa z9-11
+Gomphrena pulchella 'Fireworks'|Fireworks globe amaranth, Fireworks gomphrena|leafy|lance|2.5|D|green||globe|rose|6-10|3.6|2.6|4|||cutflower pot native-sa z9-11
+Gomphrena haageana 'Strawberry Fields'|Strawberry Fields globe amaranth, Strawberry Fields gomphrena|leafy|lance|2.5|D|green||globe|red|6-10|2|1.2|2.25|||cutflower pot native-na z9-11
+Gomphrena haageana 'Carmine'|Carmine globe amaranth, Carmine gomphrena|leafy|lance|2.5|D|green||globe|crimson|6-10|2|1.2|2.25|||cutflower pot native-na z9-11
 Nicotiana × sanderi 'Domino Red'|Domino Red nicotiana, Domino Red flowering tobacco|rosette|oval|5|D|green||star|red|6-10|1.2|1|1.4|||pot toxic z10-11
 Nicotiana × sanderi 'Domino White'|Domino White nicotiana, Domino White flowering tobacco|rosette|oval|5|D|green||star|white|6-10|1.2|1|1.4|||pot toxic z10-11
 Nicotiana × sanderi 'Domino Salmon Pink'|Domino Salmon Pink nicotiana, Domino Salmon Pink flowering tobacco|rosette|oval|5|D|green||star|pink|6-10|1.2|1|1.4|||pot toxic z10-11
@@ -4524,7 +4524,7 @@ Nicotiana sylvestris 'Only the Lonely'|woodland tobacco|rosette|oval|16|D|green|
 Nicotiana alata 'Grandiflora'|jasmine tobacco, Jasmine nicotiana|rosette|oval|8|D|green||trumpet|white|6-10|3.5|1.5|4|||toxic native-sa z10-11
 Nicotiana mutabilis|flowering tobacco, colour-changing tobacco|rosette|oval|10|D|green||trumpet|pink|6-10|4|2|5|||toxic native-sa z10-11
 Nicotiana tabacum 'Variegata'|variegated tobacco|leafy|oval|16|D|variegated||trumpet|pink|6-10|4.5|2|5|||toxic native-sa z10-11
-Nicotiana suaveolens|Australian tobacco, scented tobacco|rosette|oval|7|D|green||trumpet|white|6-10|2.6|1.3|4|||toxic native-sa native-au z10-11
+Nicotiana suaveolens|Australian tobacco, scented tobacco|rosette|oval|7|D|green||trumpet|white|6-10|2.6|1.3|4|||toxic native-au z10-11
 Nicotiana glauca|tree tobacco, mustard tree|bush|oval|5|E|grey||trumpet|yellow|4-10|8|6|15|||toxic native-sa z8-11
 Angelonia angustifolia 'Serena Rose'|Serena Rose angelonia, Serena Rose summer snapdragon|leafy|lance|2|D|green||spike|rose|5-10|1|1|1.1|||pot cutflower native-na z9-11
 Angelonia angustifolia 'Serena Blue'|Serena Blue angelonia, Serena Blue summer snapdragon|leafy|lance|2|D|green||spike|violet|5-10|1|1|1.1|||pot cutflower native-na z9-11
@@ -4656,7 +4656,7 @@ Cleome 'Clio Magenta'|Clio Magenta spider flower, Clio Magenta cleome|leafy|hand
 Cleome 'Clio Pink Lady'|Clio Pink Lady spider flower, Clio Pink Lady cleome|leafy|hand|5|D|green||brush|pink|6-10|2.4|1.5|2.75|||cutflower native-sa z10-11
 Cleome 'Pequena Rosalita'|Pequena Rosalita spider flower, Pequena Rosalita cleome|leafy|hand|5|D|green||brush|lavender|6-10|1.6|1.4|1.8|||cutflower native-sa z10-11
 Cleome spinosa|spiny spiderflower, Tarenaya spinosa|leafy|hand|5|D|green||brush|white|6-10|4|1.5|6|||cutflower native-sa z10-11
-Cleomella serrulata|Rocky Mountain beeplant, beeweed, stinking-clover, Cleome serrulata|leafy|three|2.5|D|green||brush|pink|6-10|3|1.5|5|||cutflower native-sa native-na z3-9
+Cleomella serrulata|Rocky Mountain beeplant, beeweed, stinking-clover, Cleome serrulata|leafy|three|2.5|D|green||brush|pink|6-10|3|1.5|5|||cutflower native-na z3-9
 Tithonia rotundifolia 'Yellow Torch'|Yellow Torch Mexican sunflower, Yellow Torch tithonia|leafy|oak|8|D|green||daisy|yellow|7-10|4.5|2.5|5|||cutflower native-na z10-11
 Tithonia rotundifolia 'Red Torch'|Red Torch Mexican sunflower, Red Torch tithonia|leafy|oak|8|D|green||daisy|red|7-10|5|2.5|6|||cutflower native-na z10-11
 Tropaeolum majus 'Alaska Red'|Alaska Red nasturtium|sprawl|shield|2|D|variegated||trumpet|red|6-10|0.9|1.3|1.1|||pot edible native-sa z9-11
@@ -4935,7 +4935,7 @@ Nigella papillosa 'Delft Blue'|Delft Blue love-in-a-mist, Delft Blue nigella|lea
 Nigella papillosa|Spanish fennel flower, Nigella hispanica of gardens|leafy|cut|3|D|green||star|violet|5-9|1.8|0.7|2.3|||cutflower native-eu z2-11
 Nigella orientalis|yellow fennel flower, oriental nigella|leafy|cut|3|D|green||star|yellow|5-9|1.6|0.7|2|||cutflower native-eu native-as z2-11
 Nigella orientalis 'Transformer'|Transformer love-in-a-mist, Transformer nigella|leafy|cut|3|D|green||star|yellow|5-9|1.6|0.7|1.8|||cutflower native-eu z2-11
-Nigella bucharica|Bokhara love-in-a-mist, Blue Stars nigella|leafy|cut|3|D|green||star|blue|5-9|0.9|0.7|1.2|||cutflower native-eu native-as z2-11
+Nigella bucharica|Bokhara love-in-a-mist, Blue Stars nigella|leafy|cut|3|D|green||star|blue|5-9|0.9|0.7|1.2|||cutflower native-as z2-11
 Delphinium ajacis 'Sublime Lilac'|Sublime Lilac larkspur|leafy|cut|3|D|green||spike|lavender|5-8|3.6|0.8|4|||cutflower toxic native-eu z2-11
 Delphinium ajacis 'Sublime White'|Sublime White larkspur|leafy|cut|3|D|green||spike|white|5-8|3.6|0.8|4|||cutflower toxic native-eu z2-11
 Delphinium ajacis 'QIS White'|QIS White larkspur|leafy|cut|3|D|green||spike|white|5-8|3.6|0.8|4|||cutflower toxic native-eu z2-11
@@ -5373,8 +5373,8 @@ Tritonia 'Princess Beatrix'|Princess Beatrix flame freesia, Princess Beatrix tri
 Tritonia 'Isabella'|Isabella flame freesia, Isabella tritonia|bulb|sword|8|D|green||cup|pink|5-6|1|0.3|1.2|||pot cutflower native-af z8-10
 Tritonia crocata 'Tangerine'|Tangerine flame freesia, Tangerine tritonia|bulb|sword|8|D|green||cup|apricot|5-6|0.7|0.3|0.8|||pot cutflower native-af z8-10
 Tritonia 'Rosy Picture'|Rosy Picture flame freesia, Rosy Picture tritonia|bulb|sword|8|D|green||cup|pink|5-6|1|0.3|1.2|||pot cutflower native-af z8-10
-Tritonia gladiolaris|pencilled tritonia, Tritonia lineata|bulb|sword|8|D|green||cup|yellow|10-11|1.1|0.3|1.5|||pot cutflower native-af z9-10
-Tritonia deusta|black-eyed tritonia|bulb|sword|8|D|green||cup|orange|9-10|0.8|0.3|1|||pot cutflower native-af z9-10
+Tritonia gladiolaris|pencilled tritonia, Tritonia lineata|bulb|sword|8|D|green||cup|yellow|4-5|1.1|0.3|1.5|||pot cutflower native-af z9-10
+Tritonia deusta|black-eyed tritonia|bulb|sword|8|D|green||cup|orange|3-4|0.8|0.3|1|||pot cutflower native-af z9-10
 Eucomis 'Aloha Lily Leia'|Aloha Lily Leia pineapple lily, Aloha Lily Leia eucomis, Aloha Leia pineapple lily|bulb|strap|9|D|green||spike|magenta|7-9|0.8|1.3|0.9|||pot cutflower native-af z7-10
 Eucomis 'Aloha Lily Maui'|Aloha Lily Maui pineapple lily, Aloha Lily Maui eucomis|bulb|strap|9|D|green||spike|white|7-9|0.8|1.3|0.9|||pot cutflower native-af z7-10
 Eucomis 'Aloha Lily Kona'|Aloha Lily Kona pineapple lily, Aloha Lily Kona eucomis|bulb|strap|9|D|green||spike|purple|7-9|0.9|1.3|1|||pot cutflower native-af z7-10

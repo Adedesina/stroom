@@ -8,7 +8,9 @@ Every plant with a name can be found in Stroom, seen beside a person, turned in 
 - **Form, leaf, flower, season and size:** rows of our own (`tools/plants/rows`), written from general knowledge by a team of agents and checked by machine for form and for impossible sizes. **Recalled, to verify.** They are typical sizes, not a promise: the sheet of each plant says so.
 - **Not used:** Trefle's database. Its licence (ODbL) asks that everything built on it is shared the same way.
 
-62,210 plants have a row of their own: 27,937 species, 33,158 garden varieties, and forms and subspecies. 5,040 genera and every family have one too. So of all species 317,844 are grown from their genus and 20,029 from their family. Of the species with a row, 27,497 could be held against what Kew says of how they live; ten differed, and in those the row was right (a climbing paper mulberry, a rowan that lies on the ground).
+77,724 plants have a row of their own: 33,061 species, 43,303 garden varieties, and forms and subspecies. 5,040 genera and every family have one too. So of all species 313,162 are grown from their genus and 19,587 from their family. Of the species with a row, 27,497 could be held against what Kew says of how they live; ten differed, and in those the row was right (a climbing paper mulberry, a rowan that lies on the ground).
+
+Every list was written by one reader and is being read again by another, who mends rows, looks up heights and adds what was missed. Sizes that no source gave are estimates from the plant's nearest relatives. The app says so on every sheet: typical sizes, to check with a nursery.
 
 True mosses are not on Kew's list, which has only plants with veins. The ones used in gardens and on roofs are in `s-mosses.txt`.
 
