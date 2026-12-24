@@ -1,0 +1,384 @@
+=tree|tree|round|oval|5|E|green|||||35|25|70|medium|brown|shade
+=shrub|shrub, bush|bush|oval|2.5|E|green|||||6|5|12|medium|brown|
+=shrub or tree|large shrub or small tree|multi|oval|3.5|E|green|||||15|12|30|medium|brown|
+=subshrub|subshrub, low woody plant|bush|oval|1.5|E|green||star|white|5-8|1.5|1.5|3|medium|brown|
+=perennial|perennial, hardy herb|clump|lance|5|D|green||star|white|5-8|1.5|1.2|3|||
+=annual|annual|leafy|lance|2|D|green||star|yellow|6-9|1|0.8|2.5|||
+=biennial|biennial|rosette|lance|7|D|green||spike|yellow|5-7|3|1.2|5|||
+=epiphyte|epiphyte, air plant|spray|strap|5|E|green||orchid|white|1-12|0.8|0.8|2|||pot
+=pseudobulbous epiphyte|epiphytic orchid with pseudobulbs|spray|strap|7|E|green||orchid|pink|1-12|1|0.9|2.5|||pot
+=tuberous geophyte|tuber plant, tuberous perennial|bulb|lance|7|D|green||star|white|4-6|1|0.6|2.5|||
+=bulbous geophyte|bulb, bulb plant|bulb|strap|10|D|green||lily|white|3-5|1|0.4|2.5|||
+=rhizomatous geophyte|rhizome plant, rhizomatous perennial|clump|lance|11|D|green||spike|white|5-8|2|1.8|5|||
+=climber|climber, vine|vine|heart|4|E|green|||||12|5|30|medium|green|
+=liana|liana, woody vine|vine|oval|5|E|green|||||25|8|65|medium|brown|
+=climbing shrub|climbing shrub|vine|oval|3.5|E|green|||||12|6|30|medium|brown|
+=scrambling shrub|scrambling shrub, bramble|arch|toothed|3|E|green|||||6|7|15|fast|brown|
+=bamboo|bamboo|bamboo|blade|6|E|green|||||20|10|40|fast|green|screen
+=succulent subshrub|low succulent|mound|thick|0.8|E|grey||star|pink|3-6|0.8|1|2|slow||pot
+=succulent shrub|succulent shrub|candelabra|none|0|E|green|||||5|4|10|slow|green|pot
+=succulent tree|succulent tree|candelabra|none|0|E|green|||||15|10|30|slow|green|
+=succulent perennial|succulent|aloe|thick|5|E|grey||spike|orange|2-5|0.8|0.8|2|slow||pot
+=lithophyte|lithophyte, rock plant|rosette|strap|6|E|green||star|white|1-12|0.7|0.8|1.8|||pot
+=helophyte|marsh plant, bog plant|erect|blade|24|D|green||spike|brown|6-8|2.5|1.5|6|||water
+=hydroperennial|water plant, floating-leaved plant|float|pad|4|D|green||star|white|6-9|0.3|2.5|0.6|||water
+=hydroannual|annual water plant|under|linear|2|D|green|||||1.5|1|3|||water
+=hemiparasite|mistletoe, half parasite|mound|lance|2|E|light|||||2|2|4|slow|green|
+=holoparasite|parasitic plant without leaves|bulb|none|0|D|red||spike|red|4-8|0.5|0.3|1|||
+=holomycotrophic|fungus-fed plant without leaves|bulb|none|0|D|silver||bell|white|7-9|0.4|0.15|0.8|||
+00|Epiphytic annual|annual
+01|Lignotuber shrub|shrub
+02|Lignotuber shrub or tree|shrub or tree
+03|Lignotuber tree|tree
+04|annual|annual
+05|annual bamboo|bamboo
+06|annual or biennial|biennial
+07|annual or helophyte|helophyte
+08|annual or lithophyte|lithophyte
+09|annual or perennial|perennial
+0a|annual or rhizomatous geophyte|rhizomatous geophyte
+0b|annual or shrub|shrub
+0c|annual or subshrub|subshrub
+0d|annual or tuberous geophyte|tuberous geophyte
+0e|annual, biennial or perennial|perennial
+0f|annual, biennial or subshrub|subshrub
+0g|annual, perennial or subshrub|subshrub
+0h|annual, subshrub or shrub|subshrub
+0i|bamboo|bamboo
+0j|biennial|biennial
+0k|biennial or perennial|perennial
+0l|biennial or shrub|shrub
+0m|biennial or subshrub|subshrub
+0n|bulbous geophyte|bulbous geophyte
+0o|bulbous geophyte or epiphyte|epiphyte
+0p|bulbous geophyte or helophyte|helophyte
+0q|bulbous hydrogeophyte|hydroperennial
+0r|caudex geophyte|tuberous geophyte
+0s|caudex pachycaul shrub|shrub
+0t|caudex shrub|shrub
+0u|caudex shrub or tree|shrub or tree
+0v|caudex subshrub|subshrub
+0w|caudex subshrub or shrub|subshrub
+0x|caudex tree|tree
+0y|climber|climber
+0z|climbing annual|climber
+10|climbing annual or biennial|climber
+11|climbing annual or perennial|climber
+12|climbing bamboo|bamboo
+13|climbing biennial|climber
+14|climbing bulbous geophyte|climber
+15|climbing caudex geophyte|climber
+16|climbing caudex tree|climber
+17|climbing epiphyte|climber
+18|climbing epiphyte or lithophyte|climber
+19|climbing helophyte|helophyte
+1a|climbing hemiparasite|hemiparasite
+1b|climbing herbaceous tree|climber
+1c|climbing herbaceous tree or liana|liana
+1d|climbing holomycotroph|climber
+1e|climbing holoparasite|holoparasite
+1f|climbing lithophyte|climber
+1g|climbing perennial|climber
+1h|climbing perennial or climbing chamaephyte|climber
+1i|climbing perennial or herbaceous tree|climber
+1j|climbing perennial or shrub|climber
+1k|climbing perennial or subshrub|climber
+1l|climbing rhizomatous geophyte|climber
+1m|climbing shrub|climbing shrub
+1n|climbing shrub or liana|climbing shrub
+1o|climbing shrub or tree|climbing shrub
+1p|climbing subshrub|climber
+1q|climbing subshrub or climbing shrub|climbing shrub
+1r|climbing subshrub or epiphyte|climber
+1s|climbing subshrub or shrub|climber
+1t|climbing subshrub or tree|climber
+1u|climbing succulent|succulent perennial
+1v|climbing tuberous geophyte|climber
+1w|climbing, sometimes tuberous shrub|climber
+1x|epiphyte|epiphyte
+1y|epiphyte or lithophyte|epiphyte
+1z|epiphyte or perennial|epiphyte
+20|epiphyte or subshrub|epiphyte
+21|epiphytic annual or subshrub|epiphyte
+22|epiphytic bulb geophyte|epiphyte
+23|epiphytic caudex subshrub|epiphyte
+24|epiphytic climbing shrub|climbing shrub
+25|epiphytic climbing subshrub|climber
+26|epiphytic hydrophyte|hydroperennial
+27|epiphytic liana|liana
+28|epiphytic or lithophytic chamaephyte|epiphyte
+29|epiphytic or lithophytic shrub|epiphyte
+2a|epiphytic or lithophytic tuberous geophyte|epiphyte
+2b|epiphytic perennial or subshrub|epiphyte
+2c|epiphytic rhizomatous geophyte|epiphyte
+2d|epiphytic rhizomatous subshrub|epiphyte
+2e|epiphytic scrambling subshrub|climber
+2f|epiphytic shrub|epiphyte
+2g|epiphytic shrub or tree|epiphyte
+2h|epiphytic subshrub|epiphyte
+2i|epiphytic subshrub or shrub|epiphyte
+2j|epiphytic subshrub or subshrub|epiphyte
+2k|epiphytic tuberous chamaephyte|epiphyte
+2l|epiphytic tuberous geophyte|epiphyte
+2m|geophyte|tuberous geophyte
+2n|helophyte|helophyte
+2o|helophyte or annual|helophyte
+2p|helophyte or epiphyte|helophyte
+2q|helophyte or hydroperennial|hydroperennial
+2r|helophyte or hydrosubshrub|hydroperennial
+2s|helophyte or lithophyte|helophyte
+2t|helophyte or perennial|helophyte
+2u|helophyte or rhizomatous hydrogeophyte|hydroperennial
+2v|helophyte or subshrub|helophyte
+2w|helophyte or tree|helophyte
+2x|helophyte or tuberous geophyte|helophyte
+2y|helophyte or tuberous subshrub|helophyte
+2z|hemiepiphyte|epiphyte
+30|hemiepiphytic caudex geophyte|epiphyte
+31|hemiepiphytic liana|liana
+32|hemiepiphytic perennial|epiphyte
+33|hemiepiphytic shrub|epiphyte
+34|hemiepiphytic shrub or tree|epiphyte
+35|hemiepiphytic subshrub|epiphyte
+36|hemiepiphytic subshrub or shrub|epiphyte
+37|hemiepiphytic tree|epiphyte
+38|hemillithophytic shrub|lithophyte
+39|hemillithophytic subshrub|lithophyte
+3a|hemimycotrophic annual|annual
+3b|hemimycotrophic rhizomatous geophyte|rhizomatous geophyte
+3c|hemimycotrophic tuberous geophyte|tuberous geophyte
+3d|hemiparasite|hemiparasite
+3e|hemiparasitic annual|hemiparasite
+3f|hemiparasitic annual or biennial|hemiparasite
+3g|hemiparasitic annual or perennial|hemiparasite
+3h|hemiparasitic biennial|hemiparasite
+3i|hemiparasitic biennial or perennial|hemiparasite
+3j|hemiparasitic climber|hemiparasite
+3k|hemiparasitic epiphyte|hemiparasite
+3l|hemiparasitic perennial|hemiparasite
+3m|hemiparasitic perennial or rhizome geophyte|hemiparasite
+3n|hemiparasitic shrub|hemiparasite
+3o|hemiparasitic subshrub|hemiparasite
+3p|hemiparasitic subshrub or shrub|hemiparasite
+3q|hemiparasitic tree|hemiparasite
+3r|herbaceous bamboo|bamboo
+3s|herbaceous shrub|shrub
+3t|herbaceous tree|tree
+3u|holomycotroph|
+3v|holomycotrophic annual|holomycotrophic
+3w|holomycotrophic geophyte|holomycotrophic
+3x|holomycotrophic perennial|holomycotrophic
+3y|holomycotrophic rhizomatous geophyte|holomycotrophic
+3z|holomycotrophic subshrub|holomycotrophic
+40|holomycotrophic tuberous geophyte|holomycotrophic
+41|holoparasite|holoparasite
+42|holoparasitic annual|holoparasite
+43|holoparasitic annual or biennial|holoparasite
+44|holoparasitic annual or perennial|holoparasite
+45|holoparasitic biennial|holoparasite
+46|holoparasitic chamaephyte|holoparasite
+47|holoparasitic epiphyte|holoparasite
+48|holoparasitic geophyte|holoparasite
+49|holoparasitic perennial|holoparasite
+4a|holoparasitic perennial or biennial|holoparasite
+4b|holoparasitic tuberous geophyte|holoparasite
+4c|hydroannual|hydroannual
+4d|hydroannual or helophyte|hydroannual
+4e|hydroannual or hydroperennial|hydroannual
+4f|hydroannual or hydrosubshrub|hydroannual
+4g|hydroannual or tuberous geophyte|hydroannual
+4h|hydroperennial|hydroperennial
+4i|hydroperennial or tuberous geophyte|hydroperennial
+4j|hydroshrub|hydroperennial
+4k|hydrosubshrub|hydroperennial
+4l|hydrosubshrub or helophyte|hydroperennial
+4m|hydrosubshrub or perennial|hydroperennial
+4n|hydrosubshrub or subshrub|hydroperennial
+4o|liana|liana
+4p|liana or rhizomatous geophyte|liana
+4q|liana or shrub|liana
+4r|liana or subshrub|liana
+4s|liana or tree|liana
+4t|lithophyte|lithophyte
+4u|lithophyte or annual|lithophyte
+4v|lithophyte or epiphyte|epiphyte
+4w|lithophyte or helophyte|helophyte
+4x|lithophyte or perennial|lithophyte
+4y|lithophyte or subshrub|lithophyte
+4z|lithophytic annual|lithophyte
+50|lithophytic subshrub|lithophyte
+51|lithophytic tuberous geophyte|lithophyte
+52|monocarpic lithophyte|lithophyte
+53|monocarpic perennial|perennial
+54|monocarpic perennial or epiphyte|epiphyte
+55|monocarpic perennial or lithophyte|lithophyte
+56|monocarpic perennial or subshrub|subshrub
+57|monocarpic shrub|shrub
+58|monocarpic shrub or tree|shrub or tree
+59|monocarpic tree|tree
+5a|pachycaul tree|tree
+5b|parasitic|
+5c|perennial|perennial
+5d|perennial or annual|perennial
+5e|perennial or bulbous geophyte|bulbous geophyte
+5f|perennial or climbing perennial|climber
+5g|perennial or epiphyte|epiphyte
+5h|perennial or geophyte|perennial
+5i|perennial or helophyte|helophyte
+5j|perennial or lithophyte|lithophyte
+5k|perennial or monocarpic perennial|perennial
+5l|perennial or pseudobulb subshrub|subshrub
+5m|perennial or rhizomatous geophyte|perennial
+5n|perennial or shrub|shrub
+5o|perennial or subshrub|subshrub
+5p|perennial or tree|tree
+5q|perennial or tuberous geophyte|tuberous geophyte
+5r|perennial, lithophyte or epiphyte|epiphyte
+5s|perennial, subshrub or shrub|subshrub
+5t|pseudobulbous epiphyte|pseudobulbous epiphyte
+5u|pseudobulbous epiphyte or geophyte|pseudobulbous epiphyte
+5v|pseudobulbous epiphyte or lithophyte|pseudobulbous epiphyte
+5w|pseudobulbous epiphyte or perennial|pseudobulbous epiphyte
+5x|pseudobulbous geophyte|tuberous geophyte
+5y|pseudobulbous geophyte or epiphyte|epiphyte
+5z|pseudobulbous geophyte or lithophyte|lithophyte
+60|pseudobulbous lithophyte|lithophyte
+61|pseudobulbous lithophyte or epiphyte|epiphyte
+62|pseudobulbous subshrub|subshrub
+63|rhizomatous epiphyte|epiphyte
+64|rhizomatous epiphyte or lithophyte|epiphyte
+65|rhizomatous geophyte|rhizomatous geophyte
+66|rhizomatous geophyte or epiphyte|epiphyte
+67|rhizomatous geophyte or helophyte|helophyte
+68|rhizomatous geophyte or lithophyte|lithophyte
+69|rhizomatous geophyte or subshrub|subshrub
+6a|rhizomatous hydrogeophyte|hydroperennial
+6b|rhizomatous hydrogeophyte or helophyte|hydroperennial
+6c|rhizomatous lithophyte|lithophyte
+6d|rhizomatous or tuberous geophyte|tuberous geophyte
+6e|rhizomatous perennial|perennial
+6f|rhizomatous shrub|shrub
+6g|rhizomatous subshrub|subshrub
+6h|rhizome lithophyte or epiphyte|epiphyte
+6i|scrambling annual|climber
+6j|scrambling annual or perennial|climber
+6k|scrambling annual or subshrub|climber
+6l|scrambling bamboo|bamboo
+6m|scrambling caudex geophyte|climber
+6n|scrambling epiphyte|climber
+6o|scrambling geophyte|climber
+6p|scrambling herbaceous tree|climber
+6q|scrambling perennial|climber
+6r|scrambling perennial or annual|climber
+6s|scrambling perennial or epiphyte|climber
+6t|scrambling perennial or subshrub|climber
+6u|scrambling perennial or tuberous geophyte|climber
+6v|scrambling rhizomatous geophyte|climber
+6w|scrambling semisucculent subshrub or shrub|succulent subshrub
+6x|scrambling shrub|scrambling shrub
+6y|scrambling shrub or liana|liana
+6z|scrambling shrub or tree|scrambling shrub
+70|scrambling subshrub|climber
+71|scrambling subshrub or climbing shrub|climbing shrub
+72|scrambling subshrub or liana|liana
+73|scrambling subshrub or lithophyte|climber
+74|scrambling subshrub or shrub|climber
+75|scrambling subshrub or tree|climber
+76|scrambling subshrub or tuberous geophyte|climber
+77|scrambling succulent|succulent perennial
+78|scrambling succulent shrub|succulent shrub
+79|scrambling succulent subshrub|succulent subshrub
+7a|scrambling succulent subshrub or shrub|succulent subshrub
+7b|scrambling succulent tuberous shrub|succulent perennial
+7c|scrambling tree|climber
+7d|scrambling tuberous geophyte|climber
+7e|semiaquatic annual|annual
+7f|semiaquatic subshrub|subshrub
+7g|semisucculent annual|succulent perennial
+7h|semisucculent annual or biennial|succulent perennial
+7i|semisucculent annual or subshrub|succulent perennial
+7j|semisucculent climber|succulent perennial
+7k|semisucculent epiphyte|succulent perennial
+7l|semisucculent liana|succulent perennial
+7m|semisucculent perennial|succulent perennial
+7n|semisucculent rhizomatous geophyte|succulent perennial
+7o|semisucculent shrub|succulent shrub
+7p|semisucculent shrub or tree|succulent shrub
+7q|semisucculent subshrub|succulent subshrub
+7r|semisucculent subshrub or epiphyte|succulent subshrub
+7s|semisucculent subshrub or shrub|succulent subshrub
+7t|semisucculent tree|succulent tree
+7u|semisucculent tuberous geophyte|succulent perennial
+7v|semisucculent tuberous shrub|succulent perennial
+7w|semisucculent tuberous subshrub|succulent perennial
+7x|shrub|shrub
+7y|shrub or liana|liana
+7z|shrub or tree|shrub or tree
+80|sometimes tuberous perennial|tuberous geophyte
+81|sometimes tuberous shrub|tuberous geophyte
+82|sometimes tuberous subshrub|tuberous geophyte
+83|sometimes tuberous subshrub or shrub|tuberous geophyte
+84|subshrub|subshrub
+85|subshrub or climbing shrub|climbing shrub
+86|subshrub or epiphyte|epiphyte
+87|subshrub or helophyte|helophyte
+88|subshrub or lithophyte|lithophyte
+89|subshrub or perennial|subshrub
+8a|subshrub or rhizomatous geophyte|subshrub
+8b|subshrub or rhizomatous subshrub|subshrub
+8c|subshrub or shrub|subshrub
+8d|subshrub or tree|shrub or tree
+8e|subshrub or tuberous geophyte|tuberous geophyte
+8f|subshrub, shrub or tree|shrub or tree
+8g|succulent|succulent perennial
+8h|succulent annual|succulent perennial
+8i|succulent annual or biennial|succulent perennial
+8j|succulent annual or subshrub|succulent perennial
+8k|succulent biennial|succulent perennial
+8l|succulent biennial or subshrub|succulent perennial
+8m|succulent bulbous geophyte|succulent perennial
+8n|succulent epiphyte|succulent perennial
+8o|succulent epiphyte or lithophyte|succulent perennial
+8p|succulent epiphytic subshrub|succulent perennial
+8q|succulent lithophyte|succulent perennial
+8r|succulent lithophyte or epiphyte|succulent perennial
+8s|succulent perennial|succulent perennial
+8t|succulent perennial or bulbous geophyte|succulent perennial
+8u|succulent perennial or chamaephyte|succulent perennial
+8v|succulent perennial or epiphyte|succulent perennial
+8w|succulent rhizomatous geophyte|succulent perennial
+8x|succulent shrub|succulent shrub
+8y|succulent shrub or tree|succulent shrub
+8z|succulent subshrub|succulent subshrub
+90|succulent subshrub or epiphyte|succulent subshrub
+91|succulent subshrub or lithophyte|succulent subshrub
+92|succulent subshrub or shrub|succulent subshrub
+93|succulent subshrub or tree|succulent subshrub
+94|succulent tree|succulent tree
+95|succulent tuberous geophyte|succulent perennial
+96|succulent tuberous shrub|succulent perennial
+97|succulent tuberous subshrub|succulent perennial
+98|succulent tuberous subshrub or shrub|succulent perennial
+99|succulent, somewhat tuberous subshrub|succulent perennial
+9a|tree|tree
+9b|tuberous epiphyte|epiphyte
+9c|tuberous epiphyte or lithophyte|epiphyte
+9d|tuberous geophyte|tuberous geophyte
+9e|tuberous geophyte or annual|tuberous geophyte
+9f|tuberous geophyte or epiphyte|epiphyte
+9g|tuberous geophyte or helophyte|helophyte
+9h|tuberous geophyte or lithophyte|lithophyte
+9i|tuberous geophyte or perennial|tuberous geophyte
+9j|tuberous geophyte or subshrub|tuberous geophyte
+9k|tuberous helophyte|helophyte
+9l|tuberous hydrogeophyte|hydroperennial
+9m|tuberous lithophyte|lithophyte
+9n|tuberous lithophyte or epiphyte|epiphyte
+9o|tuberous or rhizomatous geophyte|tuberous geophyte
+9p|tuberous perennial|tuberous geophyte
+9q|tuberous perennial or subshrub|tuberous geophyte
+9r|tuberous shrub|tuberous geophyte
+9s|tuberous shrub or tree|tuberous geophyte
+9t|tuberous subshrub|tuberous geophyte
+9u|tuberous subshrub or shrub|tuberous geophyte
+9v|tuberous tree|tuberous geophyte

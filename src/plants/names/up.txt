@@ -1,0 +1,6 @@
+=Upopion
+>cordatum=Thaspium trifoliatum var. trifoliatum;heterophylum=Thaspium trifoliatum var. trifoliatum;pinnatum=Thaspium trifoliatum var. trifoliatum;trifoliatum=Thaspium trifoliatum
+=Upudalia
+>pulchella=Eranthemum pulchellum
+=Upuna
+9awborneensis

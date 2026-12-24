@@ -7,6 +7,7 @@
 // Walls go out as extruded outlines with an axis, true arcs as arcs, openings as voids in their host with the door or window in them,
 // glass walls as an assembly of panes and members. Stroom measures in 6 in cells with y down the page; IFC here is in millimetres
 // with y up, so y changes sign (a flip of the page, not a mirror of the building). Checked by tests/ifc/verify.py with another library.
+import { plantIn } from './plants.js';
 import { isGrown, treeOf, treeSolids } from './trees.js';
 import { wallT, wallHs, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
 import { frame, subPath } from './openings.js';
@@ -382,8 +383,8 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   // ---- grown trees: IFC4 has no kind for a plant, so each is a geographic element that says VEGETATION, as IFC4.3 calls it ----
   for (const p of plan.trees || []) {
     const { at, stand, h: tall, T } = treeOf(p, state), key = `${lv}/tree/${p.f.id}`, f = place(st, w([at[0] * 12 / CELL_IN, at[1] * 12 / CELL_IN]), [1, 0], elev), S = treeSolids(p, state), of = (k) => S.filter((q) => q.what === k).map((q) => q.mesh);
-    const h = E('IfcGeographicElement', await G(key), null, L(p.def.name), null, L('VEGETATION'), f.h, faceted([...mesh(of('wood'), inchTo, f, 0), ...mesh(of('leaves'), inchTo, f, 0)]), new I.IfcIdentifier(p.f.id), I.IfcGeographicElementTypeEnum.USERDEFINED); made.push({ cls: 'IfcGeographicElement', id: p.f.id }); inStorey.push(h);
-    await facts(key, h, p.f.id, null, null, { Kind: 'tree', Height: tall * 12 * IN, Crown: Math.min(p.win, p.din) * IN, StandsAbove: stand * IN, Leaves: T.leaves.length, Placeholder: 'Typical size and habit of its kind: not a surveyed tree' }); await step();
+    const h = E('IfcGeographicElement', await G(key), null, L(p.def.name), p.f.plant ? L(String(p.f.plant).split('|')[0]) : null, L('VEGETATION'), f.h, faceted([...mesh(of('wood'), inchTo, f, 0), ...mesh(of('leaves'), inchTo, f, 0)]), new I.IfcIdentifier(p.f.id), I.IfcGeographicElementTypeEnum.USERDEFINED); made.push({ cls: 'IfcGeographicElement', id: p.f.id }); inStorey.push(h);
+    await facts(key, h, p.f.id, null, null, { Kind: p.f.plant ? 'plant' : 'tree', ...(plantIn(p.f) ? { Species: plantIn(p.f).name, ...(plantIn(p.f).common ? { CommonName: plantIn(p.f).common } : {}), ...(plantIn(p.f).fam ? { Family: plantIn(p.f).fam } : {}), GrownHeight: plantIn(p.f).h * 12 * IN, GrownWidth: plantIn(p.f).w * 12 * IN, FactsFrom: plantIn(p.f).from === 'own' ? 'its own' : `${plantIn(p.f).from} ${plantIn(p.f).of}`.trim() } : {}), Height: tall * 12 * IN, Crown: Math.min(p.win, p.din) * IN, StandsAbove: stand * IN, Leaves: T.leaves.length, Placeholder: 'Typical size and habit of its kind: not a surveyed tree' }); await step();
   }
   // the part of a cut that is near what it cuts, so that an opening does not reach across the building
   const nearTo = (m, rings, z0, z1) => { const B = raised(rings, z0, z1).filter((q) => !q.say); if (B.length !== 1) return m; const r = common(m, B[0]); return r.say || !r.t.length ? m : r; };

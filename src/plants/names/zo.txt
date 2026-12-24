@@ -1,0 +1,102 @@
+=Zoduba
+>masuca=Calanthe masuca
+=Zoegea
+04-leptaurea
+04dpurpurea
+04tcrinita
+>aristata=purpurea;baldschuanica=crinita;glabricaulis=crinita;mesopotamica=leptaurea;mianensis=leptaurea
+=Zoelleria
+>procumbens=Trigonotis procumbens
+=Zoellnerallium
+>andinum=Latace andina;serenense=Latace serenense
+=Zollernia
+7zsilicifolia
+7zwcowanii
+9awglabra;glaziovii;grandifolia;kanukuensis;magnifica;modesta;paraensis;surinamensis
+>discolor=glabra;falcata=glabra;houlletiana=ilicifolia;krukoffii=modesta;latifolia=ilicifolia;mocitayba=glabra;securidacifolia=ilicifolia;splendens=glabra;tango=Lecointea amazonica;ulei=paraensis;vogelii=ilicifolia
+=Zollikoferia
+>acanthodes=Launaea acanthodes;angustifolia=Launaea angustifolia;anomala=Launaea pumila;arabica=Launaea angustifolia;arborescens=Launaea arborescens;bornmuelleri=Launaea bornmuelleri;candolleana=Launaea mucronata subsp. mucronata;cassiniana=Launaea mucronata subsp. cassiniana;chondrilloides=Launaea fragilis subsp. fragilis;elquiensis=Malacothrix coulteri;fallax=Launaea procumbens;foxii=Launaea angustifolia;glomerata=Launaea capitata;hieracioides=Willemetia stipitata;korovinii=Launaea korovinii;leucodon=Launaea procumbens;longiloba=Launaea fragilis subsp. fragilis;massauensis=Launaea massauensis;mucronata=Launaea mucronata;nudicaulis=Launaea nudicaulis;oligocephala=Launaea oligocephala;peltidium=Willemetia stipitata subsp. stipitata;polyclada=Melanoseris polyclada;polydichotoma=Launaea polydichotoma;prenanthoides=Launaea brunneri;pumila=Launaea pumila;quercifolia=Launaea quercifolia;resedifolia=Launaea fragilis subsp. fragilis;secunda=Launaea secunda;spinosa=Launaea spinosa;stenocephala=Launaea stenocephala;stocksiana=Launaea stocksiana;tapetodes=Ixeris tapetodes;tenuiloba=Launaea fragilis subsp. tenuiloba
+=Zollikoferiastrum
+>brassicifolium=Cicerbita brassicifolia;polycladum=Melanoseris polyclada;takhtadzhianii=Lactuca takhtadzhianii
+=Zollingeria
+--wlaotica
+9awborneensis;dongnaiensis;macrocarpa
+>scandens=Aster verticillatus;triptera=Tristira triptera
+=Zombia
+7xsantillarum
+=Zombiana
+>africana=Rotula aquatica
+=Zombitsia
+>lucorum=Blastania lucorum
+=Zomicarpa
+9dspythonium
+9dwsteigeriana
+>riedeliana=pythonium
+=Zomicarpella
+65wamazonica;maculata
+=Zonablephis
+>polystachyus=Acanthus polystachyus
+=Zonanthemis
+>angustifolia=Hemizonia congesta subsp. lutescens;clementina=Deinandra clementina;corymbosa=Deinandra corymbosa
+=Zonanthus
+--wcubensis
+=Zonotriche
+5csbrunnea;decora;inamoena
+=Zoophora
+>atropurpurea=Orchis militaris subsp. militaris;rubella=Orchis militaris subsp. militaris
+=Zootrophion
+1xwaguirrei;alvaroi;anas-rostellum;antioquianum;argus;arrondeauanum;atropurpureum;beloglottis;dayanum;disciformis;dodsonii;eburneum;endresianum;erlangense;fasciferum;fenestratum;fritzwalteri;geometrizans;gracilentum;griffin;hirtzii;hypodiscus;ildephonsi;lappaceum;leonii;lilacinum;machaqway;mejiae;metornianum;muliebre;niveum;oblongifolium;rostrum;sauledae;serpentinum;stenanthum;stigianum;trivalve;vasquezii;virginalis;vulturiceps;williamsii;ximenae
+>moorei=hypodiscus;schenckii=fenestratum
+=Zornia
+--dsinaloensis
+--sacauensis;acuta;adenophora;albiflora;albolutescens;apiculata;arenicola;areolata;brevipes;cearensis;chaetophora;confusa;decussata;dichotoma;dyctiocarpa;fimbriata;floribunda;harmsiana;herbacea;laevis;lasiocarpa;macdonaldii;maritima;megistocarpa;melanocarpa;mitziana;oligantha;pallida;pedunculata;piurensis;prostrata;punctatissima;ramosa;reptans;songeensis;stirlingii;tenuifolia;thymifolia;venosa
+--wdisticha;filifoliola;myriadena;vaughaniana
+04sleptophylla;muelleriana;muriculata;papuensis;zollingeri
+04wglochidiata
+09dmilneana
+09sgibbosa
+5cscapensis;diphylla;durumuensis;microphylla;pratensis;puberula;quilonensis;reticulata;setosa;walkeri
+5ctbracteata
+5cuintecta;linearis
+5oslatifolia
+84safranioi;brasiliensis;burkartii;cryptantha;flemmingioides;gardneriana;grandiflora;hebecarpa;pardina;ramboiana;subsessilis;trachycarpa;ulei;vichadana;villosa
+84ucontorta;multinervosa;orbiculata
+84wcurvata;echinocarpa;glabra;guanipensis;sericea;virgata
+8csglaziovii
++capensis var. capensis;capensis var. tropica;diphylla var. pusilla;dyctiocarpa var. dyctiocarpa;dyctiocarpa var. filifolia;muelleriana subsp. congesta;muelleriana subsp. muelleriana;muriculata subsp. angustata;muriculata subsp. muriculata;pardina var. crinita;pardina var. pardina;pratensis subsp. barbata;pratensis subsp. pratensis;pratensis var. glabrior;prostrata var. macrantha;prostrata var. prostrata;setosa subsp. obovata;setosa subsp. setosa
+>amaralaensis=curvata;andicola=Amicia andicola;angustifolia=gibbosa;asperocarpa=stirlingii;baliensis=gibbosa;barbata=reticulata;biarticulata=glochidiata;canescens=Dracocephalum canescens;cantoniensis=gibbosa;ceylanica=diphylla;conjugata=diphylla;crinita=pardina var. crinita;cuyabensis=reticulata;disperma=Geissaspis cristata var. cristata;echinata=reticulata;elegans=Phyllodium elegans;filifolia=dyctiocarpa var. filifolia;gavilanesii=curvata;gemella=latifolia;glabella=diphylla;glauca=Phylacium bracteosum;gracilis=latifolia;graminea=gibbosa;harmsii=harmsiana;havanensis=reticulata;heterophylla=bracteata;inermis=reticulata;lanata=villosa;lelyi=durumuensis;linearifolia=Dracocephalum ruyschiana;linearifoliolata=trachycarpa;lutescens=Pycnospora lutescens;marajoara=guanipensis;maranhamensis=latifolia;nervata=albiflora;nuda=diphylla;nutans=Dracocephalum nutans;obovata=setosa subsp. obovata;ovata=reticulata;paniculata=virgata;partita=Dracocephalum austriacum;parviflora=Dracocephalum thymiflorum;peltata=Dracocephalum peltatum;perforata=glabra;pubescens=reticulata;pulchella=Phyllodium pulchellum;retropilosa=chaetophora;setifera=pratensis subsp. barbata;sloanei=myriadena;strobilifera=Flemingia strobilifera;subperforata=reticulata;surinamensis=latifolia;tetraphylla=myriadena;tropica=capensis var. tropica;venusta=diphylla;vestita=villosa;zeylonensis=diphylla
+=Zosima
+53tkorovinii;radians
+5ctgilliana
+5cuabsinthiifolia
+>anethifolia=Ducrosia anethifolia;bucharica=Semenovia bucharica;depauperata=Seseli pelliotii;dichotoma=Semenovia dichotoma;frigida=Semenovia frigida;heterodonta=Semenovia heterodonta;humilis=Pastinaca zozimoides;komarovii=Semenovia dasycarpa;lasiocarpa=Semenovia lasiocarpa;leiophylla=Pseudotrachydium kotschyi;nuttallii=Polytaenia nuttallii;orientalis=absinthiifolia;pamirica=Semenovia pamirica;pimpinelloides=Semenovia pimpinellioides;rubtzovii=Semenovia rubtzovii;subscaposa=Semenovia subscaposa;suffruticosa=Semenovia suffruticosa;tordyloides=Pilopleura tordyloides;tragioides=Semenovia tragioides;transcaspica=absinthiifolia;violacea=Philibertia gilliesii
+=Zostera
+6ascapensis
+6atasiatica;caespitosa;caulescens;japonica;marina;noltii;pacifica;tasmanica
+6aumucronata;muelleri;nigricaulis;polychlamys
++muelleri subsp. capricorni;muelleri subsp. muelleri;muelleri subsp. novazelandica
+>americana=japonica;angustifolia=marina;bullata=Halophila stipulacea;capricorni=muelleri subsp. capricorni;chilensis=nigricaulis;ciliata=Thalassodendron ciliatum;dubia=marina;emarginata=noltii;geojeensis=caespitosa;hornemanniana=marina;hornemannii=marina;latifolia=marina;maritima=marina;mediterranea=Cymodocea nodosa;minor=noltii;nana=noltii;nodosa=Cymodocea nodosa;novazelandica=muelleri subsp. novazelandica;oceanica=Posidonia oceanica;oregana=marina;pumila=noltii;serrulata=Oceana serrulata;stenophylla=marina;stipulacea=Halophila stipulacea;tridentata=Halodule uninervis;trinervis=noltii;uninervis=Halodule uninervis
+=Zosterella
+>dubia=Heteranthera dubia;longituba=Heteranthera dubia
+=Zosterophyllanthos
+>acestrophyllus=Pleurothallis acestrophylla;acutilabius=Pleurothallis acutilabia;adeleae=Pleurothallis adeleae;adelphe=Pleurothallis adelphe;adonis=Pleurothallis adonis;aguirrei=Pleurothallis aguirrei;allenii=Pleurothallis allenii;alopex=Pleurothallis alopex;altimonile=Pleurothallis altimonile;ambyx=Pleurothallis ambyx;antonensis=Pleurothallis bivalvis;apopsis=Pleurothallis apopsis;applanatus=Pleurothallis applanata;archidiaconi=Pleurothallis bivalvis;arctatus=Pleurothallis arctata;ascera=Pleurothallis ascera;asplundii=Pleurothallis asplundii;auritus=Pleurothallis aurita;batrachus=Pleurothallis batrachus;baudoensis=Pleurothallis baudoensis;belocardia=Pleurothallis belocardia;bivalvis=Pleurothallis bivalvis;blepharopetalus=Pleurothallis blepharopetala;bothros=Pleurothallis bothros;bovilingua=Pleurothallis bovilingua;bucculentus=Pleurothallis bucculenta;bulbosus=Pleurothallis bulbosa;callifer=Pleurothallis callifera;calogramma=Pleurothallis calogramma;calolalax=Pleurothallis calolalax;canaliger=Pleurothallis canaligera;canidentis=Pleurothallis canidentis;cardiochilus=Pleurothallis cardiochila;cardiocrepis=Pleurothallis cardiocrepis;cardiophylax=Pleurothallis cardiophylax;cardiostola=Pleurothallis cardiostola;cardiothallis=Pleurothallis cardiothallis;carnosus=Pleurothallis carnosa;carrenoi=Pleurothallis carrenoi;cassidata=Pleurothallis cassidata;cedrinorum=Pleurothallis cedrinorum;chama=Pleurothallis chama;chavezii=Pleurothallis chavezii;complanatus=Pleurothallis complanata;compressus=Pleurothallis compressa;conicostigma=Pleurothallis conicostigma;constricta=Pleurothallis constricta;convexus=Pleurothallis convexa;cordatus=Pleurothallis cordata;cordifolius=Pleurothallis cordifolia;coriacardia=Pleurothallis coriacardia;correllii=Pleurothallis correllii;corysta=Pleurothallis corysta;crateriformis=Pleurothallis crateriformis;crossotus=Pleurothallis crossota;crucifer=Pleurothallis crucifera;cubitorius=Pleurothallis cubitoria;cutucuensis=Pleurothallis cutucuensis;cyaneus=Pleurothallis cyanea;dariensis=Pleurothallis dariensis;deflexus=Pleurothallis deflexa;dejavu=Pleurothallis dejavu;depressa=Pleurothallis depressa;dewildei=Pleurothallis dewildei;diabolicus=Pleurothallis diabolica;dibolia=Pleurothallis dibolia;dilemma=Pleurothallis dilemma;dubbeldamii=Pleurothallis dubbeldamii;embreei=Pleurothallis cedrinorum;ensatus=Pleurothallis ensata;epiglottis=Pleurothallis epiglottis;erythrium=Pleurothallis erythrium;excavatus=Pleurothallis excavata;fornix=Pleurothallis calceolaris;fossulata=Pleurothallis fossulata;galerita=Pleurothallis galerita;ganymedes=Pleurothallis ganymedes;gargantua=Pleurothallis gargantua;geographicus=Pleurothallis geographica;giraffa=Pleurothallis giraffa;giraldoi=Pleurothallis giraldoi;glabra=Pleurothallis glabra;globosa=Pleurothallis globosa;gonioglossus=Pleurothallis sanchoi;grandiflorus=Pleurothallis grandiflora;granularis=Pleurothallis platysepala;hemileuca=Pleurothallis hemileuca;hoeijeri=Pleurothallis hoeijeri;homalanthus=Pleurothallis homalantha;horichii=Pleurothallis fantastica;ignivomi=Pleurothallis bivalvis;imperialis=Pleurothallis imperialis;index=Pleurothallis index;ionanthus=Pleurothallis tridentata;isthmicus=Pleurothallis isthmica;jaramilloi=Pleurothallis jaramilloi;jupiter=Pleurothallis jupiter;killipii=Pleurothallis killipii;lacerus=Pleurothallis lacera;lemniscifolius=Pleurothallis lemniscifolia;leucanthus=Pleurothallis leucantha;lilianiae=Pleurothallis bivalvis;lilijae=Pleurothallis lilijae;linguifer=Pleurothallis linguifera;loreae=Pleurothallis loreae;lunaris=Pleurothallis lunaris;macer=Pleurothallis macra;maduroi=Pleurothallis maduroi;magnipetalus=Pleurothallis magnipetala;mastodon=Pleurothallis mastodon;matudanus=Pleurothallis matudana;megaglossus=Pleurothallis megaglossa;megalorhina=Pleurothallis megalorhina;microcardia=Pleurothallis microcardia;millei=Pleurothallis millei;monocardius=Pleurothallis cordata;muriculatus=Pleurothallis muriculata;nephrocardius=Pleurothallis tridentata;nephroglossus=Pleurothallis nephroglossa;niesseniae=Pleurothallis paraniesseniae;nipterophyllus=Pleurothallis nipterophylla;nitidus=Pleurothallis nitida;northenae=Pleurothallis latipetala;nossax=Pleurothallis nossax;obpyriformis=Pleurothallis obpyriformis;octavioi=Pleurothallis octavioi;omoglossus=Pleurothallis omoglossa;oncoglossus=Pleurothallis oncoglossa;ortegae=Pleurothallis ortegae;oscarii=Pleurothallis oscarii;oxapampae=Pleurothallis oxapampae;palliolatus=Pleurothallis palliolata;panduratus=Pleurothallis pandurata;pansamalae=Pleurothallis pansamalae;paquishae=Pleurothallis paquishae;peculiaris=Pleurothallis peculiaris;pelicophorus=Pleurothallis pelicophora;penelops=Pleurothallis penelops;perijaensis=Pleurothallis perijaensis;peroniocephalus=Pleurothallis peroniocephala;perryi=Pleurothallis perryi;persimilis=Pleurothallis persimilis;phyllocardioides=Pleurothallis phyllocardioides;phyllocardius=Pleurothallis phyllocardia;phymatodeus=Pleurothallis phymatodea;pileata=Pleurothallis pileata;platypetala=Pleurothallis platypetala;platysepalus=Pleurothallis platysepala;portillae=Pleurothallis portillae;prolaticollaris=Pleurothallis prolaticollaris;pulvinipes=Pleurothallis macrocardia;radula=Pleurothallis radula;rectipetalus=Pleurothallis rectipetala;recurvatus=Pleurothallis recurvata;reginae=Pleurothallis reginae;reptans=Pleurothallis reptans;rhodoglossus=Pleurothallis rhodoglossa;rhopalocarpus=Pleurothallis cordata;ripleyi=Pleurothallis ripleyi;ruberrimus=Pleurothallis ruberrima;rubroinversus=Pleurothallis rubroinversa;rugosa=Pleurothallis rugosa;saccatilabius=Pleurothallis saccatilabia;sanchoi=Pleurothallis sanchoi;sannio=Pleurothallis sannio;sarcochilus=Pleurothallis sarcochila;scabrilinguis=Pleurothallis scabrilinguis;scurrula=Pleurothallis scurrula;semiscaber=Pleurothallis semiscabra;serricardia=Pleurothallis serricardia;sigynes=Pleurothallis sigynes;simulans=Pleurothallis simulans;siphoglossa=Pleurothallis siphoglossa;sotarae=Pleurothallis sotarae;sphaeranthus=Pleurothallis sphaerantha;stelidilabius=Pleurothallis stelidilabia;stellatus=Pleurothallis stellata;stenopetalus=Stelis sclerophylla;subtilis=Pleurothallis subtilis;tamaensis=Pleurothallis tamaensis;teaguei=Pleurothallis teaguei;telamon=Pleurothallis telamon;titan=Pleurothallis titan;tonduzii=Pleurothallis tonduzii;trachysepalus=Pleurothallis trachysepala;tragulosus=Pleurothallis tragulosa;transversilabius=Pleurothallis transversilabia;tridentatus=Pleurothallis tridentata;troglodytes=Pleurothallis troglodytes;tyrius=Pleurothallis tyria;undulatus=Pleurothallis undulata;valladolidensis=Pleurothallis valladolidensis;vinealis=Pleurothallis vinealis;volans=Pleurothallis volans;zarumae=Pleurothallis zarumae
+=Zosterospermon
+>gracile=Rhynchospora contracta
+=Zosterostylis
+>arachnites=Cryptostylis arachnites;filiformis=Cryptostylis filiformis;walkerae=Cryptostylis arachnites;zeylanica=Cryptostylis arachnites
+=Zotovia
+5caacicularis;colensoi
+5ctthomsonii
+=Zouchia
+>illyrica=Pancratium illyricum
+=Zoutpansbergia
+>caerulea=Callilepis caerulea
+=Zoysia
+5ctmacrantha;minima;pauciflora;× forbesiana
+5cwseslerioides
+5mtmacrostachya;sinica;× hondana
+5mwmatrella
+5ospacifica
+5otjaponica
++macrantha subsp. macrantha;macrantha subsp. walshii
+>aristata=matrella;brownii=macrantha subsp. macrantha;griffithiana=matrella;iodostachys=macrantha subsp. macrantha;koreana=japonica;liukiuensis=sinica;malaccensis=matrella;planifolia=pauciflora;pungens=matrella;rigida=Leptothrium rigidum;sedoides=macrantha subsp. macrantha;serrulata=matrella;setacea=matrella;tenuifolia=matrella;tremula=Sporobolus virginicus

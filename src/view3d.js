@@ -329,7 +329,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const trees = LA.furn.filter((p) => isGrown(p.f)).length;
       for (const p of LA.furn) {
         if (p.f.hide) continue;
-        if (isGrown(p.f)) { const q = treeOf(p, st), M = treeMeshes(q, y, { many: trees, tint: active && isSel(p.f.id) ? L.accent : null }); gFurn.add(...M); topFt = Math.max(topFt, y + q.stand / 12 + q.h); continue; }
+        if (isGrown(p.f)) { const q = treeOf(p, st), M = treeMeshes(q, y, { many: trees, tint: active && isSel(p.f.id) ? L.accent : null, month: st.site?.season ?? null }); gFurn.add(...M); topFt = Math.max(topFt, y + q.stand / 12 + q.h); continue; }
         const art = furnArt(p); if (art) { const o = keepMade(p, `lift${y}`, () => { const q = liftPiece(p, art, y, liftM, FT); return { segs: q.segs, parts: q.meshes.map((m) => ({ g: m.geometry, mat: Object.keys(liftM).find((n) => liftM[n] === m.material), cast: m.castShadow, takes: m.receiveShadow, order: m.renderOrder })) }; });
           for (const q of o.parts) { const m = new THREE.Mesh(q.g, liftM[q.mat]); m.castShadow = q.cast; m.receiveShadow = q.takes; m.renderOrder = q.order; gFurn.add(m); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); continue; }
         const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = Math.max(0.04, p.def.h / 12);

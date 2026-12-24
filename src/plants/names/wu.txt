@@ -1,0 +1,54 @@
+=Wuacanthus
+7xumicrodontus
+=Wuerschmittia
+>abyssinica=Lipotriche abyssinica
+=Wuerthia
+>elegans=Ixia polystachia
+=Wulfenia
+5ctbaldaccii;carinthiaca;glanduligera;orientalis
+>ageria=Paederota lutea;alpina=Veronica besseya;amherstiana=Wulfeniopsis amherstiana;blechicii=carinthiaca;bonarota=Paederota bonarota;bullii=Veronica bullii;chamaedrifolia=Paederota bonarota;cordata=Veronica californica;gymnocarpa=Veronica wyomingensis;himalaica=Kashmiria himalaica;houghtoniana=Veronica bullii;intermedia=Rhynchoglossum obliquum;lutea=Paederota lutea;major=Veronica missurica subsp. major;nepalensis=Wulfeniopsis nepalensis;notoniana=Rhynchoglossum notonianum;obliqua=Rhynchoglossum obliquum;pinnatifida=Veronica paysonii;plantaginea=Veronica plantaginea;reniformis=Veronica regina-nivalis;rotundifolia=Veronica regina-nivalis;rubra=Veronica rubra;wyomingensis=Veronica wyomingensis
+=Wulfeniopsis
+--tnepalensis
+5caamherstiana
+=Wulffia
+>angustifolia=Melanthera angustifolia;baccata=Tilesia baccata;blanchetii=Tilesia baccata var. baccata;capitata=Tilesia baccata var. baccata;debilis=Hymenostephium debile;deltoidea=Melanthera nivea;elongata=Tilesia baccata var. baccata;hastata=Melanthera nivea;havanensis=Tilesia baccata var. baccata;longifolia=Tilesia baccata var. baccata;macrocephala=Tilesia macrocephala;maculata=Tilesia baccata var. baccata;oblongifolia=Tilesia baccata var. baccata;platyglossa=Tilesia baccata var. baccata;quitensis=Tilesia baccata var. baccata;rubens=Tilesia rubens;salzmannii=Tilesia baccata var. baccata;scandens=Tilesia baccata var. baccata;sodiroi=Clibadium eggersii;stenoglossa=Tilesia baccata var. baccata;strigosa=Tilesia baccata var. baccata;suffruticosa=Tilesia baccata var. baccata;trujilloi=Tilesia macrocephala
+=Wulfhorstia
+>ekebergioides=Entandrophragma spicatum;spicata=Entandrophragma spicatum
+=Wullschlaegelia
+40waphylla;calcarata
+>paranaensis=Microchilus pedicellatus;ulei=Uleiorchis ulei
+=Wunderlichia
+---azulensis;bahiensis;cruelsiana;insignis;mirabilis;senae
+--wcapixaba
+>tomentosa=mirabilis
+=Wunschmannia
+>staminea=Amphilophium stamineum
+=Wuodendron
+9awpraecox
+=Wurdackanthus
+>argyreus=Symbolanthus argyreus;frigidus=Symbolanthus frigidus
+=Wurdackia
+>flabelliformis=Rondonanthus flabelliformis
+=Wurdastom
+7zwdorrii;lateriflora;sneidernii;subglabra
+9awbullata;cuatrecasasii;dudleyi;hexamera
+>ecuadorensis=sneidernii
+=Wurfbainia
+5mwbiflora;elegans;ellipticarpa;geostachyoides;graminea
+65uneoaurantiaca;quadratolaminaris
+65waromatica;bicorniculata;blumeana;compacta;glabrifolia;globosa;gracilis;hedyosma;longiflora;longiligularis;micrantha;microcarpa;mindanaensis;mollis;palawanensis;parviflora;rubrofasciata;schmidtii;staminidiva;tenella;testacea;uliginosa;vera;villosa;yingyongii
++villosa var. villosa;villosa var. xanthioides
+>jainii=aromatica
+=Wurmbea
+9ddaustralis;centralis;citrina;densiflora;deserticola;dioica;flavanthera;graniticola;inflata;inframediana;nilpinna;odorata;saccata;tenella
+9dsfluviatilis
+9dtburttii;elatior;novae-zelandiae;pusilla
+9duangustifolia;biglandulosa;burrowsii;calcicola;capensis;cernua;compacta;decumbens;dilatata;dolichantha;drummondii;elongata;glassii;hiemalis;inusta;kraussii;latifolia;marginata;minima;monantha;monopetala;punctata;pygmaea;recurva;robusta;sinora;spicata;stellata;stricta;tubulosa;uniflora;variabilis;viridiflora
+9dwtenuis
+9gumurchisoniana
++biglandulosa subsp. biglandulosa;biglandulosa subsp. flindersica;dioica subsp. alba;dioica subsp. brevifolia;dioica subsp. dioica;dioica subsp. lacunaria;latifolia subsp. latifolia;latifolia subsp. vanessae;spicata var. spicata;spicata var. ustulata;tenuis subsp. australis;tenuis subsp. goetzei;tenuis subsp. hamiltonii;tenuis subsp. tenuis
+>bergii=punctata;bullata=Aletris aurea;campanulata=spicata var. spicata;ciliata=punctata;conferta=spicata var. ustulata;dioicea=dioica;goetzei=tenuis subsp. goetzei;hamiltonii=tenuis subsp. hamiltonii;homblei=tenuis subsp. goetzei;humilis=dioica subsp. alba;longiflora=monopetala;pumila=capensis;purpurea=marginata;remota=capensis;revoluta=capensis;triquetra=stricta;truncata=monopetala;ustulata=spicata var. ustulata
+=Wurtzia
+>tetracocca=Margaritaria tetracocca
+=Wutongshania
+>guangdongensis=Cymbidium sinense

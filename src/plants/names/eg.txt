@@ -1,0 +1,26 @@
+=Egania
+>acerosa=Oriastrum acerosum;apiculata=Oriastrum apiculatum;appressa=Oriastrum revolutum;dioica=Oriastrum dioicum;pallida=Oriastrum acerosum;racemosa=Oriastrum acerosum;revoluta=Oriastrum revolutum
+=Eganthus
+>poeppigii=Minquartia guianensis
+=Egassea
+>laurentii=Oubanguia africana;laurifolia=Oubanguia laurifolia;pierreana=Scytopetalum pierreanum
+=Egena
+>emirnensis=Clerodendrum emirnense
+=Egenolfia
+>appendiculata=Bolbitis appendiculata;aspleniifolia=Bolbitis aspleniifolia;bipinnatifida=Bolbitis sinensis;crassifolia=Bolbitis sinensis;crenata=Bolbitis appendiculata;fengiana=Bolbitis fengiana;fluviatilis=Bolbitis rhizophylla;gaudichaudiana=Bolbitis appendiculata;hamiltoniana=Bolbitis appendiculata;intermedia=Bolbitis rhizophylla;keralensis=Bolbitis appendiculata;major=Bolbitis major;marginata=Bolbitis appendiculata;medogensis=Bolbitis medogensis;montana=Bolbitis appendiculata;nana=Blechnum chambersii;neglecta=Bolbitis rhizophylla;nodiflora=Bolbitis nodiflora;rhizophylla=Bolbitis rhizophylla;schottii=Bolbitis appendiculata;serrulata=Bolbitis rhizophylla;sinensis=Bolbitis sinensis;tonkinensis=Bolbitis tonkinensis;vivipara=Bolbitis nodiflora;× helferiana=Bolbitis × helferiana;× laxireticulata=Bolbitis × laxireticulata;× yunnanensis=Bolbitis × multipinna
+=Egeria
+>chilensis=Elodea potamogeton;densa=Elodea densa;heterostemon=Elodea heterostemon;matthewsii=Elodea potamogeton;najas=Elodea najas
+=Eggelingia
+2hwclavata;gabonensis;ligulifolia
+=Eggersia
+>buxifolia=Neea buxifolia
+=Egleria
+>fluctuans=Eleocharis fluctuans
+=Eglerodendron
+>pariry=Labatia pariry
+=Egletes
+---florida;humifusa;repens;tenuifolia
+--wprostrata
+04sviscosa
+04uliebmannii
+>arkansana=Aphanostephus skirrhobasis var. skirrhobasis;bellidiflora=prostrata;californica=Eriophyllum lanatum var. lanatum;commixta=florida;domingensis=prostrata;glabrata=prostrata;humilis=Aphanostephus ramosissimus var. humilis;ramosissima=Aphanostephus ramosissimus var. ramosissimus;texana=Aphanostephus skirrhobasis var. skirrhobasis

@@ -1,0 +1,117 @@
+=Tydaea
+>amabilis=Kohleria amabilis;ceciliae=Kohleria amabilis var. amabilis;elegans=Moussonia elegans;karsteniana=Kohleria amabilis var. bogotensis;lindeniana=Gloxinella lindeniana;lindenii=Gloxinella lindeniana;magnifica=Kohleria inaequalis var. inaequalis;ocellata=Kohleria inaequalis var. ocellata;pardina=Kohleria inaequalis var. ocellata;picta=Kohleria amabilis var. bogotensis;venosa=Kohleria amabilis var. amabilis;warszewiczii=Kohleria inaequalis var. inaequalis;× gigantea=Kohleria × gigantea;× hansteinii=Kohleria × hansteinii;× hillii=Kohleria × hillii;× hybrida=Isoloma × hybridum;× lenneana=Kohleria × lenneana;× ortgiesii=Kohleria × ortgiesii;× pulchra=Kohleria × pulchra;× pyramidalis=Kohleria × gigantea;× regelii=Isoloma bogotense f. regelii;× rossiana=Kohleria × rossiana
+=Tylanthera
+>cordata=Phyllagathis siamensis;tuberosa=Phyllagathis tuberosa
+=Tylanthus
+>abietinus=Phylica abietina;acerosus=Phylica ericoides var. ericoides;atratus=Phylica atrata;brevifolius=Phylica brevifolia;callosus=Phylica callosa;comosus=Phylica comosa;debilis=Phylica debilis;diosmoides=Phylica diosmoides;distichus=Phylica disticha;emirnensis=Phylica emirnensis;empetroides=Phylica disticha var. disticha;ericoides=Phylica ericoides;eriophoros=Phylica imberbis var. eriophoros;excelsus=Phylica excelsa;gracilis=Phylica gracilis;imberbis=Phylica ericoides var. zeyheri;lanceolatus=Phylica imberbis var. eriophoros;litoralis=Phylica litoralis;parviflorus=Phylica parviflora;retrorsus=Phylica retrorsa;rosmarinifolius=Phylica imberbis var. eriophoros;secundus=Phylica imberbis var. secunda;thunbergianus=Phylica thunbergiana;virgatus=Phylica virgata;willdenowianus=Phylica willdenowiana
+=Tylecarpus
+>andamanicus=Codiocarpus andamanicus;australis=Irvingbaileya australis;carolinensis=Medusanthera laxiflora;coriifolius=Medusanthera laxiflora;merrittii=Codiocarpus merrittii;papuanus=Medusanthera laxiflora;peekelii=Medusanthera laxiflora;samoensis=Medusanthera samoensis
+=Tylecodon
+--dcilliersii
+--ucelatus
+1uutenuis
+8xdpaniculatus
+8zdatropurpureus;aurusbergensis;bayeri;bleckiae;bodleyae;bruynsii;buchholzianus;cordiformis;decipiens;ellaphieae;florentii;grandiflorus;hallii;hirtifolius;longipes;nigricaulis;pearsonii;petrophilus;pusillus;racemosus;reticulatus;rubrovenosus;schaeferianus;striatus;torulosus;tribblei;tuberosus;ventricosus;viridiflorus;wallichii
+8zufaucium;fragilis;leucothrix;nolteei;occultans;peculiaris;pygmaeus;stenocaulis;suffultus;× fergusoniae
+92dkritzingeri
+92ucacalioides
+95dopelii;similis;singularis;sulphureus
+95ualbiflorus
+9ddectypus
++buchholzianus var. buchholzianus;buchholzianus var. fasciculatus;paniculatus subsp. glaucus;paniculatus subsp. paniculatus;reticulatus subsp. phyllopodium;reticulatus subsp. reticulatus;sulphureus var. armianus;sulphureus var. sulphureus;wallichii subsp. ecklonianus;wallichii subsp. wallichii
+>aridimontanus=schaeferianus;cremnophilus=ellaphieae;jarmilae=ventricosus;mallei=bayeri;papillaris=cacalioides;scandens=tenuis
+=Tyleria
+7xwaristata;bicarpellata;breweriana;grandiflora;linearis;pendula;terrae-humilis
+7zwapiculata;spathulata;tremuloidea
+9awfloribunda;phelpsiana;silvana;spectabilis
+=Tyleropappus
+>dichotomus=Calea spiralis
+=Tylloma
+>albiflorum=Oriastrum gnaphalioides;brachylepis=Chaetanthera frayjorgensis;ciliatum=Chaetanthera schroederi;eurylepis=Chaetanthera limbata;glabratum=Chaetanthera glabrata;gnaphalioides=Oriastrum minutum;involucratum=Chaetanthera lanata;lanatum=Chaetanthera lanata;limbatum=Chaetanthera limbata;minutum=Oriastrum minutum;pusillum=Oriastrum chilense;renifolium=Chaetanthera renifolia;rotundifolium=Chaetanthera glabrata;splendens=Chaetanthera splendens;stolpii=Chaetanthera glabrata;strictum=Chaetanthera limbata
+=Tylocarya
+>cylindrostachya=Fimbristylis nelmesii
+=Tylochilus
+>flavus=Cyrtopodium flavum
+=Tyloderma
+>praecelsa=Hylenaea praecelsa
+=Tylodontia
+1mscubensis
+1mwfuscula;stipitata;urceolata
+=Tyloglossa
+>acuminata=Justicia flava;chrysotrichoma=Justicia chrysotrichoma;ciliata=Justicia radicans;flexuosa=Poikilacanthus glandulosus;glandulosa=Justicia goianiensis;kotschyi=Justicia ladanoides;longipes=Asystasia intrusa;major=Justicia flava;minor=Justicia flava;palustris=Justicia flava;pubescens=Dicliptera capensis;rostrata=Justicia schimperiana subsp. schimperiana;schimperi=Justicia ladanoides;sexangularis=Justicia ladanoides
+=Tylomium
+>assurgens=Lobelia assurgens;conglobatum=Lobelia conglobata;flavescens=Lobelia conglobata;robustum=Lobelia robusta
+=Tylopetalum
+>abutiforme=Sciadotenia toxifera
+=Tylophora
+>acutipetala=Vincetoxicum biglandulosum;adalinae=Vincetoxicum sylvaticum;adnata=Vincetoxicum adnatum;afra=Vincetoxicum afrum;albida=Gymnema albidum;albiflora=Vincetoxicum sublanceolatum;amboinensis=Vincetoxicum amboinense;aneityensis=Vincetoxicum biglandulosum;anfracta=Vincetoxicum oblongum;angustifolia=Vincetoxicum angustifolium;anisotomoides=Vincetoxicum biglandulosum;anomala=Vincetoxicum anomalum;anthopotamica=Vincetoxicum anthopotamicum;arachnoidea=Vincetoxicum arachnoideum;arenicola=Vincetoxicum arenicola;argyi=Vincetoxicum floribundum;aristolochioides=Vincetoxicum aristolochioides;astephanoides=Vincetoxicum lii;asthmatica=Vincetoxicum indicum var. indicum;atrofolliculata=Vincetoxicum hirsutum;augustiniana=Vincetoxicum augustinianum;auriculata=Vincetoxicum sublanceolatum;badia=Vincetoxicum badium;balakrishnanii=Vincetoxicum balakrishnanii;balansae=Vincetoxicum kerrii;barbata=Vincetoxicum barbatum;belostemma=Vincetoxicum belostemma;benthamii=Vincetoxicum polyanthum;bifida=Vincetoxicum flexuosum var. perrottetianum;biglandulosa=Vincetoxicum biglandulosum;bilobata=Vincetoxicum bilobatum;blumei=Marsdenia stenocentra;bojeriana=Vincetoxicum sylvaticum;brackenridgei=Vincetoxicum biglandulosum;brassii=Vincetoxicum brassii;brevipes=Vincetoxicum brevipes;brownii=Vincetoxicum brownii;bukana=Vincetoxicum bukanum;calcarata=Heterostemma acuminatum;calcicola=Lygisma calcicola;cameroonica=Vincetoxicum cameroonicum;capparidifolia=Vincetoxicum capparidifolium;carnosa=Vincetoxicum flexuosum var. tenuis;cavaleriei=Cynanchum boudieri;celebica=Vincetoxicum celebicum;chingtungensis=Vincetoxicum chingtungense;chlorantha=Vincetoxicum villosum;chungii=Vincetoxicum floribundum;cinerascens=Vincetoxicum cinerascens;cirrosa=Pentatropis nivalis;cissoides=Vincetoxicum cissoides;clemensiae=Vincetoxicum clemensiae;coddii=Vincetoxicum coddii;coilolepis=Vincetoxicum indicum var. indicum;colorata=Vincetoxicum coloratum;congesta=Vincetoxicum leschenaultii;congoensis=Vincetoxicum tenuipedunculatum;congolana=Vincetoxicum congolanum;conspicua=Vincetoxicum conspicuum;cordata=Vincetoxicum cordatum;cordifolia=Vincetoxicum cordifolium;cordigera=Vincetoxicum cordatum;coriacea=Vincetoxicum confusum;corollae=Vincetoxicum lugardiae;costantiniana=Vincetoxicum costantinianum;crassifolia=Vincetoxicum crassifolium;crebriflora=Vincetoxicum polyanthum;cuspidata=Vincetoxicum oblongum;cycleoides=Vincetoxicum cycleoides;dahomensis=Vincetoxicum dahomense;dalatensis=Vincetoxicum dalatense;dalzellii=Vincetoxicum dalzellii;deightonii=Vincetoxicum oculatum;dickinsii=Vincetoxicum sublanceolatum;dielsii=Vincetoxicum flexuosum var. tenuis;dorgelonis=Vincetoxicum dorgelonis;dumetorum=Vincetoxicum dumetorum;elmeri=Vincetoxicum elmeri;enervis=Vincetoxicum biglandulosum;erecta=Vincetoxicum erectum;erubescens=Vincetoxicum iringensis;excisa=Vincetoxicum excisum;exilis=Vincetoxicum flexuosum var. perrottetianum;fasciculata=Vincetoxicum iphisia;filiformis=Hoya filiformis;flanaganii=Vincetoxicum flanaganii;flava=Vincetoxicum indicum var. glabrum;flavescens=Vincetoxicum indicum var. indicum;fleckii=Vincetoxicum fleckii;flexuosa=Vincetoxicum flexuosum;floribunda=Vincetoxicum floribundum;forrestii=Vincetoxicum gilbertii;gilletii=Vincetoxicum gilletii;glabra=Vincetoxicum renchangii;glabriflora=Vincetoxicum glabriflorum;glauca=Vincetoxicum cameroonicum;glauciramea=Vincetoxicum glaucirameum;globifera=Vincetoxicum globiferum;govanii=Vincetoxicum govanii;gracilenta=Vincetoxicum gracilentum;gracilis=Vincetoxicum tenuipedunculatum;gracillima=Vincetoxicum gracillimum;grandiflora=Vincetoxicum grandiflorum;guillauminiana=Leichhardtia guillauminiana;hainanensis=Lygisma inflexum;harmandii=Vincetoxicum harmandii;havilandii=Vincetoxicum havilandii;helferi=Vincetoxicum helferi;hellwigii=Vincetoxicum hellwigii;henryi=Vincetoxicum henryanum;heterophylla=Vincetoxicum heterophyllum;himalaica=Vincetoxicum himalaicum;hirsuta=Vincetoxicum hirsutum;hispida=Vincetoxicum hirsutum;hookeriana=Vincetoxicum hookerianum;hoyopsis=Vincetoxicum flexuosum var. tenuis;hui=Vincetoxicum hui;hybostemma=Vincetoxicum brevipes;incana=Leptadenia lanceolata subsp. lanceolata;indica=Vincetoxicum indicum;inhambanensis=Vincetoxicum inhambanense;insulana=Vincetoxicum insulicola;insulincola=Vincetoxicum biglandulosum;iphisia=Vincetoxicum iphisia;iringensis=Vincetoxicum iringensis;jacquemontii=Vincetoxicum hirsutum;japonica=Vincetoxicum sieboldii;javanica=Vincetoxicum javanicum;joloensis=Vincetoxicum joloense;juventas=Streptocaulon juventas;kenejiana=Vincetoxicum cissoides;kerrii=Vincetoxicum kerrii;koi=Vincetoxicum koi;labuanensis=Vincetoxicum indicum var. indicum;laevigata=Vincetoxicum confusum;laevis=Vincetoxicum globiferum;lancilimba=Vincetoxicum lancilimbum;lanyuensis=Vincetoxicum hirsutum;leptantha=Vincetoxicum leptanthum;liberica=Vincetoxicum oblongum;liebiana=Vincetoxicum liebianum;linearis=Vincetoxicum forsteri;liukiuensis=Vincetoxicum sieboldii;longifolia=Vincetoxicum longifolium;longipedicellata=Vincetoxicum renchangii;longipedunculata=Vincetoxicum heterophyllum;lugardiae=Vincetoxicum lugardiae;lui=Vincetoxicum lui;lutescens=Vincetoxicum indicum var. indicum;luzonica=Vincetoxicum flexuosum var. perrottetianum;lycioides=Vincetoxicum lycioides;macrantha=Stephanotis volubilis;macrobotrya=Vincetoxicum flexuosum var. flexuosum;macrophylla=Vincetoxicum erectum;matsumurae=Vincetoxicum matsumurae;maximowicziana=Vincetoxicum sublanceolatum;mayottae=Vincetoxicum anomalum;membranacea=Vincetoxicum membranaceum;membranifolia=Vincetoxicum bracteatum;merrillii=Vincetoxicum flexuosum var. perrottetianum;micrantha=Secamone elliptica subsp. elliptica;microstachys=Vincetoxicum microstachys;minahassae=Vincetoxicum minhassae;minima=Marsdenia minima;minutiflora=Vincetoxicum dahomense;miquelii=Vincetoxicum miquelianum;mollissima=Vincetoxicum hirsutum;multiflora=Vincetoxicum iphisia;nana=Vincetoxicum schneideri;neglecta=Vincetoxicum neglectum;nicobarica=Vincetoxicum nicobaricum;nikoensis=Vincetoxicum floribundum;oblonga=Vincetoxicum oblongum;obtusula=Vincetoxicum sublanceolatum;oculata=Vincetoxicum oculatum;oligophylla=Vincetoxicum oligophyllum;orthocaulis=Vincetoxicum congolanum;oshimae=Vincetoxicum oshimae;ovata=Vincetoxicum hirsutum;paniculata=Vincetoxicum paniculatum;panzhutenga=Vincetoxicum hirsutum;parviflora=Vincetoxicum philippicum;parvifolia=Vincetoxicum parvum;pauciflora=Vincetoxicum bracteatum;perakensis=Vincetoxicum cissoides;perlaxa=Vincetoxicum flexuosum var. tenuis;perrottetiana=Vincetoxicum flexuosum var. perrottetianum;physocarpa=Vincetoxicum physocarpum;picta=Vincetoxicum pictum;pierrei=Vincetoxicum pierrei;pilosa=Vincetoxicum thorelii;pilosissima=Vincetoxicum hirsutum;plagiopetala=Vincetoxicum oblongum;polyantha=Vincetoxicum flexuosum var. tenuis;powellii=Heterostemma samoense;pseudotenerrima=Vincetoxicum kerrii;pubescens=Vincetoxicum indicum var. indicum;punctata=Cosmostigma cordatum;purpurea=Vincetoxicum irrawadense;ramosii=Vincetoxicum elmeri;rechingeri=Vincetoxicum rechingeri;renchangii=Vincetoxicum renchangii;rhizophoretorum=Vincetoxicum rhizophoretorum;ridleyi=Lygisma flavum;riparia=Vincetoxicum potamophilum;rizalensis=Vincetoxicum flexuosum var. perrottetianum;rockii=Vincetoxicum josephrockii;rotundifolia=Vincetoxicum rotundifolium;rupestris=Vincetoxicum rupestre;rupicola=Vincetoxicum rupicola;samoensis=Heterostemma samoense;sarasinorum=Vincetoxicum sarasinorum;schmidtii=Vincetoxicum flexuosum var. tenuis;schumanniana=Dregea schumanniana;secamonoides=Vincetoxicum secamonoides;setosa=Vincetoxicum setosum;shikokiana=Vincetoxicum floribundum;silvestrii=Vincetoxicum silvestrii;silvestris=Vincetoxicum silvestre;simiana=Vincetoxicum simianum;smilacina=Vincetoxicum gilletii;sootepensis=Vincetoxicum sootepense;splendida=Vincetoxicum splendidum;squarrosa=Vincetoxicum globiferum;stelligera=Vincetoxicum erectum;stenoloba=Vincetoxicum tanakae;sublanceolata=Vincetoxicum sublanceolatum;subnuda=Sarcolobus subnudus;subramanii=Vincetoxicum subramanii;sui=Vincetoxicum sui;sulphurea=Sarcolobus retusus;sylvatica=Vincetoxicum sylvaticum;syringifolia=Vincetoxicum cordatum;taiwanensis=Vincetoxicum taiwanense;tanakae=Vincetoxicum tanakae;tannaensis=Vincetoxicum biglandulosum;tapeinogyne=Vincetoxicum biglandulosum;tenerrima=Vincetoxicum tenerrimum;tengii=Vincetoxicum tengii;tenuipedunculata=Vincetoxicum tenuipedunculatum;tenuis=Vincetoxicum flexuosum var. tenuis;tenuissima=Vincetoxicum flexuosum var. tenuis;tetrapetala=Vincetoxicum flexuosum var. tenuis;thwaitesii=Vincetoxicum cordifolium;tomentosa=Vincetoxicum indicum var. indicum;tonsa=Vincetoxicum glaucirameum;treubiana=Vincetoxicum cissoides;trichambon=Vincetoxicum trichambon;trichophylla=Vincetoxicum rotundifolium;tridactylata=Vincetoxicum tridactylatum;tsiangii=Vincetoxicum tsiangii;tuberculata=Vincetoxicum sinaicum;umbellata=Vincetoxicum umbelliferum;uncinata=Vincetoxicum uncinatum;urceolata=Vincetoxicum anomalum;velutina=Leichhardtia velutina;venulosa=Sarcolobus venulosus;villosa=Vincetoxicum villosum;vomitoria=Vincetoxicum indicum var. indicum;wallichii=Gongreos wallichii;whitfordii=Vincetoxicum flexuosum var. perrottetianum;williamsii=Vincetoxicum williamsii;woollsii=Vincetoxicum woollsii;yemensis=Vincetoxicum heterophyllum;yoshinagae=Vincetoxicum aristolochioides;yunnanensis=Vincetoxicum yunnanense;zenkeri=Vincetoxicum conspicuum;zeylanica=Vincetoxicum micranthum
+=Tylophoropsis
+>erubescens=Vincetoxicum iringensis;fleckii=Vincetoxicum fleckii;heterophylla=Vincetoxicum heterophyllum;yemensis=Vincetoxicum heterophyllum
+=Tylopsacas
+--wcuneata
+=Tylosema
+--dhumifusum
+--sangolense
+1vsfassoglense
+7ddesculentum
+7xdargenteum
+=Tylosepalum
+>aurantiacum=Trigonostemon aurantiacus
+=Tylosperma
+>cuneatum=Tylopsacas cuneata;lignosa=Argentina lignosa;sericophylla=Argentina sericophylla
+=Tylostemon
+>acutifolius=Beilschmiedia acuta;anacardioides=Beilschmiedia anacardioides;angustitepalus=Damburneya patens;asteranthus=Beilschmiedia corbisieri;barensis=Beilschmiedia barensis;batangensis=Beilschmiedia batangensis;caudatus=Beilschmiedia caudata;cinnamomeus=Beilschmiedia cinnamomea;confertus=Beilschmiedia gaboonensis;congestiflorus=Beilschmiedia congestiflora;corbisieri=Beilschmiedia corbisieri;crassifolius=Beilschmiedia crassifolia;crassipes=Beilschmiedia crassipes;cuspidatus=Beilschmiedia cuspidata;dinklagei=Beilschmiedia dinklagei;euryneurus=Beilschmiedia caudata;foliosus=Beilschmiedia foliosa;fruticosus=Beilschmiedia fruticosa;gaboonensis=Beilschmiedia gaboonensis;grandifolius=Beilschmiedia grandifolia;jabassensis=Beilschmiedia jabassensis;kamerunensis=Beilschmiedia mannii;kenyensis=Ocotea kenyensis;kweo=Beilschmiedia kweo;lancifolius=Beilschmiedia lancilimba;ledermannii=Beilschmiedia robynsiana;letestui=Beilschmiedia cinnamomea;longipes=Beilschmiedia mannii;macrophyllus=Beilschmiedia hutchinsoniana;mannii=Beilschmiedia mannii;membranaceus=Beilschmiedia membranifolia;minutiflorus=Beilschmiedia minutiflora;myrciifolius=Beilschmiedia myrciifolia;ndongensis=Beilschmiedia ndongensis;ngriki=Beilschmiedia jacques-felixii;nitidus=Beilschmiedia nitida;obscurus=Beilschmiedia gaboonensis;papyraceus=Beilschmiedia papyracea;preussii=Beilschmiedia preussii;sessilifolius=Beilschmiedia sessilifolia;staudtii=Beilschmiedia staudtii;talbotiae=Beilschmiedia talbotiae;ugandensis=Beilschmiedia ugandensis;zahnii=Beilschmiedia zahnii;zenkeri=Beilschmiedia zenkeri
+=Tylostigma
+5csherminioides;hildebrandtii;madagascariense;nigrescens;perrieri
+5cwfiliforme;foliosum;tenellum
++filiforme subsp. bursiferum;filiforme subsp. filiforme
+=Tylostylis
+>discolor=Callostylis rigida;pulchella=Callostylis pulchella;rigida=Callostylis rigida
+=Tylothrasya
+>petrosa=Paspalum foliiforme
+=Tympananthe
+>suberosa=Dictyanthus pavonii
+=Tynanthus
+4osfasciculatus;micranthus
+4owcognatus;croatianus;densiflorus;espiritosantensis;goudotianus;guatemalensis;labiatus;macranthus;panurensis;polyanthus;pubescens;sastrei;schumannianus
+>caryophylleus=polyanthus;elegans=cognatus;hyacinthinus=Bignonia hyacinthina;igneus=Pyrostegia venusta;lindmannii=polyanthus;myrianthus=polyanthus;villosus=polyanthus;weberbaueri=schumannianus
+=Tynus
+>ellipticus=Viburnum tinoides var. tinoides;lauriformis=Viburnum tinus;lucidus=Viburnum tinus;nudus=Viburnum nudum;rugosus=Viburnum rugosum
+=Typha
+2nselephantina
+2ntalbida;alekseevii;androssovii;angustifolia;azerbaijanensis;biarmica;changbaiensis;davidiana;ephemeroida;grossheimii;incana;joannis;kalatensis;kamelinii;komarovii;kozlovii;latifolia;laxmannii;lepechinii;lugdunensis;minima;orientalis;paludosa;przewalskii;sakhalinica;shipunovii;shuttleworthii;sinantropica;sistanica;tichomirovii;turcomanica;tzvelevii;valentinii;varsobica;yakutii;× argoviensis;× bavarica;× gezei;× glauca;× provincialis;× smirnovii;× soligorskiensis;× suwensis;× volgensis
+2nucapensis;domingensis;subulata
+2nwvembanada
+>abyssinica=domingensis;aequalis=domingensis;aethiopica=domingensis;ambigua=latifolia;americana=domingensis;angustata=angustifolia;angustissima=laxmannii;australis=domingensis;austro-orientalis=angustifolia;balansae=laxmannii;basedowii=domingensis;bethulona=shuttleworthii;bracteata=domingensis;brownii=domingensis;bungeana=laxmannii;caspica=latifolia;caucasica=laxmannii;crassa=latifolia;damiattica=domingensis;ehrenbergii=domingensis;elata=latifolia;elatior=angustifolia;elliptica=laxmannii;elongata=latifolia;engelmannii=latifolia;essequeboensis=domingensis;foveolata=angustifolia;gigantea=domingensis;glauca=angustifolia;haussknechtii=lugdunensis;intermedia=latifolia;japonica=orientalis;javanica=domingensis;juncea=laxmannii;juncifolia=laxmannii;krasnovae=latifolia;linnaei=angustifolia;macranthelia=domingensis;major=latifolia;maresii=elephantina;maxima=domingensis;media=angustifolia;minor=angustifolia;minuta=laxmannii;muelleri=orientalis;nana=laxmannii;pallida=minima;palustris=latifolia;pendula=latifolia;persica=shuttleworthii;poitiaei=laxmannii;pontica=angustifolia;remotiuscula=latifolia;rossica=latifolia;salgirica=domingensis;schimperi=elephantina;sibirica=latifolia;spathulifolia=latifolia;spiralis=domingensis;stenophylla=laxmannii;tenuifolia=domingensis;transsilvanica=shuttleworthii;truxillensis=domingensis;veresczaginii=laxmannii;zerovii=laxmannii;× kuzmiczevii=× glauca
+=Typhalaea
+>fruticosa=Pavonia fruticosa
+=Typhalea
+>castaneifolia=Pavonia castaneifolia;flavispina=Pavonia flavispina;fruticosa=Pavonia fruticosa;goudotiana=Pavonia pseudotyphalaea;intermedia=Pavonia intermedia;leucantha=Pavonia leucantha;malvacea=Pavonia sepium;microphylla=Pavonia martii;monatherica=Pavonia fruticosa;nemoralis=Pavonia nemoralis;peruviana=Pavonia peruviana;pseudotyphalaea=Pavonia pseudotyphalaea;spinifex=Pavonia spinifex;umbrosa=Pavonia schiedeana;varians=Pavonia varians;warmingiana=Pavonia peruviana
+=Typhoides
+>arundinacea=Phalaris arundinacea
+=Typhonium
+--welatum
+65uhunanense
+8awfultum
+9dsadnatum;aungmyintwinii;blumei;brevispadix;bulbiferum;cordifolium;cucullatum;digitatum;dongnaiense;echinulatum;edule;flagelliforme;gagnepainii;gallowayi;glaucum;gracile;griseum;hangiae;inopinatum;isaniorum;karsticola;medusae;muaklekense;orbifolium;pallescens;pedatisectum;pedunculatum;pottingeri;pusillum;ramosum;reflexum;rhizomatosum;roxburghii;sagaingense;sagittariifolium;saraburiense;sinhabaedyae;subglobosum;supraneeae;thatsonense;vinicolor;viridispathum;watanabei
+9dttrifoliatum
+9dubaoshanense;bognerianum;jinpingense;morangense;praecox
+9dwacetosella;albidinervium;albispathum;attapeuense;bachmaense;bicolor;circinnatum;conchiforme;corrugatum;culaochamense;filiforme;fornicatum;hayatae;huense;kbangense;khonkaenense;laoticum;lineare;obtusum;parvum;penicillatum;phuocbinhense;praelongum;smitinandii;stigmatilobatum;trilobatum;tubispathum;varians;vermiforme;vietnamense;violifolium
+>alismifolium=Lazarum alismifolium;alpinum=Sauromatum diversifolium;amboinense=roxburghii;angustilobum=Lazarum angustilobum;austrotibeticum=Sauromatum diversifolium;brevipes=Sauromatum brevipes;brevipilosum=Sauromatum brevipilosum;brownii=Lazarum brownii;calcicola=Sauromatum horsfieldii;cochinchinense=Arisarum vulgare subsp. vulgare;cochleare=Lazarum cochleare;crassifolium=Eminium lehmannii;crenatum=Theriophonum minutum;cuspidatum=flagelliforme;divaricatum=roxburghii;diversifolium=Sauromatum diversifolium;eliosurum=Lazarum eliosurum;fallax=Sauromatum horsfieldii;flagelliferum=flagelliforme;foliolosum=Sauromatum diversifolium;gaoligongense=Sauromatum gaoligongense;giganteum=Sauromatum giganteum;giraldii=Sauromatum giganteum;harpung=gracile;hastiferum=flagelliforme;hirsutum=Sauromatum hirsutum;hongyanense=Sauromatum horsfieldii;horsfieldii=Sauromatum horsfieldii;huegelianum=Sauromatum diversifolium;incurvatum=flagelliforme;javanicum=roxburghii;johnsonianum=Lazarum johnsonianum;jonesii=Lazarum jonesii;kerrii=Sauromatum horsfieldii;khandwaense=inopinatum;kunmingense=Sauromatum horsfieldii;larsenii=Sauromatum horsfieldii;liliifolium=Lazarum liliifolium;listeri=Sauromatum listeri;mangkamgense=Sauromatum diversifolium;millarii=Lazarum angustilobum;minutum=Theriophonum minutum;mirabile=Lazarum mirabile;mottleyanum=roxburghii;neogracile=gracile;nudibaccatum=Lazarum nudibaccatum;omeiense=Sauromatum horsfieldii;orixense=trilobatum;pedatum=Sauromatum horsfieldii;peltandroides=Lazarum peltandroides;praetermissum=Lazarum praetermissum;reinwardtianum=flagelliforme;russell-smithii=Lazarum russell-smithii;schottii=roxburghii;siamense=trilobatum;stoliczkae=Sauromatum giganteum;sylvaticum=flagelliforme;taylorii=Lazarum taylorii;tentaculatum=Sauromatum tentaculatum;triste=trilobatum;tuberculigerum=Pinellia ternata;venosum=Sauromatum venosum;weipanum=Lazarum weipanum;wilbertii=Lazarum wilbertii
+=Typhonodorum
+7xslindleyanum
+>madagascariense=lindleyanum
+=Tyrbastes
+5cuglaucescens
+=Tyria
+>myricifolia=Bernardia myricifolia;salapa=Macleania salapa
+=Tyrimnus
+--uleucographus
+=Tyrtamia
+>revoluta=Vitis vinifera
+=Tysonia
+>africana=Afrotysonia africana;glochidiata=Afrotysonia glochidiata;phyllostegia=Neotysonia phyllostegia
+=Tytonia
+>madagascariensis=Impatiens madagascariensis;natans=Hydrocera triflora;triflora=Hydrocera triflora
+=Tytthostemma
+>alsinoides=Stellaria alsinoides

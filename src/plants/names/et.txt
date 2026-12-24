@@ -1,0 +1,38 @@
+=Etaballia
+>dubia=Pterocarpus dubius;guianensis=Pterocarpus dubius;macrophylla=Inocarpus fagifer
+=Etericius
+--wparasiticus
+=Ethanium
+>africanum=Renealmia africana;aromaticum=Renealmia aromatica;bracteosum=Renealmia alpinia;breviscapum=Renealmia breviscapa;cincinnatum=Renealmia cincinnata;exaltatum=Renealmia alpinia;macranthum=Renealmia alpinia;mannii=Renealmia mannii;mexicanum=Renealmia mexicana;pacoseroca=Renealmia alpinia;racemosum=Renealmia breviscapa;sylvestre=Renealmia striata;thyrsodeum=Renealmia thyrsoidea
+=Etheiranthus
+>constrictus=Muscari comosum;jacquinii=Muscari neglectum;maritimus=Muscari maritimum;milleri=Muscari comosum
+=Etheosanthes
+>ciliata=Cyanotis ciliata
+=Ethesia
+>carnea=Justicia carnea;haalenbergensis=Ornithogalum haalenbergense;polyphlebia=Albuca prasina;prasina=Albuca prasina;tanquana=Ornithogalum tanquanum;xanthochlora=Ornithogalum xanthochlorum
+=Ethnora
+>maripa=Attalea maripa
+=Ethulia
+---acuminata;bicostata;burundiensis;faulknerae;greenwayi;luzonica;ngorongoroensis;paucifructa;rhizomata;ruhudjiensis;scheffleri;triflora;vernonioides
+--sgracilis
+04sconyzoides
++bicostata subsp. bicostata;bicostata subsp. meruensis;conyzoides subsp. conyzoides;conyzoides subsp. kraussii;vernonioides subsp. mufindiensis;vernonioides subsp. vernonioides
+>ageratoides=Alomia ageratoides;alata=Litogyne gariepina;angustifolia=conyzoides subsp. conyzoides;aquatica=Adenostemma viscosum;auriculata=Dichrocephala integrifolia subsp. integrifolia;bechioides=Vernonia diversifolia subsp. bechioides;bidentis=Flaveria bidentis;brasiliensis=Epaltes brasiliensis;corymbosa=conyzoides subsp. conyzoides;cunninghamii=Epaltes cunninghamii;divaricata=Brachyscome assamica;divergens=Laggera alata;gariepina=Litogyne gariepina;glomerata=Dichrocephala integrifolia subsp. integrifolia;integrifolia=Dichrocephala integrifolia;involucrata=Centratherum repens;kraussii=conyzoides subsp. kraussii;megacephala=conyzoides subsp. conyzoides;megapolitana=conyzoides subsp. conyzoides;monocephala=Bothriocline monocephala;nepalensis=Grangea maderaspatana;paniculata=Dichrocephala integrifolia subsp. integrifolia;parviflora=conyzoides subsp. conyzoides;pubescens=Gutenbergia pubescens;ramosa=conyzoides subsp. conyzoides;repanda=Helenium glaucum;rueppellii=Gutenbergia rueppellii var. rueppellii;sinapifolia=Dichrocephala integrifolia subsp. integrifolia;sparganophora=Struchium sparganophorum;struchium=Struchium sparganophorum;uniflora=Sclerolepis uniflora
+=Ethuliopsis
+>cunninghamii=Epaltes cunninghamii;dioica=Epaltes cunninghamii
+=Etiosedum
+>annuum=Sedum annuum
+=Etlingera
+--waculeatissima;dostseiana
+5mwpenicillata
+65wacanthodes;alba;albolutea;amomoides;angustifolia;anthokophinos;apus-hang;araneosa;aulocheilos;aurantia;australasica;baculutea;balikpapanensis;baramensis;barioensis;belalongensis;bicolor;biloba;borealis;brachychila;brevilabrum;bromeliopsis;bullata;bulusanensis;burttii;calobates;calophrys;calycina;canarina;caudata;caudiculata;cevuga;chlorodonta;chrysantha;coccinea;comosa;corneri;corrugata;crispata;cylindrica;dalican;dekockii;densiuscula;dictyota;diepenhorstii;doliiformis;eburnea;echinulata;elatior;elegans;elliptica;facifera;fenzlii;fimbriobracteata;flavovirens;flexuosa;foetens;frederikii;fulgens;goliathensis;gracilis;grallata;grandiflora;grandiligulata;hamiguitanensis;harmandii;heliconiifolia;hemisphaerica;heyneana;hyalina;insolita;inundata;isip;kenyalang;labellosa;lacerata;lagarophylla;latifolia;linearifolia;linguiformis;littoralis;loerzingii;longifolia;longipetala;longipetiolata;loroglossa;maingayi;mamasarum;megalocheilos;mendumiae;metriocheilos;minor;moluccana;mucida;mucronata;muriformis;nasuta;newmanii;novoguineensis;orbiculata;orophila;otiolophos;palangkensis;pauciflora;pausodipsus;pavieana;peekelii;philippinensis;pilosa;polyantha;polycarpa;poulsenii;pubescens;pubimarginata;punicea;purpurea;pyramidosphaera;rosamariae;rubroloba;rubromarginata;sanguinea;sarasinorum;sayapensis;sericea;serrata;sessilanthera;solaris;sorsogonensis;spinulosa;stenophylla;steringophora;sublimata;subterranea;subulicalyx;subviridis;tjiasmantoi;translucens;triorgyalis;tubilabrum;urophylla;valida;velutina;venusta;versteegii;vestita;walang;xanthantha;xanthoparyphe;yessiae;yunnanensis
++brachychila var. brachychila;brachychila var. vinosa;heliconiifolia subsp. heliconiifolia;heliconiifolia subsp. leucocheilos;nasuta var. nasuta;nasuta var. reticulata;pavieana subsp. hirticalyx;pavieana subsp. pavieana;polycarpa subsp. ligulata;polycarpa subsp. polycarpa;velutina subsp. longipedunculata;velutina subsp. velutina
+>muluensis=pubescens;pandanicarpa=fimbriobracteata;parva=brachychila var. brachychila;pieei=triorgyalis;rosea=alba;rubrolutea=megalocheilos;rubrostriata=subterranea;sphaerocephala=metriocheilos;sulfurea=littoralis;terengganuensis=corneri
+=Etorloba
+>caerulea=Jacaranda caerulea
+=Etornotus
+>papilionaceus=Schweinfurthia papilionacea;persicus=Schweinfurthia papilionacea
+=Etoxoe
+>aromatica=Astrantia carniolica
+=Etubila
+>brasiliensis=Psittacanthus brasiliensis;dichotoma=Aetanthus nodosus;ferruginea=Scurrula ferruginea;longiflora=Dendrophthoe longiflora;maculata=Dendrophthoe pentandra

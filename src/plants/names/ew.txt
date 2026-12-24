@@ -1,0 +1,10 @@
+=Ewaldia
+>ferruginea=Begonia rufa;lobata=Begonia rufa
+=Ewartia
+---meredithae;nubigena;planchonii
+--tcatipes
+>sinclairii=Ewartiothamnus sinclairii
+=Ewartiothamnus
+--tsinclairii
+=Ewyckia
+>caerulea=Pternandra coerulescens;capitellata=Pternandra coerulescens;cordata=Pternandra cogniauxii;cyanea=Pternandra coerulescens;echinata=Pternandra echinata;galeata=Pternandra galeata var. galeata;jackiana=Pternandra coerulescens;korthalsiana=Pternandra tuberculata;latifolia=Pternandra coerulescens;medinilliformis=Pternandra coerulescens;paniculata=Pternandra coerulescens;tuberculata=Pternandra tuberculata

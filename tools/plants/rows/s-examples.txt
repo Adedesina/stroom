@@ -1,0 +1,6 @@
+Acer palmatum 'Bloodgood'|Bloodgood Japanese maple, red Japanese maple|multi|lacemaple|3|D|purple|crimson||||15|15|20|slow|grey|z5-8 native-as
+Quercus alba|white oak|spread|oak|6|D|green|purple|catkin|green|5|70|70|100|slow|pale|shade street native-na z3-9
+Hydrangea macrophylla|bigleaf hydrangea, mophead hydrangea, hortensia|mound|toothed|6|D|green||ball|blue|6-8|5|5|7|medium|brown|z6-9 native-as toxic
+Monstera deliciosa|Swiss cheese plant, monstera|petiole|split|20|E|dark||spathe|cream|6-8|6|5|10|medium||indoor pot toxic z10-12 native-na
+Salvia rosmarinus|rosemary, Rosmarinus officinalis, romero|bush|needle|1|E|grey||lip|blue|3-6|4|4|6|medium|brown|herb edible hedge native-eu z7-10
+Miscanthus sinensis 'Gracillimus'|maiden grass, eulalia|fountain|blade|36|D|green|gold|plume|silver|9-11|6|4|7|||z5-9 native-as

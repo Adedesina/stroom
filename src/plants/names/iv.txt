@@ -1,0 +1,25 @@
+=Iva
+---asperifolia;axillaris;cheiranthifolia;corbinii;frutescens;hayesiana;imbricata;microcephala
+--tannua
+--utexensis
++annua var. annua;annua var. caudata;annua var. macrocarpa;asperifolia var. angustifolia;asperifolia var. asperifolia;axillaris var. axillaris;axillaris var. parvifolia;frutescens subsp. frutescens;frutescens subsp. oraria
+>acerosa=Euphrosyne acerosa;ambrosiifolia=Hedosyne ambrosiifolia;angustifolia=asperifolia var. angustifolia;caudata=annua var. caudata;ciliata=annua var. annua;dealbata=Euphrosyne dealbata;foliolosa=axillaris var. axillaris;integrifolia=imbricata;monophylla=Ambrosia artemisiifolia;nevadensis=Euphrosyne nevadensis;oraria=frutescens subsp. oraria;paniculata=Euphrosyne xanthiifolia;pedicellata=Euphrosyne xanthiifolia;xanthiifolia=Euphrosyne xanthiifolia
+=Ivania
+5cdcremnophila
+5ctjuncalensis
+=Ivanjohnstonia
+--ajaunsariensis
+=Ivesia
+>alpicola=Potentilla gordonii var. alpicola;aperta=Potentilla aperta;argyrocoma=Potentilla argyrocoma;arizonica=Potentilla osterhoutii var. osterhoutii;baileyi=Potentilla baileyi;beneolens=Potentilla baileyi var. beneolens;callida=Potentilla callida;campestris=Potentilla campestris;chaetophora=Potentilla gordonii var. gordonii;chandleri=Potentilla muirii;cryptocaulis=Potentilla cryptocaulis;depauperata=Potentilla multifoliolata;eremica=Potentilla kingii var. eremica;gordonii=Potentilla gordonii;gracilis=Potentilla newberryi;jaegeri=Potentilla jaegeri;kingii=Potentilla kingii;lemmonii=Potentilla crinita;longibracteata=Potentilla longibracteata;lycopodioides=Potentilla lycopodioides;megalopetala=Potentilla lycopodioides var. megalopetala;mollis=Potentilla campestris;muirii=Potentilla muirii;multifoliolata=Potentilla multifoliolata;mutabilis=Potentilla sabulosa;paniculata=Potentilla paniculata;patellifera=Potentilla patellifera;pickeringii=Potentilla pickeringii;pinnatifida=Potentilla plattensis;pityocharis=Potentilla pityocharis;purpurascens=Potentilla purpurascens;pygmaea=Potentilla nubigena;rhypara=Potentilla rhypara;sabulosa=Potentilla sabulosa;sanlotinoides=Potentilla santolinoides;santolinoides=Potentilla santolinoides;saxosa=Potentilla saxosa;scandularis=Potentilla lycopodioides var. scandularis;sericoleuca=Potentilla sericoleuca;setosa=Potentilla setosa;shockleyi=Potentilla shockleyi;tridentata=Potentilla tilingii var. tilingii;tweedyi=Potentilla tweedyi;unguiculata=Potentilla unguiculata;utahensis=Potentilla utahensis;webberi=Potentilla webberi
+=Ivira
+>pruriens=Sterculia pruriens
+=Ivodea
+--scordata;moheliensis;occidentalis;petrae;ravelonarivoi;toliarensis
+--wacuminata;ankeranensis;antilahimenae;aymoniniana;capuronii
+7xdreticulata
+7xsmayottensis
+7xwnana
+7zsdecaryana;lanceolata;menabeensis;trichocarpa
+7zwchoungiensis;confertifolia;cristata;mahanarica;sahafariensis
+9asmacrocarpa;mahaboensis;mananarensis;razakamalalae
+9awalata;analalavensis;delphinensis

@@ -1,0 +1,457 @@
+Acanthaceae|acanthus family, bear's breeches family, shrimp plant family|bush|oval|4|E|dark||trumpet|purple|1-12|2.5|2|5|medium|green|z10-12
+Achariaceae|chaulmoogra family|round|oval|7|E|green|||||30|20|60|medium|brown|z10-12
+Achatocarpaceae|snake-eyes family, achatocarpus family|open|oval|2|D|green|||||10|8|20|medium|grey|native-na native-sa z9-12
+Acoraceae|sweet flag family, calamus family|clump|sword|24|D|green|||||2|1.5|4|||water z4-11
+Actinidiaceae|kiwifruit family, Chinese gooseberry family|round|toothed|9|E|green||cup|white|1-12|18|14|35|medium|brown|z10-12
+Aextoxicaceae|olivillo family|round|oval|2.7|E|dark|||||35|20|65|slow|grey|native-sa z8-10
+Aizoaceae|ice plant family, living stone family, Mesembryanthemaceae|mat|thick|1|E|grey||daisy|magenta|3-6|0.6|1.3|1.5|medium||pot groundcover native-af z9-11
+Akaniaceae|turnipwood family, bretschneidera family|round|pinnate|20|E|green||panicle|pink|3-5|30|18|50|medium|grey|z9-11
+Alismataceae|water plantain family, arrowhead family|petiole|arrow|8|D|green||star|white|6-9|2|1.5|4|||water z5-11
+Alseuosmiaceae|toropapa family, alseuosmia family|bush|spoon|3|E|green||trumpet|pink|3-6|2.5|2|5|slow|brown|z8-10
+Alstroemeriaceae|Peruvian lily family, alstroemeria family|leafy|lance|3|D|green||lily|orange|5-8|2|1.5|4|||cutflower native-sa z8-10
+Altingiaceae|sweetgum family, liquidambar family|pyramid|maple|5|D|green|red||||60|40|90|medium|grey|street shade z5-9
+Alzateaceae|alzatea family|round|spoon|5|E|dark|||||35|25|65|medium|brown|native-sa z10-11
+Amaranthaceae|amaranth family, goosefoot family, beet family, Chenopodiaceae|leafy|lance|2|D|green||spike|green|6-9|2|1.5|5|||z5-11
+Amaryllidaceae|amaryllis family, daffodil family, onion family, Alliaceae|bulb|strap|12|D|green||trumpet|white|3-6|1.3|0.6|3|||cutflower z6-10
+Amborellaceae|amborella family|bush|oval|3.5|E|dark||star|cream|1-12|12|10|25|slow|grey|z10-11
+Anacampserotaceae|anacampseros family, love plant family|pebbles|thick|0.5|E|bronze||star|pink|5-8|0.3|0.4|0.6|slow||pot native-af z9-11
+Anacardiaceae|cashew family, mango family, sumac family|round|pinnate|9|E|dark||panicle|cream|2-5|35|30|60|medium|grey|shade z9-12
+Ancistrocladaceae|ancistrocladus family|vine|spoon|7|E|dark|||||15|5|40|slow|brown|z11-12
+Anisophylleaceae|anisophyllea family, monkey apple family|round|oval|4|E|dark|||||35|25|80|slow|brown|z11-12
+Annonaceae|custard apple family, soursop family, pawpaw family, ylang-ylang family|round|oval|6|E|green||star|cream|1-12|30|20|60|medium|grey|z10-12
+Aphanopetalaceae|gum vine family|vine|lance|3|E|dark||star|cream|2-5|10|4|20|medium|brown|native-au z9-11
+Aphloiaceae|mountain peach family, aphloia family|open|toothed|2.5|E|green||star|white|1-12|15|12|35|medium|peeling|native-af z10-11
+Apiaceae|carrot family, parsley family, celery family, Umbelliferae|leafy|cut|10|D|green||flat|white|6-8|3|1.5|6|||z4-9
+Apocynaceae|dogbane family, milkweed family, oleander family, periwinkle family, Asclepiadaceae|vine|oval|3|E|dark||star|white|5-9|10|4|20|medium|green|toxic z9-12
+Apodanthaceae|stemsucker family|mat|none|0|D|red||cup|red|1-12|0.05|0.2|0.1|||z8-12
+Aponogetonaceae|Cape pondweed family, water hawthorn family|float|lance|7|D|green||spike|white|4-10|0.5|2|1.5|||water z9-11
+Aquifoliaceae|holly family|pyramid|holly|2.5|E|dark|||||25|15|50|slow|grey|hedge screen toxic z6-10
+Araceae|arum family, aroid family, philodendron family|vine|heart|10|E|dark||spathe|white|4-9|8|3|30|medium|green|indoor pot toxic z10-12
+Araliaceae|ivy family, ginseng family, umbrella tree family|open|hand|12|E|dark||panicle|cream|1-12|25|15|50|medium|grey|z10-12
+Araucariaceae|monkey puzzle family, araucaria family, kauri family|spire|needle|0.8|E|dark|||||65|30|120|medium|grey|z9-11
+Arecaceae|palm family, Palmae|featherpalm|frond|96|E|green|||||30|15|60|medium|grey|z10-12
+Argophyllaceae|silverleaf family, corokia family|bush|oval|2|E|silver||star|yellow|4-6|6|5|12|medium|dark|z8-11
+Aristolochiaceae|birthwort family, Dutchman's pipe family, wild ginger family|vine|heart|5|D|green||trumpet|purple|5-8|12|5|25|medium|brown|toxic z7-12
+Asparagaceae|asparagus family, agave family, hyacinth family, Agavaceae, Hyacinthaceae, Ruscaceae|bulb|strap|10|D|green||spike|blue|3-5|1|0.5|2|||z6-10
+Asphodelaceae|aloe family, asphodel family, Xanthorrhoeaceae|aloe|thick|10|E|grey||spike|orange|11-4|1.2|1.2|3|slow||pot native-af z9-11
+Aspleniaceae|spleenwort family, lady fern family, marsh fern family, Athyriaceae, Thelypteridaceae, Blechnaceae|fern|frond|22|E|green|||||2|2|4|||z7-12
+Asteliaceae|astelia family, silver spear family|clump|sword|30|E|silver|||||2.5|3|5|||native-au z8-10
+Asteraceae|daisy family, aster family, sunflower family, composite family, Compositae|leafy|lance|4|D|green||daisy|yellow|6-9|2|1.5|4|||z4-9
+Asteropeiaceae|asteropeia family|round|oval|3|E|dark|||||25|18|50|slow|brown|native-af z11-12
+Atherospermataceae|southern sassafras family, blackheart sassafras family|pyramid|toothed|3.5|E|dark||star|white|2-5|40|20|80|medium|grey|z8-11
+Austrobaileyaceae|austrobaileya family|vine|lance|5|E|dark||star|green|1-12|20|6|50|slow|brown|native-au z10-12
+Balanopaceae|balanops family, pimplebark family|round|oval|3.5|E|dark|||||25|18|50|slow|brown|z10-12
+Balanophoraceae|balanophora family|bulb|none|0|D|red||globe|red|1-12|0.4|0.3|1|||z10-12
+Balsaminaceae|balsam family, impatiens family, busy lizzie family|leafy|toothed|3.5|D|green||lip|pink|6-10|2|1.3|4|||z9-12
+Barbeuiaceae|barbeuia family|vine|oval|4|E|green|||||15|6|30|medium|brown|native-af z11-12
+Barbeyaceae|elm olive family, barbeya family|round|lance|2.5|E|grey|||||18|14|30|slow|grey|z9-11
+Basellaceae|Madeira vine family, Malabar spinach family|vine|heart|2.5|D|green||spike|white|7-10|12|4|20|fast|green|z9-12
+Bataceae|saltwort family, turtleweed family|sprawl|thick|0.8|E|light|||||1.5|3|3|medium|pale|water groundcover z9-12
+Begoniaceae|begonia family|petiole|heart|5|E|green||star|pink|1-12|1.2|1.2|3|||indoor pot z10-12
+Berberidaceae|barberry family|bush|spoon|1.2|S|green|red|cup|yellow|4-5|5|5|9|medium|brown|hedge z5-9
+Berberidopsidaceae|coral plant family|vine|holly|3|E|dark||bell|red|7-9|10|4|18|medium|brown|wall z8-10
+Betulaceae|birch family, alder family, hazel family, hornbeam family|oval|toothed|3|D|green|yellow|catkin|yellow|3-4|40|25|70|medium|grey|z3-8
+Biebersteiniaceae|biebersteinia family|leafy|cut|8|D|green||spike|yellow|5-7|1.3|1|2.5|||z6-9
+Bignoniaceae|trumpet vine family, bignonia family, jacaranda family|vine|three|6|E|green||trumpet|pink|3-10|25|8|60|fast|brown|wall native-sa z9-12
+Bixaceae|annatto family, buttercup tree family, lipstick tree family|open|maple|7|D|green||cup|yellow|1-4|20|15|35|fast|grey|z10-12
+Blandfordiaceae|Christmas bells family|clump|linear|20|E|green||bell|orange|5-8|2|1|3|||cutflower native-au z9-11
+Bonnetiaceae|bonnetia family|round|spoon|3|E|dark||cup|pink|1-12|12|8|30|slow|brown|z10-12
+Boraginaceae|borage family, forget-me-not family, waterleaf family, Hydrophyllaceae|clump|lance|4|D|green||star|blue|4-7|1.3|1.2|3|||z4-9
+Boryaceae|pincushion lily family|cushion|needle|0.6|E|green||globe|white|2-5|0.4|0.7|1|slow||native-au z9-11
+Brassicaceae|mustard family, cabbage family, cress family, Cruciferae|clump|oval|2|D|green||star|white|4-6|0.8|0.8|2|||z4-9
+Bromeliaceae|bromeliad family, pineapple family, air plant family|rosette|strap|15|E|green||spike|red|1-12|1.5|1.5|3|||indoor pot native-sa z10-12
+Brunelliaceae|brunellia family|round|pinnate|14|E|green|||||35|25|70|medium|grey|native-sa z10-11
+Bruniaceae|brunia family|bush|needle|0.3|E|green||globe|cream|1-5|2.5|2|5|slow|brown|cutflower native-af z9-10
+Burmanniaceae|burmannia family, bluethread family|bulb|none|0|D|silver||bell|white|7-10|0.3|0.15|0.6|||z10-12
+Burseraceae|frankincense family, myrrh family, torchwood family|open|pinnate|9|D|green|||||30|25|60|medium|peeling|z10-12
+Butomaceae|flowering rush family|clump|sword|30|D|green||globe|pink|6-8|3.5|2|5|||water native-eu native-as z5-9
+Buxaceae|box family, boxwood family|mound|oval|1|E|dark|||||5|5|12|slow|pale|hedge toxic z6-10
+Byblidaceae|rainbow plant family|leafy|linear|3|D|light||star|purple|6-9|0.7|0.5|1.5|||pot native-au z9-12
+Cabombaceae|fanwort family, watershield family|under|cut|1.5|D|green||star|white|6-9|2|1|5|||water z5-11
+Cactaceae|cactus family|barrel|none|0|E|green||cup|pink|4-7|0.8|0.8|3|slow||indoor pot native-na native-sa z9-12
+Calceolariaceae|slipper flower family, lady's purse family|bush|toothed|2|E|green||lip|yellow|5-9|1.5|1.5|4|medium|green|native-sa z8-10
+Calophyllaceae|beautyleaf family, mammee apple family|round|oval|5|E|dark||cup|white|1-12|40|35|70|slow|grey|shade z10-12
+Calycanthaceae|sweetshrub family, Carolina allspice family, wintersweet family|bush|oval|4.5|D|green|yellow|star|red|5-6|8|8|12|medium|brown|z5-9
+Calyceraceae|calycera family|rosette|spoon|2|D|green||globe|white|5-8|0.5|0.6|1.5|||native-sa z7-9
+Campanulaceae|bellflower family|leafy|lance|2|D|green||bell|blue|6-8|1.5|1.2|4|||z4-8
+Campynemataceae|campynema family, green mountain lily family|clump|linear|7|E|green||star|green|5-8|0.7|0.4|1.2|||z8-11
+Canellaceae|wild cinnamon family, pepperbark family, canella family|round|lance|3.5|E|dark|||||25|15|40|slow|grey|z10-12
+Cannabaceae|hemp family, hackberry family, hop family|spread|toothed|3.5|D|green|yellow||||45|40|80|medium|grey|shade street z5-11
+Cannaceae|canna family, canna lily family|cane|paddle|18|D|green||lily|red|6-10|4.5|2.5|8|||z8-12
+Capparaceae|caper family|bush|oval|3|E|dark||star|white|1-12|10|8|25|slow|grey|z10-12
+Caprifoliaceae|honeysuckle family, valerian family, teasel family, scabious family, Dipsacaceae, Valerianaceae|clump|pinnate|5|D|green||head|lavender|6-9|2|1.3|5|||z4-9
+Cardiopteridaceae|citronella family, churnwood family|round|oval|4|E|dark|||||25|18|50|slow|grey|z10-12
+Caricaceae|papaya family|umbrella|lacemaple|16|E|green||trumpet|cream|1-12|12|8|25|fast|grey|z10-12
+Carlemanniaceae|carlemannia family|leafy|toothed|5|D|green||ball|white|6-9|2|1.5|4|||native-as z9-12
+Caryocaraceae|souari nut family, pequi family|round|three|9|E|green||brush|cream|1-12|40|35|90|medium|grey|native-sa z11-12
+Caryophyllaceae|pink family, carnation family|cushion|linear|1|E|grey||star|pink|5-7|0.7|1|1.5|medium||z4-9
+Casuarinaceae|she-oak family, ironwood family, Australian pine family|open|bundle|6|E|grey|||||30|18|60|fast|brown|native-au z9-12
+Celastraceae|staff-vine family, spindle family, bittersweet family|round|oval|3.5|E|green|||||20|15|40|slow|grey|z9-12
+Centroplacaceae|bhesa family, centroplacus family|round|oval|6|E|green|||||40|25|80|slow|grey|z11-12
+Cephalotaceae|Albany pitcher plant family|rosette|spoon|2|E|green|||||0.3|0.5|0.5|slow||pot native-au z9-10
+Cephalotaxaceae|plum yew family, cow's tail pine family|multi|needle|1.7|E|dark|||||15|15|30|slow|brown|hedge native-as z6-9
+Ceratophyllaceae|hornwort family, coontail family|under|cut|1|D|dark|||||2.5|1|6|||water z4-11
+Cercidiphyllaceae|katsura family|oval|heart|3|D|green|orange||||45|35|65|medium|brown|shade street native-as z5-8
+Chloranthaceae|chloranthus family|round|toothed|5|E|green|||||20|14|40|medium|grey|z10-12
+Chrysobalanaceae|coco plum family|round|oval|5|E|dark|||||40|30|80|slow|grey|z10-12
+Circaeasteraceae|circaeaster family, kingdonia family|petiole|lacemaple|3|D|green|||||0.5|0.5|0.7|||native-as z6-8
+Cistaceae|rockrose family, sun rose family|mound|lance|1|E|grey||star|yellow|5-7|1|1.5|3|medium|brown|native-eu z6-10
+Cleomaceae|spider flower family, beeplant family|leafy|hand|4|D|green||star|pink|6-9|2.5|1.5|5|||z9-12
+Clethraceae|sweet pepperbush family, summersweet family, clethra family|oval|toothed|4|E|green||spike|white|6-9|18|12|35|medium|grey|z7-11
+Clusiaceae|mangosteen family, garcinia family, Guttiferae|round|oval|5|E|dark||cup|white|1-12|30|22|60|slow|brown|z10-12
+Cochlospermaceae|buttercup tree family, silk cotton shrub family|open|maple|8|D|green||cup|yellow|1-4|20|15|35|fast|grey|z10-12
+Colchicaceae|autumn crocus family, colchicum family, flame lily family|bulb|strap|6|D|green||lily|lavender|9-10|0.6|0.4|1.5|||toxic z6-10
+Columelliaceae|Chilean holly family, columellia family, desfontainia family|bush|holly|2|E|dark||trumpet|red|6-9|6|5|12|slow|brown|native-sa z8-10
+Combretaceae|bushwillow family, Indian almond family|spread|oval|5|D|green|red|spike|cream|1-12|35|35|70|medium|grey|shade z10-12
+Commelinaceae|spiderwort family, dayflower family, inch plant family, wandering Jew family|mat|lance|3|E|green||star|blue|5-10|0.8|1.5|2|||groundcover pot z9-12
+Connaraceae|zebrawood family, connarus family|vine|pinnate|7|E|green||panicle|white|1-12|15|5|40|medium|brown|z10-12
+Convolvulaceae|morning glory family, bindweed family|vine|heart|3|E|green||trumpet|purple|6-10|12|5|30|fast|green|z9-12
+Coriariaceae|tanner's sumac family, tutu family|arch|oval|2|D|green|red||||5|6|10|fast|brown|toxic z8-10
+Cornaceae|dogwood family|spread|oval|4|D|green|red|star|white|5-6|20|20|35|medium|grey|z5-9
+Corsiaceae|corsia family, ghost flower family|bulb|none|0|D|red||orchid|red|1-12|0.5|0.2|0.9|||z11-12
+Corynocarpaceae|karaka family, New Zealand laurel family|round|oval|6|E|dark|||||35|25|50|medium|grey|screen toxic z9-12
+Costaceae|spiral ginger family, costus family|cane|lance|8|E|green||spike|red|5-10|4|3|9|||z10-12
+Crassulaceae|stonecrop family, jade plant family|rosette|thick|1.5|E|grey||star|yellow|5-7|0.7|0.8|2|medium||pot roof z7-11
+Crossosomataceae|crossosoma family, rockflower family, greasebush family|bush|spoon|0.6|D|grey||star|white|2-5|3|3|6|slow|grey|native-na z6-10
+Crypteroniaceae|crypteronia family, bekoi family|oval|oval|5|E|green|||||50|30|90|medium|grey|native-as z11-12
+Ctenolophonaceae|ctenolophon family, mertas family|oval|oval|4|E|dark|||||50|30|100|slow|brown|z11-12
+Cucurbitaceae|gourd family, cucumber family, squash family, pumpkin family|vine|maple|5|D|green||star|yellow|6-9|10|4|25|fast|green|z9-12
+Cunoniaceae|coachwood family, weinmannia family, butterspoon tree family|round|pinnate|5|E|dark||brush|white|3-7|30|20|60|medium|brown|z9-11
+Cupressaceae|cypress family, juniper family, redwood family|flame|scale|0.1|E|green|||||40|15|70|medium|brown|hedge screen z5-9
+Curtisiaceae|assegai tree family|oval|toothed|4|E|dark|||||30|15|50|slow|dark|native-af z9-11
+Cyatheaceae|tree fern family, Dicksoniaceae|treefern|frond|84|E|green|||||14|12|35|slow|brown|z9-12
+Cycadaceae|cycad family, sago palm family|cycad|frond|54|E|dark|||||6|8|15|slow|brown|toxic pot z9-12
+Cyclanthaceae|Panama hat family|petiole|fanfrond|24|E|dark|||||4|4|8|||native-sa z10-12
+Cymodoceaceae|manatee grass family, shoal grass family|under|blade|8|E|green|||||0.8|1.5|2|||water z10-12
+Cynomoriaceae|Maltese fungus family, tarthuth family, desert thumb family|bulb|none|0|D|red||spike|crimson|3-5|0.7|0.3|1|||z7-11
+Cyperaceae|sedge family|fountain|blade|16|E|green||spike|brown|5-7|1.5|1.5|3|||z4-11
+Cyrillaceae|titi family, leatherwood family|open|spoon|3|S|green|orange|spike|white|6-7|15|12|28|medium|brown|native-na z6-10
+Cystodiaceae|cystodium fern family|fern|frond|60|E|green|||||5|6|9|||native-as z11-12
+Cytinaceae|cytinus family|bulb|none|0|D|red||cup|yellow|4-6|0.3|0.4|0.5|||z8-11
+Daphniphyllaceae|daphniphyllum family, yuzuriha family|round|oval|6|E|dark|||||18|15|35|medium|brown|native-as z7-11
+Dasypogonaceae|tinsel lily family, blue tinsel lily family, pineapple bush family|upright|needle|0.5|E|green||star|blue|2-5|1.5|1|3|slow|brown|native-au z9-11
+Datiscaceae|durango root family, false hemp family|leafy|pinnate|9|D|green||spike|yellow|6-8|5|3.5|7|||z7-10
+Degeneriaceae|degeneria family, vavaloa family|round|oval|8|E|dark||cup|cream|1-12|50|30|90|medium|grey|z11-12
+Dennstaedtiaceae|bracken family, hay-scented fern family|fern|frond|36|D|green|bronze||||3|3|6|||z4-11
+Diapensiaceae|shortia family, pincushion plant family, galax family|mat|round|1.5|E|dark||bell|pink|4-5|0.4|0.8|0.7|slow||groundcover z4-8
+Dichapetalaceae|dichapetalum family, poison-leaf family|round|oval|5|E|green|||||25|15|50|slow|brown|toxic z11-12
+Didiereaceae|Madagascar ocotillo family, spekboom family, octopus tree family|candelabra|thick|0.6|E|green|||||8|6|20|slow|grey|pot native-af z10-12
+Dilleniaceae|dillenia family, elephant apple family, guinea flower family|round|toothed|8|E|green||star|yellow|1-12|30|20|50|medium|brown|z10-12
+Dioncophyllaceae|dioncophyllum family|vine|lance|6|E|dark||star|pink|1-12|12|4|40|slow|brown|native-af z11-12
+Dioscoreaceae|yam family|vine|heart|4|D|green|yellow||||10|3|30|fast|green|z8-12
+Dipentodontaceae|dipentodon family, perrottetia family|round|toothed|5|E|green|||||20|15|40|medium|grey|z9-12
+Dipteridaceae|umbrella fern family, dipteris fern family|petiole|fanfrond|24|E|green|||||4|4|8|||native-as z10-12
+Dipterocarpaceae|dipterocarp family, meranti family|oval|oval|6|E|green|||||60|35|130|medium|brown|native-as z11-12
+Dirachmaceae|dirachma family|multi|spoon|1|D|green||star|white|1-12|10|8|18|slow|grey|z10-12
+Doryanthaceae|gymea lily family, giant spear lily family|clump|sword|60|E|green||head|red|2-5|12|7|16|slow||cutflower native-au z9-11
+Droseraceae|sundew family, Venus flytrap family|rosette|spoon|1|D|red||star|pink|5-8|0.4|0.3|1|||pot water z6-10
+Drosophyllaceae|Portuguese sundew family, dewy pine family|clump|linear|8|E|light||star|yellow|3-6|1|0.8|1.6|||pot z9-10
+Ebenaceae|ebony family, persimmon family|round|oval|5|E|dark|||||30|20|60|slow|dark|z9-12
+Ecdeiocoleaceae|ecdeiocolea family|erect|blade|28|E|green||spike|brown|2-5|2.5|2|4|||native-au z9-11
+Elaeagnaceae|oleaster family, Russian olive family, sea buckthorn family|bush|lance|3|D|silver||bell|yellow|5-6|12|11|20|fast|brown|screen z4-9
+Elaeocarpaceae|quandong family, blueberry ash family, elaeocarpus family|oval|lance|5|E|dark||bell|white|1-12|40|25|80|medium|grey|z9-12
+Elatinaceae|waterwort family|mat|oval|0.4|D|green|||||0.2|0.5|0.6|||water z6-11
+Emblingiaceae|slipper plant family, emblingia family|sprawl|oval|1.5|E|green||lip|cream|3-5|0.7|2.5|1|medium|green|native-au z9-11
+Ephedraceae|joint-fir family, Mormon tea family, ephedra family|upright|none|0|E|green|||||3|3.5|6|slow|green|toxic z5-10
+Equisetaceae|horsetail family, scouring rush family|erect|blade|24|E|green|||||2.5|2|5|||water z3-11
+Ericaceae|heath family, heather family, rhododendron family, blueberry family|bush|oval|2|E|dark||bell|pink|4-6|4|4|10|slow|brown|z5-9
+Eriocaulaceae|pipewort family, hatpin family|rosette|linear|4|E|green||globe|white|1-12|0.8|0.5|2|||water z9-12
+Erythroxylaceae|coca family|bush|oval|2.5|E|green|||||7|5|15|medium|brown|native-sa z10-12
+Escalloniaceae|escallonia family|round|toothed|3|E|dark||trumpet|white|6-9|18|13|35|medium|brown|z8-11
+Eucommiaceae|hardy rubber tree family|round|toothed|5|D|dark|||||45|40|60|medium|grey|street shade native-as z5-8
+Euphorbiaceae|spurge family, euphorbia family|bush|oval|5|E|green||spike|cream|1-12|6|5|12|medium|brown|toxic z9-12
+Euphroniaceae|euphronia family|round|oval|3|E|green||star|purple|1-12|12|8|25|slow|brown|native-sa z11-12
+Eupomatiaceae|bolwarra family, copper laurel family|open|lance|4.5|E|dark||brush|cream|5-7|15|10|30|slow|brown|z9-11
+Eupteleaceae|euptelea family|multi|toothed|4|D|green|red|brush|red|3-4|20|15|35|medium|brown|native-as z6-9
+Fabaceae|pea family, bean family, legume family, Leguminosae|leafy|pinnate|4|D|green||pea|purple|5-8|1.5|1.5|3|||z4-9
+Fagaceae|oak family, beech family, chestnut family|round|oak|5|D|green|bronze|catkin|green|4-5|60|50|100|slow|grey|shade street z4-9
+Flagellariaceae|whip vine family, supplejack rattan family|vine|lance|9|E|green||panicle|white|1-12|15|5|40|medium|green|z10-12
+Fouquieriaceae|ocotillo family, boojum tree family|upright|spoon|1|D|green||spike|red|3-6|12|10|20|slow|grey|native-na z8-11
+Francoaceae|bridal wreath family, honey bush family, melianthus family|bush|pinnate|8|E|green||spike|red|3-6|6|5|12|medium|brown|z8-11
+Frankeniaceae|sea heath family|mat|linear|0.2|E|grey||star|pink|5-8|0.5|1.5|1|slow||groundcover z7-11
+Garryaceae|silk tassel family, spotted laurel family, Aucubaceae|bush|oval|4|E|dark||catkin|silver|1-3|9|8|15|medium|green|hedge screen z7-10
+Geissolomataceae|Cape geissoloma family, guyalone family|bush|oval|0.9|E|green||star|pink|2-5|2.5|2|4|slow|brown|native-af z9-10
+Gelsemiaceae|Carolina jessamine family, yellow jessamine family|bush|oval|2.5|E|green||trumpet|white|1-12|5|4|12|medium|brown|toxic z8-12
+Gentianaceae|gentian family|leafy|oval|1.2|D|green||trumpet|blue|6-9|0.8|0.4|2|||z4-9
+Geraniaceae|geranium family, cranesbill family|clump|lacemaple|3|D|green||star|pink|5-8|1.3|1.5|2.5|||z4-9
+Gerrardinaceae|gerrardina family|bush|toothed|2.5|E|green|||||8|7|20|medium|brown|native-af z10-11
+Gesneriaceae|African violet family, gesneriad family, gloxinia family|rosette|oval|4|E|green||trumpet|purple|1-12|0.6|0.8|1.5|||indoor pot z10-12
+Ginkgoaceae|ginkgo family, maidenhair tree family|pyramid|fan|3|D|green|gold||||50|35|90|slow|grey|street shade native-as z4-9
+Gisekiaceae|gisekia family, old maid family|mat|linear|0.8|D|green|||||0.3|1.2|0.6|||native-af z10-12
+Gleicheniaceae|forking fern family, umbrella fern family|fern|frond|48|E|green|||||4|5|10|||z10-12
+Gnetaceae|gnetum family, melinjo family|vine|oval|6|E|dark|||||20|6|60|medium|brown|z11-12
+Gomortegaceae|keule family, queule family|round|lance|3|E|dark|||||30|20|60|slow|brown|native-sa z9-10
+Goodeniaceae|fanflower family, goodenia family|mat|spoon|1.5|E|green||star|yellow|3-10|0.8|1.3|2|||native-au z9-11
+Goupiaceae|kabukalli family, cupiuba family|round|lance|4|E|dark|||||55|35|110|medium|grey|native-sa z11-12
+Griseliniaceae|griselinia family, broadleaf family, kapuka family|round|oval|3|E|light|||||15|10|25|medium|brown|hedge screen z8-10
+Grossulariaceae|currant family, gooseberry family|bush|maple|2|D|green|yellow|bell|pink|4-5|4|4|8|medium|brown|z3-8
+Grubbiaceae|grubbia family, koolhout family|bush|linear|1.2|E|green|||||3|3|5|slow|brown|native-af z9-10
+Guamatelaceae|guamatela family|arch|maple|3|E|green||star|pink|1-12|5|5|8|medium|brown|native-na z10-11
+Gunneraceae|gunnera family, giant rhubarb family|petiole|maple|36|D|green||spike|green|6-8|5|7|9|||water native-sa z8-10
+Gyrostemonaceae|bell-fruit tree family, wheel-fruit family|upright|linear|1.2|E|green|||||8|5|15|fast|grey|native-au z9-11
+Haemodoraceae|kangaroo paw family, bloodwort family|clump|sword|12|E|green||trumpet|yellow|3-6|1.5|1.2|4|||cutflower native-au z9-11
+Halophytaceae|halophytum family|leafy|thick|1|D|green|||||0.8|0.8|1.5|||native-sa z8-10
+Haloragaceae|water milfoil family|under|cut|1.2|D|green|||||2|1|4|||water z5-11
+Hamamelidaceae|witch hazel family|multi|toothed|4|D|green|yellow|star|yellow|1-3|15|15|28|slow|grey|z5-9
+Hanguanaceae|hanguana family, bakong family|clump|lance|36|E|dark|||||3.5|4|7|||native-as z11-12
+Heliconiaceae|heliconia family, lobster claw family, false bird of paradise family|cane|paddle|36|E|green||spike|red|1-12|7|4|15|||cutflower native-sa z10-12
+Helwingiaceae|helwingia family, flower raft family|bush|toothed|3.5|D|green|yellow||||5|5|10|medium|green|native-as z6-9
+Hernandiaceae|lantern tree family, jack-in-a-box tree family|round|heart|8|E|green|||||40|25|70|medium|grey|z11-12
+Himantandraceae|galbulimima family, pigeonberry ash family|round|oval|5|E|dark||brush|cream|1-12|50|25|100|medium|grey|z10-12
+Huaceae|garlic tree family, hua family|round|oval|5|E|dark|||||40|25|70|slow|brown|native-af z11-12
+Humiriaceae|umiri family, humiria family|round|oval|4|E|dark|||||45|30|90|slow|brown|native-sa z11-12
+Hydatellaceae|trithuria family|clump|linear|1|D|green|||||0.15|0.15|0.3|||water z9-11
+Hydrangeaceae|hydrangea family, mock orange family|bush|toothed|4|D|green||ball|white|6-7|5|5|9|medium|brown|z5-9
+Hydrocharitaceae|frogbit family, tape-grass family, waterweed family|under|linear|3|D|green|||||1.5|1|4|||water z6-11
+Hydroleaceae|false fiddleleaf family, hydrolea family|leafy|lance|2|D|green||star|blue|6-9|2|1.3|4|||water z8-12
+Hydrostachyaceae|hydrostachys family|under|feathery|8|E|green|||||0.8|1|1.5|||water native-af z11-12
+Hymenophyllaceae|filmy fern family|fern|frond|4|E|dark|||||0.4|0.5|1|||z9-12
+Hypericaceae|St John's wort family|leafy|oval|1|D|green||star|yellow|6-8|1.5|1.3|3|||z5-9
+Hypodematiaceae|hypodematium family, leucostegia fern family|fern|frond|14|D|green|||||1.2|1.5|2|||native-as z8-12
+Hypoxidaceae|star grass family, African potato family|clump|linear|6|D|green||star|yellow|4-8|0.6|0.6|1.5|||z7-11
+Icacinaceae|icacina family|vine|oval|5|E|green|||||15|5|40|medium|brown|z10-12
+Iridaceae|iris family|bulb|sword|14|D|green||iris|purple|3-6|1.5|0.5|3|||z7-10
+Irvingiaceae|African mango family, ogbono family, wild mango family|round|oval|5|E|dark|||||50|40|100|slow|grey|shade z11-12
+Isoetaceae|quillwort family|clump|linear|6|E|green|||||0.5|0.5|1|||water z4-10
+Iteaceae|sweetspire family|bush|toothed|3|S|green|red|spike|white|6-7|6|6|12|medium|brown|z6-10
+Ixioliriaceae|Siberian lily family, lavender mountain lily family|bulb|linear|8|D|green||lily|blue|4-6|1.2|0.4|1.5|||cutflower native-as z6-9
+Ixonanthaceae|ixonanthes family|round|oval|4|E|dark|||||40|25|80|slow|brown|z11-12
+Joinvilleaceae|joinvillea family, ohe family|reed|blade|28|E|green||panicle|cream|1-12|6|4|12|||z10-12
+Juglandaceae|walnut family, hickory family, pecan family|round|pinnate|16|D|green|yellow|catkin|green|5|60|50|90|medium|grey|shade z4-9
+Juncaceae|rush family|erect|blade|16|E|green||panicle|brown|6-8|1.5|1|3|||water z4-9
+Juncaginaceae|arrowgrass family|erect|blade|6|D|green||spike|green|5-8|0.8|0.5|2|||water z4-10
+Kewaceae|kewa family|mat|linear|1|D|green||star|white|1-12|0.5|0.8|1|||native-af z9-11
+Kirkiaceae|white seringa family, kirkia family|round|pinnate|9|D|green|gold||||30|25|55|medium|grey|shade native-af z10-12
+Koeberliniaceae|allthorn family, crucifixion thorn family|bush|none|0|E|green|||||5|6|12|slow|green|z7-11
+Krameriaceae|rhatany family, ratany family|sprawl|linear|0.5|D|grey||star|magenta|4-8|1.5|2|3|slow|grey|native-na native-sa z8-11
+Lacistemataceae|lacistema family|open|oval|4|E|green|||||18|12|35|medium|brown|native-sa z10-12
+Lamiaceae|mint family, sage family, dead-nettle family, Labiatae|bush|toothed|1.5|E|green||lip|purple|5-8|2|2|3.5|medium|brown|herb z6-10
+Lanariaceae|Cape edelweiss family, lambtails family|clump|linear|14|E|green||panicle|white|5-7|1.8|1.3|2.7|||native-af z9-10
+Lardizabalaceae|chocolate vine family, akebia family|vine|hand|5|S|green||bell|purple|4-5|18|7|35|fast|brown|wall z6-9
+Lauraceae|laurel family, avocado family, cinnamon family|round|oval|5|E|dark|||||45|30|80|medium|grey|shade z9-12
+Lecythidaceae|Brazil nut family, cannonball tree family|round|spoon|9|E|dark||brush|pink|1-12|40|25|80|medium|brown|z11-12
+Lentibulariaceae|bladderwort family, butterwort family|rosette|spoon|0.8|E|light||lip|yellow|5-8|0.4|0.3|1|||water z5-11
+Lepidobotryaceae|lepidobotrys family|round|oval|5|E|green|||||40|30|80|medium|brown|z11-12
+Liliaceae|lily family, tulip family|bulb|strap|6|D|green||lily|yellow|4-6|1.3|0.5|4|||cutflower z4-8
+Limeaceae|limeum family|mat|oval|0.7|D|green||star|white|1-12|0.5|1|1.2|||native-af z9-12
+Limnanthaceae|meadowfoam family, poached egg plant family|mat|cut|1.5|D|light||cup|white|3-5|0.5|0.7|1|||native-na z5-10
+Linaceae|flax family|leafy|linear|0.8|D|green||star|blue|5-7|1.2|0.8|2|||z5-9
+Linderniaceae|wishbone flower family, false pimpernel family|leafy|toothed|1|D|green||lip|blue|6-9|0.6|0.6|1|||z10-12
+Lindsaeaceae|necklace fern family, lace fern family|fern|frond|10|E|green|||||0.8|0.8|2|||z10-12
+Loasaceae|stickleaf family, blazing star family, rock nettle family|leafy|pinoak|4|D|green||star|yellow|6-9|2|1.5|4|||native-sa native-na z7-11
+Loganiaceae|logania family, strychnine family|vine|oval|4|E|dark||trumpet|white|1-12|20|6|50|medium|brown|toxic z10-12
+Lonchitidaceae|lonchitis fern family|fern|frond|36|E|green|||||3|3|5|||z10-12
+Lophiocarpaceae|lophiocarpus family|leafy|linear|1.2|D|green|||||0.9|0.8|2|||native-af z10-12
+Lophopyxidaceae|lophopyxis family|vine|toothed|4|E|green|||||15|5|40|medium|brown|z11-12
+Loranthaceae|showy mistletoe family|mound|lance|3|E|green||trumpet|red|1-12|3|3|6|slow|brown|z10-12
+Lowiaceae|lowia family, orchidantha family|petiole|lance|16|E|dark||orchid|purple|1-12|2.5|2|5|||native-as z11-12
+Lycopodiaceae|clubmoss family|mat|needle|0.3|E|green|||||0.6|1|1.5|slow||z3-11
+Lythraceae|loosestrife family, crape myrtle family, pomegranate family|bush|lance|1.2|E|green||star|magenta|6-9|2|2|6|medium|brown|z9-12
+Macarthuriaceae|macarthuria family|bush|linear|0.7|E|green|||||1.2|1.5|2|slow|green|native-au z9-11
+Magnoliaceae|magnolia family|pyramid|oval|7|E|dark||cup|white|4-6|40|25|70|medium|grey|z7-11
+Malpighiaceae|Barbados cherry family, malpighia family|vine|oval|4|E|green||star|yellow|5-10|12|5|40|medium|brown|native-sa z10-12
+Malvaceae|mallow family, hibiscus family, linden family, kapok family, cacao family, Tiliaceae, Bombacaceae, Sterculiaceae|round|heart|6|S|green|yellow|cup|yellow|5-9|35|30|60|medium|grey|shade z9-12
+Marantaceae|prayer plant family, arrowroot family|petiole|oval|10|E|dark|||||2|2|5|||indoor pot native-sa z10-12
+Marattiaceae|giant fern family, king fern family, potato fern family|fern|frond|60|E|dark|||||5|6|12|||z10-12
+Marcgraviaceae|shingle plant family, marcgravia family|vine|oval|4|E|dark|||||15|4|40|medium|brown|native-sa z10-12
+Marsileaceae|water clover family, pepperwort family|mat|three|1.2|D|green|||||0.5|2|1|||water z6-12
+Martyniaceae|devil's claw family, unicorn plant family|leafy|heart|6|D|green||trumpet|pink|6-9|2|3|3|||native-na native-sa z9-12
+Matoniaceae|matonia fern family|petiole|fanfrond|30|E|green|||||4|3|7|||native-as z10-12
+Maundiaceae|maundia family|erect|blade|24|E|green||spike|green|5-9|2|1.5|3|||water native-au z9-11
+Mayacaceae|bogmoss family|under|needle|0.4|E|light||star|lavender|5-9|0.4|1|1|||water z8-12
+Mazaceae|mazus family|mat|spoon|1|D|green||lip|lavender|5-8|0.3|1|0.6|||groundcover native-as z5-9
+Melanthiaceae|trillium family, bunchflower family, false hellebore family|leafy|oval|5|D|green||star|white|4-5|1.2|0.8|3|||z4-8
+Melastomataceae|melastome family, princess flower family, meadow beauty family|bush|oval|6|E|dark||panicle|pink|1-12|4|4|10|medium|brown|z10-12
+Meliaceae|mahogany family, neem family|round|pinnate|14|E|green||panicle|cream|1-12|40|30|80|medium|brown|shade z10-12
+Menispermaceae|moonseed family|vine|heart|4|E|green|||||20|6|50|medium|brown|toxic z9-12
+Menyanthaceae|bogbean family, buckbean family, floating heart family|float|pad|3|D|green||star|yellow|6-9|0.3|3|0.6|||water z6-11
+Metteniusaceae|white pear family, metteniusa family|round|oval|5|E|dark|||||30|20|60|slow|grey|z10-12
+Microteaceae|jumby pepper family, microtea family|leafy|lance|1|D|green|||||0.7|0.8|1.5|||native-sa z10-12
+Misodendraceae|feathery mistletoe family|mound|oval|0.5|D|light|||||1.5|1.5|3|slow|yellow|native-sa z7-9
+Mitrastemonaceae|mitrastemon family|bulb|none|0|D|silver||cup|white|9-11|0.2|0.1|0.3|||z9-12
+Molluginaceae|carpetweed family|mat|linear|0.8|D|green||star|white|6-10|0.3|0.7|0.8|||z9-12
+Monimiaceae|monimia family, boldo family|round|toothed|4|E|dark|||||18|12|35|slow|grey|z10-12
+Montiaceae|miner's lettuce family, spring beauty family, bitterroot family|rosette|thick|1.5|D|green||star|pink|3-6|0.5|0.6|1.5|||z5-10
+Montiniaceae|wild clove-bush family, montinia family|open|oval|3|E|green|||||10|7|25|medium|grey|native-af z10-12
+Moraceae|fig family, mulberry family|spread|oval|6|E|dark|||||45|45|80|fast|grey|shade z10-12
+Moringaceae|horseradish tree family, moringa family, drumstick tree family|open|twice|18|D|light||panicle|cream|1-12|20|14|35|fast|grey|native-af z10-12
+Muntingiaceae|Jamaican cherry family, strawberry tree family, calabur family|spread|toothed|4|E|green||star|white|1-12|20|25|35|fast|grey|shade native-na native-sa z10-12
+Musaceae|banana family|banana|paddle|84|E|green||spathe|purple|1-12|12|9|25|fast|green|pot z9-12
+Myodocarpaceae|myodocarpus family|open|pinnate|12|E|dark||panicle|white|1-12|20|10|40|slow|grey|z10-12
+Myricaceae|bayberry family, wax myrtle family, sweet gale family|bush|spoon|3|E|green|||||10|9|20|medium|grey|hedge z5-11
+Myristicaceae|nutmeg family|pyramid|oval|7|E|dark|||||45|25|90|slow|brown|z11-12
+Myrothamnaceae|resurrection bush family|bush|fan|0.6|S|green|||||1.5|1.5|3|slow|brown|native-af z9-12
+Myrtaceae|myrtle family, eucalyptus family, gum tree family|round|oval|3.5|E|dark||brush|white|1-12|35|25|70|medium|peeling|z9-12
+Nartheciaceae|bog asphodel family, colicroot family|rosette|lance|5|D|green||spike|white|6-7|1.3|0.6|2.5|||z5-9
+Nelumbonaceae|lotus family, lotus lily family|petiole|shield|18|D|green||rose|pink|6-9|4|4|6|||water edible z4-11
+Nepenthaceae|tropical pitcher plant family, monkey cup family|vine|lance|8|E|green|||||6|2|20|slow|green|pot native-as z11-12
+Neuradaceae|desert primrose family, duiker root family|mat|cut|1.2|D|grey||cup|yellow|2-4|0.3|1|0.5|||native-af z9-11
+Nitrariaceae|nitre bush family, wild rue family|sprawl|spoon|1|D|grey||star|white|5-6|3|5|6|medium|pale|native-as z5-10
+Nothofagaceae|southern beech family|oval|toothed|1.5|E|dark|||||45|30|90|medium|grey|native-sa native-au z7-10
+Nyctaginaceae|four o'clock family, bougainvillea family|round|oval|4|E|green|||||20|16|40|medium|grey|native-sa z10-12
+Nymphaeaceae|water lily family|float|pad|10|D|green||cup|white|6-9|0.3|5|0.7|||water z4-11
+Nyssaceae|tupelo family, black gum family, dove tree family|pyramid|oval|5|D|green|red||||40|25|70|medium|grey|street z5-9
+Ochnaceae|ochna family, Mickey Mouse plant family|round|toothed|4|E|green||star|yellow|1-12|18|12|35|slow|brown|z10-12
+Olacaceae|olax family, tallow wood family|round|oval|4|E|green|||||25|15|50|slow|brown|z10-12
+Oleaceae|olive family, ash family, jasmine family, lilac family|round|oval|4|E|dark||panicle|white|4-6|25|20|50|medium|grey|z8-12
+Onagraceae|evening primrose family, willowherb family, fuchsia family|leafy|lance|3|D|green||star|pink|6-8|2|1.3|5|||z4-9
+Oncothecaceae|oncotheca family|round|spoon|4|E|dark|||||18|12|35|slow|grey|z10-12
+Ophioglossaceae|adder's-tongue family, moonwort family, grape fern family|fern|frond|5|D|green|||||0.6|0.5|1.2|||z3-9
+Opiliaceae|opilia family|round|oval|3.5|E|green|||||15|10|35|slow|brown|z10-12
+Orchidaceae|orchid family|spray|strap|6|E|green||orchid|pink|1-12|1|0.8|2.5|||indoor pot z10-12
+Orobanchaceae|broomrape family, paintbrush family|leafy|cut|1|D|green||lip|pink|6-8|0.7|0.4|2|||z3-9
+Osmundaceae|royal fern family|fern|frond|36|D|green|gold||||3|3|6|||water z4-10
+Oxalidaceae|wood sorrel family, oxalis family|clump|three|1.5|D|green||star|pink|3-6|0.5|0.6|1|||z8-11
+Paeoniaceae|peony family|clump|cut|10|D|green||rose|pink|5-6|2.5|2.5|3.5|||cutflower z3-8
+Pandaceae|panda oil tree family, microdesmis family|open|toothed|5|E|green|||||15|10|40|slow|brown|z11-12
+Pandanaceae|screw pine family, pandan family|yucca|sword|48|E|green|||||18|12|35|medium|grey|z10-12
+Papaveraceae|poppy family, fumitory family, Fumariaceae|clump|cut|6|D|green||cup|yellow|5-7|1.3|1|3|||z4-8
+Paracryphiaceae|possumwood family, paracryphia family|round|toothed|4|E|dark||spike|white|4-6|25|15|50|slow|brown|z9-11
+Passifloraceae|passionflower family|vine|fig|4|E|green||star|purple|6-9|15|5|30|fast|green|wall native-sa z8-12
+Paulowniaceae|empress tree family, princess tree family, foxglove tree family|round|heart|10|D|green||bell|purple|4-5|40|35|60|fast|grey|shade native-as z6-9
+Pedaliaceae|sesame family|leafy|lance|3|D|green||trumpet|pink|6-9|2.5|1.2|5|||native-af z10-12
+Penaeaceae|penaea family, brickleaf family|bush|oval|0.7|E|green||star|pink|2-6|3|2.5|6|slow|brown|native-af z9-10
+Pennantiaceae|kaikomako family, pennantia family|round|toothed|3|E|dark||panicle|white|5-6|20|14|33|medium|grey|z9-11
+Pentadiplandraceae|oubli family, pentadiplandra family|vine|lance|5|E|green||star|white|1-12|15|6|40|medium|brown|native-af z11-12
+Pentaphragmataceae|pentaphragma family|leafy|oval|7|E|green||star|cream|1-12|1|1|2|||native-as z11-12
+Pentaphylacaceae|eurya family, ternstroemia family|round|oval|3.5|E|dark|||||20|14|40|slow|brown|z8-11
+Penthoraceae|ditch stonecrop family|leafy|lance|3.5|D|green|orange||||1.5|1.2|2.5|||water z3-9
+Peraceae|pera family|round|oval|5|E|green|||||30|20|60|medium|brown|z10-12
+Peridiscaceae|peridiscus family, soyauxia family|round|oval|6|E|dark|||||25|18|50|slow|brown|z11-12
+Petenaeaceae|petenaea family|open|heart|6|E|green||panicle|pink|1-12|20|15|35|medium|brown|native-na z10-11
+Petermanniaceae|petermannia family|vine|lance|3|E|green|||||8|3|20|medium|green|native-au z9-11
+Petiveriaceae|guinea hen weed family, rouge plant family, bloodberry family|bush|oval|4|E|green||spike|white|1-12|7|6|20|medium|brown|native-sa z10-12
+Petrosaviaceae|petrosavia family|bulb|none|0|D|silver||spike|cream|6-8|0.4|0.15|0.7|||native-as z7-11
+Phellinaceae|phelline family|open|spoon|6|E|dark|||||12|8|25|slow|grey|z10-12
+Philesiaceae|Chilean bellflower family, copihue family|vine|oval|3.5|E|dark||bell|crimson|7-11|8|3|15|slow|green|wall native-sa z9-11
+Philydraceae|frogsmouth family, woolly water lily family|clump|sword|20|E|green||spike|yellow|5-9|2.5|1|5|||water z9-12
+Phrymaceae|monkeyflower family, lopseed family|leafy|toothed|1.2|D|green||lip|yellow|5-8|0.8|0.7|3|||native-na water z6-10
+Phyllanthaceae|leaf-flower family, bishopwood family|open|oval|3|E|green|||||30|20|60|medium|brown|z10-12
+Phyllonomaceae|flowering leaf family, phyllonoma family|open|oval|3.5|E|dark|||||10|7|20|medium|brown|native-na native-sa z9-11
+Physenaceae|physena family|open|oval|3.5|E|dark|||||18|12|40|slow|brown|native-af z11-12
+Phytolaccaceae|pokeweed family|leafy|lance|8|D|green||spike|white|6-9|5|4|8|||toxic z5-11
+Picramniaceae|bitterbush family|open|pinnate|10|E|green|||||15|10|30|medium|brown|native-sa z10-12
+Picrodendraceae|Jamaican walnut family, austrobuxus family|round|oval|3.5|E|dark|||||30|20|60|medium|brown|z10-12
+Pinaceae|pine family, fir family, spruce family|pine|bundle|5|E|green|||||60|25|100|medium|brown|screen z3-8
+Piperaceae|pepper family|bush|heart|6|E|green||spike|cream|1-12|5|4|15|medium|green|z10-12
+Pittosporaceae|pittosporum family, cheesewood family|oval|oval|3|E|dark||star|cream|3-5|18|12|35|medium|grey|hedge screen z9-11
+Plantaginaceae|plantain family, speedwell family, foxglove family, snapdragon family|leafy|lance|2.5|D|green||spike|blue|5-8|1.5|1.2|4|||z4-9
+Platanaceae|plane tree family, sycamore family|round|maple|7|D|green|yellow||||75|60|110|fast|peeling|street shade z4-9
+Plocospermataceae|plocosperma family|open|oval|2|D|green||trumpet|purple|3-5|12|9|25|medium|grey|native-na z10-12
+Plumbaginaceae|leadwort family, sea lavender family, thrift family|rosette|spoon|3|E|green||panicle|purple|6-8|1.2|1.2|2.5|medium||z5-9
+Poaceae|grass family, Gramineae|fountain|blade|15|D|green||plume|brown|6-9|2.5|1.5|5|||z4-10
+Podocarpaceae|podocarp family, yellowwood family, yew pine family|oval|linear|2.5|E|dark|||||30|18|60|slow|brown|hedge z8-11
+Podostemaceae|riverweed family|under|cut|2|D|green|||||0.2|0.5|0.6|||water z11-12
+Polemoniaceae|phlox family, Jacob's ladder family|leafy|cut|1|D|green||star|lavender|4-7|0.8|0.7|2|||native-na z4-10
+Polygalaceae|milkwort family|bush|linear|1|E|green||pea|purple|4-8|1|1|3|medium|green|z6-10
+Polygonaceae|knotweed family, buckwheat family, dock family|leafy|lance|5|D|green||spike|pink|6-9|2|1.8|5|||z4-9
+Polypodiaceae|polypody family, common fern family, wood fern family, Dryopteridaceae, Davalliaceae|fern|frond|14|E|green|||||1.2|1.5|3|||indoor pot z8-12
+Pontederiaceae|pickerelweed family, water hyacinth family|petiole|heart|6|D|green||spike|blue|6-9|2.2|1.5|4|||water z5-11
+Portulacaceae|purslane family, moss rose family|mat|thick|0.8|D|green||star|pink|6-9|0.5|1|0.8|||pot groundcover z10-12
+Posidoniaceae|Neptune grass family, tapeweed family|under|blade|24|E|green|||||2|3|4|||water native-eu native-au z9-11
+Potamogetonaceae|pondweed family|under|linear|3|D|green|||||2|1.5|6|||water z4-10
+Primulaceae|primrose family|rosette|spoon|4|D|green||star|pink|4-6|0.7|0.8|1.5|||z4-8
+Proteaceae|protea family, banksia family, grevillea family|bush|linear|3|E|grey||brush|red|2-5|6|6|12|medium|brown|cutflower z9-11
+Psilotaceae|whisk fern family, fork fern family|trail|lance|0.7|E|green|||||0.8|0.6|1.5|||z9-12
+Pteridaceae|maidenhair fern family, brake fern family, Adiantaceae|fern|frond|12|E|green|||||1|1|3|||indoor pot z8-12
+Putranjivaceae|putranjiva family, Guiana plum family|round|oval|4|E|dark|||||30|20|60|slow|grey|z10-12
+Quillajaceae|soapbark family, soap bark tree family|oval|oval|1.7|E|light||star|white|5-6|30|20|45|medium|grey|street native-sa z8-10
+Rafflesiaceae|rafflesia family, corpse flower family|rosette|none|0|D|red||star|red|1-12|0.6|1.6|1|||native-as z11-12
+Ranunculaceae|buttercup family, crowfoot family|clump|cut|4|D|green||star|yellow|5-7|1.8|1.2|4|||toxic z3-8
+Rapateaceae|rapatea family|clump|sword|24|E|green||head|yellow|1-12|2.5|2.5|5|||native-sa z11-12
+Resedaceae|mignonette family, weld family|leafy|lance|2|D|green||spike|cream|5-8|1.5|1|3|||z6-10
+Restionaceae|restio family, Cape reed family|erect|blade|30|E|green||spike|brown|2-6|3|3|7|||native-af native-au z8-10
+Rhabdodendraceae|rhabdodendron family|open|lance|10|E|dark|||||12|8|20|slow|brown|native-sa z11-12
+Rhamnaceae|buckthorn family, jujube family|bush|oval|2|D|green|yellow||||8|7|15|medium|grey|z5-10
+Rhizophoraceae|mangrove family, red mangrove family|round|oval|4.5|E|dark|||||25|18|50|medium|brown|water z11-12
+Ripogonaceae|supplejack family|vine|lance|4|E|dark|||||12|4|40|medium|dark|z9-11
+Roridulaceae|dewstick family, fly bush family, flycatcher bush family|upright|linear|1.5|E|green||star|pink|1-5|3|2|6|medium|brown|native-af z9-10
+Rosaceae|rose family|clump|hand|3|D|green||star|yellow|5-8|1|1.3|2|||z3-8
+Rousseaceae|putaputaweta family, marbleleaf family, roussea family|open|toothed|3|E|dark||panicle|white|5-8|18|12|33|medium|pale|z9-11
+Rubiaceae|coffee family, madder family, bedstraw family, gardenia family|bush|oval|5|E|dark||star|white|1-12|8|6|20|medium|brown|z10-12
+Ruppiaceae|widgeon grass family, ditch-grass family, tasselweed family|under|linear|3|D|green|||||1.5|1|4|||water z4-11
+Rutaceae|citrus family, rue family|round|pinnate|8|E|dark||star|white|3-6|25|18|50|medium|grey|z9-12
+Sabiaceae|meliosma family, sabia family|round|oval|7|E|green||panicle|white|5-7|30|25|60|medium|grey|z9-11
+Saccolomataceae|saccoloma fern family|fern|frond|48|E|green|||||4|4|7|||z10-12
+Salicaceae|willow family|round|lance|4|D|green|yellow|catkin|yellow|3-4|30|25|70|fast|grey|water z3-9
+Salvadoraceae|toothbrush tree family, mustard tree family, miswak family|spread|oval|2|E|grey|||||15|15|25|slow|grey|native-af native-as z10-12
+Salviniaceae|floating fern family, water fern family, azolla family|float|round|0.6|E|green|||||0.1|1.5|0.2|||water z8-12
+Santalaceae|sandalwood family, mistletoe family, Viscaceae|mound|spoon|1.5|E|light|||||2|2|4|slow|green|toxic z6-12
+Sapindaceae|soapberry family, lychee family, maple family, Aceraceae|round|pinnate|10|E|green||panicle|cream|1-12|35|30|60|medium|brown|shade z9-12
+Sapotaceae|sapodilla family, sapote family, gutta-percha family|round|oval|6|E|dark|||||45|30|90|slow|brown|z10-12
+Sarcobataceae|greasewood family|bush|linear|1|D|light|||||4.5|5|8|medium|pale|toxic native-na z4-9
+Sarcolaenaceae|sarcolaena family|round|oval|3|E|dark||cup|white|1-12|20|15|40|slow|brown|native-af z11-12
+Sarraceniaceae|American pitcher plant family, trumpet pitcher family|clump|spoon|14|D|green||bell|red|4-5|1.3|1|3|||pot water native-na z6-9
+Saururaceae|lizard's tail family, chameleon plant family|leafy|heart|4|D|green||spike|white|5-8|1.3|1.5|3|||water groundcover z5-10
+Saxifragaceae|saxifrage family, rockfoil family|cushion|spoon|0.7|E|green||star|white|4-6|0.5|0.8|1|slow||z4-8
+Scheuchzeriaceae|pod grass family, Rannoch-rush family|erect|blade|8|D|light|||||0.7|0.6|1.2|||water z3-7
+Schisandraceae|magnolia vine family, star anise family, Illiciaceae|vine|oval|4|D|green|yellow|cup|cream|5-6|12|5|25|medium|brown|z6-10
+Schizaeaceae|climbing fern family, curly grass fern family, Lygodiaceae, Anemiaceae|vine|frond|10|E|green|||||8|3|20|fast||z9-12
+Schlegeliaceae|schlegelia family|vine|oval|5|E|dark||bell|pink|1-12|12|4|30|medium|brown|native-sa z11-12
+Schoepfiaceae|schoepfia family, graytwig family|round|oval|3|E|green||bell|cream|1-12|15|12|30|slow|grey|z9-12
+Sciadopityaceae|Japanese umbrella pine family, koyamaki family|spire|bundle|4|E|dark|||||25|15|50|slow|brown|native-as z5-8
+Scrophulariaceae|figwort family, mullein family|rosette|lance|10|D|grey||spike|yellow|6-8|4|1.5|6|||z5-9
+Selaginellaceae|spikemoss family|mat|scale|0.2|E|green|||||0.5|1|1.5|||groundcover z8-12
+Setchellanthaceae|setchellanthus family|bush|oval|0.4|D|grey||star|blue|4-5|3|3|5|slow|grey|native-na z8-10
+Simaroubaceae|quassia family, tree of heaven family, bitterwood family|open|pinnate|14|E|green|||||30|20|60|medium|grey|z10-12
+Simmondsiaceae|jojoba family|mound|oval|1.5|E|grey|||||6|6|10|slow|grey|hedge native-na z9-11
+Siparunaceae|siparuna family|open|toothed|6|E|green|||||15|10|30|medium|brown|native-sa z10-12
+Sladeniaceae|sladenia family|round|toothed|4|E|green|||||35|20|70|medium|grey|z9-12
+Smilacaceae|greenbrier family, catbrier family, sarsaparilla family|vine|heart|4|E|dark|||||12|4|30|medium|green|z7-12
+Solanaceae|nightshade family, potato family, tomato family|bush|oval|5|E|green||star|purple|5-10|6|5|12|fast|green|toxic z9-12
+Sphaerosepalaceae|rhopalocarpus family|round|oval|5|E|green|||||30|20|50|slow|grey|native-af z11-12
+Sphenocleaceae|gooseweed family, wedgewort family|leafy|lance|3|D|green||spike|white|7-10|2|1|4|||water z10-12
+Stachyuraceae|stachyurus family, spiketail family|arch|toothed|5|D|green|yellow|catkin|yellow|2-4|7|8|12|medium|brown|native-as z6-9
+Staphyleaceae|bladdernut family|round|pinnate|8|D|green|yellow|panicle|white|5|20|15|40|medium|grey|z6-10
+Stegnospermataceae|stegnosperma family|bush|oval|1.3|E|green||star|white|1-12|6|7|12|medium|grey|native-na z10-12
+Stemonaceae|stemona family|vine|heart|4|D|green||lily|green|5-7|5|2|10|medium||native-as z8-12
+Stemonuraceae|stemonurus family, buff beech family|round|oval|6|E|dark|||||25|15|60|slow|grey|native-as z11-12
+Stilbaceae|stilbe family, tree fuchsia family, nuxia family|round|lance|3|E|green||panicle|white|1-12|20|14|40|medium|grey|native-af z9-11
+Strasburgeriaceae|tawari family, strasburgeria family|oval|toothed|6|E|dark||star|white|5-6|25|15|50|slow|grey|z9-11
+Strelitziaceae|bird of paradise family, traveller's palm family|banana|paddle|72|E|green||spathe|white|1-12|18|12|35|medium|grey|z10-12
+Stylidiaceae|triggerplant family|rosette|linear|1.5|D|green||star|pink|2-6|0.6|0.3|1.5|||native-au z9-11
+Styracaceae|snowbell family, storax family, silverbell family|round|oval|4|D|green|yellow|bell|white|5-6|25|22|45|medium|grey|z6-10
+Surianaceae|bay cedar family|round|oval|2.5|E|green||star|yellow|1-12|15|12|30|medium|brown|z10-12
+Symplocaceae|sweetleaf family, sapphire-berry family|round|toothed|4|E|dark||star|white|3-6|20|15|40|slow|grey|z8-12
+Talinaceae|fameflower family, jewels of Opar family|leafy|thick|3|D|green||panicle|pink|6-9|1.5|1|3|||z9-12
+Tamaricaceae|tamarisk family, salt cedar family|open|scale|0.1|D|grey|yellow|plume|pink|5-8|12|12|20|fast|brown|z5-10
+Tapisciaceae|false pistache family, tapiscia family|round|pinnate|14|D|green|yellow||||35|25|60|medium|grey|z8-12
+Taxaceae|yew family|oval|needle|1|E|dark|||||25|20|45|slow|red|hedge toxic z6-9
+Tecophilaeaceae|Chilean blue crocus family, tecophilaea family|bulb|lance|6|D|green||star|blue|3-5|0.8|0.4|1.5|||z8-10
+Tetracarpaeaceae|tetracarpaea family, delicate laurel family|upright|toothed|0.7|E|dark||spike|white|5-7|1.5|1.2|3|slow|brown|native-au z8-9
+Tetrachondraceae|juniper-leaf family, tetrachondra family|mat|linear|0.5|E|green||star|white|6-9|0.3|0.8|0.8|||z7-11
+Tetramelaceae|tetrameles family, binuang family|spread|heart|7|D|green|||||70|45|130|fast|grey|z11-12
+Tetrameristaceae|tea mangrove family, punah family|round|spoon|5|E|dark||star|pink|1-12|35|25|75|medium|brown|water z11-12
+Theaceae|tea family, camellia family|oval|toothed|3.5|E|dark||cup|white|10-3|18|12|35|slow|grey|native-as z7-10
+Thismiaceae|fairy lantern family|bulb|none|0|D|silver||bell|white|5-6|0.1|0.1|0.15|||native-as z9-10
+Thomandersiaceae|thomandersia family|bush|oval|5|E|green||trumpet|white|1-12|8|6|20|medium|brown|native-af z11-12
+Thurniaceae|palmiet family, thurnia family|clump|sword|36|E|green||globe|brown|1-12|3.5|3|6|||water z9-12
+Thymelaeaceae|daphne family, mezereon family|bush|oval|1.3|E|green||star|pink|2-5|3|3|6|slow|brown|toxic z7-10
+Ticodendraceae|ticodendron family|pyramid|toothed|4|E|green|||||35|22|70|medium|grey|native-na z10-11
+Tiganophytaceae|frying pan plant family, tiganophyton family|mound|scale|0.1|E|green|||||1.2|1.5|2|slow|brown|native-af z9-11
+Tofieldiaceae|false asphodel family|clump|sword|4|D|green||spike|cream|6-8|0.8|0.4|2|||z3-8
+Torricelliaceae|torricellia family|open|toothed|8|E|green||panicle|white|1-12|18|12|35|medium|grey|z9-12
+Tovariaceae|tovaria family|open|three|6|E|green||spike|green|1-12|7|5|15|fast|green|native-sa z10-11
+Trigoniaceae|trigonia family|vine|oval|4|E|green||panicle|white|1-12|12|5|30|medium|brown|native-sa z11-12
+Trimeniaceae|trimenia family, bitter vine family|round|lance|4|E|dark|||||18|12|35|slow|brown|z10-12
+Triuridaceae|triurid family|bulb|none|0|D|purple||star|purple|1-12|0.2|0.1|0.5|||z11-12
+Trochodendraceae|wheel tree family|pyramid|toothed|4|E|dark||star|green|5-6|20|16|45|slow|brown|native-as z6-9
+Tropaeolaceae|nasturtium family|vine|shield|2|D|green||trumpet|orange|6-9|6|3|12|fast||native-sa z8-11
+Typhaceae|cattail family, bulrush family, reedmace family, bur-reed family|reed|blade|60|D|green|gold|spike|brown|6-8|6|3|9|||water z3-11
+Ulmaceae|elm family|vase|toothed|4|D|green|yellow||||60|45|90|medium|grey|street shade z4-9
+Urticaceae|nettle family|leafy|toothed|4|E|green|||||1.5|1.5|4|||z9-12
+Vahliaceae|vahlia family|leafy|lance|1|D|green||star|white|1-12|0.7|0.5|1.5|||z10-12
+Velloziaceae|vellozia family, black stick lily family, baboon tail family|yucca|sword|8|E|grey||lily|purple|1-12|2.5|1.5|6|slow|brown|native-sa native-af z10-12
+Verbenaceae|verbena family, vervain family, lantana family|bush|toothed|2|E|green||flat|purple|5-10|4|4|8|fast|brown|z9-12
+Viburnaceae|viburnum family, elder family, moschatel family, Adoxaceae|bush|toothed|4|D|green|red|flat|white|5-6|9|8|15|medium|grey|hedge screen z4-9
+Violaceae|violet family|clump|heart|2|D|green||star|violet|3-5|0.5|0.7|1|||z4-9
+Vitaceae|grape family, vine family|vine|maple|5|D|green|red||||20|8|50|fast|brown|wall z6-12
+Vochysiaceae|vochysia family, quaruba family|round|oval|5|E|green||panicle|yellow|1-12|50|35|90|medium|grey|native-sa z10-12
+Welwitschiaceae|welwitschia family, tree tumbo family|rosette|strap|60|E|grey|||||1.5|5|3|slow|brown|native-af z10-11
+Winteraceae|winter's bark family, mountain pepper family|oval|lance|4|E|dark||star|white|4-6|15|10|30|slow|grey|z8-11
+Xeronemataceae|Poor Knights lily family, raupo taranga family|clump|sword|30|E|green||brush|red|3-5|3|3|4|slow||pot z9-11
+Xyridaceae|yellow-eyed grass family|clump|linear|9|E|green||star|yellow|6-9|1.3|0.6|3|||water z7-12
+Zamiaceae|zamia family, coontie family, sago cycad family|cycad|frond|40|E|dark|||||3.5|4.5|8|slow|brown|toxic pot z9-12
+Zingiberaceae|ginger family|cane|lance|16|E|green||spike|pink|5-10|5|3|10|||cutflower native-as z9-12
+Zosteraceae|eelgrass family, seagrass family|under|blade|18|E|green|||||1.5|2|4|||water z3-11
+Zygophyllaceae|creosote bush family, caltrop family, bean-caper family|bush|thick|0.7|E|grey||star|yellow|2-5|1.5|2|4|slow|grey|z8-11

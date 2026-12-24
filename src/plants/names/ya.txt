@@ -1,0 +1,33 @@
+=Yabea
+04tmicrocarpa
+=Yadakea
+>japonica=Pseudosasa japonica;owatarii=Pseudosasa owatarii
+=Yakirra
+>australiensis=Panicum australiense;foliolosa=Panicum foliolosum;majuscula=Panicum majusculum;muelleri=Panicum muelleri;nulla=Panicum nullum;pauciflora=Panicum pauciflorum;websteri=Panicum websteri
+=Yamala
+>cylindrica=Heuchera cylindrica
+=Yamazakia
+--ttaiwaniana
+--wmultiflora
+04smontana;viscosa
+04wpusilla
+=Yangapa
+>flava=Gardenia coronaria
+=Yangua
+>tinctoria=Cybistax antisyphilitica
+=Yanomamua
+---araca
+=Yaoa
+--wargentea;burttii;conicapsularis;coodei;littoralis;repens;segelamensis;stapfii;taeniophyllus;verbeniflos;violoides
+=Yariguianthus
+>glomerulatus=Piptocarpha glomerulata
+=Yarina
+>microcarpa=Phytelephas macrocarpa
+=Yasunia
+9a-quadrata;sessiliflora
+=Yatabea
+>japonica=Ranzania japonica
+=Yavia
+8zmcryptocarpa
+=Yazdana
+--tshirkuhensis

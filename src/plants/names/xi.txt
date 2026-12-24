@@ -1,0 +1,56 @@
+=Ximenesia
+>australis=Verbesina encelioides;cavanillesii=Iostephane heterophylla;cordata=Simsia amplexicaulis;encelioides=Verbesina encelioides;exauriculata=Verbesina encelioides;foetida=Simsia foetida;heterophylla=Simsia amplexicaulis;hirta=Simsia amplexicaulis;hispida=Aldama hispida;microptera=Verbesina encelioides;nana=Verbesina nana;procumbens=Aspilia bojeri
+=Ximenia
+--dglauca
+--sparviflora
+--upubescens
+--whorrida
+7xsintermedia
+7zsafra;americana;perrieri
+9ascoriacea
+9awroigii
++afra var. afra;afra var. natalensis
+>aculeata=americana;aegyptiaca=Balanites aegyptiaca;agihalid=Balanites aegyptiaca var. aegyptiaca;arborea=Zygophyllum arboreum;arborescens=americana;borneensis=Scorodocarpus borneensis;elliptica=americana;exarmata=americana;ferox=Balanites aegyptiaca var. ferox;fluminensis=americana;gabonensis=americana;inermis=americana;lanceolata=Acronychia pedunculata;laurina=americana;loranthifolia=americana;madagascariensis=afra var. natalensis;montana=americana;multiflora=americana;oblonga=americana;olacoides=Opilia amentacea;rigidum=Balanites roxburghii;rogersii=americana;russeliana=americana;spinosa=americana;subscandens=americana;verrucosa=americana
+=Ximeniopsis
+>horridus=Ximenia horrida
+=Xiphagrostis
+>condensata=Miscanthus sinensis;floridula=Miscanthus floridulus;japonica=Miscanthus sinensis
+=Xiphidium
+65scaeruleum
+65wpontederiiflorum
+>albidum=caeruleum;album=caeruleum;angustifolium=Schiekia orinocensis;floribundum=caeruleum;fockeanum=caeruleum;giganteum=caeruleum;loeflingii=caeruleum;rubrum=caeruleum;xanthorrhizon=Cubanicula xanthorrhizos
+=Xiphion
+>acoroides=Iris pseudacorus;aitchisonii=Iris aitchisonii;alatum=Iris planifolia;aucheri=Iris aucheri;boissieri=Iris boissieri;brachycuspis=Iris setosa var. setosa;caucasicum=Iris caucasica;collinum=Iris sintenisii subsp. sintenisii;danfordiae=Iris danfordiae;diversifolium=Moraea schimperi;donianum=Iris lactea f. biglumis;filifolium=Iris filifolia;fimbriatum=Iris japonica;flaccidum=Iris versicolor;flexuosum=Iris sibirica;foetidissimum=Iris foetidissima;fontanesii=Iris tingitana var. fontanesii;gramineum=Iris graminea;gueldenstaedtianum=Iris halophila var. halophila;heracleanum=Iris heracleana;histrio=Iris histrio;jacquinii=Iris latifolia;junceum=Iris juncea;kolpakowskianum=Iris kolpakowskiana;krelagii=Iris reticulata subsp. reticulata;latifolium=Iris latifolia;lusitanicum=Iris xiphium;martinicensis=Trimezia martinicensis;monnieri=Iris orientalis;nothum=Iris notha;ochroleucum=Iris halophila var. halophila;orientale=Iris sanguinea var. sanguinea;palaestinum=Iris palaestina;pallasii=Iris lactea f. biglumis;papilionaceum=Moraea papilionacea;persicum=Iris persica;planifolium=Iris planifolia;pratense=Iris sibirica;pseudacorus=Iris pseudacorus;reticulatum=Iris reticulata;ruthenicum=Iris ruthenica;rutherfordii=Iris rutherfordii;serotinum=Iris serotina;sibiricum=Iris sibirica;sisyrinchium=Moraea sisyrinchium;sordidum=Iris xiphium;spurium=Iris spuria;stenogynum=Iris halophila var. halophila;stocksii=Iris stocksii;tenuifolium=Iris tenuifolia;tingitanum=Iris tingitana;triflorum=Iris lactea f. biglumis;tripetalum=Iris hookeri;versicolor=Iris versicolor;verum=Iris xiphium;virginicum=Iris virginica;vulgare=Iris xiphium;winkleri=Iris winkleri;xiphium=Iris xiphium
+=Xiphizusa
+>chloroptera=Bulbophyllum meridense;gladiata=Bulbophyllum meridense;weddellii=Bulbophyllum weddellii
+=Xiphocarpus
+>candidus=Tephrosia candida;martinicensis=Tephrosia candida;minor=Tephrosia vestita
+=Xiphochaeta
+---aquatica
+=Xiphocoma
+>dasycarpa=Ranunculus macrorrhynchus subsp. trigonocarpus;heterophylla=Ranunculus millefolius subsp. millefolius;leptalea=Ranunculus leptaleus;orientaiis=Ranunculus isthmicus subsp. isthmicus;tenuifolia=Ranunculus isthmicus subsp. tenuifolius
+=Xiphodesma
+5ctanthemoides
+=Xipholepis
+>aspera=Acilepis aspera;silhetensis=Acilepis silhetensis
+=Xiphopterella
+>alternidens=Grammitis alternidens;devolii=Grammitis devolii;govidjoaensis=Grammitis govidjoaensis;gracilis=Grammitis nymphe;hecistophylla=Grammitis hecistophylla;hieronymusii=Grammitis hieronymusii;murudensis=Grammitis murudensis;nudicarpa=Grammitis palasaba;sparsipilosa=Grammitis sparsipilosa
+=Xiphopteris
+>aethiopica=Grammitis aethiopica;albobrunnea=Grammitis sechellarum;allosuroides=Grammitis allosuroides;alternidens=Grammitis alternidens;amphidasyon=Grammitis amphidasyon;antipodalis=Grammitis antipodalis;aphelolepis=Grammitis aphelolepis;aromatica=Grammitis firma;ascensionensis=Grammitis ascensionensis;auyantepuiensis=Grammitis serrulata;basiattenuata=Grammitis basiattenuata;blepharidea=Grammitis blepharidea;blepharodes=Grammitis taenifolia;blepharolepis=Grammitis taenifolia;bryophylla=Grammitis musgraviana;buesii=Grammitis blepharidea;capillaris=Grammitis capillaris;caucana=Grammitis caucana;choquetangensis=Pecluma choquetangensis;conjunctisora=Grammitis conjunctisora;cookii=Grammitis cookii;cornigera=Grammitis cornigera;cucullata=Grammitis cucullata;cultrata=Grammitis cultrata;daguensis=Grammitis taenifolia;delitescens=Grammitis delitescens;elastica=Grammitis elastica;exilis=Grammitis govidjoaensis;extensa=Grammitis serrulata;flabelliformis=Grammitis flabelliformis;glandulosopilosa=Grammitis musgraviana;govidjoaensis=Grammitis govidjoaensis;grisebachii=Grammitis grisebachii;hartii=Grammitis hartii;hecistophylla=Grammitis hecistophylla;heteromorpha=Grammitis heteromorpha;heterophylla=Grammitis heterophylla;hieronymusii=Grammitis hieronymusii;hyalina=Grammitis hyalina;jamesonii=Grammitis jamesonii;khaoluangensis=Grammitis khaoluangensis;killipii=Grammitis killipii;knowltoniorum=Grammitis knowltoniorum;lanigera=Grammitis lanigera;limula=Grammitis limula;longa=Alansmia longa;luetzelburgii=Grammitis luetzelburgii;mitchelliae=Grammitis mitchelliae;moniliformis=Grammitis moniliformis;mortonii=Grammitis mortonii;murudensis=Grammitis murudensis;musgraviana=Grammitis musgraviana;myosuroides=Grammitis myosuroides;myriophylla=Grammitis longisetosa;nana=Grammitis exigua;nimbata=Grammitis nimbata;nudicarpa=Grammitis palasaba;okuboi=Grammitis okuboi;oosora=Grammitis oosora;organensis=Grammitis organensis;orientalis=Grammitis serrulata;perpusilla=Grammitis perpusilla;peruviana=Grammitis peruviana;pilosissima=Grammitis pilosissima;pozuzoensis=Grammitis pilipes;pseudospiralis=Grammitis pseudospiralis;pulogensis=Grammitis pulogensis;punctata=Grammitis sechellarum;reitzii=Grammitis organensis;rigescens=Grammitis flabelliformis;saffordii=Grammitis saffordii;schenckii=Grammitis schenckii;serricula=Grammitis serricula;serrulata=Grammitis serrulata;setosa=Grammitis micropteris;setulifera=Grammitis setulifera;setulosa=Grammitis setulosa;shaferi=Grammitis mitchelliae;sherringii=Grammitis sherringii;sikkimensis=Grammitis sikkimensis;skutchii=Grammitis jamesonii;sodiroi=Grammitis sodiroi;sparsipilosa=Grammitis sparsipilosa;strangeana=Grammitis strangeana;strictissima=Grammitis jamesonii;subcoriacea=Grammitis subcoriacea;subpinnatifida=Grammitis subpinnatifida;subscabra=Grammitis subscabra;taenifolia=Grammitis taenifolia;trichomanoides=Grammitis trichomanoides;truncicola=Grammitis truncicola;villosissima=Grammitis villosissima;williamsii=Grammitis williamsii;wittigiana=Grammitis wittigiana;yungensis=Grammitis athyrioides;zenkeri=Grammitis zenkeri;zurquina=Grammitis zurquina
+=Xiphosium
+>acuminatum=Cryptochilus acuminatus;roseum=Cryptochilus roseus
+=Xiphostylis
+>erectus=Trigonella foenum-graecum;prostratus=Trigonella gladiata
+=Xiphotheca
+--urosmarinifolia
+7xucanescens;cordifolia;phylicoides
+84uelliptica;fruticosa;guthriei;lanceolata;reflexa
+8cutecta
+>axillaris=Amphithalea imbricata;polycarpa=tecta;rotundifolia=tecta;sericea=Amphithalea imbricata;tomentosa=fruticosa;villosa=fruticosa
+=Xiquexique
+8xsbohlei;gounellei
+9astuberculatus;× heptagonus
++gounellei subsp. braunii;gounellei subsp. frewenii;gounellei subsp. gounellei;gounellei subsp. zehntneri
+>braunii=gounellei subsp. braunii;frewenii=gounellei subsp. frewenii;zehntneri=gounellei subsp. zehntneri
+=Xizangia
+>bartschioides=Pterygiella bartschioides;serrata=Pterygiella bartschioides

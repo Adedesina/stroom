@@ -1,0 +1,15 @@
+=Aa
+5cmolivacea
+9daargyrolepis;calceata;denticulata;erosa;leucantha;maderoi;mandonii;microtidis;paleacea;rosei;sphaeroglossa;tenebrosa;trilobulata
+9dmaurantiaca;colombiana;figueroae;lehmannii;lozanoi;macra;matthewsii
+9dtachalensis;hieronymi
+9duriobambae
+9ftweddelliana
+9fufiebrigii
+>brevis=Myrosmodes brevis;chiogena=Myrosmodes chiogena;filamentosa=Myrosmodes filamentosa;gymnandra=Myrosmodes gymnandra;hartwegii=maderoi;inaequalis=Myrosmodes paludosa;lechleri=matthewsii;lorentzii=achalensis;nervosa=Myrosmodes nervosa;nigrescens=leucantha;nubigena=Myrosmodes nubigena;paludosa=Myrosmodes paludosa;pumilio=Myrosmodes paludosa;rhynchocarpa=Myrosmodes rhynchocarpa;rostrata=Myrosmodes rostrata;schickendantzii=achalensis;ustulata=Myrosmodes ustulata;weberbaueri=Myrosmodes gymnandra
+=Aakia
+5cstuerckheimii
+=Aalius
+>androgyna=Phyllanthus androgynus;assimilis=Phyllanthus assimilis;brevipes=Phyllanthus myanmarensis;ceratogynum=Phyllanthus quadrangularis;compressa=Breynia rigida;forcipata=Breynia macrantha;lanceolata=Breynia lanceolata;macrantha=Breynia macrantha;macrophylla=Breynia macrantha;oblongifolia=Phyllanthus androgynus;pubescens=Breynia rigida;quadrangularis=Phyllanthus quadrangularis;retroversa=Phyllanthus retroversus;rhamnodes=Breynia lanceolata;rigida=Breynia rigida;rostrata=Breynia temii;spectabilis=Breynia macrantha;stipitata=Breynia gynophora;sumatrana=Phyllanthus androgynus;trinervia=Phyllanthus trinervius
+=Aaronsohnia
+>factorovskyi=Otoglyphis factorovskyi;pubescens=Otoglyphis pubescens

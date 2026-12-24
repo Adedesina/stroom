@@ -1,0 +1,6 @@
+=Ubiaea
+>schimperi=Haplocarpha schimperi
+=Ubium
+>aculeatum=Dioscorea aculeata;alatum=Dioscorea alata;altissimum=Dioscorea cayenensis subsp. cayenensis;quadrifarium=Dioscorea pentaphylla;scandens=Dioscorea pentaphylla
+=Ubochea
+>dichotoma=Stachytarpheta cayennensis

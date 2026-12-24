@@ -1,0 +1,9 @@
+=Ugamia
+--tangrenica
+=Ugena
+>alba=Lygodium circinnatum;dichotoma=Lygodium circinnatum;macrostachya=Lygodium circinnatum;microphylla=Lygodium microphyllum;polymorpha=Lygodium flexuosum;semihastata=Lygodium auriculatum
+=Ugni
+7zwmyricoides
+84uselkirkii
+8ctcandollei;molinae
+>angustifolia=myricoides;berteroi=selkirkii;bridgesii=molinae;disterigmoides=myricoides;friedrichsthalii=myricoides;krausei=candollei;lanceolata=molinae;montana=myricoides;myrtus=molinae;oerstedii=myricoides;philippii=molinae;poeppigii=molinae;roraimensis=myricoides;stenophylla=myricoides;ugni=molinae;vaccinioides=myricoides;warscewiczii=myricoides

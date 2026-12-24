@@ -1,0 +1,20 @@
+=Wredowia
+>pulchra=Pillansia templemannii
+=Wrightea
+>caryotoides=Arenga caryotoides;rosea=Meriania leucantha
+=Wrightia
+--wnuichuaensis;vietnamensis
+6zwsikkimensis
+7xsreligiosa
+7xukwangtungensis
+7xwdubia;hanleyi
+7zddemartiniana
+7zsdolichocarpa;indica;saligna
+7zwannamensis;antidysenterica;collettii;lanceolata;lecomtei;pubescens;sirikitiae;viridiflora
+9adnatalensis
+9ascalcicola;flavidorosea;puberula;tinctoria
+9awangustifolia;arborea;candollei;coccinea;karaketii;laevis;novobritannica;palawanensis;poomae;siamensis;tokiae
++pubescens subsp. laniti;pubescens subsp. penicillata;pubescens subsp. pubescens;tinctoria subsp. rothii;tinctoria subsp. tinctoria
+>afzelii=Pleioceras afzelii;baccelliana=Melodinus baccellianus;balansae=laevis;boranensis=demartiniana;calycina=pubescens subsp. pubescens;cambodiensis=dubia;coalita=arborea;coraia=arborea;cunninghamii=Gymnanthera cunninghamii;hainanensis=laevis;hamiltoniana=arborea;javanica=pubescens subsp. laniti;kontumensis=dubia;laciniata=tinctoria subsp. tinctoria;laniti=pubescens subsp. laniti;macrocarpa=laevis;millgar=laevis;mollissima=arborea;multiflora=pubescens subsp. pubescens;nana=Meriania leucantha;ovata=pubescens subsp. laniti;parviflora=Pleioceras barteri;piscidia=Melodinus cochinchinensis;rheedei=arborea;rothii=tinctoria subsp. rothii;rubriflora=dubia;schlechteri=sikkimensis;sorsogonensis=laevis;spanogheana=pubescens subsp. pubescens;stellata=sikkimensis;stuhlmannii=Alafia lucida;timorensis=tinctoria subsp. tinctoria;tomentosa=arborea;versicolor=pubescens subsp. penicillata;wallichii=arborea;zeylanica=antidysenterica
+=Wrixonia
+>prostantheroides=Prostanthera prostantheroides;schultzii=Prostanthera schultzii

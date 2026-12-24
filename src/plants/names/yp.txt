@@ -1,0 +1,9 @@
+=Ypsilandra
+>alpina=Helonias alpina;cavaleriei=Helonias thibetica;jinpingensis=Helonias jinpingensis;kansuensis=Helonias thibetica;parviflora=Helonias parviflora;thibetica=Helonias thibetica;yunnanensis=Helonias yunnanensis
+=Ypsilopus
+28werectus
+2hsamaniensis;citrinus;furcistipes;iversenii;leedalii;longifolius;schliebenii;tanneri;tricuspis;viridiflorus;zimbabweensis
+2hwliae;sarcodanthus
+>graminifolius=longifolius
+=Ypsilorchis
+>fissipetala=Liparis fissipetala

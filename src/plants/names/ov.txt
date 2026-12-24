@@ -1,0 +1,15 @@
+=Ovicula
+04dbiradiata
+=Ovidia
+7xtandina
+7zmsericea
+>anomala=Daphnopsis anomala;gracilis=Commelina fasciculata;humboldtii=Daphnopsis anomala;parviflora=andina;pillopillo=andina;tenera=andina
+=Ovieda
+--wanafensis;brachypus;calcicola;grandiflora;tuberculata
+7xwpicardae;spinosa
+9awcubensis
+>aculeata=Volkameria aculeata;anceps=Lapeirousia anceps;bracteata=Lapeirousia pyramidalis subsp. pyramidalis;bracteosa=Rotheca serrata;corymbosa=Codonorhiza corymbosa;erythrantha=Afrosolen erythranthus;fabricii=Lapeirousia fabricii;falcata=Codonorhiza falcata;fasciculata=Lapeirousia plicata;fissifolia=Lapeirousia pyramidalis subsp. pyramidalis;fistulosa=Xenoscapa fistulosa;fragrans=Clerodendrum chinense;inermis=Volkameria inermis;infortunata=Clerodendrum infortunatum;micrantha=Codonorhiza micrantha;mitis=Clerodendrum indicum;ovalifolia=Volkameria inermis;purpureolutea=Codonorhiza fastigiata;silenoides=Lapeirousia silenoides;trichotoma=Clerodendrum trichotomum;verticillatum=Clerodendrum indicum
+=Ovilla
+>amethystina=Jasione crispa subsp. amethystina;globulariiflora=Jasione montana;humilis=Jasione crispa;perennis=Jasione laevis subsp. laevis
+=Ovostima
+>petiolata=Aureolaria flava

@@ -1,0 +1,54 @@
+=Whalleya
+>proluta=Walwhalleya proluta;pungens=Walwhalleya pungens;subxerophila=Walwhalleya subxerophila
+=Wheelerella
+>circumcissa=Greeneocharis circumscissa;dichotoma=Greeneocharis circumscissa var. hispida
+=Whipplea
+8atmodesta
+>utahensis=Fendlerella utahensis
+=White-sloanea
+8zdcrassa
+>migiurtina=Pseudolithos migiurtinus
+=Whiteheadia
+>bifolia=Massonia bifolia;etesionamibensis=Massonia etesionamibensis;latifolia=Massonia bifolia;nana=Eucomis regia
+=Whiteochloa
+04dcymbiformis
+04sbiciliata;multiciliata;semitonsa
+09scapillipes
+5csairoides
+=Whiteodendron
+9awmoultonianum
+=Whitfieldia
+--wlaurentii;liebrechtsiana;purpurata;rutilans;thollonii
+6xwelongata;stuhlmannii
+7xsorientalis
+7xwbrazzae;colorata;lateritia;latiflos
+84wpreussii
++colorata subsp. colorata;colorata subsp. tigrina
+>arnoldiana=laurentii;gilletii=thollonii;letestui=preussii;longiflora=elongata;longifolia=elongata;perglabra=elongata;seretii=stuhlmannii;striata=liebrechtsiana;subviridis=elongata;sylvatica=brazzae;tanganyikensis=elongata
+=Whitfordia
+>scandens=Whitfordiodendron scandens
+=Whitfordiodendron
+1mwerianthum;nieuwenhuisii;scandens;sumatranum
+>atropurpureum=Adinobotrys atropurpureus;filipes=Padbruggea filipes;myrianthum=nieuwenhuisii;pubescens=Adinobotrys atropurpureus;taiwanianum=Derris taiwaniana
+=Whitia
+>carnosa=Cyrtandra holodasys;longifolia=Cyrtandra oblongifolia var. oblongifolia;oblongifolia=Cyrtandra oblongifolia;pilosa=Cyrtandra oblongifolia var. oblongifolia
+=Whitlavia
+>gloxinioides=Phacelia minor;grandiflora=Phacelia minor;minor=Phacelia minor
+=Whitleya
+>stramoniifolia=Anisodus stramoniifolius;tangutica=Anisodus tanguticus
+=Whitmorea
+9awgrandiflora
+=Whitneya
+>dealbata=Arnica dealbata
+=Whittieria
+>engelmannii=Ophioglossum engelmannii;hengduanensis=Ophioglossum hengduanense
+=Whittonia
+--wguianensis
+=Whyanbeelia
+9asterrae-reginae
+=Whytockia
+---gongshanensis
+--uminxiensis
+--warunachalensis
+5cubijieensis;chiritiflora;hekouensis;purpurascens;sasakii;tsiangiana;wilsonii
++hekouensis var. hekouensis;hekouensis var. minor

@@ -523,3 +523,37 @@ body.mist:has(#elev) #plan { visibility: hidden; }
   body .studio.tactile ~ .say { top: 60px; width: max-content; max-width: calc(100vw - 24px); } .studio .tac { bottom: 72px; } .studio .shelf-p { bottom: 72px; }
   .studio .ctx, .studio .ctx.more { width: calc(100vw - 16px); padding: 11px 14px 9px; } .studio .ctx .fs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; } .studio .ctx.more .fs { grid-template-columns: minmax(0, 1fr); } .studio:has(.tac) .ctx:not(.more) .fs { display: none; } .studio .ctx .fi { width: 84px; }
 }
+
+/* the plants on the shelf (flora.js) */
+:where(.studio) .pc.pl canvas { width: auto; }
+:where(.studio) .nm .bot { font-style: italic; }
+:where(.studio) .shelf.opened > :not(.fl-open) { display: none; }
+:where(.studio) .fl-open { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 268px; gap: 6px 22px; padding: 4px 4px 8px; min-height: 0; height: min(520px, 62vh); }
+:where(.studio) .shelf.opened { display: block; }
+:where(.studio) .fl-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+:where(.studio) .fl-head > div { flex: 1; min-width: 0; }
+:where(.studio) .fl-head h2 { margin: 0; font: 600 17px/1.25 var(--font, inherit); letter-spacing: -.01em; }
+:where(.studio) .fl-head p { margin: 1px 0 0; font-size: 12.5px; color: var(--quiet); }
+:where(.studio) .fl-pic { min-width: 0; min-height: 0; display: grid; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--leaf) 90%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); }
+:where(.studio) .fl-pic svg { width: 100%; height: 100%; min-height: 0; }
+:where(.studio) .fl-pic .sz { cursor: pointer; }
+:where(.studio) .fl-pic .sz.on > rect { fill: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+:where(.studio) .fl-pic .sz.on > text { font-weight: 700; fill: var(--ink); }
+:where(.studio) .fl-pic .pl3 { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; outline: none; }
+.studio .gl[data-ink=light] .fl-pic { background: rgba(26,27,30,.55); }
+:where(.studio) .fl-side { display: flex; flex-direction: column; gap: 9px; overflow: auto; scrollbar-width: none; min-height: 0; }
+:where(.studio) .fl-side p { margin: 0; font-size: 12.5px; line-height: 1.45; }
+:where(.studio) .fl-do { color: var(--quiet); }
+:where(.studio) .fl-sizes { display: grid; gap: 5px; }
+:where(.studio) .fl-size { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; text-align: left; padding: 8px 11px; border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13px; color: inherit; background: color-mix(in srgb, var(--leaf) 62%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 13%, transparent); }
+:where(.studio) .fl-size b { font-weight: 600; }
+:where(.studio) .fl-size span { grid-column: 1 / -1; font-size: 12px; color: var(--quiet); }
+:where(.studio) .fl-size small { grid-row: 1; grid-column: 2; font-size: 11.5px; color: var(--quiet); }
+:where(.studio) .fl-size:hover, :where(.studio) .fl-size:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+:where(.studio) .fl-facts { display: grid; gap: 5px; }
+:where(.studio) .fl-see { position: relative; display: grid; min-width: 0; min-height: 0; }
+:where(.studio) .fl-see .fl-3 { position: absolute; right: 12px; top: 12px; padding: 0 14px; height: 32px; border-radius: 16px; background: var(--leaf); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent); }
+:where(.studio) .shelf .fl-when { flex-wrap: wrap; overflow: visible; flex: none; padding: 0; }
+:where(.studio) .shelf .search:focus-within, :where(.studio) .shelf .search:has(.find:not(:placeholder-shown)) { width: 230px; }
+:where(.studio) .shelf.grid .pieces { align-items: stretch; }
+@media (max-width: 720px) { :where(.studio) .fl-open { grid-template: auto minmax(180px, 1fr) auto / minmax(0, 1fr); height: min(640px, 74vh); overflow: auto; } }

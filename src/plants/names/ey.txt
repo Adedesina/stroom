@@ -1,0 +1,19 @@
+=Eydouxia
+>delessertii=Pandanus eydouxia;macrocarpa=Pandanus eydouxia
+=Eylesia
+>buchneroides=Buchnera buchneroides
+=Eyrea
+>rubelliflora=Pluchea rubelliflora;vernalis=Staphylea arguta
+=Eyrythalia
+>amarella=Gentianella amarella subsp. amarella;angustifolia=Gentiana angustifolia;auriculata=Gentianella auriculata;campestris=Gentianella campestris;canaliculata=Gentianella moorcroftiana;carinata=Gentiana carinata;carinthiaca=Lomatogonium carinthiacum;caucasica=Gentianella caucasea;conferta=Gentianella amarella subsp. amarella;coronata=Gentiana coronata;dichotoma=Comastoma tenellum;floribunda=Swertia chirayita;gebleri=Gentiana decumbens;germanica=Gentianella germanica;glacialis=Comastoma tenellum;lancifolia=Gentianella amarella subsp. amarella;nana=Comastoma tenellum;obtusifolia=Gentianella campestris subsp. campestris;pedunculata=Comastoma tenellum;pratensis=Gentianella amarella subsp. amarella;pulchella=Gentianella amarella;rotata=Lomatogonium carinthiacum var. carinthiacum;septemfida=Gentiana septemfida subsp. septemfida;sulcata=Lomatogonium carinthiacum var. carinthiacum;tenella=Comastoma tenellum;uliginosa=Gentianella amarella subsp. amarella;umbellata=Gentianella aurea;uniflora=Gentianella germanica subsp. germanica
+=Eyselia
+>bellidiflora=Egletes prostrata
+=Eysenhardtia
+--dbyei
+7xdparvifolia;peninsularis;schizocalyx;spinosa
+7zdorthocarpa;texana
+7zsofficinalis;platycarpa;polystachya;punctata;subcoriacea
+7zwadenostylis
+>amorphoides=polystachya;angustifolia=texana;cobriformis=platycarpa;drummondii=texana;oliviana=Apoplanesia paniculata;reticulata=punctata
+=Eystathes
+>sylvestris=Xanthophyllum sylvestre

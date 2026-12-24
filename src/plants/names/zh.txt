@@ -1,0 +1,10 @@
+=Zhaoanthus
+>henryi=Iris henryi;koreanus=Iris koreana;minutoaureus=Iris minutoaurea;odaesanensis=Iris odaesanensis;proanthus=Iris proantha;rossii=Iris rossii;speculatrix=Iris speculatrix
+=Zhengyia
+--tshennongensis
+=Zhobia
+5ctglabra
+=Zhukowskia
+>cerina=Sarcoglottis cerina;lobata=Sarcoglottis lobata;richardiana=Sarcoglottis schaffneri;scintillans=Sarcoglottis scintillans;smithii=Sarcoglottis smithii
+=Zhumeria
+>majdae=Salvia majdae

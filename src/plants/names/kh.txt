@@ -1,0 +1,21 @@
+=Khadia
+8zdacutipetala
+8zualticola;beswickii;borealis;carolinensis;media
+>nationae=acutipetala;nelsonii=beswickii
+=Khaosokia
+5mwcaricoides
+=Kharkevichia
+>triflora=Gagea triflora
+=Khasiaclunea
+9awoligocephala
+=Khasianthus
+8cusubsessilis
++subsessilis var. macrophylla;subsessilis var. subsessilis
+=Khaya
+9asnyasica;senegalensis
+9awagboensis;anthotheca;euryphylla;grandifoliola;ivorensis;madagascariensis
+>canaliculata=Leplaea cedrata;caudata=ivorensis;dawei=grandifoliola;grandis=grandifoliola;kerstingii=grandifoliola;kissiensis=grandifoliola;klainei=ivorensis;mildbraedii=euryphylla;punchii=grandifoliola;wildemanii=anthotheca
+=Khmeriosicyos
+--wharmandii
+=Khoonmengia
+0iwhonbaensis

@@ -1,0 +1,6 @@
+=Tmesipteris
+--walticola
+1x-elongata;horomaka;norfolkensis;obliqua;oblongifolia;parva;sigmatifolia
+1xutannensis
+1xwlanceolata;oblanceolata;ovata;solomonensis;truncata;vieillardii
+>billardierei=obliqua;forsteri=norfolkensis;fowerakeri=tannensis;gracilis=solomonensis;tugana=elongata;vanuatensis=solomonensis;zamorarum=solomonensis

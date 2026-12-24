@@ -1,0 +1,52 @@
+=Itaculumia
+>habenarioides=Habenaria habenarioides;jordanensis=Habenaria jordanensis;ulaei=Habenaria itaculumia
+=Itaobimia
+>magalhaesii=Riedeliella magalhaesii
+=Itasina
+5cufilifolia
+=Itatiaia
+>cleistopetala=Pleroma cleistoflorum
+=Itaya
+7zwamicorum
+=Itea
+--wmaesifolia
+6zwrhamnoides
+7xtilicifolia;japonica;virginica
+7xwriparia
+7ztcoriacea;glutinosa;kwangsiensis;omeiensis;parviflora
+7zuindochinensis;oldhamii;yangchunensis;yunnanensis
+8cuamoena
+9atkiukiangensis;nutans
+9auchinensis
+9awmacrophylla
++indochinensis var. indochinensis;indochinensis var. pubinervia
+>arisanensis=parviflora;bodinieri=yunnanensis;caroliniana=Cyrilla racemiflora;chingiana=kwangsiensis;cyrilla=Cyrilla racemiflora;floribunda=Cyrilla racemiflora;formosana=oldhamii;forrestii=yunnanensis;fragrans=Polyosma fragrans;homalioidea=indochinensis var. indochinensis;javanica=Pittosporum javanicum;longibracteata=omeiensis;luzonensis=macrophylla;oblonga=omeiensis;padifolia=virginica;parvifolia=parviflora;puberula=macrophylla;quizhouensis=indochinensis var. indochinensis;racemiflora=Cyrilla racemiflora;spinosa=Bursaria spinosa subsp. spinosa;stenophylla=omeiensis;tenuinervia=riparia;thorelii=riparia
+=Iteadaphne
+>caudata=Lindera caudata;confusa=Litsea subumbelliflora;philippinensis=Alseodaphne philippinensis
+=Iteiluma
+>leptostylidifolia=Planchonella leptostylidifolia;pinifolia=Planchonella pinifolia;rheophytopsis=Planchonella rheophytopsis
+=Iteroloba
+5ctbipinnatisecta
+=Itheta
+>breviseta=Carex filifolia var. filifolia
+=Ithycaulon
+>acuminatum=Saccoloma acuminatum;brasiliense=Saccoloma distans;caudatum=Saccoloma caudatum;cicutarioides=Saccoloma cicutarioides;domingense=Saccoloma domingense;firmum=Saccoloma firmum;guentheri=Saccoloma inaequale;henriettae=Saccoloma henriettae;inaequale=Saccoloma inaequale;minus=Saccoloma campylurum;moluccanum=Tapeinidium moluccanum;novae-guineae=Calochlaena novae-guineae;tenuisectum=Saccoloma cicutarioides
+=Iti
+>lacustris=Cardamine lacustris
+=Iticania
+>loniceroides=Macrosolen parasiticus
+=Itoa
+9atorientalis
+9awstapfii
+=Itoasia
+>crassa=Corynaea crassa;purdiaei=Corynaea crassa var. crassa;sphaerica=Corynaea crassa var. crassa;sprucei=Corynaea crassa var. sprucei
+=Ittnera
+>major=Najas major;minor=Najas minor;najas=Najas major
+=Ituridendron
+>bequaertii=Omphalocarpum pachysteloides
+=Ituterion
+>arborea=Nekemias arborea
+=Itysa
+>gardneri=Calydorea gardneri;venezolensis=Calydorea venezolensis
+=Itzaea
+1nssericea

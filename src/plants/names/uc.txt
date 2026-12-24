@@ -1,0 +1,6 @@
+=Ucacou
+>nodiflorum=Synedrella nodiflora
+=Ucnopsolen
+>cordatum=Torenia crustacea
+=Ucriana
+>hamelliae=Menestoria hameliae;hirsuta=Tocoyena formosa;humboldtii=Posoqueria latifolia subsp. latifolia;insignis=Posoqueria latifolia subsp. latifolia;longiflora=Tocoyena cubensis;longifolia=Augusta longifolia;macrophylla=Posoqueria latifolia subsp. latifolia;mussaendae=Menestoria mussaendae;mutisii=Posoqueria latifolia subsp. latifolia;racemosa=Oxyanthus racemosus;rigida=Benkara fasciculata;speciosa=Tocoyena longiflora;wallichii=Mussaenda roxburghii

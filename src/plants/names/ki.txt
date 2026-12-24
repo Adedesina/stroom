@@ -1,0 +1,194 @@
+=Kibara
+--waruensis;buergersiana;elmeri;formicarum;neriifolia;oliviformis;perkinsiae;polyantha;rennerae
+6zwkarengana
+7xwbullata;carrii;ferox;latifolia;microphylla;myrtoides;nitens;oligocarpella;royenii;warenensis
+7zwarchboldiana;elongata;flagelliformis;fragrans;hartleyi;kostermansii;laurifolia;leachii;oblongata;papuana;rosselensis;shungolensis;sleumeri;sudestensis;versteeghii
+9awchimbuensis;coriacea;fugax;katikii;macrantha;moluccana;monticola;novobritanica;obtusa;roemeri;streimannii;symplocoides
+>angustifolia=coriacea;blumei=coriacea;borneensis=Pycnarrhena tumefacta;chartacea=coriacea;clemensiae=coriacea;cuspidata=coriacea;depauperata=obtusa;dichasialis=coriacea;ellipsoidea=coriacea;grandifolia=coriacea;hirsuta=Steganthera hirsuta;hospitans=Steganthera hospitans;inamoena=coriacea;laxiflora=Steganthera laxiflora;ledermannii=moluccana;longipes=coriacea;macrocarpa=coriacea;macrophylla=coriacea;merrilliana=coriacea;mollis=coriacea;motleyi=coriacea;pubescens=Wilkiea pubescens;rigidifolia=Wilkiea rigidifolia;schlechteri=coriacea;serrulata=coriacea;stapfiana=coriacea;teijsmanniana=moluccana;timorensis=Pycnarrhena longifolia;tomentosa=coriacea;trichantha=coriacea;vidalii=coriacea;vrieseana=moluccana;warburgii=coriacea
+=Kibaropsis
+9awcaledonica
+=Kibatalia
+7zwborneensis;laurifolia
+9awarborea;blancoi;elmeri;gitingensis;longifolia;macgregorii;macrophylla;maingayi;merrilliana;puberula;stenopetala;villosa;wigmanii
+>africana=Funtumia africana;anceps=macrophylla;daronensis=maingayi;elastica=Funtumia elastica;fragrans=elmeri;latifolia=Funtumia africana;luzonensis=stenopetala;merrittii=blancoi;microphylla=laurifolia;scheffieri=Funtumia africana;zenkeri=Funtumia africana
+=Kibera
+>arabica=Erucastrum arabicum;gallica=Erucastrum gallicum;officinalis=Sisymbrium officinale;polyceratia=Sisymbrium polyceratium;supina=Erucastrum supinum
+=Kibessia
+>acuminata=Pternandra echinata;acuminatissima=Pternandra azurea var. azurea;affinis=Pternandra rostrata;angustifolia=Pternandra echinata;azurea=Pternandra azurea;celebica=Medinilla myrtiformis;cordata=Pternandra azurea var. cordata;coriacea=Pternandra coriacea;cupularis=Pternandra echinata;echinata=Pternandra echinata;elmeri=Pternandra galeata var. elmeri;galeata=Pternandra galeata var. galeata;gracilis=Pternandra gracilis;hirtella=Pternandra hirtella;korthalsiana=Pternandra cogniauxii;ledermannii=Pternandra ledermannii;pachyphylla=Pternandra teysmanniana;pubescens=Pternandra echinata;rostrata=Pternandra rostrata;sessilis=Pternandra azurea var. azurea;simplex=Pternandra azurea var. azurea;subalata=Pternandra azurea var. azurea;subulata=Pternandra azurea var. azurea;tessellata=Pternandra tessellata;tetraptera=Pternandra azurea var. cordata;teysmanniana=Pternandra teysmanniana;tuberculata=Pternandra tuberculata;verrucosa=Pternandra rostrata
+=Kickxia
+---collenetteana;corallicola;membranacea;papillosa;petiolata;sabarum;saccata
+--dpseudoscoparia;scalarum;spiniflora
+--tgombaultii;iranica
+--udentata;elatinoides;hartlii
+04tcaucasica;cirrhosa;elatine;lanigera;spuria;× confinis
+5ctcommutata
+84daegyptiaca;floribunda
+84upendula
++aegyptiaca subsp. aegyptiaca;aegyptiaca subsp. battandieri;aegyptiaca subsp. fruticosa;aegyptiaca subsp. palaestina;aegyptiaca subsp. tibestica;aegyptiaca subsp. virgata;commutata subsp. commutata;commutata subsp. graeca;elatine subsp. elatine;elatine subsp. sieberi;spuria subsp. integrifolia;spuria subsp. spuria
+>abhaica=Nanorrhinum asparagoides;acerbiana=Nanorrhinum acerbianum;adpressa=Nanorrhinum ramosissimum subsp. ramosissimum;alsinifolia=Chaenorhinum origanifolium subsp. origanifolium;asparagoides=Nanorrhinum asparagoides;azraqensis=Nanorrhinum azraqense;bentii=Nanorrhinum bentii;bombycina=elatine subsp. sieberi;brunneri=Nanorrhinum elegans;cabulica=Nanorrhinum cabulicum;campyloceras=Nanorrhinum campyloceras;chasmophytica=Nanorrhinum chasmophyticum;dealbata=lanigera;dibolophylla=Nanorrhinum ramosissimum subsp. ramosissimum;dichondrifolia=Nanorrhinum dichondrifolium;elegans=Nanorrhinum elegans;fruticosa=aegyptiaca subsp. fruticosa;glaberrima=Nanorrhinum elegans;gracilis=Nanorrhinum heterophyllum;graeca=commutata subsp. graeca;hastata=Nanorrhinum hastatum;heterophylla=Nanorrhinum heterophyllum;incana=Nanorrhinum incanum;judaica=Nanorrhinum judaicum;kasalensis=Nanorrhinum heterophyllum;kneuckeri=Nanorrhinum acerbianum subsp. acerbianum;kuriensis=Nanorrhinum kuriense;lasiopoda=elatine subsp. sieberi;macilenta=Nanorrhinum macilentum;monodiana=Nanorrhinum monodianum;nubica=Nanorrhinum macilentum;ovata=Nanorrhinum ovatum;petrana=Nanorrhinum petranum;qaraica=Nanorrhinum heterophyllum;racemigera=spuria subsp. integrifolia;ramosissima=Nanorrhinum ramosissimum;sagittata=Nanorrhinum sagittatum;scariosa=dentata;scariosepala=Nanorrhinum scariosepalum;schmidtii=Nanorrhinum webbianum;scoparia=Nanorrhinum scoparium;sieberi=elatine subsp. sieberi;somalensis=Nanorrhinum ramosissimum subsp. ramosissimum;spartea=Linaria spartea;spartioides=Nanorrhinum scoparium;subsessilis=elatine subsp. sieberi;urbanii=Nanorrhinum urbanii;webbiana=Nanorrhinum webbianum;woodii=Nanorrhinum woodii
+=Kielmeyera
+---appariciana;cuspidata;obtecta;regalis;reticulata;rosea
+--sargentea;rugosa
+--wcataractae;colibri;doceana;fatimae;ferruginosa;inopinata;oreophila;stevensii
+7xsabdita;juruenensis;neriifolia;pulcherrima;trichophora
+7zsanisosepala;coriacea;petiolaris;rubriflora;speciosa;tomentosa
+7zwrufotomentosa;rupestris;sigillata
+84shumifusa
+8cscorymbosa;pumila;similis;variabilis
+9a-albopunctata;altissima;bifaria;decipiens;elata;insignis;neglecta;peruviana;rizziniana
+9asexcelsa;gracilis;grandiflora;lathrophyton;membranacea
+9awaureovinosa;divergens;itacarensis;marauensis;occhioniana;paniculata
++abdita var. abdita;abdita var. linearifolia;coriacea var. coriacea;coriacea var. glabripes;coriacea var. guiaensis;coriacea var. intermedia;coriacea var. pseudocoriacea;coriacea var. pseudotomentosa;corymbosa var. corymbosa;corymbosa var. glaziouana;corymbosa var. oligantha;neglecta var. neglecta;neglecta var. neglectiifolia;petiolaris var. cipoensis;petiolaris var. petiolaris;pumila var. pumila;pumila var. wawrana;rubriflora var. affinis;rubriflora var. major;rubriflora var. rubriflora;variabilis subsp. paranaensis;variabilis subsp. variabilis;variabilis var. robusta;variabilis var. stenophylla
+>amplexicaulis=coriacea var. coriacea;angustifolia=neriifolia;bracteosa=Bonnetia anceps;falcata=coriacea var. coriacea;longepetiolata=neriifolia;longifolia=petiolaris var. petiolaris;oblonga=coriacea var. coriacea;obovata=argentea;paranaensis=variabilis subsp. paranaensis
+=Kierschlegeria
+>lindleyi=Fuchsia parviflora;lycioides=Fuchsia lycioides
+=Kiersera
+>paniculata=Bonnetia paniculata;sessilis=Bonnetia sessilis;venulosa=Bonnetia venulosa
+=Kiesera
+>candida=Tephrosia candida;gracilis=Tephrosia zollingeri;minor=Tephrosia vestita;sericea=Tephrosia candida;sumatrana=Tephrosia vestita
+=Kieseria
+>anceps=Bonnetia anceps;cubensis=Bonnetia cubensis;stricta=Bonnetia stricta
+=Kieslingia
+--dchilensis
+=Kiewia
+5cwteijsmannii
+5jwperakensis;ridleyi
+=Kigelia
+9asafricana
++africana subsp. africana;africana subsp. moosa
+>abyssinica=africana subsp. africana;acutifolia=africana subsp. moosa;aethiopica=africana subsp. africana;aethiopum=africana subsp. africana;angolensis=africana subsp. moosa;elliottii=africana subsp. moosa;elliptica=africana subsp. moosa;erytraeae=africana subsp. africana;ikbaliae=africana subsp. africana;impressa=africana subsp. moosa;lanceolata=africana subsp. moosa;madagascariensis=Fernandoa madagascariensis;moosa=africana subsp. moosa;pinnata=africana subsp. africana;somalensis=africana subsp. africana;spragueana=africana subsp. moosa;talbotii=africana subsp. africana
+=Kigelianthe
+>coccinea=Fernandoa coccinea;grevei=Fernandoa madagascariensis;hildebrandtii=Fernandoa madagascariensis;macrantha=Fernandoa macrantha;madagascariensis=Fernandoa madagascariensis
+=Kiggelaria
+7zsafricana
+>dregeana=africana;ferruginea=africana;flavovelutina=africana;glandulosa=africana;grandifolia=africana;hylophila=africana;integrifolia=africana;serrata=africana
+=Kihansia
+3xwjengiensis;lovettii
+=Kiharapyrum
+>umbellulatum=Aegilops umbellulata
+=Kikuyuochloa
+>clandestina=Cenchrus clandestinus
+=Kiliana
+>chrysopsioides=Pulicaria petiolaris
+=Kilicia
+>pacis=Scorzonera pacis
+=Killickia
+84ucompacta;grandiflora;lutea;pilosa
+=Killipia
+>imbricata=Miconia imbricata;latifolia=Miconia jamesluteynii;pedunculata=Miconia aurantipetala;quadrangularis=Miconia quadricaulis;rotundifolia=Miconia roseopetala;verticalis=Miconia verticalis
+=Killipiella
+>stereophylla=Disterigma stereophyllum;styphelioides=Disterigma parallelinerve
+=Killipiodendron
+>colombianum=Freziera reticulata
+=Kimnachia
+8nwramulosa
++ramulosa subsp. angustissima;ramulosa subsp. jamaicensis;ramulosa subsp. ramulosa
+=Kinabaluchloa
+0iwnebulosa;wrayi
+=Kindia
+--wgangan
+=Kinepetalum
+>schultzei=Ceropegia schultzei
+=Kinetochilus
+>cleistogamus=Dendrobium cleistogamum;crassicaule=Dendrobium crassicaule;pectinatus=Dendrobium pectinatum
+=Kinetostigma
+>adscendens=Chamaedorea adscendens;nanum=Chamaedorea pumila;tuerckbeimii=Chamaedorea tuerckheimii
+=Kingdon-wardia
+>codonopsidoides=Swertia racemosa;racemosa=Swertia racemosa
+=Kingdonia
+5mauniflora
+=Kingella
+>scortechinii=Trithecanthera scortechinii
+=Kinghamia
+---engleriana;foliosa
+--wangustifolia;macrocephala
+0csnigritana
+=Kingia
+7zuaustralis
+>argentea=australis
+=Kingianthus
+---paniculatus;paradoxus
+>sodiroi=paniculatus
+=Kingidium
+>braceanum=Phalaenopsis braceana;chibae=Phalaenopsis chibae;decumbens=Phalaenopsis parishii;deliciosum=Phalaenopsis deliciosa;hookerianum=Phalaenopsis hookeriana;minus=Phalaenopsis finleyi;mysorense=Phalaenopsis mysorensis;niveum=Phalaenopsis mysorensis;philippinense=Phalaenopsis deliciosa;stobartianum=Phalaenopsis stobartiana;taeniale=Phalaenopsis taenialis;wightii=Phalaenopsis deliciosa;wilsonii=Phalaenopsis wilsonii
+=Kingiella
+>decumbens=Phalaenopsis parishii;hebe=Phalaenopsis deliciosa;philippinensis=Phalaenopsis deliciosa;steffensii=Phalaenopsis deliciosa;taenialis=Phalaenopsis taenialis
+=Kinginda
+>diversifolia=Mitrephora diversifolia;excelsa=Uvaria excelsa;grandiflora=Mitrephora grandiflora;heyneana=Mitrephora heyneana;humilis=Mitrephora obtusa;macrantha=Mitrephora polypyrena;maingayi=Mitrephora maingayi;multiflora=Uvaria multiflora;obtusa=Mitrephora obtusa;polypyrena=Mitrephora polypyrena;thorelii=Mitrephora tomentosa;tomentosa=Mitrephora tomentosa
+=Kingiodendron
+>alternifolium=Prioria alternifolia;micranthum=Prioria micrantha;novoguineense=Prioria novoguineensis;pinnatum=Prioria pinnata;platycarpum=Prioria platycarpa;tenuicarpum=Prioria tenuicarpa
+=Kingsboroughia
+>alba=Meliosma alba
+=Kingstonia
+>guttata=Saxifraga hirculus;nervosa=Dendrokingstonia nervosa
+=Kinostemon
+>alboruber=Teucrium alborubrum;bidentatus=Teucrium bidentatum;ningpoensis=Teucrium pernyi;ornatus=Teucrium ornatum;pernyi=Teucrium pernyi;veronicifolius=Teucrium baokangensis
+=Kinugasa
+>japonica=Paris japonica
+=Kionophyton
+9dspollardianum;sawyeri;seminuda
+>pyramidalis=Aulosepalum pyramidale;riodelayensis=Aulosepalum riodelayense
+=Kiosmina
+>hispanica=Salvia hispanica
+=Kipandiorchis
+--wjamirusii;jiewhoei
+=Kippistia
+--dsuaedifolia
+>cognata=Cheiloclinium cognatum;diffusiflora=Cheiloclinium diffusiflorum;organensis=Cheiloclinium serratum;serrata=Cheiloclinium serratum
+=Kirchnera
+>arenaria=Astragalus arenarius
+=Kirengeshoma
+5ctpalmata
+>koreana=palmata;suffruticosa=palmata
+=Kirganelia
+>alba=Phyllanthus albus;angavensis=Phyllanthus casticum;archboldiana=Phyllanthus archboldianus;baccata=Phyllanthus ciccoides var. ciccoides;boiviniana=Phyllanthus casticum;bojeriana=Phyllanthus bojerianus;castica=Phyllanthus casticum;ciccoides=Phyllanthus ciccoides;decipiens=Phyllanthus casticum;dinklagei=Phyllanthus dinklagei;dubia=Phyllanthus reticulatus;dumetosa=Phyllanthus dumetosus;eglandulosa=Margaritaria anomala;elegans=Phyllanthus casticum;elliptica=Flueggea elliptica;flexuosa=Phyllanthus flexuosus;floribunda=Phyllanthus muellerianus;fuscolurida=Phyllanthus fuscoluridus;glauca=Phyllanthus glaucus;glaucescens=Phyllanthus casticum;glaucina=Phyllanthus glaucinus;intermedia=Phyllanthus reticulatus;keyensis=Phyllanthus keyensis;lineata=Phyllanthus reticulatus;matitanensis=Phyllanthus matitanensis;mauritiana=Phyllanthus casticum;microcarpa=Phyllanthus microcarpus;muelleriana=Phyllanthus muellerianus;multiflora=Phyllanthus reticulatus;nigrescens=Phyllanthus nigrescens;novae-hollandiae=Phyllanthus novae-hollandiae;oligosperma=Phyllanthus oligospermus;ovalifolia=Phyllanthus ovalifolius;pervilleana=Phyllanthus pervilleanus;phyllanthoides=Phyllanthus casticum;polysperma=Phyllanthus polyspermus;prieuriana=Phyllanthus reticulatus;puberula=Phyllanthus reticulatus;pumila=Phyllanthus pumilus;purpurea=Phyllanthus purpureus;reticulata=Phyllanthus reticulatus;salviifolia=Phyllanthus salviifolius;sinensis=Phyllanthus reticulatus;somalensis=Phyllanthus somalensis;timorensis=Phyllanthus casticum;triandra=Phyllanthus triandrus;trilocularis=Phyllanthus casticum;vieillardii=Phyllanthus deplanchei;villosa=Phyllanthus pubescens;virginea=Phyllanthus casticum;wightiana=Phyllanthus reticulatus;zanzibariensis=Phyllanthus polyspermus;zippeliana=Phyllanthus zippelianus
+=Kirilowia
+>arabica=Bassia arabica;canariensis=Bassia tomentosa;eriantha=Bassia lasiantha;pilosa=Bassia pilosa;villosa=Bassia lasiantha
+=Kirkbridea
+--wpentamera;tetramera
+=Kirkia
+7zdburgeri;tenuifolia
+9addewinteri
+9asacuminata;leandrii;wilmsii
+>glauca=acuminata;lentiscoides=Ptaeroxylon obliquum;pubescens=acuminata
+=Kirkianella
+>novae-zelandiae=Sonchus novae-zelandiae
+=Kirkophytum
+>lyallii=Azorella lyallii;robustum=Azorella robusta
+=Kirkpatrickia
+>breweri=Hemionitis breweri
+=Kirpicznikovia
+>quadrifida=Rhodiola quadrifida
+=Kissenia
+8cdarabica;capensis
+>mentzeloides=arabica;spathulata=capensis
+=Kissodendron
+>australianum=Polyscias australiana;bellendenkeriense=Polyscias bellendenkeriensis;bipinnatum=Polyscias bipinnata;dispermum=Polyscias zippeliana
+=Kita
+>gracilis=Hygrophila laevis;laevis=Hygrophila laevis
+=Kitagawia
+--teryngiifolia;litoralis
+04tpraeruptora
+53tterebinthacea
+5ctbaicalensis;formosana;pilifera;stepposa
+>komarovii=Peucedanum coreanum;macilenta=Ligusticopsis macilenta
+=Kitaibelia
+5ctvitifolia
+5cubalansae
+=Kitamuraea
+>koraiensis=Aster koraiensis;savatieri=Aster savatieri
+=Kitamurantha
+>glehnii=Aster glehnii
+=Kitamuraster
+>koraiensis=Aster koraiensis;savatieri=Aster savatieri
+=Kitamuria
+>glehnii=Aster glehnii
+=Kitchingia
+>amplexicaulis=Kalanchoe campanulata;campanulata=Kalanchoe campanulata;gracilipes=Kalanchoe gracilipes;mandrakensis=Kalanchoe peltata var. mandrakensis;miniata=Kalanchoe miniata;panduriformis=Kalanchoe campanulata;parviflora=Kalanchoe campanulata;peltata=Kalanchoe peltata;porphyrocalyx=Kalanchoe porphyrocalyx;schizophylla=Kalanchoe schizophylla;uniflora=Kalanchoe uniflora
+=Kitigorchis
+5xterythrochrysea;indica
+>foliosa=Oreorchis foliosa;itoana=indica;shimadae=Tainia dunnii f. dunnii
+=Kittelocharis
+>trigyna=Reinwardtia indica
+=Kixia
+>africana=Funtumia africana;arborea=Kibatalia arborea;blancoi=Kibatalia blancoi;borneensis=Kibatalia borneensis;congolana=Funtumia africana;elastica=Funtumia elastica;gilletii=Funtumia africana;gitingensis=Kibatalia gitingensis;latifolia=Funtumia africana;macgregorii=Kibatalia macgregorii;merrittii=Kibatalia blancoi;scheffleri=Funtumia africana;wigmanii=Kibatalia wigmanii;zenkeri=Funtumia africana

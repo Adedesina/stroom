@@ -1,0 +1,11 @@
+=Ifdregea
+>capensis=Notobubon laevigatum;collina=Notobubon collinum;montana=Notobubon montanum;virgata=Notobubon laevigatum
+=Ifloga
+---anomala;lerouxiae;obovata;thellungiana
+--dmolluginoides;paronychioides
+--uambigua;candida;decumbens;glomerata;pilulifera;polycnemoides;repens;verticillata
+04uspicata
++spicata subsp. albescens;spicata subsp. elbaensis;spicata subsp. hadidii;spicata subsp. labillardierei;spicata subsp. spicata
+>aristulata=glomerata;cauliflora=spicata subsp. spicata;disticha=ambigua;fontanesii=spicata;labillardierei=spicata subsp. labillardierei;laricifolia=ambigua;reflexa=repens;rueppellii=spicata subsp. albescens;seriphioides=ambigua;setulosa=Stoebe hispida;sibthorpii=spicata subsp. spicata;woodii=decumbens
+=Ifuon
+>nutans=Ornithogalum nutans

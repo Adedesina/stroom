@@ -1,0 +1,6 @@
+=Zwaardekronia
+>lurida=Chassalia curviflora
+=Zwackhia
+>aurea=Halacsya sendtneri subsp. sendtneri;sendtneri=Halacsya sendtneri
+=Zwingera
+>amara=Simaba guianensis;aruba=Simaba guianensis subsp. guianensis;bahiensis=Homalolepis ferruginea;bicolor=Decatropis bicolor;discolor=Homalolepis floribunda;ferruginea=Homalolepis ferruginea;floribunda=Homalolepis floribunda;humifusa=Nolana humifusa;orinocensis=Simaba orinocensis;quassioides=Picrasma quassioides;suaveolens=Homalolepis suaveolens;trichilioides=Homalolepis trichilioides;undulata=Odyendea klaineana

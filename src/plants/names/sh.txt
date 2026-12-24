@@ -1,0 +1,139 @@
+=Shafera
+---platyphylla
+=Shaferocharis
+7xwcubensis;multiflora;villosa
+=Shaferodendron
+>mayarensis=Manilkara mayarensis;moaensis=Manilkara mayarensis
+=Shakua
+>excelsa=Sclerocarya birrea subsp. afra;minor=Poupartia minor;pubescens=Poupartia pubescens
+=Shallonium
+>serrulatum=Gaultheria shallon
+=Shangrilaia
+--anana
+=Shangwua
+---masarica
+5cajacea
+5ctdenticulata
++denticulata var. denticulata;denticulata var. hypoleuca
+=Shaniodendron
+>subaequale=Parrotia subaequalis
+=Shantzia
+>garckeana=Thespesia garckeana
+=Shaocyperus
+>taiwanensis=Cyperus distans
+=Shaolinchiana
+--ttaiwaniana;tungyanshaniana
+84tlalashaniana
+=Shawia
+---albida;platyphylla
+--mdibrachiata;durifolia;exilis;floccosa;heterolepis;heterotricha;hooglandii;kernotii;lanata;lepidota;leptocephala;pachycephala;pallida;rufa;spectabilis;velutina
+--tadenocarpa;arborescens;archeri;bullata;capillaris;cheesemanii;coriacea;crosby-smithiana;cymbifolia;excorticata;fimbriata;fragrantissima;hectorii;insignis;lacunosa;ledifolia;megalophylla;minor;moschata;myrsinoides;nummulariifolia;obcordata;odorata;oleifolia;persoonioides;pinifolia;polita;rosmarinifolia;rufescens;solandri;speciosa;suavis;telmatica;virgata;viscosa;× mollis
+--uargophylla;chrysophylla;covenyi;crebra;cydoniifolia;erubescens;gardneri;monticola;mooneyi;pannosa;quinquevulnera;rani;stilwelliae
+--wvernonioides
+5ctgrandiflora
+7xtaglossa;alpicola;ilicifolia;laxiflora;× haastii;× matthewsii
+7xuallomii;oliganthema;oppositifolia;pachyphylla
+7ztavicenniifolia;paniculata
+7zufurfuracea;lineata;× macrodonta
+8cuangulata
+9autraversiorum
++lepidota var. lepidota;lepidota var. opaca;lepidota var. sarawaketensis;monticola var. cuneata;monticola var. grandifolia;monticola var. monticola;pannosa subsp. cardiophylla;pannosa subsp. pannosa;platyphylla var. cinerea;platyphylla var. microcephala;platyphylla var. platyphylla;virgata subsp. virgata
+>aculeata=Olearia ramulosa;affinis=Olearia elaeophila;alpina=persoonioides;arguta=Olearia arguta;aspera=Olearia strigosa;axillaris=Olearia axillaris;brachyglossa=Olearia axillaris;candidissima=Olearia axillaris;capitellata=Olearia axillaris;chrysotrycha=Eurybia chrysotrycha;ciliata=Vicinia ciliata;corymbosa=paniculata;cuneifolia=Olearia pimeleoides;cunninghamii=rani;dampieri=Olearia axillaris;decurrens=Olearia decurrens;elaeophila=Olearia elaeophila;epileia=Olearia ramulosa;ericoides=Olearia ericoides;floribunda=Olearia floribunda;glandulosa=Spongotrichum glandulosum;glutinosa=Olearia glutinosa;gracilis=Camptacra gracilis;gunniana=Olearia phlogopappa subsp. gunniana;hygrophila=Olearia hygrophila;imbricata=Olearia imbricata;lehmanniana=Olearia lehmanniana;lepidophylla=Olearia lepidophylla;leptophylla=Olearia muricata;linearifolia=Olearia axillaris;linifolia=Olearia glutinosa;lirata=Olearia lirata;microphylla=Olearia microphylla;muricata=Olearia muricata;oligantha=Olearia axillaris;paucidentata=Olearia paucidentata;pimeleoides=Olearia pimeleoides;propinqua=Olearia ramulosa;ramosissima=Olearia ramosissima;ramulosa=Olearia ramulosa;rudis=Muellerolaria rudis;salicina=Olearia phlogopappa subsp. salicina;salicinia=Olearia stellulata;scabra=Muellerolaria rudis;steetzii=Olearia elaeophila;strigosa=Olearia strigosa;subrepanda=Olearia phlogopappa subsp. subrepanda;tenuifolia=Olearia tenuifolia;× dentata=× macrodonta
+=Sheadendron
+>butyrosum=Combretum butyrosum;molle=Combretum pisoniiflorum;pisoniiflorum=Combretum pisoniiflorum
+=Sheareria
+---nana
+>polii=nana
+=Sheffieldia
+>incana=Samolus repens var. repens;repens=Samolus repens
+=Shehbazia
+0jatibetica
+=Sheilanthera
+84upubens
+=Shepherdia
+7xtcanadensis;rotundifolia
+7ztargentea
+=Sherardia
+04tarvensis
+>affinis=arvensis;agraria=arvensis;elliptica=arvensis;erecta=Galium verticillatum;foetida=Plocama calabrica;foetidissima=Plocama calabrica;fruticosa=Oldenlandia adscensionis;maritima=arvensis;minuta=Galium verticillatum;muralis=Galium murale;pantocsekii=arvensis;pusilla=Thliphthisa pusilla;umbellata=arvensis
+=Sherbournia
+0ywmillenii;zenkeri
+1mwcalycina;myosura
+1nwbignoniiflora;hapalophylla
+1owamaraliocarpa;kiliotricha
+4owailarama;batesii;buccularia;curvipes;streptocaulon
++batesii subsp. batesii;batesii subsp. kivuensis;hapalophylla subsp. hapalophylla;hapalophylla subsp. wernhamiana
+>amaralioides=streptocaulon;brazzaei=bignoniiflora;foliosa=calycina
+=Sherwoodia
+>galacifolia=Shortia galacifolia;rotundifolia=Shortia rotundifolia;sinensis=Shortia sinensis;uniflora=Shortia uniflora
+=Shibataea
+0itchiangshanensis;chinensis;hispida;kumasasa;lanceifolia;nanpingensis;strigosa
+>fujianica=nanpingensis;pygmaea=kumasasa;ruscifolia=kumasasa;tumidinoda=kumasasa
+=Shibateranthis
+>albiflora=Eranthis albiflora;keiskei=Eranthis pinnatifida;longistipitata=Eranthis longistipitata;pinnatifida=Eranthis pinnatifida;sibirica=Eranthis sibirica;stellata=Eranthis stellata;uncinata=Eranthis sibirica
+=Shiia
+>brachyacantha=Castanopsis eyrei;carlesii=Castanopsis carlesii;cuspidata=Castanopsis cuspidata;fissa=Castanopsis fissa;longicaudata=Castanopsis carlesii;lutchuensis=Castanopsis sieboldii var. lutchuensis;sieboldii=Castanopsis sieboldii;stipitata=Castanopsis carlesii;uraiana=Castanopsis uraiana
+=Shinnersia
+--drivularis
+=Shinnersoseris
+---rostrata
+=Shirakia
+>aubrevillei=Shirakiopsis aubrevillei;cochinchinensis=Triadica cochinchinensis;elliptica=Shirakiopsis elliptica;indica=Shirakiopsis indica;japonica=Neoshirakia japonica;sanchezii=Shirakiopsis sanchezii;trilocularis=Shirakiopsis trilocularis;virgata=Shirakiopsis virgata
+=Shirakiopsis
+9aselliptica;trilocularis
+9awaubrevillei;indica;sanchezii;virgata
+=Shishindenia
+>ericoides=Chamaecyparis obtusa var. obtusa
+=Shiuyinghua
+9atsilvestrii
+=Shivparvatia
+84aciliolata;forrestii;glanduligera;ludlowii;melandryiformis;melandryoides;monantha;ramellata;rhodantha;stracheyi
++ciliolata var. ciliolata;ciliolata var. pendula
+=Shizhenia
+>pinguicula=Hemipilia pinguicula
+=Shomalia
+5ctghafooriana;olivieri
+=Shonia
+7xdcarinata
+7xsbickertonensis;territorialis;tristigma
++tristigma subsp. borealis;tristigma subsp. parvifolia;tristigma subsp. tristigma
+=Shorea
+9asrobusta
+9awaltopoensis;arsorianoi;asahi;astylosa;atrinervosa;biawak;brunnescens;calcicola;ciliata;collina;crassa;domatiosa;dyeri;exelliptica;falcata;falcifera;falciferoides;foxworthyi;geniculata;glauca;guiso;havilandii;hypoleuca;inappendiculata;ladiana;laevis;leptoderma;lissophylla;lumutensis;lunduensis;malibato;materialis;maxwelliana;micans;oblongifolia;obscura;obtusa;ochrophloia;pallescens;scrobiculata;seminis;submontana;sumatrana;superba;thorelii;tumbugaia
++falciferoides subsp. falciferoides;falciferoides subsp. glaucescens
+>acuminata=Rubroshorea acuminata;acuminatissima=Richetia acuminatissima;acuta=Rubroshorea acuta;affinis=Doona affinis;agamae=Anthoshorea agamae;agsaboensis=Rubroshorea ovata;alba=maxwelliana;albida=Rubroshorea albida;almon=Rubroshorea almon;alutacea=Richetia alutacea;amplexicaulis=Rubroshorea amplexicaulis;andulensis=Rubroshorea andulensis;angustifolia=Richetia angustifolia;angustiloba=collina;aptera=Rubroshorea palembanica;argentea=thorelii;argentifolia=Rubroshorea argentifolia;assamica=Anthoshorea assamica;astrosticta=Rubroshorea leprosula;attopoensis=Anthoshorea roxburghii;auriculata=Rubroshorea macroptera;baillonii=Rubroshorea macroptera;bakeriana=Rubroshorea macrophylla;bakoensis=Richetia bakoensis;balangeran=Rubroshorea balangeran;balangeroides=Rubroshorea teysmanniana;balanocarpoides=Richetia balanocarpoides;barbata=maxwelliana;beccariana=Rubroshorea beccariana;bentongensis=Anthoshorea bentongensis;blumutensis=Richetia blumutensis;borneensis=seminis;brachyptera=Rubroshorea palembanica;bracteata=Pentacme siamensis;bracteolata=Anthoshorea bracteolata;brevipetiolaris=Hopea brevipetiolaris;buchananii=Parashorea buchananii;bullata=Rubroshorea bullata;cambodiana=Anthoshorea henryana;camphorifera=Dryobalanops aromatica;carapae=Rubroshorea carapae;chaiana=Richetia chaiana;chinensis=Parashorea chinensis;chrysophylla=Rubroshorea mecistopteryx;cinerea=Parashorea stellata;cochinchinensis=Anthoshorea roxburghii;collaris=Richetia collaris;compressa=Rubroshorea pinanga;confusa=Anthoshorea confusa;congestiflora=Doona congestiflora;conica=Richetia conica;contorta=Pentacme contorta;cordata=Anthoshorea cordata;cordifolia=Doona cordifolia;coriacea=Rubroshorea coriacea;costata=Dryobalanops aromatica;crassifolia=Anthoshorea hypochra;curtisii=Rubroshorea curtisii;cuspidata=Richetia cuspidata;dasyphylla=Rubroshorea dasyphylla;dasyrrhachis=Hopea dasyrrhachis;dealbata=Anthoshorea dealbata;dispar=Rubroshorea dispar;disticha=Doona disticha;dolichocarpa=Richetia balanocarpoides;dryobalanoides=Richetia faguetiana;elliptica=Rubroshorea elliptica;eximia=Rubroshorea ovalis;faguetiana=Richetia faguetiana;faguetioides=Richetia faguetioides;fallax=Rubroshorea fallax;farinosa=Anthoshorea farinosa;ferruginea=Rubroshorea ferruginea;flava=falcifera;flaviflora=Rubroshorea flaviflora;flemmichii=Rubroshorea flemmichii;floribunda=Anthoshorea roxburghii;foraminifera=Rubroshorea foraminifera;forbesii=Hopea forbesii;foveolata=Anthoshorea bracteolata;franchetiana=Rubroshorea beccariana;fusca=Rubroshorea ovalis;gala=guiso;gardneri=Doona gardneri;gentilis=Rubroshorea parvifolia;gibbosa=Richetia gibbosa;gisok=falciferoides subsp. falciferoides;glaucescens=falciferoides subsp. glaucescens;globifera=Anthoshorea assamica;grandiflora=Rubroshorea hemsleyana;gratissima=Anthoshorea gratissima;gysbertsiana=Rubroshorea macrophylla;harmandii=Anthoshorea roxburghii;helferi=Hopea helferi;hemsleyana=Rubroshorea hemsleyana;henryana=Anthoshorea henryana;hopeifolia=Richetia hopeifolia;hulanidda=Anthoshorea hulanidda;hypochra=Anthoshorea hypochra;iliasii=Richetia iliasii;inaequilateralis=Rubroshorea inaequilateralis;induplicata=Richetia induplicata;isoptera=Neohopea isoptera;javanica=Anthoshorea javanica;johorensis=Rubroshorea johorensis;kalunti=Richetia hopeifolia;koordersii=Anthoshorea assamica;kuantanensis=Richetia kuantanensis;kudatensis=Richetia kudatensis;kunstleri=Rubroshorea kunstleri;laccifera=Anthoshorea roxburghii;laevifolia=laevis;lamellata=Anthoshorea lamellata;laurifolia=Anthoshorea roxburghii;laxa=Richetia laxa;lepidota=Rubroshorea lepidota;leprosula=Rubroshorea leprosula;leptoclados=Rubroshorea johorensis;leucobotrya=obtusa;longestipulata=Anthoshorea henryana;longiflora=Richetia longiflora;longipetala=guiso;longisperma=Richetia longisperma;lucida=Parashorea lucida;macrantha=Rubroshorea macrantha;macrobalanos=Richetia macrobalanos;macrophylla=Rubroshorea macrophylla;macroptera=Rubroshorea macroptera;malaanonan=Parashorea malaanonan;mangachapoi=Vatica mangachapoi;maranti=Rubroshorea leprosula;maritima=Anthoshorea hypochra;martiniana=Rubroshorea splendida;maxima=Richetia maxima;mayapis=Anisoptera thurifera subsp. thurifera;meadiana=scrobiculata;mecistopteryx=Rubroshorea mecistopteryx;megistocarpa=Rubroshorea lepidota;megistophylla=Doona macrophylla;mekongensis=Pentacme siamensis;mindanensis=Anthoshorea polita;mollis=Dipterocarpus gracilis;monticola=Rubroshorea monticola;montigena=Anthoshorea montigena;mujongensis=Richetia mujongensis;multiflora=Richetia multiflora;myrionerva=Rubroshorea myrionerva;nebulosa=Rubroshorea parvistipulata;negrosensis=Rubroshorea negrosensis;nervosa=Anisoptera costata;nitens=Rubroshorea lepidota;obovoidea=Richetia obovoidea;ochracea=Anthoshorea ochracea;oleosa=Rubroshorea fallax;ovalifolia=Doona ovalifolia;ovalis=Rubroshorea ovalis;ovata=Rubroshorea ovata;pachyphylla=Rubroshorea pachyphylla;pahangensis=Anthoshorea bentongensis;palembanica=Rubroshorea palembanica;pallida=Anthoshorea assamica;pallidifolia=Rubroshorea pallidifolia;palosapis=Rubroshorea palosapis;paludosa=Rubroshorea teysmanniana;palustris=Rubroshorea platycarpa;parvifolia=Rubroshorea parvifolia;parvistipulata=Rubroshorea parvistipulata;patoiensis=Richetia patoiensis;pauciflora=Rubroshorea pauciflora;peltata=Richetia peltata;penicillata=tumbugaia;philippinensis=Anthoshorea assamica;pierreana=scrobiculata;pierrei=guiso;pilosa=Rubroshorea pilosa;pinanga=Rubroshorea pinanga;plagata=Rubroshorea ovata;platycarpa=Rubroshorea platycarpa;platyclados=Rubroshorea platyclados;polita=Anthoshorea polita;polyandra=Richetia polyandra;polysperma=Rubroshorea polysperma;praestans=Rubroshorea praestans;pubistyla=Rubroshorea pubistyla;quadrinervis=Rubroshorea quadrinervis;resina-nigra=Richetia longisperma;resinosa=Anthoshorea resinosa;retinodes=Anthoshorea retinodes;retusa=Rubroshorea retusa;revoluta=Rubroshorea revoluta;richetia=Richetia coriacea;ridleyana=Richetia faguetiana;rigida=Rubroshorea ovalis;rogersiana=laevis;rotundifolia=Rubroshorea rotundifolia;roxburghii=Anthoshorea roxburghii;rubella=Rubroshorea rubella;rubra=Rubroshorea rubra;rugosa=Rubroshorea rugosa;sagittata=Rubroshorea sagittata;saigonensis=Anthoshorea roxburghii;sandakanensis=Rubroshorea macroptera;scaberrima=Rubroshorea scaberrima;scabrida=Rubroshorea scabrida;schefferiana=seminis;scutulata=Rubroshorea parvifolia;selanica=Rubroshorea selanica;sericea=Rubroshorea ovalis;sericeiflora=Anthoshorea henryana;siamensis=Pentacme siamensis;singkawang=Rubroshorea singkawang;slootenii=Rubroshorea slootenii;smithiana=Rubroshorea smithiana;sororia=Anthoshorea assamica;splendida=Rubroshorea splendida;squamata=Rubroshorea palosapis;stellata=Parashorea stellata;stenoptera=Rubroshorea stenoptera;stipularis=Anthoshorea stipularis;stipulosa=Rubroshorea lepidota;suavis=Pentacme siamensis;subcylindrica=Richetia subcylindrica;sublacunosa=Rubroshorea ovalis;subpeltata=Parashorea lucida;symingtonii=Anthoshorea symingtonii;talura=Anthoshorea roxburghii;tenuiramulosa=Richetia tenuiramulosa;teysmanniana=Rubroshorea teysmanniana;thiseltonii=Rubroshorea singkawang;tomentosa=Pentacme siamensis;trapezifolia=Doona trapezifolia;trinervia=Dipterocarpus turbinatus;uliginosa=Rubroshorea uliginosa;utilis=maxwelliana;vandekoppeli=Anthoshorea javanica;venulosa=Rubroshorea venulosa;verruculosa=Rubroshorea rugosa;vidaliana=guiso;virescens=Anthoshorea virescens;vulgaris=guiso;waltoni=Rubroshorea waltoni;wangtianshuea=Parashorea chinensis;warburgii=Rubroshorea polysperma;woodii=Rubroshorea woodii;worthingtonii=Doona venulosa;xanthophylla=Richetia xanthophylla;zeylanica=Doona zeylanica
+=Shortia
+--urotata
+5cusinensis
+5mtbrevistyla;galacifolia;rotundifolia
+65tuniflora
++uniflora var. kantoensis;uniflora var. orbicularis;uniflora var. uniflora
+>davidii=Berneuxia thibetica;dentata=Borodinia dentata;exappendiculata=rotundifolia;ilicifolia=Schizocodon ilicifolius;magna=Schizocodon soldanelloides var. magnus;ritoensis=rotundifolia;soldanelloides=Schizocodon soldanelloides;subcordata=rotundifolia;thibetica=Berneuxia thibetica;transalpina=rotundifolia;yakusimensis=rotundifolia
+=Shortiopsis
+>exappendiculata=Shortia rotundifolia
+=Shoshonea
+5otpulvinata
+=Shoubiaonia
+--tyunnanensis
+=Shouyangshania
+>scaposa=Cardamine scaposa
+=Shrirangia
+--sconcanensis
+=Shuaria
+--wecuadorica
+=Shultzia
+>virginica=Obolaria virginica
+=Shuria
+>mexicana=Achimenes mexicana
+=Shutereia
+>bicolor=Hewittia malabarica;sublobata=Hewittia malabarica
+=Shuteria
+0ywvestita
+1jwannamica
+1kssuffulta
+1kuinvolucrata;sinensis
+>africana=Afroamphica africana;anabaptista=Harashuteria hirsuta;anomala=Amphicarpaea ferruginea;densiflora=vestita;ferruginea=Amphicarpaea ferruginea;glabrata=vestita;hirsuta=Harashuteria hirsuta;lancangensis=Harashuteria hirsuta;longipes=Hylodesmum longipes;pampaniniana=vestita;rotundifolia=vestita;siamensis=Amphicarpaea ferruginea;trisperma=Amphicarpaea edgeworthii
+=Shuttleworthia
+>berteroi=Glandularia berteroi;diceras=Glandularia sulphurea var. sulphurea;dissecta=Glandularia dissecta;pulchella=Glandularia tenera;ruiziana=Junellia clavata;selloi=Glandularia selloi;sulphurea=Glandularia sulphurea;tenera=Glandularia tenera
+=× Shawmisia
+--truawahia

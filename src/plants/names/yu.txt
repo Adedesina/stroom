@@ -1,0 +1,59 @@
+=Yua
+4otthomsonii
+4ouaustro-orientalis
+>chinensis=thomsonii
+=Yucaratonia
+>brenningii=Gliricidia brenningii
+=Yucca
+--dpinicola
+--smuscipula
+--tfeeanoukiae
+2fslacandonica
+5cdcoahuilensis
+5ctfilamentosa;flaccida;intermedia;neomexicana;sterilis
+5cucarrii;cernua;pallida;reverchonii;rupicola
+5ndconstricta
+5nucampestris
+5odendlichiana
+5otangustissima;arkansana;baileyi;harrimaniae;necopina;× quinnarjenii
+5outenuistyla
+7xddesmetiana;linearifolia;madrensis;utahensis;× schottii
+7xtgloriosa
+7zdcapensis;carnerosana;elata;jaegeriana;luminosa;rostrata;schidigera;thompsoniana
+7zspotosina;queretaroensis
+7zubaccata
+8ctglauca
+9adbrevifolia;decipiens;declinata;faxoniana;filifera;grandiflora;torreyi;treculiana;valida
+9asaloifolia;gigantea;jaliscensis;mixtecana;periculosa
++angustissima var. angustissima;angustissima var. avia;angustissima var. kanabensis;angustissima var. toftiae;baccata var. baccata;baccata var. brevifolia;elata var. elata;elata var. verdiensis;gloriosa var. gloriosa;gloriosa var. tristis
+>acaulis=Furcraea acaulis;acrotricha=Dasylirion acrotrichum;acuminata=gloriosa var. gloriosa;acutifolia=gloriosa var. gloriosa;agavoides=treculiana;albospica=constricta;aletriformis=Dracaena aletriformis;angustifolia=gloriosa var. tristis;arborescens=brevifolia;arcuata=aloifolia;argospatha=treculiana;arizonica=baccata var. brevifolia;aspera=treculiana;atkinsii=aloifolia;australis=treculiana;barrancasecca=jaliscensis;boerhaavii=gloriosa var. tristis;boscii=Agave geminiflora;californica=schidigera;canaliculata=treculiana;circinata=periculosa;concava=treculiana;confinis=baccata var. brevifolia;contorta=treculiana;cornuta=treculiana;crassifila=treculiana;crenulata=aloifolia;draco=Dracaena draco;draconis=Dracaena draco;eleana=gigantea;elephantipes=gigantea;ellacombei=gloriosa var. gloriosa;engelmannii=Hesperoyucca whipplei;ensifolia=gloriosa var. gloriosa;exigua=flaccida;eylesii=gloriosa var. tristis;falcata=gloriosa var. tristis;flexilis=gloriosa var. tristis;fragilifolia=baccata var. baccata;freemanii=flaccida;funifera=Hesperaloe funifera;ghiesbreghtii=gigantea;gilbertiana=harrimaniae;glaucescens=flaccida;graminifolia=Dasylirion graminifolium;grandis=gloriosa var. tristis;guatemalensis=gigantea;hanburyi=baccata var. baccata;haruckeriana=aloifolia;integerrima=gloriosa var. gloriosa;intertexta=baccata var. baccata;japonica=gloriosa var. tristis;kanabensis=angustissima var. kanabensis;koelliana=× massiliensis;lenneana=gigantea;linearis=rostrata;longifolia=gloriosa var. tristis;louisianensis=flaccida;lutescens=rupicola;macrocarpa=torreyi;mazelii=gigantea;mckelveyana=Hesperoyucca newberryi;meldensis=flaccida;mohavensis=schidigera;mooreana=gigantea;nana=harrimaniae;navajoa=baileyi;newberryi=Hesperoyucca newberryi;nitida=Hesperoyucca whipplei;obliqua=gloriosa var. gloriosa;orchioides=flaccida;ortigiesiana=Hesperoyucca whipplei;parmentieri=Furcraea parmentieri;parviflora=Hesperaloe parviflora;patens=gloriosa var. gloriosa;peacockii=gloriosa var. tristis;pendula=gloriosa var. tristis;peninsularis=Hesperoyucca whipplei;plicata=gloriosa var. gloriosa;plicatilis=gloriosa var. gloriosa;polyphylla=constricta;pruinosa=gloriosa var. gloriosa;puberula=flaccida;purpurea=aloifolia;quadricolor=aloifolia;radiosa=elata var. elata;recurva=gloriosa var. tristis;recurvata=treculiana;recurvifolia=gloriosa var. tristis;revoluta=treculiana;rigida=luminosa;roezlii=gigantea;rufocincta=gloriosa var. tristis;scabrifolia=baccata var. baccata;semicylindrica=gloriosa var. tristis;serratifolia=Dasylirion serratifolium;serrulata=aloifolia;smalliana=flaccida;spinosa=treculiana;standleyi=baileyi;stenophylla=gloriosa var. tristis;stokesii=aloifolia;striata=aloifolia;stricta=glauca;superba=Furcraea tuberosa;tenuifolia=aloifolia;thornberi=baccata var. brevifolia;toftiae=angustissima var. toftiae;toneliana=Furcraea parmentieri;tortifolia=rupicola;tortilis=rupicola;tortulata=gloriosa var. gloriosa;treleasei=baccata var. brevifolia;tricolor=aloifolia;undulata=treculiana;verdiensis=elata var. verdiensis;vespertina=baccata var. baccata;whipplei=Hesperoyucca whipplei;williamsiana=× fosteriana;yucatana=aloifolia;× adenophora=× virescens;× albella=× imperator;× augusta=× imperator;× aurora=× imperator;× brasiliensis=× schottii;× casertana=× dracaenoides;× ceres=× imperator;× chinensis=× elmensis;× clotho=× massiliensis;× coelestis=× massiliensis;× colombiana=× arnottiana;× columnaris=× ada;× darwinii=× ensifera;× deleuilii=× andreana;× diana=× fosteriana;× draco=× virescens;× dux=× arnottiana;× elegantissima=× massiliensis;× elwesiana=× fosteriana;× engelmannii=× massiliensis;× eros=× massiliensis;× europa=× dracaenoides;× flora=× massiliensis;× floribunda=× massiliensis;× formosa=× arnottiana;× gaea=× massiliensis;× guglielmii=× elmensis;× heliodorus=× dracaenoides;× helios=× dracaenoides;× imperialis=× massiliensis;× ismene=× virescens;× luna=× massiliensis;× luxurians=× arnottiana;× macrocarpa=× schottii;× magnifica=× massiliensis;× mariae=× virescens;× minerva=× fosteriana;× moraea=× massiliensis;× nicotrana=× elmensis;× oceanus=× virescens;× passiflora=× massiliensis;× praecox=× massiliensis;× princeps=× massiliensis;× puberula=× schottii;× purpurascens=× massiliensis;× regalis=× massiliensis;× rex=× massiliensis;× rigida=× andreana;× saturnus=× imperator;× sieheana=× dracaenoides;× sokrates=× aletroides;× sulcata=× andreana;× titanus=× dracaenoides;× virgilius=× massiliensis;× viridiflora=× massiliensis;× vomerensis=× dracaenoides;× willmottiana=× massiliensis;× wittmackiana=× massiliensis
+=Yuezhuea
+>sichuanensis=Chimonobambusa sichuanensis
+=Yulania
+>acuminata=Magnolia acuminata;amoena=Magnolia amoena;baotaina=Magnolia baotaina;biondii=Magnolia biondii;campbellii=Magnolia campbellii;carnosa=Magnolia carnosa;conspicua=Magnolia denudata;cordata=Magnolia acuminata var. subcordata;cuneatifolia=Magnolia denudata;cylindrica=Magnolia cylindrica;dabieshanensis=Magnolia dabieshanensis;dawsoniana=Magnolia dawsoniana;denudata=Magnolia denudata;dimorpha=Magnolia dimorpha;elliptigemmata=Magnolia elliptigemmata;fragarigynandria=Magnolia fragarigynandria;japonica=Magnolia liliiflora;kobus=Magnolia kobus;liliiflora=Magnolia liliiflora;multiflora=Magnolia sprengeri var. sprengeri;pendula=Magnolia pendula;pseudokobus=Magnolia kobus;puberula=Magnolia puberula;pyriformis=Magnolia denudata;salicifolia=Magnolia salicifolia;sargentiana=Magnolia sargentiana;shirenshanensis=Magnolia shirenshanensis;shizhenii=Magnolia shizhenii;sinostellata=Magnolia sinostellata;sprengeri=Magnolia sprengeri;stellata=Magnolia stellata;tomentosa=Edgeworthia chrysantha;urceolata=Magnolia urceolata;verrucata=Magnolia sprengeri var. sprengeri;xinyangensis=Magnolia xinyangensis;zenii=Magnolia zenii;× jigongshanensis=Magnolia × jigongshanensis;× lenneana=Magnolia × soulangeana;× mirifolia=Magnolia × mirifolia;× pilocarpa=Magnolia × pilocarpa;× soulangeana=Magnolia × soulangeana;× viridula=Magnolia × viridula;× wugangensis=Magnolia × wugangensis
+=Yunckeria
+>amplifolia=Ctenardisia amplifolia;ovandensis=Ctenardisia ovandensis;purpusii=Ctenardisia purpusii
+=Yungasocereus
+94dinquisivensis
+=Yunkia
+5cuboliviana;subscandens
+=Yunnanea
+>xylocarpa=Camellia reticulata
+=Yunnanopilia
+>longistaminea=Champereia manillana var. longistaminea
+=Yunorchis
+>pingbianensis=Yoania pingbianensis
+=Yunquea
+--utenzii
+=Yushania
+--tlinearis
+0imtessellata
+0itaddingtonii;ailuropodina;anceps;andropogonoides;angustifolia;auctiaurita;bojieiana;brevipaniculata;brevis;cava;collina;complanata;confusa;crassicollis;crispata;dafengdingensis;doupengshanensis;elevata;emeryi;exilis;falcatiaurita;farcticaulis;farinosa;fimbriata;flexa;glandulosa;glauca;grammata;humida;laetevirens;levigata;lineolata;lipingensis;longiuscula;longshanensis;mabianensis;maculata;menghaiensis;mitis;multiramea;oblonga;pachyclada;panxianensis;pauciramificans;polytricha;punatsangensis;punctulata;qiaojiaensis;rigidula;sagittifera;shangrilaensis;stoloniforma;straminea;suijiangensis;tenuicaulis;tianmushanica;tomentosa;tongziensis;uliginosa;uniramosa;velutina;vigens;violascens;weiningensis;xizangensis;yongdeensis
+0iuarunachaleana;baishanzuensis;basihirsuta;bomdilaena;burmanica;canoviridis;cartilaginea;chingii;dezhui;elegans;gigantea;hirsuta;hirticaulis;lacera;longiaurita;longispiculata;longissima;maling;microphylla;niitakayamensis;pantlingii;pianmaensis;rolloana;rubrovaginata;rugosa;schmidiana;tongpeii;varians;wardii;weixiensis;wuyishanensis;yadongensis
+>acuminata=Otatea acuminata;adpressa=Borinda adpressa;alpina=Oldeania alpina;ambositrensis=Oldeania humbertii;arunachalensis=longispiculata;aztecorum=Otatea acuminata;baviensis=Chimonocalamus baviensis;chungii=brevipaniculata;communis=Borinda communis;contracta=Borinda contracta;densifolia=Kuruna densifolia;dura=Borinda dura;edulis=Borinda edulis;ferax=Borinda ferax;floribunda=Kuruna floribunda;frigidis=Borinda frigidis;fungosa=Tongpeia fungosa;gongshanensis=Fargesia gongshanensis;grossa=Borinda grossa;hainanensis=Fargesia hainanensis;hsuehiana=Borinda hsuehiana;humbertii=Oldeania humbertii;humilis=Pseudosasa humilis;jaunsarensis=anceps;lanshanensis=Kengiochloa pubiflora;longipilosa=basihirsuta;lushuiensis=Borinda lushuiensis;macclureana=Borinda macclureana;madagascariensis=Oldeania madagascariensis;mairei=Borinda mairei;marojejyensis=Oldeania marojejyensis;megalothyrsa=Gaoligongshania megalothyrsa;monophylla=Gelidocalamus monophyllus;papillosa=basihirsuta;papyrifera=Borinda papyrifera;perrieri=Oldeania perrieri;polystachya=Drepanostachyum polystachyum;racemosa=Sarocalamus racemosus;scabrida=Fargesia scabrida;ungulata=Fargesia ungulata;vicina=Fargesia vicina;walkeriana=Kuruna walkeriana;wightiana=Kuruna wightiana;yunnanensis=Fargesia yunnanensis
+=Yushunia
+>randaiensis=Sassafras randaiense
+=Yutajea
+>liesneri=Isertia parviflora
+=Yuyba
+>dakamana=Bactris simplicifrons;essequiboensis=Bactris simplicifrons;gleasonii=Bactris simplicifrons;maguirei=Bactris simplicifrons;paula=Bactris obovata;schultesii=Bactris schultesii;simplicifrons=Bactris simplicifrons;stahelii=Bactris simplicifrons;trinitensis=Bactris simplicifrons

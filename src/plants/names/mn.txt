@@ -1,0 +1,32 @@
+=Mnasium
+>paludosum=Rapatea paludosa;sphaerocephalum=Thurnia sphaerocephala;theophrasti=Ensete ventricosum;unilaterale=Spathanthus unilateralis
+=Mnemion
+>agreste=Viola arvensis subsp. arvensis;alpestre=Viola tricolor subsp. alpestris;arvense=Viola arvensis;calcaratum=Viola calcarata;cheiranthifolium=Viola cheiranthifolia;cornutum=Viola cornuta;elegans=Viola lutea subsp. lutea;gracilescens=Viola arvensis subsp. arvensis;grandiflorum=Viola tricolor subsp. tricolor;hirsutum=Viola hispida;lagascae=Viola crassiuscula;nemausense=Viola tricolor subsp. tricolor;obtusifolium=Viola arvensis subsp. arvensis;palmense=Viola palmensis;rafinesquei=Viola rafinesquei;sagotii=Viola tricolor subsp. tricolor;segetale=Viola arvensis subsp. arvensis;sudeticum=Viola lutea subsp. sudetica;tenellum=Viola rafinesquei;tricolor=Viola tricolor;variatum=Viola tricolor subsp. tricolor;× contemptum=Viola × contempta
+=Mnemosilla
+>aegyptiaca=Hypecoum aegyptiacum;forskalii=Hypecoum aegyptiacum
+=Mnesiteon
+>album=Balduina angustifolia;luteum=Balduina angustifolia
+=Mnesithea
+04sannua;formosa;pilosa
+5cslaevis;mollicoma;veldkampii
+5cwthailandica
++laevis var. chenii;laevis var. cochinchinensis;laevis var. laevis
+>afraurita=Rottboellia afraurita;aurita=Rottboellia aurita;balansae=Rottboellia balansae;benoistii=Heteropholis benoistii;cancellata=Rottboellia cancellata;capensis=Coelorachis capensis;clarkei=Rottboellia clarkei;cylindrica=Rottboellia campestris;exaltata=Ophiuros exaltatus;geminata=Rottboellia geminata;glandulosa=Rottboellia glandulosa;granularis=Hackelochloa granularis;helferi=Rottboellia helferi;impressa=Rottboellia impressa;khasiana=Rottboellia striata subsp. khasiana;laevispica=Rottboellia laevispica;lepidura=Rottboellia lepidura;merguensis=Rottboellia striata;nigrescens=Heteropholis nigrescens;parodiana=Rottboellia parodiana;perforata=laevis var. laevis;pubescens=mollicoma;pulcherrima=Ratzeburgia pulcherrima;ramosa=Coelorachis ramosa;rottboellioides=Rottboellia rottboellioides;rugosa=Rottboellia rugosa;rupincola=Rottboellia helferi;selloana=Rottboellia selloana;striata=Rottboellia striata;subgibbosa=Rhytachne subgibbosa;sulcata=Heteropholis sulcata;tessellata=Rottboellia tessellata;triflora=mollicoma;tuberculosa=Rottboellia tuberculosa
+=Mnianthus
+>ceylanicus=Dalzellia ceylanica;longipes=Dalzellia ceylanica;pulchellus=Dalzellia ceylanica
+=Mniarum
+>biflorum=Scleranthus biflorus;fasciculatum=Scleranthus fasciculatus;pedunculatum=Scleranthus biflorus;singuliflorum=Scleranthus singuliflorus
+=Mniochloa
+3rspulchella
+>strephioides=Piresiella strephioides
+=Mniodes
+---catamarcensis;longifolia;lopezmirandae;pickeringii;piptolepis;plicatifolia;radians;santanica;schultzii;subspicata
+--mandina;aretioides;coarctata;montesinosii;pulvinulata;spathulifolia;turneri;zapatae
+--sbeckii
+--uburkartii
+84margentea;caespititia
+>cerrateae=schultzii;ferreyrae=pulvinulata;kunthiana=Lucilia kunthiana;lehmannii=Lucilia kunthiana;tunariensis=Novenia tunariensis
+=Mniopsis
+>crulsiana=Crenias crulsiana;glazioviana=Podostemum ovatum;hookeriana=Cladopus hookeriana;johnsonii=Zeylanidium johnsonii;pierrei=Cladopus pierrei;saldanhana=Podostemum saldanhanum;scaturiginum=Podostemum scaturiginum;selaginoides=Willisia selaginoides;weddelliana=Podostemum weddellianum
+=Mniothamnea
+>bullata=Brunia bullata;callunioides=Brunia callunoides;micrantha=Brunia callunoides;passerinoides=Brunia virgata

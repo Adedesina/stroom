@@ -1613,20 +1613,22 @@ function dropAt(x, y, b) { const g = gridStep(), R = g < 1 ? b.draw : b.fp; retu
 // dragged from the panel). R turns it, Esc puts it back, Shift+click places it and keeps going, Enter without a spot finds a free one.
 let placing = null, catalog = null;
 const sizeKey = (f) => f.sym || f.type;
+// asset: the id of a piece of the catalogue, or a piece ready made: { key, name, piece, put(op) }: a plant of the library (studio/flora.js)
+const armed = (a) => (typeof a === 'string' ? { name: assetOf(a).name, w: assetOf(a).w, d: assetOf(a).d, piece: (last) => pieceOf(a, last), key: a } : { ...a, w: a.piece.w, d: a.piece.d, piece: () => ({ ...a.piece }) });
 function arm(asset, e) {
   if (asking) leaveIt();      // an open question counts as answered 'Leave it as it was': its preview and this one cannot share the plan
   if (ui.in3d && e) toast('Pieces are placed on the plan: press 3, or Enter for the first free spot');
   cancelDrag(); if (ui.tool !== 'select') setTool('select'); disarm(); if (catalog.open) catalog.show(false); document.activeElement?.blur?.();
-  const { rot = 0, ...last } = (ui.furnLast || {})[asset] || {};      // the next one is the same size, turned the same way
-  placing = { asset, id: rid('f'), piece: pieceOf(asset, last), rot, op: null, at: null, start: e ? { x: e.clientX, y: e.clientY } : null, moved: false, frame: 0 };
-  syncInsp(); cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${assetOf(asset).name}: click on the plan to place it · R turns · Esc cancels`); if (finger.on) paint();
+  const { rot = 0, ...last } = (ui.furnLast || {})[armed(asset).key] || {};      // the next one is the same size, turned the same way
+  placing = { asset, id: rid('f'), piece: armed(asset).piece(last), rot, op: null, at: null, start: e ? { x: e.clientX, y: e.clientY } : null, moved: false, frame: 0 };
+  syncInsp(); cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${armed(asset).name}: click on the plan to place it · R turns · Esc cancels`); if (finger.on) paint();
 }
 function disarm() { if (!placing) return false; cancelAnimationFrame(placing.frame); placing = null; preview = null; ui.hover = null; cv.style.cursor = 'default'; syncInsp(); paint(); renderTop(); return true; }
 const onPlan = (ev) => { const r = cv.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; };
 function ghost() {
   const P = placing, b = place({ ...P.piece, x: 0, y: 0, rot: P.rot });
   P.op = { t: 'addFurn', id: P.id, ...P.piece, ...dropAt(P.at.x, P.at.y, b), rot: P.rot };
-  ui.hover = { x: P.at.x, y: P.at.y, text: `${assetOf(P.asset).name.toLowerCase()} · click to place` };
+  ui.hover = { x: P.at.x, y: P.at.y, text: `${armed(P.asset).name.toLowerCase()} · click to place` };
   if (ui.slow < 40) { previewOp(P.op); return; }
   // on a floor that takes long to check, the piece is drawn at once over the floor as it was checked last; placing it checks it
   preview = { s: state, A: Object.create(A, { furn: { value: [...A.furn, { f: P.op, ...place(P.op) }] } }) }; paint();
@@ -1635,8 +1637,8 @@ function ghostTo(ev) { placing.at = toCell(ev); if (!placing.frame) placing.fram
 function putDown(again) {
   const P = placing, W = state.shell.w, H = state.shell.h, op = P.op; if (!op) return;
   if (!(state.shell.open || (op.x > -2 && op.y > -2 && op.x < W && op.y < H))) { if (!again) disarm(); return; }
-  if (P.turned) (ui.furnLast ||= {})[P.asset] = { ...(ui.furnLast[P.asset] || {}), rot: P.rot };
-  disarm(); ui.sel = op.id; used(P.asset); commit(op); catalog.paint(); if (again) { arm(P.asset); placing.rot = P.rot; }
+  if (P.turned) (ui.furnLast ||= {})[armed(P.asset).key] = { ...(ui.furnLast[armed(P.asset).key] || {}), rot: P.rot };
+  disarm(); ui.sel = op.id; if (typeof P.asset === 'string') used(P.asset); else P.asset.put?.(op); commit(op); catalog.paint(); if (again) { arm(P.asset); placing.rot = P.rot; }
 }
 window.addEventListener('pointermove', (ev) => {
   if (!placing || drag || ui.in3d) return; if (placing.start && Math.hypot(ev.clientX - placing.start.x, ev.clientY - placing.start.y) >= 5) placing.moved = true;
@@ -1650,7 +1652,7 @@ window.addEventListener('pointerup', (ev) => {
 });
 function placeFree() {
   // Enter with the pointer off the plan: the first spot near the middle where it fits
-  const { asset } = placing, piece = pieceOf(asset), a0 = assetOf(asset); disarm();
+  const { asset } = placing, piece = armed(asset).piece(), a0 = armed(asset); disarm();
   const W = state.shell.w, H = state.shell.h;
   // the middle of the biggest room (a real site), or of the shell
   const big = state.shell.open ? [...A.rooms].sort((a, b) => b.area - a.area)[0] : null;

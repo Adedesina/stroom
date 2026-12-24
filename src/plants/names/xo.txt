@@ -1,0 +1,12 @@
+=Xochiquetzallia
+0nsbalsensis;hannibalii;magnifolia;mortoniana;thadhowardii
+=Xolantha
+>acuminata=Tuberaria acuminata;brevipes=Tuberaria brevipes;commutata=Tuberaria commutata;discolor=Tuberaria guttata;echioides=Tuberaria echioides;globulariifolia=Tuberaria globulariifolia;glomerata=Tuberaria guttata;lanceolata=Tuberaria guttata;macrosepala=Tuberaria macrosepala;plantaginea=Tuberaria plantaginea;praecox=Tuberaria praecox;racemosa=Tuberaria guttata;tuberaria=Tuberaria lignosa;villosissima=Tuberaria guttata
+=Xolanthes
+>guttatus=Tuberaria guttata;racemosa=Tuberaria guttata
+=Xolemia
+>albiflora=Gentiana frigida;axillaris=Enicostema axillare;catesbei=Gentiana catesbaei;clausa=Gentiana clausa;collinsiana=Gentiana saponaria;elliotea=Gentiana saponaria;heterophyla=Gentiana villosa;longiflora=Gentiana grandiflora;palustris=Centaurium erythraea subsp. erythraea;rotundifolia=Gentiana bavarica var. subacaulis;serpentaria=Gentiana villosa;shortiana=Gentiana saponaria;trachiloma=Gentiana saponaria
+=Xolisma
+>affinis=Lyonia affinis;alpina=Lyonia alpina;apiculata=Lyonia microcarpa;brittonii=Lyonia affinis;calycosa=Lyonia latifolia;compta=Lyonia compta;costata=Lyonia stahlii var. costata;cryptogonia=Lyonia stahlii var. costata;dictyoneura=Lyonia heptamera;eggersii=Lyonia tuerckheimii;elliptica=Lyonia elliptica;elongata=Lyonia truncata var. montecristina;fasciculata=Lyonia jamaicensis;ferruginea=Lyonia ferruginea;foliosa=Lyonia ovalifolia var. foliosa;foliosiflora=Lyonia ligustrina var. foliosiflora;formosana=Lyonia ovalifolia var. lanceolata;fruticosa=Lyonia fruticosa;heptamera=Lyonia heptamera;latifolia=Lyonia latifolia;ligustrina=Lyonia ligustrina;longelaminata=Lyonia stahlii var. costata;lucida=Lyonia lucida;macrophylla=Lyonia macrophylla;mariana=Lyonia mariana;myrsinifolia=Lyonia affinis;myrtilloides=Lyonia myrtilloides;oblongata=Lyonia obtusa;obtusa=Lyonia obtusa;octandra=Lyonia octandra;orbiculata=Lyonia alpina;ovalifolia=Lyonia ovalifolia;pseudotinensis=Lyonia tinensis;rubiginosa=Lyonia rubiginosa;sphaerantha=Lyonia villosa var. sphaerantha;squamulosa=Lyonia squamulosa;stahlii=Lyonia stahlii;tinensis=Lyonia tinensis;truncata=Lyonia truncata;tuerckheimii=Lyonia tuerckheimii;turquini=Lyonia latifolia;urbaniana=Lyonia urbaniana;vaccinioides=Lyonia myrtilloides;villosa=Lyonia villosa
+=Xolocotzia
+>asperifolia=Petrea asperifolia

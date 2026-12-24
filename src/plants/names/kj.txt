@@ -1,0 +1,5 @@
+=Kjellbergia
+>celebica=Strobilanthes kjellbergii
+=Kjellbergiodendron
+7zwcelebicum
+>hylogeiton=celebicum;limnogeiton=celebicum

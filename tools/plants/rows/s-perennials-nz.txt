@@ -1,0 +1,1245 @@
+Hosta sieboldiana|Siebold's plantain lily, hosta, Hosta montana, Hosta fortunei|petiole|heart|12|D|blue|gold|bell|white|6-7|2.5|4|3|||shade pot toxic native-as z3-9
+Hosta sieboldiana 'Elegans'|Elegans hosta|petiole|heart|14|D|blue|gold|bell|white|6-7|2.5|4|3|||shade pot toxic native-as z3-9
+Hosta plantaginea|fragrant hosta, August lily, plantain lily|petiole|heart|9|D|green|gold|trumpet|white|8-9|2.25|3.5|2.75|||shade pot toxic native-as z3-9
+Hosta 'Halcyon'|Halcyon hosta|petiole|heart|8|D|blue|gold|bell|lavender|7-8|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta 'Sum and Substance'|Sum and Substance hosta|petiole|heart|18|D|lime|gold|bell|lavender|7-8|3|5.5|3.5|||shade pot toxic native-as z3-9
+Hosta 'Patriot'|Patriot hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'Francee'|Francee hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'June'|June hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.5|2.5|1.75|||shade pot toxic native-as z3-9
+Hosta 'Frances Williams'|Frances Williams hosta|petiole|heart|12|D|striped|gold|bell|white|6-7|2.5|4.5|3|||shade pot toxic native-as z3-9
+Hosta 'Blue Angel'|Blue Angel hosta|petiole|heart|16|D|blue|gold|bell|white|7-8|3.25|5|4|||shade pot toxic native-as z3-9
+Hosta 'Empress Wu'|Empress Wu hosta|petiole|heart|18|D|dark|gold|bell|lavender|6-7|4|6|5|||shade pot toxic native-as z3-9
+Hosta 'Blue Mouse Ears'|Blue Mouse Ears hosta|petiole|round|2.75|D|blue|gold|bell|lavender|6-7|0.75|1|0.9|||shade pot toxic native-as z3-9
+Hosta 'Guacamole'|Guacamole hosta|petiole|heart|10|D|gold|gold|bell|lavender|8-9|2.25|4|2.75|||shade pot toxic native-as z3-9
+Hosta 'Royal Standard'|Royal Standard hosta|petiole|heart|9|D|green|gold|trumpet|white|8-9|2.5|4|3|||shade pot toxic native-as z3-9
+Hosta undulata 'Albomarginata'|Albomarginata hosta, Undulata Albomarginata, white-edged plantain lily|petiole|oval|7|D|variegated|gold|bell|lavender|6-7|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta undulata|wavy hosta, Undulata, funkia|petiole|oval|6|D|variegated|gold|bell|lavender|6-7|1.75|2.5|2|||shade pot toxic native-as z3-9
+Hosta ventricosa|blue plantain lily, blue hosta|petiole|heart|9|D|dark|gold|bell|purple|7-8|2.75|3.5|3.5|||shade pot toxic native-as z3-9
+Hosta lancifolia|narrow-leaved plantain lily, lance-leaf hosta|petiole|lance|6.5|D|dark|gold|bell|lavender|8-9|1.75|2.5|2|||shade pot toxic native-as z3-9
+Hemerocallis 'Stella de Oro'|Stella de Oro daylily, Stella d'Oro|clump|strap|12|D|green|gold|lily|gold|5-9|1|1.5|1.25|||cutflower edible toxic z3-9
+Hemerocallis fulva|tawny daylily, orange daylily, ditch lily, fulvous daylily|clump|strap|30|D|green|gold|lily|orange|6-7|3.5|3|4.5|||cutflower edible toxic native-as groundcover z3-9
+Hemerocallis lilioasphodelus|lemon daylily, lemon lily, Hemerocallis flava|clump|strap|24|D|green|gold|lily|yellow|5-6|2.75|2.5|3.5|||cutflower edible toxic native-as z3-9
+Hemerocallis 'Happy Returns'|Happy Returns daylily|clump|strap|15|D|green|gold|lily|yellow|6-9|1.5|2|1.75|||cutflower edible toxic z3-9
+Hemerocallis 'Hyperion'|Hyperion daylily|clump|strap|24|D|green|gold|lily|yellow|7-8|3.25|2.5|4|||cutflower edible toxic z3-9
+Hemerocallis 'Pardon Me'|Pardon Me daylily|clump|strap|15|D|green|gold|lily|red|7-8|1.5|2|1.75|||cutflower edible toxic z3-9
+Hemerocallis 'Catherine Woodbery'|Catherine Woodbery daylily|clump|strap|22|D|green|gold|lily|lavender|7-8|2.5|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Joan Senior'|Joan Senior daylily|clump|strap|20|D|green|gold|lily|white|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Salvia nemorosa|woodland sage, Balkan clary, meadow sage, perennial salvia|clump|lance|3|D|green||spike|violet|6-9|2|2|2.5|||cutflower native-eu z4-8
+Salvia nemorosa 'Caradonna'|Caradonna salvia|clump|lance|3|D|green||spike|violet|5-9|2|1.75|2.5|||cutflower native-eu z4-8
+Salvia nemorosa 'May Night'|May Night salvia, Mainacht|clump|lance|3|D|dark||spike|violet|5-9|1.75|1.5|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Ostfriesland'|East Friesland salvia, Ostfriesland|clump|lance|3|D|green||spike|violet|6-9|1.5|1.5|1.75|||cutflower native-eu z4-8
+Salvia yangii|Russian sage, Perovskia atriplicifolia|upright|cut|2|D|grey||spike|lavender|7-10|4|3.5|5|medium|pale|cutflower native-as z4-9
+Salvia pratensis|meadow clary, meadow sage|clump|toothed|5|D|green||spike|violet|6-7|2.5|2|3|||cutflower native-eu z4-8
+Salvia verticillata 'Purple Rain'|Purple Rain salvia|clump|heart|4|D|green||spike|purple|6-9|1.75|2|2|||cutflower native-eu z5-8
+Salvia yangii 'Blue Spire'|Blue Spire Russian sage, Perovskia Blue Spire|upright|cut|2|D|grey||spike|lavender|7-10|4|3|5|medium|pale|cutflower native-as z4-9
+Salvia guaranitica|anise-scented sage, blue anise sage, hummingbird sage|leafy|heart|4|D|green||spike|blue|7-10|4.5|3.5|5.5|||native-sa z7-10
+Paeonia lactiflora|Chinese peony, common garden peony|leafy|hand|10|D|green|bronze|cup|white|5-6|3|3|3.5|||cutflower toxic native-as medicinal z3-8
+Paeonia 'Bartzella'|Bartzella peony, yellow Itoh peony|leafy|hand|10|D|green|bronze|rose|yellow|5-6|2.75|3|3.5|||cutflower toxic z4-9
+Paeonia 'Coral Charm'|Coral Charm peony|leafy|hand|10|D|green|bronze|rose|apricot|5|3|3|3.5|||cutflower toxic z3-8
+Paeonia officinalis|common peony, European peony|leafy|hand|10|D|green|bronze|cup|red|5|2|2|2.5|||cutflower toxic native-eu medicinal z3-8
+Paeonia officinalis 'Rubra Plena'|Memorial Day peony, double red peony|leafy|hand|10|D|green|bronze|rose|crimson|5|2|2.25|2.5|||cutflower toxic native-eu z3-8
+Paeonia tenuifolia|fernleaf peony|leafy|cut|6|D|green|bronze|cup|red|4-5|1.6|1.6|2|||cutflower toxic native-eu z3-8
+Paeonia daurica subsp. mlokosewitschii|Molly the witch, golden peony, Caucasian peony, Paeonia mlokosewitschii|leafy|hand|10|D|green|orange|cup|yellow|4-5|2.25|2.5|2.75|||cutflower toxic native-eu z3-8
+Paeonia lactiflora 'Sarah Bernhardt'|Sarah Bernhardt peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Festiva Maxima'|Festiva Maxima peony|leafy|hand|10|D|green|bronze|rose|white|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Karl Rosenfield'|Karl Rosenfield peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Bowl of Beauty'|Bowl of Beauty peony|leafy|hand|10|D|green|bronze|cup|pink|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Duchesse de Nemours'|Duchesse de Nemours peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Iris × germanica|bearded iris, German iris, flag iris, tall bearded iris, Iris germanica|clump|sword|18|D|grey||iris|violet|5-6|2.75|1.5|3.5|||cutflower toxic native-eu z3-9
+Iris pallida|sweet iris, Dalmatian iris, orris|clump|sword|18|D|grey||iris|lavender|5-6|3|1.5|3.5|||cutflower toxic native-eu medicinal z3-9
+Iris pallida 'Variegata'|variegated sweet iris, Aurea Variegata, zebra iris|clump|sword|18|D|striped||iris|lavender|5-6|2.5|1.5|3|||cutflower toxic native-eu z3-9
+Iris sibirica|Siberian iris, Siberian flag|clump|blade|26|D|green|gold|iris|violet|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Caesar's Brother'|Caesar's Brother Siberian iris|clump|blade|26|D|green|gold|iris|violet|5-6|3.1|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Butter and Sugar'|Butter and Sugar Siberian iris|clump|blade|26|D|green|gold|iris|yellow|5-6|2.4|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Ruffled Velvet'|Ruffled Velvet Siberian iris|clump|blade|26|D|green|gold|iris|purple|5-6|2|2|2.5|||cutflower toxic native-eu z3-8
+Iris ensata|Japanese iris, Japanese water iris, hanashobu, Iris kaempferi|clump|sword|24|D|green||iris|purple|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Variegata'|variegated Japanese iris|clump|sword|24|D|variegated||iris|purple|6-7|2.75|1.75|3.5|||cutflower water toxic native-as z4-9
+Iris pseudacorus|yellow flag, yellow flag iris, water flag|clump|sword|32|D|green||iris|yellow|5-6|4|2.5|5|||toxic water native-eu z4-9
+Iris versicolor|northern blue flag, blue flag, harlequin blueflag|clump|sword|24|D|green||iris|violet|5-6|2.5|2|3|||toxic water native-na z3-9
+Iris cristata|dwarf crested iris, crested iris|mat|sword|6|D|green||iris|lavender|4-5|0.5|1.25|0.6|||toxic shade groundcover native-na z3-9
+Iris domestica|blackberry lily, leopard lily, leopard flower, Belamcanda chinensis|clump|sword|16|D|green||lily|orange|7-8|3|1.5|3.5|||toxic native-as medicinal z5-10
+Iris tectorum|Japanese roof iris, wall iris, roof iris|clump|sword|14|D|light||iris|lavender|5|1.3|1.5|1.5|||toxic shade native-as z4-9
+Heuchera sanguinea|coral bells, alumroot, crimson bells|clump|round|2.5|E|green||panicle|red|5-7|1.5|1|1.75|||shade pot groundcover native-na z3-8
+Heuchera americana|American alumroot, rock geranium|clump|maple|4|E|green||panicle|green|5-6|2|1.5|2.5|||shade pot groundcover native-na z4-9
+Heuchera villosa|hairy alumroot, maple-leaved alumroot|clump|maple|5|E|green||panicle|white|8-9|2|1.75|2.5|||shade pot groundcover native-na z4-9
+Heuchera 'Palace Purple'|Palace Purple coral bells, Heuchera micrantha Palace Purple, heuchera|clump|maple|5|E|bronze||panicle|white|6-7|1.75|1.5|2|||shade pot groundcover z4-9
+Heuchera 'Obsidian'|Obsidian coral bells, heuchera|clump|round|4|E|purple||panicle|cream|6-7|1.75|1.4|2|||shade pot groundcover z4-9
+Heuchera 'Caramel'|Caramel coral bells, heuchera|clump|maple|4|E|gold||panicle|cream|6-7|1.5|1.5|1.75|||shade pot groundcover z4-9
+Heuchera 'Lime Rickey'|Lime Rickey coral bells, heuchera|clump|round|3.5|E|lime||panicle|white|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Plum Pudding'|Plum Pudding coral bells, heuchera|clump|round|3.5|E|purple||panicle|white|6-7|1.75|1.4|2|||shade pot groundcover z4-9
+Heuchera 'Marmalade'|Marmalade coral bells, heuchera|clump|maple|4|E|bronze||panicle|cream|6-7|1.5|1.5|1.75|||shade pot groundcover z4-9
+Heuchera 'Autumn Bride'|Autumn Bride coral bells, hairy alumroot, Heuchera villosa Autumn Bride|clump|maple|6|E|light||panicle|white|8-9|2.25|2|2.75|||shade pot groundcover native-na z4-9
+× Heucherella 'Sweet Tea'|Sweet Tea foamy bells, heucherella|clump|maple|5|E|bronze||spike|white|6-7|1.9|2|2.25|||shade pot groundcover z4-9
+Helleborus × hybridus|Lenten rose, hybrid hellebore, oriental hellebore|petiole|hand|10|E|dark||cup|mixed|2-4|1.4|1.75|1.75|||shade toxic z4-9
+Helleborus niger|Christmas rose, black hellebore|petiole|hand|9|E|dark||cup|white|12-3|0.9|1.4|1|||shade toxic native-eu medicinal pot z3-8
+Helleborus foetidus|stinking hellebore, bear's foot, dungwort|leafy|hand|9|E|dark||bell|green|1-4|1.9|1.75|2.25|||shade toxic native-eu z5-9
+Helleborus argutifolius|Corsican hellebore, Helleborus corsicus|leafy|three|9|E|blue||cup|green|1-4|2.25|2.5|2.75|||shade toxic native-eu z6-9
+Phlox paniculata|garden phlox, summer phlox, border phlox, fall phlox|leafy|lance|4|D|green||panicle|pink|7-9|3.25|2|4|||cutflower native-na z4-8
+Phlox paniculata 'David'|David garden phlox|leafy|lance|4|D|green||panicle|white|7-9|3.5|2.25|4|||cutflower native-na z4-8
+Phlox paniculata 'Jeana'|Jeana garden phlox|leafy|lance|4|D|green||panicle|lavender|7-9|4.5|3|5.5|||cutflower native-na z4-8
+Phlox subulata|creeping phlox, moss phlox, moss pink, thrift|mat|needle|0.6|E|green||star|pink|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Emerald Blue'|Emerald Blue creeping phlox, moss phlox|mat|needle|0.6|E|green||star|lavender|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox divaricata|woodland phlox, wild blue phlox, wild sweet William|mat|lance|1.75|S|green||star|lavender|4-5|1|1.25|1.25|||shade groundcover native-na z3-8
+Rudbeckia fulgida|orange coneflower, black-eyed Susan, brilliant coneflower|clump|oval|4|D|green||daisy|gold|7-10|2.25|2|2.75|||cutflower native-na z3-9
+Rudbeckia sullivantii 'Goldsturm'|Goldsturm black-eyed Susan, Rudbeckia fulgida var. sullivantii Goldsturm, orange coneflower|clump|oval|5|D|dark||daisy|gold|7-10|2.25|2|2.75|||cutflower native-na z3-9
+Rudbeckia hirta|black-eyed Susan, gloriosa daisy, brown-eyed Susan|clump|lance|4.5|D|green||daisy|yellow|6-9|2|1.25|2.5|||cutflower native-na z3-9
+Rudbeckia laciniata|cutleaf coneflower, green-headed coneflower, sochan|leafy|oak|9|D|green||daisy|yellow|7-10|6|3|8|||cutflower native-na edible z3-9
+Rudbeckia maxima|great coneflower, cabbage coneflower, dumbo ears|clump|spoon|15|D|blue||daisy|yellow|6-8|5.5|2.5|7|||cutflower native-na z5-9
+Rudbeckia triloba|brown-eyed Susan, three-lobed coneflower|leafy|oval|4|D|green||daisy|yellow|7-10|3.5|2|5|||cutflower native-na z4-9
+Nepeta × faassenii|catmint, garden catmint, Faassen's catnip|clump|oval|1.25|D|grey||spike|lavender|5-9|1.5|2|1.75|||native-eu z4-8
+Nepeta 'Walker's Low'|Walker's Low catmint|clump|oval|1.25|D|grey||spike|lavender|5-9|2.25|2.75|2.75|||native-eu z4-8
+Nepeta 'Six Hills Giant'|Six Hills Giant catmint|clump|oval|1.75|D|grey||spike|lavender|5-9|2.75|3|3.5|||native-eu z4-8
+Hylotelephium spectabile|showy stonecrop, ice plant, butterfly stonecrop, Sedum spectabile|leafy|thick|3|D|grey|yellow|flat|pink|8-10|1.5|1.5|1.75|||cutflower native-as z3-9
+Hylotelephium 'Herbstfreude'|Autumn Joy sedum, Herbstfreude, Sedum Autumn Joy|leafy|thick|3|D|grey|yellow|flat|rose|8-10|1.75|2|2|||cutflower z3-9
+Hylotelephium telephium|orpine, livelong, witch's moneybags, Sedum telephium|leafy|thick|3|D|grey|yellow|flat|purple|8-9|1.5|1.25|1.75|||cutflower native-eu z3-9
+Hylotelephium spectabile 'Brilliant'|Brilliant sedum, showy stonecrop, Sedum spectabile Brilliant|leafy|thick|3|D|grey|yellow|flat|pink|8-10|1.5|1.5|1.75|||cutflower native-as z3-9
+Hylotelephium 'Matrona'|Matrona sedum, stonecrop, Sedum Matrona|leafy|thick|3|D|purple|yellow|flat|pink|8-10|2.25|2|2.75|||cutflower z3-9
+Phedimus spurius|two-row stonecrop, Caucasian stonecrop, creeping sedum, Sedum spurium|mat|spoon|0.9|S|green|red|flat|pink|6-7|0.4|1.5|0.5|||groundcover roof wall native-eu z3-9
+Phedimus spurius 'Schorbuser Blut'|Dragon's Blood sedum, Schorbuser Blut, Sedum spurium Dragon's Blood|mat|spoon|0.8|S|bronze|red|flat|crimson|6-7|0.35|1.5|0.4|||groundcover roof wall native-eu z3-9
+Phedimus kamtschaticus|orange stonecrop, Russian stonecrop, Kamchatka stonecrop, Sedum kamtschaticum|mat|spoon|1.4|S|green|red|flat|yellow|6-7|0.5|1.25|0.6|||groundcover roof wall native-as z3-9
+Petrosedum rupestre 'Angelina'|Angelina sedum, golden stonecrop, Sedum rupestre Angelina|mat|needle|0.7|E|gold||star|yellow|6-7|0.4|1.75|0.5|||groundcover roof wall pot native-eu z3-9
+Petrosedum rupestre|reflexed stonecrop, blue stonecrop, stone orpine, Sedum rupestre, Sedum reflexum|mat|needle|0.7|E|blue||star|yellow|6-7|0.6|1.5|0.7|||groundcover roof wall pot native-eu z4-9
+Sedum acre|biting stonecrop, goldmoss stonecrop, wall-pepper|mat|thick|0.2|E|green||star|yellow|6-7|0.25|1.25|0.3|||groundcover roof wall pot native-eu z3-9
+Sedum album|white stonecrop, wall sedum|mat|thick|0.5|E|green||star|white|6-7|0.35|1.5|0.4|||groundcover roof wall pot native-eu z3-9
+Veronica spicata|spiked speedwell, spike speedwell|clump|lance|2|D|green||spike|blue|6-8|1.5|1.25|1.75|||cutflower native-eu z3-8
+Veronica spicata 'Royal Candles'|Royal Candles speedwell, Glory|clump|lance|2|D|green||spike|violet|6-9|1.25|1.25|1.5|||cutflower native-eu z3-8
+Veronica spicata 'Rotfuchs'|Red Fox speedwell, Rotfuchs|clump|lance|2|D|green||spike|rose|6-8|1.1|1.25|1.25|||cutflower native-eu z3-8
+Veronica 'Sunny Border Blue'|Sunny Border Blue speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1.6|1.4|2|||cutflower z4-8
+Veronica longifolia|garden speedwell, longleaf speedwell|leafy|lance|3.5|D|green||spike|lavender|6-8|2.75|1.5|4|||cutflower native-eu z4-8
+Veronicastrum virginicum|Culver's root, blackroot, bowman's root|leafy|lance|5|D|green|yellow|spike|white|7-8|4.5|2|6|||cutflower native-na z3-8
+Leucanthemum × superbum|Shasta daisy, Chrysanthemum maximum|clump|lance|6|S|dark||daisy|white|6-8|2.5|2|3|||cutflower z5-9
+Leucanthemum × superbum 'Becky'|Becky Shasta daisy|clump|lance|6|S|dark||daisy|white|6-9|3|2.5|3.5|||cutflower z5-9
+Leucanthemum × superbum 'Alaska'|Alaska Shasta daisy|clump|lance|6|S|dark||daisy|white|6-9|2.25|2|2.75|||cutflower z4-9
+Leucanthemum vulgare|ox-eye daisy, oxeye daisy, marguerite, moon daisy, Chrysanthemum leucanthemum|clump|oak|3|S|dark||daisy|white|5-8|1.9|1.25|2.5|||cutflower native-eu z3-8
+Lupinus polyphyllus|garden lupin, bigleaf lupine, large-leaved lupine, Russell lupin|clump|hand|6|D|green||spike|violet|5-7|3.5|2.25|4.5|||cutflower toxic native-na z4-8
+Lupinus perennis|sundial lupine, wild lupine, blue lupine|clump|hand|3|D|green||spike|violet|5-6|1.6|1.25|2|||cutflower toxic native-na z4-8
+Hosta 'Krossa Regal'|Krossa Regal hosta|petiole|oval|13|D|blue|gold|bell|lavender|7-8|4|4|5|||shade pot toxic native-as z3-9
+Hosta 'Big Daddy'|Big Daddy hosta|petiole|round|13|D|blue|gold|bell|white|6-7|2.5|4|3|||shade pot toxic native-as z3-9
+Hosta 'Fire and Ice'|Fire and Ice hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|1.75|2.25|2|||shade pot toxic native-as z3-9
+Hosta 'Fire Island'|Fire Island hosta|petiole|oval|5|D|gold|gold|bell|lavender|7-8|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta 'Wide Brim'|Wide Brim hosta|petiole|heart|8|D|striped|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Gold Standard'|Gold Standard hosta|petiole|heart|8|D|gold|gold|bell|lavender|7-8|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'August Moon'|August Moon hosta|petiole|round|8|D|gold|gold|bell|white|7-8|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'Golden Tiara'|Golden Tiara hosta|petiole|heart|4|D|striped|gold|bell|purple|7-8|1.5|2|1.75|||shade pot toxic native-as z3-9
+Hosta 'Great Expectations'|Great Expectations hosta|petiole|heart|11|D|striped|gold|bell|white|6-7|2.25|3.5|2.75|||shade pot toxic native-as z3-9
+Hosta 'Minuteman'|Minuteman hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Stained Glass'|Stained Glass hosta|petiole|heart|10|D|gold|gold|bell|lavender|8-9|1.75|3.5|2|||shade pot toxic native-as z3-9
+Hosta 'So Sweet'|So Sweet hosta|petiole|oval|6|D|variegated|gold|bell|white|8-9|1.5|2.5|1.75|||shade pot toxic native-as z3-9
+Hosta 'Fragrant Bouquet'|Fragrant Bouquet hosta|petiole|heart|9|D|striped|gold|trumpet|white|8-9|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'Liberty'|Liberty hosta|petiole|heart|8|D|striped|gold|bell|lavender|7-8|2.25|3.5|2.75|||shade pot toxic native-as z3-9
+Hosta 'Sagae'|Sagae hosta|petiole|heart|13|D|striped|gold|bell|lavender|7-8|3|5|3.5|||shade pot toxic native-as z3-9
+Hosta 'Regal Splendor'|Regal Splendor hosta|petiole|oval|12|D|striped|gold|bell|lavender|7-8|3.5|3.5|4|||shade pot toxic native-as z3-9
+Hosta 'Christmas Tree'|Christmas Tree hosta|petiole|heart|9|D|variegated|gold|bell|lavender|7-8|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta 'Abiqua Drinking Gourd'|Abiqua Drinking Gourd hosta|petiole|round|9|D|blue|gold|bell|white|6-7|1.75|3.5|2|||shade pot toxic native-as z3-9
+Hosta 'Love Pat'|Love Pat hosta|petiole|round|7|D|blue|gold|bell|white|6-7|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Hadspen Blue'|Hadspen Blue hosta|petiole|heart|6|D|blue|gold|bell|lavender|7-8|1.5|2.5|1.75|||shade pot toxic native-as z3-9
+Hosta 'Blue Cadet'|Blue Cadet hosta|petiole|heart|5|D|blue|gold|bell|lavender|7-8|1.5|2.25|1.75|||shade pot toxic native-as z3-9
+Hosta 'Blue Moon'|Blue Moon hosta|petiole|heart|3.5|D|blue|gold|bell|white|7-8|1|1.5|1.25|||shade pot toxic native-as z3-9
+Hosta 'Bressingham Blue'|Bressingham Blue hosta|petiole|heart|12|D|blue|gold|bell|white|7-8|3|4|3.5|||shade pot toxic native-as z3-9
+Hosta 'Blue Umbrellas'|Blue Umbrellas hosta|petiole|heart|13|D|blue|gold|bell|white|6-7|3|4.5|3.5|||shade pot toxic native-as z3-9
+Hosta 'Humpback Whale'|Humpback Whale hosta|petiole|heart|18|D|blue|gold|bell|white|6-7|3.5|6.5|4|||shade pot toxic native-as z3-9
+Hosta 'Big Mama'|Big Mama hosta|petiole|heart|16|D|blue|gold|bell|white|6-7|3|5|3.5|||shade pot toxic native-as z3-9
+Hosta 'Prairie Sky'|Prairie Sky hosta|petiole|heart|7|D|blue|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Blue Hawaii'|Blue Hawaii hosta|petiole|heart|12|D|blue|gold|bell|lavender|7-8|2.75|3|3.5|||shade pot toxic native-as z3-9
+Hosta 'First Frost'|First Frost hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'El Niño'|El Niño hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|1.5|2.5|1.75|||shade pot toxic native-as z3-9
+Hosta 'Touch of Class'|Touch of Class hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.5|2.5|1.75|||shade pot toxic native-as z3-9
+Hosta 'Orange Marmalade'|Orange Marmalade hosta|petiole|heart|8|D|gold|gold|bell|lavender|7-8|1.75|2.5|2|||shade pot toxic native-as z3-9
+Hosta 'Paul's Glory'|Paul's Glory hosta|petiole|heart|7|D|gold|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Paradigm'|Paradigm hosta|petiole|heart|10|D|gold|gold|bell|lavender|7-8|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'Rainforest Sunrise'|Rainforest Sunrise hosta|petiole|heart|6|D|gold|gold|bell|lavender|7-8|1.25|2.25|1.5|||shade pot toxic native-as z3-9
+Hosta 'Captain Kirk'|Captain Kirk hosta|petiole|heart|9|D|gold|gold|bell|lavender|7-8|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta 'Cherry Berry'|Cherry Berry hosta|petiole|lance|6|D|variegated|gold|bell|purple|7-8|1.25|1.75|1.5|||shade pot toxic native-as z3-9
+Hosta 'Whirlwind'|Whirlwind hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Night Before Christmas'|Night Before Christmas hosta|petiole|oval|8|D|variegated|gold|bell|lavender|7-8|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta 'White Feather'|White Feather hosta|petiole|oval|6|D|variegated|gold|bell|lavender|7-8|1.75|2|2|||shade pot toxic native-as z3-9
+Hosta 'White Christmas'|White Christmas hosta|petiole|oval|7|D|variegated|gold|bell|lavender|7-8|1.75|2|2|||shade pot toxic native-as z3-9
+Hosta 'Risky Business'|Risky Business hosta|petiole|oval|6|D|variegated|gold|bell|lavender|7-8|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta 'Loyalist'|Loyalist hosta|petiole|heart|6|D|variegated|gold|bell|lavender|7-8|1.75|2.5|2|||shade pot toxic native-as z3-9
+Hosta 'Alvatine Taylor'|Alvatine Taylor hosta|petiole|heart|10|D|striped|gold|bell|lavender|7-8|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'Earth Angel'|Earth Angel hosta|petiole|heart|13|D|striped|gold|bell|lavender|7-8|3|4.5|3.5|||shade pot toxic native-as z3-9
+Hosta 'Northern Exposure'|Northern Exposure hosta|petiole|heart|14|D|striped|gold|bell|white|6-7|2.75|5|3.5|||shade pot toxic native-as z3-9
+Hosta 'American Halo'|American Halo hosta|petiole|heart|13|D|striped|gold|bell|white|6-7|2.5|4.5|3|||shade pot toxic native-as z3-9
+Hosta 'Olive Bailey Langdon'|Olive Bailey Langdon hosta|petiole|heart|12|D|striped|gold|bell|white|6-7|2.5|4.5|3|||shade pot toxic native-as z3-9
+Hosta 'Tokudama Flavocircinalis'|Tokudama Flavocircinalis hosta, Tokudama Flavocircinalis|petiole|round|8|D|striped|gold|bell|white|6-7|1.5|3.5|1.75|||shade pot toxic native-as z3-9
+Hosta 'Fortunei Aureomarginata'|Fortunei Aureomarginata hosta, gold-edged fortunei hosta|petiole|heart|9|D|striped|gold|bell|lavender|7-8|2|3.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'Fortunei Albopicta'|Fortunei Albopicta hosta, Fortunei Albopicta|petiole|heart|9|D|striped|gold|bell|lavender|7-8|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta 'Fortunei Hyacinthina'|Fortunei Hyacinthina hosta, Fortunei Hyacinthina|petiole|heart|9|D|blue|gold|bell|lavender|7-8|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta 'Striptease'|Striptease hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Dream Queen'|Dream Queen hosta|petiole|heart|9|D|variegated|gold|bell|white|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Dream Weaver'|Dream Weaver hosta|petiole|heart|9|D|striped|gold|bell|white|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Dancing Queen'|Dancing Queen hosta|petiole|heart|9|D|gold|gold|bell|lavender|7-8|2|2.5|2.5|||shade pot toxic native-as z3-9
+Hosta 'Sun Power'|Sun Power hosta|petiole|heart|11|D|gold|gold|bell|lavender|7-8|2.5|4|3|||shade pot toxic native-as z3-9
+Hosta 'Piedmont Gold'|Piedmont Gold hosta|petiole|heart|10|D|gold|gold|bell|white|7-8|2|4|2.5|||shade pot toxic native-as z3-9
+Hosta 'Midas Touch'|Midas Touch hosta|petiole|round|10|D|gold|gold|bell|white|6-7|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Zounds'|Zounds hosta|petiole|round|10|D|gold|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Key West'|Key West hosta|petiole|heart|15|D|gold|gold|bell|lavender|7-8|2.75|5|3.5|||shade pot toxic native-as z3-9
+Hosta 'Sun Mouse'|Sun Mouse hosta|petiole|round|2.5|D|gold|gold|bell|lavender|7-8|0.7|1|0.8|||shade pot toxic native-as z3-9
+Hosta 'Mighty Mouse'|Mighty Mouse hosta|petiole|round|3|D|striped|gold|bell|lavender|7-8|0.75|1.25|0.9|||shade pot toxic native-as z3-9
+Hosta 'Mouse Trap'|Mouse Trap hosta|petiole|round|2.5|D|variegated|gold|bell|lavender|7-8|0.7|0.9|0.8|||shade pot toxic native-as z3-9
+Hosta 'Church Mouse'|Church Mouse hosta|petiole|round|3.5|D|blue|gold|bell|lavender|7-8|0.8|1.3|1|||shade pot toxic native-as z3-9
+Hosta 'Pandora's Box'|Pandora's Box hosta|petiole|heart|2|D|variegated|gold|bell|purple|6-7|0.4|0.8|0.5|||shade pot toxic native-as z3-9
+Hosta 'Praying Hands'|Praying Hands hosta|petiole|lance|7|D|dark|gold|bell|lavender|8-9|1.75|2|2|||shade pot toxic native-as z3-9
+Hosta 'Curly Fries'|Curly Fries hosta|petiole|linear|6|D|gold|gold|bell|lavender|7-8|0.8|1.5|1|||shade pot toxic native-as z3-9
+Hosta 'Hands Up'|Hands Up hosta|petiole|lance|6|D|striped|gold|bell|lavender|7-8|1.4|1|1.75|||shade pot toxic native-as z3-9
+Hosta 'Island Breeze'|Island Breeze hosta|petiole|oval|6|D|gold|gold|bell|purple|7-8|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta 'Lakeside Paisley Print'|Lakeside Paisley Print hosta|petiole|heart|6|D|variegated|gold|bell|lavender|7-8|1.5|2.5|1.75|||shade pot toxic native-as z3-9
+Hosta 'Eskimo Pie'|Eskimo Pie hosta|petiole|heart|9|D|variegated|gold|bell|white|7-8|1.75|3|2|||shade pot toxic native-as z3-9
+Hosta 'Ghost Spirit'|Ghost Spirit hosta|petiole|heart|6|D|variegated|gold|bell|lavender|7-8|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta 'Miss America'|Miss America hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|5|3|6|||shade pot toxic native-as z3-9
+Hosta 'Sugar and Cream'|Sugar and Cream hosta|petiole|heart|8|D|variegated|gold|bell|white|8|2.5|4|3|||shade pot toxic native-as z3-9
+Hosta 'Summer Fragrance'|Summer Fragrance hosta|petiole|heart|10|D|striped|gold|bell|lavender|8|3|4|3.5|||shade pot toxic native-as z3-9
+Hosta 'Honeybells'|Honeybells hosta|petiole|oval|9|D|light|gold|bell|lavender|8-9|3|4|3.5|||shade pot toxic native-as z3-9
+Hosta 'Blue Ivory'|Blue Ivory hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|1.75|2.75|2|||shade pot toxic native-as z3-9
+Hosta 'Autumn Frost'|Autumn Frost hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta 'Brother Stefan'|Brother Stefan hosta|petiole|heart|10|D|striped|gold|bell|white|6-7|2|3|2.5|||shade pot toxic native-as z3-9
+Hosta 'Tattoo'|Tattoo hosta|petiole|heart|4|D|gold|gold|bell|lavender|7-8|1|1.5|1.25|||shade pot toxic native-as z3-9
+Hosta 'Kiwi Full Monty'|Kiwi Full Monty hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.75|2.5|2|||shade pot toxic native-as z3-9
+Hosta 'Deja Blu'|Deja Blu hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.4|2.25|1.75|||shade pot toxic native-as z3-9
+Hosta 'Victory'|Victory hosta|petiole|heart|13|D|striped|gold|bell|lavender|7-8|3|4.5|3.5|||shade pot toxic native-as z3-9
+Hosta 'Gold Regal'|Gold Regal hosta|petiole|oval|10|D|gold|gold|bell|purple|7-8|3|4|3.5|||shade pot toxic native-as z3-9
+Hosta 'Ginko Craig'|Ginko Craig hosta|petiole|lance|5.5|D|variegated|gold|bell|purple|8-9|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta 'Allan P. McConnell'|Allan P. McConnell hosta|petiole|oval|3.5|D|variegated|gold|bell|purple|7-8|1.25|1.5|1.5|||shade pot toxic native-as z3-9
+Hosta 'Lemon Lime'|Lemon Lime hosta|petiole|lance|3|D|lime|gold|bell|purple|6-7|1|1.75|1.25|||shade pot toxic native-as z3-9
+Hosta 'Kabitan'|Kabitan hosta|petiole|lance|5|D|gold|gold|bell|purple|8|0.8|1|1|||shade pot toxic native-as z3-9
+Hosta 'Hydon Sunset'|Hydon Sunset hosta|petiole|heart|2.5|D|gold|gold|bell|purple|7-8|1|1.25|1.25|||shade pot toxic native-as z3-9
+Hosta 'Elvis Lives'|Elvis Lives hosta|petiole|lance|8|D|blue|gold|bell|lavender|7-8|1.75|2.5|2|||shade pot toxic native-as z3-9
+Hosta 'T Rex'|T Rex hosta|petiole|heart|18|D|green|gold|bell|white|7-8|3|6|3.5|||shade pot toxic native-as z3-9
+Hosta 'Gentle Giant'|Gentle Giant hosta|petiole|heart|16|D|blue|gold|bell|white|7-8|4|5|5|||shade pot toxic native-as z3-9
+Hosta sieboldii|seersucker plantain lily, small-leaved hosta, Hosta rectifolia|petiole|lance|5|D|variegated|gold|bell|purple|7-8|1.75|2|2|||shade pot toxic native-as z3-9
+Hosta venusta|dwarf plantain lily, miniature hosta|petiole|heart|1.5|D|green|gold|bell|lavender|6-7|0.7|0.8|0.8|||shade pot toxic native-as z3-9
+Hosta nigrescens|black plantain lily|petiole|oval|12|D|dark|gold|bell|lavender|7-8|5|3|6|||shade pot toxic native-as z3-9
+Hosta longissima|swamp hosta, long-leaved hosta|petiole|linear|7|D|dark|gold|bell|lavender|8-9|1.75|2|2|||shade pot toxic native-as z3-9
+Hosta capitata|cluster-head hosta, Hosta nakaiana|petiole|heart|5|D|green|gold|bell|purple|7|1.5|2|1.75|||shade pot toxic native-as z3-9
+Hosta clausa|closed-flower hosta|petiole|oval|6|D|dark|gold|bell|purple|8|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta kikutii|crane-beak hosta|petiole|lance|9|D|green|gold|bell|white|8-9|1.75|2.5|2|||shade pot toxic native-as z3-9
+Hosta longipes|rock hosta, iwagiboshi|petiole|heart|6|D|green|gold|bell|lavender|9-10|1.25|2|1.5|||shade pot toxic native-as z3-9
+Hosta hypoleuca|white-backed hosta|petiole|heart|15|D|light|gold|bell|lavender|7-8|1.5|3.5|1.75|||shade pot toxic native-as z3-9
+Hosta minor|Korean dwarf hosta|petiole|heart|3|D|green|gold|bell|lavender|7|1.25|1.25|1.5|||shade pot toxic native-as z3-9
+Hosta pycnophylla|white-underleaf hosta|petiole|heart|8|D|grey|gold|bell|lavender|9|1.5|2.25|1.75|||shade pot toxic native-as z3-9
+Hosta yingeri|Yinger's hosta|petiole|oval|6|D|dark|gold|bell|lavender|8|1.5|2|1.75|||shade pot toxic native-as z3-9
+Hosta laevigata|spider-flowered hosta|petiole|lance|7|D|dark|gold|star|lavender|8-9|1.75|2|2|||shade pot toxic native-as z3-9
+Hemerocallis 'Rosy Returns'|Rosy Returns daylily|clump|strap|14|D|green|gold|lily|rose|6-9|1.25|1.5|1.5|||cutflower edible toxic z3-9
+Hemerocallis 'Mary Todd'|Mary Todd daylily|clump|strap|20|D|green|gold|lily|yellow|7-8|2.2|2.5|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Chicago Apache'|Chicago Apache daylily|clump|strap|20|D|green|gold|lily|red|7-8|2.25|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Strutter's Ball'|Strutter's Ball daylily|clump|strap|20|D|green|gold|lily|purple|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Strawberry Candy'|Strawberry Candy daylily|clump|strap|20|D|green|gold|lily|pink|6-8|2.2|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Ice Carnival'|Ice Carnival daylily|clump|strap|20|D|green|gold|lily|white|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Gentle Shepherd'|Gentle Shepherd daylily|clump|strap|20|D|green|gold|lily|white|7-8|2.4|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Frans Hals'|Frans Hals daylily|clump|strap|20|D|green|gold|lily|orange|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis fulva 'Kwanso'|Kwanso daylily, double orange daylily, Hemerocallis fulva Flore Pleno|clump|strap|30|D|green|gold|rose|orange|7-8|3.5|3|4|||cutflower edible toxic z3-9
+Hemerocallis 'Ruby Stella'|Ruby Stella daylily|clump|strap|14|D|green|gold|lily|red|6-9|1.5|1.5|1.75|||cutflower edible toxic z3-9
+Hemerocallis 'Black-Eyed Stella'|Black-Eyed Stella daylily|clump|strap|12|D|green|gold|lily|gold|6-9|1.2|1.5|1.5|||cutflower edible toxic z3-9
+Hemerocallis 'Little Grapette'|Little Grapette daylily|clump|strap|12|D|green|gold|lily|purple|6-7|1|1.5|1.25|||cutflower edible toxic z3-9
+Hemerocallis 'Little Wine Cup'|Little Wine Cup daylily|clump|strap|15|D|green|gold|lily|red|7-8|1.7|1.5|2|||cutflower edible toxic z3-9
+Hemerocallis 'Siloam Double Classic'|Siloam Double Classic daylily|clump|strap|15|D|green|gold|rose|pink|7-8|1.3|1.5|1.5|||cutflower edible toxic z3-9
+Hemerocallis 'Going Bananas'|Going Bananas daylily|clump|strap|16|D|green|gold|lily|yellow|6-9|1.8|2|2.25|||cutflower edible toxic z3-9
+Hemerocallis 'Big Time Happy'|Big Time Happy daylily|clump|strap|15|D|green|gold|lily|yellow|6-9|1.5|1.5|1.75|||cutflower edible toxic z3-9
+Hemerocallis 'Apricot Sparkles'|Apricot Sparkles daylily|clump|strap|14|D|green|gold|lily|apricot|6-9|1.25|1.5|1.5|||cutflower edible toxic z3-9
+Hemerocallis 'Red Hot Returns'|Red Hot Returns daylily|clump|strap|16|D|green|gold|lily|red|6-9|1.6|2|2|||cutflower edible toxic z3-9
+Hemerocallis 'Primal Scream'|Primal Scream daylily|clump|strap|22|D|green|gold|lily|orange|7-8|2.8|2|3.5|||cutflower edible toxic z3-9
+Hemerocallis 'Ruby Spider'|Ruby Spider daylily|clump|strap|22|D|green|gold|lily|red|7-8|2.8|2|3.5|||cutflower edible toxic z3-9
+Hemerocallis 'Moonlit Masquerade'|Moonlit Masquerade daylily|clump|strap|20|D|green|gold|lily|cream|7-9|2.2|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Night Beacon'|Night Beacon daylily|clump|strap|20|D|green|gold|lily|purple|7-9|2.25|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'El Desperado'|El Desperado daylily|clump|strap|20|D|green|gold|lily|yellow|8-9|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Janice Brown'|Janice Brown daylily|clump|strap|18|D|green|gold|lily|pink|7-8|1.75|2|2|||cutflower edible toxic z3-9
+Hemerocallis 'Barbara Mitchell'|Barbara Mitchell daylily|clump|strap|18|D|green|gold|lily|pink|7-8|1.7|2|2|||cutflower edible toxic z3-9
+Hemerocallis 'South Seas'|South Seas daylily|clump|strap|20|D|green|gold|lily|orange|7-8|2.5|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Mauna Loa'|Mauna Loa daylily|clump|strap|18|D|green|gold|lily|orange|7-8|1.8|2|2.25|||cutflower edible toxic z3-9
+Hemerocallis 'Crimson Pirate'|Crimson Pirate daylily|clump|strap|20|D|green|gold|lily|red|7-8|2.5|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Cherry Cheeks'|Cherry Cheeks daylily|clump|strap|20|D|green|gold|lily|rose|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Prairie Blue Eyes'|Prairie Blue Eyes daylily|clump|strap|20|D|green|gold|lily|lavender|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Red Rum'|Red Rum daylily|clump|strap|14|D|green|gold|lily|red|7-8|1.25|1.5|1.5|||cutflower edible toxic z3-9
+Hemerocallis 'Sammy Russell'|Sammy Russell daylily|clump|strap|20|D|green|gold|lily|red|7-8|2.25|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Buttered Popcorn'|Buttered Popcorn daylily|clump|strap|22|D|green|gold|lily|yellow|7-9|2.7|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Ruffled Apricot'|Ruffled Apricot daylily|clump|strap|20|D|green|gold|lily|apricot|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Fairy Tale Pink'|Fairy Tale Pink daylily|clump|strap|20|D|green|gold|lily|pink|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Always Afternoon'|Always Afternoon daylily|clump|strap|18|D|green|gold|lily|lavender|6-8|1.8|2|2.25|||cutflower edible toxic z3-9
+Hemerocallis 'Bela Lugosi'|Bela Lugosi daylily|clump|strap|22|D|green|gold|lily|purple|7-8|2.75|2|3.5|||cutflower edible toxic z3-9
+Hemerocallis 'Custard Candy'|Custard Candy daylily|clump|strap|20|D|green|gold|lily|cream|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Daring Deception'|Daring Deception daylily|clump|strap|20|D|green|gold|lily|lavender|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Pandora's Box'|Pandora's Box daylily|clump|strap|16|D|green|gold|lily|cream|7-8|1.6|1.75|2|||cutflower edible toxic z3-9
+Hemerocallis 'Elegant Candy'|Elegant Candy daylily|clump|strap|20|D|green|gold|lily|pink|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Corky'|Corky daylily|clump|strap|20|D|green|gold|lily|yellow|7-8|2.8|2|3.5|||cutflower edible toxic z3-9
+Hemerocallis 'Golden Chimes'|Golden Chimes daylily|clump|strap|22|D|green|gold|lily|gold|6-7|3.5|2|4|||cutflower edible toxic z3-9
+Hemerocallis 'Eenie Weenie'|Eenie Weenie daylily|clump|strap|10|D|green|gold|lily|yellow|7-8|0.8|1|1|||cutflower edible toxic z3-9
+Hemerocallis 'Mini Pearl'|Mini Pearl daylily|clump|strap|14|D|green|gold|lily|pink|7-8|1.3|1.5|1.5|||cutflower edible toxic z3-9
+Hemerocallis 'Mini Stella'|Mini Stella daylily|clump|strap|10|D|green|gold|lily|yellow|6-9|0.8|1|1|||cutflower edible toxic z3-9
+Hemerocallis 'Stafford'|Stafford daylily|clump|strap|22|D|green|gold|lily|red|7-8|2.4|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Burning Daylight'|Burning Daylight daylily|clump|strap|20|D|green|gold|lily|orange|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Pink Damask'|Pink Damask daylily|clump|strap|24|D|green|gold|lily|pink|7-8|3|2|3.5|||cutflower edible toxic z3-9
+Hemerocallis 'Marion Vaughn'|Marion Vaughn daylily|clump|strap|24|D|green|gold|lily|yellow|7-8|3.2|2.5|4|||cutflower edible toxic z3-9
+Hemerocallis 'Whichford'|Whichford daylily|clump|strap|24|D|green|gold|lily|yellow|7-8|2.8|2|3.5|||cutflower edible toxic z3-9
+Hemerocallis 'American Revolution'|American Revolution daylily|clump|strap|20|D|green|gold|lily|crimson|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Autumn Minaret'|Autumn Minaret daylily|clump|strap|30|D|green|gold|lily|orange|8-9|5.5|2.5|6.5|||cutflower edible toxic z3-9
+Hemerocallis 'Purple de Oro'|Purple de Oro daylily|clump|strap|14|D|green|gold|lily|purple|6-9|1.5|1.5|1.75|||cutflower edible toxic z3-9
+Hemerocallis 'Nosferatu'|Nosferatu daylily|clump|strap|20|D|green|gold|lily|purple|7-8|2.2|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Wineberry Candy'|Wineberry Candy daylily|clump|strap|18|D|green|gold|lily|lavender|7-8|1.8|2|2.25|||cutflower edible toxic z3-9
+Hemerocallis 'Siloam David Kirchhoff'|Siloam David Kirchhoff daylily|clump|strap|16|D|green|gold|lily|lavender|7-8|1.4|1.5|1.75|||cutflower edible toxic z3-9
+Hemerocallis 'Siloam Merle Kent'|Siloam Merle Kent daylily|clump|strap|16|D|green|gold|lily|lavender|7-8|1.5|1.5|1.75|||cutflower edible toxic z3-9
+Hemerocallis 'Highland Lord'|Highland Lord daylily|clump|strap|18|D|green|gold|rose|red|7-8|1.8|2|2.25|||cutflower edible toxic z3-9
+Hemerocallis 'Double River Wye'|Double River Wye daylily|clump|strap|22|D|green|gold|rose|yellow|7-8|2.5|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Kindly Light'|Kindly Light daylily|clump|strap|20|D|green|gold|lily|yellow|7-8|2.4|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Lady Fingers'|Lady Fingers daylily|clump|strap|22|D|green|gold|lily|yellow|7-8|2.7|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Forty Second Street'|Forty Second Street daylily|clump|strap|20|D|green|gold|rose|pink|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Blackberry Candy'|Blackberry Candy daylily|clump|strap|20|D|green|gold|lily|gold|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Jolyene Nichole'|Jolyene Nichole daylily|clump|strap|14|D|green|gold|lily|rose|7-8|1.2|1.5|1.5|||cutflower edible toxic z3-9
+Hemerocallis 'Lullaby Baby'|Lullaby Baby daylily|clump|strap|16|D|green|gold|lily|pink|7-8|1.6|2|2|||cutflower edible toxic z3-9
+Hemerocallis 'Luxury Lace'|Luxury Lace daylily|clump|strap|22|D|green|gold|lily|pink|7-8|2.7|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Anzac'|Anzac daylily|clump|strap|20|D|green|gold|lily|red|7-8|2.3|2|2.75|||cutflower edible toxic z3-9
+Hemerocallis 'Children's Festival'|Children's Festival daylily|clump|strap|20|D|green|gold|lily|apricot|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Summer Wine'|Summer Wine daylily|clump|strap|20|D|green|gold|lily|magenta|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Yellow Lollipop'|Yellow Lollipop daylily|clump|strap|12|D|green|gold|lily|yellow|6-8|1|1.5|1.25|||cutflower edible toxic z3-9
+Hemerocallis 'Bertie Ferris'|Bertie Ferris daylily|clump|strap|14|D|green|gold|lily|orange|7-8|1.6|1.5|2|||cutflower edible toxic z3-9
+Hemerocallis 'Vanilla Fluff'|Vanilla Fluff daylily|clump|strap|24|D|green|gold|rose|cream|7-8|2.8|2|3.5|||cutflower edible toxic z3-9
+Hemerocallis 'Orange Crush'|Orange Crush daylily|clump|strap|18|D|green|gold|lily|orange|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Destined to See'|Destined to See daylily|clump|strap|20|D|green|gold|lily|cream|7-8|2|2|2.5|||cutflower edible toxic z3-9
+Hemerocallis 'Ed Murray'|Ed Murray daylily|clump|strap|20|D|green|gold|lily|red|7-8|2.5|2|3|||cutflower edible toxic z3-9
+Hemerocallis 'Smoky Mountain Autumn'|Smoky Mountain Autumn daylily|clump|strap|16|D|green|gold|lily|rose|7-8|1.5|2|1.75|||cutflower edible toxic z3-9
+Hemerocallis citrina|citron daylily, long yellow daylily, night daylily|clump|strap|30|D|green|gold|lily|yellow|7-8|3.75|2.5|4.5|||cutflower edible toxic native-as z3-9
+Hemerocallis dumortieri|Dumortier's daylily, early daylily|clump|strap|18|D|green|gold|lily|orange|5-6|1.75|1.75|2|||cutflower edible toxic native-as z3-9
+Hemerocallis middendorffii|Middendorff daylily, Amur daylily|clump|strap|18|D|green|gold|lily|orange|5-6|2.25|2|2.75|||cutflower edible toxic native-as z3-9
+Hemerocallis minor|grassleaf daylily, small daylily|clump|strap|18|D|green|gold|lily|yellow|5-6|1.75|1.5|2|||cutflower edible toxic native-as z3-9
+Hemerocallis thunbergii|Thunberg's daylily, late yellow daylily|clump|strap|26|D|green|gold|lily|yellow|7-8|3.25|2.5|4|||cutflower edible toxic native-as z3-9
+Salvia nemorosa 'Marcus'|Marcus salvia, Haeumanarc|clump|lance|2.5|D|green||spike|violet|5-9|0.9|1|1|||cutflower native-eu z4-8
+Salvia nemorosa 'Amethyst'|Amethyst salvia|clump|lance|3|D|green||spike|lavender|5-9|2.5|2|3|||cutflower native-eu z4-8
+Salvia nemorosa 'Schwellenburg'|Schwellenburg salvia|clump|lance|3|D|green||plume|magenta|6-8|1.75|1.5|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Pusztaflamme'|Pusztaflamme salvia, Plumosa|clump|lance|3|D|green||plume|violet|6-8|1.75|1.5|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Lubecca'|Lubecca salvia|clump|lance|3|D|green||spike|violet|5-9|1.6|1.5|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Sensation Deep Rose'|Sensation Deep Rose salvia|clump|lance|3|D|green||spike|rose|5-9|1|1|1.25|||cutflower native-eu z4-8
+Salvia nemorosa 'Sensation White'|Sensation White salvia|clump|lance|3|D|green||spike|white|5-9|1|1|1.25|||cutflower native-eu z4-8
+Salvia nemorosa 'New Dimension Blue'|New Dimension Blue salvia|clump|lance|3|D|green||spike|violet|5-9|1|1.25|1.25|||cutflower native-eu z4-8
+Salvia nemorosa 'Snow Kiss'|Snow Kiss salvia|clump|lance|3|D|green||spike|white|5-9|1.3|1.5|1.5|||cutflower native-eu z4-8
+Salvia nemorosa 'Blue Marvel'|Blue Marvel salvia|clump|lance|3|D|green||spike|blue|5-9|1|1.25|1.25|||cutflower native-eu z4-8
+Salvia nemorosa 'Rose Marvel'|Rose Marvel salvia|clump|lance|3|D|green||spike|rose|5-9|1|1.25|1.25|||cutflower native-eu z4-8
+Salvia nemorosa 'Sky Blue Marvel'|Sky Blue Marvel salvia|clump|lance|3|D|green||spike|blue|5-9|1|1.25|1.25|||cutflower native-eu z4-8
+Salvia nemorosa 'Bumbleblue'|Bumbleblue salvia|clump|lance|3|D|green||spike|blue|5-9|0.9|1|1|||cutflower native-eu z4-8
+Salvia nemorosa 'Bumbleberry'|Bumbleberry salvia|clump|lance|3|D|green||spike|rose|5-9|0.9|1|1|||cutflower native-eu z4-8
+Salvia nemorosa 'Bumblesky'|Bumblesky salvia|clump|lance|3|D|green||spike|blue|5-9|0.9|1|1|||cutflower native-eu z4-8
+Salvia nemorosa 'Pink Friesland'|Pink Friesland salvia|clump|lance|3|D|green||spike|pink|5-9|1.5|1.5|1.75|||cutflower native-eu z4-8
+Salvia nemorosa 'Blue by You'|Blue by You salvia|clump|lance|3|D|green||spike|blue|5-10|1.75|1.75|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Salute Deep Blue'|Salute Deep Blue salvia|clump|lance|3|D|green||spike|violet|5-9|1.1|1.25|1.25|||cutflower native-eu z4-8
+Salvia nemorosa 'Lyrical Blues'|Lyrical Blues salvia|clump|lance|3|D|green||spike|violet|5-9|1.75|1.75|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Lyrical Rose'|Lyrical Rose salvia|clump|lance|3|D|green||spike|rose|5-9|1.75|1.75|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Lyrical White'|Lyrical White salvia|clump|lance|3|D|green||spike|white|5-9|1.75|1.75|2|||cutflower native-eu z4-8
+Salvia nemorosa 'Bordeau Steel Blue'|Bordeau Steel Blue salvia|clump|lance|3|D|green||spike|blue|5-9|1.6|1.75|2|||cutflower native-eu z4-8
+Salvia × sylvestris|wood sage, hybrid sage, perennial salvia|clump|lance|3|D|green||spike|violet|5-9|2|2|2.5|||cutflower native-eu z4-8
+Salvia × sylvestris 'Blauhügel'|Blue Hill salvia, Blauhügel, Blauhugel|clump|lance|3|D|green||spike|blue|5-9|1.75|1.5|2|||cutflower native-eu z4-8
+Salvia × sylvestris 'Schneehügel'|Snow Hill salvia, Schneehügel, Schneehugel|clump|lance|3|D|green||spike|white|5-9|1.6|1.5|2|||cutflower native-eu z4-8
+Salvia × sylvestris 'Viola Klose'|Viola Klose salvia|clump|lance|3|D|green||spike|violet|5-9|1.5|1.5|1.75|||cutflower native-eu z4-8
+Salvia × sylvestris 'Rose Queen'|Rose Queen salvia, Rosakönigin|clump|lance|3|D|green||spike|pink|5-9|2|1.75|2.5|||cutflower native-eu z4-8
+Salvia × sylvestris 'Tänzerin'|Tänzerin salvia, Dancer, Tanzerin|clump|lance|3|D|green||spike|violet|5-9|2.5|2|3|||cutflower native-eu z4-8
+Salvia × sylvestris 'Rügen'|Rügen salvia, Rugen|clump|lance|3|D|green||spike|violet|5-9|1.3|1.5|1.5|||cutflower native-eu z4-8
+Salvia × sylvestris 'Blaukönigin'|Blue Queen salvia, Blaukönigin, Blaukonigin|clump|lance|3|D|green||spike|violet|5-9|1.75|1.75|2|||cutflower native-eu z4-8
+Salvia × sylvestris 'Rhapsody in Blue'|Rhapsody in Blue salvia|clump|lance|3|D|green||spike|blue|5-9|1.75|2|2|||cutflower native-eu z4-8
+Salvia pratensis 'Indigo'|Indigo meadow sage|clump|toothed|5|D|green||spike|violet|6-7|2.5|2|3|||cutflower native-eu z4-8
+Salvia pratensis 'Pink Delight'|Pink Delight meadow sage|clump|toothed|5|D|green||spike|pink|6-7|2|2|2.5|||cutflower native-eu z4-8
+Salvia pratensis 'Swan Lake'|Swan Lake meadow sage|clump|toothed|5|D|green||spike|white|6-7|2|2|2.5|||cutflower native-eu z4-8
+Salvia pratensis 'Twilight Serenade'|Twilight Serenade meadow sage|clump|toothed|5|D|green||spike|violet|6-7|2|2|2.5|||cutflower native-eu z4-8
+Salvia pratensis 'Sky Dance'|Sky Dance meadow sage|clump|toothed|5|D|green||spike|blue|6-7|2|2|2.5|||cutflower native-eu z4-8
+Salvia pratensis 'Rose Rhapsody'|Rose Rhapsody meadow sage|clump|toothed|5|D|green||spike|rose|6-7|1.6|2|2|||cutflower native-eu z4-8
+Salvia pratensis 'Rhapsody in Blue'|Rhapsody in Blue meadow sage|clump|toothed|5|D|green||spike|blue|6-7|2|2|2.5|||cutflower native-eu z4-8
+Salvia pratensis 'Azure Snow'|Azure Snow meadow sage|clump|toothed|5|D|green||spike|mixed|6-7|1.5|2|1.75|||cutflower native-eu z4-8
+Salvia pratensis 'Ballerina Pink'|Ballerina Pink meadow sage|clump|toothed|5|D|green||spike|pink|6-7|1.6|2|2|||cutflower native-eu z4-8
+Salvia verticillata|whorled clary, lilac sage|clump|heart|4|D|green||spike|lavender|6-9|2|2|2.5|||cutflower native-eu z5-8
+Salvia verticillata 'White Rain'|White Rain salvia|clump|heart|4|D|green||spike|white|6-9|1.75|2|2|||cutflower native-eu z5-8
+Salvia verticillata 'Hannay's Blue'|Hannay's Blue salvia|clump|heart|4|D|green||spike|violet|6-9|1.5|1.75|1.75|||cutflower native-eu z5-8
+Salvia yangii 'Little Spire'|Little Spire Russian sage, Perovskia Little Spire|upright|cut|2|D|grey||spike|lavender|7-10|2.25|2|2.75|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Lacey Blue'|Lacey Blue Russian sage, Perovskia Lisslitt|upright|cut|2|D|grey||spike|lavender|7-10|1.75|2|2|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Denim 'n Lace'|Denim 'n Lace Russian sage, Perovskia Denim 'n Lace|upright|cut|2|D|grey||spike|lavender|7-10|2.5|3|3|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Crazy Blue'|Crazy Blue Russian sage, Perovskia Crazy Blue|upright|cut|2|D|grey||spike|lavender|7-10|1.75|1.75|2|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Filigran'|Filigran Russian sage, Perovskia Filigran|upright|cut|2|D|grey||spike|lavender|7-10|3.5|3|4|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Longin'|Longin Russian sage, Perovskia Longin|upright|lance|2|D|grey||spike|lavender|7-10|3.5|2.5|4|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Blue Jean Baby'|Blue Jean Baby Russian sage, Perovskia Blue Jean Baby|upright|cut|2|D|grey||spike|lavender|7-10|3|3|3.5|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Peek-a-Blue'|Peek-a-Blue Russian sage, Perovskia Peek-a-Blue|upright|cut|2|D|grey||spike|lavender|7-10|2.3|2.5|2.75|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Sage Advice'|Sage Advice Russian sage, Perovskia Sage Advice|upright|cut|2|D|grey||spike|lavender|7-10|2.5|3|3|medium|pale|cutflower native-as z4-9
+Salvia guaranitica 'Black and Blue'|Black and Blue salvia|leafy|heart|4|D|green||spike|blue|7-10|4|3|5|||native-sa z7-10
+Salvia guaranitica 'Black and Bloom'|Black and Bloom salvia|leafy|heart|4|D|green||spike|blue|7-10|3.5|3|4|||native-sa z7-10
+Salvia guaranitica 'Argentine Skies'|Argentine Skies salvia|leafy|heart|4|D|green||spike|blue|7-10|4|3|5|||native-sa z7-10
+Salvia 'Amistad'|Amistad salvia|leafy|heart|4|D|green||spike|purple|5-11|4|3|5|||z8-10
+Salvia 'Mystic Spires Blue'|Mystic Spires Blue salvia|leafy|lance|3|D|green||spike|violet|5-10|2.5|2.5|3|||z7-10
+Salvia 'Indigo Spires'|Indigo Spires salvia|leafy|lance|4|D|green||spike|violet|6-11|4|3.5|5|||z7-10
+Salvia 'Rockin' Deep Purple'|Rockin' Deep Purple salvia|leafy|heart|4|D|green||spike|purple|5-11|3.5|3|4|||z8-10
+Salvia 'Rockin' Fuchsia'|Rockin' Fuchsia salvia|leafy|oval|3|D|green||spike|magenta|5-11|3|2.5|3.5|||z9-10
+Salvia 'Wendy's Wish'|Wendy's Wish salvia|leafy|oval|3|D|green||spike|magenta|6-11|3.5|3|4|||z9-11
+Salvia 'Love and Wishes'|Love and Wishes salvia|leafy|oval|3|D|green||spike|purple|6-11|3|2.5|3.5|||z9-11
+Salvia 'Ember's Wish'|Ember's Wish salvia|leafy|oval|3|D|green||spike|red|6-11|3.5|3|4|||z9-11
+Salvia 'Phyllis Fancy'|Phyllis Fancy salvia|leafy|lance|5|D|green||spike|lavender|8-11|5|4|6|||z8-10
+Salvia 'Waverly'|Waverly salvia|leafy|lance|4|D|green||spike|white|7-11|4|3.5|5|||z8-10
+Salvia 'Royal Bumble'|Royal Bumble salvia|bush|oval|1.5|S|green||spike|red|6-10|2.5|2.5|3|medium|brown|z7-10
+Salvia 'Nachtvlinder'|Nachtvlinder salvia|bush|oval|1.2|S|green||spike|purple|6-10|2.5|2.5|3|medium|brown|z7-10
+Salvia 'Big Blue'|Big Blue salvia|leafy|lance|3|D|green||spike|violet|6-10|2.5|2|3|||z8-10
+Salvia farinacea|mealy sage, mealycup sage, blue salvia|leafy|lance|3|D|green||spike|violet|5-10|2.25|1.5|2.75|||native-na cutflower z8-10
+Salvia farinacea 'Victoria Blue'|Victoria Blue salvia|leafy|lance|3|D|green||spike|violet|5-10|1.5|1.25|1.75|||native-na cutflower pot z8-10
+Salvia azurea|blue sage, pitcher sage, azure sage|leafy|lance|3|D|green||spike|blue|8-10|4|3|5|||native-na z5-9
+Salvia azurea 'Grandiflora'|pitcher sage, Salvia azurea var. grandiflora|leafy|lance|3|D|green||spike|blue|8-10|4|3|5|||native-na z5-9
+Salvia uliginosa|bog sage|leafy|lance|3|D|light||spike|blue|7-10|5|3.5|6|||native-sa z6-10
+Salvia patens|gentian sage|leafy|arrow|4|D|green||spike|blue|7-10|1.75|1.5|2|||native-na pot z8-10
+Salvia patens 'Cambridge Blue'|Cambridge Blue salvia|leafy|arrow|4|D|green||spike|blue|7-10|1.75|1.5|2|||native-na pot z8-10
+Salvia patens 'Patio Blue'|Patio Blue salvia|leafy|arrow|4|D|green||spike|blue|6-10|1.25|1.25|1.5|||native-na pot z8-10
+Salvia glutinosa|Jupiter's distaff, sticky sage|leafy|arrow|6|D|green||spike|yellow|7-9|3|2.5|3.5|||native-eu z5-8
+Salvia nipponica|Japanese yellow sage|leafy|arrow|4|D|green||spike|yellow|9-10|1.5|1.5|1.75|||shade native-as z6-8
+Salvia koyamae|Japanese woodland sage|leafy|heart|6|D|green||spike|yellow|8-10|1.5|2.5|1.75|||shade groundcover native-as z6-9
+Salvia forskaohlii|Black Sea sage, indigo woodland sage, Salvia forsskaolii|clump|oval|10|D|green||spike|violet|6-8|2.75|2|3.5|||native-eu z5-8
+Salvia transsylvanica|Transylvanian sage|clump|oval|5|D|green||spike|violet|6-8|2|2|2.5|||native-eu z4-8
+Salvia argentea|silver sage, silver clary|rosette|oval|9|D|silver||spike|white|6-7|3|2|3.5|||native-eu z5-8
+Salvia sclarea|clary sage, clary|clump|heart|8|D|grey||panicle|lavender|6-8|3.5|2|4|||herb medicinal native-eu z5-9
+Salvia sclarea 'Vatican White'|Vatican White salvia, white clary sage|clump|heart|8|D|grey||panicle|white|6-8|3|2|3.5|||herb native-eu z5-9
+Salvia hians|Kashmir sage|clump|heart|7|D|green||spike|violet|6-8|2|2|2.5|||native-as z5-8
+Salvia bulleyana|Bulley's sage|clump|oval|6|D|green||spike|blue|6-8|2.25|2|2.75|||native-as z5-8
+Salvia przewalskii|Przewalski's sage|clump|arrow|9|D|green||spike|purple|6-8|2.75|2.5|3.5|||native-as z5-8
+Salvia miltiorrhiza|red sage, danshen, Chinese sage|clump|pinnate|7|D|green||spike|purple|5-8|2|1.75|2.5|||medicinal native-as z6-9
+Salvia lyrata|lyreleaf sage, cancerweed|rosette|oak|6|D|green||spike|lavender|4-6|1.5|1|1.75|||groundcover native-na z5-9
+Salvia lyrata 'Purple Knockout'|Purple Knockout salvia, purple lyreleaf sage|rosette|oak|6|D|bronze||spike|lavender|4-6|1.5|1|1.75|||groundcover native-na z5-9
+Salvia verbenaca|wild clary, vervain sage|clump|oak|4|D|green||spike|blue|5-8|1.75|1.25|2|||native-eu z6-9
+Salvia cyanescens|blue-green sage|clump|oval|3|D|silver||spike|violet|6-8|1.5|1.5|1.75|||native-as z6-9
+Salvia recognita|Turkish cliff sage|clump|pinnate|6|D|grey||spike|pink|5-7|2.5|2.5|3|||native-as z6-9
+Salvia aethiopis|Mediterranean sage, African sage|rosette|oak|9|D|grey||spike|white|6-7|2|2|2.5|||native-eu z5-9
+Salvia austriaca|Austrian sage|rosette|oak|7|D|dark||spike|cream|5-7|2|2|2.5|||native-eu z5-8
+Salvia ringens|Mount Olympus sage|clump|oak|4|D|grey||spike|violet|6-8|2|1.5|2.5|||native-eu z6-8
+Salvia candelabrum|candelabra sage|clump|oval|3|D|grey||spike|violet|6-7|3|2.5|3.5|||native-eu z7-9
+Salvia pentstemonoides|big red sage, Salvia penstemonoides|leafy|lance|4|D|green||spike|crimson|6-10|3.5|1.75|4|||native-na z7-9
+Salvia roemeriana|cedar sage|clump|round|1.5|D|green||spike|red|4-7|1.5|1.25|1.75|||shade native-na z7-9
+Salvia darcyi|Galeana red sage|leafy|heart|3|D|light||spike|red|6-10|3|3.5|3.5|||native-na z7-9
+Salvia reptans|west Texas grass sage, cobalt sage|leafy|linear|2|D|dark||spike|blue|8-10|2.5|2.5|3|||native-na z7-10
+Salvia atrocyanea|Bolivian sage|leafy|heart|5|D|green||spike|blue|8-11|5|4|6|||native-sa z8-10
+Salvia curviflora|tubular Peruvian sage|leafy|oval|3|D|green||spike|magenta|6-10|4|3|5|||native-sa z9-11
+Salvia spathacea|hummingbird sage, pitcher sage|mat|arrow|7|E|green||spike|magenta|3-6|2|3|2.5|||shade groundcover native-na z8-10
+Salvia buchananii|Buchanan's sage|leafy|oval|2.5|D|dark||spike|magenta|6-10|1.75|1.5|2|||pot native-na z9-11
+Paeonia 'Red Charm'|Red Charm peony|leafy|hand|10|D|green|bronze|rose|crimson|5|3|3|3.5|||cutflower toxic z3-8
+Paeonia 'Buckeye Belle'|Buckeye Belle peony|leafy|hand|10|D|green|bronze|rose|crimson|5|2.5|2.5|3|||cutflower toxic z3-8
+Paeonia 'Coral Sunset'|Coral Sunset peony|leafy|hand|10|D|green|bronze|rose|apricot|5|3|3|3.5|||cutflower toxic z3-8
+Paeonia 'Coral 'n Gold'|Coral 'n Gold peony|leafy|hand|10|D|green|bronze|cup|apricot|5|3|3|3.5|||cutflower toxic z3-8
+Paeonia 'Pink Hawaiian Coral'|Pink Hawaiian Coral peony|leafy|hand|10|D|green|bronze|rose|apricot|5|3|3|3.5|||cutflower toxic z3-8
+Paeonia 'Claire de Lune'|Claire de Lune peony|leafy|hand|10|D|green|bronze|cup|cream|5|2.75|2.5|3.5|||cutflower toxic z3-8
+Paeonia 'Lemon Chiffon'|Lemon Chiffon peony|leafy|hand|10|D|green|bronze|rose|yellow|5|2.75|2.75|3.5|||cutflower toxic z3-8
+Paeonia 'Early Scout'|Early Scout peony|leafy|cut|10|D|green|bronze|cup|red|4-5|2|2|2.5|||cutflower toxic z3-8
+Paeonia 'Garden Treasure'|Garden Treasure peony, yellow Itoh peony|leafy|hand|10|D|green|bronze|rose|yellow|5-6|2.5|3.25|3|||cutflower toxic z4-9
+Paeonia 'Cora Louise'|Cora Louise peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.25|3|2.75|||cutflower toxic z4-9
+Paeonia 'Julia Rose'|Julia Rose peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|apricot|5-6|2.5|3|3|||cutflower toxic z4-9
+Paeonia 'First Arrival'|First Arrival peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|lavender|5-6|2.25|3|2.75|||cutflower toxic z4-9
+Paeonia 'Hillary'|Hillary peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|apricot|5-6|2.25|3|2.75|||cutflower toxic z4-9
+Paeonia 'Singing in the Rain'|Singing in the Rain peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|apricot|5-6|2.5|3|3|||cutflower toxic z4-9
+Paeonia 'Morning Lilac'|Morning Lilac peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|magenta|5-6|2.25|3|2.75|||cutflower toxic z4-9
+Paeonia 'Scarlet Heaven'|Scarlet Heaven peony, Itoh peony|leafy|hand|10|D|green|bronze|cup|red|5-6|2.5|3|3|||cutflower toxic z4-9
+Paeonia 'Canary Brilliants'|Canary Brilliants peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|yellow|5-6|2.25|3|2.75|||cutflower toxic z4-9
+Paeonia 'Yellow Crown'|Yellow Crown peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|yellow|5-6|2|2.5|2.5|||cutflower toxic z4-9
+Paeonia 'Old Rose Dandy'|Old Rose Dandy peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|rose|5-6|2|3|2.5|||cutflower toxic z4-9
+Paeonia 'Border Charm'|Border Charm peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|yellow|5-6|2|2.5|2.5|||cutflower toxic z4-9
+Paeonia 'Callie's Memory'|Callie's Memory peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|cream|5-6|2.5|3|3|||cutflower toxic z4-9
+Paeonia 'Kopper Kettle'|Kopper Kettle peony, Itoh peony|leafy|hand|10|D|green|bronze|rose|orange|5-6|2|3|2.5|||cutflower toxic z4-9
+Paeonia 'Many Happy Returns'|Many Happy Returns peony|leafy|hand|10|D|green|bronze|rose|red|5|2.5|2.5|3|||cutflower toxic z3-8
+Paeonia 'Old Faithful'|Old Faithful peony|leafy|hand|10|D|green|bronze|rose|red|5-6|3|3|3.5|||cutflower toxic z3-8
+Paeonia 'Henry Bockstoce'|Henry Bockstoce peony|leafy|hand|10|D|green|bronze|rose|crimson|5|3|3|3.5|||cutflower toxic z3-8
+Paeonia 'Moonrise'|Moonrise peony|leafy|hand|10|D|green|bronze|cup|cream|5|2.5|2.5|3|||cutflower toxic z3-8
+Paeonia lactiflora 'Shirley Temple'|Shirley Temple peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Kansas'|Kansas peony|leafy|hand|10|D|green|bronze|rose|magenta|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Felix Crousse'|Felix Crousse peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|2.5|2.5|3|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Monsieur Jules Elie'|Monsieur Jules Elie peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Alexander Fleming'|Alexander Fleming peony, Dr. Alexander Fleming|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Dinner Plate'|Dinner Plate peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Sorbet'|Sorbet peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|2.5|2.5|3|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Raspberry Sundae'|Raspberry Sundae peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Gardenia'|Gardenia peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Bowl of Cream'|Bowl of Cream peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Bridal Shower'|Bridal Shower peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Top Brass'|Top Brass peony|leafy|hand|10|D|green|bronze|rose|cream|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Primevere'|Primevere peony, yellow bomb peony|leafy|hand|10|D|green|bronze|rose|cream|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Laura Dessert'|Laura Dessert peony|leafy|hand|10|D|green|bronze|rose|cream|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Boule de Neige'|Boule de Neige peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Madame Calot'|Madame Calot peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Baroness Schroeder'|Baroness Schroeder peony|leafy|hand|10|D|green|bronze|rose|white|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Marie Lemoine'|Marie Lemoine peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.25|2.5|2.75|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Elsa Sass'|Elsa Sass peony|leafy|hand|10|D|green|bronze|rose|white|5-6|2.3|2.5|2.75|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Edulis Superba'|Edulis Superba peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Catharina Fontijn'|Catharina Fontijn peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Lady Alexandra Duff'|Lady Alexandra Duff peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Mrs. Franklin D. Roosevelt'|Mrs. Franklin D. Roosevelt peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Pink Parfait'|Pink Parfait peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Nick Shaylor'|Nick Shaylor peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Myrtle Gentry'|Myrtle Gentry peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Peter Brand'|Peter Brand peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Big Ben'|Big Ben peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|3.5|3|4|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Inspecteur Lavergne'|Inspecteur Lavergne peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Adolphe Rousseau'|Adolphe Rousseau peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Paul M. Wild'|Paul M. Wild peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Highlight'|Highlight peony|leafy|hand|10|D|green|bronze|rose|crimson|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Chocolate Soldier'|Chocolate Soldier peony|leafy|hand|10|D|green|bronze|cup|crimson|5-6|2.5|2.5|3|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Krinkled White'|Krinkled White peony|leafy|hand|10|D|green|bronze|cup|white|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Jan van Leeuwen'|Jan van Leeuwen peony|leafy|hand|10|D|green|bronze|cup|white|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'White Wings'|White Wings peony|leafy|hand|10|D|green|bronze|cup|white|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'White Cap'|White Cap peony|leafy|hand|10|D|green|bronze|cup|magenta|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Do Tell'|Do Tell peony|leafy|hand|10|D|green|bronze|cup|pink|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Sword Dance'|Sword Dance peony|leafy|hand|10|D|green|bronze|cup|red|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Nymphe'|Nymphe peony|leafy|hand|10|D|green|bronze|cup|pink|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Seashell'|Seashell peony|leafy|hand|10|D|green|bronze|cup|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Angel Cheeks'|Angel Cheeks peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|2.25|2.75|2.75|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Moon of Nippon'|Moon of Nippon peony|leafy|hand|10|D|green|bronze|cup|white|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Reine Hortense'|Reine Hortense peony|leafy|hand|10|D|green|bronze|rose|pink|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Wladyslawa'|Wladyslawa peony|leafy|hand|10|D|green|bronze|rose|rose|5-6|2.75|2.75|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Gay Paree'|Gay Paree peony|leafy|hand|10|D|green|bronze|cup|magenta|5-6|2.75|3|3.5|||cutflower toxic native-as z3-8
+Paeonia lactiflora 'Charlie's White'|Charlie's White peony|leafy|hand|10|D|green|bronze|rose|white|5-6|3|3|3.5|||cutflower toxic native-as z3-8
+Paeonia officinalis 'Rosea Plena'|Rosea Plena peony, double pink peony|leafy|hand|10|D|green|bronze|rose|pink|5|2|2.25|2.5|||toxic native-eu z5-8
+Paeonia officinalis 'Alba Plena'|Alba Plena peony, double white peony|leafy|hand|10|D|green|bronze|rose|white|5|2|2.25|2.5|||toxic native-eu z5-8
+Paeonia officinalis 'Anemoniflora Rosea'|Anemoniflora Rosea peony|leafy|hand|10|D|green|bronze|cup|pink|4-5|1.75|2|2|||toxic native-eu z5-8
+Paeonia tenuifolia 'Plena'|Plena peony, double fernleaf peony, Rubra Plena|leafy|cut|6|D|green|bronze|rose|red|4-5|1.6|1.6|2|||toxic native-eu z5-8
+Paeonia daurica|Crimean peony|leafy|hand|10|D|green|bronze|cup|rose|4-5|2|2|2.5|||toxic native-eu z5-8
+Paeonia daurica subsp. macrophylla|Wittmann's peony, Paeonia wittmanniana|leafy|hand|12|D|green|bronze|cup|cream|4-5|3|3|3.5|||toxic native-eu z5-8
+Paeonia obovata|woodland peony|leafy|hand|10|D|green|bronze|cup|pink|5|1.75|1.75|2|||toxic native-as shade z5-8
+Paeonia obovata subsp. japonica|Japanese forest peony, yamashakuyaku, Paeonia japonica|leafy|hand|10|D|green|bronze|cup|white|4-5|1.6|1.6|2|||toxic native-as shade z5-8
+Paeonia obovata subsp. willmottiae|Willmott's peony|leafy|hand|10|D|green|bronze|cup|white|5|1.75|1.75|2|||toxic native-as shade z5-8
+Paeonia veitchii|Veitch's peony|leafy|hand|10|D|green|bronze|cup|magenta|5-6|2|2|2.5|||toxic native-as z5-8
+Paeonia anomala|anomalous peony, Ural peony|leafy|hand|10|D|green|bronze|cup|magenta|5|2.25|2.25|2.75|||toxic native-as z3-8
+Paeonia emodi|Himalayan peony|leafy|hand|10|D|green|bronze|cup|white|5|2.5|2.5|3|||toxic native-as z5-8
+Paeonia mascula|male peony, coral peony, wild peony|leafy|hand|10|D|green|bronze|cup|rose|4-5|2.5|2.5|3|||toxic native-eu z5-8
+Paeonia cambessedesii|Majorcan peony|leafy|hand|8|D|purple|bronze|cup|rose|4-5|1.5|1.75|1.75|||toxic native-eu z7-9
+Paeonia peregrina|Balkan peony, scarlet peony|leafy|hand|10|D|green|bronze|cup|red|5|1.75|2|2|||toxic native-eu z5-8
+Paeonia clusii|Cretan peony|leafy|hand|8|D|green|bronze|cup|white|4-5|1.25|1.5|1.5|||toxic native-eu z7-9
+Paeonia mairei|Maire's peony|leafy|hand|10|D|green|bronze|cup|pink|4-5|2|2|2.5|||toxic native-as shade z5-8
+Paeonia broteri|Spanish peony|leafy|hand|10|D|green|bronze|cup|rose|4-5|1.5|1.75|1.75|||toxic native-eu z6-9
+Paeonia californica|California peony|leafy|hand|7|D|green|bronze|cup|crimson|2-4|1.5|1.75|1.75|||toxic native-na z8-10
+Paeonia brownii|Brown's peony, western peony|leafy|hand|6|D|blue|bronze|cup|brown|5-6|1.25|1.5|1.5|||toxic native-na z5-8
+Paeonia × suffruticosa|tree peony, moutan, mudan|upright|pinnate|12|D|green|bronze|rose|pink|4-5|4|4|6|slow|brown|toxic native-as z4-8
+Paeonia delavayi|tree peony, Delavay's tree peony, Paeonia lutea|upright|pinnate|12|D|green|bronze|cup|crimson|5|5|4|7|slow|brown|toxic native-as z5-8
+Paeonia ludlowii|Tibetan tree peony, yellow tree peony, Paeonia lutea var. ludlowii|upright|pinnate|14|D|green|bronze|cup|yellow|5|6|6|9|medium|brown|toxic native-as z5-8
+Paeonia rockii|Rock's peony, flare tree peony|upright|pinnate|12|D|green|bronze|cup|white|5|5|5|7|slow|brown|toxic native-as z4-8
+Paeonia ostii|Phoenix white tree peony, Feng Dan|upright|pinnate|12|D|green|bronze|cup|white|4-5|4.5|4|6|slow|brown|toxic native-as medicinal z4-8
+Paeonia × lemoinei|hybrid yellow tree peony, Lemoine tree peony|upright|pinnate|12|D|green|bronze|rose|yellow|5|4|4|5|slow|brown|toxic z4-8
+Paeonia × lemoinei 'High Noon'|High Noon peony, yellow tree peony|upright|pinnate|12|D|green|bronze|rose|yellow|5|4|4|5.5|medium|brown|toxic z4-8
+Iris pallida 'Argentea Variegata'|silver variegated sweet iris|clump|sword|18|D|variegated||iris|lavender|5-6|2.25|1.5|2.75|||cutflower toxic native-eu z3-9
+Iris florentina|orris root, Florentine iris, Iris albicans, white flag iris|clump|sword|18|D|grey||iris|white|4-5|2.25|1.5|2.75|||cutflower toxic native-eu medicinal z3-9
+Iris 'Immortality'|Immortality bearded iris|clump|sword|18|D|grey||iris|white|5-9|2.5|1.5|3|||cutflower toxic z3-9
+Iris 'Superstition'|Superstition bearded iris|clump|sword|18|D|grey||iris|black|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Before the Storm'|Before the Storm bearded iris|clump|sword|18|D|grey||iris|black|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Dusky Challenger'|Dusky Challenger bearded iris|clump|sword|18|D|grey||iris|purple|5-6|3.25|1.5|4|||cutflower toxic z3-9
+Iris 'Beverly Sills'|Beverly Sills bearded iris|clump|sword|18|D|grey||iris|pink|5-6|2.9|1.5|3.5|||cutflower toxic z3-9
+Iris 'Edith Wolford'|Edith Wolford bearded iris|clump|sword|18|D|grey||iris|mixed|5-6|3.25|1.5|4|||cutflower toxic z3-9
+Iris 'Stepping Out'|Stepping Out bearded iris|clump|sword|18|D|grey||iris|violet|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Jane Phillips'|Jane Phillips bearded iris|clump|sword|18|D|grey||iris|blue|5-6|3.25|1.5|4|||cutflower toxic z3-9
+Iris 'Batik'|Batik bearded iris|clump|sword|18|D|grey||iris|violet|5-6|2.2|1.5|2.75|||cutflower toxic z3-9
+Iris 'Silverado'|Silverado bearded iris|clump|sword|18|D|grey||iris|lavender|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Victoria Falls'|Victoria Falls bearded iris|clump|sword|18|D|grey||iris|blue|5-6|3.3|1.5|4|||cutflower toxic z3-9
+Iris 'Mary Frances'|Mary Frances bearded iris|clump|sword|18|D|grey||iris|lavender|5-6|3.2|1.5|4|||cutflower toxic z3-9
+Iris 'Titan's Glory'|Titan's Glory bearded iris|clump|sword|18|D|grey||iris|purple|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Hello Darkness'|Hello Darkness bearded iris|clump|sword|18|D|grey||iris|black|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Harvest of Memories'|Harvest of Memories bearded iris|clump|sword|18|D|grey||iris|yellow|5-9|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Clarence'|Clarence bearded iris|clump|sword|18|D|grey||iris|lavender|5-9|2.9|1.5|3.5|||cutflower toxic z3-9
+Iris 'Feed Back'|Feed Back bearded iris|clump|sword|18|D|grey||iris|violet|5-9|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Earl of Essex'|Earl of Essex bearded iris|clump|sword|18|D|grey||iris|mixed|5-9|2.9|1.5|3.5|||cutflower toxic z3-9
+Iris 'Supreme Sultan'|Supreme Sultan bearded iris|clump|sword|18|D|grey||iris|brown|5-6|3.3|1.5|4|||cutflower toxic z3-9
+Iris 'Thornbird'|Thornbird bearded iris|clump|sword|18|D|grey||iris|brown|5-6|2.9|1.5|3.5|||cutflower toxic z3-9
+Iris 'Honky Tonk Blues'|Honky Tonk Blues bearded iris|clump|sword|18|D|grey||iris|blue|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Yaquina Blue'|Yaquina Blue bearded iris|clump|sword|18|D|grey||iris|blue|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Celebration Song'|Celebration Song bearded iris|clump|sword|18|D|grey||iris|apricot|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Kent Pride'|Kent Pride bearded iris|clump|sword|18|D|grey||iris|brown|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Loop the Loop'|Loop the Loop bearded iris|clump|sword|18|D|grey||iris|mixed|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Vanity'|Vanity bearded iris|clump|sword|18|D|grey||iris|pink|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Frost and Flame'|Frost and Flame bearded iris|clump|sword|18|D|grey||iris|white|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Wabash'|Wabash bearded iris|clump|sword|18|D|grey||iris|mixed|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Sultan's Palace'|Sultan's Palace bearded iris|clump|sword|18|D|grey||iris|red|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Blue Suede Shoes'|Blue Suede Shoes bearded iris|clump|sword|18|D|grey||iris|blue|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Dutch Chocolate'|Dutch Chocolate bearded iris|clump|sword|18|D|grey||iris|brown|5-6|2.9|1.5|3.5|||cutflower toxic z3-9
+Iris 'Champagne Elegance'|Champagne Elegance bearded iris|clump|sword|18|D|grey||iris|apricot|5-9|2.75|1.5|3.5|||cutflower toxic z3-9
+Iris 'War Chief'|War Chief bearded iris|clump|sword|18|D|grey||iris|red|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Skating Party'|Skating Party bearded iris|clump|sword|18|D|grey||iris|white|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Autumn Tryst'|Autumn Tryst bearded iris|clump|sword|18|D|grey||iris|lavender|5-9|2.8|1.5|3.5|||cutflower toxic z3-9
+Iris 'Again and Again'|Again and Again bearded iris|clump|sword|18|D|grey||iris|yellow|5-9|2.8|1.5|3.5|||cutflower toxic z3-9
+Iris 'Buckwheat'|Buckwheat bearded iris|clump|sword|18|D|grey||iris|yellow|5-9|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Total Recall'|Total Recall bearded iris|clump|sword|18|D|grey||iris|yellow|5-9|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Rosalie Figge'|Rosalie Figge bearded iris|clump|sword|18|D|grey||iris|purple|5-9|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Lovely Again'|Lovely Again bearded iris|clump|sword|18|D|grey||iris|lavender|5-9|2.6|1.5|3|||cutflower toxic z3-9
+Iris 'Savannah Sunset'|Savannah Sunset bearded iris|clump|sword|18|D|grey||iris|orange|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Sable'|Sable bearded iris|clump|sword|18|D|grey||iris|black|5-6|2.9|1.5|3.5|||cutflower toxic z3-9
+Iris 'Red Zinger'|Red Zinger bearded iris|clump|sword|18|D|grey||iris|crimson|5|2.2|1.25|2.75|||cutflower toxic z3-9
+Iris 'Braithwaite'|Braithwaite bearded iris|clump|sword|18|D|grey||iris|violet|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Berkeley Gold'|Berkeley Gold bearded iris|clump|sword|18|D|grey||iris|gold|5-6|3.1|1.5|3.5|||cutflower toxic z3-9
+Iris 'Ola Kala'|Ola Kala bearded iris|clump|sword|18|D|grey||iris|gold|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Black Swan'|Black Swan bearded iris|clump|sword|18|D|grey||iris|black|5-6|2.9|1.5|3.5|||cutflower toxic z3-9
+Iris 'Benton Cordelia'|Benton Cordelia bearded iris|clump|sword|18|D|grey||iris|pink|5-6|3|1.5|3.5|||cutflower toxic z3-9
+Iris 'Eyebright'|Eyebright bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|yellow|4-5|1|1|1.25|||cutflower toxic z3-9
+Iris 'Cherry Garden'|Cherry Garden bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|crimson|4-5|1|1|1.25|||cutflower toxic z3-9
+Iris 'Banbury Ruffles'|Banbury Ruffles bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|violet|4-5|0.9|1|1|||cutflower toxic z3-9
+Iris 'Blue Denim'|Blue Denim bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|blue|4-5|1.1|1|1.25|||cutflower toxic z3-9
+Iris 'Boo'|Boo bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|mixed|4-5|0.9|1|1|||cutflower toxic z3-9
+Iris 'Green Spot'|Green Spot bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|white|4-5|0.85|1|1|||cutflower toxic z3-9
+Iris 'Brassie'|Brassie bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|yellow|4-5|1|1|1.25|||cutflower toxic z3-9
+Iris 'Sarah Taylor'|Sarah Taylor bearded iris, dwarf bearded iris|clump|sword|9|D|grey||iris|cream|4-5|1|1|1.25|||cutflower toxic z3-9
+Iris pumila|dwarf bearded iris, pygmy iris|clump|sword|5|D|grey||iris|violet|4|0.4|0.8|0.5|||cutflower toxic native-eu z3-9
+Iris lutescens|Crimean iris, dwarf Mediterranean iris, Iris chamaeiris|clump|sword|7|D|grey||iris|violet|4|0.7|1|0.8|||cutflower toxic native-eu z3-9
+Iris variegata|Hungarian iris, variegated iris|clump|sword|12|D|green||iris|yellow|5-6|1.3|1.25|1.5|||cutflower toxic native-eu z3-9
+Iris aphylla|leafless iris, stool iris|clump|sword|10|D|green||iris|violet|4-5|1|1|1.25|||cutflower toxic native-eu z3-9
+Iris reichenbachii|Reichenbach's iris|clump|sword|7|D|grey||iris|yellow|4-5|0.75|1|0.9|||cutflower toxic native-eu z3-9
+Iris sibirica 'Silver Edge'|Silver Edge Siberian iris|clump|blade|26|D|green|gold|iris|blue|5-6|2.4|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Perry's Blue'|Perry's Blue Siberian iris|clump|blade|26|D|green|gold|iris|blue|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'White Swirl'|White Swirl Siberian iris|clump|blade|26|D|green|gold|iris|white|5-6|3.1|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Tropic Night'|Tropic Night Siberian iris|clump|blade|26|D|green|gold|iris|violet|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Pink Haze'|Pink Haze Siberian iris|clump|blade|26|D|green|gold|iris|pink|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Ewen'|Ewen Siberian iris|clump|blade|26|D|green|gold|iris|purple|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Papillon'|Papillon Siberian iris|clump|blade|26|D|green|gold|iris|lavender|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Flight of Butterflies'|Flight of Butterflies Siberian iris|clump|blade|26|D|green|gold|iris|blue|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Shirley Pope'|Shirley Pope Siberian iris|clump|blade|26|D|green|gold|iris|purple|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Concord Crush'|Concord Crush Siberian iris|clump|blade|26|D|green|gold|rose|violet|5-6|2.6|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Moon Silk'|Moon Silk Siberian iris|clump|blade|26|D|green|gold|iris|yellow|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Dance Ballerina Dance'|Dance Ballerina Dance Siberian iris|clump|blade|26|D|green|gold|iris|lavender|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Gull's Wing'|Gull's Wing Siberian iris|clump|blade|26|D|green|gold|iris|white|5-6|2.8|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Dreaming Yellow'|Dreaming Yellow Siberian iris|clump|blade|26|D|green|gold|iris|cream|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Dreaming Spires'|Dreaming Spires Siberian iris|clump|blade|26|D|green|gold|iris|violet|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Lavender Bounty'|Lavender Bounty Siberian iris|clump|blade|26|D|green|gold|iris|lavender|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Contrast in Styles'|Contrast in Styles Siberian iris|clump|blade|26|D|green|gold|iris|purple|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Strawberry Fair'|Strawberry Fair Siberian iris|clump|blade|26|D|green|gold|iris|magenta|5-6|2.3|2|2.75|||cutflower toxic native-eu z3-8
+Iris sibirica 'Sparkling Rose'|Sparkling Rose Siberian iris|clump|blade|26|D|green|gold|iris|rose|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Kaboom'|Kaboom Siberian iris|clump|blade|26|D|green|gold|rose|violet|5-6|2.6|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Welcome Return'|Welcome Return Siberian iris|clump|blade|26|D|green|gold|iris|purple|5-9|2|2|2.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Blue King'|Blue King Siberian iris|clump|blade|26|D|green|gold|iris|violet|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Blue Moon'|Blue Moon Siberian iris|clump|blade|26|D|green|gold|iris|blue|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Harpswell Happiness'|Harpswell Happiness Siberian iris|clump|blade|26|D|green|gold|iris|white|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Chilled Wine'|Chilled Wine Siberian iris|clump|blade|26|D|green|gold|iris|purple|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Over in Gloryland'|Over in Gloryland Siberian iris|clump|blade|26|D|green|gold|iris|violet|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'So Van Gogh'|So Van Gogh Siberian iris|clump|blade|26|D|green|gold|iris|mixed|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Sunfisher'|Sunfisher Siberian iris|clump|blade|26|D|green|gold|iris|yellow|5-6|2.3|2|2.75|||cutflower toxic native-eu z3-8
+Iris sibirica 'Black Joker'|Black Joker Siberian iris|clump|blade|26|D|green|gold|iris|black|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Double Standard'|Double Standard Siberian iris|clump|blade|26|D|green|gold|rose|violet|5-6|2.5|2|3|||cutflower toxic native-eu z3-8
+Iris sibirica 'Alba'|white Siberian iris|clump|blade|26|D|green|gold|iris|white|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Baby Sister'|Baby Sister Siberian iris|clump|blade|16|D|green|gold|iris|blue|5-6|1.1|1.25|1.25|||cutflower toxic native-eu z3-8
+Iris sibirica 'Sky Wings'|Sky Wings Siberian iris|clump|blade|26|D|green|gold|iris|blue|5-6|3|2|3.5|||cutflower toxic native-eu z3-8
+Iris sibirica 'Teal Velvet'|Teal Velvet Siberian iris|clump|blade|26|D|green|gold|iris|purple|5-6|2.75|2|3.5|||cutflower toxic native-eu z3-8
+Iris ensata 'Lion King'|Lion King Japanese iris|clump|sword|24|D|green||iris|mixed|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Crystal Halo'|Crystal Halo Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Rose Queen'|Rose Queen Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Moonlight Waves'|Moonlight Waves Japanese iris|clump|sword|24|D|green||iris|white|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Loyalty'|Loyalty Japanese iris|clump|sword|24|D|green||iris|violet|6-7|2.75|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Royal Banner'|Royal Banner Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Cascade Crest'|Cascade Crest Japanese iris|clump|sword|24|D|green||iris|mixed|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Eileen's Dream'|Eileen's Dream Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Cry of Rejoice'|Cry of Rejoice Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Dace'|Dace Japanese iris|clump|sword|24|D|green||iris|mixed|6-7|2.75|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Gracieuse'|Gracieuse Japanese iris|clump|sword|24|D|green||iris|mixed|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Light at Dawn'|Light at Dawn Japanese iris|clump|sword|24|D|green||iris|mixed|6-7|3|2|3.5|||cutflower water toxic native-as z4-9
+Iris ensata 'Greywoods Catrina'|Greywoods Catrina Japanese iris|clump|sword|24|D|green||iris|lavender|6-7|3.25|2|4|||cutflower water toxic native-as z4-9
+Iris virginica|southern blue flag, Virginia iris|clump|sword|28|D|green||iris|lavender|5-6|2.75|2|3.5|||toxic water native-na z5-9
+Iris virginica 'Contraband Girl'|Contraband Girl iris|clump|sword|30|D|green||iris|violet|5-6|4|2|5|||toxic water native-na z5-9
+Iris pseudacorus 'Variegata'|variegated yellow flag|clump|sword|30|D|striped||iris|yellow|5-6|3.5|2.25|4|||toxic water native-eu z4-9
+Iris pseudacorus 'Flore Pleno'|double yellow flag|clump|sword|32|D|green||rose|yellow|5-6|3.5|2.5|4|||toxic water native-eu z4-9
+Iris versicolor 'Kermesina'|Kermesina iris|clump|sword|24|D|green||iris|magenta|5-6|2.5|2|3|||toxic water native-na z3-9
+Iris versicolor 'Purple Flame'|Purple Flame iris|clump|sword|24|D|bronze||iris|purple|5-6|2.5|2|3|||toxic water native-na z3-9
+Iris × robusta 'Gerald Darby'|Gerald Darby iris|clump|sword|30|D|green||iris|violet|5-6|3|2|3.5|||toxic water z4-9
+Iris × robusta|robust iris, hybrid blue flag|clump|sword|28|D|green||iris|violet|5-6|3|2|3.5|||toxic water z4-9
+Iris laevigata|rabbit-ear iris, water iris, kakitsubata|clump|sword|24|D|green||iris|blue|5-7|2.25|1.5|2.75|||toxic water native-as z4-9
+Iris laevigata 'Variegata'|variegated water iris|clump|sword|22|D|variegated||iris|lavender|5-7|2|1.5|2.5|||toxic water native-as z4-9
+Iris cristata 'Alba'|white crested iris|mat|sword|6|D|green||iris|white|4-5|0.5|1.25|0.6|||toxic shade groundcover native-na z3-9
+Iris cristata 'Tennessee White'|Tennessee White iris|mat|sword|6|D|green||iris|white|4-5|0.5|1.25|0.6|||toxic shade groundcover native-na z3-9
+Iris cristata 'Powder Blue Giant'|Powder Blue Giant iris|mat|sword|8|D|green||iris|blue|4-5|0.7|1.5|0.8|||toxic shade groundcover native-na z3-9
+Iris cristata 'Eco Bluebird'|Eco Bluebird iris|mat|sword|6|D|green||iris|blue|4-5|0.5|1.25|0.6|||toxic shade groundcover native-na z3-9
+Iris tectorum 'Alba'|white roof iris|clump|sword|14|D|light||iris|white|5|1.3|1.5|1.5|||toxic shade native-as z4-9
+Iris lacustris|dwarf lake iris|mat|sword|5|D|green||iris|blue|5|0.4|1|0.5|||toxic groundcover native-na z3-7
+Iris verna|dwarf violet iris, vernal iris|clump|sword|7|D|green||iris|violet|4-5|0.6|1|0.7|||toxic native-na z5-8
+Iris gracilipes|slender woodland iris, himeshaga|clump|sword|10|D|green||iris|lavender|4-5|0.8|1|1|||toxic shade native-as z5-8
+Iris japonica|fringed iris, butterfly flower, shaga|clump|sword|18|E|green||iris|lavender|4-5|1.5|2|1.75|||toxic shade groundcover native-as z7-9
+Iris japonica 'Variegata'|variegated fringed iris|clump|sword|18|E|variegated||iris|lavender|4-5|1.5|2|1.75|||toxic shade native-as z7-9
+Iris confusa|bamboo iris|clump|sword|18|E|light||iris|white|3-5|2.75|2.5|3.5|||toxic shade native-as z8-10
+Iris wattii|Watt's bamboo iris|clump|sword|24|E|light||iris|lavender|4-5|3.5|3|4|||toxic shade native-as z8-10
+Iris 'Nada'|Nada iris|clump|sword|18|E|light||iris|white|3-5|2|2.5|2.5|||toxic shade z8-10
+Iris unguicularis|Algerian iris, winter iris, Iris stylosa|clump|blade|20|E|green||iris|lavender|12-3|1|1.5|1.25|||toxic native-af z7-9
+Iris unguicularis 'Mary Barnard'|Mary Barnard iris|clump|blade|20|E|green||iris|violet|12-3|1|1.5|1.25|||toxic native-af z7-9
+Iris unguicularis 'Walter Butt'|Walter Butt iris|clump|blade|20|E|green||iris|lavender|11-2|1|1.5|1.25|||toxic native-af z7-9
+Iris lazica|Black Sea iris, Lazistan iris|clump|sword|16|E|green||iris|lavender|1-3|0.9|1.25|1|||toxic shade native-as z6-9
+Iris foetidissima|stinking iris, gladwin iris, roast-beef plant|clump|sword|20|E|dark||iris|lavender|6|2|2|2.5|||toxic shade native-eu z6-9
+Iris foetidissima 'Variegata'|variegated gladwin iris|clump|sword|20|E|variegated||iris|lavender|6|1.75|2|2|||toxic shade native-eu z6-9
+Iris spuria|blue iris, butterfly iris, spuria iris|clump|sword|26|D|green||iris|lavender|6|2.75|1.75|3.5|||toxic cutflower native-eu z5-9
+Iris orientalis|Turkish iris, swamp iris, yellowband iris|clump|sword|32|D|green||iris|white|5-6|3.5|2|4.5|||toxic native-eu z5-9
+Iris 'Shelford Giant'|Shelford Giant iris|clump|sword|34|D|green||iris|yellow|6|4.5|2|5|||toxic z5-9
+Iris crocea|golden iris, Kashmir golden iris|clump|sword|30|D|green||iris|gold|6|4|2|5|||toxic cutflower native-as z5-9
+Iris graminea|plum tart iris, grass-leaved iris|clump|blade|18|D|green||iris|violet|5-6|1.25|1.5|1.5|||toxic native-eu z5-8
+Iris sintenisii|Sintenis iris|clump|blade|14|D|green||iris|violet|6|1|1.25|1.25|||toxic native-eu z5-8
+Iris haussknechtii|Kerner's iris, Iris kerneriana|clump|blade|14|D|green||iris|yellow|5-6|1|1.25|1.25|||toxic native-as z5-8
+Iris setosa|bristle-pointed iris, beachhead iris, Alaska iris|clump|sword|16|D|green||iris|violet|5-6|1.75|1.5|2|||toxic native-na native-as z3-8
+Iris hookeri|beachhead iris, Hooker's iris, Iris setosa var. canadensis|clump|sword|12|D|green||iris|blue|5-6|1|1|1.25|||toxic native-na z3-8
+Iris sanguinea|Oriental iris, blood iris|clump|blade|24|D|green||iris|violet|5-6|2.75|2|3.5|||toxic native-as z4-8
+Iris sanguinea 'Snow Queen'|Snow Queen iris|clump|blade|24|D|green||iris|white|5-6|2.75|2|3.5|||toxic native-as z4-8
+Iris chrysographes|gold-pattern iris, black iris|clump|blade|18|D|grey||iris|purple|6|1.6|1.25|2|||toxic native-as z5-8
+Iris bulleyana|Bulley's iris|clump|blade|20|D|green||iris|violet|6|1.4|1.25|1.75|||toxic native-as z5-8
+Iris delavayi|Delavay's iris|clump|blade|28|D|grey||iris|purple|6-7|3.5|2|4|||toxic water native-as z5-8
+Iris forrestii|Forrest's iris|clump|blade|14|D|grey||iris|yellow|6|1.25|1.25|1.5|||toxic native-as z5-8
+Iris wilsonii|Wilson's iris|clump|blade|24|D|grey||iris|yellow|6|2.25|1.5|2.75|||toxic native-as z5-8
+Iris clarkei|Clarke's iris|clump|blade|20|D|grey||iris|violet|5-6|1.75|1.5|2|||toxic native-as z5-8
+Iris typhifolia|cattail-leaved iris|clump|blade|28|D|green||iris|violet|5|2.5|1.5|3|||toxic native-as z4-8
+Iris prismatica|slender blue flag|clump|blade|22|D|green||iris|blue|6|2|1.5|2.5|||toxic water native-na z3-8
+Iris missouriensis|Rocky Mountain iris, western blue flag|clump|blade|18|D|grey||iris|lavender|5-6|1.6|1.5|2|||toxic native-na z3-8
+Iris douglasiana|Douglas iris, Pacific Coast iris|clump|sword|18|E|green||iris|lavender|3-5|1.5|2.5|1.75|||toxic native-na z7-9
+Iris innominata|golden iris of Oregon, Del Norte iris|clump|blade|12|E|green||iris|gold|4-6|0.8|1.25|1|||toxic native-na z7-9
+Iris tenax|Oregon iris, tough-leaf iris|clump|blade|14|D|green||iris|violet|4-6|1|1.25|1.25|||toxic native-na z6-9
+Iris 'Canyon Snow'|Canyon Snow iris, Pacific Coast iris|clump|sword|16|E|green||iris|white|3-5|1.4|2|1.75|||toxic native-na z7-9
+Iris fulva|copper iris|clump|sword|28|D|green||iris|orange|4-5|2.75|2|3.5|||toxic water native-na z5-9
+Iris brevicaulis|zigzag iris, Lamance iris|clump|sword|24|D|green||iris|blue|5-6|1.5|1.75|1.75|||toxic water native-na z5-9
+Iris giganticaerulea|giant blue iris, giant blue flag|clump|sword|34|D|green||iris|blue|4-5|4.5|2.5|5.5|||toxic water native-na z6-9
+Iris hexagona|Dixie iris, prairie blue flag|clump|sword|28|D|green||iris|violet|4-5|3|2|3.5|||toxic water native-na z7-10
+Iris savannarum|prairie iris, Florida blue flag|clump|sword|30|D|green||iris|violet|3-4|3.5|2|4|||toxic water native-na z7-10
+Iris × nelsonii|Abbeville iris, Abbeville red iris|clump|sword|32|D|green||iris|red|4-5|3.5|2|4|||toxic water native-na z6-9
+Iris 'Black Gamecock'|Black Gamecock iris, Louisiana iris|clump|sword|26|D|green||iris|black|5-6|2.25|2|2.75|||toxic water z5-9
+Iris 'Ann Chowning'|Ann Chowning iris, Louisiana iris|clump|sword|28|D|green||iris|red|5-6|2.75|2|3.5|||toxic water z5-9
+Iris 'Clyde Redmond'|Clyde Redmond iris, Louisiana iris|clump|sword|24|D|green||iris|blue|5-6|2.25|2|2.75|||toxic water z5-9
+Iris 'Colorific'|Colorific iris, Louisiana iris|clump|sword|28|D|green||iris|mixed|5-6|3|2|3.5|||toxic water z5-9
+Iris 'Dixie Deb'|Dixie Deb iris, Louisiana iris|clump|sword|30|D|green||iris|yellow|4-5|3|2|3.5|||toxic water z5-9
+Iris 'Sea Wisp'|Sea Wisp iris, Louisiana iris|clump|sword|28|D|green||iris|blue|5-6|3|2|3.5|||toxic water z5-9
+Iris 'Professor Neil'|Professor Neil iris, Louisiana iris|clump|sword|30|D|green||iris|red|5-6|3|2|3.5|||toxic water z5-9
+Iris 'Holden Clough'|Holden Clough iris|clump|sword|28|D|green||iris|brown|6|2.75|2|3.5|||toxic water z5-9
+Iris 'Roy Davidson'|Roy Davidson iris|clump|sword|32|D|green||iris|yellow|6|3.25|2|4|||toxic water z5-9
+Iris 'Berlin Tiger'|Berlin Tiger iris|clump|sword|30|D|green||iris|yellow|6|3|2|3.5|||toxic water z4-9
+Iris milesii|Miles's iris, red-flowered iris|clump|sword|18|D|light||iris|purple|5-6|2|1.75|2.5|||toxic native-as z7-9
+Iris ruthenica|ever-blooming iris, Russian iris|clump|blade|9|D|green||iris|violet|5|0.7|1|0.8|||toxic native-as native-eu z4-8
+Iris lactea|white-flowered iris, milky iris, Chinese iris|clump|blade|18|D|grey||iris|lavender|5|1.25|1.5|1.5|||toxic native-as z4-9
+Iris dichotoma|vesper iris|clump|sword|14|D|green||iris|lavender|8|2.5|1|3|||toxic native-as z5-9
+Iris × norrisii|candy lily, Pardancanda|clump|sword|16|D|green||lily|orange|7-9|2.75|1.5|3.5|||toxic cutflower z5-9
+Iris domestica 'Freckle Face'|Freckle Face iris|clump|sword|14|D|green||lily|orange|7-8|1.75|1.25|2|||toxic native-as z5-10
+Iris domestica 'Hello Yellow'|Hello Yellow iris|clump|sword|14|D|green||lily|yellow|7-8|1.5|1.25|1.75|||toxic native-as z5-10
+Heuchera 'Fire Alarm'|Fire Alarm coral bells|clump|round|4|E|red||panicle|white|6-7|1.5|1.3|1.75|||shade pot groundcover z4-9
+Heuchera 'Fire Chief'|Fire Chief coral bells|clump|round|4|E|red||panicle|pink|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Berry Smoothie'|Berry Smoothie coral bells|clump|maple|4|E|pink||panicle|cream|6-7|1.75|1.5|2|||shade pot groundcover z4-9
+Heuchera 'Georgia Peach'|Georgia Peach coral bells|clump|maple|5.5|E|red||panicle|cream|6-7|2|2|2.5|||shade pot groundcover z4-9
+Heuchera 'Peach Flambé'|Peach Flambé coral bells, Peach Flambe|clump|maple|4.5|E|red||panicle|white|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Citronelle'|Citronelle coral bells|clump|maple|4|E|lime||panicle|cream|6-7|1.6|1.4|2|||shade pot groundcover z4-9
+Heuchera 'Southern Comfort'|Southern Comfort coral bells|clump|maple|6|E|gold||panicle|cream|8-9|2|2|2.5|||shade pot groundcover z4-9
+Heuchera 'Frosted Violet'|Frosted Violet coral bells|clump|maple|4.5|E|purple||panicle|pink|6-7|2.2|1.6|2.75|||shade pot groundcover z4-9
+Heuchera 'Midnight Rose'|Midnight Rose coral bells|clump|round|3.5|E|purple||panicle|cream|6-7|1.75|1.4|2|||shade pot groundcover z4-9
+Heuchera 'Black Taffeta'|Black Taffeta coral bells|clump|round|4|E|purple||panicle|cream|6-7|1.6|1.3|2|||shade pot groundcover z4-9
+Heuchera 'Black Pearl'|Black Pearl coral bells|clump|round|4|E|purple||panicle|white|7-8|1.7|1.75|2|||shade pot groundcover z4-9
+Heuchera 'Grape Expectations'|Grape Expectations coral bells|clump|round|4.5|E|purple||panicle|pink|8|1.8|2|2.25|||shade pot groundcover z4-9
+Heuchera 'Forever Purple'|Forever Purple coral bells|clump|maple|4|E|purple||panicle|pink|6-7|1.4|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Forever Red'|Forever Red coral bells|clump|maple|4|E|red||panicle|white|6-7|1.4|1.5|1.75|||shade pot groundcover z4-9
+Heuchera 'Wild Rose'|Wild Rose coral bells|clump|round|4|E|purple||panicle|pink|6-7|1.5|1.6|1.75|||shade pot groundcover z4-9
+Heuchera 'Silver Gumdrop'|Silver Gumdrop coral bells|clump|round|2.5|E|silver||panicle|pink|6-7|1.1|1|1.25|||shade pot groundcover z4-9
+Heuchera 'Sugar Plum'|Sugar Plum coral bells|clump|round|4|E|purple||panicle|pink|6-7|1.75|1.3|2|||shade pot groundcover z4-9
+Heuchera 'Sugar Frosting'|Sugar Frosting coral bells|clump|round|3|E|silver||panicle|white|6-7|1.4|1|1.75|||shade pot groundcover z4-9
+Heuchera 'Champagne'|Champagne coral bells|clump|maple|4|E|gold||panicle|cream|6-7|1.9|1.4|2.25|||shade pot groundcover z4-9
+Heuchera 'Delta Dawn'|Delta Dawn coral bells|clump|round|4|E|gold||panicle|cream|6-7|1.6|1.5|2|||shade pot groundcover z4-9
+Heuchera 'Ginger Ale'|Ginger Ale coral bells|clump|maple|4|E|gold||panicle|yellow|6-7|1.4|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Amber Waves'|Amber Waves coral bells|clump|maple|3.5|E|gold||panicle|pink|6-7|1.2|1.2|1.5|||shade pot groundcover z4-9
+Heuchera 'Electra'|Electra coral bells|clump|maple|3|E|gold||panicle|white|6-7|1.4|1.2|1.75|||shade pot groundcover z4-9
+Heuchera 'Electric Lime'|Electric Lime coral bells|clump|maple|4.5|E|lime||panicle|white|6-7|2|2|2.5|||shade pot groundcover z4-9
+Heuchera 'Electric Plum'|Electric Plum coral bells|clump|maple|4|E|purple||panicle|pink|6-7|1.5|1.5|1.75|||shade pot groundcover z4-9
+Heuchera 'Dolce Blackcurrant'|Dolce Blackcurrant coral bells|clump|maple|3.5|E|purple||panicle|white|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Dolce Key Lime Pie'|Dolce Key Lime Pie coral bells, Tnheu042|clump|maple|3.5|E|lime||panicle|white|6-7|1.4|1.3|1.75|||shade pot groundcover z4-9
+Heuchera 'Crème Brûlée'|Crème Brûlée coral bells, Creme Brulee|clump|maple|4|E|gold||panicle|cream|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Paris'|Paris coral bells|clump|round|3|E|silver||panicle|rose|5-9|1.2|1.2|1.5|||shade pot groundcover z4-9
+Heuchera 'Peppermint Spice'|Peppermint Spice coral bells|clump|round|3|E|silver||panicle|pink|5-9|1.4|1.2|1.75|||shade pot groundcover z4-9
+Heuchera 'Can-can'|Can-can coral bells|clump|maple|4|E|silver||panicle|cream|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Silver Scrolls'|Silver Scrolls coral bells|clump|round|3.5|E|silver||panicle|white|6-7|1.9|1.3|2.25|||shade pot groundcover z4-9
+Heuchera 'Pewter Veil'|Pewter Veil coral bells|clump|round|4|E|silver||panicle|cream|6-7|1.8|1.4|2.25|||shade pot groundcover z4-9
+Heuchera 'Pewter Moon'|Pewter Moon coral bells|clump|round|4|E|silver||panicle|pink|6-7|1.6|1.4|2|||shade pot groundcover z4-9
+Heuchera 'Stormy Seas'|Stormy Seas coral bells|clump|maple|4|E|silver||panicle|cream|6-7|1.75|1.5|2|||shade pot groundcover z4-9
+Heuchera 'Chocolate Ruffles'|Chocolate Ruffles coral bells|clump|maple|4.5|E|bronze||panicle|white|6-7|2|1.6|2.5|||shade pot groundcover z4-9
+Heuchera 'Velvet Night'|Velvet Night coral bells|clump|round|4|E|purple||panicle|cream|6-7|1.9|1.4|2.25|||shade pot groundcover z4-9
+Heuchera 'Ruby Veil'|Ruby Veil coral bells|clump|maple|4.5|E|silver||panicle|cream|6-7|1.75|1.5|2|||shade pot groundcover z4-9
+Heuchera 'Persian Carpet'|Persian Carpet coral bells|clump|maple|4.5|E|purple||panicle|cream|6-7|1.75|1.5|2|||shade pot groundcover z4-9
+Heuchera 'Green Spice'|Green Spice coral bells|clump|maple|4|E|silver||panicle|cream|6-7|2|1.4|2.5|||shade pot groundcover z4-9
+Heuchera 'Dale's Strain'|Dale's Strain coral bells, Heuchera americana Dale's Strain|clump|maple|4|E|silver||panicle|cream|6-7|2|1.5|2.5|||shade pot groundcover native-na z4-9
+Heuchera 'Tiramisu'|Tiramisu coral bells|clump|maple|3.5|E|gold||panicle|cream|6-7|1.3|1.2|1.5|||shade pot groundcover z4-9
+Heuchera 'Mocha'|Mocha coral bells|clump|maple|5.5|E|bronze||panicle|cream|6-7|1.7|1.9|2|||shade pot groundcover z4-9
+Heuchera 'Brownies'|Brownies coral bells|clump|maple|6|E|bronze||panicle|cream|6-7|2|1.9|2.5|||shade pot groundcover z4-9
+Heuchera 'Bronze Wave'|Bronze Wave coral bells|clump|maple|6|E|bronze||panicle|white|7-9|2|2|2.5|||shade pot groundcover z4-9
+Heuchera 'Molly Bush'|Molly Bush coral bells|clump|maple|5|E|purple||panicle|white|6-7|1.9|1.6|2.25|||shade pot groundcover z4-9
+Heuchera 'Cajun Fire'|Cajun Fire coral bells|clump|maple|4|E|red||panicle|white|7-8|1.4|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Big Top Bronze'|Big Top Bronze coral bells|clump|maple|5|E|bronze||panicle|cream|6-7|2|1.6|2.5|||shade pot groundcover z4-9
+Heuchera 'Big Top Gold'|Big Top Gold coral bells|clump|maple|5|E|gold||panicle|cream|6-7|2|1.6|2.5|||shade pot groundcover z4-9
+Heuchera 'Zipper'|Zipper coral bells|clump|maple|4|E|gold||panicle|pink|6-7|1.3|1.2|1.5|||shade pot groundcover z4-9
+Heuchera 'Mahogany'|Mahogany coral bells|clump|round|4|E|red||panicle|pink|6-7|1.4|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Melting Fire'|Melting Fire coral bells|clump|maple|4|E|red||panicle|cream|6-7|1.5|1.3|1.75|||shade pot groundcover z4-9
+Heuchera 'Blackout'|Blackout coral bells|clump|round|4|E|purple||panicle|cream|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
+Heuchera 'Northern Exposure Red'|Northern Exposure Red coral bells|clump|maple|4|E|red||panicle|green|6-7|1.4|1.5|1.75|||shade pot groundcover native-na z3-9
+Heuchera 'Northern Exposure Lime'|Northern Exposure Lime coral bells|clump|maple|4|E|lime||panicle|green|6-7|1.4|1.5|1.75|||shade pot groundcover native-na z3-9
+Heuchera 'Northern Exposure Black'|Northern Exposure Black coral bells|clump|maple|4|E|purple||panicle|green|6-7|1.4|1.5|1.75|||shade pot groundcover native-na z3-9
+Heuchera 'Carnival Watermelon'|Carnival Watermelon coral bells|clump|maple|4|E|bronze||panicle|cream|6-7|1.2|1.4|1.5|||shade pot groundcover z4-9
+Heuchera 'Shanghai'|Shanghai coral bells|clump|round|3.5|E|purple||panicle|white|6-9|1.4|1.2|1.75|||shade pot groundcover z4-9
+Heuchera 'Spellbound'|Spellbound coral bells|clump|round|4.5|E|silver||panicle|white|6-7|1.75|2|2|||shade pot groundcover z4-9
+Heuchera 'Raspberry Ice'|Raspberry Ice coral bells|clump|maple|4.5|E|purple||panicle|pink|6-7|1.8|1.6|2.25|||shade pot groundcover z4-9
+Heuchera 'Rave On'|Rave On coral bells|clump|round|3|E|silver||panicle|pink|5-6|1.4|1.1|1.75|||shade pot groundcover z4-9
+Heuchera 'Hercules'|Hercules coral bells|clump|round|3|E|variegated||panicle|red|5-7|1.4|1.1|1.75|||shade pot groundcover z4-9
+Heuchera 'Snow Angel'|Snow Angel coral bells|clump|round|3|E|variegated||panicle|pink|5-7|1.4|1.1|1.75|||shade pot groundcover z4-9
+Heuchera 'Splendens'|Splendens coral bells, Heuchera sanguinea Splendens|clump|round|2.5|E|green||panicle|red|5-7|1.6|1|2|||shade pot groundcover z3-8
+Heuchera 'Ruby Bells'|Ruby Bells coral bells, Heuchera sanguinea Ruby Bells|clump|round|2.5|E|green||panicle|red|5-7|1.3|1|1.5|||shade pot groundcover z3-8
+Heuchera 'Firefly'|Firefly coral bells, Leuchtkäfer|clump|round|2.5|E|green||panicle|red|5-7|1.75|1|2|||shade pot groundcover z3-8
+Heuchera 'Bressingham Hybrids'|Bressingham Hybrids coral bells|clump|round|2.5|E|green||panicle|mixed|5-7|1.75|1|2|||shade pot groundcover z3-8
+Heuchera 'June Bride'|June Bride coral bells|clump|round|2.5|E|green||panicle|white|5-7|1.5|1|1.75|||shade pot groundcover z3-8
+Heuchera 'Raspberry Regal'|Raspberry Regal coral bells|clump|round|4|E|green||panicle|red|5-7|3|1.5|3.5|||shade pot groundcover z4-9
+Heuchera 'Lipstick'|Lipstick coral bells|clump|round|3|E|silver||panicle|red|5-7|1.5|1.1|1.75|||shade pot groundcover z4-9
+Heuchera 'Timeless Treasure'|Timeless Treasure coral bells|clump|round|3|E|silver||panicle|pink|5-9|1.4|1.2|1.75|||shade pot groundcover z4-9
+Heuchera 'Rosada'|Rosada coral bells|clump|round|3|E|green||panicle|pink|5-7|2|1.75|2.5|||shade pot groundcover z7-9
+Heuchera × brizoides|hybrid coral bells|clump|round|2.5|E|green||panicle|red|5-7|1.6|1|2|||shade pot groundcover z3-8
+Heuchera micrantha|crevice alumroot|clump|round|3.5|E|green||panicle|white|5-7|1.9|1.5|2.25|||shade pot groundcover native-na z5-9
+Heuchera cylindrica|roundleaf alumroot, poker heuchera|clump|round|2.5|E|green||spike|cream|5-7|2|1.25|2.5|||shade pot groundcover native-na z4-9
+Heuchera cylindrica 'Greenfinch'|Greenfinch coral bells|clump|round|3|E|green||spike|green|5-7|2.5|1.25|3|||shade pot groundcover native-na cutflower z4-9
+Heuchera richardsonii|prairie alumroot, Richardson's alumroot|clump|round|3|E|green||spike|green|5-7|1.75|1|2|||shade pot groundcover native-na z3-8
+Heuchera maxima|island alum root|clump|round|6|E|light||panicle|cream|2-5|2.25|2|2.75|||shade pot groundcover native-na z8-10
+Heuchera pulchella|Sandia mountain alumroot|clump|round|1|E|green||spike|pink|6-7|0.6|0.7|0.7|||shade pot groundcover native-na z4-9
+Heuchera parviflora|little-flower alumroot|clump|round|4|E|green||panicle|white|8-9|1.25|1.25|1.5|||shade pot groundcover native-na z5-8
+Heuchera rubescens|pink alumroot|clump|round|1.5|E|green||panicle|pink|6-7|0.9|0.8|1|||shade pot groundcover native-na z4-9
+× Heucherella tiarelloides|foamy bells, heucherella|clump|round|3|E|green||spike|pink|5-6|1.25|1.25|1.5|||shade pot groundcover z4-9
+× Heucherella alba 'Bridget Bloom'|Bridget Bloom foamy bells, heucherella|clump|round|3|E|green||spike|pink|5-6|1.25|1.1|1.5|||shade pot groundcover z4-9
+× Heucherella alba 'Rosalie'|Rosalie foamy bells, heucherella|clump|maple|3|E|green||spike|pink|5-7|1.25|1.1|1.5|||shade pot groundcover z4-9
+× Heucherella 'Kimono'|Kimono foamy bells, heucherella|clump|lacemaple|4|E|silver||spike|cream|5-6|1.4|1.4|1.75|||shade pot groundcover z4-9
+× Heucherella 'Stoplight'|Stoplight foamy bells, heucherella|clump|maple|4|E|gold||spike|white|5-6|1.2|1.3|1.5|||shade pot groundcover z4-9
+× Heucherella 'Solar Eclipse'|Solar Eclipse foamy bells, heucherella|clump|round|4|E|bronze||spike|white|5-6|1.3|1.4|1.5|||shade pot groundcover z4-9
+× Heucherella 'Solar Power'|Solar Power foamy bells, heucherella|clump|maple|4|E|gold||spike|white|5-6|1.4|1.6|1.75|||shade pot groundcover z4-9
+× Heucherella 'Brass Lantern'|Brass Lantern foamy bells, heucherella|clump|maple|4.5|E|gold||spike|white|6-7|1.7|1.8|2|||shade pot groundcover z4-9
+× Heucherella 'Alabama Sunrise'|Alabama Sunrise foamy bells, heucherella|clump|maple|4|E|gold||spike|white|5-6|1.4|1.6|1.75|||shade pot groundcover z4-9
+× Heucherella 'Golden Zebra'|Golden Zebra foamy bells, heucherella|clump|lacemaple|4|E|gold||spike|white|5-6|1.4|1.5|1.75|||shade pot groundcover z4-9
+× Heucherella 'Burnished Bronze'|Burnished Bronze foamy bells, heucherella|clump|maple|4|E|bronze||spike|pink|5-6|1.5|1.4|1.75|||shade pot groundcover z4-9
+× Heucherella 'Quicksilver'|Quicksilver foamy bells, heucherella|clump|maple|3.5|E|silver||spike|pink|5-6|1.4|1.3|1.75|||shade pot groundcover z4-9
+× Heucherella 'Pink Fizz'|Pink Fizz foamy bells, heucherella|clump|maple|3.5|E|silver||spike|pink|5-7|1.1|1.4|1.25|||shade pot groundcover z4-9
+× Heucherella 'Honey Rose'|Honey Rose foamy bells, heucherella|clump|maple|4|E|pink||spike|cream|5-6|1.4|1.5|1.75|||shade pot groundcover z4-9
+× Heucherella 'Gunsmoke'|Gunsmoke foamy bells, heucherella|clump|maple|4|E|silver||spike|white|5-6|1.4|1.4|1.75|||shade pot groundcover z4-9
+× Heucherella 'Buttered Rum'|Buttered Rum foamy bells, heucherella|clump|maple|4|E|gold||spike|white|5-6|1.5|1.5|1.75|||shade pot groundcover z4-9
+× Heucherella 'Redstone Falls'|Redstone Falls foamy bells, trailing heucherella|trail|maple|4|E|bronze||spike|white|5-6|0.8|2.5|1|||shade pot groundcover z4-9
+× Heucherella 'Yellowstone Falls'|Yellowstone Falls foamy bells, trailing heucherella|trail|maple|4|E|lime||spike|white|5-6|0.8|2.5|1|||shade pot groundcover z4-9
+× Heucherella 'Copper Cascade'|Copper Cascade foamy bells, trailing heucherella|trail|maple|3|E|bronze||spike|white|5-6|0.8|2.5|1|||shade pot groundcover z4-9
+Helleborus orientalis|Lenten rose, eastern hellebore|petiole|hand|10|E|dark||cup|cream|2-4|1.3|1.6|1.5|||shade toxic native-eu z5-9
+Helleborus viridis|green hellebore|petiole|hand|8|D|green||cup|green|2-4|1|1.25|1.25|||shade toxic native-eu z5-8
+Helleborus odorus|fragrant hellebore|petiole|hand|9|S|green||cup|green|2-4|1.4|1.6|1.75|||shade toxic native-eu z5-9
+Helleborus purpurascens|purple hellebore|petiole|hand|8|D|green||cup|purple|2-4|0.9|1.25|1|||shade toxic native-eu z5-8
+Helleborus atrorubens|dark purple hellebore|petiole|hand|9|D|green||cup|purple|2-4|1.1|1.4|1.25|||shade toxic native-eu z5-9
+Helleborus cyclophyllus|Greek hellebore|petiole|hand|9|D|green||cup|green|2-4|1.3|1.5|1.5|||shade toxic native-eu z6-9
+Helleborus multifidus|many-cut hellebore|petiole|lacemaple|8|D|green||cup|green|2-4|1.1|1.5|1.25|||shade toxic native-eu z6-9
+Helleborus dumetorum|thicket hellebore|petiole|hand|7|D|green||cup|green|2-4|0.9|1.1|1|||shade toxic native-eu z5-8
+Helleborus torquatus|Balkan hellebore, Helleborus croaticus|petiole|hand|8|D|green||cup|purple|1-3|1|1.2|1.25|||shade toxic native-eu z6-9
+Helleborus thibetanus|Tibetan hellebore|petiole|hand|9|D|light||cup|pink|2-4|1.25|1.25|1.5|||shade toxic native-as z6-8
+Helleborus lividus|Majorcan hellebore|petiole|three|7|E|grey||cup|pink|1-3|1.25|1.25|1.5|||shade toxic native-eu pot z8-9
+Helleborus vesicarius|bladder hellebore, Syrian hellebore|petiole|lacemaple|8|D|green||bell|green|2-4|1.5|1.25|1.75|||shade toxic native-as z6-9
+Helleborus × sternii|Stern's hellebore|petiole|three|8|E|grey||cup|green|1-4|1.5|1.75|1.75|||shade toxic z6-9
+Helleborus × sternii 'Silver Dollar'|Silver Dollar hellebore|petiole|three|7|E|silver||cup|green|1-4|1|1.25|1.25|||shade toxic z6-9
+Helleborus × ericsmithii|snow rose, Eric Smith hellebore|petiole|hand|8|E|grey||cup|white|12-4|1.2|1.5|1.5|||shade toxic pot z5-9
+Helleborus × ballardiae|Ballard's hellebore|petiole|hand|8|E|dark||cup|white|12-3|1|1.4|1.25|||shade toxic pot z5-9
+Helleborus × nigercors|hybrid Christmas rose, nigercors hellebore|petiole|hand|8|E|dark||cup|white|12-4|1.2|1.6|1.5|||shade toxic pot z5-9
+Helleborus 'Ivory Prince'|Ivory Prince hellebore, Walhelivor|petiole|hand|8|E|grey||cup|cream|1-4|1.25|1.5|1.5|||shade toxic pot z4-9
+Helleborus 'Penny's Pink'|Penny's Pink hellebore, Frostkiss|petiole|hand|9|E|variegated||cup|pink|1-4|1.25|1.75|1.5|||shade toxic pot z4-9
+Helleborus 'Anna's Red'|Anna's Red hellebore, Frostkiss|petiole|hand|9|E|variegated||cup|crimson|1-4|1.25|1.75|1.5|||shade toxic pot z4-9
+Helleborus 'Merlin'|Merlin hellebore, Coseh 810, Gold Collection|petiole|hand|8|E|dark||cup|pink|12-3|1.1|1.5|1.25|||shade toxic pot z4-9
+Helleborus 'Pink Frost'|Pink Frost hellebore, Coseh 700, Gold Collection|petiole|hand|8|E|silver||cup|pink|12-3|1.2|1.5|1.5|||shade toxic pot z4-9
+Helleborus 'Walberton's Rosemary'|Walberton's Rosemary hellebore|petiole|hand|8|E|green||cup|pink|1-4|1.4|1.5|1.75|||shade toxic z4-9
+Helleborus 'Molly's White'|Molly's White hellebore, Frostkiss|petiole|hand|8|E|variegated||cup|white|1-4|1.2|1.6|1.5|||shade toxic pot z4-9
+Helleborus 'Moondance'|Moondance hellebore, Frostkiss|petiole|hand|8|E|variegated||cup|white|1-4|1.2|1.6|1.5|||shade toxic pot z4-9
+Helleborus 'Madame Lemonnier'|Madame Lemonnier hellebore, Snow Rose|petiole|hand|8|E|dark||cup|crimson|12-4|1.3|1.8|1.5|||shade toxic pot z4-9
+Helleborus 'Winter Moonbeam'|Winter Moonbeam hellebore, Coseh 830, Gold Collection|petiole|hand|8|E|silver||cup|white|12-3|1.1|1.4|1.25|||shade toxic pot z4-9
+Helleborus 'Winter Sunshine'|Winter Sunshine hellebore, Coseh 790, Gold Collection|petiole|hand|8|E|green||cup|cream|12-3|1.2|1.4|1.5|||shade toxic pot z4-9
+Helleborus niger 'Potter's Wheel'|Potter's Wheel hellebore, Christmas rose|petiole|hand|9|E|dark||cup|white|12-3|1|1.4|1.25|||shade toxic native-eu pot z3-8
+Helleborus niger 'HGC Josef Lemper'|HGC Josef Lemper hellebore, Josef Lemper Christmas rose, Gold Collection|petiole|hand|9|E|dark||cup|white|11-2|1.1|1.4|1.25|||shade toxic native-eu pot z3-8
+Helleborus niger 'HGC Jacob'|HGC Jacob hellebore, Jacob Christmas rose, Gold Collection|petiole|hand|7|E|dark||cup|white|11-1|0.75|1|0.9|||shade toxic native-eu pot z3-8
+Helleborus niger 'Praecox'|Praecox hellebore, early Christmas rose|petiole|hand|8|E|dark||cup|white|10-1|0.9|1.2|1|||shade toxic native-eu pot z3-8
+Helleborus × hybridus 'Red Lady'|Red Lady hellebore|petiole|hand|10|E|dark||cup|crimson|2-4|1.4|1.75|1.75|||shade toxic z4-9
+Helleborus × hybridus 'White Lady'|White Lady hellebore|petiole|hand|10|E|dark||cup|white|2-4|1.4|1.75|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Yellow Lady'|Yellow Lady hellebore|petiole|hand|10|E|dark||cup|yellow|2-4|1.4|1.75|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Pink Lady'|Pink Lady hellebore|petiole|hand|10|E|dark||cup|pink|2-4|1.4|1.75|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Blue Lady'|Blue Lady hellebore|petiole|hand|10|E|dark||cup|purple|2-4|1.4|1.75|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Onyx Odyssey'|Onyx Odyssey hellebore, Winter Jewels|petiole|hand|10|E|dark||rose|black|2-4|1.6|1.9|2|||shade toxic z4-9
+Helleborus × hybridus 'Golden Lotus'|Golden Lotus hellebore, Winter Jewels|petiole|hand|10|E|dark||rose|yellow|2-4|1.6|1.9|2|||shade toxic z4-9
+Helleborus × hybridus 'Cherry Blossom'|Cherry Blossom hellebore, Winter Jewels|petiole|hand|10|E|dark||cup|pink|2-4|1.6|1.9|2|||shade toxic z4-9
+Helleborus × hybridus 'Amethyst Gem'|Amethyst Gem hellebore, Winter Jewels|petiole|hand|10|E|dark||rose|rose|2-4|1.6|1.9|2|||shade toxic z4-9
+Helleborus × hybridus 'Amber Gem'|Amber Gem hellebore, Winter Jewels|petiole|hand|10|E|dark||rose|apricot|2-4|1.6|1.9|2|||shade toxic z4-9
+Helleborus × hybridus 'Wedding Party'|Wedding Party hellebore, Wedding Party mixed|petiole|hand|10|E|dark||rose|mixed|2-4|1.6|2|2|||shade toxic z4-9
+Helleborus × hybridus 'Maid of Honor'|Maid of Honor hellebore, Wedding Party|petiole|hand|10|E|dark||rose|pink|2-4|1.6|2|2|||shade toxic z4-9
+Helleborus × hybridus 'First Dance'|First Dance hellebore, Wedding Party|petiole|hand|10|E|dark||rose|yellow|2-4|1.6|2|2|||shade toxic z4-9
+Helleborus × hybridus 'Dark and Handsome'|Dark and Handsome hellebore, Wedding Party|petiole|hand|10|E|dark||rose|black|2-4|1.6|2|2|||shade toxic z4-9
+Helleborus × hybridus 'Confetti Cake'|Confetti Cake hellebore, Wedding Party|petiole|hand|10|E|dark||rose|white|2-4|1.6|2|2|||shade toxic z4-9
+Helleborus foetidus 'Wester Flisk'|Wester Flisk hellebore|leafy|hand|9|E|grey||bell|green|1-4|1.9|1.75|2.25|||shade toxic native-eu z5-9
+Helleborus argutifolius 'Silver Lace'|Silver Lace hellebore|leafy|three|8|E|silver||cup|green|1-4|1.75|2|2|||shade toxic native-eu z6-9
+Helleborus argutifolius 'Pacific Frost'|Pacific Frost hellebore|leafy|three|8|E|variegated||cup|green|1-4|1.9|2|2.25|||shade toxic native-eu z6-9
+Phlox paniculata 'Blue Paradise'|Blue Paradise garden phlox|leafy|lance|4|D|green||panicle|violet|7-9|3|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Bright Eyes'|Bright Eyes garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|2.25|1.75|2.75|||cutflower native-na z4-8
+Phlox paniculata 'Eva Cullum'|Eva Cullum garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Robert Poore'|Robert Poore garden phlox|leafy|lance|4|D|green||panicle|magenta|7-9|4.5|2.5|5.5|||cutflower native-na z4-8
+Phlox paniculata 'Franz Schubert'|Franz Schubert garden phlox|leafy|lance|4|D|green||panicle|lavender|7-9|3|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Starfire'|Starfire garden phlox|leafy|lance|4|D|green||panicle|red|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Orange Perfection'|Orange Perfection garden phlox|leafy|lance|4|D|green||panicle|orange|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Prince of Orange'|Prince of Orange garden phlox|leafy|lance|4|D|green||panicle|orange|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Nicky'|Nicky garden phlox, Düsterlohe|leafy|lance|4|D|green||panicle|magenta|7-9|3.25|2|4|||cutflower native-na z4-8
+Phlox paniculata 'Laura'|Laura garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Nora Leigh'|variegated garden phlox, Nora Leigh|leafy|lance|4|D|variegated||panicle|white|7-9|2.5|1.75|3|||cutflower native-na z4-8
+Phlox paniculata 'Harlequin'|Harlequin garden phlox, variegated phlox|leafy|lance|4|D|variegated||panicle|purple|7-9|2.75|1.75|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Becky Towe'|Becky Towe garden phlox|leafy|lance|4|D|striped||panicle|apricot|7-9|2.5|1.75|3|||cutflower native-na z4-8
+Phlox paniculata 'Mount Fuji'|Mount Fuji garden phlox, Mt. Fujiyama, Fujiyama|leafy|lance|4|D|green||panicle|white|7-9|3|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'White Admiral'|White Admiral garden phlox|leafy|lance|4|D|green||panicle|white|7-9|3|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Volcano Red'|Volcano Red garden phlox|leafy|lance|4|D|green||panicle|red|7-9|2.25|2|2.75|||cutflower native-na z4-8
+Phlox paniculata 'Volcano Ruby'|Volcano Ruby garden phlox|leafy|lance|4|D|green||panicle|magenta|7-9|2.25|2|2.75|||cutflower native-na z4-8
+Phlox paniculata 'Coral Creme Drop'|Coral Creme Drop garden phlox|leafy|lance|4|D|green||panicle|apricot|7-9|2|1.75|2.5|||cutflower native-na z4-8
+Phlox paniculata 'Grape Lollipop'|Grape Lollipop garden phlox, Candy Store|leafy|lance|4|D|green||panicle|purple|7-9|1.75|1.75|2|||cutflower native-na z4-8
+Phlox paniculata 'Cotton Candy'|Cotton Candy garden phlox, Candy Store|leafy|lance|4|D|green||panicle|pink|7-9|2|1.75|2.5|||cutflower native-na z4-8
+Phlox paniculata 'Bubblegum Pink'|Bubblegum Pink garden phlox, Candy Store|leafy|lance|4|D|green||panicle|pink|7-9|1.4|1.5|1.75|||cutflower native-na z4-8
+Phlox paniculata 'Peppermint Twist'|Peppermint Twist garden phlox|leafy|lance|4|D|green||panicle|mixed|7-9|1.4|1.5|1.75|||cutflower native-na z4-8
+Phlox paniculata 'Little Boy'|Little Boy garden phlox|leafy|lance|4|D|green||panicle|violet|7-9|1.6|1.5|2|||cutflower native-na z4-8
+Phlox paniculata 'Little Princess'|Little Princess garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|1.6|1.5|2|||cutflower native-na z4-8
+Phlox paniculata 'Red Riding Hood'|Red Riding Hood garden phlox|leafy|lance|4|D|green||panicle|rose|7-9|1.8|1.5|2.25|||cutflower native-na z4-8
+Phlox paniculata 'Pina Colada'|Pina Colada garden phlox|leafy|lance|4|D|green||panicle|white|7-9|1.3|1.5|1.5|||cutflower native-na z4-8
+Phlox paniculata 'Delta Snow'|Delta Snow garden phlox|leafy|lance|4|D|green||panicle|white|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Shortwood'|Shortwood garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|3.5|2|4|||cutflower native-na z4-8
+Phlox paniculata 'Windsor'|Windsor garden phlox|leafy|lance|4|D|green||panicle|apricot|7-9|2.5|2|3|||cutflower native-na z4-8
+Phlox paniculata 'Aida'|Aida garden phlox|leafy|lance|4|D|green||panicle|magenta|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'The King'|The King garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|2.5|2|3|||cutflower native-na z4-8
+Phlox paniculata 'Düsterlohe'|Düsterlohe garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|3.25|2|4|||cutflower native-na z4-8
+Phlox paniculata 'Miss Pepper'|Miss Pepper garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Junior Dance'|Junior Dance garden phlox|leafy|lance|4|D|green||panicle|apricot|7-9|1.6|1.5|2|||cutflower native-na z4-8
+Phlox paniculata 'Junior Dream'|Junior Dream garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|1.8|1.5|2.25|||cutflower native-na z4-8
+Phlox paniculata 'Europa'|Europa garden phlox|leafy|lance|4|D|green||panicle|white|7-9|3|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Rijnstroom'|Rijnstroom garden phlox|leafy|lance|4|D|green||panicle|rose|7-9|3|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Lizzy'|Lizzy garden phlox|leafy|lance|4|D|green||panicle|rose|7-9|1.75|1.5|2|||cutflower native-na z4-8
+Phlox paniculata 'Amethyst'|Amethyst garden phlox|leafy|lance|4|D|green||panicle|violet|7-9|3|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Flame Pink'|Flame Pink garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|1.4|1.5|1.75|||cutflower native-na z4-8
+Phlox paniculata 'Super Ka-Pow Pink'|Super Ka-Pow Pink garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|2|2|2.5|||cutflower native-na z4-8
+Phlox paniculata 'Super Ka-Pow White'|Super Ka-Pow White garden phlox|leafy|lance|4|D|green||panicle|white|7-9|2|2|2.5|||cutflower native-na z4-8
+Phlox paniculata 'Ka-Pow Lavender'|Ka-Pow Lavender garden phlox|leafy|lance|4|D|green||panicle|lavender|7-9|1.75|1.5|2|||cutflower native-na z4-8
+Phlox paniculata 'Glamour Girl'|Glamour Girl garden phlox|leafy|lance|4|D|green||panicle|rose|7-9|2.75|2|3.5|||cutflower native-na z4-8
+Phlox paniculata 'Luminary Ultraviolet'|Luminary Ultraviolet garden phlox, Ultraviolet|leafy|lance|4|D|green||panicle|magenta|7-9|2.7|2.5|3|||cutflower native-na z4-8
+Phlox paniculata 'Luminary Backlight'|Luminary Backlight garden phlox, Backlight|leafy|lance|4|D|green||panicle|white|7-9|2.6|2.5|3|||cutflower native-na z4-8
+Phlox paniculata 'Luminary Opalescence'|Luminary Opalescence garden phlox, Opalescence|leafy|lance|4|D|green||panicle|pink|7-9|2.7|2.5|3|||cutflower native-na z4-8
+Phlox subulata 'Emerald Pink'|Emerald Pink creeping phlox, moss phlox|mat|needle|0.6|E|green||star|pink|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Candy Stripe'|Candy Stripe creeping phlox, Tamaongalei|mat|needle|0.6|E|green||star|mixed|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Red Wings'|Red Wings creeping phlox|mat|needle|0.6|E|green||star|rose|4-5|0.5|2|0.6|||groundcover wall native-na z3-9
+Phlox subulata 'Scarlet Flame'|Scarlet Flame creeping phlox|mat|needle|0.6|E|green||star|rose|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Crimson Beauty'|Crimson Beauty creeping phlox|mat|needle|0.6|E|green||star|rose|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'White Delight'|White Delight creeping phlox|mat|needle|0.6|E|green||star|white|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Snowflake'|Snowflake creeping phlox|mat|needle|0.6|E|green||star|white|4-5|0.3|1.5|0.4|||groundcover wall native-na z3-9
+Phlox subulata 'Purple Beauty'|Purple Beauty creeping phlox|mat|needle|0.6|E|green||star|purple|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Fort Hill'|Fort Hill creeping phlox|mat|needle|0.6|E|green||star|rose|4-5|0.4|2|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Drummond's Pink'|Drummond's Pink creeping phlox|mat|needle|0.6|E|green||star|rose|4-5|0.5|2|0.6|||groundcover wall native-na z3-9
+Phlox subulata 'Amazing Grace'|Amazing Grace creeping phlox|mat|needle|0.6|E|green||star|white|4-5|0.3|1.75|0.4|||groundcover wall native-na z3-9
+Phlox subulata 'McDaniel's Cushion'|McDaniel's Cushion creeping phlox|mat|needle|0.6|E|green||star|rose|4-5|0.5|1.75|0.6|||groundcover wall native-na z3-9
+Phlox subulata 'Oakington Blue Eyes'|Oakington Blue Eyes creeping phlox|mat|needle|0.6|E|green||star|lavender|4-5|0.3|2|0.4|||groundcover wall native-na z3-9
+Phlox subulata 'Millstream Daphne'|Millstream Daphne creeping phlox|mat|needle|0.6|E|green||star|rose|4-5|0.4|1.5|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'North Hills'|North Hills creeping phlox|mat|needle|0.6|E|green||star|white|4-5|0.4|1.75|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Nettleton Variation'|Nettleton Variation creeping phlox, variegated moss phlox|mat|needle|0.6|E|variegated||star|pink|4-5|0.4|1.25|0.5|||groundcover wall native-na z3-9
+Phlox subulata 'Temiskaming'|Temiskaming creeping phlox|mat|needle|0.6|E|green||star|magenta|4-5|0.3|1.75|0.4|||groundcover wall native-na z3-9
+Phlox divaricata 'Blue Moon'|Blue Moon woodland phlox|mat|lance|1.75|S|green||star|violet|4-5|1|1.25|1.25|||shade groundcover native-na z3-8
+Phlox divaricata 'Clouds of Perfume'|Clouds of Perfume woodland phlox|mat|lance|1.75|S|green||star|lavender|4-5|1|1.25|1.25|||shade groundcover native-na z3-8
+Phlox divaricata 'May Breeze'|May Breeze woodland phlox|mat|lance|1.75|S|green||star|white|4-5|1|1.25|1.25|||shade groundcover native-na z3-8
+Phlox divaricata 'Fuller's White'|Fuller's White woodland phlox|mat|lance|1.75|S|green||star|white|4-5|0.9|1.1|1|||shade groundcover native-na z3-8
+Phlox divaricata 'Eco Texas Purple'|Eco Texas Purple woodland phlox|mat|lance|1.75|S|green||star|purple|4-5|1|1.25|1.25|||shade groundcover native-na z3-8
+Phlox stolonifera|creeping woodland phlox, creeping phlox|mat|oval|1.5|S|green||star|lavender|4-5|0.6|1.75|0.7|||native-na shade groundcover z4-8
+Phlox stolonifera 'Sherwood Purple'|Sherwood Purple phlox|mat|oval|1.5|S|green||star|purple|4-5|0.6|1.75|0.7|||native-na shade groundcover z4-8
+Phlox stolonifera 'Blue Ridge'|Blue Ridge phlox|mat|oval|1.5|S|green||star|lavender|4-5|0.6|1.75|0.7|||native-na shade groundcover z4-8
+Phlox stolonifera 'Bruce's White'|Bruce's White phlox|mat|oval|1.5|S|green||star|white|4-5|0.6|1.75|0.7|||native-na shade groundcover z4-8
+Phlox stolonifera 'Home Fires'|Home Fires phlox|mat|oval|1.5|S|green||star|pink|4-5|0.6|1.75|0.7|||native-na shade groundcover z4-8
+Phlox stolonifera 'Pink Ridge'|Pink Ridge phlox|mat|oval|1.5|S|green||star|pink|4-5|0.6|1.75|0.7|||native-na shade groundcover z4-8
+Phlox pilosa|downy phlox, prairie phlox|leafy|linear|2.5|S|green||star|pink|5-6|1.4|1.25|1.75|||native-na z4-8
+Phlox pilosa subsp. ozarkana|Ozark phlox|leafy|lance|2.5|S|green||star|pink|5-6|1.4|1.5|1.75|||native-na z4-8
+Phlox 'Chattahoochee'|Chattahoochee phlox, Phlox divaricata Chattahoochee|mat|lance|1.75|S|green||star|violet|4-5|0.9|1.25|1|||native-na shade z4-8
+Phlox 'Minnie Pearl'|Minnie Pearl phlox|leafy|lance|3|D|green||panicle|white|5-7|1.6|1.75|2|||native-na z4-8
+Phlox 'Forever Pink'|Forever Pink phlox|leafy|lance|3|D|dark||panicle|rose|5-8|1.3|1.5|1.5|||native-na z4-8
+Phlox maculata|meadow phlox, wild sweet William, spotted phlox|leafy|lance|3.5|D|green||panicle|pink|5-6|2.75|1.75|3.5|||native-na cutflower z4-8
+Phlox maculata 'Alpha'|Alpha phlox|leafy|lance|3.5|D|green||panicle|pink|5-6|2.75|1.75|3.5|||native-na cutflower z4-8
+Phlox maculata 'Omega'|Omega phlox|leafy|lance|3.5|D|green||panicle|white|5-6|2.75|1.75|3.5|||native-na cutflower z4-8
+Phlox maculata 'Natascha'|Natascha phlox|leafy|lance|3.5|D|green||panicle|mixed|5-6|2|1.5|2.5|||native-na cutflower z4-8
+Phlox carolina|thick-leaf phlox, Carolina phlox|leafy|lance|4|D|green||panicle|purple|6-7|2.75|1.75|3.5|||native-na z4-8
+Phlox carolina 'Miss Lingard'|Miss Lingard phlox, wedding phlox|leafy|lance|4|D|green||panicle|white|6-7|2.5|2|3|||native-na cutflower z4-8
+Phlox carolina 'Bill Baker'|Bill Baker phlox|leafy|lance|3|D|green||panicle|pink|5-7|1.5|1.5|1.75|||native-na z4-8
+Phlox glaberrima|smooth phlox|leafy|linear|3.5|D|green||panicle|pink|5-6|1.75|1.5|2|||native-na z4-8
+Phlox glaberrima 'Morris Berd'|Morris Berd phlox|leafy|lance|3.5|D|green||panicle|rose|5-6|1.75|1.5|2|||native-na z4-8
+Phlox glaberrima 'Triple Play'|Triple Play phlox|leafy|lance|3|D|variegated||panicle|lavender|5-6|1.25|1.5|1.5|||native-na z4-8
+Phlox amplifolia|large-leaf phlox, wideleaf phlox|leafy|oval|5|D|green||panicle|rose|7-8|3|2|3.5|||native-na z4-8
+Phlox bifida|sand phlox, cleft phlox|mat|needle|1.25|E|green||star|lavender|4-5|0.5|1.5|0.6|||native-na groundcover z4-8
+Phlox douglasii|Douglas' phlox, tufted phlox|mat|needle|0.5|E|green||star|lavender|4-5|0.3|1.25|0.4|||native-na groundcover z4-8
+Phlox douglasii 'Boothman's Variety'|Boothman's Variety phlox|mat|needle|0.5|E|green||star|lavender|4-5|0.25|1.25|0.3|||native-na groundcover z4-8
+Phlox douglasii 'Crackerjack'|Crackerjack phlox|mat|needle|0.5|E|green||star|magenta|4-5|0.3|1|0.4|||native-na groundcover z4-8
+Phlox douglasii 'Red Admiral'|Red Admiral phlox|mat|needle|0.5|E|green||star|crimson|4-5|0.4|1.25|0.5|||native-na groundcover z4-8
+Phlox nivalis|trailing phlox, pineland phlox|mat|needle|0.7|E|green||star|pink|3-5|0.5|1.5|0.6|||native-na groundcover z6-9
+Phlox kelseyi 'Lemhi Purple'|Lemhi Purple phlox|mat|needle|0.6|E|green||star|purple|4-5|0.25|1|0.3|||native-na groundcover z4-8
+Phlox adsurgens 'Wagon Wheel'|Wagon Wheel phlox|mat|oval|1|E|green||star|apricot|5-6|0.8|1.25|1|||native-na shade z5-8
+Phlox × procumbens|trailing hybrid phlox|mat|spoon|1|E|green||star|purple|4-5|0.7|1.25|0.8|||native-na groundcover z4-8
+Phlox × arendsii|Arends' phlox|leafy|lance|3|D|green||panicle|mixed|6-8|1.5|1.5|1.75|||native-na z4-8
+Phlox × arendsii 'Luc's Lilac'|Luc's Lilac phlox|leafy|lance|3|D|green||panicle|lavender|6-8|2.25|1.75|2.75|||native-na z4-8
+Rudbeckia sullivantii|Sullivant's coneflower, showy black-eyed Susan|clump|oval|6|D|dark||daisy|gold|7-10|2.25|2|2.75|||cutflower native-na z3-9
+Rudbeckia sullivantii 'Little Goldstar'|Little Goldstar black-eyed Susan, Rudbeckia fulgida Little Goldstar|clump|oval|4|D|dark||daisy|gold|7-10|1.25|1.5|1.5|||cutflower native-na z3-9
+Rudbeckia sullivantii 'City Garden'|City Garden black-eyed Susan, Rudbeckia fulgida City Garden|clump|oval|4|D|dark||daisy|gold|7-10|1.25|1.5|1.5|||cutflower native-na z3-9
+Rudbeckia speciosa|showy coneflower, Rudbeckia fulgida var. speciosa|clump|oval|5|D|green||daisy|gold|7-10|2.25|2|2.75|||cutflower native-na z3-9
+Rudbeckia deamii|Deam's coneflower, Rudbeckia fulgida var. deamii|clump|oval|4|D|green||daisy|gold|7-10|2.25|2|2.75|||cutflower native-na z3-9
+Rudbeckia fulgida 'Early Bird Gold'|Early Bird Gold black-eyed Susan|clump|oval|5|D|dark||daisy|gold|6-10|1.9|1.75|2.25|||cutflower native-na z3-9
+Rudbeckia fulgida 'Viette's Little Suzy'|Viette's Little Suzy black-eyed Susan|clump|oval|4|D|dark||daisy|gold|7-10|1.25|1.25|1.5|||cutflower native-na z3-9
+Rudbeckia 'American Gold Rush'|American Gold Rush black-eyed Susan|clump|lance|4|D|grey||daisy|gold|7-10|2|2.25|2.5|||cutflower native-na z4-9
+Rudbeckia hirta 'Indian Summer'|Indian Summer black-eyed Susan|clump|oval|5|D|green||daisy|gold|7-10|3|1.5|3.5|||cutflower native-na z3-9
+Rudbeckia hirta 'Prairie Sun'|Prairie Sun black-eyed Susan|clump|oval|5|D|green||daisy|yellow|7-10|2.75|1.5|3.5|||cutflower native-na z3-9
+Rudbeckia hirta 'Cherry Brandy'|Cherry Brandy black-eyed Susan|clump|oval|4|D|green||daisy|crimson|7-10|1.9|1.25|2.25|||cutflower native-na z3-9
+Rudbeckia hirta 'Denver Daisy'|Denver Daisy black-eyed Susan|clump|oval|4|D|green||daisy|gold|7-10|1.75|1.5|2|||cutflower native-na z3-9
+Rudbeckia hirta 'Irish Eyes'|Irish Eyes black-eyed Susan, Green Eyes|clump|oval|4|D|green||daisy|gold|7-10|2.25|1.25|2.75|||cutflower native-na z3-9
+Rudbeckia hirta 'Goldilocks'|Goldilocks black-eyed Susan|clump|oval|4|D|green||rose|gold|7-10|1|1|1.25|||cutflower native-na z3-9
+Rudbeckia hirta 'Cherokee Sunset'|Cherokee Sunset black-eyed Susan|clump|oval|4|D|green||rose|orange|7-10|2.25|1.25|2.75|||cutflower native-na z3-9
+Rudbeckia hirta 'Toto'|Toto black-eyed Susan|clump|oval|3|D|green||daisy|gold|7-10|0.9|0.9|1|||cutflower native-na pot z3-9
+Rudbeckia hirta 'Sahara'|Sahara black-eyed Susan|clump|oval|4|D|green||daisy|apricot|7-10|1.75|1.1|2|||cutflower native-na z3-9
+Rudbeckia hirta 'Autumn Colors'|Autumn Colors black-eyed Susan|clump|oval|4|D|green||daisy|orange|7-10|1.8|1.25|2.25|||cutflower native-na z3-9
+Rudbeckia laciniata 'Hortensia'|golden glow, outhouse plant, Golden Glow rudbeckia|leafy|oak|9|D|green||rose|yellow|7-10|6|3|7|||cutflower native-na z3-9
+Rudbeckia laciniata 'Herbstsonne'|Herbstsonne black-eyed Susan, Autumn Sun, Rudbeckia nitida Herbstsonne|leafy|oak|8|D|green||daisy|yellow|7-10|5.5|3|7|||cutflower native-na z3-9
+Rudbeckia laciniata 'Goldquelle'|Goldquelle black-eyed Susan|leafy|oak|8|D|green||rose|yellow|7-10|3|2|3.5|||cutflower native-na z3-9
+Rudbeckia subtomentosa|sweet coneflower, sweet black-eyed Susan|leafy|oval|5|D|green||daisy|yellow|8-10|4|2.5|5|||cutflower native-na z4-9
+Rudbeckia subtomentosa 'Henry Eilers'|Henry Eilers black-eyed Susan, quilled sweet coneflower|leafy|oval|5|D|green||daisy|yellow|8-10|4.5|2.5|5.5|||cutflower native-na z4-9
+Rudbeckia subtomentosa 'Little Henry'|Little Henry black-eyed Susan|leafy|oval|5|D|green||daisy|yellow|8-10|2.75|2.25|3.5|||cutflower native-na z4-9
+Rudbeckia triloba 'Prairie Glow'|Prairie Glow black-eyed Susan|leafy|oval|4|D|green||daisy|orange|7-10|3.5|2|4|||cutflower native-na z4-9
+Rudbeckia occidentalis|western coneflower|leafy|oval|7|D|green||globe|black|6-8|4|2|5|||cutflower native-na z3-9
+Rudbeckia occidentalis 'Green Wizard'|Green Wizard black-eyed Susan|leafy|oval|7|D|green||globe|black|6-8|3.5|2|4|||cutflower native-na z3-9
+Rudbeckia missouriensis|Missouri coneflower, Missouri black-eyed Susan|clump|lance|4|D|green||daisy|gold|7-10|2|1.5|2.5|||cutflower native-na z5-9
+Rudbeckia nitida|shiny coneflower|clump|oval|7|D|green||daisy|yellow|7-10|3.5|2|4|||cutflower native-na z6-9
+Rudbeckia californica|California coneflower|clump|oval|9|D|green||daisy|yellow|7-10|4|2|5|||cutflower native-na z6-9
+Rudbeckia grandiflora|rough coneflower, large coneflower|clump|oval|6|D|green||daisy|yellow|6-8|3|2|3.5|||cutflower native-na z5-9
+Rudbeckia mollis|softhair coneflower, soft-hair black-eyed Susan|clump|oval|3|D|grey||daisy|yellow|8-10|2.75|1.75|3.5|||cutflower native-na z7-9
+Rudbeckia graminifolia|grassleaf coneflower|clump|linear|6|D|green||daisy|crimson|5-8|1.75|1|2|||cutflower native-na z7-9
+Nepeta × faassenii 'Junior Walker'|Junior Walker catmint|clump|oval|1.25|D|grey||spike|lavender|5-9|1.4|2.25|1.75|||native-eu z4-8
+Nepeta × faassenii 'Cat's Meow'|Cat's Meow catmint|clump|oval|1.25|D|grey||spike|violet|5-9|1.5|2.5|1.75|||native-eu z4-8
+Nepeta × faassenii 'Purrsian Blue'|Purrsian Blue catmint|clump|oval|1.25|D|grey||spike|violet|5-9|1.25|2|1.5|||native-eu z4-8
+Nepeta × faassenii 'Kit Cat'|Kit Cat catmint|clump|oval|1.25|D|grey||spike|lavender|5-9|1.1|1.75|1.25|||native-eu z4-8
+Nepeta × faassenii 'Select Blue'|Select Blue catmint|clump|oval|1.25|D|grey||spike|violet|5-9|1.25|2|1.5|||native-eu z4-8
+Nepeta × faassenii 'Dropmore'|Dropmore catmint|clump|oval|1.25|D|grey||spike|lavender|5-9|1.75|2|2|||native-eu z4-8
+Nepeta × faassenii 'Limelight'|Limelight catmint, golden catmint|clump|oval|1.25|D|gold||spike|lavender|5-9|1.1|1.75|1.25|||native-eu z4-8
+Nepeta 'Whispurr Blue'|Whispurr Blue catmint|clump|oval|1.25|D|grey||spike|lavender|5-9|2.25|2.5|2.75|||native-eu z4-8
+Nepeta 'Whispurr Pink'|Whispurr Pink catmint|clump|oval|1.25|D|grey||spike|pink|5-9|2.25|2.5|2.75|||native-eu z4-8
+Nepeta 'Picture Purrfect'|Picture Purrfect catmint|clump|oval|1.25|D|grey||spike|violet|5-9|1.5|2.25|1.75|||native-eu z4-8
+Nepeta 'Cat's Pajamas'|Cat's Pajamas catmint|clump|oval|1.25|D|grey||spike|violet|5-9|1.1|1.75|1.25|||native-eu z4-8
+Nepeta racemosa|raceme catnip, Persian catmint, dwarf catmint, Nepeta mussinii|clump|oval|1|D|grey||spike|lavender|5-9|1|1.75|1.25|||native-eu groundcover z4-8
+Nepeta racemosa 'Little Titch'|Little Titch catmint|clump|oval|0.8|D|grey||spike|lavender|5-9|0.8|1.25|1|||native-eu z4-8
+Nepeta racemosa 'Snowflake'|Snowflake catmint|clump|oval|1|D|grey||spike|white|5-9|1|1.5|1.25|||native-eu z4-8
+Nepeta racemosa 'Blue Wonder'|Blue Wonder catmint|clump|oval|1|D|grey||spike|violet|5-9|1.1|1.5|1.25|||native-eu z4-8
+Nepeta grandiflora 'Dawn to Dusk'|Dawn to Dusk catmint|clump|oval|2.5|D|grey||spike|pink|6-9|2.75|2|3.5|||native-eu z4-8
+Nepeta grandiflora 'Pool Bank'|Pool Bank catmint|clump|oval|2.5|D|grey||spike|violet|6-9|3|2|3.5|||native-eu z4-8
+Nepeta grandiflora 'Bramdean'|Bramdean catmint|clump|oval|2.5|D|grey||spike|violet|6-9|3|2.5|3.5|||native-eu z4-8
+Nepeta 'Summer Magic'|Summer Magic catmint|clump|oval|1.5|D|grey||spike|violet|5-9|1.6|1.75|2|||native-eu z4-8
+Nepeta sibirica|Siberian catmint|clump|lance|3|D|green||spike|violet|6-8|2.5|2|3|||native-as z3-8
+Nepeta sibirica 'Souvenir d'André Chaudron'|Souvenir d'André Chaudron catmint, Blue Beauty, Souvenir d'Andre Chaudron|clump|lance|3|D|green||spike|violet|6-8|2|2|2.5|||native-as z3-8
+Nepeta subsessilis|Japanese catmint, showy catmint|clump|oval|3.5|D|green||spike|blue|6-9|2|1.75|2.5|||native-as z4-8
+Nepeta subsessilis 'Sweet Dreams'|Sweet Dreams catmint|clump|oval|3.5|D|green||spike|pink|6-9|2|1.75|2.5|||native-as z4-8
+Nepeta subsessilis 'Washfield'|Washfield catmint|clump|oval|3.5|D|green||spike|violet|6-9|2|1.75|2.5|||native-as z4-8
+Nepeta nervosa|veined catmint|clump|lance|3|D|green||spike|blue|6-9|1.5|1.25|1.75|||native-as z5-8
+Nepeta nervosa 'Blue Moon'|Blue Moon catmint|clump|lance|3|D|green||spike|blue|6-9|1.1|1.1|1.25|||native-as z5-8
+Nepeta govaniana|yellow catmint, Kashmir catmint|clump|oval|3.5|D|green||spike|yellow|7-9|2.75|2|3.5|||native-as z5-8
+Nepeta cataria|catnip, catmint, catswort|clump|heart|2.5|D|grey||spike|white|6-9|2.5|1.75|3|||herb medicinal native-eu z3-9
+Nepeta cataria 'Citriodora'|Citriodora catmint, lemon catnip|clump|heart|2.5|D|grey||spike|white|6-9|2.25|1.5|2.75|||herb medicinal native-eu z3-9
+Nepeta nuda|hairless catmint|clump|oval|2.5|D|green||spike|violet|6-8|3|1.5|3.5|||native-eu z5-8
+Nepeta nuda 'Romany Dusk'|Romany Dusk catmint|clump|oval|2.5|D|green||spike|lavender|6-8|3|1.5|3.5|||native-eu z5-8
+Nepeta tuberosa|tuberous catmint|clump|lance|3|D|grey||spike|purple|6-8|2|1.5|2.5|||native-eu z7-9
+Nepeta latifolia|broadleaf catmint|clump|oval|3|D|grey||spike|lavender|7-9|2.75|1.75|3.5|||native-eu z5-8
+Nepeta clarkei|Clarke's catmint|clump|oval|2|D|green||spike|blue|6-8|2|1.25|2.5|||native-as z5-8
+Nepeta stewartiana|Stewart's catmint|clump|lance|4|D|green||spike|violet|7-9|2.5|2|3|||native-as z5-8
+Nepeta manchuriensis 'Manchu Blue'|Manchu Blue catmint|clump|oval|3|D|green||spike|violet|6-8|2.5|1.75|3|||native-as z4-8
+Hylotelephium spectabile 'Neon'|Neon sedum, Sedum spectabile Neon|leafy|thick|3|D|grey|yellow|flat|magenta|8-10|1.5|1.5|1.75|||cutflower native-as z3-9
+Hylotelephium spectabile 'Stardust'|Stardust sedum, white sedum, Sedum spectabile Stardust|leafy|thick|3|D|grey|yellow|flat|white|8-10|1.5|1.5|1.75|||cutflower native-as z3-9
+Hylotelephium spectabile 'Iceberg'|Iceberg sedum, white sedum, Sedum spectabile Iceberg|leafy|thick|3|D|grey|yellow|flat|white|8-10|1.25|1.25|1.5|||cutflower native-as z3-9
+Hylotelephium spectabile 'Carl'|Carl sedum, Sedum spectabile Carl|leafy|thick|3|D|grey|yellow|flat|magenta|8-10|1.5|1.5|1.75|||cutflower native-as z3-9
+Hylotelephium spectabile 'Meteor'|Meteor sedum, Sedum spectabile Meteor|leafy|thick|3|D|grey|yellow|flat|rose|8-10|1.4|1.5|1.75|||cutflower native-as z3-9
+Hylotelephium spectabile 'Hot Stuff'|Hot Stuff sedum, Sedum spectabile Hot Stuff|leafy|thick|3|D|grey|yellow|flat|magenta|8-10|1|1.25|1.25|||cutflower native-as z3-9
+Hylotelephium 'Autumn Fire'|Autumn Fire sedum, Sedum Autumn Fire|leafy|thick|3|D|grey|yellow|flat|rose|8-10|1.9|2|2.25|||cutflower z3-9
+Hylotelephium 'Autumn Charm'|Autumn Charm sedum, Lajos, variegated Autumn Joy|leafy|thick|3|D|variegated|yellow|flat|rose|8-10|1.4|1.5|1.75|||cutflower z3-9
+Hylotelephium 'Frosty Morn'|Frosty Morn sedum, Sedum Frosty Morn|leafy|thick|3|D|variegated|yellow|flat|pink|8-10|1.25|1.25|1.5|||cutflower z3-9
+Hylotelephium 'Purple Emperor'|Purple Emperor sedum, Sedum Purple Emperor|leafy|thick|3|D|purple|yellow|flat|rose|7-9|1.4|1.5|1.75|||cutflower z3-9
+Hylotelephium 'Xenox'|Xenox sedum, Sedum Xenox|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.4|1.4|1.75|||cutflower z3-9
+Hylotelephium 'Postman's Pride'|Postman's Pride sedum|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.9|1.6|2.25|||cutflower z3-9
+Hylotelephium 'Karfunkelstein'|Karfunkelstein sedum, Sedum Karfunkelstein|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.5|1.5|1.75|||cutflower z3-9
+Hylotelephium 'Red Cauli'|Red Cauli sedum, Sedum Red Cauli|leafy|thick|2.5|D|grey|yellow|flat|crimson|7-9|1.1|1.5|1.25|||cutflower z3-9
+Hylotelephium 'José Aubergine'|José Aubergine sedum, Sedum Jose Aubergine|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.75|1.75|2|||cutflower z3-9
+Hylotelephium 'Vera Jameson'|Vera Jameson sedum, Sedum Vera Jameson|leafy|thick|1.75|D|purple|yellow|flat|pink|8-10|0.9|1.4|1|||cutflower z3-9
+Hylotelephium 'Ruby Glow'|Ruby Glow sedum, Rosy Glow, Sedum Ruby Glow|leafy|thick|1.75|D|grey|yellow|flat|crimson|7-9|0.8|1.4|1|||cutflower groundcover z3-9
+Hylotelephium 'Bertram Anderson'|Bertram Anderson sedum, Sedum Bertram Anderson|leafy|thick|1|D|purple|yellow|flat|rose|7-9|0.6|1.25|0.7|||cutflower groundcover z3-9
+Hylotelephium 'Thundercloud'|Thundercloud sedum, Sedum Thundercloud|leafy|thick|1.5|D|grey|yellow|flat|white|8-9|0.9|1.2|1|||cutflower z3-9
+Hylotelephium 'Thunderhead'|Thunderhead sedum, Sedum Thunderhead|leafy|thick|3|D|green|yellow|flat|crimson|8-10|2.5|2.5|3|||cutflower z3-9
+Hylotelephium 'Mr. Goodbud'|Mr. Goodbud sedum, Sedum Mr. Goodbud|leafy|thick|3|D|green|yellow|flat|magenta|8-10|1.3|1.5|1.5|||cutflower z3-9
+Hylotelephium 'Pure Joy'|Pure Joy sedum, Sedum Pure Joy|leafy|thick|1.75|D|grey|yellow|flat|pink|8-10|0.9|1.6|1|||cutflower z3-9
+Hylotelephium 'Class Act'|Class Act sedum, Sedum Class Act|leafy|thick|3|D|green|yellow|flat|rose|8-10|1.4|1.6|1.75|||cutflower z3-9
+Hylotelephium 'Dark Magic'|Dark Magic sedum, Sedum Dark Magic|leafy|thick|2.5|D|purple|yellow|flat|rose|8-10|1.1|1.75|1.25|||cutflower z3-9
+Hylotelephium 'Night Embers'|Night Embers sedum, Sedum Night Embers|leafy|thick|2.5|D|purple|yellow|flat|pink|8-10|2|2|2.5|||cutflower z3-9
+Hylotelephium 'Maestro'|Maestro sedum, Sedum Maestro|leafy|thick|3|D|purple|yellow|flat|pink|8-10|2.3|2|2.75|||cutflower z3-9
+Hylotelephium 'Lemonjade'|Lemonjade sedum, Sedum Lemonjade|leafy|thick|2.5|D|grey|yellow|flat|yellow|8-10|1.3|1.75|1.5|||cutflower z3-9
+Hylotelephium 'Cherry Truffle'|Cherry Truffle sedum, Sedum Cherry Truffle|leafy|thick|2|D|purple|yellow|flat|rose|8-10|1.1|1.5|1.25|||cutflower z3-9
+Hylotelephium 'Dazzleberry'|Dazzleberry sedum, SunSparkler|leafy|thick|1.25|D|blue|yellow|flat|rose|7-9|0.6|1.4|0.7|||cutflower groundcover z3-9
+Hylotelephium 'Cherry Tart'|Cherry Tart sedum, SunSparkler|leafy|thick|1.25|D|red|yellow|flat|rose|7-9|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Lime Zinger'|Lime Zinger sedum, SunSparkler|leafy|thick|1.25|D|lime|yellow|flat|pink|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Firecracker'|Firecracker sedum, SunSparkler|leafy|thick|1.25|D|red|yellow|flat|pink|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Wildfire'|Wildfire sedum, SunSparkler|leafy|thick|1.25|D|red|yellow|flat|rose|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Blue Pearl'|Blue Pearl sedum, SunSparkler|leafy|thick|1.25|D|blue|yellow|flat|pink|8-10|0.6|1.4|0.7|||cutflower groundcover z3-9
+Hylotelephium maximum|great stonecrop, large orpine, Sedum telephium subsp. maximum|leafy|thick|4|D|grey|yellow|flat|cream|8-9|2|1.5|2.5|||cutflower native-eu z3-9
+Hylotelephium maximum subsp. ruprechtii|Ruprecht's stonecrop, Sedum telephium subsp. ruprechtii|leafy|thick|2.5|D|blue|yellow|flat|cream|7-9|1|1.25|1.25|||cutflower native-eu z3-9
+Hylotelephium maximum 'Gooseberry Fool'|Gooseberry Fool sedum, Sedum telephium Gooseberry Fool|leafy|thick|3|D|grey|yellow|flat|cream|8-9|1.75|1.5|2|||cutflower native-eu z3-9
+Hylotelephium maximum 'Atropurpureum'|purple great stonecrop, Sedum maximum Atropurpureum|leafy|thick|4|D|purple|yellow|flat|pink|8-10|1.75|1.5|2|||cutflower native-eu z3-9
+Hylotelephium erythrostictum|garden stonecrop, Sedum alboroseum|leafy|thick|3|D|grey|yellow|flat|pink|8-10|1.6|1.4|2|||cutflower native-as z3-9
+Hylotelephium erythrostictum 'Mediovariegatum'|variegated stonecrop, Sedum alboroseum Medio-variegatum|leafy|thick|3|D|striped|yellow|flat|pink|8-10|1.5|1.5|1.75|||cutflower native-as z3-9
+Hylotelephium cauticola|cliff stonecrop, hidaka-misebaya, Sedum cauticola|mat|thick|1|D|blue|yellow|flat|rose|8-9|0.4|1.1|0.5|||cutflower native-as groundcover wall z3-9
+Hylotelephium cauticola 'Lidakense'|Lidakense cliff stonecrop, Sedum cauticola Lidakense|mat|thick|0.9|D|blue|yellow|flat|rose|8-9|0.35|1|0.4|||cutflower native-as groundcover wall z3-9
+Hylotelephium sieboldii|October daphne, October stonecrop, Siebold's stonecrop, Sedum sieboldii|trail|thick|0.8|D|blue|red|flat|pink|9-10|0.5|1.25|0.6|||cutflower native-as pot wall z3-9
+Hylotelephium sieboldii 'Mediovariegatum'|variegated October daphne, Sedum sieboldii|trail|thick|0.8|D|striped|yellow|flat|pink|9-10|0.4|1.1|0.5|||cutflower native-as pot wall z3-9
+Hylotelephium ewersii|pink stonecrop, Ewers' stonecrop, Sedum ewersii|mat|thick|0.8|D|blue|yellow|flat|rose|7-8|0.4|1.25|0.5|||cutflower native-as groundcover z3-9
+Hylotelephium telephioides|Allegheny stonecrop, Sedum telephioides|leafy|thick|2|D|blue|yellow|flat|pink|8-9|0.9|1|1|||cutflower native-na wall z3-9
+Hylotelephium anacampseros|love-restoring stonecrop, evergreen orpine, Sedum anacampseros|trail|thick|1|D|blue|yellow|flat|purple|7-8|0.6|1.25|0.7|||cutflower native-eu wall z3-9
+Hylotelephium populifolium|poplar-leaved stonecrop, Sedum populifolium|leafy|toothed|1.25|D|green|yellow|flat|pink|7-8|0.9|1.1|1|||cutflower native-as z3-9
+Hylotelephium tatarinowii|Tatarinow's stonecrop, Sedum tatarinowii|cushion|thick|1|D|grey|yellow|flat|pink|7-8|0.4|0.8|0.5|||cutflower native-as pot z3-9
+Phedimus spurius 'Tricolor'|Tricolor sedum, variegated two-row stonecrop, Sedum spurium Tricolor|mat|spoon|0.8|S|variegated|red|flat|pink|6-7|0.35|1.25|0.4|||groundcover roof wall native-eu z3-9
+Phedimus spurius 'Fuldaglut'|Fuldaglut sedum, Fulda Glow, Sedum spurium Fuldaglut|mat|spoon|0.8|S|red|red|flat|rose|6-7|0.35|1.5|0.4|||groundcover roof wall native-eu z3-9
+Phedimus spurius 'Voodoo'|Voodoo sedum, Sedum spurium Voodoo|mat|spoon|0.8|S|red|red|flat|rose|6-7|0.35|1.5|0.4|||groundcover roof wall native-eu z3-9
+Phedimus spurius 'Red Carpet'|Red Carpet sedum, Sedum spurium Red Carpet|mat|spoon|0.8|S|bronze|red|flat|rose|6-7|0.35|1.5|0.4|||groundcover roof wall native-eu z3-9
+Phedimus spurius 'John Creech'|John Creech sedum, Sedum spurium John Creech|mat|spoon|0.6|S|green|red|flat|pink|6-7|0.25|1.5|0.3|||groundcover roof wall native-eu z3-9
+Phedimus spurius 'Album Superbum'|white two-row stonecrop, Sedum spurium Album|mat|spoon|0.8|S|green|red|flat|white|6-7|0.3|1.5|0.4|||groundcover roof wall native-eu z3-9
+Phedimus kamtschaticus 'Variegatus'|variegated Kamchatka stonecrop, Sedum kamtschaticum Variegatum|mat|spoon|1.3|S|variegated|red|flat|gold|6-7|0.45|1.1|0.5|||groundcover roof wall native-as z3-9
+Phedimus kamtschaticus 'Weihenstephaner Gold'|Weihenstephaner Gold sedum, Bailey's Gold, Sedum floriferum|mat|spoon|1.2|S|green|red|flat|yellow|6-8|0.45|1.5|0.5|||groundcover roof wall native-as z3-9
+Phedimus kamtschaticus 'Atlantis'|Atlantis sedum, Nonsitnal, Sedum takesimense Atlantis|mat|spoon|1.5|S|variegated|red|flat|yellow|6-8|0.5|1.25|0.6|||groundcover roof wall native-as pot z3-9
+Phedimus ellacombeanus|Ellacombe's stonecrop, Sedum ellacombeanum|mat|spoon|1.4|S|light|red|flat|yellow|6-7|0.5|1.25|0.6|||groundcover roof wall native-as z3-9
+Phedimus aizoon|aizoon stonecrop, Sedum aizoon, fei cai|leafy|toothed|2.5|S|green|red|flat|yellow|6-7|1.1|1.25|1.25|||groundcover roof wall native-as z3-9
+Phedimus aizoon 'Euphorbioides'|Euphorbioides aizoon stonecrop, Sedum aizoon Euphorbioides|leafy|toothed|2.5|S|green|red|flat|orange|6-7|1.1|1.25|1.25|||groundcover roof wall native-as z3-9
+Phedimus middendorffianus|Middendorff's stonecrop, Sedum middendorffianum|mat|linear|1.25|S|bronze|red|flat|yellow|6-7|0.5|1.25|0.6|||groundcover roof wall native-as z3-9
+Phedimus stoloniferus|lesser Caucasian stonecrop, Sedum stoloniferum|mat|spoon|0.8|S|green|red|flat|pink|6-7|0.4|1.25|0.5|||groundcover roof wall native-as z3-9
+Phedimus selskianus|Amur stonecrop, Sedum selskianum|mat|lance|1.75|S|grey|red|flat|yellow|6-8|0.8|1.25|1|||groundcover roof wall native-as z3-9
+Petrosedum rupestre 'Blue Spruce'|Blue Spruce sedum, Sedum reflexum Blue Spruce|mat|needle|0.8|E|blue||star|yellow|6-7|0.6|1.5|0.7|||groundcover roof wall pot native-eu z4-9
+Petrosedum sediforme|pale stonecrop, Sedum sediforme, Sedum nicaeense|mat|needle|0.9|E|blue||star|cream|6-7|0.8|1.25|1|||groundcover roof wall pot native-eu z6-10
+Petrosedum forsterianum|rock stonecrop, Welsh stonecrop, Sedum forsterianum|mat|needle|0.5|E|grey||star|yellow|6-7|0.5|1.25|0.6|||groundcover roof wall pot native-eu z5-9
+Petrosedum ochroleucum|European stonecrop, Sedum ochroleucum|mat|needle|0.6|E|grey||star|cream|6-7|0.6|1.25|0.7|||groundcover roof wall pot native-eu z5-9
+Petrosedum montanum|mountain stonecrop, Sedum montanum|mat|needle|0.5|E|green||star|yellow|6-7|0.5|1.25|0.6|||groundcover roof wall pot native-eu z4-9
+Sedum acre 'Aureum'|golden wall-pepper, yellow goldmoss stonecrop|mat|thick|0.2|E|gold||star|yellow|6-7|0.2|1.1|0.2|||groundcover roof wall pot native-eu z3-9
+Sedum acre 'Golden Queen'|Golden Queen sedum, stonecrop|mat|thick|0.2|E|gold||star|yellow|6-7|0.2|1.1|0.2|||groundcover roof wall pot native-eu z3-9
+Sedum album 'Coral Carpet'|Coral Carpet sedum, stonecrop, Murale|mat|thick|0.4|E|bronze||star|white|6-7|0.3|1.5|0.4|||groundcover roof wall pot native-eu z3-9
+Sedum album 'Murale'|Murale sedum, stonecrop|mat|thick|0.4|E|bronze||star|pink|6-7|0.35|1.5|0.4|||groundcover roof wall pot native-eu z3-9
+Sedum ternatum|woodland stonecrop, wild stonecrop, three-leaved stonecrop|mat|round|0.7|E|green||star|white|4-5|0.4|1.25|0.5|||shade groundcover native-na z4-9
+Sedum ternatum 'Larinem Park'|Larinem Park sedum, stonecrop|mat|round|0.8|E|green||star|white|4-5|0.4|1.25|0.5|||shade groundcover native-na z4-9
+Sedum spathulifolium|broadleaf stonecrop, Pacific stonecrop, spoon-leaved stonecrop|mat|spoon|0.6|E|grey||star|yellow|5-6|0.35|1.1|0.4|||groundcover roof wall pot native-na z5-9
+Sedum spathulifolium 'Cape Blanco'|Cape Blanco sedum, stonecrop|mat|spoon|0.5|E|silver||star|yellow|5-6|0.3|1|0.4|||groundcover roof wall pot native-na z5-9
+Sedum spathulifolium 'Purpureum'|purple broadleaf stonecrop|mat|spoon|0.6|E|purple||star|yellow|5-6|0.3|1|0.4|||groundcover roof wall pot native-na z5-9
+Sedum dasyphyllum|Corsican stonecrop, thick-leaved stonecrop|mat|thick|0.2|E|blue||star|white|6-7|0.2|0.9|0.2|||groundcover roof wall pot native-eu z5-9
+Sedum sexangulare|tasteless stonecrop, six-sided stonecrop|mat|thick|0.25|E|green||star|yellow|6-7|0.35|1.25|0.4|||groundcover roof wall pot native-eu z3-9
+Sedum hispanicum|Spanish stonecrop, tiny buttons|mat|thick|0.3|E|blue||star|white|6-7|0.25|1|0.3|||groundcover roof wall pot native-eu z3-9
+Sedum hispanicum 'Purple Form'|purple Spanish stonecrop|mat|thick|0.3|S|purple||star|white|6-7|0.25|1|0.3|||groundcover roof wall pot native-eu z3-9
+Sedum oreganum|Oregon stonecrop|mat|spoon|0.6|E|green||star|yellow|6-7|0.4|1.1|0.5|||groundcover roof wall pot native-na z5-9
+Sedum oregonense|cream stonecrop|mat|spoon|0.7|E|grey||star|cream|6-7|0.4|1|0.5|||groundcover roof wall pot native-na z5-9
+Sedum divergens|spreading stonecrop, old man's bones|mat|round|0.25|E|green||star|yellow|6-7|0.3|1|0.4|||groundcover roof wall pot native-na z5-9
+Sedum lanceolatum|spearleaf stonecrop|mat|thick|0.5|E|green||star|yellow|6-7|0.4|0.75|0.5|||groundcover roof wall pot native-na z3-8
+Sedum glaucophyllum|cliff stonecrop|mat|spoon|0.8|E|blue||star|white|5-6|0.35|1|0.4|||groundcover roof wall pot native-na z4-9
+Sedum nevii|Nevius' stonecrop|mat|spoon|0.4|E|blue||star|white|5-6|0.3|0.9|0.4|||groundcover roof wall pot native-na z5-8
+Sedum pulchellum|widow's cross, lime stonecrop|mat|linear|0.6|S|green||star|pink|5-7|0.5|1|0.6|||groundcover roof wall pot native-na z6-9
+Sedum tetractinum|Chinese stonecrop, woodland coral carpet|mat|round|0.7|E|green||star|yellow|6-7|0.3|1.5|0.4|||groundcover roof wall pot native-as z5-9
+Sedum tetractinum 'Coral Reef'|Coral Reef sedum, stonecrop, Chinese stonecrop|mat|round|0.7|E|bronze||star|yellow|6-7|0.3|1.5|0.4|||groundcover roof wall pot native-as z5-9
+Sedum makinoi|Japanese stonecrop, maruba-mannengusa|mat|round|0.4|E|green||star|yellow|6-7|0.25|1.25|0.3|||groundcover roof wall pot native-as z6-9
+Sedum makinoi 'Ogon'|Ogon sedum, stonecrop, golden Japanese stonecrop|mat|round|0.4|E|gold||star|yellow|6-7|0.2|1.25|0.2|||groundcover roof wall pot native-as z7-10
+Sedum makinoi 'Limelight'|Limelight sedum, stonecrop|mat|round|0.4|E|lime||star|yellow|6-7|0.2|1.25|0.2|||groundcover roof wall pot native-as z7-10
+Sedum mexicanum 'Lemon Coral'|Lemon Coral sedum, stonecrop, Mexican stonecrop|mat|linear|0.6|E|lime||star|yellow|3-5|0.7|1.25|0.8|||groundcover roof wall pot z7-10
+Sedum lineare|needle stonecrop, carpet sedum|mat|linear|0.9|E|light||star|yellow|5-6|0.5|1.5|0.6|||groundcover roof wall pot native-as z6-10
+Sedum lineare 'Variegatum'|variegated needle stonecrop, cream and green carpet sedum|mat|linear|0.9|E|variegated||star|yellow|5-6|0.4|1.5|0.5|||groundcover roof wall pot native-as z6-10
+Sedum sarmentosum|stringy stonecrop, dolnamul|mat|lance|0.8|E|light||star|yellow|5-7|0.4|2|0.5|||groundcover roof wall pot native-as edible z4-9
+Sedum emarginatum|notched stonecrop, East Asian stonecrop|mat|spoon|0.6|E|dark||star|yellow|4-5|0.35|1.25|0.4|||groundcover roof wall pot native-as z6-9
+Sedum palmeri|Palmer's sedum|mat|spoon|1|E|grey||star|yellow|3-5|0.6|1.25|0.7|||groundcover roof wall pot z7-10
+Sedum lydium|Lydian stonecrop, mossy stonecrop|mat|thick|0.25|E|green||star|white|6-7|0.25|0.9|0.3|||groundcover roof wall pot native-as z4-9
+Sedum anglicum|English stonecrop|mat|thick|0.2|E|grey||star|white|6-7|0.2|0.8|0.2|||groundcover roof wall pot native-eu z5-8
+Sedum stenopetalum|wormleaf stonecrop|mat|linear|0.5|E|green||star|yellow|6-7|0.5|0.8|0.6|||groundcover roof wall pot native-na z3-8
+Veronica spicata 'Icicle'|Icicle speedwell|clump|lance|2|D|green||spike|white|6-8|1.8|1.5|2.25|||cutflower native-eu z3-8
+Veronica spicata 'Heidekind'|Heidekind speedwell|clump|lance|2|D|green||spike|rose|6-8|0.8|1|1|||cutflower native-eu z3-8
+Veronica spicata 'Ulster Blue Dwarf'|Ulster Blue Dwarf speedwell, Ulster Dwarf Blue|clump|lance|2|D|green||spike|violet|6-8|1|1.25|1.25|||cutflower native-eu z3-8
+Veronica spicata 'Blue Carpet'|Blue Carpet speedwell|clump|lance|2|D|green||spike|blue|6-8|0.7|1.25|0.8|||cutflower native-eu z3-8
+Veronica spicata 'Baby Doll'|Baby Doll speedwell|clump|lance|2|D|green||spike|pink|6-8|1|1.25|1.25|||cutflower native-eu z3-8
+Veronica incana|silver speedwell, woolly speedwell, Veronica spicata subsp. incana|clump|lance|2.5|D|silver||spike|blue|6-8|1.25|1.25|1.5|||cutflower native-eu z3-8
+Veronica incana 'Silbersee'|Silbersee speedwell|clump|lance|2.5|D|silver||spike|blue|6-8|0.9|1.1|1|||cutflower native-eu z3-8
+Veronica longifolia 'First Love'|First Love speedwell|leafy|lance|3|D|green||spike|pink|6-8|1.2|1.25|1.5|||cutflower native-eu z4-8
+Veronica longifolia 'First Glory'|First Glory speedwell|leafy|lance|3|D|green||spike|violet|6-8|1.3|1.25|1.5|||cutflower native-eu z4-8
+Veronica longifolia 'Blauriesin'|Blauriesin speedwell, Blue Giantess, Foerster's Blue|leafy|lance|3.5|D|green||spike|blue|6-8|2.75|1.5|3.5|||cutflower native-eu z4-8
+Veronica longifolia 'Schneeriesin'|Schneeriesin speedwell, Snow Giantess|leafy|lance|3.5|D|green||spike|white|6-8|2.75|1.5|3.5|||cutflower native-eu z4-8
+Veronica longifolia 'Charlotte'|Charlotte speedwell, variegated speedwell|leafy|lance|3.5|D|variegated||spike|white|6-8|2.25|1.5|2.75|||cutflower native-eu z4-8
+Veronica 'Eveline'|Eveline speedwell|clump|lance|3|D|green||spike|purple|6-8|1.75|1.5|2|||cutflower z4-8
+Veronica 'Pink Damask'|Pink Damask speedwell|clump|lance|3|D|green||spike|pink|6-8|2.25|1.5|2.75|||cutflower z4-8
+Veronica 'Purpleicious'|Purpleicious speedwell|clump|lance|2.5|D|green||spike|purple|6-8|1.6|1.4|2|||cutflower z4-8
+Veronica 'Hocus Pocus'|Hocus Pocus speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1.5|1.4|1.75|||cutflower z4-8
+Veronica 'Giles van Hees'|Giles van Hees speedwell|clump|lance|2.5|D|green||spike|pink|6-8|0.6|1|0.7|||cutflower z4-8
+Veronica 'Goodness Grows'|Goodness Grows speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1|1.25|1.25|||cutflower z4-8
+Veronica 'Darwin's Blue'|Darwin's Blue speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1.3|1.25|1.5|||cutflower z4-8
+Veronica 'White Wands'|White Wands speedwell|clump|lance|2.5|D|green||spike|white|6-8|1.3|1.5|1.5|||cutflower z4-8
+Veronica 'Blue Skywalker'|Blue Skywalker speedwell|clump|lance|3|D|green||spike|violet|6-8|2.25|2|2.75|||cutflower z4-8
+Veronica 'Moody Blues Dark Blue'|Moody Blues Dark Blue speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1|1.1|1.25|||cutflower z4-8
+Veronica 'Fascination'|Fascination speedwell|clump|lance|2.5|D|green||spike|violet|6-8|2.25|1.5|2.75|||cutflower z4-8
+Veronica 'Very Van Gogh'|Very Van Gogh speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1.4|1.4|1.75|||cutflower z4-8
+Veronica 'Enchanted Indigo'|Enchanted Indigo speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1.3|1.5|1.5|||cutflower z4-8
+Veronica 'Ellen Mae'|Ellen Mae speedwell|clump|lance|3|D|green||spike|lavender|5-7|2|1.75|2.5|||cutflower z4-8
+Veronica austriaca|broadleaf speedwell, Austrian speedwell|clump|toothed|1.5|D|green||spike|blue|5-7|1.25|1.25|1.5|||cutflower native-eu z4-8
+Veronica teucrium|Hungarian speedwell, large speedwell, Veronica austriaca subsp. teucrium|clump|toothed|1.5|D|green||spike|blue|5-7|1.5|1.5|1.75|||cutflower native-eu z4-8
+Veronica teucrium 'Crater Lake Blue'|Crater Lake Blue speedwell|clump|toothed|1.5|D|green||spike|blue|5-7|1.1|1.25|1.25|||cutflower native-eu z4-8
+Veronica teucrium 'Royal Blue'|Royal Blue speedwell|clump|toothed|1.5|D|green||spike|blue|5-7|1.25|1.25|1.5|||cutflower native-eu z4-8
+Veronica teucrium 'Shirley Blue'|Shirley Blue speedwell|clump|toothed|1|D|green||spike|blue|5-7|0.75|1.25|0.9|||cutflower native-eu z4-8
+Veronica prostrata|prostrate speedwell, rock speedwell|mat|lance|0.8|D|green||spike|blue|5-6|0.5|1.5|0.6|||groundcover wall native-eu z4-8
+Veronica prostrata 'Aztec Gold'|Aztec Gold speedwell|mat|lance|0.8|D|gold||spike|blue|5-6|0.4|1.25|0.5|||groundcover wall native-eu z4-8
+Veronica prostrata 'Trehane'|Trehane speedwell|mat|lance|0.8|D|gold||spike|violet|5-6|0.4|1.1|0.5|||groundcover wall native-eu z4-8
+Veronica prostrata 'Mrs Holt'|Mrs Holt speedwell|mat|lance|0.8|D|green||spike|pink|5-6|0.4|1.1|0.5|||groundcover wall native-eu z4-8
+Veronica prostrata 'Spode Blue'|Spode Blue speedwell|mat|lance|0.8|D|green||spike|blue|5-6|0.5|1.25|0.6|||groundcover wall native-eu z4-8
+Veronica gentianoides|gentian speedwell, broomwort|mat|lance|3|D|green||spike|blue|4-6|1.4|1.5|1.75|||groundcover native-as z4-8
+Veronica gentianoides 'Variegata'|variegated gentian speedwell|mat|lance|3|D|variegated||spike|blue|4-6|1.2|1.25|1.5|||groundcover native-as z4-8
+Veronica gentianoides 'Tissington White'|Tissington White speedwell|mat|lance|3|D|green||spike|white|4-6|1.4|1.5|1.75|||groundcover native-as z4-8
+Veronica umbrosa 'Georgia Blue'|Georgia Blue speedwell, Oxford Blue, Veronica peduncularis Georgia Blue|mat|toothed|0.8|S|bronze||star|blue|3-5|0.6|2|0.7|||groundcover native-as z5-8
+Veronica 'Waterperry Blue'|Waterperry Blue speedwell|mat|toothed|0.7|S|bronze||star|blue|4-6|0.4|1.5|0.5|||groundcover z4-8
+Veronica pectinata|woolly speedwell, comb speedwell|mat|toothed|0.5|E|silver||spike|blue|4-6|0.25|1.5|0.3|||groundcover native-as z3-8
+Veronica liwanensis|Turkish speedwell|mat|round|0.3|E|green||star|blue|4-6|0.15|1.5|0.2|||groundcover native-as z4-8
+Veronica oltensis|thyme-leaved speedwell|mat|oak|0.2|E|green||star|blue|5-6|0.1|1.25|0.1|||groundcover wall native-as z4-8
+Veronica repens|creeping speedwell, Corsican speedwell|mat|oval|0.4|E|green||star|white|4-6|0.1|1.25|0.1|||groundcover native-eu z6-9
+Veronica repens 'Sunshine'|Sunshine speedwell|mat|oval|0.4|E|gold||star|white|4-6|0.1|1|0.1|||groundcover native-eu z6-9
+Veronica officinalis|heath speedwell, common speedwell, gypsyweed|mat|oval|1.2|S|green||spike|lavender|5-8|0.5|1.5|0.6|||groundcover native-eu medicinal z3-8
+Veronica chamaedrys|germander speedwell, bird's-eye speedwell|mat|toothed|1|S|green||spike|blue|4-6|0.7|1.5|0.8|||groundcover native-eu z3-8
+Veronica filiformis|slender speedwell, creeping speedwell, Whetzel weed|mat|round|0.3|D|green||star|blue|4-6|0.15|2|0.2|||lawn z4-9
+Veronica fruticans|rock speedwell|mat|oval|0.6|E|green||star|blue|6-8|0.4|1|0.5|||wall native-eu z4-7
+Veronica ornata|ornate speedwell|clump|lance|2.5|D|grey||spike|violet|8-10|1.5|1.25|1.75|||cutflower native-as z5-8
+Veronica schmidtiana 'Nana'|dwarf Schmidt's speedwell|clump|oak|1.25|D|green||spike|lavender|5-6|0.5|0.9|0.6|||cutflower native-as z4-8
+Veronica subsessilis|Japanese speedwell|clump|oval|3|D|green||spike|violet|6-8|2|1.5|2.5|||cutflower native-as z4-8
+Veronica armena|Armenian speedwell|mat|cut|0.4|E|green||spike|blue|5-6|0.25|1|0.3|||wall native-as z4-8
+Veronica catarractae|parahebe, New Zealand speedwell, Parahebe catarractae|sprawl|toothed|0.8|E|dark||star|lavender|5-8|0.9|1.75|1|||wall native-au z8-10
+Veronica perfoliata|digger's speedwell, Parahebe perfoliata|arch|oval|2|E|blue||spike|violet|6-8|1.75|2|2|||native-au z8-10
+Veronica missurica|tall kittentail, mountain kittentails, Synthyris missurica|clump|round|2.5|D|green||spike|violet|3-5|0.9|1|1|||shade native-na z5-8
+Veronicastrum virginicum 'Fascination'|Fascination Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|4.5|2|5.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Lavendelturm'|Lavendelturm Culver's root, Lavender Towers|leafy|lance|5|D|green|yellow|spike|lavender|7-8|5|2|6|||cutflower native-na z3-8
+Veronicastrum virginicum 'Album'|white Culver's root|leafy|lance|5|D|green|yellow|spike|white|7-8|4.5|2|5.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Apollo'|Apollo Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|4|2|5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Temptation'|Temptation Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|4.5|2|5.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Erica'|Erica Culver's root|leafy|lance|5|D|green|yellow|spike|pink|7-8|3.75|1.75|4.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Pink Glow'|Pink Glow Culver's root, Roseum|leafy|lance|5|D|green|yellow|spike|pink|7-8|4.5|2|5.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Adoration'|Adoration Culver's root|leafy|lance|5|D|green|yellow|spike|purple|7-8|4.5|2|5.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Cupid'|Cupid Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|2.75|1.75|3.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Diane'|Diane Culver's root|leafy|lance|5|D|green|yellow|spike|white|7-8|3.75|2|4.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Red Arrows'|Red Arrows Culver's root|leafy|lance|5|D|green|yellow|spike|purple|7-8|3.25|1.75|4|||cutflower native-na z3-8
+Veronicastrum sibiricum|Siberian veronicastrum, Siberian Culver's root|leafy|lance|6|D|green|yellow|spike|violet|7-8|4|2|5.5|||cutflower native-as z3-8
+Leucanthemum × superbum 'Snowcap'|Snowcap Shasta daisy|clump|lance|4|S|dark||daisy|white|6-9|1.2|1.25|1.5|||cutflower z5-9
+Leucanthemum × superbum 'Snow Lady'|Snow Lady Shasta daisy|clump|lance|3.5|S|dark||daisy|white|6-9|0.9|1|1|||cutflower z5-9
+Leucanthemum × superbum 'Silver Princess'|Silver Princess Shasta daisy, Silberprinzesschen|clump|lance|4|S|dark||daisy|white|6-9|1|1.1|1.25|||cutflower z5-9
+Leucanthemum × superbum 'Aglaya'|Aglaya Shasta daisy|clump|lance|6|S|dark||rose|white|6-9|2|2|2.5|||cutflower z5-9
+Leucanthemum × superbum 'Wirral Supreme'|Wirral Supreme Shasta daisy|clump|lance|6|S|dark||rose|white|6-9|2.75|2|3.5|||cutflower z5-9
+Leucanthemum × superbum 'Crazy Daisy'|Crazy Daisy Shasta daisy|clump|lance|6|S|dark||rose|white|6-9|2|1.75|2.5|||cutflower z5-9
+Leucanthemum × superbum 'Banana Cream'|Banana Cream Shasta daisy|clump|lance|6|S|dark||daisy|cream|6-9|1.4|1.75|1.75|||cutflower z5-9
+Leucanthemum × superbum 'Broadway Lights'|Broadway Lights Shasta daisy|clump|lance|6|S|dark||daisy|cream|6-9|1.9|1.75|2.25|||cutflower z5-9
+Leucanthemum × superbum 'Goldfinch'|Goldfinch Shasta daisy|clump|lance|6|S|dark||rose|cream|6-9|1.9|2|2.25|||cutflower z5-9
+Leucanthemum × superbum 'Goldrausch'|Goldrausch Shasta daisy, Gold Rush|clump|lance|4|S|dark||rose|white|6-9|1.4|1.5|1.75|||cutflower z5-9
+Leucanthemum × superbum 'Real Glory'|Real Glory Shasta daisy, Realflor|clump|lance|4|S|dark||daisy|white|6-9|1.4|1.5|1.75|||cutflower z5-9
+Leucanthemum × superbum 'Real Neat'|Real Neat Shasta daisy, Realflor|clump|lance|6|S|dark||daisy|white|6-9|1.75|1.75|2|||cutflower z5-9
+Leucanthemum × superbum 'Real Dream'|Real Dream Shasta daisy, Realflor|clump|lance|6|S|dark||daisy|cream|6-9|1.6|1.75|2|||cutflower z5-9
+Leucanthemum × superbum 'Sante'|Sante Shasta daisy|clump|lance|6|S|dark||rose|white|6-9|1.75|1.75|2|||cutflower z5-9
+Leucanthemum × superbum 'Ice Star'|Ice Star Shasta daisy|clump|lance|6|S|dark||rose|white|6-9|1.8|1.75|2.25|||cutflower z5-9
+Leucanthemum × superbum 'T.E. Killin'|T.E. Killin Shasta daisy|clump|lance|6|S|dark||daisy|white|6-9|2.75|2|3.5|||cutflower z5-9
+Leucanthemum × superbum 'Phyllis Smith'|Phyllis Smith Shasta daisy|clump|lance|6|S|dark||daisy|white|6-9|3|2|3.5|||cutflower z5-9
+Leucanthemum × superbum 'Polaris'|Polaris Shasta daisy|clump|lance|6|S|dark||daisy|white|6-9|3|2|3.5|||cutflower z5-9
+Leucanthemum × superbum 'Old Court'|Old Court Shasta daisy|clump|lance|6|S|dark||daisy|white|6-9|2.5|2|3|||cutflower z5-9
+Leucanthemum × superbum 'Esther Read'|Esther Read Shasta daisy|clump|lance|6|S|dark||rose|white|6-9|1.75|1.75|2|||cutflower z5-9
+Leucanthemum × superbum 'Fiona Coghill'|Fiona Coghill Shasta daisy|clump|lance|6|S|dark||rose|white|6-9|2.75|2|3.5|||cutflower z5-9
+Leucanthemum × superbum 'White Knight'|White Knight Shasta daisy|clump|lance|4|S|dark||daisy|white|6-9|1.4|1.25|1.75|||cutflower z5-9
+Leucanthemum × superbum 'Whoops-a-Daisy'|Whoops-a-Daisy Shasta daisy|clump|lance|4|S|dark||daisy|white|6-9|1.1|1.4|1.25|||cutflower z5-9
+Leucanthemum × superbum 'Daisy May'|Daisy May Shasta daisy|clump|lance|4|S|dark||daisy|white|6-9|1.6|1.5|2|||cutflower z5-9
+Leucanthemum × superbum 'Brightside'|Brightside Shasta daisy|clump|lance|6|S|dark||daisy|white|6-9|2.25|1.75|2.75|||cutflower z5-9
+Leucanthemum × superbum 'Sonnenschein'|Sonnenschein Shasta daisy, Sunshine|clump|lance|6|S|dark||daisy|cream|6-9|3|2|3.5|||cutflower z5-9
+Leucanthemum vulgare 'Maikönigin'|Maikönigin daisy, May Queen, Maikonigin|clump|oak|3|S|dark||daisy|white|5-6|2|1.25|2.5|||cutflower native-eu z3-8
+Leucanthemum maximum|max chrysanthemum, Pyrenean daisy|clump|lance|6|S|dark||daisy|white|5-8|2.25|1.75|2.75|||cutflower native-eu z5-8
+Leucanthemella serotina|giant daisy, autumn ox-eye, Hungarian daisy, Chrysanthemum serotinum|leafy|toothed|4|D|light||daisy|white|9-10|5|3|6.5|||cutflower native-eu z4-9
+Leucanthemella serotina 'Herbststern'|Herbststern giant daisy|leafy|toothed|4|D|light||daisy|white|9-10|4.5|3|5.5|||cutflower native-eu z4-9
+Leucanthemopsis alpina|alpine moon daisy, alpine chrysanthemum|mat|oak|1|S|grey||daisy|white|6-8|0.4|0.6|0.5|||cutflower native-eu wall z4-7
+Nipponanthemum nipponicum|Montauk daisy, Nippon daisy, Japanese daisy|bush|spoon|3.5|S|dark||daisy|white|9-11|2.5|3|3|medium|brown|cutflower native-as z5-9
+Lupinus × regalis|Russell lupin, hybrid garden lupine, rainbow lupin|clump|hand|6|D|green||spike|mixed|5-7|3|2|4|||cutflower toxic z4-8
+Lupinus 'The Governor'|The Governor lupin|clump|hand|6|D|green||spike|blue|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'My Castle'|My Castle lupin|clump|hand|6|D|green||spike|red|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'The Chatelaine'|The Chatelaine lupin|clump|hand|6|D|green||spike|pink|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Chandelier'|Chandelier lupin|clump|hand|6|D|green||spike|yellow|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Noble Maiden'|Noble Maiden lupin|clump|hand|6|D|green||spike|white|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'The Pages'|The Pages lupin|clump|hand|6|D|green||spike|crimson|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Gallery Blue'|Gallery Blue lupin|clump|hand|5|D|green||spike|blue|5-7|1.6|1.4|2|||cutflower toxic pot z4-8
+Lupinus 'Gallery Pink'|Gallery Pink lupin|clump|hand|5|D|green||spike|pink|5-7|1.6|1.4|2|||cutflower toxic pot z4-8
+Lupinus 'Gallery Red'|Gallery Red lupin|clump|hand|5|D|green||spike|red|5-7|1.6|1.4|2|||cutflower toxic pot z4-8
+Lupinus 'Gallery White'|Gallery White lupin|clump|hand|5|D|green||spike|white|5-7|1.6|1.4|2|||cutflower toxic pot z4-8
+Lupinus 'Gallery Yellow'|Gallery Yellow lupin|clump|hand|5|D|green||spike|yellow|5-7|1.6|1.4|2|||cutflower toxic pot z4-8
+Lupinus 'Masterpiece'|Masterpiece lupin, West Country lupin|clump|hand|6|D|green||spike|purple|5-7|2.75|2|3.5|||cutflower toxic z4-8
+Lupinus 'Red Rum'|Red Rum lupin, West Country lupin|clump|hand|6|D|green||spike|red|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Manhattan Lights'|Manhattan Lights lupin, West Country lupin|clump|hand|6|D|green||spike|purple|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Desert Sun'|Desert Sun lupin, West Country lupin|clump|hand|6|D|green||spike|yellow|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Persian Slipper'|Persian Slipper lupin, West Country lupin|clump|hand|6|D|green||spike|blue|5-7|2.25|2|2.75|||cutflower toxic z4-8
+Lupinus 'Polar Princess'|Polar Princess lupin, West Country lupin|clump|hand|6|D|green||spike|white|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Terracotta'|Terracotta lupin, West Country lupin|clump|hand|6|D|green||spike|orange|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus 'Gladiator'|Gladiator lupin, West Country lupin|clump|hand|6|D|green||spike|orange|5-7|3|2|3.5|||cutflower toxic z4-8
+Lupinus argenteus|silvery lupine, silver lupine|clump|hand|3.5|D|silver||spike|violet|6-8|1.75|1.5|2|||cutflower toxic native-na z4-8
+Lupinus nootkatensis|Nootka lupine|clump|hand|4|D|green||spike|violet|5-7|2|2|2.5|||cutflower toxic native-na z3-7
+Lupinus sericeus|silky lupine|clump|hand|3|D|silver||spike|lavender|5-8|1.75|1.5|2|||cutflower toxic native-na z4-8
+Lupinus texensis|Texas bluebonnet|clump|hand|2|D|green||spike|blue|3-5|1|1|1.25|||cutflower toxic native-na z4-8
+Lupinus albifrons|silver bush lupine|bush|hand|2|E|silver||spike|violet|3-6|3.5|3.5|4|fast|brown|cutflower toxic native-na z8-10
+Lupinus arboreus|tree lupin, yellow bush lupine|bush|hand|2|E|grey||spike|yellow|5-8|5|5|6|fast|brown|cutflower toxic native-na z8-10

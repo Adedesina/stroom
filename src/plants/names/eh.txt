@@ -1,0 +1,35 @@
+=Ehrenbergia
+>ciliata=Amaioua intermedia;tribuloides=Kallstroemia tribuloides
+=Ehrendorferia
+5ctchrysantha;ochroleuca
+=Ehretia
+--dkaessneri
+--sdissita;pranomiana;urceolata
+--udolichandra;lengshuikengensis;psilosiphon
+--wmatthewii;mollis
+0ywtrachyphylla;winitii
+1mwasperula;changjiangensis
+6zudunniana
+7xdaustralis;janjalle;namibiensis
+7xsangolensis;crebrifolia;grahamii
+7xwpapuana;rosea
+7zdalba;coerulea;phillipsonii;rigida
+7zsamoena;bakeri;cymosa;decaryi;glandulosissima;meyersii;obtusifolia;seyrigii;timorensis
+7zuaspera;corylifolia;macrophylla
+7zwmicrocalyx;microphylla;resinosa;tsangii
+8cucortesia
+9asacuminata;saligna;tinifolia
+9auanacua;confinis;densiflora;dicksonii;pingbianensis;wallichiana
+9awdichotoma;hainanensis;javanica;keyensis;latifolia;longiflora;moluccana;parallela;philippinensis;retusa;siamensis;silvana;takaminei;wightiana
++cymosa var. cymosa;cymosa var. silvatica;dicksonii var. dicksonii;dicksonii var. tilioides;macrophylla var. glabrescens;macrophylla var. macrophylla;namibiensis subsp. kaokoensis;namibiensis subsp. namibiensis;rigida subsp. nervifolia;rigida subsp. rigida;rigida subsp. silvatica;saligna var. membranifolia;saligna var. saligna
+>abyssinica=cymosa var. cymosa;acanthophora=Rochefortia acanthophora;acutifolia=Cordia senegalensis;affinis=aspera;andrieuxii=Bourreria andrieuxii;aquatica=Rotula aquatica;argyi=acuminata;austin-smithii=latifolia;beurreria=blancoi;bogotensis=Aegiphila bogotensis;braunii=obtusifolia;breviflora=cymosa var. cymosa;buxifolia=microphylla;calophylla=Bourreria calophylla;campestris=tinifolia;canarensis=aspera;cassinifolia=Bourreria havanensis;catronga=aspera;championii=aspera;ciliata=anacua;cirrhosa=Maripa scandens;cordifolia=latifolia;coromandeliana=microphylla;corymbosa=cymosa var. cymosa;cumanensis=Heliotropium verdcourtii;cuneata=Rotula aquatica;cuneifolia=Bourreria spathulata;cutranga=aspera;dentata=microphylla;diffusa=cymosa var. cymosa;divaricata=Bourreria virgata;domingensis=Bourreria succulenta;dubia=Cordia collococca;duplicata=Lycium boerhaviifolium;eckloniana=rigida subsp. rigida;elliptica=anacua;exasperata=anacua;exsoluta=wallichiana;exsucca=Bourreria succulenta;fasciculata=Rochefortia spinosa;ferrea=Diospyros ferrea;fischeri=obtusifolia;floribunda=aspera;formosa=Bourreria huanita;formosana=resinosa;glabra=Cordia myxa;glaucescens=longiflora;goetzei=amoena;grandiflora=Bourreria succulenta;grisebachii=Bourreria microphylla;guatimalensis=Bourreria huanita;gurkeana=Cordia senegalensis;halimifolia=Lycium boerhaviifolium;hanceana=asperula;havanensis=Bourreria havanensis;heterophylla=microphylla;heynei=aspera;hottentotica=rigida subsp. rigida;inamoena=cymosa var. silvatica;indica=Blachia umbellata;internodis=Bourreria petiolaris;kantonensis=acuminata;laevis=cymosa var. cymosa;lamarckii=Bourreria tomentosa;lancifolia=anacua;lanyuensis=takaminei;laurifolia=dichotoma;laxa=Bourreria petiolaris;linifolia=tinifolia;littoralis=Bourreria nemoralis;longifolia=tinifolia;longistyla=angolensis;lucida=dichotoma;luxiana=latifolia;lycioides=Rotula aquatica;mauritiana=Bourreria petiolaris;membranifolia=saligna var. membranifolia;mexicana=latifolia;monopyrena=microphylla;montana=Bourreria virgata;montevidensis=Citharexylum montevidense;mossambicensis=amoena;navesii=resinosa;nemoralis=Bourreria nemoralis;obovata=obtusifolia;onava=acuminata;orbicularis=Bourreria orbicularis;ovalifolia=matthewii;petiolaris=Bourreria petiolaris;pilosula=acuminata;polyantha=acuminata;pubescens=aspera;punctata=aspera;pyrifolia=acuminata;radula=Bourreria tomentosa;reticulata=Citharexylum reticulatum;retroserrata=acuminata;revoluta=Bourreria succulenta;rupestris=Bourreria succulenta;scabra=anacua;scandens=Maripa scandens;scrobiculata=cymosa var. cymosa;serrata=acuminata;setosa=Heliotropium sarmentosum;silvatica=cymosa var. silvatica;spicata=Maesa indica;spinifex=Randia spinifex;spinosa=Rochefortia spinosa;stuhlmannii=amoena;sulcata=tinifolia;taiwaniana=acuminata;tehuacana=latifolia;teitensis=Bourreria teitensis;tenuifolia=tinifolia;ternifolia=Aegiphila ternifolia;tetrandra=Premna senensis;thonningiana=cymosa;thyrsiflora=acuminata;tomentosa=Bourreria tomentosa;triphylla=Rotheca hirsuta;umbellulata=Ilex umbellulata;uniflora=Rotula aquatica;velutina=Bourreria succulenta;venulosa=Lithraea brasiliensis;viminea=Rotula aquatica;violacea=rigida subsp. rigida;virgata=Bourreria virgata;viscosa=latifolia;volubilis=dunniana;zenkeri=cymosa var. cymosa;zeyheriana=rigida subsp. rigida
+=Ehrharta
+--sfestucacea
+04dbrevifolia;delicatula;pusilla;triandra
+04ulongiflora
+04wgodefroyi;penicillata
+5cdthunbergii
+5cubarbinodis;bulbosa;capensis;digyna;diplax;dura;eburnea;erecta;longifolia;longigluma;melicoides;microlaena;ottonis;ramosa;rehmannii;rupestris;setacea;villosa
+5ducalycina
++diplax var. diplax;diplax var. giulianettii
+>abyssinica=erecta;acuminata=Tetrarrhena acuminata;adscendens=calycina;aemula=bulbosa;aphylla=digyna;aristata=longiflora;auriculata=calycina;avenacea=Microlaena connorii;banksii=longiflora;brachylemma=longigluma;cartilaginea=capensis;caudata=Brylkinia caudata;clandestina=Leersia oryzoides;colensoi=Zotovia colensoi;contexta=Tetrarrhena juncea;deflexa=erecta;diarrhena=Microlaena tasmanica var. tasmanica;diffusa=delicatula;distichophylla=Tetrarrhena distichophylla;dodii=rupestris;drummondiana=Tetrarrhena laevis;eckloniana=longiflora;filiformis=rehmannii;geniculata=calycina;gigantea=thunbergii;hispida=Tristachya leucothrix;juncea=Tetrarrhena juncea;laevis=Tetrarrhena laevis;laxiflora=calycina;longiseta=longiflora;mnemateia=capensis;multinoda=Microlaena polynoda;nutans=calycina;oreophila=Tetrarrhena oreophila;ovata=calycina;panicea=erecta;paniciformis=erecta;paniculata=calycina;pilosa=calycina;schlechteri=brevifolia;stipoides=Microlaena stipoides;stricta=calycina;subspicata=rehmannii;tasmanica=Microlaena tasmanica;tenacissima=Tetrarrhena juncea;tenella=Sporobolus tenellus;thomsonii=Zotovia thomsonii;tricostata=rupestris;trochera=bulbosa;undulata=calycina;uniflora=setacea;uniglumis=Tetrarrhena juncea;urvilleana=longiflora;varicosa=longifolia;versicolor=calycina;virgata=thunbergii

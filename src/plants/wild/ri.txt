@@ -1,0 +1,896 @@
+=Ribes
+Mexico (Baja California Sur)
+Mexico (Sonora, Durango, Chihuahua)
+Mexico (Chihuahua)
+Mexico (Chihuahua)
+Mexico (Sonora, Chihuahua)
+Mexico (Baja California)
+Peru
+Peru
+Mexico (Puebla)
+Peru
+Peru
+Peru
+Peru
+Ecuador
+Ecuador
+Peru
+Peru
+Türkiye
+Japan (Honshu)
+NE. Iran
+Mongolia
+Mexico
+Ecuador
+Peru
+Mexico to Guatemala
+Peru
+Mexico (Guanajuato, Jalisco)
+Peru
+Mexico (Michoacán)
+Mexico (Durango)
+Mexico to Guatemala
+N. Mexico
+Mexico (Veracruz)
+C. & SW. Mexico
+China (NE. Guangxi, SW. Hunan)
+China (E. Sichuan), C. & S. Japan
+China (W. Sichuan, Guizhou, Yunnan) to Myanmar
+China (W. Sichuan)
+Japan (Hokkaido, Honshu, Shikoku)
+Tibet
+S. California to Mexico (Baja California Norte)
+NW. Venezuela to Ecuador
+Colombia
+Peru to Bolivia
+Colombia (Quindío)
+Bolivia to NW. Argentina
+Peru
+Colombia to Ecuador
+Peru to W. Bolivia
+Colombia to Ecuador
+Peru
+Peru
+Peru
+Peru to W. Bolivia
+Peru
+Bolivia
+Bolivia
+Colombia (Tolima, Cauca)
+Peru
+W. Canada to NW. U.S.A.
+S. Transcaucasus
+Kazakhstan to Siberia and N. Xinjiang
+E. Afghanistan to N. & C. China
+Europe, Morocco, NE. Türkiye to N. Iran
+C. & E. Canada to N. & C. U.S.A.
+S. Transcaucasus
+Siberia to Mongolia
+Canada to W. & C. U.S.A.
+Chile (Biobío)
+E. Türkiye to NW. Iran
+Russian Far East to N. & EC. China and N. Korea
+California
+C. & S. Chile to W. & S. Argentina
+C. & SE. U.S.A.
+E. Canada to NC. & E. U.S.A.
+SC. & S. Chile to S. Argentina
+Siberia to Russian Far East
+W. Canada to Oregon
+South Carolina to Florida
+China (E. Sichuan)
+C. & E. China to Korea, C. & S. Japan
+Russian Far East
+Taiwan
+China (Sichuan, W. Hubei, S. Shaanxi)
+N. Xinjiang
+China (E. Gansu, Shaanxi, SW. Shanxi)
+China (S. Shaanxi, W. Hubei)
+Subarctic America to NC. & E. U.S.A.
+C. Asia to Mongolia and N. Pakistan
+NE. Pakistan to C. China
+Canada to NC. & E. U.S.A.
+S. Russian Far East to N. Korea, Japan (C. Hokkaido)
+Subarctic Amercia to N. & W. U.S.A.
+China (Sichuan)
+W. Canada to W. & WC. U.S.A.
+SC. Chile
+C. Asia to Afghanistan
+China (W. Sichuan, NW. Yunnan)
+S. Russian Far East to N. China and N. Korea
+Subarctic America to U.S.A.
+California to W. Nevada
+China (S. Jilin) to N. Korea, Sakhalin to N. Japan
+Subarctic America to W. & WC. U.S.A.
+Utah to Colorado and Mexico (Coahula)
+SW. British Columbia to NW. California
+China (Sichuan, Yunnan, W. Hubei)
+Nepal to China (W. Sichuan, NW. Yunnan) and N. Myanmar
+C. & S. Chile to S. Argentina
+Russian Far East to N. & EC. China and Korea
+Oregon to N. California
+Russian Far East to Korea, Japan
+China (E. Gansu, E. Shaanxi)
+Oregon to California
+C. Asia to Mongolia and NE. Afghanistan
+SE. Canada to NC. & E. U.S.A.
+S. British Columbia to W. & WC. U.S.A.
+C. & S. China
+C. Italy, Balkan Pen. to WC. Türkiye
+California to Nevada
+Europe to Russian Far East and C. Asia
+NW. U.S.A. to Nevada
+C. Greece, Türkiye to Lebanon and China (W. Sichuan, NW. Yunnan)
+Russian Far East, N. Korea
+C. Chile
+Europe to Mongolia, Algeria
+Arizona to New Mexico
+C. Chile
+Qinghai to E. Tibet and China (W. Sichuan)
+C. & S. Chile to W. Argentina
+California to Mexico (Baja California)
+California
+E. U.S.A.
+China (NW. Yunnan to S. Shaanxi)
+W. Europe
+Sakhalin to Japan (Hokkaido, Honshu, Shikoku)
+W. Canada to California, N. Guadalupe
+Sardegna (near Oliena)
+California
+China (Sichuan, SE. Gansu)
+Japan (C. Honshu)
+Tibet to China (NW. Yunnan)
+Europe to Siberia and N. China
+S. & E. Qinghai to China (Gansu, Shaanxi, NW. Sichuan)
+Chile (Valparaíso)
+Himalaya to C. China and N. Myanmar
+C. & EC. China
+California
+China (W. Sichuan)
+C. & SC. Chile
+Siberia to N. Korea, N. & NC. Japan, Subarctic America to N. U.S.A.
+Kazakhstan
+Europe, NW. Africa, NE. Türkiye to N. Iran
+Chile (Los Lagos) to Argentina (Neuquén)
+W. U.S.A.
+California
+China (W. Sichuan, NW. Yunnan, Hubei)
+China (N. Zhejiang)
+W. Canada to W. & WC. U.S.A.
+W. Canada to Oregon
+Europe
+Europe
+Europe
+California
+Costa Rica to Panama
+S. California to Mexico (Baja California Norte)
+California to Mexico (N. Baja Caliornia)
+SE. New Mexico to W. Texas and Mexico (Sonora, Chihuahua)
+California to Mexico (Baja California Norte)
+California (Santa Catalina I.), Mexico (Baja California Norte)
+SW. Colombia to Ecuador
+Peru to Bolivia
+S. Alaska to N. California
+N. Pakistan to C. & EC. China and N. Myanmar
+Himalaya to China (W. Sichuan, NW. Yunnan)
+NW. & WC. U.S.A.
+Peru
+Peru
+Siberia to Mongolia
+S. Siberia to N. China and N. Korea
+C. & S. Oregon
+Siberia to N. Korea, Japan (C. Honshu)
+California
+Ecuador
+S. Siberia to N. China
+C. & S. Oregon to N. California
+W. Canadato W. & WC. U.S.A. and Mexico (N. Baja California)
+SC. China (to SW. Hunan)
+Siberia to Russian Far East and Inner Mongolia
+China (W. Sichuan, Hubei)
+N. & NC. Iran
+Subarctic America to N. U.S.A.
+C. Asia to SW. Siberia and N. Xinjiang
+Colombia to Venezuela
+Colombia to Ecuador
+C. Asia
+Peru
+Peru
+N. Peru
+=Richardia
+S. Peru
+C. & E. Cuba
+Trop. & Subtrop. America
+Brazil to Bolivia and NE. Argentina
+Ecuador to N. Argentina
+Peru to Bolivia
+W. Cuba
+Mexico (San Luis Potosí)
+C. & S. Brazil to Argentina (Misiones)
+SE. & S. Brazil
+Brazil to Bolivia and N. Argentina
+Bolivia
+Bolivia
+Brazil to NE. Argentina
+S. Louisiana to Mexico
+Cuba (I. de la Juventad)
+W. Cuba (incl. I. de la Juventad)
+=Richardsiella
+DR Congo to Zambia
+=Richea
+Victoria
+Tasmania
+Tasmania
+SE. NEw South Wales to Victoria
+Tasmania
+Tasmania
+Tasmania
+Tasmania
+Tasmania
+S. Tasmania
+Tasmania
+Tasmania
+=Richeria
+SE. Nicaragua to Ecuador
+Trop. America
+Colombia to Ecuador
+=Richetia
+Borneo
+Borneo (W. Sarawak)
+Borneo
+Borneo (W. Sarawak)
+W. Malesia
+Pen. Malaysia (Johore) to NE. Sumatera
+Borneo (Sarawak)
+Borneo (C. Sarawak)
+E. Sumatera
+Borneo (W. Sarawak)
+Borneo (Sarawak)
+Pen. Thailand to W. Malesia
+N. & NW. Borneo
+S. Malaya, SE. Sumatera, Borneo
+W. Malesia to Philippines (Mindanao)
+Borneo (C. Sarawak)
+Borneo (Sarawak)
+Pen. Malaysia
+Borneo (Sabah)
+Borneo
+NW. Borneo
+Pen. Thailand to W. Malesia
+Borneo
+Pen. Malaysia
+Borneo (E. Sabah, C. Sarawak)
+W. Malesia
+W. Borneo
+N. & NW. Borneo
+Pen. Malaysia (NE. Johor), Sumatera (W. Riau Is.), W. Borneo
+Borneo
+Borneo (Sarawak)
+Borneo (E. Sabah, Sakar I.)
+N. & NW. Borneo
+=Richterago
+Brazil (Brasília D.F., Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Bahia, Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Goiás, Minas Gerais)
+Brazil (Minas Gerais)
+Brazil
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+Brazil (Minas Gerais)
+=Richteria
+Kirgizstan
+Pakistan
+C. Asia
+Kirgizstan
+Kirgizstan
+Afghanistan to C. Asia
+C. Asia to W. Xinjiang
+C. Asia
+C. Asia
+NE. Afghanistan to SW. Siberia and W. Himalaya
+C. Asia
+=Richtersveldia
+N. Cape Prov.
+=Ricinocarpos
+Western Australia
+S. Northern Territory
+S. Queensland, C. New South Wales
+N. Western Australia
+N. Western Australia
+NE. Western Australia to NW. Northern Territory
+Western Australia (Windarling Range)
+SE. Queensland
+SC. Queensland
+SW. Western Australia
+SW. Western Australia
+SW. Australia
+EC. & SE. Queensland to NE. New South Wales
+S. Western Australia
+W. & S. Western Australia
+WSW. Western Australia
+E. Queensland to E. Tasmania
+WSW. Western Australia
+Queensland (Expedition Range)
+SE. Queensland to NE. New South Wales
+S. Western Australia
+SW. Australia
+SW. Australia
+WSW. Australia
+E. Queensland
+S. Western Australia
+N. Queensland
+EC. New South Wales
+S. Western Australia
+=Ricinodendron
+Trop. Africa
+=Ricinus
+NE. Trop. Africa
+=Ricoa
+Mexico
+=Ricotia
+Türkiye
+E. Aegean Is. to S. Türkiye
+Kriti
+Lebanon to N. Israel, S. Sinai ?
+S. Türkiye to Syria
+SW. Türkiye
+E. Türkiye to Transcaucasus
+SW. Türkiye (Tahtali Da.)
+SW. Türkiye (Dedegöl Da.)
+Kárpathos
+=Ridleyandra
+Pen. Malaysia (Perak)
+Pen. Malaysia (Perak)
+Pen. Malaysia
+Pen. Malaysia
+Pen. Malaysia
+Pen. Malaysia
+Pen. Thailand
+Pen. Malaysia (Perak)
+Pen. Malaysia
+Pen. Malaysia
+Thailand
+Pen. Thailand
+Pen. Malaysia (Cameron Highlands)
+Pen. Malaysia
+Pen. Malaysia
+Borneo (Kalimantan)
+Pen. Malaysia
+Borneo
+Pen. Malaysia
+Pen. Malaysia (Perak)
+Pen. Malaysia (Selangor)
+Pen. Malaysia (Perak)
+Borneo (Kalimantan)
+Pen. Malaysia
+Pen. Malaysia
+Borneo (Kalimantan)
+Borneo (Sabah, Sarawak)
+Pen. Malaysia (Perak)
+Pen. Malaysia
+Pen. Malaysia (S. Pahang, Johor)
+=Ridleyella
+New Guinea
+=Ridolfia
+Canary Is., Medit. to Arabian Pen.
+=Ridsdalea
+Thailand
+New Guinea
+Laos to Vietnam
+Vietnam
+Sumatera, Borneo
+Borneo
+Philippines
+Papua New Guinea
+Laos
+N. Thailand (Ubon Ratchathmi) to Laos
+NE. Thailand, Laos, SE. Vietnam
+China (SE. Yunnan) to NW. Vietnam
+S. Indo-China
+Sulawesi
+Philippines (Mindanao, Basilan)
+W. Malesia
+SW. Cambodia to S. Vietnam
+Papua New Guinea
+Philippines (Luzon)
+Philippines (Leyte)
+Papua New Guinea
+N. Borneo to Philippines
+Philippines (Palawan, Negros, Mindoro)
+Papua New Guinea
+Papua New Guinea
+Philippines
+S. Andaman Is.
+Indo-China to W. Malesia
+Thailand to Laos
+Sulawesi to Lesser Sunda Is.
+Myanmar to Thailand
+Laos
+S. Vietnam
+=Riedelia
+W. New Guinea
+W. New Guinea
+Papua New Guinea
+W. New Guinea
+Papua New Guinea
+W. New Guinea
+W. New Guinea
+W. New Guinea
+W. New Guinea
+W. New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+W. New Guinea
+New Guinea
+Papua New Guinea
+New Guinea
+W. New Guinea
+W. New Guinea
+Maluku to Solomon Is.
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+W. New Guinea
+W. New Guinea
+W. New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+W. New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+Papua New Guinea
+W. New Guinea
+New Guinea
+Papua New Guinea
+W. New Guinea
+New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+New Guinea
+Papua New Guinea
+W. New Guinea
+Papua New Guinea
+New Guinea
+Papua New Guinea
+New Guinea
+Papua New Guinea
+New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+New Guinea
+New Guinea
+W. New Guinea
+W. New Guinea
+W. New Guinea
+Papua New Guinea
+W. New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+Papua New Guinea
+Papua New Guinea
+New Guinea
+W. New Guinea
+New Guinea
+W. New Guinea
+Papua New Guinea
+Papua New Guinea
+Papua New Guinea
+W. New Guinea
+=Riedeliella
+Brazil to Paraguay
+Brazil (Espírito Santo)
+Brazil (Minas Gerais)
+=Riencourtia
+Suriname to French Guiana
+Brazil
+Suriname to Bolivia and Brazil
+Venezuela to Brazil and French Guiana
+Brazil
+Panama to Guyana and Brazil
+=Rigiolepis
+Sulawesi
+Borneo (Kalimantan)
+Borneo (Sarawak)
+Sumatera
+Borneo
+Borneo (Sarawak)
+Borneo (Kalimantan)
+SW. Sulawesi
+Pen. Malaysia to W. Jawa
+Borneo (Sarawak)
+Borneo (Sarawak)
+W. Borneo
+Borneo
+W. Malesia
+W. Borneo
+Borneo
+Borneo (W. Kalimantan)
+Borneo
+N. Borneo
+W. Borneo
+Sumatera
+Borneo (Sarawak)
+Borneo (Sarawak)
+Borneo (Sarawak)
+Borneo (W. & S. Kalimantan)
+Borneo (Sarawak)
+C. Borneo
+Borneo
+=Rigiopappus
+W. U.S.A.
+=Rimacactus
+Chile (Antofagasta)
+=Rimacola
+CE. New South Wales
+=Rindera
+C. Asia
+Kirgizstan
+C. Asia
+Türkiye
+C. Asia
+C. Asia
+Türkiye
+C. Asia
+Kirgizstan
+Kirgizstan
+C. Asia
+C. Asia
+Uzbekistan
+Tadzhikistan
+C. Asia
+Siberia
+C. Asia
+Syria
+C. Asia
+C. Asia
+Algeria
+SE. Türkiye to NW. & W. Iran
+W. & C. Iran
+C. & E. Türkiye
+Türkiye to NW. & W. Iran
+NW. Iran
+Afghanistan
+E. Europe to Mongolia and NW. Afghanistan
+C. Balkan Pen. to SW. Ukraine
+N. Iran
+Greece
+=Rinorea
+Cameroon
+Madagascar
+Madagascar
+Comoros
+Cameroon
+Gabon
+Queensland
+Venezuela
+Borneo (Sabah, Brunei)
+Colombia to Venezuela and Brazil (Amazonas)
+Madagascar
+Cameroon
+Gabon
+Gabon
+Panama to Colombia
+Madagascar
+Madagascar
+Colombia
+Caroline Is. (Palau)
+N. Angola
+Cameroon to Gabon
+Colombia
+Pen. Malaysia
+Colombia
+Congo
+Borneo (Brunei)
+Borneo (Kalimantan)
+Cameroon
+W. DR Congo
+Madagascar
+DR Congo
+Cameroon to Gabon
+Cameroon
+Colombia
+Brazil (Bahia, Espírito Santo)
+WC. Trop. Africa
+Cabinda
+Myanmar
+Costa Rica to Panama
+Borneo (Sarawak)
+E. DR Congo
+Cameroon
+Borneo (Sabah)
+W. DR Congo
+Madagascar
+Cabinda
+Madagascar
+Madagascar
+Gabon to Cabinda
+Cameroon
+Cameroon
+Madagascar
+São Tomé
+Cameroon
+Philippines
+Gabon to Cabinda
+Cameroon to Gabon
+Cabinda
+Colombia to Venezuela
+Caroline Is. (Palau: Peliliu)
+Madagascar
+Madagascar
+N. Vietnam, Hainan
+Cameroon
+Cameroon
+Gabon
+Colombia to Venezuela
+Cabinda
+Cameroon to Gabon
+Madagascar
+Cameroon
+WC. Trop. Africa
+Cameroon to Gabon
+Gabon to Cabinda
+Cameroon to Gabon
+Madagascar
+Cameroon
+Madagascar
+Cameroon to Gabon
+Ghana, Cameroon
+NE. Angola
+Gabon to Congo
+WC. Trop. Africa
+Cameroon to Gabon
+Mayotte, Madagascar
+Togo
+Comoros, NE. Madagascar
+China (SW. Sichuan)
+Cameroon
+Cameroon to Gabon
+E. DR Congo
+Sierra Leone to Liberia
+Indo-China to W. Malesia
+Congo
+São Tomé
+C. Gabon
+S. Trop. America
+Príncipe
+NE. DR Congo
+Liberia to Ivory Coast
+WC. Trop. Africa
+Liberia to Ivory Coast
+S. Nigeria to WC. Trop. Africa
+WC. Borneo
+W. DR. Congo
+W. Trop. Africa
+W. Trop. Africa
+WC. Trop. Africa to N. Angola
+Central African Rep.
+S. Nigeria to WC. Trop. Africa
+S. Nigeria
+W. Trop. Africa
+W. DR Congo
+Trinidad, E. Venezuela to Guianas and N. & NE. Brazil
+W. DR Congo
+W. DR Congo
+W. DR Congo
+S. Nigeria to WC. Trop. Africa
+Gabon
+Colombia
+Liberia
+SE. Kenya to Mozambique, Madagascar
+S. Somalia to Mozambique
+SW. Ethiopia
+W. & WC. Trop. Africa
+W. Trop. Africa to Tanzania
+E. Cape Prov. to KwaZulu-Natal
+Trop. & S. Africa, Madagascar
+Liberia
+Benin, WC. Trop. Africa
+China (SW. Guangxi) to Trop. Asia and Caroline Is.
+NE. DR Congo to SW. Uganda
+Trop. Africa
+Mayotte
+WC. Trop. Africa
+Ghana, DR Congo
+S. Trop. Africa
+S. Nigeria to Cameroon
+W. Trop. Africa to NW. Tanzania and Angola
+Guinea to Liberia, Cameroon to Congo
+Costa Rica to Colombia
+SE. Kenya to S. Trop. Africa
+Assam to Bangladesh, Andaman Is.
+Pen. Thailand to Papuasia
+Borneo (Sarawak)
+Trop. & S. Africa, Comoros, Madagascar
+S. Indo-China to W. & C. Malesia
+W. DR Congo
+S. Myanmar to W. Malesia
+Panama to S. Trop. America and Trinidad
+Assam to Hainan and W. Malesia
+S. Trop. America
+Indo-China to W. & C. Malesia
+Brazil (Espírito Santo)
+Colombia to Trinidad
+WC. Trop. Africa
+W. Trop. Africa to Uganda
+Liberia, S. Nigeria to WC. Trop. Africa
+S. Trop. America
+S. & SE. Colombia to S. Venezuela and Peru
+W. Trop. Africa to Cameroon
+NE. Tanzania
+Cameroon to NE. DR Congo
+Pen. Thailand to Sumatera
+S. Cameroon
+S. Venezuela to Peru
+Mayotte, Madagascar
+WC. Trop. Africa
+Mexico (Oaxaca), Costa Rica to Colombia
+São Tomé
+Gabon, E. DR Congo to SW. Uganda
+Brazil (Maranhão)
+W. South America to Brazil
+W. Trop. Africa to W. Zambia
+NE. Tanzania
+WC. Trop. Africa
+Madagascar
+Madagascar
+Madagascar
+Gabon
+Cameroon to Gabon
+S. Trop. America
+Colombia (Antioquia)
+W. Trop. Africa
+French Guiana, E. Brazil
+Brazil (W. Amazonas)
+Panama
+Guianas to Peru
+W. & WC. Trop. Africa
+Cameroon to Gabon
+Venezuela to N. Brazil
+Colombia
+Madagascar
+Costa Rica to Colombia
+Sri Lanka
+Ecuador
+Mexico (Veracruz, Oaxaca) to C. America
+EC. Cameroon to Gabon
+Cameroon to Gabon
+Venezuela to Guyana
+S. Trop. America
+Cameroon
+Cameroon to Gabon
+C. Mexico to C. America
+S. Trop. America
+Colombia
+Panama to Colombia
+S. Mexico to C. America
+Colombia
+Nigeria to WC. Trop. Africa
+SE. Brazil
+Colombia (Santander) to NW. Venezuela
+Cameroon to Gabon
+Liberia, Cameroon
+W. & WC. Trop. Africa
+N. Brazil
+Colombia (Tolima)
+SE. Colombia to Ecuador and N. Brazil
+S. Trop. America
+S. Trop. America
+Costa Rica to S. Trop. America
+French Guiana
+SE. Brazil
+Madagascar
+Indo-China
+WC. Trop. Africa
+C. America
+Madagascar
+SE. Colombia to NW. Brazil
+C. Panama to N. Peru
+=Rinzia
+C. Australia
+SW. Western Australia
+SW. Western Australia
+S. Western Australia
+SW. Australia
+S. Western Australia
+SE. Australia
+SW. Australia
+SW. Australia
+S. Western Australia
+SW. Australia
+SW. Australia
+S. Western Australia
+SW. Australia
+SW. Western Australia
+S. Western Australia
+SE. South Australia to S. New South Wales
+SW. Australia
+SW. Australia
+=Riocreuxia
+Mpumalanga
+Tanzania to S. Africa
+SW. Tanzania to N. Malawi
+Tanzania
+E. Cape Prov.
+Mpumalanga to KwaZulu-Natal
+S. Mozambique to S. Africa
+KwaZulu-Natal (Inanda)
+S. KwaZulu-Natal
+S. KwaZulu-Natal to Cape Prov.
+=Riodocea
+Brazil (SE. Bahia to Espírito Santo)
+=Ripariosida
+SE. Canada to E. U.S.A.
+=Riparoampelos
+SE. Colombia to Venezuela (Amazonas) and Peru
+=Ripogonum
+NE. & SE. Queensland to NE. New South Wales
+Papua New Guinea, N. & E. Queensland to E. Victoria
+SE. Queensland to E. New South Wales
+New Zealand
+N. & E. Queensland to CE. New South Wales
+SE. Queensland to NE. New South Wales
+=Riqueuria
+Peru
+=Risleya
+E. Himalaya to China (SE. Sichuan, NW. Yunnan, Guangxi)
+=Ristantia
+NE. Queensland
+N. Queensland
+N. & NE. Queensland
+=Ritchiea
+Angola
+NE. Angola
+Cabinda
+NE. Angola
+Cabinda
+E. DR Congo
+Central African Rep.
+DR Congo
+Angola to W. Zambia
+W. & WC. Trop. Africa
+WC. Trop. Africa to SW. Uganda
+Congo to DR Congo
+S. DR Congo
+S. DR Congo to Angola
+Trop. Africa
+Sierra Leone to Guinea
+W. & WC. Trop. Africa
+S. Nigeria to Gabon
+WC. Trop. Africa
+S. DR Congo
+Nigeria to Ethiopia and S. Trop. Africa
+DR Congo
+S. Tanzania to S. DR Congo and N. Mozambique
+=Ritonia
+Madagascar
+Madagascar
+Madagascar
+=Rivasgodaya
+Canary Is. (Gran Canaria)
+=Rivasmartinezia
+S. Spain
+NW. Spain
+=Rivea
+S. India, Sri Lanka
+Indian Subcontinent
+N. India, Nepal to Indo-China
+=Rivina
+Trop. & Subtrop. America

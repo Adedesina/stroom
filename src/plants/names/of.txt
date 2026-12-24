@@ -1,0 +1,7 @@
+=Ofaiston
+04tmonandrum
+>pauciflorum=monandrum;paucifolium=monandrum
+=Oftia
+8cdrevoluta
+8cuafricana;glabra
+>jasminum=africana;rakotosonii=Ranopisoa rakotosonii

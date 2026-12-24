@@ -9,9 +9,11 @@ import { boxOf } from './solids.js';
 import { seedOf } from './marks.js';
 import { blobOf } from './csg.js';
 import { stackNow } from './standing.js';
+import { plantIn, grownPlant, shapeOfPlan } from './plants.js';
+import { isWood } from './plantgrow.js';
 
 const FT = 0.5, clamp = (x, a, b) => Math.max(a, Math.min(b, x));      // feet to a cell of the plan
-export const canGrow = (sym) => SYMBOLS[sym]?.art?.[0] === 'tree', isGrown = (f) => !!f?.grown && f.id !== 'thumb' && canGrow(f.sym);
+export const canGrow = (sym) => SYMBOLS[sym]?.art?.[0] === 'tree', isGrown = (f) => !!f?.grown && f.id !== 'thumb' && (!!f.plant || canGrow(f.sym));
 
 // ---------- what it stands on ----------
 // the highest top of a drawn shape under x, y (inches) that a tree can stand on, up to 5 ft up; else the floor
@@ -41,12 +43,12 @@ function clearing(W, i, cx, cz, r, h, base) {
 }
 
 // ---------- the tree of a piece ----------
-export const kindOf = (f) => SYMBOLS[f.sym]?.art?.[1]?.kind || 'broad', sizesOf = (p) => { const k = kindOf(p.f), w = p.win / 12, d = p.din / 12, r = Math.min(w, d) / 2, h = (p.f.tall ?? Math.round(usualHeight({ kind: k }, k === 'hedge' ? Math.max(3, Math.min(w, d)) : 2 * r) * 12)) / 12; return k === 'hedge' ? { k, r: w / 2, d: d / 2, h } : { k, r, h }; };
+export const kindOf = (f) => (f.plant ? 'plant' : SYMBOLS[f.sym]?.art?.[1]?.kind || 'broad'), sizesOf = (p) => { const k = kindOf(p.f), w = p.win / 12, d = p.din / 12, r = Math.min(w, d) / 2, h = (p.f.tall ?? Math.round((k === 'plant' ? 2 * r : usualHeight({ kind: k }, k === 'hedge' ? Math.max(3, Math.min(w, d)) : 2 * r)) * 12)) / 12; return k === 'hedge' ? { k, r: w / 2, d: d / 2, h } : { k, r, h }; };
 const had = new Map();
 // { T, at: [x, z] feet in the plan, stand: inches over its floor, turn: quarter turns, h } ; T is the same object as long as the tree is the same
 export function treeOf(p, state) {
-  const f = p.f, { k, r, d, h } = sizesOf(p), R = p.draw, at = [(R.x + R.w / 2) * FT, (R.y + R.h / 2) * FT], stand = standAt(state, at[0] * 12, at[1] * 12), W = stackNow(), i = W ? W.levels.findIndex((l) => l.furn?.[f.id]) : -1, turn = (((p.rot ?? f.rot ?? 0) % 4) + 4) % 4, free = W ? clearing(W, i < 0 ? W.cur || 0 : i, ...at, Math.max(r, d || 0) * 1.1, h, stand / 12) : null, key = [k, r, d, h, free?.sig ? `${turn}/${free.sig}` : 0].join('|');
-  let q = had.get(f.id); if (q?.key !== key) { const may = free && (turn ? (x, y, z) => { const [a, b] = spun(turn, x, z); return free.may(a, y, b); } : free.may); q = { key, T: grow({ kind: k, r, d, h, seed: seedOf(f.id), free: free?.sig ? may : null }) }; had.delete(f.id); had.set(f.id, q); if (had.size > 400) had.delete(had.keys().next().value); }
+  const f = p.f, { k, r, d, h } = sizesOf(p), R = p.draw, at = [(R.x + R.w / 2) * FT, (R.y + R.h / 2) * FT], stand = standAt(state, at[0] * 12, at[1] * 12), W = stackNow(), i = W ? W.levels.findIndex((l) => l.furn?.[f.id]) : -1, turn = (((p.rot ?? f.rot ?? 0) % 4) + 4) % 4, free = W ? clearing(W, i < 0 ? W.cur || 0 : i, ...at, Math.max(r, d || 0) * 1.1, h, stand / 12) : null, key = [k, r, d, h, free?.sig ? `${turn}/${free.sig}` : 0, f.plant || ''].join('|');
+  let q = had.get(f.id); if (q?.key !== key) { const may = free && (turn ? (x, y, z) => { const [a, b] = spun(turn, x, z); return free.may(a, y, b); } : free.may); const P = plantIn(f), o = { r, h, seed: seedOf(f.id), free: free?.sig ? may : null }; q = { key, T: P ? grownPlant(P.F, o) : grow({ kind: k, d, ...o }) }; had.delete(f.id); had.set(f.id, q); if (had.size > 400) had.delete(had.keys().next().value); }
   return { T: q.T, at, stand, turn, h };
 }
 export const spun = (n, x, z) => [[x, z], [-z, x], [-x, -z], [z, -x]][n];
@@ -62,8 +64,8 @@ function tube(L) {
 // its limbs, and its crown as one soft body round all its leaves: { wood: [mesh], crown: mesh or null }, inches, the foot of the trunk at 0, z up
 export function solidsOf(T) {
   if (solid.has(T)) return solid.get(T); const up = (m) => ({ v: m.v.map(([x, y, z]) => [x * 12, z * 12, y * 12]), t: m.t.map(([a, b, c]) => [a, c, b]) }), thick = T.limbs.map((L) => Math.max(...L.map((p) => p[3]))), least = Math.max(0.035, Math.max(0, ...thick) * 0.16);
-  const wood = T.limbs.filter((L, i) => thick[i] >= least).map((L) => { const n = L.findIndex((p) => p[3] < least * 0.6); return n > 1 ? L.slice(0, n + 1) : L; }).map((L) => L.filter((p, i) => !i || i === L.length - 1 || i % 2 === 0)).filter((L) => L.length > 1).map((L) => up(tube(L)));
-  let crown = null; const P = T.leaves.map((l) => [l.p[0] + l.d[0] * l.s * 0.5, l.p[1] + l.d[1] * l.s * 0.5, l.p[2] + l.d[2] * l.s * 0.5]);
+  const herb = T.F && !T.wood && !T.ribs, wood = (herb ? [] : T.limbs).filter((L, i) => thick[i] >= least).map((L) => { const n = L.findIndex((p) => p[3] < least * 0.6); return n > 1 ? L.slice(0, n + 1) : L; }).map((L) => L.filter((p, i) => !i || i === L.length - 1 || i % 2 === 0)).filter((L) => L.length > 1).map((L) => up(tube(L)));
+  let crown = null; const P = (T.F && T.leaves.length < 400 ? [0.2, 0.45, 0.7, 0.95] : [0.5]).flatMap((t) => T.leaves.map((l) => [l.p[0] + l.d[0] * l.s * t, l.p[1] + l.d[1] * l.s * t, l.p[2] + l.d[2] * l.s * t]));
   if (P.length > 20) {
     const lo = [0, 1, 2].map((k) => Math.min(...P.map((p) => p[k]))), hi = [0, 1, 2].map((k) => Math.max(...P.map((p) => p[k]))), big = Math.max(...hi.map((x, k) => x - lo[k])), e = big / 15, q = e * 1.45, n = hi.map((x, k) => Math.ceil((x - lo[k] + 2 * q) / e) + 2), o = lo.map((x) => x - q - e / 2), F = new Float32Array(n[0] * n[1] * n[2]), ix = (a, b, c) => (c * n[1] + b) * n[0] + a;
     for (const p of P) { const c = p.map((x, k) => (x - o[k]) / e), m = Math.ceil(q / e); for (let z = Math.floor(c[2]) - m; z <= c[2] + m; z++) for (let y = Math.floor(c[1]) - m; y <= c[1] + m; y++) for (let x = Math.floor(c[0]) - m; x <= c[0] + m; x++) { if (x < 0 || y < 0 || z < 0 || x >= n[0] || y >= n[1] || z >= n[2]) continue; const s = ((x - c[0]) ** 2 + (y - c[1]) ** 2 + (z - c[2]) ** 2) * (e / q) ** 2; if (s < 1) F[ix(x, y, z)] += (1 - s) ** 2; } }
@@ -81,6 +83,7 @@ export function treeSolids(p, state) {
 // what the plan draws of it, in the piece's own inches (u, v from its corner, not turned): the edge of the crown, the limbs that carry it, its stems where the plan is cut, 4 ft up
 const seen = new WeakMap();
 export function marksOf(T, w, d, cut = 4) {
+  if (T.F && !(isWood(T.F.form) && T.h > 5 && T.F.form !== 'vine')) return shapeOfPlan(T, w, d);
   const was = seen.get(T); if (was?.w === w && was.d === d) return was.o; const c = [w / 2, d / 2], to = (x, z) => [c[0] + x * 12, c[1] + z * 12], N = 64, far = new Float64Array(N), o = [], L = T.leaves.length ? T.leaves.map((l) => [l.p[0] + l.d[0] * l.s, l.p[2] + l.d[2] * l.s]) : T.limbs.map((q) => [q[q.length - 1][0], q[q.length - 1][2]]);
   for (const [x, z] of L) { const a = Math.floor(((Math.atan2(z, x) / (Math.PI * 2) + 1) % 1) * N), r = Math.hypot(x, z); for (const k of [-1, 0, 1]) far[(a + k + N) % N] = Math.max(far[(a + k + N) % N], r * (k ? 0.965 : 1)); }
   const edge = Array.from({ length: N }, (_, i) => { const r = 0.25 * far[(i + N - 1) % N] + 0.5 * far[i] + 0.25 * far[(i + 1) % N], a = ((i + 0.5) / N) * Math.PI * 2; return to(r * Math.cos(a), r * Math.sin(a)); });

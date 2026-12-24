@@ -1,0 +1,24 @@
+=Eadesia
+>anthocercidea=Cyphanthera anthocercidea
+=Eaplosia
+>longifolia=Baptisia alba;ovata=Baptisia simplicifolia
+=Earina
+1xtautumnalis;mucronata
+1xuaestivalis
+1xwsigmoidea;valida
+5jsfloripecten
+5owdeplanchei
+>alba=autumnalis;brousmichei=valida;crassicaulis=deplanchei;laxior=valida;plana=valida;quadrilobata=mucronata;samoensiana=valida;suaveolens=autumnalis
+=Earleocassia
+>argentea=Senna argentea;arida=Senna arida;bauhinioides=Senna bauhinioides;confinis=Senna confinis;covesii=Senna covesii;crotalarioides=Senna crotalarioides;demissa=Senna demissa;durangensis=Senna durangensis;lindheimeriana=Senna lindheimeriana;roemeriana=Senna roemeriana;vogeliana=Senna crotalarioides
+=Earlia
+>excelsa=Graptophyllum excelsum
+=Eastwoodia
+---elegans
+=Eastwoodiella
+5otcalifornica
+=Eatonella
+---nivea
+>congdonii=Monolopia congdonii
+=Eatonia
+>annua=Sphenopholis obtusata;aristata=Sphenopholis filiformis;densiflora=Sphenopholis obtusata;dudleyi=Sphenopholis nitida;filiformis=Sphenopholis filiformis;glabra=Sphenopholis nitida;hybrida=Sphenopholis filiformis;intermedia=Sphenopholis intermedia;longiflora=Sphenopholis intermedia;nitida=Sphenopholis nitida;obtusata=Sphenopholis obtusata;pensylvanica=Sphenopholis nitida;pubescens=Sphenopholis obtusata;purpurascens=Panicum virgatum;robusta=Sphenopholis obtusata;× pallens=Sphenopholis × pallens

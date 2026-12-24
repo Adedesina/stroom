@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Studio in the real planner, driven as a person would: mouse and keys only, then the drawing itself is read to see what happened.
 Run: ~/.venvs/stroom-e2e/bin/python tests/studio/run.py [ids]      The rooms used here are labelled test data, not real buildings."""
-import json, math, os, socket, subprocess, sys, time, traceback, urllib.request
+import json, math, os, re, socket, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]; SHOTS = Path(os.environ.get('SHOTS', '/tmp/studio-shots')); SHOTS.mkdir(parents=True, exist_ok=True); TESTS = {}
@@ -2080,6 +2080,82 @@ def t(a):
     a.ev("(__rg.commit({ t: 'addWall', id: 'k', x1: 20, y1: 0, x2: 20, y2: 20 }), 0)"); again(s0); s1 = made(); o['a wall makes it again'] = s1 > s0 or [s0, s1]; a.ev("(__rg.commit({ t: 'moveFurn', id: 'f', x: 25, y: 14, rot: 1 }), 0)"); again(s1); s2 = made(); o['a piece moved too'] = s2 > s1 or [s1, s2]; a.ev('(__rg.ui.sun = { season: 2, minutes: 900 }, __rg.recompute(), 0)'); again(s2); s3 = made(); o['and the sun'] = s3 > s2 or [s2, s3]; calm()
     d = a.ev('''async () => { const v = __rg.v3d, c = document.querySelector('#view3d canvas'), g = document.createElement('canvas'), take = () => { g.width = c.width; g.height = c.height; const x = g.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0); return x.getImageData(0, 0, g.width, g.height).data; }, p = take(), sun = v.scene.children.find((q) => q.isDirectionalLight && q.castShadow), m = sun.shadow.map; m.dispose(); sun.shadow.map = null; v.bump(); await new Promise((r) => setTimeout(r, 3000)); const q = take(); let d = 0, ink = 0; for (let i = 0; i < p.length; i += 4) { if (Math.abs(p[i] - q[i]) > 8) d++; if (p[i] < 120) ink++; } return [d, ink]; }''')
     o['the shadow is right'] = d[0] < 40 and d[1] > 500 or d; a.shot('SR99'); return yes(o)
+
+
+# ---- the plant library, a plant beside a person, plants in the drawing (src/plants.js, plantbook.js, plantgrow.js, plantpic.js, src/studio/flora.js): SR103 to SR110 ----
+def plants_for(a, q): a.p.is_visible('#shQ') or a.tool('furniture'); a.p.fill('#shQ', q); a.w(900); return a.p.eval_on_selector_all('.pc.pl .nm', 'L => L.map((e) => e.innerText.replace(/\\n/g, " | "))')
+def put_plant(a, q, at, size=None): plants_for(a, q); a.p.locator('.pc.pl').first.click(); a.p.wait_for_selector('.fl-pic svg .sz'); b = a.p.locator('.fl-size' + (f'[data-size={size}]' if size else '')); b.last.click(); x, y = a.at(*at); a.p.mouse.move(x, y, steps=4); a.w(150); a.p.mouse.click(x, y); a.w(400)
+def out_far(a): a.p.mouse.move(720, 420); [(a.p.mouse.wheel(0, 300), a.w(60)) for _ in range(3)]; a.w(300)
+
+
+@test('SR103', 'Any name finds the plant in the box the furniture is found with: everyday, botanical, an old name, a letter wrong; a garden variety keeps its own name; a name nobody knows is asked how it grows')
+def t(a):
+    a.reset(ROOM); o = {}; L = plants_for(a, 'red maple'); o['everyday name'] = L[0].startswith('Red maple | Acer rubrum') or L[:3]; L = plants_for(a, 'quercus alb'); o['botanical name'] = 'Quercus alba' in L[0] or L[:3]
+    L = plants_for(a, 'Rosmarinus officinalis'); o['its old name finds it, and says so'] = 'Salvia rosmarinus' in L[0] and 'was Rosmarinus officinalis' in L[0] or L[:3]; L = plants_for(a, 'jappanese mapel'); o['a letter wrong'] = 'Japanese maple' in ' '.join(L[:3]) and 'Did you mean' .lower() in a.ev("document.querySelector('.gh.fl').textContent").lower() or L[:3]
+    L = plants_for(a, "Acer palmatum 'Dejs Gold'"); o['an unlisted variety keeps its name'] = any("'Dejs Gold'" in q for q in L) or L[:3]; L = plants_for(a, 'zzqxvv'); o['a name nobody knows is not a dead end'] = len(L) >= 20 or L; a.shot('SR103-kinds')
+    L = plants_for(a, 'evergreen hedge'); o['by what it is like'] = len(L) > 10 or L; L = plants_for(a, 'sofa'); o['the furniture is still found first'] = 'Sofa' in a.p.locator('.pc').first.inner_text() or L; plants_for(a, 'lavender'); a.shot('SR103'); return yes(o)
+
+
+@test('SR104', "Every name on Kew's list is there and grows: hundreds picked at random open with a form, a size and leaves, and none has a number that is not one")
+def t(a):
+    a.reset(ROOM); r = a.ev("""async () => { const B = await import('/src/plantbook.js'), G = await import('/src/plantgrow.js'), X = await import('/src/plantfacts.js'), I = await B.about(); let g = 20261224; const rnd = () => ((g = (g * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff), bad = [], L = await B.sample(360, rnd); let n = 0, grew = 0;
+      for (const name of L) { const p = await B.plant(name); if (!p || !(p.h > 0) || !(p.w > 0) || !G.FORM_NAMES.includes(p.line.split('|')[0]) || !p.from) { bad.push([name, p && p.line, p && p.h]); continue; } n++; if (n % 6) continue; const S = B.sizes(p), s = S[S.length - 1], T = G.growPlant(X.facts(p.line), { r: Math.max(0.05, s.w / 2), h: Math.max(0.05, s.h), seed: n, light: true }); if (![...T.leaves, ...T.flowers].every((l) => l.p.concat(l.d, l.s).every(Number.isFinite)) || !T.limbs.flat(2).every(Number.isFinite) || !(T.leaves.length + T.limbs.length)) bad.push([name, 'grew wrong', p.line]); grew++; } return { species: I.species, asked: L.length, n, grew, bad: bad.slice(0, 4) }; }""")
+    return yes({"all of Kew's list": r['species'] > 360000 or r['species'], 'every one of them has a form and a size': r['n'] == r['asked'] >= 350 or r, 'they grow': r['grew'] >= 55 and not r['bad'] or r['bad']})
+
+
+@test('SR105', 'A plant is drawn beside a person at the same scale, only at sizes it reaches: an oak young, medium and full grown; a click on a size, then on the plan, puts that size there, and one undo takes it back')
+def t(a):
+    a.reset(ROOM); out_far(a); o = {}; plants_for(a, 'white oak'); a.p.locator('.pc.pl').first.click(); a.p.wait_for_selector('.fl-pic svg .sz'); a.shot('SR105'); sz = a.p.eval_on_selector_all('.fl-size', 'L => L.map((e) => [e.dataset.size, e.innerText])'); o['three sizes'] = [q[0] for q in sz] == ['young', 'usual', 'full'] or sz
+    m = a.ev("(() => { const S = document.querySelector('.fl-pic svg'), k = S.getScreenCTM().a, who = S.querySelector('.who').getBoundingClientRect(), f = [...S.querySelectorAll('.sz')].map((g) => g.querySelector('g').getBoundingClientRect().height / k); return { who: who.height / k, f }; })()"); hs = [float(re.search(r'([\d.]+) ft high', q[1]).group(1)) for q in sz]
+    o['the person is 5 ft 8 in of the same feet'] = abs(m['who'] - 5.667) < .12 or m; o['and each tree as tall as it says'] = all(abs(d - h) < h * .16 for d, h in zip(m['f'], hs)) or [m, hs]
+    a.p.locator('.fl-size[data-size=full]').click(); x, y = a.at(-20, -30); a.p.mouse.move(x, y, steps=4); a.w(150); a.p.mouse.click(x, y); a.w(500); f = [*a.st('furn').values()]; o['it stands there, as tall as it said'] = len(f) == 1 and abs(f[0]['tall'] / 12 - hs[2]) < 1 and f[0]['plant'].startswith('Quercus alba|') or f
+    a.key('Control+z'); a.w(300); o['one undo'] = a.n('furn') == 0; plants_for(a, 'lavender'); q = a.ev("async () => { const B = await import('/src/plantbook.js'), out = []; for (const n of ['Lavandula angustifolia', 'Buxus sempervirens', 'Acer palmatum', 'Lithops aucampiae']) { const p = await B.plant(n); out.push([n, B.sizes(p).map((s) => s.h), Math.max(p.h, p.most)]); } return out; }")
+    o['no size taller than it grows'] = all(max(s) <= m * 1.03 + .1 for _, s, m in q) or q; o['a low one is not offered tall'] = len(q[3][1]) == 1 or q[3]; return yes(o)
+
+
+@test('SR106', 'View in 3D shows the same plant beside the same person, turns when dragged, and the button goes back to the drawing')
+def t(a):
+    a.reset(ROOM); o = {}; plants_for(a, 'bigleaf hydrangea'); a.p.locator('.pc.pl').first.click(); a.p.wait_for_selector('.fl-pic svg .sz'); a.p.get_by_text('View in 3D').click(); a.p.wait_for_selector('.pl3'); a.w(1200); SEEN = "(() => { const F = __rg.studio.lib.flora, i = new Image(), u = F.stage.shot(); return new Promise((r) => { i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let green = 0, blue = 0, grey = 0, sum = 0; for (let k = 0; k < d.length; k += 16) { const [r, g, b, a] = [d[k], d[k + 1], d[k + 2], d[k + 3]]; if (a < 200) continue; if (g > r + 12 && g > b + 12) green++; else if (b > r + 18) blue++; else if (Math.abs(r - g) < 14 && Math.abs(g - b) < 14) grey++; sum = (sum * 31 + r + g + b) | 0; } r({ green, blue, grey, sum }); }; i.src = u; }); })()"
+    q = a.ev(SEEN); a.shot('SR106'); o['leaves, flowers and a person'] = q['green'] > 800 and q['grey'] > 300 and q['blue'] + q['green'] > 1500 or q; b = a.p.locator('.pl3').bounding_box(); a.p.mouse.move(b['x'] + 200, b['y'] + 200); a.p.mouse.down(); a.p.mouse.move(b['x'] + 320, b['y'] + 210, steps=5); a.p.mouse.up(); a.w(300); o['it turns'] = a.ev(SEEN)['sum'] != q['sum']
+    a.p.get_by_text('Back to the drawing').click(); a.p.wait_for_selector('.fl-pic svg .sz'); o['and back'] = a.p.locator('.pl3').count() == 0; a.key('Escape'); a.w(200); o['Esc goes back to the list'] = a.p.is_visible('#shQ') and a.p.locator('.pc.pl').count() > 0; return yes(o)
+
+
+@test('SR107', 'A plant is in the drawing like anything else: in plan, 3D, elevation and IFC with its botanical name, and the drawing opens again with its plants when the library cannot be reached')
+def t(a):
+    a.reset(ROOM); out_far(a); o = {}; put_plant(a, 'red maple', (-30, 10)); put_plant(a, 'coconut palm', (66, 10)); put_plant(a, 'monstera', (8, 8)); a.key('Escape'); a.key('Escape'); f = a.st('furn'); o['three plants'] = len(f) == 3 and all(q.get('plant') for q in f.values()) or f; a.p.mouse.move(700, 20); a.w(300); a.shot('SR107-plan')
+    o['nothing wrong with them outside or in'] = not [c for c in a.ev("__rg.A.checks.filter((c) => c.furn && c.kind === 'geometry').map((c) => c.msg)")] or a.ev("__rg.A.checks.filter((c) => c.furn).map((c) => c.msg)"); a.key('3'); a.p.wait_for_function('() => __rg.ui.in3d && __rg.v3d'); a.w(2500); a.shot('SR107-3d')
+    ifc = a.ev("async () => { const I = await import('/src/ifc.js'); return Object.keys(I); }"); a.key('1'); a.w(300); a.p.click('#sMore'); a.w(200); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(300)
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    p = SHOTS / 'SR107.ifc'; d.value.save_as(p); T = p.read_text(errors='ignore'); o['the names are in the IFC'] = all(k in T for k in ('Acer rubrum', 'Cocos nucifera', 'Red maple', 'VEGETATION')) or ifc; a.key('Escape'); a.w(300)
+    stop = lambda r: r.abort(); a.ctx.route('**/src/plants/**', stop); was = a.ev("async () => { const { treeOf } = await import('/src/trees.js'); return __rg.A.furn.map((p) => { const q = treeOf(p, __rg.state); return [p.f.id, q.T.leaves.length, +q.h.toFixed(3)]; }).sort(); }")
+    try: a.w(1200); a.p.reload(); a.p.wait_for_function('() => window.__rg && __rg.A && __rg.studio && Object.keys(__rg.state.furn).length === 3', timeout=20000); a.w(400); o['opens the same without the library'] = a.ev("async () => { const { treeOf } = await import('/src/trees.js'); return __rg.A.furn.map((p) => { const q = treeOf(p, __rg.state); return [p.f.id, q.T.leaves.length, +q.h.toFixed(3)]; }).sort(); }") == was or was
+    finally: a.ctx.unroute('**/src/plants/**', stop)
+    a.errors[:] = [e for e in a.errors if 'fetch' not in e.lower()]; return yes(o)
+
+
+@test('SR108', "A placed plant's card has its name, crown and height, and opens its sizes: a click changes it where it stands. The time of year is one choice for all plants: green, red in autumn, bare in winter, and it is saved")
+def t(a):
+    a.reset(ROOM); out_far(a); o = {}; put_plant(a, 'red maple', (-30, 10), 'usual'); a.key('Escape'); a.key('Escape'); f0 = [*a.st('furn').values()][0]; x, y = a.at(-30, 10); a.p.mouse.click(x, y); a.w(500); t = a.p.locator('.ins').inner_text(); o['card'] = all(k in t for k in ('Red maple', 'Acer rubrum', 'Crown', 'Height')) or t
+    a.p.get_by_label('Its sizes beside a person').click(); a.p.wait_for_selector('.fl-pic svg .sz'); a.p.locator('.fl-size[data-size=young]').click(); a.w(400); f1 = [*a.st('furn').values()][0]; mid = lambda f: (f['x'] + f['w'] / 12, f['y'] + f['d'] / 12); o['young now, and in the same place'] = f1['tall'] < f0['tall'] / 2 and max(abs(p - q) for p, q in zip(mid(f0), mid(f1))) < .6 or [f0, f1]
+    a.p.locator('.fl-size[data-size=full]').click(); a.w(300); a.key('Escape'); a.key('Escape'); a.key('Escape'); a.key('3'); a.p.wait_for_function('() => __rg.ui.in3d && __rg.v3d'); a.w(1500)
+    COL = "(() => { const out = {}; __rg.v3d.scene.traverse((m) => { if (m.isMesh && m.geometry.attributes.color && m.geometry.attributes.position.count > 4000) { const c = m.geometry.attributes.color.array; let r = 0, g = 0; for (let i = 0; i < c.length; i += 4) { r += c[i]; g += c[i + 1]; } out.red = r > g; out.n = (out.n || 0) + 1; } }); return out; })()"; g = a.ev(COL); o['green'] = g.get('red') is False or g
+    a.p.get_by_role('radio', name='Autumn').click(); a.w(900); g = a.ev(COL); a.shot('SR108-autumn'); o['red in autumn'] = g.get('red') is True or g; a.p.get_by_role('radio', name='Winter').click(); a.w(900); g = a.ev(COL); o['bare in winter'] = not g or g; a.shot('SR108-winter'); o['saved with the drawing'] = a.ev('__rg.state.site.season') == 1; a.key('Control+z'); a.w(500); o['one undo'] = a.ev('__rg.state.site.season') == 10; return yes(o)
+
+
+@test('SR109', 'A plant dragged from the shelf goes straight to the plan at its usual size, favourites and recent keep plants, and the shelf stays quick while its pictures are drawn')
+def t(a):
+    a.reset(ROOM); out_far(a); o = {}; plants_for(a, 'english lavender'); b = a.p.locator('.pc.pl').first.bounding_box(); x, y = a.at(-20, 6); a.p.mouse.move(b['x'] + 40, b['y'] + 40); a.p.mouse.down(); a.p.mouse.move(b['x'] + 60, b['y'] + 10, steps=3); a.p.mouse.move(x, y, steps=8); a.w(150); a.p.mouse.up(); a.w(400); f = [*a.st('furn').values()]; o['dragged onto the plan'] = len(f) == 1 and f[0]['plant'].startswith('Lavandula angustifolia') or f
+    a.key('Escape'); a.w(200); plants_for(a, 'coconut palm'); a.p.locator('.pc.pl .fv').first.click(); a.p.locator('#shFav').click() if a.p.locator('#shFav').count() else a.p.locator('.shelf [aria-label^=Favorite]').first.click(); a.w(300)
+    k = a.ev("JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes('plants')))"); o['kept'] = 'Cocos nucifera' in k and 'Lavandula angustifolia' in k or k[:300]
+    ms = a.ev("async () => { const B = await import('/src/plantbook.js'), T = []; await B.find('oak'); for (const q of ['m', 'ma', 'map', 'mapl', 'maple', 'rosa rug', 'hydrang', 'blue flowers', 'picea', 'tomato']) { const t = performance.now(); await B.find(q); T.push(performance.now() - t); } return T.map(Math.round); }"); o['found while you type'] = sorted(ms)[len(ms) // 2] < 60 and max(ms) < 400 or ms; return yes(o)
+
+
+# measured on the version before the plant library (commit d63a4a3)
+TREES_BEFORE = {'tree_round': [615, 69, -1414699860], 'tree_conifer': [6470, 117, 1711373310], 'tree_palm': [800, 17, -510004322], 'tree_willow': [1152, 51, 65507435], 'tree_cypress': [3812, 1, -1381617947], 'tree_multi': [1015, 108, -71611011], 'tree_acacia': [859, 94, 198072333], 'shrub': [2219, 163, -53842979], 'hedge': [4766, 16, -1789203989]}
+@test('SR110', 'The trees that were there before are the very same: their crowns, limbs and leaves have not moved')
+def t(a):
+    a.reset(ROOM); r = a.ev("""async () => { const { treeOf } = await import('/src/trees.js'), out = {}; for (const sym of ['tree_round', 'tree_conifer', 'tree_palm', 'tree_willow', 'tree_cypress', 'tree_multi', 'tree_acacia', 'shrub', 'hedge']) { const f = { id: 'k' + sym, type: 'block', sym, grown: true, x: 0, y: 0, rot: 0, w: 192, d: 192, tall: 240, name: sym }; try { const { T } = treeOf({ f, win: 192, din: 192, draw: { x: 0, y: 0, w: 32, h: 32 } }, __rg.state); let s = 0; for (const l of T.leaves) for (const v of [...l.p, ...l.d, l.s]) s = (s * 31 + Math.round(v * 1e4)) | 0; for (const q of T.limbs) for (const p of q) for (const v of p) s = (s * 31 + Math.round(v * 1e4)) | 0; out[sym] = [T.leaves.length, T.limbs.length, s]; } catch (e) { out[sym] = String(e).slice(0, 80); } } return out; }""")
+    return yes({'the same': r == TREES_BEFORE or r})
 
 
 def main():

@@ -1,0 +1,39 @@
+# Plants
+
+Every plant with a name can be found in Stroom, seen beside a person, turned in 3D and put in a drawing. This page says where the names and the numbers come from, and how to add to them.
+
+## Where it comes from
+
+- **Names, families, how each lives, its climate and where it grows wild:** Govaerts R (ed.). 2026. *WCVP: World Checklist of Vascular Plants*. Facilitated by the Royal Botanic Gardens, Kew. <https://doi.org/10.34885/nswv-8994>. Version 16 of 4 June 2026, licence CC BY, taken from the `rWCVPdata` repository on GitHub. 365,810 accepted species in 14,138 genera and 456 families, and 597,717 names they had before. Stroom shows this credit in the plant list.
+- **Form, leaf, flower, season and size:** rows of our own (`tools/plants/rows`), written from general knowledge by a team of agents and checked by machine for form and for impossible sizes. **Recalled, to verify.** They are typical sizes, not a promise: the sheet of each plant says so.
+- **Not used:** Trefle's database. Its licence (ODbL) asks that everything built on it is shared the same way.
+
+A plant without a row of its own is grown from its genus, or from its family, together with what Kew says of how it lives. The sheet says which: "It is grown from what is usual for Acer".
+
+## A row
+
+    botanical name | everyday names | form | leaf | leaf in | keeps | green | fall | flower | colour | bloom | height | width | full height | pace | bark | uses
+
+Seventeen fields, `|` between them. Lengths of a plant are in feet, of a leaf in inches. `keeps`: D bare in winter, E evergreen, S in between. `bloom`: months in the north, `4-5`. Forms, leaves and flowers are the names in `src/plantgrow.js` and `src/plantleaf.js`. A garden variety has its name in single quotes: `Acer palmatum 'Bloodgood'`.
+
+## Adding one
+
+Add its row to a file in `tools/plants/rows`, then:
+
+    python3 tools/build_plants.py KEW tools/plants/rows
+
+`KEW` is a folder with the checklist as two tables, `species.pkl` and `names.pkl`. The tool counts what it wrote and names every row it had to leave out.
+
+## In the app
+
+| File | What it does |
+|---|---|
+| `src/plants/` | the list itself, in small files: only those a search needs are loaded |
+| `src/plantbook.js` | finds a plant by any name, and says at which sizes it exists |
+| `src/plantfacts.js` | reads the facts, and what they mean in a month of the year |
+| `src/plantgrow.js`, `plantleaf.js` | grow it: limbs, leaves, flowers |
+| `src/plantpic.js` | draws it, beside a person 5 ft 8 in tall, on the same ground and in the same feet |
+| `src/plants.js`, `plantplan.js` | a plant in a drawing: its piece, and its sign in the plan |
+| `src/studio/flora.js`, `plant3d.js` | the shelf, the sheet of one plant, and View in 3D |
+
+A drawing keeps the facts of its own plants in one line each, so it opens the same without the list, and also when the list has changed.

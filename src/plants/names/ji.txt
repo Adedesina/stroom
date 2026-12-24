@@ -1,0 +1,8 @@
+=Jimensia
+>formosana=Bletilla formosana;kotoensis=Bletilla formosana;morrisonicola=Bletilla formosana;nervosa=Bletilla striata;ochracea=Bletilla ochracea;scopulorum=Pleione scopulorum;sinensis=Mengzia foliosa;striata=Bletilla striata;szetschuanica=Bletilla formosana;yunnanensis=Bletilla formosana
+=Jinsejie
+>komarovii=Cardamine komarovii;violacea=Cardamine violacea
+=Jirasekia
+>alpina=Lysimachia tenella;alternifolia=Lysimachia amoena;crassifolia=Lysimachia tyrrhenia;tenella=Lysimachia tenella
+=Jirawongsea
+>alba=Boesenbergia alba;burttii=Boesenbergia burttii;laotica=Boesenbergia laotica

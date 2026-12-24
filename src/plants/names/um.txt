@@ -1,0 +1,21 @@
+=Umbellulanthus
+>floribundus=Triaspis mooreana
+=Umbellularia
+9atcalifornica
+>parvifolia=Litsea parvifolia
+=Umbilicus
+--ualbido-opacus;mirus;patens;schmidtii
+1xmbotryoides
+5cttropaeolifolius
+95dpaniculiformis
+95tchloranthus;heylandianus;horizontalis;intermedius;luteus;parviflorus;rupestris
+95uchoripetalus;citrinus;gaditanus
+>aetneus=rupestris;affinis=Sedum alberti;aizoon=Chaloupkaea aizoon;alpestris=Rosularia alpestris;chrysanthus=Chaloupkaea chrysantha;coutinhoi=heylandianus;cyprius=Rosularia globulariifolia subsp. globulariifolia;deflexus=rupestris;denticulatus=Orostachys fimbriata;elymaiticus=Rosularia elymaitica;erectus=luteus;erubescens=Orostachys spinosa;ferganicus=Cotyledon ferganica;fimbriatus=Orostachys fimbriata;gendjnamensis=Rosularia sempervivum subsp. persica;giganteus=gaditanus;glaber=Rosularia glabra;globulariifolius=Rosularia globulariifolia;haussknechtii=Rosularia haussknechtii;hispidus=Sedum mucizonia;lampusae=Sedum lampusae;lassithiensis=luteus;leucanthus=Orostachys thyrsiflora;libanoticus=Rosularia sempervivum subsp. libanotica;lievenii=Pseudosedum lievenii;linearifolius=Rhodiola semenovii;lineatus=Rosularia lineata;lineolatus=intermedius;linifolius=Rhodiola semenovii;malacophyllus=Orostachys malacophylla;maroccanus=horizontalis;mexicanus=Sedum goldmanii;micranthus=patens;microstachyus=Sedum microstachyum;multicaulis=Pseudosedum multicaule;neglectus=rupestris;oppositifolius=Chiastophyllum oppositifolium;oreades=Sedum oreades;oxypetalus=tropaeolifolius;pallidiflorus=Rosularia globulariifolia subsp. pallidiflora;pallidus=Chaloupkaea aizoon;paniculatus=Rosularia radicosa;pendulinus=rupestris;persicus=Rosularia sempervivum subsp. persica;pestalozzae=Rosularia sempervivum subsp. pestalozzae;platyphyllus=Rosularia platyphylla;praealtus=heylandianus;pubescens=Prometheum pilosum;pulvinatus=Rosularia platyphylla;radicans=Rosularia rosulata;radiciflorus=Rosularia sempervivum subsp. persica;ramosissimus=Orostachys fimbriata;rodriguezii=horizontalis;samium=Rosularia serrata;sedoides=Sedum candolleanum;semenovii=Rhodiola semenovii;semiensis=Afrovivella semiensis;sempervivum=Rosularia sempervivum;serpentinicus=Chaloupkaea serpentinica;serratus=Rosularia serrata;sessilis=Sedum candolleanum;simplex=rupestris;spathulatus=Sedum oreades;spinosus=Orostachys spinosa;sprunerianus=parviflorus;stamineus=Orostachys malacophylla var. malacophylla;stevenii=Pseudosedum lievenii;strangulatus=heylandianus;subspicatus=Rosularia subspicata;subulatus=Sedum subulatum;thyrsiflorus=Orostachys thyrsiflora;tuberculosus=Tylecodon grandiflorus;turkestanicus=Rosularia turkestanica;umbilicatus=rupestris;vulgaris=rupestris;winkleri=Sedum hirsutum subsp. baeticum
+=Umbraculum
+>corniculatum=Aegiceras corniculatum
+=Umbraria
+--wmicrophylla;veronicoides
+=Umsema
+>mucronata=Pontederia cordata;obtusifolia=Pontederia cordata
+=Umtiza
+9aulisteriana

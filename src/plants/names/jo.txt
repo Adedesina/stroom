@@ -1,0 +1,153 @@
+=Joachima
+>phalaroides=Beckmannia eruciformis
+=Joannegria
+>brizoides=Lintonia brizoides;melicoides=Chloris nutans
+=Joannesia
+9awheveoides;princeps
+>insignis=Chuquiraga jussieui;insolita=princeps
+=Jobalboa
+>aberdarica=Apodytes dimidiata
+=Jobaphes
+>virgatus=Aphyllocladus denticulatus var. denticulatus
+=Jobinia
+--smazzuchii;umbellata
+--wbalslevii;campii;canoi;chlorantha;grandis;peruviana
+0ystarmensis
+0yusamuelssonii;tiarata;trifurcata
+0ywformosa;neei;streptantha
+1gweulaxiflora
+1psconnivens;fontellana;hatschbachii;latipes;lindbergii;longicoronata
+1puparanaensis
+1pwschizocorona
+1suglossostemma
+>furcata=lindbergii;hernandifolia=connivens;lutziae=grandis
+=Jocaste
+>purpurea=Maianthemum purpureum
+=Jodina
+7zsrhombifolia
++rhombifolia subsp. delasotae;rhombifolia subsp. rhombifolia
+>bonariensis=rhombifolia subsp. delasotae;cuneifolia=Trichilia aquifolia;ruscifolia=rhombifolia subsp. delasotae
+=Jodrellia
+>fistulosa=Bulbine fistulosa;macrocarpa=Bulbine macrocarpa;migiurtina=Bulbine migiurtina
+=Johanneshowellia
+04tcrateriorum;puberula
+=Johannesteijsmannia
+5cwaltifrons;lanceolata;magnifica
+8cwperakensis
+=Johannia
+>brasiliensis=Dasyphyllum brasiliense;excelsa=Archidasyphyllum excelsum;insignis=Chuquiraga jussieui;lancifolia=Chuquiraga jussieui;microphylla=Chuquiraga jussieui;triplinervis=Dasyphyllum lanceolatum
+=Johnia
+>congesta=Macrotyloma biflorum var. biflorum;coromandeliana=Salacia chinensis;petitiana=Neonotonia wightii subsp. petitiana;salacioides=Salacia salacioides;serrata=Salacia chinensis;wightii=Neonotonia wightii;willdenowia=Ophrestia hedysaroides
+=Johnsonia
+65uacaulis;inconspicua;lupulina;pubescens;teretifolia
++pubescens subsp. cygnorum;pubescens subsp. pubescens
+>americana=Callicarpa americana;hirta=pubescens subsp. pubescens;longifolia=pubescens subsp. pubescens;mucronata=pubescens subsp. pubescens;stawellii=Stawellia dimorphantha
+=Johnstonalia
+--waxilliflora
+=Johnstonella
+--dgeohintonii;gypsites;punensis
+--usheylae
+04dalbida;angelica;angustifolia;costata;diplotricha;fastigiata;grayi;mexicana;parviflora;pusilla
+04uinaequata
+07dholoptera
+5curacemosa
++grayi var. cryptochaeta;grayi var. grayi;grayi var. nesiotica
+>echinosepala=Cryptantha echinosepala;micromeres=Cryptantha micromeres
+=Johnstonia
+>axilliflora=Johnstonalia axilliflora
+=Johoralia
+65wlada
+=Johowia
+>fernandezia=Cuminia eriantha var. fernandezia
+=Johrenia
+--tanatolica
+5ctdistans;polyscias;selinoides;tortuosa
+5cudichotoma;westii
++dichotoma subsp. dichotoma;dichotoma subsp. sintenisii
+>alpina=Dichoropetalum alpinum;aromatica=Dichoropetalum aromaticum;aurea=Dichoropetalum aureum;berytea=Dichoropetalum depauperatum;candollei=Dichoropetalum paucijugum;engleri=tortuosa;fungosa=tortuosa;golestanica=Dichoropetalum golestanicum;graeca=distans;juncea=Dichoropetalum junceum;longifolia=Ferula longifolia;lycaonica=Opopanax hispidus;meyeri=Dichoropetalum seseloides;nudiuscula=Ferulopsis hystrix;paucijuga=Dichoropetalum paucijugum;persica=Dichoropetalum paucijugum;pichleri=Peucedanum alsaticum;platycarpa=Dichoropetalum platycarpum;platypoda=Galagania tenuisecta;popovii=Ferula nuratavica;porteri=Dichoropetalum junceum;racemosoumbellata=Ferula racemosoumbellata;ramosissima=Dichoropetalum ramosissimum;scoparia=Dichoropetalum scoparium;seseloides=Saposhnikovia divaricata;sieversii=Saposhnikovia divaricata;strausii=Dichoropetalum paucijugum;tenuissima=Dichoropetalum scoparium;thessala=Pimpinella tragium subsp. polyclada;tordylium=Coriandrum tordylium;villosa=Phlojodicarpus villosus
+=Johreniopsis
+>oligactis=Zeravschania pauciradiata;scoparia=Dichoropetalum scoparium;seseloides=Dichoropetalum seseloides;stricticaulis=Zeravschania stricticaulis
+=Joinvillea
+5cwborneensis
+5mwascendens;plicata
+>bryanii=plicata;elegans=plicata;gaudichaudiana=ascendens;malayana=borneensis
+=Joliffia
+>africana=Telfairia pedata
+=Jollya
+>artensis=Pycnandra decandra subsp. decandra
+=Jollydora
+--warmandui
+9awduparquetiana;glandulosa;pierrei
+>cinnabarina=duparquetiana;elimaboura=pierrei;gigantophylla=duparquetiana;pedunculosa=glandulosa;rufiobarbata=glandulosa
+=Joncquetia
+>guianensis=Tapirira guianensis;paniculata=Tapirira guianensis
+=Jondraba
+>auriculata=Biscutella auriculata;cichoriifolia=Biscutella cichoriifolia;sulphurea=Biscutella auriculata
+=Jonesia
+>asoca=Saraca asoca;confusa=Saraca asoca;declinata=Saraca declinata;javanica=Saraca declinata;macroptera=Saraca declinata;minor=Saraca indica;monopetala=Intsia bijuga var. bijuga;palembanica=Saraca declinata;pinnata=Saraca indica;scandens=Intsia bijuga var. bijuga;triandra=Intsia bijuga var. bijuga
+=Jonesiella
+>arcta=Astragalus preussii var. preussii;asclepiadoides=Astragalus asclepiadoides;ellisiae=Astragalus praelongus var. ellisiae;mearnsii=Astragalus praelongus var. praelongus;pattersonii=Astragalus pattersonii;praelonga=Astragalus praelongus;recedens=Astragalus praelongus var. praelongus;rothrockii=Astragalus praelongus var. praelongus;sabulosa=Astragalus sabulosus
+=Jonesiopsis
+>abbreviata=Caladenia abbreviata;bicalliata=Caladenia bicalliata;brevisura=Caladenia brevisura;caesarea=Caladenia caesarea;cairnsiana=Caladenia cairnsiana;capillata=Caladenia capillata;chapmanii=Caladenia chapmanii;cristata=Caladenia cristata;denticulata=Caladenia denticulata;dimidia=Caladenia dimidia;dorrienii=Caladenia dorrienii;doutchiae=Caladenia doutchiae;dundasiae=Caladenia dundasiae;elegans=Caladenia elegans;erythrochila=Caladenia erythrochila;evanescens=Caladenia evanescens;exilis=Caladenia exilis;filamentosa=Caladenia filamentosa;filifera=Caladenia filifera;flaccida=Caladenia flaccida;footeana=Caladenia footeana;fuscolutescens=Caladenia fuscolutescens;hiemalis=Caladenia hiemalis;horistes=Caladenia horistes;incensum=Caladenia incensum;incrassata=Caladenia incrassata;luteola=Caladenia luteola;melanema=Caladenia melanema;meridionalis=Caladenia meridionalis;microchila=Caladenia microchila;multiclavia=Caladenia multiclavia;nobilis=Caladenia nobilis;occidentalis=Caladenia occidentalis;pachychila=Caladenia pachychila;paradoxa=Caladenia paradoxa;pendens=Caladenia pendens;polychroma=Caladenia polychroma;postea=Caladenia postea;pulchra=Caladenia pulchra;radialis=Caladenia radialis;remota=Caladenia remota;roei=Caladenia roei;sanguinea=Caladenia sanguinea;sigmoidea=Caladenia sigmoidea;ultima=Caladenia ultima;voigtii=Caladenia voigtii;vulgata=Caladenia incensum;wanosa=Caladenia wanosa;xantha=Caladenia xantha;× ericksoniae=Caladenia × ericksoniae;× exoleta=Caladenia × exoleta;× lavandulacea=Caladenia × lavandulacea;× resupina=Caladenia × resupina;× tryphera=Caladenia × tryphera
+=Jonghea
+>splendida=Billbergia pyramidalis
+=Jongkindia
+--wmulbahii
+=Jonidiopsis
+>fruticulosa=Noisettia orchidiflora
+=Joniris
+>biglumis=Iris lactea f. biglumis;brevituba=Iris ruthenica subsp. brevituba;caespitosa=Iris ruthenica subsp. ruthenica;doniana=Iris lactea f. biglumis;fragrans=Iris lactea f. biglumis;humilis=Iris humilis;longifolia=Iris lactea f. biglumis;longispatha=Iris lactea f. biglumis;pallasii=Iris lactea f. biglumis;ruthenica=Iris ruthenica;songarica=Iris songarica;stylosa=Iris unguicularis subsp. unguicularis;tenax=Iris tenax;tenuifolia=Iris tenuifolia;triflora=Iris lactea f. biglumis;uniflora=Iris uniflora
+=Jonorchis
+>abortiva=Limodorum abortivum
+=Jonquilla
+>bicolor=Narcissus bicolor;juncifolia=Narcissus jonquilla;major=Narcissus jonquilla subsp. jonquilla;media=Narcissus jonquilla subsp. jonquilla;minor=Narcissus jonquilla subsp. jonquilla;odora=Narcissus jonquilla;parvicorona=Narcissus jonquilla subsp. jonquilla;tazetta=Narcissus tazetta;viridiflora=Narcissus viridiflorus;× incomparabilis=Narcissus × incomparabilis;× triloba=Narcissus × odorus
+=Jonthlaspi
+>ciliatum=Clypeola ciliata;cyclodonteum=Clypeola cyclodontea;dichotomum=Clypeola dichotoma;echinatum=Clypeola aspera;elegans=Clypeola elegans;hispidum=Clypeola jonthlaspi;lanuginosum=Clypeola eriocarpa;lappaceum=Clypeola lappacea;microcarpum=Clypeola jonthlaspi
+=Joosia
+--wcapitata;confusa;frondosa
+7xwloretensis;oligantha
+7zwaequatoria;antioquiana;dichotoma;longisepala;macrocalyx;obtusa;panamensis;pulcherrima;sericea;standleyana;ulei;umbellifera
+9awdielsiana
+>multiflora=sericea
+=Jordaaniella
+8zdanemoniflora;clavifolia;cuprea;dubia;spongiosa;uniflora
+8zumaritima
+=Jordania
+04uconfertifolia
+5cthamzaoglui;mevlanae;minuartioides;ortegioides;turcica
+5cuspergulifolia
+5otaziz-sancarii;cherlerioides;huber-morathii;stenopetala
+5outhymoides
+84tfrankenioides;sandrasica
++frankenioides var. fasciculata;frankenioides var. frankenioides;frankenioides var. libanotica
+=Joseanthus
+>chimborazensis=Critoniopsis chimborazensis;crassilanatus=Critoniopsis chimborazensis;cuatrecasasii=Critoniopsis boekei;sparrei=Critoniopsis sparrei;trichotomus=Critoniopsis trichotoma
+=Josefia
+--wintricata
+=Josemania
+>asplundii=Cipuropsis asplundii;delicatula=Cipuropsis delicatula;pinnata=Cipuropsis pinnata;singularis=Cipuropsis singularis;truncata=Cipuropsis truncata
+=Josepha
+>augusta=Bougainvillea spectabilis
+=Josephia
+>arctotidis=Banksia arctotidis;armata=Banksia armata;baxteri=Banksia biterax;bipinnatifida=Banksia bipinnatifida;blechnifolia=Banksia pellaeifolia;calophylla=Banksia calophylla;carduacea=Banksia squarrosa subsp. squarrosa;carlinoides=Banksia carlinoides;cirsioides=Banksia cirsioides;comosa=Banksia comosa;concinna=Banksia concinna;conferta=Banksia densa;cuneata=Banksia obovata;falcata=Banksia falcata;floribunda=Banksia sessilis var. sessilis;foliolata=Banksia foliolata;formosa=Banksia formosa;fraseri=Banksia fraseri;hewardiana=Banksia hewardiana;horrida=Banksia horrida;kippistiana=Banksia kippistiana;lanceolata=Sirhookera lanceolata;latifolia=Sirhookera latifolia;longifolia=Banksia prolata;mucronulata=Banksia mucronulata;nana=Banksia nana;nivea=Banksia nivea;nobilis=Banksia nobilis;obtusa=Banksia obtusa;patens=Banksia hewardiana;plumosa=Banksia plumosa;polycephala=Banksia polycephala;praemorsa=Banksia undata;preissii=Banksia acuminata;proteoides=Banksia proteoides;pteridifolia=Banksia pteridifolia;pulchella=Banksia bella;quercifolia=Banksia heliantha;rachidifolia=Banksia nivea subsp. nivea;runcinata=Banksia rufa subsp. rufa;sclerophylla=Banksia sclerophylla;seneciifolia=Banksia seneciifolia;serra=Banksia serra;serratuloides=Banksia serratuloides;sessilis=Banksia sessilis;shuttleworthiana=Banksia shuttleworthiana;speciosa=Banksia splendida;squarrosa=Banksia squarrosa;stupposa=Banksia stuposa;tenuifolia=Banksia tenuis;tridentata=Banksia tridentata;vestita=Banksia vestita
+=Josephinia
+>africana=Sesamum rosaceum;celebica=Sesamum celebicum;eugeniae=Sesamum eugeniae;grandiflora=Sesamum imperatricis;imperatricis=Sesamum imperatricis;papillosa=Sesamum papillosum
+=Jossinia
+>aherniana=Eugenia aherniana;brachypoda=Eugenia inaequisepala;bryanii=Eugenia bryanii;buxifolia=Eugenia buxifolia;cassinoides=Eugenia cassinoides;cordifolia=Eugenia elliptica;costenoblei=Eugenia reinwardtiana;cotinifolia=Eugenia cotinifolia;desmantha=Eugenia reinwardtiana;elliptica=Eugenia elliptica;ferruginea=Eugenia tinifolia;glomerata=Syzygium glomeratum;hastilis=Eugenia hastilis;heterophylla=Eugenia uminganensis;indica=Eugenia indica;kamelii=Eugenia kamelii;lamarckii=Eugenia elliptica;lanceolata=Eugenia elliptica;loheri=Eugenia loheri;lucida=Eugenia lucida;mespiloides=Eugenia mespiloides;montalbanica=Eugenia montalbanica;orbiculata=Eugenia orbiculata;palumbis=Eugenia palumbis;pasacaensis=Eugenia pasacaensis;pinnata=Plinia pinnata;reinwardtiana=Eugenia reinwardtiana;revoluta=Eugenia tinifolia;richardii=Eugenia richardii;sargentii=Eugenia sargentii;sieberiana=Eugenia sieberi;tahitensis=Eugenia reinwardtiana;terminalis=Eugenia orbiculata;tinifolia=Eugenia tinifolia;tulanan=Eugenia tulanan
+=Jostia
+>teaguei=Masdevallia teaguei
+=Jouvea
+5ospilosa;straminea
+=Jouyella
+>fimbriata=Bipinnula fimbriata;philipporum=Bipinnula plumosa;plumosa=Bipinnula plumosa;taltalensis=Bipinnula taltalensis
+=Jovellana
+84trepens;sinclairii
+8ctpunctata;violacea
+>albula=sinclairii;guentheri=violacea;petiolaris=Calceolaria petioalaris;scapiflora=Calceolaria scapiflora;sturmii=sinclairii;triandra=Calceolaria triandra
+=Jovetia
+8cdhumilis
+>erecta=humilis
+=Jovibarba
+>acuminata=Rosularia alpestris var. alpestris;allionii=Sempervivum globiferum subsp. allionii;arenaria=Sempervivum globiferum subsp. arenarium;globifera=Sempervivum globiferum;heuffelii=Sempervivum heuffelii;hirta=Sempervivum globiferum subsp. hirtum;hirtella=Sempervivum globiferum subsp. hirtum;preissiana=Sempervivum globiferum subsp. preissianum;pseudohirta=Sempervivum globiferum subsp. pseudohirtum;sobolifera=Sempervivum globiferum subsp. globiferum;velenovskyi=Sempervivum heuffelii
+=Joycea
+>clelandii=Rytidosperma clelandii;lepidopoda=Rytidosperma lepidopodum;pallida=Rytidosperma pallidum

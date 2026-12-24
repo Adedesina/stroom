@@ -1,0 +1,15 @@
+{
+ "species": 365810,
+ "genera": 14138,
+ "families": 456,
+ "old": 597717,
+ "own": 9200,
+ "varieties": 4918,
+ "by": {
+  "family": 361789,
+  "own": 4021
+ },
+ "parts": 4,
+ "kew": "World Checklist of Vascular Plants, version 16 (2026-06-04)",
+ "credit": "Govaerts R (ed.). 2026. WCVP: World Checklist of Vascular Plants. Facilitated by the Royal Botanic Gardens, Kew. https://doi.org/10.34885/nswv-8994. CC BY"
+}
