@@ -62,6 +62,8 @@ const solidsNear = (pl, shapes) => shapes.flatMap(({ m, up = 0, name }) => {
   const K = cellsOf.get(m) || cellsOf.set(m, new Map()).get(m); if (!K.has(up)) K.set(up, { v: m.v.map(([x, y, z]) => [x / CELL, y / CELL, z + up]), t: m.t.map(([a, b, c]) => [a, b, c]) }); return [{ ...K.get(up), name }];
 });
 export const shapesNear = (state, up = 0) => (Object.keys(state?.shapes || {}).length ? shapesOf(state).bodies : []).filter((b) => !b.hide && b.as !== 'fill' && !b.mesh.rough && b.mesh.t.length && !(b.as === 'floor' && b.ids.some((i) => state.shapes[i]?.fit))).map((b) => ({ m: b.mesh, up, name: b.name || state.shapes[b.id]?.name || (b.as === 'floor' ? 'A floor laid right through' : `A ${wordOf(b)}`) }));
+// a long text as a short one, so that what was asked can be remembered without keeping all of it
+const markOf = (t) => { let a = 0x811c9dc5, b = 0x1b873593; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ c, 0x5bd1e995) + (b >>> 13); } return `${t.length}.${a >>> 0}.${b >>> 0}`; };
 export class StairPull {
   // S: the planner (api of app.js). H: what the run by run tool knows: look(), need(), left(), draft(runs), starts()
   constructor(S, H) { this.S = S; this.H = H; this.d = null; this.why = null; this.hot = null; this.known = new Map(); this.raf = 0; }
@@ -271,7 +273,7 @@ export class StairPull {
   }
   ask({ level: far, stairs, state, ctxOf, over }, out, ask) {
     const add_ = (pl, k, msg, at) => out.push({ key: `stair:${far ? `${far.id}:` : ''}${pl.id}:${k}`, level: 'hard', kind: 'geometry', rule: 'stairClash', made: true, msg: far ? `${far.name}: ${msg}` : msg, ...(far ? { elsewhere: far.id } : { at: at || { x: pl.path[0][0], y: pl.path[0][1] }, stair: pl.id }) });
-    for (const pl of stairs) { if (!pl.build && !pl.frames?.some((f) => f.line || f.half?.same === false)) continue; const no = wrongWith(pl, true); if (no) { add_(pl, 'build', no); continue; } if (!pl.build) continue; const { id, lock, hide, ...q } = state.stairs[pl.id] || {}, job = { st: q, rise: pl.rise, slab: over, tops: pl.guards || [], ctx: ctxOf(pl) }, key = JSON.stringify(job), had = this.known.get(key); if (had) { for (const c of had) add_(pl, c.k, c.msg, c.at); } else ask.push({ key, job }); }
+    for (const pl of stairs) { if (!pl.build && !pl.frames?.some((f) => f.line || f.half?.same === false)) continue; const no = wrongWith(pl, true); if (no) { add_(pl, 'build', no); continue; } if (!pl.build) continue; const { id, lock, hide, ...q } = state.stairs[pl.id] || {}, job = { st: q, rise: pl.rise, slab: over, tops: pl.guards || [], ctx: ctxOf(pl) }, key = markOf(JSON.stringify(job)), had = this.known.get(key); if (had) { for (const c of had) add_(pl, c.k, c.msg, c.at); } else ask.push({ key, job }); }
   }
   // what would put right what the code speaks against in this stair (stairfix.js): worked out on a processor core of its own, then tried on the plan as it stands, and offered only where it brings no other fault with it.
   // keys: the faults its card shows. { each: { key: { t, op } }, all: { t, op, left } }, or null while it is not known; done() when it is

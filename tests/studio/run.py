@@ -1831,7 +1831,7 @@ def _(a):
     o = {'as much less as the stair stands on': f0['closed'] and near(f0['vol'], q0, .004) and q0 < whole - 300 or [f0, whole, q0], 'nothing stands in it': sound(a) == [] or sound(a)}; k = [k for k, s in a.st('shapes').items()][0]
     a.key('Escape'); a.key('Escape'); bed(a, (31, 26), 2, soil=False); settled(a); f1 = body(a, 'floor'); o['and round a planter'] = near(f1['vol'], left(31, 26, 2), .004) and f1['vol'] < f0['vol'] - 200 or [f1['vol'], f0['vol']]; a.shot('SR86-planter')
     a.key('Escape'); a.key('Escape'); s = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{s}']), 0)"); p = dots(a, 'pt', i=0)[0]['p'] if dots(a, 'pt', i=0) else None
-    if p: grab(a, p, (p[0] + 4, p[1] - 3)); a.w(500); settled(a); c = body(a, 'floor'); q2 = left(31, 26, 2); o['it follows the stair'] = c['closed'] and near(c['vol'], q2, .004) and abs(c['vol'] - f1['vol']) > 40 or [c['vol'], q2, f1['vol']]; a.shot('SR86-moved')
+    if p: grab(a, p, (p[0] - 1, p[1] - 3)); a.w(500); settled(a); c = body(a, 'floor'); q2 = left(31, 26, 2); o['it follows the stair'] = c['closed'] and near(c['vol'], q2, .004) and abs(c['vol'] - f1['vol']) > 40 or [c['vol'], q2, f1['vol']]; a.shot('SR86-moved')
     else: o['it follows the stair'] = 'no dot to pull'
     a.key('Escape'); a.key('Escape'); a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200); a.tool('shape') if not a.p.is_visible('.tac [role=radio][data-k="is"]') else None; pickt(a, 'is'); pickt(a, 'all'); o['laid right through'] = near(body(a, 'floor')['vol'], whole, .01) or body(a, 'floor')['vol']; L = sound(a); o['and the check says so'] = any('floor laid right through' in m for m in L) or L; return yes(o)
 
@@ -1886,9 +1886,9 @@ def _(a):
 def _(a):
     held = []; f = lambda r: held.append(r); a.ctx.route('**/src/view3d.js*', f)
     try:
-        a.reset(ROOM); o = {'it is on its way': len(held) > 0}; a.key('3'); a.w(300); o['not there yet, and it says so'] = not a.ev('__rg.ui.in3d') and 'opens by itself' in a.ev("document.body.innerText"); held[-1].continue_(); a.p.wait_for_function('() => __rg.ui.in3d && !!__rg.v3d', timeout=60000); a.w(600); a.shot('SR101'); o['it opened'] = a.p.is_visible('#view3d canvas')
+        a.reset(ROOM); o = {'it is on its way': len(held) > 0}; a.key('3'); a.w(300); o['not there yet, and it says so'] = not a.ev('__rg.ui.in3d') and 'opens by itself' in a.ev("document.body.innerText"); held[-1].continue_(); a.p.wait_for_function('() => __rg.ui.in3d && !!__rg.v3d', timeout=60000); a.w(600); a.shot('SR101'); o['it opened, with its tray and its glass'] = a.p.is_visible('#view3d canvas') and a.p.is_visible('.tac [data-k=whole]') and a.ev('!!__rg.v3d.onframe')
     finally: a.ctx.unroute('**/src/view3d.js*', f)
-    a.key('3'); a.w(400); o['and closes as ever'] = not a.ev('__rg.ui.in3d'); return yes(o)
+    a.p.click('#sPlan'); a.w(400); o['and closes as ever'] = not a.ev('__rg.ui.in3d'); return yes(o)
 
 
 def main():
