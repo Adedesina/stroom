@@ -754,6 +754,7 @@ export function analyze(s, opts = {}) {
       for (const o of lifts) if (o.id > pl.id && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:${o.id}`, level: 'hard', rule: 'liftCar', kind: 'geometry', msg: 'Two lifts overlap', at, stair: pl.id });
       if (pl.stop && blocked(pl.foot)) add({ key: `${k}:foot`, level: 'soft', rule: 'liftLanding', msg: `Less than ${RULES.liftLanding.value} in clear in front of the lift door`, at: ctr(pl.foot), stair: pl.id });
       if (!one) continue;
+      if (pl.drive === 'hydraulic' && pl.rise > RULES.liftTravel.value) add({ key: `${k}:travel`, level: 'soft', rule: 'liftTravel', msg: `A hydraulic lift here rises ${Math.round(pl.rise / 12 * 10) / 10} ft. This kind reaches 28 ft 6 in: pick another kind, or stop it lower`, at, stair: pl.id });
       if (pl.width < RULES.liftCar.value || pl.depth < 51) add({ key: `${k}:car`, level: 'hard', rule: 'liftCar', msg: `Lift car ${pl.width} × ${pl.depth} in: at least 80 × 51 in with a centred door`, at, stair: pl.id });
       if (pl.door < RULES.liftDoor.value) add({ key: `${k}:door`, level: 'hard', rule: 'liftDoor', msg: `Lift door ${pl.door} in: at least ${RULES.liftDoor.value} in`, at, stair: pl.id });
       if ((opts.tall || 1) >= 4 && pl === lifts[0] && !lifts.some((x) => holds(x.width, x.depth, RULES.liftStretcher.value, RULES.liftStretcher.width))) add({ key: 'lift:stretcher', level: 'hard', rule: 'liftStretcher', msg: 'No lift car here holds a 24 × 84 in stretcher', at, stair: pl.id });

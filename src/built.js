@@ -14,6 +14,7 @@ import { frame } from './openings.js';
 import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
 import { wallPrisms, shapesOf, DOOR_H, CUT } from './prisms.js';
+import { liftMesh } from './liftparts.js';
 
 export { READY };
 export const SHARP = 1.5;      // degrees: two surfaces that turn by less than this at their joint run on into each other
@@ -199,6 +200,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   const smooth = smoothOf([...LA.geo.walls.values()]), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
   for (const p of fillOf(LA.geo, clearIn)) out.push({ ...p, mesh: up(p.mesh) });
   for (const st of LA.stairs || []) { for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
+  for (const pl of LA.lifts || []) for (const q of liftMesh(pl, { top: LA.liftTop ?? null })) out.push({ mesh: up({ v: q.v.map(([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]), t: q.t.map((t) => { const n = [...t]; n.s = 1; return n; }) }), mat: 'stair', id: pl.id });
   if (furn) for (const p of LA.furn || []) { if (p.f?.hide) continue; const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (slab) for (const [rings, z0, z1] of slab) block(rings, z0, z1, 'slab');
   return out;

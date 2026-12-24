@@ -297,9 +297,9 @@ export function railMesh(r, size = 1.5) {
   for (const [x, y, z] of posts) box([[x - e, y - e, z], [x + e, y - e, z], [x + e, y + e, z], [x - e, y + e, z]], 0, r.h - ez);
   return out;
 }
-const BOX_T = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], ...[0, 1, 2, 3].flatMap((i) => { const n = (i + 1) % 4; return [[i, n, n + 4], [i, n + 4, i + 4]]; })];
+export const BOX_T = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], ...[0, 1, 2, 3].flatMap((i) => { const n = (i + 1) % 4; return [[i, n, n + 4], [i, n + 4, i + 4]]; })];
 // a closed piece turned so its faces look out (its signed volume, in plan cells and inches, comes out positive)
-function solidOf(q) {
+export function solidOf(q) {
   let vol = 0; for (const [a, b, c] of q.t) { const A = q.v[a], B = q.v[b], C = q.v[c]; vol += A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0]); }
   if (vol < 0) q.t = q.t.map(([a, b, c]) => [a, c, b]); return q;
 }

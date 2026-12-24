@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet · lifts of their own
+- **Lifts** has its own button, next to Stairs (press U). The lift is no longer a choice inside Stairs.
+- A lift now has a kind: **machine-room-less** (its machine hangs in the top of the shaft), **traction** (a machine room above the shaft) or **hydraulic** (two jacks push the car, with a machine room beside the shaft). Pick it before you place the lift, or change it later. Each kind brings its own shaft size, pit and height over the top floor, taken from published planning sheets, and the tray shows the lift cut through, to scale in your building.
+- The plan shows the shaft, the car, the guide rails, and the counterweight or the jacks; the machine room a kind needs is a dashed outline. In 3D and in the section you see the real parts, from the pit floor to what stands over the roof. The lift opens the lowest slab for its pit, and the roof when its shaft goes through it.
+- A button in the tray puts the counterweight or the machine room on the other side of the car.
+- A wall seen square on now shows the doors of a lift that opens through it.
+- Lifts go into the IFC file, as elevators with their car, doors, rails, counterweight or jacks. The pit and shaft sizes go along as numbers.
+- A hydraulic lift that travels further than 28 ft 6 in gets a note. Nothing is stopped.
+- Lifts in older drawings have no kind. They open as they were, in plan and in 3D, until you pick one.
+
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.
 - Large buildings open sooner in 3D. The building is there to look at first, then its floors are joined one by one in the background. On a 14-storey test tower it was 17.7 seconds before anything could be seen; now it is about 3.

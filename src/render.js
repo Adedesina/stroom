@@ -1,4 +1,5 @@
 import { runPoint } from './stairs.js';
+import { DRIVES } from './lifts.js';
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
 import { drawSite, drawAttribution, plainText } from './siterender.js';
@@ -91,8 +92,23 @@ export function draw(cv, view, s, A, ui) {
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
   const stairPath = (P) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); };
+  // a lift with a drive: the shaft, the car with its cross, rails, counterweight or jacks, its doors, and dashed the room its machine needs:
+  // beside a hydraulic one on its lowest level, over a traction one on its highest
+  const drawDriven = (pl, ghost, own) => {
+    g.save(); const ring = (r) => poly(g, r, X, Y), kind = DRIVES[pl.drive].toUpperCase(), wide = (r) => Math.max(...r.map((p) => X(p[0]))) - Math.min(...r.map((p) => X(p[0]))), mid = (r) => [X((r[0][0] + r[2][0]) / 2), Y((r[0][1] + r[2][1]) / 2)];
+    ring(pl.outline); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill(); if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
+    g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash(ghost ? [6, 4] : []); ring(pl.outline); g.stroke();
+    g.lineWidth = 1.4; ring(pl.car); g.stroke(); const [a, b, c, d] = pl.car; g.lineWidth = 0.7; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(c[0]), Y(c[1])); g.moveTo(X(b[0]), Y(b[1])); g.lineTo(X(d[0]), Y(d[1])); g.stroke();
+    g.setLineDash([]); g.fillStyle = INK; for (const r of pl.guides) { ring(r); g.fill(); } if (pl.weight) { ring(pl.weight); g.lineWidth = 0.9; g.stroke(); const [p, q, r, s] = pl.weight; g.lineWidth = 0.6; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(r[0]), Y(r[1])); g.moveTo(X(q[0]), Y(q[1])); g.lineTo(X(s[0]), Y(s[1])); g.stroke(); }
+    for (const [x, y] of pl.jacks || []) { g.beginPath(); g.arc(X(x), Y(y), Math.max(1.5, S * 0.5), 0, 7); g.lineWidth = 1; g.stroke(); }
+    if (pl.stop !== false) { const [p, q] = pl.doorLine; g.lineWidth = 3; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(q[0]), Y(q[1])); g.stroke(); }
+    if (pl.room && (pl.room.above ? pl.on == null || pl.on === pl.upTo : own)) { g.setLineDash([7, 4]); g.lineWidth = 1; ring(pl.room.poly); g.stroke(); g.setLineDash([]); const say = (pl.room.above ? ['MACHINE ROOM ABOVE', 'MACHINE ABOVE'] : ['MACHINE ROOM', 'MACHINE']).find((t) => textWidth(g, t, 8, 500, MONO) < wide(pl.room.poly) - 4), m = mid(pl.room.poly); if (say) fixed(say, m[0], pl.room.above ? Math.min(...pl.room.poly.map((p) => Y(p[1]))) + 9 : m[1], 8, INK, 500); }
+    const w = wide(pl.car) - 4, L = pl.stop === false ? ['LIFT · NO STOP', 'LIFT'] : [`${kind} LIFT`, 'LIFT'], say = L.find((t) => textWidth(g, t, 9, 600, MONO) < w), m = mid(pl.car); if (say) fixed(say, m[0], m[1], 9, INK, 600);
+    g.restore();
+  };
   // a lift: the car with its cross, and the door line
-  const drawLift = (pl, ghost) => {
+  const drawLift = (pl, ghost, own = false) => {
+    if (pl.drive) { drawDriven(pl, ghost, own); return; }
     g.save(); poly(g, pl.outline, X, Y); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill();
     if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
     g.strokeStyle = INK; g.lineWidth = 1.4; g.setLineDash(ghost ? [6, 4] : []); poly(g, pl.outline, X, Y); g.stroke();
@@ -103,7 +119,7 @@ export function draw(cv, view, s, A, ui) {
     g.restore();
   };
   const drawStair = (pl, up, ghost = false) => {
-    if (pl.lift) { drawLift(pl, ghost); return; }
+    if (pl.lift) { drawLift(pl, ghost, up); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;

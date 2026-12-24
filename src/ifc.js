@@ -14,6 +14,9 @@ import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
 import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
+import { liftMesh } from './liftparts.js';
+import { RULES } from './rules.js';
+import { DRIVES } from './lifts.js';
 import { stairPlan, asRuns, flightProfile, railMesh, stairMesh } from './stairs.js';
 
 const MM = 152.4, IN = 25.4, C64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
@@ -93,7 +96,10 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   // through is in the slab of the level above, and so in that level's file)
   plan.stairs = (A.stairs || []).filter((p) => !p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
   say(plan.inFile, plan.stairs.length, 'stair', 'its flights, landings and railings, with what they are made of', plan.stairs.map((p) => p.id));
-  if (!sel || Object.keys(state.stairs || {}).some((i) => sel.has(i))) say(plan.out, lifts, 'lift', 'not supported yet');
+  plan.lifts = (A.stairs || []).filter((p) => p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id)));
+  say(plan.inFile, plan.lifts.length, 'lift', 'its car and doors, with its rails, weight or jacks when its kind is known', plan.lifts.map((p) => p.id));
+  const shafted = plan.lifts.filter((p) => p.drive); say(plan.out, shafted.length, 'lift pit and shaft head', 'its sizes travel as numbers on the lift; walls round it are the ones you drew', shafted.map((p) => p.id)); plan.out.filter((o) => o.what === 'lift pit and shaft head').forEach((o) => { o.many = 'lift pits and shaft heads'; });
+  if (!sel) say(plan.out, lifts - plan.lifts.length, 'lift', 'starts on a lower level, and goes in that level\'s file');
   if (!sel) { const rooms = A.rooms.filter((r) => r.area >= 6 && !r.out).length; say(plan.out, rooms, 'room', 'names, uses and areas: not supported yet'); }
   say(plan.out, others, 'other level', 'one level per file for now');
   plan.out.push({ n: 0, what: 'Dimension lines, the site and the lot', why: 'sizes travel as numbers on each element', ids: [] });
@@ -119,7 +125,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const api = new W.IfcAPI(); api.SetWasmPath(new URL('../vendor/web-ifc/', import.meta.url).pathname, true); await api.Init(undefined, true);
   const m = api.CreateModel({ schema: W.Schemas.IFC4, name: `${name}.ifc`, description: ['ViewDefinition [notYetAssigned]'], authors: [''], organizations: [''], authorization: '' });
   try {
-  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + 1; let done = 0;
+  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.lifts || []).length + 1; let done = 0;
   const step = async () => { done++; if (onStep) await onStep(done, total); if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
   const E = (cls, ...a) => { const o = new I[cls](...a); try { api.WriteLine(m, o); } catch (e) { throw new Error(`Could not write ${cls}: ${e.message}`); } return new W.Handle(o.expressID); };
   const L = (v) => new I.IfcLabel(v), T = (v) => (v ? new I.IfcText(v) : null), N = (v) => new I.IfcLengthMeasure(v), P = (v) => new I.IfcPositiveLengthMeasure(v), R = (v) => new I.IfcReal(v);
@@ -388,6 +394,17 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     await step();
   }
 
+  // ---- lifts: an IfcTransportElement ELEVATOR, standing on the lowest level it serves, made of the parts 3D shows ----
+  for (const pl of plan.lifts || []) {
+    const key = `${lv}/lift/${pl.id}`, f = place(st, w([(pl.doorLine[0][0] + pl.doorLine[1][0]) / 2, (pl.doorLine[0][1] + pl.doorLine[1][1]) / 2]), wd(pl.u), elev), own = liftMesh(pl).filter((q) => !['pit', 'head', 'room'].includes(q.part)), ring = ringArea(pl.outline) < 0 ? [...pl.outline].reverse() : pl.outline;
+    const rep = own.length ? faceted(mesh(own, (p) => [p[0], p[1]], f, 0)) : shape([solid(profile(refit(ring), f), 0, 90 * IN)]);
+    const h = await std('IfcTransportElement', key, pl.id, `Lift ${pl.id}`, f, rep, I.IfcTransportElementTypeEnum.ELEVATOR); inStorey.push(h);
+    const vals = [['ClearWidth', P(pl.width * IN)], ['ClearDepth', P(pl.depth * IN)], ...(pl.drive ? [['ClearHeight', P(RULES.liftCarHeight.value * IN)]] : [])].map(([k, v]) => E('IfcPropertySingleValue', new I.IfcIdentifier(k), null, v, null));
+    psets.push([`${key}/common`, h, E('IfcPropertySet', await G(`${key}/common`), null, L('Pset_TransportElementElevator'), null, vals)]);
+    await facts(key, h, pl.id, null, null, { Drive: pl.drive ? DRIVES[pl.drive] : 'not picked', DoorIn: pl.door, TravelIn: Math.round((pl.rise || 0) * 100) / 100, Stops: pl.stopsAt?.length || 1, ...(pl.drive ? { PitIn: pl.pit, OverheadIn: pl.over } : {}) });
+    await step();
+  }
+
   // ---- the slab this level stands on ----
   if (plan.slab) {
     const d = level.slab * IN, f = place(st, [0, 0], [1, 0], elev), key = `${lv}/slab`;
@@ -402,7 +419,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(t), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
-  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...(plan.stairs || []).map((p) => p.id)].filter((id) => !there.has(id));
+  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...(plan.stairs || []).map((p) => p.id), ...(plan.lifts || []).map((p) => p.id)].filter((id) => !there.has(id));
   if (lost.length) throw new Error(`${lost.length} of the promised elements did not get written (${lost.slice(0, 3).join(', ')})`);
   await step();
   // web-ifc 0.0.81 leaves the header's last field empty ($) where the standard wants text

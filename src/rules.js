@@ -74,6 +74,16 @@ export const RULES = {
   liftDoor:     r({ value: 42, text: 'Lift door at least 42 in clear when centred', source: '2010 ADA Standards, Table 407.4.1' }),
   liftStretcher: r({ value: 84, width: 24, text: 'In a building of four or more storeys one car holds a 24 × 84 in stretcher lying flat', source: 'IBC 3002.4' }),
   liftLanding:  { value: 60, text: 'Clear floor in front of a lift door, 60 in deep', source: 'Design default: a 60 in wheelchair turning circle', status: 'design rule' },
+  // How a lift is driven (2026-12-24): the room each kind needs round its car. All from published planning sheets, read 24 Dec 2026.
+  //   wide, deep   the shaft's clear inside over the car's clear inside     pit   below the lowest floor
+  //   over         from the top floor it serves to the shaft's ceiling, or to the machine room's floor
+  liftMrl:      { value: 60, wide: 22, deep: 18, pit: 60, over: 162, text: 'Machine-room-less lift: shaft 22 in wider and 18 in deeper than the car, pit 5 ft, 13 ft 6 in from the top floor to the shaft ceiling (12 ft 8 in clear under an 8 in safety beam with 2 in above it)', source: 'TK Elevator, evolution 200 brochure (US, 2023), page 23: 2500 to 4000 lb, front opening, 200 ft a minute; other makers differ', status: 'read in the maker\'s sheet' },
+  liftTraction: { value: 66, wide: 28, deep: 34.5, pit: 66, over: 198, room: 180, roomH: 90, text: 'Traction lift with its machine above: shaft 28 in wider and 34½ in deeper than the car, pit 5 ft 6 in, machine room floor 16 ft 6 in above the top floor, machine room about 225 sf and 7 ft 6 in clear', source: 'US Dept of Veterans Affairs details SD142100-05 and SD142100-07 (Dec 2008): 200 ft a minute, 3500 and 4000 lb; preliminary planning only', status: 'read in the source' },
+  liftHydraulic: { value: 48, wide: 20, deep: 18, pit: 48, over: 162, travel: 342, text: 'Hydraulic lift on two jacks: shaft 20 in wider and 18 in deeper than the car, pit 4 ft, 13 ft 6 in from the top floor to the shaft ceiling (12 ft 8 in clear under a safety beam, taken as 8 in with 2 in above it)', source: 'TK Elevator, endura brochure (US), page 24: 2500 to 4000 lb, front opening, two-stage above-ground jacks', status: 'read in the maker\'s sheet' },
+  liftHydraulicRoom: { value: 108, h: 96, wall: 8, text: 'Machine room beside a hydraulic lift: 9 ft clear, 8 ft high, past an 8 in wall', source: 'US Dept of Veterans Affairs detail SD142400-01 (Dec 2008); drawn as deep as the shaft', status: 'read in the source' },
+  liftTravel:   { value: 342, text: 'A hydraulic lift on two-stage above-ground jacks rises at most 28 ft 6 in; three stages reach 48 ft 3½ in in a shaft 4 in wider', source: 'TK Elevator, endura brochure (US), page 24', status: 'read in the maker\'s sheet' },
+  liftCarHeight: { value: 88, text: 'Inside of a lift car 7 ft 4 in high', source: 'TK Elevator, evolution 200 and endura brochures, clear height F', status: 'read in the maker\'s sheet' },
+  liftDrawn:    { value: 2, shell: 2, front: 14.5, railW: 2.5, railD: 3.5, weight: 8, weightH: 96, jack: 6, wall: 8, slab: 12, text: 'Parts of a lift drawn at a usual size: 2 in car walls, 14½ in from the shaft\'s front to the inside of the car, 2½ × 3½ in guide rails, an 8 in thick counterweight, 6 in jacks, 8 in shaft walls', source: 'Stroom drawing sizes; the 14½ in is worked out from SD142100-07. Not for ordering', status: 'assumed' },
   stairWinderNarrow: r({ value: 6, text: 'A tread that turns (a winder, or a curved stair) at least 6 in deep at its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
   stairWinderWalk: r({ value: 10, text: 'A tread that turns at least 10 in deep measured 12 in in from its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
   stairRailH:   r({ value: 34, max: 38, text: 'Handrail 34 to 38 in above the nosings', source: 'IRC 2021 R311.7.8.1' }),
@@ -87,7 +97,7 @@ export const RULES = {
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
 const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash'];
-const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+const NOTES = ['liftTravel', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 
 export const CELL_IN = 6;          // one grid cell = 6 inches
