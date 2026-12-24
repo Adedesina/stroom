@@ -10,17 +10,17 @@ const SLOP = 10, HOLD = 480;
 export const reach = () => (finger.on ? 1.9 : 1), slop = (e) => (e.pointerType === 'touch' ? SLOP : 4);
 addEventListener('pointerdown', (e) => { finger.on = e.pointerType === 'touch'; }, true);
 
-// two taps on one spot. The browser's own double-click after a touch is dropped, so that it is never made twice
+// two taps on one spot. Where the browser says so itself, that one counts; it is never said twice
 {
-  let last = null, down = null, until = 0;
+  let last = null, down = null, pair = 0, said = 0;
   addEventListener('pointerdown', (e) => { down = e.pointerType === 'touch' && e.isPrimary ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
   addEventListener('pointerup', (e) => {
-    if (e.pointerType !== 'touch') return; until = performance.now() + 700; const d = down; down = null; if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > SLOP || e.timeStamp - d.t > 350) { last = null; return; }
-    if (!last || e.timeStamp - last.t > 380 || Math.hypot(e.clientX - last.x, e.clientY - last.y) > 26) { last = { x: e.clientX, y: e.clientY, t: e.timeStamp }; return; }
-    last = null; const to = e.target, at = { bubbles: true, cancelable: true, view: window, detail: 2, clientX: e.clientX, clientY: e.clientY }; setTimeout(() => to.isConnected && to.dispatchEvent(new MouseEvent('dblclick', at)));
+    if (e.pointerType !== 'touch') return; const d = down; down = null; if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > SLOP || e.timeStamp - d.t > 350) { last = null; return; }
+    if (!last || d.t - last.t > 380 || Math.hypot(e.clientX - last.x, e.clientY - last.y) > 26) { last = { x: e.clientX, y: e.clientY, t: e.timeStamp }; return; }
+    last = null; const to = e.target, at = { bubbles: true, cancelable: true, view: window, detail: 2, clientX: e.clientX, clientY: e.clientY }; pair++; setTimeout(() => { if (to.isConnected && said !== pair) to.dispatchEvent(new MouseEvent('dblclick', at)); }, 30);
   }, true);
   addEventListener('pointercancel', () => { last = down = null; }, true);
-  addEventListener('dblclick', (e) => { if (e.isTrusted && performance.now() < until) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  addEventListener('dblclick', (e) => { if (!finger.on || !pair) return; if (said === pair) { e.stopImmediatePropagation(); e.preventDefault(); } said = pair; }, true);
 }
 
 // a finger that stays where it is; whoever asked calls the answer off when it moves
@@ -29,8 +29,9 @@ export function held(f) { const t = setTimeout(f, HOLD); return () => clearTimeo
 // what is said on the screen, in the words of a finger
 const WORDS = [
   [/Double-click or press Enter at the top\. Backspace takes a point back/, 'Done ends it at the top. Undo takes a point back'], [/Enter finishes the stair, Backspace takes back a run/, 'Done finishes the stair, Undo takes back a run'], [/, or press Enter: the last run takes the rest/, ', or tap Done: the last run takes the rest'],
-  [/\. Type a number for an exact length, Shift holds the direction/, '. Slide to the spot and let go. Done ends it'], [/\. (Enter|Esc) ends it/, '. Done ends it'], [/ Esc (lets go of it|puts it away|stops)/, ''], [/Type how far, then Enter/, 'Type how far, then Done'], [/⌘Z undoes it/, 'Undo takes it back'],
+  [/\. Type a number for an exact length, Shift holds the direction/, '. Slide to the spot and let go. Done ends it'], [/run through\. Enter ends it|from there\. Esc ends it/, (t) => t.replace(/(Enter|Esc) ends/, 'Done ends')], [/ Esc (lets go of it|puts it away|stops|leaves it)/, ''], [/Type how far, then Enter/, 'Type how far, then Done'], [/⌘Z undoes it/, 'Undo takes it back'],
   [/Press L to unlock (it|the wall)\.?/, 'Unlock it first'], [/ · R turns · Esc cancels/, ''], [/ · R turns(, M mirrors)?/, ''], [/ · Tab: \d+ here/, ''], [/ \(Tab: \d+ of \d+\)/i, ''], [/ · (Shift both sides|Alt free)/, ''], [/Enter or a click on the number keeps it\. Esc goes back/, 'A tap on the number keeps it'], [/Press \\ for the tools/, 'The round button brings the tools back'], [/Drag to move, or use the buttons/, 'Drag to move. Hold a finger on one more to add it'],
+  [/ Enter closes it too\. Esc takes a point back/, ' Undo takes a point back'], [/ Type a number for an exact length\.?/, ''], [/, or type (a number|how far, like 4″,) and press Enter/, ''], [/\. Or type how far and press Enter/, ''], [/, or type how high and press Enter/, ''], [/, or type (a radius|both sides, like 12 x 8), then Enter/, ''], [/, or press Esc/, ''], [/Or press Enter to lift/, 'Or lift'], [/Press Enter to lift/, 'Lift'], [/then press Enter/, 'then the button'], [/\. Enter ends it/, '. The button ends it'],
   [/Point at a wall and click to put it there/, 'Tap a wall to put it there'], [/Click one, or drag it onto the plan/, 'Tap one, then the plan'],
   [/\bDouble-click\b/g, 'Tap twice'], [/\bdouble-click\b/g, 'tap twice'], [/\bClick(?=\b)/g, 'Tap'], [/\bclick(?=\b)/g, 'tap'], [/\bclicks\b/g, 'taps'], [/\bclicked\b/g, 'tapped'], [/\bPoint at\b/g, 'Slide to'],
 ];
@@ -43,6 +44,6 @@ export function bar(stage, now, place) {
   go.addEventListener('click', run); i.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); run(); } if (e.key === 'Escape') is?.off?.(); });
   return { el, sync() {
     const n = finger.on ? now() : null, was = is; is = n; if (!n) { if (!el.hidden) { el.hidden = true; i.blur(); } return; } if (go.textContent !== n.t) go.textContent = n.t;
-    if (!n.field !== !was?.field || !was) { i.hidden = !n.field; i.value = ''; if (n.field) { i.placeholder = n.field; i.setAttribute('aria-label', n.field); } } const fresh = el.hidden; el.hidden = false; place(el); if (n.field && (fresh || !was?.field)) i.focus({ preventScroll: true });
+    if (!n.field !== !was?.field || !was) { i.hidden = !n.field; i.value = ''; if (n.field) { i.placeholder = n.field; i.setAttribute('aria-label', n.field); } } const fresh = el.hidden; el.hidden = false; place(el); if (n.field && !n.quiet && (fresh || !was?.field)) i.focus({ preventScroll: true });
   } };
 }

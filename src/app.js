@@ -1609,7 +1609,7 @@ function arm(asset, e) {
   cancelDrag(); if (ui.tool !== 'select') setTool('select'); disarm(); if (catalog.open) catalog.show(false); document.activeElement?.blur?.();
   const { rot = 0, ...last } = (ui.furnLast || {})[asset] || {};      // the next one is the same size, turned the same way
   placing = { asset, id: rid('f'), piece: pieceOf(asset, last), rot, op: null, at: null, start: e ? { x: e.clientX, y: e.clientY } : null, moved: false, frame: 0 };
-  syncInsp(); cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${assetOf(asset).name}: click on the plan to place it · R turns · Esc cancels`);
+  syncInsp(); cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${assetOf(asset).name}: click on the plan to place it · R turns · Esc cancels`); if (finger.on) paint();
 }
 function disarm() { if (!placing) return false; cancelAnimationFrame(placing.frame); placing = null; preview = null; ui.hover = null; cv.style.cursor = 'default'; syncInsp(); paint(); renderTop(); return true; }
 const onPlan = (ev) => { const r = cv.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; };
@@ -1854,13 +1854,13 @@ function rotateSelected(dir = 1) {
 // what a finger ends with a button (finger.js): Enter while a line, a stair or a curve is under way, Esc for what is only being held
 function underWay() {
   if (ui.in3d || drag || elev) return null; if (ui.numPrompt === 'Offset' && ui.sel && state.walls[ui.sel]) return { t: 'Done', field: 'How far, like 12 or 3\'6', go: (v) => { if (!v.trim()) { ui.numeric = null; ui.numPrompt = null; paint(); studio.sync(); return; } ui.numeric = v; applyNumeric(); studio.sync(); } };
-  if (placing) return { t: 'Cancel', go: disarm }; if (chain) return { t: chain.was || chain.pts?.length > 1 ? 'Done' : 'Cancel', go: endChain };
+  if (placing) return { t: 'Cancel', go: disarm }; if (shapes?.ring && !shapes.ring.pick) return { t: 'Done', field: 'How far, like 4', quiet: true, go: (v) => { for (const c of v.trim()) shapes.type(c); shapes.enter(); } }; if (chain) return { t: chain.was || chain.pts?.length > 1 ? 'Done' : 'Cancel', go: endChain };
   const D = ui.stairDraft, end = () => { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; pull.why = null; paint(); studio?.tray?.say?.(); };
   if (D && ui.tool === 'stair') return D.pts?.length > 1 || D.runs?.length ? { t: 'Done', go: () => { if (!ui.stairFree || !pull.finish()) finishStair(); } } : { t: 'Cancel', go: end };
   if (D && ui.tool === 'lift') return { t: 'Cancel', go: end }; if (ui.circle) return { t: 'Cancel', go: backOne }; return null;
 }
 // Undo while something is being drawn takes the last point of it back
-function backOne() { if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } if (ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
+function backOne() { if (shapes?.open && !elev && (shapes.busy() || shapes.ring) && shapes.back()) return; if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } if (ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
   if (chain) { const { was } = chain; if (!was) { endChain(); return; } doUndo(); chain = { ...was, id: rid('w'), op: null }; ui.chain = was.a; ui.snap = null; setState('chain'); paint(); return; } doUndo(); }
 function doUndo() { if (asking) { leaveIt(); return; } const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set'); }
 function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo'); }

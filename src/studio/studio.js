@@ -87,7 +87,7 @@ export class Studio {
     this.dock = this.panel('dock', 'icon', this.B, { label: 'Tools', as: 'toolbar' }); this.dock.addEventListener('keydown', (e) => { const i = this.B.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (i < 0) return; if (d) { e.preventDefault(); e.stopPropagation(); this.B[i].tabIndex = -1; const n = this.B[(i + d + this.B.length) % this.B.length]; n.tabIndex = 0; n.focus(); } if (e.key === 'ArrowUp' && this.trayP) { e.preventDefault(); e.stopPropagation(); this.trayP.querySelector('[role=radio][tabindex="0"], [role=slider], button')?.focus(); } });
     this.ctx = this.panel('ctx', 'text', [], { label: 'What is picked' }); this.ctx.hidden = true; this.card = new Card(this);
     this.bead = h('button', { class: 'bead', hidden: true, 'data-tip': 'Bring the tools back', 'data-key': '\\', 'aria-label': 'Bring the tools back', html: MARK, onclick: () => this.alone(false) }); this.stage.append(this.bead);
-    this.fing = bar(this.stage, () => this.api.underWay(), (el) => { const p = this.rect(this.trayP || this.dock); el.style.left = `${Math.round(p.x + p.w / 2)}px`; el.style.top = `${Math.round(p.y - 10)}px`; this.follow(); });      // Done, by finger
+    this.fing = bar(this.stage, () => { const n = this.api.underWay(); if (n || this.api.shapes.busy()) this.undoB.disabled = false; return n; }, (el) => { const p = this.rect(this.trayP || this.dock); el.style.left = `${Math.round(p.x + p.w / 2)}px`; el.style.top = `${Math.round(p.y - 10)}px`; this.follow(); });      // Done, by finger
   }
   at(k) { return this.B.find((b) => b.dataset.k === k); }
   say(t) { if (!t) return; const s = this.note; s.textContent = t; s.classList.add('on'); clearTimeout(this.saying); this.saying = setTimeout(() => s.classList.remove('on'), clamp(t.length * 55, 1800, 9000)); }
@@ -100,7 +100,7 @@ export class Studio {
     this.count = S.problems().length; this.badgeN.hidden = !this.count; this.badgeN.textContent = this.count > 99 ? '99+' : this.count; this.at('check').setAttribute('aria-label', this.count ? `Check. ${this.count} to look at` : 'Check');
     // drawing with a tool that was chosen by its key opens its tray; a drawing tool put away closes it
     const t = S.ui.tool; if (LINES.has(t) && k !== 'wall') this.open('wall'); else if ((t === 'stair' || t === 'lift') && k !== 'stairs') this.open('stairs'); else if (t === 'shape' && k !== 'shape') S.setTool('select');
-    this.detail?.sync(); if (S.ui.in3d) S.shapes.show(); this.tray?.sync(); this.reads?.sync(); this.start(); this.turn(); if (this.menuK === 'level') this.levels(); this.stood();
+    this.fing?.sync(); this.detail?.sync(); if (S.ui.in3d) S.shapes.show(); this.tray?.sync(); this.reads?.sync(); this.start(); this.turn(); if (this.menuK === 'level') this.levels(); this.stood();
   }
   forked() { this.tray?.sync(); if (this.sheetK === 'ideas') this.stood(); }
   held() { if (!this.card) return; this.card.show(); this.tray?.sync(); this.start(); this.stood(); }

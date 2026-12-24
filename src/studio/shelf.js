@@ -55,7 +55,8 @@ export class Shelf {
     c.addEventListener('pointerenter', () => this.tell(a)); c.addEventListener('pointerleave', () => this.tell(null)); c.addEventListener('focus', () => this.tell(a)); c.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.fv')) return; e.preventDefault(); this.s.api.arm(a.id, e); this.mark(a.id); this.hold(); }); return c;
   }
   // a piece in the hand: the cards step aside so the whole plan is free to put it down, and come back once it is down or let go
-  hold() { const P = this.s.libP; if (!P) return; P.classList.add('aside'); const back = () => { if (this.s.libP !== P) return; if (this.s.api.placing) requestAnimationFrame(back); else P.classList.remove('aside'); }; requestAnimationFrame(back); }
+  hold() { const P = this.s.libP; if (!P) return; const G = this.s.glass, g = G.panels.get(P), draw = () => { G.fresh = true; G.touch(); }; if (g) g.fades = true;      // its glass goes with it
+    P.classList.add('aside'); draw(); for (const t of [120, 300]) setTimeout(draw, t); const back = () => { if (this.s.libP !== P) return; if (this.s.api.placing) return requestAnimationFrame(back); P.classList.remove('aside'); draw(); for (const t of [120, 300]) setTimeout(draw, t); }; requestAnimationFrame(back); }
   mark(id) { for (const c of this.list.querySelectorAll('.pc')) c.setAttribute('aria-selected', `${c.dataset.asset === id}`); }
   love(id, b) { star(id); b.setAttribute('aria-pressed', `${shelf.fav.includes(id)}`); if (this.only === 'fav') this.show(); }
   tell(a) {

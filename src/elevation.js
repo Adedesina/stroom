@@ -3,6 +3,7 @@
 // It edits nothing itself: every change is an op handed to the app (commit), and while something is dragged or pointed at, the same op is
 // only tried (preview), so plan and 3D show it on the real building. x runs along the wall in cells, z is inches above the floor.
 // Every drag has a field or a button that does the same.
+import { finger } from './finger.js';
 import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
 import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
@@ -223,7 +224,8 @@ export function openElevation(app, wallId, sel = null) {
     const e = o.s + o.width; return left ? (s < e - 1 ? { s: r6(s), width: r6(e - s) } : {}) : s > o.s + 1 ? { width: r6(s - o.s) } : {};
   }
   const at = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return { x, y, s: S(x), z: ZI(y) }; };
-  const hit = (p, dim) => [...hits].reverse().find((h) => !!h.dim === dim && p.x >= h.x0 && p.x <= h.x1 && p.y >= h.y0 && p.y <= h.y1);
+  // a finger takes hold of the nearest knob within its reach
+  const hit = (p, dim) => { const L = [...hits].reverse().filter((h) => !!h.dim === dim), on = L.find((h) => p.x >= h.x0 && p.x <= h.x1 && p.y >= h.y0 && p.y <= h.y1); if (on || dim || !finger.on) return on; const far = (h) => Math.hypot((h.x0 + h.x1) / 2 - p.x, (h.y0 + h.y1) / 2 - p.y); return L.filter((h) => far(h) < 20).sort((a, b) => far(a) - far(b))[0]; };
   const under = (p) => opens().find((o) => p.s >= o.s && p.s <= o.s + o.width && p.z >= o.sill && p.z <= o.head);
   cv.addEventListener('pointerdown', (e) => {
     if (e.button) return; if (rep) { const p = at(e), h = hit(p, false); if (h) { cv.setPointerCapture(e.pointerId); drag = { ext: h.key, p }; } return; } const p = at(e); if (outs.down(p, e)) return; const o = cur(), h = o && hit(p, false); cv.setPointerCapture(e.pointerId); closeInput(); if (h && outs.mine(h.key)) { outs.pick(h.key); paint(); }
