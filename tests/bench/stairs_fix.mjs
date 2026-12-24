@@ -14,7 +14,8 @@ for (let s = a; s <= b; s++) {
         const k = p.landings.find((l) => X.goesOn(st, p, l.run))?.run; if (k == null) put('landing: it cannot be moved', s); else {
           const i = p.frames[k].n, all = i + p.frames[k + 1].n, at = 2 + ((s * 7) % (all - 3)), w = X.cutSet(st, p, k, { i: at === i ? (i > 3 ? i - 1 : i + 1) : at }); if (!w) put('moved: nothing came', s); else { n.moved++; const m = look('moved', { ...st, ...w }); if (m && apart(m, p) > 0.05) put('moved: an end moved', s, apart(m, p).toFixed(2)); if (m && m.n !== p.n) put('moved: other risers', s); const tight = (z) => (X.wrongs(z, q.rise, q.slab) || []).filter((x) => /^(narrow|walk)/.test(x)).map((x) => x.split(':')[0]), had = tight(st); if (m && p.frames[k].line && tight({ ...st, ...w }).some((x) => !had.includes(x))) put('moved: steps too narrow now', s); }
           const o = X.cutSet(st, p, k, null); if (!o) put('out: nothing came', s); else { n.out++; const m = look('out', { ...st, ...o }); if (m && m.landings.length !== p.landings.length - 1) put('out: still there', s); } } } }
-    const keys = X.wrongs(q.st, q.rise, q.slab) || [], F = X.offers(q.st, q.rise, q.slab, keys); n.faults += keys.length; n.cured += Object.keys(F.each).length;
+    const keys = X.wrongs(q.st, q.rise, q.slab) || [], room = q.walls.map((w) => w.v.slice(0, 4).map((v) => [v[0], v[1]])), F = X.offers(q.st, q.rise, q.slab, keys, room);      // the walls of the room go along, as in the app
+    n.faults += keys.length; n.cured += Object.keys(F.each).length;
     if (F.all) { n.fixed++; const p = look('all fixed', { ...q.st, ...F.all.set }); if (p) { const now = X.wrongs({ ...q.st, ...F.all.set }, q.rise, q.slab); if (now.length !== F.all.left.length) put('all fixed: says another thing', s); } }
   } catch (e) { put('threw', s, `${e.message} ${String(e.stack).split('\n')[1]?.trim()}`); }
   if (Date.now() - t0 > (+process.env.SECONDS_EACH || 60) * 1e3) { put('stopped for time at', s); break; }

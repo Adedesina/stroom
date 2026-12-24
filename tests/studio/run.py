@@ -1801,6 +1801,13 @@ def t(a):
     two_levels(a); L_stair(a); v1 = a.ev(STAIR); a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(400); v2 = a.ev(STAIR); o['run by run'] = len(v2['land']) == len(v1['land']) + 1 and v2['n'] == v1['n'] and abs(v2['T'] - v1['T']) < .01 or (v1, v2)
     k = list(a.st('stairs'))[0]; a.ev(f"__rg.commit({{ t: 'setStair', id: '{k}', set: {{ lock: true }}, label: 'Lock' }}), 0"); a.w(200); st = one_st(a); a.ev(f"__rg.studio.api.pull.land('{k}'), 0"); a.w(200); o['locked'] = one_st(a) == st and 'Locked' in a.ev('__rg.studio.note.textContent'); return yes(o)
 
+@test('SR79', 'A stair that is too narrow and stands against a wall: the fix makes it wider away from that wall, and Fix all is there too. No wall stands in the stair afterwards')
+def t(a):
+    free(a, ((7.5, 20), (20, 20), (35, 20))); k = list(a.st('stairs'))[0]; OUT = "(() => { const o = __rg.A.stairs.find((q) => q.frames).outline.map((p) => p[1]), W = [...__rg.A.geo.walls.values()].flatMap((g) => g.rings).filter((r) => Math.min(...r.map((p) => p[1])) > 21).map((r) => Math.min(...r.map((p) => p[1]))); return [Math.min(...o), Math.max(...o), Math.min(...W)]; })()"
+    a.ev(f"(() => {{ const b = structuredClone(__rg.state.stairs['{k}'].build); r = structuredClone(__rg.state.stairs['{k}'].runs); b.rail = {{ l: null, r: null }}; b.side = {{ l: null, r: null }}; delete r[0].wide; __rg.commit({{ t: 'setStair', id: '{k}', set: {{ width: 28, build: b, runs: r }}, label: 'Narrow' }}); }})()"); a.w(200); y0, y1, w = a.ev(OUT); a.ev(f"(__rg.commit({{ t: 'setStair', id: '{k}', set: {{ y: __rg.state.stairs['{k}'].y + {w - y1 - .02} }}, label: 'Against the wall' }}), 0)"); code(a)
+    y0, y1, w = a.ev(OUT); v0 = a.ev(STAIR); o = {'against it': near(y1, w, .05), 'it is said': 'width' in v0['bad'] and 'wall' not in v0['bad'] or v0['bad']}; fixes(a, 2); f = a.p.locator('.ctx .fault-t', has_text='wide').locator('.sug'); o['what it does'] = f.get_attribute('data-tip') == '36 in wide, clear of the wall' or f.get_attribute('data-tip'); a.shot('SR79'); f.click(); a.w(400); z0, z1, w = a.ev(OUT); v = a.ev(STAIR)
+    o['wider'] = one_st(a)['width'] == 36 and near((y0 - z0) * 6, 8, .3) or (y0, z0); o['clear of the wall'] = z1 <= w + .01 and not {'wall', 'width'} & set(v['bad']) or (z1, w, v['bad']); a.key('Meta+z'); a.w(300); fixes(a, 2); a.p.locator('.ctx .sug').last.click(); a.w(500); v = a.ev(STAIR); o['all at once'] = one_st(a)['width'] == 36 and not {'wall', 'width', 'norail'} & set(v['bad']) or v['bad']; o['sound'] = sound(a) == [] or sound(a); return yes(o)
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

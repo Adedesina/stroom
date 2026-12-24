@@ -1,14 +1,14 @@
 // stairfix.js: a landing put into a run, moved along it and taken out again, and what puts a stair right that the code speaks against (docs/geometry/STAIRS.md, section 6).
 // Pure: a stair goes in, the `set` of a setStair comes out. The foot and the top stay where they are wherever the treads that leaves are deep enough; else the foot stays and the rest moves on.
 import { RULES } from './rules.js';
-import { stairPlan, runEnd, movedRuns, made, asRuns } from './stairs.js';
+import { stairPlan, runEnd, movedRuns, made, asRuns, overlapArea } from './stairs.js';
 import { curveOf, widthsOf, runPoint, wayAt, layoutOf } from './stairline.js';
 import { onArc } from './stairflow.js';
 import { placed, stored, treadSet, widthSet } from './stairpull.js';
 import { HAND, POSTS, WALL } from './stairkinds.js';
 import { stairSense } from './staircheck.js';
 
-const CELL = 6, dot = (a, b) => a[0] * b[0] + a[1] * b[1], right = (d) => [-d[1], d[0]], add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (a) => Math.hypot(a[0], a[1]), turnBy = (a, b) => Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), r8 = (x) => Math.round(x * 8) / 8;
+const CELL = 6, dot = (a, b) => a[0] * b[0] + a[1] * b[1], right = (d) => [-d[1], d[0]], add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (a) => Math.hypot(a[0], a[1]), turnBy = (a, b) => Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), r8 = (x) => Math.round(x * 8) / 8, r6 = (x) => +x.toFixed(6);
 const FR = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'], say = (x) => { const e = r8(x), w = Math.floor(e), f = FR[Math.round((e - w) * 8)]; return `${w || !f ? w : ''}${f} in`; }, GOOD = RULES.stairTreadDefault.value, LEAST = RULES.stairTread.value;
 
 // ---------- a landing in a run ----------
@@ -176,7 +176,8 @@ export function cures(st, rise, slab, key) {
     const v = what === 'tread' ? GOOD : clamp(T, Math.max(LEAST, RULES.stairPace.value - 2 * pl.R), RULES.stairPace.max - 2 * pl.R); for (const u of what === 'tread' ? [GOOD, LEAST] : [Math.floor(v * 4) / 4]) out.push({ t: `Treads of ${say(u)}`, st: { ...st, ...treadSet(st, pl, u) } }); return out;
   }
   if (what === 'narrow' || what === 'walk') return [1.1, 1.2, 1.35, 1.5].map((k) => { const v = Math.ceil(pl.T * k * 2) / 2; return { t: `Treads of ${say(v)}`, st: { ...st, ...treadSet(st, pl, v) } }; });
-  if (what === 'width') { const least = RULES.stairWidth.value, L = st.runs?.some((r) => r.wide) ? { ...st, runs: st.runs.map((r) => (r.wide ? { ...r, wide: r.wide.map((w) => { const d = Math.max(0, least - w.l - w.r) / 2; return { ...w, l: w.l + d, r: w.r + d }; }) } : r)) } : st; return [{ t: `${least} in wide`, st: { ...L, ...(st.width < least ? widthSet(L, least) : {}) } }]; }
+  if (what === 'width') { const least = RULES.stairWidth.value, L = st.runs?.some((r) => r.wide) ? { ...st, runs: st.runs.map((r) => (r.wide ? { ...r, wide: r.wide.map((w) => { const d = Math.max(0, least - w.l - w.r) / 2; return { ...w, l: w.l + d, r: w.r + d }; }) } : r)) } : st; const q = { ...L, ...(st.width < least ? widthSet(L, least) : {}) }, d = Math.max(least - st.width, 0) / 2 / CELL + 0.01, U = [Math.cos(st.a), Math.sin(st.a)];      // to both sides; and moved aside, where a wall is in the way of one
+    return [{ t: `${least} in wide`, st: q }, ...[right(U), right(U).map((v) => -v), U, U.map((v) => -v)].map((v) => ({ t: `${least} in wide, clear of the wall`, st: { ...q, x: r6(st.x + v[0] * d), y: r6(st.y + v[1] * d) } }))]; }
   if (what === 'railh') { if (!B) return [{ t: 'Railings 36 in high', st: up({ h: 36 }) }]; const r = B.rail?.[x]; return r ? [36, 35, 34].map((v) => ({ t: `The handrail ${v} in up`, st: with_('rail', x, { ...r, up: v }) })) : []; }
   if (what === 'gap') { if (!B) return [{ t: 'Glass under the railing', st: up({ kind: 'glass' }) }]; const r = B.rail?.[x], n = RULES.guardGap.value; return r ? [n + 1, n + 0.5].map((v) => ({ t: `Posts ${say(v)} apart`, st: with_('rail', x, { ...r, hold: 'posts', every: v }) })) : []; }
   if (what === 'open') { if (!B) return [{ t: 'A glass railing there', st: up({ [x]: true, kind: 'glass' }) }]; const o = B.side?.[x], z = B.side?.[x === 'l' ? 'r' : 'l'], r = B.rail?.[x === 'l' ? 'r' : 'l']; return [...(o ? [{ t: `That wall 36 in high`, st: with_('side', x, { ...o, up: 36 }) }] : z ? [{ t: 'A wall like the other one', st: with_('side', x, { ...structuredClone(z), on: undefined }) }] : [{ t: 'A rail on close posts there', st: with_('rail', x, { ...structuredClone(r || POSTS), hold: 'posts', every: Math.min(+r?.every || 5, 5) }) }]), ...(o ? [] : [{ t: 'A wall there', st: with_('side', x, structuredClone(WALL)) }])]; }
@@ -199,8 +200,10 @@ export function cureAll(st, rise, slab, walled, ok = () => true, skip = []) {
   for (let c = 0; c < 14; c++) { const left = (wrongs(q, rise, slab, walled) || []).filter((k) => !no.has(k)).sort((a, b) => rank(a) - rank(b)); if (!left.length) break; const w = cure(q, rise, slab, left[0], walled, ok); if (w) { q = w.st; did.push(w.t); } else no.add(left[0]); } return did.length ? { t: did, st: q, left: (wrongs(q, rise, slab, walled) || []).filter((k) => !skip.includes(k)) } : null;
 }
 // what the card of a stair offers: `keys` are the faults that show there (what else is measured here is no fault where a wall stands beside it). { each: { key: { t, set } }, all: { t, set, left, n } }
-export function offers(st, rise, slab, keys) {
-  const own = wrongs(st, rise, slab) || [], skip = own.filter((k) => !keys.includes(k)), each = {}, set = (q) => changed(st, q); for (const k of keys) { if (!own.includes(k)) continue; const c = cure(st, rise, slab, k); if (c) each[k] = { t: c.t, set: set(c.st) }; }
-  const all = keys.length > 1 ? cureAll(st, rise, slab, undefined, undefined, skip) : null; return { each, all: all && all.t.length ? { t: all.t, set: set(all.st), left: all.left, n: keys.filter((k) => own.includes(k)).length } : null };
+// room: the outlines of the walls of that level near by: no fix pushes the stair into one
+export function offers(st, rise, slab, keys, room = null) {
+  const into = (q) => overlapArea(room, stairPlan(q, rise, slab).outline), had = room?.length ? into(st) : 0, ok = room?.length ? (q) => into(q) <= Math.max(0.1, had) + 1e-6 : undefined;
+  const own = wrongs(st, rise, slab) || [], skip = own.filter((k) => !keys.includes(k)), each = {}, set = (q) => changed(st, q); for (const k of keys) { if (!own.includes(k)) continue; const c = cure(st, rise, slab, k, undefined, ok); if (c) each[k] = { t: c.t, set: set(c.st) }; }
+  const all = keys.length > 1 ? cureAll(st, rise, slab, undefined, ok, skip) : null; return { each, all: all && all.t.length ? { t: all.t, set: set(all.st), left: all.left, n: keys.filter((k) => own.includes(k)).length } : null };
 }
 
