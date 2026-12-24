@@ -14,6 +14,7 @@ import { project } from './built.js';
 import { frame } from './openings.js';
 import { wallHs, union } from './walls.js';
 import { PLAN_CUT } from './carve.js';
+import { planKept } from './stairwalls.js';
 
 const CELL = 6, HARD = Math.cos(32 * Math.PI / 180);
 // what each material is in a drawing. cut: how its cut face is filled ('ink', 'hatch' or 'paper'); the colours and finish are those of 3D
@@ -26,7 +27,8 @@ export const lookOf = (mat) => LOOKS[mat] || LOOKS[ALIAS[mat]] || LOOKS.concrete
 
 // ---------- its plan, kept ----------
 const plans = new Map(), keep = (map, k, make, most) => { if (map.has(k)) { const v = map.get(k); map.delete(k); map.set(k, v); return v; } const v = make(); map.set(k, v); if (map.size > most) map.delete(map.keys().next().value); return v; };
-export function planned(st, rise, slab, up = null) {
+export const planned = (st, rise, slab, up = null) => planKept(st, planOnce(st, rise, slab, up));      // (stairwalls.js: the walls that end under it)
+function planOnce(st, rise, slab, up) {
   if (st.shape !== 'runs' || !made(st)) return stairPlan(st, rise, slab); const { x, y, a, id, lock, hide, ...rest } = st, guards = st.build ? guardsOf(up, rise) : [], own = JSON.stringify([rest, rise, slab]), at = JSON.stringify([x, y, a, guards]);
   return keep(plans, `${id}|${own}|${at}`, () => { const pl = stairPlan(st, rise, slab); if (st.build) { pl.same = guards.length ? `${own}|${at}` : own; pl.guards = guards; } return pl; }, 80);
 }

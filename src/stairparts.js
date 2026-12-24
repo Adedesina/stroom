@@ -16,7 +16,7 @@ const I = (x) => x / CELL, lerp = (a, b, k) => a + (b - a) * k, mix = (a, b, k) 
 const outward = (m) => (volume(m) < 0 ? { v: m.v, t: m.t.map(([a, b, c]) => [a, c, b]) } : m);
 
 // a ring in the plan from height a to height b
-const slabOf = (ring, a, b) => { const m = plate(ring, [], a, b); return m.say ? m : unslivered(mapped(m, ([x, d, y]) => [x, y, d])); };
+export const slabOf = (ring, a, b) => { const m = plate(ring, [], a, b); return m.say ? m : unslivered(mapped(m, ([x, d, y]) => [x, y, d])); };
 // an outline with several corners in one straight line can come cut into triangles without area: each of those and the one along its long edge are cut the other way
 function unslivered(m) {
   const v = m.v, t = m.t.map((q) => [...q]), flat = ([a, b, c]) => Math.abs(v[a][2] - v[b][2]) < 1e-9 && Math.abs(v[a][2] - v[c][2]) < 1e-9, L = (a, b) => Math.hypot(v[a][0] - v[b][0], v[a][1] - v[b][1]), slim = (q) => { const [a, b, c] = q.map((i) => v[i]), l = Math.max(L(q[0], q[1]), L(q[1], q[2]), L(q[2], q[0])); return Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-5 * l; };
@@ -27,7 +27,7 @@ function unslivered(m) {
 // ---------- a zone between level lines ----------
 // zones: [{ a, b, lo, hi, more? }] one after another along t; lo and hi are heights, or functions of t. edge: the two lines its ends lie on; st: the places it is divided at.
 // ny: how many strips it is divided into across (its underside twists on a curve)
-function bar(edge, st, zones, ny = 1) {
+export function bar(edge, st, zones, ny = 1) {
   const eps = 2e-3, at = (z, t) => (typeof z === 'function' ? z(t) : z), S = [], snap = (t) => { const q = st.find((x) => Math.abs(x - t) < eps); return q ?? t; };
   for (const z of zones) { const a = snap(z.a), b = snap(z.b); if (b - a < eps) continue; const T = [a, ...st, ...(z.more || []), b].filter((t) => t >= a && t <= b).sort((x, y) => x - y).filter((t, i, l) => !i || t - l[i - 1] > eps); if (b - T[T.length - 1] > 1e-12) T[T.length - 1] = b;
     for (let i = 1; i < T.length; i++) { const e = (b - a) * 1e-9, p = [at(z.lo, T[i - 1] + (i === 1 ? e : 0)), at(z.hi, T[i - 1] + (i === 1 ? e : 0))], q = [at(z.lo, T[i] - (i === T.length - 1 ? e : 0)), at(z.hi, T[i] - (i === T.length - 1 ? e : 0))]; if (p[1] - p[0] < 1e-6 && q[1] - q[0] < 1e-6) continue; S.push({ a: T[i - 1], b: T[i], p: [p[0], Math.max(...p)], q: [q[0], Math.max(...q)] }); } }
@@ -120,6 +120,8 @@ function tidy(m) {
   if (!any) return m; const to = new Map(), v = [], t = T.map((x) => x.map((i) => { if (!to.has(i)) to.set(i, v.push(m.v[i]) - 1); return to.get(i); })); return { v, t };
 }
 
+// how high the underside of a flight is that goes up in steps like its top: at t along it
+export const lowOf = ({ M, R }, fl) => (t) => { let h = fl.k ? fl.h0 - M.tt - M.waist : 0; for (let i = 0; i < fl.n; i++) if (t > fl.ts[i] + I(M.rt) + I(M.waist)) h = fl.h0 + (i + 1) * R - M.tt - M.waist; return Math.max(0, h); };
 // ---------- the parts ----------
 const made = new WeakMap();
 export function partsOfStair(pl, ctx = {}) {
@@ -145,7 +147,7 @@ function build(pl, ctx) {
     // ----- the waist: steps on top, one sheet or the same steps below -----
     if (!M.strings) {
       const X = new Set([0, L + e]), th = I(M.waist); for (let i = 0; i < n; i++) { X.add(ts[i] + I(rt)); X.add(ts[i] + set); if (M.stepped) X.add(ts[i] + I(rt) + th); } if (fl.off) X.add(fl.off);
-      const T = [...X].filter((t) => t >= 0 && t <= L + e + 1e-9).sort((a, b) => a - b), top = (t) => { let h = base; for (let i = 0; i < n; i++) { if (t > ts[i] + set) h = z(i) - tt; else if (t > ts[i] + I(rt)) h = z(i) - tt - gap.h; } return h; }, low = (t) => { let h = k ? h0 - tt - M.waist : 0; for (let i = 0; i < n; i++) if (t > ts[i] + I(rt) + th) h = z(i) - tt - M.waist; return Math.max(0, h); };
+      const T = [...X].filter((t) => t >= 0 && t <= L + e + 1e-9).sort((a, b) => a - b), top = (t) => { let h = base; for (let i = 0; i < n; i++) { if (t > ts[i] + set) h = z(i) - tt; else if (t > ts[i] + I(rt)) h = z(i) - tt - gap.h; } return h; }, low = lowOf(lay, fl);
       const Z = []; for (let i = 1; i < T.length; i++) { const m = (T[i] + T[i - 1]) / 2, hi = top(m); Z.push({ a: T[i - 1], b: T[i], hi, lo: M.stepped ? low(m) : (t) => Math.min(fl.under(t), hi) }); }
       const w = put(`waist:${k}`, 'waist', 'structure', lay.flights.length > 1 ? `Waist, flight ${k + 1}` : 'Waist', own, bar(fl.edge, fl.st, Z, M.stepped ? 1 : twist), { smooth: true, run: fl.runs[0] }); meet(w, ...(lay.lands[k] ? [`landing:${k}`] : []), ...(k ? [`landing:${k - 1}`] : []));
     }

@@ -14,7 +14,7 @@ import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
 import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
-import { shapesOf as solidsOf, cutLevel, slabHits, slabParts, sliceAt } from './carve.js';
+import { shapesOf as solidsOf, cutLevel, slabHits, slabParts, sliceAt, piecesOf } from './carve.js';
 import { quantities } from './solids.js';
 import { raised } from './built.js';
 import { common } from './csg.js';
@@ -51,6 +51,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   for (const w of want) {
     const rings = gross.walls.get(w.id)?.rings.filter((r) => Math.abs(ringArea(r)) > 1e-3) || [];
     if (!rings.length) { buried.push(w.id); continue; }
+    if (w.under) { const c = level.height - level.over, K = cutLevel(state, A.geo, c); if (K?.hits(w.id).length && !piecesOf(A.geo, w.id, c).some((m) => K.piece(m, w.id).t.length)) { say(plan.out, 1, 'wall', 'the stair over it leaves nothing of it', [w.id]); continue; } }
     plan.walls.push({ w, rings, as: w.kind === 'curtain' || w.kind === 'glass' ? 'glass' : w.kind === 'guard' ? 'guard' : 'wall' });
   }
   const has = new Map(plan.walls.map((x) => [x.w.id, x])), bad = [], far = [];
@@ -66,7 +67,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   plan.n = { walls: plan.walls.length, doors: dn.length, wins: wn.length };
   // shapes (carve.js): each body goes as what it is, with its joins and cuts made. A cut goes as an opening in each wall it goes through, and in the slab
   const Q = solidsOf(state); plan.shapes = Q.bodies.filter((b) => b.mesh.t.length && (!sel || b.ids.some((i) => sel.has(i)))); plan.cut = cutLevel(state, A.geo, level.height - level.over); plan.gone = [];
-  for (const { w, as } of [...plan.walls]) for (const id of plan.cut?.hits(w.id) || []) plan.gone.push({ id, wall: w.id, as });
+  for (const { w, as } of [...plan.walls]) for (const id of plan.cut?.hits(w.id) || []) if (state.stairs?.[id] && as !== 'glass' && as !== 'guard') plan.ready.add(w.id); else plan.gone.push({ id, wall: w.id, as });      // a wall that ends under a stair goes as what is left of it
   { const left = plan.slab && slabParts(state, plan.slab, -level.slab, 0); if (left && !left.length) { plan.slab = null; say(plan.out, 1, 'floor slab', 'a cut takes all of it away'); } }
   for (const { w, as } of plan.walls) if (as !== 'glass' && plan.cut?.heads(w.id).length) plan.ready.add(w.id);
   const slabCut = plan.slab ? slabHits(state, plan.slab, -level.slab, 0) : []; for (const c of slabCut) plan.gone.push({ id: c.id, wall: 'slab', as: 'slab', mesh: c.mesh });
@@ -93,7 +94,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const din = wn.filter((o) => inGlassDoor(A, o.g)); say(plan.inFile, din.length, 'door in an arch or window', 'an object of its own, in the same hole as its glass', ids(din));
   const cutF = plan.opens.filter((o) => o.g.form?.ok && o.g.form.o.outs?.length); say(plan.simpler, cutF.length, 'opening with more than one outline', 'the hole runs between its outlines as drawn. Curves are flat faces, at most 0.05 in off', ids(cutF));
   for (const { g } of cutF) if (((F) => F.arc || F.spline)(frame(state.walls[g.wall]))) plan.ready.add(g.wall);
-  say(plan.simpler, plan.ready.size, 'curved wall with such an opening or cut', 'written with its holes already made, in flat faces. Its openings are in the file, but moving one there does not move the hole', [...plan.ready]);
+  say(plan.simpler, plan.ready.size, 'wall under a stair, or curved wall with such an opening or cut', 'written with its holes already made, in flat faces. Its openings are in the file, but moving one there does not move the hole', [...plan.ready]);
   say(plan.inFile, plan.solids.length, 'solid on a wall', 'a generic building element: its true shape in flat faces', ids(plan.solids)); say(plan.out, notMade.length, 'solid on a wall', 'its shape cannot be made', ids(notMade));
   say(plan.simpler, kind('guard').length, 'guard', 'a plain solid panel, as Stroom draws it');
   say(plan.simpler, spl.length, 'free curve', `short straight lines, up to ${Math.max(0.1, Math.ceil(stray * 10) / 10).toFixed(1)} mm off the curve. Circular arcs stay true arcs`, ids(spl));

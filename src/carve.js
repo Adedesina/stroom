@@ -14,6 +14,7 @@ import { shapeFoot } from './shapes.js';
 import { union, ringArea, CELL_IN } from './walls.js';
 import { wallPrisms } from './prisms.js';
 import { mapped } from './form.js';
+import { stairCuts } from './stairwalls.js';
 
 export const PLAN_CUT = 48;      // inches above the floor: where a plan is cut
 const NONE = { bodies: [], cuts: [], wrong: [], drawn: [] }, uids = new WeakMap(); let last = 0; const uid = (o) => { if (!uids.has(o)) uids.set(o, ++last); return uids.get(o); };
@@ -64,7 +65,7 @@ function headsOf(roofs, geo, height) {
 const limited = new Map();
 // heads(id): what a roof adds to that wall, less what is cut out of it. changed(id): it is not the plain wall
 export function cutLevel(state, geo, clearIn = null) {
-  const { cuts } = shapesOf(state), roofs = roofsOn(state); if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
+  const cuts = [...shapesOf(state).cuts, ...stairCuts(state)], roofs = roofsOn(state); if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
     const W = [...geo.walls.values()], height = (g) => (g.w?.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h), H = headsOf(roofs, geo, height), top = (g) => Math.max(height(g), ...(H.get(g.id) || []).map((m) => box(m).hi[2])), C = [], hit = new Map();
     for (const c of cuts) {
       const B = box(c.mesh), at = W.filter((g) => (!c.only || c.only.includes(g.id)) && B.lo[2] < top(g) && B.hi[2] > 0 && near(ringBox(whole(g)), B)); if (!at.length) continue; for (const g of at) hit.set(g.id, [...(hit.get(g.id) || []), c.id]);
@@ -103,7 +104,7 @@ export function headsOnWall(K, g, F) {
 }
 // all of it for one level, for the drawings made from built.js (partsOf). null where there is nothing to add or take away
 export function carving(state, geo, clearIn = null) {
-  const q = shapesOf(state); if (!q.drawn.length && !q.cuts.length) return null; const K = geo ? cutLevel(state, geo, clearIn) : null, smooth = geo ? smoothOf([...geo.walls.values()]) : undefined;
+  const q = shapesOf(state); if (!q.drawn.length && !q.cuts.length && !stairCuts(state).length) return null; const K = geo ? cutLevel(state, geo, clearIn) : null, smooth = geo ? smoothOf([...geo.walls.values()]) : undefined;
   return { bodies: q.drawn, wall: (m, ids) => (K ? K.wall(m, ids) : m), piece: (m, id) => (K ? K.piece(m, id) : m), slab: (rings, z0, z1, what) => slabParts(state, rings, z0, z1, what, smooth) };
 }
 

@@ -282,7 +282,8 @@ export class StairPull {
     return null;
   }
   // the walls of its own level within 6 ft of a stair, as outlines. A low one may stand under it: that is for the check
-  room(id) { const P = this.S.A.stairs.find((p) => p.id === id)?.outline || [], [x0, x1, y0, y1] = [0, 0, 1, 1].map((k, i) => Math[i % 2 ? 'max' : 'min'](...P.map((p) => p[k])) + (i % 2 ? 12 : -12)); return [...(this.S.A.geo?.walls || [])].filter(([w]) => this.S.state.walls[w]?.height == null).flatMap(([, g]) => g.rings).filter((r) => r.some((p) => p[0] > x0) && r.some((p) => p[0] < x1) && r.some((p) => p[1] > y0) && r.some((p) => p[1] < y1)); }
+  room(id) { return this.near(id, [...(this.S.A.geo?.walls || [])].filter(([w]) => { const q = this.S.state.walls[w]; return q?.height == null && !q?.under; }).flatMap(([, g]) => g.rings)); }
+  near(id, rings) { const P = this.S.A.stairs.find((p) => p.id === id)?.outline || [], [x0, x1, y0, y1] = [0, 0, 1, 1].map((k, i) => Math[i % 2 ? 'max' : 'min'](...P.map((p) => p[k])) + (i % 2 ? 12 : -12)); return rings.filter((r) => r.some((p) => p[0] > x0) && r.some((p) => p[0] < x1) && r.some((p) => p[1] > y0) && r.some((p) => p[1] < y1)); }
   get checking() { return !!(this.busy || this.queue?.length); }
   next() {
     if (this.busy || !this.queue?.length || this.dead) return; const q = (this.busy = this.queue.shift()); try {
