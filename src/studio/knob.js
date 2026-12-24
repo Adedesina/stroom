@@ -6,6 +6,7 @@ import { h, clamp } from './dom.js';
 import { force, calm } from './prefs.js';
 import { drawCap } from './cap.js';
 import { tick } from './sound.js';
+import { finger } from '../finger.js';
 const still = () => force.calm || calm.matches, TAU = Math.PI * 2, RED = (d) => (d ? '#ff7a66' : '#c2301d');
 class Control {
   constructor(o) {
@@ -29,7 +30,7 @@ class Control {
     const end = () => { if (!this.held) return; this.held = false; this.raw = this.v; e.classList.remove('held'); this.onhold?.(false); this.onchange(this.v); this.go(); }; for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) grab.addEventListener(k, end);
     let rest = 0, sum = 0; e.addEventListener('wheel', (ev) => { if (this.off) return; ev.preventDefault(); ev.stopPropagation(); sum += Math.abs(ev.deltaY) >= Math.abs(ev.deltaX) ? -ev.deltaY : ev.deltaX; const n = Math.trunc(sum / 24); if (n) { sum -= n * 24; this.take(this.v + n * (ev.shiftKey ? this.step : this.notch || this.step)); clearTimeout(rest); rest = setTimeout(() => this.onchange(this.v), 220); } }, { passive: false });
     e.addEventListener('focus', () => (this.done = false)); e.addEventListener('pointerdown', () => (this.done = false)); e.addEventListener('keydown', (ev) => { if (this.off || ev.target !== e) return; if (ev.key.startsWith('Arrow')) this.done = false; const n = this.notch || this.step, d = { ArrowUp: n, ArrowRight: n, ArrowDown: -n, ArrowLeft: -n, PageUp: n * 5, PageDown: -n * 5 }[ev.key]; const v = d ? this.v + (ev.shiftKey ? Math.sign(d) * this.step : d) : ev.key === 'Home' ? this.min : ev.key === 'End' ? this.max : null; if (v != null) { ev.preventDefault(); ev.stopPropagation(); this.take(v, true); } else if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); this.type(); } });
-    e.addEventListener('dblclick', (ev) => { ev.preventDefault(); this.type(); });
+    e.addEventListener('dblclick', (ev) => { ev.preventDefault(); this.type(); }); this.out?.addEventListener('click', () => this.type());      // the number itself: one tap
   }
   // a digit pressed while it has the keyboard starts its number
   typed(k) { if (this.done || !/^[0-9.−-]$/.test(k) || (/[−-]/.test(k) && this.min >= 0) || this.off || this.field || !this.out) return false; this.type(k); return true; }
@@ -37,7 +38,7 @@ class Control {
   cancel() { if (!this.held) return; this.held = false; this.raw = this.was; this.el.classList.remove('held'); this.onhold?.(false); this.take(this.was); this.oncancel?.(); this.go(); }
   type(first = null) {
     if (this.off || this.field || !this.out) return; const i = (this.field = h('input', { class: 'kn-in', value: this.format(this.v), 'aria-label': `${this.label}, type a value`, spellcheck: 'false' })); this.out.replaceChildren(i); i.focus(); if (first == null) i.select(); else i.value = first; const shut = (back) => { if (!this.field) return; this.field = null; i.remove(); this.tell(); if (back) this.el.focus({ preventScroll: true }); };
-    i.addEventListener('pointerdown', (e) => e.stopPropagation()); i.addEventListener('blur', () => shut(false)); i.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') shut(true); if (e.key === 'Enter') { const v = this.parse(i.value); if (!Number.isFinite(v) || v < this.min - 1e-6 || v > this.max + 1e-6) { i.classList.remove('no'); void i.offsetWidth; i.classList.add('no'); i.setAttribute('aria-invalid', 'true'); return; } shut(true); this.done = true; this.take(v, true); } });      // a number was given: the next digit is a shortcut again (1, 2, 3), until the knob is taken up anew
+    i.addEventListener('pointerdown', (e) => e.stopPropagation()); i.addEventListener('blur', () => { const v = finger.on && this.field ? this.parse(i.value) : NaN; shut(false); if (v >= this.min - 1e-6 && v <= this.max + 1e-6 && this.at(v) !== this.v) this.take(v, true); }); i.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') shut(true); if (e.key === 'Enter') { const v = this.parse(i.value); if (!Number.isFinite(v) || v < this.min - 1e-6 || v > this.max + 1e-6) { i.classList.remove('no'); void i.offsetWidth; i.classList.add('no'); i.setAttribute('aria-invalid', 'true'); return; } shut(true); this.done = true; this.take(v, true); } });      // a number was given: the next digit is a shortcut again (1, 2, 3), until the knob is taken up anew
   }
   go() { if (this.raf) return; this.last = 0; this.raf = requestAnimationFrame((t) => this.run(t)); }
   run(t) { this.raf = 0; if (!this.el.isConnected) return; const dt = this.last ? Math.min(40, t - this.last) : 16; this.last = t; if (this.frame(dt)) this.raf = requestAnimationFrame((n) => this.run(n)); }

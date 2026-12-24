@@ -109,6 +109,11 @@ The first photo stays useful for one thing only: a thin handrail on brackets, wh
 5. ~~The lower end of the handrail on the U stair is clumsy: a turned-down end is one clean bend of steady thickness that finishes in the wall or square.~~ Right in 04-half-turn-3d-above.
 6. ~~In the U, the side walls swell and pinch where they turn at the landing: one thickness, one clean turn.~~ Right in 04-half-turn-plan: one thickness, a clean corner; its top still rises in a bend beside the landing.
 
+## 11. On paper, by finger, and how fast
+- **On paper** (`src/paper.js`): **Print** gives the plan on a white sheet at a true scale, with its size in the file and a scale bar. The browser's own Print gives that sheet too, not the screen. SR90 to SR92 measure it.
+- **By finger** (`src/finger.js`): Stroom opens on a tablet and a phone. What a mouse does with a double-click, a right-click, Shift or a key has one way by finger: a tap puts down where the finger is lifted, **Done** or **Cancel** stands over the tray while something is drawn, Undo takes the last point back, two taps take a dot or a landing out, and a finger held still picks one thing more or shows a button's name. SR93 to SR96. Tried with touches sent to Chromium, not on a real tablet.
+- **How fast**: the wall solver keeps the cuts it has made (`kept` in `src/walls.js`), a tap that only picks works nothing out again, and the shadow in 3D is drawn again only when it changed (`src/shadowkept.js`). SR98, SR99.
+
 ## Results of the last full run
 
 - Random stairs, seeds 1 to 1360: 1,027 built, 333 refused with a reason (24.5 %), none threw. Of those built: no clash, no open solid, no two faces in one plane.
@@ -118,6 +123,7 @@ The first photo stays useful for one thing only: a thin handrail on brackets, wh
 - The four examples, and 01 put right by the code: no clash, no open solid, no flicker. Each opens again the same, and its IFC file is valid.
 - Old tests: 320 of 341 pass, the same 21 fail as on the code before the stairs. The tests were run side by side on a slow machine, so the browser was given longer to answer; no check was altered. The old studio tests were run before the last three repairs, which are in the stair files only; the old app tests before the last one.
   - C01 to C11, M01, M02, TF04 and TF05 ran without the map and parcel sources (the network refused them), so they say nothing about the stairs either way.
+  - Since then five of the six that need no map are repaired in the app (24 December): SP67, SH61, X02, TF03 and EL28. SH17 is left: it asks for a 3D edit in 100 ms, and on a machine without a graphics card one takes about 500, where it took 2,700 to 3,900.
   - SH17, X02 and TF03 are speed limits, on a machine without a graphics card.
   - SP67 and SH61 look before the 3D view stands still: at so few frames a second it needs longer than the test waits. Given longer, the storeys of SH61 are in the picture and the view of SP67 closes in on its corner.
   - EL28 measures that the drawing keeps its height when a line of text comes over it. The fonts of this machine are wider and the line wraps. With the letters 0.35 px closer it passes.

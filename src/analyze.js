@@ -875,10 +875,10 @@ export function navigate(ctx, k, starts) {
     if (i < 0 || j < 0 || i >= PW || j >= PHh) continue;
     const p = j * PW + i; if (ok[p] && par[p] === -2) { par[p] = -1; order.push(p); }
   }
+  const go = (n, p) => { if (ok[n] && par[n] === -2) { par[n] = p; order.push(n); } };
   for (let h = 0; h < order.length; h++) {
     const p = order[h], i = p % PW, j = (p / PW) | 0;
-    const nb = [i + 1 < PW ? p + 1 : -1, i > 0 ? p - 1 : -1, j + 1 < PHh ? p + PW : -1, j > 0 ? p - PW : -1];
-    for (const n of nb) if (n >= 0 && ok[n] && par[n] === -2) { par[n] = p; order.push(n); }
+    if (i + 1 < PW) go(p + 1, p); if (i > 0) go(p - 1, p); if (j + 1 < PHh) go(p + PW, p); if (j > 0) go(p - PW, p);
   }
   const C = W + 1, diff = new Int32Array(C * (H + 1));
   for (const p of order) {

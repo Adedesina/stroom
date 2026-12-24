@@ -100,15 +100,17 @@ function frameOf(pl) {
   return { ground: groundOf(pl), low: low.map((s) => s.ring || s.poly), brk, walk: W.map((q) => [q[0], q[1]]), way: cut.length > 1 ? cut : W.map((q) => [q[0], q[1]]), num, S, up };
 }
 const quick = (pl) => worked(pl, 'frame', frameOf);
-const shown = (pl) => solidsFor(home(pl).pl).map((q) => (q.part === 'sidewall' || q.part === 'cap' ? { ...q, mat: 'side', was: q.mat } : q)).filter((q) => !['lightstrip', 'bracket', 'post'].includes(q.part) || /^(pole|side)/.test(q.id));
+const shown = (pl) => solidsFor(home(pl).pl).map((q) => (q.part === 'sidewall' || q.part === 'cap' ? { ...q, mat: 'side', was: q.mat } : q.part === 'handrail' ? { ...q, mat: 'rail', was: q.mat, own: 1.5 } : q)).filter((q) => !['lightstrip', 'bracket', 'post'].includes(q.part) || /^(pole|side)/.test(q.id));
 // a joint in the floor of a landing is not a step: it is left to the detail
 const joint = (pl, l) => pl.landings.some((q) => Math.abs(l.z - q.top) < 0.05 && ((m) => inside(m, q.poly) && q.poly.every((a, i) => { const b = q.poly[(i + 1) % q.poly.length], d = [b[0] - a[0], b[1] - a[1]], n = Math.hypot(...d); return n < 1e-6 || Math.abs((m[0] - a[0]) * d[1] - (m[1] - a[1]) * d[0]) / n > 0.12; }))(mix(l.a, l.b, 0.5)));
-const lines = (pl, r, z) => r.lines.map((l) => ({ side: l.mat === 'side', a: [l.a[0] / CELL, l.a[1] / CELL], b: [l.b[0] / CELL, l.b[1] / CELL], heavy: !!HEAVY[l.cls], z: z - l.w })).filter((l) => !joint(pl, l));
-// short pieces that run on into each other become one line, so that a dashed one keeps its rhythm round a curve: [[p, p, ...]...]
+const lines = (pl, r, z) => r.lines.map((l) => ({ side: l.mat === 'side', rail: l.mat === 'rail', a: [l.a[0] / CELL, l.a[1] / CELL], b: [l.b[0] / CELL, l.b[1] / CELL], heavy: !!HEAVY[l.cls], z: z - l.w })).filter((l) => !joint(pl, l));
+// short pieces that run on into each other become one line, so that a dashed one keeps its rhythm round a curve: [[p, p, ...]...]. Ends a quarter of an inch apart are one, and a
+// piece no longer than that is left out: the outline of a round bar that climbs goes from one of its flat pieces to the next by a step that small, back the way it came
 function chained(L) {
-  const k = (p) => `${Math.round(p[0] * 150)},${Math.round(p[1] * 150)}`, at = new Map(), used = new Set(), put = (p, l) => { const q = k(p); if (!at.has(q)) at.set(q, []); at.get(q).push(l); }; for (const l of L) { put(l.a, l); put(l.b, l); }
-  const go = (l, p) => { const out = []; for (;;) { const from = p === l.a ? l.b : l.a, d = [p[0] - from[0], p[1] - from[1]], dl = Math.hypot(...d) || 1; let best = null, bc = 0.8; for (const q of at.get(k(p)) || []) { if (used.has(q)) continue; const e = k(q.a) === k(p) ? q.b : q.a, v = [e[0] - p[0], e[1] - p[1]], c = (v[0] * d[0] + v[1] * d[1]) / dl / (Math.hypot(...v) || 1); if (c > bc) { bc = c; best = [q, e]; } } if (!best) return out; used.add(best[0]); out.push(best[1]); [l, p] = best; } };
-  return L.flatMap((l) => { if (used.has(l)) return []; used.add(l); return [[...go(l, l.a).reverse(), l.a, l.b, ...go(l, l.b)]]; });
+  const E = 0.04, by = new Map(), node = (p) => { const i = Math.floor(p[0] / E), j = Math.floor(p[1] / E); for (let x = i - 1; x <= i + 1; x++) for (let y = j - 1; y <= j + 1; y++) for (const n of by.get(`${x},${y}`) || []) if (Math.hypot(n.p[0] - p[0], n.p[1] - p[1]) < E) return n; const n = { p, on: [] }, k = `${i},${j}`; if (by.has(k)) by.get(k).push(n); else by.set(k, [n]); return n; };
+  const used = new Set(), Q = []; for (const q of L) { const l = { a: node(q.a), b: node(q.b) }; if (l.a === l.b || l.a.on.some((o) => o.a === l.b || o.b === l.b)) continue; Q.push(l); l.a.on.push(l); l.b.on.push(l); }      // one on top of another would fill its gaps
+  const go = (l, p) => { const out = []; for (;;) { const from = p === l.a ? l.b : l.a, d = [p.p[0] - from.p[0], p.p[1] - from.p[1]], dl = Math.hypot(...d) || 1; let best = null, bc = 0.8; for (const q of p.on) { if (used.has(q)) continue; const e = q.a === p ? q.b : q.a, v = [e.p[0] - p.p[0], e.p[1] - p.p[1]], c = (v[0] * d[0] + v[1] * d[1]) / dl / (Math.hypot(...v) || 1); if (c > bc) { bc = c; best = [q, e]; } } if (!best) return out; used.add(best[0]); out.push(best[1].p); [l, p] = best; } };
+  return Q.flatMap((l) => { if (used.has(l)) return []; used.add(l); return [[...go(l, l.a).reverse(), l.a.p, l.b.p, ...go(l, l.b)]]; });
 }
 // from right above, whole: what the opening in the floor above shows of it
 const topOf = (pl) => worked(pl, 'top', (p) => { const Z = 1e4; return lines(p, project(shown(p), DOWN(Z), { cut: false, faces: false }), Z); });
@@ -116,9 +118,9 @@ const topOf = (pl) => worked(pl, 'top', (p) => { const Z = 1e4; return lines(p, 
 const cutOf = (pl) => worked(pl, 'cut', (p) => {
   const L = shown(p), by = new Map(L.map((q) => [q.id, q])), r = project(L, DOWN(PLAN_CUT), { cut: true, faces: false }), F = quick(p), W = wallsOf(p), ring = (R) => R.map((l) => l.map(([x, y]) => [x / CELL, y / CELL]));
   // dashed: only where nothing of the stair is seen below it, so that a stair that comes over itself can be read
-  // of a side wall only its two faces, not the groove along its top
+  // of a side wall only its two faces, not the groove along its top. A handrail over the steps it belongs to is always seen: it is above the cut from the second step on
   const rim = (l) => { const m = mix(l.a, l.b, 0.5); return W.some((w) => w.some((a, i) => { const b = w[(i + 1) % w.length], d = [b[0] - a[0], b[1] - a[1]], q = d[0] ** 2 + d[1] ** 2, u = q ? Math.max(0, Math.min(1, ((m[0] - a[0]) * d[0] + (m[1] - a[1]) * d[1]) / q)) : 0; return Math.hypot(a[0] + d[0] * u - m[0], a[1] + d[1] * u - m[1]) < 0.03; })); };
-  const over = chained(topOf(p).filter((l) => l.z > PLAN_CUT + 0.05 && (!l.side || rim(l)) && !F.low.some((s) => inside(mix(l.a, l.b, 0.5), s))));
+  const over = chained(topOf(p).filter((l) => l.z > PLAN_CUT + 0.05 && (!l.side || rim(l)) && !F.low.some((s, i) => inside(mix(l.a, l.b, 0.5), s) && !(l.rail && l.z - F.S[i].top < 54))));
   return { cut: r.cut.map((c) => ({ rings: ring(c.rings), fill: by.get(c.id)?.part === 'waist' || by.get(c.id)?.part === 'landing' ? 'hatch' : cutFill(by.get(c.id)?.was || c.mat) || 'ink', id: c.id, look: by.get(c.id)?.look })), low: lines(p, r, PLAN_CUT), over, say: r.say || null };
 });
 // while it is being pulled its solids are not looked at: its steps and walls stand in, and the true plan comes a moment later
@@ -150,14 +152,17 @@ export function drawPlan(T, pl, up) {
   for (const c of D.cut) { path(c.rings); g.fillStyle = c.fill === 'ink' ? ink : T.paper; g.fill('evenodd'); if (c.fill === 'hatch') T.hatched(g, () => path(c.rings), c.rings, X, Y, ink, 5); path(c.rings); g.strokeStyle = ink; g.lineWidth = (c.fill === 'paper' ? 0.9 : 1.4) * w; g.stroke(); }
   if (up && D.brk) breakLine(T, D.brk);
   // the walking line: from the foot up to the break, or from the top down
-  const P = (up ? D.way : [...D.walk].reverse()).map((p) => [X(p[0]), Y(p[1])]); if (P.length > 1) {
+  let say = null; const P = (up ? D.way : [...D.walk].reverse()).map((p) => [X(p[0]), Y(p[1])]); if (P.length > 1) {
     const h = Math.max(6, Math.min(11, S * 1.4)), e = P[P.length - 1]; let k = P.length - 2; while (k > 0 && Math.hypot(P[k][0] - e[0], P[k][1] - e[1]) < h) k--; const f = P[k], an = Math.atan2(e[1] - f[1], e[0] - f[0]);
     g.lineWidth = 0.9 * w; g.strokeStyle = g.fillStyle = ink; g.beginPath(); P.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.stroke(); g.beginPath(); g.moveTo(...e); g.lineTo(e[0] - h * Math.cos(an - 0.32), e[1] - h * Math.sin(an - 0.32)); g.lineTo(e[0] - h * Math.cos(an + 0.32), e[1] - h * Math.sin(an + 0.32)); g.closePath(); g.fill(); g.beginPath(); g.arc(...P[0], 2.2, 0, 7); g.fill();
-    if (S > 2) { const d = [P[1][0] - P[0][0], P[1][1] - P[0][1]], l = Math.hypot(...d) || 1, off = Math.max(13, 1.6 * S); const at = [P[0][0] - d[0] / l * off, P[0][1] - d[1] / l * off]; if (D.over.some((L) => L.some((p, i) => i && nearLine([X(p[0]), Y(p[1])], [X(L[i - 1][0]), Y(L[i - 1][1])], at) < 12))) { g.fillStyle = T.paper; g.beginPath(); g.roundRect(at[0] - 10, at[1] - 7, 20, 14, 3); g.fill(); } T.fixed(up ? 'UP' : 'DN', ...at, 9, ink, 600); }
+    // UP or DN stands behind the start, on the floor; further back where the gate of a guard or another line is in its way
+    if (S > 2) say = () => { const d = [P[1][0] - P[0][0], P[1][1] - P[0][1]], l = Math.hypot(...d) || 1, off = Math.max(13, 1.6 * S), px = (p) => [X(p[0]), Y(p[1])], L = [...D.low.map((q) => [px(q.a), px(q.b)]), ...(pl.guards || []).flatMap((G) => G.v.slice(1).map((v, i) => [px(G.v[i]), px(v), 0.35 * S]))], at = (o) => [P[0][0] - d[0] / l * o, P[0][1] - d[1] / l * o], free = (o) => !L.some(([p, q, r = 0]) => nearLine(p, q, at(o)) < 10 + r);
+      const A = at([0, 6, 12, 18, 24, 30, 36, 48, 60].map((k) => off + k).find(free) ?? off); if (D.over.some((L) => L.some((p, i) => i && nearLine(px(L[i - 1]), px(p), A) < 12))) { g.fillStyle = T.paper; g.beginPath(); g.roundRect(A[0] - 10, A[1] - 7, 20, 14, 3); g.fill(); } T.fixed(up ? 'UP' : 'DN', ...A, 9, ink, 600); };
+    if (up) say?.();
   }
   // numbers on the steps, as soon as they fit
   if (S * Math.min(...D.num.map((n) => n.gap)) > 9) for (const n of D.num) if (!up || n.z <= PLAN_CUT) T.fixed(String(n.n), X(n.at[0]), Y(n.at[1]), 7, ink, 400, [0]);
-  g.restore(); return D;
+  g.restore(); if (!up) say?.(); return D;      // not cut off at the edge of the opening
 }
 const ccw = (r) => (r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) < 0 ? [...r].reverse() : r);
 // a long thin line across the stair with one kink in the middle

@@ -120,11 +120,11 @@ function sunk(b, g) {
 // but its outline may be seen against what is behind it (project)
 const seen = new WeakMap();
 export function edgesOf(m) {
-  if (seen.has(m)) return seen.get(m); const N = normals(m), at = new Map(), out = [], flat = [];
+  if (seen.has(m)) return seen.get(m); const N = normals(m), at = new Map(), out = [], flat = [], even = [];      // even: across one flat piece
   m.t.forEach((T, f) => { for (let i = 0; i < 3; i++) { const a = T[i], b = T[(i + 1) % 3], k = a < b ? a * 1e7 + b : b * 1e7 + a, e = at.get(k); if (e) e.f.push(f); else at.set(k, { a, b, f: [f] }); } });
   const deg = (n, k) => Math.atan2(Math.hypot(n[1] * k[2] - n[2] * k[1], n[2] * k[0] - n[0] * k[2], n[0] * k[1] - n[1] * k[0]), n[0] * k[0] + n[1] * k[1] + n[2] * k[2]) / RAD;
-  for (const e of at.values()) for (let i = 1; i < e.f.length; i += 2) { const [f, g] = [e.f[i - 1], e.f[i]]; if (!N[f] || !N[g]) continue; const turn = deg(N[f], N[g]); if (turn < 0.02 && m.t[f].s === m.t[g].s) continue; const len = Math.hypot(...[0, 1, 2].map((k) => m.v[e.a][k] - m.v[e.b][k])); if (len < 1e-4) continue; (turn < 0.02 ? flat : out).push({ a: e.a, b: e.b, f: [f, g], turn, cls: m.t[f].s === m.t[g].s ? 'curve' : turn < SHARP ? 'tangent' : 'sharp' }); }
-  whole(m, out, flat); const r = { N, list: out }; seen.set(m, r); return r;
+  for (const e of at.values()) for (let i = 1; i < e.f.length; i += 2) { const [f, g] = [e.f[i - 1], e.f[i]]; if (!N[f] || !N[g]) continue; const turn = deg(N[f], N[g]); if (turn < 0.02 && m.t[f].s === m.t[g].s) { even.push({ a: e.a, b: e.b, f: [f, g], turn, cls: 'curve' }); continue; } const len = Math.hypot(...[0, 1, 2].map((k) => m.v[e.a][k] - m.v[e.b][k])); if (len < 1e-4) continue; (turn < 0.02 ? flat : out).push({ a: e.a, b: e.b, f: [f, g], turn, cls: m.t[f].s === m.t[g].s ? 'curve' : turn < SHARP ? 'tangent' : 'sharp' }); }
+  whole(m, out, flat); const r = { N, list: out, even }; seen.set(m, r); return r;
 }
 // An edge that flattens out on its way (a square that becomes a circle) turns less and less, not at all, and more again: between two pieces of it that are drawn, it is drawn too. flat: those that do not turn at all
 function whole(m, list, flat) {
@@ -139,22 +139,23 @@ export const hardEdges = (m) => edgesOf(m).list.filter((e) => e.cls === 'sharp')
 // view: { o: a point on the plane, r: right, u: up, d: the way one looks }, unit vectors. parts: [{ mesh (inches), mat }]. cut: the plane goes through o and what lies before it
 // is taken away; else everything is seen.
 // { cut: [{ mat, rings }], lines: [{ a, b, cls, mat, w }], faces: [{ p: [3 points], w, n, mat }] }: right and up in inches; w: how far beyond the plane. Lines that something
-// stands in front of are left out; glass hides nothing.
+// stands in front of are left out; glass hides nothing. A part's own (inches): how far its own surface may stand before its outline without hiding it: a thin round bar is made of
+// flat pieces, and each hides a little of the outline of the next, so that a handrail was drawn as dots and dashes.
 // A tree (foot: where its trunk stands) is drawn as architects do: one line round its leaves, which hide nothing, and its limbs; it is not cut, unless its trunk is taken away.
 const soft = (R) => { for (let k = 0; k < 2; k++) R = R.flatMap((p, i) => { const q = R[(i + 1) % R.length]; return [[0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]], [0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]]]; }); return R; };
 export function project(parts, view, { cut = true, hide = true, faces = true } = {}) {
   const { o, r, u, d } = view, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], to = (p) => { const q = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [dot(q, r), dot(q, u), dot(q, d)]; }, out = { cut: [], lines: [], faces: [], glass: [] }, G = new Map(), T = [], E = [];
-  for (const { mesh, mat, id, foot } of parts) {
-    let m = { v: mesh.v.map(to), t: mesh.t }; const w = m.v.reduce((a, p) => [Math.min(a[0], p[2]), Math.max(a[1], p[2])], [Infinity, -Infinity]), whole = !!foot && to(foot)[2] > -36; if (cut && w[1] < 1e-6 && !whole) continue;
+  let n = 0; for (const { mesh, mat, id, foot, own = 0 } of parts) {
+    n++; let m = { v: mesh.v.map(to), t: mesh.t }; const w = m.v.reduce((a, p) => [Math.min(a[0], p[2]), Math.max(a[1], p[2])], [Infinity, -Infinity]), whole = !!foot && to(foot)[2] > -36; if (cut && w[1] < 1e-6 && !whole) continue;
     if (cut && w[0] < -1e-6 && !whole) { const c = clipMesh(m, 2, 0, 1, true, -1); if (!c.mesh) { const j = clipMesh({ v: m.v.map((p) => [p[0], p[1], p[2] - 1.7e-4]), t: m.t }, 2, 0, 1, true, -1); if (!j.mesh) { (out.say ||= []).push(`${id || mat}: could not be cut`); continue; } m = j.mesh; out.cut.push({ mat, id, rings: j.loops.map((l) => l.map(([x, y]) => [x, y])) }); } else { m = c.mesh; if (c.loops.length) out.cut.push({ mat, id, rings: c.loops.map((l) => l.map(([x, y]) => [x, y])) }); } }
     if (!m.t.length) continue; if (mat === 'leaves') { const z = m.v.reduce((s, p) => s + p[2], 0) / m.v.length; for (const R of shadow(volume(m) < 0 ? { v: m.v, t: m.t.map(([a, b, c]) => [a, c, b]) } : { v: m.v, t: m.t.map((t) => [...t]) })) { const q = soft(R); if (Math.abs(ringArea(q)) > 60) q.forEach((p, i) => { const n = q[(i + 1) % q.length]; E.push({ a: [...p, z], b: [...n, z], cls: 'silhouette', mat }); }); } continue; } if (Math.sign(volume(m)) !== Math.sign(volume(mesh)) && volume(mesh)) m = { v: m.v, t: m.t };
-    const { N, list } = edgesOf(m), way = volume(m) < 0 ? -1 : 1, front = N.map((n) => n && n[2] * way < -1e-7);
-    m.t.forEach((t, i) => { if (!front[i] || t.s === -1) return; const p = t.map((k) => m.v[k]); if (mat !== 'glass') T.push(p); else if (faces) { const n = N[i], c = n[0] * p[0][0] + n[1] * p[0][1] + n[2] * p[0][2], key = [...n.map((x) => x.toFixed(4)), c.toFixed(2)].join(); if (!G.has(key)) G.set(key, { n, c, tris: [] }); G.get(key).tris.push(p.map((q) => [q[0], q[1]])); } if (faces) out.faces.push({ p: p.map((q) => [q[0], q[1]]), w: Math.max(...p.map((q) => q[2])), n: N[i][2] * way, up: 0, mat }); });
+    const { N, list, even } = edgesOf(m), way = volume(m) < 0 ? -1 : 1, front = N.map((n) => n && n[2] * way < -1e-7);
+    m.t.forEach((t, i) => { if (!front[i] || t.s === -1) return; const p = t.map((k) => m.v[k]); if (own) p.n = n; if (mat !== 'glass') T.push(p); else if (faces) { const n = N[i], c = n[0] * p[0][0] + n[1] * p[0][1] + n[2] * p[0][2], key = [...n.map((x) => x.toFixed(4)), c.toFixed(2)].join(); if (!G.has(key)) G.set(key, { n, c, tris: [] }); G.get(key).tris.push(p.map((q) => [q[0], q[1]])); } if (faces) out.faces.push({ p: p.map((q) => [q[0], q[1]]), w: Math.max(...p.map((q) => q[2])), n: N[i][2] * way, up: 0, mat }); });
     // the face the plane made hides what is behind it as well
     if (mat !== 'glass') m.t.forEach((t, i) => { if (t.s === -1) T.push(t.map((k) => m.v[k])); });
-    for (const e of list) {
+    for (const e of own ? [...list, ...even] : list) {      // round a bend the outline of a bar goes straight across a piece that is seen edge on
       const [f, g] = e.f, a = front[f], b = front[g], capped = m.t[f].s === -1 || m.t[g].s === -1; if (capped || (!a && !b)) continue;
-      const cls = e.cls === 'sharp' ? (a !== b ? 'outline' : 'sharp') : a !== b ? 'silhouette' : null; if (cls) E.push({ a: m.v[e.a], b: m.v[e.b], cls, mat });
+      const cls = e.cls === 'sharp' ? (a !== b ? 'outline' : 'sharp') : a !== b ? 'silhouette' : null; if (cls) E.push({ a: m.v[e.a], b: m.v[e.b], cls, mat, own, n });
     }
   }
   for (const q of G.values()) out.glass.push(...shown(q, T));
@@ -174,15 +175,15 @@ function shown({ n, c, tris }, T) {
 }
 // takes out of each line the stretches that lie behind a triangle. Exact: where a line passes under a triangle, and from where on it is behind it, are both linear
 function hidden(E, T) {
-  const EPS = 0.03, out = []; if (!E.length) return out; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of T.flat()) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+  const NEAR = 0.03, out = []; if (!E.length) return out; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of T.flat()) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
   const size = Math.max(4, Math.sqrt(((x1 - x0) * (y1 - y0)) / Math.max(1, T.length)) * 1.5), nx = Math.max(1, Math.min(400, Math.ceil((x1 - x0) / size))), ny = Math.max(1, Math.min(400, Math.ceil((y1 - y0) / size))), sx = (x1 - x0) / nx || 1, sy = (y1 - y0) / ny || 1, grid = new Map(), cx = (x) => Math.max(0, Math.min(nx - 1, Math.floor((x - x0) / sx))), cy = (y) => Math.max(0, Math.min(ny - 1, Math.floor((y - y0) / sy)));
-  const P = T.map((t) => { const [a, b, c] = t, det = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(det) < 1e-6) return null; const s = Math.sign(det), ed = [[a, b], [b, c], [c, a]].map(([p, q]) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(-(q[1] - p[1]) * s) / l, ((q[0] - p[0]) * s) / l, p[0], p[1]]; }); const gx = ((b[2] - a[2]) * (c[1] - a[1]) - (c[2] - a[2]) * (b[1] - a[1])) / det, gy = ((b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2])) / det; return { ed, a, gx, gy, w: Math.min(a[2], b[2], c[2]), box: [Math.min(a[0], b[0], c[0]), Math.min(a[1], b[1], c[1]), Math.max(a[0], b[0], c[0]), Math.max(a[1], b[1], c[1])] }; });
+  const P = T.map((t) => { const [a, b, c] = t, det = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(det) < 1e-6) return null; const s = Math.sign(det), ed = [[a, b], [b, c], [c, a]].map(([p, q]) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(-(q[1] - p[1]) * s) / l, ((q[0] - p[0]) * s) / l, p[0], p[1]]; }); const gx = ((b[2] - a[2]) * (c[1] - a[1]) - (c[2] - a[2]) * (b[1] - a[1])) / det, gy = ((b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2])) / det; return { ed, a, gx, gy, n: t.n, w: Math.min(a[2], b[2], c[2]), box: [Math.min(a[0], b[0], c[0]), Math.min(a[1], b[1], c[1]), Math.max(a[0], b[0], c[0]), Math.max(a[1], b[1], c[1])] }; });
   P.forEach((t, i) => { if (!t) return; for (let x = cx(t.box[0]); x <= cx(t.box[2]); x++) for (let y = cy(t.box[1]); y <= cy(t.box[3]); y++) { const k = y * nx + x, l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); } });
   const mark = new Int32Array(T.length).fill(-1);
   E.forEach((e, n) => {
     const { a, b } = e, dx = b[0] - a[0], dy = b[1] - a[1], dw = b[2] - a[2], L = Math.hypot(dx, dy); if (L < 0.01) return; const hid = [], far = Math.max(a[2], b[2]), bx = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
     const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx) / sx, Math.abs(dy) / sy))), try_ = (i) => {
-      if (mark[i] === n) return; mark[i] = n; const t = P[i]; if (t.w > far - EPS || t.box[0] > bx[2] || t.box[2] < bx[0] || t.box[1] > bx[3] || t.box[3] < bx[1]) return; let lo = 0, hi = 1;
+      if (mark[i] === n) return; mark[i] = n; const t = P[i], EPS = e.own && t.n === e.n ? e.own : NEAR; if (t.w > far - EPS || t.box[0] > bx[2] || t.box[2] < bx[0] || t.box[1] > bx[3] || t.box[3] < bx[1]) return; let lo = 0, hi = 1;
       const keep = (c0, c1) => { if (Math.abs(c1) < 1e-12) { if (c0 <= 0) hi = -1; return; } const x = -c0 / c1; if (c1 > 0) lo = Math.max(lo, x); else hi = Math.min(hi, x); };      // where c0 + c1 t > 0
       for (const [ex, ey, px, py] of t.ed) { keep((a[0] - px) * ex + (a[1] - py) * ey + 1e-4, dx * ex + dy * ey); if (lo >= hi) return; }
       keep(a[2] - (t.a[2] + t.gx * (a[0] - t.a[0]) + t.gy * (a[1] - t.a[1])) - EPS, dw - t.gx * dx - t.gy * dy); if (lo < hi) hid.push([lo, hi]);

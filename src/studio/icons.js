@@ -64,6 +64,7 @@ export const ICONS = Object.fromEntries([
   // documentation
   A('dims', { t: 'Dimensions', c: 'M4 14.5l3-5M17 14.5l3-5', s: 'M2.5 12h19M5.5 5.5v13M18.5 5.5v13' }),
   A('note', { t: 'Annotation', c: 'M3.5 20.5 10 11.5h11M3.5 20.5l.6-4.2M3.5 20.5l3.8-1.9', s: 'M11 8h8M11 4.5h10' }),
+  A('print', { t: 'Print', c: 'M3.5 9h17v8h-3.500v-3h-10v3H3.500z', s: 'M7 9V3.500h10V9M7 14v6.500h10V14M9.500 16.500h5M9.500 18.500h5', f: 'M3.5 9h17v8h-3.500v-3h-10v3H3.500z' }),
   A('sheet', { t: 'Sheet', c: 'M3.5 4h17v16h-17z', s: 'M14.5 4v16M6 7h6v6H6zM6 10.5h3M16.5 16.5h2M16.5 14h2', f: 'M14.5 4h6v16h-6z' }),
   A('export', { t: 'Export', c: 'M12 14.5v-11M8.2 7.3 12 3.5l3.8 3.8', s: 'M4 12.5v8h16v-8' }),
   // site

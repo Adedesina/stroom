@@ -12,6 +12,7 @@ import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
+import { scaleBar, foot } from './paper.js';
 import { isGrown, treeOf, marksOf } from './trees.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
@@ -37,6 +38,7 @@ export function draw(cv, view, s, A, ui) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, Wpx, Hpx);
   const SH = !!ui.sheet && !!ui.look; SHEETMODE = SH; SHEET = SH ? sheetPalette(ui.look) : null; if (SH) SHEETF = ui.look.F; INK = SH ? SHEET.ink : '#111211';
+  if (ui.print && !SH) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, Wpx, Hpx); }
   if (SH) { g.fillStyle = SHEET.paper; g.fillRect(0, 0, Wpx, Hpx); if (SHEETF.hatch > 0) paperGrain(g, Wpx, Hpx); }
   const S = view.scale, X = (x) => view.ox + x * S, Y = (y) => view.oy + y * S;
   const W = A.W, H = A.H;
@@ -85,13 +87,13 @@ export function draw(cv, view, s, A, ui) {
 
   // tracing paper (levels): the level below, faint, so walls can be lined up with it; and the edge of the slab this
   // level stands on (it covers this level's walls and the ones below, out to their outside faces)
-  if (ui.under) {
-    const rp = (rings) => { g.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
-    g.save(); rp(ui.under.rings); g.fillStyle = 'rgba(17,18,17,0.13)'; g.fill('evenodd'); g.restore();
-  }
+  const rings = (L) => { for (const r of L) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
+  // a floor is not glass: on paper the level below is seen only past the edge of this one and through its openings, as the lines one looks down on
+  const paper = SH || !!ui.print, below = (fn) => { g.save(); if (paper && ui.floor?.rings.length) { g.beginPath(); g.rect(-10, -10, Wpx + 20, Hpx + 20); rings(ui.floor.rings); g.clip('evenodd'); } fn(); g.restore(); };
+  if (ui.under) below(() => { g.beginPath(); if (paper) { rings(ui.under.fp || []); g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { rings(ui.under.rings); g.fillStyle = 'rgba(17,18,17,0.13)'; g.fill('evenodd'); } });
   if (ui.slab && ui.slab.length) {
-    g.save(); g.beginPath(); for (const r of ui.slab) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); }
-    g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); g.stroke(); g.restore();
+    g.save(); g.beginPath(); rings(ui.slab);
+    if (paper) { g.strokeStyle = INK; g.lineWidth = 0.8; } else { g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); } g.stroke(); g.restore();
   }
 
   // shapes (carve.js), as a plan cut 4 ft above the floor: here what of them lies below the cut, the lower ones first; the cut faces and what hangs over come with the walls
@@ -102,7 +104,7 @@ export function draw(cv, view, s, A, ui) {
     RP(R); g.strokeStyle = INK; g.lineWidth = 1; g.stroke();
   }
   // those of other levels: what goes through this one is cut here too, in grey; what stands on the floor below is traced
-  for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) { RP(p.low); g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } } }
+  for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) below(() => { RP(p.low); if (paper) { g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } }); } }
   for (const sh of Object.values(s.shapes || {})) if (isSel(sh.id) && !sh.hide) { RP(footOf(sh)); g.strokeStyle = HALO; g.lineWidth = 9; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
   for (const { b, p } of bodies) {
     if (!p.low.length && !p.lines.length) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
@@ -126,7 +128,7 @@ export function draw(cv, view, s, A, ui) {
   const stairGrips = (pl) => { g.setLineDash([]); g.lineWidth = 1.4; g.strokeStyle = HALO; g.fillStyle = '#fff'; const F = pl.frames.filter((f) => !f.line); for (const f of F) for (const at of f.k ? [f.s, f.e] : [f.e]) { g.beginPath(); g.arc(X(at[0]), Y(at[1]), 5, 0, 7); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const f of F) if (f.L > 0) { const m = runPoint(f, f.L / 2), x = X(m[0]), y = Y(m[1]); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 6, y); g.lineTo(x, y + 6); g.lineTo(x - 6, y); g.closePath(); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const l of pl.landings) if (l.grip && !l.flow) { const [x, y] = [X(l.grip[0]), Y(l.grip[1])]; g.beginPath(); g.rect(x - 4.5, y - 4.5, 9, 9); g.fill(); g.strokeStyle = INK; g.stroke(); } };
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost); return; }
-    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: INK, halo: HALO, paper: SH ? SHEET.paper : '#fbfbf9', hatched, fixed, sheet: SH || ui.print, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
+    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: INK, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;
@@ -157,7 +159,7 @@ export function draw(cv, view, s, A, ui) {
   for (const pl of ui.stairsDown || []) drawStair(pl, false);
   for (const pl of A.stairs || []) drawStair(pl, true);
   if (ui.stairGhost) drawStair(ui.stairGhost, true, true);
-  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16, 11, ui.stairTip.bad ? RED : INK, 600);
+  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16 - (ui.lift || 0), 11, ui.stairTip.bad ? RED : INK, 600);
 
   // daylight lens
   if (!SH && ui.lens.daylight) {
@@ -177,7 +179,7 @@ export function draw(cv, view, s, A, ui) {
 
   // grid
   g.lineWidth = 1;
-  if (!SH) {
+  if (!paper) {
   if (!A.open) {
     for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
     for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
@@ -327,12 +329,14 @@ export function draw(cv, view, s, A, ui) {
   // (labels.js says what fits where; live dimensions are laid out first and a label under one steps aside)
   const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || [])], X, Y), checks = SH || ui.print || ui.unmarked ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
   const at = ui.roomPt && !ui.print ? A.roomOf[(Math.floor(ui.roomPt[1]) - (A.oy || 0)) * W + Math.floor(ui.roomPt[0]) - (A.ox || 0)] ?? -1 : -1;
+  // on paper nobody zooms in to read a name that a guard runs through
+  const guards = paper ? [...A.geo.walls.values()].filter((q) => q.w.kind === 'guard').flatMap((q) => q.P.slice(1).map((b, i) => { const a = q.P[i], r = q.t / 2; return [(Math.min(a[0], b[0]) - r) * S, (Math.min(a[1], b[1]) - r) * S, (Math.max(a[0], b[0]) + r) * S, (Math.max(a[1], b[1]) + r) * S]; })) : [];
   const solid = SH ? [] : bodies.flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
   const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
   if (ui.names && !SH && !ui.print) {
     ui.names.on(A, reachIn, [...groundsOf(A.stairs), ...(ui.stairsDown || []), ...solid.map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
     for (const q of ui.density === 'none' ? [] : ui.names.list) { const w = q.up ? 14 : q.w + 6, h = q.up || q.rows.length * 14, x = q.x * S, y = q.y * S; texts.push({ kind: 'room', id: q.id, rank: 0, text: q.rows.join(' / '), size: 11, box: [x - w / 2, y - h / 2, x + w / 2, y + h / 2] }); }
-  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: [...texts.map((t) => t.box), ...guards], soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
@@ -458,7 +462,7 @@ export function draw(cv, view, s, A, ui) {
   if (ui.chainPts) for (const q of ui.chainPts) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(X(q[0]), Y(q[1]), 4, 0, Math.PI * 2); g.fill(); g.stroke(); }
   if (ui.chain) { const x = X(ui.chain[0]), y = Y(ui.chain[1]); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }
   if (ui.hover) {
-    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
+    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14 - (ui.lift || 0); g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
     const w = g.measureText(ui.hover.text.toUpperCase()).width + 12; g.letterSpacing = '0px';
     g.fillStyle = ui.hover.bad ? RED : INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
     g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);
@@ -473,11 +477,7 @@ export function draw(cv, view, s, A, ui) {
     g.fillText((ui.siteData ? (ui.siteData.lot?.address || ui.siteData.query.matched) : 'NO SITE YET').toUpperCase().slice(0, 48), m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.gross)} SF`, Wpx - m, top);
     g.font = `500 17px ${SANS}`; g.textAlign = 'left'; g.fillText(`${A.metrics.br} BED, ${A.metrics.ba} BATH`, m, bot + 6);
     g.font = `400 10px ${FACE}`; g.fillStyle = SHEET.soft; g.fillText((ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID') + (ui.print ? ` · ${ui.print.title}` : ''), m, bot + 24);
-    // scale bar: 0, half and the whole of the shortest round length at least 70 px long
-    const full = [2, 10, 20, 50, 100, 200, 500, 1000, 2000].find((ft) => ft * 2 * S >= 70) || 5000;
-    const sx = Wpx - m - full * 2 * S, sy = bot + 4; g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, sx, sy, sx + full * 2 * S, sy);
-    g.textAlign = 'center'; g.font = `400 10px ${FACE}`; g.fillStyle = SHEET.ink;
-    [0, full / 2, full].forEach((ft) => { const xx = sx + ft * 2 * S; line(g, xx, sy - 5, xx, sy + 5); g.fillText(ft === full ? `${full} FT` : String(ft), xx, sy + 18); });
+    scaleBar(g, S, Wpx - m, bot + 4, SHEET.ink, FACE);
     g.letterSpacing = '0px';
   }
 
@@ -490,7 +490,7 @@ export function draw(cv, view, s, A, ui) {
     g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
     line(g, X(ui.draft.x1), Y(ui.draft.y1), X(ui.draft.x2), Y(ui.draft.y2)); g.restore();
   }
-  if (ui.print && !SH) { g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `400 10px ${FACE}`; g.fillStyle = INK; g.fillText(ui.print.title, 40, Hpx - 24); }
+  if (ui.print?.title && !SH) foot(g, Wpx, Hpx, S, ui.print.level || '', ui.print.title, INK, FACE);
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
@@ -632,7 +632,7 @@ export function drawThumb(cv, p, w, h, dpr = window.devicePixelRatio || 1, scale
 const STRIPS = new WeakMap();
 function stripsOf(cells, W) {
   let R = STRIPS.get(cells); if (R && R.W === W) return R;
-  const a = [...cells].sort((x, y) => x - y); R = []; R.W = W;
+  const a = Int32Array.from(cells).sort(); R = []; R.W = W;
   for (let i = 0; i < a.length;) { let k = i + 1; while (k < a.length && a[k] === a[k - 1] + 1 && a[k] % W !== 0) k++; R.push([a[i] % W, (a[i] / W) | 0, k - i]); i = k; }
   STRIPS.set(cells, R); return R;
 }

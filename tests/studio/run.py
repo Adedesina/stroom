@@ -1890,6 +1890,123 @@ def _(a):
     finally: a.ctx.unroute('**/src/view3d.js*', f)
     a.p.click('#sPlan'); a.w(400); o['and closes as ever'] = not a.ev('__rg.ui.in3d'); return yes(o)
 
+# ---- on paper, by finger, old files (src/paper.js, src/finger.js): SR90 to SR99 ----
+STAIRS = ROOT / 'docs/geometry/examples/stairs'
+def drawing(a, name, **k):      # opens a drawing from a file, as "Open a file" does
+    a.reset([], **k); a.p.set_input_files('input[type=file]', str(name if isinstance(name, Path) else STAIRS / f'{name}.stroom.json')); a.p.wait_for_function("() => Object.keys(__rg.state.walls || {}).length > 1"); a.w(600)
+def level(a, i): a.ev('i => { const L = __rg.studio.api.levels(); __rg.studio.api.switchLevel(L[i].id); }', i); a.w(500)
+def picture(a):      # "Save a picture", and the file it gives: its size in pixels, pixels to the metre as the file says, and what is on it
+    a.p.click('#sMore'); a.w(200)
+    with a.p.expect_download(timeout=30000) as d: a.p.click('#mShot')
+    b = Path(d.value.path()).read_bytes(); i = b.find(b'pHYs'); a.w(200); import base64
+    a.ev("async (b) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const g = c.getContext('2d'); g.drawImage(m, 0, 0); window.__pic = g.getImageData(0, 0, c.width, c.height); }", base64.b64encode(b).decode())
+    return {'name': d.value.suggested_filename, 'size': [int.from_bytes(b[k:k + 4], 'big') for k in (16, 20)], 'dpi': round(int.from_bytes(b[i + 4:i + 8], 'big') * .0254) if i > 0 else None}
+# the greys of a part of that picture, in inches on the paper: { grey: how many }
+greys = lambda a, x0, y0, x1, y1: {int(k): v for k, v in a.ev('''([x0, y0, x1, y1]) => { const m = window.__pic, o = {}; for (let y = Math.round(y0 * 192); y < y1 * 192; y++) for (let x = Math.round(x0 * 192); x < x1 * 192; x++) { const i = (y * m.width + x) * 4, k = m.data[i + 3] < 255 ? -1 : m.data[i + 1]; o[k] = (o[k] || 0) + 1; } return o; }''', [x0, y0, x1, y1]).items()}
+
+@test('SR90', 'A saved picture is a sheet of white paper that says how large it is: true to scale, without the grid, with its level and a scale bar. What lies under a floor is not seen through it')
+def t(a):
+    drawing(a, '01-benchmark-to-code'); o = {}; q = picture(a); o['17 by 11 in, and the file says so'] = q == {'name': 'stroom-plan.png', 'size': [3264, 2112], 'dpi': 192} or q; e = greys(a, .1, .1, 4.2, 9); o['white paper, no grid'] = set(e) == {255} or {k: e[k] for k in list(e)[:4]}
+    ink = '''([y, x0, x1]) => { const m = window.__pic; let a = -1, b = -1; for (let x = x0 * 192; x < x1 * 192; x++) if (m.data[(Math.round(y * 192) * m.width + x) * 4 + 1] < 100) { if (a < 0) a = x; b = x; } return b - a + 1; }'''; w = a.ev(ink, [2, 3, 14]) / 192; want = (78 / 2 + 8 / 12) * 3 / 16; o['the building measures what it is'] = abs(w - want) < .02 or (w, want); bar = a.ev(ink, [1010 / 96, 12, 17]) / 192; o['a bar of 10 ft'] = abs(bar - 10 * 3 / 16) < .02 or bar
+    level(a, 1); picture(a); f = greys(a, 6.25, 6, 6.45, 6.6); o['nothing shows through the floor'] = len(f) == 1 or f; T = a.ev("__rg.printPlan().texts.map(t => ({ text: t.text, box: t.box }))"); dn = next(t for t in T if t['text'] == 'DN')['box']; S = 3 / 16 * 96 / 2
+    g = a.ev("[...__rg.A.geo.walls.values()].filter(q => q.w.kind === 'guard').map(q => q.P)"); mid = [(dn[0] + dn[2]) / 2 / S, (dn[1] + dn[3]) / 2 / S]; o['DN stands clear of the guard'] = min(math.dist(mid, p) for P in g for p in P) * S > 9 or 'on it'; a.shot('SR90')
+    drawing(a, '04-half-turn'); level(a, 1); S = a.ev('__rg.printPlan().print.scale') * 48; B = [t['box'] for t in a.ev("__rg.printPlan().texts") if t['kind'] == 'room']; over = [1 for b in B for P in a.ev("[...__rg.A.geo.walls.values()].filter(q => q.w.kind === 'guard').map(q => q.P)") for p, r in zip(P, P[1:]) if min(p[0], r[0]) * S < b[2] and max(p[0], r[0]) * S > b[0] and min(p[1], r[1]) * S < b[3] and max(p[1], r[1]) * S > b[1]]; o['no name on a guard'] = len(B) == 1 and not over; return yes(o)
+
+@test('SR91', 'Print: the browser gets the drawing on one sheet of the right size, not the screen. The plan, a wall square on, the stair\'s detail and the 3D view; then the screen is as it was')
+def t(a):
+    drawing(a, '01-benchmark-to-code'); o = {}; a.ev('(window.print = () => { window.__asked = (window.__asked || 0) + 1; }, 0)'); a.p.click('#sMore'); a.w(200); a.p.click('#mPrint'); a.w(400); o['Print is in the menu'] = a.ev('window.__asked') == 1
+    SEEN = "[...document.querySelectorAll('body *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => [e.tagName, e.id, Math.round(e.getBoundingClientRect().width / 96 * 100) / 100]).slice(0, 3)"
+    def sheet(k, n=1):
+        a.w(1700); b = a.p.pdf(prefer_css_page_size=True); a.w(300); o[f'{k}: one page, 17 by 11'] = b.count(b'/Type /Page\n') + b.count(b'/Type /Page ') + b.count(b'/Type /Page/') == 1 and b'[0 0 1224 792]' in b or [b.count(b'/Type /Page'), b[b.find(b'MediaBox'):][:40]]
+        a.p.emulate_media(media='print'); a.w(100); s = a.ev(SEEN); a.p.emulate_media(media='screen'); a.w(300); o[f'{k}: only the sheet'] = s[0][:2] == ['DIV', 'paper'] and s[1][0] in ('CANVAS', 'DIV') and 14 < s[1][2] <= 17 or s; return a.ev("(() => { const c = document.querySelector('#paper canvas'); if (!c) return null; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 120) n++; return [c.width, c.height, n]; })()")
+    was = a.ev('[__rg.view.scale, __rg.view.ox, __rg.view.oy, document.querySelector("#plan").width]'); p = sheet('plan'); o['the plan is on it'] = p[:2] == [3264, 2112] and p[2] > 40000 or p; o['the screen is as it was'] = a.ev('[__rg.view.scale, __rg.view.ox, __rg.view.oy, document.querySelector("#plan").width]') == was
+    k = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(300); a.p.locator('.ctx').get_by_role('button', name='Detail').first.click(); a.w(700); sheet('detail'); o['the detail is drawn with lines'] = a.ev("!!document.querySelector('#paper svg')"); a.key('Escape'); a.w(500)
+    w = next(k for k, v in a.st('walls').items() if not v.get('kind')); a.ev(f'(__rg.studio.go("elev", "{w}"), 0)'); a.w(800); e = sheet('a wall'); o['the wall is on it'] = e[:2] == [3264, 2112] and e[2] > 3000 or e; q = picture(a); o['and is saved as a picture'] = q['name'] == 'stroom-wall.png' and q['dpi'] == 192 or q; a.shot('SR91-wall'); a.key('1'); a.w(500)
+    a.key('3'); a.w(3000); v = sheet('3D'); o['the view is on it'] = v[:2] == [3264, 2112] and v[2] > 1500 or v; a.shot('SR91'); return yes(o)
+
+@test('SR92', 'A handrail in the plan is two unbroken lines: dashed above the cut from the second step to the top, also over the steps that are cut; whole where the level above sees it')
+def t(a):
+    o = {}; Q = '''async () => { const D = await import('/src/stairdraw.js'), pl = __rg.A.stairs.find(p => p.build), R = D.partsFor(pl).parts.filter(p => p.part === 'handrail'), up = D.planOf(pl, { up: true, exact: true }).over, top = D.planOf(pl, { up: false, exact: true }).low, far = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], q = d[0] ** 2 + d[1] ** 2, u = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / q)) : 0; return Math.hypot(a[0] + d[0] * u - p[0], a[1] + d[1] * u - p[1]) * 6; };
+      const V = R.flatMap(r => r.v.filter((_, i) => i % 3 === 0)), S = up.flatMap(l => l.slice(1).map((q, i) => [l[i], q])), T = top.map(l => [l.a, l.b]), miss = (V, S) => V.filter(p => !S.some(([a, b]) => far(p, a, b) < 0.95)).length / V.length, near = (p) => V.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) * 6 < 1.4), len = l => l.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - l[i][0], q[1] - l[i][1]) * 6, 0);
+      return { rails: R.length, dashed: miss(V.filter(p => p[2] > 52), S), whole: miss(V, T), bits: up.filter(l => l.every(near) && len(l) > 0.3 && len(l) < 6 && len(l) !== 1).length, long: up.filter(l => l.length > 1 && l.every(near) && len(l) > 60).length }; }'''
+    for n in ('01-benchmark-to-code', '02-house-stair', '04-half-turn'): drawing(a, n); v = a.ev(Q); o[n] = v['rails'] and v['dashed'] < .01 and v['whole'] < .01 and v['bits'] <= 12 * v['rails'] and v['long'] >= v['rails'] or v
+    a.shot('SR92'); return yes(o)
+
+class Hand:      # one finger or two on the glass, as a touch screen sends them; places in cells of the plan. The clock is set by hand, so that a slow machine does not turn a tap into a press
+    def __init__(s, a): s.a = a; s.c = a.ctx.new_cdp_session(a.p)
+    def raw(s, k, *P, at=None): s.c.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(P)], **({'timestamp': at} if at else {})})
+    def tap(s, x, y, n=1): t = time.time(); [(s.raw('touchStart', (x, y), at=t + i * .17), s.raw('touchEnd', at=t + i * .17 + .05)) for i in range(n)]; s.a.w(320)
+    def hold(s, x, y): s.raw('touchStart', (x, y)); s.a.w(800); s.raw('touchEnd'); s.a.w(200)
+    def slide(s, *P): s.raw('touchStart', P[0]); [(s.raw('touchMove', (p[0] + (q[0] - p[0]) * i / 6, p[1] + (q[1] - p[1]) * i / 6)), s.a.w(16)) for p, q in zip(P, P[1:]) for i in range(1, 7)]; s.a.w(80); s.raw('touchEnd'); s.a.w(320)
+    def two(s, p, q, r, t): s.raw('touchStart', p); s.raw('touchStart', p, q); [(s.raw('touchMove', *[(u[0] + (v[0] - u[0]) * i / 8, u[1] + (v[1] - u[1]) * i / 8) for u, v in ((p, r), (q, t))]), s.a.w(16)) for i in range(1, 9)]; s.raw('touchEnd'); s.a.w(320)
+    def on(s, x, y, n=1): s.a.still(); s.tap(*s.a.at(x, y), n)
+    def press(s, sel): e = (s.a.p.locator(sel) if isinstance(sel, str) else sel).first; e.wait_for(state='visible', timeout=30000); e.evaluate('e => e.scrollIntoView({ block: "nearest", inline: "nearest" })'); b = e.bounding_box(); s.tap(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
+    def tile(s, n): s.press(s.a.p.locator('.tac').get_by_role('radio', name=n, exact=True))
+    def tool(s, k): s.press(f'.dock .ti[data-k={k}]'); s.a.w(300)
+    @property
+    def bar(s): return s.a.ev("(() => { const e = document.querySelector('.fing'); return e && !e.hidden ? e.textContent : null; })()")
+    @property
+    def says(s): return s.a.p.locator('.tac .tr-f').inner_text()
+TABLET, PHONE = (1180, 820), (390, 844)
+
+@test('SR93', 'By finger: walls and a stair along a free line, ended with Done, a point taken back with Undo, and two fingers zoom without putting anything down')
+def t(a):
+    a.reset(size=TABLET); f = Hand(a); o = {}; f.tool('wall'); f.on(8, 8); o['nothing drawn yet: Cancel'] = f.bar == 'Cancel' or f.bar; f.on(24, 8); f.on(24, 20); o['two walls, and the line goes on'] = a.n('walls') == 6 and f.bar == 'Done' or [a.n('walls'), f.bar]; o['the words are a finger\'s'] = 'Tap' in f.says and 'Done' in f.says and not any(k in f.says for k in ('Click', 'Esc', 'Type', 'Shift')) or f.says; a.shot('SR93-wall')
+    f.press('#sUndo'); f.on(18, 16); c = a.ev('[...__rg.ui.chain]'); o['Undo takes the last wall back and it goes on from there'] = a.n('walls') == 6 and any(abs(w['x1'] - 24) < .1 and abs(w['y1'] - 8) < .1 and w['y2'] < 18 and w['x2'] < 23 for w in a.st('walls').values()) or [a.n('walls'), c]; f.press('.fing .go'); o['Done ends it'] = a.ev('!__rg.ui.chain') and a.n('walls') == 6 and f.bar is None or f.bar
+    two_levels(a); a.p.set_viewport_size({'width': TABLET[0], 'height': TABLET[1]}); f = Hand(a); a.ev('(__rg.fit(), 0)'); f.tool('stairs'); f.tile('Free line'); a.still(); x, y = a.at(20, 14); s0 = a.ev('__rg.view.scale'); f.two((x - 40, y), (x + 40, y), (x - 60, y + 20), (x + 60, y + 20)); o['two fingers zoom'] = 1.4 < a.ev('__rg.view.scale') / s0 < 1.6 or a.ev('__rg.view.scale') / s0; o['and put nothing down'] = a.ev('!__rg.ui.stairDraft'); a.ev('(__rg.fit(), 0)')
+    f.on(12, 25); a.still(); f.slide(a.at(22, 21), a.at(21, 23), a.at(20, 25)); P = a.ev('__rg.ui.stairDraft.pts'); o['a point goes where the finger is lifted'] = math.dist(P[1], [20, 25]) < .6 or P; f.on(27, 17); f.on(31, 22); f.press('#sUndo'); o['Undo takes a point back'] = len(a.ev('__rg.ui.stairDraft.pts')) == 3 or a.ev('__rg.ui.stairDraft.pts'); f.on(27, 7); a.shot('SR93-stair'); o['Done is there'] = f.bar == 'Done' or f.bar; f.press('.fing .go'); o['the stair is made'] = a.n('stairs') == 1 and f.bar is None and len(one_st(a)['runs'][0]['line'] or []) > 0 or a.st('stairs')
+    a.ev('(__rg.studio.api.select([]), 0)'); f.tool('stairs') if a.p.is_visible('.tac-stairs') else None; o['no errors'] = not a.errors or a.errors; return yes(o)
+
+@test('SR94', 'By finger: a dot and a landing of a stair are caught a finger\'s width away and pulled, two taps take them out, Fix puts one thing right and Fix all the rest')
+def t(a):
+    two_levels(a); a.p.set_viewport_size({'width': TABLET[0], 'height': TABLET[1]}); f = Hand(a); o = {}; a.ev('(__rg.fit(), 0)'); f.tool('stairs'); f.tile('Free line'); [f.on(*q) for q in ((12, 25), (20, 24), (27, 17), (27, 7))]; f.press('.fing .go'); a.w(300)
+    off = lambda p, x, y: (a.at(*p)[0] + x, a.at(*p)[1] + y); D = [d['p'] for d in dots(a, 'pt')]; a.still(); f.slide(off(D[1], 10, 9), off(D[1], 26, 25)); E = [d['p'] for d in dots(a, 'pt')]; o['a dot pulled from 13 px away'] = len(D) == len(E) == 4 and math.dist(D[1], E[1]) > .8 or [D, E]
+    f.press(a.p.locator('.ctx').get_by_role('button', name='Put in a landing', exact=True)); a.w(400); L = dots(a, 'land'); o['a landing put in'] = len(L) == 1 or L; a.still(); p, q = L[0]['p'], D[-1]; k = 3.5 / math.dist(p, q); to = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]; f.slide(off(p, 9, 6), off(to, 9, 6)); M = dots(a, 'land'); o['and moved along'] = math.dist(M[0]['p'], p) > 1 or [L, M]; a.shot('SR94-landing')
+    a.w(400); a.still(); f.tap(*off(M[0]['p'], 9, -6), 2); o['two taps take it out'] = not dots(a, 'land') or dots(a, 'land'); n = len(dots(a, 'pt')); a.w(400); f.tap(*off(dots(a, 'pt')[1]['p'], 8, 7), 2); o['two taps take a dot out'] = len(dots(a, 'pt')) == n - 1 or [n, len(dots(a, 'pt'))]
+    bench(a); a.p.set_viewport_size({'width': TABLET[0], 'height': TABLET[1]}); a.ev('(__rg.fit(), 0)'); code(a); f = Hand(a); k = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); fixes(a, 2); a.w(300); s0 = json.dumps(a.st('stairs')); f.press(a.p.locator('.ctx').get_by_role('button', name='Fix', exact=True)); o['Fix'] = json.dumps(a.st('stairs')) != s0; a.w(500); fixes(a, 1); a.w(300); f.press(a.p.locator('.ctx .sug').filter(has_text='all')); a.w(800); a.p.wait_for_function("() => !__rg.studio.api.pull.checking", timeout=60000); left = a.ev("__rg.A.checks.filter(c => c.stair && c.kind === 'code').map(c => c.msg)"); o['Fix all'] = not left or left; a.shot('SR94'); return yes(o)
+
+@test('SR95', 'On a phone nothing says that a computer is needed: the tools, the level and the views are all on the screen and on nothing else, a tray slides under a finger, and Offset asks for its number')
+def t(a):
+    a.reset(size=PHONE); f = Hand(a); o = {}; box = "(q) => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })"; hit = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
+    o['no closed door'] = 'needs a computer' not in a.p.inner_text('body') and a.ev("document.elementFromPoint(195, 400).id") == 'plan'; T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['nine tools, on the screen'] = len(T) == 9 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['the level is there'] = a.p.is_visible('#sLevel') and 'Level 1' in a.p.inner_text('#sLevel'); o['nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
+    f.tool('wall'); f.on(8, 8); f.on(24, 8); f.press('.fing .go'); f.tool('select'); f.on(16, 8); o['picked'] = len(a.ids()) == 1 or a.ids(); c = a.ev(box, '.ctx')[0]; w = [*a.at(8, 8), *a.at(24, 8)]; o['its card leaves it in sight'] = not hit(c, [w[0] - 8, w[1] - 8, w[2] + 8, w[3] + 8]) and c[0] >= 0 and c[2] <= 390 or [c, w]; f.tool('wall'); q = a.p.locator('.tac .tray-r').bounding_box(); y = q['y'] + 14; f.slide((q['x'] + q['width'] - 90, y), (q['x'] + 40, y)); o['the tray slides'] = a.ev("document.querySelector('.tac .tray-r').scrollLeft") > 60 or a.ev("document.querySelector('.tac .tray-r').scrollLeft")
+    f.press('#sOffset'); o['asks for the number'] = a.ev("document.activeElement.closest('.fing') !== null"); a.p.keyboard.type("4'"); a.shot('SR95-offset'); f.press('.fing .go'); L = [q for q in a.st('walls').values() if q['id'] not in 'nesw']; o['4 ft off'] = len(L) == 2 and abs(abs(L[0]['y1'] - L[1]['y1']) - 8) < .01 or L; w = L[1]['id']; f.tool('stairs'); f.tool('stairs'); a.shot('SR95')
+    f.tool('opening'); k = a.p.locator('.tac').get_by_role('slider', name='Width', exact=True); f.press(k.locator('.kn-v')); a.p.keyboard.type('48'); f.press('.tac .tr-f'); o['a knob\'s number is tapped and typed'] = k.get_attribute('aria-valuenow') == '48' or k.get_attribute('aria-valuenow'); o['no errors'] = not a.errors or a.errors; return yes(o)
+
+@test('SR96', 'A finger held still: one more thing picked, or one less; on a button, its name, and it is not pressed. A piece of furniture slides under the finger over a clear plan')
+def t(a):
+    a.reset([{**q, 'thick': 12} for q in ROOM], size=TABLET); f = Hand(a); o = {}; f.on(20, 0); a.still(); f.hold(*a.at(40, 16)); o['one more'] = sorted(a.ids()) == ['e', 'n'] or a.ids(); f.hold(*a.at(20, 0)); o['one less'] = a.ids() == ['e'] or a.ids(); b = a.p.locator('#s3d').bounding_box(); f.hold(b['x'] + 15, b['y'] + 15); o['its name'] = a.ev("[document.querySelector('.tip').classList.contains('on'), document.querySelector('.tip').textContent.startsWith('3D'), __rg.ui.in3d]") == [True, True, False] or a.ev("document.querySelector('.tip').className"); a.shot('SR96-name'); a.ev('(__rg.studio.api.select([]), 0)')
+    a.w(2600); a.still(); a.ev('(__rg.fit(), 0)'); a.w(400); g = "() => { const c = document.querySelector('.gl-canvas'), g = c && document.createElement('canvas').getContext('2d'); if (!c) return 'none'; g.canvas.width = c.width; g.canvas.height = c.height; g.drawImage(c, 0, 0); const k = c.width / innerWidth, d = g.getImageData(innerWidth * k * .3, innerHeight * k * .35, innerWidth * k * .4, innerHeight * k * .4).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) n++; return n / (d.length / 4); }"
+    f.tool('furniture'); f.press('.shelf-p .pc:nth-child(2)'); a.w(700); x, y = a.at(10, 10); f.raw('touchStart', (x, y)); f.raw('touchMove', a.at(16, 12)); a.w(500); a.shot('SR96'); im = a.p.screenshot(clip={'x': a.at(6, 26)[0], 'y': a.at(6, 26)[1] - 60, 'width': 200, 'height': 110}); import base64; ink = a.ev("async (b) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const g = c.getContext('2d'); g.drawImage(m, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let lo = 255; for (let i = 0; i < d.length; i += 4) lo = Math.min(lo, d[i]); return lo; }", base64.b64encode(im).decode()); del g
+    f.raw('touchEnd'); a.w(400); q = list(a.st('furn').values()); o['put down where it is lifted'] = len(q) == 1 and 11 <= q[0]['x'] <= 16 or q; o['the plan is clear meanwhile'] = ink > 200 or ink; f.press('.shelf-p .pc:nth-child(3)') if a.p.locator('.shelf-p').count() else None; o['Cancel puts it back'] = f.bar == 'Cancel' or f.bar; f.press('.fing .go'); o['none added'] = a.n('furn') == 1 and not a.ev('!!__rg.placing'); return yes(o)
+
+@test('SR97', 'A drawing that is opened from a file is shown whole, also on a narrow screen')
+def t(a):
+    o = {}
+    for size in ((1440, 900), (820, 1180), PHONE):
+        a.reset([], size=size); a.p.set_input_files('input[type=file]', str(STAIRS / '01-benchmark-to-code.stroom.json')); a.p.wait_for_function("() => Object.keys(__rg.state.stairs || {}).length > 0"); a.w(500); L = a.ev("Object.values(__rg.state.walls).flatMap(w => [__rg.toScreen(w.x1, w.y1), __rg.toScreen(w.x2, w.y2)])"); o[f'{size[0]} wide'] = all(0 < x < size[0] and 50 < y < size[1] - 70 for x, y in L) or L[:3]
+    a.shot('SR97'); return yes(o)
+
+
+@test('SR98', 'Picking a wall works nothing out again: the plan, its rooms and its checks stay the very same ones, and what is picked is told')
+def t(a):
+    a.reset(ROOM + [{'t': 'addWall', 'id': 'm', 'x1': 20, 'y1': 0, 'x2': 20, 'y2': 32}, {'t': 'addDoor', 'id': 'd', 'wall': 'm', 's': 10, 'width': 6}, {'t': 'addWin', 'id': 'g', 'wall': 's', 's': 25, 'width': 8, 'sill': 30, 'head': 84}]); a.ev('(window.__A = __rg.A, window.__r = __rg.ui.rev, 0)'); o = {}; same = lambda: a.ev('__rg.A === window.__A && __rg.ui.rev === window.__r')
+    a.click(20, 24); o['a wall'] = a.ids() == ['m'] or a.ids(); o['nothing made again'] = same(); o['its card is there'] = a.p.locator('.ctx').is_visible(); g = a.ev("(() => { const g = __rg.A.wins.find((w) => w.id === 'g'); return [(g.lo + g.hi) / 2, g.c]; })()"); a.click(*g); o['a window'] = a.ids() == ['g'] or a.ids(); o['nothing made again then'] = same(); a.click(10, 15); o['a tap on the floor lets go'] = a.ids() == [] or a.ids(); o['nor then'] = same()
+    a.p.wait_for_timeout(200); a.ev("(__rg.commit({ t: 'addWall', id: 'k', x1: 20, y1: 15, x2: 40, y2: 15 }), 0)"); o['an edit does make it again'] = not same() and a.ev('__rg.A.rooms.length') == 3 or a.ev('__rg.A.rooms.length'); return yes(o)
+
+
+@test('SR99', '3D rests also with a window and a see-through piece in the drawing, turning it draws the shadow no second time, and an edit and the sun do; the shadow is the one a new drawing of it gives')
+def t(a):
+    a.reset(ROOM + [{'t': 'addWin', 'id': 'g', 'wall': 's', 's': 8, 'width': 24, 'sill': 0, 'head': 90}, {'t': 'addFurn', 'id': 'f', 'type': 'sofa', 'x': 10, 'y': 10, 'rot': 0}]); a.key('3'); a.p.wait_for_function('() => __rg.ui.in3d && __rg.v3d'); o = {}
+    COUNT = '''async () => { const cv = document.querySelector('#view3d canvas'), P = WebGL2RenderingContext.prototype, was = {}; let n = 0; for (const k of ['drawArrays', 'drawElements']) { was[k] = P[k]; P[k] = function (...q) { if (this.canvas === cv) n++; return was[k].apply(this, q); }; } await new Promise((r) => setTimeout(r, 1500)); Object.assign(P, was); return n; }'''
+    for _ in range(12):      # it draws until the sun's day is worked out and the view has settled
+        a.w(1500); n = a.ev(COUNT)
+        if not n: break
+    o['nothing is drawn while nobody touches it'] = n == 0 or n; made = lambda: a.ev('__rg.v3d.shade?.drawn'); again = lambda n: (a.p.wait_for_function('(n) => __rg.v3d.shade?.drawn > n', arg=n, timeout=15000), a.w(300)); calm = lambda: (a.w(900), a.ev(COUNT)); s0, e0 = made(), a.ev('__rg.v3d.eye().az'); a.p.mouse.move(700, 300); a.p.mouse.down(); a.p.mouse.move(900, 310, steps=5); a.p.mouse.up(); a.w(700); o['it turned'] = a.ev('__rg.v3d.eye().az') != e0; o['and the shadow was not made again'] = s0 and made() == s0 or [s0, made()]
+    a.ev("(__rg.commit({ t: 'addWall', id: 'k', x1: 20, y1: 0, x2: 20, y2: 20 }), 0)"); again(s0); s1 = made(); o['a wall makes it again'] = s1 > s0 or [s0, s1]; a.ev("(__rg.commit({ t: 'moveFurn', id: 'f', x: 25, y: 14, rot: 1 }), 0)"); again(s1); s2 = made(); o['a piece moved too'] = s2 > s1 or [s1, s2]; a.ev('(__rg.ui.sun = { season: 2, minutes: 900 }, __rg.recompute(), 0)'); again(s2); s3 = made(); o['and the sun'] = s3 > s2 or [s2, s3]; calm()
+    d = a.ev('''async () => { const v = __rg.v3d, c = document.querySelector('#view3d canvas'), g = document.createElement('canvas'), take = () => { g.width = c.width; g.height = c.height; const x = g.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0); return x.getImageData(0, 0, g.width, g.height).data; }, p = take(), sun = v.scene.children.find((q) => q.isDirectionalLight && q.castShadow), m = sun.shadow.map; m.dispose(); sun.shadow.map = null; v.bump(); await new Promise((r) => setTimeout(r, 3000)); const q = take(); let d = 0, ink = 0; for (let i = 0; i < p.length; i += 4) { if (Math.abs(p[i] - q[i]) > 8) d++; if (p[i] < 120) ink++; } return [d, ink]; }''')
+    o['the shadow is right'] = d[0] < 40 and d[1] > 500 or d; a.shot('SR99'); return yes(o)
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
