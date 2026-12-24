@@ -147,9 +147,16 @@ export function swept(st, pl, u, m, k, q, { C: C0, La, Lb, own }) {
     // the next one that will do is taken instead if its landing turns far less: else the landing would swing about while it is slid
     const turn = q ? Math.abs(z.landings.find((x) => x.run === k).flow.th) : 0; if (!q) return set; if (ok) return ok.turn > 1.5 * turn ? set : ok.set; ok = { set, turn };
   }
-  if (ok || !q) return ok?.set || first;
+  if (ok) return ok.set;
   // none of these: every line there could be between the two ends is asked for, first one that is as long as this, then a longer one with deeper steps
   let turn = 0; for (let j = 0, d = C0.at(0).d; j < 200; j++) { const e = C0.at((L * (j + 1)) / 200).d; turn += turnBy(d, e); d = e; }
+  // taken out, and the even line would bend too much: one that does not, as long as this or a little shorter or longer
+  if (!q) {
+    for (const more of [0, -0.5, 0.5, -1, 1, 1.5, 2, 3]) for (const share of [0.8, 0.95, 0.985]) {
+      const T = L / (n - 1) + more / CELL; if (T * CELL < RULES.stairSize.tread[0]) continue; const lim = bends(u.st, r, T, 0.997, had), C = bendWithin({ from: C0.at(0), to: C0.at(L), turn, parts: [{ len: T * (n - 1), cap: bends(u.st, r, T, share, had) }] }); if (!C) continue; lim.joints = true;
+      const two = divided(u.st, W[m], r, n, C, [], T, [], lim, true), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab); if (z && !z.say && !tight(z) && !narrower(was, z)) return set;
+    } return first;
+  }
   const one = (D, more, share, by = true) => {
     const T = (L - D) / (n - 2) + more / CELL; if (T * CELL < RULES.stairSize.tread[0]) return null; const cap = bends(u.st, r, T, share, had), lim = bends(u.st, r, T, 0.997, had), C = bendWithin({ from: C0.at(0), to: C0.at(L), turn, parts: [{ len: T * (q.i - 1), cap }, { len: D, cap: (t, way) => cap(t, way, true) }, { len: T * (n - q.i - 1), cap }] }); if (!C) return null; lim.joints = true;
     const two = divided(u.st, W[m], r, n, C, [], T, [{ i: q.i, D }], lim, by), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab); return z && !z.say && !tight(z) && z.landings.find((x) => x.run === k)?.flow && !narrower(was, z) ? set : null;
