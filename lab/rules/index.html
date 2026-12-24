@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bathroom rule maker</title>
-<meta name="claude:search" content="A tool for architects to turn how they plan a bathroom into rules another architect can use. You draw a bathroom in plan, pick what matters, finish a sentence, judge a few test rooms, and copy the rules as text. The next person judges the rooms, checks their own bathroom, and sends notes back. Black walls on warm grey paper, like a floor plan sheet; a rule builder or design checker.">
+<meta name="claude:search" content="A tool for architects to turn how they plan a bathroom into rules another architect can use. You draw a bathroom in plan, say how many people share it and how many use it at once, pick what matters, finish a sentence, judge a few test rooms, and copy the rules as text. The next person judges the rooms, checks their own bathroom, and sends notes back. Black walls on warm grey paper, like a floor plan sheet; a rule builder or design checker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;
@@ -150,27 +150,32 @@ const short = (m, v) => (M[m].count ? String(v) : M[m].sf ? `${v} sq ft` : `${Ma
 const doorBlocked = (R) => R.items.some((i) => { const b = box(i), x0 = Math.max(b.x, R.door), x1 = Math.min(b.x + b.w, R.door + 30), y1 = Math.min(b.y + b.h, R.d), y0 = Math.max(b.y, R.d - 30); return x1 > x0 + EPS && y1 > y0 + EPS && Math.hypot(x0 - R.door, R.d - y1) < 30 - EPS; });
 
 // ---------- rules: one measure, one limit or a small table by people, and four possible results ----------
-const limitOf = (r, people) => {
+// Two different numbers (owner, 24 Dec 2026): how many people share the bathroom over a day (people), and how many can use it at the same time (once).
+// Neither is ever worked out from the pieces: two basins do not say how many people may share a room. A rule that depends on people names which it means.
+const plural = (n, one, many) => (n === 1 ? one : many);
+const whoSay = (by, n) => (by === 'once' ? `${n} at the same time` : `shared by ${n} ${plural(n, 'person', 'people')}`);
+const limitOf = (r, R) => {
   if (!r.table) return { v: r.is };
-  if (people == null) return { un: 'Nobody has said how many people use this bathroom.' };
+  const once = r.by === 'once', people = once ? R.once : R.people;
+  if (people == null) return { un: once ? 'Nobody has said how many should be able to use it at the same time.' : 'Nobody has said how many people share this bathroom.' };
   const i = r.table.findIndex(([a, b]) => people >= a && people <= b); if (i >= 0) return { v: r.table[i][2], band: i };
   const top = Math.max(...r.table.map((t) => t[1])), low = Math.min(...r.table.map((t) => t[0]));
-  return { un: people > top ? `This rule stops at ${top} people.` : people < low ? `This rule starts at ${low} people.` : `This rule says nothing about ${people} people.` };
+  return { un: people > top ? `This rule covers up to ${top} ${once ? 'at the same time' : 'people sharing'}. It says nothing about more.` : people < low ? `This rule starts at ${low} ${once ? 'at the same time' : 'people sharing'}.` : `This rule says nothing about ${people} ${once ? 'at the same time' : 'people sharing'}.` };
 };
 function verdict(r, R, change = null) {
   const g = M[r.m].get(R); if (g.na) return { s: 'na', say: g.na, at: [] };
-  const L = limitOf(r, R.people); if (L.un) return { s: 'un', say: L.un, at: g.at, has: g.v };
+  const L = limitOf(r, R); if (L.un) return { s: 'un', say: L.un, at: g.at, has: g.v };
   const need = change && (change.band ?? null) === (L.band ?? null) ? change.to : L.v, good = r.max ? g.v <= need + EPS : g.v >= need - EPS;
   return { s: good ? 'ok' : 'bad', at: g.at, zone: g.zone, has: g.v, need, was: need !== L.v ? L.v : null, band: L.band ?? null, say: `Has ${short(r.m, g.v)}, asks for ${r.max ? 'at most' : 'at least'} ${short(r.m, need)}.` };
 }
 const span = ([a, b]) => (a === b ? `${a}` : `${a} to ${b}`);
-const sentence = (r) => (r.table ? r.table.map((t) => `For ${span(t)} ${t[1] === 1 ? 'person' : 'people'}: ${r.max ? 'at most' : 'at least'} ${amount(r.m, t[2])}`).join('. ') : `${r.max ? 'At most' : 'At least'} ${amount(r.m, r.is)}`) + '.';
+const sentence = (r) => (r.table ? r.table.map((t) => `${r.by === 'once' ? `For ${span(t)} at the same time` : `If ${span(t)} ${plural(t[1], 'person shares', 'people share')} it`}: ${r.max ? 'at most' : 'at least'} ${amount(r.m, t[2])}`).join('. ') : `${r.max ? 'At most' : 'At least'} ${amount(r.m, r.is)}`) + '.';
 const clash = (r) => { if (!r.table) return ''; for (let i = 0; i < r.table.length; i++) { const [a, b] = r.table[i]; if (b < a) return `The row “${a} to ${b}” runs backwards.`; for (let j = i + 1; j < r.table.length; j++) { const [c, d] = r.table[j]; if (Math.max(a, c) <= Math.min(b, d)) return `Two rows both cover ${Math.max(a, c)} people. Only one can be right.`; } } return ''; };
 const srcSay = (r) => (r.src.t === 'pub' ? `${esc(r.src.name || 'Published source, not named yet')}${/^https:\/\//.test(r.src.url || '') ? ` · <a href="${esc(r.src.url)}" target="_blank" rel="noopener">source</a>` : ''}` : r.src.t === 'office' ? 'Office practice' : 'The author’s own judgement');
 
 // ---------- test rooms: drawn just inside and just outside a rule's limit ----------
-function testRoom(m, v, people) {
-  const R = { w: 0, d: 84, people, win: 1, door: 6, items: [] }, put = (t, x, y, r) => R.items.push({ id: rid(), t, x, y, r });
+function testRoom(m, v, n, by = 'share') {
+  const R = { w: 0, d: 84, people: by === 'once' ? null : n, once: by === 'once' ? n : null, win: 1, door: 6, items: [] }, put = (t, x, y, r) => R.items.push({ id: rid(), t, x, y, r });
   const q = M[m];
   if (q.count) {
     const n = { toilet: 1, basin: 1, shower: 1, tub: 0, wcroom: 0 };
@@ -185,9 +190,10 @@ function testRoom(m, v, people) {
   R.d = A.d + v + B.d; put(a, 6, 0, 0); put(b, a === 'basin' ? 0 : 6, A.d + v, 2); R.w = Math.max(A.w, B.w) + 50; R.door = R.w - 36; return R;
 }
 // the rooms a rule should be tried on: for each row, one at the limit and one just short of it
+const roomOf = (t) => testRoom(t.m, t.v, t.n, t.by || 'share'), forWhom = (t) => (t.by ? (t.by === 'once' ? `${t.n} ${plural(t.n, 'person uses', 'people use')} it at the same time. ` : `${t.n} ${plural(t.n, 'person shares', 'people share')} it. `) : ''), withWhom = (t) => (t.by ? `, ${whoSay(t.by, t.n)}` : '');
 function trials(r) {
   if (clash(r)) return []; const out = [], q = M[r.m], gap = q.count ? 1 : q.sf ? Math.max(3, Math.round((r.is || 30) * .1)) : 3;
-  for (const [p, v] of r.table ? r.table.map((t) => [t[1], t[2]]) : [[2, r.is]]) for (const d of [0, r.max ? gap : -gap]) { const x = v + d; if (x < (q.count ? 0 : q.low)) continue; out.push({ rule: r.id, m: r.m, v: x, people: p, key: `${r.m}|${p}|${x}` }); }
+  for (const [p, v] of r.table ? r.table.map((t) => [t[1], t[2]]) : [[2, r.is]]) for (const d of [0, r.max ? gap : -gap]) { const x = v + d; if (x < (q.count ? 0 : q.low)) continue; out.push({ rule: r.id, m: r.m, v: x, n: p, by: r.table ? r.by || 'share' : null, key: `${r.m}|${r.table && r.by === 'once' ? 'o' : ''}${p}|${x}` }); }
   return out;
 }
 const mix = (L) => { const h = (s) => { let n = 7; for (const c of s) n = (n * 31 + c.charCodeAt(0)) % 9973; return n; }; return [...L].sort((a, b) => h(a.key) - h(b.key)); };
@@ -206,7 +212,7 @@ const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : ''), num = (v, a,
 function cleanRule(r) {
   if (!r || !Object.hasOwn(M, r.m)) return null; const table = Array.isArray(r.table) ? r.table.slice(0, 12).map((t) => [num(t?.[0], 1, 99), num(t?.[1], 1, 99), num(t?.[2], 0, 999)]) : null, is = num(r.is, 0, 9999);
   if (table ? !table.length || table.flat().includes(null) : is == null) return null;
-  const s = r.src || {}, out = { id: str(r.id, 20) || rid(), m: r.m, max: !!r.max, must: r.must !== false, is: is ?? 1, table, why: str(r.why, 400), src: { t: ['pub', 'office', 'own'].includes(s.t) ? s.t : 'own', name: str(s.name, 200), url: str(s.url, 300) }, judged: {} };
+  const s = r.src || {}, out = { id: str(r.id, 20) || rid(), m: r.m, max: !!r.max, by: r.by === 'once' ? 'once' : 'share', must: r.must !== false, is: is ?? 1, table, why: str(r.why, 400), src: { t: ['pub', 'office', 'own'].includes(s.t) ? s.t : 'own', name: str(s.name, 200), url: str(s.url, 300) }, judged: {} };
   for (const [k, v] of Object.entries(r.judged || {}).slice(0, 40)) if (v === 'yes' || v === 'no') out.judged[str(k, 40)] = v;
   return out;
 }
@@ -215,17 +221,18 @@ function cleanNotes(p) { const items = (Array.isArray(p?.items) ? p.items : []).
 
 // ---------- what is on screen ----------
 const RCO = { t: 'pub', name: 'Ohio residential code, Figure 307.1. Read from a drawing: have an architect confirm it', url: 'https://codes.ohio.gov/ohio-administrative-code/rule-4101:8-3-01' };
-const SAMPLE = () => ({ id: 'sample', name: 'Everyday bathroom', author: 'Stroom, sample pack', about: 'Basic clear space from Ohio’s residential code, one preference from London, and one house rule about basins that nobody has published.', version: 1, rules: [
+const SAMPLE = () => ({ id: 'sample', name: 'Everyday bathroom', author: 'Stroom, sample pack', about: 'Basic clear space from Ohio’s residential code, one preference from London, a guide to how many people can share a toilet, and one house rule about basins that nobody has published.', version: 1, rules: [
   { id: 's1', m: 'frontToilet', must: true, is: 21, table: null, why: 'Room to sit down and stand up.', src: { ...RCO }, judged: {} },
   { id: 's2', m: 'side', must: true, is: 15, table: null, why: 'Room for your shoulders.', src: { ...RCO }, judged: {} },
   { id: 's3', m: 'frontBasin', must: true, is: 21, table: null, why: '', src: { ...RCO }, judged: {} },
   { id: 's4', m: 'frontShower', must: true, is: 24, table: null, why: '', src: { ...RCO }, judged: {} },
-  { id: 's5', m: 'basins', must: true, is: 1, table: [[1, 3, 1], [4, 6, 2]], why: 'Two people can get ready at the same time on a weekday morning.', src: { t: 'own', name: '', url: '' }, judged: {} },
+  { id: 's5', m: 'basins', by: 'once', must: true, is: 1, table: [[1, 1, 1], [2, 2, 2]], why: 'A basin each when two people get ready together.', src: { t: 'own', name: '', url: '' }, judged: {} },
+  { id: 's7', m: 'toilets', by: 'share', must: false, is: 1, table: [[1, 6, 1], [7, 12, 2]], why: 'Only a guide for a family home: the rule was written for licensed shared homes.', src: { t: 'pub', name: 'Ohio rule for licensed shared homes, 5122-30-14 (O): one toilet for each six people', url: 'https://codes.ohio.gov/ohio-administrative-code/rule-5122-30-14' }, judged: {} },
   { id: 's6', m: 'windows', must: false, is: 1, table: null, why: 'Daylight, and moist air can leave.', src: { t: 'pub', name: 'London housing design standards, C4.8, best practice', url: 'https://www.london.gov.uk/sites/default/files/2023-06/Housing%20design%20standards%20LPG.pdf' }, judged: {} }] });
 const START = () => ({ v: 1, side: 'write', step: 'draw', use: 'open',
-  mine: { w: 126, d: 96, people: 4, win: 1, door: 88, items: [{ id: 'a', t: 'toilet', x: 8, y: 0, r: 0 }, { id: 'b', t: 'basin', x: 40, y: 0, r: 0 }, { id: 'c', t: 'basin', x: 66, y: 0, r: 0 }, { id: 'e', t: 'tub', x: 0, y: 66, r: 2 }] },
+  mine: { w: 126, d: 96, people: 4, once: 2, win: 1, door: 88, items: [{ id: 'a', t: 'toilet', x: 8, y: 0, r: 0 }, { id: 'b', t: 'basin', x: 40, y: 0, r: 0 }, { id: 'c', t: 'basin', x: 66, y: 0, r: 0 }, { id: 'e', t: 'tub', x: 0, y: 66, r: 2 }] },
   pack: { id: rid(), name: '', author: '', about: '', version: 1, rules: [] }, sel: null, notes: [],
-  got: SAMPLE(), room2: { w: 102, d: 66, people: null, win: 0, door: 66, items: [{ id: 'k', t: 'toilet', x: 9, y: 0, r: 0 }, { id: 'l', t: 'basin', x: 34, y: 0, r: 0 }, { id: 'm', t: 'shower', x: 66, y: 0, r: 0 }] },
+  got: SAMPLE(), room2: { w: 102, d: 66, people: null, once: null, win: 0, door: 66, items: [{ id: 'k', t: 'toilet', x: 9, y: 0, r: 0 }, { id: 'l', t: 'basin', x: 34, y: 0, r: 0 }, { id: 'm', t: 'shower', x: 66, y: 0, r: 0 }] },
   blind: {}, off: {}, change: {}, me: '' });
 let S = START(), undo = [], redo = [], look = null, code = '', noteCode = '', tell = null, open = null;
 const KEY = 'stroom-rule-maker-1', rules = () => S.pack.rules, room = () => (S.side === 'write' ? S.mine : S.room2);
@@ -253,8 +260,8 @@ const SYM = {
 let shown = null, scale = 1;
 function current() {
   const k = at();
-  if (S.side === 'write' && k === 'judge') { if (tell) return { R: tell.room, fixed: 1, mark: tell.mark }; const t = waiting()[0]; if (t) return { R: testRoom(t.m, t.v, t.people), fixed: 1, t }; return { R: S.mine, fixed: 1 }; }
-  if (S.side === 'use' && k === 'blind') { const L = blindSet(), t = open ? L.find((q) => q.key === open) : L.find((q) => !S.blind[q.key]); if (t) { const R = testRoom(t.m, t.v, t.people), r = S.got.rules.find((q) => q.id === t.rule); return { R, fixed: 1, t, mark: open ? verdict(r, R) : null }; } }
+  if (S.side === 'write' && k === 'judge') { if (tell) return { R: tell.room, fixed: 1, mark: tell.mark }; const t = waiting()[0]; if (t) return { R: roomOf(t), fixed: 1, t }; return { R: S.mine, fixed: 1 }; }
+  if (S.side === 'use' && k === 'blind') { const L = blindSet(), t = open ? L.find((q) => q.key === open) : L.find((q) => !S.blind[q.key]); if (t) { const R = roomOf(t), r = S.got.rules.find((q) => q.id === t.rule); return { R, fixed: 1, t, mark: open ? verdict(r, R) : null }; } }
   if (S.side === 'use' && k === 'check' && look) { const r = S.got.rules.find((q) => q.id === look); if (r) return { R: S.room2, mark: verdict(r, S.room2, S.change[r.id]) }; }
   if (S.side === 'write' && k === 'word' && look) { const r = rules().find((q) => q.id === look); if (r) return { R: S.mine, mark: verdict(r, S.mine) }; }
   return { R: room() };
@@ -273,7 +280,7 @@ function drawRoom() {
     ${R.items.map((i) => { const p = PIECES[i.t], b = box(i), hot = on.has(i.id); return `<g class="pc${S.sel === i.id && !fixed ? ' on' : ''}" data-id="${i.id}"${fixed ? ' style="cursor:default"' : ` tabindex="0" role="button" aria-label="${p.n}, ${ftin(i.x)} from the left, ${ftin(i.y)} from the top. Arrows move it, R turns it, Delete removes it"`}><g class="p" transform="translate(${b.x + b.w / 2} ${b.y + b.h / 2}) rotate(${i.r * 90}) translate(${-p.w / 2} ${-p.d / 2})"${hot ? ` style="stroke:${tone};stroke-width:${2.6 * px}"` : ''}>${SYM[i.t]}</g><rect class="sel" x="${b.x - 3 * px}" y="${b.y - 3 * px}" width="${b.w + 6 * px}" height="${b.h + 6 * px}" fill="none" stroke="none" stroke-width="${1.4 * px}" vector-effect="none"/></g>`; }).join('')}
     ${mark?.zone && mark.zone.w > 0 && mark.zone.h > 0 ? `<g pointer-events="none"><rect x="${mark.zone.x}" y="${mark.zone.y}" width="${mark.zone.w}" height="${mark.zone.h}" fill="url(#hat)" opacity=".5"/><rect x="${mark.zone.x + mark.zone.w / 2 - 24 * px}" y="${mark.zone.y + mark.zone.h / 2 - 11 * px}" width="${48 * px}" height="${22 * px}" rx="${6 * px}" fill="var(--leaf)"/><text x="${mark.zone.x + mark.zone.w / 2}" y="${mark.zone.y + mark.zone.h / 2 + 5 * px}" text-anchor="middle" style="fill:${tone};font-weight:600">${Math.round(mark.has * 10) / 10} in</text></g>` : ''}
     <text x="${R.w / 2}" y="${-T - 7 * px}" text-anchor="middle">${ftin(R.w)}</text><text transform="translate(${-T - 7 * px} ${H / 2}) rotate(-90)" text-anchor="middle">${ftin(R.d)}</text>`;
-  $('#capL').textContent = R.people == null ? 'Number of people not said' : `Used by ${R.people} ${R.people === 1 ? 'person' : 'people'}`;
+  $('#capL').textContent = [R.people == null ? '' : `Shared by ${R.people} ${plural(R.people, 'person', 'people')}`, R.once == null ? '' : `${R.once} at the same time`].filter(Boolean).join(', ') || (fixed ? '' : 'Number of people not said');
   $('#capR').innerHTML = !fixed && doorBlocked(R) ? '<span class="bad">A piece stands in the door’s way</span>' : fixed && (C.t || tell) ? 'Test room, drawn for you' : `${Math.round(R.w * R.d / 144)} sq ft inside the walls`;
 }
 function drawTools() {
@@ -317,10 +324,13 @@ $('#room').addEventListener('keydown', (e) => {
 });
 
 // ---------- the panels ----------
+const askPeople = (R) => `<div class="field"><span>How many people share this bathroom?</span><div class="row">${numField('pp', R.people, 'people who share this bathroom', 1, 20)}<button data-no="people" aria-pressed="${R.people == null}">Not said</button></div></div>
+    <div class="field"><span>How many should be able to use it at the same time?</span><div class="row">${numField('po', R.once, 'people using it at the same time', 1, 20)}<button data-no="once" aria-pressed="${R.once == null}">Not said</button></div></div>
+    ${R.once > R.people && R.people != null ? '<p class="un s">More people at the same time than share it. Is one of these the wrong way round?</p>' : '<p class="q s">Two different questions. Ten people can share a bathroom that only one can use at a time, if they take turns.</p>'}`;
 const ruleItem = (r, extra = '') => `<p style="font-weight:600;margin:0 0 2px">${esc(sentence(r))}</p><p class="s q" style="margin:0">${r.must ? 'Must have' : 'Nice to have'} · ${srcSay(r)}${r.why ? `<br>${esc(r.why)}` : '<br>No reason given'}</p>${extra}`;
 const P = {
   draw: () => `<h2>Draw a bathroom you would be proud of</h2><p>In five short steps, you turn the way you plan a bathroom into rules another architect can use.</p><p>Drag the pieces around. They stop at walls and at each other, and you can turn them with R. The bathroom on the left is a sample: change it, or start with an empty room.</p>
-    <div class="field"><span>How many people use this bathroom?</span><div class="row">${numField('pp', S.mine.people, 'people using this bathroom', 1, 12)}<button data-do="nopeople"${S.mine.people == null ? ' aria-pressed="true"' : ''}>Not said</button></div></div>
+    ${askPeople(S.mine)}
     <div class="row"><button class="main" data-go="pick">Next: pick what matters</button><button data-do="empty">Empty room</button></div>`,
   pick: () => { const L = Object.keys(M).map((m) => [m, M[m].get(S.mine)]).filter(([m, g]) => !g.na && !(M[m].count && !g.v && m !== 'own' && m !== 'windows'));
     return `<h2>Which of these did you mean?</h2><p>This is what your drawing measures. A drawing cannot say which numbers were on purpose, so nothing is chosen for you.</p>
@@ -328,9 +338,9 @@ const P = {
     <button class="main" data-go="word"${rules().length ? '' : ' disabled'}>Next: finish ${rules().length === 1 ? 'the rule' : 'the rules'}</button>`; },
   word: () => (!rules().length ? `<h2>No rules yet</h2><p>Pick something your drawing measures, and it becomes a sentence to finish here.</p><button class="main" data-go="pick">Pick what matters</button>` : `<h2>Finish the sentence</h2><p>Your drawing filled in the first number. Is it the least you would accept, or just what you happened to draw?</p>
     <ul class="list">${rules().map((r) => { const q = M[r.m], bad = clash(r), f = `f_${r.id}_`; return `<li data-look="${r.id}">
-      ${r.table ? r.table.map((t, i) => `<div class="said">For <input type="number" id="${f}a${i}" data-t="${r.id},${i},0" min="1" max="99" value="${t[0]}" aria-label="from this many people"> to <input type="number" id="${f}b${i}" data-t="${r.id},${i},1" min="1" max="99" value="${t[1]}" aria-label="to this many people"> people, at least <input type="number" id="${f}c${i}" data-t="${r.id},${i},2" min="0" max="999" value="${t[2]}" aria-label="at least"> ${q.count ? '' : q.sf ? 'sq ft ' : 'in '}${esc(q.count && t[2] === 1 ? q.one : q.n)}${r.table.length > 1 ? `<button class="link s" data-cut="${r.id},${i}">Remove row</button>` : ''}</div>`).join('') + `<button class="link s" data-more="${r.id}">Add a row for more people</button>` : `<div class="said">At least <input type="number" id="${f}is" data-is="${r.id}" min="0" max="9999" value="${r.is}" aria-label="at least"> ${q.count ? '' : q.sf ? 'sq ft ' : 'in '}${esc(q.count && r.is === 1 ? q.one : q.n)}</div>`}
+      ${r.table ? r.table.map((t, i) => `<div class="said">${r.by === 'once' ? 'For' : 'If'} <input type="number" id="${f}a${i}" data-t="${r.id},${i},0" min="1" max="99" value="${t[0]}" aria-label="from this many people"> to <input type="number" id="${f}b${i}" data-t="${r.id},${i},1" min="1" max="99" value="${t[1]}" aria-label="to this many people"> ${r.by === 'once' ? 'people at the same time' : 'people share it'}, at least <input type="number" id="${f}c${i}" data-t="${r.id},${i},2" min="0" max="999" value="${t[2]}" aria-label="at least"> ${q.count ? '' : q.sf ? 'sq ft ' : 'in '}${esc(q.count && t[2] === 1 ? q.one : q.n)}${r.table.length > 1 ? `<button class="link s" data-cut="${r.id},${i}">Remove row</button>` : ''}</div>`).join('') + `<button class="link s" data-more="${r.id}">Add a row for more people</button>` : `<div class="said">At least <input type="number" id="${f}is" data-is="${r.id}" min="0" max="9999" value="${r.is}" aria-label="at least"> ${q.count ? '' : q.sf ? 'sq ft ' : 'in '}${esc(q.count && r.is === 1 ? q.one : q.n)}</div>`}
       ${bad ? `<p class="bad s">${esc(bad)}</p>` : ''}
-      <div class="row" style="margin:6px 0 12px"><label class="row s"><input type="checkbox" id="${f}t" data-by="${r.id}"${r.table ? ' checked' : ''}> Depends on how many people</label><span class="row" role="group" aria-label="How strong"><button data-must="${r.id},1" aria-pressed="${r.must}">Must have</button><button data-must="${r.id},0" aria-pressed="${!r.must}">Nice to have</button></span></div>
+      <div class="row" style="margin:6px 0 12px"><label class="row s">Depends on <select id="${f}t" data-by="${r.id}"><option value="">nothing, it always holds</option><option value="share"${r.table && r.by !== 'once' ? ' selected' : ''}>how many people share it</option><option value="once"${r.table && r.by === 'once' ? ' selected' : ''}>how many use it at the same time</option></select></label><span class="row" role="group" aria-label="How strong"><button data-must="${r.id},1" aria-pressed="${r.must}">Must have</button><button data-must="${r.id},0" aria-pressed="${!r.must}">Nice to have</button></span></div>
       <div class="field"><label for="${f}w">Why? One line helps the next person decide</label><input type="text" id="${f}w" data-why="${r.id}" maxlength="400" value="${esc(r.why)}" placeholder="Such as: two people can get ready at once"></div>
       <div class="field"><label for="${f}s">Who says so?</label><select id="${f}s" data-src="${r.id}"><option value="own"${r.src.t === 'own' ? ' selected' : ''}>My own judgement</option><option value="office"${r.src.t === 'office' ? ' selected' : ''}>How our office does it</option><option value="pub"${r.src.t === 'pub' ? ' selected' : ''}>A published source</option></select></div>
       ${r.src.t === 'pub' ? `<div class="field"><label for="${f}n">Source and section</label><input type="text" id="${f}n" data-sn="${r.id}" maxlength="200" value="${esc(r.src.name)}"></div><div class="field"><label for="${f}u">Link, starting with https://</label><input type="url" id="${f}u" data-su="${r.id}" maxlength="300" value="${esc(r.src.url)}"></div>` : ''}
@@ -339,7 +349,7 @@ const P = {
   judge: () => { if (!rules().length) return P.word(); const L = waiting(), all = rules().flatMap(trials).length;
     if (tell) return `<h2>You and your rule disagree</h2><p>You said <b>${tell.said === 'yes' ? 'yes, this room works' : 'no, this room does not work'}</b>. Your rule says the opposite: <b>${esc(tell.mark.say)}</b></p><div class="note"><p>${esc(sentence(tell.r))}</p></div><div class="row"><button class="main" data-do="fixrule">The rule is wrong: change it</button><button data-do="fixme">The rule is right</button></div>`;
     if (!L.length) return `<h2>Your rules match your eye</h2><p>You judged ${all} test rooms, and every answer agrees with what you wrote. They travel with your rules, so the next person can see what you meant.</p><button class="main" data-go="share">Next: share</button>`;
-    const t = L[0], R = shown?.R; return `<h2>Would you accept this bathroom?</h2><p>${t.people} ${t.people === 1 ? 'person uses' : 'people use'} it. Look at <b>${esc(M[t.m].count ? M[t.m].n : M[t.m].sf ? 'the size of the room' : M[t.m].n.replace(/^clear/, 'the clear space'))}</b>: this room has <b>${esc(short(t.m, t.v))}</b>.</p><p class="q s">Go with your eye, not with what you wrote.</p><div class="ask"><button data-ans="yes">Yes, it works</button><button data-ans="no">No</button></div><p class="q s">${L.length} of ${all} rooms left</p>`; },
+    const t = L[0], R = shown?.R; return `<h2>Would you accept this bathroom?</h2><p>${forWhom(t)}Look at <b>${esc(M[t.m].count ? M[t.m].n : M[t.m].sf ? 'the size of the room' : M[t.m].n.replace(/^clear/, 'the clear space'))}</b>: this room has <b>${esc(short(t.m, t.v))}</b>.</p><p class="q s">Go with your eye, not with what you wrote.</p><div class="ask"><button data-ans="yes">Yes, it works</button><button data-ans="no">No</button></div><p class="q s">${L.length} of ${all} rooms left</p>`; },
   share: () => { if (!rules().length) return P.word(); const L = waiting().length, bad = rules().some(clash), g = {};
     for (const n of S.notes) for (const i of n.items) (g[i.rule] ||= []).push({ ...i, from: n.from });
     const back = S.notes.length ? `<ul class="list">${rules().map((r) => { const q = g[r.id] || [], off = q.filter((i) => i.t === 'off').length; if (!q.length) return ''; return `<li><h3>${esc(sentence(r))}</h3>${off > 1 ? `<p class="bad s" style="margin:4px 0">${off} people switched this off. It may be wrong, or too broad.</p>` : ''}${q.map((i) => `<p class="s" style="margin:4px 0"><b>${esc(i.from)}</b> ${i.t === 'off' ? 'switched it off' : i.t === 'changed' ? `changed it to ${esc(short(r.m, i.to))}` : `judged a room differently (${esc(i.what)})`}${i.why ? `: “${esc(i.why)}”` : '.'}</p>`).join('')}<button class="link s" data-go="word">Change this rule</button></li>`; }).join('') || '<li class="q">They used every rule as you wrote it.</li>'}</ul>` : '';
@@ -355,11 +365,11 @@ const P = {
     <button class="main" data-go="blind">Next: judge a few rooms first</button>
     <h3 style="margin-top:28px">Open other rules</h3><div class="field"><label for="gI">Paste the text someone sent you</label><textarea id="gI" class="code" rows="3"></textarea></div><div class="row"><button data-do="open">Open these rules</button><button class="link" data-do="sample">Back to the sample</button></div>`; },
   blind: () => { const L = blindSet(), left = L.filter((t) => !S.blind[t.key]);
-    if (left.length) { const t = left[0]; return `<h2>Would you accept this bathroom?</h2><p>${t.people} ${t.people === 1 ? 'person uses' : 'people use'} it. Look at <b>${esc(M[t.m].count ? M[t.m].n : M[t.m].sf ? 'the size of the room' : M[t.m].n.replace(/^clear/, 'the clear space'))}</b>: this room has <b>${esc(short(t.m, t.v))}</b>.</p><p class="q s">You see what ${esc(S.got.author || 'the author')} thinks after the last room, so it does not sway you.</p><div class="ask"><button data-bl="yes">Yes, it works</button><button data-bl="no">No</button></div><div class="row"><span class="q s">${left.length} of ${L.length} rooms left</span><button class="link s" data-go="check">Skip</button></div>`; }
-    const D = L.map((t) => { const r = S.got.rules.find((q) => q.id === t.rule), v = verdict(r, testRoom(t.m, t.v, t.people)); return { t, r, v, same: (v.s === 'ok') === (S.blind[t.key] === 'yes') }; }), dif = D.filter((q) => !q.same);
-    return `<h2>${dif.length ? `You agree on ${D.length - dif.length} of ${D.length} rooms` : `You agree on all ${D.length} rooms`}</h2><p>${dif.length ? 'These are the rooms where you and the author see it differently. Neither of you is wrong. It shows which rules to look at before you use them.' : 'You judge these bathrooms the way the author does.'}</p>${dif.length ? `<ul class="list">${dif.map(({ t, r, v }) => `<li><button class="link" data-see="${esc(t.key)}" style="text-align:left">${esc(amount(t.m, t.v))}, ${t.people} ${t.people === 1 ? 'person' : 'people'}</button><p class="s" style="margin:0">You said ${S.blind[t.key]}. The author says ${v.s === 'ok' ? 'yes' : 'no'}: ${esc(sentence(r))}</p></li>`).join('')}</ul>` : ''}<div class="row"><button class="main" data-go="check">Next: check my bathroom</button><button data-do="reblind">Judge again</button></div>`; },
+    if (left.length) { const t = left[0]; return `<h2>Would you accept this bathroom?</h2><p>${forWhom(t)}Look at <b>${esc(M[t.m].count ? M[t.m].n : M[t.m].sf ? 'the size of the room' : M[t.m].n.replace(/^clear/, 'the clear space'))}</b>: this room has <b>${esc(short(t.m, t.v))}</b>.</p><p class="q s">You see what ${esc(S.got.author || 'the author')} thinks after the last room, so it does not sway you.</p><div class="ask"><button data-bl="yes">Yes, it works</button><button data-bl="no">No</button></div><div class="row"><span class="q s">${left.length} of ${L.length} rooms left</span><button class="link s" data-go="check">Skip</button></div>`; }
+    const D = L.map((t) => { const r = S.got.rules.find((q) => q.id === t.rule), v = verdict(r, roomOf(t)); return { t, r, v, same: (v.s === 'ok') === (S.blind[t.key] === 'yes') }; }), dif = D.filter((q) => !q.same);
+    return `<h2>${dif.length ? `You agree on ${D.length - dif.length} of ${D.length} rooms` : `You agree on all ${D.length} rooms`}</h2><p>${dif.length ? 'These are the rooms where you and the author see it differently. Neither of you is wrong. It shows which rules to look at before you use them.' : 'You judge these bathrooms the way the author does.'}</p>${dif.length ? `<ul class="list">${dif.map(({ t, r, v }) => `<li><button class="link" data-see="${esc(t.key)}" style="text-align:left">${esc(amount(t.m, t.v))}${withWhom(t)}</button><p class="s" style="margin:0">You said ${S.blind[t.key]}. The author says ${v.s === 'ok' ? 'yes' : 'no'}: ${esc(sentence(r))}</p></li>`).join('')}</ul>` : ''}<div class="row"><button class="main" data-go="check">Next: check my bathroom</button><button data-do="reblind">Judge again</button></div>`; },
   check: () => { const R = S.room2, L = S.got.rules.map((r) => ({ r, v: S.off[r.id] ? { s: 'off' } : verdict(r, R, S.change[r.id]) })), n = (k) => L.filter((q) => q.v.s === k).length, order = ['bad', 'un', 'ok', 'off', 'na'], name = { bad: 'Not met', un: 'Could not check', ok: 'Met', off: 'Switched off here', na: 'Does not apply' };
-    return `<h2>Your bathroom, their rules</h2><div class="field"><span>How many people use this bathroom?</span><div class="row">${numField('pp', R.people, 'people using this bathroom', 1, 12)}<button data-do="nopeople"${R.people == null ? ' aria-pressed="true"' : ''}>Not said</button></div></div>
+    return `<h2>Your bathroom, their rules</h2>${askPeople(R)}
     <div class="score"><div class="${n('bad') ? 'bad' : ''}"><b>${n('bad')}</b>not met</div><div class="${n('un') ? 'un' : ''}"><b>${n('un')}</b>could not check</div><div class="${n('ok') ? 'ok' : ''}"><b>${n('ok')}</b>met</div>${n('off') ? `<div><b>${n('off')}</b>switched off</div>` : ''}</div><p class="q s">This is advice. Nothing in your drawing changes unless you change it.</p>
     <ul class="list">${order.flatMap((k) => L.filter((q) => q.v.s === k)).map(({ r, v }) => { const c = S.change[r.id], o = S.off[r.id], f = open === `c${r.id}` ? 'c' : open === `o${r.id}` ? 'o' : '';
       return `<li class="res" data-look="${r.id}">${icon[v.s]}<div><p style="margin:0"><b>${name[v.s]}${!r.must && v.s === 'bad' ? ', nice to have' : ''}.</b> ${esc(sentence(r))}</p>${v.say ? `<p class="${v.s === 'bad' ? 'bad' : v.s === 'un' ? 'un' : 'q'} s">${esc(v.say)}${v.was != null ? ` <s>${esc(short(r.m, v.was))}</s> is the author’s number.` : ''}</p>` : ''}${o ? `<p class="s">Your reason: “${esc(o.why)}”</p>` : ''}${c ? `<p class="s">You changed it to ${esc(short(r.m, c.to))}: “${esc(c.why)}”</p>` : ''}<p class="q s">${srcSay(r)}. ${r.why ? esc(r.why) : 'No reason given.'}</p>
@@ -369,7 +379,7 @@ const P = {
 };
 function noteItems() {
   const L = []; for (const r of S.got.rules) { if (S.off[r.id]) L.push({ rule: r.id, t: 'off', why: S.off[r.id].why }); if (S.change[r.id]) L.push({ rule: r.id, t: 'changed', to: S.change[r.id].to, why: S.change[r.id].why }); }
-  for (const t of blindSet()) { const a = S.blind[t.key], r = S.got.rules.find((q) => q.id === t.rule); if (a && (verdict(r, testRoom(t.m, t.v, t.people)).s === 'ok') !== (a === 'yes')) L.push({ rule: r.id, t: 'differ', why: '', what: `${amount(t.m, t.v)}, ${t.people} ${t.people === 1 ? 'person' : 'people'}: said ${a}` }); } return L;
+  for (const t of blindSet()) { const a = S.blind[t.key], r = S.got.rules.find((q) => q.id === t.rule); if (a && (verdict(r, roomOf(t)).s === 'ok') !== (a === 'yes')) L.push({ rule: r.id, t: 'differ', why: '', what: `${amount(t.m, t.v)}${withWhom(t)}: said ${a}` }); } return L;
 }
 function draw() {
   save(); document.body.dataset.step = at(); const f = document.activeElement?.id, c = f && document.activeElement.selectionStart, write = S.side === 'write', L = write ? WRITE : USE, k = at();
@@ -381,9 +391,9 @@ function draw() {
 
 // ---------- what each control does ----------
 const byId = (id) => rules().find((r) => r.id === id), fresh = () => { code = ''; S.pack.touched = true; };
-const setPeople = (v) => { hold(); room().people = v; draw(); };
+const setPeople = (k, v) => { hold(); room()[k] = v == null ? null : Math.min(20, Math.max(1, Math.round(v))); draw(); };
 function setNum(id, v) {
-  if (id === 'pp') return setPeople(v == null ? null : Math.min(12, Math.max(1, Math.round(v)))); if (v == null) return draw();
+  if (id === 'pp' || id === 'po') return setPeople(id === 'pp' ? 'people' : 'once', v); if (v == null) return draw();
   if (id === 'rN') { hold(); room().win = Math.min(3, Math.max(0, Math.round(v))); return draw(); }
   if (id === 'rW' || id === 'rD') { resize(id === 'rW' ? 'w' : 'd', Math.min(300, Math.max(36, Math.round(v)))); draw(); }
 }
@@ -393,23 +403,23 @@ document.addEventListener('click', async (e) => {
   if (b.id === 'sideWrite' || b.id === 'sideUse') { S.side = b.id === 'sideWrite' ? 'write' : 'use'; S.sel = null; look = open = tell = null; return draw(); }
   if (d.go) return go(d.go);
   if (d.n) { const i = $('#' + d.n), was = i.value === '' ? null : +i.value; return setNum(d.n, was == null ? 1 : was + +d.d); }
+  if (d.no) return setPeople(d.no, null);
   if (d.add) return add(d.add);
   if (b.id === 'tUndo') return back(undo, redo); if (b.id === 'tRedo') return back(redo, undo);
   const it = R.items.find((i) => i.id === S.sel); if (b.id === 'tTurn' && it) { if (!turn(it, R)) say('There is no room to turn it here.'); return draw(); } if (b.id === 'tDel' && it) { hold(); R.items = R.items.filter((i) => i !== it); S.sel = null; return draw(); }
-  if (d.rule) { const g = M[d.rule].get(S.mine), v = M[d.rule].sf ? Math.round(g.v) : Math.floor(g.v + EPS), n = S.mine.people; rules().push({ id: rid(), m: d.rule, max: false, must: true, is: v, table: M[d.rule].count && n && d.rule !== 'windows' ? [[n, n, v]] : null, why: '', src: { t: 'own', name: '', url: '' }, judged: {} }); fresh(); return draw(); }
+  if (d.rule) { const g = M[d.rule].get(S.mine), v = M[d.rule].sf ? Math.round(g.v) : Math.floor(g.v + EPS), by = d.rule === 'basins' && S.mine.once != null ? 'once' : 'share', n = by === 'once' ? S.mine.once : S.mine.people; rules().push({ id: rid(), m: d.rule, max: false, by, must: true, is: v, table: M[d.rule].count && n && d.rule !== 'windows' ? [[n, n, v]] : null, why: '', src: { t: 'own', name: '', url: '' }, judged: {} }); fresh(); return draw(); }
   if (d.cut) { const [id, i] = d.cut.split(','); byId(id).table.splice(+i, 1); byId(id).judged = {}; fresh(); return draw(); }
   if (d.more) { const r = byId(d.more), l = r.table.reduce((a, t) => (t[1] > a[1] ? t : a)); r.table.push([l[1] + 1, l[1] + 2, l[2] + (M[r.m].count ? 1 : 0)]); fresh(); return draw(); }
   if (d.must) { const [id, v] = d.must.split(','); byId(id).must = v === '1'; fresh(); return draw(); }
   if (d.del) { const i = rules().findIndex((r) => r.id === d.del); rules().splice(i, 1); fresh(); return draw(); }
-  if (d.ans) { const t = waiting()[0], r = byId(t.rule), rm = testRoom(t.m, t.v, t.people), v = verdict(r, rm); if ((v.s === 'ok') === (d.ans === 'yes')) { r.judged[t.key] = d.ans; fresh(); } else tell = { r, t, said: d.ans, room: rm, mark: v }; return draw(); }
+  if (d.ans) { const t = waiting()[0], r = byId(t.rule), rm = roomOf(t), v = verdict(r, rm); if ((v.s === 'ok') === (d.ans === 'yes')) { r.judged[t.key] = d.ans; fresh(); } else tell = { r, t, said: d.ans, room: rm, mark: v }; return draw(); }
   if (d.bl) { const t = blindSet().find((q) => !S.blind[q.key]); S.blind[t.key] = d.bl; noteCode = ''; return draw(); }
   if (d.see) { open = open === d.see ? null : d.see; return draw(); }
   if (d.ed) { open = d.ed; look = d.ed.slice(1); draw(); ($('#cT') || $('#cW'))?.focus(); return; }
   if (d.undo) { delete (d.undo[0] === 'o' ? S.off : S.change)[d.undo.slice(1)]; noteCode = ''; return draw(); }
   if (d.ok) { const id = d.ok.slice(1), why = $('#cW').value.trim(); if (!why) { say('Add a reason first. It is what makes the rule better.'); return $('#cW').focus(); } if (d.ok[0] === 'o') S.off[id] = { why }; else { const r = S.got.rules.find((q) => q.id === id), to = $('#cT').value; if (to === '' || !(+to >= 0)) return say('Type a number.'); S.change[id] = { to: +to, why, band: verdict(r, S.room2).band ?? null }; } open = null; noteCode = ''; return draw(); }
   switch (d.do) {
-    case 'nopeople': return setPeople(null);
-    case 'empty': hold(); S.mine = { w: 96, d: 84, people: S.mine.people, win: 1, door: 58, items: [] }; S.sel = null; return draw();
+    case 'empty': hold(); S.mine = { w: 96, d: 84, people: S.mine.people, once: S.mine.once, win: 1, door: 58, items: [] }; S.sel = null; return draw();
     case 'fixrule': { const id = tell.r.id; tell = null; S.step = 'word'; draw(); look = id; return $(`[data-look="${id}"]`)?.scrollIntoView({ block: 'center' }); }
     case 'fixme': tell.r.judged[tell.t.key] = tell.said === 'yes' ? 'no' : 'yes'; tell = null; fresh(); return draw();
     case 'close': open = null; return draw();
@@ -423,10 +433,10 @@ document.addEventListener('click', async (e) => {
   }
 });
 document.addEventListener('change', (e) => {
-  const t = e.target, d = t.dataset; if (['pp', 'rW', 'rD', 'rN'].includes(t.id)) return setNum(t.id, t.value === '' ? null : +t.value);
+  const t = e.target, d = t.dataset; if (['pp', 'po', 'rW', 'rD', 'rN'].includes(t.id)) return setNum(t.id, t.value === '' ? null : +t.value);
   if (d.t) { const [id, i, k] = d.t.split(','), r = byId(id), v = num(t.value, +k === 2 ? 0 : 1, 999); if (v != null && t.value !== '') { r.table[+i][+k] = Math.round(v); r.judged = {}; } fresh(); return draw(); }
   if (d.is) { const r = byId(d.is), v = num(t.value, 0, 9999); if (v != null && t.value !== '') { r.is = v; r.judged = {}; } fresh(); return draw(); }
-  if (d.by) { const r = byId(d.by), n = S.mine.people || 2; if (t.checked) r.table = [[n, n, r.is]]; else { r.is = r.table[0][2]; r.table = null; } r.judged = {}; fresh(); return draw(); }
+  if (d.by) { const r = byId(d.by), n = (t.value === 'once' ? S.mine.once : S.mine.people) || 2; if (r.table) r.is = r.table[0][2]; r.by = t.value || 'share'; r.table = t.value ? [[n, n, r.is]] : null; r.judged = {}; fresh(); return draw(); }
   if (d.src) { byId(d.src).src.t = t.value; fresh(); return draw(); }
 });
 document.addEventListener('input', (e) => { const t = e.target, d = t.dataset; if (d.why) byId(d.why).why = t.value; else if (d.sn) byId(d.sn).src.name = t.value; else if (d.su) byId(d.su).src.url = t.value; else if (d.p) S.pack[d.p] = t.value; else if (t.id === 'me') S.me = t.value; else return; fresh(); save(); });
@@ -434,10 +444,10 @@ for (const k of ['pointerover', 'focusin']) $('#side').addEventListener(k, (e) =
 
 const ro = new ResizeObserver(() => { if (!drag && shown) { shown = null; drawRoom(); } }); ro.observe($('#room'));
 const start = (d) => { if (d?.S?.v === 1) S = { ...START(), ...d.S }; draw(); };
-try { const was = JSON.parse(localStorage.getItem(KEY)); if (was?.v === 1) S = { ...START(), ...was }; } catch {}   // read before the first draw, which saves
+try { const was = JSON.parse(localStorage.getItem(KEY)); if (was?.v === 1) { S = { ...START(), ...was }; if (S.got.id === 'sample') S.got = SAMPLE(); } } catch {}   // read before the first draw, which saves
 if (location.hash === '#use') S.side = 'use'; if (location.hash === '#write') S.side = 'write';
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S })); draw(); if (hot?.ready) hot.ready(start); else if (hot?.data) start(hot.data);
-window.ruleMaker = { M, testRoom, trials, verdict, encode, decode, cleanPack, slide, box, get S() { return S; } };
+window.ruleMaker = { M, testRoom, roomOf, sentence, trials, verdict, encode, decode, cleanPack, slide, box, get S() { return S; } };
 }
 </script>
 </body>

@@ -10,7 +10,7 @@ You asked how one architect's system can be reused on another building. That bec
 
 | Layer | Example | How Stroom should store it | How ready it is |
 |---|---|---|---|
-| **Words and measures** | What counts as a bathroom, the core, "backs onto", "people using it", or area | A fixed list built and tested by Stroom | Partly there |
+| **Words and measures** | What counts as a bathroom, the core, "backs onto", "people sharing it", "people using it at the same time", or area | A fixed list built and tested by Stroom | Partly there |
 | **Requirements** | "Enough basins for the people sharing" | A rule card | Nearly ready |
 | **Layouts that adapt** | Shower in the corner, then toilet, then a basin that can grow | A layout card, with the range of sizes it was designed for | Can start: the wall fault is fixed |
 | **Placement** | "3-beds take the corners, 2-beds sit between them" | Rule cards that express a wish, plus a short description of each home type | Early |
@@ -57,14 +57,16 @@ The closest published match to your bathroom example is an Ohio rule for license
 | Exception | Existing licensed homes, while their bathroom count does not fall. Stroom cannot see the past, so it asks |
 | Source and status | OAC 5122-30-14 (O). Read at source, not yet reviewed by an architect |
 
-A second architect wants more basins and adds a card of their own, a **house rule**: 1 basin for 1 to 3 people, 2 basins for 4 to 6. Its source line reads "author's own judgement, no published source". Both rules then run on the same test drawings. The home has one bathroom.
+A second architect wants more basins and adds a card of their own, a **house rule**: 1 basin when one person uses it at a time, 2 basins when two use it at the same time. Its source line reads "author's own judgement, no published source". Both rules then run on the same test drawings. The home has one bathroom.
 
 | Test drawing | Published rule | House rule |
 |---|---|---|
-| 4 people, 1 basin | Met: has 1, needs 1 | **Not met:** has 1, asks for 2 |
-| 7 people, 1 basin | **Not met:** has 1, needs 2 | **Could not check:** the author's table stops at 6 |
-| 4 people, no basin drawn | **Not met:** has 0, needs 1 | **Not met:** has 0, asks for 2 |
-| 1 basin, number of people not given | **Could not check:** number of people missing | **Could not check:** number of people missing |
+| 4 share, 1 at a time, 1 basin | Met: has 1, needs 1 | Met: has 1, asks for 1 |
+| 4 share, 2 at the same time, 1 basin | Met: has 1, needs 1 | **Not met:** has 1, asks for 2 |
+| 7 share, 1 at a time, 1 basin | **Not met:** has 1, needs 2 | Met: has 1, asks for 1 |
+| 4 share, 3 at the same time, 1 basin | Met: has 1, needs 1 | **Could not check:** the author's table stops at 2 |
+| 4 share, 2 at the same time, no basin drawn | **Not met:** has 0, needs 1 | **Not met:** has 0, asks for 2 |
+| 1 basin, neither number given | **Could not check:** how many share it is missing | **Could not check:** how many at the same time is missing |
 | A kitchen with a sink | Does not apply | Does not apply |
 
 This exact card has not been run. A simpler one, "one basin for every 2 people", was run on Stroom's sample bathroom. It said nothing at 2 people, "have 1, need 2" at 4 people, and "unknown" when no number was given ([code notes](../research_notes/Shareable%20architect%20rule%20packs/08_attachment_map.md), tested).
@@ -146,6 +148,8 @@ The proposed pack is "Bathroom for N people". It has three rules that suit every
 
 Stroom should show these side by side and never blend them into one verdict. Even "people" is not one fact. A 12 m² bedroom sleeps two under [England's space standard](https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard), where two need 11.5 m², and one under its wheelchair guidance, where two need 12.5 m² (both read).
 
+**"For 4 people" hides two questions** (owner's point, 24 December 2026). How many people share a bathroom, and how many can use it at the same time, are different. Seven or ten people can share one basin, one toilet and a shower if they take turns; the same room may still suit only one or two at once. The published rules we read count people sharing, such as Ohio's one toilet and one basin for each six people in a licensed shared home. We found none that counts people at the same time. The second basin in your example is about the same time, which may be why no source asks for it. So a card must say which number it means, one is never worked out from the other, and pieces drawn never become "this bathroom is for N people".
+
 **Your example, "4 people need 2 basins and a separate toilet", is half supported.** England's wheelchair guidance asks for two toilets in separate rooms from four bed spaces. No source we read asks for a second basin in a private home because of the number of people. Even the licensed-home rule stays at one basin until the seventh person.
 
 These sources also count people **across the home**, while your example puts the number on one bathroom. Both are useful, but they are different facts. Until Stroom can tell which rooms make up one home, a number on a bathroom gives the right answer only when that is the home's only bathroom, or when the author's rule really is about that room. "Bathrooms back onto the core" has no source here either. London and [New South Wales](https://www.planning.nsw.gov.au/sites/default/files/2023-03/apartment-design-guide-part-4-designing-the-building.pdf) both prefer bathrooms with windows (read), so that too is an architect's own preference.
@@ -211,7 +215,7 @@ Everything in that table was read or run in the code ([code notes](../research_n
 | # | Try | What it proves | Size | Done when | Stop or change course if |
 |---|---|---|---|---|---|
 | 1 | **The swap.** 3 to 5 housing architects write bathroom rules in the rule maker (`lab/rules/index.html`), use each other's, and send their reasons back | Architects can write rules and read a stranger's, and the reasons are worth having | First version made. It is one page, separate from the planner | Most finish 4 rules in 30 minutes alone, agree with the author on 7 of 8 test rooms or can say why not, nobody reads "could not check" as a pass, and each author gets at least one reason they would act on | They keep saying "it depends", or rewrite most of each other's rules |
-| 2 | **"This bathroom is for 4 people."** Stroom's five room rules become data, and a room takes a number of people | Your example, from start to finish | Small, about 105 lines | All tests pass, a typed number beats Stroom's estimate, no number says "could not check", and old projects open unchanged | Architects decide by bedrooms, not head count. Then use bedrooms |
+| 2 | **"This bathroom is for 4 people."** Stroom's five room rules become data, and a room takes two numbers: people who share it, and people at the same time | Your example, from start to finish | Small, about 105 lines | All tests pass, a typed number beats Stroom's estimate, no number says "could not check", and old projects open unchanged | Architects decide by bedrooms, not head count. Then use bedrooms |
 | 3 | **Two rival packs.** Ohio's and New York's housing funders on one 3-bed flat | The format survives real disagreement | Small, mostly data; not estimated | Both answers show with their sources, New York's trade of bedroom area for living area can be written, and area rules say "could not check" until Stroom measures area their way | Most rules need arithmetic. Then add the library |
 | 4 | **A pack that travels.** Open, save, pin a version, change a rule | The same drawing gives the same answer later, with the author named | Medium, about 120 lines | It is stored once, undo removes it, and a tampered file is refused | People always want the newest version. Then design the offer to update |
 | 5 | **"Lay out this bathroom."** Needs 2; the wall fault is fixed | One architect's layout fills another's room | Medium, about 200 lines | Up to three visibly different layouts within a second, none inside a wall, and a plain reason when nothing fits | Fewer than half of ten real bathrooms get an offer worth keeping |
@@ -234,7 +238,8 @@ Smaller ones: clearances round up to 6 inches, so 21 is tested as 24 (`src/rules
 
 | Decision | Answer |
 |---|---|
-| Is "people" said of a bathroom or of a home? | The bathroom first: "people using this bathroom". Homes come with number 6 |
+| Is "people" said of a bathroom or of a home? | The bathroom first. Homes come with number 6 |
+| Which people? | Two numbers, never one: how many **share** the bathroom, and how many can use it **at the same time**. Neither is worked out from the pieces drawn |
 | Do waivers go back to the author? | Yes, as part of the format |
 | How do the architects take part? | Through an interface, not on paper. The owner can bring 3 to 5, and may ask on LinkedIn |
 | May furniture stand inside a wall? | Never. It may touch the face of the wall and go no further, unless the person deliberately makes it their own exception |
@@ -303,9 +308,9 @@ A draft that combines four sketches from the notes. It has not been run in this 
              { "basins": 1, "expect": "could not check: people" } ] }
 
 { "id": "house.basins",
-  "applies": { "use": "Bath" }, "needs": ["people"],
+  "applies": { "use": "Bath" }, "needs": ["peopleAtTheSameTime"],
   "measure": "count:basin", "across": "home",
-  "atLeast": { "table": [ { "people": [1, 3], "is": 1 }, { "people": [4, 6], "is": 2 } ] },
+  "atLeast": { "table": [ { "peopleAtTheSameTime": [1, 1], "is": 1 }, { "peopleAtTheSameTime": [2, 2], "is": 2 } ] },
   "strength": "requirement", "mayChange": true,
   "source": { "clause": null, "status": "author's own judgement, no published source" } }
 ```
