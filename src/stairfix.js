@@ -182,8 +182,8 @@ export function cutSet(st, pl, k, to) {
   if (u) {
     const { m } = u.at[k], j = u.at.slice(0, k).filter((q) => q.m === m).length, had = u.cuts[m][j]; if (to && had && (to.i ?? had.i) === had.i && Math.abs((to.D ?? had.D) - had.D) < 0.01) return { runs: st.runs };
     const q = to && { i: to.i ?? had.i, D: to.D ?? had.D, give: to.D == null }, cuts = u.cuts.map((c, x) => (x !== m ? c : to ? c.map((z, y) => (y === j ? q : z)) : c.filter((_, y) => y !== j))), all = (set) => set && { x: u.st.x, y: u.st.y, a: u.st.a, tread: u.st.tread, ...(u.st.build ? { build: u.st.build } : {}), ...set }, set = led(st, pl, u, k, m, q), out = set || relanded(u.st, u.pl, cuts), stands = (x) => !!x && !stairPlan({ ...st, ...x }, pl.rise, pl.slab).say;
-    // cut the plain way it cannot be built: then with the runs gone over into one line, the landing as deep as it is or (where nobody asked for this depth just now) no deeper than the code asks
-    if (out && !set && q && !u.st.runs[m].line && !stands(all(out))) { for (const D of [q.give ? null : q.D, ...(q.give && q.D > LAND + 1e-3 ? [LAND] : [])]) { const y = across(st, pl, k, { i: i0 + q.i, D }); if (stands(y)) return y; } }
+    // cut the plain way it cannot be built: then with the runs gone over into one line
+    if (out && !set && q && !u.st.runs[m].line && !stands(all(out))) { const y = across(st, pl, k, { i: i0 + q.i, D: q.give ? null : q.D }); if (stands(y)) return y; }
     if (out) return all(out);
   } else if (!to) return joined(st, pl, k); else if (to.i == null) { const f = pl.frames[k], g = pl.frames[k + 1]; if (!(f?.line && g?.line)) return { runs: landingRuns(st, pl, k, to.D * CELL) }; }
   return to && across(st, pl, k, { i: to.i == null ? null : i0 + to.i, D: to.D ?? null });
