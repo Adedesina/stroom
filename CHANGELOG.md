@@ -1,7 +1,7 @@
 # Changelog
 
 ## Not released yet · plants and landscaping
-- **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. One nobody has listed is grown from what you say of it.
+- **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.
 - **Its real sizes, beside a person.** Young, medium and full grown, and only the sizes a plant really has. A drawn picture, and *View in 3D* to walk round it, in any season.
 - **Garden**, a new tool: Lawn, Bed, Paving, Gravel and the edge of your site. One click lays a bed along a wall, a walk from a door, or fills what is left. Every piece knows its size, what lies along its edges, what it is laid of and what grows on it.
 - **Beds fill themselves.** Drop a plant in: it stands as far apart as it grows. Drop another and they share. Type a number and it is kept. Drag along a line for a row.

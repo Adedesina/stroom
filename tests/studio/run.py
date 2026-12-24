@@ -2295,6 +2295,18 @@ def t(a):
     lawn = say((20, 40)); bed = say((32, 131.2)); o['the lawn held it'] = 'dogwood' in lawn0 and 'Reaching over' not in lawn0 or lawn0[:300]; o['the lawn lets go'] = 'Reaching over' in lawn or lawn[:300]; o['the bed names it'] = 'dogwood' in bed or bed[:300]; a.shot('SR123'); a.key('Control+z'); a.w(300); o['one undo'] = a.ev('[__rg.state.furn.tree.x, __rg.state.furn.tree.y]') == at0 and len(beds()['L']) == len(was['L']); return yes(o)
 
 
+@test('SR124', 'Nothing is held back: a search shows how many there are and scrolling reaches the last one; a group goes on with one click; every plant there is comes by; what a plant is for finds it')
+def t(a):
+    a.reset(ROOM); o = {}; plants_for(a, 'oak'); a.p.wait_for_function("document.querySelectorAll('.pc.pl').length > 20"); n = int(''.join(c for c in a.p.locator('.gh.fl').first.inner_text() if c.isdigit())); k = 0
+    for _ in range(90):
+        k = a.ev("(() => { const L = document.querySelector('.pieces'); L.scrollTop = L.scrollHeight; return document.querySelectorAll('.pc.pl').length; })()"); a.w(60)
+        if k >= n: break
+    o['all of the oaks, one by one'] = n > 400 and k == n or [n, k]; a.ev("document.querySelector('.pieces').scrollTop = 1e7"); a.w(1200); o['the last ones are drawn'] = a.ev("(() => { const c = [...document.querySelectorAll('.pc.pl canvas')].pop(), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) k++; return k; })()") > 100
+    a.p.fill('#shQ', ''); a.w(300); a.p.locator('.shelf').get_by_text('Trees', exact=True).first.click(); a.p.wait_for_selector('.fl-more'); a.w(300); was = a.p.locator('.pc.pl').count(); a.ev("document.querySelector('.fl-more').click()"); a.w(900); o['more trees'] = a.p.locator('.pc.pl').count() > was; o['the simple ones are still there'] = 'SIMPLE ONES' in ' '.join(a.p.locator('.gh.fl').all_inner_texts()).upper()
+    r = a.ev("(async () => { const B = await import('/src/plantbook.js'), out = {}; let n = 0; for (const s of ['T', 'S', 'H', 'C', 'U', 'W', 'B']) { const e = await B.every(s); n += e.list.length; for (let L; (L = await e.next(9000)).length;) n += L.length; } out.n = n; out.of = await B.count(); for (const q of ['hedge', 'lawn', 'roof', 'shade tree', 'cherry blossom', 'moss']) out[q] = (await B.find(q)).list.slice(0, 30).map((p) => p.name).join(', '); return out; })()")
+    o['every plant there is'] = r['n'] > 390000 and abs(r['n'] - r['of']) < 200 or [r['n'], r['of']]; o['what it is for'] = all(w in r[k] for k, w in (('hedge', 'Buxus'), ('lawn', 'Poa pratensis'), ('roof', 'Sedum'), ('shade tree', 'Acer'), ('cherry blossom', 'Prunus'), ('moss', 'Leucobryum'))) or r; a.shot('SR124'); return yes(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

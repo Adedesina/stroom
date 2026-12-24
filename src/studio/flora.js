@@ -3,7 +3,7 @@
 // plan. plantbook.js finds, plantgrow.js grows, plantpic.js draws.
 import { h, write, read } from './dom.js';
 import { icon } from './icons.js';
-import { find, browse, kinds, sizes, wildOf, about, plant, count } from '../plantbook.js';
+import { find, every, kinds, sizes, wildOf, about, plant, count } from '../plantbook.js';
 import { pieceOfPlant, plantIn, grownPlant, callIt, cap } from '../plants.js';
 import { facts, SEASONS } from '../plantfacts.js';
 import { scene, paintOn, beside } from '../plantpic.js';
@@ -24,17 +24,24 @@ export class Flora {
   async add() {
     const sh = this.sh, n = ++this.n, q = sh.q.trim(), g = sh.sorts ? sh.sorts() : GROUP[sh.group]; this.queue = []; this.io?.disconnect(); this.note = ''; let r = null;
     if (sh.only) { const L = kept[sh.only === 'fav' ? 'fav' : 'recent']; if (L.length) this.put(L, 'Plants'); return; } if (q.length < 2 && !g) return;
-    try { if (q.length > 1) r = await find(q); else { r = { list: await browse(g, { n: 90 }) }; this.total = await count(); } } catch (e) { if (n === this.n && (g || !sh.found.length)) sh.list.append(h('p', { class: 'none' }, 'The plant list could not be loaded. Try again when you are online.')); return; } if (n !== this.n) return;
-    if (r.near && sh.found.length) return; if (g && q && !sh.sorts) r.list = r.list.filter((p) => g.includes(sortOf(p)) || r.list.length < 8);
+    try { if (q.length > 1) r = await find(q); else { r = await every(g, { most: 90 }); this.total = await count(); } } catch (e) { if (n === this.n && (g || !sh.found.length)) sh.list.append(h('p', { class: 'none' }, 'The plant list could not be loaded. Try again when you are online.')); return; } if (n !== this.n) return;
+    if (r.near && sh.found.length) return; const of = g && q && !sh.sorts && r.list.length > 7 ? (p) => g.includes(sortOf(p)) : null; if (of) { const all = r.next; r = { ...r, list: r.list.filter(of), more: null, next: all && (async (k) => { let L = [], got; do { got = await all(k); L = got.filter(of); } while (got.length && !L.length); return L; }) }; }
     if (!r.list.length && q) r = { list: (await kinds(cap(q))).slice(0, 28), kinds: true }; if (n !== this.n || !r.list.length) return; this.result = r;
-    const t = r.kinds ? `Nobody lists “${q}”. Say how it grows` : r.near ? `Nothing is called “${q}”${r.meant ? `. Did you mean ${r.meant}?` : '. The closest'}` : q ? `Plants${r.more ? ` · ${(r.list.length + r.more).toLocaleString('en')}` : ''}` : `Every plant there is · type any name · ${this.total.toLocaleString('en')}`; this.put(r.list, t, !q && g && !sh.sorts ? 'top' : 'end');
+    const t = r.kinds ? `Nobody lists “${q}”. Say how it grows` : r.near ? `Nothing is called “${q}”${r.meant ? `. Did you mean ${r.meant}?` : '. The closest'}` : q ? `Plants${r.more != null ? ` · ${(r.list.length + r.more).toLocaleString('en')}` : ''}` : `Every plant there is · type any name · ${this.total.toLocaleString('en')}`; this.put(r.list, t, !q && g && !sh.sorts ? 'top' : 'end', r);
   }
-  put(L, title, where = 'end') {
+  put(L, title, where = 'end', r = {}) {
     const sh = this.sh, none = sh.list.querySelector('.none'), cells = L.map((p) => this.cell(p)), head = sh.tall ? [h('h3', { class: 'gh fl' }, title)] : []; none?.remove(); if (where === 'top') sh.list.prepend(...head, ...cells, ...(sh.tall ? [h('h3', { class: 'gh fl' }, 'Simple ones')] : [])); else sh.list.append(...head, ...cells);
-    this.io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { this.io.unobserve(e.target); this.queue.push(e.target); } this.work(); }, { root: sh.list, rootMargin: '260px' }); for (const c of cells) this.io.observe(c); this.note = `${sh.found.length ? `${sh.found.length} simple ${sh.found.length === 1 ? 'piece' : 'pieces'} and ` : ''}${L.length} plant${L.length === 1 ? '' : 's'}. Click one to see its sizes, or drag it onto the plan`; sh.tell(null); sh.s.stood?.(); sh.s.glass.touch();
+    // seen: draw it, and at the last one fetch the next. Far away again: let its picture go
+    const n = this.n; this.last = cells[cells.length - 1]; this.next = r.next || null; this.by = where === 'top' && r.next ? h('button', { class: 'tx fl-more', onclick: () => this.further(n) }, 'More plants') : null; if (this.by) this.last.after(this.by);
+    this.io = new IntersectionObserver((es) => { for (const e of es) { const c = e.target; if (e.isIntersecting) { if (!c._on) { c._on = true; this.queue.push(c); } if (c === this.last && !this.by) this.further(n); } else if (c._on && this.sh.list.childElementCount > 240) { c._on = false; const v = c.querySelector('canvas'); v.width = v.height = 0; } } this.work(); }, { root: sh.list, rootMargin: '260px' }); for (const c of cells) this.io.observe(c); const all = r.more != null ? L.length + r.more : r.next ? null : L.length; this.note = `${sh.found.length ? `${sh.found.length} simple ${sh.found.length === 1 ? 'piece' : 'pieces'} and ` : ''}${(all ?? 0).toLocaleString('en')} plant${all === 1 ? '' : 's'}. Click one to see its sizes, or drag it onto the plan`; if (all == null) this.note = 'Click one to see its sizes, or drag it onto the plan'; sh.tell(null); sh.s.stood?.(); sh.s.glass.touch();
+  }
+  // the next of them, for as long as there are any
+  async further(n) {
+    if (this.going || !this.next || n !== this.n) return; this.going = true; const next = this.next; let L = []; try { L = await next(60); } catch (e) { /* offline: what is here stays */ } this.going = false; if (n !== this.n || !this.last?.isConnected) return; if (!L.length) { this.next = null; this.by?.remove(); return; }
+    const C = L.map((p) => this.cell(p)), was = this.last; was.after(...C); this.last = C[C.length - 1]; if (this.by) this.last.after(this.by); for (const c of C) this.io.observe(c); if (!this.by) this.io.unobserve(was), this.io.observe(was);
   }
   // a few a frame, so that typing never waits for them
-  work() { if (this.busy) return; this.busy = true; const step = () => { const t = performance.now(); while (this.queue.length && performance.now() - t < 14) { const c = this.queue.shift(); if (c.isConnected) this.draw(c); } if (this.queue.length) requestAnimationFrame(step); else this.busy = false; }; requestAnimationFrame(step); }
+  work() { if (this.busy) return; this.busy = true; const step = () => { const t = performance.now(); while (this.queue.length && performance.now() - t < 14) { const c = this.queue.shift(); if (c.isConnected && c._on) this.draw(c); } if (this.queue.length) requestAnimationFrame(step); else this.busy = false; }; requestAnimationFrame(step); }
   draw(c) { const Z = this.sh.set.size, W = Math.round(this.sh.tall ? Z * 1.3 : Z * 1.1), cv = c.querySelector('canvas'); try { paintOn(cv, quick(c._p), W, Z, { dpr: Math.min(2, devicePixelRatio || 1), who: this.sh.ink() === '#ffffff' ? 'rgba(255,255,255,.55)' : 'rgba(60,64,68,.42)' }); } catch (e) { /* the name is there, the picture is not */ } }
   cell(p) {
     const sh = this.sh, Z = sh.set.size, W = Math.round(sh.tall ? Z * 1.3 : Z * 1.1), nm = p.kind ? cap(p.kind) : cap(callIt(p)), sub = p.common ? p.name : p.kin || p.fam || '', fav = kept.fav.some((x) => x.name === p.name), c = h('div', { class: 'pc pl', role: 'option', tabindex: -1, 'aria-label': `${nm}, ${p.name}, ${high(p.h)} high`, 'aria-selected': 'false' }, h('canvas', { 'aria-hidden': 'true', style: `width:${W}px;height:${Z}px` }), sh.tall ? h('span', { class: 'nm' }, nm, sub && sub !== nm ? h('small', { class: 'bot' }, sub) : null, h('small', {}, `${p.was ? `was ${p.was} · ` : ''}${high(p.h)}`)) : null, h('button', { class: 'fv', tabindex: -1, html: icon('star', { size: 16 }), 'aria-label': `Favorite: ${nm}`, 'aria-pressed': `${fav}`, onclick: (e) => { e.stopPropagation(); e.currentTarget.setAttribute('aria-pressed', `${this.love(p)}`); } }));
