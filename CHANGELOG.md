@@ -13,7 +13,7 @@
 Offset, landings and fixes:
 - **Offset** (O) for shapes: the same outline further in or out, by pointing or by a number. A planter is one outline now and its hollow is that outline 4 in further in: nothing is drawn twice. Works on a picked shape, and in 3D on a flat face or the side of a wall.
 - **Put in a landing** in any stair, a curved one too. Slide it along the stair, pull it deeper, double-click it away. The foot and the top of a curved stair stay where they are. The steps beside it stay as deep as the code asks wherever there is a way, also when you slide it, or type its depth or the risers of a flight.
-- **Fix** beside each thing the code speaks against in a stair, and **Fix all**. Point to see it, tap to do it.
+- **Fix** beside each thing the code speaks against in a stair, and **Fix all**. Point to see it, tap to do it. No fix pushes a stair into a wall of the room: one that is too narrow beside a wall grows away from it.
 - A handrail that turns back to its wall now ends whole against that wall (half of its end stuck out past it), and a string stays above the last nosing at the head of the stair (it dipped a little below).
 
 Then the loose ends:
