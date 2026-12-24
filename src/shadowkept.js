@@ -17,7 +17,7 @@ export function shadeKept(renderer, scene, sun) {
     // Before a frame: has the shadow changed? Where making it takes long (told by how late the frame after it comes), it waits until what is being pulled is let go or stands still:
     // the shape follows the hand, and its shadow comes after it. It used to hold every step of a pull up for a second on a computer without a graphics card.
     look(moving) {
-      drew = performance.now(); made = false;
+      drew = performance.now(); made = false; if (!sun.castShadow) { was = NaN; slow = false; return; }      // a style that has no shadows
       const s = sun.shadow, c = s.camera; h = 17; vec(sun.position); vec(sun.target.position); mix(sun.castShadow ? 1 : 2); for (const x of [c.left, c.right, c.top, c.bottom, c.near, c.far, s.mapSize.x, s.radius]) mix(N(x)); scene.traverseVisible(cast);
       if (h === was && s.map || moving && slow && s.map) return; was = h; renderer.shadowMap.needsUpdate = true; this.drawn++; made = true;
     },
