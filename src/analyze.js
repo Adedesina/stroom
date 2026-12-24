@@ -816,7 +816,7 @@ export function analyze(s, opts = {}) {
   }
   // a shape that cannot be made, or that nothing is left of (carve.js)
   for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
-  { const q = opts.code && opts.pushed?.now?.worst; if (q?.use > 1) add({ key: 'sideways', level: 'hard', rule: 'sideways', msg: `${sideSay(q)}. An engineer has to check it` }); }
+  { const q = opts.code && opts.pushed?.now?.worst; if (q?.use > 1) add({ key: 'sideways', level: 'hard', rule: 'sideways', msg: `${sideSay(q)}${opts.pushed.now.heavy >= 1 ? `. ${Math.round(opts.pushed.now.heavy)} ft of brick, block or concrete is not counted` : ''}. An engineer has to check it` }); }
   if (hasFrame(s) || needLintel(s).length) frameChecks(s, { add, doors, stairs: ownSt, cellAt, roomOf, rooms, opts });
   labelRooms(rooms, roomOf, occ, F);
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its

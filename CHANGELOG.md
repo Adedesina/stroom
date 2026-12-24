@@ -16,6 +16,11 @@
 - Two beams of different depth can end on one column. The column gets a stepped top and carries both.
 - Buttons for weight besides the floor, and for a beam whose top nothing holds.
 - Beams that ended in a wall left tiny specks on its outside in 3D. They are gone. The height clear under a beam now counts the boards round it.
+- **A wall says what it is made of**: studs, studs with a brick face, brick, block, filled block or concrete. Pick it in the Wall tray. A brick wall now weighs what brick weighs on the beam under it, and the IFC file carries the material.
+- Snow drifts against a higher wall and heaps up on one side of a ridge. Wind pulls harder at the edges and corners of a roof. Beams, lintels and walls now carry that.
+- When the walls that hold a level stand more to one side, the push turns the building. That is counted now. Stroom also says how hard the ends of the walls are pulled up. Brick and concrete walls are left out of that length, and it says how much was left out.
+- Type what the ground holds and the column on the ground says how big its footing has to be. Type what a floor weighs, for a floor of concrete. Say that wood gets wet, and it holds less. A beam says how often its floor would shake.
+- One number was wrong: glued laminated wood bent over a support was given 1,850 lb a square inch. The table says 1,450, unless a stronger kind is asked for. Beams that run on past a support now show a little more of their limit.
 - What is still not counted or checked is listed in `docs/geometry/STRUCTURE.md`.
 - Knobs for things sold in fixed sizes now stop at those sizes, by hand and by the arrow keys.
 

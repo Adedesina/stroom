@@ -67,20 +67,31 @@ Each gives what there is, what may be, and the one divided by the other. Wood by
 
 - The live load is laid on every span that makes it worst, one by one. Sag past a support is measured against twice its length.
 - **Load**: joists hand theirs on. A beam with no joists carries half way to the next beam or wall at each side, or a strip that is typed. Where nothing is found beside it, no floor is counted and the card says so.
-- **Held from tipping** by joists that rest on it or by the floor it carries, unless the drawing says it is not (Load, *Its top*, *Free*).
+- **Held from tipping** by joists that rest on it or by the floor it carries, unless the drawing says it is not (Size, *Its top*, *Free*).
 - An opening in a wall that holds a beam, joists or a roof, or that was said to hold weight, needs a lintel. It is said, and the least deep one that carries what is counted is offered.
 - Solid and built-up wood no deeper than twice its whole width needs nothing to keep it from tipping (NDS 4.4.1.2, read).
 
 ## What comes down from above
-- **Walls.** A wall of the level above weighs 11 lb on each square foot of its face, 12 when it is thicker than 6½ in; glass and low walls 8. Doors and windows are not taken off. It goes to the beam, joists or wall right under it, a foot at a time, so a wall across joists is shared by them. What stands on a wall goes down through it, over an opening to its lintel.
+- **Walls.** A wall says what it is made of (Wall tray, *Made of*): studs, studs with a brick face, brick, block, filled block or concrete. It weighs what the table says for that and its thickness (ASCE 7-02 C3-1 and C3-2): studs 11 lb on each square foot of its face, 12 when thicker than 6½ in; a brick face on studs 48; 8 in of brick 79, of block 39, filled 83, of concrete 100. Glass and low walls 8. IFC gets the same material. Doors and windows are not taken off. It goes to the beam, joists or wall right under it, a foot at a time, so a wall across joists is shared by them. What stands on a wall goes down through it, over an opening to its lintel.
 - **Roofs.** A roof drawn as a shape rests on its walls: its own weight, and snow or people on it, go half way to each wall and then on down.
-- **Snow.** 0.7 of the snow on the ground, and at least that snow up to 20 lb. It counts when it is more than the 20 lb of people on a roof.
-- **Wind upwards** on roofs, by the speed typed, the height of the building and the land round it.
+- **Snow.** 0.7 of the snow on the ground, and at least that snow up to 20 lb. It counts when it is more than the 20 lb of people on a roof. Five pounds of rain on it where 20 lb or less lies on the ground and the roof is nearly flat.
+- **Snow the wind moves.** On a lower roof beside a higher wall it drifts: deepest at the wall, nothing at about four times its height (7.7). On a roof with a ridge each side is counted as the side the wind heaps it on, up to 1.65 times as much (7.6.1), so a wall is right on its own and the two sides together are too much.
+- **Wind upwards** on roofs, by the speed typed, the height of the building and the land round it. Harder in a strip along each edge and ridge, and hardest at corners (Figure 6-11), read a foot at a time along a beam under a flat roof.
+- **The floor's own weight** is 10 lb a square foot, or what is typed under Load, *Floor weighs*: a concrete floor of 8 in is 100.
+- **Wood that stays wet** (Material, *Gets wet*) keeps less of its strength (NDS 2018 Supplement, Tables 4A, 4D and 5A). Veneer wood is refused there.
 - Loads are put together as in ASCE 7: weight; with people; with snow or people on the roof; with three quarters of both; and six tenths of the weight with the wind pulling. Wood may carry more for a short time: 1.15 with snow, 1.25 with people on a roof, 1.6 with wind.
 - What finds nothing under it is not lost without a word: more than 200 lb with nothing under it is a remark.
 
 ## Held against being pushed over
-For each level and each way, Stroom counts the length of outer wall that goes from floor to top without an opening, and sets beside it the length it would take in ordinary walls with 7/16 in wood panels nailed every 6 in: 240 lb a foot against an earthquake, 335 against wind. A piece narrower than a third and a half of its height does not count, one narrower than half counts less. The page Place says the worst level and way. With Code on, too little is counted as a problem. This is a **first look**: ties at the ends of walls, walls that all stand at one side, floors that hand the push on, and inner walls are not looked at.
+For each level and each way, Stroom counts the length of outer wall that goes from floor to top without an opening, and sets beside it the length it would take in ordinary walls with 7/16 in wood panels nailed every 6 in: 240 lb a foot against an earthquake, 335 against wind. A piece narrower than a third and a half of its height does not count, one narrower than half counts less. The page Place says the worst level and way. With Code on, too little is counted as a problem.
+- **Walls to one side.** When the walls that hold it do not stand evenly, the push turns the building. Each piece then takes its share of the push and of the turning, as if the floor over it were stiff, and the hardest worked one sets the length it takes. An earthquake is also taken 5 in 100 of the width off the middle. Walls in one line only hold nothing against turning, and that is said.
+- **The ends of walls** are pulled up by the push on them times their height, more on lower levels, less six tenths of half the wall's own weight. The most of it is said; Stroom does not draw the tie.
+- Walls of brick, block or concrete are left out of the length and their length is said. They need sums of their own.
+- This is a **first look**: whether the floors are stiff enough, and inner walls, are not looked at.
+
+## The ground, and floors that shake
+- **Footing.** Type what the ground holds (Ends, with a column picked). A column on the lowest level then says how big a square footing, 1 ft thick, has to be: its load over what is left when the footing's own weight is taken off. The footing's bars and its thickness are not worked out.
+- **Shaking.** A beam or joist says how often it would shake with only its floor on it. Under 8 times a second people can feel others walk (ASCE 7-02 CB.1.3). It is said, never counted as a fault.
 
 ## Play
 Turn *People and furniture* up from 1. Each part shows its part of the limit, beams sag more, and the first to reach a limit of strength is named, with the load at which it does. The sag is drawn **25 times larger**, and that is said on the screen. "Reaches its limit" is not "breaks": limits hold a margin.
@@ -92,7 +103,7 @@ Turn *People and furniture* up from 1. Each part shows its part of the limit, be
 - **IFC**: IfcBeam (BEAM, JOIST, LINTEL) and IfcColumn, with the profile, material and grade, length, volume and LoadBearing. What is round them is an IfcCovering.
 
 ## Worked examples
-`tests-structure.html` matches 29 worked examples within 1 in 100: 8 of them read in the published sheet itself (the WoodWorks Sizer tutorials, a ClearCalcs report, NDS 2018 Table 12I for bolts, two StructurePoint columns, ASCE 7-02 Table 6-3), and 21 **copied** out of other people's open test code that names the book (AISC Design Examples, NDS and ACI textbooks). A copied one is not proof that the book was read: check them against the books before relying on them. Steel examples print nominal strength; Stroom's allowable is that over 1.67.
+`tests-structure.html` matches 35 worked examples within 1 in 100: 14 of them read in the published sheet itself (the snow examples 1 and 3, the wall weights and the wind figures of ASCE 7-02, the wet wood tables of NDS 2018, the WoodWorks Sizer tutorials, a ClearCalcs report, NDS 2018 Table 12I for bolts, two StructurePoint columns, ASCE 7-02 Table 6-3), and 21 **copied** out of other people's open test code that names the book (AISC Design Examples, NDS and ACI textbooks). A copied one is not proof that the book was read: check them against the books before relying on them. Steel examples print nominal strength; Stroom's allowable is that over 1.67.
 
 ## Two examples, made by hand
 `tests/bench/structure_examples.py` draws them in Stroom with the pointer and the keyboard; the files are in `examples/`.
@@ -100,10 +111,10 @@ Turn *People and furniture* up from 1. Each part shows its part of the limit, be
 - **12, balcony**: five beams run 4 ft out past the wall and carry the balcony floor with its low wall, whose weight is counted. The first would reach its limit at 1.31 times. Without that low wall it is 1.29: its weight on the end that sticks out lifts the middle of the beam a little, and the middle is where this one reaches its limit.
 
 ## Not done
-- **Not counted**: snow that drifts or lies on one side only, the harder pull of wind at corners and edges, water on a flat roof, the floor of an attic under a drawn roof, brick, block or concrete walls (they weigh far more than 11 lb), concrete floors heavier than 10 lb a square foot (type the rest under *Weight besides*), holes and notches, wet wood.
-- **Not checked**: how a plate or angle is fixed to the beam it hangs on, that many bolts in a row do not share evenly, a hanger's number (it is what you type), bearing on the wall itself, footings and the ground, vibration, a lintel in a curved wall, a column bent by a load beside its middle, a whole frame.
+- **Not counted**: snow that slides off a steep roof onto a lower one, drifts against a building next door, the wind under an eave that sticks out, water on a flat roof, the floor of an attic under a drawn roof, holes and notches.
+- **Not checked**: how a plate or angle is fixed to the beam it hangs on, that many bolts in a row do not share evenly, a hanger's number (it is what you type), bearing on the wall itself, brick, block and concrete walls themselves (they weigh what they weigh, and nothing says if they hold), the bars and thickness of a footing, a floor that shakes as a whole, a lintel in a curved wall, a column bent by a load beside its middle, a whole frame.
 - **Held against being pushed over** is a first look, see above.
 - ASCE 7 was read in its 2002 edition, the one that could be opened. Its snow, wind and earthquake maps are older than today's: type the numbers your town gives.
-- **Recalled, to verify**: laminated veneer (a maker's values), the grades of steel, wood that shears over its bolts (NDS 3.4.3.3), and the steel bolt limits (AISC J3). Sawn wood and glulam were checked against a copy of the tables; timber 5 in and thicker was read in the printed table.
+- **Recalled, to verify**: laminated veneer (a maker's values), the grades of steel, wood that shears over its bolts (NDS 3.4.3.3), and the steel bolt limits (AISC J3). A bolt in wet wood (0.7) too. Sawn wood, timber and glulam were read in the printed tables of NDS 2018. That showed one wrong number: glulam 24F bent over a support holds 1,450 lb a square inch, not 1,850, unless the stronger kind is asked for.
 - A row of columns is not kept as one rule. No tapered, curved or sloped beams, no trusses, no unequal angles, no round drawn outsides.
 - IFC has no pockets cut in the walls for beam ends, and no bars as solids. A column with a stepped top is written in faces, not as a run of its section.

@@ -1686,6 +1686,20 @@ def word_(a, k): a.p.locator('.tac-frame').get_by_role('radio', name=k, exact=Tr
 def tells_(a, i): return a.ev('i => __rg.studio.api.work(1).of(i).tells', i)
 def level_(a, t): a.p.click('#sLevel'); a.w(300); a.p.locator('.menu-p .mi', has_text=t).first.click(); a.w(600)
 
+@test('FR20', 'A wall says what it is made of: words in the Wall tray. A brick wall over a beam weighs more, the card says it, IFC has it, and one step back takes it away')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; away(a, 3); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(800); away(a, 2); a.tool('wall'); a.click(4, 16); a.click(36, 16); away(a, 3); W = lambda: next(iter(a.st('walls').values()))
+    a.click(20, 16); a.w(200); a.tool('wall') if not a.p.is_visible('.tac-wall') else None; a.click(20, 16) if not a.ids() else None; m = lambda k: (a.p.locator('.tac').get_by_role('radiogroup', name='Made of').get_by_role('radio', name=k, exact=True).click(), a.w(250)); m('Brick'); a.shot('FR20'); w1 = [w for w in a.st('walls').values() if w.get('made')]; card = a.p.inner_text('.ctx')
+    a.key('Control+z'); a.w(250); w0 = [w for w in a.st('walls').values() if w.get('made')]; a.key('Control+Shift+z'); a.w(250); away(a, 2); measured_(a, 'FR20'); ifc = (SHOTS / 'FR20.ifc').read_text(); a.key('Escape'); level_(a, 'Level 1'); t = tells_(a, i); d1 = a.ev('i => __rg.studio.api.work(1).of(i).R.reduce((q, x) => q + x.dead, 0)', i)
+    return len(w1) == 1 and w1[0]['made'] == 'brick' and not w0 and 'of brick' in card and "IFCMATERIAL('Brick'" in ifc and any('level above' in x for x in t) and d1 > 4000, f'{w1}; card {card[:80]!r}; the beam carries {d1:.0f} lb of weight; its material is in the IFC file'
+
+@test('FR21', 'What the ground holds is typed on the Ends page of a column; its card then says how big its footing has to be. A wet place takes from the wood')
+def _(a):
+    two_beams(a); c = list(a.st('columns'))[0]; b = list(a.st('beams'))[0]; t0 = tells_(a, c); a.click(20, 16); a.w(200); a.tool('frame') if not a.p.is_visible('.tac-frame') else None
+    if a.ids() != [c]: a.ev('i => (__rg.studio.api.select([i]), 0)', c); a.w(200)
+    fpage(a, 'Ends'); kn(a, 'The ground holds', '1500'); a.shot('FR21'); t1 = tells_(a, c); g = a.ev('__rg.state.site.loads'); away(a, 3); pick_beam(a, 10, 16); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; u0 = work_(a, b)['C']; fpage(a, 'Material'); word_(a, 'Gets wet'); a.shot('FR21b'); u1 = work_(a, b)['C']; wet = a.st('beams')[b]['sec'].get('wet'); word_(a, 'Kept dry'); dry = 'wet' in a.st('beams')[b]['sec']; fpage(a, 'Load'); kn(a, 'Floor weighs', '100'); a.shot('FR21c'); u2 = work_(a, b)['C']
+    return any('Say what the ground holds' in x for x in t0) and any('footing has to be at least' in x for x in t1) and g.get('ground') == 1500 and wet and not dry and u1['crush'] > u0['crush'] * 1.4 and u2['bend'] > u0['bend'] * 1.5, f'{[x for x in t1 if "footing" in x]}; crushing {u0["crush"]:.2f} dry, {u1["crush"]:.2f} wet; bending {u0["bend"]:.2f}, {u2["bend"]:.2f} under a floor of 100 lb'
+
 @test('FR14', 'The place: snow, wind and earthquake are typed, not guessed. They are for the whole building; how much wall it takes against a push is said; one step back takes the last away')
 def _(a):
     a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; fpage(a, 'Load'); word_(a, 'Roof'); t0 = tells_(a, i); m0 = work_(a, i)['C']['bend']; fpage(a, 'Place'); way0 = a.p.inner_text('.fr-way'); kn(a, 'Snow on the ground', '60'); kn(a, 'Wind', '115'); word_(a, 'Built up'); kn(a, 'Earthquake', '0.5'); L = a.ev('__rg.state.site.loads'); t1 = tells_(a, i); m1 = work_(a, i)['C']['bend']; way = a.p.inner_text('.fr-way'); a.shot('FR14'); a.p.click('#sUndo'); a.w(250); L2 = a.ev('__rg.state.site.loads')
@@ -1694,7 +1708,7 @@ def _(a):
 
 @test('FR15', 'A beam that hangs on another says what its hanger has to hold; a hanger that holds less is over its limit; bolts are worked out; more weight on it and a free top count')
 def _(a):
-    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); frame_(a, 'Beam'); a.click(20, 0); a.click(20, 16); i = a.ids()[0]; t0 = tells_(a, i); fpage(a, 'Ends'); word_(a, 'Hanger'); kn(a, 'It holds', '300'); h1 = work_(a, i)['C'].get('hang'); kn(a, 'It holds', '9000'); h2 = work_(a, i)['C'].get('hang'); word_(a, 'Bolts'); kn(a, 'Bolts', '2'); kn(a, 'Across', '0.5'); el = a.st('beams')[i]; h3 = work_(a, i)['C'].get('hang'); a.shot('FR15'); card = a.p.inner_text('.ctx'); b0 = work_(a, i)['C']; fpage(a, 'Load'); kn(a, 'Weight besides', '200'); b1 = work_(a, i)['C']; word_(a, 'Free'); free = a.st('beams')[i].get('brace'); b2 = work_(a, i)['C']; a.shot('FR15b')
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); frame_(a, 'Beam'); a.click(20, 0); a.click(20, 16); i = a.ids()[0]; t0 = tells_(a, i); fpage(a, 'Ends'); word_(a, 'Hanger'); kn(a, 'It holds', '300'); h1 = work_(a, i)['C'].get('hang'); kn(a, 'It holds', '9000'); h2 = work_(a, i)['C'].get('hang'); word_(a, 'Bolts'); kn(a, 'Bolts', '2'); kn(a, 'Across', '0.5'); el = a.st('beams')[i]; h3 = work_(a, i)['C'].get('hang'); a.shot('FR15'); card = a.p.inner_text('.ctx'); b0 = work_(a, i)['C']; fpage(a, 'Load'); kn(a, 'Weight besides', '200'); b1 = work_(a, i)['C']; fpage(a, 'Size'); word_(a, 'Free'); free = a.st('beams')[i].get('brace'); b2 = work_(a, i)['C']; a.shot('FR15b')
     return any('has to hold' in x for x in t0) and h1 > 1 > h2 and el['hang'] == {'k': 'bolts', 'n': 2, 'd': 0.5} and h3 and 'What it hangs by' in card and b1['bend'] > b0['bend'] and free == 'ends' and b2, f'{t0}; hanger of 300 lb at {h1:.2f}, of 9000 lb at {h2:.2f}, bolts at {h3:.2f}; bending {b0["bend"]:.2f}, with more on it {b1["bend"]:.2f}'
 
 @test('FR16', 'A freshly drawn outline goes round a beam, by the pointer: the core still does the carrying, and the 3D view shows the outline')

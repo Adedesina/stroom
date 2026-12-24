@@ -2133,7 +2133,7 @@ function wireRoomCard(el) {
 }
 // what the wall and arc tools draw: shown only while one of them is in hand
 // the thickness the next walls are drawn with (per kind), until it is changed
-const drawThick = () => { const t = (ui.drawT || {})[ui.wallKind || 'wall']; return t ? { thick: t } : {}; };
+const drawThick = () => { const t = (ui.drawT || {})[ui.wallKind || 'wall']; return { ...(t ? { thick: t } : {}), ...(ui.drawMade && (ui.wallKind || 'wall') === 'wall' ? { made: ui.drawMade } : {}) }; };
 function renderDraw() {
   const el = $('drawKind'); if (!el) return; el.hidden = !(DRAWS.has(ui.tool)); if (el.hidden) return;
   el.innerHTML = Object.entries(WALL_KINDS).map(([k, v]) => `<button data-dk="${k}" class="${(ui.wallKind || 'wall') === k ? 'on' : ''}">${v.name}</button>`).join('') + `<label title="The thickness of the next walls you draw. Empty: the usual one for this kind.">Thick<input id="dkT" type="number" min="2" max="60" step="0.5" value="${(ui.drawT || {})[ui.wallKind || 'wall'] ?? ''}" placeholder="${WALL_KINDS[ui.wallKind || 'wall'].set?.thick ?? DEF_T_IN}"><em>in</em></label>`;

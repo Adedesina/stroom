@@ -4,8 +4,8 @@
 //   round: true: d across, for a column
 import { STEEL } from './steelshapes.js';
 import { BARS, rect } from './beammath.js';
-const NDS = 'NDS 2015 Supplement Table 4A, from the copy in Kodestruct.Design (Apache 2.0), not the printed table', RECALL = 'recalled, to verify', T4D = { source: 'NDS 2018 Supplement Table 4D (AWC, February 2024 printing), read', status: 'verified' };
-const g = (name, Fb, Fv, Fcp, Fc, E, Emin, G, more = {}) => ({ name, Fb, Fv, Fcp, Fc, E, Emin, G, source: NDS, status: 'checked against a copy', ...more });
+const NDS = 'NDS 2018 Supplement Table 4A (AWC, February 2024 printing), read', RECALL = 'recalled, to verify', T4D = { source: 'NDS 2018 Supplement Table 4D (AWC, February 2024 printing), read', status: 'verified' };
+const g = (name, Fb, Fv, Fcp, Fc, E, Emin, G, more = {}) => ({ name, Fb, Fv, Fcp, Fc, E, Emin, G, source: NDS, status: 'verified', ...more });
 export const GRADES = {
   sawn: {
     DFSS: g('Douglas fir, Select Structural', 1500, 180, 625, 1700, 1.9e6, 690000, 0.5), DF1: g('Douglas fir, No. 1', 1000, 180, 625, 1500, 1.7e6, 620000, 0.5), DF2: g('Douglas fir, No. 2', 900, 180, 625, 1350, 1.6e6, 580000, 0.5),
@@ -14,8 +14,8 @@ export const GRADES = {
   // 5 in and thicker. A beam and a post of the same grade have values of their own (as: 'post')
   timber: { TDF1: g('Douglas fir timber, No. 1', 1350, 170, 625, 925, 1.6e6, 580000, 0.5, { post: { Fb: 1200, Fc: 1000 }, ...T4D }), TDF2: g('Douglas fir timber, No. 2', 875, 170, 625, 600, 1.3e6, 470000, 0.5, { post: { Fb: 750, Fc: 700 }, ...T4D }) },
   glulam: {
-    GL24: g('Glulam 24F-1.8E, Douglas fir', 2400, 265, 650, 1600, 1.8e6, 850000, 0.5, { FbNeg: 1850, Estiff: 950000, source: 'NDS 2015 Supplement Table 5A, class 24F-1.8E, from the copy in Kodestruct.Design (Apache 2.0)' }),
-    GL20: g('Glulam 20F-1.5E', 2000, 195, 425, 925, 1.5e6, 630000, 0.41, { FbNeg: 1100, Estiff: 790000, source: 'NDS 2015 Supplement Table 5A, class 20F-1.5E, from the copy in Kodestruct.Design (Apache 2.0)' }),
+    GL24: g('Glulam 24F-1.8E, Douglas fir', 2400, 265, 650, 1600, 1.8e6, 850000, 0.5, { FbNeg: 1450, Estiff: 950000, source: 'NDS 2018 Supplement Table 5A, class 24F-1.8E, read. Bent over a support it holds 1,450: some layups hold 1,850, and have to be asked for' }),
+    GL20: g('Glulam 20F-1.5E', 2000, 195, 425, 925, 1.5e6, 630000, 0.41, { FbNeg: 1100, Estiff: 790000, source: 'NDS 2018 Supplement Table 5A, class 20F-1.5E, read' }),
   },
   lvl: { LVL20: g('Laminated veneer 2.0E', 2600, 285, 750, 2510, 2.0e6, 1016535, 0.5, { cv: 0.136, source: 'A maker\'s published values for 2.0E-2600Fb laminated veneer', status: RECALL }) },
   steel: { A992: { name: 'Steel A992', Fy: 50000, Fu: 65000, source: 'ASTM A992', status: RECALL }, A36: { name: 'Steel A36', Fy: 36000, Fu: 58000, source: 'ASTM A36', status: RECALL }, A500C: { name: 'Steel A500 Grade C, tube', Fy: 50000, Fu: 62000, source: 'ASTM A500 Grade C, rectangular', status: RECALL } },
@@ -34,10 +34,12 @@ export const steelList = (k) => Object.values(STEEL).filter((s) => s.k === k).so
 export const steelSteps = (name) => { const s = STEEL[name]; if (!s) return []; const L = steelList(s.k), wide = s.bf ?? s.b, out = new Map(); for (const q of L) { const r = Math.round(q.d), far = Math.abs((q.bf ?? q.b) - wide), h = out.get(r); if (far > wide * 0.3) continue; if (!h || far < h.far - 0.4 || (far < h.far + 0.4 && q.wt < h.q.wt)) out.set(r, { q, far }); } return [...out.values()].map((x) => x.q); };
 export const widthOf = (sec) => (sec.mat === 'steel' ? STEEL[sec.name]?.bf ?? STEEL[sec.name]?.b ?? 0 : sec.round ? sec.d : sec.b * (sec.n || 1)), depthOf = (sec) => (sec.mat === 'steel' ? STEEL[sec.name]?.d ?? 0 : sec.d);
 export const gradeOf = (sec) => GRADES[sec.mat]?.[sec.grade];
+// how much strength is left where wood stays wet: over 19 in 100 of water, 16 for glulam (NDS 2018 Supplement Tables 4A, 4D and 5A, read)
+const WET = { sawn: { Fb: 0.85, Fv: 0.97, Fcp: 0.67, Fc: 0.8, E: 0.9 }, timber: { Fb: 1, Fv: 1, Fcp: 0.67, Fc: 0.91, E: 1 }, glulam: { Fb: 0.8, Fv: 0.875, Fcp: 0.53, Fc: 0.73, E: 0.833 } };
 const WOOD_LB = 62.4, STEEL_LB = 490, CONC_LB = 150;      // lb a cubic foot: water, that a wood's G is counted by (with 15 in 100 of moisture on top); steel; reinforced concrete, normal weight
 export const DENSITY = { water: WOOD_LB, steel: STEEL_LB, concrete: CONC_LB };
 export const secSay = (sec) => {      // what is wrong with it, or null
-  if (!sec || !MATS[sec.mat]) return 'it has no material'; if (!gradeOf(sec)) return 'its grade is not known'; if (sec.mat === 'steel') return STEEL[sec.name] ? null : `there is no steel shape called ${sec.name}`;
+  if (!sec || !MATS[sec.mat]) return 'it has no material'; if (!gradeOf(sec)) return 'its grade is not known'; if (sec.wet && sec.mat === 'lvl') return 'laminated veneer wood is not made for wet places'; if (sec.mat === 'steel') return STEEL[sec.name] ? null : `there is no steel shape called ${sec.name}`;
   if (!(sec.d >= 1 && sec.d <= 120)) return 'its depth has to be from 1 to 120 in'; if (!sec.round && !(sec.b >= 0.5 && sec.b <= 120)) return 'its width has to be from half an inch to 120 in'; if ((sec.n || 1) !== Math.round(sec.n || 1) || (sec.n || 1) < 1 || sec.n > 8) return 'it can have 1 to 8 plies';
   if (sec.mat === 'concrete') { const B = sec.bars || {}; for (const k of ['bot', 'top', 'tie']) if (B[k] && !BARS[B[k][k === 'tie' ? 0 : 1]]) return 'a bar has to be size 3 to 11'; for (const k of ['bot', 'top']) if (B[k] && !fits(sec, B[k])) return `${B[k][0]} bars of size ${B[k][1]} do not fit side by side in ${sec.b} in`; if (sec.d - (B.cover ?? 1.5) * 2 < 3) return 'it is too shallow for its bars'; } return null;
 };
@@ -53,6 +55,7 @@ export function propsOf(sec, post = false) {
   } else {
     const b = widthOf(sec), d = sec.d, r = sec.round ? { A: (Math.PI * d * d) / 4, S: (Math.PI * d ** 3) / 32, I: (Math.PI * d ** 4) / 64, b: d * Math.sqrt(Math.PI) / 2, d: d * Math.sqrt(Math.PI) / 2 } : rect(b, d), v = { ...G, ...(post ? G.post : {}) }, f = {};
     if (sec.mat === 'sawn' || sec.mat === 'built') { const th = sec.b, i = d <= 3.5 ? 0 : d <= 4.5 ? 1 : d <= 5.5 ? 2 : d <= 7.25 ? 3 : d <= 9.25 ? 4 : d <= 11.25 ? 5 : 6; f.CF = [1.5, 1.4, 1.3, th >= 3.5 ? 1.3 : 1.2, th >= 3.5 ? 1.2 : 1.1, th >= 3.5 ? 1.1 : 1, th >= 3.5 ? 1 : 0.9][i]; f.CFc = [1.15, 1.1, 1.1, 1.05, 1, 1, 0.9][i]; } else if (sec.mat === 'timber' && d > 12) f.CF = (12 / d) ** (1 / 9);
+    if (sec.wet) { const W = WET[sec.mat] || WET.sawn; for (const k of ['Fb', 'FbNeg', 'Fv', 'Fcp', 'Fc', 'E', 'Emin', 'Estiff']) if (v[k]) { const m = W[{ FbNeg: 'Fb', Emin: 'E', Estiff: 'E' }[k] || k]; v[k] *= W === WET.sawn && ((k === 'Fb' && v.Fb * (f.CF || 1) <= 1150) || (k === 'Fc' && v.Fc * (f.CFc || 1) <= 750)) ? 1 : m; } }
     if (sec.mat === 'built' && (sec.n || 1) >= 3) f.Cr = 1.15; if (sec.mat === 'lvl') f.CF = Math.min(1.147, (12 / d) ** v.cv); P = { kind: 'wood', ...r, E: v.E, v, f, w: (r.A * G.G * 1.15 * WOOD_LB) / 144 / 12, sawn: sec.mat !== 'glulam' && sec.mat !== 'lvl' };
   }
   if (SMALL.size > 500) SMALL.clear(); SMALL.set(key, P); return P;
