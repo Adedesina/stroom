@@ -14,6 +14,9 @@ import { partsFor } from './stairdraw.js';
 import { curveOf, layoutOf, lineFrom, nearest, runPoint, halfAt, wayAt, stretched } from './stairline.js';
 import { builtLevel } from './built.js';
 import { union } from './walls.js';
+import { shapesOf } from './carve.js';
+import { boxOf } from './solids.js';
+import { wordOf } from './shapes.js';
 import { looksOf, flared, bodyOf, FIRST } from './stairkinds.js';
 import { unlanded, relanded, cutSet, withLanding, changed, lacks, narrower } from './stairfix.js';
 import { climbOf, onClimb } from './stairslide.js';
@@ -53,6 +56,13 @@ export function wrongWith(pl, whole = false) {
 const brief = (t) => { const a = t.split(/[.:] /)[0]; return a.length <= 56 ? a : 'Cannot be built like this'; };
 
 // ---------- the tool ----------
+// the drawn shapes (shapes.js) a stair could run into, as the check wants them: plan cells and inches up. A floor that is laid up to the stair, and what a hollow holds, give way by themselves
+const cellsOf = new WeakMap();
+const solidsNear = (pl, shapes) => shapes.flatMap(({ m, up = 0, name }) => {
+  const X = pl.outline.map((p) => p[0] * CELL), Y = pl.outline.map((p) => p[1] * CELL), B = boxOf(m), by = 30; if (B.lo[0] > Math.max(...X) + by || B.hi[0] < Math.min(...X) - by || B.lo[1] > Math.max(...Y) + by || B.hi[1] < Math.min(...Y) - by || B.lo[2] + up > pl.rise + 60 || B.hi[2] + up < -1) return [];
+  const K = cellsOf.get(m) || cellsOf.set(m, new Map()).get(m); if (!K.has(up)) K.set(up, { v: m.v.map(([x, y, z]) => [x / CELL, y / CELL, z + up]), t: m.t.map(([a, b, c]) => [a, b, c]) }); return [{ ...K.get(up), name }];
+});
+export const shapesNear = (state, up = 0) => (Object.keys(state?.shapes || {}).length ? shapesOf(state).bodies : []).filter((b) => !b.hide && b.as !== 'fill' && !b.mesh.rough && b.mesh.t.length && !(b.as === 'floor' && b.ids.some((i) => state.shapes[i]?.fit))).map((b) => ({ m: b.mesh, up, name: b.name || state.shapes[b.id]?.name || (b.as === 'floor' ? 'A floor laid right through' : `A ${wordOf(b)}`) }));
 export class StairPull {
   // S: the planner (api of app.js). H: what the run by run tool knows: look(), need(), left(), draft(runs), starts()
   constructor(S, H) { this.S = S; this.H = H; this.d = null; this.why = null; this.hot = null; this.known = new Map(); this.raf = 0; }
@@ -258,18 +268,22 @@ export class StairPull {
 
   // ---------- what passes through what ----------
   // the place a stair of the level being edited stands in: the floor above with its openings, and the guards there within reach. above: { fp, geo, clear, openings }
-  static around(pl, above, slab) {
-    if (!above) return { floor: 0 }; const rise = pl.rise, X = pl.outline.map((p) => p[0]), Y = pl.outline.map((p) => p[1]), b = [Math.min(...X) - 6, Math.min(...Y) - 6, Math.max(...X) + 6, Math.max(...Y) + 6], area = (r) => Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)), outer = [...(above.fp || [])].sort((p, q) => area(q) - area(p))[0];
+  // shapes: the drawn shapes of its own level and of the one above, [{ m: mesh in inches, up: how much higher they stand, name }]
+  static around(pl, above, slab, shapes = []) {
+    const S = solidsNear(pl, shapes); if (!above) return { floor: 0, ...(S.length ? { walls: S } : {}) }; const rise = pl.rise, X = pl.outline.map((p) => p[0]), Y = pl.outline.map((p) => p[1]), b = [Math.min(...X) - 6, Math.min(...Y) - 6, Math.max(...X) + 6, Math.max(...Y) + 6], area = (r) => Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)), outer = [...(above.fp || [])].sort((p, q) => area(q) - area(p))[0];
     // the openings of that floor may lie over each other (the stair's own well, a free one): together they are one opening, or the check would take what they share for floor
     // the walls and guards that stand on that floor within reach. A piece that holds both is a wall
     let guards = [], walls = []; if (above.geo?.walls.size) try { for (const q of builtLevel(above.geo, above.clear)?.list || []) { const m = { v: q.mesh.v.map(([x, y, z]) => [x / CELL, y / CELL, z + rise]), t: q.mesh.t.map((t) => [...t]) }, lo = [0, 1].map((k) => Math.min(...m.v.map((p) => p[k]))), hi = [0, 1].map((k) => Math.max(...m.v.map((p) => p[k]))); if (lo[0] > b[2] || lo[1] > b[3] || hi[0] < b[0] || hi[1] < b[1]) continue; const K = [...(q.ids || [])].map((id) => above.kind(id) === 'guard'), all = K.every(Boolean); m.name = all ? 'A guard above' : K.some(Boolean) ? 'A wall or guard above' : 'A wall above'; (all ? guards : walls).push(m); } } catch (e) { console.warn(e); }
-    return { floor: 0, guards, walls, ...(outer ? { slab: { z0: rise - slab, z1: rise, rings: above.openings?.length ? union(above.openings) : wellOf(pl), outer } } : {}) };
+    walls.push(...S); return { floor: 0, guards, walls, ...(outer ? { slab: { z0: rise - slab, z1: rise, rings: above.openings?.length ? union(above.openings) : wellOf(pl), outer } } : {}) };
   }
   // the warnings that are known for the stairs as they are, and a question about those that are not. done(): there is an answer
-  warnings(stairs, state, ctxOf, done) {
-    const out = [], add_ = (pl, k, msg, at) => out.push({ key: `stair:${pl.id}:${k}`, level: 'hard', kind: 'geometry', rule: 'stairClash', made: true, msg, at: at || { x: pl.path[0][0], y: pl.path[0][1] }, stair: pl.id }), ask = [];
-    for (const pl of stairs) { if (!pl.build && !pl.frames?.some((f) => f.line || f.half?.same === false)) continue; const no = wrongWith(pl, true); if (no) { add_(pl, 'build', no); continue; } if (!pl.build) continue; const { id, lock, hide, ...q } = state.stairs[pl.id] || {}, job = { st: q, rise: pl.rise, slab: this.S.over(), tops: pl.guards || [], ctx: ctxOf(pl) }, key = JSON.stringify(job), had = this.known.get(key); if (had) { for (const c of had) add_(pl, c.k, c.msg, c.at); } else ask.push({ key, job }); }
-    this.queue = ask; this.done = done; this.next(); return out;
+  // more: the same for the levels that are not shown, [{ level: { id, name }, stairs, state, ctxOf, over }]. What is wrong there is said with the name of its level
+  warnings(stairs, state, ctxOf, done, more = []) {
+    const out = [], ask = []; for (const m of [{ stairs, state, ctxOf, over: this.S.over() }, ...more]) this.ask(m, out, ask); this.queue = ask; this.done = done; this.next(); return out;
+  }
+  ask({ level: far, stairs, state, ctxOf, over }, out, ask) {
+    const add_ = (pl, k, msg, at) => out.push({ key: `stair:${far ? `${far.id}:` : ''}${pl.id}:${k}`, level: 'hard', kind: 'geometry', rule: 'stairClash', made: true, msg: far ? `${far.name}: ${msg}` : msg, ...(far ? { elsewhere: far.id } : { at: at || { x: pl.path[0][0], y: pl.path[0][1] }, stair: pl.id }) });
+    for (const pl of stairs) { if (!pl.build && !pl.frames?.some((f) => f.line || f.half?.same === false)) continue; const no = wrongWith(pl, true); if (no) { add_(pl, 'build', no); continue; } if (!pl.build) continue; const { id, lock, hide, ...q } = state.stairs[pl.id] || {}, job = { st: q, rise: pl.rise, slab: over, tops: pl.guards || [], ctx: ctxOf(pl) }, key = JSON.stringify(job), had = this.known.get(key); if (had) { for (const c of had) add_(pl, c.k, c.msg, c.at); } else ask.push({ key, job }); }
   }
   // what would put right what the code speaks against in this stair (stairfix.js): worked out on a processor core of its own, then tried on the plan as it stands, and offered only where it brings no other fault with it.
   // keys: the faults its card shows. { each: { key: { t, op } }, all: { t, op, left } }, or null while it is not known; done() when it is

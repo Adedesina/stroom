@@ -16,6 +16,13 @@ Offset, landings and fixes:
 - **Fix** beside each thing the code speaks against in a stair, and **Fix all**. Point to see it, tap to do it. No fix pushes a stair into a wall of the room: one that is too narrow beside a wall grows away from it.
 - A handrail that turns back to its wall now ends whole against that wall (half of its end stuck out past it), and a string stays above the last nosing at the head of the stair (it dipped a little below).
 
+Trees, floors and soft edges:
+- **Trees grow**: trunk, limbs and leaves, as high and as wide as you type, standing on the soil of their bed. They keep clear of floors, walls and stairs. The same tree is in plan, 3D, section and IFC. New on the shelf: a Japanese maple.
+- **Made of**: a drawn shape can be marble, dark stone, concrete, wood, steel, brass or glass. A hollow can hold soil, gravel or water.
+- **A floor fits itself** round the foot of a stair, the walls and a planter, and follows when they move. Draw it right over them. *Right through* turns that off.
+- **Soft edge** for an opening in a ceiling: one number on the room that is open to below. The end of a side wall of a stair can be soft too.
+- The check for things that pass through each other now covers the stairs of every level, and the shapes that are drawn.
+
 Then the loose ends:
 - In a stair that turns back beside itself, the side wall between the flights keeps its height at the landing (it fell to 31 in where 38 was asked, now at least 35), and a handrail dips 2 in at most where a climb ends in a level.
 - A handrail on top of a side wall, and a bracket beside a post, no longer share a face with what they touch, so nothing flickers.

@@ -277,7 +277,7 @@ export function analyze(s, opts = {}) {
   const inBounds = (R) => R.x >= ox && R.y >= oy && R.x + R.w <= ox + W && R.y + R.h <= oy + H;
 
   furn.forEach((p, k) => {
-    const R = p.fp; let clash = null;
+    const R = p.foot || p.fp; let clash = null;
     for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) {
       const c = j * W + i; if (p.flat) continue; if (occ[c] >= 0 && clash == null) clash = occ[c]; else occ[c] = k;
     }
@@ -299,7 +299,7 @@ export function analyze(s, opts = {}) {
         if (inPoly([i + ox + 0.5, j + oy + 0.5], ring)) stairCell[j * W + i] = 1;
   }
   furn.forEach((p) => {
-    const R = p.fp; let on = false;
+    const R = p.foot || p.fp; let on = false;
     for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy) && !on; j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) if (stairCell[j * W + i]) { on = true; break; }
     if (on) add({ key: `fp:${p.f.id}:stair`, level: 'hard', rule: 'overlap', msg: `${p.def.name} stands ${lifts.length && !(ownSt.length + inSt.length - lifts.length) ? 'in the lift shaft' : inSt.length && !ownSt.length ? 'over the stairwell' : 'on the stair'}`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
   });

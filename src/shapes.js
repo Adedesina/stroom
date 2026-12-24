@@ -42,6 +42,7 @@ export function shapeSay(sh) {
     const { o, u, v } = frameOf(sh); if (![o, u, v].every((x) => list(x, 3))) return 'The plane it was drawn on has no place';
     if (Math.abs(len(u) - 1) > 1e-3 || Math.abs(len(v) - 1) > 1e-3 || Math.abs(dot(u, v)) > 1e-3) return 'The two directions of its plane have to be at right angles';
   }
+  if (sh.fill != null && (typeof sh.fill.mat !== 'string' || !sh.fill.mat || (sh.fill.down != null && (!num(sh.fill.down) || sh.fill.down < 0)))) return 'What a hollow holds needs a name, and how far below its rim it stays';
   // a loft may begin or end in a single point: an outline with one corner
   const tip = (P) => sh.make === 'loft' && Array.isArray(P?.pts) && P.pts.length === 1 && list(P.pts[0]?.p, 2);
   const say = tip(sh.profile) ? null : outlineSay(sh.profile, 'The outline', sh.make === 'revolve'); if (say) return say;

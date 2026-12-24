@@ -270,7 +270,7 @@ export class ShapeTool {
     this.draw = null; if (this.make === 'revolve' || this.make === 'slope') return this.settle(); if (this.make === 'sweep') return this.startPath(); this.next.h = O.host && O.host.kind !== 'slab' ? 12 : this.next.tall || 96; this.sync();
   }
   // what a shape drawn on something has to do with it: pulled out of a solid it is part of it, pushed into anything it is a hole in it
-  hosted(sh, host, way) { const as = this.as; if (this.cutNext) return { ...sh, cut: true }; if (!host) return { ...(as ? { as } : {}), ...sh }; if (way < 0) return { ...sh, cut: true, only: [host.kind === 'slab' ? 'slab' : host.id] }; return { ...(as ? { as } : {}), ...sh, ...(host.kind === 'shape' && this.shapes[host.id] ? { join: this.shapes[host.id].join || host.id } : {}) }; }
+  hosted(sh, host, way) { const as = this.as, is = as === 'floor' ? { as, fit: true } : as ? { as } : {}; if (this.cutNext) return { ...sh, cut: true }; if (!host) return { ...is, ...sh }; if (way < 0) return { ...sh, cut: true, only: [host.kind === 'slab' ? 'slab' : host.id] }; return { ...is, ...sh, ...(host.kind === 'shape' && this.shapes[host.id] ? { join: this.shapes[host.id].join || host.id } : {}) }; }
   // the outline that waits, made into something as the numbers stand
   shaped(h = this.next.h) {
     const O = this.out[0]; if (!O) return null; const { F, host, profile } = O, at = atOf(F), base = level(F) && !F.o.some(Boolean) && F.v[1] === 1 ? {} : { at };
