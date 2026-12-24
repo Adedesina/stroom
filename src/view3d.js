@@ -2,6 +2,7 @@
 // (walls.js, the same polygons the plan draws) extruded to its own height. Joined walls touch face to face and
 // never overlap, so the 3D is a set of separate, clean solids that agree with the plan exactly.
 import { resting } from './rest.js';
+import { shadeKept } from './shadowkept.js';
 import * as THREE from '../vendor/three.module.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { ringArea, closest } from './walls.js';
@@ -527,26 +528,28 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const full = !moving; hatchU.value = full ? L0.F.hatch : 0; spU.value = 4.2 * (full ? PR : 1);
     const want = full ? PR : 1; if (renderer.getPixelRatio() !== want) { renderer.setPixelRatio(want); resize(); }
   };
-  const bump = () => { moving = true; applyQuality(); clearTimeout(calmT); calmT = setTimeout(() => { moving = false; applyQuality(); }, 220); };
+  // (where a frame takes long, the moment is counted from when the last one was there: else it is over before the hand's next step is seen, and every step pays for the full picture)
+  const calm = () => { const ms = shade.slow ? 220 - shade.since() : 0; if (ms > 0) { calmT = setTimeout(calm, ms); return; } moving = false; applyQuality(); };
+  const bump = () => { moving = true; applyQuality(); clearTimeout(calmT); calmT = setTimeout(calm, 220); };
   controls.addEventListener('change', () => { if (!api.noAdapt) bump(); });
   // whoever shows something over the view hears of a frame that differs from the one before it
-  let seen = '', turn = 0; const rest = resting(scene, renderer.domElement);      // rest.js: a frame is drawn only when it differs from the last
+  let seen = '', turn = 0; const rest = resting(scene, renderer.domElement), shade = shadeKept(renderer, scene, key);      // rest.js: a frame is drawn only when it differs from the last
   const told = () => { const k = `${turn}|${ex}|${moving}|${camera.zoom}|${lens().fov}|${lens().matrixWorld.elements.map((n) => n.toFixed(3))}|${el.clientWidth}x${el.clientHeight}`; if (k !== seen) { seen = k; api.onframe(renderer.domElement); } };
   function loop() {
-    if (!running) return;
+    shade.then(); if (!running) return;
     // a lightly underdamped spring: the stack opens with a small settle, so it feels physical
     exV += (exTarget - ex) * 0.16; exV *= 0.78; ex += exV;
     if (Math.abs(exTarget - ex) < 0.0005 && Math.abs(exV) < 0.0005) { ex = exTarget; exV = 0; }
     if (loop.lastEx !== ex) { loop.lastEx = ex; fitFrustum(aspect); buildGuides(); }
     const kd = key.userData.dir || [0.6, 0.6, -0.5], t = controls.target;
-    const kr = Math.max(reach * 5, shadeR * 2.8); key.position.set(t.x + kd[0] * kr, t.y + kd[1] * kr, t.z + kd[2] * kr); key.target.position.copy(t);
+    const kr = Math.max(reach * 5, shadeR * 2.8), ka = shade.about(t, moving, shadeR); key.position.set(ka.x + kd[0] * kr, ka.y + kd[1] * kr, ka.z + kd[2] * kr); key.target.position.copy(ka);
     const was = loop.at ?? performance.now(), dt = Math.min(250, (loop.at = performance.now()) - was);
     if (aim != null) {      // settling onto the corner, as fast on a slow machine as on a quick one
       let d = aim - controls.getAzimuthalAngle(); d = Math.atan2(Math.sin(d), Math.cos(d));
       const q = Math.abs(d) < 0.002 ? d : d * (1 - 0.78 ** Math.max(1, dt / 16.7)), v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
-    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { renderer.render(scene, c); if (api.onframe) told(); } requestAnimationFrame(loop);
+    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving); renderer.render(scene, c); if (api.onframe) told(); } requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
   // Everything here is in inches, in the space of the level being edited: x right, y down the plan, z up from its floor. clientX and clientY are the pointer's.
@@ -615,12 +618,12 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const lens = () => (inside.on && !kept ? inside.cam : camera);
   const api = {
     ...tool,
-    get scene() { return scene; },
+    get scene() { return scene; }, get shade() { return shade; },
     // is all of the building in the picture?
     whole() { if (!extent || inside.on) return true; camera.updateMatrixWorld(); const { x0, x1, z0, z1, top } = extent; return [x0, x1].every((x) => [z0, z1].every((z) => [0, top].every((y) => { const v = new THREE.Vector3(x, y, z).project(camera); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1; }))); },
     // more: points (inches) that have to be in the picture as well
     frame: (more) => { if (kept) return; if (inside.on) { inside.again(); return; } aim = null; const was = extent; if (extent && Array.isArray(more) && more.length) { const x = more.map((p) => p[0] / 12), z = more.map((p) => p[1] / 12), y = more.map((p) => p[2] / 12 + toolY), on = !extent.bare && !extent.lot; extent = { x0: Math.min(...x, ...(on ? [extent.x0] : [])), x1: Math.max(...x, ...(on ? [extent.x1] : [])), z0: Math.min(...z, ...(on ? [extent.z0] : [])), z1: Math.max(...z, ...(on ? [extent.z1] : [])), top: Math.max(...y, on ? extent.top : 0, 1), lot: false, low: true }; } frameUp(true); extent = was; bump(); },
-    show(s, A, cut, sel, G, ST) { turn++; resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
+    show(s, A, cut, sel, G, ST) { turn++; if (shade.slow) bump(); resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
@@ -650,7 +653,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       gTool.visible = false;
       const w = el.clientWidth, h = el.clientHeight, old = renderer.getPixelRatio(), wasMoving = moving; moving = false; api.noAdapt = true;
       renderer.setPixelRatio(3); renderer.setSize(w, h, false); hatchU.value = L0.F.hatch; spU.value = 4.2 * 3; setWidths();
-      layout(); inside.frame(); renderer.render(scene, lens());
+      layout(); inside.frame(); shade.look(); renderer.render(scene, lens());
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);

@@ -377,7 +377,7 @@ export class ShapeTool {
     const sh = this.shapes[t.id], set = t.pull.set(d), label = `${t.pull.word === 'Moved' ? 'Pushed a side' : `${t.pull.word} ${this.shown(t, d).slice(t.pull.word.length + 1)}`} of a ${wordOf(sh)}`; return { t: 'setShape', id: t.id, set, label };
   }
   // looked at whole before, and grown out of the picture: the view goes back until it is whole again. And the face under the pointer is looked for again, now that the solid is another one
-  after(e = null) { const back = this.whole0 && this.in3d; this.whole0 = false; const look = () => { if (!this.in3d || this.drag) return; if (back && !this.v.whole()) this.v.frame(); if (e && e.pointerType !== 'touch' && !this.drawing() && this.open) this.point(e); }; if (back || e) requestAnimationFrame(() => requestAnimationFrame(look)); }
+  after(e = null) { const back = this.whole0 && this.in3d; this.whole0 = false; if (back && !this.drag && !this.v.whole()) this.v.frame(); const look = () => { if (!this.in3d || this.drag) return; if (back && !this.v.whole()) this.v.frame(); if (e && e.pointerType !== 'touch' && !this.drawing() && this.open) this.point(e); }; if (back || e) requestAnimationFrame(() => requestAnimationFrame(look)); }
   // an outline that does not fit in the picture: the view goes back to take it in
   seen() { if (!this.in3d) return; const low = document.querySelector('#studio .tac')?.getBoundingClientRect().top || innerHeight; if (this.spread().some((p) => { const [x, y] = this.client(p); return x < 8 || y < 8 || x > innerWidth - 8 || y > low - 8; })) this.v.frame(this.spread()); }
   dropped(D, tap, P, e) {

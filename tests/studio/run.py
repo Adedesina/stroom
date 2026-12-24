@@ -1995,6 +1995,19 @@ def t(a):
     a.p.wait_for_timeout(200); a.ev("(__rg.commit({ t: 'addWall', id: 'k', x1: 20, y1: 15, x2: 40, y2: 15 }), 0)"); o['an edit does make it again'] = not same() and a.ev('__rg.A.rooms.length') == 3 or a.ev('__rg.A.rooms.length'); return yes(o)
 
 
+@test('SR99', '3D rests also with a window and a see-through piece in the drawing, turning it draws the shadow no second time, and an edit and the sun do; the shadow is the one a new drawing of it gives')
+def t(a):
+    a.reset(ROOM + [{'t': 'addWin', 'id': 'g', 'wall': 's', 's': 8, 'width': 24, 'sill': 0, 'head': 90}, {'t': 'addFurn', 'id': 'f', 'type': 'sofa', 'x': 10, 'y': 10, 'rot': 0}]); a.key('3'); a.p.wait_for_function('() => __rg.ui.in3d && __rg.v3d'); o = {}
+    COUNT = '''async () => { const cv = document.querySelector('#view3d canvas'), P = WebGL2RenderingContext.prototype, was = {}; let n = 0; for (const k of ['drawArrays', 'drawElements']) { was[k] = P[k]; P[k] = function (...q) { if (this.canvas === cv) n++; return was[k].apply(this, q); }; } await new Promise((r) => setTimeout(r, 1500)); Object.assign(P, was); return n; }'''
+    for _ in range(12):      # it draws until the sun's day is worked out and the view has settled
+        a.w(1500); n = a.ev(COUNT)
+        if not n: break
+    o['nothing is drawn while nobody touches it'] = n == 0 or n; made = lambda: a.ev('__rg.v3d.shade?.drawn'); again = lambda n: (a.p.wait_for_function('(n) => __rg.v3d.shade?.drawn > n', arg=n, timeout=15000), a.w(300)); calm = lambda: (a.w(900), a.ev(COUNT)); s0, e0 = made(), a.ev('__rg.v3d.eye().az'); a.p.mouse.move(700, 300); a.p.mouse.down(); a.p.mouse.move(900, 310, steps=5); a.p.mouse.up(); a.w(700); o['it turned'] = a.ev('__rg.v3d.eye().az') != e0; o['and the shadow was not made again'] = s0 and made() == s0 or [s0, made()]
+    a.ev("(__rg.commit({ t: 'addWall', id: 'k', x1: 20, y1: 0, x2: 20, y2: 20 }), 0)"); again(s0); s1 = made(); o['a wall makes it again'] = s1 > s0 or [s0, s1]; a.ev("(__rg.commit({ t: 'moveFurn', id: 'f', x: 25, y: 14, rot: 1 }), 0)"); again(s1); s2 = made(); o['a piece moved too'] = s2 > s1 or [s1, s2]; a.ev('(__rg.ui.sun = { season: 2, minutes: 900 }, __rg.recompute(), 0)'); again(s2); s3 = made(); o['and the sun'] = s3 > s2 or [s2, s3]; calm()
+    d = a.ev('''async () => { const v = __rg.v3d, c = document.querySelector('#view3d canvas'), g = document.createElement('canvas'), take = () => { g.width = c.width; g.height = c.height; const x = g.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0); return x.getImageData(0, 0, g.width, g.height).data; }, p = take(), sun = v.scene.children.find((q) => q.isDirectionalLight && q.castShadow), m = sun.shadow.map; m.dispose(); sun.shadow.map = null; v.bump(); await new Promise((r) => setTimeout(r, 3000)); const q = take(); let d = 0, ink = 0; for (let i = 0; i < p.length; i += 4) { if (Math.abs(p[i] - q[i]) > 8) d++; if (p[i] < 120) ink++; } return [d, ink]; }''')
+    o['the shadow is right'] = d[0] < 40 and d[1] > 500 or d; a.shot('SR99'); return yes(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
