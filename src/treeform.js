@@ -13,7 +13,7 @@ export const HABITS = {
   broad: { tall: 0.95, foot: 0.24, form: egg(0.5, 0.5), stems: 1, up: 0.16, clumps: 60, leaf: 'oval', size: 3.6, tuft: 4, tint: [0x5d7d3b, 0x7b9a4c], bark: 0x6a5b4c },
   round: { tall: 1, foot: 0.28, form: egg(0.5, 0.5), stems: 1, up: 0.2, clumps: 90, leaf: 'oval', size: 3, tuft: 4, tint: [0x4f7238, 0x6e9047], bark: 0x6f6254 },
   maple: { tall: 1.05, foot: 0.2, form: egg(0.5, 0.6), stems: 1, up: 0.22, clumps: 64, leaf: 'palm5', size: 4.4, tuft: 3, tint: [0x557c33, 0x7fa347], bark: 0x74675a },
-  acer: { tall: 1.3, foot: 0.15, form: egg(0.62, 0.5), stems: 3, lean: 26, up: 0.34, light: 2600, slim: 0.72, clumps: 70, leaf: 'palm7', size: 2.5, tuft: 9, tint: [0x2b5320, 0x76993f], bark: 0x55463a },
+  acer: { tall: 1.3, foot: 0.15, form: egg(0.62, 0.5), stems: 3, lean: 26, up: 0.34, light: 2600, slim: 0.72, clumps: 70, leaf: 'palm7', size: 2.3, tuft: 20, spread: 2.6, tint: [0x24431d, 0x7c9a48], bark: 0x55463a },
   linden: { tall: 1.25, foot: 0.18, form: egg(0.32, 0.75), stems: 1, up: 0.26, clumps: 90, leaf: 'oval', size: 3.6, tuft: 4, tint: [0x58803a, 0x7ea34c], bark: 0x6f6458 },
   multi: { tall: 1.35, foot: 0.2, form: egg(0.6, 0.5), stems: 4, lean: 17, up: 0.36, clumps: 50, leaf: 'oval', size: 2.4, tuft: 4, tint: [0x64893d, 0x8bad55], bark: 0xcac3b8 },
   olive: { tall: 0.95, foot: 0.26, form: egg(0.5, 0.5), stems: 2, lean: 22, up: 0.12, clumps: 34, leaf: 'thin', size: 2.6, tuft: 6, tint: [0x7f8f6c, 0xa3ad8d], bark: 0x7d7468 },
@@ -25,7 +25,7 @@ export const HABITS = {
   palm: { tall: 1.7, leaf: 'blade', size: 22, tint: [0x55793c, 0x7b9a50], bark: 0x857866 }, hedge: { tall: 1, leaf: 'oval', size: 1.7, tint: [0x45662f, 0x638341], bark: 0x5f5144 },
   grass: { tall: 1.1, leaf: 'blade', size: 30, tint: [0x8a9a55, 0xb0b374], bark: 0x7d7d50 }, agave: { tall: 0.75, leaf: 'spear', size: 20, tint: [0x7c9484, 0x9bb0a0], bark: 0x7c9484 },
 };
-const MOST = 7000;      // leaves; a bigger tree has bigger ones, so that it is as dense
+const MOST = 15000;      // leaves; a bigger tree has bigger ones, so that it is as dense
 export const habitOf = (opt = {}) => HABITS[opt.grow] || HABITS[opt.kind] || HABITS.broad;
 // how high one of this kind stands with a crown this wide, feet
 export const usualHeight = (opt, wide) => { const H = habitOf(opt); return clamp(H.tall * wide, 0.8, 90); };
@@ -63,15 +63,15 @@ export function grow({ kind, r, h, seed = 7, free = null, d = null }) {
   // ---- the leaves, on the last twigs, turned to the light and hanging a little
   if (H.leaf) {
     const T = []; for (let i = 1; i < n; i++) if (deep[i] < (H.weep ? 9 : 4) && P[i].p[1] > y0 * 0.7) T.push(i); const want = T.length * H.tuft, take = Math.min(1, MOST / want), size = (H.size / 12) * clamp(Math.sqrt((r * h) / (H.stems > 1 ? 130 : 190)), 0.55, 2.6) / Math.sqrt(take);
-    for (const i of T) { const q = P[i].q || P[i].p, along = unit(sub(q, P[P[i].up].q || P[P[i].up].p)), a0 = g() * TAU; for (let m = 0; m < H.tuft; m++) { if (g() > take) continue; leafOn(out, q, along, a0 + m * 2.4, size * (0.7 + 0.55 * g()), g, D, H, deep[i] === 0 && !m); } }
+    for (const i of T) { const q = P[i].q || P[i].p, along = unit(sub(q, P[P[i].up].q || P[P[i].up].p)), a0 = g() * TAU, lit = clamp(0.6 * (q[1] - y0) / ch + 0.4 * Math.hypot(q[0], q[2]) / r, 0, 1); for (let m = 0; m < H.tuft; m++) { if (g() > take) continue; leafOn(out, q, along, a0 + m * 2.4, size * (0.7 + 0.55 * g()), g, D, H, deep[i] === 0 && !m, lit); } }
   }
   return out;
 }
 // one leaf at a twig: a little away from it, its face towards the sky
-function leafOn(out, q, along, a, s, g, D, H, last) {
+function leafOn(out, q, along, a, s, g, D, H, last, lit = 0.5) {      // lit: how near the light it hangs, 0 deep in the crown, 1 at its top and outside
   const side = unit(Math.abs(along[1]) > 0.9 ? [1, 0, 0] : [along[2], 0, -along[0]]), up = [along[1] * side[2] - along[2] * side[1], along[2] * side[0] - along[0] * side[2], along[0] * side[1] - along[1] * side[0]];
   const o = last ? along : add(add([0, 0, 0], side, Math.cos(a)), up, Math.sin(a)), hang = H.weep ? 0.9 : 0.34, d = unit(add(add(o, along, 0.55), [g() - 0.5, -hang - g() * 0.4, g() - 0.5], 0.8)); let n = [0.5 * (g() - 0.5) + d[0] * 0.2, 1, 0.5 * (g() - 0.5) + d[2] * 0.2]; const f = n[0] * d[0] + n[1] * d[1] + n[2] * d[2]; n = unit(add(n, d, -f)); if (!Number.isFinite(n[0])) n = side;
-  out.leaves.push({ p: add(add(q, along, D * (g() - 0.5)), d, s * 0.25), d, n, s, c: clamp(0.15 + 0.75 * g() + (last ? 0.15 : 0), 0, 1) });
+  out.leaves.push({ p: add(add(q, along, D * (g() - 0.5)), d, s * (0.25 + (H.spread || 0) * g())), d, n, s, c: clamp(0.02 + 0.5 * g() + 0.42 * lit + (last ? 0.12 : 0), 0, 1) });
 }
 const leaf = (out, p, d, n, s, c) => { d = unit(d); const f = n[0] * d[0] + n[1] * d[1] + n[2] * d[2]; out.leaves.push({ p, d, n: unit(add(n, d, -f)), s, c }); };
 
@@ -94,7 +94,7 @@ function palm(out, { r, h, g, H, may }) {      // one stem, a little bent, and a
 }
 function hedge(out, { r, h, d, g, H, may }) {      // clipped: leaves all over a box with soft corners, stems inside. r: half its length, d: half its depth
   const n = clamp(Math.round(r * 2), 2, 40); for (let i = 0; i < n; i++) { const x = -r + (2 * r * (i + 0.5)) / n; out.limbs.push([[x, 0, 0, 0.05], [x + 0.1 * (g() - 0.5), h * 0.45, 0.1 * (g() - 0.5), 0.035], [x + 0.3 * (g() - 0.5), h * 0.85, 0.3 * d * (g() - 0.5), 0.015]]); }
-  const S = [[2 * r * h * 2, 'z'], [2 * d * h * 2, 'x'], [2 * r * 2 * d, 'y']], all = S.reduce((a, s) => a + s[0], 0), many = clamp(all * 60, 900, MOST), s0 = Math.sqrt(all / many) * 1.25;
+  const S = [[2 * r * h * 2, 'z'], [2 * d * h * 2, 'x'], [2 * r * 2 * d, 'y']], all = S.reduce((a, s) => a + s[0], 0), many = clamp(all * 60, 900, 7000), s0 = Math.sqrt(all / many) * 1.25;
   for (let i = 0; i < many; i++) { let k = g() * all, f = 0; while (k > S[f][0] && f < 2) k -= S[f++][0]; const s = g() < 0.5 ? -1 : 1, u = 2 * g() - 1, v = g(), dent = 1 - 0.05 * g(), p = f === 0 ? [u * r, v * h, s * d * dent] : f === 1 ? [s * r * dent, v * h, u * d] : [u * r, h * dent, (2 * v - 1) * d], o = f === 0 ? [0, 0, s] : f === 1 ? [s, 0, 0] : [0, 1, 0]; if (!may(...p)) continue; leaf(out, p, [g() - 0.5 + o[0] * 0.5, g() - 0.2 + o[1] * 0.4, g() - 0.5 + o[2] * 0.5], add(o, [0, 0.5, 0]), s0 * (0.8 + 0.5 * g()), g()); }
 }
 function grass(out, { r, h, g, may }) { for (let i = 0; i < 260; i++) { const a = g() * TAU, q = r * 0.16 * Math.sqrt(g()), o = 0.15 + 0.85 * g(), p = [q * Math.cos(a), 0, q * Math.sin(a)]; if (!may(...p)) continue; leaf(out, p, [Math.cos(a) * o * r / h, 1, Math.sin(a) * o * r / h], [-Math.cos(a), 0.4, -Math.sin(a)], h * (0.7 + 0.35 * g()) * Math.hypot(1, 0.35 * o * r / h), g()); } }

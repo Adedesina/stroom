@@ -33,7 +33,7 @@ const leafM = (tint) => hold(`leaves|${tint ?? ''}`, () => {
 }, 40);
 // the meshes of one tree. y: its level's floor, feet; many: how many trees there are; tint: the colour of what is picked
 export function treeMeshes({ T, at, stand, turn }, y, { many = 1, tint = null } = {}) {
-  const few = many > 14, M = new THREE.Matrix4(), [a, b] = spun(turn, 1, 0), [c, d] = spun(turn, 0, 1); M.set(a, 0, c, at[0], 0, 1, 0, y + stand / 12, b, 0, d, at[1], 0, 0, 0, 1); const out = [], put = (g, m, what) => { const q = new THREE.Mesh(g, m); q.matrixAutoUpdate = false; q.matrix.copy(M); q.castShadow = q.receiveShadow = true; q.userData.tree = what; out.push(q); };
+  const few = many > 8, M = new THREE.Matrix4(), [a, b] = spun(turn, 1, 0), [c, d] = spun(turn, 0, 1); M.set(a, 0, c, at[0], 0, 1, 0, y + stand / 12, b, 0, d, at[1], 0, 0, 0, 1); const out = [], put = (g, m, what) => { const q = new THREE.Mesh(g, m); q.matrixAutoUpdate = false; q.matrix.copy(M); q.castShadow = q.receiveShadow = true; q.userData.tree = what; out.push(q); };
   const of = (what, make) => { const had = shapes.get(T) || shapes.set(T, {}).get(T), k = `${what}${few}`; return hold((had[k] ||= { k }), make, 260); };
   if (T.limbs.length) put(of('limbs', () => limbsOf(T, few)), finishFrom(`bark${T.bark}|${tint ?? ''}`, { color: T.bark, rough: 1, grit: 0.5, fine: 7 }, tint), 'limbs'); if (T.leaves.length) put(of('leaves', () => leavesOf(T, few)), leafM(tint), 'leaves'); return out;
 }

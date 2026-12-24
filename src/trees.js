@@ -72,9 +72,9 @@ export function solidsOf(T) {
   }
   const r = { wood, crown }; solid.set(T, r); return r;
 }
-// the solids of a placed tree where it stands, inches: [{ mesh, what: 'wood' or 'leaves' }]
+// the solids of a placed tree where it stands, inches: [{ mesh, what: 'wood' or 'leaves', foot: where its trunk stands }]
 export function treeSolids(p, state) {
-  const { T, at, stand, turn } = treeOf(p, state), { wood, crown } = solidsOf(T), put = (m) => ({ v: m.v.map(([x, y, z]) => { const [a, b] = spun(turn, x, y); return [a + at[0] * 12, b + at[1] * 12, z + stand]; }), t: m.t }); return [...wood.map((m) => ({ mesh: put(m), what: 'wood' })), ...(crown ? [{ mesh: put(crown), what: 'leaves' }] : [])];
+  const { T, at, stand, turn } = treeOf(p, state), { wood, crown } = solidsOf(T), put = (m) => ({ v: m.v.map(([x, y, z]) => { const [a, b] = spun(turn, x, y); return [a + at[0] * 12, b + at[1] * 12, z + stand]; }), t: m.t }); const foot = [at[0] * 12, at[1] * 12, stand]; return [...wood.map((m) => ({ mesh: put(m), what: 'wood', foot })), ...(crown ? [{ mesh: put(crown), what: 'leaves', foot }] : [])];
 }
 
 // ---------- from above ----------
