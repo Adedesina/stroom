@@ -23,6 +23,13 @@ Trees, floors and soft edges:
 - **Soft edge** for an opening in a ceiling: one number on the room that is open to below. The end of a side wall of a stair can be soft too.
 - The check for things that pass through each other now covers the stairs of every level, and the shapes that are drawn.
 
+On paper, by finger, and faster:
+- **Print** gives a white sheet at a true scale, with a scale bar and its size in the file. The browser's own Print gives the same sheet, not the screen with its panels.
+- **Tablet and phone**: Stroom opens there now. **Done** and **Cancel** are buttons, Undo takes a point back, two fingers zoom without putting anything down, and dots are caught from a finger's width away.
+- A plan of 480 walls answers a tap at once, and a wall being drawn follows the pointer twice as fast.
+- 3D is much faster to turn, most of all on a computer without a graphics card, and rests when nothing changes, also with windows in the drawing.
+- A drawing opened from a file is shown whole. The furniture shelf no longer blurs the plan while a piece is being placed.
+
 Then the loose ends:
 - In a stair that turns back beside itself, the side wall between the flights keeps its height at the landing (it fell to 31 in where 38 was asked, now at least 35), and a handrail dips 2 in at most where a climb ends in a level.
 - A handrail on top of a side wall, and a bracket beside a post, no longer share a face with what they touch, so nothing flickers.
@@ -62,7 +69,7 @@ Three people then tried it as newcomers. What they ran into, and how it is now:
 - Lines: a square that becomes a circle keeps its corner lines whole, and two solids that stand in each other show where they meet.
 - Exact solids no longer stay rough after quick edits, and prints, pictures and IFC files are made from exact ones.
 - After a wall was dragged, a green band stayed on the plan. It shows only while the wall is in your hand. Room names step aside for solids, and the card can be read over black walls.
-- Still missing: a real column that carries weight. On a tablet up to 1100 pixels wide Stroom still says that it needs a computer.
+- Still missing: a real column that carries weight.
 
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.

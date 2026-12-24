@@ -116,7 +116,7 @@ Cut in poché in plan. IfcColumn with LoadBearing, profile, material and quantit
 - One table of numbers per shape, `numbersOf(sh, sec)`, feeds the tray, the card and the 3D drag. Add a number there and it shows in all of them.
 - Every change goes through `S.tryOp(op)` while it is dragged (nothing saved, the reason comes back if it cannot be) and `S.commit(op)` once at the end.
 - In 3D, Space held or two fingers turns the view. A drag that starts on nothing turns it too, when no way of drawing is on.
-- Below 820 px wide, and on a tablet up to 1100 px, the planner shows its own "needs a computer" notice, so the tool is not reachable on a phone.
+- Shapes are drawn by finger too, on a tablet and a phone (since 24 December 2026; `src/finger.js`).
 - Not built: the Column.
 - Tests: `SH21` to `SH69` in `tests/studio/run.py`, by real pointer and keys.
 

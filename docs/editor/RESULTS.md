@@ -173,7 +173,7 @@ into a field never reach the plan, and pressing the plan hands the keyboard back
 | Architectural geometry and dependencies | 15% | 4 | extend and trim are straight walls only; face-kept thickness changes are straight walls only; no levels |
 | Interaction-state consistency | 10% | 4 | rotate and resize are commands, not pointer states with live previews |
 | Reliability and regression prevention | 10% | 5 | 32 browser tests plus the 219 earlier checks, all passing |
-| Desktop and mobile usability | 5% | 3 | phones are refused on purpose ("Stroom needs a computer", below 1100 px on touch); tablets in landscape work |
+| Desktop and mobile usability | 5% | 3 | phones are refused on purpose ("Stroom needs a computer", below 1100 px on touch); tablets in landscape work. (Since 24 December 2026 both work by finger) |
 | Performance and responsiveness | 5% | 5 | 0.2 ms inference, 5 ms preview at 481 walls |
 | **Weighted** | | **4.1 / 5 = 82%** | **below the brief's 90%** |
 

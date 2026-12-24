@@ -1,4 +1,4 @@
-// finger.js: Stroom by finger, on a tablet or a phone (docs/geometry/STAIRS.md, section 9). What a mouse does with a double-click, a right-click, Shift or a key has one way here:
+// finger.js: Stroom by finger, on a tablet or a phone (docs/geometry/STAIRS.md, section 11). What a mouse does with a double-click, a right-click, Shift or a key has one way here:
 //   a tap                 a click. What is put down with one tap goes down where the finger is lifted, so it can slide to its place first, and a second finger zooms instead
 //   two taps              a double-click, also in browsers that do not say so
 //   Done, or Cancel       Enter, Esc and the right-click: a button over the tray while something is being drawn or placed. Undo takes the last point back meanwhile
