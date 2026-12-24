@@ -15,7 +15,7 @@ Done by `tests/bench/stairs_to_code.py` in the visible app: open the file, Check
 | Handrails | none | one along each side wall, on brackets |
 | What the code checks say | four things | nothing |
 
-The foot and the top stay where they were. To make room for the landing the line bends a little more: it lies at most 14½ in beside the one drawn, and it turns more tightly on the landing (27 degrees) than on the steps, which can be seen in the inner wall. The floor in front was drawn along the old line of the walls, so a narrow gap shows beside them.
+The foot and the top stay where they were. To make room for the landing the line bends a little more: it lies at most 14½ in beside the one drawn, and it turns more tightly on the landing (27 degrees) than on the steps, which can be seen in the inner wall. The marble floor follows: it is cut anew round the walls where they stand now.
 
 - The app's own check: no part runs through another, nothing red.
 - Saved and opened again: the same.
