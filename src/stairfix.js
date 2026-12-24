@@ -17,17 +17,17 @@ const FR = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'], say = (x) => { co
 // the points of the piece of a curve from a to b: its own dots there, and as many between as it takes to be the same curve and to set off and arrive the same way
 // (loose: a line that was eased anyway is described by as few dots as will do, that bend no more than it does or `loose`, see bends, lets them: few. hard: null where twelve do not do)
 function piece(C, own, a, b, loose = false, hard = false) {
-  if (loose) return few(C, a, b, { lim: loose, most: 12, any: !hard, joints: loose.joints }); let S = [a, ...own.filter((s) => s > a + 2.5 && s < b - 2.5), b]; if (S.length < 3) S = [a, (a + b) / 2, b];
+  if (loose) return few(C, a, b, { lim: loose, most: 12, any: !hard, joints: loose.joints, by: +hard > 1 ? hard : 1 }); let S = [a, ...own.filter((s) => s > a + 2.5 && s < b - 2.5), b]; if (S.length < 3) S = [a, (a + b) / 2, b];
   for (let i = 0; ; i++) { const P = S.map((s) => C.at(s).p), c = curveOf(P), off = Math.max(...Array.from({ length: 25 }, (_, j) => len(sub(c.at((c.L * j) / 24).p, C.at(a + ((b - a) * j) / 24).p)))), w = Math.max(...[[0, a], [c.L, b]].map(([s, t]) => Math.abs(turnBy(c.at(s).d, C.at(t).d)))); if (i > 6 || (off < 0.05 && w < 0.02)) return P; let k = 1; for (let j = 2; j < S.length; j++) if (S[j] - S[j - 1] > S[k] - S[k - 1]) k = j; S.splice(k, 0, (S[k] + S[k - 1]) / 2); }
 }
 // the fewest dots whose curve is the piece of C from a to b: at most 1½ in beside it, setting off and arriving the same way within two degrees, and bending no tighter, or no tighter than lim lets it. The ends stay; the dots between are shifted
 // across the line until it fits best (least squares). most: no more dots than that; null where they do not do, or, with any, the nearest they come
-function few(C, a, b, { most = 12, any = false, off = 0.25, turn = 0.035, bent = 1.005, lim = null, joints = false } = {}) {
+function few(C, a, b, { by = 1, most = 12, any = false, off = 0.25, turn = 0.035, bent = 1.005, lim = null, joints = false } = {}) {
   const N = 32, ask = Array.from({ length: N + 1 }, (_, j) => C.at(a + ((b - a) * j) / N)), top = Math.max(...ask.map((q) => Math.abs(q.k))) * bent + 5e-4, TURN = 8, BEND = 12, near = Array.from({ length: 2 * N + 1 }, (_, j) => { const s = a + ((b - a) * j) / (2 * N); return lim ? [Math.max(Math.abs(C.at(s).k), lim(s / C.L, -1)), Math.max(Math.abs(C.at(s).k), lim(s / C.L, 1))] : [top, top]; });
   // where a bend sets in or ends at once, the dots stand closer
   const J = joints && Array.from({ length: 121 }, (_, j) => a + ((b - a) * j) / 120), M = J && [0]; if (J) { const K = J.map((s) => C.at(s).k), tv = K.reduce((t, k, j) => t + (j ? Math.abs(k - K[j - 1]) : 0), 0) || 1; for (let j = 1; j < 121; j++) { let t = 0; for (let i = Math.max(1, j - 8); i <= Math.min(120, j + 8); i++) t += Math.abs(K[i] - K[i - 1]) / 17; M.push(M[j - 1] + 1 / 120 + t / tv); } } const spot = (u) => { if (!J || u <= 0 || u >= 1) return a + (b - a) * u; let i = 1; while (i < 120 && M[i] < u * M[120]) i++; return J[i - 1] + ((u * M[120] - M[i - 1]) / (M[i] - M[i - 1] || 1)) * (J[i] - J[i - 1]); };
   const over = (c, j) => { const { k } = c.at((c.L * j) / (2 * N)); return Math.abs(k) - near[j][k > 0 ? 1 : 0]; }; let P = null;
-  for (let n = 3; n <= most; n++) {
+  for (let n = by > 1 ? most - 2 * by : 3; n <= most; n += by) {
     const A = Array.from({ length: n }, (_, j) => C.at(spot(j / (n - 1)))), put = (x) => A.map((q, j) => (j && j < n - 1 ? add(q.p, right(q.d), x[j - 1]) : q.p));
     const miss = (c) => { const r = []; for (let j = 1; j < N; j++) { const q = c.at((c.L * j) / N), z = ask[j]; r.push(dot(sub(q.p, z.p), right(z.d))); } return [...r, ...near.map((_, j) => Math.max(0, over(c, j) + 0.0015) * BEND), turnBy(ask[0].d, c.at(0).d) * TURN, turnBy(ask[N].d, c.at(c.L).d) * TURN]; };
     let x = new Array(n - 2).fill(0); for (let g = 0; g < 3; g++) { const r = miss(curveOf(put(x))), J = x.map((_, i) => { const y = [...x]; y[i] += 0.05; return miss(curveOf(put(y))).map((v, j) => (v - r[j]) / 0.05); }), d = solve(J.map((u) => J.map((v) => u.reduce((t, q, j) => t + q * v[j], 0))), J.map((u) => -u.reduce((t, q, j) => t + q * r[j], 0))); if (!d) break; x = x.map((v, i) => clamp(v + d[i], -1.5, 1.5)); }
@@ -131,6 +131,7 @@ function led(st, pl, u, k, m, to) {
   const q = to && { ...u.cuts[m][0], ...to }; if (q && !(q.i >= 2 && f.n - q.i >= 2)) return null; const { C, La, Lb } = wayOver(pl, k), Z = placed({ ...st, runs: st.runs.map((x, i) => ({ ...x, n: pl.flights[i] ?? x.n })) }); return swept(st, pl, u, m, k, q, { C, La, Lb, own: whereOn(C, [...Z[k].P.slice(0, -1), ...Z[k + 1].P.slice(1)]) });
 }
 // u: the stair with run m as one line along the way C, which has a landing from La to Lb now. q: where it is to be ({ i, D }), or null for none; k: which run it comes after then
+const LAND = (RULES.stairLanding.value + 0.02) / CELL;
 export function swept(st, pl, u, m, k, q, { C: C0, La, Lb, own }) {
   const r = u.st.runs[m], f = u.pl.frames[m], n = f.n, L = C0.L, W = placed({ ...u.st, runs: u.st.runs.map((x, i) => ({ ...x, n: u.pl.flights[i] ?? x.n })) }), was = lacks(pl); let first = null, ok = null, spare = null; const tight = (p) => p.build && layoutOf(p).say && !layoutOf(pl).say;      // no room for a side wall, a rail, a string
   // first as if there were no landing: one even sweep. Then a landing in it where it is asked for, the line as long as it is, or, where the steps would come out too narrow on the inside of the bend, a little longer
@@ -149,11 +150,16 @@ export function swept(st, pl, u, m, k, q, { C: C0, La, Lb, own }) {
   if (ok || !q) return ok?.set || first;
   // none of these: every line there could be between the two ends is asked for, first one that is as long as this, then a longer one with deeper steps
   let turn = 0; for (let j = 0, d = C0.at(0).d; j < 200; j++) { const e = C0.at((L * (j + 1)) / 200).d; turn += turnBy(d, e); d = e; }
-  for (const more of [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3]) for (const share of [0.95, 0.985]) {
-    const T = (L - q.D) / (n - 2) + more / CELL; if (spare && long(T)) return spare; const cap = bends(u.st, r, T, share, had), lim = bends(u.st, r, T, 0.997, had), C = T * CELL < RULES.stairSize.tread[0] ? null : bendWithin({ from: C0.at(0), to: C0.at(L), turn, parts: [{ len: T * (q.i - 1), cap }, { len: q.D, cap: (t, way) => cap(t, way, true) }, { len: T * (n - q.i - 1), cap }] }); if (!C) continue; lim.joints = true;
-    const two = divided(u.st, W[m], r, n, C, [], T, [q], lim, true), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab); if (z && !z.say && !tight(z) && z.landings.find((x) => x.run === k)?.flow && !narrower(was, z)) return set;
-  }
+  const one = (D, more, share, by = true) => {
+    const T = (L - D) / (n - 2) + more / CELL; if (T * CELL < RULES.stairSize.tread[0]) return null; const cap = bends(u.st, r, T, share, had), lim = bends(u.st, r, T, 0.997, had), C = bendWithin({ from: C0.at(0), to: C0.at(L), turn, parts: [{ len: T * (q.i - 1), cap }, { len: D, cap: (t, way) => cap(t, way, true) }, { len: T * (n - q.i - 1), cap }] }); if (!C) return null; lim.joints = true;
+    const two = divided(u.st, W[m], r, n, C, [], T, [{ i: q.i, D }], lim, by), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab); return z && !z.say && !tight(z) && z.landings.find((x) => x.run === k)?.flow && !narrower(was, z) ? set : null;
+  };
+  // (give: nobody asked for this depth just now. Then a landing that was deeper than the code asks may come down to that)
+  const deep = [q.D, ...(q.give && q.D > LAND + 1e-3 ? [LAND] : [])];
+  for (const D of deep) for (const more of [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3]) for (const share of [0.95, 0.985]) { if (spare && long((L - D) / (n - 2) + more / CELL)) break; const set = one(D, more, share); if (set) return set; }
   if (spare) return spare;
+  // and as close to what the code lets it bend as can be, or a good deal longer
+  for (const more of [0, 1, 2, 3, 3.5, 4, 4.5, 5, 5.5, 6]) for (const D of deep) for (const share of [0.99, 0.993]) { const set = one(D, more, share, 3); if (set) return set; }
   // there is none: the one whose steps are the least too narrow
   let best = first && [first, sum(lacks(stairPlan({ ...u.st, ...first }, pl.rise, pl.slab)))]; const least = Math.max(0.002, ...Array.from({ length: 40 }, (_, j) => Math.abs(C0.at((L * (j + 0.5)) / 40).k)));
   for (const more of [1, 2, 3]) for (const x of [0.45, 0.6, 0.8, 1, 1.25, 1.6]) { const T = (L - q.D) / (n - 2) + more / CELL, cap = bends(u.st, r, T, 0.985, least * x), C = bendWithin({ from: C0.at(0), to: C0.at(L), turn, parts: [{ len: T * (q.i - 1), cap }, { len: q.D, cap: (t, way) => cap(t, way, true) }, { len: T * (n - q.i - 1), cap }], tries: 3 }); if (!C) continue; const lim = bends(u.st, r, T, 0.997, least * x * 1.1); lim.joints = true; const two = divided(u.st, W[m], r, n, C, [], T, [q], lim, true), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab), v = z && !z.say && !tight(z) && z.landings.find((y) => y.run === k)?.flow ? sum(lacks(z)) : null; if (v != null && (!best || v < best[1] - 0.05)) best = [set, v]; break; }
@@ -165,7 +171,7 @@ export function cutSet(st, pl, k, to) {
   const u = goesOn(st, pl, k) && unlanded(st, pl), i0 = u ? u.pl.frames[u.at[k].m].i0 : 0; if (to?.riser != null) to = { ...to, i: to.riser - i0 };
   if (u) {
     const { m } = u.at[k], j = u.at.slice(0, k).filter((q) => q.m === m).length, had = u.cuts[m][j]; if (to && had && (to.i ?? had.i) === had.i && Math.abs((to.D ?? had.D) - had.D) < 0.01) return { runs: st.runs };
-    const q = to && { i: to.i ?? had.i, D: to.D ?? had.D }, cuts = u.cuts.map((c, x) => (x !== m ? c : to ? c.map((z, y) => (y === j ? q : z)) : c.filter((_, y) => y !== j))), set = led(st, pl, u, k, m, q) || relanded(u.st, u.pl, cuts); if (set) return { x: u.st.x, y: u.st.y, a: u.st.a, tread: u.st.tread, ...(u.st.build ? { build: u.st.build } : {}), ...set };
+    const q = to && { i: to.i ?? had.i, D: to.D ?? had.D, give: to.D == null }, cuts = u.cuts.map((c, x) => (x !== m ? c : to ? c.map((z, y) => (y === j ? q : z)) : c.filter((_, y) => y !== j))), set = led(st, pl, u, k, m, q) || relanded(u.st, u.pl, cuts); if (set) return { x: u.st.x, y: u.st.y, a: u.st.a, tread: u.st.tread, ...(u.st.build ? { build: u.st.build } : {}), ...set };
   } else if (!to) return joined(st, pl, k); else if (to.i == null) { const f = pl.frames[k], g = pl.frames[k + 1]; if (!(f?.line && g?.line)) return { runs: landingRuns(st, pl, k, to.D * CELL) }; }
   return to && across(st, pl, k, { i: to.i == null ? null : i0 + to.i, D: to.D ?? null });
 }
