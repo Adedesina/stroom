@@ -113,9 +113,9 @@ function chained(L) {
   const go = (l, p) => { const out = []; for (;;) { const from = p === l.a ? l.b : l.a, d = [p.p[0] - from.p[0], p.p[1] - from.p[1]], dl = Math.hypot(...d) || 1; let best = null, bc = 0.8; for (const q of p.on) { if (used.has(q)) continue; const e = q.a === p ? q.b : q.a, v = [e.p[0] - p.p[0], e.p[1] - p.p[1]], c = (v[0] * d[0] + v[1] * d[1]) / dl / (Math.hypot(...v) || 1); if (c > bc) { bc = c; best = [q, e]; } } if (!best) return out; used.add(best[0]); out.push(best[1].p); [l, p] = best; } };
   return Q.flatMap((l) => { if (used.has(l)) return []; used.add(l); return [[...go(l, l.a).reverse(), l.a.p, l.b.p, ...go(l, l.b)]]; });
 }
-// a dashed line on top of another fills its gaps and reads as a heavy one: the nose of a step and its underside, one above the other. Where a line lies on a longer one it is left out
+// a dashed line on top of another fills its gaps and reads as a heavy one: the nose of a step and its underside, one above the other, or the two edges of a rounded nose. Where a line lies on a longer one, or closer to it than 0.42 in, it is left out (the faces of a pane of 1/2 in stay two)
 function once(L) {
-  const E = 0.04, len = (l) => l.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - l[i - 1][0], p[1] - l[i - 1][1]) : 0), 0), kept = [], out = [];
+  const E = 0.07, len = (l) => l.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - l[i - 1][0], p[1] - l[i - 1][1]) : 0), 0), kept = [], out = [];
   const on = (p, [a, b]) => { const dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy, u = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / q)) : 0; return Math.hypot(a[0] + dx * u - p[0], a[1] + dy * u - p[1]) < E; };
   for (const l of [...L].sort((a, b) => len(b) - len(a))) {
     let run = []; const mine = [], end = () => { if (run.length > 1) out.push(run); run = []; };
