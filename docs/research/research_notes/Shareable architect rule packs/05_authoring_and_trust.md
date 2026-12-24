@@ -1,9 +1,11 @@
 # How an architect who does not code can teach a tool their rules, and how a second architect comes to trust them
 
-**Read this first: how far to trust these notes.** Written 2026-12-23. **No source here was read in full.** This session's
-network settings refused every page and PDF tried (danieldavis.com, arxiv.org, hcrlab.cs.washington.edu, orbi.uliege.be,
-par.nsf.gov, mediatum.ub.tum.de, ucl.ac.uk). Everything comes from web-search extracts: abstracts, quoted passages and the
-search tool's own summaries of them. Labels:
+**Read this first: how far to trust these notes.** Written 2026-12-23, updated 2026-12-24. **Most sources were seen only as
+web-search extracts**: abstracts, quoted passages and the search tool's own summaries. The network settings refused danieldavis.com,
+hcrlab.cs.washington.edu, orbi.uliege.be, par.nsf.gov, mediatum.ub.tum.de and ucl.ac.uk. arXiv opened on 2026-12-24, so the main
+language-model and explanation claims were then checked against the papers. Labels:
+- **[read]**: the main text of the paper was read (not the appendices).
+- **[read in part]**: the abstract and the passages behind the claim were read.
 - **[extract]**: text or figure from the source itself, seen only in a search extract.
 - **[second-hand]**: the figure came from another paper or page describing the source.
 - **[recalled]**: from memory, not checked. These appear only under "Gaps".
@@ -15,8 +17,8 @@ Check any number marked [extract] or [second-hand] against the paper before it g
 2. The best-supported mix is: draw an example, tick what matters, then edit it as a **sentence with blanks** or a **small table**.
    No single route does it alone.
 3. A language model can draft rules from a handbook. Measured results are far too weak to use without a person checking.
-4. People follow explained advice more even when it is wrong. So trust should be built on **rooms that pass and fail**, a preview
-   and a visible difference, not on a friendly explanation.
+4. Explanations often make people follow wrong advice, and showing examples can do it too. They help when they make checking easy. So trust
+   should be built by having people **judge rooms themselves before seeing the verdict**, plus a preview and a visible difference.
 
 ## 1. How many architects author rules or definitions themselves, how well others reuse them, and why reuse fails
 
@@ -155,42 +157,51 @@ studies add that people get a few percent of entries wrong and are poor at spott
 
 ### Takeaway
 On real building code, the best measured match to an expert's encoding is about **71 to 77% F1** (a combined score for missed and
-invented parts), and it improved only slowly between 2024 and 2026. Better figures come from made-up data, or from systems where an
+invented parts). The lower end was read in the paper; the upper end is still an extract. F1 measures likeness to one expert's version,
+**not** the share of rules that are right, and nobody found here reports that share. Better figures come from made-up data, or from systems where an
 expert writes the interpretation and test cases first. A model may draft; it must not decide.
 
 ### Cited Findings
 | Work | Task and data | Result | Label |
 |---|---|---|---|
-| [Fuchs and others, 2024](https://arxiv.org/pdf/2407.21060) | GPT-3.5, few examples, building clauses to LegalRuleML | best about 71.1% F1; earlier trained model (T5) 68.4% | [extract] |
-| [Fuchs and others, 2024, second paper](https://www.ucl.ac.uk/bartlett/construction/sites/bartlett_construction/files/improving_the_semantic_parsing_of_building_regulations_through_intermediate_representations.pdf) | adding a simpler in-between form | F1 up by as much as 6.6% | [extract] |
-| [Wu, Malik, Roop and Amor, Automation in Construction, 2026](https://www.sciencedirect.com/science/article/pii/S0926580526005364) | New Zealand Building Code, four fine-tuned models, structured in-between form | **73.29 to 77.23% F1**; 80%+ when an expert writes the in-between form (an earlier preprint said 73.32 to 74.52%) | [extract] |
+| [Fuchs and others, 2024](https://arxiv.org/pdf/2407.21060) | GPT-3.5, about 30 examples, New Zealand Building Code clauses to LegalRuleML | best single method **71.1% F1**; **72.0%** when the model picks from three of its own attempts; random examples 53.5 to 60.6%; earlier trained model (T5) 68.4%. On the validation set, not a held-out test | [read] |
+| [Fuchs and others, 2024, second paper](https://www.ucl.ac.uk/bartlett/construction/sites/bartlett_construction/files/improving_the_semantic_parsing_of_building_regulations_through_intermediate_representations.pdf) | adding a simpler in-between form | F1 up by as much as 6.6% | [extract]; repeated by P4IR [second-hand] |
+| [Wu, Malik, Roop and Amor, Automation in Construction, 2026](https://www.sciencedirect.com/science/article/pii/S0926580526005364) | New Zealand Building Code, four fine-tuned models, structured in-between form | **73.29 to 77.23% F1**; 80%+ when an expert writes the in-between form (an earlier SSRN preprint said 73.32 to 74.52%) | [extract]; no arXiv version found |
 | [ARCEAK, 2025](https://arxiv.org/html/2501.14735v1) | finding the things a rule talks about | precision 0.631, recall 0.713; plain step-by-step prompting 0.042 and 0.020 | [extract] |
-| [ARCHER, 2026](https://arxiv.org/html/2607.25566v1) (Singapore's IMDA) | **expert-written** interpretations to checking code, ten real requirements, four model tiers, up to 30 rounds against tests | mean accuracy 0.468 rising to 0.850 with the full test-and-repair loop | [second-hand] |
-| [P4IR, 2026](https://arxiv.org/abs/2606.22402) | Singapore rules to code skeletons | errors in structure down by up to 21.3%, and in text by up to 41.0%, against its own baseline | [extract] |
+| [ARCHER, 2026](https://arxiv.org/html/2607.25566v1) (Singapore's IMDA) | **expert-written** interpretations to checking code; ten requirements; up to 30 rounds against an expert-labelled model; scored on a second model (270 labelled elements) | **0.850 is the average of four AI models, which ranged from 0.556 to 0.976**. The 0.468 baseline had no access to the labelled example | [read] |
+| [P4IR, 2026](https://arxiv.org/abs/2606.22402) | Singapore rules to code skeletons | errors in structure down by up to 21.3%, and in text by up to 41.0%, against its own baseline | [read in part] |
 | [Liu and others, 2023](https://www.ucl.ac.uk/bartlett/construction/sites/bartlett_construction/files/a_gpt-based_method_of_automated_compliance_checking_through_prompt_engineering.pdf) | GPT checking written specifications, **artificial** data | up to 91% accuracy; a second search did not show the figure again | [extract, weak] |
 | [TUM thesis, 2025](https://mediatum.ub.tum.de/download/1858909/1858909.pdf) | Ontario permit checks with a knowledge graph and Claude Sonnet | 82.35% accuracy, macro F1 0.673 | [extract] |
 
 These rows use different tasks and scores. **Do not rank them against each other.**
 
-- **How much can be a rule at all?** In a 2026 study of accessibility and fire clauses from the UK and Kazakhstan, 616 of 894 (69%) met
-  the authors' test for being formalised. The rest lacked measurable criteria. [extract] — [Buildings 16(11) 2052](https://doi.org/10.3390/buildings16112052)
+- **What the 0.850 does and does not show.** It does not measure a model reading a building code: experts first wrote each rule out as a
+  clear logic flow and labelled the correct answers. The authors do not count that effort, and say that how reliably experts can write and
+  audit these "remains to be studied". Scores use the best version each run produced, which may flatter them. [read] — [ARCHER](https://arxiv.org/pdf/2607.25566)
+- **F1 can mislead in both directions.** A reasonable alternative translation scored 37.1%, while one with logical errors scored 57.8%. The
+  authors say quality is still short of what checking needs and call for a "human-assisted workflow". [read] — [Fuchs and others](https://arxiv.org/pdf/2407.21060)
+- **How much can be a rule at all?** In a 2026 study of accessibility and fire clauses, 616 of 894 (69%) met the authors' test for being
+  formalised. **The average hides a wide spread:** UK 85% (accessibility) and 90% (fire), Kazakhstan 77% and 51%. The test was about structure, not
+  whether a rule runs. [extract]; no arXiv version found — [Buildings 16(11) 2052](https://doi.org/10.3390/buildings16112052)
 - **Failure types reported:** vague or context-dependent wording gives incomplete or wrong rules, and models invent plausible but wrong
   rules. [extract] — [Executable Governance for AI, 2025](https://arxiv.org/pdf/2512.04408)
 - Subjective wording such as "adequate" was named by regulators as a key obstacle. [extract] — [Fuchs and others, TUM, 2025](https://mediatum.ub.tum.de/doc/1782110/q3a2hqyaxrf4aagu0iqb0x8zu.2025_Fuchs_ChallengeOfACC.pdf)
-- ARCHER builds each rule alone, so conflicts between rules are not caught. [second-hand] — [ARCHER summaries](https://pith.science/paper/2607.25566)
+- ARCHER builds each rule alone, so conflicts between rules are not caught. [read] — [ARCHER](https://arxiv.org/pdf/2607.25566)
 - **Human review that authors recommend.** ARCHER: the expert writes the interpretation, then audits readable artefacts, while
-  engineers inspect the code. [second-hand] — [ARCHER](https://arxiv.org/html/2607.25566v1). Others ask for rigorous validation of
+  engineers inspect the code. [read] — [ARCHER](https://arxiv.org/pdf/2607.25566). Others ask for rigorous validation of
   every generated rule. [extract] — [arXiv 2512.04408](https://arxiv.org/pdf/2512.04408)
-- **Review by reading is weak.** 86 Python programmers judged statements written by a model about what code should do. They were right on
-  74% of the correct ones and only **49% of the wrong ones**, and were about equally confident either way (about 4 out of 5).
-  [extract] — [arXiv 2607.08885, preprint, July 2026](https://arxiv.org/abs/2607.08885)
-- In the same study explanations gave no overall benefit, and **poor explanations lowered accuracy while raising confidence** (3.99 to
-  4.25 out of 5). Experience did not help. [extract] — [arXiv 2607.08885](https://arxiv.org/html/2607.08885v1)
+- **Review by reading is weak.** 86 Python programmers judged statements written by a model about what code should do. They recognised
+  73.9% of the correct ones but only **49.0% of the wrong ones**, and were about equally confident either way (3.98 to 4.14 on a 0 to 5 scale).
+  Spotting a wrong one took longer (123 seconds, against 97 to wave it through). [read] — [arXiv 2607.08885, preprint, July 2026](https://arxiv.org/pdf/2607.08885)
+- In the same study explanations gave no overall benefit, not even accurate ones. **Incomplete** explanations gave lower accuracy than exact ones, and
+  higher confidence than no explanation (4.25 against 3.99). Experience did not help. [read] — [arXiv 2607.08885](https://arxiv.org/pdf/2607.08885)
+- Limits of that study: it is about code, not design; the statements came from older models (GPT-3.5 and GPT-4); and the 74 against 49
+  comparison was an unplanned finding. [read] — [arXiv 2607.08885](https://arxiv.org/pdf/2607.08885)
 
 ### Inferences
-- An F1 of 77% does not mean 77 of 100 rules are right. It scores matching pieces, so one wrong number or a dropped "unless" can sit
-  inside a high score. Whole-rule correctness is probably lower. None of the extracts report it.
-- "Approve these 20 rules" is the wrong review screen. The 49% result says people wave wrong ones through. Better: for each draft
+- An F1 of 77% does not mean 77 of 100 rules are right. It scores matching pieces against one expert's version. A wrong number can sit inside a
+  high score, and a good rule worded differently can score low. So the share of fully correct rules is **unknown**, not simply lower.
+- "Approve these 20 rules" is the wrong review screen. In the 49% study people waved about half of the wrong ones through. Better: for each draft
   show the source sentence beside it, and ask the architect to judge two rooms, one just inside and one just outside the limit.
 - ARCHER's gain came with **expert interpretation plus test cases**. That argues for Stroom's test rooms whether or not a model is used.
 - An office handbook may be harder than a code: shorter, more visual, more assumed. No measured result was found to confirm this.
@@ -231,7 +242,7 @@ show the rest by example. The missing part is usually **why, when, and when not*
   Asking for layer 1 alone (numbers) will feel like filling in a form about someone else's building. Start from the drawing.
 - What a second architect most needs, and will not get unless asked for: what the rule is for, where it stops applying, what to do when
   it cannot be met, and which numbers are firm and which are habit.
-- About three clauses in ten could not be formalised even in regulations. A pack needs an honest place for "notes the tool cannot check",
+- Even in regulations, a share of clauses could not be formalised: from about 1 in 10 (UK fire) to about half (Kazakhstan fire). A pack needs an honest place for "notes the tool cannot check",
   so they are neither lost nor mistaken for checks.
 
 ### Gaps
@@ -241,14 +252,23 @@ show the rest by example. The missing part is usually **why, when, and when not*
 ## 5. What helps a second person trust and adjust someone else's rules
 
 ### Takeaway
-Show what the rules **do** on real rooms, including your own, and let the person change them. Explanations alone raise trust without raising
-judgement. Too many low-value warnings teach people to ignore all of them.
+Show what the rules **do** on real rooms, including your own, and let the person change them. Explanations, and examples simply shown, can raise
+trust without raising judgement. They help when they make the answer quick to check. Too many low-value warnings teach people to ignore all of them.
 
 ### Cited Findings
 - **Explanations can mislead.** In a diabetes advice study, both rule-based and example-based explanations made people follow the advice more,
   **even when it was wrong**. Neither improved their decisions or helped them predict the system. The rule-based group felt they
-  understood it better. [extract]; 45 participants [second-hand] — [van der Waa and others, 2021](https://www.sciencedirect.com/science/article/pii/S0004370220301533)
-- **Cases near the line teach best.** People asked to teach a rule to others gave roughly equal numbers of passing and failing cases, many of the
+  understood it better. [extract]; 45 participants [second-hand]; no arXiv version found — [van der Waa and others, 2021](https://www.sciencedirect.com/science/article/pii/S0004370220301533)
+- **The same pattern in a larger study.** With 257 medical students, explanations raised accuracy by 6.3 points when the AI was right and
+  **lowered it by 4.9 points when it was wrong**. The net effect was still a small gain (3.3 points), because the AI was right 73% of the time.
+  [read in part] — [Khanna and others, preprint, 2025](https://arxiv.org/pdf/2512.08424)
+- **Examples can mislead too.** With 274 participants, explanations **containing examples** went with more reliance on wrong AI advice than no
+  explanation. Against explanations that only highlighted features, the difference was not clear. [read in part] — [Casolin and others, preprint, 2024](https://arxiv.org/pdf/2410.20067)
+- **Evidence the other way.** In a set of five maze studies (731 people in total), explanations **reduced** over-reliance when the task was hard and the explanation
+  made the answer easy to check. Written step-by-step explanations did not. The authors warn this was a low-stakes task with perfect explanations.
+  [read in part] — [Vasconcelos and others, 2023](https://arxiv.org/pdf/2212.06823)
+- Making people think before they see the AI's explanation cut over-reliance, but also cut reliance on correct advice. [second-hand] — [described in Vasconcelos and others](https://arxiv.org/pdf/2212.06823)
+- **People teach rules with cases near the line.** People asked to teach a rule to others gave roughly equal numbers of passing and failing cases, many of the
   failing ones being small edits of passing ones. [extract] — [Ouyang and Frank](https://arxiv.org/pdf/1711.09401)
 - 69.4% of students using a query-debugging tool agreed that small counterexamples helped them understand or fix a mistake. This is their
   opinion, not a measured gain. [extract] — [Explaining Wrong Queries Using Small Examples, 2019](https://arxiv.org/pdf/1904.04467)
@@ -262,6 +282,9 @@ judgement. Too many low-value warnings teach people to ignore all of them.
 
 ### Inferences
 - The medical and smart-home results come from other fields. They are the best measured evidence found, but Stroom has to test them with architects.
+- "Explanations increase over-reliance" is too strong as a general rule. Fairer: **they often do, and rarely fix it, unless they make checking cheap.**
+  A finding drawn on the plan (needed, measured, where) is cheap to check. A paragraph of reasons is not.
+- Pass and fail rooms are examples, so they carry the same risk if people only look at them. Ask for the person's own verdict **first**, then show the pack's.
 - Trust is not the goal. **Correct reliance** is: follow the rule when it fits, override it when it does not. Measure whether B can predict what the
   pack will say, not whether B likes it.
 - Overrides are useful information. A rule most people override is a bad rule or has the wrong scope, and its author would want to know.
@@ -307,7 +330,7 @@ This table applies the findings cited in sections 1 to 6. The judgements are min
 | (b) Forms and tables | Direct on reading: tables best of three (51 people) | A few percent wrong cells; checking finds 50 to 80% of them | **For anything that changes with number of people** |
 | (c) Sentences with blanks | Direct: 153- and 107-person studies of similar rules | Misread wording; vague templates | **The main way a rule is shown and edited** |
 | (d) Visual programming | Direct: 2,002 models; surveys | Specialists only; about half unreadable to others | No |
-| (e) Handbook drafted by a model | Direct, on codes only: about 71 to 77% F1 | Wrong or invented rules that read well | Later; always "draft" until tested on rooms |
+| (e) Handbook drafted by a model | Direct, on codes only: about 71 to 77% F1 (likeness to an expert's version, not share correct) | Wrong or invented rules that read well | Later; always "draft" until tested on rooms |
 | (f) Infer from corrections | Weak: simulated user | One edit has many possible causes | Later; as a question, never a silent change |
 
 ### Inferences
@@ -339,7 +362,8 @@ Everything below is a proposal based on the evidence above. All numbers in the e
 9. **Publish a version.** The front card reads, for example: "Home bathrooms, 1 to 6 people. 7 rules, 5 tested on rooms, 2 not tested, 3 notes." No score and no green badge.
 
 ### The second architect (the user)
-1. **Read the card and look at the rooms**: purpose, limits, author, version, then rooms that pass and rooms that fail, with the reason on each.
+1. **Read the card and look at the rooms**: purpose, limits, author, version, then a few rooms to **judge before the pack's verdict and
+   reason appear**.
 2. **Preview on their own plan before adding.** "4 bathrooms found. 3 can be checked. 1 has no number of people, so it is **not checked**. 2 would get advice." Nothing in the plan changes.
 3. **Add it.** The rules are advice, off until switched on, in their own count, and never move a wall.
 4. **Read a finding**: what was asked, what was measured, why, whose rule, which version, how well checked.
@@ -349,6 +373,7 @@ Everything below is a proposal based on the evidence above. All numbers in the e
 
 ### Rules for the screen that follow from the evidence
 - Four results, never two: **meets the rule, does not meet it, not checked, does not apply**. "Not checked" must never look like a pass.
+  ARCHER's experts likewise needed more than pass and fail: they also label "not applicable", "model incomplete" and "check by hand". [read] — [ARCHER](https://arxiv.org/pdf/2607.25566)
 - Show few findings, grouped by room. Heavy warning loads are overridden.
 - If a model drafts rules, put the source sentence beside each draft. It stays "draft, not checked" until a person has judged rooms for it. Do not offer "approve all".
 - A model's explanation must never be the only evidence for a rule.
@@ -392,5 +417,5 @@ architect rewrites most rules (packs are starting points, not shared standards);
 - "Trust" and "authoring" share one mechanism: saved rooms that pass and fail. They check the author's rule, explain it to the second person, and warn both when a new version behaves differently.
 
 ### Gaps
-- **Recalled, not checked:** the common advice that about five users find most usability problems; that LegalRuleML F1 compares pieces of a rule, not whole rules.
-- **To verify first if quoted publicly:** Davis (48% and 97.5%), Wu and others (73 to 77% F1), the 86-programmer study, Stals (51.5%), and Huysmans (tables best).
+- **Recalled, not checked:** the common advice that about five users find most usability problems.
+- **To verify first if quoted publicly:** Davis (48% and 97.5%), Wu and others (73 to 77% F1), the 69% of clauses, van der Waa, Stals (51.5%), and Huysmans (tables best).

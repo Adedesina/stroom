@@ -4,8 +4,8 @@
 US first (Ohio where state law matters); UK and EU noted where they differ.
 
 **How each source was checked (December 2026)**
-- **[R] read**: I read the source text itself. This covers Ohio statutes and rules (codes.ohio.gov) and the licence texts (from the SPDX licence list package, version 6.11.0).
-- **[E] extract**: I saw only a search extract or a search summary of the page. This session's network blocked opening most sites, including law.cornell.edu and copyright.gov. Quotations inside [E] items should be checked before they are published.
+- **[R] read**: I read the source text itself, in full or the passage relied on. This covers Ohio statutes and rules (codes.ohio.gov); the licence texts (SPDX licence list package, version 6.11.0); 17 USC 101, 102(b) and 120 and *Georgia v. Public.Resource.Org* (law.cornell.edu); the D.C. Circuit opinion in *ASTM v. Public.Resource.Org* (law.resource.org); and England's space standard (gov.uk). The last three groups were checked on 24 December 2026.
+- **[E] extract**: I saw only a search extract or a search summary of the page, because this session's network blocked opening most other sites. **This includes the April 2026 Third Circuit *UpCodes* ruling.** Quotations inside [E] items should be checked before they are published.
 - **[M] recalled**: from memory, no source opened.
 
 **Words used here**
@@ -23,7 +23,7 @@ A planning rule, a planning method and a list of numbers are mostly **not** prot
 ### Cited Findings
 
 **Ideas, methods, systems**
-- 17 USC 102(b): copyright does not extend to "any idea, procedure, process, system, method of operation" whatever form describes it [E] — [Justia, 17 USC 102](https://law.justia.com/codes/us/title-17/chapter-1/sec-102/)
+- 17 USC 102(b): "In no case does copyright protection for an original work of authorship extend to any idea, procedure, process, system, method of operation, concept, principle, or discovery, regardless of the form in which it is described, explained, illustrated, or embodied in such work" [R] — [Cornell LII, 17 USC 102](https://www.law.cornell.edu/uscode/text/17/102)
 - *Bikram's Yoga v. Evolation* (9th Cir. 2015): copyright in a book describing a system gave no rights over the system itself, and the 26-pose sequence was not protected as a compilation either. The court relied on 102(b) and *Baker v. Selden*. This is the closest analogy I found to "an architect's planning system" [E] — [Stanford Fair Use](https://fairuse.stanford.edu/case/bikrams-yoga-college-v-evolation-yoga)
 
 **Numbers and databases**
@@ -32,15 +32,17 @@ A planning rule, a planning method and a list of numbers are mostly **not** prot
 - **UK and EU differ.** A separate database right protects substantial investment in obtaining, verifying or presenting contents. The EU court held in *BHB v. William Hill* (2004) that investment in *creating* the data does not count [E] — [Court of Justice press release](https://curia.europa.eu/en/actu/communiques/cp04/aff/cp040089en.pdf). The UK right lasts 15 years [E] — [Press Gazette](https://pressgazette.co.uk/archive-content/database-right/)
 
 **Buildings, rooms and floor plans**
-- 17 USC 101: an architectural work includes "the overall form as well as the arrangement and composition of spaces and elements in the design, but does not include individual standard features" [E] — [Cornell LII, 17 USC 101](https://www.law.cornell.edu/uscode/17/usc_sec_17_00000101----000-.html)
+- 17 USC 101: an architectural work is "the design of a building as embodied in any tangible medium of expression, including a building, architectural plans, or drawings". It "includes the overall form as well as the arrangement and composition of spaces and elements in the design, but does not include individual standard features" [R] — [Cornell LII, 17 USC 101](https://www.law.cornell.edu/uscode/text/17/101)
 - Copyright Office Circular 41: standard configurations of spaces "such as a square bathroom or one-room cabin" are not protected, nor are functionally required elements [E] — [Circular 41](https://www.copyright.gov/circs/circ41.pdf)
 - *Intervest v. Canterbury* (11th Cir. 2008): floor plans are treated as compilations of common elements. Only the arrangement and coordination is protected. The defendant won [E] — [opinion copy, Harvard](https://cyber.harvard.edu/people/tfisher/IP/2008_Intervest.pdf). Followed in *Home Design Services v. Turner Heritage* (11th Cir. 2016) [E] — [Justia](https://law.justia.com/cases/federal/appellate-courts/ca11/15-11912/15-11912-2016-06-17.html)
 - *Zalewski v. Cicero* (2d Cir. 2014): rejected the compilation label and asks what originated with the author. The builders still won, because what was copied came from the colonial style, consumer expectations and house design generally [E] — [Justia](https://law.justia.com/cases/federal/appellate-courts/ca2/12-3448/12-3448-2014-06-05.html); [Finnegan](https://www.finnegan.com/en/insights/blogs/incontestable/second-circuit-rejects-labeling-architectural-works-as-compilations-focuses-on-originality.html)
 - *Designworks v. Columbia House* (8th Cir.): in 2021 the court held that the "pictures" exception in 17 USC 120(a) does not cover floor plans. In January 2025 it held that estate agents' floor plans were fair use [E] — [2021, Justia](https://law.justia.com/cases/federal/appellate-courts/ca8/19-3608/19-3608-2021-08-16.html); [2025 opinion](https://ecf.ca8.uscourts.gov/opndir/25/01/233402P.pdf)
-- 17 USC 120(b): a building's owner may alter or destroy it without the copyright owner's consent [E] — [Justia, 17 USC 120](https://law.justia.com/codes/us/title-17/chapter-1/sec-120/)
+- 17 USC 120 [R] — [Cornell LII, 17 USC 120](https://www.law.cornell.edu/uscode/text/17/120)
+    - (a) Once a building is **built**, and stands in or is ordinarily visible from a public place, its copyright does not stop others making or showing "pictures, paintings, photographs, or other pictorial representations" of it.
+    - (b) The building's owner may alter or destroy it, or authorize that, without the copyright owner's consent.
 
 **Text or software?**
-- A computer program is a set of statements or instructions used directly or indirectly in a computer to bring about a result [E] — [US Code, 17 USC 101](https://uscode.house.gov/us/usc/t17/s101/)
+- "A 'computer program' is a set of statements or instructions to be used directly or indirectly in a computer in order to bring about a certain result" [R] — [Cornell LII, 17 USC 101](https://www.law.cornell.edu/uscode/text/17/101)
 - The processes embodied in a program are not protected; the programmer's chosen expression is [E] — [Digital Law Online](https://digital-law-online.info/lpdi1.0/treatise9.html)
 
 **Who owns the architect's system in the first place?**
@@ -52,9 +54,11 @@ A planning rule, a planning method and a list of numbers are mostly **not** prot
 - Ohio defines a trade secret to include a "design, process, procedure, formula, pattern, compilation, program, device, method, technique". It must have economic value from not being generally known, **and** be the subject of reasonable efforts to keep it secret [R] — [Ohio Revised Code 1333.61](https://codes.ohio.gov/ohio-revised-code/section-1333.61)
 
 **Private standards adopted into law**
-- *Georgia v. Public.Resource.Org* (2020, 5 to 4): annotations written by an arm of the legislature cannot be copyrighted. It did not decide the position of private standards that are adopted into law [E] — [Supreme Court opinion](https://www.supremecourt.gov/opinions/19pdf/18-1150_7m58.pdf); [Congressional Research Service](https://www.congress.gov/crs-product/R47656)
-- *ASTM v. Public.Resource.Org* (D.C. Cir., 12 September 2023): **non-commercial** posting of standards incorporated into law is fair use [E] — [Justia](https://law.justia.com/cases/federal/appellate-courts/cadc/22-7063/22-7063-2023-09-12.html); [Husch Blackwell](https://www.huschblackwell.com/newsandinsights/dc-circuit-court-holds-non-commercial-use-of-industry-standards-incorporated-into-law-is-fair-use)
-- *ASTM v. UpCodes* (3d Cir., 7 April 2026, 172 F.4th 253): a **for-profit** site's publication of incorporated standards is *likely* fair use. This was a ruling on a preliminary injunction, not a final decision [E] — [opinion](https://www2.ca3.uscourts.gov/opinarch/242965p.pdf); [LawNext](https://www.lawnext.com/2026/04/third-circuit-rules-that-upcodes-publication-of-incorporated-building-standards-is-likely-fair-use.html)
+- *Georgia v. Public.Resource.Org* (27 April 2020, 5 to 4): judges and legislators cannot be the "author" of what they write in their official duties, so Georgia's official annotations are not protected. The Court said the rule "does not apply, however, to works created by government officials (or private parties) who lack the authority to make or interpret the law" [R] — [opinion, Cornell LII](https://www.law.cornell.edu/supremecourt/text/18-1150). The opinion does not discuss private standards adopted into law [R]. The Congressional Research Service treats that question as left open [E] — [CRS](https://www.congress.gov/crs-product/R47656)
+- *ASTM v. Public.Resource.Org* (D.C. Cir., 12 September 2023, No. 22-7063) [R] — [opinion](https://law.resource.org/pub/us/cfr/regulations.gov.astm.appeal2/D.C.%20Cir.%2022-07063%20dckt%20_000%20filed%202023-09-12.2.pdf)
+    - Held: "the non-commercial dissemination of such standards, as incorporated by reference into law, constitutes fair use".
+    - **The limit matters.** The trial court found 184 of 217 standards fair use, 32 not, and one in part. In short, posting standards that had **not** been incorporated into law was infringement. Public Resource did not appeal that part.
+- *ASTM v. UpCodes* (3d Cir., 7 April 2026, 172 F.4th 253): a **for-profit** site's publication of incorporated standards is *likely* fair use. This was a ruling on a preliminary injunction, not a final decision. **Still an extract: I did not find the opinion on any site open to this session, so I have not read it** [E] — [opinion](https://www2.ca3.uscourts.gov/opinarch/242965p.pdf); [LawNext](https://www.lawnext.com/2026/04/third-circuit-rules-that-upcodes-publication-of-incorporated-building-standards-is-likely-fair-use.html)
 - *ICC v. UpCodes* (S.D.N.Y., 17-cv-6261): in 2020 the court treated adopted code text as likely public domain, but left the redlined versions and other facts open [E] — [Copyright Office summary](https://www.copyright.gov/fair-use/summaries/intlcodecouncil-upcodes-sdny2020.pdf). The docket was still active on 8 September 2026 and I found no verdict or settlement [E] — [CourtListener docket](https://www.courtlistener.com/docket/6140385/international-code-council-inc-v-upcodes-inc/)
 - The Pro Codes Act would let standards bodies keep copyright in adopted standards if they are posted free. It was reintroduced as [S.4145](https://www.congress.gov/bill/119th-congress/senate-bill/4145) (19 March 2026) and [H.R.4072](https://www.congress.gov/bill/119th-congress/house-bill/4072). I found no sign that either had left committee [E]
 
@@ -73,7 +77,7 @@ A planning rule, a planning method and a list of numbers are mostly **not** prot
 
 - **A competitor can lawfully restate a pack's rules in new words.** Payment therefore buys convenience, updates, trust and support, not exclusivity.
 - **Contracts reach further than copyright, but only between the parties.** Terms of use can bind a buyer. They do not bind a stranger who receives the numbers.
-- **Building-code numbers: state the number, cite the section, write the sentence in your own words.** Do not paste code tables or text. The 2023 and 2026 rulings help, but one covers non-commercial use and the other is preliminary.
+- **Building-code numbers: state the number, cite the section, write the sentence in your own words.** Do not paste code tables or text. The 2023 and 2026 rulings help, but one covers non-commercial use and the other is preliminary. Neither helps with private design guides that no law has adopted.
 - **Many architects will not own the system they want to publish.** If it was developed on the job, their firm probably does. Every publishing step needs "I own this, or have permission".
 
 ### Gaps
@@ -97,6 +101,7 @@ No new licence is needed. A pack can carry a different licence per part: **CC BY
 - **CC0** gives up copyright but not patents or trade marks, and is "as-is" [R] — [CC0 text](https://spdx.org/licenses/CC0-1.0.html)
 - **MIT** requires only that the copyright and permission notice stays in copies [R] — [MIT text](https://spdx.org/licenses/MIT.html). **Apache-2.0** also requires changed files to say so, carries NOTICE text forward, and grants a patent licence [R] — [Apache-2.0 text](https://spdx.org/licenses/Apache-2.0.html)
 - **Open Government Licence v3.0** allows commercial use and adaptation with a source credit. It excludes third-party rights and any suggestion of endorsement, is "as is", and states that it is compatible with CC BY 4.0 [R] — [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+- **England's space standard is under this licence.** The nationally described space standard page says "© Crown copyright 2015. This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated", and warns that any third-party material needs its owner's permission [R] — [gov.uk](https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard)
 - **Mixing already happens.** WikiHouse Skylark files are CC BY-SA 4.0 [E] — [Skylark repository](https://github.com/wikihouseproject/Skylark). A third-party mirror of WikiHouse files records that each file keeps its own licence, with some older parts under MPL-2.0 or GPL [E] — [Applied Commons release](https://github.com/karlsullivan/Applied-Commons/releases/tag/designs-c155-wikihouse)
 - Figma Community's default for free resources is CC BY 4.0, and creators can add or substitute their own terms [E] — [Figma help](https://help.figma.com/hc/en-us/articles/360042296374-Figma-Community-copyright-and-licensing)
 
@@ -120,7 +125,7 @@ No new licence is needed. A pack can carry a different licence per part: **CC BY
 **Open is a one-way door.** A person who received a CC BY version keeps those rights. Authors must see this before publishing.
 
 ### Gaps
-- I could not confirm that the England "nationally described space standard" page itself is under the OGL. Government licensing policy makes OGL the default for Crown bodies [E] — [UK Government Licensing Framework](https://nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/). Check the page footer before shipping a pack. London and private standards may be under different terms.
+- London, Scottish, Welsh and private housing standards may be under other terms. Check each one before shipping a pack.
 - I saw no LICENSE file at Stroom's repository root (checked 23 December 2026). Contributors will ask what covers the engine itself.
 
 ---
@@ -135,7 +140,11 @@ On a sealed building, the architect of record answers first, and a downloaded ru
 **Ohio: the architect of record**
 - An architect shall not sign or seal work "for which he or she does not have direct professional knowledge and direct supervisory control". The only exception is for registered consultants' portions that the architect has reviewed, coordinated and intends to be responsible for [R] — [Ohio Administrative Code 4703-3-07(E)(1)](https://codes.ohio.gov/ohio-administrative-code/rule-4703-3-07)
 - An architect may stamp documents "only if the architect was the author … or was in responsible charge of their preparation" [R] — [OAC 4703-3-01(C)](https://codes.ohio.gov/ohio-administrative-code/rule-4703-3-01)
-- **Directly relevant to shared layouts:** in deciding who authored a design, Ohio's board may look at whether "both the diagrammatic organization and the specific layout" are substantially the same as another architect's design, and whether the architect had access to it [R] — [OAC 4703-3-10, in chapter 4703-3](https://codes.ohio.gov/ohio-administrative-code/chapter-4703-3)
+- **Directly relevant to shared layouts:** OAC 4703-3-10, "Authorship and control". To decide whether an architect "is the author, actual architect, or person in responsible charge" of a design, Ohio's board "may review evidence concerning, but not limited to" eight factors [R] — [OAC 4703-3-10](https://codes.ohio.gov/ohio-administrative-code/rule-4703-3-10)
+    - Factor 1: "Whether both the diagrammatic organization and the specific layout of the work produced by a registered architect are the same or substantially the same as in a design by another registered architect".
+    - Other factors include access to the other architect's work, whether the differences are "trivial", and whether an expert would conclude it was copied.
+    - **What it does not say:** it lists evidence the board may weigh. It does not ban reuse, set a penalty, or mention permission, licences or prototype designs. My reading is that the risk to a licence comes from the sealing rules above **[LAWYER]**.
+    - The version shown took effect on 9 November 2009. Its five-year review date, 30 November 2026, has just passed, so check for a revision.
 - Plans submitted for approval need an architect's or engineer's seal, **except** one-, two- and three-family houses [R] — [ORC 3791.04](https://codes.ohio.gov/ohio-revised-code/section-3791.04); [ORC 3781.06](https://codes.ohio.gov/ohio-revised-code/section-3781.06). Unlicensed people may draw those houses [R] — [ORC 4703.18(C)](https://codes.ohio.gov/ohio-revised-code/section-4703.18)
 - An architectural contract must state who owns the documents or how they may be reused [R] — [OAC 4703-3-09(A)(6)](https://codes.ohio.gov/ohio-administrative-code/rule-4703-3-09)
 

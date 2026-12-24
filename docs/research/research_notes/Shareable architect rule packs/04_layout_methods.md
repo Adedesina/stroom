@@ -1,15 +1,15 @@
 # Layout methods: how rules are declared, and which solvers can use them in a browser
 
-**Date:** 2026-12-23.
+**Date:** 2026-12-23. Four papers checked at source on 2026-12-24.
 
 **How each finding is marked**
-- **[READ]**: I read the source code, package file or repository text itself.
+- **[READ]**: I read the source code, package file, repository text or paper itself.
 - **[PAGE]**: I read a web page through a tool that summarises it. Facts are likely right, wording is not exact.
 - **[EXTRACT]**: seen only as a search-engine extract. The paper itself was not opened.
 - **[RECALLED]**: from memory, to verify.
 - **[MEASURED]**: my own timing test, described under "Test set-up" in the room section.
 
-**Main limit of these notes.** This session's network settings block arxiv.org, paulmerrell.org, cmu.edu, thecvf.com, archive.ymsc.tsinghua.edu.cn, doc.arcgis.com and docs.minizinc.dev. **No academic paper was read in full.** Everything about papers is an extract. The strongest evidence here is source code on GitHub, npm package contents, and the measurements. If arxiv.org is allowed, read FloorOpt (2612.15330) first, then "Spatial Precedent as Generative Resource" (2612.00528).
+**Main limit of these notes.** Only four papers were opened: FloorOpt (2612.15330) and "Spatial Precedent as Generative Resource" (2612.00528) in full, and the parts of Infinigen Indoors (2406.11824) and Holodeck (2312.09067) about constraints, solver and evaluation. **Every other paper is still an extract**, including Merrell, Make it Home, Peng, Duarte, Graph2Plan and Co-Layout. On 23 December the session blocked paulmerrell.org, cmu.edu, thecvf.com, archive.ymsc.tsinghua.edu.cn, doc.arcgis.com and docs.minizinc.dev; they were not retried.
 
 ## 1. Which rule representations have worked, and what does one rule look like?
 
@@ -37,13 +37,18 @@ The best model to copy is Infinigen Indoors: a **named list of hard constraints 
 - What it can say: counts and ranges; "against wall", "on top of", "shares an edge", "is a neighbour of"; distance; clear space in front (`accessibility_cost`); facing (`focus_score`); alignment; free floor area; symmetry; volume. [READ] — [geometry.py](https://github.com/princeton-vl/infinigen/blob/main/src/infinigen/core/constraints/constraint_language/geometry.py), [relations.py](https://github.com/princeton-vl/infinigen/blob/main/src/infinigen/core/constraints/constraint_language/relations.py)
 - Hard and soft: hard rules are true or false. Soft rules are numbers added up, each with a `weight`. `hinge(low, high)` means "no cost inside this range". [READ] — [home.py](https://github.com/princeton-vl/infinigen/blob/main/src/infinigen_examples/constraints/home.py)
 - Because rules have names, a user can run only some of them by name (`consgraph_filters=["counter","sink"]`). [READ] — [HelloRoom.md](https://github.com/princeton-vl/infinigen/blob/main/docs/source/HelloRoom.md)
-- It is slow: another paper reports 50.85 minutes on average per indoor scene on 4 Xeon Gold 5320 processors. [EXTRACT] — [arXiv 2504.16930](https://arxiv.org/html/2504.16930v2)
+- The paper gives separation as a main contribution: it "separates constraint specification from constraint solving", so a user can state goals "without worrying about implementation". [READ] — [arXiv 2406.11824](https://arxiv.org/pdf/2406.11824)
+- Its worked example has 11 hard constraints and 25 score terms. The full home set has 105 hard and soft constraints, 9 of them for bathrooms. The authors say about 15 lines of Python per room type. [READ] — [arXiv 2406.11824](https://arxiv.org/pdf/2406.11824)
+- The language **bans ordinary loops and if-statements** on purpose. That lets the system reason about the rules, for example "all chairs go near tables, and there is at least one chair, so there must be a table". [READ] — [arXiv 2406.11824](https://arxiv.org/pdf/2406.11824)
+- It is slow: 2,281 seconds (about 38 minutes) on average over 20 scenes at 5,000 solver steps. The table gives no unit; seconds fits its own "100 min." row (6,081). The authors call the solver a baseline, "not optimal in any sense". [READ] — [arXiv 2406.11824](https://arxiv.org/pdf/2406.11824). Another paper reports 50.85 minutes per scene. [EXTRACT] — [arXiv 2504.16930](https://arxiv.org/html/2504.16930v2)
 
 **Holodeck (CVPR 2024): a very small relation vocabulary**
 - One rule is one line of text: `coffee table-0 | middle | near, sofa-0 | in front of, sofa-0 | center aligned, sofa-0 | face to, sofa-0`. [READ] — [prompts.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/prompts.py)
-- The whole vocabulary is about ten words: edge, middle, near, far, in front of, around, side of, left of, right of, center aligned, face to. "Near" is defined as 50 to 150 cm. [READ] — [prompts.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/prompts.py)
-- The weights are **inside the solver**, per type of relation (global 1.0; relative, direction and alignment 0.5; distance 1.8), so a rule author cannot say how much one rule matters. "Edge" is treated as hard. [READ] — [floor_objects.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/floor_objects.py)
-- The solver is a depth-first search on a grid with a 30-second limit. When a piece has no place, it saves the partial layout and carries on. [READ] — [floor_objects.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/floor_objects.py)
+- The whole vocabulary in the code is 11 words: edge, middle, near, far, in front of, around, side of, left of, right of, center aligned, face to. "Near" is defined as 50 to 150 cm. [READ] — [prompts.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/prompts.py). The paper counts ten types in five groups, with a slightly different list. [READ] — [arXiv 2312.09067](https://arxiv.org/pdf/2312.09067)
+- The weights are **inside the solver**, per type of relation (global 1.0; relative, direction and alignment 0.5; distance 1.8), so a rule author cannot say how much one rule matters. [READ] — [floor_objects.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/floor_objects.py)
+- **Whether a rule is hard or soft depends on which solver runs.** The paper says all relations are soft and only collisions and room limits are hard. Its second solver (integer programming) makes every relation hard except near and far. The code of the first solver treats "edge" as hard, which differs from the paper. [READ] — [arXiv 2312.09067](https://arxiv.org/pdf/2312.09067), [floor_objects.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/floor_objects.py)
+- **Evidence that relation rules work:** people ranked four versions of the same rooms. Average rank score (higher is better): relation rules 0.706, everything along the walls 0.645, random 0.369, positions given directly by a language model 0.364. In kitchens, "along the walls" did just as well (0.655 against 0.654). [READ] — [arXiv 2312.09067](https://arxiv.org/pdf/2312.09067)
+- The solver is a depth-first search on a grid with a 30-second limit. When a piece has no place, the code saves the partial layout and carries on. [READ] — [floor_objects.py](https://github.com/allenai/Holodeck/blob/main/ai2holodeck/generation/floor_objects.py). One room takes about 3 minutes in all on an M1 MacBook, including language-model calls. [READ] — [arXiv 2312.09067](https://arxiv.org/pdf/2312.09067)
 
 **Merrell et al. 2011 and Make it Home 2011: weighted design guidelines**
 - Merrell: interior design guidelines become terms in a density function; pieces the user places by hand become constraints; a sampler offers suggestions. This is very close to Stroom's "ghost" idea. [EXTRACT] — [Stanford project page](https://graphics.stanford.edu/projects/furniture/)
@@ -92,30 +97,34 @@ The best model to copy is Infinigen Indoors: a **named list of hard constraints 
 | Patterns | context, problem, solution | Explaining why | Not computable alone | Use as the rule's text |
 
 - **Checking and generating are different abilities.** Constraints do both. Grammars and split rules mainly generate. Stroom checks what a person drew, so constraints have to be the base.
-- **Weights must belong to the rule, not to the solver.** Holodeck shows the problem: change the solver and the architect's priorities change too.
-- **Do not store rules as code.** Infinigen and SceneMotifCoder use Python. Stroom blocks `eval` and `new Function`, and running a stranger's code is unsafe. A pack should be JSON that uses a fixed list of rule types.
+- **Weights, and hard or soft, must belong to the rule, not to the solver.** Holodeck shows the problem: change the solver and the same rule changes from soft to hard.
+- **Do not store rules as code.** Infinigen and SceneMotifCoder use Python, though Infinigen already bans free control flow so that rules can be reasoned about. Stroom blocks `eval` and `new Function`, and running a stranger's code is unsafe. A pack should be JSON that uses a fixed list of rule types.
 - **Duarte's three parts match the brief's three layers closely**: description grammar (requirements), shape grammar (layouts), heuristics (strategy). This supports the three-layer frame.
 
 ### Gaps
-- Exact formulas and weights in Merrell and in Make it Home: papers blocked.
-- How long it takes an architect to write a grammar or rule set: no figure found.
+- Exact formulas and weights in Merrell and in Make it Home: papers not opened.
+- How long it takes an architect to write a grammar or rule set: no figure found. Infinigen gives only a size, about 15 lines per room type.
 - No evidence found of any of these rule sets being shared between practices.
 
 ## 2. How can a known good plan be adapted to a new outline?
 
 ### Takeaway
-Keep the plan's topology fixed, change only dimensions within declared ranges, and switch to another variant when the range runs out. Old and new work points this way, but I found **no strong comparative evidence** on quality.
+Keep the plan's topology fixed, change only dimensions within declared ranges, and switch to another variant when the range runs out. This is **my recommendation, supported in part**: the newest paper shows that a plan adapts well only to a similar outline, but it bends the plan rather than using declared ranges. I found **no evidence on design quality** and no comparison between methods.
 
 ### Cited Findings
 - **Deformable templates** (Peng, Yang, Wonka 2014): templates tile a domain with no gaps or overlaps. First a discrete step picks approximate positions, then a continuous step refines the shapes. It uses the Gurobi solver. One example fills a pentagon-shaped building with rooms, all connected to the elevators by one corridor. [EXTRACT] — [Bath repository copy](https://purehost.bath.ac.uk/ws/files/153552153/layoutTemplates_sig14.pdf), [ACM](https://dl.acm.org/doi/10.1145/2601097.2601164)
 - **Case-based design, 1990s**: CADRE changed dimensions first and topology second. SEED-Layout added, removed or changed units, only for rectangles, and stressed that adaptation should be **interactive**. FABEL used generate-and-test and constraints. [EXTRACT] — [review of building design applications](https://www.researchgate.net/publication/220306676_Case-based_design_A_review_and_analysis_of_building_design_applications), [AI EDAM review](https://www.cs.auckland.ac.nz/~ian/papers/cbr/aiedam.pdf)
-- **Retrieve then adapt, 2026**: takes similar plans from 80,000 (RPLAN) and fits them to a drawn boundary. Closer matches adapted better. [EXTRACT] — [arXiv 2612.00528](https://arxiv.org/pdf/2612.00528)
-- A third-party explainer says that in 100 tests the mean adaptation score was 0.883 and 90 plans scored at least 0.80. **Not checked against the paper**, and the score is the authors' own. [EXTRACT] — [arxivlens](https://arxivlens.com/explained/spatial-precedent-as-generative-resource-a-retrieval-and-adaptation-framework-for-residential-floor-plan-design-9346-3869734)
+- **Retrieve then adapt, 2026** ("Spatial Precedent as Generative Resource"): finds similar plans among 80,791 (RPLAN) by outline, entrance and room counts, then fits the chosen one to the new boundary. Search took 73 ms on an Apple laptop. [READ] — [arXiv 2612.00528](https://arxiv.org/pdf/2612.00528)
+- How it adapts: bend the whole plan with walls still joined, straighten the walls, rebuild rooms as rectangles at roughly their old size, then **give all leftover space to the living room**. There are no declared ranges or architect's rules. [READ] — [arXiv 2612.00528](https://arxiv.org/pdf/2612.00528)
+- Result: mean score 0.883 over 100 plans, 90 of them at 0.80 or more; 0.875 without nine exact duplicates. Room areas held least well (0.808). Quality fell steadily once the match was too distant (above about 0.70 on their scale). [READ] — [arXiv 2612.00528](https://arxiv.org/pdf/2612.00528)
+- **What that score does not show:** it measures how close the result stays to the source plan, not how good the plan is. The test outlines came from the same dataset, they were its first 100 plans, and no designers were asked. The authors say all this, and say the method weakens on strongly non-convex outlines, where "a topology-preserving strategy would be more appropriate". [READ] — [arXiv 2612.00528](https://arxiv.org/pdf/2612.00528)
+- **Hidden faults:** because the living room absorbs the remainder, a room that is too small or an unusable sliver "leaves no visible gap in the drawing". They added a separate geometry check to find such faults. [READ] — [arXiv 2612.00528](https://arxiv.org/pdf/2612.00528)
 - **Graph2Plan** also retrieves a plan's room graph, moves the nodes inside the new boundary, and lets the user edit before a network draws the plan. [EXTRACT] — [arXiv 2004.13204](https://arxiv.org/pdf/2004.13204)
 - **Dimension-only solving**: linear programming was used to size a fixed rectangular arrangement around 1989; area is handled by approximating it with linear limits. [EXTRACT, poor scan] — [ACM paper](https://dl.acm.org/doi/pdf/10.1145/74382.74403)
 
 ### Inferences
-- "Closest case adapts best" means a unit pack should hold **several variants, each with the range of widths and depths it was designed for**. The tool picks the variant that fits, then stretches it. That is safer than stretching one plan far.
+- "Closest case adapts best" means a unit pack should hold **several variants, each with the range of widths and depths it was designed for**. The tool picks the variant that fits, then stretches it. That is safer than stretching one plan far. The declared range is my addition; the paper uses a distance cut-off instead.
+- Never let one room silently absorb the leftover space. Give every room a range, and report when one is broken.
 - Dimension-only solving is a small problem on a 6-inch grid. A unit of 6 to 10 rooms has only a few movable lines in each direction. Kiwi (section 5) can keep strong and weak preferences while a wall is dragged, but its results are not snapped to the grid and it cannot choose between variants.
 - Area is width times depth, so it is not linear. Fix one direction first, or try every depth on the grid.
 
@@ -175,11 +184,16 @@ Keep the plan's topology fixed, change only dimensions within declared ranges, a
 ## 4. Unit and perimeter scale: placing units round a building
 
 ### Takeaway
-Laying units along a facade is close to a one-dimensional problem, and dynamic programming solves it exactly and quickly. The closest published method, FloorOpt (December 2026), uses it, with integer programming as the fallback. Core and corridor position should be tried separately, as a short list of options.
+Laying units along a facade is close to a one-dimensional problem, and dynamic programming solves that simplified problem exactly and quickly. FloorOpt (December 2026), the closest published method I found, uses it **only for straight strips with one unit type**, or for candidate sets that pass a check; mixed types normally go to integer programming. Core and corridor position should be tried separately, as a short list of options.
 
 ### Cited Findings
-- **FloorOpt** (preprint, 9 December 2026) treats a whole floor as one problem. It combines a limited set of access options, **dynamic programming or integer programming to choose unit outlines**, then room refinement, with feedback when a unit's rooms cannot be built. [EXTRACT] — [arXiv 2612.15330](https://arxiv.org/abs/2612.15330)
-- It uses integer programming when unit types are mixed or when the simpler interval method cannot cover the facade. One example is a stepped outline with three cores. A table lists 21/21 authored cases and 10/10 real outlines, but the extract does not say what was counted. [EXTRACT] — [arXiv PDF](https://arxiv.org/pdf/2612.15330)
+- **FloorOpt** (preprint, 9 December 2026) treats a whole floor as one problem: a short list of access options, then a choice of unit outlines, then rooms. If a unit's rooms cannot be built, it goes back and tries another cut, a limited number of times. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
+- **How a unit type is declared:** a count, an allowed area range (hard), a target area and a list of room types. A target breadth is scored. The weights in the scoring are "engineering choices, not architectural norms" and are fixed in the method. It describes **no rule about which unit types sit side by side or take a corner**; its cost is added up unit by unit. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
+- **How units are placed:** the access side is cut into stations; each candidate unit covers a run of whole stations and has a cost; the program picks candidates that cover everything once and match the counts. Dynamic programming is used for one unit type with no fixed entrances. Mixed types, or a strip that cannot be covered, use integer programming. A second dynamic program can track several types, but only after a check that it matches. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
+- **Core, corridor and depth are all handled.** Cores are supplied, or generated with an access option. Corridors can be straight, bent, branched or ring-shaped. Outlines may be concave, angled or vary in depth; depth is scored as part of a unit's shape. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
+- **Sizes tested:** 21 authored outlines and 10 real ones for unit outlines, all with the exact number of apartments and full coverage; 20 hotel floors (109 to 1,267 m2, up to 41 guest units and 125 rooms); 20 residential floors (4 to 8 apartments, 368 to 672 m2). A separate study asked for 12, 24, 36 or 48 units on 80 floors. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
+- **Run times:** no end-to-end time is published; the authors say their timing records are incomplete. Partial figures: choosing units took 42.3 s in total over its test pools with integer programming and 19.3 s with the checked dynamic program (13 of 16 pools passed the check), but only 7 pools got faster and the whole process did not. Building candidates and rooms stays a large share of the work. The room stage took 0.2 to 0.9 s for 12 to 22 hotel rooms. It runs in Python (SciPy), not in a browser. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
+- **A rule nobody wrote was not followed.** Only 17 of 106 homes gave every bedroom a private route to a bathroom, against 94 of 106 for a language-model agent. The method did not require it. Human raters preferred FloorOpt on 15 of 20 hotels but only 9 of 20 residential floors. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
 - **US patent 11727173** describes placing zones first, then repeatedly adding whichever unit type is furthest below its target share. That is a greedy method, not an exact one. [EXTRACT] — [patent](https://patents.justia.com/patent/11727173). The legal side is for another researcher.
 - **Integer programming for whole floors is heavy.** An office planning study solved only small to medium cases close to optimally. [EXTRACT] — [arXiv 2107.05036](https://arxiv.org/pdf/2107.05036)
 - Co-Layout (2025) has thousands of integer variables and solves a coarse grid first, then a fine one. [EXTRACT] — [arXiv 2511.12474](https://arxiv.org/html/2511.12474v1)
@@ -196,14 +210,15 @@ Laying units along a facade is close to a one-dimensional problem, and dynamic p
 - **Limits:** rectangle only, single depth, no core or corridor, and the join where the loop closes was not checked. Median of 5 runs, same machine as above.
 
 ### Inferences
-- Placement strategy can be plain data: **width range per type, which types may take a corner, neighbour preferences, target mix**. No code is needed.
+- Placement strategy can be plain data: **count, area range, width range and room list per type, which types may take a corner, neighbour preferences, target mix**. No code is needed. FloorOpt supports counts, area ranges, a target breadth and room lists. Corner and neighbour rules are my addition, shown only in my own test.
 - The three best results differed only by 6 inches in a few widths. Keep one result per *order of units*, then adjust widths.
-- Try a handful of core and corridor options, solve the facade for each, and compare. This is also how the FloorOpt extract describes access.
+- Try a handful of core and corridor options, solve the facade for each, and compare. FloorOpt does the same with its short list of access options.
+- My test tracked several unit types in one dynamic program. This is like FloorOpt's second, checked version, not its basic one. It stays fast only while there are few types: the work grows with the product of the unit counts.
 - A wavy perimeter, like the one in Stroom's test tower, can be measured as length along the facade. Depth and tight curves then need their own check.
 
 ### Gaps
-- No published run times found for perimeter packing. FloorOpt's timing section was not visible.
-- I found no academic source on dynamic programming for apartments apart from FloorOpt.
+- No published end-to-end run time found for perimeter packing, FloorOpt included.
+- FloorOpt is the only academic source I found that uses dynamic programming for apartments. It cites others that arrange flats and cores with genetic algorithms and learned agents (Automation in Construction 2023 and 2025); I did not open them.
 
 ## 5. Which solvers can run in the browser?
 
@@ -261,6 +276,7 @@ To explain failure, find a **minimal conflict set**: the smallest group of rules
 - There is an open bug: CP-SAT can blame something that was never an assumption. The proposed fix was still open in December 2026. [PAGE] — [or-tools PR 5539](https://github.com/google/or-tools/pull/5539)
 - **HiGHS** can look for a conflicting subset, but only for linear problems or the relaxed version of an integer one, so it can miss conflicts caused by whole-number choices. [READ] — [highs-js types](https://github.com/ERGO-Code/highs-js)
 - **MiniZinc's FindMUS** lists conflicting constraints and shows the names given to them. [EXTRACT] — [handbook](https://docs.minizinc.dev/en/stable/find_mus.html). The word "findmus" does not appear in the browser package's WASM or data files, so it is probably not included. [READ]
+- FloorOpt records why a stage failed and says plainly that "finite search cannot prove continuous infeasibility". It does not name a conflicting set of rules. [READ] — [arXiv 2612.15330](https://arxiv.org/pdf/2612.15330)
 - No source found applies conflict sets to furniture or floor plans.
 
 **My conflict test [MEASURED]**
@@ -275,7 +291,7 @@ To explain failure, find a **minimal conflict set**: the smallest group of rules
 - **Named rules make explanations possible.** A rule needs an ID, plain text and a source. Then a failure can read: "No layout fits. 'Clear space in front, 24 in' (from this pack) conflicts with toilet + basin + tub in 5 x 8 ft. Try 12 in at the tub, or remove one piece."
 - The conflict found depends on the order in which rules are removed. Say "one reason is", never "the reason is".
 - To explain a placement, show the rules that decided it: "basin here: near the door; same wall as the toilet". Also useful is the best rejected alternative and the rule it lost on.
-- If annealing finds nothing, that is **not** proof that nothing fits. Only a full search or a solver may say "no layout fits". Otherwise say "none found in the time allowed". This protects the rule against false green ticks.
+- If annealing finds nothing, that is **not** proof that nothing fits. Only a full search or a solver may say "no layout fits", and even then only "on the 6-inch grid, with these pieces and rules". Otherwise say "none found in the time allowed". This protects the rule against false green ticks.
 
 ### Gaps
 - Conflict search was timed only on small rooms of 3 to 4 pieces. A large room that nearly fits could be much slower.
@@ -291,8 +307,8 @@ Use **one JSON rule format of named, sourced rules** for all three layers. Add t
 | Layer | Representation | Method | Closest precedent |
 |---|---|---|---|
 | 1. Requirements | Named hard rules and weighted soft rules, from a fixed list of rule types | Check directly | Infinigen Indoors |
-| 2. Layouts that adapt | Variants with fixed topology, each with a valid range of width and depth; rooms start and end within margins | Pick a variant, then solve dimensions | Peng 2014; Habraken; CADRE |
-| 3. Placement strategy | Width range per unit type, corner permission, neighbour costs, target mix | Dynamic programming, once per core option | FloorOpt; CityEngine split |
+| 2. Layouts that adapt | Variants with fixed topology, each with a valid range of width and depth; rooms start and end within margins | Pick a variant, then solve dimensions; report any room pushed out of range | Peng 2014; Habraken; CADRE (all extracts); 2612.00528 for "pick the closest" |
+| 3. Placement strategy | Count, area range, width range and room list per unit type; corner permission; neighbour costs; target mix | Dynamic programming, once per core option; integer programming if the outline is not a simple strip | FloorOpt for types and access; corner and neighbour rules have no precedent found |
 
 ### Sketch of one rule
 The values and names below are placeholders to show the shape. They are not real standards.
@@ -324,5 +340,5 @@ The values and names below are placeholders to show the shape. They are not real
 
 ### Confidence
 - **High:** separate the rules from the solver; plain JavaScript is fast enough for 3 to 5 pieces on a desktop-class processor.
-- **Medium:** dynamic programming for the perimeter. My test left out cores, corridors and depth, and FloorOpt was seen only as an extract.
-- **Low:** how well adapted unit plans will satisfy architects. No strong evidence was found either way.
+- **Medium:** dynamic programming for the perimeter. FloorOpt, now read in full, confirms the approach for simple strips and the short list of access options, but it relies on integer programming for mixed types and reports no overall time. My test left out cores, corridors and depth.
+- **Low:** how well adapted unit plans will satisfy architects. The one paper read on this did not ask designers. FloorOpt did ask people: they slightly favoured the agent's homes (11 of 20 floors), with limited agreement between raters.
