@@ -632,7 +632,7 @@ export function drawThumb(cv, p, w, h, dpr = window.devicePixelRatio || 1, scale
 const STRIPS = new WeakMap();
 function stripsOf(cells, W) {
   let R = STRIPS.get(cells); if (R && R.W === W) return R;
-  const a = [...cells].sort((x, y) => x - y); R = []; R.W = W;
+  const a = Int32Array.from(cells).sort(); R = []; R.W = W;
   for (let i = 0; i < a.length;) { let k = i + 1; while (k < a.length && a[k] === a[k - 1] + 1 && a[k] % W !== 0) k++; R.push([a[i] % W, (a[i] / W) | 0, k - i]); i = k; }
   STRIPS.set(cells, R); return R;
 }

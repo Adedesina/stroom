@@ -1988,6 +1988,13 @@ def t(a):
     a.shot('SR97'); return yes(o)
 
 
+@test('SR98', 'Picking a wall works nothing out again: the plan, its rooms and its checks stay the very same ones, and what is picked is told')
+def t(a):
+    a.reset(ROOM + [{'t': 'addWall', 'id': 'm', 'x1': 20, 'y1': 0, 'x2': 20, 'y2': 32}, {'t': 'addDoor', 'id': 'd', 'wall': 'm', 's': 10, 'width': 6}, {'t': 'addWin', 'id': 'g', 'wall': 's', 's': 25, 'width': 8, 'sill': 30, 'head': 84}]); a.ev('(window.__A = __rg.A, window.__r = __rg.ui.rev, 0)'); o = {}; same = lambda: a.ev('__rg.A === window.__A && __rg.ui.rev === window.__r')
+    a.click(20, 24); o['a wall'] = a.ids() == ['m'] or a.ids(); o['nothing made again'] = same(); o['its card is there'] = a.p.locator('.ctx').is_visible(); g = a.ev("(() => { const g = __rg.A.wins.find((w) => w.id === 'g'); return [(g.lo + g.hi) / 2, g.c]; })()"); a.click(*g); o['a window'] = a.ids() == ['g'] or a.ids(); o['nothing made again then'] = same(); a.click(10, 15); o['a tap on the floor lets go'] = a.ids() == [] or a.ids(); o['nor then'] = same()
+    a.p.wait_for_timeout(200); a.ev("(__rg.commit({ t: 'addWall', id: 'k', x1: 20, y1: 15, x2: 40, y2: 15 }), 0)"); o['an edit does make it again'] = not same() and a.ev('__rg.A.rooms.length') == 3 or a.ev('__rg.A.rooms.length'); return yes(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

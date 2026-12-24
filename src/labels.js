@@ -70,7 +70,7 @@ export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft =
   // panning, hovering and pressing keys ask the same question again: the last answer is kept
   const ask = print ? null : JSON.stringify([S, mode, sel, blocks.map((b) => b.map(Math.round)), soft.length, busy.length]); if (ask && was.A === A && was.ask === ask) return was.out;
   if (mode === 'none') { const only = A.rooms[sel]; if (!only) return []; }
-  const { roomOf, W, H, ox = 0, oy = 0 } = A, n = nameSize(S, print), taken = [...blocks], out = [], next = new Map(), wall = walled(A);
+  const { roomOf, W, H, ox = 0, oy = 0 } = A, n = nameSize(S, print), taken = nearby(blocks), out = [], next = new Map(), wall = walled(A);
   const inside = (id, b) => {
     const i0 = Math.floor(b[0] / S - ox), i1 = Math.floor(b[2] / S - ox - 1e-9), j0 = Math.floor(b[1] / S - oy), j1 = Math.floor(b[3] / S - oy - 1e-9);
     if (i0 < 0 || j0 < 0 || i1 >= W || j1 >= H) return false;
@@ -94,7 +94,7 @@ export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft =
       for (let k = 0; k < spots.length; k++) {
         const [x, y] = spots[k], b = boxAt(x * S, y * S, (z.w + PAD * 2) * grow, (z.h + PAD) * grow);
         const far = Math.hypot(x - rm.label.x, y - rm.label.y) / span; let cost = far + (old && k === 0 ? -0.35 : 0); if (cost >= best) { if (k) break; continue; }
-        const e = THIN * S - PAD, v = THIN * S - PAD / 2; if (!inside(rm.id, [b[0] - e, b[1] - v, b[2] + e, b[3] + v]) || taken.some((t) => hits(b, t))) continue;
+        const e = THIN * S - PAD, v = THIN * S - PAD / 2; if (!inside(rm.id, [b[0] - e, b[1] - v, b[2] + e, b[3] + v]) || taken.some(b, (t) => hits(b, t))) continue;
         const area = (b[2] - b[0]) * (b[3] - b[1]); let on = 0;
         for (const p of pieces) { const ix = Math.min(b[2], p[2]) - Math.max(b[0], p[0]), iy = Math.min(b[3], p[3]) - Math.max(b[1], p[1]); if (ix > 0 && iy > 0) on += (ix * iy) / area; }
         if (on > 0.35 && mode !== 'more' && say.lines.length > 1 && say.lines[1].kind === 'area') continue;      // rather no area than one lost among the furniture
@@ -108,7 +108,7 @@ export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft =
       const z = sized(sayings(rm, n, 'auto')[rm.people && !rm.open ? 1 : 0].lines, measure);
       got = { id: rm.id, rank: 1, at: [rm.label.x, rm.label.y], rows: z.rows, box: boxAt(rm.label.x * S, rm.label.y * S, z.w + PAD * 2, z.h + PAD), plate: true };
     }
-    if (got) { got.sel = must; taken.push(got.box); out.push(got); next.set(key, { rank: got.rank, at: got.at }); }
+    if (got) { got.sel = must; taken.put(got.box, got.box); out.push(got); next.set(key, { rank: got.rank, at: got.at }); }
     else next.set(key, { rank: 99, at: [rm.label.x, rm.label.y] });
   }
   was.clear(); for (const [k, v] of next) was.set(k, v); was.A = A; was.ask = ask; was.out = out;
@@ -128,8 +128,14 @@ function grouped(checks, gap, flash, A) {
   }
   groups.sort((a, b) => b.hot - a.hot); if (A) GROUPS.set(A, { key, groups }); return groups;
 }
+// boxes put in squares of 48 px, so that only the ones near a spot are looked at; what is asked of them is the same
+function nearby(boxes) {
+  const Q = new Map(), sq = (v) => Math.floor(Math.max(-1e6, Math.min(1e6, v)) / 48), put = (b, o) => { for (let i = sq(b[0]); i <= sq(b[2]); i++) for (let j = sq(b[1]); j <= sq(b[3]); j++) { const k = i * 1e5 + j, L = Q.get(k); if (L) L.push(o); else Q.set(k, [o]); } };
+  for (const b of boxes) put(b, b);
+  return { put, some: (b, f) => { for (let i = sq(b[0]); i <= sq(b[2]); i++) for (let j = sq(b[1]); j <= sq(b[3]); j++) { const L = Q.get(i * 1e5 + j); if (L) for (const o of L) if (f(o)) return true; } return false; } };
+}
 export function layoutMarks(checks, S, texts, { flash = null, A = null, seen = null } = {}) {
-  const marks = [], clear = (x, y, r) => !texts.some((t) => hits([x - r, y - r, x + r, y + r], t)) && !marks.some((m) => Math.hypot(m.x - x, m.y - y) < m.r + r);
+  const T = nearby(texts), M = nearby([]), marks = [], clear = (x, y, r) => { const b = [x - r, y - r, x + r, y + r]; return !T.some(b, (t) => hits(b, t)) && !M.some(b, (m) => Math.hypot(m.x - x, m.y - y) < m.r + r); };
   for (const g of grouped(checks, 20 / 2 ** Math.floor(Math.log2(S)), flash, A)) {
     const r = g.hot ? 9 : g.n > 1 ? (g.n > 99 ? 11 : 8) : 6; let x = g.at[0] * S, y = g.at[1] * S;
     if (seen && !hits([x, y, x, y], seen, 40)) continue;
@@ -140,7 +146,7 @@ export function layoutMarks(checks, S, texts, { flash = null, A = null, seen = n
       const ok = tries.filter((q) => clear(q[0], q[1], r)).sort((p, q) => Math.hypot(p[0] - x, p[1] - y) - Math.hypot(q[0] - x, q[1] - y))[0];
       if (ok) [x, y] = ok; else { const m = marks.reduce((b, q) => (!b || Math.hypot(q.x - x, q.y - y) < Math.hypot(b.x - x, b.y - y) ? q : b), null); if (m && !g.hot) { m.n += g.n; m.hard ||= g.hard; m.code &&= g.code; continue; } }
     }
-    marks.push({ x, y, r, n: g.n, hard: g.hard, code: g.code, hot: g.hot });
+    const m = { x, y, r, n: g.n, hard: g.hard, code: g.code, hot: g.hot }; marks.push(m); M.put([x - r, y - r, x + r, y + r], m);
   }
   return marks;
 }

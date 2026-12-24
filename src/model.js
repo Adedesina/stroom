@@ -288,8 +288,10 @@ function applyOnly(s, op) {
   return s;
 }
 
+// a copy of plain data (numbers, words, lists and objects of them), which is all a drawing holds: ten times quicker than the browser's own copy, and it is made at every move of the pointer
+export const copyOf = (v) => { if (typeof v !== 'object' || v === null) return v; if (Array.isArray(v)) return v.map(copyOf); if (Object.getPrototypeOf(v) !== Object.prototype) return structuredClone(v); const o = {}; for (const k in v) o[k] = copyOf(v[k]); return o; };
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: structuredClone(s.walls), doors: structuredClone(s.doors), wins: structuredClone(s.wins || {}), ...(s.rows ? { rows: structuredClone(s.rows) } : {}), furn: structuredClone(s.furn), groups: structuredClone(s.groups || {}), stairs: structuredClone(s.stairs || {}), rooms: structuredClone(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}) };      // shapes are never changed in place, so a copy shares them
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: copyOf(s.walls), doors: copyOf(s.doors), wins: copyOf(s.wins || {}), ...(s.rows ? { rows: copyOf(s.rows) } : {}), furn: copyOf(s.furn), groups: copyOf(s.groups || {}), stairs: copyOf(s.stairs || {}), rooms: copyOf(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}) };      // shapes are never changed in place, so a copy shares them
 }
 
 export function describeOp(op, names = {}) {

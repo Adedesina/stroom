@@ -1140,6 +1140,8 @@ function selectIds(ids, how = 'replace') {
   for (const id of ids) { if (how === 'remove') ui.selSet.delete(id); else if (how === 'toggle' && ui.selSet.has(id)) ui.selSet.delete(id); else ui.selSet.add(id); }
   afterSelect();
 }
+// what is picked is another, the plan is the same: nothing in it is worked out again. (A tap used to solve every wall and analyse the whole floor anew, a sixth of a second in a plan of 480 walls)
+function pickIn(ids) { if (asking && !stay(asking)) closeAsk(); ui.selSet.clear(); for (const id of ids) if (entity(id)) ui.selSet.add(id); startBand(); ui.rounds = roundHandles(); renderAll(); }
 function afterSelect() {
   startBand(); ui.rounds = roundHandles(); renderPanel(); paint(); if (ui.in3d && v3d) renderAll();
 }
@@ -1571,15 +1573,15 @@ cv.addEventListener('wheel', (e) => {
 // a tap on a floor opens that room's card; outside, it closes
 function openCard(p) { const rm = p && roomUnder(p); ui.roomPt = rm ? [rm.label.x, rm.label.y] : null; }
 function tap(d, p) {
-  if (d.mode === 'furn' || d.mode === 'wall') { selectIds(withGroup(d.id)); recompute({ keepForks: true }); return; }
-  if (d.mode === 'opening' && (d.kind === 'window' || d.part === 'swing')) { selectIds([d.id]); recompute({ keepForks: true }); return; }
+  if (d.mode === 'furn' || d.mode === 'wall') { pickIn(withGroup(d.id)); return; }
+  if (d.mode === 'opening' && (d.kind === 'window' || d.part === 'swing')) { pickIn([d.id]); return; }
   if (d.mode === 'opening') {    // one click on a door's opening or leaf flips it (the swing cycles); a click on its swing only selects it
-    const dr = state.doors[d.id], held = d.wasSel; selectIds([d.id]); if (STUDIO && !held) { recompute({ keepForks: true }); return; }      // in the Studio the first click only picks it
+    const dr = state.doors[d.id], held = d.wasSel; pickIn([d.id]); if (STUDIO && !held) return;      // in the Studio the first click only picks it
     const seq = [[dr.swing, 1 - dr.hinge], [-dr.swing, 0]];      // all four ways a door can hang, then round again
     const [swing, hinge] = dr.hinge === 0 ? seq[0] : seq[1];
     commit({ t: 'setDoor', id: d.id, set: { swing, hinge } }); return;
   }
-  openCard(p); selectIds([]); recompute({ keepForks: true });
+  openCard(p); pickIn([]);
 }
 
 

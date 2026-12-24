@@ -106,8 +106,21 @@ export function tidyRing(r) {
   }
   return o;
 }
-export const difference = (a, b) => (b.length ? fromPaths(Clipper.Difference(toPaths(a), toPaths(b), FillRule.NonZero)) : a);
-export const intersect = (a, b) => fromPaths(Clipper.Intersect(toPaths(a), toPaths(b), FillRule.NonZero));
+// While a wall is drawn or pulled the whole floor is solved at every move of the pointer, and all but a few walls ask for the very cuts they asked for the move before.
+// What came out is kept beside what went in, number for number, and handed out again as a copy: the answer is the same to the last digit, without the work.
+// Two boxes: when the new one is full it becomes the old one, and what nobody asked for since is dropped.
+const KEEP = 6000, LONG = 1200; let fresh = new Map(), stale = new Map(), nums = new Float64Array(LONG), bits = new Int32Array(nums.buffer);
+const copied = (rings) => rings.map((r) => r.map((p) => [p[0], p[1]]));
+function kept(op, a, b, make) {
+  let n = 0; nums[n++] = op;
+  for (const rings of [a, b]) { nums[n++] = rings.length; for (const r of rings) { if (n + r.length * 2 + 4 > LONG) return make(); nums[n++] = r.length; for (const p of r) { nums[n++] = p[0]; nums[n++] = p[1]; } } }
+  let h = 7; for (let i = 0; i < n * 2; i++) h = (Math.imul(h, 31) + bits[i]) | 0;
+  let q = fresh.get(h), old = false; if (!q) { q = stale.get(h); old = true; }
+  if (q && q.key.length === n) { let i = 0; while (i < n && q.key[i] === nums[i]) i++; if (i === n) { if (old) fresh.set(h, q); return copied(q.out); } }
+  const key = nums.slice(0, n), out = make(); if (fresh.size >= KEEP) { stale = fresh; fresh = new Map(); } fresh.set(h, { key, out: copied(out) }); return out;
+}
+export const difference = (a, b) => (b.length ? kept(1, a, b, () => fromPaths(Clipper.Difference(toPaths(a), toPaths(b), FillRule.NonZero))) : a);
+export const intersect = (a, b) => kept(2, a, b, () => fromPaths(Clipper.Intersect(toPaths(a), toPaths(b), FillRule.NonZero)));
 // a minus b, with the sum checked: what is left and what was taken must add up to a. On edges a hair apart the library now and then drops a piece
 // it should keep, or keeps one it should drop. Turned a quarter it meets the edges in another order and gets the same cut right.
 const turned = (rings) => rings.map((r) => r.map(([x, y]) => [-y, x])), back = (rings) => rings.map((r) => r.map(([x, y]) => [y, -x]));
@@ -116,7 +129,7 @@ function cutFrom(a, b) {
   const ta = turned(a), tb = turned(b), h = difference(ta, tb);
   return off(h, intersect(ta, tb)) < e ? back(h) : g;
 }
-const norm1 = (rings) => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero));   // orient + clean
+const norm1 = (rings) => kept(3, rings, [], () => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero)));   // orient + clean
 // An open path thickened by t with square (butt) ends: the wall's raw outline. Built directly, not with a general
 // offset: each face point sits on the bisector of the two facets it joins, pushed out by t/2 / cos(half the turn).
 // On an arc that is exactly the concentric face (radius R +- t/2), so a curved wall's faces are true curves with
@@ -186,10 +199,14 @@ export function solveWalls(s, doorGeoms = []) {
     const m = joinMode(it.w, e);
     endsAt.push({ it, e, p: e ? it.P[it.P.length - 1] : it.P[0], d: endDir(it.P, e), off: m === 'off', mode: m });
   }
+  // which ends lie near a point: they are put in squares as wide as the farthest that is asked for, so only nine squares are looked through, in the order the ends were made
+  const wide = Math.max(1, ...items.map((it) => it.t)), squares = new Map(), at = (x, y) => `${x},${y}`;
+  endsAt.forEach((b, i) => { b.i = i; const k = at(Math.floor(b.p[0] / wide), Math.floor(b.p[1] / wide)); squares.get(k)?.push(b) ?? squares.set(k, [b]); });
+  const endsBy = (p) => { const x = Math.floor(p[0] / wide), y = Math.floor(p[1] / wide), L = []; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const q = squares.get(at(x + i, y + j)); if (q) L.push(...q); } return L.sort((a, b) => a.i - b.i); };
   const used = new Set(), nodes = [];
   for (const a of endsAt) {
     if (a.off || used.has(a)) continue;
-    const grp = endsAt.filter((b) => !b.off && b.it !== a.it && dist(a.p, b.p) < JOIN_EPS);
+    const grp = endsBy(a.p).filter((b) => !b.off && b.it !== a.it && dist(a.p, b.p) < JOIN_EPS);
     if (!grp.length) continue;
     const all = [a, ...grp.filter((b) => !used.has(b))]; all.forEach((b) => used.add(b)); nodes.push(all);
   }
@@ -208,7 +225,7 @@ export function solveWalls(s, doorGeoms = []) {
   // body and be cut back by it, which left a gap between them.)
   for (const a of endsAt) {
     if (a.off || used.has(a) || a.it.shell) continue;
-    const b = endsAt.find((b) => !b.off && !used.has(b) && !b.it.shell && b.it !== a.it && Math.abs(a.it.t - b.it.t) < 1e-6 && dist(a.p, b.p) < a.it.t && dot(a.d, b.d) < -0.98 && dot(sub(b.p, a.p), a.d) < 0 && Math.abs(cross(sub(b.p, a.p), a.d)) < JOIN_EPS);
+    const b = endsBy(a.p).find((b) => !b.off && !used.has(b) && !b.it.shell && b.it !== a.it && Math.abs(a.it.t - b.it.t) < 1e-6 && dist(a.p, b.p) < a.it.t && dot(a.d, b.d) < -0.98 && dot(sub(b.p, a.p), a.d) < 0 && Math.abs(cross(sub(b.p, a.p), a.d)) < JOIN_EPS);
     if (b) { used.add(a); used.add(b); resolveEndEnd(a, b, joins); }
   }
   for (const a of endsAt) {
@@ -352,7 +369,7 @@ export function solveWalls(s, doorGeoms = []) {
   for (const it of items) it.bb = bb(it.primary);
   const near = (a, b) => a.bb[0] < b.bb[2] && b.bb[0] < a.bb[2] && a.bb[1] < b.bb[3] && b.bb[1] < a.bb[3];
   for (const it of items) for (const o of items) {
-    if (o === it || it.cutBy.has(o.id) || o.cutBy.has(it.id) || !near(it, o)) continue;
+    if (!near(it, o) || o === it || it.cutBy.has(o.id) || o.cutBy.has(it.id)) continue;
     if (prio(o) > prio(it) && intersect(it.primary, o.primary).length) it.cutBy.add(o.id);
   }
   settle();
@@ -383,13 +400,15 @@ function weld(items) {
   const rings = items.flatMap((it) => it.solid.map((r) => ({ it, r })));
   // corners onto corners
   for (const R of rings) R.box = boxOf(R.r);
-  for (let i = 0; i < rings.length; i++) for (const a of rings[i].r) for (let j = i + 1; j < rings.length; j++) {
-    const B = rings[j]; if (B.it === rings[i].it || !inBox(a, B.box, 0.01)) continue;
+  // the rings that lie against this one (a little wider than any corner is moved): the only ones it can share a corner with
+  const by = (A) => rings.filter((B) => B.it !== A.it && A.box[0] <= B.box[2] + 0.05 && B.box[0] <= A.box[2] + 0.05 && A.box[1] <= B.box[3] + 0.05 && B.box[1] <= A.box[3] + 0.05);
+  rings.forEach((R, i) => { R.i = i; R.by = by(R); });
+  for (let i = 0; i < rings.length; i++) for (const a of rings[i].r) for (const B of rings[i].by) {
+    if (B.i <= i || !inBox(a, B.box, 0.01)) continue;
     for (const b of B.r) if (Math.abs(a[0] - b[0]) < WELD && Math.abs(a[1] - b[1]) < WELD) { b[0] = a[0]; b[1] = a[1]; }
   }
   // corners onto edges (T-points): split the edge at the corner
-  for (const A of rings) for (const B of rings) {
-    if (A.it === B.it) continue;
+  for (const A of rings) for (const B of A.by) {
     for (const p of A.r) if (inBox(p, B.box, 0.01)) for (let k = 0; k < B.r.length; k++) {
       const a = B.r[k], b = B.r[(k + 1) % B.r.length], ab = sub(b, a), L2 = dot(ab, ab); if (L2 < 1e-12) continue;
       const t = dot(sub(p, a), ab) / L2; if (t <= 1e-6 || t >= 1 - 1e-6) continue;
