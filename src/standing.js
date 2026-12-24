@@ -3,3 +3,7 @@
 let tell = () => null;
 export const stackIs = (fn) => { tell = fn; };
 export const stackNow = () => tell();
+// the site as it is drawn: { key, lot: { P }, parcels, roads } in plan cells of the ground floor, or null; ground.js asks
+let land = () => null;
+export const siteIs = (fn) => { land = fn; };
+export const siteNow = () => land();

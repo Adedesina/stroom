@@ -156,7 +156,7 @@ export class ShapeTool {
   constructor(S, tell) { this.S = S; this.tell = tell; this.open = false; this.make = 'extrude'; this.draw = null; this.out = []; this.next = { h: 96, slope: { pitch: 6 }, angle: 360, rise: 0, z: 0 }; this.sec = 1; this.off(); this.chip = Object.assign(document.createElement('div'), { className: 'sh-num', hidden: true }); this.chip.setAttribute('role', 'status'); }
   off() { this.d = this.path = this.drag = this.hot = this.held = this.wait = this.redraw = this.cur = this.say_ = null; this.typed = ''; this.grip = null; this.side = null; }
   get in3d() { return !!this.S.ui.in3d; } get v() { return this.S.v3d; } get shapes() { return this.S.state.shapes || {}; }
-  get id() { const L = this.S.ids(); return L.length === 1 && this.shapes[L[0]] ? L[0] : null; } get sh() { const id = this.id; return id ? this.shapes[id] : null; } get now() { const id = this.id; return id ? this.S.now.shapes?.[id] || this.sh : null; }
+  get id() { const L = this.S.ids(); return L.length === 1 && this.shapes[L[0]] && !this.shapes[L[0]].ground?.to ? L[0] : null; } get sh() { const id = this.id; return id ? this.shapes[id] : null; } get now() { const id = this.id; return id ? this.S.now.shapes?.[id] || this.sh : null; }
   get many() { const L = this.S.ids().filter((q) => this.shapes[q]); return L.length > 1 ? L : null; }
   busy() { return !!(this.d || this.path || this.drag || this.out.length || this.typed || this.wait || this.redraw || this.held); }
   drawing() { return !!(this.draw || this.d || this.path || this.out.length || this.wait); }      // the plan's own pointer rules are off

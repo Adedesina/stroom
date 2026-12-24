@@ -22,12 +22,12 @@ export class Flora {
   constructor(shelf) { this.sh = shelf; this.s = shelf.s; this.n = 0; this.queue = []; this.season = null; }
   // the plants for what is asked, put on the shelf beside the furniture
   async add() {
-    const sh = this.sh, n = ++this.n, q = sh.q.trim(), g = GROUP[sh.group]; this.queue = []; this.io?.disconnect(); this.note = ''; let r = null;
+    const sh = this.sh, n = ++this.n, q = sh.q.trim(), g = sh.sorts ? sh.sorts() : GROUP[sh.group]; this.queue = []; this.io?.disconnect(); this.note = ''; let r = null;
     if (sh.only) { const L = kept[sh.only === 'fav' ? 'fav' : 'recent']; if (L.length) this.put(L, 'Plants'); return; } if (q.length < 2 && !g) return;
     try { if (q.length > 1) r = await find(q); else { r = { list: await browse(g, { n: 90 }) }; this.total = await count(); } } catch (e) { if (n === this.n && (g || !sh.found.length)) sh.list.append(h('p', { class: 'none' }, 'The plant list could not be loaded. Try again when you are online.')); return; } if (n !== this.n) return;
-    if (r.near && sh.found.length) return; if (g && q) r.list = r.list.filter((p) => g.includes(sortOf(p)) || r.list.length < 8);
+    if (r.near && sh.found.length) return; if (g && q && !sh.sorts) r.list = r.list.filter((p) => g.includes(sortOf(p)) || r.list.length < 8);
     if (!r.list.length && q) r = { list: (await kinds(cap(q))).slice(0, 28), kinds: true }; if (n !== this.n || !r.list.length) return; this.result = r;
-    const t = r.kinds ? `Nobody lists “${q}”. Say how it grows` : r.near ? `Nothing is called “${q}”${r.meant ? `. Did you mean ${r.meant}?` : '. The closest'}` : q ? `Plants${r.more ? ` · ${(r.list.length + r.more).toLocaleString('en')}` : ''}` : `Every plant there is · type any name · ${this.total.toLocaleString('en')}`; this.put(r.list, t, !q && g ? 'top' : 'end');
+    const t = r.kinds ? `Nobody lists “${q}”. Say how it grows` : r.near ? `Nothing is called “${q}”${r.meant ? `. Did you mean ${r.meant}?` : '. The closest'}` : q ? `Plants${r.more ? ` · ${(r.list.length + r.more).toLocaleString('en')}` : ''}` : `Every plant there is · type any name · ${this.total.toLocaleString('en')}`; this.put(r.list, t, !q && g && !sh.sorts ? 'top' : 'end');
   }
   put(L, title, where = 'end') {
     const sh = this.sh, none = sh.list.querySelector('.none'), cells = L.map((p) => this.cell(p)), head = sh.tall ? [h('h3', { class: 'gh fl' }, title)] : []; none?.remove(); if (where === 'top') sh.list.prepend(...head, ...cells, ...(sh.tall ? [h('h3', { class: 'gh fl' }, 'Simple ones')] : [])); else sh.list.append(...head, ...cells);

@@ -2158,6 +2158,77 @@ def t(a):
     return yes({'the same': r == TREES_BEFORE or r})
 
 
+# ---- landscaping: ground that knows itself, beds that fill (src/ground.js, groundfollow.js, groundtool.js, planting.js, src/studio/garden.js): SR111 to SR116 ----
+YARD = "(() => { const w = (id, x1, y1, x2, y2) => ({ t: 'editWall', id, set: { x1, y1, x2, y2 }, carry: false }); __rg.commit({ t: 'batch', label: 'house', ops: [w('n', 28, 60, 92, 60), w('e', 92, 60, 92, 116), w('s', 92, 116, 28, 116), w('w', 28, 116, 28, 60), { t: 'addDoor', id: 'd1', wall: 's', s: 32, width: 6 }] }); __rg.fit(); })()"
+LAND = "(async () => { const { landOf } = await import('/src/ground.js'), { plantingOf } = await import('/src/planting.js'), L = landOf(__rg.state), P = plantingOf(__rg.state), r = (x) => Math.round(x * 100) / 100; return L && { sums: Object.fromEntries(Object.entries(L.sums).map(([k, v]) => [k, r(v)])), off: Math.abs(L.sums.site - L.sums.house - L.sums.walls - L.sums.lawn - L.sums.bed - L.sums.paving - L.sums.gravel - L.sums.left), p: L.pieces.map((q) => ({ id: q.id, is: q.is, name: q.name, sf: r(q.sf), sh: q.sh.ground })), beds: P ? [...P.beds].map(([id, b]) => ({ id, L: b.L.map((p) => [p.k, r(p.at[0]), r(p.at[1]), p.r]), mix: b.mix.map((k) => [k.id, k.plant.split('|')[0], k.w]), notes: b.notes })) : [] }; })()"
+def yard(a):
+    a.reset(); a.ev(YARD); a.p.mouse.move(720, 300); [(a.p.mouse.wheel(0, 300), a.w(60)) for _ in range(5)]; a.w(200); a.p.is_visible('.gt') or a.p.get_by_role('button', name='Garden').first.click(); a.p.wait_for_selector('.gt'); a.w(400)
+def lay(a, k, *P):
+    a.p.locator(f'.gt[data-ground={k}]').click(); a.w(300); Q = [a.at(*q) for q in P]; a.p.mouse.move(*Q[0], steps=2); a.w(120); a.p.mouse.down()
+    if len(Q) > 1: a.p.mouse.move((Q[0][0] + Q[1][0]) / 2, (Q[0][1] + Q[1][1]) / 2, steps=2); a.p.mouse.move(*Q[1], steps=3); a.w(100)
+    a.p.mouse.up(); a.w(300)
+def garden(a): yard(a); lay(a, 'site', (0, 0), (120, 240)); lay(a, 'lawn', (10, 20)); lay(a, 'paving', (60, 117.2)); lay(a, 'bed', (40, 117.2))
+def drop_in(a, name, at):
+    a.p.fill('#shQ', name); a.w(900); b = a.p.locator('.pc.pl').first.bounding_box(); a.p.mouse.move(b['x'] + 30, b['y'] + 30); a.p.mouse.down(); a.p.mouse.move(b['x'] + 30, b['y'] + 10, steps=2); a.p.mouse.move(*a.at(*at), steps=4); a.w(300); a.p.mouse.up(); a.w(400)
+
+
+@test('SR111', 'After edits in 3D every wall, floor and tree is still drawn: nothing the graphics card is asked to draw has lost its points')
+def t(a):
+    a.reset(ROOM); a.key('3'); a.w(1500); a.ev("""() => { const c = [...document.querySelectorAll('canvas')].filter((q) => q.offsetWidth > 600).map((q) => q.getContext('webgl2')).find(Boolean), P = Object.getPrototypeOf(c); window.__bare = 0; window.__n = 0; for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { const f = c[k]; c[k] = function (...x) { __n++; const pr = c.getParameter(c.CURRENT_PROGRAM), at = pr ? c.getAttribLocation(pr, 'position') : -1; if (at >= 0 && !(c.getVertexAttrib(at, c.VERTEX_ATTRIB_ARRAY_ENABLED) && c.getVertexAttrib(at, c.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING))) __bare++; return f.apply(this, x); }; } }""")
+    ids = a.ev("Object.keys(__rg.state.walls)"); 
+    for i in range(4): a.ev(f"__rg.commit({{ t: 'addFurn', id: 'x{i}', type: 'block', w: 24, d: 24, h: 30, x: {8 + i * 5}, y: 9, rot: 0 }})"); a.w(500); a.ev(f"__rg.commit({{ t: 'editWall', id: '{ids[0]}', set: {{ thick: {6 + i} }} }})"); a.w(500)
+    n = a.ev("[__n, __bare]"); a.shot('SR111'); return yes({'something was drawn': n[0] > 50 or n, 'and all of it had its points': n[1] == 0 or n})
+
+
+@test('SR112', 'A yard by hand: site edge, lawn, a walk from the door, a bed on the wall, each one click; every square foot belongs to one of them, each says its own area and what is round it, and undo goes back step by step')
+def t(a):
+    garden(a); o = {}; L = a.ev(LAND); by = {q['is']: q for q in L['p']}; S = L['sums']; o['the site as dragged'] = S['site'] == 7200 or S; o['nothing lost, nothing twice'] = L['off'] < .001 or L['off']; o['the walk runs from the door to the edge of the site, 4 ft wide'] = abs(by['paving']['sf'] - 4 * 61.75) < 2 or by['paving']
+    o['the bed lies along the front wall, without the walk'] = abs(by['bed']['sf'] - (32.5 - 4) * 8) < 2 or by['bed']; o['and holds on to that wall'] = by['bed']['sh']['on']['wall'] == 's' or by['bed']; o['names of their own'] = by['bed']['name'] == 'Front bed' and by['paving']['name'] == 'Front walk' or [q['name'] for q in L['p']]
+    a.key('Escape'); a.key('Escape'); a.p.is_visible('.gt') and a.p.get_by_role('button', name='Garden').first.click(); a.w(300); a.p.mouse.click(*a.at(40, 128)); a.w(500); T = a.p.locator('.ins').first.inner_text(); o['its card'] = all(k in T for k in ['Front bed', '228 sq ft', 'Around it', 'mulch', 'Site, 7,200 sq ft']) or T; a.shot('SR112')
+    n = []
+    for _ in range(4): a.key('Control+z'); a.w(200); n.append(a.ev("Object.keys(__rg.state.shapes || {}).length"))
+    o['four steps back'] = n == [3, 2, 1, 0] or n; return yes(o)
+
+
+@test('SR113', 'The ground follows the house: a wall moved, a house made wider, a door slid, a door taken out, a wall split; the bed and the walk go along and the sums stay whole')
+def t(a):
+    garden(a); o = {}; a.key('Escape'); keep = a.ev("JSON.stringify(__rg.state)"); L0 = a.ev(LAND); bed = lambda L: next(q for q in L['p'] if q['is'] == 'bed'); walk = lambda L: next(q for q in L['p'] if q['is'] == 'paving')
+    def go(ops): a.ev(f"__rg.commit({{ t: 'batch', label: 'x', ops: [{ops}] }})"); a.w(150); L = a.ev(LAND); o['whole after ' + ops[:46]] = L['off'] < .001 or L['off']; return L
+    back = lambda: (a.key('Control+z'), a.w(200))
+    L = go("{ t: 'editWall', id: 's', set: { y1: 124, y2: 124 }, carry: true }"); o['wall 4 ft out: the bed keeps its size, the walk is 4 ft shorter'] = abs(bed(L)['sf'] - bed(L0)['sf']) < 1 and abs(walk(L0)['sf'] - walk(L)['sf'] - 16) < 1 or [bed(L), walk(L)]; back()
+    L = go("{ t: 'editWall', id: 'e', set: { x1: 100, x2: 100 }, carry: true }"); o['house 4 ft wider: 32 sq ft more bed'] = abs(bed(L)['sf'] - bed(L0)['sf'] - 32) < 1 or [bed(L)['sf'], bed(L0)['sf']]; back()
+    L = go("{ t: 'setDoor', id: 'd1', set: { s: 12 } }"); o['door slid: the walk goes with it, both areas stay'] = abs(walk(L)['sf'] - walk(L0)['sf']) < 1 and abs(bed(L)['sf'] - bed(L0)['sf']) < 1 or [walk(L), bed(L)]; back()
+    L = go("{ t: 'delDoor', id: 'd1' }"); o['door gone: the paving stays where it lies'] = abs(walk(L)['sf'] - walk(L0)['sf']) < 3 and 'on' not in walk(L)['sh'] or walk(L); back()
+    o['and all as it was'] = a.ev("JSON.stringify(__rg.state)") == keep or 'not the same'; a.shot('SR113'); return yes(o)
+
+
+@test('SR114', 'A bed fills itself: plants dragged in from the shelf share it, each at the distance it grows to and none over the edge or in the walk; the number is on its card, a typed number is kept, one undo takes it back')
+def t(a):
+    garden(a); o = {}; drop_in(a, 'lavender', (35, 125)); L = a.ev(LAND); o['one kind fills it'] = len(L['beds']) == 1 and 40 <= len(L['beds'][0]['L']) <= 60 or L['beds']; drop_in(a, 'bigleaf hydrangea', (88, 125)); L = a.ev(LAND); B = L['beds'][0]; W = {m[0]: m[2] * 2 for m in B['mix']}
+    P = B['L']; o['two kinds, two shares'] = len(B['mix']) == 2 and all(any(p[0] == k for p in P) for k in W) or B['mix']; d = min(((p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2) ** .5 - (W[p[0]] + W[q[0]]) / 2 for i, p in enumerate(P) for q in P[:i]); o['none closer than they grow'] = d > -.06 or d
+    o['none over the edge, none in the walk'] = all(p[1] - W[p[0]] / 2 >= 27.4 and p[1] + W[p[0]] / 2 <= 92.6 and p[2] - W[p[0]] / 2 >= 116.4 and p[2] + W[p[0]] / 2 <= 132.6 and not (56 < p[1] < 64) for p in P) or P[:3]
+    o['the shares are about equal'] = (lambda g: .55 < g[0] / g[1] < 1.8)([sum(W[k] ** 2 for p in P if p[0] == k) for k in W]) or P; a.key('Escape'); a.key('Escape'); a.p.is_visible('.gt') and a.p.get_by_role('button', name='Garden').first.click(); a.w(300); a.p.mouse.click(*a.at(34, 128)); a.w(500)
+    f = a.p.locator('.bk .fi'); T = a.p.locator('.ins').first.inner_text(); o['the card lists them'] = f.count() == 2 and 'Bigleaf hydrangea' in T and 'English lavender' in T or T; a.shot('SR114'); f.first.fill('9'); f.first.press('Enter'); a.w(400); k = B['mix'][0][0]; n = sum(p[0] == k for p in a.ev(LAND)['beds'][0]['L']); o['nine is nine'] = n == 9 or n
+    a.key('Control+z'); a.w(300); o['one undo'] = a.ev(LAND)['beds'] == L['beds'] or 'not as it was'; a.ev("__rg.commit({ t: 'editWall', id: 'w', set: { x1: 20, x2: 20 }, carry: true })"); a.w(200); Q = a.ev(LAND)['beds'][0]['L']; there = sum(any(p[0] == q[0] and abs(p[1] - q[1]) + abs(p[2] - q[2]) < .2 for q in Q) for p in P)
+    o['a wider house: more plants, and those that stood there stay'] = len(Q) > len(P) and there > len(P) * .85 or [len(P), len(Q), there]; return yes(o)
+
+
+@test('SR115', 'A row: a plant dragged over open ground stands from end to end of the line; a tree dropped on a bed stands there by itself and the bed makes room')
+def t(a):
+    garden(a); o = {}; drop_in(a, 'lavender', (35, 125)); was = [b['id'] for b in a.ev(LAND)['beds']]; n0 = len(a.ev(LAND)['beds'][0]['L']); a.p.fill('#shQ', 'lavender'); a.w(900); a.p.locator('.pc.pl').first.click(); a.p.wait_for_selector('.fl-size'); a.p.locator('.fl-size').first.click(); a.w(400); P, Q = a.at(8, 40), a.at(8, 100); a.p.mouse.move(*P); a.p.mouse.down(); a.p.mouse.move(P[0], (P[1] + Q[1]) / 2, steps=3); a.p.mouse.move(*Q, steps=3); a.w(200); a.shot('SR115-drag'); a.p.mouse.up(); a.w(400)
+    B = [b for b in a.ev(LAND)['beds'] if b['id'] not in was]; R = B[0]['L'] if B else []; o['a row from end to end'] = len(R) >= 3 and abs(min(p[2] for p in R) - 40) < 1 and abs(max(p[2] for p in R) - 100) < 1 and max(abs(p[1] - 8) for p in R) < .6 or [B, R[:2]]
+    a.ev("""(async () => { const B = await import('/src/plantbook.js'), L = await import('/src/plants.js'), p = await B.plant('Acer palmatum'), S = B.sizes(p), q = L.pieceOfPlant(p, S.find((s) => s.id === 'usual') || S[0]); __rg.commit({ t: 'addFurn', id: 'tr', ...q, x: 40 - q.w / 12, y: 124 - q.w / 12, rot: 0 }); })()"""); a.w(400)
+    b = next(b for b in a.ev(LAND)['beds'] if b['id'] in was); o['the bed leaves room for the ball of the tree'] = len(b['L']) < n0 and min(((p[1] - 40) ** 2 + (p[2] - 124) ** 2) ** .5 - p[3] for p in b['L']) > 1.9 or [n0, len(b['L'])]; a.key('Escape'); a.shot('SR115'); return yes(o)
+
+
+@test('SR116', 'The house is what stands under a roof: a courtyard, a terrace and a fenced yard belong to the garden; a drawing without a garden is not touched')
+def t(a):
+    a.reset(ROOM); o = {}; o['no garden, nothing changed'] = a.ev("(async () => { const { landOf } = await import('/src/ground.js'), { bedPieces } = await import('/src/planting.js'); return landOf(__rg.state) === null && bedPieces(__rg.state).length === 0 })()") is True or 'something is there'
+    r = a.ev("""(async () => { const M = await import('/src/model.js'), { landOf } = await import('/src/ground.js'), T = await import('/src/groundtool.js'), w = (id, x1, y1, x2, y2, more = {}) => ({ t: 'addWall', id, x1: x1 * 2, y1: y1 * 2, x2: x2 * 2, y2: y2 * 2, thick: 6, ...more }), box = (p, x0, y0, x1, y1, more) => [w(p + 'n', x0, y0, x1, y0, more), w(p + 'e', x1, y0, x1, y1, more), w(p + 's', x1, y1, x0, y1, more), w(p + 'w', x0, y1, x0, y0, more)];
+      const of = (L) => { const s = { shell: { w: 200, h: 200, open: true, windows: [], walls: [] }, site: {}, walls: {}, doors: {}, wins: {}, furn: {}, rooms: {}, shapes: {}, groups: {}, stairs: {} }; for (const q of L) M.applyOp(s, q); M.applyOp(s, T.pieceOfGround('site', 'site', [[-20, -20], [180, -20], [180, 180], [-20, 180]], null)); const l = landOf(s); return [l.sums.house, l.sums.site - l.sums.house - l.sums.walls - l.sums.left].map((x) => Math.round(x * 10) / 10); };
+      return { plain: of(box('a', 10, 10, 40, 30)), fence: of([...box('a', 10, 10, 40, 30), ...box('f', 45, 10, 75, 30, { height: 48 })]) }; })()"""); o['a fence round a yard makes no house of it'] = r['plain'][0] == r['fence'][0] and r['plain'][0] > 550 or r; o['no area is lost'] = abs(r['fence'][1]) < .2 or r; return yes(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

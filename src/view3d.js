@@ -12,7 +12,8 @@ const FT = 0.5;                    // cell -> ft
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 import { furnArt } from './render.js';
 import { isGrown, treeOf } from './trees.js';
-import { treeMeshes } from './treelook.js';
+import { treeMeshes, bedMeshes } from './treelook.js';
+import { bedPieces } from './planting.js';
 import { liftPiece } from './lift3d.js';
 import { builtSoon, edgesOf, fillOf } from './built.js';
 import { shapesOf as solidsOf, cutLevel, piecesOf, slabParts, slabMesh, solidOf, boxOf, seams } from './carve.js';
@@ -224,7 +225,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
     setWidths(); fitFrustum(w / h); inside.size(w / h);
   }
-  const clear = (g) => { for (const c of [...g.children]) { g.remove(c); c.geometry?.dispose(); if (c.material && !lineMats.includes(c.material)) c.material.dispose(); } };
+  // What leaves the drawing is let go only after the next picture, and only if it has not come back: a wall that did not change is the same solid again. Letting go of it at once made
+  // three.js believe its corners were still on the graphics card, and the wall was drawn without its surfaces (2026-12-24, tests SR111)
+  const gone = new Set(), clear = (g) => { for (const c of [...g.children]) { g.remove(c); if (c.geometry) gone.add(c.geometry); if (c.material && !lineMats.includes(c.material)) c.material.dispose(); } };
+  const letGo = () => { if (!gone.size) return; scene.traverse((m) => { if (m.geometry) gone.delete(m.geometry); }); for (const g of gone) g.dispose(); gone.clear(); };
 
   function buildGuides() {
     clear(gGuide); if (ex < 0.01) return;
@@ -326,7 +330,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       }
       if (one) { for (const pr of prisms) if (pr.part === 'mull' && pr.edges && !open?.has(pr.id)) for (const [a, b] of pr.edges) wallCls.opening.push(a[0] * FT, a[2] + y, a[1] * FT, b[0] * FT, b[2] + y, b[1] * FT); }
       else for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
-      const trees = LA.furn.filter((p) => isGrown(p.f)).length;
+      const trees = LA.furn.filter((p) => isGrown(p.f)).length, beds = bedPieces(st); if (beds.length) { const L_ = beds.map((p) => ({ q: treeOf(p, st), tint: active && isSel(p.f.bed) ? L.accent : null, id: p.f.bed })); gFurn.add(...bedMeshes(L_, y, { month: st.site?.season ?? null })); topFt = Math.max(topFt, ...L_.map(({ q }) => y + q.stand / 12 + q.h)); }
       for (const p of LA.furn) {
         if (p.f.hide) continue;
         if (isGrown(p.f)) { const q = treeOf(p, st), M = treeMeshes(q, y, { many: trees, tint: active && isSel(p.f.id) ? L.accent : null, month: st.site?.season ?? null }); gFurn.add(...M); topFt = Math.max(topFt, y + q.stand / 12 + q.h); continue; }
@@ -344,7 +348,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
         const { m, caps } = cutHere ? at4(b.mesh) : { m: b.mesh, caps: [] }, on = active && b.ids.some(isSel), all = on && b.ids.every(isSel), mat = b.look === 'glass' ? glassM : LOOKS[b.mat] ? finishOf(b.mat) : b.look === 'slab' ? floorM : b.look === 'furn' ? furnM : wallM, B = boxOf(b.mesh);
         reached.x0 = Math.min(reached.x0, B.lo[0] / 12); reached.x1 = Math.max(reached.x1, B.hi[0] / 12); reached.z0 = Math.min(reached.z0, B.lo[1] / 12); reached.z1 = Math.max(reached.z1, B.hi[1] / 12); topFt = Math.max(topFt, y + B.hi[2] / 12); if (!m.t.length) continue;
         const put = (g, mt) => { const mesh = new THREE.Mesh(g, mt); mesh.castShadow = mt !== glassM; mesh.receiveShadow = true; mesh.userData.shape = b.id; gWall.add(mesh); };
-        if (!on || all) put(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], on ? selM : mat);
+        if (!on || all) put(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], on && !b.ground ? selM : mat);
         else { const ids = b.ids.filter(isSel), mine = (s) => ids.includes(m.faces?.[s]?.id); for (const [is, mt] of [[mine, selM], [(s) => !mine(s), mat]]) put(keepMade(m, `part${y}|${ids}|${mt === selM}`, () => lifted([builtGeometry(m, is)], y))[0], mt); }
         turned.push({ y, cutHere, m, cls: true, soft: true }); if (caps.length) caps4(caps, y); targets.push({ kind: 'shape', y, lvl, mesh: m, body: b });
       }
@@ -549,7 +553,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const q = Math.abs(d) < 0.002 ? d : d * (1 - 0.78 ** Math.max(1, dt / 16.7)), v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
-    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving); renderer.render(scene, c); if (api.onframe) told(); } requestAnimationFrame(loop);
+    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving); renderer.render(scene, c); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
   // Everything here is in inches, in the space of the level being edited: x right, y down the plan, z up from its floor. clientX and clientY are the pointer's.

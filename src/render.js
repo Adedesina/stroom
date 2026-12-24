@@ -1,3 +1,5 @@
+import { drawGround, nameGround, drawSiteEdge, tagBeds } from './groundplan.js';
+import { bedPieces, plantingOf, nameOfKind } from './planting.js';
 import { runPoint } from './stairs.js';
 import { drawPlan, isMade, cutFill, groundsOf } from './stairdraw.js';
 // Canvas drawing of the plan, lenses, bands and previews.
@@ -106,8 +108,9 @@ export function draw(cv, view, s, A, ui) {
   // those of other levels: what goes through this one is cut here too, in grey; what stands on the floor below is traced
   for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) below(() => { RP(p.low); if (paper) { g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } }); } }
   for (const sh of Object.values(s.shapes || {})) if (isSel(sh.id) && !sh.hide) { RP(footOf(sh)); g.strokeStyle = HALO; g.lineWidth = 9; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
+  if (Q.land) for (const q of Q.land.pieces) drawGround(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); if (Q.land?.lot?.own) drawSiteEdge(g, Q.land.lot.rings, { X, Y, paper: SH || !!ui.print, on: isSel(Q.land.lot.own) });
   for (const { b, p } of bodies) {
-    if (!p.low.length && !p.lines.length) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
+    if (b.ground || (!p.low.length && !p.lines.length)) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
     g.strokeStyle = INK; g.lineCap = 'round'; for (const heavy of [false, true]) { g.lineWidth = heavy ? 1.3 : 0.7; g.beginPath(); for (const [u, v, h] of p.lines) if (h === heavy) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); } g.lineCap = 'butt';
   }
 
@@ -232,6 +235,7 @@ export function draw(cv, view, s, A, ui) {
   for (const d of A.doors) if (!SH && d.valid && !s.doors[d.id]?.hide) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
 
   // furniture
+  for (const p of bedPieces(s)) drawFurn(g, p, X, Y, S, false, false);
   for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
 
   // sleepers: face and the way they look when sitting up
@@ -331,12 +335,12 @@ export function draw(cv, view, s, A, ui) {
   const at = ui.roomPt && !ui.print ? A.roomOf[(Math.floor(ui.roomPt[1]) - (A.oy || 0)) * W + Math.floor(ui.roomPt[0]) - (A.ox || 0)] ?? -1 : -1;
   // on paper nobody zooms in to read a name that a guard runs through
   const guards = paper ? [...A.geo.walls.values()].filter((q) => q.w.kind === 'guard').flatMap((q) => q.P.slice(1).map((b, i) => { const a = q.P[i], r = q.t / 2; return [(Math.min(a[0], b[0]) - r) * S, (Math.min(a[1], b[1]) - r) * S, (Math.max(a[0], b[0]) + r) * S, (Math.max(a[1], b[1]) + r) * S]; })) : [];
-  const solid = SH ? [] : bodies.flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
+  const solid = SH ? [] : bodies.filter(({ b }) => !b.ground).flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
   const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
   if (ui.names && !SH && !ui.print) {
     ui.names.on(A, reachIn, [...groundsOf(A.stairs), ...(ui.stairsDown || []), ...solid.map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
     for (const q of ui.density === 'none' ? [] : ui.names.list) { const w = q.up ? 14 : q.w + 6, h = q.up || q.rows.length * 14, x = q.x * S, y = q.y * S; texts.push({ kind: 'room', id: q.id, rank: 0, text: q.rows.join(' / '), size: 11, box: [x - w / 2, y - h / 2, x + w / 2, y + h / 2] }); }
-  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: [...texts.map((t) => t.box), ...guards], soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], lines: SH ? bodies.flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2)) : [], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: [...texts.map((t) => t.box), ...guards], soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], lines: SH ? bodies.filter(({ b }) => !b.ground).flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2)) : [], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
@@ -344,6 +348,7 @@ export function draw(cv, view, s, A, ui) {
     texts.push({ kind: 'room', id: L.id, rank: L.rank, text: L.rows.map((r) => r.text).join(' / '), size: L.rows[0].size, box: b });
   }
   for (const d of dims) texts.push({ kind: 'dim', text: d.text, size: 10, box: org(d.box) });
+  if (Q.land && ui.density !== 'none') { const o = { X, Y, S, paper: SH || !!ui.print, boxes: [] }; const bare = (q) => !q.sh.ground.mix?.length; for (const q of Q.land.pieces) if (bare(q)) nameGround(g, q, o); tagBeds(g, plantingOf(s), nameOfKind, o); for (const q of Q.land.pieces) if (!bare(q)) nameGround(g, q, o); }
 
   // issue markers
   ui.marks = layoutMarks(checks, S, texts.map((t) => t.box), { flash: ui.flash, A, seen: org([0, 0, Wpx, Hpx]) });

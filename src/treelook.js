@@ -50,3 +50,12 @@ export function treeMeshes({ T, at, stand, turn }, y, { many = 1, tint = null, m
   if (T.limbs.length) put(of('limbs', () => limbsOf(T, few)), finishFrom(`bark${T.bark}|${tint ?? ''}`, { color: T.bark, rough: 1, grit: 0.5, fine: 7 }, tint), 'limbs'); if (T.leaves.length) put(of('leaves', () => leavesOf(T, few)), leafM(tint), 'leaves'); return out;
 }
 const shapes = new WeakMap();
+
+// the plants of the beds (planting.js): a few grown shapes, each drawn once for all that stand alike. list: [{ q: treeOf(p), tint }]
+export function bedMeshes(list, y, { month = null } = {}) {
+  const by = new Map(), out = [], M = new THREE.Matrix4(), O = new THREE.Object3D(); for (const { q, tint, id } of list) { const k = `${tint ?? ''}|${id}`, m = by.get(q.T) || by.set(q.T, new Map()).get(q.T); if (!m.has(k)) m.set(k, []); m.get(k).push({ q, tint, id }); }
+  for (const [, m] of by) for (const [, L] of m) for (const part of treeMeshes({ ...L[0].q, at: [0, 0], stand: 0, turn: 0 }, 0, { many: list.length, tint: L[0].tint, month })) {
+    const I = new THREE.InstancedMesh(part.geometry, part.material, L.length); L.forEach(({ q }, i) => { const t = Math.sin(q.at[0] * 12.9898 + q.at[1] * 78.233) * 43758.5453, f = t - Math.floor(t); O.position.set(q.at[0], y + q.stand / 12, q.at[1]); O.rotation.set(0, f * Math.PI * 2, 0); O.scale.setScalar(0.94 + 0.12 * ((f * 7) % 1)); O.updateMatrix(); I.setMatrixAt(i, M.copy(O.matrix)); }); I.instanceMatrix.needsUpdate = true; I.computeBoundingSphere(); I.castShadow = I.receiveShadow = true; I.userData.bed = L[0].id; I.userData.tree = part.userData.tree; out.push(I);
+  }
+  return out;
+}

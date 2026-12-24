@@ -122,6 +122,7 @@ export function moveShape(sh, m) {
   const F = frameOf(sh), turned = sh.make === 'revolve', out = { ...sh }; let u = unit(lin(F.u)), v = lin(F.v); const s = dot(u, v); v = unit(v.map((x, i) => x - u[i] * s));
   if (flip && !turned) u = u.map((x) => fine(-x));
   out.at = { o: pt(F.o), u, v };
+  if (flip && !turned && sh.ground?.grid) out.ground = { ...sh.ground, grid: [-sh.ground.grid[0], sh.ground.grid[1]] };      // the rows of a bed (planting.js) turn with its outline
   if (sh.path) out.path = { ...sh.path, pts: sh.path.pts.map((q) => ({ ...q, p: pt(q.p), ...(q.mid ? { mid: pt(q.mid) } : {}) })) };
   if (flip && turned) { if (Math.abs(sh.angle ?? 360) < 359.99) out.angle = -sh.angle; }
   else if (flip) {

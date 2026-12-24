@@ -5,6 +5,7 @@ import { frame, fromAxisDoor } from './openings.js';
 import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
 import { settleRows, ownChange, dropRow } from './rows.js';
+import { beds, settleBeds } from './groundfollow.js';
 import { made, changed, once, shapeSay, moveShape, wordOf, shapeFoot } from './shapes.js';
 
 // The design graph. State = shell + walls + doors + windows + furniture + stairs + shapes. Every change is an op.
@@ -220,7 +221,7 @@ function removeWall(s, id) {
 }
 
 // Rows are worked out again after every edit, inside the same step, so undo, replay and a preview need nothing of their own.
-export function applyOp(s, op) { applyOne(s, op); if (s.rows) settleRows(s); return s; }
+export function applyOp(s, op) { const was = beds(s); applyOne(s, op); if (s.rows) settleRows(s); if (was || beds(s)) settleBeds(s, was); return s; }
 // The cuts made for a wall (shapes with only: [walls]) go with it, as its doors and windows do: along with a wall that moves whole, and kept at their place in the room, on the wall, when it is
 // stretched or turned. A step that moves a cut itself (xform) has the last word on it
 function pinCuts(s, op) {

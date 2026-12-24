@@ -24,6 +24,8 @@ export const LOOKS = {
   wood: { cut: 'paper', color: 0xb09372, rough: 0.6, grain: 0.5 }, paint: { cut: 'paper', color: 0xefede8, rough: 0.55 }, steel: { cut: 'ink', color: 0xc6cacc, rough: 0.36, metal: 0.55 }, brass: { cut: 'ink', color: 0xb9985a, rough: 0.34, metal: 0.55 }, black: { cut: 'ink', color: 0x2a2b2c, rough: 0.5 }, glass: { cut: 'paper', color: 0xcfe3e6, rough: 0.1 }, joint: { cut: 'ink', color: 0x3a3835, rough: 1 }, light: { cut: 'paper', color: 0xffe2b8, glow: true },
   // what a hollow can be filled with
   soil: { cut: 'hatch', color: 0x4a4038, rough: 1, grit: 0.75, fine: 5 }, gravel: { cut: 'hatch', color: 0xa39d92, rough: 1, grit: 0.6, fine: 9 }, water: { cut: 'paper', color: 0x7f9aa0, rough: 0.12 },
+  // what the ground is laid of (ground.js)
+  grass: { cut: 'hatch', color: 0x66824a, rough: 1, turf: 0.8 }, mulch: { cut: 'hatch', color: 0x5d4334, rough: 1, grit: 0.95, fine: 7 }, paver: { cut: 'paper', color: 0xb9b4a9, rough: 0.9, slabs: 1 }, sand: { cut: 'hatch', color: 0xc9b78f, rough: 1, grit: 0.3, fine: 14 }, base: { cut: 'hatch', color: 0x8f8b84, rough: 1, grit: 0.6, fine: 7 },
 };
 const ALIAS = { oak: 'wood', walnut: 'wood', metal: 'steel', satin: 'steel', darkstone: 'stone', white: 'plaster', bronze: 'brass' };
 export const lookOf = (mat) => LOOKS[mat] || LOOKS[ALIAS[mat]] || LOOKS.concrete;

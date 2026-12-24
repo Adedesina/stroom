@@ -557,3 +557,25 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 :where(.studio) .shelf .search:focus-within, :where(.studio) .shelf .search:has(.find:not(:placeholder-shown)) { width: 230px; }
 :where(.studio) .shelf.grid .pieces { align-items: stretch; }
 @media (max-width: 720px) { :where(.studio) .fl-open { grid-template: auto minmax(180px, 1fr) auto / minmax(0, 1fr); height: min(640px, 74vh); overflow: auto; } }
+/* ---------- the garden: what the ground is laid with, and what a piece of it knows (garden.js) ---------- */
+:where(.studio) .grounds { display: flex; gap: 4px; padding: 2px 0 8px; }
+:where(.studio) .gt { flex: 1 1 0; display: grid; justify-items: center; gap: 5px; padding: 7px 4px 6px; border-radius: 12px; font-size: 12px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
+:where(.studio) .gt canvas { display: block; border-radius: 3px; }
+:where(.studio) .gt:hover { background: rgba(127, 127, 127, .14); }
+:where(.studio) .gt[aria-pressed="true"] { background: var(--ink); color: var(--paper, #fff); }
+:where(.studio) .ins .know { margin: 5px 0 0; font-size: 12px; line-height: 1.4; max-width: 300px; }
+:where(.studio) .ins .know b { font-weight: 500; margin-right: 6px; }
+:where(.studio) .ins .know b::after { content: ''; }
+:where(.studio) .ins .know .lnk { all: unset; cursor: pointer; text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 2px; }
+:where(.studio) .ins .know .lnk:focus-visible { outline: 1.5px solid currentColor; outline-offset: 2px; }
+:where(.studio) .ins .seg { gap: 2px; margin: 6px 0 2px; }
+:where(.studio) .grounds ~ .shelf-top .search { width: 168px; }
+:where(.studio) .beds { display: grid; gap: 1px; margin: 8px 0 4px; }
+:where(.studio) .bk { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: start; gap: 6px; font-size: 13px; padding: 2px 0; }
+.studio .ins .bk .fi { width: 38px; margin: 0; padding: 2px 4px; text-align: right; font-size: 13px; }
+:where(.studio) .bk .bn { display: grid; line-height: 1.25; min-width: 0; text-align: left; padding-top: 2px; }
+:where(.studio) .bk .bn b { font-weight: 500; }
+:where(.studio) .bk .bn small { font-size: 11px; color: var(--quiet); }
+:where(.studio) .bk .bn.bad small { color: var(--bad, var(--red)); }
+:where(.studio) .bk .un { font: inherit; border: 0; background: none; color: inherit; padding: 0 0 0 8px; text-decoration: underline dotted; text-underline-offset: 2px; cursor: pointer; }
+:where(.studio) .bk .un[aria-pressed="true"] { color: var(--ink); font-weight: 600; text-decoration: none; }

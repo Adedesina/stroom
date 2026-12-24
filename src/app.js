@@ -1,3 +1,6 @@
+import { landOf, within, offEdge } from './ground.js';
+import { GroundTool } from './groundtool.js';
+import { joinOp, bedAtPoint, rowOp, plantingOf, bedPieces, saidOfKind } from './planting.js';
 import { neighboursOf } from './shade.js';
 import { OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
@@ -44,7 +47,7 @@ import { PX, pngOf, give, isBlank, onSheet, printing } from './paper.js';
 import { finger, reach, slop, held, say as said } from './finger.js';
 import { footOf, offFoot, carving, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
 import { isGrown, treeSolids } from './trees.js';
-import { stackIs } from './standing.js';
+import { stackIs, siteIs } from './standing.js';
 import { SOFT } from './softedge.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
@@ -283,10 +286,11 @@ function stack3d() {
 // What the drawings on the sheet are made from (built.js): this level, or all of them, each on its slab. Kept until something changes
 const models = new WeakMap(), treeIn = (st) => (p) => (isGrown(p.f) ? treeSolids(p, st) : null);
 // what stands over and under each level: for the trees and for soft edges (standing.js)
+siteIs(() => ui.siteGeo || null);
 stackIs(() => { if (!stack?.slabs) return null; const now = current(); return { cur: stack.cur, slabs: stack.slabs, roof: stack.roof, levels: stack.levels.map((l, i) => { const st = i === stack.cur ? now.s : levelState(l.id); return { st, elev: l.elev, height: l.height, clear: l.height - l.over, slab: l.slab, geo: i === stack.cur ? now.A?.geo : l.geo || l.A?.geo, stairs: i === stack.cur ? now.A?.stairs : l.stairPlans, furn: st.furn }; }) }; });
 ui.model = (LA) => {
   const sx = current().s; if (!BUILT || !LA?.geo || (!LA.geo.walls.size && !bodiesOf(sx).length)) return null; const all = !!ui.secAll && !!stack?.slabs, key = `${all}`, by = models.get(LA) || models.set(LA, new Map()).get(LA), ids = stack?.slabs || null; const had = by.get(key); if (had && had.slabs === ids) return had;
-  const parts = []; let whole = true; if (!stack?.slabs) { const q = partsOf(LA, { clearIn: sx.clearH ?? null, carve: carving(sx, LA.geo, sx.clearH ?? null), tree: treeIn(sx) }); if (!q) return null; parts.push(...q); }
+  const parts = []; let whole = true; if (!stack?.slabs) { const q = partsOf(LA, { clearIn: sx.clearH ?? null, carve: carving(sx, LA.geo, sx.clearH ?? null), tree: treeIn(sx), more: bedPieces(sx) }); if (!q) return null; parts.push(...q); }
   else { const S = stack3d(), n = S.levels.length, floor = all ? 0 : S.levels[S.cur].elev; S.levels.forEach((l, i) => { if (!all && i !== S.cur) return; const L_ = i === S.cur ? LA : l.A; if (!L_) return; const slab = [[S.slabs[i] || [], -l.slab, 0, 'slab']]; if (i === n - 1) slab.push([S.roof || [], l.clear, l.height, 'roof']); else if (!all) slab.push([S.slabs[i + 1] || [], l.clear, l.height]); const q = partsOf(i === S.cur ? L_ : { ...L_, stairs: l.stairs, stairsIn: S.levels[i - 1]?.stairs || [] }, { base: l.elev - floor, clearIn: l.clear, slab: slab.filter((q) => q[0].length && q[2] > q[1]), carve: carving(l.st, L_.geo, l.clear), tree: treeIn(l.st) }); if (!q) { whole = false; return; } parts.push(...q); }); }
   if (!parts.length || !whole) return null; const box = parts.reduce((b, p) => p.mesh.v.reduce((q, [x, y]) => [Math.min(q[0], x), Math.min(q[1], y), Math.max(q[2], x), Math.max(q[3], y)], b), [Infinity, Infinity, -Infinity, -Infinity]), m = { parts, box, slabs: ids, tall: Math.max(...parts.map((p) => p.mesh.v.reduce((a, v) => Math.max(a, v[2]), 0))) }; by.set(key, m); return m;
 };
@@ -455,7 +459,7 @@ function refreshSite(place) {
   siteSt = siteC.siteState(project);
   const pl = place || siteSt.place, north = state?.site?.north || 0;
   const key = siteSt.data ? `${siteSt.data.query.at}|${pl.x},${pl.y}|${north}|${state.shell.w},${state.shell.h}` : '';
-  if (key !== siteKey) { siteKey = key; ui.siteGeo = siteSt.data ? siteC.siteGeometry(siteSt.data, state.shell, pl, north) : null; }
+  if (key !== siteKey) { siteKey = key; ui.siteGeo = siteSt.data ? siteC.siteGeometry(siteSt.data, state.shell, pl, north) : null; if (ui.siteGeo) ui.siteGeo.key = key; }
   ui.siteData = siteSt.data;
 }
 async function findSite(q, src = null, { quiet = false } = {}) {
@@ -883,7 +887,7 @@ const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], unit = (v) => { const l = Mat
 // committed and puts the model back; Enter applies a typed number; keys typed into a field never reach the plan.
 const DRAWS = new Set(['wall', 'arc', 'curve']);
 // shapes under the hand (shapetool.js). The plan's pointer is offered to it first while its tray is open or a shape is picked
-let shapes = null, pull = null; const shaping = () => !!shapes && !ui.in3d && (shapes.open ? ui.tool === 'shape' || ui.tool === 'select' : ui.tool === 'select' && !!shapes.id);
+let ground = null, shapes = null, pull = null; const shaping = () => !!shapes && !ui.in3d && (shapes.open ? ui.tool === 'shape' || ui.tool === 'select' : ui.tool === 'select' && !!shapes.id);
 let drag = null, spaceDown = false, altDown = false, lockDir = null, chain = null;   // chain: click-click drawing { a, into, lastLen }
 let lastPointerType = 'mouse';
 const touches = new Map();      // active touch pointers, for pinch and two-finger pan
@@ -1125,7 +1129,8 @@ function pickAll(p) {
   }
   for (const pl of A.stairs || []) if (inPoly(q, pl.outline)) out.push({ id: pl.id, kind: 'stair', pri: 2.5, d: 0 });
   // under everything that stands on it: a floor or a canopy covers a lot of the plan. Of two, the smaller; the one picked already first
-  for (const sh of Object.values(state.shapes || {})) { if (sh.hide) continue; const d = offFoot(sh, q); if (d <= 4 * px) out.push({ id: sh.id, kind: 'shape', pri: 3, d: ui.selSet.has(sh.id) ? -1 : d + footSize(sh) * 1e-6 }); }
+  // the ground lies under all of them, and answers where it is really its own; the edge of a site only at its line
+  const G = landOf(state); for (const sh of Object.values(state.shapes || {})) { if (sh.hide) continue; if (sh.ground) { const g = G?.by.get(sh.id), at = (sh.ground.is === 'site' ? Math.abs(offEdge(footOf(sh), q)) <= 5 * px : !!g && (within(g.rings, q) || offEdge(g.rings, q) <= 3 * px)); if (at) out.push({ id: sh.id, kind: 'shape', ground: true, pri: 9, d: sh.ground.is === 'site' ? -1 : 0 }); continue; } const d = offFoot(sh, q); if (d <= 4 * px) out.push({ id: sh.id, kind: 'shape', pri: 3, d: ui.selSet.has(sh.id) ? -1 : d + footSize(sh) * 1e-6 }); }
   return out.filter((c) => mayPick(c.id)).sort((a, b) => a.pri - b.pri || a.d - b.d);
 }
 const footSize = (sh) => { const p = footOf(sh).flat(), x = p.map((q) => q[0]), y = p.map((q) => q[1]); return (Math.max(...x) - Math.min(...x)) * (Math.max(...y) - Math.min(...y)); };
@@ -1177,7 +1182,9 @@ cv.addEventListener('pointerdown', (e) => {
   const put = (f, seen) => { if (e.pointerType !== 'touch') return f(p, e); drag = { mode: 'put', start, f, seen }; seen?.(p, e); };
   if (e.button === 2 && chain) { endChain(); return; }
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
+  if (placing?.piece.plant && !placing.start && e.pointerType !== 'touch') { drag = { mode: 'row', start, a: [Math.round(p.x), Math.round(p.y)], id: rid('g') }; placing.at = p; ghost(); return; }
   if (placing) { const see = (p) => { if (placing) { placing.at = p; ghost(); } }; put((p) => { see(p); putDown(e.shiftKey); }, see); return; }
+  if (ground.is) { drag = { mode: 'ground', start }; ground.down(p, e); return; }
   if (ui.axesPick) { put(axesClick, axesHover); return; }
   if (ui.sitePick) { put((p) => { const pc = parcelAt(p), sk = Object.keys(siteSt.data?.sources || {}).find((k) => k.endsWith(':parcels'))?.split(':')[0] || null; if (pc) findSite(pc.id, sk); else toast('Click inside a parcel to use it as the lot'); }); return; }
   if (ui.siteMove && siteSt.data) { drag = { mode: 'siteMove', start, p0: p, place0: { ...siteSt.place } }; setState('drag:site'); return; }
@@ -1211,6 +1218,8 @@ cv.addEventListener('pointerdown', (e) => {
   let top = list[0];
   if (ui.cycle && Math.hypot(e.clientX - ui.cycle.sx, e.clientY - ui.cycle.sy) < 5 && list.some((c) => c.id === ui.cycle.list[ui.cycle.i]?.id)) top = list.find((c) => c.id === ui.cycle.list[ui.cycle.i].id);
   ui.cycle = { sx: e.clientX, sy: e.clientY, list, i: Math.max(0, list.indexOf(top)) };
+  // ground is a floor to walk on: a press on it that moves draws a selection box, one that does not picks it. Once picked it can be moved, but not one that is poured over the site or starts at a door
+  if (top?.ground && !e.shiftKey && !(ui.sel === top.id && !state.shapes[top.id].ground.to && state.shapes[top.id].ground.is !== 'site')) { drag = { mode: 'box', start, x0: p.x, y0: p.y, how: 'replace', pick: top.id }; setState('box'); return; }
   if (!top) {   // empty floor: a selection box (the select tool never draws)
     drag = { mode: 'box', start, x0: p.x, y0: p.y, how: e.shiftKey ? 'add' : e.altKey ? 'remove' : 'replace' }; setState('box'); return;
   }
@@ -1248,7 +1257,7 @@ function hoverHint(p) {
     if (top.kind === 'door') return { x: p.x, y: p.y, text: (top.part === 'swing' ? 'door · click to select' : 'door · drag to move · click to flip') + more };
     if (top.kind === 'window') return { x: p.x, y: p.y, text: 'window · drag to move' + more };
     if (top.kind === 'stair') return { x: p.x, y: p.y, text: (isLift(state.stairs[top.id] || {}) ? 'lift' : 'stair') + ' · drag to move · R turns, M mirrors' + more };
-    if (top.kind === 'shape') return { x: p.x, y: p.y, text: wordOf(state.shapes[top.id]) + ' · drag to move · R turns, M mirrors' + more };
+    if (top.kind === 'shape') return { x: p.x, y: p.y, text: (state.shapes[top.id].ground ? `${(landOf(state)?.by.get(top.id)?.name || 'site edge').toLowerCase()} · click to see what it is` : wordOf(state.shapes[top.id]) + ' · drag to move · R turns, M mirrors') + more };
     if (top.kind === 'furniture') return { x: p.x, y: p.y, text: (names[state.furn[top.id].sym] || CATALOG[state.furn[top.id].type]?.name || 'furniture').toLowerCase() + ' · drag to move · R turns' + more };
     if (more) return { x: p.x, y: p.y, text: (state.walls[top.id]?.kind === 'curtain' ? 'curtain wall' : state.walls[top.id]?.kind === 'glass' ? 'glass wall' : 'wall') + more };
   }
@@ -1282,6 +1291,8 @@ cv.addEventListener('pointermove', (e) => {
   }
   if (drag?.mode === 'put') { drag.seen?.(toCell(e), e); return; }
   if (placing && !drag) return;      // the picked piece follows the pointer (see arm)
+  if (drag?.mode === 'row') { const q = toCell(e); if (!drag.moved && Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) < 6) return; drag.moved = true; let b = [q.x, q.y]; if (!e.altKey) { const d = [b[0] - drag.a[0], b[1] - drag.a[1]], g = Math.PI / 12, t = Math.round(Math.atan2(d[1], d[0]) / g) * g, l = d[0] * Math.cos(t) + d[1] * Math.sin(t); b = [drag.a[0] + l * Math.cos(t), drag.a[1] + l * Math.sin(t)]; } drag.op = placing && rowOp(state, placing.piece, drag.a, b, drag.id, 1 + Object.values(state.shapes || {}).reduce((m, x) => Math.max(m, x.ground?.z ?? 0), 0)); if (drag.op) { previewOp(drag.op); const n = plantingOf(preview.s)?.beds.get(drag.id)?.L.length || 0; ui.hover = { x: q.x, y: q.y, text: `${n} ${saidOfKind(placing.piece)} in a row` }; paint(); } return; }
+  if (drag?.mode === 'ground') { ground.move(toCell(e), Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > 5); return; } if (!drag && ground.is) { ground.hover(toCell(e)); return; }
   if (drag?.mode === 'shape') { shapes.move(e); return; } if (!drag && shaping() && shapes.move(e)) return;
   ui.numAt = [toCell(e).x, toCell(e).y];
   if (drag?.mode === 'pull') { drag.moved ||= Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > slop(e) - 1; if (drag.moved) pull.move(toCell(e), e); return; }
@@ -1495,7 +1506,7 @@ cv.addEventListener('pointerup', (e) => {
   const d = drag; drag = null; if (!d) return; if (d.mode === 'put') { d.f(toCell(e), e); return; }
   const del = ui.deleting; ui.deleting = false;
   setState(chain ? 'chain' : 'idle');
-  if (d.mode === 'pan') return; if (d.mode === 'shape') { shapes.up(e); return; } if (d.mode === 'pull') { pull.up(); return; }
+  if (d.mode === 'pan') return; if (d.mode === 'row') { if (!placing) return; if (!d.moved || !d.op) { putDown(e.shiftKey); return; } const { asset } = placing; disarm(); asset.put?.(d.op); commit(d.op); selectIds([d.id]); if (e.shiftKey) arm(asset); return; } if (d.mode === 'ground') { ground.up(toCell(e), e.shiftKey); return; } if (d.mode === 'shape') { shapes.up(e); return; } if (d.mode === 'pull') { pull.up(); return; }
   if (d.mode === 'siteMove') { if (d.place) siteOp({ t: 'placeUnit', x: d.place.x, y: d.place.y, label: 'Moved the plan on the lot' }); return; }
   if (d.mode === 'wallDraw') {
     const clicked = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) <= slop(e);
@@ -1519,6 +1530,7 @@ cv.addEventListener('pointerup', (e) => {
   }
   if (d.mode === 'box') {
     ui.box = null; ui.hover = null;
+    if (!d.moved && d.pick) { selectIds([d.pick]); return; }
     if (!d.moved) { if (d.how === 'replace') { openCard({ x: d.x0, y: d.y0 }); selectIds([]); } return; }
     const b = { x0: d.x0, y0: d.y0, x1: d.last.x, y1: d.last.y, crossing: d.last.x < d.x0 };
     selectIds(boxPick(b), d.how === 'replace' ? 'replace' : d.how); return;
@@ -1542,7 +1554,7 @@ cv.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); if (t
 // Esc, a second finger, or a lost pointer: drop what is not committed and show the model as it was
 function cancelDrag() {
   if (!drag) return false; if (drag.mode === 'shape' && !shapes.cancel()) { drag = null; shapes.pressed = false; setState('idle'); return true; }
-  if (drag.mode === 'pull') pull.cancel(); drag = null; preview = null; ui.box = null; ui.dims = null; ui.snap = null; ui.hover = null; ui.deleting = false; ui.numeric = null; ui.turn = null; ui.spacing = null;
+  if (drag.mode === 'pull') pull.cancel(); if (drag.mode === 'ground') ground.back(); drag = null; preview = null; ui.box = null; ui.dims = null; ui.snap = null; ui.hover = null; ui.deleting = false; ui.numeric = null; ui.turn = null; ui.spacing = null;
   setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
 }
 cv.addEventListener('dblclick', (e) => {
@@ -1618,7 +1630,7 @@ const armed = (a) => (typeof a === 'string' ? { name: assetOf(a).name, w: assetO
 function arm(asset, e) {
   if (asking) leaveIt();      // an open question counts as answered 'Leave it as it was': its preview and this one cannot share the plan
   if (ui.in3d && e) toast('Pieces are placed on the plan: press 3, or Enter for the first free spot');
-  cancelDrag(); if (ui.tool !== 'select') setTool('select'); disarm(); if (catalog.open) catalog.show(false); document.activeElement?.blur?.();
+  cancelDrag(); ground.drop(); if (ui.tool !== 'select') setTool('select'); disarm(); if (catalog.open) catalog.show(false); document.activeElement?.blur?.();
   const { rot = 0, ...last } = (ui.furnLast || {})[armed(asset).key] || {};      // the next one is the same size, turned the same way
   placing = { asset, id: rid('f'), piece: armed(asset).piece(last), rot, op: null, at: null, start: e ? { x: e.clientX, y: e.clientY } : null, moved: false, frame: 0 };
   syncInsp(); cv.style.cursor = 'copy'; if (!ui.in3d) toast(`${armed(asset).name}: click on the plan to place it · R turns · Esc cancels`); if (finger.on) paint();
@@ -1627,7 +1639,8 @@ function disarm() { if (!placing) return false; cancelAnimationFrame(placing.fra
 const onPlan = (ev) => { const r = cv.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; };
 function ghost() {
   const P = placing, b = place({ ...P.piece, x: 0, y: 0, rot: P.rot });
-  P.op = { t: 'addFurn', id: P.id, ...P.piece, ...dropAt(P.at.x, P.at.y, b), rot: P.rot };
+  P.op = { t: 'addFurn', id: P.id, ...P.piece, ...dropAt(P.at.x, P.at.y, b), rot: P.rot }; P.into = null;
+  const bed = bedAtPoint(state, P.piece, [P.at.x, P.at.y]); if (bed) { P.into = bed.id; P.op = joinOp(state, bed.id, P.piece, [P.at.x, P.at.y]); if (!P.op) { if (preview) preview = null; ui.hover = { x: P.at.x, y: P.at.y, text: `${armed(P.asset).name} grows in this bed already` }; paint(); return; } previewOp(P.op); const L = plantingOf(preview.s)?.beds.get(bed.id), k = P.op.set.ground.mix.find((m) => m.plant === P.piece.plant), n = L?.L.filter((q) => q.k === k?.id).length || 0; ui.hover = { x: P.at.x, y: P.at.y, text: `${n} ${saidOfKind(P.piece)} · ${bed.name.toLowerCase()} · click to plant` }; paint(); return; }
   ui.hover = { x: P.at.x, y: P.at.y, text: `${armed(P.asset).name.toLowerCase()} · click to place` };
   if (ui.slow < 40) { previewOp(P.op); return; }
   // on a floor that takes long to check, the piece is drawn at once over the floor as it was checked last; placing it checks it
@@ -1636,6 +1649,7 @@ function ghost() {
 function ghostTo(ev) { placing.at = toCell(ev); if (!placing.frame) placing.frame = requestAnimationFrame(() => { if (placing) { placing.frame = 0; if (placing.at) ghost(); } }); }      // once a frame, however fast the pointer moves
 function putDown(again) {
   const P = placing, W = state.shell.w, H = state.shell.h, op = P.op; if (!op) return;
+  if (P.into) { disarm(); P.asset.put?.(op); commit(op); selectIds([P.into]); if (again) { arm(P.asset); placing.rot = P.rot; } return; }
   if (!(state.shell.open || (op.x > -2 && op.y > -2 && op.x < W && op.y < H))) { if (!again) disarm(); return; }
   if (P.turned) (ui.furnLast ||= {})[armed(P.asset).key] = { ...(ui.furnLast[armed(P.asset).key] || {}), rot: P.rot };
   disarm(); ui.sel = op.id; if (typeof P.asset === 'string') used(P.asset); else P.asset.put?.(op); commit(op); catalog.paint(); if (again) { arm(P.asset); placing.rot = P.rot; }
@@ -1730,6 +1744,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'Space' && ui.numeric == null) { spaceDown = true; e.preventDefault(); return; }
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (e.key === 'Escape' && ground.is) { e.preventDefault(); if (drag?.mode === 'ground') cancelDrag(); else ground.drop(); return; }
   if (placing) {
     if (e.key === 'Escape' || (mod && k === 'z')) { e.preventDefault(); disarm(); return; }
     if (k === 'r' && !mod) { placing.rot = (placing.rot + (e.shiftKey ? 3 : 1)) % 4; placing.turned = true; if (placing.at) ghost(); return; }
@@ -1880,7 +1895,7 @@ function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) s
 const tipOf = () => { const b = hist.branch(L()); return L().head === b.ops.length ? b.ops[b.ops.length - 1] : null; };
 function settle(op, to, from) { preview = null; if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : 0; recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
 function setTool(t) {
-  disarm(); if (catalog?.open) catalog.show(false);
+  disarm(); ground?.drop(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
   if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
@@ -2567,7 +2582,7 @@ const api = {
   box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   dragging: () => !!(drag && drag.moved && drag.mode !== 'pan') || !!placing || !!shapes.drag?.live,
   // for the shape tool (shapetool.js)
-  get shapes() { return shapes; }, get space() { return spaceDown; }, rid: () => rid('sh'), moving: () => !!(drag && drag.moved && drag.mode !== 'shape'), snap: (p, from, scale) => snapPoint(p, from, { scale }), why: (op) => shapeTrouble(state, op, solidFor), under: (e) => pickAll(toCell(e)), wallPath: (id) => centerline(state.walls[id]),
+  get shapes() { return shapes; }, get ground() { return ground; }, get space() { return spaceDown; }, rid: () => rid('sh'), moving: () => !!(drag && drag.moved && drag.mode !== 'shape'), snap: (p, from, scale) => snapPoint(p, from, { scale }), why: (op) => shapeTrouble(state, op, solidFor), under: (e) => pickAll(toCell(e)), wallPath: (id) => centerline(state.walls[id]),
   // an edit tried in the plan and in 3D at once, drawn once a frame. Only shapes change, so the rooms and the checks are left for when it is kept. Gives the reason if it cannot be
   tryOp: (op) => { op = whole(op); const no = shapeTrouble(state, op, solidFor); if (no) return no; const s = cloneState(state); applyOp(s, stamp(op)); preview = { s, A }; soon(); return null; }, drop3: () => { if (!preview) return; preview = null; soon(); }, paintSoon: () => soon(true),
   // the same for a stair (stairpull.js): only its own plan is worked out again. Gives that plan
@@ -2609,6 +2624,8 @@ $('inspX').onclick = closeInsp; $('bHelp').onclick = () => toggleHelp();
 $('inspTips').onclick = () => { const on = $('insp').classList.toggle('tips'); $('inspTips').setAttribute('aria-pressed', on); };
 // the history bar ends where the render bar begins, however wide that is
 new ResizeObserver(() => document.documentElement.style.setProperty('--rb', $('rbar').offsetWidth + 'px')).observe($('rbar'));
+ground = new GroundTool({ get state() { return () => state; }, rid: () => rid('g'), px: () => 1 / view.scale, ftIn: (i) => fmtIn(Math.round(i)), toast, ready: () => { if (elev) elev.close(); if (ui.in3d) toggle3D(); cancelDrag(); const k = ground?.is; if (ui.tool !== 'select') setTool('select'); disarm(); selectIds([]); if (ground) ground.is = k; if (stack && stack.cur > 0) toast('The yard is on the ground level. Beds on a roof come later'); },
+  preview: (op) => { previewOp(op); return preview.s; }, clear: (soft) => { if (preview) { preview = null; } ui.hover = null; ui.landOn = null; if (!soft) cv.style.cursor = ground?.is ? 'crosshair' : 'default'; paint(); renderTop(); }, tip: (p, t, o) => { ui.hover = { x: p.x, y: p.y, text: t }; ui.landOn = o.no ? o.ids || null : null; cv.style.cursor = o.no && !o.ids ? 'crosshair' : 'copy'; paint(); }, commit: (op, id) => { commit(op); if (entity(id)) selectIds([id]); }, changed: () => studio?.lib?.lay?.() });
 shapes = new (withOffset(ShapeTool))(api, () => { if (studio?.trayK === 'shape') studio.tray.sync(); }); document.body.append(shapes.chip);
 pull = new StairPull(api, { look: stairLook, need: stairNeed, left: runsLeft, draft: (runs) => draftStair(runs), starts: nextStarts });
 if (STUDIO) studio = new Studio(api);

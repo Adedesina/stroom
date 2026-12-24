@@ -47,7 +47,8 @@ export const kindOf = (f) => (f.plant ? 'plant' : SYMBOLS[f.sym]?.art?.[1]?.kind
 const had = new Map();
 // { T, at: [x, z] feet in the plan, stand: inches over its floor, turn: quarter turns, h } ; T is the same object as long as the tree is the same
 export function treeOf(p, state) {
-  const f = p.f, { k, r, d, h } = sizesOf(p), R = p.draw, at = [(R.x + R.w / 2) * FT, (R.y + R.h / 2) * FT], stand = standAt(state, at[0] * 12, at[1] * 12), W = stackNow(), i = W ? W.levels.findIndex((l) => l.furn?.[f.id]) : -1, turn = (((p.rot ?? f.rot ?? 0) % 4) + 4) % 4, free = W ? clearing(W, i < 0 ? W.cur || 0 : i, ...at, Math.max(r, d || 0) * 1.1, h, stand / 12) : null, key = [k, r, d, h, free?.sig ? `${turn}/${free.sig}` : 0, f.plant || ''].join('|');
+  const f = p.f, { k, r, d, h } = sizesOf(p), R = p.draw, at = [(R.x + R.w / 2) * FT, (R.y + R.h / 2) * FT]; if (f.bed) return { T: grownPlant(plantIn(f).F, { r, h, seed: (f.n * 5 + 2) % 6 }), at, stand: f.stand, turn: f.rot, h };      // one of a bed (planting.js): one of a few shapes, turned about
+  const stand = standAt(state, at[0] * 12, at[1] * 12), W = stackNow(), i = W ? W.levels.findIndex((l) => l.furn?.[f.id]) : -1, turn = (((p.rot ?? f.rot ?? 0) % 4) + 4) % 4, free = W ? clearing(W, i < 0 ? W.cur || 0 : i, ...at, Math.max(r, d || 0) * 1.1, h, stand / 12) : null, key = [k, r, d, h, free?.sig ? `${turn}/${free.sig}` : 0, f.plant || ''].join('|');
   let q = had.get(f.id); if (q?.key !== key) { const may = free && (turn ? (x, y, z) => { const [a, b] = spun(turn, x, z); return free.may(a, y, b); } : free.may); const P = plantIn(f), o = { r, h, seed: seedOf(f.id), free: free?.sig ? may : null }; q = { key, T: P ? grownPlant(P.F, o) : grow({ kind: k, d, ...o }) }; had.delete(f.id); had.set(f.id, q); if (had.size > 400) had.delete(had.keys().next().value); }
   return { T: q.T, at, stand, turn, h };
 }

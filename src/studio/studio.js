@@ -19,6 +19,7 @@ import { choose, at, cost, free } from './seat.js';
 import { touches } from './place.js';
 import { Card } from './card.js';
 import { Shelf } from './shelf.js';
+import { Garden } from './garden.js';
 import { LOOKS, lookOf, wear } from './mist.js';
 import { Find } from './find.js';
 import { bar } from '../finger.js';
@@ -35,7 +36,7 @@ Object.assign(ICONS, {
 });
 export const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.500" y="3.500" width="17" height="17"/><path d="M12.500 3.500v6.200M12.500 15v5.500M3.500 12.200H9"/></g></svg>';
 export const PAPER = '#ecebe8';
-const TOOLS = [['select', 'Select', 'select', 'V'], ['wall', 'Wall', 'wall', 'W'], ['opening', 'Opening', 'arch', 'O'], ['shape', 'Shape', 'shape', 'X'], ['stairs', 'Stairs', 'stair', 'T'], ['furniture', 'Furniture', 'sofa', 'P'], ['turn', 'Turn', 'rotate', 'M'], ['light', 'Light', 'sun', 'L'], ['check', 'Check', 'check', 'K']];
+const TOOLS = [['select', 'Select', 'select', 'V'], ['wall', 'Wall', 'wall', 'W'], ['opening', 'Opening', 'arch', 'O'], ['shape', 'Shape', 'shape', 'X'], ['stairs', 'Stairs', 'stair', 'T'], ['furniture', 'Furniture', 'sofa', 'P'], ['garden', 'Garden', 'tree', 'Y'], ['turn', 'Turn', 'rotate', 'M'], ['light', 'Light', 'sun', 'L'], ['check', 'Check', 'check', 'K']];
 const TRAY = { select: SelectTray, wall: WallTray, opening: OpeningTray, shape: ShapeTray, stairs: StairTray, turn: TurnTray, light: LightTray, check: CheckTray, view: ViewTray, history: HistoryTray };
 const TITLES = { site: 'Site', rooms: 'Rooms', level: 'This level', checks: 'Everything found', ideas: 'Suggestions', versions: 'Versions', all: '' };
 const LINES = new Set(['wall', 'arc', 'curve', 'circle']);
@@ -96,7 +97,7 @@ export class Studio {
     const S = this.api; if (!S.A || !this.home) return; for (const [b, on] of this.lamps) b.setAttribute('aria-pressed', `${!!on()}`);
     const d = S.site, name = d ? nice(d.lot?.address || d.query?.matched || (d.lot ? `Lot ${d.lot.id}` : 'Site')) : 'New drawing'; this.job.textContent = name; this.job.parentElement.setAttribute('aria-label', `${name}. Site, files and versions`); this.where.textContent = S.level.name; this.where.parentElement.setAttribute('aria-label', `${S.level.name}. Levels`);
     const [n, of] = S.steps; this.undoB.disabled = !n; this.redoB.disabled = !S.canRedo; const m = this.mode, k = this.trayK;
-    for (const b of this.B) { const q = b.dataset.k, on = q === 'furniture' ? !!this.libP : k ? k === q : q === 'select' && !this.libP && S.ui.tool === 'select' && m === 'plan'; b.setAttribute('aria-pressed', `${on}`); b.setAttribute('aria-expanded', `${q === 'furniture' ? !!this.libP : k === q}`); }
+    for (const b of this.B) { const q = b.dataset.k, on = q === 'furniture' || q === 'garden' ? !!this.libP && this.libK === q : k ? k === q : q === 'select' && !this.libP && S.ui.tool === 'select' && m === 'plan'; b.setAttribute('aria-pressed', `${on}`); b.setAttribute('aria-expanded', `${q === 'furniture' || q === 'garden' ? !!this.libP && this.libK === q : k === q}`); }
     this.count = S.problems().length; this.badgeN.hidden = !this.count; this.badgeN.textContent = this.count > 99 ? '99+' : this.count; this.at('check').setAttribute('aria-label', this.count ? `Check. ${this.count} to look at` : 'Check');
     // drawing with a tool that was chosen by its key opens its tray; a drawing tool put away closes it
     const t = S.ui.tool; if (LINES.has(t) && k !== 'wall') this.open('wall'); else if ((t === 'stair' || t === 'lift') && k !== 'stairs') this.open('stairs'); else if (t === 'shape' && k !== 'shape') S.setTool('select');
@@ -118,7 +119,7 @@ export class Studio {
   }
   // ---- trays ----
   use(k, keep = false) {
-    const S = this.api; this.shutMenu(); this.shutFind(); this.shutSheet(); if (k === 'furniture') return this.furnish(); if (this.trayK === k) { if (!keep) { if (k === 'opening' && this.mode === 'elev') return S.elev.close(); this.shutTray(); S.setTool('select'); this.sync(); } return; }
+    const S = this.api; this.shutMenu(); this.shutFind(); this.shutSheet(); if (k === 'furniture') return this.furnish(); if (k === 'garden') return this.furnish('', 'garden'); if (this.trayK === k) { if (!keep) { if (k === 'opening' && this.mode === 'elev') return S.elev.close(); this.shutTray(); S.setTool('select'); this.sync(); } return; }
     if (k !== 'opening' && this.mode === 'elev') S.elev.close(); if (this.mode === 'axon' && k !== 'view' && k !== 'history' && k !== 'shape') { this.shutTray(true); S.toggle3D(); }
     if (S.placing) S.disarm(); if (k === 'shape' && S.ui.tool !== 'select') { this.shutTray(true); S.setTool('select'); } this.open(k); if (k === 'shape') return this.sync(); if (k === 'wall' && !LINES.has(S.ui.tool) && !S.held('wall')) S.setTool('wall'); else if (k === 'stairs' && !['stair', 'lift'].includes(S.ui.tool) && !S.held('stair')) S.setTool('stair'); else if (!['wall', 'stairs'].includes(k) && S.ui.tool !== 'select') S.setTool('select'); this.sync();
   }
@@ -135,8 +136,8 @@ export class Studio {
   shutMenu() { if (!this.menuP) return false; this.drop(this.menuP); this.menuP = this.menuK = null; for (const [b, on] of this.lamps) b.setAttribute('aria-pressed', `${!!on()}`); this.stood(); return true; }
   shutShelf() { if (!this.libP) return false; this.lib.close(); this.drop(this.libP); this.libP = this.lib = null; this.sync(); return true; }
   shutSheet() { if (!this.sheetP) return false; const b = this.sheetP.querySelector('.sheet-b').firstElementChild; if (b) this.store.append(b); this.drop(this.sheetP); this.sheetP = this.sheetK = null; this.showing = null; this.reads?.sync(); const { ui } = this.api; if (ui.siteMove || ui.sitePick) { ui.siteMove = ui.sitePick = false; this.api.paint(); } this.stood(); return true; }
-  furnish(q = '') { if (this.libP) return this.shutShelf(); const S = this.api; this.shutTray(true); this.shutMenu(); this.shutFind(); this.shutSheet(); if (this.mode !== 'plan') this.go('plan'); if (S.ui.tool !== 'select') S.setTool('select'); this.lib = new Shelf(this); this.libP = this.panel('shelf-p', 'text', [this.lib.el], { label: 'Furniture', glass: { frost: 1.4, magnify: 3 } }); this.lib.fill(q); this.sync(); this.lib.input.focus({ preventScroll: true }); }
-  plantSheet(id) { if (!this.libP) this.furnish(); this.lib.flora.placed(id); }
+  furnish(q = '', kind = 'furniture') { if (this.libP && this.libK === kind) return this.shutShelf(); if (this.libP) this.shutShelf(); this.libK = kind; const S = this.api; this.shutTray(true); this.shutMenu(); this.shutFind(); this.shutSheet(); if (this.mode !== 'plan') this.go('plan'); if (S.ui.tool !== 'select') S.setTool('select'); this.lib = kind === 'garden' ? new Garden(this) : new Shelf(this); this.libP = this.panel('shelf-p', 'text', [this.lib.el], { label: kind === 'garden' ? 'Garden' : 'Furniture', glass: { frost: 1.4, magnify: 3 } }); this.lib.fill(q); this.sync(); this.lib.input.focus({ preventScroll: true }); }
+  plantSheet(id) { if (!this.libP) this.furnish('', 'garden'); this.lib.flora.placed(id); }
   find() { if (this.cmd) return this.shutFind(); this.shutMenu(); const F = new Find(this); this.cmd = this.panel('find-p', 'text', [F.el], { label: 'Find', glass: { frost: 2.4 } }); F.fill(); this.sync(); F.input.focus(); }
   row(ic, t, f, o = {}) { return h('button', { class: 'mi', id: o.id, role: o.on == null ? 'menuitem' : 'menuitemcheckbox', 'aria-checked': o.on == null ? null : `${!!o.on}`, disabled: !!o.off, onclick: () => { if (!o.stay) this.shutMenu(); f(); } }, h('span', { html: ic ? icon(ic, { size: 21 }) : '' }), h('span', {}, t, o.sub ? h('small', { class: 'quiet' }, o.sub) : null), o.on ? h('span', { html: icon('ok', { size: 17 }) }) : o.key ? h('kbd', { class: 'quiet' }, o.key) : null); }
   menu(k) {
@@ -160,7 +161,7 @@ export class Studio {
   }
   looks() { return h('div', { class: 'looks', role: 'radiogroup', 'aria-label': 'Look' }, ...LOOKS.map(([k, t, sub]) => h('button', { class: `lk lk-${k}`, role: 'radio', 'aria-checked': `${this.look === k}`, onclick: () => this.wearLook(k) }, h('i', { class: 'sw', 'aria-hidden': 'true' }), h('b', {}, t), h('small', {}, sub)))); }
   keys() {
-    this.shutMenu(); this.shutSheet(); this.sheetK = 'keys'; const K = [['V', 'Select'], ['W  A  C', 'Wall, arc, curve'], ['O', 'Openings'], ['X', 'Shape: draw, pull, loft, cut'], ['T  U', 'Stair, lift'], ['P', 'Furniture'], ['L', 'Light'], ['K', 'Check'], ['1  2  3', 'Plan, a wall square on, 3D'], ['/', 'Find anything'], ['0', 'Fit the view'], ['\\', 'Only the drawing'], ['R', 'Turn what is held'], ['M  ⇧M', 'Mirror it'], ['⌘D', 'Duplicate'], ['S  E  O', 'Split, extend, offset a wall. O offsets a shape too'], ['L  H', 'Lock, hide what is held'], ['G', 'Angles and axes'], ['⌘G', 'Group'], ['Shift', 'While drawing: hold the direction'], ['Alt', 'While drawing: no snapping'], ['12\'6 ↵', 'While drawing: an exact length'], ['⌥ drag', 'Leave the grid'], ['Tab', 'The next thing under the pointer'], ['F', 'A new version from here']];
+    this.shutMenu(); this.shutSheet(); this.sheetK = 'keys'; const K = [['V', 'Select'], ['W  A  C', 'Wall, arc, curve'], ['O', 'Openings'], ['X', 'Shape: draw, pull, loft, cut'], ['T  U', 'Stair, lift'], ['P', 'Furniture'], ['Y', 'Garden: lawn, beds, paving, every plant'], ['L', 'Light'], ['K', 'Check'], ['1  2  3', 'Plan, a wall square on, 3D'], ['/', 'Find anything'], ['0', 'Fit the view'], ['\\', 'Only the drawing'], ['R', 'Turn what is held'], ['M  ⇧M', 'Mirror it'], ['⌘D', 'Duplicate'], ['S  E  O', 'Split, extend, offset a wall. O offsets a shape too'], ['L  H', 'Lock, hide what is held'], ['G', 'Angles and axes'], ['⌘G', 'Group'], ['Shift', 'While drawing: hold the direction'], ['Alt', 'While drawing: no snapping'], ['12\'6 ↵', 'While drawing: an exact length'], ['⌥ drag', 'Leave the grid'], ['Tab', 'The next thing under the pointer'], ['F', 'A new version from here']];
     this.sheetP = this.panel('sheet-p s-keys', 'text', [h('header', {}, h('h3', {}, 'Keys'), h('button', { class: 'b sm', html: icon('close', { size: 18 }), 'aria-label': 'Close', onclick: () => this.shutSheet() })), h('div', { class: 'sheet-b' }, h('dl', { class: 'keys' }, ...K.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])))], { label: 'Keys', as: 'dialog', glass: { frost: 7, grow: false } }); this.reads?.sync(); this.stood();
   }
   // the look: clear paper, or the mist in one of its three inks. On the mist the panels are frosted by the browser, which is what lets the field show through
