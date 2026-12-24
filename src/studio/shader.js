@@ -94,16 +94,17 @@ export class OpticShader {
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ok = false; this.onlost?.(); }); canvas.addEventListener('webglcontextrestored', () => { this.make(); this.onback?.(); });
   }
   // The parts of the drawing that lie behind glass, side by side in one small texture, each with a margin of what is around it
-  pack(list, cv, dpr) {
-    const M = Math.ceil(44 * dpr), W = 2048; let x = 0, y = 0, row = 0, w0 = 0; for (const q of list) {
-      const a = Math.max(0, Math.floor(q.r.x * dpr) - M), b = Math.max(0, Math.floor(q.r.y * dpr) - M), w = Math.max(1, Math.min(cv.width, Math.ceil((q.r.x + q.r.w) * dpr) + M) - a), h = Math.max(1, Math.min(cv.height, Math.ceil((q.r.y + q.r.h) * dpr) + M) - b);
+  // (the 3D view is drawn with fewer points while it moves: k says how many of its points go to one of ours)
+  pack(list, cv, dpr, k = 1) {
+    const cw = Math.round(cv.width / k), ch = Math.round(cv.height / k), M = Math.ceil(44 * dpr), W = 2048; let x = 0, y = 0, row = 0, w0 = 0; for (const q of list) {
+      const a = Math.max(0, Math.floor(q.r.x * dpr) - M), b = Math.max(0, Math.floor(q.r.y * dpr) - M), w = Math.max(1, Math.min(cw, Math.ceil((q.r.x + q.r.w) * dpr) + M) - a), h = Math.max(1, Math.min(ch, Math.ceil((q.r.y + q.r.h) * dpr) + M) - b);
       if (x && x + w > W) { x = 0; y += row; row = 0; } q.s = { a, b, w, h, x, y }; x += w; row = Math.max(row, h); w0 = Math.max(w0, x);
     }
     const up = (v) => Math.ceil(v / 256) * 256; return [up(w0), up(y + row)];
   }
-  source(list, cv, dpr) {
-    const gl = this.gl, [w, h] = this.pack(list, cv, dpr), A = this.atlas, g = this.ag; if (A.width < w || A.height < h || A.width * A.height > 3 * w * h) { A.width = w; A.height = h; }
-    g.globalCompositeOperation = 'copy'; g.globalCompositeOperation = 'source-over'; for (const { s } of list) g.drawImage(cv, s.a, s.b, s.w, s.h, s.x, s.y, s.w, s.h);
+  source(list, cv, dpr, wide = 0) {
+    const k = wide ? cv.width / Math.round(wide * dpr) : 1, gl = this.gl, [w, h] = this.pack(list, cv, dpr, k), A = this.atlas, g = this.ag; if (A.width < w || A.height < h || A.width * A.height > 3 * w * h) { A.width = w; A.height = h; }
+    g.globalCompositeOperation = 'copy'; g.globalCompositeOperation = 'source-over'; for (const { s } of list) g.drawImage(cv, s.a * k, s.b * k, s.w * k, s.h * k, s.x, s.y, s.w, s.h);
     const size = `${A.width}x${A.height}`; if (size !== this.size) { this.size = size; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, A); } else gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, A); gl.generateMipmap(gl.TEXTURE_2D);
   }
   draw(list, w, h, dpr, ptr, sun) {

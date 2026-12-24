@@ -2042,7 +2042,7 @@ def t(a):
 @test('SR95', 'On a phone nothing says that a computer is needed: the tools, the level and the views are all on the screen and on nothing else, a tray slides under a finger, and Offset asks for its number')
 def t(a):
     a.reset(size=PHONE); f = Hand(a); o = {}; box = "(q) => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })"; hit = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
-    o['no closed door'] = 'needs a computer' not in a.p.inner_text('body') and a.ev("document.elementFromPoint(195, 400).id") == 'plan'; T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['nine tools, on the screen'] = len(T) == 9 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['the level is there'] = a.p.is_visible('#sLevel') and 'Level 1' in a.p.inner_text('#sLevel'); o['nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
+    o['no closed door'] = 'needs a computer' not in a.p.inner_text('body') and a.ev("document.elementFromPoint(195, 400).id") == 'plan'; T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['ten tools, on the screen'] = len(T) == 10 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['the level is there'] = a.p.is_visible('#sLevel') and 'Level 1' in a.p.inner_text('#sLevel'); o['nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
     f.tool('wall'); f.on(8, 8); f.on(24, 8); f.press('.fing .go'); f.tool('select'); f.on(16, 8); o['picked'] = len(a.ids()) == 1 or a.ids(); c = a.ev(box, '.ctx')[0]; w = [*a.at(8, 8), *a.at(24, 8)]; o['its card leaves it in sight'] = not hit(c, [w[0] - 8, w[1] - 8, w[2] + 8, w[3] + 8]) and c[0] >= 0 and c[2] <= 390 or [c, w]; f.tool('wall'); q = a.p.locator('.tac .tray-r').bounding_box(); y = q['y'] + 14; f.slide((q['x'] + q['width'] - 90, y), (q['x'] + 40, y)); o['the tray slides'] = a.ev("document.querySelector('.tac .tray-r').scrollLeft") > 60 or a.ev("document.querySelector('.tac .tray-r').scrollLeft")
     f.press('#sOffset'); o['asks for the number'] = a.ev("document.activeElement.closest('.fing') !== null"); a.p.keyboard.type("4'"); a.shot('SR95-offset'); f.press('.fing .go'); L = [q for q in a.st('walls').values() if q['id'] not in 'nesw']; o['4 ft off'] = len(L) == 2 and abs(abs(L[0]['y1'] - L[1]['y1']) - 8) < .01 or L; w = L[1]['id']; f.tool('stairs'); f.tool('stairs'); a.shot('SR95')
     f.tool('opening'); k = a.p.locator('.tac').get_by_role('slider', name='Width', exact=True); f.press(k.locator('.kn-v')); a.p.keyboard.type('48'); f.press('.tac .tr-f'); o['a knob\'s number is tapped and typed'] = k.get_attribute('aria-valuenow') == '48' or k.get_attribute('aria-valuenow'); o['no errors'] = not a.errors or a.errors; return yes(o)
@@ -2305,6 +2305,22 @@ def t(a):
     a.p.fill('#shQ', ''); a.w(300); a.p.locator('.shelf').get_by_text('Trees', exact=True).first.click(); a.p.wait_for_selector('.fl-more'); a.w(300); was = a.p.locator('.pc.pl').count(); a.ev("document.querySelector('.fl-more').click()"); a.w(900); o['more trees'] = a.p.locator('.pc.pl').count() > was; o['the simple ones are still there'] = 'SIMPLE ONES' in ' '.join(a.p.locator('.gh.fl').all_inner_texts()).upper()
     r = a.ev("(async () => { const B = await import('/src/plantbook.js'), out = {}; let n = 0; for (const s of ['T', 'S', 'H', 'C', 'U', 'W', 'B']) { const e = await B.every(s); n += e.list.length; for (let L; (L = await e.next(9000)).length;) n += L.length; } out.n = n; out.of = await B.count(); for (const q of ['hedge', 'lawn', 'roof', 'shade tree', 'cherry blossom', 'moss']) out[q] = (await B.find(q)).list.slice(0, 30).map((p) => p.name).join(', '); return out; })()")
     o['every plant there is'] = r['n'] > 390000 and abs(r['n'] - r['of']) < 200 or [r['n'], r['of']]; o['what it is for'] = all(w in r[k] for k, w in (('hedge', 'Buxus'), ('lawn', 'Poa pratensis'), ('roof', 'Sedum'), ('shade tree', 'Acer'), ('cherry blossom', 'Prunus'), ('moss', 'Leucobryum'))) or r; a.shot('SR124'); return yes(o)
+
+
+@test('SR125', 'On a sharp screen the 3D view is drawn with fewer points while it turns: the glass in front of it still shows what is behind it, and never goes black')
+def t(a):
+    was = a.ctx; o = {}; a.ctx = was.browser.new_context(device_scale_factor=2, viewport={'width': 1440, 'height': 900}); JS = "(() => { const S = __rg.studio, G = S.glass, A = G.sh.atlas, g = A.getContext('2d'); return { wide: S.seen.width, parts: [...G.panels.values()].filter((P) => P.s && !P.el.hidden).map(({ s }) => { const d = g.getImageData(s.x, s.y, Math.max(1, s.w), Math.max(1, s.h)).data; let no = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) no++; return [s.w, s.h, no]; }) }; })()"
+    try:
+        a.reset(ROOM); a.key('3'); a.p.wait_for_function("__rg.studio.seen.width === 2880", timeout=30000); a.w(900); at_rest = a.ev(JS); a.p.mouse.move(700, 300); a.p.mouse.down(); n = 0
+        for i in range(60):
+            a.p.mouse.move(700 + (i % 9) * 22, 300 + i % 3, steps=2); a.w(60)
+            if a.ev("__rg.studio.seen.width") < 2880:
+                n = n or a.ev("__rg.studio.glass.uploads")
+                if a.ev("__rg.studio.glass.uploads") > n + 1: break      # the glass has read the lighter picture
+        turning = a.ev(JS); a.p.mouse.up(); o['fewer points while it turns'] = turning['wide'] == 1440 or turning['wide']; o['every panel has all of what is behind it'] = all(min(w, h) > 60 and no == 0 for w, h, no in turning['parts']) and len(turning['parts']) >= 3 or turning
+        o['the same at rest'] = all(min(w, h) > 60 and no == 0 for w, h, no in at_rest['parts']) or at_rest; a.p.mouse.move(20, 880); a.p.wait_for_function("__rg.studio.seen.width === 2880", timeout=30000); o['sharp again when it stands still'] = True
+    finally: a.p.close(); a.ctx.close(); a.ctx = was; a.reset(ROOM)
+    return yes(o)
 
 
 def main():
