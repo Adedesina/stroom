@@ -2158,7 +2158,7 @@ def t(a):
     return yes({'the same': r == TREES_BEFORE or r})
 
 
-# ---- landscaping: ground that knows itself, beds that fill (src/ground.js, groundfollow.js, groundtool.js, planting.js, src/studio/garden.js): SR111 to SR116 ----
+# ---- landscaping: ground that knows itself, beds that fill (src/ground.js, groundfollow.js, groundtool.js, planting.js, groundifc.js, plantlist.js, gardenadvice.js, src/studio/garden.js): SR111 to SR122 ----
 YARD = "(() => { const w = (id, x1, y1, x2, y2) => ({ t: 'editWall', id, set: { x1, y1, x2, y2 }, carry: false }); __rg.commit({ t: 'batch', label: 'house', ops: [w('n', 28, 60, 92, 60), w('e', 92, 60, 92, 116), w('s', 92, 116, 28, 116), w('w', 28, 116, 28, 60), { t: 'addDoor', id: 'd1', wall: 's', s: 32, width: 6 }] }); __rg.fit(); })()"
 LAND = "(async () => { const { landOf } = await import('/src/ground.js'), { plantingOf } = await import('/src/planting.js'), L = landOf(__rg.state), P = plantingOf(__rg.state), r = (x) => Math.round(x * 100) / 100; return L && { sums: Object.fromEntries(Object.entries(L.sums).map(([k, v]) => [k, r(v)])), off: Math.abs(L.sums.site - L.sums.house - L.sums.walls - L.sums.lawn - L.sums.bed - L.sums.paving - L.sums.gravel - L.sums.left), p: L.pieces.map((q) => ({ id: q.id, is: q.is, name: q.name, sf: r(q.sf), sh: q.sh.ground })), beds: P ? [...P.beds].map(([id, b]) => ({ id, L: b.L.map((p) => [p.k, r(p.at[0]), r(p.at[1]), p.r]), mix: b.mix.map((k) => [k.id, k.plant.split('|')[0], k.w]), notes: b.notes })) : [] }; })()"
 def yard(a):
@@ -2227,6 +2227,63 @@ def t(a):
     r = a.ev("""(async () => { const M = await import('/src/model.js'), { landOf } = await import('/src/ground.js'), T = await import('/src/groundtool.js'), w = (id, x1, y1, x2, y2, more = {}) => ({ t: 'addWall', id, x1: x1 * 2, y1: y1 * 2, x2: x2 * 2, y2: y2 * 2, thick: 6, ...more }), box = (p, x0, y0, x1, y1, more) => [w(p + 'n', x0, y0, x1, y0, more), w(p + 'e', x1, y0, x1, y1, more), w(p + 's', x1, y1, x0, y1, more), w(p + 'w', x0, y1, x0, y0, more)];
       const of = (L) => { const s = { shell: { w: 200, h: 200, open: true, windows: [], walls: [] }, site: {}, walls: {}, doors: {}, wins: {}, furn: {}, rooms: {}, shapes: {}, groups: {}, stairs: {} }; for (const q of L) M.applyOp(s, q); M.applyOp(s, T.pieceOfGround('site', 'site', [[-20, -20], [180, -20], [180, 180], [-20, 180]], null)); const l = landOf(s); return [l.sums.house, l.sums.site - l.sums.house - l.sums.walls - l.sums.left].map((x) => Math.round(x * 10) / 10); };
       return { plain: of(box('a', 10, 10, 40, 30)), fence: of([...box('a', 10, 10, 40, 30), ...box('f', 45, 10, 75, 30, { height: 48 })]) }; })()"""); o['a fence round a yard makes no house of it'] = r['plain'][0] == r['fence'][0] and r['plain'][0] > 550 or r; o['no area is lost'] = abs(r['fence'][1]) < .2 or r; return yes(o)
+
+
+# a yard with its plants, laid by the same steps the pointer makes: what it looks like by hand is SR112 and SR114
+PLANTED = """(async () => { const T = await import('/src/groundtool.js'), P = await import('/src/planting.js'), B = await import('/src/plantbook.js'), L = await import('/src/plants.js'), S = () => __rg.state, C = (o) => __rg.commit(o), go = (is, x, y, id) => { const o = T.offer(S(), is, { x, y }, id); if (o.no) throw new Error(is + ': ' + o.no); C(o.op); }, usual = (p) => { const q = B.sizes(p); return L.pieceOfPlant(p, q.find((s) => s.id === 'usual') || q[0]); };
+  C(T.pieceOfGround('site', 'site', [[0, 0], [120, 0], [120, 240], [0, 240]])); go('lawn', 10, 20, 'l'); go('paving', 60, 117.2, 'p'); go('bed', 40, 117.2, 'b'); C(P.joinOp(S(), 'b', usual(await B.plant('Lavandula angustifolia')), [40, 124])); C(P.joinOp(S(), 'b', usual(await B.plant('Hydrangea macrophylla')), [88, 124])); const t = usual(await B.plant('Cornus florida')); C({ t: 'addFurn', id: 'tree', ...t, x: 24 - t.w / 12, y: 190 - t.w / 12, rot: 0 }); })()"""
+
+
+@test('SR117', 'The garden in the IFC file: every piece an outside space with its area, its layers inside it with their materials, every plant of a bed with its botanical name; plants that are alike share one shape')
+def t(a):
+    a.reset(); a.ev(YARD); a.ev(PLANTED); o = {}; L = a.ev(LAND); r = a.ev("""(async () => { const F = await import('/src/ifc.js'), p = F.ifcPlan({ state: __rg.state, A: __rg.A, level: { id: 'L1', name: 'Level 1', elev: 0, slab: 12, height: 120, over: 12 }, slabRings: [], uid: 't', others: 0 }), x = await F.writeIFC(p, { name: 'garden' }), n = (k) => (x.match(new RegExp('=' + k + '[(]', 'g')) || []).length; return { say: p.inFile.map(F.lineOf), space: n('IFCSPACE'), map: n('IFCREPRESENTATIONMAP'), item: n('IFCMAPPEDITEM'), geo: n('IFCGEOGRAPHICELEMENT'), slab: n('IFCSLAB'), ids: (x.match(/'[0-9A-Za-z_$]{22}'/g) || []), lav: (x.match(/'Lavandula angustifolia','VEGETATION'/g) || []).length, areas: (x.match(/IFCQUANTITYAREA[(]'NetFloorArea',[$],[$],([0-9.E+-]+)/g) || []).map((q) => +q.split(',').pop() * 10.7639104) }; })()""")
+    n = len(L['beds'][0]['L']); o['three spaces with the areas of the drawing'] = r['space'] == 3 and all(min(abs(x - q['sf']) for x in r['areas']) < .3 for q in L['p']) or r['areas']; o['every plant of the bed'] = r['item'] == n and r['lav'] == sum(p[0] == 'a' for p in L['beds'][0]['L']) or [r['item'], r['lav'], n]; o['in a few shapes'] = 0 < r['map'] <= 12 or r['map']
+    o['no id twice'] = len(r['ids']) >= len(set(r['ids'])) and len(set(r['ids'])) > n or len(r['ids']); o['the window says so'] = any('pieces of ground' in q for q in r['say']) and any('plants in beds' in q for q in r['say']) or r['say']; return yes(o)
+
+
+@test('SR118', 'The plant list is counted from the drawing: each kind once with its number and sizes, the ground with what it takes; it follows an edit while it is open and can be saved for a spreadsheet')
+def t(a):
+    a.reset(); a.ev(YARD); a.p.click('#sJob'); a.w(300); o = {'no plants, no list': a.p.locator('#mPlants').count() == 0}; a.key('Escape'); a.ev(PLANTED); a.w(300); L = a.ev(LAND)['beds'][0]['L']; lav = sum(p[0] == 'a' for p in L); a.p.click('#sJob'); a.w(300); a.p.click('#mPlants'); a.w(500); T = a.p.locator('.s-plants').inner_text(); a.shot('SR118')
+    o['every kind with its number'] = all(k in T for k in ['English lavender', 'Lavandula angustifolia', 'Bigleaf hydrangea', 'Flowering dogwood', f'{len(L) + 1}']) and a.p.locator('.pl tbody tr').first.inner_text().startswith('1') or T; o['and the ground'] = 'Front bed' in T and '228' in T and 'Mulch 2.1 cu yd' in T or T
+    a.ev("(async () => { const P = await import('/src/planting.js'); __rg.commit(P.kindSet(__rg.state, 'b', 'a', { n: 7 })); })()"); a.w(500); o['it follows'] = f'{len(L) + 1 - lav + 7}' in a.p.locator('.s-plants tfoot').inner_text() or a.p.locator('.s-plants tfoot').inner_text()
+    with a.p.expect_download() as d: a.p.click('#plCsv')
+    x = Path(d.value.path()).read_text(encoding='utf-8-sig'); o['the table'] = d.value.suggested_filename.endswith('.csv') and '7,English lavender,Lavandula angustifolia,Lamiaceae' in x and 'Front bed,bed,228' in x or x[:400]; return yes(o)
+
+
+@test('SR119', 'A house taken to another place, turned, mirrored or copied with its garden: bed and walk hold on to their own wall and door, and the plants are as many as before')
+def t(a):
+    a.reset(); a.ev(YARD); a.ev(PLANTED); o = {}; a.ev("__rg.commit({ t: 'setShape', id: 'site', set: { profile: { pts: [[-600, -600], [3600, -600], [3600, 3000], [-600, 3000]].map((p) => ({ p })) } } })"); L0 = a.ev(LAND); n0 = len(L0['beds'][0]['L']); by = lambda L: {q['id']: q for q in L['p']}
+    for k, e in [('moved', "E.moveOp(__rg.state, ['n', 'e', 's', 'w', 'b', 'p'], 20, -8)"), ('only the walls moved', "E.moveOp(__rg.state, ['n', 'e', 's', 'w'], 20, -8)"), ('turned', "E.rotateOp(__rg.state, ['n', 'e', 's', 'w', 'b', 'p'], 90)"), ('mirrored', "E.mirrorOp(__rg.state, ['n', 'e', 's', 'w', 'b', 'p'], 'x')")]:
+        a.ev(f"(async () => {{ const E = await import('/src/edit.js'), r = {e}; __rg.commit(r.op || r); }})()"); L = a.ev(LAND); B = by(L); o[k] = abs(B['b']['sf'] - 228) < 1 and B['b']['sh'].get('on', {}).get('wall') == 's' and B['p']['sh'].get('on', {}).get('door') == 'd1' and len(L['beds'][0]['L']) == n0 and L['off'] < .001 or [B['b'], B['p'], len(L['beds'][0]['L']), n0]; a.key('Control+z'); a.w(250)
+    a.ev("(async () => { const E = await import('/src/edit.js'), r = E.duplicateOp(__rg.state, ['n', 'e', 's', 'w', 'b', 'p'], 200, 0); __rg.commit(r.op || r); })()"); L = a.ev(LAND); new = [q for q in L['p'] if q['id'] not in 'lpb']; o['copied: a bed and a walk of its own'] = len(new) == 2 and all(q['sh'].get('on') and (q['sh']['on'].get('wall') or q['sh']['on'].get('door')) not in ('s', 'd1') for q in new) and [len(b['L']) for b in L['beds']] == [n0, n0] or [new, [len(b['L']) for b in L['beds']]]; a.ev('(__rg.fit(), 0)'); a.shot('SR119'); return yes(o)
+
+
+@test('SR120', 'A garden in a courtyard: one click fills it, the floor and the roof of the house stop there; the ground lies as far below the floor as typed, in plan, 3D and section')
+def t(a):
+    a.reset(); o = {}; a.ev("""(() => { const w = (id, x1, y1, x2, y2) => ({ t: 'editWall', id, set: { x1, y1, x2, y2 }, carry: false }), W = (id, x1, y1, x2, y2) => ({ t: 'addWall', id, x1, y1, x2, y2, thick: 6 }); __rg.commit({ t: 'batch', label: 'h', ops: [w('n', 0, 0, 96, 0), w('e', 96, 0, 96, 80), w('s', 96, 80, 0, 80), w('w', 0, 80, 0, 0), W('a', 32, 24, 64, 24), W('b', 64, 24, 64, 56), W('c', 64, 56, 32, 56), W('d', 32, 56, 32, 24)] }); })()""")
+    no = "(async () => { const T = await import('/src/groundtool.js'), o = T.offer(__rg.state, 'lawn', { x: 48, y: 40 }, 'cb'); if (o.op) __rg.commit(o.op); return o.no || null; })()"; slab = "(async () => { const { ringArea } = await import('/src/walls.js'), s = (R) => Math.abs(R.reduce((m, r) => m + ringArea(r), 0)) / 4, S = (await import('/src/standing.js')).stackNow(); return [s(S.slabs[0]), s(S.roof)].map(Math.round); })()"
+    x = a.ev(no); o['under a roof it says what to do'] = bool(x) and 'roof' in x or x; before = a.ev(slab); a.ev("__rg.commit({ t: 'setRoom', id: 'r1', x: 48, y: 40, set: { sky: true } })"); o['open to the sky, one click'] = a.ev(no) is None; L = a.ev(LAND); o['the whole court'] = abs(L['p'][0]['sf'] - 240.25) < .5 or L['p']; after = a.ev(slab); o['floor and roof stop at it'] = abs(before[0] - after[0] - 240) < 3 and after[1] < before[1] - 200 or [before, after]
+    a.ev("__rg.commit({ t: 'setSite', set: { ground: -8 } })"); z = a.ev("(async () => { const { shapesOf } = await import('/src/carve.js'); return shapesOf(__rg.state).bodies.filter((b) => b.ground).map((b) => Math.max(...b.mesh.v.map((p) => p[2]))); })()"); o['8 in below the floor'] = z and abs(max(z) + 8) < .3 or z; a.key('3'); a.w(1500); a.shot('SR120'); return yes(o)
+
+
+@test('SR121', 'Garden advice: off until asked for and never red; a tree too near the house, one in paving, one in the lawn, a shrub before a window, soil at the siding; each says its number, and a tap puts it right')
+def t(a):
+    a.reset(); a.ev(YARD); a.ev(PLANTED); o = {}; N = "__rg.A.checks.filter((c) => c.kind === 'garden').map((c) => [c.rule, c.msg, c.level, c.fix?.say || null])"
+    a.ev("(async () => { const P = await import('/src/plantbook.js'), L = await import('/src/plants.js'), t = L.pieceOfPlant(await P.plant('Cornus florida'), P.sizes(await P.plant('Cornus florida')).at(-1)); __rg.commit({ t: 'batch', label: 'x', ops: [{ t: 'addFurn', id: 't2', ...t, x: 60 - t.w / 12, y: 180 - t.w / 12, rot: 0 }, { t: 'moveFurn', id: 'tree', x: 22 - __rg.state.furn.tree.w / 12, y: 134 - __rg.state.furn.tree.w / 12 }, { t: 'addWin', id: 'w1', wall: 's', s: 12, width: 10, sill: 30, head: 84 }] }); })()"); a.w(300)
+    n0 = a.ev('__rg.A.checks.length'); o['off until asked'] = a.ev(N) == []; a.p.locator('button:visible', has_text='Check').first.click(); a.w(300); a.p.locator('.tac button[data-k=garden]').click(); a.w(400); L = a.ev(N); by = {q[0]: q for q in L}; a.p.locator('.who [data-st=n]').click(); a.w(300); a.shot('SR121')
+    o['four things, none red'] = sorted(by) == ['mulchRing', 'overSill', 'treeHouse', 'treePit'] and all(q[2] == 'code' for q in L) or L; o['the drawing is as sound as before'] = a.ev("__rg.A.checks.filter((c) => c.kind !== 'garden').length") == n0; o['with its numbers'] = 'give it 1' in by['treeHouse'][1] and '5 by 5 ft' in by['treePit'][1] and 'sill at 2 ft 6 in' in by['overSill'][1] or L; furn = a.st('furn'); o['nothing moved by itself'] = abs(furn['tree']['x'] + furn['tree']['w'] / 12 - 22) < .01
+    a.ev("__rg.commit({ t: 'setSite', set: { ground: -2 } })"); o['the ground at the siding, once its height is said'] = any(q[0] == 'siding' and 'floor' in q[1] for q in a.ev(N))
+    for _ in range(12):
+        if a.p.locator('#sFix').count(): a.p.locator('#sFix').click()
+        elif a.p.locator('.who [data-st=n]').is_enabled(): a.p.locator('.who [data-st=n]').click()
+        a.w(200)
+    L = a.ev(N); o['put right by taps, all but the shrub'] = [q[0] for q in L] == ['overSill'] and a.st('site')['ground'] == -6 or L; a.p.locator('.tac button[data-k=garden]').click(); a.w(300); o['and off again'] = a.ev(N) == []; return yes(o)
+
+
+@test('SR122', 'A green shape drawn as in other programs becomes real ground with one click: it knows its size, its edges and its soil; from an upper level the Garden tools go down to the yard first')
+def t(a):
+    yard(a); o = {}; a.ev("__rg.commit({ t: 'addShape', id: 'g', shape: { make: 'extrude', as: 'floor', h: 3, mat: 'grass', profile: { pts: [[0, 750], [900, 750], [900, 1200], [0, 1200]].map((p) => ({ p })) } } })"); o['it knows nothing yet'] = a.ev(LAND) is None; lay(a, 'lawn', (60, 160)); L = a.ev(LAND); o['now it does'] = L and [(q['id'], q['is'], q['name']) for q in L['p']] == [('g', 'lawn', 'Lawn')] and abs(L['p'][0]['sf'] - 2812.5) < 1 or L; o['still one shape'] = a.n('shapes') == 1
+    a.key('Control+z'); a.w(250); o['one undo'] = a.ev(LAND) is None and a.n('shapes') == 1; a.ev('__rg.studio.api.addLevel()'); a.w(500); up = a.ev('__rg.studio.api.level.index'); a.p.is_visible('.gt') or a.p.get_by_role('button', name='Garden').first.click(); a.w(300); a.p.locator('.gt[data-ground=bed]').click(); a.w(500); o['down to the yard'] = up == 1 and a.ev('__rg.studio.api.level.index') == 0 or [up, a.ev('__rg.studio.api.level.index')]; a.shot('SR122'); return yes(o)
 
 
 def main():

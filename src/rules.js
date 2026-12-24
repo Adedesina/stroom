@@ -82,6 +82,13 @@ export const RULES = {
   stairEven:    r({ value: 0.375, text: 'Treads within one flight no more than ⅜ in apart in depth', source: 'IRC 2021 R311.7.5.2' }),
   stairPace:    { value: 22, max: 27.5, text: 'Two risers and a tread together 22 to 27½ in, the length of a natural step', source: 'Rule of thumb for comfortable stairs (2 risers + 1 tread); not in the IRC', status: 'design rule' },
   guardGap:     r({ value: 4, text: 'A guard on an open side has no opening a 4 in sphere passes through', source: 'IRC 2021 R312.1.3' }),
+  // Garden (2026-12-24): advice on what is planted, a kind of its own, off until asked for (gardenadvice.js)
+  treeHouse:    r({ table: [[25, 10], [40, 15], [Infinity, 20]], text: 'A tree stands as far from a house as half its grown width, and no nearer than 10 ft if it grows under 25 ft high, 15 ft up to 40, 20 ft above that', source: 'Mississippi State University Extension P4026; half the width: Oklahoma State University Extension, 2022-05-22' }),
+  treePit:      r({ value: 5, text: 'A tree in paving has an opening of at least 5 by 5 ft', source: 'Seattle, Streets Illustrated, street trees' }),
+  treeSoil:     r({ value: 1, good: 2, deep: 36, text: 'A tree closed in by paving wants 1 to 2 cu ft of soil for every square foot of its grown crown. Soil is counted 3 ft deep', source: 'Minnesota Stormwater Manual (1 to 3); 2: Bassuk, through DeepRoot, a seller. The 3 ft is Stroom\'s own' }),
+  mulchRing:    r({ value: 6, text: 'A tree in a lawn stands in a ring of mulch about 6 ft across, kept off its trunk', source: 'University of Florida IFAS, for a trunk 2 in thick' }),
+  siding:       r({ value: 6, text: 'Soil lies at least 6 in below wood siding', source: 'IRC R317.1, as quoted by the town of Middleton, Idaho' }),
+  overSill:     { text: 'What stands before a window grows no higher than its sill', source: 'Geometry: its grown height against the sill', status: 'design rule' },
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 
@@ -92,6 +99,7 @@ export const RULES = {
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
 const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape'];
 const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+//   garden    advice on what is planted: a switch of its own, off until asked for, never red
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 
 export const CELL_IN = 6;          // one grid cell = 6 inches

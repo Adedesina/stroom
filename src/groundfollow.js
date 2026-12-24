@@ -26,9 +26,14 @@ const laid = (sh, w, was) => {
 // a wall that was cut in two or taken away: the longest one now lying on the same face
 function heir(s, was, side) { const R = rulerOf(was, side); if (!R) return null; let best = null, most = 1; for (const w of Object.values(s.walls)) { const Q = rulerOf(w, 1); if (!Q) continue; const a = R.of([w.x1, w.y1]), b = R.of([w.x2, w.y2]), t = wallT(was) / 2; if (Math.abs(a[1] + t) > NEAR || Math.abs(b[1] + t) > NEAR) continue; const l = Math.min(R.L, Math.max(a[0], b[0])) - Math.max(0, Math.min(a[0], b[0])); if (l > most) { most = l; best = [w, a[0] < b[0] ? side : -side]; } } return best; }
 
+// a walk that is new, copied, moved or mirrored: the door it starts from where it lies now, or null
+function ofDoor(s, sh) { const { on } = sh.ground, P = spots(sh).map((p) => inPlan(sh, p)), first = s.doors[on.door]; for (const d of [...(first ? [first] : []), ...Object.values(s.doors || {}).filter((q) => q !== first)]) for (const side of [on.side, -on.side]) { const q = { ...on, door: d.id, side }, W = walkOf(s, q); if (W && [0, 1].every((i) => P.some((p) => Math.hypot(p[0] - W[i][0], p[1] - W[i][1]) < NEAR)) && W.slice(2).every((c) => P.some((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) < 0.5))) return q; } return null; }
+// the wall a bed holds on to where it lies now: the one it held, on either side, or any other that lies along it
+function ofWall(s, sh, on) { const first = s.walls[on.wall]; let best = null, most = 1; for (const w of [...(first ? [first] : []), ...Object.values(s.walls).filter((q) => q !== first)]) for (const side of [on.side, -on.side]) { const g = heldBy(sh, w, side); if (!g) continue; const L = rulerOf(w, side).L, a = g.pts.filter((q) => Math.abs(q[2]) < NEAR).map((q) => Math.max(0, Math.min(L, q[0] ? L - q[1] : q[1]))), l = a.length > 1 ? Math.max(...a) - Math.min(...a) : 0; if (l > most + 1e-6) { most = l; best = g; } } return best; }
+
 // a walk: written anew when its door or the wall of it changed; let go when the walk itself was moved, or its door is gone (it lay over the beds, and goes on lying there)
 function walk(s, sh, was) {
-  const g = sh.ground, d = s.doors[g.on.door], w = d && s.walls[d.wall], old = was?.shapes[sh.id], free = () => { const { on, to, ...rest } = g; s.shapes[sh.id] = { ...sh, ground: { ...rest, z: 1 + Math.max(0, ...Object.values(s.shapes).map((x) => x.ground?.z ?? 0)) } }; }; if (!w) return free(); if (old && old !== sh && (JSON.stringify(old.profile) !== JSON.stringify(sh.profile) || JSON.stringify(old.at) !== JSON.stringify(sh.at))) return free();
+  const g = sh.ground, d = s.doors[g.on.door], w = d && s.walls[d.wall], old = was?.shapes[sh.id], free = () => { const { on, to, ...rest } = g; s.shapes[sh.id] = { ...sh, ground: { ...rest, z: 1 + Math.max(0, ...Object.values(s.shapes).map((x) => x.ground?.z ?? 0)) } }; }; if (!old || (old !== sh && (JSON.stringify(old.profile) !== JSON.stringify(sh.profile) || JSON.stringify(old.at) !== JSON.stringify(sh.at)))) { const on = ofDoor(s, sh); if (!on) return free(); if (JSON.stringify(on) !== JSON.stringify(g.on)) s.shapes[sh.id] = { ...sh, ground: { ...g, on } }; return; } if (!w) return free();
   if (old && JSON.stringify(old.ground) === JSON.stringify(g) && alike(was.doors[d.id], d) && alike(was.walls[w.id], w)) return; const P = walkOf(s, g.on), F = frameOf(sh); if (!P) return free(); const pts = P.map(([x, y]) => { const e = [x * CELL_IN - F.o[0], y * CELL_IN - F.o[1]]; return { p: [r6(e[0] * F.u[0] + e[1] * F.u[1]), r6(e[0] * F.v[0] + e[1] * F.v[1])] }; });
   if (JSON.stringify(pts) !== JSON.stringify(sh.profile.pts)) s.shapes[sh.id] = { ...sh, profile: { ...sh.profile, pts } };
 }
@@ -40,9 +45,9 @@ export const beds = (s) => (Object.values(s.shapes || {}).some((sh) => sh.ground
 export function settleBeds(s, was) {
   for (const sh of Object.values(s.shapes || {})) {
     const on = sh.ground?.on; if (!on) continue; if (on.door) { walk(s, sh, was); continue; } const w = s.walls[on.wall], old = was?.shapes[sh.id], same = old === sh, set = (g) => { const { on: _, ...rest } = sh.ground; s.shapes[sh.id] = { ...sh, ground: g ? { ...rest, on: g } : rest }; };
-    if (!w) { const gone = was?.walls[on.wall], h = gone && heir(s, gone, on.side); set(h ? heldBy(sh, h[0], h[1]) : null); continue; }
+    if (!w) { const gone = was?.walls[on.wall], h = gone && heir(s, gone, on.side); set(h ? heldBy(sh, h[0], h[1]) : ofWall(s, sh, on)); continue; }
     if (same) { if (alike(was.walls[on.wall], w)) continue; const cut = split(s, was, on); if (cut) { set(heldBy(sh, cut[0], cut[1])); continue; } const q = laid(sh, w, was.walls[on.wall]); if (q && q !== sh) s.shapes[sh.id] = q; else if (!q) set(null); continue; }
     // drawn by hand, moved, copied, or new: it says itself where it lies now
-    if (old && JSON.stringify(old.profile) === JSON.stringify(sh.profile) && JSON.stringify(old.at) === JSON.stringify(sh.at)) continue; const g = heldBy(sh, w, on.side); if (JSON.stringify(g) !== JSON.stringify(on)) set(g);
+    if (old && JSON.stringify(old.profile) === JSON.stringify(sh.profile) && JSON.stringify(old.at) === JSON.stringify(sh.at)) continue; const g = ofWall(s, sh, on); if (JSON.stringify(g) !== JSON.stringify(on)) set(g);
   }
 }

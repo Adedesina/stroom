@@ -45,3 +45,10 @@ export function tagBeds(g, P, nameOf, { X, Y, S, paper = false, boxes = [], font
     for (const { x, y } of at) { const B = [x - w, y - 7, x + w, y + 7]; if (boxes.some((o) => o[0] < B[2] && o[2] > B[0] && o[1] < B[3] && o[3] > B[1])) continue; boxes.push(B); plate(g, B, paper); g.fillStyle = '#111211'; g.fillText(t, x, y + 0.5); break; }
   } g.restore();
 }
+// the ground where a section goes through it: each layer in its own tone, earth with its short strokes, stone with its grains
+const CUT = { grass: 0.3, soil: 0.13, mulch: 0.46, paver: 0.02, sand: 0.05, base: 0.09, gravel: 0.12 };
+export function cutGround(g, c, PX, PY, k, tone, ink, path) {
+  const m = c.mat.slice(7); g.save(); g.fillStyle = tone(CUT[m] ?? 0.1); path(); g.fill('evenodd'); const P = c.rings.flat(), x0 = Math.min(...P.map((p) => p[0])), x1 = Math.max(...P.map((p) => p[0])), z0 = Math.min(...P.map((p) => p[1])), z1 = Math.max(...P.map((p) => p[1]));
+  if ((m === 'soil' || m === 'base' || m === 'gravel') && (z1 - z0) * k > 5) { path(); g.clip('evenodd'); g.strokeStyle = g.fillStyle = tone(0.55); g.lineWidth = 0.6; const s = Math.max(6 / k, m === 'soil' ? 9 : 3), r = (i, j) => { const v = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); }; g.beginPath(); for (let i = Math.floor(x0 / s); i * s < x1; i++) for (let j = Math.floor(z0 / s); j * s < z1; j++) { const x = PX((i + r(i, j)) * s), y = PY((j + r(j, i)) * s); if (m === 'soil') { for (const d of [0, 2, 4]) { g.moveTo(x + d, y); g.lineTo(x + d + 3, y - 3); } } else { g.moveTo(x + 1, y); g.arc(x, y, 1 + r(i, j + 9), 0, 7); } } g.stroke(); g.restore(); g.save(); }
+  path(); g.strokeStyle = ink; g.lineWidth = 0.7; g.stroke(); g.restore();
+}

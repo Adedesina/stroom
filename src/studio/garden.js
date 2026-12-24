@@ -3,7 +3,7 @@
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { Shelf } from './shelf.js';
-import { GROUNDS, KINDS_OF_GROUND, landOf, growingOn, depthOf } from '../ground.js';
+import { GROUNDS, KINDS_OF_GROUND, landOf, growingOn, depthOf, levelOfGround } from '../ground.js';
 import { drawGround, sfSay } from '../groundplan.js';
 import { plantIn, cap, callIt } from '../plants.js';
 import { isGrown } from '../trees.js';
@@ -36,7 +36,9 @@ const tally = (L) => { const m = new Map(); for (const n of L) m.set(n, (m.get(n
 export function groundCard(S, id, sh, a) {
   const land = landOf(S.solvedState || S.state), q = land?.by.get(id), is = sh.ground.is, put = (set, label, more = {}) => S.commit({ t: 'setShape', id, set: { ground: { ...sh.ground, ...set }, ...more }, label }), lines = [];
   const kinds = { on: is, L: KINDS_OF_GROUND.map((k) => [k, GROUNDS[k].name]), f: (k) => k !== is && put({ is: k }, `${q?.name || 'Ground'} becomes ${k}`, { h: -depthOf(k) }) }, name = { l: 'Name', v: sh.name || '', f: (t) => S.commit({ t: 'setShape', id, set: { name: t.trim().slice(0, 40) || null }, label: 'Named a piece of ground' }) };
-  if (is === 'site') { const s = land?.sums; return { key: id, t: 'Edge of the site', sub: s ? sfSay(s.site) : '', fields: [], own: true, lines: s ? sums(s) : [], bad: [], acts: [a.lock, a.del] }; }
+  // one number for the whole site: how far the ground lies below the floor
+  const low = { l: 'Below the floor', v: fmtIn(-levelOfGround(S.state)), f: (t) => { const i = a.inch(t); if (!(i >= 0 && i <= 240)) return S.toast('Type how far the ground lies below the floor, 0 to 20 ft'); S.commit({ t: 'setSite', set: { ground: i ? -i : undefined }, label: `Ground ${fmtIn(i)} below the floor` }); } };
+  if (is === 'site') { const s = land?.sums; return { key: id, t: 'Edge of the site', sub: s ? sfSay(s.site) : '', fields: [low], own: true, lines: s ? sums(s) : [], bad: [], acts: [a.lock, a.del] }; }
   if (!q) return { key: id, t: sh.name || GROUNDS[is].name, sub: 'wholly covered', kinds, fields: [], own: true, lines: [{ t: 'Another piece, or the house, lies over all of it.' }], bad: [], acts: [{ i: 'front', t: 'Put on top', f: () => top(S, id) }, a.del].filter(Boolean) };
   const P = standing(S.solved || S.A), g = growingOn(land, P), by = new Map(P.map((p) => [p.id, p])), here = P.filter((p) => g.on[p.id] === id), over = (g.over[id] || []).map((o) => by.get(o.id));
   if (here.length) lines.push({ l: 'On it', t: cap(tally(here.map((p) => p.name))), ids: here.map((p) => p.id) }); if (over.length) lines.push({ l: 'Reaching over', t: cap(tally(over.map((p) => p.name))), ids: over.map((p) => p.id) });
@@ -45,7 +47,7 @@ export function groundCard(S, id, sh, a) {
   const around = q.edges.reduce((s, e) => s + e.ft, 0); lines.push({ l: `Around it, ${ft(around)}`, t: q.edges.map((e) => `${e.name} ${ft(e.ft)}`).join(', ') });
   lines.push({ l: 'Laid of', t: q.layers.map((l) => `${thin(l.in)} ${l.say.toLowerCase()} (${soil(l.cuyd)})`).join(', ') }); if (land.lot) lines.push(...sums(land.sums));
   if (S.ui && a.wide) lines.push({ l: 'Note', t: 'Thicknesses are typical ones, to verify with your spec.' });
-  const fields = a.wide ? [name, ...(is === 'bed' ? [{ l: 'Soil', v: fmtIn(sh.ground.deep || 24), f: (t) => { const i = a.inch(t); if (!(i >= 4 && i <= 120)) return S.toast('Type a depth of soil from 4 in to 10 ft'); put({ deep: i }, `Soil ${fmtIn(i)} deep`, { h: -(3 + i) }); } }] : []), { l: 'Why', v: sh.ground.why || '', f: (t) => put({ why: t.trim().slice(0, 200) || undefined }, 'Said why it is here') }] : sh.ground.why ? [] : [];
+  const fields = a.wide ? [name, ...(is === 'bed' ? [{ l: 'Soil', v: fmtIn(sh.ground.deep || 24), f: (t) => { const i = a.inch(t); if (!(i >= 4 && i <= 120)) return S.toast('Type a depth of soil from 4 in to 10 ft'); put({ deep: i }, `Soil ${fmtIn(i)} deep`, { h: -(3 + i) }); } }] : []), low, { l: 'Why', v: sh.ground.why || '', f: (t) => put({ why: t.trim().slice(0, 200) || undefined }, 'Said why it is here') }] : sh.ground.why ? [] : [];
   if (sh.ground.why) lines.unshift({ l: 'Why', t: sh.ground.why }); return { key: id, t: q.name, sub: sfSay(q.sf), kinds, plants, fields, own: true, lines, bad: [], acts: [{ i: 'front', t: 'Put on top', f: () => top(S, id) }, ...(sh.ground.to || sh.ground.on?.door ? [] : [a.copy]), a.hide, a.lock, a.del] };
 }
 const sums = (s) => [{ l: `Site, ${sfSay(s.site)}`, t: [['house', s.house], ['walls and what stands there', s.walls], ...KINDS_OF_GROUND.map((k) => [k === 'bed' ? 'beds' : k, s[k]]), ['not laid yet', s.left]].filter(([, v]) => v > 0.5).map(([n, v]) => `${n} ${sfSay(v)}`).join(', ') }];

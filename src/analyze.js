@@ -125,7 +125,7 @@ export function frameOf(s) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const at = (x, y, r = 0) => { x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); };
   for (const w of Object.values(s.walls)) { const r = wallT(w) / 2 + 1; for (const p of centerline(w)) at(p[0], p[1], r); }
-  for (const f of Object.values(s.furn)) { const R = place(f).fp; at(R.x, R.y); at(R.x + R.w, R.y + R.h); }
+  const built = x0 !== Infinity; for (const f of Object.values(s.furn)) { if (f.grown && built) continue; const R = place(f).fp; at(R.x, R.y); at(R.x + R.w, R.y + R.h); }      // a tree in the yard is not part of the building: a wood round a house would make every step slow
   if (x0 === Infinity) { x0 = -32; y0 = -26; x1 = 32; y1 = 26; }
   const ox = Math.floor(x0) - MARGIN, oy = Math.floor(y0) - MARGIN;
   return { ox, oy, W: Math.ceil(x1) + MARGIN - ox, H: Math.ceil(y1) + MARGIN - oy };
@@ -284,7 +284,8 @@ export function analyze(s, opts = {}) {
     p.room = rooms[roomOf[Math.min(H - 1, Math.max(0, Math.floor(p.cy) - oy)) * W + Math.min(W - 1, Math.max(0, Math.floor(p.cx) - ox))]];
     if (p.room) p.room.furn.push(p);
     const at = { x: p.cx, y: p.cy };
-    if (!inBounds(R)) add({ key: `fp:${p.f.id}:out`, level: 'hard', rule: 'overlap', msg: `${p.def.name} sits outside the unit`, at, furn: p.f.id });
+    if (p.f.grown && s.shell.open && !inBounds(R)) { const x = Math.max(R.x, ox), y = Math.max(R.y, oy), w = Math.min(R.x + R.w, ox + W) - x, h = Math.min(R.y + R.h, oy + H) - y; if (w > 0 && h > 0 && wallInside({ x, y, w, h })) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} cuts through a wall`, at, furn: p.f.id }); }
+    else if (!inBounds(R)) add({ key: `fp:${p.f.id}:out`, level: 'hard', rule: 'overlap', msg: `${p.def.name} sits outside the unit`, at, furn: p.f.id });
     else if (wallInside(R)) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} cuts through a wall`, at, furn: p.f.id });
     if (clash != null) add({ key: `fp:${p.f.id}:clash`, level: 'hard', rule: 'overlap', msg: `${p.def.name} overlaps ${furn[clash].def.name}`, at, furn: p.f.id });
   });
@@ -450,7 +451,7 @@ export function analyze(s, opts = {}) {
     return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
   };
   furn.forEach((p, k) => {
-    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
@@ -824,12 +825,13 @@ export function analyze(s, opts = {}) {
   // a shape that cannot be made, or that nothing is left of (carve.js)
   for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
   labelRooms(rooms, roomOf, occ, F);
+  if (opts.garden) { try { checks.push(...opts.garden(s)); } catch (e) { console.warn('garden advice', e); } }      // gardenadvice.js, handed in: the checks need nothing of the plants
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
   // hard and soft count geometry and design notes; counts keeps the three kinds apart.
   for (const c of checks) { c.kind = kindOf(c); if (c.kind === 'code') { c.below = c.level === 'hard'; c.level = 'code'; } }
   const shown = checks.filter((c) => c.kind !== 'code' || opts.code || c.tag === 'access');
-  const tally = { geometry: 0, note: 0, code: 0 }; for (const c of shown) tally[c.kind]++;
+  const tally = { geometry: 0, note: 0, code: 0, garden: 0 }; for (const c of shown) tally[c.kind]++;
   const hard = shown.filter((c) => c.level === 'hard').length, soft = shown.filter((c) => c.level === 'soft').length;
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,

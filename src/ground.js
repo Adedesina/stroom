@@ -102,3 +102,6 @@ function edgesOf(q, near, lot, site) {
 export function growingOn(land, plants) {
   const on = {}, over = {}; for (const p of plants) { const q = land?.pieces.find((x) => inside(x.rings, p.at)); on[p.id] = q?.id || null; for (const x of land?.pieces || []) { if (x === q) continue; const d = offEdge(x.rings, p.at); if (d < p.r - 0.1) (over[x.id] ||= []).push({ id: p.id, ft: (p.r - d) * FT }); } } return { on, over };
 }
+
+// a garden laid in a courtyard: there the floor of the house stops, and the roof over it as well. Nothing where no piece lies inside
+export const gardenWells = (state) => { if (!Object.values(state.shapes || {}).some((sh) => isGround(sh) && sh.ground.is !== 'site')) return []; const c = houseOf(state).courts; if (!c.length) return []; return landOf(state).pieces.flatMap((q) => { try { return intersect(q.rings, c); } catch { return []; } }).filter((r) => Math.abs(ringArea(r)) > 1); };

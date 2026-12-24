@@ -2,7 +2,7 @@
 // Sizes are typical ones, recalled, to verify. base decides what the checks see: a bed is a bed, a lantern is a piece of its own name.
 // h 0 = a mark that blocks nothing: what hangs overhead, a tree's crown, a schematic sign.
 const S = (base, name, w, d, h, rooms, kind, alias, art, more) => ({ base, name, w, d, h, rooms, kind, alias, art, ...more });
-const HUNG = 'Hangs overhead: it blocks nothing on the floor and is a flat mark in 3D.', CROWN = 'The size is the spread of the crown. It blocks nothing and is a flat mark in 3D.';
+const HUNG = 'Hangs overhead: it blocks nothing on the floor and is a flat mark in 3D.', CROWN = 'The size is the spread of the crown. It blocks nothing on the floor, and stands in 3D and in sections as high as it says.';
 const LIFT = 'A schematic sign only: it has no shaft, no door and serves no level.';
 export const SYMBOLS = {
   bed_twin_made: S('bed_twin', 'Twin bed, made up', 39, 75, 24, 'Bedroom', 'Beds', 'single bed bedding duvet', ['bed', { pillows: 1 }]),

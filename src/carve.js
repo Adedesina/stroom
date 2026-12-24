@@ -36,7 +36,7 @@ export function shapesOf(state) {
 export const bodiesOf = (state) => shapesOf(state).drawn;
 // how a drawing treats it: a floor and a roof as slabs, what stands about in a room as furniture, glass as glass, a plain mass hatched
 // where it is cut and not solid ink: it can be as big as a building
-const lookOf = (b) => (b.as === 'ground' ? 'ground' : b.as === 'fill' ? (b.mat === 'water' ? 'stair-paper' : 'stair-hatch') : b.mat === 'glass' ? 'glass' : b.as === 'floor' || b.as === 'roof' ? 'slab' : b.as === 'planter' || b.as === 'bench' ? 'furn' : b.as === 'mass' ? 'mass' : 'shape');
+const lookOf = (b) => (b.as === 'ground' ? `ground-${b.mat}` : b.as === 'fill' ? (b.mat === 'water' ? 'stair-paper' : 'stair-hatch') : b.mat === 'glass' ? 'glass' : b.as === 'floor' || b.as === 'roof' ? 'slab' : b.as === 'planter' || b.as === 'bench' ? 'furn' : b.as === 'mass' ? 'mass' : 'shape');
 
 // ---------- cutting ----------
 // A mesh less these cuts: [{ id, mesh }]. The same mesh if none touches it. faces[s].id says which cut made a surface. If it cannot be done it stays whole
