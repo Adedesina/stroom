@@ -35,6 +35,12 @@ Standing inside, and what a stair has to be to be climbed:
 - The card of a stair shows up to three problems, and says how many more there are.
 - Repaired: a handrail on top of a steep wall hung above it, some brackets held on to nothing, a rail stood on one post, and the landing of a stair on strings with plain treads lay 1½ in too low.
 
+Tight stairs and spirals:
+- A landing slides to every riser of its climb, in short and tight stairs too, and from one run over into the next where they carry on into each other. Where a stair cannot be built any further it stops at the last place that works and says why. Where the steps can only get narrower than the code asks it goes on, and says so while you pull.
+- **Fix** for a spiral stair whose treads are too shallow: a thicker pole, fewer and higher risers, a little more turn, or two of these, whichever changes the stair least. It keeps clear of the walls of the room and of the guard round the opening above. One that comes out in the wrong place is turned back.
+- A spiral is held to the numbers for spiral stairs in its risers and widths too. Those numbers are still to be checked against the printed code.
+- The inner wall of a U stair turns its corner square, in plan and as a solid. It used to run aslant there.
+
 ## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
 - A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope it into a roof. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.

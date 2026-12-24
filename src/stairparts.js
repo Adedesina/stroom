@@ -9,7 +9,7 @@
 // Only what is really let into something is cut out of it by csg.js: a tread's end in a stringer, a bracket's foot on a wall, its top under the rail.
 import * as csg from './csg.js';
 import { triangulate, volume, plate, mapped } from './loft.js';
-import { CELL, WRAP, around, layoutOf, plan, noseLine, under, capRound, postsAt } from './stairline.js';
+import { CELL, WRAP, around, layoutOf, plan, noseLine, capRound, postsAt } from './stairline.js';
 
 const { READY } = csg, minus = (a, l) => tidy(csg.minus(a, l)), joined = (l) => tidy(csg.joined(l));
 const I = (x) => x / CELL, lerp = (a, b, k) => a + (b - a) * k, mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)], clamp = (x, a, b) => Math.max(a, Math.min(b, x)), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (a) => Math.hypot(a[0], a[1]);
@@ -59,7 +59,7 @@ function skin(rings, flat) {
 const cos = (k, n) => 1 - Math.cos(Math.PI / 2 * k / n);
 // one section of a side wall: [share of the thickness in inches, height]... and what is let into it there
 function section(lay, w, q) {
-  const s = w.spec, th = q.th * CELL, U = w.under(q), top = w.top(q.s), rho = Math.min(capRound(w, th), Math.max(0, (top - U) * 0.7)), h = q.h ?? 1, x = (q.x || 0) * CELL, r = th / 2, xe = q.xe != null ? q.xe * CELL : Infinity, P = [];
+  const s = w.spec, th = q.th * CELL, U = w.under(q), Uo = w.under(q, 1), top = w.top(q.s), rho = Math.min(capRound(w, th), Math.max(0, (top - Math.max(U, Uo)) * 0.7)), h = q.h ?? 1, x = (q.x || 0) * CELL, r = th / 2, xe = q.xe != null ? q.xe * CELL : Infinity, P = [];
   const warp = (y) => r + (y - r) * h, z = (y) => { if (!rho) return top; const d = x > 0 || h < 1 ? r - Math.hypot(x, warp(y) - r) : Math.min(y, th - y, xe); return top - rho + Math.sqrt(Math.max(0, rho * rho - (rho - clamp(d, 0, rho)) ** 2)); }, line = h < 1e-6;
   P.push([0, U]);
   if (w.lit) { const f = w.lit(q), y = w.litAt(q), a = line ? top - rho : Math.min(top - rho, y), b = line ? top - rho : Math.min(top - rho, y + w.litH), d = w.litD * f; P.push([0, a], [d, a], [d, b], [0, b]); }
@@ -67,7 +67,7 @@ function section(lay, w, q) {
   if (g) { const f = w.grooved(q), y0 = Math.min(g.at, th - g.w - 0.1), y1 = y0 + g.w, z0 = z(y0), z1 = z(y1), b = Math.min(z0, z1) - g.d; for (const y of arc) T.push([Math.min(y, y0), null]); T.push([y0, z0], [y0, lerp(z0, b, f)], [y1, lerp(z1, b, f)], [y1, z1]); for (const y of [...arc].reverse()) T.push([Math.max(th - y, y1), null]); for (const p of T) if (p[1] == null) p[1] = p[0] === y0 ? z0 : p[0] === y1 ? z1 : z(p[0]); q.g = { y0, y1, b, f }; }
   else for (const y of [...arc, ...arc.map((v) => th - v).reverse()]) T.push([y, z(y)]);
   // the two arcs of a rounded top stop where they meet the groove, in order
-  P.push(...T); const e = Math.min(rho, 1.5, U * 0.5) * (h < 1 ? 0 : 1) * clamp((q.xe ?? 9) * 2, 0, 1); q.eb = e; P.push([th, top - rho], ...[0, 1, 2, 3, 4].map((k) => [th - e * cos(k, 4), U + e * (1 - Math.sin(Math.PI / 2 * k / 4))]));
+  P.push(...T); const e = Math.min(rho, 1.5, Uo * 0.5) * (h < 1 ? 0 : 1) * clamp((q.xe ?? 9) * 2, 0, 1); q.eb = e; P.push([th, top - rho], ...[0, 1, 2, 3, 4].map((k) => [th - e * cos(k, 4), (w.under.fan ? w.under(q, 1 - e / th * cos(k, 4)) : Uo) + e * (1 - Math.sin(Math.PI / 2 * k / 4))]), ...(w.under.fan ? [0.75, 0.5, 0.25].map((k) => [lerp(0, th - e, k), w.under(q, k * (1 - e / th))]) : []));      // (its underside may climb across it beside a corner, where its sections are fanned out)
   return P.map(([y, zz]) => [warp(y), zz]);
 }
 const place = (q, y) => { const k = y / CELL / q.th; return [q.i[0] + (q.o[0] - q.i[0]) * k, q.i[1] + (q.o[1] - q.i[1]) * k]; }, lift = (q, P) => P.map(([y, z]) => { const p = place(q, y); return [p[0], p[1], z]; });
@@ -179,7 +179,7 @@ function build(pl, ctx) {
   for (const [i, p] of lay.poles.entries()) { if (lay.wing[p.wall]) continue; const O = Array.from({ length: 48 }, (_, j) => [p.at[0] + p.r * Math.cos(Math.PI * j / 24), p.at[1] + p.r * Math.sin(Math.PI * j / 24)]); put(p.wall ? `side:${p.wall}` : `pole:${i}`, p.wall ? 'sidewall' : 'post', 'structure', p.wall ? `${p.wall === 'l' ? 'Left' : 'Right'} side wall, a solid round pole` : 'Pole', p.mat || own, slabOf(O, 0, p.top), { smooth: true }); }
   // ----- stringers: the treads and risers are let into them -----
   strings.forEach((w, k) => {
-    if (!w) return; const x = 'lr'[k], N = w.N, NL = noseLine(lay, w.marks, w.soft * lay.flights[0].T), low = under(lay), yz = (q) => { const a = low(q), b = NL(q.s) + 2; return [[0, a], [M.ts, a], [M.ts, b], [0, b]]; };
+    if (!w) return; const x = 'lr'[k], N = w.N, NL = noseLine(lay, w.marks, w.soft * lay.flights[0].T), yz = (q) => { const b = NL(q.s) + 2; return [[0, w.under(q)], [M.ts, w.under(q, 1)], [M.ts, b], [0, b]]; };
     let m = along(N, yz); if (m && !m.say && housed.length && READY) { const c = minus(m, housed); if (!c.say) m = c; else bad.push(`stringer: ${c.say}`); } const p = put(`string:${x}`, 'stringer', 'structure', `${x === 'l' ? 'Left' : 'Right'} stringer`, own, m, { smooth: true }); meet(p, ...housed.map((h) => h.id));
   });
 
@@ -200,7 +200,7 @@ function build(pl, ctx) {
     const mid = (q) => mix(q.i, q.o, 0.5), lt = +s.back?.thick || 0.5, ends = w.on?.closes && w.back ? [N.filter((q) => (q.on ?? 0) > w.skipLining - I(30)), N.filter((q) => (q.on ?? 0) < w.skipLining - I(Math.max(30, 4 * w.thick)))].map((L) => L.map(mid)) : null, runsInto = (q) => {
       if (!ends) return false; const L = ends[(q.on ?? 0) > w.skipLining - I(30) ? 1 : 0], v = sub(q.o, q.i), h = len(v), d = I(lt) / h, p = [q.o[0] + v[0] * d, q.o[1] + v[1] * d];
       return L.some((b, i) => { if (!i || toSeg(p, L[i - 1], b) > I(w.thick / 2 + lt + 0.5)) return false; const u = sub(b, L[i - 1]); return Math.abs(u[0] * v[0] + u[1] * v[1]) < 0.35 * h * len(u); }); };
-    if (w.back) { const linings = (w, N) => runsOf(N, (q) => !runsInto(q) && (q.h == null || q.h > WRAP) && (q.xe == null || q.xe * CELL >= capRound(w, q.th * CELL) - 1e-6) && !(w.on?.closes && (q.on ?? 0) > w.skipLining - I(1.6 * w.thick + 2))).map((Q) => along(Q, (q) => { const th = q.th * CELL, a = w.under(q) + (q.eb || 0), b = w.top(q.s) - Math.min(capRound(w, th), Math.max(0, (w.top(q.s) - w.under(q)) * 0.7)); const h = q.h ?? 1, y = th / 2 * (1 + h), y2 = y + around(w, th, h); return [[y, a], [y2, a], [y2, b], [y, b]]; })); linings(w, N).forEach((m, i) => meet(put(`lining:${x}${i ? `.${i}` : ''}`, 'cap', 'finish', `Lining of the ${x === 'l' ? 'left' : 'right'} side wall`, s.back.mat || 'steel', through((q, n) => linings(q, n)[i], m), sm, w.on?.closes ? wallM : post), `side:${x}`)); }
+    if (w.back) { const linings = (w, N) => runsOf(N, (q) => !runsInto(q) && (q.h == null || q.h > WRAP) && (q.xe == null || q.xe * CELL >= capRound(w, q.th * CELL) - 1e-6) && !(w.on?.closes && (q.on ?? 0) > w.skipLining - I(1.6 * w.thick + 2))).map((Q) => along(Q, (q) => { const th = q.th * CELL, a = w.under(q, 1) + (q.eb || 0), b = w.top(q.s) - Math.min(capRound(w, th), Math.max(0, (w.top(q.s) - Math.max(w.under(q), w.under(q, 1))) * 0.7)); const h = q.h ?? 1, y = th / 2 * (1 + h), y2 = y + around(w, th, h); return [[y, a], [y2, a], [y2, b], [y, b]]; })); linings(w, N).forEach((m, i) => meet(put(`lining:${x}${i ? `.${i}` : ''}`, 'cap', 'finish', `Lining of the ${x === 'l' ? 'left' : 'right'} side wall`, s.back.mat || 'steel', through((q, n) => linings(q, n)[i], m), sm, w.on?.closes ? wallM : post), `side:${x}`)); }
     if (lit) for (const [i, Q] of runsOf(N, (q) => w.lit(q) === 1).entries()) meet(put(`light:${x}${i ? `.${i}` : ''}`, 'lightstrip', 'light', `Light along the foot of the ${x === 'l' ? 'left' : 'right'} wall`, 'light', along(Q, (q) => { const z = w.litAt(q) + w.litH - 0.04, a = w.litD - M.lw - 0.04, b = w.litD - 0.04; return [[a, z - 0.15], [b, z - 0.15], [b, z], [a, z]]; }), { ...sm, warm: B.light.warm || 2700 }), `side:${x}`);
   }
 

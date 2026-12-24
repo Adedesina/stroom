@@ -11,7 +11,7 @@ import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { shadowsOf, shadedBy } from './shade.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
-import { stairSense, between, under, PASS } from './staircheck.js';
+import { stairSense, between, under, isSpiral, PASS } from './staircheck.js';
 import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
 import { shapeFoot } from './shapes.js';
@@ -773,7 +773,7 @@ export function analyze(s, opts = {}) {
       if (pl.rails?.length && (pl.rails[0].h < RULES.stairRailH.value - 1e-9 || pl.rails[0].h > RULES.stairRailH.max + 1e-9)) add({ key: `${k}:railh`, level: 'soft', rule: 'stairRailH', msg: `Railing ${pl.rails[0].h} in above the nosings: ${RULES.stairRailH.value} to ${RULES.stairRailH.max} in`, at, stair: pl.id });
       if (pl.rails?.some((r) => (r.kind || 'posts') === 'posts')) add({ key: `${k}:gap`, level: 'soft', rule: 'guardGap', msg: `A railing of a top rail on posts leaves openings wider than ${RULES.guardGap.value} in: glass, slats or solid close them`, at, stair: pl.id });
       if (!pl.frames && pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
-      if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
+      if (isSpiral(pl)) { if (pl.R > RULES.stairSpiral.riser + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairSpiral', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairSpiral.riser} in, the limit for a spiral stair`, at, stair: pl.id }); } else if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
       if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : pl.shape === 'runs' ? 'a landing between two runs' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
       if (inWay(pl)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });

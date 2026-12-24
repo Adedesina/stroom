@@ -10,6 +10,7 @@
 //   outsideOf(pl)           everything it covers seen from above: the opening it needs in the floor over it
 //   pointAt, nearest        for handles
 import { difference, intersect, ringArea, union } from './walls.js';
+import { RULES } from './rules.js';
 
 export const CELL = 6, WRAP = 0.37, POLE = 2 / CELL;      // the inside of a turn stops at a 2 in pole; the lining of a wall goes round its rounded end as far as where this share of its thickness is left
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], crs = (a, b) => a[0] * b[1] - a[1] * b[0], len = (a) => Math.hypot(a[0], a[1]);
@@ -87,7 +88,7 @@ function slopes(V, k0, k1, E) {
 export const FLAT = { tread: 1.5, string: 1.25, deep: 11.25, house: 0.375 };      // what stands in where build says nothing: a wooden tread, a stringer, how deep a tread is let into it
 export function measures(pl) {
   const B = pl.build || {}, F = B.finish || null, strings = B.hold === 'strings', tt = F ? +F.tread || 0 : strings ? FLAT.tread : 0, rt = F ? +F.riser || 0 : 0, nose = F ? +F.nose || 0 : strings ? 1 : 0;
-  const L = B.light, all = pl.frames.every((f) => f.half && tight({ f }, 1)) ? 'r' : pl.frames.every((f) => f.half && tight({ f }, -1)) ? 'l' : '', wall = (x) => !!B.side?.[x] && x !== all, lit = L ? ['l', 'r'].filter((x) => L[x] && wall(x)) : [], under = !!L && (!!L.nose || ['l', 'r'].some((x) => L[x] && !wall(x)) || (!L.l && !L.r)), lw = L ? +L.w || 0.5 : 0;
+  const L = B.light, all = pl.frames.every((f) => f.half && tight({ f }, 1, column(pl))) ? 'r' : pl.frames.every((f) => f.half && tight({ f }, -1, column(pl))) ? 'l' : '', wall = (x) => !!B.side?.[x] && x !== all, lit = L ? ['l', 'r'].filter((x) => L[x] && wall(x)) : [], under = !!L && (!!L.nose || ['l', 'r'].some((x) => L[x] && !wall(x)) || (!L.l && !L.r)), lw = L ? +L.w || 0.5 : 0;
   let gap = F?.gap ? { h: +F.gap.h || 0.5, d: +F.gap.d || 0.5 } : null, notch = null;
   if (under && tt) { if (gap && gap.d + nose >= lw + 0.25) { /* the strip hangs in the gap */ } else if (nose >= lw + 0.375 - 1e-9 || rt === 0) notch = rt === 0 ? [-nose + Math.min(0.375, 0.3 * tt + 0.1), lw] : [-lw, lw]; else gap = { h: Math.max(gap?.h || 0, 0.5), d: Math.max(gap?.d || 0, lw + 0.125) }; }
   const waist = strings ? 0 : +B.waist || 8, st = B.string || {};
@@ -180,10 +181,10 @@ function layout(pl, ctx) {
   if (!lay.say) values(lay, no);
   // ----- the two sides. A side that turns round a pole has nothing but the pole: a side wall there is that pole, as solid as it is -----
   for (const [x, sg] of [['l', -1], ['r', 1]]) {
-    const s = S[x], base = I(M.ts), all = lay.flights.flatMap((fl) => fl.bits.map((b) => ({ ...b, fl }))), P = all.filter((b) => tight(b, sg));
+    const s = S[x], base = I(M.ts), all = lay.flights.flatMap((fl) => fl.bits.map((b) => ({ ...b, fl }))), P = all.filter((b) => tight(b, sg, column(pl)));
     for (const b of P) { const q = 1 / Math.abs(b.f.c), O = add(b.f.s, b.f.v, 1 / b.f.c), rad = q - halfAt(b.f, 0)[sg < 0 ? 0 : 1], hi = pl.rise + Math.max(36, s?.up || 0, (B.rail?.[x]?.up || 0) + 2); if (!lay.poles.some((p) => len(sub(p.at, O)) < 0.05)) lay.poles.push({ at: O, r: rad, top: hi, side: x, wall: s && P.length === all.length ? x : null, mat: s?.mat || (s ? 'plaster' : null) }); }
     if (P.length && P.length === all.length) { if (s) notes.push(`The ${SIDE[x]} side wall is a solid round pole: the turn leaves no room for more.`); if (s?.on?.pts?.length > 1 && !lay.say) wing(lay, x, sg, s, lay.poles[0], no); continue; }
-    if (M.strings) { const w = offset(lay, sg, () => base, { from: -I(M.lead), base: 0 }); if (w.bad) { if (!P.length) no(`There is no room for the ${SIDE[x]} stringer: ${w.bad}.`); } else { w.soft = 0.8; lay.side[`string-${x}`] = w; } }      // its top rounds off tighter than a rail's: at the head it would dip to the last nosing, where it stays half an inch above it
+    if (M.strings) { const w = offset(lay, sg, () => base, { from: -I(M.lead), base: 0 }); if (w.bad) { if (!P.length) no(`There is no room for the ${SIDE[x]} stringer: ${w.bad}.`); } else { w.soft = 0.8; w.under = squareUnder(lay, w); lay.side[`string-${x}`] = w; } }      // its top rounds off tighter than a rail's: at the head it would dip to the last nosing, where it stays half an inch above it
     if (s) wall(lay, x, sg, s, base, no, ctx); 
   }
   for (const [x, sg] of [['l', -1], ['r', 1]]) if (B.rail?.[x]) railing(lay, x, sg, B.rail[x], no);
@@ -191,8 +192,9 @@ function layout(pl, ctx) {
   return lay;
 }
 const cap1 = (s) => s[0].toUpperCase() + s.slice(1), y1 = (fl) => fl.bits.some((b) => b.f.half?.same === false), orient = (r) => (ringArea(r) < 0 ? [...r].reverse() : r);
-// the inside of a turn that leaves only a pole
-const tight = (b, sg) => Math.abs(b.f.c || 0) > 1e-9 && Math.sign(b.f.c) === sg && 1 / Math.abs(b.f.c) - halfAt(b.f, 0)[sg < 0 ? 0 : 1] < 4 / CELL;
+// the inside of a turn that leaves only a pole: under 4 in, or as much as a stair made round a pole (build.pole) has there
+export const column = (pl) => (pl.build?.pole ? RULES.stairSpiral.pole + 0.01 : 4) / CELL;
+const tight = (b, sg, most) => Math.abs(b.f.c || 0) > 1e-9 && Math.sign(b.f.c) === sg && 1 / Math.abs(b.f.c) - halfAt(b.f, 0)[sg < 0 ? 0 : 1] < most;
 // numbers nothing can be built from
 function values(lay, no) {
   const B = lay.pl.build; if (!B) return; const M = lay.M, F = M.F, T = Math.min(...lay.flights.map((f) => f.T)) * CELL, within = (v, a, b, what) => { if (!(v >= a && v <= b)) no(`${what} has to be between ${inches(a)} and ${inches(b)}: it is ${Number.isFinite(v) ? inches(v) : 'not a number'}.`); };
@@ -285,7 +287,7 @@ function wall(lay, x, sg, s, base, no, ctx) {
   // ----- its height -----
   const up = +s.up || 36, on = r.on, sz = r.marks[lay.flights.length - 1].s1, E = Math.min(3.2 * T, 9), s1 = sz + fz.e, z0 = -r.past, far = on ? on.L : 0, dip = up + R0(lay) - f0.k0 * r.past, hF = s.endUp ?? (on ? on.up ?? s.on.up ?? up : dip < 0.5 * up ? 0.5 * up : null);      // a low wall that runs far past the foot levels off, and never comes down to the floor
   const lvl = on ? Math.max(1, hF) : null;
-  let top = null; r.under = under(lay); const room = () => r.N.every((q) => r.under(q) <= top(q.s) - Math.min(3, up, hF ?? up) * 0.6);
+  let top = null; r.under = squareUnder(lay, r); const room = () => r.N.every((q) => r.under(q) <= top(q.s) - Math.min(3, up, hF ?? up) * 0.6);
   // the longer it takes to ease into its height at the foot the finer its line; it takes less where the underside would come through
   for (const soft of [1, 0.7, 0.5, 0.35, 0.22, 0.12]) { const N = noseLine(lay, r.marks, E, { up, late: lay.pl.build.rail?.[x]?.hold !== 'brackets', floor: on ? [lvl, soft * Math.min(3.6 * T, Math.max(1.5 * T, far * 0.7))] : null, ease: Math.max(0.2, fz.e * (ctx.guards?.length ? 0.95 : 1.5)) }); top = (v) => N(v) + up;
   if (on) { const d = (+(s.on.up ?? lvl) || lvl) - lvl, t0 = top, a = z0; if (Math.abs(d) > 1e-6) top = (v) => t0(v) + d * eased((a - v) / Math.max(far, 0.1)); const a0 = top(z0 - far), want0 = +(s.on.up ?? lvl) || lvl, d0 = want0 - a0; if (Math.abs(d0) > 0.02) { const t2 = top; top = (v) => t2(v) + d0 * eased(((a + 2 * T) - v) / (far + 2 * T)); } }
@@ -299,6 +301,15 @@ function wall(lay, x, sg, s, base, no, ctx) {
 }
 // the underside at a node of a side: that of the flight, or of the landing
 export const under = (lay) => (q) => (q.out || q.foot ? 0 : Math.max(0, q.land != null ? (q.et != null ? lay.flights[q.land].under(q.et) : lay.lands[q.land].level) : q.fl.under(q.t)));
+// the underside of a wall or a stringer, at either face of it: k 0 the inner one, 1 the outer, or a place between them. Beside a corner its nodes are fanned out, so each face is measured where it stands itself: level lines run square across.
+// The inside of a turn is short on the outer face: there the underside waits, level, from where the outer corner stands to where it stands on the other leg, and only then climbs on, easing back to that of the steps. It is never higher than that, so no edge of a step shows
+export function squareUnder(lay, r) {
+  const at = under(lay), C = r.N.filter((q) => q.cor), last = r.marks.length - 1; if (!C.length) return at;
+  const H = (s) => { for (let i = 0; i <= last; i++) { const { s0, s1 } = r.marks[i], fl = lay.flights[i], b = lay.flights[i - 1]; if (i && s < s0) return b.through ? b.under(b.L + (s - r.marks[i - 1].s1)) : lay.lands[i - 1].level; if (s <= s1 || i === last) return fl.under(s - s0); } }, T = lay.flights[0].T, end = r.marks[last].s1;
+  const Z = C.map((q) => { const w = Math.max(0, len(sub(q.o, q.p)) * dot(unit(sub(q.o, q.p)), q.cor.b)); return { a: q.s - w, b: q.s + w }; }).filter((z) => z.b - z.a > 1e-6); let less = () => 0;
+  Z.forEach((z, i) => { const was = less, V = (s) => Math.max(0, H(s)) - was(s), low = Math.min(V(z.a), V((z.a + z.b) / 2), V(z.b)), far = Z[i + 1] ? Math.min(3 * T, Math.max(T, Z[i + 1].a - z.b)) : 3 * T, l = Math.max(0.5 * T, Math.min(far, 0.8 * (end - z.b))); less = (s) => { if (s <= z.a) return was(s); const u = clamp((s - z.b) / l, 0, 1); return was(s) + (V(s) - low) * (1 - u * u * (3 - 2 * u)); }; });
+  return Object.assign((q, k = 0) => { if (q.out || q.foot) return 0; if (q.cor) return Math.max(0, H(q.s) - less(q.s)); const w = right(q.n).map((v) => -v * r.sg), d = dot(sub(k ? mix(q.i || q.p, q.o, k) : q.i || q.p, q.p), w), a = C.filter((c) => c.s <= q.s).pop(), b = C.find((c) => c.s > q.s), s = clamp(q.s + d, a ? a.s : -Infinity, b ? b.s : Infinity); return Math.max(0, (Math.abs(d) < 1e-6 ? at(q) : H(s)) - less(s)); }, { fan: true });
+}
 
 // ---------- a handrail: the line of its middle, and its height ----------
 export const PROFS = { round: [1.5, 1.5], oval: [2, 1.25], flat: [2, 0.375], drawn: [2, 2] };
@@ -359,7 +370,7 @@ function meets(lay, no) {
   const Z = [], M = lay.M, R = lay.R, push = (P, lo, hi, s, kind, what) => { const X = P.map((p) => p[0]), Y = P.map((p) => p[1]); Z.push({ P, lo, hi, s, kind, what, b: [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)] }); };
   let at = 0; for (const fl of lay.flights) { for (let i = 0; i < fl.n; i++) { const a = fl.ts[i] - I_(M.nose), b = i < fl.n - 1 ? fl.ts[i + 1] : fl.L + fl.e, z = fl.h0 + (i + 1) * R, lo = M.strings ? (M.rt || M.lining ? z - R - M.tt : z - M.tt - 0.25) : Math.max(0, fl.under(Math.max(0, a))); if (b - a < 1e-6) continue; const st = [a, ...fl.st.filter((t) => t > a + 1e-6 && t < b - 1e-6 && (y1(fl) || fl.bend(t))), b], step = Math.max(1, Math.ceil(st.length / 3)); let u = 0; while (u < st.length - 1) { const v = Math.min(st.length - 1, u + step), p = st[u], q = st[v]; push([fl.edge[0](p), fl.edge[1](p), fl.edge[1](q), fl.edge[0](q)], lo, z, at + p, 'step', fl.i0 + i + 1); u = v; } } at += fl.L + 6; }
   for (const l of lay.lands) push(l.ring, l.level, l.top, 1e6 + l.k, 'land', l.k + 1);
-  for (const x of ['l', 'r']) for (const [w, kind] of [[lay.side[x], 'wall'], [lay.wing[x], 'wall'], [lay.side[`string-${x}`], 'string'], [lay.rail[x], 'rail']]) if (w) { const N = w.N, tall = (n) => (kind === 'wall' ? w.top(n.s) : kind === 'rail' ? w.z(n.s) : nose(lay, w, n) + 2), low = (n) => (kind === 'rail' ? w.z(n.s) - 3 : under(lay)(n)), g = 3; for (let i = 0; i < N.length - 1;) { let j = Math.min(N.length - 1, i + g); for (let k = i; k < j; k++) if ((k > i && (N[k].cor || N[k].land != null)) || !N[k].out !== !N[k + 1].out) { j = Math.max(i + 1, k); break; } const a = N[i], b = N[j], w0 = kind === 'rail' ? 0.12 : 0, A = (n) => (w0 ? add(n.o, n.n, -w0) : n.i || n.p), O = (n) => (w0 ? add(n.o, n.n, w0) : w.back ? add(n.i, sub(n.o, n.i), 1 + w.back / CELL / n.th) : n.o), i0 = i, cut = () => { const F = []; for (let k = i0; k < j; k++) for (let h = 0; h < 4; h++) { const p = N[k], q = N[k + 1], f = h / 4, g1 = f + 0.25, lo = [low(p), low(q)], hi = [tall(p), tall(q)], v = (Y, t) => Y[0] + (Y[1] - Y[0]) * t; F.push({ P: [mix(A(p), A(q), f), mix(O(p), O(q), f), mix(O(p), O(q), g1), mix(A(p), A(q), g1)], lo: Math.min(v(lo, f), v(lo, g1)), hi: Math.max(v(hi, f), v(hi, g1)) }); } return F; }; push([A(a), O(a), O(b), A(b)], Math.min(low(a), low(b)), Math.max(tall(a), tall(b)), a.s, kind + x, kind === 'wall' ? `the ${SIDE[x]} side wall` : kind === 'rail' ? `the ${SIDE[x]} handrail` : `the ${SIDE[x]} stringer`); const z = Z[Z.length - 1]; z.cut = cut; z.n = a; z.e = b; z.i = i; z.j = j; z.w = w; i = j; } }
+  for (const x of ['l', 'r']) for (const [w, kind] of [[lay.side[x], 'wall'], [lay.wing[x], 'wall'], [lay.side[`string-${x}`], 'string'], [lay.rail[x], 'rail']]) if (w) { const N = w.N, tall = (n) => (kind === 'wall' ? w.top(n.s) : kind === 'rail' ? w.z(n.s) : nose(lay, w, n) + 2), low = (n) => (kind === 'rail' ? w.z(n.s) - 3 : Math.min(w.under(n), w.under(n, 1))), g = 3; for (let i = 0; i < N.length - 1;) { let j = Math.min(N.length - 1, i + g); for (let k = i; k < j; k++) if ((k > i && (N[k].cor || N[k].land != null)) || !N[k].out !== !N[k + 1].out) { j = Math.max(i + 1, k); break; } const a = N[i], b = N[j], w0 = kind === 'rail' ? 0.12 : 0, A = (n) => (w0 ? add(n.o, n.n, -w0) : n.i || n.p), O = (n) => (w0 ? add(n.o, n.n, w0) : w.back ? add(n.i, sub(n.o, n.i), 1 + w.back / CELL / n.th) : n.o), i0 = i, cut = () => { const F = []; for (let k = i0; k < j; k++) for (let h = 0; h < 4; h++) { const p = N[k], q = N[k + 1], f = h / 4, g1 = f + 0.25, lo = [low(p), low(q)], hi = [tall(p), tall(q)], v = (Y, t) => Y[0] + (Y[1] - Y[0]) * t; F.push({ P: [mix(A(p), A(q), f), mix(O(p), O(q), f), mix(O(p), O(q), g1), mix(A(p), A(q), g1)], lo: Math.min(v(lo, f), v(lo, g1)), hi: Math.max(v(hi, f), v(hi, g1)) }); } return F; }; push([A(a), O(a), O(b), A(b)], Math.min(low(a), low(b)), Math.max(tall(a), tall(b)), a.s, kind + x, kind === 'wall' ? `the ${SIDE[x]} side wall` : kind === 'rail' ? `the ${SIDE[x]} handrail` : `the ${SIDE[x]} stringer`); const z = Z[Z.length - 1]; z.cut = cut; z.n = a; z.e = b; z.i = i; z.j = j; z.w = w; i = j; } }
   const e = 0.04 / CELL * 2;
   for (let i = 0; i < Z.length; i++) for (let j = i + 1; j < Z.length; j++) {
     const a = Z[i], b = Z[j]; if (a.b[2] < b.b[0] || b.b[2] < a.b[0] || a.b[3] < b.b[1] || b.b[3] < a.b[1] || a.hi <= b.lo + 0.02 || b.hi <= a.lo + 0.02) continue;

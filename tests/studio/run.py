@@ -373,7 +373,7 @@ def _(a):
 
 # ---------- stairs drawn run by run (v0.11). Test data: the labelled 20 by 16 ft test room, not a real building ----------
 PL = lambda a, sid: a.ev(f"(() => {{ const p = __rg.A.stairs.find(q => q.id === '{sid}'); return p && {{ n: p.n, R: p.R, flights: p.flights, frames: p.frames.map(f => ({{ s: f.s, e: f.e, w: f.w, n: f.n }})), lands: p.landings.map(l => ({{ poly: l.poly, top: l.top, depth: l.depth }})), rails: p.rails.map(r => r.side), mat: p.mat }}; }})()")
-def two_levels(a): a.reset([{**o, 'thick': 12} for o in ROOM]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); lvl(a, 0)
+def two_levels(a, room=ROOM): a.reset([{**o, 'thick': 12} for o in room]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); lvl(a, 0)
 def L_stair(a):      # run 1 east from (4, 26), 8 risers; the next starts at the snap that turns left (up the page) and climbs 8 more
     W = a.ev("import('/src/rules.js').then(m => m.RULES.stairWidth.value)") / 6; T = a.ev("import('/src/rules.js').then(m => m.RULES.stairTreadDefault.value)") / 6; e = 4 + 7 * T
     if not a.p.is_visible('.tac-stairs'): a.tool('stairs')
@@ -1268,8 +1268,8 @@ def _(a):
 
 
 # ---- stairs along a free line, pulled by their dots (src/stairpull.js, src/studio/stairmake.js; docs/geometry/STAIRS.md, section 6): SR01 to SR29 ----
-def free(a, P=((12, 25), (20, 24), (27, 17), (27, 7)), end='dbl', make=None):      # two levels, the Free line tile, a click at each place, and a double-click (or Enter) at the top
-    two_levels(a); a.tool('stairs'); a.tile('Free line')
+def free(a, P=((12, 25), (20, 24), (27, 17), (27, 7)), end='dbl', make=None, room=ROOM):      # two levels, the Free line tile, a click at each place, and a double-click (or Enter) at the top
+    two_levels(a, room); a.tool('stairs'); a.tile('Free line')
     if make: page(a, 'Make'); a.tile(make)
     for q in P[:-1]: a.click(*q)
     if end == 'dbl': a.still(); x = a.at(*P[-1]); a.p.mouse.move(*x, steps=5); a.w(60); a.p.mouse.dblclick(*x)
@@ -1807,6 +1807,45 @@ def t(a):
     a.ev(f"(() => {{ const b = structuredClone(__rg.state.stairs['{k}'].build); r = structuredClone(__rg.state.stairs['{k}'].runs); b.rail = {{ l: null, r: null }}; b.side = {{ l: null, r: null }}; delete r[0].wide; __rg.commit({{ t: 'setStair', id: '{k}', set: {{ width: 28, build: b, runs: r }}, label: 'Narrow' }}); }})()"); a.w(200); y0, y1, w = a.ev(OUT); a.ev(f"(__rg.commit({{ t: 'setStair', id: '{k}', set: {{ y: __rg.state.stairs['{k}'].y + {w - y1 - .02} }}, label: 'Against the wall' }}), 0)"); code(a)
     y0, y1, w = a.ev(OUT); v0 = a.ev(STAIR); o = {'against it': near(y1, w, .05), 'it is said': 'width' in v0['bad'] and 'wall' not in v0['bad'] or v0['bad']}; fixes(a, 2); f = a.p.locator('.ctx .fault-t', has_text='wide').locator('.sug'); o['what it does'] = f.get_attribute('data-tip') == '36 in wide, clear of the wall' or f.get_attribute('data-tip'); a.shot('SR79'); f.click(); a.w(400); z0, z1, w = a.ev(OUT); v = a.ev(STAIR)
     o['wider'] = one_st(a)['width'] == 36 and near((y0 - z0) * 6, 8, .3) or (y0, z0); o['clear of the wall'] = z1 <= w + .01 and not {'wall', 'width'} & set(v['bad']) or (z1, w, v['bad']); a.key('Meta+z'); a.w(300); fixes(a, 2); a.p.locator('.ctx .sug').last.click(); a.w(500); v = a.ev(STAIR); o['all at once'] = one_st(a)['width'] == 36 and not {'wall', 'width', 'norail'} & set(v['bad']) or v['bad']; o['sound'] = sound(a) == [] or sound(a); return yes(o)
+
+
+# ---- a landing slid through the whole climb, spirals by the code, corners, walls that end under a stair (src/stairslide.js, stairbend.js, stairwalls.js): SR80 to SR84 ----
+def slide(a, to, hold=False): p = dots(a, 'land')[0]['p']; grab(a, p, to, hold=hold)
+@test('SR80', 'A landing pulled along a stair of two runs that carry on into each other, a straight one and a bent one: it goes over from the one into the other, up to the last place there is, and says where it is and why it stops. Foot and top stay')
+def t(a):
+    two_levels(a); T = a.ev("import('/src/rules.js').then(m => m.RULES.stairTreadDefault.value)") / 6; a.tool('stairs'); a.tile('Stair, run by run'); a.tile('Straight'); a.click(4, 26); a.click(4 + 5 * T, 26); a.tile('Bent'); on = (4 + 6 * T, 26); a.click(*on); a.click(on[0] + 9, 26 - 9); a.w(300); k = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200); v0 = a.ev(STAIR); n0 = steps(a)
+    a.p.click('.ctx [aria-label="Put in a landing"]'); a.w(400); v1 = a.ev(STAIR); same = lambda v: max(math.dist(v[x], v1[x]) for x in ('foot', 'top')) < .05 and v['n'] == v1['n'] and not v['say'] and len(v['land']) == 1 and abs(v['land'][0] - v1['land'][0]) < .5; below = lambda v: a.ev("(() => { const p = __rg.A.stairs.find((q) => q.frames); return p.landings[0].top / p.R; })()"); o = {'a landing in the bend': len(v1['land']) == 1 and below(v1) > 6 or v1['climbs']}; a.shot('SR80-in')
+    say = lambda: (a.ev('__rg.ui.hover') or {}).get('text', '')
+    slide(a, (4 + 2.5 * T, 26), hold=True); t1 = say(); a.shot('SR80-slide'); a.p.mouse.up(); a.w(400); v2 = a.ev(STAIR); r2 = below(v2); o['into the straight run'] = r2 < 6 and same(v2) and t1.startswith(f'after riser {round(r2)} of {v1["n"]}') or (r2, t1, v2)
+    slide(a, (4 - 6, 26), hold=True); t2 = say(); a.p.mouse.up(); a.w(400); v3 = a.ev(STAIR); o['down to the last place'] = near(below(v3), 2, .01) and same(v3) and 'two risers are the least' in t2 or (below(v3), t2)
+    slide(a, v1['top'], hold=True); t3 = say(); a.p.mouse.up(); a.w(400); v4 = a.ev(STAIR); o['and up to the last'] = near(below(v4), v1['n'] - 2, .01) and same(v4) and 'two risers are the least' in t3 or (below(v4), t3, v4); a.shot('SR80-top'); o['treads'] = abs(v4['T'] - v1['T']) < .3 or v4['T']; o['sound'] = sound(a) == [] or sound(a)
+    [(a.key('Meta+z'), a.w(150)) for _ in range(4)]; o['four steps back'] = a.ev(STAIR) == v0 and steps(a) == n0; return yes(o)
+
+@test('SR81', 'A wide stair along a line that turns a quarter: its landing pulled down to the second riser, up to the last but one, and to places between. The steps are never narrower than the code asks, for the line lets the landing take the bend')
+def t(a):
+    free(a, ((5, 22.5), (14, 22), (20, 16.5), (21, 6.5))); k = list(a.st('stairs'))[0]; a.ev(f"(() => {{ const q = __rg.state.stairs['{k}'], b = structuredClone(q.build), r = structuredClone(q.runs); b.side = {{ l: null, r: null }}; delete r[0].wide; __rg.commit({{ t: 'setStair', id: '{k}', set: {{ width: 54, build: b, runs: r }}, label: 'Wide, no walls' }}); }})()"); a.w(300); code(a); a.p.locator('.ctx [aria-label="Put in a landing"]').click(timeout=60000); a.w(500); v0 = a.ev(STAIR)
+    at = lambda: a.ev("(() => { const p = __rg.A.stairs.find((q) => q.frames), l = p.landings[0]; return Math.round(l.top / p.R); })()"); bad = lambda v: {x.split(':')[0] for x in v['bad']} & {'narrow', 'walk', 'build'}; o = {'in': len(v0['land']) == 1 and one_st(a)['width'] == 54 and not bad(v0) or v0}; a.shot('SR81-in')
+    P = lambda u: a.ev("(u) => { const L = __rg.A.stairs.find((q) => q.frames).path; let t = 0; const S = L.map((p, i) => (t += i ? Math.hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]) : 0)); let i = 1; while (i < L.length - 1 && S[i] < u * t) i++; const v = (u * t - S[i - 1]) / (S[i] - S[i - 1] || 1); return [0, 1].map((k) => L[i - 1][k] + (L[i][k] - L[i - 1][k]) * v); }", u)
+    for nm, u in (('riser 2', -1), ('a third', .3), ('two thirds', .7), ('the last', 2)):
+        slide(a, P(min(max(u, 0), 1))); v = a.ev(STAIR); r = at(); o[nm] = {-1: r == 2, 2: r == v0['n'] - 2}.get(u, 3 <= r <= v0['n'] - 3) and not bad(v) and not v['say'] and v['land'][0] >= 36 and max(math.dist(v[x], v0[x]) for x in ('foot', 'top')) < .05 or (r, v); a.shot(f'SR81-{nm.replace(" ", "-")}')
+    o['few dots'] = max(len(r['line']['pts']) for r in one_st(a)['runs']) <= 12 or one_st(a)['runs']; o['sound'] = sound(a) == [] or sound(a); return yes(o)
+
+def drawing(a, name): a.reset([]); a.p.set_input_files('input[type=file]', str(ROOT / f'docs/geometry/examples/stairs/{name}.stroom.json')); a.p.wait_for_function("() => Object.keys(__rg.state.stairs || {}).length === 1"); a.w(500); k = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200)
+@test('SR82', 'A steel spiral whose treads are too shallow 12 in in from the pole: its Fix makes the pole thicker, says so, and the stair stays clear of the guard round the opening above. One undo brings it back')
+def t(a):
+    drawing(a, '03-spiral'); code(a); v0, st = a.ev(STAIR), one_st(a); fault = lambda: a.p.locator('.ctx .fault-t', has_text='in deep 12 in from the narrow end'); o = {'it is said': 'walk:0' in v0['bad'] and '7.5 in for a spiral stair' in fault().inner_text() or (v0['bad'], fault().all_inner_texts())}; fixes(a); f = fault().locator('.sug'); o['what it does'] = 'thicker pole' in (f.get_attribute('data-tip') or '') or f.get_attribute('data-tip'); a.shot('SR82-card'); f.hover(); a.w(400); a.shot('SR82-over'); f.click(); a.w(500)
+    v, q = a.ev(STAIR), one_st(a); deep = a.ev("(() => { const f = __rg.A.stairs.find((q) => q.frames).frames[0], R = 1 / Math.abs(f.c), T = f.L / (f.n - 1), h = f.half[f.c > 0 ? 'r' : 'l'](0); return [T * 6 * (R - h + 2) / R, (R - h) * 6]; })()"); o['deep enough'] = deep[0] >= 7.5 - 1e-6 and not [b for b in v['bad'] if b.startswith('walk')] or (deep, v['bad']); o['its pole'] = near(deep[1], 6, .05) and a.ev("import('/src/stairdraw.js').then((m) => { const p = m.partsFor(__rg.A.stairs.find((q) => q.frames)).parts.find((q) => q.id.startsWith('pole')); const X = p.v.map((v) => v[0]); return (Math.max(...X) - Math.min(...X)) * 6; })") > 11.5 or deep
+    o['the rest as it was'] = v['n'] == v0['n'] and v['R'] == v0['R'] and q['width'] == st['width'] and max(math.dist(v[x], v0[x]) for x in ('foot', 'top')) * 6 < 4 or (v, v0); o['no other fault'] = set(v['bad']) <= set(v0['bad']) or v['bad']; o['clear of the guard above'] = a.ev("(async () => { const M = await import('/src/stairs.js'), p = __rg.A.stairs.find((q) => q.frames); return p.wells.reduce((s, w) => s + M.overlapArea(__rg.studio.api.aboveRings(), w), 0); })()") < .1; o['sound'] = sound(a) == [] or sound(a); a.shot('SR82')
+    a.key('Meta+z'); a.w(300); o['undo'] = one_st(a) == st; return yes(o)
+
+# the outline of a part of the stair cut level at a height (in over its floor): the pieces of it as they come, in plan cells
+CUT = """async ([id, z]) => { const m = (await import('/src/stairdraw.js')).partsFor(__rg.A.stairs.find((q) => q.frames)).parts.find((p) => p.id === id), out = []; for (const t of m.t) { const q = [], p = t.map((i) => m.v[i]); for (let i = 0; i < 3; i++) { const a = p[i], b = p[(i + 1) % 3]; if ((a[2] > z) !== (b[2] > z)) { const k = (z - a[2]) / (b[2] - a[2]); q.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); } } if (q.length === 2) out.push(q); } return out; }"""
+@test('SR83', 'The inner wall of a U stair turns square at its landing: cut at the height of the plan and at others the wall ends straight across, and nothing of it runs aslant through a corner')
+def t(a):
+    drawing(a, '04-half-turn'); a.w(300); a.shot('SR83'); o = {}; B = a.ev("(() => { const w = __rg.A.stairs.find((q) => q.frames).frames; return [w[0].e, w[1].s, w[0].w]; })()"); o['up the plan'] = near(abs(B[2][1]), 1, 1e-6)
+    for z in (38, 41, 48, 54, 62):      # a piece that runs neither along the wall nor across it, longer than an inch and more than an inch away from any face (its outer edge below is rounded over 1½ in)
+        S = a.ev(CUT, ['side:r', z]); near_ = [q for q in S if max(p[1] for p in q) < B[0][1] + 4]; out = max((abs(q[0][k] - q[1][k]) for q in near_ for k in ([0] if abs(q[0][0] - q[1][0]) < abs(q[0][1] - q[1][1]) else [1])), default=9); o[f'at {z} in'] = len(near_) > 2 and out * 6 < .8 or (len(near_), round(out * 6, 2))
+    o['sound'] = sound(a) == [] or sound(a); return yes(o)
 
 
 def main():

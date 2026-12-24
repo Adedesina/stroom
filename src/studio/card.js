@@ -47,7 +47,7 @@ export class Card {
     const out = [], last = q.runs.length - 1, put = (runs, label) => S.commit({ t: 'setStair', id, set: { runs }, label });
     pl.frames.forEach((f, k) => {
       out.push(F(`Run ${k + 1} risers`, String(f.n), (t) => {
-        const n = Math.round(+t); if (!(n >= 2)) return S.toast('Type a whole number of risers, 2 or more'); { const on = [k, k - 1].find((j) => q.runs[j]?.line && pl.landings.some((x) => x.run === j && x.flow)); if (on != null) return S.pull.cut(id, on, { i: on === k ? n : pl.flights[on] + f.n - n }, `Run ${k + 1} of a stair with ${n} risers`); } const runs = q.runs.map((r, j) => ({ ...r, n: pl.flights[j] }));
+        const n = Math.round(+t); if (!(n >= 2)) return S.toast('Type a whole number of risers, 2 or more'); { const on = [k, k - 1].find((j) => q.runs[j]?.line && pl.landings.some((x) => x.run === j && x.flow)); if (on != null) return S.pull.cut(id, on, { riser: pl.frames[on].i0 + (on === k ? n : pl.flights[on] + f.n - n) }, `Run ${k + 1} of a stair with ${n} risers`); } const runs = q.runs.map((r, j) => ({ ...r, n: pl.flights[j] }));
         if (k === last && last > 0) runs[k - 1].n = Math.max(2, runs[k - 1].n - (n - f.n)); runs[k].n = n;
         if (runs.slice(0, -1).reduce((a, r) => a + r.n, 0) + 2 > pl.n && k !== last) return S.toast(`That leaves the last run fewer than 2 of the ${pl.n} risers`);
         put(runs, `Run ${k + 1} of a stair: ${n} risers`);
