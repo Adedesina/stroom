@@ -1809,6 +1809,87 @@ def t(a):
     o['wider'] = one_st(a)['width'] == 36 and near((y0 - z0) * 6, 8, .3) or (y0, z0); o['clear of the wall'] = z1 <= w + .01 and not {'wall', 'width'} & set(v['bad']) or (z1, w, v['bad']); a.key('Meta+z'); a.w(300); fixes(a, 2); a.p.locator('.ctx .sug').last.click(); a.w(500); v = a.ev(STAIR); o['all at once'] = one_st(a)['width'] == 36 and not {'wall', 'width', 'norail'} & set(v['bad']) or v['bad']; o['sound'] = sound(a) == [] or sound(a); return yes(o)
 
 
+# ---- what things are made of, a floor that is laid up to what stands on it, trees, soft edges, and the check on every level (src/fitted.js, trees.js, softedge.js): SR85 to SR89, SR100 ----
+BODIES = '''async () => { const C = await import('/src/carve.js'), S = await import('/src/solids.js'), L = await import('/src/loft.js'); return S.exactly(() => { const r = C.shapesOf(__rg.state); return { wrong: r.wrong, b: r.bodies.map((b) => { const q = S.quantities(b.mesh); return { id: b.id, as: b.as || null, mat: b.mat || null, vol: q.volume, closed: L.closed(b.mesh), lo: q.box.lo, hi: q.box.hi }; }) }; }); }'''
+def body(a, as_): return next((b for b in a.ev(BODIES)['b'] if b['as'] == as_), None)
+def settled(a): a.p.wait_for_function("async () => { const D = await import('/src/stairdraw.js'); return __rg.A.stairs.filter((p) => p.build).every((p) => D.footAt(p, 1).exact); }", timeout=30000); a.w(300)
+# what is left of a floor drawn from corner to corner once the stair and a round planter stand on it, counted place by place, a tenth of an inch thick at the edges: square inches
+LEFT = '''async ([x0, y0, x1, y1, c]) => { const D = await import('/src/stairdraw.js'), R = D.footAt(__rg.A.stairs[0], 0.25).rings, N = 60, pip = (x, y) => { let s = false; for (const r of R) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) s = !s; return s; }; let n = 0;
+  for (let y = y0 + .5 / N * 2; y < y1; y += 2 / N) for (let x = x0 + .5 / N * 2; x < x1; x += 2 / N) if (!pip(x * 6, y * 6) && !(c && Math.hypot(x - c[0], y - c[1]) < c[2])) n++; return n * (2 / N * 6) ** 2; }'''
+def bed(a, at=(10, 10), r=6, soil=True):      # a round planter, its hollow by Offset, and soil in it
+    a.tool('shape') if not a.p.is_visible('.tac [role=radio][data-k="circle"]') else None; pickt(a, 'circle'); a.click(*at); a.click(at[0] + r, at[1]); typed(a, '14in'); pickt(a, 'is'); pickt(a, 'planter'); a.key('o'); typed(a, '4in'); typed(a, '11in')
+    if soil: pickt(a, 'is'); pickt(a, 'soil')
+@test('SR85', 'What a shape is made of is one tap, and a hollow holds soil: up to an inch below its rim, or as far below it as one types')
+def _(a):
+    make(a); bed(a, soil=False); A, B = all_(a); o = {'a hollow, nothing in it': B.get('cut') is True and 'fill' not in B and len(a.ev(BODIES)['b']) == 1}; pickt(a, 'is'); a.shot('SR85-hollow'); pickt(a, 'soil'); q = body(a, 'fill'); o['soil, an inch below the rim'] = q and near(q['vol'], math.pi * 32 ** 2 * 10, .01) and near(q['hi'][2], 13, .01) and q['closed'] and q['mat'] == 'soil'; a.shot('SR85-soil')
+    kn(a, 'Below the rim', '3in'); q = body(a, 'fill'); o['typed: 3 in below'] = q and near(q['hi'][2], 11, .01); kn(a, 'Below the rim', '30in'); o['deeper than the hollow: said, not made'] = body(a, 'fill') is None and any('not that deep' in w['say'] for w in a.ev(BODIES)['wrong']); a.key('Meta+z'); a.w(200); o['undo'] = near(body(a, 'fill')['hi'][2], 11, .01)
+    a.key('Escape'); a.key('Escape'); a.tool('shape') if not a.p.is_visible('.tac [role=radio][data-k="rect"]') else None; rect(a, (20, 4), (28, 12)); typed(a, '0.5in'); pickt(a, 'is'); pickt(a, 'floor'); pickt(a, 'marble'); s = all_(a)[-1]; o['a marble floor'] = (s.get('as'), s.get('mat'), s.get('fit')) == ('floor', 'marble', True) or s; a.shot('SR85'); in3(a); a.w(700); a.shot('SR85-3d'); o['nothing broke'] = not a.errors or a.errors; return yes(o)
+
+@test('SR86', 'A floor is drawn right over everything, and is laid up to it: the stair, a wall, a planter. Pull the stair and the floor follows; laid right through, the check says what stands in it')
+def _(a):
+    free(a, make='Sculpted'); a.key('Escape'); a.key('Escape'); a.tool('shape'); rect(a, (9, 18), (34, 29)); typed(a, '0.5in'); pickt(a, 'is'); pickt(a, 'floor'); a.w(300); settled(a); f0 = body(a, 'floor'); whole = 25 * 6 * 11 * 6 * .5; left = lambda *c: a.ev(LEFT, [9, 18, 34, 29, list(c) or None]) * .5; q0 = left(); a.shot('SR86')
+    o = {'as much less as the stair stands on': f0['closed'] and near(f0['vol'], q0, .004) and q0 < whole - 300 or [f0, whole, q0], 'nothing stands in it': sound(a) == [] or sound(a)}; k = [k for k, s in a.st('shapes').items()][0]
+    a.key('Escape'); a.key('Escape'); bed(a, (31, 26), 2, soil=False); settled(a); f1 = body(a, 'floor'); o['and round a planter'] = near(f1['vol'], left(31, 26, 2), .004) and f1['vol'] < f0['vol'] - 200 or [f1['vol'], f0['vol']]; a.shot('SR86-planter')
+    a.key('Escape'); a.key('Escape'); s = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{s}']), 0)"); p = dots(a, 'pt', i=0)[0]['p'] if dots(a, 'pt', i=0) else None
+    if p: grab(a, p, (p[0] + 4, p[1] - 3)); a.w(500); settled(a); c = body(a, 'floor'); q2 = left(31, 26, 2); o['it follows the stair'] = c['closed'] and near(c['vol'], q2, .004) and abs(c['vol'] - f1['vol']) > 40 or [c['vol'], q2, f1['vol']]; a.shot('SR86-moved')
+    else: o['it follows the stair'] = 'no dot to pull'
+    a.key('Escape'); a.key('Escape'); a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200); a.tool('shape') if not a.p.is_visible('.tac [role=radio][data-k="is"]') else None; pickt(a, 'is'); pickt(a, 'all'); o['laid right through'] = near(body(a, 'floor')['vol'], whole, .01) or body(a, 'floor')['vol']; L = sound(a); o['and the check says so'] = any('floor laid right through' in m for m in L) or L; return yes(o)
+
+# leaves and limbs of a tree that are in a floor above, in a wall or where somebody climbs a stair
+TREE = '''async (id) => { const T = await import('/src/trees.js'), W = (await import('/src/standing.js')).stackNow(), p = __rg.A.furn.find((q) => q.f.id === id), t = T.treeOf(p, __rg.state), i = W.levels.findIndex((l) => l.furn[id]), pip = (R, x, y) => { let s = false; for (const r of R) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) s = !s; return s; };
+  const at = [...t.T.limbs.flat(), ...t.T.leaves.map((l) => l.p)].map(([x, y, z]) => { const [a, b] = T.spun(t.turn, x, z); return [(a + t.at[0]) * 2, (b + t.at[1]) * 2, y * 12 + t.stand]; }), bad = { slab: 0, stair: 0, wall: 0 }, e = W.levels[i].elev;
+  for (const [x, y, z] of at) { W.levels.forEach((l, j) => { const h = z + e - l.elev; if (j > i && h > -l.slab && h < 0 && pip(W.slabs[j], x, y)) bad.slab++; if (j >= i && h > 0 && h < l.clear && l.geo && [...l.geo.walls.values()].some((g) => pip(g.rings, x, y))) bad.wall++; if (j >= i) for (const s of l.stairs || []) for (const q of [...(s.steps || []), ...(s.landings || [])]) if (h > q.top && h < q.top + 78 && pip([q.poly], x, y)) bad.stair++; }); }
+  return { stand: t.stand, h: t.h, leaves: t.T.leaves.length, limbs: t.T.limbs.length, top: Math.max(...at.map((q) => q[2])), bad }; }'''
+@test('SR87', 'A tree is put down like a chair and grows: trunk, limbs, leaves. It stands on the soil of its bed, as high as one types, clear of the floor above, the walls and the stair, and it is one tree in plan, 3D, section and IFC')
+def _(a):
+    free(a); a.key('Escape'); a.key('Escape'); bed(a, (17, 14), 5); a.key('Escape'); a.key('Escape'); a.key('p'); a.w(500); a.p.locator('.shelf input').first.fill('japanese maple'); a.w(300); a.p.locator('.shelf .pc').first.click(); a.w(200); a.click(17, 14); a.w(400); k, f = list(a.st('furn').items())[0]; t0 = a.ev(TREE, k); a.shot('SR87-plan')
+    o = {'it is a grown one': f.get('grown') is True and t0['leaves'] > 1000 and t0['limbs'] > 50 or t0, 'on the soil': near(t0['stand'], 13, .01) or t0['stand'], 'in nothing': t0['bad'] == {'slab': 0, 'stair': 0, 'wall': 0} or t0['bad']}; a.key('Escape'); a.key('Escape'); a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200); h = a.p.locator('.ctx label', has_text='Height').locator('input'); h.fill("8'"); h.press('Enter'); a.w(400); t1 = a.ev(TREE, k); o['as high as typed'] = near(t1['h'], 8, .001) and near(t1['top'], 13 + 96, .08) or t1
+    h = a.p.locator('.ctx label', has_text='Crown').locator('input'); c0 = a.ev("(id) => { const p = __rg.A.furn.find((q) => q.f.id === id); return [p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h / 2, p.draw.w]; }", k); h.fill("8'"); h.press('Enter'); a.w(400); c1 = a.ev("(id) => { const p = __rg.A.furn.find((q) => q.f.id === id); return [p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h / 2, p.draw.w]; }", k); o['its crown too, round the same trunk'] = c1[2] == 16 and math.dist(c0[:2], c1[:2]) < 1e-6 or [c0, c1]; o['still in nothing'] = a.ev(TREE, k)['bad'] == {'slab': 0, 'stair': 0, 'wall': 0}
+    o['no clash is said of its crown'] = not [c for c in a.ev(f"__rg.A.checks.filter((c) => c.furn === '{k}').map((c) => c.msg)")]; sec = a.ev("(id) => { const m = __rg.ui.model(__rg.A); return m.parts.filter((p) => p.id === id).length; }", k); o['in the section'] = sec > 3 or sec
+    a.key('Escape'); a.key('Escape'); in3(a); a.w(900); o['in 3D'] = a.ev("async () => { let n = 0; const T = await import('/src/treelook.js'); return !!T.treeMeshes; }"); a.shot('SR87-3d'); a.p.click('#sPlan') if a.p.is_visible('#sPlan') else None; a.w(400)
+    a.p.click('#sMore') if not a.p.is_visible('#mIfc') else None; a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(400)
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    p = SHOTS / 'SR87.ifc'; d.value.save_as(p); read = "import sys, json, ifcopenshell, ifcopenshell.geom as G; f = ifcopenshell.open(sys.argv[1]); s = G.settings(); s.set('use-world-coords', True); T = f.by_type('IfcGeographicElement'); z = [v for t in T for v in G.create_shape(s, t).geometry.verts[2::3]]; print(json.dumps([len(T), T and T[0].ObjectType, min(z), max(z)]))"
+    r = subprocess.run([os.path.expanduser('~/.venvs/stroom-ifc/bin/python'), '-c', read, str(p)], capture_output=True, text=True, timeout=120); assert r.returncode == 0, r.stderr[-300:]; q = json.loads(r.stdout.splitlines()[-1]); o['in IFC'] = q[:2] == [1, 'VEGETATION'] and near(q[2], 13 * .0254, .03) and near(q[3], (13 + 96) * .0254, .15) or q; return yes(o)
+
+SLAB1 = '''async () => { const C = await import('/src/carve.js'), W = (await import('/src/standing.js')).stackNow(), L = await import('/src/loft.js'), G = await import('/src/walls.js'), l = W.levels[W.cur], M = C.slabParts(__rg.state, W.slabs[W.cur], -l.slab, 0, 'slab') || C.slabMesh(W.slabs[W.cur], -l.slab, 0), r = [...W.slabs[W.cur]].sort((a, b) => Math.abs(G.ringArea(b)) - Math.abs(G.ringArea(a))).slice(1); return { closed: M.every(L.closed), vol: M.reduce((s, m) => s + L.volume(m), 0), ...along(r, (W.levels[W.cur - 1]?.stairs || []).filter((p) => !p.gone).map((p) => p.outline)) };
+  // how much of the edge is well away from every stair, and how much is not right at one: inches
+  function along(R, S) { const off = (r, x, y) => r.reduce((m, b, i) => { const a = r[(i + r.length - 1) % r.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / (u * u + v * v || 1))); return Math.min(m, Math.hypot(x - a[0] - u * t, y - a[1] - v * t)); }, 1e9), pip = (r, x, y) => { let s = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) s = !s; return s; }; let far = 0, near = 0;
+    for (const q of R) q.forEach((p, i) => { const n = q[(i + 1) % q.length], l = Math.hypot(n[0] - p[0], n[1] - p[1]) * 6, m = Math.ceil(l); for (let k = 0; k < m; k++) { const t = (k + .5) / m, x = p[0] + (n[0] - p[0]) * t, y = p[1] + (n[1] - p[1]) * t, d = S.reduce((e, o) => Math.min(e, pip(o, x, y) ? 0 : off(o, x, y) * 6), 1e9); if (d > 21) far += l / m; if (d > 5) near += l / m; } }); return { far, near }; } }'''
+@test('SR88', 'A soft edge for an opening in a ceiling: one number on the room that is open to below. The slab stays one closed solid, square where the stair arrives; emptied, it is square again')
+def _(a):
+    free(a); lvl(a, 1); a.tool('wall'); a.tile('Guard (low wall)')
+    for q in ((6, 2), (34, 2), (34, 30.5), (6, 30.5), (6, 2)): a.click(*q)
+    a.key('Escape'); a.key('Escape'); a.click(10, 12); o = {'only for a room that is open': a.p.locator('.ctx #rmE').count() == 0}; a.p.click('.ctx #rmO'); a.w(500); v0 = a.ev(SLAB1); e = a.p.locator('.ctx #rmE'); e.fill('4in'); e.press('Enter'); a.w(500); v1 = a.ev(SLAB1); a.shot('SR88'); each = 16 * (1 - math.pi / 4); got = v0['vol'] - v1['vol']
+    o['a quarter round, 4 in'] = v1['closed'] and .97 * each * v0['far'] < got < 1.01 * each * v0['near'] and v0['far'] > 300 or [got, each * v0['far'], each * v0['near']]; o['kept with the room'] = [r.get('soft') for r in a.st('rooms').values() if r.get('open')] == [4]; e = a.p.locator('.ctx #rmE'); e.fill('90in'); e.press('Enter'); a.w(300); o['too big is refused'] = [r.get('soft') for r in a.st('rooms').values() if r.get('open')] == [4]; in3(a); a.w(500); a.shot('SR88-3d'); a.p.click('#sPlan') if a.p.is_visible('#sPlan') else None; a.w(300)
+    a.key('Meta+z'); a.w(400); v2 = a.ev(SLAB1); o['undone, it is square'] = near(v2['vol'], v0['vol'], 1e-6); return yes(o)
+
+@test('SR89', 'The end of a side wall can be soft: its top rolls over in one round shoulder. It is one closed solid, a little smaller than with a round end, and touches nothing it did not touch')
+def _(a):
+    free(a, make='Sculpted'); W = "async () => { const D = await import('/src/stairdraw.js'), L = await import('/src/loft.js'), S = D.solidsFor(__rg.A.stairs[0]).filter((q) => q.id.startsWith('side:r')); return { n: S.length, closed: S.every((q) => L.closed(q.mesh)), vol: S.reduce((s, q) => s + L.volume(q.mesh), 0) }; }"; st = one_st(a); k = st['id']; sd = st['build'].get('side') or {}
+    if not sd.get('r'): return False, f'this make has no side wall: {st["build"]}'
+    v0 = a.ev(W); a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(200); a.p.click('#sMoreSet'); a.w(300); a.p.click('.stg-h[data-g="Right side"]'); a.w(250); s = a.p.locator('.ctx .stg').get_by_label('End', exact=True).last; s.select_option(label='Soft'); a.w(800); v1 = a.ev(W); a.shot('SR89')
+    o = {'kept': one_st(a)['build']['side']['r'].get('end') == 'soft', 'closed': v1['closed'] and v1['n'] == v0['n'], 'a little less': .9 * v0['vol'] < v1['vol'] < v0['vol'] - 5 or [v0, v1], 'sound': sound(a) == [] or sound(a)}; a.key('Escape'); a.key('Escape'); in3(a); a.w(700); a.shot('SR89-3d'); return yes(o)
+
+@test('SR100', 'A stair is checked against the shapes that are drawn, and the stairs of the other levels are checked as well: what is wrong there is said with the name of its level, and one tap goes there')
+def _(a):
+    free(a); a.key('Escape'); a.key('Escape'); o = {'nothing is wrong': sound(a) == [] or sound(a)}; a.tool('shape'); rect(a, (17, 21), (21, 27)); typed(a, "3'"); a.w(300); L = sound(a); o['a solid in its way'] = any('passes through a solid' in m for m in L) and any('clear height under a solid' in m for m in L) or L; n0 = a.ev('__rg.lv.activeLevel(__rg.project).name'); a.key('Escape'); a.key('Escape'); lvl(a, 1); a.w(300); a.p.wait_for_function("() => !__rg.studio.api.pull.checking", timeout=60000); a.w(300)
+    M = a.ev('__rg.A.checks.filter((c) => c.made).map((c) => [c.msg, c.elsewhere || null])'); o['said on the level above, all of it'] = [m[0] for m in M] == [f'{n0}: {m}' for m in L] and all(m[1] for m in M) or M; a.tool('check'); a.w(400); go = a.p.locator('.tac [aria-label="The next one"]'); go.click(); a.w(500); a.shot('SR100')
+    for _ in range(6):
+        if a.ev('__rg.lv.activeLevel(__rg.project).name') == n0 or not go.is_visible(): break
+        go.click(); a.w(500)
+    o['one tap goes there'] = a.ev('__rg.lv.activeLevel(__rg.project).name') == n0; a.key('Escape'); a.key('Escape')
+    s = list(a.st('shapes'))[0]; a.ev(f"(__rg.studio.api.select(['{s}']), 0)"); a.w(150); a.key('Delete'); a.w(500); o['taken away, all is well'] = sound(a) == [] or sound(a); return yes(o)
+
+
+@test('SR101', '3D asked for before it has loaded is not refused: it says it is loading, and opens by itself')
+def _(a):
+    held = []; f = lambda r: held.append(r); a.ctx.route('**/src/view3d.js*', f)
+    try:
+        a.reset(ROOM); o = {'it is on its way': len(held) > 0}; a.key('3'); a.w(300); o['not there yet, and it says so'] = not a.ev('__rg.ui.in3d') and 'opens by itself' in a.ev("document.body.innerText"); held[-1].continue_(); a.p.wait_for_function('() => __rg.ui.in3d && !!__rg.v3d', timeout=60000); a.w(600); a.shot('SR101'); o['it opened'] = a.p.is_visible('#view3d canvas')
+    finally: a.ctx.unroute('**/src/view3d.js*', f)
+    a.key('3'); a.w(400); o['and closes as ever'] = not a.ev('__rg.ui.in3d'); return yes(o)
+
 # ---- on paper, by finger, old files (src/paper.js, src/finger.js): SR90 to SR99 ----
 STAIRS = ROOT / 'docs/geometry/examples/stairs'
 def drawing(a, name, **k):      # opens a drawing from a file, as "Open a file" does
@@ -1905,6 +1986,7 @@ def t(a):
     for size in ((1440, 900), (820, 1180), PHONE):
         a.reset([], size=size); a.p.set_input_files('input[type=file]', str(STAIRS / '01-benchmark-to-code.stroom.json')); a.p.wait_for_function("() => Object.keys(__rg.state.stairs || {}).length > 0"); a.w(500); L = a.ev("Object.values(__rg.state.walls).flatMap(w => [__rg.toScreen(w.x1, w.y1), __rg.toScreen(w.x2, w.y2)])"); o[f'{size[0]} wide'] = all(0 < x < size[0] and 50 < y < size[1] - 70 for x, y in L) or L[:3]
     a.shot('SR97'); return yes(o)
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

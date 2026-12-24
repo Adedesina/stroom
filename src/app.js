@@ -19,7 +19,7 @@ import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary } from './lifts.js';
 import { planned, whenReady } from './stairdraw.js';
-import { StairPull, treadSet, widthSet } from './stairpull.js';
+import { StairPull, treadSet, widthSet, shapesNear } from './stairpull.js';
 import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, landingRuns, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
@@ -43,6 +43,9 @@ import { withOffset } from './shapeoffset.js';
 import { PX, pngOf, give, isBlank, onSheet, printing } from './paper.js';
 import { finger, reach, slop, held, say as said } from './finger.js';
 import { footOf, offFoot, carving, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
+import { isGrown, treeSolids } from './trees.js';
+import { stackIs } from './standing.js';
+import { SOFT } from './softedge.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
 // no tint = nothing wrong. Never green: absence of a problem is not proof of a good plan (the soft rules are still marked recalled, to verify).
@@ -153,7 +156,10 @@ function recompute({ keepForks = false } = {}) {
 let passingT = 0; const passingLater = () => { clearTimeout(passingT); if (api.busy() || pull.p3 || studio?.tray?.knobs?.some((k) => k.held)) { passingT = setTimeout(passingLater, 300); return; } passing(); renderAll(); };
 function passing() {
   if (!pull) return; const was = A.checks.filter((c) => c.made), i = stack ? stack.cur + 1 : 0, up = stack?.levels[i]; let open = null;
-  const W = pull.warnings((A.stairs || []).filter((p) => !p.lift), state, (pl) => StairPull.around(pl, up && { fp: up.fp, geo: up.geo, clear: up.height - up.over, openings: (open ||= wellsOf(stack.levels))[i], kind: (id) => levelState(up.id).walls[id]?.kind }, curOver()), passingLater);
+  // each stair with the floor above it, the guards and walls there, and the shapes drawn on both levels. The stairs of the other levels are asked about as well
+  const near = (st, j) => { const up = stack?.levels[j + 1], S = [...shapesNear(st), ...(up ? shapesNear(up.id === project.activeLevel ? state : levelState(up.id), stack.levels[j].height) : [])]; return (pl) => StairPull.around(pl, up && { fp: up.fp, geo: up.geo, clear: up.height - up.over, openings: (open ||= wellsOf(stack.levels))[j + 1], kind: (id) => (up.id === project.activeLevel ? state : levelState(up.id)).walls[id]?.kind }, stack ? stack.levels[j].over : curOver(), S); };
+  const more = (stack?.levels || []).flatMap((l, j) => (j === stack.cur || !(l.stairPlans || []).some((p) => p.build) ? [] : [{ level: { id: l.id, name: l.name }, stairs: l.stairPlans.filter((p) => !p.lift && p.from == null), state: levelState(l.id), ctxOf: near(levelState(l.id), j), over: l.over }]));
+  const W = pull.warnings((A.stairs || []).filter((p) => !p.lift), state, near(state, stack ? stack.cur : 0), passingLater, more);
   if (!W.length && !was.length) return; A.checks = [...A.checks.filter((c) => !c.made), ...W]; A.hard += W.length - was.length; A.counts.geometry += W.length - was.length;
 }
 
@@ -275,11 +281,13 @@ function stack3d() {
     levels: stack.levels.map((l, i) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, over: l.over, clear: l.height - l.over, st: i === stack.cur ? sx : levelState(l.id), A: i === stack.cur ? null : cutOf(l, i), stairs: l.stairPlans || [], lifts: (l.lifts || []).filter((x) => x.from === i) })) };
 }
 // What the drawings on the sheet are made from (built.js): this level, or all of them, each on its slab. Kept until something changes
-const models = new WeakMap();
+const models = new WeakMap(), treeIn = (st) => (p) => (isGrown(p.f) ? treeSolids(p, st) : null);
+// what stands over and under each level: for the trees and for soft edges (standing.js)
+stackIs(() => { if (!stack?.slabs) return null; const now = current(); return { cur: stack.cur, slabs: stack.slabs, roof: stack.roof, levels: stack.levels.map((l, i) => { const st = i === stack.cur ? now.s : levelState(l.id); return { st, elev: l.elev, height: l.height, clear: l.height - l.over, slab: l.slab, geo: i === stack.cur ? now.A?.geo : l.geo || l.A?.geo, stairs: i === stack.cur ? now.A?.stairs : l.stairPlans, furn: st.furn }; }) }; });
 ui.model = (LA) => {
   const sx = current().s; if (!BUILT || !LA?.geo || (!LA.geo.walls.size && !bodiesOf(sx).length)) return null; const all = !!ui.secAll && !!stack?.slabs, key = `${all}`, by = models.get(LA) || models.set(LA, new Map()).get(LA), ids = stack?.slabs || null; const had = by.get(key); if (had && had.slabs === ids) return had;
-  const parts = []; let whole = true; if (!stack?.slabs) { const q = partsOf(LA, { clearIn: sx.clearH ?? null, carve: carving(sx, LA.geo, sx.clearH ?? null) }); if (!q) return null; parts.push(...q); }
-  else { const S = stack3d(), n = S.levels.length, floor = all ? 0 : S.levels[S.cur].elev; S.levels.forEach((l, i) => { if (!all && i !== S.cur) return; const L_ = i === S.cur ? LA : l.A; if (!L_) return; const slab = [[S.slabs[i] || [], -l.slab, 0, 'slab']]; if (i === n - 1) slab.push([S.roof || [], l.clear, l.height, 'roof']); else if (!all) slab.push([S.slabs[i + 1] || [], l.clear, l.height]); const q = partsOf(i === S.cur ? L_ : { ...L_, stairs: l.stairs, stairsIn: S.levels[i - 1]?.stairs || [] }, { base: l.elev - floor, clearIn: l.clear, slab: slab.filter((q) => q[0].length && q[2] > q[1]), carve: carving(l.st, L_.geo, l.clear) }); if (!q) { whole = false; return; } parts.push(...q); }); }
+  const parts = []; let whole = true; if (!stack?.slabs) { const q = partsOf(LA, { clearIn: sx.clearH ?? null, carve: carving(sx, LA.geo, sx.clearH ?? null), tree: treeIn(sx) }); if (!q) return null; parts.push(...q); }
+  else { const S = stack3d(), n = S.levels.length, floor = all ? 0 : S.levels[S.cur].elev; S.levels.forEach((l, i) => { if (!all && i !== S.cur) return; const L_ = i === S.cur ? LA : l.A; if (!L_) return; const slab = [[S.slabs[i] || [], -l.slab, 0, 'slab']]; if (i === n - 1) slab.push([S.roof || [], l.clear, l.height, 'roof']); else if (!all) slab.push([S.slabs[i + 1] || [], l.clear, l.height]); const q = partsOf(i === S.cur ? L_ : { ...L_, stairs: l.stairs, stairsIn: S.levels[i - 1]?.stairs || [] }, { base: l.elev - floor, clearIn: l.clear, slab: slab.filter((q) => q[0].length && q[2] > q[1]), carve: carving(l.st, L_.geo, l.clear), tree: treeIn(l.st) }); if (!q) { whole = false; return; } parts.push(...q); }); }
   if (!parts.length || !whole) return null; const box = parts.reduce((b, p) => p.mesh.v.reduce((q, [x, y]) => [Math.min(q[0], x), Math.min(q[1], y), Math.max(q[2], x), Math.max(q[3], y)], b), [Infinity, Infinity, -Infinity, -Infinity]), m = { parts, box, slabs: ids, tall: Math.max(...parts.map((p) => p.mesh.v.reduce((a, v) => Math.max(a, v[2]), 0))) }; by.set(key, m); return m;
 };
 function switchLevel(id) {
@@ -2112,7 +2120,7 @@ function roomCard() {
     <div class="props"><label>Name<input id="rmN" type="text" maxlength="40" value="${esc(t.name || '')}" placeholder="${esc(r.name)}"></label>
       <label class="wide">Use<select id="rmU"><option value="">From what is in it</option>${USE_GROUPS.map((g) => `<optgroup label="${g}">${USES.filter((x) => x.group === g).map((x) => `<option ${x.name === t.use ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
     ${r.people && !r.open ? `<p class="muted">${r.people} people at ${u.load} sf each<small>${esc(u.basis)}. Counted on the area inside the walls.</small></p>` : ''}
-    ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button>`}${lv.activeLevel(project).index === lv.levelList(project).length - 1 ? `${ground ? '<div class="row opts">' : ''}<button id="rmS" class="${t.sky ? 'on' : ''}" title="Takes the roof off over this room: a skylight, an open court">Open to the sky</button></div>` : ground ? '' : '</div>'}`;
+    ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button>`}${lv.activeLevel(project).index === lv.levelList(project).length - 1 ? `${ground ? '<div class="row opts">' : ''}<button id="rmS" class="${t.sky ? 'on' : ''}" title="Takes the roof off over this room: a skylight, an open court">Open to the sky</button></div>` : ground ? '' : '</div>'}${t.open && !ground ? `<div class="props"><label class="wide" title="The ceiling below turns up into the opening in a round this big. Empty: a square edge">Soft edge<input id="rmE" type="text" value="${t.soft ? esc(fmtIn(t.soft)) : ''}" placeholder="none"></label></div>` : ''}`;
 }
 function wireRoomCard(el) {
   el.querySelectorAll('[data-room]').forEach((b) => (b.onclick = () => { const r = A.rooms[+b.dataset.room]; ui.roomPt = [r.label.x, r.label.y]; renderPanel(); $('rmN')?.focus(); }));
@@ -2121,6 +2129,7 @@ function wireRoomCard(el) {
   num2($('rmN'), (v) => set({ name: v.trim().slice(0, 40) }, v.trim() ? `Named a room ${v.trim().slice(0, 40)}` : 'Cleared a room name'));
   $('rmU').onchange = (e) => set({ use: e.target.value }, e.target.value ? `${r.name}: use set to ${e.target.value}` : `${r.name}: use cleared`);
   if ($('rmO')) $('rmO').onclick = () => set({ open: !r.said?.open }, r.said?.open ? `${r.name}: floor put back` : `${r.name}: open to below`);
+  num2($('rmE'), (v) => { const n = v.trim() ? lenIn(v) : 0; if (n == null || (n && (n < SOFT[0] || n > SOFT[1]))) return toast('Type how big the round is, from 1/2 in to 24 in'); set({ soft: n || null }, n ? `${r.name}: soft edge, ${fmtIn(n)}` : `${r.name}: square edge`); });
   if ($('rmS')) $('rmS').onclick = () => set({ sky: !r.said?.sky }, r.said?.sky ? `${r.name}: roof put back` : `${r.name}: open to the sky`);
 }
 // what the wall and arc tools draw: shown only while one of them is in hand
@@ -2407,7 +2416,7 @@ $('sunPlay').onclick = () => {
 function toggle3D() {
   ui.in3d = !ui.in3d;
   $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('bWhole').hidden = !ui.in3d; $('bExp').hidden = !ui.in3d; showInk();
-  shapes.number(''); if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bWhole').hidden = true; $('bExp').hidden = true; showInk(); toast('3D is still loading, try again'); return; } } else { v3d?.clear(); v3d?.hide(); } if (ui.in3d) { shapes.mount($('view3d')); pull.mount($('view3d')); }
+  shapes.number(''); if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bWhole').hidden = true; $('bExp').hidden = true; showInk(); toast(soon3D ? '3D is loading. It opens by itself' : '3D could not be loaded. Open this page again'); if (soon3D) soon3D = 'wanted'; return; } } else { v3d?.clear(); v3d?.hide(); } if (ui.in3d) { shapes.mount($('view3d')); pull.mount($('view3d')); }
   renderAll(); if (ui.in3d && elevFace) v3d.face(...elevFace); showInk();
 }
 // standing inside (inside.js): the building whole and not cut open while one is in it, and as it was when one comes out
@@ -2416,7 +2425,7 @@ function standIn(on) {
   if (!v3d || !ui.in3d) return; v3d.busy = () => !!shapes.open; v3d.letOut = () => standIn(false); v3d.inside = (is, say) => { if (!is && wasSeen) { [ui.whole, ui.cut] = wasSeen; wasSeen = null; for (const [b, k] of [['bWhole', 'whole'], ['bCut', 'cut']]) $(b).classList.toggle('on', ui[k]); setTimeout(renderAll); } if (v3d.says !== say || !is) { v3d.says = say; studio?.sync(); } };
   if (on) { wasSeen ||= [ui.whole, ui.cut]; ui.whole = true; ui.cut = false; $('bWhole').classList.add('on'); $('bCut').classList.remove('on'); renderAll(); } v3d.stand(on);
 }
-let create3DLazy = () => null;
+let create3DLazy = () => null, soon3D = 'loading';      // asked for before it is there, 3D opens as soon as it is
 $('b3d').onclick = toggle3D;
 $('bCut').onclick = () => { ui.cut = !ui.cut; $('bCut').classList.toggle('on', ui.cut); renderAll(); };
 $('bWhole').onclick = () => { ui.whole = !ui.whole; $('bWhole').classList.toggle('on', ui.whole); renderAll(); if (ui.whole && ui.in3d && v3d && !v3d.whole()) v3d.frame(); };
@@ -2544,7 +2553,7 @@ const api = {
   turns: (k) => (k === 'U' && turnsFor(curHeight()) > 1 ? { turns: turnsFor(curHeight()) } : {}), rise: curHeight, above: () => { const L = lv.levelList(project); return L[L.findIndex((l) => l.id === project.activeLevel) + 1]?.name || null; }, stairPlan: (q, set) => { const own = q && (q.build || q.runs?.some((r) => r.line)) && current().A.stairs?.find((x) => x.id === q.id), pl = own || stairPlan({ ...stairDefaults(), ...(ui.stairLast || {}), turns: turnsFor(curHeight()), x: 0, y: 0, a: 0, ...(q || {}), id: 'section', ...set }, curHeight(), curOver()); return { risers: pl.n, R: pl.R }; }, stairText: (id) => { const pl = (current().A.stairs || []).find((x) => x.id === id); return pl ? `${pl.n} steps, ${Math.round(pl.R * 100) / 100}″ up${pl.shape === 'runs' ? `, ${pl.flights.length} run${pl.flights.length > 1 ? 's' : ''}` : ''}` : ''; }, liftText: (q) => liftSummary(q),
   lens: (set) => { if (Object.entries(set).every(([k, v]) => !!ui.lens[k] === !!v)) return; for (const [k, v] of Object.entries(set)) { ui.lens[k] = v; document.querySelector(`[data-lens="${k}"]`)?.classList.toggle('on', v); } recompute({ keepForks: !('code' in set) }); }, keepCode: () => localStorage.setItem('stroom-code', ui.lens.code ? 'on' : 'off'), sunMoved: () => { A = analyze(state, aopts()); paint(); },
   reached: (inches) => { const n = A.navAt(inches), R = A.rooms.filter((r) => !r.out && r.area >= 6 && !r.open && r.tag !== 'Shaft'); if (!n || !n.order.length) return null; const on = new Set(); for (let c = 0; c < n.cover.length; c++) if (n.cover[c]) on.add(A.roomOf[c]); const miss = R.filter((r) => !on.has(r.id)).map((r) => r.name); return { n: R.length - miss.length, of: R.length, miss }; },
-  goTo: (c) => { const id = c.furn || c.stair || c.shape; if (id && entity(id)) selectIds([id]); else selectIds([]); const at = c.at && px([c.at.x, c.at.y]), E = edges(); if (at && (at[0] < E.L || at[1] < E.top || at[0] > cv.clientWidth - E.R || at[1] > cv.clientHeight - E.bot)) { view.ox += (E.L + cv.clientWidth - E.R) / 2 - at[0]; view.oy += (E.top + cv.clientHeight - E.bot) / 2 - at[1]; } flashFor(c.key); clearTimeout(api.fl); api.fl = setTimeout(() => flashFor(null), 1600); }, flash: (k) => { if (ui.flash !== k) { clearTimeout(api.fl); flashFor(k); } },
+  goTo: (c) => { if (c.elsewhere && c.elsewhere !== project.activeLevel) { switchLevel(c.elsewhere); return; } const id = c.furn || c.stair || c.shape; if (id && entity(id)) selectIds([id]); else selectIds([]); const at = c.at && px([c.at.x, c.at.y]), E = edges(); if (at && (at[0] < E.L || at[1] < E.top || at[0] > cv.clientWidth - E.R || at[1] > cv.clientHeight - E.bot)) { view.ox += (E.L + cv.clientWidth - E.R) / 2 - at[0]; view.oy += (E.top + cv.clientHeight - E.bot) / 2 - at[1]; } flashFor(c.key); clearTimeout(api.fl); api.fl = setTimeout(() => flashFor(null), 1600); }, flash: (k) => { if (ui.flash !== k) { clearTimeout(api.fl); flashFor(k); } },
   footprint: () => (stack?.levels?.[0]?.fp?.length ? stack.levels[0].fp : A?.geo ? lv.footprint(A.geo) : []),      // the ground floor's outline, plan squares
   see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, play: () => pick('play'), fork: doFork,
@@ -2587,7 +2596,7 @@ function placeLenses() {
 window.addEventListener('resize', () => { placeLenses(); fit(); renderAll(); v3d?.resize(); });
 placeLenses(); new ResizeObserver(placeLenses).observe(document.querySelector('.tr'));
 
-import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d'), SS); }).catch(() => { create3DLazy = () => null; });
+import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d'), SS); const wanted = soon3D === 'wanted'; soon3D = null; if (wanted && !ui.in3d && !elev) toggle3D(); }).catch(() => { create3DLazy = () => null; soon3D = null; });
 
 catalog = catalogPanel(arm);
 try { ui.project = localStorage.getItem('stroom-project') === 'open'; } catch (e) { /* closed */ }

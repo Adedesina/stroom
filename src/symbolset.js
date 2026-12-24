@@ -96,6 +96,7 @@ export const SYMBOLS = {
   tree_round: S('block', 'Round-crowned tree', 240, 240, 0, 'Outside', 'Trees', 'street tree deciduous crown canopy', ['tree', { kind: 'round' }], { note: CROWN }),
   tree_oak: S('block', 'Oak', 480, 480, 0, 'Outside', 'Trees', 'large deciduous shade tree crown canopy', ['tree', { kind: 'broad', seed: 31, lobes: 13 }], { note: CROWN }),
   tree_maple: S('block', 'Maple', 360, 360, 0, 'Outside', 'Trees', 'deciduous shade tree crown canopy', ['tree', { kind: 'maple' }], { note: CROWN }),
+  tree_acer: S('block', 'Japanese maple', 168, 168, 0, 'Outside,Living', 'Trees', 'acer palmatum multi stem indoor courtyard atrium crown', ['tree', { kind: 'acer' }], { note: CROWN }),
   tree_linden: S('block', 'Linden', 300, 300, 0, 'Outside', 'Trees', 'lime basswood street tree crown', ['tree', { kind: 'linden' }], { note: CROWN }),
   tree_willow: S('block', 'Weeping willow', 420, 420, 0, 'Outside', 'Trees', 'weeping tree water crown', ['tree', { kind: 'willow' }], { note: CROWN }),
   tree_cypress: S('block', 'Italian cypress', 48, 48, 0, 'Outside', 'Trees', 'columnar evergreen narrow', ['tree', { kind: 'cypress' }], { note: CROWN }),

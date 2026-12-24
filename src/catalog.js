@@ -69,6 +69,8 @@ export function place(f) {
       hard: hc > 0 ? toWorld(...local(z.side, hc)) : null,
       soft: sc > hc ? toWorld(...local(z.side, sc)) : null };
   });
+  // a grown tree stands on its trunk: what it may not stand on, or in, is judged there, not under its crown
+  const foot = f.grown ? { x: Math.floor(fp.x + fp.w / 2 - 0.5), y: Math.floor(fp.y + fp.h / 2 - 0.5), w: 2, h: 2 } : null;
   // true-size drawing rectangle (inches -> cells), anchored like the footprint
   const tw = Win / 6, td = Din / 6;
   const draw = r % 2 ? { x: f.x, y: f.y, w: td, h: tw } : { x: f.x, y: f.y, w: tw, h: td };
@@ -78,5 +80,5 @@ export function place(f) {
     const [fx, fy] = T(Wc / 2, 3), [ox, oy] = T(0, 0), [gx, gy] = T(0, 1);
     face = { x: f.x + fx, y: f.y + fy, gx: gx - ox, gy: gy - oy };
   }
-  return { def, art: art ? art.art : null, fp, zones, flat: def.h === 0, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
+  return { def, art: art ? art.art : null, fp, foot, zones, flat: def.h === 0, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
 }

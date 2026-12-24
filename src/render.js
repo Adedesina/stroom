@@ -13,6 +13,7 @@ import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 import { scaleBar, foot } from './paper.js';
+import { isGrown, treeOf, marksOf } from './trees.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
@@ -28,7 +29,9 @@ const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: hexStr(L.paper), floo
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 let FACE = MONO;      // the Studio writes everything in one face
 
+let stateNow = null;      // what is being drawn: a tree stands on its shapes
 export function draw(cv, view, s, A, ui) {
+  stateNow = s;
   const g = cv.getContext('2d'), dpr = ui.print?.dpr || window.devicePixelRatio || 1;
   const Wpx = cv.clientWidth, Hpx = cv.clientHeight;
   if (cv.width !== Wpx * dpr || cv.height !== Hpx * dpr) { cv.width = Wpx * dpr; cv.height = Hpx * dpr; }
@@ -541,7 +544,8 @@ let fine = false; export const setFine = (on) => { fine = on; if (on) { FACE = S
 export const artOf = (p) => p.art || (fine && p.f ? ((k) => (k ? SYMBOLS[k]?.art || [k] : null))(FINE[p.f.type] || (p.f.type === 'block' ? FINE[p.f.name] : null)) : null);
 // the drawing of a piece: in the Studio the marks (marks.js), each tree grown from its own id; elsewhere the detailed symbol (symbols.js)
 const seedFor = (p) => (p.f?.id && p.f.id !== 'thumb' ? seedOf(p.f.id) : 0);
-const linesOf = (p, art) => (fine ? markOf(art, p.win, p.din, seedFor(p)) : symbolOf(art, p.win, p.din));
+const grownMarks = (p) => { const M = marksOf(treeOf(p, stateNow).T, p.win, p.din); return p.flip ? M.map((q) => ({ ...q, p: q.p.map(([u, v]) => [p.win - u, v]), ...(q.dot ? { dot: [p.win - q.dot[0], q.dot[1], q.dot[2]] } : {}) })) : M; };      // a tree is never the wrong way round
+const linesOf = (p, art) => (fine && isGrown(p.f) ? grownMarks(p) : fine ? markOf(art, p.win, p.din, seedFor(p)) : symbolOf(art, p.win, p.din));
 /** In the Studio, the art a placed piece is drawn and lifted from; null when it is a plain box. */
 export const furnArt = (p) => (fine ? artOf(p) : null);
 // the box a piece takes up as it is drawn, chairs and all, in cells
