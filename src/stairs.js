@@ -15,6 +15,7 @@
 import { RULES } from './rules.js';
 import { intersect, ringArea, union } from './walls.js';
 import { liftPlan } from './lifts.js';
+import { escPlan } from './escalator.js';
 
 const CELL = 6;
 export const SHAPES = [['straight', 'Straight'], ['L', 'L, quarter landing'], ['U', 'U, half landing']];
@@ -33,6 +34,7 @@ export const turnsFor = (rise, maxR = RULES.stairRiser.value) => { const n = Mat
 // slab: how thick the floor above is (in)
 export function stairPlan(st, rise, slab = RULES.slabDepth.value, opts = {}) {
   if (st.shape === 'lift') return liftPlan(st);
+  if (st.shape === 'escalator') return escPlan(st, rise, slab);
   if (st.shape === 'runs') return runsPlan(st, rise, opts);
   const maxR = st.riser || RULES.stairRiser.value, n = Math.max(2, Math.ceil(rise / maxR - 1e-9)), R = rise / n;
   const T = st.tread / CELL, Wd = st.width / CELL, hw = Wd / 2, s = st.side < 0 ? -1 : 1;
@@ -339,7 +341,7 @@ export function flightProfile(n, R, T, waist = 6) {
 }
 // an existing stair of fixed shape as runs, so it can be edited run by run (the shape it had stays the same)
 export function asRuns(st, rise) {
-  if (st.shape === 'runs' || st.shape === 'lift') return null; const pl = stairPlan(st, rise); if (pl.turns > 1) return null;
+  if (['runs', 'lift', 'escalator'].includes(st.shape)) return null; const pl = stairPlan(st, rise); if (pl.turns > 1) return null;
   const U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]], loc = (p) => { const d = [p[0] - st.x, p[1] - st.y]; return [d[0] * U[0] + d[1] * U[1], d[0] * V[0] + d[1] * V[1]]; };
   const runs = [{ a: 0, b: 0, d: 0, n: pl.flights[0] }];
   if (pl.flights.length > 1) {

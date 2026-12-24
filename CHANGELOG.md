@@ -1,5 +1,13 @@
 # Changelog
 
+## Not released yet · escalators
+- **Escalator** is a new tile in Lifts. Click the middle of its lower end, then the way it climbs. It climbs to the next level, and its length follows from the height between the two floors.
+- Choose steps 24, 32 or 40 in wide, a slope of 30° or 27.3°, and whether it runs up or down. You can change each of them later.
+- It opens the floor above where people need headroom, and the floor it stands on for its pit. Truss, pit, bends and widths come from a maker's published planning guide.
+- The plan shows the steps, the combs, the handrails and an arrow the way it runs. In 3D and in the section you see its real parts: truss, steps, floor plates, glass, handrails and pit. A wall seen square on shows an escalator that runs along it.
+- Stroom says when a wall, a stair or a lift stands in its way, or when it has no floor at one end. Nothing is stopped or moved.
+- Escalators go into the IFC file as escalators, with their real parts. The pit sizes go along as numbers.
+
 ## Not released yet · garage doors
 - **Garage door** is a new tile in Opening, next to Door, Window and Arch. Choose how it opens: **sectional** (panels that run back under the ceiling), **roll-up** (a curtain that rolls onto a barrel) or **swing-up** (one leaf that tilts out and up). Then click a wall.
 - It starts at 9 ft by 7 ft. Turn the knobs or type its width and height. You can change how it opens, or which side it opens into, at any time.

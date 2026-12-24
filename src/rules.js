@@ -81,6 +81,11 @@ export const RULES = {
   garageSize:    { value: 108, height: 84, text: 'A garage door for one car starts at 9 ft wide and 7 ft high', source: 'usual US sizes, recalled', status: 'recalled, to verify' },
   garageDrawn:   { value: 2, leaf: 2, section: 21, curtain: 1, lap: 1.2, track: 3.5, text: 'Parts of a garage door drawn at a usual size: a 2 in leaf in sections of at most 21 in, a 1 in curtain, 2 in tracks', source: 'Stroom drawing sizes; the 30 mm a swing-up leaf laps its opening each side is from the B&D guide. Not for ordering', status: 'drawing size, not from a maker' },
   garageRoom:    { value: 0, text: 'A garage door needs free room over it, beside it and behind it to open', source: 'the maker\'s figures for its kind, above', status: 'worked out from the drawing' },
+  // Escalators (2026-12-24). lower, upper: from each end to the bend; depth: the truss; pit, pitDepth: what it needs in the floor at its lower end
+  escalator:     { value: 30, angles: [30, 27.3], flat: 2, lower: 87, upper: 98, radius: 41.3, depth: 41.3, pit: 169.3, pitDepth: 45.3, head: 84, most: 590.5, widths: { 24: { truss: 44.5, pit: 46.9 }, 32: { truss: 52.4, pit: 54.7 }, 40: { truss: 60.2, pit: 62.6 } }, text: 'Escalator at 30° or 27.3° with two flat steps at each end: 7 ft 3 in to the lower bend, 8 ft 2 in to the upper one, a truss 3 ft 5 in deep, a pit 14 ft 1 in long and 3 ft 9 in deep, 7 ft clear over its steps, for a climb up to 49 ft 2½ in', source: 'TK Elevator, escalator and moving walk planning guide, page 10 (velino), read 24 Dec 2026', status: 'read in the maker\'s guide' },
+  escalatorDrawn: { value: 16, step: 16, hand: 39, newel: 16, turn: 15, rail: 4, glass: 0.4, deck: 3, gap: 0.5, plate: 1, text: 'Parts of an escalator drawn at a usual size: steps 16 in apart, a handrail 39 in over them, a 3 in deck beside them', source: 'handrail and newel measured off the drawing in the TK Elevator guide, its ⅜ in glass read there; the step pitch is recalled. Not for ordering', status: 'drawing size, to verify with the maker' },
+  escalatorRise: { value: 590.5, text: 'This kind of escalator climbs up to 49 ft 2½ in (15 m)', source: 'TK Elevator, escalator and moving walk planning guide, page 10 (velino), read 24 Dec 2026', status: 'read in the maker\'s guide' },
+  escalatorRoom: { value: 0, text: 'An escalator needs the floor it stands on, the floor it arrives at, and nothing in its way', source: 'the drawing itself', status: 'worked out from the drawing' },
   // How a lift is driven (2026-12-24): the room each kind needs round its car. All from published planning sheets, read 24 Dec 2026.
   //   wide, deep   the shaft's clear inside over the car's clear inside     pit   below the lowest floor
   //   over         from the top floor it serves to the shaft's ceiling, or to the machine room's floor
@@ -103,7 +108,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'garageRoom'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'garageRoom', 'escalatorRoom'];
 const NOTES = ['liftTravel', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 

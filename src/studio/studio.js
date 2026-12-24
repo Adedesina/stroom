@@ -22,6 +22,7 @@ import { Shelf } from './shelf.js';
 import { LOOKS, lookOf, wear } from './mist.js';
 import { Find } from './find.js';
 import { isLift } from '../lifts.js';
+import { isEsc } from '../escalator.js';
 import { SelectTray, WallTray, OpeningTray, StairTray, LiftTray, TurnTray, LightTray, CheckTray, ViewTray, HistoryTray } from './trays.js';
 Object.assign(ICONS, {
   alone: { t: 'Only the drawing', c: 'M3.5 4.5h17v15h-17z', d: 'M8 16h8', f: 1 }, solid: { t: 'Solid panels', c: 'M6 8.5h12v7H6z', s: 'M2.5 5.5H21.5M2.5 12H6M18 12h3.5M2.5 18.5h19', f: 1 },
@@ -34,7 +35,7 @@ Object.assign(ICONS, {
 export const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.500" y="3.500" width="17" height="17"/><path d="M12.500 3.500v6.200M12.500 15v5.500M3.500 12.200H9"/></g></svg>';
 export const PAPER = '#ecebe8';
 const TOOLS = [['select', 'Select', 'select', 'V'], ['wall', 'Wall', 'wall', 'W'], ['opening', 'Opening', 'arch', 'O'], ['stairs', 'Stairs', 'stair', 'T'], ['lifts', 'Lifts', 'lift', 'U'], ['furniture', 'Furniture', 'sofa', 'P'], ['turn', 'Turn', 'rotate', 'M'], ['light', 'Light', 'sun', 'L'], ['check', 'Check', 'check', 'K']];
-const CLIMB = { stair: 'stairs', lift: 'lifts' };      // the tray each of these tools opens
+const CLIMB = { stair: 'stairs', lift: 'lifts', escalator: 'lifts' }, inLifts = (q) => isLift(q) || isEsc(q);      // the tray each of these tools opens
 const TRAY = { select: SelectTray, wall: WallTray, opening: OpeningTray, stairs: StairTray, lifts: LiftTray, turn: TurnTray, light: LightTray, check: CheckTray, view: ViewTray, history: HistoryTray };
 const TITLES = { site: 'Site', rooms: 'Rooms', level: 'This level', checks: 'Everything found', ideas: 'Suggestions', versions: 'Versions', all: '' };
 const LINES = new Set(['wall', 'arc', 'curve', 'circle']);
@@ -117,7 +118,7 @@ export class Studio {
   use(k, keep = false) {
     const S = this.api; this.shutMenu(); this.shutFind(); this.shutSheet(); if (k === 'furniture') return this.furnish(); if (this.trayK === k) { if (!keep) { if (k === 'opening' && this.mode === 'elev') return S.elev.close(); this.shutTray(); S.setTool('select'); this.sync(); } return; }
     if (k !== 'opening' && this.mode === 'elev') S.elev.close(); if (this.mode === 'axon' && k !== 'view' && k !== 'history') { this.shutTray(true); S.toggle3D(); }
-    if (S.placing) S.disarm(); this.open(k); if (k === 'wall' && !LINES.has(S.ui.tool) && !S.held('wall')) S.setTool('wall'); else if (k === 'stairs' || k === 'lifts') { const id = S.held('stair'); if (!id || isLift(S.now.stairs[id]) !== (k === 'lifts')) { if (id) S.select([]); S.setTool(k === 'lifts' ? 'lift' : 'stair'); } } else if (k !== 'wall' && S.ui.tool !== 'select') S.setTool('select'); this.sync();
+    if (S.placing) S.disarm(); this.open(k); if (k === 'wall' && !LINES.has(S.ui.tool) && !S.held('wall')) S.setTool('wall'); else if (k === 'stairs' || k === 'lifts') { const id = S.held('stair'); if (!id || inLifts(S.now.stairs[id]) !== (k === 'lifts')) { if (id) S.select([]); S.setTool(k === 'lifts' ? 'lift' : 'stair'); } } else if (k !== 'wall' && S.ui.tool !== 'select') S.setTool('select'); this.sync();
   }
   open(k) { this.shutTray(true); this.shutShelf(); this.trayK = k; const T = (this.tray = new TRAY[k](this)); this.trayP = this.panel(`tac tac-${k}`, 'text', [T.el], { label: T.name || TOOLS.find((t) => t[0] === k)?.[1], glass: { frost: 6, magnify: 2, grow: false } }); T.start?.(); T.sync(); T.ink(); this.lift(); this.stand(); if (k === 'check') this.api.paint(); if (k === 'opening') this.api.elev?.paint(); this.stood(); }
   shutTray(swap = false) { if (!this.trayP) return false; const k = this.trayK, T = this.tray; T.close(); this.drop(this.trayP); this.trayP = this.tray = this.trayK = null; if (!swap) { this.lift(true); this.sync(); } if (k === 'check') this.api.paint(); this.stood(); return true; }

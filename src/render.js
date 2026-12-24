@@ -118,8 +118,21 @@ export function draw(cv, view, s, A, ui) {
     if (say) fixed(say, X((a[0] + c[0]) / 2), Y((a[1] + c[1]) / 2), 9, INK, 600);
     g.restore();
   };
+  // an escalator: its truss, its floor plates and combs, its steps, and the two handrails; an arrow the way it carries people. On its own level
+  // the part above the cut is dashed; the level above shows what its opening shows
+  const drawEsc = (pl, up, ghost) => {
+    const CUT = 48, ring = (r) => poly(g, r, X, Y), seg = ([a, b]) => { g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); }; g.save(); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; const clip = up ? pl.outline : pl.wells[0]; ring(clip); g.fill();
+    if (!ghost && isSel(pl.id)) { ring(clip); g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); } g.save(); if (!up) { ring(clip); g.clip(); } g.strokeStyle = INK;
+    g.lineWidth = 0.7; for (const st of pl.steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); ring(st.poly); g.stroke(); } g.setLineDash([]); g.lineWidth = 0.8; for (const r of pl.rails2) { ring(r); g.stroke(); } g.lineWidth = 1.8; for (const c of pl.combs) seg(c); g.restore();
+    g.strokeStyle = INK; g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.4; ring(clip); g.stroke(); g.setLineDash([]);
+    const cut = up && pl.steps.find((st) => st.top > CUT); if (cut) { const [a, b, c, d] = [pl.outline[0], pl.outline[3], cut.poly[0], cut.poly[1]], k = (q, w, m) => [q[0] + pl.u[0] * w + (m[0] - pl.o[0]), q[1] + pl.u[1] * w + (m[1] - pl.o[1])], at = (c[0] - pl.o[0]) * pl.u[0] + (c[1] - pl.o[1]) * pl.u[1]; void d; g.lineWidth = 1.3; seg([k(pl.o, at - 1.5, a), k(pl.o, at + 1.5, b)]); }
+    // the arrow: on the steps this level sees, pointing the way it runs
+    const [p, q] = up ? [pl.path[0], pl.path[1]] : [pl.wells[0][0].map((_, i) => (pl.wells[0][0][i] + pl.wells[0][3][i]) / 2), pl.path[1]], L = up ? 0.42 : 0.92, s = [p[0] + (q[0] - p[0]) * 0.06, p[1] + (q[1] - p[1]) * 0.06], e = [p[0] + (q[0] - p[0]) * L, p[1] + (q[1] - p[1]) * L], [f, t] = pl.run === 'down' ? [e, s] : [s, e], an = Math.atan2(t[1] - f[1], t[0] - f[0]), h = Math.max(6, Math.min(11, S * 1.4));
+    g.lineWidth = 1.2; g.fillStyle = INK; seg([f, t]); g.beginPath(); g.moveTo(X(t[0]), Y(t[1])); g.lineTo(X(t[0]) - h * Math.cos(an - 0.4), Y(t[1]) - h * Math.sin(an - 0.4)); g.lineTo(X(t[0]) - h * Math.cos(an + 0.4), Y(t[1]) - h * Math.sin(an + 0.4)); g.closePath(); g.fill(); if (S > 2) { const o = up ? pl.outline[0].map((v, i) => (v + pl.outline[3][i]) / 2) : pl.arrive.mid, k = up ? -1.8 : 1.8; fixed(pl.run === 'down' ? 'DN' : 'UP', X(o[0] + pl.u[0] * k), Y(o[1] + pl.u[1] * k), 9, INK, 600); } g.restore();
+  };
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost, up); return; }
+    if (pl.esc) { drawEsc(pl, up, ghost); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;

@@ -15,6 +15,7 @@ import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
 import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
 import { liftMesh } from './liftparts.js';
+import { escMesh } from './escalator.js';
 import { garageMesh, GARAGE } from './garage.js';
 import { RULES } from './rules.js';
 import { DRIVES } from './lifts.js';
@@ -95,8 +96,10 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const furn = Object.keys(state.furn); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
   // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb
   // through is in the slab of the level above, and so in that level's file)
-  plan.stairs = (A.stairs || []).filter((p) => !p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
+  plan.stairs = (A.stairs || []).filter((p) => !p.lift && !p.esc && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
   say(plan.inFile, plan.stairs.length, 'stair', 'its flights, landings and railings, with what they are made of', plan.stairs.map((p) => p.id));
+  plan.escs = (A.stairs || []).filter((p) => p.esc && state.stairs?.[p.id] && (!sel || sel.has(p.id)));
+  say(plan.inFile, plan.escs.length, 'escalator', 'its truss, steps, floor plates, glass and handrails', plan.escs.map((p) => p.id)); if (level.elev === 0) say(plan.out, plan.escs.length, 'escalator pit', 'its sizes travel as numbers on the escalator');
   plan.lifts = (A.stairs || []).filter((p) => p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id)));
   say(plan.inFile, plan.lifts.length, 'lift', 'its car and doors, with its rails, weight or jacks when its kind is known', plan.lifts.map((p) => p.id));
   const shafted = plan.lifts.filter((p) => p.drive); say(plan.out, shafted.length, 'lift pit and shaft head', 'its sizes travel as numbers on the lift; walls round it are the ones you drew', shafted.map((p) => p.id)); plan.out.filter((o) => o.what === 'lift pit and shaft head').forEach((o) => { o.many = 'lift pits and shaft heads'; });
@@ -126,7 +129,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const api = new W.IfcAPI(); api.SetWasmPath(new URL('../vendor/web-ifc/', import.meta.url).pathname, true); await api.Init(undefined, true);
   const m = api.CreateModel({ schema: W.Schemas.IFC4, name: `${name}.ifc`, description: ['ViewDefinition [notYetAssigned]'], authors: [''], organizations: [''], authorization: '' });
   try {
-  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.lifts || []).length + 1; let done = 0;
+  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.lifts || []).length + (plan.escs || []).length + 1; let done = 0;
   const step = async () => { done++; if (onStep) await onStep(done, total); if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
   const E = (cls, ...a) => { const o = new I[cls](...a); try { api.WriteLine(m, o); } catch (e) { throw new Error(`Could not write ${cls}: ${e.message}`); } return new W.Handle(o.expressID); };
   const L = (v) => new I.IfcLabel(v), T = (v) => (v ? new I.IfcText(v) : null), N = (v) => new I.IfcLengthMeasure(v), P = (v) => new I.IfcPositiveLengthMeasure(v), R = (v) => new I.IfcReal(v);
@@ -406,6 +409,13 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     await step();
   }
 
+  // ---- escalators: an IfcTransportElement ESCALATOR on the level its lower end stands on, made of the parts 3D shows ----
+  for (const pl of plan.escs || []) {
+    const key = `${lv}/escalator/${pl.id}`, f = place(st, w(pl.o), wd(pl.u), elev), h = await std('IfcTransportElement', key, pl.id, `Escalator ${pl.id}`, f, faceted(mesh(escMesh(pl), (p) => [p[0], p[1]], f, 0)), I.IfcTransportElementTypeEnum.ESCALATOR); inStorey.push(h);
+    await facts(key, h, pl.id, null, null, { StepWidthIn: pl.width, SlopeDegrees: pl.angle, Runs: pl.run, RiseIn: Math.round(pl.rise * 100) / 100, LengthIn: Math.round(pl.H * 100) / 100, PitLengthIn: RULES.escalator.pit, PitWidthIn: pl.pitW, PitDepthIn: RULES.escalator.pitDepth });
+    await step();
+  }
+
   // ---- the slab this level stands on ----
   if (plan.slab) {
     const d = level.slab * IN, f = place(st, [0, 0], [1, 0], elev), key = `${lv}/slab`;
@@ -420,7 +430,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(t), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
-  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...(plan.stairs || []).map((p) => p.id), ...(plan.lifts || []).map((p) => p.id)].filter((id) => !there.has(id));
+  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...(plan.stairs || []).map((p) => p.id), ...(plan.lifts || []).map((p) => p.id), ...(plan.escs || []).map((p) => p.id)].filter((id) => !there.has(id));
   if (lost.length) throw new Error(`${lost.length} of the promised elements did not get written (${lost.slice(0, 3).join(', ')})`);
   await step();
   // web-ifc 0.0.81 leaves the header's last field empty ($) where the standard wants text

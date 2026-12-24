@@ -14,6 +14,7 @@ import { builtSoon, edgesOf } from './built.js';
 import { clipMesh, normals } from './loft.js';
 import { railMesh, stairMesh } from './stairs.js';
 import { liftMesh } from './liftparts.js';
+import { escMesh } from './escalator.js';
 import { garagesOf, garageMesh } from './garage.js';
 export { shapesOf, wallPrisms };
 
@@ -338,6 +339,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     const addStairs = (plans, y) => {
       for (const pl of plans || []) { if (pl.rails) addRails(pl, y);
+        if (pl.esc) { const by = {}; for (const q of escMesh(pl, { ground: y === 0 })) (by[q.part] ||= []).push(q);
+          for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : part === 'glass' ? stairM('glass') : part === 'pit' ? floorM : liftM3(part)); m.castShadow = part !== 'glass'; m.receiveShadow = true; m.userData.esc = pl.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } continue; }
         if (pl.shape === 'runs' && pl.body !== 'blocks') {   // a sculpted body, or treads floating on a beam
           const pieces = stairMesh(pl), geom = meshOf(pieces, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : stairM(pl.mat)); m.castShadow = true; m.receiveShadow = true; m.userData.stair = pl.id; m.userData.body = pl.body; gFloor.add(m);
           const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); continue;
@@ -352,7 +355,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     const active3dSel = (id) => isSel(id);
     // a lift: its car standing at the lowest level; the shaft shows as the holes through the slabs and the walls around it
-    const liftMats = { car: 0xe3e1db, door: 0xaeb3b6, steel: 0x7d8287, weight: 0x5f6468, machine: 0x4f5357, track: 0x8b9094, spring: 0x5f6468 }, liftMt = {}, liftM3 = (k) => (liftMt[k] ||= mk(liftMats[k] ?? 0xc9c5bc));
+    const liftMats = { car: 0xe3e1db, door: 0xaeb3b6, steel: 0x7d8287, weight: 0x5f6468, machine: 0x4f5357, track: 0x8b9094, truss: 0xd9d7d0, plate: 0xaeb3b6, step: 0x8b9094, handrail: 0x26282a, spring: 0x5f6468 }, liftMt = {}, liftM3 = (k) => (liftMt[k] ||= mk(liftMats[k] ?? 0xc9c5bc));
     const addGarages = (geo, y, up) => { for (const g of garagesOf(geo)) { const by = {}; for (const q of garageMesh(g, { top: up })) (by[q.part] ||= []).push(q);
       for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(g.id) ? selM : part === 'leaf' ? wallM : liftM3(part)); m.castShadow = m.receiveShadow = true; m.userData.garage = g.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } } };
     // a lift with a drive: its real parts (liftparts.js); one from an older drawing: its car, as it always was. up: nothing higher than this

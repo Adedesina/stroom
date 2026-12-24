@@ -721,6 +721,44 @@ def _(a):
     return ok, '; '.join(out)
 
 
+MALL = [W('n', (0, 0), (90, 0)), W('e', (90, 0), (90, 32)), W('s', (90, 32), (0, 32)), W('w', (0, 32), (0, 0))]      # 45 by 16 ft: room for an escalator
+def mall(a): a.reset([{**o, 'thick': 12} for o in MALL]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); lvl(a, 0); a.key('0'); a.w(300)
+def put_esc(a, at=(10, 16), to=(40, 16)):      # by hand: Lifts, Escalator, the middle of its lower end, the way it climbs
+    if not a.p.is_visible('.tac-lifts'): a.tool('lifts')
+    a.tile('Escalator'); a.click(*at); a.click(*to); a.w(300); return a.ids()[0]
+ESC = "i => { const p = __rg.A.stairs.find(q => q.id === i), b = r => [Math.min(...r.map(q => q[0])), Math.max(...r.map(q => q[0]))].map(v => Math.round((v - p.o[0]) * 60) / 10); return { H: Math.round(p.H * 10) / 10, rise: p.rise, wide: p.truss, out: b(p.outline), well: b(p.wells[0]), pit: b(p.pits[0]), holes: __rg.stack.slabs.map(s => s.length), steps: p.steps.length, R: p.R }; }"
+
+@test('SP80', 'An escalator is a tile in Lifts: placed by hand, as long as its climb asks, with its opening above and its pit below; width, slope and direction change')
+def _(a):
+    mall(a); g0 = a.ev('__rg.stack.slabs.map(s => s.length)'); i = put_esc(a); q = a.st('stairs')[i]; g = a.ev(ESC, i); R = RULE(a, 'escalator'); a.shot('SP80'); want = R['lower'] + R['upper'] + g['rise'] / math.tan(math.radians(30)); bad = a.ev("__rg.A.checks.filter(c => c.stair).map(c => c.msg)")
+    pick = lambda n: (a.p.locator('.tac').get_by_role('radio', name=n, exact=True).click(), a.w(200)); pick('24 in'); pick('27.3°'); pick('Down'); q2 = a.st('stairs')[i]; g2 = a.ev(ESC, i); a.shot('SP80b'); lvl(a, 1); a.key('Escape'); a.w(300); a.shot('SP80c'); lvl(a, 0)
+    ok = q['shape'] == 'escalator' and (q['width'], q['angle'], q['run']) == (40, 30, 'up') and abs(q['a']) < 1e-9 and abs(g['H'] - want) < .2 and abs(g['out'][1] - want) < .2 and g['wide'] == R['widths']['40']['truss'] and abs(g['pit'][1] - R['pit']) < .2 and abs(g['well'][1] - want) < .2 and 0 < g['well'][0] < want / 2 and [y - x for x, y in zip(g0, g['holes'])] == [1, 1] and g['R'] < 8.1 and not bad and (q2['width'], q2['angle'], q2['run']) == (24, 27.3, 'down') and g2['H'] > g['H'] and g2['wide'] == R['widths']['24']['truss']
+    for _ in range(4): a.key('Meta+z')
+    a.w(200); return ok and not a.st('stairs'), f'{q}; {g}, want {want:.1f}; said {bad}; then {q2} {g2}; undone {not a.st("stairs")}'
+
+@test('SP81', 'The escalator in 3D, cut through and square on: its truss, steps, plates, glass, handrails and pit, all closed, level with both floors')
+def _(a):
+    mall(a); a.ev(SCENE3); i = put_esc(a, (10, 7), (40, 7)); a.key('Escape'); a.key('Escape'); a.key('3'); a.w(900); a.ev("(__rg.studio.api.see3('cut'), 0)"); a.w(900); a.shot('SP81-cut'); a.ev("(__rg.studio.api.see3('whole'), 0)"); a.w(1000); p = a.ev(PARTS3); a.shot('SP81-3d'); a.key('1'); a.w(500); g = a.ev(ESC, i)
+    cut = a.ev("""(id) => import('/src/render.js').then(async R => { const m = __rg.ui.model(__rg.A), own = m.parts.filter(p => p.id === id), v = own.flatMap(p => p.mesh.v), L = await import('/src/loft.js'), r = R.viewOf(m, 'section', 'up', 42); return { parts: own.length, closed: own.every(p => L.closed(p.mesh)), low: Math.min(...v.map(p => p[2])), top: Math.max(...v.map(p => p[2])), cut: r.cut.length }; })""", i)
+    a.ev('(__rg.studio.go("elev", "n"), 0)'); a.w(900); a.shot('SP81-square'); sq = a.ev("document.querySelector('#evC').dataset.esc"); r = g['rise'] / 12
+    ok = {'truss', 'step', 'plate', 'glass', 'handrail', 'pit'} <= set(p) and abs(p['plate'][1] - r) < .02 and abs(p['handrail'][1] - r - 3.25) < .02 and cut['closed'] and cut['cut'] > 0 and sq == i
+    return ok, f'3D {p}; rise {r:.2f} ft; section {cut}; square on {sq}'
+
+@test('SP82', 'What stands in the way of an escalator is said, and it is still drawn: no level above, a wall across it, a lift in it')
+def _(a):
+    say = lambda: a.ev("__rg.A.checks.filter(c => c.rule === 'escalatorRoom').map(c => c.level + ': ' + c.msg)"); got = {}
+    a.reset([{**o, 'thick': 12} for o in MALL]); a.key('0'); i = put_esc(a); got['one level'] = say(); mall(a); i = put_esc(a); got['free'] = say(); a.ev("(__rg.commit({ t: 'addWall', id: 'mid', x1: 40, y1: 0, x2: 40, y2: 32, thick: 6 }), 0)"); a.w(300); got['wall'] = say(); a.key('Meta+z'); a.key('Escape'); a.tile('Hydraulic') if a.p.is_visible('.tac-lifts') else (a.tool('lifts'), a.tile('Hydraulic')); a.click(50, 14); a.click(50, 25); a.w(300); got['lift'] = say()
+    ok = len(got['one level']) == 1 and got['one level'][0].startswith('soft') and not got['free'] and any('A wall stands in the escalator' in x for x in got['wall']) and got['lift'] == ['hard: The escalator runs into a lift'] and i in a.st('stairs')
+    return ok, str(got)
+
+@test('SP83', 'Export IFC: an escalator goes in as an escalator with its real parts, checked by IfcOpenShell')
+def _(a):
+    out, ok = [], True
+    for w in ('40 in', '24 in'):
+        mall(a); a.tool('lifts') if not a.p.is_visible('.tac-lifts') else None; a.tile('Escalator'); a.p.locator('.tac').get_by_role('radio', name=w, exact=True).click(); a.w(100); i = put_esc(a); rise = a.ev('__rg.stack.levels[1].elev'); good, go, say = ifc_check(a, f'SP83-{w[:2]}', 'escalator.py', {'esc': a.st('stairs')[i], 'rise': rise, 'elev': 0}); good = good and any('1 escalator' in x for x in go) and a.st('stairs')[i]['width'] == int(w[:2]); ok = ok and good; out.append(f'{w}: {[x for x in go if "scalator" in x]} {say}')
+    return ok, '; '.join(out)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
