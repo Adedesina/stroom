@@ -21,12 +21,15 @@ export const under = (pl, rings, height) => !overlapArea(rings, pl.outline) || !
 // two stairs over the same place: null, they are clear of each other; else the least height between them (less than 0: they run into each other)
 export function between(a, b) { let h = null; const A = bodies(a), B = bodies(b); for (const p of A) for (const q of B) if (overlapArea([p.poly], q.poly) > 0.02) { const g = Math.max(p.lo - q.hi, q.lo - p.hi); if (h == null || g < h) h = g; } return h; }
 
+// one run round a pole is a spiral stair, and the code has numbers of its own for it
+export const isSpiral = (pl) => pl.frames?.length === 1 && !pl.say && !!pl.frames[0].half && !!layoutOf(pl).poles.length;
+// risers higher than this are spoken of
+export const riserMost = (pl) => (isSpiral(pl) ? RULES.stairSpiral.riser : RULES.stairRiserAll.value);
 // walled(p): does something stand along this edge of the stair (a wall, a guard, a shape)?
 export function stairSense(pl, walled = () => false) {
   const out = [], F = pl.frames; if (!F || pl.say) return out; const say = (key, rule, level, msg, at, kind) => out.push({ key, rule, level, msg, at, ...(kind ? { kind } : {}) }), place = (f, t, y = 0) => runPoint(f, t, y), first = place(F[0], 0);
   const lay = F.every((f) => f.half) ? layoutOf(pl) : null, hw = pl.width / 2 / CELL, half = (f, t) => halfAt(f.half ? f : { ...f, half: { l: () => hw, r: () => hw } }, t);
-  // one run round a pole is a spiral stair, and the code has numbers of its own for it
-  const spiral = F.length === 1 && !!lay?.poles.length, least = spiral ? RULES.stairSpiral.width : RULES.stairWidth.value, deep = spiral ? RULES.stairSpiral.value : RULES.stairWinderWalk.value, of = spiral ? 'stairSpiral' : null;
+  const spiral = isSpiral(pl), least = spiral ? RULES.stairSpiral.width : RULES.stairWidth.value, deep = spiral ? RULES.stairSpiral.all : RULES.stairWinderWalk.value, of = spiral ? 'stairSpiral' : null;
   // ----- treads and width, where they are narrowest -----
   let thin = null, slim = null;
   for (const f of F) {
@@ -35,7 +38,7 @@ export function stairSense(pl, walled = () => false) {
     for (const t of mids(f)) { const [l, r] = half(f, t), w = l + r, k = bendAt(f, t); if (!thin || w < thin.w - 1e-6) thin = { w, at: place(f, t) }; if (!turned || Math.abs(k) < 1e-6) continue;
       const y = k > 0 ? r : l, a = T * (1 - Math.abs(k) * y), b = T * (1 - Math.abs(k) * (y - 2)); if (narrow == null || a < narrow.v) narrow = { v: a, at: place(f, t) }; if (walk == null || b < walk.v) walk = { v: b, at: place(f, t) }; }
     if (!spiral && narrow && narrow.v * CELL < RULES.stairWinderNarrow.value - 1e-6) say(`narrow:${f.k}`, 'stairWinderNarrow', 'hard', `Run ${f.k + 1} turns so tightly its treads are ${nice(narrow.v * CELL)} in at the narrow end: at least ${RULES.stairWinderNarrow.value} in`, narrow.at);
-    if (walk && walk.v * CELL < deep - 1e-6) say(`walk:${f.k}`, of || 'stairWinderWalk', 'hard', `Run ${f.k + 1}: treads ${nice(walk.v * CELL)} in deep 12 in from the narrow end: at least ${deep} in${spiral ? ' for a spiral stair' : ''}`, walk.at);
+    if (walk && walk.v * CELL < deep - 1e-6) say(`walk:${f.k}`, of || 'stairWinderWalk', spiral && walk.v * CELL > RULES.stairSpiral.value - 1e-6 ? 'soft' : 'hard', `Run ${f.k + 1}: treads ${nice(walk.v * CELL)} in deep 12 in from the narrow end: at least ${deep} in${spiral ? ` for a spiral stair, ${RULES.stairSpiral.value} in in houses and inside flats` : ''}`, walk.at);
   }
   if (thin && thin.w * CELL < least - 1e-6) say('width', of || 'stairWidth', 'hard', `Stair ${nice(thin.w * CELL)} in wide${thin.w * CELL < pl.width - 0.05 ? ' where it is narrowest' : ''}: at least ${least} in${spiral ? ' for a spiral stair' : ''}`, thin.at);
   const T = slim ? slim.T * CELL : pl.T; if (!spiral && T < RULES.stairTread.value - 1e-6) say('tread', 'stairTread', 'hard', `Treads ${nice(T)} in deep${F.length > 1 && T < pl.T - 0.05 ? ` in run ${slim.f.k + 1}` : ''}: at least ${RULES.stairTread.value} in`, slim ? place(slim.f, slim.f.L / 2) : first);

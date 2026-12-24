@@ -11,7 +11,8 @@ import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { shadowsOf, shadedBy } from './shade.js';
 import { overhangAt } from './levels.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
-import { stairSense, between, under, PASS } from './staircheck.js';
+import { stairSense, between, under, isSpiral, PASS } from './staircheck.js';
+import { endsUnder } from './stairwalls.js';
 import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
 import { shapeFoot } from './shapes.js';
@@ -752,10 +753,11 @@ export function analyze(s, opts = {}) {
     const ctr = (poly) => ({ x: poly.reduce((a, q) => a + q[0], 0) / poly.length, y: poly.reduce((a, q) => a + q[1], 0) / poly.length });
     const aboveRings = opts.aboveRings || [];
     const toLine = (p, L) => { let d = Infinity; for (let i = 1; i < L.length; i++) { const a = L[i - 1], ux = L[i][0] - a[0], uy = L[i][1] - a[1], q = ux * ux + uy * uy, t = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * ux + (p[1] - a[1]) * uy) / q)) : 0; d = Math.min(d, Math.hypot(a[0] + ux * t - p[0], a[1] + uy * t - p[1])); } return d; };
-    const held = walls.filter((w) => w.height == null || w.height >= 34).map((w) => [centerline(w), (w.thick ?? 6) / 2 / CELL_IN + 1.5]), body = Object.values(s.shapes || {}).filter((q) => !q.cut).flatMap((q) => shapeFoot(q).rings.map((r) => [...r, r[0]]));
-    const stood = (p) => held.some(([L, d]) => toLine(p, L) < d) || body.some((L) => toLine(p, L) < 1.5);      // a wall, a guard or a shape along this place
+    const held = walls.filter((w) => w.height == null || w.height >= 34).map((w) => [centerline(w), (w.thick ?? 6) / 2 / CELL_IN + 1.5, w]), body = Object.values(s.shapes || {}).filter((q) => !q.cut).flatMap((q) => shapeFoot(q).rings.map((r) => [...r, r[0]]));
+    const stood = (p, pl) => held.some(([L, d, w]) => toLine(p, L) < d && !over(w, pl)) || body.some((L) => toLine(p, L) < 1.5);      // a wall, a guard or a shape along this place
     // a wall in the stair: one that is lower than the stair is there stands under it, and that is a cupboard
-    const inWay = (pl) => blocked(pl.outline) && [...geoS.walls].some(([id, g]) => { const h = s.walls?.[id]?.height; return overlapArea(g.rings, pl.outline) > 0.02 && !(h != null && under(pl, g.rings, h)); }) || pl.near && blocked(pl.near);
+    const ends = (id, pl) => endsUnder(s, id, pl), over = (w, pl) => w.under && overlapArea(geoS.walls.get(w.id)?.rings || [], pl.outline) > 0.02;      // stairwalls.js
+    const inWay = (pl) => blocked(pl.outline) && [...geoS.walls].some(([id, g]) => { const h = s.walls?.[id]?.height; return overlapArea(g.rings, pl.outline) > 0.02 && !(h != null && under(pl, g.rings, h)) && !ends(id, pl); }) || pl.near && overlapArea([...geoS.walls].filter(([id]) => !ends(id, pl)).flatMap(([, g]) => g.rings), pl.near) > 0.15;
     for (const pl of lifts) {      // a lift, on every level it passes
       const k = `lift:${pl.id}`, at = ctr(pl.outline), one = ownSt.some((x) => x.id === pl.id);
       if (blocked(pl.outline)) add({ key: `${k}:shaft`, level: 'hard', rule: 'liftCar', kind: 'geometry', msg: 'A wall stands in the lift shaft', at, stair: pl.id });
@@ -768,12 +770,12 @@ export function analyze(s, opts = {}) {
     }
     for (const pl of ownSt) if (!pl.lift) {
       const k = `stair:${pl.id}`, at = ctr(pl.outline);
-      const sense = stairSense(pl, (p) => stood(p)); for (const q of sense) add({ ...q, key: `${k}:${q.key}`, at: { x: q.at[0], y: q.at[1] }, stair: pl.id });      // staircheck.js
+      const sense = stairSense(pl, (p) => stood(p, pl)); for (const q of sense) add({ ...q, key: `${k}:${q.key}`, at: { x: q.at[0], y: q.at[1] }, stair: pl.id });      // staircheck.js
       if (!pl.frames && pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in`, at, stair: pl.id });
       if (pl.rails?.length && (pl.rails[0].h < RULES.stairRailH.value - 1e-9 || pl.rails[0].h > RULES.stairRailH.max + 1e-9)) add({ key: `${k}:railh`, level: 'soft', rule: 'stairRailH', msg: `Railing ${pl.rails[0].h} in above the nosings: ${RULES.stairRailH.value} to ${RULES.stairRailH.max} in`, at, stair: pl.id });
       if (pl.rails?.some((r) => (r.kind || 'posts') === 'posts')) add({ key: `${k}:gap`, level: 'soft', rule: 'guardGap', msg: `A railing of a top rail on posts leaves openings wider than ${RULES.guardGap.value} in: glass, slats or solid close them`, at, stair: pl.id });
       if (!pl.frames && pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
-      if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
+      if (isSpiral(pl)) { if (pl.R > RULES.stairSpiral.riser + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairSpiral', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairSpiral.riser} in, the limit for a spiral stair`, at, stair: pl.id }); } else if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
       if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : pl.shape === 'runs' ? 'a landing between two runs' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
       if (inWay(pl)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });

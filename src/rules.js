@@ -77,7 +77,7 @@ export const RULES = {
   stairWinderNarrow: r({ value: 6, text: 'A tread that turns (a winder, or a curved stair) at least 6 in deep at its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
   stairWinderWalk: r({ value: 10, text: 'A tread that turns at least 10 in deep measured 12 in in from its narrow end', source: 'IRC 2021 R311.7.5.2.1' }),
   stairRailH:   r({ value: 34, max: 38, text: 'Handrail 34 to 38 in above the nosings', source: 'IRC 2021 R311.7.8.1' }),
-  stairSpiral:  r({ value: 6.75, width: 26, text: 'A spiral stair at least 26 in wide, its treads at least 6¾ in deep 12 in in from the narrow end', source: 'IRC 2021 R311.7.10.1' }),
+  stairSpiral:  r({ value: 6.75, all: 7.5, riser: 9.5, width: 26, pole: 12.5, text: 'A spiral stair (round a pole of up to 12½ in radius) at least 26 in wide, its treads at least 7½ in deep 12 in in from the narrow end (6¾ in in houses and inside flats), its risers at most 9½ in', source: 'IBC 2021 1011.10 and, for houses and flats, IRC 2021 R311.7.10.1 (walking line at most 24½ in from the middle)' }),
   stairRail:    r({ value: 4, text: 'A handrail along at least one side of a flight of four or more risers', source: 'IRC 2021 R311.7.8' }),
   stairEven:    r({ value: 0.375, text: 'Treads within one flight no more than ⅜ in apart in depth', source: 'IRC 2021 R311.7.5.2' }),
   stairPace:    { value: 22, max: 27.5, text: 'Two risers and a tread together 22 to 27½ in, the length of a natural step', source: 'Rule of thumb for comfortable stairs (2 risers + 1 tread); not in the IRC', status: 'design rule' },

@@ -9,14 +9,14 @@
 // Only what is really let into something is cut out of it by csg.js: a tread's end in a stringer, a bracket's foot on a wall, its top under the rail.
 import * as csg from './csg.js';
 import { triangulate, volume, plate, mapped } from './loft.js';
-import { CELL, WRAP, around, layoutOf, plan, noseLine, under, capRound, capAt, postsAt } from './stairline.js';
+import { CELL, WRAP, around, layoutOf, plan, noseLine, capRound, capAt, postsAt } from './stairline.js';
 
 const { READY } = csg, minus = (a, l) => tidy(csg.minus(a, l)), joined = (l) => tidy(csg.joined(l));
 const I = (x) => x / CELL, lerp = (a, b, k) => a + (b - a) * k, mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)], clamp = (x, a, b) => Math.max(a, Math.min(b, x)), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (a) => Math.hypot(a[0], a[1]);
 const outward = (m) => (volume(m) < 0 ? { v: m.v, t: m.t.map(([a, b, c]) => [a, c, b]) } : m);
 
 // a ring in the plan from height a to height b
-const slabOf = (ring, a, b) => { const m = plate(ring, [], a, b); return m.say ? m : unslivered(mapped(m, ([x, d, y]) => [x, y, d])); };
+export const slabOf = (ring, a, b) => { const m = plate(ring, [], a, b); return m.say ? m : unslivered(mapped(m, ([x, d, y]) => [x, y, d])); };
 // an outline with several corners in one straight line can come cut into triangles without area: each of those and the one along its long edge are cut the other way
 function unslivered(m) {
   const v = m.v, t = m.t.map((q) => [...q]), flat = ([a, b, c]) => Math.abs(v[a][2] - v[b][2]) < 1e-9 && Math.abs(v[a][2] - v[c][2]) < 1e-9, L = (a, b) => Math.hypot(v[a][0] - v[b][0], v[a][1] - v[b][1]), slim = (q) => { const [a, b, c] = q.map((i) => v[i]), l = Math.max(L(q[0], q[1]), L(q[1], q[2]), L(q[2], q[0])); return Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-5 * l; };
@@ -27,7 +27,7 @@ function unslivered(m) {
 // ---------- a zone between level lines ----------
 // zones: [{ a, b, lo, hi, more? }] one after another along t; lo and hi are heights, or functions of t. edge: the two lines its ends lie on; st: the places it is divided at.
 // ny: how many strips it is divided into across (its underside twists on a curve)
-function bar(edge, st, zones, ny = 1) {
+export function bar(edge, st, zones, ny = 1) {
   const eps = 2e-3, at = (z, t) => (typeof z === 'function' ? z(t) : z), S = [], snap = (t) => { const q = st.find((x) => Math.abs(x - t) < eps); return q ?? t; };
   for (const z of zones) { const a = snap(z.a), b = snap(z.b); if (b - a < eps) continue; const T = [a, ...st, ...(z.more || []), b].filter((t) => t >= a && t <= b).sort((x, y) => x - y).filter((t, i, l) => !i || t - l[i - 1] > eps); if (b - T[T.length - 1] > 1e-12) T[T.length - 1] = b;
     for (let i = 1; i < T.length; i++) { const e = (b - a) * 1e-9, p = [at(z.lo, T[i - 1] + (i === 1 ? e : 0)), at(z.hi, T[i - 1] + (i === 1 ? e : 0))], q = [at(z.lo, T[i] - (i === T.length - 1 ? e : 0)), at(z.hi, T[i] - (i === T.length - 1 ? e : 0))]; if (p[1] - p[0] < 1e-6 && q[1] - q[0] < 1e-6) continue; S.push({ a: T[i - 1], b: T[i], p: [p[0], Math.max(...p)], q: [q[0], Math.max(...q)] }); } }
@@ -57,9 +57,11 @@ function skin(rings, flat) {
 
 // ---------- side walls ----------
 const cos = (k, n) => 1 - Math.cos(Math.PI / 2 * k / n);
+// its underside at a share k of what is left of its thickness there: a round end draws both faces in to the middle, and the underside is measured where they stand then
+const below = (w, q, k = 0) => w.under(q, q.h == null ? k : 0.5 + (k - 0.5) * q.h);
 // one section of a side wall: [share of the thickness in inches, height]... and what is let into it there
 function section(lay, w, q) {
-  const s = w.spec, th = q.th * CELL, U = w.under(q), top = w.top(q.s), rho = Math.min(capAt(w, th, q.s), Math.max(0, (top - U) * 0.7)), h = q.h ?? 1, x = (q.x || 0) * CELL, r = th / 2, xe = q.xe != null ? q.xe * CELL : Infinity, P = [];
+  const s = w.spec, th = q.th * CELL, h = q.h ?? 1, U = below(w, q), Uo = below(w, q, 1), top = w.top(q.s), rho = Math.min(capAt(w, th, q.s), Math.max(0, (top - Math.max(U, Uo)) * 0.7)), x = (q.x || 0) * CELL, r = th / 2, xe = q.xe != null ? q.xe * CELL : Infinity, P = [];
   const warp = (y) => r + (y - r) * h, z = (y) => { if (!rho) return top; const d = x > 0 || h < 1 ? r - Math.hypot(x, warp(y) - r) : Math.min(y, th - y, xe); return top - rho + Math.sqrt(Math.max(0, rho * rho - (rho - clamp(d, 0, rho)) ** 2)); }, line = h < 1e-6;
   P.push([0, U]);
   if (w.lit) { const f = w.lit(q), y = w.litAt(q), a = line ? top - rho : Math.min(top - rho, y), b = line ? top - rho : Math.min(top - rho, y + w.litH), d = w.litD * f; P.push([0, a], [d, a], [d, b], [0, b]); }
@@ -67,7 +69,7 @@ function section(lay, w, q) {
   if (g) { const f = w.grooved(q), y0 = Math.min(g.at, th - g.w - 0.1), y1 = y0 + g.w, z0 = z(y0), z1 = z(y1), b = Math.min(z0, z1) - g.d; for (const y of arc) T.push([Math.min(y, y0), null]); T.push([y0, z0], [y0, lerp(z0, b, f)], [y1, lerp(z1, b, f)], [y1, z1]); for (const y of [...arc].reverse()) T.push([Math.max(th - y, y1), null]); for (const p of T) if (p[1] == null) p[1] = p[0] === y0 ? z0 : p[0] === y1 ? z1 : z(p[0]); q.g = { y0, y1, b, f }; }
   else for (const y of [...arc, ...arc.map((v) => th - v).reverse()]) T.push([y, z(y)]);
   // the two arcs of a rounded top stop where they meet the groove, in order
-  P.push(...T); const e = Math.min(rho, 1.5, U * 0.5) * (h < 1 ? 0 : 1) * clamp((q.xe ?? 9) * 2, 0, 1); q.eb = e; P.push([th, top - rho], ...[0, 1, 2, 3, 4].map((k) => [th - e * cos(k, 4), U + e * (1 - Math.sin(Math.PI / 2 * k / 4))]));
+  P.push(...T); const e = Math.min(rho, 1.5, Uo * 0.5) * (h < 1 ? 0 : 1) * clamp((q.xe ?? 9) * 2, 0, 1); q.eb = e; P.push([th, top - rho], ...[0, 1, 2, 3, 4].map((k) => [th - e * cos(k, 4), (w.under.fan ? below(w, q, 1 - e / th * cos(k, 4)) : Uo) + e * (1 - Math.sin(Math.PI / 2 * k / 4))]), ...(w.under.fan ? [0.75, 0.5, 0.25].map((k) => [lerp(0, th - e, k), below(w, q, k * (1 - e / th))]) : []));      // (its underside may climb across it beside a corner, where its sections are fanned out)
   return P.map(([y, zz]) => [warp(y), zz]);
 }
 const place = (q, y) => { const k = y / CELL / q.th; return [q.i[0] + (q.o[0] - q.i[0]) * k, q.i[1] + (q.o[1] - q.i[1]) * k]; }, lift = (q, P) => P.map(([y, z]) => { const p = place(q, y); return [p[0], p[1], z]; });
@@ -120,6 +122,8 @@ function tidy(m) {
   if (!any) return m; const to = new Map(), v = [], t = T.map((x) => x.map((i) => { if (!to.has(i)) to.set(i, v.push(m.v[i]) - 1); return to.get(i); })); return { v, t };
 }
 
+// how high the underside of a flight is that goes up in steps like its top: at t along it
+export const lowOf = ({ M, R }, fl) => (t) => { let h = fl.k ? fl.h0 - M.tt - M.waist : 0; for (let i = 0; i < fl.n; i++) if (t > fl.ts[i] + I(M.rt) + I(M.waist)) h = fl.h0 + (i + 1) * R - M.tt - M.waist; return Math.max(0, h); };
 // ---------- the parts ----------
 const made = new WeakMap();
 export function partsOfStair(pl, ctx = {}) {
@@ -145,7 +149,7 @@ function build(pl, ctx) {
     // ----- the waist: steps on top, one sheet or the same steps below -----
     if (!M.strings) {
       const X = new Set([0, L + e]), th = I(M.waist); for (let i = 0; i < n; i++) { X.add(ts[i] + I(rt)); X.add(ts[i] + set); if (M.stepped) X.add(ts[i] + I(rt) + th); } if (fl.off) X.add(fl.off);
-      const T = [...X].filter((t) => t >= 0 && t <= L + e + 1e-9).sort((a, b) => a - b), top = (t) => { let h = base; for (let i = 0; i < n; i++) { if (t > ts[i] + set) h = z(i) - tt; else if (t > ts[i] + I(rt)) h = z(i) - tt - gap.h; } return h; }, low = (t) => { let h = k ? h0 - tt - M.waist : 0; for (let i = 0; i < n; i++) if (t > ts[i] + I(rt) + th) h = z(i) - tt - M.waist; return Math.max(0, h); };
+      const T = [...X].filter((t) => t >= 0 && t <= L + e + 1e-9).sort((a, b) => a - b), top = (t) => { let h = base; for (let i = 0; i < n; i++) { if (t > ts[i] + set) h = z(i) - tt; else if (t > ts[i] + I(rt)) h = z(i) - tt - gap.h; } return h; }, low = lowOf(lay, fl);
       const Z = []; for (let i = 1; i < T.length; i++) { const m = (T[i] + T[i - 1]) / 2, hi = top(m); Z.push({ a: T[i - 1], b: T[i], hi, lo: M.stepped ? low(m) : (t) => Math.min(fl.under(t), hi) }); }
       const w = put(`waist:${k}`, 'waist', 'structure', lay.flights.length > 1 ? `Waist, flight ${k + 1}` : 'Waist', own, bar(fl.edge, fl.st, Z, M.stepped ? 1 : twist), { smooth: true, run: fl.runs[0] }); meet(w, ...(lay.lands[k] ? [`landing:${k}`] : []), ...(k ? [`landing:${k - 1}`] : []));
     }
@@ -179,7 +183,7 @@ function build(pl, ctx) {
   for (const [i, p] of lay.poles.entries()) { if (lay.wing[p.wall]) continue; const O = Array.from({ length: 48 }, (_, j) => [p.at[0] + p.r * Math.cos(Math.PI * j / 24), p.at[1] + p.r * Math.sin(Math.PI * j / 24)]); put(p.wall ? `side:${p.wall}` : `pole:${i}`, p.wall ? 'sidewall' : 'post', 'structure', p.wall ? `${p.wall === 'l' ? 'Left' : 'Right'} side wall, a solid round pole` : 'Pole', p.mat || own, slabOf(O, 0, p.top), { smooth: true }); }
   // ----- stringers: the treads and risers are let into them -----
   strings.forEach((w, k) => {
-    if (!w) return; const x = 'lr'[k], N = w.N, NL = noseLine(lay, w.marks, w.soft * lay.flights[0].T), low = under(lay), yz = (q) => { const a = low(q), b = NL(q.s) + 2; return [[0, a], [M.ts, a], [M.ts, b], [0, b]]; };
+    if (!w) return; const x = 'lr'[k], N = w.N, NL = noseLine(lay, w.marks, w.soft * lay.flights[0].T), yz = (q) => { const b = NL(q.s) + 2; return [[0, w.under(q)], [M.ts, w.under(q, 1)], [M.ts, b], [0, b]]; };
     let m = along(N, yz); if (m && !m.say && housed.length && READY) { const c = minus(m, housed); if (!c.say) m = c; else bad.push(`stringer: ${c.say}`); } const p = put(`string:${x}`, 'stringer', 'structure', `${x === 'l' ? 'Left' : 'Right'} stringer`, own, m, { smooth: true }); meet(p, ...housed.map((h) => h.id));
   });
 
@@ -200,7 +204,7 @@ function build(pl, ctx) {
     const mid = (q) => mix(q.i, q.o, 0.5), lt = +s.back?.thick || 0.5, ends = w.on?.closes && w.back ? [N.filter((q) => (q.on ?? 0) > w.skipLining - I(30)), N.filter((q) => (q.on ?? 0) < w.skipLining - I(Math.max(30, 4 * w.thick)))].map((L) => L.map(mid)) : null, runsInto = (q) => {
       if (!ends) return false; const L = ends[(q.on ?? 0) > w.skipLining - I(30) ? 1 : 0], v = sub(q.o, q.i), h = len(v), d = I(lt) / h, p = [q.o[0] + v[0] * d, q.o[1] + v[1] * d];
       return L.some((b, i) => { if (!i || toSeg(p, L[i - 1], b) > I(w.thick / 2 + lt + 0.5)) return false; const u = sub(b, L[i - 1]); return Math.abs(u[0] * v[0] + u[1] * v[1]) < 0.35 * h * len(u); }); };
-    if (w.back) { const linings = (w, N) => runsOf(N, (q) => !runsInto(q) && (q.h == null || q.h > WRAP) && (q.xe == null || q.xe * CELL >= capRound(w, q.th * CELL) - 1e-6) && !(w.on?.closes && (q.on ?? 0) > w.skipLining - I(1.6 * w.thick + 2))).map((Q) => along(Q, (q) => { const th = q.th * CELL, a = w.under(q) + (q.eb || 0), b = w.top(q.s) - Math.min(capAt(w, th, q.s), Math.max(0, (w.top(q.s) - w.under(q)) * 0.7)); const h = q.h ?? 1, y = th / 2 * (1 + h), y2 = y + around(w, th, h); return [[y, a], [y2, a], [y2, b], [y, b]]; })); linings(w, N).forEach((m, i) => meet(put(`lining:${x}${i ? `.${i}` : ''}`, 'cap', 'finish', `Lining of the ${x === 'l' ? 'left' : 'right'} side wall`, s.back.mat || 'steel', through((q, n) => linings(q, n)[i], m), sm, w.on?.closes ? wallM : post), `side:${x}`)); }
+    if (w.back) { const linings = (w, N) => runsOf(N, (q) => !runsInto(q) && (q.h == null || q.h > WRAP) && (q.xe == null || q.xe * CELL >= capRound(w, q.th * CELL) - 1e-6) && !(w.on?.closes && (q.on ?? 0) > w.skipLining - I(1.6 * w.thick + 2))).map((Q) => along(Q, (q) => { const th = q.th * CELL, a = below(w, q, 1) + (q.eb || 0), b = w.top(q.s) - Math.min(capAt(w, th, q.s), Math.max(0, (w.top(q.s) - Math.max(below(w, q), below(w, q, 1))) * 0.7)); const h = q.h ?? 1, y = th / 2 * (1 + h), y2 = y + around(w, th, h); return [[y, a], [y2, a], [y2, b], [y, b]]; })); linings(w, N).forEach((m, i) => meet(put(`lining:${x}${i ? `.${i}` : ''}`, 'cap', 'finish', `Lining of the ${x === 'l' ? 'left' : 'right'} side wall`, s.back.mat || 'steel', through((q, n) => linings(q, n)[i], m), sm, w.on?.closes ? wallM : post), `side:${x}`)); }
     if (lit) for (const [i, Q] of runsOf(N, (q) => w.lit(q) === 1).entries()) meet(put(`light:${x}${i ? `.${i}` : ''}`, 'lightstrip', 'light', `Light along the foot of the ${x === 'l' ? 'left' : 'right'} wall`, 'light', along(Q, (q) => { const z = w.litAt(q) + w.litH - 0.04, a = w.litD - M.lw - 0.04, b = w.litD - 0.04; return [[a, z - 0.15], [b, z - 0.15], [b, z], [a, z]]; }), { ...sm, warm: B.light.warm || 2700 }), `side:${x}`);
   }
 

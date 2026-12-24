@@ -14,6 +14,7 @@ import { project } from './built.js';
 import { frame } from './openings.js';
 import { wallHs, union } from './walls.js';
 import { PLAN_CUT } from './carve.js';
+import { planKept } from './stairwalls.js';
 import { READY, trimmed, shadow } from './csg.js';
 
 const CELL = 6, HARD = Math.cos(32 * Math.PI / 180);
@@ -32,7 +33,7 @@ const plans = new Map(), keep = (map, k, make, most) => { if (map.has(k)) { cons
 // the plan of a stair for whoever does not know its level (fitted.js): the last one made of it, if it is still that stair
 const latest = new Map(), lookNow = ({ id, lock, hide, ...st }) => JSON.stringify(st);
 export function planOn(st) { const L = latest.get(st.id); return L && L.look === lookNow(st) ? L.pl : planned(st, L?.rise ?? 120, L?.slab ?? 12); }
-export function planned(st, rise, slab, up = null) { const pl = plannedNow(st, rise, slab, up); latest.set(st.id, { look: lookNow(st), rise, slab, pl }); if (latest.size > 300) latest.delete(latest.keys().next().value); return pl; }
+export function planned(st, rise, slab, up = null) { const pl = planKept(st, plannedNow(st, rise, slab, up)); latest.set(st.id, { look: lookNow(st), rise, slab, pl }); if (latest.size > 300) latest.delete(latest.keys().next().value); return pl; }      // (planKept: stairwalls.js, the walls that end under it)
 function plannedNow(st, rise, slab, up) {
   if (st.shape !== 'runs' || !made(st)) return stairPlan(st, rise, slab); const { x, y, a, id, lock, hide, ...rest } = st, guards = st.build ? guardsOf(up, rise) : [], own = JSON.stringify([rest, rise, slab]), at = JSON.stringify([x, y, a, guards]);
   return keep(plans, `${id}|${own}|${at}`, () => { const pl = stairPlan(st, rise, slab); if (st.build) { pl.same = guards.length ? `${own}|${at}` : own; pl.guards = guards; } return pl; }, 80);
