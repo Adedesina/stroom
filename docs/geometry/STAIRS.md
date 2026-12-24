@@ -135,7 +135,7 @@ The first photo stays useful for one thing only: a thin handrail on brackets, wh
 - Walls under stairs, one along and one across under each of 523 random stairs: every one ends in a closed solid. In one (seed 99) a handrail bends into the wall top by 0.13 cubic inches.
 - The four examples, and 01 put right by the code: no clash, no open solid, no flicker. Each opens again the same, and its IFC file is valid.
 - A soft end on the side walls of random stairs, seeds 1 to 500: every wall still one closed solid, and no clash that the round end does not have (289 stairs with side walls in seeds 32 to 500).
-- Old app tests: 189 of 189 pass. Fifteen more need map and parcel sources that the machine they ran on could not reach: C01 to C11, M01, M02, TF04 and TF05. They say nothing about the stairs either way.
+- Old app tests: 204 of 204 pass, on the finished code. Fifteen of them load live lots: C01 to C11, M01, M02, TF04 and TF05 need the parcel maps of Cook County, Franklin County and Harris County, the Census address finder and OpenStreetMap. TF05 uses the lot that TF04 has opened, so the two run one after the other; shared out between two runs, it clicks on another lot and fails.
 - Studio tests: 238 of 239 pass, among them all 102 new ones (SR).
   - SH17 is left: it asks for a 3D edit in 100 ms, and on a machine without a graphics card one takes about 500, where it took 2,700 to 3,900. Most of that is painting. Five others that failed before the stairs are repaired in the app: SP67, SH61, X02, TF03 and EL28.
   - The tests were run side by side on a slow machine, so the browser was given longer to answer; no check was altered. CT01 counts one piece of furniture more than before, the Japanese maple.
