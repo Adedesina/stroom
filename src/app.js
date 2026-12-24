@@ -11,7 +11,7 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, area as ringsArea } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
@@ -40,7 +40,8 @@ import { leftBehind, withRoofs, outlinesOf as wallOutlines, straight, under, top
 import { middleOf } from './shapetool.js';
 import { RoofTool, isRoof } from './rooftool.js';
 import { FrameTool, lintelFor, offerLintel } from './frametool.js';
-import { memberOf, isColumn, frameOf, workOut, workAll, firstOf, nameOf as memberName, wordFor, CHECK, pct, needLintel, hasFrame } from './structure.js';
+import { sideways } from './sideways.js';
+import { memberOf, isColumn, frameOf, workOut, workAll, firstOf, placeOf, nameOf as memberName, wordFor, CHECK, pct, needLintel, hasFrame } from './structure.js';
 import { footOfMember } from './framing.js';
 import { footOf, offFoot, carving, cutLevel, roomOver, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
 
@@ -175,7 +176,10 @@ function whyHtml(w) {
   return side(why.minus, dirs[0]) + side(why.plus, dirs[1]);
 }
 
-const aboveWork = () => { const Ls = stack?.levels || [], up = Ls.slice((stack?.cur ?? 0) + 1).map((l) => levelState(l.id)); return up.some(hasFrame) ? workAll(up)[0] : null; };
+// what comes down on this level from those above it, and what the place puts on the building (loads.js). now: also where no level has a column or a beam yet
+const risesOf = () => (stack?.levels || []).map((l) => project.compartments[l.id]?.height || lv.levelHeightDefault());
+const aboveWork = (now = false) => { const Ls = stack?.levels || [], up = Ls.slice((stack?.cur ?? 0) + 1).map((l) => levelState(l.id)); if (!up.length || !(now || hasFrame(state) || up.some(hasFrame))) return null; const air = placeOf(frameLevels(), risesOf()); let above = null; for (const s of up.reverse()) above = workOut(s, { above, air }); return above; };
+const pushed = () => { const f = sideways(frameLevels(), risesOf(), (stack?.levels || []).map((l) => (l.fp?.length ? Math.abs(ringsArea(l.fp)) / 4 : null))); return { ...f, now: f.levels[curLevel()] || null }; };
 function aopts(sx = state) {
   const below = stack && stack.cur > 0 ? stack.levels[stack.cur - 1].fp : null;
   const Ls = stack?.levels || [], cur = stack?.cur ?? 0, up = Ls[cur + 1];
@@ -185,7 +189,7 @@ function aopts(sx = state) {
     stairs: [...plansOf(sx, curHeight(), curOver()), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), through: Ls[cur]?.through, tall: Ls.length, above: !!up, aboveName: up?.name,
     aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [], aboveFp: up?.fp || [], belowCover: cur > 0 ? Ls[cur - 1].cover || [] : [],
     // the columns of the level above stand on this one, and those of this one on what holds below (structure.js)
-    frameAbove: aboveWork(), frameBelow: cur > 0 ? frameOf(levelState(Ls[cur - 1].id)) : null };
+    frameAbove: aboveWork(), frameAir: hasFrame(sx) ? placeOf(frameLevels(), risesOf()) : null, pushed: ui.lens.code && frameLevels()[0]?.site?.loads ? pushed() : null, frameBelow: cur > 0 ? frameOf(levelState(Ls[cur - 1].id)) : null };
 }
 // stairs (stairs.js): each level's stairs re-planned from its own floor-to-floor height
 const curHeight = () => project.compartments[project.activeLevel]?.height || lv.levelHeightDefault();
@@ -267,9 +271,9 @@ function finishStack() {
 const SAG = 25; let firstKey = '', firstIs = null;
 const frameLevels = () => (stack?.levels?.length ? stack.levels.map((l, i) => (i === stack.cur ? current().s : levelState(l.id))) : [current().s]);
 const curLevel = () => (stack?.levels?.length ? stack.cur : 0);
-const firstOut = () => { const L = frameLevels(), k = L.map((s) => JSON.stringify([s.columns, s.beams, s.walls, s.doors, s.wins, s.clearH])).join(); if (k !== firstKey) { firstKey = k; firstIs = firstOf(L); } return firstIs; };
+const firstOut = () => { const L = frameLevels(), k = L.map((s) => JSON.stringify([s.columns, s.beams, s.walls, s.doors, s.wins, s.clearH, s.site?.loads, Object.values(s.shapes || {}).filter((sh) => sh.slope)])).join(); if (k !== firstKey) { firstKey = k; firstIs = firstOf(L, 40, risesOf()); } return firstIs; };
 function played(s, i) {
-  if (!ui.play || !hasFrame(s)) return s; const w = workAll(frameLevels(), ui.play.times)[i], f = firstOut(), gone = (id) => !!f && f.level === i && f.id === id && ui.play.times >= f.times - 1e-9;
+  if (!ui.play || !hasFrame(s)) return s; const w = workAll(frameLevels(), ui.play.times, risesOf())[i], f = firstOut(), gone = (id) => !!f && f.level === i && f.id === id && ui.play.times >= f.times - 1e-9;
   // how far down a line is at x: its own sag, and that of the beams its ends stand on. What has reached its limit is bent on at that place, so that it is seen
   const down = (l, x, n = 0) => { const r = w.at(l); if (!r || r.say || n > 6) return 0; const P = r.props.map((p) => { const h = p.k === 'beam' ? w.frame.of(p.id)[p.line || 0] : null; return [p.x, h ? down(h, p.at, n + 1) : 0]; }), [a, b] = [P[0], P.at(-1)], base = !a ? 0 : a === b ? a[1] : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); let kink = 0; if (gone(l.id)) { const c = r.checks.reduce((m, q) => (q.k !== 'sag' && (!m || q.use > m.use) ? q : m), null), m = r.checks.find((q) => q.k === 'bend')?.x ?? c?.x ?? l.L / 2, end = x < m ? (a && a[0] < m ? a[0] : l.x0) : b && b[0] > m ? b[0] : l.x1; kink = 10 * Math.max(0, Math.min(1, (x - end) / (m - end || 1))); } return base + SAG * r.W.y(Math.max(0, Math.min(r.len, x - r.s0))) + kink; };
   const how = (l) => { const r = w.at(l); return !r || r.say ? null : { y: (x) => down(l, x) }; }; how.red = gone; return { ...s, play: how };
@@ -2555,7 +2559,7 @@ const api = {
   box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   dragging: () => !!(drag && drag.moved && drag.mode !== 'pan') || !!placing || !!shapes.drag?.live,
   // for columns and beams (frametool.js)
-  get frames() { return frames; }, rid2: (k) => rid(k), playing_: (p) => { ui.play = p; soon(); }, firstOut, work: (times = 1) => workAll(frameLevels(), times)[curLevel()], offerLintel: (o) => offerLintel(state, o, { above: aboveWork() }), lintelFor: (o) => lintelFor(state, o), needs: (o) => (o ? needLintel(state).find((n) => n.o === o) || null : needLintel(state)), above_: aboveWork,
+  get frames() { return frames; }, rid2: (k) => rid(k), playing_: (p) => { ui.play = p; soon(); }, firstOut, work: (times = 1) => workAll(frameLevels(), times, risesOf())[curLevel()], air_: () => placeOf(frameLevels(), risesOf()), pushed, place_: (set, label) => { if (project.levelOrder?.length && project.activeLevel !== lv.L1) { toast('Snow, wind and earthquake belong to the whole building: set them on Level 1'); return false; } const loads = { ...(state.site?.loads || {}), ...set }; for (const k of Object.keys(loads)) if (loads[k] == null) delete loads[k]; commit({ t: 'setSite', set: { loads }, label }); return true; }, offerLintel: (o) => offerLintel(state, o, { above: aboveWork(true), air: placeOf(frameLevels(), risesOf()) }), lintelFor: (o) => lintelFor(state, o), needs: (o) => (o ? needLintel(state).find((n) => n.o === o) || null : needLintel(state)), above_: () => aboveWork(true),
   playSays: () => { const f = firstOut(), t = ui.play.times, L = frameLevels(), lvl = f && stack?.levels?.length > 1 && f.level !== curLevel() ? ` (${lv.levelList(project)[f.level]?.name})` : ''; if (!L.some(hasFrame)) return ['Nothing to load yet: draw a beam']; if (!f) return [`No part reaches its limit at up to 40 times the load Stroom counts. Sag is drawn ${SAG} times larger`]; const n = memberName(L[f.level], f.id) + lvl, how = CHECK[f.k].toLowerCase(), at = f.times === 0 ? 'under its own weight and the floor alone' : `at ${f.times.toFixed(2)} times the load of people and furniture`; return t >= f.times - 1e-9 ? [`${n} reaches its limit first: ${how}, ${at}. Sag is drawn ${SAG} times larger`, true] : [`${n} would be the first to reach its limit, ${at}. Sag is drawn ${SAG} times larger`]; },
   // for the shape tool (shapetool.js)
   get shapes() { return shapes; }, get space() { return spaceDown; }, rid: () => rid('sh'), moving: () => !!(drag && drag.moved && drag.mode !== 'shape'), snap: (p, from, scale) => snapPoint(p, from, { scale }), why: (op) => shapeTrouble(state, op, solidFor), under: (e) => pickAll(toCell(e)), wallPath: (id) => centerline(state.walls[id]),

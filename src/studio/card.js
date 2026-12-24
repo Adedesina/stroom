@@ -16,7 +16,7 @@ import { numbersOf, waveNumbers, repeatNumbers, UNITS } from '../shapetool.js';
 import { wordOf } from '../shapes.js';
 import { outsideLength } from '../face.js';
 import { isRoof, roofNumbers } from '../rooftool.js';
-import { memberOf, nameOf as partName, frameOf, tellOf, checkSay, pct, CHECK, enough, feetIn, secName, clearOf } from '../structure.js';
+import { memberOf, nameOf as partName, frameOf, tellOf, checkSay, howFull, larger, CHECK, enough, feetIn, secName, clearOf } from '../structure.js';
 import { depthOf } from '../sections.js';
 import { atDepth } from '../frametool.js';
 import { thickOp, lengthAngleOp, duplicateOp, mirrorOp, alignToWallOp, splitOp, groupOf, what } from '../edit.js';
@@ -45,9 +45,9 @@ export class Card {
     if (el.at) F.push(a.F('Height', el.h == null ? 'finds its top' : fmtIn(el.h), (t) => { const v = /top|^\s*$/.test(t) ? null : inch(t); if (v !== null && !(v >= 6)) return S.toast('Type a height, or clear it to let it find its top'); set({ h: v }, 'Column height'); }));
     if (el.role === 'beam' || el.role === 'joist') { F.push(a.F('Length', fmtIn(Math.round(l.L * 8) / 8), () => {}, { off: true })); if (el.row) F.push(a.len('Apart', el.row.s, (i) => (i >= 4 && i <= 240 ? set({ row: { ...el.row, s: i } }, `Joists ${fmtIn(i)} apart`) : S.toast('Joists can be 4 in to 20 ft apart')))); [0, 1].forEach((e) => { if (this.wide || el.over?.[e]) F.push(a.len(e ? 'Past its end' : 'Past its start', el.over?.[e] || 0, (i) => { const o = [...(el.over || [0, 0])]; o[e] = Math.max(0, i); set({ over: o.some((x) => x) ? o : null }, 'Changed how far it sticks out'); })); }); if (this.wide || el.top != null) F.push(a.F('Top', el.top == null ? 'at the ceiling' : fmtIn(el.top), (t) => { const v = /ceil|^\s*$/.test(t) ? null : inch(t); set({ top: Number.isFinite(v) ? v : null, drop: null }, 'Height of a beam'); })); }
     if (el.role === 'lintel') F.push(a.len('Rests on', el.seat ?? 3, (i) => set({ seat: clampIn(i, 0.5, 48) }, 'How far a lintel rests on the wall')));
-    if (r?.say) use.push(h('p', {}, `Not worked out: ${r.say}`)); for (const q of r?.checks || []) use.push(h('span', { 'data-check': q.k }, CHECK[q.k]), h('b', { class: q.use > 1 ? 'over' : '', 'data-use': q.use.toFixed(4) }, pct(q.use)), ...(this.wide || q.use > 1 ? [h('p', {}, checkSay(st, q))] : []));
+    if (r?.say) use.push(h('p', {}, `Not worked out: ${r.say}`)); for (const q of r?.checks || []) use.push(h('span', { 'data-check': q.k }, CHECK[q.k]), h('b', { class: q.use > 1 ? 'over' : '', 'data-use': q.use.toFixed(4) }, howFull(q)), ...(this.wide || q.use > 1 ? [h('p', {}, checkSay(st, q))] : []));
     for (const t of [...tellOf(st, id), ...(this.wide || !(r?.checks || []).length ? r?.tells || [] : [])]) use.push(h('p', {}, t)); if (r?.checks?.length) use.push(h('p', {}, 'Of its limit, by the loads Stroom can count. An engineer has to check it'));
-    let sug = null; if (r?.worst?.use > 1) { const key = `${S.ui.rev}|${id}`; if (this.enKey !== key) { this.enKey = key; this.en = enough(st, id, { above: S.above_() }); } if (this.en) sug = { t: `Make it ${secName(this.en)}`, op: { t: 'setMember', id, set: { sec: this.en }, label: `Made it ${secName(this.en)}` } }; }
+    let sug = null; if (larger(r)) { const key = `${S.ui.rev}|${id}`; if (this.enKey !== key) { this.enKey = key; this.en = enough(st, id, { above: S.above_(), air: S.air_() }); } if (this.en) sug = { t: `Make it ${secName(this.en)}`, op: { t: 'setMember', id, set: { sec: this.en }, label: `Made it ${secName(this.en)}` } }; }
     return { key: id, t: partName(st, id), sub: `${secName(el.sec)}${el.bears === false ? ' · only for show' : ''}`, fields: F, own: true, bad, sug, use, acts: [...(el.role === 'lintel' ? [] : [...(el.at ? [a.turn] : []), a.copy, a.mir]), a.hide, a.lock, a.del] };
   }
   // the lintel that is offered for an opening in a wall that holds weight: shown as a ghost, put in by a tap

@@ -4,7 +4,7 @@
 //   round: true: d across, for a column
 import { STEEL } from './steelshapes.js';
 import { BARS, rect } from './beammath.js';
-const NDS = 'NDS 2015 Supplement Table 4A, from the copy in Kodestruct.Design (Apache 2.0), not the printed table', RECALL = 'recalled, to verify';
+const NDS = 'NDS 2015 Supplement Table 4A, from the copy in Kodestruct.Design (Apache 2.0), not the printed table', RECALL = 'recalled, to verify', T4D = { source: 'NDS 2018 Supplement Table 4D (AWC, February 2024 printing), read', status: 'verified' };
 const g = (name, Fb, Fv, Fcp, Fc, E, Emin, G, more = {}) => ({ name, Fb, Fv, Fcp, Fc, E, Emin, G, source: NDS, status: 'checked against a copy', ...more });
 export const GRADES = {
   sawn: {
@@ -12,14 +12,14 @@ export const GRADES = {
     HF2: g('Hem-fir, No. 2', 850, 150, 405, 1300, 1.3e6, 470000, 0.43), SPF2: g('Spruce-pine-fir, No. 2', 875, 135, 425, 1150, 1.4e6, 510000, 0.42),
   },
   // 5 in and thicker. A beam and a post of the same grade have values of their own (as: 'post')
-  timber: { TDF1: g('Douglas fir timber, No. 1', 1350, 170, 625, 925, 1.6e6, 580000, 0.5, { post: { Fb: 1200, Fc: 1000 }, source: 'NDS Supplement Table 4D', status: RECALL }), TDF2: g('Douglas fir timber, No. 2', 875, 170, 625, 600, 1.3e6, 470000, 0.5, { post: { Fb: 750, Fc: 700 }, source: 'NDS Supplement Table 4D', status: RECALL }) },
+  timber: { TDF1: g('Douglas fir timber, No. 1', 1350, 170, 625, 925, 1.6e6, 580000, 0.5, { post: { Fb: 1200, Fc: 1000 }, ...T4D }), TDF2: g('Douglas fir timber, No. 2', 875, 170, 625, 600, 1.3e6, 470000, 0.5, { post: { Fb: 750, Fc: 700 }, ...T4D }) },
   glulam: {
     GL24: g('Glulam 24F-1.8E, Douglas fir', 2400, 265, 650, 1600, 1.8e6, 850000, 0.5, { FbNeg: 1850, Estiff: 950000, source: 'NDS 2015 Supplement Table 5A, class 24F-1.8E, from the copy in Kodestruct.Design (Apache 2.0)' }),
     GL20: g('Glulam 20F-1.5E', 2000, 195, 425, 925, 1.5e6, 630000, 0.41, { FbNeg: 1100, Estiff: 790000, source: 'NDS 2015 Supplement Table 5A, class 20F-1.5E, from the copy in Kodestruct.Design (Apache 2.0)' }),
   },
   lvl: { LVL20: g('Laminated veneer 2.0E', 2600, 285, 750, 2510, 2.0e6, 1016535, 0.5, { cv: 0.136, source: 'A maker\'s published values for 2.0E-2600Fb laminated veneer', status: RECALL }) },
-  steel: { A992: { name: 'Steel A992', Fy: 50000, source: 'ASTM A992', status: RECALL }, A36: { name: 'Steel A36', Fy: 36000, source: 'ASTM A36', status: RECALL }, A500C: { name: 'Steel A500 Grade C, tube', Fy: 50000, source: 'ASTM A500 Grade C, rectangular', status: RECALL } },
-  concrete: { C3: { name: 'Concrete 3,000 psi', fc: 3000, fy: 60000, source: 'ACI 318-19, a common strength', status: RECALL }, C4: { name: 'Concrete 4,000 psi', fc: 4000, fy: 60000, source: 'ACI 318-19, a common strength', status: RECALL }, C5: { name: 'Concrete 5,000 psi', fc: 5000, fy: 60000, source: 'ACI 318-19, a common strength', status: RECALL } },
+  steel: { A992: { name: 'Steel A992', Fy: 50000, Fu: 65000, source: 'ASTM A992', status: RECALL }, A36: { name: 'Steel A36', Fy: 36000, Fu: 58000, source: 'ASTM A36', status: RECALL }, A500C: { name: 'Steel A500 Grade C, tube', Fy: 50000, Fu: 62000, source: 'ASTM A500 Grade C, rectangular', status: RECALL } },
+  concrete: { C3: { name: 'Concrete 3,000 psi', fc: 3000, fy: 60000, source: 'Its strength is its name. Grade 60 bars: 60,000 psi, as in the StructurePoint examples that were read', status: 'verified' }, C4: { name: 'Concrete 4,000 psi', fc: 4000, fy: 60000, source: 'Its strength is its name. Grade 60 bars: 60,000 psi, as in the StructurePoint examples that were read', status: 'verified' }, C5: { name: 'Concrete 5,000 psi', fc: 5000, fy: 60000, source: 'Its strength is its name. Grade 60 bars: 60,000 psi, as in the StructurePoint examples that were read', status: 'verified' } },
 };
 GRADES.built = GRADES.sawn;
 export const MATS = { sawn: 'Solid wood', built: 'Built-up wood', timber: 'Heavy timber', glulam: 'Glued laminated wood', lvl: 'Laminated veneer wood', steel: 'Steel', concrete: 'Concrete with bars' };
@@ -49,7 +49,7 @@ export function propsOf(sec, post = false) {
   const key = JSON.stringify([sec, post]); if (SMALL.has(key)) return SMALL.get(key); const say = secSay(sec); if (say) return { say }; const G = gradeOf(sec); let P;
   if (sec.mat === 'steel') { const s = STEEL[sec.name]; P = { kind: 'steel', s, d: s.d, b: s.bf ?? s.b, A: s.A, I: s.Ix, E: 29e6, w: s.wt / 12, Fy: G.Fy }; }
   else if (sec.mat === 'concrete') {
-    const A = sec.round ? (Math.PI * sec.d ** 2) / 4 : sec.b * sec.d, B = { cover: 1.5, ...sec.bars }, tie = B.tie ? BARS[B.tie[0]][0] : 0, side = (q) => (q ? { As: q[0] * BARS[q[1]][1], d: sec.d - B.cover - tie - BARS[q[1]][0] / 2 } : null); P = { kind: 'concrete', d: sec.d, b: sec.round ? sec.d : sec.b, A, I: sec.round ? (Math.PI * sec.d ** 4) / 64 : (sec.b * sec.d ** 3) / 12, w: (A * CONC_LB) / 144 / 12, fc: G.fc, fy: G.fy, bot: side(B.bot), top: side(B.top), Av: B.tie ? 2 * BARS[B.tie[0]][1] : 0, s: B.tie ? B.tie[1] : 0 };
+    const A = sec.round ? (Math.PI * sec.d ** 2) / 4 : sec.b * sec.d, B = { cover: 1.5, ...sec.bars }, tie = B.tie ? BARS[B.tie[0]][0] : 0, side = (q) => (q ? { As: q[0] * BARS[q[1]][1], d: sec.d - B.cover - tie - BARS[q[1]][0] / 2 } : null); P = { kind: 'concrete', d: sec.d, b: sec.round ? sec.d : sec.b, A, I: sec.round ? (Math.PI * sec.d ** 4) / 64 : (sec.b * sec.d ** 3) / 12, w: (A * CONC_LB) / 144 / 12, fc: G.fc, fy: G.fy, bot: side(B.bot), top: side(B.top), rods: barsAt({ ...sec, bars: B }).map(([x, y], i) => ({ x: sec.round ? x + sec.d / 2 : x + sec.b / 2, y: -y, As: BARS[(sec.round || i < (B.bot?.[0] || 0) ? B.bot : B.top)[1]][1] })), Av: B.tie ? 2 * BARS[B.tie[0]][1] : 0, s: B.tie ? B.tie[1] : 0 };
   } else {
     const b = widthOf(sec), d = sec.d, r = sec.round ? { A: (Math.PI * d * d) / 4, S: (Math.PI * d ** 3) / 32, I: (Math.PI * d ** 4) / 64, b: d * Math.sqrt(Math.PI) / 2, d: d * Math.sqrt(Math.PI) / 2 } : rect(b, d), v = { ...G, ...(post ? G.post : {}) }, f = {};
     if (sec.mat === 'sawn' || sec.mat === 'built') { const th = sec.b, i = d <= 3.5 ? 0 : d <= 4.5 ? 1 : d <= 5.5 ? 2 : d <= 7.25 ? 3 : d <= 9.25 ? 4 : d <= 11.25 ? 5 : 6; f.CF = [1.5, 1.4, 1.3, th >= 3.5 ? 1.3 : 1.2, th >= 3.5 ? 1.2 : 1.1, th >= 3.5 ? 1.1 : 1, th >= 3.5 ? 1 : 0.9][i]; f.CFc = [1.15, 1.1, 1.1, 1.05, 1, 1, 0.9][i]; } else if (sec.mat === 'timber' && d > 12) f.CF = (12 / d) ** (1 / 9);

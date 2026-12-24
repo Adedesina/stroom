@@ -1654,15 +1654,11 @@ def _(a):
     a.reset(); frame_(a, 'Column'); a.click(20, 16); frame_(a, 'Column'); a.click(30, 24); frame_(a, 'Beam'); a.click(0, 16); a.click(20, 16); frame_(a, 'Beam'); a.click(30, 24); a.click(40, 24); away(a, 3); b = [q for q in a.st('beams')]; pick_beam(a, 10, 16); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; a.knob('Depth', ['ArrowDown'] * 2); was = a.whole() + json.dumps(a.st('beams')); a.p.click('#frPlay'); a.w(300); y = lambda t: a.ev('([i, t]) => { const r = __rg.studio.api.work(t).of(i); return r.W.y(60) }', [b[0], t]); a.p.locator('.tac').get_by_role('slider', name='People and furniture', exact=True).focus(); a.key('Enter'); a.p.keyboard.type('4'); a.key('Enter'); a.w(500); say = tray(a); a.shot('FR12'); f = a.ev('__rg.studio.api.firstOut()'); a.p.click('#frPlay'); a.w(300)
     return f and f['id'] == b[0] and 'reaches its limit first' in say and y(4) > 2 * y(1) and was == a.whole() + json.dumps(a.st('beams')), f'{f}; sag {y(1):.2f} in, at 4 times {y(4):.2f}; {say!r}'
 
-@test('FR13', 'IFC: a wide flange, a channel, a tube, an angle, concrete, a wrapped beam and a lintel go in as IfcBeam with their real sections, a column as IfcColumn; measured again by IfcOpenShell (no Stroom code)')
-def _(a):
-    a.reset(); a.ev('''() => { const B = (id, y, sec, more = {}) => ({ t: 'addMember', kind: 'beam', id, el: { role: 'beam', a: { at: [0, y], on: 'w' }, b: { at: [40, y], on: 'e' }, sec, ...more } }); __rg.commit({ t: 'batch', ops: [
-      B('b1', 4, { mat: 'steel', grade: 'A992', name: 'W18X50' }), B('b2', 8, { mat: 'steel', grade: 'A36', name: 'C10X20' }), B('b3', 12, { mat: 'steel', grade: 'A500C', name: 'HSS8X4X1/4' }), B('b4', 16, { mat: 'steel', grade: 'A36', name: 'L4X4X1/4' }),
-      B('b5', 20, { mat: 'concrete', grade: 'C4', b: 12, d: 20, bars: { bot: [3, 8], top: [2, 6], tie: [3, 8], cover: 1.5 } }), B('b6', 24, { mat: 'glulam', grade: 'GL24', b: 5.125, d: 18 }, { out: { k: 'wrap', t: 0.75, mat: 'wood' } }), B('b7', 28, { mat: 'lvl', grade: 'LVL20', b: 1.75, d: 14, n: 2 }, { over: [0, 30] }),
-      { t: 'addMember', kind: 'column', id: 'c1', el: { at: [20, 20], sec: { mat: 'timber', grade: 'TDF1', b: 5.5, d: 5.5 } } }, { t: 'addDoor', id: 'd', wall: 'n', s: 10, width: 6, hinge: 0, swing: 1 }, { t: 'addMember', kind: 'beam', id: 'l1', el: { role: 'lintel', of: 'd', sec: { mat: 'built', grade: 'DF2', b: 1.5, d: 7.25, n: 2 }, seat: 3 } }] }); }'''); a.w(400)
-    a.key('Escape'); a.p.click('#sMore'); a.w(300); a.p.locator('#mIfc').click(); a.w(1000); a.shot('FR13'); say = a.p.locator('#ifcDlg').inner_text()
+# the level written to IFC by hand and measured again by IfcOpenShell, beside the drawing's own solids: what is wrong with the file, what is in it, how far each volume is off, what the dialog said
+def measured_(a, k):
+    a.key('Escape'); a.p.click('#sMore'); a.w(300); a.p.locator('#mIfc').click(); a.w(1000); a.shot(k); say = a.p.locator('#ifcDlg').inner_text()
     with a.p.expect_download(timeout=30000) as d: a.p.click('#ifcGo')
-    f = SHOTS / 'FR13.ifc'; d.value.save_as(f); code = '''
+    f = SHOTS / f'{k}.ifc'; d.value.save_as(f); code = '''
 import sys, json, logging, ifcopenshell, ifcopenshell.geom as G, ifcopenshell.util.element as U, ifcopenshell.validate as V, numpy as np
 f = ifcopenshell.open(sys.argv[1]); s = G.settings(); s.set('use-world-coords', True); bad = []
 class L(logging.Handler):
@@ -1675,7 +1671,52 @@ print(json.dumps([bad, out]))'''
     import importlib.util; py = sys.executable if importlib.util.find_spec('ifcopenshell') else str(Path.home() / '.venvs/stroom-ifc/bin/python'); r = subprocess.run([py, '-c', code, str(f)], capture_output=True, text=True); bad, o = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else ([r.stderr[-300:]], {})
     # how much of each there is, by the drawing's own solids
     V = a.ev('''async () => { const F = await import('/src/framing.js'), Q = await import('/src/solids.js'), O = {}; for (const b of F.framingOf(__rg.state).bodies) O[b.id + (b.part === 'out' ? ':casing' : '')] = Q.quantities(b.mesh).volume; return O }'''); off = {k: round(o[k][2] / v - 1, 3) if k in o else 'missing' for k, v in V.items()}
+    return bad, o, V, off, say
+
+@test('FR13', 'IFC: a wide flange, a channel, a tube, an angle, concrete, a wrapped beam and a lintel go in as IfcBeam with their real sections, a column as IfcColumn; measured again by IfcOpenShell (no Stroom code)')
+def _(a):
+    a.reset(); a.ev('''() => { const B = (id, y, sec, more = {}) => ({ t: 'addMember', kind: 'beam', id, el: { role: 'beam', a: { at: [0, y], on: 'w' }, b: { at: [40, y], on: 'e' }, sec, ...more } }); __rg.commit({ t: 'batch', ops: [
+      B('b1', 4, { mat: 'steel', grade: 'A992', name: 'W18X50' }), B('b2', 8, { mat: 'steel', grade: 'A36', name: 'C10X20' }), B('b3', 12, { mat: 'steel', grade: 'A500C', name: 'HSS8X4X1/4' }), B('b4', 16, { mat: 'steel', grade: 'A36', name: 'L4X4X1/4' }),
+      B('b5', 20, { mat: 'concrete', grade: 'C4', b: 12, d: 20, bars: { bot: [3, 8], top: [2, 6], tie: [3, 8], cover: 1.5 } }), B('b6', 24, { mat: 'glulam', grade: 'GL24', b: 5.125, d: 18 }, { out: { k: 'wrap', t: 0.75, mat: 'wood' } }), B('b7', 28, { mat: 'lvl', grade: 'LVL20', b: 1.75, d: 14, n: 2 }, { over: [0, 30] }),
+      { t: 'addMember', kind: 'column', id: 'c1', el: { at: [20, 20], sec: { mat: 'timber', grade: 'TDF1', b: 5.5, d: 5.5 } } }, { t: 'addDoor', id: 'd', wall: 'n', s: 10, width: 6, hinge: 0, swing: 1 }, { t: 'addMember', kind: 'beam', id: 'l1', el: { role: 'lintel', of: 'd', sec: { mat: 'built', grade: 'DF2', b: 1.5, d: 7.25, n: 2 }, seat: 3 } }] }); }'''); a.w(400)
+    bad, o, V, off, say = measured_(a, 'FR13')
     return not bad and len(o) == len(V) == 10 and all(isinstance(q, float) and abs(q) < .02 for q in off.values()) and all(o[k][0] == 'IfcBeam' and o[k][4] == 'IfcMaterialProfileSetUsage' and o[k][5] for k in o if k[0] in 'bl' and ':' not in k) and o['c1'][0] == 'IfcColumn' and o['l1'][1] == 'LINTEL', f'faults {bad[:2]}; volumes off by {off}; lintel {o.get("l1")}; dialog: {" ".join(say.split())[:300]}'
+
+def word_(a, k): a.p.locator('.tac-frame').get_by_role('radio', name=k, exact=True).click(); a.w(250)
+def tells_(a, i): return a.ev('i => __rg.studio.api.work(1).of(i).tells', i)
+def level_(a, t): a.p.click('#sLevel'); a.w(300); a.p.locator('.menu-p .mi', has_text=t).first.click(); a.w(600)
+
+@test('FR14', 'The place: snow, wind and earthquake are typed, not guessed. They are for the whole building; how much wall it takes against a push is said; one step back takes the last away')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; fpage(a, 'Load'); word_(a, 'Roof'); t0 = tells_(a, i); m0 = work_(a, i)['C']['bend']; fpage(a, 'Place'); way0 = a.p.inner_text('.fr-way'); kn(a, 'Snow on the ground', '60'); kn(a, 'Wind', '115'); word_(a, 'Built up'); kn(a, 'Earthquake', '0.5'); L = a.ev('__rg.state.site.loads'); t1 = tells_(a, i); m1 = work_(a, i)['C']['bend']; way = a.p.inner_text('.fr-way'); a.shot('FR14'); a.p.click('#sUndo'); a.w(250); L2 = a.ev('__rg.state.site.loads')
+    a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(800); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; fpage(a, 'Place'); kn(a, 'Wind', '90'); up = a.ev('__rg.state.site.loads'); toast = a.p.inner_text('body')
+    return L == {'snow': 60, 'wind': 115, 'open': 'B', 'quake': 0.5} and any('Snow is not set' in x for x in t0) and not any('not set' in x for x in t1) and m1 > m0 * 1.3 and 'Set wind' in way0 and 'ft of outer wall' in way and 'quake' not in L2 and up['wind'] == 115 and 'belong to the whole building' in toast, f'{L}; bending {m0:.2f} to {m1:.2f} of its limit; {way!r}; after undo {L2}; on Level 2 still {up}'
+
+@test('FR15', 'A beam that hangs on another says what its hanger has to hold; a hanger that holds less is over its limit; bolts are worked out; more weight on it and a free top count')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); frame_(a, 'Beam'); a.click(20, 0); a.click(20, 16); i = a.ids()[0]; t0 = tells_(a, i); fpage(a, 'Ends'); word_(a, 'Hanger'); kn(a, 'It holds', '300'); h1 = work_(a, i)['C'].get('hang'); kn(a, 'It holds', '9000'); h2 = work_(a, i)['C'].get('hang'); word_(a, 'Bolts'); kn(a, 'Bolts', '2'); kn(a, 'Across', '0.5'); el = a.st('beams')[i]; h3 = work_(a, i)['C'].get('hang'); a.shot('FR15'); card = a.p.inner_text('.ctx'); b0 = work_(a, i)['C']; fpage(a, 'Load'); kn(a, 'Weight besides', '200'); b1 = work_(a, i)['C']; word_(a, 'Free'); free = a.st('beams')[i].get('brace'); b2 = work_(a, i)['C']; a.shot('FR15b')
+    return any('has to hold' in x for x in t0) and h1 > 1 > h2 and el['hang'] == {'k': 'bolts', 'n': 2, 'd': 0.5} and h3 and 'What it hangs by' in card and b1['bend'] > b0['bend'] and free == 'ends' and b2, f'{t0}; hanger of 300 lb at {h1:.2f}, of 9000 lb at {h2:.2f}, bolts at {h3:.2f}; bending {b0["bend"]:.2f}, with more on it {b1["bend"]:.2f}'
+
+@test('FR16', 'A freshly drawn outline goes round a beam, by the pointer: the core still does the carrying, and the 3D view shows the outline')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; c0 = work_(a, i)['C']; away(a, 3); a.tool('shape'); rect(a, (50, 4), (52, 8)); typed(a, "8'"); away(a, 3); sh = a.n('shapes'); a.click(10, 16); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; fpage(a, 'Outside'); word_(a, 'Drawn'); o = a.st('beams')[i].get('out'); c1 = work_(a, i)['C']; parts = a.ev("async () => (await import('/src/framing.js')).framingOf(__rg.state).bodies.map(b => b.part)"); say = tray(a); in3(a); a.shot('FR16')
+    return sh == 1 and o and o['k'] == 'drawn' and len(o['pts']) == 4 and c0 == c1 and parts == ['core', 'out'], f'{o}; checks the same {c0 == c1}; solids {parts}; {say!r}'
+
+@test('FR17', 'A wall is said to hold weight by its button: a door in it then asks for a lintel, and stops asking when it is taken back. A beam is mirrored with M, and M again puts it back')
+def _(a):
+    a.reset(ROOM + [{'t': 'addDoor', 'id': 'd', 'wall': 'n', 's': 17, 'width': 6, 'swing': 1, 'hinge': 0}]); a.click(6, 0); ids = a.ids(); f0 = faults_(a); B = a.p.locator('.ctx [aria-label="Say that it holds weight"]'); n = B.count(); B.first.click(); a.w(300); w = a.st('walls')['n'].get('bears'); f1 = faults_(a); a.shot('FR17'); a.p.locator('.ctx [aria-label="It holds weight. Press to take that back"]').first.click(); a.w(300); f2 = faults_(a); w2 = a.st('walls')['n'].get('bears')
+    away(a, 3); frame_(a, 'Beam'); a.click(0, 16); a.click(30, 16); i = a.ids()[0]; e = lambda: sorted([a.st('beams')[i]['a']['at'], a.st('beams')[i]['b']['at']]); p0 = e(); away(a, 3); a.click(10, 16); a.key('m'); a.w(300); p1 = a.st('beams')[i]; q1 = [p1['a']['at'], p1['b']['at']]; a.key('m'); a.w(300); p2 = e(); q0 = work_(a, i)
+    return ids == ['n'] and n == 1 and w and not w2 and not any('lintel' in x for x in f0) and any('holds weight, with no lintel' in x for x in f1) and not any('lintel' in x for x in f2) and p0 == p2 and q1[0][0] > q1[1][0], f'said {f1}; taken back {f2}; beam {p0}, mirrored {q1}, again {p2}'
+
+@test('FR18', 'Two beams of different depth end on one column: they meet at its middle, the column carries on up to the shallower one, nothing stands in the other, and IFC has it as it is')
+def _(a):
+    two_beams(a); b = list(a.st('beams')); c = list(a.st('columns'))[0]; pick_beam(a, 10, 16); a.tool('frame') if not a.p.is_visible('.tac-frame') else None; kn(a, 'Depth', '11.25'); away(a, 3); d = [a.st('beams')[k]['sec']['d'] for k in b]; f = faults_(a); L = a.ev("async ([p, q, c]) => { const S = await import('/src/structure.js'), F = S.frameOf(__rg.state), G = await import('/src/csg.js'), R = await import('/src/framing.js'), M = Object.fromEntries(R.framingOf(__rg.state).bodies.map(b => [b.id, b.mesh])), Q = await import('/src/solids.js'), v = (m) => (m.t && m.t.length ? Q.quantities(m).volume : 0); return { x: [F.of(p)[0].x1, F.of(q)[0].x0], seat: [F.of(p)[0].props.at(-1).lb, F.of(q)[0].props[0].lb], top: Q.boxOf(M[c]).hi[2], bot: [F.of(p)[0].bot, F.of(q)[0].bot], in: [v(G.common(M[p], M[q])), v(G.common(M[c], M[p])), v(G.common(M[c], M[q]))] } }", [*b, c]); in3(a); a.shot('FR18'); a.key('1'); a.w(600); bad, o, V, off, say = measured_(a, 'FR18')
+    return d == [11.25, 9.25] and not f and L['seat'] == [2.75, 2.75] and L['top'] == L['bot'][1] and all(x < .01 for x in L['in']) and not bad and all(isinstance(q, float) and abs(q) < (.001 if k == c else .02) for k, q in off.items()) and o[c][0] == 'IfcColumn', f'depths {d}, said {f}; {L}; IFC faults {bad}, volumes off by {off}'
+
+@test('FR19', 'A wall drawn on Level 2 over a beam of Level 1 weighs on it, and the beam says so; with it gone the beam carries what it did')
+def _(a):
+    a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; q0 = a.ev('i => __rg.studio.api.work(1).of(i).total', i); away(a, 3); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(800); away(a, 2); a.tool('wall'); a.click(4, 16); a.click(36, 16); away(a, 3); W = [w for w in a.st('walls').values() if w['y1'] == 16 and w['y2'] == 16]; H = a.ev('__rg.state.clearH'); level_(a, 'Level 1'); q1 = a.ev('i => __rg.studio.api.work(1).of(i).total', i); t = tells_(a, i); a.click(10, 16); a.shot('FR19'); want = 16 * H / 12 * 11
+    return len(W) == 1 and abs(q1 - q0 - want) < 0.02 * want and any('level above: a wall' in x for x in t), f'{q0:.0f} lb, with the wall {q1:.0f} lb: {q1 - q0:.0f} more, and it weighs {want:.0f}; {t}'
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

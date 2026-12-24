@@ -22,19 +22,25 @@ export function solve({ L, props, loads = [], EI = 1, fix = [false, false] }) {
   const at = (x) => { let i = seg.findIndex((_, k) => x <= X[k + 1] + 1e-9); if (i < 0) i = seg.length - 1; const t = Math.max(0, Math.min(seg[i].l, x - X[i])), { l, w } = seg[i], s = t / l, [a, b, c, d] = [u[2 * i], u[2 * i + 1], u[2 * i + 2], u[2 * i + 3]]; return { V: S[i].V - w * t, M: S[i].M + S[i].V * t - (w * t * t) / 2, y: a * (1 - 3 * s * s + 2 * s ** 3) + b * l * (s - 2 * s * s + s ** 3) + c * (3 * s * s - 2 * s ** 3) + d * l * (s ** 3 - s * s) + (w * t * t * (l - t) ** 2) / (24 * EI) }; };
   return { R: P.map((x) => force(2 * ix(x))), props: P, M0: [fix[0] ? force(1) : 0, fix[1] ? force(N - 1) : 0], at, X };
 }
-// The worst of all the ways the live load can lie: on each stretch between props, or past the last one, or not. dead, live: loads as above. k: [on dead, on live]
-// { Mmax, Mmin, V(skip): the most shear farther than skip from any prop's face, y: the most sag under live alone and under all, R: [{ max, min }], spans, sag(x) } or { say }
-export function worst({ L, props, dead = [], live = [], EI, fix, k = [1, 1], faces = null }) {
+// The worst of all the ways the loads that come and go can lie: on each stretch between props, or past the last one, or not. dead, live, roof (snow, or people on a roof), wind (upwards: less than nought): loads as above
+// loaded(...) solves each once: { at(k) } or { say }. k: [on dead, on live, on roof, on wind]. worst(...) is that for one k
+// { Mmax, Mmin, V(skip): the most shear farther than skip from any prop's face, y: the most sag under live alone and under all, R: [{ max, min, dead, live, roof, wind }], spans, sag(x) }
+export function worst({ k = [1, 1], ...o }) { const q = loaded(o); return q.say ? q : q.at(k); }
+export function loaded({ L, props, dead = [], live = [], roof = [], wind = [], EI, fix, faces = null }) {
   const D = solve({ L, props, loads: dead, EI, fix }); if (D.say) return D; const P = D.props, cut = [...new Set([0, ...P, L])].sort((a, b) => a - b).filter((x, i, A) => !i || x - A[i - 1] > 1e-6), spans = cut.slice(1).map((b, i) => ({ a: cut[i], b, l: b - cut[i], end: !(P.some((p) => Math.abs(p - cut[i]) < 1e-6) && P.some((p) => Math.abs(p - b) < 1e-6)) }));
-  const C = spans.map((s, i) => { const q = live.flatMap((o) => (o.P != null ? (o.at >= s.a && (o.at < s.b || (i === spans.length - 1 && o.at <= s.b)) ? [o] : []) : Math.min(o.b, s.b) - Math.max(o.a, s.a) > 1e-6 ? [{ ...o, a: Math.max(o.a, s.a), b: Math.min(o.b, s.b) }] : [])); return q.length ? solve({ L, props, loads: q, EI, fix }) : null; }).filter(Boolean);
-  const xs = [...new Set([...D.X, ...C.flatMap((c) => c.X), ...spans.flatMap((s) => Array.from({ length: 49 }, (_, i) => s.a + (s.l * i) / 48))])].sort((a, b) => a - b), pos = (x) => Math.max(0, x), neg = (x) => Math.min(0, x);
-  const rows = xs.map((x) => { const d = D.at(x), c = C.map((q) => q.at(x)), sum = (key, f) => k[0] * d[key] + k[1] * c.reduce((s, q) => s + f(q[key]), 0); return { x, Mp: sum('M', pos), Mn: sum('M', neg), Vp: sum('V', pos), Vn: sum('V', neg), yl: [k[1] * c.reduce((s, q) => s + pos(q.y), 0), k[1] * c.reduce((s, q) => s + neg(q.y), 0)], yt: [k[0] * d.y + k[1] * c.reduce((s, q) => s + pos(q.y), 0), k[0] * d.y + k[1] * c.reduce((s, q) => s + neg(q.y), 0)], M: k[0] * d.M + k[1] * c.reduce((s, q) => s + q.M, 0) }; });
-  // on each side of a prop or a point load the shear jumps: both sides are read
-  const near = (x, e) => { const d = D.at(x + e), c = C.map((q) => q.at(x + e)); return Math.max(Math.abs(k[0] * d.V + k[1] * c.reduce((s, q) => s + pos(q.V), 0)), Math.abs(k[0] * d.V + k[1] * c.reduce((s, q) => s + neg(q.V), 0))); };
-  const V = (skip = 0) => { let v = 0; const off = (x) => P.every((p, i) => Math.abs(x - p) >= skip + (faces?.[i] || 0) - 1e-6); for (const x of [...D.X, ...C.flatMap((c) => c.X), ...P.flatMap((p, i) => [p - skip - (faces?.[i] || 0), p + skip + (faces?.[i] || 0)])]) if (x > -1e-6 && x < L + 1e-6 && off(x)) for (const e of [-1e-5, 1e-5]) if (x + e > 0 && x + e < L) v = Math.max(v, near(x, e)); return v; };
-  const sag = spans.map((s) => { const r = rows.filter((q) => q.x >= s.a - 1e-6 && q.x <= s.b + 1e-6), most = (key) => r.reduce((m, q) => { for (const y of q[key]) if (Math.abs(y) > Math.abs(m.y)) m = { y, x: q.x }; return m; }, { y: 0, x: s.a }); return { ...s, live: most('yl'), all: most('yt') }; });
-  const top = rows.reduce((m, q) => (q.Mp > m.Mp ? q : m)), low = rows.reduce((m, q) => (q.Mn < m.Mn ? q : m));
-  return { Mmax: top.Mp, xMax: top.x, Mmin: low.Mn, xMin: low.x, V, sag, spans, rows, R: P.map((_, i) => ({ max: k[0] * D.R[i] + k[1] * C.reduce((s, c) => s + pos(c.R[i]), 0), min: k[0] * D.R[i] + k[1] * C.reduce((s, c) => s + neg(c.R[i]), 0), dead: D.R[i], live: C.reduce((s, c) => s + c.R[i], 0) })), props: P, y: (x) => k[0] * D.at(x).y + k[1] * C.reduce((s, c) => s + c.at(x).y, 0) };
+  const all = [live, roof, wind].flatMap((Q, kind) => spans.map((s, i) => { const q = Q.flatMap((o) => (o.P != null ? (o.at >= s.a && (o.at < s.b || (i === spans.length - 1 && o.at <= s.b)) ? [o] : []) : Math.min(o.b, s.b) - Math.max(o.a, s.a) > 1e-6 ? [{ ...o, a: Math.max(o.a, s.a), b: Math.min(o.b, s.b) }] : [])); return q.length ? { kind: kind + 1, r: solve({ L, props, loads: q, EI, fix }) } : null; })).filter(Boolean);
+  const xs = [...new Set([...D.X, ...all.flatMap((c) => c.r.X), ...spans.flatMap((s) => Array.from({ length: 49 }, (_, i) => s.a + (s.l * i) / 48))])].sort((a, b) => a - b), pos = (x) => Math.max(0, x), neg = (x) => Math.min(0, x), one = (x) => x, dAt = xs.map((x) => D.at(x)), cAt = xs.map((x) => all.map((c) => c.r.at(x)));
+  const sumR = (i, kind, f) => all.reduce((s, c) => (c.kind === kind ? s + f(c.r.R[i]) : s), 0), R0 = P.map((_, i) => ({ dead: D.R[i], live: sumR(i, 1, one), roof: sumR(i, 2, one), wind: sumR(i, 3, one), most: { live: sumR(i, 1, pos), roof: sumR(i, 2, pos), wind: sumR(i, 3, neg) } }));
+  return { at: (k) => {
+    const C = all.filter((c) => k[c.kind]), K = C.map((c) => k[c.kind]), pick = all.map((c, i) => i).filter((i) => k[all[i].kind]), over = (c, key, f) => c.reduce((s, q, i) => s + K[i] * f(q[key]), 0);
+    const rows = xs.map((x, j) => { const d = dAt[j], c = pick.map((i) => cAt[j][i]), sum = (key, f) => k[0] * d[key] + over(c, key, f); return { x, Mp: sum('M', pos), Mn: sum('M', neg), Vp: sum('V', pos), Vn: sum('V', neg), yl: [over(c, 'y', pos), over(c, 'y', neg)], yt: [sum('y', pos), sum('y', neg)], M: sum('M', one) }; });
+    // on each side of a prop or a point load the shear jumps: both sides are read
+    const near = (x, e) => { const d = D.at(x + e), c = C.map((q) => q.r.at(x + e)); return Math.max(Math.abs(k[0] * d.V + over(c, 'V', pos)), Math.abs(k[0] * d.V + over(c, 'V', neg))); };
+    const V = (skip = 0) => { let v = 0; const off = (x) => P.every((p, i) => Math.abs(x - p) >= skip + (faces?.[i] || 0) - 1e-6); for (const x of new Set([...D.X, ...C.flatMap((c) => c.r.X), ...P.flatMap((p, i) => [p - skip - (faces?.[i] || 0), p + skip + (faces?.[i] || 0)])])) if (x > -1e-6 && x < L + 1e-6 && off(x)) for (const e of [-1e-5, 1e-5]) if (x + e > 0 && x + e < L) v = Math.max(v, near(x, e)); return v; };
+    const sag = spans.map((s) => { const r = rows.filter((q) => q.x >= s.a - 1e-6 && q.x <= s.b + 1e-6), most = (key) => r.reduce((m, q) => { for (const y of q[key]) if (Math.abs(y) > Math.abs(m.y)) m = { y, x: q.x }; return m; }, { y: 0, x: s.a }); return { ...s, live: most('yl'), all: most('yt') }; });
+    const top = rows.reduce((m, q) => (q.Mp > m.Mp ? q : m)), low = rows.reduce((m, q) => (q.Mn < m.Mn ? q : m));
+    return { Mmax: top.Mp, xMax: top.x, Mmin: low.Mn, xMin: low.x, V, sag, spans, rows, k, R: P.map((_, i) => ({ max: k[0] * D.R[i] + C.reduce((s, c, j) => s + K[j] * pos(c.r.R[i]), 0), min: k[0] * D.R[i] + C.reduce((s, c, j) => s + K[j] * neg(c.r.R[i]), 0), ...R0[i] })), props: P, y: (x) => k[0] * D.at(x).y + C.reduce((s, c, j) => s + K[j] * c.r.at(x).y, 0) };
+  } };
 }
 // how much better a moment that changes along a stretch is than an even one, for tipping (AISC 360-16 F1-1). M: |moment| anywhere from a to b
 export function evenness(M, a, b) { const m = (f) => Math.abs(M(a + (b - a) * f)); let top = 0; for (let i = 0; i <= 60; i++) top = Math.max(top, m(i / 60)); const d = 2.5 * top + 3 * m(0.25) + 4 * m(0.5) + 3 * m(0.75); return d ? (12.5 * top) / d : 1; }
@@ -104,3 +110,31 @@ export const concreteE = (fc) => 57000 * Math.sqrt(fc);
 export function concreteI({ b, h, d, As, fc, Ma, Ec = concreteE(fc) }) { const n = 29e6 / Ec, Ig = (b * h ** 3) / 12, B = b / (n * As), kd = (Math.sqrt(2 * d * B + 1) - 1) / B, Icr = (b * kd ** 3) / 3 + n * As * (d - kd) ** 2, Mcr = (7.5 * Math.sqrt(fc) * Ig) / (h / 2), r = (2 / 3) * Mcr; return { Ig, Icr, Mcr, Ie: Ma <= r ? Ig : Math.min(Ig, Icr / (1 - (r / Ma) ** 2 * (1 - Icr / Ig))) }; }
 // a short tied post pressed along its length, 22.4.2
 export const concretePost = ({ Ag, As, fc, fy }) => ({ P: 0.65 * 0.8 * (0.85 * fc * (Ag - As) + fy * As) });
+// What a column can take when it is pressed and bent at once (22.2, 22.4), with the pressed edge at y = 0 and the squashed part c deep. h: its size that way, wide(y): how wide it is there, rods: [{ y, As }]
+// { P, M } as designed for (phi in them), and what steel does at the far bar. A cut 200 deep: exact for a rectangle to a part in a thousand
+export function pressedBent({ h, wide, rods, fc, fy, c }) {
+  const a = Math.min(h, beta1(fc) * c), n = 200; let P = 0, M = 0; for (let i = 0; i < n; i++) { const y = ((i + 0.5) * a) / n, f = (0.85 * fc * wide(y) * a) / n; P += f; M += f * (h / 2 - y); }
+  let far = 0; for (const r of rods) { const e = (0.003 * (c - r.y)) / c, f = Math.max(-fy, Math.min(fy, e * 29e6)) - (r.y < a ? 0.85 * fc : 0); P += f * r.As; M += f * r.As * (h / 2 - r.y); far = Math.max(far, -e); } const phi = phiOf(far, fy / 29e6); return { P: phi * P, M: phi * M, Pn: P, Mn: M, phi, et: far };
+}
+// the most it can be bent while pressed by P: the depth c that balances P is searched for
+export function bentAt(o, P) { const most = 0.8 * 0.65 * (0.85 * o.fc * (o.Ag - o.As) + o.fy * o.As); if (P > most) return 0; let lo = o.h * 0.01, hi = o.h * 4; if (pressedBent({ ...o, c: hi }).P < P) return 0; for (let i = 0; i < 50; i++) { const c = (lo + hi) / 2; if (pressedBent({ ...o, c }).P < P) lo = c; else hi = c; } return pressedBent({ ...o, c: hi }).M; }
+// a slender tied post, free to turn at both ends and held from moving sideways: the moment it is never without, P (0.6 + 0.03 h), grows as it bows (6.6.4.5). lasting: how much of the load always lies on it
+// { P: the most it can be pressed, factored, grows, slender }. Its bow may add at most 4 parts in 10 (6.2.5.3)
+export function concreteSlender(o, { lu, Ig, Ise, lasting = 1 }) {
+  const Ec = concreteE(o.fc), EI = (0.2 * Ec * Ig + 29e6 * Ise) / (1 + lasting), Pc = (Math.PI ** 2 * EI) / (lu * lu), d = (P) => (P < 0.75 * Pc ? Math.max(1, 1 / (1 - P / (0.75 * Pc))) : Infinity), good = (P) => { const g = d(P); return g <= 1.4 && g * P * (0.6 + 0.03 * o.h) <= bentAt(o, P); };
+  let lo = 0, hi = concretePost(o).P; if (!good(hi)) { for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (good(m)) lo = m; else hi = m; } } else lo = hi; return { P: lo, Pc, EI, grows: d(lo) };
+}
+
+// ---------- bolts ----------
+// A bolt through the middle of a wood beam with a steel plate at each side (NDS 2018 Table 12.3.1A, double shear): what it can carry across the grain. D: the bolt, lm: how wide the beam is, ls: how thick a plate
+// Re, k3 and the reduction Rd as printed there; Fem = 6100 G^1.45 / sqrt(D) across the grain and 11200 G along it, to the nearest 50 (Table 12.3.3)
+export function boltWood({ D, lm, ls = 0.25, G, across = true, Fes = 87000, Fyb = 45000 }) {
+  const Fem = Math.round((across ? (6100 * G ** 1.45) / Math.sqrt(D) : 11200 * G) / 50) * 50, K = across ? 1.25 : 1, Re = Fem / Fes, k3 = -1 + Math.sqrt((2 * (1 + Re)) / Re + (2 * Fyb * (2 + Re) * D * D) / (3 * Fem * ls * ls));
+  const Z = { crushes: (D * lm * Fem) / (4 * K), plate: (2 * D * ls * Fes) / (4 * K), bends: (2 * k3 * D * ls * Fem) / ((2 + Re) * 3.2 * K), folds: ((2 * D * D) / (3.2 * K)) * Math.sqrt((2 * Fem * Fyb) / (3 * (1 + Re))) }, how = Object.keys(Z).reduce((a, b) => (Z[b] < Z[a] ? b : a)); return { Z: Z[how], how };
+}
+// how near the edges bolts one above the other may be when they push across the grain: 4 D from the edge they push towards, 1.5 D from the other (Table 12.5.1C). apart: between them
+export const boltRoom = (n, D, apart = 4 * D) => 5.5 * D + (n - 1) * apart;
+// shear in a wood beam held by bolts near its end: only what is above the lowest of them counts, and less of that (3.4.3.3)
+export const boltShear = ({ b, d, de, Fv }) => ((2 / 3) * Fv * b * de) * (de / d) ** 2;
+// a bolt through the web of a steel beam to one plate (AISC 360-16 J3.6 and J3.10): cut off, or the web tears. A325, its thread in the cut
+export const boltSteel = ({ D, tw, Fu }) => ({ Z: Math.min((54000 * Math.PI * D * D) / 4, 2.4 * D * tw * Fu) / 2 });
