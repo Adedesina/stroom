@@ -140,10 +140,13 @@ export function swept(st, pl, u, m, k, q, { C: C0, La, Lb, own }) {
   const had = was.some((x) => x > 1e-6) ? Math.max(...[[0, La], [Lb, L]].flatMap(([x, y]) => Array.from({ length: 24 }, (_, i) => Math.abs(C0.at(x + ((y - x) * (i + 0.5)) / 24).k)))) : 0;
   // (steps so deep that two risers and a tread come to more than is a natural step, where they did not before, are only taken where nothing else will do)
   const pace = (T) => 2 * pl.R + T * CELL > RULES.stairPace.max + 1e-6, was2 = pl.frames.some((x) => x.n > 1 && pace(x.L / (x.n - 1))), long = (T) => !was2 && pace(T);
-  for (const [more, share] of q ? [[0, 0.98], [0, 0.93], [0.1, 0.96], [0.25, 0.95], [0.5, 0.95], [1, 0.95], [0.5, 0.88], [1, 0.75]] : [[0, 1]]) {
-    const M = L + (more / CELL) * (n - 1), T = q ? (M - q.D) / (n - 2) : 0; if (q && T * CELL < RULES.stairSize.tread[0]) return first;
-    const a = q ? T * (q.i - 1) : null, C = q ? eased(S0, M, a, a + q.D, null, bends(u.st, r, T, share, had)) : S0, two = C && divided(u.st, W[m], r, n, C, own.map((s) => (s * M) / L), T, q ? [q] : [], bends(u.st, r, T || f.L / (n - 1), 0.995, had), q && share > 0.75), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]); if (!set) continue;
-    const z = stairPlan({ ...u.st, ...set }, pl.rise, pl.slab), now = !z.say && !tight(z) && (!q || z.landings.find((x) => x.run === k)?.flow); if (!now) continue; first ||= set; if (narrower(was, z)) continue; if (long(T)) { spare ||= set; continue; }
+  // a landing is measured on the line as it came out, which may be shorter there than the one that was asked for: never under what the code asks because of that
+  const low = (z) => (q ? Math.max(0, Math.min(q.D, LAND) - z.landings.find((x) => x.run === k)?.depth / CELL - 0.025) || 0 : 0);
+  const tries = q ? [[0, 0.98], [0, 0.93], [0.1, 0.96], [0.25, 0.95], [0.5, 0.95], [1, 0.95], [0.5, 0.88], [1, 0.75]] : [[0, 1]];
+  for (const it of tries) {
+    const [more, share, up = 0] = it, D = q ? q.D + up : 0, M = L + (more / CELL) * (n - 1), T = q ? (M - D) / (n - 2) : 0; if (q && T * CELL < RULES.stairSize.tread[0]) return first;
+    const a = q ? T * (q.i - 1) : null, C = q ? eased(S0, M, a, a + D, null, bends(u.st, r, T, share, had)) : S0, two = C && divided(u.st, W[m], r, n, C, own.map((s) => (s * M) / L), T, q ? [{ i: q.i, D }] : [], bends(u.st, r, T || f.L / (n - 1), 0.995, had), q && share > 0.75), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]); if (!set) continue;
+    const z = stairPlan({ ...u.st, ...set }, pl.rise, pl.slab), now = !z.say && !tight(z) && (!q || z.landings.find((x) => x.run === k)?.flow); if (!now) continue; first ||= set; if (low(z) && !up) tries.splice(tries.indexOf(it) + 1, 0, [more, share, low(z) + 0.03]); if (narrower(was, z) || low(z)) continue; if (long(T)) { spare ||= set; continue; }
     // the next one that will do is taken instead if its landing turns far less: else the landing would swing about while it is slid
     const turn = q ? Math.abs(z.landings.find((x) => x.run === k).flow.th) : 0; if (!q) return set; if (ok) return ok.turn > 1.5 * turn ? set : ok.set; ok = { set, turn };
   }
@@ -157,9 +160,9 @@ export function swept(st, pl, u, m, k, q, { C: C0, La, Lb, own }) {
       const two = divided(u.st, W[m], r, n, C, [], T, [], lim, true), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab); if (z && !z.say && !tight(z) && !narrower(was, z)) return set;
     } return first;
   }
-  const one = (D, more, share, by = true) => {
+  const one = (D, more, share, by = true, again = false) => {
     const T = (L - D) / (n - 2) + more / CELL; if (T * CELL < RULES.stairSize.tread[0]) return null; const cap = bends(u.st, r, T, share, had), lim = bends(u.st, r, T, 0.997, had), C = bendWithin({ from: C0.at(0), to: C0.at(L), turn, parts: [{ len: T * (q.i - 1), cap }, { len: D, cap: (t, way) => cap(t, way, true) }, { len: T * (n - q.i - 1), cap }] }); if (!C) return null; lim.joints = true;
-    const two = divided(u.st, W[m], r, n, C, [], T, [{ i: q.i, D }], lim, by), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab); return z && !z.say && !tight(z) && z.landings.find((x) => x.run === k)?.flow && !narrower(was, z) ? set : null;
+    const two = divided(u.st, W[m], r, n, C, [], T, [{ i: q.i, D }], lim, by), set = two && stored(u.st, [...W.slice(0, m), ...two, ...W.slice(m + 1)]), z = set && stairPlan({ ...u.st, ...set }, pl.rise, pl.slab); if (!z || z.say || tight(z) || !z.landings.find((x) => x.run === k)?.flow || narrower(was, z)) return null; return !low(z) ? set : again ? null : one(D + low(z) + 0.03, more, share, by, true);
   };
   // (give: nobody asked for this depth just now. Then a landing that was deeper than the code asks may come down to that)
   const deep = [q.D, ...(q.give && q.D > LAND + 1e-3 ? [LAND] : [])];
@@ -178,9 +181,9 @@ export function cutSet(st, pl, k, to) {
   const u = goesOn(st, pl, k) && unlanded(st, pl), i0 = u ? u.pl.frames[u.at[k].m].i0 : 0; if (to?.riser != null) to = { ...to, i: to.riser - i0 };
   if (u) {
     const { m } = u.at[k], j = u.at.slice(0, k).filter((q) => q.m === m).length, had = u.cuts[m][j]; if (to && had && (to.i ?? had.i) === had.i && Math.abs((to.D ?? had.D) - had.D) < 0.01) return { runs: st.runs };
-    const q = to && { i: to.i ?? had.i, D: to.D ?? had.D, give: to.D == null }, cuts = (q) => u.cuts.map((c, x) => (x !== m ? c : q ? c.map((z, y) => (y === j ? q : z)) : c.filter((_, y) => y !== j))), all = (set) => set && { x: u.st.x, y: u.st.y, a: u.st.a, tread: u.st.tread, ...(u.st.build ? { build: u.st.build } : {}), ...set }, set = led(st, pl, u, k, m, q), out = set || relanded(u.st, u.pl, cuts(q)), stands = (x) => !!x && !stairPlan({ ...st, ...x }, pl.rise, pl.slab).say;
-    // cut the plain way it cannot be built: with a landing no deeper than the code asks (where nobody asked for this depth just now), or with the runs gone over into one line
-    if (out && !set && q && !u.st.runs[m].line && !stands(all(out))) { const less = q.give && q.D > LAND + 1e-3 ? { ...q, D: LAND } : null, x = less && all(relanded(u.st, u.pl, cuts(less))); if (stands(x)) return x; for (const D of [q.give ? null : q.D, ...(less ? [LAND] : [])]) { const y = across(st, pl, k, { i: i0 + q.i, D }); if (stands(y)) return y; } }
+    const q = to && { i: to.i ?? had.i, D: to.D ?? had.D, give: to.D == null }, cuts = u.cuts.map((c, x) => (x !== m ? c : to ? c.map((z, y) => (y === j ? q : z)) : c.filter((_, y) => y !== j))), all = (set) => set && { x: u.st.x, y: u.st.y, a: u.st.a, tread: u.st.tread, ...(u.st.build ? { build: u.st.build } : {}), ...set }, set = led(st, pl, u, k, m, q), out = set || relanded(u.st, u.pl, cuts), stands = (x) => !!x && !stairPlan({ ...st, ...x }, pl.rise, pl.slab).say;
+    // cut the plain way it cannot be built: then with the runs gone over into one line, the landing as deep as it is or (where nobody asked for this depth just now) no deeper than the code asks
+    if (out && !set && q && !u.st.runs[m].line && !stands(all(out))) { for (const D of [q.give ? null : q.D, ...(q.give && q.D > LAND + 1e-3 ? [LAND] : [])]) { const y = across(st, pl, k, { i: i0 + q.i, D }); if (stands(y)) return y; } }
     if (out) return all(out);
   } else if (!to) return joined(st, pl, k); else if (to.i == null) { const f = pl.frames[k], g = pl.frames[k + 1]; if (!(f?.line && g?.line)) return { runs: landingRuns(st, pl, k, to.D * CELL) }; }
   return to && across(st, pl, k, { i: to.i == null ? null : i0 + to.i, D: to.D ?? null });
