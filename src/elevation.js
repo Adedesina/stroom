@@ -18,6 +18,7 @@ import { isSolid, EXTRA } from './form.js';
 import { builtLevel, project } from './built.js';
 import { cutLevel, cutsOnWall, headsOnWall } from './carve.js';
 import { fmtIn, parseLength } from './units.js';
+import { foot } from './paper.js';
 
 const MIN = 6, DOOR_IN = 80, r6 = (v) => Math.round(v * 1e6) / 1e6, M = (inches) => (inches * 0.0254).toFixed(2) + ' m', both = (i) => `${fmtIn(i)} · ${M(i)}`;
 // as high as it is really built: a wall typed taller than its level stops under the slab above, in 3D and in IFC too
@@ -65,7 +66,9 @@ export function openElevation(app, wallId, sel = null) {
   const X = (s) => (flip ? V.x0 + (V.L - s) * V.k : V.x0 + s * V.k), Z = (z) => V.y0 - (z * V.k) / CELL_IN, S = (x) => (flip ? V.L - (x - V.x0) / V.k : (x - V.x0) / V.k), ZI = (y) => ((V.y0 - y) / V.k) * CELL_IN;
 
   // ---- drawing ----
+  let sheet = null;      // while the wall is drawn for paper: that sheet's size and scale
   function fit() {
+    if (sheet) { cv.width = sheet.w * sheet.d; cv.height = sheet.h * sheet.d; V = { ...sheet, L: frame(wall()).L }; return; }
     const r = cv.parentElement.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
     const L = frame(wall()).L, A_ = app.A(), G_ = A_?.geo.walls.get(wallId), H = Math.max(reachH(), ...headsOnWall(G_ ? cutLevel(st(), A_.geo, st().clearH ?? null) : null, G_, frame(wall())).flat().map((p) => p[1])), q = full ? full.inset() : { l: floors() ? 160 : 75, r: floors() ? 160 : 75, t: 40, b: 52 }, k = Math.max(0.5, Math.min((r.width - q.l - q.r) / L, ((r.height - q.t - q.b) / H) * CELL_IN)), mid = q.l + (r.width - q.l - q.r) / 2, y0 = r.height - q.b - (full ? Math.max(0, (r.height - q.t - q.b - (H * k) / CELL_IN) / 2) : 0); V = { w: r.width, h: r.height, d, L, H, k, mid, x0: mid - (L * k) / 2, y0 };
   }
@@ -103,7 +106,7 @@ export function openElevation(app, wallId, sel = null) {
     if (!wall()) return; fit(); const s = trial || st(), w = s.walls[wallId] || wall(), H = builtH(s, w); hits = [];
     const L = frame(w).L; V.L = L; V.x0 = V.mid - (L * V.k) / 2; g.setTransform(V.d, 0, 0, V.d, 0, 0); g.clearRect(0, 0, V.w, V.h);
     const rc = reach(), a = X(-rc[0]), b = X(L + rc[1]), x0 = Math.min(a, b), x1 = Math.max(a, b);
-    const list = opens(s), me = app.sel(), T = tees(s), ux = ([p, q]) => { const m = X(p <= 0.05 ? p - rc[0] : p), n = X(q >= L - 0.05 ? q + rc[1] : q); return [Math.min(m, n), Math.max(m, n)]; };
+    const list = opens(s), me = sheet ? null : app.sel(), T = tees(s), ux = ([p, q]) => { const m = X(p <= 0.05 ? p - rc[0] : p), n = X(q >= L - 0.05 ? q + rc[1] : q); return [Math.min(m, n), Math.max(m, n)]; };
     g.fillStyle = '#dddbd5'; g.fillRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); g.fillStyle = '#e7e5e0'; for (const u of shownUp()) for (const q of u.spans) { const [m, n] = ux(q); g.fillRect(m, Z(u.z1), n - m, Z(u.z0) - Z(u.z1)); }
     // Each opening is drawn as a hole only where it is really cut, storey by storey: on this level as the plan, 3D and IFC cut it (openings.js,
     // 'valid'); in a wall above, unless a wall meeting that one has its centre line inside it (the same rule, through.js). Where it is not cut,
@@ -141,7 +144,15 @@ export function openElevation(app, wallId, sel = null) {
     const go = trial && !drag ? slides(st(), trial).filter((m) => m.o.wall === wallId) : []; cv.dataset.moves = JSON.stringify(go.map((m) => [m.o.id, fmtIn(m.by * CELL_IN)]));
     const said = []; for (const m of go) { const q = trial.wins[m.o.id], a = X(m.o.s + m.o.width / 2), b = X(q.s + q.width / 2), z = Z((q.door.head ?? 84) + 12), e = Math.sign(b - a) * 5; g.strokeStyle = g.fillStyle = '#c8402f'; g.lineWidth = 1.5; g.setLineDash([4, 3]); line(a, Z(0), a, z); g.setLineDash([]); line(a, z, b, z); g.beginPath(); g.moveTo(b, z); g.lineTo(b - e, z - 4); g.lineTo(b - e, z + 4); g.fill(); const l = `moves ${fmtIn(m.by * CELL_IN)}`, mx = (a + b) / 2, wide = g.measureText(l).width / 2 + 6; let y = z - 11; while (said.some((q) => Math.abs(q[0] - mx) < q[2] + wide && Math.abs(q[1] - y) < 15)) y -= 16; said.push([mx, y, wide]); text(l, mx, y, { c: '#c8402f' }); }
     for (const h of hits) if (hover === h.key && !h.dim) { g.strokeStyle = BLUE; g.lineWidth = 2; g.beginPath(); g.arc(h.at[0], h.at[1], 9, 0, 7); g.stroke(); }
-    full?.painted(cv);
+    if (!sheet) full?.painted(cv);
+  }
+  // the wall at an architect's scale on the smallest sheet that holds it, with nothing picked and no handles
+  function onPaper(PAPER, SCALES, level) {
+    const was = [trial, drag, rep, hover], L = frame(wall()).L / 2, H = Math.max(reachH(), V?.H || 0) / 12, fits = ([pw, ph], k) => (L + 2) * k <= pw - 1.6 - (floors() ? 3.4 : 0) && (H + 2) * k <= ph - 2.6;
+    const [[w, h], [k, name]] = SCALES.filter(([q]) => q >= 1 / 8).map((q) => [PAPER[0], q]).concat(SCALES.map((q) => [PAPER[1], q])).find(([p, q]) => fits(p, q[0])) || [PAPER[1], SCALES[SCALES.length - 1]], S = (k * 96) / 2, page = document.createElement('canvas'), d = 2, title = `SCALE ${name} IN = 1 FT ON ${w} × ${h} IN`;
+    page.width = w * 96 * d; page.height = h * 96 * d; const p = page.getContext('2d'); p.fillStyle = '#fff'; p.fillRect(0, 0, page.width, page.height);
+    try { sheet = { w: w * 96, h: h * 96, d, H: H * 12, k: S, mid: w * 48, y0: h * 48 + H * k * 48 }; trial = drag = rep = hover = null; paint(); p.drawImage(cv, 0, 0); } finally { sheet = null; [trial, drag, rep, hover] = was; paint(); }
+    p.setTransform(d, 0, 0, d, 0, 0); foot(p, w * 96, h * 96, S, `${level}, a wall square on`, title, '#111211', '"Helvetica Neue", Helvetica, Arial, sans-serif'); return { page, w, h, title };
   }
   // while repeating: how far it goes (two handles), the clear spaces under the wall, and each part of an opening that something stands in
   function repMarks(H) {
@@ -434,5 +445,5 @@ export function openElevation(app, wallId, sel = null) {
   };
   function close() { drop(); window.removeEventListener('keydown', keys, true); ro.disconnect(); clearTimeout(settle); box.remove(); app.closed(); }
   if (sel) app.select(sel); refresh();
-  return { refresh: () => { if (!drag && !trying) refresh(); }, close, wallId, floors: () => floors(), knobs, paint };
+  return { onPaper, refresh: () => { if (!drag && !trying) refresh(); }, close, wallId, floors: () => floors(), knobs, paint };
 }

@@ -40,6 +40,7 @@ import { shapeTrouble, wordOf, shapeFoot, hangsOn, withCarried } from './shapes.
 import { withRoofs, outlinesOf as wallOutlines, straight, under, topOf } from './follow.js';
 import { ShapeTool, middleOf } from './shapetool.js';
 import { withOffset } from './shapeoffset.js';
+import { PX, pngOf, give, isBlank, onSheet, printing } from './paper.js';
 import { footOf, offFoot, carving, shapesOf, slabParts, slabMesh, slabCuts, bodiesOf } from './carve.js';
 
 // A glass bar takes the colour of the worst result in the room(s) it floats over: red = breaks a rule, amber = works but worse,
@@ -2433,7 +2434,7 @@ $('bSheet').onclick = () => {
 };
 // The plan on paper: the whole floor at an architect's scale on the smallest of two sheets that holds it at 1/8 in or
 // larger, else the largest scale the big sheet holds. Text is a set size on the paper, whatever the zoom on screen.
-const SCALES = [[1 / 4, '1/4'], [3 / 16, '3/16'], [1 / 8, '1/8'], [3 / 32, '3/32'], [1 / 16, '1/16'], [1 / 32, '1/32'], [1 / 64, '1/64'], [1 / 128, '1/128']], PAPER = [[17, 11], [36, 24]], PX = 96;      // 96 px to the inch
+const SCALES = [[1 / 4, '1/4'], [3 / 16, '3/16'], [1 / 8, '1/8'], [3 / 32, '3/32'], [1 / 16, '1/16'], [1 / 32, '1/32'], [1 / 64, '1/64'], [1 / 128, '1/128']], PAPER = [[17, 11], [36, 24]];
 const printPlan = () => exactly(printNow);      // with every solid as it really is, however long that takes
 function printNow() {
   const c = current(); let B = (state.shell.open ? planBox() : null) || [0, 0, state.shell.w || 64, state.shell.h || 64]; if (secRoom()) B = [B[0], Math.min(c.A.oy || 0, B[1]) - secRoom(), B[2], B[3]]; const w = B[2] - B[0], h = B[3] - B[1];      // with the section or elevation that stands over the plan on a drawing sheet
@@ -2441,15 +2442,23 @@ function printNow() {
   const pick = SCALES.filter(([k]) => k >= 1 / 8).map((s) => [PAPER[0], s]).concat(SCALES.map((s) => [PAPER[1], s])).find(([p, s]) => fits(p, s[0])) || [PAPER[1], SCALES[SCALES.length - 1]];
   const [[pw, ph], [k, name]] = pick, S = (k * PX) / 2, W = pw * PX, H = ph * PX, page = document.createElement('canvas');
   Object.defineProperty(page, 'clientWidth', { value: W }); Object.defineProperty(page, 'clientHeight', { value: H });
-  const v = { scale: S, ox: W / 2 - ((B[0] + B[2]) / 2) * S, oy: H / 2 - ((B[1] + B[3]) / 2) * S }, print = { dpr: 2, title: `SCALE ${name} IN = 1 FT ON ${pw} × ${ph} IN`, scale: k };
+  const v = { scale: S, ox: W / 2 - ((B[0] + B[2]) / 2) * S, oy: H / 2 - ((B[1] + B[3]) / 2) * S }, print = { dpr: 2, title: `SCALE ${name} IN = 1 FT ON ${pw} × ${ph} IN`, scale: k, level: lv.activeLevel(project).name };
   const paper = { ...ui, print, sel: null, selSet: new Set(), roomPt: null, hover: null, grip: null, curvePts: null, dims: null, spacing: null, rounds: null, snap: null, refs: null, band: null, box: null, flash: null, chain: null, chainPts: null, draft: null, numeric: null, lens: {}, northAt: [W - 64, 176], attrAt: [W - 40, 116] };
-  draw(page, v, c.s, c.A, paper); return { page, print, texts: paper.texts };
+  draw(page, v, c.s, c.A, paper); for (const d of [1.5, 1]) if (isBlank(page)) { print.dpr = d; draw(page, v, c.s, c.A, paper); }      // a tablet holds no picture as large as the big sheet: coarser then, never empty
+  return { page, print, texts: paper.texts, w: pw, h: ph };
 }
 $('bLab').onclick = () => { const k = Object.keys(DENSITIES); ui.density = k[(k.indexOf(ui.density || 'auto') + 1) % k.length]; localStorage.setItem('stroom-labels', ui.density); showDensity(); paint(); };
 function showDensity() { $('bLab').textContent = `Labels · ${DENSITIES[ui.density || 'auto']}`; }
 ui.lens.code = localStorage.getItem('stroom-code') === 'on';
 ui.density = DENSITIES[localStorage.getItem('stroom-labels')] ? localStorage.getItem('stroom-labels') : 'auto'; showDensity();
-$('bShot').onclick = () => { if (!ui.in3d) { const a = document.createElement('a'); a.href = printPlan().page.toDataURL('image/png'); a.download = 'stroom-plan.png'; a.click(); return; } if (!v3d) return; const a = document.createElement('a'); const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : 'no site yet'; a.href = exactly(() => { renderAll(); return v3d.exportPNG(`Stroom · ${where} · ${lv.activeLevel(project).name}`); }); a.download = 'stroom-render.png'; a.click(); };
+// what is looked at, as it goes to paper: a wall square on, the building in 3D, or the plan
+const sheetNow = () => {
+  if (elev) return { ...elev.onPaper(PAPER, SCALES, lv.activeLevel(project).name), name: 'stroom-wall' };
+  if (ui.in3d && v3d) { const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : 'no site yet'; return { page: exactly(() => { renderAll(); return v3d.picture(`Stroom · ${where} · ${lv.activeLevel(project).name}`); }), w: PAPER[0][0], h: PAPER[0][1], margin: 0.5, name: 'stroom-render' }; }
+  const q = printPlan(); return { ...q, name: 'stroom-plan' };
+};
+$('bShot').onclick = async () => { const q = sheetNow(), b = await pngOf(q.page, q.page.width / (q.w - 2 * (q.margin || 0))); if (b) give(b, `${q.name}.png`); else toast('The picture could not be made'); };
+const printSheet = printing(() => { const d = studio?.detail?.sheet(); if (d) return d; const q = sheetNow(); return { ...q, margin: 0, el: q.margin ? onSheet(q.page, q.w, q.h, q.margin) : q.page }; });
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); if (ui.in3d) v3d?.frame(shapes.spread()); paint(); };
@@ -2519,7 +2528,7 @@ const api = {
   reached: (inches) => { const n = A.navAt(inches), R = A.rooms.filter((r) => !r.out && r.area >= 6 && !r.open && r.tag !== 'Shaft'); if (!n || !n.order.length) return null; const on = new Set(); for (let c = 0; c < n.cover.length; c++) if (n.cover[c]) on.add(A.roomOf[c]); const miss = R.filter((r) => !on.has(r.id)).map((r) => r.name); return { n: R.length - miss.length, of: R.length, miss }; },
   goTo: (c) => { const id = c.furn || c.stair || c.shape; if (id && entity(id)) selectIds([id]); else selectIds([]); const at = c.at && px([c.at.x, c.at.y]), E = edges(); if (at && (at[0] < E.L || at[1] < E.top || at[0] > cv.clientWidth - E.R || at[1] > cv.clientHeight - E.bot)) { view.ox += (E.L + cv.clientWidth - E.R) / 2 - at[0]; view.oy += (E.top + cv.clientHeight - E.bot) / 2 - at[1]; } flashFor(c.key); clearTimeout(api.fl); api.fl = setTimeout(() => flashFor(null), 1600); }, flash: (k) => { if (ui.flash !== k) { clearTimeout(api.fl); flashFor(k); } },
   footprint: () => (stack?.levels?.[0]?.fp?.length ? stack.levels[0].fp : A?.geo ? lv.footprint(A.geo) : []),      // the ground floor's outline, plan squares
-  see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
+  see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, play: () => pick('play'), fork: doFork,
   roofOpen: () => !!stack?.sky?.length, switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
   empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || shapes.busy() || drag || chain || ui.stairDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,

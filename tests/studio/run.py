@@ -1809,6 +1809,48 @@ def t(a):
     o['wider'] = one_st(a)['width'] == 36 and near((y0 - z0) * 6, 8, .3) or (y0, z0); o['clear of the wall'] = z1 <= w + .01 and not {'wall', 'width'} & set(v['bad']) or (z1, w, v['bad']); a.key('Meta+z'); a.w(300); fixes(a, 2); a.p.locator('.ctx .sug').last.click(); a.w(500); v = a.ev(STAIR); o['all at once'] = one_st(a)['width'] == 36 and not {'wall', 'width', 'norail'} & set(v['bad']) or v['bad']; o['sound'] = sound(a) == [] or sound(a); return yes(o)
 
 
+# ---- on paper, by finger, old files (src/paper.js, src/finger.js): SR90 to SR99 ----
+STAIRS = ROOT / 'docs/geometry/examples/stairs'
+def drawing(a, name, **k):      # opens a drawing from a file, as "Open a file" does
+    a.reset([], **k); a.p.set_input_files('input[type=file]', str(name if isinstance(name, Path) else STAIRS / f'{name}.stroom.json')); a.p.wait_for_function("() => Object.keys(__rg.state.walls || {}).length > 1"); a.w(600)
+def level(a, i): a.ev('i => { const L = __rg.studio.api.levels(); __rg.studio.api.switchLevel(L[i].id); }', i); a.w(500)
+def picture(a):      # "Save a picture", and the file it gives: its size in pixels, pixels to the metre as the file says, and what is on it
+    a.p.click('#sMore'); a.w(200)
+    with a.p.expect_download(timeout=30000) as d: a.p.click('#mShot')
+    b = Path(d.value.path()).read_bytes(); i = b.find(b'pHYs'); a.w(200); import base64
+    a.ev("async (b) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const g = c.getContext('2d'); g.drawImage(m, 0, 0); window.__pic = g.getImageData(0, 0, c.width, c.height); }", base64.b64encode(b).decode())
+    return {'name': d.value.suggested_filename, 'size': [int.from_bytes(b[k:k + 4], 'big') for k in (16, 20)], 'dpi': round(int.from_bytes(b[i + 4:i + 8], 'big') * .0254) if i > 0 else None}
+# the greys of a part of that picture, in inches on the paper: { grey: how many }
+greys = lambda a, x0, y0, x1, y1: {int(k): v for k, v in a.ev('''([x0, y0, x1, y1]) => { const m = window.__pic, o = {}; for (let y = Math.round(y0 * 192); y < y1 * 192; y++) for (let x = Math.round(x0 * 192); x < x1 * 192; x++) { const i = (y * m.width + x) * 4, k = m.data[i + 3] < 255 ? -1 : m.data[i + 1]; o[k] = (o[k] || 0) + 1; } return o; }''', [x0, y0, x1, y1]).items()}
+
+@test('SR90', 'A saved picture is a sheet of white paper that says how large it is: true to scale, without the grid, with its level and a scale bar. What lies under a floor is not seen through it')
+def t(a):
+    drawing(a, '01-benchmark-to-code'); o = {}; q = picture(a); o['17 by 11 in, and the file says so'] = q == {'name': 'stroom-plan.png', 'size': [3264, 2112], 'dpi': 192} or q; e = greys(a, .1, .1, 4.2, 9); o['white paper, no grid'] = set(e) == {255} or {k: e[k] for k in list(e)[:4]}
+    ink = '''([y, x0, x1]) => { const m = window.__pic; let a = -1, b = -1; for (let x = x0 * 192; x < x1 * 192; x++) if (m.data[(Math.round(y * 192) * m.width + x) * 4 + 1] < 100) { if (a < 0) a = x; b = x; } return b - a + 1; }'''; w = a.ev(ink, [2, 3, 14]) / 192; want = (78 / 2 + 8 / 12) * 3 / 16; o['the building measures what it is'] = abs(w - want) < .02 or (w, want); bar = a.ev(ink, [1010 / 96, 12, 17]) / 192; o['a bar of 10 ft'] = abs(bar - 10 * 3 / 16) < .02 or bar
+    level(a, 1); picture(a); f = greys(a, 6.25, 6, 6.45, 6.6); o['nothing shows through the floor'] = len(f) == 1 or f; T = a.ev("__rg.printPlan().texts.map(t => ({ text: t.text, box: t.box }))"); dn = next(t for t in T if t['text'] == 'DN')['box']; S = 3 / 16 * 96 / 2
+    g = a.ev("[...__rg.A.geo.walls.values()].filter(q => q.w.kind === 'guard').map(q => q.P)"); mid = [(dn[0] + dn[2]) / 2 / S, (dn[1] + dn[3]) / 2 / S]; o['DN stands clear of the guard'] = min(math.dist(mid, p) for P in g for p in P) * S > 9 or 'on it'; a.shot('SR90')
+    drawing(a, '04-half-turn'); level(a, 1); S = a.ev('__rg.printPlan().print.scale') * 48; B = [t['box'] for t in a.ev("__rg.printPlan().texts") if t['kind'] == 'room']; over = [1 for b in B for P in a.ev("[...__rg.A.geo.walls.values()].filter(q => q.w.kind === 'guard').map(q => q.P)") for p, r in zip(P, P[1:]) if min(p[0], r[0]) * S < b[2] and max(p[0], r[0]) * S > b[0] and min(p[1], r[1]) * S < b[3] and max(p[1], r[1]) * S > b[1]]; o['no name on a guard'] = len(B) == 1 and not over; return yes(o)
+
+@test('SR91', 'Print: the browser gets the drawing on one sheet of the right size, not the screen. The plan, a wall square on, the stair\'s detail and the 3D view; then the screen is as it was')
+def t(a):
+    drawing(a, '01-benchmark-to-code'); o = {}; a.ev('(window.print = () => { window.__asked = (window.__asked || 0) + 1; }, 0)'); a.p.click('#sMore'); a.w(200); a.p.click('#mPrint'); a.w(400); o['Print is in the menu'] = a.ev('window.__asked') == 1
+    SEEN = "[...document.querySelectorAll('body *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => [e.tagName, e.id, Math.round(e.getBoundingClientRect().width / 96 * 100) / 100]).slice(0, 3)"
+    def sheet(k, n=1):
+        a.w(1700); b = a.p.pdf(prefer_css_page_size=True); a.w(300); o[f'{k}: one page, 17 by 11'] = b.count(b'/Type /Page\n') + b.count(b'/Type /Page ') + b.count(b'/Type /Page/') == 1 and b'[0 0 1224 792]' in b or [b.count(b'/Type /Page'), b[b.find(b'MediaBox'):][:40]]
+        a.p.emulate_media(media='print'); a.w(100); s = a.ev(SEEN); a.p.emulate_media(media='screen'); a.w(300); o[f'{k}: only the sheet'] = s[0][:2] == ['DIV', 'paper'] and s[1][0] in ('CANVAS', 'DIV') and 14 < s[1][2] <= 17 or s; return a.ev("(() => { const c = document.querySelector('#paper canvas'); if (!c) return null; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 120) n++; return [c.width, c.height, n]; })()")
+    was = a.ev('[__rg.view.scale, __rg.view.ox, __rg.view.oy, document.querySelector("#plan").width]'); p = sheet('plan'); o['the plan is on it'] = p[:2] == [3264, 2112] and p[2] > 40000 or p; o['the screen is as it was'] = a.ev('[__rg.view.scale, __rg.view.ox, __rg.view.oy, document.querySelector("#plan").width]') == was
+    k = list(a.st('stairs'))[0]; a.ev(f"(__rg.studio.api.select(['{k}']), 0)"); a.w(300); a.p.locator('.ctx').get_by_role('button', name='Detail').first.click(); a.w(700); sheet('detail'); o['the detail is drawn with lines'] = a.ev("!!document.querySelector('#paper svg')"); a.key('Escape'); a.w(500)
+    w = next(k for k, v in a.st('walls').items() if not v.get('kind')); a.ev(f'(__rg.studio.go("elev", "{w}"), 0)'); a.w(800); e = sheet('a wall'); o['the wall is on it'] = e[:2] == [3264, 2112] and e[2] > 3000 or e; q = picture(a); o['and is saved as a picture'] = q['name'] == 'stroom-wall.png' and q['dpi'] == 192 or q; a.shot('SR91-wall'); a.key('1'); a.w(500)
+    a.key('3'); a.w(3000); v = sheet('3D'); o['the view is on it'] = v[:2] == [3264, 2112] and v[2] > 1500 or v; a.shot('SR91'); return yes(o)
+
+@test('SR92', 'A handrail in the plan is two unbroken lines: dashed above the cut from the second step to the top, also over the steps that are cut; whole where the level above sees it')
+def t(a):
+    o = {}; Q = '''async () => { const D = await import('/src/stairdraw.js'), pl = __rg.A.stairs.find(p => p.build), R = D.partsFor(pl).parts.filter(p => p.part === 'handrail'), up = D.planOf(pl, { up: true, exact: true }).over, top = D.planOf(pl, { up: false, exact: true }).low, far = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], q = d[0] ** 2 + d[1] ** 2, u = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / q)) : 0; return Math.hypot(a[0] + d[0] * u - p[0], a[1] + d[1] * u - p[1]) * 6; };
+      const V = R.flatMap(r => r.v.filter((_, i) => i % 3 === 0)), S = up.flatMap(l => l.slice(1).map((q, i) => [l[i], q])), T = top.map(l => [l.a, l.b]), miss = (V, S) => V.filter(p => !S.some(([a, b]) => far(p, a, b) < 0.95)).length / V.length, near = (p) => V.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) * 6 < 1.4), len = l => l.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - l[i][0], q[1] - l[i][1]) * 6, 0);
+      return { rails: R.length, dashed: miss(V.filter(p => p[2] > 52), S), whole: miss(V, T), bits: up.filter(l => l.every(near) && len(l) > 0.3 && len(l) < 6 && len(l) !== 1).length, long: up.filter(l => l.length > 1 && l.every(near) && len(l) > 60).length }; }'''
+    for n in ('01-benchmark-to-code', '02-house-stair', '04-half-turn'): drawing(a, n); v = a.ev(Q); o[n] = v['rails'] and v['dashed'] < .01 and v['whole'] < .01 and v['bits'] <= 12 * v['rails'] and v['long'] >= v['rails'] or v
+    a.shot('SR92'); return yes(o)
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
