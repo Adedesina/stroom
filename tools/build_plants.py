@@ -140,14 +140,16 @@ def main(kew, rowdir):
         for g in sorted(set(old) - set(who), key=fold):
             o.write(f"{g}|=\n")
     # ---- plants with facts of their own
-    seen, own = {}, []
+    seen, own, early = {}, [], {}
     now = {f"{g} {e}": a for g in old for e, a in old[g].items()}
     for p in sorted(glob.glob(str(rowdir / "s-*.txt"))):
-        for f in rows(p):
+        for at, f in enumerate(rows(p)):
             b = re.sub(r"\s+'.*$", "", f[0])
             if b in now and b not in known:      # renamed since: the name of today, the old one still findable
                 f[1] += ", " + b
                 f[0] = now[b] + f[0][len(b):]
+            b = re.sub(r"\s+'.*$", "", f[0])
+            early[b] = min(early.get(b, at), at)
             if f[0] in seen:
                 a = seen[f[0]]
                 more = [x for x in f[1].split(", ") if x and x.lower() not in a[1].lower()]
@@ -155,9 +157,10 @@ def main(kew, rowdir):
                 continue
             seen[f[0]] = f
             own.append(f)
-    # the ones people grow most come first: those with the most garden varieties
+    # the ones people grow most come first: those with the most garden varieties, and those that head the list of their kind
     many = collections.Counter(re.sub(r"\s+'.*$", "", f[0]) for f in own if "'" in f[0])
-    own.sort(key=lambda f: (-many[re.sub(r"\s+'.*$", "", f[0])], fold(re.sub(r"\s+'.*$", "", f[0])), "'" in f[0], fold(f[0])))
+    grown = lambda b: many[b] + max(0, 12 * (1 - early[b] / 500))
+    own.sort(key=lambda f: (-grown(re.sub(r"\s+'.*$", "", f[0])), fold(re.sub(r"\s+'.*$", "", f[0])), "'" in f[0], fold(f[0])))
     n = 4
     size = (len(own) + n - 1) // n or 1
     for i in range(n):

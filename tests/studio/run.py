@@ -2286,6 +2286,15 @@ def t(a):
     a.key('Control+z'); a.w(250); o['one undo'] = a.ev(LAND) is None and a.n('shapes') == 1; a.ev('__rg.studio.api.addLevel()'); a.w(500); up = a.ev('__rg.studio.api.level.index'); a.p.is_visible('.gt') or a.p.get_by_role('button', name='Garden').first.click(); a.w(300); a.p.locator('.gt[data-ground=bed]').click(); a.w(500); o['down to the yard'] = up == 1 and a.ev('__rg.studio.api.level.index') == 0 or [up, a.ev('__rg.studio.api.level.index')]; a.shot('SR122'); return yes(o)
 
 
+@test('SR123', 'A tree dragged from the lawn into a bed: the bed names it and its plants make room for the trunk, the lawn lets go of it; one undo puts all of it back')
+def t(a):
+    yard(a); a.ev(PLANTED); a.ev('__rg.fit()'); a.p.mouse.move(720, 300); a.p.mouse.wheel(0, 120); a.w(400); o = {}; a.key('Escape')
+    say = lambda at: (a.p.mouse.click(*a.at(*at)), a.w(500), a.ev("document.querySelector('.ctx')?.innerText || ''"), a.key('Escape'), a.w(150))[2]
+    beds = lambda: a.ev(LAND)['beds'][0]; was = beds(); at0 = a.ev('[__rg.state.furn.tree.x, __rg.state.furn.tree.y]'); lawn0 = say((20, 40)); A, B = a.at(24, 190), a.at(44, 126); a.p.mouse.move(*A); a.p.mouse.down(); a.p.mouse.move((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, steps=4); a.p.mouse.move(*B, steps=4); a.w(200); a.p.mouse.up(); a.w(400); a.key('Escape'); now = beds(); f = a.ev('__rg.state.furn.tree')
+    c = (f['x'] + f['w'] / 12, f['y'] + f['w'] / 12); o['it moved'] = 118 < c[1] < 134 or c; o['the plants make room'] = len(now['L']) < len(was['L']) or [len(was['L']), len(now['L'])]; o['none on the trunk'] = min((x[1] - c[0]) ** 2 + (x[2] - c[1]) ** 2 for x in now['L']) > 0.3
+    lawn = say((20, 40)); bed = say((32, 131.2)); o['the lawn held it'] = 'dogwood' in lawn0 and 'Reaching over' not in lawn0 or lawn0[:300]; o['the lawn lets go'] = 'Reaching over' in lawn or lawn[:300]; o['the bed names it'] = 'dogwood' in bed or bed[:300]; a.shot('SR123'); a.key('Control+z'); a.w(300); o['one undo'] = a.ev('[__rg.state.furn.tree.x, __rg.state.furn.tree.y]') == at0 and len(beds()['L']) == len(was['L']); return yes(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

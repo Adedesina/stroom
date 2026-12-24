@@ -1,5 +1,19 @@
 # Changelog
 
+## Not released yet · plants and landscaping
+- **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. A letter wrong still finds it. One nobody has listed is grown from what you say of it.
+- **Its real sizes, beside a person.** Young, medium and full grown, and only the sizes a plant really has. A drawn picture, and *View in 3D* to walk round it, in any season.
+- **Garden**, a new tool: Lawn, Bed, Paving, Gravel and the edge of your site. One click lays a bed along a wall, a walk from a door, or fills what is left. Every piece knows its size, what lies along its edges, what it is laid of and what grows on it.
+- **Beds fill themselves.** Drop a plant in: it stands as far apart as it grows. Drop another and they share. Type a number and it is kept. Drag along a line for a row.
+- **The garden follows the house**: move, turn, mirror or copy it, and the bed stays at its wall and the walk at its door.
+- **A courtyard** can hold a garden: the floor and the roof stop there.
+- A flat shape you drew becomes lawn, bed, paving or gravel with one click.
+- **Plant list**, counted from the drawing, with a table for a spreadsheet.
+- **Garden advice**: off until you ask. Trees too near the house, plants that grow over a window, soil at the siding. Each number says where it comes from, and nothing is changed without a tap.
+- Sections cut through soil, mulch and paving. In IFC every piece of ground is a space with its area, layers and plants.
+- After many edits in 3D some walls could lose a side. They no longer do.
+- Trees far from the house no longer slow the plan down, and a tree's crown over a door is no longer called a blocked door.
+
 ## Not released yet · stairs: drawn along any line, built from real parts
 - **Free line**, in the Stairs tool: click along the way people walk, double-click at the top. The stair bends with it, may be wider at the foot, and is pulled into shape by its dots, in plan and in 3D, or by typing.
 - **Make**: Sculpted, On strings or Slab. Then change what you like: steps, side walls, underside, handrail, posts, lights. As before stays as before.
