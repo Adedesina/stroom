@@ -90,7 +90,7 @@ Ilex 'Conty'|Liberty holly, Liberty Red Holly|pyramid|holly|2.8|E|dark||star|whi
 Ilex 'Magland'|Oakland holly|pyramid|holly|3|E|dark||star|white|4|15|11|20|medium|grey|hedge screen toxic z6-9
 Ilex 'Magiana'|Acadiana holly|pyramid|holly|3|E|dark||star|white|4|13|8|16|medium|grey|hedge screen toxic z7-9
 Ilex 'Rutzan'|Red Beauty holly|pyramid|holly|1.3|E|dark||star|white|4|8|4.5|12|slow|grey|hedge screen toxic z6-9
-Ilex 'HL10-90'|Christmas Jewel holly|pyramid|holly|1.8|E|dark||star|white|4|9|5|12|slow|grey|hedge screen toxic z7-9
+Ilex 'HL10-90'|Christmas Jewel holly|pyramid|holly|1.8|E|dark||star|white|4|9|6|12|slow|grey|hedge screen toxic z7-9
 Ilex 'Virginia'|Virginia holly|pyramid|holly|3.5|E|dark||star|white|4|15|9|22|medium|grey|hedge screen toxic z7-9
 Ilex 'Lydia Morris'|Lydia Morris holly|bush|holly|2|E|dark||star|white|4|9|8|14|medium|grey|hedge screen toxic z7-9
 Ilex 'John T. Morris'|John T. Morris holly, male holly for Lydia Morris|bush|holly|2|E|dark||star|white|4|9|8|15|medium|grey|hedge screen toxic z7-9
@@ -639,8 +639,8 @@ Rhododendron kotschyi|Carpathian alpenrose, Rhododendron myrtifolium|mound|oval|
 Rhododendron micranthum|Manchurian rhododendron, small-flowered rhododendron|bush|lance|1.6|E|green||ball|white|6-7|4.5|4.5|7|medium|brown|toxic native-as z4-7
 Rhododendron edgeworthii|Edgeworth's rhododendron|bush|oval|4|E|dark||trumpet|white|4-5|5|4.5|9|medium|brown|pot toxic native-as z9-10
 Rhododendron maddenii|Madden's rhododendron|bush|lance|5|E|dark||trumpet|white|5-7|6|5|11|medium|peeling|pot toxic native-as z9-10
-Rhododendron lindleyi|Lindley's rhododendron|open|lance|5|E|dark||trumpet|white|4-5|6|4|12|medium|brown|pot toxic native-as z9-10
-Rhododendron dalhousieae|Lady Dalhousie's rhododendron|open|lance|5|E|green||trumpet|cream|4-6|6|4.5|10|medium|brown|pot toxic native-as z9-10
+Rhododendron lindleyi|Lindley's rhododendron|bush|lance|5|E|dark||trumpet|white|4-5|6|4|12|medium|brown|pot toxic native-as z9-10
+Rhododendron dalhousieae|Lady Dalhousie's rhododendron|bush|lance|5|E|green||trumpet|cream|4-6|6|4.5|10|medium|brown|pot toxic native-as z9-10
 Rhododendron nuttallii|Nuttall's rhododendron|open|oval|8|E|dark||trumpet|cream|4-5|9|6.5|20|medium|brown|pot toxic native-as z9-10
 Rhododendron formosum|beautiful rhododendron, Gibson's rhododendron|bush|lance|2.5|E|green||trumpet|white|5-6|5|4.5|9|medium|brown|pot toxic native-as z9-10
 Rhododendron johnstoneanum|Johnstone's rhododendron|bush|oval|2.8|E|green||trumpet|cream|5|6|5|11|medium|peeling|pot toxic native-as z8-10
@@ -658,7 +658,7 @@ Rhododendron davidsonianum|Davidson's rhododendron|upright|lance|2.3|E|dark||sta
 Rhododendron oreotrephes|mountain-grown rhododendron|upright|oval|2|S|blue||trumpet|lavender|5|7|5.5|14|medium|brown|screen toxic native-as z6-8
 Rhododendron rubiginosum|rusty rhododendron|upright|lance|2.8|E|dark||star|pink|4-5|11|8.5|22|medium|brown|screen toxic native-as z7-9
 Rhododendron polycladum|many-branched rhododendron, Rhododendron scintillans|upright|lance|0.6|E|dark||star|violet|4|2.5|2.2|4|slow|brown|pot toxic native-as z6-8
-Rhododendron spinuliferum|firecracker rhododendron|open|oval|2.8|E|green||trumpet|red|3-4|5.5|4.5|10|medium|brown|toxic native-as z8-9
+Rhododendron spinuliferum|firecracker rhododendron|bush|oval|2.8|E|green||trumpet|red|3-4|5.5|4.5|10|medium|brown|toxic native-as z8-9
 Rhododendron triflorum|three-flowered rhododendron|upright|lance|2|E|dark||star|yellow|5-6|7|5.5|13|medium|peeling|toxic native-as z7-9
 Rhododendron strigillosum|bristly rhododendron|bush|lance|5|E|green||ball|red|2-3|9|8.5|18|slow|brown|toxic native-as z8-9
 Rhododendron irroratum|speckled rhododendron|bush|lance|4|E|green||ball|cream|3-4|9|7.5|20|medium|brown|toxic native-as z7-9
@@ -670,7 +670,7 @@ Rhododendron hodgsonii|Hodgson's rhododendron|multi|oval|9|E|dark||ball|magenta|
 Rhododendron montroseanum|Montrose rhododendron, Rhododendron mollyanum|multi|lance|12|E|dark||ball|pink|3-4|13|11|28|slow|brown|lawn toxic native-as z8-9
 Rhododendron auriculatum|eared rhododendron, late white rhododendron|spread|lance|9|E|green||ball|white|7-8|11|11|20|slow|brown|lawn toxic native-as z6-8
 Rhododendron elliottii|Elliott's rhododendron|bush|lance|5|E|dark||ball|red|5-6|7|6|13|slow|brown|toxic native-as z9
-Rhododendron griersonianum|Grierson's rhododendron|open|lance|5|E|green||trumpet|red|5-6|5.5|5.5|9|medium|brown|toxic native-as z8-9
+Rhododendron griersonianum|Grierson's rhododendron|bush|lance|5|E|green||trumpet|red|5-6|5.5|5.5|9|medium|brown|toxic native-as z8-9
 Rhododendron anthopogon|dwarf Himalayan rhododendron, sunpati|mound|oval|1.2|E|dark||ball|pink|4-5|2|2|3.5|slow|brown|toxic medicinal native-as z6-8
 Rhododendron sargentianum|Sargent's dwarf rhododendron|cushion|oval|0.6|E|dark||ball|yellow|4-5|1.2|1.5|2|slow|brown|pot toxic native-as z7-8
 Rhododendron trichostomum|daphne-flowered rhododendron|mound|linear|0.9|E|green||ball|pink|5-6|3|3|4.5|slow|brown|pot toxic native-as z7-8
@@ -1128,7 +1128,7 @@ Camellia × williamsii 'Joan Trehane'|Joan Trehane camellia, Joan Trehane willia
 Camellia × williamsii 'Julia Hamiter'|Julia Hamiter camellia, Julia Hamiter williamsii camellia|bush|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Les Jury'|Les Jury camellia, Les Jury williamsii camellia|upright|oval|3|E|dark||rose|crimson|2-5|6|4|10|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Mary Phoebe Taylor'|Mary Phoebe Taylor camellia, Mary Phoebe Taylor williamsii camellia|upright|oval|3|E|dark||rose|rose|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
-Camellia × williamsii 'Mona Jury'|Mona Jury camellia, Mona Jury williamsii camellia|open|oval|3|E|dark||rose|apricot|2-5|7|6|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Mona Jury'|Mona Jury camellia, Mona Jury williamsii camellia|bush|oval|3|E|dark||rose|apricot|2-5|7|6|12|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Muskoka'|Muskoka camellia, Muskoka williamsii camellia|bush|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Rose Parade'|Rose Parade camellia, Rose Parade williamsii camellia|upright|oval|3|E|dark||rose|rose|2-5|7|4.5|11|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Ruby Wedding'|Ruby Wedding camellia, Ruby Wedding williamsii camellia|upright|oval|3|E|dark||rose|red|2-5|6|4|9|medium|grey|hedge screen pot z7-9
@@ -1215,7 +1215,7 @@ Camellia 'Spring Icicle'|Spring Icicle camellia, cold-hardy camellia|bush|oval|2
 Camellia 'Red Candles'|Red Candles camellia, cold-hardy camellia|bush|oval|2.8|E|dark||cup|red|1-3|7|5|10|medium|grey|hedge screen pot z6-9
 Camellia 'Ice Follies'|Ice Follies camellia, cold-hardy camellia|bush|oval|2.8|E|dark||rose|rose|3-4|6|6|9|medium|grey|hedge screen pot z6-9
 Camellia sasanqua|sasanqua camellia, Christmas camellia, sasanqua, sazanka|bush|oval|2|E|dark||cup|pink|10-12|8|6.5|15|medium|grey|hedge screen pot native-as z7-9
-Camellia sasanqua 'Autumn Rocket'|Autumn Rocket camellia, Autumn Rocket sasanqua camellia|column|oval|2|E|dark||rose|white|10-12|7|2.5|10|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Autumn Rocket'|Autumn Rocket camellia, Autumn Rocket sasanqua camellia|column|oval|2|E|dark||rose|white|10-12|8.5|3.5|12|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Bert Jones'|Bert Jones camellia, Bert Jones sasanqua camellia|arch|oval|2|E|dark||rose|pink|10-12|7|6|13|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Bonanza'|Bonanza camellia, Bonanza sasanqua camellia|sprawl|oval|2|E|dark||rose|red|10-12|4|5|6|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Bonsai Baby'|Bonsai Baby camellia, Bonsai Baby sasanqua camellia|mound|oval|1.5|E|dark||rose|red|10-12|3|3.5|5|medium|grey|hedge pot z7-9
@@ -1256,7 +1256,7 @@ Camellia sasanqua 'Rainbow'|Rainbow camellia, Rainbow sasanqua camellia|upright|
 Camellia sasanqua 'Rosea'|Rosea camellia, Rosea sasanqua camellia|upright|oval|2|E|dark||cup|rose|10-12|8|6|14|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Setsugekka'|Setsugekka camellia, Setsugekka sasanqua camellia|upright|oval|2|E|dark||rose|white|10-12|8|6|13|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Silver Dollar'|Silver Dollar camellia, Silver Dollar sasanqua camellia|bush|oval|2|E|dark||rose|white|10-12|4|4|6|medium|grey|hedge screen pot z7-9
-Camellia sasanqua 'Slim 'n' Trim'|Slim 'n' Trim camellia, Slim 'n' Trim sasanqua camellia|column|oval|2|E|dark||rose|pink|10-12|7|2.5|10|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Slim 'n' Trim'|Slim 'n' Trim camellia, Slim 'n' Trim sasanqua camellia|column|oval|2|E|dark||rose|pink|10-12|7|3.2|9|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Stephanie Golden'|Stephanie Golden camellia, Stephanie Golden sasanqua camellia|upright|oval|2|E|dark||rose|rose|10-12|7|5|11|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Tanya'|Tanya camellia, Tanya sasanqua camellia|sprawl|oval|2|E|dark||cup|rose|10-12|2.5|4|4|medium|grey|hedge pot z7-9
 Camellia sasanqua 'William Lanier Hubbard'|William Lanier Hubbard camellia, William Lanier Hubbard sasanqua camellia|upright|oval|2|E|dark||rose|pink|10-12|8|6|13|medium|grey|hedge screen pot z7-9
@@ -1416,7 +1416,7 @@ Berberis oiwakensis|lomariifolia mahonia, Chinese holly grape, Mahonia lomariifo
 Berberis fortunei|Fortune's mahonia, Chinese mahonia, Mahonia fortunei|upright|pinnate|9|E|green||spike|yellow|9-11|4|3.5|6|slow|brown|toxic native-as z8-9
 Berberis eurybracteata|narrow-leaved mahonia, Chinese mahonia, Mahonia eurybracteata, Mahonia confusa|upright|pinnate|10|E|grey||spike|yellow|9-12|4|3.5|6|slow|brown|toxic native-as z7-9
 Berberis eurybracteata 'Soft Caress'|Soft Caress mahonia, Mahonia eurybracteata Soft Caress, spineless mahonia|mound|pinnate|12|E|green||spike|yellow|8-11|3|3.5|4.5|slow|brown|toxic pot z7-9
-Berberis eurybracteata 'Minganpi'|Sweet Winter mahonia, Mahonia Sweet Winter|mound|pinnate|12|E|green||spike|yellow|10-12|3.5|3.5|5|slow|brown|toxic pot z7-9
+Berberis eurybracteata 'Minganpi'|Sweet Winter mahonia, Mahonia Sweet Winter|mound|pinnate|12|E|green||spike|yellow|10-2|3.5|3.5|5|slow|brown|toxic pot z7-9
 Berberis eurybracteata 'Narihira'|Narihira mahonia, Mahonia confusa Narihira|upright|pinnate|12|E|green||spike|yellow|9-11|3.5|3|5|slow|brown|toxic pot z7-9
 Berberis gracilipes|Chinese mahonia, white-backed mahonia, Mahonia gracilipes|upright|pinnate|14|E|dark||star|purple|8-10|4|4|6|slow|brown|toxic native-as z7-9
 Berberis schochii|shining mahonia, Mahonia nitens|upright|pinnate|11|E|dark||spike|yellow|9-11|4|3.5|6|slow|brown|toxic native-as z7-9
@@ -1511,7 +1511,7 @@ Euonymus japonicus 'Jean Hugues'|Jean Hugues euonymus, Jean Hugues Japanese spin
 Euonymus japonicus 'Chollipo'|Chollipo euonymus, Chollipo Japanese spindle|upright|oval|2|E|striped|||||7|4|11|medium|green|hedge screen pot toxic z7-9
 Euonymus japonicus 'Grandifolius'|Grandifolius euonymus, Grandifolius Japanese spindle, large-leaved Japanese spindle|upright|oval|2.8|E|dark|||||7|5|12|medium|green|hedge screen pot toxic z7-9
 Euonymus japonicus 'Kathy'|Kathy euonymus, Kathy Japanese spindle|bush|oval|2|E|variegated|||||4|3.5|6|medium|green|hedge screen pot toxic z7-9
-Euonymus japonicus 'Extase'|Extase euonymus, Extase Japanese spindle, Ecstasy|bush|oval|2|E|gold|||||4|3.5|6|medium|green|hedge screen pot toxic z7-9
+Euonymus japonicus 'Goldbolwi'|Exstase euonymus, Extase euonymus, Exstase Japanese spindle, gold-centred evergreen euonymus|upright|oval|2|E|striped|||||3|2|5|medium|green|hedge screen pot toxic z7-9
 Euonymus japonicus 'Golden Maiden'|Golden Maiden euonymus, Golden Maiden Japanese spindle|upright|oval|2|E|striped|||||4.5|3.5|7|medium|green|hedge screen pot toxic z7-9
 Euonymus japonicus 'Paloma Blanca'|Paloma Blanca euonymus|mound|oval|0.9|E|dark|||||2.5|2|3.5|medium|green|hedge pot toxic z7-9
 Euonymus japonicus 'Himezono'|Himezono euonymus, Himezono Japanese spindle|mound|oval|0.9|E|dark|||||2.5|2.5|4|medium|green|hedge pot toxic z7-9
@@ -1556,7 +1556,7 @@ Photinia × fraseri 'Indian Princess'|Indian Princess photinia, Indian Princess 
 Photinia serratifolia 'Curly Fantasy'|Curly Fantasy photinia, Curly Fantasy Chinese photinia, curly-leaved photinia|upright|holly|6|E|dark||flat|white|4-5|9|6|15|medium|grey|hedge screen z7-9
 Photinia serratifolia 'Crunchy'|Crunchy photinia, Rev100|upright|toothed|5|E|dark||flat|white|4-5|8|5|13|medium|grey|hedge screen z7-9
 Photinia serratifolia 'Pink Crispy'|Pink Crispy photinia, Pink Crispy Chinese photinia, variegated Chinese photinia|bush|toothed|5|E|variegated||flat|white|4-5|7|5|10|medium|grey|hedge screen z7-9
-Photinia serratifolia 'Green Giant'|Green Giant photinia, Green Giant Chinese photinia|round|toothed|7|E|dark||flat|white|4-5|25|16|40|fast|grey|hedge screen z7-9
+Photinia serratifolia 'Green Giant'|Green Giant photinia, Green Giant Chinese photinia|oval|toothed|7|E|dark||flat|white|4-5|18|13|32|fast|grey|hedge screen z7-9
 Photinia davidiana 'Fructu Luteo'|yellow-berried stranvaesia, Stranvaesia davidiana Fructu Luteo|bush|lance|4|E|dark||flat|white|6|11|11|18|medium|grey|hedge screen z6-8
 Photinia davidiana 'Prostrata'|prostrate stranvaesia|sprawl|lance|3|E|dark||flat|white|6|2.5|6|4|medium|grey|hedge z6-8
 Photinia 'Redstart'|Redstart photinia|bush|lance|3.5|E|dark||flat|white|6|10|8|16|medium|grey|hedge screen z7-8
@@ -1646,7 +1646,7 @@ Skimmia japonica 'Redruth'|Redruth skimmia, Redruth Japanese skimmia|mound|oval|
 Skimmia japonica 'Rubinetta'|Rubinetta skimmia, Rubinetta Japanese skimmia|mound|oval|2.5|E|dark||panicle|pink|3-5|1.8|2|2.5|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Thelma King'|Thelma King skimmia, Thelma King Japanese skimmia|mound|oval|3.5|E|green||panicle|white|3-5|3|3|4.5|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Tansley Gem'|Tansley Gem skimmia, Tansley Gem Japanese skimmia|mound|oval|3.5|E|dark||panicle|white|3-5|2.5|2.5|3.5|slow|brown|pot hedge toxic z6-8
-Skimmia japonica 'Wakehurst White'|Wakehurst White skimmia, Wakehurst White Japanese skimmia, white-berried skimmia, Fructu Albo|mound|oval|3.5|E|dark||panicle|white|3-5|1.8|2|3|slow|brown|pot hedge toxic z6-8
+Skimmia japonica 'Wakehurst White'|Wakehurst White skimmia, white-berried skimmia, Fructu Albo, Fructo Alba, Skimmia japonica Alba|mound|oval|3.5|E|dark||panicle|white|3-5|1.8|2.2|3|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Ruby King'|Ruby King skimmia, Ruby King Japanese skimmia, male skimmia|mound|oval|3.5|E|dark||panicle|pink|3-5|2.8|2.8|4|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Marlot'|Marlot skimmia, dwarf skimmia|mound|oval|2|E|dark||panicle|pink|3-5|1.5|2|2.5|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Bowles's Dwarf Female'|Bowles's Dwarf Female skimmia, Bowles's Dwarf Female Japanese skimmia, Bowles' Dwarf|mound|oval|1.5|E|dark||panicle|white|3-5|1|1.5|1.5|slow|brown|pot hedge toxic z6-8
@@ -2661,7 +2661,7 @@ Rhododendron 'Albatross'|Albatross rhododendron|upright|lance|8|E|dark||ball|whi
 Rhododendron 'Avalanche'|Avalanche rhododendron|upright|lance|8|E|dark||ball|white|3-4|9|9|16|medium|brown|screen toxic z7-8
 Rhododendron 'Dr. Stocker'|Dr. Stocker rhododendron|mound|oval|6|E|dark||ball|white|4-5|6|7|10|medium|brown|screen toxic z7-8
 Rhododendron 'Gauntlettii'|Gauntlettii rhododendron|upright|lance|7|E|dark||ball|white|5|8|8|15|medium|brown|screen toxic z7-8
-Rhododendron 'Hawk'|Hawk rhododendron|open|oval|4.5|E|dark||ball|yellow|5|6|5.5|11|medium|brown|screen toxic z7-8
+Rhododendron 'Hawk'|Hawk rhododendron|bush|oval|4.5|E|dark||ball|yellow|5|6|5.5|11|medium|brown|screen toxic z7-8
 Rhododendron 'Jervis Bay'|Jervis Bay rhododendron|bush|oval|4.5|E|dark||ball|yellow|5|6|5.5|11|medium|brown|screen toxic z7-8
 Rhododendron 'Idealist'|Idealist rhododendron|bush|oval|4.5|E|dark||ball|yellow|4-5|6|6|11|medium|brown|screen toxic z7-8
 Rhododendron 'Carita'|Carita rhododendron|bush|oval|4.5|E|dark||ball|yellow|4|7|6|12|medium|brown|screen toxic z7-8
@@ -2669,7 +2669,7 @@ Rhododendron 'Fortune'|Fortune rhododendron, big-leaved rhododendron|open|oval|1
 Rhododendron 'Naomi Exbury'|Naomi Exbury rhododendron|bush|oval|6|E|dark||ball|pink|4-5|8|8|16|medium|brown|screen toxic z6-8
 Rhododendron 'Naomi Glow'|Naomi Glow rhododendron|bush|oval|6|E|dark||ball|pink|4-5|8|8|16|medium|brown|screen toxic z6-8
 Rhododendron 'Dairymaid'|Dairymaid rhododendron|mound|oval|5|E|dark||ball|cream|4-5|5|5|9|medium|brown|screen toxic z7-8
-Rhododendron 'Earl of Athlone'|Earl of Athlone rhododendron|open|oval|5|E|dark||bell|red|4|5|5|9|medium|brown|screen toxic z7-8
+Rhododendron 'Earl of Athlone'|Earl of Athlone rhododendron|bush|oval|5|E|dark||bell|red|4|5|5|9|medium|brown|screen toxic z7-8
 Rhododendron 'Earl of Donoughmore'|Earl of Donoughmore rhododendron|bush|lance|6|E|dark||ball|red|5|5.5|5.5|9|medium|brown|screen toxic z7-8
 Rhododendron 'Red Admiral'|Red Admiral rhododendron|upright|oval|5|E|dark||bell|red|2-3|11|9|22|medium|brown|screen toxic z8-9
 Rhododendron 'Choremia'|Choremia rhododendron|bush|oval|4|E|dark||bell|crimson|3|6|6|12|medium|brown|screen toxic z7-8
@@ -2680,13 +2680,13 @@ Rhododendron 'Romany Chal'|Romany Chal rhododendron|bush|lance|6|E|dark||ball|cr
 Rhododendron 'Grosclaude'|Grosclaude rhododendron|mound|lance|4|E|dark||bell|red|5|4.5|4.5|7.5|medium|brown|screen toxic z7-8
 Rhododendron 'Matador'|Matador rhododendron|sprawl|lance|4.5|E|dark||bell|red|3-4|5|5.5|9|medium|brown|screen toxic z7-8
 Rhododendron 'Impi'|Impi rhododendron|bush|lance|5|E|dark||ball|crimson|6|7|7|12|medium|brown|screen toxic z7-8
-Rhododendron 'Laura Aberconway'|Laura Aberconway rhododendron|open|lance|4.5|E|dark||ball|red|5|5|5|9|medium|brown|screen toxic z7-8
+Rhododendron 'Laura Aberconway'|Laura Aberconway rhododendron|bush|lance|4.5|E|dark||ball|red|5|5|5|9|medium|brown|screen toxic z7-8
 Rhododendron 'Leo'|Leo rhododendron|bush|lance|6|E|dark||ball|crimson|5|6|6|11|medium|brown|screen toxic z7-8
 Rhododendron 'Isabel Pierce'|Isabel Pierce rhododendron|upright|lance|5|E|dark||ball|pink|5|5|4.5|8.5|medium|brown|screen toxic z7-8
 Rhododendron 'Ilam Cream'|Ilam Cream rhododendron|bush|lance|5|E|dark||ball|cream|4-5|8|8|14|medium|brown|screen toxic z7-8
 Rhododendron 'Emasculum'|Emasculum rhododendron|upright|oval|2|E|dark||star|lavender|3-4|5|4.5|9|medium|peeling|screen toxic z7-8
 Rhododendron 'Ilam Violet'|Ilam Violet rhododendron|upright|lance|2|E|dark||star|violet|4-5|4.5|4|7.5|medium|brown|screen toxic z7-8
-Rhododendron 'Airy Fairy'|Airy Fairy rhododendron|open|oval|2|S|dark||star|pink|3-4|3.5|3|5.5|medium|brown|screen toxic z7-8
+Rhododendron 'Airy Fairy'|Airy Fairy rhododendron|bush|oval|2|S|dark||star|pink|3-4|3.5|3|5.5|medium|brown|screen toxic z7-8
 Rhododendron 'Bodega Crystal Pink'|Bodega Crystal Pink rhododendron|upright|oval|2.5|E|dark||star|pink|3-4|5|4.5|8.5|medium|brown|screen toxic z7-9
 Rhododendron 'Crossbill'|Crossbill rhododendron|upright|lance|2|E|dark||bell|yellow|4|5.5|4|9|medium|brown|screen toxic z7-9
 Rhododendron 'Golden Oriole Talavera'|Golden Oriole Talavera rhododendron, Golden Oriole rhododendron|upright|oval|2|E|dark||ball|yellow|3-4|4.5|3.5|8|medium|peeling|screen toxic z7-9
@@ -2724,21 +2724,21 @@ Rhododendron 'Low Red Frilled'|Low Red Frilled rhododendron|mound|oval|2|E|dark|
 Rhododendron 'Conemaugh'|Conemaugh rhododendron|upright|oval|2|S|green||star|lavender|3-4|4|3.5|6.5|medium|brown|hedge toxic z5-8
 Rhododendron 'Conewago'|Conewago rhododendron|upright|oval|2|S|green||star|lavender|4|4.5|4|7.5|medium|brown|hedge toxic z4-8
 Rhododendron 'Myrtifolium'|Myrtifolium rhododendron, myrtle-leaved rhododendron|mound|oval|2|E|dark||star|pink|5-6|4|4|6.5|medium|brown|hedge toxic z5-8
-Rhododendron 'Mi Amor'|Mi Amor rhododendron, scented tender rhododendron|open|oval|5|E|dark||trumpet|white|4-5|6|5|11|medium|brown|pot toxic z9-10
-Rhododendron 'Fosterianum'|Fosterianum rhododendron, scented tender rhododendron|open|oval|4|E|dark||trumpet|white|4-5|6|5|11|medium|brown|pot toxic z9-10
-Rhododendron 'Else Frye'|Else Frye rhododendron, scented tender rhododendron|open|oval|4|E|dark||trumpet|white|3-4|4.5|5|8|medium|brown|pot toxic z9-10
-Rhododendron 'My Lady'|My Lady rhododendron, scented tender rhododendron|open|oval|3|E|dark||trumpet|white|4-5|4|4|7|medium|brown|pot toxic z9-10
-Rhododendron 'Bill Massey'|Bill Massey rhododendron, scented tender rhododendron|open|oval|3|E|dark||trumpet|pink|3-4|4|4|7|medium|brown|pot toxic z9-10
-Rhododendron 'Martha Wright'|Martha Wright rhododendron, scented tender rhododendron|open|oval|3|E|dark||trumpet|cream|4-5|4|4|7|medium|brown|pot toxic z9-10
-Rhododendron 'California Gold'|California Gold rhododendron, scented tender rhododendron|open|oval|4|E|dark||trumpet|yellow|4-5|5|4.5|8.5|medium|brown|pot toxic z9-10
-Rhododendron 'Rose Scott'|Rose Scott rhododendron, scented tender rhododendron|open|oval|3|E|dark||trumpet|pink|3-4|4|4|7|medium|brown|pot toxic z9-10
-Rhododendron 'Saffron Prince'|Saffron Prince rhododendron, scented tender rhododendron|open|oval|3|E|dark||trumpet|yellow|4-5|4|3.5|7|medium|brown|pot toxic z9-10
-Rhododendron 'Butterhorn'|Butterhorn rhododendron, scented tender rhododendron|open|oval|3|E|dark||trumpet|yellow|4-5|4|4|7|medium|brown|pot toxic z9-10
+Rhododendron 'Mi Amor'|Mi Amor rhododendron, scented tender rhododendron|bush|oval|5|E|dark||trumpet|white|4-5|6|5|11|medium|brown|pot toxic z9-10
+Rhododendron 'Fosterianum'|Fosterianum rhododendron, scented tender rhododendron|bush|oval|4|E|dark||trumpet|white|4-5|6|5|11|medium|brown|pot toxic z9-10
+Rhododendron 'Else Frye'|Else Frye rhododendron, scented tender rhododendron|bush|oval|4|E|dark||trumpet|white|3-4|4.5|5|8|medium|brown|pot toxic z9-10
+Rhododendron 'My Lady'|My Lady rhododendron, scented tender rhododendron|bush|oval|3|E|dark||trumpet|white|4-5|4|4|7|medium|brown|pot toxic z9-10
+Rhododendron 'Bill Massey'|Bill Massey rhododendron, scented tender rhododendron|bush|oval|3|E|dark||trumpet|pink|3-4|4|4|7|medium|brown|pot toxic z9-10
+Rhododendron 'Martha Wright'|Martha Wright rhododendron, scented tender rhododendron|bush|oval|3|E|dark||trumpet|cream|4-5|4|4|7|medium|brown|pot toxic z9-10
+Rhododendron 'California Gold'|California Gold rhododendron, scented tender rhododendron|bush|oval|4|E|dark||trumpet|yellow|4-5|5|4.5|8.5|medium|brown|pot toxic z9-10
+Rhododendron 'Rose Scott'|Rose Scott rhododendron, scented tender rhododendron|bush|oval|3|E|dark||trumpet|pink|3-4|4|4|7|medium|brown|pot toxic z9-10
+Rhododendron 'Saffron Prince'|Saffron Prince rhododendron, scented tender rhododendron|bush|oval|3|E|dark||trumpet|yellow|4-5|4|3.5|7|medium|brown|pot toxic z9-10
+Rhododendron 'Butterhorn'|Butterhorn rhododendron, scented tender rhododendron|bush|oval|3|E|dark||trumpet|yellow|4-5|4|4|7|medium|brown|pot toxic z9-10
 Rhododendron 'Lemon Mist'|Lemon Mist rhododendron, scented tender rhododendron|mound|oval|2|E|dark||bell|yellow|3-4|3|3|5|medium|brown|pot toxic z9-10
-Rhododendron 'Denisonii'|Denisonii rhododendron, scented tender rhododendron|open|oval|4|E|dark||trumpet|white|4-5|6|5|11|medium|brown|pot toxic z9-10
-Rhododendron 'Sesterianum'|Sesterianum rhododendron, scented tender rhododendron|open|oval|4|E|dark||trumpet|white|4-5|5|5|9|medium|brown|pot toxic z9-10
-Rhododendron 'Tyermannii'|Tyermannii rhododendron, scented tender rhododendron|open|oval|5|E|dark||trumpet|white|4-5|7|6|13|medium|brown|pot toxic z9-10
-Rhododendron 'Eldorado'|Eldorado rhododendron, scented tender rhododendron|open|oval|2.5|E|dark||trumpet|yellow|3-4|5|4|9|medium|brown|pot toxic z9-10
+Rhododendron 'Denisonii'|Denisonii rhododendron, scented tender rhododendron|bush|oval|4|E|dark||trumpet|white|4-5|6|5|11|medium|brown|pot toxic z9-10
+Rhododendron 'Sesterianum'|Sesterianum rhododendron, scented tender rhododendron|bush|oval|4|E|dark||trumpet|white|4-5|5|5|9|medium|brown|pot toxic z9-10
+Rhododendron 'Tyermannii'|Tyermannii rhododendron, scented tender rhododendron|bush|oval|5|E|dark||trumpet|white|4-5|7|6|13|medium|brown|pot toxic z9-10
+Rhododendron 'Eldorado'|Eldorado rhododendron, scented tender rhododendron|bush|oval|2.5|E|dark||trumpet|yellow|3-4|5|4|9|medium|brown|pot toxic z9-10
 Rhododendron 'Ne Plus Ultra'|Ne Plus Ultra vireya, vireya rhododendron|bush|oval|3|E|dark||trumpet|red|1-12|4.5|4|8|medium|brown|pot indoor toxic z10-12
 Rhododendron 'Flamenco Dancer'|Flamenco Dancer vireya, vireya rhododendron|bush|oval|3|E|dark||trumpet|yellow|1-12|5|4|9|medium|brown|pot indoor toxic z10-12
 Rhododendron 'Cape Cod Sunshine'|Cape Cod Sunshine vireya, vireya rhododendron|bush|oval|3|E|dark||trumpet|yellow|1-12|3|3|5|medium|brown|pot indoor toxic z10-12
@@ -2755,7 +2755,7 @@ Rhododendron 'Sweet Amanda'|Sweet Amanda vireya, vireya rhododendron|bush|oval|3
 Rhododendron 'Niugini Firebird'|Niugini Firebird vireya, vireya rhododendron|bush|oval|3|E|dark||trumpet|red|1-12|4|3.5|6|medium|brown|pot indoor toxic z10-12
 Rhododendron 'Shantung Pink'|Shantung Pink vireya, vireya rhododendron|bush|oval|3|E|dark||trumpet|pink|1-12|3.5|3|5.5|medium|brown|pot indoor toxic z10-12
 Rhododendron 'Glory of Littleworth'|Glory of Littleworth azaleodendron|upright|oval|2.5|S|grey||ball|cream|5|4|3|6.5|slow|brown|toxic z6-8
-Rhododendron 'Broughtonii Aureum'|Broughtonii Aureum azaleodendron, Norbitonense Broughtonianum|open|oval|2.5|S|green||ball|yellow|6|4|4|7|slow|brown|toxic z6-8
+Rhododendron 'Broughtonii Aureum'|Broughtonii Aureum azaleodendron, Norbitonense Broughtonianum|bush|oval|2.5|S|green||ball|yellow|6|4|4|7|slow|brown|toxic z6-8
 Rhododendron 'Hardijzer Beauty'|Hardijzer Beauty azaleodendron|bush|oval|1.8|S|green||star|pink|4-5|3.5|3.5|5.5|slow|brown|toxic z6-8
 Rhododendron 'Ria Hardijzer'|Ria Hardijzer azaleodendron|bush|oval|1.5|S|green||star|rose|5|2.5|3|4|slow|brown|toxic z6-8
 Rhododendron 'Martha Isaacson'|Martha Isaacson azaleodendron|bush|oval|2.5|S|bronze||trumpet|white|5-6|5|4.5|8|slow|brown|toxic z6-8
@@ -3106,7 +3106,7 @@ Camellia × williamsii 'Exaltation'|Exaltation camellia, Exaltation williamsii c
 Camellia × williamsii 'Free Style'|Free Style camellia, Free Style williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|6|5|11|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Garden Glory'|Garden Glory camellia, Garden Glory williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Gay Time'|Gay Time camellia, Gay Time williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
-Camellia × williamsii 'Grand Jury'|Grand Jury camellia, Grand Jury williamsii camellia|open|oval|3|E|dark||rose|pink|2-5|6|6.5|11|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Grand Jury'|Grand Jury camellia, Grand Jury williamsii camellia|bush|oval|3|E|dark||rose|pink|2-5|6|6.5|11|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Hiraethlyn'|Hiraethlyn camellia, Hiraethlyn williamsii camellia|upright|oval|3|E|dark||cup|pink|11-3|8|5.5|14|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Jamie'|Jamie camellia, Jamie williamsii camellia|upright|oval|3|E|dark||rose|red|2-5|6|4.5|10|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Joe Nuccio'|Joe Nuccio camellia, Joe Nuccio williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
@@ -3163,25 +3163,25 @@ Camellia 'K.O. Hester'|K.O. Hester camellia, reticulata hybrid camellia|open|ova
 Camellia 'Lasca Beauty'|Lasca Beauty camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|pink|2-4|9|7|16|medium|grey|hedge screen pot z8-10
 Camellia 'Ruta Hagmann'|Ruta Hagmann camellia, reticulata hybrid camellia|upright|oval|4|E|dark||rose|pink|2-4|8|5.5|14|medium|grey|hedge screen pot z8-10
 Camellia 'Fairy Wand'|Fairy Wand camellia, miniature camellia|upright|oval|2|E|dark||rose|rose|2-4|5|3|8|medium|grey|hedge screen pot z8-9
-Camellia 'Superscent'|Superscent camellia, scented camellia|open|oval|3|E|dark||rose|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
-Camellia 'Cinnamon Scentsation'|Cinnamon Scentsation camellia, scented camellia|open|oval|2|E|dark||cup|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
-Camellia 'Scentuous'|Scentuous camellia, scented camellia|open|oval|2|E|dark||rose|white|2-4|6|5|10|medium|grey|hedge screen pot z8-9
-Camellia 'Minato-no-akebono'|Minato-no-akebono camellia, scented camellia|open|oval|1.8|E|dark||cup|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
-Camellia 'Minato-no-haru'|Minato-no-haru camellia, scented camellia|open|oval|1.8|E|dark||cup|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
+Camellia 'Superscent'|Superscent camellia, scented camellia|bush|oval|3|E|dark||rose|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
+Camellia 'Cinnamon Scentsation'|Cinnamon Scentsation camellia, scented camellia|bush|oval|2|E|dark||cup|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
+Camellia 'Scentuous'|Scentuous camellia, scented camellia|bush|oval|2|E|dark||rose|white|2-4|6|5|10|medium|grey|hedge screen pot z8-9
+Camellia 'Minato-no-akebono'|Minato-no-akebono camellia, scented camellia|bush|oval|1.8|E|dark||cup|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
+Camellia 'Minato-no-haru'|Minato-no-haru camellia, scented camellia|bush|oval|1.8|E|dark||cup|pink|2-4|7|5|12|medium|grey|hedge screen pot z8-9
 Camellia 'Yoimachi'|Yoimachi camellia|upright|oval|2|E|dark||cup|white|10-2|7|4.5|12|medium|grey|hedge screen pot z8-9
-Camellia 'Snow Drop'|Snow Drop camellia|open|oval|1.6|E|dark||cup|white|1-3|7|5|12|medium|grey|hedge screen pot z8-9
+Camellia 'Snow Drop'|Snow Drop camellia|bush|oval|1.6|E|dark||cup|white|1-3|7|5|12|medium|grey|hedge screen pot z8-9
 Camellia 'Spring Mist'|Spring Mist camellia, scented camellia, miniature camellia|arch|oval|1.6|E|dark||rose|pink|2-4|6|6|11|medium|grey|hedge screen pot z8-9
 Camellia 'Spring Daze'|Spring Daze camellia|upright|oval|1.8|E|dark||rose|pink|2-4|6|4.5|10|medium|grey|hedge screen pot z8-9
-Camellia 'Wirlinga Belle'|Wirlinga Belle camellia|open|oval|1.8|E|dark||cup|pink|2-4|7|6|12|medium|grey|hedge screen pot z8-9
+Camellia 'Wirlinga Belle'|Wirlinga Belle camellia|bush|oval|1.8|E|dark||cup|pink|2-4|7|6|12|medium|grey|hedge screen pot z8-9
 Camellia 'Wirlinga Princess'|Wirlinga Princess camellia|arch|oval|1.8|E|dark||cup|pink|2-4|5.5|5|9|medium|grey|hedge screen pot z8-9
 Camellia 'Wirlinga Gem'|Wirlinga Gem camellia|arch|oval|1.4|E|dark||cup|pink|2-4|5|5|9|medium|grey|hedge screen pot z8-9
-Camellia 'Tiny Princess'|Tiny Princess camellia, miniature camellia|open|oval|1.8|E|dark||rose|pink|2-4|5|4|9|slow|grey|hedge screen pot z8-9
+Camellia 'Tiny Princess'|Tiny Princess camellia, miniature camellia|bush|oval|1.8|E|dark||rose|pink|2-4|5|4|9|slow|grey|hedge screen pot z8-9
 Camellia 'Tiny Star'|Tiny Star camellia|upright|oval|1.8|E|dark||rose|pink|2-4|7|4.5|12|medium|grey|hedge screen pot z8-9
 Camellia 'Alpen Glo'|Alpen Glo camellia|upright|oval|1.8|E|dark||cup|pink|2-4|7|4.5|12|medium|grey|hedge screen pot z8-9
 Camellia 'Baby Willow'|Baby Willow camellia|weep|oval|1.5|E|dark||cup|white|2-4|5|4|8|slow|grey|hedge screen pot z8-9
-Camellia 'Gay Baby'|Gay Baby camellia|open|oval|1.8|E|dark||rose|pink|2-4|6|4.5|10|medium|grey|hedge screen pot z8-9
+Camellia 'Gay Baby'|Gay Baby camellia|bush|oval|1.8|E|dark||rose|pink|2-4|6|4.5|10|medium|grey|hedge screen pot z8-9
 Camellia 'Adorable'|Adorable camellia, miniature camellia|column|oval|2|E|dark||rose|pink|2-4|7|4|12|medium|grey|hedge screen pot z8-9
-Camellia 'Annette Carol'|Annette Carol camellia|open|oval|2|E|dark||rose|pink|2-4|6|5|10|medium|grey|hedge screen pot z8-9
+Camellia 'Annette Carol'|Annette Carol camellia|bush|oval|2|E|dark||rose|pink|2-4|6|5|10|medium|grey|hedge screen pot z8-9
 Camellia 'Esme Spence'|Esme Spence camellia|upright|oval|2|E|dark||rose|pink|2-4|7|4.5|12|medium|grey|hedge screen pot z8-9
 Camellia 'Snippet'|Snippet camellia|bush|oval|1.6|E|dark||rose|pink|2-4|4|3|7|slow|grey|hedge screen pot z8-9
 Camellia 'Spring Awakening'|Spring Awakening camellia|upright|oval|1.8|E|dark||rose|pink|2-4|8|5|13|medium|grey|hedge screen pot z8-9
@@ -3255,8 +3255,8 @@ Ilex cornuta 'Lehigh Valley'|Lehigh Valley holly, Lehigh Valley Chinese holly|bu
 Ilex cornuta 'Shangri-La'|Shangri-La holly, Shangri-La Chinese holly|bush|holly|2.5|E|dark||star|white|4|12|10|20|medium|grey|hedge screen toxic native-as z7-9
 Ilex 'Whoa Nellie'|Whoa Nellie holly, golden Nellie Stevens holly|pyramid|holly|2.5|E|gold||star|white|4|10|6|18|medium|grey|hedge screen toxic z7-9
 Ilex 'Santa's Delight'|Santa's Delight holly, variegated Nellie Stevens holly|pyramid|holly|2.5|E|variegated||star|white|4|12|7|20|medium|grey|hedge screen toxic z7-9
-Ilex 'Adonis'|Adonis holly, male holly|pyramid|holly|5|E|dark||star|white|4|12|9|20|medium|grey|hedge screen toxic z7-9
-Ilex 'Venus'|Venus holly|pyramid|holly|5|E|dark||star|white|4|12|9|20|medium|grey|hedge screen toxic z7-9
+Ilex 'Adonis'|Adonis holly, male holly|pyramid|holly|5|E|dark||star|white|4|16|9|28|medium|grey|hedge screen toxic z7-9
+Ilex 'Venus'|Venus holly|pyramid|holly|5|E|dark||star|white|4|16|9|28|medium|grey|hedge screen toxic z7-9
 Ilex 'Scepter'|Scepter holly|pyramid|holly|2.5|E|dark||star|white|4|14|8|20|medium|grey|hedge screen toxic z7-9
 Ilex 'Cherry Bomb'|Cherry Bomb holly|bush|holly|2|E|dark||star|white|4|7|5.5|11|medium|grey|hedge screen toxic z7-9
 Ilex 'Centennial Girl'|Centennial Girl holly|pyramid|holly|1.8|E|dark||star|white|4|14|8|22|medium|grey|hedge screen toxic z7-9
@@ -3281,10 +3281,9 @@ Ilex × altaclerensis 'Eldridge'|Eldridge holly, Highclere holly|pyramid|holly|4
 Ilex × altaclerensis 'Moorei'|Moorei holly, Highclere holly|pyramid|holly|4|E|dark||star|white|5|14|9|32|medium|grey|hedge screen toxic z7-9
 Ilex × altaclerensis 'Mundyi'|Mundyi holly, Highclere holly|pyramid|holly|4|E|dark||star|white|5|14|9|32|medium|grey|hedge screen toxic z7-9
 Ilex × altaclerensis 'Belgica'|Belgica holly, Highclere holly|pyramid|holly|4|E|dark||star|white|5|14|9|32|medium|grey|hedge screen toxic z7-9
-Ilex × meserveae 'Blue Maid'|Blue Maid blue holly, female blue holly|bush|holly|1.8|E|blue||star|white|5|7|6|12|medium|grey|hedge screen toxic z5-8
-Ilex × koehneana 'Lassie'|Lassie holly, Lassie Koehne holly|pyramid|oval|5|E|dark||star|white|4|14|8|26|medium|grey|hedge screen toxic z7-9
-Ilex × koehneana 'Ajax'|Ajax holly, Ajax Koehne holly, male Koehne holly|pyramid|oval|5|E|dark||star|white|4|14|8|26|medium|grey|hedge screen toxic z7-9
-Ilex × koehneana 'Loch Raven'|Loch Raven holly, Loch Raven Koehne holly|pyramid|oval|5|E|dark||star|white|4|14|8|26|medium|grey|hedge screen toxic z7-9
+Ilex × koehneana 'Lassie'|Lassie holly, Lassie Koehne holly|pyramid|holly|3.8|E|dark||star|white|4|14|8|26|medium|grey|hedge screen toxic z7-9
+Ilex × koehneana 'Ajax'|Ajax holly, Ajax Koehne holly, male Koehne holly|pyramid|holly|3.8|E|dark||star|white|4|14|8|26|medium|grey|hedge screen toxic z7-9
+Ilex × koehneana 'Loch Raven'|Loch Raven holly, Loch Raven Koehne holly|pyramid|holly|3.8|E|dark||star|white|4|14|8|26|medium|grey|hedge screen toxic z7-9
 Ilex × attenuata 'Greenleaf'|Greenleaf holly, Greenleaf Topel holly|pyramid|holly|3|E|green||star|white|4-5|16|8|30|medium|grey|hedge screen street toxic native-na z6-9
 Ilex × attenuata 'Aurantiaca'|Aurantiaca holly, Aurantiaca Topel holly, orange-berried holly|pyramid|oval|3|E|green||star|white|4-5|16|8|30|medium|grey|hedge screen street toxic native-na z6-9
 Ilex vomitoria 'Katherine'|Katherine yaupon, Katherine yaupon holly, yellow-berried yaupon|multi|oval|1|E|dark||star|white|4|11|8|18|medium|grey|hedge screen toxic native-na z7-9
@@ -3309,10 +3308,9 @@ Buxus microphylla 'Golden Triumph'|Golden Triumph boxwood, Golden Triumph little
 Buxus microphylla 'Jade Pillar'|Jade Pillar boxwood, Jade Pillar littleleaf box|column|oval|0.6|E|green|||||3|1.5|5|slow|pale|hedge pot toxic native-as z5-9
 Buxus microphylla 'Wee Willie'|Wee Willie boxwood, Wee Willie littleleaf box|mound|oval|0.4|E|green|||||1.2|1.2|2|slow|pale|hedge pot toxic native-as z6-9
 Buxus sinica var. insularis 'Julia Jane'|Julia Jane boxwood, Korean boxwood|mound|oval|0.6|E|green|||||2.5|3|4|slow|pale|hedge pot toxic native-as z5-8
-Buxus sinica var. insularis 'Wedding Ring'|Wedding Ring boxwood, variegated Korean boxwood|mound|oval|0.6|E|striped|||||2|2.5|3|slow|pale|hedge pot toxic native-as z5-9
-Ligustrum vulgare 'Aureum'|golden wild privet, golden common privet|bush|oval|2|S|gold||panicle|white|6-7|6|5|10|fast|brown|hedge screen toxic native-eu z5-8
-Ligustrum vulgare 'Densiflorum'|Densiflorum common privet, narrow common privet|upright|oval|2|S|green||panicle|white|6-7|8|4|12|fast|brown|hedge screen toxic native-eu z5-8
-Ligustrum vulgare 'Xanthocarpum'|yellow-berried privet|bush|oval|2|S|green||panicle|white|6-7|6|5|10|fast|brown|hedge screen toxic native-eu z5-8
+Ligustrum vulgare 'Aureum'|golden wild privet, golden common privet|bush|lance|2|S|gold||panicle|white|6-7|6|5|10|fast|brown|hedge screen toxic native-eu z5-8
+Ligustrum vulgare 'Densiflorum'|Densiflorum common privet, narrow common privet|upright|lance|2|S|green||panicle|white|6-7|8|4|12|fast|brown|hedge screen toxic native-eu z5-8
+Ligustrum vulgare 'Xanthocarpum'|yellow-berried privet|bush|lance|2|S|green||panicle|white|6-7|6|5|10|fast|brown|hedge screen toxic native-eu z5-8
 Ligustrum sinense 'Swift Creek'|Swift Creek privet, variegated Chinese privet|bush|oval|1.2|S|variegated||panicle|white|5-6|5|4|8|fast|brown|hedge screen toxic native-as z7-10
 Ligustrum sinense 'Emerald Mop'|Emerald Mop privet, dwarf weeping Chinese privet|weep|oval|1.2|S|green||panicle|white|6-7|3.5|4|5.5|fast|brown|hedge pot toxic native-as z7-10
 Ligustrum japonicum 'Korean Dwarf'|Korean Dwarf waxleaf privet|bush|oval|2|E|dark||panicle|white|5-6|4|4|6.5|medium|brown|hedge screen toxic native-as z7-10
@@ -3325,22 +3323,21 @@ Prunus laurocerasus 'Marbled Dragon'|Marbled Dragon cherry laurel, Marbled Drago
 Prunus laurocerasus 'Chestnut Hill'|Chestnut Hill cherry laurel, Chestnut Hill laurel|sprawl|lance|5|E|dark||spike|white|4-5|3.5|5|5.5|medium|dark|hedge screen toxic z6-9
 Prunus laurocerasus 'Nana'|Nana cherry laurel, Nana laurel, dwarf cherry laurel|mound|oval|3.5|E|dark||spike|white|4-5|3.5|3.5|5.5|medium|dark|hedge screen toxic z6-9
 Berberis × hortensis 'Roundwood'|Roundwood mahonia, Mahonia × media Roundwood|upright|pinnate|15|E|dark||spike|yellow|11-2|7|6|12|medium|brown|screen toxic z7-9
-Berberis eurybracteata 'Sweet Winter'|Sweet Winter mahonia, Mahonia Sweet Winter, spineless mahonia|upright|pinnate|12|E|dark||spike|yellow|10-12|4|4|6|medium|brown|pot screen toxic z7-9
 Berberis eurybracteata 'Cistus Silvers'|Cistus Silvers mahonia, silver-leaved mahonia|upright|pinnate|12|E|silver||spike|yellow|10-12|3.5|3.5|5.5|medium|brown|pot screen toxic z7-9
 Berberis 'Beijing Beauty'|Beijing Beauty mahonia, Mahonia Beijing Beauty|upright|pinnate|14|E|dark||spike|yellow|11-1|5|5|8|medium|brown|pot screen toxic z7-9
 Berberis aquifolium 'Mayhan Strain'|Mayhan Strain Oregon grape, dwarf Oregon grape|sprawl|pinnate|7|E|dark||ball|yellow|3-5|2|3|3.5|medium|brown|groundcover toxic native-na z5-9
 Berberis aquifolium 'Cosmo Crawl'|Cosmo Crawl Oregon grape, creeping Oregon grape|sprawl|pinnate|7|E|dark||ball|yellow|3-5|1.5|3|2.5|medium|brown|groundcover toxic native-na z5-9
 Berberis aquifolium 'Versicolor'|Versicolor Oregon grape|bush|pinnate|8|E|bronze||ball|yellow|3-5|3|3|5|medium|brown|hedge toxic native-na z5-9
-Berberis × stenophylla 'Crawley Gem'|Crawley Gem barberry|mound|lance|0.8|E|dark||bell|orange|4-5|2|2.5|3.5|slow|yellow|hedge toxic z6-9
-Berberis × stenophylla 'Etna'|Etna barberry|bush|lance|0.8|E|dark||bell|orange|4-5|3.5|3|5.5|medium|yellow|hedge toxic z6-9
-Berberis × stenophylla 'Cream Showers'|Cream Showers barberry|arch|lance|0.8|E|dark||bell|cream|4-5|5|5|8|medium|yellow|hedge toxic z6-9
-Berberis × stenophylla 'Autumnalis'|Autumnalis barberry, twice-flowering barberry|arch|lance|0.8|E|dark||bell|yellow|4-10|3|3|5|medium|yellow|hedge toxic z6-9
-Berberis × stenophylla 'Lemon Queen'|Lemon Queen barberry|arch|lance|0.8|E|dark||bell|yellow|4-5|5|5|8|medium|yellow|hedge toxic z6-9
-Berberis × stenophylla 'Pink Pearl'|Pink Pearl barberry|arch|lance|0.8|E|variegated||bell|pink|4-5|4|4|7|medium|yellow|hedge toxic z6-9
-Berberis × stenophylla 'Semperflorens'|Semperflorens barberry|arch|lance|0.8|E|dark||bell|orange|4-9|4|4|7|medium|yellow|hedge toxic z6-9
-Berberis darwinii 'Prostrata'|Prostrata Darwin's barberry, low Darwin's barberry|sprawl|holly|0.8|E|dark||bell|orange|4-5|2.5|3.5|4|medium|yellow|hedge toxic z7-9
-Berberis darwinii 'Nana'|Nana Darwin's barberry, dwarf Darwin's barberry|mound|holly|0.8|E|dark||bell|orange|4-5|2.5|2.5|4|slow|yellow|hedge toxic z7-9
-Berberis × interposita 'Wallich's Purple'|Wallich's Purple barberry, Berberis Wallich's Purple|mound|lance|1.2|E|purple||star|yellow|4-5|4|4.5|6.5|medium|yellow|hedge toxic z6-9
+Berberis × stenophylla 'Crawley Gem'|Crawley Gem barberry|mound|linear|0.8|E|dark||ball|orange|4-5|2|2.5|3.5|slow|yellow|hedge toxic z6-9
+Berberis × stenophylla 'Etna'|Etna barberry|bush|linear|0.8|E|dark||ball|orange|4-5|3.5|3|5.5|medium|yellow|hedge toxic z6-9
+Berberis × stenophylla 'Cream Showers'|Cream Showers barberry|arch|linear|0.8|E|dark||ball|cream|4-5|5|5|8|medium|yellow|hedge toxic z6-9
+Berberis × stenophylla 'Autumnalis'|Autumnalis barberry, twice-flowering barberry|arch|linear|0.8|E|dark||ball|yellow|4-10|3|3|5|medium|yellow|hedge toxic z6-9
+Berberis × stenophylla 'Lemon Queen'|Lemon Queen barberry|arch|linear|0.8|E|dark||ball|yellow|4-5|5|5|8|medium|yellow|hedge toxic z6-9
+Berberis × stenophylla 'Pink Pearl'|Pink Pearl barberry|arch|linear|0.8|E|variegated||ball|pink|4-5|4|4|7|medium|yellow|hedge toxic z6-9
+Berberis × stenophylla 'Semperflorens'|Semperflorens barberry|arch|linear|0.8|E|dark||ball|orange|4-9|4|4|7|medium|yellow|hedge toxic z6-9
+Berberis darwinii 'Prostrata'|Prostrata Darwin's barberry, low Darwin's barberry|sprawl|holly|0.8|E|dark||ball|orange|4-5|2.5|3.5|4|medium|yellow|hedge toxic z7-9
+Berberis darwinii 'Nana'|Nana Darwin's barberry, dwarf Darwin's barberry|mound|holly|0.8|E|dark||ball|orange|4-5|2.5|2.5|4|slow|yellow|hedge toxic z7-9
+Berberis × interposita 'Wallich's Purple'|Wallich's Purple barberry, Berberis Wallich's Purple|mound|lance|1.2|E|green||star|yellow|4-5|4|5|5|medium|yellow|hedge toxic z6-9
 Berberis candidula 'Jytte'|Jytte barberry, dwarf evergreen barberry|mound|lance|1|E|dark||star|yellow|4-5|2|2.5|3.5|slow|yellow|hedge toxic z6-9
 Nandina domestica 'Tuscan Flame'|Tuscan Flame nandina, Tuscan Flame heavenly bamboo|mound|twice|9|E|red||panicle|white|5-7|2.5|3|4|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Emerald Sea'|Emerald Sea nandina, Emerald Sea heavenly bamboo|upright|twice|14|E|green||panicle|white|5-7|3.5|4|5.5|medium|brown|hedge pot toxic z6-9
@@ -3484,7 +3481,6 @@ Kalmia microphylla 'Mount Shasta'|Mount Shasta alpine laurel|mat|lance|0.6|E|dar
 Kalmia buxifolia 'Eco Red Stem'|Eco Red Stem sand myrtle, box sandmyrtle|mound|lance|0.4|E|dark||star|white|4-6|0.8|1.5|1.2|slow|brown|pot groundcover toxic native-na z5-8
 Kalmia buxifolia 'Maryfield'|Maryfield sand myrtle|mat|lance|0.3|E|dark||star|white|4-6|0.5|1|0.8|slow|brown|pot groundcover toxic native-na z5-8
 Kalmia buxifolia 'Pinecake'|Pinecake sand myrtle|mound|lance|0.3|E|dark||star|pink|4-6|0.8|1.2|1.2|slow|brown|pot groundcover toxic native-na z5-8
-Skimmia japonica 'Fructo Albo'|Fructo Albo skimmia, Fructo Albo Japanese skimmia, white-berried skimmia|mound|oval|3.2|E|dark||panicle|white|3-5|1.8|2.2|3|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Chameleon'|Chameleon skimmia, Chameleon Japanese skimmia|mound|oval|3.2|E|dark||panicle|white|3-5|2.5|2.5|4|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Red Riding Hood'|Red Riding Hood skimmia, Red Riding Hood Japanese skimmia|mound|oval|3.2|E|dark||panicle|white|3-5|2.5|2.5|4|slow|brown|pot hedge toxic z6-8
 Skimmia japonica 'Rogersii'|Rogersii skimmia, Rogersii Japanese skimmia|mound|oval|3.2|E|dark||panicle|white|3-5|2.5|3|4|slow|brown|pot hedge toxic z6-8
@@ -3563,27 +3559,27 @@ Osmanthus fragrans 'Tianxiang Taige'|Tianxiang Taige sweet olive, Tianxiang Taig
 Osmanthus fragrans 'Rixianggui'|Rixianggui sweet olive, Rixianggui sweet osmanthus, everblooming sweet osmanthus|bush|oval|4|E|dark||ball|yellow|1-12|5|4.5|9|slow|grey|hedge screen pot native-as z7-10
 Osmanthus fragrans 'Liuye Jingui'|Liuye Jingui sweet olive, Liuye Jingui sweet osmanthus, willow-leaved sweet osmanthus|bush|lance|4|E|dark||ball|gold|9-11|9|7|16|slow|grey|hedge screen pot native-as z7-10
 Osmanthus decorus 'Baki Kasapligil'|Baki Kasapligil osmanthus, Caucasian osmanthus|bush|lance|4|E|dark||ball|white|4|7|7|12|slow|grey|hedge screen z7-9
-Osmanthus armatus 'Jim Porter'|Jim Porter osmanthus|bush|holly|6|E|dark||ball|white|9-11|9|7|16|slow|grey|hedge screen native-as z7-9
-Aucuba japonica 'Fructu Albo'|Fructu Albo aucuba, Fructu Albo spotted laurel, white-berried aucuba|mound|oval|6|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Dentata'|Dentata aucuba, Dentata spotted laurel|mound|toothed|6|E|dark|||||4|4|7|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Goldieana'|Goldieana aucuba, Goldieana spotted laurel|mound|oval|6|E|gold|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Hillieri'|Hillieri aucuba, Hillieri spotted laurel|mound|oval|8|E|dark|||||6|6|9|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Crassifolia'|Crassifolia aucuba, Crassifolia spotted laurel, male aucuba|mound|oval|6|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Grandis'|Grandis aucuba, Grandis spotted laurel, male aucuba|mound|oval|8|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Angelon'|Angelon aucuba, Angelon spotted laurel|mound|oval|6|E|striped|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Limbata'|Limbata aucuba, Limbata spotted laurel, yellow-edged aucuba|mound|oval|6|E|striped|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Speckles'|Speckles aucuba, Speckles spotted laurel|mound|oval|6|E|striped|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Osmanthus armatus 'Jim Porter'|Jim Porter osmanthus|pyramid|holly|4|E|dark||ball|white|9-11|9|6|15|slow|grey|hedge screen native-as z7-9
+Aucuba japonica 'Fructu Albo'|Fructu Albo aucuba, Fructu Albo spotted laurel, white-berried aucuba|bush|oval|6|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Dentata'|Dentata aucuba, Dentata spotted laurel|bush|toothed|6|E|dark|||||4|4|7|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Goldieana'|Goldieana aucuba, Goldieana spotted laurel|bush|oval|6|E|gold|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Hillieri'|Hillieri aucuba, Hillieri spotted laurel|bush|oval|8|E|dark|||||6|6|9|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Crassifolia'|Crassifolia aucuba, Crassifolia spotted laurel, male aucuba|bush|oval|6|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Grandis'|Grandis aucuba, Grandis spotted laurel, male aucuba|bush|oval|8|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Angelon'|Angelon aucuba, Angelon spotted laurel|bush|oval|6|E|striped|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Limbata'|Limbata aucuba, Limbata spotted laurel, yellow-edged aucuba|bush|oval|6|E|striped|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Speckles'|Speckles aucuba, Speckles spotted laurel|bush|oval|6|E|striped|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
 Aucuba japonica 'Tom Thumb'|Tom Thumb aucuba, Tom Thumb spotted laurel, dwarf aucuba|mound|oval|3.5|E|dark|||||2|2|3.5|medium|green|hedge pot indoor toxic z7-10
-Aucuba japonica 'Viridis'|Viridis aucuba, Viridis spotted laurel, green Japanese laurel|mound|oval|6|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Ooba Nakafu'|Ooba Nakafu aucuba, Ooba Nakafu spotted laurel, Oba Nakafu|mound|oval|8|E|striped|||||4|4|6.5|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Viridis'|Viridis aucuba, Viridis spotted laurel, green Japanese laurel|bush|oval|6|E|dark|||||5|5|8|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Ooba Nakafu'|Ooba Nakafu aucuba, Ooba Nakafu spotted laurel, Oba Nakafu|bush|oval|8|E|striped|||||4|4|6.5|medium|green|hedge screen pot indoor toxic z7-10
 Aucuba japonica 'Natsu-no-kumo'|Natsu-no-kumo aucuba, Natsu-no-kumo spotted laurel|mound|oval|6|E|variegated|||||3.5|3.5|5.5|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Meigetsu'|Meigetsu aucuba, Meigetsu spotted laurel|mound|oval|6|E|striped|||||4|4|6|medium|green|hedge screen pot indoor toxic z7-10
+Aucuba japonica 'Meigetsu'|Meigetsu aucuba, Meigetsu spotted laurel|bush|oval|6|E|striped|||||4|4|6|medium|green|hedge screen pot indoor toxic z7-10
 Aucuba japonica 'Golden Girl'|Golden Girl aucuba, Golden Girl spotted laurel|mound|oval|6|E|striped|||||3.5|3.5|5.5|medium|green|hedge screen pot indoor toxic z7-10
-Aucuba japonica 'Bicolor'|Bicolor aucuba, Bicolor spotted laurel|mound|oval|6|E|striped|||||4|4|7|medium|green|hedge screen pot indoor toxic z7-10
-Elaeagnus pungens 'Clemson Variegated'|Clemson Variegated elaeagnus, Clemson Variegated silverthorn|bush|lance|2.8|E|striped||bell|white|10-11|7|7|12|fast|brown|hedge screen edible z7-9
-Elaeagnus pungens 'Nana'|Nana elaeagnus, Nana silverthorn, dwarf silverthorn|bush|lance|2.8|E|green||bell|white|10-11|4|4.5|6.5|fast|brown|hedge screen edible z7-9
-Elaeagnus pungens 'Simonii'|Simonii elaeagnus, Simonii silverthorn|bush|lance|3.5|E|green||bell|white|10-11|7|7|12|fast|brown|hedge screen edible z7-9
-Elaeagnus pungens 'Aurea'|Aurea elaeagnus, Aurea silverthorn, gold-edged silverthorn|bush|lance|2.8|E|striped||bell|white|10-11|7|7|12|fast|brown|hedge screen edible z7-9
+Aucuba japonica 'Bicolor'|Bicolor aucuba, Bicolor spotted laurel|bush|oval|6|E|striped|||||4|4|7|medium|green|hedge screen pot indoor toxic z7-10
+Elaeagnus pungens 'Clemson Variegated'|Clemson Variegated elaeagnus, Clemson Variegated silverthorn|bush|oval|2.8|E|striped||bell|white|10-11|7|7|12|fast|brown|hedge screen edible z7-9
+Elaeagnus pungens 'Nana'|Nana elaeagnus, Nana silverthorn, dwarf silverthorn|bush|oval|2.8|E|green||bell|white|10-11|4|4.5|6.5|fast|brown|hedge screen edible z7-9
+Elaeagnus pungens 'Simonii'|Simonii elaeagnus, Simonii silverthorn|bush|oval|3.5|E|green||bell|white|10-11|7|7|12|fast|brown|hedge screen edible z7-9
+Elaeagnus pungens 'Aurea'|Aurea elaeagnus, Aurea silverthorn, gold-edged silverthorn|bush|oval|2.8|E|striped||bell|white|10-11|7|7|12|fast|brown|hedge screen edible z7-9
 Elaeagnus × submacrophylla 'Salcombe Seedling'|Salcombe Seedling oleaster, Salcombe Seedling Ebbinge's silverberry|bush|oval|3|E|grey||bell|white|10-11|8|7|13|fast|brown|hedge screen edible z7-9
 Elaeagnus × submacrophylla 'The Hague'|The Hague oleaster, The Hague Ebbinge's silverberry|upright|oval|3|E|grey||bell|white|10-11|8|6|13|fast|brown|hedge screen edible z7-9
 Elaeagnus × submacrophylla 'Albert Doorenbos'|Albert Doorenbos oleaster, Albert Doorenbos Ebbinge's silverberry|bush|oval|3.5|E|grey||bell|white|10-11|8|7|13|fast|brown|hedge screen edible z7-9
@@ -3607,7 +3603,7 @@ Loropetalum chinense var. rubrum 'Garnet Fire'|Garnet Fire loropetalum, purple f
 Loropetalum chinense var. rubrum 'Suzanne'|Suzanne loropetalum, purple fringe flower|mound|oval|1.8|E|red||star|rose|3-5|3.5|4|5.5|fast|brown|hedge screen pot z7-9
 Loropetalum chinense var. rubrum 'Bill Wallace'|Bill Wallace loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|rose|3-5|9|8|16|fast|brown|hedge screen pot z7-9
 Loropetalum chinense var. rubrum 'Irodori'|Irodori loropetalum, purple fringe flower, Jazz Hands Variegated loropetalum|bush|oval|1.8|E|variegated||star|pink|3-5|4|4|6|fast|brown|hedge screen pot z7-9
-Loropetalum chinense var. rubrum 'Kurobijin'|Kurobijin loropetalum, purple fringe flower, Jazz Hands Bold loropetalum|bush|oval|2.2|E|dark||star|rose|3-5|5|5|7.5|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Kurobijin'|Kurobijin loropetalum, purple fringe flower, Jazz Hands Bold loropetalum|mound|oval|1.6|E|purple||star|rose|3-5|2.3|2.3|3.5|fast|brown|hedge screen pot z7-9
 Abelia × grandiflora 'Raspberry Profusion'|Raspberry Profusion abelia|bush|oval|1.2|S|dark||bell|rose|5-10|3.5|4|5|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Goldsport'|Goldsport abelia, Goldstrike, golden abelia|bush|oval|1.2|S|gold||bell|white|6-10|4|4|6|medium|brown|hedge screen pot z6-9
 Abelia × grandiflora 'Semperflorens'|Semperflorens abelia|bush|oval|1.2|S|dark||bell|white|6-10|5|5|8|medium|brown|hedge screen pot z6-9
@@ -3927,10 +3923,10 @@ Rhododendron kongboense|Kongbo rhododendron, aromatic rhododendron|upright|oval|
 Rhododendron chamaethomsonii|dwarf Thomson's rhododendron|mound|oval|1.8|E|dark||bell|red|3-4|1.5|2.5|2.5|slow|brown|pot toxic native-as z6-8
 Rhododendron citriniflorum|lemon-flowered rhododendron|mound|oval|2.5|E|dark||bell|yellow|4-5|2.5|3|4.5|slow|brown|pot toxic native-as z7-8
 Rhododendron aperantum|carpet rhododendron|mound|oval|1.8|E|dark||bell|pink|4-5|1.5|2.5|2.5|slow|brown|pot toxic native-as z7-8
-Rhododendron parryae|Parry's rhododendron|open|oval|4|E|dark||trumpet|white|4-5|5|4|10|slow|peeling|pot toxic native-as z9-10
-Rhododendron dalhousieae var. rhabdotum|red-striped lily rhododendron|open|oval|5|E|dark||trumpet|cream|6-7|5|4|10|slow|peeling|pot toxic native-as z9-10
-Rhododendron excellens|excellent rhododendron, long white trumpet rhododendron|open|oval|6|E|dark||trumpet|white|5|6|5|12|slow|brown|pot toxic native-as z9-10
-Rhododendron liliiflorum|lily-flowered rhododendron|open|oval|4|E|dark||trumpet|white|5-6|6|5|12|slow|brown|pot toxic native-as z9-10
+Rhododendron parryae|Parry's rhododendron|bush|oval|4|E|dark||trumpet|white|4-5|5|4|10|slow|peeling|pot toxic native-as z9-10
+Rhododendron dalhousieae var. rhabdotum|red-striped lily rhododendron|bush|oval|5|E|dark||trumpet|cream|6-7|5|4|10|slow|peeling|pot toxic native-as z9-10
+Rhododendron excellens|excellent rhododendron, long white trumpet rhododendron|bush|oval|6|E|dark||trumpet|white|5|6|5|12|slow|brown|pot toxic native-as z9-10
+Rhododendron liliiflorum|lily-flowered rhododendron|bush|oval|4|E|dark||trumpet|white|5-6|6|5|12|slow|brown|pot toxic native-as z9-10
 Rhododendron tapetiforme|carpet-forming rhododendron|mound|oval|0.4|E|dark||star|violet|4-5|1.2|1.8|2.5|slow|brown|pot toxic native-as z5-7
 Rhododendron orbiculare subsp. cardiobasis|heart-based rhododendron|mound|round|4|E|dark||bell|pink|4-5|6|6|12|slow|brown|screen toxic native-as z7-9
 Rhododendron brachycarpum subsp. fauriei|Faurie's rhododendron|bush|oval|5|E|dark||ball|white|6|7|7|13|slow|brown|screen toxic native-as z5-8

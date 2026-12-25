@@ -8,8 +8,8 @@ Cenchrus setaceus|tender fountain grass, crimson fountain grass, African fountai
 Cenchrus × cupreus 'Rubrum'|purple fountain grass, red fountain grass, Pennisetum setaceum 'Rubrum', Pennisetum × advena|fountain|blade|20|E|purple||brush|purple|6-11|3.5|3|5|||pot z9-11 native-af
 Calamagrostis × acutiflora 'Karl Foerster'|Karl Foerster feather reed grass, Karl Foerster grass, Foerster's feather reed grass, Karl Forster|erect|blade|24|D|green|gold|spike|gold|6-11|5|2|6|||screen native-eu native-as z4-9
 Calamagrostis arundinacea|Korean feather reed grass, foxtail grass, diamond grass, Calamagrostis brachytricha, Stipa brachytricha, Achnatherum brachytrichum|fountain|blade|20|D|green|gold|plume|pink|8-11|4|2.5|5|||shade cutflower native-as native-eu z4-9
-Festuca glauca|blue fescue, blue fescue grass, grey fescue, Festuca ovina glauca|cushion|blade|8|E|blue||plume|gold|5-7|0.9|0.9|1.2|||pot groundcover native-eu z4-8
-Festuca glauca 'Elijah Blue'|Elijah Blue blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca glauca|blue fescue, blue fescue grass, grey fescue, Festuca ovina glauca|fountain|blade|8|E|blue||plume|cream|5-7|0.9|0.9|1.2|||pot groundcover native-eu z4-8
+Festuca glauca 'Elijah Blue'|Elijah Blue blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
 Panicum virgatum|switchgrass, switch grass, tall panic grass, wand panic grass|erect|blade|24|D|green|gold|plume|pink|7-10|5|3|7|||screen native-na z4-9
 Panicum virgatum 'Heavy Metal'|Heavy Metal switchgrass, blue switchgrass|erect|blade|22|D|blue|yellow|plume|pink|7-10|4.5|2|5|||screen native-na z4-9
 Panicum virgatum 'Shenandoah'|Shenandoah switchgrass, red switchgrass|erect|blade|17|D|red|crimson|plume|red|7-10|3.5|2.5|4.5|||screen native-na z4-9
@@ -49,7 +49,7 @@ Acorus gramineus|grassy-leaved sweet flag, Japanese sweet flag, dwarf sweet flag
 Poa pratensis|Kentucky bluegrass, bluegrass, smooth meadow-grass, KBG|turf|blade|6|E|green||plume|green|5-7|0.7|1|2|||lawn native-eu native-as z2-7
 Lolium perenne|perennial ryegrass, English ryegrass, rye grass|turf|blade|6|E|green||spike|green|5-8|0.7|0.8|2|||lawn native-eu native-as native-af z3-8
 Lolium arundinaceum|tall fescue, turf-type tall fescue, Festuca arundinacea, Schedonorus arundinaceus|turf|blade|10|E|dark||plume|green|5-7|1|1|4|||lawn native-eu z4-9
-Festuca rubra|red fescue, creeping red fescue, creeping fescue|turf|blade|8|E|green||spike|gold|5-7|0.8|2|2|||lawn groundcover shade native-eu native-na native-as z2-7
+Festuca rubra|red fescue, creeping red fescue, creeping fescue|turf|blade|8|E|green||spike|cream|5-7|0.8|2|2|||lawn groundcover shade native-eu native-na native-as z2-7
 Agrostis stolonifera|creeping bentgrass, creeping bent, fiorin|turf|blade|3|E|green||plume|purple|6-8|0.4|1.5|1.5|||lawn water native-eu native-as native-af z3-8
 Cynodon dactylon|Bermuda grass, couch grass, bermudagrass, green couch, dhub grass, devil grass, kweek|turf|blade|3|D|green|brown|spike|purple|5-10|0.4|3|1.2|||lawn native-af native-as native-eu z7-11
 Zoysia japonica|Japanese lawngrass, zoysia, zoysia grass, Korean lawngrass|turf|blade|3|D|green|gold|spike|purple|4-6|0.3|2|0.6|||lawn groundcover native-as z5-10
@@ -68,17 +68,17 @@ Rhinanthus minor|yellow rattle, hay rattle, cockscomb, little yellow rattle|leaf
 Ophrys apifera|bee orchid|bulb|oval|3|S|green||orchid|pink|5-7|0.9|0.5|1.6|||native-eu native-af native-as z6-9
 Miscanthus sinensis 'Strictus'|Strictus maiden grass, porcupine grass|erect|blade|39|D|striped|gold|plume|silver|9-10|6.5|4|8|||screen native-as z5-9
 Miscanthus sinensis 'Variegatus'|Variegatus maiden grass, variegated maiden grass, variegated Japanese silver grass|fountain|blade|36|D|variegated|gold|plume|silver|9-10|6|5|7.5|||screen native-as z5-9
-Miscanthus sinensis 'Cabaret'|Cabaret maiden grass|fountain|blade|40|D|variegated|gold|plume|silver|9-11|7|5|9|||screen native-as z6-9
-Miscanthus sinensis 'Cosmopolitan'|Cosmopolitan maiden grass|fountain|blade|40|D|variegated|gold|plume|silver|9-10|7.5|5|10|||screen native-as z6-9
+Miscanthus sinensis 'Cabaret'|Cabaret maiden grass|fountain|blade|40|D|variegated|gold|plume|silver|9-11|7|5|8|||screen native-as z6-9
+Miscanthus sinensis 'Cosmopolitan'|Cosmopolitan maiden grass|fountain|blade|40|D|variegated|gold|plume|silver|9-10|7.5|5|9|||screen native-as z6-9
 Miscanthus sinensis 'Adagio'|Adagio maiden grass, dwarf maiden grass|fountain|blade|21|D|green|gold|plume|pink|8-10|3.5|3|5|||screen native-as z5-9
 Miscanthus sinensis 'Yaku Jima'|Yaku Jima maiden grass, Yakushima dwarf maiden grass, Yakushima Dwarf|fountain|blade|21|D|green|gold|plume|silver|8-10|3.5|3|5|||screen native-as z5-9
 Miscanthus sinensis 'Little Zebra'|Little Zebra maiden grass, dwarf zebra grass|fountain|blade|21|D|striped|gold|plume|purple|8-10|3.5|3|4.5|||screen native-as z5-9
-Miscanthus sinensis 'Gold Bar'|Gold Bar maiden grass, gold bar zebra grass|erect|blade|24|D|striped|gold|plume|silver|8-11|3.5|2.5|5|||screen native-as z5-9
+Miscanthus sinensis 'Gold Bar'|Gold Bar maiden grass, gold bar zebra grass|erect|blade|24|D|striped|gold|plume|silver|8-11|4|2.5|5|||screen native-as z5-9
 Miscanthus sinensis 'Little Kitten'|Little Kitten maiden grass, dwarf maiden grass|fountain|blade|18|D|green|gold|plume|silver|9-10|2.5|1.5|3.5|||screen native-as z5-9
 Miscanthus sinensis 'Purpurascens'|Purpurascens maiden grass, flame grass, purple silver grass|erect|blade|27|D|green|orange|plume|silver|8-10|4.5|3|6|||screen native-as z5-9
 Miscanthus sinensis 'Silberfeder'|Silberfeder maiden grass, Silver Feather maiden grass, silver feather grass|fountain|blade|39|D|green|gold|plume|silver|8-10|6.5|4|8|||screen native-as z5-9
 Miscanthus sinensis 'Malepartus'|Malepartus maiden grass|fountain|blade|36|D|green|orange|plume|red|8-10|6|4|7.5|||screen native-as z5-9
-Miscanthus sinensis 'Kleine Silberspinne'|Kleine Silberspinne maiden grass, Little Silver Spider maiden grass|fountain|blade|24|D|green|gold|plume|silver|8-10|4|3|6|||screen native-as z5-9
+Miscanthus sinensis 'Kleine Silberspinne'|Kleine Silberspinne maiden grass, Little Silver Spider maiden grass|fountain|blade|24|D|green|gold|plume|silver|8-10|4|3|5|||screen native-as z5-9
 Miscanthus sinensis 'Kleine Fontäne'|Kleine Fontäne maiden grass, Little Fountain maiden grass, Kleine Fontane|fountain|blade|24|D|green|gold|plume|silver|7-10|4|3|5.5|||screen native-as z5-9
 Miscanthus sinensis 'Ferner Osten'|Ferner Osten maiden grass, Far East maiden grass|fountain|blade|27|D|green|orange|plume|red|8-10|4.5|3|5.5|||screen native-as z5-9
 Miscanthus sinensis 'Flamingo'|Flamingo maiden grass|fountain|blade|30|D|green|gold|plume|pink|8-10|5|3.5|6|||screen native-as z5-9
@@ -86,7 +86,7 @@ Miscanthus sinensis 'Graziella'|Graziella maiden grass|fountain|blade|30|D|green
 Miscanthus sinensis 'Grosse Fontäne'|Grosse Fontäne maiden grass, Large Fountain maiden grass, Grosse Fontane|fountain|blade|42|D|green|gold|plume|silver|7-10|7|5|8|||screen native-as z5-9
 Miscanthus sinensis 'Kaskade'|Kaskade maiden grass, Cascade maiden grass|fountain|blade|33|D|green|gold|plume|pink|8-10|5.5|4|7|||screen native-as z5-9
 Miscanthus sinensis 'Rotsilber'|Rotsilber maiden grass, Red-silver maiden grass|fountain|blade|30|D|green|red|plume|red|8-10|5|3.5|6|||screen native-as z5-9
-Miscanthus sinensis 'Sarabande'|Sarabande maiden grass|fountain|blade|30|D|green|gold|plume|silver|8-10|5|4|7|||screen native-as z5-9
+Miscanthus sinensis 'Sarabande'|Sarabande maiden grass|fountain|blade|30|D|green|gold|plume|silver|8-10|5|4|6|||screen native-as z5-9
 Miscanthus sinensis 'Dixieland'|Dixieland maiden grass, dwarf variegated maiden grass|fountain|blade|27|D|variegated|gold|plume|silver|9-10|4.5|4|6|||screen native-as z5-9
 Miscanthus sinensis 'Rigoletto'|Rigoletto maiden grass|fountain|blade|24|D|variegated|gold|plume|silver|9-10|4|4|5|||screen native-as z5-9
 Miscanthus sinensis 'Pünktchen'|Pünktchen maiden grass, Little Dot porcupine grass, Puenktchen, Punktchen|erect|blade|24|D|striped|gold|plume|silver|8-11|4.5|2.5|6|||screen native-as z5-9
@@ -101,11 +101,11 @@ Miscanthus sinensis 'Huron Sunset'|Huron Sunset maiden grass|fountain|blade|24|D
 Miscanthus sinensis 'Huron Blush'|Huron Blush maiden grass|fountain|blade|30|D|green|gold|plume|pink|8-10|5|3.5|6|||screen native-as z5-9
 Miscanthus sinensis 'Undine'|Undine maiden grass|fountain|blade|30|D|green|gold|plume|silver|8-10|5|3.5|6.5|||screen native-as z5-9
 Miscanthus sinensis 'Nippon'|Nippon maiden grass|fountain|blade|24|D|green|orange|plume|red|8-10|4|2.5|5|||screen native-as z5-9
-Miscanthus sinensis 'Roland'|Roland maiden grass|fountain|blade|42|D|green|gold|plume|pink|8-10|7|5|9|||screen native-as z5-9
+Miscanthus sinensis 'Roland'|Roland maiden grass|fountain|blade|42|D|green|gold|plume|pink|8-10|7|5|8.5|||screen native-as z5-9
 Miscanthus sinensis 'Rotfuchs'|Rotfuchs maiden grass, Red Fox maiden grass|fountain|blade|30|D|green|red|plume|red|8-10|5|3.5|6|||screen native-as z5-9
 Miscanthus sinensis 'Samurai'|Samurai maiden grass|fountain|blade|36|D|green|gold|plume|red|8-10|6|4|7|||screen native-as z5-9
 Miscanthus sinensis 'Silberspinne'|Silberspinne maiden grass, Silver Spider maiden grass|fountain|blade|30|D|green|gold|plume|silver|8-10|5|3|6|||screen native-as z5-9
-Miscanthus sinensis 'Silberturm'|Silberturm maiden grass, Silver Tower maiden grass|erect|blade|45|D|green|gold|plume|silver|8-10|8|4|10|||screen native-as z5-9
+Miscanthus sinensis 'Silberturm'|Silberturm maiden grass, Silver Tower maiden grass|erect|blade|45|D|green|gold|plume|silver|8-10|8|4|9|||screen native-as z5-9
 Miscanthus sinensis 'Autumn Light'|Autumn Light maiden grass|fountain|blade|39|D|green|orange|plume|silver|9-10|6.5|4|8|||screen native-as z5-9
 Miscanthus sinensis 'Arabesque'|Arabesque maiden grass|fountain|blade|30|D|green|gold|plume|silver|8-10|5|3.5|6|||screen native-as z5-9
 Miscanthus sinensis 'Blütenwunder'|Blütenwunder maiden grass, Blutenwunder maiden grass|fountain|blade|36|D|green|gold|plume|silver|8-10|6|4|7|||screen native-as z5-9
@@ -116,7 +116,7 @@ Miscanthus sinensis 'Positano'|Positano maiden grass|fountain|blade|36|D|green|g
 Miscanthus sinensis 'Poseidon'|Poseidon maiden grass|fountain|blade|42|D|green|gold|plume|silver|8-10|7|5|8|||screen native-as z5-9
 Miscanthus sinensis 'Professor Richard Hansen'|Professor Richard Hansen maiden grass|fountain|blade|42|D|green|gold|plume|silver|8-10|7|4.5|8.5|||screen native-as z5-9
 Miscanthus sinensis 'Emerald Shadow'|Emerald Shadow maiden grass|fountain|blade|36|D|green|gold|plume|silver|9-10|6|4|7|||screen native-as z5-9
-Miscanthus sinensis 'Emerald Giant'|Emerald Giant maiden grass|fountain|blade|45|D|green|gold|plume|silver|9-10|9|5|12|||screen native-as z5-9
+Miscanthus sinensis 'Emerald Giant'|Emerald Giant maiden grass|fountain|blade|45|D|green|gold|plume|silver|9-10|9|5|10.5|||screen native-as z5-9
 Miscanthus sinensis 'Fire Dragon'|Fire Dragon maiden grass|fountain|blade|33|D|green|red|plume|red|8-10|5.5|3|6.5|||screen native-as z5-9
 Miscanthus sinensis 'Ghana'|Ghana maiden grass|fountain|blade|30|D|bronze|red|plume|red|8-10|5|3|6|||screen native-as z5-9
 Miscanthus sinensis 'Ruby Cute'|Ruby Cute maiden grass|fountain|blade|16|D|red|red||||2.5|2|3.5|||screen native-as z5-9
@@ -136,10 +136,10 @@ Miscanthus sinensis 'Wetterfahne'|Wetterfahne maiden grass, Weathervane maiden g
 Miscanthus sinensis 'Zwergelefant'|Zwergelefant maiden grass, Little Elephant maiden grass|fountain|blade|36|D|green|gold|plume|pink|8-10|6|4|7.5|||screen native-as z5-9
 Miscanthus sinensis 'Gewitterwolke'|Gewitterwolke maiden grass, Thundercloud maiden grass|fountain|blade|36|D|green|gold|plume|purple|8-10|6|4|7|||screen native-as z5-9
 Miscanthus sinensis 'Cute One'|Cute One maiden grass|fountain|blade|18|D|green|gold|plume|silver|8-10|2.5|2.5|3.5|||screen native-as z5-9
-Miscanthus sinensis 'Bandwidth'|Bandwidth maiden grass|mound|blade|24|D|striped|gold||||3|2.5|4|||screen native-as z5-9
+Miscanthus sinensis 'Bandwidth'|Bandwidth maiden grass|fountain|blade|24|D|striped|gold||||3|2.5|4|||screen native-as z5-9
 Miscanthus sinensis 'Scout'|Scout maiden grass|fountain|blade|27|D|green|gold|plume|silver|9-10|4.5|3.5|5.5|||screen native-as z5-9
 Miscanthus sinensis 'My Fair Maiden'|My Fair Maiden maiden grass|fountain|blade|42|D|green|gold|plume|silver|9-10|7|5|8.5|||screen native-as z5-9
-Miscanthus sinensis 'Encore'|Encore maiden grass|fountain|blade|30|D|green|gold|plume|pink|7-10|5|4|7|||screen native-as z5-9
+Miscanthus sinensis 'Encore'|Encore maiden grass|fountain|blade|30|D|green|gold|plume|pink|7-10|5|4|6|||screen native-as z5-9
 Miscanthus sinensis 'Navajo'|Navajo maiden grass|fountain|blade|24|D|green|red|plume|red|8-10|4|3|5|||screen native-as z5-9
 Miscanthus sinensis 'Abundance'|Abundance maiden grass|fountain|blade|24|D|green|gold|plume|silver|8-10|4|3.5|5|||screen native-as z5-9
 Miscanthus sinensis 'Hermann Müssel'|Hermann Müssel maiden grass, Hermann Mussel maiden grass|fountain|blade|36|D|green|gold|plume|pink|8-10|6|4|7|||screen native-as z5-9
@@ -248,7 +248,7 @@ Cenchrus purpureus 'Mott'|Mott elephant grass, dwarf elephant grass, dwarf Napie
 Cenchrus purpureus 'Prince'|Prince elephant grass, Prince purple elephant grass, Pennisetum Prince|reed|blade|25|E|purple|||||7|4|9|||screen native-af z9-11
 Cenchrus purpureus 'Princess Caroline'|Princess Caroline elephant grass, Pennisetum Princess Caroline|reed|blade|18|E|purple||spike|purple|9-2|5|4|6|||screen native-af z9-11
 Cenchrus purpureus 'Princess Molly'|Princess Molly elephant grass, Pennisetum Princess Molly|reed|blade|9|E|purple|||||2.5|2.5|3|||screen native-af z9-11
-Cenchrus purpureus 'Vertigo'|Vertigo elephant grass, Vertigo grass, Pennisetum Vertigo|reed|blade|18|E|purple|||||5|4|8|||screen native-af z9-11
+Cenchrus purpureus 'Vertigo'|Vertigo elephant grass, Vertigo grass, Pennisetum Vertigo|reed|blade|18|E|purple|||||5|3|8|||screen native-af z9-11
 Cenchrus purpureus 'First Knight'|First Knight elephant grass, Pennisetum First Knight|reed|blade|14|E|purple|||||4|3|5|||screen native-af z9-11
 Cenchrus purpureus 'Noble'|Noble elephant grass|reed|blade|14|E|purple|||||4|3|5|||screen native-af z9-11
 Cenchrus ciliaris|buffelgrass, African foxtail grass, Pennisetum ciliare|fountain|blade|10|S|green|brown|brush|purple|5-10|2.5|2.5|4|||native-af native-as z8-11
@@ -306,7 +306,7 @@ Schizachyrium scoparium 'Pastura'|Pastura little bluestem|erect|blade|12|D|blue|
 Schizachyrium littorale|seaside bluestem, shore little bluestem, dune bluestem|erect|blade|12|D|blue|orange|plume|silver|8-11|3|2|4|||native-na z6-9
 Schizachyrium sanguineum|crimson bluestem|erect|blade|10|D|green|red|spike|brown|8-11|2.5|1.3|3.5|||native-na native-sa z8-11
 Panicum virgatum 'Dallas Blues'|Dallas Blues switchgrass|erect|blade|30|D|blue|gold|plume|purple|8-10|6.5|4|8|||screen native-na z4-9
-Panicum virgatum 'Cloud Nine'|Cloud Nine switchgrass|erect|blade|30|D|blue|gold|plume|pink|8-10|7|4|9|||screen native-na z4-9
+Panicum virgatum 'Cloud Nine'|Cloud Nine switchgrass|erect|blade|30|D|blue|gold|plume|pink|8-10|7|4|8|||screen native-na z4-9
 Panicum virgatum 'Rotstrahlbusch'|Rotstrahlbusch switchgrass, Red Rays switchgrass|erect|blade|19|D|green|red|plume|red|7-10|4|2.5|5|||screen native-na z4-9
 Panicum virgatum 'Prairie Sky'|Prairie Sky switchgrass|erect|blade|24|D|blue|yellow|plume|pink|7-10|5|2.5|6|||screen native-na z4-9
 Panicum virgatum 'Cheyenne Sky'|Cheyenne Sky switchgrass|erect|blade|14|D|red|purple|plume|purple|7-10|3|1.5|3.5|||screen native-na z4-9
@@ -314,7 +314,7 @@ Panicum virgatum 'Cape Breeze'|Cape Breeze switchgrass|erect|blade|12|D|green|go
 Panicum virgatum 'Hänse Herms'|Hänse Herms switchgrass, Haense Herms switchgrass, red switchgrass|erect|blade|17|D|green|red|plume|red|7-10|3.5|2.5|4.5|||screen native-na z4-9
 Panicum virgatum 'Ruby Ribbons'|Ruby Ribbons switchgrass|erect|blade|17|D|red|red|plume|red|7-10|3.5|2.5|4|||screen native-na z4-9
 Panicum virgatum 'Prairie Fire'|Prairie Fire switchgrass|erect|blade|22|D|red|red|plume|pink|7-10|4.5|2.5|5|||screen native-na z4-9
-Panicum virgatum 'Thundercloud'|Thundercloud switchgrass|erect|blade|30|D|blue|gold|plume|pink|8-10|7.5|4|9|||screen native-na z4-9
+Panicum virgatum 'Thundercloud'|Thundercloud switchgrass|erect|blade|30|D|blue|gold|plume|pink|8-10|7|4|8|||screen native-na z4-9
 Panicum virgatum 'Totem Pole'|Totem Pole switchgrass|erect|blade|29|D|blue|gold|plume|pink|8-10|6|2|7|||screen native-na z4-9
 Panicum virgatum 'Apache Rose'|Apache Rose switchgrass|erect|blade|19|D|grey|yellow|plume|pink|7-10|4|2.5|4.5|||screen native-na z4-9
 Panicum virgatum 'Bad Hair Day'|Bad Hair Day switchgrass|fountain|blade|24|D|green|gold|plume|pink|7-10|5|4|6|||screen native-na z4-9
@@ -322,7 +322,7 @@ Panicum virgatum 'Warrior'|Warrior switchgrass|erect|blade|24|D|green|red|plume|
 Panicum virgatum 'Squaw'|Squaw switchgrass|erect|blade|19|D|green|red|plume|pink|7-10|4|2.5|5|||screen native-na z4-9
 Panicum virgatum 'Strictum'|Strictum switchgrass|erect|blade|24|D|blue|yellow|plume|pink|7-10|5|2.5|6|||screen native-na z4-9
 Panicum virgatum 'Rubrum'|Rubrum switchgrass|erect|blade|19|D|green|red|plume|red|7-10|4|2.5|5|||screen native-na z4-9
-Panicum virgatum 'Blue Tower'|Blue Tower switchgrass|erect|blade|30|D|blue|gold|plume|pink|7-10|7|3|9|||screen native-na z4-9
+Panicum virgatum 'Blue Tower'|Blue Tower switchgrass|erect|blade|30|D|blue|gold|plume|pink|7-10|7|3|8|||screen native-na z4-9
 Panicum virgatum 'Badlands'|Badlands switchgrass|erect|blade|17|D|blue|red|plume|pink|7-10|3.5|2|4|||screen native-na z4-9
 Panicum virgatum 'Kupferhirse'|Kupferhirse switchgrass, Copper switchgrass|erect|blade|19|D|green|orange|plume|pink|7-10|4|2.5|5|||screen native-na z4-9
 Panicum virgatum 'Külsenmoor'|Külsenmoor switchgrass, Kulsenmoor switchgrass|erect|blade|19|D|green|orange|plume|red|7-10|4|2.5|5|||screen native-na z4-9
@@ -356,7 +356,7 @@ Panicum hallii|Hall's panicgrass|erect|blade|8|D|blue|brown|plume|cream|5-10|1.7
 Panicum repens|torpedograss, torpedo grass|erect|blade|8|E|green||plume|cream|6-11|2|3|3|||water groundcover z8-11
 Panicum hemitomon|maidencane|erect|blade|10|D|green|brown|spike|cream|5-7|3|3|5|||water native-na z7-11
 Panicum coloratum|kleingrass, klein grass, blue panic|clump|blade|10|D|blue|brown|plume|purple|5-10|3|2|4.5|||native-af z7-11
-Panicum turgidum|desert grass, taman grass|bush|blade|5|S|blue||plume|cream|1-12|3|4|4|||native-af native-as z9-12
+Panicum turgidum|desert grass, taman grass|fountain|blade|5|S|blue||plume|cream|1-12|3|4|4|||native-af native-as z9-12
 Coleataenia anceps|beaked panicgrass, Panicum anceps|clump|blade|14|D|green|purple|plume|purple|7-10|3|2|4|||shade native-na z5-9
 Coleataenia rigidula|redtop panicgrass, Panicum rigidulum|clump|blade|14|D|green|purple|plume|purple|7-10|3|2|4|||water native-na z5-9
 Hopia obtusa|vine mesquite, Panicum obtusum|erect|blade|8|D|blue|brown|spike|brown|5-10|1.5|3|2.5|||groundcover native-na z6-10
@@ -371,16 +371,16 @@ Dichanthelium commutatum 'Lamb'|Lamb variable panicgrass|clump|blade|4|S|bronze|
 Dichanthelium leibergii|Leiberg's panicgrass|clump|blade|4|D|green|brown|plume|green|5-8|1.2|1|2|||native-na z3-6
 Dichanthelium boscii|Bosc's panicgrass|leafy|blade|4|D|green|brown|plume|green|5-9|1.3|1|2|||shade native-na z5-9
 Dichanthelium latifolium|broadleaf rosette grass|leafy|blade|5|D|green|brown|plume|green|5-8|1.7|1.2|2.5|||shade native-na z4-8
-Dichanthelium laxiflorum|openflower rosette grass, starburst panicgrass|mound|blade|5|E|light||plume|green|4-9|0.8|1|1.2|||shade groundcover native-na z6-10
+Dichanthelium laxiflorum|openflower rosette grass, starburst panicgrass|fountain|blade|5|E|light||plume|green|4-9|0.8|1|1.2|||shade groundcover native-na z6-10
 Andropogon gerardi 'Blackhawks'|Blackhawks big bluestem|erect|blade|20|D|purple|purple|spike|purple|8-10|5|2|6|||screen native-na z3-9
 Andropogon gerardi 'Red October'|Red October big bluestem|erect|blade|24|D|green|red|spike|red|8-10|6|2.5|7|||screen native-na z3-9
 Andropogon gerardi 'Dancing Wind'|Dancing Wind big bluestem|erect|blade|22|D|green|crimson|spike|red|8-10|5.5|2|6.5|||screen native-na z3-9
 Andropogon gerardi 'Indian Warrior'|Indian Warrior big bluestem|erect|blade|20|D|green|purple|spike|purple|8-10|5|2|6|||screen native-na z3-9
 Andropogon gerardi 'Rain Dance'|Rain Dance big bluestem|erect|blade|22|D|green|crimson|spike|red|8-10|5.5|2|6.5|||screen native-na z3-9
-Andropogon gerardi 'Holy Smoke'|Holy Smoke big bluestem|erect|blade|22|D|grey|purple|spike|purple|8-10|5.5|2.5|7|||screen native-na z3-9
+Andropogon gerardi 'Holy Smoke'|Holy Smoke big bluestem|erect|blade|22|D|grey|purple|spike|purple|8-10|5|2.5|6.2|||screen native-na z3-9
 Andropogon gerardi 'Windwalker'|Windwalker big bluestem|erect|blade|24|D|blue|purple|spike|purple|8-10|6|2.5|7|||screen native-na z3-9
-Andropogon gerardi 'Lord Snowden'|Lord Snowden big bluestem, Lord Snowden's Big Blue|erect|blade|28|D|blue|orange|spike|purple|8-10|7|3|9|||screen native-na z3-9
-Andropogon gerardi 'Sentinel'|Sentinel big bluestem|erect|blade|24|D|blue|orange|spike|purple|8-10|6|2|8|||screen native-na z3-9
+Andropogon gerardi 'Lord Snowden'|Lord Snowden big bluestem, Lord Snowden's Big Blue|erect|blade|28|D|blue|orange|spike|purple|8-10|6.5|3|7.5|||screen native-na z3-9
+Andropogon gerardi 'Sentinel'|Sentinel big bluestem|erect|blade|24|D|blue|orange|spike|purple|8-10|6|2|7|||screen native-na z3-9
 Andropogon gerardi 'Bison'|Bison big bluestem|erect|blade|20|D|green|orange|spike|purple|8-10|5|2.5|7|||screen native-na z3-9
 Andropogon gerardi 'Champ'|Champ big bluestem|erect|blade|22|D|green|orange|spike|purple|8-10|5.5|2.5|7|||screen native-na z3-9
 Andropogon gerardi 'Kaw'|Kaw big bluestem|erect|blade|24|D|green|orange|spike|purple|8-10|6|2.5|8|||screen native-na z3-9
@@ -392,7 +392,7 @@ Andropogon gerardi 'Red Bull'|Red Bull big bluestem|erect|blade|22|D|green|red|s
 Andropogon gerardi 'Bonilla'|Bonilla big bluestem|erect|blade|18|D|green|orange|spike|purple|8-10|4.5|2.5|6|||screen native-na z3-9
 Andropogon gerardi 'Mega Blue'|Mega Blue big bluestem|erect|blade|24|D|blue|orange|spike|purple|8-10|6|2.5|7|||screen native-na z3-9
 Andropogon gerardi 'Präriesommer'|Präriesommer big bluestem, Prairie Summer big bluestem, Prariesommer|erect|blade|18|D|blue|orange|spike|purple|8-10|4.5|2|6|||screen native-na z3-9
-Andropogon gerardi 'Karl's Cousin'|Karl's Cousin big bluestem|erect|blade|24|D|green|gold|spike|gold|8-10|6|2|8|||screen native-na z3-9
+Andropogon gerardi 'Karl's Cousin'|Karl's Cousin big bluestem|erect|blade|24|D|green|gold|spike|gold|8-10|6|2|7|||screen native-na z3-9
 Andropogon hallii|sand bluestem, turkeyfoot, Hall's bluestem|erect|blade|16|D|blue|orange|spike|silver|8-10|5|3|6|||native-na z4-9
 Andropogon hallii 'Goldstrike'|Goldstrike sand bluestem|erect|blade|16|D|blue|orange|spike|gold|8-10|5|3|6|||native-na z4-9
 Andropogon hallii 'Purple Konza'|Purple Konza sand bluestem, JS Purple Konza sand bluestem|erect|blade|16|D|blue|orange|spike|purple|8-10|5|3|6|||native-na z4-9
@@ -424,9 +424,9 @@ Sorghastrum elliottii|slender Indian grass|erect|blade|14|D|green|gold|plume|gol
 Sporobolus heterolepis 'Tara'|Tara prairie dropseed, dwarf prairie dropseed|fountain|blade|14|D|green|orange|plume|pink|8-10|2|2|2.5|||native-na z3-9
 Sporobolus heterolepis 'Cloud'|Cloud prairie dropseed|fountain|blade|22|D|green|gold|plume|pink|8-10|3|2.5|4|||native-na z3-9
 Sporobolus heterolepis 'Morning Mist'|Morning Mist prairie dropseed|fountain|blade|22|D|green|gold|plume|red|8-10|3|2.5|3.5|||native-na z3-9
-Sporobolus wrightii|giant sacaton, big sacaton, Wright's dropseed|fountain|blade|30|D|grey|gold|plume|gold|7-10|6|5|8|||screen native-na z5-9
-Sporobolus wrightii 'Windbreaker'|Windbreaker giant sacaton|fountain|blade|38|D|grey|gold|plume|gold|7-10|8|6|10|||screen native-na z5-9
-Sporobolus wrightii 'Los Lunas'|Los Lunas giant sacaton|fountain|blade|35|D|grey|gold|plume|gold|7-10|7|5|9|||screen native-na z5-9
+Sporobolus wrightii|giant sacaton, big sacaton, Wright's dropseed|fountain|blade|30|D|grey|gold|plume|gold|7-10|6|4.5|7.5|||screen native-na z5-9
+Sporobolus wrightii 'Windbreaker'|Windbreaker giant sacaton|fountain|blade|38|D|grey|gold|plume|gold|7-10|7|5|9|||screen native-na z5-9
+Sporobolus wrightii 'Los Lunas'|Los Lunas giant sacaton|fountain|blade|35|D|grey|gold|plume|gold|7-10|6|4.5|8|||screen native-na z5-9
 Sporobolus airoides|alkali sacaton, alkali dropseed|fountain|blade|14|D|grey|gold|plume|pink|6-10|2.5|2.5|4|||native-na z5-9
 Sporobolus airoides 'Salado'|Salado alkali sacaton|fountain|blade|14|D|grey|gold|plume|pink|6-10|2.5|2.5|4|||native-na z5-9
 Sporobolus cryptandrus|sand dropseed|clump|blade|8|D|green|brown|plume|purple|7-10|2|1.5|3|||native-na z4-9
@@ -492,13 +492,13 @@ Muhlenbergia lindheimeri|Lindheimer's muhly, big muhly, blue muhly|fountain|blad
 Muhlenbergia lindheimeri 'Autumn Glow'|Autumn Glow Lindheimer's muhly, Leni muhly|fountain|blade|27|E|blue||spike|gold|8-11|4|4|5|||screen native-na z6-10
 Muhlenbergia reverchonii|seep muhly, ruby muhly, Reverchon's muhly|fountain|blade|14|D|green|gold|plume|red|8-10|2.5|2.5|3.5|||native-na z5-9
 Muhlenbergia reverchonii 'PUND01S'|PUND01S seep muhly, Undaunted ruby muhly, Undaunted muhly|fountain|blade|15|D|green|gold|plume|red|8-10|2.7|2.5|3.5|||native-na z5-9
-Muhlenbergia dumosa|bamboo muhly, bamboo grass|arch|blade|3|E|light||plume|green|2-5|4|4|6|||screen pot native-na z8-11
+Muhlenbergia dumosa|bamboo muhly, bamboo grass|bamboo|blade|3|E|light||plume|green|2-5|4|4|6|||screen pot native-na z8-11
 Muhlenbergia rigida|purple muhly|fountain|blade|14|S|green|gold|plume|purple|8-11|2.5|2.5|3|||native-na native-sa z6-10
 Muhlenbergia rigida 'Nashville'|Nashville purple muhly|fountain|blade|14|S|green|gold|plume|purple|8-11|2.5|2.5|3|||native-na native-sa z6-10
 Muhlenbergia emersleyi|bullgrass, bull muhly|fountain|blade|24|S|green|gold|plume|purple|8-11|3|3.5|4.5|||native-na z6-10
 Muhlenbergia emersleyi 'El Toro'|El Toro bullgrass|fountain|blade|30|S|green|gold|plume|pink|8-11|4|4|5|||native-na z6-10
 Muhlenbergia dubia|pine muhly|fountain|blade|20|E|green||spike|cream|8-11|2.5|2.5|3|||native-na z7-10
-Muhlenbergia pubescens|soft blue Mexican muhly, blue muhly|mound|blade|12|E|blue||plume|purple|5-8|1.5|2|2.5|||pot native-na z8-10
+Muhlenbergia pubescens|soft blue Mexican muhly, blue muhly|fountain|blade|12|E|blue||plume|purple|5-8|1.5|2|2.5|||pot native-na z8-10
 Muhlenbergia 'Pink Flamingos'|Pink Flamingos muhly|fountain|blade|30|E|green||plume|pink|9-11|4.5|4|5|||native-na z7-10
 Muhlenbergia × involuta|canyon muhly|fountain|blade|24|S|green|gold|plume|gold|9-11|3|3|4|||native-na z7-9
 Muhlenbergia asperifolia|alkali muhly, scratchgrass|turf|blade|3|D|blue|brown|plume|pink|6-9|0.8|2|1.2|||groundcover native-na z4-9
@@ -506,7 +506,7 @@ Muhlenbergia montana|mountain muhly|clump|blade|8|D|grey|gold|spike|cream|7-9|1.
 Muhlenbergia wrightii|spike muhly|clump|blade|7|D|grey|brown|spike|brown|7-9|1.7|1.2|2.3|||native-na z4-8
 Muhlenbergia wrightii 'El Vado'|El Vado spike muhly|clump|blade|7|D|grey|brown|spike|brown|7-9|1.7|1.2|2.3|||native-na z4-8
 Muhlenbergia torreyi|ring muhly, ringgrass|turf|blade|2|D|grey|brown|plume|purple|6-9|0.7|1.5|1.2|||groundcover native-na z4-8
-Muhlenbergia porteri|bush muhly|mound|blade|3|D|green|brown|plume|purple|6-10|2.5|2.5|3|||native-na z6-10
+Muhlenbergia porteri|bush muhly|fountain|blade|3|D|green|brown|plume|purple|6-10|2.5|2.5|3|||native-na z6-10
 Muhlenbergia cuspidata|plains muhly, stonyhills muhly|clump|blade|7|D|green|brown|spike|brown|7-9|1.3|1|2|||native-na z3-8
 Muhlenbergia racemosa|marsh muhly, green muhly|leafy|blade|5|D|green|brown|spike|green|7-9|2|1.5|3|||water native-na z3-8
 Muhlenbergia mexicana|wirestem muhly, Mexican muhly|leafy|blade|6|D|green|brown|spike|purple|8-10|2.5|2|3|||water native-na z3-8
@@ -517,98 +517,98 @@ Muhlenbergia expansa|cutover muhly, savannah hairgrass|fountain|blade|14|D|green
 Muhlenbergia macroura|Mexican broomroot, zacaton|fountain|blade|24|E|green||spike|cream|7-10|4|4|7|||native-na z8-10
 Muhlenbergia robusta|giant muhly, zacaton|fountain|blade|36|E|green||plume|cream|8-11|6|5|8|||screen native-na z8-10
 Muhlenbergia richardsonis|mat muhly|turf|blade|1.5|D|blue|brown|spike|cream|6-9|0.4|1.5|1|||groundcover native-na z3-8
-Muhlenbergia pungens|sandhill muhly|cushion|blade|1.5|D|blue|brown|plume|purple|7-9|0.8|2|1.5|||native-na z4-8
+Muhlenbergia pungens|sandhill muhly|fountain|blade|1.5|D|blue|brown|plume|purple|7-9|0.8|2|1.5|||native-na z4-8
 Muhlenbergia multiflora|blowout grass, Redfieldia flexuosa|erect|blade|14|D|green|brown|plume|brown|7-10|2.5|2|3.5|||native-na z4-8
 Muhlenbergia paniculata|tumblegrass, Schedonnardus paniculatus|clump|blade|3|D|green|brown|spike|purple|5-9|0.7|1|1.3|||native-na z4-9
 Muhlenbergia tricholepis|pine dropseed, Blepharoneuron tricholepis|clump|blade|7|D|green|brown|plume|silver|6-9|1.5|1|2.2|||native-na z4-8
-Festuca glauca 'Beyond Blue'|Beyond Blue blue fescue, Casca11 blue fescue|cushion|blade|8|E|blue||plume|gold|5-7|0.9|1|1.1|||pot groundcover native-eu z4-8
-Festuca glauca 'Boulder Blue'|Boulder Blue blue fescue|cushion|blade|8|E|blue||plume|gold|5-7|0.9|1|1.2|||pot groundcover native-eu z4-8
-Festuca glauca 'Blaufuchs'|Blaufuchs blue fescue, Blue Fox fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Blaufink'|Blaufink blue fescue, Blue Finch fescue|cushion|blade|5|E|blue||plume|gold|5-7|0.6|0.7|0.8|||pot groundcover native-eu z4-8
-Festuca glauca 'Blauglut'|Blauglut blue fescue, Blue Glow fescue, Blueglow|cushion|blade|8|E|blue||plume|gold|5-7|0.9|0.9|1.2|||pot groundcover native-eu z4-8
-Festuca glauca 'Blausilber'|Blausilber blue fescue, Blue Silver fescue|cushion|blade|7|E|silver||plume|gold|5-7|0.8|0.8|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Harz'|Harz blue fescue|cushion|blade|7|E|green||plume|gold|5-7|0.8|0.9|1.1|||pot groundcover native-eu z4-8
-Festuca glauca 'Golden Toupee'|Golden Toupee blue fescue, golden fescue|cushion|blade|5|E|lime||plume|gold|5-7|0.6|0.7|0.8|||pot groundcover native-eu z4-8
-Festuca glauca 'Azurit'|Azurit blue fescue|cushion|blade|9|E|blue||plume|gold|5-7|1|1|1.3|||pot groundcover native-eu z4-8
-Festuca glauca 'Intense Blue'|Intense Blue blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|1|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Festina'|Festina blue fescue|cushion|blade|6|E|blue||plume|gold|5-7|0.7|0.8|0.9|||pot groundcover native-eu z4-8
-Festuca glauca 'Eisvogel'|Eisvogel blue fescue, Kingfisher blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Seeigel'|Seeigel blue fescue, Sea Urchin blue fescue|cushion|blade|5|E|green||plume|gold|5-7|0.6|0.8|0.9|||pot groundcover native-eu z4-8
-Festuca glauca 'Solling'|Solling blue fescue|cushion|blade|6|E|blue|||||0.7|0.8|0.9|||pot groundcover native-eu z4-8
-Festuca glauca 'Tom Thumb'|Tom Thumb blue fescue|cushion|blade|4|E|blue||plume|gold|5-7|0.4|0.4|0.5|||pot groundcover native-eu z4-8
-Festuca glauca 'Sunrise'|Sunrise blue fescue|cushion|blade|6|E|lime||plume|gold|5-7|0.7|0.8|0.9|||pot groundcover native-eu z4-8
-Festuca glauca 'Cool as Ice'|Cool as Ice blue fescue|cushion|blade|9|E|blue||plume|gold|5-7|1|1.2|1.3|||pot groundcover native-eu z4-8
-Festuca glauca 'Blue Select'|Blue Select blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Uchte'|Uchte blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.8|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Zwergenkönig'|Zwergenkönig blue fescue, Dwarf King blue fescue|cushion|blade|4|E|blue||plume|gold|5-7|0.5|0.6|0.7|||pot groundcover native-eu z4-8
-Festuca glauca 'Blue Whiskers'|Blue Whiskers blue fescue|cushion|blade|9|E|blue||plume|gold|5-7|1|1.5|1.3|||pot groundcover native-eu z4-8
-Festuca glauca 'Auslese'|Auslese blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Minima'|Minima blue fescue|cushion|blade|4|E|blue||plume|gold|5-7|0.4|0.4|0.5|||pot groundcover native-eu z4-8
-Festuca glauca 'Silbersee'|Silbersee blue fescue, Silver Sea fescue|cushion|blade|6|E|silver||plume|gold|5-7|0.7|0.8|0.9|||pot groundcover native-eu z4-8
-Festuca glauca 'Meerblau'|Meerblau blue fescue, Sea Blue fescue, Ocean Blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Aprilgrün'|Aprilgrün blue fescue, April Green fescue|cushion|blade|7|E|green||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
-Festuca glauca 'Glaucantha'|Glaucantha blue fescue|cushion|blade|5|E|blue||plume|gold|5-7|0.6|0.7|0.8|||pot groundcover native-eu z4-8
-Festuca glauca 'Palatinat'|Palatinat blue fescue|cushion|blade|7|E|blue||plume|gold|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
-Festuca ovina|sheep's fescue, sheep fescue|cushion|blade|6|E|green||spike|gold|5-7|1|0.8|1.7|||lawn groundcover native-eu native-as z4-8
-Festuca ovina 'Covar'|Covar sheep's fescue|cushion|blade|5|E|blue||spike|gold|5-7|0.8|0.8|1.1|||lawn groundcover native-eu native-as z4-8
-Festuca rubra 'Patrick's Point'|Patrick's Point red fescue|turf|blade|8|E|blue||spike|gold|5-7|0.8|1.5|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
-Festuca rubra 'Molate'|Molate red fescue, Molate red fescue|turf|blade|8|E|green||spike|gold|5-7|0.8|2|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
-Festuca rubra 'Jughandle'|Jughandle red fescue|turf|blade|8|E|blue||spike|gold|5-7|0.8|1.5|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
-Festuca rubra 'Boreal'|Boreal red fescue|turf|blade|8|E|green||spike|gold|5-7|0.8|2|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
-Festuca nigrescens|Chewings fescue, Chewing's fescue, Festuca rubra subsp. commutata|clump|blade|7|E|dark||spike|gold|5-7|0.8|0.8|1.7|||lawn shade native-eu z3-7
-Festuca nigrescens 'Longfellow'|Longfellow Chewings fescue|clump|blade|6|E|dark||spike|gold|5-7|0.7|0.8|0.94|||lawn shade native-eu z3-7
-Festuca nigrescens 'Jamestown'|Jamestown Chewings fescue|clump|blade|6|E|dark||spike|gold|5-7|0.7|0.8|0.94|||lawn shade native-eu z3-7
-Festuca trichophylla|slender creeping red fescue, hair-leaved fescue|turf|blade|7|E|green||spike|gold|5-7|0.7|1.5|1.5|||lawn native-eu z3-7
-Festuca trachyphylla|hard fescue, Festuca brevipila, Festuca longifolia|cushion|blade|7|E|green||spike|gold|5-7|0.9|1|1.8|||lawn groundcover native-eu z3-7
-Festuca trachyphylla 'Reliant'|Reliant hard fescue|cushion|blade|6|E|green||spike|gold|5-7|0.8|1|1.1|||lawn groundcover native-eu z3-7
-Festuca trachyphylla 'Durar'|Durar hard fescue|cushion|blade|7|E|green||spike|gold|5-7|0.9|1|1.2|||lawn groundcover native-eu z3-7
-Festuca trachyphylla 'Scaldis'|Scaldis hard fescue|cushion|blade|6|E|green||spike|gold|5-7|0.8|1|1.1|||lawn groundcover native-eu z3-7
-Festuca trachyphylla 'Aurora Gold'|Aurora Gold hard fescue|cushion|blade|6|E|green||spike|gold|5-7|0.8|1|1.1|||lawn groundcover native-eu z3-7
-Festuca filiformis|fine-leaved sheep's fescue, hair fescue|cushion|blade|4|E|green||spike|gold|5-7|0.6|0.6|1.2|||lawn native-eu z3-7
+Festuca glauca 'Beyond Blue'|Beyond Blue blue fescue, Casca11 blue fescue|fountain|blade|8|E|blue||plume|cream|5-7|0.9|1|1.1|||pot groundcover native-eu z4-8
+Festuca glauca 'Boulder Blue'|Boulder Blue blue fescue|fountain|blade|8|E|blue||plume|cream|5-7|0.9|1|1.2|||pot groundcover native-eu z4-8
+Festuca glauca 'Blaufuchs'|Blaufuchs blue fescue, Blue Fox fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Blaufink'|Blaufink blue fescue, Blue Finch fescue|fountain|blade|5|E|blue||plume|cream|5-7|0.6|0.7|0.8|||pot groundcover native-eu z4-8
+Festuca glauca 'Blauglut'|Blauglut blue fescue, Blue Glow fescue, Blueglow|fountain|blade|8|E|blue||plume|cream|5-7|0.9|0.9|1.2|||pot groundcover native-eu z4-8
+Festuca glauca 'Blausilber'|Blausilber blue fescue, Blue Silver fescue|fountain|blade|7|E|silver||plume|cream|5-7|0.8|0.8|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Harz'|Harz blue fescue|fountain|blade|7|E|green||plume|cream|5-7|0.8|0.9|1.1|||pot groundcover native-eu z4-8
+Festuca glauca 'Golden Toupee'|Golden Toupee blue fescue, golden fescue|fountain|blade|5|E|lime||plume|cream|5-7|0.6|0.7|0.8|||pot groundcover native-eu z4-8
+Festuca glauca 'Azurit'|Azurit blue fescue|fountain|blade|9|E|blue||plume|cream|5-7|1|1|1.3|||pot groundcover native-eu z4-8
+Festuca glauca 'Intense Blue'|Intense Blue blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|1|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Festina'|Festina blue fescue|fountain|blade|6|E|blue||plume|cream|5-7|0.7|0.8|0.9|||pot groundcover native-eu z4-8
+Festuca glauca 'Eisvogel'|Eisvogel blue fescue, Kingfisher blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Seeigel'|Seeigel blue fescue, Sea Urchin blue fescue|fountain|blade|5|E|green||plume|cream|5-7|0.6|0.8|0.9|||pot groundcover native-eu z4-8
+Festuca glauca 'Solling'|Solling blue fescue|fountain|blade|6|E|blue|||||0.7|0.8|0.9|||pot groundcover native-eu z4-8
+Festuca glauca 'Tom Thumb'|Tom Thumb blue fescue|fountain|blade|4|E|blue||plume|cream|5-7|0.4|0.4|0.5|||pot groundcover native-eu z4-8
+Festuca glauca 'Sunrise'|Sunrise blue fescue|fountain|blade|6|E|lime||plume|cream|5-7|0.7|0.8|0.9|||pot groundcover native-eu z4-8
+Festuca glauca 'Cool as Ice'|Cool as Ice blue fescue|fountain|blade|9|E|blue||plume|cream|5-7|1|1.2|1.3|||pot groundcover native-eu z4-8
+Festuca glauca 'Blue Select'|Blue Select blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Uchte'|Uchte blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.8|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Zwergenkönig'|Zwergenkönig blue fescue, Dwarf King blue fescue|fountain|blade|4|E|blue||plume|cream|5-7|0.5|0.6|0.7|||pot groundcover native-eu z4-8
+Festuca glauca 'Blue Whiskers'|Blue Whiskers blue fescue|fountain|blade|9|E|blue||plume|cream|5-7|1|1.5|1.3|||pot groundcover native-eu z4-8
+Festuca glauca 'Auslese'|Auslese blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Minima'|Minima blue fescue|fountain|blade|4|E|blue||plume|cream|5-7|0.4|0.4|0.5|||pot groundcover native-eu z4-8
+Festuca glauca 'Silbersee'|Silbersee blue fescue, Silver Sea fescue|fountain|blade|6|E|silver||plume|cream|5-7|0.7|0.8|0.9|||pot groundcover native-eu z4-8
+Festuca glauca 'Meerblau'|Meerblau blue fescue, Sea Blue fescue, Ocean Blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Aprilgrün'|Aprilgrün blue fescue, April Green fescue|fountain|blade|7|E|green||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca glauca 'Glaucantha'|Glaucantha blue fescue|fountain|blade|5|E|blue||plume|cream|5-7|0.6|0.7|0.8|||pot groundcover native-eu z4-8
+Festuca glauca 'Palatinat'|Palatinat blue fescue|fountain|blade|7|E|blue||plume|cream|5-7|0.8|0.9|1|||pot groundcover native-eu z4-8
+Festuca ovina|sheep's fescue, sheep fescue|fountain|blade|6|E|green||spike|cream|5-7|1|0.8|1.7|||lawn groundcover native-eu native-as z4-8
+Festuca ovina 'Covar'|Covar sheep's fescue|fountain|blade|5|E|blue||spike|cream|5-7|0.8|0.8|1.1|||lawn groundcover native-eu native-as z4-8
+Festuca rubra 'Patrick's Point'|Patrick's Point red fescue|turf|blade|8|E|blue||spike|cream|5-7|0.8|1.5|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
+Festuca rubra 'Molate'|Molate red fescue, Molate red fescue|turf|blade|8|E|green||spike|cream|5-7|0.8|2|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
+Festuca rubra 'Jughandle'|Jughandle red fescue|turf|blade|8|E|blue||spike|cream|5-7|0.8|1.5|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
+Festuca rubra 'Boreal'|Boreal red fescue|turf|blade|8|E|green||spike|cream|5-7|0.8|2|1.1|||lawn groundcover shade native-eu native-na native-as z2-7
+Festuca nigrescens|Chewings fescue, Chewing's fescue, Festuca rubra subsp. commutata|clump|blade|7|E|dark||spike|cream|5-7|0.8|0.8|1.7|||lawn shade native-eu z3-7
+Festuca nigrescens 'Longfellow'|Longfellow Chewings fescue|clump|blade|6|E|dark||spike|cream|5-7|0.7|0.8|0.94|||lawn shade native-eu z3-7
+Festuca nigrescens 'Jamestown'|Jamestown Chewings fescue|clump|blade|6|E|dark||spike|cream|5-7|0.7|0.8|0.94|||lawn shade native-eu z3-7
+Festuca trichophylla|slender creeping red fescue, hair-leaved fescue|turf|blade|7|E|green||spike|cream|5-7|0.7|1.5|1.5|||lawn native-eu z3-7
+Festuca trachyphylla|hard fescue, Festuca brevipila, Festuca longifolia|fountain|blade|7|E|green||spike|cream|5-7|0.9|1|1.8|||lawn groundcover native-eu z3-7
+Festuca trachyphylla 'Reliant'|Reliant hard fescue|fountain|blade|6|E|green||spike|cream|5-7|0.8|1|1.1|||lawn groundcover native-eu z3-7
+Festuca trachyphylla 'Durar'|Durar hard fescue|fountain|blade|7|E|green||spike|cream|5-7|0.9|1|1.2|||lawn groundcover native-eu z3-7
+Festuca trachyphylla 'Scaldis'|Scaldis hard fescue|fountain|blade|6|E|green||spike|cream|5-7|0.8|1|1.1|||lawn groundcover native-eu z3-7
+Festuca trachyphylla 'Aurora Gold'|Aurora Gold hard fescue|fountain|blade|6|E|green||spike|cream|5-7|0.8|1|1.1|||lawn groundcover native-eu z3-7
+Festuca filiformis|fine-leaved sheep's fescue, hair fescue|fountain|blade|4|E|green||spike|cream|5-7|0.6|0.6|1.2|||lawn native-eu z3-7
 Festuca amethystina|tufted fescue, amethyst fescue, large blue fescue|fountain|blade|10|E|blue||plume|purple|5-7|1.5|1.2|2|||native-eu z4-8
 Festuca amethystina 'Superba'|Superba tufted fescue, rainbow fescue|fountain|blade|10|E|blue||plume|pink|5-7|1.5|1.2|2|||native-eu z4-8
 Festuca amethystina 'Bronzeglanz'|Bronzeglanz tufted fescue, Bronze Glaze fescue|fountain|blade|8|E|bronze||plume|purple|5-7|1.2|1|1.5|||native-eu z4-8
 Festuca amethystina 'Klose'|Klose tufted fescue|fountain|blade|7|E|green||plume|purple|5-7|1.1|1|1.5|||native-eu z4-8
 Festuca amethystina 'Walberla'|Walberla tufted fescue|fountain|blade|7|E|blue||plume|purple|5-7|1|1|1.5|||native-eu z4-8
 Festuca amethystina 'Aprilgrün'|Aprilgrün tufted fescue, April Green tufted fescue|fountain|blade|9|E|green||plume|purple|5-7|1.3|1.2|1.6|||native-eu z4-8
-Festuca idahoensis|Idaho fescue, blue bunchgrass|cushion|blade|9|E|blue||spike|gold|5-7|1.3|1.2|2|||groundcover native-na z4-8
-Festuca idahoensis 'Siskiyou Blue'|Siskiyou Blue Idaho fescue|fountain|blade|12|E|blue||spike|gold|5-7|1.5|1.7|2|||groundcover native-na z4-8
-Festuca idahoensis 'Tomales Bay'|Tomales Bay Idaho fescue|cushion|blade|6|E|blue||spike|gold|5-7|0.8|1|1|||groundcover native-na z4-8
-Festuca idahoensis 'Joseph'|Joseph Idaho fescue|cushion|blade|9|E|blue||spike|gold|5-7|1.3|1.2|1.7|||groundcover native-na z4-8
-Festuca roemeri|Roemer's fescue|cushion|blade|9|E|blue||spike|gold|5-7|1.2|1.2|2|||native-na z6-9
+Festuca idahoensis|Idaho fescue, blue bunchgrass|fountain|blade|9|E|blue||spike|cream|5-7|1.3|1.2|2|||groundcover native-na z4-8
+Festuca idahoensis 'Siskiyou Blue'|Siskiyou Blue Idaho fescue|fountain|blade|12|E|blue||spike|cream|5-7|1.5|1.7|2|||groundcover native-na z4-8
+Festuca idahoensis 'Tomales Bay'|Tomales Bay Idaho fescue|fountain|blade|6|E|blue||spike|cream|5-7|0.8|1|1|||groundcover native-na z4-8
+Festuca idahoensis 'Joseph'|Joseph Idaho fescue|fountain|blade|9|E|blue||spike|cream|5-7|1.3|1.2|1.7|||groundcover native-na z4-8
+Festuca roemeri|Roemer's fescue|fountain|blade|9|E|blue||spike|cream|5-7|1.2|1.2|2|||native-na z6-9
 Festuca californica|California fescue|fountain|blade|20|E|grey||plume|cream|4-7|2.5|2.5|4|||shade native-na z7-10
 Festuca californica 'Serpentine Blue'|Serpentine Blue California fescue|fountain|blade|20|E|blue||plume|cream|4-7|2.5|2.5|3.4|||shade native-na z7-10
 Festuca californica 'Phil's Silver'|Phil's Silver California fescue|fountain|blade|20|E|silver||plume|cream|4-7|2.5|2.5|3.4|||shade native-na z7-10
 Festuca californica 'Horse Mountain Green'|Horse Mountain Green California fescue|fountain|blade|20|E|green||plume|cream|4-7|2.5|2.5|3.4|||shade native-na z7-10
 Festuca californica 'River House Blues'|River House Blues California fescue|fountain|blade|20|E|blue||plume|cream|4-7|2.5|2.5|3.4|||shade native-na z7-10
 Festuca californica 'Scott Mountain'|Scott Mountain California fescue|fountain|blade|16|E|blue||plume|cream|4-7|2|2|2.7|||shade native-na z7-10
-Festuca gautieri|bearskin fescue, bear skin fescue, Festuca scoparia|cushion|blade|3|E|green||spike|green|6-7|0.5|1|0.8|||groundcover native-eu z4-8
-Festuca gautieri 'Pic Carlit'|Pic Carlit bearskin fescue, dwarf bearskin fescue|cushion|blade|2|E|green||spike|green|6-7|0.3|0.6|0.4|||groundcover native-eu z4-8
-Festuca valesiaca|Volga fescue, Wallis fescue|cushion|blade|5|E|blue||spike|gold|5-7|0.7|0.7|1.2|||native-eu native-as z4-8
-Festuca valesiaca 'Glaucantha'|Glaucantha Volga fescue|cushion|blade|4|E|blue||spike|gold|5-7|0.6|0.6|0.8|||native-eu native-as z4-8
-Festuca valesiaca 'Silbersee'|Silbersee Volga fescue, Silver Sea Volga fescue|cushion|blade|4|E|silver||spike|gold|5-7|0.6|0.7|0.8|||native-eu native-as z4-8
-Festuca cinerea|grey-blue fescue|cushion|blade|6|E|blue||spike|gold|5-7|0.8|0.8|1.2|||native-eu z4-8
-Festuca pallens|pale fescue|cushion|blade|6|E|blue||spike|gold|5-6|0.8|0.8|1.3|||native-eu z4-8
-Festuca eskia|gispet, Pyrenean fescue|cushion|blade|5|E|dark||spike|brown|6-8|0.7|1|1.2|||groundcover native-eu z5-8
-Festuca punctoria|porcupine fescue, hedgehog fescue|cushion|blade|3|E|blue||spike|green|6-7|0.5|0.8|0.7|||native-as z5-8
-Festuca vivipara|viviparous fescue, viviparous sheep's-fescue|cushion|blade|4|E|green||spike|green|6-8|0.6|0.6|1|||native-eu z3-7
-Festuca alpina|alpine fescue|cushion|blade|2|E|green||spike|green|6-8|0.3|0.4|0.5|||native-eu z4-7
-Festuca hystrix|Spanish blue fescue|cushion|blade|3|E|blue||spike|cream|5-6|0.5|0.6|0.8|||native-eu native-af z6-9
+Festuca gautieri|bearskin fescue, bear skin fescue, Festuca scoparia|fountain|blade|3|E|green||spike|green|6-7|0.5|1|0.8|||groundcover native-eu z4-8
+Festuca gautieri 'Pic Carlit'|Pic Carlit bearskin fescue, dwarf bearskin fescue|fountain|blade|2|E|green||spike|green|6-7|0.3|0.6|0.4|||groundcover native-eu z4-8
+Festuca valesiaca|Volga fescue, Wallis fescue|fountain|blade|5|E|blue||spike|cream|5-7|0.7|0.7|1.2|||native-eu native-as z4-8
+Festuca valesiaca 'Glaucantha'|Glaucantha Volga fescue|fountain|blade|4|E|blue||spike|cream|5-7|0.6|0.6|0.8|||native-eu native-as z4-8
+Festuca valesiaca 'Silbersee'|Silbersee Volga fescue, Silver Sea Volga fescue|fountain|blade|4|E|silver||spike|cream|5-7|0.6|0.7|0.8|||native-eu native-as z4-8
+Festuca cinerea|grey-blue fescue|fountain|blade|6|E|blue||spike|cream|5-7|0.8|0.8|1.2|||native-eu z4-8
+Festuca pallens|pale fescue|fountain|blade|6|E|blue||spike|cream|5-6|0.8|0.8|1.3|||native-eu z4-8
+Festuca eskia|gispet, Pyrenean fescue|fountain|blade|5|E|dark||spike|brown|6-8|0.7|1|1.2|||groundcover native-eu z5-8
+Festuca punctoria|porcupine fescue, hedgehog fescue|fountain|blade|3|E|blue||spike|green|6-7|0.5|0.8|0.7|||native-as z5-8
+Festuca vivipara|viviparous fescue, viviparous sheep's-fescue|fountain|blade|4|E|green||spike|green|6-8|0.6|0.6|1|||native-eu z3-7
+Festuca alpina|alpine fescue|fountain|blade|2|E|green||spike|green|6-8|0.3|0.4|0.5|||native-eu z4-7
+Festuca hystrix|Spanish blue fescue|fountain|blade|3|E|blue||spike|cream|5-6|0.5|0.6|0.8|||native-eu native-af z6-9
 Festuca altissima|wood fescue|fountain|blade|18|S|green||plume|cream|5-7|3|2|4|||shade native-eu z5-8
-Festuca heterophylla|various-leaved fescue, shade fescue|clump|blade|12|E|green||plume|gold|6-7|2|1.5|3.5|||shade native-eu z4-8
+Festuca heterophylla|various-leaved fescue, shade fescue|clump|blade|12|E|green||plume|cream|6-7|2|1.5|3.5|||shade native-eu z4-8
 Festuca actae|Banks Peninsula blue tussock|fountain|blade|10|E|blue||spike|cream|11-1|1|1.2|1.5|||native-au z8-10
-Festuca arizonica|Arizona fescue|cushion|blade|12|E|blue||plume|gold|6-8|1.5|1.2|2.7|||native-na z4-8
-Festuca arizonica 'Redondo'|Redondo Arizona fescue|cushion|blade|12|E|blue||plume|gold|6-8|1.5|1.2|2|||native-na z4-8
-Festuca thurberi|Thurber's fescue|fountain|blade|14|D|grey|gold|plume|gold|6-8|2.5|1.5|3.5|||native-na z4-7
+Festuca arizonica|Arizona fescue|fountain|blade|12|E|blue||plume|cream|6-8|1.5|1.2|2.7|||native-na z4-8
+Festuca arizonica 'Redondo'|Redondo Arizona fescue|fountain|blade|12|E|blue||plume|cream|6-8|1.5|1.2|2|||native-na z4-8
+Festuca thurberi|Thurber's fescue|fountain|blade|14|D|grey|gold|plume|cream|6-8|2.5|1.5|3.5|||native-na z4-7
 Festuca occidentalis|western fescue|clump|blade|8|E|green||plume|cream|5-7|1.5|1|2.7|||shade native-na z5-8
 Festuca subverticillata|nodding fescue|clump|blade|9|D|green|brown|plume|green|5-7|2|1.5|3|||shade native-na z4-8
-Festuca paradoxa|cluster fescue|clump|blade|12|D|green|brown|plume|gold|5-7|2.5|1.5|3.5|||native-na z4-8
+Festuca paradoxa|cluster fescue|clump|blade|12|D|green|brown|plume|cream|5-7|2.5|1.5|3.5|||native-na z4-8
 Festuca octoflora|six-weeks fescue|clump|blade|3|D|green|brown|spike|green|4-6|0.6|0.4|1|||native-na z4-10
 Festuca microstachys|small fescue, Vulpia microstachys|clump|blade|3|D|green|brown|spike|green|3-6|0.8|0.4|1.5|||native-na z6-10
 Festuca myuros|rat's-tail fescue, zorro fescue, Vulpia myuros|clump|blade|4|D|green|brown|spike|green|4-7|1|0.5|2|||native-eu native-af z6-10
 Festuca arenaria|sand fescue, rush-leaved fescue|turf|blade|8|E|blue||spike|cream|6-7|1|2|1.7|||groundcover native-eu z4-8
 Festuca viridula|greenleaf fescue, mountain bunchgrass|clump|blade|9|D|green|gold|spike|purple|7-8|1.7|1.2|2.7|||native-na z4-7
-Festuca brachyphylla|short-leaved alpine fescue|cushion|blade|2|E|blue||spike|purple|6-8|0.3|0.4|0.8|||native-na native-eu z2-6
+Festuca brachyphylla|short-leaved alpine fescue|fountain|blade|2|E|blue||spike|purple|6-8|0.3|0.4|0.8|||native-na native-eu z2-6
 Lolium mairei|Atlas fescue, Maire's fescue, Festuca mairei|fountain|blade|20|E|grey||plume|cream|6-7|2.5|2.5|3.5|||native-af z5-10
 Lolium arundinaceum 'Kentucky 31'|Kentucky 31 tall fescue, K-31 tall fescue, KY-31|turf|blade|12|E|green||plume|green|5-7|1.2|1.2|4|||lawn native-eu z4-9
 Lolium arundinaceum 'Rebel'|Rebel tall fescue|turf|blade|8|E|dark||plume|green|5-7|0.8|1|3|||lawn native-eu z4-9
@@ -808,8 +808,8 @@ Cortaderia araucana|Chilean pampas grass|fountain|blade|40|E|green||plume|cream|
 Austroderia splendens|coastal toetoe, Cortaderia splendens|fountain|blade|60|E|green||plume|cream|9-12|9|7|14|||screen native-au z9-11
 Ampelodesmos mauritanicus|Mauritania vine reed, dis grass, rope grass, Mauritanian grass|fountain|blade|36|E|green||plume|cream|5-9|7|6|10|||screen native-eu native-af z7-10
 Arundo donax 'Variegata'|Variegata giant reed, variegated giant reed, striped giant reed, Versicolor|reed|blade|14|D|variegated|gold||||8|4|12|||screen water native-as native-eu z6-11
-Arundo donax 'Peppermint Stick'|Peppermint Stick giant reed, variegated giant reed|reed|blade|17|D|variegated|gold||||10|5|14|||screen water native-as native-eu z6-11
-Arundo donax 'Golden Chain'|Golden Chain giant reed|reed|blade|10|D|striped|gold||||6|3|8|||screen water native-as native-eu z6-11
+Arundo donax 'Peppermint Stick'|Peppermint Stick giant reed, variegated giant reed|reed|blade|17|D|variegated|gold||||8|4|12|||screen water native-as native-eu z6-11
+Arundo donax 'Golden Chain'|Golden Chain giant reed|reed|blade|10|D|striped|gold||||6|3|7|||screen water native-as native-eu z6-11
 Arundo donax 'Macrophylla'|Macrophylla giant reed, broad-leaved giant reed|reed|blade|28|D|blue|gold|plume|purple|9-11|12|6|16|||screen water native-as native-eu z6-11
 Arundo formosana|Taiwan grass, Formosan reed|reed|blade|12|S|green|gold|plume|cream|8-11|6|4|8|||native-as z6-11
 Arundo formosana 'Green Fountain'|Green Fountain Taiwan grass|fountain|blade|10|S|green|gold|plume|cream|8-11|5|4|7|||native-as z6-11
@@ -847,25 +847,25 @@ Glyceria grandis|American mannagrass, tall manna grass, reed manna grass|erect|b
 Zizaniopsis miliacea|giant cutgrass, southern wildrice|erect|blade|30|D|green|brown|plume|green|5-8|7|5|10|||water native-na z7-10
 Koeleria macrantha|prairie Junegrass, June grass, crested hair grass, Koeleria cristata|clump|blade|7|D|grey|gold|spike|silver|5-7|1.3|0.8|2|||native-na native-eu native-as z3-8
 Koeleria macrantha 'Barkoel'|Barkoel prairie Junegrass, crested hair-grass turf|clump|blade|4|E|grey||spike|silver|5-7|0.7|0.8|1.2|||native-na native-eu native-as z3-8 lawn
-Koeleria glauca|blue hair grass, large blue June grass, blue June grass|cushion|blade|6|S|blue||spike|cream|5-7|1|0.8|1.5|||pot native-eu native-as z4-8
-Koeleria glauca 'Coolio'|Coolio blue hair grass|cushion|blade|6|S|blue||spike|cream|5-7|1|0.8|1.3|||pot native-eu native-as z4-8
+Koeleria glauca|blue hair grass, large blue June grass, blue June grass|fountain|blade|6|S|blue||spike|cream|5-7|1|0.8|1.5|||pot native-eu native-as z4-8
+Koeleria glauca 'Coolio'|Coolio blue hair grass|fountain|blade|6|S|blue||spike|cream|5-7|1|0.8|1.3|||pot native-eu native-as z4-8
 Koeleria pyramidata|pyramidal hair grass|clump|blade|8|D|green|brown|spike|silver|6-7|1.7|0.8|2.7|||native-eu z4-8
-Koeleria vallesiana|Somerset hair-grass|cushion|blade|4|E|grey||spike|silver|6-8|0.8|0.7|1.3|||native-eu z6-8
+Koeleria vallesiana|Somerset hair-grass|fountain|blade|4|E|grey||spike|silver|6-8|0.8|0.7|1.3|||native-eu z6-8
 Koeleria spicata|spike trisetum, narrow false oat, Trisetum spicatum|clump|blade|4|D|green|brown|spike|purple|6-9|0.9|0.6|1.5|||native-na native-eu native-as z2-6
-Sesleria autumnalis|autumn moor grass, autumn moorgrass|mound|blade|12|E|lime||spike|cream|8-10|1.3|1.3|2|||groundcover shade native-eu z5-8
-Sesleria autumnalis 'Campo Verde'|Campo Verde autumn moor grass|mound|blade|14|E|lime||spike|cream|8-10|1.5|1.5|2|||groundcover shade native-eu z5-8
-Sesleria caerulea|blue moor grass, blue sesleria, Sesleria albicans|cushion|blade|6|E|blue||spike|purple|3-5|0.8|0.9|1.2|||groundcover native-eu z4-8
-Sesleria caerulea 'Elegantissima'|Elegantissima blue moor grass|cushion|blade|8|E|blue||spike|purple|3-5|1|1|1.3|||groundcover native-eu z4-8
-Sesleria caerulea 'Malvern Mop'|Malvern Mop blue moor grass|cushion|blade|6|E|blue||spike|purple|3-5|0.8|1|1|||groundcover native-eu z4-8
-Sesleria heufleriana|blue-green moor grass, Balkan blue grass, Heufler's moor grass|cushion|blade|12|E|blue||spike|purple|3-5|1.5|1.3|2.3|||groundcover native-eu z4-8
-Sesleria nitida|grey moor grass, nest moor grass, gray moor grass|cushion|blade|12|E|blue||spike|purple|4-5|1.7|1.7|2.3|||native-eu z5-8
-Sesleria 'Greenlee'|Greenlee's moor grass, Greenlee Hybrid moor grass|cushion|blade|8|E|grey||spike|cream|5-7|1.2|1.3|1.7|||native-eu z5-8
-Sesleria argentea|silvery moor grass|mound|blade|12|E|green||spike|silver|5-7|1.3|1.2|2|||native-eu z6-9
-Sesleria insularis|Balearic moor grass|mound|blade|8|E|green||spike|silver|5-6|1|1|1.5|||native-eu z6-9
-Sesleria sadleriana|Sadler's moor grass|cushion|blade|10|E|green||spike|purple|4-5|1.3|1|2|||native-eu z5-8
-Sesleria rigida|stiff moor grass|cushion|blade|8|E|blue||spike|purple|3-5|1|0.9|1.4|||native-eu z5-8
+Sesleria autumnalis|autumn moor grass, autumn moorgrass|fountain|blade|12|E|lime||spike|cream|8-10|1.3|1.3|2|||groundcover shade native-eu z5-8
+Sesleria autumnalis 'Campo Verde'|Campo Verde autumn moor grass|fountain|blade|14|E|lime||spike|cream|8-10|1.5|1.5|2|||groundcover shade native-eu z5-8
+Sesleria caerulea|blue moor grass, blue sesleria, Sesleria albicans|fountain|blade|6|E|blue||spike|purple|3-5|0.8|0.9|1.2|||groundcover native-eu z4-8
+Sesleria caerulea 'Elegantissima'|Elegantissima blue moor grass|fountain|blade|8|E|blue||spike|purple|3-5|1|1|1.3|||groundcover native-eu z4-8
+Sesleria caerulea 'Malvern Mop'|Malvern Mop blue moor grass|fountain|blade|6|E|blue||spike|purple|3-5|0.8|1|1|||groundcover native-eu z4-8
+Sesleria heufleriana|blue-green moor grass, Balkan blue grass, Heufler's moor grass|fountain|blade|12|E|blue||spike|purple|3-5|1.5|1.3|2.3|||groundcover native-eu z4-8
+Sesleria nitida|grey moor grass, nest moor grass, gray moor grass|fountain|blade|12|E|blue||spike|purple|4-5|1.7|1.7|2.3|||native-eu z5-8
+Sesleria 'Greenlee'|Greenlee's moor grass, Greenlee Hybrid moor grass|fountain|blade|8|E|grey||spike|cream|5-7|1.2|1.3|1.7|||native-eu z5-8
+Sesleria argentea|silvery moor grass|fountain|blade|12|E|green||spike|silver|5-7|1.3|1.2|2|||native-eu z6-9
+Sesleria insularis|Balearic moor grass|fountain|blade|8|E|green||spike|silver|5-6|1|1|1.5|||native-eu z6-9
+Sesleria sadleriana|Sadler's moor grass|fountain|blade|10|E|green||spike|purple|4-5|1.3|1|2|||native-eu z5-8
+Sesleria rigida|stiff moor grass|fountain|blade|8|E|blue||spike|purple|3-5|1|0.9|1.4|||native-eu z5-8
 Sesleria uliginosa|marsh moor grass|clump|blade|7|E|blue||spike|purple|3-5|0.9|0.8|1.4|||water native-eu z4-7
-Psilathera ovata|small moor grass, Sesleria ovata|cushion|blade|2|D|green|brown|spike|blue|6-8|0.25|0.3|0.4|||native-eu z4-7
+Psilathera ovata|small moor grass, Sesleria ovata|fountain|blade|2|D|green|brown|spike|blue|6-8|0.25|0.3|0.4|||native-eu z4-7
 Melica ciliata|silky-spike melic, hairy melic grass, silver pearl grass, eyelash pearl grass|fountain|blade|9|D|grey|gold|spike|white|5-7|2|1.5|2.7|||cutflower native-eu native-as native-af z5-8
 Melica nutans|mountain melic, nodding melic grass, pearl grass|clump|blade|7|D|light|gold|spike|purple|5-7|1.3|1.3|2|||shade native-eu native-as z5-8
 Melica uniflora|wood melick, wood melic|clump|blade|7|D|light|yellow|plume|brown|5-7|1.3|1.3|1.8|||shade groundcover native-eu native-as z5-8
@@ -983,7 +983,7 @@ Thinopyrum junceiforme|sand couch, sand couch-grass|erect|blade|9|S|blue|gold|sp
 Taeniatherum caput-medusae|medusahead, medusa head grass|clump|blade|3|D|green|gold|brush|green|5-7|0.9|0.4|1.7|||native-eu native-as native-af z6-9
 Psathyrostachys juncea|Russian wildrye, Elymus junceus|clump|blade|10|D|blue|gold|spike|cream|5-7|2.5|1.5|3.5|||native-as native-eu z3-7
 Campeiostachys dahurica|Dahurian wildrye, Elymus dahuricus|clump|blade|10|D|green|gold|spike|green|6-8|3|1.5|4|||native-as z3-7
-Anthosachne solandri|blue wheatgrass, New Zealand blue grass, Elymus solandri|sprawl|blade|7|E|blue||spike|cream|11-1|1|1.7|1.7|||pot native-au z7-10
+Anthosachne solandri|blue wheatgrass, New Zealand blue grass, Elymus solandri|leafy|blade|7|E|blue||spike|cream|11-1|1|1.7|1.7|||pot native-au z7-10
 Bromus inermis|smooth brome, Hungarian brome, awnless brome|erect|blade|10|D|green|brown|plume|brown|6-7|2.5|3|4|||native-eu native-as z3-8
 Bromus inermis 'Skinner's Gold'|Skinner's Gold smooth brome, variegated brome grass|erect|blade|10|D|striped|brown|plume|brown|6-7|2.5|2.5|3|||native-eu native-as z3-8
 Bromus inermis 'Lincoln'|Lincoln smooth brome|erect|blade|10|D|green|brown|plume|brown|6-7|2.5|3|4|||native-eu native-as z3-8
@@ -1059,7 +1059,7 @@ Danthonia compressa|flattened oatgrass, mountain oatgrass|clump|blade|7|S|green|
 Danthonia sericea|downy danthonia, silky oatgrass|clump|blade|7|D|grey|orange|spike|silver|5-7|2|1|3|||native-na z6-9
 Danthonia intermedia|timber oatgrass|clump|blade|4|D|green|gold|spike|purple|6-8|0.9|0.7|1.5|||native-na native-as z3-6
 Danthonia parryi|Parry's oatgrass|clump|blade|8|D|green|gold|spike|cream|6-8|1.3|1.2|2|||native-na z3-6
-Deschampsia antarctica|Antarctic hair grass|cushion|blade|1.5|E|green||spike|cream|12-2|0.25|0.4|0.7|||native-sa z3-7
+Deschampsia antarctica|Antarctic hair grass|fountain|blade|1.5|E|green||spike|cream|12-2|0.25|0.4|0.7|||native-sa z3-7
 Sibirotrisetum sibiricum|Siberian oatgrass, Trisetum sibiricum|clump|blade|8|D|green|brown|plume|gold|6-8|2.3|1.2|3.5|||native-eu native-as z4-7
 Trisetum flavescens|yellow oat-grass, golden oat grass, yellow oatgrass|clump|blade|7|S|green|gold|plume|gold|5-7|1.8|0.9|2.7|||native-eu native-as native-af z4-8
 Trisetum flavescens 'Peter Hall'|Peter Hall yellow oat-grass, variegated golden oat grass|clump|blade|7|S|striped|gold|plume|gold|5-7|1.7|0.9|2.3|||native-eu native-as native-af z4-8
@@ -1072,12 +1072,12 @@ Arrhenatherum elatius subsp. bulbosum 'Variegatum'|bulbous oat grass, variegated
 Alopecurus pratensis|meadow foxtail|clump|blade|9|D|green|brown|spike|purple|4-7|2.2|1.5|4|||native-eu native-as z4-8
 Alopecurus pratensis 'Aureovariegatus'|Aureovariegatus meadow foxtail, golden foxtail grass, yellow foxtail grass, Variegatus|clump|blade|7|D|striped|brown|spike|purple|4-7|1.7|1.5|2.5|||native-eu native-as z4-8
 Alopecurus pratensis 'Aureus'|Aureus meadow foxtail, golden meadow foxtail|clump|blade|6|D|gold|brown|spike|purple|4-7|1.5|1.5|2.5|||native-eu native-as z4-8
-Alopecurus geniculatus|marsh foxtail, water foxtail|sprawl|blade|4|D|green|brown|spike|purple|5-8|0.8|1.5|1.3|||water native-eu native-as z4-8
-Alopecurus lanatus|woolly foxtail grass|cushion|blade|2|S|silver||spike|silver|5-6|0.4|0.6|0.5|||pot native-as z5-7
+Alopecurus geniculatus|marsh foxtail, water foxtail|leafy|blade|4|D|green|brown|spike|purple|5-8|0.8|1.5|1.3|||water native-eu native-as z4-8
+Alopecurus lanatus|woolly foxtail grass|fountain|blade|2|S|silver||spike|silver|5-6|0.4|0.6|0.5|||pot native-as z5-7
 Alopecurus magellanicus|alpine foxtail, blue foxtail grass, Alopecurus alpinus, Alopecurus borealis|clump|blade|5|D|blue|brown|spike|purple|6-8|1|1|1.7|||water native-na native-eu native-sa z2-6
 Alopecurus magellanicus 'Glaucus'|Glaucus alpine foxtail, Alopecurus alpinus Glaucus|clump|blade|4|D|blue|brown|spike|purple|6-8|0.8|1|1.3|||water native-na native-eu native-sa z2-6
 Alopecurus myosuroides|black-grass, slender foxtail|clump|blade|5|D|green|brown|spike|purple|5-8|1.7|0.6|2.7|||native-eu native-as native-af z5-9
-Alopecurus aequalis|orange foxtail, shortawn foxtail|sprawl|blade|3|D|blue|brown|spike|orange|5-9|0.9|1.2|1.5|||water native-na native-eu native-as z3-8
+Alopecurus aequalis|orange foxtail, shortawn foxtail|leafy|blade|3|D|blue|brown|spike|orange|5-9|0.9|1.2|1.5|||water native-na native-eu native-as z3-8
 Milium effusum|wood millet, millet grass|clump|blade|10|D|light|yellow|plume|green|5-7|3|1.7|5|||shade native-eu native-na native-as z4-8
 Milium effusum 'Aureum'|Aureum wood millet, Bowles' golden grass, golden wood millet|clump|blade|7|D|gold||plume|gold|5-7|2|1.3|2.5|||shade native-eu native-na native-as z4-8
 Milium effusum 'Yaffle'|Yaffle wood millet|clump|blade|8|D|striped||plume|green|5-7|2.5|1.3|3|||shade native-eu native-na native-as z4-8
@@ -1099,16 +1099,16 @@ Brachypodium pinnatum|tor-grass, heath false brome, tor grass|erect|blade|12|S|l
 Brachypodium retusum|Mediterranean false brome|turf|blade|4|E|blue||spike|green|5-7|1.2|2|2|||groundcover native-eu native-af z7-10
 Brachypodium distachyon|purple false brome, stiff brome|clump|blade|2.5|D|green|gold|spike|green|4-6|0.7|0.4|1.3|||native-eu native-af native-as z6-10
 Brachypodium phoenicoides|thinleaf false brome|clump|blade|12|E|blue||spike|green|5-7|2|2|3|||native-eu native-af z7-10
-Corynephorus canescens|grey hair-grass, gray clubawn grass, silver hair grass|cushion|blade|2.5|E|blue||spike|pink|6-8|0.6|0.7|1.2|||pot native-eu z5-8
-Corynephorus canescens 'Spiky Blue'|Spiky Blue grey hair-grass|cushion|blade|3|E|blue||spike|pink|6-8|0.7|0.8|1|||pot native-eu z5-8
-Nardus stricta|mat grass, mat-grass, moor matgrass|cushion|blade|6|S|grey|gold|spike|purple|6-8|0.7|0.8|1.3|||native-eu native-as z4-7
+Corynephorus canescens|grey hair-grass, gray clubawn grass, silver hair grass|fountain|blade|2.5|E|blue||spike|pink|6-8|0.6|0.7|1.2|||pot native-eu z5-8
+Corynephorus canescens 'Spiky Blue'|Spiky Blue grey hair-grass|fountain|blade|3|E|blue||spike|pink|6-8|0.7|0.8|1|||pot native-eu z5-8
+Nardus stricta|mat grass, mat-grass, moor matgrass|fountain|blade|6|S|grey|gold|spike|purple|6-8|0.7|0.8|1.3|||native-eu native-as z4-7
 Beckmannia syzigachne|American slough grass, slough grass|clump|blade|7|D|light|gold|spike|green|6-8|2.2|1|3.5|||water native-na native-as z3-8
 Beckmannia eruciformis|European slough grass|clump|blade|7|D|light|gold|spike|green|6-8|2.5|1.2|4|||water native-eu native-as z4-8
 Uniola paniculata|sea oats, seaside oats|erect|blade|22|D|green|gold|plume|gold|6-9|4|4|6|||groundcover native-na z7-11
 Distichlis spicata|saltgrass, salt grass, desert saltgrass|turf|blade|3|D|blue|gold|spike|cream|5-10|0.8|3|1.5|||groundcover lawn water native-na native-sa z4-10
 Hilaria jamesii|James' galleta, galleta grass, Pleuraphis jamesii|clump|blade|4|D|blue|gold|spike|white|5-9|1|1.5|1.7|||groundcover native-na z5-9
 Hilaria jamesii 'Viva'|Viva James' galleta|clump|blade|4|D|blue|gold|spike|white|5-9|1|1.5|1.3|||groundcover native-na z5-9
-Hilaria rigida|big galleta, Pleuraphis rigida|mound|blade|3|S|blue|gold|spike|cream|3-9|2|2.5|3|||native-na z7-10
+Hilaria rigida|big galleta, Pleuraphis rigida|fountain|blade|3|S|blue|gold|spike|cream|3-9|2|2.5|3|||native-na z7-10
 Hilaria belangeri|curly mesquite, curly-mesquite|turf|blade|3|D|green|gold|spike|cream|5-10|0.6|1.5|1|||lawn groundcover native-na z7-9
 Hilaria mutica|tobosa, tobosagrass|clump|blade|5|D|blue|gold|spike|cream|5-9|1.3|1.5|2|||groundcover native-na z6-9
 Chloris virgata|feather fingergrass, feathertop Rhodes grass, feather windmill grass|clump|blade|8|D|green|gold|brush|silver|6-10|1.7|1|3|||cutflower native-na native-sa native-af z5-11
@@ -1122,8 +1122,8 @@ Diplachne fusca|bearded sprangletop, Kallar grass, Leptochloa fusca|clump|blade|
 Cinna arundinacea|sweet woodreed, common woodreed, stout wood reed|clump|blade|10|D|green|yellow|plume|purple|8-9|3.5|1.5|5|||shade water native-na z4-9
 Cinna latifolia|drooping woodreed, slender wood reedgrass|clump|blade|9|D|light|yellow|plume|green|7-9|3|1.5|5|||shade water native-na native-eu native-as z3-7
 Brachyelytrum erectum|bearded shorthusk|leafy|blade|5|D|green|yellow|spike|green|6-7|2|1.2|3|||shade native-na z4-8
-Diarrhena americana|American beakgrain, beak grass|arch|blade|18|D|green|yellow|spike|green|6-8|2|1.7|3.5|||shade groundcover native-na z5-8
-Diarrhena obovata|obovate beakgrain, beak grass, hairy beakgrain|arch|blade|18|D|green|yellow|spike|green|6-8|2|1.7|3|||shade groundcover native-na z4-8
+Diarrhena americana|American beakgrain, beak grass|fountain|blade|18|D|green|yellow|spike|green|6-8|2|1.7|3.5|||shade groundcover native-na z5-8
+Diarrhena obovata|obovate beakgrain, beak grass, hairy beakgrain|fountain|blade|18|D|green|yellow|spike|green|6-8|2|1.7|3|||shade groundcover native-na z4-8
 Sphenopholis obtusata|prairie wedgegrass, prairie wedgescale|clump|blade|4|D|green|gold|spike|green|5-7|1.7|0.7|3|||native-na z3-9
 Sphenopholis intermedia|slender wedgegrass, slender wedgescale|clump|blade|5|D|green|gold|plume|green|5-7|1.8|0.8|3|||shade water native-na z3-8
 Sphenopholis nitida|shiny wedgescale|clump|blade|3|D|green|gold|plume|silver|4-6|1.5|0.8|2.3|||shade native-na z4-8
@@ -1139,9 +1139,9 @@ Puccinellia distans|weeping alkaligrass, reflexed saltmarsh-grass|clump|blade|4|
 Puccinellia distans 'Fults'|Fults weeping alkaligrass|clump|blade|3|D|blue|brown|plume|green|6-8|1|1|1.7|||lawn water native-eu native-as native-af z3-8
 Puccinellia nuttalliana|Nuttall's alkaligrass|clump|blade|5|D|blue|brown|plume|green|6-8|1.5|1|2.5|||water native-na z3-8
 Puccinellia maritima|common saltmarsh-grass, seaside alkaligrass|turf|blade|4|S|blue||spike|green|6-8|1|1.5|2|||water native-eu z4-8
-Catabrosa aquatica|whorl-grass, water whorlgrass, brookgrass|sprawl|blade|4|D|light|brown|plume|purple|5-8|1.2|2|2|||water native-na native-eu native-as z3-8
+Catabrosa aquatica|whorl-grass, water whorlgrass, brookgrass|leafy|blade|4|D|light|brown|plume|purple|5-8|1.2|2|2|||water native-na native-eu native-as z3-8
 Polypogon monspeliensis|annual rabbitsfoot grass, annual beard-grass, beard grass|clump|blade|5|D|light|gold|brush|cream|5-9|1.3|0.7|2.5|||cutflower native-eu native-as native-af z4-11
-Polypogon viridis|water bent, beardless rabbitsfoot grass|sprawl|blade|4|S|light|brown|spike|green|5-9|1.2|1.3|2|||water native-eu native-as native-af z6-10
+Polypogon viridis|water bent, beardless rabbitsfoot grass|leafy|blade|4|S|light|brown|spike|green|5-9|1.2|1.3|2|||water native-eu native-as native-af z6-10
 Polypogon exaratus|spike bentgrass, spike bent, Agrostis exarata|clump|blade|5|D|green|brown|spike|green|6-8|2|0.9|3.3|||water native-na native-as z4-9
 Aira caryophyllea|silver hairgrass, silver hair-grass|clump|blade|1|D|green|gold|plume|silver|4-7|0.6|0.4|1.2|||native-eu native-af native-as z6-9
 Aira elegans|annual silver hairgrass, elegant hair grass, cloud grass, Aira elegantissima|clump|blade|1.5|D|green|gold|plume|silver|5-7|0.8|0.7|1.2|||cutflower native-eu z6-10
@@ -1170,20 +1170,20 @@ Setaria magna|giant bristlegrass|reed|blade|20|D|green|gold|brush|green|7-10|7|2
 Melinis nerviglumis 'Savannah'|Savannah ruby grass|clump|blade|7|S|blue|purple|plume|pink|5-10|1.3|1.3|2|||pot native-af z8-11
 Melinis nerviglumis 'Pink Crystals'|Pink Crystals ruby grass|clump|blade|9|S|blue|purple|plume|pink|5-10|1.7|1.5|2|||pot native-af z8-11
 Melinis repens|Natal grass, Natal red-top, rose Natal grass, Rhynchelytrum repens|clump|blade|8|S|green|purple|plume|pink|5-12|2|1.5|3.3|||native-af z8-12
-Melinis minutiflora|molasses grass, honey grass|sprawl|blade|6|E|green||plume|purple|10-2|2.5|4|4|||groundcover native-af z9-12
+Melinis minutiflora|molasses grass, honey grass|leafy|blade|6|E|green||plume|purple|10-2|2.5|4|4|||groundcover native-af z9-12
 Digitaria californica|Arizona cottontop, cottontop, California cottontop|clump|blade|5|D|grey|gold|spike|white|7-11|2|1.3|3|||native-na native-sa z7-10
-Digitaria sanguinalis|hairy crabgrass, large crabgrass, hairy finger-grass|sprawl|blade|4|D|green|red|spike|purple|7-10|1|2|2|||native-eu native-as z3-11
-Digitaria ischaemum|smooth crabgrass, smooth finger-grass|sprawl|blade|3|D|green|red|spike|purple|7-10|0.5|1.3|1|||native-eu native-as z3-10
+Digitaria sanguinalis|hairy crabgrass, large crabgrass, hairy finger-grass|leafy|blade|4|D|green|red|spike|purple|7-10|1|2|2|||native-eu native-as z3-11
+Digitaria ischaemum|smooth crabgrass, smooth finger-grass|leafy|blade|3|D|green|red|spike|purple|7-10|0.5|1.3|1|||native-eu native-as z3-10
 Digitaria iburua|black fonio, iburu|clump|blade|8|D|green|gold|spike|brown|7-9|3|0.9|4.5|||edible native-af z9-12
 Digitaria eriantha|pangola grass, common finger grass, digit grass|erect|blade|10|S|blue|gold|spike|green|5-10|2.5|2.5|4|||groundcover native-af z8-12
 Digitaria cognata|fall witchgrass, Carolina crabgrass, Leptoloma cognatum|clump|blade|3|D|grey|purple|plume|purple|6-10|1.3|1.3|2|||native-na z4-9
 Oplismenus hirtellus|basketgrass, basket grass, ribbon grass|trail|blade|3|E|green||spike|pink|8-12|0.6|2|1|||pot indoor shade groundcover native-na native-sa native-af native-au z8-12
 Oplismenus hirtellus 'Variegatus'|Variegatus basketgrass, variegated basket grass, ribbon grass, Oplismenus africanus Variegatus|trail|blade|2|E|pink||spike|pink|8-12|0.5|2|0.8|||pot indoor shade groundcover native-na native-sa native-af native-au z8-12
-Oplismenus undulatifolius|wavyleaf basketgrass, wavyleaf basket grass|sprawl|blade|3|D|green|yellow|spike|purple|8-10|0.8|2|1.2|||shade groundcover native-eu native-as z6-9
+Oplismenus undulatifolius|wavyleaf basketgrass, wavyleaf basket grass|leafy|blade|3|D|green|yellow|spike|purple|8-10|0.8|2|1.2|||shade groundcover native-eu native-as z6-9
 Lasiacis divaricata|smallcane, wild bamboo, tibisee|vine|blade|3|E|green||plume|black|1-12|10|6|18|||native-na native-sa z10-12
 Lophatherum gracile|bamboo-leaf grass, danzhuye, sasa-kusa|clump|blade|9|D|green|yellow|spike|green|7-11|2|1.5|3|||shade medicinal native-as native-au z8-11
-Microstegium vimineum|Japanese stiltgrass, Nepalese browntop, stiltgrass|sprawl|blade|3|D|light|purple|spike|green|9-10|2|2|3.5|||shade native-as z5-9
-Arthraxon hispidus|small carpetgrass, jointhead, kobunagusa|sprawl|blade|2|D|green|orange|spike|purple|9-10|0.9|2|1.5|||water native-as z6-11
+Microstegium vimineum|Japanese stiltgrass, Nepalese browntop, stiltgrass|leafy|blade|3|D|light|purple|spike|green|9-10|2|2|3.5|||shade native-as z5-9
+Arthraxon hispidus|small carpetgrass, jointhead, kobunagusa|leafy|blade|2|D|green|orange|spike|purple|9-10|0.9|2|1.5|||water native-as z6-11
 Merxmuellera macowanii|river Danthonia|fountain|blade|24|E|green||plume|cream|11-2|3|3|4|||native-af z7-9
 Harpochloa falx|caterpillar grass|clump|blade|10|S|green|gold|catkin|black|9-3|1.5|1|2.7|||native-af z7-9
 Tristachya leucothrix|hairy trident grass|clump|blade|9|S|green|orange|spike|gold|10-3|1.7|1|2.7|||native-af z8-10
@@ -1196,9 +1196,9 @@ Enneapogon desvauxii|nineawn pappusgrass, feather pappusgrass|clump|blade|2.5|D|
 Pappophorum bicolor|pink pappusgrass|clump|blade|9|D|green|gold|spike|pink|4-11|2|1.3|3|||native-na z8-10
 Pappophorum mucronulatum|whiplash pappusgrass, pima pappusgrass|clump|blade|9|D|green|gold|spike|white|5-11|2.5|1.5|3.5|||native-na native-sa z7-10
 Scleropogon brevifolius|burrograss|turf|blade|2.5|D|grey|gold|brush|purple|5-10|0.6|1.5|0.9|||groundcover native-na native-sa z6-10
-Erioneuron pilosum|hairy woollygrass, hairy tridens|cushion|blade|2|S|green|gold|spike|cream|4-9|0.5|0.6|1|||native-na native-sa z6-9
-Munroa pulchella|fluffgrass, low woollygrass, Dasyochloa pulchella, Erioneuron pulchellum|cushion|blade|1|S|grey|gold|spike|white|3-10|0.3|0.6|0.5|||native-na z6-10
-Munroa squarrosa|false buffalograss|mat|blade|0.8|D|blue|purple|spike|green|6-10|0.3|1.2|0.6|||native-na z4-9
+Erioneuron pilosum|hairy woollygrass, hairy tridens|fountain|blade|2|S|green|gold|spike|cream|4-9|0.5|0.6|1|||native-na native-sa z6-9
+Munroa pulchella|fluffgrass, low woollygrass, Dasyochloa pulchella, Erioneuron pulchellum|fountain|blade|1|S|grey|gold|spike|white|3-10|0.3|0.6|0.5|||native-na z6-10
+Munroa squarrosa|false buffalograss|leafy|blade|0.8|D|blue|purple|spike|green|6-10|0.3|1.2|0.6|||native-na z4-9
 Zuloagaea bulbosa|bulb panicgrass, bulb panicum, Panicum bulbosum|clump|blade|16|D|green|gold|plume|purple|7-10|3|1.5|5|||native-na z6-9
 Janochloa antidotalis|blue panicgrass, giant panic grass, Panicum antidotale|erect|blade|12|S|blue|gold|plume|green|5-11|5|3|9|||native-as z8-11
 Rottboellia rugosa|wrinkled jointtail grass, Coelorachis rugosa|erect|blade|14|D|green|orange|spike|green|7-10|3|1.5|4|||water native-na z7-9
@@ -1227,9 +1227,9 @@ Poa 'Reveille'|Reveille hybrid bluegrass, Texas bluegrass hybrid|turf|blade|6|E|
 Poa secunda|Sandberg bluegrass, pine bluegrass, one-sided bluegrass|clump|blade|3|D|blue|gold|spike|purple|4-7|1.2|0.8|2|||native-na z3-9
 Poa secunda 'Sherman'|Sherman Sandberg bluegrass|clump|blade|4|D|blue|gold|spike|purple|4-7|1.7|1|2.7|||native-na z3-9
 Poa secunda 'Canbar'|Canbar Sandberg bluegrass|clump|blade|3|D|blue|gold|spike|purple|4-7|1.2|0.8|1.7|||native-na z3-9
-Poa alpina|alpine meadow-grass, alpine bluegrass|cushion|blade|2.5|E|green||plume|purple|6-8|0.7|0.6|1.2|||native-eu native-na native-as z2-6
+Poa alpina|alpine meadow-grass, alpine bluegrass|fountain|blade|2.5|E|green||plume|purple|6-8|0.7|0.6|1.2|||native-eu native-na native-as z2-6
 Poa glauca|glaucous bluegrass, glaucous meadow-grass|clump|blade|2|D|blue|brown|spike|purple|6-8|0.7|0.6|1.2|||native-na native-eu native-as z2-6
-Poa badensis|Baden meadow-grass|cushion|blade|2|E|grey||spike|purple|5-6|0.7|0.5|1|||native-eu z5-7
+Poa badensis|Baden meadow-grass|fountain|blade|2|E|grey||spike|purple|5-6|0.7|0.5|1|||native-eu z5-7
 Poa bulbosa|bulbous bluegrass, bulbous meadow-grass|clump|blade|3|D|green|gold|spike|purple|4-6|1|0.6|1.7|||native-eu native-as native-af z5-9
 Poa chaixii|broad-leaved meadow-grass, forest bluegrass|clump|blade|12|S|green||plume|green|5-7|2.5|1.5|4|||shade native-eu z4-7
 Poa palustris|fowl bluegrass, swamp meadow-grass|clump|blade|7|D|green|gold|plume|purple|6-8|2.5|1.3|4|||water native-na native-eu native-as z3-7
@@ -1303,7 +1303,7 @@ Zoysia matrella 'Diamond'|Diamond Manila grass|turf|blade|1|E|green|||||0.15|1.5
 Zoysia matrella 'Zorro'|Zorro Manila grass|turf|blade|1.3|E|green|||||0.2|1.5|0.5|||lawn groundcover native-as native-au z7-11
 Zoysia matrella 'Royal'|Royal Manila grass|turf|blade|1.3|E|green|||||0.2|1.5|0.5|||lawn groundcover native-as native-au z7-11
 Zoysia matrella 'Geo'|Geo Manila grass|turf|blade|1.3|E|green|||||0.2|1.5|0.5|||lawn groundcover native-as native-au z7-11
-Zoysia matrella 'L1F'|L1F Manila grass|turf|blade|1|E|green|||||0.15|1.5|0.4|||lawn groundcover native-as native-au z7-11
+Zoysia matrella 'L1F'|L1F Manila grass, Trinity zoysia grass|turf|blade|1|E|green|||||0.15|1.5|0.4|||lawn groundcover native-as native-au z7-11
 Zoysia 'Emerald'|Emerald zoysia|turf|blade|2|S|dark|||||0.25|2|0.6|||lawn groundcover native-as native-au z6-10
 Zoysia pacifica|Korean grass, no-mow grass, velvet grass, Mascarene grass, Korean temple grass, Zoysia tenuifolia|turf|blade|1.5|E|dark|||||0.3|1.2|0.7|||groundcover lawn pot native-as z9-11
 Zoysia sinica|Chinese lawngrass|turf|blade|3|D|green|gold|spike|brown|5-6|0.5|2|0.9|||lawn water native-as z6-9
@@ -1401,8 +1401,8 @@ Echinochloa colona|jungle rice, awnless barnyard grass, sawa millet|clump|blade|
 Echinochloa walteri|coast cockspur grass, Walter's millet, saltmarsh cockspur|erect|blade|15|D|green|brown|spike|purple|7-10|4.5|1.5|7|||water native-na z4-10
 Urochloa ramosa|browntop millet, dixie signalgrass|clump|blade|7|D|green|gold|spike|green|6-10|2|1|3|||edible native-as native-af z6-12
 Urochloa brizantha|palisade grass, bread grass, signal grass, Brachiaria brizantha|erect|blade|18|E|green||spike|green|6-12|4|3|6|||native-af z9-12
-Urochloa mutica|para grass, buffalo grass, Brachiaria mutica|sprawl|blade|9|E|light||plume|purple|9-12|3|6|5|||water native-af z9-12
-Urochloa eminii|signal grass, congo grass, ruzi grass, Brachiaria decumbens|sprawl|blade|7|E|green||spike|green|6-12|1.7|3|3|||groundcover native-af z9-12
+Urochloa mutica|para grass, buffalo grass, Brachiaria mutica|leafy|blade|9|E|light||plume|purple|9-12|3|6|5|||water native-af z9-12
+Urochloa eminii|signal grass, congo grass, ruzi grass, Brachiaria decumbens|leafy|blade|7|E|green||spike|green|6-12|1.7|3|3|||groundcover native-af z9-12
 Urochloa trichopus|sabi grass, Urochloa mosambicensis|clump|blade|8|S|green|brown|spike|green|5-10|2|2|4|||native-af z9-12
 Aegilops cylindrica|jointed goatgrass|clump|blade|4|D|green|gold|spike|gold|5-7|1.3|0.4|2|||native-eu native-as z4-9
 Aegilops tauschii|Tausch's goatgrass, rough-spike hard grass|clump|blade|4|D|green|gold|spike|gold|5-7|1.2|0.4|1.8|||native-as z6-9
@@ -1436,14 +1436,14 @@ Carex rosea|rosy sedge, curly-styled wood sedge, star sedge|fountain|blade|9|S|g
 Carex radiata|eastern star sedge, straight-styled wood sedge|fountain|blade|9|S|green|brown|spike|green|5-6|0.9|1.1|1.5|||shade lawn groundcover native-na z3-8
 Carex plantaginea|seersucker sedge, plantain-leaved sedge, plantain sedge|rosette|strap|9|E|light||spike|brown|4-5|0.8|1.2|1|||shade groundcover native-na z4-8
 Carex platyphylla|silver sedge, broadleaf sedge, blue satin sedge, broad-leaved sedge|rosette|strap|7|E|blue||spike|brown|4-5|0.7|0.9|1|||shade groundcover native-na z4-8
-Carex eburnea|bristle-leaf sedge, ivory sedge, cedar sedge|cushion|blade|6|S|green|gold|spike|white|4-6|0.6|0.8|0.9|||shade groundcover native-na z2-8
+Carex eburnea|bristle-leaf sedge, ivory sedge, cedar sedge|fountain|blade|6|S|green|gold|spike|white|4-6|0.6|0.8|0.9|||shade groundcover native-na z2-8
 Carex cherokeensis|Cherokee sedge, wolftail sedge|clump|blade|12|E|green||catkin|gold|4-6|1.3|1.5|2|||shade groundcover native-na z6-9
 Carex flacca|blue sedge, blue green sedge, glaucous sedge, carnation grass, Carex glauca|turf|blade|8|E|blue||spike|purple|5-6|0.8|1.3|1.3|||shade groundcover native-eu native-as native-af z4-9
 Carex flacca 'Blue Zinger'|Blue Zinger blue sedge|turf|blade|10|E|blue||spike|purple|5-6|1|1.3|1.3|||shade groundcover native-eu native-as native-af z4-9
 Carex flacca 'Bias'|Bias blue sedge|turf|blade|7|E|variegated||spike|purple|5-6|0.7|1|1|||shade groundcover native-eu native-as native-af z4-9
 Carex flacca 'Buis'|Buis blue sedge|turf|blade|7|E|blue||spike|purple|5-6|0.7|1|1|||shade groundcover native-eu native-as native-af z4-9
-Carex laxiculmis|spreading sedge, creeping sedge|mound|blade|9|S|blue||spike|green|4-6|0.8|1.2|1.1|||shade groundcover native-na z5-9
-Carex laxiculmis 'Hobb'|Hobb spreading sedge, Bunny Blue sedge|mound|blade|10|S|blue||spike|green|4-6|0.9|1.1|1.1|||shade groundcover native-na z5-9
+Carex laxiculmis|spreading sedge, creeping sedge|fountain|blade|9|S|blue||spike|green|4-6|0.8|1.2|1.1|||shade groundcover native-na z5-9
+Carex laxiculmis 'Hobb'|Hobb spreading sedge, Bunny Blue sedge|fountain|blade|10|S|blue||spike|green|4-6|0.9|1.1|1.1|||shade groundcover native-na z5-9
 Carex flaccosperma|blue wood sedge, thinfruit sedge|clump|blade|9|E|blue||spike|green|4-6|0.8|1.1|1.2|||shade groundcover native-na z5-8
 Carex glaucodea|blue sedge, blue wood sedge|clump|blade|9|E|blue||spike|green|5-6|0.8|1.1|1.2|||shade groundcover native-na z5-9
 Carex elata|tufted sedge, tussock sedge|fountain|blade|24|D|green|gold|spike|brown|5-6|2.5|2.3|3.5|||water native-eu z5-9
@@ -1460,12 +1460,12 @@ Carex siderosticta 'Spring Snow'|Spring Snow creeping broadleaf sedge|clump|stra
 Carex ciliatomarginata|hairy-edged broadleaf sedge, tagane-so sedge|clump|strap|5|D|green|yellow|spike|cream|4-5|0.4|1|0.6|||shade groundcover native-as z5-9
 Carex ciliatomarginata 'Treasure Island'|Treasure Island hairy-edged broadleaf sedge|clump|strap|5|D|variegated|yellow|spike|cream|4-5|0.4|1|0.6|||shade groundcover native-as z5-9
 Carex ciliatomarginata 'Shima-nishiki'|Shima-nishiki hairy-edged broadleaf sedge, Island Brocade sedge, Carex siderosticha Island Brocade|clump|strap|5|D|striped|yellow|spike|cream|4-5|0.4|1|0.6|||shade groundcover native-as z5-9
-Carex conica|miniature variegated sedge, hime kan suge, dwarf Japanese sedge|cushion|blade|6|E|dark||spike|purple|4-5|0.5|0.8|0.8|||shade pot native-as z5-9
-Carex conica 'Snowline'|Snowline miniature variegated sedge, Marginata, Variegata miniature sedge, Hime-kansuge|cushion|blade|6|E|variegated||spike|purple|4-5|0.5|0.9|0.8|||shade pot native-as z5-9
+Carex conica|miniature variegated sedge, hime kan suge, dwarf Japanese sedge|fountain|blade|6|E|dark||spike|purple|4-5|0.5|0.8|0.8|||shade pot native-as z5-9
+Carex conica 'Snowline'|Snowline miniature variegated sedge, Marginata, Variegata miniature sedge, Hime-kansuge|fountain|blade|6|E|variegated||spike|purple|4-5|0.5|0.9|0.8|||shade pot native-as z5-9
 Carex dolichostachya|Miyama kan suge, long-spiked sedge|fountain|blade|10|E|green||spike|brown|4-5|0.9|1.4|1.2|||shade native-as z5-9
 Carex dolichostachya 'Kaga-nishiki'|Kaga-nishiki Miyama kan suge, Gold Fountains sedge, Kaga Brocade sedge|fountain|blade|10|E|striped||spike|brown|4-5|0.9|1.4|1.2|||shade native-as z5-9
-Carex phyllocephala|Chinese palm sedge, palm sedge, tenjike sedge|cane|blade|8|E|green||spike|brown|4-6|1.4|1.3|2|||shade pot native-as z7-10
-Carex phyllocephala 'Sparkler'|Sparkler Chinese palm sedge, variegated palm sedge|cane|blade|8|E|variegated||spike|brown|4-6|1.4|1.3|2|||shade pot native-as z7-10
+Carex phyllocephala|Chinese palm sedge, palm sedge, tenjike sedge|leafy|blade|8|E|green||spike|brown|4-6|1.4|1.3|2|||shade pot native-as z7-10
+Carex phyllocephala 'Sparkler'|Sparkler Chinese palm sedge, variegated palm sedge|leafy|blade|8|E|variegated||spike|brown|4-6|1.4|1.3|2|||shade pot native-as z7-10
 Carex muskingumensis|palm sedge, Muskingum sedge|leafy|blade|8|D|green|gold|spike|brown|5-7|2|1.8|3|||shade water groundcover native-na z4-9
 Carex muskingumensis 'Oehme'|Oehme palm sedge, variegated palm sedge|leafy|blade|8|D|striped|gold|spike|brown|5-7|2|1.8|2.5|||shade water groundcover native-na z4-9
 Carex muskingumensis 'Little Midge'|Little Midge palm sedge, dwarf palm sedge|leafy|blade|4|D|green|gold|spike|brown|5-7|1|1|1.3|||shade water groundcover native-na z4-9
@@ -1489,9 +1489,9 @@ Carex flagellifera 'Toffee Twist'|Toffee Twist weeping brown New Zealand sedge|f
 Carex flagellifera 'Auburn Cascade'|Auburn Cascade weeping brown New Zealand sedge|fountain|blade|18|E|bronze||spike|brown|6-7|1.3|1.7|1.8|||pot native-au z7-10
 Carex flagellifera 'Kiwi'|Kiwi weeping brown New Zealand sedge|fountain|blade|21|E|light||spike|brown|6-7|1.5|2|2|||pot native-au z7-10
 Carex flagellifera 'Coca-Cola'|Coca-Cola weeping brown New Zealand sedge|fountain|blade|21|E|bronze||spike|brown|6-7|1.5|2|2|||pot native-au z7-10
-Carex talbotii|small New Zealand sedge, brown rosette sedge, Berggren's sedge, Carex berggrenii|cushion|blade|2.5|E|bronze||spike|brown|6-7|0.2|0.4|0.3|||pot native-au z7-9
-Carex punicea 'Everflame'|Everflame red hook sedge, Uncinia rubra Everflame, Belinda's Find|cushion|blade|11|E|pink||spike|brown|6-8|0.9|1.2|1.2|||pot native-au z8-10
-Carex egmontiana|orange hook sedge, Uncinia egmontiana|cushion|blade|12|E|bronze||spike|brown|6-8|1.1|1.3|1.5|||pot native-au z8-10
+Carex talbotii|small New Zealand sedge, brown rosette sedge, Berggren's sedge, Carex berggrenii|fountain|blade|2.5|E|bronze||spike|brown|6-7|0.2|0.4|0.3|||pot native-au z7-9
+Carex punicea 'Everflame'|Everflame red hook sedge, Uncinia rubra Everflame, Belinda's Find|fountain|blade|11|E|pink||spike|brown|6-8|0.9|1.2|1.2|||pot native-au z8-10
+Carex egmontiana|orange hook sedge, Uncinia egmontiana|fountain|blade|12|E|bronze||spike|brown|6-8|1.1|1.3|1.5|||pot native-au z8-10
 Carex lessoniana|rautahi, cutty grass|erect|blade|30|E|green||spike|brown|9-11|3|4|4|||water native-au z8-10
 Carex geminata|cutty grass, rautahi, toetoe rautahi|erect|blade|30|E|green||spike|brown|10-12|3|4|4|||water native-au z8-10
 Carex lambertiana|bush sedge, forest sedge|fountain|blade|26|E|green||spike|brown|10-12|2.3|2.5|3|||shade native-au z8-10
@@ -1547,7 +1547,7 @@ Carex davisii|Davis' sedge, awned graceful sedge|clump|blade|12|D|green|gold|cat
 Carex gracillima|graceful sedge, purple-sheathed graceful sedge|fountain|blade|12|D|green|gold|catkin|green|5-6|1.6|1.3|3|||shade native-na z3-7
 Carex debilis|white-edge sedge|fountain|blade|12|D|green|gold|catkin|green|5-6|1.7|1.3|3|||shade water native-na z4-8
 Carex arctata|drooping woodland sedge, compressed sedge|fountain|blade|11|D|green|gold|catkin|green|5-6|1.5|1.2|3|||shade native-na z3-7
-Carex pedunculata|long-stalked sedge, longstalk sedge|mound|blade|8|E|dark||spike|purple|4-5|0.7|1|1|||shade groundcover native-na z3-7
+Carex pedunculata|long-stalked sedge, longstalk sedge|fountain|blade|8|E|dark||spike|purple|4-5|0.7|1|1|||shade groundcover native-na z3-7
 Carex communis|colonial oak sedge, fibrous-root sedge|clump|blade|9|S|light|brown|spike|purple|4-5|0.9|1|1.5|||shade native-na z3-8
 Carex careyana|Carey's sedge, Carey's wood sedge|clump|strap|9|E|dark||spike|purple|4-5|0.9|1.2|1.5|||shade groundcover native-na z5-8
 Carex digitalis|slender wood sedge, narrow-leaved wood sedge|clump|blade|9|S|green|brown|spike|green|5-6|0.8|1|1.3|||shade native-na z4-8
@@ -1562,7 +1562,7 @@ Carex meadii|Mead's sedge|clump|blade|7|D|blue|brown|spike|purple|4-6|0.9|1|1.4|
 Carex tetanica|common stiff sedge, rigid sedge|clump|blade|7|D|green|brown|spike|purple|5-6|1|0.9|1.7|||water native-na z3-7
 Carex granularis|limestone meadow sedge, pale sedge|clump|blade|9|D|blue|brown|spike|green|5-6|1.2|1|2|||water native-na z3-8
 Carex inops|sun sedge, long-stolon sedge, Carex heliophila|turf|blade|6|D|green|brown|spike|gold|4-5|0.6|1.5|1|||lawn groundcover native-na z3-7
-Carex umbellata|parasol sedge, early oak sedge|cushion|blade|6|D|green|brown|spike|green|4-5|0.4|0.6|0.7|||native-na z3-7
+Carex umbellata|parasol sedge, early oak sedge|fountain|blade|6|D|green|brown|spike|green|4-5|0.4|0.6|0.7|||native-na z3-7
 Carex stipata|awl-fruited sedge, owlfruit sedge, common fox sedge|clump|blade|16|D|light|gold|spike|brown|4-6|2|1.6|3.3|||water native-na native-as z3-8
 Carex crus-corvi|raven's foot sedge, crowfoot fox sedge|clump|blade|20|D|green|gold|spike|brown|5-7|2.3|1.7|3|||water native-na z4-9
 Carex lacustris|lake sedge, common lake sedge, hairy sedge|erect|blade|28|D|blue|gold|spike|brown|5-6|3|3.5|4.5|||water native-na z3-7
@@ -1594,11 +1594,11 @@ Carex harfordii|Harford's sedge, Monterey sedge|clump|blade|14|E|green||spike|br
 Carex globosa|round-fruited sedge|clump|blade|9|E|green||spike|green|3-5|0.8|1.1|1.3|||shade native-na z8-10
 Carex amplifolia|bigleaf sedge, broad-leaved sedge|clump|strap|18|D|light|gold|spike|green|5-7|2.2|2|3.5|||water shade native-na z6-9
 Carex pachystachya|chamisso sedge, thick-headed sedge|clump|blade|8|D|green|gold|spike|brown|5-7|1.3|1|2.7|||native-na z5-8
-Carex macrocephala|large-headed sedge, bighead sedge|sprawl|blade|9|D|green|gold|head|brown|5-7|0.7|2.5|1|||groundcover native-na native-as z4-8
+Carex macrocephala|large-headed sedge, bighead sedge|leafy|blade|9|D|green|gold|head|brown|5-7|0.7|2.5|1|||groundcover native-na native-as z4-8
 Carex nebrascensis|Nebraska sedge|erect|blade|12|D|blue|gold|spike|black|5-7|1.5|2.3|2.5|||water groundcover native-na z4-8
 Carex geyeri|elk sedge, Geyer's sedge|turf|blade|9|E|green||spike|brown|4-6|0.9|1.5|1.5|||shade groundcover native-na z4-8
-Carex rossii|Ross' sedge|cushion|blade|6|E|green||spike|brown|4-6|0.5|0.7|1|||native-na z4-8
-Carex filifolia|threadleaf sedge, blackroot sedge|cushion|blade|5|D|green|brown|spike|brown|4-6|0.6|0.7|1|||native-na z3-7
+Carex rossii|Ross' sedge|fountain|blade|6|E|green||spike|brown|4-6|0.5|0.7|1|||native-na z4-8
+Carex filifolia|threadleaf sedge, blackroot sedge|fountain|blade|5|D|green|brown|spike|brown|4-6|0.6|0.7|1|||native-na z3-7
 Carex douglasii|Douglas' sedge|turf|blade|6|D|green|brown|spike|cream|5-7|0.6|1.5|1|||groundcover native-na z4-8
 Carex hendersonii|Henderson's sedge, timber sedge|clump|strap|10|E|green||spike|green|4-6|1.4|1.3|2.7|||shade native-na z7-9
 Carex leptopoda|slender-footed sedge, taperfruit shortscale sedge|clump|blade|9|E|green||spike|green|5-6|1.2|1|2.3|||shade native-na z6-9
@@ -1608,19 +1608,19 @@ Carex exsiccata|western inflated sedge|erect|blade|20|D|light|gold|spike|brown|5
 Carex lyngbyei|Lyngbye's sedge|erect|blade|18|D|green|gold|catkin|brown|5-7|2|3|4|||water native-na native-as native-eu z3-8
 Carex subfusca|rusty sedge, brown sedge|turf|blade|7|S|green|gold|spike|brown|4-7|0.8|1|1.7|||lawn native-na z6-10
 Carex duriuscula|needleleaf sedge, narrow-leaved sedge, Carex eleocharis, Carex stenophylla|turf|blade|4|D|green|gold|spike|brown|4-6|0.4|1.5|0.7|||lawn groundcover native-na native-as z3-7
-Carex humilis|dwarf sedge, early sedge|cushion|blade|7|S|green|brown|spike|gold|3-5|0.5|0.8|0.7|||groundcover native-eu native-as z4-8
-Carex montana|mountain sedge, soft-leaved sedge|cushion|blade|8|D|light|gold|spike|gold|3-5|0.6|1.1|0.9|||shade groundcover native-eu native-as z4-8
+Carex humilis|dwarf sedge, early sedge|fountain|blade|7|S|green|brown|spike|gold|3-5|0.5|0.8|0.7|||groundcover native-eu native-as z4-8
+Carex montana|mountain sedge, soft-leaved sedge|fountain|blade|8|D|light|gold|spike|gold|3-5|0.6|1.1|0.9|||shade groundcover native-eu native-as z4-8
 Carex digitata|fingered sedge|clump|blade|7|E|green||spike|brown|4-5|0.6|0.8|0.9|||shade native-eu native-as z4-8
-Carex ornithopoda|bird's foot sedge, bird's-foot sedge|cushion|blade|5|S|green||spike|brown|4-6|0.4|0.7|0.6|||native-eu native-as z4-8
-Carex ornithopoda 'Variegata'|Variegata bird's foot sedge, variegated bird's foot sedge|cushion|blade|5|S|variegated||spike|brown|4-6|0.4|0.8|0.6|||native-eu native-as z4-8
-Carex firma|dwarf pillow sedge, cushion sedge|cushion|blade|2|E|dark||spike|brown|6-8|0.2|0.5|0.3|||pot native-eu z4-7
-Carex firma 'Variegata'|Variegata dwarf pillow sedge, variegated pillow sedge|cushion|blade|2|E|striped||spike|brown|6-8|0.2|0.5|0.3|||pot native-eu z4-7
+Carex ornithopoda|bird's foot sedge, bird's-foot sedge|fountain|blade|5|S|green||spike|brown|4-6|0.4|0.7|0.6|||native-eu native-as z4-8
+Carex ornithopoda 'Variegata'|Variegata bird's foot sedge, variegated bird's foot sedge|fountain|blade|5|S|variegated||spike|brown|4-6|0.4|0.8|0.6|||native-eu native-as z4-8
+Carex firma|dwarf pillow sedge, cushion sedge|fountain|blade|2|E|dark||spike|brown|6-8|0.2|0.5|0.3|||pot native-eu z4-7
+Carex firma 'Variegata'|Variegata dwarf pillow sedge, variegated pillow sedge|fountain|blade|2|E|striped||spike|brown|6-8|0.2|0.5|0.3|||pot native-eu z4-7
 Carex baldensis|Monte Baldo sedge|clump|blade|6|E|blue||head|white|5-7|0.7|0.6|1|||pot native-eu z6-8
 Carex caryophyllea|spring sedge, vernal sedge|turf|blade|4|S|green||spike|gold|4-5|0.4|0.8|0.8|||lawn groundcover native-eu native-as z4-8
-Carex caryophyllea 'The Beatles'|The Beatles spring sedge, mop-headed sedge, Beatlemania|cushion|blade|5|S|green||spike|gold|4-5|0.5|0.8|0.7|||lawn groundcover native-eu native-as z4-8
-Carex caryophyllea 'Beatlemania'|Beatlemania spring sedge, mop-headed sedge|cushion|blade|5|S|striped||spike|gold|4-5|0.5|0.8|0.7|||lawn groundcover native-eu native-as z4-8
-Carex umbrosa|shade sedge|cushion|blade|8|S|green||spike|brown|4-5|0.6|0.9|0.9|||shade native-eu native-as z4-8
-Carex umbrosa 'Thinny Thin'|Thinny Thin shade sedge|cushion|blade|9|S|striped||spike|brown|4-5|0.7|1|1|||shade native-eu native-as z4-8
+Carex caryophyllea 'The Beatles'|The Beatles spring sedge, mop-headed sedge, Beatlemania|fountain|blade|5|S|green||spike|gold|4-5|0.5|0.8|0.7|||lawn groundcover native-eu native-as z4-8
+Carex caryophyllea 'Beatlemania'|Beatlemania spring sedge, mop-headed sedge|fountain|blade|5|S|striped||spike|gold|4-5|0.5|0.8|0.7|||lawn groundcover native-eu native-as z4-8
+Carex umbrosa|shade sedge|fountain|blade|8|S|green||spike|brown|4-5|0.6|0.9|0.9|||shade native-eu native-as z4-8
+Carex umbrosa 'Thinny Thin'|Thinny Thin shade sedge|fountain|blade|9|S|striped||spike|brown|4-5|0.7|1|1|||shade native-eu native-as z4-8
 Carex brunnea|greater brown sedge, Japanese brown sedge|fountain|blade|13|E|green||spike|brown|8-10|1.3|1.5|2|||shade pot native-as native-au z7-10
 Carex brunnea 'Variegata'|Variegata greater brown sedge, variegated brown sedge|fountain|blade|10|E|striped||spike|brown|8-10|1|1.3|1.4|||shade pot native-as native-au z7-10
 Carex brunnea 'Jubilo'|Jubilo greater brown sedge, Jubilo sedge|fountain|blade|10|E|striped||spike|brown|8-10|1|1.3|1.4|||shade pot native-as native-au z7-10
@@ -1669,14 +1669,14 @@ Carex ferruginea|rusty sedge|fountain|blade|11|S|green|gold|catkin|brown|6-8|1.2
 Carex sempervirens|evergreen sedge, evergreen alpine sedge|clump|blade|9|E|green||spike|brown|6-8|1.1|1|1.7|||native-eu z4-7
 Carex capillaris|hair sedge, hair-like sedge|clump|blade|3|D|green|gold|catkin|green|6-8|0.5|0.4|1|||native-eu native-na native-as z2-6
 Carex rupestris|rock sedge, curly sedge|turf|blade|3|D|green|gold|spike|brown|6-7|0.3|0.7|0.6|||native-eu native-na native-as z2-6
-Carex curvula|curved sedge, crooked sedge|cushion|blade|4|D|green|gold|spike|brown|7-8|0.4|0.5|0.8|||native-eu z3-6
-Carex myosuroides|Bellardi's bog sedge, elyna, mousetail bog sedge, Kobresia myosuroides|cushion|blade|6|D|green|orange|spike|brown|6-8|0.6|0.6|1.2|||native-eu native-na native-as z2-6
+Carex curvula|curved sedge, crooked sedge|fountain|blade|4|D|green|gold|spike|brown|7-8|0.4|0.5|0.8|||native-eu z3-6
+Carex myosuroides|Bellardi's bog sedge, elyna, mousetail bog sedge, Kobresia myosuroides|fountain|blade|6|D|green|orange|spike|brown|6-8|0.6|0.6|1.2|||native-eu native-na native-as z2-6
 Carex breviculmis|Asian short-stem sedge, blue-green creeping sedge, ao suge|turf|blade|6|E|green||spike|green|4-6|0.5|0.8|0.8|||shade lawn groundcover native-as native-au z5-10
 Carex breviculmis 'Snow Glow'|Snow Glow Asian short-stem sedge|turf|blade|5|E|variegated||spike|green|4-6|0.4|0.8|0.6|||shade lawn groundcover native-as native-au z5-10
 Carex leucochlora|green-white sedge, qing lu tai cao|turf|blade|6|E|green||spike|green|3-5|0.6|0.9|1|||shade lawn groundcover native-as z6-9
 Carex giraldiana|Girald's sedge|turf|blade|10|E|green||spike|brown|3-5|0.8|1.5|1.1|||shade groundcover native-as z6-9
-Carex lanceolata|lance sedge, crescent sedge|cushion|blade|8|D|green|gold|spike|brown|3-5|0.7|1|1.1|||shade groundcover native-as z4-8
-Carex kobomugi|Asiatic sand sedge, Japanese sedge, kobomugi|sprawl|blade|9|E|green||head|brown|4-6|0.7|2.5|1|||groundcover native-as z5-9
+Carex lanceolata|lance sedge, crescent sedge|fountain|blade|8|D|green|gold|spike|brown|3-5|0.7|1|1.1|||shade groundcover native-as z4-8
+Carex kobomugi|Asiatic sand sedge, Japanese sedge, kobomugi|leafy|blade|9|E|green||head|brown|4-6|0.7|2.5|1|||groundcover native-as z5-9
 Carex thunbergii|Thunberg's sedge, aze suge|erect|blade|14|D|green|gold|spike|brown|4-6|1.5|2|2.3|||water native-as z4-8
 Carex dispalata|Kasa sedge, kasa suge|erect|blade|28|D|green|gold|spike|brown|4-6|2.5|3|3.5|||water native-as z5-9
 Carex maculata|spotted sedge|clump|blade|11|E|blue||spike|brown|4-7|1.3|1.2|2|||shade native-as native-au z8-11
@@ -1746,18 +1746,18 @@ Scirpoides holoschoenus 'Variegatus'|Variegatus round-headed club-rush, banded r
 Isolepis cernua|fiber optic grass, fibre optic grass, slender club-rush, low bulrush, live wire, Scirpus cernuus|fountain|blade|8|E|light||head|brown|1-12|0.7|1|1|||pot indoor water native-eu native-na native-au native-af native-sa z8-11
 Isolepis setacea|bristle club-rush, bristleleaf bulrush|clump|blade|2|D|green|brown|spike|brown|5-7|0.3|0.4|0.7|||water native-eu native-as native-af z5-9
 Isolepis prolifera|proliferating bulrush, budding club-rush|clump|blade|8|E|light||head|brown|1-12|0.9|1.3|1.5|||water pot native-af native-au z9-11
-Ficinia truncata|Cape sedge, Cape grass|cushion|blade|5|E|blue||head|white|6-9|0.5|0.8|0.8|||pot groundcover native-af z8-10
-Ficinia truncata 'Ice Crystal'|Ice Crystal Cape sedge|cushion|blade|5|E|variegated||head|white|6-9|0.5|0.8|0.7|||pot groundcover native-af z8-10
-Ficinia spiralis|pingao, pikao, golden sand sedge, Desmoschoenus spiralis|sprawl|blade|24|E|gold||spike|brown|9-12|2|3|3|||groundcover native-au z8-10
+Ficinia truncata|Cape sedge, Cape grass|fountain|blade|5|E|blue||head|white|6-9|0.5|0.8|0.8|||pot groundcover native-af z8-10
+Ficinia truncata 'Ice Crystal'|Ice Crystal Cape sedge|fountain|blade|5|E|variegated||head|white|6-9|0.5|0.8|0.7|||pot groundcover native-af z8-10
+Ficinia spiralis|pingao, pikao, golden sand sedge, Desmoschoenus spiralis|leafy|blade|24|E|gold||spike|brown|9-12|2|3|3|||groundcover native-au z8-10
 Eriophorum angustifolium|common cottongrass, tall cottongrass, common cotton-grass, bog cotton|erect|blade|12|D|green|red|globe|white|5-7|1.5|2|2.3|||water cutflower native-eu native-na native-as z2-7
-Eriophorum vaginatum|hare's-tail cottongrass, tussock cottongrass, sheathed cottonsedge|cushion|blade|10|S|green|red|globe|white|4-6|1.2|1|1.8|||water cutflower native-eu native-na native-as z2-6
+Eriophorum vaginatum|hare's-tail cottongrass, tussock cottongrass, sheathed cottonsedge|fountain|blade|10|S|green|red|globe|white|4-6|1.2|1|1.8|||water cutflower native-eu native-na native-as z2-6
 Eriophorum latifolium|broad-leaved cottongrass, broad-leaved cotton-grass|clump|blade|9|D|green|red|globe|white|5-7|1.5|1|2|||water native-eu native-as z3-7
 Eriophorum virginicum|tawny cottongrass, Virginia cottongrass|erect|blade|13|D|green|orange|globe|orange|7-9|2.3|1.3|3.5|||water cutflower native-na z3-7
 Eriophorum viridicarinatum|thinleaf cottonsedge, dark-scaled cottongrass|clump|blade|10|D|green|red|globe|white|5-7|1.8|1|2.7|||water native-na z2-6
 Eriophorum scheuchzeri|Scheuchzer's cottongrass, white cottongrass|erect|blade|4|D|green|red|globe|white|6-8|0.8|1|1.2|||water native-eu native-na native-as z2-5
 Eriophorum gracile|slender cottongrass, slender cotton-grass|erect|blade|8|D|green|red|globe|white|5-7|1.2|1|2|||water native-eu native-na native-as z3-6
 Eriophorum chamissonis|Chamisso's cottongrass, russet cottongrass|erect|blade|7|D|green|red|globe|orange|6-8|1.3|1.2|2|||water native-na native-as native-eu z2-6
-Trichophorum cespitosum|deergrass, tufted bulrush, deer grass|cushion|blade|6|D|green|orange|spike|brown|5-7|0.7|0.7|1.2|||water native-eu native-na native-as z2-6
+Trichophorum cespitosum|deergrass, tufted bulrush, deer grass|fountain|blade|6|D|green|orange|spike|brown|5-7|0.7|0.7|1.2|||water native-eu native-na native-as z2-6
 Trichophorum alpinum|alpine bulrush, alpine cottongrass, cotton deergrass, Scirpus hudsonianus|clump|blade|7|D|green|orange|globe|white|5-7|0.8|0.7|1.2|||water native-eu native-na native-as z2-6
 Eleocharis acicularis|needle spikerush, dwarf hairgrass, hairgrass, slender spike-rush|turf|blade|3|E|green||spike|brown|6-9|0.3|1|0.6|||water groundcover native-na native-eu native-as native-sa z3-11
 Eleocharis palustris|common spike-rush, creeping spikerush, common spikerush|erect|blade|14|D|green|brown|spike|brown|5-8|1.5|2|3|||water native-na native-eu native-as z3-9
@@ -1784,7 +1784,7 @@ Cladium mariscus|great fen-sedge, swamp sawgrass, twig rush, saw sedge|fountain|
 Cladium mariscus subsp. jamaicense|sawgrass, Jamaica swamp sawgrass, Everglades sawgrass, Cladium jamaicense|fountain|blade|58|E|blue||panicle|brown|7-9|6|4.5|9|||water z7-11 native-na native-sa
 Cladium mariscus subsp. californicum|California sawgrass, Cladium californicum|fountain|blade|48|E|blue||panicle|brown|7-9|5|4|7|||water z7-10 native-na
 Cladium mariscoides|smooth sawgrass, twig-rush, smooth twigrush|erect|blade|12|D|green|brown|head|brown|7-9|2|1.8|3|||water native-na z4-8
-Schoenus nigricans|black bog-rush, black sedge|cushion|blade|14|E|grey||head|black|5-7|1.5|1.3|2.5|||water native-eu native-as native-af native-na z6-10
+Schoenus nigricans|black bog-rush, black sedge|fountain|blade|14|E|grey||head|black|5-7|1.5|1.3|2.5|||water native-eu native-as native-af native-na z6-10
 Schoenus pauciflorus|bog rush, sedge tussock|erect|blade|14|E|bronze||spike|brown|11-2|1.5|1.2|2.5|||water native-au z7-9
 Schoenus ferrugineus|brown bog-rush|clump|blade|7|D|green|brown|head|brown|5-7|0.9|0.7|1.3|||water native-eu z4-7
 Dulichium arundinaceum|three-way sedge, threeway sedge|leafy|blade|4|D|light|gold|spike|brown|7-9|2|2|3.3|||water native-na z4-9
@@ -1852,7 +1852,7 @@ Juncus balticus|Baltic rush, wire rush|erect|blade|18|E|green||spike|brown|5-8|1
 Juncus articulatus|jointed rush, jointleaf rush|clump|blade|6|D|green|brown|head|brown|6-9|1|1|2|||water native-eu native-na native-as native-af z3-9
 Juncus acutiflorus|sharp-flowered rush|erect|blade|12|D|green|brown|panicle|brown|7-9|2.2|1.7|3|||water native-eu native-af z5-8
 Juncus subnodulosus|blunt-flowered rush|erect|blade|14|D|green|brown|panicle|cream|7-9|2.7|2|4|||water native-eu native-af native-as z6-8
-Juncus bulbosus|bulbous rush|cushion|blade|3|S|green|red|spike|green|6-9|0.3|0.6|0.7|||water native-eu native-af z4-8
+Juncus bulbosus|bulbous rush|fountain|blade|3|S|green|red|spike|green|6-9|0.3|0.6|0.7|||water native-eu native-af z4-8
 Juncus squarrosus|heath rush|rosette|linear|5|E|dark||spike|brown|6-7|0.8|0.8|1.5|||native-eu z4-7
 Juncus gerardi|saltmarsh rush, saltmeadow rush, black grass|turf|blade|7|D|dark|brown|spike|black|6-7|1|1.7|1.8|||water groundcover native-na native-eu native-as z3-8
 Juncus compressus|round-fruited rush, roundfruit rush|turf|blade|5|D|green|brown|spike|brown|6-8|0.7|1|1.3|||water native-eu native-as z3-8
@@ -1885,7 +1885,7 @@ Juncus ingens|giant rush, basket rush|erect|blade|60|E|green||panicle|brown|10-3
 Juncus subsecundus|finger rush, fingered rush|erect|blade|18|E|blue||spike|cream|10-3|1.7|1.2|3|||water native-au z8-11
 Juncus decipiens|soft rush, Japanese rush, igusa, Juncus effusus var. decipiens|erect|blade|26|E|green||head|brown|6-8|2.3|1.8|3.3|||water native-as z5-9
 Juncus jacquinii|black rush, Jacquin's rush|erect|blade|6|D|green|brown|head|black|7-9|0.6|0.6|0.9|||native-eu z4-7
-Oreojuncus trifidus|three-leaved rush, highland rush, Juncus trifidus|cushion|blade|4|D|green|orange|spike|brown|6-8|0.5|0.6|1|||native-eu native-na native-as z2-6
+Oreojuncus trifidus|three-leaved rush, highland rush, Juncus trifidus|fountain|blade|4|D|green|orange|spike|brown|6-8|0.5|0.6|1|||native-eu native-na native-as z2-6
 Luzula sylvatica|greater woodrush, great wood-rush, great woodrush, Luzula maxima|rosette|strap|10|E|dark||panicle|brown|4-6|1.3|1.5|2.3|||shade groundcover native-eu native-as z4-9
 Luzula sylvatica 'Marginata'|Marginata greater woodrush, variegated greater woodrush, Aureomarginata|rosette|strap|10|E|variegated||panicle|brown|4-6|1.3|1.5|1.8|||shade groundcover native-eu native-as z4-9
 Luzula sylvatica 'Aurea'|Aurea greater woodrush, golden greater woodrush|rosette|strap|8|E|gold||panicle|brown|4-6|1|1.3|1.6|||shade groundcover native-eu native-as z4-9
@@ -1907,7 +1907,7 @@ Luzula luzuloides|oakforest woodrush, white woodrush, white wood-rush|clump|blad
 Luzula luzuloides 'Schneehase'|Schneehase oakforest woodrush, Snow Hare woodrush|clump|blade|9|E|green||panicle|white|5-7|1.7|1|2.2|||shade native-eu z4-8
 Luzula pilosa|hairy woodrush, hairy wood-rush|clump|blade|5|E|green||panicle|brown|3-5|0.7|0.8|1.1|||shade groundcover native-eu native-as z4-8
 Luzula pilosa 'Igel'|Igel hairy woodrush, Hedgehog woodrush|clump|blade|4|E|green||panicle|brown|3-5|0.6|0.8|0.8|||shade groundcover native-eu native-as z4-8
-Luzula ulophylla|New Zealand woodrush, silver woodrush|cushion|blade|3|E|silver||head|brown|6-7|0.4|0.5|0.6|||pot native-au z7-9
+Luzula ulophylla|New Zealand woodrush, silver woodrush|fountain|blade|3|E|silver||head|brown|6-7|0.4|0.5|0.6|||pot native-au z7-9
 Luzula campestris|field woodrush, field wood-rush, Good Friday grass, sweep's brush|turf|blade|4|S|green|brown|head|brown|3-6|0.5|0.6|0.9|||lawn native-eu native-as native-af z4-8
 Luzula multiflora|common woodrush, heath wood-rush, many-flowered woodrush|clump|blade|5|S|green|brown|head|brown|4-6|1|0.7|1.6|||native-eu native-na native-as z3-8
 Luzula acuminata|hairy woodrush|clump|blade|7|E|green||flat|brown|3-5|0.9|0.8|1.3|||shade native-na z3-8
@@ -1917,7 +1917,7 @@ Luzula comosa|Pacific woodrush|clump|blade|5|S|green|brown|head|brown|3-6|1|0.7|
 Luzula parviflora|small-flowered woodrush|clump|strap|6|D|green|brown|panicle|brown|6-8|1.2|0.9|2|||shade water native-na native-eu native-as z2-7
 Luzula forsteri|southern wood-rush, Forster's woodrush|clump|blade|7|E|green||panicle|brown|4-6|0.9|0.8|1.2|||shade native-eu native-as native-af z6-8
 Luzula lutea|yellow woodrush, yellow wood-rush|clump|blade|4|D|green|brown|head|gold|6-8|0.7|0.5|1|||native-eu z4-7
-Luzula spicata|spiked woodrush, spiked wood-rush|cushion|blade|2.5|D|green|brown|spike|brown|6-8|0.5|0.4|0.9|||native-eu native-na native-as z2-6
+Luzula spicata|spiked woodrush, spiked wood-rush|fountain|blade|2.5|D|green|brown|spike|brown|6-8|0.5|0.4|0.9|||native-eu native-na native-as z2-6
 Luzula canariensis|Canary Island woodrush, Canary wood-rush|rosette|strap|14|E|green||panicle|cream|3-6|2|1.7|3|||shade native-af z9-10
 Luzula purpureosplendens|purple Azores woodrush, Azorean woodrush|rosette|strap|14|E|green||panicle|purple|4-6|1.8|1.5|2.7|||shade native-eu z8-10
 Typha latifolia 'Variegata'|Variegata common cattail, variegated cattail, variegated bulrush|reed|blade|40|D|variegated|gold|spike|brown|6-8|4|3|5.5|||water cutflower edible native-na native-eu native-as native-af z3-10
@@ -3133,8 +3133,8 @@ Galium uliginosum|fen bedstraw|sprawl|linear|0.5|D|green||star|white|7-8|1|1.2|2
 Cruciata laevipes|crosswort, smooth bedstraw|clump|oval|0.8|D|lime||star|yellow|4-6|1|1|2|||native-eu native-as z5-8
 Cruciata glabra|smooth crosswort, slender crosswort|mat|oval|0.7|D|lime||star|yellow|4-6|0.6|1|1|||shade native-eu native-as z5-8
 Asperula arvensis|blue woodruff, blue field madder|leafy|linear|1|D|green||ball|blue|4-7|0.7|0.5|1.6|||native-eu native-as native-af z5-9
-Knautia integrifolia|annual knautia, whole-leaved scabious|leafy|pinnate|5|D|green||flat|lavender|5-7|2|0.8|3|||native-eu native-as z7-10
-Scabiosa canescens|grey scabious, fragrant scabious|clump|pinnate|3|D|grey||flat|blue|7-9|1.2|0.8|2|||native-eu z5-8
+Knautia integrifolia|annual knautia, whole-leaved scabious|leafy|pinnate|5|D|green||head|lavender|5-7|2|0.8|3|||native-eu native-as z7-10
+Scabiosa canescens|grey scabious, fragrant scabious|clump|pinnate|3|D|grey||head|blue|7-9|1.2|0.8|2|||native-eu z5-8
 Lomelosia stellata|starflower pincushions, starflower scabious, paper moon scabious, drumstick scabious, Scabiosa stellata|leafy|pinnate|4|D|green||globe|blue|6-9|1.5|0.9|2.5|||cutflower native-eu native-af z4-10
 Lomelosia stellata 'Ping Pong'|Ping Pong starflower pincushions, scabiosa Ping Pong|leafy|pinnate|5|D|green||globe|white|6-9|1.7|0.9|2.3|||cutflower native-eu native-af z4-10
 Valeriana dioica|marsh valerian, woods valerian|clump|oval|1.5|D|green||flat|pink|5-6|0.9|0.8|1.4|||water native-eu z4-7
@@ -3310,22 +3310,22 @@ Carduus pycnocephalus|Italian thistle, plymouth thistle|leafy|pinnate|4|D|grey||
 Helianthus bolanderi|serpentine sunflower, Bolander's sunflower|leafy|lance|4|D|green||daisy|yellow|6-10|2.7|1.2|4|||native-na z8-10
 Liatris glandulosa|glandular blazing star, sticky blazing star|clump|linear|4|D|green||spike|purple|8-10|1.7|0.7|2.5|||native-na z6-8
 Symphyotrichum robynsianum|Robyns' aster, long-leaved bog aster|leafy|linear|5|D|green||daisy|violet|8-10|2.3|1.3|4|||water native-na z3-5
-Chionochloa macra|slim-leaved snow tussock, alpine snow tussock|clump|linear|24|E|green||panicle|cream|12-2|1.7|1.7|2.7|||z7-9
-Chionochloa pallens|midribbed snow tussock, mid-ribbed snow grass|clump|linear|30|E|light||panicle|cream|12-2|2.3|2.7|4|||z7-9
-Astrebla pectinata|barley Mitchell grass|clump|linear|8|S|grey|yellow|spike|gold|1-6|2|1.5|3.3|||native-au z9-11
-Astrebla lappacea|curly Mitchell grass|clump|linear|9|S|grey|yellow|spike|gold|1-6|2|1.7|3.3|||native-au z8-11
-Triodia basedowii|lobed spinifex, hard spinifex, buck spinifex|mound|needle|9|E|grey||panicle|gold|1-6|1.3|4|2.5|||native-au z9-11
-Triodia pungens|soft spinifex, gummy spinifex|mound|needle|9|E|green||panicle|gold|1-6|2|3.5|4|||native-au z9-11
-Triodia irritans|porcupine grass, spinifex|mound|needle|8|E|grey||panicle|gold|9-12|1.7|3|3.3|||native-au z8-11
-Austrostipa elegantissima|feather spear-grass, elegant spear grass|clump|linear|5|E|green||plume|silver|9-1|2.5|2|5|||cutflower native-au z8-11
-Austrostipa nodosa|knotty spear-grass|clump|linear|9|E|green||panicle|cream|9-1|2|1|3|||native-au z8-11
-Rytidosperma racemosum|wallaby grass, clustered wallaby grass, slender wallaby grass|clump|linear|7|E|green||spike|cream|10-2|1.2|0.7|2|||lawn native-au z8-11
-Rytidosperma setaceum|bristly wallaby grass, small-flowered wallaby grass|clump|linear|5|E|green||spike|cream|9-1|1|0.5|1.7|||native-au z8-10
-Zygochloa paradoxa|sandhill canegrass|cane|linear|3|E|blue||head|cream|1-12|4|4|6|||native-au z9-11
-Thyridolepis mitchelliana|mulga Mitchell grass, window mulga grass|clump|linear|5|E|green||spike|cream|1-6|1|0.7|1.5|||native-au z9-11
-Bothriochloa saccharoides|silver bluestem, plumed beardgrass, silver beardgrass|clump|linear|8|D|blue|bronze|plume|silver|7-10|2|1.2|3.3|||native-na native-sa z6-10
-Bothriochloa pertusa|Indian bluegrass, hurricane grass, pitted beardgrass, Seymour bluegrass|turf|linear|5|S|green|bronze|head|purple|7-11|1|2|2.5|||lawn groundcover native-as native-af z9-11
-Themeda quadrivalvis|grader grass, habana oat grass|clump|linear|12|D|green|orange|panicle|orange|3-6|3.5|1.2|6|||native-as z9-11
-Tenaxia disticha|mountain wire grass, broom grass, Merxmuellera disticha|clump|needle|9|E|grey||spike|cream|11-2|1.2|1|2|||native-af z8-10
-Capeochloa cincta|Cape matjiesgras, vlei grass, Merxmuellera cincta|clump|linear|26|E|green||plume|cream|9-12|3.5|3|6|||water native-af z8-10
-Stipagrostis plumosa|feathery three-awn, plumed desert grass|clump|linear|6|E|grey||plume|silver|2-5|1.2|0.8|2|||native-af native-as z9-11
+Chionochloa macra|slim-leaved snow tussock, alpine snow tussock|clump|blade|24|E|green||panicle|cream|12-2|1.7|1.7|2.7|||z7-9
+Chionochloa pallens|midribbed snow tussock, mid-ribbed snow grass|clump|blade|30|E|light||panicle|cream|12-2|2.3|2.7|4|||z7-9
+Astrebla pectinata|barley Mitchell grass|clump|blade|8|S|grey|yellow|spike|gold|1-6|2|1.5|3.3|||native-au z9-11
+Astrebla lappacea|curly Mitchell grass|clump|blade|9|S|grey|yellow|spike|gold|1-6|2|1.7|3.3|||native-au z8-11
+Triodia basedowii|lobed spinifex, hard spinifex, buck spinifex|fountain|blade|9|E|grey||panicle|gold|1-6|1.3|4|2.5|||native-au z9-11
+Triodia pungens|soft spinifex, gummy spinifex|fountain|blade|9|E|green||panicle|gold|1-6|2|3.5|4|||native-au z9-11
+Triodia irritans|porcupine grass, spinifex|fountain|blade|8|E|grey||panicle|gold|9-12|1.7|3|3.3|||native-au z8-11
+Austrostipa elegantissima|feather spear-grass, elegant spear grass|clump|blade|5|E|green||plume|silver|9-1|2.5|2|5|||cutflower native-au z8-11
+Austrostipa nodosa|knotty spear-grass|clump|blade|9|E|green||panicle|cream|9-1|2|1|3|||native-au z8-11
+Rytidosperma racemosum|wallaby grass, clustered wallaby grass, slender wallaby grass|clump|blade|7|E|green||spike|cream|10-2|1.2|0.7|2|||lawn native-au z8-11
+Rytidosperma setaceum|bristly wallaby grass, small-flowered wallaby grass|clump|blade|5|E|green||spike|cream|9-1|1|0.5|1.7|||native-au z8-10
+Zygochloa paradoxa|sandhill canegrass|cane|blade|3|E|blue||head|cream|1-12|4|4|6|||native-au z9-11
+Thyridolepis mitchelliana|mulga Mitchell grass, window mulga grass|clump|blade|5|E|green||spike|cream|1-6|1|0.7|1.5|||native-au z9-11
+Bothriochloa saccharoides|silver bluestem, plumed beardgrass, silver beardgrass|clump|blade|8|D|blue|bronze|plume|silver|7-10|2|1.2|3.3|||native-na native-sa z6-10
+Bothriochloa pertusa|Indian bluegrass, hurricane grass, pitted beardgrass, Seymour bluegrass|turf|blade|5|S|green|bronze|head|purple|7-11|1|2|2.5|||lawn groundcover native-as native-af z9-11
+Themeda quadrivalvis|grader grass, habana oat grass|clump|blade|12|D|green|orange|panicle|orange|3-6|3.5|1.2|6|||native-as z9-11
+Tenaxia disticha|mountain wire grass, broom grass, Merxmuellera disticha|clump|blade|9|E|grey||spike|cream|11-2|1.2|1|2|||native-af z8-10
+Capeochloa cincta|Cape matjiesgras, vlei grass, Merxmuellera cincta|clump|blade|26|E|green||plume|cream|9-12|3.5|3|6|||water native-af z8-10
+Stipagrostis plumosa|feathery three-awn, plumed desert grass|clump|blade|6|E|grey||plume|silver|2-5|1.2|0.8|2|||native-af native-as z9-11

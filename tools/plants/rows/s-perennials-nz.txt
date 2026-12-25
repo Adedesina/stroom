@@ -68,7 +68,7 @@ Heuchera 'Caramel'|Caramel coral bells, heuchera|clump|maple|4|E|gold||panicle|c
 Heuchera 'Lime Rickey'|Lime Rickey coral bells, heuchera|clump|round|3.5|E|lime||panicle|white|6-7|1.5|1.4|1.75|||shade pot groundcover z4-9
 Heuchera 'Plum Pudding'|Plum Pudding coral bells, heuchera|clump|round|3.5|E|purple||panicle|white|6-7|1.75|1.4|2|||shade pot groundcover z4-9
 Heuchera 'Marmalade'|Marmalade coral bells, heuchera|clump|maple|4|E|bronze||panicle|cream|6-7|1.5|1.5|1.75|||shade pot groundcover z4-9
-Heuchera 'Autumn Bride'|Autumn Bride coral bells, hairy alumroot, Heuchera villosa Autumn Bride|clump|maple|6|E|light||panicle|white|8-9|2.25|2|2.75|||shade pot groundcover native-na z4-9
+Heuchera villosa 'Autumn Bride'|Autumn Bride coral bells, hairy alumroot, Heuchera villosa Autumn Bride|clump|maple|6|E|light||panicle|white|8-9|2.25|2|2.75|||shade pot groundcover native-na z4-9
 × Heucherella 'Sweet Tea'|Sweet Tea foamy bells, heucherella|clump|maple|5|E|bronze||spike|white|6-7|1.9|2|2.25|||shade pot groundcover z4-9
 Helleborus × hybridus|Lenten rose, hybrid hellebore, oriental hellebore|petiole|hand|10|E|dark||cup|pink|2-4|1.4|1.75|1.75|||shade toxic z4-9
 Helleborus niger|Christmas rose, black hellebore|petiole|hand|9|E|dark||cup|white|12-3|0.9|1.4|1|||shade toxic native-eu medicinal pot z3-8
@@ -188,7 +188,7 @@ Lamprocapnos spectabilis|bleeding heart, Asian bleeding heart, lady in the bath,
 Lamprocapnos spectabilis 'Alba'|white bleeding heart, Dicentra spectabilis Alba|clump|cut|12|D|green|yellow|bell|white|4-6|2.25|2.25|2.75|||shade cutflower toxic native-as z3-8
 Lathyrus vernus|spring vetchling, spring pea, spring vetch|clump|pinnate|4|D|green||pea|purple|4-5|1.1|1.25|1.25|||toxic shade native-eu z4-8
 Lathyrus latifolius|perennial sweet pea, everlasting pea, perennial peavine|vine|lance|5|D|blue||pea|rose|6-9|6|3|8|||toxic cutflower native-eu z4-9
-Ligularia 'The Rocket'|The Rocket ligularia, leopard plant|petiole|maple|11|D|dark||spike|yellow|7-8|4.5|3.25|6|||shade water native-as z4-8
+Ligularia 'The Rocket'|The Rocket ligularia, leopard plant|petiole|heart|11|D|dark||spike|yellow|7-8|4.5|3.25|6|||shade water native-as z4-8
 Ligularia dentata|summer ragwort, leopard plant, golden groundsel, Ligularia clivorum|petiole|round|13|D|dark||daisy|orange|7-9|3.5|3.25|4|||shade water native-as z4-8
 Ligularia dentata 'Desdemona'|Desdemona ligularia, leopard plant|petiole|round|12|D|bronze||daisy|orange|7-9|3.25|3|4|||shade water native-as z4-8
 Linaria purpurea|purple toadflax|leafy|linear|1.5|D|grey||spike|violet|6-9|2.5|1|3|||cutflower native-eu z5-8
@@ -250,7 +250,7 @@ Sanguisorba canadensis|Canadian burnet, American burnet, white burnet|clump|pinn
 Saponaria officinalis|soapwort, bouncing Bet, wild sweet William, common soapwort|leafy|lance|3|D|green||star|pink|6-9|2.25|2|2.75|||herb medicinal native-eu toxic z3-8
 Saponaria ocymoides|rock soapwort, tumbling Ted|mat|oval|1|S|green||star|pink|5-7|0.6|1.75|0.7|||groundcover wall native-eu z3-8
 Saxifraga × arendsii|mossy saxifrage, Arends' saxifrage|mat|cut|0.7|E|green||star|pink|4-5|0.5|1|0.6|||wall groundcover z4-7
-Saxifraga × urbium|London pride, St Patrick's cabbage, whimsey, Aureopunctata|rosette|spoon|2|E|dark||panicle|pink|5-6|0.9|1.25|1|||shade groundcover z5-8
+Saxifraga × urbium|London pride, St Patrick's cabbage, whimsey|rosette|spoon|2|E|dark||panicle|pink|5-6|0.9|1.25|1|||shade groundcover z5-8
 Saxifraga stolonifera|strawberry saxifrage, strawberry begonia, mother of thousands, creeping saxifrage|mat|round|3|E|striped||star|white|5-7|1|1.4|1.25|||shade groundcover pot indoor native-as z6-9
 Scabiosa columbaria|pincushion flower, small scabious, dove pincushions|clump|cut|4|S|grey||head|lavender|5-10|1.75|1.4|2.25|||cutflower native-eu z4-8
 Scabiosa columbaria 'Butterfly Blue'|Butterfly Blue pincushion flower, scabious|clump|cut|4|S|grey||head|lavender|5-10|1.1|1.25|1.25|||cutflower z3-9
@@ -268,7 +268,6 @@ Silphium laciniatum|compass plant, prairie compass plant, rosinweed|clump|pinnat
 Silphium terebinthinaceum|prairie dock, prairie rosinweed|clump|heart|20|D|grey||daisy|yellow|7-9|6|2.5|9|||native-na z4-8
 Sisyrinchium angustifolium|narrowleaf blue-eyed grass, blue-eyed grass|clump|blade|9|S|green||star|violet|5-7|0.9|0.8|1.1|||native-na wall z4-9
 Stachys byzantina|lamb's ears, lamb's-ear, woolly betony, Stachys lanata|mat|oval|4.5|S|silver||spike|pink|6-8|1.25|1.5|1.5|||groundcover native-as z4-8
-Stachys byzantina 'Helene von Stein'|Big Ears lamb's ears, Helene von Stein, Helen von Stein|mat|oval|7|S|silver||spike|pink|6-8|1.1|2|1.25|||groundcover native-as z4-8
 Betonica officinalis 'Hummelo'|Hummelo betony, Stachys Hummelo, Stachys officinalis Hummelo, Stachys monieri Hummelo|clump|oval|4|S|green||spike|magenta|6-8|1.6|1.5|2|||cutflower z4-8
 Stokesia laevis|Stokes' aster, stokesia, cornflower aster|clump|lance|7|S|dark||daisy|lavender|6-8|1.4|1.4|1.75|||cutflower native-na z5-9
 Stokesia laevis 'Peachie's Pick'|Peachie's Pick Stokes' aster|clump|lance|7|S|dark||daisy|lavender|6-8|1.4|1.5|1.75|||cutflower native-na z5-9
@@ -559,7 +558,7 @@ Salvia verticillata|whorled clary, lilac sage|clump|heart|4|D|green||spike|laven
 Salvia verticillata 'White Rain'|White Rain salvia|clump|heart|4|D|green||spike|white|6-9|1.75|2|2|||cutflower native-eu z5-8
 Salvia verticillata 'Hannay's Blue'|Hannay's Blue salvia|clump|heart|4|D|green||spike|violet|6-9|1.5|1.75|1.75|||cutflower native-eu z5-8
 Salvia yangii 'Little Spire'|Little Spire Russian sage, Perovskia Little Spire|upright|cut|2|D|grey||spike|lavender|7-10|2.25|2|2.75|medium|pale|cutflower native-as z4-9
-Salvia yangii 'Lacey Blue'|Lacey Blue Russian sage, Perovskia Lisslitt|upright|cut|2|D|grey||spike|lavender|7-10|1.75|2|2|medium|pale|cutflower native-as z4-9
+Salvia yangii 'Lacey Blue'|Lacey Blue Russian sage, Lisslitt, Perovskia Lisslitt|upright|cut|2|D|grey||spike|lavender|7-10|1.75|2|2|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Denim 'n Lace'|Denim 'n Lace Russian sage, Perovskia Denim 'n Lace|upright|cut|2|D|grey||spike|lavender|7-10|2.5|3|3|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Crazy Blue'|Crazy Blue Russian sage, Perovskia Crazy Blue|upright|cut|2|D|grey||spike|lavender|7-10|1.75|1.75|2|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Filigran'|Filigran Russian sage, Perovskia Filigran|upright|cut|2|D|grey||spike|lavender|7-10|3.5|3|4|medium|pale|cutflower native-as z4-9
@@ -580,8 +579,8 @@ Salvia 'Love and Wishes'|Love and Wishes salvia|leafy|oval|3|D|green||spike|purp
 Salvia 'Ember's Wish'|Ember's Wish salvia|leafy|oval|3|D|green||spike|red|6-11|3.5|3|4|||z9-11
 Salvia 'Phyllis Fancy'|Phyllis Fancy salvia|leafy|lance|5|D|green||spike|lavender|8-11|5|4|6|||z8-10
 Salvia 'Waverly'|Waverly salvia|leafy|lance|4|D|green||spike|white|7-11|4|3.5|5|||z8-10
-Salvia 'Royal Bumble'|Royal Bumble salvia|bush|oval|1.5|S|green||spike|red|6-10|2.5|2.5|3|medium|brown|z7-10
-Salvia 'Nachtvlinder'|Nachtvlinder salvia|bush|oval|1.2|S|green||spike|purple|6-10|2.5|2.5|3|medium|brown|z7-10
+Salvia microphylla 'Royal Bumble'|Royal Bumble salvia|bush|oval|1.5|S|green||spike|red|6-10|2.5|2.5|3|medium|brown|z7-10
+Salvia × jamensis 'Nachtvlinder'|Nachtvlinder salvia|bush|oval|1.2|S|green||spike|purple|6-10|2.5|2.5|3|medium|brown|z7-10
 Salvia 'Big Blue'|Big Blue salvia|leafy|lance|3|D|green||spike|violet|6-10|2.5|2|3|||z8-10
 Salvia farinacea|mealy sage, mealycup sage, blue salvia|leafy|lance|3|D|green||spike|violet|5-10|2.25|1.5|2.75|||native-na cutflower z8-10
 Salvia farinacea 'Victoria Blue'|Victoria Blue salvia|leafy|lance|3|D|green||spike|violet|5-10|1.5|1.25|1.75|||native-na cutflower pot z8-10
@@ -950,7 +949,7 @@ Heuchera 'Dale's Strain'|Dale's Strain coral bells, Heuchera americana Dale's St
 Heuchera 'Tiramisu'|Tiramisu coral bells|clump|maple|3.5|E|gold||panicle|cream|6-7|1.3|1.2|1.5|||shade pot groundcover z4-9
 Heuchera 'Mocha'|Mocha coral bells|clump|maple|5.5|E|bronze||panicle|cream|6-7|1.7|1.9|2|||shade pot groundcover z4-9
 Heuchera 'Brownies'|Brownies coral bells|clump|maple|6|E|bronze||panicle|cream|6-7|2|1.9|2.5|||shade pot groundcover z4-9
-Heuchera 'Bronze Wave'|Bronze Wave coral bells|clump|maple|6|E|bronze||panicle|white|7-9|2|2|2.5|||shade pot groundcover z4-9
+Heuchera villosa 'Bronze Wave'|Bronze Wave coral bells|clump|maple|6|E|bronze||panicle|white|7-9|2|2|2.5|||shade pot groundcover z4-9
 Heuchera 'Molly Bush'|Molly Bush coral bells|clump|maple|5|E|purple||panicle|white|6-7|1.9|1.6|2.25|||shade pot groundcover z4-9
 Heuchera 'Cajun Fire'|Cajun Fire coral bells|clump|maple|4|E|red||panicle|white|7-8|1.4|1.4|1.75|||shade pot groundcover z4-9
 Heuchera 'Big Top Bronze'|Big Top Bronze coral bells|clump|maple|5|E|bronze||panicle|cream|6-7|2|1.6|2.5|||shade pot groundcover z4-9
@@ -1064,7 +1063,6 @@ Phlox paniculata 'Franz Schubert'|Franz Schubert garden phlox|leafy|lance|4|D|gr
 Phlox paniculata 'Starfire'|Starfire garden phlox|leafy|lance|4|D|green||panicle|red|7-9|2.75|2|3.5|||cutflower native-na z4-8
 Phlox paniculata 'Orange Perfection'|Orange Perfection garden phlox|leafy|lance|4|D|green||panicle|orange|7-9|2.75|2|3.5|||cutflower native-na z4-8
 Phlox paniculata 'Prince of Orange'|Prince of Orange garden phlox|leafy|lance|4|D|green||panicle|orange|7-9|2.75|2|3.5|||cutflower native-na z4-8
-Phlox paniculata 'Nicky'|Nicky garden phlox, Düsterlohe|leafy|lance|4|D|green||panicle|magenta|7-9|3.25|2|4|||cutflower native-na z4-8
 Phlox paniculata 'Laura'|Laura garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|2.75|2|3.5|||cutflower native-na z4-8
 Phlox paniculata 'Nora Leigh'|variegated garden phlox, Nora Leigh|leafy|lance|4|D|variegated||panicle|white|7-9|2.5|1.75|3|||cutflower native-na z4-8
 Phlox paniculata 'Harlequin'|Harlequin garden phlox, variegated phlox|leafy|lance|4|D|variegated||panicle|purple|7-9|2.75|1.75|3.5|||cutflower native-na z4-8
@@ -1087,7 +1085,7 @@ Phlox paniculata 'Shortwood'|Shortwood garden phlox|leafy|lance|4|D|green||panic
 Phlox paniculata 'Windsor'|Windsor garden phlox|leafy|lance|4|D|green||panicle|apricot|7-9|2.5|2|3|||cutflower native-na z4-8
 Phlox paniculata 'Aida'|Aida garden phlox|leafy|lance|4|D|green||panicle|magenta|7-9|2.75|2|3.5|||cutflower native-na z4-8
 Phlox paniculata 'The King'|The King garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|2.5|2|3|||cutflower native-na z4-8
-Phlox paniculata 'Düsterlohe'|Düsterlohe garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|3.25|2|4|||cutflower native-na z4-8
+Phlox paniculata 'Düsterlohe'|Nicky garden phlox, Düsterlohe garden phlox|leafy|lance|4|D|green||panicle|magenta|7-9|3.25|2|4|||cutflower native-na z4-8
 Phlox paniculata 'Miss Pepper'|Miss Pepper garden phlox|leafy|lance|4|D|green||panicle|pink|7-9|2.75|2|3.5|||cutflower native-na z4-8
 Phlox paniculata 'Junior Dance'|Junior Dance garden phlox|leafy|lance|4|D|green||panicle|apricot|7-9|1.6|1.5|2|||cutflower native-na z4-8
 Phlox paniculata 'Junior Dream'|Junior Dream garden phlox|leafy|lance|4|D|green||panicle|purple|7-9|1.8|1.5|2.25|||cutflower native-na z4-8
@@ -1256,10 +1254,10 @@ Hylotelephium 'Maestro'|Maestro sedum, Sedum Maestro|leafy|thick|3|D|purple|yell
 Hylotelephium 'Lemonjade'|Lemonjade sedum, Sedum Lemonjade|leafy|thick|2.5|D|grey|yellow|flat|yellow|8-10|1.3|1.75|1.5|||cutflower z3-9
 Hylotelephium 'Cherry Truffle'|Cherry Truffle sedum, Sedum Cherry Truffle|leafy|thick|2|D|purple|yellow|flat|rose|8-10|1.1|1.5|1.25|||cutflower z3-9
 Hylotelephium 'Dazzleberry'|Dazzleberry sedum, SunSparkler|leafy|thick|1.25|D|blue|yellow|flat|rose|7-9|0.6|1.4|0.7|||cutflower groundcover z3-9
-Hylotelephium 'Cherry Tart'|Cherry Tart sedum, SunSparkler|leafy|thick|1.25|D|red|yellow|flat|rose|7-9|0.5|1.4|0.6|||cutflower groundcover z3-9
-Hylotelephium 'Lime Zinger'|Lime Zinger sedum, SunSparkler|leafy|thick|1.25|D|lime|yellow|flat|pink|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
-Hylotelephium 'Firecracker'|Firecracker sedum, SunSparkler|leafy|thick|1.25|D|red|yellow|flat|pink|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
-Hylotelephium 'Wildfire'|Wildfire sedum, SunSparkler|leafy|thick|1.25|D|red|yellow|flat|rose|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Cherry Tart'|Cherry Tart sedum, SunSparkler|mat|thick|1.25|D|red|yellow|flat|rose|7-9|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Lime Zinger'|Lime Zinger sedum, SunSparkler|mat|thick|1.25|D|lime|yellow|flat|pink|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Firecracker'|Firecracker sedum, SunSparkler|mat|thick|1.25|D|red|yellow|flat|pink|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
+Hylotelephium 'Wildfire'|Wildfire sedum, SunSparkler|mat|thick|1.25|D|red|yellow|flat|rose|8-10|0.5|1.4|0.6|||cutflower groundcover z3-9
 Hylotelephium 'Blue Pearl'|Blue Pearl sedum, SunSparkler|leafy|thick|1.25|D|blue|yellow|flat|pink|8-10|0.6|1.4|0.7|||cutflower groundcover z3-9
 Hylotelephium maximum|great stonecrop, large orpine, Sedum telephium subsp. maximum|leafy|thick|4|D|grey|yellow|flat|cream|8-9|2|1.5|2.5|||cutflower native-eu z3-9
 Hylotelephium maximum subsp. ruprechtii|Ruprecht's stonecrop, Sedum telephium subsp. ruprechtii|leafy|thick|2.5|D|blue|yellow|flat|cream|7-9|1|1.25|1.25|||cutflower native-eu z3-9
@@ -1298,7 +1296,7 @@ Petrosedum ochroleucum|European stonecrop, Sedum ochroleucum|mat|needle|0.6|E|gr
 Petrosedum montanum|mountain stonecrop, Sedum montanum|mat|needle|0.5|E|green||star|yellow|6-7|0.5|1.25|0.6|||groundcover roof wall pot native-eu z4-9
 Sedum acre 'Aureum'|golden wall-pepper, yellow goldmoss stonecrop|mat|thick|0.2|E|gold||star|yellow|6-7|0.2|1.1|0.2|||groundcover roof wall pot native-eu z3-9
 Sedum acre 'Golden Queen'|Golden Queen sedum, stonecrop|mat|thick|0.2|E|gold||star|yellow|6-7|0.2|1.1|0.2|||groundcover roof wall pot native-eu z3-9
-Sedum album 'Coral Carpet'|Coral Carpet sedum, stonecrop, Murale|mat|thick|0.4|E|bronze||star|white|6-7|0.3|1.5|0.4|||groundcover roof wall pot native-eu z3-9
+Sedum album 'Coral Carpet'|Coral Carpet sedum, stonecrop, |mat|thick|0.4|E|bronze||star|white|6-7|0.3|1.5|0.4|||groundcover roof wall pot native-eu z3-9
 Sedum album 'Murale'|Murale sedum, stonecrop|mat|thick|0.4|E|bronze||star|pink|6-7|0.35|1.5|0.4|||groundcover roof wall pot native-eu z3-9
 Sedum ternatum|woodland stonecrop, wild stonecrop, three-leaved stonecrop|mat|round|0.7|E|green||star|white|4-5|0.4|1.25|0.5|||shade groundcover native-na z4-9
 Sedum ternatum 'Larinem Park'|Larinem Park sedum, stonecrop|mat|round|0.8|E|green||star|white|4-5|0.4|1.25|0.5|||shade groundcover native-na z4-9
@@ -1394,10 +1392,10 @@ Veronicastrum virginicum 'Apollo'|Apollo Culver's root|leafy|lance|5|D|green|yel
 Veronicastrum virginicum 'Temptation'|Temptation Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|4.5|2|5.5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Erica'|Erica Culver's root|leafy|lance|5|D|green|yellow|spike|pink|7-8|3.75|1.75|4.5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Pink Glow'|Pink Glow Culver's root, Roseum|leafy|lance|5|D|green|yellow|spike|pink|7-8|4.5|2|5.5|||cutflower native-na z3-8
-Veronicastrum virginicum 'Adoration'|Adoration Culver's root|leafy|lance|5|D|green|yellow|spike|purple|7-8|4.5|2|5.5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Adoration'|Adoration Culver's root|leafy|lance|5|D|green|yellow|spike|purple|7-8|4.75|2|5.5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Cupid'|Cupid Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|2.75|1.75|3.5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Diane'|Diane Culver's root|leafy|lance|5|D|green|yellow|spike|white|7-8|3.75|2|4.5|||cutflower native-na z3-8
-Veronicastrum virginicum 'Red Arrows'|Red Arrows Culver's root|leafy|lance|5|D|green|yellow|spike|purple|7-8|3.25|1.75|4|||cutflower native-na z3-8
+Veronicastrum virginicum 'Red Arrows'|Red Arrows Culver's root|leafy|lance|5|D|green|yellow|spike|purple|7-8|3.75|1.75|4.25|||cutflower native-na z3-8
 Veronicastrum sibiricum|Siberian veronicastrum, Siberian Culver's root|leafy|lance|6|D|green|yellow|spike|violet|7-8|4|2|5.5|||cutflower native-as z3-8
 Leucanthemum × superbum 'Snowcap'|Snowcap Shasta daisy|clump|lance|4|S|dark||daisy|white|6-9|1.2|1.25|1.5|||cutflower z5-9
 Leucanthemum × superbum 'Snow Lady'|Snow Lady Shasta daisy|clump|lance|3.5|S|dark||daisy|white|6-9|0.9|1|1|||cutflower z5-9
@@ -1768,7 +1766,7 @@ Bistorta amplexicaulis 'Fat Domino'|Fat Domino persicaria, Persicaria amplexicau
 Bistorta amplexicaulis 'Alba'|white persicaria, white mountain fleeceflower, Persicaria amplexicaulis Alba|leafy|heart|6|D|green||spike|white|7-10|3.75|4|4.5|||cutflower native-as z5-8
 Bistorta amplexicaulis 'Rosea'|pink persicaria, Persicaria amplexicaulis Rosea|leafy|heart|6|D|green||spike|pink|7-10|4|4|5|||cutflower native-as z5-8
 Bistorta amplexicaulis 'Golden Arrow'|Golden Arrow persicaria, Persicaria amplexicaulis Golden Arrow|leafy|heart|6|D|gold||spike|red|7-10|2.75|2.5|3.5|||cutflower native-as z5-8
-Bistorta amplexicaulis 'Orange Field'|Orange Field persicaria, Orangofield, Persicaria amplexicaulis Orange Field|leafy|heart|6|D|green||spike|orange|7-10|3.5|3|4|||cutflower native-as z5-8
+Bistorta amplexicaulis 'Orangofield'|Orange Field persicaria, Orangofield, Persicaria amplexicaulis Orange Field|leafy|heart|6|D|green||spike|orange|7-10|3.5|3|4|||cutflower native-as z5-8
 Bistorta amplexicaulis 'Pink Elephant'|Pink Elephant persicaria, Persicaria amplexicaulis Pink Elephant|leafy|heart|4|D|green||spike|pink|7-10|1.75|2|2|||cutflower native-as z5-8
 Bistorta amplexicaulis 'JS Caliente'|JS Caliente persicaria, Persicaria amplexicaulis JS Caliente|leafy|heart|6|D|green||spike|red|7-10|3.25|3|4|||cutflower native-as z5-8
 Bistorta amplexicaulis 'White Eastfield'|White Eastfield persicaria, Persicaria amplexicaulis White Eastfield|leafy|heart|6|D|green||spike|white|7-10|3.25|3|4|||cutflower native-as z5-8
@@ -1786,7 +1784,7 @@ Bistorta macrophylla|large-leaved bistort, Persicaria macrophylla|clump|lance|6|
 Bistorta milletii|Millet's bistort, Persicaria milletii|clump|lance|7|D|green|bronze|spike|crimson|6-9|1.5|1.25|1.75|||native-as z5-8
 Persicaria microcephala 'Silver Dragon'|Silver Dragon persicaria|leafy|heart|5|D|silver||panicle|white|8-10|2.25|3|2.75|||native-as z5-9
 Persicaria microcephala 'Chocolate Dragon'|Chocolate Dragon persicaria|leafy|heart|5|D|bronze||panicle|white|8-10|2.5|3|3|||native-as z5-9
-Persicaria 'Purple Fantasy'|Purple Fantasy persicaria, Persicaria runcinata Purple Fantasy|leafy|arrow|3.5|D|purple||panicle|white|7-9|1.5|2.5|1.75|||native-as z5-9
+Persicaria runcinata 'Purple Fantasy'|Purple Fantasy persicaria, Persicaria runcinata Purple Fantasy|leafy|arrow|3.5|D|purple||panicle|white|7-9|1.5|2.5|1.75|||native-as z5-9
 Persicaria virginiana|jumpseed, Virginia knotweed, woodland knotweed, Tovara virginiana|leafy|oval|5|D|green||spike|white|7-9|2.25|2|2.75|||shade native-na z4-8
 Persicaria virginiana 'Painter's Palette'|Painter's Palette persicaria, tovara|leafy|oval|5|D|variegated||spike|red|8-10|2.25|2.5|2.75|||shade z4-8
 Persicaria virginiana 'Lance Corporal'|Lance Corporal persicaria, tovara|leafy|oval|5|D|lime||spike|red|8-10|2.25|2.5|2.75|||shade z4-8
@@ -1855,7 +1853,7 @@ Symphyotrichum 'Vasterival'|Vasterival aster|leafy|lance|3|D|green||daisy|pink|9
 Symphyotrichum 'Wood's Blue'|Wood's Blue aster|leafy|lance|2|D|green||daisy|violet|8-10|1.1|1.5|1.25|||native-na z4-8
 Symphyotrichum 'Wood's Pink'|Wood's Pink aster|leafy|lance|2|D|green||daisy|pink|8-10|1.1|1.5|1.25|||native-na z4-8
 Symphyotrichum 'Wood's Purple'|Wood's Purple aster|leafy|lance|2|D|green||daisy|purple|8-10|1.1|1.5|1.25|||native-na z4-8
-Symphyotrichum 'Kickin Lilac Blue'|Kickin Lilac Blue aster|leafy|lance|2|D|green||daisy|violet|8-10|1.75|2.5|2|||native-na z4-8
+Symphyotrichum 'Kickin Lilac Blue'|Kickin Lilac Blue aster|leafy|lance|2|D|green||daisy|violet|8-10|2.4|2.4|2.75|||native-na z4-8
 Symphyotrichum turbinellum|prairie aster, smooth violet prairie aster, Aster turbinellus|leafy|lance|3|D|green||daisy|violet|9-11|3.25|2.5|4|||native-na z5-8
 Symphyotrichum pilosum var. pringlei 'Monte Cassino'|Monte Cassino aster, September flower, Aster ericoides Monte Cassino|leafy|linear|2|D|green||daisy|white|9-10|3.25|2.25|4|||native-na cutflower z4-8
 Symphyotrichum pilosum|hairy white oldfield aster, frost aster|leafy|linear|3|D|green||daisy|white|9-11|3|2|3.5|||native-na z4-8
@@ -1918,7 +1916,7 @@ Solidago 'Queenie'|Queenie goldenrod, Golden Thumb|leafy|lance|1.5|D|gold||plume
 Solidago 'Ledsham'|Ledsham goldenrod|leafy|lance|4|D|green||plume|yellow|7-9|2.75|1.75|3.5|||cutflower native-na z4-8
 Solidago 'Solar Cascade'|Solar Cascade goldenrod, Short's goldenrod|leafy|lance|3|D|dark||spike|gold|8-10|2.25|2.5|2.75|||cutflower native-na z5-8
 Solidago 'Golden Wings'|Golden Wings goldenrod|leafy|lance|5|D|green||plume|gold|9-10|5|2.5|6|||cutflower native-na z4-8
-Oenothera lindheimeri 'Passionate Rainbow'|Passionate Rainbow gaura, Passionate Blush|clump|lance|2|D|variegated||star|pink|5-10|2|2|2.5|||native-na z5-9
+Oenothera lindheimeri 'Passionate Rainbow'|Passionate Rainbow gaura|clump|lance|2|D|variegated||star|pink|5-10|2|2|2.5|||native-na z5-9
 Oenothera lindheimeri 'Crimson Butterflies'|Crimson Butterflies gaura|clump|lance|2|D|purple||star|rose|5-10|1.4|1.75|1.75|||native-na z5-9
 Oenothera lindheimeri 'Rosy Jane'|Rosy Jane gaura|clump|lance|2|D|green||star|pink|5-10|2|2|2.5|||native-na z5-9
 Oenothera lindheimeri 'Corrie's Gold'|Corrie's Gold gaura|clump|lance|2|D|striped||star|white|5-10|2|2|2.5|||native-na z5-9
@@ -1936,7 +1934,7 @@ Oenothera fruticosa 'Summer Solstice'|Summer Solstice sundrops, Sonnenwende|leaf
 Oenothera fruticosa 'Erica Robin'|Erica Robin sundrops|leafy|lance|2.5|D|gold|red|cup|yellow|6-8|1.25|1.25|1.5|||native-na z4-8
 Oenothera fruticosa 'Cold Crick'|Cold Crick sundrops|leafy|lance|1.5|D|green||cup|yellow|6-8|0.9|1.25|1|||native-na z4-8
 Oenothera macrocarpa subsp. incana 'Silver Blade'|Silver Blade evening primrose|sprawl|lance|3|D|silver||cup|yellow|6-9|0.5|1.75|0.6|||native-na wall z4-8
-Oenothera macrocarpa subsp. fremontii 'Shimmer'|Shimmer evening primrose, Comanche Campfire|sprawl|linear|3|D|silver||cup|yellow|6-9|0.8|2|1|||native-na wall z4-8
+Oenothera macrocarpa subsp. fremontii 'Shimmer'|Shimmer evening primrose|sprawl|linear|3|D|silver||cup|yellow|6-9|0.8|2|1|||native-na wall z4-8
 Oenothera macrocarpa subsp. fremontii|Fremont's evening primrose|sprawl|linear|3|D|silver||cup|yellow|6-9|0.7|1.5|0.8|||native-na wall z4-8
 Oenothera speciosa 'Siskiyou'|Siskiyou pink evening primrose, Mexican primrose|leafy|lance|2|D|green||cup|pink|5-9|0.9|1.75|1|||native-na groundcover z5-9
 Oenothera speciosa 'Rosea'|Mexican evening primrose, Oenothera berlandieri|leafy|lance|2|D|green||cup|pink|5-9|1|2|1.25|||native-na groundcover z5-9
@@ -1973,7 +1971,7 @@ Pulmonaria 'Lewis Palmer'|Lewis Palmer lungwort, Highdown|clump|lance|7|S|silver
 Pulmonaria 'Silver Bouquet'|Silver Bouquet lungwort|clump|lance|7|S|silver||bell|violet|3-5|0.8|1.4|1|||shade groundcover z3-8
 Pulmonaria 'High Contrast'|High Contrast lungwort|clump|oval|7|S|silver||bell|pink|3-5|0.9|1.75|1|||shade groundcover z3-8
 Pulmonaria 'Moonshine'|Moonshine lungwort|clump|round|7|S|silver||bell|lavender|3-5|0.9|1.5|1|||shade groundcover z3-8
-Pulmonaria 'Opal'|Opal lungwort, Ocupol|clump|oval|7|S|silver||bell|lavender|3-5|0.8|1.4|1|||shade groundcover z3-8
+Pulmonaria 'Ocupol'|Opal lungwort, Ocupol|clump|oval|7|S|silver||bell|blue|3-5|0.8|1.4|1|||shade groundcover z3-8
 Pulmonaria 'Pierre's Pure Pink'|Pierre's Pure Pink lungwort|clump|oval|7|S|silver||bell|pink|3-5|0.8|1.5|1|||shade groundcover z3-8
 Pulmonaria 'Dark Vader'|Dark Vader lungwort|clump|oval|7|S|silver||bell|violet|3-5|1|1.75|1.25|||shade groundcover z3-8
 Pulmonaria 'Shrimps on the Barbie'|Shrimps on the Barbie lungwort|clump|oval|7|S|silver||bell|pink|3-5|1|1.75|1.25|||shade groundcover z3-8
@@ -2017,7 +2015,7 @@ Primula secundiflora|side-flowering primrose|rosette|spoon|8|S|green||bell|magen
 Primula ioessa|smooth-tube primrose|rosette|spoon|7|D|green||bell|lavender|5-7|1|1|1.25|||shade native-as z5-8
 Primula capitata|round-headed Himalayan primrose, purple-flowered primrose|rosette|spoon|5|D|grey||globe|violet|6-9|0.9|0.8|1|||shade native-as z5-8
 Primula juliae|Julia's primrose, purple primrose|mat|round|2.5|S|green||star|magenta|3-5|0.25|0.9|0.3|||shade native-eu z4-8
-Primula × pruhonicensis 'Wanda'|Wanda primrose, Juliana primrose, Primula juliana|mat|spoon|3|S|green||star|magenta|2-5|0.35|0.9|0.4|||shade z4-8
+Primula 'Wanda'|Wanda primrose, Juliana primrose, Primula juliana, Primula × pruhonicensis Wanda|mat|spoon|3|S|green||star|magenta|2-5|0.35|0.9|0.4|||shade z4-8
 Primula × bulleesiana|Bulleesiana hybrid candelabra primula|rosette|spoon|9|D|green||star|mixed|5-7|1.9|1.25|2.25|||shade water z5-8
 Primula auricula|auricula, bear's ear, mountain cowslip|rosette|spoon|4|E|grey||star|yellow|4-5|0.6|0.7|0.7|||native-eu pot wall z3-8
 Primula × pubescens|garden auricula, pubescent primrose, hybrid auricula|rosette|spoon|4|E|grey||star|mixed|4-5|0.6|0.7|0.7|||pot wall z3-8
@@ -2145,7 +2143,7 @@ Plagiorhegma dubium|Asian twinleaf, Chinese twinleaf, Jeffersonia dubia|petiole|
 Aster incisus|Japanese aster, Kalimeris incisa|leafy|lance|2.5|D|green||daisy|lavender|6-10|1.9|2|2.25|||native-as z5-9
 Aster incisus 'Blue Star'|Blue Star Japanese aster, Kalimeris incisa Blue Star|leafy|lance|2.5|D|green||daisy|lavender|6-10|1.4|1.75|1.75|||native-as z5-9
 Aster iinumae 'Hortensis'|double Japanese aster, Kalimeris pinnatifida Hortensis, Oxford orphanage plant|leafy|oak|2|D|green||rose|white|6-10|1.75|1.75|2|||native-as z5-9
-Aster yomena 'Shogun'|variegated Japanese aster, Kalimeris yomena Shogun, Fuji Snow|leafy|lance|2|D|variegated||daisy|lavender|8-10|1.5|1.5|1.75|||native-as z5-9
+Aster yomena 'Fuji Snow'|variegated Japanese aster, Kalimeris yomena Shogun, Fuji Snow|leafy|lance|2|D|variegated||daisy|lavender|8-10|1.5|1.5|1.75|||native-as z5-9
 Aster mongolicus|Mongolian aster, Kalimeris mongolica|leafy|lance|2.5|D|green||daisy|white|6-10|2.75|2|3.5|||native-as z4-8
 Kirengeshoma palmata|yellow wax bells, kirengeshoma, Kirengeshoma koreana|leafy|maple|7|D|green||bell|yellow|8-10|3.25|3|4|||shade native-as z5-8
 Knautia macedonica|Macedonian scabious, crimson scabious, Scabiosa rumelica|clump|oak|5|D|green||head|crimson|6-9|2.25|2|2.75|||cutflower native-eu z5-9
@@ -2180,7 +2178,7 @@ Lathyrus vernus 'Rosenelfe'|Rosenelfe spring vetchling|clump|pinnate|4|D|green||
 Lathyrus aureus|golden pea, golden vetchling|clump|pinnate|6|D|green||pea|orange|5-6|1.9|1.75|2.25|||toxic shade native-eu z5-8
 Lathyrus niger|black pea, black bitter-vetch|clump|pinnate|4|D|green||pea|purple|5-7|1.75|1.5|2|||toxic shade native-eu z4-8
 Lathyrus latifolius 'White Pearl'|white perennial sweet pea, White Pearl|vine|lance|5|D|blue||pea|white|6-9|6|3|7|||toxic cutflower z4-9
-Lathyrus latifolius 'Pink Pearl'|pink perennial sweet pea, Pink Pearl, Rosa Perle|vine|lance|5|D|blue||pea|pink|6-9|6|3|7|||toxic cutflower z4-9
+Lathyrus latifolius 'Rosa Perle'|pink perennial sweet pea, Pink Pearl, Rosa Perle|vine|lance|5|D|blue||pea|pink|6-9|6|3|7|||toxic cutflower z4-9
 Lathyrus grandiflorus|two-flowered everlasting pea, large-flowered sweet pea|vine|oval|3|D|green||pea|magenta|5-7|5|3|6|||toxic native-eu z6-9
 Lathyrus rotundifolius|Persian everlasting pea, round-leaved vetchling|vine|oval|3|D|green||pea|rose|6-8|4.5|2.5|5.5|||toxic native-eu z6-9
 Leontopodium nivale subsp. alpinum|edelweiss, Leontopodium alpinum|clump|lance|1.5|D|silver||star|white|6-8|0.6|0.6|0.7|||wall native-eu z4-7
@@ -2189,7 +2187,7 @@ Leonurus cardiaca|motherwort, lion's ear, throw-wort|leafy|pinoak|4|D|dark||spik
 Leonotis leonurus|lion's tail, wild dagga, lion's ear|bush|lance|4|S|green||globe|orange|8-12|5|4|6.5|fast|brown|native-af medicinal cutflower z8-11
 Lewisia cotyledon|cliff maids, Siskiyou lewisia, lewisia|rosette|spoon|3|E|dark||star|pink|4-6|0.8|0.8|1|||wall pot native-na z5-8
 Lewisia cotyledon 'Sunset Strain'|Sunset Strain lewisia, Sunset Group|rosette|spoon|3|E|dark||star|mixed|4-6|0.8|0.8|1|||wall pot z5-8
-Lewisia 'Little Plum'|Little Plum lewisia|rosette|linear|2.5|E|green||star|purple|4-9|0.5|0.6|0.6|||wall pot z4-8
+Lewisia longipetala 'Little Plum'|Little Plum lewisia|rosette|linear|2.5|E|green||star|purple|4-9|0.5|0.6|0.6|||wall pot z4-8
 Lewisia columbiana|Columbian lewisia|rosette|linear|1.5|E|dark||star|pink|5-7|0.6|0.6|0.7|||wall native-na z5-8
 Lewisia rediviva|bitterroot|rosette|needle|1|D|green||daisy|pink|5-7|0.2|0.4|0.2|||wall native-na z4-7
 Lewisiopsis tweedyi|Tweedy's lewisia, Tweedy's bitterroot, Lewisia tweedyi|rosette|spoon|4|E|green||cup|apricot|4-6|0.6|0.9|0.7|||wall pot native-na z5-8
@@ -2199,7 +2197,7 @@ Libertia peregrinans|spreading New Zealand iris, mikoikoi|clump|blade|14|E|gold|
 Libertia peregrinans 'Gold Leaf'|Gold Leaf libertia|clump|blade|14|E|gold||star|white|5-6|1.25|1.5|1.5|||cutflower native-au z8-10
 Libertia ixioides|New Zealand iris, mikoikoi|clump|blade|16|E|dark||star|white|5-6|1.75|1.75|2|||cutflower native-au z8-10
 Libertia ixioides 'Goldfinger'|Goldfinger libertia|clump|blade|16|E|gold||star|white|5-6|1.75|1.75|2|||cutflower z8-10
-Libertia 'Taupo Blaze'|Taupo Blaze libertia|clump|blade|14|E|red||star|white|5-6|1.5|1.5|1.75|||cutflower z8-10
+Libertia ixioides 'Taupo Blaze'|Taupo Blaze libertia|clump|blade|14|E|red||star|white|5-6|1.5|1.5|1.75|||cutflower z8-10
 Libertia 'Taupo Sunset'|Taupo Sunset libertia|clump|blade|14|E|gold||star|white|5-6|1.6|1.5|2|||cutflower z8-10
 Libertia sessiliflora|blue libertia, Chilean blue iris, Libertia caerulescens|clump|blade|16|E|dark||star|blue|5-6|1.75|1.5|2|||cutflower native-sa z9-10
 Ligularia dentata 'Othello'|Othello ligularia|petiole|round|12|D|bronze||daisy|orange|7-9|3.25|3|4|||shade water native-as z4-8
@@ -2314,7 +2312,7 @@ Lysimachia ephemerum|willow-leaved loosestrife, silver loosestrife, milky looses
 Lysimachia barystachys|Manchurian loosestrife, heavy-spiked loosestrife|leafy|lance|3|D|grey||spike|white|6-8|2|2.5|2.5|||cutflower native-as z4-8
 Lysimachia atropurpurea 'Beaujolais'|Beaujolais loosestrife, burgundy gooseneck|leafy|lance|3|D|silver||spike|crimson|5-9|1.6|1.4|2|||cutflower z4-9
 Lysimachia atropurpurea|purple gooseneck loosestrife, burgundy loosestrife|leafy|lance|3|D|silver||spike|crimson|5-9|1.75|1.5|2|||cutflower native-eu z5-9
-Lysimachia congestiflora|golden globes, dense-flowered loosestrife, Outback Sunset|trail|oval|1.5|S|green||cup|yellow|5-9|0.4|1.5|0.5|||groundcover pot native-as z6-9
+Lysimachia congestiflora|golden globes, dense-flowered loosestrife|trail|oval|1.5|S|green||cup|yellow|5-9|0.4|1.5|0.5|||groundcover pot native-as z6-9
 Lysimachia congestiflora 'Persian Chocolate'|Persian Chocolate loosestrife|mat|oval|1.25|S|purple||cup|yellow|5-8|0.25|1.75|0.3|||groundcover pot z6-9
 Lysimachia paridiformis var. stenophylla|starfruit loosestrife, whorled Chinese loosestrife|leafy|lance|5|E|dark||star|yellow|6-8|1.25|1.25|1.5|||shade native-as z6-9
 Lysimachia vulgaris|garden loosestrife, yellow loosestrife|leafy|lance|4|D|green||panicle|yellow|7-8|3.25|2.5|4|||water native-eu z4-8
@@ -2411,7 +2409,7 @@ Ononis spinosa|spiny restharrow|bush|three|0.8|D|green||pea|pink|6-9|1.5|2|1.75|
 Ononis rotundifolia|round-leaved restharrow|bush|three|1.25|D|green||pea|rose|5-8|1.4|1.25|1.75|medium|brown|native-eu z5-8
 Onosma echioides|yellow-flowered onosma, golden drop|clump|linear|3|E|grey||bell|yellow|5-7|1|1|1.25|||wall native-eu z5-8
 Onosma alborosea|pink and white onosma, golden drop|clump|lance|3|E|silver||bell|white|5-7|0.7|1|0.8|||wall native-as z6-8
-Ophiopogon japonicus 'Nanus'|dwarf mondo grass, Kyoto Dwarf, Gyoku-ryu|clump|blade|3|E|dark||bell|lavender|7-8|0.25|0.5|0.3|||shade groundcover native-as z7-10
+Ophiopogon japonicus 'Gyoku Ryu'|dwarf mondo grass, Kyoto Dwarf, Gyoku-ryu, Nanus|clump|blade|3|E|dark||bell|lavender|7-8|0.25|0.5|0.3|||shade groundcover native-as z7-10
 Ophiopogon planiscapus|big mondo grass, flat-stalked lilyturf|clump|blade|11|E|dark||bell|lavender|7-8|0.8|1.1|1|||shade groundcover native-as z6-10
 Ophiopogon jaburan|white lilyturf, giant mondo grass|clump|blade|22|E|dark||bell|white|7-8|1.75|1.75|2|||shade groundcover native-as z7-10
 Ophiopogon jaburan 'Vittatus'|Aztec grass, variegated giant mondo grass, Argenteovittatus|clump|blade|18|E|variegated||bell|white|7-8|1.5|1.5|1.75|||shade groundcover native-as z7-10
@@ -2439,7 +2437,7 @@ Orthrosanthus multiflorus|morning iris, morning flag|clump|blade|16|E|green||sta
 Orthrosanthus chimboracensis|Mexican blue iris|clump|blade|14|E|green||star|lavender|5-8|1.5|1.25|1.75|||native-na native-sa z8-10
 Dimorphotheca jucunda|hardy African daisy, delightful African daisy, South African daisy, Osteospermum jucundum, Osteospermum barberae|mat|lance|2|E|green||daisy|pink|5-10|0.9|2|1|||groundcover pot native-af z7-10
 Dimorphotheca jucunda 'Blackthorn Seedling'|Blackthorn Seedling osteospermum|mat|lance|2|E|green||daisy|magenta|5-10|0.8|1.75|1|||groundcover pot native-af z7-10
-Dimorphotheca 'Lady Leitrim'|Lady Leitrim osteospermum, African daisy, Osteospermum Lady Leitrim|mat|lance|2|E|green||daisy|pink|5-10|1.1|2|1.25|||groundcover pot native-af z7-10
+Dimorphotheca jucunda 'Lady Leitrim'|Lady Leitrim osteospermum, African daisy, Osteospermum Lady Leitrim|mat|lance|2|E|green||daisy|pink|5-10|1.1|2|1.25|||groundcover pot native-af z7-10
 Dimorphotheca 'Avalanche'|Avalanche osteospermum, Osteospermum Avalanche|mat|lance|2|E|green||daisy|white|5-10|1|1.75|1.25|||groundcover pot native-af z6-10
 Dimorphotheca 'Lavender Mist'|Lavender Mist osteospermum, Osteospermum Lavender Mist|mat|lance|2|E|green||daisy|lavender|5-10|1|1.4|1.25|||groundcover pot native-af z5-9
 Dimorphotheca 'Purple Mountain'|Purple Mountain osteospermum, Osteospermum barberiae var. compactum|mat|lance|2|E|green||daisy|magenta|5-10|0.9|1.1|1|||groundcover pot native-af z5-9
@@ -2531,7 +2529,7 @@ Phygelius 'African Queen'|African Queen Cape fuchsia, Phygelius × rectus|bush|o
 Phygelius 'Moonraker'|Moonraker Cape fuchsia, Phygelius × rectus|bush|oval|3|S|dark||bell|yellow|6-10|3.5|3.5|4|fast|brown|native-af z7-9
 Phygelius 'Pink Elf'|Pink Elf Cape fuchsia, Phygelius × rectus|bush|oval|2|S|dark||bell|pink|6-10|2|2|2.5|fast|brown|native-af z7-9
 Phygelius 'Salmon Leap'|Salmon Leap Cape fuchsia, Phygelius × rectus|bush|oval|3|S|dark||bell|orange|6-10|3.5|3.5|4|fast|brown|native-af z7-9
-Phygelius 'Winchester Fanfare'|Winchester Fanfare Cape fuchsia, Phygelius × rectus|bush|oval|3|S|dark||bell|pink|6-10|3.5|3.5|4|fast|brown|native-af z7-9
+Phygelius 'Winchester Fanfare'|Winchester Fanfare Cape fuchsia, Phygelius × rectus|bush|oval|3|S|dark||bell|pink|6-10|3|2.5|3.5|fast|brown|native-af z7-9
 Phygelius 'Devil's Tears'|Devil's Tears Cape fuchsia, Phygelius × rectus|bush|oval|3|S|dark||bell|red|6-10|3.5|3.5|4|fast|brown|native-af z7-9
 Physostegia virginiana 'Vivid'|Vivid obedient plant|leafy|lance|4|D|green||spike|rose|8-10|2|1.75|2.5|||cutflower native-na z3-9
 Physostegia virginiana 'Summer Snow'|Summer Snow obedient plant|leafy|lance|4|D|green||spike|white|7-9|2.75|2|3.5|||cutflower native-na z3-9
@@ -2662,7 +2660,7 @@ Psephellus simplicicaulis|lilac cornflower, Centaurea simplicicaulis|clump|pinna
 Ptilostemon afer|ivory thistle|rosette|holly|8|D|silver||head|purple|6-8|2|1.75|2.5|||native-eu z6-9
 Pulicaria dysenterica|common fleabane, meadow false fleabane|leafy|lance|2.5|D|grey||daisy|gold|7-9|1.75|1.5|2|||native-eu water z5-9
 Pulsatilla vulgaris 'Alba'|white pasque flower|clump|cut|5|D|grey||cup|white|3-5|0.8|0.9|1|||toxic native-eu z4-8
-Pulsatilla vulgaris 'Röde Klokke'|red pasque flower, Red Bells, Rote Glocke, Pulsatilla rubra|clump|cut|5|D|grey||cup|crimson|3-5|0.8|0.9|1|||toxic native-eu z4-8
+Pulsatilla vulgaris 'Röde Klokke'|red pasque flower, Red Bells, Rote Glocke|clump|cut|5|D|grey||cup|crimson|3-5|0.8|0.9|1|||toxic native-eu z4-8
 Pulsatilla vulgaris 'Papageno'|Papageno pasque flower|clump|cut|5|D|grey||cup|purple|3-5|0.9|0.9|1|||toxic native-eu z4-8
 Pulsatilla vulgaris 'Perlen Glocke'|Perlen Glocke pasque flower, Pearl Bells|clump|cut|5|D|grey||cup|pink|3-5|0.8|0.9|1|||toxic native-eu z4-8
 Pulsatilla vulgaris 'Pinwheel Blue Violet Shades'|Pinwheel Blue Violet Shades pasque flower, Pinwheel|clump|cut|5|D|grey||cup|violet|3-5|0.9|1|1|||toxic native-eu z4-8
@@ -2759,7 +2757,7 @@ Sanguisorba 'Pink Brushes'|Pink Brushes burnet|clump|pinnate|12|D|green|yellow|s
 Sanguisorba 'Janet's Jewel'|Janet's Jewel burnet|clump|pinnate|9|D|green|yellow|globe|crimson|7-9|3|2|3.5|||cutflower z4-8
 Sanguisorba 'Blackthorn'|Blackthorn burnet|clump|pinnate|13|D|green|yellow|spike|pink|8-10|4.5|2.25|5.5|||cutflower z4-8
 Sanguisorba 'Little Angel'|Little Angel burnet, variegated burnet|clump|pinnate|5|D|variegated|yellow|globe|crimson|6-9|1.1|1.1|1.25|||cutflower z4-8
-Sanguisorba 'Plum Drops'|Plum Drops burnet|clump|pinnate|11|D|green|yellow|globe|purple|7-9|4.25|2.25|5|||cutflower z4-8
+Sanguisorba 'Plum Drops'|Plum Drops burnet|clump|pinnate|11|D|green|yellow|globe|purple|7-9|3.6|2|4.25|||cutflower z4-8
 Sanguisorba menziesii|Menzies' burnet, Alaskan burnet|clump|pinnate|10|D|blue|yellow|spike|crimson|6-8|2.5|1.75|3|||cutflower native-na z3-8
 Sanguisorba obtusa|Japanese bottlebrush, Japanese burnet|clump|pinnate|14|D|grey|yellow|spike|pink|7-9|3|2.5|3.5|||cutflower native-as z4-8
 Sanguisorba hakusanensis|Hakusan burnet, Korean mountain burnet|clump|pinnate|13|D|blue|yellow|spike|pink|6-8|2.5|2.5|3|||cutflower native-as z4-8
@@ -2778,7 +2776,7 @@ Saururus cernuus|lizard's tail, water dragon, breastweed|leafy|heart|5|D|green||
 Satureja montana|winter savory, mountain savory|mound|linear|0.8|S|dark||lip|white|7-9|1|1.25|1.25|medium|brown|herb edible native-eu z5-9
 Saxifraga × arendsii 'Purpurteppich'|Purple Carpet saxifrage, Purpurteppich|mat|cut|0.7|E|green||star|magenta|4-5|0.5|1|0.6|||wall groundcover z4-7
 Saxifraga × arendsii 'Purple Robe'|Purple Robe saxifrage|mat|cut|0.7|E|green||star|magenta|4-5|0.4|1|0.5|||wall groundcover z4-7
-Saxifraga × arendsii 'Peter Pan'|Peter Pan saxifrage|mat|cut|0.7|E|green||star|pink|4-5|0.4|0.9|0.5|||wall groundcover z4-7
+Saxifraga 'Peter Pan'|Peter Pan saxifrage|mat|cut|0.7|E|green||star|pink|4-5|0.4|0.9|0.5|||wall groundcover z4-7
 Saxifraga × arendsii 'Schneeteppich'|Snow Carpet saxifrage, Schneeteppich|mat|cut|0.7|E|green||star|white|4-5|0.5|1|0.6|||wall groundcover z4-7
 Saxifraga × arendsii 'Blütenteppich'|Flower Carpet saxifrage, Blutenteppich|mat|cut|0.7|E|green||star|rose|4-5|0.5|1|0.6|||wall groundcover z4-7
 Saxifraga × urbium 'Aureopunctata'|golden London pride, variegated London pride|rosette|spoon|2|E|striped||panicle|pink|5-6|0.8|1.1|1|||shade groundcover z5-8
@@ -2857,9 +2855,9 @@ Sempervivum 'Royal Ruby'|Royal Ruby houseleek, hens and chicks|rosette|thick|1.2
 Sempervivum 'Pacific Blue Ice'|Pacific Blue Ice houseleek, hens and chicks|rosette|thick|1.25|E|blue||star|pink|6-7|0.4|0.75|0.5|||wall roof pot native-eu z4-8
 Sempervivum 'Red Rubin'|Red Rubin houseleek, hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.4|0.75|0.5|||wall roof pot native-eu z4-8
 Sempervivum 'Black'|Black houseleek, Black hens and chicks|rosette|thick|1.5|E|purple||star|pink|6-7|0.4|0.75|0.5|||wall roof pot native-eu z4-8
-Sempervivum 'Sir William Lawrence'|Sir William Lawrence houseleek|rosette|thick|1.75|E|green||star|pink|6-7|0.5|0.8|0.6|||wall roof pot native-eu z4-8
+Sempervivum calcareum 'Sir William Lawrence'|Sir William Lawrence houseleek|rosette|thick|1.75|E|green||star|pink|6-7|0.5|0.8|0.6|||wall roof pot native-eu z4-8
 Sempervivum 'Reinhard'|Reinhard houseleek|rosette|thick|1.1|E|green||star|pink|6-7|0.4|0.7|0.5|||wall roof pot native-eu z4-8
-Sempervivum 'Mrs Giuseppi'|Mrs Giuseppi houseleek, Sempervivum calcareum Mrs Giuseppi|rosette|thick|1.25|E|blue||star|pink|6-7|0.4|0.75|0.5|||wall roof pot native-eu z4-8
+Sempervivum calcareum 'Mrs. Giuseppi'|Mrs Giuseppi houseleek, Sempervivum calcareum Mrs Giuseppi|rosette|thick|1.25|E|blue||star|pink|6-7|0.4|0.75|0.5|||wall roof pot native-eu z4-8
 Sempervivum 'Oddity'|Oddity houseleek, hens and chicks|rosette|thick|1.25|E|green||star|pink|6-7|0.4|0.6|0.5|||wall roof pot native-eu z4-8
 Sempervivum 'Purple Beauty'|Purple Beauty houseleek, hens and chicks|rosette|thick|1.5|E|purple||star|pink|6-7|0.4|0.75|0.5|||wall roof pot native-eu z4-8
 Senecio candidans 'Angel Wings'|Angel Wings senecio, sea cabbage, Senecio candicans Angel Wings|clump|oval|7|E|silver|||||1.25|1.25|1.5|||pot native-sa z8-10
@@ -2963,7 +2961,7 @@ Spiranthes cernua|nodding ladies' tresses|rosette|linear|7|S|green||spike|white|
 Stanleya pinnata|prince's plume, desert prince's plume|clump|pinnate|5|D|blue||spike|yellow|5-7|3.5|2|4.5|||native-na z4-9
 Stachys byzantina 'Silver Carpet'|Silver Carpet lamb's ears|mat|oval|4|S|silver|||||0.5|1.75|0.6|||groundcover z4-8
 Stachys byzantina 'Primrose Heron'|Primrose Heron lamb's ears|mat|oval|4.5|S|gold||spike|pink|6-8|1.25|1.5|1.5|||groundcover z4-8
-Stachys byzantina 'Cotton Boll'|Cotton Boll lamb's ears, Sheila Macqueen|mat|oval|4.5|S|silver||spike|pink|6-8|1.25|1.5|1.5|||groundcover z4-8
+Stachys byzantina 'Cotton Boll'|Cotton Boll lamb's ears, Sheila McQueen, Sheila Macqueen|mat|oval|4.5|S|silver||spike|pink|6-8|1.25|1.5|1.5|||groundcover z4-8
 Stachys byzantina 'Fuzzy Wuzzy'|Fuzzy Wuzzy lamb's ears|mat|oval|4.5|S|silver||spike|pink|6-8|1.25|1.5|1.5|||groundcover z4-8
 Betonica officinalis|betony, wood betony, bishopwort, Stachys officinalis|clump|oval|4|S|green||spike|magenta|6-8|1.5|1.25|1.75|||native-eu medicinal herb z4-8
 Betonica officinalis 'Rosea'|pink betony, Stachys officinalis Rosea|clump|oval|4|S|green||spike|pink|6-8|1.5|1.25|1.75|||cutflower z4-8
@@ -3004,7 +3002,7 @@ Symplocarpus foetidus|skunk cabbage, eastern skunk cabbage, swamp cabbage|petiol
 Symphytum × uplandicum 'Variegatum'|variegated Russian comfrey|clump|lance|11|D|variegated||bell|lavender|5-7|3|2|3.5|||shade z4-8
 Symphytum × uplandicum 'Axminster Gold'|Axminster Gold comfrey|clump|lance|14|D|striped||bell|lavender|5-7|3.5|3|4|||shade z4-8
 Symphytum × uplandicum 'Bocking 14'|Bocking 14 comfrey|clump|lance|12|D|green||bell|purple|5-8|3.5|3|4|||herb z4-8
-Symphytum grandiflorum 'Goldsmith'|Goldsmith comfrey, Symphytum ibericum Goldsmith|mat|oval|5|S|striped||bell|cream|4-6|0.8|1.5|1|||shade groundcover z4-8
+Symphytum 'Goldsmith'|Goldsmith comfrey, Symphytum ibericum Goldsmith, Symphytum grandiflorum Goldsmith|mat|oval|5|S|striped||bell|cream|4-6|0.8|1.5|1|||shade groundcover z4-8
 Symphytum grandiflorum|creeping comfrey, large-flowered comfrey|mat|oval|6|S|green||bell|cream|4-6|1|2.25|1.25|||shade groundcover native-as z4-8
 Symphytum 'Hidcote Blue'|Hidcote Blue comfrey|mat|oval|6|S|green||bell|blue|4-6|1.5|2.5|1.75|||shade groundcover z4-8
 Symphytum 'Hidcote Pink'|Hidcote Pink comfrey|mat|oval|6|S|green||bell|pink|4-6|1.5|2.5|1.75|||shade groundcover z4-8
@@ -3074,7 +3072,7 @@ Thalictrum tuberosum|tuberous meadow rue|clump|twice|4|D|blue|yellow|star|cream|
 Thalictrum isopyroides|Isopyrum meadow rue|clump|cut|3|D|blue|yellow|panicle|green|5-6|1.25|1|1.5|||native-as wall z5-8
 Thalictrum coreanum|Korean meadow rue|clump|shield|5|D|bronze|yellow|brush|lavender|6-7|0.7|1|0.8|||shade cutflower native-as z5-8
 Thalictrum filamentosum|white baby's breath meadow rue|clump|three|5|D|bronze|yellow|brush|white|5-9|1|1.25|1.25|||shade cutflower native-as z5-8
-Thermopsis rhombifolia|golden banner, prairie thermopsis, prairie golden bean, Thermopsis montana|leafy|three|3|D|grey||spike|yellow|5-6|1.5|1.75|2|||cutflower native-na z3-8
+Thermopsis rhombifolia|golden banner, prairie thermopsis, prairie golden bean|leafy|three|3|D|grey||spike|yellow|5-6|1.5|1.75|2|||cutflower native-na z3-8
 Thermopsis montana|mountain golden banner, false lupine, mountain thermopsis|leafy|three|3.5|D|grey||spike|yellow|5-6|2|2|2.5|||cutflower native-na z3-8
 Thermopsis lanceolata|lanceleaf thermopsis, lupin-like false lupine, Thermopsis lupinoides|leafy|three|3|D|silver||spike|yellow|5-6|1|1.25|1.25|||cutflower native-as z3-8
 Thermopsis chinensis 'Sophia'|Sophia false lupine|leafy|three|3|D|grey||spike|yellow|4-5|1.6|1.75|2|||cutflower z5-8
@@ -3089,13 +3087,13 @@ Thymus praecox|mother of thyme, creeping thyme, early thyme|mat|needle|0.3|E|gre
 Thymus praecox 'Coccineus'|red creeping thyme, crimson thyme, Coccineus Group|mat|needle|0.3|E|green||globe|magenta|6-8|0.25|1.5|0.3|medium|brown|groundcover herb wall lawn z4-9
 Thymus praecox subsp. britannicus|woolly thyme, Thymus pseudolanuginosus, Thymus lanuginosus, wild thyme|mat|needle|0.3|E|grey||globe|pink|6-8|0.15|1.5|0.2|medium|brown|groundcover herb wall lawn z4-9
 Thymus praecox subsp. polytrichus|wild thyme, creeping thyme, Thymus polytrichus|mat|needle|0.3|E|green||globe|purple|6-8|0.25|1.25|0.3|medium|brown|groundcover herb wall native-eu lawn z4-9
-Thymus vulgaris 'Silver Posie'|Silver Posie thyme, variegated thyme|mound|needle|0.4|E|variegated||globe|lavender|5-7|0.8|1.1|1|medium|brown|herb edible pot z5-9
+Thymus 'Silver Posie'|Silver Posie thyme, variegated thyme, Thymus vulgaris Silver Posie|mound|needle|0.4|E|variegated||globe|lavender|5-7|0.8|1.1|1|medium|brown|herb edible pot z5-9
 Thymus × citriodorus 'Aureus'|golden lemon thyme|mound|oval|0.5|E|striped||globe|lavender|6-8|0.8|1.1|1|medium|brown|herb edible pot z5-9
 Thymus 'Doone Valley'|Doone Valley thyme|mat|oval|0.4|E|striped||globe|lavender|6-8|0.4|1.1|0.5|medium|brown|herb groundcover wall pot z5-9
-Thymus 'Bressingham'|Bressingham thyme|mat|needle|0.3|E|grey||globe|pink|6-8|0.2|1.1|0.2|medium|brown|groundcover herb wall z4-9
+Thymus doerfleri 'Bressingham'|Bressingham thyme|mat|needle|0.3|E|grey||globe|pink|6-8|0.2|1.1|0.2|medium|brown|groundcover herb wall z4-9
 Thymus pulegioides|broad-leaved thyme, large thyme, lemon thyme|mat|oval|0.6|E|green||globe|pink|6-8|0.6|1.25|0.7|medium|brown|herb edible native-eu groundcover lawn z4-9
 Thymus pulegioides 'Archer's Gold'|Archer's Gold thyme|mat|oval|0.5|E|gold||globe|pink|6-8|0.4|1.1|0.5|medium|brown|herb edible groundcover pot z4-9
-Thymus pulegioides 'Bertram Anderson'|Bertram Anderson thyme, E.B. Anderson|mat|oval|0.5|E|gold||globe|pink|6-8|0.4|1.1|0.5|medium|brown|herb edible groundcover pot z4-9
+Thymus 'Bertram Anderson'|Bertram Anderson thyme, E.B. Anderson, Thymus pulegioides Bertram Anderson|mat|oval|0.5|E|gold||globe|pink|6-8|0.4|1.1|0.5|medium|brown|herb edible groundcover pot z4-9
 Thymus pulegioides 'Foxley'|Foxley thyme|mat|oval|0.6|E|variegated||globe|pink|6-8|0.7|1.25|0.8|medium|brown|herb edible groundcover pot z4-9
 Thymus herba-barona|caraway thyme|mat|needle|0.3|E|green||globe|rose|6-8|0.3|1.5|0.4|medium|brown|herb edible groundcover native-eu z4-9
 Thymus camphoratus|camphor thyme|mound|needle|0.3|E|grey||globe|magenta|5-7|0.75|1|0.9|medium|brown|pot native-eu z7-10
@@ -3135,7 +3133,7 @@ Tradescantia hirsuticaulis|hairy-stem spiderwort|clump|blade|10|D|green||star|vi
 Tradescantia bracteata|longbract spiderwort, prairie spiderwort|clump|blade|8|D|green||star|violet|5-7|1.1|0.9|1.25|||native-na z4-8
 Tradescantia occidentalis|western spiderwort, prairie spiderwort|clump|blade|10|D|grey||star|blue|5-8|1.6|1.1|2|||native-na z4-9
 Tricyrtis hirta 'Miyazaki'|Miyazaki toad lily|leafy|lance|5|D|green|yellow|star|lavender|8-10|2.25|2|2.75|||shade z4-8
-Tricyrtis hirta 'Variegata'|variegated toad lily, Albomarginata|leafy|lance|5|D|variegated|yellow|star|purple|8-10|2|1.75|2.5|||shade z4-8
+Tricyrtis hirta 'Albomarginata'|variegated toad lily, Albomarginata, Variegata|leafy|lance|5|D|variegated|yellow|star|purple|8-10|2|1.75|2.5|||shade z4-8
 Tricyrtis hirta 'Alba'|white toad lily|leafy|lance|5|D|green|yellow|star|white|8-10|2|1.75|2.5|||shade z4-8
 Tricyrtis hirta 'White Towers'|White Towers toad lily|leafy|lance|5|D|green|yellow|star|white|8-10|2|1.75|2.5|||shade z4-8
 Tricyrtis hirta 'Golden Gleam'|Golden Gleam toad lily|leafy|lance|5|D|gold|yellow|star|lavender|8-10|2|1.75|2.5|||shade z4-8
@@ -3144,7 +3142,7 @@ Tricyrtis 'Tojen'|Tojen toad lily|leafy|lance|7|D|green|yellow|star|lavender|8-1
 Tricyrtis 'Taipei Silk'|Taipei Silk toad lily|leafy|lance|5|D|green|yellow|star|purple|8-10|2|1.75|2.5|||shade z5-8
 Tricyrtis 'Empress'|Empress toad lily|leafy|lance|5|D|green|yellow|star|purple|8-10|2.25|1.75|2.75|||shade z5-9
 Tricyrtis 'Lightning Strike'|Lightning Strike toad lily|leafy|lance|5|D|striped|yellow|star|lavender|8-10|2|1.75|2.5|||shade z4-8
-Tricyrtis 'Raspberry Mousse'|Raspberry Mousse toad lily|leafy|lance|5|D|green|yellow|star|purple|8-10|2|1.5|2.5|||shade z5-9
+Tricyrtis hirta 'Raspberry Mousse'|Raspberry Mousse toad lily|leafy|lance|5|D|green|yellow|star|purple|8-10|2|1.5|2.5|||shade z5-9
 Tricyrtis 'Blue Wonder'|Blue Wonder toad lily|leafy|lance|5|D|green|yellow|star|blue|8-10|2|1.75|2.5|||shade z5-8
 Tricyrtis formosana 'Samurai'|Samurai toad lily|leafy|lance|5|D|striped|yellow|star|purple|8-10|1.6|1.5|2|||shade z5-9
 Tricyrtis formosana 'Gilt Edge'|Gilt Edge toad lily|leafy|lance|5|D|striped|yellow|star|purple|8-10|1.75|1.6|2|||shade z5-9
@@ -3214,7 +3212,7 @@ Tulbaghia 'Purple Eye'|Purple Eye society garlic|clump|strap|12|S|grey||globe|la
 Uvularia perfoliata|perfoliate bellwort, strawbell, Uvularia caroliniana|leafy|lance|3|D|grey||bell|yellow|4-5|1.25|1|1.5|||shade native-na z4-8
 Uvularia sessilifolia|sessile bellwort, wild oats, straw lily|leafy|lance|2.5|D|grey||bell|cream|4-5|0.8|1|1|||shade native-na groundcover z4-8
 Valeriana rubra 'Coccineus'|crimson red valerian, Centranthus ruber Coccineus|leafy|lance|3.5|S|grey||panicle|red|5-9|2.5|2|3|||cutflower wall z5-8
-Valeriana rubra 'Albus'|white valerian, Centranthus ruber Albus, Snowcloud|leafy|lance|3.5|S|grey||panicle|white|5-9|2.5|2|3|||cutflower wall z5-8
+Valeriana rubra 'Alba'|white valerian, Centranthus ruber Albus, Snowcloud|leafy|lance|3.5|S|grey||panicle|white|5-9|2.5|2|3|||cutflower wall z5-8
 Valeriana phu 'Aurea'|golden valerian|clump|pinnate|5|D|gold||flat|white|6-8|2.5|1.5|3|||cutflower z5-8
 Valeriana sitchensis|Sitka valerian|clump|pinnate|5|D|green||flat|white|6-8|2.5|1.5|3|||cutflower native-na z3-7
 Valeriana montana|dwarf valerian, mountain valerian|clump|oval|2.5|D|green||flat|pink|5-7|0.8|1|1|||wall native-eu z5-8
@@ -3868,7 +3866,7 @@ Tricyrtis hirta var. masamunei|smooth toad lily, Masamune's toad lily|leafy|lanc
 Trifolium virginicum|Kates Mountain clover|mat|three|2|D|green||globe|white|5-7|0.3|0.8|0.4|||native-na wall z5-7
 Trifolium nanum|dwarf clover|cushion|three|0.5|D|green||pea|rose|6-8|0.1|0.6|0.15|||native-na wall z2-5
 Trifolium parryi|Parry's clover|mat|three|1.25|D|green||globe|magenta|6-8|0.4|0.9|0.6|||native-na wall z3-6
-Trillium channellii|Channell's trillium, giant purple trillium|petiole|oval|5|D|striped||cup|crimson|3-5|0.9|0.9|1.1|||shade native-na z6-8
+Trillium channellii|Channell's trillium, Hokkaido trillium|petiole|round|4.75|D|green||star|white|4-5|1.25|1.1|1.6|||shade native-as z4-7
 Trillium oostingii|Wateree wakerobin|petiole|oval|5|D|striped||cup|green|3-4|1|0.9|1.25|||shade native-na z7-9
 Trillium hibbersonii|Hibberson's trillium, dwarf western trillium|petiole|oval|1.5|D|green||cup|pink|3-5|0.3|0.4|0.4|||shade wall native-na z5-8
 Trillium persistens|persistent trillium|petiole|lance|3|D|green||cup|white|3-4|0.6|0.5|0.8|||shade native-na z6-8
@@ -3968,7 +3966,7 @@ Helenium 'Baronin Linden'|Baronin Linden helenium, sneezeweed|leafy|lance|4|D|gr
 Helenium 'Luc'|Luc helenium, sneezeweed|leafy|lance|4|D|green||daisy|orange|7-9|3.25|2|4|||cutflower toxic z4-8
 Helenium 'Goldfuchs'|Goldfuchs helenium, sneezeweed|leafy|lance|4|D|green||daisy|orange|7-9|3.75|2|4.5|||cutflower toxic z4-8
 Helenium 'Die Blonde'|Die Blonde helenium, sneezeweed|leafy|lance|4|D|green||daisy|gold|8-9|4.5|2|5.5|||cutflower toxic z4-8
-Helianthus 'Carine'|Carine perennial sunflower|leafy|oval|5|D|green||daisy|yellow|8-10|5.5|2.5|6.5|||cutflower native-na z4-9
+Helianthus 'Carine'|Carine perennial sunflower|leafy|oval|5|D|green||daisy|yellow|8-10|4|3|4.75|||cutflower native-na z4-9
 Helianthus 'Hazel's Gold'|Hazel's Gold perennial sunflower|leafy|oval|5|D|green||daisy|gold|8-10|5|2.5|6|||cutflower native-na z4-9
 Helianthus maximiliani 'Dakota Sunshine'|Dakota Sunshine Maximilian sunflower|leafy|lance|8|D|grey||daisy|yellow|8-10|5.5|3|6.5|||cutflower native-na z4-9
 Helianthus maximiliani 'Lemon Yellow'|Lemon Yellow Maximilian sunflower|leafy|lance|8|D|grey||daisy|yellow|8-10|7|3|8.5|||cutflower native-na z4-9
@@ -3993,25 +3991,25 @@ Heliopsis helianthoides 'Gigantea'|Gigantea heliopsis, false sunflower|leafy|too
 Heliopsis helianthoides 'Jupiter'|Jupiter heliopsis, false sunflower|leafy|toothed|5|D|green||daisy|gold|6-9|4.25|2|5|||cutflower native-na z3-9
 Heliopsis helianthoides 'Waterperry Gold'|Waterperry Gold heliopsis, false sunflower|leafy|toothed|5|D|green||daisy|gold|6-9|3.75|2|4.5|||cutflower native-na z3-9
 Helleborus × hybridus 'Slaty Blue'|Slaty Blue hellebore, Lenten rose|petiole|hand|10|E|dark||cup|purple|2-4|1.4|1.75|1.5|||shade toxic z4-9
-Helleborus × hybridus 'Golden Sunrise'|Golden Sunrise hellebore, Lenten rose, Winter Jewels Golden Sunrise|petiole|hand|10|E|dark||cup|yellow|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Apricot Blush'|Apricot Blush hellebore, Lenten rose, Winter Jewels Apricot Blush|petiole|hand|10|E|dark||cup|apricot|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Golden Sunrise'|Golden Sunrise hellebore, Lenten rose, Winter Jewels Golden Sunrise|petiole|hand|10|E|dark||cup|yellow|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Apricot Blush'|Apricot Blush hellebore, Lenten rose, Winter Jewels Apricot Blush|petiole|hand|10|E|dark||cup|apricot|2-4|1.6|1.9|1.75|||shade toxic z4-9
 Helleborus × hybridus 'Jade Star'|Jade Star hellebore, Lenten rose, Winter Jewels Jade Star|petiole|hand|10|E|dark||cup|green|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Black Diamond'|Black Diamond hellebore, Lenten rose, Winter Jewels Black Diamond|petiole|hand|10|E|dark||cup|black|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Ruby Wine'|Ruby Wine hellebore, Lenten rose, Winter Jewels Ruby Wine|petiole|hand|10|E|dark||cup|crimson|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Berry Swirl'|Berry Swirl hellebore, Lenten rose, Winter Jewels Berry Swirl|petiole|hand|10|E|dark||rose|rose|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Cotton Candy'|Cotton Candy hellebore, Lenten rose, Winter Jewels Cotton Candy|petiole|hand|10|E|dark||rose|pink|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Jade Tiger'|Jade Tiger hellebore, Lenten rose, Winter Jewels Jade Tiger|petiole|hand|10|E|dark||rose|green|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Peppermint Ice'|Peppermint Ice hellebore, Lenten rose, Winter Jewels Peppermint Ice|petiole|hand|10|E|dark||rose|pink|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Red Sapphire'|Red Sapphire hellebore, Lenten rose, Winter Jewels Red Sapphire|petiole|hand|10|E|dark||rose|crimson|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Rose Quartz'|Rose Quartz hellebore, Lenten rose, Winter Jewels Rose Quartz|petiole|hand|10|E|dark||rose|pink|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Sparkling Diamond'|Sparkling Diamond hellebore, Lenten rose, Winter Jewels Sparkling Diamond|petiole|hand|10|E|dark||rose|white|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Picotee Pearl'|Picotee Pearl hellebore, Lenten rose, Winter Jewels Picotee Pearl|petiole|hand|10|E|dark||cup|white|2-4|1.6|1.9|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Blushing Bridesmaid'|Blushing Bridesmaid hellebore, Lenten rose, Wedding Party Blushing Bridesmaid|petiole|hand|10|E|dark||rose|white|2-4|1.6|2|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Flower Girl'|Flower Girl hellebore, Lenten rose, Wedding Party Flower Girl|petiole|hand|10|E|dark||rose|pink|2-4|1.6|2|1.75|||shade toxic z4-9
-Helleborus × hybridus 'True Love'|True Love hellebore, Lenten rose, Wedding Party True Love|petiole|hand|10|E|dark||rose|crimson|2-4|1.6|2|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Wedding Bells'|Wedding Bells hellebore, Lenten rose, Wedding Party Wedding Bells|petiole|hand|10|E|dark||rose|white|2-4|1.6|2|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Wedding Crasher'|Wedding Crasher hellebore, Lenten rose, Wedding Party Wedding Crasher|petiole|hand|10|E|dark||rose|pink|2-4|1.6|2|1.75|||shade toxic z4-9
-Helleborus × hybridus 'Shotgun Wedding'|Shotgun Wedding hellebore, Lenten rose, Wedding Party Shotgun Wedding|petiole|hand|10|E|dark||rose|rose|2-4|1.6|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Black Diamond'|Black Diamond hellebore, Lenten rose, Winter Jewels Black Diamond|petiole|hand|10|E|dark||cup|black|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Ruby Wine'|Ruby Wine hellebore, Lenten rose, Winter Jewels Ruby Wine|petiole|hand|10|E|dark||cup|crimson|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Berry Swirl'|Berry Swirl hellebore, Lenten rose, Winter Jewels Berry Swirl|petiole|hand|10|E|dark||rose|rose|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Cotton Candy'|Cotton Candy hellebore, Lenten rose, Winter Jewels Cotton Candy|petiole|hand|10|E|dark||rose|pink|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Jade Tiger'|Jade Tiger hellebore, Lenten rose, Winter Jewels Jade Tiger|petiole|hand|10|E|dark||rose|green|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Peppermint Ice'|Peppermint Ice hellebore, Lenten rose, Winter Jewels Peppermint Ice|petiole|hand|10|E|dark||rose|pink|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Red Sapphire'|Red Sapphire hellebore, Lenten rose, Winter Jewels Red Sapphire|petiole|hand|10|E|dark||rose|crimson|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Rose Quartz'|Rose Quartz hellebore, Lenten rose, Winter Jewels Rose Quartz|petiole|hand|10|E|dark||rose|pink|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Sparkling Diamond'|Sparkling Diamond hellebore, Lenten rose, Winter Jewels Sparkling Diamond|petiole|hand|10|E|dark||rose|white|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Winter Jewels Picotee Pearl'|Picotee Pearl hellebore, Lenten rose, Winter Jewels Picotee Pearl|petiole|hand|10|E|dark||cup|white|2-4|1.6|1.9|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Wedding Party Blushing Bridesmaid'|Blushing Bridesmaid hellebore, Lenten rose, Wedding Party Blushing Bridesmaid|petiole|hand|10|E|dark||rose|white|2-4|1.6|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Wedding Party Flower Girl'|Flower Girl hellebore, Lenten rose, Wedding Party Flower Girl|petiole|hand|10|E|dark||rose|pink|2-4|1.6|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Wedding Party True Love'|True Love hellebore, Lenten rose, Wedding Party True Love|petiole|hand|10|E|dark||rose|crimson|2-4|1.6|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Wedding Party Wedding Bells'|Wedding Bells hellebore, Lenten rose, Wedding Party Wedding Bells|petiole|hand|10|E|dark||rose|white|2-4|1.6|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Wedding Party Wedding Crasher'|Wedding Crasher hellebore, Lenten rose, Wedding Party Wedding Crasher|petiole|hand|10|E|dark||rose|pink|2-4|1.6|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Wedding Party Shotgun Wedding'|Shotgun Wedding hellebore, Lenten rose, Wedding Party Shotgun Wedding|petiole|hand|10|E|dark||rose|rose|2-4|1.6|2|1.75|||shade toxic z4-9
 Helleborus × hybridus 'Dashing Groomsmen'|Dashing Groomsmen hellebore, Lenten rose, Wedding Party Dashing Groomsmen|petiole|hand|10|E|dark||rose|purple|2-4|1.6|2|1.75|||shade toxic z4-9
 Helleborus × hybridus 'Black Tie Affair'|Black Tie Affair hellebore, Lenten rose, Wedding Party Black Tie Affair|petiole|hand|10|E|dark||rose|black|2-4|1.6|2|1.75|||shade toxic z4-9
 Helleborus × hybridus 'Double Queen'|Double Queen hellebore, Lenten rose|petiole|hand|10|E|dark||rose|mixed|2-4|1.4|1.75|1.5|||shade toxic z4-9
@@ -5475,7 +5473,6 @@ Salvia 'Pink Pong'|Pink Pong salvia, hybrid meadow sage|clump|lance|3|D|green||s
 Salvia yangii 'Blue Steel'|Blue Steel Russian sage, Perovskia|upright|cut|2|D|grey||spike|violet|7-10|2.4|2.4|2.75|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Prime Time'|Prime Time Russian sage, Perovskia|upright|cut|2|D|grey||spike|violet|7-10|2.4|2.4|2.75|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Blue Spritzer'|Blue Spritzer Russian sage, Perovskia|upright|cut|2|D|grey||spike|violet|7-10|2.2|2.4|2.5|medium|pale|cutflower native-as z4-9
-Salvia yangii 'Lisslitt'|Lisslitt Russian sage, Perovskia|upright|cut|2|D|grey||spike|violet|7-10|2.4|2|2.75|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Blue Haze'|Blue Haze Russian sage, Perovskia|upright|cut|2|D|grey||spike|lavender|7-10|3.8|3|4.5|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Blue Mist'|Blue Mist Russian sage, Perovskia|upright|cut|2|D|grey||spike|lavender|7-10|3.5|3|4|medium|pale|cutflower native-as z4-9
 Salvia yangii 'Superba'|Superba Russian sage, Perovskia|upright|cut|2|D|grey||spike|violet|7-10|4|3|5|medium|pale|cutflower native-as z4-9
@@ -5684,9 +5681,9 @@ Hylotelephium 'Citrus Twist'|Citrus Twist sedum, stonecrop|leafy|thick|3|D|red|y
 Hylotelephium 'Cloud Walker'|Cloud Walker sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|magenta|8-10|1.6|1.6|1.75|||cutflower z3-9
 Hylotelephium 'Coraljade'|Coraljade sedum, stonecrop|leafy|thick|3|D|green|yellow|flat|pink|8-10|2|1.8|2.5|||cutflower z3-9
 Hylotelephium 'Crystal Pink'|Crystal Pink sedum, stonecrop|leafy|thick|3|D|lime|yellow|flat|pink|8-10|1.1|1.6|1.25|||cutflower z3-9
-Hylotelephium 'Desert Black'|Desert Black sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|pink|8-10|1.2|1.2|1.5|||cutflower z3-9
-Hylotelephium 'Desert Blonde'|Desert Blonde sedum, stonecrop|leafy|thick|3|D|lime|yellow|flat|pink|8-10|1|1|1.25|||cutflower z3-9
-Hylotelephium 'Desert Red'|Desert Red sedum, stonecrop|leafy|thick|3|D|red|yellow|flat|rose|8-10|1.2|1.2|1.5|||cutflower z3-9
+Hylotelephium 'Desert Black'|Desert Black sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|pink|8-10|0.6|0.9|0.75|||cutflower z3-9
+Hylotelephium 'Desert Blonde'|Desert Blonde sedum, stonecrop|leafy|thick|3|D|blue|yellow|flat|cream|8-10|0.7|0.9|0.8|||cutflower z3-9
+Hylotelephium 'Desert Red'|Desert Red sedum, stonecrop|leafy|thick|3|D|blue|yellow|flat|rose|8-10|0.7|1|0.9|||cutflower z3-9
 Hylotelephium 'Double Martini'|Double Martini sedum, stonecrop|leafy|thick|3|D|grey|yellow|flat|pink|8-10|1.4|1.6|1.5|||cutflower z3-9
 Hylotelephium 'Elsie's Gold'|Elsie's Gold sedum, stonecrop|leafy|thick|3|D|variegated|yellow|flat|rose|8-10|1.5|1.6|1.75|||cutflower z3-9
 Hylotelephium 'Garnet Brocade'|Garnet Brocade sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.8|1.6|2.25|||cutflower z3-9
@@ -5697,12 +5694,12 @@ Hylotelephium 'Joyce Henderson'|Joyce Henderson sedum, stonecrop|leafy|thick|3|D
 Hylotelephium 'Little Moor'|Little Moor sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1|1.1|1.25|||cutflower z3-9
 Hylotelephium 'Lynda Windsor'|Lynda Windsor sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|crimson|8-10|1.4|1.4|1.5|||cutflower z3-9
 Hylotelephium 'Marchant's Best Red'|Marchant's Best Red sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|crimson|8-10|2|1.8|2.5|||cutflower z3-9
-Hylotelephium 'Marina'|Marina sedum, stonecrop|leafy|thick|3|D|green|yellow|flat|rose|8-10|1.4|1.4|1.5|||cutflower z3-9
+Hylotelephium 'Marina'|Marina sedum, stonecrop|leafy|thick|3|D|blue|yellow|flat|rose|8-10|1.4|1.4|1.5|||cutflower z3-9
 Hylotelephium 'Midnight Velvet'|Midnight Velvet sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.6|1.5|1.75|||cutflower z3-9
 Hylotelephium 'Moonlight Serenade'|Moonlight Serenade sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|pink|8-10|2|1.8|2.5|||cutflower z3-9
 Hylotelephium 'Munstead Red'|Munstead Red sedum, stonecrop|leafy|thick|3|D|green|yellow|flat|crimson|8-10|1.8|1.8|2.25|||cutflower z3-9
 Hylotelephium 'Orange Xenox'|Orange Xenox sedum, stonecrop|leafy|thick|3|D|red|yellow|flat|orange|8-10|1.6|1.5|1.75|||cutflower z3-9
-Hylotelephium 'Peach Pearls'|Peach Pearls sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.4|1.5|1.5|||cutflower z3-9
+Hylotelephium 'Peach Pearls'|Peach Pearls sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|apricot|8-10|1.4|1.5|1.5|||cutflower z3-9
 Hylotelephium 'Picolette'|Picolette sedum, stonecrop|leafy|thick|3|D|red|yellow|flat|rose|8-10|1.2|1.2|1.5|||cutflower z3-9
 Hylotelephium 'Plum Dazzled'|Plum Dazzled sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|magenta|8-10|0.8|1.4|1|||cutflower z3-9
 Hylotelephium 'Plum Perfection'|Plum Perfection sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|0.8|1.2|1|||cutflower z3-9
@@ -5716,13 +5713,13 @@ Hylotelephium 'Strawberries and Cream'|Strawberries and Cream sedum, stonecrop|l
 Hylotelephium 'Sunset Cloud'|Sunset Cloud sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|crimson|8-10|0.8|1.4|1|||cutflower z3-9
 Hylotelephium 'Tiramisu'|Tiramisu sedum, stonecrop|leafy|thick|3|D|bronze|yellow|flat|pink|8-10|1.6|1.6|1.75|||cutflower z3-9
 Hylotelephium 'T Rex'|T Rex sedum, stonecrop|leafy|toothed|3|D|grey|yellow|flat|pink|8-10|2|2|2.5|||cutflower z3-9
-Hylotelephium 'Touchdown Teak'|Touchdown Teak sedum, stonecrop|leafy|thick|3|D|red|yellow|flat|rose|8-10|1.2|1.6|1.5|||cutflower z3-9
-Hylotelephium 'Touchdown Flame'|Touchdown Flame sedum, stonecrop|leafy|thick|3|D|red|yellow|flat|cream|8-10|1.2|1.6|1.5|||cutflower z3-9
+Hylotelephium 'Touchdown Teak'|Touchdown Teak sedum, stonecrop|leafy|thick|3|D|red|yellow|flat|rose|8-10|0.75|1.35|1|||cutflower z3-9
+Hylotelephium 'Touchdown Flame'|Touchdown Flame sedum, stonecrop|leafy|thick|3|D|red|yellow|flat|cream|8-10|0.65|1.35|0.8|||cutflower z3-9
 Hylotelephium 'Washfield Purple'|Washfield Purple sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.8|1.6|2.25|||cutflower z3-9
 Hylotelephium 'What a Doozie'|What a Doozie sedum, stonecrop|leafy|thick|3|D|variegated|yellow|flat|pink|8-10|1.4|1.6|1.5|||cutflower z3-9
-Hylotelephium 'Yellow Xenox'|Yellow Xenox sedum, stonecrop|leafy|thick|3|D|bronze|yellow|flat|yellow|8-10|1.4|1.4|1.5|||cutflower z3-9
+Hylotelephium 'Yellow Xenox'|Yellow Xenox sedum, stonecrop|leafy|thick|3|D|bronze|yellow|flat|yellow|8-10|1.2|1.2|1.5|||cutflower z3-9
 Hylotelephium 'Back in Black'|Back in Black sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|crimson|8-10|2.2|2.8|2.5|||cutflower z3-9
-Hylotelephium 'Conga Line'|Conga Line sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1.1|1.5|1.25|||cutflower z3-9
+Hylotelephium 'Conga Line'|Conga Line sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|apricot|8-10|1.5|1.3|1.7|||cutflower z3-9
 Hylotelephium 'Mini Joy'|Mini Joy sedum, stonecrop|leafy|thick|3|D|green|yellow|flat|pink|8-10|0.8|1.4|1|||cutflower z3-9
 Hylotelephium 'Pillow Talk'|Pillow Talk sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|magenta|8-10|1.4|2|1.5|||cutflower z3-9
 Hylotelephium 'Rock 'N Round Popstar'|Rock 'N Round Popstar sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|pink|8-10|1|1.8|1.25|||cutflower z3-9
@@ -5731,8 +5728,8 @@ Hylotelephium 'Rock 'N Grow Lemonjade'|Rock 'N Grow Lemonjade sedum, stonecrop|l
 Hylotelephium 'Rock 'N Round Superstar'|Rock 'N Round Superstar sedum, stonecrop|leafy|thick|3|D|purple|yellow|flat|rose|8-10|1|1.7|1.25|||cutflower z3-9
 Hylotelephium 'Rock 'N Round Bright Idea'|Rock 'N Round Bright Idea sedum, stonecrop|leafy|thick|3|D|lime|yellow|flat|yellow|8-10|1|1.8|1.25|||cutflower z3-9
 Hylotelephium 'Rock 'N Round Bundle of Joy'|Rock 'N Round Bundle of Joy sedum, stonecrop|leafy|thick|3|D|green|yellow|flat|white|8-10|1|1.8|1.25|||cutflower z3-9
-Hylotelephium 'Blue Elf'|Blue Elf sedum, creeping stonecrop|leafy|thick|1.25|D|blue|yellow|flat|rose|8-10|0.3|1|0.4|||cutflower groundcover z3-9
-Hylotelephium 'Dynomite'|Dynomite sedum, creeping stonecrop|leafy|thick|1.25|D|red|yellow|flat|crimson|8-10|0.4|1.4|0.5|||cutflower groundcover z3-9
+Hylotelephium 'Blue Elf'|Blue Elf sedum, creeping stonecrop|mat|thick|1.25|D|blue|yellow|flat|rose|8-10|0.3|1|0.4|||cutflower groundcover z3-9
+Hylotelephium 'Dynomite'|Dynomite sedum, creeping stonecrop|mat|thick|1.25|D|red|yellow|flat|crimson|8-10|0.4|1.4|0.5|||cutflower groundcover z3-9
 Hylotelephium 'Dream Dazzler'|Dream Dazzler sedum, creeping stonecrop|leafy|thick|1.25|D|purple|yellow|flat|pink|8-10|0.6|1.5|0.75|||cutflower groundcover z3-9
 Phedimus spurius 'Erdblut'|Erdblut sedum, two-row stonecrop, Sedum spurium|mat|spoon|0.9|S|green|red|flat|crimson|6-7|0.35|1.5|0.5|||groundcover roof wall native-eu z3-9
 Phedimus spurius 'Green Mantle'|Green Mantle sedum, two-row stonecrop, Sedum spurium|mat|spoon|0.9|S|green|red|flat|pink|6-7|0.4|1.5|0.5|||groundcover roof wall native-eu z3-9
@@ -5789,13 +5786,13 @@ Rudbeckia subtomentosa 'Loofahsa Wheaten Gold'|Loofahsa Wheaten Gold sweet conef
 Solidago 'Baby Gold'|Baby Gold goldenrod|leafy|lance|3.5|D|green||plume|gold|8-9|2|1.4|2.5|||cutflower native-na z4-8
 Solidago 'Baby Sun'|Baby Sun goldenrod|leafy|lance|3.5|D|green||plume|gold|8-9|1.4|1.2|1.5|||cutflower native-na z4-8
 Solidago 'Citronella'|Citronella goldenrod|leafy|lance|3.5|D|green||plume|yellow|8-9|3.4|1.75|4|||cutflower native-na z4-8
-Solidago 'Gardone'|Gardone goldenrod|leafy|lance|3.5|D|green||plume|yellow|8-9|2.4|1.5|2.75|||cutflower native-na z4-8
+Solidago 'Gardone'|Gardone goldenrod|leafy|lance|3.5|D|green||plume|yellow|8-9|3.6|2|4.5|||cutflower native-na z4-8
 Solidago 'Golden Dwarf'|Golden Dwarf goldenrod, Goldzwerg|leafy|lance|3.5|D|green||plume|gold|8-9|1|1.2|1.25|||cutflower native-na z4-8
 Solidago 'Golden Shower'|Golden Shower goldenrod|leafy|lance|3.5|D|green||plume|gold|8-9|2.4|1.5|2.75|||cutflower native-na z4-8
 Solidago 'Goldenplume'|Goldenplume goldenrod|leafy|lance|3.5|D|green||plume|yellow|8-9|2.6|1.5|3|||cutflower native-na z4-8
 Solidago 'Hiddigeigei'|Hiddigeigei goldenrod|leafy|lance|3.5|D|green||plume|gold|8-9|2.4|1.5|2.75|||cutflower native-na z4-8
 Solidago 'Leda'|Leda goldenrod|leafy|lance|3.5|D|green||plume|yellow|8-9|2.2|1.5|2.5|||cutflower native-na z4-8
-Solidago 'Loysder Crown'|Loysder Crown goldenrod|leafy|lance|3.5|D|green||plume|yellow|8-9|2.6|1.5|3|||cutflower native-na z4-8
+Solidago rugosa 'Loydser Crown'|Loydser Crown goldenrod, Loysder Crown|leafy|lance|3.5|D|green||plume|yellow|8-9|4|2|5|||cutflower native-na z4-8
 Solidago 'Linner Gold'|Linner Gold goldenrod|leafy|lance|3.5|D|green||plume|gold|8-9|2.8|1.5|3.5|||cutflower native-na z4-8
 Solidago 'Septembergold'|Septembergold goldenrod|leafy|lance|3.5|D|green||plume|gold|9-10|3|1.75|3.5|||cutflower native-na z4-8
 Solidago 'Spätgold'|Spätgold goldenrod|leafy|lance|3.5|D|green||plume|gold|9-10|2.4|1.5|2.75|||cutflower native-na z4-8
@@ -5962,7 +5959,7 @@ Symphyotrichum lateriflorum 'Datschi'|Datschi aster, calico aster|leafy|lance|2.
 Symphyotrichum oblongifolium 'Fanny's'|Fanny's aromatic aster|leafy|lance|2|D|green||daisy|violet|10-11|2.4|2.6|2.75|||native-na z5-8
 Symphyotrichum oblongifolium 'Dream of Beauty'|Dream of Beauty aromatic aster|leafy|lance|2|D|green||daisy|pink|9-11|1|2|1.25|||native-na z5-8
 Symphyotrichum oblongifolium 'Radiant Raydon'|Radiant Raydon aromatic aster|leafy|lance|2|D|green||daisy|violet|9-11|2.4|2.4|2.75|||native-na z5-8
-Symphyotrichum 'Anja's Choice'|Anja's Choice aster, Michaelmas daisy|leafy|heart|4|D|green||daisy|pink|8-10|4|2|5|||native-na z4-8
+Symphyotrichum 'Anja's Choice'|Anja's Choice aster, Michaelmas daisy|leafy|heart|4|D|green||daisy|pink|8-10|3|2|3.5|||native-na z4-8
 Symphyotrichum 'Pixie Dark Eye'|Pixie Dark Eye aster, Michaelmas daisy|leafy|heart|4|D|green||daisy|violet|8-10|3.4|2|4|||native-na z4-8
 Symphyotrichum 'Pixie Red Eye'|Pixie Red Eye aster, Michaelmas daisy|leafy|heart|4|D|green||daisy|lavender|8-10|3.4|2|4|||native-na z4-8
 Symphyotrichum 'Prairie Lavender'|Prairie Lavender aster, Michaelmas daisy|leafy|heart|4|D|green||daisy|lavender|8-10|3|2|3.5|||native-na z4-8
@@ -6029,15 +6026,15 @@ Veronica 'Atomic Pink Ray'|Atomic Pink Ray speedwell|clump|lance|2.5|D|green||sp
 Veronica 'Atomic Sky Ray'|Atomic Sky Ray speedwell|clump|lance|2.5|D|green||spike|lavender|6-8|1|1.1|1.25|||cutflower z4-8
 Veronica 'Atomic Silvery Pink Ray'|Atomic Silvery Pink Ray speedwell|clump|lance|2.5|D|green||spike|pink|6-8|1|1.1|1.25|||cutflower z4-8
 Veronica 'Atomic Indigo Ray'|Atomic Indigo Ray speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1|1.1|1.25|||cutflower z4-8
-Veronica 'Tergensee'|Tergensee speedwell|clump|lance|2.5|D|green||spike|blue|6-8|0.4|1.4|0.5|||cutflower z4-8
+Veronica 'Tergensee'|Tergensee speedwell|mat|lance|2.5|D|green||spike|blue|6-8|0.4|1.4|0.5|||cutflower z4-8
 Veronica 'Total Eclipse'|Total Eclipse speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1.5|1.5|1.75|||cutflower z4-8
 Veronica 'Twilight'|Twilight speedwell|clump|lance|2.5|D|green||spike|violet|6-8|1.4|1.5|1.5|||cutflower z4-8
-Veronica 'Christy'|Christy speedwell|clump|lance|2.5|D|green||spike|blue|6-8|0.4|1.4|0.5|||cutflower z4-8
+Veronica 'Christy'|Christy speedwell|mat|lance|2.5|D|green||spike|blue|6-8|0.4|1.4|0.5|||cutflower z4-8
 Veronica 'Aspire'|Aspire speedwell|clump|lance|2.5|D|green||spike|pink|6-8|1.4|1.4|1.5|||cutflower z4-8
-Veronica 'Tidal Pool'|Tidal Pool speedwell|clump|lance|2.5|D|green||spike|violet|6-8|0.3|2.4|0.4|||cutflower z4-8
-Veronica 'Whitewater'|Whitewater speedwell|clump|lance|2.5|D|green||spike|white|6-8|0.5|1.6|0.75|||cutflower z4-8
-Veronica 'Snowmass'|Snowmass speedwell|clump|lance|2.5|D|green||spike|white|6-8|0.2|1.4|0.3|||cutflower z4-8
-Veronica 'Blue Reflection'|Blue Reflection speedwell|clump|lance|2.5|D|green||spike|lavender|6-8|0.3|1.6|0.4|||cutflower z4-8
+Veronica 'Tidal Pool'|Tidal Pool speedwell|mat|lance|2.5|D|green||spike|violet|6-8|0.3|2.4|0.4|||cutflower z4-8
+Veronica 'Whitewater'|Whitewater speedwell|mat|lance|2.5|D|green||spike|white|6-8|0.5|1.6|0.75|||cutflower z4-8
+Veronica 'Snowmass'|Snowmass speedwell|mat|lance|2.5|D|green||spike|white|6-8|0.2|1.4|0.3|||cutflower z4-8
+Veronica 'Blue Reflection'|Blue Reflection speedwell|mat|lance|2.5|D|green||spike|lavender|6-8|0.3|1.6|0.4|||cutflower z4-8
 Veronica teucrium 'Knallblau'|Knallblau speedwell|clump|toothed|1.5|D|green||spike|blue|5-7|1.1|1.2|1.25|||cutflower native-eu z4-8
 Veronica teucrium 'Kapitän'|Kapitän speedwell|clump|toothed|1.5|D|green||spike|blue|5-7|0.8|1.1|1|||cutflower native-eu z4-8
 Veronica teucrium 'True Blue'|True Blue speedwell|clump|toothed|1.5|D|green||spike|blue|5-7|1|1.2|1.25|||cutflower native-eu z4-8
@@ -6052,7 +6049,7 @@ Veronica gentianoides 'Maihimmel'|Maihimmel speedwell, gentian speedwell|mat|lan
 Veronica gentianoides 'Robusta'|Robusta speedwell, gentian speedwell|mat|lance|3|D|green||spike|lavender|4-6|1.8|1.5|2.25|||groundcover native-as z4-8
 Veronica gentianoides 'Pallida'|Pallida speedwell, gentian speedwell|mat|lance|3|D|green||spike|lavender|4-6|1.4|1.4|1.5|||groundcover native-as z4-8
 Veronica gentianoides 'Little Blues'|Little Blues speedwell, gentian speedwell|mat|lance|3|D|green||spike|blue|4-6|0.9|1.2|1|||groundcover native-as z4-8
-Veronicastrum virginicum 'Challenger'|Challenger Culver's root|leafy|lance|5|D|green|yellow|spike|pink|7-8|4|2|5|||cutflower native-na z3-8
+Veronicastrum virginicum 'Challenger'|Challenger Culver's root|leafy|lance|5|D|green|yellow|spike|pink|7-8|3.6|2|4.25|||cutflower native-na z3-8
 Veronicastrum virginicum 'Marilyn'|Marilyn Culver's root|leafy|lance|5|D|green|yellow|spike|white|7-8|4|2|5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Spring Dew'|Spring Dew Culver's root|leafy|lance|5|D|green|yellow|spike|white|7-8|4|2|5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Alboroseum'|Alboroseum Culver's root|leafy|lance|5|D|green|yellow|spike|pink|7-8|4|2|5|||cutflower native-na z3-8
@@ -6061,12 +6058,12 @@ Veronicastrum virginicum 'White Jolan'|White Jolan Culver's root|leafy|lance|5|D
 Veronicastrum virginicum 'Kleine Blaue'|Kleine Blaue Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|2.8|1.75|3.5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Pointed Finger'|Pointed Finger Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|4|2|5|||cutflower native-na z3-8
 Veronicastrum virginicum 'Spargelspitzen'|Spargelspitzen Culver's root|leafy|lance|5|D|green|yellow|spike|lavender|7-8|4|2|5|||cutflower native-na z3-8
-Veronicastrum virginicum 'Kobaltkaars'|Kobaltkaars Culver's root|leafy|lance|5|D|green|yellow|spike|violet|7-8|4|2|5|||cutflower native-na z3-8
+Veronicastrum sibiricum 'Kobaltkaars'|Kobaltkaars Culver's root, Siberian veronicastrum|leafy|lance|5|D|green|yellow|spike|violet|7-8|4|2|5|||cutflower native-as z4-8
 Veronica prostrata 'Alba'|Alba prostrate speedwell|mat|lance|0.8|D|green||spike|white|5-6|0.4|1.2|0.5|||groundcover wall native-eu z4-8
 Verbena bonariensis 'Buenos Aires'|Buenos Aires verbena, purpletop vervain|leafy|lance|4|D|green||globe|purple|6-10|4|1.5|5|||cutflower z3-8
 Verbena bonariensis 'Little One'|Little One verbena, purpletop vervain|leafy|lance|4|D|green||globe|purple|6-10|2|1.25|2.5|||cutflower z3-8
 Verbena bonariensis 'Cloud'|Cloud verbena, purpletop vervain|leafy|lance|4|D|green||globe|purple|6-10|3|1.75|3.5|||cutflower z3-8
-Verbena 'Royal Dreams'|Royal Dreams verbena, vervain|leafy|lance|4|D|green||globe|purple|6-10|2.6|2|3|||cutflower z3-8
+Verbena bonariensis 'Royal Dreams'|Royal Dreams verbena, vervain|leafy|lance|4|D|green||globe|purple|6-10|2|2|2.75|||cutflower z3-8
 Verbena 'Vanity'|Vanity verbena, vervain|leafy|lance|4|D|green||globe|purple|6-10|2|1.6|2.5|||cutflower z3-8
 Glandularia 'Claret'|Claret verbena, trailing verbena|mat|oak|2.5|S|dark||globe|crimson|4-10|0.8|2.5|1|||groundcover wall z6-10
 Glandularia 'Seabrook's Lavender'|Seabrook's Lavender verbena, trailing verbena|mat|oak|2.5|S|dark||globe|lavender|4-10|0.8|2.5|1|||groundcover wall z6-10
@@ -6256,9 +6253,9 @@ Thalictrum 'Tukker Princess'|Tukker Princess meadow rue|leafy|twice|9|D|blue|yel
 Thalictrum 'Anne'|Anne meadow rue|leafy|twice|9|D|blue|yellow|panicle|lavender|7-9|7|2.25|8.5|||shade cutflower z4-8
 Thalictrum 'Fairy Wings'|Fairy Wings meadow rue|leafy|twice|9|D|blue|yellow|panicle|lavender|7-9|2.4|1.4|2.75|||shade cutflower z4-8
 Thalictrum 'Little Pinkie'|Little Pinkie meadow rue|leafy|twice|9|D|blue|yellow|panicle|pink|7-9|1.6|1.2|1.75|||shade cutflower z4-8
-Thalictrum 'Perfume Star'|Perfume Star meadow rue|leafy|twice|9|D|blue|yellow|panicle|lavender|7-9|4|1.75|5|||shade cutflower z4-8
+Thalictrum actaeifolium 'Perfume Star'|Perfume Star meadow rue, Thalictrum Perfume Star|leafy|twice|9|D|blue|yellow|panicle|lavender|7-9|2.75|1.5|3.25|||shade cutflower z4-8
 Thalictrum 'Sternenhimmel'|Sternenhimmel meadow rue|leafy|twice|9|D|blue|yellow|panicle|lavender|7-9|4|1.75|5|||shade cutflower z4-8
-Thalictrum 'Ghent Ebony'|Ghent Ebony meadow rue|leafy|twice|9|D|dark|yellow|panicle|purple|7-9|6|2|7|||shade cutflower z4-8
+Thalictrum petaloideum 'Ghent Ebony'|Ghent Ebony meadow rue, Thalictrum Ghent Ebony|leafy|twice|9|D|purple|yellow|brush|white|5-7|2.5|1.75|3.25|||shade cutflower z4-8
 Thalictrum aquilegiifolium 'Purpureum'|Purpureum columbine meadow rue|leafy|twice|9|D|blue|yellow|plume|purple|5-7|3.4|1.75|4|||shade cutflower z4-8
 Thalictrum aquilegiifolium 'Small Thundercloud'|Small Thundercloud columbine meadow rue|leafy|twice|9|D|blue|yellow|plume|purple|5-7|2.6|1.5|3|||shade cutflower z4-8
 Thalictrum aquilegiifolium 'My Little Favourite'|My Little Favourite columbine meadow rue|leafy|twice|9|D|blue|yellow|plume|lavender|5-7|1.8|1.4|2.25|||shade cutflower z4-8
@@ -6347,19 +6344,19 @@ Sanguisorba 'Zwarte Bolletjes'|Zwarte Bolletjes burnet, great burnet|clump|pinna
 Sanguisorba 'Sangria'|Sangria burnet, great burnet|clump|pinnate|12|D|green|yellow|globe|crimson|6-9|4|2|5|||cutflower z4-8
 Sanguisorba 'All Time High'|All Time High burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|white|6-9|6|2.4|7|||cutflower z4-8
 Sanguisorba 'Red Buttons'|Red Buttons burnet, great burnet|clump|pinnate|12|D|green|yellow|globe|crimson|6-9|3|1.8|3.5|||cutflower z4-8
-Sanguisorba 'Morning Select'|Morning Select burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|pink|6-9|3.4|2|4|||cutflower z4-8
+Sanguisorba 'Morning Select'|Morning Select burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|pink|6-9|2|1.25|2.5|||cutflower z4-8
 Sanguisorba 'Tsetseguun'|Tsetseguun burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|rose|6-9|3|2|3.5|||cutflower z4-8
 Sanguisorba 'Burr Blanc'|Burr Blanc burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|white|6-9|5|2.2|6|||cutflower z4-8
 Sanguisorba 'Big Pink'|Big Pink burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|rose|6-9|3.4|2.2|4|||cutflower z4-8
 Sanguisorba 'Shiro-fukurin'|Shiro-fukurin burnet, great burnet|clump|pinnate|12|D|variegated|yellow|globe|crimson|6-9|1|1.2|1.25|||cutflower z4-8
 Sanguisorba 'Dali Marble'|Dali Marble burnet, great burnet|clump|pinnate|12|D|variegated|yellow|globe|crimson|6-9|1|1.4|1.25|||cutflower z4-8
-Sanguisorba 'Pink September'|Pink September burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|pink|6-9|4|2|5|||cutflower z4-8
-Sanguisorba 'Crimson Queen'|Crimson Queen burnet, great burnet|clump|pinnate|12|D|green|yellow|globe|crimson|6-9|3.4|2|4|||cutflower z4-8
+Sanguisorba 'Pink September'|Pink September burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|pink|6-9|5.5|2.5|6.5|||cutflower z4-8
+Sanguisorba 'Crimson Queen'|Crimson Queen burnet, great burnet|clump|pinnate|12|D|green|yellow|globe|crimson|6-9|4.25|2|4.75|||cutflower z4-8
 Sanguisorba 'John Coke'|John Coke burnet, great burnet|clump|pinnate|12|D|green|yellow|globe|crimson|6-9|4|2|5|||cutflower z4-8
 Sanguisorba 'Martin's Mulberry'|Martin's Mulberry burnet, great burnet|clump|pinnate|12|D|green|yellow|globe|crimson|6-9|5|2.2|6|||cutflower z4-8
 Sanguisorba 'Ivory Towers'|Ivory Towers burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|white|6-9|5|2.2|6|||cutflower z4-8
 Sanguisorba 'Red Busby'|Red Busby burnet, great burnet|clump|pinnate|12|D|green|yellow|globe|crimson|6-9|2|1.6|2.5|||cutflower z4-8
-Sanguisorba 'Proud Mary'|Proud Mary burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|magenta|6-9|3.4|2|4|||cutflower z4-8
+Sanguisorba 'Proud Mary'|Proud Mary burnet, great burnet|clump|pinnate|12|D|green|yellow|spike|magenta|6-9|2.25|1.75|2.75|||cutflower z4-8
 Bistorta amplexicaulis 'Black Adder'|Black Adder persicaria, mountain fleece, red bistort|leafy|heart|6|D|green||spike|crimson|7-10|2.2|2.4|2.5|||cutflower native-as z5-8
 Bistorta amplexicaulis 'Firedance'|Firedance persicaria, mountain fleece, red bistort|leafy|heart|6|D|green||spike|red|7-10|3|2.6|3.5|||cutflower native-as z5-8
 Bistorta amplexicaulis 'Anne's Choice'|Anne's Choice persicaria, mountain fleece, red bistort|leafy|heart|6|D|green||spike|pink|7-10|2.6|2.4|3|||cutflower native-as z5-8
@@ -6443,8 +6440,7 @@ Rodgersia 'Perthshire Bronze'|Perthshire Bronze rodgersia|petiole|hand|18|D|bron
 Rheum palmatum 'Bowles's Crimson'|Bowles's Crimson ornamental rhubarb, Chinese rhubarb|petiole|maple|26|D|dark||plume|crimson|5-6|7|5|8|||water z4-7
 Rheum palmatum 'Red Herald'|Red Herald ornamental rhubarb, Chinese rhubarb|petiole|maple|26|D|dark||plume|crimson|5-6|7.5|5|9|||water z4-7
 Rheum palmatum 'Hadspen Crimson'|Hadspen Crimson ornamental rhubarb, Chinese rhubarb|petiole|maple|26|D|dark||plume|crimson|5-6|7|5|8|||water z4-7
-Phygelius 'Coral Princess'|Coral Princess Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|apricot|6-10|2|2|2.5|fast|brown|native-af z7-9
-Phygelius 'Pink Trumpet'|Pink Trumpet Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|pink|6-10|4|3.5|5|fast|brown|native-af z7-9
+Phygelius aequalis 'Pink Trumpet'|Pink Trumpet Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|pink|6-10|3|3|3.5|fast|brown|native-af z7-9
 Phygelius 'Sunshine'|Sunshine Cape fuchsia, Cape figwort|bush|oval|3|S|gold||bell|red|6-10|3|2.5|3.5|fast|brown|native-af z7-9
 Phygelius 'Candydrops Red'|Candydrops Red Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|red|6-10|2|2|2.5|fast|brown|native-af z7-9
 Phygelius 'Candydrops Cream'|Candydrops Cream Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|cream|6-10|2|2|2.5|fast|brown|native-af z7-9
@@ -6456,13 +6452,13 @@ Phygelius 'Funfair Orange'|Funfair Orange Cape fuchsia, Cape figwort|bush|oval|3
 Phygelius 'Funfair Wine'|Funfair Wine Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|crimson|6-10|2.4|2.5|3|fast|brown|native-af z7-9
 Phygelius 'Funfair Yellow'|Funfair Yellow Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|yellow|6-10|2.4|2.5|3|fast|brown|native-af z7-9
 Phygelius 'Funfair Cream'|Funfair Cream Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|cream|6-10|2.4|2.5|3|fast|brown|native-af z7-9
-Phygelius 'Croftway Coral Princess'|Croftway Coral Princess Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|apricot|6-10|2.4|2.4|3|fast|brown|native-af z7-9
+Phygelius 'Croftway Coral Princess'|Croftway Coral Princess cape fuchsia, Coral Princess, Phygelius|bush|oval|3|S|dark||bell|apricot|6-10|2.4|2.4|3|fast|brown|native-af z7-9
 Phygelius 'New Sensation'|New Sensation Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|magenta|6-10|3|3|3.5|fast|brown|native-af z7-9
 Phygelius 'Ivory Twist'|Ivory Twist Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|cream|6-10|2.4|2.4|3|fast|brown|native-af z7-9
 Phygelius 'Raspberry Swirl'|Raspberry Swirl Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|rose|6-10|2.4|2.4|3|fast|brown|native-af z7-9
 Phygelius 'Lemon Spritzer'|Lemon Spritzer Cape fuchsia, Cape figwort|bush|oval|3|S|variegated||bell|red|6-10|3|2.5|3.5|fast|brown|native-af z7-9
 Phygelius 'Logan's Pink'|Logan's Pink Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|pink|6-10|3.4|3|4|fast|brown|native-af z7-9
-Phygelius 'Trewidden Pink'|Trewidden Pink Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|pink|6-10|4|3.5|5|fast|brown|native-af z7-9
+Phygelius 'Trewidden Pink'|Trewidden Pink Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|pink|6-10|3|3|3.75|fast|brown|native-af z7-9
 Phygelius 'Aylesbury Passion'|Aylesbury Passion Cape fuchsia, Cape figwort|bush|oval|3|S|dark||bell|magenta|6-10|2.4|2.4|3|fast|brown|native-af z7-9
 Phygelius aequalis 'Cedric Morris'|Cedric Morris Cape fuchsia|bush|oval|3|S|dark||bell|rose|6-10|3.4|3|4|fast|brown|native-af z7-9
 Muenchhusia moscheutos 'Disco Belle Red'|Disco Belle Red hardy hibiscus, rose mallow, Hibiscus moscheutos|leafy|heart|6|D|green||trumpet|red|7-9|2.4|2.2|2.75|||native-na z4-9
@@ -6812,7 +6808,6 @@ Stokesia laevis 'Blue Moon'|Blue Moon Stokes' aster|clump|lance|7|S|dark||daisy|
 Stokesia laevis 'Blue Frills'|Blue Frills Stokes' aster|clump|lance|7|S|dark||daisy|blue|6-8|1.2|1.25|1.5|||cutflower native-na z5-9
 Stokesia laevis 'Totally Stoked Riptide'|Totally Stoked Riptide Stokes' aster|clump|lance|7|S|dark||daisy|violet|6-8|1|1.4|1.25|||cutflower native-na z5-9
 Stokesia laevis 'Totally Stoked Whitecaps'|Totally Stoked Whitecaps Stokes' aster|clump|lance|7|S|dark||daisy|white|6-8|1|1.4|1.25|||cutflower native-na z5-9
-Stokesia laevis 'Omega'|Omega Stokes' aster|clump|lance|7|S|dark||daisy|lavender|6-8|2|1.4|2.5|||cutflower native-na z5-9
 Symphytum 'Lambrook Sunrise'|Lambrook Sunrise comfrey|mat|oval|6|S|gold||bell|blue|4-6|1.4|1.5|1.5|||shade groundcover z4-8
 Symphytum 'Rubrum'|Rubrum comfrey|mat|oval|6|S|green||bell|red|4-6|1.4|1.75|1.5|||shade groundcover z4-8
 Symphytum 'Lambrook Silver'|Lambrook Silver comfrey|mat|oval|6|S|silver||bell|blue|4-6|1.2|1.5|1.5|||shade groundcover z4-8
@@ -6874,9 +6869,9 @@ Ligularia dentata 'Pandora'|Pandora ligularia, leopard plant|petiole|round|12|D|
 Ligularia dentata 'Garden Confetti'|Garden Confetti ligularia, leopard plant|petiole|round|12|D|striped||daisy|orange|7-9|1.8|1.8|2.25|||shade water native-as z4-8
 Ligularia dentata 'Franz Feldweber'|Franz Feldweber ligularia, leopard plant|petiole|round|12|D|green||daisy|orange|7-9|3.6|3|4.5|||shade water native-as z4-8
 Ligularia dentata 'Moorblut'|Moorblut ligularia, leopard plant|petiole|round|12|D|purple||daisy|orange|7-9|3.2|3|3.5|||shade water native-as z4-8
-Ligularia 'Laternchen'|Laternchen ligularia|petiole|maple|11|D|dark||spike|yellow|7-8|4|2.6|5|||shade water native-as z4-8
-Ligularia 'Weihenstephan'|Weihenstephan ligularia|petiole|maple|11|D|dark||spike|yellow|7-8|5|3|6|||shade water native-as z4-8
-Ligularia 'Sungold'|Sungold ligularia|petiole|maple|11|D|dark||spike|yellow|7-8|4.6|3|5.5|||shade water native-as z4-8
+Ligularia 'Laternchen'|Laternchen ligularia|petiole|heart|11|D|dark||spike|yellow|7-8|4|2.6|5|||shade water native-as z4-8
+Ligularia 'Weihenstephan'|Weihenstephan ligularia|petiole|heart|11|D|dark||spike|yellow|7-8|5|3|6|||shade water native-as z4-8
+Ligularia 'Sungold'|Sungold ligularia|petiole|heart|11|D|dark||spike|yellow|7-8|4.6|3|5.5|||shade water native-as z4-8
 Ligularia 'Palmatiloba'|Palmatiloba ligularia|petiole|maple|11|D|dark||daisy|gold|7-8|5|3|6|||shade water native-as z4-8
 Ligularia 'Hessei'|Hessei ligularia|petiole|heart|11|D|dark||daisy|gold|7-8|5|3|6|||shade water native-as z4-8
 Ligularia 'Dragon Wings'|Dragon Wings ligularia|petiole|maple|11|D|dark||spike|yellow|7-8|4.6|2.6|5.5|||shade water native-as z4-8
@@ -6907,10 +6902,9 @@ Betonica officinalis 'Spitzweg'|Spitzweg betony, Stachys officinalis|clump|oval|
 Betonica officinalis 'Nivea'|Nivea betony, Stachys officinalis|clump|oval|4|S|green||spike|white|6-8|1|1|1.25|||cutflower z4-8
 Betonica macrantha 'Rosea'|Rosea big betony, Stachys macrantha|clump|oval|4|S|green||spike|pink|6-8|1.6|1.5|1.75|||cutflower z4-8
 Betonica macrantha 'Violacea'|Violacea big betony, Stachys macrantha|clump|oval|4|S|green||spike|violet|6-8|1.6|1.5|1.75|||cutflower z4-8
-Stachys byzantina 'Big Ears'|Big Ears lamb's ears|mat|oval|4|S|silver||spike|lavender|6-7|1|2|1.25|||groundcover z4-8
+Stachys byzantina 'Big Ears'|Big Ears lamb's ears, Helene von Stein, Helen von Stein|mat|oval|7|S|silver||spike|lavender|6-7|1|2|1.25|||groundcover z4-8
 Stachys byzantina 'Striped Phantom'|Striped Phantom lamb's ears|mat|oval|4|S|variegated||spike|lavender|6-7|1|1.5|1.25|||groundcover z4-8
 Stachys byzantina 'Silky Fleece'|Silky Fleece lamb's ears|mat|oval|4|S|silver||spike|lavender|6-7|0.4|1.2|0.5|||groundcover z4-8
-Stachys byzantina 'Sheila McQueen'|Sheila McQueen lamb's ears|mat|oval|4|S|silver||spike|lavender|6-7|1|1.5|1.25|||groundcover z4-8
 Stachys byzantina 'Limelight'|Limelight lamb's ears|mat|oval|4|S|lime||spike|lavender|6-7|1|1.5|1.25|||groundcover z4-8
 Stachys byzantina 'Little Lamb'|Little Lamb lamb's ears|mat|oval|4|S|silver||spike|lavender|6-7|0.4|1|0.5|||groundcover z4-8
 Saxifraga × arendsii 'Highlander Red'|Highlander Red mossy saxifrage|mat|cut|0.7|E|green||star|red|4-5|0.4|0.8|0.5|||wall groundcover z4-7
@@ -7111,7 +7105,7 @@ Origanum 'Nymphenburg'|Nymphenburg ornamental oregano|clump|oval|1|S|green||pani
 Origanum 'Emma Stanley'|Emma Stanley ornamental oregano|clump|oval|1|S|green||panicle|rose|7-9|0.8|1|1|||herb cutflower z5-9
 Origanum 'Gold Splash'|Gold Splash ornamental oregano|clump|oval|1|S|striped||panicle|pink|7-9|1|1.2|1.25|||herb cutflower z5-9
 Origanum 'Drops of Jupiter'|Drops of Jupiter ornamental oregano|clump|oval|1|S|gold||panicle|purple|7-9|2.2|2.2|2.5|||herb cutflower z5-9
-Origanum 'Xera Cascade'|Xera Cascade ornamental oregano|clump|oval|1|S|grey||panicle|pink|7-9|0.6|1.6|0.75|||herb cutflower z5-9
+Origanum 'Xera Cascade'|Xera Cascade ornamental oregano|mat|oval|1|S|grey||panicle|pink|7-9|0.6|1.6|0.75|||herb cutflower z5-9
 Origanum 'Goudgeel'|Goudgeel ornamental oregano|clump|oval|1|S|gold||panicle|pink|7-9|1|1.2|1.25|||herb cutflower z5-9
 Origanum 'Pagoda Bells'|Pagoda Bells ornamental oregano|clump|oval|1|S|grey||panicle|pink|7-9|0.8|1.5|1|||herb cutflower z5-9
 Hesperantha coccinea 'Fenland Daybreak'|Fenland Daybreak crimson flag, kaffir lily, Schizostylis|clump|blade|14|S|green||star|pink|9-11|1.8|1.2|2.25|||cutflower native-af water z6-9
@@ -7225,9 +7219,9 @@ Thymus 'Porlock'|Porlock thyme|mound|needle|0.4|E|grey||globe|pink|5-7|0.9|1.2|1
 Thymus 'Orange Balsam'|Orange Balsam thyme|mound|needle|0.4|E|grey||globe|pink|5-7|0.8|1|1|medium|brown|herb edible medicinal pot native-eu z5-9
 Thymus 'Fragrantissimus'|Fragrantissimus thyme|mound|needle|0.4|E|grey||globe|white|5-7|1|1|1.25|medium|brown|herb edible medicinal pot native-eu z5-9
 Thymus 'English Wedgwood'|English Wedgwood thyme|mound|needle|0.4|E|grey||globe|lavender|5-7|0.8|1|1|medium|brown|herb edible medicinal pot native-eu z5-9
-Thymus 'Dartmoor'|Dartmoor thyme|mound|needle|0.4|E|green||globe|pink|5-7|0.4|1.2|0.5|medium|brown|herb edible medicinal pot native-eu z5-9
+Thymus 'Dartmoor'|Dartmoor thyme|mat|needle|0.4|E|green||globe|pink|5-7|0.4|1.2|0.5|medium|brown|herb edible medicinal pot native-eu z5-9
 Thymus 'Pinewood'|Pinewood thyme|mound|needle|0.4|E|green||globe|pink|5-7|0.9|1.2|1|medium|brown|herb edible medicinal pot native-eu z5-9
-Thymus 'Caraway Carpet'|Caraway Carpet thyme|mound|needle|0.4|E|dark||globe|pink|5-7|0.3|1.4|0.4|medium|brown|herb edible medicinal pot native-eu z5-9
+Thymus 'Caraway Carpet'|Caraway Carpet thyme|mat|needle|0.4|E|dark||globe|pink|5-7|0.3|1.4|0.4|medium|brown|herb edible medicinal pot native-eu z5-9
 Thymus 'Worfield Gardens'|Worfield Gardens thyme|mound|needle|0.4|E|grey||globe|pink|5-7|0.8|1|1|medium|brown|herb edible medicinal pot native-eu z5-9
 Lunaria annua 'Variegata'|Variegata honesty, money plant|leafy|heart|5|D|variegated||panicle|purple|4-6|2.6|1.2|3|||shade native-eu cutflower z5-9
 Lunaria annua 'Alba Variegata'|Alba Variegata honesty, money plant|leafy|heart|5|D|variegated||panicle|white|4-6|2.6|1.2|3|||shade native-eu cutflower z5-9

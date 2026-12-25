@@ -17,6 +17,7 @@
 --sgracilis
 04sconyzoides
 +bicostata subsp. bicostata;bicostata subsp. meruensis;conyzoides subsp. conyzoides;conyzoides subsp. kraussii;vernonioides subsp. mufindiensis;vernonioides subsp. vernonioides
+?tomentosa
 >ageratoides=Alomia ageratoides;alata=Litogyne gariepina;angustifolia=conyzoides subsp. conyzoides;aquatica=Adenostemma viscosum;auriculata=Dichrocephala integrifolia subsp. integrifolia;bechioides=Vernonia diversifolia subsp. bechioides;bidentis=Flaveria bidentis;brasiliensis=Epaltes brasiliensis;corymbosa=conyzoides subsp. conyzoides;cunninghamii=Epaltes cunninghamii;divaricata=Brachyscome assamica;divergens=Laggera alata;gariepina=Litogyne gariepina;glomerata=Dichrocephala integrifolia subsp. integrifolia;integrifolia=Dichrocephala integrifolia;involucrata=Centratherum repens;kraussii=conyzoides subsp. kraussii;megacephala=conyzoides subsp. conyzoides;megapolitana=conyzoides subsp. conyzoides;monocephala=Bothriocline monocephala;nepalensis=Grangea maderaspatana;paniculata=Dichrocephala integrifolia subsp. integrifolia;parviflora=conyzoides subsp. conyzoides;pubescens=Gutenbergia pubescens;ramosa=conyzoides subsp. conyzoides;repanda=Helenium glaucum;rueppellii=Gutenbergia rueppellii var. rueppellii;sinapifolia=Dichrocephala integrifolia subsp. integrifolia;sparganophora=Struchium sparganophorum;struchium=Struchium sparganophorum;uniflora=Sclerolepis uniflora
 =Ethuliopsis
 >cunninghamii=Epaltes cunninghamii;dioica=Epaltes cunninghamii

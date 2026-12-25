@@ -28,6 +28,7 @@
 =Kuhitangia
 >knorringiana=Acanthophyllum knorringianum;popovii=Acanthophyllum popovii
 =Kuhlhasseltia
+?motuoensis
 >carrii=Ludisia discolor;gilesii=Odontochilus gilesii;gouanyuanensis=Odontochilus gouanyuanensis;gracilis=Cystorchis gracilis;halconensis=Schuitemania merrillii;integra=Odontochilus integrus;javanica=Odontochilus javanicus;kinabaluensis=Odontochilus javanicus;merrillii=Odontochilus whiteheadii;muricata=Odontochilus muricatus;nakaiana=Odontochilus nakaianus;papuana=Odontochilus papuanus;rajana=Odontochilus rajanus;sibelae=Odontochilus sibelae;whiteheadii=Odontochilus whiteheadii;yakushimensis=Odontochilus yakushimensis
 =Kuhlia
 >brasiliensis=Banara brasiliensis;glauca=Banara glauca;mollis=Banara guianensis;morindifolia=Utania volubilis var. volubilis;parviflora=Banara parviflora;ulmifolia=Banara ulmifolia
@@ -39,6 +40,7 @@
 --wapterocarpum
 9awmacrocarpum
 =Kuhnia
+?albicaulis
 >adenolepis=Brickellia adenolepis;altaica=Brickellia eupatorioides;arabica=Pegolettia senegalensis;arguta=Trichogonia arguta;baccharoides=Bahianthus viscosus;chlorolepis=Brickellia leptophylla;cinerea=Brickellia eupatorioides;critonia=Brickellia eupatorioides;dasypia=Brickellia eupatorioides;divaricata=Brickellia eupatorioides;elliptica=Brickellia eupatorioides;eupatorioides=Brickellia eupatorioides;fitzpatrickii=Brickellia suaveolens;frutescens=Brickellia leptophylla;fruticosa=Brickellia frutescens;fulva=Brickellia eupatorioides;glabra=Brickellia eupatorioides;glabrata=Gyptis oblongifolia;glomerata=Brickellia eupatorioides;glutinosa=Brickellia eupatorioides;gooddingii=Brickellia suaveolens;hirtiflora=Trichogonia hirtiflora;hitchcockii=Brickellia suaveolens;icosantha=Trichogoniopsis podocarpa;jacobaea=Brickellia suaveolens;kuhnia=Brickellia eupatorioides;latifolia=Brickellia eupatorioides;leptophylla=Brickellia leptophylla;linearifolia=Jaumea linearifolia;macrantha=Brickellia macranthra;maximiliani=Brickellia suaveolens;media=Brickellia eupatorioides;microphylla=Brickellia rosmarinifolia;mosieri=Brickellia mosieri;multiramea=Ophryosporus triangularis;oreithales=Brickellia oreithales;paniculata=Brickellia eupatorioides;pinnata=Dalea pinnata;podocarpa=Trichogoniopsis podocarpa;pubescens=Brickellia eupatorioides;pyrifolia=Brickellia rosmarinifolia;reticulata=Brickellia suaveolens;rosmarinifolia=Brickellia rosmarinifolia;schaffneri=Brickellia schaffneri;spicata=Liatris spicata;suaveolens=Brickellia suaveolens;triplinervis=Brickellia oreithales;tuberosa=Brickellia eupatorioides;villosa=Trichogonia villosa;virgata=Brickellia eupatorioides
 =Kuhnistera
 >adenopoda=Dalea pinnata var. adenopoda;agastachya=Dalea obovata;candida=Dalea candida;carnea=Dalea carnea;carolinensis=Dalea pinnata var. pinnata;compacta=Dalea compacta;decumbens=Dalea compacta var. compacta;emarginata=Dalea emarginata;exilis=Dalea exigua;feayi=Dalea feayi;flavescens=Dalea flavescens;foliosa=Dalea foliosa;gattingeri=Dalea gattingeri;gracilis=Dalea mountjoyae;grisea=Dalea villosa var. grisea;microphylla=Dalea drummondiana;multiflora=Dalea multiflora;obovata=Dalea obovata;occidentalis=Dalea candida var. oligophylla;oligophylla=Dalea candida var. candida;ornata=Dalea ornata;phleoides=Dalea phleoides;pinnata=Dalea pinnata;pulcherrima=Dalea compacta var. pubescens;purpurea=Dalea purpurea;reverchonii=Dalea reverchonii;rosea=Dalea carnea var. carnea;sabinalis=Dalea sabinalis;searlsiae=Dalea searlsiae;tenuifolia=Dalea tenuifolia;tenuis=Dalea tenuis;truncata=Dalea pinnata var. adenopoda;villosa=Dalea villosa;violacea=Dalea purpurea var. purpurea
@@ -53,6 +55,7 @@
 8yuplicatilis
 >disticha=plicatilis
 =Kumaria
+?cymbiformis
 >spicata=Haworthia retusa var. retusa
 =Kumlienia
 >cooleyae=Arcteranthis cooleyae;hystricula=Ranunculus hystriculus
@@ -108,9 +111,12 @@
 84ucambagei;pomifera
 8cuciliata;micrantha;micromera;muelleri;pauciflora;salina;sinclairii
 +capitata subsp. capitata;capitata subsp. seminuda;ericifolia subsp. ericifolia;ericifolia subsp. subulata;juniperoides subsp. juniperoides;juniperoides subsp. pernervosa;micrantha subsp. hirtiflora;micrantha subsp. micrantha;micrantha subsp. oligandra;micrantha subsp. petiolata;opposita var. leichhardtii;opposita var. opposita;similis subsp. mediterranea;similis subsp. similis
+?sprengelioides
 >brachyandra=Aggreflorum brachyandrum;corifolia=ambigua;glabriuscula=muelleri;hirsuta=capitata subsp. capitata;oligandra=micrantha subsp. oligandra;pelagia=ambigua;podantha=Leptospermopsis oligandra;propinqua=ericifolia subsp. ericifolia;schaueri=capitata;sericea=pulchella;spicata=recurva;vestita=ericifolia subsp. ericifolia;villiceps=preissiana
 =Kunzia
 >glandulosa=Purshia glandulosa;tridentata=Purshia tridentata
+=Kunzmannia
+?roraimae
 =Kupea
 3xwjonii;martinetugei
 =Kupeantha
@@ -129,6 +135,7 @@
 =Kurria
 >floribunda=Hymenodictyon floribundum
 =Kurrimia
+?bipartita;gracilis;luzonica;maingayi;minor
 >archboldiana=Bhesa archboldiana;calophylla=Bhesa robusta;ceylanica=Bhesa ceylanica;indica=Bhesa indica;macrophylla=Itea macrophylla;paniculata=Bhesa paniculata;pulcherrima=Bhesa robusta;robusta=Bhesa robusta;sinica=Bhesa robusta
 =Kuruna
 0isdensifolia
@@ -154,3 +161,5 @@
 >speciosa=sericantha
 =× Kumalista
 >corderoyi=× Gonimara corderoyi
+=× Kunzspermum
+?hirakimata*

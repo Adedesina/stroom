@@ -63,15 +63,19 @@
 8zsandreaeana;archeri;aspera;blyderiverensis;boleana;erectiloba;hislopii;keniensis;leachii;levyi;nigeriana;occulta;recondita;schneideriana;similis;tanganyikensis
 8zuhystrix;kennedyana;kirkii;longii;nouhuysii;pendula;piersii;pillansii;praestans;procumbens;quinta;stapelioides;whitesloaneana;witzenbergensis;zebrina;× distincta
 +barbata subsp. barbata;barbata subsp. ingeae;hislopii subsp. cashelensis;hislopii subsp. hislopii;hislopii subsp. robusta;hystrix subsp. hystrix;hystrix subsp. parvula;keniensis var. globosa;keniensis var. grandiflora;keniensis var. keniensis;keniensis var. nairobiensis;longii subsp. echidnopsoides;longii subsp. longii;verekeri subsp. angolensis;verekeri subsp. pauciflora;verekeri subsp. verekeri;volkartii var. repens;volkartii var. volkartii;zebrina subsp. insigniflora;zebrina subsp. zebrina
+?haddaica;× albomaculata;× transmutata
 >appendiculata=hystrix subsp. hystrix;arabica=macrocarpa;bayeri=thuretii;bicampanulata=kirkii;blackbeardiae=zebrina subsp. zebrina;brevirostris=thuretii;campanulata=barbata subsp. barbata;cashelensis=hislopii subsp. cashelensis;clavigera=barbata subsp. barbata;confusa=zebrina subsp. insigniflora;crispa=barbata subsp. barbata;decemdentata=barbata subsp. barbata;duodecimfida=barbata subsp. barbata;echidnopsioides=longii subsp. echidnopsoides;herrei=namaquensis;ingeae=barbata subsp. ingeae;inornata=thuretii;insigniflora=zebrina subsp. insigniflora;lentiginosa=guttata;montana=volkartii var. volkartii;occellata=guttata;owamboensis=namaquensis;penzigii=macrocarpa;primulina=thuretii;repens=volkartii var. repens;rogersii=oculata;scabra=thuretii;simplex=humilis;smithersii=reticulata;sprengeri=Orbea sprengeri;striata=thuretii;thudichumii=humilis;tubata=barbata subsp. barbata;venusta=guttata;verticillata=reticulata;vogtsii=stapelioides
 =Huerniopsis
 >atrosanguinea=Piaranthus atrosanguineus;decipiens=Piaranthus decipiens;gibbosa=Piaranthus atrosanguineus;papillata=Piaranthus atrosanguineus
 =Huertea
 9ascubensis
 9awglandulosa;granadina;putumayensis
+=Huertia
+?mariquitensis
 =Huetia
 >cretica=Geocaryum creticum;cynapioides=Geocaryum cynapioides;pumila=Geocaryum pumilum
 =Hufelandia
+?caracasana
 >anay=Beilschmiedia anay;costaricensis=Beilschmiedia costaricensis;curviramea=Beilschmiedia curviramea;emarginata=Beilschmiedia emarginata;latifolia=Beilschmiedia latifolia;mexicana=Beilschmiedia mexicana;ovalis=Beilschmiedia ovalis;pendula=Beilschmiedia pendula;rigida=Beilschmiedia rigida;sulcata=Beilschmiedia sulcata;taubertiana=Beilschmiedia taubertiana;thomaea=Beilschmiedia pendula;thyrsiflora=Laurus thyrsiflora;tovariensis=Beilschmiedia tovarensis
 =Hugelia
 >abramsii=Eriastrum abramsii;brauntonii=Eriastrum pluriflorum subsp. pluriflorum;densifolia=Eriastrum densifolium;diffusa=Eriastrum diffusum;elongata=Eriastrum densifolium subsp. elongatum;eremica=Eriastrum eremicum;filifolia=Eriastrum filifolium;floccosa=Eriastrum luteum;hooveri=Eriastrum hooveri;lanata=Eriastrum densifolium subsp. elongatum;lutea=Eriastrum luteum;pluriflora=Eriastrum pluriflorum;virgata=Eriastrum virgatum
@@ -122,12 +126,14 @@
 =Hulteniella
 5caintegrifolia
 =Hulthemia
+?javanica
 >berberifolia=Rosa persica;persica=Rosa persica
 =Hultholia
 6ywmimosoides
 =Huluarum
 --wenigmaticum
 =Humata
+?asplenioides
 >aemula=Davallia sessilifolia;affinis=Davallia affinis;alpina=Davallia repens;andersonii=Davallia fejeensis;angustata=Davallia angustata;archboldii=Davallia pectinata;assamica=Davallia assamica;attenuata=Davallia angustata;banksii=Davallia pectinata;bipinnatifida=Davallia repens;botrychioides=Davallia repens;brackenridgei=Davallia cumingii;brassii=Davallia brassii;brooksii=Davallia repens;carolinensis=Davallia angustata;chaerophylla=Davallia alternifrons;chaerophylloides=Davallia chaerophylloides;chrysanthemifolia=Davallia repens;cicutarioides=Saccoloma cicutarioides;contigua=Grammitis contigua;corniculata=Davallia corniculata;crassifrons=Davallia repens;cromwelliana=Davallia repens;cumingii=Davallia cumingii;dareoidea=Asplenium ritoense;deltoidea=Davallia repens;dimorpha=Davallia dimorpha;dissecta=Davallia repens;dryopteridifrons=Leucostegia immersa;elata=Davallia epiphylla;elegans=Davallia denticulata;epiphylla=Davallia epiphylla;falcinella=Davallia falcinella;ferulacea=Saccoloma ferulaceum;gaimardiana=Davallia pectinata;grandissima=Dennstaedtia platyphylla;griffithiana=Davallia griffithiana;henryana=Davallia platylepis;heterophylla=Davallia heterophylla;hirsuta=Dennstaedtia hirsuta;hookeri=Davallia hookeri;hosei=Tapeinidium gracile;huahinensis=Davallia pectinata;hymenophylloides=Davallia affinis;immersa=Leucostegia immersa;imrayana=Lindsaea imrayana;intermarginalis=Davallia pectinata;intermedia=Davallia repens;introrsa=Davallia repens;kaudernii=Davallia repens;kinabaluensis=Davallia kinabaluensis;kingii=Davallia viscidula;lanuginosa=Davallia pectinata;ledermannii=Davallia repens;lepida=Davallia graeffei;longula=Davallia repens;macrostegia=Davallia chrysanthemifolia;mannii=Asplenium dielmannii;mecodiodes=Davallia repens;melanophlebia=Davallia pectinata;membranulosa=Davallia membranulosa;micans=Davallia assamica;microsora=Davallia angustata;minuscula=Davallia repens;moritziana=Davallia repens;multidentata=Davallia multidentata;multifida=Davallia repens;mutata=Davallia angustata;neoguineensis=Davallia repens;nephrodioides=Davallia borneensis;nervosa=Davallia heterophylla;obtusata=Davallia chrysanthemifolia;ophioglossa=Davallia heterophylla;papuana=Davallia epiphylla;parallela=Davallia pectinata;parvula=Davallia parvula;patens=Davallia denticulata;pauxilla=Davallia pusilla;pectinata=Davallia pectinata;pedata=Davallia repens;perdurans=Davallia perdurans;perpusilla=Davallia repens;pinnata=Davallia pentaphylla;pinnatifida=Davallia repens;platylepis=Davallia platylepis;polypodioides=Davallia sessilifolia;puberula=Davallia repens;pulcherrima=Asplenium pulcherrimum;pulchra=Davallia alternifrons;pusilla=Davallia pusilla;pusilloides=Davallia pusilloides;pyxidata=Davallia pyxidata;repens=Davallia repens;rigida=Davallia repens;scandens=Odontosoria scandens;schlechteri=Davallia repens;seramensis=Davallia seramensis;serrata=Davallia cumingii;sessilifolia=Davallia sessilifolia;similis=Davallia similis;solida=Davallia solida;squarrosa=Davallia corniculata;subtilis=Davallia repens;subvestita=Davallia subvestita;tenuis=Davallia repens;tenuivenia=Davallia pectinata;trifoliata=Davallia cumingii;trukensis=Davallia pectinata;tyermanii=Davallia tyermanii;undulata=Davallia undulata;vestita=Davallia repens;viscidula=Davallia viscidula;werneri=Davallia repens;yunnanensis=Davallia yunnanensis
 =Humbertacalia
 1msracemosa
@@ -238,6 +244,7 @@
 =Huodendron
 9aubiaristatum;tibeticum;tomentosum
 +biaristatum var. biaristatum;biaristatum var. parviflorum;tomentosum var. guangxiensis;tomentosum var. tomentosum
+?decorticatum;yunnanense
 >chunianum=biaristatum var. biaristatum;parvifolium=biaristatum var. parviflorum;siamicum=Styrax porterianus
 =Huonia
 >laevis=Acronychia laevis
@@ -270,6 +277,7 @@
 84ubillardierei;dentata;dianae;eremorum;hypogaea;ocanana;suberecta;tetragona;varia
 84wacifolia;affinis;brongniartii;chamaeleon;cleefiana;eversa;firma;intermedia;recurvifolia;reflexa;riobambensis;unguiculata;urbanii
 +crassa var. crassa;crassa var. gelida;crassa var. manus-diaboli;curvifolia var. curvifolia;curvifolia var. parvifolia;linifolia var. jenmanii;linifolia var. linifolia;linifolia var. planifolia;linifolia var. tenuifolia;quasipolytrichoides var. quasipolytrichoides;quasipolytrichoides var. rectifolia;reflexa var. minor;reflexa var. reflexa
+?copelandii
 >acuminata=selago;acutifolia=squarrosa;albescens=carinata;aloifolia=hamiltonii;apolinari-mariae=selago;arctica=appressa;arthuri=ocanana;aschersonii=quadriforiata;bifida=reflexa var. reflexa;blepharodes=affinis;boliviana=hippuridea;bonapartei=Urostachys bonapartei;brauseana=bradeorum;buesii=aristei;caracasica=hartwegiana;caudifolia=dalhousieana;cavei=lajouensis;clarae=dalhousieana;coriacea=firma;costaricensis=tubulosa;cubana=taxifolia;darwiniana=crassa var. crassa;densifolia=reflexa var. reflexa;desvauxii=varia;dixitiana=selago;durissima=pruinosa;ecuadorica=eversa;edanoi=salvinioides;erythraea=crassa var. crassa;feejeensis=phlegmaria;filiformis=verticillata;flaccida=mollicoma;formosana=cryptomerina;gehrtii=fontinaloides;goudotii=schmidtchenii;helmii=gnidioides;heroldii=goebelii;hilliana=niligarica;hookeri=squarrosa;hupehensis=nanchuanensis;indica=shresthae;integrifolia=cryptomerina;jamesonii=compacta;jenmannii=linifolia var. jenmanii;juniperistachya=fordii;kamaensis=herteriana;kandavuensis=phlegmarioides;kaysseri=bolanica;kingdonwardiana=bucahwangensis;laxa=carinata;lechleri=hippuridea;leitzii=loefgreniana;lellingeri=myrtuosa;leptodon=reflexa var. reflexa;lindaviana=wilsonii;lindeneri=dichotoma;longearistata=heterocarpos;longipetiolata=javanica;luederwaldtii=deminuens;macrostachys=phyllantha;maerhkangensis=herteriana;magnifica=dalhousieana;mazumdariana=arunachalensis;mexiae=reflexa var. reflexa;minimadenta=sutchueniana;molongensis=echinata;montana=hippuridea;monticola=zollingeri;moritzii=ocanana;mortonii=dichotoma;multidichotoma=herteriana;novae-zelandica=varia;obscure-denticulata=herteriana;papillata=weberbaueri;parvifolia=reflexa var. reflexa;passerinoides=taxifolia;pearcei=reflexa var. reflexa;petiolata=hamiltonii;phelpsii=robusta;pilgeriana=crassa var. crassa;piscium=pinifolia;polaris=varia;polytrichoides=verticillata;pseudophlegmaria=phlegmarioides;reflexointegra=quasipolytrichoides var. quasipolytrichoides;rimbachii=Lycopodium rimbachii;rubicaulis=erubescens;sanctae-barbarae=saururus;schlechtendalii=dichotoma;schneei=venezuelanica;setacea=pulcherrima;simonii=phlegmaria;smithiana=cavifolia;socratis=rosenstockiana;sodiroana=lindenii;sotae=aristei;spongiosa=reflexa var. reflexa;springii=crassa var. crassa;struthioloides=carinata;stuebelii=lindenii;subtrifoliata=australis;subulifolia=pulcherrima;sydowiora=mooreana;sydowiorum=mooreana;tahkuanensis=kangdingensis;taiwanensis=cryptomerina;takingensis=chinensis;thwaitesii=herteriana;trachyloma=ocanana;tuerckheimii=pringlei;ulicifolia=squarrosa;underwoodiana=capillaris;vanikorensis=carinata;versteegii=macgregorii;vorwerkii=ceylanica;whangshanensis=quasipolytrichoides var. quasipolytrichoides;whartoniensis=macgregorii;whitfordii=magnusiana;wohlberedtii=lindenii;wusugongii=erubescens;yakusimensis=somae;× beitelii=× josephbeitelii;× helleri=× sulcinervia
 =Hura
 9awcrepitans;polyandra
@@ -288,6 +296,7 @@
 =Hutchinia
 >crenulata=Boucerosia crenulata;indica=Boucerosia indica;nilagiriana=Boucerosia crenulata;pauciflora=Boucerosia pauciflora;truncatocoronata=Boucerosia crenulata
 =Hutchinsia
+?californica;chrysantha;desertorum;drepanensis;× schoenachii
 >affinis=Hornungia alpina subsp. alpina;alba=Smelowskia alba;alpina=Hornungia alpina;aragonensis=Hornungia aragonensis;auerswaldii=Hornungia alpina subsp. auerswaldii;aurea=Chrysochamela velutina;australis=Ballantinia pumilio;bifurcata=Smelowskia bifurcata;brevicaulis=Hornungia alpina subsp. brevicaulis;brevistyla=Noccaea brevistyla;calycina=Smelowskia calycina;caulifera=Hornungia alpina subsp. brevicaulis;cenisia=Thlaspi cenisium;cepaeifolia=Noccaea cepaeifolia;chinensis=Hornungia procumbens subsp. procumbens;cochlearina=Phlegmatospermum cochlearinum;corymbosa=Noccaea corymbosa;diffusa=Hornungia procumbens subsp. procumbens;drummondii=Phlegmatospermum drummondii;eremaea=Phlegmatospermum eremaeum;flavissima=Smelowskia flavissima;foliosa=Mancoa foliosa;font-queri=Hornungia alpina subsp. font-queri;grandiflora=Lepidium hirtum subsp. oxyotum;hastulata=Noccidium hastulatum;inopinata=Smelowskia inopinata;loretii=Hornungia procumbens subsp. procumbens;maritima=Hornungia procumbens subsp. procumbens;ochrantha=Phlegmatospermum cochlearinum;pauciflora=Hornungia pauciflora;pectinata=Smelowskia pectinata;perpusilla=Hornungia procumbens subsp. procumbens;petraea=Hornungia petraea;procumbens=Hornungia pauciflora;prostii=Hornungia pauciflora;puberula=Hornungia puberula;pumila=Noccaea pumila;pusillima=Hornungia procumbens subsp. procumbens;pygmaea=Noccaea brevistyla subsp. brevistyla;reticulata=Hornungia procumbens subsp. procumbens;revelierei=Hornungia procumbens subsp. revelierei;rotundifolia=Noccaea rotundifolia;sinensis=Hornungia procumbens subsp. procumbens;sisymbrioides=Smelowskia sisymbrioides;speluncarum=Hornungia procumbens subsp. procumbens;stilosa=Noccaea stilosa;tasmanica=Capsella tasmanica;tenuis=Hornungia procumbens subsp. procumbens;tibetica=Hedinia tibetica;torreana=Noccaea praecox;tournefortii=Hornungia procumbens subsp. procumbens;trinervia=Noccaea trinervia
 =Hutchinsiella
 >perpusilla=Hornungia procumbens subsp. procumbens
@@ -316,4 +325,5 @@
 =Huynhia
 5ctpulchra;purpurea
 =× Hulthemosa
+?guzarica
 >hardyi=Rosa × hardyi;kopetdagensis=Rosa × kopetdagensis;turcomanica=Rosa × kopetdagensis

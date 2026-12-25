@@ -29,6 +29,7 @@
 --spilosiflora
 --ucalifornica;farinosa
 +canescens var. canescens;canescens var. oblongifolia;canescens var. parvifolia
+?oblonga
 >adenophora=Simsia foetida var. foetida;albescens=Verbesina encelioides;alternifolia=canescens var. canescens;amplexicaulis=Simsia amplexicaulis;angustifolia=Verbesina angustissima;anomala=Heliopsis anomala;argophylla=Enceliopsis argophylla;calva=Simsia calva;cedrosensis=Verbesina hastata;chaseae=Simsia chaseae;collodes=Flourensia collodes;conzattii=Verbesina hypoglauca;cordata=Simsia amplexicaulis;deltoidea=Simsia fruticulosa;dentata=Verbesina dentata;eriocephala=Geraea canescens;exaristata=Simsia lagasceiformis;foetida=Simsia foetida;fruticulosa=Simsia fruticulosa;ghiesbreghtii=Simsia ghiesbreghtii;glutinosa=Flourensia glutinosa;grandiflora=Simsia foetida var. grandiflora;heterophylla=Simsia amplexicaulis;hirsuta=Simsia dombeyana;hypargyrea=Davilanthus hypargyreus;lagasceiformis=Simsia lagasceiformis;limensis=canescens var. canescens;lineariloba=scaposa;linearis=Verbesina linearis;maculata=Viguiera maculata;mexicana=Simsia amplexicaulis;microcephala=Helianthella microcephala;microphylla=Flourensia microphylla;montana=Viguiera dentata var. dentata;nivea=Helianthus niveus;nudicaulis=Enceliopsis nudicaulis;oblongifolia=canescens var. oblongifolia;parvifolia=canescens var. parvifolia;pilocarpa=canescens var. parvifolia;pilosa=Simsia lagasceiformis;pleistocephala=Verbesina pleistocephala;polycephala=Simsia foetida var. grandiflora;pringlei=Dendroviguiera pringlei;procumbens=canescens var. parvifolia;purpurea=Simsia lagasceiformis;radians=farinosa;resinosa=Flourensia resinosa;rhombifolia=Simsia rhombifolia;sanguinea=Simsia sanguinea;sericea=Simsia ghiesbreghtii;sodiroi=Simsia fruticulosa;soratensis=Aldama helianthoides;squarrosa=Dendroviguiera sphaerocephala;stricta=Verbesina seatonii;subaristata=Simsia calva;suffrutescens=Austroflourensia suffrutescens;tenuis=Simsia tenuis;tomentosa=canescens var. parvifolia;viscida=Geraea viscida
 =Enceliopsis
 ---argophylla;covillei;nudicaulis
@@ -64,6 +65,7 @@
 84sbelemii;brachypodum;bracteatum;bradeanum;ctenophyllum;eddie-estevesii;erectiflorum;fragae;heloisae;kranzianum;lymanianum;magalhaesii;pedicellatum;pulchrum;scrutor;subsecundum;viridicentrum;vogelii
 84wgracile
 8csspectabile
+?ynghii
 >augustae=Connellia augustae;bahianum=spectabile;carmineoviridiflorum=scrutor;corallinum=Vriesea platynema var. platynema;crassiscapum=magalhaesii;densiflorum=spectabile;garrelii=Dyckia encholirioides var. encholirioides;glaziovii=subsecundum;harleyi=spectabile;hoehneanum=spectabile;inerme=scrutor;jonghei=Vriesea jonghei;josinoi-narcisae=Dyckia josinoi-narcisae;lutzii=spectabile;paraibae=spectabile;patens=spectabile;pernambucanum=spectabile;piresianum=luxor;roseum=Vriesea platynema var. platynema;rupestre=spectabile;saundersii=Vriesea saundersii;sazimae=heloisae;splendidum=Dyckia viridiflora;suzannae=magalhaesii
 =Enchosanthera
 >anomala=Creochiton anomala
@@ -140,6 +142,7 @@
 7zwbullata;glomerata;gracilis;krukovii;longicaudata;macrophylla;punctulata
 9aspaniculata
 9awacuminata;anomala;arachnocome;arenosa;argentea;arunciflora;aurea;bracteata;bracteolata;browniana;canescens;chalisea;chrysovelutina;citriodora;cocuirey;colombiana;coriacea;dictifarinosa;directonervia;discolor;duotincta;dysodantha;ferruginosa;formosa;griseosericea;jefensis;klugii;levelii;lhotzkyi;lorastemon;melinonii;metallica;mishuyacensis;multiflora;nilssonii;oreocola;paradoxa;pyriformis;reflectens;robusta;rubra;rubriflora;ruforamula;sericea;sprucei;szyszylowiczii;tessmannii;tomentosa;tschudyana;vasquezii;verticillata;williamsii;xerampela
+?balsamea;goeldiana
 >boliviensis=paniculata;debilis=Rhodostemonodaphne debilis;endlicheriopsis=Ocotea endlicheriopsis;glaberrima=pyriformis;grandis=Rhodostemonodaphne grandis;grisea=gracilis;guadalupensis=sericea;hirsuta=paniculata;impressa=Aiouea impressa;juruensis=Rhodostemonodaphne juruensis;longifolia=paniculata;loretensis=Rhodostemonodaphne licanioides;maguireana=Aiouea maguireana;panicularis=paniculata;poeppigii=paniculata;racemosa=paniculata;tomentella=Aiouea tomentella;trianae=rubriflora;villosa=multiflora;wurdackiana=rubriflora;zapoteoides=Beilschmiedia zapoteoides
 =Endocarpa
 >corymbosa=Aiouea dubia
@@ -168,6 +171,8 @@
 >adenanthera=Dianella adenanthera;ramosa=Anthericum ramosum
 =Endoisila
 >myrsinites=Euphorbia myrsinites
+=Endolasia
+?funckii
 =Endolepis
 >covillei=Stutzia covillei;dioica=Stutzia dioica;monilifera=Atriplex monilifera;ovata=Stutzia dioica;phyllostegia=Atriplex phyllostegia;suckleyi=Stutzia dioica
 =Endoleuca
@@ -436,9 +441,12 @@
 =Enteropogonopsis
 >brandegeei=Tetrapogon brandegeei;chloridea=Tetrapogon chlorideus
 =Enterosora
+?sinuata
 >anjanaharibensis=Grammitis anjanaharibensis;asplenioides=Grammitis sinuata;barbatula=Grammitis barbatula;bishopii=Grammitis sabrinae;campbellii=Grammitis campbellii;cornuta=Grammitis cornuta;devoluta=Grammitis devoluta;dudleyi=Grammitis dudleyi;ecostata=Grammitis ecostata;eminens=Grammitis eminens;enterosoroides=Grammitis enterosoroides;fawcettii=Grammitis fawcettii;forsythiana=Grammitis forsythiana;gilpiniae=Grammitis gilpiniae;goodmanii=Grammitis goodmanii;humbertii=Grammitis humbertii;insidiosa=Grammitis insidiosa;integra=Grammitis campbellii;longepilosa=Grammitis longepilosa;major=Grammitis euterpe;mathewsii=Grammitis mathewsii;parietina=Grammitis parietina;percrassa=Grammitis percrassa;rouxii=Grammitis rouxii;sectifrons=Grammitis sectifrons;spongiosa=Grammitis spongiosa;sprucei=Grammitis parietina;subpinnata=Grammitis subpinnata;torulosa=Grammitis torulosa;trichosora=Grammitis trichosora;trifurcata=Grammitis trifurcata;uluguruensis=Grammitis uluguruensis;villosissima=Grammitis villosissima
 =Enterospermum
 >bernierianum=Coptosperma bernierianum;borbonicum=Coptosperma borbonicum;coriaceum=Coptosperma cymosum;gracile=Tarenna madagascariensis;humblotii=Coptosperma humblotii;littorale=Coptosperma littorale;madagascariense=Coptosperma madagascariense;pruinosum=Coptosperma nigrescens;rhodesiacum=Coptosperma rhodesiacum;rotundifolium=Tarenna madagascariensis
+=Enthomanthus
+?fibrosus;tuberosus
 =Entoganum
 >laevigatum=Melicope ternata
 =Entolasia
@@ -462,5 +470,7 @@
 >affinis=sessilifolia;anagallis=fluctuans;caesulioides=radicans;heloncha=fluctuans;hingcha=fluctuans;longifolia=fluctuans;maritima=sessilifolia;oblonga=sessilifolia;paludosa=fluctuans;rivularis=sessilifolia;sobreyra=sessilifolia;subcuneata=sessilifolia
 =Enydria
 >aquatica=Myriophyllum aquaticum
+=× Encalaelia
+?perezii
 =× Encylaelia
 >intermedia=× Catyclia intermedia

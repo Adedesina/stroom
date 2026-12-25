@@ -129,7 +129,7 @@ Anemone coronaria 'The Bride'|The Bride anemone, The Bride poppy anemone, The Br
 Allium giganteum|giant onion, giant allium, ornamental onion|bulb|strap|20|D|green||globe|purple|6-7|4.5|1.2|5.5|||cutflower native-as z5-8
 Allium 'Purple Sensation'|Purple Sensation allium, Purple Sensation ornamental onion|bulb|strap|14|D|green||globe|purple|5-6|2.8|0.8|3.2|||cutflower z4-8
 Allium 'Globemaster'|Globemaster allium, Globemaster ornamental onion|bulb|strap|14|D|green||globe|lavender|5-6|2.8|1|3|||cutflower z4-8
-Allium 'Gladiator'|Gladiator allium, Gladiator ornamental onion|bulb|strap|18|D|green||globe|lavender|5-6|4.3|1|5|||cutflower z4-8
+Allium 'Gladiator'|Gladiator allium, Gladiator ornamental onion|bulb|strap|18|D|green||globe|lavender|5-6|3.8|1|4.5|||cutflower z4-8
 Allium 'Ambassador'|Ambassador allium, Ambassador ornamental onion|bulb|strap|18|D|green||globe|purple|6-7|3.8|1|4.5|||cutflower z4-8
 Allium 'Mount Everest'|Mount Everest allium, Mount Everest ornamental onion|bulb|strap|18|D|green||globe|white|5-6|3.5|1|4|||cutflower z4-8
 Allium 'Millenium'|Millenium allium, Millenium ornamental onion, Millennium allium|clump|linear|12|D|green||globe|magenta|7-8|1.4|1|1.6|||cutflower z4-8
@@ -858,7 +858,7 @@ Tulipa 'Atlantis'|Atlantis tulip, Atlantis single late tulip|bulb|strap|9|D|gree
 Tulipa 'Ravana'|Ravana tulip, Ravana single late tulip|bulb|strap|9|D|green||cup|yellow|5|1.7|0.5|2|||cutflower toxic z3-8
 Tulipa 'Antoinette'|Antoinette tulip, Antoinette single late tulip, chameleon tulip|bulb|strap|9|D|green||cup|yellow|5|1.7|0.5|2|||cutflower toxic z3-8
 Tulipa 'Silverstream'|Silverstream tulip, Silverstream single late tulip|bulb|strap|9|D|variegated||cup|cream|5|1.8|0.5|2|||cutflower toxic z3-8
-Tulipa 'Lilac Time'|Lilac Time tulip, Lilac Time lily-flowered tulip|bulb|strap|9|D|green||lily|violet|5|1.7|0.5|1.9|||cutflower toxic z3-8
+Tulipa 'Lilac Time'|Lilac Time tulip, Lilac Time lily-flowered tulip|bulb|strap|9|D|green||lily|purple|5|1.8|0.5|2|||cutflower toxic z3-8
 Tulipa 'Queen of Sheba'|Queen of Sheba tulip, Queen of Sheba lily-flowered tulip|bulb|strap|9|D|green||lily|red|5|1.9|0.5|2.25|||cutflower toxic z3-8
 Tulipa 'Mariette'|Mariette tulip, Mariette lily-flowered tulip|bulb|strap|9|D|green||lily|rose|5|2|0.5|2.25|||cutflower toxic z3-8
 Tulipa 'Maytime'|Maytime tulip, Maytime lily-flowered tulip|bulb|strap|9|D|green||lily|purple|5|1.8|0.5|2|||cutflower toxic z3-8
@@ -2226,21 +2226,20 @@ Lilium 'Lotus Beauty'|Lotus Beauty lily, Lotus Beauty double Oriental lily|leafy
 Lilium 'Polar Star'|Polar Star lily, Polar Star double Oriental lily|leafy|lance|5|D|dark||rose|white|7-8|3|1|3.5|||cutflower pot toxic z4-9
 Lilium 'Soft Music'|Soft Music lily, Soft Music double Oriental lily|leafy|lance|5|D|dark||rose|pink|7-8|3|1|3.5|||cutflower pot toxic z4-9
 Lilium 'Snowboard'|Snowboard lily, Snowboard double Oriental lily|leafy|lance|5|D|dark||rose|white|7-8|3|1|3.5|||cutflower pot toxic z4-9
-Lilium 'Leslie Woodriff'|Leslie Woodriff lily, Leslie Woodriff orienpet lily, Leslie Woodriff tree lily|leafy|lance|6|D|green||lily|crimson|7-8|5.5|1.2|7|||cutflower toxic z4-9
+Lilium 'Leslie Woodriff'|Leslie Woodriff lily, Leslie Woodriff orienpet lily, Leslie Woodriff tree lily|leafy|lance|6|D|green||lily|crimson|7-8|4.5|1.2|6|||cutflower toxic z4-9
 Lilium 'Shocking'|Shocking lily, Shocking orienpet lily, Shocking tree lily|leafy|lance|6|D|green||lily|yellow|7-8|4.5|1.2|5|||cutflower toxic z4-9
 Lilium 'Silk Road'|Silk Road lily, Silk Road orienpet lily, Silk Road tree lily, Friso lily|leafy|lance|6|D|green||lily|white|7-8|5|1.2|7|||cutflower toxic z4-9
-Lilium 'Friso'|Friso lily, Friso orienpet lily, Friso tree lily|leafy|lance|6|D|green||lily|white|7-8|5|1.2|7|||cutflower toxic z4-9
 Lilium 'Red Dutch'|Red Dutch lily, Red Dutch orienpet lily, Red Dutch tree lily|leafy|lance|6|D|green||lily|red|7-8|4.5|1.2|5.5|||cutflower toxic z4-9
 Lilium 'Yelloween'|Yelloween lily, Yelloween orienpet lily, Yelloween tree lily, Yellow Rocket tree lily|leafy|lance|6|D|green||lily|yellow|7-8|4.5|1.2|6|||cutflower toxic z4-9
 Lilium 'Nymph'|Nymph lily, Nymph orienpet lily, Nymph tree lily|leafy|lance|6|D|green||lily|cream|7-8|4|1.2|5|||cutflower toxic z4-9
-Lilium 'Miss Feya'|Miss Feya lily, Miss Feya orienpet lily, Miss Feya tree lily|leafy|lance|6|D|green||lily|crimson|7-8|6|1.2|8|||cutflower toxic z4-9
+Lilium 'Miss Feya'|Miss Feya lily, Miss Feya orienpet lily, Miss Feya tree lily|leafy|lance|6|D|green||lily|crimson|7-8|5|1.2|7|||cutflower toxic z4-9
 Lilium 'Honeymoon'|Honeymoon lily, Honeymoon orienpet lily, Honeymoon tree lily|leafy|lance|6|D|green||lily|yellow|7-8|4.5|1.2|6|||cutflower toxic z4-9
 Lilium 'Lavon'|Lavon lily, Lavon orienpet lily, Lavon tree lily|leafy|lance|6|D|green||lily|yellow|7-8|5|1.2|6|||cutflower toxic z4-9
 Lilium 'Satisfaction'|Satisfaction lily, Satisfaction orienpet lily, Satisfaction tree lily|leafy|lance|6|D|green||lily|crimson|7-8|4.5|1.2|5.5|||cutflower toxic z4-9
 Lilium 'Belladonna'|Belladonna lily, Belladonna orienpet lily, Belladonna tree lily|leafy|lance|6|D|green||lily|yellow|7-8|4|1.2|5|||cutflower toxic z4-9
 Lilium 'Flashpoint'|Flashpoint lily, Flashpoint orienpet lily, Flashpoint tree lily|leafy|lance|6|D|green||lily|red|7-8|3.8|1.2|4.5|||cutflower toxic z4-9
 Lilium 'Holland Beauty'|Holland Beauty lily, Holland Beauty orienpet lily, Holland Beauty tree lily|leafy|lance|6|D|green||lily|crimson|7-8|4.5|1.2|6|||cutflower toxic z4-9
-Lilium 'Pretty Woman'|Pretty Woman lily, Pretty Woman orienpet lily, Pretty Woman tree lily|leafy|lance|6|D|green||lily|white|7-8|6|1.2|8|||cutflower toxic z4-9
+Lilium 'Pretty Woman'|Pretty Woman lily, Pretty Woman orienpet lily, Pretty Woman tree lily|leafy|lance|6|D|green||lily|white|7-8|5.5|1.2|7|||cutflower toxic z4-9
 Lilium 'Big Brother'|Big Brother lily, Big Brother orienpet lily, Big Brother tree lily|leafy|lance|6|D|green||lily|cream|7-8|4.5|1.2|6|||cutflower toxic z4-9
 Lilium 'Visaversa'|Visaversa lily, Visaversa orienpet lily, Visaversa tree lily|leafy|lance|6|D|green||lily|crimson|7-8|4|1.2|5|||cutflower toxic z4-9
 Lilium 'Debby'|Debby lily, Debby orienpet lily, Debby tree lily|leafy|lance|6|D|green||lily|crimson|7-8|5|1.2|6|||cutflower toxic z4-9
@@ -2271,7 +2270,7 @@ Lilium 'Louis XIV'|Louis XIV lily, Louis XIV trumpet lily, Louis XIV Aurelian li
 Lilium 'Royal Gold'|Royal Gold lily, Royal Gold trumpet lily, Royal Gold Aurelian lily|leafy|lance|6|D|green||trumpet|yellow|7|4|1|5|||cutflower toxic z4-9
 Lilium 'Orange Planet'|Orange Planet lily, Orange Planet trumpet lily, Orange Planet Aurelian lily|leafy|lance|6|D|green||trumpet|orange|7|4|1|5|||cutflower toxic z4-9
 Lilium 'White Planet'|White Planet lily, White Planet trumpet lily, White Planet Aurelian lily|leafy|lance|6|D|green||trumpet|white|7|4|1|5|||cutflower toxic z4-9
-Lilium 'Triumphator'|Triumphator lily, Triumphator trumpet lily, Triumphator Aurelian lily, Zanlophator lily, Triumphator LO lily|leafy|lance|6|D|green||lily|white|6-7|3.8|1|4.5|||cutflower toxic z4-9
+Lilium 'Triumphator'|Triumphator lily, Triumphator trumpet lily, Triumphator Aurelian lily, Zanlophator lily, Triumphator LO lily|leafy|lance|6|D|green||trumpet|white|7|3.8|1|4.5|||cutflower toxic z4-9
 Lilium 'White Heaven'|White Heaven lily, White Heaven trumpet lily, White Heaven Aurelian lily, longiflorum lily|leafy|lance|6|D|green||trumpet|white|7|3.5|1|4|||cutflower toxic z4-9
 Lilium 'Nellie White'|Nellie White lily, Nellie White trumpet lily, Nellie White Aurelian lily, Easter lily, Nellie White Easter lily, Lilium longiflorum 'Nellie White'|leafy|lance|6|D|green||trumpet|white|7|1.8|1|3|||cutflower toxic z4-9
 Lilium 'Snow Queen'|Snow Queen lily, Snow Queen trumpet lily, Snow Queen Aurelian lily, Snow Queen Easter lily|leafy|lance|6|D|green||trumpet|white|7|3|1|3.5|||cutflower toxic z4-9
@@ -2395,7 +2394,7 @@ Dahlia 'White Perfection'|White Perfection dahlia, White Perfection dinnerplate 
 Dahlia 'Blue Boy'|Blue Boy dahlia, Blue Boy dinnerplate dahlia|leafy|pinnate|10|D|green||rose|purple|7-10|4|2.2|4.5|||cutflower z8-11
 Dahlia 'Zorro'|Zorro dahlia, Zorro dinnerplate dahlia|leafy|pinnate|10|D|green||rose|crimson|7-10|4.3|2.2|5|||cutflower z8-11
 Dahlia 'Myrtle's Folly'|Myrtle's Folly dahlia, Myrtle's Folly dinnerplate dahlia|leafy|pinnate|10|D|green||rose|pink|7-10|4.3|2.2|5|||cutflower z8-11
-Dahlia 'Belle of Barmera'|Belle of Barmera dahlia, Belle of Barmera dinnerplate dahlia|leafy|pinnate|10|D|green||rose|apricot|7-10|5|2.2|6|||cutflower z8-11
+Dahlia 'Belle of Barmera'|Belle of Barmera dahlia, Belle of Barmera dinnerplate dahlia|leafy|pinnate|10|D|green||rose|pink|7-10|4.2|2.2|5.5|||cutflower z8-11
 Dahlia 'Grand Prix'|Grand Prix dahlia, Grand Prix dinnerplate dahlia|leafy|pinnate|10|D|green||rose|yellow|7-10|4|2.2|4.5|||cutflower z8-11
 Dahlia 'Sir Alf Ramsey'|Sir Alf Ramsey dahlia, Sir Alf Ramsey dinnerplate dahlia|leafy|pinnate|10|D|green||rose|lavender|7-10|4.3|2.2|5|||cutflower z8-11
 Dahlia 'Hamari Gold'|Hamari Gold dahlia, Hamari Gold dinnerplate dahlia|leafy|pinnate|10|D|green||rose|gold|7-10|3.8|2.2|4.5|||cutflower z8-11
@@ -2607,7 +2606,7 @@ Dahlia 'Striped Vulcan'|Striped Vulcan dahlia, Striped Vulcan cactus dahlia|leaf
 Dahlia 'Pinelands Princess'|Pinelands Princess dahlia, Pinelands Princess cactus dahlia, fimbriated dahlia|leafy|pinnate|9|D|green||rose|pink|7-10|4|2|4.5|||cutflower z8-11
 Dahlia 'Hollyhill Spiderwoman'|Hollyhill Spiderwoman dahlia, Hollyhill Spiderwoman cactus dahlia|leafy|pinnate|9|D|green||rose|crimson|7-10|4|2|4.5|||cutflower z8-11
 Dahlia 'Embrace'|Embrace dahlia, Embrace cactus dahlia|leafy|pinnate|9|D|green||rose|apricot|7-10|4|2|4.5|||cutflower z8-11
-Dahlia 'AC Ben'|AC Ben dahlia, AC Ben cactus dahlia|leafy|pinnate|9|D|green||rose|orange|7-10|5|2|6|||cutflower z8-11
+Dahlia 'AC Ben'|AC Ben dahlia, AC Ben cactus dahlia|leafy|pinnate|9|D|green||rose|orange|7-10|4.5|2|5|||cutflower z8-11
 Dahlia 'Juanita'|Juanita dahlia, Juanita cactus dahlia|leafy|pinnate|9|D|green||rose|crimson|7-10|4|2|4.5|||cutflower z8-11
 Dahlia 'Bed Head'|Bed Head dahlia, Bed Head cactus dahlia|leafy|pinnate|9|D|green||rose|orange|7-10|4.5|2|5|||cutflower z8-11
 Dahlia 'Nenekazi'|Nenekazi dahlia, Nenekazi cactus dahlia, fimbriated dahlia|leafy|pinnate|9|D|green||rose|red|7-10|4|2|4.5|||cutflower z8-11
@@ -2791,7 +2790,7 @@ Gladiolus 'Jessica'|Jessica gladiolus, Jessica sword lily, Jessica glad|bulb|swo
 Gladiolus 'Sancerre'|Sancerre gladiolus, Sancerre sword lily, Sancerre glad|bulb|sword|22|D|green||spike|white|7-9|3.7|0.5|4.5|||cutflower toxic z8-10
 Gladiolus 'Essential'|Essential gladiolus, Essential sword lily, Essential glad|bulb|sword|22|D|green||spike|apricot|7-9|2.5|0.5|3|||cutflower toxic z8-10
 Gladiolus 'Evergreen'|Evergreen gladiolus, Evergreen sword lily, Evergreen glad, Evergreen green gladiolus|bulb|sword|22|D|green||spike|green|7-9|3.7|0.5|4.5|||cutflower toxic z8-10
-Gladiolus 'Flevo Laguna'|Flevo Laguna gladiolus, Flevo Laguna sword lily, Flevo Laguna glad|bulb|sword|22|D|green||spike|green|7-9|2.5|0.5|3|||cutflower toxic z8-10
+Gladiolus 'Flevo Laguna'|Flevo Laguna gladiolus, Flevo Laguna sword lily, Flevo Laguna glad|bulb|sword|13|D|green||spike|yellow|7-9|1.7|0.4|2|||cutflower toxic z8-10
 Gladiolus 'San Siro'|San Siro gladiolus, San Siro sword lily, San Siro glad|bulb|sword|22|D|green||spike|red|7-9|3.7|0.5|4.5|||cutflower toxic z8-10
 Gladiolus 'Adrenalin'|Adrenalin gladiolus, Adrenalin sword lily, Adrenalin glad|bulb|sword|22|D|green||spike|pink|7-9|3.7|0.5|4.5|||cutflower toxic z8-10
 Gladiolus 'Amsterdam'|Amsterdam gladiolus, Amsterdam sword lily, Amsterdam glad|bulb|sword|22|D|green||spike|white|7-9|4|0.5|4.5|||cutflower toxic z8-10
@@ -2826,10 +2825,10 @@ Gladiolus carinatus|blue Afrikaner, mauve Afrikaner|bulb|linear|20|D|green||spik
 Gladiolus geardii|Geard's gladiolus|bulb|sword|20|D|green||spike|pink|5-7|4|0.4|5|||native-af z9-10
 Gladiolus ecklonii|speckled gladiolus, sheathed gladiolus|bulb|sword|20|D|green||spike|pink|6-9|1.3|0.4|2|||native-af z8-10
 Gladiolus crassifolius|thick-leaved gladiolus|bulb|sword|20|D|green||spike|lavender|7-10|2|0.4|2.8|||native-af z8-10
-Gladiolus sericeovillosus|large speckled gladiolus|bulb|sword|20|D|green||spike|pink|6-9|3|0.4|4.5|||native-af z8-10
+Gladiolus sericeovillosus|large speckled gladiolus|bulb|sword|20|D|green||spike|pink|8-10|3|0.4|4.5|||native-af z8-10
 Gladiolus undulatus|large painted lady, vleipypie|bulb|sword|20|D|green||spike|cream|5-6|2.5|0.4|3.5|||water native-af z9-10
 Canna 'Cleopatra'|Cleopatra canna, Cleopatra canna lily|cane|paddle|18|D|green||lily|yellow|7-10|4.5|2|5|||pot water z8-11
-Canna 'Stuttgart'|Stuttgart canna, Stuttgart canna lily|cane|paddle|18|D|variegated||lily|apricot|7-10|6|2|7|||pot water z8-11
+Canna 'Stuttgart'|Stuttgart canna, Stuttgart canna lily|cane|paddle|18|D|variegated||lily|apricot|7-10|6|2|8|||pot water z8-11
 Canna 'Musifolia'|Musifolia canna, Musifolia canna lily, banana canna, giant canna, Canna musifolia|cane|paddle|30|D|green||lily|red|7-10|9|4|12|||pot water z8-11
 Canna 'Grande'|Grande canna, Grande canna lily, Musifolia Grande canna|cane|paddle|30|D|green||lily|red|7-10|9|4|12|||pot water z8-11
 Canna 'Ehemanii'|Ehemanii canna, Ehemanii canna lily, Canna × ehemanii, Ehemann's canna, pink-flowered nodding canna|cane|paddle|26|D|green||lily|rose|7-10|7|3|9|||pot water z8-11
@@ -3147,7 +3146,7 @@ Lachenalia 'Ronina'|Ronina lachenalia, Ronina Cape cowslip|bulb|strap|7|D|green|
 Lachenalia 'Rupert'|Rupert lachenalia, Rupert Cape cowslip|bulb|strap|7|D|green||spike|lavender|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
 Lachenalia 'Rosabeth'|Rosabeth lachenalia, Rosabeth Cape cowslip|bulb|strap|7|D|green||spike|red|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
 Lachenalia 'Romelia'|Romelia lachenalia, Romelia Cape cowslip|bulb|strap|7|D|green||spike|yellow|1-3|0.8|0.4|1|||pot cutflower native-af z9-11
-Lachenalia mutabilis|fairy lachenalia, bontviooltjie|bulb|strap|7|D|green||spike|blue|1-3|0.8|0.4|1.2|||pot cutflower native-af z9-11
+Lachenalia mutabilis|fairy lachenalia, bontviooltjie|bulb|strap|7|D|green||spike|blue|1-4|0.8|0.4|1.2|||pot cutflower native-af z9-11
 Lachenalia orchioides|wild hyacinth, wildeviooltjie|bulb|strap|7|D|green||spike|cream|2-4|0.8|0.4|1.2|||pot cutflower native-af z9-11
 Lachenalia pallida|fragrant lachenalia, Lachenalia pustulata|bulb|strap|7|D|green||spike|cream|2-4|0.8|0.4|1.1|||pot cutflower native-af z9-11
 Ranunculus asiaticus 'Tecolote Pink'|Tecolote Pink ranunculus, Tecolote Pink Persian buttercup|clump|three|5|D|green||rose|pink|3-5|1.2|0.7|1.5|||cutflower pot toxic native-as z8-11
@@ -3287,12 +3286,12 @@ Colocasia esculenta 'Maui Gold'|Maui Gold elephant ear, Maui Gold taro|petiole|s
 Colocasia esculenta 'Hawaiian Punch'|Hawaiian Punch elephant ear, Hawaiian Punch taro|petiole|shield|16|D|green|||||3|3|3.5|||pot water toxic native-as z8-11
 Colocasia esculenta 'Kona Coffee'|Kona Coffee elephant ear, Kona Coffee taro|petiole|shield|16|D|purple|||||3|3|3.5|||pot water toxic native-as z8-11
 Colocasia esculenta 'Pineapple Princess'|Pineapple Princess elephant ear, Pineapple Princess taro|petiole|shield|22|D|grey|||||3.5|3.5|4|||pot water toxic native-as z8-11
-Colocasia esculenta 'Coffee Cups'|Coffee Cups elephant ear, Coffee Cups taro, Tea Cup|petiole|shield|16|D|dark|||||6|4|7|||pot water toxic native-as z8-11
-Colocasia esculenta 'Tea Cups'|Tea Cups elephant ear, Tea Cups taro|petiole|shield|16|D|dark|||||5.5|4|6.5|||pot water toxic native-as z8-11
-Colocasia esculenta 'Hilo Bay'|Hilo Bay elephant ear, Hilo Bay taro|petiole|shield|22|D|dark|||||3.5|4|4|||pot water toxic native-as z8-11
+Colocasia esculenta 'Coffee Cups'|Coffee Cups elephant ear, Coffee Cups taro|petiole|shield|16|D|dark|||||5|4|7|||pot water toxic native-as z8-11
+Colocasia esculenta 'Tea Cup'|Tea Cup elephant ear, Tea Cup taro, Tea Cups elephant ear|petiole|shield|16|D|dark|||||5|4|6|||pot water toxic native-as z8-11
+Colocasia esculenta 'Hilo Bay'|Hilo Bay elephant ear, Hilo Bay taro|petiole|shield|22|D|dark|||||4|4|5|||pot water toxic native-as z8-11
 Colocasia esculenta 'Black Ripple'|Black Ripple elephant ear, Black Ripple taro|petiole|shield|22|D|purple|||||3|4|3.5|||pot water toxic native-as z8-11
 Colocasia esculenta 'Midnight'|Midnight elephant ear, Midnight taro|petiole|shield|22|D|purple|||||4|4|5|||pot water toxic native-as z8-11
-Colocasia esculenta 'Noble Gigante'|Noble Gigante elephant ear, Noble Gigante taro, Noble Gigante black elephant ear|petiole|shield|22|D|dark|||||4.5|5|6|||pot water toxic native-as z8-11
+Colocasia esculenta 'Noble Gigante'|Noble Gigante elephant ear, Noble Gigante taro, Noble Gigante black elephant ear|petiole|shield|22|D|dark|||||5|5|6|||pot water toxic native-as z8-11
 Colocasia esculenta 'Madeira'|Madeira elephant ear, Madeira taro|petiole|shield|22|D|purple|||||3.5|4|4|||pot water toxic native-as z8-11
 Colocasia esculenta 'Mammoth'|Mammoth elephant ear, Mammoth taro|petiole|shield|36|D|green|||||6|6|8|||pot water toxic native-as z8-11
 Colocasia esculenta 'Bikini-Tini'|Bikini-Tini elephant ear, Bikini-Tini taro|petiole|shield|22|D|blue|||||5|4|7|||pot water toxic native-as z8-11
@@ -3423,9 +3422,9 @@ Begonia 'Bada Bing Scarlet'|Bada Bing Scarlet begonia, Bada Bing Scarlet wax beg
 Begonia 'Bada Boom Rose'|Bada Boom Rose begonia, Bada Boom Rose wax begonia, Bada Boom Rose bedding begonia|mound|round|2.5|E|bronze||star|rose|5-10|0.7|0.8|0.8|||pot shade z10-11
 Begonia 'Nightlife Red'|Nightlife Red begonia, Nightlife Red wax begonia, Nightlife Red bedding begonia|mound|round|2.5|E|bronze||star|red|5-10|0.7|0.8|0.8|||pot shade z10-11
 Begonia 'Sprint Plus Red'|Sprint Plus Red begonia, Sprint Plus Red wax begonia, Sprint Plus Red bedding begonia|mound|round|2.5|E|green||star|red|5-10|0.7|0.8|0.8|||pot shade z10-11
-Begonia 'Megawatt Red Bronze Leaf'|Megawatt Red Bronze Leaf begonia, Megawatt Red Bronze Leaf wax begonia, Megawatt Red Bronze Leaf bedding begonia|mound|round|4|E|bronze||star|red|5-10|2|1.5|2.25|||pot shade z10-11
-Begonia 'Megawatt Pink Green Leaf'|Megawatt Pink Green Leaf begonia, Megawatt Pink Green Leaf wax begonia, Megawatt Pink Green Leaf bedding begonia|mound|round|4|E|green||star|pink|5-10|2|1.5|2.25|||pot shade z10-11
-Begonia 'Viking Red on Chocolate'|Viking Red on Chocolate begonia, Viking Red on Chocolate wax begonia, Viking Red on Chocolate bedding begonia|mound|round|4|E|dark||star|red|5-10|2|1.5|2.25|||pot shade z10-11
+Begonia 'Megawatt Red Bronze Leaf'|Megawatt Red Bronze Leaf begonia, Megawatt Red Bronze Leaf wax begonia, Megawatt Red Bronze Leaf bedding begonia|mound|round|4|E|bronze||star|red|5-10|1.7|1.5|2|||pot shade z10-11
+Begonia 'Megawatt Pink Green Leaf'|Megawatt Pink Green Leaf begonia, Megawatt Pink Green Leaf wax begonia, Megawatt Pink Green Leaf bedding begonia|mound|round|4|E|green||star|pink|5-10|1.7|1.5|2|||pot shade z10-11
+Begonia 'Viking Red on Chocolate'|Viking Red on Chocolate begonia, Viking Red on Chocolate wax begonia, Viking Red on Chocolate bedding begonia|mound|round|4|E|dark||star|red|5-10|1.8|1.5|2|||pot shade z10-11
 Begonia 'Doublet Red'|Doublet Red begonia, Doublet Red wax begonia, Doublet Red bedding begonia, rose-form begonia|mound|round|2.5|E|green||rose|red|5-10|0.8|0.8|0.9|||pot shade z10-11
 Begonia 'Doublet Pink'|Doublet Pink begonia, Doublet Pink wax begonia, Doublet Pink bedding begonia, rose-form begonia|mound|round|2.5|E|green||rose|pink|5-10|0.8|0.8|0.9|||pot shade z10-11
 Begonia 'Queen Red'|Queen Red begonia, Queen Red wax begonia, Queen Red bedding begonia|mound|round|2.5|E|green||rose|red|5-10|0.8|0.8|0.9|||pot shade z10-11

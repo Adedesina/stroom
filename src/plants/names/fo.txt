@@ -11,6 +11,7 @@
 5cdscoparium
 5ctsubinodorum;vulgare
 5cupiperitum;sanguineum
+?multiradiatum
 >azoricum=vulgare;capense=Chamarea capensis;capillaceum=vulgare;carvi=Carum carvi;divaricatum=vulgare;dulce=vulgare;foeniculum=vulgare;giganteum=vulgare;graecum=Bonannia graeca;kraussianum=Pimpinella afra subsp. afra;officinale=vulgare;panmorium=vulgare;peucedanoides=Seseli peucedanoides;rigidum=vulgare;salsum=Palimbia rediviva;sativum=vulgare;segetum=Ridolfia segetum;tortuosum=Rutheopsis tortuosa;virescens=Seseli peucedanoides
 =Foenum-graecum
 >officinale=Trigonella foenum-graecum;prostratum=Trigonella gladiata;sativum=Trigonella foenum-graecum
@@ -94,6 +95,7 @@
 ---brevicaule;breviscapum;chenii;cordifolium;damingshanense;degeneratum;faberi;huizhouense;longipes;repens;strictum;zhuangiae
 --ujinpingense;tereticaule
 --wpeperomiifolium;phamhoangii
+?elatum;integrifolium
 >begoniifolium=Sonerila plagiocardia;cantonense=faberi;cavaleriei=Bredia longiradiosa;fordii=faberi;gracile=Phyllagathis gracilis;longipetiolatum=strictum;maculatum=faberi;multiflorum=faberi;polystegium=strictum;tuberculatum=Bredia tuberculata
 =Forestiera
 --wveracruzana
@@ -157,11 +159,13 @@
 4ou× correntina
 6xwlucida
 +amblybasis subsp. amblybasis;amblybasis subsp. decipiens;myriantha subsp. galbina;myriantha subsp. myriantha;rufa subsp. gardneri;rufa subsp. rufa
+?rotundiuscula
 >acutifolia=pilosa;alexandri=Pinochia floribunda;benthamiana=acouci;bracteata=velloziana;brasiliensis=leptocarpa;corylifolia=spicata;corymbifera=schomburgkii;corymbosa=Pinochia corymbosa;decipiens=amblybasis subsp. decipiens;difformis=Thyrsanthella difformis;divaricata=montana;embelioides=pilosa;fallax=refracta;floribunda=Pinochia floribunda;foliosa=mollis;galbina=myriantha subsp. galbina;gardneri=rufa subsp. gardneri;lagoensis=refracta;luschnathii=pilosa;macrophylla=umbellata;mediocris=affinis;meridionalis=pilosa;microphylla=velloziana;minutiflora=pilosa;monteverdensis=Pinochia monteverdensis;multinervia=thyrsoidea;obscura=thyrsoidea;ovalifolia=spicata;pavonii=Apocynum cannabinum;peninsularis=Pinochia peninsularis;portoricensis=Pinochia corymbosa subsp. portoricensis;propinqua=chiriquensis;protensa=pilosa;riedelii=australis;sandwithiana=schomburgkii;sellowii=montana;viridescens=acouci
 =Forsteropsis
 >preissii=Stylidium preissii
 =Forsythia
 7xteuropaea;giraldiana;japonica;koreana;likiangensis;mira;nakaii;ovata;suspensa;togashii;viridissima;× mandschurica
+?× intermedia*;× kobendzae
 >densiflora=nakaii;fortunei=suspensa;mala-elengi=Chionanthus mala-elengi;pilosa=koreana;saxatilis=ovata;scandens=Hydrangea barbara;sieboldii=suspensa;velutina=nakaii;× densiflora=× intermedia;× spectabilis=× intermedia;× vitellina=× intermedia
 =Forsythiopsis
 >australis=Oplonia vincoides;baronii=Oplonia vincoides;linifolia=Oplonia linifolia;minor=Oplonia minor;vincoides=Oplonia vincoides
@@ -202,6 +206,7 @@
 >oaxacana=Tigridia oaxacana
 =Fothergilla
 7xtgardenii;latifolia;milleri;parvifolia
+?× intermedia*
 >alnifolia=gardenii;anamelis=gardenii;carolina=gardenii;involucrata=Parrotiopsis jacquemontiana;major=latifolia;mirabilis=Miconia mirabilis;monticola=latifolia
 =Fougeria
 >tetragona=Baltimora recta

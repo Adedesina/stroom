@@ -23,4 +23,5 @@
 --wprostrata
 04sviscosa
 04uliebmannii
+?bellidifolia;floribunda;obovata;pringlei
 >arkansana=Aphanostephus skirrhobasis var. skirrhobasis;bellidiflora=prostrata;californica=Eriophyllum lanatum var. lanatum;commixta=florida;domingensis=prostrata;glabrata=prostrata;humilis=Aphanostephus ramosissimus var. humilis;ramosissima=Aphanostephus ramosissimus var. ramosissimus;texana=Aphanostephus skirrhobasis var. skirrhobasis

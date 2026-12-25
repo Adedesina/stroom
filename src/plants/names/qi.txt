@@ -1,4 +1,5 @@
 =Qineryangia
 5ctbaoxingensis
 =Qiongzhuea
+?multigemmia
 >communis=Chimonobambusa communis;gracilis=Chimonobambusa gracilis;intermedia=Chimonobambusa hsuehiana;luzhiensis=Chimonobambusa luzhiensis;macrophylla=Chimonobambusa macrophylla;maculata=Chimonobambusa opienensis;montigena=Chimonobambusa montigena;opienensis=Chimonobambusa opienensis;puberula=Chimonobambusa puberula;rigida=Chimonobambusa rigidula;rigidula=Chimonobambusa rigidula;tumidinoda=Chimonobambusa tumidissinoda;tumidissinoda=Chimonobambusa tumidissinoda;unifolia=Chimonobambusa unifolia;verruculosa=Chimonobambusa verruculosa

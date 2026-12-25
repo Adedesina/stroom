@@ -15,10 +15,12 @@
 7xsgilgiana
 8csrupestris;sigmoidea
 =Aostea
+?pulchra
 >helenae=Vernonia helenae
 =Aotus
 --ssubglauca
 --ucarinata;cordifolia;franklandii;genistoides;gracillima;intermedia;lanea;lanigera;mollis;passerinoides;phylicoides;procumbens;prosacris;subspinescens;tietkensii
 7xuericoides
 +subglauca var. filiformis;subglauca var. subglauca
+?coccinea
 >dillwynioides=Dillwynia dillwynioides;drummondii=procumbens;ferruginea=ericoides;gracilis=gracillima;preissii=procumbens;villosa=ericoides;virgata=ericoides;wuerthii=Dillwynia sericea subsp. sericea
