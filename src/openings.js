@@ -200,6 +200,7 @@ export const upTo = (o) => (o.sill != null || o.head != null ? [o.sill ?? 0, o.h
 export function stretches(s, wallId, skip = null, asDrawn = false, z = null) {
   const fc = faces(s, wallId); if (!fc) return []; if (!z && skip) { const me = s.doors[skip] || s.wins?.[skip]; if (me) z = upTo(me); }
   const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null && !isSolid(o) && !(z && (upTo(o)[0] >= z[1] - 0.01 || upTo(o)[1] <= z[0] + 0.01))) held.push(reachOf(s, o));
+  for (const st of Object.values(s.stairs || {})) if (st.host?.wall === wallId && st.id !== skip) held.push([st.host.s - st.door / CELL_IN / 2, st.host.s + st.door / CELL_IN / 2]);      // the doors of a lift on this wall
   const runs = (ends, more) => {
     const blocks = [...fc.body, ...held, ...more].sort((a, b) => a[0] - b[0]), out = []; let cur = ends[0];
     for (const [a, b] of blocks) { if (a > cur) out.push([cur, a]); cur = Math.max(cur, b); }
