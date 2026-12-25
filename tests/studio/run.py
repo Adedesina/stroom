@@ -669,6 +669,14 @@ def _(a):
     a.key('\\'); got = [x['outlined'] for x in n]
     return all(x['of'] == 4 for x in n) and sorted(got) == [0, 0, 1, 1] and got[0] != got[1], f'drawn as outlines, looking from the four corners: {got} of 4'
 
+@test('SP77', 'Walls cut at 4 ft: the wall cabinets do not hang in the air, a tall closet is cut with the walls; whole again, both are back')
+def _(a):
+    a.reset(size=(1024, 700)); red = lambda b: a.ev("""async (s) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(m.width, m.height).getContext('2d'); c.drawImage(m, 0, 0); const d = c.getImageData(0, 0, m.width, m.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > d[i + 1] * 1.5 && d[i] > d[i + 2] * 1.5 && d[i] > 70) n++; return n }""", base64.b64encode(b).decode())
+    a.ev("(__rg.commit({ t: 'addCase', id: 'u', run: { kind: 'upper', pts: [[8, .5], [30, .5]], side: 1, d: 13, h: 36, z: 54, front: 'doors', look: { color: '#8f4336' } } }), 0)"); a.w(500); a.key('3'); a.w(1200); a.key('\\'); a.w(1200)
+    pic = lambda: a.p.screenshot(clip={'x': 112, 'y': 60, 'width': 800, 'height': 580}, timeout=20000); n = [red(pic())]; cut = lambda: (a.ev("(document.getElementById('bCut').click(), 0)"), a.w(1000)); cut(); n.append(red(pic())); a.shot('SP77')
+    a.ev("(__rg.commit({ t: 'setCase', id: 'u', set: { kind: 'tall', z: 0, h: 90, d: 24 } }), 0)"); a.w(900); n.append(red(pic())); cut(); n.append(red(pic()))
+    return n[0] > 400 and n[1] == 0 and 100 < n[2] < n[3], f'red picture points: wall cabinets {n[0]}, cut {n[1]}; as a tall cabinet cut {n[2]}, whole {n[3]}'
+
 @test('SP68', "Under the live site's own security rules: solids are cut and an IFC file is written")
 def _(a):
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close(); p = None

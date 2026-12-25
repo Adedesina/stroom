@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Stroom closet and cabinet tests</title>
 <style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
-<body><h1 style="font:600 18px sans-serif">Closets and cabinets drawn as one line (K01–K10)</h1><div id="sum"></div><div id="out"></div>
+<body><h1 style="font:600 18px sans-serif">Closets and cabinets drawn as one line (K01–K11)</h1><div id="sum"></div><div id="out"></div>
 <script type="module">
 // The expected numbers are worked out by hand here, or by asking at made-up points how many pieces stand on them, never by the code under test.
 import { OPEN_SITE, baseState, applyOp, cloneState } from './src/model.js';
 import { analyze } from './src/analyze.js';
-import { solve, partsOf, onFace, along, wayRound, freeSide, stretched, lineOf, START } from './src/casework.js';
+import { solve, partsOf, cutParts, onFace, along, wayRound, freeSide, stretched, lineOf, START } from './src/casework.js';
 import { partsOf as levelParts, project } from './src/built.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, copyOf, pasteOp } from './src/edit.js';
 import { union, ringArea } from './src/walls.js';
@@ -100,5 +100,16 @@ sec('K10', 'what it makes of a room, and how long it takes');
 { const name = (L) => analyze(build(L)).rooms.map((r) => r.name).sort().join(), small = [W('n', 0, 0, 16, 0), W('e', 16, 0, 16, 16), W('s', 16, 16, 0, 16), W('w', 0, 16, 0, 0), { t: 'addDoor', id: 'd', wall: 's', s: 8, width: 5 }]; ok('a small room with an open closet round three sides is a closet', /Closet/.test(name([...small, put('c', { front: 'open', d: 18, pts: [[0.5, 15.5], [0.5, 0.5], [15.5, 0.5], [15.5, 15.5]] })])), name([...small, put('c', { front: 'open', d: 18, pts: [[0.5, 15.5], [0.5, 0.5], [15.5, 0.5], [15.5, 15.5]] })]));
   const k = (fit) => name([...ROOM, DOOR, put('k', { kind: 'base', pts: [[0.5, 20.5], [0.5, 0.5], [24.5, 0.5]], fit })]); ok('a counter with a cooktop makes a kitchen; one without does not', /Kitchen/.test(k([{ k: 'hob', at: 200, w: 30 }])) && !/Kitchen/.test(k(null)), `${k([{ k: 'hob', at: 200, w: 30 }])} and ${k(null)}`); const bed = name([...ROOM, DOOR, put('c', { pts: [[0.5, 20.5], [0.5, 0.5], [24.5, 0.5]] }), { t: 'addFurn', id: 'b', type: 'bed_queen', x: 25, y: 10, rot: 0 }]); ok('a bedroom with a closet in it is still a bedroom', /Bed/.test(bed), bed);
   const c = run({ kind: 'base', pts: [[0.5, 24], [0.5, 0.5], [60, 0.5], [60, 30], [40, 30]] }), t = []; for (let i = 0; i < 31; i++) { const q = performance.now(); partsOf({ ...c, d: 24 + i / 100 }); t.push(performance.now() - q); } t.sort((a, b) => a - b); ok('a long run with three corners, worked out again', t[15] < 8, `median ${t[15].toFixed(2)} ms`); }
+sec('K11', 'cut at 4 ft, as the walls are');
+{ const U = run({ kind: 'upper', pts: [[0, 20], [0, 0], [30, 0]], z: 54, h: 36 }), B = run({ kind: 'base', pts: [[0, 20], [0, 0], [30, 0]], fit: [{ k: 'sink', at: 220, w: 33 }] }), top = (L) => Math.max(...L.map((p) => p.z1));
+  ok('wall cabinets that hang above the cut are not there', partsOf(U).length > 0 && cutParts(U, 48).length === 0, `${partsOf(U).length} pieces whole, ${cutParts(U, 48).length} cut`);
+  ok('a counter under the cut is the same, piece for piece, but for a tap that reaches 48 in', JSON.stringify(cutParts(B, 48)) === JSON.stringify(partsOf(B)) || top(cutParts(B, 48)) <= 48, `${top(partsOf(B))} in, ${top(cutParts(B, 48))} in`);
+  for (const front of ['doors', 'slide', 'open']) {
+    const c = run({ kind: 'closet', pts: [[0, 20], [0, 0], [30, 0]], front, h: 90 }), L = cutParts(c, 48), lids = L.filter((p) => p.m === 'cut'), Q = solve(c), box = (R) => [0, 1].flatMap((k) => [Math.min(...R.map((p) => p[k])), Math.max(...R.map((p) => p[k]))]), O = box(Q.outline), out = L.filter((p) => p.m !== 'metal').some((p) => { const b = box(p.ring); return b[0] < O[0] - 1e-6 || b[1] > O[1] + 1e-6 || b[2] < O[2] - 1e-6 || b[3] > O[3] + 1e-6; });
+    ok(`a closet 90 in high (${front}): nothing above 48 in, faces where it is cut, clothes to be seen, all inside its own outline`, top(L) <= 48 + 1e-9 && lids.length > 0 && lids.every((p) => p.z1 === 48) && L.some((p) => p.m === 'cloth') && !out && !L.some((p) => p.core), `${L.length} pieces, ${lids.length} cut faces`);
+  }
+  const t = run({ kind: 'tall', pts: [[0, 0], [10, 0]], h: 90 }); ok('a tall cabinet with doors shows shelves, not clothes', !cutParts(t, 48).some((p) => p.m === 'cloth') && cutParts(t, 48).filter((p) => p.m === 'body').length > 4);
+}
+
 const ids = Object.keys(results); document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`; window.__caseTests = { passes, fails, results };
 </script></body></html>

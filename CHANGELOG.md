@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet · cabinets are cut where the walls are
+- In 3D, with the walls cut open at 4 ft, wall cabinets no longer hang in the air. Closets and cabinets are built in, so they are cut at the same height as the walls.
+- A closet cut open shows what is in it: the rail and the clothes. A tall cabinet shows its shelves.
+
 ## Not released yet · advice checked against the code itself
 - Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.
 - Ohio's house code differs from the national model code on stairs, and Stroom now says both: steps up to 8¼ in high (the model code: 7¾), treads from 9 in deep (10), and at most 12 ft 4½ in climbed in one flight (12 ft 7 in). The model code's own numbers could not be opened, so they still say "to verify".

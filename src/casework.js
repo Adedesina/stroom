@@ -82,7 +82,7 @@ export function partsOf(c, Q = solve(c)) {
     } else { const inner = z1 - top - thick - toe - z0, k = Math.max(1, Math.round(inner / 14)); for (let j = 1; j < k; j++) strip(0, D - e(0.5), z0 + toe + (inner * j) / k, z0 + toe + (inner * j) / k + thick, 'body'); }
   } else {
     if (stands) strip(0, D - e(RULES.caseToe.depth), 0, toe, 'dark'); const slide = c.front === 'slide', deep = e(slide ? 2 * thick + 0.25 : thick), a = z0 + toe, b = z1 - top, gap = 0.1;
-    strip(0, D - deep, a, b, 'body');
+    for (const [p, q] of Q.spans) put(Q.band(0, D - deep, p, q), a, b, 'body', { core: slide ? 2 * thick + 0.25 : thick });
     // the strips in the corners, mitred, and the ends: they close the front between the doors
     for (const j of Q.corners) if (Q.inner(j)) { const f = Q.fill, p = Q.hi(j - 1, D) - f, q = Q.lo(j, D) + f, m = (t) => add(Q.P[j], Q.M[j], t); put([Q.at(j - 1, p, D), m(D), Q.at(j, q, D), Q.at(j, q, D - deep), m(D - deep), Q.at(j - 1, p, D - deep)], a, b, 'body'); }
     for (const [p, k] of ends) put(face(p[0], p[1] + (k > 0 ? 0 : -e(thick)), p[1] + (k > 0 ? e(thick) : 0), D - deep, D), a, b, 'body');
@@ -100,6 +100,16 @@ export function partsOf(c, Q = solve(c)) {
   }
   if (K.top) { const o = RULES.caseTop.over / CELL; for (const [p, q] of Q.spans) put(Q.band(0, D + o, p, q), z1 - top, z1, 'top'); for (const f of Q.fits) if (f.ok && f.k !== 'gap') { const m = f.k === 'sink' ? 2.5 : 1.5; put(face(f.i, f.a + e(m), f.b - e(m), e(3), D - e(2)), z1, z1 + (f.k === 'sink' ? 0.35 : 0.5), f.k === 'sink' ? 'metal' : 'dark'); if (f.k === 'sink') { const x = (f.a + f.b) / 2; put(face(f.i, x - e(0.6), x + e(0.6), e(1.4), e(2.6)), z1, z1 + 12, 'metal'); put(face(f.i, x - e(0.45), x + e(0.45), e(2), e(9)), z1 + 11, z1 + 12, 'metal'); } } }
   return out;
+}
+/** The run cut level at top (inches), as the walls are: what hangs above it is gone, and what goes through it ends there with a face of its own ('cut'). A closet or cabinet
+ *  with doors is one block when it is whole; cut open it shows what is in it. */
+export function cutParts(c, top, Q = solve(c)) {
+  const all = partsOf(c, Q), core = all.find((q) => q.core && q.z0 < top - 0.01 && q.z1 > top + 0.01), out = []; let L = all;
+  if (core) { const inside = { ...c, front: 'open', kind: c.kind === 'closet' ? 'closet' : 'shelves', d: c.d - core.core, fit: null }, q = solve(inside); if (!q.say) L = [...all.filter((x) => !x.core), ...partsOf(inside, q)]; }
+  for (const q of L) {
+    if (q.z0 >= top - 0.01) continue; if (q.z1 <= top + 0.01) { out.push(q); continue; }
+    if (!['body', 'front'].includes(q.m)) { out.push({ ...q, z1: top }); continue; } const lid = Math.min(0.1, (top - q.z0) / 2); out.push({ ...q, z1: top - lid }, { ...q, z0: top - lid, z1: top, m: 'cut', bare: true });
+  } return out;
 }
 // what hangs on the rail: thin and a little uneven, so that an open closet reads as one. The same every time for the same run
 function hung(c, Q, top, drop, put, face, e) {
