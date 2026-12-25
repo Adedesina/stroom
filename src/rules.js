@@ -44,7 +44,7 @@ export const RULES = {
   bathToilets:  { by: 'share', of: 'toilets', each: 6, text: 'A toilet for each 6 people who share a bathroom', source: 'Ohio Administrative Code 5122-30-14 (O), licensed shared homes. Only a guide anywhere else', status: 'read at the source, Dec 2026; not yet confirmed by an architect' },
   bathLavs:     { by: 'share', of: 'basins', each: 6, text: 'A basin for each 6 people who share a bathroom', source: 'Ohio Administrative Code 5122-30-14 (O), licensed shared homes. Only a guide anywhere else', status: 'read at the source, Dec 2026; not yet confirmed by an architect' },
   bathWash:     { by: 'share', of: 'wash', each: 8, text: 'A shower or bath for each 8 people who share a bathroom', source: 'Ohio Administrative Code 5122-30-14 (O), licensed shared homes. Only a guide anywhere else', status: 'read at the source, Dec 2026; not yet confirmed by an architect' },
-  bathMinutes:  { value: 15, busy: 120, text: 'Minutes each person needs, and how many minutes the busy time lasts, until the person types their own', source: 'An example to start from, not measured', status: 'assumed' },
+  bathMinutes:  { toilets: 3, basins: 2, wash: 10, busy: 120, text: 'Minutes each person needs at the toilet, the basin, and the shower or bath, and how many minutes the busy time lasts, until the person types their own', source: 'An example to start from, not measured', status: 'assumed' },
   privacy:      { text: 'Toilet not in view from the front door or the sofa', source: 'Design judgement', status: 'design rule' },
   bathPath:     { text: 'Route to the bath should not cut through the seating', source: 'Design judgement', status: 'design rule' },
 

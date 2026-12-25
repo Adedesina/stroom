@@ -2,7 +2,8 @@
 
 ## Not released yet · how many people a bathroom is for
 - Tap a bathroom and its card asks two questions: how many people share it, and how many can use it at the same time. They are different. Ten people can share a bathroom that only one uses at a time, if they take turns. Stroom never works either number out from the sinks, toilets and showers you drew.
-- The clock connects the two. Type how many minutes each person needs and how long the busy time lasts, and the card shows the sum: 10 people × 15 minutes = 150 minutes of use, in 120, so one at a time is not enough. One tap uses the answer, and one undo takes it back. The minutes it starts with are examples, not measurements.
+- The clock connects the two. Type the minutes each person needs at the toilet, the basin, and the shower or bath, and how long the busy time lasts. The card adds them up: 10 people × 15 minutes = 150 minutes of use, in 120, so one at a time is not enough. One tap uses the answer, and one undo takes it back. The minutes it starts with are examples, not measurements.
+- It also says which piece runs out first. With 10 minutes each in the shower, 10 people need 100 of one shower's 120 minutes, which it can take. 14 people need 140, so the card says "Not enough: add 1 shower or bath". It never adds one itself.
 - Four rules answer for your numbers: basins for the people there at the same time (Stroom's own starting rule), and toilets, basins, and showers or baths for the people who share it (an Ohio rule for licensed shared homes, only a guide anywhere else). Each answer is "Met", "Not met" or "Could not check", and names its source. A number you have not given is "Could not check", never "Met".
 - This is advice. It never blocks or moves anything, and the list of problems shows it only with the code checks on.
 - A double vanity counts as two basins, and a toilet in a room of its own counts for the bathroom it opens into.

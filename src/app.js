@@ -28,7 +28,7 @@ import { DENSITIES } from './labels.js';
 import { READY as BUILT, partsOf, builtLevel } from './built.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
-import { amount, forWhom, rush } from './bath.js';
+import { amount, forWhom, rush, PARTS } from './bath.js';
 import { distributeOp, spacingSnap } from './spacing.js';
 import { openElevation } from './elevation.js';
 import { upset, keepPlaces, freshIds } from './rows.js';
@@ -2051,18 +2051,26 @@ const btn = (id, t, title = '') => `<button id="${id}"${title ? ` title="${esc(t
 function roomUnder(p) { const i = Math.floor(p.x) - A.ox, j = Math.floor(p.y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H ? A.rooms[A.roomOf[j * A.W + i]] || null : null; }
 const cardRoom = () => (ui.roomPt ? roomUnder({ x: ui.roomPt[0], y: ui.roomPt[1] }) : null);
 // a bathroom asks for two numbers, answers each rule for them, and shows what the clock says (bath.js)
-const asked = (v) => (v == null ? '' : v), upTo = (el, max) => { const v = el.value.trim(), n = +v; if (!v && !el.validity?.badInput) return null; if (v && Number.isInteger(n) && n >= 1 && n <= max) return n; toast(`A whole number from 1 to ${max}, or empty`); return undefined; };
+const asked = (v) => (v == null ? '' : v), upTo = (el, max, lo) => { const v = el.value.trim(), n = +v; if (!v && !el.validity?.badInput) return null; if (v && Number.isInteger(n) && n >= lo && n <= max) return n; toast(`A whole number from ${lo} to ${max}, or empty`); return undefined; };
 const ONCE_MAX = 20;      // the most that can be typed for the same time
+const mins = (id, name, lo, hi, v, hint) => `<label>${name}<input id="${id}" type="number" min="${lo}" max="${hi}" inputmode="numeric" value="${asked(v)}" placeholder="${hint}"></label>`, both = (L) => L.join(' and ');
+// which piece runs out first: its minutes against what as many as are drawn can give. Words only, and no tick: the minutes may still be examples
+function pieces(c) {
+  if (c.lump) return `<p>You typed ${c.mins} minutes for everything. Type them piece by piece to see which one runs out first.</p>`;
+  const short = c.parts.filter((q) => q.short), say = short.length ? `<b>Not enough: add ${both(short.map((q) => amount(q.of, q.short)))}.</b>` : c.first.length ? `By the clock, the pieces you drew can take it${c.need > 1 ? `, with ${c.need} people in at once` : ''}. Busiest: ${both(c.first.map((q) => q.name.toLowerCase()))}.` : '';
+  return `<div id="rmFirst"><h4>Which piece runs out first</h4>${say ? `<p>${say}</p>` : ''}<ul>${c.parts.filter((q) => q.total).map((q) => `<li data-part="${q.of}">${q.short ? '<b>' : ''}${q.name}: ${q.total}${q.has ? ` of ${q.has * c.busy} minutes` : ' minutes, none drawn'}${q.short ? `. Takes ${q.need}, has ${q.has}</b>` : ''}</li>`).join('')}</ul></div>`;
+}
 function bathCard(r) {
-  if (!r.bath) return ''; const t = r.said || {}, c = rush(t), from = (by) => esc(RULES[r.bath.rows.find((q) => q.by === by).rule].source), say = { met: 'Met', 'not met': 'Not met', 'could not check': 'Could not check' }, css = { met: 'fix', 'not met': 'code', 'could not check': 'unk' };
+  if (!r.bath) return ''; const t = r.said || {}, c = rush(t, r.tag, r.bath.has), from = (by) => esc(RULES[r.bath.rows.find((q) => q.by === by).rule].source), say = { met: 'Met', 'not met': 'Not met', 'could not check': 'Could not check' }, css = { met: 'fix', 'not met': 'code', 'could not check': 'unk' };
   return `<div id="rmBath"><h4>How many people?</h4>
     <div class="props"><label title="Over a day, taking turns">Share it<input id="rmShare" type="number" min="1" max="99" inputmode="numeric" value="${asked(t.share)}" placeholder="not said"></label>
       <label title="At one moment. Two basins do not say how many may share the room">At the same time<input id="rmOnce" type="number" min="1" max="${ONCE_MAX}" inputmode="numeric" value="${asked(t.once)}" placeholder="not said"></label></div>
     ${t.once > t.share ? '<p>More at the same time than share it. Is one of these the wrong way round?</p>' : ''}
-    ${t.share ? `<h4>What the clock says</h4><div class="props"><label>Minutes each<input id="rmMins" type="number" min="1" max="240" inputmode="numeric" value="${asked(t.mins)}" placeholder="${c.mins}"></label><label>Busy time, minutes<input id="rmBusy" type="number" min="1" max="1440" inputmode="numeric" value="${asked(t.busy)}" placeholder="${c.busy}"></label></div>
+    ${t.share ? `<h4>What the clock says</h4><p class="muted">Minutes each person needs</p><div class="props">${c.parts.map((q) => mins(`rm_${q.of}`, q.name, 0, 240, t[q.key], c.lump ? '' : q.mins)).join('')}${mins('rmBusy', 'Busy time, minutes', 1, 1440, t.busy, c.busy)}</div>
     <p id="rmClock">${t.share} × ${c.mins} = ${c.total} minutes of use, in ${c.busy}. ${c.need === 1 ? 'One at a time is enough, if they take turns.' : `One at a time is not enough: at least ${c.need} at the same time.`}${t.once < c.need ? ` You said ${t.once}.` : ''}</p>
     ${c.need <= ONCE_MAX && (t.once == null || t.once < c.need) ? `<div class="row"><button id="rmUse">Use ${c.need} at the same time</button></div>` : ''}
-    <p class="muted">${c.own ? '' : 'The grey minutes are examples, not measured: type your own. '}The least it takes, if people spread out evenly.</p>` : ''}
+    ${pieces(c)}
+    <p class="muted">${c.own || c.lump ? '' : 'The grey minutes are examples, not measured: type your own. '}The least it takes, if people spread out evenly.</p>` : ''}
     ${t.share || t.once ? `<h4>What the rules say (advice)</h4><ul>${r.bath.rows.map((q) => `<li class="${css[q.state]}" data-bath="${q.rule}"><b>${say[q.state]}:</b> ${amount(q.of, q.has)}${q.need == null ? `, but ${esc(q.why)}` : ` for ${forWhom(q)}${q.state === 'met' ? '' : `. ${q.by === 'once' ? 'Stroom’s rule asks for' : 'The guide says'} ${q.need}`}`}</li>`).join('')}</ul>
     <p class="muted"><small>Sharing: ${from('share')}.</small> <small>Same time: ${from('once')}.</small></p>` : '<p class="muted">Two different questions: ten people can share a bathroom that one uses at a time, if they take turns.</p>'}</div>`;
 }
@@ -2087,10 +2095,10 @@ function wireRoomCard(el) {
   const set = (patch, label) => { const id = r.said?.id || rid('rm'); commit({ t: 'setRoom', id, x: r.label.x, y: r.label.y, set: patch, label }); };
   num2($('rmN'), (v) => set({ name: v.trim().slice(0, 40) }, v.trim() ? `Named a room ${v.trim().slice(0, 40)}` : 'Cleared a room name'));
   $('rmU').onchange = (e) => set({ use: e.target.value }, e.target.value ? `${r.name}: use set to ${e.target.value}` : `${r.name}: use cleared`);
-  const count = (id, key, max, label) => { const el = $(id); if (el) num2(el, () => { const n = upTo(el, max), was = r.said?.[key] ?? null; if (n === undefined || n === was) { el.value = asked(was); return; }
-    setTimeout(() => { const to = document.activeElement?.id; set({ [key]: n }, n == null ? `${r.name}: ${label} cleared` : `${r.name}: ${label} ${n}`); if (/^rm/.test(to)) $(to)?.focus(); }, 0); }); };      // the card is written again: the field the person went on to keeps its place
-  count('rmShare', 'share', 99, 'people who share it'); count('rmOnce', 'once', ONCE_MAX, 'people at the same time'); count('rmMins', 'mins', 240, 'minutes each'); count('rmBusy', 'busy', 1440, 'minutes of busy time');
-  if ($('rmUse')) $('rmUse').onclick = () => { const n = rush(r.said).need; set({ once: n }, `${r.name}: people at the same time ${n}`); };
+  const count = (id, key, max, label, lo = 1) => { const el = $(id); if (el) num2(el, () => { const n = upTo(el, max, lo), was = r.said?.[key] ?? null; if (n === undefined || n === was) { el.value = asked(was); return; }
+    setTimeout(() => { const to = document.activeElement?.id; set({ [key]: n, ...(r.said?.mins != null && /Mins$/.test(key) ? { mins: null } : {}) }, n == null ? `${r.name}: ${label} cleared` : `${r.name}: ${label} ${n}`); if (/^rm/.test(to)) $(to)?.focus(); }, 0); }); };      // the card is written again: the field the person went on to keeps its place
+  count('rmShare', 'share', 99, 'people who share it'); count('rmOnce', 'once', ONCE_MAX, 'people at the same time'); for (const [of, key, name] of PARTS) count(`rm_${of}`, key, 240, `minutes each at the ${name.toLowerCase()}`, 0); count('rmBusy', 'busy', 1440, 'minutes of busy time');
+  if ($('rmUse')) $('rmUse').onclick = () => { const n = rush(r.said, r.tag).need; set({ once: n }, `${r.name}: people at the same time ${n}`); };
   if ($('rmO')) $('rmO').onclick = () => set({ open: !r.said?.open }, r.said?.open ? `${r.name}: floor put back` : `${r.name}: open to below`);
   if ($('rmS')) $('rmS').onclick = () => set({ sky: !r.said?.sky }, r.said?.sky ? `${r.name}: roof put back` : `${r.name}: open to the sky`);
 }

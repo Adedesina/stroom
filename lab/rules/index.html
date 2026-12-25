@@ -72,6 +72,8 @@ main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0;bor
 .code{font-size:13px;overflow-wrap:anywhere;word-break:break-all}
 .note{background:var(--wash);border-radius:12px;padding:12px 14px;margin:0 0 14px}
 .note p:last-child{margin:0}
+.mins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;margin-bottom:12px}.mins label{display:grid;gap:3px}
+#first ul{list-style:none;margin:0 0 12px;padding:0}#first li{padding:3px 0;font-variant-numeric:tabular-nums}
 s{color:var(--quiet)}
 #say{position:fixed;left:50%;bottom:20px;transform:translate(-50%,10px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:11px;max-width:min(520px,88vw);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;z-index:9;text-align:center}
 #say.on{opacity:1;transform:translate(-50%,0)}
@@ -325,12 +327,25 @@ $('#room').addEventListener('keydown', (e) => {
 
 // ---------- the panels ----------
 // The clock joins the two numbers (owner, 25 Dec 2026): sharers x minutes each, against how long the busy time lasts. The least it takes, never filled in unless tapped.
-const MINS = 15, BUSY = 120;      // examples to start from, not measured
-const rush = (n, mins, busy) => ({ total: n * mins, need: Math.max(1, Math.ceil((n * mins) / busy - 1e-9)) });
-const clock = (R) => { const m = R.mins ?? MINS, b = R.busy ?? BUSY, own = R.mins != null && R.busy != null, q = R.people == null ? null : rush(R.people, m, b);
-  return `<div class="note" id="clock"><p><b>Let the clock connect them</b></p><div class="row s" style="margin-bottom:8px"><label class="row">Minutes each ${numField('pm', m, 'minutes each person needs', 1, 240, 5)}</label><label class="row">Busy time, minutes ${numField('pb', b, 'how many minutes the busy time lasts', 5, 1440, 15)}</label></div>
-    ${q ? `<p>${R.people} × ${m} = <b>${q.total} minutes</b> of use, in ${b} minutes. ${q.need === 1 ? 'One at a time is enough, if they take turns.' : `One at a time is not enough: it takes at least <b>${q.need} at the same time</b>.`}${R.once != null && R.once < q.need ? ` <span class="un">You said ${R.once}.</span>` : ''}</p>${q.need <= 20 && (R.once == null || R.once < q.need) ? `<p><button data-once="${q.need}">Use ${q.need} at the same time</button></p>` : ''}` : '<p>Say how many share it, and the sum fills in.</p>'}
-    <p class="q s">${own ? '' : 'The starting minutes are examples, not measured: type your own. '}This is the least it takes. It assumes people spread out evenly.</p></div>`; };
+// The minutes are split by piece (owner, 25 Dec 2026), so the clock can also say which piece runs out first. Two sums, and both have to work: everybody's
+// minutes against the busy time (how many have to fit in at the same time), and the minutes at each piece against what as many as are drawn can give.
+const BUSY = 120, PARTS = [['toilets', 'pt', 'toiletMins', 'Toilet', 3], ['basins', 'pi', 'basinMins', 'Basin', 2], ['wash', 'ps', 'washMins', 'Shower or bath', 10]];      // examples to start from, not measured
+const takes = (minutes, busy) => Math.ceil(minutes / busy - 1e-9);
+function rush(R) {
+  const busy = R.busy ?? BUSY, parts = PARTS.map(([of, id, key, name, eg]) => ({ of, id, key, name, typed: R[key] != null, mins: R[key] ?? eg })), lump = R.mins != null && !parts.some((q) => q.typed);      // mins: one number for everything, typed before the split
+  const mins = lump ? R.mins : parts.reduce((n, q) => n + q.mins, 0), c = { busy, mins, lump, parts, own: R.busy != null && (lump || parts.every((q) => q.typed)) }; if (R.people == null) return c;
+  c.total = R.people * mins; c.need = Math.max(1, takes(c.total, busy)); if (lump) return c;
+  for (const q of parts) { q.total = R.people * q.mins; q.need = takes(q.total, busy); q.has = M[q.of].get(R).v; q.short = Math.max(0, q.need - q.has); q.load = q.total ? q.total / (busy * q.has) : 0; }
+  const top = Math.max(...parts.map((q) => q.load)); c.first = top > 0 ? parts.filter((q) => q.load === top || q.load > top - 1e-9) : []; return c;
+}
+const pieces = (c) => { if (c.lump) return `<p>You typed ${c.mins} minutes for everything. Type them piece by piece to see which one runs out first.</p>`;
+  const short = c.parts.filter((q) => q.short), names = (L) => L.join(' and ');
+  return `<div id="first"><p><b>Which piece runs out first</b></p><p>${short.length ? `<span class="un"><b>Not enough: add ${names(short.map((q) => `${q.short} ${q.short === 1 ? M[q.of].one : M[q.of].n}`))}.</b></span>` : c.first.length ? `By the clock, the pieces you drew can take it${c.need > 1 ? `, with ${c.need} people in at once` : ''}. Busiest: ${names(c.first.map((q) => q.name.toLowerCase()))}.` : ''}</p>
+    <ul class="s">${c.parts.filter((q) => q.total).map((q) => `<li>${q.short ? '<b>' : ''}${q.name}: ${q.total}${q.has ? ` of ${q.has * c.busy} minutes` : ' minutes, none drawn'}${q.short ? `. Takes ${q.need}, has ${q.has}</b>` : ''}</li>`).join('')}</ul></div>`; };
+const clock = (R) => { const c = rush(R);
+  return `<div class="note" id="clock"><p><b>Let the clock connect them</b></p><p class="s q" style="margin-bottom:6px">Minutes each person needs</p><div class="mins s">${c.parts.map((q) => `<label>${q.name} ${numField(q.id, c.lump ? null : q.mins, `minutes each person needs at the ${q.name.toLowerCase()}`, 0, 240)}</label>`).join('')}<label>Busy time, minutes ${numField('pb', c.busy, 'how many minutes the busy time lasts', 5, 1440, 15)}</label></div>
+    ${c.need ? `<p>${R.people} × ${c.mins} = <b>${c.total} minutes</b> of use, in ${c.busy} minutes. ${c.need === 1 ? 'One at a time is enough, if they take turns.' : `One at a time is not enough: it takes at least <b>${c.need} at the same time</b>.`}${R.once != null && R.once < c.need ? ` <span class="un">You said ${R.once}.</span>` : ''}</p>${c.need <= 20 && (R.once == null || R.once < c.need) ? `<p><button data-once="${c.need}">Use ${c.need} at the same time</button></p>` : ''}${pieces(c)}` : '<p>Say how many share it, and the sums fill in.</p>'}
+    <p class="q s">${c.own ? '' : 'The starting minutes are examples, not measured: type your own. '}This is the least it takes. It assumes people spread out evenly.</p></div>`; };
 const askPeople = (R) => `<div class="field"><span>How many people share this bathroom?</span><div class="row">${numField('pp', R.people, 'people who share this bathroom', 1, 20)}<button data-no="people" aria-pressed="${R.people == null}">Not said</button></div></div>
     <div class="field"><span>How many should be able to use it at the same time?</span><div class="row">${numField('po', R.once, 'people using it at the same time', 1, 20)}<button data-no="once" aria-pressed="${R.once == null}">Not said</button></div></div>
     ${R.once > R.people && R.people != null ? '<p class="un s">More people at the same time than share it. Is one of these the wrong way round?</p>' : '<p class="q s">Two different questions. Ten people can share a bathroom that only one can use at a time, if they take turns.</p>'}${clock(R)}`;
@@ -401,7 +416,8 @@ const byId = (id) => rules().find((r) => r.id === id), fresh = () => { code = ''
 const setPeople = (k, v) => { hold(); room()[k] = v == null ? null : Math.min(20, Math.max(1, Math.round(v))); draw(); };
 function setNum(id, v) {
   if (id === 'pp' || id === 'po') return setPeople(id === 'pp' ? 'people' : 'once', v); if (v == null) return draw();
-  if (id === 'pm' || id === 'pb') { hold(); room()[id === 'pm' ? 'mins' : 'busy'] = Math.round(Math.min(id === 'pm' ? 240 : 1440, Math.max(id === 'pm' ? 1 : 5, v))); return draw(); }
+  if (id === 'pb') { hold(); room().busy = Math.round(Math.min(1440, Math.max(5, v))); return draw(); }
+  { const q = PARTS.find((x) => x[1] === id); if (q) { hold(); const R = room(); R[q[2]] = Math.round(Math.min(240, Math.max(0, v))); delete R.mins; return draw(); } }
   if (id === 'rN') { hold(); room().win = Math.min(3, Math.max(0, Math.round(v))); return draw(); }
   if (id === 'rW' || id === 'rD') { resize(id === 'rW' ? 'w' : 'd', Math.min(300, Math.max(36, Math.round(v)))); draw(); }
 }
@@ -427,7 +443,7 @@ document.addEventListener('click', async (e) => {
   if (d.undo) { delete (d.undo[0] === 'o' ? S.off : S.change)[d.undo.slice(1)]; noteCode = ''; return draw(); }
   if (d.ok) { const id = d.ok.slice(1), why = $('#cW').value.trim(); if (!why) { say('Add a reason first. It is what makes the rule better.'); return $('#cW').focus(); } if (d.ok[0] === 'o') S.off[id] = { why }; else { const r = S.got.rules.find((q) => q.id === id), to = $('#cT').value; if (to === '' || !(+to >= 0)) return say('Type a number.'); S.change[id] = { to: +to, why, band: verdict(r, S.room2).band ?? null }; } open = null; noteCode = ''; return draw(); }
   switch (d.do) {
-    case 'empty': hold(); S.mine = { w: 96, d: 84, people: S.mine.people, once: S.mine.once, mins: S.mine.mins, busy: S.mine.busy, win: 1, door: 58, items: [] }; S.sel = null; return draw();
+    case 'empty': hold(); S.mine = { w: 96, d: 84, people: S.mine.people, once: S.mine.once, mins: S.mine.mins, toiletMins: S.mine.toiletMins, basinMins: S.mine.basinMins, washMins: S.mine.washMins, busy: S.mine.busy, win: 1, door: 58, items: [] }; S.sel = null; return draw();
     case 'fixrule': { const id = tell.r.id; tell = null; S.step = 'word'; draw(); look = id; return $(`[data-look="${id}"]`)?.scrollIntoView({ block: 'center' }); }
     case 'fixme': tell.r.judged[tell.t.key] = tell.said === 'yes' ? 'no' : 'yes'; tell = null; fresh(); return draw();
     case 'close': open = null; return draw();
@@ -441,7 +457,7 @@ document.addEventListener('click', async (e) => {
   }
 });
 document.addEventListener('change', (e) => {
-  const t = e.target, d = t.dataset; if (['pp', 'po', 'pm', 'pb', 'rW', 'rD', 'rN'].includes(t.id)) return setNum(t.id, t.value === '' ? null : +t.value);
+  const t = e.target, d = t.dataset; if (['pp', 'po', 'pt', 'pi', 'ps', 'pb', 'rW', 'rD', 'rN'].includes(t.id)) return setNum(t.id, t.value === '' ? null : +t.value);
   if (d.t) { const [id, i, k] = d.t.split(','), r = byId(id), v = num(t.value, +k === 2 ? 0 : 1, 999); if (v != null && t.value !== '') { r.table[+i][+k] = Math.round(v); r.judged = {}; } fresh(); return draw(); }
   if (d.is) { const r = byId(d.is), v = num(t.value, 0, 9999); if (v != null && t.value !== '') { r.is = v; r.judged = {}; } fresh(); return draw(); }
   if (d.by) { const r = byId(d.by), n = (t.value === 'once' ? S.mine.once : S.mine.people) || 2; if (r.table) r.is = r.table[0][2]; r.by = t.value || 'share'; r.table = t.value ? [[n, n, r.is]] : null; r.judged = {}; fresh(); return draw(); }

@@ -203,7 +203,7 @@ This is not legal advice. In Ohio an architect may seal only work they know dire
 | What a pack needs | What Stroom has | What changes |
 |---|---|---|
 | Rules as data | Furniture clearances already work this way. Of 58 checks, 19 could be data now, 13 need one more fact, and 26 are impossible geometry that must stay in code | A small new file beside `src/rules.js`, which stays as it is |
-| Number of people on a room | **Done for bathrooms** on the working branch (25 December 2026): the room tag keeps both numbers. It was ignored or deleted before | Other rooms: `src/analyze.js:413` and the room card (`src/app.js:2080`) |
+| Number of people on a room | **Done for bathrooms** on the working branch (25 December 2026): the room tag keeps both numbers. It was ignored or deleted before | Other rooms: `src/analyze.js:413` and the room card (`src/app.js:2088`) |
 | Advice that is off until asked for | Any rule Stroom does not know is already treated this way | The pack gets its own switch and count |
 | "Why is this wall here?" | It already keeps the full record of each check | Show pack, author, source and version |
 | A whole bathroom as one suggestion | A suggestion can already hold several pieces | Something to generate them |
@@ -228,7 +228,7 @@ Everything in that table was read or run in the code ([code notes](../research_n
 
 **Fixed on 24 December 2026: furniture inside walls.** The check treated walls as having no thickness, so the sample's 60-inch tub sat in a bathroom 55.5 inches wide and nothing was said. Furniture now stops exactly on the wall's face, however it is moved, and the check measures the true size of the piece against the wall as drawn (`src/solid.js`, `src/field.js`). Old drawings open as they were, with any piece in a wall shown in red. The sample bathroom is 6 inches wider so that its tub fits.
 
-Room area is measured to the middle of the walls, while the room card says "inside the walls" (`src/app.js:2080`). Sample Bedroom 1 shows 150 square feet but has 139.5, so a bedroom that Stroom counts at 70 to 75 square feet may be under the 70 minimum inside its walls and still pass (`src/analyze.js:613`). The more exact measure is not a ready replacement, because on the curved tower floor it leaks into neighbouring rooms (`src/spaces.js:38`).
+Room area is measured to the middle of the walls, while the room card says "inside the walls" (`src/app.js:2088`). Sample Bedroom 1 shows 150 square feet but has 139.5, so a bedroom that Stroom counts at 70 to 75 square feet may be under the 70 minimum inside its walls and still pass (`src/analyze.js:613`). The more exact measure is not a ready replacement, because on the curved tower floor it leaks into neighbouring rooms (`src/spaces.js:38`).
 
 Smaller ones: clearances round up to 6 inches, so 21 is tested as 24 (`src/rules.js:102`); two rooms with the same name share one check record (`src/analyze.js:612`); suggestions switch off on every tower level measured (`src/app.js:650`); and the tub clearance cites a figure that, in Ohio's version, shows a different distance (`src/rules.js:16`).
 
@@ -240,7 +240,7 @@ Smaller ones: clearances round up to 6 inches, so 21 is tested as 24 (`src/rules
 |---|---|
 | Is "people" said of a bathroom or of a home? | The bathroom first. Homes come with number 6 |
 | Which people? | Two numbers, never one: how many **share** the bathroom, and how many can use it **at the same time**. Neither is worked out from the pieces drawn |
-| What connects the two numbers? | The clock: people who share it × minutes each, against how long the busy time lasts. 10 × 15 = 150 minutes in a 120-minute morning needs at least 2 at the same time. The architect types the minutes and decides (25 December 2026) |
+| What connects the two numbers? | The clock: people who share it × minutes each, against how long the busy time lasts. 10 × 15 = 150 minutes in a 120-minute morning needs at least 2 at the same time. The 15 minutes are split by piece (toilet, basin, shower or bath), so the clock also says which piece runs out first: at 10 minutes each, one shower takes 12 people in that morning, and a 13th needs another. The architect types the minutes and decides (25 December 2026) |
 | Do waivers go back to the author? | Yes, as part of the format |
 | How do the architects take part? | Through an interface, not on paper. The owner can bring 3 to 5, and may ask on LinkedIn |
 | May furniture stand inside a wall? | Never. It may touch the face of the wall and go no further, unless the person deliberately makes it their own exception |
