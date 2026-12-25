@@ -600,7 +600,7 @@ CLIP = """async (b64) => { const v = document.createElement('video'), bin = Uint
   const seek = (t) => new Promise((ok) => { v.onseeked = ok; v.currentTime = t; }), size = [v.videoWidth, v.videoHeight]; await seek(1e6); const long = v.currentTime; await seek(0.1); const A = grab(); await seek(long / 2); const B = grab(); let moved = 0, ink = 0; for (let i = 0; i < A.length; i += 4) { if (Math.abs(A[i] - B[i]) > 24) moved++; if (Math.abs(A[i] - A[0]) > 24) ink++; } return { size, long: Math.round(long * 100) / 100, moved: moved / (192 * 108), ink: ink / (192 * 108) }; }"""
 
 SEEN3 = """(async () => { const T = await import('/vendor/three.module.js'); let R, S, C; const o = T.Object3D.prototype.updateMatrixWorld;
-  const find = () => new Promise((ok) => { T.Object3D.prototype.updateMatrixWorld = function (...x) { if (this.isScene) S = this; if (this.isCamera && this.isOrthographicCamera && !this.isShadowCam && this.far > 5000) C = this; if (S && C) { T.Object3D.prototype.updateMatrixWorld = o; ok(); } return o.apply(this, x); }; });
+  const find = () => new Promise((ok) => { T.Object3D.prototype.updateMatrixWorld = function (...x) { if (this.isScene) S = this; if (this.isCamera && this.isOrthographicCamera && !this.isShadowCam && this.far > 5000) C = this; if (S && C) { T.Object3D.prototype.updateMatrixWorld = o; ok(); } return o.apply(this, x); }; __rg.v3d.bump(); });      // bump: the view draws only when something has changed
   await find(); const cv = document.querySelector('#view3d canvas');
   window.__cam3 = async () => [...C.position.toArray(), ...C.quaternion.toArray(), C.zoom];
   // the stair's own points through the camera that draws the picture, as shares of the picture: left, top, right, bottom
