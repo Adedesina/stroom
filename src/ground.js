@@ -5,7 +5,7 @@
 import { shapeFoot } from './shapes.js';
 import { union, difference, intersect, ringArea, solveWalls, centerline, pathLength, pointAt, wallT, CELL_IN } from './walls.js';
 import { useOf } from './spaces.js';
-import { rulerOf, walkOf } from './groundfollow.js';
+import { midOf, rulerOf, walkOf } from './groundfollow.js';
 import { stackNow, siteNow } from './standing.js';
 
 const FT = CELL_IN / 12, SF = FT * FT;
@@ -48,7 +48,7 @@ function homeOf(state) {
 }
 // the sides of the house one can go out by: [{ door, wall, at: the middle of the way on the outer face, n: straight out, width }], the widest first
 export function waysOut(state) {
-  const H = houseOf(state).rings, out = []; for (const d of Object.values(state.doors || {})) { const w = state.walls[d.wall]; if (!w || d.s == null) continue; for (const side of [1, -1]) { const R = rulerOf(w, side); if (!R) continue; const q = R.to(d.s, 0.6), i = R.to(d.s, -((w.thick ?? 4.5) / CELL_IN) - 0.6); if (!inside(H, q) && inside(H, i)) out.push({ door: d.id, wall: w.id, side, at: R.to(d.s, 0), u: R.u, n: R.n, width: d.width }); } } return out.sort((a, b) => b.width - a.width);
+  const H = houseOf(state).rings, out = []; for (const d of Object.values(state.doors || {})) { const w = state.walls[d.wall]; if (!w || d.s == null) continue; for (const side of [1, -1]) { const R = rulerOf(w, side); if (!R) continue; const m = midOf(d), q = R.to(m, 0.6), i = R.to(m, -((w.thick ?? 4.5) / CELL_IN) - 0.6); if (!inside(H, q) && inside(H, i)) out.push({ door: d.id, wall: w.id, side, at: R.to(m, 0), u: R.u, n: R.n, width: d.width }); } } return out.sort((a, b) => b.width - a.width);
 }
 
 // ---------- the lot ----------

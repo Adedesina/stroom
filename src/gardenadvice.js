@@ -4,7 +4,7 @@ import { RULES } from './rules.js';
 import { landOf, houseOf, within, levelOfGround } from './ground.js';
 import { plantingOf, isTree, saidOfKind } from './planting.js';
 import { pieceOfGround } from './groundtool.js';
-import { rulerOf } from './groundfollow.js';
+import { midOf, rulerOf } from './groundfollow.js';
 import { ringArea, CELL_IN } from './walls.js';
 
 const FT = CELL_IN / 12, cap = (t) => t.charAt(0).toUpperCase() + t.slice(1), ft = (v) => `${Math.round(v * 10) / 10} ft`.replace('.0 ', ' '), many = (n, one, more) => (n === 1 ? one : more);
@@ -32,12 +32,12 @@ export function gardenNotes(state) {
   }
   if (lawnless.length) { const w = RULES.mulchRing.value, one = lawnless[0]; add('mulchRing', `ring:${lawnless.map((t) => t.f.id).join()}`, lawnless.length === 1 ? `${callOf(one.f)} stands in the lawn: a ring of mulch ${w} ft across keeps grass and mower off its trunk` : `${lawnless.length} trees stand in the lawn: rings of mulch ${w} ft across keep grass and mower off their trunks`, one.at, { ...(lawnless.length === 1 ? { furn: one.f.id } : {}), n: lawnless.length, fix: { say: lawnless.length === 1 ? 'Lay the ring' : 'Lay the rings', op: { t: 'batch', label: `Laid ${many(lawnless.length, 'a ring', `${lawnless.length} rings`)} of mulch`, ops: lawnless.map((t, i) => pieceOfGround(`${id('ring')}-${i}`, 'bed', roundAbout(t.at, w), { z: z + i })) } } }); }
   // what grows over the sill of a window it stands before. Each kind once for each window
-  const beds = plantingOf(state).beds, before = []; for (const o of Object.values(state.wins || {})) { const w = state.walls[o.wall]; if (!w || o.kind || o.s == null) continue; for (const side of [1, -1]) { const R = rulerOf(w, side); if (!R || within(house, R.to(o.s, 0.6)) || !within(house, R.to(o.s, -((w.thick ?? 4.5) / CELL_IN) - 0.6))) continue; before.push({ o, R, half: (o.width || 6) / 2, sill: (o.sill ?? RULES.windowSill.value) }); } }
+  const beds = plantingOf(state).beds, before = []; for (const o of Object.values(state.wins || {})) { const w = state.walls[o.wall]; if (!w || o.kind || o.s == null) continue; for (const side of [1, -1]) { const R = rulerOf(w, side); if (!R || within(house, R.to(midOf(o), 0.6)) || !within(house, R.to(midOf(o), -((w.thick ?? 4.5) / CELL_IN) - 0.6))) continue; before.push({ o, R, half: (o.width || 6) / 2, sill: (o.sill ?? RULES.windowSill.value) }); } }
   const ground = levelOfGround(state); for (const b of before) {
-    const S = new Map(), see = (key, say, at, r, tall, x) => { const [a, off] = b.R.of(at); if (off < 0 || off - r > 1.5 / FT || Math.abs(a - b.o.s) > b.half + r * 0.5 || tall * 12 + ground <= b.sill + 1) return; if (!S.has(key)) S.set(key, { say, tall, x }); };
+    const S = new Map(), see = (key, say, at, r, tall, x) => { const [a, off] = b.R.of(at); if (off < 0 || off - r > 1.5 / FT || Math.abs(a - midOf(b.o)) > b.half + r * 0.5 || tall * 12 + ground <= b.sill + 1) return; if (!S.has(key)) S.set(key, { say, tall, x }); };
     for (const [bid, B] of beds) for (const p of B.L) { const k = B.mix.find((m) => m.id === p.k); if (k) see(`${bid}:${p.k}`, k.plant, p.at, p.r, k.h || 0, { shape: bid }); }
     for (const f of Object.values(state.furn || {})) if (f.grown && f.plant && !isTree(f)) see(f.id, f.plant, [f.x + f.w / CELL_IN / 2, f.y + f.d / CELL_IN / 2], f.w / CELL_IN / 2, (f.tall || f.h || 0) / 12, { furn: f.id });
-    for (const [key, s] of S) add('overSill', `sill:${b.o.id}:${key}`, `${cap(saidOfKind({ plant: s.say }))} grows ${ft(s.tall)} high, before a window with its sill at ${feetIn(b.sill - ground)}`, b.R.to(b.o.s, 0.2), s.x);
+    for (const [key, s] of S) add('overSill', `sill:${b.o.id}:${key}`, `${cap(saidOfKind({ plant: s.say }))} grows ${ft(s.tall)} high, before a window with its sill at ${feetIn(b.sill - ground)}`, b.R.to(midOf(b.o), 0.2), s.x);
   }
   // the ground and the siding: silent until somebody has said how high the ground lies
   if (state.site?.ground != null && land) { const min = RULES.siding.value, q = land.pieces.find((p) => (p.is === 'lawn' || p.is === 'bed') && p.edges.some((e) => e.what === 'house')); if (q && ground > -min) add('siding', 'siding', `The ground lies ${ground < 0 ? `${feetIn(-ground)} below` : ground > 0 ? `${feetIn(ground)} above` : 'as high as'} the floor. ${min} in below keeps wet soil off the siding`, q.rings.length ? centreOf(q.rings) : null, { shape: q.id, fix: { say: `Ground ${min} in below the floor`, op: { t: 'setSite', set: { ground: -min }, label: 'Lowered the ground' } } }); }
