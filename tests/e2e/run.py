@@ -946,13 +946,13 @@ HOLES = 'window.__rg.stack.slabs.map(r => r.length)'
 LDOOR = '[...window.__rg.A.geo.walls.values()].flatMap(g => g.openings).filter(o => o.kind === "lift").length'
 
 
-@test('LF01', 'Place a lift with two clicks', 'One lift; it cuts its own door in the wall in front; a ghost while aiming; one undo')
+@test('LF01', 'Place a lift on a wall with one click', 'One lift; its door is cut in that wall and its shaft is on the walled side; seen while aiming; one undo')
 def lf01(app):
     app.reset(shaft(), scale=14, ox=420, oy=180); app.code()
-    app.p.click('[data-tool="lift"]'); app.click(17, 12); app.move(17, 4); ghost = app.ev('!!window.__rg.ui.stairGhost?.lift'); app.click(17, 4)
+    app.p.click('[data-tool="lift"]'); app.move(17, 11.8); app.p.wait_for_timeout(200); ghost = app.ev('Object.keys(window.__rg.state.stairs || {}).length') == 0; app.click(17, 11.8)
     st = app.ev('Object.values(window.__rg.state.stairs)'); d = app.ev(LDOOR); chk = [c for c in app.ev(CHECKS) if 'ift' in c]; shot = app.shot('LF01_lift')
     app.key('Meta+z'); gone = app.ev('Object.keys(window.__rg.state.stairs).length')
-    return len(st) == 1 and st[0]['shape'] == 'lift' and ghost and d == 1 and gone == 0 and not chk, f'{len(st)} lift, ghost {ghost}, {d} door cut in the shaft wall, lift problems {chk}, {gone} after one undo', shot
+    return len(st) == 1 and st[0]['shape'] == 'lift' and st[0]['y'] < 12 and ghost and d == 1 and gone == 0 and not chk, f'{len(st)} lift, ghost {ghost}, {d} door cut in the shaft wall, lift problems {chk}, {gone} after one undo', shot
 
 
 @test('LF02', 'One lift through a building', 'Every slab it passes is open, levels added later are served, a floor can be skipped, and it can stop short')

@@ -612,9 +612,9 @@ def _(a):
 RULE = lambda a, k: a.ev("k => import('/src/rules.js').then(m => { const { source, status, text, ...r } = m.RULES[k]; return r; })", k)
 PARTS3 = """(() => { const by = {}; window.__scene3?.traverse(m => { const p = m.isMesh && m.userData.part; if (!p) return; let on = true; for (let q = m; q; q = q.parent) if (q.visible === false) on = false; if (!on) return; const pos = m.geometry.attributes.position; let lo = 1e9, hi = -1e9; for (let i = 0; i < pos.count; i++) { lo = Math.min(lo, pos.getY(i)); hi = Math.max(hi, pos.getY(i)); } const w = by[p] || [1e9, -1e9]; by[p] = [Math.min(w[0], Math.round(lo * 100) / 100), Math.max(w[1], Math.round(hi * 100) / 100)]; }); return by; })()"""
 LIFT_KINDS = [('Machine-room-less', 'mrl', 'liftMrl'), ('Traction', 'traction', 'liftTraction'), ('Hydraulic', 'hydraulic', 'liftHydraulic')]
-def put_lift(a, name, at=(20, 0.6), to=(20, 12)):      # by hand: the button, the kind, the middle of its door on the upper wall, the way in
+def put_lift(a, name, at=(20, 0.6)):      # by hand: the button, the kind, a point on the wall it goes on, on the side its shaft goes
     if not a.p.is_visible('.tac-lifts'): a.tool('lifts')
-    a.tile(name); a.click(*at); a.click(*to); a.w(300); return a.ids()[0]
+    a.tile(name); a.click(*at); a.w(300); return a.ids()[0]
 
 @test('SP69', 'Lifts have their own button: each kind is picked, placed by hand, and its shaft, pit, doors and slab openings follow')
 def _(a):
@@ -1968,6 +1968,43 @@ def _(a):
         good = len(S1) == 2 and strip(vals[0]) == strip(vals[1]) and not clash and n3 == 3 and n1 == 1 and abs(q['a'] - op['a']) > 1; ok = ok and good; out.append(f'{name} {good}: {len(S1)} then {n3} then {n1}, clash {clash}, turned to {q["a"]:.2f}')
     r = a.ev("""async () => { const P = await import('/src/escalator.js'), L = await import('/src/loft.js'), bad = []; let n = 0; for (const rise of [84, 96.5, 120, 168, 240, 590]) for (const angle of [30, 27.3]) for (const width of [24, 32, 40]) { const p = P.escPlan({ id: 'e', x: 3, y: 4, a: 0.7, width, angle, run: 'up' }, rise), m = P.escMesh(p, { ground: true }); n++; if (!m.every(q => L.closed(q)) || p.R > 8.6 || Math.abs(p.steps.at(-1).top - rise) > 0.01) bad.push([rise, angle, width, p.R]); } return { n, bad }; }"""); ok = ok and r['n'] == 36 and not r['bad']
     return ok, '; '.join(out) + f'; climbs {r}'
+
+
+# a lift on a wall: the wall is its host, as it is for a door
+ON = "i => { const q = __rg.state.stairs[i], g = (__rg.A.liftDoors || []).find(o => o.id === 'lift:' + i), w = q.host && __rg.state.walls[q.host.wall]; return { host: q.host || null, x: q.x, y: q.y, a: Math.round(q.a * 180 / Math.PI), door: g ? [g.wall, g.valid, Math.round(g.s0 * 100) / 100] : null, said: __rg.A.checks.filter(c => c.stair === i).map(c => c.msg) }; }"
+def lifts_tray(a): a.p.is_visible('.tac-lifts') or a.tool('lifts')
+def lift_room(a, *more): a.reset([{**o, 'thick': 12} for o in ROOM]); put_ops(a, *more) if more else None
+
+@test('SP89', 'A lift goes on a wall in one click: seen before the click, its doors cut in the wall, its shaft on the side pointed to; every kind keeps its parts; away from walls it still stands free')
+def _(a):
+    out, ok = [], True
+    for name, k in (('Machine-room-less', 'mrl'), ('Traction', 'traction'), ('Hydraulic', 'hydraulic')):
+        lift_room(a); lifts_tray(a); a.tile(name); a.p.mouse.move(*a.at(20, 0.6), steps=5); a.w(250); seen = a.ev("[Object.keys(__rg.state.stairs || {}).length, (__rg.A.stairs || []).length, (__rg.A.liftDoors || []).length]"); a.shot('SP89-ghost-' + k); i = put_lift(a, name); q = a.ev(ON, i); a.shot('SP89-' + k); p = a.ev("i => { const p = __rg.A.stairs.find(q => q.id === i); return [p.drive, p.guides.length, !!p.car, p.pit > 0]; }", i)
+        good = q['host'] and q['host']['wall'] == 'n' and q['door'] and q['door'][0] == 'n' and q['door'][1] and abs(q['y'] - 1) < 1e-6 and q['a'] == 90 and p == [k, 2, True, True] and not any('lift shaft' in m for m in q['said']) and seen[0] == 0; ok = ok and bool(good); out.append(f'{k} {bool(good)}: {q} {p} seen {seen}'); a.key('Meta+z'); ok = ok and a.n('stairs') == 0
+    lift_room(a); i = put_lift(a, 'Machine-room-less', (20, -0.6)); q = a.ev(ON, i); ok = ok and q['a'] == -90 and abs(q['y'] + 1) < 1e-6 and q['door'][1]; out.append(f'pointed outside: {q}')
+    lift_room(a); i = put_lift(a, 'Machine-room-less', (2, 0.6)); q = a.ev(ON, i); lo = a.ev("i => Math.min(...__rg.A.stairs.find(q => q.id === i).outline.map(p => p[0]))", i); ok = ok and lo >= 1 - 1e-3 and not any('lift shaft' in m for m in q['said']); out.append(f'at a corner it slides clear: from {lo:.2f}')
+    lift_room(a); lifts_tray(a); a.tile('Machine-room-less'); a.click(20, 16); a.click(20, 24); q = list(a.st('stairs').values()); ok = ok and len(q) == 1 and 'host' not in q[0]; out.append(f'in the open: {len(q)} free')
+    a.reset([W('g', (0, 0), (5, 0))]); lifts_tray(a); a.tile('Machine-room-less'); a.click(2.5, 0.2); ok = ok and a.n('stairs') == 0 and 'No room' in a.p.inner_text('body'); return ok, ' | '.join(out)
+
+@test('SP90', 'A lift stays on its wall: moved, thickened, split, bent, stretched, turned, copied with it; dragged along it, to another wall, across it; undone and opened again')
+def _(a):
+    out, ok = [], True
+    def see(name, want): nonlocal ok; q = a.ev(ON, 'l'); good = bool(q['door'] and q['door'][1] and want(q)); ok = ok and good; out.append(f'{"ok" if good else "NOT"} {name}: {q}')
+    H = lambda **k: {**L_(), 'width': 68, 'host': {'wall': 'n', 's': 20, 'face': 1}, **k}
+    lift_room(a, H()); see('placed', lambda q: q['x'] == 20 and abs(q['y'] - 1) < 1e-6)
+    put_ops(a, {'t': 'xform', 'walls': ['n'], 'furn': [], 'stairs': [], 'm': [1, 0, 0, 1, 0, -4]}); see('wall moved', lambda q: abs(q['y'] + 3) < 1e-6)
+    lift_room(a, H(), {'t': 'editWall', 'id': 'n', 'set': {'thick': 18}}); see('wall thicker', lambda q: abs(q['y'] - 1.5) < 1e-6)
+    lift_room(a, H(), {'t': 'splitWall', 'id': 'n', 'at': 12, 'ids': ['n1', 'n2']}); see('wall split', lambda q: q['host'] == {'wall': 'n2', 's': 8, 'face': 1} and q['x'] == 20)
+    for b in (5, -5): lift_room(a, H(), {'t': 'editWall', 'id': 'n', 'set': {'bulge': b}}); a.shot(f'SP90-bent{b}'); see(f'wall bent {b}', lambda q: not any('stands in the lift shaft' in m for m in q['said']))
+    lift_room(a, H(), {'t': 'editWall', 'id': 'n', 'set': {'x1': -10}}); see('wall stretched', lambda q: q['x'] == 20 and q['host']['s'] == 30)
+    lift_room(a, H(), {'t': 'xform', 'walls': ['n', 'e', 's', 'w'], 'furn': [], 'stairs': ['l'], 'm': [0, 1, -1, 0, 30, 0]}); see('room turned', lambda q: abs(q['a']) == 180 and q['y'] == 20)
+    lift_room(a, H(drive='traction'), {'t': 'xform', 'walls': ['n', 'e', 's', 'w'], 'furn': [], 'stairs': ['l'], 'm': [1, 0, 0, -1, 0, 32]}); see('room mirrored', lambda q: q['a'] == -90 and abs(q['y'] - 31) < 1e-6)
+    lift_room(a, H()); a.click(20, 5); a.drag((20, 5), (26, 5)); see('dragged along', lambda q: q['host']['wall'] == 'n' and abs(q['x'] - 26) < .6 and abs(q['y'] - 1) < 1e-6)
+    a.drag((26, 5), (38, 16)); see('dragged to the next wall', lambda q: q['host']['wall'] == 'e' and q['a'] == 180); a.key('r'); see('R: the other side', lambda q: q['a'] == 0 and q['host']['wall'] == 'e'); a.key('Meta+z'); see('undone', lambda q: q['a'] == 180)
+    lift_room(a, H(host={'wall': 'n', 's': 11, 'face': 1})); a.click(11, 5); a.key('Meta+d'); a.w(300); S1 = a.st('stairs'); two = len(S1) == 2 and all(q.get('host', {}).get('wall') == 'n' for q in S1.values()) and not a.ev("__rg.A.checks.filter(c => /Two lifts/.test(c.msg)).length"); ok = ok and two; out.append(f'copied beside it: {two}')
+    lift_room(a, H(), {'t': 'delWall', 'id': 'n'}); q = a.st('stairs')['l']; ok = ok and 'host' not in q and q['x'] == 20; out.append(f'wall deleted, it stays free: {"host" not in q}')
+    lift_room(a, H(), {'t': 'addDoor', 'id': 'd', 'wall': 'n', 's': 2, 'width': 6, 'swing': 1, 'hinge': 0}); r = a.ev("import('/src/openings.js').then(O => O.placeOn(__rg.state, 'n', 20, 6))"); ok = ok and (r['s'] + 6 <= 17 or r['s'] >= 23); out.append(f'a door keeps off its doors: {r["s"]:.2f}')
+    before = a.ev("JSON.stringify(__rg.state.stairs)"); a.w(900); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio', timeout=20000); a.w(500); same = a.ev("JSON.stringify(__rg.state.stairs)") == before; ok = ok and same; out.append(f'opened again: {same}'); return ok, ' | '.join(out)
 
 
 def main():

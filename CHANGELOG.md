@@ -1,5 +1,13 @@
 # Changelog
 
+## Not released yet · lifts go on a wall
+- A lift is now placed **on a wall**, as a door is. Point at a wall: the opening and the whole lift show before you click. One click places it. The shaft goes on the side of the wall you point to.
+- Each kind keeps its own parts: shaft, car, rails, counterweight or jacks, machine room and pit.
+- The lift stays on its wall. Move, thicken, split, bend or stretch the wall and the lift and its opening go along. If the wall is deleted, the lift stays where it was, on its own.
+- Drag a lift along its wall, or to another wall. **R**, or the button on its card, puts it on the other side.
+- Near a corner, or beside another lift, the shaft slides clear when there is room. Doors and windows keep off its opening.
+- Away from any wall, two clicks still place a lift that stands free. Lifts in older drawings are as they were.
+
 ## Not released yet · garage doors, lifts and escalators: the hard cases
 - Stroom now says more of what stands in the way. Nothing is stopped, moved or corrected.
 - **Garage doors:** a wall lower than the door, a column, a stair or tall furniture where the door goes when it is open, two doors that open into the same place, and a wall, a column or the lot line where the foot of a swing-up door comes out.

@@ -20,6 +20,7 @@ import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { GARAGE } from './garage.js';
 import { isEsc, escDefaults, escPlan, escSummary } from './escalator.js';
+import { aimAt, canHost, seatOf } from './liftwall.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary, headOut, DRIVES } from './lifts.js';
 import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
@@ -1014,7 +1015,18 @@ function nextStarts() {
   const P = (a, b) => [e[0] + rw[0] * a + v[0] * b, e[1] + rw[1] * a + v[1] * b];
   return [{ p: P(T, 0), w: rw, say: 'Carry on, no landing' }, { p: P(hw, hw), w: v, say: 'Turn right' }, { p: P(hw, -hw), w: [-v[0], -v[1]], say: 'Turn left' }, { p: P(0, W), w: [-rw[0], -rw[1]], say: 'Turn back, right' }, { p: P(0, -W), w: [-rw[0], -rw[1]], say: 'Turn back, left' }, { p: P(W, 0), w: rw, say: 'Straight on' }];
 }
+// a lift goes on a wall as a door does: the wall the pointer is at, the shaft on the side it points to. null: no wall there. room: false when its door does not fit on it
+function liftOn(p, id) {
+  if (ui.tool !== 'lift' || ui.stairDraft) return null; let best = null; const reach = (lastPointerType === 'touch' ? 24 : 14) / view.scale;
+  for (const g of A.geo.walls.values()) { if (!canHost(state.walls[g.id])) continue; const d = closest(g.P, [p.x, p.y]).d - g.t / 2; if (d < reach && (!best || d < best.d)) best = { id: g.id, d }; } if (!best) return null;
+  const st = { ...liftDefaults(), ...(ui.liftLast || {}), id }, r = aimAt(state, st, best.id, [p.x, p.y], { tol: 8 / view.scale }); return r ? { room: true, op: { t: 'addStair', ...st, host: r.host, ...seatOf(state, st, r.host) } } : { room: false };
+}
+let liftKey = '';
 function stairHover(p) {
+  if (ui.tool === 'lift' && !ui.stairDraft) {
+    const on = liftOn(p, 'tryin'), key = on?.op ? JSON.stringify(on.op) : ''; ui.liftWall = !!on; if (on) { ui.snap = null; ui.stairGhost = on.op && ui.slow >= 60 ? liftPlan(on.op) : null; if (on.op && ui.slow < 60) { if (key !== liftKey || !preview) { liftKey = key; previewOp(on.op); } } else { preview = null; paint(); } return; }
+    if (preview) { preview = null; renderTop(); } liftKey = '';
+  }
   if (lifting()) { if (!ui.stairDraft) { const sn = snapPoint(p); ui.snap = sn; ui.stairGhost = stairGhostAt([sn.x, sn.y], ui.cs?.a || 0); } else { const f = ui.stairDraft.foot, sn = snapPoint(p, f); ui.snap = sn; if (dist(f, [sn.x, sn.y]) > 0.5) ui.stairDraft.a = Math.atan2(sn.y - f[1], sn.x - f[0]); ui.stairGhost = stairGhostAt(f, ui.stairDraft.a); } paint(); return; }
   const D = ui.stairDraft, d = stairLook(), T = d.tread / CELL_IN, q = [p.x, p.y]; ui.stairTip = null;
   if (!D || !D.start) {
@@ -1050,6 +1062,10 @@ function stairClick(p) {
     setTool('select'); selectIds([id]); toast(stack.levels[stack.cur + 1] ? `Escalator to ${stack.levels[stack.cur + 1].name}` : 'Escalator drawn: it arrives at the level you add above'); return;
   }
   if (lifting()) {
+    const on = liftOn(p, rid('lf')); if (on) {
+      preview = null; liftKey = ''; ui.stairGhost = null; ui.snap = null; if (!on.room) { paint(); return toast(`No room for a lift door ${fmtIn((ui.liftLast?.door) || liftDefaults().door)} wide on this wall`); }
+      commit(on.op); setTool('select'); selectIds([on.op.id]); const n = stack.levels.length - stack.cur; toast(n > 1 ? `Lift to the top: ${n} levels` : 'Lift drawn: it serves every level you add above'); return;
+    }
     if (!ui.stairDraft) { const sn = snapPoint(p); ui.stairDraft = { foot: [sn.x, sn.y], a: ui.cs?.a || 0 }; stairHover(p); return; }
     const { foot: f0, a } = ui.stairDraft, foot = liftSeat(f0, a), id = rid('lf'); ui.stairDraft = null; ui.stairGhost = null; ui.snap = null;
     commit({ t: 'addStair', id, ...liftDefaults(), ...(ui.liftLast || {}), x: +foot[0].toFixed(6), y: +foot[1].toFixed(6), a });
@@ -1143,7 +1159,7 @@ function liftPanel(el, id) {
     <div class="props"><label>Width<input id="lfW" type="text" value="${st.width}"><em>in</em></label><label>Depth<input id="lfD" type="text" value="${st.depth}"><em>in</em></label><label>Door<input id="lfO" type="text" value="${st.door}"><em>in</em></label>
       <label>Goes up to<select id="lfTo"><option value="">The top</option>${up.slice(1).map((l) => `<option value="${l.id}" ${st.to === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label></div>
     <h4>Stops</h4><div class="lift-stops">${up.map((l) => `<button data-stop="${l.id}" class="${st.skip.includes(l.id) ? '' : 'on'}" title="${esc(l.name)}: ${st.skip.includes(l.id) ? 'passes without a door' : 'stops here'}">${l.index + 1}</button>`).join('')}</div>
-    <p class="hint">The shaft opens every floor it passes, and the lift cuts its own door in the wall in front of it. Draw the shaft's walls around it.</p>
+    <p class="hint">The shaft opens every floor it passes, and the lift cuts its own door in the wall it is on. Drag it along the wall, or to another. R puts it on the other side.</p>
     ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
     ${ui.lens.code ? `<h4>Code (advice)</h4><ul><li>${esc(RULES.liftCar.text)}${R('liftCar')}</li><li>${esc(RULES.liftDoor.text)}${R('liftDoor')}</li><li>${esc(RULES.liftStretcher.text)}${R('liftStretcher')}</li></ul>` : ''}
     <div class="row"><button id="stRot">Rotate (R)</button><button id="stDel">Delete</button></div>`;
@@ -1928,6 +1944,7 @@ function setTool(t) {
   if (chain && (t === 'curve' || chain.pts) && t !== ui.tool) endChain();      // a curve is one wall: it ends when the tool changes
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
   if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
+  if (ui.tool === 'lift' && preview) { preview = null; liftKey = ''; renderTop(); }
   ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }

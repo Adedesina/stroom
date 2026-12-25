@@ -9,6 +9,7 @@
 //   skip    ids of levels it passes without a door
 //   drive   how it is driven: 'mrl', 'traction' or 'hydraulic' (rules.js). Older drawings have none: those are drawn as they always
 //           were, the shaft being the car's own size, until a kind is picked. With a kind the shaft is as much bigger as its maker asks
+//   host    the wall it is on, { wall, s, face } (liftwall.js): x, y and a then follow from it. None: it stands free
 //   side    which side of the car its counterweight or machine room is on (1 right, -1 left, looking in)
 import { RULES } from './rules.js';
 import { frame, openingGeom } from './openings.js';
@@ -41,7 +42,7 @@ export function liftPlan(st) {
   const foot = rect(-back - L, -back, -hw, hw);
   const more = driven(st, P, rect);
   return { id: st.id, lift: true, shape: 'lift', steps: [], landings: [], outline: rect(0, D, -hw, hw), ...(more || {}), foot, top: foot, u, v, width: st.width, depth: st.depth, door: st.door,
-    to: st.to || null, skip: st.skip || [], doorLine: [P(0, -hd), P(0, hd)], arrive: { a: P(-back, -hd), b: P(-back, hd), dir: [-u[0], -u[1]], mid: P(-back, 0) }, path: [P(-back - 1, 0), P(D / 2, 0)] };
+    ...(st.host ? { host: st.host } : {}), to: st.to || null, skip: st.skip || [], doorLine: [P(0, -hd), P(0, hd)], arrive: { a: P(-back, -hd), b: P(-back, hd), dir: [-u[0], -u[1]], mid: P(-back, 0) }, path: [P(-back - 1, 0), P(D / 2, 0)] };
 }
 
 // Every lift of a building against its levels: where it starts, how far up it goes, where it stops.
@@ -65,6 +66,8 @@ export const headOut = (pl) => !!(pl.drive && pl.ends && pl.over > pl.storey + 1
 // The door a lift cuts in the wall standing in front of it: parallel to the door, within 18 in of it. Not stored.
 export function liftDoor(s, pl) {
   if (!pl.stop) return null;
+  // on a wall: that wall, on every level that has it in the same place, straight or bent
+  const own = pl.host && s.walls[pl.host.wall]; if (own && own.kind !== 'guard') { const F = frame(own), m = [pl.doorLine[0][0] / 2 + pl.doorLine[1][0] / 2, pl.doorLine[0][1] / 2 + pl.doorLine[1][1] / 2], a = F.along(m), h = pl.door / CELL / 2, q = F.at(a); if (a - h > -1e-6 && a + h < F.L + 1e-6 && Math.hypot(m[0] - q.p[0], m[1] - q.p[1]) < 6 && Math.abs(q.n[0] * pl.u[0] + q.n[1] * pl.u[1]) > 0.9) return cutFor(s, pl, own.id, Math.max(0, a - h)); }
   const [a, b] = pl.doorLine, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], w2 = pl.door / CELL / 2; let best = null;
   for (const w of Object.values(s.walls)) {
     const F = frame(w), d = [w.x2 - w.x1, w.y2 - w.y1], L = Math.hypot(...d); if (!L || w.bulge || w.via || w.kind === 'guard') continue;
@@ -75,9 +78,9 @@ export function liftDoor(s, pl) {
     if (!best || Math.abs(off) < best.off) best = { w, s: along - w2, off: Math.abs(off) };
   }
   if (!best) return null;
-  const g = openingGeom(s, { id: 'lift:' + pl.id, wall: best.w.id, s: best.s, width: pl.door / CELL, swing: 1, hinge: 0 }, 'door');
-  return { ...g, kind: 'lift', virtual: true };
+  return cutFor(s, pl, best.w.id, best.s);
 }
+const cutFor = (s, pl, wall, at) => ({ ...openingGeom(s, { id: 'lift:' + pl.id, wall, s: at, width: pl.door / CELL, swing: 1, hinge: 0 }, 'door'), kind: 'lift', virtual: true });
 // does an l × w stretcher lie flat in the car, turned any way?
 export function holds(W, D, l, w) {
   for (let k = 0; k <= 90; k++) { const a = (k * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); if (l * c + w * s <= W + 1e-6 && l * s + w * c <= D + 1e-6) return true; }
