@@ -188,7 +188,7 @@ export function roofOnWall(K, geo, g, F, side = 1, [a, b] = [0, F.L]) {
 // all of it for one level, for the drawings made from built.js (partsOf). null where there is nothing to add or take away
 export function carving(state, geo, clearIn = null) {
   const q = shapesOf(state), beams = framingOf(state).bodies.filter((b) => !b.hide), K = geo ? cutLevel(state, geo, clearIn) : null; if (!q.drawn.length && !q.cuts.length && !stairCuts(state).length && !beams.length && !K) return null; const smooth = geo ? smoothOf([...geo.walls.values()]) : undefined;
-  return { bodies: beams.length ? [...q.drawn, ...beams] : q.drawn, fit: K?.fit || null, wall: (m, ids) => (K ? K.wall(m, ids) : m), piece: (m, id) => (K ? K.piece(m, id) : m), slab: (rings, z0, z1, what) => slabParts(state, rings, z0, z1, what, smooth) };
+  return { bodies: beams.length ? [...q.drawn, ...beams] : q.drawn, fit: K?.fit || null, cuts: K?.cuts || [], wall: (m, ids) => (K ? K.wall(m, ids) : m), piece: (m, id) => (K ? K.piece(m, id) : m), slab: (rings, z0, z1, what) => slabParts(state, rings, z0, z1, what, smooth) };
 }
 
 // ---------- what a plan needs of a solid ----------

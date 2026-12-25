@@ -13,6 +13,8 @@ import { upOf } from './dormer.js';
 import { wallT, wallHs, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
 import { frame, subPath } from './openings.js';
 import { DOOR_H, doorTop, shapedCut, wallPrisms, shapesOf } from './prisms.js';
+import { joineryOf, solidsOf as partSolids, OPENS, DOORS } from './joinery.js';
+import { doorOf } from './doors.js';
 import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
@@ -118,8 +120,8 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
 
   // simplified
   const spl = plan.walls.filter((x) => isSpline(x.w)), stray = Math.max(0, ...spl.map((x) => bendOff(x.w))) * MM;
-  if (dn.length) say(plan.simpler, dn.length, 'door', `a plain 1 3/4 in panel: no frame or handle${dn.some((o) => o.g.twin) ? '. Pairs are one panel, marked as a double door' : ''}`, ids(dn));
-  const bare = wn.filter((o) => !o.g.form?.o.frame), fr = wn.filter((o) => o.g.form?.o.frame); say(plan.simpler, bare.length, 'window', 'a plain pane: no frame', ids(bare)); say(plan.inFile, fr.length, 'window with a frame', 'frame, posts, rails and each pane as solids in one window', ids(fr));
+  const plainW = wn.filter((o) => !o.g.form?.o.frame && !o.g.form?.o.outs?.length && !inGlassDoor(A, o.g)); say(plan.simpler, dn.length + plainW.length, 'door or window', "with its frame, sash or leaf, sill, lintel and trim, in usual sizes: not a maker's product", ids([...dn, ...plainW]));
+  const bare = wn.filter((o) => !o.g.form?.o.frame && !plainW.includes(o)), fr = wn.filter((o) => o.g.form?.o.frame); say(plan.simpler, bare.length, 'window', 'a plain pane: no frame', ids(bare)); say(plan.inFile, fr.length, 'window with a frame', 'frame, posts, rails and each pane as solids in one window', ids(fr));
   const din = wn.filter((o) => inGlassDoor(A, o.g)); say(plan.inFile, din.length, 'door in an arch or window', 'an object of its own, in the same hole as its glass', ids(din));
   const cutF = plan.opens.filter((o) => o.g.form?.ok && o.g.form.o.outs?.length); say(plan.simpler, cutF.length, 'opening with more than one outline', 'the hole runs between its outlines as drawn. Curves are flat faces, at most 0.05 in off', ids(cutF));
   for (const { g } of cutF) if (((F) => F.arc || F.spline)(frame(state.walls[g.wall]))) plan.ready.add(g.wall);
@@ -177,8 +179,8 @@ function inGlass(walls) { const hit = new Set(); for (const g of walls.filter((x
 
 // A door or window that stands out of the roof over it: its leaf or its glass, less what is over the roof, as 3D shows it (inches). null: all of it is under the roof
 function sunk(plan, g) {
-  const fit = plan.cut?.fit, G = plan.A.geo.walls.get(g.wall), door = g.kind === 'door', o = door ? { s: g.s0, width: g.s1 - g.s0, sill: 0, head: DOOR_H * 12 } : plan.state.wins[g.id]; if (!fit?.own(g.wall) || !G || !o || o.fill === 'none' || (roomOver(plan.cut, G, o) ?? 0) > -0.05) return null;
-  const F = frame(G.w), k = 1.75 / CELL_IN / 2, all = door ? raised([[[g.s0, k], [g.s1, k], [g.s1, -k], [g.s0, -k]].map(([s, e]) => { const q = F.at(s); return [q.p[0] + q.n[0] * e, q.p[1] + q.n[1] * e]; })], 0, DOOR_H * 12).filter((m) => !m.say) : fillOf({ walls: new Map([[g.wall, { ...G, openings: G.openings.filter((q) => q.id === g.id) }]]) }, plan.up?.has(g.wall) ? null : plan.level.height - plan.level.over, fit).map((p) => p.mesh);
+  const fit = plan.cut?.fit, G = plan.A.geo.walls.get(g.wall), door = g.kind === 'door', o = door ? { s: g.s0, width: g.s1 - g.s0, sill: 0, head: g.head ?? DOOR_H * 12 } : plan.state.wins[g.id]; if (!fit?.own(g.wall) || !G || !o || o.fill === 'none' || (roomOver(plan.cut, G, o) ?? 0) > -0.05) return null;
+  const F = frame(G.w), k = 1.75 / CELL_IN / 2, all = door ? raised([[[g.s0, k], [g.s1, k], [g.s1, -k], [g.s0, -k]].map(([s, e]) => { const q = F.at(s); return [q.p[0] + q.n[0] * e, q.p[1] + q.n[1] * e]; })], 0, o.head).filter((m) => !m.say) : fillOf({ walls: new Map([[g.wall, { ...G, openings: G.openings.filter((q) => q.id === g.id) }]]) }, plan.up?.has(g.wall) ? null : plan.level.height - plan.level.over, fit).map((p) => p.mesh);
   return { list: all.map((m) => ({ id: 'pane', mesh: fit.piece(m, g.wall) })).filter((p) => p.mesh.t.length), to: ([a, b, z]) => [a / CELL_IN, b / CELL_IN, z] };
 }
 
@@ -388,14 +390,21 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const parts = o.frame || q ? frameSolids(o.frame ? o : { ...o, frame: { edge: 0, bar: 2, depth: 4, posts: [], rails: [] } }, T, H, q, more) : paneOf(o, T, H, more).map((m) => ({ kind: 'pane', id: 'pane', mesh: m })), mine = (p) => ['door', 'leaf'].includes(p.kind) || /^light/.test(p.id);
     return { to: inWall(F, o, T), window: parts.filter((p) => !mine(p)), door: q ? parts.filter(mine) : [], d };
   }
+  // what it is made of (joinery.js), and a door's frame, leaf and handle (doors.js), as 3D shows them: { list, to }, or null where it brings its own
+  function madeOf_(g) {
+    const W0 = plan.A.geo.walls.get(g.wall); if (!W0?.w || g.up) return null; const F = frame(W0.w), H = wallTop[g.wall] / IN, J = joineryOf(plan.A.geo, W0, { ...g, valid: true }, F, H), to = ([x, y, z]) => [x / CELL_IN, y / CELL_IN, z], list = J ? partSolids(J, F, H) : [];
+    if (g.kind === 'door' && g.tip) for (const q of doorOf({ ...g }, W0, { clearIn: H })) for (const mesh of raised([q.ring], q.z0, q.z1)) if (!mesh.say) list.push({ id: q.m, kind: q.m, mesh });
+    return list.length && (g.kind === 'door' ? g.tip : J?.sort !== 'own') ? { list, to } : null;
+  }
   async function leaf(g, parent, z0, z1, own = null) {
+    if (!own) { const m = madeOf_(g); if (m?.list) own = m; }
     const door = g.kind === 'door', x = state.walls[g.wall], F = frame(x), { o, d, len } = setOut(g), f = place(parent, o, d, elev + z0), key = `${lv}/${door ? 'door' : 'window'}/${g.id}`, half = (door ? 1.75 / CELL_IN : Math.min(wallT(x) * 0.3, 0.25)) / 2, D = I.IfcDoorTypeOperationEnum;
     const bent = !door && g.glaze !== 'flat' && (F.arc || F.spline), pcs = bent ? [strip(F, g.s0, g.s1, half)] : door ? [chord(F.at(g.s0).p, F.at(g.s1).p, half)] : g.panes.map(([p, q]) => chord(p, q, half));
     const back = Math.hypot(...[0, 1].map((q) => w(F.at(g.s0).p)[q] - o[q])) > 1, arch = !door && shaped(g), thin = half * 2 * MM;
     const rep = own ? faceted(mesh(own.list.map((p) => p.mesh), own.to, f, z0)) : arch ? (bends(x) ? shape([skin(g, x, f, z0, half)], null, true) : shape([across(g, z0, z1, back, thin)])) : shape(pcs.map((q) => solid(profile(q, f), 0, z1 - z0))), atLeft = door && Math.hypot(...[0, 1].map((q) => w(g.hingeP)[q] - o[q])) < 1;
     const h = door ? await std('IfcDoor', key, g.id, `Door ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcDoorTypeEnum.DOOR, g.up ? (g.up === 'rollup' ? D.ROLLINGUP : D.USERDEFINED) : g.twin ? D.DOUBLE_DOOR_SINGLE_SWING : atLeft ? D.SINGLE_SWING_LEFT : D.SINGLE_SWING_RIGHT, g.up && g.up !== 'rollup' ? L(g.up === 'sectional' ? 'SECTIONAL_OVERHEAD' : 'SWING_UP') : null)
-      : await std('IfcWindow', key, g.id, `Window ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcWindowTypeEnum.WINDOW, I.IfcWindowTypePartitioningEnum.SINGLE_PANEL, null);
-    await facts(key, h, g.id, door ? 'Qto_DoorBaseQuantities' : 'Qto_WindowBaseQuantities', { Width: len, Height: z1 - z0 }, { HostWall: g.wall, AlongWall: g.s0 * MM, ...(g.up ? { Opens: GARAGE[g.up], RoomOverIn: g.need.over, RoomBesideIn: g.need.side, RoomBehindIn: g.need.back } : door ? (own && g.inside ? { InWindow: g.inside } : { Placeholder: 'Plain panel: Stroom has no door frame or leaf thickness' }) : { SillHeight: z0, HeadHeight: z1, ...(own && !door ? { Parts: own.list.map((p) => p.id).join(' ') } : {}), ...(g.from ? { PartOf: g.from.id, PartOfLevel: g.from.level } : {}) }) });
+      : await std('IfcWindow', key, g.id, `Window ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcWindowTypeEnum.WINDOW, I.IfcWindowTypePartitioningEnum[{ hung: 'DOUBLE_PANEL_HORIZONTAL', slide: 'DOUBLE_PANEL_VERTICAL', pair: 'DOUBLE_PANEL_VERTICAL' }[g.make?.opens] || 'SINGLE_PANEL'], null);
+    await facts(key, h, g.id, door ? 'Qto_DoorBaseQuantities' : 'Qto_WindowBaseQuantities', { Width: len, Height: z1 - z0 }, { HostWall: g.wall, AlongWall: g.s0 * MM, ...(g.up ? { Opens: GARAGE[g.up], RoomOverIn: g.need.over, RoomBesideIn: g.need.side, RoomBehindIn: g.need.back } : door ? (own && g.inside ? { InWindow: g.inside } : { Leaf: g.glazed ? 'Glass' : DOORS[g.make?.style || 'panels'], Sizes: 'Drawing sizes, not a product' }) : { SillHeight: z0, HeadHeight: z1, ...(g.fill !== 'none' ? { Opens: OPENS[g.make?.opens] || 'Not said' } : {}), ...(own && !door ? { Parts: own.list.map((p) => p.id).join(' ') } : {}), ...(g.from ? { PartOf: g.from.id, PartOfLevel: g.from.level } : {}) }) });
     return h;
   }
   for (const { g: g0, as, bare, low } of plan.opens) {
@@ -407,7 +416,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
       const cutter = fm ? faceted(mesh([solidCut], inWall(hF, fm.o, fm.T), f, z0)) : arch ? (bends(hw) ? shape([skin(g, hw, f, z0, wallT(hw) / 2 + 0.1)], null, true) : shape([across(g, z0, z1, far, (wallT(hw) + 0.2) * MM)])) : null;
       const op = await std('IfcOpeningElement', k, `${g.id}:opening${b.id === g.wall ? '' : ':' + b.id}`, `Opening ${g.id}`, f, made_ ? null : cutter || shape([solid(profile(strip(frame(state.walls[b.id]), b.s0, b.s1, wallT(state.walls[b.id]) / 2 + 0.1), f), 0, z1 - z0)]), I.IfcOpeningElementTypeEnum.OPENING);
       E('IfcRelVoidsElement', await G(`${k}/voids`), null, null, null, hb, op); if (i || bare || as !== 'hole' || g.fill === 'none') continue;
-      const full = g0.kind === 'window' && (g0.form || inGlassDoor(plan.A, g0)) ? filled(g0, state.walls[g.wall]) : null, h = await leaf(g, wallF[g.wall], z0, z1, low || (full ? { list: full.window, to: full.to } : g.up ? { list: garageMesh(g).map((q) => ({ mesh: q })), to: (p) => [p[0], p[1]] } : null)); E('IfcRelFillsElement', await G(`${key}/fills`), null, null, null, op, h); inStorey.push(h);
+      const full = g0.kind === 'window' && (g0.form || inGlassDoor(plan.A, g0)) ? filled(g0, state.walls[g.wall]) : null, h = await leaf(g, wallF[g.wall], z0, z1, low || (full && !(g0.form && !g0.form.o.outs?.length && !g0.form.o.frame && !g0.door) ? { list: full.window, to: full.to } : g.up ? { list: garageMesh(g).map((q) => ({ mesh: q })), to: (p) => [p[0], p[1]] } : null)); E('IfcRelFillsElement', await G(`${key}/fills`), null, null, null, op, h); inStorey.push(h);
       if (full?.door.length) { const dh = (g0.door?.head ?? DOOR_H * 12) * IN, e = await leaf(full.d, wallF[g.wall], 0, dh, { list: full.door, to: full.to }); E('IfcRelFillsElement', await G(`${lv}/door/${full.d.id}/fills`), null, null, null, op, e); inStorey.push(e); }
     }
     await step();

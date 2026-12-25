@@ -1,7 +1,15 @@
 # Changelog
 
+## Not released yet · windows and doors
+- **A window is made of its real parts.** Frame, sash, glass, sill and lintel outside, trim and an inside sill indoors. Plan, the wall seen square on, 3D and sections all draw the same parts, also in an arch and in a curved wall. It used to be a hole with a sheet of glass.
+- **Say how it opens**: fixed, casement, pair, double hung, sliding or awning. A double hung window has its rail across the middle. Add bars, and turn the lintel, sill or trim off.
+- **A door has a leaf you can choose**: two panels, six panels, flush or glass. Square on it shows its panels and handle, where it used to be a white box with the word door.
+- **A door has a height of its own.** It was always 6 ft 8 in.
+- **Do this to all**: one press gives every window on the level what the one you picked has. Their sizes stay.
+- In an IFC file (experimental) plain windows and doors go with these parts. The sizes of the parts are usual drawing sizes, not a maker's product.
+
 ## Not released yet · fewer clicks
-- **Pick something and type its size.** Pick a wall, type 24: the number stands beside it and the wall is already 24 ft long. Enter keeps it, Esc puts it back, Tab goes to the next size. It works for whatever has a size on its card, in the plan and in 3D. The keys 1, 2 and 3 change the view when nothing is picked.
+- **Pick something and type its size.** Pick a wall, type 24: the number stands beside it and the wall is already 24 ft long. Enter keeps it, Esc puts it back, Tab goes to the next size. It works for whatever has a size on its card, in the plan and in 3D. The keys 1, 2 and 3 still change the view: with something picked they wait half a second, in case you are typing a size.
 - **A room stays square when one wall gets a new length.** The wall at its end goes along whole. It used to be turned aslant.
 - **Many things at once.** Pick a few and the card counts them: 4 outside walls, 2 windows, 1 door. Press one to keep only those, then type a size once for all of them. What cannot take it stays as it was, and Stroom says why.
 - **=** picks every one like the one you picked.

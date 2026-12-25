@@ -22,6 +22,8 @@ import { highest } from './roof.js';
 import { liftMesh } from './liftparts.js';
 import { escMesh } from './escalator.js';
 import { garagesOf, garageMesh } from './garage.js';
+import { joineryOf, solidsOf } from './joinery.js';
+import { widthIn } from './profile.js';
 
 export { READY };
 export const SHARP = 1.5;      // degrees: two surfaces that turn by less than this at their joint run on into each other
@@ -221,6 +223,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   const b = builtLevel(LA.geo, clearIn, K?.fit); if (!b || b.say.length) return null; const up = (m) => (base ? { v: m.v.map(([x, y, z]) => [x, y, z + base]), t: m.t } : m), out = b.list.map((p) => ({ mesh: up(K ? K.wall(p.mesh, p.ids) : p.mesh), mat: 'wall' })).filter((p) => p.mesh.t.length);
   const smooth = wellSmooth([...(LA.stairsIn || []), ...(LA.stairs || [])], smoothOf([...LA.geo.walls.values()])), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
   for (const p of fillOf(LA.geo, clearIn, K?.fit)) { const m = K ? K.piece(p.mesh, p.id) : p.mesh; if (m.t.length) out.push({ ...p, mesh: up(m) }); }
+  if (furn) { const f = fittings(LA.geo, clearIn, K); for (const m of [f, f.face]) if (m.t.length) out.push({ mesh: up(m), mat: 'frame' }); }
   if (furn) for (const q of doorPieces(LA.geo, { clearIn })) block([q.ring], q.z0, q.z1, q.m === 'glass' ? 'glass' : 'frame', q.id);
   for (const st of LA.stairs || []) if (!st.esc) { const own = inView(st, base); if (own) { out.push(...own); continue; } for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
   const solid = (q, mat, id) => out.push({ mesh: up({ v: q.v.map(([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]), t: q.t.map((t) => { const n = [...t]; n.s = 1; return n; }) }), mat, id });
@@ -235,30 +238,21 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   return out;
 }
 // ---------- what stands in a plain opening ----------
-// The frame round the pane of a window, and the threshold of a door that leads outside: one mesh, in inches, less what a roof or a cut takes off the wall they are in (K). The doors
-// themselves are made in doors.js. Shaped openings, and those with a frame of their own, bring theirs from prisms.js. The sizes are drawing sizes, not a product's: a frame of 2 in.
-const JAMB = 2, lined = new WeakMap();
+// Frames, sashes, bars, sills, lintels, trim, and the threshold of a door that leads outside (joinery.js): one mesh, in inches, less what a roof or a cut takes off the wall they are in (K). The doors
+// themselves are made in doors.js. Openings with a flare or a frame of their own bring theirs from prisms.js.
+const lined = new WeakMap(), numbered = new WeakMap(); let lastMesh = 0; const meshNo = (m) => { if (!numbered.has(m)) numbered.set(m, ++lastMesh); return numbered.get(m); };      // a cut that moves is another mesh: the parts are cut again
 export function fittings(geo, clearIn, K = null) {
-  const key = `${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`; let by = lined.get(geo); if (!by) lined.set(geo, (by = new Map())); if (by.has(key)) return by.get(key);
-  const parts = [], whole = footprintOf(geo); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
-    for (const o of g.openings) {
-      const door = !!o.hung, win = o.kind === 'window'; if (o.form || o.shape || o.door || o.virtual || o.fill || o.mullions || !(door || win) || !o.cut?.length) continue;
-      const S = o.cut.map((p) => F.along(p) * CELL_IN), a = Math.min(...S), b = Math.max(...S), lo = door ? 0 : o.sill ?? 30, hi = Math.min(H, door ? doorTop(o) * 12 : o.head ?? 84); if (!(b - a > 3 * JAMB) || hi - lo < 3 * JAMB) continue;
-      // a piece from s0 to s1 along the wall, z0 to z1 up, d0 to d1 across it from its middle line. On a curved wall it is made of short straight ones
-      const n = F.arc || F.spline ? Math.max(1, Math.ceil((b - a) / 9)) : 1, bar = (s0, s1, z0, z1, d0, d1) => { const m = n > 1 ? Math.max(1, Math.ceil(((s1 - s0) / (b - a)) * n)) : 1; for (let i = 0; i < m; i++) { const P = [0, 1].map((k) => F.at((s0 + ((s1 - s0) * (i + k)) / m) / CELL_IN)), at = (q, d, z) => [q.p[0] * CELL_IN + q.n[0] * d, q.p[1] * CELL_IN + q.n[1] * d, z], q = box8([at(P[0], d0, z0), at(P[1], d0, z0), at(P[1], d1, z0), at(P[0], d1, z0)], z1), c = K ? K.piece(q, g.id) : q; if (c.t.length) parts.push(c); } };
-      const out = T / 2 + 0.25;
-      if (win) { for (const [s0, s1, z0, z1] of [[a, a + JAMB, lo, hi], [b - JAMB, b, lo, hi], [a + JAMB, b - JAMB, hi - JAMB, hi], [a + JAMB, b - JAMB, lo, lo + JAMB]]) bar(s0, s1, z0, z1, -out, out); continue; }
-      const m = F.at((a + b) / 2 / CELL_IN), away = [1, -1].map((k) => [m.p[0] + m.n[0] * k * (g.t / 2 + 0.6), m.p[1] + m.n[1] * k * (g.t / 2 + 0.6)]);
-      if (away.some((p) => !whole.some((r) => holds(r, p)))) bar(a, b, 0, 0.75, -out, out);      // a threshold where a door leads outside
+  const key = `${clearIn}|${K ? (K.cuts || []).map((c) => `${c.id}:${meshNo(c.mesh)}`) : ''}|${K?.fit?.key || ''}`; let by = lined.get(geo); if (!by) lined.set(geo, (by = new Map())); if (by.has(key)) return by.get(key);
+  const parts = [], face = []; for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
+    for (const { of: o } of g.openings) {
+      const J = o && joineryOf(geo, g, o, F, H); if (!J) continue; const add = (mesh, to = parts) => { const c = K ? K.piece(mesh, g.id) : mesh; if (c.t.length) to.push(c); };
+      for (const p of solidsOf(J, F, H, 0.06)) if (p.kind !== 'glass') add(p.mesh, ['sill', 'lintel', 'trim'].includes(p.kind) ? face : parts);
+      // a threshold where a door leads outside
+      if (J.sort === 'door' && J.out) for (const m of solidsOf({ ...J, list: [{ id: 'threshold', kind: 'sill', outer: [[0, 0], [widthIn(J.q), 0], [widthIn(J.q), 0.75], [0, 0.75]], holes: [], d: [-0.25, T + 0.25] }] }, F, H)) add(m.mesh);
     } }
-  const one = (L) => { const v = [], t = []; let s = 0; for (const m of L) { const n = v.length; let most = 0; v.push(...m.v); for (const q of m.t) { const r = q.map((i) => i + n); r.s = s + (q.s || 0); most = Math.max(most, q.s || 0); t.push(r); } s += most + 1; } return { v, t }; };
-  const r = one(parts); by.set(key, r); return r;
+  const one = (L) => { const v = [], t = []; let s = 0; for (const m of L) { const n = v.length; let most = 0; for (const p of m.v) v.push(p); for (const q of m.t) { const r = q.map((i) => i + n); r.s = s + (q.s || 0); most = Math.max(most, q.s || 0); t.push(r); } s += most + 1; } return { v, t }; };
+  const r = one(parts); r.face = one(face); by.set(key, r); return r;      // face: what stands on the faces of the wall, in a paler tone
 }
-const holds = (r, [x, y]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [e, f] = r[j]; if (b > y !== f > y && x < ((e - a) * (y - b)) / (f - b) + a) c = !c; } return c; };
-// the outer outline of the walls: what is inside it is indoors
-const footprintOf = (geo) => { const R = union(shutRings(geo)), sign = R.length ? Math.sign(ringArea(R.reduce((m, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(m)) ? r : m)))) : 1; return R.filter((r) => Math.sign(ringArea(r)) === sign); };
-// a solid with four upright sides over a four-sided foot
-function box8(foot, z1) { if (ringArea(foot) < 0) foot = [...foot].reverse(); const v = [...foot, ...foot.map(([x, y]) => [x, y, z1])], t = []; const put = (s, ...L) => L.forEach((q) => { q.s = s; t.push(q); }); put(0, [0, 2, 1], [0, 3, 2]); put(1, [4, 5, 6], [4, 6, 7]); for (let i = 0; i < 4; i++) { const n = (i + 1) % 4; put(2 + i, [i, n, n + 4], [i, n + 4, i + 4]); } return { v, t }; }
 // glass, frames and leaves, as meshes in inches
 const fills = new WeakMap();
 export function fillOf(geo, clearIn, fit = null) { const k = `${clearIn}|${fit?.key || ''}`; let by = fills.get(geo); if (!by) fills.set(geo, (by = new Map())); if (!by.has(k)) by.set(k, fillMade(geo, clearIn, fit)); return by.get(k); }

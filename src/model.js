@@ -259,10 +259,10 @@ function applyOnly(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height } : op.head != null ? { head: op.head } : {}), ...(op.make ? { make: structuredClone(op.make) } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
-    case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
+    case 'setDoor': if (s.doors[op.id]) { const d = Object.assign(s.doors[op.id], structuredClone(op.set)); for (const k of ['head', 'make']) if (d[k] === null) delete d[k]; } break;
     case 'delDoor': delete s.doors[op.id]; break;
     case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}), ...(op.door ? { door: { ...op.door } } : {}), ...Object.fromEntries(EXTRA.filter((k) => op[k] != null).map((k) => [k, structuredClone(op[k])])) }; break;
     case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; if (op.set.door === null) delete s.wins[op.id].door; for (const k of EXTRA) if (op.set[k] === null) delete s.wins[op.id][k]; } break;

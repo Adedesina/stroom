@@ -14,7 +14,10 @@ import { project } from './built.js';
 import { upOf } from './dormer.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
 import { framed, footOfMember } from './framing.js';
-import { union, intersect } from './walls.js';
+import { joineryOf, planOf as planOfParts } from './joinery.js';
+import { union, intersect, CELL_IN } from './walls.js';
+import { frame } from './openings.js';
+import { RULES } from './rules.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
@@ -315,10 +318,22 @@ export function draw(cv, view, s, A, ui) {
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = INK; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
   // the walls of a dormer stand over the cut of the plan, on the roof: an outline, dashed like all that is overhead
   for (const u of upOf(s)) if (!u.hide) { const on = [...u.geo.walls.keys()].some(isSel); if (on) { ringPath(u.geo.plan); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } ringPath(u.geo.plan); g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
-  // windows: two glazing lines along each pane (following a curved wall, or straight panes)
-  for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
-    g.strokeStyle = INK; g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
-    for (const pn of o.panes) for (const side of [-1, 1]) { g.beginPath(); offsetLine(pn, k * side).forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
+  // windows and doors, from what they are made of (joinery.js): the faces of the wall under and over them, frame and sash where they are big enough to see, one line for the glass
+  const fine = S / 6, white = SH ? SHEET.paper : '#ffffff', stroke = (P, w, dash = null) => { g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); if (dash) g.setLineDash([]); };
+  for (const wg of geo.walls.values()) for (const o of wg.openings) {
+    const J = o.of && wg.w && !(s.doors[o.id]?.hide || s.wins?.[o.id]?.hide) ? joineryOf(geo, wg, o.of, frame(wg.w)) : null; g.strokeStyle = INK;
+    if (J && J.sort !== 'own') {
+      const P = planOfParts(J, frame(wg.w)), door = J.sort === 'door'; if (J.sort === 'hole') { for (const r of P.over) stroke([...r, r[0]], 0.7, [4, 3]); continue; }
+      if (fine >= 1.2) for (const r of P.below) { ringPath([r]); g.fillStyle = white; g.fill(); stroke([...r, r[0]], 0.8); }
+      // over a door the wall runs on: its two faces, dashed as all that is overhead. Under a window it is seen, and drawn full
+      for (const f of P.faces) stroke(f, door ? 0.7 : 0.8, door ? [4, 3] : null);
+      if (fine >= 1.6) for (const { kind, ring } of P.cut) if (kind !== 'trim' || fine >= 3.2) { ringPath([ring]); g.fillStyle = white; g.fill(); stroke([...ring, ring[0]], kind === 'trim' ? 0.6 : 0.9); }
+      for (const l of P.glass) stroke(l, fine >= 1.6 ? 1.1 : 1);
+      if (!door) continue;
+    }
+    if (o.kind !== 'window' || !o.panes) continue;
+    g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
+    for (const pn of o.panes) for (const side of [-1, 1]) stroke(offsetLine(pn, k * side), 1);
     if (o.bars) { g.fillStyle = INK; for (const r of o.bars) { ringPath([r]); g.fill(); } }
     if (o.panes.length > 1 && !o.form) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], was = o.panes[i - 1], d = norm2(o.panes[i][1], was[was.length - 2]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
   }
@@ -573,7 +588,9 @@ function drawDoor(g, d, X, Y, S, sel, glass) {
   if (sel) { g.save(); g.fillStyle = 'rgba(17,18,17,0.07)'; g.beginPath(); g.moveTo(X(h[0]), Y(h[1])); d.arc.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); g.fill(); g.restore(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }
   g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = glass ? 1 : 1.5;
   if (glass) { const dx = tip[0] - h[0], dy = tip[1] - h[1], L = Math.hypot(dx, dy) || 1, o = 1.2 / S; for (const k of [-o, o]) line(g, X(h[0] - dy / L * k), Y(h[1] + dx / L * k), X(tip[0] - dy / L * k), Y(tip[1] + dx / L * k)); }
-  else line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1]));
+  else {      // the leaf as thick as it is, where that can be seen
+    const k = RULES.doorLeaf.value * S / 6, o = d.otherP, L = o && Math.hypot(o[0] - h[0], o[1] - h[1]); if (k < 2.6 || !L) line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); else { const t = RULES.doorLeaf.value / CELL_IN, u = [((o[0] - h[0]) / L), ((o[1] - h[1]) / L)], j = RULES.doorLeaf.lining / CELL_IN, at = (p, k) => [p[0] + u[0] * k, p[1] + u[1] * k]; poly(g, [at(h, j), at(tip, j), at(tip, j + t), at(h, j + t)], X, Y); g.fillStyle = SHEETMODE ? SHEET.paper : '#ffffff'; g.fill(); g.lineWidth = 1; g.stroke(); }
+  }
   g.save(); g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); d.arc.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.restore();
 }
 const norm2 = (a, b) => { const v = [a[0] - b[0], a[1] - b[1]], l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };

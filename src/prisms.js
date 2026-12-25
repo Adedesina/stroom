@@ -7,7 +7,8 @@ import { creases } from './loft.js';
 import { topOver } from './roof.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 // how high a door is, in feet: a garage door has its own height, every other door is as high as doors are
-export const doorTop = (o) => (o.up ? o.head / 12 : DOOR_H);
+export const PANE = (o) => (o.virtual || !(o.sill > 1) || o.from ? 0.25 : 0.5 / 6);      // how thick glass is drawn, cells: half an inch in a window; what stands on the floor meets the edge of the slab as before (through.js)
+export const doorTop = (o) => (o.kind !== 'window' && o.head != null ? o.head / 12 : DOOR_H);      // a door with no height of its own is 6 ft 8 in high
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
 export function shapesOf(rings) {
@@ -36,7 +37,7 @@ function shapedPieces(g, o, top) {
   // its edges: the jambs, as high as the hole is at each end, and the line along the top of the hole where wall stands over it
   const L0 = (cut[0]?.open.at(-1)?.[1] ?? lo) / 12, L1 = (cut.at(-1)?.open.at(-1)?.[3] ?? lo) / 12, runs = [];
   for (const c of cut) { const q = c.open.at(-1); if (!q || Math.min(q[1], q[3]) > top * 12 - 1e-6) continue; const last = runs.at(-1), p = last?.at(-1); if (p && Math.abs(p[0] - c.u0) + Math.abs(p[1] - q[1]) < 1e-6) last.push([c.u1, q[3]]); else runs.push([[c.u0, q[1]], [c.u1, q[3]]]); }
-  put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, 0.25) / 2);
+  put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, PANE(o)) / 2);
   return out;
 }
 // ---- pieces that are not upright extrusions: solid meshes, in plan cells and feet up (form.js) ----

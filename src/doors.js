@@ -7,6 +7,7 @@
 //   m = 'frame' | 'leaf' | 'glass' | 'metal'; bare = drawn without its edges; lines = the panels on its two faces, [[x, y, z], [x, y, z]]
 import { RULES, CELL_IN } from './rules.js';
 import { DOOR_H, CUT } from './prisms.js';
+import { panelsOf } from './joinery.js';
 
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
@@ -15,7 +16,7 @@ export function doorPieces(geo, { open = false, cut = false, clearIn = null } = 
   return out;
 }
 export function doorOf(o, g, { open = false, cut = false, clearIn = null } = {}) {
-  const R = RULES.doorLeaf, wall = Math.min(g.w?.height ?? clearIn ?? g.h, clearIn ?? Infinity), H = Math.min(DOOR_H * 12, wall), top = cut ? Math.min(H, CUT * 12) : H, T = g.t * CELL_IN, out = [];
+  const R = RULES.doorLeaf, wall = Math.min(g.w?.height ?? clearIn ?? g.h, clearIn ?? Infinity), H = Math.min(o.head ?? DOOR_H * 12, wall), top = cut ? Math.min(H, CUT * 12) : H, T = g.t * CELL_IN, out = [];
   if (H < 12) return out;
   // u along the way from hinge to handle, d the way it opens, both in inches from the hinge on the wall's middle line
   const side = (hinge, other, way) => { const L = Math.hypot(other[0] - hinge[0], other[1] - hinge[1]), c = [(other[0] - hinge[0]) / L, (other[1] - hinge[1]) / L]; let n = [-c[1], c[0]]; if (n[0] * way[0] + n[1] * way[1] < 0) n = [-n[0], -n[1]]; return { L: L * CELL_IN, at: (u, d) => [hinge[0] + (c[0] * u + n[0] * d) / CELL_IN, hinge[1] + (c[1] * u + n[1] * d) / CELL_IN] }; };
@@ -32,8 +33,8 @@ export function doorOf(o, g, { open = false, cut = false, clearIn = null } = {})
     if (glass) {
       const s = Math.min(4, w / 4); box(L, 'leaf', 0, s, d0, d1, 0, h); box(L, 'leaf', w - s, w, d0, d1, 0, h); box(L, 'leaf', s, w - s, d0, d1, 0, Math.min(9, h / 4)); box(L, 'leaf', s, w - s, d0, d1, h - 4, h); box(L, 'glass', s, w - s, (d0 + d1) / 2 - 0.25, (d0 + d1) / 2 + 0.25, Math.min(9, h / 4), h - 4, { bare: true });
     } else {
-      const lines = [], s = Math.min(4.5, w / 5); if (h > 60 && w > 15) for (const [z0, z1] of [[8, 34], [41, h - 5]]) for (const d of [d0 - 0.06, d1 + 0.06]) {
-        const P = (u, z) => [...at(u, d), Math.min(z, top)], c = [P(s, z0), P(w - s, z0), P(w - s, z1), P(s, z1)]; for (let i = 0; i < 4; i++) if (!(i === 2 && z1 > top)) lines.push([c[i], c[(i + 1) % 4]]);
+      const lines = []; for (const [s, z0, e, z1] of panelsOf(o.make?.style, w, h)) for (const d of [d0 - 0.06, d1 + 0.06]) {
+        const P = (u, z) => [...at(u, d), Math.min(z, top)], c = [P(s, z0), P(e, z0), P(e, z1), P(s, z1)]; for (let i = 0; i < 4; i++) if (!(i === 2 && z1 > top)) lines.push([c[i], c[(i + 1) % 4]]);
       }
       box(L, 'leaf', 0, w, d0, d1, 0, h, { lines });
     }

@@ -2008,7 +2008,7 @@ def ifcrows(app): return app.p.inner_text('.ifc-lists').replace('\n', ' ')
 def if01(app):
     app.reset(IFCROOM, scale=10, ox=420, oy=220); got = []; app.p.on('download', lambda d: got.append(1)); before = app.ev('JSON.stringify(__rg.project)'); out = {}
     app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); text = ifcrows(app); shot = app.shot('IF01_ifc_window')
-    told = all(q in text for q in ('3 solid walls', '1 curtain wall', '1 door', '1 window', '1 floor slab', '1 piece of furniture', 'no frame or handle')) and 'Revit' in app.p.inner_text('#ifcNote') and app.p.inner_text('.ifc-tag').lower() == 'experimental'
+    told = all(q in text for q in ('3 solid walls', '1 curtain wall', '1 door', '1 window', '1 floor slab', '1 piece of furniture', 'usual sizes')) and 'Revit' in app.p.inner_text('#ifcNote') and app.p.inner_text('.ifc-tag').lower() == 'experimental'
     app.p.keyboard.press('Backspace'); app.p.keyboard.press('Escape')
     for n, f in (('Esc', lambda: app.p.keyboard.press('Escape')), ('Cancel', lambda: app.p.click('#ifcNo')), ('cross', lambda: app.p.click('#ifcX')), ('outside', lambda: app.p.mouse.click(20, 450))):
         app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); f(); app.p.wait_for_timeout(250); out[n] = not app.p.query_selector('#ifcDlg')

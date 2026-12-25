@@ -16,6 +16,7 @@ import { rid } from './model.js';
 import { outlineEditor } from './outlines.js';
 import { simple } from './loft.js';
 import { isSolid, EXTRA } from './form.js';
+import { joineryOf, marksOf, panelsOf } from './joinery.js';
 import { builtLevel, project } from './built.js';
 import { cutLevel, cutsOnWall, roofOnWall, roomOver } from './carve.js';
 import { fmtIn, parseLength } from './units.js';
@@ -59,7 +60,7 @@ export function openElevation(app, wallId, sel = null) {
   const tallH = () => { const q = roofed(true), H = builtH(st(), wall()); return q?.K?.fit?.taller(wallId) ? q.K.fit.top(wallId) - foot() : H; }, room = (o) => { if (up.length) return null; const q = roofed(true); return q ? roomOver(q.K, q.G, up_ ? { ...o, sill: (o.sill ?? 0) + foot(), head: o.head + foot() } : o) : null; };
   // the highest value up to v at which what make(v) gives still is under the roof
   const underRoof = (v, low, make) => { const ok = (x) => { const r = room(make(x)); return r == null || r >= -0.01; }; if (v <= low || ok(v) || !ok(low)) return v; let a = low, b = v; for (let i = 0; i < 16; i++) { const m = (a + b) / 2; if (ok(m)) a = m; else b = m; } return Math.max(low, Math.floor(a * 8 + 1e-3) / 8); };
-  const opens = (s = st()) => [...Object.values(s.wins).filter((o) => o.wall === wallId), ...Object.values(s.doors).filter((o) => o.wall === wallId).map((o) => ({ ...o, door: true, sill: 0, head: o.up ? o.head : DOOR_IN }))];
+  const opens = (s = st()) => [...Object.values(s.wins).filter((o) => o.wall === wallId), ...Object.values(s.doors).filter((o) => o.wall === wallId).map((o) => ({ ...o, door: true, sill: 0, head: o.head ?? DOOR_IN }))];
   const cur = () => { const id = app.sel(), o = id && st().wins[id]; return o && o.wall === wallId ? o : null; };
   const rowOf = (o) => (o?.row ? st().rows?.[o.row] : null);
 
@@ -140,6 +141,23 @@ export function openElevation(app, wallId, sel = null) {
   };
   const bodyOn = (s, o) => { const G = openingGeom(s, o, 'window'), F = frame(wall()), P = F.at(0); if (!G?.body || F.arc || F.spline) return false; const q = G.body.v.map(([x, y, z]) => [X(((x / CELL_IN - P.p[0]) * P.t[0]) + ((y / CELL_IN - P.p[1]) * P.t[1])), Z(z)]); g.beginPath(); for (const t of G.body.t) { const [a, b, c] = t.map((i) => q[i]); if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) <= 1e-9) continue; g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.closePath(); } return true; };
   const line = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+  // what a window or a door is made of (joinery.js), as seen from this side: the parts that stand on the other face of the wall are not
+  const madeIn = (s, o, H) => { const w = s.walls[wallId], A = app.A(), q = o.door === true ? s.doors[o.id] : s.wins[o.id]; if (!w || !A?.geo || !q || q.hide) return null; const G = openingGeom(s, q, o.door === true ? 'door' : 'window'); return G ? joineryOf(A.geo, { ...(A.geo.walls.get(wallId) || {}), id: wallId, w, t: wallT(w), h: H }, G, frame(w), H) : null; };
+  function drawMade(J, o) {
+    const from = flip ? -1 : 1, U = (u) => X(o.s + u / CELL_IN), ring = (r) => { r.forEach(([u, z], i) => g[i ? 'lineTo' : 'moveTo'](U(u), Z(z))); g.closePath(); }, box = (a, b, c, d) => { g.beginPath(); ring([[a, b], [c, b], [c, d], [a, d]]); }, W = o.width * CELL_IN, fine = V.k / CELL_IN;
+    g.save(); g.setLineDash([]); g.strokeStyle = '#111211'; const over = J.list.filter((p) => ['lintel', 'trim', 'sill'].includes(p.kind));
+    const put = (p) => { g.beginPath(); ring(p.outer); for (const h of p.holes) ring(h); g.fillStyle = p.kind === 'glass' ? 'rgba(120,150,165,.28)' : over.includes(p) ? '#e9e6df' : '#f4f2ed'; g.fill('evenodd'); if (p.kind !== 'glass' && fine > 0.5) { g.lineWidth = p.kind === 'bar' ? 0.6 : 0.8; g.stroke(); } };
+    if (J.sort === 'door') {      // its frame, one leaf or a pair, the panels and the handle
+      const D = RULES.doorLeaf, f = D.lining, h = J.q.head, two = W > 48, d = st().doors[o.id] || (trial || {}).doors?.[o.id] || o; g.lineWidth = 0.8; g.fillStyle = '#f4f2ed'; box(0, 0, W, h); g.fill(); g.stroke(); box(f, 0, W - f, h - f); g.stroke();
+      for (const [a, b, hinge] of two ? [[f, W / 2, 0], [W / 2, W - f, 1]] : [[f, W - f, d.hinge]]) {
+        const w = b - a, at = (u) => (hinge ? b - u : a + u); g.lineWidth = 0.7; if (two && a > f) { g.beginPath(); g.moveTo(U(a), Z(0)); g.lineTo(U(a), Z(h - f)); g.stroke(); }
+        if (d.glass) { const s = Math.min(4, w / 4); box(at(s), Math.min(9, h / 4), at(w - s), h - f - 4); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } else for (const [u0, z0, u1, z1] of panelsOf(d.make?.style, w, h - f)) { box(at(u0), z0, at(u1), z1); g.stroke(); }
+        box(at(w - 7), D.handle - 0.45, at(w - 2.3), D.handle + 0.45); g.fillStyle = '#111211'; g.fill();
+      }
+    }
+    for (const p of [...J.list].sort((a, b) => from * (b.d[0] + b.d[1] - a.d[0] - a.d[1]))) if (from > 0 ? p.d[0] < J.T - 0.01 : p.d[1] > 0.01) put(p);
+    const M = J.sort === 'window' && marksOf(J); if (M && fine > 0.7) { g.globalAlpha = 0.55; g.lineWidth = 0.8; for (const [L, dash] of [[M.dash, [6, 4]], [M.line, []]]) { g.setLineDash(dash); for (const [p, q] of L) line(U(p[0]), Z(p[1]), U(q[0]), Z(q[1])); } } g.restore();
+  }
   function paint() {
     if (!wall()) return; fit(); const s = trial || st(), w = s.walls[wallId] || wall(), H = builtH(s, w); hits = [];
     const L = frame(w).L; V.L = L; V.x0 = V.mid - (L * V.k) / 2; g.setTransform(V.d, 0, 0, V.d, 0, 0); g.clearRect(0, 0, V.w, V.h);
@@ -173,8 +191,8 @@ export function openElevation(app, wallId, sel = null) {
       text(`${short(u.name)} floor, ${fmtIn(u.z0)} up`, x1 + 8, Z(u.z0), { c: '#6b6c67', al: 'left', bg: false }); text(`top of wall, ${fmtIn(u.z1)} up`, x1 + 8, Z(u.z1), { c: '#6b6c67', al: 'left', bg: false }); from = u.z1; }
     // red only where it is not cut, or for what else is wrong: a wall it only touches does not stop the cut
     const see = seen(), quiet = (o) => !!see && o.id !== me && o.door !== true && (isSolid(o) || !!o.outs?.length) && !shut.has(o.id);
-    for (const o of list) { const B = shut.get(o.id); if (isSolid(o)) { if (!see || !bodyOn(s, o)) { g.beginPath(); path(o); } g.fillStyle = 'rgba(120,112,96,.38)'; g.fill(); } if (o.door !== true) outs.under(o, o.outs && !isSolid(o) ? openingGeom(s, o, 'window')?.form : null, quiet(o)); if (o.fill !== 'none' && !isSolid(o) && o.door !== true) for (const b of B || [{ lo: -1e4, hi: 1e5, ok: true }]) if (b.ok) clipTo(b, () => { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); }); if (B) for (const b of B) if (!b.ok) clipTo(b, () => { g.beginPath(); path(o); g.save(); g.clip(); g.fillStyle = 'rgba(200,64,47,.08)'; g.fillRect(x0, Z(b.hi), x1 - x0, Z(b.lo) - Z(b.hi)); g.strokeStyle = 'rgba(200,64,47,.45)'; g.lineWidth = 1; for (let x = x0 - (Z(b.lo) - Z(b.hi)); x < x1; x += 7) line(x, Z(b.lo), x + (Z(b.lo) - Z(b.hi)), Z(b.hi)); g.restore(); });
-      g.setLineDash(B && B.some((b) => !b.ok) ? [5, 3] : []); g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = !!B?.some((b) => !b.ok) || c && inBad({ ...c, walls: 0 }); g.strokeStyle = bad ? '#c8402f' : mine ? BLUE : kin ? (full ? '#6b6c67' : '#7fabf0') : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; if (!quiet(o) || bad) g.stroke(); g.setLineDash([]); if (B?.some((b) => !b.ok)) text('not cut', X(o.s + o.width / 2), Z(Math.max(o.sill ?? 0, Math.min(...B.filter((b) => !b.ok).map((b) => Math.max(b.lo, o.sill ?? 0)))) + 14), { c: '#c8402f', size: 10 }); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text('door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
+    for (const o of list) { const B = shut.get(o.id); if (isSolid(o)) { if (!see || !bodyOn(s, o)) { g.beginPath(); path(o); } g.fillStyle = 'rgba(120,112,96,.38)'; g.fill(); } if (o.door !== true) outs.under(o, o.outs && !isSolid(o) ? openingGeom(s, o, 'window')?.form : null, quiet(o)); const J = B || quiet(o) ? null : madeIn(s, o, H); if (J) drawMade(J, o); if (!(J && J.sort !== 'own') && o.fill !== 'none' && !isSolid(o) && o.door !== true) for (const b of B || [{ lo: -1e4, hi: 1e5, ok: true }]) if (b.ok) clipTo(b, () => { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); }); if (B) for (const b of B) if (!b.ok) clipTo(b, () => { g.beginPath(); path(o); g.save(); g.clip(); g.fillStyle = 'rgba(200,64,47,.08)'; g.fillRect(x0, Z(b.hi), x1 - x0, Z(b.lo) - Z(b.hi)); g.strokeStyle = 'rgba(200,64,47,.45)'; g.lineWidth = 1; for (let x = x0 - (Z(b.lo) - Z(b.hi)); x < x1; x += 7) line(x, Z(b.lo), x + (Z(b.lo) - Z(b.hi)), Z(b.hi)); g.restore(); });
+      g.setLineDash(B && B.some((b) => !b.ok) ? [5, 3] : []); g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = !!B?.some((b) => !b.ok) || c && inBad({ ...c, walls: 0 }); g.strokeStyle = bad ? '#c8402f' : mine ? BLUE : kin ? (full ? '#6b6c67' : '#7fabf0') : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; if (!quiet(o) || bad) g.stroke(); g.setLineDash([]); if (B?.some((b) => !b.ok)) text('not cut', X(o.s + o.width / 2), Z(Math.max(o.sill ?? 0, Math.min(...B.filter((b) => !b.ok).map((b) => Math.max(b.lo, o.sill ?? 0)))) + 14), { c: '#c8402f', size: 10 }); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } }
     if (see) for (const [heavy, wd, c] of [[false, 0.8, '#55564f'], [true, 1.2, '#111211']]) { g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); for (const l of see) if ((l.cls !== 'sharp') === heavy) { g.moveTo(X(l.a[0] / CELL_IN), Z(l.a[1])); g.lineTo(X(l.b[0] / CELL_IN), Z(l.b[1])); } g.stroke(); }
     g.strokeStyle = '#111211'; g.lineWidth = 1.2;
     if (!tops.length && !lost.length && !feet.length) g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); else {      // under a roof: its top line only where the wall ends there, its sides as high as they are
@@ -265,10 +283,10 @@ export function openElevation(app, wallId, sel = null) {
   const drop = () => { clearTimeout(timer); trial = null; trying = null; app.preview(null); };
   const snapZ = (z, free) => (free ? z : Math.round(z)), snapS = (s, free) => (free ? s : Math.round(s * CELL_IN) / CELL_IN);
 
-  let deep = false; const extra = (o) => isSolid(o) || o.shape?.k === 'free' || EXTRA.some((k) => o[k] != null);      // the second row of fields: shown for what has more to it than size and head, or when asked for
+  let deep = false; const extra = (o) => isSolid(o) || o.shape?.k === 'free' || EXTRA.some((k) => k !== 'make' && o[k] != null);      // the second row of fields: shown for what has more to it than size and head, or when asked for
   const solidOn = () => ({ fill: 'solid', side: flip ? -1 : 1, outs: [{ id: rid('e'), d: 12, l: 0, r: 0, b: 0, t: 0 }] });
   const outs = outlineEditor({ g, X, Z, V: () => V, T: () => wallT(wall()) * CELL_IN, L: () => frame(wall()).L, H: () => reachH(), flip: () => flip, cur, change, keep, tryIt, refresh, paint, toast: app.toast, blue: BLUE, hits: () => hits,
-    made: (v) => { const id = rid('n'); app.select(id, true); const ok = keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...v, ...(fill === 'none' ? { fill: 'none' } : fill === 'solid' ? solidOn() : {}), label: fill === 'solid' ? 'Drew a solid' : 'Drew an opening' }); if (ok) shape = 'free'; else app.select(null, true); return ok; } });
+    made: (v) => { const id = rid('n'); app.select(id, true); const ok = keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...v, ...(fill === 'glass' ? app.nextMade?.() : {}), ...(fill === 'none' ? { fill: 'none' } : fill === 'solid' ? solidOn() : {}), label: fill === 'solid' ? 'Drew a solid' : 'Drew an opening' }); if (ok) shape = 'free'; else app.select(null, true); return ok; } });
   function newShape(a, b, free) {
     const e0 = up_ ? wallT(wall()) / 2 : 0, s0 = Math.max(e0, snapS(Math.max(0, Math.min(a.s, b.s)), free)), s1 = Math.min(V.L - e0, snapS(Math.min(V.L, Math.max(a.s, b.s)), free)), near = 9 / V.k * CELL_IN, H = reachH();
     let lo = Math.max(0, Math.min(a.z, b.z)), hi = Math.min(H, Math.max(a.z, b.z)); if (lo < near) lo = 0; for (const h of [builtH(st(), wall()), ...shownUp().map((u) => u.z1)]) if (Math.abs(h - hi) < near / 2) { hi = h; break; } lo = snapZ(lo, free); hi = snapZ(hi, free); const width = s1 - s0;
@@ -326,8 +344,8 @@ export function openElevation(app, wallId, sel = null) {
   cv.addEventListener('pointerup', (e) => {
     const d = drag, p = at(e); drag = null; if (!d) return; if (d.ext) return replan(cur());
     if (d.op) { if (d.move) app.select(d.move.id); keep(d.op); }
-    else if (d.make) { const id = rid('n'); app.select(id, true); keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...d.make, label: fill === 'solid' ? 'Drew a solid' : 'Drew an opening' }); }
-    else if (d.there) { const id = rid('n'); real.select(id, true); if (real.commit({ t: 'addWin', id, glaze: 'curved', ...d.there, label: 'Drew an opening' })) { real.toast('Drawn in the wall under the pointer. This is that wall now'); return real.look?.(id); } }
+    else if (d.make) { const id = rid('n'); app.select(id, true); keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...d.make, ...(fill === 'glass' ? app.nextMade?.() : {}), label: fill === 'solid' ? 'Drew a solid' : 'Drew an opening' }); }
+    else if (d.there) { const id = rid('n'); real.select(id, true); if (real.commit({ t: 'addWin', id, glaze: 'curved', ...d.there, ...(fill === 'glass' ? app.nextMade?.() : {}), label: 'Drew an opening' })) { real.toast('Drawn in the wall under the pointer. This is that wall now'); return real.look?.(id); } }
     else if (d.on && d.other) app.toast(`No room for an opening there: at least ${MIN} in each way`);
     else if (!d.on && !d.h) { const u = under(p); only = only && u?.row === cur()?.row; app.select(u ? u.id : null); }
     refresh();
