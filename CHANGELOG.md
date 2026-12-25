@@ -6,7 +6,7 @@
 - **Place furniture in 3D.** It lands on whatever you point at, and a picture goes to the wall. Drag to move it.
 - **Doors that slide, go into the wall, hang on a rail or fold**, besides those that swing. Only a door that moves into the room keeps room free there. A pocket door says so when there is not enough wall for it.
 - **Glass beside a door and over it.** Type how wide. The leaf stays as it was, where it was.
-- **16 door leaves and 42 types of window and door to start from**, drawn as they are. Save one of your own as a type: it comes first, in every drawing in this browser.
+- **16 door leaves and 46 types of window and door to start from**, drawn as they are. Save one of your own as a type: it comes first, in every drawing in this browser.
 - **Type the size of the lintel, the sill and the trim.** How far a lintel rests, how far a sill stands out and how wide trim is now come from sources that are named; they used to be from memory.
 - **Every window and door by room**, in one list. Tick a room, or all windows, and give them one size and one type in one step.
 - **A brush for the garden.** Drag, and trees come up as far apart as they grow, off the house and off paving. Smaller plants become a bed in the shape of your stroke. Several plants can be on the brush at once, and lawn, paving and gravel can be painted too. [ and ] change its size.
