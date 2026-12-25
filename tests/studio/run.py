@@ -3893,6 +3893,14 @@ def _(a):
       const A = house({ style: 'square' }), B = houseAt({ style: 'square' }, [100, 200]), g = (H) => H.levels[0].ops.find((q) => q.t === 'addWall'); out.moved = g(B).x1 - g(A).x1 === 68 && g(B).y1 - g(A).y1 === 168; return out; }"""); o.update(r); return all(o.values()), f'{o} {len(bad)} {bad[:6]}'
 
 
+@test('HS02', 'A front gable drawn on into the house, its side wall the gable wall of the house: its eave ends at the house and does not run on along the wall, whichever side; one that starts at the front is the same roof')
+def _(a):
+    a.reset([]); r = a.ev("""async () => { const { roofsOf } = await import('/src/roofs.js'), { solidOf } = await import('/src/solids.js'), { volume } = await import('/src/loft.js'), sh = (id, [x0, y0, x1, y1], slope) => ({ id, make: 'extrude', as: 'roof', at: { o: [0, 0, 100], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map((p) => ({ p })) }, slope: { thick: 9, on: ['w'], ...slope } }), out = {};
+      const main = sh('m', [0, 0, 456, 360], { pitch: 12, over: 12, rake: 6, by: { 1: null, 3: null } }), wing = (y, x0, x1) => sh('g', [x0, y, x1, 390], { pitch: 14, over: 10, rake: 4, by: { 2: null, 0: { meets: true } } }), over = (m, y) => m.t.flat().map((i) => m.v[i]).filter((p) => (p[0] < -1 || p[0] > 457) && p[1] < y).length;
+      for (const [k, x0, x1] of [['left', 0, 190], ['right', 266, 456]]) { const R = (y) => roofsOf([main, wing(y, x0, x1)], solidOf), deep = R(180), flush = R(360); out[k] = [over(deep.parts.get('g'), 340), over(flush.parts.get('g'), 340), deep.wrong.length, Math.round(volume(deep.parts.get('g'))), Math.round(volume(flush.parts.get('g')))]; } return out; }""")
+    return all(v[0] == 0 and v[1] == 0 and v[2] == 0 and abs(v[3] - v[4]) < 0.02 * v[4] for v in r.values()), r
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

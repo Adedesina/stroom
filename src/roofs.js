@@ -118,7 +118,7 @@ function solve(L, make) {
     const B = box(q.sheet), O = live.filter((o) => o !== q && (o.room.some((m) => meet(box(m), B)) || meet(box(o.sheet), B))); if (!O.length) { out.parts.set(q.id, q.sheet); return; } out.group.set(q.id, O.map((o) => o.id));
     const k = `part|${JSON.stringify(q.over)}|${O.map((o) => `${uid(o.sh)}${JSON.stringify(o.over)}${live.indexOf(o) < i ? '<' : '>'}`)}`; const p = by(q.sh, k, () => {
       const cuts = [], put = (m, tell) => { if (m && meet(box(m), B)) cuts.push({ m, tell }); };
-      for (const o of O) { for (const m of o.room) put(m, { k: 'cut', by: o.id, of: 'room' }); if (live.indexOf(o) < i) put(o.sheet, { k: 'cut', by: o.id, of: 'sheet' }); for (const m of [...eavesUnder(o, q, make), ...eaveCarried(o, q, make)]) put(m, { k: 'cut', by: o.id, of: 'room' }); }
+      for (const o of O) { for (const m of o.room) put(m, { k: 'cut', by: o.id, of: 'room' }); if (live.indexOf(o) < i) put(o.sheet, { k: 'cut', by: o.id, of: 'sheet' }); for (const m of [...eavesUnder(o, q, make), ...eaveCarried(o, q, make), ...eaveBeside(o, q, make)]) put(m, { k: 'cut', by: o.id, of: 'room' }); }
       if (!cuts.length) return q.sheet; const r = minus(q.sheet, cuts.map((c) => c.m)); if (r.say) return { say: r.say }; const faces = {}; for (const t of r.t) if (!(t.s in faces)) { const f = r.from[t.s]; faces[t.s] = f[0] ? { ...cuts[f[0] - 1].tell, top: cuts[f[0] - 1].m.faces?.[f[1]]?.part === 0 && cuts[f[0] - 1].m.faces?.[f[1]]?.edge != null, s: f[1] } : { ...q.sheet.faces?.[f[1]] }; } return { v: r.v, t: r.t, faces };
     }); if (p.say) out.wrong.push({ id: q.id, say: `it could not be fitted to the roofs beside it: ${p.say}` }); else out.parts.set(q.id, p);
   });
@@ -134,6 +134,12 @@ function eaveCarried(o, q, make) {
   return o.M.flatMap((s) => { if (!(o.into[s.key] || []).includes(q.sh)) return []; return by(o.sh, `carried${s.key}|${JSON.stringify(o.run)}|${uid(q.sh)}`, () => {
     const m = bellyOf(o.sh, o.run, make); if (!m) return []; const top = Math.max(...m.v.filter((p) => Math.abs((p[0] - s.a[0]) * s.o[0] + (p[1] - s.a[1]) * s.o[1]) < 0.1 + (o.run[s.key] || 0)).map((p) => p[2])), l = linesUnder(q.sh).find((l) => l.S.eave != null && l.o[0] * s.o[0] + l.o[1] * s.o[1] < -0.999 && Math.abs((l.a[0] - s.a[0]) * s.o[0] + (l.a[1] - s.a[1]) * s.o[1]) < 1.5); if (!l || Math.abs(top - q.z - l.S.p.find((x) => x[1] != null)[0]) > 12) return [];
     const wide = Math.max(0, ...linesUnder(o.sh).filter((x) => !x.meets && x.S.eave == null).map((x) => x.S.over)); return wide ? column([strip(s, -l.S.over - 1, 0, wide)], box(m).lo[2] - 1, box(m).hi[2] + 1, make).map((c) => common(c, m)).filter(good) : []; }); });
+}
+// Where a roof is drawn on into the house, and one of its walls is there the gable wall of another roof, its eave would run on along that wall with no roof behind it: it ends where that wall begins
+function eaveBeside(o, q, make) {
+  return by(o.sh, `beside${JSON.stringify(o.run)}|${uid(q.sh)}`, () => linesUnder(q.sh).filter((l) => !l.ring && !l.meets && l.S.over > 0.05).flatMap((l) => linesUnder(o.sh).filter((m) => !m.ring && !m.meets && m.S.eave == null && l.o[0] * m.o[0] + l.o[1] * m.o[1] > 0.9999 && Math.abs((m.a[0] - l.a[0]) * l.o[0] + (m.a[1] - l.a[1]) * l.o[1]) < 1.5).flatMap((m) => {
+    const d = [(l.b[0] - l.a[0]) / l.l, (l.b[1] - l.a[1]) / l.l], t = (p) => (p[0] - l.a[0]) * d[0] + (p[1] - l.a[1]) * d[1], P = [t(m.a), t(m.b)], a = Math.max(-(l.S.over + 60), Math.min(...P)), b = Math.min(l.l + l.S.over + 60, Math.max(...P)); if (Math.min(b, l.l) - Math.max(a, 0) < 1) return []; const at = (x) => [l.a[0] + d[0] * x, l.a[1] + d[1] * x], w = l.S.over + 1, S = strip({ a: at(a), b: at(b), l: b - a, o: l.o }, 0.01, w);
+    return (o.room || []).flatMap((r) => { const B = box(r); return column([S], B.lo[2] - 1, B.hi[2] + 1, make).map((c) => common(c, { v: r.v.map(([x, y, z]) => [x + l.o[0] * w, y + l.o[1] * w, z]), t: r.t })).filter(good); }); })));
 }
 // how high the underside of a roof is over a point of the plan (inches), or null
 export function under(m, x, y) {
