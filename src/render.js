@@ -319,16 +319,16 @@ export function draw(cv, view, s, A, ui) {
   // the walls of a dormer stand over the cut of the plan, on the roof: an outline, dashed like all that is overhead
   for (const u of upOf(s)) if (!u.hide) { const on = [...u.geo.walls.keys()].some(isSel); if (on) { ringPath(u.geo.plan); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } ringPath(u.geo.plan); g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
   // windows and doors, from what they are made of (joinery.js): the faces of the wall under and over them, frame and sash where they are big enough to see, one line for the glass
-  const fine = S / 6, white = SH ? SHEET.paper : '#ffffff', stroke = (P, w, dash = null) => { g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); if (dash) g.setLineDash([]); };
+  const inch = S / 6, white = SH ? SHEET.paper : '#ffffff', stroke = (P, w, dash = null) => { g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); if (dash) g.setLineDash([]); };
   for (const wg of geo.walls.values()) for (const o of wg.openings) {
     const J = o.of && wg.w && !(s.doors[o.id]?.hide || s.wins?.[o.id]?.hide) ? joineryOf(geo, wg, o.of, frame(wg.w)) : null; g.strokeStyle = INK;
     if (J && J.sort !== 'own') {
       const P = planOfParts(J, frame(wg.w)), door = J.sort === 'door'; if (J.sort === 'hole') { for (const r of P.over) stroke([...r, r[0]], 0.7, [4, 3]); continue; }
-      if (fine >= 1.2) for (const r of P.below) { ringPath([r]); g.fillStyle = white; g.fill(); stroke([...r, r[0]], 0.8); }
+      if (inch >= 1.2) for (const r of P.below) { ringPath([r]); g.fillStyle = white; g.fill(); stroke([...r, r[0]], 0.8); }
       // over a door the wall runs on: its two faces, dashed as all that is overhead. Under a window it is seen, and drawn full
       for (const f of P.faces) stroke(f, door ? 0.7 : 0.8, door ? [4, 3] : null);
-      if (fine >= 1.6) for (const { kind, ring } of P.cut) if (kind !== 'trim' || fine >= 3.2) { ringPath([ring]); g.fillStyle = white; g.fill(); stroke([...ring, ring[0]], kind === 'trim' ? 0.6 : 0.9); }
-      for (const l of P.glass) stroke(l, fine >= 1.6 ? 1.1 : 1);
+      if (inch >= 1.6) for (const { kind, ring } of P.cut) if (kind !== 'trim' || inch >= 3.2) { ringPath([ring]); g.fillStyle = white; g.fill(); stroke([...ring, ring[0]], kind === 'trim' ? 0.6 : 0.9); }
+      for (const l of P.glass) stroke(l, inch >= 1.6 ? 1.1 : 1);
       if (!door) continue;
     }
     if (o.kind !== 'window' || !o.panes) continue;
