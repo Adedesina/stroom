@@ -128,7 +128,7 @@ export class Studio {
   inset(tray = true, face = !!this.api.elev) { const lift = tray && this.trayP ? this.trayP.offsetHeight + 104 : 0; if (face) return { l: 90, r: 130, t: 92, b: Math.max(150, lift + 44) }; return { L: 56, R: 56, top: lift ? 66 : 76, bot: Math.max(100, Math.min(innerHeight * 0.45, lift)), pad: 8 }; }
   // ---- panels that come and go ----
   shutFind() { if (!this.cmd) return false; this.drop(this.cmd); this.cmd = null; this.sync(); return true; }
-  shutMenu() { if (!this.menuP) return false; this.drop(this.menuP); this.menuP = this.menuK = null; for (const [b, on] of this.lamps) b.setAttribute('aria-pressed', `${!!on()}`); this.stood(); return true; }
+  shutMenu() { if (!this.menuP) return false; this.drop(this.menuP); this.menuP = this.menuK = null; for (const [b, on] of this.lamps) b.setAttribute('aria-pressed', `${!!on()}`); this.reads?.sync(); this.stood(); return true; }
   shutShelf() { if (!this.libP) return false; this.lib.close(); this.drop(this.libP); this.libP = this.lib = null; this.sync(); return true; }
   shutSheet() { if (!this.sheetP) return false; const b = this.sheetP.querySelector('.sheet-b').firstElementChild; if (b) this.store.append(b); this.drop(this.sheetP); this.sheetP = this.sheetK = null; this.showing = null; const { ui } = this.api; if (ui.siteMove || ui.sitePick) { ui.siteMove = ui.sitePick = false; this.api.paint(); } this.reads?.sync(); this.stood(); return true; }
   furnish(q = '') { if (this.libP) return this.shutShelf(); const S = this.api; this.shutTray(true); this.shutMenu(); this.shutFind(); this.shutSheet(); if (this.mode !== 'plan') this.go('plan'); if (S.ui.tool !== 'select') S.setTool('select'); this.lib = new Shelf(this); this.libP = this.panel('shelf-p', 'text', [this.lib.el], { label: 'Furniture', glass: { frost: 1.4, magnify: 3 } }); this.lib.fill(q); this.sync(); this.lib.input.focus({ preventScroll: true }); }
@@ -184,7 +184,9 @@ export class Studio {
   climb(t) { if (this.mode === 'elev') this.api.elev.close(); if (this.mode === 'axon') this.api.toggle3D(); this.shutShelf(); if (this.trayK !== 'stairs') this.open('stairs'); this.api.setTool(t); this.sync(); }
   // ---- where the panels stand ----
   standing(all = false) { return [this.home, this.view, this.dock, this.trayP, this.libP, this.cmd, this.menuP, this.sheetP, this.startP, ...(this.reads?.els || []), ...(all ? [this.ctx] : [])].filter((p) => p && !p.hidden).map((p) => this.rect(p)); }
-  stood() { if (!this.ctx || !this.card) return; this.stand(); this.taken = this.standing(); this.cw = this.ctx.offsetWidth; this.ch = this.ctx.offsetHeight; this.follow(); this.glass.fresh = true; this.glass.touch(); }
+  // an open panel ends above the tray and scrolls inside, so that neither covers the other. In a window too low for that it keeps its height
+  fitSheet() { const p = this.sheetP, t = this.trayP; if (!p) return; p.style.maxHeight = ''; if (!t || t.offsetLeft > p.offsetLeft + p.offsetWidth + 8) return; const room = t.offsetTop - p.offsetTop - 10; if (p.offsetHeight > room && room >= 200) p.style.maxHeight = `${room}px`; }
+  stood() { if (!this.ctx || !this.card) return; this.stand(); this.fitSheet(); this.taken = this.standing(); this.cw = this.ctx.offsetWidth; this.ch = this.ctx.offsetHeight; this.follow(); this.glass.fresh = true; this.glass.touch(); }
   // the card stands beside what is picked (seat.js): never on it, never on another panel, and where it hides the least of the drawing. It stays put
   // while the view moves, and is out of sight while the hand moves the thing
   follow() {

@@ -56,7 +56,7 @@ export class SunDay {
 // ---- the four reading cards ----
 export class Readings {
   constructor(s) { this.s = s; this.S = s.api; this.els = []; this.day = s.sunday; this.day.on.add(() => this.paint()); }
-  get wanted() { return this.s.mode === 'axon' && !this.s.solo && !this.s.sheetP && read('readings', true); }
+  get wanted() { return this.s.mode === 'axon' && !this.s.solo && !this.s.sheetP && !['job', 'level'].includes(this.s.menuK) && read('readings', true); }      // a panel or a menu that opens in their corner has it to itself
   sync() {
     if (!this.wanted) return this.hide();
     if (!this.els.length) this.build();
