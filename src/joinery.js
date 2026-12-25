@@ -18,7 +18,7 @@ import { endOutline, glassAt, inWall, bends, kept, isSolid } from './form.js';
 
 export const OPENS = { fixed: 'Fixed', casement: 'Casement', pair: 'Pair', hung: 'Double hung', slide: 'Sliding', awning: 'Awning' };
 export const DOORS = { panels: 'Two panels', six: 'Six panels', flush: 'Flush' };
-export const DRAWN = { frame: 1.5, sash: 2, depth: 4.5, thick: 1.375, bar: 0.875, sill: { out: 1.5, h: 2, past: 2 }, lintel: { h: 6, past: 4 }, trim: { w: 2.5 }, board: 0.75, proud: 0.5 };
+export const DRAWN = RULES.joinery.value;
 const LINING = RULES.doorLeaf.lining, BIG = 1e4, strip = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], good = (v, d) => (v === false ? null : { ...d, ...(v || {}) });
 
 // Which side of its wall is outdoors: 1 the first face, -1 the other, 0 neither. A wall that closes nothing in yet is taken to have it on its first face
