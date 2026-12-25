@@ -6,6 +6,7 @@
 - The lift stays on its wall. Move, thicken, split, bend or stretch the wall and the lift and its opening go along. If the wall is deleted, the lift stays where it was, on its own.
 - Drag a lift along its wall, or to another wall. **R**, or the button on its card, puts it on the other side.
 - Near a corner, or beside another lift, the shaft slides clear when there is room. Doors and windows keep off its opening.
+- The small drawings in the trays were stretched and cut off on high-resolution screens. They are whole again.
 - Away from any wall, two clicks still place a lift that stands free. Lifts in older drawings are as they were.
 
 ## 25 Dec 2026 · garage doors, lifts and escalators: the hard cases

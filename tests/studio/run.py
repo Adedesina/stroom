@@ -2007,6 +2007,17 @@ def _(a):
     before = a.ev("JSON.stringify(__rg.state.stairs)"); a.w(900); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio', timeout=20000); a.w(500); same = a.ev("JSON.stringify(__rg.state.stairs)") == before; ok = ok and same; out.append(f'opened again: {same}'); return ok, ' | '.join(out)
 
 
+@test('SP91', 'The small drawings in the trays are whole on a screen of twice the resolution')
+def _(a):
+    if a.p: a.p.close()
+    ctx = a.ctx.browser.new_context(device_scale_factor=2); old, a.ctx, a.p = a.ctx, ctx, None; out = {}
+    try:
+        two_levels(a); a.p.set_default_timeout(60000)
+        for k in ('lifts', 'stairs', 'opening'): a.tool(k); out[k] = a.ev("[...document.querySelectorAll('.tac canvas.sh')].filter(c => c.offsetParent).map(c => [c.width, c.height, parseFloat(c.style.width) * 2, parseFloat(c.style.height) * 2])"); a.shot('SP91-' + k)
+    finally: ctx.close(); a.ctx, a.p = old, None
+    return all(out.values()) and all(c[0] == c[2] and c[1] == c[3] for L in out.values() for c in L), str(out)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
