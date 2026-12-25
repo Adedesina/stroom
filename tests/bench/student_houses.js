@@ -13,6 +13,8 @@ const WHITE = '#f4f3ee', lap = (color) => ({ face: 'lap', color, course: 6, trim
 export const HOUSES = {
   blue: { name: 'Blue student house (made up), 318 Chittenden Ave', lot: '010-015063', site: 'chittenden-318', upFrom: 0, west: 16, back: 62, floors: ['Arrive', 'Share', 'Sleep'] },
   cream: { name: 'Cream student house (made up), 121 W Norwich Ave', lot: '010-056511', site: 'norwich-121', upFrom: 180, west: 9, back: 142, floors: ['Arrive', 'Share', 'Sleep'] },
+  'blue-small': { name: 'Small blue student house (made up), 318 Chittenden Ave', lot: '010-015063', site: 'chittenden-318', upFrom: 0, west: 32, back: 72, floors: ['Arrive', 'Share', 'Sleep'] },
+  'cream-small': { name: 'Small cream student house (made up), 121 W Norwich Ave', lot: '010-056511', site: 'norwich-121', upFrom: 180, west: 17, back: 154, floors: ['Arrive', 'Share', 'Sleep'] },
 };
 // Which way is up on the plan, and where the plan's corner stands: square to the lot's long side, `west` cells in from its left line and `back` cells from its rear line
 export function stand(data, h) {
@@ -48,7 +50,11 @@ function pen(k) {
   };
   // closets, shelves and cabinets: one run along its back, corner by corner, on the faces of the walls
   const run = (kind, side, pts, o = {}) => out.push({ t: 'addCase', id: `${L}k${n++}`, run: { ...START(kind), side, pts, ...o } });
-  return { out, W, run, wall, door, win, way, band, piece, block, room, roof, stair };
+  const stairNarrow = (x, y) => {      // the same stair with runs 36 in wide
+    if (k < 2) out.push({ t: 'addStair', id: `${L}stair`, x: x + 3.25, y, a: -Math.PI / 2, width: 36, tread: 11, shape: 'runs', riser: 7, mat: 'wood', body: 'solid', rail: { l: true, r: true, h: 36, mat: 'steel', kind: 'slats' }, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 12.8333, b: -6.5, d: Math.PI, n: 8 }] });
+    else wall('guard', x + 0.1, y + 0.6, x + 6.6, y + 0.6, { kind: 'guard', height: 42, thick: 2 });
+  };
+  return { out, W, run, stairNarrow, wall, door, win, way, band, piece, block, room, roof, stair };
 }
 
 // ---------- 1, blue: two front gables, a valley between them, a cross ridge behind; a car between two front doors ----------
@@ -162,4 +168,71 @@ function cream(k) {
   return out;
 }
 
-export const floor = (house, k) => ({ blue, cream })[house](k);
+// ---------- 3 and 4, the small ones: 0.40 of the lot's area, outside face to outside face, all three floors counted. No carport: the cars stand off the alley ----------
+// Both have one layout: a stair in the back corner, a room beside it, a landing across, two rooms at the street with a bath between them.
+// w: how wide; L, R: how deep on the left and the right (cells); m: where left meets right; b: the bath's left wall; hall: the right wall of the bedroom on the ground floor; bk: the right wall of the bike room
+function small(k, { w, L, R, m, b, hall, bk, blue }) {
+  const P = pen(k), { out, W, run, stairNarrow, wall, door, win, band, piece, block, room, roof } = P, o = { thick: OUT, look: lap(blue ? (k ? '#5f8fb4' : '#8f9698') : '#e9e4c9') }, st = w - 14, step = L !== R, bed = (x, y, flip) => piece('bed_twin_made', x, y - 13.6, 2, flip ? { flip } : {}), desk = (x, y, w = 48) => piece('desk_task', x, y - 4.8, 2, { w, d: 24 }), red = { look: { color: blue ? '#8a3b2f' : '#3f5a4c' } };
+  if (step) { wall('S', 0, L, m, L, o); wall('step', m, L, m, R, o); wall('S2', m, R, w, R, o); } else wall('S', 0, L, w, L, o);
+  wall('E', w, R, w, 0, o); wall('N', w, 0, 0, 0, o); wall('W', 0, 0, 0, L, o); const SR = step ? W.S2 : W.S;
+  wall('stW', st, 0, st, 20.4); stairNarrow(st + 6.85, 19.8);
+  if (k) { if (step) { band(W.S, 0, 9, L + w / 2 + 2.7, 3); band(SR, 0, 9, 0, R + w / 2 + 2.7); } else band(W.S, 0, 9, L + w / 2 + 2.6); }
+  win(W.N, st + 4, st + 10, k === 2 ? 40 : 70, k === 2 ? 92 : 98, 1, []);
+  if (k === 0) {
+    wall('biS', 0, 16, bk, 16); if (bk < 14) wall('baN', bk, 16, 14, 16); wall('biE', bk, 0, bk, 16); wall('baE', 14, 16, 14, 30); wall('b1N', 0, 30, hall, 30); wall('b1E', hall, 30, hall, L);
+    door(W.biE, [bk, 12.7], 32, [bk, 10], [bk + 6, 12.7]); door(W.baE, [14, 20.4], 32, [14, 17.6], [20, 20.4]); door(W.b1E, [hall, 38.6], 32, [hall, 41.3], [hall - 6, 38.6]); door(W.E, [w, 23.2], 34, [w, 26.2], [w - 6, 23.2]);
+    for (let q = 0; q < (blue ? 4 : 3); q++) piece('bike', 1 + q * 3.5, 0.9, 0, { w: 18 }); block('Washer', st - 9.7, 0.8, 27, 30, 38); block('Dryer', st - 5.1, 0.8, 27, 30, 38);
+    piece('shower_sq', 0.7, 23.6, 2); piece('wc_tank', 7.7, 24.95, 2); piece('sink_single', 7.2, 16.45, 0, { w: 24, d: 18 });
+    bed(0.8, L, true); desk(hall - 8.6, L); run('closet', -1, [[A, 30.375], [11.6, 30.375]].reverse());
+    win(W.W, L - 12, L - 5, 30, 84, 1); win(W.S, 5, 15, 30, 84, 2); win(W.W, 20, 24, 56, 84, 0, []); win(W.W, 4, 10, 56, 84, 0, []); win(W.N, st - 8, st - 3, 48, 84, 0, []);
+    room(8, L - 3, 'Bedroom 1', 'Bedroom'); room(11, 23, 'Bath 1', 'Bath'); room(3, 14.6, 'Bikes', 'Storage');
+    if (blue) {
+      wall('stuW', 26, 28, 26, R); wall('stuN', 26, 28, w, 28); door(W.stuW, [26, 36], 32, [26, 33.4], [32, 36]);
+      door(W.S, [22, L], 36, [19, L], [22, L - 6], red); door(W.S, [30.2, L], 36, [27.2, L], [30.2, L - 6], red); win(W.S, 34.4, 38.8, 30, 84, 0); win(W.E, 46, 52.8, 30, 84, 1); win(W.E, 31, 39, 30, 84, 1);
+      piece('desk_task', w - 5.8, 28.8, 1, { w: 48 }); piece('desk_task', w - 5.8, 37.4, 1, { w: 48 }); piece('bookcase', 26.4, 42, 3, { w: 36 }); block('Coat hooks and shelf', 18.5, 43, 30, 8, 72, 3);
+      room(21, 24, 'Hall', 'Corridor'); room(30, 46, 'Study room', 'Study');
+      block('Path', 19.5, 55, 30, 222, 0); block('Path', 27.7, 55, 30, 222, 0); block('Path to the alley', 41, 21, 180, 27, 0); block('Parking off the alley', 26, -50, 270, 220, 0); piece('car_sedan', 37, -49, 1); piece('car_suv', 37, -32, 1);
+      piece('dine_rect8', -12, -26, 0, { name: 'Garden table' }); piece('tree_maple', -29, -69, 0, { w: 210, d: 210 }); piece('tree_flowering', -28, 72, 0, { w: 114, d: 114 }); piece('tree_round', 44, 62, 0, { w: 150, d: 150 }); for (const x of [2, 7, 12]) piece('shrub', x, 55.4, 0, { w: 28, d: 28 });
+    } else {
+      door(SR, [24.6, R], 36, [21.6, R], [24.6, R - 6], red); win(SR, 28.6, 34.8, 30, 84, 1); win(W.E, R - 8, R - 1.4, 30, 84, 0); win(W.E, 31, 39, 30, 84, 1);
+      piece('desk_task', w - 5.8, 30, 1, { w: 48 }); piece('desk_task', w - 5.8, 39, 1, { w: 48 }); block('Coat hooks and shelf', hall + 0.5, 44.6, 36, 8, 72, 3);
+      room(24, 26, 'Hall and study', 'Study');
+      block('Path', 22.1, 58, 30, 176, 0); block('Path to the garden', 37.4, -32, 30, 348, 0); block('Parking off the alley', -15, -152.6, 390, 240, 0); piece('car_sedan', -11, -146, 0); piece('car_pickup', 3, -152, 0, {}); piece('car_suv', 18, -146, 0); piece('car_hatch', 33, -145, 0);
+      piece('dine_rect8', -8, -30, 0, { name: 'Garden table' }); piece('tree_oak', -16, -110, 0, { w: 330, d: 330 }); piece('tree_flowering', 16, -44, 0, { w: 110, d: 110 }); piece('tree_round', 30, 62, 0, { w: 120, d: 120 }); for (const x of [2, 7, 12]) piece('shrub', x, 62.4, 0, { w: 28, d: 28 });
+    }
+  }
+  if (k) {      // the street side is the same on both upper floors
+    win(W.S, m / 2 - 6, m / 2 + 6, k === 1 ? 18 : 30, k === 1 ? 90 : 92, 2); if (blue) win(W.S, m + 2.4, m + 12, k === 1 ? 18 : 30, k === 1 ? 90 : 92, 2); else win(SR, m + 1.6, m + 8, k === 1 ? 18 : 30, k === 1 ? 90 : 92, 1);
+    win(SR, w - 5.8, w - 1.2, k === 1 ? 18 : 30, k === 1 ? 90 : 92, 0); win(W.E, R - 7.8, R - 1.2, k === 1 ? 18 : 30, k === 1 ? 90 : 92, 0);
+  }
+  if (k === 1) {
+    const x = st - 10, a = (x - 0.375 - A) * 6, at = (y) => a + (y - A) * 6; wall('wcW', x, 0, x, 11); wall('wcS', x, 11, st, 11); door(W.wcS, [st - 3.4, 11], 30, [st - 0.8, 11], [st - 3.4, 17]);
+    piece('wc_tank', x + 0.45, 6.2, 3); piece('sink_pedestal', st - 5, 0.8, 0); win(W.N, st - 6, st - 2, 54, 90, 0, []);
+    run('base', -1, [[x - 0.375, A], [A, A], [A, 30.6]], { fit: [{ k: 'sink', at: at(12), w: 33 }, { k: 'gap', at: at(20), w: 30.5 }, { k: 'gap', at: at(27.4), w: 37 }], look: WOOD }); run('upper', -1, [[x - 0.6, A], [A, A], [A, 7.6]], { look: WOOD }); run('upper', -1, [[A, 17.2], [A, 22.8]], { z: 66, h: 24, look: WOOD });
+    piece('range', 0.8, 17.5, 3); piece('fridge', 0.8, 24.5, 3); win(W.W, 8, 16, 44, 84, 1); win(W.W, 34, 42, 30, 90, 1); win(W.W, 45, 53, 30, 90, 1); win(W.E, 24, 32, 30, 90, 1);
+    piece('dine_rect6', blue ? 12 : 12.9, blue ? 19 : 21, 1); piece('dresser', 0.8, 38, 3, { name: 'Screen on a low cabinet' }); piece('rug', 5, 36, 0, { w: 84, d: 96 }); piece('coffee', 9, 40, 1); piece('sofa', 18, 37, 1, { w: 84 }); piece('desk_task', w - 5.8, 34, 1, { w: 48 });
+    room(16, 34, 'Living, dining and kitchen', 'Living'); room(st - 5, 8, 'WC', 'Toilets');
+  }
+  if (k === 2) {
+    const c = b + 14; wall('aS', 0, 20, st, 20); wall('hS', 0, 26, w, 26); wall('baW', b, 26, b, 40.5); wall('baE', c, 26, c, 40.5); wall('baS', b, 40.5, c, 40.5); wall('mid', m, 40.5, m, L === R ? L : R);
+    door(W.aS, [blue ? 18 : 13.8, 20], 32, [blue ? 15 : 10.8, 20], [blue ? 18 : 13.8, 14]); door(W.hS, [3.7, 26], 32, [1, 26], [3.7, 32]); door(W.hS, [w - 3.7, 26], 32, [w - 1, 26], [w - 3.7, 32]); door(W.hS, [b + 3.6, 26], 30, [b + 1, 26], [b + 3.6, 32]);
+    win(W.W, 4, 12, 30, 90, 1); win(W.N, blue ? 6 : 9, blue ? 13 : 19, 30, 90, blue ? 1 : 2); win(W.W, 21, 25, 40, 90, 0); win(W.W, L - 12, L - 4, 30, 90, 1); win(W.E, 28, 34, 40, 90, 0);
+    // the back room
+    if (blue) { piece('bed_full_made', 0.8, 5, 3); piece('nightstand', 0.8, 1.2, 3); piece('desk_task', 17.5, 0.8, 0, { w: 48 }); } else { piece('bed_twin_made', 0.8, 0.9, 0); piece('nightstand', 7.5, 0.8); piece('desk_task', 13.2, 0.8, 0, { w: 48 }); }
+    run('closet', 1, [[st - 0.375, 12.1], [st - 0.375, 19.5]]);
+    // the bath between the two front rooms
+    piece('shower_sq', b + 0.5, 34.1, 2); piece('wc_tank', b + 7.9, 35.4, 2); piece('sink_single', c - 4.5, 26.6, 0, { w: 24, d: 18 });
+    // left
+    run('closet', 1, [[b - 0.375, 26.8], [b - 0.375, blue ? 36 : 38]]); bed(0.8, L, true); desk(11.3, L); if (!blue) piece('bookcase', m - 2.4, 42, 1, { w: 24 });
+    // right
+    run('closet', -1, [[c + 0.375, 26.8], [c + 0.375, blue ? 36 : 38]]);
+    bed(w - 7.3, R); desk(m + 0.6, R, blue ? 48 : 42);
+    room(9, 16, 'Bedroom 2', 'Bedroom'); room(10, 42, 'Bedroom 3', 'Bedroom'); room(w - 9, 42, 'Bedroom 4', 'Bedroom'); room(b + 9, 30, 'Bath 2', 'Bath'); room(b + 7, 23, 'Landing', 'Corridor');
+    const e = OUT / 12;
+    if (blue) { roof('back', { dir: 'x', rake: 16, x: -e, y: -e, w: w + 2 * e, d: 20 + e }); roof('left', { dir: 'y', x: -e, y: 11.2, w: 20 + e, d: L + e - 11.2 }); roof('right', { dir: 'y', x: 20, y: 11.2, w: 20 + e, d: L + e - 11.2 }); }
+    else { roof('cross', { dir: 'x', rake: 16, x: -e, y: -e, w: w + 2 * e, d: 30 + e }); roof('front', { dir: 'y', x: -e, y: 18, w: m + 2 * e, d: L - 18 + e }); roof('small', { dir: 'y', x: m - e, y: 18, w: w - m + 2 * e, d: R - 18 + e }); }
+  }
+  return out;
+}
+
+export const floor = (house, k) => ({ blue, cream, 'blue-small': (q) => small(q, { w: 40, L: 54, R: 54, m: 20, b: 13, hall: 18, bk: 16, blue: true }), 'cream-small': (q) => small(q, { w: 36, L: 61, R: 57, m: 20, b: 11, hall: 20, bk: 12, blue: false }) })[house](k);

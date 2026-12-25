@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two student houses</title>
-<meta name="claude:search" content="Two made-up student houses drawn in Stroom on real empty lots near Ohio State University in Columbus. Each has 3 floors, 4 bedrooms and gable roofs: one blue, one cream. Turn each house, open it floor by floor, and see plans, room sizes and what the checks found.">
+<meta name="claude:search" content="Two made-up student houses, each in two sizes, drawn in Stroom on real empty lots near Ohio State University in Columbus. Each has 3 floors, 4 bedrooms and gable roofs: one blue, one cream. Turn each house, open it floor by floor, and see plans, room sizes and what the checks found.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#17191b);--ink:light-dark(#1d2226,#eceeec);--soft:light-dark(#565e64,#a9b0b3);--line:light-dark(#d3d5d1,#363b3f);--paper:#ecebe7}
@@ -20,6 +20,9 @@ header{padding:36px 0 32px}header p{margin-top:14px}
 .turn{display:flex;gap:8px;margin-top:10px}
 button{font:600 16px/1 "Instrument Sans",system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:6px;border:1.5px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a{color:inherit;text-underline-offset:3px}
+.cmp{overflow-x:auto;margin-top:26px}table{border-collapse:collapse;width:100%;max-width:820px;font-size:16px;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--soft);font-size:15px;padding-bottom:8px}
+th,td{text-align:right;padding:9px 0 9px 14px;border-top:1px solid var(--line);font-weight:400;vertical-align:bottom}th:first-child{text-align:left;padding-left:0}thead th{color:var(--soft);font-size:14px;border:0;line-height:1.25}tbody th{font-weight:600}.lim>*{border-top:2px solid var(--ink)}
 .txt>*+*{margin-top:14px}.addr{color:var(--soft)}
 .fl{margin-top:44px}.fl .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0}
 .fl p{margin-top:6px}
@@ -29,19 +32,28 @@ dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
 dt{color:var(--soft)}dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lot{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center}.lot .txt{align-self:center}
 .lot .pic{max-width:560px}
+@media(max-width:560px){table{font-size:14px}thead th{font-size:12.5px}th,td{padding-left:8px}}
 footer{border-top:1px solid var(--line);padding:36px 0 56px}ul{padding-left:1.1em;margin:14px 0 0}li{max-width:70ch;margin-bottom:.5em}
 .cr{font-size:14px;color:var(--soft);margin-top:22px}
 @media(max-width:760px){.top,.lot,.fl .two{grid-template-columns:minmax(0,1fr)}.txt h2{margin-top:0}.plan img{max-height:none}}
 </style></head><body>
-<header><div class="w"><h1>Two student houses</h1><p>Both are made-up designs, drawn on two real lots near Ohio State University in Columbus that the county lists as vacant. Each has three floors, four bedrooms and gable roofs, and every wall, window, roof and chair is a real part of a Stroom drawing.</p></div></header>
+<header><div class="w"><h1>Two student houses, in two sizes</h1><p>All four are made-up designs, drawn on two real lots near Ohio State University in Columbus that the county lists as vacant. Each has three floors, four bedrooms and gable roofs, and every wall, window, roof and chair is a real part of a Stroom drawing.</p><p>The large ones may be too big for their lots, so each now has a small version. The small ones have no carport, fewer baths and tighter rooms.</p>
+<div class="cmp"><table><caption>Floor area is measured to the outside of the walls, all three floors</caption><thead><tr><th scope="col">House</th><th scope="col">Floor area, sq ft</th><th scope="col">Share of lot area</th><th scope="col">Lot covered</th><th scope="col">Roof top, ft</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#blue-small">Small blue</a></th><td>1,716</td><td>0.40</td><td>13%</td><td>32.3</td></tr>
+<tr><th scope="row"><a href="#cream-small">Small cream</a></th><td>1,698</td><td>0.40</td><td>13%</td><td>34.4</td></tr>
+<tr><th scope="row"><a href="#blue">Large blue</a></th><td>3,593</td><td>0.83</td><td>28%</td><td>35.6</td></tr>
+<tr><th scope="row"><a href="#cream">Large cream</a></th><td>2,907</td><td>0.68</td><td>23%</td><td>38.3</td></tr>
+<tr class="lim"><th scope="row">Possible limit</th><td></td><td>0.40</td><td>25%</td><td>35</td></tr></tbody></table></div>
+<p class="addr">The limits are not confirmed. See <a href="#checked">what was checked</a>.</p></div></header>
 <main id="main"></main>
-<footer><div class="w"><h2>What was checked, and what was not</h2>
+<footer><div class="w"><h2 id="checked">What was checked, and what was not</h2>
 <ul>
-<li>Stroom’s drawing checks found no clashes on any of the six floors, and every upper wall now stands on a wall below. One small remark is left: low June sun reaches a bed in the blue house for about 20 minutes around waking time.</li>
+<li>Stroom’s drawing checks found no clashes on any of the twelve floors, and every upper wall stands on a wall below. One small remark is left: low June sun reaches a bed in the large blue house for about 20 minutes around waking time.</li>
 <li>With Stroom’s optional clearance and code advice turned on, one remark is left for each stair. The steps are 7.5 inches high, and the 7 inch limit it names does not apply inside houses. Ohio’s house code allows steps up to 8¼ inches. This is advice from a drawing tool, not a code check.</li>
-<li><strong>The houses may well be too big for their lots.</strong> The city’s map puts the blue lot in district AR4 and the cream lot in R2F. The text of the zoning code could not be opened. Search results say that floor area may be at most 0.40 of the lot there. The blue house has 0.80 and the cream house 0.65. If that number is right, neither could be built without special permission.</li>
-<li>Search results also say that a house may cover at most 25% of its lot. The blue house covers about 27% and the cream house about 22%.</li>
-<li>Both lots are in a 35 foot height district. The highest point of the roof is about 35.6 feet up on the blue house and 38.3 feet on the cream one. How the city measures a pitched roof was not read, so this is neither a pass nor a fail.</li>
+<li><strong>The small houses are drawn to a limit that is not confirmed.</strong> The city’s map puts the blue lot in district AR4 and the cream lot in R2F. The text of the zoning code could not be opened. Search results say that floor area may be at most 0.40 of the lot, and that a house may cover at most 25% of it. The blue lot’s overlay carries its own mark, FAR1, and its number was not found.</li>
+<li>If those numbers are right, the two small houses are just inside them, and neither large house could be built without special permission.</li>
+<li>Both lots are in a 35 foot height district. The roof tops are worked out from the drawing, from the ground floor up. How the city measures a pitched roof was not read, so none of the heights is a pass or a fail.</li>
+<li>Yards, planting and how many unrelated students may share a house were not looked up.</li>
 <li>The blue lot is also in the New Indianola historic district, so a new house there would go through a design review.</li>
 <li>Fire safety, structure and cost have not been checked at all.</li>
 <li>The lot lines come from the county’s tax map, not a survey. That map shows both lots as vacant, but nobody has been there to look.</li>
@@ -50,23 +62,36 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px}ul{padding-left:1.1e
 </ul>
 <p class="cr">Room sizes are inside the walls, in square feet. Zoning map: City of Columbus. Lot and building maps: Franklin County, Franklin County Auditor, © OpenStreetMap contributors.</p></div></footer>
 <script>{
-const H=[{k:'blue',t:'The blue house',a:'318 Chittenden Avenue',s:'3,456 sq ft on three floors, including the carport',
+const Z={"blue-small": [[1100, 1451], [1082, 1414], [1082, 1414], [1190, 1512]], "cream-small": [[972, 1572], [896, 1424], [896, 1424], [1200, 1427]], "blue": [[1100, 1000], [1100, 1086], [1100, 1036], [1200, 1196]], "cream": [[1100, 1551], [1012, 1517], [1094, 1535], [1200, 1520]]};
+const H=[{k:'blue-small',c:'blue',t:'The small blue house',a:'318 Chittenden Avenue',s:'1,716 sq ft on three floors, about half the large one',
+p:['Two front gables and two red doors, like the large one, on a house about 21 feet wide.','Four bedrooms share two baths and a toilet by the kitchen. The red door on the right opens straight into the study room.'],
+f:[['Arrive','One bedroom at the street with a bath beside it, a study room for two, four bikes, a washer and a dryer.',[['Hall',228],['Bedroom 1',108],['Study room',91],['Bikes',64],['Bath 1',49]]],
+['Share','One room to cook, eat and sit in, with a table for six and a sofa by the front windows. The counter still turns the corner.',[['Living, dining and kitchen',513],['WC',28]]],
+['Sleep','Three bedrooms around a landing. Each has a closet and a desk. The back one has a bed for two.',[['Bedroom 2',130],['Landing',130],['Bedroom 3',116],['Bedroom 4',116],['Bath 2',49]]]],
+l:['The lot is about 52 by 83 feet (4,326 sq ft). The small house covers 13% of it and leaves a much bigger garden.','Two cars park off the alley. None goes under the house.'],n:'North is up. The street is at the bottom.'},
+{k:'cream-small',c:'cream',t:'The small cream house',a:'121 West Norwich Avenue',s:'1,698 sq ft on three floors, a little over half the large one',
+p:['Two gables face the street, one standing two feet further forward. The green door is tucked beside it.','It is about 19 feet wide. Four bedrooms share two baths and a toilet by the kitchen.'],
+f:[['Arrive','A large bedroom at the street, a bath, three bikes, a washer and a dryer. Two desks stand by the window in the hall.',[['Hall and study',281],['Bedroom 1',155],['Bath 1',49],['Bikes',48]]],
+['Share','Kitchen at the back, a table for six in the middle, and a sofa and a desk towards the street.',[['Living, dining and kitchen',506],['WC',28]]],
+['Sleep','Three single bedrooms around a landing, each with a closet and a desk by a window.',[['Bedroom 3',144],['Landing',124],['Bedroom 2',110],['Bedroom 4',107],['Bath 2',49]]]],
+l:['The lot is about 35 by 121 feet (4,270 sq ft). The small house covers 13% of it.','Four cars, parked tightly, fit off the alley. The open map draws a driveway across the lot today, and a neighbour’s garage seems to cross the line slightly at the back corner.'],n:'North is down on these plans. The street is at the bottom.'},
+{k:'blue',c:'blue',t:'The large blue house',a:'318 Chittenden Avenue',s:'3,593 sq ft on three floors, including the carport',
 p:['Two front gables and a ridge that crosses behind them, blue boards over a grey ground floor, white bands and windows that turn the corner.','Every bedroom has its own bath. Friends come in by the red door on the left. The one on the right opens straight into the study room.'],
-f:[['Arrive','A car under the house, five bikes, two washers and two dryers, lockers for suitcases, and a study room by the street.',[['Hall',390],['Study room',225],['Carport',198],['Bikes',147],['Laundry',114],['Lockers and suitcases',45],['WC',33]],1000],
-['Share','One big room to cook, eat and sit in, with a table for eight. The kitchen counter turns a corner towards the table, and the pantry shelves run round three walls. The quiet study has a door that closes.',[['Living, dining and kitchen',858],['Quiet study',147],['Pantry',84],['WC',63]],1086],
-['Sleep','Four bedrooms, four baths, and a closet and a desk by a window for everyone. In the two front rooms the closet turns the corner in one piece.',[['Bedroom 3',207],['Bedroom 4',207],['Landing',169],['Bedroom 1',154],['Bedroom 2',154],['Bath 4',81],['Bath 3',77],['Bath 1',52],['Bath 2',52]],1036]],
-l:['The lot is about 52 by 83 feet (4,326 sq ft). The county lists it as vacant residential land and its map shows no building on it.','I picked it because it has a street in front and an alley down the side, so cars can come in at the back. The house covers a little over a quarter of the lot. One car fits under the house and two off the alley.'],n:'North is up. The street is at the bottom.',lh:1196},
-{k:'cream',t:'The cream house',a:'121 West Norwich Avenue',s:'2,781 sq ft on three floors, including the carport',
+f:[['Arrive','A car under the house, five bikes, two washers and two dryers, lockers for suitcases, and a study room by the street.',[['Hall',390],['Study room',225],['Carport',198],['Bikes',147],['Laundry',114],['Lockers and suitcases',45],['WC',33]]],
+['Share','One big room to cook, eat and sit in, with a table for eight. The kitchen counter turns a corner towards the table, and the pantry shelves run round three walls. The quiet study has a door that closes.',[['Living, dining and kitchen',858],['Quiet study',147],['Pantry',84],['WC',63]]],
+['Sleep','Four bedrooms, four baths, and a closet and a desk by a window for everyone. In the two front rooms the closet turns the corner in one piece.',[['Bedroom 3',207],['Bedroom 4',207],['Landing',169],['Bedroom 1',154],['Bedroom 2',154],['Bath 4',81],['Bath 3',77],['Bath 1',52],['Bath 2',52]]]],
+l:['The lot is about 52 by 83 feet (4,326 sq ft). The county lists it as vacant residential land and its map shows no building on it.','I picked it because it has a street in front and an alley down the side, so cars can come in at the back. The house covers a little over a quarter of the lot. One car fits under the house and two off the alley.'],n:'North is up. The street is at the bottom.'},
+{k:'cream',c:'cream',t:'The large cream house',a:'121 West Norwich Avenue',s:'2,907 sq ft on three floors, including the carport',
 p:['A narrower house for a narrower lot. Two gables face the street, one standing further forward with the carport under it.','One bedroom is on the ground floor beside a full bath, away from the others.'],
-f:[['Arrive','The first bedroom with a wide closet, its bath, a small study room, four bikes, a washer and a dryer, and a car under the house.',[['Hall',273],['Carport',219],['Bedroom 1',188],['Bath 1',80],['Bikes',78],['Study room',70],['Laundry',20]],1551],
-['Share','Kitchen at the back, with one long counter that turns the corner, a table for eight in the middle, sofas at the street. A round table by the corner window is for cards or homework.',[['Living, dining and kitchen',847],['WC',44],['Pantry',36]],1517],
-['Sleep','Three bedrooms, each with a closet, around a landing with two more desks. The smallest bedroom has a single bed.',[['Landing and study',296],['Bedroom 4',198],['Bedroom 2',180],['Bedroom 3',110],['Bath 3',80],['Bath 2',63]],1535]],
-l:['The lot is about 35 by 121 feet (4,270 sq ft). The county lists it as vacant residential land with no building of its own. The open map draws a driveway across it today, and a neighbour’s garage seems to cross the line slightly at the back corner.','I picked it because it is the usual long, narrow lot of this neighbourhood, with an alley behind. The house covers about a fifth of it. One car fits under the house and four, parked tightly, off the alley.'],n:'North is down on these plans. The street is at the bottom.',lh:1520}];
-const w={blue:[1100, 1100, 1100],cream:[1100, 1012, 1094]};
-document.getElementById('main').innerHTML=H.map(h=>`<section class="house ${h.k}" aria-label="${h.t}"><div class="w"><div class="top"><div><div class="pic see"><img src="img/${h.k}-3d-1.webp" width="1200" height="1174" alt="${h.t} from corner 1 of 4"></div><div class="turn"><button data-d="-1">← Turn</button><button data-d="1">Turn →</button></div></div>
+f:[['Arrive','The first bedroom with a wide closet, its bath, a small study room, four bikes, a washer and a dryer, and a car under the house.',[['Hall',273],['Carport',219],['Bedroom 1',188],['Bath 1',80],['Bikes',78],['Study room',70],['Laundry',20]]],
+['Share','Kitchen at the back, with one long counter that turns the corner, a table for eight in the middle, sofas at the street. A round table by the corner window is for cards or homework.',[['Living, dining and kitchen',847],['WC',44],['Pantry',36]]],
+['Sleep','Three bedrooms, each with a closet, around a landing with two more desks. The smallest bedroom has a single bed.',[['Landing and study',296],['Bedroom 4',198],['Bedroom 2',180],['Bedroom 3',110],['Bath 3',80],['Bath 2',63]]]],
+l:['The lot is about 35 by 121 feet (4,270 sq ft). The county lists it as vacant residential land with no building of its own. The open map draws a driveway across it today, and a neighbour’s garage seems to cross the line slightly at the back corner.','I picked it because it is the usual long, narrow lot of this neighbourhood, with an alley behind. The house covers about a fifth of it. One car fits under the house and four, parked tightly, off the alley.'],n:'North is down on these plans. The street is at the bottom.'}];
+document.getElementById('main').innerHTML=H.map(h=>`<section id="${h.k}" class="house ${h.c}" aria-label="${h.t}"><div class="w"><div class="top"><div><div class="pic see"><img src="img/${h.k}-3d-1.webp" width="1200" height="1174" alt="${h.t} from corner 1 of 4"></div><div class="turn"><button data-d="-1">← Turn</button><button data-d="1">Turn →</button></div></div>
 <div class="txt"><h2>${h.t}</h2><p class="addr">${h.a}, Columbus, Ohio<br>${h.s}</p>${h.p.map(x=>`<p>${x}</p>`).join('')}</div></div>
-${h.f.map(([t,d,r,ph],i)=>`<div class="fl"><h3>Floor ${i+1}: ${t}</h3><p>${d}</p><div class="two"><div class="pic"><img loading="lazy" src="img/${h.k}-open-${i+1}.webp" width="1200" height="981" alt="${h.t} cut open at floor ${i+1}"></div><div class="pic plan"><img loading="lazy" src="img/${h.k}-plan-${i+1}.webp" width="${w[h.k][i]}" height="${ph}" alt="Plan of floor ${i+1}: ${r.map(x=>x[0]).join(', ')}"></div></div><dl>${r.map(([n,a])=>`<div><dt>${n}</dt><dd>${a}</dd></div>`).join('')}</dl></div>`).join('')}
-<div class="lot"><div class="pic"><img loading="lazy" src="img/${h.k}-lot.webp" width="1200" height="${h.lh}" alt="The ground floor drawn on its lot, with parking, trees and the neighbouring buildings"></div><div class="txt"><h3>The lot</h3>${h.l.map(x=>`<p>${x}</p>`).join('')}<p class="addr">${h.n}</p></div></div></div></section>`).join('');
+${h.f.map(([t,d,r],i)=>`<div class="fl"><h3>Floor ${i+1}: ${t}</h3><p>${d}</p><div class="two"><div class="pic"><img loading="lazy" src="img/${h.k}-open-${i+1}.webp" width="1200" height="981" alt="${h.t} cut open at floor ${i+1}"></div><div class="pic plan"><img loading="lazy" src="img/${h.k}-plan-${i+1}.webp" width="${Z[h.k][i][0]}" height="${Z[h.k][i][1]}" alt="Plan of floor ${i+1}: ${r.map(x=>x[0]).join(', ')}"></div></div><dl>${r.map(([n,a])=>`<div><dt>${n}</dt><dd>${a}</dd></div>`).join('')}</dl></div>`).join('')}
+<div class="lot"><div class="pic"><img loading="lazy" src="img/${h.k}-lot.webp" width="${Z[h.k][3][0]}" height="${Z[h.k][3][1]}" alt="The ground floor drawn on its lot, with parking, trees and the neighbouring buildings"></div><div class="txt"><h3>The lot</h3>${h.l.map(x=>`<p>${x}</p>`).join('')}<p class="addr">${h.n}</p></div></div></div></section>`).join('');
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 document.querySelectorAll('.house').forEach((e,i)=>{const h=H[i],see=e.querySelector('.see'),im=see.firstElementChild;let t=0,x0=null;
 const go=d=>{t=(t+d+4)%4;im.src=`img/${h.k}-3d-${t+1}.webp`;im.alt=`${h.t} from corner ${t+1} of 4`};
 e.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.d));

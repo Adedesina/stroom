@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · smaller versions of the two student houses
+- Each student house near Ohio State now has a small version on the same lot: 1,716 sq ft for the blue one and 1,698 for the cream one, against 3,593 and 2,907. They still have three floors, four bedrooms, gable roofs, laundry, bikes and a shared kitchen floor. They gave up the carport, two baths (blue) or one (cream), and some space in every room.
+- They are drawn to 0.40 of the lot's area, a limit seen only in search results. The zoning code itself has not been read, so this is not a zoning check.
+- No clashes on any of the six new floors. The optional advice has one remark for each stair, about a limit that does not apply inside houses.
+- The floor areas of the large houses are now measured to the outside of the walls. They were measured to the middle of the walls before, which made them look about 4% smaller.
+
 ## Not released yet · two student houses near Ohio State
 - Two benchmarks on real lots in Columbus, Ohio that the county lists as vacant: a blue house and a cream house. Each has three floors, four bedrooms and gable roofs that cross. They have study rooms, a shared kitchen and living floor, laundry, bikes and parking off the alley.
 - Everything is made from Stroom's own walls, openings, roofs, siding, stairs and furniture, written by a script. The saved drawings, the lots, the pictures and a page are in `docs/houses/student-houses`.

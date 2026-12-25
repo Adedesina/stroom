@@ -31,10 +31,23 @@ Which of these holds on Chittenden Ave is not known: its overlay carries its own
 | | Blue | Cream |
 |---|---|---|
 | Lot (county map, not a survey) | 4,326 sq ft | 4,270 sq ft |
-| Floor area drawn, carport included | 3,456 sq ft, 0.80 of the lot | 2,781 sq ft, 0.65 of the lot |
+| Floor area drawn, carport included | 3,593 sq ft, 0.83 of the lot | 2,907 sq ft, 0.68 of the lot |
 | Floor area at 0.40 | about 1,730 sq ft | about 1,710 sq ft |
 
-**If 0.40 is right for these lots, both houses are much too big to be built without a variance.** The blue house covers about 27% of its lot and the cream house about 22%, close to the 25%. The top of the roof is about 35.6 ft up on the blue house and 38.3 ft on the cream one; how the city measures that was not read. Both have more than two places to park.
+**If 0.40 is right for these lots, both houses are much too big to be built without a variance.** The blue house covers about 28% of its lot and the cream house about 23%, close to the 25%. The top of the roof is about 35.6 ft up on the blue house and 38.3 ft on the cream one; how the city measures that was not read. Both have more than two places to park.
+
+Areas are measured to the outside of the walls.
+
+## The smaller versions (25 Dec 2026)
+
+| | Small blue | Small cream |
+|---|---|---|
+| Floor area drawn | 1,716 sq ft, 0.397 of the lot | 1,698 sq ft, 0.398 of the lot |
+| Lot covered | 13% | 13% |
+| Top of the roof, above the ground floor | about 32.3 ft | about 34.4 ft |
+| Parking off the alley | 2 | 4 |
+
+They are drawn to the 0.40 and 25% above, which are still only leads from search results. This is not a zoning check.
 
 ## Not found or not looked at
 - The text of chapters 3325, 3332 and 3312: `www.columbus.gov`, `library.municode.com` and `columbus.legistar.com` turn programs away. A person can open them in a browser.
