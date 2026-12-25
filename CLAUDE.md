@@ -4,6 +4,12 @@ A constraint-aware, version-controlled 2.5D residential space-planning engine.
 Thesis: **every wall knows why it is where it is.** Walls form rooms, furniture names rooms and
 tests them, and every move is an event you can scrub, fork and compare.
 
+## HARD RULE (owner, 22 December 2026). Never compromised
+**Use only what the editor can do. If the editor cannot do it, build that ability into the editor first, then use it.**
+- Benchmarks, examples and demos are made in Stroom by real pointer and keyboard, from real elements. No scripts placing parts, no pictures rendered outside the app shown as progress.
+- A wall is a wall, a window a window, a column a column. Never a block or an extrusion standing in for one.
+- Not possible yet? Leave the gap, name it, and build the ability.
+
 ## The three questions at the front of every exchange (owner, 2026-12-15)
 1. **How can we make it better?** End every piece of work with one concrete improvement idea.
 2. **Does something already do this?** If an existing repo or library achieves the goal, use it.

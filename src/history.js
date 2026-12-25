@@ -1,5 +1,6 @@
 // Spatial Git: branches of ops. State at any step = replay. Editing the past forks.
 import { baseState, applyOp, rid } from './model.js';
+import { shapeSentences } from './shapes.js';
 
 // v2: projects on a real site. A v1 project (the made-up test shell) is left where it is in storage, untouched;
 // only its site lookup is carried over, so a site you found is not lost.
@@ -136,16 +137,18 @@ export async function copies() {
 }
 export async function dropCopy(key) { try { localStorage.removeItem(key); } catch (e) { /* blocked */ } try { await tx('readwrite', (s) => s.delete(key)); } catch (e) { /* no database */ } }
 // Open a version in place of the saved one. The saved one is put aside as a copy first; if that fails, nothing changes.
+// a drawing nothing was drawn in yet, with no name and no site: there is nothing in it to keep
+const nothing = (text) => { try { const p = JSON.parse(text), B = Object.values(p.branches); return !p.name && !p.compartments?.site?.ops?.length && !p.compartments?.site?.data && B.length === 1 && !B[0].ops.length && (p.levelOrder?.length ?? 1) < 2; } catch (e) { return false; } };
 export async function swapIn(text, key) {
-  const r = await newest(); if (r && r.text !== text && !(await keep(r.text, COPY + rid('t')))) return false;
+  const r = await newest(); if (r && r.text !== text && !nothing(r.text) && !(await keep(r.text, COPY + rid('t')))) return false;
   seen = stamp() || r?.rev || null; heard = null; last = null; const was = mine; mine = null; const p = JSON.parse(text); save(p); if (key || was) await dropCopy(key || was); return p;
 }
 // Leave this window's copy where it is and go back to the saved version.
 export async function leaveSplit() { mine = null; return load(); }
 export function loadOldSite() { try { const t = localStorage.getItem(OLD); const p = t && JSON.parse(t); return p && p.compartments && p.compartments.site || null; } catch (e) { return null; } }
 
-// Diff two analyses as plain sentences.
-export function diffSentences(A, B) {
+// Diff two analyses as plain sentences. sa, sb: the two states, for what no analysis knows about (the shapes).
+export function diffSentences(A, B, sa = null, sb = null) {
   const out = [];
   if (A.header !== B.header) out.push(`Unit changes from ${A.header} to ${B.header}.`);
   const ra = new Map(A.rooms.map((r) => [r.name, r])), rb = new Map(B.rooms.map((r) => [r.name, r]));
@@ -161,5 +164,6 @@ export function diffSentences(A, B) {
   const ea = Math.round(A.metrics.efficiency * 100), eb = Math.round(B.metrics.efficiency * 100);
   if (ea !== eb) out.push(`Efficiency ${ea}% to ${eb}%.`);
   if (A.metrics.newRisers !== B.metrics.newRisers) out.push(`New plumbing risers ${A.metrics.newRisers} to ${B.metrics.newRisers}.`);
+  out.push(...shapeSentences(sa?.shapes, sb?.shapes));
   return out.length ? out : ['No difference in rooms, checks or metrics.'];
 }

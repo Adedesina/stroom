@@ -7,7 +7,7 @@
 // Walls go out as extruded outlines with an axis, true arcs as arcs, openings as voids in their host with the door or window in them,
 // glass walls as an assembly of panes and members. Stroom measures in 6 in cells with y down the page; IFC here is in millimetres
 // with y up, so y changes sign (a flip of the page, not a mirror of the building). Checked by tests/ifc/verify.py with another library.
-import { wallT, wallHs, ringArea, CELL_IN, solveWalls } from './walls.js';
+import { wallT, wallHs, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
 import { frame, subPath } from './openings.js';
 import { DOOR_H, doorTop, shapedCut, wallPrisms, shapesOf } from './prisms.js';
 import { plate, mapped } from './loft.js';
@@ -19,6 +19,15 @@ import { escMesh } from './escalator.js';
 import { garageMesh, GARAGE } from './garage.js';
 import { RULES } from './rules.js';
 import { DRIVES } from './lifts.js';
+import { shapesOf as solidsOf, cutLevel, roomOver, slabHits, slabParts, sliceAt } from './carve.js';
+import { quantities } from './solids.js';
+import { raised, fillOf } from './built.js';
+import { common } from './csg.js';
+import { wordOf } from './shapes.js';
+import { framingOf } from './framing.js';
+import { madeOf } from './loads.js';
+import { frameOf, memberOf, nameOf, holds, propsOf } from './structure.js';
+import { gradeOf, secName, outlineOf, widthOf, depthOf, STEEL, isWood } from './sections.js';
 import { stairPlan, asRuns, flightProfile, railMesh, stairMesh } from './stairs.js';
 
 const MM = 152.4, IN = 25.4, C64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
@@ -34,6 +43,8 @@ export async function guid(key) {
 // has to be added to the drawing.
 export const projectKey = (p) => p.uid || (p.branches?.main?.created ? `begun-${p.branches.main.created}` : '');
 
+// what each kind of shape is written as: [class, in words, predefined type, its set of quantities]
+const AS = { mass: ['IfcBuildingElementProxy', 'a generic building element', 'ELEMENT', 'Qto_BuildingElementProxyQuantities'], floor: ['IfcSlab', 'a slab', 'FLOOR', 'Qto_SlabBaseQuantities'], roof: ['IfcSlab', 'a roof slab', 'ROOF', 'Qto_SlabBaseQuantities'], wall: ['IfcWall', 'a wall of its own shape', 'NOTDEFINED', 'Qto_WallBaseQuantities'], column: ['IfcColumn', 'a column', 'COLUMN', 'Qto_ColumnBaseQuantities'], beam: ['IfcBeam', 'a beam', 'BEAM', 'Qto_BeamBaseQuantities'], rail: ['IfcRailing', 'a railing', 'NOTDEFINED', 'Stroom_Quantities'], trim: ['IfcCovering', 'a covering', 'MOLDING', 'Stroom_Quantities'], planter: ['IfcFurniture', 'furniture', 'NOTDEFINED', 'Stroom_Quantities'], bench: ['IfcFurniture', 'furniture', 'NOTDEFINED', 'Stroom_Quantities'], panel: ['IfcPlate', 'a plate', 'NOTDEFINED', 'Qto_PlateBaseQuantities'] };
 // ---------- the plan: what goes, what is simplified, what stays ----------
 // level: { id, name, elev, slab, height, over } in inches · only: ids the person selected, or null for the whole level
 // above: how many other levels there are · stairs, lifts: how many this level has
@@ -58,15 +69,34 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const shafts = liftDoors.filter((g) => g.valid && has.has(g.wall)); for (const g of shafts) plan.opens.push({ g, as: has.get(g.wall).as === 'glass' ? 'gap' : 'hole', bare: true });
   const big = slabRings.filter((r) => Math.abs(ringArea(r)) > 0.01);
   if (!sel && big.length) plan.slab = big;
+  plan.cut = cutLevel(state, A.geo, level.height - level.over, { all: true }); const above = []; if (plan.cut?.fit) plan.opens = plan.opens.filter((o) => { if (o.bare || o.g.from) return true; const low = (o.low = sunk(plan, o.g)); if (!low || low.list.length) return true; above.push(o.g); return false; });
   const kind = (k) => plan.walls.filter((x) => (k === 'curtain' || k === 'glass' ? x.w.kind === k : x.as === k)), ids = (l) => l.map((x) => x.w?.id || x.g?.id || x.id), dn = plan.opens.filter((o) => !o.bare && o.g.kind === 'door'), wn = plan.opens.filter((o) => o.g.kind === 'window' && o.g.fill !== 'none'), on = plan.opens.filter((o) => o.g.fill === 'none');
   plan.n = { walls: plan.walls.length, doors: dn.length, wins: wn.length };
-  if (!plan.walls.length) { plan.stop = only ? 'Nothing you selected can go in an IFC file yet. Select at least one wall.' : 'There are no walls on this level yet.'; }
+  // shapes (carve.js): each body goes as what it is, with its joins and cuts made. A cut goes as an opening in each wall it goes through, and in the slab
+  const Q = solidsOf(state); plan.shapes = Q.bodies.filter((b) => b.mesh.t.length && (!sel || b.ids.some((i) => sel.has(i)))); plan.gone = [];
+  for (const { w, as } of [...plan.walls]) for (const id of plan.cut?.hits(w.id) || []) if (!memberOf(state, id)) plan.gone.push({ id, wall: w.id, as });
+  { const left = plan.slab && slabParts(state, plan.slab, -level.slab, 0); if (left && !left.length) { plan.slab = null; say(plan.out, 1, 'floor slab', 'a cut takes all of it away'); } }
+  // a wall under a roof is written as it is fitted to it, with its holes already made (carve.js)
+  plan.roofed = plan.walls.filter((x) => plan.cut?.fit?.own(x.w.id)); for (const { w, as } of plan.roofed) if (as !== 'glass') plan.ready.add(w.id);
+  const slabCut = plan.slab ? slabHits(state, plan.slab, -level.slab, 0) : []; for (const c of slabCut) plan.gone.push({ id: c.id, wall: 'slab', as: 'slab', mesh: c.mesh });
+  if (!plan.walls.length && !plan.shapes.length) { plan.stop = only ? 'Nothing you selected can go in an IFC file yet. Select at least one wall, shape, column or beam.' : 'There are no walls, shapes, columns or beams on this level yet.'; }
+  for (const [k, [, what_]] of Object.entries(AS)) { const L = plan.shapes.filter((b) => (b.as || 'mass') === k); say(plan.inFile, L.length, k === 'mass' ? 'solid shape' : `${wordOf({ as: k })} drawn as a shape`, `${what_}, with its volume. Curves are flat faces`, L.flatMap((b) => b.ids)); }
+  const real = plan.gone.filter((q) => q.as !== 'glass'), glassy = plan.gone.filter((q) => q.as === 'glass'), n = (L) => new Set(L.map((q) => q.id)).size, idsOf = (L) => [...new Set(L.map((q) => q.id))];
+  say(plan.inFile, n(real), 'cut', 'an opening in each wall and slab it goes through', idsOf(real)); say(plan.simpler, n(glassy), 'cut through glass', 'the glass wall is written whole, without this cut', idsOf(glassy));
+  for (const q of real) if (q.as !== 'slab' && ((F) => F.arc || F.spline)(frame(state.walls[q.wall]))) plan.ready.add(q.wall);
+  for (const w of Q.wrong) if (!sel || sel.has(w.id)) say(plan.out, 1, 'shape', `it cannot be made: ${w.say}`, [w.id]);
+
+  // columns and beams (framing.js): each joist is a beam of its own, as it is built. What is round a core goes as a covering
+  { const B = framingOf(state).bodies.filter((b) => b.mesh.t.length && !b.hide && (!sel || sel.has(b.id))); plan.members = B; const of = (f) => [...new Set(B.filter((b) => b.part === 'core' && f(b)).map((b) => b.id))], n = (f) => B.filter((b) => b.part === 'core' && f(b)).length, one = (r) => (b) => b.el.role === r, col = (b) => b.as === 'column', wrap = (b) => b.part === 'out';
+    const its = 'its section, what it is made of, its length and whether it carries'; say(plan.inFile, n(col), 'column', `written as a column: ${its}`, of(col)); say(plan.inFile, n(one('beam')), 'beam', `written as a beam: ${its}`, of(one('beam'))); say(plan.inFile, n(one('joist')), 'joist', 'each is a beam of its own', of(one('joist'))); say(plan.inFile, n(one('lintel')), 'lintel', 'written as a beam', of(one('lintel')));
+    say(plan.inFile, B.filter(wrap).length, 'casing round a column or beam', 'a covering of its own', [...new Set(B.filter(wrap).map((b) => b.id))]); const bars = B.filter((b) => b.part === 'core' && b.el.sec.mat === 'concrete' && b.el.sec.bars); say(plan.simpler, bars.length, 'concrete column or beam', 'its bars are in the file as numbers, not as solids', [...new Set(bars.map((b) => b.id))]); const poc = B.some((b) => b.as === 'beam' && b.part === 'core' && frameOf(state).of(b.id).some((l) => l.props.some((p) => p.k === 'wall'))); if (poc) plan.simpler.push({ n: 0, what: 'Beam ends in walls', why: 'the wall is written whole, without a pocket: the beam and the wall share that place', ids: [] });
+    if (B.length && plan.stop?.startsWith('There are no walls')) plan.stop = null; if (B.length && plan.stop?.startsWith('Nothing you selected')) plan.stop = null; }
 
   // in the file
   say(plan.inFile, kind('wall').length, 'solid wall', 'thickness, height and line', ids(kind('wall'))); say(plan.inFile, kind('curtain').length, 'curtain wall', 'glass, mullions and transoms', ids(kind('curtain')));
   say(plan.inFile, kind('glass').length, 'glass wall', 'written as a curtain wall', ids(kind('glass'))); say(plan.inFile, kind('guard').length, 'guard', 'written as a railing', ids(kind('guard')));
   say(plan.inFile, dn.filter((o) => o.as === 'hole').length, 'door', 'in a hole in its wall', ids(dn.filter((o) => o.as === 'hole'))); say(plan.inFile, wn.filter((o) => o.as === 'hole').length, 'window', 'in a hole in its wall', ids(wn.filter((o) => o.as === 'hole')));
-  const up = [...wn, ...on].filter((o) => o.g.from), tall = [...wn, ...on].filter((o) => !o.g.from && o.g.head > level.height + 0.05); say(plan.inFile, up.length, 'opening from a level below', `the part that comes up through this level's walls. The rest is in the file of ${[...new Set(up.map((o) => o.g.from.name))].join(', ')}`, ids(up)); say(plan.simpler, tall.length, 'tall opening', 'the part on this level. What goes on above the floor is in the file of the next level', ids(tall));
+  const up = [...wn, ...on].filter((o) => o.g.from), tall = [...wn, ...on].filter((o) => !o.g.from && o.g.head > level.height + 0.05 && !plan.cut?.fit?.taller(o.g.wall)); say(plan.inFile, up.length, 'opening from a level below', `the part that comes up through this level's walls. The rest is in the file of ${[...new Set(up.map((o) => o.g.from.name))].join(', ')}`, ids(up)); say(plan.simpler, tall.length, 'tall opening', 'the part on this level. What goes on above the floor is in the file of the next level', ids(tall));
   say(plan.inFile, on.length, 'opening', 'nothing in it: a hole in its wall, with its true outline', ids(on));
   const pt = plan.opens.filter((o) => o.as === 'part'); say(plan.inFile, pt.length, 'door in glass', 'a part of its glass wall', ids(pt));
   if (plan.slab) say(plan.inFile, 1, 'floor slab', 'the slab this level stands on, with its openings');
@@ -78,15 +108,16 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const din = wn.filter((o) => inGlassDoor(A, o.g)); say(plan.inFile, din.length, 'door in an arch or window', 'an object of its own, in the same hole as its glass', ids(din));
   const cutF = plan.opens.filter((o) => o.g.form?.ok && o.g.form.o.outs?.length); say(plan.simpler, cutF.length, 'opening with more than one outline', 'the hole runs between its outlines as drawn. Curves are flat faces, at most 0.05 in off', ids(cutF));
   for (const { g } of cutF) if (((F) => F.arc || F.spline)(frame(state.walls[g.wall]))) plan.ready.add(g.wall);
-  say(plan.simpler, plan.ready.size, 'curved wall with such an opening', 'written with its holes already made, in flat faces. Its openings are in the file, but moving one there does not move the hole', [...plan.ready]);
+  { const under = new Set(plan.roofed.map((x) => x.w.id)), made = 'written with its holes already made, in flat faces. Its openings are in the file, but moving one there does not move the hole', L = [...plan.ready].filter((i) => !under.has(i)), solid = plan.roofed.filter((x) => x.as !== 'glass').map((x) => x.w.id); say(plan.simpler, L.length, 'curved wall with such an opening or cut', made, L); say(plan.simpler, solid.length, 'wall fitted to the roof over it', made, solid); }
   say(plan.inFile, plan.solids.length, 'solid on a wall', 'a generic building element: its true shape in flat faces', ids(plan.solids)); say(plan.out, notMade.length, 'solid on a wall', 'its shape cannot be made', ids(notMade));
   say(plan.simpler, kind('guard').length, 'guard', 'a plain solid panel, as Stroom draws it');
   say(plan.simpler, spl.length, 'free curve', `short straight lines, up to ${Math.max(0.1, Math.ceil(stray * 10) / 10).toFixed(1)} mm off the curve. Circular arcs stay true arcs`, ids(spl));
-  say(plan.simpler, kind('wall').length, 'solid wall', 'one layer, material "Unspecified": Stroom has no materials');
+  say(plan.simpler, kind('wall').filter((x) => !x.w?.made).length, 'solid wall', 'one layer, material "Unspecified": nobody said what it is made of');
 
   const thru = inGlass(plan.walls); if (thru.length) plan.simpler.push({ n: thru.length, what: 'wall or column in a glass wall', many: 'walls or columns in a glass wall', why: 'the glass runs on through, as drawn, so two solids share that place', ids: thru });
 
   // left out
+  say(plan.out, above.length, 'door or window', 'all of it stands above the roof over its wall', ids(above));
   say(plan.out, bad.length, 'door or window', 'does not fit on its wall', ids(bad)); say(plan.out, far.length, 'door or window', 'its wall is not in the file', ids(far)); say(plan.out, buried.length, 'wall', 'hidden inside another wall: no shape of its own to write', buried);
   say(plan.out, shafts.length, 'lift door', 'its hole in the wall is in the file');
   if (sel) {
@@ -110,14 +141,26 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   if (!uid) plan.simpler.push({ n: 0, what: 'Ids', why: 'this old drawing has no start date, so ids for the project, level and slab may match those of another such drawing', ids: [] });
   return plan;
 }
+// of a section's rings: the outer less what is hollow. And how far a beam reaches between two things that hold it, at most
+const area2 = (R) => Math.abs(R.reduce((a, r) => a + r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, 0));
+const longest = (l) => { const x = l.props.filter((p) => !p.bare).map((p) => p.x); return Math.max(...(x.length > 1 ? x.slice(1).map((q, i) => q - x[i]) : [l.x1 - l.x0])); };
 // the door that stands in a glazed opening, as the plan solved it
 const inGlassDoor = (A, g) => (g.fill === 'none' ? null : A.doors.find((d) => d.inside === g.id && d.valid) || null);
-export const lineOf = (o) => (o.n ? `${o.n} ${o.n === 1 ? o.what : o.many || (/^(door or window|door in glass|other wall on this level)$/.test(o.what) ? { 'door or window': 'doors or windows', 'door in glass': 'doors in glass', 'other wall on this level': 'other walls on this level' }[o.what] : o.what + 's')}` : o.what);
+// more than one of a thing: the noun takes the s, not what is said about it ("2 walls fitted to the roof over them")
+const manyOf = (t) => { const [, head, rest] = /^(.*?)( (?:in|on|of|with|from|through|drawn|fitted|over)\b.*)?$/.exec(t); return `${head.split(' or ').map((w) => `${w}s`).join(' or ')}${(rest || '').replace(/ as a shape$/, ' as shapes').replace(/ over it$/, ' over them')}`; };
+export const lineOf = (o) => (o.n ? `${o.n} ${o.n === 1 ? o.what : o.many || manyOf(o.what)}` : o.what);
 // how far the short straight pieces of a free curve stand off it, in cells: the middle of the longest, tightest piece, on the outer face
 function bendOff(w) { const { P, K } = splineOf(w), h = (w.thick ?? 4.5) / CELL_IN / 2; let m = 0; for (let i = 1; i < P.length; i++) { const L = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]), k = Math.max(Math.abs(K[i]), Math.abs(K[i - 1])); m = Math.max(m, (L * L * k * (1 + h * k)) / 8); } return m; }
 // solid walls that stand in the line of a glass wall: the glass is drawn, and written, right through them
 const inRing = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < ((r[j][0] - r[i][0]) * (p[1] - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 function inGlass(walls) { const hit = new Set(); for (const g of walls.filter((x) => x.as === 'glass')) { const F = frame(g.w), n = Math.max(2, Math.ceil(F.L * 2)); for (let i = 1; i < n; i++) { const p = F.at((F.L * i) / n).p; for (const x of walls) if (x.as !== 'glass' && !hit.has(x.w.id) && x.rings.some((r) => inRing(p, r))) hit.add(x.w.id); } } return [...hit]; }
+
+// A door or window that stands out of the roof over it: its leaf or its glass, less what is over the roof, as 3D shows it (inches). null: all of it is under the roof
+function sunk(plan, g) {
+  const fit = plan.cut?.fit, G = plan.A.geo.walls.get(g.wall), door = g.kind === 'door', o = door ? { s: g.s0, width: g.s1 - g.s0, sill: 0, head: DOOR_H * 12 } : plan.state.wins[g.id]; if (!fit?.own(g.wall) || !G || !o || o.fill === 'none' || (roomOver(plan.cut, G, o) ?? 0) > -0.05) return null;
+  const F = frame(G.w), k = 1.75 / CELL_IN / 2, all = door ? raised([[[g.s0, k], [g.s1, k], [g.s1, -k], [g.s0, -k]].map(([s, e]) => { const q = F.at(s); return [q.p[0] + q.n[0] * e, q.p[1] + q.n[1] * e]; })], 0, DOOR_H * 12).filter((m) => !m.say) : fillOf({ walls: new Map([[g.wall, { ...G, openings: G.openings.filter((q) => q.id === g.id) }]]) }, plan.level.height - plan.level.over, fit).map((p) => p.mesh);
+  return { list: all.map((m) => ({ id: 'pane', mesh: fit.piece(m, g.wall) })).filter((p) => p.mesh.t.length), to: ([a, b, z]) => [a / CELL_IN, b / CELL_IN, z] };
+}
 
 // ---------- the file ----------
 // onStep(done, total) is called as it goes and may be async; signal (an AbortSignal) stops it and nothing is returned
@@ -129,7 +172,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const api = new W.IfcAPI(); api.SetWasmPath(new URL('../vendor/web-ifc/', import.meta.url).pathname, true); await api.Init(undefined, true);
   const m = api.CreateModel({ schema: W.Schemas.IFC4, name: `${name}.ifc`, description: ['ViewDefinition [notYetAssigned]'], authors: [''], organizations: [''], authorization: '' });
   try {
-  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.lifts || []).length + (plan.escs || []).length + 1; let done = 0;
+  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.lifts || []).length + (plan.escs || []).length + (plan.shapes || []).length + (plan.members || []).length + 1; let done = 0;
   const step = async () => { done++; if (onStep) await onStep(done, total); if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
   const E = (cls, ...a) => { const o = new I[cls](...a); try { api.WriteLine(m, o); } catch (e) { throw new Error(`Could not write ${cls}: ${e.message}`); } return new W.Handle(o.expressID); };
   const L = (v) => new I.IfcLabel(v), T = (v) => (v ? new I.IfcText(v) : null), N = (v) => new I.IfcLengthMeasure(v), P = (v) => new I.IfcPositiveLengthMeasure(v), R = (v) => new I.IfcReal(v);
@@ -221,8 +264,9 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const n = (i) => new I.IfcPositiveInteger(i + 1); return E('IfcTriangulatedFaceSet', E('IfcCartesianPointList3D', v.map((p) => p.map((x) => N(Math.round(x * 1e4) / 1e4)))), null, new I.IfcBoolean(true), q.t.map(([i, j, k]) => (vol < 0 ? [n(i), n(k), n(j)] : [n(i), n(j), n(k)])), null);
   });
   // a wall with its holes already made: every piece the app itself shows of it. (Curved walls with a shaped cut: OpenCascade, which most IFC readers use, lost
-  // about one such cut in three when it was left to make it.)
-  const asBuilt = (x) => wallPrisms({ walls: new Map([[x.id, net.walls.get(x.id)]]) }, false, level.height - level.over).filter((q) => ['wall', 'sill', 'head'].includes(q.part)).flatMap((q) => {
+  // about one such cut in three when it was left to make it.) What the shapes cut out of it is out of it too.
+  const asBuilt = (x) => pieces0(x).map((m) => { const q = plan.cut?.changed(x.id) && plan.cut.piece(mapped(m, ([a, b, z]) => [a * CELL_IN, b * CELL_IN, z]), x.id); return q ? { v: q.v.map(([a, b, z]) => [a / CELL_IN, b / CELL_IN, z]), t: q.t } : m; }).filter((m) => m.t.length);
+  const pieces0 = (x) => wallPrisms({ walls: new Map([[x.id, net.walls.get(x.id)]]) }, false, level.height - level.over, plan.cut?.fit).filter((q) => ['wall', 'sill', 'head'].includes(q.part)).flatMap((q) => {
     if (q.mesh) return [mapped(q.mesh, (p) => [p[0], p[1], p[2] * 12])]; if (q.slices) return q.slices.map(({ ring: R4, z: [a0, b0, a1, b1] }) => { const v = [...R4.map((p, i) => [...p, [a0, a1, a1, a0][i] * 12]), ...R4.map((p, i) => [...p, [b0, b1, b1, b0][i] * 12])], t = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], ...[0, 1, 2, 3].flatMap((i) => { const n = (i + 1) % 4; return [[i, n, n + 4], [i, n + 4, i + 4]]; })].filter((T) => new Set(T.map((i) => v[i].join())).size === 3); return mapped({ v, t }, (p) => p); });
     return shapesOf(q.rings.filter((r) => Math.abs(ringArea(r)) > 1e-3)).map(({ outer, holes }) => { const m = plate(outer, holes, q.y0 * 12, q.y1 * 12); if (m.say) throw new Error(`Wall ${x.id}: ${m.say}`); return mapped(m, ([a, d, b]) => [a, b, d]); });
   });
@@ -241,7 +285,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const facts = async (key, h, id, qto, q, extra = {}) => {
     const val = (v) => (typeof v === 'number' ? R(v) : L(String(v))), props = Object.entries({ StroomId: id, StroomLevel: lv, ...extra }).map(([k, v]) => E('IfcPropertySingleValue', new I.IfcIdentifier(k), null, val(v), null));
     const ps = E('IfcPropertySet', await G(`${key}/pset`), null, L('Stroom_Source'), null, props); psets.push([`${key}/pset`, h, ps]);
-    if (!qto) return; const Q = Object.entries(q).map(([k, v]) => (k.endsWith('Area') ? E('IfcQuantityArea', L(k), null, null, new I.IfcAreaMeasure(v / 1e6), null) : E('IfcQuantityLength', L(k), null, null, N(v), null)));
+    if (!qto) return; const Q = Object.entries(q).map(([k, v]) => (k.endsWith('Volume') ? E('IfcQuantityVolume', L(k), null, null, new I.IfcVolumeMeasure(v / 1e9), null) : k.endsWith('Area') ? E('IfcQuantityArea', L(k), null, null, new I.IfcAreaMeasure(v / 1e6), null) : E('IfcQuantityLength', L(k), null, null, N(v), null)));
     psets.push([`${key}/qto`, h, E('IfcElementQuantity', await G(`${key}/qto`), null, L(qto), null, null, Q)]);
   };
   const std = async (cls, key, id, nm, f, rep, ...tail) => { const h = E(cls, await G(key), null, L(nm), null, null, f.h, rep, new I.IfcIdentifier(id), ...tail); made.push({ cls, id }); return h; };
@@ -256,24 +300,27 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const hSt = E('IfcBuildingStorey', await G(`${lv}/storey`), null, L(level.name), null, null, st.h, null, null, EL, N(elev));
   for (const [k, a, b] of [['project', hProj, hSite], ['site', hSite, hBld], ['building', hBld, hSt]]) E('IfcRelAggregates', await G(`${k}/contains`), null, null, null, a, [b]);
 
-  const clear = level.height - level.over, inStorey = [], mats = new Map(), usage = [], wallF = {}, wallH = {};
+  const clear = level.height - level.over, inStorey = [], mats = new Map(), usage = [], wallF = {}, wallH = {}, wallTop = {}, fit = plan.cut?.fit, topOf = (id, h) => (fit?.taller(id) ? Math.max(h, fit.top(id) * IN) : h);      // wallTop: as high as a roof takes it, at its highest
   const openRings = (g) => { for (const x of net.walls.values()) { const o = x.openings.find((q) => q.id === g.id); if (o) return o.rings.filter((r) => Math.abs(ringArea(r)) > 1e-3); } return []; };
-  const heights = (g) => { const h = wallH[g.wall], door = g.kind !== 'window'; return [door ? 0 : Math.min(h, g.sill * IN), Math.min(h, door ? doorTop(g) * 12 * IN : g.head * IN)]; };
+  const heights = (g) => { const h = wallTop[g.wall], door = g.kind !== 'window'; return [door ? 0 : Math.min(h, g.sill * IN), Math.min(h, door ? doorTop(g) * 12 * IN : g.head * IN)]; };
 
   // ---- walls ----
   for (const { w: x, rings, as } of plan.walls) {
-    const F = frame(x), h = Math.min(wallHs({ clearH: clear }, x), clear) * IN, t = wallT(x) * MM, a = F.at(0), key = `${lv}/wall/${x.id}`, f = place(st, w(a.p), wd(a.t), elev); wallF[x.id] = f; wallH[x.id] = h;
-    if (as === 'glass') { await glass(x, F, f, h, t, key); await step(); continue; }
+    const F = frame(x), h = Math.min(wallHs({ clearH: clear }, x), clear) * IN, t = wallT(x) * MM, a = F.at(0), key = `${lv}/wall/${x.id}`, f = place(st, w(a.p), wd(a.t), elev); wallF[x.id] = f; wallH[x.id] = h; wallTop[x.id] = topOf(x.id, h); const roofed = fit?.taller(x.id) ? { HighestPoint: wallTop[x.id] } : {};
+    if (as === 'glass') { await glass(x, F, f, wallTop[x.id], t, key, roofed); await step(); continue; }
     const body = rings.map((r) => solid(profile(refit(r), f), 0, h)), q = { Length: F.L * MM, Width: t, Height: h };
-    if (as === 'guard') { const hr = await std('IfcRailing', key, x.id, `Guard ${x.id}`, f, shape(body), I.IfcRailingTypeEnum.GUARDRAIL); f.wall = hr; inStorey.push(hr); await facts(key, hr, x.id, 'Qto_RailingBaseQuantities', { Length: F.L * MM }, { Thickness: t, Height: h }); await step(); continue; }
+    if (as === 'guard') { const hr = await std('IfcRailing', key, x.id, `Guard ${x.id}`, f, plan.ready.has(x.id) ? faceted(mesh(asBuilt(x), (p) => p, f, 0)) : shape(body), I.IfcRailingTypeEnum.GUARDRAIL); f.wall = hr; inStorey.push(hr); await facts(key, hr, x.id, 'Qto_RailingBaseQuantities', { Length: F.L * MM }, { Thickness: t, Height: h }); await step(); continue; }
     const ends = [w([x.x1, x.y1]), w([x.x2, x.y2])], ax = F.arc ? curve2([ends[0], w(F.at(F.L / 2).p), ends[1]], new Set([1]), f, false) : curve2(F.spline ? subPath(F, 0, F.L).map(w) : ends, new Set(), f, false);
     const hw = await std('IfcWall', key, x.id, `Wall ${x.id}`, f, plan.ready.has(x.id) ? faceted(mesh(asBuilt(x), (p) => p, f, 0), ax) : shape(body, ax), I.IfcWallTypeEnum[F.arc || F.spline ? 'NOTDEFINED' : 'SOLIDWALL']);
-    inStorey.push(hw); f.wall = hw; usage.push([key, hw, t]);
-    await facts(key, hw, x.id, 'Qto_WallBaseQuantities', q); await step();
+    inStorey.push(hw); f.wall = hw; usage.push([key, hw, t, madeOf(x)?.say && x.made ? madeOf(x).say : 'Unspecified']);
+    await facts(key, hw, x.id, 'Qto_WallBaseQuantities', q, roofed); await step();
   }
 
   // ---- a glass wall: the assembly carries the path and the sizes, its panes and members carry the geometry ----
-  async function glass(x, F, f, h, t, key) {
+  // under a roof each of them is fitted to it, as the wall is: at (cells, its outline in the plan) from z0 to z1 mm. null: nothing of it is left
+  async function glass(x, F, f, h, t, key, roofed) {
+    const own = fit?.own(x.id), geom = (at, z0, z1, plain) => { if (!own) return shape([plain()]); const M = raised([at], z0 / IN, z1 / IN).filter((m) => !m.say).map((m) => fit.piece(m, x.id)).filter((m) => m.t.length); return M.length ? faceted(mesh(M, ([a, b, z]) => [a / CELL_IN, b / CELL_IN, z], f, 0)) : null; };
+    const along = (a, b, k, flat) => { const n = !flat && (F.arc || F.spline) ? Math.max(2, Math.ceil((b - a) * 2)) : 1, Q = Array.from({ length: n + 1 }, (_, i) => F.at(a + ((b - a) * i) / n)), side = (e) => Q.map((q) => [q.p[0] + q.n[0] * k * e, q.p[1] + q.n[1] * k * e]); return [...side(1), ...side(-1).reverse()]; };
     const gl = plan.A.wins.filter((g) => g.virtual && g.wall === x.id).sort((a, b) => a.s0 - b.s0), parts = [], half = t / 2 / MM, here = () => place(f, f.o, f.d, elev);
     for (const [gi, g] of gl.entries()) {
       const n = g.panes.length, at = (i) => g.s0 + ((g.s1 - g.s0) * i) / n, mull = g.mullW || 0, tr = (g.transoms || []).map((v) => v * IN).filter((v) => v < h), th = Math.max(mull || 0.2, 0.15) * 0.25 * 12 * IN, thin = Math.min(half * 2 * 0.3, 0.25) / 2;      // th: half a transom, as Stroom draws it
@@ -281,30 +328,30 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
       for (let i = 0; i < n; i++) {
         const rows = [0, ...tr, h];
         for (let r = 0; r + 1 < rows.length; r++) {
-          const z0 = rows[r] + (r ? th : 0), z1 = rows[r + 1] - (r + 2 < rows.length ? th : 0), k = `${key}/glass/${gi}.${i}.${r}`, id = `${x.id}:glass:${gi}.${i}.${r}`; if (z1 - z0 < 0.5) continue;
-          const hp = await std('IfcPlate', k, id, `Glass ${id}`, here(), shape([solid(band(i, thin), z0, z1 - z0)]), I.IfcPlateTypeEnum.CURTAIN_PANEL); parts.push(hp);
+          const z0 = rows[r] + (r ? th : 0), z1 = rows[r + 1] - (r + 2 < rows.length ? th : 0), k = `${key}/glass/${gi}.${i}.${r}`, id = `${x.id}:glass:${gi}.${i}.${r}`; if (z1 - z0 < 0.5) continue; const rep = geom(along(at(i) + mull / 2, at(i + 1) - mull / 2, thin, flat), z0, z1, () => solid(band(i, thin), z0, z1 - z0)); if (!rep) continue;
+          const hp = await std('IfcPlate', k, id, `Glass ${id}`, here(), rep, I.IfcPlateTypeEnum.CURTAIN_PANEL); parts.push(hp);
           await facts(k, hp, id, null, null, { GlassThickness: thin * 2 * MM, ...(F.arc && !flat ? { GlassRadius: F.arc.R * MM } : {}) });
         }
-        for (const [r, z] of tr.entries()) { const k = `${key}/transom/${gi}.${i}.${r}`, id = `${x.id}:transom:${gi}.${i}.${r}`; parts.push(await std('IfcMember', k, id, `Transom ${id}`, here(), shape([solid(band(i, half * 0.7), z - th, th * 2)]), I.IfcMemberTypeEnum.MEMBER)); }
+        for (const [r, z] of tr.entries()) { const k = `${key}/transom/${gi}.${i}.${r}`, id = `${x.id}:transom:${gi}.${i}.${r}`, rep = geom(along(at(i) + mull / 2, at(i + 1) - mull / 2, half * 0.7, flat), z - th, z + th, () => solid(band(i, half * 0.7), z - th, th * 2)); if (rep) parts.push(await std('IfcMember', k, id, `Transom ${id}`, here(), rep, I.IfcMemberTypeEnum.MEMBER)); }
       }
       if (mull) for (let i = 0; i <= n; i++) {      // a mullion shared with the next wall is drawn once, by the wall Stroom gave it to, if that wall is in the file
         const q = F.at(at(i)), on = (o) => o.mullions?.some((p) => Math.hypot(p[0] - q.p[0], p[1] - q.p[1]) < 0.02); if (!on(g) && plan.walls.some((o) => o.w.id !== x.id && plan.A.wins.some((v) => v.virtual && v.wall === o.w.id && on(v)))) continue;
-        const k = `${key}/mullion/${gi}.${i}`, id = `${x.id}:mullion:${gi}.${i}`, u = mull / 2, c = (a, v) => w([q.p[0] + q.t[0] * a + q.n[0] * v, q.p[1] + q.t[1] * a + q.n[1] * v]);
-        parts.push(await std('IfcMember', k, id, `Mullion ${id}`, here(), shape([solid(profile([[c(-u, half), c(u, half), c(u, -half), c(-u, -half)], new Set()], f), 0, h)]), I.IfcMemberTypeEnum.MULLION));
+        const k = `${key}/mullion/${gi}.${i}`, id = `${x.id}:mullion:${gi}.${i}`, u = mull / 2, c = (a, v) => [q.p[0] + q.t[0] * a + q.n[0] * v, q.p[1] + q.t[1] * a + q.n[1] * v], post = [c(-u, half), c(u, half), c(u, -half), c(-u, -half)], rep = geom(post, 0, h, () => solid(profile([post.map(w), new Set()], f), 0, h));
+        if (rep) parts.push(await std('IfcMember', k, id, `Mullion ${id}`, here(), rep, I.IfcMemberTypeEnum.MULLION));
       }
     }
     // what is left of the wall beside its glass: the solid corner where it is mitred into another wall
     const rest = net.walls.get(x.id).rings.filter((q) => Math.abs(ringArea(q)) > 0.002).map((q) => { const c = q.reduce((a, p) => [a[0] + p[0] / q.length, a[1] + p[1] / q.length], [0, 0]), d = (p) => Math.hypot(p[0] - c[0], p[1] - c[1]); return { q, end: d([x.x1, x.y1]) <= d([x.x2, x.y2]) ? 'start' : 'end' }; });
-    for (const [i, { q, end }] of rest.entries()) { const j = rest.slice(0, i).filter((o) => o.end === end).length, n = `${end}${j || ''}`, k = `${key}/corner/${n}`, id = `${x.id}:corner:${n}`; parts.push(await std('IfcMember', k, id, `Corner ${id}`, here(), shape([solid(profile(refit(q), f), 0, h)]), I.IfcMemberTypeEnum.POST)); }
+    for (const [i, { q, end }] of rest.entries()) { const j = rest.slice(0, i).filter((o) => o.end === end).length, n = `${end}${j || ''}`, k = `${key}/corner/${n}`, id = `${x.id}:corner:${n}`, rep = geom(q, 0, h, () => solid(profile(refit(q), f), 0, h)); if (rep) parts.push(await std('IfcMember', k, id, `Corner ${id}`, here(), rep, I.IfcMemberTypeEnum.POST)); }
     // doors in the glass, and the solid panel over each
     for (const { g, bare } of plan.opens.filter((o) => o.g.wall === x.id)) {
       const [z0, z1] = heights(g), rs = openRings(g); if (!bare) parts.push(await leaf(g, f, z0, z1));
-      for (const [nm, a, b] of [['below', 0, z0], ['above', z1, h]]) if (b - a > 0.5) for (const [i, r] of rs.entries()) { const k = `${key}/${nm}/${g.id}${i || ''}`, id = `${x.id}:${nm}:${g.id}${i || ''}`; parts.push(await std('IfcPlate', k, id, `Panel ${nm} ${g.id}`, here(), shape([solid(profile(refit(r), f), a, b - a)]), I.IfcPlateTypeEnum.SHEET)); }
+      for (const [nm, a, b] of [['below', 0, z0], ['above', z1, h]]) if (b - a > 0.5) for (const [i, r] of rs.entries()) { const k = `${key}/${nm}/${g.id}${i || ''}`, id = `${x.id}:${nm}:${g.id}${i || ''}`, rep = geom(r, a, b, () => solid(profile(refit(r), f), a, b - a)); if (rep) parts.push(await std('IfcPlate', k, id, `Panel ${nm} ${g.id}`, here(), rep, I.IfcPlateTypeEnum.SHEET)); }
     }
     const hw = await std('IfcCurtainWall', key, x.id, `${x.kind === 'glass' ? 'Glass' : 'Curtain'} wall ${x.id}`, f, null, I.IfcCurtainWallTypeEnum.NOTDEFINED);
     if (!parts.length) throw new Error(`Glass wall ${x.id} has no glass to write`);
     E('IfcRelAggregates', await G(`${key}/parts`), null, null, null, hw, parts); inStorey.push(hw);
-    await facts(key, hw, x.id, 'Qto_CurtainWallQuantities', { Length: F.L * MM, Height: h, Width: t }, F.arc ? { PathRadius: F.arc.R * MM, SweepDegrees: Math.abs(F.arc.sweep) * 180 / Math.PI } : {});
+    await facts(key, hw, x.id, 'Qto_CurtainWallQuantities', { Length: F.L * MM, Height: wallH[x.id], Width: t }, { ...roofed, ...(F.arc ? { PathRadius: F.arc.R * MM, SweepDegrees: Math.abs(F.arc.sweep) * 180 / Math.PI } : {}) });
   }
 
   // ---- openings: a void in the host wall, and the door or window that fills it ----
@@ -317,7 +364,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const within_ = (g, h) => (g.kind === 'window' && shaped(g) && g.head * IN > h + 0.05 ? { ...g, head: h / IN, shape: { k: 'cut', v: clip(outline(g), 1, h / IN, -1) } } : g);
   // the parts of a glazed opening that has a frame, a depth of its own or a door in it, as meshes about its wall
   function filled(g, x) {
-    const F = frame(x), T = wallT(x) * CELL_IN, o = g.form?.o || { ...g, s: g.s0, s0: g.s0 }, d = inGlassDoor(plan.A, g), q = d ? { s: o.s + (d.s0 - g.s0), width: d.s1 - d.s0, head: g.door?.head ?? DOOR_H * 12 } : null, H = wallH[g.wall] / IN, [a, b] = [0, widthIn(o)], more = bendsAt(F, o, a, b);
+    const F = frame(x), T = wallT(x) * CELL_IN, o = g.form?.o || { ...g, s: g.s0, s0: g.s0 }, d = inGlassDoor(plan.A, g), q = d ? { s: o.s + (d.s0 - g.s0), width: d.s1 - d.s0, head: g.door?.head ?? DOOR_H * 12 } : null, H = wallTop[g.wall] / IN, [a, b] = [0, widthIn(o)], more = bendsAt(F, o, a, b);
     const parts = o.frame || q ? frameSolids(o.frame ? o : { ...o, frame: { edge: 0, bar: 2, depth: 4, posts: [], rails: [] } }, T, H, q, more) : paneOf(o, T, H, more).map((m) => ({ kind: 'pane', id: 'pane', mesh: m })), mine = (p) => ['door', 'leaf'].includes(p.kind) || /^light/.test(p.id);
     return { to: inWall(F, o, T), window: parts.filter((p) => !mine(p)), door: q ? parts.filter(mine) : [], d };
   }
@@ -328,11 +375,11 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const rep = own ? faceted(mesh(own.list.map((p) => p.mesh), own.to, f, z0)) : arch ? (bends(x) ? shape([skin(g, x, f, z0, half)], null, true) : shape([across(g, z0, z1, back, thin)])) : shape(pcs.map((q) => solid(profile(q, f), 0, z1 - z0))), atLeft = door && Math.hypot(...[0, 1].map((q) => w(g.hingeP)[q] - o[q])) < 1;
     const h = door ? await std('IfcDoor', key, g.id, `Door ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcDoorTypeEnum.DOOR, g.up ? (g.up === 'rollup' ? D.ROLLINGUP : D.USERDEFINED) : g.twin ? D.DOUBLE_DOOR_SINGLE_SWING : atLeft ? D.SINGLE_SWING_LEFT : D.SINGLE_SWING_RIGHT, g.up && g.up !== 'rollup' ? L(g.up === 'sectional' ? 'SECTIONAL_OVERHEAD' : 'SWING_UP') : null)
       : await std('IfcWindow', key, g.id, `Window ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcWindowTypeEnum.WINDOW, I.IfcWindowTypePartitioningEnum.SINGLE_PANEL, null);
-    await facts(key, h, g.id, door ? 'Qto_DoorBaseQuantities' : 'Qto_WindowBaseQuantities', { Width: len, Height: z1 - z0 }, { HostWall: g.wall, AlongWall: g.s0 * MM, ...(g.up ? { Opens: GARAGE[g.up], RoomOverIn: g.need.over, RoomBesideIn: g.need.side, RoomBehindIn: g.need.back } : door ? (own ? { InWindow: g.inside } : { Placeholder: 'Plain panel: Stroom has no door frame or leaf thickness' }) : { SillHeight: z0, HeadHeight: z1, ...(own && !door ? { Parts: own.list.map((p) => p.id).join(' ') } : {}), ...(g.from ? { PartOf: g.from.id, PartOfLevel: g.from.level } : {}) }) });
+    await facts(key, h, g.id, door ? 'Qto_DoorBaseQuantities' : 'Qto_WindowBaseQuantities', { Width: len, Height: z1 - z0 }, { HostWall: g.wall, AlongWall: g.s0 * MM, ...(g.up ? { Opens: GARAGE[g.up], RoomOverIn: g.need.over, RoomBesideIn: g.need.side, RoomBehindIn: g.need.back } : door ? (own && g.inside ? { InWindow: g.inside } : { Placeholder: 'Plain panel: Stroom has no door frame or leaf thickness' }) : { SillHeight: z0, HeadHeight: z1, ...(own && !door ? { Parts: own.list.map((p) => p.id).join(' ') } : {}), ...(g.from ? { PartOf: g.from.id, PartOfLevel: g.from.level } : {}) }) });
     return h;
   }
-  for (const { g: g0, as, bare } of plan.opens) {
-    const g = within_(g0, wallH[g0.wall]), [z0, z1] = heights(g), { o, d } = setOut(g), key = `${lv}/${bare ? 'liftdoor' : g.kind}/${g.id}`;
+  for (const { g: g0, as, bare, low } of plan.opens) {
+    const g = within_(g0, wallTop[g0.wall]), [z0, z1] = heights(g), { o, d } = setOut(g), key = `${lv}/${bare ? 'liftdoor' : g.kind}/${g.id}`;
     for (const [i, b] of [...(as === 'hole' ? [{ id: g.wall, s0: g.s0, s1: g.s1 }] : []), ...(g.also || [])].entries()) {
       const hb = wallF[b.id]?.wall; if (!hb) continue; const f = place(wallF[b.id], o, d, elev + z0), k = `${key}/opening${b.id === g.wall ? '' : '/' + b.id}`;
       const arch = g.kind === 'window' && shaped(g), hw = state.walls[b.id], far = arch && Math.hypot(...[0, 1].map((q) => w(frame(state.walls[g.wall]).at(g.s0).p)[q] - o[q])) > 1;
@@ -340,7 +387,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
       const cutter = fm ? faceted(mesh([solidCut], inWall(hF, fm.o, fm.T), f, z0)) : arch ? (bends(hw) ? shape([skin(g, hw, f, z0, wallT(hw) / 2 + 0.1)], null, true) : shape([across(g, z0, z1, far, (wallT(hw) + 0.2) * MM)])) : null;
       const op = await std('IfcOpeningElement', k, `${g.id}:opening${b.id === g.wall ? '' : ':' + b.id}`, `Opening ${g.id}`, f, made_ ? null : cutter || shape([solid(profile(strip(frame(state.walls[b.id]), b.s0, b.s1, wallT(state.walls[b.id]) / 2 + 0.1), f), 0, z1 - z0)]), I.IfcOpeningElementTypeEnum.OPENING);
       E('IfcRelVoidsElement', await G(`${k}/voids`), null, null, null, hb, op); if (i || bare || as !== 'hole' || g.fill === 'none') continue;
-      const full = g0.kind === 'window' && (g0.form || inGlassDoor(plan.A, g0)) ? filled(g0, state.walls[g.wall]) : null, h = await leaf(g, wallF[g.wall], z0, z1, full ? { list: full.window, to: full.to } : g.up ? { list: garageMesh(g).map((q) => ({ mesh: q })), to: (p) => [p[0], p[1]] } : null); E('IfcRelFillsElement', await G(`${key}/fills`), null, null, null, op, h); inStorey.push(h);
+      const full = g0.kind === 'window' && (g0.form || inGlassDoor(plan.A, g0)) ? filled(g0, state.walls[g.wall]) : null, h = await leaf(g, wallF[g.wall], z0, z1, low || (full ? { list: full.window, to: full.to } : g.up ? { list: garageMesh(g).map((q) => ({ mesh: q })), to: (p) => [p[0], p[1]] } : null)); E('IfcRelFillsElement', await G(`${key}/fills`), null, null, null, op, h); inStorey.push(h);
       if (full?.door.length) { const dh = (g0.door?.head ?? DOOR_H * 12) * IN, e = await leaf(full.d, wallF[g.wall], 0, dh, { list: full.door, to: full.to }); E('IfcRelFillsElement', await G(`${lv}/door/${full.d.id}/fills`), null, null, null, op, e); inStorey.push(e); }
     }
     await step();
@@ -353,10 +400,47 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     await facts(key, h, g.id, null, null, { HostWall: g.wall, Outlines: o.outs.length + 1 });
   }
 
+  // ---- shapes: each is a product of its own kind, in triangles; what a cut takes out is a void in its wall ----
+  const stairMats = new Map(), matOf = (k) => { if (!stairMats.has(k)) stairMats.set(k, E('IfcMaterial', L(k[0].toUpperCase() + k.slice(1)), null, L(k))); return stairMats.get(k); };
+  const inchTo = ([x, y, z]) => [x / CELL_IN, y / CELL_IN, z];
+  for (const b of plan.shapes) {
+    const [cls, , type, qto] = AS[b.as] || AS.mass, sh = state.shapes[b.id], q = quantities(b.mesh), key = `${lv}/shape/${b.id}`, c = [0, 1].map((k) => (q.box.lo[k] + q.box.hi[k]) / 2 / CELL_IN), f = place(st, w(c), [1, 0], elev), word = wordOf({ as: b.as });
+    const h = await std(cls, key, b.id, b.name || sh.name || `${word[0].toUpperCase()}${word.slice(1)} ${b.id}`, f, faceted(mesh([b.mesh], inchTo, f, 0)), I[`${cls}TypeEnum`][type]); inStorey.push(h);
+    const vol = q.volume * IN ** 3, area = q.footprint * IN * IN, up = q.height * IN; await facts(key, h, b.id, qto, qto === 'Qto_SlabBaseQuantities' ? { NetArea: area, NetVolume: vol } : { ...(cls === 'IfcWall' ? { Height: up } : {}), NetVolume: vol }, { Made: sh.make, Kind: b.as || 'mass', Height: up, FootprintArea: area / 1e6, ...(b.ids.length > 1 ? { JoinedFrom: b.ids.join(' ') } : {}) });
+    if (b.mat) E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, [h], matOf(b.mat)); await step();
+  }
+  // ---- columns, beams, joists and lintels: the real section run along the real line, as an extruded solid wherever it is one ----
+  const sets = new Map(), plainD = (n) => E('IfcAxis2Placement2D', pt(...n), null), secKey = (el) => JSON.stringify([el.sec, !!el.at]);
+  // the section with its middle top (a beam) or its middle (a column) at the origin, across to the right and up
+  const sectionOf = (el) => {
+    const s = el.sec, d = depthOf(s) * IN, b = widthOf(s) * IN, y = el.at ? 0 : -d / 2, at = plainD([0, y]), A = I.IfcProfileTypeEnum.AREA, nm = L(secName(s)), q = STEEL[s.name];
+    if (s.mat !== 'steel') return s.round ? E('IfcCircleProfileDef', A, nm, at, P(d / 2)) : E('IfcRectangleProfileDef', A, nm, at, P(b), P(d)); if (q.k === 'W') return E('IfcIShapeProfileDef', A, nm, at, P(b), P(d), P(q.tw * IN), P(q.tf * IN), null, null, null); if (q.k === 'HSS') return E('IfcRectangleHollowProfileDef', A, nm, at, P(b), P(d), P(q.t * IN), null, null);
+    const ring = outlineOf(s)[0].map(([u, v]) => pt(u * IN, v * IN + (el.at ? d / 2 : 0))); return E('IfcArbitraryClosedProfileDef', A, nm, E('IfcPolyline', [...ring, ring[0]]));
+  };
+  const setOf = (el) => { const k = secKey(el); if (!sets.has(k)) { const g = gradeOf(el.sec), M = E('IfcMaterial', L(g.name), null, L(isWood(el.sec) ? 'wood' : el.sec.mat)), p = sectionOf(el); sets.set(k, { p, set: E('IfcMaterialProfileSet', L(secName(el.sec)), null, [E('IfcMaterialProfile', L(secName(el.sec)), null, M, p, null, null)], null) }); } return sets.get(k); };
+  for (const b of plan.members || []) {
+    const el = b.el, i = +b.key.split(':')[1], col = b.as === 'column', l = col ? null : frameOf(state).of(b.id).find((q) => q.i === i), key = `${lv}/${col ? 'column' : 'beam'}/${b.id}${el.role === 'joist' ? `/${i}` : ''}${b.part === 'out' ? '/casing' : ''}`, tag = `${b.id}${el.role === 'joist' ? `:${i}` : ''}${b.part === 'out' ? ':casing' : ''}`, q = quantities(b.mesh), vol = q.volume * IN ** 3, g = ((el.turn || 0) * Math.PI) / 180, name_ = `${nameOf(state, b.id)}${el.role === 'joist' ? `, ${i + 1}` : ''}`;
+    const f = col ? place(st, w(el.at), wd([Math.cos(g), Math.sin(g)]), elev) : place(st, w([l.A[0] + (l.t[0] * l.x0) / CELL_IN, l.A[1] + (l.t[1] * l.x0) / CELL_IN]), wd(l.t), elev);
+    if (b.part === 'out') { const h = await std('IfcCovering', key, tag, `Casing of ${name_}`, f, faceted(mesh([b.mesh], inchTo, f, 0)), I.IfcCoveringTypeEnum.CLADDING); inStorey.push(h); await facts(key, h, tag, null, null, { Around: b.id, NetVolume: vol / 1e9 }); E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, [h], matOf(b.mat)); await step(); continue; }
+    const z0 = q.box.lo[2] * IN, L_ = col ? (q.box.hi[2] - q.box.lo[2]) * IN : (l.x1 - l.x0) * IN, M = setOf(el), sec = propsOf(el.sec), straight = Math.abs(q.volume - (L_ / IN) * area2(outlineOf(el.sec))) < 1e-4 * q.volume;
+    // a column cut to a sloped roof, or with a step for a higher beam, is no longer an even run of its section: that one goes in faces
+    const rep = !straight ? faceted(mesh([b.mesh], inchTo, f, 0)) : E('IfcProductDefinitionShape', null, null, [E('IfcShapeRepresentation', body, L('Body'), L('SweptSolid'), [col ? E('IfcExtrudedAreaSolid', M.p, E('IfcAxis2Placement3D', pt(0, 0, z0), null, null), dir(0, 0, 1), P(L_)) : E('IfcExtrudedAreaSolid', M.p, E('IfcAxis2Placement3D', pt(0, 0, l.top * IN), dir(1, 0, 0), dir(0, 1, 0)), dir(0, 0, 1), P(L_))])]);
+    const cls = col ? 'IfcColumn' : 'IfcBeam', h = await std(cls, key, tag, name_, f, rep, I[`${cls}TypeEnum`][{ joist: 'JOIST', lintel: 'LINTEL' }[el.role] || (col ? 'COLUMN' : 'BEAM')]); inStorey.push(h); const B = el.sec.bars || {}, bar = (k) => (B[k] ? `${B[k][0]} of size ${B[k][1]}` : 'none');
+    await facts(key, h, tag, `Qto_${col ? 'Column' : 'Beam'}BaseQuantities`, { Length: L_, CrossSectionArea: sec.A * IN * IN, NetVolume: vol }, { Section: secName(el.sec), Grade: gradeOf(el.sec).name, ...(el.sec.mat === 'concrete' ? { BarsBelow: bar('bot'), BarsAbove: bar('top'), ...(B.tie ? { Ties: `size ${B.tie[0]} every ${B.tie[1]} in` } : {}) } : {}), ...(el.sec.n > 1 ? { Plies: el.sec.n } : {}) });
+    psets.push([`${key}/common`, h, E('IfcPropertySet', await G(`${key}/common`), null, L(`Pset_${col ? 'Column' : 'Beam'}Common`), null, [E('IfcPropertySingleValue', new I.IfcIdentifier('LoadBearing'), null, new I.IfcBoolean(holds(el)), null), ...(col ? [] : [E('IfcPropertySingleValue', new I.IfcIdentifier('Span'), null, P(longest(l) * IN), null)])])]);
+    E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, [h], E('IfcMaterialProfileSetUsage', M.set, new I.IfcCardinalPointReference(col ? 5 : 8), null)); await step();
+  }
+  // the part of a cut that is near what it cuts, so that an opening does not reach across the building
+  const nearTo = (m, rings, z0, z1) => { const B = raised(rings, z0, z1).filter((q) => !q.say); if (B.length !== 1) return m; const r = common(m, B[0]); return r.say || !r.t.length ? m : r; };
+  const voidOf = async (q, host, m, f) => { const k = `${lv}/cut/${q.id}/${q.wall}`, id = `${q.id}:cut:${q.wall}`, o = await std('IfcOpeningElement', k, id, `Cut ${q.id}`, f, m && faceted(mesh([m], inchTo, f, 0)), I.IfcOpeningElementTypeEnum.OPENING); E('IfcRelVoidsElement', await G(`${k}/voids`), null, null, null, host, o); };
+  for (const q of plan.gone) if (q.as !== 'glass' && q.as !== 'slab') {
+    const x = state.walls[q.wall], F = frame(x), t = wallT(x) / 2 + 1, a = F.at(0), b = F.at(F.L), P = (p, s, n) => [p.p[0] + p.t[0] * s + p.n[0] * n, p.p[1] + p.t[1] * s + p.n[1] * n], c = plan.cut.cuts.find((k) => k.id === q.id);
+    await voidOf(q, wallF[q.wall].wall, plan.ready.has(q.wall) ? null : nearTo(c.mesh, [[P(a, -2 * t, -t), P(b, 2 * t, -t), P(b, 2 * t, t), P(a, -2 * t, t)]], -6, wallH[q.wall] / IN + 6), wallF[q.wall]);
+  }
+
   // ---- stairs: an IfcStair made of its flights (IfcStairFlight), landings (IfcSlab, LANDING) and railings (IfcRailing) ----
   // A flight is its true side view (treads, risers and a waist slab under them) pushed across its width; a stair of fixed shape
   // goes as the runs it is made of. A stair that goes round several times has no runs: its treads go as blocks, as the 3D view shows them.
-  const stairMats = new Map(), matOf = (k) => { if (!stairMats.has(k)) stairMats.set(k, E('IfcMaterial', L(k[0].toUpperCase() + k.slice(1)), null, L(k))); return stairMats.get(k); };
   for (const pl0 of plan.stairs || []) {
     const sst = state.stairs[pl0.id]; let pl = pl0;
     if (!pl.frames) { const r = asRuns(sst, pl.rise); if (r) pl = stairPlan({ ...sst, ...r, rail: { l: false, r: false } }, pl.rise); }
@@ -420,17 +504,19 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   if (plan.slab) {
     const d = level.slab * IN, f = place(st, [0, 0], [1, 0], elev), key = `${lv}/slab`;
     const hs = await std('IfcSlab', key, 'slab', `Slab of ${level.name}`, f, shape(faces(plan.slab, f).map((p) => solid(p, -d, d))), I.IfcSlabTypeEnum.FLOOR); inStorey.push(hs);
-    await facts(key, hs, 'slab', 'Qto_SlabBaseQuantities', { Depth: d, NetArea: Math.abs(plan.slab.reduce((a, r) => a + ringArea(r), 0)) * MM * MM });
+    const C = plan.gone.filter((q) => q.as === 'slab'), open = C.length ? intersect(union(C.flatMap((q) => sliceAt(q.mesh, -0.01))), plan.slab) : [], P = plan.slab.flat(), [x0, x1, y0, y1] = [0, 1].flatMap((k) => [Math.min(...P.map((p) => p[k])) - 2, Math.max(...P.map((p) => p[k])) + 2]);
+    for (const q of C) await voidOf(q, hs, nearTo(q.mesh, [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]], -level.slab - 6, 6), f);
+    await facts(key, hs, 'slab', 'Qto_SlabBaseQuantities', { Depth: d, NetArea: (Math.abs(plan.slab.reduce((a, r) => a + ringArea(r), 0)) - Math.abs(open.reduce((a, r) => a + ringArea(r), 0))) * MM * MM });
   }
 
   E('IfcRelContainedInSpatialStructure', await G(`${lv}/elements`), null, null, null, inStorey, hSt);
   for (const [k, h, p] of psets) E('IfcRelDefinesByProperties', await G(`${k}/rel`), null, null, null, [h], p);
-  for (const [k, h, t] of usage) {
-    if (!mats.has(t)) mats.set(t, E('IfcMaterialLayerSet', [E('IfcMaterialLayer', E('IfcMaterial', L('Unspecified'), null, null), new I.IfcNonNegativeLengthMeasure(t), null, null, null, null, null)], L(`Wall ${Math.round(t * 100) / 100} mm`), null));
-    E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(t), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
+  for (const [k, h, t, of] of usage) {
+    const mk = `${of}|${t}`; if (!mats.has(mk)) mats.set(mk, E('IfcMaterialLayerSet', [E('IfcMaterialLayer', E('IfcMaterial', L(of[0].toUpperCase() + of.slice(1)), null, null), new I.IfcNonNegativeLengthMeasure(t), null, null, null, null, null)], L(`Wall ${Math.round(t * 100) / 100} mm`), null));
+    E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(mk), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
-  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...(plan.stairs || []).map((p) => p.id), ...(plan.lifts || []).map((p) => p.id), ...(plan.escs || []).map((p) => p.id)].filter((id) => !there.has(id));
+  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...(plan.members || []).map((b) => `${b.id}${b.el.role === 'joist' ? `:${b.key.split(':')[1]}` : ''}${b.part === 'out' ? ':casing' : ''}`), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id), ...(plan.lifts || []).map((p) => p.id), ...(plan.escs || []).map((p) => p.id)].filter((id) => !there.has(id));
   if (lost.length) throw new Error(`${lost.length} of the promised elements did not get written (${lost.slice(0, 3).join(', ')})`);
   await step();
   // web-ifc 0.0.81 leaves the header's last field empty ($) where the standard wants text
