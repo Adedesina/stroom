@@ -13,7 +13,7 @@
 - **Walls can follow the grid.** Off until you ask: Structure, Grid, **Walls**, **Follow the grid**. Then the walls move, turn and curve with it, and corners stay shut. Click a wall to leave it out, or to let just that one follow. Doors and windows keep their place along their wall. Each level chooses for itself.
 - Walls you draw snap to the grid's lines and crossings.
 - **Curved beams.** On a bent or round grid, beams run straight from column to column or **Curved** along the line. A beam by itself has a **Curve** number. In 3D and in IFC they are true curves.
-- A curved beam twists as well as it bends, and that is counted. It has to be glued wood or a steel tube; for anything else it says it cannot be worked out. The joint that keeps its ends from rolling over is not checked, and the limits for twist are still to be checked against the printed codes.
+- A curved beam twists as well as it bends, and that is counted. It has to be glued wood or a steel tube; for anything else it says it cannot be worked out. The joint that keeps its ends from rolling over is not checked.
 - Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
 
 ## 25 Dec 2026 · Simulate: will it stand?
