@@ -1,6 +1,6 @@
 # Changelog
 
-## 25 Dec 2026 · plants and landscaping
+## Not released yet · plants and landscaping
 - **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. Names that botanists have not settled are there too, and say so. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.
 - **Its real sizes, beside a person.** Young, medium and full grown, and only the sizes a plant really has. A drawn picture, and *View in 3D* to walk round it, in any season. The drawing is as high and as wide as the plant says, from a 6-inch carpet to a 115 ft oak.
 - **Garden**, a new tool: Lawn, Bed, Paving, Gravel and the edge of your site. One click lays a bed along a wall, a walk from the middle of a door, or fills what is left. Every piece knows its size, what lies along its edges, what it is laid of and what grows on it.
@@ -20,7 +20,7 @@
 - On a sharp screen the panels could turn black while the 3D view moved. They no longer do.
 - Trees far from the house no longer slow the plan down, and a tree's crown over a door is no longer called a blocked door.
 
-## 25 Dec 2026 · stairs: drawn along any line, built from real parts
+## Not released yet · stairs: drawn along any line, built from real parts
 - **Free line**, in the Stairs tool: click along the way people walk, double-click at the top. The stair bends with it, may be wider at the foot, and is pulled into shape by its dots, in plan and in 3D, or by typing.
 - **Make**: Sculpted, On strings or Slab. Then change what you like: steps, side walls, underside, handrail, posts, lights. As before stays as before.
 - **See the detail** opens a page cut from the very same solids, with every size measured on the cut. Loads, bolts and reinforcement are not designed: the page says "Engineer to check".
@@ -80,14 +80,14 @@ Tight stairs, spirals, and walls under a stair:
 - The inner wall of a U stair turns its corner square, in plan and as a solid. It used to run aslant there.
 - **A wall can end under a stair.** Where a wall stands in a stair, its card now offers "End the wall under the stair". One tap, and the wall ends half an inch under the steps, whatever their shape: in plan, 3D, section, square on and in the IFC file. Move the stair away and the wall is whole again. Until you tap, nothing about the wall changes.
 
-## 25 Dec 2026 · Simulate: will it stand?
+## Not released yet · Simulate: will it stand?
 - A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
 - It says why in plain words: "It reaches 29 ft 6 in with nothing under it." Step through each thing that falls.
 - It offers what could go under it, already sized: beams with columns, a frame for a glass box, or a larger beam in place of one that gives way. It goes in when you tap it, and one step back takes it out.
 - Where you drew no joists, floors are taken as ordinary wood ones, which reach about 17 ft 6 in. For trusses, steel or concrete, set how far your floors reach.
 - When nothing falls it says so, and that this is not proof. It never says a building is safe: an engineer decides.
 
-## 25 Dec 2026 · columns and beams
+## Not released yet · columns and beams
 - A new tool, **Structure** (key B): columns, beams, rows of joists and lintels, each a thing of its own. Click one support and then the other for a beam. Drag across a room for joists and type how far apart. Pull an end past its support to hang it out. In 3D, pull the arrow under a beam to make it deeper.
 - A beam knows what holds each end and what rests on it. Move a column and its beams go along. Take one away and Stroom says which end has nothing under it.
 - Solid, built-up, glued and veneer wood; wide flanges, channels, angles and tubes with their real sizes; concrete with its bars. Bare, wrapped in boards, or inside an outline you drew. Only the part inside carries, and a beam can be there only for show.
@@ -111,7 +111,7 @@ Tight stairs, spirals, and walls under a stair:
 - What is still not counted or checked is listed in `docs/geometry/STRUCTURE.md`.
 - Knobs for things sold in fixed sizes now stop at those sizes, by hand and by the arrow keys.
 
-## 25 Dec 2026 · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
+## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
 - A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope its sides. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.
 
