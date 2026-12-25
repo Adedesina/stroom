@@ -3850,4 +3850,56 @@ def main():
             b.close()
     finally: srv.terminate()
     print(f'\n{good}/{n} passed'); sys.exit(0 if good == n else 1)
+GOODS_AT = """(L) => import('/src/goods.js').then((m) => { const G = Object.fromEntries(m.GOODS.map((g) => [g.id, g])); return L.map(([id, sym, x, y, rot, more]) => { const g = G[sym], [, w, d, h] = g.sizes[0]; return { t: 'addFurn', id, type: g.base, sym, x, y, rot: rot || 0, w, d, h, ...(more || {}) }; }); })"""
+def goods(a, L): a.ev('(o) => (__rg.commit({ t: "batch", ops: o, label: "Goods" }), 0)', a.ev(GOODS_AT, L)); a.w(300)
+def stands(a): return {q[0]: q[1:] for q in a.ev('__rg.A.furn.map((p) => [p.f.id, p.f.sym, +p.z.toFixed(2), p.host, +p.f.x.toFixed(2), +p.f.y.toFixed(2), p.f.rot])')}
+
+@test('GD01', 'Every product is light, whole, inside its own size, and says what it can stand on')
+def _(a):
+    a.reset()
+    q = a.ev("""import('/src/goods.js').then(async (m) => { const { CATALOG } = await import('/src/catalog.js'), { SYMBOLS } = await import('/src/symbolset.js'), bad = [], ids = new Set(); let most = 0, sum = 0, colors = 0;
+      for (const g of m.GOODS) { if (ids.has(g.id) || SYMBOLS[g.id] || CATALOG[g.id]) bad.push(`${g.id} twice`); ids.add(g.id); if (!CATALOG[g.base]) bad.push(`${g.id} base`); if (!['floor', 'top', 'any', 'wall', 'ceiling'].includes(g.sits || 'floor')) bad.push(`${g.id} sits`);
+        colors = Math.max(colors, Object.keys(g.colors).length); for (const [, w, d, h] of g.sizes) { const n = m.trianglesOf(g.id, w, d, h); most = Math.max(most, n); if (n > 1500) bad.push(`${g.id} heavy`); let lo = 1e9; for (const p of m.builtGood(g.id, w, d, h).parts) for (const [u, v, z] of m.meshOf(p).v) { lo = Math.min(lo, z); if (![u, v, z].every(Number.isFinite) || u < -0.8 || v < -0.8 || u > w + 0.8 || v > d + 0.8 || z < -0.8 || z > h + 0.8) { bad.push(`${g.id} out`); break; } } } sum += m.trianglesOf(g.id, ...g.sizes[0].slice(1)); }
+      const files = await Promise.all(['living', 'sleep', 'wet', 'small', 'public'].map((f) => fetch(`/src/goods/${f}.js`).then((r) => r.text()))), z = await new Response(new Blob([files.join('')]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+      return { n: m.GOODS.length, bad: [...new Set(bad)].slice(0, 8), most, mean: Math.round(sum / m.GOODS.length), kb: Math.round(z.byteLength / 1024), colors }; })""")
+    return q['n'] > 330 and not q['bad'] and q['kb'] < 90 and q['colors'] >= 3 and not a.errors, f'{q}'
+
+@test('GD02', 'A vase goes on a table, goes along when the table is moved or turned, and is told of when the table is taken away')
+def _(a):
+    a.reset(); goods(a, [['ta', 'table_trestle', 14, 12]]); a.tool('furniture'); a.p.fill('#shQ', 'tulips'); a.w(500); a.p.click('.pc[data-asset=vase_tulips]'); a.w(400)
+    c = a.at(4, 26); a.p.mouse.move(*c, steps=4); a.w(250); a.p.mouse.click(*c); a.w(300); none = len(stands(a)) == 1      # not on the floor
+    c = a.at(16, 14); a.p.mouse.move(*c, steps=4); a.w(250); a.p.mouse.click(*c); a.w(400); s = stands(a); v = next(k for k in s if k != 'ta'); on = s[v][1:3] == [30, 'ta']
+    a.ev("(__rg.commit({ t: 'moveFurn', id: 'ta', type: 'dining4', x: 20, y: 18, rot: 0 }), 0)"); a.w(250); m = stands(a); along = abs(m[v][3] - s[v][3] - 6) < 0.02 and abs(m[v][4] - s[v][4] - 6) < 0.02 and m[v][2] == 'ta'
+    a.ev("(__rg.studio.api.select(['ta']), 0)"); a.w(150); a.key('r'); a.w(250); t = stands(a); turned = t['ta'][5] == 1 and t[v][2] == 'ta' and t[v][5] == 1; a.key('Meta+z'); a.w(200); back = stands(a) == m
+    a.ev("(__rg.studio.api.furnSize('ta', 'h', 36), 0)"); a.w(200); high = stands(a)[v][1] == 36
+    a.ev("(__rg.commit({ t: 'delFurn', id: 'ta', type: 'dining4' }), 0)"); a.w(250); d = stands(a)[v]; told = a.ev("__rg.A.checks.filter((c) => c.rule === 'rests').map((c) => c.msg)")
+    return none and on and along and turned and back and high and d[1:3] == [0, None] and len(told) == 1 and not a.errors, f'floor refused {none}, on {on}, along {along}, turned {turned} {t}, undo {back}, higher {high}, table gone {d[1:3]} {told} {a.errors}'
+
+@test('GD03', 'A piece with three colors has three colors to change, each on its own; the next one is like it; all alike in one tap')
+def _(a):
+    a.reset(); goods(a, [['v1', 'chair_windsor_2', 6, 6], ['a1', 'vase_tulips', 12, 6], ['a2', 'vase_tulips', 20, 6]]); a.ev("(__rg.studio.api.select(['a1']), 0)"); a.w(400)
+    parts = a.p.eval_on_selector_all('.paints .pt', 'L => L.map((e) => e.dataset.part)'); base = a.ev("import('/src/goods.js').then((m) => m.looksOf(__rg.state.furn.a1))")
+    for p, m in zip(parts, ['navy', 'mustard', 'black']): a.p.click(f'.paints [data-part={p}]'); a.w(120); a.p.click(f'.palette [data-mat="{m}"]'); a.w(200); a.p.click(f'.paints [data-part={p}]'); a.w(120)
+    now = a.ev("import('/src/goods.js').then((m) => m.looksOf(__rg.state.furn.a1))"); three = list(now.values()) == ['navy', 'mustard', 'black'] and len(parts) == 3; other = a.ev("!__rg.state.furn.a2.look"); a.shot('GD03')
+    a.p.click('.looks [data-look=all]'); a.w(250); same = a.ev('JSON.stringify(__rg.state.furn.a1.look) === JSON.stringify(__rg.state.furn.a2.look)'); a.key('Meta+z'); a.w(200); undo = a.ev("!__rg.state.furn.a2.look && !!__rg.state.furn.a1.look")
+    a.key('3'); a.w(1500); in3 = a.ev("import('/src/goods.js').then((m) => m.goodSolids(__rg.A.furn.find((p) => p.f.id === 'a1')).map((q) => q.mat))")
+    return three and other and same and undo and set(in3) == {'navy', 'mustard', 'black'} and not a.errors, f'{base} to {now}; the other untouched {other}, all alike {same}, one step back {undo}, 3D {in3} {a.errors}'
+
+@test('GD04', 'In 3D a thing lands on what the pointer is on: a table, the floor, a wall; and a table is dragged with all that is on it')
+def _(a):
+    a.reset(); goods(a, [['ta', 'table_trestle', 14, 12], ['va', 'vase_tulips', 20, 14]]); a.key('3'); a.w(1500); a.ev("(document.querySelector('#bCut').click(), 0)"); a.w(900); at = lambda x, y, z: a.ev('(p) => __rg.studio.api.v3d.toClient(p)', [x * 6, y * 6, z])
+    def put(sym, x, y, z): a.ev('(s) => (__rg.studio.api.arm(s), 0)', sym); c = at(x, y, z); a.p.mouse.move(c[0] - 8, c[1] - 6); a.w(150); a.p.mouse.move(*c, steps=3); a.w(400); say = a.p.evaluate("[...document.querySelectorAll('.sh-num')].filter((e) => !e.hidden).map((e) => e.textContent).join()"); a.p.mouse.down(); a.p.mouse.up(); a.w(400); return say
+    s1 = put('books_stack', 16.5, 16, 30); s = stands(a); b = next(k for k, q in s.items() if q[0] == 'books_stack'); top = s[b][1:3] == [30, 'ta'] and 'trestle' in s1
+    n = len(s); s2 = put('books_stack', 6, 8, 0); no = len(stands(a)) == n; a.key('Escape')
+    s3 = put('chair_basic', 7, 9, 0); s = stands(a); c = next((q for q in s.values() if q[0] == 'chair_basic'), None); floor = bool(c) and c[1] == 0 and abs(c[3] + 1.5 - 7) < 1.6 and abs(c[4] + 1.6 - 9) < 1.6
+    s4 = put('clock_wall', 10, 1, 40); w = next((q for q in stands(a).values() if q[0] == 'clock_wall'), None); wall = bool(w) and 25 < w[1] < 45 and w[4] < 1.6 and w[5] == 0
+    was = stands(a); p, q = at(24, 14, 30), at(24, 22, 30); a.p.mouse.move(*p); a.p.mouse.down(); a.p.mouse.move(*q, steps=8); a.w(400); a.shot('GD04'); a.p.mouse.up(); a.w(500); now = stands(a); dy = now['ta'][4] - was['ta'][4]
+    along = dy > 3 and all(abs(now[k][4] - was[k][4] - dy) < 0.02 and now[k][1:3] == [30, 'ta'] for k in ('va', b)); a.key('Meta+z'); a.w(300); back = stands(a) == was
+    return top and no and floor and wall and along and back and not a.errors, f'on the table {top} "{s1}"; floor refused {no} "{s2}"; chair {c} "{s3}"; clock {w} "{s4}"; dragged {dy} along {along}, one step back {back} {a.errors}'
+
+@test('GD05', 'A drawing from before opens the same: the older pieces keep their look and size')
+def _(a):
+    a.reset(); a.ev("(__rg.commit({ t: 'batch', label: 'x', ops: [{ t: 'addFurn', id: 'o1', type: 'block', sym: 'chair_windsor', x: 6, y: 6, rot: 0 }, { t: 'addFurn', id: 'o2', type: 'sofa', x: 12, y: 6, rot: 0 }] }), 0)"); a.w(300)
+    q = a.ev("__rg.A.furn.map((p) => [p.f.id, p.def.name, p.win, p.din, p.z, p.art && p.art[0]])"); return q[0][5] not in (None, 'good') and q[1][4] == 0 and not a.errors, f'{q} {a.errors}'
+
 if __name__ == '__main__': main()

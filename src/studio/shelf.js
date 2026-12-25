@@ -8,15 +8,20 @@ import { icon } from './icons.js';
 import { picture } from './pic.js';
 import { ASSETS, ROOMS, search, shelf, star } from '../assets.js';
 import { fmtIn } from '../units.js';
+import { goodOf } from '../goods.js';
+import { goodPicture } from './goodpic.js';
 import { Flora } from './flora.js';
 // the engine's plain types that are drawn as a detailed piece already on the shelf: shown once
-const TWIN = new Set(['bed_queen', 'bed_twin', 'wardrobe', 'desk', 'toilet', 'vanity', 'shower', 'tub', 'dining4']);
+const TWIN = new Set(['bed_queen', 'bed_twin', 'wardrobe', 'desk', 'toilet', 'vanity', 'shower', 'tub', 'dining4',
+  // an older drawing of a product that is there in color (goods.js); drawings that have it keep it
+  'chair_windsor', 'chair_rocking', 'chair_slipper', 'stool_round', 'chair_wishbone', 'chair_shell', 'stool_bar', 'bed_bunk', 'desk_l', 'chair_task', 'sink_pedestal', 'tub_alcove']);
 // what a piece is, in the words of the chips, from the kinds the list already has
 export const GROUPS = [
-  ['Seating', ['Seating']], ['Beds', ['Beds']], ['Tables', ['Tables', 'Dining tables', 'Meeting tables', 'Desks']], ['Bath', ['Toilets', 'Sinks', 'Showers and tubs']],
-  ['Kitchen', ['Appliances', 'Counters']], ['Storage', ['Storage']], ['Trees', ['Trees']], ['Planting', ['Planting', 'Rugs']], ['Cars', ['Cars and bikes']], ['Lights', ['Lanterns']], ['Signs', ['Lift signs']],
+  ['Seating', ['Seating']], ['Beds', ['Beds']], ['Tables', ['Tables', 'Dining tables', 'Meeting tables', 'Desks']], ['Bath', ['Bath', 'Toilets', 'Sinks', 'Showers and tubs', 'Laundry']],
+  ['Kitchen', ['Kitchen', 'Appliances', 'Counters']], ['Storage', ['Storage']], ['Lights', ['Lighting', 'Lanterns']], ['Decor', ['Decor', 'On the table', 'Plants in pots']], ['On the wall', ['Wall']], ['Rugs', ['Rugs']], ['Electronics', ['Electronics']], ['Kids', ['Kids']], ['Office', ['Office']], ['Outdoor', ['Outdoor']], ['Gym and play', ['Gym and play']], ['Shop', ['Shop and restaurant']], ['Health', ['Health']], ['Pets', ['Pets']], ['Trees', ['Trees']], ['Planting', ['Planting']], ['Cars', ['Cars and bikes']], ['Signs', ['Lift signs']],
 ];
 const groupOf = (kind) => GROUPS.find(([, k]) => k.includes(kind))?.[0] || 'Other';
+const STANDS = { top: 'Stands on a table, a shelf or a counter', any: 'Stands on the floor or on something', wall: 'Hangs on a wall', ceiling: 'Hangs from the ceiling' };
 const SAY = { Trees: 'Every tree grows from its own seed, so no two you place are alike. Crowns are typical sizes, not surveyed.' };
 export class Shelf {
   constructor(studio) {
@@ -50,9 +55,9 @@ export class Shelf {
     if (!L.length) this.list.replaceChildren(h('p', { class: 'none' }, this.only === 'fav' ? 'Nothing starred yet. Rest on a piece and press its star.' : this.only ? 'Nothing placed yet.' : this.q ? `Nothing is called “${this.q}” here.` : 'Nothing of this kind for this room.')); this.paint(); this.tell(null); this.s.glass.touch(); this.flora.shut(false); this.flora.add();
   }
   // only what is in sight is drawn, the rest when it comes into sight. A card's drawing fills the card; the row keeps each piece's own proportions
-  paint() { const Z = this.set.size, ink = (this.inked = this.ink()); this.io?.disconnect(); this.io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { this.io.unobserve(e.target); const a = this.found.find((x) => x.id === e.target.dataset.asset); if (a) picture(e.target.querySelector('canvas'), a.id, Math.round(this.tall ? Z * 1.3 : Math.max(Z * 0.5, Math.min(Z * 2.1, (Z * 0.94 * a.w) / a.d))), Z, ink); } }, { root: this.list, rootMargin: '200px' }); for (const c of this.list.querySelectorAll('.pc[data-asset]')) this.io.observe(c); }
+  paint() { const Z = this.set.size, ink = (this.inked = this.ink()); this.io?.disconnect(); this.io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { this.io.unobserve(e.target); const a = this.found.find((x) => x.id === e.target.dataset.asset); if (a?.good) goodPicture(e.target.querySelector('canvas'), a.id, this.tall ? Math.round(Z * 1.3) : Z, Z, { look: this.s.api.ui.furnLast?.[a.id]?.look }); else if (a) picture(e.target.querySelector('canvas'), a.id, Math.round(this.tall ? Z * 1.3 : Math.max(Z * 0.5, Math.min(Z * 2.1, (Z * 0.94 * a.w) / a.d))), Z, ink); } }, { root: this.list, rootMargin: '200px' }); for (const c of this.list.querySelectorAll('.pc[data-asset]')) this.io.observe(c); }
   cell(a, i) {
-    const fav = shelf.fav.includes(a.id), W = this.tall ? Math.round(this.set.size * 1.3) : this.set.size, c = h('div', { class: 'pc', role: 'option', tabindex: i ? -1 : 0, 'data-asset': a.id, 'aria-label': `${a.name}, ${fmtIn(a.w)} by ${fmtIn(a.d)}`, 'aria-selected': 'false' }, h('canvas', { 'aria-hidden': 'true', style: `width:${W}px;height:${this.set.size}px` }), this.tall ? h('span', { class: 'nm' }, a.name, h('small', {}, `${fmtIn(a.w)} × ${fmtIn(a.d)}`)) : null, h('button', { class: 'fv', tabindex: -1, html: icon('star', { size: 16 }), 'aria-label': `Favorite: ${a.name}`, 'aria-pressed': `${fav}`, onclick: (e) => { e.stopPropagation(); this.love(a.id, e.currentTarget); } }));
+    const fav = shelf.fav.includes(a.id), W = this.tall ? Math.round(this.set.size * 1.3) : this.set.size, c = h('div', { class: 'pc', role: 'option', tabindex: i ? -1 : 0, 'data-asset': a.id, 'aria-label': `${a.name}, ${fmtIn(a.w)} by ${fmtIn(a.d)}`, 'aria-selected': 'false' }, h('canvas', { 'aria-hidden': 'true', style: `width:${W}px;height:${this.set.size}px` }), this.tall ? h('span', { class: 'nm' }, a.name, h('small', {}, `${fmtIn(a.w)} × ${fmtIn(a.d)}${a.n > 1 ? ` · ${a.n} sizes` : ''}`)) : null, h('button', { class: 'fv', tabindex: -1, html: icon('star', { size: 16 }), 'aria-label': `Favorite: ${a.name}`, 'aria-pressed': `${fav}`, onclick: (e) => { e.stopPropagation(); this.love(a.id, e.currentTarget); } }));
     c.addEventListener('pointerenter', () => this.tell(a)); c.addEventListener('pointerleave', () => this.tell(null)); c.addEventListener('focus', () => this.tell(a)); c.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.fv')) return; e.preventDefault(); this.s.api.arm(a.id, e); this.mark(a.id); this.hold(); }); return c;
   }
   // a piece in the hand: the cards step aside so the whole plan is free to put it down, and come back once it is down or let go
@@ -62,7 +67,7 @@ export class Shelf {
   love(id, b) { star(id); b.setAttribute('aria-pressed', `${shelf.fav.includes(id)}`); if (this.only === 'fav') this.show(); }
   tell(a) {
     const all = ASSETS.length - TWIN.size, n = this.found.length;
-    this.foot.replaceChildren(...(a ? [h('b', {}, a.name), h('span', { class: 'quiet' }, `${fmtIn(a.w)} × ${fmtIn(a.d)}. ${SAY[groupOf(a.kind)] || 'Typical size, check before you order'}`)] : [h('span', { class: 'quiet' }, this.flora?.note ? this.flora.note : SAY[this.group] && !this.only ? `${n} kinds. ${SAY[this.group]}` : n === all ? said(`${n} pieces. Click one, or drag it onto the plan`) : `${n} of ${all}`)]));
+    this.foot.replaceChildren(...(a ? [h('b', {}, a.name), h('span', { class: 'quiet' }, `${fmtIn(a.w)} × ${fmtIn(a.d)}. ${SAY[groupOf(a.kind)] || (a.good ? `${a.n > 1 ? `${a.n} sizes, and y` : 'Y'}our own colors once it is placed. ${STANDS[goodOf(a.id).sits] || 'Typical size, check before you order'}` : 'Typical size, check before you order')}`)] : [h('span', { class: 'quiet' }, this.flora?.note ? this.flora.note : SAY[this.group] && !this.only ? `${n} kinds. ${SAY[this.group]}` : n === all ? said(`${n} pieces. Click one, or drag it onto the plan`) : `${n} of ${all}`)]));
   }
   keys(e) { const L = [...this.list.querySelectorAll('.pc')], i = L.indexOf(e.target.closest('.pc')); if (i < 0) return; const row = this.tall ? Math.max(1, L.filter((c) => c.offsetTop === L[i].offsetTop).length) : 1, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: row, ArrowUp: -row }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); const n = L[Math.max(0, Math.min(L.length - 1, i + d))]; L[i].tabIndex = -1; n.tabIndex = 0; n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (L[i]._p) return this.flora.open(L[i]._p); this.s.api.arm(L[i].dataset.asset); this.mark(L[i].dataset.asset); this.hold(); } }
   close() { this.io?.disconnect(); this.flora.close(); }

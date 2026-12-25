@@ -271,10 +271,10 @@ function applyOnly(s, op) {
     case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;
     case 'setRow': if (s.rows?.[op.id]) { Object.assign(s.rows[op.id], structuredClone(op.set)); for (const [k, v] of Object.entries(op.set)) if (v === null) delete s.rows[op.id][k]; } break;
     case 'delRow': dropRow(s, op.id, op.keep); break;
-    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun', 'sym', 'grown', 'tall', 'plant', 'built']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
-    case 'moveFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], { x: op.x, y: op.y, rot: op.rot ?? s.furn[op.id].rot }); break;
+    case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun', 'sym', 'grown', 'tall', 'plant', 'built', 'look', 'lv', 'z']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
+    case 'moveFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], { x: op.x, y: op.y, rot: op.rot ?? s.furn[op.id].rot }); for (const r of op.along || []) if (s.furn[op.id] && s.furn[r.id]) Object.assign(s.furn[r.id], { x: op.x + r.dx, y: op.y + r.dy, rot: r.rot }); break;      // along: what stands on it (sits.js)
     case 'delFurn': delete s.furn[op.id]; break;
-    case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
+    case 'setFurn': if (s.furn[op.id]) { Object.assign(s.furn[op.id], op.set); for (const k of ['look', 'lv', 'z']) if (op.set?.[k] === null) delete s.furn[op.id][k]; } break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
     case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}), ...(op.build ? { build: structuredClone(op.build) } : {}) } : {}), ...(op.shape === 'escalator' ? { angle: op.angle, run: op.run || 'up' } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [], ...(op.drive ? { drive: op.drive } : {}) } : {}) }; break;
     case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], structuredClone(op.set)); break;

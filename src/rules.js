@@ -177,7 +177,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'doorSolid', 'wallGap', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'caseShape', 'caseDoorway', 'garageRoom', 'escalatorRoom'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'doorSolid', 'wallGap', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'caseShape', 'caseDoorway', 'garageRoom', 'escalatorRoom', 'rests'];
 const NOTES = ['roofUnder', 'tallWall', 'standIn', 'roofCut', 'liftTravel', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'lintel', 'roofRest', 'caseWindow'];
 //   garden    advice on what is planted: a switch of its own, off until asked for, never red
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');

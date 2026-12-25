@@ -280,7 +280,7 @@ export function draw(cv, view, s, A, ui) {
 
   // furniture
   for (const p of bedPieces(s)) drawFurn(g, p, X, Y, S, false, false);
-  for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
+  for (const p of byHeight(A.furn)) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
 
   // closets and cabinets drawn as one run, those that hang over the others last
   for (const p of [...(A.cases || [])].sort((a, b) => (a.c.z || 0) - (b.c.z || 0))) if (!p.c.hide) drawCase(g, p, X, Y, S, isSel(p.id), !ui.unmarked && A.checks.some((c) => c.case === p.id && c.kind === 'geometry'));
@@ -691,6 +691,8 @@ function drawCase(g, p, X, Y, S, sel, bad) {
 // A piece in the Studio's language (marks.js). Lines a little heavier than the older symbols, and the same width on screen at any zoom within
 // reason: outline 1.5 px, the bold stroke 3, hairlines 1 px at half strength, dots solid, soft fills at a fifth. Hairlines go when the piece is
 // small on screen, and everything but the outline and the bold stroke when it is tiny.
+// what stands on something is drawn over it
+const byHeight = (L) => (L.some((p) => p.z) ? L.map((p, i) => [p, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).map((x) => x[0]) : L);
 const MK = { o: [1.5, 1], s: [3, 1], h: [1.05, 0.55] };
 function drawMark(g, p, x, y, S, bad, art) {
   const r = p.rot, Wd = p.win / 6, Dd = p.din / 6, k = S / 6, big = Math.max(p.win, p.din) * k, out = bad && !SHEETMODE ? RED : INK, paper = g.fillStyle;
@@ -704,8 +706,8 @@ function drawMark(g, p, x, y, S, bad, art) {
     if (q.k === 'd') { const [a, b] = P(q.dot[0], q.dot[1]); g.beginPath(); g.arc(a, b, Math.max(0.9, q.dot[2] * k), 0, 7); g.fillStyle = out; g.fill(); continue; }
     path(q);
     if (q.k === 'q') { g.fillStyle = out; g.globalAlpha = 0.2; g.fill(); g.globalAlpha = 1; continue; }
-    if (q.f) { g.fillStyle = paper; g.fill(); }
-    const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash ? [5, 3] : []); g.strokeStyle = out; g.globalAlpha = al; g.lineWidth = lw * z; g.stroke(); g.globalAlpha = 1;
+    if (q.f && !(p.z >= 48)) { g.fillStyle = paper; g.fill(); }      // overhead: dashed, and it hides nothing (the plan is cut 4 ft up)
+    const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash || p.z >= 48 ? [5, 3] : []); g.strokeStyle = out; g.globalAlpha = al; g.lineWidth = lw * z; g.stroke(); g.globalAlpha = 1;
   }
   g.restore();
 }
@@ -800,7 +802,7 @@ function drawSection(g, A, L, X, Y, S, c, W, clearIn = null) {      // clearIn: 
     for (const pr of whole) if (xm > pr.box[0] && xm < pr.box[1]) { const z = upThrough(pr.mesh, xm, c); for (let k = 0; k + 1 < z.length; k += 2) { items.push({ x0: x, x1: x + dx, y0: z[k], y1: z[k + 1], d: 0, cut: true, part: pr.part }); if (pr.part !== 'glass') best = { d: 0, y1: Math.max(best?.d === 0 ? best.y1 : 0, z[k + 1]) }; } }
     near.push({ x, ...(best || { d: -1, y1: 0 }) });
   }
-  for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: 0, y1: p.def.h / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
+  for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: (p.z || 0) / 12, y1: ((p.z || 0) + p.def.h) / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
   for (const p of A.cases || []) { if (p.c.hide || !p.Q.n) continue; for (let i = 0; i < p.Q.n; i++) { const q = [p.Q.at(i, 0, 0), p.Q.at(i, p.Q.L[i], 0), p.Q.at(i, p.Q.L[i], p.Q.D), p.Q.at(i, 0, p.Q.D)], x = q.map((v) => v[0]), y = q.map((v) => v[1]), y0 = Math.min(...y), y1 = Math.max(...y); if (y0 >= c) continue; const hit = y1 > c; items.push({ x0: Math.min(...x), x1: Math.max(...x), y0: (p.c.z || 0) / 12, y1: p.def.h / 12, d: hit ? 0 : c - y1, cut: hit, part: 'furn' }); } }
   items.sort((a, b) => b.d - a.d || (a.cut ? 1 : 0) - (b.cut ? 1 : 0));
   const reach = Math.max(8, c);

@@ -7,6 +7,7 @@
 //   edges    where two surfaces meet at an angle: 'sharp'. Where they meet with no angle: 'tangent', not drawn. Between the flat pieces of one curve: nothing
 //   project  what is seen from one side, lines behind anything taken out; with a plane, what it cuts and what is seen beyond it
 // Works only with the library of csg.js. Without it READY is false and the drawings fall back on the separate pieces of prisms.js, as before.
+import { goodOf, goodSolids, seeThrough } from './goods.js';
 import { minus, joined, shadow, READY } from './csg.js';
 import { closed, volume, clipMesh, plate, areaOf, normals, named, oneSurface } from './loft.js';
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
@@ -230,7 +231,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   for (const pl of LA.lifts || []) for (const q of liftMesh(pl, { top: LA.liftTop ?? null })) solid(q, 'stair', pl.id);
   for (const st of LA.stairs || []) if (st.esc) for (const q of escMesh(st, { ground: LA.ground })) solid(q, q.part === 'glass' ? 'glass' : 'stair', st.id);
   for (const g of garagesOf(LA.geo)) for (const q of garageMesh(g)) solid(q, 'frame', g.id);
-  if (furn) for (const p of [...(LA.furn || []), ...more]) { if (p.f?.hide) continue; const T = tree?.(p); if (T) { for (const q of T) out.push({ mesh: up(q.mesh), mat: q.what === 'leaves' ? 'leaves' : 'furn', id: p.f.id, foot: [q.foot[0], q.foot[1], q.foot[2] + base] }); continue; } const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
+  if (furn) for (const p of [...(LA.furn || []), ...more]) { if (p.f?.hide) continue; const T = tree?.(p); if (T) { for (const q of T) out.push({ mesh: up(q.mesh), mat: q.what === 'leaves' ? 'leaves' : 'furn', id: p.f.id, foot: [q.foot[0], q.foot[1], q.foot[2] + base] }); continue; } if (goodOf(p.f?.sym)) { for (const q of goodSolids(p)) out.push({ mesh: up(q.mesh), mat: seeThrough(q.mat) ? 'glass' : 'furn', id: p.f.id }); continue; } const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (furn) for (const p of LA.cases || []) if (!p.c.hide && !p.Q.say) for (const q of caseParts(p.c, p.Q)) block([q.ring], q.z0, q.z1, 'furn', p.id);
   if (slab) for (const [rings, z0, z1, what] of slab) { const cut = what && K && K.slab(rings, z0, z1, what); if (cut) for (const m of cut) out.push({ mesh: up(m), mat: 'slab' }); else block(rings, z0, z1, 'slab'); }
   if (K) for (const q of K.bodies) out.push({ mesh: up(q.mesh), mat: q.look, id: q.id });

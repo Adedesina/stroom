@@ -22,6 +22,7 @@ import { isGrown, treeOf } from './trees.js';
 import { treeMeshes, bedMeshes } from './treelook.js';
 import { bedPieces } from './planting.js';
 import { liftPiece } from './lift3d.js';
+import { goodOf, goodSolids, colorOf, seeThrough } from './goods.js';
 import { builtSoon, edgesOf, fillOf, fittings } from './built.js';
 import { upOf } from './dormer.js';
 import { shapesOf as solidsOf, cutLevel, piecesOf, slabParts, slabMesh, solidOf, boxOf, seams } from './carve.js';
@@ -74,6 +75,13 @@ const lined = new WeakMap(); function linesOf(m) {
 }
 const shaded = new WeakMap();      // worked out once for each solid: picking a wall or another level changing does not do it again
 // some: only the triangles whose surface number passes
+// a piece of goods.js for 3D: its flat-shaded triangles by color, and the lines where its faces turn sharply. In feet, y up
+function goodDrawn(p, y) {
+  const segs = [], parts = goodSolids(p).map(({ mat, mesh: { v, t } }) => { const pos = new Float32Array(t.length * 9), nor = new Float32Array(t.length * 9), F = v.map(([a, b, c]) => [a / 12, y + c / 12, b / 12]), E = new Map(), big = p.win * p.din > 60;
+    t.forEach(([a, c, b], i) => { const [A, B, C] = [F[a], F[b], F[c]], u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [C[0] - A[0], C[1] - A[1], C[2] - A[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1; [A, B, C].forEach((q, j) => { pos.set(q, i * 9 + j * 3); nor.set([n[0] / l, n[1] / l, n[2] / l], i * 9 + j * 3); });
+      if (big && l > 1e-7) for (const [r, s] of [[a, b], [b, c], [c, a]]) { const k = r < s ? r * 1e6 + s : s * 1e6 + r, had = E.get(k); if (!had) E.set(k, [n.map((q) => q / l), r, s]); else { E.delete(k); if (had[0][0] * n[0] / l + had[0][1] * n[1] / l + had[0][2] * n[2] / l < 0.55) segs.push(...F[r], ...F[s]); } } });
+    return { mat, pos, nor }; }); return { parts, segs };
+}
 function builtGeometry(m, some = null) {
   const had = shaded.get(m) || shadeOf(m); shaded.set(m, had); let { pos, nor } = had; if (some) { const on = had.tri.flatMap((f, i) => (some(m.t[f].s) ? [i * 9] : [])), part = (a) => { const r = new Float32Array(on.length * 9); on.forEach((at, i) => r.set(a.subarray(at, at + 9), i * 9)); return r; }; pos = part(pos); nor = part(nor); } else pos = pos.slice();
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); return g;
@@ -399,15 +407,18 @@ export function create3D(el, style = null) {      // style: the one chosen in th
         if (p.c.hide || p.Q.say) continue; const sel = one && active3dSel(p.id), look = p.c.look || {}, o = keepMade(p, `case${y}`, () => merged(caseParts(p.c, p.Q), y, (q) => q.m));
         for (const [m, g] of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, sel && m !== 'metal' && m !== 'dark' ? selM : tint ? toned(tint, labMixHex(tint, '#000000', 0.25)) : { body: furnM, front: liftM.paint, top: liftM.soft, metal: liftM.bold, dark: liftM.bold, cloth: liftM.soft }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
       }
-      for (const p of LA.furn) {
+      const wares = new Map(); for (const p of LA.furn) {
         if (p.f.hide) continue;
         if (isGrown(p.f)) { const q = treeOf(p, st), M = treeMeshes(q, y, { many: trees, tint: active && isSel(p.f.id) ? L.accent : null, month: st.site?.season ?? null }); gFurn.add(...M); topFt = Math.max(topFt, y + q.stand / 12 + q.h); continue; }
+        if (goodOf(p.f.sym)) { const o = keepMade(p, `good${y}`, () => goodDrawn(p, y)), on = active && isSel(p.f.id); for (const q of o.parts) { const k = `${on ? '*' : ''}${q.mat}`; (wares.get(k) || wares.set(k, []).get(k)).push(q); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); topFt = Math.max(topFt, y + (p.z + p.def.h) / 12); continue; }
         const art = furnArt(p); if (art) { const o = keepMade(p, `lift${y}`, () => { const q = liftPiece(p, art, y, liftM, FT); return { segs: q.segs, parts: q.meshes.map((m) => ({ g: m.geometry, mat: Object.keys(liftM).find((n) => liftM[n] === m.material), cast: m.castShadow, takes: m.receiveShadow, order: m.renderOrder })) }; });
           for (const q of o.parts) { const m = new THREE.Mesh(q.g, liftM[q.mat]); m.castShadow = q.cast; m.receiveShadow = q.takes; m.renderOrder = q.order; gFurn.add(m); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); continue; }
         const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = Math.max(0.04, p.def.h / 12);
         const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), p.def.wet ? wetM : furnM); b.position.set(x + w / 2, y + h / 2, z + d / 2); b.castShadow = true; b.receiveShadow = true; gFurn.add(b);
         furnSegs.push(...boxSegs(x, z, w, d, y, y + h));
       }
+      for (const [k, L_] of wares) { const on = k[0] === '*', m = on ? k.slice(1) : k, c = parseInt(colorOf(m).slice(1), 16), g = new THREE.BufferGeometry(); for (const [a, n] of [['pos', 'position'], ['nor', 'normal']]) { const all = new Float32Array(L_.reduce((s, q) => s + q[a].length, 0)); let i = 0; for (const q of L_) { all.set(q[a], i); i += q[a].length; } g.setAttribute(n, new THREE.BufferAttribute(all, 3)); }
+        const mesh = new THREE.Mesh(g, on ? selM : seeThrough(m) ? glassM : m === 'light' ? mk(c, { emissive: 0x6a5a30 }) : toned(c, labMixHex(c, 0x000000, 0.38))); mesh.castShadow = !seeThrough(m); mesh.receiveShadow = true; gFurn.add(mesh); }
       topFt = Math.max(topFt, y + (clearIn ?? 96) / 12);
     };
     // the walls of the dormers: they stand on a roof, and have their own height whatever the slab over this floor is (dormer.js)

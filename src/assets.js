@@ -5,6 +5,7 @@
 // Sizes of the detailed pieces: typical sizes in inches, recalled, to verify against a maker's sheet before anything is ordered.
 import { CATALOG } from './catalog.js';
 import { SYMBOLS } from './symbolset.js';
+import { GOODS } from './goods.js';
 
 // the engine's own 14: rooms, kind and other names. Their records, ids and drawing are untouched
 const OWN = {
@@ -18,6 +19,9 @@ const ALL = [
   ...Object.entries(CATALOG).map(([id, c]) => entry(id, id, ...(OWN[id] || [c.group, c.group, '']), c)),
   ...Object.entries(SYMBOLS).map(([id, s]) => ({ ...entry(id, s.base, s.rooms, s.kind, s.alias || '', s), note: s.note, does: s.does })),
 ];
+// the light 3D products (goods.js): one card for each, whatever sizes it comes in
+const ROOM = { Bathroom: 'Bath', Basement: 'Living', Media: 'Living', Hall: 'Entry', Patio: 'Outdoor', Garden: 'Outdoor', Pool: 'Outdoor', Park: 'Outdoor', Street: 'Outdoor', Driveway: 'Outdoor', Studio: 'Gym', Salon: 'Shop' };
+ALL.unshift(...GOODS.map((g) => { const [, w, d, h] = g.sizes[0]; return { id: g.id, type: g.base, name: g.n, rooms: [...new Set((g.rooms || 'Any room').split(',').map((r) => ROOM[r.trim()] || r.trim()))], kind: g.kind, alias: g.alias || '', w, d, h, own: false, good: true, n: g.sizes.length }; }));
 // cards stand by kind, the detailed ones first in each
 const KIND = [...new Set(ALL.map((a) => a.kind))];
 export const ASSETS = ALL.map((a, i) => [a, KIND.indexOf(a.kind), a.own ? 1 : 0, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[3] - b[3]).map((x) => x[0]);
@@ -27,7 +31,7 @@ export const ROOMS = [...new Set(ASSETS.flatMap((a) => a.rooms))].filter((r) => 
 
 // what is stored for a new piece: only what differs from its type, so the engine's own pieces are stored exactly as before
 export function pieceOf(id, last = {}) {
-  const a = BY.get(id), c = CATALOG[a.type]; if (a.own) return { type: a.type, ...last };
+  const a = BY.get(id), c = CATALOG[a.type]; if (a.good) return { type: a.type, sym: id, w: a.w, d: a.d, h: a.h, ...last }; if (a.own) return { type: a.type, ...last };
   return { type: a.type, sym: id, ...(a.w !== c.w ? { w: a.w } : {}), ...(a.d !== c.d ? { d: a.d } : {}), ...(a.h !== c.h ? { h: a.h } : {}), ...(a.type === 'block' ? { name: a.name } : {}), ...(SYMBOLS[id]?.art?.[0] === 'tree' ? { grown: true } : {}), ...last };
 }
 

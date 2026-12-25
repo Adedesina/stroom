@@ -624,3 +624,15 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 /* what a window or a door is made of (made.js) */
 .studio .made { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; } .studio .made[hidden], .studio .made [hidden] { display: none !important; } .studio .tls.mk { display: flex; gap: 2px; } .studio .tls.mk .tile { width: auto; min-width: 62px; height: 56px; padding: 4px 8px 3px; gap: 1px; } .studio .tls.mk .tl-a { height: 28px; } .studio .tls.mk .tl-t { font-size: 11px; margin: 0; white-space: nowrap; }
 .studio .made .wds { display: inline-flex; gap: 2px; } .studio .made .tx[aria-pressed=mixed] { box-shadow: inset 0 -1.5px color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 0; } .studio .tray-r + .made .mk-s, .studio .made .mk-s { width: auto !important; flex: none; font: inherit; font-size: 12px; font-weight: 500; color: inherit; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); padding: 3px 2px; }
+
+/* a product's colors (wares.js): one button for each part, and the materials under it */
+:where(.studio) .paints { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; margin: 2px -4px 0; }
+:where(.studio) .pt { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px; border: 0; border-radius: 9px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+:where(.studio) .pt:hover, :where(.studio) .pt[aria-expanded=true] { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+:where(.studio) .pt span { display: grid; min-width: 0; font-size: 12.5px; line-height: 15px; } :where(.studio) .pt small { opacity: .62; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.studio) .sw { flex: none; width: 24px; height: 24px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .4); }
+:where(.studio) .palette { display: grid; gap: 6px; max-height: 236px; overflow-y: auto; scrollbar-width: none; padding: 2px; margin: 0 -2px; } :where(.studio) .palette small { opacity: .62; font-size: 11.5px; } :where(.studio) .palette div > div { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+:where(.studio) .swb { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 7px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .4); } :where(.studio) .swb:hover { transform: scale(1.12); } :where(.studio) .swb[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px; }
+:where(.studio) .palette .own { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; } :where(.studio) .palette .own input { width: 40px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+
+.studio .ins .looks { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 -8px; }

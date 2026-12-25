@@ -5,6 +5,7 @@
 // to the front (depth). Nothing is copied from a maker; sizes come from symbolset.js and are typical ones, recalled, to verify.
 //   { p: [[u, v], ...], c: closed, k }   k: 'o' outline | 's' bold | 'h' hairline | 'd' dot (solid ink) | 'q' soft (light ink)
 //   f: the outline is filled with the floor's paper first, so lines under the piece stay hidden. lv keeps the older drawing's level of detail.
+import { goodMarks } from './goods.js';
 const TAU = Math.PI * 2;
 export const ell = (x, y, rx, ry = rx, a0 = 0, a1 = TAU, n = 36) => { const full = Math.abs(a1 - a0) >= TAU - 1e-9, k = Math.max(4, Math.ceil((n * Math.abs(a1 - a0)) / TAU)); return Array.from({ length: full ? k : k + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / k; return [x + rx * Math.cos(a), y + ry * Math.sin(a)]; }); };
 function rr(x, y, w, h, r = 0) {
@@ -185,6 +186,7 @@ export const MARKED = new Set(Object.keys(F));
 // the trees and planting families grow from the placed piece's own id, so no two are alike
 export const VARIES = new Set(['tree']);
 export const seedOf = (id) => { let h = 7; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) % 2147483647; return h || 7; };
+F.good = (w, d, o) => goodMarks(o.id, w, d, o.h, o.look);
 const MEMO = new Map();
 // the marks of a piece at a size (inches), worked out once for each size and seed
 export function markOf(art, w, d, seed = 0) {
