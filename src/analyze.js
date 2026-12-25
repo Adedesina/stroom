@@ -15,6 +15,7 @@ import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
 import { sideSay } from './sideways.js';
 import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, spot, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
+import { wallsOver, whoRests } from './underbeam.js';
 import { movingChecks } from './moving.js';
 import { footOfMember } from './framing.js';
 import { shapeFoot } from './shapes.js';
@@ -875,6 +876,9 @@ function frameChecks(s, { add, doors, stairs, cellAt, roomOf, rooms, opts }) {
   if (!opts.code) return; const W = workOut(s, { above: opts.frameAbove || null, air: opts.frameAir || null });
   // what stands on this level's ceiling with nothing found under it: said once for the heaviest, and only where the frame is drawn
   if (hasFrame(s) && W.lost.length) { const q = W.lost.reduce((a, b) => (b.lb > a.lb ? b : a)), lb = W.lost.reduce((a, b) => a + b.lb, 0); if (lb > 200) add({ key: 'loose', level: 'soft', rule: 'spanAll', msg: `${Math.round(lb / 10) * 10} lb from the level above (${q.name}) comes down where no beam, joist, column or wall was found under it, and is not counted`, at: { x: q.at[0], y: q.at[1] } }); }
+  // the walls the beams rest on: the hardest worked place of each, and what cannot be worked out (underbeam.js)
+  for (const q of wallsOver(W)) add({ key: `under:${q.wall}:${q.on[0]}:${Math.round(q.u)}`, level: 'hard', rule: 'wallUnder', msg: `The wall under ${whoRests(s, q)}: ${CHECK[q.worst.k].toLowerCase()} at ${pct(q.worst.use)} of its limit (${checkSay(s, q.worst)}). An engineer has to check it`, at: { x: q.at[0], y: q.at[1] }, wall: q.wall });
+  for (const { id, spots } of W.under.values()) { const q = spots.find((x) => x.say && !x.say.startsWith('what rests')); if (q) add({ key: `under:${id}:not`, level: 'soft', rule: 'wallUnder', msg: `The wall under ${whoRests(s, q)} was not worked out: ${q.say}`, at: { x: q.at[0], y: q.at[1] }, wall: id }); }
   for (const r of W.all) { const P = r.line ? mid(r.line) : r.at ? { x: r.at[0], y: r.at[1] } : null, N = nameOf(s, r.id); if (r.say) { if (!standing(s).some((w) => w.id === r.id)) add({ key: `span:${r.id}`, level: 'soft', rule: 'spanAll', msg: `${N} was not worked out: ${r.say}`, at: P, member: r.id }); continue; } for (const c of r.checks) if (c.use > 1) add({ key: `span:${r.id}:${c.k}`, level: 'hard', rule: 'spanAll', msg: c.k === 'lift' && !c.lim ? `${N}: ${checkSay(s, c)}. An engineer has to check it` : `${N}: ${CHECK[c.k].toLowerCase()} at ${pct(c.use)} of its limit (${checkSay(s, c)}). An engineer has to check it`, at: P, member: r.id }); }
 }
 function centre(rm, F) {

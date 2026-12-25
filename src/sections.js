@@ -73,7 +73,7 @@ export function bentProps(sec, k) {
 const num = (x) => { const w = Math.floor(x + 1e-6), f = Math.round((x - w) * 16); if (!f) return String(w); if (f === 16) return String(w + 1); let a = f, b = 16; while (a % 2 === 0) { a /= 2; b /= 2; } return `${w ? w + ' ' : ''}${a}/${b}`; };
 const NOMINAL = { 1.5: 2, 2.5: 3, 3.5: 4, 5.5: 6, 7.25: 8, 9.25: 10, 11.25: 12 };
 export function secName(sec) {
-  if (sec.mat === 'steel') return sec.name.replace(/X/g, ' × ').replace(/^(HSS|[WCL])/, '$1 '); if (sec.mat === 'concrete') return sec.round ? `${num(sec.d)} in round concrete` : `${num(sec.b)} × ${num(sec.d)} in concrete`; if (sec.round) return `${num(sec.d)} in round post`;
+  if (sec.mat === 'steel') return sec.name.replace(/(\d)\/(\d+\/\d)/g, '$1 $2').replace(/X/g, ' × ').replace(/^(HSS|[WCL])/, '$1 '); if (sec.mat === 'concrete') return sec.round ? `${num(sec.d)} in round concrete` : `${num(sec.b)} × ${num(sec.d)} in concrete`; if (sec.round) return `${num(sec.d)} in round post`;
   const n = sec.n || 1, nom = (sec.mat === 'sawn' || sec.mat === 'built') && NOMINAL[sec.b] && NOMINAL[sec.d] ? `${NOMINAL[sec.b]}×${NOMINAL[sec.d]}` : `${num(sec.b)} × ${num(sec.d)} in`; return `${n > 1 ? `${n} plies of ` : ''}${nom}${sec.mat === 'glulam' ? ' glulam' : sec.mat === 'lvl' ? ' veneer' : sec.mat === 'timber' ? ' timber' : ''}`;
 }
 // its outline, seen along it: rings in inches, [across, up] from the middle of its top (a beam) — holes the other way round. ply: each ply is a ring of its own
