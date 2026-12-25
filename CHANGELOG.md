@@ -7,7 +7,7 @@
 - Walls can now be painted inside. Outside walls keep their siding outdoors. A wall between two rooms is painted on both sides for now.
 - They belong to the building, so every level and every version of the drawing shares them.
 - Taking a material off the list does not strip anything: what wears it keeps its colour.
-- Paint shows in 3D, also on what is picked, so you see a colour as you choose it. In 3D, an open panel or menu no longer lies over the sun readings or the tray, and the settings of what is picked move out from under it.
+- Paint shows in 3D, also on what is picked, so you see a colour as you choose it. In 3D, an open panel or menu no longer lies over the sun readings or the tray, and the settings of what is picked move out from under it. The card of a room or a picked thing keeps off closets and drawn shapes, as it does off furniture.
 - Not there yet: wood grain and stone veins (a material is a name and a colour for now), one side of an inside wall only, and paint in the IFC file.
 
 ## 25 Dec 2026 · cabinets are cut where the walls are

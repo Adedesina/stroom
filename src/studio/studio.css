@@ -510,6 +510,7 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .ctx.over { background: color-mix(in srgb, var(--paper) 88%, transparent); } .night .studio .ctx.over, .studio.night .ctx.over { background: rgba(28,29,31,.88); }
 
 .studio :is(.rd, .ctx).under { visibility: hidden; }
+.studio .menu-b { overflow-y: auto; scrollbar-width: none; border-radius: 12px; }
 .studio .mi.nm { cursor: text; } .studio .mi.nm input { width: 100%; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: none; color: inherit; font: inherit; padding: 3px 0; outline: none; } .studio .mi.nm input:focus { border-bottom: 2px solid var(--ink); }
 /* structure: what is said may take two lines */ .studio .tac-frame .tr-f { white-space: normal; max-width: 560px; }
 .studio .tac-frame .fr-way { margin: 0; max-width: 264px; font-size: 12px; line-height: 16px; }
