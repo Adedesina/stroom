@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · one bay, and the whole front follows
+- **Draw one bay, repeat it across and up.** Draw the windows of one bay on a wall, type how wide a bay is and how many more floors, and press once. Pick a second wall too and the bay goes round the corner. After that a change to one window is a change to the same window in every bay, on both walls and on every linked floor. One that you make different stays different.
+- **The parts of a front.** Any window can have piers between it and the next, a dark panel from floor to floor, an iron balcony, a pediment over it, and a band along the wall. Each has its sizes to type. Frames and iron have a color of their own.
+- **A downtown corner building, laid out by the bay**, in the House sheet: storefronts, a floor of arches, a shaft of floors that are all one floor, a crown and a deep cornice. It is drawn after photographs of the Gwynne Building in Cincinnati. Every size is judged by eye, and the sheet says so.
+- **Cornices turn the corner** in a mitre, and their brackets stand between the windows. On a painted wall, glass is darker from outside and the sides of a window have the color of the wall.
+- In an IFC file (experimental) balconies and pediments go along with their window. Piers, panels, bands and cornices are not in the file yet, and the file window says so.
+
 ## Not released yet · a whole house, the ground, and roofs that hold
 - **A house in one press.** Seven kinds: brick row house, Foursquare, Colonial, Tudor, Cape Cod, ranch and the newer two-storey with a garage. Type width, depth and floors, pick a color, and it is laid out with its roof, windows, trim and doors. A row house goes up to five floors, and any of them can get a modern addition at the back. Everything in it can be changed after. Rooms and stairs are yours to draw.
 - **The ground has a height of its own.** Say in Levels how far it lies below the floor, and the building stands on it. Drawings you already have stay as they were.

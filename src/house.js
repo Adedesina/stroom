@@ -7,6 +7,7 @@ import { RULES } from './rules.js';
 import { CELL_IN } from './walls.js';
 import { dormerAt } from './dormer.js';
 import { hoodOps } from './hood.js';
+import { block, BLOCK } from './block.js';
 import { frame } from './openings.js';
 
 const R = RULES.rowHouse.value, SLAB = 12, r4 = (x) => Math.round(x * 1e4) / 1e4, up6 = (x) => Math.ceil(x / 6 - 1e-6) * 6;
@@ -20,6 +21,7 @@ export const STYLES = {
   cape: { n: 'Cape Cod', sub: 'One floor and two dormers', w: 36, d: 28, wide: [26, 50], deep: [22, 36], floors: 1, most: 1, face: 'lap', color: '#cfd2d1', trim: WHITE },
   ranch: { n: 'Brick ranch', sub: 'Long and low, wide eaves', w: 60, d: 28, wide: [44, 90], deep: [22, 40], floors: 1, most: 1, face: 'brick', color: '#a5654a', trim: WHITE },
   suburb: { n: 'New two-storey', sub: 'Front gable over the garage, siding', w: 46, d: 36, wide: [42, 70], deep: [28, 50], floors: 2, most: 2, face: 'lap', color: '#8f9698', trim: WHITE },
+  block: BLOCK,
 };
 // wide, deep: between which sizes (feet) the rhythm of each kind still holds
 // how many windows go across a front this wide (feet): the city's table, and the same rhythm on past its ends
@@ -33,6 +35,7 @@ const moved = (q, dx, dy) => { const p = ([x, y]) => [r4(x + dx), r4(y + dy)], e
 export function houseAt(o, [x, y]) { const H = house(o), dx = Math.round(x - H.size[0]), dy = Math.round(y - H.size[1]); return { ...H, levels: H.levels.map((l) => ({ ...l, ops: l.ops.map((q) => moved(q, dx, dy)) })) }; }      // [x, y]: the middle of the house, in cells
 
 export function house(o = {}) {
+  if (o.style === 'block') return block(o);
   const S = STYLES[o.style] || STYLES.row, k = STYLES[o.style] ? o.style : 'row', ft = Math.min(S.wide[1], Math.max(S.wide[0], o.w || S.w)), fd = Math.min(S.deep[1], Math.max(S.deep[0], o.d || S.d)), N = Math.min(S.most, Math.max(S.least || 1, Math.round(o.floors || S.floors)));
   const thick = S.face === 'brick' ? 12 : 6, t = thick / CELL_IN, W = Math.round(ft * 2) - t, D = Math.round(fd * 2) - t, look = { face: S.face, color: o.color || S.color, course: S.face === 'brick' ? 2.67 : 6, trim: S.trim, casing: S.face === 'brick' ? 0 : 4 }, add = !!o.add, pre = o.id || 'h';
   const levels = [], facts = {}, out = (x) => x + t / 2;      // a place on a wall's line, as the distance from the outside corner

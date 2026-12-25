@@ -3940,6 +3940,35 @@ def _(a):
     f = Path(os.environ.get('SHOTS', '.')) / 'CW01.ifc'; d.value.save_as(f); T = f.read_text(); c = lambda t: T.count(f"'{t} "); o['in the file as they are'] = c('Louvers') > 10 and c('Solid panel') > 2 and c('Insect screen') == 2 and c('Glass') == 2 or [c(t) for t in ('Louvers', 'Solid panel', 'Insect screen', 'Glass')]; os.environ.get('SHOTS') or f.unlink()
     return all(v is True for v in o.values()), json.dumps(o)
 
+@test('BY01', 'One bay drawn, repeated over its wall, round the corner and up by hand; a change to one opening is a change to all of them on every floor; one made different stays so; a longer wall spreads them; a wall taken away leaves the other as it was')
+def _(a):
+    T = lambda i, p, q: {**W(i, p, q), 'thick': 12}; o = {}
+    a.reset([T('S',(0,40),(120,40)),T('E',(120,40),(120,0)),T('N',(120,0),(0,0)),T('W',(0,0),(0,40)),{'t':'addWin','id':'w1','wall':'S','s':8,'width':8,'sill':24,'head':84,'make':{'opens':'hung'}},{'t':'addWin','id':'w2','wall':'S','s':18,'width':2,'sill':24,'head':84}])
+    n = lambda w: a.ev("(w) => Object.values(__rg.state.wins).filter((q) => q.wall === w).length", w); pick = lambda L: (a.ev("(L) => (__rg.studio.api.select(L), __rg.studio.use('wall', true), 0)", L), a.w(500))
+    pick(['E', 'S']); a.p.fill('#sBayW', "12'"); a.p.fill('#sBayU', '2'); a.p.click('#sBayGo'); a.w(600); o['5 and 2 bays of two openings'] = [n('S'), n('E')] == [10, 4] or [n('S'), n('E')]; o['three floors'] = a.ev('__rg.project.levelOrder.length') == 3
+    o['all fit'] = a.ev('__rg.A.wins.every((w) => w.valid)'); a.shot('BY01')
+    side = a.ev("(() => { const f = (w) => { const s = __rg.state, L = Object.values(s.wins).filter((q) => q.wall === w).sort((p, q) => p.s - q.s); return L.slice(0, 2).map((q) => q.width); }; return [f('S'), f('E')]; })()"); o['the same way round on both, seen from the street'] = side[0] == side[1] or side
+    e = a.ev("Object.values(__rg.state.wins).find((q) => q.wall === 'E' && q.width === 8).id"); a.ev("(i) => (__rg.studio.api.select([i]), __rg.studio.use('opening', true), 0)", e); a.w(500); a.p.click('[data-front=rail]'); a.w(300); a.p.click('[data-front=pier]'); a.w(300)
+    made = "Object.values(__rg.levelState(L).wins).filter((q) => q.width === 8).every((q) => q.make.rail && q.make.pier && q.make.opens === 'hung')"; o['changed round the corner, changed everywhere'] = a.ev(f"__rg.project.levelOrder.every((L) => {made})"); o['not the narrow ones'] = a.ev("Object.values(__rg.state.wins).filter((q) => q.width === 2).every((q) => !q.make?.rail)")
+    o['piers stand outside'] = a.ev("(async () => { const F = await import('/src/finish.js'), lv = await import('/src/levels.js'), g = __rg.A.geo, L = F.trims(g, lv.footprint(g), [], 96, 0); return L.length > 6 && L.every((q) => Math.max(...q.mesh.v.map((v) => v[1])) > 246 || Math.max(...q.mesh.v.map((v) => v[0])) > 726); })()")
+    k = a.ev("Object.values(__rg.state.wins).find((q) => q.wall === 'S' && q.i === 2 && q.width === 8).id"); a.ev("(i) => (__rg.commit({ t: 'setWin', id: i, set: { width: 10 }, label: 'x' }), __rg.commit({ t: 'setRow', id: __rg.state.wins[i].row, set: { sill: 12 }, label: 'x' }), 0)", k); a.w(300)
+    o['one stays different, and goes along'] = a.ev("(i) => { const L = Object.values(__rg.state.wins).filter((q) => q.row === __rg.state.wins[i].row); return __rg.state.wins[i].width === 10 && L.filter((q) => q.width === 8).length === 4 && L.every((q) => q.sill === 12); }", k); o['the other wall too'] = a.ev("Object.values(__rg.state.wins).filter((q) => q.wall === 'E' && q.width === 8).every((q) => q.sill === 12)")
+    pick(['S', 'E']); a.p.fill('#sBayW', "10'"); a.p.click('#sBayGo'); a.w(400); o['another width, another number'] = [n('S'), n('E')] == [12, 4] or [n('S'), n('E')]
+    a.ev("(__rg.commit({ t: 'delWall', id: 'S', label: 'x' }), 0)"); a.w(300); o['the other wall keeps its own'] = n('E') == 4 and a.ev("Object.values(__rg.state.rows).filter((r) => r.like).length === 0 && Object.values(__rg.state.wins).filter((q) => q.width === 8).every((q) => q.sill === 12 && q.make.rail)")
+    for _i in range(12):
+        if len(a.ev('Object.keys(__rg.state.wins)')) <= 2: break
+        a.ev('(__rg.undo(), 0)'); a.w(120)
+    o['back to the one that was drawn'] = sorted(a.ev('Object.keys(__rg.state.wins)')) == ['w1', 'w2']; return all(v is True for v in o.values()), json.dumps(o)
+@test('BY02', 'The corner building by the bay: laid out from the sheet, every opening fits, the middle floors are one floor, a change to one window is a change to the shaft; the cornice turns the corner; a balcony is made of closed solids')
+def _(a):
+    a.reset([]); o = {}; a.ev("(__rg.studio.houses(), 0)"); a.w(300); a.p.click('[data-k=block]'); a.w(300); o['said to be judged by eye'] = 'no measurements were found' in a.p.inner_text('.hs'); a.p.click('#hsGo'); a.p.wait_for_function("__rg.project.levelOrder.length === 11", timeout=20000); a.w(1500); a.ev("(__rg.studio.go('plan'), 0)")
+    q = a.ev("__rg.project.levelOrder.map((id) => { __rg.switchLevel(id); return [__rg.A.wins.length, [...__rg.A.wins, ...__rg.A.doors].filter((g) => !g.valid).length]; })"); o['12 and 4 bays on every floor, all fit'] = [x for x, _y in q] == [15] + [16] * 8 + [48, 32] and not any(y for _x, y in q) or q
+    a.ev("(__rg.switchLevel(__rg.project.levelOrder[5]), 0)"); a.w(300); a.ev("(() => { const w = Object.values(__rg.state.wins).find((q) => q.i === 7); return __rg.commit({ t: 'setRow', id: w.row, set: { sill: 40 }, label: 'x' }), 0; })()"); a.w(300)
+    o['80 windows by one change'] = a.ev("__rg.project.levelOrder.slice(3, 8).reduce((n, id) => n + Object.values(__rg.levelState(id).wins).filter((q) => q.sill === 40).length, 0)") == 80
+    o['the cornice meets at the corner'] = a.ev("(async () => { const F = await import('/src/finish.js'), lv = await import('/src/levels.js'), id = __rg.project.levelOrder[10]; __rg.switchLevel(id); await new Promise((r) => setTimeout(r, 400)); const g = __rg.A.geo, L = F.trims(g, lv.footprint(g), [], 216, 12), v = L.flatMap((q) => q.mesh.v), X = Math.max(...v.map((p) => p[0])), Y = Math.max(...v.map((p) => p[1])); return v.filter((p) => Math.abs(p[0] - X) < 0.01 && Math.abs(p[1] - Y) < 0.01).length >= 2; })()")
+    a.ev("(__rg.switchLevel(__rg.project.levelOrder[1]), 0)"); a.w(300); o['iron of solids'] = a.ev("(async () => { const J = await import('/src/joinery.js'), O = await import('/src/openings.js'), g = [...__rg.A.geo.walls.values()].find((x) => x.w?.id.endsWith('_S')), F = O.frame(g.w), j = J.joineryOf(__rg.A.geo, g, g.openings[0].of, F, 192), L = J.solidsOf(j, F, 192); return L.filter((p) => p.kind === 'iron').length >= 6 && L.every((p) => p.mesh.t.length > 0); })()")
+    a.shot('BY02'); return all(v is True for v in o.values()), json.dumps(o)
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

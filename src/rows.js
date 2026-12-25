@@ -62,7 +62,18 @@ function numbers(r, F, a) {
   }
   r.place = Object.fromEntries(got.map((i, k) => [i, mid[k]])); return got;
 }
+// A row that is `like` another has its size and its make from it: how wide, how high, what shape, what of. How many, and where along its wall, are its own (bay.js, 2026-12-25)
+const SAME = ['width', ...LOOK];
+const rootOf = (s, r) => { const seen = new Set(); while (r?.like && s.rows[r.like] && !seen.has(r.id)) { seen.add(r.id); r = s.rows[r.like]; } return r; };
+// an edit to such a row: what is shared goes to the one it is like, the rest stays with it. [[id, set], ...]
+export function shareSet(s, id, set) { const r = s.rows?.[id]; if (!r?.like || !s.rows[r.like]) return [[id, set]]; const a = {}, b = {}; for (const k in set) (SAME.includes(k) ? a : b)[k] = set[k]; return [[rootOf(s, r).id, a], [id, b]].filter(([, q]) => Object.keys(q).length); }
+function settleLike(s) {
+  for (const r of Object.values(s.rows)) { if (!r.like) continue; const q = rootOf(s, r), lost = !s.walls[s.rows[r.like]?.wall];
+    if (lost || q === r || q.like) { const heirs = Object.values(s.rows).filter((x) => x !== r && x.like === r.like && s.walls[x.wall]); delete r.like; for (const x of heirs) x.like = r.id; continue; }      // the one it was like is gone: the first of the others takes its place, as it was
+    r.like = q.id; for (const k of SAME) if (q[k] != null) r[k] = structuredClone(q[k]); else delete r[k]; }
+}
 export function settleRows(s) {
+  settleLike(s);
   for (const r of Object.values(s.rows)) {
     const w = s.walls[r.wall]; if (!w) { dropRow(s, r.id, true); continue; }
     const a = solveRow(r, frame(w).L, r.between ? bays(s, r.wall) : []); if (a.clash) continue;      // it can't be kept: the openings stay where they were, and the editor says why

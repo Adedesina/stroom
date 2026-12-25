@@ -7,7 +7,7 @@ import { attachments, carry, centerline, pathLength, GEO_EPS, wallT, peers } fro
 import { frame, fromAxisDoor } from './openings.js';
 import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
-import { settleRows, ownChange, dropRow } from './rows.js';
+import { settleRows, ownChange, dropRow, shareSet } from './rows.js';
 import { beds, settleBeds } from './groundfollow.js';
 import { settleHoods } from './hood.js';
 import { settleFrame, memberSay, madeMember, changedMember, moveMember, holderAt } from './structure.js';
@@ -270,7 +270,7 @@ function applyOnly(s, op) {
     case 'delWin': ownChange(s, op.id, null); delete s.wins[op.id]; break;
     // a row (rows.js): openings spread along a wall by one rule
     case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;
-    case 'setRow': if (s.rows?.[op.id]) { Object.assign(s.rows[op.id], structuredClone(op.set)); for (const [k, v] of Object.entries(op.set)) if (v === null) delete s.rows[op.id][k]; } break;
+    case 'setRow': if (s.rows?.[op.id]) for (const [id, set] of shareSet(s, op.id, op.set)) { Object.assign(s.rows[id], structuredClone(set)); for (const [k, v] of Object.entries(set)) if (v === null) delete s.rows[id][k]; } break;
     case 'delRow': dropRow(s, op.id, op.keep); break;
     case 'addFurn': { const f = { id: op.id, type: op.type, x: op.x, y: op.y, rot: op.rot || 0 }; for (const k of ['name', 'h', 'flip', 'w', 'd', 'who', 'wake', 'sun', 'sym', 'grown', 'tall', 'plant', 'built', 'look', 'lv', 'z']) if (op[k] != null) f[k] = op[k]; s.furn[op.id] = f; break; }
     case 'moveFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], { x: op.x, y: op.y, rot: op.rot ?? s.furn[op.id].rot }); for (const r of op.along || []) if (s.furn[op.id] && s.furn[r.id]) Object.assign(s.furn[r.id], { x: op.x + r.dx, y: op.y + r.dy, rot: r.rot }); break;      // along: what stands on it (sits.js)
