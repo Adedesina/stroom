@@ -19,6 +19,8 @@
 - After many edits in 3D some walls could lose a side. They no longer do.
 - On a sharp screen the panels could turn black while the 3D view moved. They no longer do.
 - Trees far from the house no longer slow the plan down, and a tree's crown over a door is no longer called a blocked door.
+- **A quick flick turns the building in 3D.** It used to spring back to where it was, because only the part of the turn already seen was counted. Now the whole drag counts, and it settles on the next corner.
+- **The tools fit narrow windows.** On an upright tablet or in half a screen they get a little narrower, and then stand in two rows, as on a phone. None is cut off.
 
 ## Not released yet · stairs: drawn along any line, built from real parts
 - **Free line**, in the Stairs tool: click along the way people walk, double-click at the top. The stair bends with it, may be wider at the foot, and is pulled into shape by its dots, in plan and in 3D, or by typing.

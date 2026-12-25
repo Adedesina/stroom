@@ -213,7 +213,13 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const corner = (a) => Math.round((a - QT / 2) / QT) * QT + QT / 2;
   lockIso(true);
   controls.addEventListener('start', () => { aim = null; controls.enableDamping = true; });
-  let aimTo = 0; controls.addEventListener('end', () => { if (iso && !kept) { controls.enableDamping = false; aim = corner(controls.getAzimuthalAngle()); aimTo = performance.now() + 300; } });      // no coasting: it settles straight onto the corner
+  let aimTo = 0; controls.addEventListener('end', () => { if (iso && !kept) settle(); });      // no coasting: it settles straight onto the corner
+  // the view follows the hand a little behind, so when a quick drag is let go most of the turn is still to come: all of it counts for which corner is the nearest, and the view turns on from where it is seen now (a quarter turn at most, so it never comes round the other way)
+  function settle() {
+    const t = controls.target, a = controls.getAzimuthalAngle(); controls.enableDamping = false; controls.update();
+    const b = controls.getAzimuthalAngle(), d = Math.max(-QT, Math.min(QT, a - b)), v = camera.position.clone().sub(t), c = Math.cos(d), s = Math.sin(d); aim = corner(b); aimTo = performance.now() + 300;
+    if (d) { camera.position.set(t.x + v.x * c + v.z * s, camera.position.y, t.z - v.x * s + v.z * c); controls.update(); }
+  }
   let reach = 20;
   const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4c8, 1.2); scene.add(hemi);
   const key = new THREE.DirectionalLight(0xffffff, 2.6); key.castShadow = true; scene.add(key, key.target);

@@ -3410,6 +3410,23 @@ def t(a):
         a.key('Escape'); a.key('Escape'); a.key('1'); a.w(250); other = 'wall' if k != 'wall' else 'check'; a.p.locator(f'.dock .ti[data-k={other}]').click(); a.w(250); a.key(key.lower()); a.w(900 if k == 'sim' else 350); o[k] = a.p.locator(f'.dock .ti[data-k={k}]').get_attribute('aria-pressed') == 'true' or (key, a.ev("[...document.querySelectorAll('.dock .ti[aria-pressed=true]')].map((b) => b.dataset.k)"))
     a.key('Escape'); a.key('Escape'); a.key('1'); a.w(300); a.key('Shift+?'); a.w(400); T = a.p.locator('.sheet').first.inner_text() if a.p.locator('.sheet').count() else a.ev("document.querySelector('#studio').innerText"); o['the list of keys'] = [x for x in ('Garden', 'Simulate', 'Structure', 'Roof', 'Furniture') if x not in T] == [] or T[:300]; return yes(o)
 
+@test('SR131', 'However narrow the window, every tool is on the screen, no name runs into the next one, and an open tray stands clear above them; where they no longer fit side by side they stand in two rows')
+def t(a):
+    a.reset(); a.tool('wall'); a.w(400); o = {}; J = '''() => { const B = [...document.querySelectorAll('.dock .ti')], r = (e) => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }, T = B.map(r), N = B.map((b) => { const g = document.createRange(); g.selectNodeContents(b.lastElementChild); return r(g); }), hit = (p, q) => p[0] < q[2] - .5 && q[0] < p[2] - .5 && p[1] < q[3] - .5 && q[1] < p[3] - .5, two = (L) => L.some((p, i) => L.slice(0, i).some((q) => hit(p, q))), t = r(document.querySelector('.tac')), d = r(document.querySelector('.dock'));
+        return { n: T.length, rows: new Set(T.map((q) => Math.round(q[1]))).size, on: [...T, d].every((q) => q[0] >= 0 && q[2] <= innerWidth && q[3] <= innerHeight), wide: Math.min(...T.map((q) => q[2] - q[0])), tiles: two(T), names: two(N), clear: t[3] <= d[1], tray: t[0] >= 0 && t[2] <= innerWidth && t[1] >= 0 }; }'''
+    for w, rows in ((1440, 1), (1180, 1), (1024, 1), (834, 1), (820, 1), (768, 2), (700, 2), (621, 2), (600, 2), (390, 2), (360, 2)):
+        a.p.set_viewport_size({'width': w, 'height': 900}); a.w(350); q = a.ev(J); a.shot(f'SR131-{w}') if w in (820, 768) else None; o[str(w)] = q['n'] == 15 and q['rows'] == rows and q['on'] and q['wide'] >= 40 and not q['tiles'] and not q['names'] and q['clear'] and q['tray'] or q
+    return yes(o)
+
+@test('SR132', 'In 3D a quick flick turns the building to the next corner, the other way brings it back, a small nudge turns nothing; a slow drag as long ends in the same place')
+def t(a):
+    a.reset(size=(900, 700)); a.key('3'); a.w(900); az = lambda: round(a.ev('__rg.v3d.eye().az')) % 360; o = {}
+    def pull(dx, steps, ms=0):
+        a.p.mouse.move(450, 140); a.p.mouse.down()
+        for i in range(steps): a.p.mouse.move(450 + dx * (i + 1) / steps, 140); a.w(ms) if ms else None
+        a.p.mouse.up(); a.p.wait_for_function("() => { const q = __rg.v3d.eye().az, k = Math.abs((((q - 45) % 90) + 90) % 90), on = Math.min(k, 90 - k) < .01; window.__on = on && window.__at === q ? (window.__on || 0) + 1 : 0; window.__at = q; return window.__on > 20; }", timeout=30000); return az()
+    s = az(); o['a flick'] = pull(180, 2) == (s - 90) % 360 or [s, az()]; o['back'] = pull(-180, 2) == s or [s, az()]; o['a nudge'] = pull(20, 2) == s or [s, az()]; o['slowly'] = pull(180, 12, 60) == (s - 90) % 360 or [s, az()]; o['a long flick'] = pull(-350, 2) == (s + 90) % 360 or [s, az()]; o['no errors'] = not a.errors or a.errors; return yes(o)
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
