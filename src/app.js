@@ -1,6 +1,7 @@
 import { landOf, within, offEdge, gardenWells } from './ground.js';
 import { gardenNotes } from './gardenadvice.js';
 import { GroundTool } from './groundtool.js';
+import { Stroke, SIZES as BRUSH } from './brush.js';
 import { joinOp, bedAtPoint, rowOp, plantingOf, bedPieces, saidOfKind } from './planting.js';
 import { outsideOp } from './face.js';
 import { neighboursOf } from './shade.js';
@@ -607,7 +608,17 @@ function paint() {
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118]; }
   ui.lift = finger.on ? 26 : 0; if (finger.on) { for (const q of [ui.stairTip, ui.hover]) if (q?.text) q.text = said(q.text); if (ui.snap?.label) ui.snap.label = said(ui.snap.label); }      // in the words of a finger, and clear of it
   if (ui.sizing) { ui.grip = null; ui.rounds = []; } else if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();      // while a size is typed the thing changes under its handles: none are shown
-  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; roofLines(c); draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (studio) studio.painted(); else tintBars(c.A); }
+  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; roofLines(c); draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (ui.brush?.on) drawBrush(); if (studio) studio.painted(); else tintBars(c.A); }
+// ---------- the brush (brush.js) ----------
+// ui.brush: { on, ft: across, near, mix: [{ key, name, piece }], at }
+function brushSize(ft) { ui.brush.ft = Math.round(Math.max(BRUSH[0], Math.min(BRUSH[1], ft)) * 2) / 2; paint(); studio?.lib?.brushed?.(); }
+function brushTo(p) { const B = drag.B; ui.brush.at = p; B.to([p.x, p.y]); const n = B.trees.length, low = B.low.length || B.is; ui.hover = { x: p.x, y: p.y, text: [B.kinds.length ? `${n} tree${n === 1 ? '' : 's'}` : '', low ? (B.is || 'bed') : ''].filter(Boolean).join(' and ') }; paint(); }
+function drawBrush() {
+  const S = drag?.mode === 'brush' ? drag.B : null, p = ui.brush.at; if (!S && !(p && (placing?.piece.plant || ground.is))) return; const g = cv.getContext('2d'), d = cv.width / cv.clientWidth, X = (q) => [view.ox + q[0] * view.scale, view.oy + q[1] * view.scale]; g.save(); g.setTransform(d, 0, 0, d, 0, 0); const ink = studio?.dark ? '#f4f3ef' : '#141414';
+  if (S?.rings.length) { g.beginPath(); for (const r of S.rings) { r.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...X(q))); g.closePath(); } g.fillStyle = 'rgba(96,120,72,.22)'; g.fill(); g.strokeStyle = 'rgba(66,88,48,.8)'; g.lineWidth = 1; g.stroke(); }
+  for (const t of S?.trees || []) { const [x, y] = X([t.x, t.y]); g.beginPath(); g.arc(x, y, Math.max(2, (t.p.w / CELL_IN / 2) * view.scale), 0, 7); g.fillStyle = 'rgba(96,120,72,.35)'; g.fill(); g.strokeStyle = 'rgba(66,88,48,.9)'; g.lineWidth = 1; g.stroke(); g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fillStyle = 'rgba(66,88,48,1)'; g.fill(); }
+  if (p) { const [x, y] = X([p.x, p.y]); g.beginPath(); g.arc(x, y, ui.brush.ft * view.scale, 0, 7); g.strokeStyle = ink; g.globalAlpha = 0.75; g.lineWidth = 1.2; g.setLineDash([5, 4]); g.stroke(); } g.restore();
+}
 // the lines of the pitched roofs over the level being drawn, in cells; and the ones that are picked
 function roofLines(c) {
   const R = Object.values(c.s.roofs || {}).filter((r) => !r.hide); ui.roofPicked = R.filter((r) => ui.selSet.has(r.id)); ui.roofLines = null; if (!R.length) return;
@@ -1410,6 +1421,7 @@ cv.addEventListener('pointerdown', (e) => {
   const put = (f, seen) => { if (e.pointerType !== 'touch') return f(p, e); drag = { mode: 'put', start, f, seen }; seen?.(p, e); };
   if (e.button === 2 && chain) { endChain(); return; }
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
+  if (ui.brush?.on && !e.button && (placing?.piece.plant && !placing.start || ground.is && ground.is !== 'site')) { const B = ui.brush; drag = { mode: 'brush', start, B: new Stroke(state, { pieces: ground.is ? [] : B.mix.length ? B.mix.map((m) => m.piece) : [placing.piece], is: ground.is || null, r: B.ft, near: B.near, seed: hist.branch(L()).ops.length + 1 }) }; preview = null; brushTo(p); return; }
   if (placing?.piece.plant && !placing.start && e.pointerType !== 'touch') { drag = { mode: 'row', start, a: [Math.round(p.x), Math.round(p.y)], id: rid('g') }; placing.at = p; ghost(); return; }
   if (placing) { const see = (p) => { if (placing) { placing.at = p; ghost(); } }; put((p) => { see(p); putDown(e.shiftKey); }, see); return; }
   if (ground.is) { drag = { mode: 'ground', start }; ground.down(p, e); return; }
@@ -1527,6 +1539,7 @@ cv.addEventListener('pointermove', (e) => {
     ui.rounds = roundHandles(); paint(); return;
   }
   if (drag?.mode === 'put') { drag.seen?.(toCell(e), e); return; }
+  if (drag?.mode === 'brush') { brushTo(toCell(e)); return; } if (ui.brush?.on && !drag && ground.is && ground.is !== 'site') { ui.brush.at = toCell(e); ui.hover = null; if (preview) preview = null; paint(); return; }
   if (placing && !drag) return;      // the picked piece follows the pointer (see arm)
   if (drag?.mode === 'row') { const q = toCell(e); if (!drag.moved && Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) < 6) return; drag.moved = true; let b = [q.x, q.y]; if (!e.altKey) { const d = [b[0] - drag.a[0], b[1] - drag.a[1]], g = Math.PI / 12, t = Math.round(Math.atan2(d[1], d[0]) / g) * g, l = d[0] * Math.cos(t) + d[1] * Math.sin(t); b = [drag.a[0] + l * Math.cos(t), drag.a[1] + l * Math.sin(t)]; } drag.op = placing && rowOp(state, placing.piece, drag.a, b, drag.id, 1 + Object.values(state.shapes || {}).reduce((m, x) => Math.max(m, x.ground?.z ?? 0), 0)); if (drag.op) { previewOp(drag.op); const n = plantingOf(preview.s)?.beds.get(drag.id)?.L.length || 0; ui.hover = { x: q.x, y: q.y, text: `${n} ${saidOfKind(placing.piece)} in a row` }; paint(); } return; }
   if (drag?.mode === 'ground') { ground.move(toCell(e), Math.hypot(e.clientX - drag.start.x, e.clientY - drag.start.y) > 5); return; } if (!drag && ground.is) { ground.hover(toCell(e)); return; }
@@ -1751,6 +1764,7 @@ cv.addEventListener('pointerup', (e) => {
   const d = drag; drag = null; if (!d) return; if (d.mode === 'put') { d.f(toCell(e), e); return; }
   const del = ui.deleting; ui.deleting = false;
   setState(chain ? 'chain' : 'idle');
+  if (d.mode === 'brush') { const r = d.B.done(rid); ui.hover = null; if (r.no) { toast(r.no); paint(); return; } placing?.asset.put?.(r.op); commit(r.op); if (placing) { placing.id = rid('f'); placing.op = null; } ui.brush.last = r.ids; renderTop(); return; }
   if (d.mode === 'pan') return; if (d.mode === 'row') { if (!placing) return; if (!d.moved || !d.op) { putDown(e.shiftKey); return; } const { asset } = placing; disarm(); asset.put?.(d.op); commit(d.op); selectIds([d.id]); if (e.shiftKey) arm(asset); return; } if (d.mode === 'ground') { ground.up(toCell(e), e.shiftKey); return; } if (d.mode === 'shape') { shapes.up(e); return; } if (d.mode === 'pull') { pull.up(); return; } if (d.mode === 'frame') { frames.up(e, toCell(e)); return; }
   if (d.mode === 'siteMove') { if (d.place) siteOp({ t: 'placeUnit', x: d.place.x, y: d.place.y, label: 'Moved the plan on the lot' }); return; }
   if (d.mode === 'wallDraw') {
@@ -1887,6 +1901,7 @@ function arm(asset, e) {
 function disarm() { if (!placing) return false; cancelAnimationFrame(placing.frame); placing = null; if (ui.in3d && v3d) { mark3(v3d, null); shapes.number(''); $('view3d').style.cursor = ''; soon(); } preview = null; ui.hover = null; cv.style.cursor = 'default'; syncInsp(); paint(); renderTop(); return true; }
 const onPlan = (ev) => { const r = cv.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; };
 function ghost() {
+  if (ui.brush?.on && placing.piece.plant) { ui.brush.at = placing.at; preview = null; ui.hover = null; paint(); return; }
   const P = placing, b = place({ ...P.piece, x: 0, y: 0, rot: P.rot });
   P.op = { t: 'addFurn', id: P.id, ...P.piece, ...dropAt(P.at.x, P.at.y, b), rot: P.rot }; P.into = null; const Q = goodOf(P.piece.sym) && standAt(P.piece, P.at, P.rot, b, A.tops, P); if (Q?.no) { P.no = Q.no; preview = null; ui.hover = { x: P.at.x, y: P.at.y, text: Q.no }; if (ui.in3d) { mark3(v3d, null); shapes.number(Q.no, P.ev); soon(); } else paint(); return; } if (Q) Object.assign(P.op, Q);
   const bed = bedAtPoint(state, P.piece, [P.at.x, P.at.y]); if (bed) { P.into = bed.id; P.op = joinOp(state, bed.id, P.piece, [P.at.x, P.at.y]); if (!P.op) { if (preview) preview = null; ui.hover = { x: P.at.x, y: P.at.y, text: `${armed(P.asset).name} grows in this bed already` }; paint(); return; } previewOp(P.op); const L = plantingOf(preview.s)?.beds.get(bed.id), k = P.op.set.ground.mix.find((m) => m.plant === P.piece.plant), n = L?.L.filter((q) => q.k === k?.id).length || 0; ui.hover = { x: P.at.x, y: P.at.y, text: `${n} ${saidOfKind(P.piece)} · ${bed.name.toLowerCase()} · click to plant` }; paint(); return; }
@@ -2037,6 +2052,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && ui.numeric == null) { spaceDown = true; e.preventDefault(); return; }
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
   if (e.key === 'Escape' && ground.is) { e.preventDefault(); if (drag?.mode === 'ground') cancelDrag(); else ground.drop(); return; }
+  if (ui.brush?.on && (placing?.piece.plant || ground.is)) { if (e.key === '[' || e.key === ']') { e.preventDefault(); return brushSize(ui.brush.ft * (e.key === ']' ? 1.25 : 0.8)); } if (mod && k === 'z') { e.preventDefault(); if (drag?.mode === 'brush') { drag = null; paint(); } else (e.shiftKey ? doRedo : backOne)(); return; } if (e.key === 'Enter') { e.preventDefault(); return; } }
   if (placing) {
     if (e.key === 'Escape' || (mod && k === 'z')) { e.preventDefault(); disarm(); return; }
     if (k === 'r' && !mod) { placing.rot = (placing.rot + (e.shiftKey ? 3 : 1)) % 4; placing.turned = true; if (placing.at) ghost(); return; }
@@ -2946,7 +2962,7 @@ const api = {
   // a dormer: the wall of the side that is picked, else its front
   facing: () => { const up = state.shapes?.[one()]; if (standsOn(up)) return shapes.wallOf?.() || up.slope.on[0]; const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(floorOf(state).walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
   caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook,
-  sizeAll, ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, builtIn, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {}), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
+  sizeAll, brush: (set) => { ui.brush = { on: false, ft: 20, near: 'touch', mix: [], ...(ui.brush || {}), ...(set || {}) }; if (set) { if (set.ft) brushSize(ui.brush.ft); preview = null; ui.hover = null; paint(); } return ui.brush; }, ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, builtIn, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {}), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,
   // would the piece fit at this angle? The whole floor is checked once for each quarter, and kept until something changes
