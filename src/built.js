@@ -10,7 +10,7 @@
 import { minus, joined, shadow, READY } from './csg.js';
 import { closed, volume, clipMesh, plate, areaOf, normals, named, oneSurface } from './loft.js';
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
-import { frame, LEAF_MAX } from './openings.js';
+import { frame } from './openings.js';
 import { doorPieces } from './doors.js';
 import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
@@ -235,29 +235,24 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   return out;
 }
 // ---------- what stands in a plain opening ----------
-// A door in the plan is a leaf on hinges in a frame, and a window a pane in a frame. These are those parts, one mesh for each material, in inches, less what a roof or a cut takes off the wall
-// they are in (K). Shaped openings, and those with a frame of their own, bring theirs from prisms.js. The sizes are drawing sizes, not a product's: frame 2 in, leaf 1 3/4 in, sash 1 3/4 in.
-const JAMB = 2, LEAF = 1.75, lined = new WeakMap();
+// The frame round the pane of a window, and the threshold of a door that leads outside: one mesh, in inches, less what a roof or a cut takes off the wall they are in (K). The doors
+// themselves are made in doors.js. Shaped openings, and those with a frame of their own, bring theirs from prisms.js. The sizes are drawing sizes, not a product's: a frame of 2 in.
+const JAMB = 2, lined = new WeakMap();
 export function fittings(geo, clearIn, K = null) {
   const key = `${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`; let by = lined.get(geo); if (!by) lined.set(geo, (by = new Map())); if (by.has(key)) return by.get(key);
-  const parts = { frame: [], leaf: [], pane: [] }, whole = footprintOf(geo); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
+  const parts = [], whole = footprintOf(geo); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
     for (const o of g.openings) {
       const door = !!o.hung, win = o.kind === 'window'; if (o.form || o.shape || o.door || o.virtual || o.fill || o.mullions || !(door || win) || !o.cut?.length) continue;
-      const S = o.cut.map((p) => F.along(p) * CELL_IN), a = Math.min(...S), b = Math.max(...S), lo = door ? 0 : o.sill ?? 30, hi = Math.min(H, door ? DOOR_H * 12 : o.head ?? 84); if (!(b - a > 3 * JAMB) || hi - lo < 3 * JAMB) continue;
+      const S = o.cut.map((p) => F.along(p) * CELL_IN), a = Math.min(...S), b = Math.max(...S), lo = door ? 0 : o.sill ?? 30, hi = Math.min(H, door ? doorTop(o) * 12 : o.head ?? 84); if (!(b - a > 3 * JAMB) || hi - lo < 3 * JAMB) continue;
       // a piece from s0 to s1 along the wall, z0 to z1 up, d0 to d1 across it from its middle line. On a curved wall it is made of short straight ones
-      const n = F.arc || F.spline ? Math.max(1, Math.ceil((b - a) / 9)) : 1, bar = (to, s0, s1, z0, z1, d0, d1) => { const m = n > 1 ? Math.max(1, Math.ceil(((s1 - s0) / (b - a)) * n)) : 1; for (let i = 0; i < m; i++) { const P = [0, 1].map((k) => F.at((s0 + ((s1 - s0) * (i + k)) / m) / CELL_IN)), at = (q, d, z) => [q.p[0] * CELL_IN + q.n[0] * d, q.p[1] * CELL_IN + q.n[1] * d, z], q = box8([at(P[0], d0, z0), at(P[1], d0, z0), at(P[1], d1, z0), at(P[0], d1, z0)], z1), c = K ? K.piece(q, g.id) : q; if (c.t.length) parts[to].push(c); } };
-      const out = T / 2 + 0.25; bar('frame', a, a + JAMB, lo, hi, -out, out); bar('frame', b - JAMB, b, lo, hi, -out, out); bar('frame', a + JAMB, b - JAMB, hi - JAMB, hi, -out, out); const x0 = a + JAMB, x1 = b - JAMB, top = hi - JAMB;
-      if (win) { bar('frame', x0, x1, lo, lo + JAMB, -out, out); continue; }
-      // the leaf hangs flush with the side it opens to; two of them where one would be too wide
-      const c = [0, 1].map((k) => o.hung.side * (T / 2 - LEAF * k)), d0 = Math.min(...c), d1 = Math.max(...c), mid = (x0 + x1) / 2, two = b - a > LEAF_MAX + 0.01, m = F.at((a + b) / 2 / CELL_IN), away = [1, -1].map((k) => [m.p[0] + m.n[0] * k * (g.t / 2 + 0.6), m.p[1] + m.n[1] * k * (g.t / 2 + 0.6)]);
-      if (away.some((p) => !whole.some((r) => holds(r, p)))) bar('frame', x0, x1, 0, 0.75, -out, out);      // a threshold where it leads outside
-      for (const [s0, s1, far] of two ? [[x0, mid - 0.125, false], [mid + 0.125, x1, true]] : [[x0, x1, o.hung.far]]) {
-        if (o.hung.glass) { const e = 4; bar('leaf', s0, s0 + e, 0.75, top, d0, d1); bar('leaf', s1 - e, s1, 0.75, top, d0, d1); bar('leaf', s0 + e, s1 - e, top - e, top, d0, d1); bar('leaf', s0 + e, s1 - e, 0.75, 0.75 + 2 * e, d0, d1); bar('pane', s0 + e, s1 - e, 0.75 + 2 * e, top - e, (d0 + d1) / 2 - 0.25, (d0 + d1) / 2 + 0.25); } else bar('leaf', s0, s1, 0.75, top, d0, d1);
-        const h = far ? s0 + 1.5 : s1 - 6.5; for (const [e0, e1] of [[d1, d1 + 2], [d0 - 2, d0]]) bar('frame', h, h + 5, 37, 38, e0, e1);      // a lever on both faces, away from the hinges
-      }
+      const n = F.arc || F.spline ? Math.max(1, Math.ceil((b - a) / 9)) : 1, bar = (s0, s1, z0, z1, d0, d1) => { const m = n > 1 ? Math.max(1, Math.ceil(((s1 - s0) / (b - a)) * n)) : 1; for (let i = 0; i < m; i++) { const P = [0, 1].map((k) => F.at((s0 + ((s1 - s0) * (i + k)) / m) / CELL_IN)), at = (q, d, z) => [q.p[0] * CELL_IN + q.n[0] * d, q.p[1] * CELL_IN + q.n[1] * d, z], q = box8([at(P[0], d0, z0), at(P[1], d0, z0), at(P[1], d1, z0), at(P[0], d1, z0)], z1), c = K ? K.piece(q, g.id) : q; if (c.t.length) parts.push(c); } };
+      const out = T / 2 + 0.25;
+      if (win) { for (const [s0, s1, z0, z1] of [[a, a + JAMB, lo, hi], [b - JAMB, b, lo, hi], [a + JAMB, b - JAMB, hi - JAMB, hi], [a + JAMB, b - JAMB, lo, lo + JAMB]]) bar(s0, s1, z0, z1, -out, out); continue; }
+      const m = F.at((a + b) / 2 / CELL_IN), away = [1, -1].map((k) => [m.p[0] + m.n[0] * k * (g.t / 2 + 0.6), m.p[1] + m.n[1] * k * (g.t / 2 + 0.6)]);
+      if (away.some((p) => !whole.some((r) => holds(r, p)))) bar(a, b, 0, 0.75, -out, out);      // a threshold where a door leads outside
     } }
   const one = (L) => { const v = [], t = []; let s = 0; for (const m of L) { const n = v.length; let most = 0; v.push(...m.v); for (const q of m.t) { const r = q.map((i) => i + n); r.s = s + (q.s || 0); most = Math.max(most, q.s || 0); t.push(r); } s += most + 1; } return { v, t }; };
-  const r = { frame: one(parts.frame), leaf: one(parts.leaf), pane: one(parts.pane) }; by.set(key, r); return r;
+  const r = one(parts); by.set(key, r); return r;
 }
 const holds = (r, [x, y]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [e, f] = r[j]; if (b > y !== f > y && x < ((e - a) * (y - b)) / (f - b) + a) c = !c; } return c; };
 // the outer outline of the walls: what is inside it is indoors

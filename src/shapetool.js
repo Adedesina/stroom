@@ -288,7 +288,7 @@ export class ShapeTool {
   finish(P) {
     const D = this.d, r = solidOf({ make: 'extrude', profile: P, h: 12 }); if (r.say) { this.warn(`${r.say[0].toUpperCase()}${r.say.slice(1)}`); return; } P = { ...P, pts: P.pts.map((c) => ({ p: T2(c.p), ...(c.mid ? { mid: T2(c.mid) } : {}) })) }; this.d = null; this.typed = ''; this.number(''); this.say_ = null;
     if (this.redraw != null) { const sh = this.sh, q = sh && inPlay(sh, this.redraw), k = this.redraw; this.redraw = null; this.draw = null; this.S.drop3(); if (q) this.edit(q.put(P), `Drew outline ${k + 1} anew`); return this.sync(); }
-    const O = { F: D.F, host: D.host, profile: P }; this.out.push(O); this.face = null; this.seen(); if (this.make === 'loft') { if (this.out.length > 1) { const [a, b] = this.out, r2 = lofted([a, b]); this.draw = null; this.sec = 1; return this.born(this.hosted({ ...r2.shape }, a.host, 1)); } return this.sync(); }
+    const O = { F: D.F, host: D.host, profile: P }; this.out.push(O); this.face = null; this.inView(); if (this.make === 'loft') { if (this.out.length > 1) { const [a, b] = this.out, r2 = lofted([a, b]); this.draw = null; this.sec = 1; return this.born(this.hosted({ ...r2.shape }, a.host, 1)); } return this.sync(); }
     this.draw = null; if (this.make === 'revolve' || this.make === 'slope') return this.settle(); if (this.make === 'sweep') return this.startPath(); this.next.h = O.host && O.host.kind !== 'slab' ? 12 : this.next.tall || 96; this.sync();
   }
   // what a shape drawn on something has to do with it: pulled out of a solid it is part of it, pushed into anything it is a hole in it
@@ -401,7 +401,7 @@ export class ShapeTool {
   // looked at whole before, and grown out of the picture: the view goes back until it is whole again. And the face under the pointer is looked for again, now that the solid is another one
   after(e = null) { const back = this.whole0 && this.in3d; this.whole0 = false; if (back && !this.drag && !this.v.whole()) this.v.frame(); const look = () => { if (!this.in3d || this.drag) return; if (back && !this.v.whole()) this.v.frame(); if (e && e.pointerType !== 'touch' && !this.drawing() && this.open) this.point(e); }; if (back || e) requestAnimationFrame(() => requestAnimationFrame(look)); }
   // an outline that does not fit in the picture: the view goes back to take it in
-  seen() { if (!this.in3d) return; const low = document.querySelector('#studio .tac')?.getBoundingClientRect().top || innerHeight; if (this.spread().some((p) => { const [x, y] = this.client(p); return x < 8 || y < 8 || x > innerWidth - 8 || y > low - 8; })) this.v.frame(this.spread()); }
+  inView() { if (!this.in3d) return; const low = document.querySelector('#studio .tac')?.getBoundingClientRect().top || innerHeight; if (this.spread().some((p) => { const [x, y] = this.client(p); return x < 8 || y < 8 || x > innerWidth - 8 || y > low - 8; })) this.v.frame(this.spread()); }
   dropped(D, tap, P, e) {
     this.number(''); this.trouble(null); const typed = this.typed; this.typed = '';
     if (tap && !D.live && !typed) { this.S.drop3();
