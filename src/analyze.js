@@ -13,6 +13,7 @@ import { overhangAt } from './levels.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { bodiesOf, standsIn, depthIn, TOL } from './solid.js';
 import { inWords } from './units.js';
+import { isBath, fixtures, judge, amount, forWhom } from './bath.js';
 import { liftDoor, holds } from './lifts.js';
 
 // ---------- doors ----------
@@ -616,6 +617,16 @@ export function analyze(s, opts = {}) {
       if (!fitsSquare(rm, roomOf, occ, F, side, false)) add({ key: `room:${rm.name}:dim`, level: rm.tag === 'Bedroom' ? 'hard' : 'soft', rule: 'roomDim', msg: `${rm.name} is narrower than 7 ft somewhere it matters`, at });
       if (!rm.windowCells.length && rm.tag !== 'Bedroom') add({ key: `room:${rm.name}:window`, level: 'soft', rule: 'livingWindow', msg: `${rm.name} has no window`, at });
     }
+  }
+
+  // ---- how many people a bathroom is for (bath.js) ----
+  // Its own pieces, those behind its glass, and those in a room that opens only into it (a toilet with a door of its own)
+  const opensTo = new Map(); for (const g of doors) if (g.valid) across(g, (ra, rb) => { for (const [a, b] of [[ra, rb], [rb, ra]]) if (a >= 0 && a !== b) (opensTo.get(a) || opensTo.set(a, new Set()).get(a)).add(b); });
+  for (const rm of rooms) {
+    if (!isBath(rm, own(rm, 'shower') || own(rm, 'tub'), encl.has(rm.id))) continue;
+    const part = rooms.filter((r) => r === rm || encl.get(r.id) === rm.id || (opensTo.get(r.id)?.size === 1 && opensTo.get(r.id).has(rm.id) && !r.said?.share && !r.said?.once)), has = fixtures(part.flatMap((r) => r.furn));
+    rm.bath = { has, rows: judge(rm.tag, has, rm.said) };
+    for (const q of rm.bath.rows) if (q.state === 'not met') add({ key: `bath:${rm.said.id}:${q.rule}`, level: 'soft', rule: q.rule, msg: `${rm.name} has ${amount(q.of, q.has)} for ${forWhom(q)} (${RULES[q.rule].by === 'once' ? 'Stroom\'s own rule' : 'a guide from shared homes'}: ${q.need})`, at: centre(rm, F) });
   }
 
   // ---- daylight ----

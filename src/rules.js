@@ -38,6 +38,13 @@ export const RULES = {
   wheelchair:   r({ value: 36, text: 'Wheelchair route 36 in clear', source: '2010 ADA Standards 403.5.1' }),
   turning:      r({ value: 60, text: 'Wheelchair turning circle 60 in', source: '2010 ADA Standards 304.3.1' }),
   stackReach:   r({ value: 6, text: 'Wet fixtures within about 6 ft of a stack can share it', source: 'Plumbing layout rule of thumb' }),
+  // A bathroom's people (bath.js, 2026-12-25). by: which of its two numbers a rule reads, share (over a day) or once (at the same time). of: what it counts.
+  // table: [from, to, at least]. each: one for each so many people, and a part of that counts as a full one (our reading; the rule does not say).
+  bathBasins:   { by: 'once', of: 'basins', table: [[1, 1, 1], [2, 2, 2]], text: 'A basin each for the people who use a bathroom at the same time (one or two)', source: 'Stroom\'s own starting rule. No published source found', status: 'design rule' },
+  bathToilets:  { by: 'share', of: 'toilets', each: 6, text: 'A toilet for each 6 people who share a bathroom', source: 'Ohio Administrative Code 5122-30-14 (O), licensed shared homes. Only a guide anywhere else', status: 'read at the source, Dec 2026; not yet confirmed by an architect' },
+  bathLavs:     { by: 'share', of: 'basins', each: 6, text: 'A basin for each 6 people who share a bathroom', source: 'Ohio Administrative Code 5122-30-14 (O), licensed shared homes. Only a guide anywhere else', status: 'read at the source, Dec 2026; not yet confirmed by an architect' },
+  bathWash:     { by: 'share', of: 'wash', each: 8, text: 'A shower or bath for each 8 people who share a bathroom', source: 'Ohio Administrative Code 5122-30-14 (O), licensed shared homes. Only a guide anywhere else', status: 'read at the source, Dec 2026; not yet confirmed by an architect' },
+  bathMinutes:  { value: 15, busy: 120, text: 'Minutes each person needs, and how many minutes the busy time lasts, until the person types their own', source: 'An example to start from, not measured', status: 'assumed' },
   privacy:      { text: 'Toilet not in view from the front door or the sofa', source: 'Design judgement', status: 'design rule' },
   bathPath:     { text: 'Route to the bath should not cut through the seating', source: 'Design judgement', status: 'design rule' },
 

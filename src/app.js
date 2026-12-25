@@ -28,6 +28,7 @@ import { DENSITIES } from './labels.js';
 import { READY as BUILT, partsOf, builtLevel } from './built.js';
 import { isSpline, isCurved, isLoop, splineOf, splineFrame, tightest } from './curve.js';
 import { USES, USE_GROUPS, useOf, WALL_KINDS, enclosure } from './spaces.js';
+import { amount, forWhom, rush } from './bath.js';
 import { distributeOp, spacingSnap } from './spacing.js';
 import { openElevation } from './elevation.js';
 import { upset, keepPlaces, freshIds } from './rows.js';
@@ -2049,6 +2050,27 @@ const btn = (id, t, title = '') => `<button id="${id}"${title ? ` title="${esc(t
 // ---------- rooms: what the person says about them (spaces.js) ----------
 function roomUnder(p) { const i = Math.floor(p.x) - A.ox, j = Math.floor(p.y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H ? A.rooms[A.roomOf[j * A.W + i]] || null : null; }
 const cardRoom = () => (ui.roomPt ? roomUnder({ x: ui.roomPt[0], y: ui.roomPt[1] }) : null);
+// a bathroom asks for two numbers, answers each rule for them, and shows what the clock says (bath.js)
+const asked = (v) => (v == null ? '' : v), upTo = (el, max) => { const v = el.value.trim(), n = +v; if (!v && !el.validity?.badInput) return null; if (v && Number.isInteger(n) && n >= 1 && n <= max) return n; toast(`A whole number from 1 to ${max}, or empty`); return undefined; };
+const ONCE_MAX = 20;      // the most that can be typed for the same time
+function bathCard(r) {
+  if (!r.bath) return ''; const t = r.said || {}, c = rush(t), from = (by) => esc(RULES[r.bath.rows.find((q) => q.by === by).rule].source), say = { met: 'Met', 'not met': 'Not met', 'could not check': 'Could not check' }, css = { met: 'fix', 'not met': 'code', 'could not check': 'unk' };
+  return `<div id="rmBath"><h4>How many people?</h4>
+    <div class="props"><label title="Over a day, taking turns">Share it<input id="rmShare" type="number" min="1" max="99" inputmode="numeric" value="${asked(t.share)}" placeholder="not said"></label>
+      <label title="At one moment. Two basins do not say how many may share the room">At the same time<input id="rmOnce" type="number" min="1" max="${ONCE_MAX}" inputmode="numeric" value="${asked(t.once)}" placeholder="not said"></label></div>
+    ${t.once > t.share ? '<p>More at the same time than share it. Is one of these the wrong way round?</p>' : ''}
+    ${t.share ? `<h4>What the clock says</h4><div class="props"><label>Minutes each<input id="rmMins" type="number" min="1" max="240" inputmode="numeric" value="${asked(t.mins)}" placeholder="${c.mins}"></label><label>Busy time, minutes<input id="rmBusy" type="number" min="1" max="1440" inputmode="numeric" value="${asked(t.busy)}" placeholder="${c.busy}"></label></div>
+    <p id="rmClock">${t.share} × ${c.mins} = ${c.total} minutes of use, in ${c.busy}. ${c.need === 1 ? 'One at a time is enough, if they take turns.' : `One at a time is not enough: at least ${c.need} at the same time.`}${t.once < c.need ? ` You said ${t.once}.` : ''}</p>
+    ${c.need <= ONCE_MAX && (t.once == null || t.once < c.need) ? `<div class="row"><button id="rmUse">Use ${c.need} at the same time</button></div>` : ''}
+    <p class="muted">${c.own ? '' : 'The grey minutes are examples, not measured: type your own. '}The least it takes, if people spread out evenly.</p>` : ''}
+    ${t.share || t.once ? `<h4>What the rules say (advice)</h4><ul>${r.bath.rows.map((q) => `<li class="${css[q.state]}" data-bath="${q.rule}"><b>${say[q.state]}:</b> ${amount(q.of, q.has)}${q.need == null ? `, but ${esc(q.why)}` : ` for ${forWhom(q)}${q.state === 'met' ? '' : `. ${q.by === 'once' ? 'Stroom’s rule asks for' : 'The guide says'} ${q.need}`}`}</li>`).join('')}</ul>
+    <p class="muted"><small>Sharing: ${from('share')}.</small> <small>Same time: ${from('once')}.</small></p>` : '<p class="muted">Two different questions: ten people can share a bathroom that one uses at a time, if they take turns.</p>'}</div>`;
+}
+// where a bathroom is on the screen, for its card (a tall one) to stand beside it. Null when there is no room beside it: then the card goes by the name
+function bathBox() {
+  const r = cardRoom(); if (!r?.bath) return null; const b = (r.box ||= r.cells.reduce((q, c) => { const i = c % A.W, j = (c / A.W) | 0; return [Math.min(q[0], i), Math.min(q[1], j), Math.max(q[2], i + 1), Math.max(q[3], j + 1)]; }, [Infinity, Infinity, 0, 0]));
+  const [x0, y0] = px([b[0] + A.ox, b[1] + A.oy]), [x1, y1] = px([b[2] + A.ox, b[3] + A.oy]), side = 330; return x0 > side || cv.clientWidth - x1 > side ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null;
+}
 function roomCard() {
   const r = cardRoom(); if (!r) return '';
   const t = r.said || {}, u = useOf(t.use), ground = lv.activeLevel(project).index === 0;
@@ -2056,6 +2078,7 @@ function roomCard() {
     <div class="props"><label>Name<input id="rmN" type="text" maxlength="40" value="${esc(t.name || '')}" placeholder="${esc(r.name)}"></label>
       <label class="wide">Use<select id="rmU"><option value="">From what is in it</option>${USE_GROUPS.map((g) => `<optgroup label="${g}">${USES.filter((x) => x.group === g).map((x) => `<option ${x.name === t.use ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
     ${r.people && !r.open ? `<p class="muted">${r.people} people at ${u.load} sf each<small>${esc(u.basis)}. Counted on the area inside the walls.</small></p>` : ''}
+    ${bathCard(r)}
     ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button>`}${lv.activeLevel(project).index === lv.levelList(project).length - 1 ? `${ground ? '<div class="row opts">' : ''}<button id="rmS" class="${t.sky ? 'on' : ''}" title="Takes the roof off over this room: a skylight, an open court">Open to the sky</button></div>` : ground ? '' : '</div>'}`;
 }
 function wireRoomCard(el) {
@@ -2064,6 +2087,10 @@ function wireRoomCard(el) {
   const set = (patch, label) => { const id = r.said?.id || rid('rm'); commit({ t: 'setRoom', id, x: r.label.x, y: r.label.y, set: patch, label }); };
   num2($('rmN'), (v) => set({ name: v.trim().slice(0, 40) }, v.trim() ? `Named a room ${v.trim().slice(0, 40)}` : 'Cleared a room name'));
   $('rmU').onchange = (e) => set({ use: e.target.value }, e.target.value ? `${r.name}: use set to ${e.target.value}` : `${r.name}: use cleared`);
+  const count = (id, key, max, label) => { const el = $(id); if (el) num2(el, () => { const n = upTo(el, max), was = r.said?.[key] ?? null; if (n === undefined || n === was) { el.value = asked(was); return; }
+    setTimeout(() => { const to = document.activeElement?.id; set({ [key]: n }, n == null ? `${r.name}: ${label} cleared` : `${r.name}: ${label} ${n}`); if (/^rm/.test(to)) $(to)?.focus(); }, 0); }); };      // the card is written again: the field the person went on to keeps its place
+  count('rmShare', 'share', 99, 'people who share it'); count('rmOnce', 'once', ONCE_MAX, 'people at the same time'); count('rmMins', 'mins', 240, 'minutes each'); count('rmBusy', 'busy', 1440, 'minutes of busy time');
+  if ($('rmUse')) $('rmUse').onclick = () => { const n = rush(r.said).need; set({ once: n }, `${r.name}: people at the same time ${n}`); };
   if ($('rmO')) $('rmO').onclick = () => set({ open: !r.said?.open }, r.said?.open ? `${r.name}: floor put back` : `${r.name}: open to below`);
   if ($('rmS')) $('rmS').onclick = () => set({ sky: !r.said?.sky }, r.said?.sky ? `${r.name}: roof put back` : `${r.name}: open to the sky`);
 }
@@ -2477,7 +2504,7 @@ const api = {
   roofOpen: () => !!stack?.sky?.length, switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
   empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || drag || chain || ui.stairDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,
   // where the card may stand: the thing itself, what belongs to it, and what lies round it, in pixels
-  box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
+  box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return bathBox() || { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   dragging: () => !!(drag && drag.moved && drag.mode !== 'pan') || !!placing, stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,
   own: (b) => { const g = ui.grip && px(ui.grip.at); return [{ x: b.x - 5, y: b.y - 5, w: b.w + 10, h: b.h + 10 }, ...(g ? [{ x: g[0] - 12, y: g[1] - 12, w: 24, h: 24 }] : []), ...(ui.texts || []).filter((t) => t.kind === 'dim').map((t) => ({ x: t.box[0] + view.ox, y: t.box[1] + view.oy, w: t.box[2] - t.box[0], h: t.box[3] - t.box[1] }))]; },
   near: (b, w, h) => { const on = new Set(selIds()); return seatRound({ view, px, sel: null, pieces: A.furn.filter((f) => !on.has(f.f.id) && !f.f.hide).map((f) => ({ id: f.f.id, r: f.draw })), corners: (p) => rectOf(p.r), names: (ui.texts || []).filter((t) => t.kind === 'room' && !t.off).map(({ box: [x0, y0, x1, y1] }) => [x0 / view.scale, y0 / view.scale, x1 / view.scale, y1 / view.scale]), lined_: () => [...A.geo.walls.entries()].filter(([id]) => !on.has(id)).map(([, g]) => ({ P: g.P, t: g.t })) }, null, b, w, h); },

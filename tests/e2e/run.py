@@ -1594,6 +1594,21 @@ def tool01(app):
     return ok, f'{a}; after sliding the wall past its point: {b} (tag {tag["x"]} to {t2["x"]}); undo: {c}', app.shot('GT01_room_use')
 
 
+@test('GT10', 'How many people a bathroom is for (a shared house)', 'Two numbers, never worked out from the pieces: who shares it and who uses it at the same time; the clock joins them; advice only')
+def tool_bath(app):
+    app.reset(room(0, 0, 20, 16) + [{'t': 'addFurn', 'id': 't', 'type': 'toilet', 'x': 1, 'y': .375, 'rot': 0}, {'t': 'addFurn', 'id': 'v', 'type': 'vanity', 'x': 6, 'y': .375, 'rot': 0}, {'t': 'addFurn', 'id': 's', 'type': 'shower', 'x': 13, 'y': .375, 'rot': 0}], scale=16)
+    n = lambda: app.ev('__rg.A.checks.length'); tag = lambda: {k: v for k, v in list(app.state().get('rooms', {}).values() or [{}])[0].items() if k in ('share', 'once', 'mins', 'busy')} if app.state().get('rooms') else {}
+    card(app, 8, 11); before = n(); first = app.p.inner_text('#rmBath'); app.p.click('#rmShare'); app.p.keyboard.type('10'); app.p.keyboard.press('Tab'); app.p.wait_for_function('document.activeElement?.id === "rmOnce" && __rg.A.rooms.some((r) => r.said?.share === 10)')
+    half = app.p.inner_text('#rmBath'); app.p.keyboard.type('1'); app.p.keyboard.press('Enter'); app.p.wait_for_function('__rg.A.rooms.some((r) => r.said?.once === 1)'); both = app.p.inner_text('#rmBath'); two = tag(); shot = app.shot('GT_bath_people')
+    quiet = n(); app.p.fill('#rmShare', '0'); app.p.press('#rmShare', 'Enter'); app.p.wait_for_timeout(120); bad = tag(); app.p.click('#rmUse'); used = tag(); app.key('Meta+z'); undone = tag()
+    app.p.fill('#rmBusy', '1'); app.p.press('#rmBusy', 'Enter'); app.p.wait_for_function('__rg.A.rooms.some((r) => r.said?.busy === 1)'); far = 'at least 150 at the same time' in app.p.inner_text('#rmBath') and not app.p.is_visible('#rmUse'); app.key('Meta+z')      # past what can be typed: said, and not offered
+    app.code(); told = app.ev('__rg.A.checks.filter((c) => /^bath:/.test(c.key)).map((c) => c.kind)'); app.code(False)
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A.rooms.some((r) => r.said?.share)', timeout=20000); back = tag()
+    ok = 'Two different questions' in first and 'Met' not in first and 'Could not check: 1 basin, but nobody has said how many use it at the same time' in half and 'at least 2 at the same time' in half and 'You said 1' in both and 'Not met: 1 toilet for 10 people' in both and 'Ohio' in both
+    ok = ok and two == {'share': 10, 'once': 1} and bad == two and used == {'share': 10, 'once': 2} and undone == two and back == two and quiet == before and far and told == ['code'] * 3
+    return ok, f'{two}; a zero is refused {bad == two}; a tap on the sum {used}, undone {undone}, after reload {back}; problems {before} then {quiet}, with the code checks on {len(told)} lines of advice', shot
+
+
 @test('GT02', 'Open a floor (a house stair hall, a curved edge)', 'The slab has a hole with the true curve; nothing may stand there; undo closes it')
 def tool02(app):
     app.reset(room(0, 0, 60, 40), scale=8); app.p.click('#lvAdd'); base = app.ev('__rg.lv.slabArea(__rg.stack.slabs[1]) / 4')

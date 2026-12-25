@@ -324,9 +324,16 @@ $('#room').addEventListener('keydown', (e) => {
 });
 
 // ---------- the panels ----------
+// The clock joins the two numbers (owner, 25 Dec 2026): sharers x minutes each, against how long the busy time lasts. The least it takes, never filled in unless tapped.
+const MINS = 15, BUSY = 120;      // examples to start from, not measured
+const rush = (n, mins, busy) => ({ total: n * mins, need: Math.max(1, Math.ceil((n * mins) / busy - 1e-9)) });
+const clock = (R) => { const m = R.mins ?? MINS, b = R.busy ?? BUSY, own = R.mins != null && R.busy != null, q = R.people == null ? null : rush(R.people, m, b);
+  return `<div class="note" id="clock"><p><b>Let the clock connect them</b></p><div class="row s" style="margin-bottom:8px"><label class="row">Minutes each ${numField('pm', m, 'minutes each person needs', 1, 240, 5)}</label><label class="row">Busy time, minutes ${numField('pb', b, 'how many minutes the busy time lasts', 5, 1440, 15)}</label></div>
+    ${q ? `<p>${R.people} × ${m} = <b>${q.total} minutes</b> of use, in ${b} minutes. ${q.need === 1 ? 'One at a time is enough, if they take turns.' : `One at a time is not enough: it takes at least <b>${q.need} at the same time</b>.`}${R.once != null && R.once < q.need ? ` <span class="un">You said ${R.once}.</span>` : ''}</p>${q.need <= 20 && (R.once == null || R.once < q.need) ? `<p><button data-once="${q.need}">Use ${q.need} at the same time</button></p>` : ''}` : '<p>Say how many share it, and the sum fills in.</p>'}
+    <p class="q s">${own ? '' : 'The starting minutes are examples, not measured: type your own. '}This is the least it takes. It assumes people spread out evenly.</p></div>`; };
 const askPeople = (R) => `<div class="field"><span>How many people share this bathroom?</span><div class="row">${numField('pp', R.people, 'people who share this bathroom', 1, 20)}<button data-no="people" aria-pressed="${R.people == null}">Not said</button></div></div>
     <div class="field"><span>How many should be able to use it at the same time?</span><div class="row">${numField('po', R.once, 'people using it at the same time', 1, 20)}<button data-no="once" aria-pressed="${R.once == null}">Not said</button></div></div>
-    ${R.once > R.people && R.people != null ? '<p class="un s">More people at the same time than share it. Is one of these the wrong way round?</p>' : '<p class="q s">Two different questions. Ten people can share a bathroom that only one can use at a time, if they take turns.</p>'}`;
+    ${R.once > R.people && R.people != null ? '<p class="un s">More people at the same time than share it. Is one of these the wrong way round?</p>' : '<p class="q s">Two different questions. Ten people can share a bathroom that only one can use at a time, if they take turns.</p>'}${clock(R)}`;
 const ruleItem = (r, extra = '') => `<p style="font-weight:600;margin:0 0 2px">${esc(sentence(r))}</p><p class="s q" style="margin:0">${r.must ? 'Must have' : 'Nice to have'} · ${srcSay(r)}${r.why ? `<br>${esc(r.why)}` : '<br>No reason given'}</p>${extra}`;
 const P = {
   draw: () => `<h2>Draw a bathroom you would be proud of</h2><p>In five short steps, you turn the way you plan a bathroom into rules another architect can use.</p><p>Drag the pieces around. They stop at walls and at each other, and you can turn them with R. The bathroom on the left is a sample: change it, or start with an empty room.</p>
@@ -394,6 +401,7 @@ const byId = (id) => rules().find((r) => r.id === id), fresh = () => { code = ''
 const setPeople = (k, v) => { hold(); room()[k] = v == null ? null : Math.min(20, Math.max(1, Math.round(v))); draw(); };
 function setNum(id, v) {
   if (id === 'pp' || id === 'po') return setPeople(id === 'pp' ? 'people' : 'once', v); if (v == null) return draw();
+  if (id === 'pm' || id === 'pb') { hold(); room()[id === 'pm' ? 'mins' : 'busy'] = Math.round(Math.min(id === 'pm' ? 240 : 1440, Math.max(id === 'pm' ? 1 : 5, v))); return draw(); }
   if (id === 'rN') { hold(); room().win = Math.min(3, Math.max(0, Math.round(v))); return draw(); }
   if (id === 'rW' || id === 'rD') { resize(id === 'rW' ? 'w' : 'd', Math.min(300, Math.max(36, Math.round(v)))); draw(); }
 }
@@ -403,7 +411,7 @@ document.addEventListener('click', async (e) => {
   if (b.id === 'sideWrite' || b.id === 'sideUse') { S.side = b.id === 'sideWrite' ? 'write' : 'use'; S.sel = null; look = open = tell = null; return draw(); }
   if (d.go) return go(d.go);
   if (d.n) { const i = $('#' + d.n), was = i.value === '' ? null : +i.value; return setNum(d.n, was == null ? 1 : was + +d.d); }
-  if (d.no) return setPeople(d.no, null);
+  if (d.no) return setPeople(d.no, null); if (d.once) return setPeople('once', +d.once);
   if (d.add) return add(d.add);
   if (b.id === 'tUndo') return back(undo, redo); if (b.id === 'tRedo') return back(redo, undo);
   const it = R.items.find((i) => i.id === S.sel); if (b.id === 'tTurn' && it) { if (!turn(it, R)) say('There is no room to turn it here.'); return draw(); } if (b.id === 'tDel' && it) { hold(); R.items = R.items.filter((i) => i !== it); S.sel = null; return draw(); }
@@ -419,7 +427,7 @@ document.addEventListener('click', async (e) => {
   if (d.undo) { delete (d.undo[0] === 'o' ? S.off : S.change)[d.undo.slice(1)]; noteCode = ''; return draw(); }
   if (d.ok) { const id = d.ok.slice(1), why = $('#cW').value.trim(); if (!why) { say('Add a reason first. It is what makes the rule better.'); return $('#cW').focus(); } if (d.ok[0] === 'o') S.off[id] = { why }; else { const r = S.got.rules.find((q) => q.id === id), to = $('#cT').value; if (to === '' || !(+to >= 0)) return say('Type a number.'); S.change[id] = { to: +to, why, band: verdict(r, S.room2).band ?? null }; } open = null; noteCode = ''; return draw(); }
   switch (d.do) {
-    case 'empty': hold(); S.mine = { w: 96, d: 84, people: S.mine.people, once: S.mine.once, win: 1, door: 58, items: [] }; S.sel = null; return draw();
+    case 'empty': hold(); S.mine = { w: 96, d: 84, people: S.mine.people, once: S.mine.once, mins: S.mine.mins, busy: S.mine.busy, win: 1, door: 58, items: [] }; S.sel = null; return draw();
     case 'fixrule': { const id = tell.r.id; tell = null; S.step = 'word'; draw(); look = id; return $(`[data-look="${id}"]`)?.scrollIntoView({ block: 'center' }); }
     case 'fixme': tell.r.judged[tell.t.key] = tell.said === 'yes' ? 'no' : 'yes'; tell = null; fresh(); return draw();
     case 'close': open = null; return draw();
@@ -433,7 +441,7 @@ document.addEventListener('click', async (e) => {
   }
 });
 document.addEventListener('change', (e) => {
-  const t = e.target, d = t.dataset; if (['pp', 'po', 'rW', 'rD', 'rN'].includes(t.id)) return setNum(t.id, t.value === '' ? null : +t.value);
+  const t = e.target, d = t.dataset; if (['pp', 'po', 'pm', 'pb', 'rW', 'rD', 'rN'].includes(t.id)) return setNum(t.id, t.value === '' ? null : +t.value);
   if (d.t) { const [id, i, k] = d.t.split(','), r = byId(id), v = num(t.value, +k === 2 ? 0 : 1, 999); if (v != null && t.value !== '') { r.table[+i][+k] = Math.round(v); r.judged = {}; } fresh(); return draw(); }
   if (d.is) { const r = byId(d.is), v = num(t.value, 0, 9999); if (v != null && t.value !== '') { r.is = v; r.judged = {}; } fresh(); return draw(); }
   if (d.by) { const r = byId(d.by), n = (t.value === 'once' ? S.mine.once : S.mine.people) || 2; if (r.table) r.is = r.table[0][2]; r.by = t.value || 'share'; r.table = t.value ? [[n, n, r.is]] : null; r.judged = {}; fresh(); return draw(); }
@@ -447,7 +455,7 @@ const start = (d) => { if (d?.S?.v === 1) S = { ...START(), ...d.S }; draw(); };
 try { const was = JSON.parse(localStorage.getItem(KEY)); if (was?.v === 1) { S = { ...START(), ...was }; if (S.got.id === 'sample') S.got = SAMPLE(); } } catch {}   // read before the first draw, which saves
 if (location.hash === '#use') S.side = 'use'; if (location.hash === '#write') S.side = 'write';
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S })); draw(); if (hot?.ready) hot.ready(start); else if (hot?.data) start(hot.data);
-window.ruleMaker = { M, testRoom, roomOf, sentence, trials, verdict, encode, decode, cleanPack, slide, box, get S() { return S; } };
+window.ruleMaker = { M, rush, testRoom, roomOf, sentence, trials, verdict, encode, decode, cleanPack, slide, box, get S() { return S; } };
 }
 </script>
 </body>

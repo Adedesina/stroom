@@ -245,7 +245,7 @@ function applyOne(s, op) {
     case 'setRoom': {
       const t = ((s.rooms ||= {})[op.id] ||= { id: op.id, x: op.x, y: op.y });
       for (const [k, v] of Object.entries(op.set || {})) { if (v == null || v === '' || v === false) delete t[k]; else t[k] = v; }
-      if (!t.name && !t.use && !t.open && !t.sky) delete s.rooms[op.id]; break;
+      if (Object.keys(t).every((k) => k === 'id' || k === 'x' || k === 'y')) delete s.rooms[op.id]; break;      // nothing left of what was said
     }
     case 'batch': for (const o of op.ops) applyOne(s, o); break;
     case 'xform': xform(s, op); break;

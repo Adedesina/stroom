@@ -203,7 +203,7 @@ This is not legal advice. In Ohio an architect may seal only work they know dire
 | What a pack needs | What Stroom has | What changes |
 |---|---|---|
 | Rules as data | Furniture clearances already work this way. Of 58 checks, 19 could be data now, 13 need one more fact, and 26 are impossible geometry that must stay in code | A small new file beside `src/rules.js`, which stays as it is |
-| Number of people on a room | A room tag can hold it, but it is ignored or deleted | `src/model.js:248`, `src/analyze.js:412` and the room card |
+| Number of people on a room | **Done for bathrooms** on the working branch (25 December 2026): the room tag keeps both numbers. It was ignored or deleted before | Other rooms: `src/analyze.js:413` and the room card (`src/app.js:2080`) |
 | Advice that is off until asked for | Any rule Stroom does not know is already treated this way | The pack gets its own switch and count |
 | "Why is this wall here?" | It already keeps the full record of each check | Show pack, author, source and version |
 | A whole bathroom as one suggestion | A suggestion can already hold several pieces | Something to generate them |
@@ -215,7 +215,7 @@ Everything in that table was read or run in the code ([code notes](../research_n
 | # | Try | What it proves | Size | Done when | Stop or change course if |
 |---|---|---|---|---|---|
 | 1 | **The swap.** 3 to 5 housing architects write bathroom rules in the rule maker (`lab/rules/index.html`), use each other's, and send their reasons back | Architects can write rules and read a stranger's, and the reasons are worth having | First version made. It is one page, separate from the planner | Most finish 4 rules in 30 minutes alone, agree with the author on 7 of 8 test rooms or can say why not, nobody reads "could not check" as a pass, and each author gets at least one reason they would act on | They keep saying "it depends", or rewrite most of each other's rules |
-| 2 | **"This bathroom is for 4 people."** Stroom's five room rules become data, and a room takes two numbers: people who share it, and people at the same time | Your example, from start to finish | Small, about 105 lines | All tests pass, a typed number beats Stroom's estimate, no number says "could not check", and old projects open unchanged | Architects decide by bedrooms, not head count. Then use bedrooms |
+| 2 | **"This bathroom is for 4 people."** Stroom's five room rules become data, and a room takes two numbers: people who share it, and people at the same time | Your example, from start to finish | The two numbers and four sourced rules are built, on the working branch only. Turning the five room rules into data is still to do | All tests pass, a typed number beats Stroom's estimate, no number says "could not check", and old projects open unchanged | Architects decide by bedrooms, not head count. Then use bedrooms |
 | 3 | **Two rival packs.** Ohio's and New York's housing funders on one 3-bed flat | The format survives real disagreement | Small, mostly data; not estimated | Both answers show with their sources, New York's trade of bedroom area for living area can be written, and area rules say "could not check" until Stroom measures area their way | Most rules need arithmetic. Then add the library |
 | 4 | **A pack that travels.** Open, save, pin a version, change a rule | The same drawing gives the same answer later, with the author named | Medium, about 120 lines | It is stored once, undo removes it, and a tampered file is refused | People always want the newest version. Then design the offer to update |
 | 5 | **"Lay out this bathroom."** Needs 2; the wall fault is fixed | One architect's layout fills another's room | Medium, about 200 lines | Up to three visibly different layouts within a second, none inside a wall, and a plain reason when nothing fits | Fewer than half of ten real bathrooms get an offer worth keeping |
@@ -228,9 +228,9 @@ Everything in that table was read or run in the code ([code notes](../research_n
 
 **Fixed on 24 December 2026: furniture inside walls.** The check treated walls as having no thickness, so the sample's 60-inch tub sat in a bathroom 55.5 inches wide and nothing was said. Furniture now stops exactly on the wall's face, however it is moved, and the check measures the true size of the piece against the wall as drawn (`src/solid.js`, `src/field.js`). Old drawings open as they were, with any piece in a wall shown in red. The sample bathroom is 6 inches wider so that its tub fits.
 
-Room area is measured to the middle of the walls, while the room card says "inside the walls" (`src/app.js:2058`). Sample Bedroom 1 shows 150 square feet but has 139.5, so a bedroom that Stroom counts at 70 to 75 square feet may be under the 70 minimum inside its walls and still pass (`src/analyze.js:612`). The more exact measure is not a ready replacement, because on the curved tower floor it leaks into neighbouring rooms (`src/spaces.js:38`).
+Room area is measured to the middle of the walls, while the room card says "inside the walls" (`src/app.js:2080`). Sample Bedroom 1 shows 150 square feet but has 139.5, so a bedroom that Stroom counts at 70 to 75 square feet may be under the 70 minimum inside its walls and still pass (`src/analyze.js:613`). The more exact measure is not a ready replacement, because on the curved tower floor it leaks into neighbouring rooms (`src/spaces.js:38`).
 
-Smaller ones: clearances round up to 6 inches, so 21 is tested as 24 (`src/rules.js:95`); two rooms with the same name share one check record (`src/analyze.js:611`); suggestions switch off on every tower level measured (`src/app.js:649`); and the tub clearance cites a figure that, in Ohio's version, shows a different distance (`src/rules.js:16`).
+Smaller ones: clearances round up to 6 inches, so 21 is tested as 24 (`src/rules.js:102`); two rooms with the same name share one check record (`src/analyze.js:612`); suggestions switch off on every tower level measured (`src/app.js:650`); and the tub clearance cites a figure that, in Ohio's version, shows a different distance (`src/rules.js:16`).
 
 ## Your decisions, and what would prove this wrong
 
@@ -240,6 +240,7 @@ Smaller ones: clearances round up to 6 inches, so 21 is tested as 24 (`src/rules
 |---|---|
 | Is "people" said of a bathroom or of a home? | The bathroom first. Homes come with number 6 |
 | Which people? | Two numbers, never one: how many **share** the bathroom, and how many can use it **at the same time**. Neither is worked out from the pieces drawn |
+| What connects the two numbers? | The clock: people who share it × minutes each, against how long the busy time lasts. 10 × 15 = 150 minutes in a 120-minute morning needs at least 2 at the same time. The architect types the minutes and decides (25 December 2026) |
 | Do waivers go back to the author? | Yes, as part of the format |
 | How do the architects take part? | Through an interface, not on paper. The owner can bring 3 to 5, and may ask on LinkedIn |
 | May furniture stand inside a wall? | Never. It may touch the face of the wall and go no further, unless the person deliberately makes it their own exception |

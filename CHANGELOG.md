@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet · how many people a bathroom is for
+- Tap a bathroom and its card asks two questions: how many people share it, and how many can use it at the same time. They are different. Ten people can share a bathroom that only one uses at a time, if they take turns. Stroom never works either number out from the sinks, toilets and showers you drew.
+- The clock connects the two. Type how many minutes each person needs and how long the busy time lasts, and the card shows the sum: 10 people × 15 minutes = 150 minutes of use, in 120, so one at a time is not enough. One tap uses the answer, and one undo takes it back. The minutes it starts with are examples, not measurements.
+- Four rules answer for your numbers: basins for the people there at the same time (Stroom's own starting rule), and toilets, basins, and showers or baths for the people who share it (an Ohio rule for licensed shared homes, only a guide anywhere else). Each answer is "Met", "Not met" or "Could not check", and names its source. A number you have not given is "Could not check", never "Met".
+- This is advice. It never blocks or moves anything, and the list of problems shows it only with the code checks on.
+- A double vanity counts as two basins, and a toilet in a room of its own counts for the bathroom it opens into.
+- In the Studio, the card stands beside the bathroom instead of over it, and scrolls when it is taller than the window.
+- Drawings you have already made open as before.
+
 ## Not released yet · furniture stays out of the walls
 - A piece of furniture can no longer stand inside a wall. It stops exactly on the wall's face, slides along it, and goes into a corner until it touches both walls. This holds for straight, angled, curved, thick, glass and low walls, however you move the piece: dragging, arrow keys, turning, typing a size or a place, copying, pasting, or moving several at once.
 - While you drag, the piece stays on your side of the wall. It goes through only when your pointer does. Where there is no room for it, the edit is refused in plain words and nothing changes.
