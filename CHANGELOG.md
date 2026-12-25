@@ -16,6 +16,8 @@
 - Walls you draw snap to the grid's lines and crossings.
 - **Curved beams.** On a bent or round grid, beams run straight from column to column or **Curved** along the line. A beam by itself has a **Curve** number. In 3D and in IFC they are true curves.
 - A curved beam twists as well as it bends, and that is counted. It has to be glued wood or a steel tube; for anything else it says it cannot be worked out. The joint that keeps its ends from rolling over is not checked.
+- Fixed: where two beams met a third at almost the same place, less than a millionth of an inch apart, that beam could be worked out wrongly. It is right now, and so is Size to carry there.
+- The number or letter of a line can be clicked whatever you are drawing in Structure.
 - Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
 
 ## 25 Dec 2026 · lifts go on a wall

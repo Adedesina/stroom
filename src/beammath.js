@@ -5,10 +5,12 @@
 // ---------- statics ----------
 // A straight beam of one section on any number of props. L: its length; props: [x...] from its start; fix: [left, right], an end built in; loads: [{ w, a, b }] (lb/in from a to b) or [{ P, at }]
 // Gives { R: [at each prop], M0: [moment held at a built-in end], at(x) -> { V, M, y }, xs } or { say } when it would fall or turn over
+// inches: two places on a beam nearer than this are one. A piece between them would be so stiff beside the others that the sums lose all their figures
+const TINY = 0.01;
 export function solve({ L, props, loads = [], EI = 1, fix = [false, false] }) {
-  const P = [...new Set(props.map((x) => +x.toFixed(6)))].sort((a, b) => a - b); if (!(L > 0)) return { say: 'it has no length' };
+  const P = [...new Set(props.map((x) => (Math.abs(x) < TINY ? 0 : Math.abs(x - L) < TINY ? L : +x.toFixed(6))))].sort((a, b) => a - b); if (!(L > 0)) return { say: 'it has no length' };
   if (!P.length) return { say: 'nothing holds it' }; if (P.length < 2 && !((fix[0] && P[0] === 0) || (fix[1] && Math.abs(P[0] - L) < 1e-6))) return { say: 'it is held at one place only' };
-  const X = [...new Set([0, L, ...P, ...loads.flatMap((q) => (q.P != null ? [q.at] : [q.a, q.b]))].map((x) => +Math.max(0, Math.min(L, x)).toFixed(6)))].sort((a, b) => a - b), n = X.length, N = 2 * n, K = Array.from({ length: N }, () => new Float64Array(N)), F = new Float64Array(N), ix = (x) => X.findIndex((q) => Math.abs(q - x) < 2e-6);
+  const kept = [], X = [...new Set([0, L, ...P, ...loads.flatMap((q) => (q.P != null ? [q.at] : [q.a, q.b]))].map((x) => +Math.max(0, Math.min(L, x)).toFixed(6)))].sort((a, b) => a - b).filter((x, i, A) => { const pin = (q) => q === 0 || q === +L.toFixed(6) || P.includes(q); if (pin(x)) return kept.push(x); return !(kept.length && x - kept.at(-1) < TINY) && !A.some((q, j) => j > i && q - x < TINY && pin(q)) && kept.push(x); }), n = X.length, N = 2 * n, K = Array.from({ length: N }, () => new Float64Array(N)), F = new Float64Array(N), ix = (x) => X.reduce((m, q, i) => (Math.abs(q - x) < Math.abs(X[m] - x) ? i : m), 0);
   const seg = X.slice(1).map((x, i) => { const l = x - X[i], m = (x + X[i]) / 2; return { l, w: loads.reduce((s, q) => (q.P == null && q.a < m && q.b > m ? s + q.w : s), 0) }; });
   // four numbers an element: sag and slope at both ends. The load on it goes to its ends as the forces that would hold it still
   const ke = (l) => { const k = EI / l ** 3; return [[12, 6 * l, -12, 6 * l], [6 * l, 4 * l * l, -6 * l, 2 * l * l], [-12, -6 * l, 12, -6 * l], [6 * l, 2 * l * l, -6 * l, 4 * l * l]].map((r) => r.map((x) => x * k)); }, fe = (l, w) => [(w * l) / 2, (w * l * l) / 12, (w * l) / 2, (-w * l * l) / 12];
