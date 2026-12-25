@@ -13,6 +13,8 @@ import { against } from './roofs.js';
 import { loneDormer, beside, mainAt, frontOf } from './dormer.js';
 import { memberOf, wordFor, moveMember, isColumn } from './structure.js';
 import { footOfMember } from './framing.js';
+import { stairPlan } from './stairs.js';
+import { isLift } from './lifts.js';
 import { mapped as mapCase } from './casework.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
@@ -98,6 +100,7 @@ export function mirrorOp(s, ids, axis = 'x') {
   const P = parts(s, ids);
   // a door alone mirrors in place: it swaps the hinge to the other jamb (the same as flipping its hinge)
   const only = !P.walls.length && !P.furn.length && !P.stairs.length && !P.roofs.length && !P.cases.length && !P.shapes.length && !P.members.length;
+  if (only && P.doors.length && P.doors.every((id) => s.doors[id].up)) return { error: 'A garage door is the same either way round' };
   if (only && P.doors.length) return { op: { t: 'batch', ops: P.doors.map((id) => ({ t: 'setDoor', id, set: { hinge: 1 - s.doors[id].hinge } })), label: 'Mirrored a door' } };
   if (only && !P.roofs.length && !P.cases.length) return { error: 'A window is the same either way round' };
   const up = loneDormer(s, ids), q = up && frontOf(up); if (q) { const [a, c] = q.o, [x, y] = q.M.map((v) => v / CELL_IN), r = [2 * a * a - 1, 2 * a * c, 2 * a * c, 2 * c * c - 1]; return xformOp(s, ids, [...r, tidy(x - r[0] * x - r[2] * y), tidy(y - r[1] * x - r[3] * y)], 'Mirrored a dormer'); }      // left for right, as one stands before it
@@ -122,8 +125,10 @@ export function clearOf(s, ids, dx = 4, dy = 4) {
   const R = ids.map((id) => s.shapes?.[id]).filter((sh) => sh?.slope && !sh.slope.stands); if (!R.length) return { dx, dy }; let x0 = Infinity, x1 = -Infinity; const at = (x) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }; for (const sh of R) for (const r of shapeFoot(sh).rings) for (const p of r) at(p[0]); for (const id of ids) if (s.walls[id]) for (const p of centerline(s.walls[id])) at(p[0]); return { dx: Math.ceil(x1 - x0) + dx, dy: 0, say: 'The copy stands beside it, clear of its roof' };
 }
 // from (here and in pasteOp): where each new piece of furniture comes from, so that beside a wall the copy stays on that side of it (field.js)
+// where a copy of a stair, a lift or an escalator goes by itself: beside the first, as wide as that is
+function besideStair(st) { const p = stairPlan(st, 120), n = [-Math.sin(st.a), Math.cos(st.a)], d = [p.outline, ...(p.room?.above === false ? [p.room.poly] : [])].flat().map((q) => q[0] * n[0] + q[1] * n[1]), k = Math.max(...d) - Math.min(...d) + (isLift(st) ? 1 : 0); return [n[0] * k, n[1] * k]; }
 export function duplicateOp(s, ids, dx = 4, dy = 4) {
-  let say = ''; const up = arguments.length < 3 && loneDormer(s, ids); if (up) { const q = beside(s, up); if (q.say) return { error: q.say }; ({ dx, dy } = q); }      // a dormer: beside it on the same slope
+  const own = arguments.length > 2; let say = ''; const up = arguments.length < 3 && loneDormer(s, ids); if (up) { const q = beside(s, up); if (q.say) return { error: q.say }; ({ dx, dy } = q); }      // a dormer: beside it on the same slope
   else if (arguments.length < 3) ({ dx, dy, say } = clearOf(s, ids, dx, dy));
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), ops = [], map = {}, out = [], from = {};
   for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; if (!come.includes(id)) out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
@@ -142,9 +147,10 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, look: o.look, up: o.up, low: o.low, head: o.head, make: o.make } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, ...winLook(o) });
   }
   for (const id of P.furn) { const f = s.furn[id], nid = rid('f'), { draw: R } = place(f); out.push(nid); from[nid] = [R.x + R.w / 2, R.y + R.h / 2]; const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
-  ops.push(...stairCopies(P.stairs.map((id) => s.stairs[id]), Math.round(dx), Math.round(dy), out));
   ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come), ...memberCopies([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, map, P.members)], tidy(dx), tidy(dy), map, out)); for (const o of ops) if (o.t === 'addWall' && map[o.stands]) o.stands = map[o.stands];
   for (const id of P.cases) { const nid = rid('cs'); out.push(nid); const { id: _, lock, hide, ...run } = structuredClone(s.cases[id]); ops.push({ t: 'addCase', id: nid, run: { ...run, ...mapCase(run, [1, 0, 0, 1, tidy(dx), tidy(dy)]) } }); }
+  // a stair, a lift or an escalator goes beside the first, as wide as it is; with walls it goes where they go
+  for (const id of P.stairs) { const st = s.stairs[id], [x, y] = P.walls.length || own ? [Math.round(dx), Math.round(dy)] : besideStair(st); ops.push(...stairCopies([st], x, y, out)); }
   if (!ops.length) return { error: 'Nothing to duplicate' };
   return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out, say, from };
 }
