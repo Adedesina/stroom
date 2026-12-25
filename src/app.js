@@ -937,7 +937,7 @@ function headMost(o, s = state) {
   const w = s.walls[o.wall], G = w && wallsWith(s, A, w.id), H = w ? Math.min(wallHs(s, w), G.clearIn ?? 1e4) : 96; if (!w) return H; const K = cutLevel(s, G.geo, G.clearIn, { all: true }), r = K?.fit ? roomOver(K, G.geo.walls.get(w.id), o) : null; if (G.up) return r == null ? H : Math.min(H, Math.floor((o.head + r) * 8 + 1e-3) / 8); return r == null ? H : Math.floor((o.head + r) * 8 + 1e-3) / 8;
 }
 // how the next window or door is made, as the Opening tray says (studio/made.js)
-const nextMade = (kind) => { const m = (ui.madeNext ||= { door: {}, window: { opens: 'hung' } })[kind]; return { ...(m && Object.keys(m).length ? { make: structuredClone(m) } : {}), ...(kind === 'door' && ui.madeGlass ? { glass: true } : {}) }; };
+const nextMade = (kind) => { const m = (ui.madeNext ||= { door: {}, window: { opens: 'hung' } })[kind]; return { ...(m && Object.keys(m).length ? { make: structuredClone(m) } : {}), ...(kind === 'door' && ui.madeGlass ? { glass: true } : {}), ...(kind === 'window' && ui.madeShape ? { shape: { ...ui.madeShape } } : {}) }; };
 // what the Opening tray holds, as the edit that puts it at sc along a wall. null: no room there
 function inOp(kind, wallId, sc, id) {
   const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const foot = footAt(state, wallId), width = Math.min(n.width / CELL_IN, w.stands ? Math.max(1, frame(w).L - 2 * wallT(w) - 1) : Infinity), pl = placeOn(state, wallId, sc, width, { tol: 8 / view.scale, z: w.stands ? null : upTo(kind === 'door' ? { head: n.head } : { sill: n.sill, head: n.head }) }); if (!pl) return null;
@@ -979,6 +979,19 @@ function resizeOpening(kind, id, width) {
   if (!pl) return toast(`A ${Math.round(width * CELL_IN)} in ${kind} doesn't fit on this wall`);
   if (kind === 'door' && !trying && !state.doors[id].up) ui.doorW = width;      // the next door is the same size
   commit({ t: kind === 'door' ? 'setDoor' : 'setWin', id, set: { width, s: pl.s }, label: `${kind === 'door' ? 'Door' : 'Window'} width ${Math.round(width * CELL_IN)} in` });
+}
+
+// the same size, or type, for many openings in one step. set: { width, sill, head } in inches, more: what else each gets. What does not fit stays as it was, and is said
+function sizeAll(ids, set, more = null, label = null) {
+  const s = structuredClone(state), ops = [], no = []; let locked = 0, rows = 0;
+  for (const id of ids) {
+    const door = !!s.doors[id], o = s.doors[id] || s.wins[id]; if (!o) continue; if (o.lock) { locked++; continue; } if (o.row) { rows++; if (more?.make !== undefined) ops.push({ t: 'setRow', id: o.row, set: { make: more.make } }); continue; }
+    const w = s.walls[o.wall], put = { ...(more || {}) }, sill = door ? 0 : set.sill ?? o.sill, head = set.head ?? o.head ?? 80, top = door ? Math.min(wallHs(s, w), s.clearH ?? 1e4) : headMost({ ...o, sill, head }, s); if (head > top + 0.05 || head - sill < (door ? 60 : 6) || sill < 0) { no.push(id); continue; }
+    if (set.width != null && Math.abs(set.width / CELL_IN - o.width) > 1e-6) { const pl = set.width >= (door ? 18 : 6) && placeOn(s, o.wall, o.s + o.width / 2 + (set.shift || 0) / CELL_IN, set.width / CELL_IN, { skip: id, tol: 0, free: true, z: upTo(door ? { head } : { sill, head }) }); if (!pl) { no.push(id); continue; } put.width = set.width / CELL_IN; put.s = pl.s; }
+    if (!door && set.sill != null) put.sill = sill; if (set.head != null) put.head = head; Object.assign(o, put); ops.push({ t: door ? 'setDoor' : 'setWin', id, set: put });
+  }
+  const n = ops.length, say = [no.length && `${no.length} left as ${no.length > 1 ? 'they were: there is' : 'it was: there is'} no room for that size`, locked && `${locked} locked`, rows && set.width != null | set.sill != null | set.head != null && `${rows} in a row: change ${rows > 1 ? 'their' : 'its'} size square on`].filter(Boolean).join('. ');
+  if (n) commit(n > 1 ? { t: 'batch', ops, label: label || `Same size for ${n}` } : { ...ops[0], label: label || 'Changed its size' }); if (say) toast(say); return n;
 }
 
 // ---------- round a corner ----------
@@ -2933,7 +2946,7 @@ const api = {
   // a dormer: the wall of the side that is picked, else its front
   facing: () => { const up = state.shapes?.[one()]; if (standsOn(up)) return shapes.wallOf?.() || up.slope.on[0]; const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(floorOf(state).walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
   caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook,
-  ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, builtIn, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {}), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
+  sizeAll, ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, builtIn, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {}), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,
   // would the piece fit at this angle? The whole floor is checked once for each quarter, and kept until something changes

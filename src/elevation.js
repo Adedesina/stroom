@@ -16,7 +16,7 @@ import { rid } from './model.js';
 import { outlineEditor } from './outlines.js';
 import { simple } from './loft.js';
 import { isSolid, EXTRA } from './form.js';
-import { joineryOf, marksOf, panelsOf } from './joinery.js';
+import { joineryOf, marksOf, designOf, besideOf } from './joinery.js';
 import { builtLevel, project } from './built.js';
 import { cutLevel, cutsOnWall, roofOnWall, roomOver } from './carve.js';
 import { fmtIn, parseLength } from './units.js';
@@ -148,10 +148,10 @@ export function openElevation(app, wallId, sel = null) {
     g.save(); g.setLineDash([]); g.strokeStyle = '#111211'; const over = J.list.filter((p) => ['lintel', 'trim', 'sill'].includes(p.kind));
     const put = (p) => { g.beginPath(); ring(p.outer); for (const h of p.holes) ring(h); g.fillStyle = p.kind === 'glass' ? 'rgba(120,150,165,.28)' : over.includes(p) ? '#e9e6df' : '#f4f2ed'; g.fill('evenodd'); if (p.kind !== 'glass' && fine > 0.5) { g.lineWidth = p.kind === 'bar' ? 0.6 : 0.8; g.stroke(); } };
     if (J.sort === 'door') {      // its frame, one leaf or a pair, the panels and the handle
-      const D = RULES.doorLeaf, f = D.lining, h = J.q.head, two = W > 48, d = st().doors[o.id] || (trial || {}).doors?.[o.id] || o; g.lineWidth = 0.8; g.fillStyle = '#f4f2ed'; box(0, 0, W, h); g.fill(); g.stroke(); box(f, 0, W - f, h - f); g.stroke();
-      for (const [a, b, hinge] of two ? [[f, W / 2, 0], [W / 2, W - f, 1]] : [[f, W - f, d.hinge]]) {
-        const w = b - a, at = (u) => (hinge ? b - u : a + u); g.lineWidth = 0.7; if (two && a > f) { g.beginPath(); g.moveTo(U(a), Z(0)); g.lineTo(U(a), Z(h - f)); g.stroke(); }
-        if (d.glass) { const s = Math.min(4, w / 4); box(at(s), Math.min(9, h / 4), at(w - s), h - f - 4); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } else for (const [u0, z0, u1, z1] of panelsOf(d.make?.style, w, h - f)) { box(at(u0), z0, at(u1), z1); g.stroke(); }
+      const D = RULES.doorLeaf, f = D.lining, d = (trial || {}).doors?.[o.id] || st().doors[o.id] || o, [bl, br, bo] = besideOf(d), h = J.q.head - bo, x1 = W - br, way = d.make?.opens, two = x1 - bl > 48 || way === 'slide'; g.lineWidth = 0.8; g.fillStyle = '#f4f2ed'; box(bl, 0, x1, h); g.fill(); g.stroke(); box(bl + f, 0, x1 - f, h - f); g.stroke();
+      for (const [a, b, hinge] of two ? [[bl + f, (bl + x1) / 2, 0], [(bl + x1) / 2, x1 - f, 1]] : [[bl + f, x1 - f, d.hinge]]) {
+        const w = b - a, at = (u) => (hinge ? b - u : a + u); g.lineWidth = 0.7; if (way === 'fold') { g.beginPath(); g.moveTo(U((a + b) / 2), Z(0)); g.lineTo(U((a + b) / 2), Z(h - f)); g.stroke(); } if (two && a > bl + f) { g.beginPath(); g.moveTo(U(a), Z(0)); g.lineTo(U(a), Z(h - f)); g.stroke(); }
+        if (d.glass) { const s = Math.min(4, w / 4); box(at(s), Math.min(9, h / 4), at(w - s), h - f - 4); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } else { const Q = designOf(d.make?.style, w, h - f); for (const [u0, z0, u1, z1] of Q.lines) { box(at(u0), z0, at(u1), z1); g.stroke(); } for (const [u0, z0, u1, z1] of Q.panes) { box(at(u0), z0, at(u1), z1); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } }
         box(at(w - 7), D.handle - 0.45, at(w - 2.3), D.handle + 0.45); g.fillStyle = '#111211'; g.fill();
       }
     }

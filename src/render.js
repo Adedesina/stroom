@@ -581,8 +581,19 @@ function drawGarage(g, d, X, Y, S, sel) {
   g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = Math.max(2, (S * 2) / 6); line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.setLineDash([6, 4]); g.lineWidth = 1; ring(d.open); g.stroke(); if (d.up !== 'rollup') { g.lineWidth = 0.7; for (const r of d.guides) { const p = [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2], q = [(r[2][0] + r[3][0]) / 2, (r[2][1] + r[3][1]) / 2]; line(g, X(p[0]), Y(p[1]), X(q[0]), Y(q[1])); } }
   if (d.outward) { g.setLineDash([2, 3]); ring(d.outward); g.stroke(); } g.restore();
 }
+// a door that does not swing: past itself, into its wall (dashed there), along its face on a rail, or folded
+function drawStill(g, d, X, Y, S, sel) {
+  const t = RULES.doorLeaf.value / CELL_IN, deep = d.t || 1, one = (q) => { const L = Math.hypot(q.otherP[0] - q.hingeP[0], q.otherP[1] - q.hingeP[1]) || 1, c = [(q.otherP[0] - q.hingeP[0]) / L, (q.otherP[1] - q.hingeP[1]) / L], m = Math.hypot(q.tip[0] - q.hingeP[0], q.tip[1] - q.hingeP[1]) || 1, n = [(q.tip[0] - q.hingeP[0]) / m, (q.tip[1] - q.hingeP[1]) / m]; return { L, P: (u, v) => [q.hingeP[0] + c[0] * u + n[0] * v, q.hingeP[1] + c[1] * u + n[1] * v] }; }, ink = !d.valid ? RED : INK;
+  const bar = (F, a, b, v, dash = false) => { const R = [F.P(a, v - t / 2), F.P(b, v - t / 2), F.P(b, v + t / 2), F.P(a, v + t / 2)]; g.save(); if (sel) { g.strokeStyle = HALO; g.lineWidth = 6; poly(g, R, X, Y); g.stroke(); } g.strokeStyle = ink; g.lineWidth = 1; if (dash) g.setLineDash([3, 3]); poly(g, R, X, Y); if (!dash) { g.fillStyle = SHEETMODE ? SHEET.paper : '#ffffff'; g.fill(); } g.stroke(); g.restore(); };
+  if (d.how === 'slide') { const F = one(d), k = t * 0.65; bar(F, 0, F.L / 2 + 0.17, k); bar(F, F.L / 2 - 0.17, F.L, -k); return; }
+  for (const q of [d, d.twin]) { if (!q) continue; const F = one(q), L = F.L;
+    if (d.how === 'pocket') { g.save(); g.fillStyle = SHEETMODE ? SHEET.paper : '#ffffff'; const w = t * 0.95; poly(g, [F.P(-L, -w), F.P(0, -w), F.P(0, w), F.P(-L, w)], X, Y); g.fill(); g.restore(); bar(F, -L + 0.6, 0, 0, true); bar(F, 0, 0.6, 0); g.save(); g.strokeStyle = ink; g.lineWidth = 0.7; g.setLineDash([3, 3]); for (const v of [-t / 2, t / 2]) { const a = F.P(0.6, v), b = F.P(L, v); line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); } g.restore(); }
+    if (d.how === 'barn') { const v = deep / 2 + t; bar(F, 0, L, v); bar(F, -L, 0, v, true); }
+    if (d.how === 'fold') { const h = L / 2, a = F.P(0, 0), b = F.P(h * 0.25, h * 0.92), c = F.P(h * 0.5, 0); g.save(); for (const [w, s] of sel ? [[7, HALO], [Math.max(1.5, t * S * 0.8), ink]] : [[Math.max(1.5, t * S * 0.8), ink]]) { g.lineWidth = w; g.strokeStyle = s; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.lineTo(X(c[0]), Y(c[1])); g.stroke(); } g.setLineDash([3, 3]); g.lineWidth = 0.7; const e = F.P(L, 0); line(g, X(c[0]), Y(c[1]), X(e[0]), Y(e[1])); g.restore(); } }
+}
 function drawDoor(g, d, X, Y, S, sel, glass) {
   if (d.up) return drawGarage(g, d, X, Y, S, sel);
+  if (d.how && d.how !== 'swing') return drawStill(g, d, X, Y, S, sel);
   if (d.twin) drawDoor(g, { ...d, ...d.twin, twin: null }, X, Y, S, sel, glass);
   const h = d.hingeP, tip = d.tip;
   if (sel) { g.save(); g.fillStyle = 'rgba(17,18,17,0.07)'; g.beginPath(); g.moveTo(X(h[0]), Y(h[1])); d.arc.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); g.fill(); g.restore(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }

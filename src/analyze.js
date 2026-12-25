@@ -5,6 +5,7 @@ import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor, kindOf, inOhio } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { seatAll, sameHeight } from './sits.js';
+import { besideOf, leafIn } from './joinery.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, wallOutline, centerline, solveWalls, ringArea, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
@@ -548,7 +549,7 @@ export function analyze(s, opts = {}) {
   // ---- a wall standing in a door: measured over whole footprints, because 'valid' only asks whether a centreline crosses it ----
   // (an entrance in an opening too: doorIn gives its own place and width)
   for (const g of doors) {
-    const d = !g.entry && !g.shut && (g.inside ? doorIn(s.wins[g.inside]) : g.kind === 'door' && s.doors[g.id]), c = d && doorClear(s, d); if (!c || !c.by.length || (d.width - c.clear) * CELL_IN <= RULES.doorWall.value) continue;
+    const d = !g.entry && !g.shut && (g.inside ? doorIn(s.wins[g.inside]) : g.kind === 'door' && s.doors[g.id] && leafIn(s.doors[g.id])), c = d && doorClear(s, d); if (!c || !c.by.length || (d.width - c.clear) * CELL_IN <= RULES.doorWall.value) continue;
     const left = g.valid ? Math.round(c.clear * CELL_IN) : 0;      // a door that is not valid is not cut at all
     add({ key: `door:${g.id}:wall`, level: left < 1 ? 'hard' : 'soft', rule: 'doorWall', msg: left < 1 ? 'A wall stands in a door: no way through' : `A wall stands in a door: ${left} of ${Math.round(d.width * CELL_IN)} in left`, at: { x: g.mid[0], y: g.mid[1] }, door: g.id });
   }
@@ -592,7 +593,7 @@ export function analyze(s, opts = {}) {
     return R.y >= F.y + F.h ? { x: D.x, y: D.y + D.h, w: D.w, h: d } : R.y + R.h <= F.y ? { x: D.x, y: D.y - d, w: D.w, h: d } : R.x >= F.x + F.w ? { x: D.x + D.w, y: D.y, w: d, h: D.h } : { x: D.x - d, y: D.y, w: d, h: D.h };
   };
   furn.forEach((p) => {
-    if (!p.flat) for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.whole ? p.fp : p.draw)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    if (!p.flat && !p.host && !(p.z >= 80)) for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.whole ? p.fp : p.draw)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
@@ -1013,6 +1014,11 @@ export function analyze(s, opts = {}) {
   { const cut = Object.values(drawing.shapes || {}).some((sh) => sh.slope) && Object.values(drawing.wins).map((o) => ({ o, by: overhead(drawing, o, { get geo() { return geoNow(); } }) })).filter((q) => q.by != null && q.by < -0.5 && drawing.walls[q.o.wall]); if (cut?.length) { const w = cut.sort((a, b) => a.by - b.by)[0], P = frame(drawing.walls[w.o.wall]).at(w.o.s + w.o.width / 2).p, by = Math.round(-w.by); add({ key: `roofCut:${w.o.id}`, level: 'soft', rule: 'roofCut', n: cut.length, msg: cut.length > 1 ? `The roof cuts off the top of ${cut.length} windows, up to ${by} in` : `The roof cuts ${by} in off the top of a window`, at: { x: P[0], y: P[1] }, win: w.o.id }); } }
   labelRooms(rooms, roomOf, occ, F);
   if (opts.garden) { try { checks.push(...opts.garden(s)); } catch (e) { console.warn('garden advice', e); } }      // gardenadvice.js, handed in: the checks need nothing of the plants
+  // a door that goes into its wall needs that much wall beside it, and one on a rail that much clear wall to slide over
+  for (const g of doors) if (g.valid && (g.how === 'pocket' || g.how === 'barn') && g.gap) for (const e of g.twin ? [0, 1] : [g.hinge ? 1 : 0]) {
+    const [l, r] = besideOf(s.doors[g.id]), need = g.leaf * CELL_IN + RULES.pocketRoom.value, have = g.gap[e]; if ((e ? r : l) > 0) add({ key: `pocket:${g.id}:${e}`, level: g.how === 'pocket' ? 'hard' : 'soft', rule: 'pocketRoom', msg: `This door slides to a side that has glass beside it. Slide it the other way`, at: { x: g.mid[0], y: g.mid[1] }, door: g.id });
+    else if (have < need - 0.05) add({ key: `pocket:${g.id}:${e}`, level: g.how === 'pocket' ? 'hard' : 'soft', rule: 'pocketRoom', msg: `This door slides ${g.how === 'pocket' ? 'into' : 'along'} ${Math.round(need)} in of wall, and ${Math.max(0, Math.round(have * 4) / 4)} in is free on that side`, at: { x: g.mid[0], y: g.mid[1] }, door: g.id });
+  }
   for (const p of furn) if (p.sits === 'top' && !p.host && !p.f.hide) add({ key: `rests:${p.f.id}`, level: 'soft', rule: 'rests', msg: `${p.def.name} is made to stand on something, and stands on the floor`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
   // ---- pitched roofs (roof.js) ----
   const roofs = Object.values(s.roofs || {}).filter((r) => !r.hide); if (roofs.length) {

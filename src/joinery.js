@@ -7,7 +7,9 @@
 //   sill     false, or { out, h, past }: how far it stands out of the wall, how high it is, how far it goes past the opening. Inches, as all here
 //   lintel   false, or { h, past }: what is seen over the opening on its outer face. What carries is a member of its own (structure.js) and engineered there
 //   trim     false, or { w }: the boards round it, on the faces that are indoors
-//   style    doors: 'panels' | 'six' | 'flush'
+//   style    doors: a name of DOORS
+//   opens    doors: a name of WAYS. slide: two leaves, one past the other. pocket, barn: towards the hinge side. fold: each leaf in two
+//   sides, over   doors: glass beside the leaf, [left, right], and over it
 // Parts are flat, in the plane of the opening: { id, kind, outer, holes, d: [from, to] }. u from the opening's start, z over the floor, d into the wall from its
 // first face (the one on the left, walking along it), below 0 or over its thickness where a part stands out of it. The sizes are drawing sizes, not a product's.
 import { CELL_IN, difference, intersect, ringArea, union, shutRings } from './walls.js';
@@ -17,7 +19,9 @@ import { inset, boxIn, mapped, plate, split, areaOf } from './loft.js';
 import { endOutline, glassAt, inWall, bends, kept, isSolid } from './form.js';
 
 export const OPENS = { fixed: 'Fixed', casement: 'Casement', pair: 'Pair', hung: 'Double hung', slide: 'Sliding', awning: 'Awning' };
-export const DOORS = { panels: 'Two panels', six: 'Six panels', flush: 'Flush' };
+export const DOORS = { panels: 'Two panels', six: 'Six panels', flush: 'Flush', shaker: 'One panel', three: 'Three panels', five: 'Five panels', tall: 'Tall panels', planks: 'Planks', barn: 'Framed planks', louver: 'Louvers', half: 'Half glass', craftsman: 'Three lights', slot: 'Slot of glass', modern: 'Four lights', french: 'Ten lights', tenlight: 'Fifteen lights' };
+// how a door opens. Left out: it swings
+export const WAYS = { swing: 'Swings', slide: 'Slides past', pocket: 'Into the wall', barn: 'On a rail', fold: 'Folds' };
 export const DRAWN = RULES.joinery.value;
 const LINING = RULES.doorLeaf.lining, BIG = 1e4, strip = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], good = (v, d) => (v === false ? null : { ...d, ...(v || {}) });
 
@@ -52,6 +56,10 @@ export function partsOf(q, T, c) {
         }
       }
     }
+    if (door) {      // glass beside the leaf and over it, each in a frame of its own
+      const [l, r, over] = besideOf(q), top = hi - over, pane = (id, a, b, z0, z1) => { const R = [strip(a, b, z0, z1)], I = [strip(a + f, b - f, z0 + f * (z0 > 1 ? 1 : 2.5), z1 - f)]; if (b - a < 3 * f || z1 - z0 < 4 * f) return; put(`${id}-frame`, 'frame', difference(R, I), at(-dep, dep)); put(`${id}-glass`, 'glass', I, at(-0.25, 0.25)); };
+      if (l) pane('left', 0, l, 0, top); if (r) pane('right', W - r, W, 0, top); if (over) pane('over', 0, W, top, hi);
+    }
     // what stands on the faces: never past the next opening, the next wall, or the top of its own wall
     const [r0, r1] = c.room || [99, 99], side = Math.min(...(c.free || [99, 99])), up = Math.max(0, (c.top ?? 1e4) - hi), ring = (w, below = 0) => endOutline({ ...q, sill: lo }, { l: w, r: w, b: below, t: w }), rim = (w, z0) => { const o = facets(ring(w), 0.05), R = difference([areaOf(o) < 0 ? [...o].reverse() : o], [P]); return intersect(R, [strip(-BIG, BIG, z0, BIG)]); };
     const flat = P.filter((p) => p[1] < lo + 0.05).reduce((b, p) => [Math.min(b[0], p[0]), Math.max(b[1], p[0])], [Infinity, -Infinity]), level = flat[0] < 0.05 && flat[1] > W - 0.05;
@@ -82,7 +90,7 @@ export function planOf(J, F) {
   const in_ = Math.min(6, (q.head - lo) / 3); let z = Math.max(lo + in_, Math.min(48, q.head - in_)); const rail = J.list.find((p) => p.id === 'upper'); if (rail && z > boxIn(rail.outer)[1] - 1) z = Math.max(lo + 4, boxIn(rail.outer)[1] - 3);      // a cut through the meeting rail would hide the glass
   const out = { cut: [], glass: [], below: [], over: [] };
   for (const p of J.list) { if (p.kind === 'lintel') { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); continue; } const I = across([p.outer, ...p.holes], z); if (p.kind === 'sill') { if (p.id === 'sill') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } } else if (p.kind === 'glass') for (const [a, b] of I) out.glass.push(run(a, b, (p.d[0] + p.d[1]) / 2)); else if (p.kind !== 'bar' || I.length < 4) for (const [a, b] of I) out.cut.push({ kind: p.kind, ring: ring(a, b, ...p.d) }); }
-  if (J.sort === 'door') for (const [a, b] of [[0, LINING], [W - LINING, W]]) out.cut.push({ kind: 'frame', ring: ring(a, b, 0, T) });
+  if (J.sort === 'door') for (const [a, b] of (([l, r]) => [[l, l + LINING], [W - r - LINING, W - r]])(besideOf(q))) out.cut.push({ kind: 'frame', ring: ring(a, b, 0, T) });
   out.faces = [run(0, W, 0), run(0, W, T)]; return out;
 }
 // how it opens, square on, as is usual: dashed lines that meet at the hinge, an arrow for what slides. [[[u, z], [u, z]], ...]
@@ -93,8 +101,17 @@ export function marksOf(J) {
   if (o === 'hung') { const b = box('lower'); if (!b) return null; const m = (b[0] + b[2]) / 2, n = (b[1] + b[3]) / 2, l = Math.min(5, (b[3] - b[1]) / 4); return { dash: [], line: arrow(m, n - l, m, n + l) }; }
   if (o === 'slide') { const b = box(J.q.make.hand ? 'far' : 'near'); if (!b) return null; const m = (b[0] + b[2]) / 2, n = (b[1] + b[3]) / 2, l = Math.min(5, (b[2] - b[0]) / 4), w = J.q.make.hand ? -1 : 1; return { dash: [], line: arrow(m - l * w, n, m + l * w, n) }; } return null;
 }
-// the lines of a door's leaf, flat, in inches from the hinge: rectangles [u0, z0, u1, z1]
-export function panelsOf(style, w, h) {
-  if (style === 'flush' || h < 60 || w < 15) return []; const s = Math.min(4.5, w / 5); if (style !== 'six') return [[s, 8, w - s, 34], [s, 41, w - s, h - 5]];
-  const m = w / 2, g = Math.min(2, w / 14); return [[8, 32], [38, h - 21], [h - 16, h - 5]].flatMap(([a, b]) => [[s, a, m - g, b], [m + g, a, w - s, b]]);
+// ---------- a door ----------
+// What is glass beside its leaf and over it, in inches: [left, right, over], from the wall's start. The door's width and height are those of the whole
+export const besideOf = (d) => { const m = d?.make || {}, [l, r] = m.sides || [0, 0]; return d?.up ? [0, 0, 0] : [l || 0, r || 0, m.over || 0]; };
+export const leafIn = (d) => { const [l, r] = besideOf(d); return l || r ? { ...d, s: d.s + l / CELL_IN, width: d.width - (l + r) / CELL_IN } : d; };
+// The design of a leaf, flat, in inches from the hinge: { lines: rectangles [u0, z0, u1, z1], panes: the ones that are glass }
+const grid = (u0, z0, u1, z1, nx, ny, g) => Array.from({ length: nx * ny }, (_, k) => { const i = k % nx, j = Math.floor(k / nx), w = (u1 - u0 + g) / nx, h = (z1 - z0 + g) / ny; return [u0 + i * w, z0 + j * h, u0 + (i + 1) * w - g, z0 + (j + 1) * h - g]; });
+export function designOf(style, w, h) {
+  if (style === 'flush' || h < 60 || w < 15) return { lines: [], panes: [] }; const s = Math.min(4.5, w / 5), a = 8, b = h - 5, e = w - s, G = Math.min(3.5, w / 9), n = h * 0.45;
+  const L = { shaker: { lines: [[s, a, e, b]] }, three: { lines: grid(s, a, e, b, 1, 3, G) }, five: { lines: grid(s, a, e, b, 1, 5, G) }, tall: { lines: grid(s, a, e, b, 2, 1, G) }, planks: { lines: grid(0.4, 0.4, w - 0.4, h - 0.4, Math.max(3, Math.round(w / 6)), 1, 0.25) }, barn: { lines: [[s, a, e, n], [s, n + G, e, b], ...grid(s, a, e, n, Math.max(2, Math.round(w / 8)), 1, 0.3), ...grid(s, n + G, e, b, Math.max(2, Math.round(w / 8)), 1, 0.3)] },
+    louver: { lines: [...grid(s, a, e, n, 1, 14, 0.5), ...grid(s, n + G, e, b, 1, 14, 0.5)] }, full: { panes: [[s, a, e, b]] }, french: { panes: grid(s, a, e, b, 2, 5, 1) }, tenlight: { panes: grid(s, a, e, b, 3, 5, 1) }, half: { lines: grid(s, a, e, n - G, 2, 1, G), panes: [[s, n, e, b]] }, craftsman: { lines: grid(s, a, e, h * 0.68, 2, 1, G), panes: grid(s, h * 0.68 + G, e, b, 3, 1, 1) }, slot: { panes: [[e - Math.min(5, w / 6), a, e, b]] }, modern: { panes: grid(w * 0.3, a + 4, w * 0.7, b - 2, 1, 4, 5) } }[style];
+  if (L) return { lines: L.lines || [], panes: L.panes || [] }; if (style !== 'six') return { lines: [[s, 8, e, 34], [s, 41, e, h - 5]], panes: [] };
+  const m = w / 2, g = Math.min(2, w / 14); return { lines: [[8, 32], [38, h - 21], [h - 16, h - 5]].flatMap(([p, q]) => [[s, p, m - g, q], [m + g, p, e, q]]), panes: [] };
 }
+export const panelsOf = (style, w, h) => designOf(style, w, h).lines;

@@ -9,6 +9,7 @@
 //              hinge 0 = hinged at the jamb nearer the wall's start, 1 = the far jamb.
 // Window fields: { id, wall, s, width, sill, head, glaze }  sill/head in inches; glaze 'curved' (follows the wall)
 //              or 'flat' (straight panes, each at most 36 in).
+import { besideOf, leafIn } from './joinery.js';
 import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
 import { minus, joined, shadow } from './csg.js';
 import { garageShape } from './garage.js';
@@ -244,6 +245,19 @@ export function doorShape(g, a, b, side) {
   return g;
 }
 
+// one leaf, or a pair where it is wide: one hung on each jamb, meeting in the middle. What slides past itself is one thing
+function hang(g, o, A, B, side) {
+  if (o.width * CELL_IN <= LEAF_MAX || o.make?.opens === 'slide') { doorShape(g, A, B, side); return; }
+  const M = mul(add(A, B), 0.5); g.hinge = 0; doorShape(g, A, M, side);
+  const tw = doorShape({ hinge: 1 }, M, B, side), nc = norm(sub(g.tip, g.hingeP));
+  g.twin = tw; g.swingPoly = [A, add(A, mul(nc, g.leaf)), add(B, mul(nc, g.leaf)), B]; boxed(g);
+}
+const boxed = (g) => { const xs = g.swingPoly.map((q) => q[0]), ys = g.swingPoly.map((q) => q[1]); g.swingRect = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; };
+// A door that does not swing keeps no room free for it: what slides stays in its wall, a leaf that folds comes out by half its width
+function still(g, side) {
+  for (const q of [g, g.twin]) if (q) { const n = norm(sub(q.tip, q.hingeP)), k = g.how === 'fold' ? q.leaf / 2 : 0; q.arc = [add(q.hingeP, mul(n, k)), add(q.otherP, mul(n, k)), q.otherP]; }
+  const far = g.twin ? g.twin.hingeP : g.otherP, k = g.how === 'fold' ? g.leaf / 2 : 0; g.swingPoly = [g.hingeP, add(g.hingeP, mul(side, k)), add(far, mul(side, k)), far]; boxed(g);
+}
 // The door in a glazed opening that stands on the floor (an entrance): { width, head, swing } kept on the opening itself, in the middle of it. It is
 // never wider than the opening less a frame each side, nor higher than where a shaped top begins. null: none, or no place for one.
 // how high something this wide can stand in the middle of an outline drawn by hand; 0 where its foot does not reach the floor there
@@ -361,19 +375,16 @@ export function openingGeom(s, o, kind) {
   const ax = !isCurved(w) && (w.x1 === w.x2 || w.y1 === w.y2);
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
   // how much wall is free beside it and over it, in inches: what trim, a sill and a lintel may take. Between two openings each has half. free: the same on the outer face, where a wall that meets it on the inside is in nobody's way
-  if (kind !== 'solid') { let l = s0 - fc.near[0], r = F.L - fc.near[1] - s1, l0 = s0, r0 = F.L - s1, over = Infinity; const lo = kind === 'door' ? 0 : o.sill ?? DEF_SILL, hi = o.head ?? (kind === 'door' ? DOOR_CUT : DEF_HEAD); for (const [a, b] of fc.body) { if (b <= s0 + 1e-6) l = Math.min(l, s0 - b); if (a >= s1 - 1e-6) r = Math.min(r, a - s1); } for (const q of [...Object.values(s.doors || {}), ...Object.values(s.wins || {})]) { if (q.wall !== o.wall || q.id === o.id || q.s == null || isSolid(q)) continue; const [z0, z1] = upTo(q), e = q.s + q.width; if (e > s0 && q.s < s1) { if (z0 >= hi - 0.01) over = Math.min(over, z0 - hi); continue; } if (z0 > hi + 8 || z1 < lo - 4) continue; if (e <= s0 + 1e-6) { l = Math.min(l, (s0 - e) / 2); l0 = Math.min(l0, (s0 - e) / 2); } else if (q.s >= s1 - 1e-6) { r = Math.min(r, (q.s - s1) / 2); r0 = Math.min(r0, (q.s - s1) / 2); } } g.room = [Math.max(0, l * CELL_IN), Math.max(0, r * CELL_IN)]; g.free = [Math.max(0, l0 * CELL_IN), Math.max(0, r0 * CELL_IN)]; g.over = over; if (o.make) g.make = o.make; if (kind === 'door' && o.head != null) g.head = o.head; if (o.from) g.from = o.from; if (o.lift) g.lift = o.lift; }
+  if (kind !== 'solid') { let l = s0 - fc.near[0], r = F.L - fc.near[1] - s1, l0 = s0, r0 = F.L - s1, over = Infinity; const gap = [l, r]; const lo = kind === 'door' ? 0 : o.sill ?? DEF_SILL, hi = o.head ?? (kind === 'door' ? DOOR_CUT : DEF_HEAD); for (const [a, b] of fc.body) { if (b <= s0 + 1e-6) { l = Math.min(l, s0 - b); gap[0] = Math.min(gap[0], s0 - b); } if (a >= s1 - 1e-6) { r = Math.min(r, a - s1); gap[1] = Math.min(gap[1], a - s1); } } for (const q of [...Object.values(s.doors || {}), ...Object.values(s.wins || {})]) { if (q.wall !== o.wall || q.id === o.id || q.s == null || isSolid(q)) continue; const [z0, z1] = upTo(q), e = q.s + q.width; if (e > s0 && q.s < s1) { if (z0 >= hi - 0.01) over = Math.min(over, z0 - hi); continue; } if (z0 > hi + 8 || z1 < lo - 4) continue; if (e <= s0 + 1e-6) { gap[0] = Math.min(gap[0], s0 - e); l = Math.min(l, (s0 - e) / 2); l0 = Math.min(l0, (s0 - e) / 2); } else if (q.s >= s1 - 1e-6) { gap[1] = Math.min(gap[1], q.s - s1); r = Math.min(r, (q.s - s1) / 2); r0 = Math.min(r0, (q.s - s1) / 2); } } g.room = [Math.max(0, l * CELL_IN), Math.max(0, r * CELL_IN)]; g.free = [Math.max(0, l0 * CELL_IN), Math.max(0, r0 * CELL_IN)]; g.over = over; if (kind === 'door') g.gap = gap.map((v) => Math.max(0, v * CELL_IN)); if (o.make) g.make = o.make; if (kind === 'door' && o.head != null) g.head = o.head; if (o.from) g.from = o.from; if (o.lift) g.lift = o.lift; }
   if (o.off) for (const p of [A, B]) { const n = F.at(p === A ? s0 : s1).n; p[0] += n[0] * o.off; p[1] += n[1] * o.off; }      // a door that stands with its glass, off the wall's middle
   if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; if (o.glass) g.glazed = true; if (o.look) g.look = o.look; if (o.hide) g.bare = true; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
     if (o.up) garageShape(g, o, A, B, side);
-    else if (o.width * CELL_IN <= LEAF_MAX) doorShape(g, A, B, side);
-    else {      // a pair: one leaf hung on each jamb, meeting in the middle
-      const M = mul(add(A, B), 0.5); g.hinge = 0; doorShape(g, A, M, side);
-      const tw = doorShape({ hinge: 1 }, M, B, side), nc = norm(sub(g.tip, g.hingeP));
-      g.twin = tw; g.swingPoly = [A, add(A, mul(nc, g.leaf)), add(B, mul(nc, g.leaf)), B];
-      const xs = g.swingPoly.map((q) => q[0]), ys = g.swingPoly.map((q) => q[1]); g.swingRect = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
-    }
+    else if (besideOf(o).some((x) => x) && leafIn(o).width > 1) { const [l, r, over] = besideOf(o), q = leafIn(o); g.top = (o.head ?? DOOR_CUT) - over; hang(g, q, F.at(s0 + l / CELL_IN).p, F.at(s1 - r / CELL_IN).p, side); }
+    else hang(g, o, A, B, side);
+    g.how = !o.up && o.make?.opens || null; if (g.how && g.how !== 'swing') still(g, side);
   }
   else {
+
     g.sill = o.sill ?? DEF_SILL; g.head = o.head ?? DEF_HEAD; g.glaze = o.glaze || 'curved'; if (shaped(o)) g.shape = o.shape; if (o.fill === 'none') g.fill = 'none'; const d = doorIn(o); if (d) g.door = d;
     // the glass: one pane following the wall, or straight panes from jamb to jamb
     if (g.glaze === 'flat' || !(F.arc || F.spline)) { const n = F.arc || F.spline ? Math.max(1, Math.ceil(o.width / PANE_MAX - 1e-9)) : 1; const pts = Array.from({ length: n + 1 }, (_, i) => F.at(s0 + (o.width * i) / n).p); g.panes = pts.slice(1).map((p, i) => [pts[i], p]); }
