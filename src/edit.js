@@ -8,20 +8,23 @@ import { isSpline, isCurved, isLoop, knotsOf, splineFrame, pieceOf, offsetCurve,
 import { centerline, dist, wallT, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS } from './walls.js';
 import { frame, placeOn } from './openings.js';
 import { moveShape, shapeFoot, wordOf, hangsOn } from './shapes.js';
+import { against } from './roofs.js';
+import { memberOf, wordFor, moveMember, isColumn } from './structure.js';
+import { footOfMember } from './framing.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
 const tidy = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Math.round(v * 1e6) / 1e6);
 
-export function kindOf(s, id) { return s.walls[id] ? 'wall' : s.doors[id] ? 'door' : s.wins[id] ? 'window' : s.furn[id] ? 'furniture' : s.stairs?.[id] ? 'stair' : s.shapes?.[id] ? 'shape' : null; }
+export function kindOf(s, id) { return s.walls[id] ? 'wall' : s.doors[id] ? 'door' : s.wins[id] ? 'window' : s.furn[id] ? 'furniture' : s.stairs?.[id] ? 'stair' : s.shapes?.[id] ? 'shape' : s.columns?.[id] ? 'column' : s.beams?.[id] ? 'beam' : null; }
 // the selection sorted by kind (a group counts as its members)
 export function parts(s, ids) {
-  const out = { walls: [], doors: [], wins: [], furn: [], stairs: [], shapes: [] };
-  for (const id of ids) { const k = kindOf(s, id); if (k === 'wall') out.walls.push(id); else if (k === 'door') out.doors.push(id); else if (k === 'window') out.wins.push(id); else if (k === 'furniture') out.furn.push(id); else if (k === 'stair') out.stairs.push(id); else if (k === 'shape') out.shapes.push(id); }
+  const out = { walls: [], doors: [], wins: [], furn: [], stairs: [], shapes: [], members: [] };
+  for (const id of ids) { const k = kindOf(s, id); if (k === 'wall') out.walls.push(id); else if (k === 'door') out.doors.push(id); else if (k === 'window') out.wins.push(id); else if (k === 'furniture') out.furn.push(id); else if (k === 'stair') out.stairs.push(id); else if (k === 'shape') out.shapes.push(id); else if (k) out.members.push(id); }
   return out;
 }
 export function groupOf(s, id) { for (const [gid, ids] of Object.entries(s.groups || {})) if (ids.includes(id)) return gid; return null; }
-export function locked(s, id) { const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id] || s.shapes?.[id]; return !!e?.lock; }
+export function locked(s, id) { const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id] || s.shapes?.[id] || memberOf(s, id); return !!e?.lock; }
 
 // the box around a selection (cells): walls by their paths, furniture by its footprint, openings by their middle
 export function bounds(s, ids) {
@@ -31,6 +34,7 @@ export function bounds(s, ids) {
     else if (s.furn[id]) { const P = place(s.furn[id]); at([P.fp.x, P.fp.y]); at([P.fp.x + P.fp.w, P.fp.y + P.fp.h]); }
     else if (s.stairs?.[id]) at([s.stairs[id].x, s.stairs[id].y]);
     else if (s.shapes?.[id]) shapeFoot(s.shapes[id]).rings.forEach((r) => r.forEach(at));
+    else if (memberOf(s, id)) footOfMember(s, id).forEach((r) => r.forEach(at));
     else { const o = s.doors[id] || s.wins[id]; if (o && s.walls[o.wall]) at(frame(s.walls[o.wall]).at(o.s + o.width / 2).p); }
   }
   return x0 === Infinity ? null : { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
@@ -58,7 +62,7 @@ function tagsWithin(s, ids) {
 export function xformOp(s, ids, m, label) {
   const bad = refuseLocked(s, ids); if (bad) return bad;
   const P = parts(s, [...ids, ...hangsOn(s, ids)]), ops = [];      // with the holes and the pieces that belong to them
-  if (P.walls.length || P.furn.length || P.stairs.length || P.shapes.length) { const rooms = tagsWithin(s, P.walls); ops.push({ t: 'xform', walls: P.walls, furn: P.furn, stairs: P.stairs, ...(rooms.length ? { rooms } : {}), ...(P.shapes.length ? { shapes: P.shapes } : {}), m }); }
+  if (P.walls.length || P.furn.length || P.stairs.length || P.shapes.length || P.members.length) { if (P.members.length === 1 && ids.length === 1 && s.beams?.[P.members[0]]?.role === 'lintel') return { error: 'A lintel stands over its opening. Move the door or window and it goes along' }; const rooms = tagsWithin(s, P.walls); ops.push({ t: 'xform', walls: P.walls, furn: P.furn, stairs: P.stairs, ...(rooms.length ? { rooms } : {}), ...(P.shapes.length ? { shapes: P.shapes } : {}), ...(P.members.length ? { members: P.members } : {}), m }); }
   const hosted = new Set(P.walls);
   for (const id of [...P.doors, ...P.wins]) {
     const o = s.doors[id] || s.wins[id]; if (hosted.has(o.wall)) continue;
@@ -81,7 +85,7 @@ export function mirrorOp(s, ids, axis = 'x') {
   const b = bounds(s, ids); if (!b) return { error: 'Nothing to mirror' };
   const P = parts(s, ids);
   // a door alone mirrors in place: it swaps the hinge to the other jamb (the same as flipping its hinge)
-  const only = !P.walls.length && !P.furn.length && !P.stairs.length && !P.shapes.length;
+  const only = !P.walls.length && !P.furn.length && !P.stairs.length && !P.shapes.length && !P.members.length;
   if (only && P.doors.length) return { op: { t: 'batch', ops: P.doors.map((id) => ({ t: 'setDoor', id, set: { hinge: 1 - s.doors[id].hinge } })), label: 'Mirrored a door' } };
   if (only) return { error: 'A window is the same either way round' };
   const cx = Math.round(b.cx * 2) / 2, cy = Math.round(b.cy * 2) / 2;
@@ -104,7 +108,7 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), ops = [], map = {}, out = [];
   for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
   for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (map[o.wall]) {
-    const door = !!s.doors[o.id], nid = rid(door ? 'd' : 'n');
+    const door = !!s.doors[o.id], nid = rid(door ? 'd' : 'n'); map[o.id] = nid;
     ops.push(door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) });
   }
   for (const id of [...P.doors, ...P.wins]) {
@@ -114,12 +118,12 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     let pl = placeOn(s, o.wall, o.s + o.width * 1.5 + 4, o.width, { tol: 0, body: o.fill === 'solid' });
     if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6) pl = placeOn(s, o.wall, o.s - o.width / 2 - 4, o.width, { tol: 0, body: o.fill === 'solid' });
     if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6 || pl.s + o.width > F.L) return { error: `No room for another ${door ? 'door' : 'window'} this size on the wall` };
-    const nid = rid(door ? 'd' : 'n'); out.push(nid);
+    const nid = rid(door ? 'd' : 'n'); out.push(nid); map[id] = nid;
     ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, ...winLook(o) });
   }
   for (const id of P.furn) { const f = s.furn[id], nid = rid('f'); out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
   ops.push(...stairCopies(P.stairs.map((id) => s.stairs[id]), Math.round(dx), Math.round(dy), out));
-  ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come));
+  ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come), ...memberCopies([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, map, P.members)], tidy(dx), tidy(dy), map, out));
   if (!ops.length) return { error: 'Nothing to duplicate' };
   return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out };
 }
@@ -136,9 +140,19 @@ function shapeCopies(shapes, dx, dy, map, out, s, come = []) {
     const { id, lock, hide, ...rest } = structuredClone(moveShape(sh, [1, 0, 0, 1, dx, dy])), to = (x) => map[x] || (!s || kindOf(s, x) || x === 'slab' || x === 'roof' ? x : null);
     if (rest.join) { rest.join = to(rest.join); if (!rest.join) delete rest.join; }
     if (rest.only?.length) { rest.only = rest.only.map(to).filter(Boolean); if (!rest.only.length) delete rest.only; }
+    // a roof goes with the copies of its walls. Copied without them it stands by itself, or two roofs would follow the same walls
+    if (rest.slope?.on) { const on = rest.slope.on.filter((x) => !s || kindOf(s, x) || map[x]); if (on.length && on.every((x) => map[x])) rest.slope.on = on.map((x) => map[x]); else delete rest.slope.on; }
+    // and a side that ran into another roof ends by itself where that one was not copied
+    if (rest.slope?.by && !shapes.some((o) => o !== sh && o.slope && against(sh, o))) for (const [k, v] of Object.entries(rest.slope.by)) if (v?.meets) { const { meets, ...q } = v; rest.slope.by[k] = Object.keys(q).length ? { p: null, ...q } : null; }
     return { t: 'addShape', id: map[id], shape: rest };
   });
 }
+// Copies of columns and beams. What an end followed is the copy of it, where that was copied too; else it takes hold of whatever is under it there (model.js)
+function memberCopies(L, dx, dy, map, out) {
+  for (const { kind, el } of L) map[el.id] = rid(kind === 'column' ? 'co' : 'be'); return L.flatMap(({ kind, el }) => { const { id, lock, hide, ...rest } = structuredClone(el), m = moveMember(rest, [1, 0, 0, 1, dx, dy]); if (m.role === 'lintel') { if (!map[m.of]) return []; m.of = map[m.of]; } else out.push(map[id]); for (const k of ['a', 'b']) if (m[k]?.on) { if (map[m[k].on]) m[k].on = map[m[k].on]; else delete m[k].on; } return [{ t: 'addMember', kind, id: map[id], el: m }]; }).sort((a, b) => (a.kind === 'column' ? 0 : 1) - (b.kind === 'column' ? 0 : 1));
+}
+// the lintels of openings that were copied go with them
+const liesOver = (s, map, has = []) => Object.values(s.beams || {}).filter((b) => b.role === 'lintel' && map[b.of] && !has.includes(b.id)).map((el) => ({ kind: 'beam', el }));
 // what a window or an arch looks like, for a copy of it
 const winLook = (o) => ({ sill: o.sill, head: o.head, glaze: o.glaze, ...(o.shape ? { shape: { ...o.shape } } : {}), ...(o.fill ? { fill: o.fill } : {}), ...(o.door ? { door: { ...o.door } } : {}), ...Object.fromEntries(['deep', 'outs', 'frame', 'side'].filter((k) => o[k] != null).map((k) => [k, structuredClone(o[k])])) });
 // the clipboard: a self-contained copy of a selection, pasted with its middle at a point
@@ -146,16 +160,16 @@ export function copyOf(s, ids) {
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), b = bounds(s, ids); if (!b) return null;
   const walls = P.walls.map((id) => structuredClone(s.walls[id])), wset = new Set(P.walls);
   const opens = [...Object.values(s.doors).map((o) => ({ ...o, door: true })), ...Object.values(s.wins)].filter((o) => wset.has(o.wall)).map((o) => structuredClone(o));
-  return { walls, opens, furn: P.furn.map((id) => structuredClone(s.furn[id])), ...(P.stairs.length ? { stairs: P.stairs.map((id) => structuredClone(s.stairs[id])) } : {}), ...(P.shapes.length ? { shapes: P.shapes.map((id) => structuredClone(s.shapes[id])), come } : {}), cx: b.cx, cy: b.cy };
+  return { walls, opens, furn: P.furn.map((id) => structuredClone(s.furn[id])), ...(P.stairs.length ? { stairs: P.stairs.map((id) => structuredClone(s.stairs[id])) } : {}), ...(P.shapes.length ? { shapes: P.shapes.map((id) => structuredClone(s.shapes[id])), come } : {}), members: structuredClone([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, Object.fromEntries(opens.map((o) => [o.id, 1])), P.members)]), cx: b.cx, cy: b.cy };
 }
 // s: the floor it is pasted on
 export function pasteOp(clip, at, s = null) {
   const dx = Math.round(at[0] - clip.cx), dy = Math.round(at[1] - clip.cy), ops = [], map = {}, out = [];
   for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
-  for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
+  for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); map[o.id] = nid; ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
   for (const f of clip.furn) { const nid = rid('f'); out.push(nid); const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
   ops.push(...stairCopies(clip.stairs || [], dx, dy, out));
-  ops.push(...shapeCopies(clip.shapes || [], dx, dy, map, out, s, clip.come));
+  ops.push(...shapeCopies(clip.shapes || [], dx, dy, map, out, s, clip.come), ...memberCopies(clip.members || [], dx, dy, map, out));
   return { op: { t: 'batch', ops, label: 'Pasted' }, ids: out };
 }
 
@@ -345,6 +359,6 @@ export function alignToWallOp(s, A, id) {
 }
 
 export function what(s, ids) {
-  if (ids.length === 1) { const k = kindOf(s, ids[0]); return k === 'furniture' ? 'a piece' : k === 'shape' ? 'a ' + wordOf(s.shapes[ids[0]]) : k ? 'a ' + k : 'an item'; }
+  if (ids.length === 1) { const k = kindOf(s, ids[0]); return k === 'furniture' ? 'a piece' : k === 'shape' ? 'a ' + wordOf(s.shapes[ids[0]]) : k === 'column' || k === 'beam' ? 'a ' + wordFor(s, ids[0]) : k ? 'a ' + k : 'an item'; }
   return `${ids.length} items`;
 }

@@ -4,6 +4,7 @@
 // A shape in a state is never changed in place: every edit puts a new object there. So the copy of a state that a preview works on can share the
 // shapes nobody touched, and whatever was worked out for a shape can be kept by the object itself.
 import { arcOf, facets } from './profile.js';
+import { sideOf, sideSay } from './slope.js';
 
 const CELL = 6, TAU = Math.PI * 2;
 export const MAKES = ['extrude', 'loft', 'sweep', 'revolve'];
@@ -21,7 +22,7 @@ export const crossed = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] 
 export function frameOf(sh) {
   const o = sh.at?.o || [0, 0, 0], u = sh.at?.u || [1, 0, 0], v = sh.at?.v || [0, 1, 0]; return { o, u, v, n: crossed(u, v) };
 }
-const inSpace = (F, a, b, d = 0) => [0, 1, 2].map((k) => F.o[k] + F.u[k] * a + F.v[k] * b + F.n[k] * d);
+export const inSpace = (F, a, b, d = 0) => [0, 1, 2].map((k) => F.o[k] + F.u[k] * a + F.v[k] * b + F.n[k] * d);
 
 // ---------- what a shape may be ----------
 // Only what can be told from its numbers. Whether the solid itself closes is for solids.js to say.
@@ -49,7 +50,7 @@ export function shapeSay(sh) {
   if (sh.holes != null) { if (!Array.isArray(sh.holes)) return 'The holes have to be outlines'; for (const h of sh.holes) { const s = outlineSay(h, 'A hole', sh.make === 'revolve'); if (s) return s; } }
   if (sh.make === 'extrude' && sh.slope != null) {
     const q = sh.slope, ok = (x) => num(x) && x > 0; if (!ok(q.pitch)) return 'The slope needs a pitch: how far it rises in 12';
-    if (Object.values(q.by || {}).some((x) => x != null && !ok(x))) return 'One edge has a pitch it cannot have'; if ([q.thick, q.over].some((x) => x != null && (!num(x) || x < 0))) return 'The eaves and the thickness cannot be less than nothing';
+    for (const x of Object.values(q.by || {})) { const say = sideSay(x); if (say) return say[0].toUpperCase() + say.slice(1); } if ([q.thick, q.over, q.rake].some((x) => x != null && (!num(x) || x < 0))) return 'The eaves and the thickness cannot be less than nothing';
   } else if (sh.make === 'extrude') {
     if (!num(sh.h) || Math.abs(sh.h) < 0.01) return 'It has no height yet: pull it up or down';
     if (sh.taper != null && (!num(sh.taper) || sh.taper < 0)) return 'The far end cannot be smaller than a point';
@@ -216,7 +217,7 @@ export function shapeFoot(sh) {
   const mid = (Q) => { const x = Q.map((p) => p[0]), y = Q.map((p) => p[1]); return [(Math.min(...x) + Math.max(...x)) / 2, (Math.min(...y) + Math.max(...y)) / 2]; };
   const along = (Q) => { let L = 0; const c = [0, 0]; for (let i = 1; i < Q.length; i++) { const l = len(Q[i].map((x, k) => x - Q[i - 1][k])); L += l; for (const k of [0, 1]) c[k] += ((Q[i][k] + Q[i - 1][k]) / 2) * l; } return L ? c.map((x) => x / L) : Q[0]; };      // the middle of a path by its length, as in solids.js
   if (sh.make === 'extrude') {
-    if (sh.slope) { const { over = 0, pitch } = sh.slope, x = P.map((p) => p[0]), y = P.map((p) => p[1]), w = Math.min(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) / 2, c = mid(P), far = P.map((p) => [p[0] + Math.sign(p[0] - c[0]) * over, p[1] + Math.sign(p[1] - c[1]) * over]); put([...far.map((p) => inSpace(F, p[0], p[1], (-over * pitch) / 12)), inSpace(F, c[0], c[1], (w * pitch) / 12)]); } else {
+    if (sh.slope) { const { pitch } = sh.slope, S = [pitch, ...Object.keys(sh.slope.by || {})].map((k, i) => sideOf(sh.slope, i ? k : '')), over = Math.max(...S.map((q) => q.over)), foot = Math.min(...S.map((q) => q.eave ?? 0)), x = P.map((p) => p[0]), y = P.map((p) => p[1]), w = Math.min(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) / 2, c = mid(P), far = P.map((p) => [p[0] + Math.sign(p[0] - c[0]) * over, p[1] + Math.sign(p[1] - c[1]) * over]); put([...far.map((p) => inSpace(F, p[0], p[1], foot)), inSpace(F, c[0], c[1], (w * pitch) / 12)]); } else {
     const [ca, cb] = mid(P), k = sh.taper ?? 1, t = ((sh.twist || 0) * Math.PI) / 180, far = P.map(([x, y]) => { const X = (x - ca) * k, Y = (y - cb) * k; return [ca + X * Math.cos(t) - Y * Math.sin(t), cb + X * Math.sin(t) + Y * Math.cos(t)]; });
     const lo = P.map((p) => inSpace(F, p[0], p[1])), hi = far.map((p) => inSpace(F, p[0], p[1], sh.h)); put([...lo, ...hi], k === 1 && !t && Math.abs(F.n[2]) > 1 - 1e-9 ? lo.map((p) => [p[0], p[1]]) : null); }
   } else if (sh.make === 'loft') put([...P.map((p) => inSpace(F, p[0], p[1])), ...sh.sections.flatMap((c) => flat(c.profile).map((p) => inSpace(F, p[0], p[1], c.d)))]);

@@ -10,10 +10,10 @@
 import { minus, joined, shadow, READY } from './csg.js';
 import { closed, volume, clipMesh, plate, areaOf, normals, named } from './loft.js';
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
-import { frame } from './openings.js';
+import { frame, LEAF_MAX } from './openings.js';
 import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
-import { wallPrisms, shapesOf, DOOR_H, CUT } from './prisms.js';
+import { wallPrisms, shapesOf, allGlass, DOOR_H, CUT } from './prisms.js';
 import { inView, wellSmooth } from './stairdraw.js';
 
 export { READY };
@@ -47,9 +47,10 @@ const ringBox = (R) => R.flat().reduce((b, [x, y]) => [Math.min(b[0], x), Math.m
 const store = new WeakMap(), byKey = new Map();
 // One level's walls and what stands on them. clearIn: up to the slab above (levels). { list: [mesh], fill: [piece], say } — list: solids of the wall's
 // material, one for each group that is kept apart; fill: glass and frames, as the pieces of prisms.js; say: what could not be made
-export function builtLevel(geo, clearIn = null) {
-  if (!READY) return null; let by = store.get(geo); if (!by) store.set(geo, (by = new Map())); if (by.has(clearIn)) return by.get(clearIn);
-  const key = keyOf(geo, clearIn); let b = byKey.get(key); if (!b) { const t0 = performance.now(); b = make(geo, clearIn); b.ms = performance.now() - t0; cost = b.ms; if (byKey.size > 60) byKey.delete(byKey.keys().next().value); } else byKey.delete(key); byKey.set(key, b); by.set(clearIn, b); return b;
+// fit: what the roofs over it do to its walls (carve.js, cutLevel().fit). They are fitted first, then the openings are cut out of the whole of each wall
+export function builtLevel(geo, clearIn = null, fit = null) {
+  const own = `${clearIn}|${fit?.key || ''}`; if (!READY) return null; let by = store.get(geo); if (!by) store.set(geo, (by = new Map())); if (by.has(own)) return by.get(own);
+  const key = keyOf(geo, clearIn, fit); let b = byKey.get(key); if (!b) { const t0 = performance.now(); b = make(geo, clearIn, fit); b.ms = performance.now() - t0; cost = b.ms; if (byKey.size > 60) byKey.delete(byKey.keys().next().value); } else byKey.delete(key); byKey.set(key, b); by.set(own, b); return b;
 }
 // The same for a picture that has to follow the hand. A small level is there at once. A large one is not worked out while somebody waits: null now, so the picture shows the separate
 // pieces first; the levels are then joined one by one, a quarter of a second after the last change, with room between them for the mouse, and ready() is called when all are done.
@@ -57,14 +58,14 @@ export function builtLevel(geo, clearIn = null) {
 let cost = 0, due = 0, asked = [], turn = 0, sameTurn = false, waiting = false; const SLOW = 40, LARGE = 200;
 export const busy = () => waiting;      // is a level still being joined for the picture?
 const sizeOf = (geo) => { let n = 0; for (const g of geo.walls.values()) for (const r of g.rings) n += r.length; return n; };
-export function builtSoon(geo, clearIn, ready) {
-  if (!READY) return null; const had = store.get(geo)?.get(clearIn) || byKey.get(keyOf(geo, clearIn)); if (had || (cost < SLOW && sizeOf(geo) < LARGE)) return builtLevel(geo, clearIn);
+export function builtSoon(geo, clearIn, ready, fit = null) {
+  if (!READY) return null; const had = store.get(geo)?.get(`${clearIn}|${fit?.key || ''}`) || byKey.get(keyOf(geo, clearIn, fit)); if (had || (cost < SLOW && sizeOf(geo) < LARGE)) return builtLevel(geo, clearIn, fit);
   if (!sameTurn) { sameTurn = true; asked = []; turn++; queueMicrotask(() => { sameTurn = false; }); }
-  asked.push([geo, clearIn]); clearTimeout(due); const mine = turn;
+  asked.push([geo, clearIn, fit]); clearTimeout(due); const mine = turn;
   waiting = true;
   due = setTimeout(() => { const L = asked; asked = []; const next = () => { if (turn !== mine) return; const q = L.shift(); if (!q) { waiting = false; ready(); return; } builtLevel(...q); setTimeout(next, 8); }; next(); }, 250); return null;
 }
-const keyOf = (geo, c) => JSON.stringify([c, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
+const keyOf = (geo, c, fit) => JSON.stringify([c, fit?.key, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
 
 // Does a point lie nearer than r to a line of many short pieces? The pieces are sorted into squares first, so a point asks only the few beside it, not the whole curve
 function beside(P, r) {
@@ -82,7 +83,7 @@ export function smoothOf(walls) {
   return (p, turn) => turn < 12 && curved.some((c) => { if (!c.by(p)) return false; const a = Math.hypot(p[0] - c.P[0][0], p[1] - c.P[0][1]), b = Math.hypot(p[0] - c.P.at(-1)[0], p[1] - c.P.at(-1)[1]); return Math.min(a, b) > c.t / 2 + 0.02 || (turn < 4.2 && c.on[a < b ? 0 : 1]); });
 }
 
-function make(geo, clearIn) {
+function make(geo, clearIn, fit) {
   const G = [...geo.walls.values()].map((g) => ({ ...g, H: g.w && g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h })), wrong = [], list = [], solidsOf = new Map();
   for (const b of geo.solids || []) if (b.body && b.form?.ok && geo.walls.get(b.wall)?.w) solidsOf.set(b.id, b);
   // walls that are kept apart (an end set to "off") are a joint somebody asked for: they stay solids of their own
@@ -96,12 +97,13 @@ function make(geo, clearIn) {
     if (!parts.length) continue; const holes = [];
     for (const g of set) for (const o of g.openings) {
       if (!g.w || (o.form && !o.form.ok)) { if (!g.w || !o.rings?.length) { if (o.rings?.length) for (const m of raised(o.rings, o.kind === 'window' ? o.sill ?? 30 : -1, o.kind === 'window' ? o.head ?? 84 : DOOR_H * 12, () => false)) if (!m.say) holes.push(m); continue; } }
-      let m = holeOf(g, o, g.H); if (m.say) { wrong.push(`${o.id}: ${m.say}`); continue; }
+      let m = holeOf(g, allGlass(o) && fit?.taller(g.id) ? { ...o, head: fit.top(g.id) + 1 } : o, g.H); if (m.say) { wrong.push(`${o.id}: ${m.say}`); continue; }
       // a wall that stands in the way keeps its own part: the opening is in its host only
       const box = flatBox(m).map((x) => x / CELL_IN), other = G.filter((x) => x.id !== g.id && !o.also?.some((a) => (a.id || a) === x.id) && x.rings.length && meet(ringBox(x.rings), box)).flatMap((x) => { const R = intersect(x.rings, [[[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]]); return R.filter((r) => Math.abs(ringArea(r)) > 1e-3); });
       if (other.length) { const no = raised(other, -2, Math.max(...m.v.map((p) => p[2])) + 2, () => false).filter((q) => !q.say); if (no.length) { const r = minus(m, no); if (!r.say) m = r; } }
       if (m.t.length) holes.push(m);
     }
+    if (fit) { for (const id of ids) parts.push(...(fit.heads.get(id) || [])); holes.push(...fit.less); }
     let m = parts.length > 1 ? joined(parts) : parts[0]; if (!m.say && holes.length) m = minus(m, holes);
     // the bodies on them. One with a joint of its own stays apart
     const on = [...solidsOf.values()].filter((b) => ids.has(b.wall)), own = on.filter((b) => b.joint); let near = on.filter((b) => !b.joint).map((b) => sunk(b, geo.walls.get(b.wall)));
@@ -206,20 +208,50 @@ function straight(L) {
 // parts for project(): walls (evaluated), glass, frames, furniture, stairs and slabs, base inches up
 // carve: what its shapes add and take away (carve.js, carving). slab: [[rings, z0, z1, 'slab' or 'roof'; nothing: another level's, which no cut of this one reaches]...]
 export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true, carve: K = null, tree = null, more = [] } = {}) {
-  const b = builtLevel(LA.geo, clearIn); if (!b || b.say.length) return null; const up = (m) => (base ? { v: m.v.map(([x, y, z]) => [x, y, z + base]), t: m.t } : m), out = b.list.map((p) => ({ mesh: up(K ? K.wall(p.mesh, p.ids) : p.mesh), mat: 'wall' })).filter((p) => p.mesh.t.length);
+  const b = builtLevel(LA.geo, clearIn, K?.fit); if (!b || b.say.length) return null; const up = (m) => (base ? { v: m.v.map(([x, y, z]) => [x, y, z + base]), t: m.t } : m), out = b.list.map((p) => ({ mesh: up(K ? K.wall(p.mesh, p.ids) : p.mesh), mat: 'wall' })).filter((p) => p.mesh.t.length);
   const smooth = wellSmooth([...(LA.stairsIn || []), ...(LA.stairs || [])], smoothOf([...LA.geo.walls.values()])), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
-  for (const p of fillOf(LA.geo, clearIn)) { const m = K ? K.piece(p.mesh, p.id) : p.mesh; if (m.t.length) out.push({ ...p, mesh: up(m) }); }
+  for (const p of fillOf(LA.geo, clearIn, K?.fit)) { const m = K ? K.piece(p.mesh, p.id) : p.mesh; if (m.t.length) out.push({ ...p, mesh: up(m) }); }
   for (const st of LA.stairs || []) { const own = inView(st, base); if (own) { out.push(...own); continue; } for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
   if (furn) for (const p of [...(LA.furn || []), ...more]) { if (p.f?.hide) continue; const T = tree?.(p); if (T) { for (const q of T) out.push({ mesh: up(q.mesh), mat: q.what === 'leaves' ? 'leaves' : 'furn', id: p.f.id, foot: [q.foot[0], q.foot[1], q.foot[2] + base] }); continue; } const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (slab) for (const [rings, z0, z1, what] of slab) { const cut = what && K && K.slab(rings, z0, z1, what); if (cut) for (const m of cut) out.push({ mesh: up(m), mat: 'slab' }); else block(rings, z0, z1, 'slab'); }
   if (K) for (const q of K.bodies) out.push({ mesh: up(q.mesh), mat: q.look, id: q.id });
   return out;
 }
+// ---------- what stands in a plain opening ----------
+// A door in the plan is a leaf on hinges in a frame, and a window a pane in a frame. These are those parts, one mesh for each material, in inches, less what a roof or a cut takes off the wall
+// they are in (K). Shaped openings, and those with a frame of their own, bring theirs from prisms.js. The sizes are drawing sizes, not a product's: frame 2 in, leaf 1 3/4 in, sash 1 3/4 in.
+const JAMB = 2, LEAF = 1.75, lined = new WeakMap();
+export function fittings(geo, clearIn, K = null) {
+  const key = `${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`; let by = lined.get(geo); if (!by) lined.set(geo, (by = new Map())); if (by.has(key)) return by.get(key);
+  const parts = { frame: [], leaf: [], pane: [] }, whole = footprintOf(geo); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
+    for (const o of g.openings) {
+      const door = !!o.hung, win = o.kind === 'window'; if (o.form || o.shape || o.door || o.virtual || o.fill || o.mullions || !(door || win) || !o.cut?.length) continue;
+      const S = o.cut.map((p) => F.along(p) * CELL_IN), a = Math.min(...S), b = Math.max(...S), lo = door ? 0 : o.sill ?? 30, hi = Math.min(H, door ? DOOR_H * 12 : o.head ?? 84); if (!(b - a > 3 * JAMB) || hi - lo < 3 * JAMB) continue;
+      // a piece from s0 to s1 along the wall, z0 to z1 up, d0 to d1 across it from its middle line. On a curved wall it is made of short straight ones
+      const n = F.arc || F.spline ? Math.max(1, Math.ceil((b - a) / 9)) : 1, bar = (to, s0, s1, z0, z1, d0, d1) => { const m = n > 1 ? Math.max(1, Math.ceil(((s1 - s0) / (b - a)) * n)) : 1; for (let i = 0; i < m; i++) { const P = [0, 1].map((k) => F.at((s0 + ((s1 - s0) * (i + k)) / m) / CELL_IN)), at = (q, d, z) => [q.p[0] * CELL_IN + q.n[0] * d, q.p[1] * CELL_IN + q.n[1] * d, z], q = box8([at(P[0], d0, z0), at(P[1], d0, z0), at(P[1], d1, z0), at(P[0], d1, z0)], z1), c = K ? K.piece(q, g.id) : q; if (c.t.length) parts[to].push(c); } };
+      const out = T / 2 + 0.25; bar('frame', a, a + JAMB, lo, hi, -out, out); bar('frame', b - JAMB, b, lo, hi, -out, out); bar('frame', a + JAMB, b - JAMB, hi - JAMB, hi, -out, out); const x0 = a + JAMB, x1 = b - JAMB, top = hi - JAMB;
+      if (win) { bar('frame', x0, x1, lo, lo + JAMB, -out, out); continue; }
+      // the leaf hangs flush with the side it opens to; two of them where one would be too wide
+      const c = [0, 1].map((k) => o.hung.side * (T / 2 - LEAF * k)), d0 = Math.min(...c), d1 = Math.max(...c), mid = (x0 + x1) / 2, two = b - a > LEAF_MAX + 0.01, m = F.at((a + b) / 2 / CELL_IN), away = [1, -1].map((k) => [m.p[0] + m.n[0] * k * (g.t / 2 + 0.6), m.p[1] + m.n[1] * k * (g.t / 2 + 0.6)]);
+      if (away.some((p) => !whole.some((r) => holds(r, p)))) bar('frame', x0, x1, 0, 0.75, -out, out);      // a threshold where it leads outside
+      for (const [s0, s1, far] of two ? [[x0, mid - 0.125, false], [mid + 0.125, x1, true]] : [[x0, x1, o.hung.far]]) {
+        if (o.hung.glass) { const e = 4; bar('leaf', s0, s0 + e, 0.75, top, d0, d1); bar('leaf', s1 - e, s1, 0.75, top, d0, d1); bar('leaf', s0 + e, s1 - e, top - e, top, d0, d1); bar('leaf', s0 + e, s1 - e, 0.75, 0.75 + 2 * e, d0, d1); bar('pane', s0 + e, s1 - e, 0.75 + 2 * e, top - e, (d0 + d1) / 2 - 0.25, (d0 + d1) / 2 + 0.25); } else bar('leaf', s0, s1, 0.75, top, d0, d1);
+        const h = far ? s0 + 1.5 : s1 - 6.5; for (const [e0, e1] of [[d1, d1 + 2], [d0 - 2, d0]]) bar('frame', h, h + 5, 37, 38, e0, e1);      // a lever on both faces, away from the hinges
+      }
+    } }
+  const one = (L) => { const v = [], t = []; let s = 0; for (const m of L) { const n = v.length; let most = 0; v.push(...m.v); for (const q of m.t) { const r = q.map((i) => i + n); r.s = s + (q.s || 0); most = Math.max(most, q.s || 0); t.push(r); } s += most + 1; } return { v, t }; };
+  const r = { frame: one(parts.frame), leaf: one(parts.leaf), pane: one(parts.pane) }; by.set(key, r); return r;
+}
+const holds = (r, [x, y]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [e, f] = r[j]; if (b > y !== f > y && x < ((e - a) * (y - b)) / (f - b) + a) c = !c; } return c; };
+// the outer outline of the walls: what is inside it is indoors
+const footprintOf = (geo) => { const R = union([...geo.walls.values()].flatMap((g) => [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || [])])), sign = R.length ? Math.sign(ringArea(R.reduce((m, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(m)) ? r : m)))) : 1; return R.filter((r) => Math.sign(ringArea(r)) === sign); };
+// a solid with four upright sides over a four-sided foot
+function box8(foot, z1) { if (ringArea(foot) < 0) foot = [...foot].reverse(); const v = [...foot, ...foot.map(([x, y]) => [x, y, z1])], t = []; const put = (s, ...L) => L.forEach((q) => { q.s = s; t.push(q); }); put(0, [0, 2, 1], [0, 3, 2]); put(1, [4, 5, 6], [4, 6, 7]); for (let i = 0; i < 4; i++) { const n = (i + 1) % 4; put(2 + i, [i, n, n + 4], [i, n + 4, i + 4]); } return { v, t }; }
 // glass, frames and leaves, as meshes in inches
 const fills = new WeakMap();
-export function fillOf(geo, clearIn) { let by = fills.get(geo); if (!by) fills.set(geo, (by = new Map())); if (!by.has(clearIn)) by.set(clearIn, fillMade(geo, clearIn)); return by.get(clearIn); }
-function fillMade(geo, clearIn) {
-  const out = [], smooth = smoothOf([...geo.walls.values()]); for (const p of wallPrisms(geo, false, clearIn)) {
+export function fillOf(geo, clearIn, fit = null) { const k = `${clearIn}|${fit?.key || ''}`; let by = fills.get(geo); if (!by) fills.set(geo, (by = new Map())); if (!by.has(k)) by.set(k, fillMade(geo, clearIn, fit)); return by.get(k); }
+function fillMade(geo, clearIn, fit) {
+  const out = [], smooth = smoothOf([...geo.walls.values()]); for (const p of wallPrisms(geo, false, clearIn, fit)) {
     if (p.part !== 'glass' && p.part !== 'mull') continue; const mat = p.part === 'glass' ? 'glass' : 'frame';
     if (p.mesh) out.push({ mesh: mapped(p.mesh, ([x, y, z]) => [x * CELL_IN, y * CELL_IN, z * 12]), mat, id: p.id });
     else if (p.slices) { const L = p.slices; if (L.length) { const a = L.flatMap(({ ring: R, z: [a0, b0, a1, b1] }) => { const v = [...R.map((q, i) => [...inch(q), [a0, a1, a1, a0][i] * 12]), ...R.map((q, i) => [...inch(q), [b0, b1, b1, b0][i] * 12])], t = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], ...[0, 1, 2, 3].flatMap((i) => { const n = (i + 1) % 4; return [[i, n, n + 4], [i, n + 4, i + 4]]; })].filter((T) => new Set(T.map((i) => v[i].join())).size === 3).map((T) => { T.s = 1; return T; }); return Math.max(b0 - a0, b1 - a1) > 1e-6 ? [mapped({ v, t }, (q) => q)] : []; }); const m = a.length > 1 ? joined(a.filter(closed)) : a[0]; if (m && !m.say) out.push({ mesh: m, mat, id: p.id }); } }

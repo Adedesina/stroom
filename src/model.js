@@ -6,6 +6,7 @@ import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
 import { settleRows, ownChange, dropRow } from './rows.js';
 import { beds, settleBeds } from './groundfollow.js';
+import { settleFrame, memberSay, madeMember, changedMember, moveMember, holderAt } from './structure.js';
 import { made, changed, once, shapeSay, moveShape, wordOf, shapeFoot } from './shapes.js';
 
 // The design graph. State = shell + walls + doors + windows + furniture + stairs + shapes. Every change is an op.
@@ -52,8 +53,8 @@ export function wallRange(w) {
 export function stamp(op) {
   // "back to the default" is written as null: undefined is dropped when a drawing is saved, and the change would be lost
   if (op.set) for (const k of Object.keys(op.set)) if (op.set[k] === undefined) op.set[k] = null;
-  // cuts: 1 (22 December 2026): a hole cut in a wall goes with its wall
-  if (op.t === 'batch') op.ops.forEach(stamp); else if (op.t === 'moveWall' || op.t === 'editWall' || op.t === 'xform') { op.arcs = 2; op.cuts = 1; }
+  // cuts: 1 (22 December 2026): a hole cut in a wall goes with its wall. line: 1 (the same day): a wall that is moved out of a line leaves the wall it was in line with where it is (walls.js, carry)
+  if (op.t === 'batch') op.ops.forEach(stamp); else if (op.t === 'moveWall' || op.t === 'editWall' || op.t === 'xform') { op.arcs = 2; op.cuts = 1; op.line = 1; }
   return op;
 }
 const NEARLY = 0.17;      // about 10 degrees: a curve whose end was left to find its own direction
@@ -91,13 +92,13 @@ function moveCorners(s, id, list) {
 }
 
 // Slide a square wall perpendicular to itself; walls joined to it (ends on its ends or its body) stretch with it.
-export function slideWall(s, id, to, arcs = false) {
+export function slideWall(s, id, to, arcs = false, line = false) {
   const w = s.walls[id]; if (!w) return;
   const att = attachments(s, id), r = wallRange(w);
   const cs = arcs ? corners(s, id, att, arcs) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   if (r.v) { w.x1 = w.x2 = to; } else { w.y1 = w.y2 = to; }
   const gone = moveCorners(s, id, cs);
-  carry(s, id, att.filter((a) => !gone.has(a.o)), { keepParallel: true, along: arcs });
+  carry(s, id, att.filter((a) => !gone.has(a.o)), { keepParallel: true, along: arcs, line });
   keep(gone);
   prune(s);
 }
@@ -108,7 +109,7 @@ export function editWall(s, id, set, follow = true, arcs = false) {
   const att = follow ? attachments(s, id) : [];
   const cs = arcs ? corners(s, id, att, arcs) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   Object.assign(w, set);
-  for (const k of ['kind', 'thick', 'glass', 'under']) if (w[k] == null) delete w[k];
+  for (const k of ['kind', 'thick', 'glass', 'under', 'made', 'bears']) if (w[k] == null) delete w[k];
   if (w.height == null) delete w.height;          // no height of its own: it rises to the slab above
   if (w.join && w.join.every((m) => !m || m === 'auto')) delete w.join;
   if (w.via && !w.via.length) delete w.via;
@@ -150,7 +151,7 @@ function turnedOver(B) {
 // (x' = a x + c y + e, y' = b x + d y + f). Doors and windows ride on their walls (their distance along the wall is
 // kept); a mirror flips which side they open to and which way curves bow. Walls joined to the set but not in it
 // stretch to stay joined, and their own openings keep their place in the room.
-function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [], m, arcs = false }, op = null) {
+function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [], members = [], m, arcs = false, line = false }, op = null) {
   const [a, b, c, d, e, f] = m, det = a * d - b * c, T = (x, y) => [tidy6(a * x + c * y + e), tidy6(b * x + d * y + f)];
   for (const id of stairs) {     // a stair: its foot moves, its direction turns, a mirror swaps the side its landing turns to
     const st = s.stairs?.[id]; if (!st) continue;
@@ -162,7 +163,8 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
   }
   for (const id of rooms) { const t = s.rooms?.[id]; if (t) [t.x, t.y] = T(t.x, t.y); }
   for (const id of shapes) { const sh = s.shapes?.[id]; if (sh) s.shapes[id] = once(op || m, id, sh, m, () => moveShape(sh, m)); }
-  const set = new Set(walls.filter((id) => s.walls[id]));
+  const set = new Set(walls.filter((id) => s.walls[id])), going = new Set([...walls, ...members]);
+  for (const id of members) for (const S of [s.columns, s.beams]) if (S?.[id]) S[id] = moveMember(S[id], m, (x) => going.has(x));
   // a curve held at both ends by walls that move together goes with them
   if (arcs) { const held = new Map(); for (const id of [...set]) for (const a of attachments(s, id)) if ((a.kind === 'end' || arcs >= 2) && !set.has(a.o) && isCurved(s.walls[a.o])) held.set(a.o, (held.get(a.o) || new Set()).add(a.e)); for (const [id, e] of held) if (e.size === 2) set.add(id); }
   const atts = [...set].map((id) => [id, attachments(s, id).filter((x) => !set.has(x.o))]);
@@ -176,8 +178,9 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
     const T = s.walls[o.wall].thick ?? 4.5, q = o.v || o; if (q.deep != null) q.deep = tidy6(T - q.deep); if (q.side) q.side = -q.side; if (q.outs && o.fill !== 'solid') q.outs = q.outs.map((e) => ({ ...e, d: tidy6(T - e.d) }));
   }
   if (det < 0) for (const o of Object.values(s.doors)) if (set.has(o.wall)) o.swing = -(o.swing ?? 1);
-  for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); carry(s, id, at.filter((a) => !gone.has(a.o)), { along: arcs }); }
+  for (const [id, at] of atts) { const gone = cs.has(id) && s.walls[id] ? moveCorners(s, id, cs.get(id)) : new Set(); for (const g of gone) rode.add(g); const u = s.walls[id] && dirOf(s.walls[id]); carry(s, id, at.filter((a) => !gone.has(a.o)), { along: arcs, line: line && !!u && a === 1 && d === 1 && !b && !c && Math.abs(u[0] * e + u[1] * f) < 1e-6 && Math.hypot(e, f) > 1e-6 }); }
   keep(rode); prune(s);
+  for (const id of members) { const b = s.beams?.[id]; if (b && b.role !== 'lintel') s.beams[id] = { ...b, a: restOn(s, id, b.a, b.b.at), b: restOn(s, id, b.b, b.a.at) }; }
   for (const id of furn) {
     const fu = s.furn[id]; if (!fu) continue;
     const P = place(fu), [cx, cy] = T(P.cx, P.cy);
@@ -189,6 +192,8 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
     fu.x = Math.round(cx - Q.fp.x - Q.fp.w / 2); fu.y = Math.round(cy - Q.fp.y - Q.fp.h / 2);
   }
 }
+// the end of a beam that was moved off what held it takes hold of what it is on now
+const restOn = (s, id, e, far) => { if (e.on) return e; const h = holderAt(s, e.at, 0.05, id, far); return h ? { at: h.at, on: h.id } : e; };
 const tidy6 = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Math.round(v * 1e6) / 1e6);
 // Split a wall at distance 'at' along it into two walls (ids[0] from the start, ids[1] to the end), both keeping its
 // thickness, height, kind and curve; doors and windows go to the piece they sit on (edit.js refuses a split through one).
@@ -221,7 +226,7 @@ function removeWall(s, id) {
 }
 
 // Rows are worked out again after every edit, inside the same step, so undo, replay and a preview need nothing of their own.
-export function applyOp(s, op) { const was = beds(s); applyOne(s, op); if (s.rows) settleRows(s); if (was || beds(s)) settleBeds(s, was); return s; }
+export function applyOp(s, op) { const was = beds(s); applyOne(s, op); if (s.rows) settleRows(s); if (s.beams || s.columns) settleFrame(s); if (was || beds(s)) settleBeds(s, was); return s; }
 // The cuts made for a wall (shapes with only: [walls]) go with it, as its doors and windows do: along with a wall that moves whole, and kept at their place in the room, on the wall, when it is
 // stretched or turned. A step that moves a cut itself (xform) has the last word on it
 function pinCuts(s, op) {
@@ -241,10 +246,10 @@ function applyOnly(s, op) {
     case 'setLevel': case 'dropLevel': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
-      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'under']) if (op[k] != null) w[k] = structuredClone(op[k]);
+      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'under', 'made', 'bears']) if (op[k] != null) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
-    case 'moveWall': slideWall(s, op.id, op.to, op.arcs); break;
+    case 'moveWall': slideWall(s, op.id, op.to, op.arcs, op.line); break;
     case 'editWall': editWall(s, op.id, structuredClone(op.set), op.carry !== false, op.arcs); break;
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
@@ -279,12 +284,16 @@ function applyOnly(s, op) {
     case 'addShape': { const sh = once(op, op.id, null, op.shape, () => (op.shape ? made(op.id, op.shape) : null)); if (!shapeSay(sh)) (s.shapes ||= {})[op.id] = sh; break; }
     case 'setShape': { const was = s.shapes?.[op.id]; if (!was) break; const sh = once(op, op.id, was, op.set, () => changed(was, op.set || {})); if (!shapeSay(sh)) s.shapes[op.id] = sh; break; }
     case 'delShape': if (s.shapes?.[op.id]) { delete s.shapes[op.id]; for (const x of Object.values(s.shapes)) if (x.join === op.id) { const { join, ...rest } = x; s.shapes[x.id] = rest; } } break;
+    // columns and beams (structure.js): never changed in place. One that cannot exist is not taken
+    case 'addMember': { const el = madeMember(op.id, op.el); if (!memberSay(op.kind, el)) (s[op.kind === 'column' ? 'columns' : 'beams'] ||= {})[op.id] = el; break; }
+    case 'setMember': { const S = s.columns?.[op.id] ? s.columns : s.beams; if (!S?.[op.id]) break; const el = changedMember(S[op.id], op.set); if (!memberSay(S === s.columns ? 'column' : 'beam', el)) S[op.id] = el; break; }
+    case 'delMember': if (s.columns) delete s.columns[op.id]; if (s.beams) delete s.beams[op.id]; break;
     case 'batch': for (const o of op.ops) applyOne(s, o); break;
     case 'xform': xform(s, op, op); break;
-    case 'splitWall': splitWall(s, op); break;
+    case 'splitWall': splitWall(s, op); for (const b of Object.values(s.beams || {})) if ([b.a?.on, b.b?.on].includes(op.id)) { const e = (q, far) => (q.on === op.id ? restOn(s, b.id, { at: q.at }, far) : q); s.beams[b.id] = { ...b, a: e(b.a, b.b.at), b: e(b.b, b.a.at) }; } break;
     case 'group': (s.groups ||= {})[op.id] = [...op.ids]; break;
     case 'ungroup': if (s.groups) delete s.groups[op.id]; break;
-    case 'setFlags': for (const id of op.ids) { const sh = s.shapes?.[id]; if (sh) { s.shapes[id] = once(op, id, sh, op.set, () => { const n = { ...sh }; for (const [k, v] of Object.entries(op.set)) if (v) n[k] = v; else delete n[k]; return n; }); continue; } const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
+    case 'setFlags': for (const id of op.ids) { const sh = s.shapes?.[id]; if (sh) { s.shapes[id] = once(op, id, sh, op.set, () => { const n = { ...sh }; for (const [k, v] of Object.entries(op.set)) if (v) n[k] = v; else delete n[k]; return n; }); continue; } const F = s.columns?.[id] ? s.columns : s.beams?.[id] ? s.beams : null; if (F) { const n = { ...F[id] }; for (const [k, v] of Object.entries(op.set)) if (v) n[k] = v; else delete n[k]; F[id] = n; continue; } const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
   }
   return s;
 }
@@ -292,7 +301,7 @@ function applyOnly(s, op) {
 // a copy of plain data (numbers, words, lists and objects of them), which is all a drawing holds: ten times quicker than the browser's own copy, and it is made at every move of the pointer
 export const copyOf = (v) => { if (typeof v !== 'object' || v === null) return v; if (Array.isArray(v)) return v.map(copyOf); if (Object.getPrototypeOf(v) !== Object.prototype) return structuredClone(v); const o = {}; for (const k in v) o[k] = copyOf(v[k]); return o; };
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: copyOf(s.walls), doors: copyOf(s.doors), wins: copyOf(s.wins || {}), ...(s.rows ? { rows: copyOf(s.rows) } : {}), furn: copyOf(s.furn), groups: copyOf(s.groups || {}), stairs: copyOf(s.stairs || {}), rooms: copyOf(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}) };      // shapes are never changed in place, so a copy shares them
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), site: { ...s.site }, walls: copyOf(s.walls), doors: copyOf(s.doors), wins: copyOf(s.wins || {}), ...(s.rows ? { rows: copyOf(s.rows) } : {}), furn: copyOf(s.furn), groups: copyOf(s.groups || {}), stairs: copyOf(s.stairs || {}), rooms: copyOf(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}), ...(s.columns ? { columns: { ...s.columns } } : {}), ...(s.beams ? { beams: { ...s.beams } } : {}) };      // shapes are never changed in place, so a copy shares them
 }
 
 export function describeOp(op, names = {}) {
@@ -322,6 +331,9 @@ export function describeOp(op, names = {}) {
     case 'addShape': return op.label || (op.shape?.cut ? 'Drew a cut' : `Drew a ${wordOf(op.shape)}`);
     case 'setShape': return op.label || 'Changed a shape';
     case 'delShape': return op.label || 'Removed a shape';
+    case 'addMember': return op.label || `Added a ${op.kind === 'column' ? 'column' : op.el?.role === 'joist' ? 'row of joists' : op.el?.role || 'beam'}`;
+    case 'setMember': return op.label || 'Changed a column or beam';
+    case 'delMember': return op.label || 'Removed a column or beam';
     case 'setRoom': return op.label || 'Described a room';
     case 'batch': return op.label || 'Several changes';
     case 'xform': return op.label || 'Moved a selection';

@@ -2,6 +2,7 @@
 // saves a file only when asked. Cancel, Esc or a click outside closes it at any time, also while the file is being written.
 import { shapesOf as solidsOf, footOf, planOf } from './carve.js';
 import { writeIFC, lineOf } from './ifc.js';
+import { footOfMember } from './framing.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function openIFC({ picked, levelName, notes, toast, save, state, A, plan }) {
@@ -56,6 +57,8 @@ function sketch(plan, state, A) {
     if (!inF.has(id)) pale += d([...g.rings, ...g.openings.flatMap((o) => (o.mullions ? o.rings : []))]); else if (inF.get(id).as === 'glass') { glass += d(g.openings.filter((o) => String(o.id).startsWith('gl:')).flatMap((o) => o.rings)); dark += d(g.rings); } else dark += d(g.rings); }
   // shapes: their cut faces, or the ground they cover where they lie under or over the plan's cut; a cut is seen by what it leaves out
   for (const b of solidsOf(state).bodies) { const R = b.ids.flatMap((i) => footOf(state.shapes[i])); for (const r of R) for (const [x, y] of r) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); } const cut = planOf(b.mesh).cut; if (!plan.shapes.includes(b)) pale += d(cut); else if (cut.length) dark += d(cut); else leaf += R.map((r) => line(r, true)).join(''); }
+  // columns are cut by the plan, beams are over it: both by the ground they cover
+  for (const id of [...Object.keys(state.columns || {}), ...Object.keys(state.beams || {})]) { const R = footOfMember(state, id).filter((r) => r.length > 2); for (const r of R) for (const [x, y] of r) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); } const p = R.map((r) => line(r, true)).join(''); if (!(plan.members || []).some((b) => b.id === id)) out += p; else if (state.columns?.[id]) dark += p; else leaf += p; }
   if (a === Infinity) return '';
   for (const r of plan.slab || []) for (const [x, y] of r) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); }
   for (const g of A.doors) if (!g.entry && g.tip) for (const [x, y] of [g.tip, g.twin?.tip || g.tip]) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); }

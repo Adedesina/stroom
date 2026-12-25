@@ -22,7 +22,8 @@ import { arcOf } from './profile.js';
 import { splineOf } from './curve.js';
 import { loft, matched, curved, triangulate, areaOf, closed } from './loft.js';
 import { minus, joined, shadow, READY } from './csg.js';
-import { sloped, outward } from './slope.js';
+import { sloped, eaved, returns, sideSay, trued } from './slope.js';
+import { roofsOf, joins } from './roofs.js';
 
 let TOL = 0.04, STEP = (7.5 * Math.PI) / 180, FIT = 0.05, WAVE = 48, COARSE = false;      // how fine; coarsely() makes them loose for as long as it runs
 const RAD = Math.PI / 180, HARD = 1 * RAD, BIG = 1e6, MOST = 150000;      // TOL: how far a flat piece may stand off a curve; STEP: how far it may turn; MOST: points in one solid
@@ -108,7 +109,7 @@ export function outlineOf(profile, wave) { try { let F = flat(profile); const w 
 // put(point) gives its number; surf(what) gives a surface's number, the same for the same words
 function builder() {
   const v = [], t = [], faces = {}, by = new Map(); let n = 0;
-  const surf = (k, ring = 0, edge = null, part = 0, tag = 0) => { const key = `${k},${ring},${part},${tag}`; if (!by.has(key)) { by.set(key, n); faces[n++] = { k, ring, edge, part }; } return by.get(key); }, tri = (a, b, c, s) => { if (a === b || b === c || c === a) return; const T = [a, b, c]; T.s = s; t.push(T); };
+  const surf = (k, ring = 0, edge = null, part = 0, tag = 0, step = 0) => { const key = `${k},${ring},${part},${tag},${step}`; if (!by.has(key)) { by.set(key, n); faces[n++] = { k, ring, edge, part, ...(step ? { step } : {}) }; } return by.get(key); }, tri = (a, b, c, s) => { if (a === b || b === c || c === a) return; const T = [a, b, c]; T.s = s; t.push(T); };
   const put = (p) => { if (v.length > MOST) no('this has too many small faces to draw. Use fewer waves, less twist or a shorter path'); return v.push(p) - 1; }, far = (i, j) => { const a = v[i], b = v[j]; return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; };
   // the skin between two rings of point numbers, the shorter way across each piece. S[i]: its surface
   const skin = (A, B, S) => { const m = A.length; for (let i = 0; i < m; i++) { const j = (i + 1) % m; if (far(A[i], B[j]) <= far(A[j], B[i]) + 1e-9) { tri(A[i], A[j], B[j], S[i]); tri(A[i], B[j], B[i], S[i]); } else { tri(A[i], A[j], B[i], S[i]); tri(A[j], B[j], B[i], S[i]); } } };
@@ -132,17 +133,16 @@ function divide(R, step, grow = 1) {
   R.loops = R.loops.map((l) => { const o = { p: [], hard: [], edge: [], tag: [] }; l.p.forEach((a, i) => { const q = l.p[(i + 1) % l.p.length], n = Math.min(60, Math.max(1, Math.ceil((Math.hypot(q[0] - a[0], q[1] - a[1]) * grow * step) / (4 * slack)))); for (let k = 0; k < n; k++) { o.p.push([lerp(a[0], q[0], k / n), lerp(a[1], q[1], k / n)]); o.hard.push(!k && l.hard[i]); o.edge.push(l.edge[i]); o.tag.push(l.tag[i]); } }); return o; });
 }
 const grown = (k) => { if (!num(k) || k < 0) no('a size cannot be less than nothing'); return k; };
-// Every edge leans in at a pitch until the sides meet (slope.js does that, on the outline as flat points). over: eaves past the outline, going on down at the main pitch, so that
-// the slope passes over the drawn outline at the plane it was drawn on. by: { [edge of the outline]: a pitch of its own, or null = it stands upright, a gable end }
+// Every edge leans in at a pitch until the sides meet (slope.js does that, on the outline as flat points). over: eaves past the outline, going on down, so that each slope passes over
+// the drawn outline at the plane it was drawn on. by: { [edge of the outline]: how that side goes up, if not like the rest: sideOf in slope.js }
 function slope(sh, wave) {
-  const { pitch, by = {}, thick = 0, over = 0 } = sh.slope, P = planeOf(sh.at), fit = (x) => num(x) && x > 0 && x <= 1200; if (!fit(pitch)) no('the slope needs a pitch: how far it rises in 12'); if (!num(thick) || thick < 0 || !num(over) || over < 0) no('the eaves and the thickness cannot be less than nothing');
-  if (sh.taper != null && sh.taper !== 1 || sh.twist) no('a slope cannot also taper or twist'); for (const x of Object.values(by || {})) if (x != null && !fit(x)) no('one edge has a pitch it cannot have');
-  const R = ready(sh.profile, sh.holes, wave), L = R.loops.map((l, h) => { if (!over) return l.p; const q = h ? outward([...l.p].reverse(), -over) : outward(l.p, over); return q ? (h ? q.reverse() : q) : no(h ? 'the eaves close an inner court: make them shorter' : 'the eaves run into each other: make them shorter'); });
-  const own = (k, i) => { const e = R.loops[k].edge[i]; return !k && by && Object.hasOwn(by, e) ? by[e] : pitch; }, m = sloped(L[0], { holes: L.slice(1), pitch: own, thick }); if (m.say) no(m.say);
-  // slope.js numbers its sides one after another through all the loops: 10 + n, its underside 1e5 more, a rim from 2e5
-  const at = L.flatMap((l, k) => l.map((_, i) => [k, R.loops[k].edge[i], R.loops[k].tag[i]])), b = builder(), idx = m.v.map(([x, y, z]) => b.put(inPlane(P, x, y, z - (over * pitch) / 12)));
-  for (const t of m.t) { const e = t.s >= 10 && t.s < 2e5 ? at[(t.s >= 1e5 ? t.s - 1e5 : t.s) - 10] : null, s = e ? b.surf('side', e[0], e[1], t.s >= 1e5 ? 1 : 0, e[2]) : t.s ? b.surf('side', 0, null, 2, t.s) : b.surf('near'), q = t.map((i) => idx[i]); q.s = s; b.t.push(q); }
-  return b.done();
+  const { pitch, by, thick = 0, over = 0, rake } = sh.slope, P = planeOf(sh.at), fit = (x) => num(x) && x > 0 && x <= 1200; if (!fit(pitch)) no('the slope needs a pitch: how far it rises in 12'); if ([thick, over, rake ?? 0].some((x) => !num(x) || x < 0)) no('the eaves and the thickness cannot be less than nothing');
+  if (sh.taper != null && sh.taper !== 1 || sh.twist) no('a slope cannot also taper or twist'); for (const x of Object.values(by || {})) { const say = sideSay(x); if (say) no(say); }
+  const Q = ready(sh.profile, sh.holes, wave).loops, T = ![sh.profile, ...(sh.holes || [])].some((q) => q.smooth || q.pts.some((c) => c.mid)) && !wave ? trued(Q.map((l) => l.p)) : null, R = { loops: returns(sh.slope, T ? Q.map((l, i) => ({ ...l, p: T[i] })) : Q) }, E = eaved(sh.slope, R.loops); if (E.say) no(E.say); const m = sloped(E.L[0], { holes: E.L.slice(1), pitch: E.up, thick, walls: R.loops.map((l) => l.p) }); if (m.say) no(m.say);
+  // slope.js counts its sides through all the loops. Here a side is known by its loop, its edge and which of its pitches it is
+  const at = E.L.flatMap((l, k) => l.map((_, i) => [k, i])), b = builder(), idx = m.v.map(([x, y, z]) => b.put(inPlane(P, x, y, z + E.z)));
+  for (const t of m.t) { const q = t.map((i) => idx[i]); if (t.s >= 10 && t.s < 2e5) { const under = t.s >= 1e5, { e, step } = m.sides[(under ? t.s - 1e5 : t.s) - 10], [k, i] = at[e]; q.s = b.surf('side', k, R.loops[k].edge[i], under ? 1 : 0, R.loops[k].tag[i], E.step(k, i, step)); } else q.s = t.s ? b.surf('side', 0, null, 2, t.s) : b.surf('near'); b.t.push(q); }
+  const M = b.done(); if (E.short) M.short = true; return M;      // short: its eaves had no room somewhere
 }
 function extrude(sh, wave) {
   if (sh.slope) return slope(sh, wave);
@@ -381,9 +381,12 @@ const wanted = (k, sh, m) => ask(k, () => ({ sh: JSON.parse(JSON.stringify(sh)) 
 // ---------- all the shapes of a level ----------
 // { bodies: [{ id, ids, as, mat, hide, mesh }], cuts: [{ id, only, mesh }], wrong: [{ id, say }] }. The same mesh object comes back as long as nothing that made it changed.
 // A hidden shape is still there (hide: true on it): it can cut and be cut. Whoever draws leaves it out
+export const HIDDEN = 'it lies wholly under another roof';
 export function shapesOn(state) {
   const all = state?.shapes || {}, ids = Object.keys(all), wrong = [], cuts = [], out = [], made = new Map(), key = new Map();
   for (const id of ids) { const m = solidOf(all[id]); if (m.say) { wrong.push({ id, say: m.say }); continue; } if (m.unjoined) wrong.push({ id, say: m.unjoined }); if (m.rough) claim(id, keyOf(all[id])); made.set(id, m); key.set(id, id + keyOf(all[id]) + (m.rough ? '~' : '')); if (all[id].cut) cuts.push({ id, only: all[id].only?.length ? [...all[id].only] : null, mesh: m }); }
+  // roofs that touch are one roof (roofs.js): each is there as what is left of it beside the others. What was joined by hand to something else is left as it was asked for
+  const met = metOf(all, made); for (const id of met?.ids || []) { const m = met.parts.get(id); if (m && m !== made.get(id)) { made.set(id, m); key.set(id, `${key.get(id)}^${numberOf(m)}`); } } if (met) wrong.push(...met.wrong);
   // who is joined to whom: a shape goes with the one it names, and that one with the one it names
   const isBody = (id) => made.has(id) && !all[id].cut, root = (id) => { const seen = [id]; let at = id; for (;;) { const to = all[at].join; if (!to || !isBody(to)) return at; if (seen.includes(to)) return seen.slice(seen.indexOf(to)).sort()[0]; seen.push(to); at = to; } }, sets = new Map(); for (const id of ids) if (isBody(id)) { const r = root(id); if (!sets.has(r)) sets.set(r, []); sets.get(r).push(id); }
   // what is hidden is a body apart from what it is joined to: hiding one shape never takes the others with it
@@ -392,14 +395,14 @@ export function shapesOn(state) {
   if (!READY) for (const c of cuts) wrong.push({ id: c.id, say: 'the hole is not made: the part of Stroom that cuts solids could not be loaded' });
   const boxes = new Map(cuts.map((c) => [c.id, boxOf(c.mesh)]));
   for (const [r, set] of sets) {
-    const body = (list, mesh) => { const a = all[r]; out.push({ id: r, ids: list, as: a.as || 'mass', ...(a.mat != null ? { mat: a.mat } : {}), ...(a.hide ? { hide: true } : {}), ...(a.name ? { name: a.name } : {}), mesh }); }, list = [r, ...set.filter((x) => x !== r)];
+    const body = (list, mesh) => { const a = all[r]; out.push({ id: r, ids: list, as: a.as || 'mass', ...(a.mat != null ? { mat: a.mat } : {}), ...(a.hide ? { hide: true } : {}), ...(a.name ? { name: a.name } : {}), ...(met?.ids.includes(r) ? { met: true } : {}), mesh }); }, list = [r, ...set.filter((x) => x !== r)];
     const B = list.map((id) => boxOf(made.get(id))), mine = cuts.filter((c) => (!c.only || c.only.some((x) => set.includes(x))) && B.some((b) => hit(b, boxes.get(c.id)))), k = `${list.map((x) => key.get(x)).join('+')}-${mine.map((c) => key.get(c.id)).join('-')}`; let q = bodies.get(k);
     if (q?.rough && isExact()) q = null;
     if ((!q || q.rough) && !isExact() && READY) {
       const rough = [...list, ...mine.map((c) => c.id)].some((id) => made.get(id).rough);
       if (rough || ((list.length > 1 || mine.length) && many([...list, ...mine.map((c) => c.id)].map((id) => made.get(id))) > HEAVY)) {
         if (!q) { const m = gather(list.map((id) => ({ mesh: made.get(id), tell: { id } }))); m.rough = true; q = { m, w: [], rough: true }; bodies.set(k, q, m.t.length); }
-        if (!rough) { ask(k, () => ({ shapes: Object.fromEntries([...list, ...mine.map((c) => c.id)].map((id) => [id, JSON.parse(JSON.stringify(all[id]))])), id: r }), (d) => { const x = unpacked(d.m); x.pre = d.pre; bodies.set(k, { m: x, w: d.w }, x.t.length); }); claim(`body ${r}`, k); }
+        if (!rough) { ask(k, () => ({ shapes: Object.fromEntries([...new Set([...list, ...mine.map((c) => c.id), ...(list.some((id) => met?.ids.includes(id)) ? met.ids : [])])].map((id) => [id, JSON.parse(JSON.stringify(all[id]))])), id: r }), (d) => { const x = unpacked(d.m); x.pre = d.pre; bodies.set(k, { m: x, w: d.w }, x.t.length); }); claim(`body ${r}`, k); }
       }
     }
     if (!q) {
@@ -407,9 +410,16 @@ export function shapesOn(state) {
         if (mine.length) { const from = [m, ...mine.map((c) => gather([{ mesh: c.mesh, tell: { id: c.id } }]))], x = traced(minus(m, from.slice(1)), from); if (x.say) w.push(`the cut could not be made: ${x.say}`); else m = x; } return { m, w }; });
       if (q.say) q = { m: made.get(r), w: [q.say] }; if (list.length === 1 && !mine.length && made.get(r).pre) q.m.pre = made.get(r).pre; bodies.set(k, q, q.m.t.length);
     }
-    for (const say of q.w) wrong.push({ id: r, say }); if (q.m.t.length) body(list, q.m); else wrong.push({ id: r, say: 'a cut takes all of it away' });
+    for (const say of q.w) wrong.push({ id: r, say }); if (q.m.t.length) body(list, q.m); else wrong.push({ id: r, say: !mine.length && met?.group.has(r) ? HIDDEN : 'a cut takes all of it away' });
   }
-  return { bodies: out, cuts, wrong };
+  return { bodies: out, cuts, wrong, notes: met?.notes || [] };
+}
+// The roofs of a level, worked out together (roofs.js): { ids, parts, run, rooms, open, notes, wrong, underAt }, or null where there is none. A roof that is not exact yet, or that was joined to
+// another shape by hand, stays as it is
+const numbers = new WeakMap(); let answers = 0; const numberOf = (m) => { if (!numbers.has(m)) numbers.set(m, ++answers); return numbers.get(m); };
+export function metOf(shapes, made = null) {
+  const named = new Set(Object.values(shapes || {}).map((s) => s.join).filter(Boolean)), L = Object.values(shapes || {}).filter((sh) => joins(sh) && !sh.join && !named.has(sh.id) && ((m) => m && !m.say && !m.rough)(made ? made.get(sh.id) : solidOf(sh))); if (!L.length) return null;
+  const r = exactly(() => roofsOf(L, solidOf)); r.ids ??= L.map((q) => q.id); return r;
 }
 
 // ---------- reading a solid ----------
