@@ -3738,6 +3738,55 @@ def _(a):
     return n > 20 and not bad, bad or f'{n} plans'
 
 
+# ---------- fewer clicks: a size typed for what is picked, and many things at once (src/studio/typed.js, card.js) ----------
+FEW = [W('n', (0, 0), (40, 0)), W('e', (40, 0), (40, 30)), W('s', (40, 30), (0, 30)), W('w', (0, 30), (0, 0)), W('p', (16, 0), (16, 30)), {'t': 'addWin', 'id': 'w1', 'wall': 'n', 's': 24, 'width': 6, 'sill': 30, 'head': 84}, {'t': 'addWin', 'id': 'w2', 'wall': 'n', 's': 4, 'width': 5, 'sill': 30, 'head': 84}, {'t': 'addDoor', 'id': 'd1', 'wall': 's', 's': 10, 'width': 6}]
+chip = lambda a: a.ev("(() => { const q = document.querySelector('.typed'); return q.hidden ? null : q.innerText.replace(/\\s+/g, ' ').trim(); })()")
+def types(a, t, ms=350): a.p.keyboard.type(t); a.w(ms)
+line = lambda w: [w[k] for k in ('x1', 'y1', 'x2', 'y2')]
+
+@test('FC01', 'Pick a wall and type 24: the wall is already that long while its number stands beside it, the room stays square; Enter keeps it in one step, Esc puts it back; 1, 2 and 3 change the view when nothing is picked')
+def _(a):
+    a.reset(FEW); o = {}; a.click(35, 0); was = a.st('walls'); types(a, '24'); now = a.ev("[__rg.studio.api.now.walls.n.x2, __rg.studio.api.now.walls.e.x1, __rg.state.walls.n.x2]"); o['seen, not made'] = now == [48, 48, 40] or now; o['the number beside it'] = chip(a) == 'Length 24 24′' or chip(a)
+    B = a.ev("(() => { const q = document.querySelector('.typed').getBoundingClientRect(), c = document.querySelector('.studio .ctx').getBoundingClientRect(), [x, y] = __rg.toScreen(24, 0); return { near: Math.hypot(q.x + q.width / 2 - x, q.y + q.height / 2 - y), over: q.x < c.right && c.x < q.right && q.y < c.bottom && c.y < q.bottom }; })()"); o['near the wall, not on the card'] = B['near'] < 80 and not B['over'] or B
+    a.shot('FC01'); a.key('Enter'); a.w(300); w = a.st('walls'); o['kept: the room is square'] = [line(w[k]) for k in 'nesw'] == [[0, 0, 48, 0], [48, 0, 48, 30], [48, 30, 0, 30], [0, 30, 0, 0]] or w; o['the wall inside stays'] = line(w['p']) == [16, 0, 16, 30]; o['still picked, no chip'] = a.ids() == ['n'] and chip(a) is None
+    a.key('Meta+z'); a.w(300); o['one step back'] = a.st('walls') == was; types(a, '6'); a.key('Escape'); a.w(200); o['Esc: as it was, still picked'] = a.st('walls') == was and a.ids() == ['n'] and a.ev("__rg.studio.api.now === __rg.state")
+    types(a, '7'); o['too short: it says why'] = 'Another wall meets it' in (chip(a) or '') or chip(a); a.key('Enter'); a.w(200); o['and nothing is made'] = a.st('walls') == was; a.key('Escape'); a.key('Escape'); a.key('Escape')
+    a.key('3'); a.w(700); o['3 with nothing picked'] = a.ev('__rg.studio.mode') == 'axon'; a.key('1'); a.w(500); o['1 with nothing picked'] = a.ev('__rg.studio.mode') == 'plan'; return yes(o)
+
+@test('FC02', 'Every wall of a room, drawn either way round and turned, takes a typed length and leaves the corners as they were; a free wall grows at its free end; an inside wall takes the wall it ends on along; metres, feet and inches are read')
+def _(a):
+    T = """(async ([ops, id, inches]) => { const M = await import('/src/model.js'), E = await import('/src/edit.js'), s = M.cloneState(__rg.state); for (const w of Object.keys(s.walls)) M.applyOp(s, { t: 'delWall', id: w }); for (const o of ops) M.applyOp(s, o); const ang = () => { const W = Object.values(s.walls), out = []; for (const a of W) for (const b of W) if (a.id < b.id) { const u = [a.x2 - a.x1, a.y2 - a.y1], v = [b.x2 - b.x1, b.y2 - b.y1]; out.push(Math.round(Math.abs(u[0] * v[1] - u[1] * v[0]) / Math.hypot(...u) / Math.hypot(...v) * 1e4)); } return out.join(); }, was = ang(), r = E.stretchOp(s, id, inches); if (!r.op) return r.error; M.applyOp(s, r.op); const w = s.walls[id]; return { l: Math.hypot(w.x2 - w.x1, w.y2 - w.y1) * 6, square: ang() === was, open: Object.values(s.walls).flatMap((q) => [[q.x1, q.y1], [q.x2, q.y2]]).filter((p, i, L) => !L.some((x, j) => j !== i && Math.hypot(x[0] - p[0], x[1] - p[1]) < .01)).length, w: [w.x1, w.y1, w.x2, w.y2] }; })"""
+    o = {}; a.reset()
+    for turn in (0, 30, 137):
+        c, n = math.cos(math.radians(turn)), math.sin(math.radians(turn)); R = lambda p: (round(p[0] * c - p[1] * n, 6), round(p[0] * n + p[1] * c, 6)); P = [R(q) for q in ((0, 0), (40, 0), (40, 30), (0, 30))]
+        for back in (0, 1):
+            ops = [W(k, *((P[i], P[(i + 1) % 4])[::-1 if back else 1])) for i, k in enumerate('nesw')]
+            for k in 'nesw':
+                for l in (150, 333.5): q = a.ev(T, [ops, k, l]); o[f'{k} {turn} {back} {l}'] = isinstance(q, dict) and abs(q['l'] - l) < .01 and q['square'] and q['open'] == 0 or q
+    q = a.ev(T, [[W('x', (0, 0), (20, 0)), W('f', (20, 0), (20, 14))], 'f', 120]); o['a free end grows'] = q['w'] == [20, 0, 20, 20] or q; q = a.ev(T, [[W('x', (0, 0), (20, 0)), W('f', (20, -14), (20, 0))], 'f', 120]); o['also when it is the first one'] = q['w'] == [20, -20, 20, 0] or q
+    q = a.ev(T, [FEW[:5], 'p', 200]); o['inside wall: the room goes along'] = q['square'] and near(q['l'], 200, .01) or q
+    a.reset(FEW); a.click(35, 0)
+    for t, want in (("25'6", 306), ('7.5m', 295.276), ('300"', 300), ('21', 252)): types(a, t); a.key('Enter'); a.w(250); w = a.st('walls')['n']; o[f'typed {t}'] = near((w['x2'] - w['x1']) * 6, want, .01) or w
+    return yes(o)
+
+@test('FC03', 'Tab goes on to the next size; a door, a window, a stair, a piece of furniture and a shape take a typed number too, in inches; a click elsewhere keeps what is seen; the same in 3D')
+def _(a):
+    a.reset(FEW + [{'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': 24, 'y': 6, 'rot': 0}]); o = {}; a.click(35, 0); types(a, '22'); a.key('Tab'); o['Tab: the next size'] = (chip(a) or '').startswith('Outside') or chip(a); a.key('Tab'); types(a, '8'); o['inches for a thickness'] = chip(a) == 'Thickness 8 8 in' or chip(a); a.key('Enter'); a.w(250); w = a.st('walls')['n']; o['both kept'] = w['x2'] == 44 and w['thick'] == 8 or w
+    a.key('Escape'); d = a.ev("(() => { const g = __rg.A.doors[0].swingPoly, w = __rg.state.walls.s, q = __rg.state.doors.d1; const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), t = (q.s + q.width / 2) / L; return [w.x1 + (w.x2 - w.x1) * t, w.y1 + (w.y2 - w.y1) * t]; })()"); a.click(*d); o['the door'] = a.ids() == ['d1'] or a.ids(); types(a, '42'); o['the door seen'] = near(a.ev('__rg.studio.api.now.doors.d1.width'), 7, .001) and chip(a) == 'Width 42 42 in, 3′-6″' or chip(a); a.key('Enter'); a.w(200); o['the door kept'] = near(a.st('doors')['d1']['width'], 7, .001)
+    a.key('Escape'); a.click(27, 0); o['the window'] = a.ids() == ['w1'] or a.ids(); types(a, '30'); a.click(36, 26); a.w(250); o['a click elsewhere keeps it'] = near(a.st('wins')['w1']['width'], 5, .001) and chip(a) is None or a.st('wins')
+    a.key('Escape'); a.click(28, 12); o['the bed'] = a.ids() == ['b'] or a.ids(); types(a, '70'); a.key('Enter'); a.w(250); o['the bed is wider'] = a.ev("__rg.A.furn.find((q) => q.f.id === 'b').win") == 70
+    a.key('Escape'); a.key('3'); a.w(900); a.ev("(__rg.studio.api.select(['w']), 0)"); a.w(300); types(a, '20', 500); o['3D: seen'] = near(a.ev("(() => { const w = __rg.studio.api.now.walls.w; return Math.hypot(w.x2 - w.x1, w.y2 - w.y1); })()"), 40, .001) and (chip(a) or '').startswith('Length 20') or chip(a); a.shot('FC03'); a.key('Enter'); a.w(400); w = a.st('walls')['w']; o['3D: kept'] = near(math.hypot(w['x2'] - w['x1'], w['y2'] - w['y1']), 40, .001); return yes(o)
+
+@test('FC04', 'Many things at once: the card counts what is picked, one press keeps one kind, a size goes to all of them in one step, and = picks every one like it. What cannot take the size stays, and it is said')
+def _(a):
+    a.reset(FEW); o = {}; a.p.keyboard.press('Meta+a'); a.w(300); P = a.p.locator('.ctx .parts button').all_inner_texts(); o['counted'] = sorted(P) == ['1 door', '1 inside wall', '2 windows', '4 outside walls'] or P; a.shot('FC04'); a.p.locator('.ctx .parts button', has_text='outside').click(); a.w(250); o['only those'] = sorted(a.ids()) == list('ensw') or a.ids()
+    n0 = a.ev('__rg.studio.api.ids().length'); types(a, '10'); o['said for all'] = chip(a) == 'Thickness, all 4 10 10 in' or chip(a); a.key('Enter'); a.w(300); T = {k: v['thick'] for k, v in a.st('walls').items()}; o['four thick, the inside one not'] = T == {'n': 10, 'e': 10, 's': 10, 'w': 10, 'p': 6} or T; a.key('Meta+z'); a.w(300); o['one step back'] = {v['thick'] for v in a.st('walls').values()} == {6}
+    a.key('Escape'); a.key('Escape'); a.click(27, 0); a.key('='); a.w(200); o['= picks its like'] = sorted(a.ids()) == ['w1', 'w2'] or a.ids(); F = a.p.locator('.ctx .f input').first; o['unlike sizes are said'] = F.input_value() == '2 sizes' or F.input_value(); F.click(); F.fill('48'); F.press('Enter'); a.w(300); o['typed in the card: both'] = [near(v['width'], 8, .001) for v in a.st('wins').values()] == [True, True] or a.st('wins')
+    types(a, '120'); a.key('Enter'); a.w(300); X = {k: v['width'] for k, v in a.st('wins').items()}; say = a.ev("document.querySelector('body > .say')?.innerText || ''"); o['what does not fit stays, and it is said'] = X == {'w1': 20, 'w2': 8} and '1 of 2 stay' in say or [X, say]
+    a.ev("(__rg.commit({ t: 'setFlags', ids: ['w2'], set: { lock: true } }), __rg.studio.api.select(['w1', 'w2']), 0)"); a.w(250); types(a, '40'); a.key('Enter'); a.w(300); X = {k: round(v['width'] * 6) for k, v in a.st('wins').items()}; o['a locked one stays'] = X == {'w1': 40, 'w2': 48} or X; return yes(o)
+
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

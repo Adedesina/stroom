@@ -5,7 +5,8 @@
 import { rid } from './model.js';
 import { place } from './catalog.js';
 import { isSpline, isCurved, isLoop, knotsOf, splineFrame, pieceOf, offsetCurve, mapCurve } from './curve.js';
-import { centerline, peers, dist, wallT, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS, floorOf } from './walls.js';
+import { centerline, peers, dist, wallT, pointAt, closest, attachments, arcInfo, CELL_IN, GEO_EPS, JOIN_EPS, floorOf } from './walls.js';
+import { fmtIn } from './units.js';
 import { frame, placeOn } from './openings.js';
 import { moveShape, shapeFoot, wordOf, hangsOn } from './shapes.js';
 import { against } from './roofs.js';
@@ -356,6 +357,22 @@ export function lengthAngleOp(s, id, { inches = null, angle = null }) {
   if (L < 0.5) return { error: 'A wall needs to be at least 3 in long' };
   const ang = angle != null ? (-angle * Math.PI) / 180 : Math.atan2(v[1], v[0]);
   return { op: { t: 'editWall', id, set: { x2: tidy(a[0] + Math.cos(ang) * L), y2: tidy(a[1] + Math.sin(ang) * L) }, label: 'Set a wall’s length and angle' } };
+}
+
+// A wall made longer or shorter by its number. What stands across its far end goes along whole, as when it is dragged: a square room stays square. (Moving only the corner turned the
+// next wall aslant.) The end that is free moves; with both free or both held, the one to the right, or below
+export function stretchOp(s, id, inches) {
+  const w = s.walls[id]; if (!w) return { error: 'Pick a wall' }; if (isCurved(w)) return { error: 'Set the length of a straight wall; curve it after' };
+  const E = [[w.x1, w.y1], [w.x2, w.y2]], L0 = dist(...E), L = inches / CELL_IN; if (!(L >= 0.5)) return { error: 'A wall needs to be at least 3 in long' };
+  const at = (e) => peers(s, w).filter((o) => o.id !== id && (() => { const c = closest(centerline(o), E[e]); return c.d <= wallT(o) / 2 + JOIN_EPS; })()), T = [at(0), at(1)], d = sub(E[1], E[0]), on = Math.abs(d[0]) > 1e-6 ? d[0] > 0 : d[1] > 0;
+  const e = !T[0].length !== !T[1].length ? (T[0].length ? 1 : 0) : on ? 1 : 0, u = [((E[e][0] - E[1 - e][0]) / L0), (E[e][1] - E[1 - e][1]) / L0], by = L - L0, label = `Wall ${Math.round(inches * 8) / 8} in long`;
+  // a wall that meets this one part of the way along has to stay on it
+  const last = Math.max(0, ...attachments(s, id).filter((a) => a.kind === 'body').map((a) => dist(pointAt(centerline(w), a.u), E[1 - e]))); if (last > L - 0.25) return { error: `Another wall meets it ${fmtIn(Math.round(last * CELL_IN * 8) / 8)} along. It cannot end before that` };
+  const across = T[e].filter((o) => { if (isCurved(o)) return false; const v = [o.x2 - o.x1, o.y2 - o.y1]; return Math.abs(v[0] * u[1] - v[1] * u[0]) > 0.02 * Math.hypot(...v); }), stuck = across.find((o) => locked(s, o.id)); if (stuck) return { error: 'The wall at its end is locked. Pick that one and press L to unlock it' };
+  const x = tidy(u[0] * by), y = tidy(u[1] * by);
+  if (across.length === 1 && T[e].length === 1) { const o = across[0], v = Math.abs(o.x1 - o.x2) < 1e-6, h = Math.abs(o.y1 - o.y2) < 1e-6; if ((v && Math.abs(u[1]) < 1e-9) || (h && Math.abs(u[0]) < 1e-9)) return { op: { t: 'moveWall', id: o.id, to: tidy(v ? o.x1 + x : o.y1 + y), label } }; }
+  if (across.length) { const r = moveOp(s, across.map((o) => o.id), x, y); if (r.op) return { op: { ...r.op, label } }; }
+  const q = [tidy(E[e][0] + x), tidy(E[e][1] + y)]; return { op: { t: 'editWall', id, set: e ? { x2: q[0], y2: q[1] } : { x1: q[0], y1: q[1] }, label } };
 }
 
 // ---------- furniture ----------

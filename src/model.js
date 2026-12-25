@@ -323,7 +323,7 @@ export function describeOp(op, names = {}) {
   const n = (id) => names[id] || id;
   switch (op.t) {
     case 'addWall': return op.via ? `Drew a ${op.x1 === op.x2 && op.y1 === op.y2 ? 'loop' : 'curve'} through ${op.via.length + (op.x1 === op.x2 && op.y1 === op.y2 ? 1 : 2)} points` : op.bulge ? 'Drew a curved wall' : 'Drew a wall';
-    case 'moveWall': return 'Moved a wall';
+    case 'moveWall': return op.label || 'Moved a wall';
     case 'editWall': return op.label || 'Changed a wall';
     case 'delWall': return 'Removed a wall';
     case 'addDoor': return op.up ? 'Added a garage door' : 'Added a door';

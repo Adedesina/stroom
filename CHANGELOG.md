@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · fewer clicks
+- **Pick something and type its size.** Pick a wall, type 24: the number stands beside it and the wall is already 24 ft long. Enter keeps it, Esc puts it back, Tab goes to the next size. It works for whatever has a size on its card, in the plan and in 3D. The keys 1, 2 and 3 change the view when nothing is picked.
+- **A room stays square when one wall gets a new length.** The wall at its end goes along whole. It used to be turned aslant.
+- **Many things at once.** Pick a few and the card counts them: 4 outside walls, 2 windows, 1 door. Press one to keep only those, then type a size once for all of them. What cannot take it stays as it was, and Stroom says why.
+- **=** picks every one like the one you picked.
+
 ## Not released yet · numbers and undo you can trust
 - **A room is as large as its clear floor**, from wall face to wall face. A 10 by 10 ft room, measured to the middle of its walls, used to read 100 sf however thick they were. It now reads 93 sf with 4½ in walls and 81 with 12 in walls. Round rooms are exact, and a wall that stands free is taken off.
 - **A gap between two walls is found**, however small, when it keeps a room from closing. Check says how wide it is, and *Close the gap* closes it. Such a room used to look closed and had no floor.
