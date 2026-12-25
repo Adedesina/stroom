@@ -134,7 +134,7 @@ export function wallOutline(P, t) {
 }
 function thicken(P, t) { return wallOutline(P, t); }
 // the same with ends that reach past each end by half the thickness: the room a wall takes up at a junction
-function thickenSq(P, t) {
+export function thickenSq(P, t) {
   const Q = P.map((q) => q.slice()), n = Q.length;
   Q[0] = add(Q[0], mul(endDir(P, 0), t / 2)); Q[n - 1] = add(Q[n - 1], mul(endDir(P, 1), t / 2));
   return wallOutline(Q, t);
@@ -322,7 +322,7 @@ export function solveWalls(s, doorGeoms = []) {
   // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
   //    that sits right at a junction never leaves a notch in the joined wall's corner
   const opens = [];
-  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), ...(d.kind !== 'window' && !d.inside && (d.hingeP || d.lift) ? { leaf: { hingeP: d.hingeP, otherP: d.otherP, tip: d.tip, twin: d.twin, lift: d.lift, P: d.P, glazed: d.glazed, look: d.look, bare: d.bare } } : {}), also: d.also?.map((x) => x.id) || [] });
+  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), also: d.also?.map((x) => x.id) || [], ...(d.kind !== 'window' && !d.inside && (d.hingeP || d.lift) ? { leaf: { hingeP: d.hingeP, otherP: d.otherP, tip: d.tip, twin: d.twin, lift: d.lift, P: d.P, glazed: d.glazed, look: d.look, bare: d.bare } } : {}) });
   for (const wn of s.shell.windows) {
     const W = s.shell.w, H = s.shell.h, c = { N: 0, S: H, W: 0, E: W }[wn.side], v = wn.side === 'W' || wn.side === 'E';
     opens.push({ host: 'shell:' + wn.side, kind: 'window', v, c, lo: wn.a, hi: wn.b, panes: [v ? [[c, wn.a], [c, wn.b]] : [[wn.a, c], [wn.b, c]]] });
@@ -372,7 +372,7 @@ export function solveWalls(s, doorGeoms = []) {
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);
   const bare = union(joined.flatMap((x) => x.rings)), jambs = items.flatMap((it) => it.jambs || []);
-  return { roofs: Object.values(s.roofs || {}).filter((r) => !r.hide), walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
+  return { walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
 }
 
 // Each wall is cut on its own, so at an angle two neighbours can land a rounding step (1e-4 cell) apart along the
@@ -422,7 +422,9 @@ export function attachments(s, id) {
 // (as an architect's tool stretches a partition when the wall it tees into moves). Doors and windows keep their
 // place in the room (model.js pins them before the move and finds them again after).
 const tidyCoord = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v);
-export function carry(s, id, att, { keepParallel = false, along = false } = {}) {
+// line: the wall moved square to itself. At a corner where another wall goes on in one line with it and a third one crosses, the one in line stays where it is and the crossing one still reaches it: the moved wall
+// steps out of the line. Without a wall across, nothing would close the step, and the one in line is stretched as before
+export function carry(s, id, att, { keepParallel = false, along = false, line = false } = {}) {
   const w = s.walls[id]; if (!w) return;
   const P = centerline(w);
   // along: a wall lying in this one (a column or a thicker piece drawn on its line) goes with it, whole. Sliding its two
@@ -432,6 +434,7 @@ export function carry(s, id, att, { keepParallel = false, along = false } = {}) 
     for (const x of [a, b]) { const q = add(pointAt(P, x.u), x.off); if (x.e) [o.x2, o.y2] = q.map(tidyCoord); else [o.x1, o.y1] = q.map(tidyCoord); }
     att = att.filter((x) => x !== a && x !== b);
   }
+  const way = (o) => norm([o.x2 - o.x1, o.y2 - o.y1]), runs = (a) => { const o = s.walls[a.o]; return !!o && !o.bulge && !o.via?.length && Math.abs(cross(way(o), way(w))) < 1e-6; }, step = line && P.length === 2 ? [0, 1].map((we) => { const L = att.filter((a) => a.kind === 'end' && a.we === we && s.walls[a.o]); return L.some(runs) && L.some((a) => !runs(a)); }) : [];
   for (const a of att) {
     const o = s.walls[a.o]; if (!o) continue;
     const kx = a.e ? 'x2' : 'x1', ky = a.e ? 'y2' : 'y1', fx = a.e ? 'x1' : 'x2', fy = a.e ? 'y1' : 'y2';
@@ -440,6 +443,7 @@ export function carry(s, id, att, { keepParallel = false, along = false } = {}) 
       const target = a.we ? P[P.length - 1] : P[0];
       const od = norm([o[kx] - o[fx], o[ky] - o[fy]]), wd = norm(sub(P[P.length - 1], P[0]));
       if (keepParallel && Math.abs(cross(od, wd)) < 1e-6) continue;   // a wall running straight on from a slid wall stays put
+      if (step[a.we]) { if (runs(a)) continue; const f = [o[fx], o[fy]], was = [o[kx], o[ky]]; if (dot(sub(target, f), sub(was, f)) > 0 && dist(target, f) < dist(was, f)) continue; }
       np = target;
     } else if (along >= 2 && (o.bulge || o.via?.length)) {      // a curve has no straight line to slide along: its end stays level with where it was
       np = add(closest(P, sub([o[kx], o[ky]], a.off)).q, a.off);

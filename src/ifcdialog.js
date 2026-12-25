@@ -1,6 +1,8 @@
 // ifcdialog.js: the Export IFC window (2026-12-19). It shows the plan ifc.js made (what goes, what is simplified, what stays) and
 // saves a file only when asked. Cancel, Esc or a click outside closes it at any time, also while the file is being written.
+import { shapesOf as solidsOf, footOf, planOf } from './carve.js';
 import { writeIFC, lineOf } from './ifc.js';
+import { footOfMember } from './framing.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function openIFC({ picked, levelName, notes, toast, save, state, A, plan }) {
@@ -50,15 +52,19 @@ export function openIFC({ picked, levelName, notes, toast, save, state, A, plan 
 function sketch(plan, state, A) {
   if (!plan.gross) return '';
   const d = (rings) => rings.map((r) => `M${r.map((p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join('L')}Z`).join(''), line = (P, close) => `M${P.map((p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join('L')}${close ? 'Z' : ''}`;
-  const inF = new Map(plan.walls.map((x) => [x.w.id, x])), opens = new Set(plan.opens.filter((o) => !o.bare).map((o) => o.g.id)); let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity, pale = '', dark = '', glass = '', out = '', leaf = '';
-  for (const [id, g] of plan.net.walls) { for (const r of g.rings.concat(g.openings.flatMap((o) => o.rings || []))) for (const [x, y] of r) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); }
+  const inF = new Map(plan.walls.map((x) => [x.w.id, x])), opens = new Set(plan.opens.filter((o) => !o.bare).map((o) => o.g.id)); let a = Infinity, b0 = Infinity, c = -Infinity, e = -Infinity, pale = '', dark = '', glass = '', out = '', leaf = '';
+  for (const [id, g] of plan.net.walls) { for (const r of g.rings.concat(g.openings.flatMap((o) => o.rings || []))) for (const [x, y] of r) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); }
     if (!inF.has(id)) pale += d([...g.rings, ...g.openings.flatMap((o) => (o.mullions ? o.rings : []))]); else if (inF.get(id).as === 'glass') { glass += d(g.openings.filter((o) => String(o.id).startsWith('gl:')).flatMap((o) => o.rings)); dark += d(g.rings); } else dark += d(g.rings); }
+  // shapes: their cut faces, or the ground they cover where they lie under or over the plan's cut; a cut is seen by what it leaves out
+  for (const b of solidsOf(state).bodies) { const R = b.ids.flatMap((i) => footOf(state.shapes[i])); for (const r of R) for (const [x, y] of r) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); } const cut = planOf(b.mesh).cut; if (!plan.shapes.includes(b)) pale += d(cut); else if (cut.length) dark += d(cut); else leaf += R.map((r) => line(r, true)).join(''); }
+  // columns are cut by the plan, beams are over it: both by the ground they cover
+  for (const id of [...Object.keys(state.columns || {}), ...Object.keys(state.beams || {})]) { const R = footOfMember(state, id).filter((r) => r.length > 2); for (const r of R) for (const [x, y] of r) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); } const p = R.map((r) => line(r, true)).join(''); if (!(plan.members || []).some((b) => b.id === id)) out += p; else if (state.columns?.[id]) dark += p; else leaf += p; }
   if (a === Infinity) return '';
-  for (const r of plan.slab || []) for (const [x, y] of r) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); }
-  for (const g of A.doors) if (!g.entry && g.tip) for (const [x, y] of [g.tip, g.twin?.tip || g.tip]) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); }
+  for (const r of plan.slab || []) for (const [x, y] of r) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); }
+  for (const g of A.doors) if (!g.entry && g.tip) for (const [x, y] of [g.tip, g.twin?.tip || g.tip]) { a = Math.min(a, x); b0 = Math.min(b0, y); c = Math.max(c, x); e = Math.max(e, y); }
   for (const g of [...A.doors, ...A.wins]) { if (g.virtual || g.entry || !g.P) continue; const yes = opens.has(g.id), q = g.arc ? line([g.hingeP, ...g.arc]) + (g.twin ? line([g.twin.hingeP, ...g.twin.arc]) : '') : line(g.P); if (yes) leaf += q; else out += q; }
   if (!plan.part) { for (const f of A.furn) out += line([[f.fp.x, f.fp.y], [f.fp.x + f.fp.w, f.fp.y], [f.fp.x + f.fp.w, f.fp.y + f.fp.h], [f.fp.x, f.fp.y + f.fp.h]], true); for (const s of A.stairs || []) if (s.outline) out += line(s.outline, true); }
-  const m = Math.max(c - a, e - b) * 0.04 + 1;
-  return `<svg viewBox="${a - m} ${b - m} ${c - a + 2 * m} ${e - b + 2 * m}" role="img" aria-label="Plan of what goes in the file"><path class="slab" d="${plan.slab ? d(plan.slab) : ''}"/><path class="pale" d="${pale}"/><path class="gl" d="${glass}"/><path class="dk" d="${dark}"/><path class="lf" d="${leaf}"/><path class="xx" d="${out}"/></svg>
+  const m = Math.max(c - a, e - b0) * 0.04 + 1;
+  return `<svg viewBox="${a - m} ${b0 - m} ${c - a + 2 * m} ${e - b0 + 2 * m}" role="img" aria-label="Plan of what goes in the file"><path class="slab" d="${plan.slab ? d(plan.slab) : ''}"/><path class="pale" d="${pale}"/><path class="gl" d="${glass}"/><path class="dk" d="${dark}"/><path class="lf" d="${leaf}"/><path class="xx" d="${out}"/></svg>
     <p class="ifc-key"><i class="k1"></i>in the file <i class="k2"></i>glass ${out ? '<i class="k3"></i>left out' : ''}${pale ? ' <i class="k4"></i>not selected' : ''}</p>`;
 }

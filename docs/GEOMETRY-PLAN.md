@@ -225,6 +225,10 @@ Draw, Shape, Offset and Extrude on any level, wall face or sloped plane.
 - [ ] Fill each cell with glass, a panel, a door, an opening window or your own component.
 - [ ] Bars have a cross-section you draw.
 - [ ] A window has a frame, sash, sill, head, trim and depth in the wall, each editable down to the detail.
+- [ ] Missing window parts, each a real part with its own sizes: lintel (height, how far it runs past the opening), outside sill (how far it
+  sticks out, slope), inside sill, inside trim, the opening part (hinged, sliding, fixed), how the wall's finish turns into the opening.
+- [ ] Surround: draw a profile, click the window's edge, it runs round any outline. It follows when the window is resized. (Owner, 22 December 2026.)
+- [ ] Save a window as a type. Change the type and every window using it changes; one window can still differ.
 
 ### G8. Sweep and loft
 
@@ -289,3 +293,42 @@ program (G10) and be given a meaning.
 Four research notes, with a link for each claim and a mark on what wasn't verified, are in
 [`docs/research/notes`](research/notes): BIM programs, free modelling, browser geometry engines, and sites with existing
 buildings. The comparison is from their help pages. Nobody ran Revit or Rhino for this.
+
+## Owner's direction, 22 December 2026: roofs, windows, columns, details, ceilings, planting
+
+**The test for every tool: is it 10 times easier than Revit or SketchUp?** One easy way to do a thing, never a second harder one beside it.
+Nobody should have to learn "click this, then that" (SketchUp's Follow Me) or find the right view first.
+
+**Roofs come first among building parts.** Most American houses have pitched roofs. They get a system of their own that is right every time.
+- [ ] Hip, gable, shed, gambrel, mansard, dormers, valleys, and two roofs meeting cleanly.
+- [ ] The wall rises to close a gable. The roof follows when the walls move.
+- [ ] Real layers, eaves, fascia, soffit, gutters, ridge. Tested on real American house plans as well as random outlines.
+
+**Windows** (sketch: `geometry/pictures/plan-windows.png`)
+- [ ] Click a window and change it there: surround, lintel, sill, bars, how it opens, glass depth. Pick a profile or draw one, and it wraps by itself.
+- [ ] Move bars by dragging, add one by double-clicking.
+- [ ] A list of every window, by level and room. Tick the ones that get the design and watch them change. Click a name and the view flies to that window.
+
+**Columns** (sketch: `geometry/pictures/plan-columns.png`)
+- [ ] Square, round, steel, tapered, classical (base, shaft with flutes, capital), or any drawn profile. One, a row, or a grid.
+- [ ] Finds the floor below and the underside above by itself; cut to a sloping roof. Holding weight or decoration.
+- [ ] Columns that flow or branch out into the ceiling or roof.
+
+**Details**
+- [ ] Open a detail at any joint: window to wall, column to ground, wall to floor, roof to wall. It is cut from the real parts, not a separate drawing.
+- [ ] Filter what shows: structure, waterproofing, insulation, trim, sizes. Click any piece to edit it.
+- [ ] Bolts, plates, lintels and footings are marked "engineer to check" until someone qualified has.
+
+**Ceilings and lighting**
+- [ ] Dropped ceiling over a room, or over any outline inside it, at its own height, with trays, coffers, cornices and hidden light strips.
+- [ ] Lights placed in it, alone or in rows, and counted.
+
+**Planting**
+- [ ] A tree is its species, its size now and full grown, root ball, planting soil, mulch ring, stake, and spacing. Grass is sod or seed over topsoil.
+- [ ] The grass stops at the mulch by itself. A planting list and specification come out as a document.
+- [ ] Stroom keeps its own library of real plants and products, looked after by its own people, each with its source.
+
+**The profile and ornament library** (owner's idea, 22 December 2026)
+- [ ] Ready-made profiles and carved parts: column tops and bases, cornices, window surrounds, skirting, handrails, roof edges. All modelled inside Stroom.
+- [ ] Each is a recipe with a few sizes that change its look (leaf rows, curl, depth, number of grooves), by slider or by dragging the part. Never a frozen 3D object.
+- [ ] One library feeds every tool. Your own drawn profile is saved into it, next to the ready-made ones.

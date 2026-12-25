@@ -1,6 +1,6 @@
 // finish.js: what a wall and a roof wear outside (2026-12-23). Paint and boards are a property of the wall, set by a step like any other; everything here is worked out from it.
 //   wall.look = { face: 'lap' | 'board' | 'brick' | 'plain', color: '#rrggbb', course: inches between its lines, trim: '#rrggbb' or null, casing: inches }
-//   roof.look = { color, trim, course: inches of each shingle showing }
+//   shape.look = { color, trim, course: inches of each shingle showing }      on a sloped roof the trim is its edges and its underside; any other shape has one colour all over
 // A colour is '#rrggbb' or one of the plan's own materials (materials.js). wall.look.inside is the paint of its faces that look into rooms; a wall can have that and nothing outside.
 // It is worn on the side that faces outdoors only: a room inside keeps its plain walls. The white boards round the openings and at the corners are made from the openings and
 // the corners, so they move with them and are never drawn. No product and no maker is meant by any of it.
@@ -9,7 +9,6 @@ import { isCurved } from './curve.js';
 import { frame } from './openings.js';
 import { normals } from './loft.js';
 import { DOOR_H, shapesOf } from './prisms.js';
-import { solved, underAt } from './roof.js';
 import { isHue, hue, nameOf } from './materials.js';
 
 export const FACES = { lap: { t: 'Lap siding', course: 6, way: 1 }, board: { t: 'Upright boards', course: 16, way: 2 }, brick: { t: 'Brick', course: 2.67, way: 3 }, plain: { t: 'Smooth', course: 0, way: 0 } };      // course: a usual size, recalled, to verify
@@ -35,11 +34,12 @@ export function dress(m, geo, fp) {
   });
   return [...by.values()].map(({ look, idx }) => ({ look, mesh: idx.length === m.t.length ? m : sub(m, idx) }));
 }
-// the solid of the roofs, sorted the same way: { look, part: 'top' | 'edge' | 'under', rise }. rise: how much higher each course of shingles starts than the last, in inches
-export function dressRoof(m, roofs, clear) {
-  const N = normals(m), S = roofs.map((r) => solved(r, clear)), by = new Map(); m.t.forEach((T, i) => {
-    const n = N[i]; if (!n) return; const c = [0, 1, 2].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3), part = n[2] > 0.02 ? 'top' : n[2] < -0.02 ? 'under' : 'edge'; let best = 0, off = Infinity; S.forEach((q, k) => { const o = q.out; if (c[0] < o[0] - 1 || c[0] > o[2] + 1 || c[1] < o[1] - 1 || c[1] > o[3] + 1) return; const e = Math.abs(q.under(c[0], c[1]) + (part === 'under' ? 0 : q.up) - c[2]); if (e < off - 1e-3) { off = e; best = k; } });
-    const look = { ...ROOF_LOOK, ...(roofs[best].look || {}) }, rise = part === 'top' ? look.course * Math.sin(Math.atan(S[best].p)) : 0, k = JSON.stringify([part, look, rise]); if (!by.has(k)) by.set(k, { look, part, rise, idx: [], roof: roofs[best].id }); by.get(k).idx.push(i);
+// the solid of a shape, or of several that are joined, sorted by what each face wears: [{ color, rise, mesh }], color null where nobody painted it. rise: how much higher each course of
+// shingles starts than the last, in inches; 0 where there are none. root: whose faces they are where the solid does not say
+export function dressShape(m, shapes, root) {
+  const N = normals(m), by = new Map(); m.t.forEach((T, i) => {
+    const n = N[i]; if (!n) return; const sh = shapes[m.faces?.[T.s]?.id] || shapes[root], q = okLook(sh?.look) ? sh.look : null, top = n[2] > 0.02, color = !q ? null : sh.slope && !top ? q.trim || q.color : q.color, rise = q && sh.slope && top && n[2] < 0.9999 ? Math.round((q.course ?? ROOF_LOOK.course) * Math.sqrt(1 - n[2] * n[2]) * 100) / 100 : 0, k = `${color}|${rise}`;
+    if (!by.has(k)) by.set(k, { color, rise, idx: [] }); by.get(k).idx.push(i);
   }); return [...by.values()].map(({ idx, ...q }) => ({ ...q, mesh: sub(m, idx) }));
 }
 
@@ -47,16 +47,16 @@ export function dressRoof(m, roofs, clear) {
 const FACE = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]];
 const PROUD = 0.9;      // inches a board stands off the siding
 function bar(ring, z0, z1) { const v = [...ring.map((p) => [p[0], p[1], z0]), ...ring.map((p) => [p[0], p[1], z1])], turn = ringArea(ring) < 0, t = FACE.map((q, i) => { const T = turn ? [q[0], q[2], q[1]] : [...q]; T.s = i >> 1; return T; }); return { v, t }; }
-// [{ color, mesh }], in inches from the level's floor
-export function trims(geo, fp, roofs, clear) {
-  const out = [], W = dressed(geo).filter(({ g }) => g.w.look.trim), byWall = new Map(W.map((q) => [q.g.id, q])); const add = (color, m) => out.push({ color, mesh: m });
+// [{ color, mesh }], in inches from the level's floor. K: what roofs and cuts do to the walls of the level (carve.js, cutLevel)
+export function trims(geo, fp, clear, K = null) {
+  const out = [], W = dressed(geo).filter(({ g }) => g.w.look.trim), byWall = new Map(W.map((q) => [q.g.id, q])); const add = (color, m, id) => { const q = K ? K.piece(m, id) : m; if (q.t.length) out.push({ color, mesh: q }); }, high = (g, p) => K?.fit?.at(g, p) ?? Math.min(g.w.height ?? Infinity, clear);
   for (const { g, t } of W) {
     if (isCurved(g.w)) continue; const F = frame(g.w), c = g.w.look.casing ?? 4, T = t * CELL_IN; if (!(c > 0)) continue;
     for (const o of g.openings) {
       const f = o.form?.o; if (o.kind === 'solid' || o.lift || o.shape || f?.shape || f?.outs?.length || o.mullions) continue; const q = [o.s0, o.s1 ?? (o.s0 ?? 0) + (o.width ?? 0)]; if (o.s0 == null || !(q[1] > q[0])) { const S = (o.cut || o.rings?.flat() || []).map((p) => F.along(p)); if (!S.length) continue; q[0] = Math.min(...S); q[1] = Math.max(...S); }
       const win = o.kind === 'window', z0 = win ? o.sill ?? 30 : 0, z1 = win ? o.head ?? 84 : DOOR_H * 12, a = q[0] * CELL_IN, b = q[1] * CELL_IN, mid = F.at((q[0] + q[1]) / 2);
       for (const sd of [1, -1]) {
-        if (isIn([mid.p[0] + mid.n[0] * sd * (t / 2 + 0.6), mid.p[1] + mid.n[1] * sd * (t / 2 + 0.6)], fp)) continue; const at = (u, d) => { const p = F.at(0); return [p.p[0] * CELL_IN + p.t[0] * u + p.n[0] * sd * (T / 2 + d), p.p[1] * CELL_IN + p.t[1] * u + p.n[1] * sd * (T / 2 + d)]; }, put = (u0, u1, y0, y1, d = PROUD) => { if (y1 - y0 > 0.05) add(g.w.look.trim, bar([at(u0, -0.02), at(u1, -0.02), at(u1, d), at(u0, d)], y0, y1)); };
+        if (isIn([mid.p[0] + mid.n[0] * sd * (t / 2 + 0.6), mid.p[1] + mid.n[1] * sd * (t / 2 + 0.6)], fp)) continue; const at = (u, d) => { const p = F.at(0); return [p.p[0] * CELL_IN + p.t[0] * u + p.n[0] * sd * (T / 2 + d), p.p[1] * CELL_IN + p.t[1] * u + p.n[1] * sd * (T / 2 + d)]; }, put = (u0, u1, y0, y1, d = PROUD) => { if (y1 - y0 > 0.05) add(g.w.look.trim, bar([at(u0, -0.02), at(u1, -0.02), at(u1, d), at(u0, d)], y0, y1), g.id); };
         put(a - c, a, z0, z1); put(b, b + c, z0, z1); put(a - c - 0.5, b + c + 0.5, z1, z1 + c * 1.15, PROUD * 1.4); if (z0 > 1) put(a - c - 0.5, b + c + 0.5, z0 - 2, z0, PROUD * 2);
       }
     }
@@ -67,8 +67,8 @@ export function trims(geo, fp, roofs, clear) {
     R.forEach((p, i) => {
       const a = R[(i + n - 1) % n], b = R[(i + 1) % n], u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]], lu = Math.hypot(...u), lv = Math.hypot(...v), x = (u[0] * v[1] - u[1] * v[0]) / lu / lv; if (x * sg < 0.5 || lu < 1.5 || lv < 1.5) return;
       const on = (d) => { const q = [p[0] + d[0] * 0.7, p[1] + d[1] * 0.7]; return W.find((w) => { const k = across(w.P, q, w.t); return k != null && Math.abs(Math.abs(k) - w.t / 2) < 0.15; }); }, du = [-u[0] / lu, -u[1] / lu], dv = [v[0] / lv, v[1] / lv], A = on(du), B = on(dv); if (!A || !B) return;
-      const w = Math.max(A.g.w.look.casing ?? 4, 3.5), top = Math.min(underAt(roofs, p[0], p[1], clear) ?? clear, ...[A, B].map((q) => q.g.w.height ?? Infinity)), P = p.map((k) => k * CELL_IN), c = A.g.w.look.trim, e = PROUD, pt = (i, j) => [P[0] + du[0] * i + dv[0] * j, P[1] + du[1] * i + dv[1] * j];
-      add(c, bar([pt(-e, -e), pt(w, -e), pt(w, 0.02), pt(-e, 0.02)], 0, top)); add(c, bar([pt(-e, 0.02), pt(0.02, 0.02), pt(0.02, w), pt(-e, w)], 0, top));
+      const w = Math.max(A.g.w.look.casing ?? 4, 3.5), inn = [p[0] + (du[0] + dv[0]) * 0.1, p[1] + (du[1] + dv[1]) * 0.1], top = Math.min(high(A.g, inn), high(B.g, inn)), P = p.map((k) => k * CELL_IN), c = A.g.w.look.trim, e = PROUD, pt = (i, j) => [P[0] + du[0] * i + dv[0] * j, P[1] + du[1] * i + dv[1] * j];
+      add(c, bar([pt(-e, -e), pt(w, -e), pt(w, 0.02), pt(-e, 0.02)], 0, top), A.g.id); add(c, bar([pt(-e, 0.02), pt(0.02, 0.02), pt(0.02, w), pt(-e, w)], 0, top), B.g.id);
     });
   }
   void byWall; return out;

@@ -19,7 +19,7 @@ export function doorOf(o, g, { open = false, cut = false, clearIn = null } = {})
   if (H < 12) return out;
   // u along the way from hinge to handle, d the way it opens, both in inches from the hinge on the wall's middle line
   const side = (hinge, other, way) => { const L = Math.hypot(other[0] - hinge[0], other[1] - hinge[1]), c = [(other[0] - hinge[0]) / L, (other[1] - hinge[1]) / L]; let n = [-c[1], c[0]]; if (n[0] * way[0] + n[1] * way[1] < 0) n = [-n[0], -n[1]]; return { L: L * CELL_IN, at: (u, d) => [hinge[0] + (c[0] * u + n[0] * d) / CELL_IN, hinge[1] + (c[1] * u + n[1] * d) / CELL_IN] }; };
-  const put = (m, ring, z0, z1, x = {}) => { z1 = Math.min(z1, top); if (z1 - z0 > 0.01) out.push({ id: o.id, m, ring, z0, z1, ...(o.look?.color && m === 'leaf' ? { color: o.look.color } : {}), ...x }); };
+  const put = (m, ring, z0, z1, x = {}) => { z1 = Math.min(z1, top); if (z1 - z0 > 0.01) out.push({ id: o.id, wall: g.id, m, ring, z0, z1, ...(o.look?.color && m === 'leaf' ? { color: o.look.color } : {}), ...x }); };
   const box = (F, m, u0, u1, d0, d1, z0, z1, x) => put(m, [F.at(u0, d0), F.at(u1, d0), F.at(u1, d1), F.at(u0, d1)], z0, z1, x), f = R.lining, half = T / 2;
   if (o.lift) {      // two panels that slide apart, in the middle of the wall
     const [a, b] = [o.P[0], o.P[o.P.length - 1]], F = side(a, b, [0, 1]), k = R.value / 2; box(F, 'metal', 0, F.L / 2, -k, k, 0, H); box(F, 'metal', F.L / 2, F.L, -k, k, 0, H); return out;

@@ -14,8 +14,8 @@ function run(meshes, fn) {
   const bin = [], keep = (x) => { bin.push(x); return x; };
   try {
     // every surface of every mesh gets a number of its own, so that afterwards each triangle still says where it came from
-    let n = 1; const S = meshes.map((m0) => { const m = named(m0), at = new Map(), id = m.t.map((t) => { if (!at.has(t.s)) at.set(t.s, n++); return at.get(t.s); }), g = new M.Mesh64({ numProp: 3, vertProperties: Float64Array.from(m.v.flat()), triVerts: Uint32Array.from(m.t.flat()), faceID: Uint32Array.from(id) }); return keep(new M.Manifold(g)); });
-    return out(keep(fn(S, keep)));
+    let n = 1; const from = [null], S = meshes.map((m0, k) => { const m = named(m0), at = new Map(), id = m.t.map((t) => { if (!at.has(t.s)) { at.set(t.s, n++); from.push([k, t.s]); } return at.get(t.s); }), g = new M.Mesh64({ numProp: 3, vertProperties: Float64Array.from(m.v.flat()), triVerts: Uint32Array.from(m.t.flat()), faceID: Uint32Array.from(id) }); return keep(new M.Manifold(g)); });
+    const r = out(keep(fn(S, keep))); if (!r.say) r.from = from; return r;      // from[s]: [which mesh, the number that surface had there]
   } catch (e) { return { say: 'a solid could not be joined or cut' }; }
   finally { for (const x of new Set(bin)) x.delete(); }
 }

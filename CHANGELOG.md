@@ -1,7 +1,7 @@
 # Changelog
 
-## Not released yet · your own materials
-- Name a colour once, "Oak" or "Kitchen green", and use it on walls, doors, closets, cabinets, worktops and roofs. Change it in one place and everything that wears it changes, on every level. Undo takes it back.
+## 25 Dec 2026 · your own materials
+- Name a colour once, "Oak" or "Kitchen green", and use it on walls, doors, closets, cabinets, worktops, roofs and shapes. Change it in one place and everything that wears it changes, on every level. Undo takes it back.
 - Open the drawing's menu and choose Materials, or type "materials" in the search. Oak, Walnut, Kitchen green, Stone and Slate are there to begin with. Each one says how much wears it.
 - To put it on things: pick them on the plan, one or many, and choose a place in the Materials panel, such as "3 closets and cabinets" or "2 worktops". Every paint menu lists your materials too, and "New material…" makes one from the colour that is there now.
 - Walls can now be painted inside. Outside walls keep their siding outdoors. A wall between two rooms is painted on both sides for now.
@@ -10,24 +10,24 @@
 - Paint shows in 3D. In 3D, an open panel or menu no longer lies over the sun readings or the tray.
 - Not there yet: wood grain and stone veins (a material is a name and a colour for now), one side of an inside wall only, and paint in the IFC file.
 
-## Not released yet · cabinets are cut where the walls are
+## 25 Dec 2026 · cabinets are cut where the walls are
 - In 3D, with the walls cut open at 4 ft, wall cabinets no longer hang in the air. Closets and cabinets are built in, so they are cut at the same height as the walls.
 - A closet cut open shows what is in it: the rail and the clothes. A tall cabinet shows its shelves.
 
-## Not released yet · advice checked against the code itself
+## 25 Dec 2026 · advice checked against the code itself
 - Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.
 - Ohio's house code differs from the national model code on stairs, and Stroom now says both: steps up to 8¼ in high (the model code: 7¾), treads from 9 in deep (10), and at most 12 ft 4½ in climbed in one flight (12 ft 7 in). The model code's own numbers could not be opened, so they still say "to verify".
 - Corrected: a kitchen of its own is no longer told to be 7 ft wide. A 60 × 60 in lift car with a 36 in door is no longer called too small; the standard allows it. The 21 in beside a bathtub was called a code number and is not one.
 - In a stair's settings, headroom under 6 ft 8 in no longer gets a tick.
 
-## Not released yet · real doors in 3D, and neighbours you can trust
+## 25 Dec 2026 · real doors in 3D, and neighbours you can trust
 - Doors are doors in 3D now, not holes in the wall: a frame, a leaf with its panels, and a handle on the side away from the hinge. A wide door is a pair, a glass door has glass in a rim, a lift has two sliding panels. They stand shut; where the walls are cut open at 4 ft they stand open, the way the plan draws them. Elevations and sections show them too.
 - A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint.
 - Around a real site, some mapped roof heights cannot be right: a two-storey house 88 ft high, perhaps because a tree over it was measured. Such a height is no longer drawn. The house is drawn as high as the ones like it nearby, marked as assumed, and pointing at it shows what the map says. This looks at houses, garages and other small buildings only; the site's own data is not changed.
 - In 3D, a neighbour that stands between you and your building is drawn as an outline, so it no longer hides it. Which ones changes as you turn the view.
 
-## Not released yet · closets and cabinets you draw
-- Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press J), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
+## 25 Dec 2026 · closets and cabinets you draw
+- Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press N), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
 - It is one object. The rail, the shelf and the worktop run round a corner without a break, and the doors are shared out again whenever it changes. Drag either end along the wall and it carries on round the next corner, or type the length of a side.
 - It can stand on open floor too, like a kitchen island, and at any angle. Tab puts it on the other side of its line.
 - Sliding doors, hinged doors, drawers or no doors. An open closet shows its rail and the clothes on it. A counter can have a sink, a cooktop, or a gap for a fridge or a range.
@@ -36,19 +36,98 @@
 - The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
 - Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
 
-## Not released yet · pitched roofs, siding and paint (first version)
-- Gable, hip and single-slope roofs are real parts of the drawing. Open the levels menu and choose "Put a pitched roof on this level", or type "gable" in the search. Pitch, eave height, overhangs, thickness and the way the ridge runs can all be changed.
-- Walls with no height of their own rise to the roof, so gable ends and partitions need nothing drawn. Where two roofs cross they join in a valley, outside and inside.
-- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them.
-- A window or a piece of furniture that would go up through the roof is flagged. The plan shows eaves dashed, and ridges and valleys in light lines. Sections and elevations show the roof too, without its paint.
-- Not there yet: roofs in the IFC file (the export says so), dormers as one piece, gutters, and a flat ceiling under a pitched roof.
+## 25 Dec 2026 · siding, shingles and paint
+- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them. Gables wear it up to the roof.
+- Roofs can wear shingles in any of those colours, and their edges another. Shapes can be painted too. Pick a roof or a shape and press the paint button on its card, or open its settings.
+- There is one Roof tool (key J). Drawings made with the first roofs, tried before this release, open with the same roofs on the new tool, and undo and versions still work in them.
+- A piece of furniture or a tall cabinet that would go up through a roof is flagged.
+- Sections and elevations show the shapes without their paint for now.
 
-## Not released yet · cars, a bicycle and the corner house
+## 25 Dec 2026 · cars, a bicycle and the corner house
 - Four cars and a bicycle are in the furniture shelf, under "Cars": a hatchback, a sedan, an SUV and a pickup. Each has its own plan drawing and its own body in 3D, with glass, wheels and mirrors. They can be turned, resized and moved like any other piece. Their sizes are typical ones, from memory, not a maker's.
 - An open archway at least 6 ft tall now counts as a way into a room. Before, a room reached only through an arch was said to have no way in. A low, raised or glazed opening still does not count.
 - 3D frames a building whole when its top would not fit in the picture, also when it is only a little taller than wide.
 - A drawing without a real site shows its own name at the top left, in place of "New drawing".
 - A benchmark: a five-storey family house on a street corner, built from a hand sketch signed "Terasak" (seen on Pinterest) with nothing but Stroom's own walls, windows, stairs, lift and furniture. The drawing and its pictures are in `docs/houses/corner-house`. The house, its inside and its story are made up, and it stands on no real site.
+
+## 25 Dec 2026 · Simulate: will it stand?
+- A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
+- It says why in plain words: "It reaches 29 ft 6 in with nothing under it." Step through each thing that falls.
+- It offers what could go under it, already sized: beams with columns, a frame for a glass box, or a larger beam in place of one that gives way. It goes in when you tap it, and one step back takes it out.
+- Where you drew no joists, floors are taken as ordinary wood ones, which reach about 17 ft 6 in. For trusses, steel or concrete, set how far your floors reach.
+- When nothing falls it says so, and that this is not proof. It never says a building is safe: an engineer decides.
+
+## 25 Dec 2026 · columns and beams
+- A new tool, **Structure** (key B): columns, beams, rows of joists and lintels, each a thing of its own. Click one support and then the other for a beam. Drag across a room for joists and type how far apart. Pull an end past its support to hang it out. In 3D, pull the arrow under a beam to make it deeper.
+- A beam knows what holds each end and what rests on it. Move a column and its beams go along. Take one away and Stroom says which end has nothing under it.
+- Solid, built-up, glued and veneer wood; wide flanges, channels, angles and tubes with their real sizes; concrete with its bars. Bare, wrapped in boards, or inside an outline you drew. Only the part inside carries, and a beam can be there only for show.
+- A door or window in a wall that holds weight asks for a lintel. One is offered; it goes in when you tap it.
+- The card of a beam shows how much of its limit it uses in bending, shear, sag, tipping sideways and crushing where it rests. These are numbers to design with, not a verdict: an engineer has to check them. With Code on, what is over its limit is counted as a problem.
+- **Play**: turn the load up and see beams sag, and which part reaches its limit first. The sag is drawn 25 times larger than it is.
+- Beams are dashed in the plan and drawn in 3D, in the section and square on. In the IFC file they are real beams and columns, with their section and material.
+- Two new examples made by hand: a two-storey house whose beam is too shallow, and a balcony on beams that run out past the wall.
+- What stands on the level above weighs on the beams below: its walls, the low wall of a balcony, and a drawn roof. A wall with nothing under it is pointed out.
+- **Place**, a new page in the Structure tray: type the snow, the wind and the earthquake number of the place. Beams then carry the snow, a light roof can be pulled up by the wind and asks to be tied down, and Stroom says how much length of outer wall it takes to keep the building from being pushed over, and how much there is. What you do not type is not counted, and the card says so.
+- **Ends**, another new page: say what a beam hangs by, a hanger or bolts. The card says how much it has to hold and how much of its limit that is.
+- Slender concrete columns are worked out. They used to be refused.
+- Two beams of different depth can end on one column. The column gets a stepped top and carries both.
+- Buttons for weight besides the floor, and for a beam whose top nothing holds.
+- Beams that ended in a wall left tiny specks on its outside in 3D. They are gone. The height clear under a beam now counts the boards round it.
+- **A wall says what it is made of**: studs, studs with a brick face, brick, block, filled block or concrete. Pick it in the Wall tray. A brick wall now weighs what brick weighs on the beam under it, and the IFC file carries the material.
+- Snow drifts against a higher wall and heaps up on one side of a ridge. Wind pulls harder at the edges and corners of a roof. Beams, lintels and walls now carry that.
+- When the walls that hold a level stand more to one side, the push turns the building. That is counted now. Stroom also says how hard the ends of the walls are pulled up. Brick and concrete walls are left out of that length, and it says how much was left out.
+- Type what the ground holds and the column on the ground says how big its footing has to be. Type what a floor weighs, for a floor of concrete. Say that wood gets wet, and it holds less. A beam says how often its floor would shake.
+- One number was wrong: glued laminated wood bent over a support was given 1,850 lb a square inch. The table says 1,450, unless a stronger kind is asked for. Beams that run on past a support now show a little more of their limit.
+- What is still not counted or checked is listed in `docs/geometry/STRUCTURE.md`.
+- Knobs for things sold in fixed sizes now stop at those sizes, by hand and by the arrow keys.
+
+## 25 Dec 2026 · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
+- A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope its sides. Cut with it, join it, wave its edge, repeat it.
+- Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.
+
+Three people then tried it as newcomers. What they ran into, and how it is now:
+- A roof put "over the walls" sat a foot above them. It sits on them, and it goes along when a wall is moved or the storey is made higher, until you press "Let go of the walls".
+- A gable stood open. The wall under it now rises to the roof: in 3D, square on, and in the IFC file.
+- Walls and roofs now agree. An inner wall that is higher than the outer ones stops at the underside of the roof instead of standing through it. A window can go up into a gable, as high as the roof lets it, and has glass to its real top. A glass wall under a gable is glass all the way up. Hide the roof and the wall it added is hidden too. The same in 3D, square on and in the IFC file.
+- Each side of a roof can now be made on its own. Click a side: set its pitch, how far its eave reaches, the height it starts at, and a height from which it goes on at another pitch or stands up. That makes roofs that are steep below and flat above, gables with their peak cut off, and roofs with one side lower than the other. Three real houses from 1921 and 1951 are drawn this way in the tests.
+- A side with its own pitch floated above its wall or sank into it. Every side now passes over its own wall, and all eaves stay at one height: a steeper side reaches less far, a flatter one further. Type the eaves of one side and only that one steps; the tray says by how much.
+- Where a gable ran on over a lower wing, the roof had a hole. It is closed.
+- A low wing beside a two-storey part kept a flat slab, and its edge stuck out through the sloped roof. Where a sloped roof covers a floor there is no flat slab any more, on every level.
+- A new tool, **Roof** (key J). Press it and the roof over your walls is there to see. Click, and it is made. One more click on Gable and every end of the house stands up, with the valleys where the wings meet. It works in the plan and in 3D.
+- Three things to pull: the ridge, an eave, and a small bar in the middle of a slope that makes the roof steep below and flat above, or the other way round. Sides that are set alike change together; click one side first and only that one changes. Click it again and it stands up, or slopes again. Every pull can be typed instead.
+- A gable can stand over a part of a straight wall: drag along the wall in the plan, or along the eave in 3D.
+- **Roofs meet.** Parts of a house with walls of different heights each get a roof of their own, from the same one press, and the roofs fit each other: valleys where they cross, the hidden part taken away, and a low roof stops at the wall of the house. You see it before you click. Raise the walls of a wing and its roof climbs into the other one by itself.
+- This changes older drawings on purpose: two roofs that cross used to go through each other. Now they meet.
+- A wall that is lower on one side of the house brings the roof further down on that side, with one ridge (a saltbox).
+- A roof that stands too high to run into the one beside it ends in a wall there. The wall is made, and the Roof tray says why.
+- A roof that rests on no walls, such as one over a porch, has a number for how high it stands. Drawn against the house, it joins the house.
+- Making roofs has moved from Shape to Roof. Slope in the Shape tool is for things that are not roofs, such as a heap of ground.
+- A roof drawn by hand round closed walls now rests on them. It used to lie 3 inches inside them and stay behind when they moved.
+- When the walls change and a side of the roof is gone, Stroom says that what was set for it is gone too. It used to disappear, or move to another side, without a word.
+- A solid that was moved, copied or deleted left its holes and joined pieces behind. They go with it. A hole made in a wall goes with the wall. A solid made higher takes the holes in its top along.
+- An outline you gave up on became a solid. It is now let go, and there is a Cancel button for tablets.
+- Pushing a side past the side across from it turned the solid inside out. It stops just short.
+- The arrow comes first when it is pressed, and there is only one: that of the shape on the card.
+- Drawing on a face works from its very edge and corner, and keeps to that edge.
+- "Follow an edge" follows a waving edge too.
+- From the Wall or Stairs tool, Shape opens its own tray. The Redo button works. Two fingers on the plan no longer leave a corner behind. The card is whole again after a look at the elevation.
+- Click a knob and type: the digits go to it. A short pull on a knob is a small change. The hints say what each way of making does.
+- A thin rail can be clicked from a few pixels away. A tall repeat stays in the picture, and the copy you are changing is marked. An outline that waits is always in view.
+- A wave can shift from copy to copy, and be deeper or smaller on every second one.
+- Lines: a square that becomes a circle keeps its corner lines whole, and two solids that stand in each other show where they meet.
+- Exact solids no longer stay rough after quick edits, and prints, pictures and IFC files are made from exact ones.
+- After a wall was dragged, a green band stayed on the plan. It shows only while the wall is in your hand. Room names step aside for solids, and the card can be read over black walls.
+- Still missing: a real column that carries weight. On a tablet up to 1100 pixels wide Stroom still says that it needs a computer.
+
+Two more people then tried to break the roofs and drew six real houses with them. How it is now:
+- Some houses had a hole, or got no roof at all: a tall narrow wing, wings with walls a little higher, gables over unlike wings, wings at an angle, wall heights changed one by one. The rules behind them are mended.
+- A copied house has a roof on its own walls. A wall dragged into line with another can be dragged out again.
+- Walls can be drawn **along the outside**, so 24 by 20 ft is what the house measures outside. The card of a wall gives both lengths.
+- Doors in 3D have a leaf and a frame, roofs a tone of their own, and the light no longer changes with the tool.
+- A wall seen square on has the rest of the house behind it, with its roof.
+- **New drawing**, names for drawings, and **Kept drawings**, in the menu at the top left. A saved 3D picture goes to the house and carries its name.
+- The Roof tray shows less at a time, in plainer words. Type 8/12 or 34 deg. A number that cannot be is refused with the reason.
+- Six houses drawn as tests, with their sources, are in `docs/geometry/examples/roofs`.
 
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.

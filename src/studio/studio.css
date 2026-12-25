@@ -498,3 +498,26 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .tac-closet .who { width: 196px; } .studio .tac-closet .mid { min-width: 0; }
 @media (max-width: 1360px) { .studio .tac-closet .sh, .studio .tac-closet .sh + .vr { display: none; } }
 @media (max-width: 1100px) { .studio .tac-closet .tile { width: 55px; } }
+/* shapes: the tray, and the number beside the pointer */
+.studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .mid { display: flex; align-items: center; gap: 12px; min-height: 100px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .mid:empty, .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .mid:empty + .vr { display: none; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .go { white-space: nowrap; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tx { white-space: nowrap; }
+.studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tls.quad .tile { width: 80px; height: 58px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tile { width: 60px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .kn-l { margin-bottom: 4px; }
+.studio .wds.twos { display: grid; grid-template-columns: repeat(2, auto); justify-items: stretch; } .studio .wds.fours { display: grid; grid-template-columns: repeat(4, auto); justify-items: stretch; }
+.studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .secs { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; max-width: 230px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .secs .b { min-width: 28px; font: 600 13px/28px var(--sans); } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .step { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 12px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .step .b { font-size: 18px; }
+.sh-num { position: fixed; z-index: 30; pointer-events: none; padding: 5px 9px; border-radius: 9px; background: #111211; color: #fff; font: 600 12.5px/16px "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; } .sh-num[hidden] { display: none; }
+.studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tray-r > * { flex: none; }
+@media (max-width: 1160px), (max-height: 720px) { .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tls.quad .tile { width: 66px; height: 54px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tile { width: 50px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tray-r { gap: 9px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .mid { gap: 4px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .kn { min-width: 0; padding: 0; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .kn canvas { margin: -2px -3px -3px; } }
+.night .sh-num { background: #fff; color: #111211; }
+.studio .ctx.over { background: color-mix(in srgb, var(--paper) 88%, transparent); } .night .studio .ctx.over, .studio.night .ctx.over { background: rgba(28,29,31,.88); }
+
+.studio .rd.under { visibility: hidden; }
+.studio .mi.nm { cursor: text; } .studio .mi.nm input { width: 100%; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: none; color: inherit; font: inherit; padding: 3px 0; outline: none; } .studio .mi.nm input:focus { border-bottom: 2px solid var(--ink); }
+/* structure: what is said may take two lines */ .studio .tac-frame .tr-f { white-space: normal; max-width: 560px; }
+.studio .tac-frame .fr-way { margin: 0; max-width: 264px; font-size: 12px; line-height: 16px; }
+/* structure: the section beside the numbers, and what a part works at */
+.studio .tac-frame .fr-pic { display: grid; justify-items: center; gap: 2px; width: 118px; } .studio .tac-frame .fr-cap { font-size: 11.5px; line-height: 14px; text-align: center; } .studio .wds.threes { display: grid; grid-template-columns: repeat(3, auto); justify-items: stretch; }
+.studio .works { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; font-size: 12.5px; line-height: 16px; max-width: 264px; } .studio .works b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; } .studio .works b.over { color: var(--rd); } .studio .works p { grid-column: 1 / -1; margin: 0; font-size: 11.5px; line-height: 15px; opacity: .82; }
+
+/* what a wall is made of */ .studio .made { display: grid; gap: 4px; justify-items: center; } .studio .made[hidden] { display: none; }
+/* eight buttons go over two rows, never past the card */ .studio .ctx .acts { flex-wrap: wrap; }
+/* Simulate: what falls, why, and what could go under it */
+.studio .tac-sim { width: 730px; } .studio .tac-sim .who { width: 186px; } .studio .tac-sim .fix { gap: 7px; } .studio .tac-sim .go { height: auto; min-height: 34px; padding: 7px 14px; line-height: 1.25; text-align: center; white-space: normal; } .studio .tac-sim .tr-f { white-space: normal; height: 32px; }

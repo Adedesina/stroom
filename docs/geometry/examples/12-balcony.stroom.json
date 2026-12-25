@@ -1,0 +1,740 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "w1ce19i": {
+        "id": "w1ce19i",
+        "x1": -19.625,
+        "y1": -33.625,
+        "x2": 19.625,
+        "y2": -33.625
+      },
+      "wes1xdi": {
+        "id": "wes1xdi",
+        "x1": 19.625,
+        "y1": -33.625,
+        "x2": 19.625,
+        "y2": -2.375
+      },
+      "w11adr8": {
+        "id": "w11adr8",
+        "x1": 19.625,
+        "y1": -2.375,
+        "x2": -19.625,
+        "y2": -2.375
+      },
+      "wc3ukqn": {
+        "id": "wc3ukqn",
+        "x1": -19.625,
+        "y1": -2.375,
+        "x2": -19.625,
+        "y2": -33.625
+      },
+      "wrwaiwx": {
+        "id": "wrwaiwx",
+        "x1": -17,
+        "y1": -2.375,
+        "x2": -17,
+        "y2": 5.625,
+        "thick": 2,
+        "height": 42,
+        "kind": "guard"
+      },
+      "wvhzp79": {
+        "id": "wvhzp79",
+        "x1": -17,
+        "y1": 5.625,
+        "x2": 17,
+        "y2": 5.625,
+        "thick": 2,
+        "height": 42,
+        "kind": "guard"
+      },
+      "wshjba2": {
+        "id": "wshjba2",
+        "x1": 17,
+        "y1": 5.625,
+        "x2": 17,
+        "y2": -2.375,
+        "thick": 2,
+        "height": 42,
+        "kind": "guard"
+      }
+    },
+    "doors": {
+      "dku6sbg": {
+        "id": "dku6sbg",
+        "wall": "w11adr8",
+        "s": 21.041666666666664,
+        "width": 5,
+        "swing": 1,
+        "hinge": 0
+      }
+    },
+    "wins": {
+      "nmqez2q": {
+        "id": "nmqez2q",
+        "wall": "w11adr8",
+        "s": 12.708333333333332,
+        "width": 6,
+        "sill": 30,
+        "head": 84,
+        "glaze": "curved"
+      }
+    },
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 30,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "w70psvn",
+            "x1": -20,
+            "y1": -34,
+            "x2": 20,
+            "y2": -34
+          },
+          {
+            "t": "addWall",
+            "id": "wk463bm",
+            "x1": 20,
+            "y1": -34,
+            "x2": 20,
+            "y2": -2
+          },
+          {
+            "t": "addWall",
+            "id": "wzqhss9",
+            "x1": 20,
+            "y1": -2,
+            "x2": -20,
+            "y2": -2
+          },
+          {
+            "t": "addWall",
+            "id": "wlr81rp",
+            "x1": -20,
+            "y1": -2,
+            "x2": -20,
+            "y2": -34
+          },
+          {
+            "t": "batch",
+            "ops": [
+              {
+                "t": "editWall",
+                "id": "w70psvn",
+                "set": {
+                  "x1": -19.625,
+                  "y1": -33.625,
+                  "x2": 19.625,
+                  "y2": -33.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wk463bm",
+                "set": {
+                  "x1": 19.625,
+                  "y1": -33.625,
+                  "x2": 19.625,
+                  "y2": -2.375
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wzqhss9",
+                "set": {
+                  "x1": 19.625,
+                  "y1": -2.375,
+                  "x2": -19.625,
+                  "y2": -2.375
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wlr81rp",
+                "set": {
+                  "x1": -19.625,
+                  "y1": -2.375,
+                  "x2": -19.625,
+                  "y2": -33.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              }
+            ],
+            "label": "The line drawn is the outside of the walls"
+          },
+          {
+            "t": "setLevel",
+            "set": {
+              "unit-1": {
+                "height": 108
+              }
+            },
+            "was": {
+              "unit-1": {
+                "height": 120
+              }
+            },
+            "label": "Level 1: 9′ floor to floor"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be0vzt0y",
+            "el": {
+              "role": "beam",
+              "a": {
+                "at": [
+                  -16,
+                  -33.625
+                ],
+                "on": "w70psvn"
+              },
+              "b": {
+                "at": [
+                  -16,
+                  -2.375
+                ],
+                "on": "wzqhss9"
+              },
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 11.25,
+                "n": 4
+              }
+            },
+            "label": "Drew a beam"
+          },
+          {
+            "t": "setMember",
+            "id": "be0vzt0y",
+            "set": {
+              "over": [
+                0,
+                47
+              ]
+            },
+            "label": "Pulled an end 3 ft 11 in past its support"
+          },
+          {
+            "t": "setMember",
+            "id": "be0vzt0y",
+            "set": {
+              "use": "deck"
+            },
+            "label": "Load: balcony"
+          },
+          {
+            "t": "setMember",
+            "id": "be0vzt0y",
+            "set": {
+              "wide": 4
+            },
+            "label": "Floor, found"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "bevixj91",
+            "el": {
+              "role": "beam",
+              "a": {
+                "at": [
+                  -8,
+                  -33.625
+                ],
+                "on": "w70psvn"
+              },
+              "b": {
+                "at": [
+                  -8,
+                  -2.375
+                ],
+                "on": "wzqhss9"
+              },
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 11.25,
+                "n": 4
+              }
+            },
+            "label": "Drew a beam"
+          },
+          {
+            "t": "setMember",
+            "id": "bevixj91",
+            "set": {
+              "over": [
+                0,
+                47
+              ]
+            },
+            "label": "Pulled an end 3 ft 11 in past its support"
+          },
+          {
+            "t": "setMember",
+            "id": "bevixj91",
+            "set": {
+              "use": "deck"
+            },
+            "label": "Load: balcony"
+          },
+          {
+            "t": "setMember",
+            "id": "bevixj91",
+            "set": {
+              "wide": 4
+            },
+            "label": "Floor, found"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be1zhcdl",
+            "el": {
+              "role": "beam",
+              "a": {
+                "at": [
+                  0,
+                  -33.625
+                ],
+                "on": "w70psvn"
+              },
+              "b": {
+                "at": [
+                  0,
+                  -2.375
+                ],
+                "on": "wzqhss9"
+              },
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 11.25,
+                "n": 4
+              }
+            },
+            "label": "Drew a beam"
+          },
+          {
+            "t": "setMember",
+            "id": "be1zhcdl",
+            "set": {
+              "over": [
+                0,
+                47
+              ]
+            },
+            "label": "Pulled an end 3 ft 11 in past its support"
+          },
+          {
+            "t": "setMember",
+            "id": "be1zhcdl",
+            "set": {
+              "use": "deck"
+            },
+            "label": "Load: balcony"
+          },
+          {
+            "t": "setMember",
+            "id": "be1zhcdl",
+            "set": {
+              "wide": 4
+            },
+            "label": "Floor, found"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "be4gsj1j",
+            "el": {
+              "role": "beam",
+              "a": {
+                "at": [
+                  8,
+                  -33.625
+                ],
+                "on": "w70psvn"
+              },
+              "b": {
+                "at": [
+                  8,
+                  -2.375
+                ],
+                "on": "wzqhss9"
+              },
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 11.25,
+                "n": 4
+              }
+            },
+            "label": "Drew a beam"
+          },
+          {
+            "t": "setMember",
+            "id": "be4gsj1j",
+            "set": {
+              "over": [
+                0,
+                47
+              ]
+            },
+            "label": "Pulled an end 3 ft 11 in past its support"
+          },
+          {
+            "t": "setMember",
+            "id": "be4gsj1j",
+            "set": {
+              "use": "deck"
+            },
+            "label": "Load: balcony"
+          },
+          {
+            "t": "setMember",
+            "id": "be4gsj1j",
+            "set": {
+              "wide": 4
+            },
+            "label": "Floor, found"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "beva5up3",
+            "el": {
+              "role": "beam",
+              "a": {
+                "at": [
+                  16,
+                  -33.625
+                ],
+                "on": "w70psvn"
+              },
+              "b": {
+                "at": [
+                  16,
+                  -2.375
+                ],
+                "on": "wzqhss9"
+              },
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 11.25,
+                "n": 4
+              }
+            },
+            "label": "Drew a beam"
+          },
+          {
+            "t": "setMember",
+            "id": "beva5up3",
+            "set": {
+              "over": [
+                0,
+                47
+              ]
+            },
+            "label": "Pulled an end 3 ft 11 in past its support"
+          },
+          {
+            "t": "setMember",
+            "id": "beva5up3",
+            "set": {
+              "use": "deck"
+            },
+            "label": "Load: balcony"
+          },
+          {
+            "t": "setMember",
+            "id": "beva5up3",
+            "set": {
+              "wide": 4
+            },
+            "label": "Floor, found"
+          },
+          {
+            "t": "addDoor",
+            "id": "dnimn11",
+            "wall": "wzqhss9",
+            "s": 21.041666666666664,
+            "width": 5,
+            "swing": 1,
+            "hinge": 0
+          },
+          {
+            "t": "addWin",
+            "id": "n8qucbf",
+            "wall": "wzqhss9",
+            "s": 12.708333333333332,
+            "width": 6,
+            "sill": 30,
+            "head": 84,
+            "glaze": "curved"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "bepxz1r6",
+            "el": {
+              "role": "lintel",
+              "of": "dnimn11",
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 2
+              },
+              "seat": 3
+            },
+            "label": "Put in a lintel"
+          },
+          {
+            "t": "addMember",
+            "kind": "beam",
+            "id": "beqx69u1",
+            "el": {
+              "role": "lintel",
+              "of": "n8qucbf",
+              "sec": {
+                "mat": "built",
+                "grade": "DF2",
+                "b": 1.5,
+                "d": 7.25,
+                "n": 2
+              },
+              "seat": 3
+            },
+            "label": "Put in a lintel"
+          }
+        ],
+        "created": 1798080718458,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 108
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      },
+      "level-25gu54": {
+        "id": "level-25gu54",
+        "kind": "level",
+        "name": "Level 2",
+        "levelName": "Level 2",
+        "height": 120,
+        "access": "edit",
+        "v": 1,
+        "shell": {
+          "name": "Open site",
+          "open": true,
+          "w": 0,
+          "h": 0,
+          "windows": [],
+          "entry": null,
+          "stacks": [],
+          "neighbor": null
+        },
+        "current": "main",
+        "head": 5,
+        "branches": {
+          "main": {
+            "id": "main",
+            "name": "main",
+            "parent": null,
+            "forkAt": 0,
+            "ops": [
+              {
+                "t": "batch",
+                "ops": [
+                  {
+                    "t": "addWall",
+                    "id": "w1ce19i",
+                    "x1": -19.625,
+                    "y1": -33.625,
+                    "x2": 19.625,
+                    "y2": -33.625
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wes1xdi",
+                    "x1": 19.625,
+                    "y1": -33.625,
+                    "x2": 19.625,
+                    "y2": -2.375
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "w11adr8",
+                    "x1": 19.625,
+                    "y1": -2.375,
+                    "x2": -19.625,
+                    "y2": -2.375
+                  },
+                  {
+                    "t": "addWall",
+                    "id": "wc3ukqn",
+                    "x1": -19.625,
+                    "y1": -2.375,
+                    "x2": -19.625,
+                    "y2": -33.625
+                  },
+                  {
+                    "t": "addWin",
+                    "id": "nmqez2q",
+                    "wall": "w11adr8",
+                    "s": 12.708333333333332,
+                    "width": 6,
+                    "sill": 30,
+                    "head": 84,
+                    "glaze": "curved"
+                  }
+                ],
+                "label": "Copied the outside walls of Level 1"
+              },
+              {
+                "t": "addDoor",
+                "id": "dku6sbg",
+                "wall": "w11adr8",
+                "s": 21.041666666666664,
+                "width": 5,
+                "swing": 1,
+                "hinge": 0
+              },
+              {
+                "t": "addWall",
+                "id": "wrwaiwx",
+                "x1": -17,
+                "y1": -2.375,
+                "x2": -17,
+                "y2": 5.625,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "wvhzp79",
+                "x1": -17,
+                "y1": 5.625,
+                "x2": 17,
+                "y2": 5.625,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              },
+              {
+                "t": "addWall",
+                "id": "wshjba2",
+                "x1": 17,
+                "y1": 5.625,
+                "x2": 17,
+                "y2": -2.375,
+                "kind": "guard",
+                "height": 42,
+                "thick": 2
+              }
+            ],
+            "created": 1798080832617,
+            "redo": []
+          }
+        }
+      }
+    },
+    "levelOrder": [
+      "unit-1",
+      "level-25gu54"
+    ],
+    "activeLevel": "level-25gu54",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    },
+    "name": "Test, balcony on beams that run out past the wall"
+  }
+}

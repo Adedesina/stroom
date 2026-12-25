@@ -5,6 +5,9 @@ import { drawSite, drawAttribution, plainText } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
+import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
+import { framed, footOfMember } from './framing.js';
+import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
@@ -89,9 +92,24 @@ export function draw(cv, view, s, A, ui) {
     g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); g.stroke(); g.restore();
   }
 
-  // a pitched roof is overhead: its eaves dashed, and its ridges, hips and valleys in light lines, so that the room under it stays readable
-  for (const r of ui.roofLines || []) { g.save(); g.strokeStyle = MUT; g.lineWidth = r.k === 'edge' ? 1.1 : 0.9; g.setLineDash(r.k === 'edge' ? [9, 5] : r.k === 'valley' ? [2, 3] : []); g.globalAlpha = r.k === 'edge' ? 0.9 : 0.55; line(g, X(r.a[0]), Y(r.a[1]), X(r.b[0]), Y(r.b[1])); g.restore(); }
-  for (const r of ui.roofPicked || []) { g.save(); g.setLineDash([]); g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.strokeStyle = INK; g.lineWidth = 1.6; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.restore(); }
+  // shapes (carve.js), as a plan cut 4 ft above the floor: here what of them lies below the cut, the lower ones first; the cut faces and what hangs over come with the walls
+  const Q = solidsOf(s), editing = !SH && !ui.print, RP = (R) => { g.beginPath(); for (const r of R) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
+  const holesOf = slabCuts(s, 'slab').map((c) => ({ id: c.id, R: ui.floor?.rings.length ? intersect(sliceAt(c.mesh, -0.01), ui.floor.rings) : [] })).filter((h) => h.R.length), bodies = Q.drawn.map((b) => ({ b, p: planOf(b.mesh) })).sort((a, b) => Math.min(a.p.hi, PLAN_CUT) - Math.min(b.p.hi, PLAN_CUT));
+  for (const { R } of holesOf) {      // the floor is open here
+    g.save(); RP(R); g.fillStyle = SH ? SHEET.paper : '#ffffff'; g.fill('evenodd'); g.clip('evenodd'); g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([6, 5]); const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), [x0, x1, y0, y1] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; line(g, x0, y0, x1, y1); line(g, x0, y1, x1, y0); g.restore();
+    RP(R); g.strokeStyle = INK; g.lineWidth = 1; g.stroke();
+  }
+  // those of other levels: what goes through this one is cut here too, in grey; what stands on the floor below is traced
+  for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) { RP(p.low); g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } } }
+  for (const sh of Object.values(s.shapes || {})) if (isSel(sh.id) && !sh.hide) { RP(footOf(sh)); g.strokeStyle = HALO; g.lineWidth = 9; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
+  for (const { b, p } of bodies) {
+    if (!p.low.length && !p.lines.length) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
+    g.strokeStyle = INK; g.lineCap = 'round'; for (const heavy of [false, true]) { g.lineWidth = heavy ? 1.3 : 0.7; g.beginPath(); for (const [u, v, h] of p.lines) if (h === heavy) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); } g.lineCap = 'butt';
+  }
+
+  // columns and beams (framing.js): the same solids as in 3D, cut at the same height. A column is solid where it is cut, a beam overhead is dashed, a joist is one line
+  const posts = framed(s).map((b) => ({ b, p: planOf(b.mesh) })); for (const id of [...Object.keys(s.columns || {}), ...Object.keys(s.beams || {})]) if (isSel(id)) { RP(footOfMember(s, id)); g.strokeStyle = HALO; g.lineWidth = 8; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
+  for (const { p } of posts) if (p.low.length) { RP(p.low); g.fillStyle = SH ? SHEET.paper : '#ffffff'; g.fill('evenodd'); g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); for (const [u, v] of p.lines) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); }
 
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
@@ -241,6 +259,8 @@ export function draw(cv, view, s, A, ui) {
   const geo = A.geo;
   const ringPath = (rings) => { g.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
   const selG = !many && ui.sel && geo.walls.get(ui.sel);
+  // what a cut takes out of the walls at this height is left out of all that is drawn of them, their glass too
+  const carve = cutLevel(s, geo, s.clearH ?? null), gap = carve ? union(carve.cuts.flatMap((c) => sliceAt(c.mesh, PLAN_CUT))) : []; if (gap.length) { g.save(); RP(gap); g.rect(-1e4, -1e4, Wpx + 2e4, Hpx + 2e4); g.clip('evenodd'); }
   for (const wg of geo.walls.values()) if (isSel(wg.id)) { ringPath(wg.rings.length ? wg.rings : []); g.strokeStyle = HALO; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; if (!wg.rings.length || s.walls[wg.id]?.kind) { g.lineCap = 'round'; g.beginPath(); wg.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; } }
   g.fillStyle = INK; ringPath(geo.plan); g.fill('evenodd');
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
@@ -257,6 +277,22 @@ export function draw(cv, view, s, A, ui) {
   // curtain walls: a mullion square across the wall at every division; glass partitions: a thin frame line at each end
   for (const wn of A.wins || []) if (wn.mullions) { g.fillStyle = INK; const m = Math.max(2, (wn.mullW || 0.33) * S); wn.mullions.forEach((q, i) => { const t = wn.mullT[i]; if (Math.abs(t[0] * t[1]) < 1e-6) return g.fillRect(X(q[0]) - m / 2, Y(q[1]) - m / 2, m, m); g.save(); g.translate(X(q[0]), Y(q[1])); g.rotate(Math.atan2(t[1], t[0])); g.fillRect(-m / 2, -m / 2, m, m); g.restore(); }); }
   for (const wn of A.wins || []) if (isSel(wn.id) && !wn.virtual) { g.strokeStyle = HALO; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); wn.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; }
+  if (gap.length) {      // where a cut starts above the floor, the wall under it is seen
+    g.restore(); for (const c of carve.cuts) { const R = sliceAt(c.mesh, PLAN_CUT); if (!R.length || planOf(c.mesh, 1e6).lo < 0.5) continue; g.save(); RP(R); g.clip('evenodd'); ringPath(geo.plan); g.strokeStyle = INK; g.lineWidth = 0.9; g.stroke(); g.restore(); }
+  }
+  for (const { b, p } of bodies) {
+    if (p.cut.length) { RP(p.cut); if (b.look === 'glass') g.fillStyle = 'rgba(120,150,165,0.45)'; else g.fillStyle = b.look === 'furn' || b.look === 'mass' ? (SH ? SHEET.paper : '#ffffff') : INK; g.fill('evenodd'); if (b.look === 'mass') hatched(g, () => RP(p.cut), p.cut, X, Y, INK); RP(p.cut); g.strokeStyle = INK; g.lineWidth = b.look === 'mass' ? 2 : 1.2; g.stroke(); }
+    if (p.over.length) { RP(p.over); g.strokeStyle = INK; g.lineWidth = 1; g.setLineDash([6, 4]); g.stroke(); g.setLineDash([]); }
+  }
+  for (const { b, p } of posts) {
+    if (p.cut.length) { RP(p.cut); g.fillStyle = b.part === 'out' ? (SH ? SHEET.paper : '#ffffff') : INK; g.fill('evenodd'); g.strokeStyle = INK; g.lineWidth = b.part === 'out' ? 1.2 : 0.8; g.stroke(); }
+    if (!p.over.length || b.as === 'column') continue; g.strokeStyle = INK; g.lineWidth = b.el.role === 'joist' ? 0.7 : 1; const mid = b.el.role === 'joist' && b.part === 'core';
+    if (mid) { const r = footOfMember(s, b.id)[+b.key.split(':')[1]]; g.setLineDash([12, 3, 3, 3]); line(g, X((r[0][0] + r[3][0]) / 2), Y((r[0][1] + r[3][1]) / 2), X((r[1][0] + r[2][0]) / 2), Y((r[1][1] + r[2][1]) / 2)); } else { g.setLineDash([6, 4]); RP(p.over); g.stroke(); } g.setLineDash([]);
+  }
+  if (editing) {      // the cuts themselves, and what cannot be made: seen while drawing, not on a sheet
+    for (const c of Q.cuts) { const sh = s.shapes[c.id]; if (sh.hide) continue; RP(footOf(sh)); g.strokeStyle = isSel(c.id) ? INK : MUT; g.lineWidth = isSel(c.id) ? 1.4 : 1; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
+    for (const w of Q.wrong) if (!Q.bodies.some((b) => b.ids.includes(w.id)) && !s.shapes[w.id].hide) { RP(footOf(s.shapes[w.id])); g.strokeStyle = RED; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }
+  }
   const en = A.entry;
   for (const d of A.doors) if (!s.doors[d.id]?.hide) drawDoor(g, d, X, Y, S, isSel(d.id), d.inside || s.doors[d.id]?.glass);
   // entry: the shell's entry, or on a real site the first door to the outside
@@ -300,12 +336,13 @@ export function draw(cv, view, s, A, ui) {
   // (labels.js says what fits where; live dimensions are laid out first and a label under one steps aside)
   const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || [])], X, Y), checks = SH || ui.print || ui.unmarked ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
   const at = ui.roomPt && !ui.print ? A.roomOf[(Math.floor(ui.roomPt[1]) - (A.oy || 0)) * W + Math.floor(ui.roomPt[0]) - (A.ox || 0)] ?? -1 : -1;
+  const solid = SH ? [] : bodies.flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
   const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
   const runs = (A.cases || []).flatMap((r) => (r.c.hide ? [] : sidesOf(r.Q)));      // closets and cabinets, side by side: a name keeps off them as it does off furniture
   if (ui.names && !SH && !ui.print) {
-    ui.names.on(A, reachIn, [...(A.stairs || []), ...(ui.stairsDown || []), ...runs.map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
+    ui.names.on(A, reachIn, [...(A.stairs || []), ...(ui.stairsDown || []), ...[...solid, ...runs].map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
     for (const q of ui.density === 'none' ? [] : ui.names.list) { const w = q.up ? 14 : q.w + 6, h = q.up || q.rows.length * 14, x = q.x * S, y = q.y * S; texts.push({ kind: 'room', id: q.id, rank: 0, text: q.rows.join(' / '), size: 11, box: [x - w / 2, y - h / 2, x + w / 2, y + h / 2] }); }
-  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...(A.stairs || []), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...runs], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...(A.stairs || []), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid, ...runs], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
@@ -324,7 +361,7 @@ export function draw(cv, view, s, A, ui) {
   }
 
   // feasible band
-  if (!SH && ui.band) {
+  if (!SH && ui.band && (ui.state === 'drag:wall' || !ui.names)) {      // while the wall is in the hand
     const b = ui.band, h = Math.max(6, S * 0.9);
     for (const c of b.cells) {
       g.fillStyle = c.cls === 'red' ? RED : c.cls === 'amber' ? AMBER : GREEN; g.globalAlpha = 0.85;
@@ -470,6 +507,11 @@ export function draw(cv, view, s, A, ui) {
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
+// lines at 45 degrees within an outline: a solid cut through that is too big to be filled with ink
+function hatched(g, path, R, X, Y, ink, step = 7) {
+  const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), x0 = Math.max(-50, Math.min(...x)), x1 = Math.min(6000, Math.max(...x)), y0 = Math.max(-3000, Math.min(...y)), y1 = Math.min(6000, Math.max(...y)); if (!(x1 > x0 && y1 > y0)) return;
+  g.save(); path(); g.clip('evenodd'); g.strokeStyle = ink; g.globalAlpha = 0.55; g.lineWidth = 0.8; g.beginPath(); for (let c = Math.floor((x0 + y0) / step) * step; c < x1 + y1; c += step) { g.moveTo(c - y0, y0); g.lineTo(c - y1, y1); } g.stroke(); g.restore();
+}
 function drawDoor(g, d, X, Y, S, sel, glass) {
   if (d.twin) drawDoor(g, { ...d, ...d.twin, twin: null }, X, Y, S, sel, glass);
   const h = d.hingeP, tip = d.tip;
@@ -732,7 +774,7 @@ let sheet = null; function pane(g, { tris, over, box }, PX, PY, tint) {
   c.globalCompositeOperation = 'source-in'; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = tint; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; g.drawImage(sheet, x0, y0, W / k, H / k);
 }
 function drawView(g, A, L, X, Y, S, ui, model, W, H) {
-  const P = SHEET, kind = ui.secKind || 'section', look = ui.secLook || 'up', side = look === 'left' || look === 'right', ox = A.ox || 0, oy = A.oy || 0, box = model.box, at = (side ? ox + (ui.secPct / 100) * W : oy + (ui.secPct / 100) * H) * 6, R = viewOf(model, kind, look, at), k = S / 6;
+  const P = SHEET, kind = ui.secKind || 'section', look = ui.secLook || 'up', side = look === 'left' || look === 'right', ox = A.ox || 0, oy = A.oy || 0, box = model.box, [lo, hi] = side ? [Math.min(ox, box[0] / 6), Math.max(ox + W, box[2] / 6)] : [Math.min(oy, box[1] / 6), Math.max(oy + H, box[3] / 6)], at = (lo + (ui.secPct / 100) * (hi - lo)) * 6, R = viewOf(model, kind, look, at), k = S / 6;
   const V = VIEWS[look], ends = [box[0] * V.r[0] + box[1] * V.r[1], box[2] * V.r[0] + box[3] * V.r[1]], pts = [...R.lines.flatMap((l) => [l.a, l.b]), ...R.cut.flatMap((c) => c.rings.flat())], u0 = pts.reduce((m, p) => Math.min(m, p[0]), Infinity), u1 = pts.reduce((m, p) => Math.max(m, p[0]), -Infinity), z0 = pts.reduce((m, p) => Math.min(m, p[1]), kind === 'axon' ? Infinity : 0), z1 = pts.reduce((m, p) => Math.max(m, p[1]), 0);
   // looking up the page it stands right over the plan; the other ways over its middle
   const mid = X((box[0] + box[2]) / 12), PX = look === 'up' && kind !== 'axon' ? (u) => X(u / 6) : (u) => mid + (u - (kind === 'axon' ? (u0 + u1) / 2 : (ends[0] + ends[1]) / 2)) * k, base = Y(Math.min(oy, box[1] / 6)) - 3 * S + Math.min(0, z0) * k * (kind === 'axon' ? 1 : 0), PY = (z) => base - z * k + (kind === 'axon' ? 0 : Math.min(0, z0) * k);
@@ -746,13 +788,13 @@ function drawView(g, A, L, X, Y, S, ui, model, W, H) {
   for (const cls of ['sharp', 'silhouette', 'outline']) for (let b = 0; b < 4; b++) {      // four steps of distance
     const Q = R.lines.filter((l) => l.cls === cls && Math.min(3, Math.max(0, Math.floor((l.w / far) * 4))) === b); for (const m of [...new Set(Q.map((l) => l.mat))]) { g.beginPath(); for (const l of Q) if (l.mat === m) { g.moveTo(PX(l.a[0]), PY(l.a[1])); g.lineTo(PX(l.b[0]), PY(l.b[1])); } g.lineWidth = wt[cls] * (L.lw || 1) * (soft[m] || 1); g.strokeStyle = rgba(L.deep, (kind === 'section' ? 0.72 : 0.9) - b * 0.13); g.stroke(); }
   }
-  for (const c of R.cut) { path(c.rings); if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } g.fillStyle = c.mat === 'furn' ? P.furn : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
+  for (const c of R.cut) { path(c.rings); if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } g.fillStyle = c.mat === 'furn' ? P.furn : c.mat === 'mass' ? P.paper : P.ink; g.fill('evenodd'); if (c.mat === 'mass') { hatched(g, () => path(c.rings), c.rings, PX, PY, P.ink); path(c.rings); } g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
   g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') line(g, left - 5 * S, PY(0), right + 5 * S, PY(0));
   const way = { up: 'N', down: 'S', left: 'W', right: 'E' }, name = kind === 'section' ? 'SECTION A–A' : kind === 'axon' ? 'AXONOMETRIC' : `ELEVATION, LOOKING ${{ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT' }[look]} THE PLAN`; void way;
   g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(name, left, PY(z1) - 1.2 * S - 8); g.letterSpacing = '0px';
   if (R.say) { g.font = `400 10px ${MONO}`; g.fillText(`Not drawn: ${R.say[0]}`, left, PY(z1) - 1.2 * S + 6); }
   if (kind === 'section') {      // the cut line on the plan, its arrows the way one looks
-    const c = at / 6, a = side ? [X(c), Y(oy - 2)] : [X(ox - 2), Y(c)], b = side ? [X(c), Y(oy + H + 2)] : [X(ox + W + 2), Y(c)]; g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, ...a, ...b); g.setLineDash([]);
+    const c = at / 6, x = [Math.min(ox, box[0] / 6) - 2, Math.max(ox + W, box[2] / 6) + 2], y = [Math.min(oy, box[1] / 6) - 2, Math.max(oy + H, box[3] / 6) + 2], a = side ? [X(c), Y(y[0])] : [X(x[0]), Y(c)], b = side ? [X(c), Y(y[1])] : [X(x[1]), Y(c)]; g.setLineDash([10, 5, 2, 5]); g.strokeStyle = P.ink; g.lineWidth = 1.1; line(g, ...a, ...b); g.setLineDash([]);
     for (const p of [a, b]) { g.beginPath(); g.moveTo(...p); g.lineTo(p[0] + V.d[0] * 10, p[1] + V.d[1] * 10); g.stroke(); label(g, 'A', p[0] + V.d[0] * 20, p[1] + V.d[1] * 20, 11, P.ink, 500, MONO); }
   }
   g.restore();

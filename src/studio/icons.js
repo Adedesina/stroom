@@ -23,6 +23,7 @@ export const ICONS = Object.fromEntries([
   A('custom', { t: 'Custom opening', c: 'M6 20.5v-7.3C6 8.8 10.4 8 12 3.8c1.6 4.2 6 5 6 9.4v7.3', s: 'M2.5 20.5h19M4.7 11.9h2.6v2.6H4.7zM16.7 11.9h2.6v2.6h-2.6z', f: 'M6 20.5v-7.3C6 8.8 10.4 8 12 3.8c1.6 4.2 6 5 6 9.4v7.3z' }),
   // structure
   A('column', { t: 'Column', c: 'M8.5 8.5h7v7h-7z', s: 'M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5', f: 1 }),
+  A('frame', { t: 'Structure', c: 'M3.5 5h17v3.6h-17z', s: 'M6.5 8.6V20M17.5 8.6V20M4.5 20h4M15.500 20h4', f: 1 }),
   A('beam', { t: 'Beam', c: 'M5.5 3.5h13v3.3h-4.7v10.4h4.7v3.3h-13v-3.3h4.7V6.8H5.5z', f: 1 }),
   A('grid', { t: 'Structural grid', c: `${circ(8, 5, 2.4)}${circ(17, 5, 2.4)}`, s: 'M8 7.4v14M17 7.4v14M3 12h18.5M3 18h18.5', f: 1 }),
   // circulation

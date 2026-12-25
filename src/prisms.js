@@ -4,7 +4,6 @@ import { frame, FRAME, LEAF_MAX } from './openings.js';
 import { outline, facets, slices, widthIn, shaped } from './profile.js';
 import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
 import { creases } from './loft.js';
-import { topOver } from './roof.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
@@ -78,18 +77,20 @@ export function shapedCut(F, o, k) {
 // the same pieces as flat-topped boxes, for a drawing that only wants heights (the section)
 export const boxes = (prisms) => prisms.flatMap((p) => (p.mesh ? Array.from({ length: 12 }, (_, i) => { const h = (p.y1 - p.y0) / 12, y = p.y0 + h * i; return { ...p, whole: p, rings: sliceAt(p.mesh, y + h / 2), y0: y, y1: y + h }; }) : p.slices ? p.slices.map((s) => ({ ...p, slices: null, rings: [s.ring], y0: (s.z[0] + s.z[2]) / 2, y1: (s.z[1] + s.z[3]) / 2 })) : [p]));
 
+// the glass of a glass wall or a curtain wall: it goes as high as its wall does
+export const allGlass = (o) => !!o.virtual && String(o.id).startsWith('gl:');
 // Every solid piece to extrude: the walls, and the pieces that fill their openings (door heads, window sills and heads, glass)
 // clearIn (levels): the height up to the slab above. A wall with no height of its own rises to it; a taller one stops
 // under it; a lower one (a half wall, a counter wall) keeps its own height.
-export function wallPrisms(geo, cut = false, clearIn = null) {
+// fit (carve.js): a wall that a roof takes higher rises to its highest point; what then stands out of the roof is taken off its pieces after (fit.piece)
+export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
   const out = [];
   for (const g0 of geo.walls.values()) {
-    // under a pitched roof it rises to the roof, and what fills its openings goes up as far. These separate pieces are flat on top: the gable itself is in the joined solid (built.js)
-    const free = geo.roofs?.length ? topOver(geo.roofs, g0.P, clearIn ?? g0.h) : clearIn, g = free == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, free) : free };
+    const plain = clearIn == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, clearIn) : clearIn }, g = fit?.taller(g0.id) ? { ...plain, h: fit.top(g0.id) } : plain;
     const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
-      const sill = (o.sill ?? SILL * 12) / 12, head = Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
+      const sill = (o.sill ?? SILL * 12) / 12, head = allGlass(o) ? g.h / 12 : Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
       if (o.form && g.w) { out.push(...formedPieces(g, o, top)); continue; }
       if (o.door && g.w) out.push(...doorFrame(g, o, top));
       if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }
