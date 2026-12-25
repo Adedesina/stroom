@@ -699,7 +699,7 @@ def _(a):
 @test('SC09', 'In 3D, an open panel or menu covers neither the sun readings nor the tray, in four window sizes, and the readings come back when it is shut')
 def _(a):
     a.reset(size=(1366, 900)); tap = lambda q: (a.ev('q => (document.querySelector(q).click(), 0)', q), a.w(250)); bad, seen = [], []
-    a.ev("(['Oak', 'Walnut', 'Stone', 'Slate', 'Brass'].forEach(n => __rg.studio.api.newMaterial('#c9a77c', n)), 0)"); a.key('3'); a.w(1200)
+    a.ev("(['Oak', 'Walnut', 'Stone', 'Slate', 'Brass'].forEach(n => __rg.studio.api.newMaterial('#c9a77c', n)), 0)"); a.ev("import('/src/view3d.js').then(() => 0)"); a.key('3'); a.w(1200); assert a.ev('__rg.studio.mode') == 'axon', '3D did not open'      # 3D loads after the plan: a key pressed before that is asked for again
     over = lambda: a.ev("""() => { const see = (e) => e && !e.hidden && e.offsetWidth > 1 && getComputedStyle(e).visibility !== 'hidden', R = (e) => { const x = e.offsetLeft, y = e.offsetTop; return [x, y, x + e.offsetWidth, y + e.offsetHeight]; }, s = __rg.studio, top = [s.sheetP, s.menuP].filter(see), low = [...document.querySelectorAll('.rd'), s.trayP, s.dock].filter(see);
       return top.flatMap(p => low.filter(q => { const a = R(p), b = R(q); return a[0] < b[2] - 1 && b[0] < a[2] - 1 && a[1] < b[3] - 1 && b[1] < a[3] - 1; }).map(q => q.className)) }""")
     rd = lambda: a.ev("[...document.querySelectorAll('.rd')].filter(e => !e.hidden && e.offsetWidth > 1 && getComputedStyle(e).visibility !== 'hidden').length")
