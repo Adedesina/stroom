@@ -252,6 +252,7 @@ function applyOne(s, op) {
 }
 function applyOnly(s, op) {
   switch (op.t) {
+    case 'setMat': break;      // one of the building's materials (materials.js), a step here so that undo knows it
     case 'setLevel': case 'dropLevel': case 'addLevels': case 'ownLevel': case 'setName': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
@@ -367,6 +368,7 @@ export function describeOp(op, names = {}) {
     case 'ungroup': return 'Ungrouped';
     case 'setFlags': return op.label || 'Changed lock or visibility';
     case 'setLevel': return op.label || 'Changed a level';
+    case 'setMat': return op.label || 'Changed a material';
     case 'dropLevel': return op.label || 'Deleted a level';
     case 'addLevels': return op.label || 'Added a level';
     case 'ownLevel': return op.label || 'Gave a level its own drawing';

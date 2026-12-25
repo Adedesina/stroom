@@ -20,6 +20,7 @@ import { OPEN_SITE, rid } from './model.js';
 import { newProject } from './history.js';
 import { union, difference, shutRings, ringArea, centerline, pathLength, pointAt, closest, floorOf } from './walls.js';
 import { RULES } from './rules.js';
+import { bare } from './materials.js';
 
 export const L1 = 'unit-1';
 export const levelHeightDefault = () => RULES.floorToFloor.value;   // inches
@@ -47,13 +48,13 @@ export const storeOf = (p, id) => { const s = sourceOf(p, id); return s === L1 ?
 // every level drawn from the same stream as this one, itself included
 export const twinsOf = (p, id) => p.levelOrder.filter((x) => sourceOf(p, x) === sourceOf(p, id));
 const STORE = ['shell', 'branches', 'current', 'head'];
-// A copy of a level's history leaves out the steps about the building, not this floor: heights and slabs, levels added, deleted or given their own drawing, the name.
+// A copy of a level's history leaves out the steps about the building, not this floor: heights and slabs, levels added, deleted or given their own drawing, a material, the name.
 const BUILDING = new Set(['setLevel', 'dropLevel', 'addLevels', 'ownLevel', 'setName']);
 const take = (st) => {
   const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
   for (const b of Object.values(c.branches || {})) {
-    const mine = (o) => !BUILDING.has(o.t), keep = (n) => b.ops.slice(0, n).filter(mine).length;
-    if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine); if (b.redo) b.redo = b.redo.filter(mine);
+    const mine = (o) => !BUILDING.has(o.t) && !!bare(o), keep = (n) => b.ops.slice(0, n).filter(mine).length;
+    if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine).map(bare); if (b.redo) b.redo = b.redo.filter(mine).map(bare);
   }
   return c;
 };
