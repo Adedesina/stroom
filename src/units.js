@@ -52,3 +52,5 @@ export function readOf(t, unit = 'in') { const s = String(t || '').trim(); if (!
 let bare = null;
 export function taken(t) { bare = bareNo(t) ? { t: String(t).trim(), at: Date.now() } : null; return t; }      // a card or a dial has read this just now, in inches
 export const asTyped = (within = 60) => (bare && Date.now() - bare.at <= within ? ` ${bare.t} was read as ${bare.t} in. For feet type ${bare.t}'` : '');
+// a small distance in words: 2¼ in, and feet from one foot up
+export const inWords = (inches) => { const e = Math.round(Math.abs(inches) * 8); return e < 1 ? 'less than ⅛ in' : e < 96 ? `${fmtIn(e / 8).replace(/^0′-|″$/g, '').replace(/^0(?=\D)/, '')} in` : fmtIn(inches); };
