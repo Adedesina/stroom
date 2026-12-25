@@ -1,4 +1,5 @@
 import { settleGrids, changedGrid, gridSay, dropGrid, gridsMoved, placedBy, goneFrom } from './colgrid.js';
+import { followGrid } from './gridwalls.js';
 import { EXTRA } from './form.js';
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS, wallT } from './walls.js';
@@ -109,7 +110,7 @@ export function editWall(s, id, set, follow = true, arcs = false) {
   const att = follow ? attachments(s, id) : [];
   const cs = arcs ? corners(s, id, att, arcs) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   Object.assign(w, set);
-  for (const k of ['kind', 'thick', 'glass', 'made', 'bears']) if (w[k] == null) delete w[k];
+  for (const k of ['kind', 'thick', 'glass', 'made', 'bears', 'follow']) if (w[k] == null) delete w[k];
   if (w.height == null) delete w.height;          // no height of its own: it rises to the slab above
   if (w.join && w.join.every((m) => !m || m === 'auto')) delete w.join;
   if (w.via && !w.via.length) delete w.via;
@@ -238,7 +239,7 @@ function applyOnly(s, op) {
     case 'setLevel': case 'dropLevel': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
-      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'made', 'bears']) if (op[k] != null) w[k] = structuredClone(op[k]);
+      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'made', 'bears', 'follow']) if (op[k] != null) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
     case 'moveWall': slideWall(s, op.id, op.to, op.arcs, op.line); break;
@@ -282,7 +283,7 @@ function applyOnly(s, op) {
     case 'delMember': goneFrom(s, op.id); if (s.columns) delete s.columns[op.id]; if (s.beams) delete s.beams[op.id]; break;
     // a grid for columns (colgrid.js), never changed in place. Its columns and beams follow in the same step (settleGrids)
     case 'addGrid': { const g = changedGrid({ id: op.id }, op.grid); if (!gridSay(g)) (s.grids ||= {})[op.id] = g; break; }
-    case 'setGrid': { const g = s.grids?.[op.id] && changedGrid(s.grids[op.id], op.set); if (g && !gridSay(g)) s.grids[op.id] = g; break; }
+    case 'setGrid': { const g = s.grids?.[op.id] && changedGrid(s.grids[op.id], op.set); if (g && !gridSay(g)) { const was = s.grids[op.id]; s.grids[op.id] = g; followGrid(s, was, g); } break; }
     case 'delGrid': dropGrid(s, op.id, op.keep); break;
     case 'batch': for (const o of op.ops) applyOne(s, o); break;
     case 'xform': xform(s, op, op); break;

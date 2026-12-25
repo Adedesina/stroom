@@ -44,6 +44,26 @@ function solved({ L, props, dead = [], live = [], roof = [], wind = [], EI, fix,
     return { Mmax: top.Mp, xMax: top.x, Mmin: low.Mn, xMin: low.x, V, sag, spans, rows, k, R: P.map((_, i) => ({ max: k[0] * D.R[i] + C.reduce((s, c, j) => s + K[j] * pos(c.r.R[i]), 0), min: k[0] * D.R[i] + C.reduce((s, c, j) => s + K[j] * neg(c.r.R[i]), 0), ...R0[i] })), props: P, y: (x) => k[0] * D.at(x).y + C.reduce((s, c, j) => s + K[j] * c.r.at(x).y, 0) };
   } };
 }
+// ---------- a beam that is curved in the plan, held up and held from rolling over at its two ends, free to bend there ----------
+// Vlasov's equations of a curved bar. y: down, b: its slope, r: how far it rolls, M, T, V: bending, twist, shear; k: 1 / radius (either way), q: load. M = EI (k r - y''), T = GJ (r' + k y'), M' = V - k T, T' = k M, V' = -q
+// L: along the curve. Gives rows of [y, b, r, M, T, V, V past a load] at X
+export function arcSolve({ L, k, loads = [], EI, GJ, X }) {
+  const run = (y, on) => { const out = []; y = [...y]; X.forEach((x, i) => { const P = on ? loads.reduce((s, q) => (q.P != null && Math.abs(q.at - x) < 2e-6 ? s + q.P : s), 0) : 0, V0 = y[5]; y[5] -= P; out.push([...y.slice(0, 5), V0, y[5]]); const z = X[i + 1]; if (z == null) return; const m = (x + z) / 2, q = on ? loads.reduce((s, o) => (o.P == null && o.a < m && o.b > m ? s + o.w : s), 0) : 0, h = z - x, d = (v) => [v[1], k * v[2] - v[3] / EI, v[4] / GJ - k * v[1], v[5] - k * v[4], k * v[3], -q], add = (v, w, c) => v.map((a, j) => a + w[j] * c); for (let n = 0; n < 1; n++) { const a = d(y), b = d(add(y, a, h / 2)), c = d(add(y, b, h / 2)), e = d(add(y, c, h)); y = y.map((v, j) => v + (h / 6) * (a[j] + 2 * b[j] + 2 * c[j] + e[j])); } }); return out; };
+  // three things at its start are not known (slope, twist, shear); three at its end are (no sag, no roll, no bending)
+  const one = [[0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]].map((y) => run(y, false)), P = run([0, 0, 0, 0, 0, 0], true), E = [0, 2, 3], A = E.map((e) => [...one.map((o) => o.at(-1)[e]), -P.at(-1)[e]]), size = [0, 1, 2].map((c) => Math.max(...A.map((r) => Math.abs(r[c]))) || 1); for (const r of A) { for (let c = 0; c < 3; c++) r[c] /= size[c]; const m = Math.max(...r.slice(0, 3).map(Math.abs)) || 1; for (let c = 0; c < 4; c++) r[c] /= m; }
+  for (let c = 0; c < 3; c++) { let p = c; for (let r = c; r < 3; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; for (let r = 0; r < 3; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let j = c; j < 4; j++) A[r][j] -= f * A[c][j]; } } const u = [0, 1, 2].map((c) => A[c][3] / A[c][c] / size[c]);
+  return P.map((r, i) => r.map((v, j) => v + u.reduce((s, x, c) => s + x * one[c][i][j], 0)));
+}
+// the same as loaded(), for a curved beam: at(k) -> what worst() gives, with T in its rows and Tmax
+export function curved({ L, k, dead = [], live = [], roof = [], wind = [], EI, GJ }) {
+  const Q = [dead, live, roof, wind], X = [...new Set([...Array.from({ length: 65 }, (_, i) => (L * i) / 64), ...Q.flat().flatMap((q) => (q.P != null ? [q.at] : [q.a, q.b]))].map((x) => +Math.max(0, Math.min(L, x)).toFixed(6)))].sort((a, b) => a - b), S = Q.map((loads) => (loads.length ? arcSolve({ L, k, loads, EI, GJ, X }) : null)), R = [0, 1].map((e) => S.map((r) => (r ? (e ? -r.at(-1)[6] : r[0][5]) : 0)));
+  return { at: (on) => {
+    const sum = (i, j, f = (x) => x) => S.reduce((s, r, n) => (r && on[n] ? s + on[n] * (n ? f(r[i][j]) : r[i][j]) : s), 0), pos = (x) => Math.max(0, x), neg = (x) => Math.min(0, x), rows = X.map((x, i) => ({ x, Mp: sum(i, 3, pos), Mn: sum(i, 3, neg), M: sum(i, 3), T: Math.max(Math.abs(sum(i, 4, pos)), Math.abs(sum(i, 4, neg))), V: Math.max(...[5, 6].flatMap((j) => [Math.abs(sum(i, j, pos)), Math.abs(sum(i, j, neg))])), y: sum(i, 0), yl: on[1] && S[1] ? on[1] * S[1][i][0] : 0 })), top = rows.reduce((m, q) => (q.Mp > m.Mp ? q : m)), low = rows.reduce((m, q) => (q.Mn < m.Mn ? q : m)), span = { a: 0, b: L, l: L, end: false }, far = (key) => rows.reduce((m, q) => (Math.abs(q[key]) > Math.abs(m.y) ? { y: q[key], x: q.x } : m), { y: 0, x: 0 });
+    return { Mmax: top.Mp, xMax: top.x, Mmin: low.Mn, xMin: low.x, Tmax: Math.max(...rows.map((q) => q.T)), V: () => Math.max(...rows.map((q) => q.V)), sag: [{ ...span, live: far('yl'), all: far('y') }], spans: [span], rows, k: on, props: [0, L], R: R.map((r) => ({ max: r.reduce((s, x, n) => s + on[n] * (n ? pos(x) : x), 0), min: r.reduce((s, x, n) => s + on[n] * (n ? neg(x) : x), 0), dead: r[0], live: r[1], roof: r[2], wind: r[3], most: { live: pos(r[1]), roof: pos(r[2]), wind: neg(r[3]) } })), y: (x) => { let i = X.findIndex((z) => z >= x); if (i <= 0) return rows[i < 0 ? X.length - 1 : 0].y; const t = (x - X[i - 1]) / (X[i] - X[i - 1]); return rows[i - 1].y * (1 - t) + rows[i].y * t; } };
+  } };
+}
+// how stiff a full rectangle is against twist (Roark, a and b its half sides)
+export const twistJ = (b, d) => { const [s, l] = b < d ? [b / 2, d / 2] : [d / 2, b / 2]; return l * s ** 3 * (16 / 3 - 3.36 * (s / l) * (1 - s ** 4 / (12 * l ** 4))); };
 // how much better a moment that changes along a stretch is than an even one, for tipping (AISC 360-16 F1-1). M: |moment| anywhere from a to b
 export function evenness(M, a, b) { const m = (f) => Math.abs(M(a + (b - a) * f)); let top = 0; for (let i = 0; i <= 60; i++) top = Math.max(top, m(i / 60)); const d = 2.5 * top + 3 * m(0.25) + 4 * m(0.5) + 3 * m(0.75); return d ? (12.5 * top) / d : 1; }
 
@@ -99,6 +119,9 @@ export function steelSeat(s, { Fy, lb, end = true }) {
 }
 // a steel post pressed along its length, E3. KL: free length
 export function steelPost(s, { Fy, KL }) { const r = Math.min(s.rx ?? Math.sqrt(s.Ix / s.A), s.ry), q = KL / r, Fe = (Math.PI ** 2 * ES) / (q * q), Fcr = !KL ? Fy : q <= 4.71 * lam(Fy) ? 0.658 ** (Fy / Fe) * Fy : 0.877 * Fe; return { P: (Fcr * s.A) / 1.67, slender: q, Fcr }; }
+
+// a square or rectangular tube that is twisted, H3.1: the twist it may carry
+export function tubeTwist(s, Fy) { const h = Math.max(s.hw ?? s.d - 3 * s.t, s.bw ?? s.b - 3 * s.t) / s.t, C = 2 * (s.b - s.t) * (s.d - s.t) * s.t - 4.5 * (4 - Math.PI) * s.t ** 3, F = h <= 2.45 * lam(Fy) ? 0.6 * Fy : h <= 3.07 * lam(Fy) ? (0.6 * Fy * 2.45 * lam(Fy)) / h : (0.458 * Math.PI ** 2 * ES) / (h * h); return { Ta: (F * C) / 1.67, C, F }; }
 
 // ---------- concrete (ACI 318-19), strength: the loads are taken 1.2 dead + 1.6 live ----------
 export const BARS = { 3: [0.375, 0.11], 4: [0.5, 0.2], 5: [0.625, 0.31], 6: [0.75, 0.44], 7: [0.875, 0.6], 8: [1, 0.79], 9: [1.128, 1], 10: [1.27, 1.27], 11: [1.41, 1.56] };      // ASTM A615: across, area

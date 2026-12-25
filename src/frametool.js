@@ -1,8 +1,8 @@
 // frametool.js: columns, beams, joists and lintels under the hand (docs/geometry/STRUCTURE.md). In the plan: click one support, then the other; drag across a room for a row of joists, then type
 // how far apart they are; pull an end past its support and it hangs out over it. In 3D: pull the arrow under a beam for its depth. Every edit is one step of the planner's own.
-import { holderAt, nameOf, memberOf, frameOf, topOf, clearOf, standing, workOut, needLintel, openSize, openingOf, enough, secName, feetIn, pct, CHECK, strongest } from './structure.js';
+import { holderAt, nameOf, memberOf, frameOf, spot, bends, topOf, clearOf, standing, workOut, needLintel, openSize, openingOf, enough, secName, feetIn, pct, CHECK, strongest } from './structure.js';
 import { footOfMember, framed } from './framing.js';
-import { depthOf, widthOf, SIZES, steelSteps, STEEL, isWood, MATS, GRADES, secSay, num } from './sections.js';
+import { depthOf, widthOf, SIZES, steelSteps, steelList, STEEL, isWood, MATS, GRADES, secSay, num } from './sections.js';
 import { frame } from './openings.js';
 import { GridTool } from './gridtool.js';
 import { wallT, CELL_IN, closest, centerline } from './walls.js';
@@ -11,6 +11,9 @@ const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b, k = 1) => [a[0] +
 export const FIRST = () => ({
   beam: { mat: 'built', grade: 'DF2', b: 1.5, d: 9.25, n: 3 }, joist: { mat: 'sawn', grade: 'DF2', b: 1.5, d: 9.25 }, lintel: { mat: 'built', grade: 'DF2', b: 1.5, d: 7.25, n: 2 }, column: { mat: 'timber', grade: 'TDF1', b: 5.5, d: 5.5 },
 });
+// one that can be made to a curve and is not tired by twisting: as it is, or glued wood about as deep (structure.js, bent beams)
+export const forBend = (sec) => (bends(sec) ? sec : sec.mat === 'steel' ? tubeLike(sec) : { mat: 'glulam', grade: 'GL24', b: 5.125, d: SIZES.glulam.d.reduce((a, b) => (Math.abs(b - depthOf(sec)) < Math.abs(a - depthOf(sec)) ? b : a)) });
+export const tubeLike = (sec) => { const d = depthOf(sec), w = widthOf(sec), q = steelList('HSS').reduce((a, b) => { const far = (x) => Math.abs(x.d - d) + Math.abs(x.b - w) / 2 + Math.abs(x.t - 0.35); return far(b) < far(a) ? b : a; }); return { mat: 'steel', grade: 'A500C', name: q.name }; };
 // the same part in another material, about as deep
 export function inMat(sec, mat, post = false) {
   const d = depthOf(sec), near = (L) => L.reduce((a, b) => (Math.abs(b - d) < Math.abs(a - d) ? b : a)), grade = Object.keys(GRADES[mat])[mat === 'steel' ? 0 : mat === 'sawn' || mat === 'built' ? 2 : mat === 'concrete' ? 1 : 0]; if (mat === 'steel') { const L = steelSteps(post ? 'W8X31' : 'W8X18'); return { mat, grade, name: L.reduce((a, b) => (Math.abs(b.d - d) < Math.abs(a.d - d) ? b : a)).name }; }
@@ -38,7 +41,7 @@ export class FrameTool {
   drawn(b) { return this.kind === 'joist' ? this.joists(this.a, b) : { role: 'beam', a: this.a, b, sec: this.next.beam }; }
   opening(e) { const h = this.S.under(e).find((q) => q.kind === 'door' || q.kind === 'window'); return h && openingOf(this.S.state, h.id) ? h.id : null; }
   // ---------- the plan ----------
-  handles() { const el = this.el; if (!el || !el.a || el.role === 'lintel' || el.lock) return []; const f = frameOf(this.S.now), l = f.of(this.id)[0]; if (!l) return []; const o = el.over || [0, 0], P = (x) => add(l.A, l.t, x / CELL_IN); return [{ e: 0, p: P(-(o[0] || 0)) }, { e: 1, p: P(l.L + (o[1] || 0)) }]; }
+  handles() { const el = this.el; if (!el || !el.a || el.role === 'lintel' || el.lock) return []; const f = frameOf(this.S.now), l = f.of(this.id)[0]; if (!l) return []; const o = el.over || [0, 0], P = (x) => spot(l, x).p; return [{ e: 0, p: P(-(o[0] || 0)) }, { e: 1, p: P(l.L + (o[1] || 0)) }]; }
   down(e, q) {
     const p = [q.x, q.y]; if (this.grid.down(e, p)) return true; this.start = [e.clientX, e.clientY]; const near = this.handles().map((h) => ({ h, d: len(sub(h.p, p)) * this.scale })).sort((a, b) => a.d - b.d)[0]; if (near && near.d < 11 && !this.a) { this.drag = { e: near.h.e, el: this.el }; return true; } if (this.S.ui.tool !== 'frame' || !this.kind) return false; if (this.id) this.S.select([]); this.just = null; this.typed = '';
     if (this.kind === 'lintel') { const o = this.opening(e); this.lintel(o); return true; } if (this.kind === 'column') { this.a = this.hold(p); this.a = { at: this.spot(p) }; this.pressed = true; return true; }
@@ -77,7 +80,7 @@ export class FrameTool {
     on('pointermove', (e) => { const q = this.pull; if (!q) return; const x = this.S.v3d.along(e.clientX, e.clientY, q.a, [0, 0, -1]); if (x != null) this.depth(depthOf(q.sec) + x - q.from, q.sec); stop(e); });
     el.addEventListener('pointerup', (e) => { if (this.pull) { this.pull = null; this.S.v3d.orbit(true); const op = this.op; this.op = null; this.S.drop3(); if (op) this.S.commit(op); this.sync(); stop(e); return; } if (!this.open || !this.at0) return; const far = Math.hypot(e.clientX - this.at0[0], e.clientY - this.at0[1]); this.at0 = null; if (far > 4 || (e.target !== el && e.target.tagName !== 'CANVAS')) return; const h = this.S.v3d.pick(e.clientX, e.clientY); if (h?.kind === 'member' && h.mine) this.S.select([h.id]); else this.S.select([]); this.sync(); }, true);
   }
-  arrowAt() { const l = frameOf(this.S.now).of(this.id)[0]; if (!l) return null; const x = (l.x0 + l.x1) / 2; return [l.A[0] * CELL_IN + l.t[0] * x, l.A[1] * CELL_IN + l.t[1] * x, l.bot]; }
+  arrowAt() { const l = frameOf(this.S.now).of(this.id)[0]; if (!l) return null; const x = (l.x0 + l.x1) / 2; const p = spot(l, x).p; return [p[0] * CELL_IN, p[1] * CELL_IN, l.bot]; }
   depth(want, sec = this.el.sec) { const L = depthSteps(sec); if (!L.length) return; const d = L.reduce((a, b) => (Math.abs(b.d - want) < Math.abs(a.d - want) ? b : a)).d, n = atDepth(sec, d), op = { t: 'setMember', id: this.id, set: { sec: n }, label: `Depth: ${secName(n)}` }; if (!this.S.tryOp(op)) this.op = op; this.show(); this.changed?.(); }
   show() { const v = this.S.v3d; if (!this.open || !this.S.ui.in3d || !v?.arrow) return; const el = this.el, a = el && el.role !== undefined && !el.lock && this.arrowAt(); v.arrow(a || null, [0, 0, -1]); }
   sync() { this.show(); this.S.paintSoon(); this.changed?.(); }
@@ -85,7 +88,7 @@ export class FrameTool {
   startPlay() { this.play = { times: this.play?.times ?? 1 }; this.S.playing_(this.play); this.sync(); } stopPlay() { if (!this.play) return; this.play = null; this.S.playing_(null); } setTimes(t) { if (!this.play) this.play = {}; this.play = { times: t }; this.S.playing_(this.play); this.changed?.(); }
   // ---------- what is said ----------
   prompt() {
-    if (this.play) return this.S.playSays(); if (this.typed) return [`${this.typed}  ↵  apart`]; if (this.say_) { const t = this.say_; return [t, true]; } if (this.kind === 'grid' && !this.id && !this.S.ui.in3d) return this.grid.prompt(); const st = this.S.state, el = this.el;
+    if (this.play) return this.S.playSays(); if (this.typed) return [`${this.typed}  ↵  apart`]; if (this.say_) { const t = this.say_, ok = this.good; this.good = false; return [t, !ok]; } if (this.kind === 'grid' && !this.id && !this.S.ui.in3d) return this.grid.prompt(); const st = this.S.state, el = this.el;
     if (this.drag) return [this.over_ ? `${feetIn(this.over_)} past its support` : 'Let go on another support']; if (el) { if (el.row && this.just === this.id) return ['Type how far apart the joists are, then Enter']; if (this.S.ui.in3d && el.a) return ['Pull the arrow under it for its depth']; return [el.a && el.role !== 'lintel' ? 'Pull an end past its support to hang it out, or onto another support' : el.at ? 'Drag it: the beams on it follow' : 'It goes where its opening goes']; }
     if (this.S.ui.in3d) return ['Click a beam or a column. New ones are drawn in the plan']; const on = this.on ? `: ${nameOf(st, this.on)}` : ''; if (this.kind === 'column') return ['Click where a column stands, or drag for a row']; if (this.kind === 'lintel') return ['Click a door or a window']; if (!this.kind) return ['Pick what to draw, or click a beam or a column']; const what = this.kind === 'joist' ? 'joists' : 'the beam';
     return [this.a ? `Now what holds the other end of ${what}${on}` : this.kind === 'joist' ? `Drag across the room, from one support to the other${on}` : `Click what holds one end${on}`];
@@ -100,7 +103,7 @@ export class FrameTool {
     }
     for (const w of standing(st)) if (w.hard && (w.code === 'end' || w.code === 'short') && w.at) { const x = X(w.at.x), y = Y(w.at.y); g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); for (const k of [-1, 1]) { g.moveTo(x - 6, y - 6 * k); g.lineTo(x + 6, y + 6 * k); } g.stroke(); g.beginPath(); g.arc(x, y, 11, 0, 7); g.stroke(); }
     for (const h of this.handles()) { g.beginPath(); g.arc(X(h.p[0]), Y(h.p[1]), 6, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke(); }
-    if (this.play) { const W = this.S.work(this.play.times), first = this.S.firstOut(); g.textAlign = 'center'; for (const r of W.all) { const c = r.checks?.length && r.worst, l = r.line, p = l ? add(l.A, l.t, (l.x0 + l.x1) / 2 / CELL_IN) : r.at; if (!c || !p) continue; g.font = '600 12px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillStyle = c.use > 1 ? RED : INK; const up = l && Math.abs(l.t[1]) > 0.7; label(g, pct(c.use), X(p[0]) + (up ? 26 : 0), Y(p[1]) - (up ? 0 : 14), c.use > 1 ? RED : INK); if (first && first.id === r.id && this.play.times >= first.times) { g.strokeStyle = RED; g.lineWidth = 3; for (const R of footOfMember(st, r.id)) { g.beginPath(); R.forEach((q, i) => (i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])))); g.closePath(); g.stroke(); } } } }
+    if (this.play) { const W = this.S.work(this.play.times), first = this.S.firstOut(); g.textAlign = 'center'; for (const r of W.all) { const c = r.checks?.length && r.worst, l = r.line, p = l ? spot(l, (l.x0 + l.x1) / 2).p : r.at; if (!c || !p) continue; g.font = '600 12px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillStyle = c.use > 1 ? RED : INK; const up = l && Math.abs(l.t[1]) > 0.7; label(g, pct(c.use), X(p[0]) + (up ? 26 : 0), Y(p[1]) - (up ? 0 : 14), c.use > 1 ? RED : INK); if (first && first.id === r.id && this.play.times >= first.times) { g.strokeStyle = RED; g.lineWidth = 3; for (const R of footOfMember(st, r.id)) { g.beginPath(); R.forEach((q, i) => (i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])))); g.closePath(); g.stroke(); } } } }
   }
 }
 function label(g, t, x, y, ink = INK) { const w = g.measureText(t).width; g.fillStyle = 'rgba(255,255,255,0.88)'; g.fillRect(x - w / 2 - 4, y - 11, w + 8, 16); g.fillStyle = ink; g.fillText(t, x, y + 1.5); }

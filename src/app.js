@@ -1,3 +1,4 @@
+import { shapesUnder } from './gridwalls.js';
 import { outsideOp } from './face.js';
 import { neighboursOf } from './shade.js';
 import { OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
@@ -39,7 +40,7 @@ import { shapeTrouble, wordOf, shapeFoot, hangsOn, withCarried } from './shapes.
 import { leftBehind, withRoofs, outlinesOf as wallOutlines, straight, under, topOf, restarted, roofedOver } from './follow.js';
 import { middleOf } from './shapetool.js';
 import { RoofTool, isRoof } from './rooftool.js';
-import { comesUp } from './colgrid.js';
+import { comesUp, pathsOf } from './colgrid.js';
 import { fitGrid, fullest } from './gridfit.js';
 import { FrameTool, lintelFor, offerLintel } from './frametool.js';
 import { sideways } from './sideways.js';
@@ -658,6 +659,7 @@ function commit(op, first = null) {
 }
 function put(op) {
   const born = state.rows ? freshIds(state, applyOp(cloneState(state), op)) : []; if (born.length) op = { t: 'batch', ops: [op, ...born], label: describeOp(op, names) };
+  if (state.grids) { const t = cloneState(state); applyOp(t, structuredClone(op)); const u = shapesUnder(t); if (u) op.under = u; }      // walls that follow a grid from the level below: which shape it has now
   const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;
@@ -941,7 +943,7 @@ function cursorFor() {
 }
 // Neighbours' parcel lines pull on the pointer only when the view is close enough to tell them apart (the snap reach is
 // 2 ft or less on the ground). Zoomed out over a whole block they would drag every click onto someone else's corner.
-const snapLines = () => (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines);
+const snapLines = () => { const L = (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines) || [], G = state.grids; if (!G) return L; if (ui.gridSnap?.L !== L || ui.gridSnap.G !== JSON.stringify(G)) ui.gridSnap = { L, G: JSON.stringify(G), all: [...L, ...Object.values(G).flatMap(pathsOf)] }; return ui.gridSnap.all; };
 // the grid is 6 in; zoomed in close enough to see them, 3 in and then 1 in steps
 const snapTo = (v, g) => Math.round(Math.round(v / g) * g * 1e6) / 1e6;
 const gridStep = (k = view.scale) => (ui.gridIn > 0 ? ui.gridIn / CELL_IN : k >= 40 ? 1 / 6 : k >= 20 ? 0.5 : 1);

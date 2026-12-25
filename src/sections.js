@@ -3,7 +3,7 @@
 //   sawn: b, d · built and lvl: b (one ply), d, n (plies) · glulam, timber: b, d · steel: name (steelshapes.js) · concrete: b, d, bars { bot: [how many, size], top: [how many, size], tie: [size, inches apart], cover }
 //   round: true: d across, for a column
 import { STEEL } from './steelshapes.js';
-import { BARS, rect } from './beammath.js';
+import { BARS, rect, twistJ } from './beammath.js';
 const NDS = 'NDS 2018 Supplement Table 4A (AWC, February 2024 printing), read', RECALL = 'recalled, to verify', T4D = { source: 'NDS 2018 Supplement Table 4D (AWC, February 2024 printing), read', status: 'verified' };
 const g = (name, Fb, Fv, Fcp, Fc, E, Emin, G, more = {}) => ({ name, Fb, Fv, Fcp, Fc, E, Emin, G, source: NDS, status: 'verified', ...more });
 export const GRADES = {
@@ -59,6 +59,15 @@ export function propsOf(sec, post = false) {
     if (sec.mat === 'built' && (sec.n || 1) >= 3) f.Cr = 1.15; if (sec.mat === 'lvl') f.CF = Math.min(1.147, (12 / d) ** v.cv); P = { kind: 'wood', ...r, E: v.E, v, f, w: (r.A * G.G * 1.15 * WOOD_LB) / 144 / 12, sawn: sec.mat !== 'glulam' && sec.mat !== 'lvl' };
   }
   if (SMALL.size > 500) SMALL.clear(); SMALL.set(key, P); return P;
+}
+// Glued wood bent sideways to a curve: its layers stand on edge, so other values of the same table count (Fby, Fvy, Fcy, Ey), less by how tight it is bent: Cc, NDS 5.3.8. LAYER: thin layers, as they are made for curves
+const ONEDGE = { GL24: { Fb: 1450, Fv: 230, Fcp: 560, E: 1.6e6, Emin: 850000 }, GL20: { Fb: 800, Fv: 170, Fcp: 315, E: 1.2e6, Emin: 630000 } }, LAYER = 0.75; export const TIGHT = 125 * LAYER;
+// k: 1 / radius, in inches. What it is made of has to be bendable, and to hold when it is twisted: glued wood or a steel tube
+export const bends = (sec) => sec.mat === 'glulam' || (sec.mat === 'steel' && STEEL[sec.name]?.k === 'HSS');
+export function bentProps(sec, k) {
+  const P = propsOf(sec); if (P.say) return P; const R = 1 / Math.abs(k); if (!bends(sec)) return { say: sec.mat === 'steel' ? 'open steel shapes twist too easily for a curve, and that is not worked out here. Take a square or rectangular tube' : sec.mat === 'concrete' ? 'a curved concrete beam cannot be worked out here yet. Take glued wood or a steel tube' : 'solid wood is not made to a curve. Take glued wood or a steel tube' };
+  if (P.kind === 'steel') return { ...P, GJ: 11.2e6 * P.s.J }; if (R < TIGHT) return { say: `glued wood cannot be bent this tight: with layers ¾ in thick its radius has to be at least ${Math.ceil(TIGHT / 12 * 10) / 10} ft. Take a steel tube` }; const v = { ...P.v, ...ONEDGE[sec.grade], FbNeg: null }, W = sec.wet ? WET.glulam : null; if (W) for (const q of ['Fb', 'Fv', 'Fcp', 'E', 'Emin']) v[q] *= W[q === 'Emin' ? 'E' : q];
+  v.Fb *= 1 - 2000 * (LAYER / R) ** 2; return { ...P, v, E: v.E, edge: true, GJ: (v.E / 16) * twistJ(P.b, P.d) };
 }
 const num = (x) => { const w = Math.floor(x + 1e-6), f = Math.round((x - w) * 16); if (!f) return String(w); if (f === 16) return String(w + 1); let a = f, b = 16; while (a % 2 === 0) { a /= 2; b /= 2; } return `${w ? w + ' ' : ''}${a}/${b}`; };
 const NOMINAL = { 1.5: 2, 2.5: 3, 3.5: 4, 5.5: 6, 7.25: 8, 9.25: 10, 11.25: 12 };

@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet · column grids
+## 25 Dec 2026 · column grids
 - In **Structure**, a new thing to draw: **Grid**. Drag across the plan, corner to corner. Columns stand where the lines cross, and beams run between them: along, across, both ways or none.
 - Type how far apart, then Enter, or set the number of bays. Pull a line by its number or letter, or type how far it is from the line before. Add a line, or take one out.
 - Change its shape by hand: pull the diamond to **bend** it, a corner to **fan** it out, the ring to **turn** it. **Slant** is a knob. The columns and beams follow, and Straighten makes it straight.
@@ -10,7 +10,11 @@
 - **Free forms**: pull a column and those near it come along.
 - **The levels above follow.** The same columns stand on every level above, and change with the grid below. A column can still be taken away on one level.
 - **It tells you what the shape costs**: its longest beam, and how full its fullest part is, in red when it is over its limit. **Size to carry** finds the least sizes that hold on this level. **Only inside the walls** takes away the columns outside.
-- Beams run straight from column to column, on a bent line too.
+- **Walls can follow the grid.** Off until you ask: Structure, Grid, **Walls**, **Follow the grid**. Then the walls move, turn and curve with it, and corners stay shut. Click a wall to leave it out, or to let just that one follow. Doors and windows keep their place along their wall. Each level chooses for itself.
+- Walls you draw snap to the grid's lines and crossings.
+- **Curved beams.** On a bent or round grid, beams run straight from column to column or **Curved** along the line. A beam by itself has a **Curve** number. In 3D and in IFC they are true curves.
+- A curved beam twists as well as it bends, and that is counted. It has to be glued wood or a steel tube; for anything else it says it cannot be worked out. The joint that keeps its ends from rolling over is not checked, and the limits for twist are still to be checked against the printed codes.
+- Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
 
 ## 25 Dec 2026 · Simulate: will it stand?
 - A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.

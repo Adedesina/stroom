@@ -1,6 +1,7 @@
 // colgrid.js: grids for columns (docs/geometry/STRUCTURE.md, "Grids"). Two sets of lines that can stand uneven, turn, slant, fan out and bend. A column stands where two lines cross, a beam runs from
 // column to column along a line. They are ordinary columns and beams, so everything that reads those (3D, loads, Simulate, IFC) reads these; after every step the grid puts them where its lines cross.
 // Five patterns share those lines: a column at every crossing, at every second one (triangles, diagonals), those of a honeycomb, or spokes and rings about a middle.
+// curve: its beams follow a bent line, and are not straight from column to column.
 //   grid: { id, kind: 'square' | 'tri' | 'dia' | 'hex' | 'round', up, at, turn, flip, u: [[key, x]...], v: [[key, y]...], bend, fan, slant, col, beam, run: 'none' | 'u' | 'v' | 'both', off: { id: 1 }, push: { id: [dx, dy, turn] } }
 // at: where its middle is, in cells. u: lines numbered 1, 2, 3 at x. v: lines lettered A, B, C at y. bend: 1 / radius. fan: how much wider for each cell of y. slant: how far x goes for each y.
 // A round one: u are its spokes in degrees, v its rings by how far out; twist: degrees a spoke goes round for each cell out, squash: how much shorter it is one way.
@@ -11,6 +12,12 @@ const r6 = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Math.rou
 export const LEAST = 2, MOST = 400, SWEEP = 300;      // cells between two lines, columns in a grid, degrees it can bend round
 export const colId = (g, a, b) => `${g.id}_${a}_${b}`, beamId = (g, way, line, from) => `${g.id}_${way}${line}_${from}`;
 export const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + (i % 26));
+
+// ---------- a beam along a curve ----------
+// bow: how far the middle of the curve stands to the side of the straight way from a to b (cells), to the left of it as [-y, x]. An arc of a circle, less than half of one
+export function arcOf(a, b, bow) { const d = [b[0] - a[0], b[1] - a[1]], c = Math.hypot(...d) || 1, k = (-8 * bow) / (c * c + 4 * bow * bow), L = (2 * Math.asin(Math.min(1, (c * Math.abs(k)) / 2))) / Math.abs(k); return { k, L, g: Math.atan2(d[1], d[0]) - (k * L) / 2, A: a }; }
+export const arcAt = (q, x) => { const g = q.g + q.k * x; return { p: [q.A[0] + (Math.sin(g) - Math.sin(q.g)) / q.k, q.A[1] - (Math.cos(g) - Math.cos(q.g)) / q.k], t: [Math.cos(g), Math.sin(g)], n: [-Math.sin(g), Math.cos(g)] }; };
+export const beamPath = (el, n = 24) => { if (!el.bow) return [el.a.at, el.b.at]; const q = arcOf(el.a.at, el.b.at, el.bow); return Array.from({ length: n + 1 }, (_, i) => arcAt(q, (q.L * i) / n).p); };
 
 // ---------- from the flat grid to the plan and back ----------
 const round = (g) => g.kind === 'round'; export const isRound = round, PATTERNS = { square: 'Square', tri: 'Triangles', dia: 'Diagonal', hex: 'Honeycomb', round: 'Round' };
@@ -80,14 +87,17 @@ export function centred(g) { if (g.bend || g.fan || round(g)) return g; const c 
 function wanted(g) {
   const cols = new Map(), beams = new Map(), over = new Map(), off = g.off || {}; for (const q of nodesOf(g)) if (!off[q.id]) cols.set(q.id, postAt(g, q.a, q.b));
   for (const { way, L, shut } of chains(g)) {
-    const post = (q) => ({ at: cols.get(colId(g, ...q)).at, on: colId(g, ...q) }), on = (q) => cols.has(colId(g, ...q)), put = ([a, b], A, B) => { const id = way === 'h' ? beamId(g, 'h', b, a) : beamId(g, way, a, b); if (!off[id] && dist(A.at, B.at) >= 1) { beams.set(id, [A, B]); return id; } return null; };
+    const post = (q) => ({ at: cols.get(colId(g, ...q)).at, on: colId(g, ...q) }), on = (q) => cols.has(colId(g, ...q)), put = (q, to, A, B) => { const [a, b] = q, id = way === 'h' ? beamId(g, 'h', b, a) : beamId(g, way, a, b); if (!off[id] && dist(A.at, B.at) >= 1) { beams.set(id, [A, B, bowOf(g, q, to)]); return id; } return null; };
     // from one column to the next, over the empty places between: stopped by a beam that already runs there
-    const run = (from, to, gone) => { let q = from, A = post(from); const Z = post(to), free = []; for (const x of gone) { const k = colId(g, ...x), under = over.get(k), at = under && cross_(A.at, Z.at, ...beams.get(under).map((e) => e.at)); if (!at) { free.push(k); continue; } const E = { at: at.map(r6), on: under }; put(q, A, E); q = x; A = E; } const id = put(q, A, Z); if (id) for (const k of free) over.set(k, id); };
+    const run = (from, to, gone) => { let q = from, A = post(from); const Z = post(to), free = []; for (const x of gone) { const k = colId(g, ...x), under = over.get(k), at = under && crossed(A.at, Z.at, bowOf(g, q, to), beams.get(under)); if (!at) { free.push(k); continue; } const E = { at: at.map(r6), on: under }; put(q, x, A, E); q = x; A = E; } const id = put(q, to, A, Z); if (id) for (const k of free) over.set(k, id); };
     let last = null, gone = []; for (const q of L) { if (!q) { last = null; gone = []; } else if (!on(q)) { if (last) gone.push(q); } else { if (last) run(last, q, gone); last = q; gone = []; } } if (shut) { const live = L.filter(on); if (live.length > 2) run(live.at(-1), live[0], [...gone, ...L.slice(0, L.indexOf(live[0]))]); }
   } return { cols, beams };
 }
+// how far a beam from one crossing to another bows, so that it follows the lines of the grid: read half way between them
+function bowOf(g, p, q) { if (!g.curve || !(g.bend || round(g))) return 0; const F = ([a, b]) => [g.u.find((x) => x[0] === a)?.[1] ?? 0, g.v.find((y) => y[0] === b)?.[1] ?? 0]; let a = F(p), b = F(q); if (round(g)) { if (!p[1]) a = [b[0], 0]; if (!q[1]) b = [a[0], 0]; if (p[1] === q[1] && b[0] <= a[0]) b = [b[0] + 360, b[1]]; } const A = toPlan(g, a), B = toPlan(g, b), m = toPlan(g, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]), d = [B[0] - A[0], B[1] - A[1]], l = Math.hypot(...d) || 1, w = ((m[1] - (A[1] + B[1]) / 2) * d[0] - (m[0] - (A[0] + B[0]) / 2) * d[1]) / l; return Math.abs(w) < 0.02 ? 0 : r6(Math.max(-0.45 * l, Math.min(0.45 * l, w))); }
+const crossed = (a, z, bow, [A, B, bow2]) => { if (!bow && !bow2) return cross_(a, z, A.at, B.at); const P = beamPath({ a: { at: a }, b: { at: z }, bow }), Q = beamPath({ a: A, b: B, bow: bow2 }); for (let i = 1; i < P.length; i++) for (let j = 1; j < Q.length; j++) { const x = cross_(P[i - 1], P[i], Q[j - 1], Q[j], -1e-6); if (x && dist(x, a) > 0.5 && dist(x, z) > 0.5) return x; } return null; };
 // where the way from a to b crosses the beam from p to q, between their ends
-function cross_(a, b, p, q) { const d = [b[0] - a[0], b[1] - a[1]], e = [q[0] - p[0], q[1] - p[1]], D = d[0] * e[1] - d[1] * e[0]; if (Math.abs(D) < 1e-9) return null; const k = ((p[0] - a[0]) * e[1] - (p[1] - a[1]) * e[0]) / D, u = ((p[0] - a[0]) * d[1] - (p[1] - a[1]) * d[0]) / D; return k > 0.01 && k < 0.99 && u > 0.01 && u < 0.99 ? [a[0] + d[0] * k, a[1] + d[1] * k] : null; }
+function cross_(a, b, p, q, e_ = 0.01) { const d = [b[0] - a[0], b[1] - a[1]], e = [q[0] - p[0], q[1] - p[1]], D = d[0] * e[1] - d[1] * e[0]; if (Math.abs(D) < 1e-9) return null; const k = ((p[0] - a[0]) * e[1] - (p[1] - a[1]) * e[0]) / D, u = ((p[0] - a[0]) * d[1] - (p[1] - a[1]) * d[0]) / D; return k > e_ && k < 1 - e_ && u > e_ && u < 1 - e_ ? [a[0] + d[0] * k, a[1] + d[1] * k] : null; }
 // every id its lines can make: what was taken away on a line that is gone is forgotten
 const known = (g) => { const S = new Set([colId(g, 0, 0)]); for (const [a] of g.u) { S.add(beamId(g, 'w', a, 0)); S.add(beamId(g, 'w', 0, 0)); for (const [b] of g.v) { S.add(colId(g, a, b)); S.add(beamId(g, 'h', b, a)); for (const w of ['w', 'd', 'e']) S.add(beamId(g, w, a, b)); } } return S; };
 export function settleGrids(s) {
@@ -96,7 +106,7 @@ export function settleGrids(s) {
     if (g.off || g.push) { const K = known(g), trim = (o) => { const q = Object.fromEntries(Object.entries(o || {}).filter(([k]) => K.has(k))); return Object.keys(q).length ? q : undefined; }, n = changedGrid(g, { off: trim(g.off), push: trim(g.push) }); if (JSON.stringify(n) !== JSON.stringify(g)) g = s.grids[g.id] = n; }
     const W = wanted(g); if (!W.cols.size) { delete s.grids[g.id]; continue; }      // the last of its columns was taken away
     for (const [id, p] of W.cols) { want.set(id, g.id); const e = all.columns[id]; if (e && e.grid === g.id && same(e.at, p.at) && (e.turn || 0) === p.turn) continue; const { turn, ...rest } = e || { sec: structuredClone(g.col) }; all.columns[id] = { ...rest, id, at: p.at, grid: g.id, ...(p.turn ? { turn: p.turn } : {}) }; }
-    for (const [id, [A, B]] of W.beams) { want.set(id, g.id); const e = all.beams[id]; if (e && e.grid === g.id && e.a.on === A.on && e.b.on === B.on && same(e.a.at, A.at) && same(e.b.at, B.at)) continue; all.beams[id] = { ...(e || { role: 'beam', sec: structuredClone(g.beam) }), id, a: A, b: B, grid: g.id }; }
+    for (const [id, [A, B, bow]] of W.beams) { want.set(id, g.id); const e = all.beams[id]; if (e && e.grid === g.id && e.a.on === A.on && e.b.on === B.on && same(e.a.at, A.at) && same(e.b.at, B.at) && Math.abs((e.bow || 0) - bow) < 1e-6) continue; const { bow: _, ...was } = e || { role: 'beam', sec: structuredClone(g.beam) }; all.beams[id] = { ...was, id, a: A, b: B, ...(bow ? { bow } : {}), grid: g.id }; }
   }
   for (const S of Object.values(all)) for (const el of Object.values(S)) if (el.grid && want.get(el.id) !== el.grid) delete S[el.id];
   s.columns = all.columns; s.beams = all.beams; if (!Object.keys(s.grids).length) delete s.grids;
@@ -124,6 +134,8 @@ export function gridName(s, el) {
   const g = el && s.grids?.[el.grid]; if (!g) return null; const all = Object.keys(s.grids), of = all.length > 1 ? ` of grid ${all.indexOf(g.id) + 1}` : '', nm = (id) => { if (s.beams?.[id]) { const q = gridName(s, s.beams[id]); return q ? q.replace(/^Beam/, 'beam') : 'a beam'; } const [a, b] = id.slice(g.id.length + 1).split('_').map(Number); if (!b) return 'the middle'; return `${letter(g.v.findIndex((q) => q[0] === b))}${g.u.findIndex((q) => q[0] === a) + 1}`; }; return el.at ? `${nm(el.id) === 'the middle' ? 'The middle column' : `Column ${nm(el.id)}`}${of}` : `Beam ${nm(el.a.on)} to ${nm(el.b.on)}${of}`;
 }
 // what goes on up from a level: each grid that stands on the levels above too, as the next level begins with it
-export const comesUp = (s, from) => Object.fromEntries(Object.values(s?.grids || {}).filter((g) => g.up).map((g) => [g.id, { ...g, from: g.from || from }]));
+export const comesUp = (s, from) => Object.fromEntries(Object.values(s?.grids || {}).filter((g) => g.up).map(({ walls, ...g }) => [g.id, { ...g, from: g.from || from }]));
 // the longest way from column to column along its beams, in inches
-export const longest = (s, g) => Math.max(0, ...Object.values(s.beams || {}).filter((b) => b.grid === g.id).map((b) => dist(b.a.at, b.b.at) * CELL_IN));
+export const longest = (s, g) => Math.max(0, ...Object.values(s.beams || {}).filter((b) => b.grid === g.id).map((b) => (b.bow ? arcOf(b.a.at, b.b.at, b.bow).L : dist(b.a.at, b.b.at)) * CELL_IN));
+// its lines as pieces from crossing to crossing, for what is drawn to snap to
+export const pathsOf = (g) => ['u', 'v'].flatMap((way) => g[way].flatMap(([key, x], i) => { const other = way === 'u' ? 'v' : 'u', C = round(g), at = C && way === 'u' ? [0, ...g.v.map((q) => q[1])] : [...g[other].map((q) => q[1]), ...(C ? [g.u[0][1] + 360] : [])], N = C ? (way === 'v' ? 6 : g.twist ? 4 : 1) : way === 'v' && g.bend ? 6 : 1, name = way === 'u' ? `line ${i + 1}` : `line ${letter(i)}`; return at.slice(1).flatMap((b, j) => Array.from({ length: N }, (_, n) => { const P = [n, n + 1].map((m) => { const t = at[j] + ((b - at[j]) * m) / N; return toPlan(g, way === 'u' ? [x, t] : [t, x]); }); return { id: `${g.id}:${way}${key}:${j}:${n}`, kind: 'grid', name, P, ...(N > 1 ? { curve: true, cross: [n === 0, n === N - 1] } : {}) }; })); }));
