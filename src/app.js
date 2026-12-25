@@ -2802,9 +2802,9 @@ ui.lens.code = localStorage.getItem('stroom-code') === 'on'; ui.lens.garden = lo
 ui.density = DENSITIES[localStorage.getItem('stroom-labels')] ? localStorage.getItem('stroom-labels') : 'auto'; showDensity();
 // what is looked at, as it goes to paper: a wall square on, the building in 3D, or the plan
 const sheetNow = () => {
-  if (elev) return { ...elev.onPaper(PAPER, SCALES, lv.activeLevel(project).name), name: project.name ? fileName('-plan.png') : 'stroom-wall' };
-  if (ui.in3d && v3d) { const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : '', name = [project.name, where].filter(Boolean).join(' · ') || 'New drawing'; return { page: exactly(() => { renderAll(); return v3d.picture(`${name} · ${lv.activeLevel(project).name}`); }), w: PAPER[0][0], h: PAPER[0][1], margin: 0.5, name: project.name ? fileName('-3d.png') : 'stroom-render' }; }
-  const q = printPlan(); return { ...q, name: 'stroom-plan' };
+  if (elev) return { ...elev.onPaper(PAPER, SCALES, lv.activeLevel(project).name), name: project.name ? fileName('-wall') : 'stroom-wall' };
+  if (ui.in3d && v3d) { const d = siteSt.data, where = d ? (d.lot?.address || (d.lot ? `lot ${d.lot.id}` : d.query.matched)) : '', name = [project.name, where].filter(Boolean).join(' · ') || 'New drawing'; return { page: exactly(() => { renderAll(); return v3d.picture(`${name} · ${lv.activeLevel(project).name}`); }), w: PAPER[0][0], h: PAPER[0][1], margin: 0.5, name: project.name ? fileName('-3d') : 'stroom-render' }; }
+  const q = printPlan(); return { ...q, name: project.name ? fileName('-plan') : 'stroom-plan' };
 };
 $('bShot').onclick = async () => { const q = sheetNow(), b = await pngOf(q.page, q.page.width / (q.w - 2 * (q.margin || 0))); if (b) give(b, `${q.name}.png`); else toast('The picture could not be made'); };
 const printSheet = printing(() => { const d = studio?.detail?.sheet(); if (d) return d; const q = sheetNow(); return { ...q, margin: 0, el: q.margin ? onSheet(q.page, q.w, q.h, q.margin) : q.page }; });

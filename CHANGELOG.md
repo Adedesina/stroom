@@ -9,6 +9,8 @@
 - **Compare** names every kind of change. It says *No difference* only when there is none.
 - **Search**: Enter takes the line that is marked, not the one the pointer happens to rest on.
 - On a phone the tools stand in two rows, each wide enough for a finger.
+- A quick flick turns the 3D view. It used to be missed when it was over within a blink.
+- A saved picture carries the name of the drawing.
 
 ## Not released yet · plants and landscaping
 - **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. Names that botanists have not settled are there too, and say so. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.

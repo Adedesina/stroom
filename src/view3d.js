@@ -216,7 +216,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const corner = (a) => Math.round((a - QT / 2) / QT) * QT + QT / 2;
   lockIso(true);
   controls.addEventListener('start', () => { aim = null; controls.enableDamping = true; });
-  let aimTo = 0; controls.addEventListener('end', () => { if (iso && !kept) { controls.enableDamping = false; aim = corner(controls.getAzimuthalAngle()); aimTo = performance.now() + 300; } });      // no coasting: it settles straight onto the corner
+  let aimTo = 0; controls.addEventListener('end', () => { if (iso && !kept) { controls.enableDamping = false; controls.update(); aim = corner(controls.getAzimuthalAngle()); aimTo = performance.now() + 300; } });      // no coasting: it settles straight onto the corner
   let reach = 20;
   const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4c8, 1.2); scene.add(hemi);
   const key = new THREE.DirectionalLight(0xffffff, 2.6); key.castShadow = true; scene.add(key, key.target);

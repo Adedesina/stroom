@@ -10,7 +10,7 @@ import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches,
 import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { shadowsOf, shadedBy } from './shade.js';
-import { overhangAt, footprint } from './levels.js';
+import { overhangAt, footprint, guardsOf } from './levels.js';
 import { solidsInWay, leftOf } from './inway.js';
 import { clearOf, maybeGap, closing, gapSay } from './clearfloor.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
@@ -1038,8 +1038,8 @@ export function analyze(s, opts = {}) {
     sunRooms: (sun, stride = 1) => { const on = new Float64Array(rooms.length), bare = new Float64Array(rooms.length), a = stride * CELL_FT * CELL_FT; if (sun.up) for (let c = 0; c < N; c += stride) { const r = roomOf[c]; if (r < 0 || rooms[r].out) continue; const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy; if (sunny(x, y, 0, sun, false) == null) continue; bare[r] += a; if (!nbr || !inNbr(x, y, 0, sun)) on[r] += a; } return { on, bare }; },
     through: (list) => ({ furn, geo: solveWalls(s, [...O.all, ...upGeoms(s, list)]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
-    // inside: what is clear between the walls, room by room. gross: out to the outside faces, walls and all
-    metrics: { get inside() { return rooms.reduce((a, r) => a + (r.open || r.out ? 0 : r.area), 0); }, get gross() { return (footprint(whole(s, () => O, wallKeyed).geo).reduce((a, r) => a + ringArea(r), 0) * CELL_IN * CELL_IN) / 144; }, circulation, efficiency: onGrid ? (onGrid - circulation) / onGrid : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
+    // inside: what is clear between the walls, room by room. gross: out to the outside faces, walls and all, without what lies in the open behind a railing
+    metrics: { get inside() { return rooms.reduce((a, r) => a + (r.open || r.out ? 0 : r.area), 0); }, get gross() { return (footprint(whole(s, () => O, wallKeyed).geo, guardsOf(s)).reduce((a, r) => a + ringArea(r), 0) * CELL_IN * CELL_IN) / 144; }, circulation, efficiency: onGrid ? (onGrid - circulation) / onGrid : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };
 }
 

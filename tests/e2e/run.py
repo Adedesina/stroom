@@ -1654,7 +1654,7 @@ def tool07(app):
     r = app.ev('({ slab: __rg.lv.slabArea(__rg.stack.slabs[0]) / 4, gross: __rg.A.metrics.gross, rooms: __rg.A.rooms.map((r) => [r.name, Math.round(r.area), !!r.out]) })')
     shot = app.shot('GT07_terrace'); app.p.click('#lvAdd')
     up = app.ev('({ walls: Object.values(__rg.state.walls).length, guards: Object.values(__rg.state.walls).filter((w) => w.kind === "guard").length, slab: __rg.lv.slabArea(__rg.stack.slabs[1]) / 4, roof: __rg.lv.slabArea(__rg.stack.roof) / 4 })')
-    return up['walls'] == 4 and up['guards'] == 0 and abs(up['slab'] - a) < 1 and abs(up['roof'] - a) < 1 and r['slab'] - a > 110 and any(x[0] == 'Terrace' and x[2] for x in r['rooms']) and abs(r['gross'] - 300) < 5, f'slab {a:.0f} to {r["slab"]:.0f} sf; indoor area {r["gross"]:.0f} sf; {r["rooms"]}; the level above: {up}', shot
+    return up['walls'] == 4 and up['guards'] == 0 and abs(up['slab'] - a) < 1 and abs(up['roof'] - a) < 1 and r['slab'] - a > 110 and any(x[0] == 'Terrace' and x[2] for x in r['rooms']) and abs(r['gross'] - a) < 1, f'slab {a:.0f} to {r["slab"]:.0f} sf; indoor area {r["gross"]:.0f} sf; {r["rooms"]}; the level above: {up}', shot
 
 
 @test('GT08', 'A wall standing free inside a floor (a gallery, an office)', 'It stands on the slab and adds nothing to it')
