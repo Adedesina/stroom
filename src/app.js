@@ -118,7 +118,7 @@ ui.selSet = new Set();
 Object.defineProperty(ui, 'sel', { get() { return ui.selSet.size === 1 ? [...ui.selSet][0] : null; }, set(v) { ui.selSet.clear(); if (v) ui.selSet.add(v); }, enumerable: true });
 const view = { scale: 12, ox: 40, oy: 40 };
 const names = Object.fromEntries(ASSETS.map((a) => [a.id, a.name]));
-let v3d = null;
+let v3d = null, filming = null;      // filming: the clip being recorded (film3)
 
 hist.onSave((ok) => {
   let b = $('unsaved'); if (ok) { b?.remove(); return; }
@@ -340,7 +340,7 @@ function simNow() {
 }
 const simTime = () => (!simIs ? 0 : ui.sim?.still != null ? ui.sim.still : ui.sim?.calm ? simIs.plan.end : simIs.t0 == null ? 0 : (performance.now() - simIs.t0) / 1000);      // it runs from the first picture on, not from the click
 function show3() {
-  if (!ui.sim || !stack?.slabs) return v3d.show(played(current().s, curLevel()), current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d());
+  if (!ui.sim || !stack?.slabs) return v3d.show(played(current().s, curLevel()), current().A, ui.cut || !!filming?.open, new Set(filming ? [] : ui.selSet), ui.siteGeo, stack3d());
   const Q = simNow(), ST = stack3d(), F = { any: Q.any, plan: Q.plan, now: (only) => { if (!only && Q.t0 == null) Q.t0 = performance.now(); return simTime(); }, lit: () => ui.sim?.at ?? 0, levels: Q.parts?.map((p) => p.fall), faultOf: (i, k) => Math.max(0, Q.R.faults.findIndex((f) => f.level === i && (typeof k === 'number' ? f.n === k : f.id === k || f.by?.includes(k)))), moved: () => studio?.tray?.live?.() }; ST.whole = true; ST.fall = F;
   if (Q.any) { ST.levels = ST.levels.map((l, i) => ({ ...l, st: Q.parts[i].stand, A: i === ST.cur ? null : Q.parts[i].A })); ST.slabs = ST.slabs.map((r, i) => (i ? without(r, Q.R.levels[i - 1].patches) : r)); ST.roof = without(ST.roof, Q.R.levels.at(-1).patches); }
   v3d.show(Q.any ? Q.parts[ST.cur].stand : state, Q.any ? Q.parts[ST.cur].A : A, false, new Set(), ui.siteGeo, ST);
@@ -733,6 +733,7 @@ function ask(op, { lost, moved, slid, gone, smaller }, after, first) {
   ui.went = [...slid.map((m) => ({ from: m.from, to: m.to })), ...gone.map((o) => ({ from: frame(state.walls[o.wall]).at(o.s + o.width / 2).p }))];
   a.show();
 }
+window.addEventListener('keydown', (e) => { if (!filming) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.key === 'Escape') filming.stop(); }, true);
 window.addEventListener('keydown', (e) => { if (asking && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); leaveIt(); } }, true);
 
 // A drag of furniture: the pointer, the spot it took hold of, and where each piece stands now, so that it stops at a wall until the pointer has gone through
@@ -2781,6 +2782,20 @@ const sheetNow = () => {
 };
 $('bShot').onclick = async () => { const q = sheetNow(), b = await pngOf(q.page, q.page.width / (q.w - 2 * (q.margin || 0))); if (b) give(b, `${q.name}.png`); else toast('The picture could not be made'); };
 const printSheet = printing(() => { const d = studio?.detail?.sheet(); if (d) return d; const q = sheetNow(); return { ...q, margin: 0, el: q.margin ? onSheet(q.page, q.w, q.h, q.margin) : q.page }; });
+// a clip of the 3D view: a quarter turn round the stairs that are held, or round everything drawn, from the way you look now (film.js).
+// A stair is filmed with the building cut open, or the roof and the walls would stand in front of it. What is held is not marked in it, and the tools stand aside until it is saved or stopped
+const filmed = () => [...ui.selSet].filter((id) => state.stairs?.[id]);
+async function film3() {
+  if (filming || !ui.in3d || !v3d) return; const ids = filmed(); filming = { stop() {}, open: !!ids.length }; let bar = null;
+  try {
+    const { record } = await import('./film.js'); if (!ui.in3d) return; renderAll();
+    const r = record(v3d, ids.length ? ids : 'all'); if (!r) return toast(ids.length ? 'That stair is not in the picture. Show its level, then film again' : 'There is nothing here to film yet');
+    filming = Object.assign(r, { open: !!ids.length }); const stop = document.createElement('button'); stop.type = 'button'; stop.textContent = 'Stop'; stop.onclick = () => r.stop(); bar = document.createElement('div'); bar.className = 'film-bar'; bar.setAttribute('role', 'status'); bar.append(ids.length ? 'Filming the stair' : 'Filming the building', stop); document.body.append(bar); document.body.classList.add('filming');
+    const got = await r.done; if (got.blob) { download(got.blob, `stroom-film.${got.ext}`); return toast(`Film saved as stroom-film.${got.ext}`); }
+    toast({ none: 'This browser cannot save a film. Try Chrome, Edge or Safari', hidden: 'Filming stopped because the window was out of sight. Nothing was saved', failed: 'The film could not be recorded. Nothing was saved' }[got.why] || 'Filming stopped. Nothing was saved');
+  } catch (e) { console.error(e); toast('The film could not be made. Check the connection and press it again'); }
+  finally { filming = null; bar?.remove(); document.body.classList.remove('filming'); renderAll(); }
+}
 $('bUndo').onclick = doUndo;
 $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); if (ui.in3d) v3d?.frame(shapes.spread()); paint(); };
@@ -2864,7 +2879,7 @@ const api = {
   reached: (inches) => { const n = A.navAt(inches), R = A.rooms.filter((r) => !r.out && r.area >= 6 && !r.open && r.tag !== 'Shaft'); if (!n || !n.order.length) return null; const on = new Set(); for (let c = 0; c < n.cover.length; c++) if (n.cover[c]) on.add(A.roomOf[c]); const miss = R.filter((r) => !on.has(r.id)).map((r) => r.name); return { n: R.length - miss.length, of: R.length, miss }; },
   goTo: (c) => { if (c.elsewhere && c.elsewhere !== project.activeLevel) { switchLevel(c.elsewhere); return; } const id = c.furn || c.stair || c.shape || c.win || c.member || c.opening; if (id && entity(id)) selectIds([id]); else selectIds([]); const at = c.at && px([c.at.x, c.at.y]), E = edges(); if (at && (at[0] < E.L || at[1] < E.top || at[0] > cv.clientWidth - E.R || at[1] > cv.clientHeight - E.bot)) { view.ox += (E.L + cv.clientWidth - E.R) / 2 - at[0]; view.oy += (E.top + cv.clientHeight - E.bot) / 2 - at[1]; } flashFor(c.key); clearTimeout(api.fl); api.fl = setTimeout(() => flashFor(null), 1600); }, flash: (k) => { if (ui.flash !== k) { clearTimeout(api.fl); flashFor(k); } },
   footprint: () => (stack?.levels?.[0]?.fp?.length ? stack.levels[0].fp : A?.geo ? lv.footprint(A.geo) : []),      // the ground floor's outline, plan squares
-  see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, newDrawing, rename, kept: () => versionsBar(true), drawingName, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
+  see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, film: film3, filmed: () => filmed().length, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, newDrawing, rename, kept: () => versionsBar(true), drawingName, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, play: () => pick('play'), fork: doFork,
   roofOpen: () => !!stack?.sky?.length, switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
   empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || frames.busy() || shapes.busy() || drag || chain || ui.stairDraft || ui.caseDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,

@@ -565,6 +565,47 @@ def _(a):
     ok = len(on) == 1 and not on[0].get('shape') and on[0]['width'] == 14 and cross == 0 and control >= 1 and len(full) == 1 and (full[0].get('shape') or {}).get('k') == 'arch'
     return ok, f'in the guard: {[(w.get("shape"), w["width"], w["head"]) for w in on]}, pieces standing 1 ft in from the side of the gap in 3D: {cross} (on the guard past it: {control}); in the full wall: {[w.get("shape") for w in full]}'
 
+@test('FM01', 'Film a turn round a stair: it stays whole and steady in the picture from the first frame to the last, above floor height too; a stair that is not there films nothing; ending puts the view back')
+def _(a):
+    two_levels(a); L_stair(a); sid = a.ids()[0]; a.key('Escape'); a.key('Escape')
+    a.key('3'); a.w(1600)
+    # measured with the camera that draws the picture, not with the numbers the shot was worked out from
+    a.ev(SEEN3)
+    r = a.ev("""(async (id) => { const v = __rg.v3d, before = await __cam3(), none = v.film('nothing-here'), bad = v.film(id, { tilt: 90 }); const f = v.film(id, { from: 20, turn: 70, tilt: 40, fill: 0.8 }); const out = [];
+      for (let k = 0; k <= 7; k++) { f.at(k / 7); out.push(__seen3(id)); }
+      const rest = __seen3(id); await new Promise((r) => setTimeout(r, 500)); const held = __seen3(id);      // the view's own loop has run many times since: nothing may slide
+      const t0 = performance.now(), whole = await f.play(0.6), took = performance.now() - t0; f.end(); await new Promise((r) => setTimeout(r, 300)); return { none, bad, out, rest, held, whole, took, before, after: await __cam3(), late: f.at(0.5) }; })('%s')""" % sid)
+    a.shot('FM01'); B = r['out']; x0, y0, x1, y1 = min(b[0] for b in B), min(b[1] for b in B), max(b[2] for b in B), max(b[3] for b in B)
+    inside = x0 >= 0.09 and y0 >= 0.09 and x1 <= 0.91 and y1 <= 0.91; big = max(x1 - x0, y1 - y0); mid = [(x0 + x1) / 2, (y0 + y1) / 2]; slid = max(abs(p - q) for p, q in zip(r['rest'], r['held'])); back = max(abs(p - q) for p, q in zip(r['before'], r['after']))
+    ok = r['none'] is None and r['bad'] is None and inside and 0.74 <= big <= 0.82 and all(abs(m - 0.5) < 0.02 for m in mid) and slid < 0.003 and r['whole'] is True and 550 < r['took'] < 1500 and back < 1e-3 and r['late'] is False
+    return ok, f'over the turn it covers {[round(v, 3) for v in (x0, y0, x1, y1)]} of the picture (asked for 0.8, centred); slid {slid:.4f} in half a second; played {r["whole"]} in {r["took"]:.0f} ms; camera back within {back:.1e}; nothing there: {r["none"]}, tilt 90: {r["bad"]}'
+
+@test('FM02', 'The Film button: a stair that is held is filmed for one whole turn, cut open so that no roof hides it, and saved as a 1920 by 1080 clip, with no mark on it; with nothing held the building is; Esc stops it and nothing is saved')
+def _(a):
+    two_levels(a); L_stair(a); sid = a.ids()[0]; a.key('3'); a.w(1600); a.p.locator('.tac').get_by_role('switch', name='Whole building').click(); a.w(900); n0 = a.n('stairs'); a.ev(SEEN3)
+    says = a.p.inner_text('.tac .tr-f'); view = a.ev('__cam3()'); size = "(() => { const c = document.querySelector('#view3d canvas'); return [c.width, c.height]; })()"; was = a.ev(size); a.ev("(() => { const v = __rg.v3d, o = v.show; window.__held = []; v.show = (...x) => { __held.push([document.body.classList.contains('filming'), x[3].size, x[2]]); return o(...x); }; })()")
+    with a.p.expect_download(timeout=40000) as d:
+        a.p.click('#sFilm'); a.w(1500); on = a.ev('document.body.classList.contains("filming")'); during = a.ev(size); m = a.ev(f"__seen3('{sid}')"); held = a.ev('__held'); a.shot('SP68')
+    f = str(SHOTS / d.value.suggested_filename); d.value.save_as(f); a.w(500); clip = a.ev(CLIP, base64.b64encode(open(f, 'rb').read()).decode())
+    back = max(abs(p - q) for p, q in zip(view, a.ev('__cam3()'))) < 1e-3 and a.ev(size) == was and not a.ev('document.body.classList.contains("filming")') and a.ids() == [sid] and a.ev('__held')[-1][2] == bool(a.ev('__rg.ui.cut')) and not a.ev('__rg.ui.cut')
+    # the clip itself, read back by the browser: its size, its length, and that the picture really moves
+    good = clip['size'] == [1920, 1080] and 8 <= clip['long'] <= 11 and clip['moved'] > 0.01 and clip['ink'] > 0.01
+    saved = []; a.p.on('download', lambda x: saved.append(x)); a.ev('__rg.studio.api.select([])'); a.w(200); whole = a.p.inner_text('.tac .tr-f'); cut = a.ev("(() => { const f = document.querySelector('.tac .tr-f'); return f.scrollWidth > f.clientWidth; })()"); a.p.click('#sFilm'); a.w(900); said = a.p.inner_text('.film-bar'); a.key('Escape'); a.w(1200)
+    halt = not saved and not a.ev('document.body.classList.contains("filming")') and a.ev('__rg.ui.in3d') and a.n('stairs') == n0
+    unmarked = bool(held) and held[-1][1:] == [0, True] and all(k == 0 for f, k, c in held if f)
+    ok = unmarked and not cut and on and during == [1920, 1080] and max(m[2] - m[0], m[3] - m[1]) <= 0.82 and back and good and halt and 'the stair you picked' in says and 'everything' in whole and 'building' in said
+    return ok, f'{d.value.suggested_filename}: {clip}; picture {during} while filming, the stair at {[round(v, 2) for v in m]}; view, size and what is held back as they were: {back}; cut open and nothing marked in it: {unmarked}; hint cut off: {cut}; Esc: {len(saved)} saved, still in 3D {halt}; "{says}"'
+CLIP = """async (b64) => { const v = document.createElement('video'), bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)); v.muted = true; v.src = URL.createObjectURL(new Blob([bin])); await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('the clip does not open')); });
+  const c = document.createElement('canvas'); c.width = 192; c.height = 108; const g = c.getContext('2d', { willReadFrequently: true }), grab = () => { g.drawImage(v, 0, 0, 192, 108); return g.getImageData(0, 0, 192, 108).data; };
+  const seek = (t) => new Promise((ok) => { v.onseeked = ok; v.currentTime = t; }), size = [v.videoWidth, v.videoHeight]; await seek(1e6); const long = v.currentTime; await seek(0.1); const A = grab(); await seek(long / 2); const B = grab(); let moved = 0, ink = 0; for (let i = 0; i < A.length; i += 4) { if (Math.abs(A[i] - B[i]) > 24) moved++; if (Math.abs(A[i] - A[0]) > 24) ink++; } return { size, long: Math.round(long * 100) / 100, moved: moved / (192 * 108), ink: ink / (192 * 108) }; }"""
+
+SEEN3 = """(async () => { const T = await import('/vendor/three.module.js'); let R, S, C; const o = T.Object3D.prototype.updateMatrixWorld;
+  const find = () => new Promise((ok) => { T.Object3D.prototype.updateMatrixWorld = function (...x) { if (this.isScene) S = this; if (this.isCamera && this.isOrthographicCamera && !this.isShadowCam && this.far > 5000) C = this; if (S && C) { T.Object3D.prototype.updateMatrixWorld = o; ok(); } return o.apply(this, x); }; });
+  await find(); const cv = document.querySelector('#view3d canvas');
+  window.__cam3 = async () => [...C.position.toArray(), ...C.quaternion.toArray(), C.zoom];
+  // the stair's own points through the camera that draws the picture, as shares of the picture: left, top, right, bottom
+  window.__seen3 = (id) => { S.updateMatrixWorld(true); C.updateMatrixWorld(true); const b = [9, 9, -9, -9], v = new T.Vector3(); S.traverse((m) => { if (!m.isMesh || (m.userData.stair !== id && m.userData.rail !== id)) return; const q = m.geometry.attributes.position; for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i).applyMatrix4(m.matrixWorld).project(C); const x = (v.x + 1) / 2, y = (1 - v.y) / 2; b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } }); return b; };
+  return 1; })()"""
 SCENE3 = """(async () => { if (window.__hook3) return 0; window.__hook3 = 1; const T = await import('/vendor/three.module.js'); const a = T.Object3D.prototype.add; T.Object3D.prototype.add = function (...x) { if (this.isScene) window.__scene3 = this; return a.apply(this, x); }; return 0; })()"""
 RAILS3 = """(() => { let rails = 0; const colours = new Set(); window.__scene3?.traverse(m => { if (!m.isMesh) return; if (m.userData.rail) rails++; else if (m.material?.color) colours.add(m.material.color.getHexString()); }); return { rails, colours: [...colours] }; })()"""
 
@@ -700,20 +741,20 @@ def held_drag(a, path):      # the pointer goes along the path with the button d
         for k in range(1, 13): a.p.mouse.move(*a.at(x0 + (x1 - x0) * k / 12, y0 + (y1 - y0) * k / 12)); a.w(20); seen.append(a.ev("JSON.parse(JSON.stringify((__rg.preview && __rg.preview.s || __rg.state).furn))"))
     a.p.mouse.up(); a.w(200); return seen
 
-@test('SP69', 'A bed dragged hard into a wall stops on its face, slides along it into the corner, and never shows inside it on the way; one undo')
+@test('FW01', 'A bed dragged hard into a wall stops on its face, slides along it into the corner, and never shows inside it on the way; one undo')
 def _(a):
     a.reset(ROOM + [F('b', 'bed_queen', 14, 8)]); seen = held_drag(a, [(19, 12), (0.3, 12), (0.3, 31.8)]); f = a.st('furn')['b']; a.shot('SP69'); red = in_wall(a)
     out = [rect(q['b']) for q in seen if not clear_of(q['b'])]; jumps = max(abs(p['b']['y'] - q['b']['y']) + abs(p['b']['x'] - q['b']['x']) for p, q in zip(seen, seen[1:])); a.key('Meta+z'); u = a.st('furn')['b']
     return near(f['x'], .5) and near(rect(f)[3], 31.5) and not out and not red and jumps < 4 and (u['x'], u['y']) == (14, 8), f'ends at {rect(f)}; shown in a wall {len(out)} times of {len(seen)}; biggest step {jumps:.1f} squares; undone to {u["x"], u["y"]}'
 
-@test('SP70', 'Dragged on through a wall, the piece follows only when the pointer is through; let go inside the wall it stands on a face; Esc puts it back')
+@test('FW02', 'Dragged on through a wall, the piece follows only when the pointer is through; let go inside the wall it stands on a face; Esc puts it back')
 def _(a):
     a.reset(ROOM + [W('m', (20, 0), (20, 32)), F('c', 'armchair', 8, 10)]); seen = held_drag(a, [(10, 12), (32, 12)]); xs = [q['c']['x'] for q in seen]; f = a.st('furn')['c']; w = 32 / 6
     cut = [x for x in xs if x + w > 19.5 + 1e-4 and x < 20.5 - 1e-4]; turns = sum(1 for p, q in zip(xs, xs[1:]) if q < p - 1e-6) - (xs[0] < 8)
     a.still(); a.p.mouse.move(*a.at(f['x'] + 2, 12)); a.p.mouse.down(); a.p.mouse.move(*a.at(39.9, 12), steps=8); a.p.keyboard.press('Escape'); a.w(150); a.p.mouse.up(); a.w(150); e = a.st('furn')['c']
     a.shot('SP70'); return f['x'] > 24 and not cut and turns <= 0 and e == f, f'x while dragged {xs[0]} to {xs[-1]}; in the wall {len(cut)} times; went backwards {max(0, turns)} times; after Esc {e["x"]}'
 
-@test('SP71', 'Beside a wall: arrow keys, R, the turning handle, typed sizes, a typed place and Back onto the wall all leave the piece clear of it')
+@test('FW03', 'Beside a wall: arrow keys, R, the turning handle, typed sizes, a typed place and Back onto the wall all leave the piece clear of it')
 def _(a):
     got = {}; a.reset(ROOM + [F('c', 'armchair', 2, 10)]); a.click(4, 12); [a.key('ArrowLeft') for _ in range(4)]; got['arrows'] = a.st('furn')['c']
     ok = near(got['arrows']['x'], .5) and got['arrows']['y'] == 10; a.key('ArrowRight'); ok = ok and a.st('furn')['c']['x'] > 1
@@ -724,7 +765,7 @@ def _(a):
     a.reset(ROOM + [F('b', 'block', 20, 14)]); a.click(24, 16); a.p.click('#sMoreSet'); a.w(400); x = a.p.locator('#fX'); x.fill('0'); x.press('Enter'); a.w(300); y = a.p.locator('#fY'); y.fill("13'6"); y.press('Enter'); a.w(300); got['place typed'] = q = a.st('furn')['b']; ok = ok and near(q['x'], .5) and near(rect(q)[3], 31.5); red += in_wall(a)
     a.shot('SP71'); return ok and not red, '; '.join(f'{k} {[round(v, 3) for v in rect(q)]} turned {q["rot"]}' for k, q in got.items()) + f'; {red}'
 
-@test('SP72', 'Put down from the panel: by a click and by dragging it onto a wall it stands on the face; with Enter it takes a place that is clear; where there is no room it stays in the hand')
+@test('FW04', 'Put down from the panel: by a click and by dragging it onto a wall it stands on the face; with Enter it takes a place that is clear; where there is no room it stays in the hand')
 def _(a):
     pick = lambda n: (a.key('p') if not a.p.locator('.shelf').is_visible() else None, a.w(500), a.p.locator('.shelf input').first.fill(n), a.w(350))
     a.reset(); pick('queen'); a.p.locator('.shelf .pc').first.click(); a.w(200); a.click(1, 14); f = list(a.st('furn').values()); a.key('Escape'); a.key('Escape')
@@ -735,7 +776,7 @@ def _(a):
     ok = len(f) == 1 and clear_of(f[0]) and near(f[0]['x'], .5) and len(g) == 1 and clear_of(g[0]) and near(rect(g[0])[3], 31.5) and len(h) == 1 and clear_of(h[0], .5, .5, 11.5, 14.5) and n0 == 0 and hand and 'wall' in say
     return ok, f'clicked {[rect(q) for q in f]}; dragged {[rect(q) for q in g]}; Enter {[rect(q) for q in h]}; a room 4 ft wide: {n0} pieces, still in hand {hand}, says "{say}"'
 
-@test('SP73', 'Copies and selections: pasted, doubled, moved, turned and mirrored beside a wall they stay clear of it and keep their distances')
+@test('FW05', 'Copies and selections: pasted, doubled, moved, turned and mirrored beside a wall they stay clear of it and keep their distances')
 def _(a):
     two = ROOM + [F('b', 'armchair', 6, 6), F('c', 'armchair', 14, 9)]; gap = lambda p, q: (round(abs(p['x'] - q['x']), 4), round(abs(p['y'] - q['y']), 4)); ok = True; got = []
     sel = lambda: (a.drag((3, 3), (22, 17)), a.w(150)); a.reset(two); sel(); a.key('Meta+c'); a.p.mouse.move(*a.at(39, 30), steps=4); a.w(80); a.key('Meta+v'); f = a.st('furn'); new = [q for k, q in f.items() if k not in 'bc']; ok = ok and len(new) == 2 and gap(*new) == (8, 3) and all(clear_of(q) for q in f.values()); got.append(('pasted', new and [rect(q)[2:] for q in new]))
@@ -744,7 +785,7 @@ def _(a):
     for k in ('r', 'Shift+X'): a.key(k); a.w(150); f = a.st('furn'); ok = ok and all(clear_of(q) for q in f.values()) and sorted(gap(f['b'], f['c'])) == [3, 8]; got.append((k, gap(f['b'], f['c'])))
     red = in_wall(a); a.shot('SP73'); return ok and not red, '; '.join(map(str, got)) + f'; {red}'
 
-@test('SP74', 'A wall dragged onto a piece, or made thicker beside it, pushes it to the face in the same step: one undo puts both back. A locked piece stays, and is red')
+@test('FW06', 'A wall dragged onto a piece, or made thicker beside it, pushes it to the face in the same step: one undo puts both back. A locked piece stays, and is red')
 def _(a):
     M = ROOM + [W('m', (20, 0), (20, 32)), F('c', 'armchair', 22, 10)]; a.reset(M); a.drag((20, 4), (25, 4)); w, f = a.st('walls')['m'], a.st('furn')['c']; a.shot('SP74'); r1 = in_wall(a); a.key('Meta+z'); w0, f0 = a.st('walls')['m'], a.st('furn')['c']
     a.reset(ROOM + [W('m', (20, 0), (20, 32)), F('c', 'armchair', 20.5, 10)]); a.click(20, 4); a.tool('wall'); a.knob('Thickness', ['ArrowUp'] * 4); t, g = a.st('walls')['m']['thick'], a.st('furn')['c']; r2 = in_wall(a)
@@ -752,7 +793,7 @@ def _(a):
     ok = w['x1'] == 25 and near(f['x'], 25.5) and not r1 and w0['x1'] == 20 and f0['x'] == 22 and t > 6 and near(g['x'], 20 + t / 12) and not r2 and k['x1'] == 25 and h['x'] == 22 and len(r3) == 1 and 'inside a wall' in r3[0]
     return ok, f'wall to {w["x1"]}, chair at {f["x"]}; undone to {w0["x1"]} and {f0["x"]}; {t} in thick, chair at {g["x"]}; locked: chair at {h["x"]}, {r3}'
 
-@test('SP75', 'Built into the wall: off by default, one switch on the card; on, the piece may stand in the wall and is no problem, after a reload and in its copy too; off, it comes out')
+@test('FW07', 'Built into the wall: off by default, one switch on the card; on, the piece may stand in the wall and is no problem, after a reload and in its copy too; off, it comes out')
 def _(a):
     a.reset(ROOM + [F('b', 'block', 14, 0.5)]); a.click(18, 2); a.w(200); sw = a.p.locator('.ctx').get_by_role('switch', name='Built into the wall'); off = sw.get_attribute('aria-checked'); sw.click(); a.w(250); on = a.p.locator('.ctx').get_by_role('switch', name='Built into the wall').get_attribute('aria-checked')
     a.drag((18, 2), (18, 0.6)); f = a.st('furn')['b']; r1 = in_wall(a); a.shot('SP75'); a.w(1500); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio'); a.w(900); g, r2 = a.st('furn')['b'], in_wall(a)
@@ -761,7 +802,7 @@ def _(a):
     ok = off == 'false' and on == 'true' and f['y'] < 0 and f.get('built') is True and not r1 and g == f and not r2 and len(cp) == 1 and cp[0].get('built') is True and near(h['y'], .5) and 'built' not in h and not r3 and u == f
     return ok, f'switch {off} then {on}; at y {f["y"]}, problems {r1}; reloaded {g["y"]}, {r2}; copy built {[q.get("built") for q in cp]}; off: y {h["y"]}; undone y {u["y"]}'
 
-@test('SP76', 'A drawing from before, with a sofa in a wall: it opens as it was, says so in red, and the sofa comes out to the face when it is next moved')
+@test('FW08', 'A drawing from before, with a sofa in a wall: it opens as it was, says so in red, and the sofa comes out to the face when it is next moved')
 def _(a):
     a.reset(ROOM + [F('so', 'sofa', 14, 10)]); a.w(1200)
     a.ev("""() => { const K = 'stroom.project.v2', p = JSON.parse(localStorage.getItem(K)), S = JSON.stringify(p), T = S.replace('"type":"sofa","x":14,"y":10', '"type":"sofa","x":14,"y":-1'); if (S === T) throw new Error('not found'); localStorage.setItem(K, T); localStorage.setItem('stroom.project.v2.at', `${Date.now() + 5}/older`); }""")

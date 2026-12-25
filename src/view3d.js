@@ -232,7 +232,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
   let S = style || loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
   let site = {}, kept = null, last = null, running = false, framed = false, eyeY = 0, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 }, near = null; const eyeV = new THREE.Vector3();
-  let ex = 0, exV = 0, exTarget = 0;
+  let ex = 0, exV = 0, exTarget = 0, shot = null;      // shot: a clip being filmed (below)
   const lineMats = [], toolMats = [];      // toolMats: the lines a tool shows, which stay while the building is drawn again
   let targets = [], extent = null;      // what can be pointed at, and how far the building reaches (feet)
   const hatchU = { value: 0 }, spU = { value: 4.2 };
@@ -264,8 +264,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     camera.left = -halfH * a; camera.right = halfH * a; camera.top = halfH; camera.bottom = -halfH; camera.updateProjectionMatrix();
   }
   function resize() {
-    const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+    const W = el.clientWidth, H = el.clientHeight, cv = renderer.domElement; if (!W || !H) return;
+    const [w, h] = shot?.size || [W, H], k = shot?.size ? Math.min(W / w, H / h) : 1;      // a clip has its own size, whatever the window's; it is shown whole, in the middle
+    renderer.setSize(w, h, false); Object.assign(cv.style, { width: w * k + 'px', height: h * k + 'px', position: shot?.size ? 'absolute' : '', left: shot?.size ? (W - w * k) / 2 + 'px' : '', top: shot?.size ? (H - h * k) / 2 + 'px' : '' });
     setWidths(); fitFrustum(w / h); inside.size(w / h);
   }
   // What leaves the drawing is let go only after the next picture, and only if it has not come back: a wall that did not change is the same solid again. Letting go of it at once made
@@ -650,8 +651,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   // adaptive quality: while the camera moves or the model is edited, drop to a light pass (no engraving, lower pixel ratio);
   // a moment after it stops, the full presentation quality returns. Geometry and analysis are never reduced.
   const applyQuality = () => {
-    const full = !moving; hatchU.value = full ? L0.F.hatch : 0; spU.value = 4.2 * (full ? PR : 1);
-    const want = full ? PR : 1; if (renderer.getPixelRatio() !== want) { renderer.setPixelRatio(want); resize(); }
+    const full = !moving; hatchU.value = full ? L0.F.hatch : 0; spU.value = 4.2 * (shot?.size ? shot.size[0] / 1440 : full ? PR : 1);
+    const want = full && !shot?.size ? PR : 1; if (renderer.getPixelRatio() !== want) { renderer.setPixelRatio(want); resize(); }
   };
   // (where a frame takes long, the moment is counted from when the last one was there: else it is over before the hand's next step is seen, and every step pays for the full picture)
   const calm = () => { const ms = shade.slow ? 220 - shade.since() : 0; if (ms > 0) { calmT = setTimeout(calm, ms); return; } moving = false; applyQuality(); };
@@ -660,6 +661,24 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   // whoever shows something over the view hears of a frame that differs from the one before it
   let seen = '', turn = 0; const rest = resting(scene, renderer.domElement), shade = shadeKept(renderer, scene, key);      // rest.js: a frame is drawn only when it differs from the last
   const told = () => { const k = `${turn}|${ex}|${moving}|${camera.zoom}|${lens().fov}|${lens().matrixWorld.elements.map((n) => n.toFixed(3))}|${el.clientWidth}x${el.clientHeight}`; if (k !== seen) { seen = k; api.onframe(renderer.domElement); } };
+  // ---- filming: one steady turn round something, always framed ----
+  // While a shot runs the camera is the shot's alone: the target stays out of it (layout keeps that at floor height, so a
+  // shot aimed through it would slide off anything that stands higher), and so do the pointer and the damping.
+  const filmed = (what) => {      // what to frame, as points in feet: stairs by id, a box [x0, y0, z0, x1, y1, z1], or 'all': everything drawn, without the land round it
+    if (what === 'all') { const b = new THREE.Box3(), P = []; scene.updateMatrixWorld(true); for (const g of [gFloor, gFurn, gWall]) g.traverse((m) => { if (!m.isMesh || m.geometry.isInstancedBufferGeometry) return; b.setFromObject(m); if (b.isEmpty()) return; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) P.push([x, y, z]); }); return P; }
+    if (what?.box) { const [a, b, c, d, e, f] = what.box, P = []; for (const x of [a, d]) for (const y of [b, e]) for (const z of [c, f]) P.push([x, y, z]); return P.flat().every(Number.isFinite) ? P : []; }
+    const ids = new Set([what].flat()), P = [], v = new THREE.Vector3(); scene.updateMatrixWorld(true);
+    gFloor.traverse((m) => { if (!m.isMesh || !(ids.has(m.userData.stair) || ids.has(m.userData.rail))) return; const q = m.geometry.attributes.position; for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i).applyMatrix4(m.matrixWorld); P.push([v.x, v.y, v.z]); } });
+    return P;
+  };
+  function aimShot(u) {
+    const { C, el, from, turn, fill, ext, d } = shot, az = from + turn * u, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el), [x0, x1, y0, y1] = ext, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    camera.position.set(C[0] + ca * mx - se * sa * my + ce * sa * d, C[1] + ce * my + se * d, C[2] - sa * mx - se * ca * my + ce * ca * d);
+    camera.up.set(0, 1, 0); camera.lookAt(camera.position.x - ce * sa, camera.position.y - se, camera.position.z - ce * ca);
+    camera.zoom = fill * Math.min((camera.right - camera.left) / Math.max(x1 - x0, 0.1), (camera.top - camera.bottom) / Math.max(y1 - y0, 0.1)); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+  }
+  const endShot = () => { if (!shot) return; const { was, done, size } = shot; shot = null; if (size) { applyQuality(); resize(); } camera.position.copy(was.p); camera.quaternion.copy(was.q); camera.zoom = was.z; if (was.v) camera.view = was.v; camera.updateProjectionMatrix(); controls.enabled = was.on; api.noAdapt = was.n; done?.(false); };
+
   function loop() {
     shade.then(); if (!running) return;
     // a lightly underdamped spring: the stack opens with a small settle, so it feels physical
@@ -675,7 +694,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
     if (fall) { const F = last[5].fall; fall.light(F.lit()); if (fall.move(F.now())) { turn++; F.moved?.(); } }
-    if (arrow) arrow.fit(); layout(); if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving); renderer.render(scene, c); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
+    if (arrow) arrow.fit(); layout();
+    if (shot) { if (shot.ms) shot.u = Math.min(1, (performance.now() - shot.t0) / shot.ms); aimShot(shot.ms ? shot.u * shot.u * (3 - 2 * shot.u) : shot.u); if (shot.ms && shot.u === 1) { const { done } = shot; shot.ms = 0; shot.done = null; done(true); } }
+    else if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving);
+    renderer.render(scene, c); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
   // Everything here is in inches, in the space of the level being edited: x right, y down the plan, z up from its floor. clientX and clientY are the pointer's.
@@ -752,10 +774,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // more: points (inches) that have to be in the picture as well
     frame: (more) => { if (kept) return; if (inside.on) { inside.again(); return; } aim = null; const was = extent; if (extent && Array.isArray(more) && more.length) { const x = more.map((p) => p[0] / 12), z = more.map((p) => p[1] / 12), y = more.map((p) => p[2] / 12 + toolY), on = !extent.bare && !extent.lot; extent = { x0: Math.min(...x, ...(on ? [extent.x0] : [])), x1: Math.max(...x, ...(on ? [extent.x1] : [])), z0: Math.min(...z, ...(on ? [extent.z0] : [])), z1: Math.max(...z, ...(on ? [extent.z1] : [])), top: Math.max(...y, on ? extent.top : 0, 1), lot: false, low: true }; } frameUp(true); extent = was; bump(); },
     show(s, A, cut, sel, G, ST) { turn++; if (shade.slow) bump(); resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
-    hide() { running = false; },
+    hide() { endShot(); running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
     face(P, n, room, high = 0) {
+      endShot();
       if (P) this.stand(false); if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; lockIso(iso); } return; }
       if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null;
       const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, Math.max(5, high / 2 - 2), (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
@@ -763,6 +786,27 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
       camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + Math.max(18, high * 1.1 + 4))); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
     },
+    // where the camera looks from now, in film()'s own degrees
+    from() { const p = camera.position, t = controls.target, x = p.x - t.x, y = p.y - t.y, z = p.z - t.z; return { from: Math.atan2(x, z) * 180 / Math.PI, tilt: Math.max(10, Math.min(80, Math.atan2(y, Math.hypot(x, z)) * 180 / Math.PI)) }; },
+    // film(what, { from, turn, tilt, fill, size }): degrees, how much of the picture it fills, and the picture's own size in pixels if not the window's. It is framed for the whole turn at once,
+    // so it neither leaves the picture nor grows and shrinks. play(seconds) eases in and out; at(0..1) draws one exact picture,
+    // for a recording made frame by frame; end() puts the camera back. null when there is nothing there to film
+    film(what, { from = -30, turn = 70, tilt = 40, fill = 0.8, size = null } = {}) {
+      if (inside.on) this.stand(false); if (!running || !framed || ![from, turn, tilt, fill].every(Number.isFinite) || !(tilt > 0 && tilt < 90) || !(fill > 0 && fill <= 1)) return null;
+      const P = filmed(what); if (!P.length) return null; endShot();
+      const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const q of P) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], q[i]); hi[i] = Math.max(hi[i], q[i]); }
+      const C = lo.map((v, i) => (v + hi[i]) / 2), rad = Math.PI / 180, el = tilt * rad, ext = [1e9, -1e9, 1e9, -1e9], n = Math.max(1, Math.ceil(Math.abs(turn)));
+      for (let k = 0; k <= n; k++) { const az = (from + turn * k / n) * rad, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el);
+        for (const q of P) { const x = q[0] - C[0], y = q[1] - C[1], z = q[2] - C[2], X = x * ca - z * sa, Y = y * ce - (x * sa + z * ca) * se; ext[0] = Math.min(ext[0], X); ext[1] = Math.max(ext[1], X); ext[2] = Math.min(ext[2], Y); ext[3] = Math.max(ext[3], Y); } }
+      const mine = shot = { C, el, from: from * rad, turn: turn * rad, fill, size, ext, u: 0, ms: 0, d: Math.max(reach * 3, camera.position.distanceTo(controls.target)), was: { p: camera.position.clone(), q: camera.quaternion.clone(), z: camera.zoom, v: camera.view && { ...camera.view }, on: controls.enabled, n: api.noAdapt } };
+      controls.enabled = false; camera.clearViewOffset(); clearTimeout(calmT); moving = false; applyQuality(); if (size) resize(); api.noAdapt = true; aim = null; aimShot(0); renderer.render(scene, camera);
+      return {
+        at(u) { if (shot !== mine) return false; mine.done?.(false); mine.done = null; mine.ms = 0; mine.u = Math.max(0, Math.min(1, u)); aimShot(mine.u); renderer.render(scene, camera); return true; },
+        play(seconds = 6) { if (shot !== mine) return Promise.resolve(false); mine.done?.(false); return new Promise((done) => { mine.done = done; mine.u = 0; mine.t0 = performance.now(); mine.ms = Math.max(1, seconds * 1000); }); },
+        end() { if (shot === mine) endShot(); },
+      };
+    },
+    canvas: renderer.domElement,
     style: () => S,
     look: () => L0,
     setStyle(next) { turn++; S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },
@@ -790,7 +834,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);
-      renderer.setPixelRatio(old); renderer.setSize(w, h, false); gTool.visible = true; moving = wasMoving; api.noAdapt = false; applyQuality(); setWidths();
+      renderer.setPixelRatio(old); renderer.setSize(w, h, false); gTool.visible = true; moving = wasMoving; api.noAdapt = !!shot; applyQuality(); setWidths();
       return c;
     },
   };
