@@ -1,5 +1,6 @@
 // Spatial Git: branches of ops. State at any step = replay. Editing the past forks.
 import { baseState, applyOp, rid } from './model.js';
+import { settleGrids } from './colgrid.js';
 import { shapeSentences } from './shapes.js';
 
 // v2: projects on a real site. A v1 project (the made-up test shell) is left where it is in storage, untouched;
@@ -13,8 +14,9 @@ export function newProject(shell, ops = []) {
 
 export const branch = (p) => p.branches[p.current];
 
-export function stateAt(p, n = p.head) {
-  const s = baseState(p.shell), ops = branch(p).ops;
+// up: the grids that come up from the level below (colgrid.js), there before this level's own first step
+export function stateAt(p, n = p.head, up = null) {
+  const s = baseState(p.shell), ops = branch(p).ops; if (up && Object.keys(up).length) { s.grids = structuredClone(up); settleGrids(s); }
   for (let i = 0; i < Math.min(n, ops.length); i++) applyOp(s, ops[i]);
   return s;
 }

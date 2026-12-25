@@ -17,7 +17,7 @@ state.columns[id] = { id, at: [x, y], turn, sec, h?, foot?, bears?: false, out? 
 state.beams[id]   = { id, role: 'beam' | 'joist' | 'lintel', a: { at, on? }, b: { at, on? }, over: [a, b], sec,
                       top?, drop?, row?: { w, s }, of?, seat?, use?, wide?, more?: { dead, live }, brace?, bears?: false, out?,
                       hang?: { k: 'rated', lb } | { k: 'bolts', n, d }, tie?: lb }
-state.grids[id]   = { id, at, turn?, flip?, u: [[key, x]...], v: [[key, y]...], bend?, fan?, slant?, col: sec, beam: sec, run: 'none' | 'u' | 'v' | 'both', off?: { id: 1 }, push?: { id: [dx, dy, turn] } }
+state.grids[id]   = { id, kind?: 'tri' | 'dia' | 'hex' | 'round', up?, twist?, squash?, at, turn?, flip?, u: [[key, x]...], v: [[key, y]...], bend?, fan?, slant?, col: sec, beam: sec, run: 'none' | 'u' | 'v' | 'both', off?: { id: 1 }, push?: { id: [dx, dy, turn] } }
 state.site.loads  = { snow?, wind?, open?: 'B' | 'C' | 'D', quake? }   on the lowest level, for the whole building
 sec  = { mat, grade, b, d, n? } wood · { mat: 'steel', grade, name } · { mat: 'concrete', grade, b, d, bars }
 out  = { k: 'wrap', t, mat } boards round it · { k: 'drawn', pts, mat } a drawn outline round it
@@ -40,7 +40,11 @@ Edits are the ops `addMember`, `setMember`, `delMember` and `editWall { bears }`
 - **A column stays itself.** Its id is made from the keys of its two lines, so its size stays when lines are added, pulled or taken out.
 - **Exceptions belong to the grid**: `off` for what was deleted, `push` for a column out of line. They turn, bend and mirror with it. A beam that is moved by itself leaves the grid, and a copy is never part of one.
 - **What cannot be is not taken**: lines or columns under 1 ft apart, a bend or fan at which lines would meet, more than 400 columns, a bend over 300 degrees.
-- Beams are straight between columns, on a bent line too.
+- **Patterns** share the same lines. Triangles and diagonals stand a column at every second crossing, a honeycomb leaves out the middles. In a round grid `u` are spokes in degrees and `v` rings by how far out; its inner rings have every second or fourth spoke, so that columns do not crowd. Where the pattern has no column a beam stops; where one was taken away the first runs on, and those of the other lines stop at it and rest on it.
+- **Levels above** (`up`): a level begins its replay with the grids that come up from below (`stateAt`), so its own steps are only what differs there. Nothing is copied or saved twice. Lines and shape are changed on the level the grid was drawn on.
+- **Pulled with those near**: each column goes along by `exp(-(distance / 1.8 bays)^2)`, kept in `push`.
+- **Size to carry** (`src/gridfit.js`): one size for all beams, then one for all columns, the least that holds by the loads counted on this level.
+- Beams are straight between columns, on a bent line too: a curved beam also twists, and that check is not built.
 
 ## By hand (tool Structure, key B)
 | To do | How |
@@ -135,5 +139,5 @@ A button for everybody, also with no beam drawn (key Y; `src/stand.js` finds it,
 - **Held against being pushed over** is a first look, see above.
 - ASCE 7 was read in its 2002 edition, the one that could be opened. Its snow, wind and earthquake maps are older than today's: type the numbers your town gives. **Newer editions pull harder at the corners of sloped roofs**: 3.0 instead of 2.6 on roofs of 20 to 27 degrees, 2.5 instead of 1.2 on steeper ones, on the smallest parts (FEMA fact sheet on ASCE 7-22, 2022, read). The rest of the new figures could not be read, so the old ones are used throughout, and there Stroom counts too little.
 - **Recalled, to verify**: the grades of steel, wood that shears over its bolts (NDS 3.4.3.3), and the steel bolt limits (AISC J3). A bolt in wet wood (0.7) too. Laminated veneer was read in a maker's sheet (Weyerhaeuser TJ-9005, March 2026). The steel institute's own site refuses automatic reading. Sawn wood, timber and glulam were read in the printed tables of NDS 2018. That showed one wrong number: glulam 24F bent over a support holds 1,450 lb a square inch, not 1,850, unless the stronger kind is asked for.
-- A grid belongs to one level: the level above does not follow it yet. Walls and joists do not follow its lines. No tapered, curved or sloped beams, no trusses, no unequal angles, no round drawn outsides.
+- No curved beams. Walls and joists do not follow its lines. No tapered, curved or sloped beams, no trusses, no unequal angles, no round drawn outsides.
 - IFC has no pockets cut in the walls for beam ends, and no bars as solids. A column with a stepped top is written in faces, not as a run of its section.

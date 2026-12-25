@@ -39,6 +39,8 @@ import { shapeTrouble, wordOf, shapeFoot, hangsOn, withCarried } from './shapes.
 import { leftBehind, withRoofs, outlinesOf as wallOutlines, straight, under, topOf, restarted, roofedOver } from './follow.js';
 import { middleOf } from './shapetool.js';
 import { RoofTool, isRoof } from './rooftool.js';
+import { comesUp } from './colgrid.js';
+import { fitGrid, fullest } from './gridfit.js';
 import { FrameTool, lintelFor, offerLintel } from './frametool.js';
 import { sideways } from './sideways.js';
 import { memberOf, isColumn, frameOf, workOut, workAll, firstOf, placeOf, nameOf as memberName, wordFor, CHECK, pct, needLintel, hasFrame } from './structure.js';
@@ -211,11 +213,13 @@ const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((
 // (the site compartment places the building; Level 1 says which way it faces), and every level reads them from there.
 const lvCache = new Map();
 const lvKey = (id) => lv.sourceOf(project, id);      // linked levels share one solved floor
+// the column grids that go on up into a level from the one below it (colgrid.js)
+const gridsUnder = (id) => { const at = project.levelOrder ? project.levelOrder.indexOf(lvKey(id)) : -1; if (at < 1) return {}; const b = project.levelOrder[at - 1]; return comesUp(levelState(b), b); };
 function levelState(id) {
-  const key = lvKey(id), st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(key);
+  const key = lvKey(id), st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(key), up = gridsUnder(id), rise = Object.keys(up).length ? JSON.stringify(up) : '';
   let s;
-  if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last) s = c.s;
-  else { s = hist.stateAt(st); lvCache.set(key, { b: b.id, head: st.head, n: b.ops.length, last, s }); }
+  if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last && c.rise === rise) s = c.s;
+  else { s = hist.stateAt(st, st.head, up); lvCache.set(key, { rise, b: b.id, head: st.head, n: b.ops.length, last, s }); }
   if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site }; }
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
@@ -2342,10 +2346,10 @@ function forkList() {
 const metricCache = new Map();
 function branchSummary(b) {
   if (b.id === L().current && L().head === b.ops.length && !preview) return A;      // the floor on screen is already worked out
-  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length + (ui.lens.code ? ':code' : '');
+  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length + (ui.lens.code ? ':code' : '') + JSON.stringify(gridsUnder(project.activeLevel));
   if (!metricCache.has(key)) {
     const p = { ...L(), current: b.id, head: b.ops.length };
-    metricCache.set(key, analyze(hist.stateAt(p), { code: ui.lens.code }));
+    metricCache.set(key, analyze(hist.stateAt(p, p.head, gridsUnder(project.activeLevel)), { code: ui.lens.code }));
   }
   return metricCache.get(key);
 }
@@ -2372,7 +2376,7 @@ function renderDiff() {
   const el = $('diff'); if (!el) return;
   const other = L().branches[compareWith];
   if (!other) { el.innerHTML = ''; return; }
-  el.innerHTML = hist.diffSentences(A, branchSummary(other), state, hist.stateAt({ ...L(), current: other.id, head: other.ops.length })).map((t) => `<li>${esc(t)}</li>`).join('');
+  el.innerHTML = hist.diffSentences(A, branchSummary(other), state, hist.stateAt({ ...L(), current: other.id, head: other.ops.length }, other.ops.length, gridsUnder(project.activeLevel))).map((t) => `<li>${esc(t)}</li>`).join('');
 }
 
 // ---------- timeline ----------
@@ -2593,7 +2597,7 @@ const api = {
   tryOp: (op) => { op = whole(op); const no = shapeTrouble(state, op, solidFor); if (no) return no; const s = cloneState(state); applyOp(s, stamp(op)); preview = { s, A }; soon(); return null; }, drop3: () => { if (!preview) return; preview = null; soon(); }, paintSoon: () => soon(true),
   // where a roof goes: on top of the walls of this level. rings: what they stand round, or their own outline where they stand round nothing
   roofSeat: () => { const L = Object.values(state.walls).filter((w) => w.kind !== 'guard').map((w) => topOf(state, w)).filter(Number.isFinite); return { z: L.length ? Math.max(...L) : curHeight() }; }, roofRings: () => { const L = A?.geo ? wallOutlines(state, A.geo) : []; return L.length ? L : (A?.geo ? lv.footprint(A.geo) : []).filter((r) => r.length > 2).map((r) => ({ ring: straight(r).map(([x, y]) => [x * CELL_IN, y * CELL_IN]) })); }, wallsUnder: (P) => (A?.geo ? under(wallOutlines(state, A.geo), P) : null), onSlab: (P, F) => { const c = middleOf(P), x = (F.o[0] + F.u[0] * c[0] + F.v[0] * c[1]) / CELL_IN, y = (F.o[1] + F.u[1] * c[0] + F.v[1] * c[1]) / CELL_IN; return Math.abs(F.o[2]) < 1 && !!A?.geo && lv.footprint(A.geo).some((r) => pointIn(r, x, y)); },
-  heights: (skip) => { const L = [[state.clearH, 'the top of the walls'], [curHeight(), 'the top of this storey']].filter(([z]) => z > 0); for (const sh of Object.values(state.shapes || {})) if (sh.id !== skip && !sh.hide && !sh.cut) { const f = shapeFoot(sh), n = sh.name || wordOf(sh); L.push([f.z1, `the top of the ${n}`], [f.z0, `the foot of the ${n}`]); } for (const w of Object.values(state.walls)) if (w.height) L.push([w.height, 'the top of a wall']); return L; }, openFrame: () => studio?.use('frame', true), openShape: () => studio?.use(isRoof(shapes.sh) ? 'roof' : 'shape', true), stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,
+  heights: (skip) => { const L = [[state.clearH, 'the top of the walls'], [curHeight(), 'the top of this storey']].filter(([z]) => z > 0); for (const sh of Object.values(state.shapes || {})) if (sh.id !== skip && !sh.hide && !sh.cut) { const f = shapeFoot(sh), n = sh.name || wordOf(sh); L.push([f.z1, `the top of the ${n}`], [f.z0, `the foot of the ${n}`]); } for (const w of Object.values(state.walls)) if (w.height) L.push([w.height, 'the top of a wall']); return L; }, gridFit: (g) => fitGrid(state, g, { above: aboveWork(true), air: placeOf(frameLevels(), risesOf()), lowest: curLevel() === 0 }, inMat), gridFull: (g) => fullest(state, g, workAll(frameLevels(), 1, risesOf())[curLevel()]), floorRings: () => (A?.geo ? lv.footprint(A.geo) : []), levelName_: (id) => lv.levelList(project).find((l) => l.id === id)?.name || 'the level below', openFrame: () => studio?.use('frame', true), openShape: () => studio?.use(isRoof(shapes.sh) ? 'roof' : 'shape', true), stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,
   own: (b) => { const g = ui.grip && px(ui.grip.at); return [{ x: b.x - 5, y: b.y - 5, w: b.w + 10, h: b.h + 10 }, ...(g ? [{ x: g[0] - 12, y: g[1] - 12, w: 24, h: 24 }] : []), ...(ui.texts || []).filter((t) => t.kind === 'dim').map((t) => ({ x: t.box[0] + view.ox, y: t.box[1] + view.oy, w: t.box[2] - t.box[0], h: t.box[3] - t.box[1] }))]; },
   near: (b, w, h) => { const on = new Set(selIds()); return seatRound({ view, px, sel: null, pieces: A.furn.filter((f) => !on.has(f.f.id) && !f.f.hide).map((f) => ({ id: f.f.id, r: f.draw })), corners: (p) => rectOf(p.r), names: (ui.texts || []).filter((t) => t.kind === 'room' && !t.off).map(({ box: [x0, y0, x1, y1] }) => [x0 / view.scale, y0 / view.scale, x1 / view.scale, y1 / view.scale]), lined_: () => [...A.geo.walls.entries()].filter(([id]) => !on.has(id)).map(([, g]) => ({ P: g.P, t: g.t })) }, null, b, w, h); },
 };

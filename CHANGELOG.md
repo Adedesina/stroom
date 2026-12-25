@@ -4,9 +4,13 @@
 - In **Structure**, a new thing to draw: **Grid**. Drag across the plan, corner to corner. Columns stand where the lines cross, and beams run between them: along, across, both ways or none.
 - Type how far apart, then Enter, or set the number of bays. Pull a line by its number or letter, or type how far it is from the line before. Add a line, or take one out.
 - Change its shape by hand: pull the diamond to **bend** it, a corner to **fan** it out, the ring to **turn** it. **Slant** is a knob. The columns and beams follow, and Straighten makes it straight.
-- Pull one column out of line and its beams follow. Delete one and the beam runs on to the next. Click the empty crossing and it is back.
+- Pull one column out of line and its beams follow. Delete one and a beam runs on to the next, with those of the other line resting on it. Click the empty crossing and it is back.
 - They are ordinary columns and beams, named by their lines ("Column B2"), so sizes, loads, Simulate and IFC work as before. **All alike** gives every column, or every beam, of a grid the same size. **Let it go** leaves each part by itself.
-- Beams run straight from column to column, on a bent line too. A grid belongs to one level.
+- **Patterns**: square, triangles, diagonal, honeycomb or round, changed with one press. A round grid has spokes and rings; pull it to twist it or make it an oval.
+- **Free forms**: pull a column and those near it come along.
+- **The levels above follow.** The same columns stand on every level above, and change with the grid below. A column can still be taken away on one level.
+- **It tells you what the shape costs**: its longest beam, and how full its fullest part is, in red when it is over its limit. **Size to carry** finds the least sizes that hold on this level. **Only inside the walls** takes away the columns outside.
+- Beams run straight from column to column, on a bent line too.
 
 ## 25 Dec 2026 · Simulate: will it stand?
 - A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
