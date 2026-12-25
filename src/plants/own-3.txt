@@ -2062,7 +2062,7 @@ Eucalyptus bigalerita|northern salmon gum, Adelaide River white gum|oval|oval|6|
 Eucalyptus brachyandra|tropical red box|multi|oval|3|E|green||brush|white|5-7|16|13|28|medium|grey|z11-12 native-au
 Eucalyptus brownii|Reid River box, Brown's box|round|lance|4|E|green||brush|white|11-2|33|26|55|medium|grey|z10-12 shade native-au
 Eucalyptus burdettiana|Burdett's gum, Burdett's mallee, Burdett gum|multi|lance|3|E|green||brush|green|8-11|10|10|13|medium|peeling|pot native-au z9-11
-Eucalyptus camaldulensis|river red gum, Murray red gum, red gum|open|lance|8|E|grey||ball|white|5-8|65|50|120|fast|peeling|shade water native-au z8-12
+Eucalyptus camaldulensis|river red gum, Murray red gum, red gum|open|lance|8|E|grey||ball|white|5-8|65|50|120|fast|peeling|shade water native-au z8-12 usda
 Eucalyptus camfieldii|Camfield's stringybark, heart-leaved stringybark|multi|heart|2|E|dark||brush|white|4-9|11|10|16|slow|brown|native-au z9-11
 Eucalyptus corrugata|rib-fruited mallee, rough-fruited mallee|multi|lance|4|E|green||brush|cream|9-1|16|14|28|medium|pale|native-au z9-11
 Eucalyptus croajingolensis|Gippsland peppermint, East Gippsland peppermint|round|lance|6|E|grey||brush|white|5-8|42|30|80|fast|brown|z8-10 native-au
@@ -2078,7 +2078,7 @@ Eucalyptus elaeophloia|Nunniong gum|multi|lance|5|E|dark||brush|white|6-9|18|14|
 Eucalyptus formanii|Forman's mallee, Die Hardy mallee, feather gum|round|linear|2.5|E|grey||brush|cream|8-10|20|16|33|medium|grey|shade native-au z9-11
 Eucalyptus fraxinoides|white ash, white mountain ash|oval|lance|6|E|green||brush|white|6-8|65|32|110|fast|white|z8-9 native-au
 Eucalyptus gillenii|Mount Gillen mallee, mallee red gum|multi|lance|4|E|grey||brush|white|11-3|14|12|22|medium|white|native-au z9-11
-Eucalyptus grandis|rose gum, flooded gum, grand eucalyptus|column|lance|6|E|dark||ball|white|10-2|100|45|160|fast|white|native-au z9-11
+Eucalyptus grandis|rose gum, flooded gum, grand eucalyptus|column|lance|6|E|dark||ball|white|10-2|100|45|160|fast|white|native-au z9-11 usda
 Eucalyptus griffithsii|Griffith's grey gum|multi|lance|4.5|E|green||brush|cream|3-6|18|14|28|medium|grey|native-au z9-11
 Eucalyptus imlayensis|Mount Imlay mallee|multi|lance|4|E|dark||brush|white|7-9|13|10|20|medium|green|z8-9 native-au
 Eucalyptus insularis|Twin Peak Island mallee|bush|linear|2.5|E|green||brush|white|2-5|9|10|14|slow|peeling|native-au z9-11
@@ -2106,7 +2106,7 @@ Eucalyptus pruinosa|silver box, silver-leaved box|open|heart|4|E|silver||brush|c
 Eucalyptus pumila|Pokolbin mallee|multi|lance|4|E|green||brush|white|8-11|12|11|20|medium|peeling|z8-10 native-au
 Eucalyptus recurva|Mongarlowe mallee, ice-age gum|multi|oval|1|E|dark||brush|white|7-9|6|6|10|slow|peeling|z7-9 native-au
 Eucalyptus redunca|black marlock|multi|lance|3.5|E|green||brush|cream|9-1|12|11|18|medium|peeling|native-au z9-11
-Eucalyptus robusta|swamp mahogany, beakpod eucalyptus, swamp messmate|round|lance|6|E|dark||ball|cream|9-12|60|40|100|fast|brown|shade water native-au z9-12
+Eucalyptus robusta|swamp mahogany, beakpod eucalyptus, swamp messmate|round|lance|6|E|dark||ball|cream|9-12|60|40|160|fast|brown|shade water native-au z9-12 usda
 Eucalyptus rugosa|Kingscote mallee|multi|lance|4|E|dark||brush|white|4-9|12|11|20|medium|peeling|native-au z9-11
 Eucalyptus salicola|salt gum, salt salmon gum|umbrella|linear|4|E|dark||brush|white|7-12|30|22|50|medium|white|shade native-au z9-11
 Eucalyptus saxatilis|Suggan Buggan mallee, Mount Wheeler mallee|multi|lance|5|E|green||brush|white|2-5|14|12|25|medium|white|z8-9 native-au
@@ -2812,10 +2812,10 @@ Francoa appendiculata var. sonchifolia|bridal wreath, maiden's wreath, Francoa s
 Frangula azorica|Azores buckthorn, sanguinho|multi|oval|5.5|D|green|yellow|star|green|4-6|16|13|30|medium|grey|native-eu z9-10
 Frangula betulifolia|birchleaf buckthorn, beechleaf frangula|multi|oval|4|D|green|yellow||||9|7|18|medium|grey|native-na z6-9
 Frangula californica subsp. tomentella|hoary coffeeberry, chaparral coffeeberry|bush|oval|2.5|E|silver|||||7|7|12|medium|grey|hedge screen native-na z7-10
-Frangula caroliniana|Carolina buckthorn, Indian cherry, yellow buckthorn, Rhamnus caroliniana|multi|oval|4|D|dark|orange||||15|12|30|medium|grey|native-na z5-9
+Frangula caroliniana|Carolina buckthorn, Indian cherry, yellow buckthorn, Rhamnus caroliniana|multi|oval|4|D|dark|orange||||15|12|30|medium|grey|native-na z5-9 usda
 Frangula crenata|Oriental buckthorn, chang ye dong lu|bush|toothed|3.5|D|green|yellow|ball|green|5-8|8|6|22|medium|brown|toxic medicinal native-as z7-9
 Frangula goudotiana|gusanero, rayado, trompo rhamnus, Rhamnus goudotiana|round|lance|5|E|dark||star|green|1-12|16|13|30|medium|brown|z9-11 native-sa
-Frangula purshiana|cascara buckthorn, cascara sagrada, chittam, Rhamnus purshiana|multi|oval|5|D|dark|yellow||||24|17|40|medium|grey|medicinal native-na z6-9
+Frangula purshiana|cascara buckthorn, cascara sagrada, chittam, Rhamnus purshiana|multi|oval|5|D|dark|yellow||||24|17|40|medium|grey|medicinal native-na z6-9 usda
 Frangula rubra|Sierra coffeeberry, red-stem coffeeberry, Rhamnus rubra, red buckthorn|bush|oval|1.75|D|green|yellow||||3.5|4|6|slow|red|native-na z6-9
 Frangula rupestris|rock buckthorn|sprawl|oval|1.3|D|green|yellow|ball|green|5-6|1.7|2.5|2.7|slow|brown|wall native-eu z6-8
 Frangula sphaerosperma|canjica, fruta-de-pombo, saguaraji-amarelo, Rhamnus sphaerosperma, West Indian buckthorn|round|lance|3|S|dark|yellow|star|green|11-3|16|13|30|medium|brown|z9-11 native-sa native-na
@@ -3540,7 +3540,7 @@ Glebionis coronaria|garland chrysanthemum, shungiku, chop suey greens, tong ho, 
 Glechoma grandis|kaki-doshi, Japanese ground ivy|mat|heart|1.2|S|green||lip|lavender|4-5|0.4|3|0.7|||groundcover shade medicinal native-as z4-9
 Glechoma longituba|Asian ground ivy, lian qian cao|mat|round|1|D|green||lip|lavender|4-5|0.35|2|0.6|||shade groundcover z5-9 native-as
 Gleditsia amorphoides|espina corona, coronillo, Argentine honey locust|spread|feathery|5|D|green||spike|green|3-5|32|32|55|medium|grey|native-sa z9-11
-Gleditsia aquatica|water locust, swamp locust|round|feathery|7|D|dark|yellow||||38|28|60|medium|grey|native-na z6-9
+Gleditsia aquatica|water locust, swamp locust|round|feathery|7|D|dark|yellow||||38|28|60|medium|grey|native-na z6-9 usda
 Gleditsia australis|southern small-fruited honey locust, xiao guo zao jia|round|twice|7|D|green|yellow|panicle|green|6-10|32|28|65|medium|grey|shade native-as z9-11
 Gleditsia caspica|Caspian locust|round|pinnate|9|D|green|yellow|spike|green|5-6|28|24|40|medium|grey|shade street native-as z6-9
 Gleditsia fera|South China honey locust, hua nan zao jia|round|pinnate|6|D|green|yellow|spike|green|4-5|35|28|100|medium|grey|shade medicinal native-as z9-11
@@ -3707,7 +3707,7 @@ Goodyera repens|creeping lady's tresses, lesser rattlesnake plantain, dwarf ratt
 Goodyera schlechtendaliana|miyama-uzura, Schlechtendal's jewel orchid|rosette|oval|1.5|E|variegated||spike|pink|8-9|0.5|0.4|0.6|slow||shade z6-9 native-as
 Goodyera tesselata|checkered rattlesnake plantain|rosette|oval|2|E|variegated||spike|white|7-8|0.6|0.4|0.8|slow||shade z3-6 native-na
 Gordonia fruticosa|santa rita, nandipa, juruvoca, Laplacea fruticosa|oval|lance|4|E|dark||cup|white|2-5|28|18|50|slow|grey|z9-11 native-sa native-na
-Gordonia lasianthus|loblolly bay, black laurel, tan bay, gordonia, holly bay|oval|lance|5|E|dark||cup|white|6-8|32|15|60|medium|dark|native-na z7-9
+Gordonia lasianthus|loblolly bay, black laurel, tan bay, gordonia, holly bay|oval|lance|5|E|dark||cup|white|6-8|32|15|60|medium|dark|native-na z7-9 usda
 Gorteria diffusa|beetle daisy, katoog, orange beetle daisy|mat|linear|1.5|S|green||daisy|orange|2-4|0.4|1|0.5|fast||pot native-af z9-11
 Gossia acmenoides|scrub ironwood, white myrtle|round|oval|2|E|dark||star|white|4-7|16|12|30|slow|peeling|native-au z9-11
 Gossia bidwillii|python tree, Austromyrtus bidwillii|round|oval|2|E|dark||star|white|5-7|20|13|38|slow|green|street screen native-au z9-11
@@ -3985,8 +3985,8 @@ Guadua velutina|velvet guadua, tarro of Veracruz|bamboo|blade|7|E|green|||||30|2
 Guadua weberbaueri|paca, bambu taboca, ipa bamboo, marona, taboca gigante|bamboo|blade|6|E|green|||||50|25|65|fast|green|z10-12 native-sa
 Guaiacum angustifolium|guayacan, Texas lignum-vitae, soapbush, Porlieria angustifolia|multi|feathery|1.5|E|dark||star|violet|3-9|9|7|18|slow|grey|native-na z8-10
 Guaiacum coulteri|guayacan, Mexican lignum vitae, arbol santo|multi|pinnate|2.5|S|dark||star|blue|4-8|10|10|21|slow|dark|street pot native-na z9-12
-Guaiacum officinale|lignum vitae, tree of life, guayacan, wood of life, gaiac, Commoner lignum vitae, Guaiac tree|round|pinnate|3|E|dark||star|blue|1-12|16|17|33|slow|peeling|street hedge medicinal native-na native-sa z10-12
-Guaiacum sanctum|holywood lignum-vitae, lignum vitae, roughbark lignum-vitae, holywood lignum vitae, Bahama lignum vitae, guayacan real, roughbark lignum vitae, holywood|round|pinnate|3|E|dark||star|blue|3-6|13|13|26|slow|peeling|street medicinal native-na z10-12
+Guaiacum officinale|lignum vitae, tree of life, guayacan, wood of life, gaiac, Commoner lignum vitae, Guaiac tree|round|pinnate|3|E|dark||star|blue|1-12|16|17|33|slow|peeling|street hedge medicinal native-na native-sa z10-12 usda
+Guaiacum sanctum|holywood lignum-vitae, lignum vitae, roughbark lignum-vitae, holywood lignum vitae, Bahama lignum vitae, guayacan real, roughbark lignum vitae, holywood|round|pinnate|3|E|dark||star|blue|3-6|13|13|30|slow|peeling|street medicinal native-na z10-12 usda
 Guapira discolor|blolly, beef tree, beeftree, longleaf blolly, beefwood, Rock Key devil's-claws|round|spoon|1.8|E|light|||||22|17|35|medium|grey|native-na z10-12
 Guapira noxia|caparrosa, maria-mole-do-cerrado, capa-rosa-do-campo|open|oval|4|D|green|yellow|panicle|green|8-10|11|9|23|slow|brown|z10-12 native-sa
 Guapira obtusata|broadleaf blolly, corcho, corcho prieto|round|spoon|2.8|E|green|||||18|14|32|medium|pale|native-na z10-12
@@ -5177,7 +5177,7 @@ Huperzia phlegmaria|common tassel fern, coarse tassel fern, Phlegmariurus phlegm
 Huperzia selago|fir clubmoss, northern firmoss|upright|needle|0.25|E|light|||||0.5|0.5|0.6|slow||shade groundcover z2-6 native-eu native-na native-as
 Huperzia serrata|toothed clubmoss, Chinese clubmoss, qian ceng ta|upright|lance|0.6|E|green|||||0.6|0.75|0.7|slow||shade groundcover medicinal z6-9 native-as
 Huperzia squarrosa|rock tassel fern, tassel fern, Phlegmariurus squarrosus|trail|needle|0.6|E|light|||||1.25|1.5|2|slow||indoor pot shade z10-12 native-as native-au
-Hura crepitans|sandbox tree, monkey pistol, possumwood, jabillo, javillo, monkey no-climb, assacu|spread|heart|8|D|green||spike|crimson|1-12|65|60|110|fast|brown|shade toxic native-na native-sa z10-12
+Hura crepitans|sandbox tree, monkey pistol, possumwood, jabillo, javillo, monkey no-climb, assacu|spread|heart|8|D|green||spike|crimson|1-12|65|60|110|fast|brown|shade toxic native-na native-sa z10-12 usda
 Hura polyandra|Mexican sandbox tree, jabillo, habillo, tronador|spread|heart|6|D|green||spike|crimson|2-6|50|45|85|fast|grey|shade toxic native-na z10-12
 Huynhia pulchra|prophet flower, Arnebia pulchra|clump|lance|5|D|green||trumpet|yellow|5-7|0.9|0.9|1.3|||wall native-as z4-7
 Hyacinthoides italica|Italian bluebell, Italian squill|bulb|strap|12|D|green||bell|violet|4-5|0.8|0.6|1|||shade lawn cutflower toxic native-eu z6-9
@@ -5294,7 +5294,7 @@ Hylotelephium ussuriense|Ussuri stonecrop|sprawl|round|1.7|D|purple||flat|red|8-
 Hylotelephium verticillatum|whorled stonecrop, Sedum verticillatum, mitsuba-benkeiso|clump|thick|3|D|green||flat|cream|8-9|1.5|1.25|2.25|||z4-8 native-as
 Hylotelephium viride|ao-benkei, green stonecrop|leafy|oval|2.5|D|green||flat|green|8-10|1|0.9|1.5|||shade native-as z5-8
 Hylotelephium viviparum|viviparous stonecrop, komochi-benkei|leafy|oval|2|D|light||flat|green|8-10|1.3|0.8|2|||native-as z5-8
-Hymenaea courbaril|West Indian locust, stinking toe, jatoba, guapinol, courbaril, algarrobo|round|oval|4|E|dark||panicle|white|3-7|55|50|90|slow|grey|edible shade native-na native-sa z10-12
+Hymenaea courbaril|West Indian locust, stinking toe, jatoba, guapinol, courbaril, algarrobo|round|oval|4|E|dark||panicle|white|3-7|55|50|90|slow|grey|edible shade native-na native-sa z10-12 usda
 Hymenaea martiana|jatobá-da-caatinga, jatobá-vermelho, jatobá-de-Martius|round|pinnate|4|S|dark||panicle|white|9-1|38|34|65|slow|grey|shade edible z10-12 native-sa
 Hymenaea stigonocarpa|jatoba do cerrado, savanna locust|round|oval|5|D|green||panicle|white|10-3|20|18|35|slow|dark|edible native-sa z10-12
 Hymenaea verrucosa|East African copal, Zanzibar copal, gum copal tree|round|oval|3.5|E|dark||panicle|white|10-3|45|40|75|medium|grey|shade native-af z10-12
@@ -5473,18 +5473,18 @@ Iguanura elegans|elegant iguanura, Kedah iguanura|clumppalm|frond|58|E|green||pa
 Iguanura polymorpha|variable iguanura, pinang burong|clumppalm|frond|28|E|green||panicle|cream|1-12|4|4|8|slow|green|pot native-as z11-12
 Iguanura tenuis|slender iguanura, Thai iguanura|clumppalm|frond|20|E|green||panicle|cream|1-12|3|3|5|slow|green|pot native-as z11-12
 Ilex ambigua|Carolina holly, sand holly|multi|oval|2.5|D|green|yellow||||13|9|20|slow|pale|native-na z7-9
-Ilex amelanchier|sarvis holly, swamp holly|multi|oval|2.5|D|green|yellow||||8|7|14|slow|grey|native-na z7-9
+Ilex amelanchier|sarvis holly, swamp holly|multi|oval|2.5|D|green|yellow||||8|7|14|slow|grey|native-na z7-9 usda
 Ilex anomala|kawa'u, 'aiea, Hawaiian holly, Hawai'i holly|round|oval|3.5|E|dark||panicle|white|3-10|20|14|35|slow|grey|z9-12
 Ilex arenicola|scrub holly, Florida scrub holly|multi|holly|2|E|lime|||||10|8|16|slow|pale|native-na z8-10
 Ilex argentina|palo de yerba, roble cimarrón, yerba del monte|round|oval|4|E|dark||star|white|10-12|26|18|50|slow|grey|z9-11 native-sa
 Ilex asprella|rough-leaved holly, plum-leaved holly, gang mei|bush|toothed|2|D|green|yellow|star|white|3-4|8|6|10|medium|dark|medicinal native-as z8-10
 Ilex brevicuspis|caúna-da-serra, voadeira, congonha-voadeira, orelha-de-mico|round|oval|2|E|dark||star|white|10-12|33|26|65|medium|grey|z9-11 native-sa
 Ilex canariensis|small-leaved Canary holly, acebiño, small-leaved holly|oval|oval|2.5|E|dark||star|white|4-5|18|12|30|slow|grey|screen hedge toxic native-eu z9-10
-Ilex cassine|dahoon holly, dahoon, cassina|oval|lance|3|E|green|||||24|12|38|medium|pale|street screen native-na z7-11
+Ilex cassine|dahoon holly, dahoon, cassina|oval|lance|3|E|green|||||24|12|38|medium|pale|street screen native-na z7-11 usda
 Ilex cerasifolia|congonha-do-campo, congonha-da-serra|round|oval|3|E|dark||star|white|9-12|14|11|26|slow|grey|z10-12 native-sa
 Ilex chinensis|Kashi holly, purple holly, Oriental holly, Ilex purpurea|oval|oval|4|E|dark||star|lavender|5-6|32|20|45|medium|grey|street screen toxic native-as z7-9
 Ilex collina|longstalk holly, hill holly|multi|oval|2.8|D|green|yellow||||10|9|14|slow|grey|native-na z5-7
-Ilex coriacea|large gallberry, sweet gallberry|multi|oval|2.5|E|dark|||||8|7|15|medium|grey|screen native-na z7-9
+Ilex coriacea|large gallberry, sweet gallberry|multi|oval|2.5|E|dark|||||8|7|15|medium|grey|screen native-na z7-9 usda
 Ilex curtissii|Curtiss' holly, Suwannee possumhaw|multi|oval|1.3|D|dark|yellow||||12|11|20|slow|pale|native-na z7-9
 Ilex cuthbertii|Cuthbert's holly|multi|oval|2|D|dark|yellow||||11|9|16|slow|pale|native-na z7-9
 Ilex cymosa|mensirah putih, timah-timah, marsh holly|round|oval|3.5|E|dark||ball|cream|3-6|32|22|65|medium|grey|water street native-as z11-12
@@ -5651,7 +5651,7 @@ Inga striata|ingá-banana, ingá-quatro-quinas, ingá listrado|round|pinnate|11|
 Inga subnuda|ingá-feijão, ingá-da-restinga, ingá-mirim da praia|round|pinnate|9|E|green||brush|white|10-2|22|24|40|fast|grey|shade edible z10-12 native-sa
 Inga thibaudiana|guaba chillillo, inga-cipo|spread|pinnate|11|E|dark||brush|white|1-12|35|32|70|fast|grey|edible shade native-na native-sa z10-12
 Inga uraguensis|ingá-feijão, inga colorado, ingaí, ingá-banana-do-Sul|spread|pinnate|9|E|green||brush|white|8-11|20|24|33|fast|grey|water shade edible z9-11 native-sa
-Inga vera|river koko, guaba, guaba nativa, ingá banana, cuje|spread|pinnate|9|E|green||brush|white|3-10|38|42|60|fast|grey|edible shade native-na native-sa z10-12
+Inga vera|river koko, guaba, guaba nativa, ingá banana, cuje|spread|pinnate|9|E|green||brush|white|3-10|38|42|60|fast|grey|edible shade native-na native-sa z10-12 usda
 Inga vera subsp. vera|guaba, river koko, guama, guabo de río, cuajiniquil, Inga spuria, pois doux|spread|pinnate|10|E|green||brush|white|1-12|38|45|65|fast|brown|shade edible water z10-12 native-na native-sa
 Inga virescens|ingá-verde, ingá-da-serra, ingazinho verde|round|pinnate|6|E|green||brush|white|8-11|20|22|33|fast|grey|shade z9-11 native-sa
 Inocarpus fagifer|Tahitian chestnut, Polynesian chestnut, mape, ivi, gayam|round|oval|10|E|dark||spike|cream|11-3|42|35|70|medium|brown|edible shade street native-as native-au z11-12
@@ -6094,7 +6094,7 @@ Juniperus angosturana|Mexican one-seed juniper|multi|scale|0.1|E|green|||||14|13
 Juniperus arizonica|Arizona juniper, redberry juniper|multi|scale|0.1|E|grey|||||13|12|22|slow|brown|native-na z7-9
 Juniperus ashei|Ashe juniper, mountain cedar, Texas cedar, blueberry juniper, Ashe's juniper, Mexican juniper|multi|scale|0.1|E|green|||||18|15|30|slow|brown|native-na screen z6-9
 Juniperus ashei var. ovata|Ozark white cedar, Ozark juniper|multi|scale|0.1|E|green|||||18|14|32|slow|brown|native-na screen z6-9
-Juniperus barbadensis|West Indian juniper, Bermuda-type cedar, Caribbean juniper, West Indies juniper|pyramid|scale|0.1|E|green|||||28|14|45|medium|brown|native-na screen z9-11
+Juniperus barbadensis|West Indian juniper, Bermuda-type cedar, Caribbean juniper, West Indies juniper|pyramid|scale|0.1|E|green|||||28|14|65|medium|brown|native-na screen z9-11 usda
 Juniperus barbadensis subsp. lucayana|Bahama juniper, Bahamian cedar, Cuban juniper, Juniperus lucayana|pyramid|scale|0.1|E|green|||||28|14|45|medium|brown|native-na screen z9-11
 Juniperus bermudiana|Bermuda cedar, Bermuda juniper|pyramid|scale|0.1|E|green|||||28|16|45|slow|brown|native-na screen hedge z9-11
 Juniperus blancoi|Blanco's juniper|pyramid|scale|0.1|E|green|||||22|13|40|medium|brown|native-na z7-9
@@ -6532,7 +6532,7 @@ Larix gmelinii var. japonica|Kurile larch, Kuril larch, Sakhalin larch|spire|nee
 Larix gmelinii var. olgensis|Olga Bay larch, Changbai larch, Larix olgensis|spire|needle|0.9|D|light|gold||||45|22|75|medium|brown|native-as z3-6
 Larix gmelinii var. principis-rupprechtii|Prince Rupprecht's larch, North China larch|spire|needle|1.2|D|light|gold||||45|22|75|fast|brown|native-as z4-7
 Larix griffithii|Sikkim larch, Himalayan larch, langtang larch, Larix griffithiana|weep|needle|1.3|D|light|gold||||35|22|60|medium|brown|native-as z7-9
-Larix lyallii|subalpine larch, alpine larch, Lyall's larch|spire|needle|1.2|D|light|gold||||20|10|45|slow|grey|native-na z2-5
+Larix lyallii|subalpine larch, alpine larch, Lyall's larch|spire|needle|1.2|D|light|gold||||20|10|45|slow|grey|native-na z2-5 usda
 Larix mastersiana|Masters' larch, Masters larch, Masters's larch|spire|needle|1|D|light|gold||||30|18|50|medium|grey|native-as z6-8
 Larix potaninii|Chinese larch, Sichuan larch|spire|needle|1|D|blue|gold||||35|20|65|medium|grey|native-as z5-7
 Larix potaninii var. chinensis|Qinling larch, Taibai larch, Larix chinensis|spire|needle|0.9|D|light|gold||||25|15|45|slow|grey|native-as z5-7
@@ -6890,9 +6890,9 @@ Leucaena diversifolia|wild tamarind, red leucaena, guaje rojo, guachillo, trébo
 Leucaena esculenta|red guaje, guaje rojo, huaxin|round|twice|13|D|green||globe|white|8-11|28|25|45|fast|grey|edible native-na z9-12
 Leucaena greggii|Gregg's leadtree|multi|twice|6|D|green||ball|yellow|4-7|10|8|15|medium|brown|native-na z7-10
 Leucaena lanceolata|guajillo, palo de zorrillo|multi|twice|8|D|green||ball|white|10-3|14|11|26|fast|brown|native-na z10-12
-Leucaena leucocephala|white leadtree, white popinac, ipil-ipil, guaje, subabul, jumbie bean, koa haole|multi|twice|8|E|grey||globe|white|1-12|22|18|45|fast|brown|hedge edible native-na z9-12
+Leucaena leucocephala|white leadtree, white popinac, ipil-ipil, guaje, subabul, jumbie bean, koa haole|multi|twice|8|E|grey||globe|white|1-12|22|18|45|fast|brown|hedge edible native-na z9-12 usda
 Leucaena pulverulenta|tepeguaje, great leadtree, Mexican leadtree|round|twice|8|S|green||ball|white|3-5|32|25|52|fast|grey|shade native-na z9-11
-Leucaena retusa|goldenball leadtree, littleleaf leadtree, wahoo tree|multi|twice|7|D|light||ball|yellow|4-10|14|11|23|medium|brown|native-na z7-10
+Leucaena retusa|goldenball leadtree, littleleaf leadtree, wahoo tree|multi|twice|7|D|light||ball|yellow|4-10|14|11|23|medium|brown|native-na z7-10 usda
 Leucaena trichodes|chapra, chamba leucaena, aromo leucaena, pela caballo, jumbie bean trichodes|open|twice|7|S|green|yellow|ball|cream|1-6|14|13|33|medium|grey|shade z10-12 native-sa native-na
 Leucanthemella linearis|mikoshigiku|leafy|cut|3.5|D|green||daisy|white|8-10|2|1|3|||water native-as z4-8
 Leucanthemopsis alpina|alpine moon daisy, alpine chrysanthemum|mat|oak|1|S|grey||daisy|white|6-8|0.4|0.6|0.5|||cutflower native-eu wall z4-7
@@ -8039,7 +8039,7 @@ Magnolia omeiensis|Emei parakmeria, e mei ni lan, Parakmeria omeiensis|round|ova
 Magnolia ovata|baguacu, pinha do brejo, Talauma ovata, pinheiro do brejo|round|oval|8|E|dark||cup|cream|4-6|42|28|70|medium|grey|water shade native-sa z9-11
 Magnolia pacifica|magnolia de Jalisco, almendro magnolia, corpus de Nayarit, Pacific magnolia of Mexico|oval|oval|6|E|dark||cup|white|5-8|38|24|80|medium|grey|shade z9-11 native-na
 Magnolia poasana|candelillo, magnolia de Poás, Poas magnolia|oval|oval|5|E|dark||cup|white|3-7|42|26|85|slow|grey|shade z9-11 native-na
-Magnolia portoricensis|jaguilla, Puerto Rico magnolia|column|round|6|E|dark||cup|white|4-10|32|16|65|slow|grey|native-na z10-11
+Magnolia portoricensis|jaguilla, Puerto Rico magnolia|column|round|6|E|dark||cup|white|4-10|32|16|77|slow|grey|native-na z10-11 usda
 Magnolia punduana|Khasi michelia, Michelia punduana|round|lance|5|E|dark||cup|white|11-3|33|23|50|medium|grey|screen native-as z9-10
 Magnolia rostrata|beaked magnolia|open|spoon|18|D|green||cup|white|6|30|22|45|medium|grey|native-as z8-9
 Magnolia schiedeana|cucharillo, Schiede's magnolia, corpus, magnolia laurel de Veracruz, palo de cacique|oval|oval|5|E|dark||cup|white|4-6|38|24|80|slow|grey|shade z8-10 native-na
@@ -8157,7 +8157,7 @@ Malva thuringiaca|garden tree mallow, Lavatera thuringiaca, tree lavatera|bush|m
 Malvastrum hispidum|hispid false mallow, yellow false mallow|leafy|toothed|1.5|D|green||star|yellow|6-9|0.7|0.7|1.3|||native-na z5-7
 Malvaviscus concinnus|quesito malvaviscus, papito de monte, malvavisco andino|bush|oval|5|E|dark||trumpet|red|1-12|7|6|13|fast|grey|shade z10-12 native-sa native-na
 Mammea africana|African mammee apple, African apricot, oboto, African mammyapple|round|oval|9|E|dark||star|white|11-4|50|35|85|slow|brown|edible native-af z11-12
-Mammea americana|mammee apple, mamey, St Domingo apricot, mamey de Santo Domingo, abrico|column|oval|7|E|dark||star|white|3-7|45|28|70|slow|dark|edible shade street native-na native-sa z10-12
+Mammea americana|mammee apple, mamey, St Domingo apricot, mamey de Santo Domingo, abrico|column|oval|7|E|dark||star|white|3-7|45|28|70|slow|dark|edible shade street native-na native-sa z10-12 usda
 Mammea siamensis|sarapi, saraphi, Siamese mammea|round|spoon|7|E|dark||star|white|12-3|25|20|45|slow|dark|street native-as z10-12
 Mammillaria albilanata|white woolled mammillaria|cactus|none|0|E|silver||cup|magenta|3-5|0.5|0.3|0.8|slow||pot indoor native-na z9-11
 Mammillaria backebergiana|Backeberg's mammillaria|cactus|none|0|E|green||cup|magenta|4-7|0.7|0.3|1|slow||pot indoor native-na z9-11
@@ -8227,7 +8227,7 @@ Manicaria saccifera|monkey cap palm, sleeve palm, bussu palm, temiche, troolie p
 Manihot carthagenensis|manihot, wild cassava, yuquilla|multi|lacemaple|7|D|green||panicle|green|5-9|11|8|22|fast|grey|native-na native-sa z10-12
 Manihot grahamii|hardy tapioca, Graham's manihot, tapioca tree|umbrella|lacemaple|9|D|green|yellow|panicle|yellow|6-9|13|12|20|fast|grey|shade native-sa z8-11
 Manihot pilosa|mandioca-brava, maniçoba-do-mato, wild manihot of the restinga, manihot-peluda|open|lacemaple|7|S|green||bell|green|9-2|11|9|20|fast|grey|z10-12 native-sa
-Manilkara bidentata|balata, bulletwood, ausubo, macaranduba, massaranduba|round|oval|6|E|dark||bell|white|1-12|45|35|75|slow|dark|shade street native-na native-sa z10-12
+Manilkara bidentata|balata, bulletwood, ausubo, macaranduba, massaranduba|round|oval|6|E|dark||bell|white|1-12|45|35|100|slow|dark|shade street native-na native-sa z10-12 usda
 Manilkara butugi|butugi, Ethiopian milkwood, highland milkberry|oval|oval|5|E|dark||star|cream|11-3|45|28|100|slow|dark|z9-11 native-af
 Manilkara chicle|chicle macho, crown gum, níspero de montaña chicle, zapote chico de montaña|oval|spoon|7|E|dark||star|white|4-8|50|38|100|slow|dark|edible shade z10-12 native-na
 Manilkara concolor|Zulu milkberry, zoeloemelkbessie|round|spoon|2|E|dark||star|yellow|9-12|18|16|40|slow|dark|edible z9-11 native-af
@@ -8756,7 +8756,7 @@ Metrodorea nigra|carrapateira, caputuna-preta, chupa-ferro, pitaguará, quebra-f
 Metrosideros angustifolia|lance-leaf myrtle, smalblad|bush|linear|3|E|green||brush|cream|5-8|9|8|18|medium|brown|water native-af z9-11
 Metrosideros diffusa|white rata, small white rata|vine|oval|0.6|E|dark||brush|white|9-12|8|4|30|slow|brown|wall native-au z9-10
 Metrosideros macropus|lehua mamo|oval|oval|2.8|E|green||brush|yellow|1-12|20|14|40|slow|grey|z10-12
-Metrosideros polymorpha|ohia lehua, 'ohi'a lehua, ohia, lehua, Hawaiian lehua|oval|oval|1.7|E|grey||brush|red|1-12|26|18|55|slow|peeling|z9-12
+Metrosideros polymorpha|ohia lehua, 'ohi'a lehua, ohia, lehua, Hawaiian lehua|oval|oval|1.7|E|grey||brush|red|1-12|26|18|65|slow|peeling|z9-12 usda
 Metrosideros polymorpha var. glaberrima|smooth-leaved ohia lehua, 'ohi'a lehua|oval|oval|2|E|dark||brush|red|1-12|26|18|55|slow|peeling|z9-12
 Metrosideros polymorpha var. macrophylla|large-leaved ohia lehua|oval|oval|3|E|dark||brush|red|1-12|28|18|55|slow|peeling|z10-12
 Metrosideros rugosa|lehua papa, rough-leaved ohia|bush|round|1.2|E|dark||brush|red|1-12|7|6|15|slow|grey|z10-12
@@ -9024,7 +9024,7 @@ Morina kokonorica|Koko Nor whorlflower, qing hai ci can|rosette|cut|5|D|green||s
 Morina longifolia|Himalayan whorlflower, whorlflower|rosette|linear|10|E|green||spike|pink|6-8|2.5|1.1|3|||native-as cutflower z6-8
 Morina nepalensis|Nepal whorlflower, Acanthocalyx nepalensis|rosette|linear|6|E|green||ball|pink|6-7|0.8|0.8|1.3|||native-as z6-8
 Morina persica|Persian whorlflower|rosette|holly|6|D|dark||spike|pink|6-7|2|1|3|||cutflower native-eu native-as z6-9
-Morinda citrifolia|noni, great morinda, Indian mulberry, cheese fruit, beach mulberry, mengkudu, nonu, Rotten cheesefruit|multi|oval|9|E|dark||globe|white|1-12|15|11|28|fast|grey|edible medicinal native-as native-au z10-12
+Morinda citrifolia|noni, great morinda, Indian mulberry, cheese fruit, beach mulberry, mengkudu, nonu, Rotten cheesefruit|multi|oval|9|E|dark||globe|white|1-12|15|11|28|fast|grey|edible medicinal native-as native-au z10-12 usda
 Morinda lucida|brimstone tree, oruwo, konkroma|round|oval|6|E|green||globe|white|1-12|28|20|55|medium|grey|medicinal native-af z10-12
 Moringa drouhardii|bottle moringa, elephant moringa, Madagascar moringa, maroserana|open|twice|16|D|green||panicle|cream|5-8|24|12|40|fast|pale|native-af z10-12
 Moringa oleifera|moringa, drumstick tree, horseradish tree, malunggay, ben oil tree, murungai, sahjan|open|twice|18|S|green||panicle|cream|1-12|22|15|35|fast|grey|edible medicinal native-as z9-12
@@ -9175,7 +9175,7 @@ Myoporum floribundum|slender myoporum, weeping boobialla|arch|linear|3|E|dark||s
 Myoporum insulare|boobialla, common boobialla, native juniper|round|lance|3|E|green||star|white|1-7|12|11|20|fast|dark|hedge screen native-au z9-11
 Myoporum laetum|ngaio, mousehole tree, ngaio tree|round|lance|4|E|dark||star|white|4-8|18|18|33|fast|dark|screen shade toxic native-au z9-11
 Myoporum montanum|western boobialla, water bush, native myrtle|bush|lance|3|E|green||star|white|1-9|8|7|15|fast|grey|screen native-au z9-11
-Myoporum sandwicense|naio, bastard sandalwood, false sandalwood|multi|lance|4|E|light||star|white|1-12|12|11|28|medium|dark|hedge screen z10-12
+Myoporum sandwicense|naio, bastard sandalwood, false sandalwood|multi|lance|4|E|light||star|white|1-12|12|11|28|medium|dark|hedge screen z10-12 usda
 Myoporum stellatum|Ewa naio, starry-haired naio|mound|lance|1.5|E|green||star|pink|1-12|2.5|5|5|fast|brown|groundcover hedge z10-12
 Myosotis alpestris|alpine forget-me-not|clump|lance|1.5|D|green||star|blue|4-7|0.6|0.6|0.7|||wall native-eu native-na z4-8
 Myosotis arvensis|field forget-me-not, common forget-me-not|leafy|lance|2|D|grey||star|blue|4-9|0.9|0.7|1.6|||native-eu native-as z4-8
@@ -9232,13 +9232,13 @@ Myrciaria tenella|cambuí, camboim, cambuizinho, camboinzinho, murta-do-campo|ro
 Myrciaria vexator|blue grape, false jaboticaba, blue jaboticaba|multi|lance|3.5|E|dark||star|white|3-6|13|11|25|slow|brown|edible native-na native-sa z10-12
 Myrialepis paradoxa|rotan kertong, kertung cane, scaly fruited rattan|vine|frond|110|E|green||panicle|green|1-12|40|13|80|fast|green|native-as z11-12
 Myrianthus arboreus|giant yellow mulberry, bush pineapple|spread|hand|24|E|dark||head|yellow|1-4|28|28|50|medium|grey|edible native-af z10-12
-Myrica californica|Pacific wax myrtle, California wax myrtle, California bayberry, Morella californica|multi|lance|3.5|E|dark|||||18|14|32|fast|grey|hedge screen native-na z7-10
+Myrica californica|Pacific wax myrtle, California wax myrtle, California bayberry, Morella californica|multi|lance|3.5|E|dark|||||18|14|32|fast|grey|hedge screen native-na z7-10 usda
 Myrica caroliniensis|southern bayberry, evergreen bayberry, swamp candleberry|bush|spoon|3|S|dark|||||7|7|11|medium|grey|z6-9 native-na water
 Myrica cordifolia|waxberry, dune waxberry, wasbessie, Morella cordifolia|sprawl|heart|0.4|E|dark|||||3|7|6|medium|brown|groundcover hedge native-af z9-11
 Myrica esculenta|box myrtle, kaphal, Morella esculenta|round|lance|3.7|E|dark||catkin|red|8-11|25|20|50|slow|grey|edible shade native-as z8-10
 Myrica faya|fire tree, faya bush, candleberry tree, faya, Morella faya|round|lance|3.5|E|dark||catkin|green|3-4|18|15|28|medium|grey|native-af native-eu z8-10
 Myrica gale|sweet gale, bog myrtle, sweetgale, meadow fern|bush|spoon|2|D|blue||catkin|orange|4-5|3|3.5|5|slow|dark|z2-7 native-na native-eu water herb
-Myrica inodora|odorless bayberry, scentless wax myrtle, scentless bayberry|multi|spoon|3|E|dark|||||13|9|20|medium|pale|native-na z8-9
+Myrica inodora|odorless bayberry, scentless wax myrtle, scentless bayberry|multi|spoon|3|E|dark|||||13|9|20|medium|pale|native-na z8-9 usda
 Myrica nana|dwarf Yunnan bayberry, ai yang mei, Morella nana|bush|toothed|1.7|E|dark||catkin|yellow|2-3|3|3.5|7|slow|brown|edible hedge pot native-as z8-10
 Myrica parvifolia|laurel de cera, laurel hojipequeño, olivo de cera pequeño, Morella parvifolia|bush|oval|1.2|E|dark||catkin|green|1-12|6|5|13|medium|grey|hedge z8-10 native-sa
 Myrica pubescens|laurel de cera, olivo de cera, laurel hojiancho, wax laurel of the Andes, pujín laurel, Morella pubescens|bush|lance|3.5|E|green||catkin|green|1-12|12|10|30|medium|grey|hedge medicinal herb z9-11 native-na native-sa
@@ -9754,7 +9754,7 @@ Nothofagus truncata|hard beech, tawhairaunui|oval|toothed|1.3|E|green|||||35|25|
 Notholirion bulbuliferum|Himalayan notholirion|leafy|linear|12|D|green||spike|lavender|7-8|3.5|0.9|5|||toxic native-as z7-9
 Notholirion macrophyllum|large-leaved notholirion, da ye jia bai he|bulb|strap|8|D|green||trumpet|lavender|6-7|1|0.5|1.5|||pot toxic native-as z7-9
 Notholirion thomsonianum|rosy Himalayan lily, Thomson's notholirion|leafy|linear|14|D|green||spike|pink|4|2.6|0.9|3.3|||toxic native-as z7-9
-Notholithocarpus densiflorus|tanoak, tanbark oak, Lithocarpus densiflorus|oval|toothed|4|E|grey||catkin|cream|6-8|45|30|85|medium|grey|shade native-na z7-9
+Notholithocarpus densiflorus|tanoak, tanbark oak, Lithocarpus densiflorus|oval|toothed|4|E|grey||catkin|cream|6-8|45|30|125|medium|grey|shade native-na z7-9 usda
 Nothoscordum bivalve|crowpoison, false garlic, Texas false garlic|bulb|linear|8|D|green||star|cream|3-5|0.8|0.5|1.2|||pot groundcover native-sa native-na z6-10
 Nothoscordum dialystemon|yellow starflower, Ipheion dialystemon|bulb|linear|8|D|green||star|yellow|3-4|0.4|0.5|0.5|||pot groundcover native-sa z7-10
 Nothotsuga longibracteata|bristlecone hemlock, long-bract hemlock, Tsuga longibracteata|spire|needle|1.2|E|green|||||30|20|55|slow|grey|native-as z7-9
@@ -9809,8 +9809,8 @@ Nymphoides hydrophyllum|crested floating heart, white water snowflake, Nymphoide
 Nymphoides indica|water snowflake, white snowflake, banana plant|float|pad|6|D|green||star|white|6-10|0.25|4|0.35|fast||water native-as native-au native-af z9-12
 Nymphoides peltata|fringed water lily, yellow floating heart, water fringe|float|pad|3|D|green||star|yellow|6-9|0.25|4|0.35|fast||water native-eu native-as z5-10
 Nypa fruticans|nipa palm, mangrove palm, attap palm, Nypa palm|clumppalm|frond|230|E|green||head|orange|1-12|20|28|28|medium|brown|water edible native-as native-au z10-12
-Nyssa aquatica|water tupelo, cotton gum, tupelo gum|oval|oval|7|D|green|purple||||55|30|90|medium|grey|native-na z6-9
-Nyssa biflora|swamp tupelo, swamp black gum, bear tupelo|pyramid|oval|3|D|green|red||||45|25|80|medium|dark|shade native-na z6-9
+Nyssa aquatica|water tupelo, cotton gum, tupelo gum|oval|oval|7|D|green|purple||||55|30|100|medium|grey|native-na z6-9 usda
+Nyssa biflora|swamp tupelo, swamp black gum, bear tupelo|pyramid|oval|3|D|green|red||||45|25|115|medium|dark|shade native-na z6-9 usda
 Obetia tenax|rock tree nettle, mountain nettle, bergbrandnetel|open|toothed|5|D|green|yellow|panicle|cream|8-10|10|9|20|fast|grey|z9-11 native-af
 Obolaria virginica|Virginia pennywort, pennywort gentian|clump|round|0.6|D|purple||star|lavender|3-5|0.35|0.25|0.5|||shade z6-8 native-na
 Obregonia denegrii|artichoke cactus, obregonita|rosette|thick|0.6|E|green||cup|white|5-8|0.2|0.4|0.3|slow||pot indoor native-na z9-11
@@ -9852,7 +9852,7 @@ Ocotea diospyrifolia|canela-louro, laurel ayuí-ne, canela-amarela, laurel amari
 Ocotea foetens|stinkwood, til, tilo|oval|oval|4.5|E|dark||panicle|cream|5-8|30|25|60|slow|brown|shade native-af z9-11
 Ocotea kenyensis|Transvaal stinkwood, bastard stinkwood, transvaalstinkhout|round|oval|4|E|dark||panicle|cream|10-3|32|24|80|slow|dark|shade z9-11 native-af
 Ocotea lancifolia|canela-sabão, canela-pilosa, canelinha-do-campo|round|lance|3|E|silver||panicle|cream|9-12|14|11|26|medium|brown|z10-12 native-sa
-Ocotea leucoxylon|laurel geo, sweetwood, jigua amarillo, loblolly sweetwood, laurier piment|round|oval|6|E|dark||panicle|cream|3-9|28|20|50|medium|grey|z10-12 native-na native-sa
+Ocotea leucoxylon|laurel geo, sweetwood, jigua amarillo, loblolly sweetwood, laurier piment|round|oval|6|E|dark||panicle|cream|3-9|28|20|70|medium|grey|z10-12 native-na native-sa usda
 Ocotea macropoda|laurel, laurel oreja de mula, laurel baboso|round|oval|7|E|dark||panicle|cream|1-12|28|20|50|medium|grey|z9-11 native-sa native-na
 Ocotea odorifera|canela-sassafrás, sassafrás-brasileiro, Brazilian sassafras, canela-cheirosa, Ocotea pretiosa|round|lance|5|E|dark||panicle|white|8-10|38|30|75|slow|brown|shade medicinal z9-11 native-sa
 Ocotea porosa|imbuia, Brazilian walnut, imbuya, Phoebe porosa|round|lance|3|E|dark||panicle|yellow|4-6|38|38|75|slow|brown|shade native-sa z9-11
@@ -9962,7 +9962,7 @@ Olinia rochetiana|highland hard pear, beat, noleh, orange bark olinia|round|oval
 Olinia ventosa|hard pear, hardepeer, umnonono|round|oval|2|E|dark||panicle|white|7-12|22|18|60|fast|pale|hedge screen shade z9-11 native-af
 Olmeca recta|jimbilla, Olmec bamboo|bamboo|blade|9|E|green|||||26|20|42|fast|green|native-na z10-12
 Olmeca reflexa|open clumping bamboo of Veracruz, jimba, fleshy fruited Mexican bamboo|bamboo|blade|8|E|green|||||26|18|42|fast|green|native-na z10-11
-Olneya tesota|desert ironwood, tesota, palo fierro|spread|pinnate|2|E|grey||pea|lavender|5-6|22|24|33|slow|grey|shade native-na z9-11
+Olneya tesota|desert ironwood, tesota, palo fierro|spread|pinnate|2|E|grey||pea|lavender|5-6|22|24|33|slow|grey|shade native-na z9-11 usda
 Oloptum miliaceum|smilo grass, ricegrass, Piptatherum miliaceum, Oryzopsis miliacea|fountain|blade|14|E|green||plume|cream|4-10|3.5|2.5|5|||native-eu native-af z7-10
 Olsynium douglasii|grass widow, purple-eyed grass, Sisyrinchium douglasii, Douglas' grasswidow, purple-eyed grass-widow, inflated grass widows, inflated grasswidow, Douglas grass widows|clump|blade|9|D|green||bell|magenta|2-4|0.8|0.5|1.1|||native-na wall z5-8
 Olsynium filifolium|pale maiden|clump|needle|7|D|green||bell|white|4-6|0.6|0.4|0.8|||native-sa wall z7-9
@@ -11155,7 +11155,7 @@ Perkinsiodendron macgregorii|Chinese silverbell, Halesia macgregorii|oval|oval|3
 Peronema canescens|sungkai, jati sabrang, sukai|column|pinnate|22|S|green||panicle|white|3-9|42|22|75|fast|pale|street hedge medicinal native-as z11-12
 Perrottetia sandwicensis|olomea, Hawaiian perrottetia|multi|toothed|4|E|light||panicle|green|1-12|12|9|18|medium|brown|z10-12
 Persea barbujana|barbusano, Canary laurel, Apollonias barbujana|round|oval|3.5|E|dark||panicle|cream|2-5|26|22|50|slow|dark|shade native-af z9-11
-Persea borbonia|red bay, redbay, sweet bay of Florida, scrubby bay|round|lance|4|E|dark|||||32|26|55|medium|dark|shade native-na z7-11
+Persea borbonia|red bay, redbay, sweet bay of Florida, scrubby bay|round|lance|4|E|dark|||||32|26|70|medium|dark|shade native-na z7-11 usda
 Persea caerulea|aguacatillo, curo, pallta moena|round|oval|6|E|blue||panicle|cream|1-5|32|28|60|medium|grey|shade z10-12 native-na native-sa
 Persea cordata|abacateiro-do-mato, canela-rosa, pau-andrade-da-serra|round|heart|5|E|bronze||panicle|cream|1-4|18|14|33|medium|brown|z9-11 native-sa
 Persea indica|vinhatico, Madeira mahogany, viñátigo|round|lance|6|E|green||panicle|cream|4-9|34|30|55|medium|grey|shade native-af z9-11
@@ -11222,7 +11222,7 @@ Petasites rubellus|small Manchurian butterbur, reddish butterbur|mat|heart|3|D|g
 Petasites spurius|woolly butterbur, sand butterbur|petiole|arrow|9|D|silver||spike|cream|4-5|1|3|1.5|||water groundcover native-eu native-as z4-8
 Petersianthus macrocarpus|essia, abale, wudi|round|spoon|7|D|green|red|panicle|white|1-3|55|40|110|medium|grey|native-af z11-12
 Petersianthus quadrialatus|toog, Philippine rosewood, kapullan|round|spoon|5|D|green|red|panicle|pink|3-5|70|50|150|fast|brown|shade native-as z11-12
-Petitia domingensis|capa blanco, fiddlewood, bastard stopper, roble guayo|round|oval|6|E|green||flat|cream|4-9|32|24|60|medium|brown|street native-na z10-12
+Petitia domingensis|capa blanco, fiddlewood, bastard stopper, roble guayo|round|oval|6|E|green||flat|cream|4-9|32|24|60|medium|brown|street native-na z10-12 usda
 Petiveria alliacea|guinea hen weed, anamu, garlicweed, mucura, tipi|leafy|oval|4|E|green||spike|white|1-12|2.3|1.5|4|||medicinal native-na native-sa z9-12
 Petraeovitex bambusetorum|nong nooch vine, iron vine, wild wolfiana|vine|three|6|E|green||panicle|yellow|1-12|10|6|18|medium|brown|wall pot native-as z10-12
 Petrocallis pyrenaica|rock beauty, Pyrenean whitlowgrass|cushion|cut|0.2|E|grey||star|pink|5-7|0.15|0.5|0.25|slow||wall pot native-eu z4-7
@@ -11800,19 +11800,19 @@ Pinus brachyptera|southwestern ponderosa pine, Pinus ponderosa var. brachyptera|
 Pinus brutia|Turkish pine, Calabrian pine, East Mediterranean pine, Afghan pine, Eldarian pine, Pitsundian pine|pine|bundle|5|E|green|||||45|30|85|fast|red|shade native-as native-eu z7-10
 Pinus brutia var. eldarica|Afghan pine, Eldarica pine, Mondell pine, Pinus eldarica, Quetta pine|pine|bundle|4.5|E|green|||||40|22|65|fast|brown|screen native-as z6-9
 Pinus brutia var. pityusa|Pitsunda pine, Pityusa pine, Pinus pityusa|pine|bundle|5|E|green|||||42|28|75|medium|brown|native-as native-eu z7-9
-Pinus californiarum|California singleleaf pinyon, southern California pinyon|pine|bundle|1.7|E|green|||||14|14|28|slow|brown|edible native-na z7-9
-Pinus canariensis|Canary Island pine, Canary pine, Canary Islands pine|spire|bundle|9.5|E|green|||||60|25|95|fast|red|street screen native-af z9-11
+Pinus californiarum|California singleleaf pinyon, southern California pinyon|pine|bundle|1.7|E|green|||||14|14|50|slow|brown|edible native-na z7-9 usda
+Pinus canariensis|Canary Island pine, Canary pine, Canary Islands pine|spire|bundle|9.5|E|green|||||60|25|95|fast|red|street screen native-af z9-11 usda
 Pinus caribaea|Caribbean pine, Cuban pine, pitch pine, pino macho|pine|bundle|8.5|E|green|||||60|30|95|fast|red|shade native-na z10-12
 Pinus caribaea var. bahamensis|Bahamian pine, Caicos pine, Bahamas pine|pine|bundle|7.5|E|green|||||45|24|75|medium|red|native-na z10-12
 Pinus caribaea var. hondurensis|Honduras pine, Honduran pine, Honduras Caribbean pine, Pinus hondurensis|pine|bundle|9|E|green|||||65|32|110|fast|red|shade native-na z10-12
-Pinus cembroides|Mexican pinyon, Mexican stone pine, Mexican nut pine, pino piñonero|pine|bundle|1.7|E|green|||||16|16|35|slow|dark|edible native-na z7-10
+Pinus cembroides|Mexican pinyon, Mexican stone pine, Mexican nut pine, pino piñonero|pine|bundle|1.7|E|green|||||16|16|35|slow|dark|edible native-na z7-10 usda
 Pinus cembroides subsp. orizabensis|Orizaba pinyon, Pinus orizabensis|pine|bundle|1.7|E|blue|||||16|15|32|slow|dark|edible native-na z8-10
 Pinus chiapensis|Chiapas white pine, Chiapas pine|pine|bundle|4.5|E|green|||||45|28|80|fast|grey|native-na z9-11
-Pinus clausa|sand pine, scrub pine, Florida spruce pine|open|bundle|3|E|green|||||30|20|55|medium|brown|native-na z8-10
+Pinus clausa|sand pine, scrub pine, Florida spruce pine|open|bundle|3|E|green|||||30|20|80|medium|brown|native-na z8-10 usda
 Pinus contorta var. latifolia|lodgepole pine, Rocky Mountain lodgepole pine|pine|bundle|2.3|E|green|||||45|15|80|medium|brown|screen native-na z4-7
 Pinus contorta var. murrayana|Sierra lodgepole pine, tamarack pine|pine|bundle|2.2|E|green|||||45|16|85|medium|brown|native-na z5-7
 Pinus cooperi|Cooper's pine, Cooper pine|pine|bundle|3.5|E|green|||||42|28|75|medium|brown|native-na z8-9
-Pinus coulteri|Coulter pine, big-cone pine, bigcone pine|pine|bundle|10|E|grey|||||45|32|80|medium|dark|shade native-na z7-10
+Pinus coulteri|Coulter pine, big-cone pine, bigcone pine|pine|bundle|10|E|grey|||||45|32|80|medium|dark|shade native-na z7-10 usda
 Pinus cubensis|Cuban pine, Sierra Maestra pine|pine|bundle|5|E|green|||||48|28|80|medium|grey|native-na z10-12
 Pinus culminicola|Potosi pinyon, Cerro Potosí pinyon, Potosi pinyon pine|bush|bundle|1.5|E|blue|||||6|8|14|slow|grey|native-na z6-9
 Pinus dalatensis|Vietnamese white pine, Dalat pine, Dalat White Pine|pine|bundle|3|E|green|||||35|25|60|medium|grey|native-as z9-11
@@ -11820,13 +11820,13 @@ Pinus densata|Gaoshan pine, Sikang pine, high mountain pine|pine|bundle|4.5|E|da
 Pinus devoniana|Michoacan pine, Pinus michoacana, pino lacio|open|bundle|13|E|green|||||45|32|80|medium|dark|native-na z8-10
 Pinus discolor|border pinyon, Pinus cembroides var. bicolor|pine|bundle|1.4|E|blue|||||16|14|30|slow|grey|edible native-na z7-10
 Pinus durangensis|Durango pine|pine|bundle|7|E|green|||||48|28|85|medium|brown|native-na z8-9
-Pinus echinata|shortleaf pine, southern yellow pine, short-leaf pine|pine|bundle|3.8|E|green|||||60|28|95|medium|red|screen native-na z6-9
-Pinus elliottii|slash pine, swamp pine, Florida slash pine, Honduras pine|pine|bundle|9|E|green|||||70|32|100|fast|brown|shade native-na z7-10
+Pinus echinata|shortleaf pine, southern yellow pine, short-leaf pine|pine|bundle|3.8|E|green|||||60|28|95|medium|red|screen native-na z6-9 usda
+Pinus elliottii|slash pine, swamp pine, Florida slash pine, Honduras pine|pine|bundle|9|E|green|||||70|32|100|fast|brown|shade native-na z7-10 usda
 Pinus elliottii var. densa|South Florida slash pine, Dade County pine, Florida slash pine|pine|bundle|9.5|E|green|||||50|30|85|medium|brown|native-na z9-11
 Pinus engelmannii|Apache pine, Arizona longleaf pine, Engelmann pine|pine|bundle|13|E|green|||||45|30|75|medium|brown|native-na z7-10
 Pinus fenzeliana|Hainan white pine, Fenzel's pine, Guangdong white pine, Pinus kwangtungensis|pine|bundle|3.5|E|blue|||||32|25|60|medium|brown|native-as z7-10
 Pinus gerardiana|chilgoza pine, chilgoza, noosa, Gerard's pine, neja, chilghoza pine|pine|bundle|3|E|green|||||28|24|55|slow|peeling|edible native-as z7-9
-Pinus glabra|spruce pine, cedar pine, Walter pine|pine|bundle|3|E|dark|||||45|32|85|medium|grey|shade screen native-na z8-9
+Pinus glabra|spruce pine, cedar pine, Walter pine|pine|bundle|3|E|dark|||||45|32|85|medium|grey|shade screen native-na z8-9 usda
 Pinus gordoniana|Douglas's Mexican pine, Pinus douglasiana, pino blanco, Douglas pine|pine|bundle|11|E|green|||||48|30|95|fast|red|shade native-na z9-10
 Pinus greggii|Gregg's pine, Gregg pine, pino prieto|open|bundle|4.5|E|light|||||35|24|60|fast|grey|screen native-na z8-10
 Pinus greggii var. australis|southern Gregg's pine|open|bundle|4.8|E|light|||||38|25|65|fast|grey|native-na z8-10
@@ -11841,7 +11841,7 @@ Pinus kesiya|Khasi pine, Khasya pine, three-needled pine, Benguet pine, Khasia p
 Pinus kesiya var. langbianensis|Benguet pine, Luzon pine, Simao pine, Pinus insularis|pine|bundle|8|E|green|||||55|32|95|fast|grey|shade native-as z9-11
 Pinus krempfii|Krempf's pine, flat-needled pine|pine|bundle|2|E|dark|||||35|30|60|slow|grey|native-as z9-11
 Pinus lagunae|Laguna pinyon, Baja pinyon|pine|bundle|2.2|E|green|||||25|18|45|medium|brown|edible native-na z9-11
-Pinus lambertiana|sugar pine, big pine|pine|bundle|3.5|E|green|||||60|30|140|medium|brown|native-na z6-8
+Pinus lambertiana|sugar pine, big pine|pine|bundle|3.5|E|green|||||60|30|229|medium|brown|native-na z6-8 usda
 Pinus latteri|Tenasserim pine, two-needled pine, Merkus pine|pine|bundle|9|E|green|||||55|30|95|medium|dark|native-as z10-12
 Pinus lawsonii|Lawson's pine, Lawson pine|pine|bundle|7|E|blue|||||42|28|75|medium|brown|native-na z9-10
 Pinus leiophylla|smooth-leaved pine, smooth-leaf pine, pino chino, Chihuahuan pine, Chihuahua pine|open|bundle|4|E|grey|||||42|28|75|medium|dark|native-na z8-10
@@ -11856,7 +11856,7 @@ Pinus maximartinezii|bigcone pinyon, Martinez pinyon, blue pinyon, Maxipiñon|op
 Pinus maximinoi|thin-leaf pine, Maximino's pine, Pinus tenuifolia|pine|bundle|9.5|E|green|||||55|32|100|fast|grey|native-na z9-11
 Pinus merkusii|Sumatran pine, Merkus pine, tusam|pine|bundle|8|E|green|||||60|30|100|fast|grey|native-as z10-12
 Pinus morrisonicola|Taiwan white pine, Taiwan short-leaf pine|pine|bundle|3|E|green|||||28|24|50|medium|grey|native-as z8-10
-Pinus muricata|bishop pine, Obispo pine, prickle cone pine|pine|bundle|5|E|dark|||||45|32|80|fast|brown|screen native-na z8-10
+Pinus muricata|bishop pine, Obispo pine, prickle cone pine|pine|bundle|5|E|dark|||||45|32|90|fast|brown|screen native-na z8-10 usda
 Pinus nelsonii|Nelson's pinyon, Nelson pinyon, Nelson pinyon pine, Nelson's pine|bush|bundle|2.5|E|green|||||12|12|25|slow|grey|edible native-na z8-10
 Pinus nigra subsp. dalmatica|Dalmatian black pine|pine|bundle|2.5|E|dark|||||35|22|60|slow|grey|native-eu z5-8
 Pinus nigra subsp. laricio|Corsican pine, Calabrian pine, Pinus nigra var. maritima, Pinus nigra var. corsicana|pine|bundle|5.5|E|green|||||65|26|120|fast|grey|screen shade native-eu z5-8
@@ -11864,7 +11864,7 @@ Pinus nigra subsp. pallasiana|Crimean pine, Turkish black pine, Pinus nigra var.
 Pinus nigra subsp. salzmannii|Pyrenean pine, Salzmann pine, Cevennes pine|pine|bundle|5.5|E|green|||||45|28|80|medium|red|native-eu z5-8
 Pinus occidentalis|Hispaniolan pine, Hispaniola pine, Creole pine, Haitian pine|pine|bundle|7|E|green|||||50|28|90|medium|brown|native-na z9-11
 Pinus oocarpa|egg-cone pine, Nicaraguan pine, hazelnut pine, ocote, ocote chino|open|bundle|9|E|green|||||45|32|85|fast|brown|shade native-na z9-11
-Pinus palustris|longleaf pine, southern yellow pine, long-leaf pine, Florida pine, Georgia pine|pine|bundle|13|E|green|||||65|32|105|medium|brown|native-na z7-9
+Pinus palustris|longleaf pine, southern yellow pine, long-leaf pine, Florida pine, Georgia pine|pine|bundle|13|E|green|||||65|32|120|medium|brown|native-na z7-9 usda
 Pinus parviflora var. pentaphylla|northern Japanese white pine, Hokkaido five-needle pine, kitagoyo, Pinus pentaphylla|pine|bundle|2.8|E|blue|||||30|24|55|slow|grey|native-as z4-7
 Pinus patula|Mexican weeping pine, patula pine, jelecote pine, spreading-leaved pine|pine|bundle|9|E|light|||||45|32|80|fast|red|shade native-na z8-10
 Pinus patula var. longipedunculata|long-stalked weeping pine|pine|bundle|8|E|light|||||45|30|80|fast|red|native-na z9-10
@@ -11879,16 +11879,16 @@ Pinus praetermissa|Styles' pine, McVaugh's pine|open|bundle|5|E|green|||||28|22|
 Pinus pringlei|Pringle's pine, Pringle pine|pine|bundle|8.5|E|light|||||42|28|75|medium|brown|native-na z9-10
 Pinus pseudostrobus|smooth-bark Mexican pine, false Weymouth pine, pino blanco|pine|bundle|9|E|green|||||50|32|95|fast|grey|shade native-na z9-10
 Pinus pseudostrobus var. apulcensis|Apulco pine, Pinus oaxacana, Oaxaca pine|pine|bundle|9|E|green|||||50|32|90|fast|grey|native-na z9-10
-Pinus pungens|Table Mountain pine, prickly pine, mountain pine, hickory pine|open|bundle|2.5|E|green|||||32|26|55|slow|brown|native-na z5-7
+Pinus pungens|Table Mountain pine, prickly pine, mountain pine, hickory pine|open|bundle|2.5|E|green|||||32|26|55|slow|brown|native-na z5-7 usda
 Pinus quadrifolia|Parry pinyon, four-leaf pinyon, four-needle pinyon, Parry's pinyon|pine|bundle|1.5|E|blue|||||16|15|32|slow|brown|edible native-na z8-10
 Pinus radiata var. binata|Guadalupe Island pine, two-needled Monterey pine|pine|bundle|4.5|E|green|||||50|32|95|fast|dark|native-na z9-10
 Pinus reflexa|southwestern white pine, Arizona white pine|pine|bundle|3|E|blue|||||35|22|65|medium|grey|native-na z4-8
 Pinus remota|Texas pinyon, papershell pinyon, Remote pinyon|open|bundle|1.4|E|green|||||14|14|28|slow|grey|edible native-na z7-9
 Pinus roxburghii|chir pine, Himalayan longleaf pine, Indian longleaf pine, Pinus longifolia|pine|bundle|11|E|light|||||55|32|95|fast|red|shade native-as z9-11
 Pinus rzedowskii|Rzedowski's pine|pine|bundle|3.5|E|green|||||28|20|60|medium|brown|native-na z9-11
-Pinus sabiniana|gray pine, grey pine, foothill pine, digger pine, ghost pine, California foothill pine|open|bundle|9.5|E|grey|||||45|35|80|fast|brown|edible native-na z7-10
+Pinus sabiniana|gray pine, grey pine, foothill pine, digger pine, ghost pine, California foothill pine|open|bundle|9.5|E|grey|||||45|35|80|fast|brown|edible native-na z7-10 usda
 Pinus scopulorum|Rocky Mountain ponderosa pine, Black Hills ponderosa pine, Pinus ponderosa var. scopulorum, ponderosa pine|pine|bundle|5.5|E|green|||||50|26|90|medium|red|screen native-na z3-7
-Pinus serotina|pond pine, marsh pine, pocosin pine, hybrid pine|open|bundle|7|E|green|||||45|28|75|medium|brown|water native-na z7-9
+Pinus serotina|pond pine, marsh pine, pocosin pine, hybrid pine|open|bundle|7|E|green|||||45|28|75|medium|brown|water native-na z7-9 usda
 Pinus sibirica|Siberian pine, Siberian stone pine, Siberian cedar, kedr|pine|bundle|4|E|dark|||||32|18|75|slow|grey|edible native-as native-eu z2-5
 Pinus squamata|Qiaojia pine, southern lacebark pine|pine|bundle|5|E|green|||||28|20|50|medium|peeling|native-as z8-10
 Pinus sylvestris var. hamata|Caucasian Scots pine, Crimean Scots pine, Turkish Scots pine|pine|bundle|2|E|blue|||||45|28|75|medium|red|native-as native-eu z4-7
@@ -11992,7 +11992,7 @@ Pittosporum trigonocarpum|three-angled-fruited pittosporum|bush|lance|3.5|E|dark
 Pittosporum truncatum|Chinese pittosporum, truncate-leaved pittosporum|bush|spoon|2.3|E|green||ball|yellow|4-6|6|5|10|medium|grey|hedge screen pot native-as z8-9
 Pittosporum umbellatum|haekaro|round|lance|4|E|dark||ball|pink|2-4|16|12|28|medium|dark|screen native-au z9-11
 Pittosporum undulatum|sweet pittosporum, Victorian box, mock orange, Victorian laurel, Australian cheesewood|round|lance|5|E|dark||star|white|2-5|28|25|45|fast|grey|screen shade hedge native-au z9-11
-Pittosporum viridiflorum|Cape cheesewood, cheesewood, white cape beech, kasuur|round|spoon|3|E|dark||flat|cream|9-12|22|18|45|medium|grey|street screen native-af native-as z9-11
+Pittosporum viridiflorum|Cape cheesewood, cheesewood, white cape beech, kasuur|round|spoon|3|E|dark||flat|cream|9-12|22|18|45|medium|grey|street screen native-af native-as z9-11 usda
 Pityopsis aspera|pineland silkgrass, grass-leaved golden aster, Carolina silkgrass|clump|linear|7|S|silver||daisy|yellow|7-10|1.3|0.9|2|||native-na z7-9
 Pityopsis falcata|sickleleaf golden aster, sickle-leaved silkgrass, sickleleaf silkgrass|leafy|linear|2.5|D|silver||daisy|yellow|7-9|0.8|1|1.3|||native-na z5-8
 Pityopsis graminifolia|narrowleaf silkgrass, silk grass, grass-leaved golden aster|clump|blade|9|S|silver||daisy|yellow|8-10|1.7|1|2.7|||native-na z5-10
@@ -12015,9 +12015,9 @@ Plagiorhegma dubium|Asian twinleaf, Chinese twinleaf, Jeffersonia dubia|petiole|
 Planchonella australis|black apple, native plum, yellow buttonwood, Pouteria australis|round|oval|5|E|dark||star|cream|3-7|32|20|65|slow|brown|shade edible native-au z9-11
 Planchonella costata|tawapou, Pouteria costata|round|oval|3.5|E|dark|||||22|15|45|medium|dark|shade native-au z10-11
 Planchonella obovata|sea gutta, northern yellow boxwood, bungalon, yellow-boxwood|round|oval|5|E|dark||star|cream|3-9|28|25|55|slow|brown|street native-as native-au native-af z10-12
-Planchonella sandwicensis|'ala'a, Hawaiian planchonella, Pouteria sandwicensis|round|oval|4|E|bronze|||||24|17|42|slow|dark|z10-12
+Planchonella sandwicensis|'ala'a, Hawaiian planchonella, Pouteria sandwicensis|round|oval|4|E|bronze|||||24|17|42|slow|dark|z10-12 usda
 Planchonia careya|cocky apple, billygoat plum, mangaloo|open|spoon|3.5|D|green|orange|brush|white|8-11|15|12|28|slow|grey|edible native-au z10-12
-Planera aquatica|water elm, planer tree|spread|toothed|2|D|green|yellow||||27|30|42|medium|grey|native-na z6-9
+Planera aquatica|water elm, planer tree|spread|toothed|2|D|green|yellow||||27|30|50|medium|grey|native-na z6-9 usda
 Plantago afra|black psyllium, fleawort, African plantain, Plantago psyllium, glandular plantain|leafy|linear|1.7|D|green||globe|brown|4-7|0.8|0.5|1.4|||medicinal native-eu native-af native-as z7-10
 Plantago albicans|silver Mediterranean plantain, llanten blanco|clump|lance|4|S|silver||spike|brown|3-6|0.6|0.7|1|||wall groundcover native-eu native-as native-af z8-10
 Plantago alpina|alpine plantain|clump|linear|4|D|green||spike|brown|5-7|0.4|0.4|0.6|||lawn native-eu z3-7
@@ -12070,7 +12070,7 @@ Platanus glabrata|Rio Grande sycamore, Coahuila sycamore|open|maple|7|D|green|ye
 Platanus kerrii|Kerr's plane, evergreen Annamite plane|round|lance|7|E|green||ball|green|2-3|60|38|100|fast|peeling|shade water native-as z9-11
 Platanus mexicana|Mexican sycamore, sharp-lobed plane|pyramid|maple|8|D|green|brown||||55|40|80|fast|peeling|shade street native-na z7-10
 Platanus rzedowskii|haya platanus, sicómoro de Veracruz, Rzedowski's plane, álamo platanus|oval|pinoak|6|D|green|yellow|ball|green|3-4|60|45|110|fast|white|street shade z8-10 native-na
-Platanus wrightii|Arizona sycamore, Arizona plane|open|maple|8|D|green|yellow||||55|50|80|fast|peeling|shade street native-na z7-10
+Platanus wrightii|Arizona sycamore, Arizona plane|open|maple|8|D|green|yellow||||55|50|80|fast|peeling|shade street native-na z7-10 usda
 Plathymenia reticulata|vinhatico, vinhatico do campo|round|twice|10|D|green|yellow|spike|cream|9-11|28|24|55|slow|peeling|native-sa z10-12
 Platonia insignis|bacuri, bacurizeiro, pakuri, bacury|pyramid|oval|5|D|dark||rose|pink|6-9|45|32|75|slow|dark|edible native-sa z10-12
 Platycarya strobilacea|cone walnut, nogurumi|oval|pinnate|9|D|green|yellow|catkin|yellow|6-7|28|22|45|medium|grey|lawn native-as z6-9
@@ -12477,16 +12477,16 @@ Pontederia korsakowii|Korsakow's pickerelweed, mizu-aoi, Monochoria korsakowii|p
 Pontederia parviflora|white-flowered pickerelweed|petiole|oval|6|D|green||spike|white|7-10|2.8|1.5|4|fast||water z9-12 native-na native-sa
 Pontederia vaginalis|heartleaf false pickerelweed, oval-leafed pondweed, Monochoria vaginalis, heartshape false pickerelweed, pickerel weed|petiole|heart|4|D|green||star|blue|7-10|1|0.8|1.7|||edible water native-as native-au z8-12
 Populus adenopoda|Chinese aspen, xiang yang|oval|heart|4|D|green|yellow|catkin|red|3|48|32|80|fast|pale|shade native-as z6-9
-Populus angustifolia|narrowleaf cottonwood, willow-leaved poplar|pyramid|lance|3.5|D|green|gold|catkin|red|4|45|28|65|fast|pale|shade native-na z3-7
-Populus balsamifera|balsam poplar, hackmatack, tacamahac, Ontario balsam poplar|oval|oval|4|D|dark|yellow|catkin|green|4-5|55|28|85|fast|grey|native-na z2-6
+Populus angustifolia|narrowleaf cottonwood, willow-leaved poplar|pyramid|lance|3.5|D|green|gold|catkin|red|4|45|28|65|fast|pale|shade native-na z3-7 usda
+Populus balsamifera|balsam poplar, hackmatack, tacamahac, Ontario balsam poplar|oval|oval|4|D|dark|yellow|catkin|green|4-5|55|28|85|fast|grey|native-na z2-6 usda
 Populus cathayana|Cathay poplar|oval|oval|4|D|green|yellow|catkin|red|4|55|38|80|fast|grey|screen native-as z4-7
 Populus ciliata|Himalayan poplar|round|heart|5.5|D|green|yellow|catkin|red|3-4|60|42|85|fast|grey|shade native-as z6-9
 Populus deltoides subsp. wislizeni|Rio Grande cottonwood, valley cottonwood, alamo|spread|heart|3.5|D|green|gold|catkin|red|3-4|55|55|80|fast|dark|shade native-na z5-9
 Populus euphratica|Euphrates poplar, desert poplar, huyang|round|round|2|D|grey|gold|catkin|red|3-4|38|30|50|fast|brown|shade water native-as z5-9
 Populus fremontii subsp. mesetae|Meseta cottonwood, Arizona cottonwood|spread|heart|3|D|green|yellow|catkin|red|2-4|55|48|80|fast|pale|shade native-na z7-10
 Populus glauca|glaucous poplar, Sikkim poplar|round|heart|7|D|blue|yellow|catkin|green|4|40|32|55|medium|grey|lawn native-as z6-8
-Populus grandidentata|bigtooth aspen, large-toothed aspen, white poplar|oval|toothed|3|D|green|gold|catkin|silver|4|50|28|75|fast|pale|shade native-na z3-6
-Populus heterophylla|swamp cottonwood, downy poplar|round|heart|6|D|green|yellow|catkin|red|3-4|60|40|90|fast|brown|native-na z5-9
+Populus grandidentata|bigtooth aspen, large-toothed aspen, white poplar|oval|toothed|3|D|green|gold|catkin|silver|4|50|28|75|fast|pale|shade native-na z3-6 usda
+Populus heterophylla|swamp cottonwood, downy poplar|round|heart|6|D|green|yellow|catkin|red|3-4|60|40|100|fast|brown|native-na z5-9 usda
 Populus lasiocarpa|Chinese necklace poplar|round|heart|9|D|green|yellow|catkin|yellow|4|42|34|65|medium|grey|lawn native-as z5-8
 Populus laurifolia|laurel poplar, laurel-leaf poplar|spread|lance|4|D|green|yellow|catkin|red|4|42|42|55|medium|grey|shade native-as z3-7
 Populus nigra f. betulifolia|Manchester poplar, downy black poplar, Atlantic poplar|spread|heart|2.7|D|green|yellow|catkin|red|3-4|70|55|105|fast|dark|shade water native-eu z4-8
@@ -12993,7 +12993,7 @@ Prunus sibirica|Siberian apricot|round|oval|3|D|green|red|star|white|4|13|13|18|
 Prunus simonii|apricot plum, Simon plum|oval|lance|4|D|dark|yellow|star|white|3-4|15|10|20|medium|brown|edible z5-9
 Prunus spinulosa|spinulose cherry laurel, rinboku|oval|oval|3|E|dark||spike|white|9-10|18|13|32|medium|dark|screen native-as z8-10
 Prunus ssiori|Hokkaido bird cherry, Shiuri cherry|round|toothed|5|D|green|yellow|spike|white|5-6|30|26|50|medium|grey|native-as z4-7
-Prunus subcordata|Klamath plum, Sierra plum, Pacific plum|multi|round|2|D|green|red|star|white|3-4|12|10|22|slow|grey|edible native-na z6-9
+Prunus subcordata|Klamath plum, Sierra plum, Pacific plum|multi|round|2|D|green|red|star|white|3-4|12|10|22|slow|grey|edible native-na z6-9 usda
 Prunus subcorymbosa|cerezo de monte, pandala, trapichero|round|oval|6|E|dark||spike|white|1-12|24|18|50|medium|grey|z9-11 native-sa
 Prunus susquehanae|Susquehana sand cherry, Appalachian dwarf cherry, Prunus pumila var. susquehanae, Sesquehana sandcherry|bush|spoon|1.8|D|grey|red|star|white|4-5|3|4|5|medium|red|edible native-na z3-7
 Prunus szechuanica|Sichuan cherry|bush|toothed|3|D|green|yellow|star|white|4-6|12|10|22|medium|brown|native-as z6-8
@@ -13082,7 +13082,7 @@ Pseudostellaria heterophylla|false starwort, hai er shen, tai zi shen, wachigais
 Pseudostellaria palibiniana|higenewachigai-so, Korean false starwort|clump|lance|1.6|D|green||star|white|4-5|0.5|0.4|0.8|||shade pot native-as z5-8
 Pseudotaxus chienii|white-cup yew, whiteberry yew|bush|linear|0.8|E|dark|||||7|6|13|slow|red|native-as z7-9
 Pseudotsuga japonica|Japanese Douglas fir, togasawara|spire|needle|0.9|E|green|||||35|22|60|slow|brown|native-as z6-8
-Pseudotsuga macrocarpa|bigcone Douglas fir, big-cone spruce, bigcone spruce|spire|needle|1.3|E|green|||||45|28|80|medium|brown|native-na z7-9
+Pseudotsuga macrocarpa|bigcone Douglas fir, big-cone spruce, bigcone spruce|spire|needle|1.3|E|green|||||45|28|80|medium|brown|native-na z7-9 usda
 Pseudotsuga menziesii var. glauca|Rocky Mountain Douglas fir, blue Douglas fir, interior Douglas fir|spire|needle|1|E|blue|||||50|20|90|medium|grey|screen native-na z3-6
 Pseudotsuga sinensis|Chinese Douglas fir, Taiwan Douglas fir, Pseudotsuga wilsoniana|spire|needle|1.1|E|green|||||35|22|65|medium|brown|native-as z7-9
 Pseudotsuga sinensis var. brevifolia|short-leaved Chinese Douglas fir, Pseudotsuga brevifolia|spire|needle|0.7|E|green|||||25|16|45|slow|brown|native-as z8-9
@@ -13678,7 +13678,7 @@ Ratibida tagetes|green Mexican hat, short-ray prairie coneflower, green prairie 
 Rauvolfia afra|quinine tree, kinaboom, Rauvolfia caffra|round|lance|8|E|green||flat|white|1-4|42|32|70|fast|pale|water shade native-af z9-12
 Rauvolfia ligustrina|paratudo, arrebenta-boi, pitiá, leiteira, ararapinha|bush|lance|2.5|S|green||star|white|12-4|4|4|8|medium|green|toxic z10-12 native-sa native-na
 Rauvolfia littoralis|cuichi rauvolfia, pajón, Caribbean rauvolfia, señorita rauvolfia|round|lance|5|E|green||star|cream|1-12|24|18|50|fast|grey|water toxic z10-12 native-na native-sa
-Rauvolfia nitida|palo amargo, milkbush|round|lance|4|E|dark||flat|white|1-12|22|16|45|medium|grey|toxic native-na z10-12
+Rauvolfia nitida|palo amargo, milkbush|round|lance|4|E|dark||flat|white|1-12|22|16|45|medium|grey|toxic native-na z10-12 usda
 Rauvolfia sandwicensis|hao, Hawaiian rauvolfia, devil's-pepper|multi|lance|5|E|light||star|green|1-12|15|12|24|medium|grey|z10-12
 Rauvolfia sellowii|casca-d'anta, pau-pra-tudo, jasmim-grado, peroba-d'água|round|lance|5|S|green|yellow|star|green|9-1|38|28|70|fast|grey|toxic medicinal street z10-12 native-sa
 Rauvolfia serpentina|Indian snakeroot, sarpagandha, serpentine wood|bush|lance|5|E|green||ball|white|3-8|1.6|1.3|2.5|slow|pale|medicinal toxic native-as z10-12
@@ -14104,14 +14104,14 @@ Rhododendron lutescens|yellow canary rhododendron|upright|lance|2.8|E|green||sta
 Rhododendron luteum|yellow azalea, pontic azalea, honeysuckle azalea, common yellow azalea|open|lance|3.5|D|green|red|trumpet|yellow|5-6|8|8|12|slow|brown|z5-8 native-as shade toxic native-eu
 Rhododendron macabeanum|McCabe's rhododendron|multi|oval|12|E|dark||ball|yellow|3-4|12|11|25|slow|brown|lawn toxic native-as z8-9
 Rhododendron macgregoriae|MacGregor's vireya|bush|oval|3|E|dark||star|orange|1-12|5|4|10|medium|brown|pot indoor toxic native-as z10-12
-Rhododendron macrophyllum|Pacific rhododendron, California rosebay|multi|lance|5|E|dark||ball|pink|5-6|9|8|20|slow|brown|toxic native-na z7-9
+Rhododendron macrophyllum|Pacific rhododendron, California rosebay|multi|lance|5|E|dark||ball|pink|5-6|9|8|20|slow|brown|toxic native-na z7-9 usda
 Rhododendron maculiferum|blotch-bearing rhododendron|round|oval|4|E|dark||ball|pink|3-4|9|8|20|slow|brown|shade toxic native-as z6-8
 Rhododendron maddenii|Madden's rhododendron|bush|lance|5|E|dark||trumpet|white|5-7|6|5|11|medium|peeling|pot toxic native-as z9-10
 Rhododendron makinoi|Makino's rhododendron, narrow-leaved rhododendron|mound|linear|6|E|dark||ball|pink|5-6|3.5|3.5|6|slow|brown|pot toxic native-as z6-8
 Rhododendron mallotum|woolly rhododendron|bush|spoon|5|E|dark||ball|crimson|3-4|7.5|6.5|14|slow|brown|toxic native-as z7-8
 Rhododendron mariesii|Maries' azalea|bush|oval|2|D|green|orange|star|lavender|4|6|5|10|medium|brown|shade toxic native-as z7-9
 Rhododendron martinianum|Martin's rhododendron|bush|oval|1.8|E|dark||bell|pink|4|4|3.5|7|slow|brown|screen toxic native-as z7-9
-Rhododendron maximum|rosebay rhododendron, great laurel, great rhododendron|multi|lance|7|E|dark||ball|white|6-7|12|11|24|slow|brown|screen toxic native-na z4-7
+Rhododendron maximum|rosebay rhododendron, great laurel, great rhododendron|multi|lance|7|E|dark||ball|white|6-7|12|11|24|slow|brown|screen toxic native-na z4-7 usda
 Rhododendron mayebarae|nangoku-mitsuba-tsutsuji, Mayebara's azalea|bush|oval|2|D|green|red|trumpet|purple|4-5|7|6|10|slow|brown|shade native-as z7-9
 Rhododendron meddianum|Medd's rhododendron|bush|oval|4|E|dark||bell|crimson|4|6|6|9|slow|brown|shade toxic native-as z8-9
 Rhododendron megacalyx|large-calyx rhododendron|open|oval|5|E|green||trumpet|white|4-6|9|7|16|medium|brown|shade toxic native-as z9-10
@@ -14152,7 +14152,7 @@ Rhododendron parryae|Parry's rhododendron|bush|oval|4|E|dark||trumpet|white|4-5|
 Rhododendron pemakoense|Pemako rhododendron, dwarf rhododendron|mound|oval|1|E|dark||trumpet|pink|3-4|1.3|1.8|2|slow|brown|pot toxic native-as z6-8
 Rhododendron pentandrum|kobai azalea|open|lance|1.75|D|green|orange|trumpet|cream|5-6|4|4|6|slow|brown|native-as shade toxic z5-8
 Rhododendron pentaphyllum|five-leaf azalea, akebono azalea|open|lance|1.75|D|green|orange|trumpet|pink|4|7|6|13|slow|brown|native-as shade toxic z6-8
-Rhododendron periclymenoides|pinxterbloom azalea, pinxter azalea, pink azalea, wild honeysuckle, Rhododendron nudiflorum|open|lance|2.75|D|green|orange|trumpet|pink|4-5|5|6|9|slow|brown|native-na shade toxic z4-8
+Rhododendron periclymenoides|pinxterbloom azalea, pinxter azalea, pink azalea, wild honeysuckle, Rhododendron nudiflorum|open|lance|2.75|D|green|orange|trumpet|pink|4-5|5|6|9|slow|brown|native-na shade toxic z4-8 usda
 Rhododendron phaeochrysum|golden-brown rhododendron|bush|lance|4|E|dark||ball|white|4-5|7|6|13|slow|brown|shade toxic native-as z6-8
 Rhododendron pilosum|minniebush, Allegheny menziesia, Menziesia pilosa|open|lance|2|D|green|orange|bell|cream|5-6|4|4|6|slow|brown|native-na shade toxic z5-7
 Rhododendron polyanthemum|many-flowered Borneo vireya|bush|oval|5|E|green||trumpet|orange|1-12|4|3.5|8|slow|brown|pot indoor native-as z10-11
@@ -14373,7 +14373,7 @@ Ribes missouriense|Missouri gooseberry|arch|maple|1.5|D|green|red|bell|white|4-5
 Ribes montigenum|mountain gooseberry, gooseberry currant, alpine prickly currant|sprawl|maple|0.9|D|green|red|star|orange|6-7|2|3|3|slow|brown|z3-7 native-na edible
 Ribes moupinense|Baoxing currant|bush|maple|3.5|D|green|yellow|spike|red|5-6|7|6|14|medium|brown|edible shade native-as z5-8
 Ribes multiflorum|many-flowered currant, manyflower currant|bush|maple|3|D|green|yellow|spike|green|4-5|5|5|6|medium|brown|z6-8 native-eu
-Ribes nevadense|Sierra currant, mountain pink currant|open|maple|2.25|D|green|yellow|panicle|pink|4-6|4.5|4|6|medium|brown|z6-8 native-na
+Ribes nevadense|Sierra currant, mountain pink currant|open|maple|2.25|D|green|yellow|panicle|pink|4-6|4.5|4|6|medium|brown|z6-8 native-na usda
 Ribes niveum|snow currant, snow gooseberry|bush|maple|2|D|green|orange|bell|white|4-5|6|5|9|medium|brown|native-na edible z6-9
 Ribes orientale|oriental currant|bush|maple|1.25|D|green||spike|green|4-5|4|4|6|medium|brown|z5-7 native-as native-eu
 Ribes petraeum|rock currant, rock redcurrant|bush|maple|3|D|green|yellow|spike|red|4-6|5|5|7|medium|brown|z5-7 native-eu
@@ -14416,7 +14416,7 @@ Ripogonum album|white supplejack|vine|lance|5|E|dark||spike|white|3-6|15|8|33|sl
 Ripogonum scandens|supplejack, kareao, pirita|vine|lance|4|E|dark|||||13|8|29|slow|dark|native-au z9-10
 Ristantia pachysperma|yellow penda, Johnstone River yellowwood, sour hardwood|oval|oval|5|E|dark||star|yellow|11-2|38|22|70|medium|brown|z10-12 native-au
 Rivina humilis|rouge plant, bloodberry, baby pepper, pigeonberry|leafy|oval|3|E|green||spike|pink|4-11|1.6|1.6|3|||shade pot toxic native-na native-sa z8-12
-Robinia neomexicana|New Mexico locust, southwestern locust, rose locust|multi|feathery|8|D|green|yellow|pea|pink|5-6|18|15|28|fast|grey|toxic native-na z4-8
+Robinia neomexicana|New Mexico locust, southwestern locust, rose locust|multi|feathery|8|D|green|yellow|pea|pink|5-6|18|15|28|fast|grey|toxic native-na z4-8 usda
 Robinia viscosa|clammy locust, rose acacia|multi|feathery|8|D|green|yellow|pea|pink|5-6|25|20|38|fast|brown|toxic native-na z4-8
 Robinia × holdtii|Holdt's locust, hybrid pink locust, hybrid locust|oval|feathery|9|D|green|yellow|pea|pink|5-7|35|25|50|fast|dark|shade toxic z4-8
 Robinsonella cordata|sabrinita, blue hibiscus tree, manzanillo robinsonella, tronador|oval|heart|5|D|green|yellow|cup|lavender|12-3|20|15|33|medium|grey|street z9-11 native-na
@@ -14814,7 +14814,7 @@ Salix aegyptiaca|musk willow, Egyptian willow, bidmeshk|multi|oval|4.5|D|grey|ye
 Salix alaxensis|feltleaf willow, Alaska willow|multi|spoon|3|D|grey|yellow|catkin|silver|5-6|12|10|20|fast|grey|native-na z1-5
 Salix alpina|alpine willow, eastern whortle willow|mat|oval|1|D|green|yellow|catkin|purple|5-6|0.6|2|1|slow|brown|wall native-eu z3-6
 Salix amplexicaulis|stem-clasping willow|bush|lance|2|D|blue|yellow|catkin|purple|3-4|9|9|16|fast|red|water native-eu z6-8
-Salix amygdaloides|peachleaf willow, almond willow|round|lance|4|D|green|yellow|catkin|yellow|4-5|38|32|60|fast|brown|shade native-na z3-7
+Salix amygdaloides|peachleaf willow, almond willow|round|lance|4|D|green|yellow|catkin|yellow|4-5|38|32|60|fast|brown|shade native-na z3-7 usda
 Salix apennina|Apennine willow|bush|oval|2.8|D|green|yellow|catkin|yellow|3-4|10|10|20|fast|grey|water native-eu z6-8
 Salix apoda|bootleg willow, stalkless willow|sprawl|oval|2|D|green|yellow|catkin|silver|3-4|0.7|3|1|slow|brown|wall pot native-as z4-7
 Salix appendiculata|large-leaved willow, Alpine large-leaf willow|bush|spoon|4|D|green|yellow|catkin|yellow|4-5|12|11|18|medium|grey|native-eu z4-6
@@ -14828,7 +14828,7 @@ Salix atrocinerea|rusty willow, rusty sallow, Salix cinerea subsp. oleifolia, la
 Salix aurita|eared willow, eared sallow, Ohrweide|bush|spoon|1.5|D|grey|yellow|catkin|yellow|4|6|7|9|medium|brown|water native-eu z4-7
 Salix barclayi|Barclay's willow|multi|oval|2.3|D|green|yellow|catkin|yellow|5-7|6|6|10|medium|brown|native-na z2-6
 Salix bebbiana|Bebb willow, diamond willow, long-beaked willow|multi|oval|2.5|D|grey|yellow|catkin|yellow|4-5|14|12|25|fast|grey|native-na z2-6
-Salix bonplandiana|Bonpland willow, ahuejote|round|lance|4.5|S|green|yellow|catkin|yellow|2-4|32|22|50|fast|dark|shade native-na z8-10
+Salix bonplandiana|Bonpland willow, ahuejote|round|lance|4.5|S|green|yellow|catkin|yellow|2-4|32|22|50|fast|dark|shade native-na z8-10 usda
 Salix boothii|Booth's willow|multi|lance|2.3|D|green|yellow|catkin|yellow|5|9|9|16|fast|brown|native-na z3-6
 Salix breviserrata|finely-toothed willow|mat|oval|1.2|D|green|yellow|catkin|purple|5-6|0.9|2|1.3|slow|brown|wall native-eu z3-6
 Salix breweri|Brewer's willow|bush|lance|2.5|D|grey|yellow|catkin|silver|3-4|5|5|11|medium|grey|native-na z7-9
@@ -14836,7 +14836,7 @@ Salix caesia|blue willow, steel-blue willow|bush|oval|0.9|D|blue|yellow|catkin|p
 Salix calyculata|cup-bracted creeping willow|mat|oval|0.5|D|green|yellow|catkin|red|6|0.3|2|0.5|slow|brown|wall native-as z4-6
 Salix cantabrica|Cantabrian willow|bush|oval|1.7|D|silver|yellow|catkin|yellow|3-4|6|6|11|medium|brown|water native-eu z6-8
 Salix cardiophylla|heart-leaved Japanese willow, Urban willow|oval|lance|5|D|green|yellow|catkin|yellow|5|42|30|65|fast|grey|water native-as z4-7
-Salix caroliniana|coastal plain willow, Carolina willow, Ward's willow|multi|lance|4|D|green|yellow|catkin|yellow|2-4|22|18|35|fast|brown|native-na z6-11
+Salix caroliniana|coastal plain willow, Carolina willow, Ward's willow|multi|lance|4|D|green|yellow|catkin|yellow|2-4|22|18|35|fast|brown|native-na z6-11 usda
 Salix caspica|Caspian willow|bush|linear|2.5|D|grey|yellow|catkin|yellow|4|11|10|16|fast|yellow|water native-as native-eu z4-7
 Salix chaenomeloides|Japanese giant pussy willow, giant pussy willow, akame-yanagi|multi|oval|4.5|D|dark|yellow|catkin|silver|2-4|17|14|28|fast|red|water cutflower native-as z6-8
 Salix cheilophila|wu liu|bush|linear|1.5|D|silver|yellow|catkin|yellow|4-5|10|10|18|fast|dark|water native-as z4-7
@@ -14849,32 +14849,32 @@ Salix delnortensis|Del Norte willow|sprawl|oval|2.3|D|grey|yellow|catkin|silver|
 Salix denticulata|toothed Himalayan willow|bush|toothed|1.5|D|green|yellow|catkin|yellow|4-5|8|7|20|medium|brown|water native-as z5-8
 Salix discolor|pussy willow, glaucous willow, American pussy willow|multi|oval|3|D|green|yellow|catkin|silver|3|14|12|22|fast|grey|cutflower native-na z3-8
 Salix disperma|Wallich willow, zao liu, Salix wallichiana|bush|lance|3|D|green|yellow|catkin|yellow|3-4|13|11|20|fast|brown|water native-as z6-8
-Salix drummondiana|Drummond's willow, blue willow|multi|lance|2.8|D|dark|yellow|catkin|silver|4-5|9|9|14|fast|dark|native-na z3-6
+Salix drummondiana|Drummond's willow, blue willow|multi|lance|2.8|D|dark|yellow|catkin|silver|4-5|9|9|14|fast|dark|native-na z3-6 usda
 Salix eastwoodiae|Eastwood's willow, mountain willow|bush|oval|1.8|D|grey|yellow|catkin|yellow|5-7|4|4|8|medium|brown|native-na z4-7
 Salix eriocephala|heartleaf willow, diamond willow, Missouri River willow, Salix rigida|multi|lance|4|D|green|yellow|catkin|silver|3-4|12|10|20|fast|grey|native-na z3-8
 Salix excelsa|tall Persian willow, Turkish white willow|round|lance|4|D|green|yellow|catkin|yellow|4|48|40|75|fast|dark|water shade native-as z5-8
 Salix exigua|coyote willow, narrowleaf willow, sandbar willow|multi|linear|3|D|grey|yellow|catkin|yellow|4-5|12|12|22|fast|grey|native-na z3-9
 Salix exigua var. hindsiana|Hinds' willow, valley sandbar willow, narrowleaf willow|multi|linear|3|D|silver|yellow|catkin|yellow|3-5|13|13|23|fast|grey|native-na z8-10
-Salix famelica|hungry willow|multi|lance|3|D|green|yellow|catkin|yellow|4-5|12|11|19|fast|yellow|native-na z2-6
+Salix famelica|hungry willow|multi|lance|3|D|green|yellow|catkin|yellow|4-5|12|11|19|fast|yellow|native-na z2-6 usda
 Salix fargesii|Farges willow|open|oval|6|D|dark|yellow|catkin|green|5|7|8|10|slow|red|lawn native-as z6-8
 Salix flabellaris|fan-shaped Himalayan willow|mat|round|1|D|green|yellow|catkin|yellow|6-7|0.5|3|1|slow|brown|groundcover wall native-as z4-6
 Salix floridana|Florida willow|multi|oval|4|D|green|yellow|catkin|yellow|2-4|9|8|13|medium|brown|native-na z8-9
 Salix foetida|fetid willow|bush|toothed|1|D|green|yellow|catkin|yellow|6-7|3|3|5|slow|brown|water native-eu z3-6
 Salix fruticulosa|creeping Himalayan willow, Salix hylematica|mat|oval|0.6|D|green||catkin|pink|4-5|0.5|3|1||brown|groundcover wall z5-8 native-as
 Salix futura|o-kitsune-yanagi, large fox willow|bush|oval|5|D|green|yellow|catkin|yellow|4|7|7|10|medium|brown|water native-as z6-8
-Salix geyeriana|Geyer willow|multi|linear|2|D|grey|yellow|catkin|yellow|4-5|10|9|16|fast|dark|native-na z3-7
+Salix geyeriana|Geyer willow|multi|linear|2|D|grey|yellow|catkin|yellow|4-5|10|9|16|fast|dark|native-na z3-7 usda
 Salix gilgiana|kawa-yanagi, Gilg's willow|bush|linear|3.5|D|green|yellow|catkin|yellow|3-4|13|11|20|fast|grey|water native-as z5-8
 Salix glabra|smooth willow, glabrous willow|bush|oval|2|D|dark|yellow|catkin|yellow|5|4|4|5|slow|brown|wall native-eu z5-7
 Salix glauca|grayleaf willow, glaucous willow, blue-green willow|bush|oval|2|D|grey|yellow|catkin|yellow|5-6|4|5|9|slow|grey|water native-na native-eu native-as z1-5
 Salix glauca var. villosa|silky blue willow, Salix glaucosericea|bush|lance|2.3|D|silver|yellow|catkin|yellow|6-7|3|3.5|5|slow|brown|water native-na z3-6
 Salix gmelinii|Siberian basket willow, Gmelin's osier, sharp-stipule willow, Seringe willow, holme willow|multi|linear|4.5|D|green|yellow|catkin|yellow|4-5|15|12|22|fast|yellow|water cutflower native-as z2-6
-Salix gooddingii|Goodding's willow, southwestern black willow|open|linear|4|D|grey|yellow|catkin|yellow|2-4|38|32|60|fast|dark|shade native-na z6-10
+Salix gooddingii|Goodding's willow, southwestern black willow|open|linear|4|D|grey|yellow|catkin|yellow|2-4|38|32|60|fast|dark|shade native-na z6-10 usda
 Salix hegetschweileri|Hegetschweiler's willow|bush|oval|2|D|green|yellow|catkin|yellow|5-6|5|5|10|medium|brown|water native-eu z4-6
 Salix helvetica|Swiss willow|mound|oval|1.3|D|silver||catkin|yellow|4-5|2.5|3|4|slow|brown|wall pot native-eu z5-7
 Salix herbacea|dwarf willow, least willow, snowbed willow|mat|round|0.6|D|green||catkin|yellow|5-6|0.2|1.5|0.3|slow|brown|wall native-eu z1-5
 Salix hookeriana|Hooker's willow, coastal willow, dune willow|multi|oval|4|D|green|yellow|catkin|silver|3-4|16|16|25|fast|grey|native-na z5-9
 Salix humboldtiana|Humboldt's willow, sauce criollo, Chilean willow, Peruvian willow, Salix chilensis|column|linear|4.5|S|green|yellow|catkin|yellow|9-11|38|20|75|fast|brown|water street native-na native-sa z8-12
-Salix humilis|prairie willow, upland willow|multi|lance|3|D|grey|yellow|catkin|silver|3-4|6|6|10|fast|brown|native-na z3-8
+Salix humilis|prairie willow, upland willow|multi|lance|3|D|grey|yellow|catkin|silver|3-4|6|6|10|fast|brown|native-na z3-8 usda
 Salix humilis var. tristis|dwarf prairie willow, sage willow, dwarf gray willow|mound|linear|1.5|D|grey|yellow|catkin|silver|3-4|2|3|3|medium|grey|native-na z4-8
 Salix hypoleuca|white-backed Chinese willow|bush|oval|1.3|D|green|yellow|catkin|yellow|4-5|8|7|12|medium|brown|native-as z5-7
 Salix interior|sandbar willow, ditch-bank willow|multi|linear|4|D|green|yellow|catkin|yellow|4-6|12|14|22|fast|grey|native-na z2-8
@@ -14887,20 +14887,20 @@ Salix laggeri|Lagger's willow|bush|lance|3.5|D|grey|yellow|catkin|yellow|5-6|7|6
 Salix lanata|woolly willow, Wollweide, Richardson's willow|mound|round|2|D|silver||catkin|yellow|4-5|3|4|5|slow|grey|wall pot native-eu native-as z2-6
 Salix lanata subsp. richardsonii|Richardson's willow, Salix richardsonii|bush|oval|1.8|D|grey|yellow|catkin|yellow|5-6|5|5|9|medium|brown|native-na native-as z1-5
 Salix lapponum|downy willow, Lapland willow|mound|oval|1.7|D|grey||catkin|yellow|5|3|4|5|slow|brown|wall native-eu native-as z2-6
-Salix lasiandra|Pacific willow, shining willow, whiplash willow|multi|lance|5|D|green|yellow|catkin|yellow|4-5|35|25|55|fast|brown|native-na z3-9
+Salix lasiandra|Pacific willow, shining willow, whiplash willow|multi|lance|5|D|green|yellow|catkin|yellow|4-5|35|25|55|fast|brown|native-na z3-9 usda
 Salix lasiandra var. caudata|whiplash willow, greenleaf willow, Salix caudata|multi|lance|5|D|green|yellow|catkin|yellow|4-5|18|14|32|fast|brown|native-na z3-8
 Salix lasiolepis|arroyo willow, white willow of California|multi|lance|3.5|D|green|yellow|catkin|yellow|2-4|18|16|35|fast|grey|screen native-na z5-10
-Salix lemmonii|Lemmon's willow|multi|lance|2.5|D|green|yellow|catkin|yellow|4-5|9|9|14|fast|brown|native-na z4-8
+Salix lemmonii|Lemmon's willow|multi|lance|2.5|D|green|yellow|catkin|yellow|4-5|9|9|14|fast|brown|native-na z4-8 usda
 Salix ligulifolia|strapleaf willow|multi|lance|3.5|D|green|yellow|catkin|yellow|4-5|12|11|20|fast|yellow|native-na z4-8
 Salix lindleyana|Lindley's creeping willow, Himalayan mat willow|mat|oval|0.5|D|dark|orange|catkin|pink|5-6|0.2|2|0.3|slow|brown|wall native-as z5-7
-Salix lucida|shining willow, glossy willow|multi|lance|4.5|D|dark|yellow|catkin|yellow|5|15|14|25|fast|brown|native-na z2-6
-Salix lutea|yellow willow, yellowstem willow|multi|lance|3|D|green|yellow|catkin|yellow|4-5|12|11|20|fast|yellow|native-na z3-7
+Salix lucida|shining willow, glossy willow|multi|lance|4.5|D|dark|yellow|catkin|yellow|5|15|14|25|fast|brown|native-na z2-6 usda
+Salix lutea|yellow willow, yellowstem willow|multi|lance|3|D|green|yellow|catkin|yellow|4-5|12|11|20|fast|yellow|native-na z3-7 usda
 Salix maccalliana|McCalla's willow|multi|lance|2.3|D|dark|yellow|catkin|yellow|5-6|7|6|12|medium|brown|native-na z2-5
 Salix magnifica|magnolia-leaf willow|open|oval|7|D|blue|yellow|catkin|green|5|12|10|20|slow|red|lawn native-as z7-9
 Salix melanopsis|dusky willow|multi|linear|3|D|green|yellow|catkin|yellow|5-6|8|9|13|fast|grey|native-na z3-7
 Salix mielichhoferi|Mielichhofer's willow|bush|oval|2.5|D|green|yellow|catkin|yellow|5-6|6|6|13|medium|dark|water native-eu z4-6
 Salix miyabeana|Miyabe willow, ezo-no-kawa-yanagi|upright|lance|4.5|D|green|yellow|catkin|red|3-4|18|13|26|fast|brown|water screen native-as z4-7
-Salix monticola|mountain willow, park willow, Rocky Mountain willow|multi|oval|2.5|D|green|yellow|catkin|yellow|4-5|9|9|15|fast|yellow|native-na z3-7
+Salix monticola|mountain willow, park willow, Rocky Mountain willow|multi|oval|2.5|D|green|yellow|catkin|yellow|4-5|9|9|15|fast|yellow|native-na z3-7 usda
 Salix moupinensis|Moupin willow|open|oval|5|D|dark|yellow|catkin|green|5|8|8|15|slow|red|lawn native-as z6-8
 Salix mucronata|Cape willow, small leaved willow, safsaf willow, kaapse wilger, mogokare|weep|lance|3|S|blue|yellow|catkin|green|8-10|26|24|50|fast|brown|water shade medicinal z8-11 native-af native-as
 Salix myricoides|bayberry willow, blueleaf willow|multi|lance|3.5|D|dark|yellow|catkin|yellow|5|8|8|13|fast|brown|native-na z3-6
@@ -14910,18 +14910,18 @@ Salix myrtilloides|swamp willow, myrtle-leaved willow|bush|oval|0.9|D|blue|yello
 Salix nakamurana|Japanese alpine willow|sprawl|round|1.7|D|light|yellow|catkin|yellow|4|0.8|3|1|slow|brown|groundcover wall native-as z4-7
 Salix nakamurana f. yezoalpina|Yezo alpine willow, creeping Japanese willow, Salix yezoalpina|sprawl|round|2|D|green|yellow|catkin|yellow|4-5|1|5|1.3|medium|brown|groundcover wall native-as z4-7
 Salix nebrodensis|Etna willow, Sicilian willow|bush|oval|2|D|grey|yellow|catkin|yellow|4-5|8|8|16|medium|grey|water native-eu z7-9
-Salix nigra|black willow, swamp willow, Goodding's eastern willow|open|linear|4.5|D|green|yellow|catkin|yellow|3-4|45|35|75|fast|dark|native-na z4-9
+Salix nigra|black willow, swamp willow, Goodding's eastern willow|open|linear|4.5|D|green|yellow|catkin|yellow|3-4|45|35|100|fast|dark|native-na z4-9 usda
 Salix orestera|Sierra willow, gray-leafed Sierra willow|bush|lance|2|D|grey|yellow|catkin|yellow|5-7|4|4|7|medium|brown|native-na z4-7
 Salix oritrepha|shan sheng liu, Qilian mountain willow|bush|oval|0.6|D|grey|yellow|catkin|purple|6|3|3|5|slow|dark|native-as z3-6
 Salix pedicellaris|bog willow|bush|oval|1.3|D|blue|yellow|catkin|yellow|5|2.5|3|5|medium|brown|water native-na z2-6
 Salix pedicellata|Mediterranean willow|multi|oval|3|D|grey|yellow|catkin|yellow|2-3|18|16|32|fast|grey|water native-eu native-af z8-10
 Salix pedicellata subsp. canariensis|Canary willow, sauce canario, Salix canariensis|multi|lance|3|S|grey|yellow|catkin|yellow|12-3|15|12|30|fast|grey|screen native-af z9-11
 Salix pellita|satiny willow|multi|lance|3.5|D|green|yellow|catkin|silver|4-5|9|8|15|fast|brown|native-na z2-5
-Salix pentandra|bay willow, laurel willow, Lorbeerweide|round|oval|4|D|dark|yellow|catkin|yellow|5-6|35|30|55|fast|brown|water screen native-eu native-as z2-6
+Salix pentandra|bay willow, laurel willow, Lorbeerweide|round|oval|4|D|dark|yellow|catkin|yellow|5-6|35|30|55|fast|brown|water screen native-eu native-as z2-6 usda
 Salix petiolaris|meadow willow, slender willow|multi|linear|3|D|green|yellow|catkin|yellow|4-5|9|9|15|fast|brown|native-na z3-6
 Salix phylicifolia|tea-leaved willow|bush|oval|2|D|dark|yellow|catkin|yellow|4-5|8|9|13|medium|brown|water native-eu native-as z3-7
 Salix pierotii|oriental willow, o-tachi-yanagi, Korean willow|round|lance|3.5|D|green|yellow|catkin|yellow|4|40|32|65|fast|dark|water shade native-as z5-8
-Salix planifolia|tea-leaved willow, planeleaf willow, diamondleaf willow|multi|oval|1.8|D|dark|yellow|catkin|silver|4-6|6|7|12|medium|brown|native-na z1-5
+Salix planifolia|tea-leaved willow, planeleaf willow, diamondleaf willow|multi|oval|1.8|D|dark|yellow|catkin|silver|4-6|6|7|12|medium|brown|native-na z1-5 usda
 Salix prolixa|Mackenzie willow, MacKenzie's willow|multi|lance|3.5|D|green|yellow|catkin|yellow|4-5|11|10|18|fast|brown|native-na z2-7
 Salix psammophila|desert willow of the Ordos, sha liu|bush|linear|2|D|blue|yellow|catkin|purple|4|9|9|14|fast|yellow|hedge native-as z4-7
 Salix pseudomonticola|false mountain willow|multi|oval|2.5|D|green|yellow|catkin|silver|4-5|10|9|15|fast|brown|native-na z2-5
@@ -14942,15 +14942,15 @@ Salix sericea|silky willow|upright|lance|3.5|D|grey|yellow|catkin|yellow|3-4|8|7
 Salix serissima|autumn willow, fall willow|multi|lance|3|D|dark|yellow|catkin|yellow|5-6|9|9|14|medium|brown|native-na z2-5
 Salix serpillifolia|thyme-leaved willow, creeping alpine willow|mat|oval|0.35|D|green|yellow|catkin|yellow|5-6|0.15|1.5|0.2||brown|groundcover wall z2-6 native-eu
 Salix serpyllum|thyme-leaved Himalayan willow|mat|oval|0.3|D|green|yellow|catkin|yellow|6|0.15|1.5|0.25|slow|brown|wall native-as z4-6
-Salix sessilifolia|northwest sandbar willow, sessile-leaved willow|multi|lance|3|D|grey|yellow|catkin|yellow|4-5|12|11|22|fast|grey|native-na z7-9
+Salix sessilifolia|northwest sandbar willow, sessile-leaved willow|multi|lance|3|D|grey|yellow|catkin|yellow|4-5|12|11|22|fast|grey|native-na z7-9 usda
 Salix sieboldiana|yama-yanagi, Siebold's willow|multi|oval|4|D|green|yellow|catkin|yellow|3-4|13|11|22|medium|grey|water native-as z6-9
 Salix silesiaca|Silesian willow, hybrid crack willow|bush|oval|3|D|green|yellow|catkin|yellow|4-5|8|8|13|medium|brown|water native-eu z4-7
 Salix sinica|Chinese goat willow, huang hua liu|multi|oval|2.5|D|green|yellow|catkin|yellow|4|18|15|30|medium|grey|water native-as z5-8
-Salix sitchensis|Sitka willow, satin willow|multi|spoon|3|D|green|yellow|catkin|silver|3-4|16|14|25|fast|grey|native-na z4-8
+Salix sitchensis|Sitka willow, satin willow|multi|spoon|3|D|green|yellow|catkin|silver|3-4|16|14|25|fast|grey|native-na z4-8 usda
 Salix starkeana|Starke's willow|bush|oval|1.3|D|green|yellow|catkin|yellow|4-5|2.3|3|3.5|slow|red|water native-eu z2-6
 Salix subopposita|Japanese dwarf willow, no-yanagi|bush|oval|1.2|D|grey||catkin|red|3|1.5|2|3|slow|brown|wall native-as z5-7
 Salix tarraconensis|Tarragona willow|sprawl|oval|0.8|D|green|yellow|catkin|yellow|4|1.7|3|3|slow|brown|wall native-eu z6-8
-Salix taxifolia|yewleaf willow|round|linear|1|S|grey||catkin|yellow|3-5|22|20|40|fast|grey|native-na z8-10
+Salix taxifolia|yewleaf willow|round|linear|1|S|grey||catkin|yellow|3-5|22|20|40|fast|grey|native-na z8-10 usda
 Salix tetrasperma|Indian willow, four-seeded willow, dedalu, bains|round|lance|4.5|S|green|yellow|catkin|yellow|2-3|32|26|50|fast|dark|water native-as z9-11
 Salix tracyi|Tracy's willow|multi|lance|2.3|D|green|yellow|catkin|yellow|3-4|11|10|19|fast|brown|native-na z7-9
 Salix tweedyi|Tweedy's willow|bush|oval|2.3|D|green|yellow|catkin|silver|5-6|5|5|10|medium|dark|native-na z3-6
@@ -15142,7 +15142,7 @@ Samanea tubulosa|feijao cru, sete cascas, timbo blanco, algarrobillo|spread|twic
 Sambucus adnata|Asian red elder, stalkless elder|leafy|pinnate|9|D|green||flat|white|6-8|4|4|6|fast||z6-9 native-as
 Sambucus australasica|yellow elderberry, native elderberry, Australian elder|bush|pinnate|8|E|green||flat|yellow|5-8|8|6|13|fast|pale|z9-11 native-au edible
 Sambucus australis|sabugueiro, sabugueiro-do-brasil, saúco criollo, southern elder, sauco blanco|bush|pinnate|9|S|green||flat|white|8-11|11|9|20|fast|brown|edible medicinal hedge z8-11 native-sa
-Sambucus cerulea|blue elderberry, blue elder, Mexican elder|multi|pinnate|8|D|green|yellow|flat|cream|5-7|17|16|30|fast|brown|edible native-na z4-9
+Sambucus cerulea|blue elderberry, blue elder, Mexican elder|multi|pinnate|8|D|green|yellow|flat|cream|5-7|17|16|30|fast|brown|edible native-na z4-9 usda
 Sambucus ebulus|dwarf elder, danewort, dane weed, walewort, dwarf elderberry|leafy|pinnate|9|D|green||flat|white|6-8|4|4|6|fast||z4-8 native-eu toxic
 Sambucus gaudichaudiana|white elderberry, Australian white elder|upright|pinnate|8|D|green||flat|white|4-8|5|4|8|fast|pale|z8-10 native-au edible
 Sambucus javanica|Chinese elder, Javanese elder|leafy|pinnate|10|S|green||flat|white|5-9|5|4|7|fast||z8-11 native-as medicinal
@@ -15281,7 +15281,7 @@ Sasa tsuboiana|Ibuki zasa, Tsuboi's sasa, big leaf sasa|bamboo|blade|10|E|dark||
 Sasaella hidaensis|Hida bamboo, hime-shiya-kotan|bamboo|blade|7|E|green|||||4|8|7|||groundcover shade native-as z6-9
 Sasaella ramosa|azuma zasa, branched dwarf bamboo, Arundinaria vagans|bamboo|blade|5|E|green|||||3|7|5|fast|green|groundcover native-as z6-10
 Sasamorpha borealis|suzu dake, suzutake bamboo, Sasa borealis, northern bamboo|bamboo|blade|8|E|green|||||5|6|9|medium|dark|groundcover screen native-as z5-9
-Sassafras albidum|sassafras, white sassafras, ague tree, Mitten tree|oval|fig|5|D|green|mixed|star|yellow|4|38|28|60|medium|brown|shade medicinal native-na z4-9
+Sassafras albidum|sassafras, white sassafras, ague tree, Mitten tree|oval|fig|5|D|green|mixed|star|yellow|4|38|28|75|medium|brown|shade medicinal native-na z4-9 usda
 Sassafras randaiense|Taiwan sassafras|oval|oak|5|D|green|red|star|yellow|2-3|32|20|60|medium|brown|shade native-as z7-9
 Sassafras tzumu|Chinese sassafras|oval|tuliptree|6.5|D|green|orange|ball|yellow|3|42|26|75|fast|grey|shade lawn native-as z7-9
 Satranala decussilvae|satranabe, forest bismarck palm, forest bismarckia|fanpalm|fanfrond|140|E|green||panicle|brown|1-12|28|20|50|slow|grey|native-af z10-12
@@ -15873,7 +15873,7 @@ Senegalia erubescens|blue thorn, blouhaak, yellow bark acacia|open|feathery|3|D|
 Senegalia fleckii|blade thorn, sandveld acacia, bladdoring, Acacia fleckii|multi|twice|2.5|D|grey||spike|cream|5-8|12|13|22|slow|pale|native-af z9-12
 Senegalia gilliesii|garabato negro, garabato, teatín, Acacia furcatispina|bush|feathery|1.5|D|green||spike|yellow|9-12|7|8|13|medium|dark|hedge z8-11 native-sa
 Senegalia goetzei|purple-pod acacia, Acacia goetzei|round|twice|4|D|green||spike|cream|9-12|28|24|50|medium|grey|native-af z10-12
-Senegalia greggii|catclaw acacia, Gregg's catclaw, wait-a-minute tree, Acacia greggii|multi|twice|2|D|grey||spike|cream|4-9|11|12|23|slow|grey|native-na z7-10
+Senegalia greggii|catclaw acacia, Gregg's catclaw, wait-a-minute tree, Acacia greggii|multi|twice|2|D|grey||spike|cream|4-9|11|12|23|slow|grey|native-na z7-10 usda
 Senegalia hereroensis|mountain thorn, bergdoring, Herero acacia|open|feathery|1.5|D|green||spike|cream|11-1|14|12|30|medium|brown|z9-11 native-af
 Senegalia laeta|grey-leaf acacia, shugairah, Acacia laeta|multi|twice|2|S|grey||spike|cream|3-9|13|12|25|medium|grey|native-as native-af z10-12
 Senegalia macrostachya|flame like acacia of the Sahel, zamnè, gardaye, chideurbé, bois de diable acacia|sprawl|feathery|6|D|green||spike|cream|4-7|9|10|18|fast|grey|edible hedge z10-12 native-af
@@ -16037,7 +16037,7 @@ Shawia solandri|coastal daisy bush, coastal tree daisy, Olearia solandri|bush|ne
 Shawia virgata|twiggy tree daisy, Olearia virgata|arch|linear|0.5|E|grey||daisy|white|6|6|6|12|medium|brown|hedge screen water native-au z8-10
 Shawia viscosa|viscid daisy bush, Olearia viscosa|bush|lance|2.7|E|green||daisy|white|5-7|5|4|7|medium|brown|z8-9 native-au
 Shawia × haastii|daisy bush, Haast's daisy bush, Olearia × haastii|mound|oval|0.8|E|dark||flat|white|7-8|5|6|8|medium|grey|hedge native-au z7-10
-Shepherdia argentea|silver buffaloberry, bull berry, thorny buffaloberry|multi|oval|1.5|D|silver|||||12|11|18|medium|grey|hedge screen edible native-na z2-6
+Shepherdia argentea|silver buffaloberry, bull berry, thorny buffaloberry|multi|oval|1.5|D|silver|||||12|11|18|medium|grey|hedge screen edible native-na z2-6 usda
 Shepherdia canadensis|buffaloberry, russet buffaloberry, soapberry, soopolallie, Canada buffaloberry|mound|oval|1.5|D|dark||star|yellow|4-5|4|5|7|slow|brown|z2-6 native-na edible
 Shepherdia rotundifolia|roundleaf buffaloberry, silverleaf buffaloberry|mound|round|1|E|silver||star|yellow|4-5|3|4|5|slow|grey|native-na z5-8
 Sherardia arvensis|field madder, blue field madder|mat|oval|0.5|D|green||star|lavender|4-9|0.4|0.9|0.6|||roof lawn z5-9 native-eu native-as native-af
@@ -16472,7 +16472,7 @@ Sonneratia ovata|gedabu, ovate-leaved mangrove apple|round|round|3.5|E|green||br
 Sophora alopecuroides|foxtail sophora, sophora root, ku dou zi|leafy|pinnate|6|D|silver||spike|cream|5-8|2|1.7|3|||medicinal toxic native-eu native-as z4-8
 Sophora cassioides|pelú, pilo, Chilean kowhai, mayo de Chile, pelu tree|round|feathery|6|S|green||pea|yellow|8-10|14|11|30|medium|brown|street water toxic z8-10 native-sa
 Sophora chathamica|coastal kowhai|round|feathery|5|E|green||pea|yellow|2-4|22|15|45|medium|grey|native-au z9-10
-Sophora chrysophylla|mamane, māmane, mamani|multi|pinnate|5|E|grey||pea|yellow|11-4|17|14|35|medium|brown|z9-12
+Sophora chrysophylla|mamane, māmane, mamani|multi|pinnate|5|E|grey||pea|yellow|11-4|17|14|35|medium|brown|z9-12 usda
 Sophora davidii|David's mountain laurel, vetch-leaved sophora, David's pagoda bush|arch|feathery|2.5|D|grey||pea|lavender|5-6|6|7|9|medium|brown|z6-9 native-as
 Sophora franchetiana|miyama-tobera, Franchet's sophora|bush|pinnate|7|E|dark||spike|white|6-7|2|2|3|slow|brown|shade native-as z8-9
 Sophora koreensis|Korean necklace pod, gaeneusam|bush|pinnate|4|D|green|yellow|spike|yellow|4-5|3|3|4|slow|brown|water native-as z4-7
@@ -17912,7 +17912,7 @@ Torreya californica|California nutmeg, California torreya, stinking yew, stinkin
 Torreya fargesii|Farges nutmeg yew, Farges nutmeg tree|spire|linear|1.2|E|green|||||25|17|50|slow|brown|native-as z7-9
 Torreya grandis|Chinese nutmeg yew, Chinese torreya, fei, xiangfei, Chinese nutmeg tree|spire|linear|0.9|E|green|||||32|22|65|slow|brown|native-as edible z7-10
 Torreya jackii|weeping torreya, Jack's nutmeg yew, longleaf torreya, Jack's nutmeg tree|weep|linear|3|E|dark|||||15|12|28|slow|brown|native-as z7-9
-Torreya taxifolia|Florida torreya, gopher wood, stinking cedar, Florida nutmeg, Florida nutmeg tree|spire|linear|1.3|E|dark|||||22|14|45|slow|brown|native-na z6-9
+Torreya taxifolia|Florida torreya, gopher wood, stinking cedar, Florida nutmeg, Florida nutmeg tree|spire|linear|1.3|E|dark|||||22|14|45|slow|brown|native-na z6-9 usda
 Torreyochloa pallida|pale false mannagrass|erect|blade|8|D|light|brown|plume|green|6-8|2|1.5|3.3|||water native-na z3-7
 Touchardia latifolia|olona, Hawaiian fibre nettle|upright|oval|11|E|green||||8|6|5|9|fast|brown|z10-12
 Touchardia sandwicensis|opuhe, hopue, Urera glabra|multi|oval|6|S|light||panicle|green|1-12|12|10|25|fast|grey|z10-12

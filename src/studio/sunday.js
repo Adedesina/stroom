@@ -162,8 +162,9 @@ export class Strip {
     g.font = FONT(10); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     for (let m = 360; m <= 1260; m += 120) { g.globalAlpha = 0.45; g.fillRect(x(m) - 0.5, base - 3, 1, 3); g.globalAlpha = 0.8; g.fillText(m === 720 ? 'noon' : clock(m).replace(':00', ''), x(m), 72); }
     g.globalAlpha = 0.9; g.font = FONT(10, 600);
-    if (T.rise != null) { g.textAlign = 'right'; g.fillText(`rises ${clock(T.rise)}`, x(T.rise) - 4, base - 6); }
-    if (T.set != null) { g.textAlign = 'left'; g.fillText(`sets ${clock(T.set)}`, x(T.set) + 4, base - 6); }
+    // on a long day there is little room beside the line: the words then move in, over the line, and are not cut off
+    const word = (t, X) => { const w = g.measureText(t).width, at = Math.max(2, Math.min(X, W - w - 2)); g.fillText(t, at, base - (Math.abs(at - X) > 1 ? 13 : 6)); return w; }; g.textAlign = 'left';
+    if (T.rise != null) { const t = `rises ${clock(T.rise)}`; word(t, x(T.rise) - 4 - g.measureText(t).width); } if (T.set != null) word(`sets ${clock(T.set)}`, x(T.set) + 4);
     // now: a line and the sun on the arc
     const n = sunAt(A.site, SE, u.sun.minutes), X = x(u.sun.minutes); g.globalAlpha = 1; g.fillStyle = ink; g.fillRect(X - 1, 4, 2, base + 10);
     g.beginPath(); g.arc(X, n.up ? y(n.alt) : base, 6.5, 0, 7); g.fill(); g.globalAlpha = 0.25; g.beginPath(); g.arc(X, n.up ? y(n.alt) : base, 11, 0, 7); g.fill(); g.globalAlpha = 1;
