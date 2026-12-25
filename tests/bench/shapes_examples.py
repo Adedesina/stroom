@@ -125,7 +125,7 @@ def _(h):
 def _(h):
     h.begin('rect', 0); h.tool('wall'); h.num('Thickness', '6'); h.tap((-22, -12), (18, -12), (18, 10), (2, 10), (2, 4), (-22, 4), (-22, -12)); h.hit('Escape')
     h.tool('opening'); h.pick('door'); h.num('Width', '36'); h.tap((-2.5, 4)); h.pick('window'); h.num('Width', '72'); h.num('Sill', '12'); h.num('Head', '96'); h.tap((-15, 4), (10, 10), (-22, -4)); h.hit('Escape')
-    h.tool('shape'); h.pick('slope'); h.press('#shWalls'); h.num('Pitch', 14); h.num('Eaves', '0')
+    h.tool('roof'); h.press('#rfGo'); h.num('Pitch', 14); h.num('Eaves', '0')
     for q in ((-22.25, -4), (10, 10.25)): h.tap(q); h.num('This side', 36)
     h.in3(); h.whole()
 
@@ -144,11 +144,11 @@ def _(h):
     level = lambda n: (h.press('#sLevel'), h.press(f'.lvls .lv-r >> nth={n}'), h.hit('Escape'))
     h.begin('rect', -2); h.tool('wall'); h.num('Thickness', '8'); h.tap((-34, -16), (14, -16), (14, 4), (-34, 4), (-34, -16)); h.hit('Escape'); h.press('#sLevel'); h.press('#mAddLevel'); h.hit('Escape')
     h.tool('opening'); h.pick('window'); h.num('Width', '96'); h.num('Sill', '18'); h.num('Head', '96'); h.tap((-26, 4), (-10, 4), (6, 4), (-34, -6))
-    h.tool('shape'); h.pick('slope'); h.press('#shWalls'); h.num('Pitch', 5); h.num('Eaves', "3'"); h.let_go(); level(1)
+    h.tool('roof'); h.press('#rfGo'); h.num('Pitch', 5); h.num('Eaves', "3'"); h.let_go(); level(1)
     h.tool('wall'); h.num('Thickness', '8'); h.tap((14, -14), (40, 1), (30, 18.32), (14, 9.08), (14, 4)); h.hit('Escape')
     h.tool('opening'); h.pick('window'); h.num('Width', '120'); h.num('Sill', '6'); h.num('Head', '96'); h.tap((-26, 4), (-13, 4), (1, 4), (-34, -6), (22, 13.7))
     h.pick('door'); h.num('Width', '42'); h.tap((9, 4)); h.hit('Escape')
-    h.tool('shape'); h.pick('slope'); h.pick('poly'); h.tap((14, -14), (40, 1), (30, 18.32), (14, 9.08), (14, -14)); h.let_go(); h.pick('extrude'); h.rect((-34, 5), (12, 14)); h.say('1'); h.pick('is'); h.pick('floor'); h.press('#sMoreSet'); h.card('Above floor', '-9'); h.let_go(); level(0)
+    h.tool('roof'); h.pick('poly'); h.tap((14, -14), (40, 1), (30, 18.32), (14, 9.08), (14, -14)); h.let_go(); h.tool('shape'); h.pick('extrude'); h.rect((-34, 5), (12, 14)); h.say('1'); h.pick('is'); h.pick('floor'); h.press('#sMoreSet'); h.card('Above floor', '-9'); h.let_go(); level(0)
     h.pick('extrude'); h.rect((-14, -9), (-8, -6)); h.say('20'); h.let_go(); h.in3(); h.whole()
 
 # ---------- the picture, the file, and the file opened again ----------

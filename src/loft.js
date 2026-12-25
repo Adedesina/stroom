@@ -273,6 +273,10 @@ export function named(m) {
   return { v: m.v, t };
 }
 export const normals = (m) => m.t.map(([i, j, k]) => { const a = m.v[i], b = m.v[j], c = m.v[k], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n); return l > 1e-9 ? n.map((x) => x / l) : null; });
+// Are two surfaces of a mesh pieces of one curved one? The same number, or both over one curve of an outline (faces[s].bend: { of: which curve, d: the way the outline runs there }, solids.js) and next to each other on it.
+// Where two far places of one curve meet, as at the ridge of an oval roof, the outline runs another way: that line is real
+const NEXT = Math.cos((12 * Math.PI) / 180);
+export function oneSurface(m, s, r) { if (s === r) return true; const a = m.faces?.[s], b = m.faces?.[r]; return !!(a?.bend && b?.bend) && a.bend.of === b.bend.of && a.part === b.part && (a.step || 0) === (b.step || 0) && a.id === b.id && a.bend.d[0] * b.bend.d[0] + a.bend.d[1] * b.bend.d[1] > NEXT; }
 // the edges to draw: where the surface turns by more than so many degrees
 export function creases(m, deg = 35) {
   const N = m.t.map(([i, j, k]) => { const a = m.v[i], b = m.v[j], c = m.v[k], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n); return l > 1e-9 ? n.map((x) => x / l) : null; }), at = new Map(), out = [], c = Math.cos((deg * Math.PI) / 180);

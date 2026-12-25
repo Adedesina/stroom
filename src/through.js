@@ -4,7 +4,7 @@
 // walls that stand in the same line on the levels it reaches. Those cuts are worked out here from the opening each time, so they can
 // never disagree with it. The floor between runs up to the glass and stops there (the owner's choice, 2026-12-20); with no glass it runs on.
 import { frame, standing } from './openings.js';
-import { wallT, centerline } from './walls.js';
+import { wallT, centerline, floorOf } from './walls.js';
 import { outline, facets, clip, shaped } from './profile.js';
 
 const EPS = 0.05, cross = (a, b) => Math.abs(a[0] * b[1] - a[1] * b[0]);
@@ -32,7 +32,7 @@ export function comingUp(levels, i) {
     const lines = new Map();
     for (const o of tall) {
       const host = below.state.walls[o.wall]; if (!host || host.kind) continue;
-      if (!lines.has(host.id)) lines.set(host.id, Object.values(me.state.walls).map((w) => ({ w, on: inLine(host, w) })).filter((x) => x.on).sort((p, q) => q.on.b - q.on.a - p.on.b + p.on.a));
+      if (!lines.has(host.id)) lines.set(host.id, Object.values(floorOf(me.state).walls).map((w) => ({ w, on: inLine(host, w) })).filter((x) => x.on).sort((p, q) => q.on.b - q.on.a - p.on.b + p.on.a));
       const glass = [];
       for (const { w, on } of lines.get(host.id)) {
         const a = Math.max(on.a, o.s), b = Math.min(on.b, o.s + o.width); if (b - a < EPS) continue;
@@ -65,14 +65,14 @@ export function atGlass(state, through, floors) {
 export function storeys(levels, j, wall) {
   const out = [];
   for (let i = j + 1; i < levels.length; i++) {
-    const l = levels[i], H = frame(wall), z0 = l.elev - levels[j].elev, on = Object.values(l.state.walls).map((w) => ({ w, on: inLine(wall, w) })).filter((x) => x.on && x.on.b > EPS && x.on.a < H.L - EPS); if (!on.length) break;
+    const l = levels[i], H = frame(wall), z0 = l.elev - levels[j].elev, on = Object.values(floorOf(l.state).walls).map((w) => ({ w, on: inLine(wall, w) })).filter((x) => x.on && x.on.b > EPS && x.on.a < H.L - EPS); if (!on.length) break;
     const opens = [], tees = [], solid = [];      // solid: what stands in that wall, by its real faces: [from, to, id]
     // a column drawn along the wall lies in line with it too, but it stands in the wall: only a wall no longer one lies over is the wall itself
     const host = on.filter((x) => !on.some((y) => y !== x && y.on.a <= x.on.a + EPS && y.on.b >= x.on.b - EPS && (y.on.b - y.on.a > x.on.b - x.on.a + EPS || y.w.id < x.w.id))), self = new Set(host.map((x) => x.w.id));
     for (const { w, on: q } of on) {
       const F = frame(w), back = (s) => H.along(F.at(s).p);
       for (const o of [...Object.values(l.state.wins || {}).filter((o) => o.fill !== 'solid'), ...Object.values(l.state.doors || {}).map((d) => ({ ...d, door: true, sill: 0, head: 80 }))]) if (o.wall === w.id && o.s != null) { const e = [back(Math.max(0, o.s)), back(Math.min(F.L, o.s + o.width))]; opens.push({ ...o, s: Math.min(...e), width: Math.abs(e[1] - e[0]), sill: (o.sill ?? 30) + z0, head: (o.head ?? 84) + z0, name: l.name }); }
-      for (const o of Object.values(l.state.walls)) if (o.id !== w.id && !o.kind) { const P = centerline(o); for (const p of [P[0], P[P.length - 1]]) { const u = F.along(p); if (F.off(p) < wallT(w) / 2 + EPS && u > 0.5 && u < F.L - 0.5 && !inLine(w, o)) { const c = back(u); tees.push([c - wallT(o) / 2, c + wallT(o) / 2]); } } }
+      for (const o of Object.values(floorOf(l.state).walls)) if (o.id !== w.id && !o.kind) { const P = centerline(o); for (const p of [P[0], P[P.length - 1]]) { const u = F.along(p); if (F.off(p) < wallT(w) / 2 + EPS && u > 0.5 && u < F.L - 0.5 && !inLine(w, o)) { const c = back(u); tees.push([c - wallT(o) / 2, c + wallT(o) / 2]); } } }
       if (self.has(w.id)) for (const [a, b, , id] of standing(l.state, w.id)) if (!self.has(id)) { const m = F.at((a + b) / 2), c = H.along(m.p), h = (b - a) / 2; solid.push([c - h, c + h, id]); }
     }
     out.push({ id: l.id, name: l.name, z0, z1: z0 + Math.min(l.clear, Math.max(...on.map(({ w }) => w.height ?? l.clear))), spans: on.map((x) => [x.on.a, x.on.b]), opens, tees, solid });

@@ -147,7 +147,7 @@ export function wallOutline(P, t) {
 }
 function thicken(P, t) { return wallOutline(P, t); }
 // the same with ends that reach past each end by half the thickness: the room a wall takes up at a junction
-function thickenSq(P, t) {
+export function thickenSq(P, t) {
   const Q = P.map((q) => q.slice()), n = Q.length;
   Q[0] = add(Q[0], mul(endDir(P, 0), t / 2)); Q[n - 1] = add(Q[n - 1], mul(endDir(P, 1), t / 2));
   return wallOutline(Q, t);
@@ -180,10 +180,22 @@ export function shellWalls(shell) {
 export const boxOf = (P) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of P) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [a, b, c, d]; };
 const inBox = (p, b, k) => p[0] >= b[0] - k && p[0] <= b[2] + k && p[1] >= b[1] - k && p[1] <= b[3] + k;
 
+// ---------- walls that stand on a roof ----------
+// The front and the cheeks of a dormer (dormer.js) are walls like any other, but they stand on a roof and not on the floor: wall.stands = the id of that roof. They bound no room of this
+// level, and a wall of the floor that happens to be under them has nothing to do with them.
+// floorOf: the same state with only what stands on the floor. The very same object where there is nothing else, so nothing is worked out twice
+const floors = new WeakMap();
+export function floorOf(s) {
+  const W = Object.values(s.walls); if (!W.some((w) => w.stands)) return s; const n = [s.walls, s.wins, s.doors].map((o) => Object.keys(o || {}).join()).join('|'); let r = floors.get(s); if (r && r.n === n && r.W === s.walls) return r.q;
+  const on = (L) => Object.fromEntries(Object.entries(L || {}).filter(([, o]) => !s.walls[o.wall]?.stands)); r = { n, W: s.walls, q: { ...s, walls: Object.fromEntries(W.filter((w) => !w.stands).map((w) => [w.id, w])), doors: on(s.doors), wins: on(s.wins) } }; floors.set(s, r); return r.q;
+}
+// the walls this one can touch: those that stand on the same roof, or those on the floor
+export const peers = (s, w) => Object.values(s.walls).filter((o) => (o.stands || null) === (w?.stands || null));
+
 // ---------- solve ----------
 // Returns { walls: Map(id -> { w, P, t, h, rings, raw, ends: [junction|null, junction|null], openings }), joins: [...], plan: rings }
 export function solveWalls(s, doorGeoms = []) {
-  const items = [...shellWalls(s.shell), ...Object.values(s.walls)].map((w, order) => {
+  const items = [...shellWalls(s.shell), ...Object.values(s.up ? s.walls : floorOf(s).walls)].map((w, order) => {
     const P = centerline(w);
     return { w, id: w.id, P, t: wallT(w), h: wallH(w), shell: !!w.shell, order, ext: [0, 0], cuts: [], ends: [null, null], cutBy: new Set() };
   }).filter((it) => pathLength(it.P) > GEO_EPS);
@@ -339,7 +351,7 @@ export function solveWalls(s, doorGeoms = []) {
   // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
   //    that sits right at a junction never leaves a notch in the joined wall's corner
   const opens = [];
-  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), also: d.also?.map((x) => x.id) || [] });
+  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), also: d.also?.map((x) => x.id) || [], ...(!d.kind || d.kind === 'door' ? { hung: { far: !!d.hinge, side: (d.swing ?? 1) >= 0 ? 1 : -1, glass: !!(s.doors[d.id]?.glass) } } : {}) });
   for (const wn of s.shell.windows) {
     const W = s.shell.w, H = s.shell.h, c = { N: 0, S: H, W: 0, E: W }[wn.side], v = wn.side === 'W' || wn.side === 'E';
     opens.push({ host: 'shell:' + wn.side, kind: 'window', v, c, lo: wn.a, hi: wn.b, panes: [v ? [[c, wn.a], [c, wn.b]] : [[wn.a, c], [wn.b, c]]] });
@@ -423,7 +435,7 @@ function weld(items) {
 export function attachments(s, id) {
   const w = s.walls[id]; if (!w) return [];
   const P = centerline(w), out = [];
-  const others = [...Object.values(s.walls)];
+  const others = peers(s, w);
   for (const o of others) {
     if (o.id === id) continue;
     for (const e of [0, 1]) {
@@ -441,7 +453,9 @@ export function attachments(s, id) {
 // (as an architect's tool stretches a partition when the wall it tees into moves). Doors and windows keep their
 // place in the room (model.js pins them before the move and finds them again after).
 const tidyCoord = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v);
-export function carry(s, id, att, { keepParallel = false, along = false } = {}) {
+// line: the wall moved square to itself. At a corner where another wall goes on in one line with it and a third one crosses, the one in line stays where it is and the crossing one still reaches it: the moved wall
+// steps out of the line. Without a wall across, nothing would close the step, and the one in line is stretched as before
+export function carry(s, id, att, { keepParallel = false, along = false, line = false } = {}) {
   const w = s.walls[id]; if (!w) return;
   const P = centerline(w);
   // along: a wall lying in this one (a column or a thicker piece drawn on its line) goes with it, whole. Sliding its two
@@ -451,6 +465,7 @@ export function carry(s, id, att, { keepParallel = false, along = false } = {}) 
     for (const x of [a, b]) { const q = add(pointAt(P, x.u), x.off); if (x.e) [o.x2, o.y2] = q.map(tidyCoord); else [o.x1, o.y1] = q.map(tidyCoord); }
     att = att.filter((x) => x !== a && x !== b);
   }
+  const way = (o) => norm([o.x2 - o.x1, o.y2 - o.y1]), runs = (a) => { const o = s.walls[a.o]; return !!o && !o.bulge && !o.via?.length && Math.abs(cross(way(o), way(w))) < 1e-6; }, step = line && P.length === 2 ? [0, 1].map((we) => { const L = att.filter((a) => a.kind === 'end' && a.we === we && s.walls[a.o]); return L.some(runs) && L.some((a) => !runs(a)); }) : [];
   for (const a of att) {
     const o = s.walls[a.o]; if (!o) continue;
     const kx = a.e ? 'x2' : 'x1', ky = a.e ? 'y2' : 'y1', fx = a.e ? 'x1' : 'x2', fy = a.e ? 'y1' : 'y2';
@@ -459,6 +474,7 @@ export function carry(s, id, att, { keepParallel = false, along = false } = {}) 
       const target = a.we ? P[P.length - 1] : P[0];
       const od = norm([o[kx] - o[fx], o[ky] - o[fy]]), wd = norm(sub(P[P.length - 1], P[0]));
       if (keepParallel && Math.abs(cross(od, wd)) < 1e-6) continue;   // a wall running straight on from a slid wall stays put
+      if (step[a.we]) { if (runs(a)) continue; const f = [o[fx], o[fy]], was = [o[kx], o[ky]]; if (dot(sub(target, f), sub(was, f)) > 0 && dist(target, f) < dist(was, f)) continue; }
       np = target;
     } else if (along >= 2 && (o.bulge || o.via?.length)) {      // a curve has no straight line to slide along: its end stays level with where it was
       np = add(closest(P, sub([o[kx], o[ky]], a.off)).q, a.off);

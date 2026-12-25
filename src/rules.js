@@ -53,6 +53,14 @@ export const RULES = {
   floorToFloor: r({ value: 120, text: 'Floor-to-floor height of a new level (10 ft)', source: 'Stroom default, agreed with the owner 2026-12-17; typical residential 9 to 10 ft' }),
   slabDepth:    r({ value: 12, text: 'Floor structure depth between levels (12 in)', source: 'Typical wood-joist or thin concrete floor depth' }),
   overhang:     { text: 'A wall past the level below stands on a cantilevered slab: it needs structure to carry it', source: 'Structural judgement', status: 'design rule' },
+  dormerFront:  { value: 42, short: 18, least: 12, width: 24, text: 'A new dormer has a front 42 in high over the slope, less where the ridge is near; its front is never lower than 12 in, and it is never narrower than 24 in', source: 'Stroom default, chosen here: room for a small window. Not from a book', status: 'design judgement' },
+  lowSlope:     { value: 2, text: 'A parapet stands on a roof that falls no more than 2 in 12', source: 'The usual line between a low slope and a steep one: recalled, not looked up', status: 'recalled, to verify' },
+  parapetWall:  { value: 6, text: 'A new parapet is 6 in thick until another thickness is typed', source: 'Stroom default, chosen here. Not from a book', status: 'design judgement' },
+  roofFall:     { value: 0.25, text: 'A flat roof falls at least 1/4 in 12 to where its water runs off', source: 'IBC 1507 and IRC R905, minimum slope of membrane roofs: recalled, not looked up', status: 'recalled, to verify' },
+  roofUnder:    { text: 'A roof covers only what no floor covers', source: 'Stroom design rule', status: 'design rule' },
+  tallWall:     { text: 'A wall goes no higher than its storey', source: 'Stroom design rule', status: 'design rule' },
+  roofCut:      { text: 'A window is wholly under the roof over its wall', source: 'Stroom design rule', status: 'design rule' },
+  standIn:      { text: 'A wall, window, door, column or chimney is a real part, not a plain shape that looks like one', source: 'Stroom hard rule, 22 December 2026', status: 'design rule' },
   stairUp:      { text: 'An upper level is reached by a stair', source: 'Physical', status: 'physical' },
   stairRest:    { text: 'A stair starts on a floor and arrives on a floor', source: 'Physical', status: 'physical' },
   doorTall:     { value: 80, text: 'A door with no height of its own is taken as 6 ft 8 in tall, for what its leaf can hit', source: 'Common door size (6 ft 8 in)', status: 'physical' },
@@ -89,6 +97,29 @@ export const RULES = {
   mulchRing:    r({ value: 6, text: 'A tree in a lawn stands in a ring of mulch about 6 ft across, kept off its trunk', source: 'University of Florida IFAS, for a trunk 2 in thick' }),
   siding:       r({ value: 6, text: 'Soil lies at least 6 in below wood siding', source: 'IRC R317.1, as quoted by the town of Middleton, Idaho' }),
   overSill:     { text: 'What stands before a window grows no higher than its sill', source: 'Geometry: its grown height against the sill', status: 'design rule' },
+  // Columns and beams (2026-12-23, docs/geometry/STRUCTURE.md). The strength of what they are made of is in src/sections.js, each value with its source
+  loadFloor:    r({ value: 40, text: 'People and furniture on a floor: 40 lb on each square foot', source: 'IRC 2021 Table R301.5' }),
+  loadSleep:    r({ value: 30, text: 'The same in a bedroom: 30 lb', source: 'IRC 2021 Table R301.5' }),
+  loadDeck:     r({ value: 60, text: 'A balcony or deck: 60 lb', source: 'ASCE 7-16 Table 4.3-1: one and a half times the floor it serves' }),
+  loadRoof:     r({ value: 20, text: 'People working on a roof: 20 lb. Snow is not in it', source: 'IRC 2021 Table R301.6' }),
+  loadDead:     r({ value: 10, text: 'The floor or roof itself: 10 lb on each square foot', source: 'IRC 2021 joist tables R502.3.1; a concrete floor weighs far more' }),
+  sagLive:      r({ value: 360, text: 'Under people and furniture a beam sags at most a 360th of its length', source: 'IRC 2021 Table R301.7' }),
+  sagAll:       r({ value: 240, text: 'Under all of its load a beam sags at most a 240th of its length', source: 'IBC 2021 Table 1604.3' }),
+  beamHead:     r({ value: 80, text: 'At least 6 ft 8 in clear under a beam where one walks', source: 'IBC 2021 1003.3; houses IRC R305.1' }),
+  lintelSeat:   r({ value: 1.5, text: 'A lintel rests at least 1½ in on the wall at each side', source: 'IRC 2021 R502.6' }),
+  wallSet:      r({ value: 12, text: 'A wall that carries may stand beside the wall or beam under it by as much as the floor is deep: 12 in', source: 'IRC R502.4: no more than the depth of the joists', status: 'recalled, to verify' }),
+  wetBolt:      r({ value: 0.7, text: 'A bolt in wood that stays wet holds 0.7 of what it holds in dry wood', source: 'NDS 2018 Table 11.3.3', status: 'recalled, to verify' }),
+  shakes:       r({ value: 8, text: 'A floor that shakes fewer than 8 times a second lets people feel others walk', source: 'ASCE 7-02 CB.1.3: a sag of 5 mm under its load, which is 8 times a second by its formula', status: 'verified' }),
+  wallLb:       r({ value: 11, thick: 12, text: 'What a wall of wood studs weighs: 11 lb on each square foot of its face, 12 when it is thicker than 6½ in. Openings are not taken off. For brick, block and concrete see MADE in loads.js', source: 'ASCE 7-02 Table C3-1: exterior stud walls, 2×4 and 2×6', status: 'verified' }),
+  wallGlass:    r({ value: 8, text: 'What a glass wall or a low wall weighs: 8 lb on each square foot', source: 'ASCE 7-02 Table C3-1: windows, glass, frame and sash; studs with gypsum board at each side', status: 'verified' }),
+  snowFlat:     r({ value: 0.7, text: 'Snow on a roof is 0.7 of the snow on the ground, and at least the ground snow up to 20 lb', source: 'ASCE 7-02 7.3, for an ordinary heated building in ordinary country; 7.6 for snow on one side, 7.7 for drifts, 7.10 for rain on it. What slides off a steep roof onto a lower one is not counted', status: 'verified' }),
+  windWay:      r({ value: 0.85, text: 'The strongest wind does not come from the worst side: 0.85 of it is counted', source: 'ASCE 7-02 Table 6-4', status: 'verified' }),
+  braceShear:   r({ value: 240, wind: 335, text: 'A wall with 7/16 in wood panels nailed every 6 in holds 240 lb a foot against an earthquake, 335 against wind', source: 'SDPWS 2015 Table 4.3A, sheathing grade, 8d nails at 6 in, half of the tabled 480 and 670', status: 'verified' }),
+  sideways:     { text: 'Enough length of wall to hold the building against wind and earthquake. An engineer has to check it', source: 'ASCE 7-02 6.5 and 9.5.4; SDPWS 2015 4.3', status: RECALLED },
+  spanAll:      { text: 'What a column or beam is asked to carry beside what it can take. An engineer has to check it', source: 'NDS 2018, AISC 360-16 (ASD), ACI 318-19; matched to published examples in tests-structure.html', status: RECALLED },
+  held:         { text: 'Something holds each end of a beam, and a column stands on something', source: 'Physical', status: 'physical' },
+  beamClash:    { text: 'A beam does not run through a door, a stair or another beam', source: 'Physical', status: 'physical' },
+  lintel:       { text: 'An opening in a wall that holds weight needs a lintel', source: 'Structural judgement; IRC 2021 R602.7', status: 'design rule' },
   stairTreadDefault: { value: 11, text: 'Tread depth of a new stair (11 in)', source: 'Design default: comfortable, above the 10 in minimum', status: 'design rule' },
 };
 
@@ -97,8 +128,8 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape'];
-const NOTES = ['privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash'];
+const NOTES = ['roofUnder', 'tallWall', 'standIn', 'roofCut', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'lintel'];
 //   garden    advice on what is planted: a switch of its own, off until asked for, never red
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');
 

@@ -4,7 +4,7 @@ import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
@@ -15,7 +15,14 @@ import { stairSense, between, under, isSpiral, PASS } from './staircheck.js';
 import { endsUnder } from './stairwalls.js';
 import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
+import { sideSay } from './sideways.js';
+import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
+import { footOfMember, framingOf } from './framing.js';
 import { shapeFoot } from './shapes.js';
+import { standIns } from './standin.js';
+import { overhead } from './dormer.js';
+import { underFloor } from './follow.js';
+import { fmtIn } from './units.js';
 
 // ---------- doors ----------
 export function entryDoor(s) {
@@ -143,6 +150,7 @@ function raysFor(solids, roomOf, size) {
 // ---------- main ----------
 const upGeoms = (s, list = []) => list.map((o) => { const g = winGeom(s, o.base ? { ...o, mates: list } : o); if (g) { g.virtual = true; g.from = o.from; } return g; }).filter(Boolean);
 export function analyze(s, opts = {}) {
+  const drawing = s; let solved = null; s = floorOf(s);      // the walls that stand on a roof bound no room and stand on no floor: they are worked out by themselves (dormer.js, upOf)
   const F = frameOf(s), { ox, oy } = F, W = F.W, H = F.H, N = W * H, open = !!s.shell.open;
   const vE = new Uint8Array((W + 1) * H), hE = new Uint8Array((H + 1) * W);
   for (let j = 0; j < H; j++) { vE[j] = 1; vE[W * H + j] = 1; }
@@ -824,6 +832,16 @@ export function analyze(s, opts = {}) {
   }
   // a shape that cannot be made, or that nothing is left of (carve.js)
   for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
+  { const q = opts.code && opts.pushed?.now?.worst; if (q?.use > 1) add({ key: 'sideways', level: 'hard', rule: 'sideways', msg: `${sideSay(q)}${opts.pushed.now.heavy >= 1 ? `. ${Math.round(opts.pushed.now.heavy)} ft of brick, block or concrete is not counted` : ''}. An engineer has to check it` }); }
+  if (hasFrame(s) || needLintel(s).length) frameChecks(s, { add, doors, stairs: ownSt, cellAt, roomOf, rooms, opts });
+  // a roof that a floor was put over later (follow.js), and a wall that was told to be higher than its storey: it stops at the slab
+  { const L = underFloor(drawing); if (L.length) { const all = L.every((q) => q.all), p = shapeFoot(s.shapes[L[0].id]).rings[0] || [], mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `roofUnder:${L[0].id}`, level: 'soft', rule: 'roofUnder', n: L.length, msg: all ? 'This roof lies wholly under the floor above. Delete it, and put one on the top level' : 'The floor above goes through this roof. Press Roof to fit it to what is open to the sky', at: p.length ? { x: mid(0), y: mid(1) } : null, shape: L[0].id }); } }
+  { const tall = s.clearH ? walls.filter((w) => !w.stands && w.height != null && w.height > s.clearH + 0.5) : []; if (tall.length) { const w = tall.reduce((a, b) => (b.height > a.height ? b : a)), P = frame(w).at(0.5).p, ft = (x) => fmtIn(Math.round(x)); add({ key: `tallWall:${w.id}`, level: 'soft', rule: 'tallWall', n: tall.length, msg: `${tall.length > 1 ? `${tall.length} walls are` : 'A wall is'} set to ${ft(w.height)}, but this storey has room for ${ft(s.clearH)}: ${tall.length > 1 ? 'they stop' : 'it stops'} there. Make the storey higher to go on up`, at: { x: P[0], y: P[1] }, wall: w.id }); } }
+  // a plain shape where a real part belongs (standin.js): one remark for each kind of part
+  for (const w of standIns(s)) { const p = shapeFoot(s.shapes[w.ids[0]]).rings[0] || [], mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `standin:${w.kind}`, level: 'soft', rule: 'standIn', n: w.ids.length, msg: w.msg, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.ids[0], shapes: w.ids }); }
+  const geoNow = () => solved || (solved = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]));
+  // a roof that comes down over a window: the opening is cut there as it is built, and nobody would know. One rule for every wall under every roof, on the floor or on a slope
+  { const cut = Object.values(drawing.shapes || {}).some((sh) => sh.slope) && Object.values(drawing.wins).map((o) => ({ o, by: overhead(drawing, o, { get geo() { return geoNow(); } }) })).filter((q) => q.by != null && q.by < -0.5 && drawing.walls[q.o.wall]); if (cut?.length) { const w = cut.sort((a, b) => a.by - b.by)[0], P = frame(drawing.walls[w.o.wall]).at(w.o.s + w.o.width / 2).p, by = Math.round(-w.by); add({ key: `roofCut:${w.o.id}`, level: 'soft', rule: 'roofCut', n: cut.length, msg: cut.length > 1 ? `The roof cuts off the top of ${cut.length} windows, up to ${by} in` : `The roof cuts ${by} in off the top of a window`, at: { x: P[0], y: P[1] }, win: w.o.id }); } }
   labelRooms(rooms, roomOf, occ, F);
   if (opts.garden) { try { checks.push(...opts.garden(s)); } catch (e) { console.warn('garden advice', e); } }      // gardenadvice.js, handed in: the checks need nothing of the plants
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
@@ -836,7 +854,7 @@ export function analyze(s, opts = {}) {
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
-    get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors])); }, solids,   // solved wall geometry, only when something draws it
+    get geo() { return this._geo || (this._geo = geoNow()); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
     navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
     sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment
@@ -848,6 +866,23 @@ export function analyze(s, opts = {}) {
   };
 }
 
+// Columns and beams (structure.js). What contradicts itself (an end in the air, a beam through a door) is geometry and always said; what they carry beside what they can take, and how low one
+// may hang, is code: only when asked for. A missing lintel is a remark
+function frameChecks(s, { add, doors, stairs, cellAt, roomOf, rooms, opts }) {
+  framingOf(s);      // how high each column goes under the roofs, before anything is said of it
+  for (const [i, w] of standing(s, opts.frameBelow || null).entries()) add({ key: `held:${w.id}:${w.code}:${i}`, level: w.hard ? 'hard' : 'soft', rule: w.code === 'clash' ? 'beamClash' : 'held', msg: w.say, at: w.at, member: w.id });
+  // one remark for all that are short of a lintel for the same reason; the card of each says it of that one
+  for (const why of new Set(needLintel(s).map((n) => n.why))) { const L = needLintel(s).filter((n) => n.why === why), n = L[0], k = L.length, D = L.filter((q) => q.door).length; add({ key: `lintel:${why}`, level: 'soft', rule: 'lintel', n: k, msg: k === 1 ? `${n.door ? 'A door' : 'A window'} stands in a wall that ${why}, with no lintel over it` : `${k} ${D === k ? 'doors' : D ? 'doors and windows' : 'windows'} stand in a wall that ${why}, with no lintel over them`, one: `It stands in a wall that ${why}, with no lintel over it`, at: n.at, opening: n.o, openings: L.map((q) => q.o) }); }
+  const f = membersOf(s), mid = (l) => { const x = (l.x0 + l.x1) / 12; return { x: l.A[0] + l.t[0] * x, y: l.A[1] + l.t[1] * x }; }, low = new Set();
+  for (const l of f.lines) { if (l.el.role === 'lintel') continue; const R = [footOfMember(s, l.id)[l.i]], once = (k, c) => { if (!low.has(l.id + k)) { low.add(l.id + k); add({ key: `beam:${l.id}:${k}`, member: l.id, ...c }); } }, N = nameOf(s, l.id), low_ = lowest(l);
+    for (const g of doors) { const P = g.arc && g.hingeP ? [g.hingeP, ...g.arc] : g.swingPoly, head = g.head || RULES.doorTall.value; if (P?.length > 2 && low_ < head && l.top > 0 && overlapDepth(R, P) > RULES.doorGraze.value / CELL_IN) once(`door${g.id}`, { level: 'hard', rule: 'beamClash', msg: `${N} is in the way of a door: it hangs ${Math.round(low_)} in above the floor, and the door is ${Math.round(head)} in high`, at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] } }); }
+    for (const pl of stairs) if (!pl.lift) { let least = Infinity, at = null; for (const q of [...pl.steps, ...pl.landings]) if (overlapDepth(R, q.poly) > 0.05 && l.top > q.top) { const h = low_ - q.top; if (h < least) { least = h; at = q.poly; } } if (least < RULES.stairHead.value) once(`stair${pl.id}`, { level: 'hard', rule: least <= 0 ? 'beamClash' : 'stairHead', msg: least <= 0 ? `${N} runs through the stair` : `${N} is too low over the stair: ${Math.floor(least)} in clear`, at: { x: at[0][0], y: at[0][1] } }); }
+    if (low_ < RULES.beamHead.value && l.top > 1) { const n = 12; for (let i = 0; i <= n; i++) { const x = (l.x0 + ((l.x1 - l.x0) * i) / n) / 6, p = [l.A[0] + l.t[0] * x, l.A[1] + l.t[1] * x], c = cellAt(p[0], p[1]), r = c >= 0 ? roomOf[c] : -1; if (r >= 0 && !rooms[r].out) { once('head', { level: 'hard', rule: 'beamHead', msg: `${N} is too low to walk under: ${Math.floor(low_)} in above the floor`, at: { x: p[0], y: p[1] } }); break; } } } }
+  if (!opts.code) return; const W = workOut(s, { above: opts.frameAbove || null, air: opts.frameAir || null });
+  // what stands on this level's ceiling with nothing found under it: said once for the heaviest, and only where the frame is drawn
+  if (hasFrame(s) && W.lost.length) { const q = W.lost.reduce((a, b) => (b.lb > a.lb ? b : a)), lb = W.lost.reduce((a, b) => a + b.lb, 0); if (lb > 200) add({ key: 'loose', level: 'soft', rule: 'spanAll', msg: `${Math.round(lb / 10) * 10} lb from the level above (${q.name}) comes down where no beam, joist, column or wall was found under it, and is not counted`, at: { x: q.at[0], y: q.at[1] } }); }
+  for (const r of W.all) { const P = r.line ? mid(r.line) : r.at ? { x: r.at[0], y: r.at[1] } : null, N = nameOf(s, r.id); if (r.say) { if (!standing(s).some((w) => w.id === r.id)) add({ key: `span:${r.id}`, level: 'soft', rule: 'spanAll', msg: `${N} was not worked out: ${r.say}`, at: P, member: r.id }); continue; } for (const c of r.checks) if (c.use > 1) add({ key: `span:${r.id}:${c.k}`, level: 'hard', rule: 'spanAll', msg: c.k === 'lift' && !c.lim ? `${N}: ${checkSay(s, c)}. An engineer has to check it` : `${N}: ${CHECK[c.k].toLowerCase()} at ${pct(c.use)} of its limit (${checkSay(s, c)}). An engineer has to check it`, at: P, member: r.id }); }
+}
 function centre(rm, F) {
   return { x: (rm.minI + rm.maxI + 1) / 2 + F.ox, y: (rm.minJ + rm.maxJ + 1) / 2 + F.oy };
 }

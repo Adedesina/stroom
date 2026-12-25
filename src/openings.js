@@ -13,12 +13,12 @@ import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, be
 import { minus, joined, shadow } from './csg.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
 import { shaped, outline, facets } from './profile.js';
-import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
+import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN, peers } from './walls.js';
 
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
 export const STEP = 2 / CELL_IN;        // openings move in 2 in steps, counted from the face they are measured to
 export const PANE_MAX = 36 / CELL_IN;   // a flat-glazed window is split into panes no wider than 36 in
-export const DEF_SILL = 30, DEF_HEAD = 84;
+export const DEF_SILL = 30, DEF_HEAD = 84, DOOR_CUT = 80;      // a door is cut 6 ft 8 in high (prisms.js, DOOR_H)
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
@@ -93,7 +93,7 @@ function curveOn(F, P, e, reach, sa, half, far = 8) {
 export function buried(s, w) {
   if (!w || isCurved(w)) return [];
   const F = frame(w), t = wallT(w) / 2, h = wallHs(s, w);
-  return Object.values(s.walls).filter((o) => o.id !== w.id && !isCurved(o) && wallHs(s, o) <= h && [[o.x1, o.y1], [o.x2, o.y2]].every((p) => F.off(p) + wallT(o) / 2 <= t + GEO_EPS)
+  return peers(s, w).filter((o) => o.id !== w.id && !isCurved(o) && wallHs(s, o) <= h && [[o.x1, o.y1], [o.x2, o.y2]].every((p) => F.off(p) + wallT(o) / 2 <= t + GEO_EPS)
     && Math.max(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) > GEO_EPS && Math.min(F.along([o.x1, o.y1]), F.along([o.x2, o.y2])) < F.L - GEO_EPS);
 }
 // The stretches of this straight wall that another wall's drawn outline (no reach past its own ends) covers: [from, to] pairs, one for each straight piece of it.
@@ -115,7 +115,7 @@ function covers(F, t, w, o) { const r = coverRuns(F, t, o); return r.length ? [M
 export function doorClear(s, d) {
   const w = s.walls[d.wall]; if (!w || d.s == null || isCurved(w)) return null;
   const F = frame(w), t = wallT(w), m = F.at(d.s + d.width / 2).p, hidden = new Set(buried(s, w).map((o) => o.id)), runs = [], by = new Set();
-  for (const o of [...shellWalls(s.shell), ...Object.values(s.walls)]) {
+  for (const o of [...shellWalls(s.shell), ...peers(s, w)]) {
     if (o.id === w.id || hidden.has(o.id)) continue;
     const r = d.width / 2 + t + wallT(o) * 2; let P = isCurved(o) ? centerline(o) : [[o.x1, o.y1], [o.x2, o.y2]];
     if (P.every((p) => p[0] > m[0] + r) || P.every((p) => p[0] < m[0] - r) || P.every((p) => p[1] > m[1] + r) || P.every((p) => p[1] < m[1] - r)) continue;
@@ -137,7 +137,7 @@ export function doorClear(s, d) {
 export function standing(s, wallId) {
   const w = s.walls[wallId]; if (!w) return [];
   const F = frame(w), t = wallT(w), L = F.L, hidden = new Set(buried(s, w).map((o) => o.id)), out = [];
-  for (const o of Object.values(s.walls)) {
+  for (const o of peers(s, w)) {
     if (o.id === wallId || o.kind || hidden.has(o.id)) continue;
     const P = centerline(o), ends = [P[0], P[P.length - 1]], h = wallT(o) / 2; let r = null;
     for (const p of ends) { const u = F.along(p); if (F.off(p) < t / 2 + 0.05 && u > -0.5 && u < L + 0.5) r = r ? [Math.min(r[0], u - h), Math.max(r[1], u + h)] : [u - h, u + h]; }
@@ -156,7 +156,7 @@ export function bays(s, wallId) {
 export function faces(s, wallId) {
   const w = s.walls[wallId]; if (!w) return null;
   const F = frame(w), t = wallT(w), L = F.L, ends = [0, 0], near = [0, 0], body = [], inside = new Set(buried(s, w).map((o) => o.id));
-  const others = [...shellWalls(s.shell), ...Object.values(s.walls)].filter((o) => o.id !== wallId && !inside.has(o.id));
+  const others = [...shellWalls(s.shell), ...peers(s, w)].filter((o) => o.id !== wallId && !inside.has(o.id));
   const half = (o, dirO, sAt) => { const tg = F.at(Math.max(0, Math.min(L, sAt))).t, sin = Math.abs(cross(norm(dirO), tg)); return Math.min(wallT(o) * 2, wallT(o) / 2 / Math.max(0.25, sin)); };
   // a wall that runs on from this one's end, smoothly or nearly (a straight into its curve), stands in nobody's way:
   // it takes only the sliver where the two faces mitre, not the width of a wall crossing at a sharp angle
@@ -192,10 +192,12 @@ export function faces(s, wallId) {
   return { F, L, ends, near, taken, body: body.sort((a, b) => a[0] - b[0]) };
 }
 // The free stretches of a wall, face to face: [a, b] pairs (cells along the wall).
+// z: [from, to], how high the opening goes that asks, in inches: one that stands wholly over or under it is not in its way, as in Check (openClash). Not said: that of skip, the opening that is moved
 // asDrawn: the older rule, kept for the glass of glass and curtain walls, so that no saved drawing changes by itself.
-export function stretches(s, wallId, skip = null, asDrawn = false) {
-  const fc = faces(s, wallId); if (!fc) return [];
-  const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null && !isSolid(o)) held.push(reachOf(s, o));
+export const upTo = (o) => (o.sill != null || o.head != null ? [o.sill ?? 0, o.head ?? DOOR_CUT] : [0, DOOR_CUT]);
+export function stretches(s, wallId, skip = null, asDrawn = false, z = null) {
+  const fc = faces(s, wallId); if (!fc) return []; if (!z && skip) { const me = s.doors[skip] || s.wins?.[skip]; if (me) z = upTo(me); }
+  const held = []; for (const o of [...Object.values(s.doors), ...Object.values(s.wins || {})]) if (o.wall === wallId && o.id !== skip && o.s != null && !isSolid(o) && !(z && (upTo(o)[0] >= z[1] - 0.01 || upTo(o)[1] <= z[0] + 0.01))) held.push(reachOf(s, o));
   const runs = (ends, more) => {
     const blocks = [...fc.body, ...held, ...more].sort((a, b) => a[0] - b[0]), out = []; let cur = ends[0];
     for (const [a, b] of blocks) { if (a > cur) out.push([cur, a]); cur = Math.max(cur, b); }
@@ -210,9 +212,9 @@ export function stretches(s, wallId, skip = null, asDrawn = false) {
 // Place an opening of a given width so its middle is as near sc as the wall allows.
 // Snaps: to the middle of its free stretch (within tol), else to 2 in steps measured from the face before it.
 // Returns { s, a, b, dims: [to the face before, to the face after], centred } or null if it fits nowhere on this wall.
-export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false, body = isSolid(s.wins?.[skip]) } = {}) {
+export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = false, body = isSolid(s.wins?.[skip]), z = null } = {}) {
   if (body) { const L = frame(s.walls[wallId]).L, x = Math.max(0, Math.min(L - width, sc - width / 2)), q = free ? x : Math.round(x / STEP) * STEP; return L < width - 1e-6 ? null : { s: q, a: 0, b: L, dims: [q, L - q - width], centred: false }; }      // a solid stands on the wall's face, over anything
-  const runs = stretches(s, wallId, skip).filter(([a, b]) => b - a - 2 * JAMB >= width - 1e-9);
+  const runs = stretches(s, wallId, skip, false, z).filter(([a, b]) => b - a - 2 * JAMB >= width - 1e-9);
   if (!runs.length) return null;
   const want = sc - width / 2;
   const fit = (r) => Math.max(r[0] + JAMB, Math.min(r[1] - JAMB - width, want));
@@ -289,7 +291,7 @@ function shaping(s, w, F, o) {
 // G: its frame, k: the end one walks towards, from: how far along it one starts }, in cells. A curved wall can be gone on to, or left, where it runs on without a bend
 function nextFace(s, w, F, e, side) {
   const bent = !!(F.arc || F.spline), E = F.at(e ? F.L : 0), P = E.p, a = mul(E.t, e ? 1 : -1), N = mul(E.n, side), left_ = Math.sign(cross(a, N)); let best = null;
-  for (const o of Object.values(s.walls)) {
+  for (const o of peers(s, w)) {
     if (o.id === w.id || o.kind) continue; const G = frame(o), C = centerline(o); for (const k of [0, 1]) { const end = C[k ? C.length - 1 : 0], b0 = sub(end, P), l = Math.hypot(...b0); if (l < 0.5) continue; if (G.arc || G.spline ? dist(C[k ? 0 : C.length - 1], P) > JOIN_EPS : G.off(P) > JOIN_EPS || G.along(P) < -JOIN_EPS || G.along(P) > G.L + JOIN_EPS) continue;
       const b = G.arc || G.spline ? mul(G.at(k ? 0 : G.L).t, k ? 1 : -1) : norm(b0), turn = (Math.atan2(dot(b, N), -dot(b, a)) + 2 * Math.PI) % (2 * Math.PI); if (turn > 0.02 && (!best || turn < best.turn)) best = { turn, b, l, o, G, k }; } }
   if (!best) return { why: 'it runs past the end of the wall, and no wall joins there to go round on to' };
@@ -332,7 +334,7 @@ function standsAs(s, q, w, F, f, T) {
   return { m, foot: past.length ? shadow(m).map((r) => r.map(([x, y]) => [x / CELL_IN, y / CELL_IN])) : null };
 }
 // what a body depends on besides itself: the walls, and what is in them when they cut it
-const around = (s, q, w) => JSON.stringify([w, q.round && Object.values(s.walls), q.through && [Object.values(s.wins || {}).filter((o) => !isSolid(o)), Object.values(s.doors)]]);
+const around = (s, q, w) => JSON.stringify([w, q.round && peers(s, w), q.through && [Object.values(s.wins || {}).filter((o) => !isSolid(o)), Object.values(s.doors)]]);
 // a body that stands on a face of a wall: { form, foot: its outline from above, cut: its outline at 4 ft }
 function solidGeom(s, o, w, F) {
   const T = wallT(w) * CELL_IN, q = { ...o, s0: o.s }, f = formOf(q, 0), B = f.say ? f : !(o.round && JOINS) && (o.s + f.lo / CELL_IN < -1e-4 || o.s + f.hi / CELL_IN > F.L + 1e-4) ? { say: 'it runs past the end of the wall' } : kept(`body${JSON.stringify(q)}${around(s, q, w)}`, () => standsAs(s, q, w, F, f, T)), why = B.say || '', g = { id: o.id, kind: 'solid', wall: o.wall, s0: o.s, s1: o.s + o.width, width: o.width, t: wallT(w), valid: !why, form: { o: q, T, ok: !why, why }, sill: o.sill, head: o.head };
@@ -412,7 +414,7 @@ export function travelAt(w, end) { const F = frame(w); return F.at(end ? F.L : 0
 // Bulges that make wall w tangent to the walls joined at its ends: [{ end, bulge, with }]
 export function tangentOptions(s, w) {
   const a = [w.x1, w.y1], b = [w.x2, w.y2], out = [];
-  for (const o of Object.values(s.walls)) {
+  for (const o of peers(s, w)) {
     if (o.id === w.id) continue;
     for (const e of [0, 1]) {
       const p = e ? [o.x2, o.y2] : [o.x1, o.y1];
@@ -445,7 +447,7 @@ export function filletOps(s, aId, ea, bId, eb, T, id) {
   return { R, ta, tb, op: { t: 'batch', label: `Rounded a corner, radius ${Math.round(R * CELL_IN)} in`, ops: [
     { t: 'editWall', id: aId, set: set(ea, ta), carry: false },
     { t: 'editWall', id: bId, set: set(eb, tb), carry: false },
-    { t: 'addWall', id, x1: r6(ta[0]), y1: r6(ta[1]), x2: r6(tb[0]), y2: r6(tb[1]), bulge, ...(A.thick != null ? { thick: A.thick } : {}), ...(A.height != null ? { height: A.height } : {}) },
+    { t: 'addWall', id, x1: r6(ta[0]), y1: r6(ta[1]), x2: r6(tb[0]), y2: r6(tb[1]), bulge, ...(A.thick != null ? { thick: A.thick } : {}), ...(A.height != null ? { height: A.height } : {}), ...(A.made ? { made: A.made } : {}) },
   ] } };
 }
 
@@ -456,7 +458,7 @@ export function cornerOf(s, id) {
   const w = s.walls[id]; if (!w || !isCurved(w) || dist([w.x1, w.y1], [w.x2, w.y2]) < GEO_EPS) return null;
   const at = [0, 1].map((e) => {
     const p = e ? [w.x2, w.y2] : [w.x1, w.y1], hit = [];
-    for (const o of Object.values(s.walls)) if (o.id !== id) for (const oe of [0, 1]) if (dist(oe ? [o.x2, o.y2] : [o.x1, o.y1], p) < JOIN_EPS) hit.push({ o, oe });
+    for (const o of peers(s, w)) if (o.id !== id) for (const oe of [0, 1]) if (dist(oe ? [o.x2, o.y2] : [o.x1, o.y1], p) < JOIN_EPS) hit.push({ o, oe });
     return hit.length === 1 && !isCurved(hit[0].o) ? { id: hit[0].o.id, e: hit[0].oe, p: hit[0].oe ? [hit[0].o.x2, hit[0].o.y2] : [hit[0].o.x1, hit[0].o.y1], far: hit[0].oe ? [hit[0].o.x1, hit[0].o.y1] : [hit[0].o.x2, hit[0].o.y2] } : null;
   });
   if (!at[0] || !at[1] || at[0].id === at[1].id) return null;

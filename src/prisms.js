@@ -77,17 +77,20 @@ export function shapedCut(F, o, k) {
 // the same pieces as flat-topped boxes, for a drawing that only wants heights (the section)
 export const boxes = (prisms) => prisms.flatMap((p) => (p.mesh ? Array.from({ length: 12 }, (_, i) => { const h = (p.y1 - p.y0) / 12, y = p.y0 + h * i; return { ...p, whole: p, rings: sliceAt(p.mesh, y + h / 2), y0: y, y1: y + h }; }) : p.slices ? p.slices.map((s) => ({ ...p, slices: null, rings: [s.ring], y0: (s.z[0] + s.z[2]) / 2, y1: (s.z[1] + s.z[3]) / 2 })) : [p]));
 
+// the glass of a glass wall or a curtain wall: it goes as high as its wall does
+export const allGlass = (o) => !!o.virtual && String(o.id).startsWith('gl:');
 // Every solid piece to extrude: the walls, and the pieces that fill their openings (door heads, window sills and heads, glass)
 // clearIn (levels): the height up to the slab above. A wall with no height of its own rises to it; a taller one stops
 // under it; a lower one (a half wall, a counter wall) keeps its own height.
-export function wallPrisms(geo, cut = false, clearIn = null) {
+// fit (carve.js): a wall that a roof takes higher rises to its highest point; what then stands out of the roof is taken off its pieces after (fit.piece)
+export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
   const out = [];
   for (const g0 of geo.walls.values()) {
-    const g = clearIn == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, clearIn) : clearIn };
+    const plain = clearIn == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, clearIn) : clearIn }, g = fit?.taller(g0.id) ? { ...plain, h: fit.top(g0.id) } : plain;
     const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
-      const sill = (o.sill ?? SILL * 12) / 12, head = Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
+      const sill = (o.sill ?? SILL * 12) / 12, head = allGlass(o) ? g.h / 12 : Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);
       if (o.form && g.w) { out.push(...formedPieces(g, o, top)); continue; }
       if (o.door && g.w) out.push(...doorFrame(g, o, top));
       if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }

@@ -1,6 +1,7 @@
 import { drawGround, nameGround, drawSiteEdge, tagBeds, cutGround } from './groundplan.js';
 import { bedPieces, plantingOf, nameOfKind } from './planting.js';
 import { landOf, levelOfGround } from './ground.js';
+import { readOf } from './units.js';
 import { runPoint } from './stairs.js';
 import { drawPlan, isMade, cutFill, groundsOf } from './stairdraw.js';
 // Canvas drawing of the plan, lenses, bands and previews.
@@ -9,7 +10,9 @@ import { drawSite, drawAttribution, plainText } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
+import { upOf } from './dormer.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
+import { framed, footOfMember } from './framing.js';
 import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
@@ -114,6 +117,10 @@ export function draw(cv, view, s, A, ui) {
     if (b.ground || (!p.low.length && !p.lines.length)) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
     g.strokeStyle = INK; g.lineCap = 'round'; for (const heavy of [false, true]) { g.lineWidth = heavy ? 1.3 : 0.7; g.beginPath(); for (const [u, v, h] of p.lines) if (h === heavy) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); } g.lineCap = 'butt';
   }
+
+  // columns and beams (framing.js): the same solids as in 3D, cut at the same height. A column is solid where it is cut, a beam overhead is dashed, a joist is one line
+  const posts = framed(s).map((b) => ({ b, p: planOf(b.mesh) })); for (const id of [...Object.keys(s.columns || {}), ...Object.keys(s.beams || {})]) if (isSel(id)) { RP(footOfMember(s, id)); g.strokeStyle = HALO; g.lineWidth = 8; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
+  for (const { p } of posts) if (p.low.length) { RP(p.low); g.fillStyle = SH ? SHEET.paper : '#ffffff'; g.fill('evenodd'); g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); for (const [u, v] of p.lines) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); }
 
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
@@ -269,6 +276,8 @@ export function draw(cv, view, s, A, ui) {
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
   for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = INK; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
+  // the walls of a dormer stand over the cut of the plan, on the roof: an outline, dashed like all that is overhead
+  for (const u of upOf(s)) if (!u.hide) { const on = [...u.geo.walls.keys()].some(isSel); if (on) { ringPath(u.geo.plan); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } ringPath(u.geo.plan); g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
   // windows: two glazing lines along each pane (following a curved wall, or straight panes)
   for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
     g.strokeStyle = INK; g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
@@ -286,6 +295,11 @@ export function draw(cv, view, s, A, ui) {
   for (const { b, p } of bodies) {
     if (p.cut.length) { RP(p.cut); if (b.look === 'glass') g.fillStyle = 'rgba(120,150,165,0.45)'; else g.fillStyle = b.look === 'furn' || b.look === 'mass' ? (SH ? SHEET.paper : '#ffffff') : INK; g.fill('evenodd'); if (b.look === 'mass') hatched(g, () => RP(p.cut), p.cut, X, Y, INK); RP(p.cut); g.strokeStyle = INK; g.lineWidth = b.look === 'mass' ? 2 : 1.2; g.stroke(); }
     if (p.over.length) { RP(p.over); g.strokeStyle = INK; g.lineWidth = 1; g.setLineDash([6, 4]); g.stroke(); g.setLineDash([]); }
+  }
+  for (const { b, p } of posts) {
+    if (p.cut.length) { RP(p.cut); g.fillStyle = b.part === 'out' ? (SH ? SHEET.paper : '#ffffff') : INK; g.fill('evenodd'); g.strokeStyle = INK; g.lineWidth = b.part === 'out' ? 1.2 : 0.8; g.stroke(); }
+    if (!p.over.length || b.as === 'column') continue; g.strokeStyle = INK; g.lineWidth = b.el.role === 'joist' ? 0.7 : 1; const mid = b.el.role === 'joist' && b.part === 'core';
+    if (mid) { const r = footOfMember(s, b.id)[+b.key.split(':')[1]]; g.setLineDash([12, 3, 3, 3]); line(g, X((r[0][0] + r[3][0]) / 2), Y((r[0][1] + r[3][1]) / 2), X((r[1][0] + r[2][0]) / 2), Y((r[1][1] + r[2][1]) / 2)); } else { g.setLineDash([6, 4]); RP(p.over); g.stroke(); } g.setLineDash([]);
   }
   if (editing) {      // the cuts themselves, and what cannot be made: seen while drawing, not on a sheet
     for (const c of Q.cuts) { const sh = s.shapes[c.id]; if (sh.hide) continue; RP(footOf(sh)); g.strokeStyle = isSel(c.id) ? INK : MUT; g.lineWidth = isSel(c.id) ? 1.4 : 1; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
@@ -425,7 +439,7 @@ export function draw(cv, view, s, A, ui) {
   }
   // a number being typed: the field next to the cursor (Enter applies, Esc clears)
   if (ui.numeric != null && ui.numAt) {
-    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏';
+    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏' + (ui.numPrompt === 'Turn' ? '' : `  ${readOf(ui.numeric, 'ft')}`);
     g.font = `400 11px ${FACE}`; const w = g.measureText(t).width + 14;
     g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.roundRect(x, y - 10, w, 20, 5); g.fill(); g.stroke();
     g.textAlign = 'left'; g.fillStyle = INK; g.textBaseline = 'middle'; g.fillText(t, x + 7, y); g.textAlign = 'center';

@@ -7,6 +7,7 @@
 //   width, depth   the car's inside size (inches)      door   its clear opening (inches)
 //   to      the id of the last level it serves, null = the top of the building, however many levels are added
 //   skip    ids of levels it passes without a door
+import { floorOf } from './walls.js';
 import { RULES } from './rules.js';
 import { frame, openingGeom } from './openings.js';
 
@@ -41,7 +42,7 @@ export const liftsAt = (lifts, i) => lifts.filter((l) => i >= l.from && i <= l.t
 export function liftDoor(s, pl) {
   if (!pl.stop) return null;
   const [a, b] = pl.doorLine, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], w2 = pl.door / CELL / 2; let best = null;
-  for (const w of Object.values(s.walls)) {
+  for (const w of Object.values(floorOf(s).walls)) {
     const F = frame(w), d = [w.x2 - w.x1, w.y2 - w.y1], L = Math.hypot(...d); if (!L || w.bulge || w.via || w.kind === 'guard') continue;
     const t = [d[0] / L, d[1] / L]; if (Math.abs(t[0] * pl.u[0] + t[1] * pl.u[1]) > 0.05) continue;
     const r = [m[0] - w.x1, m[1] - w.y1], along = r[0] * t[0] + r[1] * t[1], off = r[0] * t[1] - r[1] * t[0];

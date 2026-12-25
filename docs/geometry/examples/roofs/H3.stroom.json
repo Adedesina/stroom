@@ -1,0 +1,894 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "wuhuknu": {
+        "id": "wuhuknu",
+        "x1": -25.625,
+        "y1": -50.625,
+        "x2": 22.625,
+        "y2": -50.625
+      },
+      "wzdqjxo": {
+        "id": "wzdqjxo",
+        "x1": 22.625,
+        "y1": -50.625,
+        "x2": 22.625,
+        "y2": -22.425
+      },
+      "wj7bwf0": {
+        "id": "wj7bwf0",
+        "x1": 22.625,
+        "y1": -22.425,
+        "x2": 26.625,
+        "y2": -22.425
+      },
+      "w646md4": {
+        "id": "w646md4",
+        "x1": 26.625,
+        "y1": -22.425,
+        "x2": 26.625,
+        "y2": 0.625
+      },
+      "w0p0yy0": {
+        "id": "w0p0yy0",
+        "x1": 26.625,
+        "y1": 0.625,
+        "x2": 22.625,
+        "y2": 0.625
+      },
+      "w9s5l2v": {
+        "id": "w9s5l2v",
+        "x1": 22.625,
+        "y1": 0.625,
+        "x2": 22.625,
+        "y2": 24.225
+      },
+      "wxgo9s4": {
+        "id": "wxgo9s4",
+        "x1": 22.625,
+        "y1": 24.225,
+        "x2": -25.625,
+        "y2": 24.225
+      },
+      "w9no1ib": {
+        "id": "w9no1ib",
+        "x1": -25.625,
+        "y1": 24.225,
+        "x2": -25.625,
+        "y2": 0.625
+      },
+      "wgke1pm": {
+        "id": "wgke1pm",
+        "x1": -25.625,
+        "y1": 0.625,
+        "x2": -29.625,
+        "y2": 0.625
+      },
+      "wmm0yui": {
+        "id": "wmm0yui",
+        "x1": -29.625,
+        "y1": 0.625,
+        "x2": -29.625,
+        "y2": -22.425
+      },
+      "wwqjly2": {
+        "id": "wwqjly2",
+        "x1": -29.625,
+        "y1": -22.425,
+        "x2": -25.625,
+        "y2": -22.425
+      },
+      "whd1xtl": {
+        "id": "whd1xtl",
+        "x1": -25.625,
+        "y1": -22.425,
+        "x2": -25.625,
+        "y2": -50.625
+      }
+    },
+    "doors": {},
+    "wins": {},
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "shapes": {
+      "shhqm26r": {
+        "make": "extrude",
+        "as": "roof",
+        "at": {
+          "o": [
+            0,
+            0,
+            108
+          ],
+          "u": [
+            1,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            1,
+            0
+          ]
+        },
+        "profile": {
+          "pts": [
+            {
+              "p": [
+                138,
+                -136.8
+              ]
+            },
+            {
+              "p": [
+                162,
+                -136.8
+              ]
+            },
+            {
+              "p": [
+                162,
+                6
+              ]
+            },
+            {
+              "p": [
+                138,
+                6
+              ]
+            },
+            {
+              "p": [
+                138,
+                147.6
+              ]
+            },
+            {
+              "p": [
+                -156,
+                147.6
+              ]
+            },
+            {
+              "p": [
+                -156,
+                6
+              ]
+            },
+            {
+              "p": [
+                -180,
+                6
+              ]
+            },
+            {
+              "p": [
+                -180,
+                -136.8
+              ]
+            },
+            {
+              "p": [
+                -156,
+                -136.8
+              ]
+            },
+            {
+              "p": [
+                -156,
+                -306
+              ]
+            },
+            {
+              "p": [
+                138,
+                -306
+              ]
+            }
+          ]
+        },
+        "slope": {
+          "pitch": 8,
+          "over": 23,
+          "thick": 8,
+          "on": [
+            "wuhuknu",
+            "wzdqjxo",
+            "wj7bwf0",
+            "w646md4",
+            "w0p0yy0",
+            "w9s5l2v",
+            "wxgo9s4",
+            "w9no1ib",
+            "wgke1pm",
+            "wmm0yui",
+            "wwqjly2",
+            "whd1xtl"
+          ],
+          "by": {
+            "1": null,
+            "4": null,
+            "7": null,
+            "10": null
+          }
+        },
+        "id": "shhqm26r"
+      },
+      "sh6hxqtp": {
+        "make": "extrude",
+        "as": "roof",
+        "at": {
+          "o": [
+            0,
+            0,
+            84
+          ],
+          "u": [
+            1,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            1,
+            0
+          ]
+        },
+        "profile": {
+          "pts": [
+            {
+              "p": [
+                -135.00002,
+                145.35
+              ]
+            },
+            {
+              "p": [
+                116.99998,
+                145.35
+              ]
+            },
+            {
+              "p": [
+                116.99998,
+                247.35
+              ]
+            },
+            {
+              "p": [
+                -135.00002,
+                247.35
+              ]
+            }
+          ]
+        },
+        "slope": {
+          "pitch": 8,
+          "over": 23,
+          "thick": 8,
+          "by": {
+            "0": {
+              "meets": true
+            },
+            "2": null
+          }
+        },
+        "id": "sh6hxqtp"
+      }
+    },
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 17,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "wuhuknu",
+            "x1": -26,
+            "y1": -51,
+            "x2": 23,
+            "y2": -51
+          },
+          {
+            "t": "addWall",
+            "id": "wzdqjxo",
+            "x1": 23,
+            "y1": -51,
+            "x2": 23,
+            "y2": -22.8
+          },
+          {
+            "t": "addWall",
+            "id": "wj7bwf0",
+            "x1": 23,
+            "y1": -22.8,
+            "x2": 27,
+            "y2": -22.8
+          },
+          {
+            "t": "addWall",
+            "id": "w646md4",
+            "x1": 27,
+            "y1": -22.8,
+            "x2": 27,
+            "y2": 1
+          },
+          {
+            "t": "addWall",
+            "id": "w0p0yy0",
+            "x1": 27,
+            "y1": 1,
+            "x2": 23,
+            "y2": 1
+          },
+          {
+            "t": "addWall",
+            "id": "w9s5l2v",
+            "x1": 23,
+            "y1": 1,
+            "x2": 23,
+            "y2": 24.6
+          },
+          {
+            "t": "addWall",
+            "id": "wxgo9s4",
+            "x1": 23,
+            "y1": 24.6,
+            "x2": -26,
+            "y2": 24.6
+          },
+          {
+            "t": "addWall",
+            "id": "w9no1ib",
+            "x1": -26,
+            "y1": 24.6,
+            "x2": -26,
+            "y2": 1
+          },
+          {
+            "t": "addWall",
+            "id": "wgke1pm",
+            "x1": -26,
+            "y1": 1,
+            "x2": -30,
+            "y2": 1
+          },
+          {
+            "t": "addWall",
+            "id": "wmm0yui",
+            "x1": -30,
+            "y1": 1,
+            "x2": -30,
+            "y2": -22.8
+          },
+          {
+            "t": "addWall",
+            "id": "wwqjly2",
+            "x1": -30,
+            "y1": -22.8,
+            "x2": -26,
+            "y2": -22.8
+          },
+          {
+            "t": "addWall",
+            "id": "whd1xtl",
+            "x1": -26,
+            "y1": -22.8,
+            "x2": -26,
+            "y2": -51
+          },
+          {
+            "t": "batch",
+            "ops": [
+              {
+                "t": "editWall",
+                "id": "wuhuknu",
+                "set": {
+                  "x1": -25.625,
+                  "y1": -50.625,
+                  "x2": 22.625,
+                  "y2": -50.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wzdqjxo",
+                "set": {
+                  "x1": 22.625,
+                  "y1": -50.625,
+                  "x2": 22.625,
+                  "y2": -22.425
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wj7bwf0",
+                "set": {
+                  "x1": 22.625,
+                  "y1": -22.425,
+                  "x2": 26.625,
+                  "y2": -22.425
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "w646md4",
+                "set": {
+                  "x1": 26.625,
+                  "y1": -22.425,
+                  "x2": 26.625,
+                  "y2": 0.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "w0p0yy0",
+                "set": {
+                  "x1": 26.625,
+                  "y1": 0.625,
+                  "x2": 22.625,
+                  "y2": 0.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "w9s5l2v",
+                "set": {
+                  "x1": 22.625,
+                  "y1": 0.625,
+                  "x2": 22.625,
+                  "y2": 24.225
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wxgo9s4",
+                "set": {
+                  "x1": 22.625,
+                  "y1": 24.225,
+                  "x2": -25.625,
+                  "y2": 24.225
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "w9no1ib",
+                "set": {
+                  "x1": -25.625,
+                  "y1": 24.225,
+                  "x2": -25.625,
+                  "y2": 0.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wgke1pm",
+                "set": {
+                  "x1": -25.625,
+                  "y1": 0.625,
+                  "x2": -29.625,
+                  "y2": 0.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wmm0yui",
+                "set": {
+                  "x1": -29.625,
+                  "y1": 0.625,
+                  "x2": -29.625,
+                  "y2": -22.425
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wwqjly2",
+                "set": {
+                  "x1": -29.625,
+                  "y1": -22.425,
+                  "x2": -25.625,
+                  "y2": -22.425
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "whd1xtl",
+                "set": {
+                  "x1": -25.625,
+                  "y1": -22.425,
+                  "x2": -25.625,
+                  "y2": -50.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              }
+            ],
+            "label": "The line drawn is the outside of the walls"
+          },
+          {
+            "t": "addShape",
+            "id": "shhqm26r",
+            "shape": {
+              "make": "extrude",
+              "as": "roof",
+              "at": {
+                "o": [
+                  0,
+                  0,
+                  108
+                ],
+                "u": [
+                  1,
+                  0,
+                  0
+                ],
+                "v": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "profile": {
+                "pts": [
+                  {
+                    "p": [
+                      138,
+                      -136.8
+                    ]
+                  },
+                  {
+                    "p": [
+                      162,
+                      -136.8
+                    ]
+                  },
+                  {
+                    "p": [
+                      162,
+                      6
+                    ]
+                  },
+                  {
+                    "p": [
+                      138,
+                      6
+                    ]
+                  },
+                  {
+                    "p": [
+                      138,
+                      147.6
+                    ]
+                  },
+                  {
+                    "p": [
+                      -156,
+                      147.6
+                    ]
+                  },
+                  {
+                    "p": [
+                      -156,
+                      6
+                    ]
+                  },
+                  {
+                    "p": [
+                      -180,
+                      6
+                    ]
+                  },
+                  {
+                    "p": [
+                      -180,
+                      -136.8
+                    ]
+                  },
+                  {
+                    "p": [
+                      -156,
+                      -136.8
+                    ]
+                  },
+                  {
+                    "p": [
+                      -156,
+                      -306
+                    ]
+                  },
+                  {
+                    "p": [
+                      138,
+                      -306
+                    ]
+                  }
+                ]
+              },
+              "slope": {
+                "pitch": 8,
+                "over": 23,
+                "thick": 8,
+                "on": [
+                  "wuhuknu",
+                  "wzdqjxo",
+                  "wj7bwf0",
+                  "w646md4",
+                  "w0p0yy0",
+                  "w9s5l2v",
+                  "wxgo9s4",
+                  "w9no1ib",
+                  "wgke1pm",
+                  "wmm0yui",
+                  "wwqjly2",
+                  "whd1xtl"
+                ],
+                "by": {
+                  "1": null,
+                  "4": null,
+                  "7": null,
+                  "10": null
+                }
+              }
+            },
+            "label": "Put a roof over the walls"
+          },
+          {
+            "t": "addShape",
+            "id": "sh6hxqtp",
+            "shape": {
+              "make": "extrude",
+              "as": "roof",
+              "at": {
+                "o": [
+                  0,
+                  0,
+                  108
+                ],
+                "u": [
+                  1,
+                  0,
+                  0
+                ],
+                "v": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "profile": {
+                "pts": [
+                  {
+                    "p": [
+                      -135.00002,
+                      145.35
+                    ]
+                  },
+                  {
+                    "p": [
+                      116.99998,
+                      145.35
+                    ]
+                  },
+                  {
+                    "p": [
+                      116.99998,
+                      247.35
+                    ]
+                  },
+                  {
+                    "p": [
+                      -135.00002,
+                      247.35
+                    ]
+                  }
+                ]
+              },
+              "slope": {
+                "pitch": 8,
+                "over": 23,
+                "thick": 8,
+                "by": {
+                  "0": {
+                    "meets": true
+                  },
+                  "1": null,
+                  "3": null
+                }
+              }
+            },
+            "label": "Sloped a roof"
+          },
+          {
+            "t": "setShape",
+            "id": "sh6hxqtp",
+            "set": {
+              "at": {
+                "o": [
+                  0,
+                  0,
+                  84
+                ],
+                "u": [
+                  1,
+                  0,
+                  0
+                ],
+                "v": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            },
+            "label": "Above floor 7′"
+          },
+          {
+            "t": "setShape",
+            "id": "sh6hxqtp",
+            "set": {
+              "profile": {
+                "pts": [
+                  {
+                    "p": [
+                      -135.00002,
+                      145.35
+                    ]
+                  },
+                  {
+                    "p": [
+                      116.99998,
+                      145.35
+                    ]
+                  },
+                  {
+                    "p": [
+                      116.99998,
+                      247.35
+                    ]
+                  },
+                  {
+                    "p": [
+                      -135.00002,
+                      247.35
+                    ]
+                  }
+                ]
+              },
+              "slope": {
+                "pitch": 8,
+                "over": 23,
+                "thick": 8,
+                "by": {
+                  "0": {
+                    "meets": true
+                  },
+                  "2": null
+                }
+              }
+            },
+            "label": "Turned the gable of a roof to the front"
+          }
+        ],
+        "created": 1797988971255,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      }
+    },
+    "levelOrder": [
+      "unit-1"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    },
+    "name": "Test, Garden Valley bungalow, Idaho"
+  }
+}

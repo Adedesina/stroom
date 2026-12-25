@@ -1,0 +1,509 @@
+{
+  "graph": {
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "site": {
+      "place": "Columbus, Ohio",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "tz": "America/New_York",
+      "north": 0
+    },
+    "walls": {
+      "w7o1hpq": {
+        "id": "w7o1hpq",
+        "x1": -32.625,
+        "y1": -46.625,
+        "x2": 13.291667,
+        "y2": -46.625
+      },
+      "wjwane8": {
+        "id": "wjwane8",
+        "x1": 13.291667,
+        "y1": -46.625,
+        "x2": 13.291667,
+        "y2": -3.958333
+      },
+      "w41j05w": {
+        "id": "w41j05w",
+        "x1": 13.291667,
+        "y1": -3.958333,
+        "x2": 31.958334,
+        "y2": -3.958333
+      },
+      "wg7cmb9": {
+        "id": "wg7cmb9",
+        "x1": 31.958334,
+        "y1": -3.958333,
+        "x2": 31.958334,
+        "y2": 23.291667
+      },
+      "w6pctgu": {
+        "id": "w6pctgu",
+        "x1": 31.958334,
+        "y1": 23.291667,
+        "x2": -32.625,
+        "y2": 23.291667
+      },
+      "warjvxf": {
+        "id": "warjvxf",
+        "x1": -32.625,
+        "y1": 23.291667,
+        "x2": -32.625,
+        "y2": -46.625
+      }
+    },
+    "doors": {},
+    "wins": {},
+    "furn": {},
+    "groups": {},
+    "stairs": {},
+    "rooms": {},
+    "shapes": {
+      "shp809tc": {
+        "make": "extrude",
+        "as": "roof",
+        "at": {
+          "o": [
+            0,
+            0,
+            108
+          ],
+          "u": [
+            1,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            1,
+            0
+          ]
+        },
+        "profile": {
+          "pts": [
+            {
+              "p": [
+                82.0002,
+                -26.0004
+              ]
+            },
+            {
+              "p": [
+                193.9998,
+                -25.9998
+              ]
+            },
+            {
+              "p": [
+                193.9998,
+                141.9996
+              ]
+            },
+            {
+              "p": [
+                -198.0006,
+                142.0002
+              ]
+            },
+            {
+              "p": [
+                -198,
+                -282
+              ]
+            },
+            {
+              "p": [
+                81.9996,
+                -282
+              ]
+            }
+          ]
+        },
+        "slope": {
+          "pitch": 5,
+          "over": 12,
+          "thick": 8,
+          "on": [
+            "w7o1hpq",
+            "wjwane8",
+            "w41j05w",
+            "wg7cmb9",
+            "w6pctgu",
+            "warjvxf"
+          ],
+          "by": {
+            "2": {
+              "p": [
+                [
+                  0,
+                  5
+                ],
+                [
+                  44,
+                  null
+                ]
+              ]
+            }
+          }
+        },
+        "id": "shp809tc"
+      }
+    },
+    "clearH": 108
+  },
+  "project": {
+    "v": 1,
+    "shell": {
+      "name": "Open site",
+      "open": true,
+      "w": 0,
+      "h": 0,
+      "windows": [],
+      "entry": null,
+      "stacks": [],
+      "neighbor": null
+    },
+    "current": "main",
+    "head": 10,
+    "branches": {
+      "main": {
+        "id": "main",
+        "name": "main",
+        "parent": null,
+        "forkAt": 0,
+        "ops": [
+          {
+            "t": "addWall",
+            "id": "w7o1hpq",
+            "x1": -33,
+            "y1": -47,
+            "x2": 13.666667,
+            "y2": -47
+          },
+          {
+            "t": "addWall",
+            "id": "wjwane8",
+            "x1": 13.666667,
+            "y1": -47,
+            "x2": 13.666667,
+            "y2": -4.333333
+          },
+          {
+            "t": "addWall",
+            "id": "w41j05w",
+            "x1": 13.666667,
+            "y1": -4.333333,
+            "x2": 32.333334,
+            "y2": -4.333333
+          },
+          {
+            "t": "addWall",
+            "id": "wg7cmb9",
+            "x1": 32.333334,
+            "y1": -4.333333,
+            "x2": 32.333334,
+            "y2": 23.666667
+          },
+          {
+            "t": "addWall",
+            "id": "w6pctgu",
+            "x1": 32.333334,
+            "y1": 23.666667,
+            "x2": -33,
+            "y2": 23.666667
+          },
+          {
+            "t": "addWall",
+            "id": "warjvxf",
+            "x1": -33,
+            "y1": 23.666667,
+            "x2": -33,
+            "y2": -47
+          },
+          {
+            "t": "batch",
+            "ops": [
+              {
+                "t": "editWall",
+                "id": "w7o1hpq",
+                "set": {
+                  "x1": -32.625,
+                  "y1": -46.625,
+                  "x2": 13.291667,
+                  "y2": -46.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wjwane8",
+                "set": {
+                  "x1": 13.291667,
+                  "y1": -46.625,
+                  "x2": 13.291667,
+                  "y2": -3.958333
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "w41j05w",
+                "set": {
+                  "x1": 13.291667,
+                  "y1": -3.958333,
+                  "x2": 31.958334,
+                  "y2": -3.958333
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "wg7cmb9",
+                "set": {
+                  "x1": 31.958334,
+                  "y1": -3.958333,
+                  "x2": 31.958334,
+                  "y2": 23.291667
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "w6pctgu",
+                "set": {
+                  "x1": 31.958334,
+                  "y1": 23.291667,
+                  "x2": -32.625,
+                  "y2": 23.291667
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              },
+              {
+                "t": "editWall",
+                "id": "warjvxf",
+                "set": {
+                  "x1": -32.625,
+                  "y1": 23.291667,
+                  "x2": -32.625,
+                  "y2": -46.625
+                },
+                "carry": false,
+                "arcs": 2,
+                "cuts": 1,
+                "line": 1
+              }
+            ],
+            "label": "The line drawn is the outside of the walls"
+          },
+          {
+            "t": "addShape",
+            "id": "shp809tc",
+            "shape": {
+              "make": "extrude",
+              "as": "roof",
+              "at": {
+                "o": [
+                  0,
+                  0,
+                  108
+                ],
+                "u": [
+                  1,
+                  0,
+                  0
+                ],
+                "v": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "profile": {
+                "pts": [
+                  {
+                    "p": [
+                      82.0002,
+                      -26.0004
+                    ]
+                  },
+                  {
+                    "p": [
+                      193.9998,
+                      -25.9998
+                    ]
+                  },
+                  {
+                    "p": [
+                      193.9998,
+                      141.9996
+                    ]
+                  },
+                  {
+                    "p": [
+                      -198.0006,
+                      142.0002
+                    ]
+                  },
+                  {
+                    "p": [
+                      -198,
+                      -282
+                    ]
+                  },
+                  {
+                    "p": [
+                      81.9996,
+                      -282
+                    ]
+                  }
+                ]
+              },
+              "slope": {
+                "pitch": 5,
+                "over": 12,
+                "thick": 8,
+                "on": [
+                  "w7o1hpq",
+                  "wjwane8",
+                  "w41j05w",
+                  "wg7cmb9",
+                  "w6pctgu",
+                  "warjvxf"
+                ]
+              }
+            },
+            "label": "Put a roof over the walls"
+          },
+          {
+            "t": "setShape",
+            "id": "shp809tc",
+            "set": {
+              "slope": {
+                "pitch": 5,
+                "over": 12,
+                "thick": 8,
+                "on": [
+                  "w7o1hpq",
+                  "wjwane8",
+                  "w41j05w",
+                  "wg7cmb9",
+                  "w6pctgu",
+                  "warjvxf"
+                ],
+                "by": {
+                  "2": {
+                    "p": [
+                      [
+                        0,
+                        5
+                      ],
+                      [
+                        44,
+                        2.5
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            "label": "New pitch from 3′-8″"
+          },
+          {
+            "t": "setShape",
+            "id": "shp809tc",
+            "set": {
+              "slope": {
+                "pitch": 5,
+                "over": 12,
+                "thick": 8,
+                "on": [
+                  "w7o1hpq",
+                  "wjwane8",
+                  "w41j05w",
+                  "wg7cmb9",
+                  "w6pctgu",
+                  "warjvxf"
+                ],
+                "by": {
+                  "2": {
+                    "p": [
+                      [
+                        0,
+                        5
+                      ],
+                      [
+                        44,
+                        null
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            "label": "Made the top of a side upright"
+          }
+        ],
+        "created": 1797989029107,
+        "redo": []
+      }
+    },
+    "compartments": {
+      "unit-1": {
+        "id": "unit-1",
+        "kind": "unit",
+        "name": "Unit",
+        "store": "branches",
+        "levelName": "Level 1",
+        "height": 120
+      },
+      "site": {
+        "id": "site",
+        "kind": "site",
+        "name": "Site",
+        "access": "reference",
+        "ops": [],
+        "head": 0
+      }
+    },
+    "levelOrder": [
+      "unit-1"
+    ],
+    "activeLevel": "unit-1",
+    "axes": {
+      "mode": "global",
+      "a": 0,
+      "o": [
+        0,
+        0
+      ],
+      "ref": null,
+      "step": 15,
+      "snap": true
+    },
+    "name": "Test, USDA farmhouse, Plan 7076"
+  }
+}

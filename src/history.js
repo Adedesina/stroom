@@ -137,8 +137,10 @@ export async function copies() {
 }
 export async function dropCopy(key) { try { localStorage.removeItem(key); } catch (e) { /* blocked */ } try { await tx('readwrite', (s) => s.delete(key)); } catch (e) { /* no database */ } }
 // Open a version in place of the saved one. The saved one is put aside as a copy first; if that fails, nothing changes.
+// a drawing nothing was drawn in yet, with no name and no site: there is nothing in it to keep
+const nothing = (text) => { try { const p = JSON.parse(text), B = Object.values(p.branches); return !p.name && !p.compartments?.site?.ops?.length && !p.compartments?.site?.data && B.length === 1 && !B[0].ops.length && (p.levelOrder?.length ?? 1) < 2; } catch (e) { return false; } };
 export async function swapIn(text, key) {
-  const r = await newest(); if (r && r.text !== text && !(await keep(r.text, COPY + rid('t')))) return false;
+  const r = await newest(); if (r && r.text !== text && !nothing(r.text) && !(await keep(r.text, COPY + rid('t')))) return false;
   seen = stamp() || r?.rev || null; heard = null; last = null; const was = mine; mine = null; const p = JSON.parse(text); save(p); if (key || was) await dropCopy(key || was); return p;
 }
 // Leave this window's copy where it is and go back to the saved version.
