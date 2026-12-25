@@ -5,6 +5,7 @@
 84uincurvata
 8culeptoptera;mucronata;sericea
 +leptoptera subsp. cedarbergensis;leptoptera subsp. leptoptera
+?armella
 >acmelea=Galinsoga parviflora;adenostylis=Eysenhardtia adenostylis;amorphoides=Eysenhardtia polystachya;angustifolia=tenuifolia;apterophora=Wiborgiella humilis;armata=mucronata;brachystephana=Galinsoga quadriradiata;cuspidata=incurvata;flexuosa=triphylla;floribunda=obcordata;fusca=Rafnia cuneifolia;grandiflora=Wiborgiella sessilifolia;heteroclados=mucronata;humilis=Wiborgiella humilis;lanceolata=sericea;oblongata=triphylla;oblongifolia=Eclipta prostrata;parviflora=Galinsoga parviflora;parvifolia=tenuifolia;spinescens=triphylla;spinosa=Eysenhardtia spinosa;triloba=Tridax trilobata;urticifolia=Galinsoga quadriradiata
 =Wiborgiella
 --uargentea;dahlgrenii;inflata;vlokii
@@ -43,6 +44,7 @@
 --wbrevistyla
 8cucrispa
 9asurens
+?leucocephala
 >californica=Eriodictyon californicum;caracasana=urens;darii=urens;disparaginoides=Stoebe ericoides;ericodes=Stoebe ericoides;herbacea=Hydrolea spinosa var. spinosa;imperialis=urens;kraussii=Stoebe kraussii;kunthii=urens;lasiocarpa=Stoebe ericoides;laxifolia=Stoebe laxifolia;macrophylla=urens;peruviana=urens;reflexa=pruritiva;scorpioides=urens;seriphioides=Stoebe ericoides;vigieri=urens
 =Wiggersia
 >cuspidata=Vicia cuspidata;lathyroides=Vicia lathyroides;lutea=Vicia lutea;minima=Vicia lathyroides;sepium=Vicia sepium;sylvatica=Vicia sylvatica
@@ -71,6 +73,7 @@
 8cuanhuiensis
 9awbicornuta;furcata;monticola;oahuensis;phillyreifolia;pulcherrima;sandwicensis;skottsbergiana;villosa
 +leptophylla var. atroviolacea;leptophylla var. leptophylla;monnula var. monnula;monnula var. xiuningensis;nutans var. brevior;nutans var. nutans;oahuensis var. oahuensis;oahuensis var. palustris;trichotoma var. flavianthera;trichotoma var. trichotoma;uva-ursi var. kauaiensis;uva-ursi var. uva-ursi
+?farreri
 >acuminata=tenuiramis;alba=trichotoma var. trichotoma;alberti=Restella alberti;alpestris=Gordonia alpestris;altaica=Diarthron altaicum;amplifolia=indica;angustiloba=Daphne angustiloba;angustissima=lanceolata;aurantiaca=Daphne aurantiaca;austrocochinchinensis=Daphne austrocochinchinensis;axillaris=Daphne axillaris;balansae=Rhamnoneuron balansae;barbinervis=Gordonia barbinervis;basicordata=oahuensis var. oahuensis;brevipaniculata=micrantha;buxifolia=uva-ursi var. uva-ursi;calcicola=Daphne aurantiaca;calva=polyantha;camelliifolia=Gordonia fruticosa;candolleana=androsaemifolia;caudata=coriacea;caumii=villosa;chamaejasme=Stellera chamaejasme;chinensis=Stellera chamaejasme;circinata=dolichantha;clementis=tenuiramis;clivicola=Daphne rosmarinifolia;crassifolia=brachyantha;cunninghamii=australis;curtyana=Gordonia curtyana;degeneri=oahuensis var. oahuensis;diffusa=Daphne rosmarinifolia;domkeana=Daphne gracilis;effusa=dolichantha;ellipsocarpa=trichotoma var. trichotoma;elongata=oahuensis var. oahuensis;ericifolia=micrantha;eriophylla=Daphne holosericea var. thibetensis;eugenioides=oahuensis var. oahuensis;fauriei=sandwicensis;fenicis=meyeniana;flaviflora=Daphne penicillata;foetida=Ixora foetida;forsteri=indica;franchetii=pauciflora;fruticosa=Gordonia fruticosa;gemmata=Daphne gemmata;genkwa=Daphne genkwa;glandulosa=Critonia dalea;grandis=Gordonia brenesii;gynopoda=albiflora;haematoxylon=Gordonia haematoxylon;haleakalensis=oahuensis var. oahuensis;hemsleyana=Alstonia mairei;holosericea=Daphne holosericea;hypericifolia=Stellera chamaejasme;inamoena=canescens;intermedia=Gordonia fruticosa;isae=oahuensis var. oahuensis;japonica=trichotoma var. trichotoma;junghuhniana=androsaemifolia;junghuhnii=polyantha;kudoi=Daphnimorpha kudoi;kulingensis=pilosa;lanaiensis=oahuensis var. oahuensis;lasiocarpa=ganpi;lecomteana=Daphne rosmarinifolia;leptantha=oahuensis var. oahuensis;leuconeura=Daphne esquirolii;linearifolia=indica;macfadyenii=Gordonia villosa;macrosiphon=oahuensis var. oahuensis;mairei=Daphne esquirolii;mekongensis=delavayi;modesta=Daphne modesta;multispicata=sandwicensis;myrtilloides=Daphne myrtilloides;novae-caledoniae=indica;obovata=retusa;ovalifolia=indica;pachyphylla=indica;palustris=oahuensis var. palustris;paniculata=micrantha;parviflora=Gordonia fruticosa;penicillata=Daphne penicillata;perdita=sandwicensis;portoricensis=Gordonia portoricensis;pretiosa=Daphne myrtilloides;pubescens=Gordonia fruticosa;pulgarensis=indica;purpurata=indica;quinoderma=Gordonia fruticosa;recurva=oahuensis var. oahuensis;rosea=Stellera chamaejasme;rosmarinifolia=stenophylla;salicifolia=Stellera chamaejasme;sellingii=oahuensis var. oahuensis;sericea=coriacea;shuttleworthiana=indica;shuttleworthii=indica;souliei=Daphne souliei;spanoghii=androsaemifolia;speciosa=Gordonia fruticosa;stenantha=monnula var. monnula;subcoriacea=indica;symplocoides=Gordonia fruticosa;tenuiflora=Daphne tenuiflora;thibetensis=Daphne holosericea var. thibetensis;tomentosa=Gordonia tomentosa;turcomanica=Diarthron antoniniae;vacciniifolia=oahuensis var. oahuensis;valbrayi=indica;virgata=canescens;viridiflora=indica;wrightii=Gordonia wrightii;zhouana=indica
 =Wilbrandia
 0ywglaziovii
@@ -153,6 +156,7 @@
 0ywangustifolia;anomala;beccariana;cirrhifera;gigantea;grandiflora;javanica;lanceolata;lunduensis;oblonga;ovatifolia;sarawacensis
 1nwedulis
 4owcoriacea;flavescens;tenuiflora
+?celebica
 >acida=Ambelania acida;apiculata=angustifolia;auriculata=Fagraea auriculata;beccarii=flavescens;borneensis=Leuconotis anceps;burbidgei=coriacea;ceilanica=Fagraea ceilanica;ceylanica=cirrhifera;cochinchinensis=edulis;cordata=Saba comorensis;curtisiana=edulis;drupacea=Ardisia humilis;dulcis=edulis;elliptica=Picrophloeus javanensis;elliptifolia=Melodinus orientalis;elmeri=angustifolia;firma=coriacea;fragrans=Cyrtophyllum fragrans;glaucina=grandiflora;gudara=edulis;guianensis=Pacouria guianensis;kontumensis=edulis;luzoniensis=Melodinus orientalis;martabanica=edulis;minutiflora=coriacea;multilocularis=Ardisia elliptica;nodosa=coriacea;novoguineensis=Melodinus australis;obovata=Fagraea ceilanica;pauciflora=Melodinus orientalis;petersiana=Ancylobothrys petersiana;pubescens=Hancornia speciosa var. pubescens;racemosa=Utania racemosa;rufescens=angustifolia;scandens=Pacouria guianensis;senensis=Ancylobothrys petersiana;stapfii=flavescens;treacheri=sarawacensis;umbrosa=Melodinus orientalis;volubilis=Utania racemosa;vrieseana=coriacea
 =Willughbeiopsis
 >beccariana=Willughbeia beccariana;beccarii=Willughbeia flavescens;flavescens=Willughbeia flavescens;javanica=Willughbeia javanica;lanceolata=Willughbeia lanceolata;ovatifolia=Willughbeia ovatifolia;rufescens=Willughbeia angustifolia
@@ -166,6 +170,7 @@
 >arguta=Micromeles yuarguta;guanxianensis=Micromeles megalocarpa;megalocarpa=Micromeles megalocarpa
 =Wilsonia
 84ubackhousei;humilis;rotundifolia
+?linearis;sericea
 >eriantha=Maireana eriantha;glaberrima=Dipyrena glaberrima;ovalifolia=rotundifolia
 =Wimmeranthus
 04sinopinatus
@@ -179,6 +184,7 @@
 9awacuminata;bartlettii;chiapensis;confusa;cyclocarpa;montana;obtusifolia;pubescens;sternii
 >acapulcensis=confusa;caudata=serrulata;discolor=concolor;guatemalensis=pubescens;integerrima=Zinowiewia integerrima;lambii=bartlettii;pallida=confusa;thomaea=Beilschmiedia pendula
 =Winchia
+?ternifolia
 >atroviridis=Chilocarpus denudatus;calophylla=Alstonia rostrata;cirrhifera=Fagraea ceilanica;glaucescens=Alstonia rostrata;parkinsonii=Alstonia parkinsonii
 =Windhamia
 >cordifolia=Hemionitis cardiomorpha;pringlei=Hemionitis pringlei;sagittata=Hemionitis emperatricella
@@ -193,6 +199,7 @@
 =Winika
 >cunninghamii=Dendrobium cunninghamii
 =Winitia
+?thailandana
 >cauliflora=Stelechocarpus cauliflorus;expansa=Stelechocarpus expansus;longipes=Stelechocarpus cauliflorus
 =Winklera
 >afghanica=Lepidium afghanicum;patrinioides=Lepidium patrinioides;silaifolia=Lepidium silaifolium
@@ -209,6 +216,7 @@
 =Winterocereus
 >aureispinus=Cleistocactus winteri;colademononis=Cleistocactus colademononis
 =Wirtgenia
+?frutescens
 >abyssinica=Aspilia ciliata;decandra=Spondias pinnata;kotschyi=Aspilia kotschyi;longeradiata=Aspilia africana subsp. magnifica;malayana=Cheilotheca malayana;mexicana=Wedelia mexicana;multiflora=Aspilia helianthoides subsp. prieureana;octandra=Lannea coromandelica;schimperi=Aspilia helianthoides subsp. prieureana;texana=Wedelia acapulcensis var. hispida
 =Wislizenia
 >californica=Cleomella californica;costellata=Cleomella refracta;divaricata=Cleomella palmeri;fruticosa=Cleomella palmeri;mamillata=Cleomella palmeri;melilotoides=Cleomella refracta;pacalis=Cleomella palmeri;palmeri=Cleomella palmeri;refracta=Cleomella refracta;scabrida=Cleomella refracta
@@ -231,6 +239,7 @@
 =Wisteria
 4otbrachybotrys;floribunda;frutescens;sinensis
 +frutescens subsp. frutescens;frutescens subsp. macrostachya
+?× formosa*;× valderi*
 >australis=Austrocallerya australis;backhouseana=frutescens subsp. frutescens;brevidentata=sinensis;chinensis=sinensis;consequana=sinensis;dubia=Clitoria ternatea;grandiflora=floribunda;involuta=Brachypterum involutum;japonica=Wisteriopsis japonica;koreana=floribunda;macrobotrys=floribunda;macrostachya=frutescens subsp. macrostachya;maideniana=Austrocallerya australis;megasperma=Austrocallerya megasperma;multijuga=floribunda;pallida=Endosamara racemosa;pilipes=Austrocallerya pilipes;polystachya=sinensis;praecox=sinensis;racemosa=Endosamara racemosa;speciosa=frutescens;venusta=brachybotrys;villosa=sinensis
 =Wisteriopsis
 0ytkiangsiensis
@@ -248,6 +257,7 @@
 81uaristata
 8cdcoagulans;reichenbachii
 8cusomnifera
+?novofriburgensis;ramosa
 >anonacea=Athenaea anonacea;arborescens=somnifera;begoniifolia=Mellissia begoniifolia;bitteriana=Deprea bitteriana;chevalieri=somnifera;coronopus=Chamaesaracha coronopus;grosii=frutescens;hirsuta=Athenaea martiana;holstii=Discopodium penninervium;kansuensis=somnifera;macrocalyx=somnifera;martiana=Athenaea martiana;melanocystis=Physalis melanocystis;micrantha=Athenaea pogogena;microphysalis=somnifera;mollis=Athenaea pogogena;morisonii=somnifera;mucronata=somnifera;obtusifolia=somnifera;oocarpa=Athenaea pogogena;origanifolia=Salpichroa origanifolia;orinocensis=Deprea orinocensis;peruviana=Deprea peruviana;picta=Athenaea picta;pogogena=Athenaea pogogena;pohliana=Athenaea pogogena;pulvinata=Lycium ciliatum;pyrifolia=Athenaea pogogena;schottiana=Athenaea pogogena;sicula=somnifera;simonyaua=riebeckii;sordida=Chamaesaracha sordida;suberosa=frutescens;subtriflora=Deprea subtriflora;villosa=frutescens;xalapensis=Deprea orinocensis
 =Witheringia
 --smexicana

@@ -29,6 +29,7 @@
 +elegans var. elegans;elegans var. novoguineensis
 >leionema=caudiculata;novoguineensis=elegans var. novoguineensis;parviflora=elegans var. elegans
 =Dubrueilia
+?orbiculata
 >callitrichoides=Pilea trianthemoides;ciliaris=Pilea parietaria;crassifolia=Pilea crassifolia;cuneiformis=Pilea cuneiformis;grandifolia=Pilea grandifolia;hederacea=Pilea royenii;inaequalis=Pilea inaequalis;lanceolata=Pilea lanceolata;lucens=Pilea lucens;melastomoides=Pilea melastomoides;membranacea=Urtica membranacea;microphylla=Pilea microphylla;multiflora=Pilea multiflora;parietaria=Pilea parietaria;peploides=Pilea peploides;pumila=Pilea pumila;rhombea=Pilea rhombea;riedlei=Pilea riedlei;rotundifolia=Urera acuminata var. acuminata;rupipendia=Pilea urticifolia;semidentata=Pilea urticifolia;serpyllifolia=Pilea serpyllifolia;sessilifolia=Pilea sessilifolia;trilobata=Pilea trilobata;triplinervia=Pilea lucens subsp. lucens;verbascifolia=Pilea verbascifolia
 =Dubyaea
 ---cymiformis;forrestii;jinyangensis;rubra;stebbinsii
@@ -36,6 +37,7 @@
 5cahispida
 5ctatropurpurea;oligocephala
 +oligocephala subsp. latifolia;oligocephala subsp. oligocephala
+?cristulata
 >amoena=Lihengia amoena;bhotanica=hispida;chimiliensis=tsarongensis;glaucescens=Faberia glaucescens;gombalana=Lihengia gombalana;grandis=Faberia glaucescens;lanceolata=hispida;melastomoides=Diplusodon speciosus;muliensis=rubra;panduriformis=atropurpurea;pteroponda=hispida;ramosissima=Crepidiastrum denticulatum subsp. denticulatum;sonchoides=Taraxacum sonchoides
 =Ducampopinus
 >krempfii=Pinus krempfii
@@ -48,6 +50,7 @@
 =Duchekia
 >hirsuta=Palisota ambigua
 =Duchesnea
+?fragiformis
 >brunnea=Potentilla brunnea;chrysantha=Potentilla hebiichigo;filipendula=Potentilla reptans var. sericophylla;formosana=Potentilla hebiichigo;indica=Potentilla indica;major=Potentilla indica;sundaica=Potentilla sundaica;wallichiana=Potentilla hebiichigo;× hara-kurosawae=Potentilla × hara-kurosawae
 =Duchesnia
 >crispa=Pulicaria undulata subsp. undulata
@@ -177,6 +180,7 @@
 1guvillosa
 1gwbella;circinalis;cumingiana;debilis;glabra;gracilipes;incana;lecomtei;longicarpa;podocarpa;rotundifolia;rubella;truncata
 1kwglandulosa
+?spanoghei
 >acuminatissima=Rhynchosia acuminatissima;barbata=Cajanus goensis;burmanica=truncata;calycina=Cajanus goensis;conspersa=rotundifolia;crinita=fusca;discolor=cumingiana;flavescens=fusca;harmandii=incana;henryi=truncata;heynei=Cajanus heynei;horsfieldii=Cajanus crassus var. crassus;latifolia=Rhynchosia courtallensis;longeracemosa=bella;maymyoensis=gracilipes;merrillii=cumingiana;nivea=incana;oblonga=Cajanus heynei;parvifolia=debilis;polysperma=Cajanus crassus var. crassus;pulchra=Cajanus grandiflorus;punctata=rotundifolia;scortechinii=incana;singuliflora=debilis;stipulata=Cajanus goensis;subrhombea=villosa;thorelii=circinalis
 =Duncania
 >undulata=Vepris lanceolata
@@ -252,6 +256,7 @@
 7zwcoriacea;costaricensis;dickinsonii;mutisii;neblinensis;penlandii;steyermarkii;vestita;woronowii
 8csarida
 +dombeyana var. espinosae
+?argentea
 >angustifolia=erecta;baumgartenii=erecta;baumgartii=erecta;boekei=penlandii;brachypoda=erecta;cajamarcensis=Citharexylum weberbaueri;dentata=erecta;ellisia=erecta;fischeri=Casselia integrifolia;fletcheriana=arida;hitchcockii=triacantha;ilicifolia=Citharexylum ilicifolium;inermis=erecta;integrifolia=erecta;joergensenii=Citharexylum joergensenii;latifolia=erecta;lorentzii=serratifolia;macrocarpa=mutisii;macrodonta=erecta;microphylla=erecta;mutisiana=mutisii;parietariifolia=mutisii;parviflora=Priva lappulacea;parvifolia=vestita;pearcei=Bredemeyera bracteata;phytolaccifolia=mutisii;plumieri=erecta;pseudorepens=penlandii;racemosa=erecta;recurvistachys=mutisii;repens=erecta;rostrata=erecta;spinosa=erecta;tomentosa=sprucei;turbinata=erecta;umbilicata=Rhaphithamnus spinosus;wrightii=arida
 =Duravia
 >bidwelliae=Polygonum bidwelliae;bolanderi=Polygonum bolanderi;californica=Polygonum californicum;greenei=Polygonum californicum
@@ -264,6 +269,7 @@
 =Durio
 9awaffinis;beccarianus;bruneiensis;bukitrayaensis;burmanicus;carinatus;connatus;crassipes;dulcis;gerikensis;graveolens;kinabaluensis;kutejensis;lanceolatus;lissocarpus;lowianus;macrantha;macrolepis;macrophyllus;malaccensis;oblongus;oxleyanus;perakensis;pinangianus;purpureus;singaporensis;testudinarius;wyatt-smithii;zibethinus
 +tanjungpurensis var. tembaganensis
+?tanjungpurensis
 >acuminatissimus=zibethinus;acutifolius=Boschia griffithii;ceylanicus=Cullenia ceylanica;conicus=dulcis;cupreua=carinatus;excelsus=Boschia excelsa;grandiflorus=Boschia grandiflora;gratissimus=oxleyanus;griffithii=Boschia griffithii;mansonii=Boschia mansonii;rosayroanus=Cullenia rosayroana;spontaneus=lowianus;stercoraceus=zibethinus;sumatranus=malaccensis;wrayi=lowianus
 =Duroia
 7zwcostaricensis;velutina
@@ -313,11 +319,14 @@
 =Duvaucellia
 >tenuis=Kohautia tenuis
 =Duvernoia
+?americana;anisochlamydata;appendiculata;chevalieri;curviflora;glabrata;haplostachya;proxima;tenuis;verdickii
 >aconitiflora=Justicia aconitiflora;adhatodoides=Justicia adhatodoides;andromeda=Justicia andromeda;asystasioides=Justicia asystasioides;bolomboensis=Justicia bolomboensis;brevicaulis=Justicia brevicaulis;buchholzii=Justicia buchholzii;dewevrei=Justicia extensa;extensa=Justicia extensa;gigantophylla=Justicia gigantophylla;interrupta=Justicia plectranthoides;irumuensis=Justicia irumuensis;laurentii=Justicia laxa;maxima=Justicia maxima;mogandjoensis=Justicia mogandjoensis;orbicularis=Justicia orbicularis;paniculata=Justicia laxa;paranaensis=Schaueria paranaensis;potarensis=Justicia potarensis;pumila=Dicliptera pumila;pyramidata=Justicia laxa;robusta=Justicia maxima;salviiflora=Justicia salvioides;somalensis=Justicia grisea;speciosa=Justicia rendlei;stachytarphetoides=Justicia stachytarphetoides;stuhlmannii=Justicia extensa;trichocalyx=Ruttya ovata
 =Duvigneaudia
 >inopinata=Gymnanthes inopinata;leonardii-crispi=Gymnanthes leonardii-crispi
 =× Duarctopoa
 >labradorica=× Dupontopoa labradorica
+=× Dudleveria
+?spiralis
 =× Dupoa
 >labradorica=× Dupontopoa labradorica
 =× Dupontopoa

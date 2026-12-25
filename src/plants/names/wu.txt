@@ -6,6 +6,7 @@
 >elegans=Ixia polystachia
 =Wulfenia
 5ctbaldaccii;carinthiaca;glanduligera;orientalis
+?× schwarzii
 >ageria=Paederota lutea;alpina=Veronica besseya;amherstiana=Wulfeniopsis amherstiana;blechicii=carinthiaca;bonarota=Paederota bonarota;bullii=Veronica bullii;chamaedrifolia=Paederota bonarota;cordata=Veronica californica;gymnocarpa=Veronica wyomingensis;himalaica=Kashmiria himalaica;houghtoniana=Veronica bullii;intermedia=Rhynchoglossum obliquum;lutea=Paederota lutea;major=Veronica missurica subsp. major;nepalensis=Wulfeniopsis nepalensis;notoniana=Rhynchoglossum notonianum;obliqua=Rhynchoglossum obliquum;pinnatifida=Veronica paysonii;plantaginea=Veronica plantaginea;reniformis=Veronica regina-nivalis;rotundifolia=Veronica regina-nivalis;rubra=Veronica rubra;wyomingensis=Veronica wyomingensis
 =Wulfeniopsis
 --tnepalensis
@@ -20,6 +21,7 @@
 =Wunderlichia
 ---azulensis;bahiensis;cruelsiana;insignis;mirabilis;senae
 --wcapixaba
+?glaziovii
 >tomentosa=mirabilis
 =Wunschmannia
 >staminea=Amphilophium stamineum

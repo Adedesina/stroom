@@ -64,6 +64,7 @@
 =Omphalium
 >scorpioides=Memoremea scorpioides;vernum=Omphalodes verna
 =Omphalobium
+?lucidum;micranthum;opacum;scandens
 >africanum=Connarus africanus;beyrichii=Connarus beyrichii;brasiliense=Connarus marginatus;carneum=Connarus monocarpos subsp. malayensis;comans=Rourea fluminensis;discolor=Cnestis polyphylla;fasciculatum=Connarus fasciculatus;gaudichaudii=Connarus semidecandrus;indicum=Connarus semidecandrus;lambertii=Connarus lambertii;magicum=Connarus punctatus;nervosum=Agelaea pentagyna;obliquum=Santaloides minor;ovatifolium=Connarus ovatifolius;patrisii=Connarus patrisii;pentagonum=Agelaea pentagyna;perrottetii=Connarus perrottetii;pictum=Santaloides minor;pinnatum=Connarus semidecandrus;rubrum=Connarus ruber;schotia=Schotia latifolia;simonianum=Connarus nodosus;smeathmannii=Connarus africanus;thonningii=Connarus thonningii;turgidum=Connarus latifolius;villosum=Agelaea pentagyna
 =Omphalocarpum
 9adstrombocarpum

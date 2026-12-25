@@ -3,12 +3,15 @@
  "genera": 14138,
  "families": 456,
  "old": 597717,
- "own": 77724,
- "varieties": 43303,
+ "named": 16268,
+ "loose": 36499,
+ "own": 79175,
+ "varieties": 43275,
+ "forms": 1375,
  "by": {
-  "genus": 313162,
-  "own": 33061,
-  "family": 19587
+  "genus": 311767,
+  "own": 34525,
+  "family": 19518
  },
  "parts": 4,
  "kew": "World Checklist of Vascular Plants, version 16 (2026-06-04)",

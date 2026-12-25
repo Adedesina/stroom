@@ -39,6 +39,7 @@
 8cwabutiloides;beyrichiana;caripensis;cristobaliana;genistella;simulatrix
 9awangulata;beccarii;elegans;klugii;praeclara
 +biloba subsp. biloba;biloba subsp. grandidieri;catalpifolia subsp. africana;catalpifolia subsp. catalpifolia;catalpifolia subsp. sidifolia;divaricata var. divaricata;divaricata var. guaranitica;euphrasiifolia subsp. euphrasiifolia;euphrasiifolia subsp. litoralis;euphrasiifolia subsp. ophiticola
+?cordifolia
 >aspera=grandifolia;californica=compacta;cardiopetala=magna;cuneata=filiformis;echinata=crenulata;echinococca=campicola;engleri=crotonoides;indica=elegans;inermis=pusilla;lappa=geminifolia;manzanilloana=wrightii;mexicana=sidifolia;mollis=ovata;neglecta=micrantha;nelsonii=sidifolia;pauxilla=corchorifolia;pohlii=campicola;pringlei=purpusii;reflexa=filiformis;riedeliana=angustifolia;serrata=pusilla;sidiformis=tomentosa;yucatanensis=abutilifolia
 =Ayensua
 >uaipanensis=Brocchinia uaipanensis

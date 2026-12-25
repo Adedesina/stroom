@@ -3,4 +3,5 @@
 =Oyedaea
 ---bahiensis;boliviana;bullata;buphthalmoides;camargoana;cuatrecasasii;huilensis;hypomalaca;jahnii;lanceolata;maculata;neei;niquitaensis;obovata;ovata;oxylepis;peracuminata;reticulata;rusbyi;scaberrima;tepuiana;wedelioides;wurdackii
 7zwverbesinoides
+?ampeloides;cuerviana;trachyphylla
 >acuminata=verbesinoides;angustifolia=Wedelia angustifolia;annua=Dimerostemma annuum;blakeana=scaberrima;bonplandiana=Wedelia bonplandiana;episcopalis=Dimerostemma episcopale;helianthoides=Steiractinia helianthoides;humboldtiana=Dimerostemma humboldtianum;lippioides=Dimerostemma lippioides;lundellii=Zyzyxia lundellii;macrophylla=verbesinoides;mexicana=Otopappus mexicanus;ovalifolia=Perymeniopsis ovalifolia;pearcei=boliviana;rotundifolia=Dimerostemma brasilianum;seemannii=Aldama seemannii;steyermarkii=Lundellianthus steyermarkii;vestita=Dimerostemma vestitum

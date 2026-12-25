@@ -17,6 +17,7 @@
 7ztmultinervia
 9atarborescens
 +arborescens subsp. arborescens;arborescens subsp. nitida;japonica subsp. distincte-venulosa;japonica subsp. japonica;japonica var. intermedia;japonica var. lutchuensis;japonica var. orthoclada
+?× confusa*;× foremannii
 >arisanensis=reevesiana;arunachalensis=arborescens subsp. nitida;distincte-venulosa=japonica subsp. distincte-venulosa;euphlebia=arborescens subsp. arborescens;fortunei=reevesiana;fragrans=japonica subsp. japonica;fragrantissima=japonica subsp. japonica;hainanensis=reevesiana;intermedia=reevesiana;kamengensis=multinervia;kwangsiensis=arborescens subsp. arborescens;lutchuensis=japonica var. lutchuensis;oblata=japonica subsp. japonica;orthoclada=japonica var. orthoclada;philippinensis=reevesiana;repens=japonica var. intermedia;rubella=reevesiana;rugosa=japonica subsp. japonica;veitchii=japonica subsp. japonica;wallichii=melanocarpa;× rogersii=× foremannii
 =Skinnera
 >antarctica=Escallonia serrata;coccinea=Fuchsia coccinea;excorticata=Fuchsia excorticata

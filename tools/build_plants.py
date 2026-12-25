@@ -12,12 +12,14 @@ Writes
   families.txt    family|facts;   kinds.txt  the ways a plant can live (Kew), each with its row
   names/ab.txt    every species of the genera that begin with Ab, by kind and climate, and every old name with the one it has now
   wild/ab.txt     where each of them grows wild, a line a species, in the same order
+  said.txt        everyday names of wild plants that have no row of their own: name|names
   about.json      how many, which version, from whom
 """
 import collections, glob, json, os, pickle, re, shutil, sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "src/plants"
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "src/plants"
 CLIMATE = {"wet tropical": "w", "seasonally dry tropical": "s", "subtropical": "u", "subtropical or tropical": "u", "temperate": "t", "desert or dry shrubland": "d", "subalpine or subarctic": "a", "montane tropical": "m"}
 A36 = "0123456789abcdefghijklmnopqrstuvwxyz"
 
@@ -100,8 +102,16 @@ def main(kew, rowdir):
                 old[g][rest] = acc
         elif deep:
             infra[g][rest] = 1
+    # names that Kew has not settled yet, and garden hybrids that it keeps apart: findable, and said to be so
+    loose = collections.defaultdict(set)
+    nm = pd.read_pickle(kew / "names.pkl")
+    for n, rank, st in zip(nm.taxon_name, nm.taxon_rank, nm.taxon_status):
+        if rank == "Species" and (st == "Unplaced" or st == "Artificial Hybrid") and isinstance(n, str) and n not in known:
+            g = " ".join(n.split(" ")[:2]) if n[0] in "×+" else n.split(" ")[0]
+            if n[len(g) + 1:] and n[len(g) + 1:] not in old[g] and ";" not in n:
+                loose[g].add(n[len(g) + 1:] + ("*" if st == "Artificial Hybrid" else ""))
     files, wild = collections.defaultdict(list), collections.defaultdict(list)
-    for g in sorted(set(who) | set(old), key=fold):
+    for g in sorted(set(who) | set(old) | set(loose), key=fold):
         groups = collections.defaultdict(list)
         for e, (k, c, a) in who.get(g, {}).items():
             groups[k + c].append((e, a))
@@ -113,6 +123,8 @@ def main(kew, rowdir):
             W += [a for _, a in E]
         if infra.get(g):
             L.append("+" + ";".join(sorted(infra[g])))
+        if loose.get(g):
+            L.append("?" + ";".join(sorted(loose[g])))
         if old.get(g):
             L.append(">" + ";".join(f"{e}={a[len(g) + 1:] if a.startswith(g + ' ') else a}" for e, a in sorted(old[g].items())))
         files[shard(g)].append("\n".join(L))
@@ -137,7 +149,7 @@ def main(kew, rowdir):
         for g in sorted(who, key=fold):
             f = G.get(g) or G.get(g.replace("× ", ""))
             o.write(f"{g}|{fam[g]}|{len(who[g])}" + ("|" + "|".join(f[1:]) if f else "") + "\n")
-        for g in sorted(set(old) - set(who), key=fold):
+        for g in sorted((set(old) | set(loose)) - set(who), key=fold):
             o.write(f"{g}|=\n")
     # ---- plants with facts of their own
     seen, own, early = {}, [], {}
@@ -157,6 +169,16 @@ def main(kew, rowdir):
                 continue
             seen[f[0]] = f
             own.append(f)
+    # everyday names from the two free lists (tools/plant_names.py): added to the row a plant has, and a list of their own for the wild plants without one
+    said = [l.rstrip("\n").split("|") for l in open(HERE / "plants/names.txt", encoding="utf-8")] if (HERE / "plants/names.txt").exists() else []
+    bare = lambda x: re.sub(r"[-' .]", "", fold(x))
+    with open(OUT / "said.txt", "w", encoding="utf-8") as o:
+        for n, c in said:
+            if n in seen:
+                have = {bare(x) for x in seen[n][1].split(",")}
+                seen[n][1] = ", ".join([seen[n][1], *(x for x in c.split(", ") if bare(x) not in have)])
+            elif n in known:
+                o.write(f"{n}|{c}\n")
     # the ones people grow most come first: those with the most garden varieties, and those that head the list of their kind
     many = collections.Counter(re.sub(r"\s+'.*$", "", f[0]) for f in own if "'" in f[0])
     grown = lambda b: many[b] + max(0, 12 * (1 - early[b] / 500))
@@ -167,7 +189,7 @@ def main(kew, rowdir):
         (OUT / f"own-{i}.txt").write_text("".join("|".join(f) + "\n" for f in own[i * size:(i + 1) * size]), encoding="utf-8")
     total = sum(len(v) for v in who.values())
     lv = collections.Counter("own" if f"{g} {e}" in seen else "genus" if (G.get(g) or G.get(g.replace("× ", ""))) else "family" if fam[g] in F else "kind" for g in who for e in who[g])
-    about = dict(species=total, genera=len(who), families=len(set(fam.values())), old=sum(len(v) for v in old.values()), own=len(own), varieties=sum("'" in f[0] for f in own), by=dict(lv), parts=n, kew="World Checklist of Vascular Plants, version 16 (2026-06-04)",
+    about = dict(species=total, genera=len(who), families=len(set(fam.values())), old=sum(len(v) for v in old.values()), named=sum(n in known and n not in seen for n, _ in said), loose=sum(len(v) for v in loose.values()), own=len(own), varieties=sum("'" in f[0] for f in own), forms=sum("'" not in f[0] and f[0] not in known for f in own), by=dict(lv), parts=n, kew="World Checklist of Vascular Plants, version 16 (2026-06-04)",
                  credit="Govaerts R (ed.). 2026. WCVP: World Checklist of Vascular Plants. Facilitated by the Royal Botanic Gardens, Kew. https://doi.org/10.34885/nswv-8994. CC BY")
     (OUT / "about.json").write_text(json.dumps(about, indent=1) + "\n")
     print(json.dumps(about, indent=1))

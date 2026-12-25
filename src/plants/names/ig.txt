@@ -11,4 +11,5 @@
 =Iguanura
 --wbeccarii;bruneiensis;exilis;grandis;lunata;mogeae;montana;namsabiensis;sarawakensis;tomentosa
 7xwaustralis;bicornis;borneensis;brevipes;chaiana;curvata;elegans;geonomiformis;leucocarpa;macrostachya;magna;melinauensis;minor;mirabilis;palmuncula;parvula;polymorpha;remotiflora;tenuis;thalangensis;wallichiana
+?speranskyana
 >ambigua=palmuncula;arakudensis=polymorpha;asli=wallichiana;belumensis=polymorpha;cemurung=wallichiana;corniculata=polymorpha;diffusa=wallichiana;divergens=polymorpha;ferruginea=brevipes;humilis=geonomiformis;kelantanensis=geonomiformis;malaccensis=geonomiformis;multifida=wallichiana;myochodoides=remotiflora;perdana=wallichiana;piahensis=wallichiana;prolifera=macrostachya;ridleyana=elegans;ruthiae=geonomiformis;sanderiana=elegans;speciosa=parvula;spectabilis=wallichiana

@@ -51,6 +51,7 @@
 8zsbarbertonica;petraea
 92danteuphorbium;odora
 +abyssinica var. abyssinica;abyssinica var. hildebrandtii;grandiflora var. grandiflora;grandiflora var. major;mweroensis subsp. mweroensis;talinoides subsp. cylindricus
+?angulata;cacalioides;decumbens;gonoclada;oppositifolia;rigida;suffructicosa;× hintermannii*
 >acaulis=Curio acaulis;adenocalyx=Curio radicans;aizoidea=Curio talinoides var. aizoides;aizoides=Curio talinoides var. aizoides;alata=Mikania rimachii;anteuphorbia=anteuphorbium;archeri=Curio archeri;articulata=Baculellum articulatum;breviflora=polycotoma;brevifolia=Porophyllum linifolium;butleri=mccoyi;cana=Caputia tomentosa;carnosa=Senecio elegans;chordifolia=Curio talinoides var. chordifolius;coccinea=grantii;colorata=Porophyllum coloratum var. coloratum;compositarum=Hypericophyllum compositarum;crassulifolia=Curio crassulifolius;cuneifolia=Othonna arborescens;cusimbua=Gynura cusimbua;cylindrica=talinoides subsp. cylindricus;ecklonis=Curio acaulis;eupapposa=squarrosa;exserta=Porophyllum lanceolatum;ficoides=Curio ficoides;filifolia=Porophyllum linifolium;glandulosa=Porophyllum ruderale var. ruderale;gypsophila=polycotoma;hanburyana=Curio talinoides var. chordifolius;haworthii=Caputia tomentosa;herreana=Curio herreanus;hieracioides=Gynura divaricata;humbertii=Curio talinoides var. aizoides;japonica=Gynura japonica;jorullensis=Porophyllum punctatum;kleinia=neriifolia;lauchsii=mccoyi;linearifolia=Jaumea linearifolia;linifolia=Porophyllum obscurum;longifolia=Cacalia longifolia;mandraliscae=Curio talinoides var. mandraliscae;mexicana=Espejoa mexicana;obesa=deflersii;obscura=Porophyllum obscurum;oliveri=Hypericophyllum compositarum;ovoidea=Curio ovoideus;papillaris=Tylecodon cacalioides;peduncularis=Chaetymenia peduncularis;pinguifolia=Curio pinguifolius;porophyllum=Porophyllum ruderale var. ruderale;pteroneura=anteuphorbium;pugioniformis=Cacalia longifolia;pumila=Porophyllum linifolium;pusilla=Curio sulcicalyx;quadricolor=Combretum indicum;radicans=Curio radicans;repens=Curio repens;rowleyana=Curio rowleyanus;ruderalis=Porophyllum ruderale;scottioides=longiflora;selloi=Stevia selloi;spiculosa=talinoides subsp. cylindricus;subradiata=breviscapa;subulifolia=pendula;suffruticosa=Porophyllum linifolium;tagetoides=Porophyllum tagetoides;talinoides=Curio talinoides;teres=Emilia prenanthoidea f. prenanthoidea;tomentosa=Caputia tomentosa;violacea=kleinioides;viridiflora=Porophyllum viridiflorum;× cucullata=Senecio × kleiniiformis;× kleiniiformis=Senecio × kleiniiformis;× peregrina=× Bacurio delphinatifolius
 =Kleinodendron
 >riosulense=Savia dictyocarpa
@@ -65,6 +66,7 @@
 =Klonion
 >gracile=Eryngium baldwinii;tenuifolium=Eryngium baldwinii
 =Klopstockia
+?utilis
 >cerifera=Ceroxylon ceriferum;coarctata=Ceroxylon vogelianum;interrupta=Ceroxylon ceriferum;parvifrons=Ceroxylon parvifrons;quindiuensis=Ceroxylon quindiuense;vogeliana=Ceroxylon vogelianum
 =Klossia
 84wmontana

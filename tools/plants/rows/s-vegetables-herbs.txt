@@ -451,7 +451,7 @@ Allium cepa 'Zebrune'|Zebrune shallot, Cuisse de Poulet du Poitou, banana shallo
 Allium cepa 'Golden Gourmet'|Golden Gourmet shallot|clump|strap|11|D|green|||||1|0.7|1.4|||edible z3-10
 Allium cepa 'Red Sun'|Red Sun shallot|clump|strap|11|D|green|||||1|0.7|1.4|||edible z3-10
 Allium oschaninii|French grey shallot, griselle, grey shallot|clump|strap|10|D|blue||globe|white|6-7|1.2|0.6|2.5|||edible native-as z5-9
-Allium × proliferum|Egyptian walking onion, tree onion, topset onion, walking onion|clump|strap|16|S|blue||globe|white|6-7|2.2|1|3|||edible herb z3-9
+Allium × proliferum|Egyptian walking onion, tree onion, topset onion, walking onion, wakegi onion, Allium × wakegi|clump|strap|16|S|blue||globe|white|6-7|2.2|1|3|||edible herb z3-9
 Allium × cornutum|pran onion, prosciola, triploid viviparous onion|clump|strap|12|S|green||globe|white|6-7|1.5|0.8|2|||edible z5-9
 Allium fistulosum|Welsh onion, bunching onion, Japanese leek, scallion, negi, green onion, spring onion|clump|strap|15|S|blue||globe|white|5-7|1.6|0.8|2.5|||edible herb native-as z4-9
 Allium fistulosum 'Ishikura'|Ishikura bunching onion, Ishikura Long White negi|clump|strap|15|S|blue||globe|white|5-7|1.8|0.8|2.8|||edible herb z4-9
@@ -1809,7 +1809,7 @@ Anthemis cotula|stinking chamomile, mayweed, dog fennel|leafy|cut|2|D|green||dai
 Achillea erba-rotta subsp. moschata|musk yarrow, musk milfoil, iva, Achillea moschata|mat|cut|1.5|D|green||flat|white|6-8|0.5|0.8|0.8|||herb medicinal native-eu z4-7
 Erigeron canadensis|horseweed, Canadian fleabane, marestail, Conyza canadensis|leafy|linear|3|D|green||head|white|7-10|3.5|0.8|7|||medicinal native-na z3-11
 Montanoa tomentosa|zoapatle, cihuapahtli|bush|pinoak|6|S|green||daisy|white|10-1|6.5|5|11|fast|green|medicinal native-na z9-11
-Baccharis trimera|carqueja, carqueja-amarga, Baccharis genistelloides|bush|linear|1.5|E|green||head|cream|9-3|2.3|2|4|medium|green|medicinal native-sa z8-11
+Baccharis trimera|carqueja, carqueja-amarga, Baccharis genistelloides|bush|linear|1.5|E|green||head|cream|3-9|2.3|2|4|medium|green|medicinal native-sa z8-11
 Mikania glomerata|guaco, guaco-liso|vine|heart|5|E|dark||head|cream|9-11|8|5|15|fast|green|medicinal wall native-sa z9-11
 Elephantopus scaber|elephant's foot, prickly-leaved elephant's foot, tutup bumi, gojihva|rosette|spoon|7|E|green||head|purple|7-12|1|1|1.8|||medicinal native-as native-af native-au z9-12
 Cyanthillium cinereum|little ironweed, purple fleabane, sahadevi, Vernonia cinerea|leafy|oval|2|D|green||head|purple|1-12|1.6|0.8|3|||medicinal native-as native-af z9-12

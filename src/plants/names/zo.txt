@@ -4,6 +4,7 @@
 04-leptaurea
 04dpurpurea
 04tcrinita
+?aleppica;capensis;deluensis
 >aristata=purpurea;baldschuanica=crinita;glabricaulis=crinita;mesopotamica=leptaurea;mianensis=leptaurea
 =Zoelleria
 >procumbens=Trigonotis procumbens
@@ -15,6 +16,7 @@
 9awglabra;glaziovii;grandifolia;kanukuensis;magnifica;modesta;paraensis;surinamensis
 >discolor=glabra;falcata=glabra;houlletiana=ilicifolia;krukoffii=modesta;latifolia=ilicifolia;mocitayba=glabra;securidacifolia=ilicifolia;splendens=glabra;tango=Lecointea amazonica;ulei=paraensis;vogelii=ilicifolia
 =Zollikoferia
+?jaumei
 >acanthodes=Launaea acanthodes;angustifolia=Launaea angustifolia;anomala=Launaea pumila;arabica=Launaea angustifolia;arborescens=Launaea arborescens;bornmuelleri=Launaea bornmuelleri;candolleana=Launaea mucronata subsp. mucronata;cassiniana=Launaea mucronata subsp. cassiniana;chondrilloides=Launaea fragilis subsp. fragilis;elquiensis=Malacothrix coulteri;fallax=Launaea procumbens;foxii=Launaea angustifolia;glomerata=Launaea capitata;hieracioides=Willemetia stipitata;korovinii=Launaea korovinii;leucodon=Launaea procumbens;longiloba=Launaea fragilis subsp. fragilis;massauensis=Launaea massauensis;mucronata=Launaea mucronata;nudicaulis=Launaea nudicaulis;oligocephala=Launaea oligocephala;peltidium=Willemetia stipitata subsp. stipitata;polyclada=Melanoseris polyclada;polydichotoma=Launaea polydichotoma;prenanthoides=Launaea brunneri;pumila=Launaea pumila;quercifolia=Launaea quercifolia;resedifolia=Launaea fragilis subsp. fragilis;secunda=Launaea secunda;spinosa=Launaea spinosa;stenocephala=Launaea stenocephala;stocksiana=Launaea stocksiana;tapetodes=Ixeris tapetodes;tenuiloba=Launaea fragilis subsp. tenuiloba
 =Zollikoferiastrum
 >brassicifolium=Cicerbita brassicifolia;polycladum=Melanoseris polyclada;takhtadzhianii=Lactuca takhtadzhianii

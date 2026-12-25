@@ -23,6 +23,8 @@
 >furcata=lindbergii;hernandifolia=connivens;lutziae=grandis
 =Jocaste
 >purpurea=Maianthemum purpureum
+=Jodanthus
+?pinnatifidus
 =Jodina
 7zsrhombifolia
 +rhombifolia subsp. delasotae;rhombifolia subsp. rhombifolia
@@ -35,6 +37,7 @@
 5cwaltifrons;lanceolata;magnifica
 8cwperakensis
 =Johannia
+?elegans
 >brasiliensis=Dasyphyllum brasiliense;excelsa=Archidasyphyllum excelsum;insignis=Chuquiraga jussieui;lancifolia=Chuquiraga jussieui;microphylla=Chuquiraga jussieui;triplinervis=Dasyphyllum lanceolatum
 =Johnia
 >congesta=Macrotyloma biflorum var. biflorum;coromandeliana=Salacia chinensis;petitiana=Neonotonia wightii subsp. petitiana;salacioides=Salacia salacioides;serrata=Salacia chinensis;wightii=Neonotonia wightii;willdenowia=Ophrestia hedysaroides
@@ -82,6 +85,7 @@
 =Joncquetia
 >guianensis=Tapirira guianensis;paniculata=Tapirira guianensis
 =Jondraba
+?cambessedesii
 >auriculata=Biscutella auriculata;cichoriifolia=Biscutella cichoriifolia;sulphurea=Biscutella auriculata
 =Jonesia
 >asoca=Saraca asoca;confusa=Saraca asoca;declinata=Saraca declinata;javanica=Saraca declinata;macroptera=Saraca declinata;minor=Saraca indica;monopetala=Intsia bijuga var. bijuga;palembanica=Saraca declinata;pinnata=Saraca indica;scandens=Intsia bijuga var. bijuga;triandra=Intsia bijuga var. bijuga
@@ -102,6 +106,7 @@
 =Jonquilla
 >bicolor=Narcissus bicolor;juncifolia=Narcissus jonquilla;major=Narcissus jonquilla subsp. jonquilla;media=Narcissus jonquilla subsp. jonquilla;minor=Narcissus jonquilla subsp. jonquilla;odora=Narcissus jonquilla;parvicorona=Narcissus jonquilla subsp. jonquilla;tazetta=Narcissus tazetta;viridiflora=Narcissus viridiflorus;× incomparabilis=Narcissus × incomparabilis;× triloba=Narcissus × odorus
 =Jonthlaspi
+?monospermum
 >ciliatum=Clypeola ciliata;cyclodonteum=Clypeola cyclodontea;dichotomum=Clypeola dichotoma;echinatum=Clypeola aspera;elegans=Clypeola elegans;hispidum=Clypeola jonthlaspi;lanuginosum=Clypeola eriocarpa;lappaceum=Clypeola lappacea;microcarpum=Clypeola jonthlaspi
 =Joosia
 --wcapitata;confusa;frondosa
@@ -133,6 +138,7 @@
 =Josephinia
 >africana=Sesamum rosaceum;celebica=Sesamum celebicum;eugeniae=Sesamum eugeniae;grandiflora=Sesamum imperatricis;imperatricis=Sesamum imperatricis;papillosa=Sesamum papillosum
 =Jossinia
+?celebica;littoralis;schlechteri
 >aherniana=Eugenia aherniana;brachypoda=Eugenia inaequisepala;bryanii=Eugenia bryanii;buxifolia=Eugenia buxifolia;cassinoides=Eugenia cassinoides;cordifolia=Eugenia elliptica;costenoblei=Eugenia reinwardtiana;cotinifolia=Eugenia cotinifolia;desmantha=Eugenia reinwardtiana;elliptica=Eugenia elliptica;ferruginea=Eugenia tinifolia;glomerata=Syzygium glomeratum;hastilis=Eugenia hastilis;heterophylla=Eugenia uminganensis;indica=Eugenia indica;kamelii=Eugenia kamelii;lamarckii=Eugenia elliptica;lanceolata=Eugenia elliptica;loheri=Eugenia loheri;lucida=Eugenia lucida;mespiloides=Eugenia mespiloides;montalbanica=Eugenia montalbanica;orbiculata=Eugenia orbiculata;palumbis=Eugenia palumbis;pasacaensis=Eugenia pasacaensis;pinnata=Plinia pinnata;reinwardtiana=Eugenia reinwardtiana;revoluta=Eugenia tinifolia;richardii=Eugenia richardii;sargentii=Eugenia sargentii;sieberiana=Eugenia sieberi;tahitensis=Eugenia reinwardtiana;terminalis=Eugenia orbiculata;tinifolia=Eugenia tinifolia;tulanan=Eugenia tulanan
 =Jostia
 >teaguei=Masdevallia teaguei
@@ -148,6 +154,7 @@
 8cdhumilis
 >erecta=humilis
 =Jovibarba
+?× kwediana;× mitchellii;× nixonii;× smithii
 >acuminata=Rosularia alpestris var. alpestris;allionii=Sempervivum globiferum subsp. allionii;arenaria=Sempervivum globiferum subsp. arenarium;globifera=Sempervivum globiferum;heuffelii=Sempervivum heuffelii;hirta=Sempervivum globiferum subsp. hirtum;hirtella=Sempervivum globiferum subsp. hirtum;preissiana=Sempervivum globiferum subsp. preissianum;pseudohirta=Sempervivum globiferum subsp. pseudohirtum;sobolifera=Sempervivum globiferum subsp. globiferum;velenovskyi=Sempervivum heuffelii
 =Joycea
 >clelandii=Rytidosperma clelandii;lepidopoda=Rytidosperma lepidopodum;pallida=Rytidosperma pallidum
