@@ -22,7 +22,7 @@ export function kindOf(s, id) { return s.walls[id] ? 'wall' : s.doors[id] ? 'doo
 // the selection sorted by kind (a group counts as its members)
 export function parts(s, ids) {
   const out = { walls: [], doors: [], wins: [], furn: [], stairs: [], shapes: [], members: [], roofs: [], cases: [] };
-  for (const id of ids) { const k = kindOf(s, id); if (k === 'wall') out.walls.push(id); else if (k === 'door') out.doors.push(id); else if (k === 'window') out.wins.push(id); else if (k === 'furniture') out.furn.push(id); else if (k === 'stair') out.stairs.push(id); else if (k === 'shape') out.shapes.push(id); else if (k) out.members.push(id); else if (k === 'roof') out.roofs.push(id); else if (k === 'case') out.cases.push(id); }
+  for (const id of ids) { const k = kindOf(s, id); if (k === 'wall') out.walls.push(id); else if (k === 'door') out.doors.push(id); else if (k === 'window') out.wins.push(id); else if (k === 'furniture') out.furn.push(id); else if (k === 'stair') out.stairs.push(id); else if (k === 'shape') out.shapes.push(id); else if (k === 'column' || k === 'beam') out.members.push(id); else if (k === 'roof') out.roofs.push(id); else if (k === 'case') out.cases.push(id); }
   return out;
 }
 export function groupOf(s, id) { for (const [gid, ids] of Object.entries(s.groups || {})) if (ids.includes(id)) return gid; return null; }
