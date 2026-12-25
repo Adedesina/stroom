@@ -45,7 +45,7 @@ class App:
                 if t.is_visible(): break
         t.click(); self.w(150)
     def knob(self, name, keys): s = self.p.locator('.tac').get_by_role('slider', name=name, exact=True); s.focus(); [self.key(k) for k in keys]; self.w(200); return s
-    def shot(self, n): self.p.screenshot(path=str(SHOTS / f'{n}.png'))
+    def shot(self, n): self.p.screenshot(path=str(SHOTS / f'{n}.png'), timeout=30000)      # a picture to look at, not a check: in 3D, on a machine without a graphics card, one can take ten seconds
     def ids(self): return self.ev('__rg.studio.api.ids()')
     # the wall square on: where a place on it (inches along, inches up) is on the screen
     def on(self, u, z): return self.ev('([u, z]) => __rg.studio.api.elev.at(u, z)', [u, z])      # where a place on the wall is, in inches along it and up: the drawing says, for it leaves room for the house round it
@@ -591,15 +591,15 @@ def _(a):
     ok = cards == 2 and iso0 and iso1 and abs(m - 720) <= 5 and lens and '12:' in now and se == 2 and 'h' in inside and off and back and gone and not lens2 and shOk
     return ok, f'cards {cards}; isometric {e0} -> {e1} ({iso0}, {iso1}); strip -> {m} min, lens {lens}, card "{now[:40]}"; 21 Jun: "{inside[:80]}"; switch off {off}, back {back}; plan hides cards {gone}, lens back {lens2}; test-block shadows {sh}'
 
-@test('SP69', 'Shingles: a roof over the walls is painted from its card, its edges from a named material, and it stays so when it is turned to a gable; a shape is painted the same way')
+@test('SP69', 'Shingles: a roof over the walls is painted from its card, its edges from a named material; 3D wears both; undo brings the roof back in its paint')
 def _(a):
     a.reset(); a.key('j'); a.w(450); a.key('Enter'); a.w(400); i = next(iter(a.st('shapes')), None); on = i and a.ids() == [i]; look = lambda k=None: a.st('shapes')[k or i].get('look')
     a.p.click('#sMoreSet'); a.w(300); sel = lambda l: a.p.locator('#studio label.f', has_text=l).locator('select'); sel('Shingles').select_option(label='Charcoal'); a.w(400); one = look()
-    a.p.click('[data-act=material]'); a.w(400); a.p.click('[data-first]'); a.w(300); m = a.ev('__rg.studio.api.materials()[0].id'); a.p.click('[data-spot=edges]'); a.w(400); two = look(); a.shot('SP69'); a.p.click('.sheet-p header button'); a.w(300)
+    a.p.click('[data-act=material]'); a.w(400); a.p.click('[data-first]'); a.w(300); apart = a.ev("(() => { const c = document.querySelector('#studio .ctx'), p = document.querySelector('#studio .sheet-p'), v = c.getBoundingClientRect(), s = p.getBoundingClientRect(); return c.hidden || getComputedStyle(c).visibility === 'hidden' || v.left >= s.right || s.left >= v.right || v.top >= s.bottom || s.top >= v.bottom })()"); m = a.ev('__rg.studio.api.materials()[0].id'); a.p.click('[data-spot=edges]'); a.w(400); two = look(); a.shot('SP69'); a.p.click('.sheet-p header button'); a.w(300)
     a.ev(SCENE3); a.key('3'); a.w(1200); a.shot('SP69-3d'); reds = a.ev("() => { const L = new Set(); window.__scene3.traverse(o => o.material?.userData?.paint && L.add(o.material.userData.paint[0])); return [...L] }"); a.key('1'); a.w(500)
     n = len(a.st('shapes')); a.key('Delete'); a.w(300); gone = a.n('shapes'); a.key('Control+z'); a.w(300); back = look()
     ok = on and one == {'color': '#4a4f52'} and two['color'] == '#4a4f52' and two['trim'].startswith(m + '#') and '#4a4f52' in reds and len(reds) == 2 and n == 1 and gone == 0 and back == two
-    return ok, f'over the walls and picked {on}; shingles {one}; edges {two}; 3D wears {reds}; deleted to {gone}, undone: {back == two}'
+    return ok and apart, f'card beside the panel, not under it {apart}; over the walls and picked {on}; shingles {one}; edges {two}; 3D wears {reds}; deleted to {gone}, undone: {back == two}'
 
 @test('SP70', 'A closet is drawn, not placed: press on one wall, drag round the corner, and it is one piece; its end dragged on turns the next corner too')
 def _(a):
