@@ -1,4 +1,4 @@
-import { landOf, within, offEdge, gardenWells } from './ground.js';
+import { landOf, within, offEdge, gardenWells, levelOfGround } from './ground.js';
 import { gardenNotes } from './gardenadvice.js';
 import { GroundTool } from './groundtool.js';
 import { Stroke, SIZES as BRUSH } from './brush.js';
@@ -32,6 +32,9 @@ import { doubted } from './heights.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { GARAGE } from './garage.js';
+import { lowered, lowsOf } from './lowfloor.js';
+import { isIn } from './finish.js';
+import { HOODS, hoodOps, hoodKind } from './hood.js';
 import { isEsc, escDefaults, escPlan, escSummary } from './escalator.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary, headOut, DRIVES } from './lifts.js';
 import { planned, whenReady } from './stairdraw.js';
@@ -368,7 +371,7 @@ const partsAll = (st, LA, o) => { const q = partsOf(LA, { ...o, carve: carving(s
 ui.model = (LA) => {
   const sx = current().s; if (!BUILT || !LA?.geo || (!LA.geo.walls.size && !bodiesOf(sx).length)) return null; const all = !!ui.secAll && !!stack?.slabs, key = `${all}`, by = models.get(LA) || models.set(LA, new Map()).get(LA), ids = stack?.slabs || null; const had = by.get(key); if (had && had.slabs === ids) return had;
   const parts = []; let whole = true; if (!stack?.slabs) { const q = partsAll(sx, { ...LA, ground: true }, { clearIn: sx.clearH ?? null, tree: treeIn(sx), more: bedPieces(sx) }); if (!q) return null; parts.push(...q); }
-  else { const S = stack3d(), n = S.levels.length, floor = all ? 0 : S.levels[S.cur].elev; S.levels.forEach((l, i) => { if (!all && i !== S.cur) return; const L_ = i === S.cur ? LA : l.A; if (!L_) return; const slab = [[S.slabs[i] || [], -l.slab, 0, 'slab']]; if (i === n - 1) slab.push([S.roof || [], l.clear, l.height, 'roof']); else if (!all) slab.push([S.slabs[i + 1] || [], l.clear, l.height]); const q = partsAll(l.st, { ...L_, ...(i === S.cur ? {} : { stairs: l.stairs, stairsIn: S.levels[i - 1]?.stairs || [] }), ground: i === 0, lifts: l.lifts, liftTop: all ? null : l.height }, { base: l.elev - floor, clearIn: l.clear, slab: slab.filter((q) => q[0].length && q[2] > q[1]), tree: treeIn(l.st), more: bedPieces(l.st) }); if (!q) { whole = false; return; } parts.push(...q); }); }
+  else { const S = stack3d(), n = S.levels.length, floor = all ? 0 : S.levels[S.cur].elev; S.levels.forEach((l, i) => { if (!all && i !== S.cur) return; const L_ = i === S.cur ? LA : l.A; if (!L_) return; const D_ = lowered(S.slabs[i] || [], L_.geo), slab = [[D_.rings, -l.slab, 0, 'slab'], ...D_.lows.map((q) => [q.rings, q.z0, q.z1])]; if (i === n - 1) slab.push([S.roof || [], l.clear, l.height, 'roof']); else if (!all) slab.push([S.slabs[i + 1] || [], l.clear, l.height]); const q = partsAll(l.st, { ...L_, ...(i === S.cur ? {} : { stairs: l.stairs, stairsIn: S.levels[i - 1]?.stairs || [] }), ground: i === 0, lifts: l.lifts, liftTop: all ? null : l.height }, { base: l.elev - floor, clearIn: l.clear, slab: slab.filter((q) => q[0].length && q[2] > q[1]), tree: treeIn(l.st), more: bedPieces(l.st) }); if (!q) { whole = false; return; } parts.push(...q); }); }
   if (!parts.length || !whole) return null; const box = parts.reduce((b, p) => p.mesh.v.reduce((q, [x, y]) => [Math.min(q[0], x), Math.min(q[1], y), Math.max(q[2], x), Math.max(q[3], y)], b), [Infinity, Infinity, -Infinity, -Infinity]), m = { parts, box, slabs: ids, tall: Math.max(...parts.map((p) => p.mesh.v.reduce((a, v) => Math.max(a, v[2]), 0))) }; by.set(key, m); return m;
 };
 function switchLevel(id) {
@@ -404,7 +407,8 @@ function levelPanel() {
     <div class="props">
       <label>Name<input id="lvName" type="text" value="${esc(l.name)}"></label>
       <label>Floor to floor<input id="lvH" data-len="ft" type="text" value="${fmtIn(l.height)}"></label>
-      <label title="How thick this level's own floor is. The walls of the level below stop under it.">Slab<input id="lvS" data-len="ft" type="text" value="${fmtIn(l.slab)}"></label>
+      <label title="How thick this level's own floor is. The walls of the level below stop under it.">Slab<input id="lvS" data-len="ft" type="text" value="${fmtIn(l.slab)}"></label>${l.index ? '' : `
+      <label title="How far the ground outside lies below this floor">Ground below<input id="lvG" data-len="ft" type="text" value="${fmtIn(-levelOfGround(state))}"></label>`}
     </div>${list.some((x) => x.slab !== l.slab) ? `<div class="row">${btn('lvSAll', `${fmtIn(l.slab)} slab on every level`)}</div>` : ''}
     <ul class="rooms"><li><span>Floor at</span><b>${ftIn(l.elev)}</b></li><li><span>Walls rise to the slab above</span><b>${ftIn(clear)}</b></li>
     ${sl && sl.length ? `<li><span>${l.index ? 'Floor slab' : 'Ground slab'} (follows the walls)</span><b>${Math.round(slabSF(state, sl, l.slab))} SF</b></li>` : ''}</ul>
@@ -441,6 +445,7 @@ function wireLevelPanel() {
   num2($('lvName'), (v) => { if (changeLevel(() => lv.renameLevel(project, l.id, v), 'Renamed a level')) renderLevels(); });
   num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_H || i > lv.MAX_H) return toast(`Type a height between ${lv.MIN_H / 12} and ${lv.MAX_H / 12} ft, like 10' or 9'6`); seated(() => changeLevel(() => lv.setLevelHeight(project, l.id, i), `${l.name}: ${ftIn(Math.round(i))} floor to floor`)); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
   const slab = (ids, i) => { const L_ = lv.levelList(project), tight = L_.find((x, k) => x.height - (ids.includes(L_[k + 1]?.id || x.id) ? i : x.over) < 72); if (tight) return toast(`${fmtIn(i)} leaves under 6 ft of wall on ${tight.name}`); seated(() => changeLevel(() => lv.setLevelSlab(project, ids, i), ids.length > 1 ? `Slabs ${fmtIn(i)} thick` : `${l.name}: slab ${fmtIn(i)} thick`)); renderLevels(); toast(ids.length > 1 ? `Slabs ${fmtIn(i)} thick on every level` : `${l.name}: slab ${fmtIn(i)} thick`); };
+  if ($('lvG')) num2($('lvG'), (v) => { const i = lenIn(v); if (i == null || i < 0 || i > 240) return toast('Type how far the ground lies below this floor, 0 to 20 ft'); commit({ t: 'setSite', set: { ground: i ? -i : undefined }, label: `Ground ${fmtIn(i)} below the floor` }); });
   num2($('lvS'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_SLAB || i > lv.MAX_SLAB) return toast('Type a slab thickness between 2 in and 10 ft, like 8" or 19.75"'); slab([l.id], i); });
   if ($('lvSAll')) $('lvSAll').onclick = () => slab(lv.levelList(project).map((x) => x.id), l.slab);
   $('lvUp').onclick = addLevelAbove;
@@ -2927,6 +2932,7 @@ $('bIfc').onclick = async () => {
   let got; try { got = await Promise.all([import('./ifcdialog.js'), import('./ifc.js')]); } catch (e) { return toast('The IFC export could not be loaded. Check the connection and press it again'); }
   const [{ openIFC }, { ifcPlan, projectKey }] = got, lev = stack.levels[stack.cur], b = hist.branch(L()), below = stack.cur > 0 ? Object.values(levelState(stack.levels[stack.cur - 1].id).walls) : [];
   const st = state, an = A, rings = stack.slabs[stack.cur] || [], uid = projectKey(project), notes = [];
+  if (lowsOf(an.geo).length) notes.push('The lower floor of the garage goes into the file level with the rest of this floor.');
   if (L().head < b.ops.length) notes.push('You are looking at an earlier step. The file holds that step, not the newest one.');
   if (an.counts.geometry) notes.push(an.counts.geometry === 1 ? 'This level has 1 geometry issue (see the panel). It goes into the file as drawn.' : `This level has ${an.counts.geometry} geometry issues (see the panel). They go into the file as drawn.`);
   openIFC({ picked: selIds(), levelName: lev.name, notes, toast, save: download, state: st, A: an,
@@ -2989,7 +2995,7 @@ const api = {
   reached: (inches) => { const n = A.navAt(inches), R = A.rooms.filter((r) => !r.out && r.area >= 6 && !r.open && r.tag !== 'Shaft'); if (!n || !n.order.length) return null; const on = new Set(); for (let c = 0; c < n.cover.length; c++) if (n.cover[c]) on.add(A.roomOf[c]); const miss = R.filter((r) => !on.has(r.id)).map((r) => r.name); return { n: R.length - miss.length, of: R.length, miss }; },
   goTo: (c) => { if (c.elsewhere && c.elsewhere !== project.activeLevel) { switchLevel(c.elsewhere); return; } const id = c.furn || c.stair || c.shape || c.win || c.member || c.opening; if (id && entity(id)) selectIds([id]); else selectIds([]); const at = c.at && px([c.at.x, c.at.y]), E = edges(); if (at && (at[0] < E.L || at[1] < E.top || at[0] > cv.clientWidth - E.R || at[1] > cv.clientHeight - E.bot)) { view.ox += (E.L + cv.clientWidth - E.R) / 2 - at[0]; view.oy += (E.top + cv.clientHeight - E.bot) / 2 - at[1]; } flashFor(c.key); clearTimeout(api.fl); api.fl = setTimeout(() => flashFor(null), 1600); }, flash: (k) => { if (ui.flash !== k) { clearTimeout(api.fl); flashFor(k); } },
   footprint: () => (stack?.levels?.[0]?.fp?.length ? stack.levels[0].fp : A?.geo ? lv.footprint(A.geo) : []),      // the ground floor's outline, plan squares
-  layHouse, see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, film: film3, filmed: () => filmed().length, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, newDrawing, rename, kept: () => versionsBar(true), drawingName, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
+  layHouse, hoodKind: (id) => hoodKind(state, id), hood: (id, kind, more) => { const d = state.doors[id], w = state.walls[d.wall], F = frame(w), q = F.at(d.s + d.width / 2), fp = lv.footprint(A.geo), away = (k) => !isIn([q.p[0] + q.n[0] * k * (wallT(w) / 2 + 0.6), q.p[1] + q.n[1] * k * (wallT(w) / 2 + 0.6)], fp), side = away(1) ? 1 : away(-1) ? -1 : 0; if (!side) return toast('This door does not lead outside'); if (F.arc || F.spline) return toast('A roof over a door needs a straight wall'); const n = Date.now().toString(36); commit({ t: 'batch', ops: hoodOps(state, id, kind, side, (p) => `hood${n}${p}`, more), label: kind ? `${HOODS[kind]} over a door` : 'Took the roof over a door away' }); }, see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, film: film3, filmed: () => filmed().length, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, newDrawing, rename, kept: () => versionsBar(true), drawingName, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, play: () => pick('play'), fork: doFork,
   roofOpen: () => !!stack?.sky?.length, switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
   empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || frames.busy() || shapes.busy() || drag || chain || ui.stairDraft || ui.caseDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,

@@ -19,7 +19,7 @@ const add = (p, q, k) => [p[0] + q[0] * k, p[1] + q[1] * k];
 export function garageShape(g, o, A, B, side) {
   const L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], N = garageNeeds(o.up, o.head), k = g.t / 2;
   const P = (a, d) => add(add(A, u, a / CELL), side, k + d / CELL), W = L * CELL, rect = (a0, a1, d0, d1) => [P(a0, d0), P(a1, d0), P(a1, d1), P(a0, d1)], back = -g.t * CELL;
-  Object.assign(g, { up: o.up, head: o.head, need: N, u, inn: side, A0: A, W, open: rect(0, W, 0, N.back), guides: [rect(-3, -1, 0, N.back), rect(W + 1, W + 3, 0, N.back)], room: rect(-N.side, W + N.side, 0, N.back), leafLine: [P(0, 1), P(W, 1)] });
+  Object.assign(g, { up: o.up, low: o.low || 0, head: o.head, need: N, u, inn: side, A0: A, W, open: rect(0, W, 0, N.back), guides: [rect(-3, -1, 0, N.back), rect(W + 1, W + 3, 0, N.back)], room: rect(-N.side, W + N.side, 0, N.back), leafLine: [P(0, 1), P(W, 1)] });
   if (N.out) g.outward = rect(0, W, back, back - N.out);
   // what it sweeps at the floor: a strip along the wall, and in front of it when its foot swings out
   g.swingPoly = N.out ? rect(-N.side, W + N.side, back - N.out, N.near) : rect(-N.side, W + N.side, 0, N.near); g.hingeP = g.swingPoly[0]; g.otherP = g.tip = g.swingPoly[1]; g.arc = g.swingPoly.slice(1); g.leaf = L;
@@ -27,7 +27,9 @@ export function garageShape(g, o, A, B, side) {
   return g;
 }
 // Its solid parts, closed: { v, t, part } with v in plan cells and inches above its floor. top: nothing above this height
-export function garageMesh(g, { top = null } = {}) {
+// its floor may lie lower than the level's (lowfloor.js): it is made that much taller, and stands down there
+export function garageMesh(g, { top = null } = {}) { return g.low ? meshAt({ ...g, head: g.head + g.low }, top == null ? null : top + g.low).map((m) => ({ ...m, v: m.v.map(([x, y, z]) => [x, y, z - g.low]) })) : meshAt(g, top); }
+function meshAt(g, top) {
   const out = [], N = g.need, W = g.W, H = g.head, k = g.t / 2, cap = top ?? Infinity, D = RULES.garageDrawn, P = (a, d, z) => [...add(add(g.A0, g.u, a / CELL), g.inn, k + d / CELL), z];
   const hexa = (a0, a1, r, part) => { if (Math.max(...r.map((q) => q[1])) > cap + 1e-6) return; out.push(solidOf({ v: [...r.map(([d, z]) => P(a0, d, z)), ...r.map(([d, z]) => P(a1, d, z))], t: BOX_T, part })); };
   const box = (a0, a1, d0, d1, z0, z1, part) => { z1 = Math.min(z1, cap); if (a1 - a0 > 1e-6 && d1 - d0 > 1e-6 && z1 - z0 > 1e-6) hexa(a0, a1, [[d0, z0], [d1, z0], [d1, z1], [d0, z1]], part); };

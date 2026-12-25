@@ -1,7 +1,7 @@
 // follow.js: a roof and the walls it rests on (2026-12-22). A roof that was put over walls says which: slope.on: [wall ids]. When those walls move, its outline and its height go with
 // them, in the same step. It lets go of them when its own outline is drawn otherwise, or when it is carried off without them. Its walls rise to its underside (carve.js, fitOf), so
 // that nothing stays open under a gable. What follows is written into the step itself: a saved drawing plays back without any of this.
-import { solveWalls, closest, wallHs, ringArea, union, difference, floorOf, CELL_IN } from './walls.js';
+import { solveWalls, closest, wallT, wallHs, ringArea, union, difference, floorOf, CELL_IN } from './walls.js';
 import { ABOVE } from './model.js';
 import { footprint } from './levels.js';
 import { enclosure } from './spaces.js';
@@ -203,11 +203,25 @@ export function restarted(s, t, sh, n = sh, a = null, b = null) {
   P1.forEach((_, i) => { const d = (S1[i] || 0) - (S0[i] || 0); if (Math.abs(d) < 0.01 || sideOf(q, `${i}`).meets) return; q = withSide(q, `${i}`, shifted(q, `${i}`, d)); some = true; }); return some ? plainly(q) : null;
 }
 const bends = (sh) => sh.profile.smooth || sh.profile.pts.some((c) => c.mid);
+// A roof over walls that do not close by themselves (the front gable over a bay, the main roof beside it): no outline of the walls is its outline. It keeps its own, and each side goes with the wall it lies along; one
+// with no wall under it goes with a wall in the same line. null: nothing under it moved, or it was drawn otherwise in this same step
+function sidewise(s, t, sh, n) {
+  if (bends(n) || JSON.stringify([sh.profile, sh.at]) !== JSON.stringify([n.profile, n.at])) return null; const F = frameOf(n), P = world(n), k = P.length, on = (q) => sh.slope.on.filter((id) => s.walls[id] && t.walls[id]).map((id) => topOf(q, q.walls[id])), dz = on(s).length ? Math.max(...on(t)) - Math.max(...on(s)) : 0;
+  const W = Object.values(s.walls).filter((w) => t.walls[w.id] && !w.bulge && !w.via && !t.walls[w.id].bulge && !t.walls[w.id].via), L = P.map((a, i) => { const b = P[(i + 1) % k], l = far(a, b) || 1, d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], o = [d[1], -d[0]]; let best = null;
+    for (const w of W) { const v = t.walls[w.id], ends = (q) => [[q.x1, q.y1], [q.x2, q.y2]].map((p) => { const e = [p[0] * CELL_IN - a[0], p[1] * CELL_IN - a[1]]; return [e[0] * d[0] + e[1] * d[1], e[0] * o[0] + e[1] * o[1]]; }), A = ends(w), B = ends(v); if (Math.abs(A[0][1] - A[1][1]) > 0.05 || Math.abs(B[0][1] - B[1][1]) > 0.05) continue;
+      for (const f of [1, -1]) { const at = A[0][1] + (f * wallT(w) * CELL_IN) / 2; if (Math.abs(at) > 1) continue; const lap = Math.min(l, Math.max(A[0][0], A[1][0])) - Math.max(0, Math.min(A[0][0], A[1][0])); if (!best || lap > best.lap) best = { lap, by: B[0][1] + (f * wallT(v) * CELL_IN) / 2 - at }; } }
+    const m = best ? best.by : 0; return { p: [a[0] + o[0] * m, a[1] + o[1] * m], d, m }; });
+  const set = {}; if (L.some((q) => Math.abs(q.m) > 0.01)) { const Q = L.map((q, i) => { const e = L[(i + k - 1) % k], c = e.d[0] * q.d[1] - e.d[1] * q.d[0]; if (Math.abs(c) < 1e-6) return q.p; const h = ((q.p[0] - e.p[0]) * q.d[1] - (q.p[1] - e.p[1]) * q.d[0]) / c; return [e.p[0] + e.d[0] * h, e.p[1] + e.d[1] * h]; });
+    // a side that would turn round has nothing left to cover: then the roof stays as it was drawn
+    if (Q.every((p, i) => { const q = Q[(i + 1) % k]; return (q[0] - p[0]) * L[i].d[0] + (q[1] - p[1]) * L[i].d[1] > 1; })) set.profile = { pts: Q.map(([x, y]) => { const u = x - F.o[0], v = y - F.o[1]; return { p: [tidy(u * F.u[0] + v * F.u[1]), tidy(u * F.v[0] + v * F.v[1])] }; }) }; }
+  if (Math.abs(dz) > 0.01) set.at = { o: [F.o[0], F.o[1], tidy(F.o[2] + dz)], u: [...F.u], v: [...F.v] }; return Object.keys(set).length ? set : null;
+}
 // A step, with what it does to the roofs that rest on walls. after(op): the state it leads to. lost: a list that is given the roofs of which a side with a setting of its own is gone
 export function withRoofs(s, op, after, lost = []) {
   const R = Object.values(s.shapes || {}).filter(rests); if (!R.length) return op; const t = after(op), more = [], T = Object.values(t.shapes || {}).filter(rests), M0 = new Map(), M1 = new Map(); let G0, G1;
   for (const sh of R) {
     const n = t.shapes?.[sh.id]; if (!rests(n)) continue; const a = groundOf(s, sh, R, M0); let b = groundOf(t, n, T, M1), P0 = straight(world(sh)), P1 = straight(world(n)); const loose = () => { const { on, ...q } = n.slope; more.push({ t: 'setShape', id: sh.id, set: { slope: q } }); };
+    if (!b && !a && n.slope.on.some((id) => t.walls[id])) { const set = sidewise(s, t, sh, n); if (set) more.push({ t: 'setShape', id: sh.id, set }); continue; }
     if (!b) { if (!n.slope.on.some((id) => t.walls[id])) { loose(); continue; } const { geo } = geoOf(t, Object.keys(t.walls)), all = (Object.values(n.slope.by || {}).some((v) => v?.meets) ? outlinesOf(t, geo) : wholeOf(t, geo)).map((q) => ({ q, n: q.ids.filter((id) => n.slope.on.includes(id)).length })).sort((x, y) => y.n - x.n)[0]; if (!all?.n) continue; b = { ...all.q, others: null }; }
     const fits = same(P1, straight(b.ring)), moved = !a || !same(a.ring, b.ring), dz = a ? b.z - a.z : 0, o = frameOf(n).o;
     if (!fits && !moved && same(P0, a.ring, 1)) { loose(); continue; }      // it was drawn otherwise, or carried off

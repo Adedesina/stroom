@@ -11,6 +11,7 @@ const SF = (CELL_IN / 12) ** 2, NEAR = 9 / CELL_IN;      // NEAR: the grid takes
 const bbox = (r) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const [x, y] of r) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1, y1]; };
 const holds = ({ r, b }, x, y) => { if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) return false; let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
 
+export const closedIn = (geo) => shut(geo);
 // every wall with its openings shut and its joins filled, as one: { holes: what they close in, body: the walls' own outlines }
 const shut = (geo, more = []) => {
   const R = [...more, ...shutRings(geo)];

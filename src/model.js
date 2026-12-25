@@ -9,6 +9,7 @@ import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
 import { settleRows, ownChange, dropRow } from './rows.js';
 import { beds, settleBeds } from './groundfollow.js';
+import { settleHoods } from './hood.js';
 import { settleFrame, memberSay, madeMember, changedMember, moveMember, holderAt } from './structure.js';
 import { made, changed, once, shapeSay, moveShape, wordOf, shapeFoot } from './shapes.js';
 
@@ -231,7 +232,7 @@ function removeWall(s, id) {
 }
 
 // Rows are worked out again after every edit, inside the same step, so undo, replay and a preview need nothing of their own.
-export function applyOp(s, op) { const was = beds(s); applyOne(s, op); if (s.rows) settleRows(s); if (was || beds(s)) settleBeds(s, was); if (s.beams || s.columns) settleFrame(s); return s; }
+export function applyOp(s, op) { const was = beds(s); applyOne(s, op); if (s.rows) settleRows(s); if (was || beds(s)) settleBeds(s, was); if (s.beams || s.columns) settleFrame(s); if (s.shapes) settleHoods(s); return s; }
 // The cuts made for a wall (shapes with only: [walls]) go with it, as its doors and windows do: along with a wall that moves whole, and kept at their place in the room, on the wall, when it is
 // stretched or turned. A step that moves a cut itself (xform) has the last word on it
 function pinCuts(s, op) {
@@ -259,10 +260,10 @@ function applyOnly(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height } : op.head != null ? { head: op.head } : {}), ...(op.make ? { make: structuredClone(op.make) } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height, ...(op.low > 0 ? { low: op.low } : {}) } : op.head != null ? { head: op.head } : {}), ...(op.make ? { make: structuredClone(op.make) } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
-    case 'setDoor': if (s.doors[op.id]) { const d = Object.assign(s.doors[op.id], structuredClone(op.set)); for (const k of ['head', 'make']) if (d[k] === null) delete d[k]; } break;
+    case 'setDoor': if (s.doors[op.id]) { const d = Object.assign(s.doors[op.id], structuredClone(op.set)); for (const k of ['head', 'make', 'low']) if (d[k] === null) delete d[k]; } break;
     case 'delDoor': delete s.doors[op.id]; break;
     case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}), ...(op.door ? { door: { ...op.door } } : {}), ...Object.fromEntries(EXTRA.filter((k) => op[k] != null).map((k) => [k, structuredClone(op[k])])) }; break;
     case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; if (op.set.door === null) delete s.wins[op.id].door; for (const k of EXTRA) if (op.set[k] === null) delete s.wins[op.id][k]; } break;

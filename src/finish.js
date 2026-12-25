@@ -48,8 +48,8 @@ export function aprons(geo, fp, deep) {
 }
 // a roof drawn as a shape, in the colors it was given: { look, part, rise, mesh } as above
 export function dressSlope(m, look) {
-  const N = normals(m), by = new Map(), L = { ...ROOF_LOOK, ...look }, up = N.filter((n) => n && n[2] > 0.02), own = (n) => n[2] < -0.999 || up.some((q) => q[0] * n[0] + q[1] * n[1] + q[2] * n[2] < -0.9995);      // meets: where it was cut to lie on another roof. It lies in that roof's face, so it is as dark, or it would show through as a pale line
-  m.t.forEach((T, i) => { const n = N[i]; if (!n) return; const part = n[2] > 0.02 ? 'top' : n[2] < -0.02 ? (own(n) ? 'under' : 'meets') : 'edge', rise = part === 'top' ? Math.round(L.course * Math.sqrt(Math.max(0, 1 - n[2] * n[2])) * 100) / 100 : 0, k = `${part}${rise}`; if (!by.has(k)) by.set(k, { look: L, part, rise, idx: [] }); by.get(k).idx.push(i); });
+  const N = normals(m), by = new Map(), L = { ...ROOF_LOOK, ...look }, far = (i) => { const n = N[i], p = m.v[m.t[i][0]]; return n[0] * p[0] + n[1] * p[1] + n[2] * p[2]; }, up = N.flatMap((n, i) => (n && n[2] > 0.02 ? [{ q: n, d: far(i) }] : [])), own = (n, i) => n[2] < -0.999 || up.some(({ q, d }) => q[0] * n[0] + q[1] * n[1] + q[2] * n[2] < -0.9995 && d + far(i) > 0.5);      // under: a thickness below a top of its own. meets: where it was cut to lie on another roof. It lies in that roof's face, so it is as dark, or it would show through as a pale line
+  m.t.forEach((T, i) => { const n = N[i]; if (!n) return; const part = n[2] > 0.02 ? 'top' : n[2] < -0.02 ? (own(n, i) ? 'under' : 'meets') : 'edge', rise = part === 'top' ? Math.round(L.course * Math.sqrt(Math.max(0, 1 - n[2] * n[2])) * 100) / 100 : 0, k = `${part}${rise}`; if (!by.has(k)) by.set(k, { look: L, part, rise, idx: [] }); by.get(k).idx.push(i); });
   return [...by.values()].map(({ idx, ...q }) => ({ ...q, mesh: sub(m, idx) }));
 }
 // ---------- the cornice ----------
