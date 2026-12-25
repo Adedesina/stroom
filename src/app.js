@@ -2624,7 +2624,7 @@ function matPanel() {
     ${L.length ? `<ul class="mats">${L.map((m) => `<li class="${m === at ? 'open' : ''}"><button class="mat" data-mat="${m.id}" aria-expanded="${m === at}"><i style="--c:${m.color}"></i><span>${esc(m.name)}<small>${mt.countText(matCounts(m.id))}</small></span></button>${m === at ? open(m) : ''}</li>`).join('')}</ul>` : ''}
     <div class="row">${btn('mtNew', 'New material')}</div>${more.length ? `<p class="muted">Or begin with</p><div class="row">${more.map(([n, c]) => `<button class="first" data-first="${n}"><i style="--c:${c}"></i>${n}</button>`).join('')}</div>` : ''}`;
 }
-let trying = 0;
+let tryAt = 0;
 function wireMatPanel(el) {
   if (!$('mtNew')) return; $('mtNew').onclick = () => { newMaterial(); openMaterials(true); };
   el.querySelectorAll('[data-first]').forEach((b) => (b.onclick = () => { const [n, c] = mt.FIRST.find(([n]) => n === b.dataset.first); newMaterial(c, n); renderPanel(); }));
@@ -2634,7 +2634,7 @@ function wireMatPanel(el) {
   const say = (c) => { if (matSet(m.id, { color: c }, `${m.name}: ${paintName(c).toLowerCase()}`)) { const n = mt.countText(matCounts(m.id)); toast(`${m.name} is now ${paintName(c).toLowerCase()}: ${n}`); } };
   el.querySelectorAll('[data-hue]').forEach((b) => (b.onclick = () => say(b.dataset.hue)));
   // while a colour is being tried the 3D view wears it; it is a step only once it is chosen
-  $('mtC').oninput = (e) => { mt.wear({ ...project.materials, [m.id]: { ...m, color: e.target.value } }); cancelAnimationFrame(trying); trying = requestAnimationFrame(show3); }; $('mtC').onchange = (e) => { cancelAnimationFrame(trying); mt.wear(project.materials); say(e.target.value); }; $('mtC').onblur = () => { mt.wear(project.materials); };
+  $('mtC').oninput = (e) => { mt.wear({ ...project.materials, [m.id]: { ...m, color: e.target.value } }); cancelAnimationFrame(tryAt); tryAt = requestAnimationFrame(show3); }; $('mtC').onchange = (e) => { cancelAnimationFrame(tryAt); mt.wear(project.materials); say(e.target.value); }; $('mtC').onblur = () => { mt.wear(project.materials); };
   el.querySelectorAll('[data-spot]').forEach((b) => (b.onclick = () => { const q = matSpots().find((x) => x.k === b.dataset.spot); if (!q) return; const ops = q.ops(mt.put(m.id)), label = `${m.name} on ${q.t}`; commit(ops.length > 1 ? { t: 'batch', ops, label } : { ...ops[0], label }); toast(ui.in3d ? label : `${label}. It shows in 3D`); }));
   if ($('mtPick')) $('mtPick').onclick = () => selectIds(Object.values(mt.wornBy(state, m.id)).flat()); $('mtDel').onclick = () => { matSet(m.id, { gone: true }, `Took ${m.name} off the list`); ui.mat = null; renderPanel(); toast(`${m.name} is off the list. What wears it keeps its colour. Undo brings it back`); };
 }
