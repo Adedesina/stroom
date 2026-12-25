@@ -43,9 +43,11 @@ function meshGeometry({ v, t }) {
 // its edges, sorted: along its top, along its foot, the others, and those within a curved surface with the ways its two sides face
 // is a point in a box however it is turned (or on it)? Used for the hollow round a lintel: inside its wall nobody sees it, and its lines would show through
 const within = (box, p) => box.t.every(([i, j, k]) => { const a = box.v[i], b = box.v[j], c = box.v[k], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return (n[0] * (p[0] - a[0]) + n[1] * (p[1] - a[1]) + n[2] * (p[2] - a[2])) / (Math.hypot(...n) || 1) < 0.02; });
+// how much of the line from a to b lies in such a box: [from, to] of its length, or null
+const inBox = (box, a, b) => { let t0 = 0, t1 = 1; for (const [i, j, k] of box.t) { const o = box.v[i], p = box.v[j], q = box.v[k], u = [p[0] - o[0], p[1] - o[1], p[2] - o[2]], w = [q[0] - o[0], q[1] - o[1], q[2] - o[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], f = (x) => n[0] * (x[0] - o[0]) + n[1] * (x[1] - o[1]) + n[2] * (x[2] - o[2]), A = f(a), B = f(b); if (A > 0 && B > 0) return null; if (A > 0) t0 = Math.max(t0, A / (A - B)); else if (B > 0) t1 = Math.min(t1, A / (A - B)); } return t0 < t1 ? [t0, t1] : null; };
 const lined = new WeakMap(); function linesOf(m) {
   let K = lined.get(m); if (K) return K; const set = () => ({ p: [], nA: [], nB: [] }); K = { top: set(), foot: set(), other: set(), curve: set() }; const top = m.v.reduce((a, p) => Math.max(a, p[2]), -Infinity), P = (p) => [(p[0] / 6) * FT, p[2] / 12, (p[1] / 6) * FT], { N, list } = edgesOf(m);
-  for (const e of list) { if (e.cls === 'tangent' || (e.cls === 'curve' && e.turn < 0.05)) continue; const a = m.v[e.a], b = m.v[e.b]; if (m.hollow?.some((h) => within(h, a) && within(h, b))) continue; const [n, k] = e.f.map((f) => N[f] || [0, 0, 1]), level = Math.abs(a[2] - b[2]) < 1e-3, G = e.cls === 'curve' ? K.curve : level && Math.abs(a[2] - top) < 1e-3 ? K.top : level && Math.abs(a[2]) < 1e-3 ? K.foot : K.other; G.p.push(...P(a), ...P(b)); G.nA.push(n[0], n[2], n[1]); G.nB.push(k[0], k[2], k[1]); }
+  for (const e of list) { if (e.cls === 'tangent' || (e.cls === 'curve' && e.turn < 0.05)) continue; let a = m.v[e.a], b = m.v[e.b]; if (m.hollow?.some((h) => within(h, a) && within(h, b))) continue; let gone = false; for (const h of m.trim || []) { const q = inBox(h, a, b); if (!q) continue; const A = a, B = b, P_ = (t) => A.map((x, i) => x + (B[i] - x) * t); if (q[0] < 1e-6 && q[1] > 1 - 1e-6) gone = true; else if (q[0] < 1e-6) a = P_(q[1]); else if (q[1] > 1 - 1e-6) b = P_(q[0]); } if (gone) continue; const [n, k] = e.f.map((f) => N[f] || [0, 0, 1]), level = Math.abs(a[2] - b[2]) < 1e-3, G = e.cls === 'curve' ? K.curve : level && Math.abs(a[2] - top) < 1e-3 ? K.top : level && Math.abs(a[2]) < 1e-3 ? K.foot : K.other; G.p.push(...P(a), ...P(b)); G.nA.push(n[0], n[2], n[1]); G.nB.push(k[0], k[2], k[1]); }
   for (const G of Object.values(K)) { G.nA = Float32Array.from(G.nA); G.nB = Float32Array.from(G.nB); } lined.set(m, K); return K;
 }
 const shaded = new WeakMap();      // worked out once for each solid: picking a wall or another level changing does not do it again
@@ -235,6 +237,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     ln.computeLineDistances(); gGuide.add(ln);
   }
 
+  let fall = null;      // what comes down while Simulate runs
   function update(s, A, cut, sel, G, ST) {
     last = [s, A, cut, sel, G, ST]; const now = last, again = () => { if (last === now) update(...now); };
     let topFt = 0;
@@ -272,19 +275,21 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       m.customProgramCacheKey = () => 'toned';
       return m;
     };
-    const wallM = toned(L.surfLit, L.surfShade), overM = mk(0xc4553f), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
+    // while Simulate runs (ST.fall) and something falls, what stands is seen through, so that nothing hides what comes down
+    const F_ = ST?.fall || null, X_ = F_?.any ? { transparent: true, opacity: 0.2, depthWrite: false } : {}, thinM = F_?.any ? toned(L.floor, L.surfLit, { transparent: true, opacity: 0.3, depthWrite: false }) : null; fall = null;
+    const wallM = toned(L.surfLit, L.surfShade, X_), overM = mk(0xc4553f), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
     selM.polygonOffsetFactor = selM.polygonOffsetUnits = 0.4;      // a picked wall is drawn over the solid it is part of: just in front of it, and behind the lines
     // the lifted pieces (lift3d.js): cushions and crowns are soft and see-through, the bold stroke is ink
     const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }) };
     const slabM = [floorM, toned(labMixHex(L.surfLit, L.lines.crease, 0.1), labMixHex(L.surfShade, L.lines.crease, 0.12))];
-    const mullM = mk(L.lines.crease), sashM = toned(labMixHex(L.surfLit, L.lines.crease, 0.38), labMixHex(L.surfShade, L.lines.crease, 0.5)), roofM = toned(labMixHex(L.surfLit, L.lines.crease, 0.06), labMixHex(L.surfShade, L.lines.crease, 0.16), {}, 0.42), leafM = toned(labMixHex(L.surfLit, L.lines.crease, 0.14), labMixHex(L.surfShade, L.lines.crease, 0.2));
+    const mullM = mk(L.lines.crease), sashM = toned(labMixHex(L.surfLit, L.lines.crease, 0.38), labMixHex(L.surfShade, L.lines.crease, 0.5), X_), roofM = toned(labMixHex(L.surfLit, L.lines.crease, 0.06), labMixHex(L.surfShade, L.lines.crease, 0.16), X_, 0.42), leafM = toned(labMixHex(L.surfLit, L.lines.crease, 0.14), labMixHex(L.surfShade, L.lines.crease, 0.2), X_);
     const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
     const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [];
     const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
     // floors (flat, pale: the walls and furniture carry the colour); the level being edited shows its rooms, the others stand on their slabs
     const floorPos = new Map();      // one mesh per floor material, not one per strip: a big hall is thousands of strips
     for (const rm of A.rooms) {
-      if (rm.open) continue;
+      if (rm.open || F_?.any) continue;
       const m = /Bath|Half bath/.test(rm.tag) ? wetM : floorM;
       const set = new Set(rm.cells), done = new Set();
       for (const c of rm.cells) {
@@ -305,8 +310,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const K = st ? cutLevel(st, LA.geo, clearIn) : null, cut4 = (m) => (cutHere ? at4(m) : { m, caps: [] });      // K: what the level's cuts take out of its walls (carve.js)
       const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again, K?.fit), one = built && !built.say.length && built.list.length ? built.list.map((p) => cut4(K ? K.wall(p.mesh, p.ids) : p.mesh)) : null;
       const solid = (m, mat, cls) => { if (!m.t.length) return; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mat !== glassM; mesh.receiveShadow = true; gWall.add(mesh); if (cls) turned.push({ y, cutHere, m, cls }); };
-      const hollow = framingOf(st).pockets.filter((p) => p.inside).map((p) => p.mesh);
-      if (one) for (const { m, caps } of one) { if (!m.t.length) continue; if (hollow.length && !cutHere) m.hollow = hollow; solid(m, wallM, true); if (caps.length) caps4(caps, y); targets.push({ kind: 'wall', y, lvl, geo: LA.geo, mesh: m }); }
+      const Fr = framingOf(st), hollow = [...Fr.pockets.filter((p) => p.inside), ...Fr.ends].map((p) => p.mesh);
+      if (one) for (const { m, caps } of one) { if (!m.t.length) continue; if (hollow.length && !cutHere) { m.hollow = hollow; m.trim = Fr.ends.map((p) => p.deep); } solid(m, wallM, true); if (caps.length) caps4(caps, y); targets.push({ kind: 'wall', y, lvl, geo: LA.geo, mesh: m }); }
       else if (LA.geo.walls.size) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `pieces${clearIn}|${K?.fit?.key || ''}`, make: () => gathered([...LA.geo.walls.keys()].flatMap((id) => piecesOf(LA.geo, id, clearIn, K?.fit).map((m) => [K ? K.piece(m, id) : m, id]))) });
       if (prisms.some((p) => p.part === 'glass' || p.part === 'mull')) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `fill${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`, own: K, make: () => gathered(fillOf(LA.geo, clearIn, K?.fit).map((p) => [K ? K.piece(p.mesh, p.id) : p.mesh, p.id])) });
       // a wall that is cut: its glass and frames less the cut, and itself when it is picked or while the whole solid is not ready
@@ -357,7 +362,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       // columns and beams (framing.js). While Play is on (st.play) the beams are drawn as they sag
       for (const b of st.play ? sagged(st, st.play) : members(st)) {
         const { m, caps } = cutHere ? at4(b.mesh) : { m: b.mesh, caps: [] }, on = active && isSel(b.id), B = boxOf(b.mesh); if (!m.t.length) continue; topFt = Math.max(topFt, y + B.hi[2] / 12); reached.x0 = Math.min(reached.x0, B.lo[0] / 12); reached.x1 = Math.max(reached.x1, B.hi[0] / 12); reached.z0 = Math.min(reached.z0, B.lo[1] / 12); reached.z1 = Math.max(reached.z1, B.hi[1] / 12);
-        const mesh = new THREE.Mesh(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], st.play?.red?.(b.id) ? overM : on ? selM : stairM(b.mat)); mesh.castShadow = mesh.receiveShadow = true; mesh.userData.member = b.id; gWall.add(mesh); const inWall = b.el.role === 'lintel' && !b.el.hide && st.walls[(st.doors[b.el.of] || st.wins?.[b.el.of])?.wall]; if (!inWall || inWall.hide || cutHere) turned.push({ y, cutHere, m, cls: true, soft: true }); if (caps.length) caps4(caps, y);      // a lintel lies inside its wall: its lines would show through the thin cover
+        const mesh = new THREE.Mesh(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], st.play?.red?.(b.id) ? overM : on ? selM : stairM(b.mat)); mesh.castShadow = mesh.receiveShadow = true; mesh.userData.member = b.id; gWall.add(mesh); const inWall = b.el.role === 'lintel' && !b.el.hide && st.walls[(st.doors[b.el.of] || st.wins?.[b.el.of])?.wall]; if (!inWall || inWall.hide || cutHere) { if (!cutHere) { const E = framingOf(st).ends.filter((p) => p.id === b.id); if (E.length) { m.hollow = E.map((p) => p.mesh); m.trim = E.map((p) => p.deep); } } turned.push({ y, cutHere, m, cls: true, soft: true }); } if (caps.length) caps4(caps, y);      // a lintel lies inside its wall: its lines would show through the thin cover
         targets.push({ kind: 'member', id: b.id, y, lvl, mesh: m });
       }
       if (active) for (const c of Q.cuts) if (isSel(c.id) && !st.shapes[c.id].hide) { const mesh = new THREE.Mesh(keepMade(c.mesh, `solid${y}`, () => lifted([builtGeometry(c.mesh)], y))[0], new THREE.MeshBasicMaterial({ color: L.lines.crease, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide })); mesh.userData.shape = c.id; gWall.add(mesh); turned.push({ y, m: c.mesh, cls: true, soft: true }); }
@@ -365,11 +370,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // a slab: the derived outline, extruded, with its outline drawn as silhouette
     const slabSegs = [];
     const addSlab = (rings, y0, y1, st, what, lvl) => {
-      if (!rings || !rings.length || y1 <= y0) return; const z = what === 'slab' ? [(y0 - y1) * 12, 0] : [(y0 - lvl.elev / 12) * 12, (y1 - lvl.elev / 12) * 12], base = lvl.elev / 12, less = st && slabParts(st, rings, ...z, what);
-      topFt = Math.max(topFt, y1); if (less) { for (const m of less) { const mesh = new THREE.Mesh(keepMade(m, `solid${base}`, () => lifted([edged(builtGeometry(m))], base))[0], slabM); mesh.castShadow = mesh.receiveShadow = true; gFloor.add(mesh); turned.push({ y: base, m, cls: 'slab' }); targets.push({ kind: 'slab', id: what, y: base, lvl, mesh: m }); } return; }
+      if (!rings || !rings.length || y1 <= y0) return; const over_ = thinM && (what === 'roof' || lvl.elev > 0) ? thinM : slabM, z = what === 'slab' ? [(y0 - y1) * 12, 0] : [(y0 - lvl.elev / 12) * 12, (y1 - lvl.elev / 12) * 12], base = lvl.elev / 12, less = st && slabParts(st, rings, ...z, what);
+      topFt = Math.max(topFt, y1); if (less) { for (const m of less) { const mesh = new THREE.Mesh(keepMade(m, `solid${base}`, () => lifted([edged(builtGeometry(m))], base))[0], over_); mesh.castShadow = mesh.receiveShadow = true; gFloor.add(mesh); turned.push({ y: base, m, cls: 'slab' }); targets.push({ kind: 'slab', id: what, y: base, lvl, mesh: m }); } return; }
       targets.push({ kind: 'slab', id: what, y: base, lvl, of: rings, key: `pick${z}`, make: () => gathered(slabMesh(rings, ...z).map((m) => [m, null])) });
       for (const { geom, p } of keepMade(rings, `slab${y0},${y1}`, () => prismGeometry({ rings, y0, y1 }).map((geom) => { const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; eg.dispose(); return { geom: edged(geom), p }; }))) {
-        const m = new THREE.Mesh(geom, slabM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
+        const m = new THREE.Mesh(geom, over_); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
         for (let k = 0; k < p.length; k++) slabSegs.push(p[k]);
       }
       topFt = Math.max(topFt, y1);
@@ -420,7 +425,25 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       });
       const top = ST.levels[ST.levels.length - 1];
       if (ST.whole && !cut) addSlab(ST.roof, (top.elev + top.height - top.over) / 12, (top.elev + top.height) / 12, top.st, 'roof', top);
-      const sl = fatLines(slabSegs, LM.silhouette); if (sl) gFloor.add(sl);
+      const sl = fatLines(slabSegs, LM.silhouette); if (sl) gFloor.add(sl); if (F_?.any) falling();
+    }
+    // what comes down (fall.js): the floors in pieces, and what stood on them, each point moved by the seconds that have gone by. fall.move(t) puts them where they are then
+    function falling() {
+      const P = F_.plan, moves = [], solidM = toned(L.surfLit, L.surfShade), roofS = toned(labMixHex(L.surfLit, L.lines.crease, 0.06), labMixHex(L.surfShade, L.lines.crease, 0.16), {}, 0.42), swap = new Map([[wallM, solidM], [roofM, roofS], [sashM, solidM], [leafM, solidM]]), inkM = new THREE.LineBasicMaterial({ color: L.lines.crease }), redM = [];
+      const red = (n) => (redM[n] ||= mk(0xe3b3a6)), cell = (x, z) => [x / FT, z / FT];
+      const take = (mesh, group, f) => { const g = mesh.geometry.clone(), eg = new THREE.EdgesGeometry(mesh.geometry, 30), line = new THREE.LineSegments(eg, inkM); mesh.geometry = g; line.frustumCulled = mesh.frustumCulled = false; group.add(mesh, line); for (const q of [g, eg]) { const at = q.attributes.position; moves.push({ at, was: Float32Array.from(at.array), f }); } return mesh; };
+      for (const l of F_.levels) {
+        const i = l.i, y = l.elev / 12;
+        for (const p of P.pieces(i)) { const top = (l.elev + l.height) / 12, R_ = F_.levels[i].hang; for (const geom of prismGeometry({ rings: p.rings, y0: top - l.over / 12, y1: top })) { const m = new THREE.Mesh(geom, red(F_.faultOf(i, p.n))); m.castShadow = m.receiveShadow = true; m.userData.fallen = `${i}:${p.n}`; const memo = new Map(); take(m, gFloor, (v, t) => { const k = `${v[0]},${v[2]}`; let q = memo.get(k); if (!q) { const c = cell(v[0], v[2]); memo.set(k, (q = { hang: R_(c), tip: p.tip(c), mid: p.mid, low: p.low })); } v[1] -= P.over(i, p.at, t, q) / 12; }); } }
+        if (!l.st) continue; const n = [gWall.children.length, gFurn.children.length], len = Object.fromEntries(Object.entries(wallCls).map(([k, v]) => [k, v.length])), was = [furnSegs.length, turned.length, targets.length];
+        if (l.A) addWalls(l.A, y, l.clear, false, false, l.st, l); addShapes(l.st, y, false, false, l); for (const k in len) wallCls[k].length = len[k]; furnSegs.length = was[0]; turned.length = was[1]; targets.length = was[2];
+        for (const [group, k] of [[gWall, n[0]], [gFurn, n[1]]]) for (const m of group.children.slice(k)) {
+          group.remove(m); if (!m.isMesh) continue; if (swap.has(m.material)) m.material = swap.get(m.material); const id = m.userData.member || m.userData.shape, own = l.own(id), B = new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position), c = cell((B.min.x + B.max.x) / 2, (B.min.z + B.max.z) / 2); if (own && m.userData.member) m.material = red(F_.faultOf(i, id));
+          if (own === 'column') { const foot = B.min.y, cx = (B.min.x + B.max.x) / 2, a = 1.45; take(m, group, (v, t) => { const u = P.turned(i, t) * a, X = v[0] - cx, Y = v[1] - foot; v[0] = cx + X * Math.cos(u) + Y * Math.sin(u); v[1] = foot + Y * Math.cos(u) - X * Math.sin(u) * 0.2 - P.on(i, c, t) / 12; }); }
+          else if (own) take(m, group, (v, t) => { v[1] -= P.alone(i, c, (B.min.y - y) * 12, t) / 12; }); else if (group === gFurn || id) take(m, group, (v, t) => { v[1] -= P.on(i, c, t) / 12; }); else take(m, group, (v, t) => { v[1] -= P.on(i, cell(v[0], v[2]), t) / 12; });
+        }
+      }
+      let at_ = null; const v = [0, 0, 0]; fall = { end: P.end, lit: undefined, move(t) { t = Math.min(t, P.end); if (t === at_) return false; at_ = t; for (const q of moves) { const a = q.at.array, w = q.was; for (let k = 0; k < w.length; k += 3) { v[0] = w[k]; v[1] = w[k + 1]; v[2] = w[k + 2]; q.f(v, t); a[k] = v[0]; a[k + 1] = v[1]; a[k + 2] = v[2]; } q.at.needsUpdate = true; } return true; }, light(n) { if (fall.lit === n) return; fall.lit = n; redM.forEach((m, k) => m.color.setHex(k === n ? 0xd0503a : 0xe3b3a6)); turn++; } }; fall.move(F_.now(true)); fall.light(F_.lit());
     }
     // the unit's footprint, for the exploded guides and the ground
     let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
@@ -557,6 +580,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const q = Math.abs(d) < 0.002 ? d : d * 0.22, v = camera.position.clone().sub(t), c = Math.cos(q), sn = Math.sin(q);
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
+    if (fall) { const F = last[5].fall; fall.light(F.lit()); if (fall.move(F.now())) { turn++; F.moved?.(); } }
     if (arrow) arrow.fit(); layout(); controls.update(); renderer.render(scene, camera); if (api.onframe) told(); requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
@@ -642,6 +666,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     setStyle(next) { turn++; S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },
     bump,
     setExploded(on) { exTarget = on ? 1 : 0; },
+    // while Simulate runs: how many inches the pieces of a floor have gone down (its lowest point), for whoever asks
+    fallen: () => (fall ? { end: fall.end, low: Object.fromEntries([...new Set(gFloor.children.map((m) => m.userData.fallen).filter(Boolean))].map((k) => [k, Math.min(...gFloor.children.filter((m) => m.userData.fallen === k).map((m) => { const a = m.geometry.attributes.position.array; let q = Infinity; for (let i = 1; i < a.length; i += 3) q = Math.min(q, a[i]); return q; })) * 12])) } : null),
     exploded: () => exTarget === 1,
     iso: () => iso,
     eye: () => ({ az: (controls.getAzimuthalAngle() * 180) / Math.PI, tilt: 90 - (controls.getPolarAngle() * 180) / Math.PI }),      // which way the eye looks from, and how far down

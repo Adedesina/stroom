@@ -21,6 +21,7 @@ import { raised, fillOf } from './built.js';
 import { common } from './csg.js';
 import { wordOf } from './shapes.js';
 import { framingOf } from './framing.js';
+import { madeOf } from './loads.js';
 import { frameOf, memberOf, nameOf, holds, propsOf } from './structure.js';
 import { gradeOf, secName, outlineOf, widthOf, depthOf, STEEL, isWood } from './sections.js';
 import { stairPlan, asRuns, flightProfile, railMesh, stairMesh } from './stairs.js';
@@ -114,7 +115,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   say(plan.inFile, plan.solids.length, 'solid on a wall', 'a generic building element: its true shape in flat faces', ids(plan.solids)); say(plan.out, notMade.length, 'solid on a wall', 'its shape cannot be made', ids(notMade));
   say(plan.simpler, kind('guard').length, 'guard', 'a plain solid panel, as Stroom draws it');
   say(plan.simpler, spl.length, 'free curve', `short straight lines, up to ${Math.max(0.1, Math.ceil(stray * 10) / 10).toFixed(1)} mm off the curve. Circular arcs stay true arcs`, ids(spl));
-  say(plan.simpler, kind('wall').length, 'solid wall', 'one layer, material "Unspecified": Stroom has no materials');
+  say(plan.simpler, kind('wall').filter((x) => !x.w?.made).length, 'solid wall', 'one layer, material "Unspecified": nobody said what it is made of');
 
   const thru = inGlass(plan.walls); if (thru.length) plan.simpler.push({ n: thru.length, what: 'wall or column in a glass wall', many: 'walls or columns in a glass wall', why: 'the glass runs on through, as drawn, so two solids share that place', ids: thru });
 
@@ -309,7 +310,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     if (as === 'guard') { const hr = await std('IfcRailing', key, x.id, `Guard ${x.id}`, f, plan.ready.has(x.id) ? faceted(mesh(asBuilt(x), (p) => p, f, 0)) : shape(body), I.IfcRailingTypeEnum.GUARDRAIL); f.wall = hr; inStorey.push(hr); await facts(key, hr, x.id, 'Qto_RailingBaseQuantities', { Length: F.L * MM }, { Thickness: t, Height: h }); await step(); continue; }
     const ends = [w([x.x1, x.y1]), w([x.x2, x.y2])], ax = F.arc ? curve2([ends[0], w(F.at(F.L / 2).p), ends[1]], new Set([1]), f, false) : curve2(F.spline ? subPath(F, 0, F.L).map(w) : ends, new Set(), f, false);
     const hw = await std('IfcWall', key, x.id, `Wall ${x.id}`, f, plan.ready.has(x.id) ? faceted(mesh(asBuilt(x), (p) => p, f, 0), ax) : shape(body, ax), I.IfcWallTypeEnum[x.para != null ? 'PARAPET' : F.arc || F.spline ? 'NOTDEFINED' : 'SOLIDWALL']);
-    inStorey.push(hw); f.wall = hw; usage.push([key, hw, t]);
+    inStorey.push(hw); f.wall = hw; usage.push([key, hw, t, madeOf(x)?.say && x.made ? madeOf(x).say : 'Unspecified']);
     await facts(key, hw, x.id, 'Qto_WallBaseQuantities', q, roofed); await step();
   }
 
@@ -419,8 +420,8 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const el = b.el, i = +b.key.split(':')[1], col = b.as === 'column', l = col ? null : frameOf(state).of(b.id).find((q) => q.i === i), key = `${lv}/${col ? 'column' : 'beam'}/${b.id}${el.role === 'joist' ? `/${i}` : ''}${b.part === 'out' ? '/casing' : ''}`, tag = `${b.id}${el.role === 'joist' ? `:${i}` : ''}${b.part === 'out' ? ':casing' : ''}`, q = quantities(b.mesh), vol = q.volume * IN ** 3, g = ((el.turn || 0) * Math.PI) / 180, name_ = `${nameOf(state, b.id)}${el.role === 'joist' ? `, ${i + 1}` : ''}`;
     const f = col ? place(st, w(el.at), wd([Math.cos(g), Math.sin(g)]), elev) : place(st, w([l.A[0] + (l.t[0] * l.x0) / CELL_IN, l.A[1] + (l.t[1] * l.x0) / CELL_IN]), wd(l.t), elev);
     if (b.part === 'out') { const h = await std('IfcCovering', key, tag, `Casing of ${name_}`, f, faceted(mesh([b.mesh], inchTo, f, 0)), I.IfcCoveringTypeEnum.CLADDING); inStorey.push(h); await facts(key, h, tag, null, null, { Around: b.id, NetVolume: vol / 1e9 }); E('IfcRelAssociatesMaterial', await G(`${key}/material`), null, null, null, [h], matOf(b.mat)); await step(); continue; }
-    const z0 = q.box.lo[2] * IN, L_ = col ? (q.box.hi[2] - q.box.lo[2]) * IN : (l.x1 - l.x0) * IN, M = setOf(el), sec = propsOf(el.sec), straight = Math.abs(q.volume - (L_ / IN) * area2(outlineOf(el.sec))) < 0.02 * q.volume;
-    // a column cut to a sloped roof is no longer an even run of its section: that one goes in faces
+    const z0 = q.box.lo[2] * IN, L_ = col ? (q.box.hi[2] - q.box.lo[2]) * IN : (l.x1 - l.x0) * IN, M = setOf(el), sec = propsOf(el.sec), straight = Math.abs(q.volume - (L_ / IN) * area2(outlineOf(el.sec))) < 1e-4 * q.volume;
+    // a column cut to a sloped roof, or with a step for a higher beam, is no longer an even run of its section: that one goes in faces
     const rep = !straight ? faceted(mesh([b.mesh], inchTo, f, 0)) : E('IfcProductDefinitionShape', null, null, [E('IfcShapeRepresentation', body, L('Body'), L('SweptSolid'), [col ? E('IfcExtrudedAreaSolid', M.p, E('IfcAxis2Placement3D', pt(0, 0, z0), null, null), dir(0, 0, 1), P(L_)) : E('IfcExtrudedAreaSolid', M.p, E('IfcAxis2Placement3D', pt(0, 0, l.top * IN), dir(1, 0, 0), dir(0, 1, 0)), dir(0, 0, 1), P(L_))])]);
     const cls = col ? 'IfcColumn' : 'IfcBeam', h = await std(cls, key, tag, name_, f, rep, I[`${cls}TypeEnum`][{ joist: 'JOIST', lintel: 'LINTEL' }[el.role] || (col ? 'COLUMN' : 'BEAM')]); inStorey.push(h); const B = el.sec.bars || {}, bar = (k) => (B[k] ? `${B[k][0]} of size ${B[k][1]}` : 'none');
     await facts(key, h, tag, `Qto_${col ? 'Column' : 'Beam'}BaseQuantities`, { Length: L_, CrossSectionArea: sec.A * IN * IN, NetVolume: vol }, { Section: secName(el.sec), Grade: gradeOf(el.sec).name, ...(el.sec.mat === 'concrete' ? { BarsBelow: bar('bot'), BarsAbove: bar('top'), ...(B.tie ? { Ties: `size ${B.tie[0]} every ${B.tie[1]} in` } : {}) } : {}), ...(el.sec.n > 1 ? { Plies: el.sec.n } : {}) });
@@ -490,9 +491,9 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
 
   E('IfcRelContainedInSpatialStructure', await G(`${lv}/elements`), null, null, null, inStorey, hSt);
   for (const [k, h, p] of psets) E('IfcRelDefinesByProperties', await G(`${k}/rel`), null, null, null, [h], p);
-  for (const [k, h, t] of usage) {
-    if (!mats.has(t)) mats.set(t, E('IfcMaterialLayerSet', [E('IfcMaterialLayer', E('IfcMaterial', L('Unspecified'), null, null), new I.IfcNonNegativeLengthMeasure(t), null, null, null, null, null)], L(`Wall ${Math.round(t * 100) / 100} mm`), null));
-    E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(t), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
+  for (const [k, h, t, of] of usage) {
+    const mk = `${of}|${t}`; if (!mats.has(mk)) mats.set(mk, E('IfcMaterialLayerSet', [E('IfcMaterialLayer', E('IfcMaterial', L(of[0].toUpperCase() + of.slice(1)), null, null), new I.IfcNonNegativeLengthMeasure(t), null, null, null, null, null)], L(`Wall ${Math.round(t * 100) / 100} mm`), null));
+    E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(mk), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
   const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...(plan.members || []).map((b) => `${b.id}${b.el.role === 'joist' ? `:${b.key.split(':')[1]}` : ''}${b.part === 'out' ? ':casing' : ''}`), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id)].filter((id) => !there.has(id));

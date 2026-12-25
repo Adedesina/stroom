@@ -21,7 +21,7 @@ Pictures and the last report: `docs/ifc/`. The files themselves stay in `tests/i
 The hotel files are only read. Their checksums are compared before and after each run.
 
 ## What it does not do yet
-- One level per file. Stairs, lifts, rooms, furniture, dimension lines and the site are left out. Materials are "Unspecified", because Stroom has none.
+- One level per file. Stairs, lifts, rooms, furniture, dimension lines and the site are left out. A wall's material is what was chosen for it (Made of), or "Unspecified" when nobody said.
 - Door leaves (44.45 mm) and window panes are placeholders: no frames. A pair of doors is one panel.
 - Free curves go out as short straight lines. Small drawings stay within 1 mm. Big hotel curves do not, and the window says by how much.
 - A wall or column standing in a glass wall: the glass runs on through it, as Stroom draws it.

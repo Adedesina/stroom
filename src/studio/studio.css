@@ -506,6 +506,12 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 /* what a size that is being typed is read as (reading.js) */
 .reads { position: fixed; z-index: 95; pointer-events: none; background: #111211; color: #fff; padding: 3px 8px; border-radius: 7px; font: 500 12px "Helvetica Neue", Helvetica, Arial, sans-serif; white-space: nowrap; } .reads[hidden] { display: none; }
 /* structure: what is said may take two lines */ .studio .tac-frame .tr-f { white-space: normal; max-width: 560px; }
+.studio .tac-frame .fr-way { margin: 0; max-width: 264px; font-size: 12px; line-height: 16px; }
 /* structure: the section beside the numbers, and what a part works at */
 .studio .tac-frame .fr-pic { display: grid; justify-items: center; gap: 2px; width: 118px; } .studio .tac-frame .fr-cap { font-size: 11.5px; line-height: 14px; text-align: center; } .studio .wds.threes { display: grid; grid-template-columns: repeat(3, auto); justify-items: stretch; }
 .studio .works { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; font-size: 12.5px; line-height: 16px; max-width: 264px; } .studio .works b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; } .studio .works b.over { color: var(--rd); } .studio .works p { grid-column: 1 / -1; margin: 0; font-size: 11.5px; line-height: 15px; opacity: .82; }
+
+/* what a wall is made of */ .studio .made { display: grid; gap: 4px; justify-items: center; } .studio .made[hidden] { display: none; }
+/* eight buttons go over two rows, never past the card */ .studio .ctx .acts { flex-wrap: wrap; }
+/* Simulate: what falls, why, and what could go under it */
+.studio .tac-sim { width: 730px; } .studio .tac-sim .who { width: 186px; } .studio .tac-sim .fix { gap: 7px; } .studio .tac-sim .go { height: auto; min-height: 34px; padding: 7px 14px; line-height: 1.25; text-align: center; white-space: normal; } .studio .tac-sim .tr-f { white-space: normal; height: 32px; }

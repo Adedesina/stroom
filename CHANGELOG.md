@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet · Simulate: will it stand?
+- A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
+- It says why in plain words: "It reaches 29 ft 6 in with nothing under it." Step through each thing that falls.
+- It offers what could go under it, already sized: beams with columns, a frame for a glass box, or a larger beam in place of one that gives way. It goes in when you tap it, and one step back takes it out.
+- Where you drew no joists, floors are taken as ordinary wood ones, which reach about 17 ft 6 in. For trusses, steel or concrete, set how far your floors reach.
+- When nothing falls it says so, and that this is not proof. It never says a building is safe: an engineer decides.
+
 ## Not released yet · columns and beams
 - A new tool, **Structure** (key B): columns, beams, rows of joists and lintels, each a thing of its own. Click one support and then the other for a beam. Drag across a room for joists and type how far apart. Pull an end past its support to hang it out. In 3D, pull the arrow under a beam to make it deeper.
 - A beam knows what holds each end and what rests on it. Move a column and its beams go along. Take one away and Stroom says which end has nothing under it.
@@ -9,7 +16,19 @@
 - **Play**: turn the load up and see beams sag, and which part reaches its limit first. The sag is drawn 25 times larger than it is.
 - Beams are dashed in the plan and drawn in 3D, in the section and square on. In the IFC file they are real beams and columns, with their section and material.
 - Two new examples made by hand: a two-storey house whose beam is too shallow, and a balcony on beams that run out past the wall.
-- Not counted yet: walls that stand on a beam, snow, wind and earthquake, and the bolts and hangers. The whole list is in `docs/geometry/STRUCTURE.md`.
+- What stands on the level above weighs on the beams below: its walls, the low wall of a balcony, and a drawn roof. A wall with nothing under it is pointed out.
+- **Place**, a new page in the Structure tray: type the snow, the wind and the earthquake number of the place. Beams then carry the snow, a light roof can be pulled up by the wind and asks to be tied down, and Stroom says how much length of outer wall it takes to keep the building from being pushed over, and how much there is. What you do not type is not counted, and the card says so.
+- **Ends**, another new page: say what a beam hangs by, a hanger or bolts. The card says how much it has to hold and how much of its limit that is.
+- Slender concrete columns are worked out. They used to be refused.
+- Two beams of different depth can end on one column. The column gets a stepped top and carries both.
+- Buttons for weight besides the floor, and for a beam whose top nothing holds.
+- Beams that ended in a wall left tiny specks on its outside in 3D. They are gone. The height clear under a beam now counts the boards round it.
+- **A wall says what it is made of**: studs, studs with a brick face, brick, block, filled block or concrete. Pick it in the Wall tray. A brick wall now weighs what brick weighs on the beam under it, and the IFC file carries the material.
+- Snow drifts against a higher wall and heaps up on one side of a ridge. Wind pulls harder at the edges and corners of a roof. Beams, lintels and walls now carry that.
+- When the walls that hold a level stand more to one side, the push turns the building. That is counted now. Stroom also says how hard the ends of the walls are pulled up. Brick and concrete walls are left out of that length, and it says how much was left out.
+- Type what the ground holds and the column on the ground says how big its footing has to be. Type what a floor weighs, for a floor of concrete. Say that wood gets wet, and it holds less. A beam says how often its floor would shake.
+- One number was wrong: glued laminated wood bent over a support was given 1,850 lb a square inch. The table says 1,450, unless a stronger kind is asked for. Beams that run on past a support now show a little more of their limit.
+- What is still not counted or checked is listed in `docs/geometry/STRUCTURE.md`.
 - Knobs for things sold in fixed sizes now stop at those sizes, by hand and by the arrow keys.
 
 ## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
