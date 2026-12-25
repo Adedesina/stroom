@@ -110,8 +110,7 @@ def _(a):
 @test('SP10', 'Stairs and a lift between two levels')
 def _(a):
     a.reset(); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); two = a.ev('__rg.studio.api.levels().length'); a.p.locator('.lvls .lv-r').last.click(); a.w(400); a.key('Escape'); a.tool('stairs'); a.click(8, 26); a.click(24, 26); a.key('Enter'); s = a.n('stairs'); a.shot('SP10a'); a.key('Escape')
-    if not a.p.is_visible('.tac-stairs'): a.tool('stairs')
-    a.tile('Lift'); a.click(22, 8); asks = 'walk in' in a.p.inner_text('.tac'); a.click(30, 8); L = a.st('stairs'); a.shot('SP10b'); return two == 2 and s == 1 and len(L) == 2 and asks, f'{two} levels; {s} stair, then {[q.get("kind") or q.get("shape") for q in L.values()]}'
+    a.tool('lifts'); a.click(22, 8); asks = 'walk in' in a.p.inner_text('.tac'); a.click(30, 8); L = a.st('stairs'); a.shot('SP10b'); return two == 2 and s == 1 and len(L) == 2 and asks, f'{two} levels; {s} stair, then {[q.get("kind") or q.get("shape") for q in L.values()]}'
 
 @test('SP11', 'Furniture: find a piece, put it down, turn it, copy it')
 def _(a):
@@ -171,7 +170,7 @@ def _(a):
 @test('SP23', 'A small window: every tool and tray inside it')
 def _(a):
     a.reset(size=(1024, 700)); bad = []
-    for k in ('select', 'wall', 'opening', 'stairs', 'furniture', 'turn', 'light', 'check'):
+    for k in ('select', 'wall', 'opening', 'stairs', 'lifts', 'furniture', 'turn', 'light', 'check'):
         a.tool(k); o = a.ev("[...document.querySelectorAll('.studio .panel')].filter(e => !e.hidden && e.offsetWidth).map(e => { const r = e.getBoundingClientRect(); return [e.className, r.left, r.top, r.right, r.bottom] }).filter(r => r[1] < -1 || r[2] < -1 || r[3] > innerWidth + 1 || r[4] > innerHeight + 1)"); bad += [(k, q) for q in o]; a.shot('SP23-' + k); a.key('Escape')
         spill = a.ev("0")
     return not bad, f'outside the window: {bad[:4]}'
@@ -3335,6 +3334,159 @@ def _(a):
 def _(a):
     a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; q0 = a.ev('i => __rg.studio.api.work(1).of(i).total', i); away(a, 3); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(800); away(a, 2); a.tool('wall'); a.click(4, 16); a.click(36, 16); away(a, 3); W = [w for w in a.st('walls').values() if w['y1'] == 16 and w['y2'] == 16]; H = a.ev('__rg.state.clearH'); level_(a, 'Level 1'); q1 = a.ev('i => __rg.studio.api.work(1).of(i).total', i); t = tells_(a, i); a.click(10, 16); a.shot('FR19'); want = 16 * H / 12 * 11
     return len(W) == 1 and abs(q1 - q0 - want) < 0.02 * want and any('level above: a wall' in x for x in t), f'{q0:.0f} lb, with the wall {q1:.0f} lb: {q1 - q0:.0f} more, and it weighs {want:.0f}; {t}'
+
+# ---- lifts, garage doors and escalators (2026-12-24) ----
+RULE = lambda a, k: a.ev("k => import('/src/rules.js').then(m => { const { source, status, text, ...r } = m.RULES[k]; return r; })", k)
+PARTS3 = """(() => { const by = {}; window.__scene3?.traverse(m => { const p = m.isMesh && m.userData.part; if (!p) return; let on = true; for (let q = m; q; q = q.parent) if (q.visible === false) on = false; if (!on) return; const pos = m.geometry.attributes.position; let lo = 1e9, hi = -1e9; for (let i = 0; i < pos.count; i++) { lo = Math.min(lo, pos.getY(i)); hi = Math.max(hi, pos.getY(i)); } const w = by[p] || [1e9, -1e9]; by[p] = [Math.min(w[0], Math.round(lo * 100) / 100), Math.max(w[1], Math.round(hi * 100) / 100)]; }); return by; })()"""
+LIFT_KINDS = [('Machine-room-less', 'mrl', 'liftMrl'), ('Traction', 'traction', 'liftTraction'), ('Hydraulic', 'hydraulic', 'liftHydraulic')]
+def put_lift(a, name, at=(20, 0.6), to=(20, 12)):      # by hand: the button, the kind, the middle of its door on the upper wall, the way in
+    if not a.p.is_visible('.tac-lifts'): a.tool('lifts')
+    a.tile(name); a.click(*at); a.click(*to); a.w(300); return a.ids()[0]
+
+@test('SP84', 'Lifts have their own button: each kind is picked, placed by hand, and its shaft, pit, doors and slab openings follow')
+def _(a):
+    out, ok = [], True
+    for name, k, rule in LIFT_KINDS:
+        two_levels(a); a.tool('stairs'); own = a.p.locator('.tac').get_by_role('radio', name='Lift', exact=True).count() == 0; a.tool('lifts'); i = put_lift(a, name); q = a.st('stairs')[i]; R = RULE(a, rule); a.shot('SP69-' + k)
+        d = a.ev("""(i) => { const A = __rg.studio.api.solved, p = A.stairs.find(x => x.id === i), S = __rg.stack, d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) * 6, inside = (r, [x, y]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }, m = [0, 1].map(k => (p.car[0][k] + p.car[2][k]) / 2), solid = (l) => l.filter(r => inside(r, m)).length % 2 === 1;
+          return { wide: d(p.outline[1], p.outline[2]), deep: d(p.outline[0], p.outline[1]), pit: p.pit, over: p.over, doors: A.liftDoors.filter(x => x.valid).length, slabs: S.slabs.map(solid), room: p.room?.above ?? null, weight: !!p.weight, jacks: (p.jacks || []).length, rise: p.rise, stops: p.stopsAt.length }; }""", i)
+        good = own and q['drive'] == k and abs(d['wide'] - q['width'] - R['wide']) < .01 and abs(d['deep'] - q['depth'] - R['deep']) < .01 and d['pit'] == R['pit'] and d['over'] == R['over'] and d['doors'] == 1 and d['slabs'] == [False, False] and d['room'] == {'mrl': None, 'traction': True, 'hydraulic': False}[k] and d['weight'] == (k != 'hydraulic') and d['jacks'] == (2 if k == 'hydraulic' else 0) and d['stops'] == 2
+        n = a.n('stairs'); a.key('Meta+z'); a.w(200); undone = a.n('stairs') == n - 1; ok = ok and good and undone; out.append(f'{k} {good} {d}')
+    return ok, '; '.join(out)
+
+
+def ifc_check(a, name, script, spec, only=None):      # Export IFC by hand, then another library reads the file
+    a.key('Escape'); a.key('Escape'); a.p.click('#sMore') if not a.p.is_visible('#mIfc') else None; a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(400); go = a.p.eval_on_selector_all('.ifc-lists .go li', 'q => q.map(x => x.textContent)'); a.shot(name)
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    f, s = SHOTS / f'{name}.ifc', SHOTS / f'{name}.json'; d.value.save_as(f); s.write_text(json.dumps(spec)); r = subprocess.run([os.path.expanduser('~/.venvs/stroom-ifc/bin/python'), str(ROOT / 'tests/ifc' / script), str(f), str(s)], capture_output=True, text=True, timeout=120); (SHOTS / f'{name}.txt').write_text(r.stdout + r.stderr)
+    a.key('Escape'); a.w(200); return r.returncode == 0, go, [l for l in r.stdout.splitlines() if l.startswith('FAIL')][:3] or (r.stderr[-300:] if r.returncode else 'ALL PASS')
+
+def lift3(a, name, k, rule):
+    D = None; two_levels(a); a.ev(SCENE3); i = put_lift(a, name); R = RULE(a, rule); D = D or RULE(a, 'liftDrawn'); a.key('Escape'); a.key('Escape'); a.key('3'); a.w(1200); p = a.ev(PARTS3); a.shot('SP70-3d-' + k)
+    if not a.ev('__rg.ui.whole'): a.ev("(__rg.studio.api.see3('whole'), 0)"); a.w(900); p = a.ev(PARTS3); a.shot('SP70-whole-' + k)
+    rise, z = a.ev('__rg.stack.levels[1].elev'), lambda inches: round(inches / 12, 2)
+    want = {'pit', 'car', 'door', 'steel'} | ({'weight', 'machine', 'head'} if k != 'hydraulic' else {'head'}) | ({'room'} if k == 'traction' else set())
+    good = set(p) == want and p['pit'][0] == z(-R['pit'] - D['slab']) and abs(p['door'][1] - z(rise + 80)) < .02 and abs(p['room' if k == 'traction' else 'head'][1] - z(rise + R['over'] + (R.get('roomH', 0)) + 8)) < .02
+    a.key('1'); a.w(500); cut = a.ev("""(id) => import('/src/render.js').then(R => { __rg.ui.secAll = true; const m = __rg.ui.model(__rg.A), own = m.parts.filter(p => p.id === id), v = own.flatMap(p => p.mesh.v), mid = v.reduce((q, p) => [Math.min(q[0], p[0]), Math.max(q[1], p[0])], [1e9, -1e9]), r = R.viewOf(m, 'section', 'right', (mid[0] + mid[1]) / 2); __rg.ui.secAll = false; return { parts: own.length, lines: r.lines.length, cut: r.cut.length, low: Math.min(...v.map(p => p[2])) }; })""", i)
+    good = good and cut['parts'] > 20 and cut['low'] == -R['pit'] - D['slab'] and cut['cut'] > 0
+    return good, f'{p} section {cut}'
+for _i, _k in enumerate(LIFT_KINDS): test('SP70' + 'abc'[_i], f'{_k[0]} lift in 3D and cut through: its real parts, from the pit to the top of what stands over the roof')(lambda a, k=_k: lift3(a, *k))
+
+@test('SP85', 'The wall a lift opens through, seen square on, shows its doors; the section on the sheet shows the lift')
+def _(a):
+    two_levels(a); put_lift(a, 'Hydraulic'); a.key('Escape'); a.key('Escape'); a.ev('(__rg.studio.go("elev", "n"), 0)'); a.w(900); a.shot('SP71a')
+    ink = a.ev("""() => { const F = CanvasRenderingContext2D.prototype, f = F.fillText, t = []; F.fillText = function (s, ...r) { t.push(s); return f.call(this, s, ...r); }; __rg.studio.api.elev.paint(); F.fillText = f; return t; }"""); a.p.click('#sBack'); a.w(400)
+    a.key('/'); a.p.keyboard.type('section'); a.w(200); a.key('Enter'); a.w(600); a.p.check('#stSecOn'); a.p.check('#stAll'); a.p.select_option('#stLook', 'right') if a.p.locator('#stLook option[value=right]').count() else None; a.w(700); a.shot('SP71b')
+    return 'Lift' in ink, f'written on the wall: {ink}'
+
+@test('SP86', 'A lift from an older drawing has no kind: it opens as it was, in plan and in 3D, until a kind is picked; undo is exact')
+def _(a):
+    two_levels(a); a.ev(SCENE3); a.ev("(__rg.commit({ t: 'addStair', id: 'old', shape: 'lift', width: 68, depth: 54, door: 36, to: null, skip: [], x: 20, y: 1, a: Math.PI / 2 }), 0)"); a.w(400); G = "(() => { const p = __rg.A.stairs.find(x => x.id === 'old'); return JSON.stringify([p.outline, p.drive ?? null, p.pit ?? null, p.car ?? null, p.over ?? null, __rg.stack.slabs.map(r => r.length)]); })()"; g0 = a.ev(G); L = json.loads(g0); q0 = a.st('stairs')['old']; a.shot('SP72a')
+    a.key('3'); a.w(1000); p3 = a.ev(PARTS3); a.key('1'); a.w(500); a.click(20, 5); a.p.locator('.ctx').get_by_role('button', name='Pick how it is driven').click(); a.w(400); asks = 'no kind yet' in a.p.inner_text('.tac'); a.tile('Hydraulic'); q = a.st('stairs')['old']; a.shot('SP72b'); a.p.click('#sLiftSide'); a.w(200); side = a.st('stairs')['old'].get('side'); a.key('Meta+z'); a.key('Meta+z'); a.w(300); back = a.ev(G) == g0 and a.st('stairs')['old'] == q0
+    ok = L[1:5] == [None] * 4 and abs(abs(L[0][1][0] - L[0][2][0]) * 6 - 68) < .01 and L[5][0] == 1 and not p3 and asks and q['drive'] == 'hydraulic' and q['width'] == 68 and side == -1 and back
+    return ok, f'as stored: {L[1:]}; 3D parts {p3}; tray asks {asks}; then {q["drive"]}, side {side}; two undos bring it back exactly: {back}'
+
+@test('SP87', 'A hydraulic lift that travels further than its kind reaches is warned about, and never stopped')
+def _(a):
+    two_levels(a); i = put_lift(a, 'Hydraulic'); a.w(300); c = lambda: [q for q in a.ev('__rg.A.checks.map(c => c.level + ": " + c.msg)') if 'hydraulic lift here rises' in q]; few = c()
+    for _ in range(3): a.ev('(__rg.studio.api.addLevel(), 0)'); a.w(300)
+    lvl(a, 0); a.w(400); many = c(); a.click(20, 5); a.tool('lifts') if not a.p.is_visible('.tac-lifts') else None; a.tile('Traction'); a.w(300); other = c()
+    return not few and len(many) == 1 and many[0].startswith('soft') and not other and i in a.st('stairs'), f'2 levels: {few}; 5 levels: {many}; as traction: {other}'
+
+@test('SP88', 'Export IFC: each kind of lift goes in as an elevator with its real parts, an older one as its car, checked by IfcOpenShell')
+def _(a):
+    out, ok = [], True
+    for name, k, rule in [*LIFT_KINDS, (None, None, None)]:
+        two_levels(a)
+        if name: i = put_lift(a, name); R = RULE(a, rule)
+        else: i = 'old'; R = {'pit': 0, 'over': 0}; a.ev("(__rg.commit({ t: 'addStair', id: 'old', shape: 'lift', width: 68, depth: 54, door: 36, to: null, skip: [], x: 20, y: 1, a: Math.PI / 2 }), 0)"); a.w(300)
+        rise = a.ev('__rg.stack.levels[1].elev'); good, go, say = ifc_check(a, f'SP74-{k}', 'lifts.py', {'lift': a.st('stairs')[i], 'rise': rise, 'elev': 0, 'pit': R['pit'], 'over': R['over'], 'stops': [0, rise]})
+        good = good and any('1 lift' in x for x in go); ok = ok and good; out.append(f'{k}: {[x for x in go if "lift" in x]} {say}')
+    return ok, '; '.join(out)
+
+
+UPS = [('Sectional', 'sectional'), ('Roll-up', 'rollup'), ('Swing-up', 'swingup')]
+def put_garage(a, name, at=(20, 32)):      # by hand: Opening, Garage door, how it opens, a click on the lower wall
+    a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Garage door'); a.tile(name); a.click(*at); a.w(300); return a.ids()[0]
+OF = lambda a, i: a.ev("i => { const g = __rg.A.doors.find(q => q.id === i), y = r => [Math.min(...r.map(p => p[1])), Math.max(...r.map(p => p[1]))].map(v => Math.round((v - 32) * 60) / 10); return { up: g.up, need: g.need, open: y(g.open), out: g.outward ? y(g.outward) : null, valid: g.valid }; }", i)
+
+@test('SP89', 'A garage door is a tile in Opening: each kind is picked, placed by hand and opens into the garage; its width and height are typed')
+def _(a):
+    out, ok = [], True
+    for name, k in UPS:
+        a.reset([{**o, 'thick': 12} for o in ROOM]); i = put_garage(a, name); q = a.st('doors')[i]; g = OF(a, i); a.shot('SP75-' + k); size = RULE(a, 'garageSize'); f = a.p.locator('.ctx .fi').nth(1); f.fill("8'"); f.press('Enter'); a.w(300); f = a.p.locator('.ctx .fi').first; f.fill("10'"); f.press('Enter'); a.w(300); r = a.st('doors')[i]
+        good = q['up'] == k and q['wall'] == 's' and abs(q['width'] * 6 - size['value']) < .01 and q['head'] == size['height'] and g['valid'] and abs(g['open'][1] + 6) < .2 and abs(g['open'][0] + 6 + g['need']['back']) < .2 and (abs(g['out'][0] - 6) < .2 and abs(g['out'][1] - 6 - g['need']['out']) < .2 if k == 'swingup' else g['out'] is None) and r['head'] == 96 and abs(r['width'] - 20) < .01
+        a.key('Meta+z'); a.key('Meta+z'); a.key('Meta+z'); a.w(200); gone = a.n('doors') == 0; ok = ok and good and gone; out.append(f'{k} {good} {g}, typed to {r["width"] * 6:.0f} x {r["head"]}')
+    return ok, '; '.join(out)
+
+@test('SP90', 'A garage door picked again: another way to open, the other side, the head by its knob, a copy; a plain door is stored as it always was')
+def _(a):
+    a.reset([{**o, 'thick': 12} for o in ROOM]); i = put_garage(a, 'Sectional', (30, 32)); f = a.p.locator('.ctx .fi').first; f.fill("7'"); f.press('Enter'); a.w(300); q0 = a.st('doors')[i]; a.tile('Roll-up'); a.knob('Head', ['ArrowUp']); a.p.click('#sSwing'); a.w(200); q = a.st('doors')[i]; off = a.p.is_disabled('#sHinge'); a.key('Meta+d'); a.w(300); D = a.st('doors'); c = [v for k, v in D.items() if k != i]
+    a.key('Escape'); a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Door'); a.click(20, 0); d = a.st('doors')[a.ids()[0]]
+    ok = q['up'] == 'rollup' and q['head'] == 85 and q['swing'] == -q0['swing'] and off and len(c) == 1 and c[0]['up'] == 'rollup' and c[0]['head'] == 85 and set(d) == {'id', 'wall', 's', 'width', 'swing', 'hinge'}
+    return ok, f'{q0} -> {q}; copy {c}; a plain door: {sorted(d)}'
+
+def garage3(a, name, k):
+    a.reset([{**o, 'thick': 12} for o in ROOM]); a.ev(SCENE3); i = put_garage(a, name); a.key('Escape'); a.key('Escape'); a.key('3'); a.w(1200); p = a.ev(PARTS3); a.shot('SP77-3d-' + k); a.key('1'); a.w(500); g = OF(a, i)
+    cut = a.ev("""(id) => import('/src/render.js').then(async R => { const m = __rg.ui.model(__rg.A), own = m.parts.filter(p => p.id === id), v = own.flatMap(p => p.mesh.v), r = R.viewOf(m, 'section', 'right', 120), L = await import('/src/loft.js'), W = m.parts.filter(p => p.mat === 'wall').flatMap(p => p.mesh.v).filter(p => p[1] > 180 && p[0] > 20 && p[0] < 220).map(p => Math.round(p[2] * 10) / 10); return { parts: own.length, closed: own.every(p => L.closed(p.mesh)), top: Math.max(...v.map(p => p[2])), cut: r.cut.length, head: W.includes(84) }; })""", i)
+    a.ev('(__rg.studio.go("elev", "s"), 0)'); a.w(900); a.shot('SP77-square-' + k); hole = a.ev("document.querySelector('#evC').dataset.cut")
+    ok = 'leaf' in p and 'track' in p and p['leaf'][0] == 0 and p['leaf'][1] >= 6.9 and cut['closed'] and cut['head'] and cut['top'] <= 84 + g['need']['over'] + 1e-6 and cut['cut'] > 0 and i in hole
+    return ok, f'3D {p}; section {cut}; square on {hole}'
+for _i, _k in enumerate(UPS): test('SP77' + 'abc'[_i], f'{_k[0]} garage door in 3D, cut through and square on: closed parts under the height its kind asks')(lambda a, k=_k: garage3(a, *k))
+
+@test('SP78', 'A garage door with no room to open is said, in amber, and is still drawn: a low ceiling, a wall behind it, a wall beside it')
+def _(a):
+    say = lambda: a.ev("__rg.A.checks.filter(c => c.rule === 'garageRoom').map(c => c.level + ': ' + c.msg)"); got = {}
+    thick = [{**o, 'thick': 12} for o in ROOM]; a.reset(thick); i = put_garage(a, 'Sectional'); got['free'] = say(); f = a.p.locator('.ctx .fi').nth(1); f.fill("8'6"); f.press('Enter'); a.w(300); got['high'] = say(); a.key('Meta+z'); a.key('Escape')
+    a.ev("(__rg.commit({ t: 'addWall', id: 'mid', x1: 0, y1: 20, x2: 40, y2: 20, thick: 6 }), 0)"); a.w(300); got['behind'] = say(); a.click(20, 32) if not a.ids() else None; a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Roll-up'); a.w(200); got['roll-up'] = say(); a.shot('SP78')
+    ok = not got['free'] and len(got['high']) == 1 and 'over it' in got['high'][0] and len(got['behind']) == 1 and 'behind' in got['behind'][0] and not got['roll-up'] and all(x.startswith('soft') for v in got.values() for x in v) and a.n('doors') == 1
+    return ok, str(got)
+
+@test('SP79', 'Export IFC: each garage door goes in as a door that rolls or lifts up, checked by IfcOpenShell')
+def _(a):
+    out, ok = [], True
+    for name, k in UPS:
+        a.reset([{**o, 'thick': 12} for o in ROOM]); i = put_garage(a, name); n = OF(a, i)['need']; good, go, say = ifc_check(a, f'SP79-{k}', 'garage.py', {'door': a.st('doors')[i], 'wall': a.st('walls')['s'], 'over': n['over'], 'side': n['side']}); ok = ok and good; out.append(f'{k}: {say}')
+    return ok, '; '.join(out)
+
+
+MALL = [W('n', (0, 0), (90, 0)), W('e', (90, 0), (90, 32)), W('s', (90, 32), (0, 32)), W('w', (0, 32), (0, 0))]      # 45 by 16 ft: room for an escalator
+def mall(a): a.reset([{**o, 'thick': 12} for o in MALL]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); lvl(a, 0); a.key('0'); a.w(300)
+def put_esc(a, at=(10, 16), to=(40, 16)):      # by hand: Lifts, Escalator, the middle of its lower end, the way it climbs
+    if not a.p.is_visible('.tac-lifts'): a.tool('lifts')
+    a.tile('Escalator'); a.click(*at); a.click(*to); a.w(300); return a.ids()[0]
+ESC = "i => { const p = __rg.A.stairs.find(q => q.id === i), b = r => [Math.min(...r.map(q => q[0])), Math.max(...r.map(q => q[0]))].map(v => Math.round((v - p.o[0]) * 60) / 10); return { H: Math.round(p.H * 10) / 10, rise: p.rise, wide: p.truss, out: b(p.outline), well: b(p.wells[0]), pit: b(p.pits[0]), holes: __rg.stack.slabs.map(s => s.length), steps: p.steps.length, R: p.R }; }"
+
+@test('SP80', 'An escalator is a tile in Lifts: placed by hand, as long as its climb asks, with its opening above and its pit below; width, slope and direction change')
+def _(a):
+    mall(a); g0 = a.ev('__rg.stack.slabs.map(s => s.length)'); i = put_esc(a); q = a.st('stairs')[i]; g = a.ev(ESC, i); R = RULE(a, 'escalator'); a.shot('SP80'); want = R['lower'] + R['upper'] + g['rise'] / math.tan(math.radians(30)); bad = a.ev("__rg.A.checks.filter(c => c.stair).map(c => c.msg)")
+    pick = lambda n: (a.p.locator('.tac').get_by_role('radio', name=n, exact=True).click(), a.w(200)); pick('24 in'); pick('27.3°'); pick('Down'); q2 = a.st('stairs')[i]; g2 = a.ev(ESC, i); a.shot('SP80b'); lvl(a, 1); a.key('Escape'); a.w(300); a.shot('SP80c'); lvl(a, 0)
+    ok = q['shape'] == 'escalator' and (q['width'], q['angle'], q['run']) == (40, 30, 'up') and abs(q['a']) < 1e-9 and abs(g['H'] - want) < .2 and abs(g['out'][1] - want) < .2 and g['wide'] == R['widths']['40']['truss'] and abs(g['pit'][1] - R['pit']) < .2 and abs(g['well'][1] - want) < .2 and 0 < g['well'][0] < want / 2 and [y - x for x, y in zip(g0, g['holes'])] == [1, 1] and g['R'] < 8.1 and not bad and (q2['width'], q2['angle'], q2['run']) == (24, 27.3, 'down') and g2['H'] > g['H'] and g2['wide'] == R['widths']['24']['truss']
+    for _ in range(4): a.key('Meta+z')
+    a.w(200); return ok and not a.st('stairs'), f'{q}; {g}, want {want:.1f}; said {bad}; then {q2} {g2}; undone {not a.st("stairs")}'
+
+@test('SP81', 'The escalator in 3D, cut through and square on: its truss, steps, plates, glass, handrails and pit, all closed, level with both floors')
+def _(a):
+    mall(a); a.ev(SCENE3); i = put_esc(a, (10, 7), (40, 7)); a.key('Escape'); a.key('Escape'); a.key('3'); a.w(900); a.ev("(__rg.studio.api.see3('cut'), 0)"); a.w(900); a.shot('SP81-cut'); a.ev("(__rg.studio.api.see3('whole'), 0)"); a.w(1000); p = a.ev(PARTS3); a.shot('SP81-3d'); a.key('1'); a.w(500); g = a.ev(ESC, i)
+    cut = a.ev("""(id) => import('/src/render.js').then(async R => { const m = __rg.ui.model(__rg.A), own = m.parts.filter(p => p.id === id), v = own.flatMap(p => p.mesh.v), L = await import('/src/loft.js'), r = R.viewOf(m, 'section', 'up', 42); return { parts: own.length, closed: own.every(p => L.closed(p.mesh)), low: Math.min(...v.map(p => p[2])), top: Math.max(...v.map(p => p[2])), cut: r.cut.length }; })""", i)
+    a.ev('(__rg.studio.go("elev", "n"), 0)'); a.w(900); a.shot('SP81-square'); sq = a.ev("document.querySelector('#evC').dataset.esc"); r = g['rise'] / 12
+    ok = {'truss', 'step', 'plate', 'glass', 'handrail', 'pit'} <= set(p) and abs(p['plate'][1] - r) < .02 and abs(p['handrail'][1] - r - 3.25) < .02 and cut['closed'] and cut['cut'] > 0 and sq == i
+    return ok, f'3D {p}; rise {r:.2f} ft; section {cut}; square on {sq}'
+
+@test('SP82', 'What stands in the way of an escalator is said, and it is still drawn: no level above, a wall across it, a lift in it')
+def _(a):
+    say = lambda: a.ev("__rg.A.checks.filter(c => c.rule === 'escalatorRoom').map(c => c.level + ': ' + c.msg)"); got = {}
+    a.reset([{**o, 'thick': 12} for o in MALL]); a.key('0'); i = put_esc(a); got['one level'] = say(); mall(a); i = put_esc(a); got['free'] = say(); a.ev("(__rg.commit({ t: 'addWall', id: 'mid', x1: 40, y1: 0, x2: 40, y2: 32, thick: 6 }), 0)"); a.w(300); got['wall'] = say(); a.key('Meta+z'); a.key('Escape'); a.tile('Hydraulic') if a.p.is_visible('.tac-lifts') else (a.tool('lifts'), a.tile('Hydraulic')); a.click(50, 14); a.click(50, 25); a.w(300); got['lift'] = say()
+    ok = len(got['one level']) == 1 and got['one level'][0].startswith('soft') and not got['free'] and any('A wall stands in the escalator' in x for x in got['wall']) and got['lift'] == ['hard: The escalator runs into a lift'] and i in a.st('stairs')
+    return ok, str(got)
+
+@test('SP83', 'Export IFC: an escalator goes in as an escalator with its real parts, checked by IfcOpenShell')
+def _(a):
+    out, ok = [], True
+    for w in ('40 in', '24 in'):
+        mall(a); a.tool('lifts') if not a.p.is_visible('.tac-lifts') else None; a.tile('Escalator'); a.p.locator('.tac').get_by_role('radio', name=w, exact=True).click(); a.w(100); i = put_esc(a); rise = a.ev('__rg.stack.levels[1].elev'); good, go, say = ifc_check(a, f'SP83-{w[:2]}', 'escalator.py', {'esc': a.st('stairs')[i], 'rise': rise, 'elev': 0}); good = good and any('1 escalator' in x for x in go) and a.st('stairs')[i]['width'] == int(w[:2]); ok = ok and good; out.append(f'{w}: {[x for x in go if "scalator" in x]} {say}')
+    return ok, '; '.join(out)
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

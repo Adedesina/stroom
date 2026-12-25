@@ -1,6 +1,7 @@
 import { EXTRA } from './form.js';
 import { START as ROOF, mapped as mapRoof } from './roof.js';
 import { mapped as mapCase } from './casework.js';
+import { RULES } from './rules.js';
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS, wallT, peers } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
@@ -258,7 +259,7 @@ function applyOnly(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
@@ -275,7 +276,7 @@ function applyOnly(s, op) {
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
-    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}), ...(op.build ? { build: structuredClone(op.build) } : {}) } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
+    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}), ...(op.build ? { build: structuredClone(op.build) } : {}) } : {}), ...(op.shape === 'escalator' ? { angle: op.angle, run: op.run || 'up' } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [], ...(op.drive ? { drive: op.drive } : {}) } : {}) }; break;
     case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], structuredClone(op.set)); break;
     case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
     // a pitched roof (roof.js): a rectangle and the sides it rises from
@@ -325,7 +326,7 @@ export function describeOp(op, names = {}) {
     case 'moveWall': return 'Moved a wall';
     case 'editWall': return op.label || 'Changed a wall';
     case 'delWall': return 'Removed a wall';
-    case 'addDoor': return 'Added a door';
+    case 'addDoor': return op.up ? 'Added a garage door' : 'Added a door';
     case 'setDoor': return op.label || (op.set && (op.set.s != null || op.set.wall) ? 'Moved a door' : op.set && op.set.width ? 'Changed a door width' : 'Flipped a door');
     case 'delDoor': return 'Removed a door';
     case 'addWin': return 'Added a window';
@@ -339,9 +340,9 @@ export function describeOp(op, names = {}) {
     case 'delFurn': return 'Removed ' + n(op.type || 'furniture');
     case 'setFurn': return op.label || 'Changed who uses ' + n(op.type || 'furniture');
     case 'setSite': return op.label || 'Set north and location';
-    case 'addStair': return op.shape === 'lift' ? 'Drew a lift' : 'Drew a stair';
+    case 'addStair': return op.shape === 'lift' ? 'Drew a lift' : op.shape === 'escalator' ? 'Drew an escalator' : 'Drew a stair';
     case 'setStair': return op.label || 'Changed a stair';
-    case 'delStair': return op.lift ? 'Removed a lift' : 'Removed a stair';
+    case 'delStair': return op.lift ? 'Removed a lift' : op.esc ? 'Removed an escalator' : 'Removed a stair';
     case 'addShape': return op.label || (op.shape?.cut ? 'Drew a cut' : `Drew a ${wordOf(op.shape)}`);
     case 'setShape': return op.label || 'Changed a shape';
     case 'delShape': return op.label || 'Removed a shape';
