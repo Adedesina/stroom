@@ -19,7 +19,7 @@ const s = build(sampleOps()), A = analyze(s, { code: true });
 const names = A.rooms.map((r) => r.name).sort();
 ok('sample has 4 rooms', A.rooms.length === 4, JSON.stringify(names));
 ok('header reads 2BR / 1BA', A.header === '2BR / 1BA', A.header);
-ok('bedroom 1 is 150 sf', Math.round(A.rooms.find((r) => r.name === 'Bedroom 1')?.area) === 150);
+{ const r = A.rooms.find((q) => q.name === 'Bedroom 1'); ok('bedroom 1: 150 sf from wall middle to wall middle, less than that of clear floor', Math.round(r?.span) === 150 && r.area < 150 && r.area > 135, `${r?.area.toFixed(1)} clear`); }
 ok('bath is tagged from the toilet', A.rooms.some((r) => r.tag === 'Bath'));
 ok('kitchen + sofa room is "Living + kitchen"', A.rooms.some((r) => r.tag === 'Living + kitchen'));
 ok('toilet is in view from the entry (planted flaw)', A.checks.some((c) => c.key.startsWith('sight:entry')));
@@ -174,7 +174,7 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
 
 // ---- the numbers read in Ohio's house code and in the 2010 ADA Standards (rules.js, 2026-12-23) ----
 { const { RULES } = await import('./src/rules.js'), S = await import('./src/stairs.js'), LF = await import('./src/lifts.js'), empty = cloneState(baseState(TEST_SHELL));
-  const all = Object.entries(RULES), bad = all.filter(([, q]) => (q.status === 'verified') !== (/read \d+ Dec 2026/.test(q.source || '') && !/recalled/.test(q.source)) && !/verified, /.test(q.status)).map(([k]) => k);
+  const all = Object.entries(RULES), bad = all.filter(([, q]) => (q.status === 'verified') !== (/read \d+ Dec 2026/.test(q.source || '') && !/recalled/.test(q.source)) && !/verified, |^read in the maker/.test(q.status)).map(([k]) => k);
   ok('a rule says verified only when its source says what was read and when, and never when part of it is recalled', bad.length === 0, bad.join());
   ok('every rule that quotes the model code (IRC, IBC) and nothing else still says recalled, or was read', all.filter(([, q]) => /^(IRC|IBC)/.test(q.source || '')).every(([, q]) => /to verify/.test(q.status)), '');
   const says = (st, rise) => analyze(empty, { code: true, stairs: [S.stairPlan({ id: 't', shape: 'straight', x: 10, y: 10, a: 0, side: 1, width: 36, tread: 11, ...st }, rise)] }).checks.filter((c) => c.stair === 't').map((c) => [c.rule, c.level, c.msg]);

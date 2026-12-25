@@ -5,12 +5,14 @@ import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor, kindOf, inOhio } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { boxOf, isAxis, wallOutline, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
+import { boxOf, isAxis, wallOutline, centerline, solveWalls, ringArea, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
 import { shadowsOf, shadedBy } from './shade.js';
-import { overhangAt } from './levels.js';
+import { overhangAt, footprint } from './levels.js';
+import { solidsInWay, leftOf } from './inway.js';
+import { clearOf, maybeGap, closing, gapSay } from './clearfloor.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { stairSense, between, under, isSpiral, PASS } from './staircheck.js';
 import { endsUnder } from './stairwalls.js';
@@ -314,7 +316,8 @@ export function analyze(s, opts = {}) {
   for (const g of doors) if (g.valid) walkThrough(g);
 
   // ---- rooms by flood fill ----
-  const roomOf = new Int16Array(N).fill(-1), rooms = [];
+  // span: square feet of the grid it covers, from the middle of one wall to the middle of the next: enough to tell a closet from a hall. area: what is clear between the walls (clearfloor.js)
+  const roomOf = new Int16Array(N).fill(-1), rooms = [], may = maybeGap(walls), clear = () => clearOf(whole(s, () => O, wallKeyed).geo, rooms, { W, ox, oy }, may);
   for (let start = 0; start < N; start++) {
     if (roomOf[start] >= 0) continue;
     const id = rooms.length, cells = [start]; roomOf[start] = id;
@@ -327,7 +330,7 @@ export function analyze(s, opts = {}) {
       if (j + 1 < H && hE[(j + 1) * W + i] === 0 && roomOf[c + W] < 0) { roomOf[c + W] = id; cells.push(c + W); }
       if (j > 0 && hE[j * W + i] === 0 && roomOf[c - W] < 0) { roomOf[c - W] = id; cells.push(c - W); }
     }
-    rooms.push({ id, cells, area: cells.length * CELL_FT * CELL_FT, minI, maxI, minJ, maxJ, windowCells: [], furn: [], tag: '', name: '', label: null });
+    rooms.push({ id, cells, span: cells.length * CELL_FT * CELL_FT, get area() { return clear().area[this.id]; }, minI, maxI, minJ, maxJ, windowCells: [], furn: [], tag: '', name: '', label: null });
   }
   // on a real site, any space that reaches the edge of the grid is outside, not a room
   if (open) {
@@ -431,8 +434,8 @@ export function analyze(s, opts = {}) {
   const encl = new Map();
   for (const g of doors) if (g.valid && !g.entry && s.walls[g.wall]?.kind === 'glass') across(g, (ra, rb) => {
     if (ra < 0 || rb < 0 || ra === rb) return;
-    const [a, b] = rooms[ra].area <= rooms[rb].area ? [ra, rb] : [rb, ra];
-    if (rooms[a].area <= 40) encl.set(a, b);
+    const [a, b] = rooms[ra].span <= rooms[rb].span ? [ra, rb] : [rb, ra];
+    if (rooms[a].span <= 40) encl.set(a, b);
   });
   const own = (rm, tag) => rm.furn.some((p) => p.def.tag === tag) || !!rm.cases?.some((p) => p.def.tag === tag);
   const has = (rm, tag) => own(rm, tag) || [...encl].some(([a, b]) => b === rm.id && own(rooms[a], tag));
@@ -445,7 +448,7 @@ export function analyze(s, opts = {}) {
     else if (has(rm, 'sofa')) tag = has(rm, 'dining') ? 'Living + dining' : 'Living';
     else if (has(rm, 'dining')) tag = 'Dining';
     else if (has(rm, 'desk')) tag = 'Study';
-    else if (rm.area <= 30 || !rm.furn.length && rm.cases?.some((p) => p.c.kind === 'closet') && rm.cases.reduce((a, p) => a + (p.share || 0), 0) >= 0.25) tag = 'Closet';
+    else if (rm.span <= 30 || !rm.furn.length && rm.cases?.some((p) => p.c.kind === 'closet') && rm.cases.reduce((a, p) => a + (p.share || 0), 0) >= 0.25) tag = 'Closet';
     else tag = 'Hall';
     rm.tag = tag;
     rm.habitable = /Bedroom|Living|Kitchen|Dining|Study/.test(tag);
@@ -487,12 +490,19 @@ export function analyze(s, opts = {}) {
     rm.name = counts[rm.tag] > 1 ? `${rm.tag} ${seen[rm.tag]}` : rm.tag;
   }
 
+  // ---- solids that stand in a door, or in an opening one walks through (inway.js): it is then no way in ----
+  const inWay = solidsInWay(s), barred = new Set();
+  if (inWay.length) for (const g of [...doors, ...ways]) if (g.valid && !g.entry) {
+    const q = leftOf(g, inWay); if (!q || q.wide - q.free <= RULES.doorSolid.value) continue; const none = q.free < RULES.doorSolid.least; if (none) barred.add(g);
+    add({ key: `door:${g.id}:solid`, level: none ? 'hard' : 'soft', rule: 'doorSolid', msg: `${q.by.what} stands in ${g.kind === 'window' ? 'an opening' : 'a door'}: ${none ? 'no way through' : `${Math.round(q.free)} of ${Math.round(q.wide)} in left`}`, at: { x: g.mid[0], y: g.mid[1] }, [g.kind === 'window' ? 'win' : 'door']: g.id, shape: q.by.id });
+  }
+
   // ---- door graph & sealed rooms ----
   const adj = rooms.map(() => new Set());
   let entryRoom = -1;
   const front = [];          // on a real site: doors between a room and the outside, with the side they open into
   for (const g of doors) {
-    if (!g.valid) continue;
+    if (!g.valid || barred.has(g)) continue;
     if (g.entry) {
       for (let t = g.lo; t < g.hi; t++) { const c = g.v ? cellAt(g.c === 0 ? 0.5 : g.c - 0.5, t + 0.5) : cellAt(t + 0.5, g.c === 0 ? 0.5 : g.c - 0.5); if (c >= 0) entryRoom = roomOf[c]; }
       continue;
@@ -505,7 +515,7 @@ export function analyze(s, opts = {}) {
     });
     if (ext) { g.front = true; front.push(ext); }
   }
-  for (const g of ways) across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb && !rooms[ra].open && !rooms[rb].open) { adj[ra].add(rb); adj[rb].add(ra); } });
+  for (const g of ways) if (!barred.has(g)) across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb && !rooms[ra].open && !rooms[rb].open) { adj[ra].add(rb); adj[rb].add(ra); } });
   if (open && front.length) entryRoom = front[0].room;
   const linked = new Set(entryRoom >= 0 ? [entryRoom] : []);
   for (const f of front) linked.add(f.room);
@@ -523,12 +533,15 @@ export function analyze(s, opts = {}) {
     while (q.length) { const r = q.shift(); for (const n of adj[r]) if (!linked.has(n)) { linked.add(n); q.push(n); } }
   } else if (opts.upper) {
     for (const rm of rooms) linked.add(rm.id);
-    if (rooms.some((rm) => rm.area >= 4)) add({ key: 'level:stair', level: 'soft', rule: 'stairUp', msg: 'No stair reaches this level yet: draw one on the level below (T)', at: centre(rooms.reduce((a, b) => (b.area > a.area ? b : a)), F) });
+    if (rooms.some((rm) => rm.span >= 4)) add({ key: 'level:stair', level: 'soft', rule: 'stairUp', msg: 'No stair reaches this level yet: draw one on the level below (T)', at: centre(rooms.reduce((a, b) => (b.span > a.span ? b : a)), F) });
   }
   for (const rm of rooms) {
     rm.doorCount = adj[rm.id].size + (open ? front.filter((f) => f.room === rm.id).length : rm.id === entryRoom ? 1 : 0);
-    if (!linked.has(rm.id) && rm.area >= 4 && !rm.open && rm.tag !== 'Shaft') add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length && !opts.upper ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
+    if (!linked.has(rm.id) && rm.span >= 4 && !rm.open && rm.tag !== 'Shaft') add({ key: `room:${rm.name}:door`, level: 'hard', rule: 'roomDoor', msg: open && !front.length && !opts.upper && !barred.size ? `${rm.name}: no door to the outside yet` : `${rm.name} has no way in`, at: centre(rm, F) });
   }
+
+  // ---- a gap between two walls that the grid takes for closed: the room is there by name, but its floor runs out through it (clearfloor.js) ----
+  if (may) for (const g of clear().gaps) { const op = closing(s, g); add({ key: `gap:${g.w.id}:${g.e}`, level: g.rooms.length ? 'hard' : 'soft', rule: 'wallGap', msg: gapSay(g, g.rooms.map((i) => rooms[i].name).filter(Boolean)), at: { x: (g.p[0] + g.c[0]) / 2, y: (g.p[1] + g.c[1]) / 2 }, wall: g.w.id, ...(op ? { fix: { say: 'Close the gap', op } } : {}) }); }
 
   // ---- a wall standing in a door: measured over whole footprints, because 'valid' only asks whether a centreline crosses it ----
   // (an entrance in an opening too: doorIn gives its own place and width)
@@ -605,7 +618,8 @@ export function analyze(s, opts = {}) {
   });
 
   // ---- walking body ----
-  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 || stairCell[j * W + i] ? 1 : 0), ox, oy);
+  const solidAt = new Uint8Array(N); for (const { rings } of inWay) { const [x0, y0, x1, y1] = boxOf(rings.flat()); for (let j = Math.max(0, Math.floor(y0 - oy)); j < Math.min(H, Math.ceil(y1 - oy)); j++) for (let i = Math.max(0, Math.floor(x0 - ox)); i < Math.min(W, Math.ceil(x1 - ox)); i++) if (rings.reduce((n, r) => n + (inPoly([i + ox + 0.5, j + oy + 0.5], r) ? 1 : 0), 0) % 2) solidAt[j * W + i] = 1; }
+  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 || stairCell[j * W + i] || solidAt[j * W + i] ? 1 : 0), ox, oy);
   const ctx = { W, H, PO, PV, PH, ox, oy };
   // where a walking body starts: just inside the front door (a real site) or the shell's entry (a test shell)
   const openStarts = (k) => {
@@ -853,8 +867,8 @@ export function analyze(s, opts = {}) {
   }
 
   // ---- metrics ----
-  const gross = open ? rooms.reduce((a, r) => a + (r.open || r.out ? 0 : r.area), 0) : N * CELL_FT * CELL_FT;
-  const circulation = rooms.filter((r) => r.tag === 'Hall' || r.tag === 'Corridor' || r.tag === 'Stair hall').reduce((a, r) => a + r.area, 0);
+  const onGrid = open ? rooms.reduce((a, r) => a + (r.open || r.out ? 0 : r.span), 0) : N * CELL_FT * CELL_FT;
+  const circulation = rooms.filter((r) => r.tag === 'Hall' || r.tag === 'Corridor' || r.tag === 'Stair hall').reduce((a, r) => a + r.span, 0);
   const reachFt = RULES.stackReach.value;
   const used = new Set(); let newRisers = 0;
   const wetRooms = rooms.filter((r) => r.furn.some((p) => p.def.wet));
@@ -1024,7 +1038,8 @@ export function analyze(s, opts = {}) {
     sunRooms: (sun, stride = 1) => { const on = new Float64Array(rooms.length), bare = new Float64Array(rooms.length), a = stride * CELL_FT * CELL_FT; if (sun.up) for (let c = 0; c < N; c += stride) { const r = roomOf[c]; if (r < 0 || rooms[r].out) continue; const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy; if (sunny(x, y, 0, sun, false) == null) continue; bare[r] += a; if (!nbr || !inNbr(x, y, 0, sun)) on[r] += a; } return { on, bare }; },
     through: (list) => ({ furn, geo: solveWalls(s, [...O.all, ...upGeoms(s, list)]) }),
     nav4, navWC, header, entryRoom, site, sunNow, sunCells, ox, oy, open, entry: en, entryMark, front: front.map((f) => f.g.id),
-    metrics: { gross, circulation, efficiency: gross ? (gross - circulation) / gross : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
+    // inside: what is clear between the walls, room by room. gross: out to the outside faces, walls and all
+    metrics: { get inside() { return rooms.reduce((a, r) => a + (r.open || r.out ? 0 : r.area), 0); }, get gross() { return (footprint(whole(s, () => O, wallKeyed).geo).reduce((a, r) => a + ringArea(r), 0) * CELL_IN * CELL_IN) / 144; }, circulation, efficiency: onGrid ? (onGrid - circulation) / onGrid : 1, newRisers, stacksUsed: used.size, wetRooms: wetRooms.length, br, ba },
   };
 }
 

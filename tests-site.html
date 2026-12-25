@@ -92,7 +92,7 @@ sec('S06', 'a new project is an empty lot: no template building');
 sec('S07', 'four walls make a room; outside is not a room; a door to the outside is the entry');
 { const A = analyze(openState(box(X0, Y0, BW, BH)));
   ok('one room, inside the walls', A.rooms.length === 1, `rooms=${A.rooms.length}`);
-  ok('its area is the inside of the walls: 30 x 20 ft = 600 sf', near(A.rooms[0].area, 600, 0.5), `${A.rooms[0].area} sf`);
+  ok('its area is the clear floor between 4½ in walls: 29 ft 7½ in by 19 ft 7½ in', near(A.rooms[0].area, 29.625 * 19.625, 0.05), `${A.rooms[0].area} sf`);
   ok('its label sits inside it (plan coordinates, not grid)', A.rooms[0].label.x > X0 && A.rooms[0].label.x < X0 + BW && A.rooms[0].label.y > Y0 && A.rooms[0].label.y < Y0 + BH);
   ok('the grid follows the drawing', A.ox < X0 && A.oy < Y0 && A.ox + A.W > X0 + BW && A.oy + A.H > Y0 + BH);
   ok('no door yet: said once', A.checks.length === 1 && /no door to the outside/.test(A.checks[0].msg));

@@ -148,7 +148,7 @@ sec('W08', 'a closed rectangular room');
 { const s = build([W('n', 10, 10, 30, 10), W('e', 30, 10, 30, 25), W('s', 30, 25, 10, 25), W('w', 10, 25, 10, 10)]), g = geoOf(s), A = analyze(s), U = union(ringsOf(g, ['n', 'e', 's', 'w']));
   ok('outline is a ring with a hole (2 loops)', U.length === 2); ok('four clean corners outside and in', verts(U).every((n) => n === 4), `corners=${verts(U)}`);
   ok('four mitred corners', g.joins.filter((j) => j.kind === 'L' && j.mode === 'miter').length >= 4); common(g, 'room');
-  ok('the room is enclosed (found as a room)', A.rooms.some((r) => Math.round(r.area) === 75), A.rooms.map((r) => Math.round(r.area)).join(','));
+  ok('the room is enclosed (found as a room)', A.rooms.some((r) => Math.abs(r.area - (10 - 0.375) * (7.5 - 0.375)) < 0.02), A.rooms.map((r) => Math.round(r.area)).join(','));
   pic('W08 room', s, 20, 17.5, 14); }
 
 // ---------- W09 move ----------

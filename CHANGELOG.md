@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet · numbers and undo you can trust
+- **A room is as large as its clear floor**, from wall face to wall face. A 10 by 10 ft room, measured to the middle of its walls, used to read 100 sf however thick they were. It now reads 93 sf with 4½ in walls and 81 with 12 in walls. Round rooms are exact, and a wall that stands free is taken off.
+- **A gap between two walls is found**, however small, when it keeps a room from closing. Check says how wide it is, and *Close the gap* closes it. Such a room used to look closed and had no floor.
+- **A solid or a column in a door blocks it.** Check says so, and the walk through the rooms no longer goes through it.
+- **Undo** also takes back a repeated floor, an added level, *Make this level its own* and a new name. What you drew on those levels since is kept.
+- **Compare** names every kind of change. It says *No difference* only when there is none.
+- **Search**: Enter takes the line that is marked, not the one the pointer happens to rest on.
+- On a phone the tools stand in two rows, each wide enough for a finger.
+
 ## Not released yet · plants and landscaping
 - **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. Names that botanists have not settled are there too, and say so. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.
 - **Its real sizes, beside a person.** Young, medium and full grown, and only the sizes a plant really has. A drawn picture, and *View in 3D* to walk round it, in any season. The drawing is as high and as wide as the plant says, from a 6-inch carpet to a 115 ft oak.

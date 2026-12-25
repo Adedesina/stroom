@@ -2247,7 +2247,7 @@ def t(a):
 @test('SR95', 'On a phone nothing says that a computer is needed: the tools, the level and the views are all on the screen and on nothing else, a tray slides under a finger, and Offset asks for its number')
 def t(a):
     a.reset(size=PHONE); f = Hand(a); o = {}; box = "(q) => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })"; hit = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
-    o['no closed door'] = 'needs a computer' not in a.p.inner_text('body') and a.ev("document.elementFromPoint(195, 400).id") == 'plan'; T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['ten tools, on the screen'] = len(T) == 10 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['the level is there'] = a.p.is_visible('#sLevel') and 'Level 1' in a.p.inner_text('#sLevel'); o['nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
+    o['no closed door'] = 'needs a computer' not in a.p.inner_text('body') and a.ev("document.elementFromPoint(195, 400).id") == 'plan'; T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['every tool, on the screen'] = len(T) == 15 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['the level is there'] = a.p.is_visible('#sLevel') and 'Level 1' in a.p.inner_text('#sLevel'); o['nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
     f.tool('wall'); f.on(8, 8); f.on(24, 8); f.press('.fing .go'); f.tool('select'); f.on(16, 8); o['picked'] = len(a.ids()) == 1 or a.ids(); c = a.ev(box, '.ctx')[0]; w = [*a.at(8, 8), *a.at(24, 8)]; o['its card leaves it in sight'] = not hit(c, [w[0] - 8, w[1] - 8, w[2] + 8, w[3] + 8]) and c[0] >= 0 and c[2] <= 390 or [c, w]; f.tool('wall'); q = a.p.locator('.tac .tray-r').bounding_box(); y = q['y'] + 14; f.slide((q['x'] + q['width'] - 90, y), (q['x'] + 40, y)); o['the tray slides'] = a.ev("document.querySelector('.tac .tray-r').scrollLeft") > 60 or a.ev("document.querySelector('.tac .tray-r').scrollLeft")
     f.press('#sOffset'); o['asks for the number'] = a.ev("document.activeElement.closest('.fing') !== null"); a.p.keyboard.type("4'"); a.shot('SR95-offset'); f.press('.fing .go'); L = [q for q in a.st('walls').values() if q['id'] not in 'nesw']; o['4 ft off'] = len(L) == 2 and abs(abs(L[0]['y1'] - L[1]['y1']) - 8) < .01 or L; w = L[1]['id']; f.tool('stairs'); f.tool('stairs'); a.shot('SR95')
     f.tool('opening'); k = a.p.locator('.tac').get_by_role('slider', name='Width', exact=True); f.press(k.locator('.kn-v')); a.p.keyboard.type('48'); f.press('.tac .tr-f'); o['a knob\'s number is tapped and typed'] = k.get_attribute('aria-valuenow') == '48' or k.get_attribute('aria-valuenow'); o['no errors'] = not a.errors or a.errors; return yes(o)
@@ -2980,7 +2980,7 @@ def _(a):
 
 # ---------- dormers (docs/geometry/ROOFS.md, step 6) ----------
 # All that is asked of a house with dormers (tests/bench/dormers.js): the five checks of roofs, the walls of every dormer closed and shut between the slope and its own roof, no line of sight out. []: right
-DORM = "async () => (await import('/tests/bench/dormers.js')).sound_roof(__rg.state)"
+DORM = "async () => (await import('/tests/bench/dormers.js')).sound(__rg.state)"
 def dorm(a): return a.ev(DORM)
 def dormers(a): return a.ev("""async () => { const { frontOf } = await import('/src/dormer.js'), S = __rg.state; return Object.values(S.shapes).filter((q) => q.slope?.stands).map((q) => { const f = frontOf(q); return { id: q.id, M: f.M, o: f.o, d: f.d, w: f.w, h: q.slope.stands.h, z: q.at.o[2], pitch: q.slope.pitch, by: q.slope.by, on: q.slope.on, foot: q.at.o[2] - q.slope.stands.h, wins: Object.values(S.wins).filter((n) => q.slope.on.includes(n.wall)).map((n) => ({ id: n.id, s: n.s, width: n.width, sill: n.sill, head: n.head })) }; }); }""")
 def on_slope(a, x, y): z = a.ev("async ([x, y]) => { const { spotOn } = await import('/src/dormer.js'); return Object.values(__rg.state.shapes).filter((q) => q.slope && !q.slope.stands).map((q) => spotOn(q, [x, y])?.z ?? -1).reduce((p, q) => Math.max(p, q), -1); }", [x, y]); return (x, y, z)      # a place on the main roof, as it is seen
@@ -3671,6 +3671,38 @@ def _(a):
         with a.p.expect_download(timeout=20000) as d: a.ev('(__rg.studio.api.shot(), 0)')
         r = a.ev(LOOK, base64.b64encode(Path(d.value.path()).read_bytes()).decode()); good = r['runs'] == n + 1 + 2 and r['top'] > 0.075 * r['H'] and r['end'] < 0.96 * r['H']; ok = ok and good; out.append(f"{name}, {n}: {r['runs']} floors, roofs and walls cut, from {r['top'] / r['H']:.0%} to {r['end'] / r['H']:.0%} down the page")
     return ok, '; '.join(out)
+
+BOX = lambda w, h, t, g=0: [W('n', (0, 0), (w, 0), thick=t), W('e', (w, 0), (w, h), thick=t), W('s', (w, h), (0, h), thick=t), W('w', (0, h), (0, g), thick=t)]
+SIZES = "() => ({ rooms: __rg.A.rooms.map(r => r.area), inside: __rg.A.metrics.inside, gross: __rg.A.metrics.gross, slab: __rg.lv.slabArea(__rg.stack.slabs[0]) / 4, names: __rg.A.rooms.map(r => r.name) })"
+@test('TR05', 'A room is as large as its clear floor, from wall face to wall face: thin and thick walls, a round room, a wall standing free, a doorway between two rooms; the level says inside and gross apart')
+def _(a):
+    o, near = {}, lambda x, y, by=.02: abs(x - y) < by
+    for t in (4.5, 6, 12): a.reset(BOX(20, 20, t)); q = a.ev(SIZES); k = t / 12; o[f'10 by 10 ft, {t} in walls'] = near(q['rooms'][0], (10 - k) ** 2) and near(q['gross'], (10 + k) ** 2) and near(q['gross'], q['slab']) or q
+    a.reset(BOX(40, 32, 6) + [W('i', (20, 0), (20, 32)), {'t': 'addDoor', 'id': 'd', 'wall': 'i', 's': 10, 'width': 6}]); q = a.ev(SIZES); o['two rooms with a door between'] = len(q['rooms']) == 2 and all(near(x, 9.5 * 15.5) for x in q['rooms']) and near(q['inside'], 2 * 9.5 * 15.5) or q
+    a.reset(BOX(40, 32, 6) + [W('k', (10, 12), (20, 12))]); q = a.ev(SIZES); o['a wall standing free is taken off'] = near(q['rooms'][0], 19.5 * 15.5 - 5 * .5) or q
+    a.reset([W('a', (0, 20), (40, 20), bulge=20), W('b', (40, 20), (0, 20), bulge=20)]); q = a.ev(SIZES); o['a round room, 20 ft across the middle of its wall'] = len(q['rooms']) == 1 and near(q['rooms'][0], math.pi * 9.75 ** 2, 1.2) or q
+    a.reset(BOX(20, 20, 12)); a.w(500); said = a.ev("(() => { __rg.studio.sheet('rooms'); return document.querySelector('[data-sec=rooms]')?.textContent; })()"); o['the list of rooms says so too'] = '81 sf' in (said or '') or said
+    bad = {k: v for k, v in o.items() if v is not True}; return not bad, bad or '; '.join(o)
+
+@test('TR06', 'A gap between two walls that keeps a room from closing is found, however small, with its size; one tap closes it, one undo opens it')
+def _(a):
+    G = "() => __rg.A.checks.filter(c => c.rule === 'wallGap').map(c => ({ m: c.msg, hard: c.level === 'hard', kind: c.kind, fix: !!c.fix }))"; o = {}
+    for name, ops, size, hard, full in (('looks closed', BOX(40, 32, 4.5, .5), '¾ in', True, 306.64), ('a thin wall', BOX(40, 32, 2, .4), '1⅜ in', True, 314.03), ('3 in', BOX(40, 32, 6, 1), '3 in', False, 302.25), ('an inner wall', BOX(40, 32, 6) + [W('i', (20, 0), (20, 30.5))], '6 in', False, 2 * 9.5 * 15.5)):
+        a.reset(ops); g = a.ev(G); w0 = a.ev('JSON.stringify(__rg.state.walls)'); a.tool('check') if a.p.locator('.dock .ti[data-k=check]').count() else a.ev('(__rg.studio.use("check"), 0)'); a.w(300); a.ev("(() => { const T = __rg.studio.tray; T.show(T.list.find(c => c.rule === 'wallGap')); })()"); a.w(300)
+        if name == 'looks closed': a.shot('TR06')
+        a.p.click('#sFix'); a.w(300); q = a.ev(SIZES); left = a.ev(G); a.key('Meta+z'); back = a.ev('JSON.stringify(__rg.state.walls)') == w0
+        o[name] = len(g) == 1 and f'of {size}' in g[0]['m'] and g[0]['hard'] == hard and g[0]['kind'] == 'geometry' and not left and abs(q['inside'] - full) < .02 and abs(q['gross'] - q['slab']) < .02 and back or [g, q, left, back]
+    for name, ops in (('closed', ROOM), ('an opening of 18 in', BOX(40, 32, 6, 3)), ('walls that stand free', ROOM + [W('k', (10, 10), (20, 10)), W('j', (10, 11), (10, 20))]), ('angled', [W('a', (0, 0), (40, 6)), W('b', (40, 6), (30, 34)), W('c', (30, 34), (0, 0))])): a.reset(ops); g = a.ev(G); o[f'{name}: nothing to say'] = not g or g
+    bad = {k: v for k, v in o.items() if v is not True}; return not bad, bad or '; '.join(o)
+
+@test('TR07', 'A solid or a column across the only door: no way through, no way in, and nothing counted as reached; over it, under it, beside it or half a room away it is in nobody’s way')
+def _(a):
+    D = [{'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 18, 'width': 6}]; o = {}; Q = "() => ({ c: __rg.A.checks.filter(c => c.rule === 'doorSolid' || c.rule === 'roomDoor').map(c => [c.rule, c.level, c.msg]), r: __rg.studio.api.reached(24) })"      # the door: 96 to 132 in along, the middle of its wall at 192
+    sh = lambda x, y, w, d, h=48, z=0, as_='mass': {'t': 'addShape', 'id': 'x', 'shape': {'make': 'extrude', 'as': as_, 'h': h, 'profile': {'pts': [{'p': p} for p in ([x, y], [x + w, y], [x + w, y + d], [x, y + d])]}, **({'at': {'o': [0, 0, z], 'u': [1, 0, 0], 'v': [0, 1, 0]}} if z else {})}}
+    for name, op in (('in the door', sh(90, 184, 50, 16)), ('9 in inside it', sh(90, 160, 50, 20)), ('most of it', sh(100, 180, 40, 24))): a.reset(ROOM + D + [op]); q = a.ev(Q); o[name] = [c[:2] for c in q['c']] == [['doorSolid', 'hard'], ['roomDoor', 'hard']] and not q['r'] and 'no door to the outside yet' not in str(q) or q; a.shot('TR07') if name == 'in the door' else None
+    a.reset(ROOM + D + [sh(120, 180, 60, 24)]); q = a.ev(Q); o['a third of it'] = q['c'] == [['doorSolid', 'soft', 'A solid stands in a door: 24 of 36 in left']] and q['r']['n'] == 1 or q
+    for name, op in (('over head height', sh(90, 180, 60, 24, 10, 90)), ('flat on the floor', sh(90, 180, 60, 24, 2)), ('a raised floor', sh(90, 180, 60, 24, 20, 0, 'floor')), ('beside it', sh(20, 160, 60, 24)), ('across the room', sh(90, 60, 60, 24))): a.reset(ROOM + D + [op]); q = a.ev(Q); o[name] = not q['c'] and q['r'] and q['r']['n'] == 1 or q
+    bad = {k: v for k, v in o.items() if v is not True}; return not bad, bad or '; '.join(o)
 
 
 def main():

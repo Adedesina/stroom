@@ -38,6 +38,8 @@ export const RULES = {
   nearHeight:   { storey: 3.5, roof: 5, storeys: 3, garage: 8, hut: 40, small: 250, above: 1.6, text: 'A neighbour’s mapped height is not believed when it is more than 3.5 m a storey and 5 m for the roof (a house with no storeys on record counts as 3; a garage 8 m at most)', source: 'Stroom’s own limits, for drawing the surroundings', status: 'design rule' },
   doorSwing:    { text: 'Door swing must stay clear', source: 'Physical', status: 'physical' },
   openClash:    { value: 0, text: 'Two openings do not share the same piece of wall, and an opening does not run across a wall that meets its own', source: 'Physical', status: 'physical' },
+  doorSolid:    { value: 3, least: 12, text: 'No solid or column stands in a door (up to 3 in beside a jamb is let pass; under 12 in left is no way through)', source: 'Physical; the 3 in and the 12 in are Stroom\'s own', status: 'physical' },
+  wallGap:      { text: 'Walls that close a room meet: through a gap, however small, the room has no floor of its own', source: 'Physical', status: 'physical' },
   doorWall:     { value: 3, text: 'No wall stands in a door (up to 3 in beside a jamb is let pass)', source: 'Physical; the 3 in is Stroom\'s own', status: 'physical' },
   overlap:      { text: 'Furniture cannot overlap walls or other furniture', source: 'Physical', status: 'physical' },
 
@@ -149,12 +151,12 @@ export const RULES = {
   lintelSeat:   r({ value: 1.5, text: 'A lintel rests at least 1½ in on the wall at each side', source: 'IRC 2021 R502.6' }),
   wallSet:      r({ value: 12, text: 'A wall that carries may stand beside the wall or beam under it by as much as the floor is deep: 12 in', source: 'IRC R502.4: no more than the depth of the joists', status: 'recalled, to verify' }),
   wetBolt:      r({ value: 0.7, text: 'A bolt in wood that stays wet holds 0.7 of what it holds in dry wood', source: 'NDS 2018 Table 11.3.3', status: 'recalled, to verify' }),
-  shakes:       r({ value: 8, text: 'A floor that shakes fewer than 8 times a second lets people feel others walk', source: 'ASCE 7-02 CB.1.3: a sag of 5 mm under its load, which is 8 times a second by its formula', status: 'verified' }),
-  wallLb:       r({ value: 11, thick: 12, text: 'What a wall of wood studs weighs: 11 lb on each square foot of its face, 12 when it is thicker than 6½ in. Openings are not taken off. For brick, block and concrete see MADE in loads.js', source: 'ASCE 7-02 Table C3-1: exterior stud walls, 2×4 and 2×6', status: 'verified' }),
-  wallGlass:    r({ value: 8, text: 'What a glass wall or a low wall weighs: 8 lb on each square foot', source: 'ASCE 7-02 Table C3-1: windows, glass, frame and sash; studs with gypsum board at each side', status: 'verified' }),
-  snowFlat:     r({ value: 0.7, text: 'Snow on a roof is 0.7 of the snow on the ground, and at least the ground snow up to 20 lb', source: 'ASCE 7-02 7.3, for an ordinary heated building in ordinary country; 7.6 for snow on one side, 7.7 for drifts, 7.10 for rain on it. What slides off a steep roof onto a lower one is not counted', status: 'verified' }),
-  windWay:      r({ value: 0.85, text: 'The strongest wind does not come from the worst side: 0.85 of it is counted', source: 'ASCE 7-02 Table 6-4', status: 'verified' }),
-  braceShear:   r({ value: 240, wind: 335, text: 'A wall with 7/16 in wood panels nailed every 6 in holds 240 lb a foot against an earthquake, 335 against wind', source: 'SDPWS 2015 Table 4.3A, sheathing grade, 8d nails at 6 in, half of the tabled 480 and 670', status: 'verified' }),
+  shakes:       r({ value: 8, text: 'A floor that shakes fewer than 8 times a second lets people feel others walk', source: 'ASCE 7-02 CB.1.3: a sag of 5 mm under its load, which is 8 times a second by its formula; read 24 Dec 2026', status: 'verified' }),
+  wallLb:       r({ value: 11, thick: 12, text: 'What a wall of wood studs weighs: 11 lb on each square foot of its face, 12 when it is thicker than 6½ in. Openings are not taken off. For brick, block and concrete see MADE in loads.js', source: 'ASCE 7-02 Table C3-1: exterior stud walls, 2×4 and 2×6; read 24 Dec 2026', status: 'verified' }),
+  wallGlass:    r({ value: 8, text: 'What a glass wall or a low wall weighs: 8 lb on each square foot', source: 'ASCE 7-02 Table C3-1: windows, glass, frame and sash; studs with gypsum board at each side; read 24 Dec 2026', status: 'verified' }),
+  snowFlat:     r({ value: 0.7, text: 'Snow on a roof is 0.7 of the snow on the ground, and at least the ground snow up to 20 lb', source: 'ASCE 7-02 7.3, for an ordinary heated building in ordinary country; 7.6 for snow on one side, 7.7 for drifts, 7.10 for rain on it. What slides off a steep roof onto a lower one is not counted; read 24 Dec 2026', status: 'verified' }),
+  windWay:      r({ value: 0.85, text: 'The strongest wind does not come from the worst side: 0.85 of it is counted', source: 'ASCE 7-02 Table 6-4; read 24 Dec 2026', status: 'verified' }),
+  braceShear:   r({ value: 240, wind: 335, text: 'A wall with 7/16 in wood panels nailed every 6 in holds 240 lb a foot against an earthquake, 335 against wind', source: 'SDPWS 2015 Table 4.3A, sheathing grade, 8d nails at 6 in, half of the tabled 480 and 670; read 24 Dec 2026', status: 'verified' }),
   sideways:     { text: 'Enough length of wall to hold the building against wind and earthquake. An engineer has to check it', source: 'ASCE 7-02 6.5 and 9.5.4; SDPWS 2015 4.3', status: RECALLED },
   spanAll:      { text: 'What a column or beam is asked to carry beside what it can take. An engineer has to check it', source: 'NDS 2018, AISC 360-16 (ASD), ACI 318-19; matched to published examples in tests-structure.html', status: RECALLED },
   held:         { text: 'Something holds each end of a beam, and a column stands on something', source: 'Physical', status: 'physical' },
@@ -174,7 +176,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'caseShape', 'caseDoorway', 'garageRoom', 'escalatorRoom'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'doorSolid', 'wallGap', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'caseShape', 'caseDoorway', 'garageRoom', 'escalatorRoom'];
 const NOTES = ['roofUnder', 'tallWall', 'standIn', 'roofCut', 'liftTravel', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'lintel', 'roofRest', 'caseWindow'];
 //   garden    advice on what is planted: a switch of its own, off until asked for, never red
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');

@@ -2650,7 +2650,7 @@ function renderBranches() {
   const rows = hist.tree(L());
   el.innerHTML = `<h3>Versions</h3><ul class="tree">${rows.map(({ b, depth }) => { const a = branchSummary(b);
       return `<li class="${b.id === L().current ? 'cur' : ''}" data-b="${b.id}" style="padding-left:${8 + depth * 14}px">
-        <span>${depth ? '└ ' : ''}${esc(b.name)}</span><small>${STUDIO ? `${Math.round(a.metrics.gross).toLocaleString('en-US')} sq ft${a.counts.geometry ? `, ${a.counts.geometry} to look at` : ''}` : `${a.header} · ${a.counts.geometry} geometry${ui.lens.code ? ` · ${a.counts.code} code` : ''} · ${Math.round(a.metrics.efficiency * 100)}%`}</small>
+        <span>${depth ? '└ ' : ''}${esc(b.name)}</span><small>${STUDIO ? `${Math.round(a.metrics.inside).toLocaleString('en-US')} sq ft${a.counts.geometry ? `, ${a.counts.geometry} to look at` : ''}` : `${a.header} · ${a.counts.geometry} geometry${ui.lens.code ? ` · ${a.counts.code} code` : ''} · ${Math.round(a.metrics.efficiency * 100)}%`}</small>
         ${b.id !== 'main' ? `<button class="x" data-del="${b.id}" aria-label="Delete branch">×</button>` : ''}</li>`; }).join('')}</ul>
     <div class="row"><button id="bFork2">New version from here</button><button id="bBlank">Empty version</button></div>
     <h3>Compare</h3><select id="cmp"><option value="">Compare this version with…</option>${rows.filter(({ b }) => b.id !== L().current).map(({ b }) => `<option value="${b.id}" ${compareWith === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
