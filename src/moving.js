@@ -5,6 +5,7 @@ import { CELL_IN, wallHs } from './walls.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { footOfMember } from './framing.js';
 import { fmtIn } from './units.js';
+import { tooBent } from './garage.js';
 
 const KIND = { sectional: 'sectional', rollup: 'roll-up', swingup: 'swing-up' }, GRAZE = 0.02, mid = (r) => ({ x: r.reduce((a, q) => a + q[0], 0) / r.length, y: r.reduce((a, q) => a + q[1], 0) / r.length });
 const size = (i) => fmtIn(Math.round(i));
@@ -27,7 +28,7 @@ export function movingChecks(s, { add, doors, furn, ownSt, inSt, lifts, rings, w
       if (walls.some((x) => x.id !== g.wall && overlapDepth(x.rings, g.outward) > GRAZE) || posts(g.outward)) say('front', `The foot of this swing-up door comes out about ${Math.round(N.out)} in: a wall or a column stands in front of it`);
       const lot = opts.lot; if (lot?.length > 2 && g.A0 && inPoly(g.mid, lot) && g.outward.some((q) => !inPoly(q, lot))) say('lot', `The foot of this swing-up door comes out about ${Math.round(N.out)} in, over the lot line`);
     }
-    if (g.bow > 1 / CELL_IN) say('bent', `A garage door is straight, and this wall curves ${Math.round(g.bow * CELL_IN)} in behind it: the door stands off the wall in the middle or at its ends`);
+    if (tooBent(g.bow)) say('bent', g.into ? `A garage door is straight, and this wall curves ${Math.round(g.bow * CELL_IN)} in into its way: the wall over it stops it from opening. Move it to a straight wall` : `A garage door is straight, and this wall curves ${Math.round(g.bow * CELL_IN)} in away from it. Move it to a straight wall`, g.into ? 'hard' : 'soft');
     if (g.up === 'rollup' && g.head > RULES.garageRollup.steps.at(-1)[0]) say('most', `The room for a roll-up door is read for openings up to ${size(RULES.garageRollup.steps.at(-1)[0])}: ask the maker about one of ${size(g.head)}`);
   });
   // ---- lifts, on the level they start on ----
