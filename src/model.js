@@ -1,4 +1,6 @@
 import { EXTRA } from './form.js';
+import { START as ROOF, mapped as mapRoof } from './roof.js';
+import { mapped as mapCase } from './casework.js';
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS, wallT, peers } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
@@ -109,7 +111,7 @@ export function editWall(s, id, set, follow = true, arcs = false) {
   const att = follow ? attachments(s, id) : [];
   const cs = arcs ? corners(s, id, att, arcs) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   Object.assign(w, set);
-  for (const k of ['kind', 'thick', 'glass', 'under', 'made', 'bears']) if (w[k] == null) delete w[k];
+  for (const k of ['kind', 'thick', 'glass', 'under', 'made', 'bears', 'look']) if (w[k] == null) delete w[k];
   if (w.height == null) delete w.height;          // no height of its own: it rises to the slab above
   if (w.join && w.join.every((m) => !m || m === 'auto')) delete w.join;
   if (w.via && !w.via.length) delete w.via;
@@ -151,7 +153,7 @@ function turnedOver(B) {
 // (x' = a x + c y + e, y' = b x + d y + f). Doors and windows ride on their walls (their distance along the wall is
 // kept); a mirror flips which side they open to and which way curves bow. Walls joined to the set but not in it
 // stretch to stay joined, and their own openings keep their place in the room.
-function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [], members = [], m, arcs = false, line = false }, op = null) {
+function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [], members = [], roofs = [], cases = [], m, arcs = false, line = false }, op = null) {
   const [a, b, c, d, e, f] = m, det = a * d - b * c, T = (x, y) => [tidy6(a * x + c * y + e), tidy6(b * x + d * y + f)];
   for (const id of stairs) {     // a stair: its foot moves, its direction turns, a mirror swaps the side its landing turns to
     const st = s.stairs?.[id]; if (!st) continue;
@@ -163,6 +165,8 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
   }
   for (const id of rooms) { const t = s.rooms?.[id]; if (t) [t.x, t.y] = T(t.x, t.y); }
   for (const id of shapes) { const sh = s.shapes?.[id]; if (sh) s.shapes[id] = once(op || m, id, sh, m, () => moveShape(sh, m)); }
+  for (const id of roofs) if (s.roofs?.[id]) Object.assign(s.roofs[id], mapRoof(s.roofs[id], m));
+  for (const id of cases) if (s.cases?.[id]) Object.assign(s.cases[id], mapCase(s.cases[id], m));
   const set = new Set(walls.filter((id) => s.walls[id])), going = new Set([...walls, ...members]);
   for (const id of members) for (const S of [s.columns, s.beams]) if (S?.[id]) S[id] = moveMember(S[id], m, (x) => going.has(x));
   // a curve held at both ends by walls that move together goes with them
@@ -246,7 +250,7 @@ function applyOnly(s, op) {
     case 'setLevel': case 'dropLevel': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
-      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'under', 'stands', 'para', 'made', 'bears']) if (op[k] != null) w[k] = structuredClone(op[k]);
+      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'under', 'stands', 'para', 'made', 'bears', 'look']) if (op[k] != null) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
     case 'moveWall': slideWall(s, op.id, op.to, op.arcs, op.line); break;
@@ -254,7 +258,7 @@ function applyOnly(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
@@ -274,6 +278,14 @@ function applyOnly(s, op) {
     case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}), ...(op.build ? { build: structuredClone(op.build) } : {}) } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
     case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], structuredClone(op.set)); break;
     case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
+    // a pitched roof (roof.js): a rectangle and the sides it rises from
+    case 'addRoof': (s.roofs ||= {})[op.id] = { id: op.id, ...ROOF, ...structuredClone(op.roof) }; break;
+    case 'setRoof': if (s.roofs?.[op.id]) { const r = Object.assign(s.roofs[op.id], structuredClone(op.set)); for (const k of ['plate', 'look']) if (r[k] == null) delete r[k]; } break;
+    case 'delRoof': if (s.roofs) delete s.roofs[op.id]; break;
+    // a run of closets or cabinets (casework.js): the line of its back, and which side it stands on
+    case 'addCase': (s.cases ||= {})[op.id] = { id: op.id, side: 1, ...structuredClone(op.run) }; break;
+    case 'setCase': if (s.cases?.[op.id]) { const c = Object.assign(s.cases[op.id], structuredClone(op.set)); for (const k of ['unit', 'two', 'fit', 'look']) if (c[k] == null || c[k].length === 0) delete c[k]; } break;
+    case 'delCase': if (s.cases) delete s.cases[op.id]; break;
     // what a person says about a room (spaces.js): a tag at a point on its floor. An empty value clears that part.
     case 'setRoom': {
       const t = ((s.rooms ||= {})[op.id] ||= { id: op.id, x: op.x, y: op.y });
@@ -293,7 +305,7 @@ function applyOnly(s, op) {
     case 'splitWall': splitWall(s, op); for (const b of Object.values(s.beams || {})) if ([b.a?.on, b.b?.on].includes(op.id)) { const e = (q, far) => (q.on === op.id ? restOn(s, b.id, { at: q.at }, far) : q); s.beams[b.id] = { ...b, a: e(b.a, b.b.at), b: e(b.b, b.a.at) }; } break;
     case 'group': (s.groups ||= {})[op.id] = [...op.ids]; break;
     case 'ungroup': if (s.groups) delete s.groups[op.id]; break;
-    case 'setFlags': for (const id of op.ids) { const sh = s.shapes?.[id]; if (sh) { s.shapes[id] = once(op, id, sh, op.set, () => { const n = { ...sh }; for (const [k, v] of Object.entries(op.set)) if (v) n[k] = v; else delete n[k]; return n; }); continue; } const F = s.columns?.[id] ? s.columns : s.beams?.[id] ? s.beams : null; if (F) { const n = { ...F[id] }; for (const [k, v] of Object.entries(op.set)) if (v) n[k] = v; else delete n[k]; F[id] = n; continue; } const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
+    case 'setFlags': for (const id of op.ids) { const sh = s.shapes?.[id]; if (sh) { s.shapes[id] = once(op, id, sh, op.set, () => { const n = { ...sh }; for (const [k, v] of Object.entries(op.set)) if (v) n[k] = v; else delete n[k]; return n; }); continue; } const F = s.columns?.[id] ? s.columns : s.beams?.[id] ? s.beams : null; if (F) { const n = { ...F[id] }; for (const [k, v] of Object.entries(op.set)) if (v) n[k] = v; else delete n[k]; F[id] = n; continue; } const e = s.walls[id] || s.doors[id] || s.wins[id] || s.furn[id] || s.stairs?.[id] || s.roofs?.[id] || s.cases?.[id]; if (!e) continue; for (const [k, v] of Object.entries(op.set)) { if (v) e[k] = v; else delete e[k]; } } break;
   }
   return s;
 }
@@ -303,7 +315,7 @@ export const copyOf = (v) => { if (typeof v !== 'object' || v === null) return v
 // The outline of the next floor up. It is worked out, not drawn, so it is kept under a symbol: copies of the state carry it, but it is never written out with the level or compared as part of it
 export const ABOVE = Symbol('above');
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), ...(s[ABOVE] ? { [ABOVE]: s[ABOVE] } : {}), site: { ...s.site }, walls: copyOf(s.walls), doors: copyOf(s.doors), wins: copyOf(s.wins || {}), ...(s.rows ? { rows: copyOf(s.rows) } : {}), furn: copyOf(s.furn), groups: copyOf(s.groups || {}), stairs: copyOf(s.stairs || {}), rooms: copyOf(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}), ...(s.columns ? { columns: { ...s.columns } } : {}), ...(s.beams ? { beams: { ...s.beams } } : {}) };      // shapes are never changed in place, so a copy shares them
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), ...(s[ABOVE] ? { [ABOVE]: s[ABOVE] } : {}), site: { ...s.site }, walls: copyOf(s.walls), doors: copyOf(s.doors), wins: copyOf(s.wins || {}), ...(s.rows ? { rows: copyOf(s.rows) } : {}), furn: copyOf(s.furn), groups: copyOf(s.groups || {}), stairs: copyOf(s.stairs || {}), rooms: copyOf(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}), ...(s.columns ? { columns: { ...s.columns } } : {}), ...(s.beams ? { beams: { ...s.beams } } : {}), ...(s.roofs ? { roofs: structuredClone(s.roofs) } : {}), ...(s.cases ? { cases: structuredClone(s.cases) } : {}) };      // shapes are never changed in place, so a copy shares them
 }
 
 export function describeOp(op, names = {}) {
@@ -336,6 +348,12 @@ export function describeOp(op, names = {}) {
     case 'addMember': return op.label || `Added a ${op.kind === 'column' ? 'column' : op.el?.role === 'joist' ? 'row of joists' : op.el?.role || 'beam'}`;
     case 'setMember': return op.label || 'Changed a column or beam';
     case 'delMember': return op.label || 'Removed a column or beam';
+    case 'addRoof': return op.label || 'Put on a pitched roof';
+    case 'setRoof': return op.label || 'Changed a roof';
+    case 'delRoof': return 'Removed a roof';
+    case 'addCase': return op.label || 'Drew a closet';
+    case 'setCase': return op.label || 'Changed a closet';
+    case 'delCase': return op.label || 'Removed a closet';
     case 'setRoom': return op.label || 'Described a room';
     case 'batch': return op.label || 'Several changes';
     case 'xform': return op.label || 'Moved a selection';

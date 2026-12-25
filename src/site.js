@@ -9,6 +9,7 @@
 // placeUnit (where the unit's centre sits on the site, in metres east/north of the site origin). Which way the unit
 // faces is its own north (a unit op), so turning the unit is still the unit's change.
 import { intersect, difference } from './walls.js';
+import { doubted } from './heights.js';
 export const M_PER_CELL = 0.1524;      // 6 in
 
 export function compartments(p) {
@@ -54,7 +55,9 @@ export function siteGeometry(data, shell, place, north) {
   // How each building stands to the lot: on it (existing, to be replaced), beyond it (a neighbour), or across the
   // lot line. A footprint that crosses the line is split there, and the split is said out loud: county footprints
   // sometimes join two buildings into one outline.
-  const buildings = data.buildings.flatMap((b) => {
+  // heights that no such building can have are not drawn (heights.js), and that is said out loud too
+  const odd = doubted(data); if (odd.size) notes.push(`${odd.size === 1 ? 'One building has a mapped height' : `${odd.size} buildings have mapped heights`} no such building can have, up to ${Math.round(Math.max(...[...odd.values()].map((q) => q.height.said)) / 0.3048)} ft for a house or a garage. ${odd.size === 1 ? 'It is' : 'They are'} drawn as high as the ones like ${odd.size === 1 ? 'it' : 'them'} nearby, marked * as assumed. Point at one to see what the map says.`);
+  const buildings = data.buildings.map((b) => (odd.has(b.id) ? { ...b, ...odd.get(b.id) } : b)).flatMap((b) => {
     const P = ring(b.outline);
     if (!lotP) return [{ ...b, P, onLot: false }];
     const on = intersect([P], [lotP]).filter((r) => r.length >= 3), aOn = on.reduce((s, r) => s + Math.abs(ringArea(r)), 0), aAll = Math.abs(ringArea(P));

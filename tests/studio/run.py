@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Studio in the real planner, driven as a person would: mouse and keys only, then the drawing itself is read to see what happened.
 Run: ~/.venvs/stroom-e2e/bin/python tests/studio/run.py [ids]      The rooms used here are labelled test data, not real buildings."""
-import json, math, os, re, socket, subprocess, sys, time, traceback, urllib.request
+import base64, json, math, os, re, socket, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]; SHOTS = Path(os.environ.get('SHOTS', '/tmp/studio-shots')); SHOTS.mkdir(parents=True, exist_ok=True); TESTS = {}
@@ -590,6 +590,86 @@ def _(a):
     shOk = sh == [True, True, False, False, False, False]
     ok = cards == 2 and iso0 and iso1 and abs(m - 720) <= 5 and lens and '12:' in now and se == 2 and 'h' in inside and off and back and gone and not lens2 and shOk
     return ok, f'cards {cards}; isometric {e0} -> {e1} ({iso0}, {iso1}); strip -> {m} min, lens {lens}, card "{now[:40]}"; 21 Jun: "{inside[:80]}"; switch off {off}, back {back}; plan hides cards {gone}, lens back {lens2}; test-block shadows {sh}'
+
+@test('SP69', 'A pitched roof: put on from the level menu, picked by its ridge, turned, pitched, taken off; the walls follow it and undo brings everything back')
+def _(a):
+    a.reset(); a.ev('__rg.studio.api.addRoof("gable"), 0'); a.w(500); r = a.st('roofs'); i = next(iter(r), None); on = i and a.ids() == [i]; a.shot('SP69')
+    size = i and [r[i][k] for k in ('x', 'y', 'w', 'd', 'dir')]; v0 = a.solid(); a.key('Escape'); a.key('Escape'); a.click(10, 16); pick = a.ids() == [i]
+    a.key('r'); a.w(200); turned = a.st('roofs')[i]; a.key('Control+z'); a.w(200); back = a.st('roofs')[i]['dir']
+    a.ev('i => (__rg.studio.api.roofSet(i, { pitch: 12 }, "Pitch"), 0)', i); a.w(500); v1 = a.solid(); top = a.ev("import('/src/built.js').then(B => Math.max(...B.builtLevel(__rg.A.geo, __rg.state.clearH).list.flatMap(p => p.mesh.v.map(q => q[2]))))")
+    a.key('3'); a.w(1200); a.shot('SP69-3d'); a.ev('(__rg.studio.go("plan"), 0)'); a.w(700); a.ev('i => (__rg.studio.api.select([i]), 0)', i); a.key('Delete'); a.w(300); gone = a.n('roofs'); a.key('Control+z'); a.w(300); again = a.n('roofs')
+    ok = on and size == [-.5, -.5, 41, 33, 'x'] and pick and turned['dir'] == 'y' and back == 'x' and v0['closed'] and v1['closed'] and v1['vol'] > v0['vol'] and abs(top - (a.ev('__rg.state.clearH ?? 96') + 99)) < .01 and gone == 0 and again == 1
+    return ok, f'over the walls {size}; picked by its ridge {pick}; R turned the ridge to {turned["dir"]}, undone to {back}; walls {round(v0["vol"])} then {round(v1["vol"])} cu in, the gable {top:.1f} in high; deleted to {gone}, undone to {again}'
+
+@test('SP70', 'A closet is drawn, not placed: press on one wall, drag round the corner, and it is one piece; its end dragged on turns the next corner too')
+def _(a):
+    a.reset(); a.tool('closet'); on = a.ev('__rg.ui.tool'); a.drag((.8, 20), (24, .8)); C = a.st('cases'); i = next(iter(C), None); held = i and a.ids() == [i]; p0 = i and C[i]['pts']; a.shot('SP70')
+    Q = "i => { const r = __rg.A.cases.find(q => q.id === i); return { n: __rg.A.cases.length, corners: r.Q.corners.length, len: r.Q.length, doors: r.Q.units.filter(u => u.k === 'slide').length, hard: __rg.A.checks.filter(c => c.case === i && c.level === 'hard').length } }"
+    q0 = a.ev(Q, i); a.drag((24, .5), (39.5, 14)); p1 = a.st('cases')[i]['pts']; q1 = a.ev(Q, i); a.shot('SP70-round'); a.key('Control+z'); back = a.st('cases')[i]['pts']; a.key('Control+z'); none = a.n('cases'); a.key('Control+Shift+z'); again = a.n('cases')
+    ok = on == 'case' and held and p0 == [[.5, 19.5], [.5, .5], [24.5, .5]] and q0['n'] == 1 and q0['corners'] == 1 and q0['doors'] >= 4 and not q0['hard']
+    ok = ok and p1[0] == p0[0] and p1[1:3] == [[.5, .5], [39.5, .5]] and len(p1) == 4 and q1['corners'] == 2 and q1['n'] == 1 and back == p0 and none == 0 and again == 1
+    return ok, f'{p0}: {q0}; its end dragged on: {p1}: {q1}; undone to {back}, to {none}, redone to {again}'
+
+@test('SP71', 'Closets click by click: a typed length, Backspace, Esc, a counter on open floor put on its other side with Tab, and a peninsula with Shift')
+def _(a):
+    a.reset(); a.key('q'); a.click(.6, 24); p = a.at(.6, 12); a.p.mouse.move(*p, steps=5); a.w(100); a.p.keyboard.type("6'"); a.key('Enter'); C = a.st('cases'); i = next(iter(C), None); L = i and a.ev('i => __rg.A.cases.find(q => q.id === i).Q.length', i)
+    a.key('Escape'); a.key('q'); a.click(20, .7); a.key('Escape'); left = a.n('cases'); draft = a.ev('!!__rg.ui.caseDraft'); tool = a.ev('__rg.ui.tool')
+    a.p.click('.tac .tile[data-k=base]'); a.w(200); a.click(14, 14); a.click(24, 14); q = a.at(24, 20); a.p.mouse.move(*q, steps=5); a.w(80); s0 = a.ev('__rg.ui.caseGhost.c.side'); a.key('Tab'); s1 = a.ev('__rg.ui.caseGhost.c.side'); a.click(24, 20); a.key('Backspace'); n0 = a.ev('__rg.ui.caseDraft.pts.length'); a.key('Enter'); w = a.ids()[0]; isl = a.st('cases')[w]
+    a.key('Escape'); a.key('q'); a.p.keyboard.down('Shift'); a.click(39.4, 20); a.click(39.4, 31.4); a.p.keyboard.up('Shift'); mid = a.ev('__rg.ui.caseDraft?.pts'); a.key('Enter'); pen = a.st('cases')[a.ids()[0]]; a.shot('SP71')
+    q = "__rg.ui.names.list.map(q => [q.x, q.y])[0]"; n1 = a.ev(q); a.ev("(__rg.commit({ t: 'addCase', id: 'mid', run: { kind: 'base', pts: [[14, 18], [26, 18]], side: -1, d: 24, h: 36, z: 0, front: 'doors' } }), 0)"); a.w(400); n2 = a.ev(q); off = 14 < n1[0] < 26 and 14 < n1[1] < 18 and not (14 < n2[0] < 26 and 14 < n2[1] < 18)
+    ok = L == 72 and left == 1 and not draft and tool == 'case' and s0 == -s1 and n0 == 2 and isl['pts'] == [[14, 14], [24, 14]] and isl['side'] == s1 and isl['kind'] == 'base' and mid == [[39.5, 19.5], [39.5, 31.5]] and pen['pts'] == mid and a.n('cases') == 4 and off
+    return ok, f"typed 6 ft: {L} in; Esc leaves {left} drawn, still drawing {draft}, tool {tool}; on open floor {isl['pts']}, side {s0} then {isl['side']}; Shift carried on from {mid}; the room's name stood at {n1}, and at {n2} once a counter stood there"
+
+@test('SP72', 'A kitchen in one piece: a sink, a cooktop and a gap let in, its front changed, a size typed on its card, and only closets picked')
+def _(a):
+    a.reset(); a.key('/'); a.p.fill('#fndQ', 'counter'); a.key('Enter'); a.w(300); a.drag((.6, 26), (30, .6)); i = a.ids()[0]
+    for t in ('+ Sink', '+ Cooktop', '+ Gap'): a.p.locator('.tac').get_by_text(t, exact=True).click(); a.w(250)
+    fit = a.st('cases')[i]['fit']; F = a.ev('i => __rg.A.cases.find(q => q.id === i).Q.fits.map(f => [f.k, f.ok])', i); a.p.click('.tac .tile[data-k=drawers]'); a.w(250); front = a.st('cases')[i]['front']; a.shot('SP72')
+    f = a.p.locator('.ctx input').nth(1); f.fill("12'"); f.press('Enter'); a.w(300); pts = a.st('cases')[i]['pts']; hard = a.ev("__rg.A.checks.filter(c => c.case && c.kind !== 'code').map(c => c.msg)"); room = a.ev('__rg.A.rooms.map(r => r.name)')
+    a.key('Escape'); a.tool('select'); a.p.click('.tac .tile[data-k=case]'); a.w(200); a.click(2, 14); got = a.ids() == [i]; a.key('Escape'); a.click(20, 0); wall = a.ids(); a.p.click('.tac .tile[data-k=""]') if a.p.locator('.tac .tile[data-k=""]').count() else None
+    a.key('3'); a.w(1200); a.key('\\'); a.w(1200); pic = lambda: a.p.screenshot(clip={'x': 300, 'y': 150, 'width': 840, 'height': 560}, timeout=20000); p1 = pic(); a.w(300); p2 = pic(); a.shot('SP72-3d'); a.ev("i => (__rg.commit({ t: 'setFlags', ids: [i], set: { hide: true }, label: 'Hid it' }), 0)", i); a.w(900); p3 = pic(); a.key('Control+z'); a.w(900); p4 = pic(); solid = p1 == p2 == p4 and p1 != p3; a.key('\\'); a.ev('(__rg.studio.go("plan"), 0)'); a.w(600)
+    ok = [x[0] for x in F] == ['sink', 'hob', 'gap'] and all(x[1] for x in F) and len(fit) == 3 and front == 'drawers' and pts[1] == [.5, .5] and pts[2] == [24.5, .5] and not hard and room == ['Kitchen'] and got and wall == [] and solid
+    return ok, f'let in {F}, front {front}; side 2 typed 12 ft: {pts}; checks {hard}; the room is called {room}; picked {got}, the wall not {wall}; in 3D it is there, gone when hidden, back with undo: {solid}'
+
+@test('SP76', 'A counter gets no sink, cooktop or gap of its own, however long it is drawn or typed; only a tap puts one in')
+def _(a):
+    a.reset(); a.key('/'); a.p.fill('#fndQ', 'counter'); a.key('Enter'); a.w(300); fits = lambda i: (a.st('cases')[i].get('fit') or [], a.ev('i => __rg.A.cases.find(q => q.id === i).Q.fits.length', i), round(a.ev('i => __rg.A.cases.find(q => q.id === i).Q.length', i)))
+    a.drag((.6, 6), (30, .6)); i = a.ids()[0]; short = fits(i); a.drag((30, .6), (39.4, 26)); i = a.ids()[0]; u = fits(i); n = a.n('cases'); a.shot('SP76-u')
+    f = a.p.locator('.ctx input').nth(1); f.fill("19'"); f.press('Enter'); a.w(300); typed = fits(i); a.p.locator('.tac').get_by_text('+ Sink', exact=True).click(); a.w(300); one = [f['k'] for f in a.st('cases')[i]['fit']]; a.shot('SP76-sink')
+    ok = all(x[0] == [] and x[1] == 0 for x in (short, u, typed)) and one == ['sink']
+    return ok, f'(let in, drawn, inches long): {short}, {u}, {typed}; {n} runs; after one tap: {one}'
+
+@test('SP73', 'Every button of the closet tray is on its glass and in reach, from a tablet to a desktop')
+def _(a):
+    bad = []
+    for w, h in ((1024, 768), (1194, 834), (1366, 900), (1440, 900)):
+        a.reset(size=(w, h)); a.tool('closet'); a.p.click('.tac .tile[data-k=base]'); a.w(200); a.drag((1, 24), (28, 1)); a.w(300)
+        bad += a.ev("""w => { const t = document.querySelector('.tac').getBoundingClientRect(), L = [...document.querySelectorAll('.tac button, .tac .big, .tac .who span')].filter(e => e.offsetParent); return L.length < 14 ? [w + ': only ' + L.length] : L.map(e => [e.getAttribute('aria-label') || e.textContent, e.getBoundingClientRect()]).filter(([n, b]) => b.right > t.right - 4 || b.left < t.left + 4 || b.right > innerWidth).map(([n, b]) => w + ': ' + n) }""", w)
+        if w == 1194: a.shot('SP73')
+    return not bad, f'out of reach: {bad}'
+
+@test('SP74', 'Doors in 3D: there, in the colour they are painted, gone when hidden, open where the walls are cut')
+def _(a):
+    a.reset(size=(1024, 700))
+    a.ev("(__rg.commit({ t: 'addDoor', id: 'd', wall: 's', s: 14, width: 6 }), 0)")
+    a.w(500); a.key('3'); a.w(1200); a.key('\\'); a.w(1200)
+    pic = lambda: a.p.screenshot(clip={'x': 212, 'y': 100, 'width': 600, 'height': 500}, timeout=20000); put = lambda op: (a.ev('o => (__rg.commit({ ...o, label: "x" }), 0)', op), a.w(900))
+    red = lambda b: a.ev('''async (s) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(m.width, m.height).getContext('2d'); c.drawImage(m, 0, 0); const d = c.getImageData(0, 0, m.width, m.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > d[i + 1] * 1.6 && d[i] > d[i + 2] * 1.6) n++; return n }''', base64.b64encode(b).decode())
+    p0 = pic(); put({'t': 'setDoor', 'id': 'd', 'set': {'look': {'color': '#8f4336'}}}); p1 = pic(); a.shot('SP74'); put({'t': 'setFlags', 'ids': ['d'], 'set': {'hide': True}}); p2 = pic(); put({'t': 'setFlags', 'ids': ['d'], 'set': {'hide': False}}); p3 = pic(); a.ev("(__rg.api.see3('cut'), 0)"); a.w(1200); p4 = pic(); a.ev("(__rg.api.see3('cut'), 0)"); a.w(400); a.key('\\')
+    n = [red(p) for p in (p0, p1, p2, p3, p4)]; ok = p0 != p2 and n[0] == 0 and n[1] > 400 and n[2] == 0 and p3 == p1 and 0 < n[4] < n[1]
+    return ok, f'red picture points: as drawn {n[0]}, painted {n[1]}, hidden {n[2]}, shown again {n[3]}, cut open {n[4]}'
+
+@test('SP75', 'Neighbours that stand in front of the building are outlines in 3D; turned round, the ones on the other side are; none hides it')
+def _(a):
+    a.reset(size=(1024, 700)); a.ev('''async () => { const S = await import('/src/site.js'), sq = (x, y, r) => [[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]], b = (id, x, y, ft) => ({ id, outline: sq(x, y, 4), area_m2: 64, height_m: ft * .3048, height: { basis: 'measured', note: 'test' }, osm: { building: 'house', 'building:levels': '2' } });
+      const data = { format: 'stroom.site/1', query: { at: 'now', text: 'LABELLED TEST DATA' }, origin: { lat: 40, lon: -83, tz: 'America/New_York' }, radius_m: 100, lot: { id: 'TEST-LOT', outline: sq(0, 0, 8), area_m2: 256 }, parcels: [], buildings: [b('sw', -11, -11, 30), b('ne', 11, 11, 30), b('far', -45, -45, 30), b('side', -30, 30, 30)], surfaces: [], roads: [], walks: [], pavement_edges: [], sources: {}, warnings: [], summary: {}, assumptions: { storey_m: 3 } };
+      S.siteCommit(__rg.project, { t: 'loadSite', data, label: 'test' }); S.siteCommit(__rg.project, { t: 'placeUnit', x: 0, y: 0 }); __rg.recompute(); return 0 }''')
+    a.w(500); a.key('3'); a.w(1200); a.key('\\'); a.w(1200); n = []
+    for q in range(4):
+        n.append(a.ev('__rg.v3d.near()')); a.shot('SP75') if not q else None
+        a.p.mouse.move(300, 120); a.p.mouse.down(); a.p.mouse.move(300 + 900 / 4, 120, steps=4); a.p.mouse.up(); a.w(1400)
+    a.key('\\'); got = [x['outlined'] for x in n]
+    return all(x['of'] == 4 for x in n) and sorted(got) == [0, 0, 1, 1] and got[0] != got[1], f'drawn as outlines, looking from the four corners: {got} of 4'
 
 @test('SP68', "Under the live site's own security rules: solids are cut and an IFC file is written")
 def _(a):

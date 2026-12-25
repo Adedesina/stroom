@@ -172,6 +172,25 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
   ok('a mirrored bent stair bends the other way; what it is built as is kept', s.stairs.q.runs[0].c === -1 / 12 && s.stairs.q.body === 'solid' && s.stairs.q.rail.kind === 'slats');
 }
 
+// ---- the numbers read in Ohio's house code and in the 2010 ADA Standards (rules.js, 2026-12-23) ----
+{ const { RULES } = await import('./src/rules.js'), S = await import('./src/stairs.js'), LF = await import('./src/lifts.js'), empty = cloneState(baseState(TEST_SHELL));
+  const all = Object.entries(RULES), bad = all.filter(([, q]) => (q.status === 'verified') !== (/read \d+ Dec 2026/.test(q.source || '') && !/recalled/.test(q.source)) && !/verified, /.test(q.status)).map(([k]) => k);
+  ok('a rule says verified only when its source says what was read and when, and never when part of it is recalled', bad.length === 0, bad.join());
+  ok('every rule that quotes the model code (IRC, IBC) and nothing else still says recalled, or was read', all.filter(([, q]) => /^(IRC|IBC)/.test(q.source || '')).every(([, q]) => /to verify/.test(q.status)), '');
+  const says = (st, rise) => analyze(empty, { code: true, stairs: [S.stairPlan({ id: 't', shape: 'straight', x: 10, y: 10, a: 0, side: 1, width: 36, tread: 11, ...st }, rise)] }).checks.filter((c) => c.stair === 't').map((c) => [c.rule, c.level, c.msg]);
+  const flight = (rise) => says({}, rise).filter(([r]) => r === 'stairFlight'), tread = (t) => says({ tread: t }, 120).filter(([r]) => r === 'stairTread');
+  ok('one flight: 148½ in is let pass, 150 in is over Ohio’s limit only, 152 in over both', !flight(148.5).length && /over 148.5 in, the limit for a house in Ohio/.test(flight(150)[0]?.[2]) && /at most 151 in/.test(flight(152)[0]?.[2]), JSON.stringify([148.5, 150, 152].map((r) => flight(r).map((x) => x[2]))));
+  ok('a tread of 9½ in is told, with what a house in Ohio may have; one of 10 in is not', /at least 10 in \(a house in Ohio: 9 in\)/.test(tread(9.5)[0]?.[2]) && !tread(10).length, tread(9.5)[0]?.[2]);
+  const lift = (width, depth, door) => analyze(empty, { code: true, lifts: [{ ...LF.liftPlan({ id: 'l', shape: 'lift', x: 30, y: 20, a: 0, width, depth, door }), from: 0, upTo: 1, stop: true }], stairs: [{ ...LF.liftPlan({ id: 'l', shape: 'lift', x: 30, y: 20, a: 0, width, depth, door }) }] }).checks.filter((c) => (c.rule === 'liftCar' || c.rule === 'liftDoor') && c.kind !== 'geometry').map((c) => c.msg);
+  const L = [[80, 54, 42], [60, 60, 36], [54, 80, 36], [80, 54, 36], [60, 60, 34], [60, 48, 32]].map((q) => lift(...q));
+  ok('a lift car of any size in the table passes: 80 × 54 with a 42 in door, 60 × 60 and 54 × 80 with a 36 in door', !L[0].length && !L[1].length && !L[2].length, JSON.stringify(L.slice(0, 3)));
+  ok('the wide car needs its 42 in door, the square one 36; a 60 × 48 car is told as too small', /at least 42 in/.test(L[3][0]) && L[3].length === 1 && /at least 36 in/.test(L[4][0]) && L[4].length === 1 && /^Lift car 60 × 48/.test(L[5][0]) && /^Lift door 32/.test(L[5][1]), JSON.stringify(L.slice(3)));
+  // a kitchen on its own may be narrower than 7 ft; a bedroom may not
+  const box = [{ t: 'addWall', id: 'n1', x1: 12, y1: 0, x2: 12, y2: 52, kind: 'part' }, { t: 'addDoor', id: 'nd', wall: 'n1', s: 30, width: 6 }], narrow = (furn) => { const r = analyze(build([...box, ...furn]), { code: true }); return r.checks.filter((c) => c.rule === 'roomDim').map((c) => c.msg).concat(r.rooms.map((x) => x.tag)); };
+  const kit = narrow([{ t: 'addFurn', id: 'k', type: 'kitchen_run', x: 1, y: 2, rot: 3 }]), bed = narrow([{ t: 'addFurn', id: 'b', type: 'bed_twin', x: 1, y: 2, rot: 0 }]);
+  ok('a narrow kitchen is not told to be 7 ft wide, a narrow bedroom is', kit.includes('Kitchen') && !kit.some((m) => /^Kitchen.*narrower/.test(m)) && bed.some((m) => /^Bedroom.*narrower/.test(m)), JSON.stringify([kit, bed]));
+}
+
 out.insertAdjacentHTML('afterbegin', `<h2 class="${fails ? 'f' : 'p'}">${fails ? fails + ' failing' : 'All passing'}</h2>`);
 window.__fails = fails;
 </script></body></html>

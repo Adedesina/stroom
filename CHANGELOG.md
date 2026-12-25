@@ -177,6 +177,49 @@ Two more people then tried to break the roofs and drew six real houses with them
 - The Roof tray shows less at a time, in plainer words. Type 8/12 or 34 deg. A number that cannot be is refused with the reason.
 - Six houses drawn as tests, with their sources, are in `docs/geometry/examples/roofs`.
 
+## Not released yet · two student houses near Ohio State
+- Two benchmarks on real lots in Columbus, Ohio that the county lists as vacant: a blue house and a cream house. Each has three floors, four bedrooms and gable roofs that cross. They have study rooms, a shared kitchen and living floor, laundry, bikes and parking off the alley.
+- Everything is made from Stroom's own walls, openings, roofs, siding, stairs and furniture, written by a script. The saved drawings, the lots, the pictures and a page are in `docs/houses/student-houses`.
+- The drawing checks find no clashes on any of the six floors, and every upper wall stands on a wall below. The optional advice went from 14 and 13 remarks to one for each stair, about a limit that does not apply inside houses. One bed in the blue house gets about 20 minutes of low sun around waking time in June.
+- The kitchens, pantries and closets are drawn with the new closet and cabinet runs. Both kitchens, both pantries and three bedroom closets turn a corner in one piece.
+- The designs are made up. The lot lines are from the county tax map, not a survey, and building code, structure, fire safety and cost have not been checked. The zoning districts were looked up, but the code text could not be read. The houses may well be too big for their lots (`docs/site/zoning-two-columbus-lots.md`).
+
+## Not released yet · advice checked against the code itself
+- Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.
+- Ohio's house code differs from the national model code on stairs, and Stroom now says both: steps up to 8¼ in high (the model code: 7¾), treads from 9 in deep (10), and at most 12 ft 4½ in climbed in one flight (12 ft 7 in). The model code's own numbers could not be opened, so they still say "to verify".
+- Corrected: a kitchen of its own is no longer told to be 7 ft wide. A 60 × 60 in lift car with a 36 in door is no longer called too small; the standard allows it. The 21 in beside a bathtub was called a code number and is not one.
+- In a stair's settings, headroom under 6 ft 8 in no longer gets a tick.
+
+## Not released yet · real doors in 3D, and neighbours you can trust
+- Doors are doors in 3D now, not holes in the wall: a frame, a leaf with its panels, and a handle on the side away from the hinge. A wide door is a pair, a glass door has glass in a rim, a lift has two sliding panels. They stand shut; where the walls are cut open at 4 ft they stand open, the way the plan draws them. Elevations and sections show them too.
+- A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint.
+- Around a real site, some mapped roof heights cannot be right: a two-storey house 88 ft high, perhaps because a tree over it was measured. Such a height is no longer drawn. The house is drawn as high as the ones like it nearby, marked as assumed, and pointing at it shows what the map says. This looks at houses, garages and other small buildings only; the site's own data is not changed.
+- In 3D, a neighbour that stands between you and your building is drawn as an outline, so it no longer hides it. Which ones changes as you turn the view.
+
+## Not released yet · closets and cabinets you draw
+- Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press Q), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
+- It is one object. The rail, the shelf and the worktop run round a corner without a break, and the doors are shared out again whenever it changes. Drag either end along the wall and it carries on round the next corner, or type the length of a side.
+- It can stand on open floor too, like a kitchen island, and at any angle. Tab puts it on the other side of its line.
+- Sliding doors, hinged doors, drawers or no doors. An open closet shows its rail and the clothes on it. A counter can have a sink, a cooktop, or a gap for a fridge or a range.
+- The checks know about it: a run that is too short to turn its corner, that stands across a door, or that something else stands in, is flagged. Nothing is moved or corrected for you.
+- A flat rug under a door is no longer said to block it.
+- The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
+- Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
+
+## Not released yet · pitched roofs, siding and paint (first version)
+- Gable, hip and single-slope roofs are real parts of the drawing. Open the levels menu and choose "Put a pitched roof on this level", or type "gable" in the search. Pitch, eave height, overhangs, thickness and the way the ridge runs can all be changed.
+- Walls with no height of their own rise to the roof, so gable ends and partitions need nothing drawn. Where two roofs cross they join in a valley, outside and inside.
+- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them.
+- A window or a piece of furniture that would go up through the roof is flagged. The plan shows eaves dashed, and ridges and valleys in light lines. Sections and elevations show the roof too, without its paint.
+- Not there yet: roofs in the IFC file (the export says so), dormers as one piece, gutters, and a flat ceiling under a pitched roof.
+
+## Not released yet · cars, a bicycle and the corner house
+- Four cars and a bicycle are in the furniture shelf, under "Cars": a hatchback, a sedan, an SUV and a pickup. Each has its own plan drawing and its own body in 3D, with glass, wheels and mirrors. They can be turned, resized and moved like any other piece. Their sizes are typical ones, from memory, not a maker's.
+- An open archway at least 6 ft tall now counts as a way into a room. Before, a room reached only through an arch was said to have no way in. A low, raised or glazed opening still does not count.
+- 3D frames a building whole when its top would not fit in the picture, also when it is only a little taller than wide.
+- A drawing without a real site shows its own name at the top left, in place of "New drawing".
+- A benchmark: a five-storey family house on a street corner, built from a hand sketch signed "Terasak" (seen on Pinterest) with nothing but Stroom's own walls, windows, stairs, lift and furniture. The drawing and its pictures are in `docs/houses/corner-house`. The house, its inside and its story are made up, and it stands on no real site.
+
 ## Not released yet · solid cutting and IFC on the live site
 - The live site's security settings blocked the two libraries that cut solids and write IFC files. Both now run there. A new test runs the Studio under the same settings as the live site, so this cannot go unnoticed again.
 - Large buildings open sooner in 3D. The building is there to look at first, then its floors are joined one by one in the background. On a 14-storey test tower it was 17.7 seconds before anything could be seen; now it is about 3.

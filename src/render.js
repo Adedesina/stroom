@@ -17,6 +17,7 @@ import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
+import { marksOf as caseMarks, sidesOf } from './casework.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 import { scaleBar, foot } from './paper.js';
 import { isGrown, treeOf, marksOf } from './trees.js';
@@ -121,6 +122,9 @@ export function draw(cv, view, s, A, ui) {
   // columns and beams (framing.js): the same solids as in 3D, cut at the same height. A column is solid where it is cut, a beam overhead is dashed, a joist is one line
   const posts = framed(s).map((b) => ({ b, p: planOf(b.mesh) })); for (const id of [...Object.keys(s.columns || {}), ...Object.keys(s.beams || {})]) if (isSel(id)) { RP(footOfMember(s, id)); g.strokeStyle = HALO; g.lineWidth = 8; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
   for (const { p } of posts) if (p.low.length) { RP(p.low); g.fillStyle = SH ? SHEET.paper : '#ffffff'; g.fill('evenodd'); g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); for (const [u, v] of p.lines) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); }
+  // a pitched roof is overhead: its eaves dashed, and its ridges, hips and valleys in light lines, so that the room under it stays readable
+  for (const r of ui.roofLines || []) { g.save(); g.strokeStyle = MUT; g.lineWidth = r.k === 'edge' ? 1.1 : 0.9; g.setLineDash(r.k === 'edge' ? [9, 5] : r.k === 'valley' ? [2, 3] : []); g.globalAlpha = r.k === 'edge' ? 0.9 : 0.55; line(g, X(r.a[0]), Y(r.a[1]), X(r.b[0]), Y(r.b[1])); g.restore(); }
+  for (const r of ui.roofPicked || []) { g.save(); g.setLineDash([]); g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.strokeStyle = INK; g.lineWidth = 1.6; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.restore(); }
 
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
@@ -170,7 +174,7 @@ export function draw(cv, view, s, A, ui) {
   for (const pl of ui.stairsDown || []) drawStair(pl, false);
   for (const pl of A.stairs || []) drawStair(pl, true);
   if (ui.stairGhost) drawStair(ui.stairGhost, true, true);
-  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16 - (ui.lift || 0), 11, ui.stairTip.bad ? RED : INK, 600);
+  if (ui.stairTip && S > 0.5) { const x = X(ui.stairTip.at[0]), y = Y(ui.stairTip.at[1]) - 18 - (ui.lift || 0); if (ui.tool === 'case' || ui.stairTip.plate) { const w = textWidth(g, ui.stairTip.text, 11, 600, MONO) + 16; g.fillStyle = INK; g.beginPath(); g.roundRect(x - w / 2, y - 11, w, 20, 6); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); label(g, ui.stairTip.text, x, y, 11, '#fff', 600, MONO); } else fixed(ui.stairTip.text, x, y + 2, 11, ui.stairTip.bad ? RED : INK, 600); }
 
   // daylight lens
   if (!SH && ui.lens.daylight) {
@@ -245,6 +249,10 @@ export function draw(cv, view, s, A, ui) {
   // furniture
   for (const p of bedPieces(s)) drawFurn(g, p, X, Y, S, false, false);
   for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
+
+  // closets and cabinets drawn as one run, those that hang over the others last
+  for (const p of [...(A.cases || [])].sort((a, b) => (a.c.z || 0) - (b.c.z || 0))) if (!p.c.hide) drawCase(g, p, X, Y, S, isSel(p.id), !ui.unmarked && A.checks.some((c) => c.case === p.id && c.kind === 'geometry'));
+  if (ui.caseGhost) { g.save(); g.globalAlpha = 0.85; drawCase(g, ui.caseGhost, X, Y, S, false, !!ui.caseGhost.Q.say); g.restore(); }
 
   // sleepers: face and the way they look when sitting up
   if (!SH && (ui.lens.sun || A.furn.some((p) => p.face && ui.sel === p.f.id))) for (const p of A.furn) {
@@ -352,10 +360,11 @@ export function draw(cv, view, s, A, ui) {
   const guards = paper ? [...A.geo.walls.values()].filter((q) => q.w.kind === 'guard').flatMap((q) => q.P.slice(1).map((b, i) => { const a = q.P[i], r = q.t / 2; return [(Math.min(a[0], b[0]) - r) * S, (Math.min(a[1], b[1]) - r) * S, (Math.max(a[0], b[0]) + r) * S, (Math.max(a[1], b[1]) + r) * S]; })) : [];
   const solid = SH ? [] : bodies.filter(({ b }) => !b.ground).flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
   const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
+  const runs = (A.cases || []).flatMap((r) => (r.c.hide ? [] : sidesOf(r.Q)));      // closets and cabinets, side by side: a name keeps off them as it does off furniture
   if (ui.names && !SH && !ui.print) {
-    ui.names.on(A, reachIn, [...groundsOf(A.stairs), ...(ui.stairsDown || []), ...solid.map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
+    ui.names.on(A, reachIn, [...groundsOf(A.stairs), ...(ui.stairsDown || []), ...[...solid, ...runs].map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
     for (const q of ui.density === 'none' ? [] : ui.names.list) { const w = q.up ? 14 : q.w + 6, h = q.up || q.rows.length * 14, x = q.x * S, y = q.y * S; texts.push({ kind: 'room', id: q.id, rank: 0, text: q.rows.join(' / '), size: 11, box: [x - w / 2, y - h / 2, x + w / 2, y + h / 2] }); }
-  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: [...texts.map((t) => t.box), ...guards], soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], lines: SH ? bodies.filter(({ b }) => !b.ground).flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2)) : [], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: [...texts.map((t) => t.box), ...guards], soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid, ...runs], lines: SH ? bodies.filter(({ b }) => !b.ground).flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2)) : [], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
@@ -393,6 +402,9 @@ export function draw(cv, view, s, A, ui) {
     }
     if (!ui.curvePts) { g.save(); g.translate(X(mid[0]), Y(mid[1])); g.rotate(Math.PI / 4); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.fillRect(-4, -4, 8, 8); g.strokeRect(-4, -4, 8, 8); g.restore(); }
   }
+  // a picked run of closets or cabinets: its two ends, and its corners. While one is drawn: where the pointer has taken hold
+  const runNow = ui.sel && s.cases?.[ui.sel]; if (runNow && !SH && !runNow.lock) runNow.pts.forEach((q, i) => { g.beginPath(); g.arc(X(q[0]), Y(q[1]), i && i < runNow.pts.length - 1 ? 3 : 5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); });
+  if (ui.caseAt) { g.beginPath(); g.arc(X(ui.caseAt.p[0]), Y(ui.caseAt.p[1]), ui.caseAt.r != null ? 5 : 3, 0, Math.PI * 2); g.fillStyle = ui.caseAt.r != null ? INK : '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); }
   // construction axes: the line they follow (dash-dot), a small marker at their origin, and while picking, the line under the
   // pointer or the first of two points
   if (!SH && ui.cs && !ui.cs.plan) {
@@ -616,6 +628,13 @@ function drawSymbol(g, p, x, y, S, bad, art) {
   }
   g.restore();
 }
+// A run of closets or cabinets (casework.js), in the same lines as the furniture. One outline, whatever corners it turns
+function drawCase(g, p, X, Y, S, sel, bad) {
+  const L = p.marks || (p.marks = caseMarks(p.c, p.Q)), k = S / 6, z = Math.max(0.6, Math.min(1.2, (p.c.d * k) / 26)) * (SHEETMODE ? 0.8 : 1), out = bad && !SHEETMODE ? RED : INK, was = g.globalAlpha, path = (q) => { g.beginPath(); q.p.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); if (q.c) g.closePath(); };
+  g.save(); g.lineJoin = 'miter'; g.lineCap = 'butt'; if (sel && p.Q.outline.length) { path({ p: p.Q.outline, c: true }); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); }
+  for (const q of L) { if (q.k === 'h' && !q.heavy && p.c.d * k < 9) continue; path(q); if (q.f) { g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.fill(); } const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash ? [6, 4] : []); g.strokeStyle = out; g.globalAlpha = was * (q.heavy ? 0.9 : al); g.lineWidth = lw * z * (q.thin ? 0.7 : 1) * (sel && q.k === 'o' ? 1.15 : 1); g.stroke(); }
+  g.restore();
+}
 // A piece in the Studio's language (marks.js). Lines a little heavier than the older symbols, and the same width on screen at any zoom within
 // reason: outline 1.5 px, the bold stroke 3, hairlines 1 px at half strength, dots solid, soft fills at a fifth. Hairlines go when the piece is
 // small on screen, and everything but the outline and the bold stroke when it is tiny.
@@ -729,6 +748,7 @@ function drawSection(g, A, L, X, Y, S, c, W, clearIn = null) {      // clearIn: 
     near.push({ x, ...(best || { d: -1, y1: 0 }) });
   }
   for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: 0, y1: p.def.h / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
+  for (const p of A.cases || []) { if (p.c.hide || !p.Q.n) continue; for (let i = 0; i < p.Q.n; i++) { const q = [p.Q.at(i, 0, 0), p.Q.at(i, p.Q.L[i], 0), p.Q.at(i, p.Q.L[i], p.Q.D), p.Q.at(i, 0, p.Q.D)], x = q.map((v) => v[0]), y = q.map((v) => v[1]), y0 = Math.min(...y), y1 = Math.max(...y); if (y0 >= c) continue; const hit = y1 > c; items.push({ x0: Math.min(...x), x1: Math.max(...x), y0: (p.c.z || 0) / 12, y1: p.def.h / 12, d: hit ? 0 : c - y1, cut: hit, part: 'furn' }); } }
   items.sort((a, b) => b.d - a.d || (a.cut ? 1 : 0) - (b.cut ? 1 : 0));
   const reach = Math.max(8, c);
   g.save();
