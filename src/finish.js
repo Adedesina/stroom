@@ -1,6 +1,7 @@
 // finish.js: what a wall and a roof wear outside (2026-12-23). Paint and boards are a property of the wall, set by a step like any other; everything here is worked out from it.
 //   wall.look = { face: 'lap' | 'board' | 'brick' | 'plain', color: '#rrggbb', course: inches between its lines, trim: '#rrggbb' or null, casing: inches }
 //   roof.look = { color, trim, course: inches of each shingle showing }
+// A colour is '#rrggbb' or one of the plan's own materials (materials.js). wall.look.inside is the paint of its faces that look into rooms; a wall can have that and nothing outside.
 // It is worn on the side that faces outdoors only: a room inside keeps its plain walls. The white boards round the openings and at the corners are made from the openings and
 // the corners, so they move with them and are never drawn. No product and no maker is meant by any of it.
 import { CELL_IN, centerline, ringArea } from './walls.js';
@@ -9,26 +10,27 @@ import { frame } from './openings.js';
 import { normals } from './loft.js';
 import { DOOR_H, shapesOf } from './prisms.js';
 import { solved, underAt } from './roof.js';
+import { isHue, hue, nameOf } from './materials.js';
 
 export const FACES = { lap: { t: 'Lap siding', course: 6, way: 1 }, board: { t: 'Upright boards', course: 16, way: 2 }, brick: { t: 'Brick', course: 2.67, way: 3 }, plain: { t: 'Smooth', course: 0, way: 0 } };      // course: a usual size, recalled, to verify
 export const PAINTS = [['White', '#f4f3ee'], ['Cream', '#e9e4c9'], ['Pale green', '#cfd9c0'], ['Sage', '#9fb09a'], ['Pale blue', '#a9c4d6'], ['Blue', '#5f8fb4'], ['Deep blue', '#2f4f6f'], ['Pale grey', '#cfd2d1'], ['Grey', '#8f9698'], ['Charcoal', '#4a4f52'], ['Tan', '#cbb692'], ['Terracotta', '#b5654a'], ['Brick red', '#8f4336'], ['Black', '#26282a']];
 export const ROOF_LOOK = { color: '#5b5f63', trim: '#f4f3ee', course: 5 }, WALL_LOOK = { face: 'lap', color: '#5f8fb4', course: 6, trim: '#f4f3ee', casing: 4 };
-export const paintName = (c) => PAINTS.find(([, x]) => x === String(c).toLowerCase())?.[0] || String(c || '').toUpperCase();
+export const paintName = (c) => { const n = nameOf(c); if (n) return n; const h = isHue(c) ? hue(c) : String(c || ''); return PAINTS.find(([, x]) => x === h.toLowerCase())?.[0] || h.toUpperCase(); };
 export const lookName = (k) => (k ? `${FACES[k.face]?.t || 'Smooth'}, ${paintName(k.color).toLowerCase()}` : 'Plain');
-export const okLook = (k) => k && typeof k === 'object' && /^#[0-9a-f]{6}$/i.test(k.color || '');
+export const okLook = (k) => k && typeof k === 'object' && isHue(k.color);
 
 const inRing = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 export const isIn = (p, rings) => rings.reduce((c, r) => (inRing(p, r) ? !c : c), false);
-const dressed = (geo) => [...geo.walls.values()].filter((g) => okLook(g.w?.look)).map((g) => ({ g, P: centerline(g.w), t: g.t }));
+const dressed = (geo, or = () => false) => [...geo.walls.values()].filter((g) => okLook(g.w?.look) || or(g.w?.look)).map((g) => ({ g, P: centerline(g.w), t: g.t }));
 // where a point stands beside a line of short pieces: how far off it, straight across, and whether it is past its ends by more than e
 function across(P, [x, y], e) { let best = null; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], s = (x - a[0]) * u[0] + (y - a[1]) * u[1], d = (x - a[0]) * -u[1] + (y - a[1]) * u[0]; if (s < (i === 1 ? -e : -1e-6) || s > L + (i === P.length - 1 ? e : 1e-6)) continue; if (!best || Math.abs(d) < Math.abs(best)) best = d; } return best; }
 
 const sub = (m, idx) => { const to = new Map(), v = [], t = idx.map((i) => { const T = m.t[i], q = T.map((k) => { if (!to.has(k)) to.set(k, v.push(m.v[k]) - 1); return to.get(k); }); q.s = T.s; return q; }); return { v, t }; };
 // a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face
 export function dress(m, geo, fp) {
-  const W = dressed(geo); if (!W.length) return [{ look: null, mesh: m }]; const N = normals(m), by = new Map();
+  const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; const N = normals(m), by = new Map();
   m.t.forEach((T, i) => {
-    const n = N[i]; let look = null; if (n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); if (!isIn([c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], fp)) for (const { g, P, t } of W) { const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = g.w.look; break; } } }
+    const n = N[i]; let look = null; if (n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const room = isIn([c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], fp); for (const { g, P, t } of W) { const q = g.w.look; if (!(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } } }
     const k = look ? JSON.stringify(look) : ''; if (!by.has(k)) by.set(k, { look, idx: [] }); by.get(k).idx.push(i);
   });
   return [...by.values()].map(({ look, idx }) => ({ look, mesh: idx.length === m.t.length ? m : sub(m, idx) }));

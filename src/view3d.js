@@ -22,6 +22,7 @@ import { clipMesh, normals } from './loft.js';
 import { footprint } from './levels.js';
 import { railMesh, stairMesh } from './stairs.js';
 import { partsOf as caseParts, cutParts } from './casework.js';
+import { hue } from './materials.js';
 import { roofOf } from './roofbuilt.js';
 import { dress, dressRoof, trims, okLook, FACES } from './finish.js';
 export { shapesOf, wallPrisms };
@@ -287,7 +288,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }), paint: toned(labMixHex(L.furnLight, L.paper, 0.62), labMixHex(L.furnLight, L.furnDark, 0.35)), pane: toned(L.furnDark, L.furnDark), tyre: toned(labMixHex(L.furnDark, L.deep, 0.6), labMixHex(L.furnDark, L.deep, 0.85)) };
     const caseCutM = new THREE.MeshBasicMaterial({ color: labMixHex(L.furnDark, L.poche, 0.45), side: THREE.DoubleSide }), mullM = mk(L.lines.crease), doorM = toned(labMixHex(L.surfLit, 0xffffff, 0.4), labMixHex(L.surfShade, L.furnDark, 0.1));
     // paint (finish.js): the colour a person chose, in the light and the ink of the drawing style
-    const paints = new Map(), paint = (c, lines = null) => { const k = `${c}|${lines ? `${lines.way},${lines.step}` : ''}`; if (!paints.has(k)) { const h = parseInt(c.slice(1), 16); paints.set(k, toned(labMixHex(h, 0xffffff, 0.12), labMixHex(h, L.deep, 0.42), {}, lines)); } return paints.get(k); };
+    const paints = new Map(), paint = (v, lines = null) => { const c = hue(v), k = `${c}|${lines ? `${lines.way},${lines.step}` : ''}`; if (!paints.has(k)) { const h = parseInt(c.slice(1), 16); paints.set(k, toned(labMixHex(h, 0xffffff, 0.12), labMixHex(h, L.deep, 0.42), {}, lines)); } return paints.get(k); };
     const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
     const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [], doorSegs = [];
     const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
@@ -343,7 +344,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       // closets and cabinets drawn as one run: all the pieces of one colour are one mesh. They are built in, so they are cut where the walls are: nothing hangs in the air above a cut wall
       for (const p of LA.cases || []) {
         if (p.c.hide || p.Q.say) continue; const sel = one && active3dSel(p.id), look = p.c.look || {}, o = keepMade(p, `case${y},${!!cutHere}`, () => merged(cutHere ? cutParts(p.c, CUT * 12, p.Q) : caseParts(p.c, p.Q), y, (q) => q.m));
-        for (const [m, g] of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, sel && !['metal', 'dark', 'cut'].includes(m) ? selM : tint ? toned(tint, labMixHex(tint, '#000000', 0.25)) : { body: furnM, front: liftM.paint, top: liftM.soft, metal: liftM.bold, dark: liftM.bold, cloth: liftM.soft, cut: caseCutM }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
+        for (const [m, g] of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, sel && !['metal', 'dark', 'cut'].includes(m) ? selM : tint ? toned(hue(tint), labMixHex(hue(tint), '#000000', 0.25)) : { body: furnM, front: liftM.paint, top: liftM.soft, metal: liftM.bold, dark: liftM.bold, cloth: liftM.soft, cut: caseCutM }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
       }
       for (const p of LA.furn) {
         if (p.f.hide) continue;

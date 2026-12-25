@@ -677,6 +677,22 @@ def _(a):
     a.ev("(__rg.commit({ t: 'setCase', id: 'u', set: { kind: 'tall', z: 0, h: 90, d: 24 } }), 0)"); a.w(900); n.append(red(pic())); cut(); n.append(red(pic()))
     return n[0] > 400 and n[1] == 0 and 100 < n[2] < n[3], f'red picture points: wall cabinets {n[0]}, cut {n[1]}; as a tall cabinet cut {n[2]}, whole {n[3]}'
 
+@test('SP78', 'A named material: made from a paint menu, put on a wall and a cabinet, changed once and changed everywhere, on two levels; undo and redo')
+def _(a):
+    a.reset(size=(1024, 700)); tap = lambda q: (a.ev('q => (document.querySelector(q).click(), 0)', q), a.w(300)); count = lambda b, f: a.ev("""async ([s, f]) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(m.width, m.height).getContext('2d'); c.drawImage(m, 0, 0); const d = c.getImageData(0, 0, m.width, m.height).data, up = f === 'red' ? 0 : 2; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + up] > d[i + 1] * 1.25 && d[i + up] > d[i + 2 - up] * 1.4 && d[i + up] > 50) n++; return n }""", [base64.b64encode(b).decode(), f])
+    a.ev("(__rg.commit({ t: 'batch', label: 'x', ops: [{ t: 'addCase', id: 'u', run: { kind: 'base', pts: [[8, .5], [30, .5]], side: 1, d: 24, h: 36, z: 0, front: 'doors', look: { color: '#8f4336' } } }, { t: 'addWall', id: 'mid', x1: 20, y1: 12, x2: 20, y2: 20, thick: 6 }] }), __rg.studio.api.select(['u']), 0)"); a.w(400)
+    if not a.p.is_visible('#csC'): a.p.click('#sMoreSet'); a.w(300)
+    a.p.select_option('#csC', '+'); a.w(400); typing = a.ev("document.activeElement.id"); a.p.keyboard.type('Barn red'); a.p.keyboard.press('Enter'); a.w(300); m = a.ev('__rg.studio.api.materials()'); worn = a.ev("__rg.state.cases.u.look.color"); made = len(m) == 1 and m[0]['name'] == 'Barn red' and m[0]['color'] == '#8f4336' and worn == m[0]['id'] + '#8f4336' and typing == 'mtN'
+    a.ev("(__rg.studio.api.select(['mid']), 0)"); a.w(300); a.p.click('[data-spot=inside]'); a.w(300); a.shot('SP78'); on = a.ev("__rg.state.walls.mid.look.inside") == worn; says = a.p.inner_text(f"[data-mat='{m[0]['id']}'] small")
+    a.ev("(__rg.studio.api.select([]), 0)"); tap('.sheet-p header button'); a.w(200); a.key('3'); a.w(1200); a.key('\\'); a.w(1200); pic = lambda: a.p.screenshot(clip={'x': 112, 'y': 60, 'width': 800, 'height': 580}, timeout=20000); p0 = pic(); a.key('\\'); a.w(300)
+    tap('#sJob'); tap('#mMaterials'); tap('[data-mat]') if not a.p.is_visible('#mtN') else None; tap('[data-hue="#2f4f6f"]'); a.w(400); look = a.ev('__rg.state.cases.u.look.color') == worn; tap('.sheet-p header button'); a.key('\\'); a.w(1000); p1 = pic(); a.key('\\'); n = [count(p0, 'red'), count(p0, 'blue'), count(p1, 'red'), count(p1, 'blue')]
+    hue = lambda: (a.ev('__rg.studio.api.materials()') or [{}])[0].get('color'); a.ev('(__rg.studio.api.undo(), 0)'); a.w(300); h = [hue()]; a.ev('(__rg.studio.api.redo(), 0)'); a.w(300); h.append(hue())
+    # another level wears it, and changes it for both; undo there puts it back for both
+    a.ev('(__rg.studio.api.addLevel(), 0)'); a.w(600); up = a.ev("__rg.studio.api.level.index"); w = a.ev("Object.keys(__rg.state.walls)[0]"); a.ev("([w, v]) => (__rg.commit({ t: 'editWall', id: w, set: { look: { inside: v } }, carry: false, label: 'x' }), __rg.studio.api.matSet(v.split('#')[0], { color: '#8f4336' }, 'x'), 0)", [w, worn]); a.w(400); h.append(hue()); a.ev('(__rg.studio.api.undo(), 0)'); a.w(300); h.append(hue()); tap('#sJob'); tap('#mMaterials'); both = a.p.inner_text(f"[data-mat='{m[0]['id']}'] small")
+    kept = a.ev("(() => { const p = JSON.parse(JSON.stringify(__rg.project)); return Object.keys(p.materials).length })()")
+    ok = made and on and says == '1 wall, 1 closet or cabinet' and look and n[0] > 400 and n[1] < n[0] / 10 and n[3] > 400 and n[2] < n[3] / 10 and h == ['#8f4336', '#2f4f6f', '#8f4336', '#2f4f6f'] and up == 1 and both == '2 walls, 1 closet or cabinet' and kept == 1
+    return ok, f'made {made}, put on {on}, says "{says}"; picture points red/blue {n[0]}/{n[1]}, then {n[2]}/{n[3]}; colours {h}; on two levels "{both}"'
+
 @test('SP68', "Under the live site's own security rules: solids are cut and an IFC file is written")
 def _(a):
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close(); p = None

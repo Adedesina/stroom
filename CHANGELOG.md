@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet · your own materials
+- Name a colour once, "Oak" or "Kitchen green", and use it on walls, doors, closets, cabinets, worktops and roofs. Change it in one place and everything that wears it changes, on every level. Undo takes it back.
+- Open the drawing's menu and choose Materials, or type "materials" in the search. Oak, Walnut, Kitchen green, Stone and Slate are there to begin with. Each one says how much wears it.
+- To put it on things: pick them on the plan, one or many, and choose a place in the Materials panel, such as "3 closets and cabinets" or "2 worktops". Every paint menu lists your materials too, and "New material…" makes one from the colour that is there now.
+- Walls can now be painted inside. Outside walls keep their siding outdoors. A wall between two rooms is painted on both sides for now.
+- They belong to the building, so every level and every version of the drawing shares them.
+- Taking a material off the list does not strip anything: what wears it keeps its colour.
+- Paint shows in 3D. In 3D, an open panel no longer lies over the sun readings.
+- Not there yet: wood grain and stone veins (a material is a name and a colour for now), one side of an inside wall only, and paint in the IFC file.
+
 ## Not released yet · cabinets are cut where the walls are
 - In 3D, with the walls cut open at 4 ft, wall cabinets no longer hang in the air. Closets and cabinets are built in, so they are cut at the same height as the walls.
 - A closet cut open shows what is in it: the rail and the clothes. A tall cabinet shows its shelves.

@@ -26,7 +26,8 @@ import * as lv from './levels.js';
 import { KINDS as ROOFS, DIRS as ROOF_DIRS, LIMITS as ROOF_LIMITS, START as ROOF_START, over as roofOver, coverRings, asKind, nextDir, pitchName, slopeDeg, solved as roofNumbers } from './roof.js';
 import { roofOf } from './roofbuilt.js';
 import { KINDS as CASES, FRONTS, FITS, LIMITS as CASE_LIMITS, START as caseStart, asKind as caseKind, solve as solveCase, lineOf as caseLine, onFace, along as alongFace, wayRound, freeSide, stretched as caseStretched, shifted as caseShifted, nameOf as caseName } from './casework.js';
-import { FACES, PAINTS, WALL_LOOK, ROOF_LOOK, lookName, paintName } from './finish.js';
+import { FACES, PAINTS, WALL_LOOK, ROOF_LOOK, lookName, paintName, okLook } from './finish.js';
+import * as mt from './materials.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
 import { READY as BUILT, partsOf, builtLevel } from './built.js';
@@ -131,7 +132,7 @@ setTimeout(versionsBar, 0);
 // ---------- core loop ----------
 function recompute({ keepForks = false } = {}) {
   if (asking && !stay(asking)) closeAsk();      // undone, another level, another version: the question was about a plan that is not the one here
-  state = levelState(project.activeLevel);
+  mt.wear(project.materials); state = levelState(project.activeLevel);
   refreshSite();
   refreshAxes();
   stack = levelStack();
@@ -480,7 +481,8 @@ function fitSite() {
   fitBox(x0 - m, y0 - m, x1 + m, y1 + m);
 }
 function current() { return preview || { s: state, A }; }
-function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
+function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); show3(); }
+function show3() { if (ui.in3d && v3d) v3d.show(current().s, current().A, ui.cut, new Set(ui.selSet), ui.siteGeo, stack3d()); }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
@@ -565,7 +567,7 @@ const fmtDeg = (d) => `${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}°`;
 // A wall can slide past the point a room's name hangs on. When an edit would leave a tag in another room (or in none),
 // the same edit also moves the tag back into its room.
 function keepTags(op) {
-  const tagged = A.rooms.filter((r) => r.said); if (!tagged.length || ['setRoom', 'addFurn', 'moveFurn', 'setFurn', 'setDoor', 'addDoor', 'setSite'].includes(op.t)) return op;
+  const tagged = A.rooms.filter((r) => r.said); if (!tagged.length || ['setRoom', 'addFurn', 'moveFurn', 'setFurn', 'setDoor', 'addDoor', 'setSite', 'setMat'].includes(op.t)) return op;
   const s = cloneState(state); applyOp(s, op); const B = analyze(s), fix = [];
   const at = (x, y) => { const i = Math.floor(x) - B.ox, j = Math.floor(y) - B.oy; return i >= 0 && j >= 0 && i < B.W && j < B.H ? B.roomOf[j * B.W + i] : -1; };
   for (const r of tagged) {
@@ -589,6 +591,7 @@ function commit(op, first = null) {
 }
 function put(op) {
   const born = state.rows ? freshIds(state, applyOp(cloneState(state), op)) : []; if (born.length) op = { t: 'batch', ops: [op, ...born], label: describeOp(op, names) };
+  for (const q of mt.matSteps(op)) mt.putMats(project, q.set, q.was);      // the building's materials change with the step that says so
   const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;
@@ -1052,7 +1055,7 @@ function caseFit(id, k) {
 }
 const caseText = (id) => { const c = state.cases[id], Q = A.cases.find((x) => x.id === id)?.Q || solveCase(c), n = Q.units.filter((u) => ['doors', 'slide', 'drawers'].includes(u.k)).length; return `${caseSays(c, Q)}${n && !Q.say ? ` · ${n} ${c.front === 'drawers' ? (n > 1 ? 'drawer stacks' : 'drawer stack') : n > 1 ? 'doors' : 'door'}` : ''}`; };
 function casePanel(el, id) {
-  const c = state.cases[id], K = CASES[c.kind], Q = solveCase(c), mine = A.checks.filter((x) => x.case === id && (x.kind !== 'code' || ui.lens.code)), look = c.look || {}, opt = (L, now) => L.map(([k, t]) => `<option value="${k}" ${k === (now ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join(''), paint = (i, now) => `<select id="${i}">${opt([['', 'As drawn'], ...PAINTS.map(([t, v]) => [v, t]), ...(now && !PAINTS.some(([, v]) => v === now) ? [[now, now]] : [])], now)}</select>`;
+  const c = state.cases[id], K = CASES[c.kind], Q = solveCase(c), mine = A.checks.filter((x) => x.case === id && (x.kind !== 'code' || ui.lens.code)), look = c.look || {}, opt = (L, now) => L.map(([k, t]) => `<option value="${k}" ${k === (now ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join(''), paint = (i, now) => paintPick(i, now, 'As drawn');
   el.innerHTML = `<h3>${esc(caseName(c))}</h3><p class="muted">${esc(caseText(id))}</p><div class="props">
       <label>Kind<select id="csK">${opt(Object.entries(CASES).map(([k, v]) => [k, v.t]), c.kind)}</select></label><label>Front<select id="csF">${opt(K.fronts.map((k) => [k, FRONTS[k]]), c.front)}</select></label>
       <label>Depth<input id="csD" type="text" value="${fmtIn(c.d)}"></label><label>Height<input id="csH" type="text" value="${fmtIn(c.h)}"></label><label title="How far off the floor it hangs">Off the floor<input id="csZ" type="text" value="${fmtIn(c.z || 0)}"></label>
@@ -1064,7 +1067,7 @@ function casePanel(el, id) {
     ${mine.length ? `<h4>Issues</h4><ul>${mine.map((x) => `<li class="${x.level}">${esc(x.msg)}</li>`).join('')}</ul>` : ''}<p class="hint">One piece from end to end. Drag either end along the wall and it turns the next corner by itself; the doors are shared out again every time.</p>`;
   const size = (i, k, t, zero = false) => num2($(i), (v) => { if (k === 'unit' && !String(v).trim()) return caseSet(id, { unit: null }, 'Doors of the usual width'); const n = /^\s*0\s*$/.test(v) && zero ? 0 : /^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v); if (n == null) return toast('Type a size like 24, 2\'6 or 60cm'); caseSet(id, { [k]: n }, `${t} ${fmtIn(n)}`); });
   $('csK').onchange = (e) => caseSet(id, { kind: e.target.value, ...caseKind(c, e.target.value) }, `Made it ${CASES[e.target.value].t.toLowerCase()}`); $('csF').onchange = (e) => caseSet(id, { front: e.target.value }, `Front: ${FRONTS[e.target.value].toLowerCase()}`); size('csD', 'd', 'Depth'); size('csH', 'h', 'Height'); size('csZ', 'z', 'Off the floor', true); size('csU', 'unit', 'Doors up to'); if ($('csT')) $('csT').onchange = (e) => caseSet(id, { two: e.target.value ? true : null }, e.target.value ? 'Two hanging rails' : 'One hanging rail');
-  for (const [i, k] of [['csC', 'color'], ['csW', 'top']]) if ($(i)) $(i).onchange = (e) => { const n = { ...look, [k]: e.target.value }; if (!n[k]) delete n[k]; caseSet(id, { look: Object.keys(n).length ? n : null }, 'Painted it'); };
+  for (const [i, k] of [['csC', 'color'], ['csW', 'top']]) onPaint(i, look[k], (v) => { const n = { ...look, [k]: v }; if (!n[k]) delete n[k]; caseSet(id, { look: Object.keys(n).length ? n : null }, v ? `${paintName(v)} on ${k === 'top' ? 'a worktop' : 'a closet or cabinet'}` : 'Took the paint off'); });
   el.querySelectorAll('[data-side]').forEach((b) => num2(b, (v) => caseSide(id, +b.dataset.side, lenIn(v)))); el.querySelectorAll('[data-at]').forEach((b) => num2(b, (v) => { const n = lenIn(v); if (n != null) caseSet(id, { fit: c.fit.map((f, i) => (i === +b.dataset.at ? { ...f, at: n } : f)) }, `Moved a ${FITS[c.fit[+b.dataset.at].k].t.toLowerCase()}`); })); el.querySelectorAll('[data-wide]').forEach((b) => num2(b, (v) => { const n = /^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v); if (!(n >= CASE_LIMITS.w[0] && n <= CASE_LIMITS.w[1])) return toast('Type a width from 9 in to 8 ft'); caseSet(id, { fit: c.fit.map((f, i) => (i === +b.dataset.wide ? { ...f, w: n } : f)) }, 'Changed a width'); })); el.querySelectorAll('[data-out]').forEach((b) => (b.onclick = () => caseSet(id, { fit: c.fit.filter((_, i) => i !== +b.dataset.out) }, `Took out a ${FITS[c.fit[+b.dataset.out].k].t.toLowerCase()}`)));
   for (const k of Object.keys(FITS)) if ($(`csAdd_${k}`)) $(`csAdd_${k}`).onclick = () => caseFit(id, k); $('csFlip').onclick = () => caseSet(id, { side: -(c.side || 1) }, 'Put it on the other side of its line'); $('csDel').onclick = delSelected;
 }
@@ -1894,7 +1897,7 @@ function doUndo() { if (asking) { leaveIt(); return; } const op = tipOf(); hist.
 function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo'); }
 // the newest step, when that is where we stand; and a level's height, slab or name put back or done again with its step
 const tipOf = () => { const b = hist.branch(L()); return L().head === b.ops.length ? b.ops[b.ops.length - 1] : null; };
-function settle(op, to, from) { preview = null; if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : 0; recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
+function settle(op, to, from) { preview = null; if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : mt.matSteps(op).reduce((n, q) => n + mt.putMats(project, q[to], q[from]), 0); recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
 function setTool(t) {
   disarm(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
@@ -2049,10 +2052,10 @@ function projectBody(el) {
     <h3>Building code${ui.lens.code || ui.lens.access ? ` · ${code.length}` : ''}</h3>
     <p class="muted">${ui.lens.code ? 'Advice only: it never blocks or changes your drawing. Mostly US house rules, not verified; a hotel, office or other building has its own.' : 'Off. Turn it on for advice on code and clearances.'}</p>
     <div class="row"><button id="codeOn" role="switch" aria-checked="${ui.lens.code}" class="${ui.lens.code ? 'on' : ''}">${ui.lens.code ? 'Turn code checks off' : 'Turn code checks on'}</button></div>
-    ${code.length ? rows(code) : ui.lens.code ? '<p class="muted">Nothing flagged. That is not proof of compliance.</p>' : ''}</section></div>`;
+    ${code.length ? rows(code) : ui.lens.code ? '<p class="muted">Nothing flagged. That is not proof of compliance.</p>' : ''}</section><section data-sec="materials">${matPanel()}</section></div>`;
   if ($('place')) $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
   $('codeOn').onclick = () => { setLens('code', !ui.lens.code); localStorage.setItem('stroom-code', ui.lens.code ? 'on' : 'off'); };
-  wireSitePanel(); wireLevelPanel(); wireRoomCard(el);
+  wireSitePanel(); wireLevelPanel(); wireRoomCard(el); wireMatPanel(el);
   const turn = (d) => { if (project.activeLevel !== lv.L1) return toast('North belongs to the whole building: turn it on Level 1'); const n = (((st.north + d) % 360) + 360) % 360; commit({ t: 'setSite', set: { north: n }, label: `Set north: plan up faces ${compass(n)}` }); };
   $('nL').onclick = () => turn(-45); $('nR').onclick = () => turn(45);
   el.querySelectorAll('.issues li').forEach((li) => li.addEventListener('click', () => {
@@ -2191,7 +2194,9 @@ function addRoof(kind = 'gable') {
 }
 function roofSet(id, set, label) { const r = state.roofs?.[id]; if (!r) return; if (r.lock) return toast('Locked. Press L to unlock it.'); for (const [k, v] of Object.entries(set)) { const L = ROOF_LIMITS[k]; if (L && v != null && !(v >= L[0] && v <= L[1])) return toast(`${{ pitch: 'A pitch', over: 'An eave overhang', rake: 'A gable overhang', thick: 'A thickness', plate: 'An eave height' }[k]} from ${L[0]} to ${L[1]} can be drawn`); } commit({ t: 'setRoof', id, set, label }); }
 const roofText = (id) => { const r = state.roofs[id], n = roofNumbers(r, state.clearH ?? 96); return `${pitchName(r.pitch)}, ${Math.round(slopeDeg(r.pitch))}° · ${fmtIn(Math.round(n.peak))} high inside at the top`; };
-const paintPick = (id, now) => `<select id="${id}">${PAINTS.map(([t, c]) => `<option value="${c}" ${c === now ? 'selected' : ''}>${t}</option>`).join('')}${PAINTS.some(([, c]) => c === now) ? '' : `<option value="${esc(now)}" selected>${esc(paintName(now))}</option>`}</select>`;
+// A paint menu, the same one everywhere: the plan's own materials, then plain colours, then a way to make a new material from the colour that is on it now
+const paintPick = (id, now, none = null) => { const o = (v, t, on) => `<option value="${esc(v)}" ${on ? 'selected' : ''}>${esc(t)}</option>`, L = mt.list(), m = mt.matOf(now); return `<select id="${id}">${none ? o('', none, !now) : ''}${L.length ? `<optgroup label="Your materials">${L.map((q) => o(mt.put(q.id), q.name, q.id === m)).join('')}</optgroup>` : ''}<optgroup label="Colours">${PAINTS.map(([t, c]) => o(c, t, c === now)).join('')}</optgroup>${!now || L.some((q) => q.id === m) || PAINTS.some(([, c]) => c === now) ? '' : o(now, paintName(now), true)}${o('+', 'New material…')}</select>`; };
+function onPaint(id, now, f) { const el = $(id); if (el) el.onchange = () => { if (el.value !== '+') return f(el.value); const m = newMaterial(now ? mt.hue(now) : mt.NEW_COLOR); f(mt.put(m)); openMaterials(true); }; }
 function roofPanel(el, id) {
   const r = state.roofs[id], look = { ...ROOF_LOOK, ...(r.look || {}) }, mine = A.checks.filter((c) => c.roof === id), dirs = ROOF_DIRS[r.kind], n = roofNumbers(r, state.clearH ?? 96);
   el.innerHTML = `<h3>${ROOFS[r.kind]}</h3><p class="muted">${roofText(id)}</p><div class="props">
@@ -2210,14 +2215,51 @@ function roofPanel(el, id) {
   $('rfK').onchange = (e) => roofSet(id, asKind(r, e.target.value), `Made it a ${ROOFS[e.target.value].toLowerCase()}`); if ($('rfD')) $('rfD').onchange = (e) => roofSet(id, { dir: e.target.value }, r.kind === 'shed' ? 'Turned the slope' : 'Turned the ridge');
   num2($('rfP'), (v) => { const p = parseFloat(v); if (Number.isFinite(p)) roofSet(id, { pitch: p }, `Roof pitch ${pitchName(p)}`); }); len('rfH', 'plate', 'Eave height'); len('rfO', 'over', 'Eave overhang'); len('rfR', 'rake', 'Gable overhang'); len('rfT', 'thick', 'Roof thickness');
   for (const [k, key] of [['rfW', 'w'], ['rfE', 'd']]) num2($(k), (v) => { const i = lenIn(v); if (!(i >= 12 && i <= 24000)) return toast('Type a size of 1 ft or more'); roofSet(id, { [key]: i / CELL_IN }, `Roof ${key === 'w' ? 'width' : 'depth'} ${fmtIn(i)}`); });
-  $('rfC').onchange = (e) => roofSet(id, { look: { ...look, color: e.target.value } }, `${paintName(e.target.value)} shingles`); $('rfE2').onchange = (e) => roofSet(id, { look: { ...look, trim: e.target.value } }, `${paintName(e.target.value)} roof edges`);
+  onPaint('rfC', look.color, (v) => roofSet(id, { look: { ...look, color: v } }, `${paintName(v)} shingles`)); onPaint('rfE2', look.trim, (v) => roofSet(id, { look: { ...look, trim: v } }, `${paintName(v)} roof edges`));
   $('rfFit').onclick = () => { const o = roofOver(lv.outersOf(lv.footprint(A.geo))); if (o) roofSet(id, { x: o.x, y: o.y, w: o.w, d: o.d }, 'Fitted a roof to the walls'); }; $('rfDel').onclick = delSelected;
 }
-// paint and siding on one wall, or on every wall of this level that faces outdoors
-const wallLook = (id, look) => commit({ t: 'editWall', id, set: { look }, carry: false, label: look ? `${lookName(look)} on a wall` : 'Took the siding off a wall' });
-function levelLook(look) { const r = lv.outsideWalls(state, A); if (!r.length) return toast('No wall here faces outdoors yet'); commit({ t: 'batch', ops: r.map((id) => ({ t: 'editWall', id, set: { look }, carry: false })), label: look ? `${lookName(look)} on the outside walls` : 'Took the siding off the outside walls' }); }
-function lookRows(w) { const k = w.look || null; return `<h4>Outside</h4><div class="props"><label>Siding<select id="wlF"><option value="">None</option>${Object.entries(FACES).map(([v, f]) => `<option value="${v}" ${k?.face === v ? 'selected' : ''}>${f.t}</option>`).join('')}</select></label>${k ? `<label>Paint${paintPick('wlC', k.color)}</label><label>Boards round openings<select id="wlT"><option value="">None</option>${PAINTS.map(([t, c]) => `<option value="${c}" ${k.trim === c ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}</div>${k ? `<div class="row">${btn('wlAll', 'The same on every outside wall here')}</div>` : ''}`; }
-function wireLook(id) { const w = state.walls[id], k = w.look || WALL_LOOK; if (!$('wlF')) return; $('wlF').onchange = (e) => wallLook(id, e.target.value ? { ...k, face: e.target.value, course: FACES[e.target.value].course } : null); if ($('wlC')) $('wlC').onchange = (e) => wallLook(id, { ...k, color: e.target.value }); if ($('wlT')) $('wlT').onchange = (e) => wallLook(id, { ...k, trim: e.target.value || null }); if ($('wlAll')) $('wlAll').onclick = () => levelLook(k); }
+// paint and siding on one wall, or on every wall of this level that faces outdoors. What a wall wears inside is its own and stays
+const withInside = (look, w) => { const k = { ...(look || {}) }; delete k.inside; if (w.look?.inside) k.inside = w.look.inside; return Object.keys(k).length ? k : null; };
+const wallLook = (id, look) => commit({ t: 'editWall', id, set: { look: withInside(look, state.walls[id]) }, carry: false, label: look ? `${lookName(look)} on a wall` : 'Took the siding off a wall' });
+function levelLook(look) { const r = lv.outsideWalls(state, A); if (!r.length) return toast('No wall here faces outdoors yet'); commit({ t: 'batch', ops: r.map((id) => ({ t: 'editWall', id, set: { look: withInside(look, state.walls[id]) }, carry: false })), label: look ? `${lookName(look)} on the outside walls` : 'Took the siding off the outside walls' }); }
+function lookRows(w) { const k = okLook(w.look) ? w.look : null; return `<h4>Outside</h4><div class="props"><label>Siding<select id="wlF"><option value="">None</option>${Object.entries(FACES).map(([v, f]) => `<option value="${v}" ${k?.face === v ? 'selected' : ''}>${f.t}</option>`).join('')}</select></label>${k ? `<label>Paint${paintPick('wlC', k.color)}</label><label>Boards round openings${paintPick('wlT', k.trim, 'None')}</label>` : ''}</div>${k ? `<div class="row">${btn('wlAll', 'The same on every outside wall here')}</div>` : ''}
+    <h4>Inside</h4><div class="props"><label title="Every face of this wall that looks into a room">Paint${paintPick('wlI', w.look?.inside, 'As drawn')}</label></div>`; }
+function wireLook(id) {
+  const w = state.walls[id], k = okLook(w.look) ? w.look : WALL_LOOK; if (!$('wlF')) return; $('wlF').onchange = (e) => wallLook(id, e.target.value ? { ...k, face: e.target.value, course: FACES[e.target.value].course } : null); if ($('wlAll')) $('wlAll').onclick = () => levelLook(k);
+  onPaint('wlC', k.color, (v) => wallLook(id, { ...k, color: v })); onPaint('wlT', k.trim, (v) => wallLook(id, { ...k, trim: v || null }));
+  onPaint('wlI', w.look?.inside, (v) => { const n = { ...(state.walls[id].look || {}), inside: v }; if (!v) delete n.inside; commit({ t: 'editWall', id, set: { look: Object.keys(n).length ? n : null }, carry: false, label: v ? `${paintName(v)} on a wall, inside` : 'Took the paint off a wall, inside' }); });
+}
+// ---------- materials: a name and a colour, set once for the whole building (materials.js) ----------
+function matSet(id, set, label) { const op = mt.matStep(project.materials, id, set, label); if (op) commit(op); return !!op; }
+function newMaterial(color = mt.NEW_COLOR, name = 'New material') { const id = rid('m'), n = mt.freeName(name); matSet(id, { name: n, color }, `Made a material: ${n}`); ui.mat = id; return id; }
+function openMaterials(typing = false) { if (studio && studio.sheetK !== 'materials') studio.sheet('materials'); else renderPanel(); if (typing) { $('mtN')?.focus(); $('mtN')?.select(); } }
+// how many things wear each, on every level: walls, doors, closets and roofs
+function matCounts(id) { const n = {}; for (const l of project.levelOrder) for (const [k, L] of Object.entries(mt.wornBy(l === project.activeLevel ? state : levelState(l), id))) n[k] = (n[k] || 0) + L.length; return n; }
+const matSpots = () => mt.places(state, selIds(), lv.outsideWalls(state, A), WALL_LOOK, (c) => !!CASES[c.kind]?.top);
+function matPanel() {
+  if (studio && studio.showing !== 'materials') return ''; const L = mt.list(), at = L.find((m) => m.id === ui.mat), ids = selIds(), spots = at ? matSpots() : [], more = mt.FIRST.filter(([n]) => !mt.taken(n));
+  const open = (m) => `<div class="props"><label class="wide">Name<input id="mtN" type="text" maxlength="${mt.NAME_MAX}" value="${esc(m.name)}"></label></div>
+      <div class="dots" role="radiogroup" aria-label="Colour">${PAINTS.map(([t, c]) => `<button role="radio" data-hue="${c}" aria-checked="${c === m.color.toLowerCase()}" aria-label="${t}" title="${t}" style="--c:${c}"></button>`).join('')}<label class="any" title="Any other colour" style="--c:${m.color}"><input id="mtC" type="color" value="${m.color}" aria-label="Any other colour"></label></div>
+      ${spots.length ? `<h4>Put it on</h4><div class="row">${spots.map((q) => `<button data-spot="${q.k}">${esc(q.t[0].toUpperCase() + q.t.slice(1))}</button>`).join('')}</div>` : `<p class="muted">${ids.length ? 'What is picked now cannot wear a material, or it is locked. Walls, doors, closets, cabinets and pitched roofs can.' : 'Pick walls, doors, closets or a roof on the plan, then put it on them here.'}</p>`}
+      <div class="row">${Object.values(mt.wornBy(state, m.id)).some((x) => x.length) ? btn('mtPick', 'Pick what wears it here') : ''}${btn('mtDel', 'Take it off the list', 'What wears it keeps its colour')}</div>`;
+  return `<h3>Materials</h3><p class="muted">Set once for the whole building. Change one and everything that wears it changes, on every level. Paint shows in 3D.</p>
+    ${L.length ? `<ul class="mats">${L.map((m) => `<li class="${m === at ? 'open' : ''}"><button class="mat" data-mat="${m.id}" aria-expanded="${m === at}"><i style="--c:${m.color}"></i><span>${esc(m.name)}<small>${mt.countText(matCounts(m.id))}</small></span></button>${m === at ? open(m) : ''}</li>`).join('')}</ul>` : ''}
+    <div class="row">${btn('mtNew', 'New material')}</div>${more.length ? `<p class="muted">Or begin with</p><div class="row">${more.map(([n, c]) => `<button class="first" data-first="${n}"><i style="--c:${c}"></i>${n}</button>`).join('')}</div>` : ''}`;
+}
+let trying = 0;
+function wireMatPanel(el) {
+  if (!$('mtNew')) return; $('mtNew').onclick = () => { newMaterial(); openMaterials(true); };
+  el.querySelectorAll('[data-first]').forEach((b) => (b.onclick = () => { const [n, c] = mt.FIRST.find(([n]) => n === b.dataset.first); newMaterial(c, n); renderPanel(); }));
+  el.querySelectorAll('[data-mat]').forEach((b) => (b.onclick = () => { ui.mat = ui.mat === b.dataset.mat ? null : b.dataset.mat; renderPanel(); }));
+  const m = mt.list().find((q) => q.id === ui.mat); if (!m || !$('mtN')) return;
+  num2($('mtN'), (v) => { const n = v.trim().slice(0, mt.NAME_MAX); if (!n || (n !== m.name && mt.taken(n, undefined, m.id))) { toast(n ? `There is already one called ${n}` : 'A material needs a name'); return renderPanel(); } matSet(m.id, { name: n }, `Renamed ${m.name}: ${n}`); });
+  const say = (c) => { if (matSet(m.id, { color: c }, `${m.name}: ${paintName(c).toLowerCase()}`)) { const n = mt.countText(matCounts(m.id)); toast(`${m.name} is now ${paintName(c).toLowerCase()}: ${n}`); } };
+  el.querySelectorAll('[data-hue]').forEach((b) => (b.onclick = () => say(b.dataset.hue)));
+  // while a colour is being tried the 3D view wears it; it is a step only once it is chosen
+  $('mtC').oninput = (e) => { mt.wear({ ...project.materials, [m.id]: { ...m, color: e.target.value } }); cancelAnimationFrame(trying); trying = requestAnimationFrame(show3); }; $('mtC').onchange = (e) => { cancelAnimationFrame(trying); mt.wear(project.materials); say(e.target.value); }; $('mtC').onblur = () => { mt.wear(project.materials); };
+  el.querySelectorAll('[data-spot]').forEach((b) => (b.onclick = () => { const q = matSpots().find((x) => x.k === b.dataset.spot); if (!q) return; const ops = q.ops(mt.put(m.id)), label = `${m.name} on ${q.t}`; commit(ops.length > 1 ? { t: 'batch', ops, label } : { ...ops[0], label }); toast(ui.in3d ? label : `${label}. It shows in 3D`); }));
+  if ($('mtPick')) $('mtPick').onclick = () => selectIds(Object.values(mt.wornBy(state, m.id)).flat()); $('mtDel').onclick = () => { matSet(m.id, { gone: true }, `Took ${m.name} off the list`); ui.mat = null; renderPanel(); toast(`${m.name} is off the list. What wears it keeps its colour. Undo brings it back`); };
+}
 function wallKind(id, k) { const w = state.walls[id], kindNow = w.kind || 'wall', set = { kind: k === 'wall' ? undefined : k }; if (k === 'guard') { set.height = 42; set.thick = 2; } else if (kindNow === 'guard') { set.height = undefined; set.thick = DEF_T_IN; } if (k === 'glass' && (w.thick ?? DEF_T_IN) > 2) set.thick = 0.5; if (k === 'curtain' && (w.thick ?? DEF_T_IN) < 4) set.thick = 6; if (k === 'wall' && (w.thick ?? DEF_T_IN) < 2) set.thick = DEF_T_IN; commit({ t: 'editWall', id, set, carry: false, label: k === 'wall' ? 'Made a solid wall' : k === 'glass' ? 'Made a glass partition' : 'Made a curtain wall' }); }
 function wireWallExtra(id) {
   const w = state.walls[id]; wireLook(id);
@@ -2264,7 +2306,7 @@ function openExtra(id, kind) {
   const o = kind === 'door' ? state.doors[id] : state.wins[id], F = frame(state.walls[o.wall]), fc = stretchOf(o);
   const a = fc ? (o.s - fc[0]) * CELL_IN : o.s * CELL_IN, b = fc ? (fc[1] - o.s - o.width) * CELL_IN : (F.L - o.s - o.width) * CELL_IN;
   return `<div class="props"><label>From start<input id="oA" type="text" value="${fmtIn(a)}"></label><label>From end<input id="oB" type="text" value="${fmtIn(b)}"></label>
-    ${kind === 'door' ? `<label>Leaf<select id="oGl"><option value="" ${o.glass ? '' : 'selected'}>Solid</option><option value="1" ${o.glass ? 'selected' : ''}>Glass</option></select></label><label>Paint<select id="oPt"><option value="">As drawn</option>${PAINTS.map(([t, c]) => `<option value="${c}" ${c === o.look?.color ? 'selected' : ''}>${t}</option>`).join('')}${o.look?.color && !PAINTS.some(([, c]) => c === o.look.color) ? `<option value="${esc(o.look.color)}" selected>${esc(paintName(o.look.color))}</option>` : ''}</select></label>` : ''}</div>
+    ${kind === 'door' ? `<label>Leaf<select id="oGl"><option value="" ${o.glass ? '' : 'selected'}>Solid</option><option value="1" ${o.glass ? 'selected' : ''}>Glass</option></select></label><label>Paint${paintPick('oPt', o.look?.color, 'As drawn')}</label>` : ''}</div>
     <p class="muted">Measured to the face of the wall or opening each side.</p>
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D: the next free spot on this wall')}${kind === 'door' ? btn('xMir', 'Mirror', 'M: hinge to the other jamb') : ''}${btn('xLock', o.lock ? 'Unlock' : 'Lock', 'L')}${kind === 'door' ? btn('oHide', 'Hide', 'H') : ''}</div>`;
 }
@@ -2280,7 +2322,7 @@ function wireOpenExtra(id, kind) {
   num2($('oA'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[0] : 0) + i / CELL_IN); });
   num2($('oB'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[1] : end) - o.width - i / CELL_IN); });
   if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });
-  if ($('oPt')) $('oPt').onchange = (e) => commit({ t: 'setDoor', id, set: { look: e.target.value ? { color: e.target.value } : undefined }, label: e.target.value ? `Painted a door ${paintName(e.target.value).toLowerCase()}` : 'Took the paint off a door' });
+  onPaint('oPt', o.look?.color, (v) => commit({ t: 'setDoor', id, set: { look: v ? { color: v } : undefined }, label: v ? `${paintName(v)} on a door` : 'Took the paint off a door' }));
   if ($('oHide')) $('oHide').onclick = () => toggleFlag('hide');
   wireCommon();
 }
@@ -2293,11 +2335,11 @@ function multiPanel(el) {
     <div class="props"><label>Move X<input id="mX" type="text" placeholder="0"></label><label>Move Y<input id="mY" type="text" placeholder="0"></label><label>Turn<input id="mR" type="number" step="15" placeholder="90"><em>°</em></label></div>
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D')}${btn('xMir', 'Mirror ↔', 'M')}${btn('xMirY', 'Mirror ↕', 'Shift+M')}</div>
     ${by.furniture.length + by.wall.length >= 3 ? `<div class="row">${btn('xDist', 'Space evenly', 'Equal gaps along the line they spread out on; the two ends stay')}</div>` : ''}
-    <div class="row">${btn('xGrp', g.size ? 'Ungroup' : 'Group', 'Cmd+G · Cmd+Shift+G')}${btn('xLock', ids.every((i) => entity(i).lock) ? 'Unlock' : 'Lock', 'L')}${by.wall.length ? btn('xCon', 'Connected walls', 'Add every wall joined to these') : ''}${btn('xDel', 'Delete')}</div>
+    <div class="row">${btn('xGrp', g.size ? 'Ungroup' : 'Group', 'Cmd+G · Cmd+Shift+G')}${btn('xLock', ids.every((i) => entity(i).lock) ? 'Unlock' : 'Lock', 'L')}${by.wall.length ? btn('xCon', 'Connected walls', 'Add every wall joined to these') : ''}${btn('xMat', 'Material…', 'Put one material on all of them')}${btn('xDel', 'Delete')}</div>
     <p class="hint">Drag any of them to move them all (they snap like a drawing). Type a distance while dragging, then Enter. Shift+click adds or removes; drag on empty floor to box-select (rightward: wholly inside; leftward: touching). Tab cycles overlapping things.</p>`;
   el.querySelectorAll('[data-only]').forEach((b) => (b.onclick = () => selectIds(by[b.dataset.only])));
   const mv = () => { const x = $('mX').value ? lenIn($('mX').value) : 0, y = $('mY').value ? lenIn($('mY').value) : 0; if (x == null || y == null) return toast('Type distances like 4\'6'); if (x || y) run(moveOp(state, ids, x / CELL_IN, y / CELL_IN), false); };
-  num2($('mX'), mv); num2($('mY'), mv);
+  $('xMat').onclick = () => openMaterials(); num2($('mX'), mv); num2($('mY'), mv);
   num2($('mR'), (v) => { const d = parseFloat(v); if (d) run(rotateOp(state, ids, -d), false); });
   $('xMirY').onclick = () => run(mirrorOp(state, ids, 'y'), false);
   if ($('xDist')) $('xDist').onclick = () => run(distributeOp(state, A, ids), false);
@@ -2581,7 +2623,7 @@ const api = {
   whole: (inset, v = view) => { const B = planBox(); if (!B) return false; const x0 = v.ox + B[0] * v.scale, x1 = v.ox + B[2] * v.scale, y0 = v.oy + B[1] * v.scale, y1 = v.oy + B[3] * v.scale, k = v.scale / api.fitted(inset).scale; return x0 > -2 && y0 > -2 && x1 < cv.clientWidth + 2 && y1 < cv.clientHeight + 2 && k > 0.55 && k < 1.6; },
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
   facing: () => { const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(state.walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
-  caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook,
+  caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook, materials: () => mt.list(), newMaterial, matSet, openMaterials,
   ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,

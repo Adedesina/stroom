@@ -1758,10 +1758,10 @@ def cv06(app):
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')
 def x01(app):
     out = []
-    for page in ['tests.html', 'tests-walls.html', 'tests-site.html', 'tests-roofs.html', 'tests-casework.html']:
+    for page in ['tests.html', 'tests-walls.html', 'tests-site.html', 'tests-roofs.html', 'tests-casework.html', 'tests-materials.html']:
         app.p.goto(app.base + page)
-        app.p.wait_for_function('window.__fails !== undefined || window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests', timeout=120000)
-        fails = app.ev('window.__fails ?? (window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests).fails'); n = app.ev('document.querySelectorAll("#out .p").length')
+        app.p.wait_for_function('window.__fails !== undefined || window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests || window.__matTests', timeout=120000)
+        fails = app.ev('window.__fails ?? (window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests || window.__matTests).fails'); n = app.ev('document.querySelectorAll("#out .p").length')
         out.append((page, n, fails))
     ok = all(f == 0 for _, _, f in out)
     return ok, '; '.join(f'{p}: {n} passing lines, {f} failing' for p, n, f in out), None
