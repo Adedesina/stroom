@@ -464,10 +464,10 @@ Clematis armandi 'Snowdrift'|Snowdrift evergreen clematis|vine|three|9|E|dark||s
 Clematis armandi 'Enham Star'|Enham Star evergreen clematis|vine|three|9|E|dark||star|white|3-4|18|8|26|fast|brown|wall screen toxic native-as z7-9
 Clematis armandi 'Little White Charm'|Little White Charm evergreen clematis|vine|three|9|E|dark||star|white|3-4|14|6|20|fast|brown|wall screen toxic native-as z7-9
 Clematis cirrhosa 'Freckles'|Freckles clematis|vine|three|2.5|E|dark||bell|cream|10-2|11|6|15|fast|brown|wall toxic z7-10
-Clematis cirrhosa 'Wisley Cream'|Wisley Cream clematis|vine|three|2.5|E|dark||bell|cream|11-3|10|5|14|fast|brown|wall toxic z7-10
-Clematis cirrhosa 'Jingle Bells'|Jingle Bells Wisley Cream clematis|vine|three|2.5|E|dark||bell|cream|11-3|12|6|16|fast|brown|wall toxic z7-10
-Clematis cirrhosa 'Ourika Valley'|Ourika Valley Wisley Cream clematis|vine|three|2.5|E|dark||bell|cream|11-3|10|5|14|fast|brown|wall toxic z7-10
-Clematis cirrhosa 'Lansdowne Gem'|Lansdowne Gem Wisley Cream clematis|vine|three|2.5|E|dark||bell|crimson|11-3|9|5|13|fast|brown|wall toxic z7-10
+Clematis cirrhosa 'Wisley Cream'|Wisley Cream winter clematis, Wisley Cream clematis|vine|three|2.5|E|dark||bell|cream|11-3|10|5|14|fast|brown|wall toxic z7-10
+Clematis cirrhosa 'Jingle Bells'|Jingle Bells winter clematis, Jingle Bells clematis|vine|three|2.5|E|dark||bell|cream|11-3|12|6|16|fast|brown|wall toxic z7-10
+Clematis cirrhosa 'Ourika Valley'|Ourika Valley winter clematis, Ourika Valley clematis|vine|three|2.5|E|dark||bell|cream|11-3|10|5|14|fast|brown|wall toxic z7-10
+Clematis cirrhosa 'Lansdowne Gem'|Lansdowne Gem winter clematis, Lansdowne Gem clematis|vine|three|2.5|E|dark||bell|crimson|11-3|9|5|13|fast|brown|wall toxic z7-10
 Clematis napaulensis|Nepal clematis|vine|three|4|S|green||bell|cream|12-2|15|7|25|fast|brown|wall toxic native-as z8-10
 Clematis urophylla 'Winter Beauty'|Winter Beauty clematis|vine|three|5|E|dark||bell|white|12-2|9|5|13|medium|brown|wall toxic z8-10
 Clematis finetiana|Finet's clematis|vine|three|7|E|dark||star|white|5-6|12|6|16|medium|brown|wall toxic native-as z8-10
@@ -475,10 +475,10 @@ Clematis meyeniana|Meyen's clematis|vine|three|8|E|dark||star|white|3-5|15|7|23|
 Clematis uncinata|hooked clematis|vine|pinnate|9|E|dark||star|white|6-8|12|6|16|medium|brown|wall toxic native-as z8-10
 Clematis florida|Asian virgin's bower, passion flower clematis|vine|three|4|S|green||star|white|6-9|7|3|10|medium|brown|pot wall toxic native-as z6-9
 Clematis florida 'Sieboldiana'|Sieboldiana clematis, passion flower clematis, Sieboldii, Bicolor clematis|vine|three|4|S|green||star|purple|6-9|7|3|10|medium|brown|pot wall toxic z6-9
-Clematis florida 'Alba Plena'|Alba Plena Sieboldiana clematis, Flore Pleno|vine|three|4|S|green||rose|green|6-9|7|3|10|medium|brown|pot wall toxic z6-9
-Clematis florida 'Evipo006'|Viennetta Sieboldiana clematis, Evipo006|vine|three|4|S|green||star|purple|6-9|6|3|8|medium|brown|pot wall toxic z6-9
-Clematis florida 'Evirida'|Pistachio Sieboldiana clematis, Evirida|vine|three|4|S|green||star|cream|6-9|7|3|10|medium|brown|pot wall toxic z6-9
-Clematis florida 'Evipo020'|Cassis Sieboldiana clematis, Evipo020|vine|three|4|S|green||rose|purple|6-9|7|3|9|medium|brown|pot wall toxic z6-9
+Clematis florida 'Alba Plena'|Alba Plena clematis, Flore Pleno, double passion flower clematis|vine|three|4|S|green||rose|white|6-9|7|3|10|medium|brown|pot wall toxic z6-9
+Clematis florida 'Evipo006'|Viennetta clematis, Evipo006|vine|three|4|S|green||star|purple|6-9|6|3|8|medium|brown|pot wall toxic z6-9
+Clematis florida 'Evirida'|Pistachio clematis, Evirida|vine|three|4|S|green||star|cream|6-9|7|3|10|medium|brown|pot wall toxic z6-9
+Clematis florida 'Evipo020'|Cassis clematis, Evipo020|vine|three|4|S|green||rose|purple|6-9|7|3|9|medium|brown|pot wall toxic z6-9
 Clematis terniflora|sweet autumn clematis, Japanese clematis, sweet autumn virgin's bower, Clematis paniculata of gardens|vine|pinnate|7|D|green||star|white|8-10|20|10|30|fast|brown|wall screen toxic native-as z4-9
 Clematis flammula|fragrant virgin's bower, sweet-scented virgin's bower, maiden's bower|vine|pinnate|6|D|green||star|white|7-10|13|6|17|fast|brown|wall toxic native-eu z6-9
 Clematis × triternata|rubromarginata clematis|vine|pinnate|6|D|green||star|purple|7-9|13|6|17|fast|brown|wall toxic z5-9
@@ -529,7 +529,7 @@ Wisteria brachybotrys 'Showa-beni'|Showa-beni silky wisteria|vine|pinnate|11|D|l
 Wisteria brachybotrys 'Iko-yama-fuji'|Iko-yama-fuji silky wisteria|vine|pinnate|11|D|light|yellow|panicle|violet|5-6|18|12|30|fast|grey|wall toxic native-as z5-9
 Wisteria × formosa|hybrid wisteria, Formosa wisteria|vine|pinnate|12|D|light|yellow|panicle|violet|5-6|20|14|40|fast|grey|wall toxic z5-9
 Wisteria frutescens|American wisteria, Atlantic wisteria|vine|pinnate|9|D|green|yellow|panicle|lavender|5-8|14|8|28|medium|grey|wall toxic native-na z5-9
-Wisteria frutescens 'Amethyst Falls'|Amethyst Falls American wisteria|vine|pinnate|9|D|green|yellow|panicle|lavender|5-8|11|6|18|medium|grey|wall toxic native-na z5-9
+Wisteria frutescens 'Amethyst Falls'|Amethyst Falls American wisteria|vine|pinnate|9|D|green|yellow|panicle|lavender|5-8|12|7|24|medium|grey|wall toxic native-na z5-9
 Wisteria frutescens 'Longwood Purple'|Longwood Purple American wisteria|vine|pinnate|9|D|green|yellow|panicle|purple|5-8|13|8|24|medium|grey|wall toxic native-na z5-9
 Wisteria frutescens 'Nivea'|Nivea American wisteria|vine|pinnate|9|D|green|yellow|panicle|white|5-8|13|8|24|medium|grey|wall toxic native-na z5-9
 Wisteria frutescens 'Alba'|Alba American wisteria|vine|pinnate|9|D|green|yellow|panicle|white|5-8|13|8|24|medium|grey|wall toxic native-na z5-9
@@ -671,8 +671,8 @@ Trachelospermum asiaticum|Asiatic jasmine, Asian star jasmine, Japanese star jas
 Trachelospermum asiaticum 'Pink Air'|Pink Air Asiatic jasmine|vine|oval|1.8|E|dark||star|pink|5-7|8|5|12|medium|brown|wall groundcover toxic native-as z7-10
 Trachelospermum asiaticum 'Ogon Nishiki'|Ogon Nishiki Asiatic jasmine, Goshiki, golden Asiatic jasmine|trail|oval|1.8|E|gold||star|cream|5-7|1|3|3|medium|brown|wall groundcover toxic native-as z7-10
 Trachelospermum asiaticum 'Snow-N-Summer'|Snow-N-Summer Asiatic jasmine, Snow N Summer|trail|oval|1.8|E|pink||star|cream|5-7|1|3|3|medium|brown|wall groundcover toxic native-as z7-10
-Trachelospermum asiaticum 'Theta'|Theta Asiatic jasmine|vine|linear|1.8|E|dark||star|cream|5-7|3|4|6|medium|brown|wall groundcover toxic native-as z7-10
-Trachelospermum asiaticum 'Golden Memories'|Golden Memories Asiatic jasmine|vine|oval|1.8|E|gold||star|cream|5-7|8|5|12|medium|brown|wall groundcover toxic native-as z7-10
+Trachelospermum asiaticum 'Theta'|Theta Asiatic jasmine|vine|linear|2.8|E|dark||star|cream|5-7|8|5|15|medium|brown|wall groundcover toxic native-as z7-10
+Trachelospermum asiaticum 'Golden Memories'|Golden Memories Asiatic jasmine|vine|oval|1.8|E|gold||star|cream|5-7|6.5|3|8|medium|brown|wall groundcover toxic native-as z7-10
 Trachelospermum asiaticum 'Nortex'|Nortex Asiatic jasmine|trail|lance|1.8|E|dark||star|cream|5-7|1|3|3|medium|brown|wall groundcover toxic native-as z7-10
 Thyrsanthella difformis|climbing dogbane, Trachelospermum difforme, thinleaf climbing dogbane|vine|oval|3|D|green||star|yellow|5-7|10|5|15|medium|brown|water wall toxic native-na z6-9
 Lonicera periclymenum|common honeysuckle, woodbine, European honeysuckle|vine|oval|2.5|D|green||trumpet|cream|6-9|13|6|23|fast|brown|wall toxic native-eu z5-9
@@ -707,7 +707,7 @@ Lonicera sempervirens 'Cedar Lane'|Cedar Lane coral honeysuckle|vine|oval|2.5|S|
 Lonicera sempervirens 'Sulphurea'|Sulphurea coral honeysuckle|vine|oval|2.5|S|blue||trumpet|yellow|3-8|10|5|15|medium|brown|wall native-na z4-9
 Lonicera sempervirens 'Leo'|Leo coral honeysuckle|vine|oval|2.5|S|blue||trumpet|red|3-8|9|5|13|medium|brown|wall native-na z4-9
 Lonicera × brownii 'Dropmore Scarlet'|Dropmore Scarlet honeysuckle, scarlet trumpet honeysuckle|vine|oval|2.5|D|blue||trumpet|red|6-10|10|5|14|medium|brown|wall z3-9
-Lonicera × brownii 'Fuchsioides'|Fuchsioides Dropmore Scarlet honeysuckle|vine|oval|2.5|D|blue||trumpet|red|6-10|9|5|13|medium|brown|wall z3-9
+Lonicera × brownii 'Fuchsioides'|Fuchsioides honeysuckle, scarlet trumpet honeysuckle, Brown's honeysuckle|vine|oval|2.5|D|blue||trumpet|red|6-10|9|5|13|medium|brown|wall z3-9
 Lonicera × heckrottii|goldflame honeysuckle, everblooming honeysuckle|vine|oval|2.3|D|blue||trumpet|pink|5-9|11|5|16|medium|brown|wall z5-9
 Lonicera × heckrottii 'Gold Flame'|Gold Flame goldflame honeysuckle, Goldflame honeysuckle, American Beauty|vine|oval|2.3|D|blue||trumpet|magenta|5-9|11|5|16|medium|brown|wall z5-9
 Lonicera × heckrottii 'Pink Lemonade'|Pink Lemonade goldflame honeysuckle|vine|oval|2.3|D|blue||trumpet|pink|5-9|11|5|15|medium|brown|wall z5-9
@@ -718,7 +718,7 @@ Lonicera caprifolium 'Anna Fletcher'|Anna Fletcher Italian honeysuckle|vine|oval
 Lonicera × italica|Italian hybrid honeysuckle, Lonicera × americana of gardens|vine|oval|3|D|green||trumpet|pink|6-8|14|7|23|medium|brown|wall z6-9
 Lonicera × italica 'Sherlite'|Harlequin Italian hybrid honeysuckle, Sherlite|vine|oval|3|D|variegated||trumpet|pink|6-8|9|5|13|medium|brown|wall z6-9
 Lonicera acuminata|Henry's honeysuckle, evergreen climbing honeysuckle, Lonicera henryi|vine|lance|3.5|E|dark||trumpet|orange|6-8|16|8|30|fast|brown|wall screen native-as z5-9
-Lonicera acuminata 'Copper Beauty'|Henry's|vine|lance|3.5|E|bronze||trumpet|orange|6-8|12|6|18|fast|brown|wall screen native-as z5-9
+Lonicera acuminata 'Copper Beauty'|Copper Beauty Henry's honeysuckle|vine|lance|3.5|E|bronze||trumpet|orange|6-8|12|6|18|fast|brown|wall screen native-as z5-9
 Lonicera hildebrandtiana|giant Burmese honeysuckle, giant honeysuckle, Lonicera hildebrandiana|vine|oval|5|E|dark||trumpet|gold|5-8|25|12|60|fast|brown|wall native-as z9-11
 Lonicera similis|Delavay honeysuckle, Lonicera similis var. delavayi, Lonicera delavayi|vine|lance|3|S|green||trumpet|cream|6-8|14|7|25|fast|brown|wall native-as z7-10
 Lonicera ciliosa|orange honeysuckle, western trumpet honeysuckle|vine|oval|3|D|green||trumpet|orange|5-7|11|6|20|medium|brown|wall native-na z4-8
@@ -775,13 +775,13 @@ Campsis radicans 'Atropurpurea'|Atropurpurea trumpet vine|vine|pinnate|10|D|gree
 Campsis radicans 'Jersey Peach'|Jersey Peach trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|apricot|6-9|18|9|30|fast|brown|wall screen toxic native-na z4-9
 Campsis radicans 'Apricot'|Apricot trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|apricot|6-9|12|7|18|fast|brown|wall screen toxic native-na z4-9
 Campsis radicans 'Judy'|Judy trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|yellow|6-9|18|9|30|fast|brown|wall screen toxic native-na z4-9
-Campsis radicans 'Takarazuka Fresa'|Takarazuka Fresa trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|red|6-9|10|7|15|fast|brown|wall screen toxic native-na z4-9
+Campsis × tagliabueana 'Takarazuka Fresa'|Summer Jazz Fire trumpet vine, Takarazuka Fresa|vine|pinnate|10|D|green|yellow|trumpet|red|6-9|8|5|12|fast|brown|wall pot toxic z5-9
 Campsis grandiflora|Chinese trumpet vine, Chinese trumpet creeper, Campsis chinensis|vine|pinnate|10|D|green|yellow|trumpet|orange|7-10|16|8|30|fast|brown|wall native-as z7-10
 Campsis grandiflora 'Morning Calm'|Morning Calm Chinese trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|apricot|7-10|15|8|26|fast|brown|wall native-as z7-10
 Campsis × tagliabueana 'Madame Galen'|Madame Galen trumpet vine, Mme Galen trumpet creeper|vine|pinnate|10|D|green|yellow|trumpet|red|7-9|18|9|33|fast|brown|wall z5-9
-Campsis × tagliabueana 'Kudian'|Indian Summer Madame Galen trumpet vine, Kudian|vine|pinnate|10|D|green|yellow|trumpet|orange|7-9|12|7|18|fast|brown|wall z5-9
-Campsis × tagliabueana 'Huitan'|Summer Jazz Fire Madame Galen trumpet vine, Huitan|vine|pinnate|10|D|green|yellow|trumpet|red|7-9|9|6|12|fast|brown|wall z5-9
-Campsis × tagliabueana 'Chastity'|Chastity Madame Galen trumpet vine, Summer Jazz Gold trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|apricot|7-9|8|6|10|fast|brown|wall z5-9
+Campsis × tagliabueana 'Kudian'|Indian Summer trumpet vine, Kudian|vine|pinnate|10|D|green|yellow|trumpet|orange|7-9|12|7|18|fast|brown|wall z5-9
+Campsis radicans 'Huitan'|Tango trumpet vine, Huitan|vine|pinnate|10|D|green|yellow|trumpet|red|7-9|9|6|12|fast|brown|wall screen pot toxic native-na z4-9
+Campsis × tagliabueana 'Takarazuka Yellow'|Summer Jazz Sunrise Gold trumpet vine, Takarazuka Yellow|vine|pinnate|10|D|green|yellow|trumpet|yellow|7-9|8|6|10|fast|brown|wall z5-9
 Bignonia capreolata|crossvine, cross vine, quartervine, Anisostichus|vine|lance|4.5|S|dark|purple|trumpet|orange|4-6|22|9|50|fast|brown|wall screen native-na z6-9
 Bignonia capreolata 'Tangerine Beauty'|Tangerine Beauty crossvine|vine|lance|4.5|S|dark|purple|trumpet|orange|4-6|20|8|33|fast|brown|wall screen native-na z6-9
 Bignonia capreolata 'Dragon Lady'|Dragon Lady crossvine|vine|lance|4.5|S|dark|purple|trumpet|red|4-6|20|8|33|fast|brown|wall screen native-na z6-9
@@ -795,14 +795,14 @@ Hydrangea hydrangeoides|Japanese hydrangea vine, Schizophragma hydrangeoides, fa
 Hydrangea hydrangeoides 'Moonlight'|Moonlight Japanese hydrangea vine, Schizophragma Moonlight|vine|heart|4.5|D|silver|yellow|flat|white|6-7|18|8|33|slow|brown|wall shade native-as z5-9
 Hydrangea hydrangeoides 'Roseum'|Roseum Japanese hydrangea vine, Schizophragma Roseum|vine|heart|4.5|D|green|yellow|flat|pink|6-7|17|8|33|slow|brown|wall shade native-as z5-9
 Hydrangea hydrangeoides 'Rose Sensation'|Rose Sensation Japanese hydrangea vine, Schizophragma Rose Sensation|vine|heart|4.5|D|green|yellow|flat|pink|6-7|17|8|30|slow|brown|wall shade native-as z5-9
-Hydrangea hydrangeoides 'Flirtation'|Flirtation Japanese hydrangea vine, Minsens|vine|heart|4.5|D|variegated|yellow|flat|white|6-7|13|7|22|slow|brown|wall shade native-as z5-9
+Hydrangea hydrangeoides 'Burst of Light'|Burst of Light Japanese hydrangea vine, Schizophragma Burst of Light|vine|heart|4.5|D|variegated|yellow|flat|white|6-7|5|3|10|slow|brown|wall shade native-as z5-9
 Hydrangea hydrangeoides 'Brookside Littleleaf'|Brookside Littleleaf Japanese hydrangea vine|vine|heart|1.5|D|green|yellow|flat|white|6-7|10|6|16|slow|brown|wall shade native-as z5-9
 Hydrangea ampla|Chinese hydrangea vine, Schizophragma integrifolium|vine|oval|6|D|green|yellow|flat|white|7|20|9|40|slow|brown|wall shade native-as z6-9
 Hydrangea barbara|woodvamp, climbing hydrangea, wood vamp, Decumaria barbara, southeastern hydrangea vine|vine|oval|4|S|dark|yellow|flat|white|5-6|16|7|33|slow|brown|wall shade water native-na z6-9
 Hydrangea barbara 'Vicki'|Vicki woodvamp, Decumaria Vicki|vine|oval|4|S|dark|yellow|flat|white|5-6|16|7|30|slow|brown|wall shade water native-na z6-9
 Passiflora caerulea|blue passionflower, common passion flower, blue crown passion flower, pasionaria|vine|lacemaple|4|S|dark||star|white|6-10|14|7|30|fast|green|wall screen toxic native-sa z7-10
-Passiflora caerulea 'Constance Elliott'|passionflower|vine|lacemaple|4|S|dark||star|white|6-10|14|7|28|fast|green|wall screen toxic native-sa z7-10
-Passiflora caerulea 'Clear Sky'|passionflower|vine|lacemaple|4|S|dark||star|blue|6-10|13|7|25|fast|green|wall screen toxic native-sa z7-10
+Passiflora caerulea 'Constance Elliott'|Constance Elliott blue passionflower|vine|lacemaple|4|S|dark||star|white|6-10|14|7|28|fast|green|wall screen toxic native-sa z7-10
+Passiflora caerulea 'Clear Sky'|Clear Sky blue passionflower|vine|lacemaple|4|S|dark||star|blue|6-10|13|7|25|fast|green|wall screen toxic native-sa z7-10
 Passiflora × violacea|violet passionflower|vine|maple|5|E|green||star|purple|6-10|14|7|25|fast|green|wall pot z8-11
 Passiflora × violacea 'Victoria'|Victoria violet passionflower|vine|maple|5|E|green||star|magenta|6-10|14|7|23|fast|green|wall pot z8-11
 Passiflora 'Amethyst'|Amethyst passionflower, Lavender Lady|vine|maple|5|E|green||star|lavender|6-10|13|7|23|fast|green|wall pot z8-11
@@ -897,7 +897,7 @@ Bougainvillea 'Pixie'|Pixie bougainvillea, Pink Pixie, Smarty Pants|upright|oval
 Bougainvillea 'Pink Pixie'|Pink Pixie bougainvillea|upright|oval|1.2|E|green||flat|pink|1-12|4|2.5|6|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Vera Deep Purple'|Vera Deep Purple bougainvillea|vine|oval|2.7|E|green||flat|purple|1-12|6|5|10|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Vera Purple'|Vera Purple bougainvillea|vine|oval|2.7|E|green||flat|purple|1-12|8|6|14|fast|brown|wall hedge pot z9-12
-Bougainvillea 'Oo-La-La'|Oo-La-La bougainvillea, Ooh La La|sprawl|oval|2.7|E|green||flat|magenta|1-12|1.5|6|2.5|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Oo-La-La'|Oo-La-La bougainvillea, Ooh La La|sprawl|oval|2.7|E|green||flat|magenta|1-12|2|6|3|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Afterglow'|Afterglow bougainvillea|vine|oval|2.7|E|green||flat|apricot|1-12|13|9|23|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Tahitian Dawn'|Tahitian Dawn bougainvillea|vine|oval|2.7|E|green||flat|apricot|1-12|14|10|25|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Juanita Hatten'|Juanita Hatten bougainvillea|vine|oval|2.7|E|striped||flat|crimson|1-12|11|8|18|fast|brown|wall hedge pot z9-12
@@ -921,7 +921,7 @@ Bougainvillea 'Blueberry Ice'|Blueberry Ice bougainvillea|sprawl|oval|2.7|E|vari
 Bougainvillea 'Bambino Miski'|Bambino Miski bougainvillea|bush|oval|2.7|E|green||flat|orange|1-12|4|4|6|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Bambino Arora'|Bambino Arora bougainvillea|bush|oval|2.7|E|green||flat|pink|1-12|4|4|6|fast|brown|wall hedge pot z9-12
 Mandevilla 'Alice du Pont'|Alice du Pont mandevilla|vine|oval|6|E|dark||trumpet|pink|5-10|12|5|20|fast|brown|wall pot toxic z10-12
-Mandevilla 'Red Riding Hood'|dipladenia|vine|oval|2.5|E|dark||trumpet|crimson|5-10|4|3|7|fast|brown|wall pot toxic z10-12
+Mandevilla 'Red Riding Hood'|Red Riding Hood dipladenia|vine|oval|2.5|E|dark||trumpet|crimson|5-10|4|3|7|fast|brown|wall pot toxic z10-12
 Mandevilla 'Janell'|Janell mandevilla|vine|oval|4|E|dark||trumpet|crimson|5-10|10|4|15|fast|brown|wall pot toxic z10-12
 Mandevilla 'Leah'|Leah mandevilla|vine|oval|6|E|dark||trumpet|pink|5-10|12|5|20|fast|brown|wall pot toxic z10-12
 Mandevilla 'Ruby Star'|Ruby Star mandevilla|vine|oval|4|E|dark||trumpet|crimson|5-10|10|4|15|fast|brown|wall pot toxic z10-12
@@ -930,9 +930,9 @@ Mandevilla 'Pink Parfait'|Pink Parfait mandevilla|vine|oval|4|E|dark||rose|pink|
 Mandevilla 'Tango Twirl'|Tango Twirl mandevilla|vine|oval|4|E|dark||rose|pink|5-10|10|4|15|fast|brown|wall pot toxic z10-12
 Mandevilla 'Moonlight Parfait'|Moonlight Parfait mandevilla|vine|oval|4|E|dark||rose|white|5-10|10|4|15|fast|brown|wall pot toxic z10-12
 Mandevilla 'Strawberry Lemonade'|Strawberry Lemonade mandevilla|vine|oval|4|E|striped||trumpet|pink|5-10|7|3|10|fast|brown|wall pot toxic z10-12
-Mandevilla 'Sunparacoho'|dipladenia|vine|oval|2.5|E|dark||trumpet|crimson|5-10|4|2.5|7|fast|brown|wall pot toxic z10-12
-Mandevilla 'Sunmandecrim'|Sun Parasol Giant Crimson mandevilla, Sunmandecrim|vine|oval|5|E|dark||trumpet|crimson|5-10|11|4|15|fast|brown|wall pot toxic z10-12
-Mandevilla 'Sunparapibra'|dipladenia|vine|oval|2.5|E|dark||trumpet|crimson|5-10|3|2.5|5|fast|brown|wall pot toxic z10-12
+Mandevilla 'Sunparacoho'|Sun Parasol Pretty White mandevilla, Sunparacoho dipladenia|vine|oval|2.5|E|dark||trumpet|white|5-10|4|2.5|7|fast|brown|wall pot toxic z10-12
+Mandevilla 'Sunmandecrikin'|Sun Parasol Giant Crimson mandevilla, Sunmandecrikin|vine|oval|5|E|dark||trumpet|crimson|5-10|11|4|15|fast|brown|wall pot toxic z10-12
+Mandevilla 'Sunparapibra'|Sun Parasol Cream Pink mandevilla, Sundaville Cream Pink, Sunparapibra dipladenia|vine|oval|2.5|E|dark||trumpet|pink|5-10|3|2.5|5|fast|brown|wall pot toxic z10-12
 Mandevilla × amabilis|pink allamanda, large mandevilla|vine|oval|6|E|dark||trumpet|pink|5-10|12|5|20|fast|brown|wall pot toxic z10-12
 Mandevilla sanderi|Brazilian jasmine, dipladenia, Dipladenia sanderi|bush|oval|2.5|E|dark||trumpet|pink|1-12|3|2.5|8|medium|brown|pot wall toxic native-sa z10-12
 Mandevilla sanderi 'Rosea'|Rosea Brazilian jasmine|bush|oval|2.5|E|dark||trumpet|pink|1-12|3|2.5|8|medium|brown|pot wall toxic native-sa z10-12
@@ -990,7 +990,7 @@ Solandra grandiflora|showy chalicevine, chalice vine|vine|oval|6|E|green||trumpe
 Solandra longiflora|long-flowered chalice vine|vine|oval|4|E|dark||trumpet|cream|9-3|8|7|15|medium|brown|wall toxic native-na z10-12
 Beaumontia grandiflora|Easter lily vine, herald's trumpet, Nepal trumpet flower|vine|oval|8|E|dark||trumpet|white|3-6|16|12|33|medium|brown|wall toxic native-as z9-12
 Beaumontia murtonii|Thai Easter lily vine|vine|oval|8|E|dark||trumpet|white|1-5|15|11|30|medium|brown|wall toxic native-as z10-12
-Chonemorpha fragrans|frangipani vine, climbing frangipani|vine|round|10|E|dark||star|white|5-10|20|11|60|fast|brown|wall toxic native-as z9-12
+Chonemorpha fragrans|frangipani vine, climbing frangipani|vine|round|8|E|dark||star|white|5-10|20|11|60|fast|brown|wall toxic native-as z9-12
 Strophanthus gratus|climbing oleander, rose allamanda, cream fruit|vine|oval|5|E|dark||trumpet|pink|2-6|12|9|25|medium|brown|wall toxic native-af z10-12
 Strophanthus preussii|tassel vine, corkscrew flower, spider tresses|vine|oval|4|E|green||star|apricot|1-12|9|7|16|medium|brown|wall pot toxic native-af z10-12
 Strophanthus boivinii|corkscrew flower, wood shaving flower|multi|oval|4|D|green||star|orange|3-6|10|7|18|medium|brown|pot toxic native-af z10-12
@@ -999,7 +999,7 @@ Combretum indicum|Rangoon creeper, Chinese honeysuckle, drunken sailor, Quisqual
 Combretum indicum 'Flore Pleno'|double Rangoon creeper, Quisqualis indica 'Flore Pleno'|vine|oval|5|S|green||rose|red|4-11|14|8|25|fast|brown|wall screen z10-12
 Combretum fruticosum|orange flame vine, monkey brush vine, chameleon vine|vine|oval|4|S|green||brush|orange|8-2|14|10|30|fast|brown|wall native-na native-sa z10-12
 Combretum grandiflorum|showy combretum, burning bush vine|vine|oval|5|E|green||brush|red|10-4|12|9|20|medium|brown|wall native-af z10-12
-Combretum constrictum|powderpuff combretum, thailand powder puff|bush|oval|3|E|dark||brush|red|3-11|5|5|9|medium|brown|pot hedge native-af z10-12
+Combretum constrictum|powderpuff combretum, thailand powder puff|bush|oval|3|E|dark||brush|red|3-11|7|6|13|medium|brown|pot hedge native-af z10-12
 Combretum rotundifolium|monkey brush|vine|round|4|S|green||brush|orange|10-3|12|9|30|fast|brown|wall native-sa z10-12
 Antigonon leptopus|coral vine, Mexican creeper, chain of love, queen's wreath, corallita, cadena de amor|vine|heart|4|D|light||panicle|pink|6-11|18|9|40|fast|green|wall screen native-na z8-12
 Antigonon leptopus 'Album'|Album coral vine|vine|heart|4|D|light||panicle|white|6-11|14|8|30|fast|green|wall screen native-na z8-12
@@ -1012,16 +1012,16 @@ Mucuna sloanei|horseeye bean, ox-eye bean|vine|three|9|E|green||panicle|yellow|9
 Canavalia rosea|beach bean, bay bean, seaside jack bean, Canavalia maritima|trail|three|7|E|green||pea|magenta|1-12|0.7|12|1.2|fast||groundcover native-na native-sa native-af native-as native-au z10-12
 Clitoria mariana|Atlantic pigeonwings, butterfly pea|leafy|three|4|D|green||pea|lavender|6-8|1.5|1.8|3|||native-na z5-9
 Centrosema virginianum|spurred butterfly pea, climbing butterfly pea|vine|three|3.5|D|green||pea|lavender|6-9|4|3|6|medium|green|native-na native-sa z6-11
-Cardiospermum halicacabum|love in a puff, balloon vine, heart pea|vine|twice|4|D|light||star|white|6-9|8|4|11|||wall pot z9-11
+Cardiospermum halicacabum|love in a puff, balloon vine, heart pea|vine|twice|4|D|light||star|white|6-9|8|4|11|||wall pot native-na native-sa z9-11
 Cardiospermum grandiflorum|showy balloon vine, heart seed|vine|twice|6|E|green||star|white|6-11|15|9|30|fast|green|native-sa native-af z9-12
 Cobaea scandens|cup and saucer vine, cathedral bells, monastery bells, Mexican ivy|vine|pinnate|6|D|green||bell|purple|7-10|14|6|22|fast|green|wall screen pot native-na z9-11
-Cobaea scandens 'Alba'|vine|vine|pinnate|6|D|green||bell|white|7-10|14|6|22|fast|green|wall screen pot native-na z9-11
+Cobaea scandens 'Alba'|Alba cup and saucer vine|vine|pinnate|6|D|green||bell|white|7-10|14|6|22|fast|green|wall screen pot native-na z9-11
 Cobaea pringlei|white cobaea, Pringle's cobaea|vine|pinnate|6|D|green||bell|white|8-10|14|7|20|fast|green|wall native-na z8-10
 Rhodochiton atrosanguineus|purple bell vine, black man's willy, Rhodochiton volubilis|vine|heart|3|D|green||bell|purple|6-10|8|3|10|fast|green|wall pot native-na z10-11
 Eccremocarpus scaber|Chilean glory flower, glory vine, Chilean glory vine|vine|twice|4|S|green||trumpet|orange|6-10|9|4|13|fast|green|wall pot native-sa z8-11
-Eccremocarpus scaber 'Tresco Cream'|glory|vine|twice|4|S|green||trumpet|cream|6-10|9|4|12|fast|green|wall pot native-sa z8-11
-Eccremocarpus scaber 'Tresco Crimson'|glory|vine|twice|4|S|green||trumpet|crimson|6-10|9|4|12|fast|green|wall pot native-sa z8-11
-Eccremocarpus scaber 'Roseus'|glory|vine|twice|4|S|green||trumpet|rose|6-10|9|4|12|fast|green|wall pot native-sa z8-11
+Eccremocarpus scaber 'Tresco Cream'|Tresco Cream Chilean glory flower|vine|twice|4|S|green||trumpet|cream|6-10|9|4|12|fast|green|wall pot native-sa z8-11
+Eccremocarpus scaber 'Tresco Crimson'|Tresco Crimson Chilean glory flower|vine|twice|4|S|green||trumpet|crimson|6-10|9|4|12|fast|green|wall pot native-sa z8-11
+Eccremocarpus scaber 'Roseus'|Roseus Chilean glory flower|vine|twice|4|S|green||trumpet|rose|6-10|9|4|12|fast|green|wall pot native-sa z8-11
 Maurandya scandens|trailing snapdragon, creeping snapdragon, Asarina scandens, climbing snapdragon|vine|arrow|2|D|light||trumpet|lavender|6-10|6|3|9|fast|green|wall pot native-na z9-11
 Maurandella antirrhiniflora|snapdragon vine, roving sailor, little snapdragon vine, Maurandya antirrhiniflora|vine|arrow|1|D|green||lip|violet|5-10|5|3|8|fast|green|wall pot native-na z7-10
 Lophospermum erubescens|creeping gloxinia, Mexican twist, Asarina erubescens|vine|heart|3|E|grey||trumpet|rose|6-10|7|4|11|fast|green|wall pot native-na z9-11
@@ -1031,7 +1031,7 @@ Lophospermum scandens 'Compact Red'|Compact Red climbing foxglove|vine|heart|3|E
 Epixiphium wislizeni|balloonbush, sand snapdragon vine|vine|arrow|1.5|D|green||trumpet|lavender|4-9|5|3|8|fast|green|native-na z8-10
 Araujia sericifera|cruel vine, moth plant, bladder flower|vine|oval|4|E|grey||trumpet|white|6-10|15|8|30|fast|green|toxic native-sa z9-11
 Pseudogynoxys chenopodioides|Mexican flame vine, orangeglow vine, Senecio confusus|vine|toothed|3|E|green||daisy|orange|1-12|9|6|15|fast|green|wall pot native-na native-sa z9-11
-Pseudogynoxys chenopodioides 'Sao Paulo'|flame|vine|toothed|3|E|green||daisy|red|1-12|9|6|13|fast|green|wall pot native-na native-sa z9-11
+Pseudogynoxys chenopodioides 'Sao Paulo'|Sao Paulo Mexican flame vine|vine|toothed|3|E|green||daisy|red|1-12|9|6|13|fast|green|wall pot native-na native-sa z9-11
 Delairea odorata|German ivy, Cape ivy, parlour ivy, Senecio mikanioides|vine|maple|3|E|light||daisy|yellow|11-2|9|6|20|fast|green|toxic native-af z9-11
 Mikania scandens|climbing hempvine, hemp vine, climbing hempweed|vine|heart|3|D|green||head|pink|7-10|9|6|15|fast|green|water native-na z6-10
 Mutisia decurrens|climbing gazania|vine|linear|3.5|E|green||daisy|orange|6-9|6|4|10|medium|green|wall native-sa z8-10
@@ -1039,14 +1039,14 @@ Mutisia ilicifolia|holly-leaved mutisia|vine|holly|2|E|dark||daisy|pink|6-10|8|4
 Mutisia oligodon|Chilean mutisia|vine|toothed|1.5|E|green||daisy|pink|7-10|3|3|5|medium|green|wall native-sa z8-10
 Mutisia spinosa|spiny mutisia, Chilean climbing daisy|vine|holly|2|E|green||daisy|pink|6-10|10|5|18|medium|green|wall native-sa z8-10
 Congea tomentosa|shower orchid, woolly congea, wooly congea, shower of orchid|vine|oval|6|E|light||panicle|lavender|1-5|14|12|28|fast|brown|wall cutflower native-as z10-12
-Petrea volubilis 'Albiflora'|queen's|vine|oval|6|S|green||panicle|white|2-8|13|8|25|medium|pale|wall native-na native-sa z10-12
+Petrea volubilis 'Albiflora'|Albiflora queen's wreath, white sandpaper vine|vine|oval|6|S|green||panicle|white|2-8|13|8|25|medium|pale|wall native-na native-sa z10-12
 Clerodendrum thomsoniae|bleeding heart vine, glory bower, bagflower, bleeding glorybower|vine|oval|5|E|dark||panicle|white|4-10|8|5|14|medium|brown|wall indoor pot shade native-af z10-12
 Clerodendrum thomsoniae 'Variegatum'|Variegatum bleeding heart vine|vine|oval|5|E|variegated||panicle|white|4-10|7|4|11|medium|brown|wall indoor pot shade native-af z10-12
 Clerodendrum thomsoniae 'Delectum'|Delectum bleeding heart vine|vine|oval|5|E|dark||panicle|magenta|4-10|8|5|14|medium|brown|wall indoor pot shade native-af z10-12
 Clerodendrum splendens|flaming glorybower, scarlet clerodendrum|vine|oval|5|E|dark||panicle|red|10-4|10|7|18|medium|brown|wall native-af z10-12
 Clerodendrum × speciosum|Java glory vine, red bleeding heart vine, glory bean|vine|oval|6|E|dark||panicle|red|4-10|9|6|16|medium|brown|wall pot z10-12
 Holmskioldia sanguinea|Chinese hat plant, cup and saucer plant, mandarin's hat, parasol flower|arch|oval|3|E|green||panicle|orange|9-3|7|7|14|fast|brown|hedge native-as z9-12
-Holmskioldia sanguinea 'Aurea'|hat|arch|oval|3|E|green||panicle|yellow|9-3|7|7|12|fast|brown|hedge native-as z9-12
+Holmskioldia sanguinea 'Aurea'|Aurea Chinese hat plant|arch|oval|3|E|green||panicle|yellow|9-3|7|7|12|fast|brown|hedge native-as z9-12
 Dregea sinensis|Chinese dregea, Wattakaka sinensis, wattakaka|vine|heart|4|D|green||star|white|6-8|9|5|13|medium|brown|wall native-as z8-10
 Cryptostegia grandiflora|rubber vine, purple allamanda|vine|oval|3.5|E|dark||trumpet|lavender|4-10|13|9|28|fast|brown|toxic native-af z10-12
 Cryptostegia madagascariensis|Madagascar rubber vine, purple rubber vine|vine|oval|3|E|dark||trumpet|magenta|4-10|11|8|20|fast|brown|wall toxic native-af z10-12
@@ -1090,7 +1090,7 @@ Ipomoea purpurea 'Dacapo Light Blue'|Dacapo Light Blue common morning glory|vine
 Ipomoea purpurea 'President Tyler'|President Tyler common morning glory|vine|heart|4|D|green||trumpet|purple|6-10|8|3|10|||wall screen toxic native-na z9-11
 Ipomoea purpurea 'Sunrise Serenade'|Sunrise Serenade common morning glory|vine|heart|4|D|green||rose|crimson|6-10|8|3|10|||wall screen toxic native-na z9-11
 Ipomoea purpurea 'Feringa'|Feringa common morning glory|vine|heart|4|D|green||trumpet|white|6-10|8|3|10|||wall screen toxic native-na z9-11
-Ipomoea nil|Japanese morning glory, picotee morning glory, asagao, blue morning glory|vine|fig|4|D|green||trumpet|blue|6-10|7|3|10|||wall pot toxic z9-11
+Ipomoea nil|Japanese morning glory, picotee morning glory, asagao, blue morning glory|vine|fig|4|D|green||trumpet|blue|6-10|7|3|10|||wall pot toxic native-na native-sa z9-11
 Ipomoea nil 'Chocolate'|Chocolate Japanese morning glory|vine|fig|4|D|green||trumpet|brown|6-10|7|3|9|||wall pot toxic z9-11
 Ipomoea nil 'Early Call'|Early Call Japanese morning glory|vine|fig|4|D|green||trumpet|mixed|6-10|7|3|9|||wall pot toxic z9-11
 Ipomoea nil 'Akatsuki-no-umi'|Akatsuki-no-umi Japanese morning glory, Dawn Sea|vine|fig|4|D|green||trumpet|blue|6-10|6|3|8|||wall pot toxic z9-11
@@ -1101,11 +1101,11 @@ Ipomoea nil 'Tie Dye'|Tie Dye Japanese morning glory|vine|fig|4|D|green||trumpet
 Ipomoea nil 'Kikyo-zaki'|Kikyo-zaki Japanese morning glory, Balloon morning glory|vine|fig|4|D|green||trumpet|purple|6-10|6|3|8|||wall pot toxic z9-11
 Ipomoea alba|moonflower, moon vine, tropical white morning glory, bona nox|vine|heart|6|D|green||trumpet|white|7-10|13|5|25|||wall screen toxic native-na native-sa z9-12
 Ipomoea quamoclit|cypress vine, star glory, cardinal creeper, hummingbird vine|vine|cut|3|D|green||star|red|6-10|9|3|15|||wall toxic native-na native-sa z9-12
-Ipomoea quamoclit 'Alba'|vine|vine|cut|3|D|green||star|white|6-10|8|3|13|||wall toxic native-na native-sa z9-12
+Ipomoea quamoclit 'Alba'|Alba cypress vine|vine|cut|3|D|green||star|white|6-10|8|3|13|||wall toxic native-na native-sa z9-12
 Ipomoea × multifida|cardinal climber, Ipomoea × sloteri|vine|lacemaple|3|D|green||star|red|6-10|9|3|14|||wall toxic z9-11
 Ipomoea lobata|Spanish flag, firecracker vine, exotic love vine, Mina lobata|vine|fig|4|D|green||spike|orange|7-10|8|3|14|||wall screen native-na z9-11
-Ipomoea lobata 'Jungle Queen'|Spanish|vine|fig|4|D|green||spike|red|7-10|7|3|10|||wall screen native-na z9-11
-Ipomoea lobata 'Citronella'|Spanish|vine|fig|4|D|green||spike|yellow|7-10|7|3|10|||wall screen native-na z9-11
+Ipomoea lobata 'Jungle Queen'|Jungle Queen Spanish flag|vine|fig|4|D|green||spike|red|7-10|7|3|10|||wall screen native-na z9-11
+Ipomoea lobata 'Citronella'|Citronella Spanish flag|vine|fig|4|D|green||spike|yellow|7-10|7|3|10|||wall screen native-na z9-11
 Ipomoea hederifolia|scarlet morning glory, scarlet creeper, ivy-leaf morning glory|vine|heart|3.5|D|green||trumpet|red|7-12|8|3|12|||toxic native-na native-sa z9-12
 Ipomoea hederacea 'Roman Candy'|Roman Candy ivy-leaved morning glory|vine|fig|3.5|D|variegated||trumpet|crimson|7-10|5|2.5|7|||toxic native-na z8-11
 Ipomoea indica|blue dawn flower, oceanblue morning glory, perennial morning glory, Ipomoea learii|vine|fig|5|E|green||trumpet|blue|1-12|16|10|33|fast|green|wall screen toxic native-na native-sa z9-12
@@ -1186,10 +1186,10 @@ Lathyrus odoratus 'Pink Cupid'|Pink Cupid sweet pea|trail|pinnate|3|D|green||pea
 Lathyrus odoratus 'Bijou'|Bijou sweet pea|leafy|pinnate|3|D|green||pea|mixed|5-8|1.3|1.2|1.5|||cutflower pot toxic z2-11
 Lathyrus odoratus 'Knee High'|Knee High sweet pea|leafy|pinnate|3|D|green||pea|mixed|5-8|2.5|1.5|3|||cutflower wall pot toxic z2-11
 Lathyrus odoratus 'Little Sweetheart'|Little Sweetheart sweet pea|leafy|pinnate|3|D|green||pea|mixed|5-8|0.8|0.8|1|||cutflower pot toxic z2-11
-Lathyrus latifolius 'Rosa Perle'|perennial|vine|lance|4|D|blue||pea|pink|6-9|6|3|8|medium|green|wall cutflower toxic native-eu z4-9
-Lathyrus latifolius 'Red Pearl'|perennial|vine|lance|4|D|blue||pea|crimson|6-9|6|3|8|medium|green|wall cutflower toxic native-eu z4-9
+Lathyrus latifolius 'Rosa Perle'|Rosa Perle perennial pea, everlasting pea|vine|lance|4|D|blue||pea|pink|6-9|6|3|8|medium|green|wall cutflower toxic native-eu z4-9
+Lathyrus latifolius 'Red Pearl'|Red Pearl perennial pea, everlasting pea|vine|lance|4|D|blue||pea|crimson|6-9|6|3|8|medium|green|wall cutflower toxic native-eu z4-9
 Lathyrus chloranthus|yellow sweet pea, green-flowered pea|vine|three|2.5|D|green||pea|green|6-8|5|1.5|6|||cutflower wall native-as z2-11
-Lathyrus sativus 'Azureus'|chickling|vine|linear|4|D|green||pea|blue|5-8|2.5|1|3|||edible toxic native-as z2-11
+Lathyrus sativus 'Azureus'|Azureus chickling pea, blue sweet pea|vine|linear|4|D|green||pea|blue|5-8|2.5|1|3|||edible toxic native-as z2-11
 Lathyrus tingitanus|Tangier pea|vine|lance|3|D|blue||pea|magenta|5-7|6|2|7|||wall native-af native-eu z8-10
 Lathyrus nervosus|Lord Anson's blue pea, Lord Anson's pea|vine|three|2.5|D|blue||pea|blue|6-8|4|1.5|5|||wall native-sa z8-10
 Lathyrus aphaca|yellow vetchling|vine|arrow|1|D|blue||pea|yellow|5-8|2|1|3|||native-eu z6-9
@@ -1229,7 +1229,7 @@ Tropaeolum tricolor|three-coloured Indian cress, tricolour nasturtium, Tropaeolu
 Tropaeolum minus|dwarf nasturtium, bush nasturtium|mound|shield|2|D|green||trumpet|orange|6-10|0.8|1.2|1|||edible pot groundcover native-sa z9-11
 Tropaeolum azureum|blue nasturtium|vine|hand|1|D|green||star|blue|2-5|3.5|1.5|5|medium|green|pot native-sa z9-10
 Humulus lupulus 'Golding'|Golding hop|vine|maple|4.5|D|green||catkin|green|7-9|13|4.5|17|fast|green|wall edible z4-8
-Humulus lupulus 'Hallertau'|hop|vine|maple|4.5|D|green||catkin|green|7-9|13|4.5|17|fast|green|wall edible z4-8
+Humulus lupulus 'Hallertau'|Hallertau hop|vine|maple|4.5|D|green||catkin|green|7-9|13|4.5|17|fast|green|wall edible z4-8
 Humulus lupulus 'Prima Donna'|Prima Donna hop, dwarf hop, First Gold|vine|maple|4.5|D|green||catkin|green|7-9|7|3|9|fast|green|wall edible z4-8
 Humulus lupulus 'Golden Tassels'|Golden Tassels hop|vine|maple|4.5|D|gold||catkin|green|7-9|8|4|12|fast|green|wall edible z4-8
 Humulus lupulus 'Challenger'|Challenger hop|vine|maple|4.5|D|green||catkin|green|7-9|15|5|20|fast|green|wall edible z4-8
@@ -1249,7 +1249,7 @@ Hoya wayetii 'Variegata'|Variegata Wayet's hoya|trail|lance|3|E|variegated||ball
 Hoya macrophylla 'Variegata'|Variegata large-leaf hoya|vine|oval|8|E|variegated||ball|cream|5-9|5|2.5|10|medium|green|indoor pot native-as z11-12
 Hoya shepherdii|string bean hoya, green bean hoya|trail|linear|5|E|green||ball|cream|6-9|2|1.5|5|medium||indoor pot native-as z10-12
 Philodendron erubescens 'Burgundy'|Burgundy blushing philodendron|vine|arrow|11|E|bronze|||||5|3|15|medium|red|indoor pot shade toxic native-sa z10-12
-Philodendron pedatum 'Florida'|philodendron|vine|oak|11|E|green|||||5|2.5|13|medium|green|indoor pot shade toxic native-sa z10-12
+Philodendron pedatum 'Florida'|Florida philodendron, Philodendron Florida|vine|oak|11|E|green|||||5|2.5|13|medium|green|indoor pot shade toxic native-sa z10-12
 Cissus trifoliata|sorrelvine, possum grape, marine ivy, marinevine|vine|three|2|S|green||flat|green|5-9|12|7|30|fast|brown|wall toxic native-na z7-11
 Causonis japonica|bushkiller, Japanese cayratia, Cayratia japonica|vine|hand|6|D|green||flat|orange|7-9|12|7|20|fast|green|native-as native-au z6-10
 Causonis trifolia|fox grape, three-leaf cayratia, Cayratia trifolia|vine|three|3|D|green||flat|green|6-9|10|6|20|fast|green|medicinal native-as native-au z9-12
@@ -1278,8 +1278,8 @@ Kadsura japonica 'Fukurin'|Fukurin Japanese kadsura|vine|lance|3.5|E|variegated|
 Menispermum dauricum|Asian moonseed, Dahurian moonseed|vine|maple|4|D|green|yellow||||9|5|13|fast|green|shade toxic medicinal native-as z4-8
 Nephroia carolina|Carolina snailseed, Cocculus carolinus, coralbeads, red-berried moonseed|vine|heart|3.5|D|green|yellow||||10|5|18|fast|green|wall toxic native-na z6-10
 Celastrus orbiculatus|Oriental bittersweet, Asian bittersweet, staff vine|vine|round|3.5|D|green|yellow||||24|11|60|fast|brown|wall cutflower toxic native-as z4-8
-Celastrus orbiculatus 'Diana'|bittersweet|vine|round|3.5|D|green|yellow||||20|10|33|fast|brown|wall cutflower toxic native-as z4-8
-Celastrus orbiculatus 'Hercules'|bittersweet|vine|round|3.5|D|green|yellow||||20|10|33|fast|brown|wall cutflower toxic native-as z4-8
+Celastrus orbiculatus 'Diana'|Diana Oriental bittersweet|vine|round|3.5|D|green|yellow||||20|10|33|fast|brown|wall cutflower toxic native-as z4-8
+Celastrus orbiculatus 'Hercules'|Hercules Oriental bittersweet|vine|round|3.5|D|green|yellow||||20|10|33|fast|brown|wall cutflower toxic native-as z4-8
 Celastrus scandens|American bittersweet, bittersweet, staff vine|vine|oval|3.5|D|green|yellow||||15|8|25|fast|brown|wall cutflower toxic native-na z3-8
 Celastrus scandens 'Bailumn'|Autumn Revolution American bittersweet, Bailumn|vine|oval|3.5|D|green|yellow||||13|7|20|fast|brown|wall cutflower toxic native-na z3-8
 Celastrus scandens 'Sweet Tangerine'|Sweet Tangerine American bittersweet|vine|oval|3.5|D|green|yellow||||14|7|20|fast|brown|wall cutflower toxic native-na z3-8
@@ -1301,7 +1301,7 @@ Solanum crispum 'Glasnevin'|Glasnevin Chilean potato tree|vine|oval|3|S|dark||st
 Solanum laxum|potato vine, jasmine nightshade, white potato vine, Solanum jasminoides|vine|lance|2.5|S|dark||star|white|6-10|14|8|25|fast|green|wall screen toxic native-sa z8-11
 Solanum laxum 'Album'|Album potato vine|vine|lance|2.5|S|dark||star|white|6-10|14|8|25|fast|green|wall screen toxic native-sa z8-11
 Solanum laxum 'Album Variegatum'|Album Variegatum potato vine|vine|lance|2.5|S|variegated||star|white|6-10|11|7|18|fast|green|wall screen toxic native-sa z8-11
-Solanum laxum 'Creche Ar Pape'|potato|vine|lance|2.5|S|dark||star|lavender|6-10|13|7|20|fast|green|wall screen toxic native-sa z8-11
+Solanum laxum 'Creche Ar Pape'|Creche Ar Pape potato vine|vine|lance|2.5|S|dark||star|lavender|6-10|13|7|20|fast|green|wall screen toxic native-sa z8-11
 Solanum dulcamara|bittersweet nightshade, woody nightshade, bittersweet|vine|oval|3|D|green||star|purple|5-9|7|4|13|fast|brown|water medicinal toxic native-eu native-as z4-8
 Solanum dulcamara 'Variegatum'|Variegatum bittersweet nightshade|vine|oval|3|D|variegated||star|purple|5-9|6|4|10|fast|brown|water medicinal toxic native-eu native-as z4-8
 Solanum wendlandii|giant potato creeper, paradise flower, Costa Rican nightshade, divorce vine|vine|pinnate|8|E|green||flat|lavender|5-10|15|9|22|fast|green|wall toxic native-na z10-12
@@ -1316,7 +1316,7 @@ Gonolobus suberosus|angularfruit milkvine, angle-pod|vine|heart|4|D|green||star|
 Matelea reticulata|pearl milkweed vine, green milkweed vine|vine|heart|3.5|D|green||star|green|4-10|7|3|12|medium|green|native-na z7-10
 Cynanchum laeve|honeyvine, honeyvine milkweed, sandvine, blue vine|vine|heart|4|D|green||ball|white|7-9|9|4|14|fast|green|native-na z5-9
 Echinocystis lobata|wild cucumber, balsam apple, prickly cucumber|vine|maple|5|D|light||panicle|white|7-9|13|6|22|||water native-na z3-8
-Passiflora incarnata 'Alba'|maypop|vine|fig|5|D|green||star|white|6-9|12|7|20|fast|green|wall edible medicinal native-na z6-9
+Passiflora incarnata 'Alba'|Alba maypop, white passionflower|vine|fig|5|D|green||star|white|6-9|12|7|20|fast|green|wall edible medicinal native-na z6-9
 Smilax rotundifolia|common greenbrier, roundleaf greenbrier, catbrier|vine|round|3|D|green|yellow||||11|7|20|fast|green|edible native-na z4-9
 Smilax maritima|Jackson vine, Smilax smallii, lanceleaf greenbrier, Small's greenbrier, southern smilax|vine|lance|3|E|dark|||||15|7|30|medium|green|wall cutflower native-na z7-9
 Smilax laurifolia|laurel greenbrier, bamboo vine, blaspheme vine|vine|lance|4.5|E|dark|||||14|7|35|medium|green|water native-na z7-9
@@ -1348,8 +1348,8 @@ Camoensia scandens|camoensia, giant camoensia|vine|three|8|E|dark||pea|white|5-9
 Abrus precatorius|rosary pea, crab's eye, jequirity, precatory bean, gidee gidee|vine|feathery|3|D|green||pea|lavender|6-10|8|5|18|fast|brown|toxic native-as native-au native-af z9-12
 Derris elliptica|derris, tuba root|vine|pinnate|12|E|green||pea|pink|1-12|15|10|35|fast|brown|toxic native-as z10-12
 Deguelia scandens|jewel vine, Derris scandens, hog creeper|vine|pinnate|6|E|dark||pea|white|6-8|15|10|35|fast|brown|wall native-as native-au z10-12
-Entada gigas|sea heart, monkey ladder, monkey vine|vine|twice|8|E|green||spike|cream|3-7|30|15|150|fast|brown|native-na native-sa native-af z10-12
-Entada phaseoloides|matchbox bean, box bean, St Thomas bean|vine|twice|8|E|green||spike|cream|3-9|30|15|130|fast|brown|native-as native-au z10-12
+Entada gigas|sea heart, monkey ladder, monkey vine|vine|twice|8|E|green||spike|cream|3-7|30|15|100|fast|brown|native-na native-sa native-af z10-12
+Entada phaseoloides|matchbox bean, box bean, St Thomas bean|vine|twice|8|E|green||spike|cream|3-9|30|15|100|fast|brown|native-as native-au z10-12
 Guilandina bonduc|grey nicker, nickernut, yellow nicker, fever nut, Caesalpinia bonduc|sprawl|twice|18|E|green||spike|yellow|1-12|7|11|18|fast|brown|medicinal native-na native-af native-as native-au z10-12
 Biancaea decapetala|cat's claw, Mysore thorn, Mauritius thorn, Caesalpinia decapetala, jaketsuibara|sprawl|twice|12|S|green||spike|yellow|3-6|10|13|22|fast|brown|hedge native-as z8-11
 Pattalias palustris|gulf coast swallow-wort, swallowwort, Cynanchum angustifolium, Seutera angustifolia|vine|linear|2|D|green||ball|white|5-10|4|3|8|medium|green|water native-na z8-11
@@ -1361,8 +1361,8 @@ Xerosicyos danguyi|silver dollar vine, penny plant, silver dollar plant|vine|rou
 Senecio angulatus|creeping groundsel, Cape ivy, climbing groundsel|vine|maple|1.8|E|dark||daisy|yellow|9-3|5|5|10|fast|green|wall native-af z9-11
 Congea griffithiana|pink shower orchid, congea|vine|oval|6|E|light||panicle|pink|12-4|13|11|25|fast|brown|wall native-as z10-12
 Phanera yunnanensis|Yunnan orchid vine, Bauhinia yunnanensis|vine|fan|1.5|D|blue||star|pink|6-9|14|9|28|fast|brown|wall native-as z8-11
-Pandorea jasminoides 'Alba'|bower|vine|pinnate|5|E|dark||trumpet|white|4-10|12|7|20|fast|brown|wall pot native-au z9-11
-Pandorea pandorana 'Snowbells'|wonga|vine|pinnate|5|E|dark||trumpet|white|8-11|14|9|26|fast|brown|wall screen native-au z9-11
+Pandorea jasminoides 'Alba'|Alba bower vine, white bower of beauty|vine|pinnate|5|E|dark||trumpet|white|4-10|12|7|20|fast|brown|wall pot native-au z9-11
+Pandorea pandorana 'Snowbells'|Snowbells wonga wonga vine|vine|pinnate|5|E|dark||trumpet|white|8-11|14|9|26|fast|brown|wall screen native-au z9-11
 Bougainvillea peruviana|Peruvian bougainvillea|vine|oval|3|E|green||flat|pink|1-12|13|10|23|fast|brown|wall native-sa z10-12
 Bougainvillea spinosa|spiny bougainvillea|bush|linear|0.8|S|grey||flat|cream|1-12|5|5|9|medium|grey|native-sa z9-11
 Agapetes serpens|flame heath, Himalayan lantern|arch|lance|0.8|E|dark||bell|red|1-5|3|4|6|slow|brown|indoor pot native-as z9-11
@@ -1588,8 +1588,8 @@ Nymphaea alba|European white water lily, white water lily, nenuphar|float|pad|10
 Nymphaea candida|dwarf white water lily, northern white water lily|float|pad|8|D|green||cup|white|6-8|0.35|4|0.5|medium||water native-eu native-as z3-8
 Nymphaea odorata|fragrant water lily, American white water lily, pond lily, beaver root|float|pad|8|D|green||cup|white|6-9|0.35|5|0.5|medium||water native-na z3-11
 Nymphaea odorata subsp. tuberosa|tuberous water lily, magnolia water lily, Nymphaea tuberosa|float|pad|10|D|green||cup|white|6-9|0.35|6|0.5|fast||water native-na z3-9
-Nymphaea odorata subsp. tuberosa 'Richardsonii'|tuberous|float|pad|10|D|green||rose|white|6-9|0.35|6|0.5|fast||water native-na z3-9
-Nymphaea odorata subsp. tuberosa 'Rosea'|tuberous|float|pad|10|D|green||cup|pink|6-9|0.35|6|0.5|fast||water native-na z3-9
+Nymphaea odorata subsp. tuberosa 'Richardsonii'|Richardsonii tuberous water lily|float|pad|10|D|green||rose|white|6-9|0.35|6|0.5|fast||water native-na z3-9
+Nymphaea odorata subsp. tuberosa 'Rosea'|Rosea tuberous water lily|float|pad|10|D|green||cup|pink|6-9|0.35|6|0.5|fast||water native-na z3-9
 Nymphaea tetragona|pygmy water lily, small white water lily|float|pad|3|D|green||star|white|6-9|0.2|1.8|0.3|slow||water pot native-as native-na native-eu z3-8
 Nymphaea leibergii|dwarf water lily, Leiberg's water lily|float|pad|4|D|green||star|white|6-8|0.2|2.5|0.3|slow||water native-na z2-6
 Nymphaea mexicana|yellow water lily, Mexican water lily, banana water lily|float|pad|6|D|striped||star|yellow|5-10|0.4|4|0.5|fast||water native-na z8-11
@@ -1716,7 +1716,7 @@ Nymphaea thermarum|pygmy Rwandan water lily, thermal lily|float|pad|1.2|D|light|
 Nymphaea dimorpha|dwarf Madagascar water lily, Nymphaea minuta|float|pad|2.5|D|green||star|white|1-12|0.2|1.5|0.3|medium||water pot native-af z10-12
 Victoria amazonica|giant water lily, Amazon water lily, Victoria water lily, royal water lily|float|pad|75|D|green||rose|white|6-10|0.7|18|1|fast||water native-sa z10-12
 Victoria cruziana|Santa Cruz water lily, irupé, yacare yrupe, Paraná water lily|float|pad|56|D|green||rose|white|6-10|0.8|14|1|fast||water native-sa z10-12
-Victoria boliviana|Bolivian giant water lily|float|pad|95|D|green||rose|white|6-10|0.7|20|1|fast||water native-sa z10-12
+Victoria boliviana|Bolivian giant water lily|float|pad|108|D|green||rose|white|6-10|0.7|24|1|fast||water native-sa z10-12
 Victoria 'Longwood Hybrid'|Longwood Hybrid giant water lily, Victoria Longwood|float|pad|78|D|green||rose|white|6-10|0.8|18|1|fast||water z10-12
 Barclaya longifolia|orchid lily|under|linear|12|E|bronze||star|purple|1-12|1|0.8|1.5|slow||water native-as z11-12
 Nuphar lutea|yellow water lily, brandy bottle, yellow pond lily, spatterdock|float|pad|12|D|green||cup|yellow|6-8|0.4|6|0.6|fast||water native-eu native-as z4-9
@@ -1724,7 +1724,7 @@ Nuphar advena|spatterdock, cow lily, yellow pond lily, American spatterdock|peti
 Nuphar polysepala|western yellow pond lily, wokas, Rocky Mountain pond lily, Indian pond lily|float|pad|13|D|green||cup|yellow|5-8|0.4|6|0.7|fast||water edible native-na z3-9
 Nuphar variegata|bullhead lily, variegated yellow pond-lily, yellow pond lily|float|pad|9|D|green||cup|yellow|6-8|0.3|5|0.5|fast||water native-na z2-7
 Nuphar japonica|Japanese spatterdock, kohone, Japanese pond lily|petiole|arrow|10|D|green||cup|yellow|6-9|0.8|3|1.2|medium||water medicinal native-as z6-10
-Nuphar japonica 'Rubrotincta'|spatterdock|petiole|arrow|10|D|green||cup|orange|6-9|0.8|3|1.2|medium||water medicinal native-as z6-10
+Nuphar japonica 'Rubrotincta'|Rubrotincta Japanese spatterdock, red-leaved kohone|petiole|arrow|10|D|green||cup|orange|6-9|0.8|3|1.2|medium||water medicinal native-as z6-10
 Nuphar pumila|least water-lily, dwarf pond lily, small yellow pond-lily|float|pad|4.5|D|green||cup|yellow|6-8|0.3|3|0.4|medium||water native-eu native-as z4-8
 Nuphar sagittifolia|Cape Fear spatterdock, narrow-leaf spatterdock|float|arrow|12|D|green||cup|yellow|5-9|0.4|3|0.6|medium||water native-na z7-10
 Nuphar microphylla|small yellow pond lily|float|pad|3.5|D|green||cup|yellow|6-8|0.2|3|0.3|medium||water native-na z3-7
@@ -1848,7 +1848,7 @@ Utricularia bisquamata|hanging bladderwort|mat|linear|0.4|E|green||lip|lavender|
 Aldrovanda vesiculosa|waterwheel plant|under|none|0|D|green||star|white|7-8|0.3|0.4|0.5|medium||water native-eu native-as native-au native-af z4-11
 Aquarius grisebachii|Amazon sword, Amazon sword plant, Echinodorus amazonicus, Echinodorus bleherae, Echinodorus grisebachii|under|lance|14|E|green|||||1.3|1.2|2|medium||water native-sa native-na z10-12
 Aquarius cordifolius|creeping burhead, radicans sword, spade-leaf sword, Echinodorus cordifolius|petiole|heart|7|S|green||star|white|6-10|2|2|3|fast||water native-na native-sa z6-11
-Aquarius cordifolius 'Marble Queen'|burhead|petiole|heart|7|S|variegated||star|white|6-10|1.7|2|2.5|fast||water native-na native-sa z6-11
+Aquarius cordifolius 'Marble Queen'|Marble Queen creeping burhead|petiole|heart|7|S|variegated||star|white|6-10|1.7|2|2.5|fast||water native-na native-sa z6-11
 Aquarius uruguayensis|Uruguay sword plant, Echinodorus uruguayensis, Echinodorus horemanii|under|lance|16|E|dark|||||1.4|1.2|2|medium||water native-sa z9-12
 Aquarius palifolius|Mexican sword plant, Echinodorus palifolius, palm-leaf sword|petiole|oval|10|S|green||star|white|1-12|2.5|2|4|fast||water native-sa native-na z9-12
 Aquarius macrophyllus|large-leaved burhead, chapéu-de-couro, Echinodorus macrophyllus|petiole|heart|12|S|green||star|white|1-12|3|3|5|fast||water medicinal native-sa z10-12
@@ -1862,10 +1862,10 @@ Helanthium bolivianum|chain sword plant, Bolivian sword, Echinodorus quadricosta
 Sagittaria subulata|dwarf sagittaria, awl-leaf arrowhead, narrow-leaved arrowhead|under|blade|8|E|green||star|white|5-9|0.6|1|1.2|fast||water groundcover native-na z6-11
 Sagittaria platyphylla|broad-leaf sagittaria, delta arrowhead, delta duck-potato|petiole|lance|14|S|green||star|white|5-10|2|1.5|3|fast||water native-na z6-11
 Cryptocoryne wendtii|Wendt's cryptocoryne, water trumpet, Wendt's water trumpet, crypt wendtii|under|lance|6|E|bronze|||||0.6|0.7|1|slow||water native-as z10-12
-Cryptocoryne wendtii 'Green Gecko'|crypt|under|lance|6|E|light|||||0.6|0.7|1|slow||water native-as z10-12
-Cryptocoryne wendtii 'Mi Oya'|crypt|under|lance|6|E|bronze|||||0.8|0.8|1.3|slow||water native-as z10-12
-Cryptocoryne wendtii 'Tropica'|crypt|under|lance|6|E|bronze|||||0.6|0.7|1|slow||water native-as z10-12
-Cryptocoryne wendtii 'Florida Sunset'|crypt|under|lance|6|E|pink|||||0.6|0.7|1|slow||water native-as z10-12
+Cryptocoryne wendtii 'Green Gecko'|Green Gecko Wendt's crypt|under|lance|6|E|light|||||0.6|0.7|1|slow||water native-as z10-12
+Cryptocoryne wendtii 'Mi Oya'|Mi Oya Wendt's crypt|under|lance|6|E|bronze|||||0.8|0.8|1.3|slow||water native-as z10-12
+Cryptocoryne wendtii 'Tropica'|Tropica Wendt's crypt|under|lance|6|E|bronze|||||0.6|0.7|1|slow||water native-as z10-12
+Cryptocoryne wendtii 'Florida Sunset'|Florida Sunset Wendt's crypt|under|lance|6|E|pink|||||0.6|0.7|1|slow||water native-as z10-12
 Cryptocoryne beckettii|Beckett's water trumpet, Beckett's cryptocoryne|under|lance|6|E|bronze|||||0.6|0.7|0.9|slow||water native-as z9-12
 Cryptocoryne walkeri|Walker's cryptocoryne, Cryptocoryne lutea|under|lance|6|E|green|||||0.6|0.7|0.9|slow||water native-as z10-12
 Cryptocoryne parva|smallest crypt, dwarf cryptocoryne|under|lance|1.7|E|green|||||0.2|0.3|0.3|slow||water native-as z10-12
@@ -1877,10 +1877,10 @@ Cryptocoryne pontederiifolia|pontederia-leaved crypt|under|heart|6|E|green|||||0
 Cryptocoryne ciliata|ciliated crypt, fringed water trumpet|petiole|lance|11|E|green|||||1.2|1|2.5|medium||water native-as native-au z11-12
 Cryptocoryne usteriana|Uster's crypt|under|lance|15|E|green|||||1.4|0.8|2.3|medium||water native-as z11-12
 Anubias barteri|Barter's anubias, broadleaf anubias|under|oval|6|E|dark||spathe|cream|1-12|1|1|1.4|slow||water indoor toxic native-af z11-12
-Anubias barteri 'Nana'|anubias|under|oval|2.5|E|dark|||||0.4|0.6|0.5|slow||water indoor toxic native-af z11-12
-Anubias barteri 'Coffeefolia'|anubias|under|oval|5|E|dark|||||0.7|0.8|0.9|slow||water indoor toxic native-af z11-12
-Anubias barteri 'Petite'|anubias|under|oval|0.8|E|dark|||||0.15|0.3|0.2|slow||water indoor toxic native-af z11-12
-Anubias barteri 'Golden'|anubias|under|oval|2.5|E|gold|||||0.4|0.6|0.5|slow||water indoor toxic native-af z11-12
+Anubias barteri 'Nana'|Nana anubias|under|oval|2.5|E|dark|||||0.4|0.6|0.5|slow||water indoor toxic native-af z11-12
+Anubias barteri 'Coffeefolia'|Coffeefolia anubias|under|oval|5|E|dark|||||0.7|0.8|0.9|slow||water indoor toxic native-af z11-12
+Anubias barteri 'Petite'|Petite anubias|under|oval|0.8|E|dark|||||0.15|0.3|0.2|slow||water indoor toxic native-af z11-12
+Anubias barteri 'Golden'|Golden anubias|under|oval|2.5|E|gold|||||0.4|0.6|0.5|slow||water indoor toxic native-af z11-12
 Anubias heterophylla|Congo anubias, congensis|under|lance|11|E|dark|||||1.3|1.2|2|slow||water toxic native-af z11-12
 Anubias hastifolia|hastate anubias|petiole|arrow|10|E|dark|||||1.4|1.3|2|slow||water toxic native-af z11-12
 Anubias afzelii|Afzelius' anubias|under|lance|9|E|green|||||1.2|1|2|slow||water toxic native-af z11-12
@@ -1888,22 +1888,22 @@ Bucephalandra motleyana|Motley's bucephalandra, buce|under|lance|2.5|E|dark||spa
 Bucephalandra pygmaea|dwarf bucephalandra|under|oval|0.8|E|dark||spathe|white|1-12|0.15|0.4|0.2|slow||water native-as z11-12
 Lagenandra meeboldii|Meebold's lagenandra|under|lance|5|E|bronze|||||0.6|0.7|0.9|slow||water toxic native-as z10-12
 Lagenandra ovata|malayan sword, ovate lagenandra|petiole|lance|14|E|green|||||2|1.5|3|slow||water toxic native-as z11-12
-Leptochilus pteropus 'Windeløv'|Java|under|lance|7|E|green|||||0.6|0.7|0.8|slow||water native-as z10-12
-Leptochilus pteropus 'Trident'|Java|under|fig|7|E|green|||||0.6|0.6|0.8|slow||water native-as z10-12
+Leptochilus pteropus 'Windeløv'|Windeløv Java fern|under|lance|7|E|green|||||0.6|0.7|0.8|slow||water native-as z10-12
+Leptochilus pteropus 'Trident'|Trident Java fern|under|fig|7|E|green|||||0.6|0.6|0.8|slow||water native-as z10-12
 Rotala rotundifolia|dwarf rotala, roundleaf toothcup, pink baby tears|under|round|0.5|E|green||spike|pink|3-9|0.9|1|1.8|fast||water native-as z8-12
-Rotala rotundifolia 'Blood Red'|rotala|under|round|0.5|E|red|||||0.9|1|1.8|fast||water native-as z8-12
-Rotala rotundifolia 'H'Ra'|rotala|under|round|0.5|E|red|||||0.9|1|1.8|fast||water native-as z8-12
+Rotala rotundifolia 'Blood Red'|Blood Red dwarf rotala|under|round|0.5|E|red|||||0.9|1|1.8|fast||water native-as z8-12
+Rotala rotundifolia 'H'Ra'|H'Ra dwarf rotala|under|round|0.5|E|red|||||0.9|1|1.8|fast||water native-as z8-12
 Rotala macrandra|giant red rotala|under|oval|1|E|red|||||1.2|0.6|1.8|medium||water native-as z10-12
 Rotala indica|Indian toothcup|leafy|oval|0.5|D|green||spike|pink|7-11|0.7|0.6|1.2|||water native-as z8-12
 Rotala wallichii|whorly rotala, Wallich's rotala|under|needle|0.5|E|pink|||||0.7|0.4|1|medium||water native-as z10-12
 Ludwigia repens|creeping primrose-willow, red ludwigia, floating primrose-willow|under|oval|1.2|E|bronze||star|yellow|6-9|1|1.2|1.8|fast||water native-na z7-12
-Ludwigia repens 'Rubin'|ludwigia|under|oval|1.2|E|red|||||1.2|1|2.2|fast||water native-na z7-12
+Ludwigia repens 'Rubin'|Rubin red ludwigia|under|oval|1.2|E|red|||||1.2|1|2.2|fast||water native-na z7-12
 Ludwigia arcuata|needleleaf ludwigia, piedmont primrose-willow|under|linear|0.8|E|red||star|yellow|5-9|1|0.8|1.6|medium||water native-na z7-11
 Ludwigia grandiflora|large-flower primrose-willow, water primrose, Uruguay water primrose|leafy|lance|3.5|D|green||star|yellow|6-10|1.5|5|3|fast||water native-sa native-na z6-11
 Limnophila sessiliflora|Asian marshweed, dwarf ambulia, ambulia|under|cut|0.8|E|light|||||1.3|0.6|3|fast||water native-as z8-12
 Limnophila aquatica|giant ambulia, rice paddy herb|under|cut|2|E|light||bell|lavender|6-10|1.6|0.8|2|fast||water native-as z10-12
 Hygrophila polysperma|Indian swampweed, dwarf hygrophila, Miramar weed|under|lance|1.4|E|green|||||1.3|0.8|2|fast||water native-as z8-12
-Hygrophila polysperma 'Rosanervig'|hygrophila|under|lance|1.4|E|pink|||||1.2|0.7|1.8|fast||water native-as z8-12
+Hygrophila polysperma 'Rosanervig'|Rosanervig dwarf hygrophila|under|lance|1.4|E|pink|||||1.2|0.7|1.8|fast||water native-as z8-12
 Hygrophila difformis|water wisteria, wisteria hygrophila|under|cut|3.5|E|light||lip|lavender|6-9|1.3|0.9|1.8|fast||water native-as z9-12
 Hygrophila corymbosa|temple plant, starhorn, giant hygrophila|leafy|lance|4|E|green||lip|violet|5-10|1.8|1|3|fast||water native-as z10-12
 Hygrophila pinnatifida|fern-leaf hygrophila, miramar weed|under|cut|4|E|bronze|||||0.7|0.7|1.3|medium||water native-as z10-12
@@ -1929,21 +1929,21 @@ Thalassia testudinum|turtlegrass, turtle grass|under|blade|12|E|green|||||1|1.5|
 Halodule wrightii|shoal grass, shoalweed|under|blade|6|E|green|||||0.6|1.5|1.2|fast||water native-na native-af z9-12
 Syringodium filiforme|manatee grass|under|linear|12|E|green|||||1.1|1.5|2|medium||water native-na z10-12
 Pontederia cordata|pickerelweed, pickerel rush, blue pickerelweed|petiole|heart|7|D|green||spike|blue|6-10|2.5|1.8|3.5|fast||water edible native-na native-sa z3-10
-Pontederia cordata 'Alba'|pickerelweed|petiole|heart|7|D|green||spike|white|6-10|2.5|1.8|3.5|fast||water edible native-na native-sa z3-10
-Pontederia cordata 'White Pike'|pickerelweed|petiole|heart|7|D|green||spike|white|6-10|2.5|1.8|3.5|fast||water edible native-na native-sa z3-10
-Pontederia cordata 'Pink Pons'|pickerelweed|petiole|heart|7|D|green||spike|pink|6-10|2.5|1.8|3.5|fast||water edible native-na native-sa z3-10
-Pontederia cordata 'Blue Spires'|pickerelweed|petiole|heart|7|D|green||spike|blue|6-10|3|1.8|4.2|fast||water edible native-na native-sa z3-10
-Pontederia cordata 'Crown Point'|pickerelweed|petiole|heart|7|D|green||spike|blue|6-10|2.8|1.8|3.9|fast||water edible native-na native-sa z3-10
-Pontederia cordata 'Singapore Pink'|pickerelweed|petiole|heart|7|D|green||spike|pink|6-10|2.8|1.8|3.9|fast||water edible native-na native-sa z3-10
+Pontederia cordata 'Alba'|Alba pickerelweed|petiole|heart|7|D|green||spike|white|6-10|2.5|1.8|3.5|fast||water edible native-na native-sa z3-10
+Pontederia cordata 'White Pike'|White Pike pickerelweed|petiole|heart|7|D|green||spike|white|6-10|2.5|1.8|3.5|fast||water edible native-na native-sa z3-10
+Pontederia cordata 'Pink Pons'|Pink Pons pickerelweed|petiole|heart|7|D|green||spike|pink|6-10|2.5|1.8|3.5|fast||water edible native-na native-sa z3-10
+Pontederia cordata 'Blue Spires'|Blue Spires pickerelweed|petiole|heart|7|D|green||spike|blue|6-10|3|1.8|4.2|fast||water edible native-na native-sa z3-10
+Pontederia cordata 'Crown Point'|Crown Point pickerelweed|petiole|heart|7|D|green||spike|blue|6-10|2.8|1.8|3.9|fast||water edible native-na native-sa z3-10
+Pontederia cordata 'Singapore Pink'|Singapore Pink pickerelweed|petiole|heart|7|D|green||spike|pink|6-10|2.8|1.8|3.9|fast||water edible native-na native-sa z3-10
 Thalia dealbata|powdery alligator-flag, hardy water canna, powdery thalia|petiole|paddle|16|D|blue||spike|violet|7-9|5.5|3|8|fast||water native-na z6-11
 Thalia geniculata|alligator flag, fire flag, bent alligator-flag, arrowroot|petiole|paddle|24|D|green||spike|lavender|6-10|7|4|10|fast||water native-na native-sa native-af z8-12
-Sagittaria sagittifolia 'Flore Pleno'|arrowhead|petiole|arrow|8|D|green||rose|white|7-8|1.8|1.3|2.5|fast||water edible native-eu native-as z5-10
+Sagittaria sagittifolia 'Flore Pleno'|Flore Pleno double arrowhead, double Japanese arrowhead|petiole|arrow|8|D|green||rose|white|7-8|1.8|1.3|2.5|fast||water edible native-eu native-as z5-10
 Sagittaria graminea|grassy arrowhead, grass-leaved arrowhead, grassleaf sagittaria|clump|linear|10|D|green||star|white|5-10|1.5|1.2|2.3|fast||water native-na z4-11
-Sagittaria graminea 'Crushed Ice'|arrowhead|clump|linear|10|D|variegated||star|white|5-10|1.3|1.2|2|fast||water native-na z4-11
+Sagittaria graminea 'Crushed Ice'|Crushed Ice grassy arrowhead|clump|linear|10|D|variegated||star|white|5-10|1.3|1.2|2|fast||water native-na z4-11
 Sagittaria lancifolia|bulltongue arrowhead, lance-leaf arrowhead, duck potato, bulltongue|petiole|lance|14|S|green||star|white|4-11|3.3|2|5|fast||water native-na native-sa z7-11
 Sagittaria montevidensis|giant arrowhead, California arrowhead, Aztec arrowhead|petiole|arrow|12|D|light||star|white|6-10|2.5|2|4|fast||water native-sa native-na z8-11
 Sagittaria australis|longbeak arrowhead, Appalachian arrowhead|petiole|arrow|7|D|green||star|white|7-9|2|1.3|3|medium||water native-na z5-9
-Sagittaria australis 'Benni Silk Stockings'|arrowhead|petiole|arrow|7|D|light||star|white|7-9|2|1.3|3|medium||water native-na z5-9
+Sagittaria australis 'Benni Silk Stockings'|Benni Silk Stockings longbeak arrowhead|petiole|arrow|7|D|light||star|white|7-9|2|1.3|3|medium||water native-na z5-9
 Alisma subcordatum|American water plantain, southern water plantain|petiole|oval|6|D|green||panicle|white|6-9|2|1.3|3|medium||water native-na z3-8
 Alisma triviale|northern water plantain|petiole|oval|7|D|green||panicle|white|6-9|2.3|1.5|3.3|medium||water native-na z3-8
 Orontium aquaticum|golden club, never-wet, floating arum|petiole|oval|9|D|blue||spike|yellow|4-6|1|2|1.6|slow||water native-na z5-10
@@ -1951,18 +1951,18 @@ Symplocarpus renifolius|Asian skunk cabbage, zazenso|petiole|heart|14|D|green||s
 Calla palustris|bog arum, water arum, wild calla, marsh calla|petiole|heart|4|D|green||spathe|white|5-7|0.8|1.5|1.2|medium||water toxic native-na native-eu native-as z2-7
 Peltandra virginica|green arrow arum, tuckahoe, arrow arum, duck corn|petiole|arrow|14|D|green||spathe|green|5-7|2.5|2|3.5|medium||water toxic native-na z5-9
 Peltandra sagittifolia|white arrow arum, spoonflower|petiole|arrow|9|D|green||spathe|white|7-8|1.5|1.2|2|slow||water toxic native-na z7-9
-Houttuynia cordata 'Boo-Boo'|houttuynia|mat|heart|2.5|D|striped||star|white|6-7|0.8|2.5|1.2|fast||water groundcover edible medicinal native-as z5-10
-Myosotis scorpioides 'Mermaid'|water|leafy|lance|2|D|green||star|blue|5-9|0.8|1.3|1.3|fast||water groundcover native-eu native-as z4-9
-Myosotis scorpioides 'Pinkie'|water|leafy|lance|2|D|green||star|pink|5-9|0.8|1.3|1.3|fast||water groundcover native-eu native-as z4-9
-Myosotis scorpioides 'Alba'|water|leafy|lance|2|D|green||star|white|5-9|0.8|1.3|1.3|fast||water groundcover native-eu native-as z4-9
-Myosotis scorpioides 'Maytime'|water|leafy|lance|2|D|variegated||star|blue|5-9|0.7|1.2|1.1|fast||water groundcover native-eu native-as z4-9
-Myosotis scorpioides 'Ice Pearl'|water|leafy|lance|2|D|green||star|white|5-9|0.8|1.2|1.3|fast||water groundcover native-eu native-as z4-9
+Houttuynia cordata 'Boo-Boo'|Boo-Boo chameleon plant, fish mint|mat|heart|2.5|D|striped||star|white|6-7|0.8|2.5|1.2|fast||water groundcover edible medicinal native-as z5-10
+Myosotis scorpioides 'Mermaid'|Mermaid water forget-me-not|leafy|lance|2|D|green||star|blue|5-9|0.8|1.3|1.3|fast||water groundcover native-eu native-as z4-9
+Myosotis scorpioides 'Pinkie'|Pinkie water forget-me-not|leafy|lance|2|D|green||star|pink|5-9|0.8|1.3|1.3|fast||water groundcover native-eu native-as z4-9
+Myosotis scorpioides 'Alba'|Alba water forget-me-not|leafy|lance|2|D|green||star|white|5-9|0.8|1.3|1.3|fast||water groundcover native-eu native-as z4-9
+Myosotis scorpioides 'Maytime'|Maytime water forget-me-not|leafy|lance|2|D|variegated||star|blue|5-9|0.7|1.2|1.1|fast||water groundcover native-eu native-as z4-9
+Myosotis scorpioides 'Ice Pearl'|Ice Pearl water forget-me-not|leafy|lance|2|D|green||star|white|5-9|0.8|1.2|1.3|fast||water groundcover native-eu native-as z4-9
 Veronica americana|American brooklime, American speedwell|mat|lance|2|D|green||spike|blue|5-9|0.6|2|1.2|fast||water edible native-na z3-9
-Ranunculus lingua 'Grandiflorus'|spearwort|leafy|lance|8|D|green||star|yellow|6-9|3.5|2.2|5|fast||water toxic native-eu native-as z4-8
+Ranunculus lingua 'Grandiflorus'|Grandiflorus greater spearwort|leafy|lance|8|D|green||star|yellow|6-9|3.5|2.2|5|fast||water toxic native-eu native-as z4-8
 Hippuris vulgaris|mare's tail, common mare's-tail|erect|linear|1|D|green|||||1|1.5|2|fast||water native-na native-eu native-as z3-9
 Nephrophyllidium crista-galli|deer cabbage|petiole|round|3|D|green||star|white|6-8|0.8|1|1.3|slow||water native-na native-as z4-8
 Hydrocotyle ranunculoides|floating pennywort, floating marshpennywort|float|round|2|S|green|||||0.4|3|0.7|fast||water native-na native-sa z6-11
-Hydrocotyle sibthorpioides 'Variegata'|pennywort|mat|round|0.5|E|variegated|||||0.1|1.5|0.2|fast||water groundcover native-as z6-11
+Hydrocotyle sibthorpioides 'Variegata'|Variegata lawn pennywort, Crystal Confetti pennywort|mat|round|0.5|E|variegated|||||0.1|1.5|0.2|fast||water groundcover native-as z6-11
 Mimulus alatus|sharpwing monkeyflower, winged monkeyflower|leafy|lance|4|D|green||lip|lavender|6-9|2.3|1.2|3.5|medium||water shade native-na z5-9
 Erythranthe lutea|monkey musk, yellow monkeyflower, blood-drop-emlets, Mimulus luteus|leafy|toothed|1.5|S|green||trumpet|yellow|5-9|0.9|1.2|1.3|fast||water native-sa z7-10
 Anemopsis californica|yerba mansa, lizard's tail, apache beads|clump|oval|6|S|blue||daisy|white|4-8|1|1.5|1.6|medium||water groundcover medicinal native-na z5-10
@@ -2033,12 +2033,12 @@ Dionaea muscipula 'Wacky Traps'|Wacky Traps Venus flytrap|rosette|spoon|3|S|ligh
 Dionaea muscipula 'Cross Teeth'|Cross Teeth Venus flytrap|rosette|spoon|3|S|light||star|white|5-6|0.4|0.45|0.5|slow||water indoor pot z6-9
 Dionaea muscipula 'Alien'|Alien Venus flytrap|rosette|spoon|3|S|light||star|white|5-6|0.35|0.45|0.45|slow||water indoor pot z6-9
 Drosera capensis|Cape sundew, Cape sundew plant|rosette|strap|5|E|green||star|pink|5-9|0.6|0.6|0.9|medium||water indoor pot native-af z8-11
-Drosera capensis 'Albino'|Cape|rosette|strap|5|E|light||star|white|5-9|0.6|0.6|0.9|medium||water indoor pot native-af z8-11
-Drosera capensis 'Red'|Cape|rosette|strap|5|E|red||star|pink|5-9|0.6|0.6|0.9|medium||water indoor pot native-af z8-11
+Drosera capensis 'Albino'|Albino Cape sundew|rosette|strap|5|E|light||star|white|5-9|0.6|0.6|0.9|medium||water indoor pot native-af z8-11
+Drosera capensis 'Red'|Red Cape sundew|rosette|strap|5|E|red||star|pink|5-9|0.6|0.6|0.9|medium||water indoor pot native-af z8-11
 Drosera filiformis|threadleaf sundew, thread-leaved sundew|clump|linear|9|D|light||star|pink|6-8|0.8|0.4|1.2|medium||water pot native-na z5-9
 Drosera tracyi|Tracy's sundew, Gulf coast threadleaf sundew, dewthreads|clump|linear|15|D|green||star|pink|5-7|1.3|0.5|1.7|medium||water pot native-na z7-9
 Drosera binata|forked sundew, fork-leaved sundew, staghorn sundew|clump|cut|9|D|green||star|white|6-9|1|0.8|2|medium||water pot native-au z8-10
-Drosera binata 'Multifida Extrema'|forked|clump|cut|9|D|red||star|white|6-9|1|1|1.7|medium||water pot native-au z8-10
+Drosera binata 'Multifida Extrema'|Multifida Extrema forked sundew|clump|cut|9|D|red||star|white|6-9|1|1|1.7|medium||water pot native-au z8-10
 Drosera spatulata|spoon-leaved sundew, rosy sundew|rosette|spoon|0.8|E|red||star|pink|4-9|0.2|0.15|0.5|medium||water indoor pot native-as native-au z8-11
 Drosera aliciae|Alice sundew, Alice's sundew|rosette|spoon|1.2|E|red||star|pink|5-9|0.3|0.25|0.9|medium||water indoor pot native-af z9-11
 Drosera adelae|lance-leaved sundew, Adelaide sundew|rosette|lance|6|E|green||star|red|5-9|0.6|0.7|0.9|medium||water indoor pot native-au z10-12
@@ -2175,7 +2175,7 @@ Iris pseudacorus 'Crème de la Crème'|Crème de la Crème yellow flag|clump|swo
 Iris pseudacorus 'Sulphur Queen'|Sulphur Queen yellow flag|clump|sword|32|D|green||iris|cream|5-6|3.6|2.3|4.5|fast||water toxic z4-9
 Iris tridentata|savanna iris, southern tripetal iris, bay blue-flag|clump|sword|16|D|green||iris|violet|5-7|1.3|1.5|2|medium||water native-na z7-9
 Muenchhusia moscheutos subsp. lasiocarpos|woolly rose mallow, California hibiscus, Hibiscus lasiocarpos|upright|heart|5|D|grey||trumpet|white|7-9|4.5|3|7|fast||water native-na z6-10
-Muenchhusia coccinea 'Alba'|swamp|upright|lacemaple|6|D|green||star|white|7-10|6|3.5|8|fast||water native-na z6-11
+Muenchhusia coccinea 'Alba'|Alba swamp hibiscus, white Texas star, white scarlet rosemallow|upright|lacemaple|6|D|green||star|white|7-10|6|3.5|8|fast||water native-na z6-11
 Muenchhusia moscheutos 'Disco Belle Pink'|Disco Belle Pink hardy hibiscus|bush|heart|6|D|green||trumpet|pink|7-9|2.3|2|3|fast||water z4-9
 Muenchhusia moscheutos 'Luna Pink Swirl'|Luna Pink Swirl hardy hibiscus|bush|heart|6|D|green||trumpet|pink|7-9|2.8|2.2|3.3|fast||water z4-9
 Muenchhusia moscheutos 'Southern Belle'|Southern Belle hardy hibiscus|bush|heart|6|D|green||trumpet|mixed|7-9|4.5|3|6|fast||water z4-9
@@ -2207,7 +2207,7 @@ Muenchhusia moscheutos 'Etna Pink'|Etna Pink hardy hibiscus|bush|heart|6|D|green
 Muenchhusia moscheutos 'Crown Jewels'|Crown Jewels hardy hibiscus|bush|maple|6|D|bronze||trumpet|white|7-9|2.5|2.5|3.2|fast||water z4-9
 Muenchhusia moscheutos 'Vintage Wine'|Vintage Wine hardy hibiscus|bush|maple|6|D|green||trumpet|red|7-9|3.5|4|4.5|fast||water z4-9
 Muenchhusia moscheutos 'Royal Gems'|Royal Gems hardy hibiscus|bush|maple|6|D|bronze||trumpet|rose|7-9|3.5|4|4.2|fast||water z4-9
-Kosteletzkya pentacarpos 'Immaculate'|seashore|upright|arrow|4|D|grey||trumpet|white|7-10|4|3|6|fast||water native-na native-eu z6-10
+Kosteletzkya pentacarpos 'Immaculate'|Immaculate seashore mallow|upright|arrow|4|D|grey||trumpet|white|7-10|4|3|6|fast||water native-na native-eu z6-10
 Clematis smilacifolia|smilax-leaved clematis|vine|heart|7|E|green||star|purple|11-2|15|8|30|fast|brown|wall toxic z9-11 native-as
 Clematis afoliata|leafless clematis, rush-stemmed clematis|vine|none|0|E|green||star|cream|8-11|5|5|9|medium|brown|wall toxic z8-9 native-au
 Clematis foetida|yellow clematis, scented clematis|vine|three|3|E|green||star|yellow|9-11|9|6|18|fast|brown|wall toxic z8-10 native-au
@@ -2276,7 +2276,7 @@ Lathyrus clymenum|Spanish vetchling, Santorini fava|vine|linear|3|D|green||pea|c
 Lathyrus belinensis|Belin pea, Belin vetchling|vine|three|2.5|D|green||pea|yellow|5-7|4|1.3|5|||cutflower wall native-as z2-11
 Lathyrus annuus|fodder pea, red fodder pea|vine|linear|4|D|green||pea|apricot|4-7|3|1.2|4|||native-eu native-af native-as z6-10
 Lathyrus littoralis|silky beach pea|trail|pinnate|1.5|D|silver||pea|purple|4-7|0.5|2|0.8|medium||groundcover native-na z7-9
-Alsomitra macrocarpa|Javan cucumber, winged-seed gourd|vine|round|5|E|dark||star|green|1-12|35|16|130|fast|green|native-as z11-12
+Alsomitra macrocarpa|Javan cucumber, winged-seed gourd|vine|round|5|E|dark||star|green|1-12|35|16|100|fast|green|native-as z11-12
 Gurania makoyana|gurania, tiger flower|vine|fig|9|E|green||head|orange|1-12|10|5|25|fast|green|wall native-na z11-12
 Sicyos angulatus|bur cucumber, oneseed bur cucumber, star cucumber|vine|maple|5|D|green||star|green|7-9|12|7|22|||native-na z4-9
 Cucurbita digitata|fingerleaf gourd|trail|lacemaple|5|D|silver||bell|yellow|6-10|1.2|10|1.5|fast||native-na z8-10
@@ -2345,7 +2345,7 @@ Senecio deltoideus|canary creeper, honey vine|vine|arrow|2|E|green||head|yellow|
 Smilax tamnoides|bristly greenbrier, hellfetter, China root|vine|heart|4|D|green|yellow|ball|green|5-6|12|6|28|medium|green|native-na z4-9
 Smilax auriculata|earleaf greenbrier, wild bamboo, dune greenbrier|vine|lance|2|E|green|||||8|6|20|medium|green|native-na z8-11
 Smilax californica|California greenbrier|vine|heart|3|D|green|yellow||||7|4|11|medium|green|native-na z7-9
-Smilax excelsa|Anatolian smilax, larger smilax|vine|heart|3|S|green|||||9|6|50|medium|green|edible native-eu native-as z7-10
+Smilax excelsa|Anatolian smilax, larger smilax|vine|heart|3|S|green|||||9|6|40|medium|green|edible native-eu native-as z7-10
 Smilax sieboldii|Siebold's greenbrier, yama-kashu|vine|oval|2.5|D|green|yellow||||7|4|13|medium|green|native-as z5-9
 Stauntonia purpurea|Taiwan stauntonia, purple stauntonia|vine|hand|7|E|dark||bell|purple|3-4|17|9|30|fast|brown|wall native-as z8-10
 Stauntonia obovatifoliola|sausage vine, seven-fingered stauntonia|vine|hand|6|E|dark||bell|cream|3-4|17|9|30|fast|brown|wall native-as z8-10
@@ -2428,7 +2428,7 @@ Passiflora cuneata|wedge-leaved passionflower|vine|fan|4|E|silver||star|green|5-
 Passiflora sidifolia|sida-leaved passionflower|vine|fig|4|E|green||star|white|5-10|13|7|23|fast|green|wall z10-12 native-sa
 Passiflora eichleriana|Eichler's passionflower|vine|fig|4|E|green||star|white|5-10|14|7|25|fast|green|wall z9-11 native-sa
 Passiflora riparia|riverbank passionflower|vine|oval|6|E|green||star|purple|5-10|18|8|40|fast|green|wall z10-12 edible native-sa
-Passiflora lindeniana|tree passionflower, Linden's passionflower|round|oval|9|E|green||star|white|5-10|22|12|45|medium|brown|z10-12 native-sa
+Passiflora lindeniana|tree passionflower, Linden's passionflower|round|oval|14|S|green||star|white|11-2|22|12|45|medium|brown|z10-12 native-sa
 Passiflora 'Adularia'|Adularia passionflower|vine|fig|4|E|green||star|cream|5-10|12|6|20|fast|green|wall pot z9-11
 Passiflora 'Allardii'|Allardii passionflower|vine|fig|4|E|green||star|lavender|5-10|12|6|20|fast|green|wall pot z9-11
 Passiflora 'Atropurpurea'|Atropurpurea passionflower|vine|fig|4|E|green||star|purple|5-10|14|7|22|fast|green|wall pot z9-11
@@ -2486,7 +2486,7 @@ Acanthus ebracteatus|sea holly, holly mangrove, black mangrove holly|upright|hol
 Camptostemon schultzii|kapok mangrove|round|oval|3|E|green||star|white|5-9|25|16|60|medium|grey|water native-au z11-12
 Osbornia octodonta|myrtle mangrove|bush|spoon|1.2|E|green|||||10|8|22|slow|brown|water native-au native-as z11-12
 Scyphiphora hydrophylacea|yamstick mangrove, nilad, chengam|bush|oval|2.5|E|dark||ball|white|1-12|7|6|13|slow|brown|water native-as native-au z11-12
-Mora oleifera|mora, nato mangrove, alcornoque|round|pinnate|10|E|dark||spike|white|3-6|60|35|120|medium|brown|water native-na native-sa z11-12
+Mora oleifera|mora, nato mangrove, alcornoque|round|pinnate|10|E|dark||spike|white|3-6|60|35|100|medium|brown|water native-na native-sa z11-12
 Derris trifoliata|three-leaf derris, common derris, mangrove derris|vine|pinnate|6|E|dark||panicle|white|1-12|13|8|45|fast|brown|water toxic native-as native-au native-af z10-12
 Salix sericea|silky willow|upright|lance|3.5|D|grey|yellow|catkin|yellow|3-4|8|7|13|fast|brown|water hedge native-na z4-8
 Lyonia lucida|fetterbush, fetterbush lyonia, shining fetterbush, hurrahbush|bush|oval|2.3|E|dark||bell|pink|3-5|4.5|4.5|13|slow|brown|water shade toxic native-na z7-9
@@ -3003,3 +3003,590 @@ Bougainvillea 'Shubhra'|Shubhra bougainvillea|vine|oval|2.7|E|green||flat|white|
 Bougainvillea 'Begum Sikander'|Begum Sikander bougainvillea|vine|oval|2.7|E|green||flat|mixed|1-12|12|9|22|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Enid Lancaster'|Enid Lancaster bougainvillea|vine|oval|2.7|E|green||flat|yellow|1-12|13|9|24|fast|brown|wall hedge pot z9-12
 Bougainvillea 'Lateritia'|Lateritia bougainvillea|vine|oval|2.7|E|green||flat|orange|1-12|15|10|28|fast|brown|wall hedge pot z9-12
+Clematis 'Cragside'|Cragside clematis, Cragside alpine clematis|vine|three|5|D|green||bell|purple|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Cecile'|Cecile clematis, Cecile alpine clematis|vine|three|5|D|green||bell|blue|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Frankie'|Frankie clematis, Frankie alpine clematis|vine|three|5|D|green||bell|blue|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Blue Princess'|Blue Princess clematis, Blue Princess alpine clematis|vine|three|5|D|green||bell|blue|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Columella'|Columella clematis, Columella alpine clematis|vine|three|5|D|green||bell|pink|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Lemon Dream'|Lemon Dream clematis, Lemon Dream alpine clematis|vine|three|5|D|green||bell|cream|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Pink Dream'|Pink Dream clematis, Pink Dream alpine clematis|vine|three|5|D|green||bell|pink|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Pointy'|Pointy clematis, Pointy alpine clematis|vine|three|5|D|green||bell|blue|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Burford White'|Burford White clematis, Burford White alpine clematis|vine|three|5|D|green||bell|white|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis 'Riga'|Riga clematis, Riga alpine clematis|vine|three|5|D|green||bell|white|4-5|8|4|10|medium|brown|wall toxic native-as z3-8
+Clematis montana 'Lilacina'|Lilacina montana clematis|vine|three|5|D|green||star|lavender|4-6|22|9|28|fast|brown|wall toxic native-as z6-9
+Clematis montana 'East Malling'|East Malling montana clematis|vine|three|5|D|green||star|pink|4-6|22|9|28|fast|brown|wall toxic native-as z6-9
+Clematis montana 'Hidcote'|Hidcote montana clematis|vine|three|5|D|green||star|pink|4-6|22|9|28|fast|brown|wall toxic native-as z6-9
+Clematis montana 'Snowflake'|Snowflake montana clematis|vine|three|5|D|green||star|white|4-6|22|9|28|fast|brown|wall toxic native-as z6-9
+Clematis montana 'Göteborg'|Göteborg montana clematis|vine|three|5|D|green||star|pink|4-6|22|9|28|fast|brown|wall toxic native-as z6-9
+Clematis montana 'Prosperity'|Prosperity montana clematis|vine|three|5|D|green||star|white|4-6|22|9|28|fast|brown|wall toxic native-as z6-9
+Clematis montana 'Jacqui'|Jacqui montana clematis|vine|three|5|D|green||rose|white|4-6|22|9|28|fast|brown|wall toxic native-as z6-9
+Clematis montana 'Dusky Star'|Dusky Star montana clematis|vine|three|5|D|bronze||star|pink|4-6|18|9|24|fast|brown|wall toxic native-as z6-9
+Clematis montana 'Peveril'|Peveril montana clematis|vine|three|5|D|green||star|white|5-7|20|9|27|fast|brown|wall toxic native-as z6-9
+Clematis 'Evipo043'|Amethyst Beauty clematis, Evipo043|vine|three|6|D|green||star|purple|6-9|6|3|7|medium|brown|pot wall toxic z4-9
+Clematis 'Evipo061'|Bernadine clematis, Boulevard Bernadine, Evipo061|vine|three|6|D|green||star|lavender|5-9|4|3|5|medium|brown|pot wall toxic z4-9
+Clematis 'Zo09085'|Astra Nova clematis, Zo09085|vine|pinnate|6|D|green||star|white|7-9|7|4|8|fast|brown|wall toxic z4-9
+Clematis 'Zo09088'|Super Nova clematis, Zo09088|vine|pinnate|6|D|green||star|purple|7-9|7|4|9|fast|brown|wall toxic z4-9
+Clematis 'Zo14100'|Little Lemons clematis, Zo14100, dwarf golden clematis|mound|pinnate|4|D|blue||bell|yellow|5-9|1.4|1.6|1.8|medium||pot groundcover toxic z4-8
+Clematis 'Fukuzono'|Fukuzono clematis|sprawl|pinnate|5|D|green||star|violet|6-9|5|3|6.5|medium||cutflower toxic z4-9
+Clematis 'Stefan Franczak'|Stefan Franczak clematis|vine|three|6|D|green||star|lavender|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Kacper'|Kacper clematis|vine|three|6|D|green||star|violet|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Kalina'|Kalina clematis|vine|three|6|D|green||star|pink|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Fuyu-no-tabi'|Fuyu-no-tabi clematis|vine|three|6|D|green||rose|white|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Maria Louise Jensen'|Maria Louise Jensen clematis|vine|three|6|D|green||rose|violet|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Miss Crawshay'|Miss Crawshay clematis|vine|three|6|D|green||rose|pink|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Sho-un'|Sho-un clematis|vine|three|6|D|green||star|lavender|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Empress of India'|Empress of India clematis|vine|three|6|D|green||star|magenta|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Lilacina Floribunda'|Lilacina Floribunda clematis|vine|three|6|D|green||star|purple|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Marcel Moser'|Marcel Moser clematis|vine|three|6|D|green||star|lavender|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Otto Froebel'|Otto Froebel clematis|vine|three|6|D|green||star|white|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Sheila Thacker'|Sheila Thacker clematis|vine|three|6|D|green||star|lavender|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'The Vagabond'|The Vagabond clematis|vine|three|6|D|green||star|purple|5-9|7|3|9|medium|brown|pot wall toxic z4-9
+Clematis 'Utopia'|Utopia clematis|vine|three|5|D|green||star|white|6-9|7|3|9|medium|brown|pot wall toxic z6-9
+Clematis 'Bal Maiden'|Bal Maiden clematis|vine|pinnate|6|D|green||bell|pink|7-9|9|4|12|fast|brown|wall toxic z4-9
+Clematis 'Foxtrot'|Foxtrot clematis|vine|pinnate|6|D|green||star|white|7-9|9|4|12|fast|brown|wall toxic z4-9
+Clematis 'Jenny Caddick'|Jenny Caddick clematis|vine|pinnate|6|D|green||bell|magenta|7-9|9|4|12|fast|brown|wall toxic z4-9
+Clematis 'Brocade'|Brocade clematis|vine|pinnate|6|D|green||bell|red|7-9|9|4|12|fast|brown|wall toxic z4-9
+Clematis 'Cicciolina'|Cicciolina clematis|vine|pinnate|6|D|green||star|magenta|7-9|9|4|12|fast|brown|wall toxic z4-9
+Clematis 'Palette'|Palette clematis|vine|pinnate|6|D|green||star|white|7-9|9|4|12|fast|brown|wall toxic z4-9
+Clematis 'Mary Habberley'|Mary Habberley clematis|vine|pinnate|6|D|green||bell|pink|7-9|9|4|12|fast|brown|wall toxic z4-9
+Clematis tangutica 'Sundance'|Sundance golden clematis|vine|pinnate|6|D|blue||bell|yellow|7-10|12|5|16|fast|brown|wall toxic native-as z4-8
+Clematis 'Annemieke'|Annemieke clematis, Annemieke golden clematis|vine|pinnate|6|D|blue||bell|yellow|7-10|11|5|14|fast|brown|wall toxic native-as z4-8
+Clematis 'Corry'|Corry clematis, Corry golden clematis|vine|pinnate|6|D|blue||bell|yellow|7-10|11|5|14|fast|brown|wall toxic native-as z4-8
+Clematis 'Burford Variety'|Burford Variety clematis, Burford Variety golden clematis|vine|pinnate|6|D|blue||bell|yellow|7-10|15|5|20|fast|brown|wall toxic native-as z4-8
+Clematis 'Last Dance'|Last Dance clematis, Last Dance golden clematis|vine|pinnate|6|D|blue||bell|yellow|8-11|12|5|16|fast|brown|wall toxic native-as z4-8
+Clematis 'Gravetye Variety'|Gravetye Variety clematis, Gravetye Variety golden clematis|vine|pinnate|6|D|blue||bell|yellow|7-10|13|5|17|fast|brown|wall toxic native-as z4-8
+Clematis × cartmanii 'Michiko'|Michiko evergreen clematis, Evipo044|trail|cut|2.5|E|dark||star|white|3-5|3|2|5|slow||pot wall toxic z7-9
+Clematis × cartmanii 'White Abundance'|White Abundance clematis|sprawl|cut|2.5|E|dark||star|white|3-5|2.5|4|4|medium||pot wall toxic z8-9
+Clematis 'Craigton Comet'|Craigton Comet clematis|sprawl|cut|2|E|green||star|white|3-5|1.5|3|3|slow||pot toxic z8-9
+Clematis 'Fragrant Joy'|Fragrant Joy clematis|vine|cut|3|E|green||star|green|3-5|6|4|9|fast|brown|wall toxic z8-9
+Clematis 'Moonbeam'|Moonbeam clematis|sprawl|cut|2|E|green||star|cream|4-5|1.5|3|3|slow||pot toxic z8-9
+Clematis 'Green Velvet'|Green Velvet clematis|vine|cut|3|E|green||star|green|3-5|5|3|7|medium|brown|pot wall toxic z8-9
+Clematis villosa|pluimbossie, plume bush, bush clematis, Clematopsis scabiosifolia, Clematopsis stanleyi|leafy|cut|5|D|grey||bell|pink|1-4|3|2.5|5|||cutflower medicinal toxic native-af z9-11
+Clematis loureiroana|Loureiro's clematis|vine|heart|6|E|dark||star|purple|11-1|13|6|20|fast|brown|wall toxic native-as z10-12
+Clematis leschenaultiana|Leschenault's clematis, hairy brown clematis|vine|three|7|E|green||bell|yellow|1-3|12|6|16|fast|brown|wall toxic native-as z9-11
+Clematis parviloba|small-lobed clematis|vine|twice|8|S|green||star|white|7-9|12|6|18|fast|brown|wall toxic native-as z8-10
+Clematis crassifolia|thick-leaved clematis|vine|three|7|E|dark||star|white|12-1|13|6|20|medium|brown|wall toxic native-as z9-11
+Clematis tashiroi|Tashiro's clematis|vine|three|7|E|dark||bell|purple|7-11|14|6|20|fast|brown|wall toxic native-as z9-11
+Clematis siamensis|Siam clematis|vine|three|7|E|green||bell|cream|11-1|14|6|20|fast|brown|wall toxic native-as z10-12
+Clematis puberula|downy clematis, Ganpin clematis, Clematis ganpiniana|vine|pinnate|7|D|green||star|white|7-10|12|6|18|fast|brown|wall toxic native-as z6-9
+Clematis acerifolia|maple-leaved clematis, cliff clematis of Beijing|cushion|maple|2|D|green||star|white|4-5|0.8|1.2|1.2|slow|brown|toxic native-as z5-8
+Clematis brachyura|Korean white clematis|vine|pinnate|5|D|green||star|white|6-8|5|3|7|fast|brown|wall toxic native-as z5-8
+Clematis pickeringii|Pickering's clematis, Pacific clematis|vine|three|7|E|green||star|white|5-10|13|6|20|fast|brown|wall toxic native-au z10-12
+Clematis decipiens|slender clematis, small-leaved clematis|vine|twice|4|E|green||star|cream|7-10|8|4|12|fast|brown|wall toxic native-au z8-10
+Clematis linearifolia|slender clematis of Western Australia|vine|three|4|E|green||star|cream|7-10|8|4|12|fast|brown|wall toxic native-au z9-11
+Clematis delicata|delicate clematis|vine|three|3|E|green||star|white|7-9|6|4|9|medium|brown|wall toxic native-au z9-11
+Clematis haenkeana|Haenke's clematis, barba de viejo|vine|pinnate|7|S|green||star|white|1-5|13|6|20|fast|brown|wall toxic native-sa z9-11
+Clematis bonariensis|cabello de ángel, Buenos Aires clematis|vine|pinnate|6|S|green||star|white|11-2|10|5|16|fast|brown|wall toxic native-sa z8-10
+Clematis campestris|barba de viejo, field clematis|vine|pinnate|5|S|green||star|white|10-2|9|5|13|fast|brown|wall toxic native-sa z8-10
+Clematis ispahanica|Isfahan clematis|vine|twice|5|D|blue||star|cream|6-9|5|3|7|medium|brown|wall toxic native-as z6-9
+Lonicera periclymenum 'Chic et Choc'|Chic et Choc common honeysuckle|vine|oval|2.5|D|green||trumpet|rose|6-9|4|3|6|fast|brown|wall pot toxic native-eu z5-9
+Lonicera periclymenum 'Strawberries and Cream'|Strawberries and Cream common honeysuckle|vine|oval|2.5|D|green||trumpet|rose|6-9|4|3|6|fast|brown|wall pot toxic native-eu z5-9
+Lonicera periclymenum 'Caprilia Cream'|Caprilia Cream common honeysuckle|vine|oval|2.5|D|green||trumpet|cream|6-9|5|3|7|fast|brown|wall pot toxic native-eu z5-9
+Lonicera periclymenum 'Berries Jubilee'|Berries Jubilee common honeysuckle|vine|oval|2.5|D|green||trumpet|cream|6-9|11|6|16|fast|brown|wall pot toxic native-eu z5-9
+Lonicera periclymenum 'La Gasnaisière'|La Gasnaisière common honeysuckle|vine|oval|2.5|D|green||trumpet|purple|6-9|11|5|16|fast|brown|wall pot toxic native-eu z5-9
+Lonicera periclymenum 'Honeybush'|Honeybush common honeysuckle|vine|oval|2.5|D|green||trumpet|rose|6-9|4|4|6|fast|brown|wall pot toxic native-eu z5-9
+Lonicera 'Mandarin'|Mandarin honeysuckle|vine|oval|3.5|D|green||trumpet|orange|5-7|13|6|20|fast|brown|wall z4-9
+Lonicera sempervirens 'Crimson Cascade'|Crimson Cascade coral honeysuckle|vine|oval|2.5|S|blue||trumpet|red|3-8|10|5|15|medium|brown|wall native-na z4-9
+Lonicera sempervirens 'Superba'|Superba coral honeysuckle|vine|oval|2.5|S|blue||trumpet|red|3-8|11|6|18|medium|brown|wall native-na z4-9
+Lonicera japonica 'Dart's World'|Dart's World Japanese honeysuckle|vine|oval|2.5|S|green||trumpet|rose|5-9|10|6|16|fast|brown|wall groundcover native-as z5-10
+Lonicera japonica 'Cream Cascade'|Cream Cascade Japanese honeysuckle|vine|oval|2.5|S|green||trumpet|cream|5-9|12|6|18|fast|brown|wall groundcover native-as z5-10
+Lonicera etrusca 'Superba'|Superba Etruscan honeysuckle|vine|oval|3|S|blue||trumpet|cream|6-8|12|6|18|medium|brown|wall native-eu z7-9
+Lonicera etrusca 'Donald Waterer'|Donald Waterer Etruscan honeysuckle|vine|oval|3|S|blue||trumpet|rose|6-8|12|6|18|medium|brown|wall native-eu z7-9
+Lonicera etrusca 'Michael Rosse'|Michael Rosse Etruscan honeysuckle|vine|oval|3|S|blue||trumpet|cream|6-8|12|6|18|medium|brown|wall native-eu z7-9
+Lonicera caprifolium 'Inga'|Inga Italian honeysuckle|vine|oval|3|D|blue||trumpet|rose|5-7|11|6|15|medium|brown|wall native-eu z5-8
+Lonicera × americana|American hybrid honeysuckle, large-flowered honeysuckle|vine|oval|3|D|blue||trumpet|pink|6-8|14|6|23|fast|brown|wall z6-9
+Wisteria floribunda 'Burford'|Burford Japanese wisteria|vine|pinnate|13|D|light|yellow|panicle|lavender|5-6|22|15|33|fast|grey|wall toxic native-as z5-9
+Wisteria sinensis 'Cooke's Special'|Cooke's Special Chinese wisteria|vine|pinnate|11|D|light|yellow|panicle|lavender|4-7|20|12|35|fast|grey|wall toxic native-as z5-9
+Wisteria 'Lavender Falls'|Lavender Falls wisteria, reblooming wisteria|vine|pinnate|12|D|light|yellow|panicle|lavender|5-8|16|10|25|fast|grey|wall toxic z5-9
+Wisteria frutescens 'Delta Blues'|Delta Blues Kentucky wisteria, Wisteria macrostachya Delta Blues|vine|pinnate|9|D|green|yellow|panicle|lavender|5-7|14|8|24|medium|grey|wall toxic native-na z5-9
+Hedera helix 'Curvaceous'|Curvaceous ivy, Curvaceous English ivy|vine|maple|2|E|variegated|||||4|3|10|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix '238th Street'|238th Street ivy, 238th Street English ivy|vine|heart|2.5|E|dark|||||8|5|18|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Teena'|Teena ivy, Teena English ivy|vine|maple|1.2|E|green|||||3|3|7|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Jubilee'|Jubilee ivy, Jubilee English ivy|vine|maple|1.2|E|variegated|||||3|3|7|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Schäfer Three'|Schäfer Three ivy, Schäfer Three English ivy|vine|maple|1.8|E|variegated|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Perkeo'|Perkeo ivy, Perkeo English ivy|vine|round|1.5|E|green|||||2|2|5|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Minty'|Minty ivy, Minty English ivy|vine|maple|1.6|E|striped|||||3|3|8|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Big Deal'|Big Deal ivy, Big Deal English ivy|vine|round|2.2|E|green|||||3|3|7|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Boskoop'|Boskoop ivy, Boskoop English ivy|vine|maple|2|E|green|||||3|3|7|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Brokamp'|Brokamp ivy, Brokamp English ivy|vine|lance|2|E|green|||||4|3|10|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Fantasia'|Fantasia ivy, Fantasia English ivy|vine|maple|1.8|E|variegated|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Kurios'|Kurios ivy, Kurios English ivy|vine|round|1.8|E|dark|||||2|1.5|4|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Star'|Star ivy, Star English ivy|vine|maple|1.5|E|green|||||3|3|8|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Telecurl'|Telecurl ivy, Telecurl English ivy|vine|maple|2|E|green|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Stuttgart'|Stuttgart ivy, Stuttgart English ivy|vine|maple|2|E|green|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Plattensee'|Plattensee ivy, Plattensee English ivy|vine|maple|1.4|E|dark|||||5|4|13|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Eugen Hahn'|Eugen Hahn ivy, Eugen Hahn English ivy|vine|maple|2|E|variegated|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Harald'|Harald ivy, Harald English ivy|vine|maple|2|E|variegated|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Garland'|Garland ivy, Garland English ivy|vine|maple|2.2|E|green|||||4|4|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Wingertsberg'|Wingertsberg ivy, Wingertsberg English ivy|vine|maple|2|E|dark|||||10|6|20|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Good's Self Branching'|Good's Self Branching ivy, Good's Self Branching English ivy|vine|maple|1.6|E|green|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Professor Friedrich Tobler'|Professor Friedrich Tobler ivy, Professor Friedrich Tobler English ivy|vine|three|2|E|green|||||3|3|8|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera helix 'Trinity'|Trinity ivy, Trinity English ivy|vine|maple|1.8|E|variegated|||||4|3|9|medium|brown|wall groundcover indoor pot toxic z5-9
+Hedera hibernica 'Hamilton'|Hamilton Atlantic ivy|vine|maple|4|E|green|||||11|7|22|fast|brown|wall groundcover toxic native-eu z6-9
+Hedera hibernica 'Rona'|Rona Atlantic ivy|vine|maple|3.5|E|striped|||||10|6|18|fast|brown|wall groundcover toxic native-eu z6-9
+Hedera hibernica 'Sulphurea'|Sulphurea Atlantic ivy|vine|maple|3|E|variegated|||||8|5|16|medium|brown|wall groundcover toxic native-eu z6-9
+Hedera colchica 'My Heart'|My Heart Persian ivy|vine|heart|7|E|dark|||||14|9|30|fast|brown|wall groundcover toxic native-as z6-9
+Hedera colchica 'Batumi'|Batumi Persian ivy|vine|heart|6|E|green|||||13|8|26|fast|brown|wall groundcover toxic native-as z6-9
+Hedera algeriensis 'Bellecour'|Bellecour Algerian ivy|vine|fig|7|E|green|||||14|9|30|fast|red|wall groundcover toxic native-af z7-10
+Hedera algeriensis 'Striata'|Striata Algerian ivy|vine|fig|6|E|striped|||||12|8|23|fast|red|wall groundcover toxic native-af z7-10
+Boquila trifoliolata|chameleon vine, mimic vine, pilpil voqui|vine|three|3|E|green||bell|cream|4-5|9|4|16|medium|brown|wall shade native-sa z8-10
+Calycocarpum lyonii|cupseed, Lyon's cupseed|vine|fig|7|D|green||panicle|white|5-6|20|8|35|fast|brown|wall toxic native-na z6-9
+Apios priceana|Price's groundnut, Price's potato bean|vine|pinnate|10|D|green||pea|pink|7-8|9|3|15|||edible wall native-na z5-8
+Aristolochia salvadorensis|Darth Vader plant, Salvador pipevine|upright|oval|8|E|green||trumpet|purple|4-8|4|3|6|medium|brown|shade toxic native-na z11-12
+Aristolochia gibertii|Gibert's pipevine, Paraguayan Dutchman's pipe|vine|heart|3.5|E|green||trumpet|brown|6-10|9|5|15|fast|green|wall toxic native-sa z9-11
+Aristolochia reticulata|Texas Dutchman's pipe, Texas pipevine, Red River snakeroot|leafy|heart|4|D|green||trumpet|purple|5-6|1.1|1|1.4|||medicinal toxic native-na z7-9
+Aristolochia westlandii|Westland's birthwort|vine|oval|9|E|green||trumpet|purple|3-5|14|7|25|medium|brown|wall toxic native-as z10-11
+Tecomanthe burungu|pink trumpet vine, Roaring Meg Creek trumpet vine|vine|pinnate|8|E|dark||trumpet|pink|4-9|15|7|30|fast|brown|wall native-au z10-12
+Fridericia chica|carajuru, crajiru, puca panga, Arrabidaea chica|vine|three|7|E|green||trumpet|magenta|5-9|16|8|33|fast|brown|wall medicinal native-na native-sa z10-12
+Cuspidaria convoluta|pink trumpet vine, Cuspidaria pterocarpa|vine|three|5|S|green||trumpet|pink|3-5|13|7|20|fast|brown|wall native-sa z9-11
+Tanaecium jaroba|cuieira, white trumpet liana|vine|three|8|E|dark||trumpet|white|5-10|18|9|33|fast|brown|wall native-na native-sa z11-12
+Dolichandra cynanchoides|Argentine red trumpet vine, sacha guasca, Macfadyena cynanchoides|vine|three|3|S|green||trumpet|red|4-9|12|6|20|fast|brown|wall native-sa z9-11
+Amphilophium paniculatum|bois couleuvre, painted trumpet vine, pico de pato|vine|three|6|E|green||lip|purple|6-11|18|8|35|fast|brown|wall native-na native-sa z10-12
+Codonopsis viridiflora|green-flowered bonnet bellflower|vine|oval|2|D|green||bell|green|7-8|4.5|1.5|6|||wall native-as z5-8
+Araujia odorata|strangler vine, latex plant, milkweed vine, Morrenia odorata, tasi|vine|arrow|4|S|green||star|white|5-10|12|6|20|fast|green|wall toxic native-sa z8-11
+Orthosia scoparia|leafless swallowwort, Cynanchum scoparium|vine|linear|1.5|E|green||star|green|5-9|10|5|16|medium|green|wall native-na native-sa z9-12
+Saba comorensis|rubber vine, bungo fruit, mbungo|vine|oval|4.5|E|dark||star|white|9-2|20|12|50|fast|brown|edible wall native-af z11-12
+Mandevilla hirsuta|hairy mandevilla|vine|oval|4|E|green||trumpet|yellow|5-11|9|4|15|fast|brown|wall toxic native-na native-sa z10-12
+Ichnocarpus frutescens|black creeper, sariva, shyama lata|vine|oval|3|E|dark||star|white|8-12|15|7|26|fast|brown|wall medicinal native-as native-au z10-12
+Parsonsia eucalyptophylla|gargaloo, monkey vine|vine|lance|5|E|dark||star|cream|10-3|18|8|33|medium|brown|wall native-au z9-11
+Urceola rosea|sour creeper, sour vine, Ecdysanthera rosea|vine|oval|2.5|E|green||panicle|pink|4-7|16|8|33|fast|red|wall edible native-as z9-12
+Asparagus scandens|climbing asparagus fern, krulkransie|vine|needle|0.6|E|green||star|white|8-10|4.5|3|7|medium|green|wall shade native-af z9-11
+Smilax pulverulenta|downy carrionflower|vine|heart|4|D|green|yellow|ball|green|5-6|6|3|8|||wall native-na z5-8
+Luzuriaga radicans|quilineja, coral vine of Chile|vine|oval|1|E|dark||star|white|6-8|2.5|2|6|slow|green|shade groundcover wall native-sa z8-10
+Dioscorea caucasica|Caucasian yam|vine|heart|5|D|green|yellow|spike|green|6-7|7|3|10|||wall medicinal native-as native-eu z5-9
+Tetracera scandens|stone leaf vine, climbing sandpaper vine|vine|oval|4|E|green||panicle|white|4-7|14|8|30|medium|brown|medicinal native-as z10-12
+Mikania cordata|bittervine, heartleaf hempvine|vine|heart|3.5|E|green||flat|white|8-1|10|6|20|fast|green|medicinal native-as native-af z10-12
+Mikania cordifolia|Florida Keys hempvine, heartleaf hempvine|vine|heart|3.5|E|green||flat|white|10-3|10|6|20|fast|green|wall native-na native-sa z9-12
+Rubus flagelliflorus|Chinese climbing bramble|vine|heart|6|E|dark||star|white|6-7|13|6|20|medium|white|wall shade native-as z7-9
+Metrosideros albiflora|large white rata, akatea|vine|oval|2.2|E|dark||brush|white|5-7|13|6|30|slow|brown|wall native-au z9-10
+Metrosideros colensoi|Colenso's rata|vine|oval|0.7|E|green||brush|white|5-8|10|5|20|slow|brown|wall native-au z9-10
+Tinospora smilacina|snakevine, wararrkaj|vine|heart|3.5|S|green||panicle|green|11-2|13|6|25|fast|grey|wall medicinal native-au z10-12
+Cissampelos capensis|dawidjies, dawidjieswortel, fynblaarklimop|vine|heart|1.2|E|grey||panicle|green|2-6|6|3|10|medium|brown|medicinal toxic native-af z9-11
+Pericampylus glaucus|broad-leaved moonseed|vine|heart|3.5|E|green||panicle|green|5-8|12|5|20|fast|brown|wall medicinal native-as z9-12
+Anamirta cocculus|fish berry, Indian berry, Levant nut|vine|heart|8|E|dark||panicle|cream|4-7|20|10|45|medium|grey|toxic medicinal native-as z11-12
+Ficus sarmentosa var. nipponica|nipponica fig, Japanese climbing fig|vine|lance|3|E|dark|||||11|7|22|medium|brown|wall native-as z8-10
+Freycinetia multiflora|climbing pandanus, Philippine climbing pandan|vine|sword|9|E|green||spathe|orange|1-12|9|5|20|slow|brown|wall shade native-as z10-12
+Hydrangea hydrangeoides 'Minsnow3'|Snow Sensation Japanese hydrangea vine, Flirty Girl hydrangea vine, Minsnow3|vine|heart|4.5|D|green|yellow|flat|white|6-8|15|8|30|medium|brown|wall shade native-as z5-9
+Hydrangea hydrangeoides 'Red Rhapsody'|Red Rhapsody Japanese hydrangea vine|vine|heart|4|D|green|yellow|flat|rose|6-7|14|7|25|slow|brown|wall shade native-as z5-9
+Hydrangea petiolaris 'Cordifolia'|Cordifolia climbing hydrangea|vine|heart|2|D|green|yellow|flat|white|6-7|9|5|20|slow|peeling|wall shade z4-8
+Hydrangea petiolaris 'Early Light'|Early Light climbing hydrangea|vine|heart|3.5|D|variegated|yellow|flat|white|6-7|10|6|20|slow|peeling|wall shade z4-8
+Hydrangea petiolaris 'Flying Saucer'|Flying Saucer climbing hydrangea|vine|heart|4|D|green|yellow|flat|white|6-7|18|10|40|slow|peeling|wall shade z4-8
+Parthenocissus quinquefolia 'Variegata'|variegated Virginia creeper|vine|hand|5|D|variegated|red||||15|8|26|fast|brown|wall screen toxic native-na z4-9
+Parthenocissus tricuspidata 'Ginza Lights'|Ginza Lights Boston ivy|vine|maple|4|D|variegated|red||||16|10|30|fast|brown|wall toxic native-as z4-9
+Parthenocissus tricuspidata 'Minutifolia'|small-leaved Boston ivy|vine|maple|2|D|green|red||||18|11|35|fast|brown|wall toxic native-as z4-9
+Trachelospermum jasminoides 'Major'|Major star jasmine|vine|oval|3.5|E|dark||star|white|4-6|16|8|28|medium|brown|wall groundcover pot toxic native-as z8-10
+Trachelospermum jasminoides 'Japonicum'|Japonicum star jasmine, Madison jasmine of gardens|vine|oval|3|E|dark||star|white|4-6|16|8|30|medium|brown|wall groundcover pot toxic native-as z8-10
+Trachelospermum jasminoides 'Mandianum'|Mandianum star jasmine, yellow star jasmine|vine|oval|2.2|E|dark||star|yellow|4-6|11|6|16|medium|brown|wall groundcover pot toxic native-as z8-10
+Trachelospermum jasminoides 'Chili and Vanilla'|Chili and Vanilla star jasmine|vine|oval|2.5|E|green||star|pink|4-6|7|3|9|medium|brown|wall groundcover pot toxic native-as z8-10
+Trachelospermum asiaticum 'Red Top'|Red Top Asiatic jasmine|vine|oval|1.6|E|green||star|cream|5-7|4|4|9|slow|brown|wall groundcover pot toxic native-as z8-10
+Trachelospermum asiaticum 'Summer Sunset'|Summer Sunset Asiatic jasmine|vine|oval|1.6|E|striped||star|cream|5-7|6|3|9|slow|brown|wall groundcover pot toxic native-as z8-10
+Trachelospermum asiaticum 'Minima'|Minima Asiatic jasmine, dwarf Asiatic jasmine|vine|oval|1.2|E|dark||star|cream|5-7|1|3|4|slow|brown|wall groundcover pot toxic native-as z8-10
+Bignonia capreolata 'Helen Fredel'|Helen Fredel crossvine|vine|lance|4.5|S|dark|purple|trumpet|orange|4-6|18|8|32|fast|brown|wall screen native-na z6-9
+Lapageria rosea 'Flesh Pink'|Flesh Pink copihue, Chilean bellflower Flesh Pink|vine|oval|4|E|dark||bell|pink|8-12|8|3|12|slow|green|wall shade native-sa z9-10
+Akebia trifoliata 'Deep Purple'|Deep Purple three-leaf akebia|vine|three|4|D|green|yellow|bell|purple|4-5|16|8|28|fast|brown|wall edible native-as z5-9
+Solanum crispum 'Elizabeth Jane Dunn'|Elizabeth Jane Dunn potato vine, variegated Chilean potato tree|vine|oval|3|S|variegated||star|violet|6-9|9|5|14|fast|green|wall toxic native-sa z8-10
+Schisandra chinensis 'Eastern Prince'|Eastern Prince magnolia vine, self-fertile schisandra|vine|oval|3.5|D|green|yellow|cup|white|5-6|13|6|20|medium|brown|edible medicinal wall native-as z4-7
+Bougainvillea 'Imperial Thai Delight'|Imperial Thai Delight bougainvillea|vine|oval|2.7|E|green||flat|white|1-12|11|8|18|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Jane Snook'|Jane Snook bougainvillea|vine|oval|2.7|E|green||flat|pink|1-12|12|8|20|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Singapore Pink'|Singapore Pink bougainvillea, Singapore Dark Pink|vine|oval|2.7|E|green||flat|pink|1-12|5|4|8|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Zulu Queen'|Zulu Queen bougainvillea|vine|oval|2.7|E|green||flat|magenta|1-12|12|8|20|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Gillian Greensmith'|Gillian Greensmith bougainvillea|vine|oval|2.7|E|green||flat|orange|1-12|14|10|25|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Mrs H.C. Buck'|Mrs H.C. Buck bougainvillea|vine|oval|2.7|E|green||flat|magenta|1-12|14|10|26|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Mrs McLean'|Mrs McLean bougainvillea, Mrs McClean, Orange King of some nurseries|vine|oval|2.7|E|green||flat|orange|1-12|14|10|25|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Refulgens'|Refulgens bougainvillea|vine|oval|2.7|E|green||flat|purple|1-12|15|10|28|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Thomasii'|Thomasii bougainvillea|vine|oval|2.7|E|green||flat|pink|1-12|14|10|26|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Turley's Special'|Turley's Special bougainvillea|vine|oval|2.7|E|green||flat|pink|1-12|12|8|20|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Violet de Mèze'|Violet de Mèze bougainvillea|vine|oval|2.7|E|green||flat|violet|1-12|13|9|23|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Purple Robe'|Purple Robe bougainvillea|vine|oval|2.7|E|green||flat|purple|1-12|14|10|25|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Miami Pink'|Miami Pink bougainvillea|vine|oval|2.7|E|green||flat|magenta|1-12|13|9|23|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Flame'|Flame bougainvillea|vine|oval|2.7|E|green||flat|orange|1-12|4|5|7|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Purple Star'|Purple Star bougainvillea|vine|oval|2.7|E|green||flat|purple|1-12|13|9|24|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Bambino Baby Alyssa'|Bambino Baby Alyssa bougainvillea|bush|oval|2.7|E|green||flat|white|1-12|4|4|6|fast|brown|wall hedge pot z9-12
+Bougainvillea 'Bambino Baby Sophia'|Bambino Baby Sophia bougainvillea|bush|oval|2.7|E|green||flat|orange|1-12|4|4|6|fast|brown|wall hedge pot z9-12
+Mandevilla 'Sunmandecrim'|Sun Parasol Crimson mandevilla, Sundaville Red, Sunmandecrim dipladenia|vine|oval|2.5|E|dark||trumpet|crimson|5-10|8|3|13|fast|brown|wall pot toxic z10-12
+Mandevilla 'Stars and Stripes'|Stars and Stripes mandevilla|vine|oval|3|E|dark||trumpet|red|5-10|5|2.5|8|fast|brown|wall pot toxic z10-12
+Mandevilla 'Diamantina Jade White'|Diamantina Jade White dipladenia|vine|oval|2.5|E|dark||trumpet|white|5-10|3|2.5|5|fast|brown|wall pot toxic z10-12
+Mandevilla 'Summer Snow'|Summer Snow mandevilla|vine|oval|2.5|E|dark||trumpet|white|5-10|5|3|9|fast|brown|wall pot toxic z10-12
+Mandevilla 'Tropical Dreams'|Tropical Dreams mandevilla|vine|oval|4|E|variegated||trumpet|pink|5-10|8|3|12|fast|brown|wall pot toxic z10-12
+Mandevilla 'My Fair Lady'|My Fair Lady mandevilla|vine|oval|2.5|E|dark||trumpet|white|5-10|6|3|10|fast|brown|wall pot toxic z10-12
+Mandevilla 'Bride's Cascade'|Bride's Cascade mandevilla|vine|oval|3|E|dark||trumpet|white|5-10|8|4|13|fast|brown|wall pot toxic z10-12
+Mandevilla 'Scarlet Pimpernel'|Scarlet Pimpernel mandevilla|vine|oval|2.5|E|dark||trumpet|red|5-10|6|3|10|fast|brown|wall pot toxic z10-12
+Mandevilla 'Vogue Audrey'|Vogue Audrey dipladenia|vine|oval|3|E|dark||trumpet|red|5-10|5|3|8|fast|brown|wall pot toxic z10-12
+Campsis radicans 'Praecox'|Praecox trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|red|6-9|18|8|30|fast|brown|wall screen toxic native-na z4-9
+Campsis radicans 'Ursynow'|Ursynow trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|orange|6-9|12|6|18|fast|brown|wall screen toxic native-na z4-9
+Campsis radicans 'Gabor'|Gabor trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|red|6-9|12|6|18|fast|brown|wall screen toxic native-na z4-9
+Campsis × tagliabueana 'Guilfoylei'|Guilfoylei trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|apricot|7-9|17|9|30|fast|brown|wall z5-9
+Campsis × tagliabueana 'Dancing Flame'|Dancing Flame trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|red|7-9|14|7|24|fast|brown|wall z5-9
+Campsis grandiflora 'Thunbergii'|Thunbergii Chinese trumpet vine|vine|pinnate|10|D|green|yellow|trumpet|orange|7-10|14|8|24|fast|brown|wall native-as z7-10
+Passiflora quadriglandulosa|red passion flower, four-glanded passion flower|vine|fig|5|E|green||star|red|5-10|12|6|22|fast|green|wall native-sa z10-12
+Passiflora phoenicea|crimson passion flower|vine|oval|6|E|dark||star|crimson|6-10|14|7|25|fast|green|wall native-sa z10-12
+Passiflora phoenicea 'Ruby Glow'|Ruby Glow passion flower|vine|oval|6|E|dark||star|crimson|6-10|14|7|25|fast|green|wall native-sa z10-12
+Passiflora perfoliata|Jamaican red passion flower, perfoliate passion flower|vine|fan|2|E|green||star|crimson|5-10|7|4|12|fast|green|wall native-na z10-12
+Passiflora standleyi|Standley's passion flower, granadilla montés|vine|fig|2.5|E|green||star|lavender|5-10|8|4|13|fast|green|wall native-na z10-12
+Passiflora sexflora|goatsfoot passionflower, six-flowered passion flower|vine|fan|3.5|E|green||star|white|1-12|9|5|15|fast|green|wall native-na z10-12
+Passiflora punctata|dotted passionflower|vine|fan|3|E|green||star|cream|5-10|9|5|14|fast|green|wall native-sa z10-12
+Passiflora multiflora|whiteflower passionflower, many-flowered passion flower|vine|oval|3.5|E|green||star|white|1-12|11|6|20|fast|green|wall native-na z10-12
+Passiflora helleri|Heller's passion flower|vine|fan|3|E|dark||star|cream|5-10|8|4|13|fast|green|wall native-na z10-12
+Passiflora lobata|hooked-hair passion flower, Tetrastylis lobata|vine|fig|4|E|green||star|lavender|5-10|12|6|20|fast|green|wall native-na z11-12
+Passiflora colinvauxii|Galápagos passion flower, Colinvaux's passion flower|vine|fan|3|E|green||star|white|5-10|9|5|15|fast|green|wall native-sa z10-12
+Passiflora boenderi|Boender's passion flower|vine|fan|4|E|striped||star|white|5-10|9|5|14|fast|green|wall native-na z11-12
+Passiflora porophylla|marbled passion flower, Passiflora organensis|vine|fan|2|E|silver||star|cream|5-10|5|3|8|fast|green|wall indoor pot native-sa z10-12
+Passiflora × lawsoniana|Lawson's passion flower|vine|oval|5|E|dark||star|purple|5-10|14|7|25|fast|green|wall z10-12
+Passiflora edmundoi|Edmundo's passion flower|vine|fig|3.5|E|green||star|purple|5-10|11|6|18|fast|green|wall native-sa z10-12
+Passiflora macrophylla|tree passion flower|multi|oval|30|S|green||star|white|6-10|11|7|18|medium|brown|native-sa z11-12
+Passiflora 'Pierre Pomié'|Pierre Pomié passion flower|vine|maple|5|E|green||star|lavender|6-10|12|6|20|fast|green|wall screen z8-11
+Passiflora 'New Incense'|New Incense passion flower|vine|lacemaple|5|D|green||star|violet|6-10|12|6|20|fast|green|wall screen z6-10
+Passiflora 'Saint Rule'|Saint Rule passion flower|vine|fig|5|E|green||star|white|6-10|12|6|20|fast|green|wall screen z8-11
+Passiflora 'Marijke'|Marijke passion flower|vine|maple|5|E|green||star|purple|6-10|12|6|20|fast|green|wall screen z8-11
+Passiflora 'Debby'|Debby passion flower|vine|maple|5|E|green||star|lavender|6-10|12|6|20|fast|green|wall screen z8-11
+Passiflora 'Witchcraft'|Witchcraft passion flower|vine|maple|5|E|green||star|purple|6-10|12|6|20|fast|green|wall screen z8-11
+Passiflora 'Pink Festival'|Pink Festival passion flower|vine|maple|5|E|green||star|pink|6-10|12|6|20|fast|green|wall screen z8-11
+Ipomoea lindheimeri|Lindheimer's morning glory, blue Texas morning glory|vine|fig|3|D|green||trumpet|blue|6-10|6|3|9|||wall toxic native-na z8-10
+Ipomoea pubescens|silky morning glory|vine|fig|2.5|D|green||trumpet|blue|7-10|5|2.5|8|||toxic native-na z8-11
+Ipomoea microdactyla|calcareous morning glory, man in the ground, wild potato morning glory|vine|heart|2.5|E|green||trumpet|red|5-11|7|4|11|||wall native-na z10-11
+Ipomoea tuboides|Hawaiian moonflower|vine|heart|4|E|green||trumpet|white|8-12|9|6|18|||z10-12
+Ipomoea albivenia|wild cotton, wildekatoen|vine|heart|6|D|green||trumpet|white|10-3|13|8|28|||native-af z10-12
+Ipomoea littoralis|whiteflower beach morning glory, coastal morning glory, Ipomoea gracilis|trail|heart|3|E|green||trumpet|magenta|1-12|5|8|10|||groundcover native-as native-au z10-12
+Ipomoea amnicola|red-center morning glory|vine|heart|4|E|green||trumpet|lavender|7-11|9|4|15|||wall native-sa z9-11
+Ipomoea tricolor 'Summer Skies'|Summer Skies morning glory|vine|heart|4|D|green||trumpet|blue|6-10|8|3|10|||wall screen toxic native-na z9-11
+Ipomoea purpurea 'Split Personality'|Split Personality morning glory|vine|heart|4|D|green||rose|magenta|6-10|7|3|9|||wall screen toxic native-na z9-11
+Ipomoea purpurea 'Party Dress'|Party Dress morning glory|vine|heart|4|D|green||trumpet|magenta|6-10|7|3|9|||wall screen toxic native-na z9-11
+Ipomoea purpurea 'Harlequin'|Harlequin morning glory|vine|heart|4|D|green||trumpet|mixed|6-10|8|3|10|||wall screen toxic native-na z9-11
+Ipomoea nil 'Cameo Elegance'|Cameo Elegance morning glory|vine|fig|4|D|variegated||trumpet|rose|6-10|5|2.5|7|||wall pot toxic z9-11
+Ipomoea nil 'Rose Silk'|Rose Silk morning glory|vine|fig|4|D|variegated||trumpet|rose|6-10|7|3|9|||wall pot toxic z9-11
+Thunbergia kirkii|blue sky shrub, Kirk's thunbergia|bush|lance|2|E|green||trumpet|lavender|1-12|2.5|2.5|3.5|medium|brown|pot native-af z9-12
+Thunbergia affinis|bush violet, wild blue thunbergia|sprawl|oval|2.5|E|dark||trumpet|violet|1-12|5|6|10|fast|brown|hedge native-af z10-12
+Thunbergia lutea|yellow Himalayan thunbergia|vine|heart|4|E|green||trumpet|yellow|7-10|10|6|18|fast|green|wall native-as z9-11
+Thunbergia 'Augusta Blue'|Augusta Blue sky vine, compact sky vine|vine|arrow|4|E|dark||trumpet|lavender|5-11|7|3|10|fast|green|wall pot z10-12
+Thunbergia alata 'Angel Wings'|Angel Wings black-eyed Susan vine|vine|arrow|2.5|E|green||star|white|6-10|6|2.5|8|fast||wall pot z9-11
+Thunbergia alata 'Orange Beauty'|Orange Beauty black-eyed Susan vine|vine|arrow|2.5|E|green||star|orange|6-10|6|2.5|8|fast||wall pot z9-11
+Thunbergia alata 'Sunrise Surprise'|Sunrise Surprise black-eyed Susan vine|vine|arrow|2.5|E|green||star|apricot|6-10|6|2.5|8|fast||wall pot z9-11
+Tropaeolum hookerianum|Hooker's nasturtium|vine|hand|0.8|D|green||trumpet|yellow|2-5|3|1.5|5|||wall pot native-sa z8-10
+Tropaeolum leptophyllum|slender-leaved nasturtium|vine|hand|1|D|green||trumpet|orange|5-9|4|2|6.5|||wall pot native-sa z8-10
+Tropaeolum sessilifolium|sessile-leaved nasturtium|vine|hand|0.6|D|green||trumpet|red|5-7|0.8|1|1.2|||wall pot native-sa z7-9
+Tropaeolum moritzianum|Moritz's nasturtium|vine|fig|2|D|green||trumpet|orange|6-10|7|3|11|||wall pot native-sa z9-11
+Tropaeolum looseri|Looser's nasturtium|vine|hand|0.8|D|green||trumpet|yellow|2-5|2.5|1.5|4|||wall pot native-sa z8-10
+Tropaeolum incisum|Patagonian nasturtium|vine|hand|1.2|D|green||trumpet|orange|5-8|0.5|2|0.8|||wall pot native-sa z7-9
+Tropaeolum majus 'Banana Split'|Banana Split nasturtium|trail|shield|2.5|D|green||trumpet|yellow|5-10|1.2|3.5|2|||edible pot groundcover z2-11
+Tropaeolum majus 'Red Wonder'|Red Wonder nasturtium|trail|shield|2.2|D|blue||trumpet|red|5-10|1|2.5|1.5|||edible pot z2-11
+Tropaeolum majus 'Troika Spotty Dotty'|Troika Spotty Dotty nasturtium|trail|shield|2.5|D|variegated||trumpet|cream|5-10|1.2|3|2|||edible pot z2-11
+Humulus lupulus 'Perle'|Perle hop|vine|maple|4.5|D|green||catkin|green|7-9|14|4.5|19|fast|green|wall edible z4-8
+Humulus lupulus 'Tettnanger'|Tettnanger hop|vine|maple|4.5|D|green||catkin|green|7-9|13|4.5|18|fast|green|wall edible z4-8
+Humulus lupulus 'Crystal'|Crystal hop|vine|maple|4.5|D|green||catkin|green|7-9|14|4.5|19|fast|green|wall edible z4-8
+Humulus lupulus 'Citra'|Citra hop|vine|maple|4.5|D|green||catkin|green|7-9|14|4.5|19|fast|green|wall edible z4-8
+Humulus lupulus 'Brewer's Gold'|Brewer's Gold hop|vine|maple|4.5|D|green||catkin|green|7-9|14|4.5|20|fast|green|wall edible z4-8
+Humulus lupulus 'Columbus'|Columbus hop|vine|maple|4.5|D|green||catkin|green|7-9|15|4.5|20|fast|green|wall edible z4-8
+Nymphaea 'Perry's Almost Black'|Perry's Almost Black water lily|float|pad|8|D|green||cup|crimson|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Cactus Pink'|Perry's Cactus Pink water lily|float|pad|8|D|green||star|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Crinkled Pink'|Perry's Crinkled Pink water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Darkest Red'|Perry's Darkest Red water lily|float|pad|8|D|green||cup|crimson|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Pink Beauty'|Perry's Pink Beauty water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Pink Bicolor'|Perry's Pink Bicolor water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Pink Delight'|Perry's Pink Delight water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Pink Heaven'|Perry's Pink Heaven water lily|float|pad|8|D|green||star|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Red Beauty'|Perry's Red Beauty water lily|float|pad|8|D|green||cup|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Red Bicolor'|Perry's Red Bicolor water lily|float|pad|8|D|green||cup|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Red Blaze'|Perry's Red Blaze water lily|float|pad|8|D|green||star|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Red Glow'|Perry's Red Glow water lily|float|pad|8|D|green||cup|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Red Star'|Perry's Red Star water lily|float|pad|8|D|green||star|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Red Volunteer'|Perry's Red Volunteer water lily|float|pad|8|D|green||cup|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Rich Rose'|Perry's Rich Rose water lily|float|pad|8|D|green||cup|rose|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Stellar Red'|Perry's Stellar Red water lily|float|pad|8|D|green||star|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Strawberry Pink'|Perry's Strawberry Pink water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Super Red'|Perry's Super Red water lily|float|pad|8|D|green||cup|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Super Rose'|Perry's Super Rose water lily|float|pad|8|D|green||cup|rose|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Super Yellow'|Perry's Super Yellow water lily|float|pad|8|D|green||cup|yellow|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Vivid Rose'|Perry's Vivid Rose water lily|float|pad|8|D|green||cup|rose|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's White Star'|Perry's White Star water lily|float|pad|8|D|green||star|white|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's White Wonder'|Perry's White Wonder water lily|float|pad|8|D|green||star|white|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Wildfire'|Perry's Wildfire water lily|float|pad|8|D|green||cup|magenta|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Yellow Sensation'|Perry's Yellow Sensation water lily|float|pad|8|D|green||cup|yellow|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Perry's Dwarf Red'|Perry's Dwarf Red water lily|float|pad|5|D|green||cup|red|6-9|0.25|3|0.35|medium||water z4-10
+Nymphaea 'Barbara Davies'|Barbara Davies water lily|float|pad|8|D|green||cup|apricot|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'J.C.N. Forestier'|J.C.N. Forestier water lily|float|pad|8|D|green||cup|apricot|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Leviathan'|Leviathan water lily|float|pad|8|D|green||cup|pink|6-9|0.35|7|0.5|medium||water z4-10
+Nymphaea 'Livingstone'|Livingstone water lily|float|pad|8|D|green||cup|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Louise'|Louise water lily|float|pad|8|D|green||cup|red|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Marguerite Laplace'|Marguerite Laplace water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Odalisque'|Odalisque water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Rosanna Supreme'|Rosanna Supreme water lily|float|pad|8|D|green||cup|pink|6-9|0.35|4|0.5|medium||water z4-10
+Nymphaea 'Yellow Princess'|Yellow Princess water lily|float|pad|8|D|green||cup|yellow|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Hever White'|Hever White water lily|float|pad|8|D|green||cup|white|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Andreana'|Andreana water lily|float|pad|8|D|green||cup|red|6-9|0.35|4|0.5|medium||water z4-10
+Nymphaea 'W.B. Shaw'|W.B. Shaw water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Turicensis'|Turicensis water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Razzberry'|Razzberry water lily|float|pad|8|D|green||cup|rose|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Rattana Ubol'|Rattana Ubol water lily|float|pad|8|D|green||cup|rose|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Berthold'|Berthold water lily|float|pad|4.5|D|green||cup|pink|6-9|0.25|2.5|0.35|medium||water z4-10
+Nymphaea 'Tanzanite'|Tanzanite tropical water lily|float|pad|11|D|green||star|violet|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Morada Bay'|Morada Bay tropical water lily|float|pad|11|D|green||star|violet|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Purple Zanzibar'|Purple Zanzibar tropical water lily|float|pad|11|D|green||star|purple|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Rose Zanzibar'|Rose Zanzibar tropical water lily|float|pad|11|D|green||star|rose|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Rose Star'|Rose Star tropical water lily|float|pad|11|D|green||star|pink|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Mrs C.W. Ward'|Mrs C.W. Ward tropical water lily|float|pad|11|D|green||star|pink|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Alice Tricker'|Alice Tricker tropical water lily|float|pad|11|D|green||star|white|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Kew's Stowaway Blues'|Kew's Stowaway Blues tropical water lily|float|pad|11|D|green||star|blue|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Laura Frase'|Laura Frase tropical water lily|float|pad|11|D|green||star|blue|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Miss Siam'|Miss Siam tropical water lily|float|pad|11|D|green||star|pink|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Sir Galahad'|Sir Galahad night-blooming water lily|float|pad|12|D|green||star|white|6-10|0.8|7|1.1|fast||water z10-12
+Nymphaea 'Mrs John A. Wood'|Mrs John A. Wood night-blooming water lily|float|pad|12|D|red||star|crimson|6-10|0.8|7|1.1|fast||water z10-12
+Nymphaea macrosperma|large-seeded water lily, blue lagoon water lily|float|pad|10|D|green||star|blue|5-10|0.7|6|1|fast||water native-au z10-12
+Nymphaea georginae|Georgina water lily|float|pad|12|D|green||star|blue|5-10|0.7|6|1|fast||water native-au z10-12
+Nymphaea hastifolia|arrow-leaved water lily, small white water lily|float|pad|5|D|green||star|white|5-10|0.4|3|0.6|fast||water native-au z11-12
+Nymphaea atrans|colour-changing water lily, Cape York water lily|float|pad|13|D|green||star|white|5-10|0.7|7|1|fast||water native-au z10-12
+Nymphaea ondinea|ondinea, submerged Kimberley water lily, Ondinea purpurea|under|strap|7|D|red||star|purple|5-10|0.8|1.5|1.2|fast||water native-au z11-12
+Nymphaea amazonum|Amazon water lily of the night, yellowish night water lily|float|pad|11|D|green||star|cream|5-10|0.7|6|1|fast||water native-na native-sa z10-12
+Nymphaea rudgeana|Rudge's water lily, toothed night water lily|float|pad|11|D|green||star|cream|5-10|0.7|6|1|fast||water native-na native-sa z10-12
+Nymphaea glandulifera|sleeping beauty water lily, white night water lily|float|pad|9|D|green||star|cream|5-10|0.7|5|1|fast||water native-na native-sa z10-12
+Nymphaea novogranatensis|Colombian white night water lily|float|pad|9|D|green||star|white|5-10|0.7|5|1|fast||water native-sa z10-12
+Nymphaea conardii|Conard's water lily|float|pad|8|D|green||star|white|5-10|0.7|4.5|1|fast||water native-na native-sa z10-12
+Nymphaea gardneriana|Gardner's water lily|float|pad|8|D|green||star|cream|5-10|0.7|4.5|1|fast||water native-sa z10-12
+Nymphaea prolifera|proliferating water lily, tuber-flowered water lily|float|pad|9|D|green||star|cream|5-10|0.7|6|1|fast||water native-na native-sa z10-12
+Nymphaea pulchella|dotleaf water lily, pretty water lily|float|pad|9|D|green||star|white|5-10|0.7|5|1|fast||water native-na native-sa z9-12
+Nymphaea heudelotii|West African dwarf water lily|float|pad|2.5|D|green||star|white|5-10|0.2|1.5|0.4|fast||water native-af z11-12
+Nymphaea stuhlmannii|yellow African water lily|float|pad|11|D|green||star|yellow|5-10|0.7|6|1|fast||water native-af z10-12
+Nymphaea nouchali var. petersiana|Zambezi blue water lily, Peters water lily, Nymphaea petersiana|float|pad|13|D|green||star|blue|5-10|0.7|7|1|fast||water native-af z10-12
+Nelumbo 'Ben Gibson'|Ben Gibson lotus|petiole|shield|15|D|blue||rose|pink|6-9|3.5|4|4.5|fast||water cutflower z4-11
+Nelumbo 'Glen Gibson'|Glen Gibson lotus|petiole|shield|15|D|blue||rose|rose|6-9|3.5|4|4.5|fast||water cutflower z4-11
+Nelumbo 'Linda'|Linda lotus|petiole|shield|16|D|blue||cup|pink|6-9|3.5|4|4.5|fast||water cutflower z4-11
+Nelumbo 'Night and Day'|Night and Day lotus|petiole|shield|15|D|blue||cup|pink|6-9|3.5|4|4.5|fast||water cutflower z4-11
+Nelumbo 'Perry's Super Star'|Perry's Super Star lotus|petiole|shield|18|D|blue||rose|pink|6-9|3.5|4.5|4.5|fast||water cutflower z4-11
+Nelumbo 'Suzanne'|Suzanne lotus|petiole|shield|17|D|blue||cup|pink|6-9|4|4.5|5|fast||water cutflower z4-11
+Nelumbo 'Debbie Gibson'|Debbie Gibson lotus|petiole|shield|20|D|blue||cup|cream|6-9|5|5|6|fast||water cutflower z4-11
+Nelumbo 'Little Tom Thumb'|Little Tom Thumb lotus|petiole|shield|9|D|blue||cup|pink|6-9|1.8|2|2.5|fast||water cutflower z4-11
+Nelumbo 'Wan-er Hong'|Wan'er Hong lotus, Wan'er red bowl lotus|petiole|shield|9|D|blue||rose|rose|6-9|1.8|2|2.5|fast||water cutflower z4-11
+Nelumbo 'Buddha's Seat'|Buddha's Seat lotus|petiole|shield|14|D|blue||rose|pink|6-9|3|3|4|fast||water cutflower z4-11
+Rhizophora racemosa|West African red mangrove, tall red mangrove, mangle rojo|multi|oval|5.5|E|dark||star|yellow|1-12|22|18|45|medium|grey|water native-af native-na native-sa z11-12
+Rhizophora × harrisonii|Harrison's mangrove, hybrid red mangrove|multi|oval|5.5|E|dark||star|yellow|1-12|20|18|45|medium|grey|water native-af native-na native-sa z11-12
+Rhizophora × lamarckii|Lamarck's hybrid mangrove, hybrid stilt mangrove|multi|oval|5.5|E|dark||star|cream|1-12|25|20|50|medium|grey|water native-as native-au z11-12
+Bruguiera parviflora|small-leaved orange mangrove, lenggadai, hangalai|column|lance|4|E|light||star|green|1-12|26|13|50|medium|grey|water native-as native-au z11-12
+Ceriops decandra|goran, flat-leaved spurred mangrove, clumped yellow mangrove|multi|spoon|3|E|green||star|white|1-12|9|7|20|slow|pale|water native-as z11-12
+Ceriops australis|smooth-fruited yellow mangrove, yellow mangrove|multi|spoon|2.5|E|green||star|white|1-12|9|7|18|slow|pale|water native-au z11-12
+Avicennia bicolor|mangle salado, bicoloured black mangrove|round|oval|4|E|grey||head|white|1-12|20|16|45|medium|grey|water native-na z11-12
+Avicennia marina var. rumphiana|api-api bulu, hairy grey mangrove, Avicennia lanata, Avicennia rumphiana|round|oval|3.5|E|grey||ball|yellow|3-9|24|20|50|medium|dark|water native-as native-au z11-12
+Sonneratia griffithii|Griffith's mangrove apple, perepat of the Andaman coast|round|round|4|E|green||brush|white|1-12|25|22|50|medium|brown|water native-as z11-12
+Brownlowia tersa|dungun air, mangrove linden|bush|lance|4.5|E|grey||panicle|pink|1-12|5|5|10|slow|grey|water native-as z11-12
+Dalbergia candenatensis|coin vine of the East, mangrove rosewood vine|vine|pinnate|3|E|green||pea|white|5-10|10|8|22|medium|brown|water native-as native-au z11-12
+Finlaysonia obovata|kalak kambing, mangrove milk vine|vine|spoon|4.5|E|green||star|purple|5-10|9|5|20|fast|green|water toxic native-as native-au z11-12
+Sarcolobus globosus|mangrove dog-bane vine, sarcolobus vine|vine|oval|3.5|E|green||star|purple|5-11|8|4|16|fast|green|water toxic native-as z11-12
+Tabebuia palustris|swamp trumpet tree, mangle marica, mangrove trumpet tree|multi|three|5|E|dark||trumpet|white|1-12|9|7|18|medium|grey|water native-na native-sa z11-12
+Acanthus volubilis|climbing sea holly, twining sea holly|vine|lance|3|E|green||lip|white|3-9|4|3|8|fast|green|water native-as z11-12
+Dendrolobium umbellatum|horse bush, sea vetch tree|bush|three|5|E|green||pea|white|6-10|8|8|13|medium|brown|native-as native-au native-af z11-12
+Spinifex hirsutus|hairy spinifex, rolling spinifex, beach spinifex of Western Australia|sprawl|blade|10|E|silver||globe|silver|9-12|1.2|7|2|||groundcover native-au z9-11
+Euphorbia mesembryanthemifolia|coastal beach sandmat, seaside spurge|sprawl|oval|0.4|E|blue||head|white|1-12|0.7|1.5|1.2|||groundcover toxic native-na z10-12
+Euphorbia atoto|dune spurge, atoto|sprawl|oval|1.2|E|blue||head|white|1-12|1.2|1.8|2|||groundcover toxic native-as native-au z10-12
+Melanthera nivea|snow squarestem, pineland squarestem, cat tongue|leafy|arrow|4|D|green||head|white|1-12|4|3|6|||native-na native-sa z8-11
+Threlkeldia diffusa|coast bonefruit, wallaby saltbush|mat|thick|0.5|E|green|||||0.4|3|0.7|||groundcover edible native-au z9-10
+Nitraria sibirica|Siberian saltbush, Siberian nitre bush, bai ci|sprawl|spoon|0.8|D|grey||star|white|5-6|2.5|5|4|slow|pale|edible groundcover native-as z4-8
+Armeria maritima subsp. californica|California sea pink, California thrift|clump|blade|3.5|E|green||globe|pink|3-7|0.8|0.9|1.2|||groundcover native-na z7-10
+Astragalus pycnostachyus|marsh milkvetch, brine milkvetch, Ventura marsh milkvetch|leafy|pinnate|5|S|silver||pea|cream|6-10|2|2|3|||toxic native-na z9-10
+Monardella undulata|curly-leaved monardella, San Luis Obispo monardella|leafy|linear|1|S|green||ball|lavender|5-7|0.8|1|1.5|||herb native-na z8-10
+Limonium australe|yellow sea lavender, native sea lavender|rosette|spoon|2.5|E|green||panicle|pink|11-2|1|0.7|1.5|||native-au z9-11
+Hudsonia ericoides|golden heather, pine barren golden heather, false heather|cushion|needle|0.3|E|green||star|yellow|5-6|0.5|1|0.7|slow|brown|groundcover native-na z3-7
+Lepturus repens|Pacific island thintail, stalky grass, thintail|turf|blade|6|E|green||spike|green|1-12|0.8|2|1.4|||groundcover native-as native-au native-af z10-12
+Thuarea involuta|Kuroiwa grass, beach tail grass, bird's beak grass|turf|blade|2|E|green||spike|green|3-10|0.4|3|0.7|||groundcover native-as native-au native-af z10-12
+Sida fallax|ilima, yellow ilima, ilima papa, golden mallow|sprawl|heart|1.7|E|silver||cup|gold|1-12|2|4|4.5|fast|brown|groundcover hedge cutflower medicinal z10-12
+Nama sandwicensis|hinahina kahakai, Hawaii fiddleleaf|mat|spoon|0.5|E|silver||bell|purple|1-12|0.2|1|0.3|||groundcover z11-12
+Chenopodium oahuense|aheahea, alaweo, Hawaiian goosefoot|bush|toothed|1.2|E|grey||spike|green|1-12|3.5|3.5|7|fast|brown|edible z10-12
+Fimbristylis ferruginea|rusty sedge, West Indian fimbry|erect|blade|12|E|green||head|brown|5-11|1.6|1|2.6|||water native-na native-sa native-af native-as native-au z9-12
+Canavalia lineata|coastal jackbean, hama-nata-mame|trail|three|5|E|green||pea|pink|6-9|0.8|9|1.5|fast||groundcover toxic native-as z9-12
+Carex paleacea|chaffy sedge, salt-marsh sedge|clump|blade|20|D|green||catkin|brown|6-7|2|1.5|2.8|||water native-na native-eu z3-6
+Sporobolus cynosuroides|big cordgrass, giant cordgrass, Spartina cynosuroides|reed|blade|26|D|green|gold|panicle|brown|7-9|7|6|10|||water native-na z6-10
+Lilaeopsis polyantha|Australian lilaeopsis, jointed swampstalks|mat|linear|3|E|green||flat|white|10-3|0.3|1|0.7|||water native-au z8-10
+Eryngium vesiculosum|prickfoot, prostrate sea holly|rosette|toothed|4|S|green||head|blue|11-3|0.4|1|0.7|||groundcover native-au z8-10
+Atriplex amnicola|river saltbush, swamp saltbush|sprawl|lance|0.8|E|grey|||||4|8|7|fast|grey|hedge native-au z8-11
+Atriplex undulata|wavy-leaf saltbush, zampa crespa|bush|toothed|0.8|E|grey|||||3|5|5|fast|grey|native-sa z8-10
+Maireana oppositifolia|salt bluebush, heathy bluebush|bush|scale|0.2|E|blue|||||3.5|3.5|6|medium|grey|native-au z9-11
+Swainsona lessertiifolia|coast swainson pea, poison pea, Darling pea of the coast|sprawl|pinnate|3|E|green||pea|purple|7-12|0.9|2|1.5|||groundcover toxic native-au z8-10
+Stackhousia spathulata|coast candles, coast stackhousia|clump|spoon|1|E|green||spike|cream|8-1|1|1|1.6|||native-au z9-10
+Senecio spathulatus|coast groundsel|sprawl|spoon|1.5|E|green||daisy|yellow|9-3|1.2|2.2|2|||groundcover toxic native-au z9-10
+Arctotheca prostrata|creeping capeweed, prostrate capeweed, sterile cape weed|mat|oak|5|E|green||daisy|yellow|1-12|0.4|3|0.7|fast||groundcover native-af z9-11
+Gladiolus gueinzii|beach gladiolus, coastal gladiolus, strandgladiolus|bulb|sword|12|D|green||trumpet|lavender|9-1|1.2|0.4|1.9|||native-af z9-11
+Thinopyrum distichum|sea wheat, South African sea wheat, coastal wheatgrass|erect|blade|10|E|blue||spike|green|10-1|1.8|2.5|2.6|||groundcover native-af z8-10
+Aquarius grandiflorus|chapeu de couro, large-flowered burhead, Echinodorus grandiflorus|petiole|heart|11|E|green||cup|white|5-10|3.5|3|5.5|fast||water medicinal native-sa native-na z9-12
+Aquarius horizontalis|horizontal sword plant, Echinodorus horizontalis|petiole|heart|6|E|green||star|white|6-10|1.3|1.3|2|medium||water native-sa z10-12
+Aquarius subalatus|winged sword plant, Echinodorus subalatus|petiole|lance|9|E|green||star|white|6-10|1.5|1.2|2.5|medium||water native-na native-sa z10-12
+Aquarius major|ruffled Amazon sword, Echinodorus maior, Echinodorus martii|under|lance|15|E|light|||||1.4|1.2|2|medium||water native-sa z10-12
+Aponogeton undulatus|undulate aponogeton, viviparous aponogeton|under|lance|10|E|light||spike|white|1-12|1.2|0.8|1.8|fast||water native-as z10-12
+Aponogeton bernierianus|Bernier's lace plant, bullate aponogeton|under|strap|16|E|dark||spike|pink|4-9|1.3|1|2.3|slow||water native-af z10-12
+Aponogeton capuronii|Capuron's aponogeton|under|lance|14|E|dark||spike|white|1-12|1.3|1|1.8|medium||water native-af z10-12
+Aponogeton satarensis|Satara aponogeton, Y-shaped waytura|clump|lance|6|D|green||spike|lavender|7-9|0.7|0.6|1|||water native-as z10-11
+Limnophyton obtusifolium|arrow-leaved limnophyton, African arrowhead|petiole|arrow|8|D|green||star|white|6-11|2.4|1.5|3.8|fast||water native-af native-as z10-12
+Hydrocleys martii|large-leaved water poppy, Martius' water poppy|float|oval|3.5|D|green||cup|yellow|6-10|0.35|3.5|0.5|fast||water native-sa z10-12
+Ottelia cordata|heart-leaved ottelia|float|heart|5|D|green||cup|white|5-10|0.4|2.5|0.6|medium||water native-as z10-12
+Blyxa aubertii|Aubert's blyxa, roundfruit blyxa|under|blade|9|D|light||star|white|7-10|0.8|0.7|1.2|fast||water native-as native-au native-af z8-12
+Blyxa octandra|stemless blyxa|under|blade|14|D|light||star|white|7-10|1.1|0.9|1.7|fast||water native-as native-au z10-12
+Myriophyllum verrucosum|red water milfoil|under|cut|0.5|E|red|||||1.5|0.8|3|fast||water native-au z9-11
+Myriophyllum caput-medusae|coarse water milfoil|under|cut|1.5|E|green|||||2|1|4|fast||water native-au z8-11
+Typha gracilis|slender dwarf bulrush, graceful cattail|reed|blade|20|D|green||catkin|brown|6-8|2.4|1.5|3.3|medium||water native-eu native-as z4-9
+Lythrum lineare|wand loosestrife, narrowleaf loosestrife, saltmarsh loosestrife|leafy|linear|1.2|D|green||star|white|6-10|2.7|1.8|4|||water native-na z6-10
+Pontederia rotundifolia|round-leaved pickerelweed, tropical pickerelweed|mat|heart|4|E|green||spike|lavender|1-12|0.8|4|1.3|fast||water native-na native-sa z10-12
+Pontederia sagittata|arrow-leaved pickerelweed, Mexican pickerelweed|petiole|arrow|7|E|green||spike|lavender|4-11|2.6|2|4|fast||water native-na z9-12
+Pontederia diversifolia|variable-leaf water hyacinth, small water hyacinth, Eichhornia diversifolia|float|oval|1.5|E|green||star|lavender|1-12|0.3|2|0.5|fast||water native-na native-sa z10-12
+Thalia multiflora|many-flowered alligator flag, talia|petiole|paddle|18|E|green||spike|violet|6-11|5|3|7.5|fast||water native-sa z9-11
+Thalia geniculata 'Ruminoides'|red-stemmed thalia, red-stemmed alligator flag, red stem thalia|petiole|paddle|24|D|green||spike|lavender|6-10|7|3.5|10|fast||water native-na native-sa native-af z8-12
+Urospatha sagittifolia|arrow-leaved urospatha, water dragon arum|petiole|arrow|15|E|green||spathe|brown|5-10|3.5|3|5|medium||water toxic native-sa z10-12
+Pilularia americana|American pillwort|turf|linear|2|E|green|||||0.15|1|0.3|slow||water native-na z6-9
+Sagittaria lancifolia 'Ruminoides'|red-stemmed bulltongue arrowhead, red-stemmed sagittaria|petiole|lance|12|D|green||star|white|5-10|3|2|4.5|fast||water native-na z7-11
+Equisetum hyemale 'Robustum'|giant horsetail, robust scouring rush|erect|none|36|E|dark|||||4.5|4|7|fast||water screen toxic native-na z4-10
+Iris versicolor 'Between the Lines'|Between the Lines blue flag|clump|sword|18|D|green||iris|white|5-6|1.8|1.3|2.2|medium||water toxic native-na z3-9
+Iris × robusta 'Mountain Brook'|Mountain Brook iris|clump|sword|26|D|green||iris|violet|5-6|2.6|2|3.3|medium||water toxic z4-9
+Iris 'Red Echo'|Red Echo Louisiana iris|clump|sword|28|S|green||iris|red|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Cherry Bounce'|Cherry Bounce Louisiana iris|clump|sword|28|S|green||iris|red|4-6|3|2|3.5|fast||water cutflower z5-10
+Potamogeton gayi|Gay's pondweed, slender pondweed|under|linear|2.5|E|bronze|||||1.5|0.6|2.5|fast||water native-sa z9-11
+Bacopa lanigera|hairy water hyssop, woolly bacopa|under|round|0.8|E|light||star|violet|5-10|0.9|0.5|1.5|medium||water native-sa z10-12
+Ammannia gracilis|delicate ammannia, red ammannia|under|lance|3.5|E|bronze|||||1.3|0.7|2|medium||water native-af z10-12
+Ammannia senegalensis|copper ammannia, Senegal ammannia|under|lance|1.5|E|bronze|||||0.9|0.5|1.3|medium||water native-af z10-12
+Ammannia pedicellata|golden nesaea, Nesaea pedicellata|under|lance|3|E|gold|||||1.3|0.8|2|medium||water native-af z10-12
+Ammannia praetermissa|red nesaea, Nesaea praetermissa|under|lance|2.5|E|red|||||1|0.6|1.5|slow||water native-af z10-12
+Hydrocharis dubia|Asian frogbit, shui bie|float|round|2|D|green||star|white|7-10|0.2|2|0.3|fast||water native-as native-au z6-11
+Aeschynomene fluitans|giant water sensitive plant, water mimosa|float|pinnate|3|E|green||pea|yellow|5-11|0.4|5|0.7|fast||water native-af z10-12
+Hymenocallis crassifolia|coastal Carolina spider lily|bulb|strap|22|D|green||lily|white|4-6|1.8|1.2|2.3|medium||water toxic native-na z7-10
+Gratiola virginiana|roundfruit hedge hyssop, Virginia hedge hyssop|leafy|toothed|1.5|D|light||trumpet|white|4-9|0.7|0.6|1.2|||water native-na z5-9
+Drosera hartmeyerorum|Hartmeyers' sundew|leafy|linear|3|D|green||star|pink|3-7|0.4|0.5|0.7|||pot indoor native-au z11-12
+Drosera kenneallyi|Kenneally's sundew|rosette|spoon|1.2|D|red||star|white|11-4|0.25|0.25|0.4|||pot indoor native-au z11-12
+Drosera collinsiae|Collins' sundew|rosette|spoon|3|E|red||star|pink|5-10|0.7|0.35|1|||pot indoor native-af z9-11
+Drosera ultramafica|ultramafic sundew|rosette|spoon|2|E|red||star|pink|1-12|0.4|0.3|0.7|||pot indoor native-as z11-12
+Sarracenia × wrigleyana|Wrigley's pitcher plant|clump|spoon|12|E|variegated||bell|red|4-5|0.9|1|1.3|slow||water pot native-na z7-9
+Sarracenia × courtii|Court's pitcher plant|rosette|spoon|8|E|red||bell|crimson|4-5|0.6|1|0.9|slow||water pot native-na z7-9
+Sarracenia × harperi|Harper's pitcher plant|clump|spoon|20|D|light||bell|yellow|4-5|1.8|1|2.4|slow||water pot native-na z7-9
+Nepenthes spathulata|spathulate pitcher plant|trail|strap|9|E|green||spike|brown|1-12|1.4|2|7|slow||indoor pot native-as z11-12
+Nepenthes rowaniae|Rowan's pitcher plant, Cape York pitcher plant|trail|strap|9|E|green||spike|brown|1-12|1.6|1.6|7|slow||indoor pot native-au z11-12
+Nepenthes tenax|swamp pitcher plant of Cape York, tenax pitcher plant|leafy|strap|6|E|green||spike|brown|1-12|1.7|1|3.3|slow||indoor pot native-au z11-12
+Nepenthes glandulifera|glandular pitcher plant, black-spotted pitcher plant|trail|strap|8|E|green||spike|brown|1-12|1.4|1.6|7|slow||indoor pot native-as z11-12
+Nepenthes 'St. Gaya'|St. Gaya tropical pitcher plant, monkey cups|trail|strap|9|E|green||spike|brown|1-12|1.8|2|8|medium||indoor pot z10-12
+Pinguicula villosa|hairy butterwort|rosette|oval|0.4|D|light||trumpet|violet|6-7|0.15|0.08|0.25|||water native-eu native-as native-na z1-5
+Pinguicula ramosa|branched butterwort, Koshinso|rosette|oval|0.6|D|pink||trumpet|lavender|6-7|0.25|0.12|0.4|||pot native-as z5-7
+Pinguicula poldinii|Poldini's butterwort|rosette|strap|2.5|D|light||trumpet|violet|5-7|0.3|0.3|0.5|||pot native-eu z6-8
+Pinguicula colimensis|Colima butterwort|rosette|round|3|E|light||trumpet|magenta|5-10|0.5|0.5|0.7|||indoor pot native-na z10-11
+Byblis rorida|dewy rainbow plant|leafy|linear|2.5|D|green||star|lavender|4-9|0.5|0.6|0.9|||pot indoor native-au z10-12
+Byblis aquatica|swamp rainbow plant, aquatic byblis|sprawl|linear|1.8|D|red||star|purple|4-9|0.3|0.7|0.6|||pot indoor native-au z10-12
+Genlisea lobata|lobed corkscrew plant|rosette|spoon|0.6|E|green||pea|violet|1-12|0.4|0.15|0.6|||pot indoor native-sa z10-11
+Paepalanthus bromelioides|bromeliad pipewort, sempre-viva of the Cipó hills|rosette|strap|12|E|blue||ball|white|1-12|1.8|1.8|2.6|slow||pot native-sa z10-11
+Utricularia endresii|Endres' bladderwort, orchid bladderwort|clump|spoon|3|D|green||lip|lavender|5-7|0.7|0.4|1.2|||indoor pot native-na native-sa z10-12
+Utricularia campbelliana|Campbell's bladderwort, red-flowered bladderwort|mat|spoon|0.7|E|green||lip|red|1-12|0.4|0.3|0.6|||indoor pot native-sa z10-11
+Utricularia striata|striped bladderwort, fibrous bladderwort|under|cut|0.5|S|green||lip|yellow|4-10|0.7|1.5|1.2|||water native-na z6-10
+Utricularia juncea|southern bladderwort, rush bladderwort|mat|linear|0.4|S|green||lip|yellow|7-11|0.8|0.3|1.3|||water pot native-na native-sa z7-11
+Utricularia uniflora|single bladderwort|mat|linear|0.4|E|green||lip|lavender|9-2|0.5|0.3|0.8|||water pot native-au z9-10
+Utricularia pubescens|downy bladderwort|mat|round|0.2|E|green||lip|lavender|1-12|0.4|0.3|0.7|||indoor pot native-af native-as native-sa z10-12
+Utricularia microcalyx|small-calyx bladderwort|mat|round|0.3|E|green||lip|lavender|1-12|0.4|0.4|0.6|||indoor pot native-af z10-11
+Utricularia uliginosa|Asian bog bladderwort|mat|linear|1|E|green||lip|blue|6-10|0.5|0.4|0.9|||water pot native-as native-au z9-12
+Utricularia prehensilis|clinging bladderwort, twining bladderwort|mat|linear|1.2|E|green||lip|yellow|1-12|0.6|0.4|1.1|||indoor pot native-af z10-11
+Utricularia parthenopipes|girlish pipes bladderwort|mat|linear|0.3|E|green||lip|white|1-12|0.2|0.3|0.35|||indoor pot native-sa z10-11
+Utricularia simulans|fringed bladderwort|mat|linear|0.3|E|green||lip|yellow|1-12|0.3|0.3|0.6|||water pot native-na native-sa native-af z9-12
+Dionaea muscipula 'G14'|G14 Venus flytrap|rosette|spoon|4|S|light||star|white|5-6|0.45|0.55|0.6|slow||water indoor pot z6-9
+Dionaea muscipula 'G16'|G16 Venus flytrap, Slack's Giant Venus flytrap|rosette|spoon|4|S|light||star|white|5-6|0.45|0.6|0.6|slow||water indoor pot z6-9
+Dionaea muscipula 'Green Dragon'|Green Dragon Venus flytrap|rosette|spoon|3|S|red||star|white|5-6|0.4|0.45|0.5|slow||water indoor pot z6-9
+Dionaea muscipula 'Pink Venus'|Pink Venus flytrap|rosette|spoon|3.5|S|light||star|white|5-6|0.6|0.4|0.7|slow||water indoor pot z6-9
+Dionaea muscipula 'Dracula'|Dracula Venus flytrap|rosette|spoon|3|S|green||star|white|5-6|0.4|0.45|0.5|slow||water indoor pot z6-9
+Dionaea muscipula 'Triton'|Triton Venus flytrap|rosette|spoon|2.5|S|light||star|white|5-6|0.35|0.4|0.45|slow||water indoor pot z6-9
+Dionaea muscipula 'Spider'|Spider Venus flytrap|rosette|spoon|3|S|light||star|white|5-6|0.4|0.45|0.5|slow||water indoor pot z6-9
+Dionaea muscipula 'Trichterfalle'|Trichterfalle Venus flytrap, funnel trap|rosette|spoon|3|S|light||star|white|5-6|0.4|0.45|0.5|slow||water indoor pot z6-9
+Dionaea muscipula 'Fondue'|Fondue Venus flytrap|rosette|spoon|3|S|light||star|white|5-6|0.4|0.45|0.5|slow||water indoor pot z6-9
+Dionaea muscipula 'Phalanx'|Phalanx Venus flytrap|rosette|spoon|3|S|light||star|white|5-6|0.4|0.45|0.5|slow||water indoor pot z6-9
+Dionaea muscipula 'Creeping Death'|Creeping Death Venus flytrap|rosette|spoon|3|S|light||star|white|5-6|0.4|0.5|0.5|slow||water indoor pot z6-9
+Lathyrus odoratus 'Percy Thrower'|Percy Thrower sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Blue Ripple'|Blue Ripple sweet pea|vine|pinnate|3|D|green||pea|blue|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Earl Grey'|Earl Grey sweet pea|vine|pinnate|3|D|green||pea|purple|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Three Times as Sweet'|Three Times as Sweet sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Our Harry'|Our Harry sweet pea|vine|pinnate|3|D|green||pea|blue|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Oban Bay'|Oban Bay sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Karen Louise'|Karen Louise sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Eclipse'|Eclipse sweet pea|vine|pinnate|3|D|green||pea|purple|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Champagne Bubbles'|Champagne Bubbles sweet pea|vine|pinnate|3|D|green||pea|apricot|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Naomi Nazareth'|Naomi Nazareth sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Valerie Harrod'|Valerie Harrod sweet pea|vine|pinnate|3|D|green||pea|pink|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Lady Grisel Hamilton'|Lady Grisel Hamilton sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Countess Cadogan'|Countess Cadogan sweet pea|vine|pinnate|3|D|green||pea|blue|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Queen Alexandra'|Queen Alexandra sweet pea|vine|pinnate|3|D|green||pea|red|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Unique'|Unique sweet pea|vine|pinnate|3|D|green||pea|blue|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Hannah Dale'|Hannah Dale sweet pea|vine|pinnate|3|D|green||pea|purple|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Sir Jimmy Shand'|Sir Jimmy Shand sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Pandemonium'|Pandemonium sweet pea|vine|pinnate|3|D|green||pea|purple|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Suzy Z'|Suzy Z sweet pea|vine|pinnate|3|D|green||pea|lavender|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Pip's Cornish Cream'|Pip's Cornish Cream sweet pea|vine|pinnate|3|D|green||pea|cream|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Barry Dare'|Barry Dare sweet pea|vine|pinnate|3|D|green||pea|red|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Red Ensign'|Red Ensign sweet pea|vine|pinnate|3|D|green||pea|red|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Nelly Viner'|Nelly Viner sweet pea|vine|pinnate|3|D|green||pea|pink|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Alan Titchmarsh'|Alan Titchmarsh sweet pea|vine|pinnate|3|D|green||pea|pink|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Queen Mother'|Queen Mother sweet pea|vine|pinnate|3|D|green||pea|pink|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Aphrodite'|Aphrodite sweet pea|vine|pinnate|3|D|green||pea|white|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Perfume Delight'|Perfume Delight sweet pea|vine|pinnate|3|D|green||pea|mixed|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Rosy Frills'|Rosy Frills sweet pea|vine|pinnate|3|D|green||pea|pink|5-8|6|1.5|8|||cutflower wall pot toxic z2-11
+Lathyrus odoratus 'Sugar 'n' Spice'|Sugar 'n' Spice sweet pea, trailing sweet pea|trail|pinnate|3|D|green||pea|mixed|5-8|0.8|1.5|1|||pot toxic z2-11
+Lathyrus odoratus 'Jet Set'|Jet Set sweet pea|leafy|pinnate|3|D|green||pea|mixed|5-8|3|1.3|3.5|||cutflower pot toxic z2-11
+Lathyrus rotundifolius 'Tillyperone'|Tillyperone Persian everlasting pea|vine|three|2.5|D|green||pea|rose|6-8|6|2|7|||wall native-as z5-9
+Lathyrus chloranthus 'Lemonade'|Lemonade yellow sweet pea|vine|three|2.5|D|green||pea|yellow|6-8|5|1.5|6|||cutflower wall native-as z2-11
+Jasminum officinale 'Crûg's Collection'|Crûg's Collection common jasmine|vine|pinnate|3|D|dark||star|white|6-9|12|6|20|fast|green|wall pot native-as z7-10
+Jasminum × stephanense 'Starry Starry Summer Scent'|Starry Starry Summer Scent jasmine|vine|pinnate|3|D|striped||star|pink|5-7|9|5|13|fast|green|wall pot z7-10
+Akebia trifoliata 'Big White'|Big White three-leaf akebia|vine|three|4|D|green|yellow|bell|white|4-5|15|7|26|fast|brown|wall edible native-as z5-9
+Hydrangea peruviana|Peruvian climbing hydrangea, evergreen pink climbing hydrangea|vine|oval|6|E|dark||flat|pink|5-9|12|7|33|slow|brown|wall shade native-na native-sa z9-10
+Hydrangea petiolaris 'Kuga Variegated'|Kuga Variegated climbing hydrangea|vine|heart|3|D|variegated|yellow|flat|white|6-7|7|4|13|slow|peeling|wall shade z5-8
+Lophospermum 'Lofos Wine Red'|Lofos Wine Red climbing foxglove, lofos|vine|heart|3|E|green||trumpet|crimson|5-10|5|3|7|fast|green|wall pot z9-11
+Mitraria coccinea 'Lake Caburgua'|Lake Caburgua Chilean mitre flower|sprawl|toothed|0.8|E|dark||trumpet|orange|5-9|3|3.5|6|medium|brown|shade wall native-sa z8-10
+Hardenbergia violacea 'White Out'|White Out hardenbergia, white coral pea|vine|lance|4|E|dark||pea|white|2-4|8|5|12|fast|brown|wall groundcover native-au z9-11
+Combretum indicum 'Thai Dwarf'|dwarf Rangoon creeper, Quisqualis indica 'Thai Dwarf'|bush|oval|3|S|green||star|red|4-11|4|4|6|medium|brown|pot hedge z10-12
+Combretum coccineum|flame creeper of Madagascar, scarlet combretum, Poivrea coccinea|vine|oval|4|S|green||brush|red|9-3|11|8|18|medium|brown|wall native-af z10-12
+Poranopsis paniculata|bridal bouquet, bridal creeper, snow creeper, Christmas vine, Porana paniculata|vine|heart|5|S|grey||panicle|white|10-12|18|10|33|fast|grey|wall screen native-as z9-12
+Stephania rotunda|round-leaf stephania, binh voi|vine|shield|6|D|green||ball|yellow|4-6|7|3|20|fast||indoor pot medicinal toxic native-as z10-12
+Bomarea patacocensis|Pasto bomarea, scarlet bomarea|vine|lance|5|E|green||trumpet|red|5-10|9|4|14|medium|green|wall native-sa z9-10
+Iris ensata 'Barr Purple East Tradescant'|Barr Purple East Tradescant Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Dirigo Red Rocket'|Dirigo Red Rocket Japanese iris|clump|sword|24|D|green||iris|magenta|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Eleanor Perry'|Eleanor Perry Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Gusto'|Gusto Japanese iris|clump|sword|24|D|green||iris|magenta|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Hekito'|Hekito Japanese iris|clump|sword|24|D|green||iris|blue|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Hercule'|Hercule Japanese iris|clump|sword|24|D|green||iris|lavender|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Iso-no-nami'|Iso-no-nami Japanese iris|clump|sword|24|D|green||iris|lavender|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Kuma-funjin'|Kuma-funjin Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Landscape at Dawn'|Landscape at Dawn Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Pink Frost'|Pink Frost Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Prairie Twilight'|Prairie Twilight Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Raspberry Glow'|Raspberry Glow Japanese iris|clump|sword|24|D|green||iris|rose|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Reign of Glory'|Reign of Glory Japanese iris|clump|sword|24|D|green||iris|lavender|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Rivulets of Wine'|Rivulets of Wine Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Snowbound'|Snowbound Japanese iris|clump|sword|24|D|green||iris|white|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Southern Son'|Southern Son Japanese iris|clump|sword|24|D|green||iris|violet|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Stranger in Paradise'|Stranger in Paradise Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'The Great Mogul'|The Great Mogul Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Tuptim'|Tuptim Japanese iris|clump|sword|24|D|green||iris|magenta|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Waka-murasaki'|Waka-murasaki Japanese iris|clump|sword|24|D|green||iris|purple|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'World's Delight'|World's Delight Japanese iris|clump|sword|24|D|green||iris|pink|6-7|3|1.7|3.5|medium||water cutflower z4-9
+Iris ensata 'Silverband'|Silverband Japanese iris|clump|sword|24|D|variegated||iris|purple|6-7|2.5|1.7|3|medium||water cutflower z4-9
+Iris 'Aichi-no-kagayaki'|Aichi-no-kagayaki iris, golden pseudata iris|clump|sword|24|D|lime||iris|yellow|6|2.6|1.6|3.2|medium||water cutflower z5-9
+Iris 'Kimboshi'|Kimboshi pseudata iris, eye-shadow iris|clump|sword|30|D|green||iris|yellow|6|3|1.8|3.7|medium||water cutflower z5-9
+Iris 'Beale Street'|Beale Street Louisiana iris|clump|sword|28|S|green||iris|blue|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Honey Galore'|Honey Galore Louisiana iris|clump|sword|28|S|green||iris|gold|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Delta King'|Delta King Louisiana iris|clump|sword|28|S|green||iris|red|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Empress Josephine'|Empress Josephine Louisiana iris|clump|sword|28|S|green||iris|purple|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Full Eclipse'|Full Eclipse Louisiana iris|clump|sword|28|S|green||iris|purple|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Easter Tide'|Easter Tide Louisiana iris|clump|sword|28|S|green||iris|lavender|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Mary Swords DeBaillon'|Mary Swords DeBaillon Louisiana iris|clump|sword|28|S|green||iris|lavender|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Mac's Blue Heaven'|Mac's Blue Heaven Louisiana iris|clump|sword|28|S|green||iris|blue|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Starlite Starbrite'|Starlite Starbrite Louisiana iris|clump|sword|28|S|green||iris|white|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Voodoo Magic'|Voodoo Magic Louisiana iris|clump|sword|28|S|green||iris|red|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Great White Hope'|Great White Hope Louisiana iris|clump|sword|28|S|green||iris|white|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Crushed Ice'|Crushed Ice Louisiana iris|clump|sword|28|S|green||iris|white|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Cotton Plantation'|Cotton Plantation Louisiana iris|clump|sword|28|S|green||iris|white|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Aqua Velva'|Aqua Velva Louisiana iris|clump|sword|28|S|green||iris|blue|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Rose Cartwheel'|Rose Cartwheel Louisiana iris|clump|sword|28|S|green||iris|rose|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Queen o' Queens'|Queen o' Queens Louisiana iris|clump|sword|28|S|green||iris|white|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Midnight Drama'|Midnight Drama Louisiana iris|clump|sword|28|S|green||iris|purple|4-6|3|2|3.5|fast||water cutflower z5-10
+Iris 'Night Thunder'|Night Thunder Louisiana iris|clump|sword|28|S|green||iris|purple|4-6|3|2|3.5|fast||water cutflower z5-10
+Nymphaea 'Vera Louise'|Vera Louise water lily|float|pad|8|D|green||star|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Colossea'|Colossea water lily|float|pad|10|D|green||cup|white|6-9|0.35|7|0.5|medium||water z4-10
+Nymphaea 'Mount Shasta'|Mount Shasta water lily|float|pad|8|D|green||cup|white|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Millennium Pink'|Millennium Pink water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Thomas O'Brian'|Thomas O'Brian water lily|float|pad|8|D|green||cup|pink|6-9|0.35|5|0.5|medium||water z4-10
+Nymphaea 'Margaret Randig'|Margaret Randig tropical water lily|float|pad|11|D|green||star|blue|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'William C. Uber'|William C. Uber tropical water lily|float|pad|11|D|green||star|rose|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Janice C. Wood'|Janice C. Wood tropical water lily|float|pad|11|D|striped||star|white|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Bill Yohn'|Bill Yohn tropical water lily|float|pad|11|D|green||star|blue|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Star of Siam'|Star of Siam tropical water lily|float|pad|11|D|striped||star|blue|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Nangkwaug Red'|Nangkwaug Red tropical water lily|float|pad|11|D|green||star|rose|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Peach Blow'|Peach Blow tropical water lily|float|pad|11|D|green||star|pink|5-10|0.7|6|0.96|fast||water z10-12
+Nymphaea 'Dentata Superba'|Dentata Superba night-blooming water lily|float|pad|14|D|green||star|white|6-10|0.8|8|1.1|fast||water z10-12
+Nymphaea 'Devonshire'|Devonshire night-blooming water lily, Devoniensis|float|pad|13|D|green||star|red|6-10|0.8|7|1.1|fast||water z10-12
+Nymphaea 'Rubra Rosea'|Rubra Rosea night-blooming water lily|float|pad|13|D|green||star|rose|6-10|0.8|7|1.1|fast||water z10-12
+Nymphaea 'Rosa de Noche'|Rosa de Noche night-blooming water lily|float|pad|11|D|green||star|pink|6-10|0.8|6|1.1|fast||water z10-12
+Muenchhusia moscheutos 'Mocha Moon'|Mocha Moon hardy hibiscus, Hibiscus Mocha Moon|bush|maple|5.5|D|purple||trumpet|white|7-9|3.5|4|4.2|fast||water z4-9
+Muenchhusia moscheutos 'Brandy Punch'|Brandy Punch hardy hibiscus, Summerific Brandy Punch|bush|maple|6|D|bronze||trumpet|pink|7-9|4.3|4.5|5|fast||water z4-9

@@ -54,7 +54,7 @@ Syngonium podophyllum 'Mojito'|Mojito syngonium, Mottled syngonium|petiole|arrow
 Syngonium podophyllum 'Batik'|Batik syngonium|petiole|arrow|4.5|E|variegated|||||1.3|1.2|2.25|fast||indoor pot toxic native-na native-sa z10-12
 Syngonium wendlandii|silver goosefoot plant, velvet arrowhead vine|petiole|arrow|5|E|dark|||||1.3|1.2|2.25|medium||indoor pot toxic native-na z10-12
 Syngonium angustatum|five fingers syngonium, arrowhead vine|petiole|hand|7|E|green|||||1.5|1.4|2.5|fast||indoor pot toxic native-na native-sa z10-12
-Syngonium macrophyllum|big leaf syngonium, frosted heart syngonium, Mango Allusion|petiole|heart|8|E|green|||||1.6|1.5|2.75|fast||indoor pot toxic native-na z10-12
+Syngonium macrophyllum|big leaf syngonium, frosted heart syngonium|petiole|heart|8|E|green|||||1.6|1.5|2.75|fast||indoor pot toxic native-na z10-12
 Syngonium macrophyllum 'Ice Frost'|Ice Frost syngonium, Frosted Heart syngonium|petiole|heart|8|E|silver|||||1.5|1.4|2.5|fast||indoor pot toxic native-na z10-12
 Syngonium erythrophyllum|red arrow syngonium, copper syngonium|vine|oval|4|E|dark|||||2.5|1|8|slow||indoor pot toxic native-na z10-12
 Syngonium chiapense|Chiapas syngonium|vine|heart|8|E|green|||||2.5|1.6|8.5|medium||indoor pot toxic native-na z10-12
@@ -270,10 +270,10 @@ Aglaonema 'Silverado'|Silverado aglaonema|cane|lance|10|E|silver|||||1.8|1.8|2.4
 Aglaonema 'Green Majesty'|Green Majesty aglaonema|cane|lance|10|E|green|||||1.8|1.7|2.3|slow||indoor pot toxic z10-12
 Aglaonema 'Green Lady'|Green Lady aglaonema|cane|lance|9|E|green|||||1.7|1.6|2.2|slow||indoor pot toxic z10-12
 Aglaonema 'Peacock'|Peacock aglaonema|cane|lance|9|E|silver|||||1.6|1.5|2|slow||indoor pot toxic z10-12
-Aglaonema 'Black Lance'|Black Lance aglaonema|cane|lance|10|E|silver|||||1.7|1.6|2.2|slow||indoor pot toxic z10-12
+Aglaonema 'Black Lance'|Black Lance aglaonema|cane|lance|10|E|silver|||||2.4|2|3|slow||indoor pot toxic z10-12
 Aglaonema 'Illumination'|Illumination aglaonema|cane|lance|9|E|striped|||||1.6|1.6|2|slow||indoor pot toxic z10-12
 Aglaonema 'Amelia'|Amelia aglaonema|cane|lance|10|E|silver|||||1.7|1.7|2.3|slow||indoor pot toxic z10-12
-Aglaonema 'Abidjan'|Abidjan aglaonema|cane|lance|11|E|green|||||1.8|1.7|2.5|slow||indoor pot toxic z10-12
+Aglaonema 'Abidjan'|Abidjan aglaonema|cane|lance|11|E|green|||||2.6|2.4|3.3|slow||indoor pot toxic z10-12
 Aglaonema 'San Remo'|San Remo aglaonema|cane|lance|9|E|silver|||||1.6|1.5|2|slow||indoor pot toxic z10-12
 Aglaonema 'Manila Pride'|Manila Pride aglaonema|cane|lance|9|E|silver|||||1.7|1.6|2.2|slow||indoor pot toxic z10-12
 Aglaonema 'Manila Whirl'|Manila Whirl aglaonema|cane|lance|8|E|silver|||||1.5|1.4|1.9|slow||indoor pot toxic z10-12
@@ -380,7 +380,7 @@ Spathiphyllum cannifolium|canna leaved peace lily, fragrant spathiphyllum|petiol
 Spathiphyllum floribundum|snowflower, many flowered peace lily|petiole|lance|6|E|dark||spathe|white|1-12|1.1|1.1|1.4|medium||indoor pot toxic native-na native-sa z10-12
 Zamioculcas zamiifolia|ZZ plant, Zanzibar gem, zuzu plant, aroid palm, eternity plant, emerald palm, Zamioculcas, Glücksfeder|cane|oval|3.5|E|dark|||||2.5|2|3.5|slow||indoor pot toxic native-af z10-12
 Zamioculcas zamiifolia 'Raven'|Raven ZZ plant, black ZZ plant, Dowon, Raven ZZ|cane|oval|3|E|purple|||||2|1.8|3|slow||indoor pot toxic native-af z10-12
-Zamioculcas zamiifolia 'Zenzi'|Zenzi ZZ plant, dwarf ZZ plant|cane|oval|2.5|E|dark|||||1.3|1|1.6|slow||indoor pot toxic native-af z10-12
+Zamioculcas zamiifolia 'Zenzi'|Zenzi ZZ plant, dwarf ZZ plant|cane|oval|2|E|dark|||||1|0.9|1.4|slow||indoor pot toxic native-af z10-12
 Zamioculcas zamiifolia 'Super Nova'|Super Nova ZZ plant, black ZZ plant Supernova|cane|oval|3|E|purple|||||2|1.8|2.7|slow||indoor pot toxic native-af z10-12
 Zamioculcas zamiifolia 'Lucky Classic'|Lucky Classic ZZ plant, round leaf ZZ plant|cane|oval|3|E|dark|||||2|1.7|2.5|slow||indoor pot toxic native-af z10-12
 Zamioculcas zamiifolia 'Lucky White'|Lucky White ZZ plant|cane|oval|3|E|variegated|||||2|1.7|2.5|slow||indoor pot toxic native-af z10-12
@@ -753,13 +753,13 @@ Donax canniformis|bamban, common donax|reed|oval|8|E|green|||||6|3|12|medium||po
 Marantochloa purpurea|purple marantochloa|reed|oval|10|E|green|||||6|3|12|medium||pot native-af z11-12
 Marantochloa leucantha|white flowered marantochloa|reed|oval|10|E|green|||||6|3|12|medium||pot native-af z11-12
 Stachyphrynium repens|creeping stachyphrynium|petiole|lance|10|E|green|||||1.3|1.4|2|medium||indoor pot native-as z11-12
-Peperomia obtusifolia|baby rubber plant, blunt leaved peperomia, American rubber plant, pepper face, peperomia|leafy|spoon|3|E|dark||||1-12|0.9|1|1.2|slow||indoor pot native-na native-sa z10-12
-Peperomia obtusifolia 'Variegata'|variegated baby rubber plant, golden gate peperomia, Variegata baby rubber plant|leafy|spoon|3|E|variegated||||1-12|0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
-Peperomia obtusifolia 'Marble'|Marble baby rubber plant, marble peperomia|leafy|spoon|3|E|variegated||||1-12|0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
-Peperomia obtusifolia 'Lemon Lime'|Lemon Lime peperomia, Lime baby rubber plant|leafy|spoon|3|E|striped||||1-12|0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
-Peperomia obtusifolia 'Golden Gate'|Golden Gate peperomia|leafy|spoon|3|E|striped||||1-12|0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
-Peperomia obtusifolia 'Green Gold'|Green Gold peperomia|leafy|spoon|3|E|striped||||1-12|0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
-Peperomia argyraea|watermelon peperomia, watermelon begonia, Peperomia sandersii, Peperomia argyreia|petiole|shield|4|E|silver||||1-12|0.8|0.9|1|slow||indoor pot native-sa z10-12
+Peperomia obtusifolia|baby rubber plant, blunt leaved peperomia, American rubber plant, pepper face, peperomia|leafy|spoon|3|E|dark|||||0.9|1|1.2|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Variegata'|variegated baby rubber plant, golden gate peperomia, Variegata baby rubber plant|leafy|spoon|3|E|variegated|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Marble'|Marble baby rubber plant, marble peperomia|leafy|spoon|3|E|variegated|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Lemon Lime'|Lemon Lime peperomia, Lime baby rubber plant|leafy|spoon|3|E|striped|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Golden Gate'|Golden Gate peperomia|leafy|spoon|3|E|striped|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Green Gold'|Green Gold peperomia|leafy|spoon|3|E|striped|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia argyraea|watermelon peperomia, watermelon begonia, Peperomia sandersii, Peperomia argyreia|petiole|shield|4|E|silver|||||0.8|0.9|1|slow||indoor pot native-sa z10-12
 Peperomia caperata|emerald ripple peperomia, ripple peperomia, radiator plant|petiole|heart|1.4|E|dark||spike|cream|1-12|0.7|0.8|0.9|slow||indoor pot native-sa z10-12
 Peperomia caperata 'Emerald Ripple'|Emerald Ripple peperomia|petiole|heart|1.4|E|dark||spike|cream|1-12|0.7|0.8|0.9|slow||indoor pot native-sa z10-12
 Peperomia caperata 'Rosso'|Rosso peperomia, Eden Rosso peperomia|petiole|lance|3.5|E|dark||spike|cream|1-12|0.7|0.8|0.8|slow||indoor pot native-sa z10-12
@@ -775,87 +775,87 @@ Peperomia caperata 'Lilian'|Lilian peperomia, Lillian peperomia, Lilian ripple p
 Peperomia caperata 'Mendoza'|Mendoza peperomia|petiole|heart|2|E|silver||spike|cream|1-12|0.6|0.7|0.8|slow||indoor pot native-sa z10-12
 Peperomia caperata 'Variegata'|variegated ripple peperomia, Variegata ripple peperomia|petiole|heart|1.4|E|variegated||spike|cream|1-12|0.6|0.7|0.7|slow||indoor pot native-sa z10-12
 Peperomia caperata 'Brasilia'|Brasilia peperomia|petiole|heart|1.5|E|bronze||spike|cream|1-12|0.6|0.7|0.8|slow||indoor pot native-sa z10-12
-Peperomia 'Napoli Nights'|Napoli Nights peperomia|petiole|heart|2.5|E|silver||||1-12|0.7|0.8|0.8|slow||indoor pot z10-12
-Peperomia 'Frost'|Frost peperomia, Silver Frost peperomia|petiole|heart|2.3|E|silver||||1-12|0.8|0.8|1|slow||indoor pot z10-12
-Peperomia 'Hope'|Hope peperomia, trailing Hope peperomia, four leaf peperomia|trail|round|0.8|E|green||||1-12|1|0.9|1.6|slow||indoor pot z10-12
-Peperomia 'Rana Verde'|Rana Verde peperomia, green frog peperomia|petiole|oval|3|E|green||||1-12|0.8|0.8|1|slow||indoor pot z10-12
-Peperomia 'Santorini'|Santorini peperomia|petiole|heart|2.5|E|striped||||1-12|0.8|0.8|1|slow||indoor pot z10-12
-Peperomia 'Bibi'|Bibi peperomia|petiole|heart|1.2|E|silver||||1-12|0.5|0.6|0.6|slow||indoor pot z10-12
-Peperomia 'Piccolo Banda'|Piccolo Banda peperomia, Banda peperomia|petiole|round|1.6|E|silver||||1-12|0.5|0.6|0.7|slow||indoor pot z10-12
-Peperomia 'Ruby Cascade'|Ruby Cascade peperomia|trail|round|0.4|E|purple||||1-12|1.5|0.6|2.5|slow||indoor pot z10-12
-Peperomia 'Cactusville'|Cactusville peperomia|leafy|thick|1.5|E|light||||1-12|0.6|0.6|0.8|slow||indoor pot z10-12
-Peperomia 'Pixie'|Pixie peperomia|petiole|oval|1|E|green||||1-12|0.5|0.6|0.6|slow||indoor pot z10-12
-Peperomia 'Happy Bean'|Happy Bean peperomia, Pincushion peperomia, green bean peperomia|leafy|thick|1.7|E|light||||1-12|0.8|0.7|1|slow||indoor pot z10-12
-Peperomia 'Meridian'|Meridian peperomia|petiole|heart|1.4|E|dark||||1-12|0.6|0.7|0.8|slow||indoor pot z10-12
-Peperomia polybotrya|raindrop peperomia, Peperomia Raindrop, coin leaf peperomia, lucky peperomia|petiole|heart|3.5|E|green||||1-12|1.1|1|1.5|slow||indoor pot native-sa z10-12
-Peperomia prostrata|string of turtles, turtle vine peperomia|trail|round|0.4|E|dark||||1-12|1|0.6|1.5|slow||indoor pot native-sa z10-12
-Peperomia tetraphylla|acorn peperomia, four leaved peperomia|trail|round|0.5|E|green||||1-12|0.5|0.7|0.8|slow||indoor pot native-na native-sa native-af native-as z10-12
-Peperomia rotundifolia|trailing jade peperomia, jade necklace, round leaf peperomia, creeping buttons|trail|round|0.4|E|green||||1-12|1|0.7|1.5|slow||indoor pot native-na native-sa native-af z10-12
-Peperomia rotundifolia 'Pepperspot'|Pepperspot peperomia, pepper spot peperomia, Pepperspot trailing jade|trail|round|0.4|E|green||||1-12|1|0.7|1.5|slow||indoor pot native-na native-sa native-af z10-12
-Peperomia serpens|Cupid peperomia, vining peperomia, Piper peperomia, parlor peperomia, Peperomia scandens|trail|heart|2|E|green||||1-12|2|1|3.5|medium||indoor pot native-sa z10-12
-Peperomia serpens 'Variegata'|Cupid peperomia, variegated Peperomia scandens, false philodendron, Variegata scandens peperomia|trail|heart|2|E|variegated||||1-12|2|1|3|medium||indoor pot native-sa z10-12
-Peperomia quadrangularis|beetle peperomia, Rocca Scuro peperomia, Peperomia angulata|trail|oval|1|E|dark||||1-12|1.2|0.8|2|slow||indoor pot native-na native-sa z10-12
-Peperomia quadrangularis 'Rocca Scuro'|Rocca Scuro peperomia, Peperomia angulata Rocca Scuro|trail|oval|1|E|dark||||1-12|1.2|0.8|2|slow||indoor pot native-na native-sa z10-12
-Peperomia tetragona|parallel peperomia, Peperomia puteolata, radiator plant|trail|lance|3|E|striped||||1-12|1|0.9|1.6|slow||indoor pot native-sa z10-12
-Peperomia clusiifolia|red edge peperomia, jelly peperomia, Peperomia clusiaefolia|leafy|spoon|3.5|E|dark||||1-12|0.9|0.9|1.2|slow||indoor pot native-na native-sa z10-12
-Peperomia clusiifolia 'Jellie'|Jellie peperomia, jelly peperomia, Ginny peperomia, tricolor peperomia, Rainbow peperomia, Bicolor peperomia|leafy|spoon|3|E|variegated||||1-12|0.8|0.8|1.1|slow||indoor pot native-na native-sa z10-12
-Peperomia clusiifolia 'Red Edge'|Red Edge peperomia|leafy|spoon|3.5|E|dark||||1-12|0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
-Peperomia graveolens|ruby glow peperomia, Ruby Glow|leafy|thick|1.2|E|red||||1-12|0.6|0.7|0.8|slow||indoor pot native-sa z10-12
-Peperomia graveolens 'Ruby Glow'|Ruby Glow peperomia|leafy|thick|1.2|E|red||||1-12|0.6|0.7|0.8|slow||indoor pot native-sa z10-12
-Peperomia ferreyrae|pincushion peperomia, happy bean, green bean peperomia, Peperomia ferreyrae|leafy|thick|2|E|light||||1-12|0.8|0.7|1|slow||indoor pot native-sa z10-12
-Peperomia dolabriformis|prayer pepper, prayer peperomia, hatchet peperomia|leafy|thick|2|E|light||||1-12|0.8|0.7|1.1|slow||indoor pot native-sa z10-12
-Peperomia columella|pearly columns, column peperomia|leafy|thick|0.2|E|green||||1-12|0.4|0.5|0.7|slow||indoor pot native-sa z10-12
-Peperomia nivalis|taco leaf peperomia, snow peperomia|leafy|thick|0.5|E|light||||1-12|0.5|0.6|0.7|slow||indoor pot native-sa z10-12
-Peperomia asperula|rough peperomia, folded peperomia|leafy|thick|0.6|E|blue||||1-12|0.5|0.6|0.7|slow||indoor pot native-sa z10-12
-Peperomia wolfgang-krahnii|Wolfgang Krahn's peperomia|leafy|thick|0.4|E|grey||||1-12|0.3|0.5|0.5|slow||indoor pot native-sa z10-12
-Peperomia kimnachii|Kimnach's peperomia|leafy|thick|0.3|E|green||||1-12|0.4|0.5|0.6|slow||indoor pot native-sa z10-12
-Peperomia strawii|Straw's peperomia, burble peperomia|leafy|thick|1.5|E|light||||1-12|0.5|0.6|0.8|slow||indoor pot native-sa z10-12
-Peperomia metallica|red tree peperomia, metallic peperomia|leafy|lance|1|E|dark||||1-12|0.6|0.7|0.8|slow||indoor pot native-sa z10-12
-Peperomia metallica 'Colombiana'|Colombiana peperomia, Peperomia metallica Colombiana|leafy|lance|1|E|dark||||1-12|0.6|0.7|0.8|slow||indoor pot native-sa z10-12
-Peperomia maculosa|radiator plant, cilantro peperomia, spotted peperomia|petiole|lance|7|E|dark||||1-12|1.2|1.3|1.7|slow||indoor pot native-na native-sa z10-12
-Peperomia incana|felted peperomia, felted pepperface, hoary peperomia|leafy|heart|2|E|silver||||1-12|1|1|1.3|slow||indoor pot native-sa z10-12
-Peperomia verticillata|belly button peperomia, red log peperomia, whorled peperomia|leafy|oval|0.7|E|green||||1-12|0.8|0.7|1.2|slow||indoor pot native-na z10-12
-Peperomia verticillata 'Belly Button'|Belly Button peperomia|leafy|oval|0.5|E|green||||1-12|0.7|0.6|1|slow||indoor pot native-na z10-12
-Peperomia verticillata 'Red Log'|Red Log peperomia, Peperomia rubella|leafy|oval|0.6|E|dark||||1-12|0.8|0.7|1.2|slow||indoor pot native-na z10-12
-Peperomia pellucida|shiny bush, pepper elder, silverbush, pansit-pansitan, coraçãozinho|leafy|heart|1.2|E|light||||1-12|0.8|0.8|1.3|||indoor pot edible medicinal native-na native-sa z9-12
-Peperomia velutina|velvet peperomia|leafy|oval|2.3|E|dark||||1-12|0.9|0.8|1.2|slow||indoor pot native-sa z10-12
-Peperomia blanda|arid land peperomia, soft peperomia|leafy|oval|1.2|E|green||||1-12|0.8|0.8|1.2|slow||indoor pot native-na native-sa native-af native-as native-au z10-12
-Peperomia leptostachya|Pacific peperomia, Peperomia blanda var. floribunda|leafy|oval|1.2|E|green||||1-12|0.8|0.8|1.2|slow||indoor pot native-as native-au z10-12
-Peperomia glabella|wax privet, cypress peperomia, wax privet peperomia|trail|oval|1.7|E|light||||1-12|0.9|1|1.6|slow||indoor pot native-na native-sa z10-12
-Peperomia glabella 'Variegata'|variegated wax privet, Variegata wax privet|trail|oval|1.7|E|variegated||||1-12|0.8|0.9|1.4|slow||indoor pot native-na native-sa z10-12
-Peperomia orba|teardrop peperomia, Princess Astrid peperomia, Peperomia Astrid|leafy|oval|1.6|E|light||||1-12|0.8|0.8|1|slow||indoor pot z10-12
-Peperomia orba 'Pixie Lime'|Pixie Lime peperomia, Pixie peperomia|leafy|oval|1|E|lime||||1-12|0.5|0.6|0.6|slow||indoor pot z10-12
-Peperomia orba 'Princess Astrid'|Princess Astrid peperomia|leafy|oval|1.6|E|light||||1-12|0.8|0.8|1|slow||indoor pot z10-12
-Peperomia griseoargentea|ivy leaf peperomia, silver leaf peperomia, platinum peperomia, Peperomia hederifolia|petiole|heart|2.2|E|silver||||1-12|0.7|0.8|0.9|slow||indoor pot native-sa z10-12
-Peperomia griseoargentea 'Blackie'|Blackie peperomia|petiole|heart|2.2|E|purple||||1-12|0.7|0.8|0.9|slow||indoor pot native-sa z10-12
-Peperomia marmorata|silver heart peperomia, Sweetheart peperomia, ivy leaf peperomia|petiole|heart|3.5|E|silver||||1-12|0.8|0.9|1|slow||indoor pot native-sa z10-12
-Peperomia marmorata 'Silver Heart'|Silver Heart peperomia|petiole|heart|3.5|E|silver||||1-12|0.8|0.9|1|slow||indoor pot native-sa z10-12
-Peperomia verschaffeltii|sweetheart peperomia|petiole|heart|3|E|silver||||1-12|0.7|0.8|0.9|slow||indoor pot native-sa z10-12
-Peperomia albovittata|ivy peperomia, silver striped peperomia, Piccolo Banda peperomia|petiole|round|1.8|E|silver||||1-12|0.6|0.7|0.8|slow||indoor pot native-sa z10-12
+Peperomia 'Napoli Nights'|Napoli Nights peperomia|petiole|heart|2.5|E|silver|||||0.7|0.8|0.8|slow||indoor pot z10-12
+Peperomia 'Frost'|Frost peperomia, Silver Frost peperomia|petiole|heart|2.3|E|silver|||||0.8|0.8|1|slow||indoor pot z10-12
+Peperomia 'Hope'|Hope peperomia, trailing Hope peperomia, four leaf peperomia|trail|round|0.8|E|green|||||1|0.9|1.6|slow||indoor pot z10-12
+Peperomia 'Rana Verde'|Rana Verde peperomia, green frog peperomia|petiole|oval|3|E|green|||||0.8|0.8|1|slow||indoor pot z10-12
+Peperomia 'Santorini'|Santorini peperomia|petiole|heart|2.5|E|striped|||||0.8|0.8|1|slow||indoor pot z10-12
+Peperomia 'Bibi'|Bibi peperomia|petiole|heart|1.2|E|silver|||||0.5|0.6|0.6|slow||indoor pot z10-12
+Peperomia 'Piccolo Banda'|Piccolo Banda peperomia, Banda peperomia|petiole|round|1.6|E|silver|||||0.5|0.6|0.7|slow||indoor pot z10-12
+Peperomia 'Ruby Cascade'|Ruby Cascade peperomia|trail|round|0.4|E|purple|||||1.5|0.6|2.5|slow||indoor pot z10-12
+Peperomia 'Cactusville'|Cactusville peperomia|leafy|thick|1.5|E|light|||||0.6|0.6|0.8|slow||indoor pot z10-12
+Peperomia 'Pixie'|Pixie peperomia|petiole|oval|1|E|green|||||0.5|0.6|0.6|slow||indoor pot z10-12
+Peperomia 'Happy Bean'|Happy Bean peperomia, Pincushion peperomia, green bean peperomia|leafy|thick|1.7|E|light|||||0.8|0.7|1|slow||indoor pot z10-12
+Peperomia 'Meridian'|Meridian peperomia|petiole|heart|1.4|E|dark|||||0.6|0.7|0.8|slow||indoor pot z10-12
+Peperomia polybotrya|raindrop peperomia, Peperomia Raindrop, coin leaf peperomia, lucky peperomia|petiole|heart|3.5|E|green|||||1.1|1|1.5|slow||indoor pot native-sa z10-12
+Peperomia prostrata|string of turtles, turtle vine peperomia|trail|round|0.4|E|dark|||||1|0.6|1.5|slow||indoor pot native-sa z10-12
+Peperomia tetraphylla|acorn peperomia, four leaved peperomia|trail|round|0.5|E|green|||||0.5|0.7|0.8|slow||indoor pot native-na native-sa native-af native-as z10-12
+Peperomia rotundifolia|trailing jade peperomia, jade necklace, round leaf peperomia, creeping buttons|trail|round|0.4|E|green|||||1|0.7|1.5|slow||indoor pot native-na native-sa native-af z10-12
+Peperomia rotundifolia 'Pepperspot'|Pepperspot peperomia, pepper spot peperomia, Pepperspot trailing jade|trail|round|0.4|E|green|||||1|0.7|1.5|slow||indoor pot native-na native-sa native-af z10-12
+Peperomia serpens|Cupid peperomia, vining peperomia, Piper peperomia, parlor peperomia, Peperomia scandens|trail|heart|2|E|green|||||2|1|3.5|medium||indoor pot native-sa z10-12
+Peperomia serpens 'Variegata'|Cupid peperomia, variegated Peperomia scandens, false philodendron, Variegata scandens peperomia|trail|heart|2|E|variegated|||||2|1|3|medium||indoor pot native-sa z10-12
+Peperomia quadrangularis|beetle peperomia, Rocca Scuro peperomia, Peperomia angulata|trail|oval|1|E|dark|||||1.2|0.8|2|slow||indoor pot native-na native-sa z10-12
+Peperomia quadrangularis 'Rocca Scuro'|Rocca Scuro peperomia, Peperomia angulata Rocca Scuro|trail|oval|1|E|dark|||||1.2|0.8|2|slow||indoor pot native-na native-sa z10-12
+Peperomia tetragona|parallel peperomia, Peperomia puteolata, radiator plant|trail|lance|3|E|striped|||||1|0.9|1.6|slow||indoor pot native-sa z10-12
+Peperomia clusiifolia|red edge peperomia, jelly peperomia, Peperomia clusiaefolia|leafy|spoon|3.5|E|dark|||||0.9|0.9|1.2|slow||indoor pot native-na native-sa z10-12
+Peperomia clusiifolia 'Jellie'|Jellie peperomia, jelly peperomia, Ginny peperomia, tricolor peperomia, Rainbow peperomia, Bicolor peperomia|leafy|spoon|3|E|variegated|||||0.8|0.8|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia clusiifolia 'Red Edge'|Red Edge peperomia|leafy|spoon|3.5|E|dark|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia graveolens|ruby glow peperomia, Ruby Glow|leafy|thick|1.2|E|red|||||0.6|0.7|0.8|slow||indoor pot native-sa z10-12
+Peperomia graveolens 'Ruby Glow'|Ruby Glow peperomia|leafy|thick|1.2|E|red|||||0.6|0.7|0.8|slow||indoor pot native-sa z10-12
+Peperomia ferreyrae|pincushion peperomia, happy bean, green bean peperomia, Peperomia ferreyrae|leafy|thick|2|E|light|||||0.8|0.7|1|slow||indoor pot native-sa z10-12
+Peperomia dolabriformis|prayer pepper, prayer peperomia, hatchet peperomia|leafy|thick|2|E|light|||||0.8|0.7|1.1|slow||indoor pot native-sa z10-12
+Peperomia columella|pearly columns, column peperomia|leafy|thick|0.2|E|green|||||0.4|0.5|0.7|slow||indoor pot native-sa z10-12
+Peperomia nivalis|taco leaf peperomia, snow peperomia|leafy|thick|0.5|E|light|||||0.5|0.6|0.7|slow||indoor pot native-sa z10-12
+Peperomia asperula|rough peperomia, folded peperomia|leafy|thick|0.6|E|blue|||||0.5|0.6|0.7|slow||indoor pot native-sa z10-12
+Peperomia wolfgang-krahnii|Wolfgang Krahn's peperomia|leafy|thick|0.4|E|grey|||||0.3|0.5|0.5|slow||indoor pot native-sa z10-12
+Peperomia kimnachii|Kimnach's peperomia|leafy|thick|0.3|E|green|||||0.4|0.5|0.6|slow||indoor pot native-sa z10-12
+Peperomia strawii|Straw's peperomia, burble peperomia|leafy|thick|1.5|E|light|||||0.5|0.6|0.8|slow||indoor pot native-sa z10-12
+Peperomia metallica|red tree peperomia, metallic peperomia|leafy|lance|1|E|dark|||||0.6|0.7|0.8|slow||indoor pot native-sa z10-12
+Peperomia metallica 'Colombiana'|Colombiana peperomia, Peperomia metallica Colombiana|leafy|lance|1|E|dark|||||0.6|0.7|0.8|slow||indoor pot native-sa z10-12
+Peperomia maculosa|radiator plant, cilantro peperomia, spotted peperomia|petiole|lance|7|E|dark|||||1.2|1.3|1.7|slow||indoor pot native-na native-sa z10-12
+Peperomia incana|felted peperomia, felted pepperface, hoary peperomia|leafy|heart|2|E|silver|||||1|1|1.3|slow||indoor pot native-sa z10-12
+Peperomia verticillata|belly button peperomia, red log peperomia, whorled peperomia|leafy|oval|0.7|E|green|||||0.8|0.7|1.2|slow||indoor pot native-na z10-12
+Peperomia verticillata 'Belly Button'|Belly Button peperomia|leafy|oval|0.5|E|green|||||0.7|0.6|1|slow||indoor pot native-na z10-12
+Peperomia verticillata 'Red Log'|Red Log peperomia, Peperomia rubella|leafy|oval|0.6|E|dark|||||0.8|0.7|1.2|slow||indoor pot native-na z10-12
+Peperomia pellucida|shiny bush, pepper elder, silverbush, pansit-pansitan, coraçãozinho|leafy|heart|1.2|E|light|||||0.8|0.8|1.3|||indoor pot edible medicinal native-na native-sa z9-12
+Peperomia velutina|velvet peperomia|leafy|oval|2.3|E|dark|||||0.9|0.8|1.2|slow||indoor pot native-sa z10-12
+Peperomia blanda|arid land peperomia, soft peperomia|leafy|oval|1.2|E|green|||||0.8|0.8|1.2|slow||indoor pot native-na native-sa native-af native-as native-au z10-12
+Peperomia leptostachya|Pacific peperomia, Peperomia blanda var. floribunda|leafy|oval|1.2|E|green|||||0.8|0.8|1.2|slow||indoor pot native-as native-au z10-12
+Peperomia glabella|wax privet, cypress peperomia, wax privet peperomia|trail|oval|1.7|E|light|||||0.9|1|1.6|slow||indoor pot native-na native-sa z10-12
+Peperomia glabella 'Variegata'|variegated wax privet, Variegata wax privet|trail|oval|1.7|E|variegated|||||0.8|0.9|1.4|slow||indoor pot native-na native-sa z10-12
+Peperomia orba|teardrop peperomia, Princess Astrid peperomia, Peperomia Astrid|leafy|oval|1.6|E|light|||||0.8|0.8|1|slow||indoor pot z10-12
+Peperomia orba 'Pixie Lime'|Pixie Lime peperomia, Pixie peperomia|leafy|oval|1|E|lime|||||0.5|0.6|0.6|slow||indoor pot z10-12
+Peperomia orba 'Princess Astrid'|Princess Astrid peperomia|leafy|oval|1.6|E|light|||||0.8|0.8|1|slow||indoor pot z10-12
+Peperomia griseoargentea|ivy leaf peperomia, silver leaf peperomia, platinum peperomia, Peperomia hederifolia|petiole|heart|2.2|E|silver|||||0.7|0.8|0.9|slow||indoor pot native-sa z10-12
+Peperomia griseoargentea 'Blackie'|Blackie peperomia|petiole|heart|2.2|E|purple|||||0.7|0.8|0.9|slow||indoor pot native-sa z10-12
+Peperomia marmorata|silver heart peperomia, Sweetheart peperomia, ivy leaf peperomia|petiole|heart|3.5|E|silver|||||0.8|0.9|1|slow||indoor pot native-sa z10-12
+Peperomia marmorata 'Silver Heart'|Silver Heart peperomia|petiole|heart|3.5|E|silver|||||0.8|0.9|1|slow||indoor pot native-sa z10-12
+Peperomia verschaffeltii|sweetheart peperomia|petiole|heart|3|E|silver|||||0.7|0.8|0.9|slow||indoor pot native-sa z10-12
+Peperomia albovittata|ivy peperomia, silver striped peperomia, Piccolo Banda peperomia|petiole|round|1.8|E|silver|||||0.6|0.7|0.8|slow||indoor pot native-sa z10-12
 Peperomia fraseri|flowering peperomia, mignonette peperomia, Peperomia resediflora|petiole|heart|1.5|E|dark||spike|white|5-10|1.2|0.8|1.6|slow||indoor pot native-sa z10-12
-Peperomia emarginella|tiny leaved peperomia, creeping peperomia|mat|round|0.2|E|green||||1-12|0.1|0.6|0.15|slow||indoor pot native-na native-sa z10-12
-Peperomia pereskiifolia|leaf cactus peperomia|trail|oval|1.8|E|dark||||1-12|1.2|0.9|2|slow||indoor pot native-sa z10-12
-Peperomia magnoliifolia|desert privet, spoonleaf peperomia, magnolia leaved peperomia|leafy|spoon|4|E|green||||1-12|0.9|1|1.3|slow||indoor pot native-na native-sa z10-12
-Peperomia magnoliifolia 'Variegata'|variegated desert privet, Variegata desert privet|leafy|spoon|4|E|variegated||||1-12|0.8|0.9|1.2|slow||indoor pot native-na native-sa z10-12
-Peperomia alata|winged peperomia|leafy|lance|3|E|green||||1-12|1|1|1.7|slow||indoor pot native-na native-sa z10-12
-Peperomia hoffmannii|Hoffmann's peperomia, Isabella|trail|round|0.3|E|green||||1-12|0.6|0.7|1|slow||indoor pot native-na native-sa z10-12
-Peperomia japonica|Japanese peperomia|leafy|oval|1|E|green||||1-12|0.6|0.7|0.9|slow||indoor pot native-as z9-11
-Peperomia urocarpa|tail fruited peperomia|trail|round|1.5|E|green||||1-12|0.7|0.8|1.5|slow||indoor pot native-sa z10-12
-Peperomia galioides|galium peperomia, congona|leafy|linear|0.7|E|light||||1-12|1.1|0.9|1.6|slow||indoor pot native-na native-sa z10-12
-Peperomia turboensis|Turbo peperomia, silver track peperomia|petiole|heart|3|E|silver||||1-12|0.6|1|0.8|slow||indoor pot native-sa z10-12
-Peperomia antoniana|silver goose peperomia|trail|heart|2|E|silver||||1-12|0.6|0.8|0.9|slow||indoor pot native-sa z10-12
-Peperomia macrostachyos|large spiked peperomia, Peperomia parkeriana|trail|lance|3|E|green||||1-12|1.5|1|2.5|slow||indoor pot native-na native-sa z10-12
-Peperomia bicolor|two colour peperomia, silver velvet peperomia|leafy|oval|1.8|E|silver||||1-12|0.7|0.8|1|slow||indoor pot native-sa z10-12
-Peperomia trifolia|three leaved peperomia|leafy|spoon|0.8|E|green||||1-12|0.7|0.8|1|slow||indoor pot native-na native-sa z10-12
-Peperomia deppeana|Deppe's peperomia|trail|oval|0.6|E|green||||1-12|0.7|0.7|1|slow||indoor pot native-na z10-12
-Peperomia dahlstedtii|vining peperomia, Dahlstedt's peperomia, Peperomia fosteri|trail|lance|2|E|striped||||1-12|1.2|0.9|1.8|slow||indoor pot native-sa z10-12
-Peperomia maypurensis|ornate peperomia, Peperomia ornata|petiole|lance|5|E|dark||||1-12|0.9|1|1.3|slow||indoor pot native-sa z10-12
-Peperomia pseudovariegata|false variegated peperomia|petiole|lance|5|E|striped||||1-12|0.9|0.9|1.2|slow||indoor pot native-sa z10-12
-Peperomia pernambucensis|Pernambuco peperomia, bird's nest peperomia|petiole|lance|8|E|green||||1-12|1|1.3|1.5|slow||indoor pot native-sa z10-12
-Peperomia arifolia|arum leaved peperomia|petiole|shield|4|E|green||||1-12|0.9|1|1.2|slow||indoor pot native-sa z10-12
-Peperomia urvilleana|New Zealand peperomia|leafy|round|1.5|E|green||||1-12|0.6|0.8|0.9|slow||indoor pot native-au z10-12
-Peperomia tristachya|three spiked peperomia|leafy|oval|1.5|E|green||||1-12|0.8|0.8|1.3|slow||indoor pot native-na native-sa z10-12
-Peperomia schizandra|schizandra peperomia|leafy|oval|2.5|E|dark||||1-12|0.8|0.9|1|slow||indoor pot native-sa z10-12
+Peperomia emarginella|tiny leaved peperomia, creeping peperomia|mat|round|0.2|E|green|||||0.1|0.6|0.15|slow||indoor pot native-na native-sa z10-12
+Peperomia pereskiifolia|leaf cactus peperomia|trail|oval|1.8|E|dark|||||1.2|0.9|2|slow||indoor pot native-sa z10-12
+Peperomia magnoliifolia|desert privet, spoonleaf peperomia, magnolia leaved peperomia|leafy|spoon|4|E|green|||||0.9|1|1.3|slow||indoor pot native-na native-sa z10-12
+Peperomia magnoliifolia 'Variegata'|variegated desert privet, Variegata desert privet|leafy|spoon|4|E|variegated|||||0.8|0.9|1.2|slow||indoor pot native-na native-sa z10-12
+Peperomia alata|winged peperomia|leafy|lance|3|E|green|||||1|1|1.7|slow||indoor pot native-na native-sa z10-12
+Peperomia hoffmannii|Hoffmann's peperomia, Isabella|trail|round|0.3|E|green|||||0.6|0.7|1|slow||indoor pot native-na native-sa z10-12
+Peperomia japonica|Japanese peperomia|leafy|oval|1|E|green|||||0.6|0.7|0.9|slow||indoor pot native-as z9-11
+Peperomia urocarpa|tail fruited peperomia|trail|round|1.5|E|green|||||0.7|0.8|1.5|slow||indoor pot native-sa z10-12
+Peperomia galioides|galium peperomia, congona|leafy|linear|0.7|E|light|||||1.1|0.9|1.6|slow||indoor pot native-na native-sa z10-12
+Peperomia turboensis|Turbo peperomia, silver track peperomia|petiole|heart|3|E|silver|||||0.6|1|0.8|slow||indoor pot native-sa z10-12
+Peperomia antoniana|silver goose peperomia|trail|heart|2|E|silver|||||0.6|0.8|0.9|slow||indoor pot native-sa z10-12
+Peperomia macrostachyos|large spiked peperomia, Peperomia parkeriana|trail|lance|3|E|green|||||1.5|1|2.5|slow||indoor pot native-na native-sa z10-12
+Peperomia bicolor|two colour peperomia, silver velvet peperomia|leafy|oval|1.8|E|silver|||||0.7|0.8|1|slow||indoor pot native-sa z10-12
+Peperomia trifolia|three leaved peperomia|leafy|spoon|0.8|E|green|||||0.7|0.8|1|slow||indoor pot native-na native-sa z10-12
+Peperomia deppeana|Deppe's peperomia|trail|oval|0.6|E|green|||||0.7|0.7|1|slow||indoor pot native-na z10-12
+Peperomia dahlstedtii|vining peperomia, Dahlstedt's peperomia, Peperomia fosteri|trail|lance|2|E|striped|||||1.2|0.9|1.8|slow||indoor pot native-sa z10-12
+Peperomia maypurensis|ornate peperomia, Peperomia ornata|petiole|lance|5|E|dark|||||0.9|1|1.3|slow||indoor pot native-sa z10-12
+Peperomia pseudovariegata|false variegated peperomia|petiole|lance|5|E|striped|||||0.9|0.9|1.2|slow||indoor pot native-sa z10-12
+Peperomia pernambucensis|Pernambuco peperomia, bird's nest peperomia|petiole|lance|8|E|green|||||1|1.3|1.5|slow||indoor pot native-sa z10-12
+Peperomia arifolia|arum leaved peperomia|petiole|shield|4|E|green|||||0.9|1|1.2|slow||indoor pot native-sa z10-12
+Peperomia urvilleana|New Zealand peperomia|leafy|round|1.5|E|green|||||0.6|0.8|0.9|slow||indoor pot native-au z10-12
+Peperomia tristachya|three spiked peperomia|leafy|oval|1.5|E|green|||||0.8|0.8|1.3|slow||indoor pot native-na native-sa z10-12
+Peperomia schizandra|schizandra peperomia|leafy|oval|2.5|E|dark|||||0.8|0.9|1|slow||indoor pot native-sa z10-12
 Pilea peperomioides|Chinese money plant, pancake plant, UFO plant, missionary plant, friendship plant, coin plant, lefse plant, Ufopflanze|petiole|round|3.3|E|green|||||1|1|1.4|medium||indoor pot native-as z9-11
 Pilea peperomioides 'Mojito'|Mojito pilea, variegated Chinese money plant|petiole|round|3.3|E|striped|||||1|1|1.3|medium||indoor pot native-as z9-11
 Pilea peperomioides 'White Splash'|White Splash pilea|petiole|round|3.3|E|variegated|||||0.9|1|1.2|medium||indoor pot native-as z9-11
@@ -1098,7 +1098,7 @@ Begonia sericoneura|silk nerved begonia, lipstick begonia|petiole|heart|6|E|gree
 Begonia multinervia|many veined begonia|leafy|heart|8|E|dark||star|pink|1-5|3|2|5|medium||indoor pot toxic native-na z10-12
 Begonia parviflora|tree begonia, small flowered begonia|leafy|heart|12|E|green||ball|white|1-6|5|3|12|medium||indoor pot toxic native-sa z10-12
 Begonia herbacea|herbaceous begonia, Begonia attenuata|rosette|lance|5|E|light||star|white|1-6|0.6|0.7|0.8|slow||indoor pot toxic native-sa z10-12
-Begonia sutherlandii|Sutherland begonia, wild orange begonia|trail|maple|4|D|light||star|orange|6-10|1|1.4|1.4|medium||indoor pot toxic native-af z8-10
+Begonia sutherlandii|Sutherland begonia, wild orange begonia|trail|toothed|4|D|light||star|orange|6-10|1|1.4|1.4|medium||indoor pot toxic native-af z8-10
 Begonia palmata|Chinese palmate begonia, palm leaf begonia of Asia|leafy|maple|7|E|green||star|pink|6-10|1.6|1.5|2.5|medium||indoor pot toxic native-as z8-10
 Begonia emeiensis|Emei begonia, Mount Emei begonia|petiole|heart|8|D|green||star|pink|8-10|1.4|1.6|2|medium||indoor pot toxic native-as z7-9
 Begonia pedatifida|Chinese palm begonia|petiole|hand|10|D|green||star|pink|6-9|1.8|1.8|2.5|medium||indoor pot toxic native-as z7-9
@@ -1478,7 +1478,7 @@ Ficus punctata|climbing punctate fig|trail|oval|1.2|E|green|||||1.5|1|5|medium||
 Ficus villosa|villous fig, shingling fig, hairy climbing fig|vine|heart|4|E|dark|||||4|1.2|14|slow||indoor pot toxic native-as z10-12
 Ficus burtt-davyi|Burtt-Davy's fig, veld fig, bonsai fig|bush|oval|1.7|E|green|||||3|2.5|10|slow|grey|indoor pot toxic native-af z9-11
 Ficus burtt-davyi 'Nana'|dwarf veld fig, Nana ficus|bush|oval|1|E|green|||||2|1.8|6|slow|grey|indoor pot toxic native-af z9-11
-Ficus salicaria|willow leaf fig, willow leaf ficus, narrow leaf bonsai fig, Ficus nerifolia|weep|linear|4|E|green|||||3|2.5|20|medium|grey|indoor pot toxic native-na native-sa z10-12
+Ficus salicaria|willow leaf fig, willow leaf ficus, narrow leaf bonsai fig, Ficus nerifolia|weep|linear|4|E|green|||||3|2.5|20|medium|grey|indoor pot toxic native-sa z10-12
 Ficus vaccinioides|creeping Taiwan fig, blueberry leaf fig|mat|oval|0.7|E|dark|||||0.5|1.5|0.7|medium||indoor pot toxic native-as z10-12
 Ficus thonningii|common wild fig, laurel leaved fig, Ficus Thonningii|round|oval|4|E|green|||||6|3.5|35|medium|grey|indoor pot toxic native-af z10-12
 Ficus lingua|box leaved fig, Ficus buxifolia|round|oval|1.2|E|dark|||||4|2.5|40|medium|red|indoor pot toxic native-af z10-12
@@ -1857,7 +1857,7 @@ Mikania ternata|plush vine, purple plush vine, Mikania ternata, Mikania dentata|
 Biophytum sensitivum|little tree plant, life plant, sensitive wood sorrel, mukkutti|rosette|feathery|3|E|green||star|pink|1-12|0.5|0.5|0.7|medium||indoor pot medicinal native-as native-af z11-12
 Mimosa pudica|sensitive plant, touch-me-not, shame plant, sleepy plant, humble plant, makahiya, dormidera, Mimose|sprawl|twice|3|E|green||ball|pink|6-10|1.1|1.5|2.5|fast||indoor pot native-na native-sa z10-12
 Carludovica palmata|Panama hat plant, toquilla palm, jipijapa|petiole|fanfrond|36|E|green|||||5|5|9|medium||pot shade native-na native-sa z10-12
-Cyclanthus bipartitus|splitleaf cyclanthus, two part cyclanthus|petiole|split|40|E|green|||||5|4.5|8|medium||pot shade native-na native-sa z11-12
+Cyclanthus bipartitus|splitleaf cyclanthus, two part cyclanthus|petiole|fan|40|E|green|||||5|4.5|8|medium||pot shade native-na native-sa z11-12
 Ardisia pusilla|tiny ardisia, dwarf ardisia|leafy|toothed|3|E|dark||star|white|5-7|0.7|1.3|1|slow||indoor pot native-as z8-10
 Ardisia pusilla 'Variegata'|variegated tiny ardisia, coralberry Marginata, Variegata ardisia|leafy|toothed|2|E|variegated||star|white|5-7|0.6|1|0.8|slow||indoor pot native-as z8-10
 Kaempferia pulchra|peacock ginger, peacock lily, dwarf ginger lily, hosta of the South|rosette|oval|7|D|striped||orchid|lavender|6-10|0.6|1.2|0.8|medium||shade pot native-as z8-11
@@ -1866,10 +1866,10 @@ Chamaedorea elegans|parlor palm, parlour palm, neanthe bella palm, table palm, g
 Chamaedorea seifrizii|bamboo palm, reed palm, Seifriz's palm|clumppalm|frond|22|E|green|||||5.5|3|11|medium|green|indoor pot native-na z10-12
 Chamaedorea seifrizii 'Florida Hybrid'|Florida Hybrid parlor palm, Florida Hybrid bamboo palm|clumppalm|frond|24|E|green|||||6|3.5|11|medium|green|indoor pot native-na z10-12
 Chamaedorea cataractarum|cat palm, cascade palm, cataract palm|clumppalm|frond|40|E|dark|||||4.5|4.5|7|slow|green|indoor pot native-na z10-12
-Chamaedorea metallica|metallic palm, miniature fishtail palm|featherpalm|split|11|E|blue|||||2.5|1.5|7|slow|green|indoor pot native-na z10-12
-Chamaedorea ernesti-augusti|Ernest August's palm, fishtail parlor palm|featherpalm|split|18|E|dark|||||3|2.2|7|slow|green|indoor pot native-na z10-12
+Chamaedorea metallica|metallic palm, miniature fishtail palm|featherpalm|fan|11|E|blue|||||2.5|1.5|7|slow|green|indoor pot native-na z10-12
+Chamaedorea ernesti-augusti|Ernest August's palm, fishtail parlor palm|featherpalm|fan|18|E|dark|||||3|2.2|7|slow|green|indoor pot native-na z10-12
 Chamaedorea microspadix|hardy bamboo palm|clumppalm|frond|22|E|green|||||6|4.5|11|medium|green|indoor pot native-na z8-11
-Chamaedorea stolonifera|climbing parlor palm, stoloniferous palm|clumppalm|frond|11|E|green|||||3|2.5|6|slow|green|indoor pot native-na z10-12
+Chamaedorea stolonifera|climbing parlor palm, stoloniferous palm|clumppalm|fan|11|E|green|||||3|2.5|6|slow|green|indoor pot native-na z10-12
 Chamaedorea tepejilote|pacaya palm, tepejilote|featherpalm|frond|44|E|green|||||7|4.5|18|medium|green|indoor pot native-na edible z10-12
 Rhapis excelsa|lady palm, broadleaf lady palm, bamboo palm, kannonchiku, Steckenpalme|clumppalm|fanfrond|18|E|dark|||||5|3.5|13|slow|brown|indoor pot native-as z9-11
 Rhapis humilis|slender lady palm, reed rhapis, finger palm, Rhapis multifida, shurochiku|clumppalm|fanfrond|20|E|dark|||||6|4|16|slow|brown|indoor pot native-as z9-11
@@ -1943,8 +1943,8 @@ Petrocosmea flaccida|petrocosmea flaccida|rosette|round|1.5|E|green||lip|violet|
 Petrocosmea minor|small petrocosmea|rosette|round|1.8|E|green||lip|lavender|9-2|0.3|0.6|0.4|slow||indoor pot native-as z9-11
 Petrocosmea begoniifolia|begonia leaved petrocosmea|rosette|round|2|E|dark||lip|white|3-6|0.3|0.6|0.4|slow||indoor pot native-as z9-11
 Kohleria hirsuta|woolly kohleria, tree gloxinia|leafy|oval|5|E|green||trumpet|red|5-11|1.6|1.2|2.5|medium||indoor pot native-na native-sa z10-12
-Kohleria amabilis|lovely kohleria|leafy|oval|4|E|dark||trumpet|pink|5-11|1.2|1|2|medium||indoor pot native-na native-sa z10-12
-Kohleria warszewiczii|Warszewicz's kohleria, Kohleria digitaliflora|leafy|oval|7|E|green||trumpet|pink|7-12|2.2|1.6|3|medium||indoor pot native-na native-sa z10-12
+Kohleria amabilis|lovely kohleria|leafy|oval|4|E|dark||trumpet|pink|5-11|1.2|1|2|medium||indoor pot native-sa z10-12
+Kohleria warszewiczii|Warszewicz's kohleria, Kohleria digitaliflora|leafy|oval|7|E|green||trumpet|pink|7-12|2.2|1.6|3|medium||indoor pot native-sa z10-12
 Kohleria 'Queen Victoria'|Queen Victoria tree gloxinia|leafy|oval|5|E|green||trumpet|pink|5-11|1.6|1.2|2|medium||indoor pot z10-12
 Kohleria 'Peridots Rolo'|Peridots Rolo tree gloxinia, Peridot's Rolo kohleria|leafy|oval|4|E|green||trumpet|crimson|5-11|0.9|1|1.2|medium||indoor pot z10-12
 Nautilocalyx lynchii|black alloplectus, coral plant, Alloplectus lynchii|leafy|lance|6|E|purple||trumpet|yellow|3-10|1.4|1.2|2|medium||indoor pot native-sa z11-12
@@ -1957,18 +1957,18 @@ Trimezia northiana|North's false flag, fragrant walking iris, apostle plant, Neo
 Pachystachys lutea|lollipop plant, golden shrimp plant, golden candle, camarão amarelo|upright|lance|5|E|dark||spike|yellow|3-10|2.5|2|4|fast|green|indoor pot native-sa z10-12
 Costus comosus|red tower ginger, red velvet cane, Costus barbatus, spiral ginger|cane|oval|9|E|green||head|red|5-11|5|3|8|medium||pot shade cutflower native-na native-sa z10-12
 Costus woodsonii|red button ginger, scarlet spiral flag, Indian head ginger|cane|oval|6|E|green||head|red|5-11|3|2.5|5|medium||pot shade cutflower native-na native-sa z10-12
-Costus productus|orange tulip ginger, green mountain spiral ginger|cane|oval|8|E|green||head|orange|5-11|2.5|2|4|medium||pot shade cutflower native-na native-sa z10-12
-Costus erythrophyllus|blood spiral ginger, ox blood ginger, red leaf costus|cane|oval|9|E|purple||head|white|5-11|3|2.2|4.5|medium||pot shade cutflower native-na native-sa indoor z10-12
-Costus elegans|stepladder ginger, stepladder plant, Costus malortieanus, emerald spiral ginger|cane|oval|10|E|light||head|yellow|5-11|2|2|3.5|medium||pot shade cutflower native-na native-sa indoor z10-12
-Costus curvibracteatus|orange tulip ginger, tulip ginger|cane|oval|10|E|green||head|orange|5-11|3|2.3|5|medium||pot shade cutflower native-na native-sa z10-12
-Costus spiralis|spiral flag, spiral ginger, spiral head ginger|cane|oval|10|E|green||head|red|5-11|4.5|2.8|7|medium||pot shade cutflower native-na native-sa z10-12
-Costus pictus|painted spiral ginger, spotted spiral ginger, caña agria|cane|oval|9|E|green||head|yellow|5-10|5|3|8|medium||pot shade cutflower native-na native-sa z10-12
-Costus amazonicus|Amazon spiral ginger|cane|oval|10|E|green||head|red|5-11|4|2.5|6|medium||pot shade cutflower native-na native-sa z10-12
+Costus productus|orange tulip ginger, green mountain spiral ginger|cane|oval|8|E|green||head|orange|5-11|2.5|2|4|medium||pot shade cutflower native-sa z10-12
+Costus erythrophyllus|blood spiral ginger, ox blood ginger, red leaf costus|cane|oval|9|E|purple||head|white|5-11|3|2.2|4.5|medium||pot shade cutflower native-sa indoor z10-12
+Costus elegans|stepladder ginger, stepladder plant, Costus malortieanus, emerald spiral ginger|cane|oval|10|E|light||head|yellow|5-11|2|2|3.5|medium||pot shade cutflower native-na indoor z10-12
+Costus curvibracteatus|orange tulip ginger, tulip ginger|cane|oval|10|E|green||head|orange|5-11|3|2.3|5|medium||pot shade cutflower native-na z10-12
+Costus spiralis|spiral flag, spiral ginger, spiral head ginger|cane|oval|10|E|green||head|red|5-11|4.5|2.8|7|medium||pot shade cutflower native-sa z10-12
+Costus pictus|painted spiral ginger, spotted spiral ginger, caña agria|cane|oval|9|E|green||head|yellow|5-10|5|3|8|medium||pot shade cutflower native-na z10-12
+Costus amazonicus|Amazon spiral ginger|cane|oval|10|E|green||head|red|5-11|4|2.5|6|medium||pot shade cutflower native-sa z10-12
 Costus arabicus|white costus, common white spiral ginger|cane|oval|10|E|green||head|white|5-11|4|2.5|7|medium||pot shade cutflower native-na native-sa z10-12
 Costus arabicus 'Variegatus'|variegated costus, stairway to heaven costus, Costus amazonicus variegated, Variegatus spiral ginger|cane|oval|9|E|variegated||head|white|5-11|3|2.2|5|medium||pot shade cutflower native-na native-sa z10-12
 Costus osae|Osa spiral ginger, velvet costus|cane|oval|8|E|green||head|red|5-11|2|1.6|3|medium||pot shade cutflower native-na native-sa z10-12
-Costus vargasii|Vargas' spiral ginger|cane|oval|10|E|dark||head|red|5-11|4.5|2.6|7|medium||pot shade cutflower native-na native-sa z10-12
-Costus stenophyllus|bamboo costus, red bamboo costus|reed|linear|8|E|green||head|red|5-11|6|3|9|medium||pot shade cutflower native-na native-sa z10-12
+Costus vargasii|Vargas' spiral ginger|cane|oval|10|E|dark||head|red|5-11|4.5|2.6|7|medium||pot shade cutflower native-sa z10-12
+Costus stenophyllus|bamboo costus, red bamboo costus|reed|linear|8|E|green||head|red|5-11|6|3|9|medium||pot shade cutflower native-na z10-12
 Murdannia loriformis|Beijing grass, angel grass, murdannia|clump|linear|8|E|green|||||0.7|1.2|1|fast||indoor pot groundcover native-as medicinal z9-11
 Murdannia loriformis 'Bright Star'|Bright Star murdannia, variegated murdannia Bright Star|clump|linear|8|E|striped|||||0.7|1.3|0.9|fast||indoor pot groundcover native-as medicinal z9-11
 Muehlenbeckia platyclada|ribbon bush, centipede plant, tapeworm plant, ribbonwood, Homalocladium platycladum|upright|none|0|E|green|||||3|2|7|medium|green|indoor pot native-au native-as z9-11
@@ -1987,7 +1987,7 @@ Pothos chinensis|Chinese pothos, shi gan zi|vine|lance|3|E|green|||||4|1.2|14|me
 Remusatia vivipara|hitchhiker elephant ear, resurrection taro|petiole|shield|12|D|green||spathe|yellow|5-7|1.5|1.5|2.2|medium||pot shade native-as native-af z8-11
 Coleus scutellarioides|coleus, painted nettle, flame nettle, Joseph's coat, Solenostemon scutellarioides, Coleus blumei, Plectranthus scutellarioides, Buntnessel|leafy|toothed|3|E|red|||||1.5|1.3|3|fast||indoor pot native-as z10-12
 Asparagus aethiopicus|Sprenger's asparagus fern, asparagus fern, emerald feather, Asparagus densiflorus Sprengeri, Zierspargel|fountain|needle|0.8|E|light||star|white|5-8|1.5|2.8|2.5|fast||indoor pot toxic native-af groundcover z9-11
-Asparagus setaceus|plumosa fern, lace fern, asparagus fern, common asparagus fern, Asparagus plumosus, climbing asparagus|vine|feathery|0.25|E|green||star|white|5-8|2|1.8|7|fast||indoor pot toxic native-af cutflower z9-11
+Asparagus setaceus|plumosa fern, lace fern, asparagus fern, common asparagus fern, Asparagus plumosus, climbing asparagus|vine|feathery|5|E|green||star|white|5-8|2|1.8|7|fast||indoor pot toxic native-af cutflower z9-11
 Streptocarpus ionanthus 'Rob's Boolaroo'|Rob's Boolaroo African violet, trailing African violet, Saintpaulia ionantha Rob's Boolaroo|clump|round|1.2|E|green||star|purple|1-12|0.4|0.7|0.5|slow||indoor pot native-af z11-12
 Streptocarpus ionanthus 'Ness' Crinkle Blue'|Ness' Crinkle Blue African violet, Saintpaulia ionantha Ness' Crinkle Blue|rosette|round|1.6|E|green||star|blue|1-12|0.4|0.6|0.4|slow||indoor pot native-af z11-12
 Streptocarpus ionanthus 'Little Maya'|Optimara Little Maya African violet, miniature African violet, Saintpaulia ionantha Little Maya|rosette|round|1.4|E|green||star|red|1-12|0.35|0.5|0.4|slow||indoor pot native-af z11-12
@@ -2171,9 +2171,9 @@ Anthurium coriaceum|leathery anthurium, paddle anthurium|petiole|lance|24|E|blue
 Anthurium polyschistum|false marijuana anthurium, Anthurium polyschistum|vine|hand|8|E|green|||||2.5|1.2|5|slow||indoor pot toxic native-sa z10-12
 Englerarum montanum|Gageana, dwarf upright elephant ear, Alocasia gageana, Englerarum hypnosum|petiole|heart|16|E|green|||||3|2.8|4|medium||indoor pot toxic native-as z8-11
 Ischnosiphon rotundifolius|round leaved ischnosiphon|petiole|round|5|E|dark|||||1|1.3|1.5|medium||indoor pot native-sa z11-12
-Peperomia obtusifolia 'Albo-marginata'|white margined baby rubber plant, Albo-marginata baby rubber plant|leafy|spoon|2.5|E|variegated||||1-12|0.8|0.8|1|slow||indoor pot native-na native-sa z10-12
-Peperomia obtusifolia 'Minima'|dwarf baby rubber plant, Minima baby rubber plant|leafy|spoon|1.7|E|dark||||1-12|0.6|0.7|0.8|slow||indoor pot native-na native-sa z10-12
-Peperomia obtusifolia 'Red Margin'|Red Margin baby rubber plant, red edge baby rubber plant|leafy|spoon|3|E|dark||||1-12|0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Albo-marginata'|white margined baby rubber plant, Albo-marginata baby rubber plant|leafy|spoon|2.5|E|variegated|||||0.8|0.8|1|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Minima'|dwarf baby rubber plant, Minima baby rubber plant|leafy|spoon|1.7|E|dark|||||0.6|0.7|0.8|slow||indoor pot native-na native-sa z10-12
+Peperomia obtusifolia 'Red Margin'|Red Margin baby rubber plant, red edge baby rubber plant|leafy|spoon|3|E|dark|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
 Elatostema umbellatum|Japanese elatostema, uwabami-so|leafy|toothed|4|D|green|||||1|1.2|1.5|medium||shade pot groundcover native-as z7-10
 Dischidia 'White Diamond'|White Diamond dischidia, Dischidia oiantha White Diamond|trail|oval|1.3|E|variegated|||||1.5|0.8|3.5|slow||indoor pot z10-12
 Coccoloba uvifera|sea grape, bay grape, uva de playa|bush|round|8|E|green|||||4|3|25|medium|grey|indoor pot edible hedge native-na z10-12
@@ -2198,10 +2198,360 @@ Dracaena trifasciata 'Superba'|Superba snake plant, Sansevieria trifasciata Supe
 Dracaena trifasciata 'Star Power'|Star Power snake plant, Sansevieria Star Power|erect|sword|20|E|silver|||||1.8|1|2.3|slow||indoor pot toxic native-af z10-12
 Dracaena trifasciata 'Silver Flame'|Silver Flame snake plant, Sansevieria Silver Flame|erect|sword|22|E|silver|||||2|1|2.6|slow||indoor pot toxic native-af z10-12
 Dracaena trifasciata 'Black Star'|Black Star snake plant, Sansevieria Black Star|rosette|sword|9|E|dark|||||0.8|0.9|1|slow||indoor pot toxic native-af z10-12
-Dracaena trifasciata 'Black Jack'|Black Jack snake plant, Sansevieria Black Jack|petiole|sword|12|E|dark|||||1.1|0.9|1.4|slow||indoor pot toxic native-af z10-12
+Dracaena trifasciata 'Black Jack'|Black Jack snake plant, Sansevieria Black Jack|rosette|sword|12|E|dark|||||1.1|0.9|1.4|slow||indoor pot toxic native-af z10-12
 Dracaena trifasciata 'Laurentii Compacta'|dwarf Laurentii snake plant, Sansevieria Laurentii Compacta|erect|sword|20|E|striped|||||1.7|0.9|2.2|slow||indoor pot toxic native-af z10-12
 Dracaena trifasciata 'Hahnii Marginata'|variegated bird's nest sansevieria, Sansevieria Hahnii Marginata|rosette|sword|6|E|striped|||||0.6|0.8|0.7|slow||indoor pot toxic native-af z10-12
 Trimezia coerulea|giant apostle's iris, Regina walking iris, blue walking iris, Neomarica caerulea|fountain|sword|42|E|green||iris|blue|4-8|4|3|5|medium||indoor pot shade native-sa z9-11
 Pachystachys coccinea|cardinal's guard|upright|lance|8|E|dark||spike|red|1-12|4|3|6|fast|green|pot native-sa shade z10-12
 Lasimorpha senegalensis|swamp arum, African lasia|petiole|arrow|20|E|green|||||4|3.5|7|medium||water native-af z11-12
 Nephthytis afzelii|African nephthytis, true nephthytis|petiole|arrow|10|E|dark|||||1.4|1.4|2|slow||indoor pot toxic native-af z11-12
+Philodendron tatei|Tate's philodendron, Philodendron melanochlorum|vine|lance|13|E|green|||||3|2|8|medium||indoor pot toxic native-sa z10-12
+Philodendron smithii|Smith's philodendron|vine|heart|14|E|green|||||4|2.2|9|medium||indoor pot toxic native-na z10-12
+Philodendron fendleri|Fendler's philodendron|vine|cut|20|E|green|||||4.5|3|10|medium||indoor pot toxic native-sa z10-12
+Philodendron ernestii|Ernest's philodendron, quilted philodendron|vine|heart|14|E|dark|||||4|2|8|slow||indoor pot toxic native-sa z10-12
+Philodendron gualeanum|Gualea philodendron|vine|lance|18|E|green|||||3.5|2|8|slow||indoor pot toxic native-sa z10-12
+Philodendron ventricosum|swollen spathed philodendron|vine|heart|18|E|green|||||4|2.4|9|slow||indoor pot toxic native-sa z10-12
+Philodendron quinquenervium|five nerved philodendron, Philodendron acutatum|vine|arrow|15|E|green|||||4.5|2.2|10|medium||indoor pot toxic native-sa z10-12
+Philodendron anisotomum|three lobed Mexican philodendron, Philodendron rothschuhianum|vine|three|12|E|green|||||4|2|9|medium||indoor pot toxic native-na z10-12
+Philodendron inaequilaterum|unequal sided philodendron|vine|oval|11|E|green|||||4|1.8|10|medium||indoor pot toxic native-na native-sa z10-12
+Philodendron grandipes|creeping heart philodendron, long stalked philodendron|petiole|heart|10|E|green|||||1.7|2|2.4|slow||indoor pot toxic native-na native-sa z10-12
+Philodendron cruentum|redleaf philodendron, red leaf philodendron|vine|lance|14|E|dark|||||4|2|9|medium||indoor pot toxic native-sa z10-12
+Philodendron 'Emerald Queen'|Emerald Queen philodendron|vine|arrow|10|E|green|||||4|1.8|9|fast||indoor pot toxic z10-12
+Philodendron 'Emerald King'|Emerald King philodendron|vine|arrow|11|E|green|||||4|1.9|9|fast||indoor pot toxic z10-12
+Philodendron 'Emerald Duke'|Emerald Duke philodendron|vine|heart|10|E|dark|||||4|1.8|9|medium||indoor pot toxic z10-12
+Philodendron 'Red Duchess'|Red Duchess philodendron|vine|heart|10|E|dark|||||4|1.8|9|medium||indoor pot toxic z10-12
+Philodendron 'Red Empress'|Red Empress philodendron|petiole|oak|12|E|purple|||||2.3|2.4|3.5|medium||indoor pot toxic z10-12
+Philodendron 'Atom'|Atom philodendron, dwarf tree philodendron|petiole|oak|8|E|dark|||||1.2|1.3|1.6|slow||indoor pot toxic z10-12
+Philodendron 'Ceylon Golden'|Ceylon Golden philodendron, Ceylon Gold philodendron, golden Ceylon philodendron|vine|lance|10|E|gold|||||3.5|1.7|8|medium||indoor pot toxic z10-12
+Philodendron 'Bob Cee'|Bob Cee philodendron|vine|cut|14|E|green|||||4.5|2|9|medium||indoor pot toxic z10-12
+Philodendron 'Golden Crocodile'|Golden Crocodile philodendron, Golden Saw philodendron|vine|toothed|10|E|gold|||||2.5|1.5|5|medium||indoor pot toxic z10-12
+Philodendron 'Burle Marx Fantasy'|Burle Marx Fantasy philodendron|trail|heart|3.5|E|silver|||||2|1|5|slow||indoor pot toxic z10-12
+Monstera pittieri|Pittier's monstera|vine|oval|5|E|green|||||3.5|1.3|9|medium||indoor pot toxic native-na z10-12
+Monstera deliciosa 'Devil Monster'|Devil Monster monstera, deep cut Swiss cheese plant|petiole|split|18|E|green|||||4|4|7|medium||indoor pot toxic edible native-na z10-12
+Monstera deliciosa 'Yellow Marilyn'|Yellow Marilyn monstera, yellow variegated Swiss cheese plant|petiole|split|16|E|variegated|||||4|4|7|slow||indoor pot toxic edible native-na z10-12
+Anthurium fendleri|Fendler's anthurium|petiole|lance|24|E|green|||||2.3|2.8|3.5|slow||indoor pot toxic native-na native-sa z10-12
+Anthurium solitarium|Brazilian bird's nest anthurium|petiole|lance|32|E|green|||||3|3.8|4.5|slow||indoor pot toxic native-sa z10-12
+Anthurium barclayanum|Barclay's anthurium|petiole|lance|18|E|green|||||1.8|2.3|2.8|slow||indoor pot toxic native-sa z10-12
+Anthurium palmatum|hand leaf anthurium, West Indian anthurium|petiole|hand|18|E|green|||||3|3|5|slow||indoor pot toxic native-na z10-12
+Anthurium sagittatum|arrow leaf anthurium|petiole|arrow|15|E|green|||||2.2|2|3.5|slow||indoor pot toxic native-sa z10-12
+Anthurium cordatum|heart leaf anthurium, Virgin Islands anthurium|petiole|heart|14|E|green|||||2.2|2.2|3.5|slow||indoor pot toxic native-na z10-12
+Anthurium grandifolium|large leaf anthurium, monkey tail anthurium|petiole|heart|20|E|green|||||3|3|5|slow||indoor pot toxic native-na native-sa z10-12
+Anthurium kunthii|Kunth's anthurium|vine|hand|14|E|green|||||3|2.2|6|slow||indoor pot toxic native-na native-sa z10-12
+Anthurium ovatifolium|oval leaf anthurium|petiole|heart|13|E|green|||||1.8|1.8|2.8|slow||indoor pot toxic native-sa z10-12
+Anthurium andicola|Andean anthurium|petiole|heart|12|E|green|||||1.8|1.8|2.8|slow||indoor pot toxic native-na z10-12
+Anthurium lindenianum|Linden's anthurium, sweet scented anthurium|petiole|heart|14|E|green||spathe|white|1-12|2.2|2|3|slow||indoor pot toxic native-sa z10-12
+Anthurium hookeri 'Variegata'|variegated bird's nest anthurium, variegated Hooker's anthurium|petiole|lance|22|E|variegated|||||2|2.6|3|slow||indoor pot toxic native-na native-sa z10-12
+Anthurium jenmanii 'Variegata'|variegated Jenman's anthurium, Anthurium jenmanii variegated|petiole|lance|20|E|variegated|||||1.8|2.4|3|slow||indoor pot toxic native-sa z10-12
+Anthurium 'Crystal Hope'|Crystal Hope anthurium|petiole|heart|11|E|dark|||||1.5|1.6|2.2|slow||indoor pot toxic z10-12
+Anthurium 'Dark Mama'|Dark Mama anthurium|petiole|heart|20|E|dark|||||2|2|3|slow||indoor pot toxic z10-12
+Anthurium 'King of Spades'|King of Spades anthurium|petiole|heart|14|E|dark|||||1.8|1.9|2.5|slow||indoor pot toxic z10-12
+Anthurium 'Royal Pink Champion'|Royal Pink Champion anthurium, Royal Pink Champion flamingo flower|petiole|heart|6|E|dark||spathe|pink|1-12|1.3|1.2|1.6|slow||indoor pot toxic z10-12
+Anthurium 'Pandola'|Pandola anthurium, Pandola flamingo flower|petiole|heart|8|E|dark||spathe|pink|1-12|1.5|1.3|1.8|slow||indoor pot toxic z10-12
+Anthurium 'Cheers'|Cheers anthurium, Cheers flamingo flower|petiole|heart|8|E|dark||spathe|pink|1-12|1.5|1.3|1.8|slow||indoor pot toxic z10-12
+Anthurium 'Choco'|Choco anthurium, Choco flamingo flower|petiole|heart|8|E|dark||spathe|brown|1-12|1.5|1.3|1.8|slow||indoor pot toxic z10-12
+Anthurium 'Fantasia'|Fantasia anthurium, Fantasia flamingo flower|petiole|heart|8|E|dark||spathe|cream|1-12|1.5|1.3|1.9|slow||indoor pot toxic z10-12
+Anthurium 'Orange Hot'|Orange Hot anthurium, Orange Hot flamingo flower|petiole|heart|7|E|dark||spathe|orange|1-12|1.4|1.3|1.8|slow||indoor pot toxic z10-12
+Anthurium 'Southern Blush'|Southern Blush anthurium, Southern Blush flamingo flower|petiole|heart|8|E|dark||spathe|pink|1-12|1.5|1.4|1.9|slow||indoor pot toxic z10-12
+Anthurium 'White Gemini'|White Gemini anthurium, White Gemini flamingo flower|petiole|heart|6|E|dark||spathe|white|1-12|1.2|1.1|1.5|slow||indoor pot toxic z10-12
+Anthurium 'Salsa'|Salsa anthurium, Salsa flamingo flower|petiole|heart|7|E|dark||spathe|red|1-12|1.4|1.3|1.7|slow||indoor pot toxic z10-12
+Anthurium 'Sundial'|Sundial anthurium, Sundial flamingo flower|petiole|heart|8|E|dark||spathe|red|1-12|1.4|1.3|1.8|slow||indoor pot toxic z10-12
+Anthurium 'Midori'|Midori anthurium, Midori cut flower anthurium|petiole|heart|11|E|dark||spathe|green|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Pistache'|Pistache anthurium, Pistache cut flower anthurium|petiole|heart|11|E|dark||spathe|green|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Kozohara'|Kozohara anthurium, Kozohara cut flower anthurium|petiole|heart|11|E|dark||spathe|red|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Nitta'|Nitta anthurium, Nitta cut flower anthurium|petiole|heart|11|E|dark||spathe|orange|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Ellison Onizuka'|Ellison Onizuka anthurium, Ellison Onizuka cut flower anthurium|petiole|heart|11|E|dark||spathe|white|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Tropic Mist'|Tropic Mist anthurium, Tropic Mist cut flower anthurium|petiole|heart|11|E|dark||spathe|cream|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Tropic Ice'|Tropic Ice anthurium, Tropic Ice cut flower anthurium|petiole|heart|11|E|dark||spathe|white|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Tropic Fire'|Tropic Fire anthurium, Tropic Fire cut flower anthurium|petiole|heart|11|E|dark||spathe|red|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Mauna Kea'|Mauna Kea anthurium, Mauna Kea cut flower anthurium|petiole|heart|11|E|dark||spathe|white|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Mauna Loa'|Mauna Loa anthurium, Mauna Loa cut flower anthurium|petiole|heart|11|E|dark||spathe|white|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'New Pahoa Red'|New Pahoa Red anthurium, New Pahoa Red cut flower anthurium|petiole|heart|11|E|dark||spathe|red|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Anthurium 'Leilani'|Leilani anthurium, Leilani cut flower anthurium|petiole|heart|11|E|dark||spathe|lavender|1-12|2.2|1.8|3|slow||indoor pot cutflower toxic z10-12
+Alocasia nycteris|batwing alocasia, bat alocasia|petiole|arrow|14|E|dark|||||2.5|2|4.5|slow||indoor pot toxic native-as z10-12
+Alocasia culionensis|Culion alocasia, Palawan alocasia|petiole|arrow|12|E|green|||||1.6|1.5|2.2|slow||indoor pot toxic native-as z10-12
+Alocasia fornicata|arched alocasia|petiole|heart|10|E|green|||||1.8|1.7|2.5|medium||indoor pot toxic native-as z10-12
+Alocasia 'Nairobi Nights'|Nairobi Nights alocasia|petiole|arrow|14|E|silver|||||2|1.7|3|slow||indoor pot toxic z10-12
+Alocasia 'Kuching Mask'|Kuching Mask alocasia|petiole|arrow|14|E|dark|||||2|1.7|3|slow||indoor pot toxic z10-12
+Alocasia 'Purpley'|Purpley alocasia|petiole|arrow|10|E|purple|||||1.7|1.4|2.3|slow||indoor pot toxic z10-12
+Alocasia 'Ivory Coast'|Ivory Coast alocasia|petiole|arrow|12|E|light|||||2|1.7|2.8|slow||indoor pot toxic z10-12
+Alocasia odora 'Variegata'|variegated night scented lily, Alocasia odora variegated|petiole|arrow|22|E|variegated|||||3.5|3.2|5.5|slow||indoor pot toxic native-as z10-12
+Alocasia cucullata 'Variegata'|variegated Buddha's hand, variegated Chinese taro|petiole|heart|9|E|variegated|||||1.8|1.6|2.6|slow||indoor pot toxic native-as z10-12
+Alocasia zebrina 'Tigrina Superba'|Tigrina Superba alocasia, Alocasia Tigrina Superba|petiole|arrow|15|E|green|||||2.6|2|3.5|medium||indoor pot toxic native-as z10-12
+Goeppertia burle-marxii 'Green Ice'|Green Ice calathea, Calathea burle-marxii Green Ice|petiole|oval|18|E|green||head|green|5-10|3.5|3|5.5|slow||indoor pot native-sa z10-12
+Goeppertia burle-marxii 'White Ice'|White Ice calathea, Calathea burle-marxii White Ice|petiole|oval|18|E|green||head|white|5-10|3.5|3|5.5|slow||indoor pot native-sa z10-12
+Goeppertia lietzei 'Fusion Yellow'|Fusion Yellow calathea, Yellow Fusion calathea, Calathea Yellow Fusion|petiole|oval|7|E|variegated|||||1.3|1.3|1.7|slow||indoor pot native-sa z10-12
+Goeppertia roseopicta 'Black Lipstick'|Black Lipstick calathea, Calathea roseopicta Black Lipstick|petiole|oval|8|E|dark|||||1.3|1.4|1.7|slow||indoor pot native-sa z10-12
+Steudnera colocasiifolia|taro leaved steudnera|petiole|shield|12|E|green||spathe|yellow|4-6|1.7|2|2.5|medium||indoor pot toxic native-as z10-12
+Spathicarpa hastifolia|caterpillar plant, fruit sheath plant|petiole|arrow|5|E|green||spathe|green|4-9|1|0.9|1.4|medium||indoor pot toxic native-sa z10-12
+Callopsis volkensii|miniature calla, African mini calla|petiole|heart|4|E|dark||spathe|white|3-6|0.5|0.8|0.7|slow||indoor pot toxic native-af z10-12
+Homalomena humilis|dwarf homalomena, low homalomena|petiole|oval|5|E|green|||||0.8|0.9|1.2|slow||indoor pot toxic native-as z10-12
+Homalomena lindenii|Linden's homalomena, Alocasia lindenii|petiole|heart|11|E|striped|||||1.8|1.9|2.6|medium||indoor pot toxic native-au z10-12
+Homalomena rostrata|arrow leaf homalomena, Homalomena sagittifolia|petiole|arrow|9|E|green|||||1.7|1.5|2.5|medium||indoor pot toxic native-as z10-12
+Homalomena 'President'|President homalomena|petiole|heart|11|E|green|||||2.2|2.2|3|medium||indoor pot toxic z10-12
+Homalomena 'King of Spades'|King of Spades homalomena|petiole|heart|10|E|dark|||||2.2|2.1|2.8|medium||indoor pot toxic z10-12
+Schismatoglottis prietoi|Prieto's drop tongue|petiole|lance|2.5|E|green|||||0.4|0.5|0.6|slow||indoor pot water native-as z11-12
+Scindapsus coriaceus|leathery scindapsus|vine|lance|8|E|dark|||||3.5|1.4|10|slow||indoor pot toxic native-as z10-12
+Rhaphidophora hongkongensis|Hong Kong rhaphidophora, shi zi teng|vine|lance|9|E|dark|||||4|1.5|14|medium||indoor pot toxic native-as z10-12
+Rhaphidophora pachyphylla|thick leaved shingle plant, shingling rhaphidophora|vine|oval|4|E|dark|||||3|1|10|slow||indoor pot toxic native-au z10-12
+Spathiphyllum blandum|pleasant peace lily, Belize peace lily|petiole|lance|12|E|dark||spathe|green|1-12|2|1.8|2.8|medium||indoor pot toxic native-na z10-12
+Spathiphyllum commutatum|Philippine peace lily, Asian peace lily|petiole|lance|16|E|dark||spathe|white|1-12|2.8|2.6|4.5|medium||indoor pot toxic native-as native-au z10-12
+Spathiphyllum lanceifolium|lance leaved peace lily, Spathiphyllum kochii|petiole|lance|11|E|dark||spathe|white|1-12|1.8|1.7|2.5|medium||indoor pot toxic native-sa z10-12
+Spathiphyllum 'Ceres'|Ceres peace lily|petiole|lance|9|E|dark||spathe|white|1-12|1.6|1.5|1.9|medium||indoor pot toxic z10-12
+Spathiphyllum 'Debbie'|Debbie peace lily|petiole|lance|10|E|dark||spathe|white|1-12|1.8|1.7|2.2|medium||indoor pot toxic z10-12
+Spathiphyllum 'Quatro'|Quatro peace lily|petiole|lance|8|E|dark||spathe|white|1-12|1.4|1.4|1.7|medium||indoor pot toxic z10-12
+Spathiphyllum 'Ty's Pride'|Ty's Pride peace lily|petiole|lance|11|E|dark||spathe|white|1-12|2.1|2|2.5|medium||indoor pot toxic z10-12
+Spathiphyllum 'Textura'|Textura peace lily|petiole|lance|14|E|dark||spathe|white|1-12|2.6|2.4|3.2|medium||indoor pot toxic z10-12
+Spathiphyllum 'Hi Ho Silver'|Hi Ho Silver peace lily|petiole|lance|8|E|silver||spathe|white|1-12|1.4|1.4|1.7|medium||indoor pot toxic z10-12
+Spathiphyllum 'Londonii'|Londonii peace lily|petiole|lance|12|E|dark||spathe|white|1-12|2.1|2|2.6|medium||indoor pot toxic z10-12
+Spathiphyllum 'Vickilynn'|Vickilynn peace lily|petiole|lance|11|E|dark||spathe|white|1-12|1.9|1.8|2.3|medium||indoor pot toxic z10-12
+Spathiphyllum 'Showpiece'|Showpiece peace lily|petiole|lance|11|E|dark||spathe|white|1-12|2|1.9|2.4|medium||indoor pot toxic z10-12
+Syngonium podophyllum 'Mango Allusion'|Mango Allusion syngonium, Mango Allusion arrowhead plant, Cream Pink Veins syngonium|petiole|arrow|5|E|bronze|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Silver Pearl'|Silver Pearl syngonium, Silver Pearl arrowhead plant|petiole|arrow|5|E|light|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'French Marble'|French Marble syngonium, French Marble arrowhead plant|petiole|arrow|5|E|variegated|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Ngern Lai Ma'|Ngern Lai Ma syngonium, Ngern Lai Ma arrowhead plant, Silver Holly syngonium|petiole|arrow|5|E|silver|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Moonshine'|Moonshine syngonium, Moonshine arrowhead plant|petiole|arrow|5|E|silver|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Freckles'|Freckles syngonium, Freckles arrowhead plant|petiole|arrow|5|E|variegated|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Pink Perfection'|Pink Perfection syngonium, Pink Perfection arrowhead plant|petiole|arrow|5|E|pink|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Grey Ghost'|Grey Ghost syngonium, Grey Ghost arrowhead plant, Gray Ghost syngonium|petiole|arrow|5|E|variegated|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Albolineatum'|Albolineatum syngonium, Albolineatum arrowhead plant, white veined arrowhead vine|petiole|arrow|5|E|striped|||||1.2|1.1|2|medium||indoor pot toxic native-na native-sa z10-12
+Syngonium podophyllum 'Pink Fairy'|Pink Fairy syngonium, Pink Fairy arrowhead plant|petiole|arrow|3.5|E|pink|||||0.9|0.9|1.4|medium||indoor pot toxic native-na native-sa z10-12
+Aglaonema 'Queen of Siam'|Queen of Siam aglaonema, Queen of Siam Chinese evergreen|cane|lance|13|E|silver|||||2.7|2.5|3.5|slow||indoor pot toxic z10-12
+Aglaonema 'Rhapsody in Green'|Rhapsody in Green aglaonema, Rhapsody in Green Chinese evergreen|cane|lance|13|E|silver|||||2.7|2.6|3.5|slow||indoor pot toxic z10-12
+Aglaonema 'Brilliant'|Brilliant aglaonema, Brilliant Chinese evergreen|cane|lance|9|E|variegated|||||1.7|1.7|2.2|slow||indoor pot toxic z10-12
+Aglaonema 'Deborah'|Deborah aglaonema, Deborah Chinese evergreen|cane|lance|10|E|silver|||||1.8|2|2.4|slow||indoor pot toxic z10-12
+Aglaonema 'Leprechaun'|Leprechaun aglaonema, Leprechaun Chinese evergreen|cane|lance|7|E|silver|||||1.3|1.5|1.6|slow||indoor pot toxic z10-12
+Aglaonema 'Two Tone Moonstone'|Two Tone Moonstone aglaonema, Two Tone Moonstone Chinese evergreen|cane|oval|7|E|pink|||||1.2|1.3|1.6|slow||indoor pot toxic z10-12
+Aglaonema 'Suksom Jaipong'|Suksom Jaipong aglaonema, Suksom Jaipong Chinese evergreen|cane|oval|7|E|red|||||1.2|1.3|1.6|slow||indoor pot toxic z10-12
+Aglaonema 'Super Red'|Super Red aglaonema, Super Red Chinese evergreen|cane|oval|8|E|red|||||1.3|1.4|1.7|slow||indoor pot toxic z10-12
+Aglaonema 'Pattaya Beauty'|Pattaya Beauty aglaonema, Pattaya Beauty Chinese evergreen|cane|lance|9|E|silver|||||1.6|1.6|2.1|slow||indoor pot toxic z10-12
+Aglaonema 'Malay Beauty'|Malay Beauty aglaonema, Malay Beauty Chinese evergreen|cane|lance|11|E|silver|||||2.2|2|3|slow||indoor pot toxic z10-12
+Aglaonema 'Fransher'|Fransher aglaonema, Fransher Chinese evergreen|cane|lance|8|E|variegated|||||1.5|1.4|2|slow||indoor pot toxic z10-12
+Aglaonema 'Maria Christina'|Maria Christina aglaonema, Maria Christina Chinese evergreen|cane|lance|9|E|silver|||||1.8|1.8|2.4|slow||indoor pot toxic z10-12
+Dieffenbachia seguine 'Tropic Honey'|Tropic Honey dieffenbachia, Tropic Honey dumb cane|cane|oval|11|E|lime|||||2.2|2|3.5|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Star White'|Star White dieffenbachia, Star White dumb cane|cane|lance|14|E|light|||||2.4|2.1|3.8|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Sparkles'|Sparkles dieffenbachia, Sparkles dumb cane|cane|oval|9|E|lime|||||1.8|1.8|2.8|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Tropic Star'|Tropic Star dieffenbachia, Tropic Star dumb cane|cane|oval|14|E|striped|||||3.5|2.6|5|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Tropic Sun'|Tropic Sun dieffenbachia, Tropic Sun dumb cane|cane|oval|13|E|lime|||||3|2.4|4.5|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Tropic Rain'|Tropic Rain dieffenbachia, Tropic Rain dumb cane|cane|oval|14|E|variegated|||||3|2.4|5|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Victory'|Victory dieffenbachia, Victory dumb cane|cane|oval|11|E|lime|||||2.4|2|3.8|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Barraquiniana'|Barraquiniana dieffenbachia, Barraquiniana dumb cane|cane|oval|12|E|dark|||||3|2.2|6|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Superba'|Superba dieffenbachia, Superba dumb cane|cane|oval|11|E|variegated|||||2.5|2|4.5|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Jenmanii'|Jenmanii dieffenbachia, Jenmanii dumb cane|cane|lance|11|E|striped|||||2.8|2|5|medium|green|indoor pot toxic native-na native-sa z10-12
+Dieffenbachia seguine 'Memoria-Corsii'|Memoria-Corsii dieffenbachia, Memoria-Corsii dumb cane|cane|oval|12|E|silver|||||3|2.2|5.5|medium|green|indoor pot toxic native-na native-sa z10-12
+Begonia luzhaiensis|Luzhai begonia|petiole|heart|5|E|silver||star|pink|1-5|0.7|1|0.9|slow||indoor pot toxic native-as z10-12
+Begonia negrosensis|Negros begonia, pink spotted Philippine begonia|cane|arrow|3.5|E|striped||star|pink|1-12|0.9|0.8|1.3|slow||indoor pot toxic native-as z10-12
+Begonia malachosticta|pink spotted Sabah begonia|cane|arrow|4|E|striped||star|white|1-12|1.2|1|1.8|slow||indoor pot toxic native-as z10-12
+Begonia montaniformis|mountain ridged begonia, puckered Vietnamese begonia|petiole|heart|5|E|dark||star|pink|1-5|0.8|1|1|slow||indoor pot toxic native-as z10-12
+Begonia thelmae|Thelma's begonia, white veined creeping begonia|mat|oval|1.6|E|striped||star|white|1-12|0.4|1|0.6|slow||indoor pot toxic native-sa z10-12
+Begonia carrieae|Carrie's begonia, felt leaved Mexican begonia|petiole|heart|6|E|light||star|white|2-5|1|1.3|1.4|slow||indoor pot toxic native-na z10-12
+Begonia kenworthyae|Kenworthy's begonia, grey ivy leaved begonia|petiole|maple|6|E|grey||star|white|10-2|1|1.3|1.4|slow||indoor pot toxic native-na z10-12
+Begonia incarnata|flesh coloured begonia|leafy|arrow|4.5|E|green||ball|pink|11-3|2|1.4|3|medium||indoor pot toxic native-na z10-12
+Begonia angularis|angled stem begonia, silver veined shrub begonia, Begonia compta|leafy|lance|5|E|striped||ball|white|2-5|3.5|2.2|6|medium||indoor pot toxic native-sa z10-12
+Begonia acida|sour begonia, puckered round leaf begonia|petiole|round|7|E|green||star|white|2-5|1.2|1.5|1.6|slow||indoor pot toxic native-sa z10-12
+Begonia dichroa|two coloured begonia, orange cane begonia|cane|arrow|5|E|green||ball|orange|4-10|1.1|1.2|1.7|medium||indoor pot toxic native-sa z10-12
+Begonia lubbersii|Lubbers' begonia|cane|lance|5|E|striped||star|white|1-12|1.3|1.1|2|slow||indoor pot toxic native-sa z10-12
+Begonia fernandoi-costae|Fernando Costa's begonia|petiole|round|5|E|light||star|white|2-6|1|1.2|1.4|slow||indoor pot toxic native-sa z10-12
+Begonia hydrocotylifolia|pennywort begonia, miniature pond lily begonia|petiole|round|2|E|dark||star|pink|2-6|0.4|0.9|0.6|slow||indoor pot toxic native-na z10-12
+Begonia barkeri|Barker's begonia, giant Mexican rhizomatous begonia|petiole|heart|14|E|green||star|pink|1-4|2.3|2.8|4|medium||indoor pot toxic native-na z10-12
+Begonia ravenii|Raven's begonia, hardy Taiwan begonia|clump|heart|6|D|green||star|pink|6-9|1.2|1.4|1.6|||shade pot groundcover native-as z7-10
+Begonia bowerae 'Nigramarga'|Nigramarga begonia, black margined eyelash begonia|petiole|heart|1.6|E|striped||star|pink|1-4|0.5|0.8|0.7|medium||indoor pot toxic native-na z10-12
+Begonia 'Asian Tundra'|Asian Tundra rex begonia|petiole|heart|6|E|purple||star|pink|2-5|0.8|1|1.1|medium||indoor pot toxic z10-12
+Begonia 'Yukon Frost'|Yukon Frost rex begonia|petiole|heart|6|E|silver||star|pink|2-5|0.8|1|1.1|medium||indoor pot toxic z10-12
+Begonia 'Inca Flame'|Inca Flame rex begonia|petiole|heart|6|E|red||star|pink|2-5|0.8|1|1.1|medium||indoor pot toxic z10-12
+Begonia 'Evening Glow'|Evening Glow rex begonia|petiole|heart|6|E|red||star|pink|2-5|0.8|1|1.1|medium||indoor pot toxic z10-12
+Begonia 'Bewitched White'|Bewitched White rex begonia|petiole|heart|6|E|silver||star|pink|2-5|1.4|1.1|2|medium||indoor pot toxic z10-12
+Begonia 'Bewitched Cherry'|Bewitched Cherry rex begonia|petiole|maple|6|E|red||star|pink|2-5|1.3|1.4|1.7|medium||indoor pot toxic z10-12
+Begonia 'Bewitched Night Owl'|Bewitched Night Owl rex begonia|petiole|heart|6|E|purple||star|pink|2-5|1.4|1.1|2|medium||indoor pot toxic z10-12
+Begonia 'Bewitched Red Black'|Bewitched Red Black rex begonia|petiole|heart|6|E|red||star|pink|2-5|1.4|1.1|2|medium||indoor pot toxic z10-12
+Begonia 'Bewitched Pink'|Bewitched Pink rex begonia|petiole|heart|6|E|pink||star|pink|2-5|1.4|1.1|2|medium||indoor pot toxic z10-12
+Begonia 'Bewitched Lavender'|Bewitched Lavender rex begonia|petiole|heart|6|E|purple||star|pink|2-5|1.4|1.1|2|medium||indoor pot toxic z10-12
+Begonia 'Shadow King Black Cherry'|Shadow King Black Cherry rex begonia|petiole|heart|5.5|E|purple||star|pink|2-5|0.9|1|1.2|medium||indoor pot toxic z10-12
+Begonia 'Shadow King Pink'|Shadow King Pink rex begonia|petiole|heart|5.5|E|pink||star|pink|2-5|0.9|1|1.2|medium||indoor pot toxic z10-12
+Begonia 'Jurassic Cranberry Swirl'|Jurassic Cranberry Swirl rex begonia|petiole|heart|8|E|red||star|pink|2-5|1.3|1.4|1.6|medium||indoor pot toxic z10-12
+Begonia 'Arctic Breeze'|Arctic Breeze rex begonia|petiole|heart|6|E|silver||star|pink|2-5|1|1.1|1.3|medium||indoor pot toxic z10-12
+Begonia 'New York Swirl'|New York Swirl rex begonia|petiole|heart|7|E|silver||star|pink|2-5|1|1.1|1.3|medium||indoor pot toxic z10-12
+Begonia 'Raspberry Swirl'|Raspberry Swirl rex begonia|petiole|heart|7|E|red||star|pink|2-5|1.1|1.2|1.4|medium||indoor pot toxic z10-12
+Begonia 'King Edward IV'|King Edward IV rex begonia|petiole|heart|7|E|purple||star|pink|2-5|1.1|1.3|1.5|medium||indoor pot toxic z10-12
+Begonia 'Duartei'|Duartei rex begonia|petiole|heart|8|E|dark||star|pink|2-5|1.3|1.4|1.7|medium||indoor pot toxic z10-12
+Begonia 'Peace'|Peace rex begonia|petiole|heart|7|E|silver||star|pink|2-5|1.1|1.3|1.5|medium||indoor pot toxic z10-12
+Begonia 'Casey Corwin'|Casey Corwin rex begonia|petiole|heart|7|E|silver||star|pink|2-5|1.2|1.3|1.6|medium||indoor pot toxic z10-12
+Begonia 'Queen of Hanover'|Queen of Hanover rex begonia|petiole|heart|6|E|green||star|pink|2-5|1|1.2|1.3|medium||indoor pot toxic z10-12
+Begonia 'Princess of Hanover'|Princess of Hanover rex begonia|petiole|heart|8|E|silver||star|pink|2-5|1.3|1.4|1.7|medium||indoor pot toxic z10-12
+Begonia 'Roi de Roses'|Roi de Roses rex begonia|petiole|heart|7|E|pink||star|pink|2-5|1.1|1.2|1.4|medium||indoor pot toxic z10-12
+Begonia 'Emerald Giant'|Emerald Giant rex begonia|petiole|heart|9|E|dark||star|pink|2-5|1.4|1.6|1.9|medium||indoor pot toxic z10-12
+Begonia 'Hilo Holiday'|Hilo Holiday rex begonia|petiole|heart|7|E|purple||star|pink|2-5|1.1|1.2|1.4|medium||indoor pot toxic z10-12
+Begonia 'President'|President rex begonia|petiole|heart|9|E|silver||star|pink|2-5|1.3|1.5|1.8|medium||indoor pot toxic z10-12
+Begonia 'Silver Jewel'|Silver Jewel begonia, Silver Jewel rhizomatous begonia|petiole|heart|5|E|silver||star|pink|1-5|0.9|1.2|1.2|medium||indoor pot toxic z10-12
+Begonia 'Cathedral'|Cathedral begonia, Cathedral rhizomatous begonia|petiole|oak|4|E|bronze||star|pink|1-5|0.9|1.1|1.2|medium||indoor pot toxic z10-12
+Begonia 'Munchkin'|Munchkin begonia, Munchkin rhizomatous begonia|petiole|heart|5|E|bronze||star|pink|1-5|0.9|1.1|1.2|medium||indoor pot toxic z10-12
+Begonia 'Oliver Twist'|Oliver Twist begonia, Oliver Twist rhizomatous begonia|petiole|heart|11|E|light||star|pink|1-5|1.7|2.1|2.4|medium||indoor pot toxic z10-12
+Begonia 'China Doll'|China Doll begonia, China Doll rhizomatous begonia|petiole|heart|2.5|E|light||star|pink|1-5|0.5|0.7|0.7|medium||indoor pot toxic z10-12
+Begonia 'Cowardly Lion'|Cowardly Lion begonia, Cowardly Lion rhizomatous begonia|petiole|heart|5|E|bronze||star|pink|1-5|0.8|1|1.1|medium||indoor pot toxic z10-12
+Begonia 'Erythrophylla Helix'|Erythrophylla Helix begonia, Erythrophylla Helix rhizomatous begonia|petiole|round|5|E|dark||star|pink|1-5|0.9|1.2|1.2|medium||indoor pot toxic z10-12
+Begonia 'Pinafore'|Pinafore begonia|cane|arrow|6|E|striped||ball|pink|1-12|1.4|1.2|2.2|medium||indoor pot toxic z10-12
+Begonia 'Orpha C. Fox'|Orpha C. Fox begonia|cane|arrow|7|E|striped||ball|rose|4-10|3.2|1.7|5|medium||indoor pot toxic z10-12
+Begonia 'Laura Engelbert'|Laura Engelbert begonia|cane|arrow|8|E|striped||ball|pink|4-10|3.2|1.7|5|medium||indoor pot toxic z10-12
+Begonia 'Comte de Lesseps'|Comte de Lesseps begonia|cane|arrow|7|E|silver||ball|pink|4-10|3|1.7|5|medium||indoor pot toxic z10-12
+Begonia 'Florence Carrell'|Florence Carrell begonia|cane|arrow|7|E|dark||ball|pink|4-10|3|1.6|4.5|medium||indoor pot toxic z10-12
+Begonia 'Perle de Lorraine'|Perle de Lorraine begonia, Pearl of Lorraine begonia|leafy|arrow|3|E|green||ball|white|1-12|2|1.6|3|medium||indoor pot toxic z10-12
+Begonia 'Preussen'|Preussen begonia|leafy|arrow|2.5|E|striped||ball|pink|1-12|1.6|1.4|2.5|medium||indoor pot toxic z10-12
+Begonia 'Sachsen'|Sachsen begonia|leafy|arrow|3|E|dark||ball|rose|1-12|1.6|1.4|2.5|medium||indoor pot toxic z10-12
+Begonia 'Viaudii'|Viaudii begonia|leafy|heart|7|E|dark||ball|white|3-7|2.5|2|4|medium||indoor pot toxic z10-12
+Begonia 'Canary Wings'|Canary Wings begonia|leafy|arrow|4|E|lime||ball|red|5-10|1|1|1.5|medium||indoor pot toxic z10-12
+Aeschynanthus fulgens|shining lipstick plant, Aeschynanthus evrardii|trail|lance|4|E|dark||trumpet|red|9-1|1.4|1.3|2.5|medium||indoor pot native-as z10-12
+Aeschynanthus parasiticus|clustered lipstick plant|trail|lance|4|E|green||trumpet|orange|8-11|1.5|1.4|2.5|medium||indoor pot native-as z10-12
+Aeschynanthus obconicus|wide cup lipstick plant|trail|oval|3|E|dark||trumpet|red|4-10|1.6|1.3|3|medium||indoor pot native-as z10-12
+Aeschynanthus 'Topaz'|Topaz lipstick plant, yellow lipstick plant|trail|lance|3|E|green||trumpet|yellow|5-10|1.3|1.2|2.2|medium||indoor pot z10-12
+Aeschynanthus 'Holiday Bells'|Holiday Bells lipstick plant|trail|lance|3|E|dark||trumpet|red|9-3|1.3|1.2|2.2|medium||indoor pot z10-12
+Aeschynanthus 'Scooby Doo'|Scooby Doo lipstick plant|trail|lance|2.5|E|green||trumpet|orange|4-10|1.2|1.2|2|medium||indoor pot z10-12
+Columnea magnifica|magnificent flying goldfish plant|leafy|lance|3.5|E|green||trumpet|red|1-6|1.6|1.4|2.5|medium||indoor pot native-na z10-12
+Columnea sulfurea|sulphur yellow columnea|trail|lance|3|E|green||trumpet|yellow|1-6|1.3|1.2|2|medium||indoor pot native-na z10-12
+Columnea 'Superba'|Superba goldfish plant, bronze leaved columnea|trail|oval|2|E|bronze||trumpet|orange|1-12|1.2|1.2|2|medium||indoor pot z10-12
+Columnea 'Orange Sherbert'|Orange Sherbert goldfish plant|trail|oval|1.8|E|green||trumpet|orange|1-12|1|1.2|1.8|medium||indoor pot z10-12
+Nematanthus 'Black Gold'|Black Gold goldfish plant|trail|oval|0.9|E|dark||bell|orange|1-12|0.9|1.2|1.6|medium||indoor pot z10-12
+Nematanthus 'Lemon and Lime'|Lemon and Lime goldfish plant, Lemon Lime nematanthus|trail|oval|1.2|E|green||bell|yellow|1-12|0.9|1.2|1.6|medium||indoor pot z10-12
+Nematanthus 'Jungle Lights'|Jungle Lights goldfish plant|trail|oval|1.1|E|dark||bell|orange|1-12|0.9|1.2|1.6|medium||indoor pot z10-12
+Nematanthus fluminensis|Rio nematanthus, yellow spreading nematanthus|trail|oval|3|E|dark||trumpet|yellow|1-12|1|1.8|3|medium||indoor pot native-sa z10-12
+Kohleria 'An's Nagging Macaws'|An's Nagging Macaws kohleria|leafy|oval|4|E|dark||trumpet|red|4-11|1.1|1|1.6|medium||indoor pot z10-12
+Kohleria tubiflora|tube flowered kohleria|leafy|lance|5|E|green||trumpet|red|5-11|1.6|1.2|2.5|medium||indoor pot native-na native-sa z10-12
+Kohleria hondensis|Honda kohleria, red haired kohleria|leafy|oval|4.5|E|green||trumpet|orange|5-11|1.5|1.2|2.3|medium||indoor pot native-sa z10-12
+Primulina 'Keiko'|Keiko primulina, Chirita Keiko|rosette|oval|5|E|green||trumpet|lavender|3-10|0.6|1|0.8|slow||indoor pot z10-11
+Primulina 'Erika'|Erika primulina, Chirita Erika|rosette|oval|4|E|dark||trumpet|lavender|3-10|0.5|0.8|0.7|slow||indoor pot z10-11
+Primulina 'Sweet Dreams'|Sweet Dreams primulina, Chirita Sweet Dreams|rosette|oval|5|E|green||trumpet|lavender|3-10|0.6|0.9|0.8|slow||indoor pot z10-11
+Primulina 'Dreamtime'|Dreamtime primulina, Chirita Dreamtime|rosette|oval|5|E|green||trumpet|lavender|3-10|0.6|0.9|0.8|slow||indoor pot z10-11
+Primulina 'Kitaguni'|Kitaguni primulina, Chirita Kitaguni|rosette|oval|5|E|striped||trumpet|lavender|3-10|0.5|0.9|0.7|slow||indoor pot z10-11
+Primulina 'Silver Surfer'|Silver Surfer primulina, Chirita Silver Surfer|rosette|oval|5|E|silver||trumpet|lavender|3-10|0.5|0.9|0.7|slow||indoor pot z10-11
+Primulina 'Piccolo'|Piccolo primulina, Chirita Piccolo|rosette|oval|3|E|striped||trumpet|lavender|3-10|0.4|0.6|0.5|slow||indoor pot z10-11
+Primulina 'Naine Argentée'|Naine Argentée primulina, Chirita Naine Argentée|rosette|oval|4|E|silver||trumpet|lavender|3-10|0.4|0.7|0.6|slow||indoor pot z10-11
+Primulina dryas 'Angustifolia'|narrow silver leaved chirita, Chirita sinensis Angustifolia, Chirita Hisako|rosette|lance|5|E|striped||trumpet|lavender|3-10|0.5|0.8|0.7|slow||indoor pot native-as z10-11
+Primulina longgangensis|Longgang primulina, Chirita longgangensis|rosette|linear|4|E|green||trumpet|lavender|8-11|0.7|0.8|1|slow||indoor pot native-as z10-11
+Primulina spadiciformis|spadix flowered primulina, Chirita spadiciformis|rosette|toothed|3.5|E|green||trumpet|lavender|2-6|0.4|0.7|0.5|slow||indoor pot native-as z10-11
+Petrocosmea parryorum|Parry's petrocosmea, Assam rosette violet|rosette|round|2.2|E|green||lip|violet|8-11|0.3|0.7|0.4|slow||indoor pot native-as z9-11
+Petrocosmea barbata|bearded petrocosmea|rosette|round|1.5|E|green||lip|white|3-6|0.3|0.5|0.4|slow||indoor pot native-as z9-11
+Petrocosmea formosa|beautiful petrocosmea|rosette|round|1.5|E|green||lip|lavender|8-11|0.3|0.5|0.4|slow||indoor pot native-as z9-11
+Petrocosmea nervosa|veined petrocosmea|rosette|round|1.3|E|green||lip|blue|8-11|0.3|0.5|0.4|slow||indoor pot native-as z9-11
+Petrocosmea iodioides|violet like petrocosmea|rosette|round|1.8|E|green||lip|violet|2-5|0.3|0.6|0.4|slow||indoor pot native-as z9-11
+Petrocosmea duclouxii|Ducloux's petrocosmea|rosette|round|1.2|E|green||lip|violet|8-11|0.3|0.45|0.4|slow||indoor pot native-as z9-11
+Petrocosmea grandiflora|large flowered petrocosmea|rosette|round|1.2|E|green||lip|violet|4-6|0.3|0.45|0.4|slow||indoor pot native-as z9-11
+Petrocosmea cryptica|hidden petrocosmea|rosette|round|1|E|green||lip|violet|8-11|0.3|0.35|0.4|slow||indoor pot native-as z9-11
+Episcia 'Pink Acajou'|Pink Acajou flame violet, Pink Acajou episcia|mat|oval|3|E|pink||trumpet|red|4-10|0.4|1.2|0.6|medium||indoor pot z11-12
+Episcia 'Moss Agate'|Moss Agate flame violet, Moss Agate episcia|mat|oval|3|E|green||trumpet|red|4-10|0.4|1.2|0.6|medium||indoor pot z11-12
+Episcia 'Star of Bethlehem'|Star of Bethlehem flame violet, Star of Bethlehem episcia|mat|oval|3|E|bronze||trumpet|pink|4-10|0.4|1.2|0.6|medium||indoor pot z11-12
+Episcia 'Ember Lace'|Ember Lace flame violet, Ember Lace episcia|mat|oval|3|E|pink||trumpet|pink|4-10|0.4|1.2|0.6|medium||indoor pot z11-12
+Episcia 'Toy Silver'|Toy Silver flame violet, Toy Silver episcia|mat|oval|3|E|silver||trumpet|red|4-10|0.4|1.2|0.6|medium||indoor pot z11-12
+Episcia 'La Soledad Bronze'|La Soledad Bronze flame violet, La Soledad Bronze episcia|mat|oval|3|E|bronze||trumpet|red|4-10|0.4|1.2|0.6|medium||indoor pot z11-12
+Episcia 'Unpredictable Valley'|Unpredictable Valley flame violet, Unpredictable Valley episcia|mat|oval|3|E|pink||trumpet|red|4-10|0.4|1.2|0.6|medium||indoor pot z11-12
+Episcia cupreata 'Viridifolia'|green leaved flame violet, Viridifolia flame violet|mat|oval|3|E|green||trumpet|red|4-10|0.4|1.2|0.6|medium||indoor pot native-sa z11-12
+Episcia lilacina 'Panama'|Panama blue flowered teddy bear, Panama episcia|mat|oval|3|E|bronze||trumpet|lavender|4-10|0.4|1.2|0.6|medium||indoor pot native-na native-sa z11-12
+Gesneria citrina|lemon gesneria, yellow Puerto Rican gesneria|leafy|toothed|1.2|E|dark||trumpet|yellow|1-12|0.6|0.6|1|slow||indoor pot native-na z11-12
+Gesneria reticulata|netted gesneria|rosette|toothed|4|E|dark||trumpet|orange|1-12|0.5|0.8|0.7|slow||indoor pot native-na z11-12
+Amalophyllon clarkii|Clark's phinaea|leafy|toothed|1.5|E|dark||star|white|1-12|0.25|0.4|0.35|medium||indoor pot native-sa z11-12
+Diastema vexans|spotted diastema|leafy|toothed|1.8|D|green||trumpet|white|5-10|0.3|0.4|0.5|medium||indoor pot native-sa z11-12
+Phinaea multiflora|many flowered phinaea|leafy|toothed|2|D|green||star|white|5-10|0.35|0.4|0.5|medium||indoor pot native-na z11-12
+Niphaea oblonga|snowy niphaea|leafy|toothed|4|D|dark||star|white|7-10|0.4|0.6|0.6|medium||indoor pot native-na z11-12
+Pearcea hypocyrtiflora|goldfish balloon plant, Hypocyrta brevicalyx|mat|heart|1.8|E|striped||bell|orange|4-10|0.4|0.9|0.6|slow||indoor pot native-sa z11-12
+Drymonia strigosa|bristly drymonia, red calyx drymonia|leafy|oval|5|E|green||trumpet|red|1-12|2.5|2|5|medium||indoor pot native-na z10-12
+Drymonia chiribogana|Chiriboga drymonia, silver veined drymonia|vine|oval|4|E|striped||trumpet|white|1-12|1.5|1.2|4|medium||indoor pot native-sa z10-12
+Nautilocalyx bullatus|blistered nautilocalyx|leafy|oval|6|E|bronze||trumpet|yellow|3-10|1.4|1.3|2|medium||indoor pot native-sa z11-12
+Chrysothemis melittifolia|bee balm leaved nautilocalyx, Nautilocalyx melittifolius|leafy|toothed|5|E|dark||trumpet|magenta|3-10|0.9|1.1|1.4|medium||indoor pot native-na native-sa z11-12
+Agalmyla parasitica|scarlet root blossom, agalmyla|vine|lance|9|E|green||trumpet|red|4-10|2|1.8|6|slow||indoor pot native-as z10-12
+Codonanthe carnosa|fleshy codonanthe, white ant garden vine|trail|oval|1.2|E|dark||trumpet|white|1-12|0.9|1.1|2|medium||indoor pot native-sa z10-12
+Boea hygroscopica|rock violet, resurrection violet|rosette|toothed|4|E|light||star|violet|1-6|0.5|0.7|0.7|medium||indoor pot native-au z10-12
+Streptocarpus holstii|Holst's streptocarpus|leafy|oval|1.6|E|green||trumpet|violet|4-10|1|1|1.6|medium||indoor pot native-af z10-12
+Sinningia hirsuta|hairy sinningia|petiole|heart|5|D|green||trumpet|white|5-9|0.6|0.9|0.8|medium||indoor pot native-sa z10-12
+Smithiantha aurantiaca|orange temple bells|leafy|heart|5|D|green||bell|orange|7-11|1.5|1|2.2|medium||pot indoor shade native-na z10-12
+Seemannia gymnostoma|pink hardy gloxinia, Gloxinia gymnostoma|leafy|lance|3.5|D|green||trumpet|pink|7-11|1.3|1.1|1.9|||pot indoor shade native-sa z8-11
+Seemannia nematanthodes|red hardy gloxinia, Gloxinia nematanthodes|leafy|lance|3|D|green||trumpet|red|6-11|1|1.3|1.3|||pot indoor shade native-sa z8-11
+Tetranema roseum|Mexican foxglove, Mexican violet, Tetranema mexicanum|petiole|spoon|5|E|dark||trumpet|lavender|1-12|0.6|0.7|0.8|medium||indoor pot native-na z10-12
+Hoya manipurensis|wedge leaf hoya, Micholitzia obcordata|trail|spoon|0.9|E|dark||ball|white|6-9|1|1|1.8|slow||indoor pot native-as z10-12
+Hoya imbricata|shingle hoya, roof tile hoya|vine|round|5|E|green||ball|cream|5-10|2|0.8|6|slow||indoor pot native-as z10-12
+Hoya vitellinoides|veined leaf hoya|trail|oval|7|E|striped||ball|yellow|4-10|2.4|1.2|7|slow||indoor pot native-as z10-12
+Hoya scortechinii|Scortechini's hoya|trail|lance|3|E|green||ball|cream|4-10|2.4|1.2|7|slow||indoor pot native-as z10-12
+Hoya pallilimba|pale edged hoya|trail|oval|2.5|E|green||ball|pink|4-10|2.4|1.2|5|slow||indoor pot native-as z10-12
+Hoya mappigera|bell flowered Thai hoya|trail|oval|3|E|green||ball|white|5-9|2.4|1.2|5|slow||indoor pot native-as z10-12
+Hoya campanulata|bell hoya, Hoya cystiantha|trail|oval|5|E|green||ball|cream|4-10|2.5|1.4|6|slow||indoor pot native-as z10-12
+Hoya lucardenasiana|Cardenas hoya|trail|oval|4|E|green||ball|red|4-10|2.4|1.2|7|slow||indoor pot native-as z10-12
+Hoya lockii|Loc's hoya, white Vietnamese hoya|trail|lance|5|E|green||ball|white|4-9|2.4|1.2|5|slow||indoor pot native-as z10-12
+Hoya kanyakumariana|Kanyakumari hoya, scalloped leaf hoya|trail|oval|1.1|E|green||ball|white|5-9|1.6|0.9|4|slow||indoor pot native-as z10-12
+Hoya pubicalyx 'Fresno Beauty'|Fresno Beauty hoya|trail|oval|5|E|silver||ball|rose|3-10|3|1.2|10|medium||indoor pot native-as z10-12
+Hoya pubicalyx 'Chimera'|Chimera hoya|trail|oval|5|E|dark||ball|purple|3-10|3|1.2|10|medium||indoor pot native-as z10-12
+Hoya 'Meredith'|Meredith hoya|trail|oval|7|E|striped||ball|yellow|4-10|2.4|1.2|7|slow||indoor pot z10-12
+Hoya 'Patricia'|Patricia hoya|trail|oval|3.5|E|green||ball|pink|3-10|2.4|1.2|7|slow||indoor pot z10-12
+Hoya carnosa 'Suzie Q'|Suzie Q hoya, Suzie Q wax plant|trail|oval|3|E|variegated||ball|pink|5-9|2.2|1.1|6|slow||indoor pot native-as native-au z10-12
+Dischidia oiantha|urn flowered dischidia|trail|oval|0.9|E|green|||||1.3|0.8|3|slow||indoor pot native-as z10-12
+Peperomia caperata 'Nigra'|Nigra peperomia, black ripple peperomia|petiole|heart|1.4|E|dark||spike|cream|1-12|0.7|0.8|0.9|slow||indoor pot native-sa z10-12
+Peperomia caperata 'Little Fantasy'|Little Fantasy peperomia, miniature ripple peperomia|petiole|heart|0.9|E|dark||spike|cream|1-12|0.35|0.45|0.5|slow||indoor pot native-sa z10-12
+Peperomia caperata 'Helios'|Helios peperomia|petiole|heart|1.4|E|green||spike|cream|1-12|0.7|0.7|0.9|slow||indoor pot native-sa z10-12
+Peperomia caperata 'Red Canyon'|Red Canyon peperomia|petiole|heart|1.4|E|red||spike|cream|1-12|0.7|0.8|0.9|slow||indoor pot native-sa z10-12
+Peperomia 'Moonlight'|Moonlight peperomia|petiole|heart|2|E|silver|||||0.7|0.8|0.9|slow||indoor pot z10-12
+Peperomia 'Peppermill'|Peppermill peperomia|petiole|round|1.8|E|striped|||||0.6|0.7|0.8|slow||indoor pot z10-12
+Peperomia 'Green Fields'|Green Fields peperomia|leafy|spoon|3|E|green|||||0.9|0.9|1.1|slow||indoor pot z10-12
+Peperomia 'Harmony's Gold Dust'|Harmony's Gold Dust peperomia, Gold Dust peperomia|leafy|spoon|2.5|E|variegated|||||0.7|0.8|1|slow||indoor pot z10-12
+Peperomia obtusifolia 'USA'|USA peperomia, USA baby rubber plant|leafy|spoon|3.5|E|variegated|||||0.9|0.9|1.1|slow||indoor pot native-na native-sa z10-12
+Peperomia perciliata|red stemmed trailing peperomia, fringed peperomia|trail|oval|0.5|E|dark|||||0.6|0.9|1.5|slow||indoor pot native-na native-sa z10-12
+Peperomia inaequalifolia|congona, unequal leaf peperomia|leafy|spoon|0.8|E|light||spike|cream|1-12|0.8|0.7|1.3|slow||indoor pot herb medicinal native-sa z10-12
+Peperomia trinervula|three veined creeping peperomia|trail|oval|0.4|E|dark|||||0.4|0.9|1|slow||indoor pot native-na native-sa z10-12
+Peperomia cookiana|Cook's peperomia, ala ala wai nui|leafy|oval|1|E|green|||||0.6|0.7|1|slow||indoor pot native-au z10-12
+Pilea umbrosa|shade pilea, shade clearweed|leafy|oval|3.5|E|dark|||||1|0.9|1.6|medium||indoor pot shade native-as z8-11
+Ficus elastica 'Chocolate'|Chocolate rubber plant|upright|oval|10|E|bronze|||||6|3|28|medium|brown|indoor pot toxic native-as z10-12
+Ficus elastica 'Rubra'|Rubra rubber plant, red leaved rubber plant|upright|oval|10|E|bronze|||||6.5|3|35|medium|brown|indoor pot toxic native-as z10-12
+Ficus elastica 'Asahi'|Asahi rubber plant, white edged rubber plant|upright|oval|8|E|variegated|||||5|2.5|22|medium|brown|indoor pot toxic native-as z10-12
+Ficus elastica 'Honduras'|Honduras rubber plant|upright|oval|10|E|variegated|||||6|3|28|medium|brown|indoor pot toxic native-as z10-12
+Ficus elastica 'Petite Cognac'|Petite Cognac rubber plant|upright|oval|6|E|bronze|||||3.5|2|12|slow|brown|indoor pot toxic native-as z10-12
+Ficus benjamina 'Spearmint'|Spearmint weeping fig|round|oval|3|E|variegated|||||5|2.8|18|medium|grey|indoor pot toxic native-as native-au z10-12
+Ficus benjamina 'Jacqueline'|Jacqueline weeping fig|round|oval|2.8|E|variegated|||||5|2.8|18|medium|grey|indoor pot toxic native-as native-au z10-12
+Ficus benjamina 'Profit'|Profit weeping fig|round|oval|3|E|dark|||||5.5|2.8|20|medium|grey|indoor pot toxic native-as native-au z10-12
+Ficus benjamina 'Curly'|Curly weeping fig|round|oval|3|E|variegated|||||4.5|2.8|15|medium|grey|indoor pot toxic native-as native-au z10-12
+Ficus microcarpa 'Compacta'|dwarf laurel fig, Compacta laurel fig|bush|oval|2|E|dark|||||2.5|2.2|7|slow|grey|indoor pot toxic native-as native-au shade hedge z10-12
+Ficus pumila 'Arina'|Arina creeping fig|trail|heart|0.9|E|green|||||1.2|0.9|4|medium||indoor pot toxic native-as groundcover wall z8-11
+Ficus pumila 'Frosty'|Frosty creeping fig|trail|heart|0.8|E|variegated|||||1.2|0.9|4|medium||indoor pot toxic native-as groundcover wall z8-11
+Ficus pumila 'Rikki'|Rikki creeping fig|trail|oak|0.7|E|green|||||1.2|0.9|4|medium||indoor pot toxic native-as groundcover wall z8-11
+Codiaeum variegatum 'Johanna Coppinger'|Johanna Coppinger croton|upright|linear|9|E|gold|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Fred Sander'|Fred Sander croton, Frederick Sander croton|upright|oak|7|E|variegated|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Van Oosterzeei'|Van Oosterzeei croton, Van Oosterzee croton|upright|linear|5|E|gold|||||2.5|2.1|5|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Warrenii'|Warrenii croton|upright|linear|15|E|red|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Weismannii'|Weismannii croton|upright|linear|10|E|striped|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Baron Rothschild'|Baron Rothschild croton|upright|oval|8|E|red|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Appendiculatum'|Appendiculatum croton, interrupted leaf croton|upright|linear|9|E|green|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Mona Lisa'|Mona Lisa croton|upright|lance|8|E|variegated|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Bush On Fire'|Bush On Fire croton|upright|lance|5|E|red|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Undulatum'|Undulatum croton, wavy leaf croton|upright|lance|8|E|red|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Reidii'|Reidii croton|upright|oval|9|E|striped|||||3.2|2.6|7|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Captain Kidd'|Captain Kidd croton|upright|lance|8|E|purple|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Codiaeum variegatum 'Veitchii'|Veitchii croton, Veitch's croton|upright|lance|9|E|red|||||2.8|2.3|6|slow|grey|indoor pot hedge toxic native-as native-au z10-12
+Acalypha wilkesiana 'Heterophylla'|Heterophylla acalypha, narrow leaf copperleaf|bush|linear|5|E|bronze|||||3.5|3|7|fast|brown|pot hedge toxic native-au native-as z10-12
+Acalypha wilkesiana 'Obovata'|Obovata acalypha, pink edged copperleaf|bush|spoon|5|E|bronze|||||3.5|3|7|fast|brown|pot hedge toxic native-au native-as z10-12
+Acalypha wilkesiana 'Moorea'|Moorea acalypha, black copperleaf|bush|round|6|E|purple|||||3.5|3|7|fast|brown|pot hedge toxic native-au native-as z10-12
+Acalypha wilkesiana 'Hoffmannii'|Hoffmannii acalypha, Hoffman's copperleaf|bush|linear|4|E|variegated|||||3.5|3|7|fast|brown|pot hedge toxic native-au native-as z10-12
+Acalypha wilkesiana 'Louisiana Red'|Louisiana Red acalypha, giant red copperleaf|bush|toothed|9|E|red|||||3.5|3|7|fast|brown|pot hedge toxic native-au native-as z10-12
+Piper magnificum|lacquered pepper tree, lacquered pepper, Peruvian pepper|leafy|oval|9|E|dark|||||2.5|2|7|slow||indoor pot native-sa z10-12
+Xantheranthemum igneum|yellow veined nerve plant, gold vein plant, Chamaeranthemum igneum|mat|oval|3.5|E|dark||spike|yellow|5-10|0.35|0.8|0.5|slow||indoor pot groundcover native-sa z11-12
+Chamaeranthemum beyrichii|silver nerve chamaeranthemum, Chamaeranthemum gaudichaudii|mat|oval|3.5|E|silver||spike|lavender|4-10|0.35|0.9|0.5|medium||indoor pot groundcover native-sa z11-12
+Chamaeranthemum venosum|net veined chamaeranthemum|mat|oval|3.5|E|silver||spike|lavender|4-10|0.35|1|0.5|medium||indoor pot groundcover native-sa z11-12
+Aphelandra maculata|yellow veined stenandrium, Stenandrium lindenii|clump|oval|3.5|E|striped||spike|yellow|5-10|0.5|0.8|0.8|slow||indoor pot groundcover native-sa z11-12
+Crossandra infundibuliformis 'Lutea'|yellow crossandra, yellow firecracker flower|bush|lance|4|E|dark||flat|yellow|4-11|1.5|1.3|2.5|medium||pot indoor cutflower native-as z10-12
+Monolena primuliflora|primrose flowered monolena, iridescent monolena|petiole|oval|6|E|dark||star|pink|5-11|0.8|1|1.1|slow||indoor pot native-na native-sa z10-12
+Triolena hirsuta|hairy triolena|leafy|oval|4|E|dark||star|pink|1-12|0.6|0.8|0.9|slow||indoor pot native-na native-sa z10-12
+Labisia pumila|kacip Fatimah|petiole|lance|9|E|dark|||||0.9|1.1|1.3|slow||pot indoor medicinal native-as z11-12
+Christia vespertilionis|butterfly wing plant, red butterfly wing, bat wing plant, mariposa|leafy|three|2.5|E|red|||||2|1.3|4|medium||indoor pot native-as z10-12
+Christia obcordata|swallowtail plant, island pea, butterfly stripe plant|trail|three|1|E|striped|||||0.6|1.2|1.2|medium||indoor pot native-as native-au z10-12
+Kaempferia roscoeana|Roscoe's peacock ginger, dwarf peacock ginger|rosette|round|5|D|bronze||orchid|white|7-10|0.25|0.8|0.4|slow||pot shade groundcover native-as z9-12
+Scaphochlamys kunstleri|Kunstler's scaphochlamys|petiole|oval|9|E|striped|||||1|1.2|1.4|slow||pot indoor shade native-as z11-12
+Oxalis hedysaroides 'Rubra'|fire fern, red flame fern, purple shamrock shrub|leafy|three|1.2|E|purple||star|yellow|1-12|1|1|1.7|medium||indoor pot native-sa z10-12
+Osmoxylon geelvinkianum|spider aralia, New Guinea aralia|upright|lacemaple|13|E|green||flat|cream|1-12|3.5|3|8|slow|grey|indoor pot native-au z10-12
+Osmoxylon novoguineense|New Guinea osmoxylon, orange flowered aralia|umbrella|lacemaple|26|E|green||flat|orange|1-12|10|8|20|medium|grey|pot native-au z11-12
+Leea amabilis|velvet leea, white striped leea|upright|pinnate|10|E|striped|||||2|1.8|4.5|slow||indoor pot native-as z10-12
+Phyllanthus pulcher|tropical leaf flower, dragon of the world|bush|pinnate|7|E|dark|||||2.5|2.5|5|medium|brown|pot hedge medicinal native-as z10-12
+Myrmephytum selebicum|Celebes ant plant|clump|spoon|5|E|dark||star|blue|1-12|1.2|1|2.2|slow||indoor pot native-as z11-12
+Tradescantia spathacea 'Concolor'|green oyster plant, green Moses in the cradle|petiole|strap|10|E|green|||||1.1|1.2|1.5|||indoor pot toxic native-na groundcover z9-11
+Tradescantia zebrina 'Discolor'|Discolor tradescantia, bronze striped inch plant|trail|oval|2.6|E|bronze|||||1.4|1.3|2.8|fast||indoor pot toxic native-na native-sa groundcover z9-11
+Tradescantia zebrina 'Minima'|Minima tradescantia, dwarf inch plant|trail|oval|1.3|E|purple|||||0.9|1|1.5|fast||indoor pot toxic native-na native-sa groundcover z9-11
+Chlorophytum comosum 'Shamrock'|Shamrock spider plant, green spider plant|fountain|linear|12|E|green||star|white|1-12|1.1|1.6|1.8|fast||indoor pot native-af groundcover z9-11
+Fittonia albivenis 'Mosaic Kings Cross'|Mosaic Kings Cross fittonia, King Cross fittonia|mat|oval|1.8|E|silver|||||0.35|0.7|0.5|slow||indoor pot native-sa z11-12
+Fittonia albivenis 'Black Star'|Black Star fittonia|mat|oval|1.8|E|dark|||||0.35|0.7|0.5|slow||indoor pot native-sa z11-12
+Polyscias scutellaria 'Butterfly'|Butterfly aralia, Polyscias balfouriana Butterfly|upright|round|3.5|E|variegated|||||3.8|2.2|6|slow|grey|indoor pot hedge toxic native-as z10-12
+Polyscias fruticosa 'Deleauana'|Deleauana aralia, white edged ming aralia|upright|cut|6|E|variegated|||||3|1.8|6|slow|grey|indoor pot hedge toxic native-as z10-12
+Heptapleurum arboricola 'Henriette'|Henriette schefflera|upright|hand|6|E|variegated|||||4|2.6|8|medium|green|indoor pot toxic native-as z9-11
+Clivia miniata 'Variegata'|variegated clivia, variegated bush lily, striped leaf clivia|clump|strap|19|E|striped||ball|orange|2-5|1.6|1.9|2.3|slow||indoor pot shade toxic native-af z9-11
+Asparagus setaceus 'Pyramidalis'|Pyramidalis asparagus fern, upright plumosa fern|clump|feathery|5|E|green|||||1.5|1.2|2.5|medium||indoor pot toxic native-af cutflower z9-11
+Begonia 'Lucerna Amazon'|Lucerna Amazon begonia, giant angel wing begonia|cane|arrow|13|E|dark||ball|rose|3-11|5|2.5|9|fast||indoor pot toxic z10-12

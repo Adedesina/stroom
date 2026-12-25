@@ -202,11 +202,11 @@ Chimaphila umbellata|pipsissewa, prince's pine, umbellate wintergreen|clump|spoo
 Chimaphila maculata|spotted wintergreen, striped wintergreen, striped prince's pine|clump|lance|2|E|variegated||bell|white|6-8|0.5|0.6|0.75|slow||shade groundcover z4-8 native-na
 Sempervivum arachnoideum 'Cebenese'|Cebenese hens and chicks, Cebenese cobweb houseleek, Sempervivum arachnoideum subsp. tomentosum 'Cebenese'|rosette|thick|0.5|E|silver||star|rose|6-7|0.2|0.5|0.25|slow||roof wall pot z5-9 native-eu
 Sempervivum calcareum 'Mrs. Giuseppi'|Mrs. Giuseppi hens and chicks, Mrs Giuseppi houseleek|rosette|thick|1.25|E|blue||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z5-9
-Sempervivum 'Red Beauty'|Red Beauty hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum 'Sunset'|Sunset hens and chicks|rosette|thick|1.5|E|gold||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum 'Silver King'|Silver King hens and chicks|rosette|thick|1.25|E|silver||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Red Beauty'|Red Beauty hens and chicks|rosette|thick|1.25|E|grey||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Sunset'|Sunset hens and chicks|rosette|thick|1.5|E|green||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Silver King'|Silver King hens and chicks|rosette|thick|1.25|E|green||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
 Sempervivum 'Ruby Heart'|Ruby Heart hens and chicks|rosette|thick|1.75|E|grey||star|pink|6-7|0.3|0.8|0.35|slow||roof wall pot z4-9
-Sempervivum 'Kalinda'|Kalinda hens and chicks|rosette|thick|1.25|E|dark||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Kalinda'|Kalinda hens and chicks|rosette|thick|1.25|E|grey||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sedum album 'Athoum'|Athoum stonecrop|mat|thick|0.4|E|light||star|white|6-7|0.4|1.25|0.5|||roof groundcover z3-9 native-eu
 Sedum japonicum|Japanese stonecrop, me-no-mannengusa|mat|thick|0.4|E|green||star|yellow|6-7|0.3|1|0.35|||roof groundcover z6-9 native-as
 Sedum japonicum 'Tokyo Sun'|Tokyo Sun stonecrop, Tokyo Sun Japanese stonecrop|mat|thick|0.25|E|gold||star|yellow|6-7|0.2|1.25|0.25|||roof groundcover z6-9 native-as
@@ -286,7 +286,7 @@ Heuchera 'Wildberry'|Wildberry coral bells, Dolce Wildberry, Dolce Wildberry cor
 Heuchera 'Silver Shadows'|Silver Shadows coral bells|clump|maple|4|E|silver||panicle|pink|6-7|1.25|1.5|1.5|||shade pot groundcover z4-9
 Heuchera 'Mint Frost'|Mint Frost coral bells|clump|maple|3.5|E|silver||panicle|cream|6-7|1.5|1.25|1.75|||shade pot groundcover z4-9
 Heuchera 'Pretty Pistachio'|Pretty Pistachio coral bells, Primo Pretty Pistachio|clump|maple|5|E|lime||panicle|pink|7-9|1.75|2|2|||shade pot groundcover z4-9
-Heuchera 'Mahogany Monster'|Mahogany Monster coral bells, Primo Mahogany Monster|clump|maple|6|E|bronze||panicle|cream|7-9|2|2.25|2.5|||shade pot groundcover z4-9
+Heuchera 'Mahogany Monster'|Mahogany Monster coral bells, Primo Mahogany Monster|clump|maple|6|E|bronze||panicle|cream|7-9|2.5|2.25|3|||shade pot groundcover z4-9
 × Heucherella 'Catching Fire'|Catching Fire foamy bells|clump|maple|4|E|striped||spike|white|5-6|1|1.5|1.25|||shade pot groundcover z4-9
 × Heucherella 'Leapfrog'|Leapfrog foamy bells|clump|maple|4|E|striped||spike|white|5-6|1.1|1.5|1.25|||shade pot groundcover z4-9
 × Heucherella 'Plum Cascade'|Plum Cascade foamy bells|trail|maple|3.5|E|purple||spike|pink|5-8|0.9|2.25|1|||shade pot groundcover z4-9
@@ -318,7 +318,7 @@ Calanthe discolor|two-coloured calanthe, ebine, hardy calanthe, brown and white 
 Calanthe striata|yellow calanthe, ki-ebine, Siebold's calanthe, Calanthe sieboldii|petiole|lance|12|E|green||spike|yellow|4-5|1.4|1.1|1.75|slow||shade z7-9 native-as
 Pleione formosana|Taiwan pleione, windowsill orchid, Indian crocus, peacock orchid|bulb|oval|7|D|green||orchid|pink|3-5|0.5|0.75|0.6|slow||pot shade z7-9 native-as
 Pecteilis radiata|egret flower, white egret orchid, fringed orchid, sagiso, Habenaria radiata|bulb|linear|4|D|green||orchid|white|7-8|0.75|0.4|1.1|slow||pot water z6-10 native-as
-Rodgersia 'Big Mama'|Big Mama rodgersia, Rodgersia pinnata 'Big Mama'|petiole|hand|22|D|green|bronze|plume|pink|6-7|4|4|5|||shade water z5-8 native-as
+Rodgersia 'Big Mama'|Big Mama rodgersia, Rodgersia pinnata 'Big Mama'|petiole|hand|22|D|green|bronze|plume|pink|6-7|5|5|6|||shade water z5-8 native-as
 Athyrium angustum|northern lady fern, narrow lady fern|fern|frond|28|D|light|yellow||||2.25|2|2.75|||shade z3-8 native-na
 Athyrium asplenioides|southern lady fern|fern|frond|30|D|light|yellow||||2.5|2.5|3|||shade z5-9 native-na
 Athyrium otophorum|eared lady fern, auriculate lady fern|fern|frond|20|S|lime|yellow||||1.5|1.75|1.75|||shade z5-9 native-as
@@ -877,7 +877,7 @@ Equisetum arvense|field horsetail, common horsetail, mare's tail, shave grass|le
 Equisetum telmateia|great horsetail, giant horsetail, northern giant horsetail|leafy|linear|6|D|light|||||3.5|2.5|6|||water toxic z5-9 native-eu native-as native-na
 Equisetum sylvaticum|wood horsetail, woodland horsetail|leafy|linear|3|D|light|||||1.25|1.5|2|||water shade toxic z2-7 native-eu native-na native-as
 Equisetum giganteum|southern giant horsetail, cola de caballo|erect|blade|84|E|green|||||8|4|12|||water toxic z8-11 native-sa
-Equisetum myriochaetum|Mexican giant horsetail|erect|blade|100|E|green|||||9|4|13|||water toxic z8-11 native-na native-sa
+Equisetum myriochaetum|Mexican giant horsetail|erect|blade|100|E|green|||||10|4|15|||water toxic z8-11 native-na native-sa
 Equisetum ramosissimum var. huegelii|Japanese horsetail, branched horsetail, Equisetum ramosissimum 'Japonicum', Equisetum ramosissimum subsp. debile|erect|blade|24|E|light|||||2|1.5|3|||water toxic z6-10 native-as
 Selaginella involvens|tree spikemoss, katahiba|fern|cut|10|E|green|||||0.8|1|1|||shade groundcover z6-9 native-as
 Selaginella tamariscina|little club moss, resurrection spikemoss, iwahiba|rosette|cut|6|E|green|||||0.5|0.6|0.6|||shade groundcover pot wall z6-10 native-as
@@ -986,7 +986,7 @@ Epimedium 'Little Shrimp'|Little Shrimp barrenwort|clump|heart|1.75|S|green|red|
 Epimedium 'Lemon Zest'|Lemon Zest barrenwort|clump|heart|3|E|green||star|yellow|4-5|1|1.5|1.25|||shade groundcover z5-8
 Epimedium 'Phoenix'|Phoenix barrenwort|clump|heart|3.5|E|green||star|rose|4-5|1.1|1.5|1.25|||shade groundcover z5-8
 Epimedium 'Sakura-maru'|Sakura-maru barrenwort|clump|heart|3|S|green|red|star|rose|4-5|1|1.25|1.25|||shade groundcover z5-8
-Epimedium 'Songbirds'|Songbirds barrenwort|clump|heart|2.5|S|green|red|star|yellow|4-5|0.9|1.5|1|||shade groundcover z5-8
+Epimedium 'Songbirds'|Songbirds barrenwort|clump|heart|2.5|S|green|red|star|yellow|4-5|1.3|2.4|1.6|||shade groundcover z5-8
 Epimedium 'Spine Tingler'|Spine Tingler barrenwort, Epimedium wushanense 'Spine Tingler'|clump|lance|7|E|bronze||star|yellow|4-5|1|1.5|1.25|||shade groundcover z5-8
 Epimedium 'Windfire'|Windfire barrenwort|clump|heart|3|E|green||star|red|4-5|1|1.5|1.25|||shade groundcover z5-8
 Epimedium wushanense 'Caramel'|Caramel barrenwort|clump|lance|5|E|green||star|orange|4-5|1.4|1.5|1.75|||shade groundcover z6-9
@@ -1249,7 +1249,7 @@ Lamium maculatum 'Album'|Album, white spotted dead-nettle|mat|oval|1.5|E|green||
 Lamium maculatum 'Cannon's Gold'|Cannon's Gold, Cannon's Gold dead-nettle|mat|oval|1.25|E|gold||lip|pink|5-7|0.6|1.5|0.7|||shade groundcover z4-8 native-eu
 Lamium maculatum 'Golden Anniversary'|Golden Anniversary, Golden Anniversary dead-nettle|mat|oval|1.25|E|striped||lip|lavender|5-7|0.6|1.5|0.7|||shade groundcover z4-8 native-eu
 Lamium maculatum 'Lemon Frost'|Lemon Frost, Lemon Frost dead-nettle|mat|oval|1.25|E|lime||lip|pink|5-7|0.6|1.5|0.7|||shade groundcover z4-8 native-eu
-Lamium maculatum 'Friday'|Friday, Friday dead-nettle|mat|oval|1.25|E|striped||lip|pink|5-7|0.5|1.25|0.6|||shade groundcover z4-8 native-eu
+Lamium album 'Friday'|Friday dead-nettle, variegated white dead-nettle|mat|oval|1.25|E|striped||lip|white|5-7|1|1.5|1.25|||shade groundcover z4-8 native-eu
 Lamium maculatum 'Cosmopolitan'|Cosmopolitan, Cosmopolitan dead-nettle|mat|oval|1|E|silver||lip|pink|5-9|0.4|1.25|0.5|||shade groundcover z4-8 native-eu
 Meehania urticifolia 'Wandering Minstrel'|Wandering Minstrel, variegated Japanese dead nettle|mat|heart|2.5|D|variegated||lip|violet|5-6|0.6|2|0.7|||shade groundcover z5-8 native-as
 Meehania montis-koyae|Mount Koya meehania, ochōjiso|mat|heart|1.5|D|green||lip|violet|5-6|0.4|1.5|0.5|||shade groundcover z6-8 native-as
@@ -1348,7 +1348,7 @@ Sempervivum arachnoideum 'Rubin'|Rubin hens and chicks|rosette|thick|0.6|E|red||
 Sempervivum calcareum 'Sir William Lawrence'|Sir William Lawrence hens and chicks|rosette|thick|1.75|E|blue||star|pink|6-7|0.35|0.8|0.4|slow||roof wall pot z5-9
 Sempervivum calcareum 'Grigg's Surprise'|Grigg's Surprise hens and chicks, Griggs Surprise, monstrose houseleek|rosette|thick|1|E|blue||star|pink|6-7|0.25|0.4|0.3|slow||roof wall pot z5-9
 Sempervivum calcareum 'Guillaumes'|Guillaumes hens and chicks|rosette|thick|1.25|E|blue||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z5-9
-Sempervivum 'Bronco'|Bronco hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Bronco'|Bronco hens and chicks|rosette|thick|1.5|E|dark||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Dark Beauty'|Dark Beauty hens and chicks|rosette|thick|1.25|E|purple||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Royanum'|Royanum hens and chicks, Sempervivum tectorum 'Royanum'|rosette|thick|2|E|light||star|pink|6-7|0.35|0.8|0.4|slow||roof wall pot z4-9 native-eu
 Sempervivum 'Greenii'|Greenii hens and chicks, Sempervivum tectorum 'Greenii'|rosette|thick|1.25|E|blue||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
@@ -1356,36 +1356,34 @@ Sempervivum 'Engle's'|Engle's hens and chicks|rosette|thick|1.75|E|grey||star|pi
 Sempervivum 'Lavender and Old Lace'|Lavender and Old Lace hens and chicks|rosette|thick|1.5|E|pink||star|pink|6-7|0.3|0.75|0.35|slow||roof wall pot z4-9
 Sempervivum 'Lilac Time'|Lilac Time hens and chicks|rosette|thick|1.75|E|pink||star|pink|6-7|0.3|0.8|0.35|slow||roof wall pot z4-9
 Sempervivum 'Blue Boy'|Blue Boy hens and chicks|rosette|thick|1.5|E|blue||star|pink|6-7|0.3|0.75|0.35|slow||roof wall pot z4-9
-Sempervivum 'Raspberry Ice'|Raspberry Ice hens and chicks|rosette|thick|1.25|E|purple||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Raspberry Ice'|Raspberry Ice hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Othello'|Othello hens and chicks|rosette|thick|2.5|E|red||star|pink|6-7|0.4|0.9|0.5|slow||roof wall pot z4-9
-Sempervivum 'Virgil'|Virgil hens and chicks|rosette|thick|1.25|E|purple||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum 'Spring Beauty'|Spring Beauty hens and chicks|rosette|thick|1.25|E|blue||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Virgil'|Virgil hens and chicks|rosette|thick|1.25|E|grey||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Spring Beauty'|Spring Beauty hens and chicks|rosette|thick|1.25|E|grey||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Pekinese'|Pekinese hens and chicks|rosette|thick|1|E|green||star|pink|6-7|0.25|0.6|0.3|slow||roof wall pot z4-9
 Sempervivum 'Jade Rose'|Jade Rose hens and chicks|rosette|thick|1.75|E|green||star|pink|6-7|0.3|0.8|0.35|slow||roof wall pot z4-9
 Sempervivum 'Twilight Blues'|Twilight Blues hens and chicks|rosette|thick|2|E|blue||star|pink|6-7|0.35|0.8|0.4|slow||roof wall pot z4-9
 Sempervivum 'Rubikon Improved'|Rubikon Improved hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.75|0.35|slow||roof wall pot z4-9
-Sempervivum 'Mahogany'|Mahogany hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.75|0.35|slow||roof wall pot z4-9
+Sempervivum 'Mahogany'|Mahogany hens and chicks|rosette|thick|1.5|E|green||star|pink|6-7|0.3|0.75|0.35|slow||roof wall pot z4-9
 Sempervivum 'Rosie'|Rosie hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Gamma'|Gamma hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum 'Killer'|Killer hens and chicks|rosette|thick|1.5|E|purple||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Hot Shot'|Hot Shot hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Thunder'|Thunder hens and chicks|rosette|thick|2|E|purple||star|pink|6-7|0.35|0.8|0.4|slow||roof wall pot z4-9
-Sempervivum 'More Honey'|More Honey hens and chicks|rosette|thick|1.25|E|gold||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'More Honey'|More Honey hens and chicks|rosette|thick|1.25|E|light||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Hopi'|Hopi hens and chicks|rosette|thick|1.25|E|bronze||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Terracotta Baby'|Terracotta Baby hens and chicks|rosette|thick|1.25|E|bronze||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum 'Rita Jane'|Rita Jane hens and chicks|rosette|thick|2|E|bronze||star|pink|6-7|0.35|0.8|0.4|slow||roof wall pot z4-9
-Sempervivum 'Topaz'|Topaz hens and chicks|rosette|thick|1.5|E|bronze||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Rita Jane'|Rita Jane hens and chicks|rosette|thick|2|E|blue||star|pink|6-7|0.35|0.8|0.4|slow||roof wall pot z4-9
+Sempervivum 'Topaz'|Topaz hens and chicks|rosette|thick|1.5|E|grey||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Gold Nugget'|Gold Nugget hens and chicks, Chick Charms Gold Nugget|rosette|thick|1.25|E|gold||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Cotton Candy'|Cotton Candy hens and chicks, Chick Charms Cotton Candy|rosette|thick|0.75|E|silver||star|pink|6-7|0.25|0.6|0.3|slow||roof wall pot z4-9
 Sempervivum 'Berry Blues'|Berry Blues hens and chicks, Chick Charms Berry Blues|rosette|thick|1.25|E|blue||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Appletini'|Appletini hens and chicks, Chick Charms Appletini|rosette|thick|1.25|E|lime||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum 'Cranberry Cocktail'|Cranberry Cocktail hens and chicks, Chick Charms Cranberry Cocktail|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum 'Cinnamon Starburst'|Cinnamon Starburst hens and chicks, Chick Charms Cinnamon Starburst|rosette|thick|1.25|E|bronze||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Cranberry Cocktail'|Cranberry Cocktail hens and chicks, Chick Charms Cranberry Cocktail, Killer houseleek|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Cinnamon Starburst'|Cinnamon Starburst hens and chicks, Chick Charms Cinnamon Starburst|rosette|thick|1.25|E|green||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Mint Marvel'|Mint Marvel hens and chicks, Chick Charms Mint Marvel|rosette|thick|1.25|E|light||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Strawberry Kiwi'|Strawberry Kiwi hens and chicks, Chick Charms Strawberry Kiwi|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Plum Parfait'|Plum Parfait hens and chicks, Chick Charms Plum Parfait|rosette|thick|1.25|E|purple||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
 Sempervivum 'Chocolate Kiss'|Chocolate Kiss hens and chicks, Chick Charms Chocolate Kiss|rosette|thick|1.25|E|bronze||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
-Sempervivum tectorum 'Sunset'|Sunset common houseleek|rosette|thick|1.5|E|gold||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9 native-eu
 Sempervivum tectorum 'Atropurpureum'|Atropurpureum common houseleek, purple houseleek|rosette|thick|1.5|E|purple||star|pink|6-7|0.3|0.75|0.35|slow||roof wall pot z4-9 native-eu
 Sempervivum heuffelii 'Bronze Ingot'|Bronze Ingot Heuffel's houseleek|rosette|thick|1.5|E|bronze||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8 native-eu
 Sempervivum heuffelii 'Greenstone'|Greenstone Heuffel's houseleek|rosette|thick|1.5|E|green||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8 native-eu
@@ -1724,29 +1722,29 @@ Hosta 'Avocado'|Avocado hosta|petiole|heart|9|D|striped|gold|trumpet|white|8-9|1
 Hosta 'Azure Snow'|Azure Snow hosta|petiole|heart|9|D|blue|gold|bell|lavender|7-8|1.4|3|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Band of Gold'|Band of Gold hosta|petiole|heart|8|D|striped|gold|bell|lavender|7-8|1.75|3.5|2|||shade pot toxic z3-9 native-as
 Hosta 'Barbara Ann'|Barbara Ann hosta|petiole|heart|8|D|variegated|gold|bell|white|7-8|1.6|3.25|2|||shade pot toxic z3-9 native-as
-Hosta 'Bedazzled'|Bedazzled hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.25|2.5|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Bedazzled'|Bedazzled hosta|petiole|heart|5|D|striped|gold|bell|lavender|7-8|0.75|1.75|1.2|||shade pot toxic z3-9 native-as
 Hosta 'Beach Boy'|Beach Boy hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.4|2.75|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Black Hills'|Black Hills hosta|petiole|heart|9|D|dark|gold|bell|lavender|7-8|2|4|2.5|||shade pot toxic z3-9 native-as
 Hosta 'Blue Dimples'|Blue Dimples hosta|petiole|heart|7|D|blue|gold|bell|lavender|7-8|1.4|2.75|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Blue Edger'|Blue Edger hosta|petiole|heart|5|D|blue|gold|bell|lavender|7-8|0.9|1.75|1|||shade pot toxic z3-9 native-as
-Hosta 'Bobbie Sue'|Bobbie Sue hosta|petiole|heart|9|D|variegated|gold|bell|lavender|7-8|1.9|4|2.25|||shade pot toxic z3-9 native-as
+Hosta 'Bobbie Sue'|Bobbie Sue hosta|petiole|heart|9|D|variegated|gold|bell|lavender|7-8|1.4|4|2.1|||shade pot toxic z3-9 native-as
 Hosta 'Bridal Falls'|Bridal Falls hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|1.5|3|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Bridegroom'|Bridegroom hosta|petiole|heart|6|D|green|gold|bell|lavender|7-8|1.5|2|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Bright Lights'|Bright Lights hosta|petiole|heart|8|D|striped|gold|bell|white|7-8|1.5|3.25|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Brim Cup'|Brim Cup hosta|petiole|heart|6|D|variegated|gold|bell|lavender|7-8|1|1.5|1.25|||shade pot toxic z3-9 native-as
 Hosta 'Bulletproof'|Bulletproof hosta|petiole|heart|8|D|blue|gold|bell|lavender|7-8|1.6|3|2|||shade pot toxic z3-9 native-as
-Hosta 'Candy Dish'|Candy Dish hosta|petiole|heart|4|D|green|gold|bell|lavender|7-8|0.8|1.6|1|||shade pot toxic z3-9 native-as
+Hosta 'Candy Dish'|Candy Dish hosta|petiole|heart|5|D|dark|gold|bell|lavender|7-8|1|2|1.9|||shade pot toxic z3-9 native-as
 Hosta 'Candy Hearts'|Candy Hearts hosta|petiole|heart|6|D|green|gold|bell|lavender|7-8|1.25|2.5|1.5|||shade pot toxic z3-9 native-as
-Hosta 'Carnival'|Carnival hosta|petiole|heart|9|D|striped|gold|bell|lavender|7-8|1.75|4|2|||shade pot toxic z3-9 native-as
+Hosta 'Carnival'|Carnival hosta|petiole|heart|9|D|striped|gold|bell|lavender|7-8|1.4|3|1.9|||shade pot toxic z3-9 native-as
 Hosta 'Cat and Mouse'|Cat and Mouse hosta|petiole|heart|2|D|striped|gold|bell|lavender|7-8|0.4|0.8|0.5|||shade pot toxic z3-9 native-as
 Hosta 'Catherine'|Catherine hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.25|2.5|1.5|||shade pot toxic z3-9 native-as
 Hosta 'Celebration'|Celebration hosta|petiole|lance|4.5|D|striped|gold|bell|lavender|7-8|0.9|1.75|1|||shade pot toxic z3-9 native-as
 Hosta 'Chain Lightning'|Chain Lightning hosta|petiole|heart|10|D|variegated|gold|bell|lavender|7-8|2|3.75|2.5|||shade pot toxic z3-9 native-as
 Hosta 'Chantilly Lace'|Chantilly Lace hosta|petiole|lance|5|D|variegated|gold|bell|lavender|7-8|1|2|1.25|||shade pot toxic z3-9 native-as
 Hosta 'Chartreuse Wiggles'|Chartreuse Wiggles hosta|petiole|lance|5|D|gold|gold|bell|lavender|7-8|0.75|1.6|0.9|||shade pot toxic z3-9 native-as
-Hosta 'Cherry Tart'|Cherry Tart hosta|petiole|heart|5|D|striped|gold|bell|lavender|7-8|1|1.75|1.25|||shade pot toxic z3-9 native-as
+Hosta 'Cherry Tart'|Cherry Tart hosta|petiole|lance|5|D|gold|gold|bell|lavender|7-8|0.85|1.9|1.2|||shade pot toxic z3-9 native-as
 Hosta 'Chinese Sunrise'|Chinese Sunrise hosta|petiole|lance|6|D|striped|gold|bell|lavender|7-8|1.2|2.4|1.5|||shade pot toxic z3-9 native-as
-Hosta 'Choo Choo Train'|Choo Choo Train hosta|petiole|heart|12|D|gold|gold|bell|lavender|7-8|2.5|4.5|3|||shade pot toxic z3-9 native-as
+Hosta 'Choo Choo Train'|Choo Choo Train hosta|petiole|heart|12|D|gold|gold|bell|lavender|7-8|2|5.4|2.7|||shade pot toxic z3-9 native-as
 Hosta 'Christmas Candy'|Christmas Candy hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|1.4|2.5|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Christmas Pageant'|Christmas Pageant hosta|petiole|heart|9|D|variegated|gold|bell|lavender|7-8|2|4|2.5|||shade pot toxic z3-9 native-as
 Hosta 'Citation'|Citation hosta|petiole|heart|8|D|lime|gold|bell|white|7-8|1.4|2.75|1.75|||shade pot toxic z3-9 native-as
@@ -1763,7 +1761,7 @@ Hosta 'Daybreak'|Daybreak hosta|petiole|heart|11|D|gold|gold|bell|lavender|7-8|2
 Hosta 'Decorata'|Decorata hosta, Hosta decorata, Thomas Hogg hosta|petiole|heart|6|D|variegated|gold|bell|purple|7-8|1.25|2|1.5|||shade pot toxic z3-9 native-as
 Hosta 'Designer Genes'|Designer Genes hosta|petiole|heart|6|D|gold|gold|bell|lavender|7-8|1.25|2.25|1.5|||shade pot toxic z3-9 native-as
 Hosta 'Devon Green'|Devon Green hosta|petiole|heart|8|D|dark|gold|bell|lavender|7-8|1.5|3.25|1.75|||shade pot toxic z3-9 native-as
-Hosta 'Diamonds are Forever'|Diamonds are Forever hosta|petiole|heart|9|D|variegated|gold|bell|lavender|7-8|1.75|3|2|||shade pot toxic z3-9 native-as
+Hosta 'Diamonds are Forever'|Diamonds are Forever hosta|petiole|heart|4.5|D|variegated|gold|bell|lavender|7-8|0.9|1.6|1.2|||shade pot toxic z3-9 native-as
 Hosta 'Dixie Chick'|Dixie Chick hosta|petiole|heart|3.5|D|variegated|gold|bell|lavender|7-8|0.7|1.6|0.8|||shade pot toxic z3-9 native-as
 Hosta 'Donahue Piecrust'|Donahue Piecrust hosta|petiole|heart|12|D|green|gold|bell|lavender|7-8|2.2|4.5|2.75|||shade pot toxic z3-9 native-as
 Hosta 'Don Stevens'|Don Stevens hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.6|2.75|2|||shade pot toxic z3-9 native-as
@@ -1809,7 +1807,7 @@ Hosta 'Hacksaw'|Hacksaw hosta|petiole|linear|5|D|green|gold|bell|lavender|7-8|0.
 Hosta 'Happy Dayz'|Happy Dayz hosta|petiole|heart|8|D|striped|gold|bell|lavender|7-8|1.5|3|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Happy Hearts'|Happy Hearts hosta|petiole|heart|6|D|blue|gold|bell|lavender|7-8|1.2|2.5|1.5|||shade pot toxic z3-9 native-as
 Hosta 'Heart Broken'|Heart Broken hosta|petiole|heart|7|D|gold|gold|bell|lavender|7-8|1.4|2.5|1.75|||shade pot toxic z3-9 native-as
-Hosta 'Heart's Content'|Heart's Content hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|1.5|3|1.75|||shade pot toxic z3-9 native-as
+Hosta 'Heart's Content'|Heart's Content hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|1.9|3.7|2.3|||shade pot toxic z3-9 native-as
 Hosta 'Heat Wave'|Heat Wave hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.2|2.75|1.5|||shade pot toxic z3-9 native-as
 Hosta 'Hi Ho Silver'|Hi Ho Silver hosta|petiole|lance|5|D|variegated|gold|bell|lavender|7-8|1|2.25|1.25|||shade pot toxic z3-9 native-as
 Hosta 'High Society'|High Society hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.1|2|1.25|||shade pot toxic z3-9 native-as
@@ -1887,7 +1885,7 @@ Hosta 'Peedee Gold Flash'|Peedee Gold Flash hosta|petiole|lance|5|D|striped|gold
 Hosta 'Peter Pan'|Peter Pan hosta|petiole|heart|6|D|blue|gold|bell|lavender|7-8|0.9|2|1|||shade pot toxic z3-9 native-as
 Hosta 'Pineapple Upsidedown Cake'|Pineapple Upsidedown Cake hosta|petiole|lance|8|D|striped|gold|bell|lavender|7-8|1.4|3.5|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Pineapple Poll'|Pineapple Poll hosta|petiole|lance|8|D|green|gold|bell|lavender|7-8|1.5|3.5|1.75|||shade pot toxic z3-9 native-as
-Hosta 'Pizzazz'|Pizzazz hosta|petiole|heart|9|D|striped|gold|bell|white|7-8|1.6|3|2|||shade pot toxic z3-9 native-as
+Hosta 'Pizzazz'|Pizzazz hosta|petiole|heart|9|D|variegated|gold|bell|white|7-8|1.6|3.6|2|||shade pot toxic z3-9 native-as
 Hosta 'Platinum Tiara'|Platinum Tiara hosta|petiole|heart|4.5|D|striped|gold|bell|lavender|7-8|0.9|2.25|1|||shade pot toxic z3-9 native-as
 Hosta 'Plug Nickel'|Plug Nickel hosta|petiole|heart|4|D|dark|gold|bell|lavender|7-8|0.6|1.25|0.7|||shade pot toxic z3-9 native-as
 Hosta 'Potomac Pride'|Potomac Pride hosta|petiole|heart|11|D|dark|gold|bell|lavender|7-8|2.25|4.75|2.75|||shade pot toxic z3-9 native-as
@@ -1917,7 +1915,7 @@ Hosta 'Silver Star'|Silver Star hosta|petiole|heart|9|D|variegated|gold|bell|lav
 Hosta 'Silver Threads and Golden Needles'|Silver Threads and Golden Needles hosta|petiole|heart|3.5|D|striped|gold|bell|lavender|7-8|0.5|1.25|0.6|||shade pot toxic z3-9 native-as
 Hosta 'Sleeping Beauty'|Sleeping Beauty hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|1.5|2.75|1.75|||shade pot toxic z3-9 native-as
 Hosta 'Small Parts'|Small Parts hosta|petiole|heart|2|D|green|gold|bell|lavender|7-8|0.35|0.75|0.4|||shade pot toxic z3-9 native-as
-Hosta 'Snake Eyes'|Snake Eyes hosta|petiole|heart|9|D|striped|gold|bell|lavender|7-8|1.75|3.5|2|||shade pot toxic z3-9 native-as
+Hosta 'Snake Eyes'|Snake Eyes hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.3|3|1.9|||shade pot toxic z3-9 native-as
 Hosta 'Snow Cap'|Snow Cap hosta|petiole|heart|11|D|variegated|gold|bell|white|7-8|2|3.75|2.5|||shade pot toxic z3-9 native-as
 Hosta 'Snowden'|Snowden hosta|petiole|heart|13|D|blue|gold|bell|white|7-8|2.75|4.75|3.5|||shade pot toxic z3-9 native-as
 Hosta 'Snow Flakes'|Snow Flakes hosta|petiole|lance|5|D|green|gold|bell|white|7-8|1|1.75|1.25|||shade pot toxic z3-9 native-as
@@ -2121,7 +2119,7 @@ Helleborus 'HGC Platinum Rose'|HGC Platinum Rose hellebore, Platinum Rose helleb
 Helleborus 'HGC Jonas'|HGC Jonas hellebore, Jonas Christmas rose, Helleborus niger 'HGC Jonas'|petiole|hand|8|E|dark||cup|white|11-2|1|1.25|1.25|||shade toxic pot z4-9
 Helleborus 'HGC Joker'|HGC Joker hellebore, Joker Christmas rose|petiole|hand|8|E|dark||cup|white|1-3|1|1.25|1.25|||shade toxic pot z4-9
 Helleborus 'Candy Love'|Candy Love hellebore, HGC Candy Love|petiole|hand|9|E|dark||cup|cream|1-3|1.4|1.75|1.75|||shade toxic pot z4-9
-Helleborus 'Shooting Star'|Shooting Star hellebore, HGC Shooting Star|petiole|hand|9|E|dark||cup|pink|1-3|1.4|1.75|1.75|||shade toxic pot z4-9
+Helleborus 'Shooting Star'|Shooting Star hellebore, HGC Shooting Star|petiole|hand|9|E|dark||cup|white|1-3|1.1|1.5|1.6|||shade toxic pot z4-9
 Helleborus 'Snow Dance'|Snow Dance hellebore, HGC Snow Dance|petiole|hand|9|E|dark||cup|cream|1-3|1.25|1.75|1.5|||shade toxic pot z4-9
 Helleborus 'Dana's Dulcet'|Dana's Dulcet hellebore, Frostkiss Dana's Dulcet|petiole|hand|9|E|striped||cup|rose|2-4|1.25|1.75|1.5|||shade toxic pot z4-9
 Helleborus 'Glenda's Gloss'|Glenda's Gloss hellebore, Frostkiss Glenda's Gloss|petiole|hand|9|E|striped||cup|pink|2-4|1.25|1.75|1.5|||shade toxic pot z4-9
@@ -2274,11 +2272,11 @@ Goodyera tesselata|checkered rattlesnake plantain|rosette|oval|2|E|variegated||s
 Goodyera schlechtendaliana|miyama-uzura, Schlechtendal's jewel orchid|rosette|oval|1.5|E|variegated||spike|pink|8-9|0.5|0.4|0.6|slow||shade z6-9 native-as
 Galearis spectabilis|showy orchis, purple-hooded orchis, showy orchid|clump|oval|6|D|green||orchid|pink|4-6|0.6|0.7|0.8|slow||shade z4-7 native-na
 Aplectrum hyemale|puttyroot, Adam and Eve orchid|rosette|oval|6|S|variegated||spike|brown|5-6|1.1|0.8|1.3|slow||shade z4-8 native-na
-Tipularia discolor|cranefly orchid, crippled cranefly|rosette|oval|3.5|S|purple||spike|brown|7-8|1.25|0.5|1.6|slow||shade z5-9 native-na
+Tipularia discolor|cranefly orchid, crippled cranefly|rosette|oval|3.5|S|green||spike|brown|7-8|1.25|0.5|1.6|slow||shade z5-9 native-na
 Calypso bulbosa|fairy slipper, calypso orchid, Venus's slipper, deer's head orchid|bulb|oval|2|D|green||orchid|pink|4-6|0.4|0.3|0.6|slow||shade z2-6 native-na native-eu native-as
 Neottia ovata|common twayblade, eggleaf twayblade, Listera ovata|clump|oval|5|D|green||spike|green|5-7|1.1|0.7|1.75|slow||shade z4-8 native-eu native-as
 Orchis mascula|early purple orchid, adder's meat, dead men's fingers|clump|lance|5|D|green||spike|purple|4-6|1|0.6|1.5|slow||shade z5-8 native-eu
-Dactylorhiza maculata|heath spotted orchid, moorland spotted orchid|clump|lance|5|D|striped||spike|pink|6-7|0.9|0.6|1.5|slow||shade z4-7 native-eu native-as
+Dactylorhiza maculata|heath spotted orchid, moorland spotted orchid|clump|lance|5|D|green||spike|pink|6-7|0.9|0.6|1.5|slow||shade z4-7 native-eu native-as
 Pleione formosana 'Clare'|Clare, white windowsill orchid|bulb|oval|7|D|green||orchid|white|3-5|0.5|0.75|0.6|slow||pot shade z7-9 native-as
 Pleione limprichtii|hardy windowsill orchid, Limpricht's pleione|bulb|oval|6|D|green||orchid|magenta|4-5|0.4|0.6|0.5|slow||pot shade z6-8 native-as
 Pleione bulbocodioides|common pleione, Chinese pleione|bulb|oval|6|D|green||orchid|purple|3-5|0.5|0.6|0.6|slow||pot shade z7-9 native-as
@@ -2484,7 +2482,7 @@ Myosotis pulvinaris|cushion forget-me-not, New Zealand cushion forget-me-not|cus
 Glandora prostrata|creeping gromwell, shrubby gromwell, Lithodora prostrata|mat|linear|0.8|E|dark||star|blue|4-7|0.5|2|0.8|||groundcover wall z6-8 native-eu
 Mitchella undulata|tsuru-aridoshi, Japanese twinberry|mat|oval|0.6|E|dark||star|white|6-7|0.15|1.5|0.2|||groundcover shade z6-9 native-as
 Corema conradii|broom crowberry, Conrad's broom crowberry|mat|needle|0.2|E|green|||||0.9|2.5|1.5||brown|groundcover z3-7 native-na
-Ceratiola ericoides|Florida rosemary, sand heath, sandhill rosemary|bush|needle|0.4|E|green|||||3|4|5||grey|z8-10 native-na
+Ceratiola ericoides|Florida rosemary, sand heath, sandhill rosemary|bush|needle|0.4|E|green|||||5|5|8||grey|z8-10 native-na
 Sesuvium portulacastrum|sea purslane, shoreline purslane|mat|thick|1.5|E|green||star|pink|1-12|0.5|3|0.8|||groundcover edible roof z9-12 native-na native-sa native-af native-as native-au
 Bacopa caroliniana|lemon bacopa, blue water-hyssop, giant red bacopa|mat|oval|0.9|E|green||star|blue|5-10|0.5|2|0.9|||water groundcover z7-11 native-na
 Hydrocotyle umbellata|marsh pennywort, dollarweed, manyflower pennywort|petiole|shield|1.75|S|green||flat|white|5-9|0.6|2.5|0.8|||water groundcover z5-11 native-na native-sa
@@ -2535,18 +2533,18 @@ Pteris actiniopteroides|narrow-leaved Chinese brake, Pteris henryi|fern|frond|11
 Pteris deflexa|drooping brake|fern|frond|28|E|green|||||2.5|3|4|||shade z10-12 native-sa
 Pteris saxatilis|carse brake, rock brake of New Zealand|fern|frond|13|E|green|||||1.25|1.25|1.75|||shade z9-10 native-au
 Pteris linearis|narrow brake|fern|frond|34|E|green|||||3|3|4|||shade z10-12 native-as
-Adiantum chilense|Chilean maidenhair, palito negro|fern|fanfrond|11|E|light|||||1|1.25|1.5|||shade pot medicinal z8-10 native-sa
-Adiantum tetraphyllum|four-leaved maidenhair|fern|fanfrond|14|E|dark|||||1.75|1.75|2.5|||shade pot z10-12 native-sa native-na
-Adiantum latifolium|broad-leaved maidenhair|fern|fanfrond|13|E|green|||||1.5|2.25|2.25|||shade pot groundcover z10-12 native-sa native-na
-Adiantum pulverulentum|glossy maidenhair|fern|fanfrond|17|E|dark|||||2|2|3|||shade pot z10-12 native-sa native-na
-Adiantum malesianum|Malay maidenhair, tailed maidenhair|fern|fanfrond|9|E|green|||||0.6|1.1|0.9|||shade pot wall z9-11 native-as
-Adiantum diaphanum|filmy maidenhair, Philippine maidenhair|fern|fanfrond|7|E|green|||||0.6|0.8|0.9|||shade pot indoor z9-11 native-as native-au
-Adiantum davidii|David's maidenhair|fern|fanfrond|8|D|light|yellow||||0.75|1|1.1|||shade pot z5-8 native-as
-Adiantum flabellulatum|fan-leaved maidenhair, copper-stalked maidenhair|fern|fanfrond|10|E|green|||||1.1|1.25|1.6|||shade pot medicinal z9-11 native-as
-Adiantum capillus-junonis|Juno's hair fern|fern|fanfrond|6|E|light|||||0.4|0.7|0.6|||shade pot wall z7-10 native-as
-Adiantum patens|spreading maidenhair, hanging maidenhair|fern|fanfrond|10|E|light|||||0.9|1.1|1.25|||shade pot z10-12 native-na native-sa native-af
-Adiantum abscissum|Adiantum pubescens, downy rough maidenhair|fern|fanfrond|14|E|green|||||1.25|1.75|1.75|||shade pot z10-12 native-sa
-Adiantum deflectens|trailing maidenhair, tropical walking maidenhair|fern|fanfrond|8|D|light|yellow||||0.6|1|0.8|||shade pot z10-12 native-sa native-na
+Adiantum chilense|Chilean maidenhair, palito negro|fern|frond|11|E|light|||||1|1.25|1.5|||shade pot medicinal z8-10 native-sa
+Adiantum tetraphyllum|four-leaved maidenhair|fern|frond|14|E|dark|||||1.75|1.75|2.5|||shade pot z10-12 native-sa native-na
+Adiantum latifolium|broad-leaved maidenhair|fern|frond|13|E|green|||||1.5|2.25|2.25|||shade pot groundcover z10-12 native-sa native-na
+Adiantum pulverulentum|glossy maidenhair|fern|frond|17|E|dark|||||2|2|3|||shade pot z10-12 native-sa native-na
+Adiantum malesianum|Malay maidenhair, tailed maidenhair|fern|frond|9|E|green|||||0.6|1.1|0.9|||shade pot wall z9-11 native-as
+Adiantum diaphanum|filmy maidenhair, Philippine maidenhair|fern|frond|7|E|green|||||0.6|0.8|0.9|||shade pot indoor z9-11 native-as native-au
+Adiantum davidii|David's maidenhair|fern|frond|8|D|light|yellow||||0.75|1|1.1|||shade pot z5-8 native-as
+Adiantum flabellulatum|fan-leaved maidenhair, copper-stalked maidenhair|fern|frond|10|E|green|||||1.1|1.25|1.6|||shade pot medicinal z9-11 native-as
+Adiantum capillus-junonis|Juno's hair fern|fern|frond|6|E|light|||||0.4|0.7|0.6|||shade pot wall z7-10 native-as
+Adiantum patens|spreading maidenhair, hanging maidenhair|fern|frond|10|E|light|||||0.9|1.1|1.25|||shade pot z10-12 native-na native-sa native-af
+Adiantum abscissum|Adiantum pubescens, downy rough maidenhair|fern|frond|14|E|green|||||1.25|1.75|1.75|||shade pot z10-12 native-sa
+Adiantum deflectens|trailing maidenhair, tropical walking maidenhair|fern|frond|8|D|light|yellow||||0.6|1|0.8|||shade pot z10-12 native-sa native-na
 Coniogramme fraxinea|ash-leaved bamboo fern, Malesian bamboo fern|fern|pinnate|34|E|green|||||3|3|4.5|||shade z10-12 native-as
 Hemionitis tenuifolia|Cheilanthes tenuifolia, narrow rock fern, slender lip fern|fern|frond|8|E|green|||||0.8|0.8|1.2|||shade pot wall z9-12 native-as native-au
 Hemionitis acrostica|Cheilanthes acrostica, scented lip fern, sweet-scented cheilanthes|fern|frond|4|E|green|||||0.35|0.5|0.5|||wall pot z8-10 native-eu native-af
@@ -2708,3 +2706,864 @@ Polystichum hancockii|Hancock's holly fern|fern|frond|14|E|dark|||||1.1|1.25|1.4
 Polystichum lentum|slow holly fern, plantlet holly fern|fern|frond|16|E|dark|||||1.1|1.6|1.4|||shade pot z8-10 native-as
 Polystichum × bicknellii|Bicknell's hybrid shield fern|fern|frond|32|S|dark|brown||||2.5|2.75|3.25|||shade z5-8 native-eu
 Polystichum × potteri|Potter's holly fern, Christmas fern hybrid|fern|frond|26|S|dark|brown||||2|2.25|2.5|||shade z3-7 native-na
+Polystichum setiferum 'Barfod's Dwarf'|Barfod's Dwarf soft shield fern|fern|frond|12|E|green|||||0.9|1.1|1|||shade z5-8 native-eu
+Polystichum setiferum 'Lineare'|Lineare soft shield fern, Confluens soft shield fern|fern|frond|23|E|green|||||1.75|2|2.25|||shade z5-8 native-eu
+Polystichum setiferum 'Plumosodivisilobum'|Plumosodivisilobum soft shield fern|fern|frond|23|E|green|||||1.75|2.5|2.25|||shade z5-8 native-eu
+Polystichum setiferum 'Plumosum Green'|Plumosum Green soft shield fern|fern|frond|26|E|green|||||2|2.5|2.5|||shade z5-8 native-eu
+Polystichum setiferum 'Cristulatum'|Cristulatum soft shield fern|fern|frond|26|E|green|||||2|2|2.5|||shade z5-8 native-eu
+Polystichum setiferum 'Foliosum'|Foliosum soft shield fern|fern|frond|26|E|green|||||2|2.5|2.5|||shade z5-8 native-eu
+Polystichum setiferum 'Rotundatum'|Rotundatum soft shield fern|fern|frond|26|E|green|||||2|2|2.5|||shade z5-8 native-eu
+Polystichum setiferum 'Multilobum'|Multilobum soft shield fern|fern|frond|33|E|green|||||2.5|3|3|||shade z5-8 native-eu
+Polystichum setiferum 'Gracile'|Gracile soft shield fern|fern|frond|26|E|green|||||2|2|2.25|||shade z5-8 native-eu
+Polystichum setiferum 'Grandiceps'|Grandiceps soft shield fern|fern|frond|23|E|green|||||1.75|2|2|||shade z5-8 native-eu
+Polystichum setiferum 'Green Lace'|Green Lace soft shield fern|fern|frond|30|E|green|||||2.25|3|2.75|||shade z5-8 native-eu
+Polystichum 'Jade'|Jade shield fern|fern|frond|23|E|dark|||||1.75|2|2.25|||shade z6-9 native-as
+Polystichum acrostichoides 'Crispum'|crisped Christmas fern|fern|frond|20|E|dark|||||1.5|2|2|||shade z3-9 native-na
+Polystichum aculeatum 'Pulcherrimum Gracillimum'|Pulcherrimum Gracillimum hard shield fern|fern|frond|26|E|dark|||||2|2.5|2.5|||shade z5-8 native-eu
+Polystichum lepidocaulon|walking shield fern, Cyrtomidictyum lepidocaulon|fern|frond|16|E|dark|||||1.25|2|1.5|||shade pot z7-9 native-as
+Polystichum drepanum|Madeira shield fern|fern|frond|33|E|green|||||2.5|3|3.25|||shade pot z8-10
+Polystichum × illyricum|Illyrian holly fern|fern|frond|16|E|dark|||||1.25|1.25|1.5|||shade z4-7 native-eu
+Polystichum balansae|Balansa's shield fern, Cyrtomium balansae|fern|frond|20|E|dark|||||1.5|2|2|||shade pot z7-9 native-as
+Polystichum stimulans|Himalayan small shield fern|fern|frond|11|E|dark|||||0.8|1|1|||shade pot z6-8 native-as
+Dryopteris affinis 'Crispa Barnes'|Crispa Barnes golden male fern|fern|frond|40|S|green|||||3|2.5|3.5|||shade z4-8 native-eu
+Dryopteris affinis 'Revolvens'|Revolvens golden male fern|fern|frond|40|S|green|||||3|3|3.5|||shade z4-8 native-eu
+Dryopteris affinis 'Polydactyla Dadds'|Polydactyla Dadds golden male fern|fern|frond|33|S|green|||||2.5|2.5|3|||shade z4-8 native-eu
+Dryopteris affinis 'Congesta'|Congesta golden male fern|fern|frond|12|S|green|||||0.9|1|1.1|||shade z4-8 native-eu
+Dryopteris affinis 'Angustata'|Angustata golden male fern|fern|frond|33|S|green|||||2.5|2|3|||shade z4-8 native-eu
+Dryopteris affinis 'Stableri Crisped'|Stableri Crisped golden male fern|fern|frond|43|S|green|||||3.25|2|4|||shade z4-8 native-eu
+Dryopteris filix-mas 'Crispa'|Crispa male fern|fern|frond|20|D|green|||||1.5|1.75|2|||shade z4-8 native-eu
+Dryopteris filix-mas 'Linearis Congesta'|Linearis Congesta male fern|fern|frond|13|D|green|||||1|1|1.25|||shade z4-8 native-eu
+Dryopteris filix-mas 'Polydactyla'|Polydactyla male fern|fern|frond|33|D|green|||||2.5|2.5|3|||shade z4-8 native-eu
+Dryopteris filix-mas 'Furcans'|Furcans male fern|fern|frond|30|D|green|||||2.25|2.25|2.75|||shade z4-8 native-eu
+Dryopteris filix-mas 'Decomposita'|Decomposita male fern|fern|frond|40|D|green|||||3|3|3.5|||shade z4-8 native-eu
+Dryopteris filix-mas 'Bollandiae'|Bollandiae male fern|fern|frond|36|D|green|||||2.75|2.75|3.25|||shade z4-8 native-eu
+Dryopteris filix-mas 'Euxinensis'|Euxinensis male fern|fern|frond|40|D|green|||||3|3|3.5|||shade z4-8 native-eu
+Dryopteris dilatata 'Stansfieldii'|Stansfieldii broad buckler fern|fern|frond|26|D|green|||||2|2|2.5|||shade z4-8 native-eu
+Dryopteris crispifolia|Azorean buckler fern|fern|frond|23|S|green|||||1.75|2.25|2.25|||shade z7-9
+Dryopteris stenolepis|narrow-scaled wood fern|fern|frond|26|E|dark|||||1.75|3|2.5|||shade z7-9 native-as
+Dryopteris aitoniana|Aiton's buckler fern|fern|frond|26|S|green|||||2|2|2.5|||shade z8-10
+Dryopteris goeringiana|Goering's wood fern|fern|frond|26|D|light|yellow||||2|2.5|2.5|||shade z5-8 native-as
+Dryopteris panda|panda wood fern|fern|frond|23|S|green|||||1.75|2|2.25|||shade z6-8 native-as
+Dryopteris pseudofilix-mas|Mexican male fern|fern|frond|40|S|green|||||3|3|4|||shade z5-8 native-na
+Dryopteris × deweveri|Dewever's buckler fern|fern|frond|30|D|green|yellow||||2.25|2.25|2.75|||shade z5-8 native-eu
+Dryopteris corleyi|Corley's buckler fern|fern|frond|23|S|green|||||1.75|2|2.25|||shade z7-9 native-eu
+Dryopteris gamblei|Gamble's wood fern|fern|frond|40|S|green|||||3|3|3.75|||shade z7-9 native-as
+Dryopteris squamiseta|African scaly wood fern|fern|frond|26|E|dark|||||2|2|2.5|||shade z8-10 native-af
+Athyrium filix-femina 'Frizelliae Cristatum'|Frizelliae Cristatum lady fern, crested tatting fern|fern|frond|15|D|green|yellow||||1.1|1.25|1.4|||shade z4-8 native-eu
+Athyrium filix-femina 'Plumosum'|Plumosum lady fern, feathered lady fern|fern|frond|40|D|green|yellow||||3|3|3.5|||shade z4-8 native-eu
+Athyrium filix-femina 'Setigerum'|Setigerum lady fern|fern|frond|33|D|green|yellow||||2.5|2.5|3|||shade z4-8 native-eu
+Athyrium filix-femina 'Clarissima'|Clarissima lady fern|fern|frond|36|D|green|yellow||||2.75|3|3.25|||shade z4-8 native-eu
+Athyrium filix-femina 'Congestum'|Congestum lady fern|fern|frond|13|D|green|yellow||||1|1.1|1.25|||shade z4-8 native-eu
+Athyrium filix-femina 'Congestum Cristatum'|Congestum Cristatum lady fern|fern|frond|12|D|green|yellow||||0.9|1|1|||shade z4-8 native-eu
+Athyrium filix-femina 'Crispum Grandiceps Kaye'|Crispum Grandiceps Kaye lady fern|fern|frond|11|D|green|yellow||||0.8|1|1|||shade z4-8 native-eu
+Athyrium filix-femina 'Percristatum'|Percristatum lady fern|fern|frond|33|D|green|yellow||||2.5|2.5|3|||shade z4-8 native-eu
+Athyrium filix-femina 'Cruciatum Grandiceps'|Cruciatum Grandiceps lady fern|fern|frond|26|D|green|yellow||||2|2|2.5|||shade z4-8 native-eu
+Athyrium filix-femina 'Gemmatum'|Gemmatum lady fern|fern|frond|30|D|green|yellow||||2.25|2.25|2.75|||shade z4-8 native-eu
+Athyrium filix-femina 'Glomeratum'|Glomeratum lady fern|fern|frond|26|D|green|yellow||||2|2|2.5|||shade z4-8 native-eu
+Athyrium filix-femina 'Caput-medusae'|Caput-medusae lady fern, Medusa's head lady fern|fern|frond|16|D|green|yellow||||1.25|1.5|1.5|||shade z4-8 native-eu
+Athyrium filix-femina 'Kalothrix'|Kalothrix lady fern|fern|frond|23|D|green|yellow||||1.75|1.75|2.25|||shade z4-8 native-eu
+Athyrium filix-femina 'Plumosum Superbum Druery'|Plumosum Superbum Druery lady fern|fern|frond|36|D|green|yellow||||2.75|3|3.25|||shade z4-8 native-eu
+Athyrium filix-femina 'Foliosum Grandiceps'|Foliosum Grandiceps lady fern|fern|frond|26|D|green|yellow||||2|2|2.5|||shade z4-8 native-eu
+Athyrium filix-femina 'Bornholmiense'|Bornholmiense lady fern, Bornholmiensis lady fern|fern|frond|16|D|green|yellow||||1.25|1.25|1.5|||shade z4-8 native-eu
+Athyrium niponicum 'Soul Mate'|Soul Mate Japanese painted fern|fern|frond|20|D|silver|||||1.5|1.6|2|||shade z4-9 native-as
+Athyrium niponicum 'Lemon Cream'|Lemon Cream Japanese painted fern|fern|frond|11|D|light|||||0.8|1|1|||shade z5-9 native-as
+Athyrium 'Ocean's Fury'|Ocean's Fury lady fern, crested painted lady fern|fern|frond|33|D|grey|||||2.5|2.5|3|||shade z4-9
+Athyrium decurrenti-alatum|winged lady fern, Cornopteris decurrenti-alata|fern|frond|23|D|green|yellow||||1.75|2|2.25|||shade z6-9 native-as
+Athyrium crenulatoserrulatum|serrulate lady fern, Cornopteris crenulatoserrulata|fern|frond|26|D|light|yellow||||2|2.25|2.5|||shade z5-8 native-as
+Cystopteris moupinensis|Moupin bladder fern|fern|frond|12|D|light|yellow||||0.9|1.25|1|||shade groundcover z5-8 native-as
+Cystopteris fragilis 'Sedgwickii'|Sedgwick's brittle bladder fern|fern|frond|9|D|light|yellow||||0.7|0.8|0.8|||shade wall z3-8 native-eu
+Cystopteris bulbifera 'Crispa'|crisped bulblet bladder fern|fern|frond|13|D|light|yellow||||1|1|1.25|||shade wall z3-8 native-na
+Cystopteris reevesiana|Reeves's bladder fern, southwestern brittle fern|fern|frond|9|D|light|yellow||||0.7|0.9|1|||shade wall z4-8 native-na
+Gymnocarpium jessoense|Nahanni oak fern|fern|frond|12|D|light|yellow||||0.9|1.5|1.1|||shade groundcover z3-7 native-as native-na
+Gymnocarpium appalachianum|Appalachian oak fern|fern|frond|12|D|light|yellow||||0.9|1.25|1.1|||shade groundcover z4-7 native-na
+Asplenium scolopendrium 'Crispum Nobile'|Crispum Nobile hart's-tongue fern|fern|strap|20|E|light|||||1.5|1.75|2|||shade pot z5-8 native-eu
+Asplenium scolopendrium 'Crispum Moly'|Crispum Moly hart's-tongue fern|fern|strap|16|E|light|||||1.25|1.5|1.5|||shade pot z5-8 native-eu
+Asplenium scolopendrium 'Sagittatocristatum'|Sagittatocristatum hart's-tongue fern|fern|strap|12|E|light|||||0.9|1|1.1|||shade pot z5-8 native-eu
+Asplenium scolopendrium 'Capitatum'|Capitatum hart's-tongue fern|fern|strap|13|E|light|||||1|1.1|1.25|||shade pot z5-8 native-eu
+Asplenium scolopendrium 'Peraferens'|Peraferens hart's-tongue fern, horned hart's-tongue fern|fern|strap|11|E|light|||||0.8|1|1|||shade pot z5-8 native-eu
+Asplenium scolopendrium 'Stagshorn'|Stagshorn hart's-tongue fern|fern|strap|13|E|light|||||1|1.1|1.25|||shade pot z5-8 native-eu
+Asplenium scolopendrium 'Ramomarginatum'|Ramomarginatum hart's-tongue fern|fern|strap|13|E|light|||||1|1.1|1.25|||shade pot z5-8 native-eu
+Asplenium scolopendrium 'Supralineatum'|Supralineatum hart's-tongue fern|fern|strap|15|E|light|||||1.1|1.25|1.25|||shade pot z5-8 native-eu
+Asplenium trichomanes 'Plumosum'|Plumosum maidenhair spleenwort|fern|frond|5|E|green|||||0.4|0.6|0.5|||shade wall z4-8 native-eu
+Asplenium trichomanes 'Moniliforme'|Moniliforme maidenhair spleenwort|fern|frond|5|E|green|||||0.4|0.6|0.5|||shade wall z4-8 native-eu
+Asplenium trichomanes 'Bipinnatum'|Bipinnatum maidenhair spleenwort|fern|frond|5|E|green|||||0.4|0.6|0.5|||shade wall z4-8 native-eu
+Asplenium trichomanes 'Trogyllicum'|Trogyllicum maidenhair spleenwort|fern|frond|5|E|green|||||0.35|0.5|0.4|||shade wall z4-8 native-eu
+Asplenium 'Maori Princess'|Maori Princess spleenwort, Maori Princess mother fern|fern|frond|26|E|dark|||||2.4|1.9|3.2|||shade pot indoor z8-10 native-au
+Asplenium dareoides|Chilean mat spleenwort, Patagonian spleenwort|fern|frond|5|E|green|||||0.35|0.8|0.45|||shade wall pot z7-9 native-sa
+Asplenium aureum|Canary Island rustyback|fern|frond|9|E|green|||||0.7|0.8|1|||shade wall pot z8-10
+Asplenium laserpitiifolium|Johnston River fern, lace spleenwort|fern|frond|33|E|light|||||2.5|3|4|||shade pot z10-12 native-as native-au
+Asplenium monanthes|single-sorus spleenwort|fern|frond|12|E|green|||||0.9|0.7|1.25|||shade pot z8-10 native-na native-sa native-af
+Asplenium oligophlebium|narrow walking spleenwort|fern|frond|5|E|green|||||0.4|0.75|0.5|||shade pot wall z8-10 native-as
+Asplenium gracillimum|New Zealand mother spleenwort, graceful spleenwort|fern|frond|26|E|green|||||2|2.5|3|||shade pot z8-10 native-au
+Blechnum spicant 'Redwoods Giant'|Redwoods Giant deer fern|fern|frond|26|E|dark|||||2|2.5|3|||shade z5-8 native-na
+Blechnum spicant 'Serratum'|serrated hard fern|fern|frond|15|E|dark|||||1.1|1.25|1.4|||shade z5-8 native-eu
+Blechnum gibbum 'Moorei'|Moore's dwarf tree fern, Lomaria ciliata|fern|frond|33|E|light|||||2.5|3|3|||shade indoor pot z10-12 native-au
+Blechnum cycadifolium|Juan Fernandez tree fern|fern|frond|40|E|dark|||||3|4|6|||shade pot z9-10 native-sa
+Blechnum schomburgkii|Schomburgk's hard fern|fern|frond|33|E|dark|||||2.5|3|4|||shade pot z9-11 native-sa
+Blechnum norfolkianum|Norfolk Island water fern|fern|frond|23|E|green|||||1.75|2|2.5|||shade pot z9-11 native-au
+Blechnum amabile|osa-shidagashira|fern|frond|11|E|dark|||||0.8|1.25|1|||shade z6-8 native-as
+Blechnum hancockii|Hancock's hard fern|fern|frond|13|E|dark|||||1|1.25|1.25|||shade z7-9 native-as
+Woodwardia harlandii|Harland's chain fern|fern|frond|16|E|dark|||||1.25|1.5|1.5|||shade pot z8-10 native-as
+Woodwardia spinulosa|Mexican chain fern|fern|frond|53|E|green|||||4|5|6|||shade z8-10 native-na
+Woodwardia martinezii|Martinez's chain fern|fern|frond|46|E|green|||||3.5|5|5|||shade z8-10 native-na
+Osmunda regalis 'Crispa'|crisped royal fern|fern|frond|40|D|light|gold||||3|3|3.5|||shade water z4-9 native-eu
+Leptopteris fraseri|crepe fern|fern|frond|30|E|light|||||2.25|2.5|3.5|||shade pot z9-11 native-au
+Marattia laxa|Mexican king fern|fern|frond|53|E|dark|||||4|6|6|||shade pot z9-11 native-na
+Christensenia aesculifolia|horse-chestnut fern, chestnut-leaved fern|petiole|hand|9|E|green|||||1.25|1.5|1.75|||shade pot indoor z11-12 native-as
+Pteris cretica 'Wilsonii'|Wilsonii Cretan brake, fan table fern|fern|frond|15|E|green|||||1.1|1.25|1.4|||indoor shade pot z8-11
+Pteris cretica 'Roeweri'|Roeweri Cretan brake, Roeweri table fern|fern|frond|15|E|green|||||1.1|1.25|1.4|||indoor shade pot z8-11
+Pteris cretica 'Gautheri'|Gautheri Cretan brake, Gautheri table fern|fern|frond|13|E|green|||||1|1.1|1.25|||indoor shade pot z8-11
+Pteris cretica 'Major'|Major Cretan brake, Major table fern|fern|frond|21|E|green|||||1.6|1.75|2|||indoor shade pot z8-11
+Pteris cretica 'Rivertoniana'|Rivertoniana Cretan brake, Riverton table fern, lacy table fern|fern|frond|15|E|green|||||1.1|1.25|1.4|||indoor shade pot z8-11
+Pteris aspericaulis|red-stalked brake, Himalayan painted brake|fern|frond|30|E|bronze|||||2.25|2.5|3|||shade pot indoor z9-11 native-as
+Pteris tricolor|tricolor brake, painted brake, Pteris aspericaulis 'Tricolor'|fern|frond|23|E|red|||||1.75|1.75|2|||shade pot indoor z9-11 native-as
+Pteris dentata|toothed brake|fern|frond|33|E|light|||||2.5|3|4|||shade pot indoor z9-11 native-af
+Pteris incompleta|laurel-forest brake, Azores brake|fern|frond|40|E|green|||||3|3|4|||shade pot z9-11
+Pteris podophylla|giant foot-leaved brake|fern|frond|59|E|green|||||4.5|4.5|7|||shade pot z10-12 native-na native-sa
+Adiantum raddianum 'Kensington Gem'|Kensington Gem maidenhair fern|fern|frond|16|E|light|||||1.25|1.5|1.5|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Legrand Morgan'|Legrand Morgan maidenhair fern, Legrandii maidenhair|fern|frond|15|E|light|||||1.1|1.25|1.25|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Lawsonianum'|Lawsonianum maidenhair fern, Lawson's maidenhair|fern|frond|13|E|light|||||1|1.25|1.25|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Tuffy Tips'|Tuffy Tips maidenhair fern|fern|frond|13|E|light|||||1|1.1|1.25|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Pacottii'|Pacottii maidenhair fern, double maidenhair|fern|frond|12|E|light|||||0.9|1|1.1|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Goldelse'|Goldelse maidenhair fern|fern|frond|15|E|lime|||||1.1|1.25|1.25|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Elegans'|Elegans maidenhair fern|fern|frond|16|E|light|||||1.25|1.5|1.5|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Gracilis'|Gracilis maidenhair fern|fern|frond|15|E|light|||||1.1|1.25|1.25|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Ocean Spray'|Ocean Spray maidenhair fern|fern|frond|15|E|light|||||1.1|1.25|1.25|||indoor shade pot z10-12 native-sa
+Adiantum raddianum 'Monocolor'|Monocolor maidenhair fern|fern|frond|16|E|light|||||1.25|1.5|1.5|||indoor shade pot z10-12 native-sa
+Adiantum capillus-veneris 'Fimbriatum'|fringed southern maidenhair|fern|frond|13|S|light|||||1|1.25|1.25|||shade pot indoor wall z7-10
+Adiantum capillus-veneris 'Banksianum'|Banks's southern maidenhair|fern|frond|15|S|light|||||1.1|1.25|1.5|||shade pot indoor wall z7-10
+Adiantum × tracyi|Tracy's maidenhair|fern|frond|20|S|light|||||1.5|1.75|2|||shade pot z7-9 native-na
+Adiantum aleuticum 'Laciniatum'|cut-leaved western maidenhair|fern|frond|16|D|light|yellow||||1.25|1.25|1.5|||shade z4-8 native-na
+Adiantum tenerum 'Scutum Roseum'|Scutum Roseum maidenhair, rose-flushed brittle maidenhair|fern|frond|21|E|light|||||1.6|1.75|2|||shade indoor pot z10-12 native-na
+Adiantum tenerum 'Gloriosum Roseum'|Gloriosum Roseum maidenhair|fern|frond|21|E|light|||||1.6|1.75|2|||shade indoor pot z10-12 native-na
+Adiantum seemannii|Seemann's maidenhair|fern|frond|16|E|green|||||1.25|1.25|1.75|||shade pot z10-12 native-na native-sa
+Adiantum villosum|woolly maidenhair, hairy maidenhair|fern|frond|23|E|dark|||||1.75|1.75|2.5|||shade pot z10-12 native-na native-sa
+Adiantum anceps|double-edge maidenhair|fern|frond|23|E|light|||||1.75|2|2.5|||shade pot indoor z10-12 native-sa
+Adiantum excisum|Chilean dwarf maidenhair|fern|frond|9|E|light|||||0.7|0.9|1|||shade pot z8-10 native-sa
+Adiantum erythrochlamys|red-lidded maidenhair|fern|frond|11|E|green|||||0.8|1|1|||shade pot z7-9 native-as
+Nephrolepis exaltata 'Florida Ruffle'|Florida Ruffle Boston fern|fern|frond|16|E|green|||||1.25|1.75|1.5|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Irish Lace'|Irish Lace Boston fern|fern|frond|13|E|green|||||1|1.25|1.25|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Norwoodii'|Norwoodii Boston fern|fern|frond|15|E|green|||||1.1|1.25|1.25|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Vitale'|Vitale Boston fern|fern|frond|16|E|green|||||1.25|1.75|1.5|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Dreyeri'|Dreyeri Boston fern|fern|frond|16|E|green|||||1.25|1.5|1.5|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Trevillian'|Trevillian Boston fern|fern|frond|15|E|green|||||1.1|1.5|1.25|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Gracillima'|Gracillima Boston fern|fern|frond|15|E|green|||||1.1|1.25|1.25|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Elegantissima'|Elegantissima Boston fern|fern|frond|20|E|green|||||1.5|1.75|1.75|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Randolphii'|Randolphii Boston fern|fern|frond|20|E|green|||||1.5|2|1.75|||indoor shade pot z9-12 native-na
+Nephrolepis exaltata 'Scottii'|Scottii Boston fern|fern|frond|16|E|green|||||1.25|1.75|1.5|||indoor shade pot z9-12 native-na
+Nephrolepis acutifolia|sharp-leaved sword fern|fern|frond|33|E|light|||||2.5|3|4|||shade pot z10-12 native-as native-au native-af
+Nephrolepis pectinata|basket fern, toothed sword fern|fern|frond|16|E|light|||||1.25|1.5|2|||shade pot indoor z10-12 native-na native-sa
+Nephrolepis rivularis|streamside sword fern|fern|frond|26|E|light|||||2|2.5|3|||shade pot z10-12 native-na native-sa
+Phlebodium aureum 'Undulatum'|Undulatum golden polypody|fern|frond|26|E|blue|||||2|2.25|2.5|||indoor shade pot z9-12 native-na native-sa
+Phlebodium aureum 'Nicolas Diamond'|Nicolas Diamond golden polypody|fern|frond|23|E|blue|||||1.75|2|2.25|||indoor shade pot z9-12 native-na native-sa
+Phlebodium pseudoaureum 'Virginia Blue'|Virginia Blue rabbit's foot fern|fern|frond|26|E|blue|||||2|3|2.5|||shade pot indoor z8-11
+Polypodium vulgare 'Bifidomultifidum'|Bifidomultifidum polypody|fern|frond|13|E|green|||||1|1.5|1.25|||shade groundcover z5-8 native-eu
+Polypodium vulgare 'Trichomanoides Backhouse'|Trichomanoides Backhouse polypody|fern|frond|9|E|green|||||0.7|1.1|0.9|||shade groundcover z5-8 native-eu
+Polypodium cambricum 'Prestonii'|Prestonii Welsh polypody|fern|frond|12|E|light|||||0.9|1.25|1|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Whilharris'|Whilharris Welsh polypody|fern|frond|12|E|light|||||0.9|1.25|1|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Barrowii'|Barrowii Welsh polypody|fern|frond|13|E|light|||||1|1.4|1.25|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Cristatum'|Cristatum Welsh polypody|fern|frond|15|E|light|||||1.1|1.5|1.25|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Grandiceps Fox'|Grandiceps Fox Welsh polypody|fern|frond|13|E|light|||||1|1.4|1.25|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Oakleyae'|Oakleyae Welsh polypody|fern|frond|13|E|light|||||1|1.4|1.25|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Omnilacerum Oxford'|Omnilacerum Oxford Welsh polypody|fern|frond|16|E|light|||||1.25|1.5|1.5|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Pulcherrimum Addison'|Pulcherrimum Addison Welsh polypody|fern|frond|15|E|light|||||1.1|1.5|1.25|||shade groundcover z6-9 native-eu
+Polypodium cambricum 'Semilacerum Falcatum O'Kelly'|Semilacerum Falcatum O'Kelly Welsh polypody|fern|frond|15|E|light|||||1.1|1.5|1.25|||shade groundcover z6-9 native-eu
+Polypodium glycyrrhiza 'Malahatense'|Malahat licorice fern|fern|frond|13|E|green|||||1|1.5|1.25|||shade groundcover wall z5-9 native-na
+Polypodium amorphum|Pacific polypody, irregular polypody|fern|frond|7|E|green|||||0.5|1|0.75|||shade wall z5-8 native-na
+Polypodium appalachianum|Appalachian polypody, Appalachian rockcap fern|fern|frond|9|E|green|||||0.7|1.25|1|||shade groundcover wall z3-8 native-na
+Polypodium macaronesicum|Macaronesian polypody, Canary polypody|fern|frond|15|S|light|||||1.1|1.5|1.5|||shade wall pot z8-10
+Polypodium pellucidum|ae, Hawaiian polypody|fern|frond|15|E|green|||||1.1|1.5|1.75|||shade pot z10-12
+Serpocaulon triseriale|angle-vein fern, Polypodium triseriale|fern|frond|20|E|light|||||1.5|2|2|||shade pot z10-12 native-na native-sa
+Serpocaulon fraxinifolium|ash-leaved polypody|fern|frond|23|E|green|||||1.75|2|2.5|||shade pot z10-12 native-sa
+Pleopeltis macrocarpa|scaly strap fern|fern|strap|7|E|grey|||||0.5|0.9|0.75|||shade pot wall z9-12 native-na native-sa native-af
+Microgramma percussa|dagger-leaved climbing fern|fern|strap|11|E|green|||||0.8|1.25|1|||shade pot wall z10-12 native-na native-sa
+Pyrrosia linearifolia|linear felt fern, bebra-goke|fern|strap|4|E|grey|||||0.3|0.8|0.4|||shade pot wall z7-10 native-as
+Pyrrosia lanceolata|lance-leaved felt fern|fern|strap|5|E|grey|||||0.4|1.25|0.6|||shade pot wall z9-12 native-as
+Pyrrosia confluens|horseshoe felt fern, robber fern|fern|strap|5|E|green|||||0.4|1.25|0.6|||shade pot wall z9-11 native-au
+Pyrrosia drakeana|Drake's felt fern|fern|strap|13|E|dark|||||1|1.25|1.4|||shade pot z8-10 native-as
+Pyrrosia porosa|porous felt fern|fern|strap|9|E|green|||||0.7|1|1|||shade pot z9-11 native-as
+Pyrrosia costata|ribbed felt fern|fern|strap|23|E|green|||||1.75|2|2.5|||shade pot z9-12 native-as
+Pyrrosia lingua 'Corymbifera'|Corymbifera tongue fern|fern|strap|11|E|dark|||||0.8|1.25|1|||shade pot wall indoor z7-10 native-as
+Pyrrosia lingua 'Eboshi'|Eboshi tongue fern|fern|strap|11|E|dark|||||0.8|1.25|1|||shade pot wall indoor z7-10 native-as
+Pyrrosia lingua 'Hiryu'|Hiryu tongue fern|fern|strap|11|E|dark|||||0.8|1.25|1|||shade pot wall indoor z7-10 native-as
+Pyrrosia lingua 'Kei Kan'|Kei Kan tongue fern, cockscomb tongue fern|fern|strap|9|E|dark|||||0.7|1|0.9|||shade pot wall indoor z7-10 native-as
+Pyrrosia lingua 'Monstrifera'|Monstrifera tongue fern|fern|strap|11|E|dark|||||0.8|1.25|1|||shade pot wall indoor z7-10 native-as
+Leptochilus hemionitideus|streamside tongue fern|fern|strap|16|E|green|||||1.25|1.5|1.75|||shade pot z9-11 native-as
+Loxogramme salicifolia|willow-leaved loxogramme, iwayanagi-shida|fern|strap|9|E|green|||||0.7|1|0.9|||shade pot wall z8-10 native-as
+Lepisorus carnosus|fleshy ribbon fern, Lemmaphyllum carnosum|fern|strap|8|E|green|||||0.6|1|0.8|||shade pot wall z8-10 native-as
+Selliguea engleri|Engler's selliguea, takanoha-urabosi|fern|strap|11|E|green|||||0.8|1.1|1.1|||shade pot z8-10 native-as
+Niphidium crassifolium|graceful fern, thick-leaved strap fern|fern|strap|26|E|green|||||2|2.25|3|||shade pot indoor z10-12 native-na native-sa
+Campyloneurum repens|creeping strap fern|fern|strap|13|E|green|||||1|1.5|1.5|||shade pot z10-12 native-na native-sa
+Campyloneurum brevifolium|short-leaved strap fern|fern|strap|20|E|green|||||1.5|1.75|2|||shade pot z10-12 native-na native-sa
+Drynaria heracleum|giant oak-leaf fern, Aglaomorpha heraclea|fern|frond|53|E|green|||||4|5|6|||shade pot z10-12 native-as
+Drynaria bonii|Bon's oak-leaf fern|fern|frond|16|E|green|||||1.25|1.5|1.75|||shade pot wall z10-12 native-as
+Davallia embolostegia|feather hare's foot fern|fern|frond|23|E|green|||||1.75|2|2.25|||shade pot indoor z10-12 native-as
+Davallia pentaphylla|dwarf hare's foot fern, five-leaved davallia|fern|frond|9|E|dark|||||0.7|1.25|1|||shade pot indoor z10-12 native-as native-au
+Platycerium 'Cass'|Cass staghorn fern, Cass hybrid staghorn|fern|frond|26|E|green|||||2|2|2.5|slow||indoor shade pot wall z10-12
+Platycerium 'Peter Collins'|Peter Collins staghorn fern|fern|frond|33|E|green|||||2.5|2.5|3|slow||indoor shade pot wall z10-12
+Platycerium 'Durval Nunes'|Durval Nunes staghorn fern|fern|frond|33|E|green|||||2.5|2.5|3.25|slow||indoor shade pot wall z10-12
+Platycerium 'Erawan'|Erawan staghorn fern|fern|frond|33|E|green|||||2.5|2.5|3.25|slow||indoor shade pot wall z10-12
+Platycerium 'Charles Alford'|Charles Alford staghorn fern|fern|frond|33|E|green|||||2.5|2.5|3.25|slow||indoor shade pot wall z10-12
+Platycerium 'Dorothy'|Dorothy staghorn fern|fern|frond|26|E|green|||||2|2|2.5|slow||indoor shade pot wall z10-12
+Platycerium bifurcatum subsp. willinckii 'Jade Girl'|Jade Girl dwarf staghorn fern|fern|frond|14|E|silver|||||1|1.25|1.25|slow||indoor shade pot wall z10-12
+Arachniodes festina|swift holly fern|fern|frond|23|E|green|||||1.75|2|2.25|||shade pot z7-9 native-as
+Arachniodes webbiana|Madeira holly fern, Polystichum webbianum|fern|frond|26|E|dark|||||2|2.5|2.75|||shade pot z8-10
+Arachniodes exilis|slender holly fern|fern|frond|23|E|dark|||||1.75|2|2.25|||shade pot z8-10 native-as
+Arachniodes nipponica|Nippon holly fern|fern|frond|23|E|green|||||1.75|2.25|2.25|||shade pot z7-9 native-as
+Tectaria cicutaria|button fern, snowflake fern|fern|frond|20|E|light|||||1.5|1.75|2|||shade pot indoor z10-12 native-na native-sa
+Tectaria zeilanica|oak-leaf halberd fern, Quercifilix zeilanica|fern|frond|5|E|dark|||||0.4|0.8|0.6|||shade pot indoor z10-12 native-as
+Tectaria decurrens|winged halberd fern|fern|frond|33|E|green|||||2.5|3|4|||shade pot z10-12 native-as native-au
+Tectaria trifoliata|three-leaved halberd fern|fern|frond|20|E|green|||||1.5|1.75|2|||shade pot z10-12 native-na native-sa
+Cyrtomium falcatum 'Eco Korean Jade'|Eco Korean Jade holly fern|fern|frond|23|E|dark|||||1.75|2.25|2|||shade pot z7-10 native-as
+Dennstaedtia bipinnata|cuplet fern, bipinnate cuplet fern|fern|frond|53|E|light|||||4|4|5.5|||shade z9-11 native-na native-sa
+Dennstaedtia wilfordii|Wilford's hay-scented fern|fern|frond|12|D|light|yellow||||0.9|1.25|1.1|||shade z5-8 native-as
+Diplazium mettenianum|Metten's twin-sorus fern|fern|frond|20|E|dark|||||1.5|1.75|2|||shade pot z8-10 native-as
+Macrothelypteris viridifrons|green-fronded maiden fern|fern|frond|30|D|light|yellow||||2.25|2.5|3|||shade z7-9 native-as
+Thelypteris reticulata|lattice-vein fern, cypress fern|fern|frond|40|E|light|||||3|3|4.5|||shade water pot z10-11 native-na native-sa
+Woodsia × gracilis|graceful woodsia|fern|frond|7|D|light|yellow||||0.5|0.6|0.6|||wall pot z3-6 native-na
+Dipteris chinensis|Chinese umbrella fern|petiole|fanfrond|20|E|green|||||3|3.5|5|||shade z9-11 native-as
+Dipteris lobbiana|narrow umbrella fern, Lobb's umbrella fern|petiole|fanfrond|14|E|green|||||2|2.5|3|||shade water z11-12 native-as
+Selaginella kraussiana 'Emerald Isle'|Emerald Isle spikemoss|mat|scale|0.15|E|light|||||0.15|1.25|0.2|||shade groundcover indoor pot z7-11
+Selaginella remotifolia|remote-leaved spikemoss, kuramagoke|mat|scale|0.15|E|light|||||0.15|2|0.2|||shade groundcover z7-10 native-as
+Selaginella eclipes|hidden spikemoss, buck's meadow spikemoss|mat|scale|0.12|S|light|||||0.1|0.8|0.15|||shade groundcover z4-8 native-na
+Selaginella nipponica|Nippon spikemoss|mat|scale|0.12|E|light|||||0.15|1|0.25|||shade groundcover z6-9 native-as
+Selaginella sibirica|Siberian spikemoss, northern spikemoss|mat|scale|0.12|E|grey|||||0.1|0.7|0.15|||roof wall z2-6 native-as native-na
+Selaginella martensii 'Watsoniana'|Watson's spikemoss, silver-tipped spikemoss|fern|cut|7|E|variegated|||||0.6|0.9|0.8|||shade indoor pot z9-12
+Selaginella martensii 'Albovariegata'|white-tipped spikemoss|fern|cut|7|E|variegated|||||0.6|0.9|0.75|||shade indoor pot z9-12
+Selaginella biformis|two-formed spikemoss|fern|cut|11|E|green|||||0.9|1.1|1.1|||shade pot z9-11 native-as
+Selaginella stauntoniana|Staunton's spikemoss|fern|cut|8|E|green|||||0.7|1|0.9|||shade pot wall z6-9 native-as
+Selaginella vogelii|Vogel's spikemoss, African tree spikemoss|fern|cut|14|E|green|||||1.25|1.25|2|||shade indoor pot z10-12 native-af
+Selaginella wallichii|Wallich's spikemoss|fern|cut|18|E|dark|||||1.5|1.5|2.25|||shade indoor pot z10-12 native-as
+Selaginella delicatula|delicate spikemoss|fern|cut|10|E|green|||||0.9|1.25|1.4|||shade pot z9-12 native-as native-au
+Selaginella doederleinii|Doederlein's spikemoss, greater selaginella|fern|cut|10|E|dark|||||0.9|1.25|1.25|||shade pot medicinal z9-11 native-as
+Selaginella arbuscula|lepelepe a moa, Hawaiian tree spikemoss|fern|cut|7|E|light|||||0.6|0.9|1|||shade pot z10-12
+Selaginella pilifera|resurrection plant, hairy resurrection spikemoss|rosette|cut|3.5|E|grey|||||0.25|0.6|0.3|||pot wall z8-11 native-na
+Huperzia porophila|rock clubmoss, rock fir moss|upright|needle|0.25|E|light|||||0.4|0.5|0.5|slow||shade wall z4-7 native-na
+Lycopodium complanatum|northern ground cedar, Christmas green|upright|needle|0.1|E|blue|||||0.6|3|0.8|slow||shade groundcover z2-6 native-na native-eu native-as
+Lycopodium tristachyum|blue ground cedar, deep-root clubmoss|upright|needle|0.08|E|blue|||||0.7|2.5|0.9|slow||shade groundcover z3-7 native-na native-eu
+Lycopodium deuterodensum|bushy clubmoss, puakarimu, mountain moss|upright|needle|0.12|E|light|||||1.5|2|3|slow||shade z8-10 native-au
+Huperzia dalhousieana|blue tassel fern|trail|needle|0.8|E|blue|||||2|1.25|4|slow||indoor pot shade z10-12 native-au native-as
+Huperzia linifolia|flax-leaved tassel fern|trail|needle|0.8|E|light|||||1.25|0.8|2.5|slow||indoor pot shade z10-12 native-na native-sa
+Huperzia hippuris|horse-tail tassel fern|trail|needle|0.6|E|green|||||1.5|1.25|3|slow||indoor pot shade z10-12 native-as
+Tmesipteris tannensis|hanging fork fern, New Zealand fork fern|trail|lance|0.9|E|dark|||||0.8|0.6|2|slow||shade z9-10 native-au
+Tmesipteris obliqua|long fork fern|trail|lance|0.8|E|dark|||||0.7|0.5|1.25|slow||shade z9-10 native-au
+Ophioglossum petiolatum|stalked adder's tongue, longstem adder's tongue|bulb|oval|2|D|light|||||0.4|0.25|0.6|slow||shade pot z8-11 native-na native-as native-au
+Ophioglossum reticulatum|netted adder's tongue|bulb|oval|2.5|D|light|||||0.45|0.3|0.7|slow||shade pot edible z9-12 native-as native-af native-sa
+Botrychium lanuginosum|woolly grape fern|fern|frond|11|E|green|||||1.1|1|1.75|slow||shade z8-10 native-as
+Botrychium matricariifolium|chamomile grape fern, daisyleaf grape fern|fern|frond|2|D|light|||||0.3|0.2|0.6|slow||shade z3-6 native-eu native-na
+Lygodium volubile|twining climbing fern|vine|frond|7|E|green|||||8|3|15|||shade wall z10-12 native-na native-sa
+Equisetum × trachyodon|Mackay's horsetail|erect|blade|14|E|dark|||||1.25|2|2|||water z4-8 native-eu native-na
+Hosta 'Abiqua Recluse'|Abiqua Recluse hosta|petiole|heart|11|D|gold|gold|bell|lavender|7-8|1.9|4|2.5|||shade pot toxic z3-9 native-as
+Hosta 'Allegan Fog'|Allegan Fog hosta|petiole|heart|6|D|variegated|gold|bell|lavender|7-8|1.5|3.25|1.9|||shade pot toxic z3-9 native-as
+Hosta 'Ann Kulpa'|Ann Kulpa hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|1.6|2.8|2|||shade pot toxic z3-9 native-as
+Hosta 'Austin Dickinson'|Austin Dickinson hosta|petiole|heart|7|D|variegated|gold|bell|lavender|8-9|1.4|3.25|2|||shade pot toxic z3-9 native-as
+Hosta 'Baby Bunting'|Baby Bunting hosta|petiole|round|2.5|D|blue|gold|bell|lavender|7|0.7|1.4|0.95|||shade pot toxic z3-9 native-as
+Hosta 'Beauty Substance'|Beauty Substance hosta|petiole|heart|15|D|striped|gold|bell|lavender|7-8|2.6|5|3.25|||shade pot toxic z3-9 native-as
+Hosta 'Big Boy'|Big Boy hosta|petiole|heart|16|D|green|gold|bell|lavender|7|3.2|5.9|4|||shade pot toxic z3-9 native-as
+Hosta 'Blackfoot'|Blackfoot hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|0.85|1.7|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Blaue Venus'|Blaue Venus hosta|petiole|heart|8|D|blue|gold|bell|white|7|1.2|2.75|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Blue Jay'|Blue Jay hosta|petiole|round|5|D|blue|gold|bell|white|7|0.9|1.75|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Blue Shadows'|Blue Shadows hosta|petiole|round|8|D|striped|gold|bell|white|6-7|1.2|2.6|1.7|||shade pot toxic z3-9 native-as
+Hosta 'Blueberry Muffin'|Blueberry Muffin hosta|petiole|round|7|D|blue|gold|bell|lavender|7|1.25|3.25|1.7|||shade pot toxic z3-9 native-as
+Hosta 'Bold Ribbons'|Bold Ribbons hosta|petiole|lance|7|D|variegated|gold|bell|lavender|7-8|1.1|2.4|1.7|||shade pot toxic z3-9 native-as
+Hosta 'Brother Ronald'|Brother Ronald hosta|petiole|heart|6|D|blue|gold|bell|white|7|1.25|2.2|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Canadian Shield'|Canadian Shield hosta|petiole|heart|6|D|dark|gold|bell|lavender|7-8|1|2.25|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Captain's Adventure'|Captain's Adventure hosta|petiole|heart|7|D|striped|gold|bell|lavender|7-8|1.25|2.25|1.75|||shade pot toxic z3-9 native-as
+Hosta 'Cherub'|Cherub hosta|petiole|heart|4|D|variegated|gold|bell|lavender|7|0.75|1.1|1|||shade pot toxic z3-9 native-as
+Hosta 'Climax'|Climax hosta|petiole|heart|14|D|striped|gold|bell|lavender|6-7|2.1|4.25|3|||shade pot toxic z3-9 native-as
+Hosta 'Color Festival'|Color Festival hosta|petiole|heart|5|D|variegated|gold|bell|lavender|7|1.1|2.1|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Columbus Circle'|Columbus Circle hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7-8|1.4|3.4|2|||shade pot toxic z3-9 native-as
+Hosta 'Corkscrew'|Corkscrew hosta|petiole|lance|4|D|dark|gold|bell|lavender|9-10|0.7|1.7|1.1|||shade pot toxic z3-9 native-as
+Hosta 'Crested Surf'|Crested Surf hosta|petiole|lance|5|D|variegated|gold|bell|lavender|7|0.5|1|0.8|||shade pot toxic z3-9 native-as
+Hosta 'Deep Blue Sea'|Deep Blue Sea hosta|petiole|round|7|D|blue|gold|bell|white|6-7|1.25|2.9|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Dick Ward'|Dick Ward hosta|petiole|heart|10|D|gold|gold|bell|white|6-7|1.75|4|2.3|||shade pot toxic z3-9 native-as
+Hosta 'Dress Blues'|Dress Blues hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7|1.9|3|2.4|||shade pot toxic z3-9 native-as
+Hosta 'El Capitan'|El Capitan hosta|petiole|heart|9|D|striped|gold|bell|lavender|7|2|3.75|2.5|||shade pot toxic z3-9 native-as
+Hosta 'English Sunrise'|English Sunrise hosta|petiole|heart|6|D|lime|gold|bell|lavender|7|1.25|2.4|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Eola Sapphire'|Eola Sapphire hosta|petiole|heart|14|D|blue|gold|bell|lavender|6-7|2.75|6|4.25|||shade pot toxic z3-9 native-as
+Hosta 'Faithful Heart'|Faithful Heart hosta|petiole|round|4|D|gold|gold|bell|white|6-7|0.8|1.6|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Fall Bouquet'|Fall Bouquet hosta|petiole|oval|5|D|dark|gold|bell|lavender|10|1|1.5|1.4|||shade pot toxic z3-9 native-as
+Hosta 'Frozen Margarita'|Frozen Margarita hosta|petiole|heart|8|D|lime|gold|bell|lavender|8-9|1.7|3.4|2.2|||shade pot toxic z3-9 native-as
+Hosta 'Fruit Punch'|Fruit Punch hosta|petiole|lance|6|D|lime|gold|bell|purple|7-8|1.1|2.6|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Funny Mouse'|Funny Mouse hosta|petiole|oval|2|D|variegated|gold|bell|lavender|7|0.35|0.8|0.65|||shade pot toxic z3-9 native-as
+Hosta 'Gigantosaurus'|Gigantosaurus hosta|petiole|heart|15|D|striped|gold|bell|lavender|6-7|2.6|6.25|3.25|||shade pot toxic z3-9 native-as
+Hosta 'Golden Waffles'|Golden Waffles hosta|petiole|heart|11|D|gold|gold|bell|white|6-7|1.6|4|2.2|||shade pot toxic z3-9 native-as
+Hosta 'Grand Prize'|Grand Prize hosta|petiole|heart|6|D|striped|gold|bell|lavender|7|1.2|2.75|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Ground Sulphur'|Ground Sulphur hosta|petiole|heart|2.5|D|lime|gold|bell|lavender|7|0.45|1|0.75|||shade pot toxic z3-9 native-as
+Hosta 'Hadspen Heron'|Hadspen Heron hosta|petiole|lance|4|D|blue|gold|bell|white|7|0.7|1.25|1.1|||shade pot toxic z3-9 native-as
+Hosta 'Hadspen Hawk'|Hadspen Hawk hosta|petiole|lance|5|D|blue|gold|bell|white|7|0.9|2.4|1.3|||shade pot toxic z3-9 native-as
+Hosta 'Hoosier Harmony'|Hoosier Harmony hosta|petiole|heart|8|D|gold|gold|bell|white|8-9|1.7|3.1|2.7|||shade pot toxic z3-9 native-as
+Hosta 'Illicit Affair'|Illicit Affair hosta|petiole|heart|3|D|gold|gold|bell|lavender|7|0.75|1.7|1.1|||shade pot toxic z3-9 native-as
+Hosta 'Iona'|Iona hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7-8|1.6|3|2|||shade pot toxic z3-9 native-as
+Hosta 'Island Forest Gem'|Island Forest Gem hosta|petiole|heart|10|D|dark|gold|bell|lavender|7|1.7|3.4|2.3|||shade pot toxic z3-9 native-as
+Hosta 'Itty Gold'|Itty Gold hosta|petiole|heart|3|D|gold|gold|bell|lavender|7|0.65|1.5|0.9|||shade pot toxic z3-9 native-as
+Hosta 'Kinbotan'|Kinbotan hosta|petiole|heart|1.75|D|striped|gold|bell|purple|7|0.3|0.8|0.5|||shade pot toxic z3-9 native-as
+Hosta 'Kiwi Black Magic'|Kiwi Black Magic hosta|petiole|heart|11|D|dark|gold|bell|white|7|2|3.5|2.6|||shade pot toxic z3-9 native-as
+Hosta 'Lakeside Storm Watch'|Lakeside Storm Watch hosta|petiole|lance|5|D|dark|gold|bell|white|7|0.6|1.5|1|||shade pot toxic z3-9 native-as
+Hosta 'Lakeside Zinger'|Lakeside Zinger hosta|petiole|heart|2.5|D|variegated|gold|bell|lavender|7|0.5|1.25|0.8|||shade pot toxic z3-9 native-as
+Hosta 'Lakeside Lollipop'|Lakeside Lollipop hosta|petiole|round|3|D|dark|gold|bell|white|7|0.65|1.4|1.3|||shade pot toxic z3-9 native-as
+Hosta 'Last Dance'|Last Dance hosta|petiole|heart|9|D|striped|gold|bell|lavender|6-7|1.25|3|2|||shade pot toxic z3-9 native-as
+Hosta 'Lights Up'|Lights Up hosta|petiole|lance|5|D|gold|gold|bell|purple|7-8|0.4|1|0.8|||shade pot toxic z3-9 native-as
+Hosta 'Lipstick Blonde'|Lipstick Blonde hosta|petiole|heart|5|D|gold|gold|bell|lavender|7|0.9|1.9|1.25|||shade pot toxic z3-9 native-as
+Hosta 'Mack the Knife'|Mack the Knife hosta|petiole|lance|5|D|striped|gold|bell|lavender|7|0.6|1.4|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Magic Island'|Magic Island hosta|petiole|heart|5|D|gold|gold|bell|lavender|7|0.85|1.6|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Masquerade'|Masquerade hosta|petiole|oval|2|D|variegated|gold|bell|purple|7|0.4|1|1|||shade pot toxic z3-9 native-as
+Hosta 'Midwest Magic'|Midwest Magic hosta|petiole|heart|9|D|gold|gold|bell|lavender|7|1.7|3.25|2.1|||shade pot toxic z3-9 native-as
+Hosta 'Moerheim'|Moerheim hosta|petiole|heart|6|D|variegated|gold|bell|lavender|7-8|1.25|2.5|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Moonlight Sonata'|Moonlight Sonata hosta|petiole|heart|9|D|blue|gold|bell|white|7-8|1.7|4|2.5|||shade pot toxic z3-9 native-as
+Hosta 'Nicola'|Nicola hosta|petiole|heart|5|D|green|gold|bell|lavender|7-8|1|1.4|1.3|||shade pot toxic z3-9 native-as
+Hosta 'North Hills'|North Hills hosta|petiole|heart|8|D|variegated|gold|bell|lavender|7|1.3|3|2.3|||shade pot toxic z3-9 native-as
+Hosta 'Northern Halo'|Northern Halo hosta|petiole|heart|13|D|variegated|gold|bell|white|6-7|2.2|5.4|2.75|||shade pot toxic z3-9 native-as
+Hosta 'Northern Lights'|Northern Lights hosta|petiole|heart|10|D|variegated|gold|bell|white|6-7|1.5|2.6|2.3|||shade pot toxic z3-9 native-as
+Hosta 'Osprey'|Osprey hosta|petiole|heart|5|D|blue|gold|bell|white|7|1|1.6|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Outhouse Delight'|Outhouse Delight hosta|petiole|lance|6|D|variegated|gold|bell|lavender|7-8|0.8|1.1|1|||shade pot toxic z3-9 native-as
+Hosta 'Pamela Lee'|Pamela Lee hosta|petiole|heart|4.5|D|dark|gold|bell|lavender|7|0.9|1.75|1.3|||shade pot toxic z3-9 native-as
+Hosta 'Paradise Joyce'|Paradise Joyce hosta|petiole|heart|6|D|gold|gold|bell|lavender|7-8|1.2|2.5|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Paradise Glory'|Paradise Glory hosta|petiole|round|10|D|gold|gold|bell|white|6-7|2.1|3.4|2.5|||shade pot toxic z3-9 native-as
+Hosta 'Paradise Island'|Paradise Island hosta|petiole|heart|5|D|gold|gold|bell|lavender|7|1.2|2.4|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Perry's True Blue'|Perry's True Blue hosta|petiole|heart|11|D|blue|gold|bell|white|7|1.8|3.1|2.4|||shade pot toxic z3-9 native-as
+Hosta 'Pewterware'|Pewterware hosta|petiole|heart|3.5|D|blue|gold|bell|lavender|7|0.75|2|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Prince of Wales'|Prince of Wales hosta|petiole|heart|14|D|blue|gold|bell|white|6-7|2.9|5.75|3.4|||shade pot toxic z3-9 native-as
+Hosta 'Purple Lady Finger'|Purple Lady Finger hosta, Purple Lady Finger closed-flower hosta|petiole|lance|6|D|green|gold|bell|purple|8-9|1.1|1.4|1.75|||shade pot toxic z3-9 native-as
+Hosta 'Queen Josephine'|Queen Josephine hosta|petiole|heart|6|D|striped|gold|bell|lavender|7-8|1.25|3.1|2.1|||shade pot toxic z3-9 native-as
+Hosta 'Raleigh Remembrance'|Raleigh Remembrance hosta|petiole|heart|9|D|gold|gold|bell|lavender|8-9|1.7|3.25|2.1|||shade pot toxic z3-9 native-as
+Hosta 'Remember Me'|Remember Me hosta|petiole|heart|6|D|variegated|gold|bell|lavender|7|1|2.2|1.4|||shade pot toxic z3-9 native-as
+Hosta 'Rosedale Golden Goose'|Rosedale Golden Goose hosta|petiole|heart|10|D|gold|gold|bell|lavender|7|2.2|4.5|2.75|||shade pot toxic z3-9 native-as
+Hosta 'Salute'|Salute hosta|petiole|lance|7|D|blue|gold|bell|lavender|7-8|1.2|1.9|2|||shade pot toxic z3-9 native-as
+Hosta 'Samurai'|Samurai hosta|petiole|heart|11|D|striped|gold|bell|white|6-7|2.2|4|2.8|||shade pot toxic z3-9 native-as
+Hosta 'Savannah'|Savannah hosta|petiole|heart|10|D|variegated|gold|bell|lavender|8-9|2|4.5|3|||shade pot toxic z3-9 native-as
+Hosta 'Sea Drift'|Sea Drift hosta|petiole|heart|11|D|green|gold|bell|pink|7|2|4|2.6|||shade pot toxic z3-9 native-as
+Hosta 'Sea Monster'|Sea Monster hosta|petiole|heart|13|D|green|gold|bell|white|6-7|2|4|2.8|||shade pot toxic z3-9 native-as
+Hosta 'Sea Octopus'|Sea Octopus hosta|petiole|lance|8|D|green|gold|bell|purple|8|0.7|1.4|1.3|||shade pot toxic z3-9 native-as
+Hosta 'Semperaurea'|Semperaurea hosta|petiole|heart|11|D|gold|gold|bell|lavender|7|2|4|2.6|||shade pot toxic z3-9 native-as
+Hosta 'Sherborne Swift'|Sherborne Swift hosta|petiole|heart|4.5|D|blue|gold|bell|lavender|7|0.8|1.6|1|||shade pot toxic z3-9 native-as
+Hosta 'Shining Tot'|Shining Tot hosta|petiole|heart|1.5|D|dark|gold|bell|lavender|7-8|0.25|0.7|0.5|||shade pot toxic z3-9 native-as
+Hosta 'Silver Bowl'|Silver Bowl hosta|petiole|round|12|D|blue|gold|bell|white|7|1.6|4.6|2.2|||shade pot toxic z3-9 native-as
+Hosta 'Silver Lance'|Silver Lance hosta|petiole|lance|6|D|variegated|gold|bell|purple|7-8|1.1|2.7|1.6|||shade pot toxic z3-9 native-as
+Hosta 'Sitting Pretty'|Sitting Pretty hosta|petiole|heart|3.5|D|gold|gold|bell|purple|7|0.6|1.5|0.9|||shade pot toxic z3-9 native-as
+Hosta 'Snow Crust'|Snow Crust hosta|petiole|heart|12|D|variegated|gold|bell|lavender|7|2.3|4.5|2.9|||shade pot toxic z3-9 native-as
+Hosta 'Snow Mouse'|Snow Mouse hosta|petiole|heart|2|D|variegated|gold|bell|lavender|7|0.35|0.75|0.65|||shade pot toxic z3-9 native-as
+Hosta 'Subcrocea'|Subcrocea hosta|petiole|lance|4|D|gold|gold|bell|purple|7-8|0.5|1|0.9|||shade pot toxic z3-9 native-as
+Hosta 'Sugar Babe'|Sugar Babe hosta|petiole|heart|3|D|variegated|gold|bell|lavender|8|0.75|1.4|1|||shade pot toxic z3-9 native-as
+Hosta 'Sugar Plum Fairy'|Sugar Plum Fairy hosta|petiole|lance|2|D|green|gold|bell|lavender|8|0.6|0.9|0.85|||shade pot toxic z3-9 native-as
+Hosta 'Sultana'|Sultana hosta|petiole|heart|3|D|striped|gold|bell|lavender|7|0.6|1.6|0.9|||shade pot toxic z3-9 native-as
+Hosta 'Sum of All'|Sum of All hosta|petiole|heart|17|D|striped|gold|bell|lavender|7-8|2.6|5.5|3.25|||shade pot toxic z3-9 native-as
+Hosta 'Sweet Home Chicago'|Sweet Home Chicago hosta|petiole|heart|8|D|gold|gold|bell|lavender|7|1.5|3.75|2|||shade pot toxic z3-9 native-as
+Hosta 'Sweet Innocence'|Sweet Innocence hosta|petiole|heart|9|D|variegated|gold|bell|lavender|8-9|1.2|2.8|2|||shade pot toxic z3-9 native-as
+Hosta 'Sweet Tater Pie'|Sweet Tater Pie hosta|petiole|heart|6|D|gold|gold|bell|purple|7|1|2.4|2.3|||shade pot toxic z3-9 native-as
+Hosta 'The Shining'|The Shining hosta|petiole|heart|9|D|gold|gold|bell|lavender|8-9|1.5|3|2.5|||shade pot toxic z3-9 native-as
+Hosta 'Tom Schmid'|Tom Schmid hosta|petiole|oval|12|D|variegated|gold|bell|lavender|7|2.6|4|3.75|||shade pot toxic z3-9 native-as
+Hosta 'Tortifrons'|Tortifrons hosta, twisted-leaved hosta|petiole|lance|4|D|dark|gold|bell|lavender|9-10|0.5|1.25|1|||shade pot toxic z3-9 native-as
+Hosta 'Ultraviolet Light'|Ultraviolet Light hosta|petiole|lance|9|D|gold|gold|bell|purple|7-8|1.5|3.75|2.5|||shade pot toxic z3-9 native-as
+Hosta 'Valley's Lemon Squash'|Valley's Lemon Squash hosta|petiole|heart|4|D|gold|gold|bell|lavender|7|0.9|1.6|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Valley's Red Scorpion'|Valley's Red Scorpion hosta|petiole|heart|9|D|green|gold|bell|purple|8-9|2|2.9|2.6|||shade pot toxic z3-9 native-as
+Hosta 'Vera Verde'|Vera Verde hosta|petiole|lance|4|D|variegated|gold|bell|purple|8|0.5|1.3|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Weihenstephan'|Weihenstephan hosta|petiole|lance|5|D|green|gold|bell|white|8|1|1.9|1.6|||shade pot toxic z3-9 native-as
+Hosta 'White Bikini'|White Bikini hosta|petiole|oval|6|D|variegated|gold|bell|lavender|7|1.2|1.9|1.6|||shade pot toxic z3-9 native-as
+Hosta 'White Triumphator'|White Triumphator hosta|petiole|oval|13|D|green|gold|bell|white|7|2.5|4|3.6|||shade pot toxic z3-9 native-as
+Hosta 'White Wall Tire'|White Wall Tire hosta|petiole|heart|10|D|light|gold|bell|lavender|7|1.25|3|2.25|||shade pot toxic z3-9 native-as
+Hosta 'Wind River Gold'|Wind River Gold hosta|petiole|heart|6|D|gold|gold|bell|lavender|7|0.7|1.75|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Winsome'|Winsome hosta|petiole|heart|3|D|variegated|gold|bell|purple|7|0.65|1.8|0.95|||shade pot toxic z3-9 native-as
+Hosta 'Woolly Mammoth'|Woolly Mammoth hosta|petiole|heart|13|D|striped|gold|bell|white|6-7|2.2|5|3|||shade pot toxic z3-9 native-as
+Hosta 'World Cup'|World Cup hosta|petiole|heart|10|D|gold|gold|bell|lavender|7|2.1|3.4|2.7|||shade pot toxic z3-9 native-as
+Hosta 'Beet Salad'|Beet Salad hosta|petiole|lance|7|D|light|gold|bell|purple|8|0.9|1.9|1.3|||shade pot toxic z3-9 native-as
+Hosta 'Silly String'|Silly String hosta|petiole|linear|7|D|blue|gold|bell|lavender|7-8|1.1|2.3|1.5|||shade pot toxic z3-9 native-as
+Hosta 'Diamond Necklace'|Diamond Necklace hosta|petiole|heart|5|D|variegated|gold|bell|lavender|7|0.8|1.8|1.2|||shade pot toxic z3-9 native-as
+Hosta 'Hope Springs Eternal'|Hope Springs Eternal hosta|petiole|heart|7|D|variegated|gold|bell|lavender|7|1.7|2.5|2.2|||shade pot toxic z3-9 native-as
+Hosta 'Harmony'|Harmony hosta|petiole|heart|3.5|D|blue|gold|bell|white|7|0.6|1|0.85|||shade pot toxic z3-9 native-as
+Hosta 'Venus'|Venus double fragrant hosta|petiole|heart|10|D|light|gold|rose|white|8-9|2|3.5|2.5|||shade pot toxic z3-9 native-as
+Hosta plantaginea 'Grandiflora'|large-flowered fragrant hosta, Hosta plantaginea Japonica|petiole|oval|9|D|light|gold|trumpet|white|8-9|2.1|3.25|2.6|||shade pot toxic z3-9 native-as
+Hosta longipes var. gracillima|dwarf longipes hosta, hime-iwa-giboshi|petiole|lance|2.5|D|green|gold|bell|lavender|8-10|0.4|1|0.7|||shade pot toxic z3-9 native-as
+Heuchera 'Carnival Fall Festival'|Carnival Fall Festival coral bells|clump|maple|4|E|gold||panicle|pink|6-7|1.3|1.5|2|||shade pot groundcover z4-9
+Heuchera 'Carnival Black Olive'|Carnival Black Olive coral bells|clump|maple|4|E|purple||panicle|cream|6-7|1.4|1.25|1.6|||shade pot groundcover z4-9
+Heuchera 'Carnival Candy Apple'|Carnival Candy Apple coral bells|clump|maple|4|E|red||panicle|cream|6-7|1.25|1.3|1.6|||shade pot groundcover z4-9
+Heuchera 'Carnival Cinnamon Stick'|Carnival Cinnamon Stick coral bells|clump|maple|4|E|bronze||panicle|pink|6-7|1.2|1.5|1.6|||shade pot groundcover z4-9
+Heuchera 'Carnival Silver Streak'|Carnival Silver Streak coral bells|clump|maple|4|E|silver||panicle|pink|6-7|0.9|1.1|1.5|||shade pot groundcover z4-9
+Heuchera 'Dark Secret'|Dark Secret coral bells|clump|maple|4|E|purple||panicle|cream|6-7|1.4|1.5|1.6|||shade pot groundcover z4-9
+Heuchera 'Georgia Plum'|Georgia Plum coral bells|clump|maple|4|E|purple||panicle|pink|6-7|1|1.25|1.2|||shade pot groundcover z4-9
+Heuchera 'Geisha's Fan'|Geisha's Fan coral bells|clump|maple|4|E|silver||panicle|pink|6-7|1.4|1.1|1.6|||shade pot groundcover z4-9
+Heuchera 'Lemon Chiffon'|Lemon Chiffon coral bells|clump|maple|4|E|lime||panicle|white|6-7|1.25|1.25|1.5|||shade pot groundcover z4-9
+Heuchera 'Lemon Love'|Lemon Love coral bells|clump|maple|4|E|gold||panicle|white|6-7|1.75|2.5|2.5|||shade pot groundcover z4-9
+Heuchera 'Lemon Supreme'|Lemon Supreme coral bells|clump|maple|4|E|lime||panicle|white|6-7|0.95|1.5|1.25|||shade pot groundcover z4-9
+Heuchera 'Magma'|Magma coral bells|clump|maple|4|E|red||panicle|white|6-7|1.4|1.4|1.6|||shade pot groundcover z4-9
+Heuchera 'Mars'|Mars coral bells|clump|maple|4|E|bronze||panicle|cream|6-7|1.2|1.25|1.4|||shade pot groundcover z4-9
+Heuchera 'Midnight Ruffles'|Midnight Ruffles coral bells|clump|maple|4|E|purple||panicle|white|7-8|1.4|2|2.25|||shade pot groundcover z4-9
+Heuchera 'Forever Midnight'|Forever Midnight coral bells|clump|maple|4|E|purple||panicle|pink|6-7|1.25|1.6|1.5|||shade pot groundcover z4-9
+Heuchera 'Peachy Keen'|Peachy Keen coral bells|clump|maple|4|E|gold||panicle|pink|5-8|1.2|1.25|1.4|||shade pot groundcover z4-9
+Heuchera 'Pink Pearls'|Pink Pearls coral bells|clump|maple|4|E|bronze||panicle|pink|5-7|0.9|1|1.1|||shade pot groundcover z4-9
+Heuchera 'Quicksilver'|Quicksilver coral bells|clump|maple|4|E|silver||panicle|pink|5-6|1.25|1.1|1.5|||shade pot groundcover z4-9
+Heuchera 'Splish Splash'|Splish Splash coral bells|clump|maple|4|E|variegated||panicle|pink|5-7|1.1|1.25|1.4|||shade pot groundcover z4-9
+Heuchera 'Sweet Princess'|Sweet Princess coral bells|clump|maple|4|E|purple||panicle|cream|6-7|0.9|1|1.25|||shade pot groundcover z4-9
+Heuchera 'Timeless Night'|Timeless Night coral bells|clump|maple|4|E|purple||panicle|pink|5-8|1.1|1.4|1.5|||shade pot groundcover z4-9
+Heuchera 'Timeless Orange'|Timeless Orange coral bells|clump|maple|4|E|gold||panicle|pink|5-8|1.1|1.25|1.25|||shade pot groundcover z4-9
+Heuchera 'Timeless Glow'|Timeless Glow coral bells|clump|maple|4|E|lime||panicle|pink|5-8|1.1|1.4|1.4|||shade pot groundcover z4-9
+Heuchera 'Sirens Song Dark Night'|Sirens Song Dark Night coral bells|clump|maple|4|E|purple||panicle|rose|5-8|1.25|1.25|1.5|||shade pot groundcover z4-9
+Heuchera 'Sirens Song Orange Delight'|Sirens Song Orange Delight coral bells|clump|maple|4|E|gold||panicle|cream|5-8|1.25|1.25|1.5|||shade pot groundcover z4-9
+Heuchera 'Indian Summer Mulberry'|Indian Summer Mulberry coral bells|clump|maple|4|E|purple||panicle|white|5-8|1.1|1.1|1.25|||shade pot groundcover z4-9
+Heuchera 'Indian Summer Cranberry'|Indian Summer Cranberry coral bells|clump|maple|4|E|red||panicle|cream|5-8|1.1|1.2|1.5|||shade pot groundcover z4-9
+Heuchera 'Northern Exposure Sienna'|Northern Exposure Sienna coral bells|clump|maple|4|E|lime||panicle|green|6-7|1.5|1.75|1.75|||shade pot groundcover z4-9
+Heuchera 'Checkers'|Checkers coral bells|clump|maple|4|E|silver||panicle|white|5-6|1.6|1.4|1.9|||shade pot groundcover z4-9
+Heuchera 'Dark Beauty'|Dark Beauty coral bells|clump|maple|4|E|purple||panicle|pink|6-7|1.1|1.25|1.4|||shade pot groundcover z4-9
+Heuchera 'Crimson Clouds'|Crimson Clouds coral bells|clump|round|2.5|E|green||panicle|red|5-6|1.4|1.1|1.6|||shade pot groundcover z3-8
+Heuchera sanguinea 'Alba'|white coral bells|clump|round|2.5|E|green||panicle|white|5-7|1.4|1|1.6|||shade pot groundcover native-na z3-8
+Heuchera caespitosa|tufted alumroot|clump|round|1|E|green||panicle|pink|5-7|0.6|0.7|0.8|||wall pot native-na z6-9
+Heuchera hirsutissima|shaggy-haired alumroot, Idyllwild rock flower|clump|round|0.9|E|green||panicle|pink|6-7|0.5|0.7|0.75|||wall pot native-na z7-9
+Heuchera parvifolia|littleleaf alumroot, common alumroot|clump|round|1.75|E|green||spike|cream|6-8|1|0.8|1.75|||shade wall pot native-na z4-8
+Heuchera pilosissima|seaside alumroot, hairy alumroot of the coast|clump|round|2.5|E|green||panicle|pink|4-6|1.25|1.25|1.75|||shade pot groundcover native-na z8-10
+× Heucherella 'Copper King'|Copper King foamy bells|clump|maple|4|E|bronze||spike|white|5-6|1.4|1.75|2|||shade pot groundcover z4-9
+× Heucherella 'Fun and Games'|Fun and Games foamy bells|clump|maple|4|E|green||spike|pink|5-6|1.1|1.4|1.4|||shade pot groundcover z4-9
+× Heucherella 'Gold Cascade'|Gold Cascade foamy bells|clump|maple|4|E|gold||spike|white|5-6|0.9|2.5|1.1|||shade pot groundcover z4-9
+× Heucherella 'Pink Frost'|Pink Frost foamy bells|clump|maple|4|E|silver||spike|pink|5-7|1.4|1.4|1.75|||shade pot groundcover z4-9
+× Heucherella 'Pink Gem'|Pink Gem foamy bells|clump|maple|4|E|silver||spike|pink|5-6|1.1|1.25|1.4|||shade pot groundcover z4-9
+× Heucherella 'Pink Revolution'|Pink Revolution foamy bells|clump|maple|4|E|green||spike|pink|4-6|1.1|1.25|1.4|||shade pot groundcover z4-9
+× Heucherella 'Hot Spot'|Hot Spot foamy bells|clump|maple|4|E|lime||spike|pink|5-8|0.95|1.4|1.2|||shade pot groundcover z4-9
+× Heucherella 'Mint Frost'|Mint Frost foamy bells|clump|maple|4|E|silver||spike|white|5-6|1.1|1.4|1.4|||shade pot groundcover z4-9
+Tiarella 'Sylvan Lace'|Sylvan Lace foamflower|clump|lacemaple|3.5|S|green|bronze|spike|white|4-6|0.9|1.4|1.1|||shade groundcover z4-9 native-na
+Tiarella 'Dark Eyes'|Dark Eyes foamflower|clump|maple|3.5|S|green|bronze|spike|pink|4-6|0.9|1.4|1.1|||shade groundcover z4-9 native-na
+Tiarella 'Eco Red Heart'|Eco Red Heart foamflower|clump|maple|3.5|S|green|bronze|spike|pink|4-6|0.9|1.4|1.1|||shade groundcover z4-9 native-na
+Tiarella austrina|southern foamflower, Escarpment foamflower|clump|maple|3.5|S|green|bronze|spike|white|4-6|0.9|1.25|1.25|||shade groundcover z4-9 native-na
+Tiarella nautila|cowee foamflower, mountain clumping foamflower|clump|maple|3.5|S|green|bronze|spike|white|4-6|0.9|1.25|1.25|||shade groundcover z4-9 native-na
+Tiarella stolonifera|running foamflower, stoloniferous foamflower|mat|maple|3.5|S|green|bronze|spike|white|4-6|0.9|2|1.25|||shade groundcover z4-9 native-na
+Epimedium 'After Midnight'|After Midnight barrenwort|clump|heart|3|D|green|red|star|white|4-5|0.7|1|0.9|||shade groundcover z5-8 native-as
+Epimedium 'Alabaster'|Alabaster barrenwort|clump|heart|3|E|green||star|white|4-5|1.1|1.5|1.4|||shade groundcover z5-8 native-as
+Epimedium 'Cranberry Sparkle'|Cranberry Sparkle barrenwort|clump|heart|3|D|green|red|star|magenta|4-5|0.8|1.2|1|||shade groundcover z5-8 native-as
+Epimedium 'Creeping Yellow'|Creeping Yellow barrenwort|clump|heart|3|D|green|yellow|star|yellow|4-5|0.9|2|1.1|||shade groundcover z5-8 native-as
+Epimedium 'Egret'|Egret barrenwort|clump|lance|4|E|green||star|white|4-5|1.2|1.6|1.6|||shade groundcover z5-8 native-as
+Epimedium 'Flame Thrower'|Flame Thrower barrenwort|clump|heart|3.5|E|green||star|mixed|4-5|1.1|2.25|1.4|||shade groundcover z5-8 native-as
+Epimedium 'Hot Lips'|Hot Lips barrenwort|clump|heart|3|E|green||star|pink|4-5|1.4|1.75|1.75|||shade groundcover z5-8 native-as
+Epimedium 'Jean O'Neill'|Jean O'Neill barrenwort|clump|heart|3|D|green|bronze|star|yellow|4-5|0.9|1.4|1.1|||shade groundcover z5-8 native-as
+Epimedium 'King Prawn'|King Prawn barrenwort|clump|lance|4|E|green||star|pink|4-5|1.25|1.75|1.6|||shade groundcover z5-8 native-as
+Epimedium 'Lilac Cascade'|Lilac Cascade barrenwort|clump|heart|3|S|green|bronze|star|lavender|4-5|0.75|1.4|1.1|||shade groundcover z5-8 native-as
+Epimedium 'Making Waves'|Making Waves barrenwort|clump|heart|3.5|D|green||star|pink|4-6|1.1|1.8|1.3|||shade groundcover z5-8 native-as
+Epimedium 'Pretty in Pink'|Pretty in Pink barrenwort|clump|heart|3.5|E|green||star|pink|4-5|1|1.5|1.6|||shade groundcover z5-8 native-as
+Epimedium 'Red Maximum'|Red Maximum barrenwort|clump|heart|3|D|green|bronze|star|red|4-5|1|1.4|1.25|||shade groundcover z5-8 native-as
+Epimedium 'Ruby Tuesday'|Ruby Tuesday barrenwort|clump|heart|3|D|green|bronze|star|crimson|4-5|0.9|1.25|1.2|||shade groundcover z5-8 native-as
+Epimedium 'Royal Purple'|Royal Purple barrenwort|clump|heart|3.5|E|green||star|purple|4-5|1.1|1.5|1.4|||shade groundcover z5-8 native-as
+Epimedium 'Simple Beauty'|Simple Beauty barrenwort|clump|heart|3|E|green||star|white|4-5|0.8|1.75|1.1|||shade groundcover z5-8 native-as
+Epimedium 'Totnes Turbo'|Totnes Turbo barrenwort|clump|heart|4|E|green||star|mixed|4-5|1.2|1.75|1.5|||shade groundcover z5-8 native-as
+Epimedium 'Wildside Ruby'|Wildside Ruby barrenwort|clump|heart|3.5|E|green||star|mixed|4-5|1.2|1.6|1.5|||shade groundcover z5-8 native-as
+Epimedium 'Yachimata Hime'|Yachimata Hime barrenwort|clump|heart|2|D|green|bronze|star|white|4-5|0.5|0.8|0.7|||shade groundcover z5-8 native-as
+Epimedium 'Yokihi'|Yokihi barrenwort|clump|heart|2.5|D|green|bronze|star|mixed|4-5|1|1.4|1.5|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Cranberry'|Cranberry barrenwort|clump|heart|3|D|green|red|star|magenta|4-5|0.9|1.1|1.1|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Circe'|Circe barrenwort|clump|heart|3|D|green|red|star|magenta|4-5|1|1.75|1.1|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'La Rocaille'|La Rocaille barrenwort|clump|heart|3|D|green|red|star|yellow|4-5|0.6|1.1|0.9|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Princess Susan'|Princess Susan barrenwort|clump|heart|3|D|green|red|star|mixed|4-5|1|1.1|1.1|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Saxton's Purple'|Saxton's Purple barrenwort|clump|heart|3|D|green|red|star|purple|4-5|1|1.25|1.25|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Silver Queen'|Silver Queen barrenwort|clump|heart|3|D|green|red|star|white|4-5|1|1.25|1.25|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Sirius'|Sirius barrenwort|clump|heart|3|D|green|red|star|pink|4-5|1.1|1.1|1.3|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Yellow Princess'|Yellow Princess barrenwort|clump|heart|3|D|green|red|star|yellow|4-5|0.85|1.1|1.1|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Spring Wedding'|Spring Wedding barrenwort|clump|heart|3|D|green|red|star|lavender|4-5|0.9|1.1|1.1|||shade groundcover z5-8 native-as
+Epimedium grandiflorum 'Swallowtail'|Swallowtail barrenwort|clump|heart|3|D|green|red|star|lavender|4-5|0.9|1.1|1.1|||shade groundcover z5-8 native-as
+Epimedium sempervirens 'Cherry Hearts'|Cherry Hearts barrenwort|clump|heart|2.75|E|green||star|white|4-5|0.8|1.1|1|||shade groundcover z5-8 native-as
+Epimedium sempervirens 'Vega'|Vega barrenwort|clump|heart|2.75|E|green||star|white|4-5|0.9|1.1|1.1|||shade groundcover z5-8 native-as
+Epimedium sempervirens 'Mars'|Mars barrenwort|clump|heart|2.75|E|green||star|rose|4-5|0.75|1.1|1|||shade groundcover z5-8 native-as
+Epimedium sempervirens 'Creamsicle'|Creamsicle barrenwort|clump|heart|2.75|E|variegated||star|white|4-5|0.8|1.1|1|||shade groundcover z5-8 native-as
+Epimedium sempervirens 'Aurora'|Aurora barrenwort|clump|heart|2.75|E|green||star|lavender|4-5|0.65|1.1|0.8|||shade groundcover z5-8 native-as
+Epimedium sempervirens 'Okuda's White'|Okuda's White barrenwort|clump|heart|2.75|E|green||star|white|4-5|0.75|1.1|1|||shade groundcover z5-8 native-as
+Epimedium davidii 'Life Long'|Life Long barrenwort|clump|heart|2.5|E|green||star|yellow|4-5|1.1|1.4|1.5|||shade groundcover z5-8 native-as
+Epimedium × youngianum 'Azusa'|Azusa barrenwort|clump|heart|2|D|green|red|star|white|4-5|0.7|1|1|||shade groundcover z5-8
+Epimedium × youngianum 'Otome'|Otome barrenwort|clump|heart|2|D|green|red|star|pink|4-5|0.6|0.9|0.85|||shade groundcover z5-8
+Epimedium × youngianum 'Kozakura'|Kozakura barrenwort|clump|heart|2|D|green|red|star|white|4-5|0.8|0.9|1.3|||shade groundcover z5-8
+Epimedium × youngianum 'Baby Doll Pink'|Baby Doll Pink barrenwort|clump|heart|2|D|green|red|star|pink|4-5|0.5|0.9|0.75|||shade groundcover z5-8
+Epimedium × youngianum 'Jenny Wren'|Jenny Wren barrenwort|clump|heart|2|D|green|red|star|pink|4-5|0.6|0.8|1|||shade groundcover z5-8
+Epimedium × youngianum 'Hagoromo'|Hagoromo barrenwort|clump|heart|2|D|green|red|star|white|4-5|0.7|0.9|1|||shade groundcover z5-8
+Epimedium macrosepalum|large-sepalled barrenwort|clump|heart|2.5|E|green||star|purple|4-5|0.7|1.75|0.9|||shade groundcover z6-8 native-as
+Epimedium reticulatum|net-veined barrenwort|clump|heart|2.5|E|green||star|yellow|4-5|0.8|1.1|1|||shade groundcover z6-8 native-as
+Epimedium borealiguizhouense|North Guizhou barrenwort|clump|lance|4|E|dark||star|white|4-5|1.1|1.4|1.5|||shade groundcover z6-8 native-as
+Epimedium qingchengshanense|Qingcheng Shan barrenwort|clump|lance|4|E|dark||star|yellow|4-5|1.1|1.5|1.5|||shade groundcover z6-8 native-as
+Epimedium brevicornu 'Rotundatum'|Rotundatum barrenwort, round-leaved short-horned barrenwort|clump|round|2.25|D|green|yellow|star|white|4-5|1|1.1|1.4|||shade groundcover z5-8 native-as
+Helleborus 'HGC Ice Breaker Prelude'|HGC Ice Breaker Prelude hellebore, Ice Breaker Prelude hellebore|petiole|hand|9|E|dark||cup|white|12-3|1.25|1.75|1.5|||shade toxic pot z5-9
+Helleborus 'Angel Glow'|Angel Glow hellebore|petiole|hand|9|E|dark||cup|pink|1-4|1.25|1.75|1.5|||shade toxic pot z5-9
+Helleborus 'Ice N' Roses Barolo'|Ice N' Roses Barolo hellebore, Barolo hellebore|petiole|hand|9|E|dark||cup|crimson|1-4|1.6|2|1.9|||shade toxic pot z5-9
+Helleborus 'Ice N' Roses Merlot'|Ice N' Roses Merlot hellebore, Merlot hellebore|petiole|hand|9|E|dark||cup|crimson|1-4|1.6|2|1.9|||shade toxic pot z5-9
+Helleborus 'Ice N' Roses Early Red'|Ice N' Roses Early Red hellebore|petiole|hand|9|E|dark||cup|red|12-3|1.5|1.9|1.75|||shade toxic pot z5-9
+Helleborus 'Ice N' Roses Bianco'|Ice N' Roses Bianco hellebore|petiole|hand|9|E|dark||cup|white|12-3|1.5|1.9|1.75|||shade toxic pot z5-9
+Helleborus 'Ice N' Roses Rosado'|Ice N' Roses Rosado hellebore|petiole|hand|9|E|dark||cup|pink|1-4|1.5|1.9|1.75|||shade toxic pot z5-9
+Helleborus 'Briar Rose'|Briar Rose hellebore|petiole|hand|9|E|dark||cup|pink|1-3|1|1.25|1.25|||shade toxic pot z5-9
+Helleborus lividus 'Pink Marble'|Pink Marble hellebore|petiole|three|7|E|silver||cup|pink|1-4|1|1.25|1.25|||shade toxic pot z7-9
+Helleborus × sternii 'Hot Flash'|Hot Flash hellebore|petiole|three|8|E|grey||cup|pink|1-4|1.4|1.6|1.6|||shade toxic z6-9
+Helleborus × ballardiae 'Camelot'|Camelot hellebore|petiole|hand|9|E|dark||cup|cream|12-3|1.1|1.5|1.25|||shade toxic pot z5-9
+Helleborus × ericsmithii 'Pirouette'|Pirouette hellebore|petiole|hand|9|E|dark||cup|pink|1-4|1.25|1.4|1.5|||shade toxic pot z5-9
+Helleborus × ericsmithii 'Ruby Glow'|Ruby Glow hellebore|petiole|hand|9|E|dark||cup|rose|1-4|1.1|1.3|1.4|||shade toxic pot z5-9
+Helleborus × nigercors 'Emma'|Emma hellebore|petiole|hand|9|E|dark||cup|white|1-4|1.2|1.6|1.5|||shade toxic pot z5-9
+Helleborus × nigercors 'Green Corsican'|Green Corsican hellebore|petiole|hand|9|E|dark||cup|green|1-4|1.4|1.75|1.75|||shade toxic pot z5-9
+Helleborus × nigercors 'Honeyhill Joy'|Honeyhill Joy hellebore|petiole|hand|9|E|dark||cup|cream|1-4|1.25|1.75|1.5|||shade toxic pot z5-9
+Helleborus × belcheri 'Pink Ice'|Pink Ice hellebore|petiole|hand|7|E|dark||cup|pink|1-3|0.8|1|1|||shade toxic pot z6-8
+Helleborus × hybridus 'White Lady Spotted'|White Lady Spotted hellebore|petiole|hand|10|E|dark||cup|white|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Double Ellen Pink'|Double Ellen Pink hellebore|petiole|hand|10|E|dark||rose|pink|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Double Ellen White'|Double Ellen White hellebore|petiole|hand|10|E|dark||rose|white|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Double Ellen Red'|Double Ellen Red hellebore|petiole|hand|10|E|dark||rose|crimson|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Harvington Double White'|Harvington Double White hellebore|petiole|hand|10|E|dark||rose|white|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Harvington Double Black'|Harvington Double Black hellebore|petiole|hand|10|E|dark||rose|purple|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Harvington Double Yellow'|Harvington Double Yellow hellebore|petiole|hand|10|E|dark||rose|yellow|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Harvington Double Picotee'|Harvington Double Picotee hellebore|petiole|hand|10|E|dark||rose|white|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Ashwood Garden Hybrids'|Ashwood Garden Hybrids hellebore|petiole|hand|10|E|dark||cup|mixed|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Queen of the Night'|Queen of the Night hellebore|petiole|hand|10|E|dark||cup|purple|2-4|1.5|2|1.75|||shade toxic z4-9
+Helleborus × hybridus 'Mrs Betty Ranicar'|Mrs Betty Ranicar hellebore|petiole|hand|10|E|dark||rose|white|2-4|1.5|2|1.75|||shade toxic z4-9
+Trillium cuneatum 'Eco Silver'|Eco Silver toadshade|petiole|oval|4.5|D|silver||star|crimson|3-5|1|1|1.25|||shade native-na z5-8
+Paris lancifolia|lance-leaved paris|cane|lance|5|D|green||star|green|5-6|2|1.1|3|||shade medicinal native-as z6-8
+Polygonatum odoratum 'Dai Koga'|Dai Koga Solomon's seal|cane|oval|4|D|variegated|gold|bell|white|4-6|1.1|1|1.25|||shade pot native-as z4-8
+Polygonatum odoratum 'Silver Wings'|Silver Wings Solomon's seal|cane|oval|4.5|D|grey|gold|bell|white|4-6|1.75|1.25|2|||shade cutflower native-as z4-8
+Polygonatum verticillatum 'Himalayan Giant'|Himalayan Giant whorled Solomon's seal|cane|linear|5|D|green|gold|bell|white|5-6|4|1.25|5.5|||shade z5-8 native-as
+Polygonatum 'Langthorns Variegated'|Langthorns Variegated Solomon's seal|cane|oval|4|D|variegated|gold|bell|white|4-6|1.25|1.1|1.5|||shade cutflower z4-8
+Maianthemum atropurpureum|purple-black false Solomon's seal|cane|oval|4.5|D|green|yellow|spike|purple|5-6|1.5|0.9|2|||shade native-as z6-8
+Maianthemum flexuosum|Mexican false Solomon's seal|cane|oval|4.5|D|green|yellow|spike|white|5-7|2|1.25|3|||shade native-na z8-10
+Disporum sessile 'Cricket'|Cricket fairy bells|leafy|oval|3|D|striped||bell|cream|4-5|0.6|1.1|0.8|||shade pot z5-8 native-as
+Disporum sessile 'Kinga'|Kinga fairy bells|leafy|oval|3.5|D|striped||bell|cream|4-5|1.1|1.4|1.4|||shade z5-8 native-as
+Disporum cantoniense 'Aureovariegata'|gold-variegated Canton fairy bells|leafy|lance|4.5|S|striped||bell|cream|4-5|2.75|1.75|3.5|||shade z6-9 native-as
+Uvularia sessilifolia 'Variegata'|variegated merrybells|leafy|lance|2.5|D|variegated||bell|cream|4-5|0.7|1|0.9|||shade native-na groundcover z4-8
+Reineckea carnea 'Variegata'|variegated reineckea|clump|strap|11|E|variegated||spike|pink|8-10|0.75|1.25|0.9|||shade groundcover pot native-as z7-9
+Anticlea occidentalis|western featherbells, Stenanthium occidentale|bulb|blade|9|D|green||bell|purple|6-8|1|0.6|1.6|||shade water toxic native-na z4-8
+Anemone ranunculoides 'Pleniflora'|double yellow wood anemone|mat|three|2.5|D|green||rose|yellow|3-5|0.4|1|0.5|||shade groundcover toxic native-eu z4-8
+Coptis aspleniifolia|fern-leaved goldthread, spleenwort-leaved goldthread|clump|cut|4|E|dark||star|white|4-5|0.4|0.8|0.8|||shade medicinal groundcover native-na z5-8
+Coptis occidentalis|Idaho goldthread, western goldthread|clump|three|2.5|E|dark||star|white|4-5|0.4|0.9|0.7|||shade medicinal groundcover native-na z4-7
+Actaea matsumurae 'Elstead'|Elstead bugbane, Elstead Variety, Cimicifuga simplex Elstead|clump|cut|16|D|green||spike|cream|9-10|3.5|2|4.5|||shade cutflower native-as z4-8
+Ranunculus septentrionalis|northern swamp buttercup|clump|three|4|D|green||cup|yellow|4-6|1.25|1.75|2|||shade water toxic native-na z3-8
+Ehrendorferia ochroleuca|white eardrops, yellow-white eardrops, Dicentra ochroleuca|leafy|cut|9|D|grey||bell|white|5-7|4|2|6.5|||z7-10 native-na
+Corydalis bracteata|bracted corydalis|clump|cut|3|D|blue||lip|yellow|4-5|0.6|0.5|0.8|||shade z3-7 native-as
+Corydalis paschei|Pasche's corydalis|clump|cut|2.5|D|blue||spike|pink|3-4|0.4|0.4|0.5|||shade pot z6-8 native-eu
+Corydalis henrikii|Henrik's corydalis|clump|cut|2.5|D|blue||spike|pink|3-4|0.4|0.4|0.5|||shade pot z6-8 native-as
+Corydalis popovii|Popov's corydalis|clump|cut|2.5|D|blue||spike|pink|3-4|0.4|0.5|0.5|||pot z5-7 native-as
+Corydalis ledebouriana|Ledebour's corydalis|clump|cut|2.5|D|blue||spike|purple|3-4|0.5|0.5|0.7|||pot z5-7 native-as
+Corydalis solida 'Purple Bird'|Purple Bird fumewort|clump|cut|3|D|blue||spike|purple|3-4|0.6|0.6|0.7|||shade native-eu z4-8
+Corydalis 'Hillier Porcelain'|Hillier Porcelain Blue|clump|cut|7|S|blue||lip|blue|4-9|1.1|1.25|1.4|||shade pot z5-8
+Chelidonium majus 'Flore Pleno'|double greater celandine|clump|pinnate|8|D|green||rose|yellow|5-8|1.75|1.25|2.25|||shade toxic native-eu z4-8
+Meconopsis 'Mildred'|Mildred blue poppy|clump|lance|9|D|green||cup|blue|5-7|2.75|1.5|3.25|||shade z5-8
+Meconopsis 'Crarae'|Crarae blue poppy|clump|lance|9|D|green||cup|blue|5-7|3|1.5|3.5|||shade z5-8
+Cardiocrinum giganteum var. yunnanense|Yunnan giant lily, dark-stemmed giant lily|leafy|heart|13|D|bronze||trumpet|white|6-7|5.5|2.5|7.5|||shade cutflower native-as z7-9
+Primula glomerata|clustered primula|rosette|spoon|4|D|green||globe|lavender|8-10|0.7|0.5|1|||shade native-as z5-7
+Primula latiloba|broad-lobed primula|rosette|round|2|S|green||star|pink|4-5|0.25|0.5|0.35|||shade pot native-as z6-8
+Primula reptans|creeping Himalayan primula|mat|toothed|0.3|D|green||cup|violet|6-7|0.1|0.5|0.15|||pot native-as z4-6
+Primula reidii var. williamsii|Williams's primula|rosette|spoon|3.5|D|light||bell|blue|5-7|0.4|0.4|0.6|||pot shade native-as z5-7
+Primula rusbyi|Rusby's primrose|rosette|spoon|4|D|green||star|magenta|6-8|0.6|0.6|1|||shade water native-na z5-7
+Primula sikkimensis var. pudibunda|dwarf Himalayan cowslip|rosette|spoon|4|D|green||bell|yellow|6-7|0.8|0.6|1.1|||shade water native-as z4-7
+Primula smithiana|Smith's candelabra primula|rosette|spoon|7|D|green||star|yellow|5-7|1.5|1|2|||shade water native-as z6-8
+Primula watsonii|Watson's grape primula|rosette|spoon|3|D|green||spike|purple|6-7|0.7|0.4|1|||shade native-as z5-7
+Primula capitata 'Noverna Deep Blue'|Noverna Deep Blue primula|rosette|spoon|4.5|S|silver||globe|violet|6-8|0.7|0.7|0.9|||shade pot z4-7
+Primula 'Don Keefe'|Don Keefe polyanthus|rosette|spoon|5|S|green||star|red|3-5|0.6|0.8|0.7|||shade pot z5-8
+Primula 'David Valentine'|David Valentine primrose|rosette|spoon|4.5|S|dark||star|lavender|3-5|0.5|0.7|0.65|||shade pot z5-8
+Primula 'Stella Lilac Vanilla'|Stella Lilac Vanilla polyanthus|rosette|spoon|5|S|green||star|lavender|3-5|0.6|0.75|0.7|||shade pot z5-8
+Primula 'Ravenglass Vermilion'|Ravenglass Vermilion candelabra primula, Inverewe seedling|rosette|spoon|9|D|green||star|red|5-7|1.9|1.25|2.25|||shade water z5-8
+Primula 'Oakleaf Yellow Picotee'|Oakleaf Yellow Picotee primrose|rosette|oak|5|S|green||star|yellow|3-5|0.6|0.75|0.7|||shade pot z5-8
+Primula sieboldii 'Isotaka'|Isotaka sakurasoh|petiole|oak|3.5|D|light||star|white|4-6|0.7|0.8|0.9|||shade pot native-as z4-8
+Primula sieboldii 'Lacy Lady'|Lacy Lady Siebold's primrose|petiole|oak|3.5|D|light||star|pink|4-6|0.7|0.8|0.9|||shade pot native-as z4-8
+Hydrophyllum occidentale|western waterleaf|leafy|pinnate|7|D|green||globe|lavender|4-7|1|1.25|1.75|||shade edible native-na z5-8
+Hydrophyllum fendleri|Fendler's waterleaf|leafy|pinnate|7|D|green||globe|white|5-7|1.5|1.5|2.5|||shade edible native-na z4-8
+Phacelia dubia|small-flowered scorpionweed, Appalachian phacelia|leafy|pinnate|1.5|D|green||cup|lavender|3-5|0.6|0.5|1|||shade native-na z6-9
+Panax pseudoginseng|Himalayan ginseng, pseudoginseng|cane|hand|7|D|green||ball|green|5-7|1.75|1.25|2.5|||shade medicinal native-as z7-9
+Rugelia nudicaulis|Rugel's ragwort, winter well|petiole|oval|6|D|green||daisy|cream|6-8|1|1|1.6|||shade native-na z5-7
+Ainsliaea uniflora|asian forest daisy, okinawa-haguma|rosette|oval|3|E|dark||daisy|white|9-11|0.6|0.7|0.8|||shade pot native-as z7-9
+Smilax biltmoreana|Biltmore carrionflower|leafy|heart|3|D|green|yellow|ball|green|4-6|2|1.5|3|||shade native-na z5-8
+Smilax hugeri|Huger's carrionflower|leafy|heart|3.5|D|green|yellow|ball|green|3-5|1.5|1.25|2|||shade native-na z6-9
+Begonia chitoensis|Chitou begonia, Taiwan begonia|clump|maple|6|D|green||cup|pink|6-10|1.75|1.75|2.5|||shade pot native-as z8-10
+Begonia formosana|Formosa begonia|clump|maple|5.5|S|green||cup|pink|4-9|1.4|1.5|2|||shade pot native-as z8-10
+Begonia silletensis|Sylhet begonia, big-leaf hardy begonia|petiole|round|12|S|green||cup|white|4-6|2.25|2.5|3|||shade pot native-as z8-11
+Begonia panchtharensis|Panchthar begonia|clump|maple|8|D|green||cup|pink|8-10|3|2.5|4|||shade pot native-as z8-10
+Hemiboea strigosa|bristly hemiboea|clump|oval|6|D|dark||trumpet|cream|8-10|1.1|1.4|1.4|||shade native-as z7-9
+Pyrola picta|white-veined wintergreen, whitevein shinleaf|rosette|oval|2|E|variegated||spike|cream|6-8|0.5|0.4|0.8|||shade native-na z4-8
+Pterospora andromedea|woodland pinedrops, giant bird's nest|bulb|none|0.1|D|red||spike|cream|6-8|1.75|0.4|3.5|||native-na z3-8 shade
+Sarcodes sanguinea|snow plant|bulb|none|0.1|D|red||spike|red|5-7|0.7|0.4|1|||native-na z5-8 shade
+Allotropa virgata|candy cane, sugarstick, candystick|bulb|none|0.1|D|pink||spike|white|5-8|0.7|0.2|1.25|||native-na z5-8 shade
+Goodyera similis|dark-leaved jewel orchid, velvet rattlesnake plantain|rosette|oval|1.75|E|purple||spike|pink|8-10|0.4|0.5|0.6|||shade pot native-as z7-9
+Spiranthes lucida|shining ladies' tresses|rosette|lance|3.5|D|green||spike|white|5-7|0.5|0.3|1|||water native-na z4-8
+Calanthe arisanensis|Alishan calanthe|clump|oval|9|E|green||spike|white|1-3|1|1.1|1.4|||shade pot native-as z8-10
+Calanthe brevicornu|short-spurred calanthe|clump|oval|10|S|green||spike|brown|5-6|1.25|1.25|1.75|||shade pot native-as z7-9
+Calanthe hancockii|Hancock's calanthe|clump|oval|13|S|green||spike|brown|4-5|1.6|1.5|2.5|||shade pot native-as z7-9
+Cypripedium segawae|Segawa's lady's slipper, Taiwan yellow lady's slipper|leafy|oval|4.5|D|green||orchid|yellow|3-5|0.8|1|1|||shade pot native-as z5-8
+Cypripedium fasciculatum|clustered lady's slipper, brownie lady's slipper|petiole|oval|3.5|D|green||orchid|brown|4-7|0.4|0.5|0.8|||shade native-na z4-7
+Cypripedium passerinum|sparrow's-egg lady's slipper, Franklin's lady's slipper|leafy|oval|4.5|D|green||orchid|white|6-7|0.8|0.7|1.25|||shade water native-na z2-5
+Cypripedium irapeanum|Mexican lady's slipper, pelican flower|leafy|oval|4.5|D|green||orchid|yellow|6-8|2|1|4|||native-na z8-10
+Cypripedium plectrochilum|ram's-head lady's slipper of China, spurred-lip lady's slipper|leafy|lance|2|D|green||orchid|white|4-6|0.6|0.5|1|||shade pot native-as z5-7
+Cypripedium margaritaceum|pearl-spotted lady's slipper|petiole|round|5|D|dark||orchid|crimson|5-7|0.3|0.8|0.5|||shade pot native-as z5-7
+Cypripedium lichiangense|Lijiang lady's slipper|petiole|round|7|D|dark||orchid|crimson|5-7|0.4|1.1|0.5|||shade pot native-as z5-7
+Cypripedium franchetii|Franchet's lady's slipper|leafy|oval|4.5|D|green||orchid|rose|5-7|1|0.8|1.25|||shade native-as z4-7
+Cypripedium himalaicum|Himalayan lady's slipper|leafy|oval|3.5|D|green||orchid|crimson|6-7|0.7|0.7|1|||shade pot native-as z4-7
+Cypripedium yatabeanum|Yatabe's lady's slipper, kibana-no-atsumori-so|petiole|oval|4|D|striped||orchid|green|6-7|0.6|0.6|0.9|||shade pot native-as z3-6
+Cypripedium shanxiense|Shanxi lady's slipper|leafy|oval|5|D|green||orchid|brown|5-7|1.4|0.9|1.75|||shade native-as z3-7
+Cypripedium × andrewsii|Andrews's lady's slipper|leafy|oval|5|D|green||orchid|cream|5-6|1|0.9|1.4|||shade native-na z3-7
+Cypripedium × columbianum|Columbia lady's slipper|leafy|oval|5|D|green||orchid|cream|5-7|1.25|1|1.75|||shade native-na z4-7
+Epipactis veratrifolia|eastern marsh helleborine, scarce marsh helleborine|leafy|lance|6|D|green||spike|green|5-7|1.75|1.25|3|||water shade pot native-as native-af z7-10
+Platanthera orbiculata|round-leaved orchid, dinner-plate orchid, pad-leaf orchid|petiole|round|6|D|dark||spike|white|6-8|1.1|0.9|1.9|||shade native-na z3-7
+Corallorhiza maculata|spotted coralroot, summer coralroot|bulb|none|0.1|D|red||spike|white|6-8|1|0.4|1.75|||shade native-na z3-8
+Corallorhiza odontorhiza|autumn coralroot|bulb|none|0.1|D|bronze||spike|white|8-10|0.4|0.2|0.7|||shade native-na z4-9
+Corallorhiza wisteriana|spring coralroot, Wister's coralroot|bulb|none|0.1|D|bronze||spike|white|3-5|0.8|0.3|1.4|||shade native-na z4-9
+Isotria verticillata|large whorled pogonia, purple five-leaf orchid|cane|oval|3|D|green||orchid|green|4-6|0.8|0.5|1.1|||shade native-na z5-8
+Isotria medeoloides|small whorled pogonia|cane|oval|2.5|D|grey||orchid|green|5-6|0.5|0.4|0.8|||shade native-na z4-8
+Cephalanthera austiniae|phantom orchid, snow orchid|bulb|none|0.1|D|light||spike|white|5-7|1|0.3|1.75|||shade native-na z6-8
+Erythronium elegans|elegant fawn lily, Coast Range fawn lily|bulb|lance|6|D|green||lily|white|5-6|0.7|0.5|1|||shade native-na z5-8
+Erythronium klamathense|Klamath fawn lily|bulb|lance|5|D|green||lily|white|4-6|0.5|0.4|0.7|||shade native-na z5-7
+Erythronium propullans|Minnesota dwarf trout lily, dwarf trout lily|bulb|lance|3.5|D|bronze||lily|pink|4-5|0.3|0.3|0.5|||shade native-na z4-6
+Erythronium quinaultense|Quinault fawn lily|bulb|lance|6|D|green||lily|pink|4-5|0.7|0.5|1|||shade native-na z5-8
+Erythronium idahoense|Idaho fawn lily|bulb|lance|6|D|green||lily|white|4-5|0.7|0.5|1|||shade native-na z4-7
+Asimitellaria japonica|Japanese mitrewort, charumeru-so, Mitella japonica|petiole|heart|2.5|E|green||spike|green|4-5|0.7|0.8|1.1|||shade groundcover native-as z6-8
+Asimitellaria stylosa|Taki mitrewort, Mitella stylosa|petiole|heart|2.5|E|bronze||spike|green|4-5|0.7|0.8|1|||shade groundcover native-as z6-8
+Brewerimitella ovalis|coastal mitrewort, oval-leaved mitrewort|petiole|heart|2|E|green||spike|green|3-5|0.5|0.7|0.9|||shade groundcover native-na z6-8
+Saxifraga bronchialis|yellow-dot saxifrage, matted saxifrage|cushion|needle|0.4|E|green||star|white|6-8|0.3|0.8|0.6|||roof wall pot native-na native-as z3-6
+Micranthes mertensiana|wood saxifrage, Mertens's saxifrage|petiole|round|3|D|green||panicle|white|4-7|0.8|0.7|1.25|||shade water native-na z5-8
+Micranthes nelsoniana|heart-leaved saxifrage, Nelson's saxifrage|petiole|round|2.5|D|green||panicle|white|6-8|0.7|0.6|1.1|||shade water native-na native-as z2-6
+Micranthes fusca|brown saxifrage|petiole|round|3|D|green||panicle|purple|7-9|0.7|0.7|1.2|||shade water native-as z5-7
+Viola flettii|Olympic violet, Flett's violet|clump|heart|1.1|D|purple||pea|violet|6-8|0.25|0.4|0.4|||wall pot native-na z4-7
+Viola orbiculata|darkwoods violet, western round-leaved violet|mat|round|1.25|S|green||pea|yellow|5-7|0.15|0.5|0.25|||shade groundcover native-na z4-7
+Viola howellii|Howell's violet|clump|heart|1.5|D|green||pea|lavender|4-6|0.3|0.5|0.5|||shade native-na z7-9
+Viola odorata 'Reine de Neiges'|Reine de Neiges sweet violet, Reine des Neiges|mat|heart|1.75|S|green||pea|white|2-4|0.4|1|0.5|||shade groundcover edible z5-8
+Viola odorata 'Rosina'|Rosina sweet violet|mat|heart|1.75|S|green||pea|pink|2-4|0.4|1|0.5|||shade groundcover edible z5-8
+Pilea matsudae|Matsuda's pilea|mat|oval|1.5|E|silver||head|cream|3-6|0.4|1|0.5|||shade pot indoor groundcover native-as z8-11
+Elatostema rugosum|parataniwha, New Zealand begonia|mat|toothed|7|E|bronze||head|green|9-11|1.6|3|3|||shade water groundcover native-au z9-11
+Oxalis grandis|great yellow wood sorrel, giant wood sorrel|leafy|three|1.5|D|green||cup|yellow|5-7|1.5|1|2.5|||shade edible native-na z5-8
+Oxalis suksdorfii|western yellow oxalis, Suksdorf's wood sorrel|mat|three|0.9|D|green||cup|yellow|5-8|0.3|1|0.5|||shade groundcover edible native-na z7-9
+Oxalis trilliifolia|trillium-leaved wood sorrel, great oxalis|petiole|three|2.5|D|green||cup|white|5-8|0.7|0.8|0.9|||shade groundcover edible native-na z5-8
+Oxalis obtriangulata|triangular wood sorrel, o-yama-katabami|petiole|three|2.5|D|green||cup|white|4-5|0.6|0.6|0.7|||shade native-as z4-7
+Oxalis oregana 'Evergreen'|evergreen redwood sorrel, Select Pink redwood sorrel|mat|three|2|E|dark||cup|pink|4-9|0.6|2|0.75|||shade groundcover edible native-na z7-9
+Cyclamen × saundersiae|Saunders's cyclamen|petiole|heart|2|D|variegated||star|pink|2-4|0.3|0.5|0.4|||shade pot toxic z7-9
+Ophiopogon longifolius|long-leaved mondo grass|clump|blade|20|E|dark||bell|white|6-8|1.5|1.75|1.75|||shade groundcover native-as z8-10
+Petrosedum rupestre 'Prima Angelina'|Prima Angelina stonecrop, compact Angelina sedum|mat|needle|0.5|E|gold||star|yellow|6-7|0.3|1|0.4|||roof groundcover pot z5-9
+Petrosedum rupestre 'Elegans'|Elegans stonecrop, Sedum reflexum Elegans|mat|needle|0.5|E|blue||star|yellow|6-7|0.4|1.25|0.6|||roof groundcover pot z5-9 native-eu
+Petrosedum rupestre 'Green Spruce'|Green Spruce stonecrop|mat|needle|0.6|E|green||star|yellow|6-7|0.5|1.5|0.7|||roof groundcover z4-9 native-eu
+Petrosedum ochroleucum 'Red Wiggle'|Red Wiggle stonecrop|mat|needle|0.4|E|red||star|yellow|6-7|0.3|1.25|0.5|||roof groundcover z5-9
+Petrosedum forsterianum 'Oracle'|Oracle stonecrop, Sedum Oracle|mat|needle|0.5|E|grey||star|yellow|6-7|0.4|1.25|0.6|||roof groundcover z5-9 native-eu
+Sedum acre 'Elegans'|Elegans goldmoss stonecrop, silver-tipped wall pepper|mat|thick|0.15|E|variegated||star|yellow|5-7|0.15|1|0.2|||roof groundcover wall z4-9 native-eu
+Sedum acre 'Yellow Queen'|Yellow Queen goldmoss stonecrop|mat|thick|0.15|E|lime||star|yellow|5-7|0.15|1|0.2|||roof groundcover wall z4-9 native-eu
+Sedum sexangulare 'Weisse Tatra'|Weisse Tatra stonecrop, White Tatra tasteless stonecrop|mat|thick|0.2|E|green||star|yellow|6-7|0.25|1.25|0.35|||roof groundcover z4-9 native-eu
+Sedum sexangulare 'Golddigger'|Golddigger tasteless stonecrop|mat|thick|0.2|E|lime||star|yellow|6-7|0.2|1|0.3|||roof groundcover z4-9
+Sedum sexangulare 'Red Hill'|Red Hill tasteless stonecrop|mat|thick|0.2|E|bronze||star|yellow|6-7|0.25|1.25|0.35|||roof groundcover z4-9
+Sedum album 'Chubby Fingers'|Chubby Fingers white stonecrop|mat|thick|0.4|E|green||star|white|6-7|0.25|1|0.3|||roof groundcover z4-9
+Sedum album 'Red Ice'|Red Ice white stonecrop|mat|thick|0.35|E|green||star|white|6-7|0.25|1|0.3|||roof groundcover z4-9
+Sedum album 'Green Ice'|Green Ice white stonecrop|mat|thick|0.35|E|light||star|white|6-7|0.25|1|0.3|||roof groundcover z4-9
+Sedum album 'Orange Ice'|Orange Ice white stonecrop|mat|thick|0.35|E|green||star|white|6-7|0.25|1|0.3|||roof groundcover z4-9
+Sedum album 'Twickel Purple'|Twickel Purple white stonecrop|mat|thick|0.35|E|purple||star|white|6-7|0.25|1|0.3|||roof groundcover z4-9
+Sedum album 'Laconicum'|Laconicum white stonecrop|mat|thick|0.4|E|green||star|white|6-7|0.3|1.25|0.4|||roof groundcover z4-9 native-eu
+Sedum anglicum 'Love's Triangle'|Love's Triangle English stonecrop|mat|thick|0.15|E|blue||star|white|6-7|0.15|0.7|0.2|||roof pot z5-9
+Sedum emarginatum 'Eco Mt. Emei'|Eco Mt. Emei stonecrop, Eco-Mt Emei|mat|spoon|0.6|E|green||star|yellow|5-7|0.2|1.25|0.3|||shade groundcover roof native-as z6-9
+Sedum lineare 'Sea Urchin'|Sea Urchin stonecrop|mat|needle|0.7|E|variegated||star|yellow|5-6|0.3|1|0.4|||roof pot groundcover z6-10
+Sedum lydium 'Glaucum'|blue Lydian stonecrop|mat|thick|0.2|E|blue||star|white|6-7|0.2|0.8|0.25|||roof groundcover z5-9
+Sedum mexicanum 'Gold Mound'|Gold Mound stonecrop|mound|needle|0.7|E|lime||star|yellow|3-7|0.6|1.25|0.8|||pot groundcover z8-11
+Sedum ternatum 'White Waters'|White Waters woodland stonecrop|mat|spoon|0.7|E|blue||star|white|4-5|0.35|1.25|0.5|||shade groundcover native-na z4-8
+Sedum ternatum 'Alice Evans'|Alice Evans woodland stonecrop|mat|spoon|0.6|E|green||star|white|4-5|0.3|1|0.4|||shade groundcover native-na z4-8
+Sedum glaucophyllum 'Red Frost'|Red Frost cliff stonecrop|mat|spoon|0.5|E|blue||star|white|5-6|0.25|0.9|0.35|||shade roof groundcover native-na z4-8
+Sedum glaucophyllum 'Silver Frost'|Silver Frost cliff stonecrop|mat|spoon|0.5|E|silver||star|white|5-6|0.25|0.9|0.35|||shade roof groundcover native-na z4-8
+Sedum stefco|Stefco stonecrop, Stephen's stonecrop|mat|thick|0.2|E|red||star|white|6-7|0.2|1|0.3|||roof groundcover z4-8 native-eu
+Sedum hultenii|Hulten's stonecrop|mat|thick|1|E|light||star|yellow|11-3|0.6|1.25|0.8|||pot groundcover z9-11 native-na
+Sedum tuberiferum|tuberous stonecrop|mat|thick|0.25|E|green||star|yellow|6-7|0.2|0.8|0.3|||roof wall z5-8 native-eu
+Sedum trullipetalum|trowel-petalled stonecrop|cushion|thick|0.25|E|green||star|yellow|8-9|0.15|0.4|0.25|||roof wall pot z6-8 native-as
+Hylotelephium cauticola 'Coca-Cola'|Coca-Cola stonecrop, Sedum Coca-Cola|trail|round|0.9|D|purple||flat|rose|8-10|0.4|1.25|0.5|||roof wall pot groundcover z4-9
+Hylotelephium 'Lime Twister'|SunSparkler Lime Twister stonecrop|mat|round|0.9|D|variegated||flat|pink|8-9|0.4|1.4|0.5|||roof wall pot groundcover z4-9
+Hylotelephium ewersii 'Rosenteppich'|Rosenteppich stonecrop|trail|round|0.7|D|blue||flat|rose|7-9|0.35|1.25|0.5|||roof wall groundcover z4-8
+Hylotelephium ewersii 'Homophyllum'|dwarf Ewers stonecrop, Sedum ewersii var. homophyllum|trail|round|0.5|D|blue||flat|pink|7-9|0.2|0.8|0.3|||roof wall pot z4-8
+Hylotelephium ussuriense 'Turkish Delight'|Turkish Delight stonecrop|mound|round|1.25|D|purple||flat|crimson|8-9|0.8|1.25|1|||roof wall pot z4-9
+Phedimus kamtschaticus 'Tekaridake'|Tekaridake Kamchatka stonecrop, Takahira Dake stonecrop|clump|spoon|1.1|D|green|bronze|star|yellow|6-8|0.6|1|0.75|||roof groundcover z3-8 native-as
+Phedimus middendorffianus 'Striatum'|Striatum Middendorff stonecrop|clump|linear|0.9|D|bronze|red|star|yellow|6-7|0.4|0.9|0.5|||roof groundcover z3-8 native-as
+Phedimus middendorffianus 'Diffusus'|Diffusus Middendorff stonecrop|clump|linear|0.9|D|green|red|star|yellow|6-7|0.5|1.1|0.6|||roof groundcover z3-8 native-as
+Phedimus selskianus 'Goldilocks'|Goldilocks stonecrop, Sedum selskianum Goldilocks|clump|spoon|1.1|D|green|bronze|star|yellow|6-9|0.5|1.25|0.75|||roof groundcover z3-8 native-as
+Sempervivum 'Amanda'|Amanda hens and chicks|rosette|thick|1.5|E|green||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Big Blue'|Big Blue hens and chicks|rosette|thick|2|E|blue||star|pink|6-7|0.3|0.9|0.35|slow||roof wall pot z4-9
+Sempervivum 'Boromir'|Boromir hens and chicks|rosette|thick|1.25|E|green||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Climax'|Climax hens and chicks|rosette|thick|1.75|E|red||star|pink|6-7|0.3|0.8|0.35|slow||roof wall pot z4-9
+Sempervivum 'Cobweb Buttons'|Cobweb Buttons hens and chicks|rosette|thick|0.5|E|silver||star|pink|6-7|0.3|0.4|0.35|slow||roof wall pot z4-9
+Sempervivum 'Corona'|Corona hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Crimson Velvet'|Crimson Velvet hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Dallas'|Dallas hens and chicks|rosette|thick|1.5|E|pink||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Dea'|Dea hens and chicks|rosette|thick|1.25|E|green||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Emerald Empress'|Emerald Empress hens and chicks|rosette|thick|1.75|E|green||star|pink|6-7|0.3|0.8|0.35|slow||roof wall pot z4-9
+Sempervivum 'Forest Frost'|Forest Frost hens and chicks|rosette|thick|1|E|green||star|pink|6-7|0.3|0.5|0.35|slow||roof wall pot z4-9
+Sempervivum 'Fuego'|Fuego hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Granat'|Granat hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Green Ice'|Green Ice hens and chicks|rosette|thick|1.25|E|green||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Hey Hey'|Hey Hey hens and chicks|rosette|thick|1|E|red||star|pink|6-7|0.3|0.5|0.35|slow||roof wall pot z4-9
+Sempervivum 'Irazu'|Irazu hens and chicks|rosette|thick|1.75|E|silver||star|pink|6-7|0.3|0.8|0.35|slow||roof wall pot z4-9
+Sempervivum 'Lively Bug'|Lively Bug hens and chicks|rosette|thick|0.7|E|green||star|pink|6-7|0.3|0.4|0.35|slow||roof wall pot z4-9
+Sempervivum 'Maroon Queen'|Maroon Queen hens and chicks|rosette|thick|1.5|E|purple||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Mona Lisa'|Mona Lisa hens and chicks|rosette|thick|1.5|E|green||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Mulberry Wine'|Mulberry Wine hens and chicks|rosette|thick|1.75|E|silver||star|pink|6-7|0.3|0.8|0.35|slow||roof wall pot z4-9
+Sempervivum 'Red Heart'|Red Heart hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Rojin'|Rojin hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum 'Spring Mist'|Spring Mist hens and chicks|rosette|thick|1|E|light||star|pink|6-7|0.3|0.5|0.35|slow||roof wall pot z4-9
+Sempervivum 'Unicorn'|Unicorn hens and chicks|rosette|thick|1.25|E|green||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Coral Red'|Coral Red hens and chicks|rosette|thick|1.25|E|red||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Ashes of Roses'|Ashes of Roses hens and chicks|rosette|thick|1|E|grey||star|pink|6-7|0.3|0.5|0.35|slow||roof wall pot z4-9
+Sempervivum 'Butterscotch Baby'|Butterscotch Baby hens and chicks|rosette|thick|1|E|gold||star|pink|6-7|0.3|0.5|0.35|slow||roof wall pot z4-9
+Sempervivum 'Plum Fuzzy'|Plum Fuzzy hens and chicks|rosette|thick|1.25|E|purple||star|pink|6-7|0.3|0.6|0.35|slow||roof wall pot z4-9
+Sempervivum 'Watermelon Ripple'|Watermelon Ripple hens and chicks|rosette|thick|1.5|E|red||star|pink|6-7|0.3|0.7|0.35|slow||roof wall pot z4-9
+Sempervivum heuffelii 'Gold Bug'|Gold Bug heuffelii houseleek|rosette|thick|1.5|E|gold||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Cherry Glow'|Cherry Glow heuffelii houseleek|rosette|thick|1.5|E|red||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Sun King'|Sun King heuffelii houseleek|rosette|thick|1.5|E|gold||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Orion'|Orion heuffelii houseleek|rosette|thick|1.5|E|purple||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Purple Haze'|Purple Haze heuffelii houseleek|rosette|thick|1.5|E|purple||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Mystique'|Mystique heuffelii houseleek|rosette|thick|1.5|E|red||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Torrid Zone'|Torrid Zone heuffelii houseleek|rosette|thick|1.5|E|red||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Tuxedo'|Tuxedo heuffelii houseleek|rosette|thick|1.5|E|dark||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum heuffelii 'Giuseppi Spiny'|Giuseppi Spiny heuffelii houseleek|rosette|thick|1.5|E|blue||bell|yellow|6-8|0.3|0.6|0.35|slow||roof wall pot z5-8
+Sempervivum arachnoideum 'Stansfieldii'|Stansfieldii cobweb houseleek|rosette|thick|0.7|E|red||star|pink|6-7|0.25|0.5|0.3|slow||roof wall pot z4-8
+Sempervivum × funckii|Funck's houseleek|rosette|thick|0.7|E|green||star|rose|6-7|0.25|0.7|0.35|slow||roof wall pot native-eu z4-8
+Sempervivum minus|lesser houseleek|rosette|thick|0.4|E|green||star|yellow|6-7|0.15|0.4|0.25|slow||roof wall pot native-as z5-8
+Sempervivum borissovae|Borissova's houseleek|rosette|thick|0.7|E|bronze||star|rose|6-7|0.2|0.5|0.35|slow||roof wall pot native-as z5-8
+Sempervivum balcanicum|Balkan houseleek|rosette|thick|0.8|E|green||star|rose|6-8|0.25|0.5|0.4|slow||roof wall pot native-eu z5-8
+Sempervivum armenum|Armenian houseleek|rosette|thick|1.25|E|blue||star|yellow|7-8|0.3|0.6|0.5|slow||roof wall pot native-as z5-8
+Sempervivum sosnowskyi|Sosnowsky's houseleek|rosette|thick|2.25|E|green||star|yellow|7-8|0.4|0.8|0.7|slow||roof wall pot native-as z5-8
+Delosperma 'Red Mountain Flame'|Red Mountain Flame ice plant|mat|thick|1|E|green||daisy|red|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Granita Raspberry'|Granita Raspberry ice plant|mat|thick|1|E|green||daisy|magenta|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Granita Orange'|Granita Orange ice plant|mat|thick|1|E|green||daisy|orange|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Delmara Pink'|Delmara Pink ice plant|mat|thick|1|E|green||daisy|pink|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Delmara Red'|Delmara Red ice plant|mat|thick|1|E|green||daisy|red|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Delmara Yellow'|Delmara Yellow ice plant|mat|thick|1|E|green||daisy|yellow|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Delmara Orange'|Delmara Orange ice plant|mat|thick|1|E|green||daisy|orange|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Delmara Fuchsia'|Delmara Fuchsia ice plant|mat|thick|1|E|green||daisy|magenta|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Wheels of Wonder Violet Wonder'|Wheels of Wonder Violet Wonder ice plant|mat|thick|1|E|green||daisy|purple|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma 'Orange Crush'|Orange Crush ice plant|mat|thick|1|E|green||daisy|orange|5-9|0.3|1.25|0.35|fast||groundcover roof z5-9
+Delosperma obtusum|blunt-leaved ice plant|mat|thick|0.6|E|green||daisy|magenta|5-9|0.15|1|0.25|fast||groundcover roof z6-9 native-af
+Delosperma herbeum|white highveld ice plant|mat|thick|1|E|green||daisy|white|5-9|0.3|1.25|0.5|||groundcover roof z7-10 native-af
+Ruschia putterillii|Putterill's ruschia, dwarf ruschia|mat|thick|0.4|E|blue||daisy|pink|4-6|0.2|1.25|0.3|||groundcover roof wall z6-9 native-af
+Phemeranthus 'Zoe'|Zoe fameflower, Zoe rock pink|cushion|needle|0.7|D|green||star|rose|6-8|0.4|0.5|0.5|||roof pot wall z5-9
+Phemeranthus brevicaulis|Talinum brevicaule|cushion|needle|0.6|D|grey||star|rose|5-8|0.15|0.35|0.2|||roof pot wall native-na z6-9
+Allium senescens 'Glaucum'|blue curly chives, German garlic Glaucum|clump|strap|7|D|blue||globe|lavender|8-9|0.7|0.8|0.9|||cutflower groundcover roof z4-8
+Antennaria alpina|alpine catsfoot|mat|spoon|0.5|E|silver||head|white|6-8|0.2|0.8|0.4|||roof groundcover wall native-eu native-na z2-6
+Cerastium alpinum var. lanatum|edelweiss mouse-ear|mat|oval|0.5|E|silver||star|white|5-7|0.2|0.8|0.3|||wall pot roof native-eu z3-6
+Paronychia pulvinata|Rocky Mountain nailwort, cushion whitlow-wort|cushion|thick|0.2|E|green||flat|green|6-8|0.08|0.5|0.1|slow||wall pot roof native-na z3-6
+Herniaria alpina|alpine rupturewort|mat|oval|0.2|S|green||head|green|7-9|0.08|0.8|0.1|||wall roof groundcover native-eu z4-7
+Arenaria 'Wallowa Mountains'|Wallowa Mountains moss sandwort, desert moss sandwort|cushion|needle|0.2|E|green|||||0.1|0.8|0.15|slow||lawn groundcover wall roof z4-8
+Eremogone kingii|King's sandwort|cushion|needle|0.7|E|green||star|white|6-8|0.4|0.6|0.7|||wall roof native-na z4-7
+Sibbaldia cuneata|Himalayan sibbaldia, five-finger cinquefoil|mat|three|0.6|S|dark|red|star|yellow|6-8|0.2|0.8|0.3|||groundcover wall roof native-as z4-7
+Sibbaldia tridentata 'Minima'|Minima three-toothed cinquefoil, dwarf Potentilla tridentata|mat|three|0.7|E|dark||star|white|5-7|0.25|1.25|0.35|||groundcover roof wall native-na z2-8
+Azorella filamentosa|Magellan azorella, narrow azorella|cushion|three|0.5|E|green||star|yellow|11-2|0.15|1|0.25|slow||wall roof native-sa z6-8
+Coprosma atropurpurea|purple-fruited coprosma|mat|oval|0.25|E|dark||bell|green|10-12|0.12|2|0.2|medium||groundcover wall native-au z7-9
+Cotula lineariloba|narrow-lobed cotula, big yellow buttons, Cotula lineariloba Big Yellow Moon|mat|feathery|1.25|E|silver||head|yellow|5-7|0.3|1.25|0.4|||groundcover wall pot native-af z6-9
+Leptinella serrulata|dryland button daisy, saw-leaved leptinella|mat|feathery|1|E|grey||head|yellow|5-7|0.1|1.25|0.15|||groundcover native-au z7-9
+Leptinella 'County Park'|County Park leptinella, County Park cotula|mat|feathery|0.8|E|bronze||head|yellow|5-7|0.1|1|0.12|||groundcover lawn wall z6-9
+Acaena anserinifolia|piripiri, bidibid, hutiwai|mat|pinnate|2.5|E|green||globe|green|6-8|0.3|3|0.5|||groundcover native-au z6-9
+Acaena ovalifolia|two-spined acaena, cadillo|mat|pinnate|3|E|green||globe|red|6-8|0.4|3|0.6|||groundcover native-sa z6-9
+Acaena sericea|silky acaena|mat|pinnate|2.5|E|silver||globe|green|5-7|0.4|1.5|0.6|||groundcover roof native-sa z6-8
+Acaena pinnatifida|cut-leaved acaena, Argentinian biddy-biddy|clump|pinnate|4|E|green||spike|green|5-7|0.7|1|1.25|||groundcover roof native-sa native-na z7-9
+Ajuga reptans 'Golden Glow'|Golden Glow bugleweed, Golden Glow ajuga|mat|spoon|2.25|E|striped||spike|blue|4-6|0.5|1.25|0.6|fast||shade groundcover z4-9
+Ajuga reptans 'Party Colors'|Party Colors bugleweed, Party Colors ajuga|mat|spoon|2.25|E|variegated||spike|blue|4-6|0.5|1.25|0.6|fast||shade groundcover z4-9
+Ajuga taiwanensis|Taiwan bugle|mat|spoon|3|S|green||spike|white|4-6|0.4|1|0.5|||shade groundcover native-as z7-10
+Lamium galeobdolon 'Jade Frost'|Jade Frost yellow archangel|mat|toothed|1.5|E|silver||lip|yellow|5-6|0.6|1.25|0.8|||shade groundcover z4-8
+Lamium garganicum 'Golden Carpet'|Golden Carpet Gargano dead-nettle|mat|toothed|1.25|S|striped||lip|pink|5-6|0.4|1.5|0.5|||shade groundcover z6-8
+Pachysandra terminalis 'Cutleaf'|Cutleaf pachysandra, cut-leaved Japanese spurge|mat|oak|3|E|green||spike|white|3-5|0.6|1.4|0.7|||shade groundcover native-as z4-8
+Pachysandra terminalis 'Compacta'|compact pachysandra|mat|toothed|2|E|dark||spike|white|3-5|0.4|1.25|0.5|||shade groundcover native-as z4-8
+Pachysandra axillaris subsp. stylosa|glossy pachysandra, Pachysandra stylosa|mat|toothed|3.5|E|dark||spike|white|2-4|0.9|2|1.2|||shade groundcover native-as z6-9
+Vinca minor 'Honeydew'|Honeydew lesser periwinkle|mat|oval|1.25|E|gold||star|lavender|3-5|0.35|2|0.45|medium||groundcover shade toxic z4-9
+Vinca difformis 'Jenny Pym'|Jenny Pym periwinkle|mat|oval|2|E|green||star|pink|10-4|0.8|3|1.25|medium||groundcover shade toxic pot z8-9
+Gaultheria procumbens 'Cherry Berries'|Cherry Berries wintergreen|mat|oval|1.25|E|dark||bell|white|6-7|0.4|1|0.5|slow|brown|shade groundcover pot edible z3-8 native-na
+Ourisia 'Loch Ewe'|Loch Ewe ourisia|mat|round|2|E|green||bell|pink|5-7|0.6|1.25|0.8|||shade groundcover z6-8
+Ourisia 'Snowflake'|Snowflake ourisia|mat|oval|1.5|E|dark||bell|white|5-7|0.35|1|0.5|||shade groundcover pot z6-8
+Veronica petraea 'Madame Mercier'|Madame Mercier speedwell|mat|toothed|0.7|S|green||star|lavender|4-6|0.25|1.5|0.35|||groundcover wall roof z5-8
+Veronica montana 'Corinne Tremaine'|Corinne Tremaine wood speedwell, variegated wood speedwell|mat|toothed|0.8|E|variegated||star|lavender|4-6|0.25|1.5|0.35|||shade groundcover pot z5-8
+Dichondra sericea|silky dichondra, silverleaf ponysfoot|mat|round|0.6|E|silver|||||0.15|2|0.2|||groundcover lawn native-sa native-na z8-11
+Frankenia thymifolia|thyme-leaved sea heath|mat|scale|0.15|E|grey||star|pink|5-7|0.2|1.25|0.3|||groundcover wall roof native-eu z7-10
+Thymus sibthorpii|Sibthorp's thyme|mat|linear|0.5|E|green||ball|pink|5-7|0.3|1|0.5|||groundcover roof wall herb native-eu z5-8
+Thymus alpestris|alpine meadow thyme|mat|oval|0.4|E|green||ball|purple|6-8|0.25|1.25|0.4|||groundcover roof wall herb native-eu z4-7
+Thymus cilicicus|Cilician thyme|cushion|needle|0.4|E|green||ball|pink|6-7|0.4|0.8|0.5|||wall roof pot herb native-as z6-9
+Asarum hatsushimae|Hatsushima's wild ginger|petiole|heart|4|E|striped||bell|brown|3-5|0.5|0.8|0.6|||shade pot native-as z7-9
+Asarum heterophyllum|variable-leaved wild ginger|petiole|heart|3|E|variegated||bell|brown|2-4|0.4|0.8|0.5|||shade groundcover native-as z6-9
+Asarum lewisii|Lewis's heartleaf, Hexastylis lewisii|petiole|heart|2.75|E|variegated||bell|brown|3-5|0.4|0.7|0.5|||shade groundcover native-na z6-8
+Asarum rhombiformis|North Fork heartleaf, French Broad heartleaf, Hexastylis rhombiformis|petiole|heart|2.5|E|dark||bell|brown|3-5|0.4|0.8|0.5|||shade groundcover native-na z6-8
+Asarum epigynum 'Silver Web'|Silver Web wild ginger|petiole|heart|3|E|variegated||bell|brown|3-5|0.35|0.8|0.4|||shade pot native-as z7-9
+Asarum minus 'Eco Decor'|Eco Decor heartleaf|petiole|heart|2.5|E|variegated||bell|brown|3-5|0.4|0.8|0.5|||shade groundcover native-na z5-8
+Asarum shuttleworthii 'Carolina Silver'|Carolina Silver heartleaf|petiole|heart|3|E|silver||bell|brown|5-7|0.45|1.1|0.5|||shade groundcover native-na z5-8
+Asarum arifolium 'Beaver Creek'|Beaver Creek arrow-leaf ginger|petiole|arrow|4|E|variegated||bell|brown|3-5|0.6|1|0.7|||shade groundcover native-na z5-9
+Asarum caudatum 'Album'|white-flowered western wild ginger|petiole|heart|4|E|green||bell|white|4-6|0.5|1.75|0.6|||shade groundcover native-na z5-9
+Asarum ichangense 'Ichang Lace'|Ichang Lace wild ginger|petiole|heart|3|E|variegated||bell|brown|3-5|0.4|0.8|0.5|||shade pot native-as z6-9
+Asarum nobilissimum 'Crown Jewel'|Crown Jewel wild ginger|petiole|heart|7|E|variegated||bell|purple|2-4|0.8|1.4|1|||shade pot native-as z7-9
+Aspidistra elatior 'Sekko Kan'|Sekko Kan cast iron plant|petiole|lance|20|E|variegated||star|purple|1-4|2|2|2.5|||shade indoor pot native-as z7-11
+Aspidistra elatior 'Stars and Stripes'|Stars and Stripes cast iron plant|petiole|lance|18|E|striped||star|purple|1-4|1.75|2|2.25|||shade indoor pot native-as z7-11
+Aspidistra elatior 'Goldfeather'|Goldfeather cast iron plant|petiole|lance|20|E|striped||star|purple|1-4|2|2|2.5|||shade indoor pot native-as z7-11
+Aspidistra elatior 'Fuji-no-mine'|Fuji-no-mine cast iron plant|petiole|lance|18|E|striped||star|purple|1-4|1.75|2|2.25|||shade indoor pot native-as z7-11
+Aspidistra elatior 'Big Bang'|Big Bang cast iron plant|petiole|lance|20|E|striped||star|purple|1-4|2|2|2.5|||shade indoor pot native-as z7-11
+Aspidistra fungilliformis 'China Star'|China Star cast iron plant|petiole|lance|14|E|striped||star|purple|1-4|1.25|1.5|1.5|||shade indoor pot native-as z8-11
+Aspidistra guangxiensis 'Stretch Marks'|Stretch Marks cast iron plant|petiole|lance|12|E|striped||star|purple|1-4|1.1|1.25|1.5|||shade indoor pot native-as z8-11
+Aspidistra oblanceifolia 'Nagoya Stars'|Nagoya Stars cast iron plant|petiole|lance|18|E|striped||star|purple|1-4|1.75|1.75|2|||shade indoor pot native-as z7-11
+Aspidistra vietnamensis|Vietnamese cast iron plant|petiole|lance|18|E|striped||star|purple|1-4|1.5|1.5|2|||shade indoor pot native-as z9-11
+Arum italicum 'Ghost'|Ghost Italian arum|petiole|arrow|8|D|silver||spathe|cream|4-5|0.9|1|1.25|||shade toxic z6-9
+Arum italicum 'Jet Black Wonder'|Jet Black Wonder Italian arum|petiole|arrow|9|D|dark||spathe|cream|4-5|1|1.1|1.4|||shade toxic z6-9
+Arum italicum 'Tiny'|Tiny Italian arum|petiole|arrow|5|D|variegated||spathe|cream|4-5|0.5|0.6|0.7|||shade toxic pot z6-9
+Arum italicum 'Winter White'|Winter White Italian arum|petiole|arrow|9|D|variegated||spathe|cream|4-5|1|1.1|1.4|||shade toxic z6-9
+Arum creticum 'Marmaris White'|Marmaris White arum, white-spathed Cretan arum|petiole|arrow|8|D|green||spathe|white|4-5|1.1|1|1.5|||shade toxic pot z7-9
+Pinellia tripartita 'Dragon Tails'|Dragon Tails pinellia, gold-variegated pinellia|petiole|three|7|D|striped||spathe|green|6-8|0.75|1|1|||shade toxic z6-9 native-as
+Pinellia tripartita 'Silver Dragon'|Silver Dragon pinellia|petiole|three|7|D|silver||spathe|green|6-8|0.75|1|1|||shade toxic z6-9 native-as
+Pinellia 'Polly Spout'|Polly Spout pinellia|petiole|hand|9|D|green||spathe|green|5-8|1.1|1.25|1.5|||shade toxic z6-9
+Pinellia polyphylla|many-leaved pinellia|petiole|heart|3|D|variegated||spathe|green|5-7|0.5|0.7|0.6|||shade pot toxic native-as z7-9
+Amorphophallus albus|white voodoo lily, white konjac|petiole|hand|18|D|green||spathe|white|5-6|2|2|3|||shade pot edible native-as z7-10
+Arisaema bockii|Bock's cobra lily|petiole|hand|8|D|green||spathe|purple|4-5|1.1|1|1.5|||shade toxic native-as z6-9
+Arisaema ehimense|Ehime cobra lily|petiole|hand|10|D|green||spathe|green|4-5|1.75|1.5|2.25|||shade toxic native-as z6-9
+Arisaema mayebarae|Mayebara's cobra lily|petiole|hand|9|D|green||spathe|black|4-5|1.4|1.25|2|||shade toxic native-as z6-8
+Arisaema negishii|Negishi's cobra lily, shima-tennansho|petiole|hand|12|D|green||spathe|green|3-4|1.75|1.75|2.5|||shade toxic native-as z7-9
+Arisaema quinatum|five-leaf Jack-in-the-pulpit, preacher John|petiole|hand|9|D|green||spathe|green|4-5|1.4|1.25|2|||shade toxic native-na z6-9
+Arisaema stewardsonii|bog Jack-in-the-pulpit, northern Jack-in-the-pulpit|petiole|three|8|D|green||spathe|green|5-6|1.25|1|2|||shade water toxic native-na z4-7
+Arisaema formosanum|Formosan cobra lily|petiole|hand|14|D|green||spathe|green|3-5|2|1.75|3|||shade toxic native-as z7-9
+Arisaema dahaiense|Dahai cobra lily|petiole|hand|11|D|green||spathe|brown|5-7|1.25|1.5|2|||shade toxic pot native-as z8-10
+Arisaema triphyllum 'Black Jack'|Black Jack Jack-in-the-pulpit|petiole|three|8|D|purple||spathe|purple|4-6|1.4|1.1|2|||shade toxic native-na z4-8
+Arisaema triphyllum 'Starburst'|Starburst Jack-in-the-pulpit|petiole|three|8|D|striped||spathe|green|4-6|1.4|1.1|2|||shade toxic native-na z4-8
+Ophiopogon japonicus 'Pamela Harper'|Pamela Harper mondo grass|clump|blade|8|E|variegated||bell|lavender|7-8|0.7|0.9|0.8|||groundcover shade z7-10 native-as
+Ophiopogon japonicus 'Shiroshima Ryu'|Shiroshima Ryu mondo grass|clump|blade|4|E|variegated||bell|lavender|7-8|0.3|0.6|0.35|||groundcover shade z7-10 native-as
+Ophiopogon japonicus 'Variegatus'|Variegatus mondo grass|clump|blade|8|E|variegated||bell|lavender|7-8|0.6|0.9|0.75|||groundcover shade z7-10 native-as
+Ophiopogon japonicus 'Seoulitary Man'|Seoulitary Man mondo grass|clump|blade|9|E|dark||bell|lavender|7-8|0.7|1|0.8|||groundcover shade z7-10 native-as
+Ophiopogon japonicus 'Minor'|Minor mondo grass|clump|blade|4|E|dark||bell|lavender|7-8|0.3|0.6|0.4|||groundcover shade z7-10 native-as
+Liriope muscari 'Silver Midget'|Silver Midget lilyturf|clump|blade|8|E|variegated||spike|purple|8-9|0.7|0.8|0.8|||groundcover shade z6-10 native-as
+Liriope muscari 'Goldfinger'|Goldfinger lilyturf|clump|blade|14|E|gold||spike|lavender|8-9|1|1.25|1.25|||groundcover shade z6-10 native-as
+Liriope muscari 'Just Right'|Just Right lilyturf|clump|blade|14|E|dark||spike|lavender|8-9|1.1|1.25|1.25|||groundcover shade z6-10 native-as
+Thymus praecox 'Reiter'|Reiter thyme|mat|oval|0.25|E|green||ball|pink|6-7|0.15|1.25|0.2|||groundcover lawn roof wall herb z4-9 native-eu
+Thymus praecox 'Emma's Pink'|Emma's Pink thyme|mat|oval|0.25|E|green||ball|pink|6-7|0.12|1.25|0.15|||groundcover lawn roof wall herb z4-9 native-eu
+Thymus 'Lemon Curd'|Lemon Curd thyme|mat|oval|0.4|E|green||ball|pink|6-7|0.4|1.25|0.5|||groundcover lawn roof wall herb z4-9 native-eu
+Thymus 'Silver King'|Silver King thyme|mat|oval|0.4|E|variegated||ball|lavender|6-7|0.5|1.25|0.7|||groundcover lawn roof wall herb z4-9 native-eu
+Thymus serpyllum 'Roseum'|Roseum thyme|mat|oval|0.25|E|green||ball|pink|6-7|0.15|1.25|0.2|||groundcover lawn roof wall herb z4-9 native-eu
+Trifolium repens 'Wheatfen'|Wheatfen white clover, Wheatfen ornamental clover|mat|three|1|S|red||globe|white|5-8|0.3|1.5|0.4|||groundcover pot z4-8
+Trifolium repens 'Isabella'|Isabella white clover, Isabella ornamental clover|mat|three|1|S|red||globe|white|5-8|0.3|1.5|0.4|||groundcover pot z4-8
+Trifolium repens 'Green Ice'|Green Ice white clover, Green Ice ornamental clover|mat|three|1|S|light||globe|white|5-8|0.3|1.5|0.4|||groundcover pot z4-8
+Hedera helix 'Mona Lisa'|Mona Lisa ivy|trail|maple|1.25|E|gold|||||0.5|2.5|0.6|medium|brown|groundcover shade wall toxic pot z5-9 native-eu
+Hedera helix 'Gold Baby'|Gold Baby ivy|trail|maple|1.25|E|striped|||||0.5|2.5|0.6|medium|brown|groundcover shade wall toxic pot z5-9 native-eu indoor
+Hedera helix 'Adam'|Adam ivy|vine|maple|1.25|E|variegated|||||5|3|8|medium|brown|wall groundcover shade toxic z5-9 native-eu pot indoor
+Hedera helix 'Marginata Elegantissima'|Marginata Elegantissima ivy, Tricolor ivy, silver-margined English ivy|vine|maple|1.5|E|variegated|||||8|4|12|medium|brown|wall groundcover shade toxic z5-9 native-eu
+Hedera helix 'Sagittifolia Variegata'|Sagittifolia Variegata ivy|trail|lacemaple|1.5|E|variegated|||||0.5|3|0.6|medium|brown|groundcover shade wall toxic pot z5-9 native-eu indoor
+Hedera azorica 'Pico'|Pico ivy|vine|maple|4|E|light|||||10|5|18|medium|brown|wall groundcover shade toxic z8-10
+Primula vulgaris 'Lissadell'|Lissadell primrose|rosette|spoon|4.5|S|bronze||star|pink|3-5|0.4|0.7|0.5|||shade pot z5-8
+Pulmonaria 'Pink-a-Blue'|Pink-a-Blue lungwort|clump|lance|7|S|silver||bell|pink|3-5|1|1.75|1.25|||shade groundcover z4-9
+Cyclamen coum 'Pewter Leaf'|Pewter Leaf cyclamen, silver-leaved eastern sowbread|petiole|round|2|D|silver||star|magenta|1-3|0.25|0.5|0.35|||shade pot toxic z5-9
+Cyclamen coum subsp. caucasicum|Caucasian cyclamen|petiole|heart|2|D|variegated||star|pink|1-3|0.3|0.5|0.35|||shade pot toxic native-as z6-9
+Saxifraga stolonifera 'Hsitou Silver'|Hsitou Silver strawberry begonia|rosette|round|2.5|E|silver||panicle|white|5-7|0.7|1.25|1|||shade groundcover pot indoor z7-10
+Saxifraga stolonifera 'Kinki Purple'|Kinki Purple strawberry begonia|rosette|round|2.5|E|bronze||panicle|white|5-7|0.8|1.25|1.1|||shade groundcover pot indoor z7-10
+Saxifraga mengtzeana 'Precious Piggy'|Precious Piggy saxifrage|rosette|round|2.5|E|dark||panicle|white|6-10|0.6|0.7|0.8|||shade pot native-as z7-9
+Liriope muscari 'Traebert White'|Traebert White lilyturf|clump|blade|12|E|dark||spike|white|8-9|1.1|1.25|1.25|||groundcover shade z6-10 native-as
+Ardisia japonica 'Nishiki'|Nishiki marlberry|mat|toothed|2.75|E|variegated||star|white|7-8|0.6|1.75|0.8|slow|brown|groundcover pot shade indoor z7-9
+Ardisia japonica 'Hinotsukasa'|Hinotsukasa marlberry|mat|toothed|2.75|E|variegated||star|white|7-8|0.6|1.5|0.8|slow|brown|groundcover pot shade indoor z7-9
+Farfugium japonicum 'Kaimon Dake'|Kaimon Dake leopard plant|petiole|round|8|E|variegated||daisy|yellow|9-12|1.5|1.75|1.75|||shade pot z7-10 native-as
+Farfugium japonicum 'Bumpy Ride'|Bumpy Ride leopard plant|petiole|round|7|E|dark||daisy|yellow|9-12|1.25|1.5|1.5|||shade pot z7-10 native-as
+Salvia nipponica 'Fuji Snow'|Fuji Snow Japanese yellow sage|leafy|arrow|4|D|variegated||spike|yellow|9-10|1.4|1.5|1.6|||shade native-as z6-8
+Bletilla striata 'Kuchibeni'|Kuchibeni ground orchid, lipstick bletilla|clump|sword|12|D|green||orchid|white|5-6|1.25|1|1.5|||shade pot cutflower native-as z5-9
+Anemone nemorosa 'Marie Rose'|Marie Rose wood anemone|mat|three|2.5|D|green||rose|pink|3-5|0.4|1|0.5|||shade groundcover toxic native-eu z4-8
+Anemone nemorosa 'Buckland'|Buckland wood anemone|mat|three|2.5|D|green||star|blue|3-5|0.5|1|0.6|||shade groundcover toxic native-eu z4-8
+Anemone nemorosa 'Kentish Pink'|Kentish Pink wood anemone|mat|three|2.5|D|green||star|pink|3-5|0.5|1|0.6|||shade groundcover toxic native-eu z4-8
+Anemone nemorosa 'Mart's Blue'|Mart's Blue wood anemone|mat|three|2.5|D|green||star|blue|3-5|0.5|1|0.6|||shade groundcover toxic native-eu z4-8
+Anemone nemorosa 'Monstrosa'|Monstrosa wood anemone, leafy-flowered wood anemone|mat|three|2.5|D|green||daisy|green|3-5|0.4|0.9|0.5|||shade groundcover toxic native-eu z4-8
+Ranunculus repens 'Pleniflorus'|double creeping buttercup, Ranunculus repens Flore Pleno|mat|three|2|S|green||rose|yellow|5-7|0.9|2.5|1.25|||shade water groundcover toxic native-eu z4-8
+Ranunculus repens 'Snowdrift'|Snowdrift creeping buttercup|mat|three|2|S|variegated||cup|yellow|5-7|0.6|1.75|0.9|||shade groundcover toxic z4-8
+Ranunculus repens 'Gloria Spale'|Gloria Spale creeping buttercup|mat|three|2|S|green||cup|cream|5-7|0.8|2|1.1|||shade groundcover toxic z4-8
+Ranunculus ficaria 'Aurantiacus'|orange lesser celandine, Cupreus celandine|mat|heart|1.25|D|silver||star|orange|3-5|0.25|0.6|0.35|||toxic native-eu shade z4-8
+Platycerium 'Celso Tatsuta'|Celso Tatsuta staghorn fern|fern|frond|28|E|silver|||||2|2.25|2.75|slow||indoor shade pot wall z10-12
+Asplenium nidus 'Cobra'|Cobra bird's nest fern|fern|strap|16|E|light|||||1.25|1.5|1.5|||indoor shade pot z10-12 native-as
+Cypripedium 'Aki'|Aki lady's slipper|leafy|oval|6|D|green||orchid|rose|5-6|1.3|1|1.5|||shade z4-7
+Cypripedium 'Inge'|Inge lady's slipper|leafy|oval|6|D|green||orchid|yellow|5-6|1.2|1|1.4|||shade z4-7
+Cypripedium 'Sabine'|Sabine lady's slipper|leafy|oval|6|D|green||orchid|pink|5-6|1.2|1|1.6|||shade z4-7
+Cypripedium 'Michael'|Michael lady's slipper|leafy|oval|6|D|green||orchid|pink|5-6|1.1|1|1.35|||shade z4-7
+Cypripedium 'Victoria'|Victoria lady's slipper|leafy|oval|6|D|green||orchid|yellow|5-6|1.25|1|1.6|||shade z4-7
+Cypripedium 'Lucy Pinkepank'|Lucy Pinkepank lady's slipper|leafy|oval|6|D|green||orchid|mixed|5-6|1.25|1|1.5|||shade z4-7
+Cypripedium 'Pixi'|Pixi lady's slipper|leafy|oval|6|D|green||orchid|rose|5-6|0.8|0.8|1.1|||shade z4-7
+Cypripedium 'Kathleen Anne Green'|Kathleen Anne Green lady's slipper|leafy|oval|6|D|green||orchid|mixed|5-6|1.2|0.9|1.5|||shade z4-7
+Erythronium 'Craigton Cover Girl'|Craigton Cover Girl fawn lily|bulb|lance|8|D|bronze||lily|pink|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Apple Blossom'|Apple Blossom fawn lily|bulb|lance|8|D|bronze||lily|pink|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Jeannine'|Jeannine fawn lily|bulb|lance|8|D|bronze||lily|yellow|4-5|1|0.5|1.25|||shade z4-8
+Erythronium 'Harvington Snowgoose'|Harvington Snowgoose fawn lily|bulb|lance|8|D|bronze||lily|white|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Harvington Wild Salmon'|Harvington Wild Salmon fawn lily|bulb|lance|8|D|bronze||lily|pink|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Susannah'|Susannah fawn lily|bulb|lance|8|D|bronze||lily|yellow|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Winifred Loraine'|Winifred Loraine fawn lily|bulb|lance|8|D|bronze||lily|white|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Eirene'|Eirene fawn lily|bulb|lance|8|D|bronze||lily|yellow|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Minnehaha'|Minnehaha fawn lily|bulb|lance|8|D|bronze||lily|white|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium 'Hidcote Beauty'|Hidcote Beauty fawn lily|bulb|lance|8|D|bronze||lily|pink|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium californicum 'Brocklamont Inheritance'|Brocklamont Inheritance fawn lily|bulb|lance|8|D|bronze||lily|cream|4-5|0.9|0.5|1.1|||shade z4-8
+Erythronium dens-canis 'Charmer'|Charmer dog's tooth violet|bulb|lance|4.5|D|bronze||lily|white|3-4|0.5|0.4|0.6|||shade z4-8
+Erythronium dens-canis 'Moerheimii'|Moerheimii dog's tooth violet|bulb|lance|4.5|D|bronze||lily|pink|3-4|0.5|0.4|0.6|||shade z4-8
+Erythronium dens-canis 'Niveum'|Niveum dog's tooth violet|bulb|lance|4.5|D|bronze||lily|white|3-4|0.45|0.4|0.6|||shade z4-8
+Erythronium dens-canis 'Old Aberdeen'|Old Aberdeen dog's tooth violet|bulb|lance|4.5|D|bronze||lily|purple|3-4|0.5|0.4|0.6|||shade z4-8
+Erythronium dens-canis 'White Splendour'|White Splendour dog's tooth violet|bulb|lance|4.5|D|bronze||lily|white|3-4|0.5|0.4|0.6|||shade z4-8
+Erythronium revolutum 'Pink Beauty'|Pink Beauty fawn lily|bulb|lance|8|D|bronze||lily|pink|4-5|0.9|0.5|1.25|||shade z4-8
+Erythronium revolutum 'Wild Salmon'|Wild Salmon fawn lily|bulb|lance|8|D|bronze||lily|pink|4-5|0.9|0.5|1.25|||shade z4-8
+Erythronium revolutum 'Johnsonii'|Johnsonii fawn lily|bulb|lance|8|D|bronze||lily|rose|4-5|0.9|0.5|1.25|||shade z4-8
+Erythronium tuolumnense 'Spindlestone'|Spindlestone fawn lily|bulb|lance|8|D|green||lily|yellow|4-5|1|0.5|1.25|||shade z4-8

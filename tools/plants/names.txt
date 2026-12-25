@@ -145,7 +145,7 @@ Acacia fimbriata|fringed wattle
 Acacia genistifolia|early wattle
 Acacia gracilifolia|graceful wattle
 Acacia heterophylla|koa, koaoha, gray koa, dwarf koa
-Acacia hilliana|Hill's tabletop wattle
+Acacia hilliana|Hill's Tabletop wattle
 Acacia holosericea|candelabra wattle
 Acacia howittii|sticky wattle
 Acacia imbricata|imbricate wattle
@@ -564,8 +564,8 @@ Aeonium undulatum|saucer-plant
 Aerangis fastuosa|the magnificent aerangis
 Aerangis kirkii|Kirk's aerangis
 Aerangis kotschyana|Kotschy's aerangis
-Aerides lawrenceae|lady Lawrence aerides orchid
-Aerides multiflora|multi-flowered aerides
+Aerides lawrenceae|lady Lawrence Aerides orchid
+Aerides multiflora|multi-flowered Aerides
 Aeridostachya robusta|robust eria
 Aerva javanica|Java aerva
 Aerva sericea|island puzzle
@@ -1384,9 +1384,9 @@ Anaphalis javanica|Javanese edelweiss
 Anaphalis margaritacea|western pearly everlasting
 Anarrhinum bellidifolium|lilac snapdragon
 Anastatica hierochuntica|wheel, rose of Jericho, dinosaur plant, Jericho rose, Mary's flower, Mary's hand, Palestinian tumbleweed, resurrection plant, St. Mary's flower, true rose of Jericho
-Anathallis minutalis|Insignificant pleurothallis
+Anathallis minutalis|Insignificant Pleurothallis
 Anathallis obovata|South American bonnet orchid
-Anathallis tigridens|tiger toothed pleurothallis
+Anathallis tigridens|tiger toothed Pleurothallis
 Anatherum arctatum|pinewoods bluestem
 Anatherum bicorne|barbas de indio
 Anatherum brachystachyum|shortspike bluestem
@@ -2807,7 +2807,7 @@ Astrophytum asterias|sanddollar, sea urchin cactus, sand dollar cactus, Seaurchi
 Astrophytum capricorne|Goat's horn cactus
 Astrophytum ornatum|bishop's hat
 Atalantia buxifolia|Chinese box-orange, Chinese boxorange
-Atalaya capensis|Cape Wing-nut
+Atalaya capensis|Cape wing-nut
 Atalaya natalensis|Natal wing-nut
 Atherosperma moschatum|blackheart sassafras, southern sassafras
 Athertonia diversifolia|Atherton oak
@@ -2826,7 +2826,7 @@ Athysanus unilateralis|ladiestongue mustard
 Atocion armeria|sweet William silene
 Atractocarpus hirtus|hairy gardenia, native loquat
 Atractocarpus merikin|mountain gardenia
-Atractocarpus sessilis|brown randia
+Atractocarpus sessilis|brown Randia
 Atractylis cancellata|cage thistle
 Atrichoseris platyphylla|parachute plant
 Atriplex acanthocarpa|tubercled saltbush
@@ -3963,8 +3963,8 @@ Caladenia alata|fairy orchid
 Caladenia ambusta|Boranup spider orchid
 Caladenia amnicola|Bundarra spider orchid
 Caladenia amoena|Charming spider orchid
-Caladenia ampla|dainty spider orchid
-Caladenia amplexans|dainty blue orchid, dainty blue china orchid
+Caladenia ampla|Dainty spider orchid
+Caladenia amplexans|Dainty blue orchid, Dainty blue china orchid
 Caladenia ancylosa|Genoa spider orchid
 Caladenia anthracina|black-tipped spider orchid
 Caladenia applanata|broad-lipped spider orchid, rose spider orchid
@@ -3978,7 +3978,7 @@ Caladenia atrata|Dark caladenia
 Caladenia atroclavia|black-clubbed spider orchid
 Caladenia atrovespa|thin-clubbed mantis orchid
 Caladenia attenuata|Duramana fingers
-Caladenia attingens|forest mantis orchid, granite mantis orchid, small mantis orchid, Mantis orchids
+Caladenia attingens|forest mantis orchid, granite mantis orchid, small mantis orchid, mantis orchids
 Caladenia audasii|Audas' spider orchid
 Caladenia aurantiaca|Orangetip fingers
 Caladenia aurulenta|Rancid spider orchid
@@ -4181,7 +4181,7 @@ Caladenia tessellata|thick-lip spider orchid
 Caladenia thinicola|Scott River spider orchid
 Caladenia toxochila|Bow-lip spider orchid
 Caladenia transitoria|green caps
-Caladenia uliginosa|northern darting spider orchid, frail spider orchid, dainty spider orchid
+Caladenia uliginosa|northern darting spider orchid, frail spider orchid, Dainty spider orchid
 Caladenia ultima|late spider orchid
 Caladenia ustulata|brown caps
 Caladenia valida|robust spider orchid
@@ -4335,7 +4335,7 @@ Callitris oblonga|Pigmy cypress-pine, Tasmanian cypress-pine, dwarf cypress-pine
 Callitris pancheri|candlewood, Pancher's cypress-pine
 Callitris preissii|mallee pine, Rottnest Island pine
 Callitris pyramidalis|swamp cypress, Swan River cypress
-Callitris rhomboidea|Illawara mountain pine, oyster bay pine, Port Jackson pine
+Callitris rhomboidea|Illawara mountain pine, oyster Bay pine, Port Jackson pine
 Callitris roei|Roe's cypress pine
 Callitris verrucosa|scrub cypress-pine
 Callitropsis nootkatensis|Alaska cedar, Alaska yellow-cedar, Nootka cypress, Sitka cypress, yellow-cedar, yellow-cypress
@@ -4355,7 +4355,7 @@ Calochilus metallicus|metallic beard orchid
 Calochilus montanus|mountain beard orchid
 Calochilus paludosus|red beard orchid
 Calochilus platychilus|purple beard orchid
-Calochilus praealtus|Lofty beard orchid
+Calochilus praealtus|lofty beard orchid
 Calochilus pruinosus|mallee beard orchid
 Calochilus psednus|Cardwell beard orchid
 Calochilus pulchellus|Pretty beard orchid
@@ -4591,7 +4591,7 @@ Canavalia napaliensis|Makaha Valley jackbean
 Canavalia nitida|Bahama baybean
 Canavalia plagiosperma|obliqueseeded jackbean
 Canavalia pubescens|lavafield jackbean
-Canavalia rosea|baybean, bay bean, coastal jackbean, MacKenzie bean, seaside bean
+Canavalia rosea|baybean, Bay bean, coastal jackbean, MacKenzie bean, seaside bean
 Canavalia sericea|silky jackbean
 Canbya aurea|golden pygmypoppy, yellow pygmy-poppy
 Canbya candida|white pygmypoppy, white pygmy-poppy
@@ -6049,7 +6049,7 @@ Chorizanthe membranacea|pink spineflower
 Chorizanthe obovata|spoonsepal spineflower
 Chorizanthe orcuttiana|San Diego spineflower
 Chorizanthe palmeri|Palmer's spineflower
-Chorizanthe parryi|San Bernardino spineflower, San fernando Valley spineflower
+Chorizanthe parryi|San Bernardino spineflower, San Fernando Valley spineflower
 Chorizanthe polygonoides|knotweed spineflower
 Chorizanthe procumbens|prostrate spineflower
 Chorizanthe pungens|Monterey spineflower, Hartweg's spineflower
@@ -7801,7 +7801,7 @@ Cylindropuntia abyssi|Peach Springs cholla
 Cylindropuntia acanthocarpa|buck-horn cholla, buckhorn cholla, Thornber's buckhorn cholla, Colorado buckhorn cholla
 Cylindropuntia arbuscula|Arizona pencil cholla, pencil cholla
 Cylindropuntia bernardina|brownspined pricklypear
-Cylindropuntia bigelovii|teddybear cholla, Teddy bear cholla
+Cylindropuntia bigelovii|teddybear cholla, teddy bear cholla
 Cylindropuntia californica|California cholla, snake cholla
 Cylindropuntia davisii|thistle cholla
 Cylindropuntia echinocarpa|Wiggins' cholla, golden cholla, silver cholla
@@ -7809,7 +7809,7 @@ Cylindropuntia fulgida|jumping cholla, chain-fruit cholla, club cactus
 Cylindropuntia ganderi|Gander's buckhorn cholla
 Cylindropuntia imbricata|tree cholla, walkingstick cactus, cane cholla
 Cylindropuntia kleiniae|candle cholla
-Cylindropuntia leptocaulis|Christmas cactus, Tesajo cactus
+Cylindropuntia leptocaulis|Christmas cactus, tesajo cactus
 Cylindropuntia multigeniculata|Blue Diamond cholla
 Cylindropuntia munzii|Munz's cholla
 Cylindropuntia prolifera|coastal cholla
@@ -8013,7 +8013,7 @@ Cyperus phleoides|Molokai flatsedge
 Cyperus pilosus|fuzzy flatsedge
 Cyperus planifolius|flatleaf flatsedge
 Cyperus plukenetii|Plukenet's flatsedge
-Cyperus polystachyos|manyspike flatsedge, Bunchy flat sedge
+Cyperus polystachyos|manyspike flatsedge, bunchy flat sedge
 Cyperus prolifer|miniature flatsedge
 Cyperus prolixus|mosquito flatsedge
 Cyperus pseudovegetus|marsh flatsedge
@@ -8399,7 +8399,7 @@ Delissea parviflora|smallflower delissea
 Delissea rhytidosperma|Kauai delissea
 Delissea sinuata|Waianae Range delissea
 Delissea subcordata|Koolau Range delissea
-Delissea undulata|leechleaf delissea, Undulata delissea
+Delissea undulata|leechleaf delissea, undulata delissea
 Delonix edulis|Lemur's pea
 Delonix elata|white Gul mohur, yellow Gul mohur, creamy peacock flower
 Delonix pumila|Fengoko
@@ -8754,7 +8754,7 @@ Dichaea hystricina|arboreal leafystem orchid
 Dichaea latifolia|mountain leafystem orchid
 Dichaea pendula|Swartz's leafystem orchid
 Dichaetophora campestris|plainsdaisy
-Dichanthelium aciculare|needleleaf rosette grass, Bristling rosette panic grass
+Dichanthelium aciculare|needleleaf rosette grass, bristling rosette panic grass
 Dichanthelium acuminatum|tapered rosette grass, tapered rosette panic grass
 Dichanthelium angustifolium|narrow leaf rosette panic grass
 Dichanthelium boreale|northern panicgrass, northern panic grass, northern rosette panic grass
@@ -9112,7 +9112,7 @@ Diuris amplissima|giant donkey orchid
 Diuris arenaria|Tomaree donkey orchid
 Diuris basaltica|Little golden moths
 Diuris brevifolia|short-leaved donkey orchid
-Diuris byronensis|Byron bay donkey orchid
+Diuris byronensis|Byron Bay donkey orchid
 Diuris callitrophila|Oaklands doubletail
 Diuris carinata|tall bee orchid
 Diuris chrysantha|granite donkey orchid
@@ -9177,7 +9177,7 @@ Dombeya tiliacea|forest wildpear
 Domingoa haematochila|mona, blood-red lipped domingoa
 Donella lanceolata|star apple
 Dontostemon dentatus|dentate dontostemon
-Dopatrium junceum|horsefly's eye, Rushlike dopatrium
+Dopatrium junceum|horsefly's eye, rushlike dopatrium
 Doronicum pardalianches|great false leopardbane
 Doronicum plantagineum|plantain false leopardbane
 Dorstenia contrajerva|tusilla
@@ -9483,7 +9483,7 @@ Dudleya palmeri|Palmer's liveforever
 Dudleya parva|Conejo dudleya
 Dudleya pauciflora|few-flower liveforever
 Dudleya pulverulenta|chalk dudleya
-Dudleya rigidiflora|playa Maria liveforever
+Dudleya rigidiflora|Playa Maria liveforever
 Dudleya saxosa|Gila County liveforever, Panamint liveforever, desert dudleya, desert savior
 Dudleya stolonifera|Laguna Beach liveforever
 Dudleya traskiae|Santa Barbara Island liveforever
@@ -9860,7 +9860,7 @@ Encephalartos cycadifolius|Winterberg cycad
 Encephalartos dolomiticus|Wolkberg cycad
 Encephalartos dyerianus|Lillie cycad, lowveld cycad
 Encephalartos eugene-maraisii|Waterberg cycad
-Encephalartos ferox|Zululand cycad, Kozi cycad, Maputaland cycad, tonga cycad, Tongaland cycad
+Encephalartos ferox|Zululand cycad, Kozi cycad, Maputaland cycad, Tonga cycad, Tongaland cycad
 Encephalartos friderici-guilielmi|old man of the Mountains, white-haired cycad
 Encephalartos ghellinckii|Drakensberg cycad
 Encephalartos gratus|Mulanje cycad
@@ -9870,7 +9870,7 @@ Encephalartos hirsutus|Venda cycad
 Encephalartos horridus|eastern Cape blue cycad
 Encephalartos humilis|dwarf cycad
 Encephalartos inopinus|Lydenburg cycad
-Encephalartos ituriensis|ituri forest cycad
+Encephalartos ituriensis|Ituri forest cycad
 Encephalartos kisambo|voi cycad
 Encephalartos laevifolius|Kaapsehoop cycad
 Encephalartos lanatus|Olifants River cycad, woolly cycad
@@ -9906,7 +9906,7 @@ Enchylaena tomentosa|ruby saltbush, barrier saltbush
 Encyclia caicensis|life plant, wild shallot
 Encyclia gravida|heavyfruit butterfly orchid
 Encyclia isochila|royal star orchid
-Encyclia phoenicea|Phoenician Encyclia, Chocolate orchid
+Encyclia phoenicea|Phoenician encyclia, Chocolate orchid
 Encyclia rufa|rufous butterfly orchid
 Encyclia tampensis|Tampa butterfly orchid
 Endiandra cowleyana|northern rose walnut
@@ -10812,7 +10812,7 @@ Eryngium constancei|Loch Lomond eryngo
 Eryngium cuneifolium|wedgeleaf eryngo
 Eryngium diffusum|spreading eryngo
 Eryngium divaricatum|ballast eryngo
-Eryngium foetidum|Chardon benit shadon beni, cilantro cimarron, Fitweed, Mexican coriander, saw-leaf herb, Shadow beni, spiritweed sawtooth herb, wild coriander
+Eryngium foetidum|Chardon benit shadon beni, cilantro Cimarron, Fitweed, Mexican coriander, saw-leaf herb, Shadow beni, spiritweed sawtooth herb, wild coriander
 Eryngium giganteum|giant sea holly
 Eryngium heterophyllum|Wright's eryngo
 Eryngium hookeri|Hooker's eryngo
@@ -11062,7 +11062,7 @@ Eucalyptus lehmannii|bushy yate
 Eucalyptus leptocalyx|Hopetoun mallee
 Eucalyptus lesouefii|goldfields blackbutt
 Eucalyptus leucoxylon|white ironbark
-Eucalyptus ligulata|Lucky bay mallee
+Eucalyptus ligulata|Lucky Bay mallee
 Eucalyptus longifolia|woollybutt
 Eucalyptus loxophleba|York gum
 Eucalyptus lucasii|Barlee box
@@ -11195,7 +11195,7 @@ Eugenia monticola|birdcherry
 Eugenia padronii|padron's stopper
 Eugenia procera|rockmyrtle
 Eugenia pseudopsidium|Christmas cherry
-Eugenia reinwardtiana|mountain stopper, cedar bay cherry
+Eugenia reinwardtiana|mountain stopper, cedar Bay cherry
 Eugenia rhombea|red stopper
 Eugenia serrasuela|serrasuela
 Eugenia sessiliflora|sessileleaf stopper
@@ -11340,7 +11340,7 @@ Euphorbia fulgens|scarlet-plume
 Euphorbia garberi|Garber's sandmat
 Euphorbia geyeri|Geyer's sandmat
 Euphorbia glauca|waiuatua
-Euphorbia globosa|Globose euphorbia, Globose spurge
+Euphorbia globosa|globose euphorbia, globose spurge
 Euphorbia glyptosperma|ribseed sandmat
 Euphorbia golondrina|boquillas sandmat
 Euphorbia gracillima|Mexican sandmat
@@ -11773,11 +11773,11 @@ Fimbristylis complanata|Puerto Rico fimbry
 Fimbristylis cymosa|hurricanegrass, tropical fimbry
 Fimbristylis decipiens|southern fimbry
 Fimbristylis dichotoma|annual fimbry, forked fimbry, woolly fimbry, slender two-leaf fimbristylis
-Fimbristylis dipsacea|Harper's Fimbristylis
+Fimbristylis dipsacea|Harper's fimbristylis
 Fimbristylis ferruginea|West Indian fimbry
 Fimbristylis hawaiiensis|Hawai'i fimbry
 Fimbristylis inaguensis|Bahama fimbry
-Fimbristylis littoralis|grass-like Fimbristylis, lesser Fimbristylis
+Fimbristylis littoralis|grass-like fimbristylis, lesser fimbristylis
 Fimbristylis nutans|nodding fimbry
 Fimbristylis palauensis|Palau fimbry
 Fimbristylis perpusilla|Harper's fimbry
@@ -12173,7 +12173,7 @@ Garcinia mangostana|mangostan
 Garcinia portoricensis|palo de cruz
 Garcinia rumiyo|rumiyo
 Gardenia brighamii|forest gardenia, Hawaiian gardenia
-Gardenia cornuta|tonga gardenia
+Gardenia cornuta|Tonga gardenia
 Gardenia mannii|Oahu gardenia, Mann's gardenia
 Gardenia remyi|Remy's gardenia
 Gardenia taitensis|Tahitian gardenia
@@ -12517,7 +12517,7 @@ Gladiolus dalenii|cornflag
 Gladiolus ecklonii|sheathed gladiolus
 Gladiolus gracilis|blue pipe
 Gladiolus hajastanicus|Armenian sword-lily
-Gladiolus italicus|Italian gladiolus, common sword lily, Cornfield gladiolus, field gladiolus
+Gladiolus italicus|Italian gladiolus, common sword lily, cornfield gladiolus, field gladiolus
 Gladiolus papilio|goldblotch gladiolus
 Gladiolus rogersii|Riversdale bluebell
 Gladiolus tristis|ever-flowering gladiolus
@@ -12582,7 +12582,7 @@ Glyceria obtusa|Atlantic mannagrass
 Glyceria occidentalis|northwestern mannagrass, western manna grass
 Glyceria pulchella|MacKenzie Valley mannagrass
 Glyceria septentrionalis|floating mannagrass, manna grass, eastern mannagrass
-Glyceria striata|fowl mannagrass, fowl manna grass, ridged glyceria, tall mannagrass
+Glyceria striata|fowl mannagrass, fowl manna grass, ridged Glyceria, tall mannagrass
 Glycine canescens|silky glycine
 Glycosmis parviflora|flower axistree
 Glycyrrhiza echinata|Chinese licorice
@@ -12617,7 +12617,7 @@ Goetzea elegans|mata buey, Matabuey, beautiful goetzea
 Gomesa silvana|forest growing oncidium
 Gomphandra australiana|Buff beech
 Gomphocarpus physocarpus|balloonplant, butterfly flower
-Gompholobium glabratum|dainty wedge pea
+Gompholobium glabratum|Dainty wedge pea
 Gomphrena caespitosa|tufted globe amaranth
 Gomphrena celosioides|batchelor's button, prostrate globe amaranth
 Gomphrena globosa|common globe amaranth
@@ -12910,7 +12910,7 @@ Habenaria alata|winged bog orchid
 Habenaria amalfitana|Guadeloupe bog orchid
 Habenaria amplifolia|Rarotonga ground-orchid
 Habenaria chlorosepala|green-hooded rein orchid
-Habenaria crinifera|doll orchid
+Habenaria crinifera|Doll orchid
 Habenaria distans|hammock bog orchid
 Habenaria elongata|white rein orchid
 Habenaria euryloba|small rein orchid
@@ -13966,7 +13966,7 @@ Hyparrhenia rufa|jaraguagrass
 Hypecoum imberbe|sicklefruit hypecoum
 Hypecoum pendulum|nodding hypecoum
 Hypelate trifoliata|inkwood
-Hyperacanthus microphyllus|sand thorny-gardenia, tonga thorny-gardenia
+Hyperacanthus microphyllus|sand thorny-gardenia, Tonga thorny-gardenia
 Hyperbaena domingensis|forest snakevine
 Hyperbaena laurifolia|limestone snakevine
 Hypericum adpressum|creeping St. Johnswort
@@ -14299,7 +14299,7 @@ Ipomopsis globularis|Hoosier Pass ipomopsis
 Ipomopsis gunnisonii|sanddune ipomopsis
 Ipomopsis laxiflora|iron ipomopsis
 Ipomopsis longiflora|flaxflowered ipomopsis
-Ipomopsis macombii|Macomb's ipomopsis, Macomb's Skyrocket
+Ipomopsis macombii|Macomb's ipomopsis, Macomb's skyrocket
 Ipomopsis macrosiphon|longtube ipomopsis
 Ipomopsis multiflora|manyflowered ipomopsis, manyflower ipomopsis
 Ipomopsis pinnata|San Luis Mountain ipomopsis
@@ -14310,7 +14310,7 @@ Ipomopsis ramosa|coral ipomopsis
 Ipomopsis roseata|rosy ipomopsis
 Ipomopsis sancti-spiritus|Holy Ghost ipomopsis
 Ipomopsis spicata|spiked ipomopsis
-Ipomopsis tenuifolia|slenderleaf skyrocket, slender-leaf Skyrocket
+Ipomopsis tenuifolia|slenderleaf skyrocket, slender-leaf skyrocket
 Ipomopsis tenuituba|slendertube skyrocket
 Ipomopsis thurberi|El Paso skyrocket
 Ipomopsis wrightii|leafy skyrocket
@@ -14340,7 +14340,7 @@ Iris fulva|copper iris
 Iris giganticaerulea|giant blue iris
 Iris grant-duffii|Grant Duff's iris, Jaffa iris
 Iris hartwegii|rainbow iris
-Iris haynei|Gilboa iris, Mt. gilboa iris
+Iris haynei|Gilboa iris, Mt. Gilboa iris
 Iris hermona|Golan iris
 Iris hexagona|Dixie iris
 Iris innominata|Del Norte County iris
@@ -14572,7 +14572,7 @@ Johanneshowellia puberula|Red Creek buckwheat
 Johannesteijsmannia altifrons|joey, Diamond joey, joey palm
 Johannesteijsmannia perakensis|joey on a stick
 Johnstonella albida|New Mexico cryptantha
-Johnstonella angustifolia|Panamint cryptantha, forget-me-not, bristlelobe cryptantha, narrowleaf pick-me-not, Panamint catseye, Panamint narrow-Wing Cat's-eye
+Johnstonella angustifolia|Panamint cryptantha, forget-me-not, bristlelobe cryptantha, narrowleaf pick-me-not, Panamint catseye, Panamint narrow-wing Cat's-eye
 Johnstonella costata|ribbed cryptantha
 Johnstonella holoptera|winged cryptantha
 Johnstonella mexicana|Mexican cryptantha
@@ -14818,7 +14818,7 @@ Kalanchoe gastonis-bonnieri|palm beachbells
 Kalanchoe integra|neverdie
 Kalanchoe laciniata|Christmastree plant
 Kalanchoe pinnata|cathedral bells
-Kalanchoe pumila|flower dust plant
+Kalanchoe pumila|flower Dust plant
 Kalanchoe thyrsiflora|white lady, flapjacks, paddle plant
 Kalinia obtusiflora|kalinia grass, alkali lovegrass
 Kallstroemia californica|California caltrop
@@ -14991,7 +14991,7 @@ Lagotis glauca|weaselsnout, little weaselsnout
 Lagunaria patersonia|cow itch tree
 Laguncularia racemosa|white mangrove
 Lagurus ovatus|harestail grass
-Lamarckia aurea|goldentop grass, golden-top, golden-top grass
+Lamarckia aurea|goldentop grass, golden-top, golden-Top grass
 Lambertia orbifolia|roundleaf honeysuckle
 Lamium album|white deadnettle, white dead-nettle
 Lamium amplexicaule|henbit deadnettle, henbit dead-nettle
@@ -15077,7 +15077,7 @@ Larix potaninii|Chinese larch
 Larix sibirica|Siberian larch
 Larrea tridentata|creosote bush
 Larsenaikia ochreata|scented gardenia bush, Wenlock gardenia, wild gardenia
-Laser affine|Similar laserwort
+Laser affine|similar laserwort
 Laser panjutinii|Panjutin's polylophium
 Lasiacis grisebachii|Grisebach's tribisee
 Lasiacis ligulata|thicket tribisee
@@ -15439,7 +15439,7 @@ Leucadendron macowanii|acacia-leaf conebush
 Leucadendron muirii|Albertinia pincushion
 Leucadendron nobile|Karoo conebush
 Leucadendron procerum|Ivory conebush
-Leucadendron rubrum|spinning top
+Leucadendron rubrum|spinning Top
 Leucadendron salicifolium|common stream conebush
 Leucadendron salignum|common Sunshine conebush
 Leucadendron sessile|Sun conebush
@@ -15475,7 +15475,7 @@ Leucospermum cordifolium|red pincushion-protea
 Leucospermum formosum|silver-leaf wheel pincushion
 Leucospermum glabrum|Ember pincushion
 Leucospermum grandiflorum|grey-leaf fountain pincushion
-Leucospermum gueinzii|Kloof fountain pincushion
+Leucospermum gueinzii|kloof fountain pincushion
 Leucospermum heterophyllum|trident pincushion
 Leucospermum hypophyllocarpodendron|snake-stem pincushion
 Leucospermum lineare|narrow-leaf pincushion, needle-leaf pincushion
@@ -16580,7 +16580,7 @@ Magnolia sellowiana|Sellow's magnolia
 Magnolia splendens|laurel magnolia
 Magnolia stellata|star magnolia
 Magnolia tripetala|umbrella-tree, umbrella magnolia
-Magnolia virginiana|sweetbay, sweet magnolia, white bay, sweet bay, swamp bay, swamp laurel
+Magnolia virginiana|sweetbay, sweet magnolia, white Bay, sweet Bay, swamp Bay, swamp laurel
 Magnolia wilsonii|Wilson's magnolia
 Magnolia × soulangeana|saucer magnolia, tulip magnolia
 Maianthemum bifolium|may lily
@@ -16813,7 +16813,7 @@ Marsilea villosa|villous waterclover
 Marsypianthes chamaedrys|ortela
 Martellidendron hornei|Horne's pandanus, vakwa parasol
 Martynia annua|una de gato
-Masdevallia apparitio|the apparition masdevallia, Apparition masdevallia
+Masdevallia apparitio|the Apparition masdevallia, Apparition masdevallia
 Masdevallia bicornis|two-horned masdevallia
 Masdevallia caudivolvula|convolute cauda masdevallia
 Masdevallia davisii|Davis' masdevallia
@@ -16885,7 +16885,7 @@ Medinilla blumeana|teketekel
 Medinilla magnifica|showy medinilla
 Medinilla venosa|holdtight
 Medranoa palmeri|Texas desert goldenrod
-Medusagyne oppositifolia|Jellyfish tree
+Medusagyne oppositifolia|jellyfish tree
 Medusanthera laxiflora|loose-flowered medusanthera
 Meehania cordata|Meehan's mint, creeping mint
 Megaskepasma erythrochlamys|Brazilian red-cloak
@@ -16981,7 +16981,7 @@ Melicope anisata|mokihana
 Melicope balloui|Ballou's melicope, rock pelea
 Melicope barbigera|uahiapele
 Melicope bonwickii|yellow corkwood, yellow evodia
-Melicope broadbentiana|false euodia
+Melicope broadbentiana|false Euodia
 Melicope christophersenii|Waianae Range melicope
 Melicope cinerea|manena
 Melicope clusiifolia|kukaemoa
@@ -17574,7 +17574,7 @@ Morinda royoc|redgal
 Moringa oleifera|horseradishtree
 Morisonia americana|ratapple
 Morisonia amplissima|burro blanco
-Morisonia flexuosa|falseteeth, bay-leaved caper
+Morisonia flexuosa|falseteeth, Bay-leaved caper
 Morisonia hastata|broadleaf caper
 Morisonia incana|hoary caper
 Morisonia indica|linguam
@@ -17910,7 +17910,7 @@ Nassella leucotricha|Texas wintergrass
 Nassella manicata|tropical needlegrass
 Nassella neesiana|Uruguayan needlegrass
 Nassella pulchra|purple needlegrass
-Nassella tenuissima|finestem needlegrass, Mexican feather grass, pony tails
+Nassella tenuissima|finestem needlegrass, Mexican feather grass, pony Tails
 Nassella trichotoma|serrated tussock
 Nassella viridula|green needlegrass
 Nasturtium floridanum|Florida yellowcress
@@ -18203,7 +18203,7 @@ Notothlaspi rosulatum|penwiper
 Nuphar lutea|yellow pond-lily, yellow cowlily, yellow pondlily
 Nuphar pumila|least water-lily
 Nuphar × spenneriana|hybrid-water-lily
-Nuxia congesta|Brittlewood nuxia
+Nuxia congesta|brittlewood nuxia
 Nuytsia floribunda|Christmas tree
 Nyctaginia capitata|devil's bouquet
 Nymphaea alba|European white waterlily, white water-lily
@@ -18827,8 +18827,8 @@ Ozoroa insignis|cromwo
 Ozoroa mucronata|Kei resintree
 Ozoroa namaquensis|Gariep resintree
 Ozoroa obovata|broad-leaved resintree, sandveld resintree
-Pabstiella carinifera|keeled pleurothallis
-Pabstiella elegantula|elegant pleurothallis
+Pabstiella carinifera|keeled Pleurothallis
+Pabstiella elegantula|elegant Pleurothallis
 Pachira insignis|wild chestnut
 Pachycarpus acidostelma|Highflats pachycarpus
 Pachycarpus campanulatus|cluster bells, fairy bell pachycarpus, thick-fruit, toad plant
@@ -19277,7 +19277,7 @@ Passiflora bryonioides|cupped passionflower
 Passiflora caerulea|bluecrown passionflower, blue passion flower
 Passiflora ciliata|fringed passionflower
 Passiflora cincinnata|crato passionvine
-Passiflora cissampeloides|circle passionfruit
+Passiflora cissampeloides|Circle passionfruit
 Passiflora coccinea|scarlet passionflower
 Passiflora edulis|purple granadilla
 Passiflora filipes|slender passionflower
@@ -19299,7 +19299,7 @@ Passiflora pallens|pineland passionflower
 Passiflora pallida|corkystem passionflower
 Passiflora princeps|red passion-flower
 Passiflora quadrangularis|giant granadilla, badea
-Passiflora quetzal|circle passionfruit
+Passiflora quetzal|Circle passionfruit
 Passiflora rubra|dutchman's laudanum
 Passiflora serratodigitata|tagua tagua
 Passiflora sexflora|goatsfoot
@@ -20891,7 +20891,7 @@ Pittosporum hosmeri|Kona cheesewood
 Pittosporum kauaiense|Kauai cheesewood
 Pittosporum napaliense|royal cheesewood
 Pittosporum obcordatum|heart-leaved kohuhu
-Pittosporum patulum|Pitpat
+Pittosporum patulum|pitpat
 Pittosporum pentandrum|Taiwanese cheesewood
 Pittosporum ralphii|Ralph's desertwillow
 Pittosporum resiniferum|resin cheesewood
@@ -21120,7 +21120,7 @@ Plumeria alba|nosegaytree
 Plumeria obtusa|Singapore graveyard flower
 Plumeria rubra|templetree
 Poa abbreviata|short bluegrass
-Poa acicularifolia|limestone cushion poa, Ultramafic cushion poa
+Poa acicularifolia|limestone cushion poa, ultramafic cushion poa
 Poa alpigena|Kentucky bluegrass
 Poa alpina|alpine bluegrass
 Poa alsodes|grove bluegrass
@@ -21696,7 +21696,7 @@ Praecoxanthus aphyllus|leafless orchid
 Prasium majus|white hedgenettle, mediterranean prasium
 Prasophyllum affine|Heathland leek orchid
 Prasophyllum alpinum|alpine leek orchid
-Prasophyllum amoenum|dainty leek orchid
+Prasophyllum amoenum|Dainty leek orchid
 Prasophyllum anticum|Pretty Hill leek orchid
 Prasophyllum apoxychilum|tapered leek orchid
 Prasophyllum atratum|three hummock leek orchid
@@ -21714,7 +21714,7 @@ Prasophyllum caricetum|Cathcart leek orchid
 Prasophyllum castaneum|chestnut leek orchid
 Prasophyllum caudiculum|Guyra leek orchid
 Prasophyllum colensoi|common leek orchid
-Prasophyllum concinnum|Trim leek orchid
+Prasophyllum concinnum|trim leek orchid
 Prasophyllum constrictum|tawny leek orchid
 Prasophyllum correctum|Bairnsdale leek orchid
 Prasophyllum crebriflorum|crowded leek orchid
@@ -21771,7 +21771,7 @@ Prasophyllum patens|broad-lipped leek orchid
 Prasophyllum paulinae|Pauline's leek orchid
 Prasophyllum perangustum|Knocklofty leek orchid
 Prasophyllum petilum|Tarengo leek orchid
-Prasophyllum plumiforme|dainty leek orchid
+Prasophyllum plumiforme|Dainty leek orchid
 Prasophyllum praecox|early leek orchid
 Prasophyllum pruinosum|plum leek orchid
 Prasophyllum pulchellum|Pretty leek orchid
@@ -22156,7 +22156,7 @@ Psychotria rufipes|Pink wild coffee
 Psychotria tenuifolia|shortleaf wild coffee
 Psychotria wawrae|leatherleaf wild coffee
 Psychotria zombamontana|red birdberry
-Psydrax fragrantissimus|tonga quar
+Psydrax fragrantissimus|Tonga quar
 Psydrax locuples|krantz quar, sand quar, whipstick quar
 Ptelea crenulata|California hoptree
 Ptelea trifoliata|common hoptree, stinking ash, wafer ash
@@ -22259,7 +22259,7 @@ Pterostylis cobarensis|inland rustyhood
 Pterostylis coccina|scarlet greenhood
 Pterostylis collina|shiny bull orchid
 Pterostylis concava|pouched greenhood
-Pterostylis concinna|Trim greenhood
+Pterostylis concinna|trim greenhood
 Pterostylis conferta|Leprechaun greenhood
 Pterostylis crassa|coarse leafy greenhood
 Pterostylis crassicaulis|alpine swan greenhood
@@ -22344,7 +22344,7 @@ Pterostylis parva|fawn snail orchid
 Pterostylis parviflora|Tiny greenhood
 Pterostylis patens|Tutukiwi
 Pterostylis pedoglossa|prawn greenhood
-Pterostylis pedunculata|Maroonhood
+Pterostylis pedunculata|maroonhood
 Pterostylis perculta|ruddy hood
 Pterostylis petrosa|Riverina rustyhood
 Pterostylis picta|painted rufous greenhood
@@ -22361,7 +22361,7 @@ Pterostylis puberula|snail greenhood
 Pterostylis pulchella|waterfall greenhood
 Pterostylis pusilla|Tiny rustyhood
 Pterostylis recurva|jug orchid
-Pterostylis reflexa|dainty greenhood
+Pterostylis reflexa|Dainty greenhood
 Pterostylis revoluta|autumn greenhood
 Pterostylis riparia|streamside greenhood
 Pterostylis robusta|sharp-leaf greenhood
@@ -23301,7 +23301,7 @@ Rosa indica|cyme rose
 Rosa isaevii|Issayev's brier
 Rosa komarovii|Komarov's brier
 Rosa koreana|rose of Korea
-Rosa laevigata|Cherokee rose, Camelia rose, Mardan rose
+Rosa laevigata|Cherokee rose, camelia rose, Mardan rose
 Rosa micrantha|smallflower sweetbrier
 Rosa minutifolia|Baja rose
 Rosa mollis|Zakatalian brier
@@ -23513,7 +23513,7 @@ Rumex dentatus|toothed dock
 Rumex frutescens|wedgeleaf dock
 Rumex giganteus|pawale
 Rumex graminifolius|grassleaf sorrel
-Rumex hastatulus|heartwing sorrel, wild dock, hastate-leaved dock, hastateleaf dock, heart-Wing sorrel, heartwing dock, heartwing, wild sorrel
+Rumex hastatulus|heartwing sorrel, wild dock, hastate-leaved dock, hastateleaf dock, heart-wing sorrel, heartwing dock, heartwing, wild sorrel
 Rumex hesperius|western willow dock
 Rumex hydrolapathum|water dock
 Rumex hymenosepalus|canaigre dock
@@ -24214,7 +24214,7 @@ Schoenoplectus pungens|common threesquare, sharp club-rush
 Schoenoplectus subterminalis|swaying bulrush, water bulrush
 Schoenoplectus tabernaemontani|softstem bulrush, grey club-rush
 Schoenoplectus torreyi|Torrey's bulrush
-Schoenoplectus triqueter|streambank bulrush, Chair-maker's rush, triangular club-rush
+Schoenoplectus triqueter|streambank bulrush, chair-maker's rush, triangular club-rush
 Schoenorchis micrantha|tangled flea orchid
 Schoenorchis sarcophylla|fleshy flea orchid
 Schoenus apogon|smooth bogrush
@@ -24312,7 +24312,7 @@ Sclerocactus wrightiae|Wright's fishhook cactus
 Sclerocarpus africanus|African bonebract
 Sclerocarpus uniserialis|Mexican bonebract
 Sclerocarya birrea|marula
-Sclerochiton apiculatus|tonga blue-lips
+Sclerochiton apiculatus|Tonga blue-lips
 Sclerochiton odoratissimus|white-lips
 Sclerochloa dura|common hardgrass
 Sclerocroton integerrimus|duikerberry-tree
@@ -24328,7 +24328,7 @@ Sclerolaena tetracuspis|brigalow burr, dog burr
 Sclerolaena tricuspis|giant redburr
 Sclerolepis uniflora|pink bogbutton
 Scleromitrion cyananthum|blue-flowerd starviolet
-Scleromitrion diffusum|spreading Hedyotis
+Scleromitrion diffusum|spreading hedyotis
 Scleromitrion lancifolium|calycose mille graines
 Scleromitrion verticillatum|whorled oldenlandia
 Scleropogon brevifolius|burrograss
@@ -25224,7 +25224,7 @@ Solanum capsicoides|cockroach berry
 Solanum cardiophyllum|heartleaf horsenettle
 Solanum carolinense|Carolina horsenettle
 Solanum catombelense|bitter apple
-Solanum cheesmaniae|Gal·pagos tomato
+Solanum cheesmaniae|gal·pagos tomato
 Solanum citrullifolium|watermelon nightshade
 Solanum commersonii|Commerson's nightshade
 Solanum conocarpum|marron bacoba
@@ -25724,7 +25724,7 @@ Stachytarpheta strigosa|West Indian porterweed
 Stachytarpheta urticifolia|nettleleaf velvetberry
 Stackhousia monogyna|creamy stackhousia
 Stangeria eriopus|Natal grass cycad, Stanger's cycad
-Stanhopea xytriophora|the handled Stanhopea
+Stanhopea xytriophora|the handled stanhopea
 Stanleya albescens|white princesplume
 Stanleya confertiflora|Oregon princesplume
 Stanleya elata|Panamint princesplume
@@ -25747,7 +25747,7 @@ Steinchisma laxum|lax panicgrass
 Stelechocarpus burahol|kepel
 Stelis antillensis|Guadeloupe bonnet orchid
 Stelis gelida|flor de llanten
-Stelis immersa|sunken pleurothallis
+Stelis immersa|sunken Pleurothallis
 Stelis multirostris|ladies' bonnet orchid, ribbed bonnet orchid
 Stelis perpusilliflora|West Indian leach orchid
 Stelis pygmaea|pygmy leach orchid
@@ -26058,9 +26058,9 @@ Suregada procera|forest canaryberry, forest suregada
 Suregada zanzibariensis|sand canaryberry, woodland suregada
 Suriana maritima|bay cedar
 Swainsona galegifolia|smooth Darling pea
-Swainsona laxa|yellow Darling pea, yellow Swainson-pea
-Swainsona murrayana|Murray Swainson-pea, slender darling-pea, slender Swainson
-Swainsona recta|mountain Swainson-pea, small purple-pea
+Swainsona laxa|yellow Darling pea, yellow swainson-pea
+Swainsona murrayana|Murray swainson-pea, slender darling-pea, slender swainson
+Swainsona recta|mountain swainson-pea, small purple-pea
 Swallenia alexandrae|Eureka dunegrass
 Swietenia humilis|Honduras mahogany, Mexican mahogany, Pacific coast mahogany
 Swietenia macrophylla|Honduras mahogany, big leaf mahogany, bigleaf mahogany, Brazilian mahogany, large-leaved mahogany
@@ -26219,7 +26219,7 @@ Syzygium erythrocalyx|Johnstone River satinash, red bud satinash, scarlet satina
 Syzygium eucalyptoides|eucalypt eugenia
 Syzygium fibrosum|apricot satinash, Bamaga fibrous satinash, fibrous satinash, small red apple
 Syzygium forte|brown satinash, flaky-barked satinash, watergum, white apple
-Syzygium fratris|Brotherly Love lilly pilly
+Syzygium fratris|brotherly Love lilly pilly
 Syzygium grande|sea apple
 Syzygium graveolens|cassowary satinash
 Syzygium jambos|Malabar plum
@@ -26560,9 +26560,9 @@ Thelymitra apiculata|Cleopatra's needles
 Thelymitra arenaria|forest sun orchid
 Thelymitra aristata|great sun orchid
 Thelymitra atronitida|black-hooded sun orchid
-Thelymitra azurea|azure sun orchid
+Thelymitra azurea|Azure sun orchid
 Thelymitra basaltica|Grasslands sun orchid
-Thelymitra batesii|Plump sun orchid
+Thelymitra batesii|plump sun orchid
 Thelymitra benthamiana|leopard sun orchid
 Thelymitra bracteata|leafy sun orchid
 Thelymitra brevifolia|Peppertop sun orchid
@@ -26616,7 +26616,7 @@ Thelymitra occidentalis|western azure sun orchid
 Thelymitra pallidiflora|pale sun orchid
 Thelymitra paludosa|plain sun orchid
 Thelymitra pauciflora|slender sun orchid
-Thelymitra peniculata|Trim sun orchid
+Thelymitra peniculata|trim sun orchid
 Thelymitra petrophila|granite sun orchid
 Thelymitra planicola|glaucous sun orchid
 Thelymitra polychroma|Rainbow sun orchid
@@ -26856,7 +26856,7 @@ Tillandsia pruinosa|fuzzywuzzy airplant
 Tillandsia recurvata|small ballmoss, ball moss
 Tillandsia setacea|southern needleleaf
 Tillandsia simulata|Manatee River airplant
-Tillandsia sucrei|sucre tillandsia
+Tillandsia sucrei|Sucre tillandsia
 Tillandsia tenuifolia|narrowleaf airplant
 Tillandsia usneoides|Spanish moss
 Tillandsia utriculata|spreading airplant
@@ -27070,7 +27070,7 @@ Tribonanthes brachypetala|nodding tiurndin
 Tribulus cistoides|Jamaican feverplant, spiny-fruited caltop
 Tribulus terrestris|puncturevine, Mexican sandbur, tackweed, Texas sandbur
 Tricalysia capensis|forest bush-coffee
-Tricalysia delagoensis|tonga bush-coffee
+Tricalysia delagoensis|Tonga bush-coffee
 Tricardia watsonii|threehearts
 Trichanthecium parvifolium|smallflower panicgrass
 Trichanthodium skirrophorum|yellow woolly-heads
@@ -27381,7 +27381,7 @@ Trimezia steyermarkii|Steyermark's trimezia
 Triodanis coloradoensis|Colorado Venus' looking-glass
 Triodanis holzingeri|Holzinger's Venus' looking-glass, Holzinger's&nbsp, Venus'&nbsp, looking-glass
 Triodanis lamprosperma|prairie Venus' looking-glass
-Triodanis leptocarpa|slimpod Venus' looking-glass, Slim-pod&nbsp, Venus'&nbsp, looking-glass
+Triodanis leptocarpa|slimpod Venus' looking-glass, slim-pod&nbsp, Venus'&nbsp, looking-glass
 Triodanis perfoliata|small Venus' looking-glass, clasping Venus' looking-glass, claspingleaf Venus'-looking-glass, Venus' looking glass
 Triodanis texana|Texas Venus' looking-glass
 Triodia basedowii|hard spinifex
@@ -27654,7 +27654,7 @@ Vaccinium tenellum|small black blueberry, small cluster blueberry, southern dwar
 Vaccinium uliginosum|bog blueberry, bog bilberry, alpine bilberry, bog whortleberry, northern bilberry
 Vaccinium virgatum|smallflower blueberry, rabbiteye blueberry, swamp blueberry
 Vaccinium vitis-idaea|lingonberry, cowberry, mountain cranberry, northern mountain cranberry
-Vachellia abyssinica|flat top acacia
+Vachellia abyssinica|flat Top acacia
 Vachellia anegadensis|blackbrush wattle, Pokemeboy
 Vachellia bravoensis|Bravo acacia, Schaffner's wattle
 Vachellia caven|Roman-cassie
@@ -27739,7 +27739,7 @@ Vancouveria chrysantha|golden insideout flower
 Vancouveria hexandra|white insideout flower, white inside-out-flower
 Vancouveria planipetala|redwood insideout flower
 Vanda hindsii|native strap orchid
-Vanda miniata|Rust-red vanda
+Vanda miniata|rust-red vanda
 Vanda roeblingiana|Roebelen's vanda
 Vanda tessellata|grey orchid
 Vandellia diffusa|spreading false pimpernel
@@ -27938,7 +27938,7 @@ Veronica urticifolia|nettle-leaved speedwell
 Veronica utahensis|western kittentails
 Veronica verna|spring speedwell, vernal speedwell
 Veronica wormskjoldii|American alpine speedwell, alpine speedwell
-Veronica wyomingensis|Wyoming besseya, Wyoming kitten-tails
+Veronica wyomingensis|Wyoming besseya, Wyoming Kitten-tails
 Verschaffeltia splendida|latanier slat
 Verticordia albida|white featherflower
 Verticordia mitchelliana|rapier featherflower
@@ -28188,7 +28188,7 @@ Vitex cooperi|Cuajado fiddlewood
 Vitex divaricata|higuerillo
 Vitex ferruginea|plum fingerleaf
 Vitex fischeri|Meru oak
-Vitex gaumeri|walking lady, Yax-nik
+Vitex gaumeri|walking lady, yax-nik
 Vitex glabrata|smooth chastetree, smooth chaste-tree
 Vitex harveyana|scrambling fingerleaf
 Vitex negundo|Chinese chastetree, Chinese chaste-tree
