@@ -4,8 +4,11 @@
 //   150"  150in              -> inches            3.2m  320cm  3200mm -> metric
 // A length can carry an angle after '<' (AutoCAD polar form): 12'6<30 = 12 ft 6 in at 30 degrees (anticlockwise from east).
 // Returns { inches, angle|null } or null if it can't be read.
+// what fmtIn writes is read back too, and the curly quotes of a phone: 12′-6½″, 12’6”
+const FRAC = { '⅛': '1/8', '¼': '1/4', '⅜': '3/8', '½': '1/2', '⅝': '5/8', '¾': '3/4', '⅞': '7/8' };
+const plain = (t) => t.replace(/[′’‘]/g, "'").replace(/[″”“]/g, '"').replace(/−/g, '-').replace(/[⅛¼⅜½⅝¾⅞]/g, (c) => ` ${FRAC[c]}`);
 export function parseLength(text) {
-  const t = String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const t = plain(String(text || '')).trim().toLowerCase().replace(/\s+/g, ' ');
   if (!t) return null;
   const [lenPart, angPart] = t.split('<');
   let angle = null;

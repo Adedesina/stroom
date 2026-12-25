@@ -5,6 +5,8 @@
 - **The parts of a front.** Any window can have piers between it and the next, a dark panel from floor to floor, an iron balcony, a pediment over it, and a band along the wall. Each has its sizes to type. Frames and iron have a color of their own.
 - **A downtown corner building, laid out by the bay**, in the House sheet: storefronts, a floor of arches, a shaft of floors that are all one floor, a crown and a deep cornice. It is drawn after photographs of the Gwynne Building in Cincinnati. Every size is judged by eye, and the sheet says so.
 - **Cornices turn the corner** in a mitre, and their brackets stand between the windows. On a painted wall, glass is darker from outside and the sides of a window have the color of the wall.
+- **Large buildings open and change much faster.** The eleven floors of the corner building opened in 5 seconds and now open in under half a second.
+- **A length can be typed the way Stroom writes it**: 12′-6½″, and with the curly quotes of a phone.
 - In an IFC file (experimental) balconies and pediments go along with their window. Piers, panels, bands and cornices are not in the file yet, and the file window says so.
 
 ## Not released yet · a whole house, the ground, and roofs that hold

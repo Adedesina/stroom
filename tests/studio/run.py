@@ -3880,7 +3880,7 @@ def _(a):
 
 @test('HS01', 'A house laid out from its sheet: every kind has openings that fit, a dressed roof, no fault but the stairs that are still to draw; at its smallest and its largest too; five floors; what was drawn before is not in it')
 def _(a):
-    o = {}; a.reset([]); a.ev("(__rg.studio.houses(), 0)"); a.w(500); o['7 kinds'] = a.ev("document.querySelectorAll('.hs-b').length") == 7; a.ev("(document.querySelector('.hs-b[data-k=row]').click(), 0)"); put = lambda i, v: a.ev("([i, v]) => { const e = document.getElementById(i); e.value = v; e.onchange(); }", [i, v]); put('hs_floors', '9'); o['held at five floors'] = a.ev("document.getElementById('hs_floors').value") == '5'; put('hs_w', '30')
+    o = {}; a.reset([]); a.ev("(__rg.studio.houses(), 0)"); a.w(500); o['8 kinds'] = a.ev("document.querySelectorAll('.hs-b').length") == 8; a.ev("(document.querySelector('.hs-b[data-k=row]').click(), 0)"); put = lambda i, v: a.ev("([i, v]) => { const e = document.getElementById(i); e.value = v; e.onchange(); }", [i, v]); put('hs_floors', '9'); o['held at five floors'] = a.ev("document.getElementById('hs_floors').value") == '5'; put('hs_w', '30')
     a.ev("(document.getElementById('hsGo').click(), 0)"); a.w(3000); o['five floors in 3D'] = a.ev("[__rg.project.levelOrder.length, !!__rg.ui.in3d]") == [5, True]; a.ev("(__rg.studio.go('plan'), 0)"); a.w(500); o['30 ft wide over the brick'] = a.ev("(() => { const w = Object.values(__rg.state.walls).find((q) => q.id.endsWith('_S')); return (w.x2 - w.x1) / 2 + w.thick / 12; })()") == 30; bad = []
     for k in ('square', 'colonial', 'tudor', 'cape', 'ranch', 'suburb', 'row'):
         for add, end in ((False, None), (True, None), (True, 0), (False, 1)):
@@ -3959,6 +3959,21 @@ def _(a):
         if len(a.ev('Object.keys(__rg.state.wins)')) <= 2: break
         a.ev('(__rg.undo(), 0)'); a.w(120)
     o['back to the one that was drawn'] = sorted(a.ev('Object.keys(__rg.state.wins)')) == ['w1', 'w2']; return all(v is True for v in o.values()), json.dumps(o)
+@test('BY03', 'The width a bay is offered with is taken as it stands; a width that was typed waits for the press; every length that is written can be read back, with the quotes of a phone too')
+def _(a):
+    T = lambda i, p, q: {**W(i, p, q), 'thick': 12}; L = [T('S',(0,40),(120,40)),T('E',(120,40),(120,0)),T('N',(120,0),(0,0)),T('W',(0,0),(0,40)),{'t':'addWin','id':'w1','wall':'S','s':8,'width':8,'sill':24,'head':84}]; o = {}
+    n = lambda: a.ev("Object.values(__rg.state.wins).filter((q) => q.wall === 'S').length"); pick = lambda *w: (a.ev("(L) => (__rg.studio.api.select(L), __rg.studio.use('wall', true), 0)", list(w)), a.w(500)); v = lambda i: a.p.input_value(i)
+    a.reset(L); pick('S'); o['offered'] = v('#sBayW') == '12′' or v('#sBayW'); a.p.click('#sBayGo'); a.w(400); o['taken as it stands'] = n() == 5 or n()
+    a.reset(L); pick('S'); a.p.fill('#sBayW', "10'"); a.p.fill('#sBayU', '1'); a.w(1500); o['still what was typed'] = [v('#sBayW'), v('#sBayU')] == ["10'", '1'] or [v('#sBayW'), v('#sBayU')]; pick('E'); pick('S'); o['other walls, a new offer'] = [v('#sBayW'), v('#sBayU')] == ['12′', '0'] or [v('#sBayW'), v('#sBayU')]
+    o['read back'] = a.ev("(async () => { const U = await import('/src/units.js'), bad = []; for (let i = 0; i < 400; i += 0.125) if (U.parseLength(U.fmtIn(i))?.inches !== i) bad.push(U.fmtIn(i)); if (U.parseLength('12’6”')?.inches !== 150) bad.push('phone'); return bad.length ? bad.slice(0, 5) : true; })()")
+    return all(q is True for q in o.values()) and not a.errors, json.dumps([o, a.errors], ensure_ascii=False)
+@test('BY04', 'How far a floor lies from the nearest glass: the quick way gives what measuring every point gives, along walls, on slants and with one window alone')
+def _(a):
+    a.reset(); bad = a.ev('''(async () => { const { nearestOf } = await import('/src/nearest.js'); let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, bad = [];
+      for (let k = 0; k < 200; k++) { const P = []; for (let w = 0; w <= k % 9; w++) { const x = r() * 200, y = r() * 90, t = [0, Math.PI / 2, r() * 6][k % 3 === 2 ? 2 : w % 2]; for (let i = 0; i < 1 + (k % 14); i++) P.push({ x: x + Math.cos(t) * i, y: t ? y + Math.sin(t) * i : y }); }
+        const f = nearestOf(P); for (let i = 0; i < 60; i++) { const x = Math.floor(r() * 200) + 0.5, y = Math.floor(r() * 90) + 0.5, want = Math.min(...P.map((p) => (x - p.x) ** 2 + (y - p.y) ** 2)); if (f(x, y) !== want) bad.push([k, f(x, y), want]); } }
+      return bad.slice(0, 4).concat(nearestOf([])(1, 1) === Infinity ? [] : ['none']); })()''')
+    return bad == [], f'{bad}'
 @test('BY02', 'The corner building by the bay: laid out from the sheet, every opening fits, the middle floors are one floor, a change to one window is a change to the shaft; the cornice turns the corner; a balcony is made of closed solids')
 def _(a):
     a.reset([]); o = {}; a.ev("(__rg.studio.houses(), 0)"); a.w(300); a.p.click('[data-k=block]'); a.w(300); o['said to be judged by eye'] = 'no measurements were found' in a.p.inner_text('.hs'); a.p.click('#hsGo'); a.p.wait_for_function("__rg.project.levelOrder.length === 11", timeout=20000); a.w(1500); a.ev("(__rg.studio.go('plan'), 0)")

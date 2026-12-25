@@ -1,5 +1,6 @@
 // Turns a state into everything the editor shows: rooms, tags, checks, walking reach,
 // daylight and metrics. Pure function of the state; fast enough to run on every drag frame.
+import { nearestOf } from './nearest.js';
 import { clearShare, glassShare, rowsOf } from './infill.js';
 import { underAt, eavesOf } from './roof.js';
 import { useOf, occupants } from './spaces.js';
@@ -695,11 +696,10 @@ export function analyze(s, opts = {}) {
   for (const rm of rooms) {
     const pts = windowPts.filter((p) => p.room === rm.id);
     if (!pts.length) continue;
-    let worst = 0, worstC = rm.cells[0];
+    let worst = 0, worstC = rm.cells[0]; const near = nearestOf(pts);
     for (const c of rm.cells) {
       const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy;
-      let best = Infinity;
-      for (const p of pts) { const d = (x - p.x) ** 2 + (y - p.y) ** 2; if (d < best) best = d; }
+      const best = near(x, y);
       day[c] = Math.sqrt(best) * CELL_FT;
       if (day[c] > worst) { worst = day[c]; worstC = c; }
     }
