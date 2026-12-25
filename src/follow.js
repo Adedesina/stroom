@@ -221,7 +221,8 @@ export function withRoofs(s, op, after, lost = []) {
   const R = Object.values(s.shapes || {}).filter(rests); if (!R.length) return op; const t = after(op), more = [], T = Object.values(t.shapes || {}).filter(rests), M0 = new Map(), M1 = new Map(); let G0, G1;
   for (const sh of R) {
     const n = t.shapes?.[sh.id]; if (!rests(n)) continue; const a = groundOf(s, sh, R, M0); let b = groundOf(t, n, T, M1), P0 = straight(world(sh)), P1 = straight(world(n)); const loose = () => { const { on, ...q } = n.slope; more.push({ t: 'setShape', id: sh.id, set: { slope: q } }); };
-    if (!b && !a && n.slope.on.some((id) => t.walls[id])) { const set = sidewise(s, t, sh, n); if (set) more.push({ t: 'setShape', id: sh.id, set }); continue; }
+    const round = (q) => wholeOf(q, geoOf(q, Object.keys(q.walls)).geo).some((o) => o.ids.some((id) => n.slope.on.includes(id)));      // do its walls close, together with all the others? Where this very step closes them, the roof takes that outline (below)
+    if (!b && !a && n.slope.on.some((id) => t.walls[id]) && (round(s) || !round(t))) { const set = sidewise(s, t, sh, n); if (set) more.push({ t: 'setShape', id: sh.id, set }); continue; }
     if (!b) { if (!n.slope.on.some((id) => t.walls[id])) { loose(); continue; } const { geo } = geoOf(t, Object.keys(t.walls)), all = (Object.values(n.slope.by || {}).some((v) => v?.meets) ? outlinesOf(t, geo) : wholeOf(t, geo)).map((q) => ({ q, n: q.ids.filter((id) => n.slope.on.includes(id)).length })).sort((x, y) => y.n - x.n)[0]; if (!all?.n) continue; b = { ...all.q, others: null }; }
     const fits = same(P1, straight(b.ring)), moved = !a || !same(a.ring, b.ring), dz = a ? b.z - a.z : 0, o = frameOf(n).o;
     if (!fits && !moved && same(P0, a.ring, 1)) { loose(); continue; }      // it was drawn otherwise, or carried off
