@@ -15,6 +15,7 @@
 import { RULES } from './rules.js';
 import { intersect, ringArea, union } from './walls.js';
 import { liftPlan } from './lifts.js';
+import { escPlan } from './escalator.js';
 
 const CELL = 6;
 export const SHAPES = [['straight', 'Straight'], ['L', 'L, quarter landing'], ['U', 'U, half landing']];
@@ -33,6 +34,7 @@ export const turnsFor = (rise, maxR = RULES.stairRiser.value) => { const n = Mat
 // slab: how thick the floor above is (in)
 export function stairPlan(st, rise, slab = RULES.slabDepth.value, opts = {}) {
   if (st.shape === 'lift') return liftPlan(st);
+  if (st.shape === 'escalator') return escPlan(st, rise, slab);
   if (st.shape === 'runs') return runsPlan(st, rise, opts);
   const maxR = st.riser || RULES.stairRiser.value, n = Math.max(2, Math.ceil(rise / maxR - 1e-9)), R = rise / n;
   const T = st.tread / CELL, Wd = st.width / CELL, hw = Wd / 2, s = st.side < 0 ? -1 : 1;
@@ -297,9 +299,9 @@ export function railMesh(r, size = 1.5) {
   for (const [x, y, z] of posts) box([[x - e, y - e, z], [x + e, y - e, z], [x + e, y + e, z], [x - e, y + e, z]], 0, r.h - ez);
   return out;
 }
-const BOX_T = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], ...[0, 1, 2, 3].flatMap((i) => { const n = (i + 1) % 4; return [[i, n, n + 4], [i, n + 4, i + 4]]; })];
+export const BOX_T = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], ...[0, 1, 2, 3].flatMap((i) => { const n = (i + 1) % 4; return [[i, n, n + 4], [i, n + 4, i + 4]]; })];
 // a closed piece turned so its faces look out (its signed volume, in plan cells and inches, comes out positive)
-function solidOf(q) {
+export function solidOf(q) {
   let vol = 0; for (const [a, b, c] of q.t) { const A = q.v[a], B = q.v[b], C = q.v[c]; vol += A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0]); }
   if (vol < 0) q.t = q.t.map(([a, b, c]) => [a, c, b]); return q;
 }
@@ -339,7 +341,7 @@ export function flightProfile(n, R, T, waist = 6) {
 }
 // an existing stair of fixed shape as runs, so it can be edited run by run (the shape it had stays the same)
 export function asRuns(st, rise) {
-  if (st.shape === 'runs' || st.shape === 'lift') return null; const pl = stairPlan(st, rise); if (pl.turns > 1) return null;
+  if (['runs', 'lift', 'escalator'].includes(st.shape)) return null; const pl = stairPlan(st, rise); if (pl.turns > 1) return null;
   const U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]], loc = (p) => { const d = [p[0] - st.x, p[1] - st.y]; return [d[0] * U[0] + d[1] * U[1], d[0] * V[0] + d[1] * V[1]]; };
   const runs = [{ a: 0, b: 0, d: 0, n: pl.flights[0] }];
   if (pl.flights.length > 1) {

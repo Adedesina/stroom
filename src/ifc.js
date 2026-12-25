@@ -9,11 +9,16 @@
 // with y up, so y changes sign (a flip of the page, not a mirror of the building). Checked by tests/ifc/verify.py with another library.
 import { wallT, wallHs, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
 import { frame, subPath } from './openings.js';
-import { DOOR_H, shapedCut, wallPrisms, shapesOf } from './prisms.js';
+import { DOOR_H, doorTop, shapedCut, wallPrisms, shapesOf } from './prisms.js';
 import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
 import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
+import { liftMesh } from './liftparts.js';
+import { escMesh } from './escalator.js';
+import { garageMesh, GARAGE } from './garage.js';
+import { RULES } from './rules.js';
+import { DRIVES } from './lifts.js';
 import { shapesOf as solidsOf, cutLevel, roomOver, slabHits, slabParts, sliceAt } from './carve.js';
 import { quantities } from './solids.js';
 import { raised, fillOf } from './built.js';
@@ -122,9 +127,14 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const furn = Object.keys(state.furn); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
   // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb
   // through is in the slab of the level above, and so in that level's file)
-  plan.stairs = (A.stairs || []).filter((p) => !p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
+  plan.stairs = (A.stairs || []).filter((p) => !p.lift && !p.esc && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
   say(plan.inFile, plan.stairs.length, 'stair', 'its flights, landings and railings, with what they are made of', plan.stairs.map((p) => p.id));
-  if (!sel || Object.keys(state.stairs || {}).some((i) => sel.has(i))) say(plan.out, lifts, 'lift', 'not supported yet');
+  plan.escs = (A.stairs || []).filter((p) => p.esc && state.stairs?.[p.id] && (!sel || sel.has(p.id)));
+  say(plan.inFile, plan.escs.length, 'escalator', 'its truss, steps, floor plates, glass and handrails', plan.escs.map((p) => p.id)); if (level.elev === 0) say(plan.out, plan.escs.length, 'escalator pit', 'its sizes travel as numbers on the escalator');
+  plan.lifts = (A.stairs || []).filter((p) => p.lift && state.stairs?.[p.id] && (!sel || sel.has(p.id)));
+  say(plan.inFile, plan.lifts.length, 'lift', 'its car and doors, with its rails, weight or jacks when its kind is known', plan.lifts.map((p) => p.id));
+  const shafted = plan.lifts.filter((p) => p.drive); say(plan.out, shafted.length, 'lift pit and shaft head', 'its sizes travel as numbers on the lift; walls round it are the ones you drew', shafted.map((p) => p.id)); plan.out.filter((o) => o.what === 'lift pit and shaft head').forEach((o) => { o.many = 'lift pits and shaft heads'; });
+  if (!sel) say(plan.out, lifts - plan.lifts.length, 'lift', 'starts on a lower level, and goes in that level\'s file');
   if (!sel) { const rooms = A.rooms.filter((r) => r.area >= 6 && !r.out).length; say(plan.out, rooms, 'room', 'names, uses and areas: not supported yet'); }
   say(plan.out, others, 'other level', 'one level per file for now');
   plan.out.push({ n: 0, what: 'Dimension lines, the site and the lot', why: 'sizes travel as numbers on each element', ids: [] });
@@ -162,7 +172,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const api = new W.IfcAPI(); api.SetWasmPath(new URL('../vendor/web-ifc/', import.meta.url).pathname, true); await api.Init(undefined, true);
   const m = api.CreateModel({ schema: W.Schemas.IFC4, name: `${name}.ifc`, description: ['ViewDefinition [notYetAssigned]'], authors: [''], organizations: [''], authorization: '' });
   try {
-  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.shapes || []).length + (plan.members || []).length + 1; let done = 0;
+  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.lifts || []).length + (plan.escs || []).length + (plan.shapes || []).length + (plan.members || []).length + 1; let done = 0;
   const step = async () => { done++; if (onStep) await onStep(done, total); if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
   const E = (cls, ...a) => { const o = new I[cls](...a); try { api.WriteLine(m, o); } catch (e) { throw new Error(`Could not write ${cls}: ${e.message}`); } return new W.Handle(o.expressID); };
   const L = (v) => new I.IfcLabel(v), T = (v) => (v ? new I.IfcText(v) : null), N = (v) => new I.IfcLengthMeasure(v), P = (v) => new I.IfcPositiveLengthMeasure(v), R = (v) => new I.IfcReal(v);
@@ -292,7 +302,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
 
   const clear = level.height - level.over, inStorey = [], mats = new Map(), usage = [], wallF = {}, wallH = {}, wallTop = {}, fit = plan.cut?.fit, topOf = (id, h) => (fit?.taller(id) ? Math.max(h, fit.top(id) * IN) : h);      // wallTop: as high as a roof takes it, at its highest
   const openRings = (g) => { for (const x of net.walls.values()) { const o = x.openings.find((q) => q.id === g.id); if (o) return o.rings.filter((r) => Math.abs(ringArea(r)) > 1e-3); } return []; };
-  const heights = (g) => { const h = wallTop[g.wall], door = g.kind !== 'window'; return [door ? 0 : Math.min(h, g.sill * IN), Math.min(h, door ? DOOR_H * 12 * IN : g.head * IN)]; };
+  const heights = (g) => { const h = wallTop[g.wall], door = g.kind !== 'window'; return [door ? 0 : Math.min(h, g.sill * IN), Math.min(h, door ? doorTop(g) * 12 * IN : g.head * IN)]; };
 
   // ---- walls ----
   for (const { w: x, rings, as } of plan.walls) {
@@ -363,9 +373,9 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const bent = !door && g.glaze !== 'flat' && (F.arc || F.spline), pcs = bent ? [strip(F, g.s0, g.s1, half)] : door ? [chord(F.at(g.s0).p, F.at(g.s1).p, half)] : g.panes.map(([p, q]) => chord(p, q, half));
     const back = Math.hypot(...[0, 1].map((q) => w(F.at(g.s0).p)[q] - o[q])) > 1, arch = !door && shaped(g), thin = half * 2 * MM;
     const rep = own ? faceted(mesh(own.list.map((p) => p.mesh), own.to, f, z0)) : arch ? (bends(x) ? shape([skin(g, x, f, z0, half)], null, true) : shape([across(g, z0, z1, back, thin)])) : shape(pcs.map((q) => solid(profile(q, f), 0, z1 - z0))), atLeft = door && Math.hypot(...[0, 1].map((q) => w(g.hingeP)[q] - o[q])) < 1;
-    const h = door ? await std('IfcDoor', key, g.id, `Door ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcDoorTypeEnum.DOOR, g.twin ? D.DOUBLE_DOOR_SINGLE_SWING : atLeft ? D.SINGLE_SWING_LEFT : D.SINGLE_SWING_RIGHT, null)
+    const h = door ? await std('IfcDoor', key, g.id, `Door ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcDoorTypeEnum.DOOR, g.up ? (g.up === 'rollup' ? D.ROLLINGUP : D.USERDEFINED) : g.twin ? D.DOUBLE_DOOR_SINGLE_SWING : atLeft ? D.SINGLE_SWING_LEFT : D.SINGLE_SWING_RIGHT, g.up && g.up !== 'rollup' ? L(g.up === 'sectional' ? 'SECTIONAL_OVERHEAD' : 'SWING_UP') : null)
       : await std('IfcWindow', key, g.id, `Window ${g.id}`, f, rep, P(z1 - z0), P(len), I.IfcWindowTypeEnum.WINDOW, I.IfcWindowTypePartitioningEnum.SINGLE_PANEL, null);
-    await facts(key, h, g.id, door ? 'Qto_DoorBaseQuantities' : 'Qto_WindowBaseQuantities', { Width: len, Height: z1 - z0 }, { HostWall: g.wall, AlongWall: g.s0 * MM, ...(door ? (own && g.inside ? { InWindow: g.inside } : { Placeholder: 'Plain panel: Stroom has no door frame or leaf thickness' }) : { SillHeight: z0, HeadHeight: z1, ...(own && !door ? { Parts: own.list.map((p) => p.id).join(' ') } : {}), ...(g.from ? { PartOf: g.from.id, PartOfLevel: g.from.level } : {}) }) });
+    await facts(key, h, g.id, door ? 'Qto_DoorBaseQuantities' : 'Qto_WindowBaseQuantities', { Width: len, Height: z1 - z0 }, { HostWall: g.wall, AlongWall: g.s0 * MM, ...(g.up ? { Opens: GARAGE[g.up], RoomOverIn: g.need.over, RoomBesideIn: g.need.side, RoomBehindIn: g.need.back } : door ? (own && g.inside ? { InWindow: g.inside } : { Placeholder: 'Plain panel: Stroom has no door frame or leaf thickness' }) : { SillHeight: z0, HeadHeight: z1, ...(own && !door ? { Parts: own.list.map((p) => p.id).join(' ') } : {}), ...(g.from ? { PartOf: g.from.id, PartOfLevel: g.from.level } : {}) }) });
     return h;
   }
   for (const { g: g0, as, bare, low } of plan.opens) {
@@ -377,7 +387,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
       const cutter = fm ? faceted(mesh([solidCut], inWall(hF, fm.o, fm.T), f, z0)) : arch ? (bends(hw) ? shape([skin(g, hw, f, z0, wallT(hw) / 2 + 0.1)], null, true) : shape([across(g, z0, z1, far, (wallT(hw) + 0.2) * MM)])) : null;
       const op = await std('IfcOpeningElement', k, `${g.id}:opening${b.id === g.wall ? '' : ':' + b.id}`, `Opening ${g.id}`, f, made_ ? null : cutter || shape([solid(profile(strip(frame(state.walls[b.id]), b.s0, b.s1, wallT(state.walls[b.id]) / 2 + 0.1), f), 0, z1 - z0)]), I.IfcOpeningElementTypeEnum.OPENING);
       E('IfcRelVoidsElement', await G(`${k}/voids`), null, null, null, hb, op); if (i || bare || as !== 'hole' || g.fill === 'none') continue;
-      const full = g0.kind === 'window' && (g0.form || inGlassDoor(plan.A, g0)) ? filled(g0, state.walls[g.wall]) : null, h = await leaf(g, wallF[g.wall], z0, z1, low || (full && { list: full.window, to: full.to })); E('IfcRelFillsElement', await G(`${key}/fills`), null, null, null, op, h); inStorey.push(h);
+      const full = g0.kind === 'window' && (g0.form || inGlassDoor(plan.A, g0)) ? filled(g0, state.walls[g.wall]) : null, h = await leaf(g, wallF[g.wall], z0, z1, low || (full ? { list: full.window, to: full.to } : g.up ? { list: garageMesh(g).map((q) => ({ mesh: q })), to: (p) => [p[0], p[1]] } : null)); E('IfcRelFillsElement', await G(`${key}/fills`), null, null, null, op, h); inStorey.push(h);
       if (full?.door.length) { const dh = (g0.door?.head ?? DOOR_H * 12) * IN, e = await leaf(full.d, wallF[g.wall], 0, dh, { list: full.door, to: full.to }); E('IfcRelFillsElement', await G(`${lv}/door/${full.d.id}/fills`), null, null, null, op, e); inStorey.push(e); }
     }
     await step();
@@ -474,6 +484,24 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     await step();
   }
 
+  // ---- lifts: an IfcTransportElement ELEVATOR, standing on the lowest level it serves, made of the parts 3D shows ----
+  for (const pl of plan.lifts || []) {
+    const key = `${lv}/lift/${pl.id}`, f = place(st, w([(pl.doorLine[0][0] + pl.doorLine[1][0]) / 2, (pl.doorLine[0][1] + pl.doorLine[1][1]) / 2]), wd(pl.u), elev), own = liftMesh(pl).filter((q) => !['pit', 'head', 'room'].includes(q.part)), ring = ringArea(pl.outline) < 0 ? [...pl.outline].reverse() : pl.outline;
+    const rep = own.length ? faceted(mesh(own, (p) => [p[0], p[1]], f, 0)) : shape([solid(profile(refit(ring), f), 0, 90 * IN)]);
+    const h = await std('IfcTransportElement', key, pl.id, `Lift ${pl.id}`, f, rep, I.IfcTransportElementTypeEnum.ELEVATOR); inStorey.push(h);
+    const vals = [['ClearWidth', P(pl.width * IN)], ['ClearDepth', P(pl.depth * IN)], ...(pl.drive ? [['ClearHeight', P(RULES.liftCarHeight.value * IN)]] : [])].map(([k, v]) => E('IfcPropertySingleValue', new I.IfcIdentifier(k), null, v, null));
+    psets.push([`${key}/common`, h, E('IfcPropertySet', await G(`${key}/common`), null, L('Pset_TransportElementElevator'), null, vals)]);
+    await facts(key, h, pl.id, null, null, { Drive: pl.drive ? DRIVES[pl.drive] : 'not picked', DoorIn: pl.door, TravelIn: Math.round((pl.rise || 0) * 100) / 100, Stops: pl.stopsAt?.length || 1, ...(pl.drive ? { PitIn: pl.pit, OverheadIn: pl.over } : {}) });
+    await step();
+  }
+
+  // ---- escalators: an IfcTransportElement ESCALATOR on the level its lower end stands on, made of the parts 3D shows ----
+  for (const pl of plan.escs || []) {
+    const key = `${lv}/escalator/${pl.id}`, f = place(st, w(pl.o), wd(pl.u), elev), h = await std('IfcTransportElement', key, pl.id, `Escalator ${pl.id}`, f, faceted(mesh(escMesh(pl), (p) => [p[0], p[1]], f, 0)), I.IfcTransportElementTypeEnum.ESCALATOR); inStorey.push(h);
+    await facts(key, h, pl.id, null, null, { StepWidthIn: pl.width, SlopeDegrees: pl.angle, Runs: pl.run, RiseIn: Math.round(pl.rise * 100) / 100, LengthIn: Math.round(pl.H * 100) / 100, PitLengthIn: RULES.escalator.pit, PitWidthIn: pl.pitW, PitDepthIn: RULES.escalator.pitDepth });
+    await step();
+  }
+
   // ---- the slab this level stands on ----
   if (plan.slab) {
     const d = level.slab * IN, f = place(st, [0, 0], [1, 0], elev), key = `${lv}/slab`;
@@ -490,7 +518,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(mk), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
-  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...(plan.members || []).map((b) => `${b.id}${b.el.role === 'joist' ? `:${b.key.split(':')[1]}` : ''}${b.part === 'out' ? ':casing' : ''}`), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id)].filter((id) => !there.has(id));
+  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...(plan.members || []).map((b) => `${b.id}${b.el.role === 'joist' ? `:${b.key.split(':')[1]}` : ''}${b.part === 'out' ? ':casing' : ''}`), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id), ...(plan.lifts || []).map((p) => p.id), ...(plan.escs || []).map((p) => p.id)].filter((id) => !there.has(id));
   if (lost.length) throw new Error(`${lost.length} of the promised elements did not get written (${lost.slice(0, 3).join(', ')})`);
   await step();
   // web-ifc 0.0.81 leaves the header's last field empty ($) where the standard wants text

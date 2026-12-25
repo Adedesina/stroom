@@ -4,6 +4,7 @@ import { toPlan, toGrid, isRound } from './colgrid.js';
 import { frame } from './openings.js';
 import { centerline, pathLength, pointAt, closest, wallT } from './walls.js';
 import { isCurved, isSpline } from './curve.js';
+import { moveShape, shapeFoot } from './shapes.js';
 const r6 = (v) => (Math.abs(v - Math.round(v)) < 1e-5 ? Math.round(v) : Math.round(v * 1e6) / 1e6), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 export const gridOfWall = (s, w) => (!s.grids || !w || w.follow === false ? null : w.follow ? s.grids[w.follow] || null : Object.values(s.grids).find((g) => g.walls) || null);
 export const followers = (s, g) => Object.values(s.walls || {}).filter((w) => gridOfWall(s, w)?.id === g.id && !w.lock);
@@ -23,6 +24,9 @@ const strikes = (p, d, P, near, more = 0) => { let best = null; P.slice(1).forEa
 export function followGrid(s, was, now) {
   const go = carried(was, now); if (!go) return; const F = followers(s, now); if (!F.length) return; const mine = new Set(F.map((w) => w.id)), stay = Object.values(s.walls).filter((w) => !mine.has(w.id)), old = new Map(F.map((w) => [w.id, structuredClone(w)])), P0 = new Map(Object.values(s.walls).map((w) => [w.id, centerline(w)]));
   const opens = [...Object.values(s.doors || {}), ...Object.values(s.wins || {})].filter((o) => o.s != null && s.walls[o.wall]).map((o) => { const f = frame(s.walls[o.wall]), m = o.s + o.width / 2; return { o, k: m / f.L, p: f.at(m).p }; });
+  // the same for a lift on its wall, a row in chosen places, and a hole cut in one wall
+  const mark = (id, at) => { const f = frame(s.walls[id]); return { k: at / f.L, p: f.at(at).p }; }, lifts = Object.values(s.stairs || {}).filter((q) => s.walls[q.host?.wall]).map((q) => ({ id: q.id, ...mark(q.host.wall, q.host.s) })), rows = Object.values(s.rows || {}).filter((q) => q.at && s.walls[q.wall]).map((r) => ({ id: r.id, M: r.at.map((m) => mark(r.wall, m)) }));
+  const cuts = Object.values(s.shapes || {}).filter((h) => h.cut && s.walls[h.only?.[0]] && h.only.every((x) => s.walls[x])).map((h) => { const P = shapeFoot(h).rings.flat(), mid = (i) => (Math.min(...P.map((p) => p[i])) + Math.max(...P.map((p) => p[i]))) / 2, c = [mid(0), mid(1)], f = frame(s.walls[h.only[0]]), a = f.along(c), g = f.at(a); return { id: h.id, wall: h.only[0], c, k: a / f.L, g, d: (c[0] - g.p[0]) * g.n[0] + (c[1] - g.p[1]) * g.n[1] }; });
   // who meets whom, before anything moves
   const near = (w, e, v) => { const p = end(w, e), c = closest(P0.get(v.id), p); if (c.d > Math.max(0.05, wallT(v) / 2 + 0.05)) return null; const at = [0, 1].find((k) => dist(end(v, k), p) < 0.06); return { w: w.id, e, v: v.id, corner: at ?? null }; }, all = Object.values(s.walls), joins = all.flatMap((w) => [0, 1].flatMap((e) => all.filter((v) => v !== w && !(mine.has(w.id) === false && !mine.has(v.id))).map((v) => near(w, e, v)).filter(Boolean)));
   for (const w of F) {
@@ -37,7 +41,12 @@ export function followGrid(s, was, now) {
   for (const w of F) { const o = old.get(w.id); if (dist(end(w, 0), end(o, 0)) < 2e-5 && dist(end(w, 1), end(o, 1)) < 2e-5 && Math.abs((w.bulge || 0) - (o.bulge || 0)) < 2e-5 && !w.via) s.walls[w.id] = o; }
   // a door or window keeps its share of the way along a wall that went, and its place in the room on one that stayed
   for (const { o, k, p } of opens) { const w = s.walls[o.wall], f = frame(w); const m = mine.has(o.wall) ? k * f.L : f.along(p), at = r6(Math.max(0, Math.min(Math.max(0, f.L - o.width), m - o.width / 2))); if (Math.abs(at - o.s) > 2e-5) o.s = at; }
+  const again = (id, q) => { const f = frame(s.walls[id]); return r6(Math.max(0, Math.min(f.L, mine.has(id) ? q.k * f.L : f.along(q.p)))); };
+  for (const q of lifts) { const l = s.stairs[q.id]; s.stairs[q.id] = { ...l, host: { ...l.host, s: again(l.host.wall, q) } }; }
+  for (const q of rows) { const r = s.rows[q.id]; s.rows[q.id] = { ...r, at: q.M.map((m) => again(r.wall, m)) }; }
+  for (const q of cuts) { const f = frame(s.walls[q.wall]), g = f.at(mine.has(q.wall) ? q.k * f.L : f.along(q.c)), C = r9(q.g.t[0] * g.t[0] + q.g.t[1] * g.t[1]), S = r9(q.g.t[0] * g.t[1] - q.g.t[1] * g.t[0]), p = [g.p[0] + g.n[0] * q.d, g.p[1] + g.n[1] * q.d], m = [C, S, -S, C, r6(p[0] - C * q.c[0] + S * q.c[1]), r6(p[1] - S * q.c[0] - C * q.c[1])]; if (Math.abs(C - 1) > 1e-6 || Math.abs(S) > 1e-6 || Math.abs(m[4]) > 2e-5 || Math.abs(m[5]) > 2e-5) s.shapes[q.id] = moveShape(s.shapes[q.id], m); }
 }
+const r9 = (v) => Math.round(v * 1e9) / 1e9;
 // a wall made to pass as far to its side as q is
 function bow(w, q) { const a = end(w, 0), b = end(w, 1), d = sub(b, a), l = Math.hypot(...d), y = cross(d, sub(q, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])) / l; if (Math.abs(y) > 0.02) w.bulge = r6(y); else delete w.bulge; }
 // an end taken a little further, with as much curve for its length as it had

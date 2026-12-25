@@ -1,4 +1,5 @@
 import { runPoint } from './stairs.js';
+import { DRIVES } from './lifts.js';
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
 import { drawSite, drawAttribution, plainText } from './siterender.js';
@@ -113,8 +114,23 @@ export function draw(cv, view, s, A, ui) {
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
   const stairPath = (P) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); };
+  // a lift with a drive: the shaft, the car with its cross, rails, counterweight or jacks, its doors, and dashed the room its machine needs:
+  // beside a hydraulic one on its lowest level, over a traction one on its highest
+  const drawDriven = (pl, ghost, own) => {
+    g.save(); const ring = (r) => poly(g, r, X, Y), kind = DRIVES[pl.drive].toUpperCase(), wide = (r) => Math.max(...r.map((p) => X(p[0]))) - Math.min(...r.map((p) => X(p[0]))), mid = (r) => [X((r[0][0] + r[2][0]) / 2), Y((r[0][1] + r[2][1]) / 2)];
+    ring(pl.outline); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill(); if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
+    g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash(ghost ? [6, 4] : []); ring(pl.outline); g.stroke();
+    g.lineWidth = 1.4; ring(pl.car); g.stroke(); const [a, b, c, d] = pl.car; g.lineWidth = 0.7; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(c[0]), Y(c[1])); g.moveTo(X(b[0]), Y(b[1])); g.lineTo(X(d[0]), Y(d[1])); g.stroke();
+    g.setLineDash([]); g.fillStyle = INK; for (const r of pl.guides) { ring(r); g.fill(); } if (pl.weight) { ring(pl.weight); g.lineWidth = 0.9; g.stroke(); const [p, q, r, s] = pl.weight; g.lineWidth = 0.6; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(r[0]), Y(r[1])); g.moveTo(X(q[0]), Y(q[1])); g.lineTo(X(s[0]), Y(s[1])); g.stroke(); }
+    for (const [x, y] of pl.jacks || []) { g.beginPath(); g.arc(X(x), Y(y), Math.max(1.5, S * 0.5), 0, 7); g.lineWidth = 1; g.stroke(); }
+    if (pl.stop !== false) { const [p, q] = pl.doorLine; g.lineWidth = 3; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(q[0]), Y(q[1])); g.stroke(); }
+    if (pl.room && (pl.room.above ? pl.on == null || pl.on === pl.upTo : own)) { g.setLineDash([7, 4]); g.lineWidth = 1; ring(pl.room.poly); g.stroke(); g.setLineDash([]); const say = (pl.room.above ? ['MACHINE ROOM ABOVE', 'MACHINE ABOVE'] : ['MACHINE ROOM', 'MACHINE']).find((t) => textWidth(g, t, 8, 500, MONO) < wide(pl.room.poly) - 4), m = mid(pl.room.poly); if (say) fixed(say, m[0], pl.room.above ? Math.min(...pl.room.poly.map((p) => Y(p[1]))) + 9 : m[1], 8, INK, 500); }
+    const w = wide(pl.car) - 4, L = pl.stop === false ? ['LIFT · NO STOP', 'LIFT'] : [`${kind} LIFT`, 'LIFT'], say = L.find((t) => textWidth(g, t, 9, 600, MONO) < w), m = mid(pl.car); if (say) fixed(say, m[0], m[1], 9, INK, 600);
+    g.restore();
+  };
   // a lift: the car with its cross, and the door line
-  const drawLift = (pl, ghost) => {
+  const drawLift = (pl, ghost, own = false) => {
+    if (pl.drive) { drawDriven(pl, ghost, own); return; }
     g.save(); poly(g, pl.outline, X, Y); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; g.fill();
     if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
     g.strokeStyle = INK; g.lineWidth = 1.4; g.setLineDash(ghost ? [6, 4] : []); poly(g, pl.outline, X, Y); g.stroke();
@@ -124,8 +140,21 @@ export function draw(cv, view, s, A, ui) {
     if (say) fixed(say, X((a[0] + c[0]) / 2), Y((a[1] + c[1]) / 2), 9, INK, 600);
     g.restore();
   };
+  // an escalator: its truss, its floor plates and combs, its steps, and the two handrails; an arrow the way it carries people. On its own level
+  // the part above the cut is dashed; the level above shows what its opening shows
+  const drawEsc = (pl, up, ghost) => {
+    const CUT = 48, ring = (r) => poly(g, r, X, Y), seg = ([a, b]) => { g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); }; g.save(); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; const clip = up ? pl.outline : pl.wells[0]; ring(clip); g.fill();
+    if (!ghost && isSel(pl.id)) { ring(clip); g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); } g.save(); if (!up) { ring(clip); g.clip(); } g.strokeStyle = INK;
+    g.lineWidth = 0.7; for (const st of pl.steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); ring(st.poly); g.stroke(); } g.setLineDash([]); g.lineWidth = 0.8; for (const r of pl.rails2) { ring(r); g.stroke(); } g.lineWidth = 1.8; for (const c of pl.combs) seg(c); g.restore();
+    g.strokeStyle = INK; g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.4; ring(clip); g.stroke(); g.setLineDash([]);
+    const cut = up && pl.steps.find((st) => st.top > CUT); if (cut) { const [a, b, c, d] = [pl.outline[0], pl.outline[3], cut.poly[0], cut.poly[1]], k = (q, w, m) => [q[0] + pl.u[0] * w + (m[0] - pl.o[0]), q[1] + pl.u[1] * w + (m[1] - pl.o[1])], at = (c[0] - pl.o[0]) * pl.u[0] + (c[1] - pl.o[1]) * pl.u[1]; void d; g.lineWidth = 1.3; seg([k(pl.o, at - 1.5, a), k(pl.o, at + 1.5, b)]); }
+    // the arrow: on the steps this level sees, pointing the way it runs
+    const [p, q] = up ? [pl.path[0], pl.path[1]] : [pl.wells[0][0].map((_, i) => (pl.wells[0][0][i] + pl.wells[0][3][i]) / 2), pl.path[1]], L = up ? 0.42 : 0.92, s = [p[0] + (q[0] - p[0]) * 0.06, p[1] + (q[1] - p[1]) * 0.06], e = [p[0] + (q[0] - p[0]) * L, p[1] + (q[1] - p[1]) * L], [f, t] = pl.run === 'down' ? [e, s] : [s, e], an = Math.atan2(t[1] - f[1], t[0] - f[0]), h = Math.max(6, Math.min(11, S * 1.4));
+    g.lineWidth = 1.2; g.fillStyle = INK; seg([f, t]); g.beginPath(); g.moveTo(X(t[0]), Y(t[1])); g.lineTo(X(t[0]) - h * Math.cos(an - 0.4), Y(t[1]) - h * Math.sin(an - 0.4)); g.lineTo(X(t[0]) - h * Math.cos(an + 0.4), Y(t[1]) - h * Math.sin(an + 0.4)); g.closePath(); g.fill(); if (S > 2) { const o = up ? pl.outline[0].map((v, i) => (v + pl.outline[3][i]) / 2) : pl.arrive.mid, k = up ? -1.8 : 1.8; fixed(pl.run === 'down' ? 'DN' : 'UP', X(o[0] + pl.u[0] * k), Y(o[1] + pl.u[1] * k), 9, INK, 600); } g.restore();
+  };
   const drawStair = (pl, up, ghost = false) => {
-    if (pl.lift) { drawLift(pl, ghost); return; }
+    if (pl.lift) { drawLift(pl, ghost, up); return; }
+    if (pl.esc) { drawEsc(pl, up, ghost); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;
@@ -498,12 +527,19 @@ export function draw(cv, view, s, A, ui) {
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
+// a garage door: closed on its line, its tracks, and dashed the place it takes overhead when it is open; a swing-up one also comes out in front
+function drawGarage(g, d, X, Y, S, sel) {
+  const ring = (r) => poly(g, r, X, Y), [a, b] = d.leafLine; g.save(); if (sel) { g.fillStyle = 'rgba(17,18,17,0.07)'; ring(d.open); g.fill(); if (d.outward) { ring(d.outward); g.fill(); } g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.lineCap = 'butt'; }
+  g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = Math.max(2, (S * 2) / 6); line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.setLineDash([6, 4]); g.lineWidth = 1; ring(d.open); g.stroke(); if (d.up !== 'rollup') { g.lineWidth = 0.7; for (const r of d.guides) { const p = [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2], q = [(r[2][0] + r[3][0]) / 2, (r[2][1] + r[3][1]) / 2]; line(g, X(p[0]), Y(p[1]), X(q[0]), Y(q[1])); } }
+  if (d.outward) { g.setLineDash([2, 3]); ring(d.outward); g.stroke(); } g.restore();
+}
 // lines at 45 degrees within an outline: a solid cut through that is too big to be filled with ink
 function hatched(g, path, R, X, Y, ink, step = 7) {
   const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), x0 = Math.max(-50, Math.min(...x)), x1 = Math.min(6000, Math.max(...x)), y0 = Math.max(-3000, Math.min(...y)), y1 = Math.min(6000, Math.max(...y)); if (!(x1 > x0 && y1 > y0)) return;
   g.save(); path(); g.clip('evenodd'); g.strokeStyle = ink; g.globalAlpha = 0.55; g.lineWidth = 0.8; g.beginPath(); for (let c = Math.floor((x0 + y0) / step) * step; c < x1 + y1; c += step) { g.moveTo(c - y0, y0); g.lineTo(c - y1, y1); } g.stroke(); g.restore();
 }
 function drawDoor(g, d, X, Y, S, sel, glass) {
+  if (d.up) return drawGarage(g, d, X, Y, S, sel);
   if (d.twin) drawDoor(g, { ...d, ...d.twin, twin: null }, X, Y, S, sel, glass);
   const h = d.hingeP, tip = d.tip;
   if (sel) { g.save(); g.fillStyle = 'rgba(17,18,17,0.07)'; g.beginPath(); g.moveTo(X(h[0]), Y(h[1])); d.arc.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); g.fill(); g.restore(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }

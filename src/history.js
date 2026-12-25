@@ -1,6 +1,7 @@
 // Spatial Git: branches of ops. State at any step = replay. Editing the past forks.
 import { shift, shapeOf } from './gridwalls.js';
 import { settleFrame } from './structure.js';
+import { settled, settleLifts } from './liftwall.js';
 import { baseState, applyOp, rid } from './model.js';
 import { settleGrids } from './colgrid.js';
 import { shapeSentences } from './shapes.js';
@@ -19,7 +20,7 @@ export const branch = (p) => p.branches[p.current];
 // up: the grids that come up from the level below (colgrid.js), there before this level's own first step
 // A step says which shape those grids had when it was made (under), if walls follow them: each step is done on the grid as it was, and at the end all goes on to the grid as it is
 export function stateAt(p, n = p.head, up = null) {
-  const take = (q) => { shift(s, q); settleGrids(s); settleFrame(s); }, s = baseState(p.shell), ops = branch(p).ops; if (up && Object.keys(up).length) { s.grids = structuredClone(up); settleGrids(s); }
+  const take = (q) => { shift(s, q); settleGrids(s); settleFrame(s); if (settled(s)) settleLifts(s); }, s = baseState(p.shell), ops = branch(p).ops; if (up && Object.keys(up).length) { s.grids = structuredClone(up); settleGrids(s); }
   for (let i = 0; i < Math.min(n, ops.length); i++) { if (up && ops[i].under) take(ops[i].under); applyOp(s, ops[i]); }
   if (up) take(Object.fromEntries(Object.entries(up).map(([id, g]) => [id, shapeOf(g)])));
   return s;

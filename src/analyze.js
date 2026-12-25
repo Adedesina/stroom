@@ -15,6 +15,7 @@ import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
 import { sideSay } from './sideways.js';
 import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, spot, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
+import { movingChecks } from './moving.js';
 import { footOfMember } from './framing.js';
 import { shapeFoot } from './shapes.js';
 
@@ -451,7 +452,7 @@ export function analyze(s, opts = {}) {
     return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
   };
   furn.forEach((p, k) => {
-    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
@@ -759,11 +760,26 @@ export function analyze(s, opts = {}) {
       for (const o of lifts) if (o.id > pl.id && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:${o.id}`, level: 'hard', rule: 'liftCar', kind: 'geometry', msg: 'Two lifts overlap', at, stair: pl.id });
       if (pl.stop && blocked(pl.foot)) add({ key: `${k}:foot`, level: 'soft', rule: 'liftLanding', msg: `Less than ${RULES.liftLanding.value} in clear in front of the lift door`, at: ctr(pl.foot), stair: pl.id });
       if (!one) continue;
+      if (pl.drive === 'hydraulic' && pl.rise > RULES.liftTravel.value) add({ key: `${k}:travel`, level: 'soft', rule: 'liftTravel', msg: `A hydraulic lift here rises ${Math.round(pl.rise / 12 * 10) / 10} ft. This kind reaches 28 ft 6 in: pick another kind, or stop it lower`, at, stair: pl.id });
       if (pl.width < RULES.liftCar.value || pl.depth < 51) add({ key: `${k}:car`, level: 'hard', rule: 'liftCar', msg: `Lift car ${pl.width} × ${pl.depth} in: at least 80 × 51 in with a centred door`, at, stair: pl.id });
       if (pl.door < RULES.liftDoor.value) add({ key: `${k}:door`, level: 'hard', rule: 'liftDoor', msg: `Lift door ${pl.door} in: at least ${RULES.liftDoor.value} in`, at, stair: pl.id });
       if ((opts.tall || 1) >= 4 && pl === lifts[0] && !lifts.some((x) => holds(x.width, x.depth, RULES.liftStretcher.value, RULES.liftStretcher.width))) add({ key: 'lift:stretcher', level: 'hard', rule: 'liftStretcher', msg: 'No lift car here holds a 24 × 84 in stretcher', at, stair: pl.id });
     }
-    for (const pl of ownSt) if (!pl.lift) {
+    // an escalator: what stands in its way, and a floor at both ends. The rules of stairs are not its rules
+    for (const pl of ownSt) if (pl.esc) {
+      const k = `esc:${pl.id}`, say = (what, level, msg, ring = pl.outline, rule = 'escalatorRoom') => add({ key: `${k}:${what}`, level, rule, kind: 'geometry', msg, at: ctr(ring), stair: pl.id });
+      if (blocked(pl.outline)) say('wall', 'hard', 'A wall stands in the escalator');
+      if (blocked(pl.foot)) say('foot', 'soft', 'A wall stands where people step on or off the escalator', pl.foot);
+      if (inSt.some((x) => x.id !== pl.id && (x.wells || [x.outline]).some((r) => overlapArea([r], pl.foot) > 0.15))) say('edge', 'hard', 'The lower end of the escalator reaches over an opening in the floor: move one of them', pl.foot);
+      for (const o of ownSt) if (o !== pl && (o.lift || !o.esc || o.id > pl.id) && overlapArea([o.outline], pl.outline) > 0.05) say(`on:${o.id}`, 'hard', o.lift ? 'The escalator runs into a lift' : o.esc ? 'Two escalators overlap' : 'The escalator runs into a stair');
+      if (pl.rise > RULES.escalatorRise.value) add({ key: `${k}:rise`, level: 'soft', rule: 'escalatorRise', kind: 'note', msg: `This escalator climbs ${Math.round(pl.rise / 12)} ft: its kind climbs up to 49 ft`, at: ctr(pl.outline), stair: pl.id });
+      const here = (q, fps) => { const c = cellAt(q[0], q[1]), r = c >= 0 ? roomOf[c] : -1; return (r >= 0 && !rooms[r].open) || (fps || []).some((g) => inPoly(q, g)); }, near = (r, i, j, m, n) => [0.45 * (r[i][0] + r[j][0]) + 0.05 * (r[m][0] + r[n][0]), 0.45 * (r[i][1] + r[j][1]) + 0.05 * (r[m][1] + r[n][1])];
+      if (!opts.above) say('above', 'soft', 'This escalator climbs to no level yet: add a level above');
+      else { if (aboveRings.length && overlapArea(aboveRings, pl.top) > 0.15) say('top', 'soft', `On ${opts.aboveName || 'the level above'}, a wall stands where people step on or off the escalator`, pl.top); const q = near(pl.top, 0, 3, 1, 2); if (!(opts.aboveFp || []).some((g) => inPoly(q, g))) say('rest', 'hard', `The escalator arrives where ${opts.aboveName || 'the level above'} has no floor`, pl.top); }
+      if (opts.upper && !here(near(pl.foot, 1, 2, 0, 3), opts.belowCover)) say('stand', 'hard', 'The lower end of the escalator has no floor under it', pl.foot);
+      pl.footCell = cellAt((pl.foot[0][0] + pl.foot[2][0]) / 2, (pl.foot[0][1] + pl.foot[2][1]) / 2);
+    }
+    for (const pl of ownSt) if (!pl.lift && !pl.esc) {
       const k = `stair:${pl.id}`, at = ctr(pl.outline);
       if (pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in`, at, stair: pl.id });
       // a run that bends: its treads are wedges, measured at the narrow end and 12 in in from it (advice, like every code rule)
@@ -785,7 +801,7 @@ export function analyze(s, opts = {}) {
       if (!opts.above) add({ key: `${k}:above`, level: 'soft', rule: 'stairUp', msg: 'This stair climbs to no level yet: add a level above', at, stair: pl.id });
       else if (aboveRings.length && overlapArea(aboveRings, pl.top) > 0.15) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `At the top, a wall on ${opts.aboveName || 'the level above'} blocks the ${RULES.stairLanding.value} in landing`, at: ctr(pl.top), stair: pl.id });
       // two stairs, or a stair and a lift, in the same place
-      for (const o of ownSt) if (o !== pl && (o.lift || o.id > pl.id) && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:on:${o.id}`, level: 'hard', rule: 'stairClash', msg: o.lift ? 'The stair runs into a lift' : 'Two stairs overlap', at, stair: pl.id });
+      for (const o of ownSt) if (o !== pl && !o.esc && (o.lift || o.id > pl.id) && overlapArea([o.outline], pl.outline) > 0.05) add({ key: `${k}:on:${o.id}`, level: 'hard', rule: 'stairClash', msg: o.lift ? 'The stair runs into a lift' : 'Two stairs overlap', at, stair: pl.id });
       // each end on a floor: the foot on this level's floor (on Level 1 the ground carries it), the top on the floor above
       const floorHere = (q) => { const c = cellAt(q[0], q[1]), r = c >= 0 ? roomOf[c] : -1; return (r >= 0 && !rooms[r].open) || (opts.belowCover || []).some((g) => inPoly(q, g)); };
       // the place a foot first lands: a tenth of the landing's depth off the first or last riser
@@ -797,16 +813,21 @@ export function analyze(s, opts = {}) {
     // a door that swings over a stair's treads below its head on this level (higher up it passes under them), or over the opening of one arriving from below
     const graze = RULES.doorGraze.value / CELL_IN, sweep = (g) => { const P = g.arc && g.hingeP ? [g.hingeP, ...g.arc] : g.swingPoly; return P && P.length > 2 ? P : null; };
     for (const g of doors) { const P = sweep(g); if (!P || !g.valid) continue; const head = g.head || RULES.doorTall.value, hit = ownSt.find((pl) => !pl.lift && [...pl.steps, ...pl.landings].some((q) => q.top < head && overlapDepth([q.poly], P) > graze)), well = !hit && inSt.find((pl) => !pl.lift && (pl.wells || [pl.outline]).some((r) => overlapDepth([r], P) > graze));
-      if (hit || well) add({ key: `swing:${g.id}:${(hit || well).id}`, level: 'soft', rule: 'doorSwing', msg: hit ? 'A door swings over the stair' : 'A door opens over the stairwell', at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] }, stair: (hit || well).id, door: g.id }); }
+      if (hit || well) add({ key: `swing:${g.id}:${(hit || well).id}`, level: 'soft', rule: 'doorSwing', msg: (hit || well).esc ? 'A door swings over the escalator' : hit ? 'A door swings over the stair' : 'A door opens over the stairwell', at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] }, stair: (hit || well).id, door: g.id }); }
     for (const { pl } of arrivals) if (!pl.lift) {
       const k = `stairIn:${pl.id}`;
-      if ((pl.wells || [pl.outline]).some(blocked)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', kind: 'geometry', msg: 'A wall stands over the stairwell', at: ctr(pl.outline), stair: pl.id });
-      if (blocked(pl.top)) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing where the stair arrives: a wall is in the way`, at: ctr(pl.top), stair: pl.id });
+      if ((pl.wells || [pl.outline]).some(blocked)) add({ key: `${k}:well`, level: 'hard', rule: 'stairHead', kind: 'geometry', msg: pl.esc ? 'A wall stands over the opening of the escalator' : 'A wall stands over the stairwell', at: ctr(pl.outline), stair: pl.id });
+      if (!pl.esc && blocked(pl.top)) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing where the stair arrives: a wall is in the way`, at: ctr(pl.top), stair: pl.id });
     }
+  }
+  // garage doors, lifts and escalators: what stands in the way of what moves (moving.js)
+  if (ownSt.length || inSt.length || doors.some((g) => g.up)) {
+    geoS ||= solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]); const solved = [...geoS.walls.values()];
+    movingChecks(s, { add, doors, ownSt, inSt, lifts, opts, walls: solved, rings: solved.flatMap((g) => g.rings), furn: furn.map((p) => ({ ...p, ring: [[p.fp.x, p.fp.y], [p.fp.x + p.fp.w, p.fp.y], [p.fp.x + p.fp.w, p.fp.y + p.fp.h], [p.fp.x, p.fp.y + p.fp.h]] })), inside: (q) => { const c = cellAt(q.x, q.y), r = c >= 0 ? roomOf[c] : -1; return r >= 0 && !rooms[r].out; } });
   }
   // can a body walk from the front door to the foot of each stair?
   if (open && front.length && nav4) for (const pl of ownSt) if (!pl.lift && pl.footCell >= 0 && !nav4.cover[pl.footCell] && roomOf[pl.footCell] >= 0)
-    add({ key: `stair:${pl.id}:reach`, level: 'hard', rule: 'body', msg: 'A person can\'t reach the foot of the stair from the front door', at: { x: pl.path[0][0], y: pl.path[0][1] }, stair: pl.id });
+    add({ key: `stair:${pl.id}:reach`, level: 'hard', rule: 'body', msg: `A person can't reach the foot of the ${pl.esc ? 'escalator' : 'stair'} from the front door`, at: { x: pl.path[0][0], y: pl.path[0][1] }, stair: pl.id });
 
   // ---- the level below (opts.below: its footprint): a wall standing past it is carried by a cantilevered slab ----
   // Said once for the level, however many walls it is true of: a floor of balconies is one decision, not sixteen faults
