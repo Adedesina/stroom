@@ -90,7 +90,7 @@ Works in the **plan** and in **3D**:
 - Examples and benchmarks are made with the tools by real pointer and keyboard. Anything a script had to place is a failed part: list it as missing, do not draw it.
 - If a tool does not exist, leave the part out and say so. A picture with a gap is right; a picture with a fake is wrong.
 
-### Column (comes straight after the shape tools, as its own work)
+### Column (built: see STRUCTURE.md, which is the contract now)
 An element of its own, `state.columns`, not a shape: section (round, square, rectangle, or a drawn profile), size, material, turn, `bears: true`, foot on this level's floor, **top found by itself** at the underside of what it carries (the slab or
 the slope of the roof above), an offset at either end. Placed one by one, in a row by spacing or number, and at grid crossings; a row is one rule. It tells what it holds, and warns when it bears and nothing stands on it, or it has nothing to stand on.
 Cut in poché in plan. IfcColumn with LoadBearing, profile, material and quantities.
@@ -117,7 +117,7 @@ Cut in poché in plan. IfcColumn with LoadBearing, profile, material and quantit
 - Every change goes through `S.tryOp(op)` while it is dragged (nothing saved, the reason comes back if it cannot be) and `S.commit(op)` once at the end.
 - In 3D, Space held or two fingers turns the view. A drag that starts on nothing turns it too, when no way of drawing is on.
 - Below 820 px wide, and on a tablet up to 1100 px, the planner shows its own "needs a computer" notice, so the tool is not reachable on a phone.
-- Not built: the Column.
+- The Column is built, with beams: `STRUCTURE.md`.
 - Tests: `SH21` to `SH69` in `tests/studio/run.py`, by real pointer and keys.
 
 ## Built 22 December 2026: what belongs together goes together

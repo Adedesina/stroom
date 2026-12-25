@@ -1,5 +1,17 @@
 # Changelog
 
+## Not released yet · columns and beams
+- A new tool, **Structure** (key B): columns, beams, rows of joists and lintels, each a thing of its own. Click one support and then the other for a beam. Drag across a room for joists and type how far apart. Pull an end past its support to hang it out. In 3D, pull the arrow under a beam to make it deeper.
+- A beam knows what holds each end and what rests on it. Move a column and its beams go along. Take one away and Stroom says which end has nothing under it.
+- Solid, built-up, glued and veneer wood; wide flanges, channels, angles and tubes with their real sizes; concrete with its bars. Bare, wrapped in boards, or inside an outline you drew. Only the part inside carries, and a beam can be there only for show.
+- A door or window in a wall that holds weight asks for a lintel. One is offered; it goes in when you tap it.
+- The card of a beam shows how much of its limit it uses in bending, shear, sag, tipping sideways and crushing where it rests. These are numbers to design with, not a verdict: an engineer has to check them. With Code on, what is over its limit is counted as a problem.
+- **Play**: turn the load up and see beams sag, and which part reaches its limit first. The sag is drawn 25 times larger than it is.
+- Beams are dashed in the plan and drawn in 3D, in the section and square on. In the IFC file they are real beams and columns, with their section and material.
+- Two new examples made by hand: a two-storey house whose beam is too shallow, and a balcony on beams that run out past the wall.
+- Not counted yet: walls that stand on a beam, snow, wind and earthquake, and the bolts and hangers. The whole list is in `docs/geometry/STRUCTURE.md`.
+- Knobs for things sold in fixed sizes now stop at those sizes, by hand and by the arrow keys.
+
 ## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
 - A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope its sides. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.
