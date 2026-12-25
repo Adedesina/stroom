@@ -503,6 +503,7 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 
 .studio .rd.under { visibility: hidden; }
 .studio .mi.nm { cursor: text; } .studio .mi.nm input { width: 100%; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: none; color: inherit; font: inherit; padding: 3px 0; outline: none; } .studio .mi.nm input:focus { border-bottom: 2px solid var(--ink); }
+/* structure: five things to draw, three to a row */ .studio .tls.quad.six { grid-template-columns: repeat(3, auto); }
 /* structure: what is said may take two lines */ .studio .tac-frame .tr-f { white-space: normal; max-width: 560px; }
 .studio .tac-frame .fr-way { margin: 0; max-width: 264px; font-size: 12px; line-height: 16px; }
 /* structure: the section beside the numbers, and what a part works at */

@@ -1762,6 +1762,37 @@ def _(a):
     a.reset(); frame_(a, 'Beam'); a.click(0, 16); a.click(40, 16); i = a.ids()[0]; q0 = a.ev('i => __rg.studio.api.work(1).of(i).total', i); away(a, 3); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(800); away(a, 2); a.tool('wall'); a.click(4, 16); a.click(36, 16); away(a, 3); W = [w for w in a.st('walls').values() if w['y1'] == 16 and w['y2'] == 16]; H = a.ev('__rg.state.clearH'); level_(a, 'Level 1'); q1 = a.ev('i => __rg.studio.api.work(1).of(i).total', i); t = tells_(a, i); a.click(10, 16); a.shot('FR19'); want = 16 * H / 12 * 11
     return len(W) == 1 and abs(q1 - q0 - want) < 0.02 * want and any('level above: a wall' in x for x in t), f'{q0:.0f} lb, with the wall {q1:.0f} lb: {q1 - q0:.0f} more, and it weighs {want:.0f}; {t}'
 
+# grids for columns (src/colgrid.js, src/gridtool.js), all by the pointer
+def grid_(a, p, q): (a.tool('frame') if not a.p.is_visible('.tac-frame') else None); a.p.locator('.tac-frame').get_by_role('radio', name='Grid', exact=True).click(); a.w(250); a.drag(p, q); a.w(200)
+def hold_(a, k, n=0): return a.ev("([k, n]) => { const G = __rg.studio.api.frames.grid, g = G.g; return (k.length === 1 ? G.marks(g).filter(m => m.n === k) : G.hands(g).filter(h => h.k === k))[n].p }", [k, n])
+def tug_(a, k, dx, dy, n=0, up=True): a.still(); p = a.at(*hold_(a, k, n)); s = a.ev('__rg.studio.api.view.scale'); a.p.mouse.move(*p, steps=3); a.p.mouse.down(); a.p.mouse.move(p[0] + dx * s, p[1] + dy * s, steps=10); (a.p.mouse.up() if up else None); a.w(200)
+def one_(a): return list(a.st('grids').values())[0]
+def met_(a): return a.ev("""() => { const s = __rg.state, C = s.columns || {}, B = Object.values(s.beams || {}); return B.every(b => [b.a, b.b].every(e => C[e.on] && Math.hypot(C[e.on].at[0] - e.at[0], C[e.on].at[1] - e.at[1]) < 1e-5)) }""")
+def spots_(a): return {k: v['at'] for k, v in a.st('columns').items()}
+
+@test('FR26', 'A grid of columns: one drag, columns at the crossings and beams along the lines. Type how far apart; pull a line and only its columns move; a wide bay takes one more line; one step back each time')
+def _(a):
+    house_(a); grid_(a, (0, 0), (80, 60)); a.shot('FR26-a'); n = (a.n('columns'), a.n('beams')); a.p.keyboard.type('15'); a.key('Enter'); a.w(250); c = spots_(a); xs = sorted({round(p[0], 2) for p in c.values()}); ys = sorted({round(p[1], 2) for p in c.values()}); m = met_(a)
+    tug_(a, '2', 6, 0); c2 = spots_(a); moved = [k for k in c if c[k] != c2.get(k)]; same = len({round(c2[k][0] - c[k][0], 3) for k in moved}) == 1; a.shot('FR26-b'); a.p.keyboard.type("12'"); a.key('Enter'); a.w(200); c3 = spots_(a); x3 = sorted({round(p[0], 2) for p in c3.values()}); a.p.click('#grAdd'); a.w(250); k4 = a.n('columns'); a.key('Delete'); a.w(250); k5 = a.n('columns'); a.key('Control+z'); a.key('Control+z'); a.w(200); a.p.click('#grAdd'); a.w(200); a.key('Control+z'); a.w(200)
+    return n == (20, 31) and xs == [10, 40, 70] and ys == [0, 30, 60] and m and len(moved) == 3 and same and round(x3[1] - x3[0], 2) == 24 and k4 == 12 and k5 == 9 and spots_(a) == c3 and met_(a), f'{n}, x {xs}, y {ys}; pulled {len(moved)} columns, typed: {x3}; one line more {k4}, taken out {k5}'
+
+@test('FR27', 'The shape of a grid, by its own holds: pull the diamond and it bends, a corner and it fans out, the ring and it turns. Every beam still ends on its columns, and Straighten makes it straight')
+def _(a):
+    house_(a); grid_(a, (10, 10), (70, 50)); a.p.keyboard.type('10'); a.key('Enter'); a.w(200); c0 = spots_(a); g0 = one_(a); tug_(a, 'bend', 0, 12); g1 = one_(a); m1 = met_(a); a.shot('FR27-bend'); tug_(a, 'fan', 9, 0, 1); g2 = one_(a); m2 = met_(a); a.shot('FR27-fan'); tug_(a, 'turn', -4, 22); g3 = one_(a); m3 = met_(a); a.shot('FR27-turn')
+    a.p.locator('.tac-frame').get_by_role('radio', name='Shape', exact=True).click(); a.w(200); a.shot('FR27-tray'); a.p.click('#grFlat'); a.w(200); g4 = one_(a); turned = {round(q.get('turn', 0)) for q in a.st('columns').values()}; [a.key('Control+z') for _ in range(4)]; a.w(200); back = spots_(a)
+    return bool(g1.get('bend')) and g2.get('fan') and g3.get('turn') and m1 and m2 and m3 and not g4.get('bend') and not g4.get('fan') and g4['turn'] == g3['turn'] and turned == {round(g3['turn'])} and back == c0 and a.n('columns') == len(c0), f"bend {g1.get('bend')}, fan {g2.get('fan')}, turn {g3.get('turn')}; met {m1, m2, m3}; straight again {turned}; back as it was {back == c0}"
+
+@test('FR28', 'One column of a grid: pull it out of line and its beams follow; delete it and the beam runs on past it; click the empty crossing and it is back. All of one size with one press')
+def _(a):
+    house_(a); grid_(a, (0, 0), (60, 40)); a.p.keyboard.type('10'); a.key('Enter'); a.w(200); G = one_(a)['id']; c = spots_(a); n0 = (a.n('columns'), a.n('beams')); mid = next(k for k, p in c.items() if p == [20, 20]); a.drag((20, 20), (25, 26)); at = spots_(a)[mid]; m1 = met_(a); a.shot('FR28-a')
+    a.click(*at); sel = a.ids(); name = a.p.inner_text('.ctx') if a.p.is_visible('.ctx') else ''; a.p.locator('.tac-frame').get_by_role('radio', name='Material', exact=True).click(); a.w(200); a.p.locator('.tac-frame').get_by_role('radio', name='Steel', exact=True).click(); a.w(250); a.p.locator('.tac-frame').get_by_role('radio', name='Size', exact=True).click(); a.w(200); a.shot('FR28-b'); a.p.click('#grAlike'); a.w(250); mats = {q['sec']['mat'] for q in a.st('columns').values()}
+    a.key('Delete'); a.w(300); n1 = (a.n('columns'), a.n('beams')); m2 = met_(a); a.shot('FR28-c'); a.click(*at); a.w(300); n2 = (a.n('columns'), a.n('beams')); grids = a.n('grids'); return at == [25, 26] and sel == [mid] and 'Column B2' in name and mats == {'steel'} and n1 == (n0[0] - 1, n0[1] - 2) and n2 == n0 and m1 and m2 and grids == 1, f'{n0} -> {at}; {name[:30]!r}; {mats}; deleted {n1}, back {n2}'
+
+@test('FR29', 'A bent grid in 3D, saved and opened again; Simulate reads it; then let go, and its columns and beams stay, each by itself')
+def _(a):
+    house_(a); grid_(a, (0, 0), (80, 60)); a.p.keyboard.type('10'); a.key('Enter'); a.w(200); tug_(a, 'bend', 0, 10); c = spots_(a); r = None; away(a, 3); a.tool('sim'); a.w(500); r = sim_(a); a.p.screenshot(path=str(SHOTS / 'FR29.png'), timeout=40000); away(a, 1); a.w(700); whole = a.whole(); a.p.reload(); a.p.wait_for_function('window.__rg&&__rg.A&&__rg.studio'); a.w(700); kept = spots_(a) == c and a.n('grids') == 1
+    a.tool('frame'); a.w(300); s = a.at(*a.ev("(() => { const G = __rg.studio.api.frames.grid, g = Object.values(__rg.state.grids)[0]; return G.marks(g)[0].p })()")); a.p.mouse.click(*s); a.w(300); a.p.locator('.tac-frame').get_by_role('radio', name='Beams', exact=True).click(); a.w(200); a.p.click('#grFree'); a.w(250); free = a.n('grids') == 0 and spots_(a) == c and not any('grid' in q for q in [*a.st('columns').values(), *a.st('beams').values()]); return kept and free and r is not None, f"kept {kept}, let go {free}; Simulate {r and r['faults'][:2]}"
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

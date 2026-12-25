@@ -4,6 +4,7 @@ import { holderAt, nameOf, memberOf, frameOf, topOf, clearOf, standing, workOut,
 import { footOfMember, framed } from './framing.js';
 import { depthOf, widthOf, SIZES, steelSteps, STEEL, isWood, MATS, GRADES, secSay, num } from './sections.js';
 import { frame } from './openings.js';
+import { GridTool } from './gridtool.js';
 import { wallT, CELL_IN, closest, centerline } from './walls.js';
 import { parseLength, fmtIn } from './units.js';
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0], len = (a) => Math.hypot(a[0], a[1]), INK = '#111211', RED = '#c8402f', clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -18,11 +19,11 @@ export function inMat(sec, mat, post = false) {
 }
 export const depthSteps = (sec) => (sec.mat === 'steel' ? steelSteps(sec.name) : (SIZES[sec.mat]?.d || []).map((d) => ({ d }))), atDepth = (sec, d) => { if (sec.mat !== 'steel') return { ...sec, d }; const L = steelSteps(sec.name); return { ...sec, name: L.reduce((a, b) => (Math.abs(b.d - d) < Math.abs(a.d - d) ? b : a)).name }; };
 export class FrameTool {
-  constructor(api, changed) { this.S = api; this.changed = changed; this.open = false; this.kind = null; this.a = null; this.p = null; this.on = null; this.drag = null; this.just = null; this.typed = ''; this.next = FIRST(); this.gap = 16; this.play = null; this.say_ = null; }
+  constructor(api, changed) { this.S = api; this.changed = changed; this.open = false; this.kind = null; this.a = null; this.p = null; this.on = null; this.drag = null; this.just = null; this.typed = ''; this.next = FIRST(); this.gap = 16; this.play = null; this.say_ = null; this.grid = new GridTool(this); }
   get id() { const i = this.S.ids(); return i.length === 1 && memberOf(this.S.state, i[0]) ? i[0] : null; } get el() { return this.id && memberOf(this.S.state, this.id); }
-  busy() { return !!this.a || !!this.drag; }
-  begin() { this.open = true; if (!this.id) this.take(this.kind || 'beam'); this.sync(); } leave() { this.open = false; this.a = this.p = this.on = this.drag = this.just = null; this.typed = ''; this.stopPlay(); this.S.drop3(); this.S.v3d?.arrow?.(null); }
-  take(k) { this.kind = k; this.a = this.p = this.on = null; this.typed = ''; this.say_ = null; this.S.select([]); if (this.S.ui.tool !== 'frame') this.S.setTool('frame'); this.sync(); }
+  busy() { return !!this.a || !!this.drag || this.grid.busy(); }
+  begin() { this.open = true; if (!this.id) this.take(this.kind || 'beam'); this.sync(); } leave() { this.open = false; this.grid.drop(); this.a = this.p = this.on = this.drag = this.just = null; this.typed = ''; this.stopPlay(); this.S.drop3(); this.S.v3d?.arrow?.(null); }
+  take(k) { this.kind = k; this.grid.drop(); this.a = this.p = this.on = null; this.typed = ''; this.say_ = null; this.S.select([]); if (this.S.ui.tool !== 'frame') this.S.setTool('frame'); this.sync(); }
   put(kind, el, label) { const id = this.S.rid2(kind === 'column' ? 'co' : 'be'); if (!this.S.commit({ t: 'addMember', kind, id, el, label })) return null; this.just = id; this.typed = ''; this.S.select([id]); return id; }
   // ---------- where the hand is ----------
   get scale() { return this.S.view.scale; }
@@ -39,7 +40,7 @@ export class FrameTool {
   // ---------- the plan ----------
   handles() { const el = this.el; if (!el || !el.a || el.role === 'lintel' || el.lock) return []; const f = frameOf(this.S.now), l = f.of(this.id)[0]; if (!l) return []; const o = el.over || [0, 0], P = (x) => add(l.A, l.t, x / CELL_IN); return [{ e: 0, p: P(-(o[0] || 0)) }, { e: 1, p: P(l.L + (o[1] || 0)) }]; }
   down(e, q) {
-    const p = [q.x, q.y]; this.start = [e.clientX, e.clientY]; const near = this.handles().map((h) => ({ h, d: len(sub(h.p, p)) * this.scale })).sort((a, b) => a.d - b.d)[0]; if (near && near.d < 11 && !this.a) { this.drag = { e: near.h.e, el: this.el }; return true; } if (this.S.ui.tool !== 'frame' || !this.kind) return false; if (this.id) this.S.select([]); this.just = null; this.typed = '';
+    const p = [q.x, q.y]; if (this.grid.down(e, p)) return true; this.start = [e.clientX, e.clientY]; const near = this.handles().map((h) => ({ h, d: len(sub(h.p, p)) * this.scale })).sort((a, b) => a.d - b.d)[0]; if (near && near.d < 11 && !this.a) { this.drag = { e: near.h.e, el: this.el }; return true; } if (this.S.ui.tool !== 'frame' || !this.kind) return false; if (this.id) this.S.select([]); this.just = null; this.typed = '';
     if (this.kind === 'lintel') { const o = this.opening(e); this.lintel(o); return true; } if (this.kind === 'column') { this.a = this.hold(p); this.a = { at: this.spot(p) }; this.pressed = true; return true; }
     if (!this.a) { this.a = this.hold(p); this.pressed = true; this.sync(); } else this.finish(p); return true;
   }
@@ -48,11 +49,11 @@ export class FrameTool {
   finish(p) { const b = this.hold(p, this.a.at); if (len(sub(b.at, this.a.at)) * CELL_IN < 12) { this.say_ = 'A beam has to reach from one place to another'; this.a = null; return this.sync(); } const el = this.drawn(b), k = this.kind; this.a = null; const id = this.put('beam', el, k === 'joist' ? `Drew a row of joists, ${fmtIn(this.gap)} apart` : 'Drew a beam'); if (id) this.say_ = null; this.sync(); }
   lintel(o) { const st = this.S.state; if (!o) { this.say_ = 'Click a door or a window'; return this.sync(); } if (Object.values(st.beams || {}).some((b) => b.of === o)) { this.say_ = 'That opening has a lintel'; return this.sync(); } this.put('beam', lintelFor(st, o, this.next.lintel), 'Put in a lintel'); this.sync(); }
   move(e, q) {
-    const p = [q.x, q.y]; if (this.drag) return this.pullEnd(p, e); this.p = p; if (this.S.ui.tool !== 'frame' || !this.kind) return false; if (this.kind === 'lintel') { this.on = this.opening(e); this.S.paintSoon(); return true; }
+    const p = [q.x, q.y]; if (this.grid.move(e, p)) return true; if (this.drag) return this.pullEnd(p, e); this.p = p; if (this.S.ui.tool !== 'frame' || !this.kind) return false; if (this.kind === 'lintel') { this.on = this.opening(e); this.S.paintSoon(); return true; }
     const h = this.kind === 'column' ? { at: this.spot(p) } : this.hold(p, this.a?.at); this.b = h; this.on = h.on || null; this.S.paintSoon(); this.changed?.(); return true;
   }
   up(e, q) {
-    if (this.drag) { const op = this.op; this.drag = this.op = null; this.S.drop3(); if (op) this.S.commit(op); this.sync(); return true; } if (!this.pressed) return false; this.pressed = false; const far = Math.hypot(e.clientX - this.start[0], e.clientY - this.start[1]) > 8, p = [q.x, q.y];
+    if (this.grid.up(e, [q.x, q.y])) return true; if (this.drag) { const op = this.op; this.drag = this.op = null; this.S.drop3(); if (op) this.S.commit(op); this.sync(); return true; } if (!this.pressed) return false; this.pressed = false; const far = Math.hypot(e.clientX - this.start[0], e.clientY - this.start[1]) > 8, p = [q.x, q.y];
     if (this.kind === 'column') { const a = this.a.at; this.a = null; if (!far) { this.put('column', { at: a, sec: this.next.column }, 'Placed a column'); } else this.rowOf(a, this.spot(p)); return this.sync(), true; } if (far) this.finish(p); return true;
   }
   // columns along a line, evenly, at most so far apart: each is a column of its own
@@ -63,9 +64,9 @@ export class FrameTool {
     if (held && x > held.half + 1 && y < 16) { const other = holderAt(this.S.state, p, 5 / this.scale, el.id, far); if (other && other.id !== held.id && this.S.state.columns?.[other.id]) set = null; else { over[e] = Math.round(x); set = { over }; } } if (!set) { const h = this.hold(p, far, el.id); over[e] = 0; set = { [e ? 'b' : 'a']: { at: h.at, ...(h.on ? { on: h.on } : {}) }, over: over.some((q) => q) ? over : null }; }
     const op = { t: 'setMember', id: el.id, set, label: set.over?.[e] ? `Pulled an end ${feetIn(set.over[e])} past its support` : 'Moved an end of a beam' }, no = this.S.tryOp(op); if (!no) this.op = op; this.over_ = set.over?.[e] || 0; this.sync(); return true;
   }
-  cancel() { if (this.drag) { this.drag = this.op = null; this.S.drop3(); this.sync(); return true; } if (this.a) { this.a = null; this.pressed = false; this.sync(); return true; } return false; }
+  cancel() { if (this.grid.cancel()) return true; if (this.drag) { this.drag = this.op = null; this.S.drop3(); this.sync(); return true; } if (this.a) { this.a = null; this.pressed = false; this.sync(); return true; } return false; }
   key(e) {      // digits after a row of joists is drawn, or while one is picked: how far apart they are
-    const k = e.key; if (e.metaKey || e.ctrlKey || e.altKey) return false; const el = this.el, row = el?.row; if (k === 'Escape') { if (this.typed) { this.typed = ''; this.sync(); return true; } if (this.play) { this.stopPlay(); this.sync(); return true; } if (this.cancel()) return true; if (this.open && this.kind && this.S.ui.tool === 'frame' && !this.id) { this.kind = null; this.S.setTool('select'); this.sync(); return true; } return false; }
+    if (this.grid.key(e)) return true; const k = e.key; if (e.metaKey || e.ctrlKey || e.altKey) return false; const el = this.el, row = el?.row; if (k === 'Escape') { if (this.typed) { this.typed = ''; this.sync(); return true; } if (this.play) { this.stopPlay(); this.sync(); return true; } if (this.cancel()) return true; if (this.open && this.kind && this.S.ui.tool === 'frame' && !this.id) { this.kind = null; this.S.setTool('select'); this.sync(); return true; } return false; }
     if (!this.open || !row || this.just !== this.id) return false; if (/^[\d.'"]$/.test(k) || (k === ' ' && this.typed)) { this.typed += k; this.sync(); return true; } if (k === 'Backspace' && this.typed) { this.typed = this.typed.slice(0, -1); this.sync(); return true; }
     if (k === 'Enter' && this.typed) { const v = /^\d+(\.\d+)?$/.test(this.typed) ? +this.typed : parseLength(this.typed)?.inches; this.typed = ''; this.just = null; if (v >= 4 && v <= 240) { this.gap = v; this.S.commit({ t: 'setMember', id: el.id, set: { row: { ...row, s: v } }, label: `Joists ${fmtIn(v)} apart` }); } else this.say_ = 'Joists can be 4 in to 20 ft apart'; this.sync(); return true; } return false;
   }
@@ -84,15 +85,15 @@ export class FrameTool {
   startPlay() { this.play = { times: this.play?.times ?? 1 }; this.S.playing_(this.play); this.sync(); } stopPlay() { if (!this.play) return; this.play = null; this.S.playing_(null); } setTimes(t) { if (!this.play) this.play = {}; this.play = { times: t }; this.S.playing_(this.play); this.changed?.(); }
   // ---------- what is said ----------
   prompt() {
-    if (this.play) return this.S.playSays(); if (this.typed) return [`${this.typed}  ↵  apart`]; if (this.say_) { const t = this.say_; return [t, true]; } const st = this.S.state, el = this.el;
+    if (this.play) return this.S.playSays(); if (this.typed) return [`${this.typed}  ↵  apart`]; if (this.say_) { const t = this.say_; return [t, true]; } if (this.kind === 'grid' && !this.id && !this.S.ui.in3d) return this.grid.prompt(); const st = this.S.state, el = this.el;
     if (this.drag) return [this.over_ ? `${feetIn(this.over_)} past its support` : 'Let go on another support']; if (el) { if (el.row && this.just === this.id) return ['Type how far apart the joists are, then Enter']; if (this.S.ui.in3d && el.a) return ['Pull the arrow under it for its depth']; return [el.a && el.role !== 'lintel' ? 'Pull an end past its support to hang it out, or onto another support' : el.at ? 'Drag it: the beams on it follow' : 'It goes where its opening goes']; }
     if (this.S.ui.in3d) return ['Click a beam or a column. New ones are drawn in the plan']; const on = this.on ? `: ${nameOf(st, this.on)}` : ''; if (this.kind === 'column') return ['Click where a column stands, or drag for a row']; if (this.kind === 'lintel') return ['Click a door or a window']; if (!this.kind) return ['Pick what to draw, or click a beam or a column']; const what = this.kind === 'joist' ? 'joists' : 'the beam';
     return [this.a ? `Now what holds the other end of ${what}${on}` : this.kind === 'joist' ? `Drag across the room, from one support to the other${on}` : `Click what holds one end${on}`];
   }
   // the marks on the plan: what an end would rest on, the beam that is being drawn, ends with nothing under them, and hand holds
   paint(g, X, Y) {
-    const st = this.S.now, ring = (id) => { const c = st.columns?.[id]; g.beginPath(); if (c) for (const r of footOfMember(st, id)) { r.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.closePath(); } else { const w = st.walls[id], P = w ? centerline(w) : footOfMember(st, id)[0]; if (P) P.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); } }, L = this.scale;
-    if (this.S.ui.tool === 'frame' && !this.S.ui.in3d) {
+    const st = this.S.now, ring = (id) => { const c = st.columns?.[id]; g.beginPath(); if (c) for (const r of footOfMember(st, id)) { r.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.closePath(); } else { const w = st.walls[id], P = w ? centerline(w) : footOfMember(st, id)[0]; if (P) P.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); } }, L = this.scale; this.grid.paint(g, X, Y);
+    if (this.S.ui.tool === 'frame' && this.kind !== 'grid' && !this.S.ui.in3d) {
       if (this.on && (this.kind === 'beam' || this.kind === 'joist')) { g.strokeStyle = 'rgba(17,18,17,0.28)'; g.lineWidth = 7; g.lineCap = 'round'; ring(this.on); g.stroke(); g.lineCap = 'butt'; } if (this.kind === 'lintel' && this.on) { const o = openingOf(st, this.on), F = frame(st.walls[o.wall]), [a, b] = [F.at(o.s).p, F.at(o.s + o.width).p]; g.strokeStyle = 'rgba(17,18,17,0.35)'; g.lineWidth = 9; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); }
       const dot_ = (p) => { g.beginPath(); g.arc(X(p[0]), Y(p[1]), 4.5, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); }; if (this.kind === 'column' && this.b && !this.id) { const s = widthOf(this.next.column) / CELL_IN * L; g.strokeStyle = INK; g.lineWidth = 1.2; g.strokeRect(X(this.b.at[0]) - s / 2, Y(this.b.at[1]) - s / 2, s, s); if (this.a) { g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X(this.a.at[0]), Y(this.a.at[1])); g.lineTo(X(this.b.at[0]), Y(this.b.at[1])); g.stroke(); g.setLineDash([]); } }
       if (this.a && this.b && this.kind !== 'column' && len(sub(this.b.at, this.a.at)) > 1) { const el = this.drawn(this.b), d = sub(el.b.at, el.a.at), l = len(d), n = [-d[1] / l, d[0] / l], w = el.row ? el.row.w : 0, s = el.row ? el.row.s / CELL_IN : 1; g.strokeStyle = INK; g.lineWidth = el.row ? 1 : Math.max(2, (widthOf(el.sec) / CELL_IN) * L); g.setLineDash([7, 4]); g.globalAlpha = el.row ? 0.7 : 0.45; for (let k = 0; k <= w + 1e-6; k += s) { const A = add(el.a.at, n, k), B = add(el.b.at, n, k); g.beginPath(); g.moveTo(X(A[0]), Y(A[1])); g.lineTo(X(B[0]), Y(B[1])); g.stroke(); if (!el.row) break; } g.globalAlpha = 1; g.setLineDash([]); g.lineWidth = 1; g.fillStyle = INK; g.font = '500 12px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.textAlign = 'center'; const m = add(this.a.at, sub(this.b.at, this.a.at), 0.5); label(g, feetIn(len(sub(this.b.at, this.a.at)) * CELL_IN), X(m[0]), Y(m[1]) - 14); dot_(this.a.at); dot_(this.b.at); } else if (this.b && this.kind !== 'column' && this.kind !== 'lintel' && !this.id) dot_(this.a ? this.a.at : this.b.at);

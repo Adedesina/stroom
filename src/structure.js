@@ -7,6 +7,7 @@
 //   of: the opening a lintel stands over. use: what the floor on it is for. wide: feet of floor it carries, typed. more: { dead, live } lb a foot besides. brace: 'ends' where nothing holds its top still
 //   hang: what holds an end that hangs on the side of a beam: { k: 'rated', lb } (the load its maker gives) or { k: 'bolts', n, d } (n bolts d across through it, a ¼ in steel plate at each side). tie: lb its ends are tied down with
 // An element is never changed in place: every change makes a new object, so copies of a state share them.
+import { gridName } from './colgrid.js';
 import { RULES } from './rules.js';
 import { frame } from './openings.js';
 import { shellWalls, wallT, CELL_IN, DEF_H_IN, centerline, boxOf } from './walls.js';
@@ -23,7 +24,7 @@ export const clearOf = (s) => s.clearH ?? DEF_H_IN, holds = (el) => el.bears !==
 const WORD = { beam: 'Beam', joist: 'Joists', lintel: 'Lintel' };
 export const wordFor = (s, id) => (s.columns?.[id] ? 'column' : s.beams?.[id]?.role === 'joist' ? 'row of joists' : s.beams?.[id]?.role || 'beam');
 // Column 2, Beam 1, Joists 1: by the order they were drawn
-export function nameOf(s, id) { const c = s.columns?.[id]; if (c) return `Column ${Object.keys(s.columns).indexOf(id) + 1}`; const b = s.beams?.[id]; if (!b) return s.walls?.[id] || String(id).startsWith('shell:') ? 'the wall' : 'what held it'; return `${WORD[b.role] || 'Beam'} ${Object.values(s.beams).filter((x) => x.role === b.role).findIndex((x) => x.id === id) + 1}`; }
+export function nameOf(s, id) { const on = gridName(s, s.columns?.[id] || s.beams?.[id]); if (on) return on; const c = s.columns?.[id]; if (c) return `Column ${Object.values(s.columns).filter((x) => !x.grid || !s.grids?.[x.grid]).findIndex((x) => x.id === id) + 1}`; const b = s.beams?.[id]; if (!b) return s.walls?.[id] || String(id).startsWith('shell:') ? 'the wall' : 'what held it'; return `${WORD[b.role] || 'Beam'} ${Object.values(s.beams).filter((x) => x.role === b.role && !(x.grid && s.grids?.[x.grid])).findIndex((x) => x.id === id) + 1}`; }
 
 // ---------- making and changing ----------
 export function memberSay(kind, el) {
