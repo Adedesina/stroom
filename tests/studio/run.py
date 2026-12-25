@@ -2367,6 +2367,25 @@ def t(a):
     q = [seen(c - 3 - r / 2), seen(c + r / 2 + 1)]; o['a plant before the last foot of a window is seen, one beside it is not'] = q == [1, 0] or q; return yes(o)
 
 
+@test('SR129', 'Plants and furniture stand straight on the panel: no white card behind them, and the panel is the very colour of the page, by day, at night and on a sheet of blueprint; a wall behind it goes so faint that every name can be read; on an empty drawing the card for a real site steps aside for the shelf and comes back')
+def t(a):
+    import base64
+    o = {}; PX = """async ([b, R]) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(m, 0, 0); const l = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+      return R.map(([x, y, w, h]) => { const D = g.getImageData(x, y, w, h).data, N = D.length / 4, mid = [0, 1, 2].map((k) => Array.from({ length: N }, (_, i) => D[i * 4 + k]).sort((p, q) => p - q)[N >> 1]), L = Array.from({ length: N }, (_, i) => .2126 * l(D[i * 4]) + .7152 * l(D[i * 4 + 1]) + .0722 * l(D[i * 4 + 2])); return { mid, lo: Math.min(...L), hi: Math.max(...L) }; }); }"""
+    see = lambda R: a.ev(PX, [base64.b64encode(a.p.screenshot()).decode(), [[round(v) for v in r] for r in R]]); far = lambda p, q: max(abs(x - y) for x, y in zip(p['mid'], q['mid']))
+    def round_it(n=0): b = a.p.locator('.shelf .pc').nth(n).bounding_box(); a.p.mouse.move(6, 300); a.w(350); return [b['x'] + 3, b['y'] + b['height'] - 22, 12, 18]      # a corner of its place, where nothing is drawn
+    PAGE = [150, 560, 90, 60]
+    for name, night in (('by day', False), ('at night', True)):
+        a.reset([], dark=night); a.w(300); o[f'{name}: the card for a site'] = a.p.locator('.start-p').count() == 1; plants_for(a, 'hydrangea'); a.w(1200); o[f'{name}: it steps aside'] = a.p.locator('.start-p').count() == 0; q = see([round_it(), round_it(3), PAGE]); o[f'{name}: the place of a plant is the page itself'] = max(far(q[0], q[2]), far(q[1], q[2])) <= 3 or [k['mid'] for k in q]; a.shot('SR129-' + name.split()[-1])
+        a.p.locator('.pc.pl').first.click(); a.p.wait_for_selector('.fl-pic svg .sz'); a.p.mouse.move(6, 300); a.w(500); P, S = a.p.locator('.fl-pic').bounding_box(), a.p.locator('.fl-side').bounding_box(); q = see([[P['x'] + 2, P['y'] + 4, 14, 40], [S['x'] - 10, S['y'] + 60, 6, 40], PAGE]); o[f'{name}: and its own page'] = max(far(q[0], q[2]), far(q[1], q[2])) <= 3 or [k['mid'] for k in q]
+        a.key('Escape'); a.key('Escape'); a.w(300); a.p.locator('.shelf-p').count() and a.p.click('.dock .ti[data-k=furniture]'); a.w(300); o[f'{name}: the card is back'] = a.p.locator('.start-p').count() == 1
+    a.reset(); a.tool('furniture'); a.p.locator('.shelf').get_by_text('Seating', exact=True).first.click(); a.w(900); o['no card behind furniture'] = a.ev("[...document.querySelectorAll('.shelf .pc')].every((e) => { const s = getComputedStyle(e); return s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.boxShadow === 'none'; })") is True
+    for name, night in (('by day', False), ('at night', True)):
+        a.reset(dark=night); a.tool('furniture'); a.p.fill('#shQ', 'hydrangea'); a.w(1500); B = a.p.locator('.shelf-p').bounding_box(); w = a.at(0, 16)[0]; y = a.p.locator('.pc.pl').nth(6).bounding_box()['y'] - 9; q = see([[w - 14, y, 28, 6]])[0]; ink = a.ev("(() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = getComputedStyle(document.querySelector('.pc.pl .nm')).color; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); })()"); L = sum(k * ((v / 255 / 12.92) if v / 255 <= .04045 else ((v / 255 + .055) / 1.055) ** 2.4) for k, v in zip((.2126, .7152, .0722), ink)); k = min((max(v, L) + .05) / (min(v, L) + .05) for v in (q['lo'], q['hi']))
+        o[f'{name}: the wall does run behind it'] = B['x'] < w < B['x'] + B['width']; o[f'{name}: names over a wall can be read'] = k >= 7 or [k, q]
+    a.reset(); a.ev("(async () => { __rg.ui.sheet || document.querySelector('#sMore').click(); })()"); a.w(300); a.p.click('#mSheet'); a.w(600); a.ev("(() => { const s = document.querySelector('#stStyle'); s.value = 'blueprint'; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); })()"); a.w(700); a.key('Escape'); plants_for(a, 'hydrangea'); a.w(1500); a.p.mouse.move(6, 300); a.w(350); B = a.p.locator('.shelf-p').bounding_box(); q = see([[B['x'] + 14, B['y'] + B['height'] * .6, 14, 40], [60, 640, 60, 60]]); o['on a sheet of blueprint, where bare paper lies behind it'] = a.ev('__rg.ui.look.paper') != 0xecebe8 and far(q[0], q[1]) <= 3 or [a.ev('[__rg.studio.api.ui.sheet, __rg.ui.look.paper]'), [k['mid'] for k in q]]; a.shot('SR129-blueprint'); return yes(o)
+
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
