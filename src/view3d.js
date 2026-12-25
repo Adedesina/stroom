@@ -339,7 +339,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // while Simulate runs (ST.fall) and something falls, what stands is seen through, so that nothing hides what comes down
     const F_ = ST?.fall || null, X_ = F_?.any ? { transparent: true, opacity: 0.2, depthWrite: false } : {}, thinM = F_?.any ? toned(L.floor, L.surfLit, { transparent: true, opacity: 0.3, depthWrite: false }) : null; fall = null;
     const wallX = L.wallA < 0.995 && !F_?.any ? { transparent: true, opacity: L.wallA, depthWrite: false } : X_, faint = (M) => { if (L.treeA < 0.995) for (const m of M) { m.material = m.material.clone(); Object.assign(m.material, { transparent: true, opacity: L.treeA, depthWrite: false }); } return M; };
-    const wallM = toned(L.wallLit, L.wallShade, wallX), overM = mk(0xc4553f), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
+    const wallM = toned(L.wallLit, L.wallShade, wallX), overM = mk(0xc4553f), selM = toned(labMixHex(L.surfLit, L.accent, 0.22), labMixHex(L.surfShade, L.accent, 0.22)), glassM = mk(L.glass, { transparent: true, opacity: 0.5 }), screenM = mk(0x3d4245, { transparent: true, opacity: 0.42 }), floorM = toned(L.floor, L.surfLit), wetM = toned(L.wet, L.surfLit), furnM = toned(L.furnLight, L.furnDark);
     selM.polygonOffsetFactor = selM.polygonOffsetUnits = 0.4;      // a picked wall is drawn over the solid it is part of: just in front of it, and behind the lines
     // the lifted pieces (lift3d.js): cushions and crowns are soft and see-through, the bold stroke is ink
     const liftM = { body: furnM, wet: wetM, soft: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.78 }), bold: toned(labMixHex(L.furnDark, L.lines.crease, 0.7), L.lines.crease), crown: toned(L.furnLight, L.furnDark, { transparent: true, opacity: 0.42, depthWrite: false }), paint: toned(labMixHex(L.furnLight, L.paper, 0.62), labMixHex(L.furnLight, L.furnDark, 0.35)), pane: toned(L.furnDark, L.furnDark), tyre: toned(labMixHex(L.furnDark, L.deep, 0.6), labMixHex(L.furnDark, L.deep, 0.85)) };
@@ -388,7 +388,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       if (one && worn && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look) && (g.w.look.trim || g.w.look.cornice))) for (const { color, g, p } of keepMade(LA.geo, `trims${y},${!!cutHere},${clearIn}`, () => boards(trims(LA.geo, fpOf(LA), LA.geo.roofs || [], clearIn ?? 96, lvl?.elev > 0 ? lvl.slab || 12 : 0), y, cutHere))) { const mesh = new THREE.Mesh(g, paint(color)); mesh.castShadow = false; mesh.receiveShadow = true; gWall.add(mesh); for (let i = 0; i < p.length; i++) wallCls.opening.push(p[i]); }
       const drawn = (pr) => !open?.has(pr.id) && (!one || pr.part === 'glass' || pr.part === 'mull' || (active && isSel(pr.id)));      // with one solid, a single piece is only drawn over it to show that it is selected
       for (const pr of prisms) if (drawn(pr)) for (const g of keepMade(pr, `piece${y}`, () => lifted(prismGeometry(pr), y))) {
-        const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
+        const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.fill === 'screen' ? screenM : pr.fill ? paint(pr.color) : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
         mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh);
       }
       // the frames of windows, and a threshold where a door leads outside (built.js). The doors themselves come below
@@ -520,7 +520,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       ST.levels.forEach((l, i) => {
         if (i > ST.cur && (cut || !ST.whole && i > (ST.upto ?? 0))) return;
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
-        const D_ = lowered(ST.slabs[i], LA?.geo); addSlab(D_.rings, y - l.slab / 12, y, l.st, 'slab', l); for (const q of D_.lows) addSlab(q.rings, y + q.z0 / 12, y + q.z1 / 12, l.st, 'low', l);
+        const D_ = lowered(ST.slabs[i], LA?.geo); addSlab(D_.rings, y - l.slab / 12, y, l.st, 'slab', l); for (const q of D_.lows) addSlab(q.rings, y + q.z1 / 12 - 0.04, y + q.z1 / 12, l.st, 'low', l);      // only its top: the ground is drawn see-through, and what lies in it would show as a lip
         if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur, l.st, l); if (LA) addGarages(LA.geo, y, cut && i === ST.cur ? CUT * 12 : null);
         addUps(l.st, y, i === ST.cur, cut && i === ST.cur, l); addShapes(l.st, y, i === ST.cur, cut && i === ST.cur, l);
         if (LA && !cut && (i < ST.cur || ST.whole)) addRoofs(LA, y, l.clear, i === ST.cur);      // the level being edited is open on top, unless the whole building is asked for

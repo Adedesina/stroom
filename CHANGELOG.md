@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet · a whole house, the ground, and roofs that hold
+- **A house in one press.** Seven kinds: brick row house, Foursquare, Colonial, Tudor, Cape Cod, ranch and the newer two-storey with a garage. Type width, depth and floors, pick a color, and it is laid out with its roof, windows, trim and doors. A row house goes up to five floors, and any of them can get a modern addition at the back. Everything in it can be changed after. Rooms and stairs are yours to draw.
+- **The ground has a height of its own.** Say in Levels how far it lies below the floor, and the building stands on it. Drawings you already have stay as they were.
+- **A car can get into the garage.** A garage floor can go down to the ground, with its door, while the house stays up. One press on the door's card.
+- **A roof over a door**: a small gable, a lean-to or a flat canopy, from the door's card. Type how far it comes out and how far it goes past the door. It moves with the door and goes when the door goes.
+- **Curtain walls are not only glass.** Between the posts: glass, solid panels, an insect screen, louvers, upright fins or nothing, all over or row by row. Louvers, fins or a screen can stand in front of the glass too. A solid panel lets in no daylight. How much shade louvers, fins and screens give is not worked out yet.
+- **Roofs hold their form.** An eave ends where it would run on along the gable wall of another roof. A new color no longer changes the outline of a roof over an L. When a wall moves, the side of the roof over it goes with it.
+- **Chimneys** with a flue, on the houses that have one.
+- In an IFC file (experimental) each part of a curtain wall is what it is. The lower garage floor goes into the file level with the house, and the file window says so.
+
 ## Not released yet · furniture, doors and a brush
 - **352 light pieces of furniture and things**, from plain to luxury: sofas, tables, beds, lamps, baths, shop and office pieces, down to vases, books and bowls. Each part has a color of its own to change: a chair with three colors has three to pick. All of them together are smaller than one photograph.
 - **Search puts what you asked for first.** Bed finds beds before a bed end bench, and shed finds the roof as well as the garden shed.

@@ -5,6 +5,7 @@ import { outline, facets, slices, widthIn, shaped } from './profile.js';
 import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
 import { creases } from './loft.js';
 import { topOver } from './roof.js';
+import { infillOf } from './infill.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 // how high a door is, in feet: a garage door has its own height, every other door is as high as doors are
 export const PANE = (o) => (o.virtual || !(o.sill > 1) || o.from ? 0.25 : 0.5 / 6);      // how thick glass is drawn, cells: half an inch in a window; what stands on the floor meets the edge of the slab as before (through.js)
@@ -99,7 +100,8 @@ export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
       if (o.form && g.w) { out.push(...formedPieces(g, o, top)); continue; }
       if (o.door && g.w) out.push(...doorFrame(g, o, top));
       if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }
-      const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[doorTop(o), g.h / 12, 'head']];
+      const fill = o.infill && o.panes ? infillOf(o.infill, o.panes, o.transoms, g.h / 12, g.t) : null; if (fill) for (const q of fill.pieces) { const y1 = Math.min(q.y1, top); if (y1 > q.y0) out.push({ id: g.id, part: 'mull', rings: q.rings, y0: q.y0, y1, kind: 'mull', fill: q.fill, color: q.color }); }
+      const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], ...(fill ? fill.glass : [[sill, head]]).map((q) => [...q, 'glass'])] : [[doorTop(o), g.h / 12, 'head']];
       for (const [a, b, part] of pieces) { if (part === 'glass' && o.fill === 'none') continue; const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }
       // curtain wall mullions and frames (full height, square to the wall), and transoms along each pane
       const quad = (p, t, along, across) => { const n = [-t[1], t[0]]; return [[p[0] - t[0] * along - n[0] * across, p[1] - t[1] * along - n[1] * across], [p[0] + t[0] * along - n[0] * across, p[1] + t[1] * along - n[1] * across], [p[0] + t[0] * along + n[0] * across, p[1] + t[1] * along + n[1] * across], [p[0] - t[0] * along + n[0] * across, p[1] - t[1] * along + n[1] * across]]; };

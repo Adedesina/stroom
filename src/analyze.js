@@ -1,5 +1,6 @@
 // Turns a state into everything the editor shows: rooms, tags, checks, walking reach,
 // daylight and metrics. Pure function of the state; fast enough to run on every drag frame.
+import { clearShare, glassShare, rowsOf } from './infill.js';
 import { underAt, eavesOf } from './roof.js';
 import { useOf, occupants } from './spaces.js';
 import { RULES, CELL_FT, cellsFor, kindOf, inOhio } from './rules.js';
@@ -82,11 +83,11 @@ export function glazing(s) {
         g.panes = cuts.slice(1).map((u, i) => (flat ? [F.at(cuts[i]).p, F.at(u).p] : subPath(F, cuts[i], u, 1.5)));
         g.strays = flat && (F.arc || F.spline) ? Math.max(...cuts.slice(1).map((u, i) => paneStray(F, cuts[i], u))) * CELL_IN : 0;
         g.step = ((b - a) / (cuts.length - 1)) * CELL_IN;
-        g.transoms = (gl.transoms ?? [84]).filter((h) => h > 0 && h < wallHs(s, w));
+        g.transoms = (gl.transoms ?? [84]).filter((h) => h > 0 && h < wallHs(s, w)); g.infill = gl; g.blind = clearShare(gl, g.transoms, wallHs(s, w) / 12) < 1e-6;
       }
       g.frameIn = frameIn;
       g.panesN = (g.panes?.length || 1) * ((g.transoms?.length || 0) + 1);
-      g.areaSf = ((b - a) * CELL_IN * wallHs(s, w)) / 144;
+      g.areaSf = (((b - a) * CELL_IN * wallHs(s, w)) / 144) * (curtain ? glassShare(gl, g.transoms, wallHs(s, w) / 12) : 1);
       out.push(g);
     }
   }
@@ -480,7 +481,7 @@ export function analyze(s, opts = {}) {
   }
   // glass in an exterior wall gives a room its window and its daylight. Outside is off the plan, or a terrace, balcony or
   // courtyard: an outdoor space is not an indoor room because a guard runs round it
-  if (open) for (const g of wins) if (g.valid) across(g, (ra, rb, q, a, b) => {
+  if (open) for (const g of wins) if (g.valid && !g.blind) across(g, (ra, rb, q, a, b) => {
     const oa = ra < 0 || rooms[ra].out, ob = rb < 0 || rooms[rb].out; if (oa === ob) return;
     const r = oa ? rb : ra, c = oa ? b : a; if (rooms[r].open) return;
     rooms[r].windowCells.push(c); windowPts.push({ room: r, x: q[0], y: q[1] });
@@ -712,7 +713,8 @@ export function analyze(s, opts = {}) {
   for (const w of walls) {
     if (w.height != null && w.height < 60) continue;      // a guard or a half wall: you see over it
     const P = centerline(w), L = pathLength(P);
-    const gaps = [...doors, ...wins].flatMap((g) => (!g.valid ? [] : g.wall === w.id ? [[g.s0, g.s1]] : (g.also || []).filter((b) => b.id === w.id).map((b) => [b.s0, b.s1]))).sort((a, b) => a[0] - b[0]);
+    const shut = (g) => g.infill && rowsOf(g.infill, g.transoms, g.head / 12).some((r) => r.fill === 'panel' && r.z0 <= 5 && r.z1 > 5);      // a solid panel at eye height
+    const gaps = [...doors, ...wins].flatMap((g) => (!g.valid || shut(g) ? [] : g.wall === w.id ? [[g.s0, g.s1]] : (g.also || []).filter((b) => b.id === w.id).map((b) => [b.s0, b.s1]))).sort((a, b) => a[0] - b[0]);
     let cur = 0; const keep = [];
     for (const [a, b] of gaps) { if (a > cur) keep.push([cur, a]); cur = Math.max(cur, b); }
     if (cur < L) keep.push([cur, L]);
@@ -752,7 +754,7 @@ export function analyze(s, opts = {}) {
   if (open) for (const w of walls) {
     const P = centerline(w), L = pathLength(P), h = w.height == null ? 1e4 : w.height / 12, G = wins.filter((g) => g.valid && g.wall === w.id).sort((p, q) => p.s0 - q.s0);
     const put = (a, b, lo, hi) => { if (b - a < 1e-6 || hi - lo < 1e-6) return; const Q = facetPiece(P, a, b); for (let k = 1; k < Q.length; k++) ssolids.push([Q[k - 1], Q[k], [lo, hi]]); };
-    let cur = 0; for (const g of G) { put(cur, g.s0, 0, h); put(g.s0, g.s1, 0, (g.sill ?? 30) / 12); put(g.s0, g.s1, (g.head ?? 84) / 12, h); cur = Math.max(cur, g.s1); } put(cur, L, 0, h);
+    let cur = 0; for (const g of G) { put(cur, g.s0, 0, h); put(g.s0, g.s1, 0, (g.sill ?? 30) / 12); put(g.s0, g.s1, (g.head ?? 84) / 12, h); if (g.infill) for (const r of rowsOf(g.infill, g.transoms, g.head / 12)) if (r.fill === 'panel') put(g.s0, g.s1, r.z0, r.z1); cur = Math.max(cur, g.s1); } put(cur, L, 0, h);
   }
   // What a ray crosses depends on the walls and the windows only, so moving a chair asks nothing new of them: the answers are kept until a
   // wall, a window or a room's cells change. Tall furniture is asked every time.

@@ -7,7 +7,7 @@ import { CELL_IN, centerline, ringArea } from './walls.js';
 import { isCurved } from './curve.js';
 import { frame } from './openings.js';
 import { normals, triangulate } from './loft.js';
-import { DOOR_H, shapesOf } from './prisms.js';
+import { doorTop, shapesOf } from './prisms.js';
 import { solved, underAt } from './roof.js';
 
 export const FACES = { lap: { t: 'Lap siding', course: 6, way: 1 }, board: { t: 'Upright boards', course: 16, way: 2 }, brick: { t: 'Brick', course: 2.67, way: 3 }, plain: { t: 'Smooth', course: 0, way: 0 } };      // course: a usual size, recalled, to verify
@@ -81,7 +81,7 @@ export function trims(geo, fp, roofs, clear, down = 0) {      // down: how far c
     if (isCurved(g.w)) continue; const F = frame(g.w), c = g.w.look.casing ?? 4, T = t * CELL_IN; if (!(c > 0)) continue;
     for (const o of g.openings) {
       const f = o.form?.o; if (o.kind === 'solid' || o.lift || o.shape || f?.shape || f?.outs?.length || o.mullions) continue; const q = [o.s0, o.s1 ?? (o.s0 ?? 0) + (o.width ?? 0)]; if (o.s0 == null || !(q[1] > q[0])) { const S = (o.cut || o.rings?.flat() || []).map((p) => F.along(p)); if (!S.length) continue; q[0] = Math.min(...S); q[1] = Math.max(...S); }
-      const win = o.kind === 'window', z0 = win ? o.sill ?? 30 : 0, z1 = win ? o.head ?? 84 : DOOR_H * 12, a = q[0] * CELL_IN, b = q[1] * CELL_IN, mid = F.at((q[0] + q[1]) / 2);
+      const win = o.kind === 'window', z0 = win ? o.sill ?? 30 : -(o.low || 0), z1 = win ? o.head ?? 84 : doorTop(o) * 12, a = q[0] * CELL_IN, b = q[1] * CELL_IN, mid = F.at((q[0] + q[1]) / 2);
       for (const sd of [1, -1]) {
         if (isIn([mid.p[0] + mid.n[0] * sd * (t / 2 + 0.6), mid.p[1] + mid.n[1] * sd * (t / 2 + 0.6)], fp)) continue; const at = (u, d) => { const p = F.at(0); return [p.p[0] * CELL_IN + p.t[0] * u + p.n[0] * sd * (T / 2 + d), p.p[1] * CELL_IN + p.t[1] * u + p.n[1] * sd * (T / 2 + d)]; }, put = (u0, u1, y0, y1, d = PROUD) => { if (y1 - y0 > 0.05) add(g.w.look.trim, bar([at(u0, -0.02), at(u1, -0.02), at(u1, d), at(u0, d)], y0, y1)); };
         put(a - c, a, z0, z1); put(b, b + c, z0, z1); put(a - c - 0.5, b + c + 0.5, z1, z1 + c * 1.15, PROUD * 1.4); if (z0 > 1) put(a - c - 0.5, b + c + 0.5, z0 - 2, z0, PROUD * 2);

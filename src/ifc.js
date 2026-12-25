@@ -7,6 +7,7 @@
 // Walls go out as extruded outlines with an axis, true arcs as arcs, openings as voids in their host with the door or window in them,
 // glass walls as an assembly of panes and members. Stroom measures in 6 in cells with y down the page; IFC here is in millimetres
 // with y up, so y changes sign (a flip of the page, not a mirror of the building). Checked by tests/ifc/verify.py with another library.
+import { INFILL, infillOf, rowsOf } from './infill.js';
 import { plantIn } from './plants.js';
 import { isGrown, treeOf, treeSolids } from './trees.js';
 import { upOf } from './dormer.js';
@@ -348,14 +349,16 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
       const n = g.panes.length, at = (i) => g.s0 + ((g.s1 - g.s0) * i) / n, mull = g.mullW || 0, tr = (g.transoms || []).map((v) => v * IN).filter((v) => v < h), th = Math.max(mull || 0.2, 0.15) * 0.25 * 12 * IN, thin = Math.min(half * 2 * 0.3, 0.25) / 2;      // th: half a transom, as Stroom draws it
       const flat = g.glaze === 'flat' && (F.arc || F.spline), band = (i, k) => { const a = at(i) + mull / 2, b = at(i + 1) - mull / 2; return profile(flat ? chord(F.at(a).p, F.at(b).p, k) : strip(F, a, b, k), f); };
       for (let i = 0; i < n; i++) {
-        const rows = [0, ...tr, h];
+        const rows = [0, ...tr, h], what = g.infill ? rowsOf(g.infill, g.transoms, h / IN / 12) : [];
         for (let r = 0; r + 1 < rows.length; r++) {
-          const z0 = rows[r] + (r ? th : 0), z1 = rows[r + 1] - (r + 2 < rows.length ? th : 0), k = `${key}/glass/${gi}.${i}.${r}`, id = `${x.id}:glass:${gi}.${i}.${r}`; if (z1 - z0 < 0.5) continue; const rep = geom(along(at(i) + mull / 2, at(i + 1) - mull / 2, thin, flat), z0, z1, () => solid(band(i, thin), z0, z1 - z0)); if (!rep) continue;
+          const z0 = rows[r] + (r ? th : 0), z1 = rows[r + 1] - (r + 2 < rows.length ? th : 0), k = `${key}/glass/${gi}.${i}.${r}`, id = `${x.id}:glass:${gi}.${i}.${r}`; if (z1 - z0 < 0.5 || (what[r] && what[r].fill !== 'glass')) continue; const rep = geom(along(at(i) + mull / 2, at(i + 1) - mull / 2, thin, flat), z0, z1, () => solid(band(i, thin), z0, z1 - z0)); if (!rep) continue;
           const hp = await std('IfcPlate', k, id, `Glass ${id}`, here(), rep, I.IfcPlateTypeEnum.CURTAIN_PANEL); parts.push(hp);
           await facts(k, hp, id, null, null, { GlassThickness: thin * 2 * MM, ...(F.arc && !flat ? { GlassRadius: F.arc.R * MM } : {}) });
         }
         for (const [r, z] of tr.entries()) { const k = `${key}/transom/${gi}.${i}.${r}`, id = `${x.id}:transom:${gi}.${i}.${r}`, rep = geom(along(at(i) + mull / 2, at(i + 1) - mull / 2, half * 0.7, flat), z - th, z + th, () => solid(band(i, half * 0.7), z - th, th * 2)); if (rep) parts.push(await std('IfcMember', k, id, `Transom ${id}`, here(), rep, I.IfcMemberTypeEnum.MEMBER)); }
       }
+      // what is not glass between the members, and what stands before them (infill.js), piece by piece
+      if (g.infill) for (const [j, q] of infillOf(g.infill, g.panes, g.transoms, h / IN / 12, t / MM).pieces.entries()) for (const [c, ring] of q.rings.entries()) { const k = `${key}/${q.fill}/${gi}.${j}${c || ''}`, id = `${x.id}:${q.fill}:${gi}.${j}${c || ''}`, z0 = q.y0 * 12 * IN, z1 = q.y1 * 12 * IN, flat_ = q.fill === 'panel' || q.fill === 'screen', rep = geom(ring, z0, z1, () => solid(profile([ring.map(w), new Set()], f), z0, z1 - z0)); if (rep) parts.push(await std(flat_ ? 'IfcPlate' : 'IfcMember', k, id, `${INFILL[q.fill]} ${id}`, here(), rep, flat_ ? I.IfcPlateTypeEnum.SHEET : I.IfcMemberTypeEnum.MEMBER)); }
       if (mull) for (let i = 0; i <= n; i++) {      // a mullion shared with the next wall is drawn once, by the wall Stroom gave it to, if that wall is in the file
         const q = F.at(at(i)), on = (o) => o.mullions?.some((p) => Math.hypot(p[0] - q.p[0], p[1] - q.p[1]) < 0.02); if (!on(g) && plan.walls.some((o) => o.w.id !== x.id && plan.A.wins.some((v) => v.virtual && v.wall === o.w.id && on(v)))) continue;
         const k = `${key}/mullion/${gi}.${i}`, id = `${x.id}:mullion:${gi}.${i}`, u = mull / 2, c = (a, v) => [q.p[0] + q.t[0] * a + q.n[0] * v, q.p[1] + q.t[1] * a + q.n[1] * v], post = [c(-u, half), c(u, half), c(u, -half), c(-u, -half)], rep = geom(post, 0, h, () => solid(profile([post.map(w), new Set()], f), 0, h));

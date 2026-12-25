@@ -3901,6 +3901,46 @@ def _(a):
     return all(v[0] == 0 and v[1] == 0 and v[2] == 0 and abs(v[3] - v[4]) < 0.02 * v[4] for v in r.values()), r
 
 
+@test('GL01', 'The ground lies below the floor: a house with a garage has its garage floor on the ground, under the door; the slab has a hole there; raised again from the card it is one floor; the ground is typed in Levels')
+def _(a):
+    a.reset([]); a.ev("__rg.studio.api.layHouse({ style: 'suburb' }).then(() => 0)"); a.w(700); a.ev("(__rg.switchLevel(__rg.project.levelOrder[0]), 0)"); a.w(300); o = {}
+    look = "(async () => { const L = await import('/src/lowfloor.js'), s = __rg.state, d = Object.values(s.doors).find((q) => q.up), W = await import('/src/walls.js'), l = L.lowsOf(__rg.A.geo), area = (R) => R.reduce((a, r) => a + W.ringArea(r), 0) / 4, S = [[[-20, -20], [130, -20], [130, 130], [-20, 130]]], q = L.lowered(S, __rg.A.geo); return { id: d.id, low: d.low || 0, g: s.site?.ground, n: l.length, sf: Math.round(area(l.flatMap((x) => x.rings))), lost: Math.round(area(S) - area(q.rings)), z: q.lows.map((x) => x.z1) }; })()"
+    q = a.ev(look); o['ground and garage floor a foot down'] = q['g'] == -12 and q['low'] == 12 and q['n'] == 1 and q['z'] == [-12] or q; o['the floor has that hole'] = q['sf'] > 100 and abs(q['sf'] - q['lost']) <= 1 or q
+    a.ev("(__rg.studio.go('axon'), 0)"); a.w(1500); a.shot('GL01'); a.ev("(__rg.studio.go('plan'), __rg.studio.api.select(['%s']), 0)" % q['id']); a.w(400); b = a.p.locator('[data-tip^="Its floor back up"]'); b.first.click(); a.w(300); r = a.ev(look); o['back up from the card'] = r['low'] == 0 and r['n'] == 0 or r; a.p.locator('[data-tip^="Its floor down to the ground"]').first.click(); a.w(300); o['and down again'] = a.ev(look)['low'] == 12
+    return all(v is True for v in o.values()), json.dumps(o)
+
+
+@test('HD01', 'A roof over a door, from the door\'s card: a gable, a lean-to, a flat canopy, none; it goes with the door along its wall and with the wall, keeps its size when typed, and goes when the door goes')
+def _(a):
+    a.reset([W('n',(0,0),(40,0)),W('e',(40,0),(40,30)),W('s',(40,30),(0,30)),W('w',(0,30),(0,0)),{'t':'addDoor','id':'d','wall':'s','s':10,'width':6,'hinge':0,'swing':1}]); o = {}; at = "(() => { const L = Object.values(__rg.state.shapes || {}).filter((q) => q.hood), r = L.find((q) => q.hood.part === 'roof'); return r ? [L.length, r.at.o[0], r.at.o[1], r.at.v[1], r.slope ? (r.slope.by[2] === null ? 'gable' : 'lean') : 'flat'] : [L.length]; })()"
+    a.ev("(__rg.studio.api.select(['d']), 0)"); a.w(300); press = lambda t: (a.p.locator(f'[data-tip^="{t}"]').first.click(), a.w(300)); press('A small gable over it'); p = a.ev(at); mid = a.ev("(() => { const g = __rg.A.doors.find((q) => q.id === 'd'); return [g.mid[0] * 6, g.mid[1] * 6]; })()"); o['over the door, outside'] = p[0] == 3 and abs(p[1] - mid[0]) < .01 and p[2] > mid[1] + 1 and p[3] == 1 and p[4] == 'gable' or [p, mid]
+    a.ev("(__rg.commit({ t: 'setDoor', id: 'd', set: { s: 14 } }), 0)"); a.w(200); q = a.ev(at); o['with the door'] = abs(abs(q[1] - p[1]) - 24) < .01 and q[2] == p[2] or [p, q]; a.ev("(__rg.commit({ t: 'moveWall', id: 's', to: 34 }), 0)"); a.w(200); r = a.ev(at); o['with the wall'] = abs(r[2] - q[2] - 24) < .01 or [q, r]
+    a.ev("(__rg.studio.api.select(['d']), __rg.studio.api.hood('d', 'gable', { out: 60 }), 0)"); a.w(200); a.ev("(__rg.commit({ t: 'setDoor', id: 'd', set: { width: 8 } }), 0)"); o['5 ft out, wider with the door'] = a.ev("(() => { const P = Object.values(__rg.state.shapes).find((q) => q.hood?.part === 'roof').profile.pts.map((q) => q.p); return [Math.max(...P.map((q) => q[0])) * 2, Math.max(...P.map((q) => q[1]))]; })()") == [72, 60]
+    a.w(300); press('A lean-to over it'); o['lean-to'] = a.ev(at)[4] == 'lean'; press('A flat canopy over it'); o['flat'] = a.ev(at)[4] == 'flat'; press('Take the roof over it away'); o['none'] = a.ev(at) == [0]; a.ev("(__rg.studio.api.hood('d', 'gable'), __rg.commit({ t: 'delDoor', id: 'd' }), 0)"); o['goes with the door'] = a.ev(at) == [0]
+    return all(v is True for v in o.values()), json.dumps(o)
+
+
+@test('RK01', 'Two roofs over an L that has no wall between its parts: a new color changes neither outline, and each side goes with the wall it lies along')
+def _(a):
+    a.reset([]); a.ev("__rg.studio.api.layHouse({ style: 'suburb' }).then(() => 0)"); a.w(600); a.ev("(__rg.switchLevel(__rg.project.levelOrder[1]), 0)"); a.w(300); o = {}; box = "Object.fromEntries(['h1_roof', 'h1_front'].map((i) => { const P = __rg.state.shapes[i].profile.pts.map((q) => q.p); return [i, [P.length, Math.min(...P.map((q) => q[0])), Math.min(...P.map((q) => q[1])), Math.max(...P.map((q) => q[0])), Math.max(...P.map((q) => q[1]))]]; }))"
+    p = a.ev(box); a.ev("(['h1_roof', 'h1_front'].forEach((id) => __rg.commit({ t: 'setShape', id, set: { look: { color: '#883322', trim: '#ffffff', course: 5 } } })), 0)"); o['a color is only a color'] = a.ev(box) == p or a.ev(box); w = a.ev('__rg.state.walls'); mv = lambda i, d, k: a.ev(f"(__rg.commit({{ t: 'moveWall', id: '{i}', to: {w[i][k] + d} }}), 0)")
+    mv('h1_SW', 4, 'y1'); mv('h1_S1', -4, 'y1'); mv('h1_E', 4, 'x1'); q = a.ev(box); A, B, C, D = p['h1_roof'], q['h1_roof'], p['h1_front'], q['h1_front']; near = lambda x, y: all(abs(m - n) < .01 for m, n in zip(x, y)); o['the main roof'] = near(B, [4, A[1], A[2], A[3] + 24, A[4] - 24]) or [A, B]; o['the front gable'] = near(D, [4, C[1], C[2] - 24, C[3] + 24, C[4] + 24]) or [C, D]
+    return all(v is True for v in o.values()), json.dumps(o)
+
+
+@test('CW01', 'A curtain wall holds glass, a panel, a screen, louvers, fins or nothing, by row, and fins before its glass on the side outdoors; a solid one lets in no daylight and counts no glass; the IFC file holds each as what it is')
+def _(a):
+    C = lambda i, p, q, g: {**W(i, p, q), 'kind': 'curtain', 'thick': 6, 'glass': g}
+    a.reset([W('n',(0,0),(60,0)),W('e',(60,0),(60,30)),C('s1',(0,30),(20,30),{'fill':'louver','transoms':[]}),C('s2',(20,30),(40,30),{'rows':['panel','glass','screen'],'transoms':[30,84]}),C('s3',(40,30),(60,30),{'transoms':[84]}),W('w',(0,30),(0,0))]); o = {}
+    a.ev("(__rg.studio.api.select(['s3']), __rg.studio.use('wall', true), 0)"); a.w(500); a.p.locator('#sCurtain .tls').nth(1).locator('[data-k=fins]').click(); a.w(300); o['fins stand outdoors'] = a.ev("(async () => { const { wallPrisms } = await import('/src/prisms.js'), L = wallPrisms(__rg.A.geo, false, 96).filter((p) => p.id === 's3' && p.fill === 'fins'); return L.length > 6 && L.every((p) => p.rings[0].every((q) => q[1] > 30.49)); })()")
+    a.p.click('#sRowOf'); a.p.locator('#sCurtain .tls').nth(0).locator('[data-k=panel]').click(); a.w(300); o['one row a panel'] = a.ev("JSON.stringify(__rg.state.walls.s3.glass.rows)") == '["panel","glass"]' or a.ev("JSON.stringify(__rg.state.walls.s3.glass)"); sf = "Object.fromEntries(__rg.A.wins.filter((g) => g.virtual).map((g) => [g.host, [Math.round(g.areaSf * 10) / 10, !!g.blind]]))"; q = a.ev(sf); h = a.ev("__rg.state.clearH ?? 96"); o['only glass is counted as glass'] = q['s1'] == [0, False] and q['s2'] == [45, False] and abs(q['s3'][0] - (h - 84) / 12 * 10) < .6 or [q, h]; a.shot('CW01a')
+    a.p.locator('.studio').first.press('Escape'); a.ev("(__rg.studio.api.select([]), 0)"); a.ev("(__rg.studio.go('axon'), 0)"); a.w(1500); a.shot('CW01'); a.ev("(__rg.studio.go('plan'), 0)"); a.w(300); lit = "__rg.A.rooms.filter((r) => !r.out).reduce((n, r) => n + r.windowCells.length, 0)"; was = a.ev(lit); a.ev("(['s1', 's2', 's3'].forEach((i) => __rg.studio.api.infill(i, { fill: 'panel', rows: null, front: null }, 'x')), 0)"); a.w(200); o['no daylight through panels'] = was > 0 and a.ev(lit) == 0 or [was, a.ev(lit)];
+    a.ev("(__rg.studio.api.infill('s1', { fill: 'louver' }, 'x'), __rg.studio.api.infill('s2', { fill: null, rows: ['panel', 'glass', 'screen'] }, 'x'), 0)"); a.p.click('#sMore') if not a.p.is_visible('#mIfc') else None; a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(500)
+    with a.p.expect_download(timeout=120000) as d: a.p.click('#ifcGo')
+    f = Path(os.environ.get('SHOTS', '.')) / 'CW01.ifc'; d.value.save_as(f); T = f.read_text(); c = lambda t: T.count(f"'{t} "); o['in the file as they are'] = c('Louvers') > 10 and c('Solid panel') > 2 and c('Insect screen') == 2 and c('Glass') == 2 or [c(t) for t in ('Louvers', 'Solid panel', 'Insect screen', 'Glass')]; os.environ.get('SHOTS') or f.unlink()
+    return all(v is True for v in o.values()), json.dumps(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
