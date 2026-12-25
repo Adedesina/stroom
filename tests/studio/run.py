@@ -1915,7 +1915,7 @@ def _(a):
     return len(W) == 1 and abs(q1 - q0 - want) < 0.02 * want and any('level above: a wall' in x for x in t), f'{q0:.0f} lb, with the wall {q1:.0f} lb: {q1 - q0:.0f} more, and it weighs {want:.0f}; {t}'
 
 # grids for columns (src/colgrid.js, src/gridtool.js), all by the pointer
-def grid_(a, p, q): (a.tool('frame') if not a.p.is_visible('.tac-frame') else None); a.p.locator('.tac-frame').get_by_role('radio', name='Grid', exact=True).click(); a.w(250); a.drag(p, q); a.w(200)
+def grid_(a, p, q, on='Columns'): (a.tool('frame') if not a.p.is_visible('.tac-frame') else None); a.p.locator('.tac-frame').get_by_role('radio', name='Grid', exact=True).click(); a.w(250); (page_(a, on) if on else None); a.drag(p, q); a.w(200)
 def hold_(a, k, n=0): return a.ev("([k, n]) => { const G = __rg.studio.api.frames.grid, g = G.g; return (k.length === 1 ? G.marks(g).filter(m => m.n === k) : G.hands(g).filter(h => h.k === k))[n].p }", [k, n])
 def tug_(a, k, dx, dy, n=0, up=True): a.still(); p = a.at(*hold_(a, k, n)); s = a.ev('__rg.studio.api.view.scale'); a.p.mouse.move(*p, steps=3); a.p.mouse.down(); a.p.mouse.move(p[0] + dx * s, p[1] + dy * s, steps=10); (a.p.mouse.up() if up else None); a.w(200)
 def one_(a): return list(a.st('grids').values())[0]
@@ -1990,6 +1990,21 @@ def _(a):
     e = next(k for k, w in a.st('walls').items() if w['y1'] == w['y2'] == 60); a.tool('select'); a.click(12, 60); a.p.click('[data-act=grid]'); a.w(250); f = a.st('walls')[e].get('follow'); a.p.click('[data-act=grid]'); a.w(250); f2 = a.st('walls')[e].get('follow')
     o = {'walls upstairs': len(u0) == 4, 'below they stay': d1, 'above they go': max(u1) > 85, 'turned with it': turned and far > 80, 'just on the crossing': len(on) == 2 and max(on) < 1e-4, 'the switch on its card': f in a.st('grids') and f2 is None, 'no errors': not a.errors}; return all(o.values()), f'{o}; {u1} {on} {f} {f2} {a.errors}'
 def house_walls(a): walls_(a, (0, 0), (80, 0), (80, 60), (0, 60), (0, 0))
+
+@test('FR36', 'Beams rest on the walls: a new grid on a house has no column in a wall and no beam along one; Walls only has none at all, and a click on a crossing puts one there; Columns has one at every crossing; a wall taken away and columns stand in its place; one step back each time')
+def _(a):
+    IN = """() => { const s = __rg.state; return Object.values(s.columns || {}).filter(c => Object.values(s.walls).some(w => { const v = w.x1 === w.x2; return Math.abs(v ? c.at[0] - w.x1 : c.at[1] - w.y1) < .6 })).length }"""; HELD = """() => { const s = __rg.state; return Object.values(s.beams || {}).every(b => [b.a, b.b].every(e => s.columns?.[e.on] || s.beams[e.on] || s.walls[e.on])) }"""
+    house_(a); grid_(a, (0, 0), (80, 60), None); n = lambda: (a.n('columns'), a.n('beams')); n0, in0, h0 = n(), a.ev(IN), a.ev(HELD); a.shot('FR36-a'); page_(a, 'Walls'); a.shot('FR36-b'); page_(a, 'Walls only'); n1, h1 = n(), a.ev(HELD); a.shot('FR36-c'); a.click(40, 20); a.w(300); n2, h2 = n(), a.ev(HELD); a.key('Control+z'); a.w(250); b2 = n()
+    page_(a, 'Columns'); n3 = n(); a.key('Control+z'); a.w(250); b3 = n(); page_(a, 'Walls and columns'); n4 = n(); away(a); a.click(80, 37); a.w(200); a.key('Delete'); a.w(500); n5, h5 = n(), a.ev(HELD); a.shot('FR36-d'); a.key('Control+z'); a.w(300); b5 = n(); go3(a); a.w(500); a.shot('FR36-3d')
+    o = {'only inside': n0 == (6, 17) and in0 == 0 and h0, 'none at all': n1[0] == 0 and n1[1] > 4 and h1, 'one where asked': n2[0] == 1 and h2, 'back': b2 == n1 and b3 == n1 and b5 == n4, 'everywhere': n3 == (20, 31), 'as at first': n4 == n0, 'columns for a wall': n5[0] > 6 and h5, 'no errors': not a.errors}; return all(o.values()), f'{o}; {n0} {n1} {n2} {n3} {n4} {n5} {a.errors}'
+
+@test('FR37', 'Drawn floors and roofs follow the grid: a floor drawn beside the house stays until Go along; then its edge on a line goes with it and bends with it; a click leaves it out; the switch on its card')
+def _(a):
+    house_(a); a.key('x'); a.w(450); box(a, '1', (0, -4), (80, 0)); pickt(a, 'is'); pickt(a, 'floor'); f = one(a)['id']; away(a, 3); grid_(a, (0, 0), (80, 60), None); XS = "id => { const p = __rg.state.shapes[id].profile.pts; return [Math.max(...p.map(c => c.p[0])) / 6, p.filter(c => c.mid).length] }"; last = str(len(one_(a)['u'])); x0 = a.ev(XS, f); tug_(a, last, 6, 0); s0 = a.ev(XS, f); a.key('Control+z'); a.w(200)
+    page_(a, 'Walls'); page_(a, 'Follow the grid'); page_(a, 'Go along'); a.shot('FR37-a'); tug_(a, last, 6, 0); s1 = a.ev(XS, f); a.key('Control+z'); a.w(250); b1 = a.ev(XS, f); a.p.mouse.click(*a.at(30, -2.2)); a.w(300); out = a.st('shapes')[f].get('follow'); a.p.mouse.click(*a.at(30, -2.2)); a.w(300); inn = a.st('shapes')[f].get('follow'); page_(a, 'Shape'); tug_(a, 'bend', 0, -9); s2 = a.ev(XS, f); a.shot('FR37-b'); away(a, 3); go3(a); a.w(500); a.shot('FR37-3d'); a.key('1'); a.w(600)
+    a.tool('select'); p = a.ev("async () => (await import('/src/colgrid.js')).toPlan(Object.values(__rg.state.grids)[0], [15, -32.2])"); a.click(*p); a.w(300); a.p.click('.ctx [data-act=grid]'); a.w(250); card = a.st('shapes')[f].get('follow')
+    o = {'stays at first': s0 == x0, 'goes along': abs(s1[0] - x0[0] - 6) < .6, 'back': b1 == x0, 'left out by a click': out is False and inn is None, 'bends': s2[1] == 2, 'its card': card is False, 'no errors': not a.errors}; return all(o.values()), f'{o}; {x0} {s0} {s1} {s2} {out} {inn} {card} {a.errors}'
+
 
 # the edge cases of garage doors, lifts and escalators: each scene is a list of edits and what has to be said about it. Nothing is ever blocked
 G_ = lambda id='g', wall='s', up='sectional', **k: {'t': 'addDoor', 'id': id, 'wall': wall, 's': 10, 'width': 18, 'swing': 1, 'hinge': 0, 'up': up, 'head': 84, **k}

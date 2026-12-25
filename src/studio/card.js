@@ -1,4 +1,5 @@
-import { gridOfWall } from '../gridwalls.js';
+import { gridOfWall, gridOfFloor, drawnFloor } from '../gridwalls.js';
+import { floorOp } from '../gridtool.js';
 import { MADE } from '../loads.js';
 import { sizeOk, sizeSay, asRuns, MATS, bendRun } from '../stairs.js';
 import { RULES } from '../rules.js';
@@ -62,7 +63,7 @@ export class Card {
     const S = this.s.api, T = S.shapes, N = [...(isRoof(sh) ? roofNumbers(sh) : numbersOf(sh, T.sec)), ...(this.wide || sh.wave ? waveNumbers(sh).map((q) => ({ ...q, l: { amp: 'Wave depth', phase: 'Wave shift' }[q.k] || q.l })) : []), ...(this.wide || sh.repeat ? repeatNumbers(sh, sh.repeat?.about ? 'round' : T.dir ?? 2) : [])], put = (q, v) => ({ t: 'setShape', id, set: q.set(v), label: `${q.l} ${UNITS[q.u].say(v)}` }), first = new Set(['h', 'pitch', 'over', 'rake', 'angle', 'rise', 'wide', 'deep', 'radius', 'size', 'n']), clash = (q) => (q.l === 'Turn' && sh.make === 'loft' ? 'Turned' : q.l);
     const fields = N.filter((q) => this.wide || first.has(q.k)).slice(0, this.wide ? 40 : 6).map((q) => ({ l: clash(q), v: UNITS[q.u].say(q.v), f: (t) => { const v = UNITS[q.u].read(t); if (!Number.isFinite(v)) return S.toast(q.u === 'len' ? 'Type a size like 36, 3\'6 or 1.2m' : 'Type a number'); if (v < q.min - 1e-6 && q.min >= 0) return S.toast(`${q.l} cannot be less than ${UNITS[q.u].say(q.min)}`); S.commit(put(q, v)); }, pull: { v: q.v, step: q.u === 'len' ? Math.max(1, q.step) : q.step, min: q.min, max: q.max, say: UNITS[q.u].say, op: (v) => put(q, v) } }));
     const how = sh.slope ? 'sloped' : { extrude: 'pulled', loft: `loft of ${(sh.sections?.length || 0) + 1} outlines`, sweep: 'swept', revolve: 'turned' }[sh.make], word = wordOf(sh), nm = (sh.name || word)[0].toUpperCase() + (sh.name || word).slice(1);
-    return { key: id, t: nm, sub: `${how}${sh.join ? ', joined' : ''}`, fields: [...(this.wide ? [{ l: 'Name', v: sh.name || '', f: (t) => S.commit({ t: 'setShape', id, set: { name: t.trim().slice(0, 40) || null }, label: 'Named a shape' }) }] : []), ...fields], own: true, bad, acts: [a.turn, a.copy, a.mir, a.hide, a.lock, a.del] };
+    return { key: id, t: nm, sub: `${how}${sh.join ? ', joined' : ''}`, fields: [...(this.wide ? [{ l: 'Name', v: sh.name || '', f: (t) => S.commit({ t: 'setShape', id, set: { name: t.trim().slice(0, 40) || null }, label: 'Named a shape' }) }] : []), ...fields], own: true, bad, acts: [a.turn, a.copy, a.mir, a.hide, a.lock, ...(Object.keys(S.state.grids || {}).length && drawnFloor(sh) ? [a.act('grid', gridOfFloor(S.state, sh) ? 'Let it stay' : 'Let it follow the grid', () => S.commit(floorOp(S.state, S.state.shapes[id])), '', !!gridOfFloor(S.state, sh))] : []), a.del] };
   }
   // A stair drawn run by run: how many risers each run has (the last takes what is left) and how deep each landing is
   // (a deeper landing moves the runs after it on, the way they leave it)

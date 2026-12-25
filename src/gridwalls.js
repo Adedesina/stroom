@@ -4,10 +4,14 @@ import { toPlan, toGrid, isRound } from './colgrid.js';
 import { frame } from './openings.js';
 import { centerline, pathLength, pointAt, closest, wallT } from './walls.js';
 import { isCurved, isSpline } from './curve.js';
-import { moveShape, shapeFoot } from './shapes.js';
+import { moveShape, shapeFoot, frameOf, inSpace, shapeSay } from './shapes.js';
 const r6 = (v) => (Math.abs(v - Math.round(v)) < 1e-5 ? Math.round(v) : Math.round(v * 1e6) / 1e6), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), sub = (a, b) => [a[0] - b[0], a[1] - b[1]], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 export const gridOfWall = (s, w) => (!s.grids || !w || w.follow === false ? null : w.follow ? s.grids[w.follow] || null : Object.values(s.grids).find((g) => g.walls) || null);
 export const followers = (s, g) => Object.values(s.walls || {}).filter((w) => gridOfWall(s, w)?.id === g.id && !w.lock);
+// floors and roofs somebody drew go along in the same way (grid.floors for all of them, shape.follow for one). The floor and flat roof of a storey come from its walls, and a roof on walls goes with those: neither is asked here
+export const drawnFloor = (sh) => !!sh && ['floor', 'roof'].includes(sh.as) && sh.make === 'extrude' && !sh.cut && !sh.slope?.on?.length && !sh.repeat && Math.abs(Math.abs(frameOf(sh).n[2]) - 1) < 1e-6;
+export const gridOfFloor = (s, sh) => (!s.grids || !drawnFloor(sh) || sh.follow === false ? null : sh.follow ? s.grids[sh.follow] || null : Object.values(s.grids).find((g) => g.floors) || null);
+export const floorsOn = (s, g) => Object.values(s.shapes || {}).filter((sh) => !sh.lock && gridOfFloor(s, sh)?.id === g.id);
 const SHAPE = ['at', 'turn', 'flip', 'u', 'v', 'bend', 'fan', 'slant', 'twist', 'squash', 'kind'];
 export const shapeOf = (g) => Object.fromEntries(SHAPE.map((k) => [k, g[k] ?? null]));
 // where x is, once each line has gone from its old place to its new one. Between two lines it keeps its share of the way; past the last one, how far past it
@@ -22,7 +26,7 @@ const end = (w, e) => (e ? [w.x2, w.y2] : [w.x1, w.y1]), put = (w, e, p) => { if
 const strikes = (p, d, P, near, more = 0) => { let best = null; P.slice(1).forEach((b, i) => { const a = P[i], e = sub(b, a), D = cross(d, e), l = Math.hypot(...e); if (Math.abs(D) < 0.05 * l * Math.hypot(...d)) return; const v = cross(sub(a, p), d) / D, m = more / l; if (v < (i ? -1e-6 : -m) || v > (i === P.length - 2 ? 1 + m : 1 + 1e-6)) return; const x = [a[0] + e[0] * v, a[1] + e[1] * v]; if (!best || dist(x, near) < dist(best, near)) best = x; }); return best; };
 // The walls that follow, moved from one shape of the grid to another. One that stays keeps to its own line: only its length changes, so that it still meets those that moved
 export function followGrid(s, was, now) {
-  const go = carried(was, now); if (!go) return; const F = followers(s, now); if (!F.length) return; const mine = new Set(F.map((w) => w.id)), stay = Object.values(s.walls).filter((w) => !mine.has(w.id)), old = new Map(F.map((w) => [w.id, structuredClone(w)])), P0 = new Map(Object.values(s.walls).map((w) => [w.id, centerline(w)]));
+  const go = carried(was, now); if (!go) return; followFloors(s, now, go); const F = followers(s, now); if (!F.length) return; const mine = new Set(F.map((w) => w.id)), stay = Object.values(s.walls).filter((w) => !mine.has(w.id)), old = new Map(F.map((w) => [w.id, structuredClone(w)])), P0 = new Map(Object.values(s.walls).map((w) => [w.id, centerline(w)]));
   const opens = [...Object.values(s.doors || {}), ...Object.values(s.wins || {})].filter((o) => o.s != null && s.walls[o.wall]).map((o) => { const f = frame(s.walls[o.wall]), m = o.s + o.width / 2; return { o, k: m / f.L, p: f.at(m).p }; });
   // the same for a lift on its wall, a row in chosen places, and a hole cut in one wall
   const mark = (id, at) => { const f = frame(s.walls[id]); return { k: at / f.L, p: f.at(at).p }; }, lifts = Object.values(s.stairs || {}).filter((q) => s.walls[q.host?.wall]).map((q) => ({ id: q.id, ...mark(q.host.wall, q.host.s) })), rows = Object.values(s.rows || {}).filter((q) => q.at && s.walls[q.wall]).map((r) => ({ id: r.id, M: r.at.map((m) => mark(r.wall, m)) }));
@@ -46,6 +50,21 @@ export function followGrid(s, was, now) {
   for (const q of rows) { const r = s.rows[q.id]; s.rows[q.id] = { ...r, at: q.M.map((m) => again(r.wall, m)) }; }
   for (const q of cuts) { const f = frame(s.walls[q.wall]), g = f.at(mine.has(q.wall) ? q.k * f.L : f.along(q.c)), C = r9(q.g.t[0] * g.t[0] + q.g.t[1] * g.t[1]), S = r9(q.g.t[0] * g.t[1] - q.g.t[1] * g.t[0]), p = [g.p[0] + g.n[0] * q.d, g.p[1] + g.n[1] * q.d], m = [C, S, -S, C, r6(p[0] - C * q.c[0] + S * q.c[1]), r6(p[1] - S * q.c[0] - C * q.c[1])]; if (Math.abs(C - 1) > 1e-6 || Math.abs(S) > 1e-6 || Math.abs(m[4]) > 2e-5 || Math.abs(m[5]) > 2e-5) s.shapes[q.id] = moveShape(s.shapes[q.id], m); }
 }
+// an outline drawn on a level plane, each corner and the middle of each side carried: a side along a line that is bent is bent as much
+const inches = (v) => { const r = Math.round(v); return (Math.abs(v - r) < 1e-4 ? r : Math.round(v * 1e5) / 1e5) + 0; };
+function outline(P, F, go) {
+  const out = ([a, b]) => { const q = inSpace(F, a, b); return [q[0] / 6, q[1] / 6]; }, back = ([x, y]) => { const a = x * 6 - F.o[0], b = y * 6 - F.o[1]; return [a * F.u[0] + b * F.u[1], a * F.v[0] + b * F.v[1]]; }, to = (p) => back(go(out(p))), Q = P.pts.map((c) => to(c.p)), n = Q.length;
+  return { ...P, pts: P.pts.map((c, i) => { const { mid: m, ...rest } = c, e = P.pts[(i + 1) % n].p, a = Q[i], b = Q[(i + 1) % n], q = { ...rest, p: a.map(inches) }; if (P.smooth) return q; const k = to(m || [(c.p[0] + e[0]) / 2, (c.p[1] + e[1]) / 2]), d = sub(b, a); return Math.abs(cross(d, sub(k, a))) / (Math.hypot(...d) || 1) > 0.12 ? { ...q, mid: k.map(inches) } : q; }) };
+}
+function followFloors(s, now, go) {
+  const L = floorsOn(s, now); if (!L.length) return; const went = new Map();
+  for (const sh of L) {
+    const F = frameOf(sh), n = { ...sh, profile: outline(sh.profile, F, go), ...(sh.holes ? { holes: sh.holes.map((h) => outline(h, F, go)) } : {}) }, all = [n.profile, ...(n.holes || [])].flatMap((p) => p.pts.flatMap((c) => [...c.p, ...(c.mid || [])]));
+    if (!all.every(Number.isFinite) || shapeSay(n) || JSON.stringify(n) === JSON.stringify(sh)) continue; went.set(sh.id, 1); s.shapes[sh.id] = n;
+  }
+  // what is cut out of one, or joined to it, keeps its form and goes to the same place on the grid
+  for (const q of Object.values(s.shapes)) { if (went.has(q.id) || L.includes(q) || q.lock || !(went.has(q.join) || (q.cut && q.only?.length && q.only.every((x) => went.has(x))))) continue; const P = shapeFoot(q).rings.flat(), mid = (i) => (Math.min(...P.map((p) => p[i])) + Math.max(...P.map((p) => p[i]))) / 2, c = [mid(0), mid(1)], d = sub(go(c), c); if (d.every(Number.isFinite) && Math.hypot(...d) > 2e-5) s.shapes[q.id] = moveShape(q, [1, 0, 0, 1, r6(d[0]), r6(d[1])]); }
+}
 const r9 = (v) => Math.round(v * 1e9) / 1e9;
 // a wall made to pass as far to its side as q is
 function bow(w, q) { const a = end(w, 0), b = end(w, 1), d = sub(b, a), l = Math.hypot(...d), y = cross(d, sub(q, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])) / l; if (Math.abs(y) > 0.02) w.bulge = r6(y); else delete w.bulge; }
@@ -53,4 +72,4 @@ function bow(w, q) { const a = end(w, 0), b = end(w, 1), d = sub(b, a), l = Math
 function reach(w, e, p) { const l = dist(end(w, 0), end(w, 1)), o = end(w, e); put(w, e, p); const n = dist(end(w, 0), end(w, 1)); if (n < 1) return put(w, e, o); if (w.bulge && !isSpline(w)) w.bulge = r6((w.bulge * n * n) / (l * l)); }
 // a level that stands on a grid from below: its walls were drawn, or moved, when that grid had the shape written with the step (op.under). shift takes them on to another
 export function shift(s, shapes) { for (const [id, q] of Object.entries(shapes || {})) { const g = s.grids?.[id]; if (!g?.from) continue; const now = { ...g }; for (const k of SHAPE) if (q[k] == null) delete now[k]; else now[k] = q[k]; s.grids[id] = now; followGrid(s, g, now); } }
-export const shapesUnder = (s) => { const G = Object.values(s.grids || {}).filter((g) => g.from && followers(s, g).length); return G.length ? Object.fromEntries(G.map((g) => [g.id, shapeOf(g)])) : null; };
+export const shapesUnder = (s) => { const G = Object.values(s.grids || {}).filter((g) => g.from && (followers(s, g).length || floorsOn(s, g).length)); return G.length ? Object.fromEntries(G.map((g) => [g.id, shapeOf(g)])) : null; };

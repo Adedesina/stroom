@@ -134,6 +134,8 @@ function supports(s, l, cols, walls, lines, over) {
     if (op) { if (op.sill >= l.top || op.head <= l.bot + 0.01) { gap(x, 'open', op.o.id, `rests over ${s.doors?.[op.o.id] ? 'a door' : 'a window'} with no lintel`); l.bare = [...(l.bare || []), op.o.id]; } else gap(x, 'open', op.o.id, `runs into ${s.doors?.[op.o.id] ? 'a door' : 'a window'}`); found.push({ x, lb: 2 * half, k: 'wall', id: W.w.id, how: 'on', half, bare: true }); continue; }
     found.push({ x, lb: 2 * half, k: 'wall', id: W.w.id, how: 'on', half, u }); }
   }
+  // an end that was put on a wall which runs nearly the same way: it lies on it there
+  for (const [q, x] of [[l.el.a, 0], [l.el.b, l.L]]) { const W = q.on && walls.find((w) => w.w.id === q.on); if (!W || W.w.bears === false || W.top < l.bot - TOUCH || found.some((f) => f.id === W.w.id && Math.abs(f.x - x) < 12)) continue; const u = W.F.along(q.at), op = W.opens.some((o) => u > o.s && u < o.e); if (W.F.off(q.at) * CELL_IN <= W.t / 2 + 0.25 && u >= -0.1 && u <= W.F.L + 0.1 && !op) found.push({ x, lb: W.t, k: 'wall', id: W.w.id, how: 'on', half: W.t / 2, u }); }
   for (const h of lines) {
     if (h.id === l.id || h.el.role === 'lintel') continue; for (const { x, u, sin } of meets(l, h)) { const hv = h.el.over || [0, 0], half = h.w / 2 / sin, mine = l.w / 2 / sin, far = short(x); if (u < -(hv[0] || 0) - mine - 0.25 || u > h.L + (hv[1] || 0) + mine + 0.25 || far > NEAR + half) continue;
     const myEnd = Math.abs(x) <= half + 0.3 || Math.abs(x - l.L) <= half + 0.3, itsEnd = Math.abs(u) <= mine + 0.3 || Math.abs(u - h.L) <= mine + 0.3, tells = [l.el.a.on, l.el.b.on].includes(h.id), told = [h.el.a.on, h.el.b.on].includes(l.id), below = h.top <= l.bot + TOUCH;

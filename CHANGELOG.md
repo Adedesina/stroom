@@ -2,6 +2,7 @@
 
 ## 25 Dec 2026 · column grids
 - In **Structure**, a new thing to draw: **Grid**. Drag across the plan, corner to corner. Columns stand where the lines cross, and beams run between them: along, across, both ways or none.
+- **Beams rest on your walls.** A new grid puts no column inside a wall that can carry, and no beam along the top of one. Columns stand only where there is no wall. Choose **Walls only** for no columns at all, or **Columns** for one at every crossing. With no columns, click a crossing to put one just there. Glass, curtain walls, guards and low walls carry nothing. Take a wall away and columns stand in its place. Grids in older drawings stay as they were until you choose.
 - Type how far apart, then Enter, or set the number of bays. Pull a line by its number or letter, or type how far it is from the line before. Add a line, or take one out.
 - Change its shape by hand: pull the diamond to **bend** it, a corner to **fan** it out, the ring to **turn** it. **Slant** is a knob. The columns and beams follow, and Straighten makes it straight.
 - Pull one column out of line and its beams follow. Delete one and a beam runs on to the next, with those of the other line resting on it. Click the empty crossing and it is back.
@@ -11,6 +12,7 @@
 - **The levels above follow.** The same columns stand on every level above, and change with the grid below. A column can still be taken away on one level.
 - **It tells you what the shape costs**: its longest beam, and how full its fullest part is, in red when it is over its limit. **Size to carry** finds the least sizes that hold on this level. **Only inside the walls** takes away the columns outside.
 - **Walls can follow the grid.** Off until you ask: Structure, Grid, **Walls**, **Follow the grid**. Then the walls move, turn and curve with it, and corners stay shut. Click a wall to leave it out, or to let just that one follow. Doors and windows keep their place along their wall. Each level chooses for itself.
+- **Floors and roofs you draw can follow too**: on the same page, **Go along**, or the switch on the card of one. Their edges move and bend with the lines, and holes go to the same place. The floor and flat roof of a storey, and a roof on walls, already went with their walls.
 - Walls you draw snap to the grid's lines and crossings.
 - **Curved beams.** On a bent or round grid, beams run straight from column to column or **Curved** along the line. A beam by itself has a **Curve** number. In 3D and in IFC they are true curves.
 - A curved beam twists as well as it bends, and that is counted. It has to be glued wood or a steel tube; for anything else it says it cannot be worked out. The joint that keeps its ends from rolling over is not checked.
