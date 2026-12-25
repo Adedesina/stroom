@@ -13,7 +13,7 @@ export const SAYS = {
   window: ['This is a plain shape, not a real window.', 'These are plain shapes, not real windows.', 'Put a Window in the wall, or draw a glass wall.'],
   door: ['This is a plain shape, not a real door or window.', 'These are plain shapes, not real doors or windows.', 'Put a Door or a Window in the wall.'],
   column: ['This is a plain shape, not a real column.', 'These are plain shapes, not real columns.', 'Stroom cannot make real columns yet.'],
-  chimney: ['This is a plain shape, not a real chimney.', 'These are plain shapes, not real chimneys.', 'Stroom cannot make real chimneys yet.'],
+  chimney: ['This is a plain shape, not a real chimney.', 'These are plain shapes, not real chimneys.', 'It has no flue. A house from the House sheet comes with a real one, to move or copy.'],
 };
 
 const area = (r) => Math.abs(r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2, round = (r) => r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + Math.hypot(b[0] - a[0], b[1] - a[1]); }, 0);
@@ -36,8 +36,9 @@ function inWall(s, q) {
   return Object.values(s.walls || {}).some((w) => { const L = centerline(w); for (let i = 1; i < L.length; i++) { const a = L[i - 1].map((x) => x * CELL_IN), b = L[i].map((x) => x * CELL_IN), l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-6) continue; const t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], d = [q.mid[0] - a[0], q.mid[1] - a[1]], along = d[0] * t[0] + d[1] * t[1]; if (Math.abs(t[0] * q.dir[1] - t[1] * q.dir[0]) < 0.1 && along > -1 && along < l + 1 && Math.abs(d[1] * t[0] - d[0] * t[1]) <= wallT(w) * CELL_IN / 2 + q.thick / 2 + 1) return true; } return false; });
 }
 // What a shape stands in for, or null
+// (a chimney with a flue in it is a chimney)
 export function standsFor(s, sh) {
-  if (sh.cut || sh.hide || sh.slope || sh.join) return null; const as = sh.as || 'mass', q = sizeOf(sh); if (!['mass', 'wall', 'column', 'panel'].includes(as)) return null;
+  if (sh.cut || sh.hide || sh.slope || sh.join || (sh.chimney && sh.holes?.length)) return null; const as = sh.as || 'mass', q = sizeOf(sh); if (!['mass', 'wall', 'column', 'panel'].includes(as)) return null;
   if (as === 'column') return 'column'; if (as === 'wall') return q.plain ? 'wall' : null;      // a wall that leans, twists or tapers is what a shape is for
   const top = as === 'mass' && q.long <= STACK ? roofAt(s, q.mid) : null; if (top != null && q.z0 < top && q.z1 > top + 6) return 'chimney';
   if (q.thick <= PANE && q.high >= 12 && q.long >= 12) { if (sh.mat === 'glass') return 'window'; if (inWall(s, q)) return 'door'; }

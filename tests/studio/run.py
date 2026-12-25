@@ -3878,6 +3878,21 @@ def _(a):
     put = lambda i, v: (a.ev("([i, v]) => { const e = document.getElementById(i); e.value = v; e.dispatchEvent(new Event('input')); }", [i, v]), a.w(500)); put('stWall', '#6f8f7a'); put('stWallA', 45); put('stTreeA', 30); S = a.ev("JSON.parse(localStorage.getItem('stroom.style'))"); o['said once, for all'] = S['wall'] == 0x6f8f7a and S['wallA'] == .45 and S['treeA'] == .3; o['the wall of its own color keeps it'] = a.ev("__rg.state.walls.n.look.color") == '#8f4336'; a.shot('LK01'); a.ev("document.getElementById('stReset').click()"); a.w(400); S = a.ev("JSON.parse(localStorage.getItem('stroom.style'))"); o['taken back'] = S['wall'] is None and S['wallA'] == 1 and S['treeA'] == 1; return all(v is True for v in o.values()), json.dumps(o)
 
 
+@test('HS01', 'A house laid out from its sheet: every kind has openings that fit, a dressed roof, no fault but the stairs that are still to draw; at its smallest and its largest too; five floors; what was drawn before is not in it')
+def _(a):
+    o = {}; a.reset([]); a.ev("(__rg.studio.houses(), 0)"); a.w(500); o['7 kinds'] = a.ev("document.querySelectorAll('.hs-b').length") == 7; a.ev("(document.querySelector('.hs-b[data-k=row]').click(), 0)"); put = lambda i, v: a.ev("([i, v]) => { const e = document.getElementById(i); e.value = v; e.onchange(); }", [i, v]); put('hs_floors', '9'); o['held at five floors'] = a.ev("document.getElementById('hs_floors').value") == '5'; put('hs_w', '30')
+    a.ev("(document.getElementById('hsGo').click(), 0)"); a.w(3000); o['five floors in 3D'] = a.ev("[__rg.project.levelOrder.length, !!__rg.ui.in3d]") == [5, True]; a.ev("(__rg.studio.go('plan'), 0)"); a.w(500); o['30 ft wide over the brick'] = a.ev("(() => { const w = Object.values(__rg.state.walls).find((q) => q.id.endsWith('_S')); return (w.x2 - w.x1) / 2 + w.thick / 12; })()") == 30; bad = []
+    for k in ('square', 'colonial', 'tudor', 'cape', 'ranch', 'suburb', 'row'):
+        for add, end in ((False, None), (True, None), (True, 0), (False, 1)):
+            a.reset([]); a.ev("([k, add, end]) => import('/src/house.js').then(({ STYLES: S }) => __rg.studio.api.layHouse({ style: k, add, ...(end == null ? {} : { w: S[k].wide[end], d: S[k].deep[end], floors: end ? S[k].most : 1 }) })).then(() => 0)", [k, add, end]); a.w(300)
+            for i in a.ev('__rg.project.levelOrder'):
+                a.ev('(i) => (__rg.switchLevel(i), 0)', i); a.w(120); q = a.ev("[__rg.A.checks.filter((c) => c.kind !== 'code' && !/^No stair reaches/.test(c.msg)).map((c) => c.msg), [...__rg.A.wins, ...__rg.A.doors].filter((g) => !g.valid).length]")
+                if q[0] or q[1]: bad.append([k, add, end, i, q])
+    o['nothing at fault'] = not bad; a.reset([W('n', (0, 0), (20, 0))]); a.ev("__rg.studio.api.layHouse({ style: 'cape' }).then(() => 0)"); a.w(400); o['the wall drawn before is not in it'] = a.ev("!__rg.state.walls.n && Object.keys(__rg.state.shapes).length > 2")
+    r = a.ev("""async () => { const { house, houseAt, STYLES } = await import('/src/house.js'), { okLook } = await import('/src/finish.js'), F = await import('/src/studio/housesheet.js'), out = { looks: true, sizes: true, front: true, moved: true }; for (const k in STYLES) for (const w of [STYLES[k].wide[0], STYLES[k].w, STYLES[k].wide[1]]) for (const floors of [1, STYLES[k].most]) { const H = house({ style: k, w, floors }), L = H.levels.flatMap((l) => l.ops); if (!L.filter((q) => q.t === 'addShape' && q.shape.as === 'roof').every((q) => okLook(q.shape.look))) out.looks = false; for (const q of L) if (q.t === 'addWin' && !(q.head > q.sill && q.width > 0)) out.sizes = false; const f = F.frontOf({ ...H, color: '#888888' }); if (!f.g.flatMap((q) => q[0].flat()).every(Number.isFinite)) out.front = false; }
+      const A = house({ style: 'square' }), B = houseAt({ style: 'square' }, [100, 200]), g = (H) => H.levels[0].ops.find((q) => q.t === 'addWall'); out.moved = g(B).x1 - g(A).x1 === 68 && g(B).y1 - g(A).y1 === 168; return out; }"""); o.update(r); return all(o.values()), f'{o} {len(bad)} {bad[:6]}'
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

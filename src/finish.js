@@ -6,7 +6,7 @@
 import { CELL_IN, centerline, ringArea } from './walls.js';
 import { isCurved } from './curve.js';
 import { frame } from './openings.js';
-import { normals } from './loft.js';
+import { normals, triangulate } from './loft.js';
 import { DOOR_H, shapesOf } from './prisms.js';
 import { solved, underAt } from './roof.js';
 
@@ -41,12 +41,41 @@ export function dressRoof(m, roofs, clear) {
   }); return [...by.values()].map(({ idx, ...q }) => ({ ...q, mesh: sub(m, idx) }));
 }
 
+// Siding and brick go on over the edge of the floor between two storeys: a thin sheet over it, in what the wall above wears. deep: how thick that floor is. [{ look, mesh }]
+export function aprons(geo, fp, deep) {
+  const out = []; for (const { g, t } of dressed(geo)) { if (isCurved(g.w) || g.w.stands) continue; const F = frame(g.w), T = t * CELL_IN, m = F.at(F.L / 2), o = F.at(0), e = T / 2; for (const sd of [1, -1]) { if (isIn([m.p[0] + m.n[0] * sd * (t / 2 + 0.6), m.p[1] + m.n[1] * sd * (t / 2 + 0.6)], fp)) continue;
+    const end = (s, k) => { const p = F.at(s), q = [p.p[0] + p.t[0] * k * (t / 2 + 0.6) + p.n[0] * sd * 0.2, p.p[1] + p.t[1] * k * (t / 2 + 0.6) + p.n[1] * sd * 0.2]; return isIn(q, fp) ? -e : e + 0.3; }, a = -end(0, -1), b = F.L * CELL_IN + end(F.L, 1), at = (u, d) => [o.p[0] * CELL_IN + o.t[0] * u + o.n[0] * sd * (e + d), o.p[1] * CELL_IN + o.t[1] * u + o.n[1] * sd * (e + d)]; const p = at(a, 0.3), q = at(b, 0.3), z0 = -deep - 0.8, z1 = 0.8; out.push({ look: g.w.look, mesh: { v: [[...p, z0], [...q, z0], [...q, z1], [...p, z1]], t: sd > 0 ? [[0, 1, 2], [0, 2, 3]] : [[0, 2, 1], [0, 3, 2]] } }); } } return out;
+}
+// a roof drawn as a shape, in the colors it was given: { look, part, rise, mesh } as above
+export function dressSlope(m, look) {
+  const N = normals(m), by = new Map(), L = { ...ROOF_LOOK, ...look }, up = N.filter((n) => n && n[2] > 0.02), own = (n) => n[2] < -0.999 || up.some((q) => q[0] * n[0] + q[1] * n[1] + q[2] * n[2] < -0.9995);      // meets: where it was cut to lie on another roof. It lies in that roof's face, so it is as dark, or it would show through as a pale line
+  m.t.forEach((T, i) => { const n = N[i]; if (!n) return; const part = n[2] > 0.02 ? 'top' : n[2] < -0.02 ? (own(n) ? 'under' : 'meets') : 'edge', rise = part === 'top' ? Math.round(L.course * Math.sqrt(Math.max(0, 1 - n[2] * n[2])) * 100) / 100 : 0, k = `${part}${rise}`; if (!by.has(k)) by.set(k, { look: L, part, rise, idx: [] }); by.get(k).idx.push(i); });
+  return [...by.values()].map(({ idx, ...q }) => ({ ...q, mesh: sub(m, idx) }));
+}
+// ---------- the cornice ----------
+// wall.look.cornice = { h, out, wide }: how high it is, how far its top stands out, how wide a bracket is (inches). It hangs from the top of the wall on the side that faces outdoors. Its brackets are not placed
+// by hand and not kept: a pair at each end and one over every pier between the windows of this wall, so they go along when a window moves; with no windows, evenly spaced.
+const capped = (ring) => { const a = ringArea(ring) < 0 ? [...ring].reverse() : ring; return { a, n: a.length, f: triangulate(a.map(([d, z], i) => [d, z, i])) || [] }; };
+export function bracketsOf(L, wide, mids) { const ends = [wide / 2 + 1, wide * 1.5 + 4], P = mids.length > 1 ? mids.slice(1).map((m, i) => (m + mids[i]) / 2) : Array.from({ length: Math.max(0, Math.round(L / 36) - 1) }, (_, i, A = Math.round(L / 36)) => (L * (i + 1)) / A); return [...ends, ...P, ...ends.map((x) => L - x)].filter((x, i, A) => x > 0 && x < L && !(i >= 2 && i < A.length - 2 && (x < ends[1] + wide * 1.5 || x > L - ends[1] - wide * 1.5))); }
+function cornices(geo, fp, roofs, clear) {
+  const out = []; for (const { g, t } of dressed(geo)) {
+    const C = g.w.look.cornice; if (!C || isCurved(g.w)) continue; const F = frame(g.w), T = t * CELL_IN, m = F.at(F.L / 2), sd = [1, -1].find((e) => !isIn([m.p[0] + m.n[0] * e * (t / 2 + 0.6), m.p[1] + m.n[1] * e * (t / 2 + 0.6)], fp)); if (!sd) continue;
+    const top = Math.min(g.w.height ?? Infinity, clear), z = top - C.h, o = F.at(0), e = T / 2, U = [-e, F.L * CELL_IN + e], color = g.w.look.trim || g.w.look.color, at = (u, d) => [o.p[0] * CELL_IN + o.t[0] * u + o.n[0] * sd * (T / 2 + d), o.p[1] * CELL_IN + o.t[1] * u + o.n[1] * sd * (T / 2 + d)];
+    // one run of a section, [out, up] corners, from u0 to u1
+    const run = (ring, u0, u1) => { const { a, f, n } = capped(ring), v = [...a.map(([d, y]) => [...at(u0, d), z + y]), ...a.map(([d, y]) => [...at(u1, d), z + y])], T_ = []; for (const q of f) { const A = [q[0], q[1], q[2]], B = [q[0] + n, q[2] + n, q[1] + n]; A.s = 0; B.s = 1; T_.push(A, B); } for (let i = 0; i < n; i++) { const j = (i + 1) % n, A = [i, i + n, j + n], B = [i, j + n, j]; A.s = B.s = 2 + i; T_.push(A, B); }
+      let vol = 0; for (const [i, j, k] of T_) { const [p, q, r] = [v[i], v[j], v[k]]; vol += p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0]); } if (vol < 0) for (const q of T_) [q[1], q[2]] = [q[2], q[1]]; out.push({ color, mesh: { v, t: T_ } }); };
+    const h = C.h, w = C.out, lid = h * 0.74; run([[-0.02, 0], [1.6, 0], [1.6, h * 0.08], [0.9, h * 0.1], [0.9, lid], [-0.02, lid]], ...U);      // the board behind, with a bead at its foot
+    run([[-0.02, lid], [w * 0.72, lid], [w * 0.72, lid + h * 0.08], [w * 0.86, h * 0.88], [w, h * 0.93], [w, h], [-0.02, h]], U[0] - w * 0.12, U[1] + w * 0.12);      // what stands out
+    const mids = g.openings.filter((q) => q.kind === 'window' && q.s0 != null).map((q) => ((q.s0 + q.s1) / 2) * CELL_IN + e).sort((a, b) => a - b), k = w * 0.64;      // a bracket: full at the top, drawn in like an S towards its foot
+    for (const x of bracketsOf(U[1] - U[0], C.wide, mids)) run([[0.85, h * 0.14], [k * 0.3, h * 0.16], [k * 0.42, h * 0.27], [k * 0.4, h * 0.4], [k * 0.62, h * 0.5], [k * 0.95, h * 0.56], [k, h * 0.66], [k, lid + 0.02], [0.85, lid + 0.02]], U[0] + x - C.wide / 2, U[0] + x + C.wide / 2);
+  } return out;
+}
 // ---------- the boards round the openings and at the corners ----------
 const FACE = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]];
 const PROUD = 0.9;      // inches a board stands off the siding
 function bar(ring, z0, z1) { const v = [...ring.map((p) => [p[0], p[1], z0]), ...ring.map((p) => [p[0], p[1], z1])], turn = ringArea(ring) < 0, t = FACE.map((q, i) => { const T = turn ? [q[0], q[2], q[1]] : [...q]; T.s = i >> 1; return T; }); return { v, t }; }
 // [{ color, mesh }], in inches from the level's floor
-export function trims(geo, fp, roofs, clear) {
+export function trims(geo, fp, roofs, clear, down = 0) {      // down: how far corner boards run on under this floor, over the edge of it
   const out = [], W = dressed(geo).filter(({ g }) => g.w.look.trim), byWall = new Map(W.map((q) => [q.g.id, q])); const add = (color, m) => out.push({ color, mesh: m });
   for (const { g, t } of W) {
     if (isCurved(g.w)) continue; const F = frame(g.w), c = g.w.look.casing ?? 4, T = t * CELL_IN; if (!(c > 0)) continue;
@@ -59,14 +88,15 @@ export function trims(geo, fp, roofs, clear) {
       }
     }
   }
-  // corners: where two outside faces that both wear boards meet, turning away from the room
+  for (const c of cornices(geo, fp, roofs, clear)) out.push(c);
+  // corners: where two outside faces that both wear boards meet (brick turns its corner without one: casing 0), turning away from the room
   for (const { outer } of shapesOf(fp)) {
     const R = outer.filter((p, i) => { const a = outer[(i + outer.length - 1) % outer.length], b = outer[(i + 1) % outer.length]; return Math.abs((p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0])) > 1e-3; }), sg = Math.sign(ringArea(R)), n = R.length;
     R.forEach((p, i) => {
       const a = R[(i + n - 1) % n], b = R[(i + 1) % n], u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]], lu = Math.hypot(...u), lv = Math.hypot(...v), x = (u[0] * v[1] - u[1] * v[0]) / lu / lv; if (x * sg < 0.5 || lu < 1.5 || lv < 1.5) return;
-      const on = (d) => { const q = [p[0] + d[0] * 0.7, p[1] + d[1] * 0.7]; return W.find((w) => { const k = across(w.P, q, w.t); return k != null && Math.abs(Math.abs(k) - w.t / 2) < 0.15; }); }, du = [-u[0] / lu, -u[1] / lu], dv = [v[0] / lv, v[1] / lv], A = on(du), B = on(dv); if (!A || !B) return;
+      const on = (d) => { const q = [p[0] + d[0] * 0.7, p[1] + d[1] * 0.7]; return W.find((w) => { const k = across(w.P, q, w.t); return k != null && Math.abs(Math.abs(k) - w.t / 2) < 0.15; }); }, du = [-u[0] / lu, -u[1] / lu], dv = [v[0] / lv, v[1] / lv], A = on(du), B = on(dv); if (!A || !B || A.g.w.look.casing === 0) return;
       const w = Math.max(A.g.w.look.casing ?? 4, 3.5), top = Math.min(underAt(roofs, p[0], p[1], clear) ?? clear, ...[A, B].map((q) => q.g.w.height ?? Infinity)), P = p.map((k) => k * CELL_IN), c = A.g.w.look.trim, e = PROUD, pt = (i, j) => [P[0] + du[0] * i + dv[0] * j, P[1] + du[1] * i + dv[1] * j];
-      add(c, bar([pt(-e, -e), pt(w, -e), pt(w, 0.02), pt(-e, 0.02)], 0, top)); add(c, bar([pt(-e, 0.02), pt(0.02, 0.02), pt(0.02, w), pt(-e, w)], 0, top));
+      add(c, bar([pt(-e, -e), pt(w, -e), pt(w, 0.02), pt(-e, 0.02)], -down, top)); add(c, bar([pt(-e, 0.02), pt(0.02, 0.02), pt(0.02, w), pt(-e, w)], -down, top));
     });
   }
   void byWall; return out;

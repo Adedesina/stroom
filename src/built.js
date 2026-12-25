@@ -244,15 +244,15 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
 const lined = new WeakMap(), numbered = new WeakMap(); let lastMesh = 0; const meshNo = (m) => { if (!numbered.has(m)) numbered.set(m, ++lastMesh); return numbered.get(m); };      // a cut that moves is another mesh: the parts are cut again
 export function fittings(geo, clearIn, K = null) {
   const key = `${clearIn}|${K ? (K.cuts || []).map((c) => `${c.id}:${meshNo(c.mesh)}`) : ''}|${K?.fit?.key || ''}`; let by = lined.get(geo); if (!by) lined.set(geo, (by = new Map())); if (by.has(key)) return by.get(key);
-  const parts = [], face = []; for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
+  const parts = [], face = [], tints = new Map(); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const n0 = [parts.length, face.length]; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
     for (const { of: o } of g.openings) {
       const J = o && joineryOf(geo, g, o, F, H); if (!J) continue; const add = (mesh, to = parts) => { const c = K ? K.piece(mesh, g.id) : mesh; if (c.t.length) to.push(c); };
       for (const p of solidsOf(J, F, H, 0.06)) if (p.kind !== 'glass') add(p.mesh, ['sill', 'lintel', 'trim'].includes(p.kind) ? face : parts);
       // a threshold where a door leads outside
       if (J.sort === 'door' && J.out) for (const m of solidsOf({ ...J, list: [{ id: 'threshold', kind: 'sill', outer: [[0, 0], [widthIn(J.q), 0], [widthIn(J.q), 0.75], [0, 0.75]], holes: [], d: [-0.25, T + 0.25] }] }, F, H)) add(m.mesh);
-    } }
+    } const tint = /^#[0-9a-f]{6}$/i.test(g.w.look?.trim || '') ? g.w.look.trim : ''; if (!tints.has(tint)) tints.set(tint, [[], []]); tints.get(tint)[0].push(...parts.slice(n0[0])); tints.get(tint)[1].push(...face.slice(n0[1])); }
   const one = (L) => { const v = [], t = []; let s = 0; for (const m of L) { const n = v.length; let most = 0; for (const p of m.v) v.push(p); for (const q of m.t) { const r = q.map((i) => i + n); r.s = s + (q.s || 0); most = Math.max(most, q.s || 0); t.push(r); } s += most + 1; } return { v, t }; };
-  const r = one(parts); r.face = one(face); by.set(key, r); return r;      // face: what stands on the faces of the wall, in a paler tone
+  const r = one(parts); r.face = one(face); r.tints = [...tints].map(([color, [p, f]]) => ({ color, parts: one(p), face: one(f) })); by.set(key, r); return r;      // face: what stands on the faces of the wall, in a paler tone. tints: the same, wall by wall, in the color its trim was given ('': none)
 }
 // glass, frames and leaves, as meshes in inches
 const fills = new WeakMap();
