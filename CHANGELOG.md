@@ -13,6 +13,7 @@
 - Sections cut through soil, mulch and paving. In IFC every piece of ground is a space with its area, layers and plants.
 - In the sun line of the 3D view the time the sun sets is no longer cut off on long days.
 - **Plants and furniture stand straight on the panel**, without white cards behind them. The panel has the colour of the page, and a drawing behind it goes faint so that names stay easy to read.
+- The style *Blueprint*, white on pure blue, is gone. Six styles are left.
 - On an empty drawing the card *Start on a real site* no longer lies over the furniture and the plants.
 - After many edits in 3D some walls could lose a side. They no longer do.
 - On a sharp screen the panels could turn black while the 3D view moved. They no longer do.

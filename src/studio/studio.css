@@ -534,7 +534,7 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 :where(.studio) .fl-pic .sz { cursor: pointer; }
 :where(.studio) .fl-pic .sz.on > rect { fill: color-mix(in srgb, var(--ink) 3.5%, transparent); }
 :where(.studio) .fl-pic .sz.on > text { font-weight: 700; fill: var(--ink); }
-:where(.studio) .fl-pic .pl3 { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; outline: none; }
+:where(.studio) .fl-pic .pl3 { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; outline: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 86%, transparent); }
 :where(.studio) .fl-side { display: flex; flex-direction: column; gap: 9px; overflow: auto; scrollbar-width: none; min-height: 0; padding: 12px 4px 20px; -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
 :where(.studio) .fl-more { grid-column: 1 / -1; justify-self: center; margin: 4px 0 10px; }
 :where(.studio) .fl-side p { margin: 0; font-size: 12.5px; line-height: 1.45; }
