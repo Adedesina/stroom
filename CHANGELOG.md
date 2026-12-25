@@ -80,7 +80,16 @@ Tight stairs, spirals, and walls under a stair:
 - The inner wall of a U stair turns its corner square, in plan and as a solid. It used to run aslant there.
 - **A wall can end under a stair.** Where a wall stands in a stair, its card now offers "End the wall under the stair". One tap, and the wall ends half an inch under the steps, whatever their shape: in plan, 3D, section, square on and in the IFC file. Move the stair away and the wall is whole again. Until you tap, nothing about the wall changes.
 
+## Not released yet · garage doors and lifts, put in square on
+- Look at a wall square on and you can now put a **garage door** or a **lift** in it. Pick the tile, point at the wall and see it in place, then click.
+- A lift opens towards you, and its shaft stands behind the wall. Look from the other side to put it the other way round.
+- Drag a garage door, a lift or a plain door to slide it along its wall. Its size and the wall left on each side show as it goes. How a garage door opens, its width and its height, and how a lift is driven, change in the same tray.
+- A garage door no longer goes on a curved wall. It is straight, and it looked wrong there. Stroom says so, and asks for a straight wall. (Curved garage doors are made to order and slide to the side. Stroom does not draw those yet.)
+- When you bend a wall that already has a garage door, the door now closes its opening instead of hanging away from it. Stroom says it is wrong there, in red when the wall over it would stop it from opening.
+- The knobs in the trays no longer draw marks past their end.
+
 ## Not released yet · lifts go on a wall
+
 - A lift is now placed **on a wall**, as a door is. Point at a wall: the opening and the whole lift show before you click. One click places it. The shaft goes on the side of the wall you point to.
 - Each kind keeps its own parts: shaft, car, rails, counterweight or jacks, machine room and pit.
 - The lift stays on its wall. Move, thicken, split, bend or stretch the wall and the lift and its opening go along. If the wall is deleted, the lift stays where it was, on its own.
