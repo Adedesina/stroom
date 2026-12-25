@@ -21,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "src/plants"
 CLIMATE = {"wet tropical": "w", "seasonally dry tropical": "s", "subtropical": "u", "subtropical or tropical": "u", "temperate": "t", "desert or dry shrubland": "d", "subalpine or subarctic": "a", "montane tropical": "m"}
+TREES = set("spire pine flame cedar column round oval spread vase pyramid umbrella open".split())
 A36 = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 
@@ -179,6 +180,21 @@ def main(kew, rowdir):
                 seen[n][1] = ", ".join([seen[n][1], *(x for x in c.split(", ") if bare(x) not in have)])
             elif n in known:
                 o.write(f"{n}|{c}\n")
+    # heights that the USDA has measured (tools/plants/heights.txt: name|feet). A tree's full height goes up to it, never down; a row that agrees with it is marked as checked
+    tall = dict(l.rstrip("\n").split("|") for l in open(HERE / "plants/heights.txt", encoding="utf-8")) if (HERE / "plants/heights.txt").exists() else {}
+    checked = raised = 0
+    for n, m in tall.items():
+        f, m = seen.get(n), float(m)
+        if not f or "usda" in f[16].split():
+            continue
+        h, most = float(f[11]), max(float(f[11]), float(f[13] or 0))
+        if f[2] in TREES and h >= 12 and most * 1.1 < m <= most * 2.1:
+            f[13] = f"{m:g}"
+            raised += 1
+        elif not h * 0.85 <= m <= most * 1.15:
+            continue
+        f[16] = f"{f[16]} usda".strip()
+        checked += 1
     # the ones people grow most come first: those with the most garden varieties, and those that head the list of their kind
     many = collections.Counter(re.sub(r"\s+'.*$", "", f[0]) for f in own if "'" in f[0])
     grown = lambda b: many[b] + max(0, 12 * (1 - early[b] / 500))
@@ -189,7 +205,7 @@ def main(kew, rowdir):
         (OUT / f"own-{i}.txt").write_text("".join("|".join(f) + "\n" for f in own[i * size:(i + 1) * size]), encoding="utf-8")
     total = sum(len(v) for v in who.values())
     lv = collections.Counter("own" if f"{g} {e}" in seen else "genus" if (G.get(g) or G.get(g.replace("× ", ""))) else "family" if fam[g] in F else "kind" for g in who for e in who[g])
-    about = dict(species=total, genera=len(who), families=len(set(fam.values())), old=sum(len(v) for v in old.values()), named=sum(n in known and n not in seen for n, _ in said), loose=sum(len(v) for v in loose.values()), own=len(own), varieties=sum("'" in f[0] for f in own), forms=sum("'" not in f[0] and f[0] not in known for f in own), by=dict(lv), parts=n, kew="World Checklist of Vascular Plants, version 16 (2026-06-04)",
+    about = dict(species=total, genera=len(who), families=len(set(fam.values())), old=sum(len(v) for v in old.values()), named=sum(n in known and n not in seen for n, _ in said), loose=sum(len(v) for v in loose.values()), checked=checked, raised=raised, own=len(own), varieties=sum("'" in f[0] for f in own), forms=sum("'" not in f[0] and f[0] not in known for f in own), by=dict(lv), parts=n, kew="World Checklist of Vascular Plants, version 16 (2026-06-04)",
                  credit="Govaerts R (ed.). 2026. WCVP: World Checklist of Vascular Plants. Facilitated by the Royal Botanic Gardens, Kew. https://doi.org/10.34885/nswv-8994. CC BY")
     (OUT / "about.json").write_text(json.dumps(about, indent=1) + "\n")
     print(json.dumps(about, indent=1))

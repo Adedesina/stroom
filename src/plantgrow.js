@@ -41,11 +41,13 @@ function fit(out, r, h, held, form) {
   const L = [...out.leaves, ...out.flowers], most = held ? 1 : 1.35;
   if (out.leaves.length > 2 && !AS_IS.has(form)) {
     const R = out.leaves.map((l) => Math.hypot(l.p[0] + l.d[0] * l.s * 0.9, l.p[2] + l.d[2] * l.s * 0.9)).sort((a, b) => a - b), Y = [...out.leaves.map((l) => l.p[1] + max(0, l.d[1]) * l.s * 0.9), ...out.flowers.map((l) => l.p[1])].sort((a, b) => a - b);
-    const flat = !held && h < r * 0.45, kx = clamp(r / (R[Math.floor(R.length * 0.985)] || r), 0.3, NARROW.has(form) ? 1 : flat ? 4 : most), top = max(Y[Math.floor(Y.length * 0.995)], ...out.limbs.map((q) => q[q.length - 1][1])), ky = form === 'float' ? 1 : clamp(h / (top || h), flat ? 0.4 : 0.7, NARROW.has(form) ? 1.1 : most), k = (a) => [a[0] * kx, a[1] * ky, a[2] * kx, ...a.slice(3)];
+    const flat = !held && h < r * 0.45, kx = clamp(r / (R[Math.floor(R.length * 0.985)] || r), 0.3, NARROW.has(form) ? 1 : flat ? 4 : most), top = max(Y[Math.floor(Y.length * 0.995)], ...out.limbs.map((q) => q[q.length - 1][1])), ky = form === 'float' ? 1 : clamp(h / (top || h), flat ? 0.4 : 0.7, NARROW.has(form) && form !== 'cane' ? 1.1 : most), k = (a) => [a[0] * kx, a[1] * ky, a[2] * kx, ...a.slice(3)];
     out.limbs = out.limbs.map((q) => q.map(k));
     // what is made narrower or lower takes its leaves with it: a gladiolus half a foot wide has steep leaves, a carpet has short ones. On wood the leaves only never get larger than the plant can carry
     if (!out.wood && (kx < 0.97 || ky < 0.97)) for (const l of out.leaves) { const t = k(add(l.p, l.d, l.s)); l.p = k(l.p); const v = sub(t, l.p), m = Math.hypot(...v); if (m < 1e-6) continue; l.d = v.map((x) => x / m); l.s = m; square(l); }
-    else for (const l of out.leaves) l.p = k(l.p); for (const l of out.flowers) l.p = k(l.p);
+    // and one that has to be higher stretches its leaves up: a sedge grows from the ground, where there is nothing to lift
+    else for (const l of out.leaves) { l.p = k(l.p); if (out.wood || ky < 1.03) continue; const v = [l.d[0] * l.s, l.d[1] * l.s * ky, l.d[2] * l.s], m = Math.hypot(...v); l.d = v.map((x) => x / m); l.s = m; square(l); }
+    for (const l of out.flowers) l.p = k(l.p);
     if (out.wood) { const cap = 0.5 * min(h, 2 * r); for (const l of out.leaves) if (l.s > cap) l.s = cap; }
   }
   if (form !== 'float') {      // nothing goes into the ground: what would hang below it lies on it
@@ -71,9 +73,9 @@ function onCrown(out, F, r, h, g, light, share = 1) {
   for (let i = 0; i < n; i++) { const l = P[Math.floor(g() * P.length)]; if (l.p[1] + l.d[1] * l.s * 0.7 < max(min(s * 0.7, h * 0.3), h * 0.14)) continue; const o = unit([l.p[0], 0.35 * r + (l.p[1] - h * 0.45), l.p[2]]), hang = F.flower === 'catkin' || F.flower === 'bell'; bloom(out, add(add(l.p, l.d, l.s * 0.7), o, s * 0.3), hang ? [o[0] * 0.2, F.flower === 'catkin' ? 1 : -1, o[2] * 0.2] : add(o, up, F.flower === 'spike' || F.flower === 'panicle' || F.flower === 'plume' ? 1.6 + max(0, 0.6 - o[1]) : 0.5), s * (0.8 + 0.4 * g()), g()); }
 }
 // flowers on stalks of their own, over the leaves. lo: where the leaves end
-function onStalks(out, { r, h, g, L, F, may, light, cap }, lo, { n = null, from = 0.35, size = 1, lean = 0.12 } = {}) {
+function onStalks(out, { r, h, g, L, F, may, light, cap }, lo, { n = null, from = 0.35, size = 1, lean = 0.12, reach = 1 } = {}) {
   if (!F.flower) return; const tall = { spike: 3, plume: 2.6, panicle: 1.5 }[F.flower] || 0.5, s = min(headOf(F, L, h) * size * clamp(sqrt(h / 1.6), 0.45, 1.9), (h * 0.62) / tall), N = n ?? cap(clamp(Math.round((PI * r * r * 0.5) / (s * s * 2.2)), r < 0.35 ? 1 : 3, 90));
-  for (let i = 0; i < N; i++) { const a = i * 2.39996 + g(), q = r * 0.86 * sqrt((i + 0.4) / N) * (0.85 + 0.2 * g()), y = max(lo * 0.5, (h - s * tall) * (N < 3 ? 0.94 + 0.07 * g() : 0.8 + 0.22 * g())), b = [cos(a) * q * from, 0, sin(a) * q * from], e = [cos(a) * q, y, sin(a) * q]; if (!may(...e)) continue; const P = curve(b, [b[0] + (e[0] - b[0]) * 0.35, y * 0.62, b[2] + (e[2] - b[2]) * 0.35], e, light ? 3 : 5), w = clamp(h * 0.004, 0.004, 0.03); line(out, P, w, w * 0.55);
+  for (let i = 0; i < N; i++) { const a = i * 2.39996 + g(), q = r * reach * 0.86 * sqrt((i + 0.4) / N) * (0.85 + 0.2 * g()), y = max(lo * 0.5, (h - s * tall) * (N < 3 ? 0.94 + 0.07 * g() : 0.8 + 0.22 * g())), b = [cos(a) * q * from, 0, sin(a) * q * from], e = [cos(a) * q, y, sin(a) * q]; if (!may(...e)) continue; const P = curve(b, [b[0] + (e[0] - b[0]) * 0.35, y * 0.62, b[2] + (e[2] - b[2]) * 0.35], e, light ? 3 : 5), w = clamp(h * 0.004, 0.004, 0.03); line(out, P, w, w * 0.55);
     const t = unit(sub(P[P.length - 1], P[P.length - 2])), face = { daisy: 1, star: 1, flat: 1, rose: 1, trumpet: 1, pea: 1, lip: 1, orchid: 1, lily: 1, head: 1 }[F.flower]; bloom(out, e, F.flower === 'bell' ? [cos(a) * 0.3, -1, sin(a) * 0.3] : face ? add(t, [cos(a) * lean * 6, 0, sin(a) * lean * 6], 0.6) : t, s * (0.85 + 0.3 * g()), g()); }
 }
 const LONG = new Set(['strap', 'blade', 'sword', 'linear', 'frond', 'paddle']);
@@ -103,7 +105,7 @@ function mat(out, A) {      // a carpet
   if (F.flower) { const big = min(BIG[F.flower] * clamp(sqrt(h * 1.6), 0.35, 1), r * 0.7), m = cap(clamp(Math.round((PI * r * r * 0.22) / (big * big)), 5, 260)); for (let i = 0; i < m; i++) { const a = g() * TAU, q = r * 0.92 * sqrt(g()); bloom(out, [cos(a) * q, low * (1 - 0.4 * (q / r) ** 3) + (h - low) * 0.5 * g(), sin(a) * q], [0.4 * (g() - 0.5), F.flower === 'bell' ? -1 : 1, 0.4 * (g() - 0.5)], big * (0.8 + 0.4 * g()), g()); } }
 }
 function rosette(out, A) {      // a ring of leaves, flat outside and steep in its middle, a stalk from there. Without a flower the leaves are as high as the plant: an ornamental cabbage, a bromeliad
-  const { r, h, g, F, cap } = A, n = cap(clamp(Math.round(9 / sqrt(leafArea(F.leaf))), 10, 46)), H = F.flower ? min(h * 0.6, r * 0.42) : h; for (let i = 0; i < n; i++) { const t = i / n, a = i * 2.39996, o = [cos(a) * r * 0.04, 0.02 + 0.03 * t * r, sin(a) * r * 0.04], q = r * (1.02 - 0.72 * t), v = [cos(a) * q, H * (0.1 + 0.88 * t ** 0.8), sin(a) * q]; put(out, o, v, [-cos(a) * 0.3, 1, -sin(a) * 0.3], Math.hypot(...v) * (0.9 + 0.12 * g()), 0.2 + 0.7 * t); } onStalks(out, A, H * 0.7, { n: cap(clamp(Math.round(r * 5), 1, 12)), from: 0.15 });
+  const { r, h, g, F, cap } = A, n = cap(clamp(Math.round(9 / sqrt(leafArea(F.leaf))), 10, 46)), H = F.flower ? min(h * 0.6, r * 0.42) : h; for (let i = 0; i < n; i++) { const t = i / n, a = i * 2.39996, o = [cos(a) * r * 0.04, 0.02 + 0.03 * t * r, sin(a) * r * 0.04], q = r * (1.02 - 0.72 * t), v = [cos(a) * q, H * (0.1 + 0.88 * t ** 0.8), sin(a) * q]; put(out, o, v, [-cos(a) * 0.3, 1, -sin(a) * 0.3], Math.hypot(...v) * (0.9 + 0.12 * g()), 0.2 + 0.7 * t); } onStalks(out, A, H * 0.7, { n: cap(clamp(Math.round(r * 5), 1, 12)), from: 0.15, reach: 0.42 });
 }
 function petiole(out, A) {      // big leaves, each on its own stalk from the ground
   if (['paddle', 'lance', 'sword', 'oval', 'strap'].includes(A.F.leaf) && A.L > 0.9) return standing(out, A);
