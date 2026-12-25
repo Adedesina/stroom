@@ -2831,6 +2831,7 @@ const fillSel = (id, order, table) => { $(id).innerHTML = order.map((k) => `<opt
 fillSel('stStyle', STYLE_ORDER, STYLES); fillSel('stDetail', DETAIL_ORDER, DETAILS);
 function syncStyle() {
   const L = ui.look; $('stStyle').value = SS.style; $('stDetail').value = SS.detail; $('stInk').value = hexStr(L.accent); $('stPaper').value = hexStr(L.paper);
+  $('stWall').value = hexStr(L.wallLit); $('stWallA').value = Math.round(L.wallA * 100); $('stTreeA').value = Math.round(L.treeA * 100);
   $('stLine').value = Math.round(L.lw * 100); $('stHatch').value = Math.round(L.F.hatch * 100); $('stShadow').checked = !!L.F.shadows; $('stSecRow').hidden = $('stSec2').hidden = !ui.sheet; $('stSec3').hidden = $('stSec4').hidden = !ui.sheet || !BUILT; $('stSec5').hidden = !ui.sheet || !BUILT || !(stack?.levels.length > 1); $('stSec').disabled = (ui.secKind || 'section') !== 'section'; $('stSecOn').checked = ui.section; $('bStyle').textContent = 'Style · ' + L.label.split(' ')[0];
 }
 const showInk = () => { const on = ui.in3d || ui.sheet; $('bLab').hidden = ui.in3d; $('bStyle').hidden = !on; if (!on) $('sty').hidden = true; syncStyle(); };
@@ -2841,6 +2842,7 @@ $('stInk').oninput = (e) => applyStyle({ ink: parseInt(e.target.value.slice(1), 
 $('stPaper').oninput = (e) => applyStyle({ paper: parseInt(e.target.value.slice(1), 16) });
 $('stLine').oninput = (e) => applyStyle({ lineScale: e.target.value / 100 });
 $('stHatch').oninput = (e) => applyStyle({ hatch: e.target.value / 100 });
+$('stWall').oninput = (e) => applyStyle({ wall: parseInt(e.target.value.slice(1), 16) }); $('stWallA').oninput = (e) => applyStyle({ wallA: e.target.value / 100 }); $('stTreeA').oninput = (e) => applyStyle({ treeA: e.target.value / 100 });
 $('stShadow').onchange = (e) => applyStyle({ shadows: e.target.checked });
 $('stSecOn').onchange = (e) => { ui.section = e.target.checked; fit(); renderAll(); };
 let secT = 0; $('stSec').oninput = (e) => { ui.secPct = +e.target.value; cancelAnimationFrame(secT); secT = requestAnimationFrame(paint); };

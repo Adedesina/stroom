@@ -51,7 +51,7 @@ export const DETAIL_ORDER = ['working', 'editorial', 'illustration'];
 export const LINE_PX = { section: 3.2, silhouette: 1.8, crease: 1.1, opening: 0.75, furniture: 0.55, context: 0.4, texture: 0.3 };
 
 const KEY = 'stroom.style';
-export const defaultStyle = () => ({ style: 'editorial', ink: null, paper: null, detail: 'editorial', lineScale: null, hatch: null, shadows: null });
+export const defaultStyle = () => ({ style: 'editorial', ink: null, paper: null, detail: 'editorial', lineScale: null, hatch: null, shadows: null, wall: null, wallA: 1, treeA: 1 });
 export function loadStyle(first = 'engraved') {
   try {
     const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && STYLES[o.style]) return { ...defaultStyle(), ...o };
@@ -71,6 +71,7 @@ export function buildLook(S) {
   return {
     label: st.label, style: S.style, accent, deep, paper, bg: paper, dark,
     ground: mixP(deep, 0.02), glass: mixP(accent, dark ? 0.3 : 0.16),
+    wallLit: S.wall ?? mixP(base, st.fr.lit), wallShade: S.wall != null ? labMix(S.wall, 0x000000, 0.16) : mixP(base, st.fr.shade), wallA: S.wallA ?? 1, treeA: S.treeA ?? 1,      // all walls, and all trees, at once
     surfLit: mixP(base, st.fr.lit), surfShade: mixP(base, st.fr.shade), furnLight, furnDark, floor: mixP(base, st.fr.lit * 0.6),
     wet: mixP(base, st.fr.lit * 0.6 + 0.02), poche: dark ? 0xeef3ff : deep,
     ink: mixP(deep, 0.5), lw: (S.lineScale ?? st.lineScale), F,

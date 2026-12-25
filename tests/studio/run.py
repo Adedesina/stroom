@@ -3872,6 +3872,12 @@ def _(a):
     arm(['Acer rubrum', 'Lavandula angustifolia']); drag((-60, 130), (60, 140)); o['both at once: trees, and a bed under them'] = n('furn') >= 2 and n('shapes') == 3; a.shot('BR01c'); a.key('Escape'); a.ev('(__rg.studio.api.brush({ on: false, mix: [] }), 0)'); return all(v is True for v in o.values()), json.dumps(o)
 
 
+@test('LK01', 'All walls take one color and all trees and walls can be made fainter at once, in the drawing style; a wall with a color of its own keeps it; Reset takes it back')
+def _(a):
+    a.reset([W('n',(0,0),(40,0)),W('e',(40,0),(40,30)),W('s',(40,30),(0,30)),W('w',(0,30),(0,0)),{'t':'editWall','id':'n','set':{'look':{'color':'#8f4336'}}}]); o = {}; a.ev("(__rg.studio.go('axon'), 0)"); a.w(1500); a.ev("(__rg.studio.sheet('style'), 0)"); a.w(400)
+    put = lambda i, v: (a.ev("([i, v]) => { const e = document.getElementById(i); e.value = v; e.dispatchEvent(new Event('input')); }", [i, v]), a.w(500)); put('stWall', '#6f8f7a'); put('stWallA', 45); put('stTreeA', 30); S = a.ev("JSON.parse(localStorage.getItem('stroom.style'))"); o['said once, for all'] = S['wall'] == 0x6f8f7a and S['wallA'] == .45 and S['treeA'] == .3; o['the wall of its own color keeps it'] = a.ev("__rg.state.walls.n.look.color") == '#8f4336'; a.shot('LK01'); a.ev("document.getElementById('stReset').click()"); a.w(400); S = a.ev("JSON.parse(localStorage.getItem('stroom.style'))"); o['taken back'] = S['wall'] is None and S['wallA'] == 1 and S['treeA'] == 1; return all(v is True for v in o.values()), json.dumps(o)
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
