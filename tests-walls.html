@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Stroom wall junction tests</title>
 <style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}
 #sheet canvas{display:block;margin:12px 0;max-width:100%}</style></head>
-<body><h1 style="font:600 18px sans-serif">Wall and opening acceptance tests (W01–W26)</h1><div id="sum"></div><div id="out"></div><div id="sheet"></div>
+<body><h1 style="font:600 18px sans-serif">Wall and opening acceptance tests (W01–W27)</h1><div id="sum"></div><div id="out"></div><div id="sheet"></div>
 <script type="module">
 // Every test builds a state from ops, solves it with the real engine (walls.js through analyze), and checks the
 // evaluated geometry with exact numbers: no overlap between walls, the junction outline, where trimmed ends land,
@@ -436,6 +436,13 @@ sec('W26', 'doors are there in 3D: a frame, a leaf and a handle');
   ok('in a wall 5 ft high it is no higher than the wall', box(go({}, [{ t: 'editWall', id: 's', set: { height: 60 } }]).P).z1 === 60);
   const v = go({}, [{ t: 'delDoor', id: 'd' }, W('arc', 5, 10, 25, 10, { bulge: 4, thick: 6 }), { t: 'addDoor', id: 'k', wall: 'arc', s: 8, width: 6 }]); { const L = of(v.P, 'leaf'), F = box(of(v.P, 'frame')), g = v.A.doors[0], m = L.length ? L[0].ring.reduce((q, p) => [q[0] + p[0] / 4, q[1] + p[1] / 4], [0, 0]) : [99, 99]; ok('in a curved wall it stands straight from jamb to jamb', L.length === 1 && Math.hypot(m[0] - (g.hingeP[0] + g.otherP[0]) / 2, m[1] - (g.hingeP[1] + g.otherP[1]) / 2) < 0.6, JSON.stringify(m)); void F; }
   const E = project(levelParts(a.A, { clearIn: 96 }).filter((p) => p.mat === 'frame'), { o: [0, 600, 0], r: [1, 0, 0], u: [0, 0, 1], d: [0, -1, 0] }, { cut: false }), ex = E.lines.flatMap((q) => [q.a[0], q.b[0]]), ez = E.lines.flatMap((q) => [q.a[1], q.b[1]]); ok('an elevation shows it, 36 in wide and 80 in high', E.lines.length > 4 && near(Math.max(...ex) - Math.min(...ex), 36, 0.05) && near(Math.max(...ez), 80, 0.05), `${E.lines.length} lines`); }
+
+sec('W27', 'lift doors slide, and what brings its own doors is not given a second one');
+{ const { liftPlan } = await import('./src/lifts.js'), { seatOf } = await import('./src/liftwall.js'), { liftMesh } = await import('./src/liftparts.js'), { garagesOf } = await import('./src/garage.js');
+  const go = (x = {}, more = []) => { const s = baseState(OPEN_SITE); [W('n', 0, 0, 40, 0, { thick: 6 }), W('e', 40, 0, 40, 30, { thick: 6 }), W('s', 40, 30, 0, 30, { thick: 6 }), W('w', 0, 30, 0, 0, { thick: 6 }), ...more].forEach((o) => applyOp(s, structuredClone(o))); const st = { id: 'l', shape: 'lift', width: 68, depth: 54, door: 42, host: { wall: 's', s: 20, face: 1 }, ...x }, pl = { ...liftPlan({ ...st, ...seatOf(s, st, st.host) }), host: st.host, from: 0, upTo: 1, stop: true }; const A = analyze(s, { lifts: [pl], stairs: [pl] }); return { pl, A, P: doorPieces(A.geo) }; };
+  const a = go(), q = a.P.flatMap((p) => p.ring), x = q.map((p) => p[0]); ok('a lift from an older drawing: two panels in the wall, no leaf and no frame', a.P.length === 2 && a.P.every((p) => p.m === 'metal'), JSON.stringify(a.P.map((p) => p.m))); ok('they fill its opening, 42 in wide, and meet in the middle', near((Math.max(...x) - Math.min(...x)) * 6, 42) && !intersect([a.P[0].ring], [a.P[1].ring]).length);
+  const b = go({ drive: 'mrl' }), n = liftMesh(b.pl).filter((m) => m.part === 'door').length; ok('a lift with a drive has the doors it brings, and only those', b.P.length === 0 && n >= 4, `${b.P.length} in the wall, ${n} of its own`);
+  const g = go({}, [{ t: 'addDoor', id: 'g', wall: 'n', s: 10, width: 18, up: 'sectional', look: { color: '#8f4336' } }]); ok('a garage door goes up: no leaf on hinges, and its paint goes with it', !g.P.some((p) => p.id === 'g') && garagesOf(g.A.geo).length === 1 && garagesOf(g.A.geo)[0].look?.color === '#8f4336', JSON.stringify(garagesOf(g.A.geo)[0]?.look)); }
 
 const ids = Object.keys(results);
 document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass: ${ids.map((k) => `${k} ${results[k] ? '✓' : '✗'}`).join(' · ')}</p>`;

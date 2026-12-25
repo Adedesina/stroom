@@ -5,6 +5,8 @@ import { outline, facets, slices, widthIn, shaped } from './profile.js';
 import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
 import { creases } from './loft.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
+// how high a door is, in feet: a garage door has its own height, every other door is as high as doors are
+export const doorTop = (o) => (o.up ? o.head / 12 : DOOR_H);
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
 export function shapesOf(rings) {
@@ -94,7 +96,7 @@ export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
       if (o.form && g.w) { out.push(...formedPieces(g, o, top)); continue; }
       if (o.door && g.w) out.push(...doorFrame(g, o, top));
       if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }
-      const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[DOOR_H, g.h / 12, 'head']];
+      const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[doorTop(o), g.h / 12, 'head']];
       for (const [a, b, part] of pieces) { if (part === 'glass' && o.fill === 'none') continue; const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }
       // curtain wall mullions and frames (full height, square to the wall), and transoms along each pane
       const quad = (p, t, along, across) => { const n = [-t[1], t[0]]; return [[p[0] - t[0] * along - n[0] * across, p[1] - t[1] * along - n[1] * across], [p[0] + t[0] * along - n[0] * across, p[1] + t[1] * along - n[1] * across], [p[0] + t[0] * along + n[0] * across, p[1] + t[1] * along + n[1] * across], [p[0] - t[0] * along + n[0] * across, p[1] - t[1] * along + n[1] * across]]; };

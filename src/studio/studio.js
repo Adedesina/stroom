@@ -21,17 +21,19 @@ import { Card } from './card.js';
 import { Shelf } from './shelf.js';
 import { LOOKS, lookOf, wear } from './mist.js';
 import { Find } from './find.js';
+import { isLift } from '../lifts.js';
+import { isEsc } from '../escalator.js';
 import { ShapeTray } from './shapetray.js';
 import { RoofTray } from './rooftray.js';
 import { SimTray } from './simtray.js';
 import { FrameTray } from './frametray.js';
 import { isRoof } from '../rooftool.js';
-import { SelectTray, WallTray, OpeningTray, StairTray, CaseTray, TurnTray, LightTray, CheckTray, ViewTray, HistoryTray } from './trays.js';
+import { SelectTray, WallTray, OpeningTray, StairTray, CaseTray, LiftTray, TurnTray, LightTray, CheckTray, ViewTray, HistoryTray } from './trays.js';
 Object.assign(ICONS, {
   material: { t: 'Materials', c: 'M3.500 3.500h7v17h-7z', s: 'M10.500 7.200l5-4.200l4.500 5.300l-9.500 9.400M10.500 20.500h10v-7h-5', f: 1 },
   alone: { t: 'Only the drawing', c: 'M3.5 4.5h17v15h-17z', d: 'M8 16h8', f: 1 }, solid: { t: 'Solid panels', c: 'M6 8.5h12v7H6z', s: 'M2.5 5.5H21.5M2.5 12H6M18 12h3.5M2.5 18.5h19', f: 1 },
   still: { t: 'No motion', c: 'M8 6h2.6v12H8zM13.4 6H16v12h-2.6z', f: 1 }, check: { t: 'Check', s: 'M5.2 18a8.5 8.5 0 1 1 13.6 0M12 13.4l3.6-5', c: 'M10.4 14a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0z', f: 1 },
-  shape: { t: 'Shape', c: 'M4 15.5L12 19.500l8-4V8.500l-8-4-8 4z', s: 'M4 8.500l8 4l8-4M12 12.500v7', f: 1 }, hole: { t: 'Cut', c: 'M3.500 5h17v14h-17z', d: 'M8.500 9h7v6h-7z' }, union: { t: 'Join', c: 'M4 4h10v6h6v10H10v-6H4z', d: 'M10 10h4v4h-4z', f: 1 },
+  garage: { t: 'Garage door', c: 'M3.5 20V5h17v15', s: 'M7 20V9.500h10V20M7 13h10M7 16.500h10' }, shape: { t: 'Shape', c: 'M4 15.5L12 19.500l8-4V8.500l-8-4-8 4z', s: 'M4 8.500l8 4l8-4M12 12.500v7', f: 1 }, hole: { t: 'Cut', c: 'M3.500 5h17v14h-17z', d: 'M8.500 9h7v6h-7z' }, union: { t: 'Join', c: 'M4 4h10v6h6v10H10v-6H4z', d: 'M10 10h4v4h-4z', f: 1 },
   back: { t: 'Back', c: 'M14.5 6l-6 6l6 6' }, next: { t: 'Next', c: 'M9.5 6l6 6l-6 6' }, sound: { t: 'Click sounds', c: 'M4 9.5h3.6L12 5.5v13l-4.4-4H4z', s: 'M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4' }, way: { t: 'Move', c: 'M4 12h14M13 6.5l5.5 5.5l-5.5 5.5' },
   lock: { t: 'Lock', c: 'M5.5 10.5h13v9.5h-13z', s: 'M8.5 10.5V7.6a3.5 3.5 0 0 1 7 0v2.9', f: 1 }, hide: { t: 'Hide', s: 'M3 12c2.4-4 5.4-6 9-6s6.600 2 9 6c-2.400 4-5.400 6-9 6s-6.600-2-9-6z', c: 'M4.500 19.500L19.500 4.500' }, group: { t: 'Group', c: 'M4 4h9v9H4zM11 11h9v9h-9z', f: 1 },
   split: { t: 'Split', c: 'M3 12h6.500M14.500 12H21', s: 'M12 4v16' }, trim: { t: 'Trim', c: 'M3 12h9', s: 'M12 4v16', d: 'M12 12h9' }, extend: { t: 'Extend', c: 'M3 12h11', s: 'M20 4v16', d: 'M14 12h6' }, levels: { t: 'Levels', c: 'M4 18h16M4 12h16M4 6h16' }, open: { t: 'Open a file', c: 'M3.500 18.500V6h6l2 2.500h9v10z' }, save: { t: 'Save to a file', c: 'M12 4v11M7.500 10.500L12 15l4.500-4.500', s: 'M4 19.500h16' },
@@ -39,8 +41,9 @@ Object.assign(ICONS, {
 });
 export const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.500" y="3.500" width="17" height="17"/><path d="M12.500 3.500v6.200M12.500 15v5.500M3.500 12.200H9"/></g></svg>';
 export const PAPER = '#ecebe8';
-const TOOLS = [['select', 'Select', 'select', 'V'], ['wall', 'Wall', 'wall', 'W'], ['opening', 'Opening', 'arch', 'O'], ['shape', 'Shape', 'shape', 'X'], ['roof', 'Roof', 'roof', 'J'], ['frame', 'Structure', 'frame', 'B'], ['stairs', 'Stairs', 'stair', 'T'], ['closet', 'Closet', 'closet', 'N'], ['furniture', 'Furniture', 'sofa', 'P'], ['turn', 'Turn', 'rotate', 'M'], ['light', 'Light', 'sun', 'L'], ['check', 'Check', 'check', 'K'], ['sim', 'Simulate', 'fall', 'Y']];
-const TRAY = { select: SelectTray, wall: WallTray, opening: OpeningTray, shape: ShapeTray, roof: RoofTray, frame: FrameTray, stairs: StairTray, closet: CaseTray, turn: TurnTray, light: LightTray, check: CheckTray, sim: SimTray, view: ViewTray, history: HistoryTray };
+const TOOLS = [['select', 'Select', 'select', 'V'], ['wall', 'Wall', 'wall', 'W'], ['opening', 'Opening', 'arch', 'O'], ['shape', 'Shape', 'shape', 'X'], ['roof', 'Roof', 'roof', 'J'], ['frame', 'Structure', 'frame', 'B'], ['stairs', 'Stairs', 'stair', 'T'], ['lifts', 'Lifts', 'lift', 'U'], ['closet', 'Closet', 'closet', 'N'], ['furniture', 'Furniture', 'sofa', 'P'], ['turn', 'Turn', 'rotate', 'M'], ['light', 'Light', 'sun', 'L'], ['check', 'Check', 'check', 'K'], ['sim', 'Simulate', 'fall', 'Y']];
+const CLIMB = { stair: 'stairs', lift: 'lifts', escalator: 'lifts' }, inLifts = (q) => isLift(q) || isEsc(q);      // the tray each of these tools opens
+const TRAY = { select: SelectTray, wall: WallTray, opening: OpeningTray, shape: ShapeTray, roof: RoofTray, frame: FrameTray, stairs: StairTray, closet: CaseTray, lifts: LiftTray, turn: TurnTray, light: LightTray, check: CheckTray, sim: SimTray, view: ViewTray, history: HistoryTray };
 const TITLES = { site: 'Site', rooms: 'Rooms', materials: 'Materials', level: 'This level', checks: 'Everything found', ideas: 'Suggestions', versions: 'Versions', all: '' };
 const SOLID = new Set(['shape', 'roof', 'frame']), DRAWN = new Set(['shape', 'roof']);      // the trays that work in the plan and in 3D, with the same tool under them
 const LINES = new Set(['wall', 'arc', 'curve', 'circle']);
@@ -103,7 +106,7 @@ export class Studio {
     for (const b of this.B) { const q = b.dataset.k, on = q === 'furniture' ? !!this.libP : k ? k === q : q === 'select' && !this.libP && S.ui.tool === 'select' && m === 'plan'; b.setAttribute('aria-pressed', `${on}`); b.setAttribute('aria-expanded', `${q === 'furniture' ? !!this.libP : k === q}`); }
     this.count = S.problems().length; this.badgeN.hidden = !this.count; this.badgeN.textContent = this.count > 99 ? '99+' : this.count; this.at('check').setAttribute('aria-label', this.count ? `Check. ${this.count} to look at` : 'Check');
     // drawing with a tool that was chosen by its key opens its tray; a drawing tool put away closes it
-    const t = S.ui.tool; if (LINES.has(t) && k !== 'wall') this.open('wall'); else if ((t === 'stair' || t === 'lift') && k !== 'stairs') this.open('stairs'); else if (t === 'case' && k !== 'closet') this.open('closet'); else if ((t === 'shape' && !DRAWN.has(k)) || (t === 'frame' && k !== 'frame')) S.setTool('select'); this.which();
+    const t = S.ui.tool; if (LINES.has(t) && k !== 'wall') this.open('wall'); else if (CLIMB[t] && k !== CLIMB[t]) this.open(CLIMB[t]); else if (t === 'case' && k !== 'closet') this.open('closet'); else if ((t === 'shape' && !DRAWN.has(k)) || (t === 'frame' && k !== 'frame')) S.setTool('select'); this.which();
     if (S.ui.in3d) { S.shapes.show(); S.frames.show(); } this.tray?.sync(); this.reads?.sync(); this.start(); this.turn(); if (this.menuK === 'level') this.levels(); this.stood();
   }
   forked() { this.tray?.sync(); if (this.sheetK === 'ideas') this.stood(); }
@@ -124,7 +127,7 @@ export class Studio {
   use(k, keep = false) {
     const S = this.api; this.shutMenu(); this.shutFind(); this.shutSheet(); if (k === 'furniture') return this.furnish(); if (k === 'sim' && this.trayK !== 'sim') { this.back_ = this.mode; if (this.mode !== 'axon') { if (S.placing) S.disarm(); this.shutTray(true); if (S.ui.tool !== 'select') S.setTool('select'); this.go('axon'); if (this.mode !== 'axon') return; } return this.open('sim'), this.sync(); } if (this.trayK === k) { if (!keep) { if (k === 'opening' && this.mode === 'elev') return S.elev.close(); this.shutTray(); S.setTool('select'); this.sync(); } return; }
     if (k !== 'opening' && this.mode === 'elev') S.elev.close(); if (this.mode === 'axon' && k !== 'view' && k !== 'history' && k !== 'sim' && !SOLID.has(k)) { this.shutTray(true); S.toggle3D(); }
-    if (S.placing) S.disarm(); if (SOLID.has(k) && S.ui.tool !== 'select') { this.shutTray(true); S.setTool('select'); } this.open(k); if (SOLID.has(k)) return this.sync(); if (k === 'wall' && !LINES.has(S.ui.tool) && !S.held('wall')) S.setTool('wall'); else if (k === 'stairs' && !['stair', 'lift'].includes(S.ui.tool) && !S.held('stair')) S.setTool('stair'); else if (k === 'closet' && S.ui.tool !== 'case' && !S.held('case')) S.setTool('case'); else if (!['wall', 'stairs', 'closet'].includes(k) && S.ui.tool !== 'select') S.setTool('select'); this.sync();
+    if (S.placing) S.disarm(); if (SOLID.has(k) && S.ui.tool !== 'select') { this.shutTray(true); S.setTool('select'); } this.open(k); if (SOLID.has(k)) return this.sync(); if (k === 'wall' && !LINES.has(S.ui.tool) && !S.held('wall')) S.setTool('wall'); else if (k === 'stairs' || k === 'lifts') { const id = S.held('stair'); if (!id || inLifts(S.now.stairs[id]) !== (k === 'lifts')) { if (id) S.select([]); S.setTool(k === 'lifts' ? 'lift' : 'stair'); } } else if (k === 'closet') { if (S.ui.tool !== 'case' && !S.held('case')) S.setTool('case'); } else if (k !== 'wall' && S.ui.tool !== 'select') S.setTool('select'); this.sync();
   }
   // a roof that is picked while shapes are made is worked on as a roof, and another shape in the Roof tray as a shape. Asked for by its own key a tray stays, whatever is in the hand
   which() { const T = this.api.shapes, id = T.id, k = this.trayK; if (!DRAWN.has(k)) { this.had = null; return; } if (id === this.had) return; this.had = id; if (!id || T.busy() || T.drawing()) return; const to = isRoof(T.sh) ? 'roof' : 'shape'; if (to !== k) this.open(to); }
@@ -194,7 +197,7 @@ export class Studio {
   }
   line(t) { if (this.mode === 'elev') this.api.elev.close(); if (this.mode === 'axon') this.api.toggle3D(); this.shutShelf(); if (this.trayK !== 'wall') this.open('wall'); this.api.setTool(t); this.sync(); }
   shelve(kind, front) { const S = this.api; if (this.mode === 'elev') S.elev.close(); if (this.mode === 'axon') S.toggle3D(); this.shutShelf(); if (this.trayK !== 'closet') this.open('closet'); if (kind) { S.select([]); S.ui.caseKind = kind; if (front) (S.ui.caseLast ||= {})[kind] = { ...(S.ui.caseLast[kind] || {}), front }; } S.setTool('case'); this.sync(); }
-  climb(t) { if (this.mode === 'elev') this.api.elev.close(); if (this.mode === 'axon') this.api.toggle3D(); this.shutShelf(); if (this.trayK !== 'stairs') this.open('stairs'); this.api.setTool(t); this.sync(); }
+  climb(t) { if (this.mode === 'elev') this.api.elev.close(); if (this.mode === 'axon') this.api.toggle3D(); this.shutShelf(); if (this.trayK !== CLIMB[t]) this.open(CLIMB[t]); this.api.setTool(t); this.sync(); }
   // ---- where the panels stand ----
   standing(all = false) { return [this.home, this.view, this.dock, this.trayP, this.libP, this.cmd, this.menuP, this.sheetP, this.startP, ...(this.reads?.els || []), ...(all ? [this.ctx] : [])].filter((p) => p && !p.hidden).map((p) => this.rect(p)); }
   // an open panel ends above the tray and scrolls inside, so that neither covers the other. In a window too low for that it keeps its height

@@ -100,7 +100,7 @@ export function candidateMoves(s) {
     }
   }
   for (const d of Object.values(s.doors)) {
-    for (const [sw, hg] of [[-d.swing, d.hinge], [d.swing, 1 - d.hinge]]) moves.push({ op: { t: 'setDoor', id: d.id, set: { swing: sw, hinge: hg } }, el: d.id, label: 'Flip a door' });
+    if (!d.up) for (const [sw, hg] of [[-d.swing, d.hinge], [d.swing, 1 - d.hinge]]) moves.push({ op: { t: 'setDoor', id: d.id, set: { swing: sw, hinge: hg } }, el: d.id, label: 'Flip a door' });
   }
   return moves;
 }

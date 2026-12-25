@@ -1,5 +1,6 @@
 import { EXTRA } from './form.js';
 import { mapped as mapCase } from './casework.js';
+import { RULES } from './rules.js';
 import { DEFAULT_SITE } from './sun.js';
 import { attachments, carry, centerline, pathLength, GEO_EPS, wallT } from './walls.js';
 import { frame, fromAxisDoor } from './openings.js';
@@ -7,6 +8,7 @@ import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
 import { settleRows, ownChange, dropRow } from './rows.js';
 import { settleFrame, memberSay, madeMember, changedMember, moveMember, holderAt } from './structure.js';
+import { settleLifts, settled, land } from './liftwall.js';
 import { made, changed, once, shapeSay, moveShape, wordOf, shapeFoot } from './shapes.js';
 
 // The design graph. State = shell + walls + doors + windows + furniture + stairs + shapes. Every change is an op.
@@ -125,9 +127,10 @@ export function editWall(s, id, set, follow = true, arcs = false) {
 // Doors and windows stay where they are in the room when their wall is stretched, turned or curved:
 // note each one's middle before the change, then find it again on the changed wall.
 // (A wall slid sideways carries its openings with it: the middle is found again square across.)
+const hosts = (s) => Object.values(s.stairs || {}).filter((st) => st.host).map((st) => (st.host = { ...st.host }));      // a lift keeps its place on its wall the same way: s is the middle of its door
 function pinOpenings(s, ids) {
-  const list = [...Object.values(s.doors), ...Object.values(s.wins)].filter((o) => ids.includes(o.wall) && o.s != null && s.walls[o.wall]);
-  const before = list.filter((o, i) => list.indexOf(o) === i).map((o) => ({ o, p: frame(s.walls[o.wall]).at(o.s + o.width / 2).p }));
+  const list = [...Object.values(s.doors), ...Object.values(s.wins), ...hosts(s)].filter((o) => ids.includes(o.wall) && o.s != null && s.walls[o.wall]);
+  const before = list.filter((o, i) => list.indexOf(o) === i).map((o) => ({ o, p: frame(s.walls[o.wall]).at(o.s + (o.width || 0) / 2).p }));
   // a row in chosen places keeps them in the room the same way (rows.js, at)
   const spots = Object.values(s.rows || {}).filter((r) => r.at && ids.includes(r.wall) && s.walls[r.wall]).map((r) => ({ r, P: r.at.map((m) => frame(s.walls[r.wall]).at(m).p) }));
   return (rode = new Set()) => {      // rode: walls that moved whole, their openings with them
@@ -135,7 +138,7 @@ function pinOpenings(s, ids) {
     for (const { o, p } of before) {
       const w = s.walls[o.wall]; if (!w || rode.has(o.wall)) continue;
       const F = frame(w), sc = F.along(p);
-      o.s = Math.round((sc - o.width / 2) * 1e6) / 1e6;
+      o.s = Math.round((sc - (o.width || 0) / 2) * 1e6) / 1e6;
     }
   };
 }
@@ -203,7 +206,7 @@ function splitWall(s, { id, at, ids }) {
   for (const r of Object.values(s.rows || {})) if (r.wall === id) dropRow(s, r.id, true);      // one wall, one rule: cut in two, its openings stay as they are
   s.walls[ids[0]] = piece(ids[0], [w.x1, w.y1], p, 0, at);
   s.walls[ids[1]] = piece(ids[1], p, [w.x2, w.y2], at, F.L);
-  for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (o.wall === id) { if (o.s + o.width / 2 < at) o.wall = ids[0]; else { o.wall = ids[1]; o.s = Math.round((o.s - at) * 1e6) / 1e6; } }
+  for (const o of [...Object.values(s.doors), ...Object.values(s.wins), ...hosts(s)]) if (o.wall === id) { if (o.s + (o.width || 0) / 2 < at) o.wall = ids[0]; else { o.wall = ids[1]; o.s = Math.round((o.s - at) * 1e6) / 1e6; } }
   delete s.walls[id];
   for (const g of Object.values(s.groups || {})) { const i = g.indexOf(id); if (i >= 0) g.splice(i, 1, ...ids); }
   for (const sh of Object.values(s.shapes || {})) if (sh.only?.includes(id)) s.shapes[sh.id] = { ...sh, only: sh.only.flatMap((x) => (x === id ? ids : [x])) };      // a cut made for this wall goes through both pieces
@@ -218,7 +221,7 @@ function removeWall(s, id) {
 }
 
 // Rows are worked out again after every edit, inside the same step, so undo, replay and a preview need nothing of their own.
-export function applyOp(s, op) { applyOne(s, op); if (s.rows) settleRows(s); if (s.beams || s.columns) settleFrame(s); return s; }
+export function applyOp(s, op) { applyOne(s, op); if (s.rows) settleRows(s); if (s.beams || s.columns) settleFrame(s); if (settled(s)) settleLifts(s); return s; }
 // The cuts made for a wall (shapes with only: [walls]) go with it, as its doors and windows do: along with a wall that moves whole, and kept at their place in the room, on the wall, when it is
 // stretched or turned. A step that moves a cut itself (xform) has the last word on it
 function pinCuts(s, op) {
@@ -247,7 +250,7 @@ function applyOnly(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
     case 'setDoor': if (s.doors[op.id]) Object.assign(s.doors[op.id], op.set); break;
@@ -264,7 +267,7 @@ function applyOnly(s, op) {
     case 'delFurn': delete s.furn[op.id]; break;
     case 'setFurn': if (s.furn[op.id]) Object.assign(s.furn[op.id], op.set); break;
     case 'setSite': s.site = { ...s.site, ...op.set }; break;
-    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}) } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [] } : {}) }; break;
+    case 'addStair': (s.stairs ||= {})[op.id] = { id: op.id, x: op.x, y: op.y, a: op.a, width: op.width, tread: op.tread, shape: op.shape || 'straight', side: op.side ?? 1, ...(op.turns ? { turns: op.turns } : {}), ...(op.shape === 'runs' ? { runs: structuredClone(op.runs), mat: op.mat || 'concrete', rail: { ...op.rail }, ...(op.body ? { body: op.body } : {}) } : {}), ...(op.shape === 'escalator' ? { angle: op.angle, run: op.run || 'up' } : {}), ...(op.shape === 'lift' ? { depth: op.depth, door: op.door, to: op.to ?? null, skip: op.skip || [], ...(op.drive ? { drive: op.drive } : {}), ...(op.host ? { host: { ...op.host } } : {}) } : {}) }; break;
     case 'setStair': if (s.stairs?.[op.id]) Object.assign(s.stairs[op.id], structuredClone(op.set)); break;
     case 'delStair': if (s.stairs) delete s.stairs[op.id]; break;
     // a run of closets or cabinets (casework.js): the line of its back, and which side it stands on
@@ -286,7 +289,7 @@ function applyOnly(s, op) {
     case 'setMember': { const S = s.columns?.[op.id] ? s.columns : s.beams; if (!S?.[op.id]) break; const el = changedMember(S[op.id], op.set); if (!memberSay(S === s.columns ? 'column' : 'beam', el)) S[op.id] = el; break; }
     case 'delMember': if (s.columns) delete s.columns[op.id]; if (s.beams) delete s.beams[op.id]; break;
     case 'batch': for (const o of op.ops) applyOne(s, o); break;
-    case 'xform': xform(s, op, op); break;
+    case 'xform': xform(s, op, op); for (const id of op.stairs || []) if (s.stairs?.[id]?.host) land(s, s.stairs[id], (op.walls || []).includes(s.stairs[id].host.wall)); break;
     case 'splitWall': splitWall(s, op); for (const b of Object.values(s.beams || {})) if ([b.a?.on, b.b?.on].includes(op.id)) { const e = (q, far) => (q.on === op.id ? restOn(s, b.id, { at: q.at }, far) : q); s.beams[b.id] = { ...b, a: e(b.a, b.b.at), b: e(b.b, b.a.at) }; } break;
     case 'group': (s.groups ||= {})[op.id] = [...op.ids]; break;
     case 'ungroup': if (s.groups) delete s.groups[op.id]; break;
@@ -306,7 +309,7 @@ export function describeOp(op, names = {}) {
     case 'moveWall': return 'Moved a wall';
     case 'editWall': return op.label || 'Changed a wall';
     case 'delWall': return 'Removed a wall';
-    case 'addDoor': return 'Added a door';
+    case 'addDoor': return op.up ? 'Added a garage door' : 'Added a door';
     case 'setDoor': return op.label || (op.set && (op.set.s != null || op.set.wall) ? 'Moved a door' : op.set && op.set.width ? 'Changed a door width' : 'Flipped a door');
     case 'delDoor': return 'Removed a door';
     case 'addWin': return 'Added a window';
@@ -320,9 +323,9 @@ export function describeOp(op, names = {}) {
     case 'delFurn': return 'Removed ' + n(op.type || 'furniture');
     case 'setFurn': return op.label || 'Changed who uses ' + n(op.type || 'furniture');
     case 'setSite': return op.label || 'Set north and location';
-    case 'addStair': return op.shape === 'lift' ? 'Drew a lift' : 'Drew a stair';
+    case 'addStair': return op.shape === 'lift' ? 'Drew a lift' : op.shape === 'escalator' ? 'Drew an escalator' : 'Drew a stair';
     case 'setStair': return op.label || 'Changed a stair';
-    case 'delStair': return op.lift ? 'Removed a lift' : 'Removed a stair';
+    case 'delStair': return op.lift ? 'Removed a lift' : op.esc ? 'Removed an escalator' : 'Removed a stair';
     case 'addCase': return op.label || 'Drew a closet';
     case 'setCase': return op.label || 'Changed a closet';
     case 'delCase': return op.label || 'Removed a closet';

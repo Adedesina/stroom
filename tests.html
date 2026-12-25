@@ -174,7 +174,7 @@ ok('the crowded plan has code advice to give when asked', analyze(tight(sampleOp
 
 // ---- the numbers read in Ohio's house code and in the 2010 ADA Standards (rules.js, 2026-12-23) ----
 { const { RULES } = await import('./src/rules.js'), S = await import('./src/stairs.js'), LF = await import('./src/lifts.js'), empty = cloneState(baseState(TEST_SHELL));
-  const all = Object.entries(RULES), bad = all.filter(([, q]) => (q.status === 'verified') !== (/read \d+ Dec 2026/.test(q.source || '') && !/recalled/.test(q.source)) && !/verified, /.test(q.status)).map(([k]) => k);
+  const all = Object.entries(RULES), bad = all.filter(([, q]) => (q.status === 'verified') !== (/read \d+ Dec 2026/.test(q.source || '') && !/recalled/.test(q.source)) && !/verified, /.test(q.status) && !(/^read (in|on) the /.test(q.status) && !/recalled/.test(q.source))).map(([k]) => k);      // "read in the maker's guide" says as much, and no more
   ok('a rule says verified only when its source says what was read and when, and never when part of it is recalled', bad.length === 0, bad.join());
   ok('every rule that quotes the model code (IRC, IBC) and nothing else still says recalled, or was read', all.filter(([, q]) => /^(IRC|IBC)/.test(q.source || '')).every(([, q]) => /to verify/.test(q.status)), '');
   const says = (st, rise) => analyze(empty, { code: true, stairs: [S.stairPlan({ id: 't', shape: 'straight', x: 10, y: 10, a: 0, side: 1, width: 36, tread: 11, ...st }, rise)] }).checks.filter((c) => c.stair === 't').map((c) => [c.rule, c.level, c.msg]);
