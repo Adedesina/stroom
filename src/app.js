@@ -711,7 +711,7 @@ function showElevation(id = ui.sel) {
     above: () => (stack ? storeys(withStates(stack.levels), stack.cur, state.walls[w.id] || w) : []), floorsChanged: show3d,
     trial: (op) => { const s = cloneState(state); applyOp(s, stamp(op)); return s; },
     face: (P, n, high) => { elevFace = P && [P, n, [14, 124, x1, innerHeight * 0.46 - 14], high]; if (ui.in3d && v3d) v3d.face(...elevFace); },
-    closed: () => { elev = null; elevFace = null; v3d?.face(null); document.body.classList.remove('elev-on'); studio?.opened(null); syncInsp(); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] ? id : null);
+    closed: () => { elev = null; elevFace = null; v3d?.face(null); document.body.classList.remove('elev-on'); studio?.opened(null); syncInsp(); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] || state.doors[id]?.up ? id : null);
   show3d();      // now that it is open, the levels it reaches stand in the 3D view
   studio?.opened(elev);
 }

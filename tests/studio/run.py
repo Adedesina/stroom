@@ -2029,6 +2029,7 @@ def _(a):
         if k != 'swingup': a.key('Meta+z'); a.w(200); out[k + ' undone'] = a.n('doors') == 0
     i = a.ids()[0]; a.pull((120, 40), (170, 40)); s = a.st('doors')[i]; out['slides'] = s['s'] * 6 + s['width'] * 3 > 160; a.tile('Roll-up'); out['kind changed'] = a.st('doors')[i]['up'] == 'rollup' and a.n('doors') == 1
     a.knob('Width', ['ArrowUp'] * 3); a.w(300); out['wider'] = a.st('doors')[i]['width'] > s['width']; a.knob('Head', ['ArrowUp'] * 2); a.w(300); out['higher'] = a.st('doors')[i]['head'] > s['head']; a.p.click('#sDelOpen'); a.w(300); out['deleted'] = a.n('doors') == 0
+    a.key('Escape'); garage_room(a); put_ops(a, G_()); a.ev('(__rg.studio.go("elev", "g"), 0)'); a.w(700); out['held from its card'] = a.ids() == ['g'] and a.ev(HELD) is not None and a.p.locator('.tac').get_by_role('radio', name='Sectional', exact=True).get_attribute('aria-checked') == 'true'; a.face()
     a.tile('Flat'); a.pull((60, 24), (96, 84)); out['openings are still drawn'] = a.n('wins') == 1 and a.p.locator('.ev-under').is_visible(); return all(out.values()), str(out)
 
 @test('SP93', 'Square on, a lift is put in by a click: its doors face whoever looks, its shaft stands behind the wall, from either side; it slides, its kind changes, and it is undone')
