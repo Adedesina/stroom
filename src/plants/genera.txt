@@ -12885,7 +12885,7 @@ Tetrastigma|Vitaceae|138|chestnut vine, tetrastigma|vine|hand|6|E|dark||flat|gre
 Tetrastylidium|Olacaceae|2
 Tetrataenium|Apiaceae|24|hogweed|clump|pinnate|13|D|green||flat|white|6-9|3.5|2.2|6.5|||toxic native-as z7-10
 Tetrataxis|Lythraceae|1
-Tetratheca|Elaeocarpaceae|53|black-eyed Susan, pink-bells|mound|linear|0.5|E|green||bell|pink|8-12|1.2|1.3|2|medium|brown|native-au z9-11
+Tetratheca|Elaeocarpaceae|53|pink-bells, tetratheca|mound|linear|0.5|E|green||bell|pink|8-12|1.2|1.3|2|medium|brown|native-au z9-11
 Tetrathylacium|Salicaceae|5
 Tetraulacium|Plantaginaceae|1
 Tetroncium|Juncaginaceae|1

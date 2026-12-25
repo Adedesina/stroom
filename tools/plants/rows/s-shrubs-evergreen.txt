@@ -131,7 +131,7 @@ Ilex aquifolium 'Scotica'|Scotica holly|pyramid|oval|2.5|E|dark||star|white|5|10
 Ilex aquifolium 'Pyramidalis Fructu Luteo'|Pyramidalis Fructu Luteo holly, yellow-berried holly|pyramid|oval|2.5|E|dark||star|white|5|14|9|28|slow|grey|hedge screen toxic cutflower native-eu z7-9
 Ilex aquifolium 'Pyramidalis Aureomarginata'|Pyramidalis Aureomarginata holly|pyramid|oval|2.5|E|striped||star|white|5|13|8|26|slow|grey|hedge screen toxic cutflower native-eu z7-9
 Ilex aquifolium 'Ingramii'|Ingramii holly|bush|holly|1.3|E|variegated||star|white|5|8|6|15|slow|grey|hedge screen toxic cutflower native-eu z7-9
-Ilex aquifolium 'Lichtenthalii'|Lichtenthalii holly|sprawl|lance|3|E|dark||star|white|5|5|6|10|slow|grey|hedge screen toxic cutflower native-eu z7-9
+Ilex aquifolium 'Lichtenthalii'|Lichtenthalii holly|arch|lance|3|E|dark||star|white|5|5|6|10|slow|grey|hedge screen toxic cutflower native-eu z7-9
 Ilex aquifolium 'Teufel's Zero'|Teufel's Zero holly|upright|holly|2.5|E|dark||star|white|5|13|8|26|slow|grey|hedge screen toxic cutflower native-eu z6-9
 Ilex aquifolium 'Painted Lady'|Painted Lady holly|pyramid|holly|2.5|E|variegated||star|white|5|8|6|15|slow|grey|hedge screen toxic cutflower native-eu z7-9
 Ilex × altaclerensis 'Hodginsii'|Hodginsii holly, Highclere holly, male Highclere holly|pyramid|oval|3.5|E|dark||star|white|5|18|12|45|medium|grey|hedge screen toxic z7-9
@@ -209,8 +209,8 @@ Buxus 'Green Mound'|Green Mound boxwood, Green Mound box|mound|oval|0.8|E|green|
 Buxus 'Glencoe'|Chicagoland Green boxwood, Chicagoland Green box|mound|oval|0.8|E|green|||||3|3.5|4|slow|pale|hedge pot toxic z4-9
 Buxus 'Green Ice'|Green Ice boxwood, Green Ice box|mound|oval|0.8|E|green|||||3|3|4|slow|pale|hedge pot toxic z4-9
 Buxus 'Green Balloon'|Green Balloon boxwood, Green Balloon box|mound|oval|0.8|E|green|||||2.5|2.5|3.5|slow|pale|hedge pot toxic z5-9
-Buxus 'SB300'|NewGen Freedom boxwood, Freedom box|mound|oval|0.8|E|dark|||||3|3|4|slow|pale|hedge pot toxic z5-9
-Buxus 'SB108'|NewGen Independence boxwood, Independence box|mound|oval|0.8|E|dark|||||3|3|4.5|slow|pale|hedge pot toxic z5-9
+Buxus 'SB300'|NewGen Freedom boxwood, Freedom box|mound|oval|0.8|E|dark|||||3.5|3.5|5|slow|pale|hedge pot toxic z5-9
+Buxus 'SB108'|NewGen Independence boxwood, Independence box|mound|oval|0.8|E|dark|||||3|3|4|slow|pale|hedge pot toxic z5-9
 Buxus 'Renaissance'|Renaissance boxwood, Renaissance box, Better Boxwood Renaissance|mound|oval|0.8|E|dark|||||1.8|2.5|2.5|slow|pale|hedge pot toxic z5-9
 Buxus 'Heritage'|Heritage boxwood, Heritage box, Better Boxwood Heritage|mound|oval|0.8|E|dark|||||2.5|2.5|4|slow|pale|hedge pot toxic z5-9
 Buxus 'Skylight'|Skylight boxwood, Skylight box, Better Boxwood Skylight|upright|oval|0.8|E|dark|||||4|3|6|slow|pale|hedge pot toxic z5-9
@@ -263,12 +263,12 @@ Ligustrum vulgare 'Cheyenne'|Cheyenne privet, Cheyenne European privet|bush|lanc
 Ligustrum vulgare 'Liga'|Liga privet|bush|lance|2|S|dark||panicle|white|6-7|8|6|12|fast|grey|hedge screen toxic native-eu z5-8
 Ligustrum vulgare 'Swift'|Straight Talk privet, Straight Talk columnar privet|column|lance|2|S|green||panicle|white|6-7|9|2|12|fast|grey|hedge screen toxic native-eu z4-8
 Ligustrum × vicaryi|golden Vicary privet, golden privet, Vicary golden privet|bush|oval|2|S|gold||panicle|white|6-7|6|7|11|medium|grey|hedge screen toxic z5-8
-Ligustrum 'NCLX1'|Golden Ticket privet, Golden Ticket ligustrum|bush|oval|1.8|S|gold||panicle|white|5-6|5|5|6|fast|grey|hedge screen z5-8
+Ligustrum 'NCLX1'|Golden Ticket privet, Golden Ticket ligustrum|bush|oval|1.8|S|gold||panicle|white|5-6|5|5|6|fast|grey|hedge screen toxic z5-8
 Ligustrum 'Suwannee River'|Suwannee River privet|upright|oval|2|E|dark|||||5|4|7|slow|grey|hedge toxic z7-9
 Ligustrum × ibolium|Ibolium privet, North privet|upright|oval|2|S|green||panicle|white|6-7|9|7|13|fast|grey|hedge screen toxic z5-8
 Ligustrum × ibolium 'Variegatum'|variegated Ibolium privet|bush|oval|2|S|variegated||panicle|white|6-7|7|6|10|medium|grey|hedge toxic z5-8
 Ligustrum obtusifolium|border privet, blunt-leaved privet, Amur privet of gardens|arch|oval|1.8|D|green|purple|panicle|white|6|9|10|12|fast|grey|hedge screen toxic native-as z4-7
-Ligustrum obtusifolium 'Regelianum'|Regelianum privet, Regel's privet, Regel border privet|sprawl|oval|1.8|D|green|purple|panicle|white|6|5|6|7|fast|grey|hedge screen toxic native-as z4-7
+Ligustrum obtusifolium 'Regelianum'|Regelianum privet, Regel's privet, Regel border privet|arch|oval|1.8|D|green|purple|panicle|white|6|5|6|7|fast|grey|hedge screen toxic native-as z4-7
 Ligustrum sinense|Chinese privet, small-leaf privet, Chinese hedge privet|arch|oval|1.5|S|green||panicle|white|5-6|10|10|20|fast|grey|hedge screen toxic native-as z7-10
 Ligustrum sinense 'Variegatum'|Variegatum Chinese privet, variegated Chinese privet, variegated privet|arch|oval|1.5|S|variegated||panicle|white|5-6|7|7|12|fast|grey|hedge screen toxic native-as z7-10
 Ligustrum sinense 'Sunshine'|Sunshine ligustrum, Sunshine privet, golden Sunshine privet|mound|oval|1|S|gold|||||4.5|3.5|6|fast|grey|hedge screen toxic native-as z6-10
@@ -292,7 +292,7 @@ Ligustrum liukiuense|Ryukyu privet, Taiwan privet|bush|oval|1.8|E|dark||panicle|
 Ligustrum robustum|tree privet, Ceylon privet|multi|lance|3|E|dark||panicle|white|6-8|15|12|28|fast|grey|screen toxic native-as z9-11
 Prunus laurocerasus 'Camelliifolia'|Camelliifolia cherry laurel, Camelliifolia laurel, twisted-leaf laurel|bush|oval|4|E|dark||spike|white|4-5|7|7|12|medium|dark|hedge screen toxic z6-9
 Prunus laurocerasus 'Castlewellan'|Castlewellan cherry laurel, Castlewellan laurel, marbled cherry laurel, Marbled White|bush|oval|5|E|variegated||spike|white|4-5|8|8|16|slow|dark|hedge screen toxic z6-9
-Prunus laurocerasus 'Mount Vernon'|Mount Vernon cherry laurel, Mount Vernon laurel, dwarf cherry laurel|sprawl|oval|4|E|dark||spike|white|4-5|1.5|5|2.5|slow|dark|hedge toxic groundcover z6-9
+Prunus laurocerasus 'Mount Vernon'|Mount Vernon cherry laurel, Mount Vernon laurel, dwarf cherry laurel|sprawl|oval|4|E|dark||spike|white|4-5|2|5|3|slow|dark|hedge toxic groundcover z6-9
 Prunus laurocerasus 'Mariblon'|Genolia cherry laurel, Genolia laurel, columnar cherry laurel|column|oval|4.5|E|dark||spike|white|4-5|9|3|13|medium|dark|hedge screen toxic z6-9
 Prunus laurocerasus 'Herbergii'|Herbergii cherry laurel, Herbergii laurel|upright|lance|4.5|E|dark||spike|white|4-5|8|6|11|medium|dark|hedge screen toxic z6-9
 Prunus laurocerasus 'Reynvaanii'|Reynvaanii cherry laurel, Reynvaanii laurel|upright|lance|4.5|E|dark||spike|white|4-5|6|5|9|slow|dark|hedge screen toxic z6-9
@@ -321,7 +321,7 @@ Rhododendron 'Catawbiense Grandiflorum'|Catawbiense Grandiflorum rhododendron, C
 Rhododendron 'Catawbiense Boursault'|Catawbiense Boursault rhododendron, Boursault|mound|lance|5|E|dark||ball|lavender|5-6|6|6.5|12|slow|brown|screen toxic z4-8
 Rhododendron 'Catawbiense Album'|Catawbiense Album rhododendron, white Catawba rhododendron|mound|lance|5|E|dark||ball|white|5-6|6|6.5|12|slow|brown|screen toxic z4-8
 Rhododendron 'English Roseum'|English Roseum rhododendron|mound|lance|5|E|dark||ball|pink|5-6|6|6.5|12|slow|brown|screen toxic z4-8
-Rhododendron 'America'|America rhododendron|sprawl|lance|5|E|dark||ball|red|5-6|5|5.5|8|slow|brown|screen toxic z4-8
+Rhododendron 'America'|America rhododendron|mound|lance|5|E|dark||ball|red|5-6|5|5.5|8|slow|brown|screen toxic z4-8
 Rhododendron 'Lee's Dark Purple'|Lee's Dark Purple rhododendron|mound|lance|5|E|dark||ball|purple|5-6|6|6|11|slow|brown|screen toxic z5-8
 Rhododendron 'Boule de Neige'|Boule de Neige rhododendron|mound|lance|5|E|dark||ball|white|5|4.5|5|8|slow|brown|screen toxic z4-8
 Rhododendron 'Cunningham's White'|Cunningham's White rhododendron|mound|lance|4|E|dark||ball|white|5|4.5|5|8|slow|brown|screen toxic z5-8
@@ -976,7 +976,7 @@ Rhododendron noriakianum|Noriaki's azalea|mound|oval|0.6|E|dark||star|red|4-5|1.
 Camellia japonica 'Adolphe Audusson'|Adolphe Audusson camellia, Adolphe Audusson Japanese camellia|bush|oval|3.5|E|dark||rose|red|2-4|8|6|14|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Alba Plena'|Alba Plena camellia, Alba Plena Japanese camellia, white formal camellia|bush|oval|3.5|E|dark||rose|white|12-3|7|5|14|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Alba Simplex'|Alba Simplex camellia, Alba Simplex Japanese camellia, single white camellia|bush|oval|3.5|E|dark||cup|white|2-4|8|6|14|slow|grey|hedge screen pot cutflower z7-9
-Camellia japonica 'Akashigata'|Lady Clare camellia, Empress camellia, Akashigata|sprawl|oval|3.5|E|dark||rose|pink|2-4|6|7|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Akashigata'|Lady Clare camellia, Empress camellia, Akashigata|arch|oval|3.5|E|dark||rose|pink|2-4|6|7|11|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Apollo'|Apollo camellia, Apollo Japanese camellia|bush|oval|3.5|E|dark||rose|rose|2-4|8|6|14|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Australis'|Australis camellia, Australis Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|9|6|15|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Berenice Boddy'|Berenice Boddy camellia, Berenice Boddy Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|9|6|15|slow|grey|hedge screen pot cutflower z7-9
@@ -990,10 +990,10 @@ Camellia japonica 'Brushfield's Yellow'|Brushfield's Yellow camellia, Brushfield
 Camellia japonica 'C.M. Hovey'|C.M. Hovey camellia, C.M. Hovey Japanese camellia, Colonel Firey|upright|oval|3.5|E|dark||rose|crimson|2-4|8|5.5|15|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'C.M. Wilson'|C.M. Wilson camellia, C.M. Wilson Japanese camellia|bush|oval|3.5|E|dark||rose|pink|2-4|7|7|12|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Carter's Sunburst'|Carter's Sunburst camellia, Carter's Sunburst Japanese camellia|bush|oval|3.5|E|dark||rose|pink|2-4|7|6|12|slow|grey|hedge screen pot cutflower z7-9
-Camellia japonica 'Chandleri Elegans'|Elegans camellia, Chandler's Elegans camellia, Chandleri Elegans|sprawl|oval|3.5|E|dark||rose|rose|2-4|6|7|11|slow|grey|hedge screen pot cutflower z7-9
-Camellia japonica 'Elegans Champagne'|Elegans Champagne camellia, Elegans Champagne Japanese camellia|sprawl|oval|3.5|E|dark||rose|cream|2-4|6|6.5|10|slow|grey|hedge screen pot cutflower z7-9
-Camellia japonica 'Elegans Splendor'|Elegans Splendor camellia, Elegans Splendor Japanese camellia, C.M. Wilson Splendor|sprawl|oval|3.5|E|dark||rose|pink|2-4|6|6.5|10|slow|grey|hedge screen pot cutflower z7-9
-Camellia japonica 'Elegans Supreme'|Elegans Supreme camellia, Elegans Supreme Japanese camellia|sprawl|oval|3.5|E|dark||rose|rose|2-4|6|7|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Chandleri Elegans'|Elegans camellia, Chandler's Elegans camellia, Chandleri Elegans|arch|oval|3.5|E|dark||rose|rose|2-4|6|7|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Elegans Champagne'|Elegans Champagne camellia, Elegans Champagne Japanese camellia|arch|oval|3.5|E|dark||rose|cream|2-4|6|6.5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Elegans Splendor'|Elegans Splendor camellia, Elegans Splendor Japanese camellia, C.M. Wilson Splendor|arch|oval|3.5|E|dark||rose|pink|2-4|6|6.5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Elegans Supreme'|Elegans Supreme camellia, Elegans Supreme Japanese camellia|arch|oval|3.5|E|dark||rose|rose|2-4|6|7|10|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Commander Mulroy'|Commander Mulroy camellia, Commander Mulroy Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Lavinia Maggi'|Lavinia Maggi camellia, Lavinia Maggi Japanese camellia, Contessa Lavinia Maggi|upright|oval|3.5|E|dark||rose|white|2-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
 Camellia japonica 'Coquettii'|Coquettii camellia, Coquettii Japanese camellia, Glen 40|upright|oval|3.5|E|dark||rose|red|2-4|6|4.5|10|slow|grey|hedge screen pot cutflower z7-9
@@ -1100,7 +1100,7 @@ Camellia japonica 'April Snow'|April Snow camellia, April Snow Japanese camellia
 Camellia japonica 'April Tryst'|April Tryst camellia, April Tryst Japanese camellia|bush|oval|3.5|E|dark||rose|red|3-4|6|4|9|slow|grey|hedge screen pot cutflower z6-9
 Camellia japonica 'April Dawn'|April Dawn camellia, April Dawn Japanese camellia|bush|oval|3.5|E|dark||rose|white|3-4|7|5|10|slow|grey|hedge screen pot cutflower z6-9
 Camellia japonica 'April Melody'|April Melody camellia, April Melody Japanese camellia|bush|oval|3.5|E|dark||cup|red|3-4|6|5|9|slow|grey|hedge screen pot cutflower z6-9
-Camellia rusticana|snow camellia, yuki-tsubaki, Camellia japonica subsp. rusticana|sprawl|oval|3.5|E|dark||cup|red|3-5|5|6|8|slow|grey|hedge screen pot cutflower native-as z6-8
+Camellia rusticana|snow camellia, yuki-tsubaki, Camellia japonica subsp. rusticana|arch|oval|3.5|E|dark||cup|red|3-5|5|6|8|slow|grey|hedge screen pot cutflower native-as z6-8
 Camellia × williamsii|williamsii camellia, Williams camellia|bush|oval|3|E|dark||cup|pink|2-5|8|6|14|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Donation'|Donation camellia, Donation williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|8|5.5|15|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Debbie'|Debbie camellia, Debbie williamsii camellia|upright|oval|3|E|dark||rose|rose|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
@@ -1118,12 +1118,12 @@ Camellia × williamsii 'Golden Spangles'|Golden Spangles camellia, Golden Spangl
 Camellia × williamsii 'Bow Bells'|Bow Bells camellia, Bow Bells williamsii camellia|bush|oval|3|E|dark||cup|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'China Clay'|China Clay camellia, China Clay williamsii camellia|bush|oval|3|E|dark||rose|white|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Contribution'|Contribution camellia, Contribution williamsii camellia|bush|oval|3|E|dark||rose|rose|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
-Camellia × williamsii 'Daintiness'|Daintiness camellia, Daintiness williamsii camellia|sprawl|oval|3|E|dark||rose|pink|2-5|5|6|10|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Daintiness'|Daintiness camellia, Daintiness williamsii camellia|arch|oval|3|E|dark||rose|pink|2-5|5|6|10|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Francis Hanger'|Francis Hanger camellia, Francis Hanger williamsii camellia|upright|oval|3|E|dark||cup|white|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Galaxie'|Galaxie camellia, Galaxie williamsii camellia|bush|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
-Camellia × williamsii 'George Blandford'|George Blandford camellia, George Blandford williamsii camellia|sprawl|oval|3|E|dark||rose|magenta|2-5|5|6.5|9|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'George Blandford'|George Blandford camellia, George Blandford williamsii camellia|arch|oval|3|E|dark||rose|magenta|2-5|5|6.5|9|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Glenn's Orbit'|Glenn's Orbit camellia, Glenn's Orbit williamsii camellia|upright|oval|3|E|dark||rose|rose|2-5|9|6|16|medium|grey|hedge screen pot z7-9
-Camellia × williamsii 'Jenefer Carlyon'|Jenefer Carlyon camellia, Jenefer Carlyon williamsii camellia|sprawl|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Jenefer Carlyon'|Jenefer Carlyon camellia, Jenefer Carlyon williamsii camellia|bush|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Joan Trehane'|Joan Trehane camellia, Joan Trehane williamsii camellia|upright|oval|3|E|dark||rose|rose|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Julia Hamiter'|Julia Hamiter camellia, Julia Hamiter williamsii camellia|bush|oval|3|E|dark||rose|pink|2-5|7|5.5|13|medium|grey|hedge screen pot z7-9
 Camellia × williamsii 'Les Jury'|Les Jury camellia, Les Jury williamsii camellia|upright|oval|3|E|dark||rose|crimson|2-5|6|4|10|medium|grey|hedge screen pot z7-9
@@ -1273,9 +1273,9 @@ Camellia sasanqua 'October Magic White Shi-Shi'|October Magic White Shi-Shi came
 Camellia sasanqua 'October Magic Carpet'|October Magic Carpet camellia, October Magic Carpet sasanqua camellia|sprawl|oval|2|E|dark||rose|pink|10-12|2.2|4|3|medium|grey|hedge pot z7-9
 Camellia sasanqua 'Green 08-052'|Crimson N' Clover camellia, Crimson N Clover sasanqua|upright|oval|2|E|dark||rose|red|10-12|7|5|10|medium|grey|hedge screen pot z7-9
 Camellia 'Shishigashira'|Shishi Gashira camellia, Shishigashira camellia, dwarf Christmas camellia, Camellia hiemalis Shishigashira|sprawl|oval|2.2|E|dark||rose|rose|10-1|4|5|7|medium|grey|hedge screen pot z7-9
-Camellia 'Chansonette'|Chansonette camellia|sprawl|oval|2.2|E|dark||rose|pink|10-1|5|6|8|medium|grey|hedge screen pot z7-9
+Camellia 'Chansonette'|Chansonette camellia|arch|oval|2.2|E|dark||rose|pink|10-1|5|6|8|medium|grey|hedge screen pot z7-9
 Camellia 'Showa-no-sakae'|Showa-no-sakae camellia, Usubeni|sprawl|oval|2.2|E|dark||rose|pink|10-1|4|6|8|medium|grey|hedge screen pot z7-9
-Camellia 'Showa Supreme'|Showa Supreme camellia|sprawl|oval|2.2|E|dark||rose|pink|10-1|5|5.5|8|medium|grey|hedge screen pot z7-9
+Camellia 'Showa Supreme'|Showa Supreme camellia|arch|oval|2.2|E|dark||rose|pink|10-1|5|5.5|8|medium|grey|hedge screen pot z7-9
 Camellia 'Sparkling Burgundy'|Sparkling Burgundy camellia, Sasanqua Sparkling Burgundy|upright|oval|2.2|E|dark||rose|magenta|10-1|7|5.5|12|medium|grey|hedge screen pot z7-9
 Camellia × vernalis|vernalis camellia, spring sasanqua|upright|oval|2.3|E|dark||cup|pink|11-2|7|5|12|medium|grey|hedge screen pot z7-9
 Camellia × vernalis 'Yuletide'|Yuletide camellia, Yuletide sasanqua camellia, Christmas camellia|upright|oval|2|E|dark||cup|red|11-2|7|4.5|11|medium|grey|hedge screen pot z7-9
@@ -1444,7 +1444,7 @@ Berberis × frikartii 'Verrucandi'|Verrucandi barberry|mound|holly|1.1|E|dark||b
 Berberis × gladwynensis 'William Penn'|William Penn barberry|mound|lance|2|E|dark||ball|yellow|4-5|3.5|4|5|medium|yellow|hedge toxic z5-8
 Berberis × media|media barberry, hybrid barberry|mound|holly|1.2|S|dark||ball|yellow|4-5|3.5|3.5|5|medium|yellow|hedge toxic z5-8
 Berberis × media 'Parkjuweel'|Parkjuweel barberry, Park Jewel barberry|mound|spoon|1|S|green|red||||3|3.5|4|medium|yellow|hedge toxic z5-8
-Berberis × media 'Red Jewel'|Red Jewel barberry|mound|spoon|1.1|S|purple||ball|yellow|4-5|4|4|5|medium|yellow|hedge toxic z5-8
+Berberis × media 'Red Jewel'|Red Jewel barberry|mound|spoon|1.1|S|purple||ball|yellow|4-5|4|4|6|medium|yellow|hedge toxic z5-8
 Berberis microphylla|Magellan barberry, box-leaved barberry, calafate, Berberis buxifolia|bush|spoon|0.8|E|dark||ball|yellow|4-5|5|5|9|medium|yellow|hedge toxic edible native-sa z5-8
 Berberis microphylla 'Nana'|dwarf box-leaved barberry, Berberis buxifolia Nana, Pygmaea|cushion|spoon|0.6|E|dark|||||1.3|1.7|2|slow|yellow|hedge toxic z5-8
 Berberis trigona|jewel barberry, orange Chilean barberry, Berberis linearifolia|upright|lance|1.5|E|dark||ball|orange|4-5|6|4|10|medium|yellow|hedge toxic native-sa z6-9
@@ -1476,7 +1476,7 @@ Nandina domestica 'Moyers Red'|Moyers Red nandina, Moyers Red heavenly bamboo|up
 Nandina domestica 'Nana'|dwarf nandina, Nana Purpurea, Atropurpurea Nana|mound|twice|10|E|green|||||1.5|1.5|2|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Wood's Dwarf'|Wood's Dwarf nandina, Wood's Dwarf heavenly bamboo|mound|twice|10|E|lime|||||1.8|2|2.5|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Moon Bay'|Moon Bay nandina, Moon Bay heavenly bamboo|mound|twice|11|E|lime|||||2.2|2.2|3|medium|brown|hedge pot toxic z6-9
-Nandina domestica 'Monfar'|Sienna Sunrise nandina, Sienna Sunrise heavenly bamboo|upright|twice|15|E|green||panicle|white|5-7|3.5|2.2|4|medium|brown|hedge pot toxic z6-9
+Nandina domestica 'Monfar'|Sienna Sunrise nandina, Sienna Sunrise heavenly bamboo, Magical Sunrise nandina|upright|twice|15|E|green||panicle|white|5-7|3.5|2.2|4|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Monum'|Plum Passion nandina, Plum Passion heavenly bamboo|upright|twice|18|E|purple||panicle|white|5-7|4|3|5|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Royal Princess'|Royal Princess nandina, Royal Princess heavenly bamboo|upright|twice|20|E|green||panicle|white|5-7|5.5|4|8|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Filamentosa'|San Gabriel nandina, thread-leaved heavenly bamboo, Orihime|mound|cut|10|E|blue|||||1.5|1.5|2.5|medium|brown|hedge pot toxic z6-9
@@ -1486,7 +1486,7 @@ Nandina domestica 'Murasaki'|Flirt nandina, Flirt heavenly bamboo|mound|twice|9|
 Nandina domestica 'Lemon-Lime'|Lemon-Lime nandina, Lemon-Lime heavenly bamboo, Lemlim|mound|twice|12|E|lime|||||3|3|4|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Magical Lemon and Lime'|Magical Lemon and Lime nandina, Magical Lemon and Lime heavenly bamboo|mound|twice|12|E|lime|||||3|2.8|3.5|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Richmond'|Richmond nandina, Richmond heavenly bamboo|upright|twice|20|E|green||panicle|white|5-7|5|3.5|7|medium|brown|hedge pot toxic z6-9
-Nandina domestica 'Twilight'|Twilight nandina, Twilight heavenly bamboo|mound|twice|11|E|variegated|||||1.8|1.8|2.5|medium|brown|hedge pot toxic z6-9
+Nandina domestica 'Twilight'|Twilight nandina, Twilight heavenly bamboo|upright|twice|11|E|variegated|||||3|2|4|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Umpqua Chief'|Umpqua Chief nandina, Umpqua Chief heavenly bamboo|upright|twice|20|E|green||panicle|white|5-7|4.5|3|6|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Alba'|white-berried heavenly bamboo, Leucocarpa nandina|upright|twice|20|E|green||panicle|white|5-7|4.5|3|6|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Pygmaea'|Pygmaea nandina, Pygmaea heavenly bamboo, dwarf heavenly bamboo|mound|twice|10|E|green|||||1.8|2|2.5|medium|brown|hedge pot toxic z6-9
@@ -1551,7 +1551,7 @@ Photinia × fraseri 'Carré Rouge'|Carré Rouge photinia, Carré Rouge red tip p
 Photinia × fraseri 'Magical Volcano'|Magical Volcano photinia, Magical Volcano red tip photinia|bush|oval|3|E|dark||flat|white|4-5|5|4|7|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Devil's Dream'|Devil's Dream photinia, Devil's Dream red tip photinia|bush|oval|3.2|E|dark||flat|white|4-5|6|5|9|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Chico'|Chico photinia, Chico red tip photinia, dwarf photinia|mound|oval|2|E|dark|||||3|3|4|slow|grey|hedge z7-9
-Photinia × fraseri 'Red Select'|Red Select photinia, Red Select red tip photinia|bush|oval|4|E|dark||flat|white|4-5|10|7|14|fast|grey|hedge screen z7-9
+Photinia × fraseri 'Red Select'|Red Select photinia, Red Select red tip photinia|bush|oval|4|E|dark||flat|white|4-5|6.5|4.5|9|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Indian Princess'|Indian Princess photinia, Indian Princess red tip photinia|bush|oval|2|E|dark||flat|white|4-5|5|5|8|slow|grey|hedge screen z7-9
 Photinia serratifolia 'Curly Fantasy'|Curly Fantasy photinia, Curly Fantasy Chinese photinia, curly-leaved photinia|upright|holly|6|E|dark||flat|white|4-5|9|6|15|medium|grey|hedge screen z7-9
 Photinia serratifolia 'Crunchy'|Crunchy photinia, Rev100|upright|toothed|5|E|dark||flat|white|4-5|8|5|13|medium|grey|hedge screen z7-9
@@ -1568,7 +1568,7 @@ Elaeagnus × submacrophylla 'Limelight'|Limelight oleaster, Limelight elaeagnus,
 Elaeagnus × submacrophylla 'Coastal Gold'|Coastal Gold oleaster, Coastal Gold elaeagnus, Elaeagnus × ebbingei Coastal Gold|bush|oval|3.5|E|gold||bell|cream|10-12|6|6|10|fast|brown|hedge screen edible z7-10
 Elaeagnus × submacrophylla 'Compacta'|Compacta oleaster, Compacta elaeagnus, Elaeagnus × ebbingei Compacta|bush|oval|2.8|E|grey||bell|cream|10-12|5|5|8|fast|brown|hedge screen edible z7-10
 Elaeagnus × submacrophylla 'Abrela'|Maryline elaeagnus|bush|oval|3.5|E|striped||bell|cream|10-12|6|6|9|fast|brown|hedge screen edible z7-10
-Elaeagnus × submacrophylla 'Viveleg'|Viveleg oleaster, Viveleg elaeagnus, Elaeagnus × ebbingei Viveleg, variegated elaeagnus|bush|oval|3.5|E|striped||bell|cream|10-12|6|5.5|9|fast|brown|hedge screen edible z7-10
+Elaeagnus × submacrophylla 'Viveleg'|Viveleg oleaster, Viveleg elaeagnus, Elaeagnus × ebbingei Viveleg, variegated elaeagnus|bush|oval|3.5|E|striped||bell|cream|10-12|7|7|12|fast|brown|hedge screen edible z7-10
 Elaeagnus × submacrophylla 'Eleador'|Eleador oleaster, Eleador elaeagnus, Elaeagnus × ebbingei Eleador|bush|oval|3.5|E|striped||bell|cream|10-12|6|6|9|fast|brown|hedge screen edible z7-10
 Elaeagnus pungens|silverthorn, thorny olive, thorny elaeagnus, spiny oleaster|bush|oval|2.8|E|dark||bell|white|10-11|9|9|16|fast|brown|hedge screen edible native-as z7-9
 Elaeagnus pungens 'Maculata'|Maculata elaeagnus, Maculata silverthorn, golden elaeagnus, Aureomaculata|bush|oval|2.8|E|striped||bell|white|10-11|7|7.5|12|medium|brown|hedge screen edible z7-9
@@ -1594,7 +1594,7 @@ Pyracantha 'Red Column'|Red Column pyracantha, Red Column firethorn|upright|lanc
 Pyracantha 'Navaho'|Navaho pyracantha, Navaho firethorn|mound|lance|1.5|E|dark||flat|white|5-6|5|6|7|fast|brown|hedge screen wall z6-9
 Pyracantha 'Shawnee'|Shawnee pyracantha, Shawnee firethorn|bush|lance|1.7|E|dark||flat|white|5-6|8|8|13|fast|brown|hedge screen wall z7-9
 Pyracantha 'Apache'|Apache pyracantha, Apache firethorn|mound|lance|1.7|E|dark||flat|white|5-6|4.5|5.5|7|fast|brown|hedge screen wall z6-9
-Pyracantha 'Pueblo'|Pueblo pyracantha, Pueblo firethorn|sprawl|lance|1.7|E|dark||flat|white|5-6|5|7|8|fast|brown|hedge screen wall z7-9
+Pyracantha 'Pueblo'|Pueblo pyracantha, Pueblo firethorn|arch|lance|1.7|E|dark||flat|white|5-6|5|7|8|fast|brown|hedge screen wall z7-9
 Pyracantha 'Rutgers'|Rutgers pyracantha, Rutgers firethorn|sprawl|lance|1.7|E|dark||flat|white|5-6|3|6|4|fast|brown|hedge wall z5-9
 Pyracantha 'Gnome'|Gnome pyracantha, Gnome firethorn|mound|lance|1.7|E|dark||flat|white|5-6|5|6|7|fast|brown|hedge screen wall z5-8
 Pyracantha 'Fiery Cascade'|Fiery Cascade pyracantha, Fiery Cascade firethorn|upright|lance|1.7|E|dark||flat|white|5-6|7|7|10|fast|brown|hedge screen wall z6-9
@@ -1709,7 +1709,7 @@ Fatsia japonica 'Murakumo Nishiki'|Murakumo Nishiki fatsia, Murakumo Nishiki Jap
 Fatsia japonica 'Moseri'|Moseri fatsia, Moseri Japanese aralia, compact Japanese aralia|bush|lacemaple|13|E|dark||globe|white|10-12|5|5|7|medium|brown|pot indoor shade z8-10
 Fatsia polycarpa|Formosan fatsia, Taiwan aralia|bush|lacemaple|16|E|dark||globe|white|10-12|7|6|13|medium|brown|pot indoor shade native-as z8-10
 Fatsia polycarpa 'Green Fingers'|Green Fingers fatsia|bush|lacemaple|15|E|dark||globe|white|10-12|7|6|12|medium|brown|pot indoor shade z8-10
-× Fatshedera lizei|tree ivy, aralia ivy, bush ivy, fatshedera, botanical wonder|sprawl|maple|7|E|dark||globe|green|10-11|4|5|9|medium|green|pot indoor wall toxic z8-10
+× Fatshedera lizei|tree ivy, aralia ivy, bush ivy, fatshedera, botanical wonder|arch|maple|7|E|dark||globe|green|10-11|4|5|9|medium|green|pot indoor wall toxic z8-10
 × Fatshedera lizei 'Annemieke'|Annemieke tree ivy, Lemon and Lime fatshedera, Aureomaculata|sprawl|maple|7|E|striped||globe|green|10-11|3.5|4|7|medium|green|pot indoor wall groundcover toxic z8-10
 × Fatshedera lizei 'Variegata'|Variegata tree ivy, Variegata fatshedera, variegated tree ivy|sprawl|maple|7|E|variegated||globe|green|10-11|3.5|4|7|slow|green|pot indoor wall groundcover toxic z8-10
 × Fatshedera lizei 'Angyo Star'|Angyo Star tree ivy, Angyo Star fatshedera|sprawl|maple|7|E|variegated||globe|green|10-11|3.5|4|7|slow|green|pot indoor wall groundcover toxic z8-10
@@ -1824,7 +1824,7 @@ Gaultheria hookeri|Hooker's gaultheria|sprawl|oval|2.2|E|dark||spike|pink|5-6|2.
 Gaultheria fragrantissima|fragrant wintergreen, Indian wintergreen|bush|lance|3|E|dark||spike|white|4-5|5|4|10|medium|brown|hedge pot toxic medicinal native-as z8-10
 Gaultheria hispidula|creeping snowberry, moxie plum|mat|round|0.3|E|dark||bell|white|5|0.2|2|0.3|slow|brown|pot groundcover edible native-na z2-6
 Gaultheria hispida|Tasmanian snowberry, copperleaf snowberry|bush|lance|1.8|E|dark||panicle|white|6-7|2.5|2.5|5|slow|brown|hedge pot groundcover toxic native-au z8-9
-Gaultheria antipoda|New Zealand snowberry, bush snowberry, takapo|bush|toothed|0.5|E|dark||bell|white|11-2|2.5|2.5|5|slow|brown|hedge pot groundcover toxic native-au z8-9
+Gaultheria antipoda|New Zealand snowberry, bush snowberry, takapo|bush|toothed|0.5|E|dark||bell|white|5-8|2.5|2.5|5|slow|brown|hedge pot groundcover toxic native-au z8-9
 Gaultheria depressa|mountain snowberry, alpine snowberry|mat|round|0.3|E|dark||bell|white|5-6|0.3|1.5|0.4|slow|brown|pot groundcover toxic native-au z7-8
 Gaultheria pumila|dwarf pernettya|mat|oval|0.3|E|dark||bell|white|5-6|0.4|1.5|0.8|slow|brown|pot groundcover toxic native-sa z6-8
 Kalmia latifolia 'Olympic Fire'|Olympic Fire mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
@@ -2402,11 +2402,11 @@ Abelia × grandiflora 'Prostrata'|Prostrata abelia|sprawl|oval|1.2|S|dark||bell|
 Abelia × grandiflora 'Francis Mason'|Francis Mason abelia, golden abelia|mound|oval|1.2|S|gold||bell|white|6-10|3.2|3.5|5|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Conti'|Confetti abelia, variegated abelia|mound|oval|0.9|S|variegated||bell|white|6-10|2|2.5|3|slow|brown|hedge pot z6-9
 Abelia × grandiflora 'Radiance'|Radiance abelia, variegated abelia|mound|oval|1.2|S|variegated||bell|white|6-10|2.5|3.2|3.5|medium|brown|hedge pot z6-9
-Abelia × grandiflora 'Hopleys'|Hopleys abelia, variegated abelia|mound|oval|1.2|S|striped||bell|pink|6-10|3|3.5|5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Hopleys'|Hopleys abelia, variegated abelia, Miss Lemon abelia|mound|oval|1.2|S|striped||bell|pink|6-10|3|3.5|5|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Twist of Lime'|Twist of Lime abelia, variegated abelia|mound|oval|1.2|S|striped||bell|white|6-10|3|3.5|4|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Mardi Gras'|Mardi Gras abelia, variegated abelia|mound|oval|1.2|S|variegated||bell|lavender|6-10|2|2.5|3|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Panache'|Silver Anniversary abelia, variegated abelia|mound|oval|1.2|S|variegated||bell|white|6-10|2.2|2.5|3|medium|brown|hedge pot z6-9
-Abelia × grandiflora 'Minipan'|Sunny Anniversary abelia, yellow abelia|mound|oval|1.2|S|dark||bell|yellow|6-10|3|3.5|4|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Minipan'|Golden Anniversary abelia, gold-edged abelia|mound|oval|1.2|S|striped||bell|white|6-10|2.5|3|3.5|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Rika1'|Bronze Anniversary abelia|mound|oval|1.2|S|bronze||bell|white|6-10|2.5|3|3.5|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Sunrise'|Sunrise abelia, variegated abelia|arch|oval|1.2|S|striped||bell|white|6-10|3|3.5|4.5|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Compacta'|Compacta abelia|mound|oval|1.2|S|dark||bell|white|6-10|2.5|3.2|3.8|medium|brown|hedge pot z6-9
@@ -2536,33 +2536,33 @@ Erica × hiemalis|winter heath of florists, French heather, Christmas heather|up
 Erica × willmorei|Willmore's heath, French heather|upright|needle|0.25|E|green||trumpet|pink|2-5|1.8|1.4|3|medium|brown|pot z9-11
 Erica canaliculata|channelled heath, hairy grey heather, Christmas heather, black-eyed heath|upright|needle|0.25|E|green||panicle|pink|11-4|5|3.5|10|medium|brown|pot native-af hedge cutflower z9-11
 Erica cerinthoides|fire heath, red hairy heath, rooihaartjie|upright|needle|0.25|E|green||trumpet|red|1-12|2|1.6|3.5|slow|brown|pot native-af z9-11
-Erica ventricosa|wax heath, Franschhoek heath|upright|needle|0.25|E|green||bell|pink|9-4|1.8|1.6|3.3|slow|brown|pot native-af z9-11
+Erica ventricosa|wax heath, Franschhoek heath|upright|needle|0.25|E|green||bell|pink|4-8|1.8|1.6|3.3|slow|brown|pot native-af z9-11
 Erica verticillata|whorled heath, marsh heath|upright|needle|0.25|E|green||trumpet|pink|1-12|4|2.5|6|medium|brown|pot native-af cutflower z9-11
 Erica bauera|bridal heath, Albertinia heath, witheide|upright|needle|0.25|E|green||trumpet|white|1-12|3|2|5|medium|brown|pot native-af cutflower z9-11
-Erica mammosa|nipple heath, ninepin heath, rooiklossieheide, Erica speciosa|upright|needle|0.25|E|green||trumpet|red|9-4|3|2|5|medium|brown|pot native-af cutflower z9-11
+Erica mammosa|nipple heath, ninepin heath, rooiklossieheide, Erica speciosa|upright|needle|0.25|E|green||trumpet|red|4-10|3|2|5|medium|brown|pot native-af cutflower z9-11
 Erica regia|Elim heath, royal heath|upright|needle|0.25|E|green||trumpet|red|1-12|3|2.5|6|medium|brown|pot native-af z9-11
 Erica versicolor|variable heath, rooihaartjieheide|upright|needle|0.25|E|green||trumpet|red|1-12|4.5|3|8|medium|brown|pot native-af z9-11
 Erica discolor|two-coloured heath|upright|needle|0.25|E|green||trumpet|crimson|1-12|2.5|2.3|4|medium|brown|pot native-af z9-11
-Erica quadrangularis|angled heath, pink-shower heath|upright|needle|0.25|E|green||bell|pink|8-11|1.5|1.3|2.5|medium|brown|pot native-af z9-11
-Erica baccans|berry heath, bessieheide|upright|needle|0.25|E|green||bell|rose|8-12|4.5|3|7.5|medium|brown|pot native-af hedge cutflower z9-11
-Erica perspicua|Prince of Wales heath, veerheide|upright|needle|0.25|E|green||trumpet|pink|9-4|3|1.8|6|medium|brown|pot native-af z9-11
+Erica quadrangularis|angled heath, pink-shower heath|upright|needle|0.25|E|green||bell|pink|1-5|1.5|1.3|2.5|medium|brown|pot native-af z9-11
+Erica baccans|berry heath, bessieheide|upright|needle|0.25|E|green||bell|rose|1-6|4.5|3|7.5|medium|brown|pot native-af hedge cutflower z9-11
+Erica perspicua|Prince of Wales heath, veerheide|upright|needle|0.25|E|green||trumpet|pink|3-10|3|1.8|6|medium|brown|pot native-af z9-11
 Erica glandulosa|glandular heath, sticky heath|upright|needle|0.25|E|green||trumpet|orange|1-12|3|2.5|5|medium|brown|pot native-af z9-11
-Erica densifolia|Knysna heath, dense-leaved heath|upright|needle|0.25|E|green||trumpet|red|9-3|3|2|5|medium|brown|pot native-af z9-11
+Erica densifolia|Knysna heath, dense-leaved heath|upright|needle|0.25|E|green||trumpet|red|3-9|3|2|5|medium|brown|pot native-af z9-11
 Erica plukenetii|Plukenet's heath, hangertjie|upright|needle|0.25|E|green||trumpet|red|1-12|2.5|2|5|medium|brown|pot native-af z9-11
-Erica sparsa|sparse heath, ker-ker|upright|needle|0.25|E|green||panicle|pink|3-8|3.5|2.5|7|medium|brown|pot native-af z9-11
-Erica formosa|white heath, nine-pin bell heath|upright|needle|0.25|E|green||bell|white|8-12|1.8|1.5|3|medium|brown|pot native-af z9-11
+Erica sparsa|sparse heath, ker-ker|upright|needle|0.25|E|green||panicle|pink|9-2|3.5|2.5|7|medium|brown|pot native-af z9-11
+Erica formosa|white heath, nine-pin bell heath|upright|needle|0.25|E|green||bell|white|2-6|1.8|1.5|3|medium|brown|pot native-af z9-11
 Erica curviflora|water heath, waterbos|upright|needle|0.25|E|green||trumpet|orange|1-12|3|2|5|medium|brown|pot native-af z9-11
 Erica abietina|red heath, fir-leaved heath|upright|needle|0.25|E|green||trumpet|red|1-12|2.5|2|4.5|medium|brown|pot native-af z9-11
-Erica cubica|cube heath|mound|needle|0.25|E|green||bell|pink|9-1|1|1|1.6|medium|brown|pot native-af z9-11
-Erica melanthera|black-anthered heath|upright|needle|0.25|E|green||panicle|pink|5-8|2|1.8|3.3|medium|brown|pot native-af z9-11
-Erica nana|dwarf yellow heath|sprawl|needle|0.25|E|green||trumpet|yellow|7-10|0.8|1.6|1.2|slow|brown|pot native-af z9-11
-Erica sessiliflora|green heath, groenheide|upright|needle|0.25|E|green||spike|green|4-9|3.5|2|6.5|medium|brown|pot native-af z9-11
+Erica cubica|cube heath|mound|needle|0.25|E|green||bell|pink|3-7|1|1|1.6|medium|brown|pot native-af z9-11
+Erica melanthera|black-anthered heath|upright|needle|0.25|E|green||panicle|pink|11-3|2|1.8|3.3|medium|brown|pot native-af z9-11
+Erica nana|dwarf yellow heath|sprawl|needle|0.25|E|green||trumpet|yellow|1-4|0.8|1.6|1.2|slow|brown|pot native-af z9-11
+Erica sessiliflora|green heath, groenheide|upright|needle|0.25|E|green||spike|green|10-3|3.5|2|6.5|medium|brown|pot native-af z9-11
 Erica colorans|white-pink heath, colouring heath|upright|needle|0.25|E|green||trumpet|pink|1-12|3|2|5|medium|brown|pot native-af z9-11
-Erica pageana|Page's yellow heath|upright|needle|0.25|E|green||bell|yellow|8-11|2|1.4|3.3|medium|brown|pot native-af z9-11
-Erica diaphana|translucent heath|upright|needle|0.25|E|green||trumpet|pink|1-6|3|2|5.5|medium|brown|pot native-af z9-11
-Erica chamissonis|Grahamstown heath|upright|needle|0.25|E|green||bell|pink|8-12|1.8|1.5|2.6|medium|brown|pot native-af z9-11
+Erica pageana|Page's yellow heath|upright|needle|0.25|E|green||bell|yellow|2-5|2|1.4|3.3|medium|brown|pot native-af z9-11
+Erica diaphana|translucent heath|upright|needle|0.25|E|green||trumpet|pink|7-12|3|2|5.5|medium|brown|pot native-af z9-11
+Erica chamissonis|Grahamstown heath|upright|needle|0.25|E|green||bell|pink|2-6|1.8|1.5|2.6|medium|brown|pot native-af z9-11
 Erica subdivaricata|snow heath of the Cape, Erica persoluta|upright|needle|0.25|E|green||bell|white|2-6|2|1.8|3|medium|brown|pot native-af z9-11
-Erica blandfordia|Blandford's yellow heath|upright|needle|0.25|E|green||bell|yellow|8-11|2|1.5|3.5|medium|brown|pot native-af z9-11
+Erica blandfordia|Blandford's yellow heath|upright|needle|0.25|E|green||bell|yellow|2-5|2|1.5|3.5|medium|brown|pot native-af z9-11
 Rhododendron 'Wilgens Ruby'|Wilgens Ruby rhododendron|mound|oval|5|E|dark||ball|red|5-6|5.5|5.5|9|slow|brown|screen toxic z6-8
 Rhododendron 'Mrs. J.G. Millais'|Mrs. J.G. Millais rhododendron|mound|oval|5|E|dark||ball|white|5|6|6|10|slow|brown|screen toxic z6-8
 Rhododendron 'Madame Masson'|Madame Masson rhododendron, Catawbiense hybrid rhododendron|mound|oval|5|E|dark||ball|white|5-6|5.5|6|9|slow|brown|screen toxic z5-8
@@ -2599,7 +2599,7 @@ Rhododendron 'Sonata'|Sonata rhododendron|mound|oval|3.5|E|dark||ball|orange|6|3
 Rhododendron 'Spring Parade'|Spring Parade rhododendron|mound|oval|5|E|dark||ball|red|5|5|5|8|slow|brown|screen toxic z4-8
 Rhododendron 'Tiana'|Tiana rhododendron|mound|oval|5|E|dark||ball|white|5|4|4.5|6.5|slow|brown|screen toxic z5-8
 Rhododendron 'Vinecrest'|Vinecrest rhododendron|mound|oval|5|E|dark||ball|yellow|5|5|5|8|slow|brown|screen toxic z5-8
-Rhododendron 'Whitney's Orange'|Whitney's Orange rhododendron|sprawl|oval|5|E|dark||ball|orange|5|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Whitney's Orange'|Whitney's Orange rhododendron|mound|oval|5|E|dark||ball|orange|5|4|4.5|6.5|slow|brown|screen toxic z6-8
 Rhododendron 'Yellow Petticoats'|Yellow Petticoats rhododendron|mound|oval|5|E|dark||ball|yellow|5|4|4.5|6.5|slow|brown|screen toxic z6-8
 Rhododendron 'Yaku Sunrise'|Yaku Sunrise rhododendron, yak rhododendron|mound|oval|4|E|dark||ball|rose|5|3|3.5|5|slow|brown|pot toxic z5-8
 Rhododendron 'Yaku Incense'|Yaku Incense rhododendron, yak rhododendron, scented yak rhododendron|mound|oval|4|E|dark||ball|white|5|3|3.5|5|slow|brown|pot toxic z5-8
@@ -2674,11 +2674,11 @@ Rhododendron 'Earl of Donoughmore'|Earl of Donoughmore rhododendron|bush|lance|6
 Rhododendron 'Red Admiral'|Red Admiral rhododendron|upright|oval|5|E|dark||bell|red|2-3|11|9|22|medium|brown|screen toxic z8-9
 Rhododendron 'Choremia'|Choremia rhododendron|bush|oval|4|E|dark||bell|crimson|3|6|6|12|medium|brown|screen toxic z7-8
 Rhododendron 'Barclayi Robert Fox'|Barclayi Robert Fox rhododendron|bush|oval|4.5|E|dark||bell|crimson|2-3|7|6|13|medium|brown|screen toxic z8-9
-Rhododendron 'Tally Ho'|Tally Ho rhododendron|sprawl|lance|5|E|dark||trumpet|red|6|6|7|11|medium|brown|screen toxic z8-9
+Rhododendron 'Tally Ho'|Tally Ho rhododendron|mound|lance|5|E|dark||trumpet|red|6|6|7|11|medium|brown|screen toxic z8-9
 Rhododendron 'Romany Chai'|Romany Chai rhododendron|bush|lance|6|E|dark||ball|red|6|7|7|13|medium|brown|screen toxic z7-8
 Rhododendron 'Romany Chal'|Romany Chal rhododendron|bush|lance|6|E|dark||ball|crimson|6|8|8|15|medium|brown|screen toxic z7-8
 Rhododendron 'Grosclaude'|Grosclaude rhododendron|mound|lance|4|E|dark||bell|red|5|4.5|4.5|7.5|medium|brown|screen toxic z7-8
-Rhododendron 'Matador'|Matador rhododendron|sprawl|lance|4.5|E|dark||bell|red|3-4|5|5.5|9|medium|brown|screen toxic z7-8
+Rhododendron 'Matador'|Matador rhododendron|mound|lance|4.5|E|dark||bell|red|3-4|5|5.5|9|medium|brown|screen toxic z7-8
 Rhododendron 'Impi'|Impi rhododendron|bush|lance|5|E|dark||ball|crimson|6|7|7|12|medium|brown|screen toxic z7-8
 Rhododendron 'Laura Aberconway'|Laura Aberconway rhododendron|bush|lance|4.5|E|dark||ball|red|5|5|5|9|medium|brown|screen toxic z7-8
 Rhododendron 'Leo'|Leo rhododendron|bush|lance|6|E|dark||ball|crimson|5|6|6|11|medium|brown|screen toxic z7-8
@@ -2896,8 +2896,8 @@ Rhododendron 'Coronado Red'|Coronado Red azalea, evergreen azalea|mound|oval|1.5
 Rhododendron 'Vibrant'|Vibrant azalea, evergreen azalea|mound|oval|1.5|E|green||trumpet|rose|5|3|3.5|5|medium|brown|hedge pot toxic z6-9
 Rhododendron 'Rivermist'|Rivermist azalea, evergreen azalea|mound|oval|1.5|E|green||trumpet|lavender|4-5|3|3.5|5|medium|brown|hedge pot toxic z6-9
 Rhododendron 'Kate Arendall'|Kate Arendall azalea, Southern Indica azalea|bush|oval|2|E|green||trumpet|white|3-4|5.5|6|9|fast|brown|hedge screen toxic z8-10
-Rhododendron 'Brilliantina'|Brilliantina azalea, Southern Indica azalea|sprawl|oval|2|E|green||trumpet|crimson|3-4|4|5|6.5|fast|brown|hedge screen toxic z8-10
-Rhododendron 'Coccinea Major'|Coccinea Major azalea, Southern Indica azalea|sprawl|oval|2|E|green||trumpet|orange|3-4|4|5|6.5|fast|brown|hedge screen toxic z8-10
+Rhododendron 'Brilliantina'|Brilliantina azalea, Southern Indica azalea|mound|oval|2|E|green||trumpet|crimson|3-4|4|5|6.5|fast|brown|hedge screen toxic z8-10
+Rhododendron 'Coccinea Major'|Coccinea Major azalea, Southern Indica azalea|mound|oval|2|E|green||trumpet|orange|3-4|4|5|6.5|fast|brown|hedge screen toxic z8-10
 Rhododendron 'Criterion'|Criterion azalea, Southern Indica azalea|bush|oval|2|E|green||trumpet|pink|3-4|5|5|8|fast|brown|hedge screen toxic z8-10
 Rhododendron 'Glory of Sunninghill'|Glory of Sunninghill azalea, Southern Indica azalea|mound|oval|2|E|green||trumpet|orange|4|5|5|8|fast|brown|hedge screen toxic z8-10
 Rhododendron 'Imperial Queen'|Imperial Queen azalea, Southern Indica azalea|bush|oval|2|E|green||rose|pink|3-4|6|5.5|9|fast|brown|hedge screen toxic z8-10
@@ -3214,7 +3214,7 @@ Camellia sasanqua 'Tago-no-tsuki'|Tago-no-tsuki camellia, Tago-no-tsuki sasanqua
 Camellia sasanqua 'Weroona'|Weroona camellia, Weroona sasanqua camellia|upright|oval|2|E|dark||cup|white|10-12|9|6|14|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'White Frills'|White Frills camellia, White Frills sasanqua camellia|arch|oval|2|E|dark||rose|white|10-12|4|6|7|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Yae-arare'|Yae-arare camellia, Yae-arare sasanqua camellia, Yae Arare|upright|oval|2|E|dark||cup|white|10-12|8|5.5|13|medium|grey|hedge screen pot z7-9
-Camellia sasanqua 'Bettie Patricia'|Bettie Patricia camellia, Bettie Patricia sasanqua camellia|sprawl|oval|2|E|dark||rose|pink|10-12|5|6|9|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Bettie Patricia'|Bettie Patricia camellia, Bettie Patricia sasanqua camellia|arch|oval|2|E|dark||rose|pink|10-12|5|6|9|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Chojiguruma'|Chojiguruma camellia, Chojiguruma sasanqua camellia, Choji-guruma, anemone-flowered sasanqua|upright|oval|2|E|dark||rose|pink|10-12|6|4.5|10|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Dazzler'|Dazzler camellia, Dazzler sasanqua camellia|upright|oval|2|E|dark||rose|rose|10-12|9|6|14|medium|grey|hedge screen pot z7-9
 Camellia sasanqua 'Bill Wylam'|Bill Wylam camellia, Bill Wylam sasanqua camellia|upright|oval|2|E|dark||cup|red|10-12|8|6|13|medium|grey|hedge screen pot z7-9
@@ -3298,7 +3298,7 @@ Buxus sempervirens 'Blue Cone'|Blue Cone box, Blue Cone boxwood|pyramid|oval|0.8
 Buxus sempervirens 'Blue Spire'|Blue Spire box, Blue Spire boxwood|column|oval|0.8|E|blue|||||5|2|8|slow|pale|hedge screen pot toxic native-eu z6-8
 Buxus sempervirens 'Golden Frimley'|Golden Frimley box, Golden Frimley boxwood|mound|oval|0.8|E|gold|||||3|3|5|slow|pale|hedge pot toxic native-eu z6-8
 Buxus sempervirens 'Hermann von Schrenk'|Hermann von Schrenk box, Hermann von Schrenk boxwood|mound|oval|0.8|E|dark|||||4|4|6.5|slow|pale|hedge screen pot toxic native-eu z6-8
-Buxus sempervirens 'Petite Pillar'|Petite Pillar box, Petite Pillar boxwood|column|oval|0.5|E|dark|||||2|1|3.5|slow|pale|hedge pot toxic native-eu z6-8
+Buxus sempervirens 'Petite Pillar'|Petite Pillar box, Petite Pillar boxwood|column|oval|0.5|E|dark|||||2.5|1.5|3.5|slow|pale|hedge pot toxic native-eu z5-9
 Buxus microphylla 'Highlander'|Highlander boxwood, Highlander littleleaf box|upright|oval|0.6|E|green|||||6|4|9|medium|pale|hedge pot toxic native-as z6-9
 Buxus microphylla 'Helen Whiting'|Helen Whiting boxwood, Helen Whiting littleleaf box|mound|oval|0.4|E|green|||||1|1.5|1.8|slow|pale|hedge pot toxic native-as z6-9
 Buxus microphylla 'Henry Hohman'|Henry Hohman boxwood, Henry Hohman littleleaf box|mound|oval|0.6|E|green|||||1.8|2.5|3|slow|pale|hedge pot toxic native-as z6-9
@@ -3311,7 +3311,7 @@ Buxus sinica var. insularis 'Julia Jane'|Julia Jane boxwood, Korean boxwood|moun
 Ligustrum vulgare 'Aureum'|golden wild privet, golden common privet|bush|lance|2|S|gold||panicle|white|6-7|6|5|10|fast|brown|hedge screen toxic native-eu z5-8
 Ligustrum vulgare 'Densiflorum'|Densiflorum common privet, narrow common privet|upright|lance|2|S|green||panicle|white|6-7|8|4|12|fast|brown|hedge screen toxic native-eu z5-8
 Ligustrum vulgare 'Xanthocarpum'|yellow-berried privet|bush|lance|2|S|green||panicle|white|6-7|6|5|10|fast|brown|hedge screen toxic native-eu z5-8
-Ligustrum sinense 'Swift Creek'|Swift Creek privet, variegated Chinese privet|bush|oval|1.2|S|variegated||panicle|white|5-6|5|4|8|fast|brown|hedge screen toxic native-as z7-10
+Ligustrum sinense 'Swift Creek'|Swift Creek privet, variegated Chinese privet|bush|oval|1.2|S|variegated||panicle|white|5-6|6|5|10|fast|brown|hedge screen toxic native-as z7-10
 Ligustrum sinense 'Emerald Mop'|Emerald Mop privet, dwarf weeping Chinese privet|weep|oval|1.2|S|green||panicle|white|6-7|3.5|4|5.5|fast|brown|hedge pot toxic native-as z7-10
 Ligustrum japonicum 'Korean Dwarf'|Korean Dwarf waxleaf privet|bush|oval|2|E|dark||panicle|white|5-6|4|4|6.5|medium|brown|hedge screen toxic native-as z7-10
 Ligustrum japonicum 'East Bay'|East Bay waxleaf privet|bush|oval|2|E|dark||panicle|white|5-6|5|4|8|fast|brown|hedge screen toxic native-as z7-10
@@ -3343,11 +3343,10 @@ Nandina domestica 'Tuscan Flame'|Tuscan Flame nandina, Tuscan Flame heavenly bam
 Nandina domestica 'Emerald Sea'|Emerald Sea nandina, Emerald Sea heavenly bamboo|upright|twice|14|E|green||panicle|white|5-7|3.5|4|5.5|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Umpqua Warrior'|Umpqua Warrior nandina, Umpqua Warrior heavenly bamboo|upright|twice|20|E|green||panicle|white|5-7|6|3.5|8|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Umpqua Princess'|Umpqua Princess nandina, Umpqua Princess heavenly bamboo|upright|twice|14|E|green||panicle|white|5-7|3.5|2|5|medium|brown|hedge pot toxic z6-9
-Nandina domestica 'Chime'|Chime nandina, Chime heavenly bamboo, thread-leaf nandina|mound|needle|8|E|light||panicle|white|5-7|2|2|3.5|medium|brown|hedge pot toxic z6-9
+Nandina domestica 'Chime'|Chime nandina, Chime heavenly bamboo, thread-leaf nandina|mound|cut|8|E|light||panicle|white|5-7|2|2|3.5|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Burgundy Wine'|Burgundy Wine nandina, Burgundy Wine heavenly bamboo|mound|twice|9|E|red||panicle|white|5-7|2|2|3|medium|brown|hedge pot toxic z6-9
 Nandina domestica 'Brightlight'|Brightlight nandina, Brightlight heavenly bamboo|upright|twice|14|E|light||panicle|white|5-7|3.5|3|5|medium|brown|hedge pot toxic z6-9
-Nandina domestica 'Redlight'|Redlight nandina, Redlight heavenly bamboo|upright|twice|14|E|red||panicle|white|5-7|3.5|3|5|medium|brown|hedge pot toxic z6-9
-Nandina domestica 'Magical Sunrise'|Magical Sunrise nandina, Magical Sunrise heavenly bamboo|mound|twice|10|E|gold||panicle|white|5-7|3|2.5|4.5|medium|brown|hedge pot toxic z6-9
+Nandina domestica 'Redlight'|Redlight nandina, Redlight heavenly bamboo|upright|twice|14|E|red||panicle|white|5-7|2.8|2.5|3.5|medium|brown|hedge pot toxic z6-9
 Euonymus japonicus 'Albomarginatus'|Albomarginatus euonymus, Albomarginatus Japanese spindle, white-edged Japanese spindle|upright|oval|2|E|variegated|||||5|4|8|medium|green|hedge screen pot toxic z7-9
 Euonymus japonicus 'Duc d'Anjou'|Duc d'Anjou euonymus, Duc d'Anjou Japanese spindle|upright|oval|2|E|striped|||||5|4|8|medium|green|hedge screen pot toxic z7-9
 Euonymus japonicus 'Compactus'|Compactus euonymus, Compactus Japanese spindle|bush|oval|2|E|dark|||||3.5|3|5.5|medium|green|hedge screen pot toxic z7-9
@@ -3364,7 +3363,7 @@ Euonymus fortunei 'Frosty Pearl'|Frosty Pearl euonymus, Frosty Pearl wintercreep
 Euonymus fortunei 'Country Gold'|Country Gold euonymus, Country Gold wintercreeper|sprawl|oval|1.4|E|striped|||||2|3|3.5|medium|green|groundcover hedge wall pot toxic z5-9
 Euonymus fortunei 'Emerald Surprise'|Emerald Surprise euonymus, Emerald Surprise wintercreeper|sprawl|oval|1.4|E|striped|||||2.5|3|4|medium|green|groundcover hedge wall pot toxic z5-9
 Pieris japonica 'Wada's Pink'|Wada's Pink pieris, Wada's Pink andromeda, lily of the valley shrub|bush|lance|2.8|E|dark||panicle|pink|3-4|5|4.5|8|slow|brown|hedge screen pot toxic z5-8
-Pieris japonica 'Interstella'|Interstella pieris, Interstella andromeda, lily of the valley shrub|bush|lance|2.8|E|dark||panicle|red|3-4|4|4|6|slow|brown|hedge screen pot toxic z5-8
+Pieris japonica 'Interstella'|Interstella pieris, Interstella andromeda, lily of the valley shrub|bush|lance|2.8|E|dark||panicle|red|3-4|3.5|3.5|5|slow|brown|hedge screen pot toxic z5-8
 Pieris japonica 'Sinfonia'|Sinfonia pieris, Sinfonia andromeda, lily of the valley shrub|bush|lance|2.8|E|dark||panicle|white|3-4|5|4|7|slow|brown|hedge screen pot toxic z5-8
 Pieris japonica 'Tickled Pink'|Tickled Pink pieris, Tickled Pink andromeda, lily of the valley shrub|bush|lance|2.8|E|dark||panicle|pink|3-4|4|4|6.5|slow|brown|hedge screen pot toxic z5-8
 Pieris 'Karenoma'|Karenoma pieris, hybrid andromeda|bush|lance|2.8|E|dark||panicle|white|3-5|5|5|8|slow|brown|hedge screen pot toxic z5-8
@@ -3409,13 +3408,13 @@ Pyracantha 'Government Red'|Government Red pyracantha, Government Red firethorn|
 Pyracantha 'San Jose'|San Jose pyracantha, San Jose firethorn|sprawl|lance|1.6|E|dark||flat|white|5-6|4|8|7|fast|brown|hedge screen wall z7-9
 Pyracantha 'Duvalii'|Duvalii pyracantha, Duvalii firethorn|bush|lance|1.6|E|dark||flat|white|5-6|8|8|14|fast|brown|hedge screen wall z6-9
 Pyracantha 'Knap Hill Lemon'|Knap Hill Lemon pyracantha, Knap Hill Lemon firethorn, yellow-berried firethorn|bush|lance|1.6|E|dark||flat|white|5-6|9|8|15|fast|brown|hedge screen wall z7-9
-Pyracantha 'Buttercup'|Buttercup pyracantha, Buttercup firethorn, yellow-berried firethorn|sprawl|lance|1.6|E|dark||flat|white|5-6|8|8|14|fast|brown|hedge screen wall z7-9
+Pyracantha 'Buttercup'|Buttercup pyracantha, Buttercup firethorn, yellow-berried firethorn|arch|lance|1.6|E|dark||flat|white|5-6|8|8|14|fast|brown|hedge screen wall z7-9
 Pyracantha 'Alexander Pendula'|Alexander Pendula pyracantha, Alexander Pendula firethorn, weeping firethorn|weep|lance|1.6|E|dark||flat|white|5-6|3.5|7|6|fast|brown|hedge screen wall z7-9
 Pyracantha 'Gold Rush'|Gold Rush pyracantha, Gold Rush firethorn|bush|lance|1.6|E|dark||flat|white|5-6|8|8|14|fast|brown|hedge screen wall z7-9
 Pyracantha 'Rosy Mantle'|Rosy Mantle pyracantha, Rosy Mantle firethorn|bush|lance|1.6|E|dark||flat|white|5-6|8|8|14|fast|brown|hedge screen wall z7-9
 Pyracantha 'Bad Zwischenahn'|Bad Zwischenahn pyracantha, Bad Zwischenahn firethorn|bush|lance|1.6|E|dark||flat|white|5-6|8|8|14|fast|brown|hedge screen wall z6-9
 Pyracantha 'Praecox'|Praecox pyracantha, Praecox firethorn|bush|lance|1.6|E|dark||flat|white|5-6|7|7|11|fast|brown|hedge screen wall z6-9
-Escallonia 'Showstopper'|Showstopper escallonia|bush|oval|1|E|dark||panicle|rose|6-9|5|5|8|fast|brown|hedge screen wall z8-9
+Escallonia 'Showstopper'|Showstopper escallonia|bush|oval|1|E|dark||panicle|pink|6-9|4|3|5|fast|brown|hedge screen wall z8-9
 Escallonia 'Glowing Embers'|Glowing Embers escallonia|bush|oval|1|E|bronze||panicle|red|6-9|4|4|6|fast|brown|hedge screen wall z8-9
 Escallonia 'Red Knight'|Red Knight escallonia|bush|oval|1|E|dark||panicle|red|6-9|5|5|8|fast|brown|hedge screen wall z8-9
 Escallonia 'Saint Keverne'|Saint Keverne escallonia, St Keverne escallonia|arch|oval|1|E|dark||panicle|pink|6-9|6|6|10|fast|brown|hedge screen wall z8-9
@@ -3444,35 +3443,35 @@ Cotoneaster × suecicus 'Ifor'|Ifor cotoneaster|mat|oval|0.5|E|dark||star|white|
 Cotoneaster × suecicus 'Jürgl'|Jürgl cotoneaster, Jurgl|sprawl|oval|0.6|E|dark||star|white|5-6|1.8|6|3|fast|brown|groundcover toxic z5-8
 Cotoneaster conspicuus 'Red Alert'|Red Alert wintergreen cotoneaster|mound|oval|0.4|E|dark||star|white|5-6|4|6|6|fast|brown|toxic hedge z6-8
 Cotoneaster conspicuus 'Flameburst'|Flameburst wintergreen cotoneaster|mound|oval|0.4|E|dark||star|white|5-6|3.5|5|5.5|fast|brown|toxic hedge z6-8
-Kalmia latifolia 'Bay State'|Bay State mountain laurel|bush|oval|3.3|E|dark||cup|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Bravo'|Bravo mountain laurel|bush|oval|3.3|E|dark||cup|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Bridesmaid'|Bridesmaid mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Goodrich'|Goodrich mountain laurel|bush|oval|3.3|E|dark||cup|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Bay State'|Bay State mountain laurel|bush|oval|3.3|E|dark||ball|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Bravo'|Bravo mountain laurel|bush|oval|3.3|E|dark||ball|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Bridesmaid'|Bridesmaid mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Goodrich'|Goodrich mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
 Kalmia latifolia 'Madeline'|Madeline mountain laurel, double mountain laurel|bush|oval|3.3|E|dark||rose|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Nani'|Nani mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|3.5|3.5|5.5|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Nathan Hale'|Nathan Hale mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Quinnipiac'|Quinnipiac mountain laurel|bush|oval|3.3|E|dark||cup|crimson|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Richard Jaynes'|Richard Jaynes mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Nani'|Nani mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|3.5|3.5|5.5|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Nathan Hale'|Nathan Hale mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Quinnipiac'|Quinnipiac mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Richard Jaynes'|Richard Jaynes mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
 Kalmia latifolia 'Shooting Star'|Shooting Star mountain laurel, star-flowered mountain laurel|bush|oval|3.3|E|dark||star|white|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Silver Dollar'|Silver Dollar mountain laurel|bush|oval|3.3|E|dark||cup|white|5-6|5|5|9|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Star Cluster'|Star Cluster mountain laurel|bush|oval|3.3|E|dark||cup|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Stillwood'|Stillwood mountain laurel|bush|oval|3.3|E|dark||cup|white|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Willowcrest'|Willowcrest mountain laurel, willow-leaved mountain laurel|bush|lance|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Angel'|Angel mountain laurel|bush|oval|3.3|E|dark||cup|white|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Black Label'|Black Label mountain laurel|bush|oval|3.3|E|dark||cup|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Latchmin'|Latchmin mountain laurel|bush|oval|3.3|E|dark||cup|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Mitternacht'|Mitternacht mountain laurel|bush|oval|3.3|E|dark||cup|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Zebulon'|Zebulon mountain laurel|bush|oval|3.3|E|dark||cup|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Pink Frost'|Pink Frost mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Pink Surprise'|Pink Surprise mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Fresca'|Fresca mountain laurel|bush|oval|3.3|E|dark||cup|white|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Alpine Pink'|Alpine Pink mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Den Window'|Den Window mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Candy'|Candy mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Red Crown'|Red Crown mountain laurel|bush|oval|3.3|E|dark||cup|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Paul Bosley'|Paul Bosley mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Carol'|Carol mountain laurel|bush|oval|3.3|E|dark||cup|pink|5-6|4|4.5|7|slow|brown|hedge screen toxic z4-9
-Kalmia latifolia 'Pinwheel'|Pinwheel mountain laurel|bush|oval|3.3|E|dark||cup|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Silver Dollar'|Silver Dollar mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|5|5|9|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Star Cluster'|Star Cluster mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Stillwood'|Stillwood mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Willowcrest'|Willowcrest mountain laurel, willow-leaved mountain laurel|bush|lance|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Angel'|Angel mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Black Label'|Black Label mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Latchmin'|Latchmin mountain laurel|bush|oval|3.3|E|dark||ball|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Mitternacht'|Mitternacht mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Zebulon'|Zebulon mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Pink Frost'|Pink Frost mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Pink Surprise'|Pink Surprise mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Fresca'|Fresca mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Alpine Pink'|Alpine Pink mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Den Window'|Den Window mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Candy'|Candy mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Red Crown'|Red Crown mountain laurel|bush|oval|3.3|E|dark||ball|rose|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Paul Bosley'|Paul Bosley mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Carol'|Carol mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4|4.5|7|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Pinwheel'|Pinwheel mountain laurel|bush|oval|3.3|E|dark||ball|crimson|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
 Kalmia angustifolia 'Hammonasset'|Hammonasset sheep laurel|bush|lance|1.8|E|dark||ball|rose|6-7|2.5|3|4|medium|brown|pot groundcover toxic native-na z3-8
 Kalmia angustifolia 'Kennebago'|Kennebago sheep laurel|bush|lance|1.8|E|dark||ball|rose|6-7|2.5|2.5|3.5|medium|brown|pot groundcover toxic native-na z3-8
 Kalmia angustifolia 'Poke Logan'|Poke Logan sheep laurel|bush|lance|1.8|E|dark||ball|magenta|6-7|2.5|2.5|3.5|medium|brown|pot groundcover toxic native-na z3-8
@@ -3525,7 +3524,7 @@ Gardenia jasminoides 'Ocean Pearl'|Ocean Pearl gardenia|bush|oval|3|E|dark||rose
 Gardenia jasminoides 'Florida'|Florida gardenia|bush|oval|3|E|dark||rose|white|5-8|3.5|3.5|5.5|medium|grey|hedge pot indoor toxic cutflower z8-10
 Gardenia jasminoides 'Celestial Star'|Celestial Star gardenia, single gardenia|bush|oval|3|E|dark||star|white|5-8|4|4|6|medium|grey|hedge pot indoor toxic cutflower z8-10
 Rhaphiolepis 'Redbird'|Redbird Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|4|4|6.5|medium|grey|hedge pot z8-10
-Rhaphiolepis 'Eskimo'|Eskimo Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|5|5|8|medium|grey|hedge pot z7-10
+Rhaphiolepis 'Eskimo'|Eskimo Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|5.5|7|8|medium|grey|hedge pot z7-10
 Rhaphiolepis 'La Vida Mas'|La Vida Mas Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|3.5|4|5.5|medium|grey|hedge pot z8-10
 Rhaphiolepis 'Spring Sonata'|Spring Sonata Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|4|4.5|6.5|medium|grey|hedge pot z8-10
 Rhaphiolepis 'Apple Blossom'|Apple Blossom Indian hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|3.5|4.5|5.5|medium|grey|hedge pot z8-10
@@ -3534,11 +3533,10 @@ Rhaphiolepis 'Janice'|Janice Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink
 Rhaphiolepis 'Rosalinda'|Rosalinda Indian hawthorn|bush|oval|3.5|E|dark||panicle|pink|4-5|9|7|14|medium|grey|hedge screen z8-10
 Photinia × fraseri 'Cracklin' Red'|Cracklin' Red photinia, Parred photinia|bush|oval|3.8|E|dark||flat|white|4-5|9|7|14|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Red Light'|Red Light photinia|bush|oval|3.8|E|dark||flat|white|4-5|6|5|10|fast|grey|hedge screen z7-9
-Photinia × fraseri 'Dynamo Red'|Dynamo Red photinia|bush|oval|3.8|E|dark||flat|white|4-5|6|4.5|10|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Purple Peter'|Purple Peter photinia|upright|oval|3.8|E|bronze||flat|white|4-5|7|5|11|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Nobilis'|Nobilis photinia|bush|oval|3.8|E|dark||flat|white|4-5|8|6|13|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Thin Red'|Thin Red photinia, narrow red tip photinia|column|oval|3.8|E|dark||flat|white|4-5|8|3.5|13|fast|grey|hedge screen z7-9
-Photinia × fraseri 'Super Red'|Super Red photinia|bush|oval|3.8|E|dark||flat|white|4-5|8|6.5|13|fast|grey|hedge screen z7-9
+Photinia × fraseri 'Super Red'|Super Red photinia, Dynamo Red photinia, Red Dynamo photinia|bush|oval|3.8|E|dark||flat|white|4-5|9|6.5|13|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Robusta Compacta'|Robusta Compacta photinia|bush|oval|3.8|E|dark||flat|white|4-5|5|5|8|fast|grey|hedge screen z7-9
 Photinia × fraseri 'Scarlet Blaze'|Scarlet Blaze photinia|bush|oval|3.8|E|dark||flat|white|4-5|5|4|8|fast|grey|hedge screen z7-9
 Photinia glabra 'Rubens'|Rubens Japanese photinia, Japanese photinia|bush|oval|3|E|dark||flat|white|5-6|7|6|12|fast|grey|hedge screen native-as z7-9
@@ -3597,13 +3595,13 @@ Lyonia lucida 'Rubra'|Rubra fetterbush, Rubra shining fetterbush|bush|lance|2|E|
 Agarista populifolia 'Leprechaun'|Leprechaun Florida leucothoe, dwarf pipestem|arch|lance|2.5|E|dark||bell|white|5-6|3.5|3.5|5.5|medium|brown|hedge toxic native-na z7-9
 Agarista populifolia 'Taylor's Treasure'|Taylor's Treasure Florida leucothoe, pipestem|arch|lance|2.5|E|dark||bell|white|5-6|5|5|8|medium|brown|hedge screen toxic native-na z7-9
 Loropetalum chinense var. rubrum 'Blush'|Blush loropetalum, purple fringe flower|bush|oval|1.8|E|bronze||star|rose|3-5|6|6|10|fast|brown|hedge screen pot z7-9
-Loropetalum chinense var. rubrum 'Purple Majesty'|Purple Majesty loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|rose|3-5|5|5|8|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Purple Majesty'|Purple Majesty loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|rose|3-5|6|6|9|fast|brown|hedge screen pot z7-9
 Loropetalum chinense var. rubrum 'Pippa's Red'|Pippa's Red loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|rose|3-5|8|7|14|fast|brown|hedge screen pot z7-9
 Loropetalum chinense var. rubrum 'Garnet Fire'|Garnet Fire loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|rose|3-5|5|5|8|fast|brown|hedge screen pot z7-9
 Loropetalum chinense var. rubrum 'Suzanne'|Suzanne loropetalum, purple fringe flower|mound|oval|1.8|E|red||star|rose|3-5|3.5|4|5.5|fast|brown|hedge screen pot z7-9
 Loropetalum chinense var. rubrum 'Bill Wallace'|Bill Wallace loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|rose|3-5|9|8|16|fast|brown|hedge screen pot z7-9
 Loropetalum chinense var. rubrum 'Irodori'|Irodori loropetalum, purple fringe flower, Jazz Hands Variegated loropetalum|bush|oval|1.8|E|variegated||star|pink|3-5|4|4|6|fast|brown|hedge screen pot z7-9
-Loropetalum chinense var. rubrum 'Kurobijin'|Kurobijin loropetalum, purple fringe flower, Jazz Hands Bold loropetalum|mound|oval|1.6|E|purple||star|rose|3-5|2.3|2.3|3.5|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Kurobijin'|Kurobijin loropetalum, purple fringe flower|mound|oval|1.6|E|purple||star|rose|3-5|2.3|2.3|3.5|fast|brown|hedge screen pot z7-9
 Abelia × grandiflora 'Raspberry Profusion'|Raspberry Profusion abelia|bush|oval|1.2|S|dark||bell|rose|5-10|3.5|4|5|medium|brown|hedge pot z6-9
 Abelia × grandiflora 'Goldsport'|Goldsport abelia, Goldstrike, golden abelia|bush|oval|1.2|S|gold||bell|white|6-10|4|4|6|medium|brown|hedge screen pot z6-9
 Abelia × grandiflora 'Semperflorens'|Semperflorens abelia|bush|oval|1.2|S|dark||bell|white|6-10|5|5|8|medium|brown|hedge screen pot z6-9
@@ -3617,7 +3615,7 @@ Viburnum tinus 'Little Bognor'|Little Bognor laurustinus|bush|oval|2.6|E|dark||f
 Viburnum tinus 'Villa Noailles'|Villa Noailles laurustinus|bush|oval|2.6|E|dark||flat|white|12-4|5|5|8|medium|brown|hedge screen pot toxic native-eu z8-10
 Viburnum tinus 'Giganteum'|Giganteum laurustinus|bush|oval|3.5|E|dark||flat|white|12-4|8|7|14|medium|brown|hedge screen pot toxic native-eu z8-10
 Viburnum tinus 'Spiralis'|Spiralis laurustinus|bush|oval|2.6|E|dark||flat|white|12-4|6|5|10|medium|brown|hedge screen pot toxic native-eu z8-10
-Viburnum obovatum 'Christmas Snow'|Christmas Snow Walter's viburnum|mound|oval|0.9|E|dark||flat|white|1-4|3.5|3.5|5.5|medium|brown|hedge screen native-na z7-9
+Viburnum obovatum 'Christmas Snow'|Christmas Snow Walter's viburnum|mound|oval|0.9|E|dark||flat|white|1-4|4.5|4.5|6.5|medium|brown|hedge screen native-na z7-9
 Viburnum obovatum 'Compactum'|Compactum Walter's viburnum, dwarf Walter's viburnum|mound|oval|0.9|E|dark||flat|white|2-4|4|4|6|medium|brown|hedge screen native-na z7-9
 Viburnum rhytidophyllum 'Cree'|Cree leatherleaf viburnum|bush|lance|7|E|dark||flat|white|4-6|7|6.5|11|fast|brown|screen hedge z5-8
 Viburnum rhytidophyllum 'Green Trump'|Green Trump leatherleaf viburnum, dwarf leatherleaf viburnum|mound|lance|7|E|dark||flat|white|4-6|5|5|8|medium|brown|screen hedge z5-8
@@ -3834,12 +3832,12 @@ Corokia × virgata 'Envy'|Envy corokia|bush|spoon|1.2|E|green||star|yellow|5-6|5
 Corokia × virgata 'Pink Delight'|Pink Delight corokia|bush|spoon|1.2|E|green||star|yellow|5-6|5|4|8|medium|grey|hedge screen pot z8-10
 Corokia × virgata 'Silver Ghost'|Silver Ghost corokia|bush|spoon|1.2|E|silver||star|yellow|5-6|5|3.5|8|medium|grey|hedge screen pot z8-10
 Corokia × virgata 'Little Prince'|Little Prince corokia|bush|spoon|1.2|E|green||star|yellow|5-6|4|3|6|medium|grey|hedge screen pot z8-10
-Choisya 'Snow Flurries'|Snow Flurries Mexican orange blossom, Snow Flurries choisya|mound|hand|2.5|E|green||star|white|4-6|4|4|6|medium|green|hedge pot z7-9
-Choisya 'Scented Gem'|Scented Gem Mexican orange blossom, Scented Gem choisya|mound|hand|2.5|E|green||star|white|4-6|4|4|6|medium|green|hedge pot z7-9
+Choisya 'Snow Flurries'|Snow Flurries Mexican orange blossom, Snow Flurries choisya|mound|hand|2.5|E|green||flat|white|4-6|4|4|6|medium|green|hedge pot z7-9
+Choisya 'Scented Gem'|Scented Gem Mexican orange blossom, Scented Gem choisya|mound|hand|2.5|E|green||flat|white|4-6|4|4|6|medium|green|hedge pot z7-9
 Illicium 'Aztec Fire'|Aztec Fire anise shrub, Aztec Fire star anise, Mexican anise shrub|bush|oval|4|E|dark||star|red|4-5|7|5.5|11|medium|brown|hedge screen toxic z7-9
 Illicium 'BananAppeal'|BananAppeal anise shrub, BananAppeal star anise, golden anise shrub|bush|oval|2|E|gold||star|cream|4-5|3|3.5|5|medium|brown|hedge toxic z7-9
 Illicium 'Orion'|Orion anise shrub, Orion star anise|bush|oval|3|E|dark||star|white|4-5|4|4|6|medium|brown|hedge screen toxic z7-9
-Illicium 'Scorpio'|Scorpio anise shrub, Scorpio star anise|bush|oval|3|E|dark||star|white|4-5|7|5|11|medium|brown|hedge screen toxic z7-9
+Illicium 'Scorpio'|Scorpio anise shrub, Scorpio star anise|bush|oval|3|E|dark||star|red|4-5|4|4|6|medium|brown|hedge screen toxic z7-9
 Illicium floridanum 'Alba'|white Florida anise, Album|bush|oval|5|E|green||star|white|3-5|6|5|10|medium|brown|hedge screen toxic native-na z7-9
 Illicium floridanum 'Pink Frost'|variegated Florida anise|bush|oval|5|E|variegated||star|crimson|3-5|6|5|10|medium|brown|hedge screen toxic native-na z7-9
 Ardisia crenata 'Beni-kujaku'|Beni-kujaku coralberry, Beni Kujaku, red peacock ardisia|upright|linear|4|E|bronze||star|pink|6-7|1.5|1.2|2.5|slow|brown|indoor pot shade z8-10
@@ -3874,9 +3872,9 @@ Andromeda polifolia 'Minima'|Minima bog rosemary|mound|linear|1.1|E|blue||bell|p
 Chamaedaphne calyculata 'Nana'|Nana leatherleaf, dwarf leatherleaf|mound|lance|1.2|E|green||bell|white|3-5|1.2|1.8|2|slow|brown|water toxic native-na z3-7
 Chamaedaphne calyculata 'Verdant'|Verdant leatherleaf|arch|lance|1.2|E|green||bell|white|3-5|2|2.5|3|slow|brown|water toxic native-na z3-7
 Chamaedaphne calyculata 'Tiny Tom'|Tiny Tom leatherleaf|mound|lance|1.2|E|green||bell|white|3-5|0.9|1|1.4|slow|brown|water toxic native-na z3-7
-Kalmiopsis leachiana 'Umpqua Valley'|Umpqua Valley kalmiopsis|mound|oval|0.7|E|green||cup|rose|4-5|0.8|0.9|1.1|slow|brown|pot native-na z7-8
+Kalmiopsis leachiana 'Umpqua Valley'|Umpqua Valley kalmiopsis|mound|oval|0.7|E|green||cup|rose|4-5|0.8|0.9|1.1|slow|brown|pot toxic native-na z7-8
 Hypericum kouytchense 'Sungold'|Sungold St John's wort|mound|oval|1.8|S|green||cup|yellow|6-10|4|4.5|5.5|fast|brown|hedge z6-9
-Distylium 'Spring Frost'|Spring Frost distylium, variegated distylium|mound|oval|1.5|E|variegated|||||4|5|6|medium|brown|hedge screen z7-9
+Distylium 'Spring Frost'|Spring Frost distylium, variegated distylium|mound|oval|1.5|E|variegated|||||2.5|3.5|4|medium|brown|hedge screen z7-9
 Fabiana imbricata 'Prostrata'|Prostrata pichi, low fabiana|mound|scale|0.1|E|green||trumpet|white|5-6|2|4|3|medium|brown|pot native-sa z8-9
 Eurya japonica 'Variegata'|variegated Japanese eurya|bush|oval|1.8|E|variegated|||||2.5|2.5|4|slow|brown|hedge pot native-as z7-9
 Eurya japonica 'Moutiers'|Moutiers eurya|mound|oval|1.6|E|variegated|||||2|2.5|3.5|slow|brown|hedge pot native-as z7-9
@@ -3931,10 +3929,10 @@ Rhododendron tapetiforme|carpet-forming rhododendron|mound|oval|0.4|E|dark||star
 Rhododendron orbiculare subsp. cardiobasis|heart-based rhododendron|mound|round|4|E|dark||bell|pink|4-5|6|6|12|slow|brown|screen toxic native-as z7-9
 Rhododendron brachycarpum subsp. fauriei|Faurie's rhododendron|bush|oval|5|E|dark||ball|white|6|7|7|13|slow|brown|screen toxic native-as z5-8
 Rhododendron longipes|long-stalked rhododendron|bush|lance|4|E|dark||ball|pink|4-5|6|6|11|slow|brown|screen toxic native-as z7-9
-Rhododendron acuminatum|pointed-leaf vireya|bush|oval|3|E|dark||trumpet|orange|1-12|4|3|9|slow|brown|pot indoor toxic native-au z10-12
+Rhododendron acuminatum|pointed-leaf vireya|bush|oval|3|E|dark||trumpet|orange|1-12|4|3|9|slow|brown|pot indoor toxic native-as z10-12
 Rhododendron robinsonii|Robinson's vireya|bush|oval|4|E|dark||trumpet|yellow|1-12|4|3|8|slow|brown|pot indoor toxic native-as z10-12
 Rhododendron retusum|notched-leaf vireya|bush|oval|1.2|E|dark||bell|red|1-12|3|2.5|6|slow|brown|pot indoor toxic native-as z10-12
-Rhododendron culminicola|summit vireya|bush|oval|2.5|E|dark||trumpet|rose|1-12|4|3|10|slow|brown|pot toxic native-au z10-11
+Rhododendron culminicola|summit vireya|bush|oval|2.5|E|dark||trumpet|rose|1-12|4|3|10|slow|brown|pot toxic native-as z10-11
 Camellia furfuracea|bran-fruited camellia|bush|oval|4|E|dark||cup|white|11-2|9|7|18|medium|red|hedge screen pot native-as z8-10
 Camellia gaudichaudii|Gaudichaud's camellia|bush|oval|3|E|dark||cup|white|11-2|7|5.5|14|medium|red|hedge screen pot native-as z9-11
 Camellia synaptica|small white camellia|bush|oval|2|E|dark||cup|white|12-2|7|5|14|medium|grey|hedge screen pot native-as z8-10
@@ -3982,7 +3980,7 @@ Gaultheria rupestris|mountain snowberry, New Zealand snowberry|bush|oval|1.2|E|d
 Gaultheria oppositifolia|niniwa, fuchsia-leaved snowberry|arch|oval|1.6|E|dark||panicle|white|5-7|4|4|7|slow|brown|pot native-au z8-9
 Gaultheria crassa|thick-leaved snowberry|bush|oval|0.7|E|dark||bell|white|5-7|2|2|3.5|slow|brown|pot native-au z7-9
 Gaultheria insana|huedhued, Pernettya furiens|bush|oval|0.9|E|dark||bell|white|5-7|3|2.5|6|slow|brown|hedge toxic native-sa z8-9
-Gaultheria phillyreifolia|chaura, phillyrea-leaved gaultheria|bush|oval|1|E|dark||bell|white|10-6|3.5|3|6|slow|brown|hedge native-sa z8-9
+Gaultheria phillyreifolia|chaura, phillyrea-leaved gaultheria|bush|oval|1|E|dark||bell|white|5-7|3.5|3|6|slow|brown|hedge native-sa z8-9
 Gaultheria tasmanica|Tasmanian snowberry, Pernettya tasmanica|mat|oval|0.3|E|dark||bell|white|5-7|0.2|1|0.3|slow|brown|pot groundcover native-au z7-9
 Gaultheria antarctica|antarctic wintergreen|mat|oval|0.4|E|dark||bell|white|5-7|0.3|1|0.6|slow|brown|pot groundcover native-sa z7-8
 Gaultheria colensoi|Colenso's snowberry|bush|oval|0.6|E|dark||bell|white|5-7|1.5|1.8|2.5|slow|brown|pot native-au z7-9
@@ -3996,11 +3994,11 @@ Osmanthus lanceolatus|lance-leaved osmanthus|bush|lance|3.5|E|dark||ball|white|9
 Aucuba eriobotryifolia|loquat-leaved aucuba|bush|toothed|9|E|dark||panicle|purple|3-4|7|6|14|medium|green|shade pot indoor toxic native-as z8-10
 Aucuba chlorascens|yellow-green aucuba|bush|toothed|7|E|dark||panicle|yellow|3-4|7|6|14|medium|green|shade pot indoor toxic native-as z8-10
 Aucuba confertiflora|dense-flowered aucuba|bush|toothed|8|E|dark||panicle|purple|3-4|8|7|14|medium|green|shade pot indoor toxic native-as z8-10
-Elaeagnus loureiroi|Loureiro's oleaster, bastard oleaster|sprawl|oval|3|E|green||bell|cream|10-12|8|8|15|fast|brown|hedge screen edible native-as z8-11
-Elaeagnus thunbergii|Thunberg's silverberry, Taiwan oleaster|sprawl|oval|2.5|E|green||bell|white|10-12|7|8|13|fast|brown|hedge screen edible native-as z8-11
-Elaeagnus gonyanthes|angular-flowered oleaster|sprawl|oval|3.5|E|green||bell|cream|10-12|7|8|15|fast|brown|hedge screen edible native-as z8-11
-Elaeagnus sarmentosa|climbing oleaster, rambling silverberry|sprawl|oval|5|E|green||bell|cream|10-12|8|9|18|fast|brown|hedge screen edible native-as z8-11
-Elaeagnus triflora|Millaa Millaa vine, Queensland silverberry|sprawl|oval|4|E|green||bell|cream|1-12|10|9|20|fast|brown|screen edible native-as native-au z10-12
+Elaeagnus loureiroi|Loureiro's oleaster, bastard oleaster|arch|oval|3|E|green||bell|cream|10-12|8|8|15|fast|brown|hedge screen edible native-as z8-11
+Elaeagnus thunbergii|Thunberg's silverberry, Taiwan oleaster|arch|oval|2.5|E|green||bell|white|10-12|7|8|13|fast|brown|hedge screen edible native-as z8-11
+Elaeagnus gonyanthes|angular-flowered oleaster|arch|oval|3.5|E|green||bell|cream|10-12|7|8|15|fast|brown|hedge screen edible native-as z8-11
+Elaeagnus sarmentosa|climbing oleaster, rambling silverberry|arch|oval|5|E|green||bell|cream|10-12|8|9|18|fast|brown|hedge screen edible native-as z8-11
+Elaeagnus triflora|Millaa Millaa vine, Queensland silverberry|arch|oval|4|E|green||bell|cream|1-12|10|9|20|fast|brown|screen edible native-as native-au z10-12
 Rhaphiolepis major|large-leaved hawthorn, large-leaved Indian hawthorn|bush|oval|5|E|dark||panicle|white|4|7|5|14|medium|grey|hedge screen native-as z8-10
 Rhaphiolepis lanceolata|lance-leaved Indian hawthorn|bush|lance|2.5|E|dark||panicle|white|3-4|4|3.5|8|slow|grey|hedge native-as z9-10
 Gardenia stenophylla|narrow-leaved gardenia, willow-leaved gardenia|bush|linear|3|E|dark||star|white|5-8|3.5|3|7|slow|grey|pot hedge toxic native-as z9-11
@@ -4020,12 +4018,12 @@ Vaccinium chaetothrix|bristly Himalayan blueberry|mound|oval|0.4|E|dark||bell|pi
 Vaccinium emarginatum|Taiwan epiphytic blueberry|arch|oval|0.9|E|dark||bell|pink|5-6|2|2.5|4|slow|brown|pot native-as z9-10
 Phyllodoce glanduliflora|yellow mountain heath, yellow mountain-heather|mound|needle|0.3|E|green||bell|yellow|6-7|0.8|1.2|1.3|slow|brown|pot native-na z2-6
 Phyllodoce × intermedia|hybrid mountain heath, hybrid mountain-heather|mound|needle|0.3|E|green||bell|pink|5-7|0.8|1.2|1.2|slow|brown|pot native-na z2-6
-Kalmiopsis fragrans|fragrant kalmiopsis, North Umpqua kalmiopsis|mound|oval|0.8|E|green||cup|pink|4-5|0.8|0.9|1.3|slow|brown|pot native-na z7-8
+Kalmiopsis fragrans|fragrant kalmiopsis, North Umpqua kalmiopsis|mound|oval|0.8|E|green||cup|pink|4-5|0.8|0.9|1.3|slow|brown|pot toxic native-na z7-8
 Andromeda polifolia var. latifolia|glaucous-leaved bog rosemary, Andromeda glaucophylla, downy andromeda|mound|linear|1.4|E|blue||bell|pink|5-6|1.2|1.5|2|slow|brown|water pot toxic native-na z2-6
-Empetrum rubrum|red crowberry, diddle-dee, murtilla de Magallanes|mat|needle|0.15|E|green||star|crimson|9-12|0.6|1.5|1.2|slow|brown|groundcover edible native-sa z5-8
+Empetrum rubrum|red crowberry, diddle-dee, murtilla de Magallanes|mat|needle|0.15|E|green||star|crimson|3-6|0.6|1.5|1.2|slow|brown|groundcover edible native-sa z5-8
 Empetrum eamesii|rockberry, pink crowberry|mat|needle|0.15|E|green||bell|yellow|6-7|0.4|1.5|0.7|slow|brown|groundcover native-na z2-5
 Empetrum atropurpureum|purple crowberry, red crowberry|mat|needle|0.2|E|green||bell|yellow|6-7|0.5|1.5|0.8|slow|brown|groundcover native-na z2-5
-Azara alpina|alpine azara|bush|oval|0.8|E|dark||ball|yellow|10-12|3.5|3|6|medium|brown|pot native-sa z8-9
+Azara alpina|alpine azara|bush|oval|0.8|E|dark||ball|yellow|4-6|3.5|3|6|medium|brown|pot native-sa z8-9
 Drimys confertifolia|Juan Fernandez winter's bark, canelo de Juan Fernandez|upright|lance|4|E|dark||star|white|4-6|14|9|40|medium|brown|screen native-sa z9-10
 Ugni candollei|white murta, tautau, trautrau|bush|oval|1|E|dark||cup|pink|6-8|3.5|3|7|medium|brown|hedge edible native-sa z8-9
 Ugni myricoides|black chilean guava, arrayan|bush|oval|0.8|E|dark||cup|white|6-8|4|3.5|10|medium|brown|hedge edible native-na native-sa z9-10
@@ -4064,12 +4062,546 @@ Buxus linearifolia|linear-leaved box|bush|linear|1.4|E|dark|||||3.5|3|7|slow|pal
 Buxus ichangensis|Yichang box, river box|mound|spoon|0.8|E|dark|||||2|2.2|3.5|slow|pale|pot hedge toxic native-as z7-9
 Buxus hainanensis|Hainan box|bush|oval|1.2|E|dark|||||3|3|6|slow|pale|pot hedge toxic native-as z10-11
 Shawia avicenniifolia|mangrove-leaved daisy bush, akeake, Olearia avicenniifolia|bush|lance|3|E|grey||daisy|white|7-9|8|7|15|medium|brown|hedge screen native-au z8-10
-Shawia virgata|twiggy tree daisy, Olearia virgata|arch|linear|0.5|E|grey||daisy|white|6|6|6|12|medium|brown|hedge screen water native-au z8-10
+Shawia virgata|twiggy tree daisy, Olearia virgata|arch|linear|0.5|E|grey||daisy|white|6|6|6|12|medium|brown|hedge screen native-au z8-10
 Shawia moschata|musk daisy bush, incense plant, Olearia moschata|bush|oval|0.6|E|grey||daisy|white|7|4|4|8|medium|brown|hedge screen native-au z8-10
 Shawia × mollis|silver holly-leaved daisy bush, Olearia × mollis|bush|toothed|1.5|E|grey||daisy|white|5|4|4|7|medium|brown|hedge screen native-au z8-10
-Shawia rani|heketara, forest tree daisy, Olearia rani|bush|oval|4|E|grey||daisy|white|9-11|9|7|20|medium|brown|hedge screen native-au z8-10
-Shawia fragrantissima|fragrant tree daisy, Olearia fragrantissima|bush|oval|1.5|D|green|yellow|ball|yellow|11-2|8|6|15|medium|brown|hedge screen native-au z8-10
+Shawia rani|heketara, forest tree daisy, Olearia rani|bush|oval|4|E|grey||daisy|white|3-5|9|7|20|medium|brown|hedge screen native-au z8-10
+Shawia fragrantissima|fragrant tree daisy, Olearia fragrantissima|bush|oval|1.5|D|green|yellow|ball|yellow|5-8|8|6|15|medium|brown|hedge screen native-au z8-10
 Shawia lineata|narrow-leaved tree daisy, Olearia lineata|arch|linear|1.2|E|grey||daisy|white|7|6|5|10|medium|brown|hedge screen native-au z8-10
 Shawia odorata|scented tree daisy, Olearia odorata|bush|spoon|1|E|green||ball|yellow|6-7|6|5|12|medium|brown|hedge screen native-au z8-10
 Osteomeles schweriniae|Chinese bonebush, hua xi xiao shi ji|arch|feathery|2|E|grey||flat|white|5-6|5|4.5|10|medium|brown|hedge edible native-as z8-10
 Agarista mexicana|Mexican agarista, Mexican fetterbush|arch|lance|3.5|E|grey||bell|white|2-5|8|6|25|medium|brown|screen toxic native-na z9-10
+Rhododendron 'Hugh Koster'|Hugh Koster rhododendron|mound|oval|5|E|dark||ball|crimson|5-6|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Kluis Sensation'|Kluis Sensation rhododendron|mound|oval|5|E|dark||ball|red|6|5|5|8.5|slow|brown|screen toxic z6-8
+Rhododendron 'Kluis Triumph'|Kluis Triumph rhododendron|mound|oval|5|E|dark||ball|red|6|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Kate Waterer'|Kate Waterer rhododendron|mound|oval|5|E|dark||ball|pink|5-6|5.5|5.5|10|slow|brown|screen toxic z6-8
+Rhododendron 'John Walter'|John Walter rhododendron|mound|oval|5|E|dark||ball|crimson|5-6|5.5|5.5|9.5|slow|brown|screen toxic z6-8
+Rhododendron 'Michael Waterer'|Michael Waterer rhododendron|mound|oval|5|E|dark||ball|crimson|5-6|5|5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Sigismund Rucker'|Sigismund Rucker rhododendron|mound|oval|5|E|dark||ball|magenta|5-6|5|5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Frank Galsworthy'|Frank Galsworthy rhododendron|mound|oval|5|E|dark||ball|purple|6|5|5|8.5|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. Lionel de Rothschild'|Mrs. Lionel de Rothschild rhododendron|mound|oval|5|E|dark||ball|white|5-6|5.5|5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Lady Grey Egerton'|Lady Grey Egerton rhododendron|mound|oval|5|E|dark||ball|lavender|5-6|6.5|6.5|12|slow|brown|screen toxic z6-8
+Rhododendron 'Countess of Athlone'|Countess of Athlone rhododendron|mound|oval|5|E|dark||ball|lavender|5-6|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Countess of Derby'|Countess of Derby rhododendron, Eureka Maid rhododendron|mound|oval|5|E|dark||ball|pink|5-6|6.5|6.5|12|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. Philip Martineau'|Mrs. Philip Martineau rhododendron|mound|oval|5|E|dark||ball|pink|6|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. Lindsay Smith'|Mrs. Lindsay Smith rhododendron|mound|oval|5|E|dark||ball|white|5|7|6|12|slow|brown|screen toxic z6-8
+Rhododendron 'Corry Koster'|Corry Koster rhododendron|mound|oval|5|E|dark||ball|pink|5-6|6|5.5|10|slow|brown|screen toxic z6-8
+Rhododendron 'Prince Camille de Rohan'|Prince Camille de Rohan rhododendron|mound|oval|5|E|dark||ball|pink|5-6|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Souvenir de Dr. S. Endtz'|Souvenir de Dr. S. Endtz rhododendron|mound|oval|5|E|dark||ball|pink|5|6.5|6.5|12|slow|brown|screen toxic z6-8
+Rhododendron 'Souvenir of W.C. Slocock'|Souvenir of W.C. Slocock rhododendron|mound|oval|5|E|dark||ball|yellow|5|4.5|4.5|7|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. Charles E. Pearson'|Mrs. Charles E. Pearson rhododendron|mound|oval|5|E|dark||ball|pink|5-6|7|6.5|14|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. E.C. Stirling'|Mrs. E.C. Stirling rhododendron|mound|oval|5|E|dark||ball|pink|5-6|6.5|6.5|12|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. J.C. Williams'|Mrs. J.C. Williams rhododendron|mound|oval|5|E|dark||ball|white|6|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. P.D. Williams'|Mrs. P.D. Williams rhododendron|mound|oval|5|E|dark||ball|white|6|5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Moser's Maroon'|Moser's Maroon rhododendron|mound|oval|5|E|dark||ball|crimson|6|7|6.5|12|slow|brown|screen toxic z6-8
+Rhododendron 'Bagshot Ruby'|Bagshot Ruby rhododendron|mound|oval|5|E|dark||ball|red|5-6|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Broughtonii'|Broughtonii rhododendron|mound|oval|5|E|dark||ball|rose|5|11|10|20|slow|brown|screen toxic z7-8
+Rhododendron 'Bulstrode Park'|Bulstrode Park rhododendron|mound|oval|5|E|dark||ball|red|5|7|6.5|13|slow|brown|screen toxic z6-8
+Rhododendron 'Burgundy'|Burgundy rhododendron|mound|oval|5|E|dark||ball|crimson|5-6|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Butterfly'|Butterfly rhododendron|mound|oval|5|E|dark||ball|yellow|5|5|5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Cetewayo'|Cetewayo rhododendron|mound|oval|5|E|dark||ball|purple|5-6|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Dr. Arnold W. Endtz'|Dr. Arnold W. Endtz rhododendron|mound|oval|5|E|dark||ball|rose|5|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'General Eisenhower'|General Eisenhower rhododendron|mound|oval|5|E|dark||ball|red|5|5.5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'George Hardy'|George Hardy rhododendron|mound|oval|5|E|dark||ball|white|5|7|7|12|slow|brown|screen toxic z6-8
+Rhododendron 'Goldsworth Orange'|Goldsworth Orange rhododendron|mound|oval|5|E|dark||ball|orange|6-7|5|6|9|slow|brown|screen toxic z7-8
+Rhododendron 'Handsworth White'|Handsworth White rhododendron|mound|oval|5|E|dark||ball|white|2-4|8|8|15|slow|brown|screen toxic z7-8
+Rhododendron 'Helene Schiffner'|Helene Schiffner rhododendron|mound|oval|5|E|dark||ball|white|5|4.5|4.5|7|slow|brown|screen toxic z6-8
+Rhododendron 'Lavender Girl'|Lavender Girl rhododendron|mound|oval|5|E|dark||ball|lavender|5-6|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Madame de Bruin'|Madame de Bruin rhododendron|mound|oval|5|E|dark||ball|red|5-6|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Midnight'|Midnight rhododendron|mound|oval|5|E|dark||ball|purple|5|5|5|8|slow|brown|screen toxic z6-8
+Rhododendron 'Mount Everest'|Mount Everest rhododendron|mound|oval|5|E|dark||ball|white|4|7|7|13|slow|brown|screen toxic z6-8
+Rhododendron 'Mrs. Davies Evans'|Mrs. Davies Evans rhododendron|mound|oval|5|E|dark||ball|lavender|6|5|5|8.5|slow|brown|screen toxic z6-8
+Rhododendron 'Red Cap'|Red Cap rhododendron|mound|oval|5|E|dark||ball|red|7|5|5.5|8|slow|brown|screen toxic z6-8
+Rhododendron 'Sir Frederick Moore'|Sir Frederick Moore rhododendron|mound|oval|5|E|dark||ball|pink|5|9|8|16|slow|brown|screen toxic z7-8
+Rhododendron 'Spitfire'|Spitfire rhododendron|mound|oval|5|E|dark||ball|red|5|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'White Pearl'|White Pearl rhododendron, Halopeanum rhododendron|mound|oval|5|E|dark||ball|white|5|8|8|14|slow|brown|screen toxic z6-8
+Rhododendron 'Snow Queen'|Snow Queen rhododendron|mound|oval|5|E|dark||ball|white|5-6|9|8.5|15|slow|brown|screen toxic z7-8
+Rhododendron 'W.F.H.'|W.F.H. rhododendron|mound|oval|5|E|dark||ball|red|5|4|5|7|slow|brown|screen toxic z7-8
+Rhododendron 'Ladybird'|Ladybird rhododendron|mound|oval|5|E|dark||ball|pink|5|8|8|15|slow|brown|screen toxic z7-8
+Rhododendron 'Exbury Naomi'|Exbury Naomi rhododendron|mound|oval|5|E|dark||ball|pink|5|8|7.5|14|slow|brown|screen toxic z7-8
+Rhododendron 'Faggetter's Favourite'|Faggetter's Favourite rhododendron|mound|oval|5|E|dark||ball|pink|5|7|7|13|slow|brown|screen toxic z7-8
+Rhododendron 'Azor'|Azor rhododendron|mound|oval|5|E|dark||trumpet|pink|6-7|7|7|14|slow|brown|screen toxic z7-8
+Rhododendron 'Fire Bird'|Fire Bird rhododendron|mound|oval|5|E|dark||trumpet|red|6|7|7|13|slow|brown|screen toxic z7-8
+Rhododendron 'Tortoiseshell Wonder'|Tortoiseshell Wonder rhododendron|mound|oval|5|E|dark||trumpet|orange|6|7|6|12|slow|brown|screen toxic z7-8
+Rhododendron 'Norman Shaw'|Norman Shaw rhododendron|mound|oval|5|E|dark||ball|pink|6|8|7|14|slow|brown|screen toxic z7-8
+Rhododendron 'Baron Philippe de Rothschild'|Baron Philippe de Rothschild rhododendron|mound|oval|5|E|dark||ball|yellow|5|7|6.5|12|slow|brown|screen toxic z7-8
+Rhododendron 'Mariloo'|Mariloo rhododendron|mound|oval|5|E|dark||ball|yellow|4-5|8|7|14|slow|brown|screen toxic z8
+Rhododendron 'Sarita Loder'|Sarita Loder rhododendron|mound|oval|5|E|dark||trumpet|pink|5-6|7|6.5|12|slow|brown|screen toxic z7-8
+Rhododendron 'Queen Souriya'|Queen Souriya rhododendron|mound|oval|5|E|dark||ball|cream|6|6|6|10|slow|brown|screen toxic z7-8
+Rhododendron 'Queen Elizabeth II'|Queen Elizabeth II rhododendron|mound|oval|5|E|dark||ball|yellow|5|7|6.5|12|slow|brown|screen toxic z7-8
+Rhododendron 'Queen of Hearts'|Queen of Hearts rhododendron|mound|oval|5|E|dark||ball|crimson|4|7|7|13|slow|brown|screen toxic z7-8
+Rhododendron 'Roza Stevenson'|Roza Stevenson rhododendron|mound|oval|5|E|dark||cup|yellow|5|8|7|14|slow|brown|screen toxic z7-8
+Rhododendron 'New Moon'|New Moon rhododendron|mound|oval|5|E|dark||ball|cream|5|6|5.5|10|slow|brown|screen toxic z7-8
+Rhododendron 'Avocet'|Avocet rhododendron|mound|oval|5|E|dark||ball|white|5-6|7|7|12|slow|brown|screen toxic z6-8
+Rhododendron 'Vanessa'|Vanessa rhododendron|mound|oval|5|E|dark||trumpet|pink|6|5|5|8.5|slow|brown|screen toxic z7-8
+Rhododendron 'Vanessa Pastel'|Vanessa Pastel rhododendron|mound|oval|5|E|dark||trumpet|pink|6|5|5|8|slow|brown|screen toxic z7-8
+Rhododendron 'Lamplighter'|Lamplighter rhododendron|mound|oval|5|E|dark||ball|red|5|5.5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Bud Flanagan'|Bud Flanagan rhododendron|mound|oval|5|E|dark||ball|lavender|5-6|7|7|12|slow|brown|screen toxic z6-8
+Rhododendron 'Kilimanjaro'|Kilimanjaro rhododendron|mound|oval|5|E|dark||ball|red|5-6|6|6|10|slow|brown|screen toxic z7-8
+Rhododendron 'Rubicon'|Rubicon rhododendron|mound|oval|5|E|dark||ball|red|4-5|4.5|4.5|7|slow|brown|screen toxic z7-8
+Rhododendron 'Gwillt-King'|Gwillt-King rhododendron|mound|oval|5|E|dark||ball|red|4-5|8|7|14|slow|brown|screen toxic z8-9
+Rhododendron 'David'|David rhododendron|mound|oval|5|E|dark||bell|red|5|6|6|11|slow|brown|screen toxic z7-8
+Rhododendron 'Captain Jack'|Captain Jack rhododendron|mound|oval|5|E|dark||ball|crimson|5|5.5|5.5|9|slow|brown|screen toxic z7-8
+Rhododendron 'Ruby Bowman'|Ruby Bowman rhododendron|mound|oval|5|E|dark||ball|rose|5|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Odee Wright'|Odee Wright rhododendron|mound|oval|5|E|dark||ball|yellow|5|4|4|7|slow|brown|screen toxic z7-8
+Rhododendron 'Naselle'|Naselle rhododendron|mound|oval|5|E|dark||ball|pink|5|4|4|6.5|slow|brown|screen toxic z7-8
+Rhododendron 'Cary Ann'|Cary Ann rhododendron|mound|oval|5|E|dark||ball|pink|5|3.5|3.5|5.5|slow|brown|screen toxic z6-8
+Rhododendron 'Johnny Bender'|Johnny Bender rhododendron|mound|oval|5|E|dark||ball|red|5|4.5|4.5|7|slow|brown|screen toxic z7-8
+Rhododendron 'Autumn Gold'|Autumn Gold rhododendron|mound|oval|5|E|dark||ball|apricot|5-6|5|5|8|slow|brown|screen toxic z7-8
+Rhododendron 'Black Magic'|Black Magic rhododendron|mound|oval|5|E|dark||ball|red|5|5|4.5|7.5|slow|brown|screen toxic z7-8
+Rhododendron 'Mary Garrison'|Mary Garrison rhododendron|mound|oval|5|E|dark||ball|yellow|4-5|5|4.5|8|slow|brown|screen toxic z7-8
+Rhododendron 'Sierra Sunrise'|Sierra Sunrise rhododendron|mound|oval|5|E|dark||ball|pink|4|5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Seaview Sunset'|Seaview Sunset rhododendron|mound|oval|5|E|dark||ball|orange|5|3.5|3.5|5.5|slow|brown|screen toxic z7-8
+Rhododendron 'Sunup-Sundown'|Sunup-Sundown rhododendron|mound|oval|5|E|dark||ball|pink|5|3|3.5|5|slow|brown|screen toxic z7-8
+Rhododendron 'Bruce Brechtbill'|Bruce Brechtbill rhododendron|mound|oval|5|E|dark||ball|pink|4-5|3.5|4|6|slow|brown|screen toxic z6-8
+Rhododendron 'Bessie Howells'|Bessie Howells rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|magenta|5|3.5|3.5|6|slow|brown|screen toxic z5-8
+Rhododendron 'Independence Day'|Independence Day rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|red|6-7|6|6|10|slow|brown|screen toxic z5-8
+Rhododendron 'King Tut'|King Tut rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5-6|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Purpureum Grandiflorum'|Purpureum Grandiflorum rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|purple|5-6|7|7|13|slow|brown|screen toxic z5-8
+Rhododendron 'Purple Lace'|Purple Lace rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|purple|5-6|5|5|8|slow|brown|screen toxic z6-8
+Rhododendron 'Sham's Candy'|Sham's Candy rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5-6|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Vernus'|Vernus rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|4|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Shaazam'|Shaazam rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5|5.5|5.5|9|slow|brown|screen toxic z5-8
+Rhododendron 'Atrosanguineum'|Atrosanguineum rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|red|5-6|6|6|11|slow|brown|screen toxic z5-8
+Rhododendron 'Lady Armstrong'|Lady Armstrong rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5-6|6|6|10|slow|brown|screen toxic z5-8
+Rhododendron 'Charles Bagley'|Charles Bagley rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|red|5-6|6|6|10|slow|brown|screen toxic z5-8
+Rhododendron 'Ben Moseley'|Ben Moseley rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Wissahickon'|Wissahickon rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|rose|5|6|6|10|slow|brown|screen toxic z6-8
+Rhododendron 'Anita Gehnrich'|Anita Gehnrich rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5|4|4|6.5|slow|brown|screen toxic z5-8
+Rhododendron 'Consolini's Windmill'|Consolini's Windmill rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|rose|5|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Robert Allison'|Robert Allison rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5-6|6|6|11|slow|brown|screen toxic z5-8
+Rhododendron 'Wojnar's Purple'|Wojnar's Purple rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|purple|5-6|4|4|6.5|slow|brown|screen toxic z5-8
+Rhododendron 'Maxecat'|Maxecat rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|6|8|8|15|slow|brown|screen toxic z5-8
+Rhododendron 'Caroline'|Caroline rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|pink|5|6|6|11|slow|brown|screen toxic z5-8
+Rhododendron 'Disca'|Disca rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|white|5-6|5.5|5|9|slow|brown|screen toxic z5-8
+Rhododendron 'Colonel Coen'|Colonel Coen rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|purple|5|5.5|5.5|9|slow|brown|screen toxic z5-8
+Rhododendron 'Tony'|Tony rhododendron, ironclad rhododendron|mound|oval|5|E|dark||ball|red|5|4|4|7|slow|brown|screen toxic z5-8
+Rhododendron 'Golden Gala'|Golden Gala rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|yellow|5|4|4.5|7|slow|brown|screen toxic z5-8
+Rhododendron 'Hong Kong'|Hong Kong rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|yellow|5|4.5|4.5|7|slow|brown|screen toxic z5-8
+Rhododendron 'Inca Gold'|Inca Gold rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|yellow|5|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Limelight'|Limelight rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|yellow|5|4.5|4.5|7|slow|brown|screen toxic z5-8
+Rhododendron 'Peking'|Peking rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|yellow|5|4.5|4.5|7|slow|brown|screen toxic z5-8
+Rhododendron 'Big Deal'|Big Deal rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|cream|5|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Pinnacle'|Pinnacle rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|pink|5-6|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Spellbinder'|Spellbinder rhododendron, David Leach rhododendron|mound|oval|8|E|dark||ball|pink|4-5|6|6|10|slow|brown|screen toxic z5-8
+Rhododendron 'Joe Paterno'|Joe Paterno rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|white|5|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Nepal'|Nepal rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|white|5|6|6|10|slow|brown|screen toxic z5-8
+Rhododendron 'Mount Mitchell'|Mount Mitchell rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|pink|6|5|5|8|slow|brown|screen toxic z4-8
+Rhododendron 'Red Lion'|Red Lion rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|red|5|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Red Brave'|Red Brave rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|red|5|5|5|8|slow|brown|screen toxic z5-8
+Rhododendron 'Sumatra'|Sumatra rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|red|5|2.5|3.5|4.5|slow|brown|screen toxic z5-8
+Rhododendron 'Summer Snow'|Summer Snow rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|white|6-7|8|7|14|slow|brown|screen toxic z5-8
+Rhododendron 'Swansdown'|Swansdown rhododendron, David Leach rhododendron|mound|oval|5|E|dark||ball|white|5-6|6|6|10|slow|brown|screen toxic z5-8
+Rhododendron 'Mrs. W.R. Coe'|Mrs. W.R. Coe rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|pink|5|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Dexter's Giant Red'|Dexter's Giant Red rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|red|5-6|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Dexter's Victoria'|Dexter's Victoria rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|lavender|5-6|5|5|8.5|slow|brown|screen toxic z6-8
+Rhododendron 'Dexter's Vanilla'|Dexter's Vanilla rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|cream|5|5|5|8.5|slow|brown|screen toxic z6-8
+Rhododendron 'Acclaim'|Acclaim rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|red|5|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Betty Hume'|Betty Hume rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|pink|5|6|6|11|slow|brown|screen toxic z6-8
+Rhododendron 'Glenda Farrell'|Glenda Farrell rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|red|5|4.5|5|7.5|slow|brown|screen toxic z6-8
+Rhododendron 'Josephine Everitt'|Josephine Everitt rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|pink|5|5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Moonwax'|Moonwax rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|cream|5|5.5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Skerryvore Monarch'|Skerryvore Monarch rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|rose|5|5.5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Todmorden'|Todmorden rhododendron, Dexter rhododendron|mound|oval|5.5|E|dark||ball|pink|5|5.5|5.5|10|slow|brown|screen toxic z6-8
+Rhododendron 'Nofretete'|Nofretete rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|pink|5|5.5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Pfauenauge'|Pfauenauge rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|white|5|5|5|8|slow|brown|screen toxic z6-8
+Rhododendron 'Libelle'|Libelle rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|lavender|5|5|5|8|slow|brown|screen toxic z6-8
+Rhododendron 'Brigitte'|Brigitte rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|pink|5|4|4|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Dramatic Dark'|Dramatic Dark rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|crimson|5|5|4.5|8|slow|brown|screen toxic z6-8
+Rhododendron 'Daniela'|Daniela rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|red|5|3.5|4|6|slow|brown|screen toxic z6-8
+Rhododendron 'Dominik'|Dominik rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|pink|5|4|4|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Sandra'|Sandra rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|pink|5|4.5|4.5|7|slow|brown|screen toxic z6-8
+Rhododendron 'Lemon Dream'|Lemon Dream rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|yellow|5|3.5|4|6|slow|brown|screen toxic z6-8
+Rhododendron 'Schneespiegel'|Schneespiegel rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|white|5|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Schneeauge'|Schneeauge rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|white|5|5|5|8|slow|brown|screen toxic z6-8
+Rhododendron 'Polarnacht'|Polarnacht rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|purple|5-6|4|4|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Belkanto'|Belkanto rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|apricot|5|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Graf Lennart'|Graf Lennart rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|yellow|5|4|4|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Marietta'|Marietta rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|yellow|5|4|4.5|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Ann Lindsay'|Ann Lindsay rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|red|5-6|4|4|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Morning Magic'|Morning Magic rhododendron, yak hybrid rhododendron|mound|oval|4|E|dark||ball|white|5|4|4|6.5|slow|brown|screen toxic z6-8
+Rhododendron 'Rothenburg'|Rothenburg rhododendron, German hybrid rhododendron|mound|oval|4.5|E|dark||ball|cream|5|5.5|5.5|9|slow|brown|screen toxic z6-8
+Rhododendron 'Lampion'|Lampion rhododendron, German hybrid rhododendron|mound|oval|3|E|dark||bell|red|5|2|2.5|3.5|slow|brown|pot toxic z6-8
+Rhododendron 'Bad Eilsen'|Bad Eilsen rhododendron, Repens hybrid rhododendron|mound|oval|2.8|E|dark||bell|red|4-5|2.5|4|4|slow|brown|pot groundcover toxic z6-8
+Rhododendron 'Buketta'|Buketta rhododendron, Repens hybrid rhododendron|mound|oval|2.8|E|dark||bell|red|4-5|3|3.5|5|slow|brown|pot groundcover toxic z6-8
+Rhododendron 'Burning Love'|Burning Love rhododendron, Repens hybrid rhododendron|mound|oval|2.8|E|dark||bell|red|4-5|3|3.5|5|slow|brown|pot groundcover toxic z6-8
+Rhododendron 'Frühlingszauber'|Frühlingszauber rhododendron, Repens hybrid rhododendron|mound|oval|2.8|E|dark||bell|red|4-5|3|4|5|slow|brown|pot groundcover toxic z6-8
+Rhododendron 'Mannheim'|Mannheim rhododendron, Repens hybrid rhododendron|mound|oval|2.8|E|dark||bell|red|5|3.5|4|6|slow|brown|pot groundcover toxic z6-8
+Rhododendron 'Creeping Jenny'|Creeping Jenny rhododendron, Repens hybrid rhododendron, Jenny rhododendron|sprawl|oval|2.8|E|dark||bell|red|4-5|1.8|4|3|slow|brown|pot groundcover toxic z7-8
+Rhododendron 'Elizabeth Lockhart'|Elizabeth Lockhart rhododendron, Repens hybrid rhododendron|mound|oval|2.8|E|purple||bell|red|4-5|2.5|3|4|slow|brown|pot toxic z7-8
+Rhododendron 'Ruby Hart'|Ruby Hart rhododendron, Repens hybrid rhododendron|mound|oval|2.8|E|dark||bell|red|5|2|2.5|3.5|slow|brown|pot toxic z7-8
+Rhododendron 'Jock'|Jock rhododendron, Williamsianum hybrid rhododendron|mound|round|2.5|E|green||bell|rose|4-5|3.5|5|6|slow|brown|pot toxic z6-8
+Rhododendron 'Aprilglocke'|Aprilglocke rhododendron, Williamsianum hybrid rhododendron|mound|round|2.5|E|green||bell|pink|4-5|3.5|4|6|slow|brown|pot toxic z6-8
+Rhododendron 'Oudijk's Sensation'|Oudijk's Sensation rhododendron, Williamsianum hybrid rhododendron|mound|round|2.5|E|green||bell|pink|4-5|4|5|6.5|slow|brown|pot toxic z6-8
+Rhododendron 'Brocade'|Brocade rhododendron, Williamsianum hybrid rhododendron|mound|round|2.5|E|green||bell|pink|4-5|5|5.5|8|slow|brown|screen toxic z7-8
+Rhododendron 'Pink Pebble'|Pink Pebble rhododendron, Williamsianum hybrid rhododendron|mound|round|2.5|E|green||bell|pink|4-5|4|4.5|6|slow|brown|screen toxic z7-8
+Rhododendron 'Halcyone'|Halcyone rhododendron, Williamsianum hybrid rhododendron|mound|round|2.5|E|green||cup|pink|5|5|5.5|8|slow|brown|screen toxic z7-8
+Rhododendron 'Lionel's Triumph'|Lionel's Triumph rhododendron, large-leaved rhododendron|open|lance|8|E|dark||ball|yellow|4-5|9|8|16|slow|brown|screen toxic z8-9
+Rhododendron 'Colonel Rogers'|Colonel Rogers rhododendron, large-leaved rhododendron|open|lance|9|E|dark||ball|lavender|3-4|11|9|18|slow|brown|screen toxic z8-9
+Rhododendron 'Cornish Cross'|Cornish Cross rhododendron, large-leaved rhododendron|open|lance|7|E|dark||trumpet|pink|4-5|11|8|20|slow|brown|screen toxic z8-9
+Rhododendron 'Luscombei'|Luscombei rhododendron, large-leaved rhododendron|open|lance|6|E|dark||trumpet|pink|4-5|10|10|20|slow|brown|screen toxic z7-8
+Rhododendron 'Diane'|Diane rhododendron, large-leaved rhododendron|open|lance|5|E|dark||ball|cream|4|6.5|6|11|slow|brown|screen toxic z7-8
+Rhododendron 'Damaris'|Damaris rhododendron, large-leaved rhododendron|open|lance|4.5|E|dark||bell|yellow|4-5|6|5.5|10|slow|brown|screen toxic z7-8
+Rhododendron 'Logan Damaris'|Logan Damaris rhododendron, large-leaved rhododendron|open|lance|4.5|E|dark||bell|yellow|4-5|6|5.5|10|slow|brown|screen toxic z7-8
+Rhododendron 'Ightham Yellow'|Ightham Yellow rhododendron, large-leaved rhododendron|open|lance|5|E|dark||ball|yellow|4-5|6|5.5|10|slow|brown|screen toxic z7-8
+Rhododendron 'Cornish Red'|Cornish Red rhododendron, arboreum hybrid rhododendron, Smithii rhododendron|multi|lance|6|E|dark||ball|red|4|14|13|28|slow|brown|screen toxic z7-9
+Rhododendron 'Gill's Crimson'|Gill's Crimson rhododendron, arboreum hybrid rhododendron|multi|lance|6|E|dark||ball|crimson|2-3|10|9|18|slow|brown|screen toxic z8-9
+Rhododendron 'Shilsonii'|Shilsonii rhododendron, arboreum hybrid rhododendron|multi|lance|6|E|dark||ball|red|3-4|10|9|20|slow|brown|screen toxic z8-9
+Rhododendron 'Queen Wilhelmina'|Queen Wilhelmina rhododendron, arboreum hybrid rhododendron|multi|lance|6|E|dark||ball|red|3-4|8|7|15|slow|brown|screen toxic z8-9
+Rhododendron 'Nobleanum Album'|Nobleanum Album rhododendron, arboreum hybrid rhododendron|multi|lance|6|E|dark||ball|white|1-3|8|8|14|slow|brown|screen toxic z6-8
+Rhododendron 'J.G. Millais'|J.G. Millais rhododendron, arboreum hybrid rhododendron|multi|lance|6|E|dark||ball|crimson|3-4|10|9|18|slow|brown|screen toxic z7-9
+Rhododendron 'Alison Johnstone'|Alison Johnstone rhododendron, cinnabarinum hybrid rhododendron|upright|oval|2.8|E|dark||bell|apricot|4-5|5.5|5|9|medium|brown|screen toxic z7-8
+Rhododendron 'Trewithen Orange'|Trewithen Orange rhododendron, cinnabarinum hybrid rhododendron|upright|oval|2.8|E|dark||bell|orange|4-5|6|5|10|medium|brown|screen toxic z8-9
+Rhododendron 'Conroy'|Conroy rhododendron, cinnabarinum hybrid rhododendron|upright|oval|2.8|E|dark||bell|orange|4-5|6|5|10|medium|brown|screen toxic z8-9
+Rhododendron 'Biskra'|Biskra rhododendron, cinnabarinum hybrid rhododendron|upright|oval|2.8|E|dark||bell|orange|4-5|7|5|13|medium|brown|screen toxic z8-9
+Rhododendron 'Royal Flush'|Royal Flush rhododendron, cinnabarinum hybrid rhododendron|upright|oval|2.8|E|dark||bell|pink|5|7|5|13|medium|brown|screen toxic z8-9
+Rhododendron 'Lady Berry'|Lady Berry rhododendron, cinnabarinum hybrid rhododendron|upright|oval|2.8|E|dark||bell|rose|5|8|5|14|medium|brown|screen toxic z8-9
+Rhododendron 'Rosy Bell'|Rosy Bell rhododendron, cinnabarinum hybrid rhododendron|upright|oval|2.8|E|dark||bell|pink|4-5|5|5|8|medium|brown|screen toxic z8-9
+Rhododendron 'Cinnkeys'|Cinnkeys rhododendron, cinnabarinum hybrid rhododendron, keysii hybrid rhododendron|upright|oval|2.8|E|dark||bell|red|4-5|5|4|8|medium|brown|screen toxic z8-9
+Rhododendron 'Tessa Roza'|Tessa Roza rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|rose|3|4.5|4.5|7|medium|brown|screen toxic z7-8
+Rhododendron 'Tessa Bianca'|Tessa Bianca rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|white|3|4.5|4.5|7|medium|brown|screen toxic z7-8
+Rhododendron 'Racil'|Racil rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|pink|3-4|4|4|6.5|medium|brown|screen toxic z6-8
+Rhododendron 'Quaver'|Quaver rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|yellow|3-4|3|3|4.5|medium|brown|screen toxic z7-8
+Rhododendron 'Bo-peep'|Bo-peep rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|yellow|3-4|4|3|6|medium|brown|screen toxic z7-8
+Rhododendron 'Saint Breward'|Saint Breward rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|violet|4|5|5|8|medium|brown|screen toxic z7-8
+Rhododendron 'Night Editor'|Night Editor rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|purple|4|4|4|7|medium|brown|screen toxic z7-8
+Rhododendron 'Russautinii'|Russautinii rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|lavender|4-5|5|5|8|medium|brown|screen toxic z7-8
+Rhododendron 'Bluette'|Bluette rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|lavender|4|3|3|5|medium|brown|pot toxic z6-8
+Rhododendron 'Lavendula'|Lavendula rhododendron, small-leaved rhododendron|bush|oval|1.8|E|dark||trumpet|lavender|5|3|3|4.5|medium|brown|pot toxic z6-8
+Rhododendron 'Crane'|Crane rhododendron, dwarf rhododendron, Glendoick bird rhododendron|mound|oval|1|E|dark||trumpet|cream|4|2.2|2.5|3.5|slow|brown|pot toxic z6-8
+Rhododendron 'Quail'|Quail rhododendron, dwarf rhododendron, Glendoick bird rhododendron|mound|oval|1|E|dark||trumpet|rose|4-5|1.8|2|3|slow|brown|pot toxic z6-8
+Rhododendron 'Plover'|Plover rhododendron, dwarf rhododendron, Glendoick bird rhododendron|mound|oval|1|E|dark||trumpet|pink|4|2|2|3|slow|brown|pot indoor toxic z8-9
+Rhododendron 'Tinkerbird'|Tinkerbird rhododendron, dwarf rhododendron, Glendoick bird rhododendron|mound|oval|1|E|dark||trumpet|cream|5|2.5|2.5|3.5|slow|brown|pot indoor toxic z8-9
+Rhododendron 'Tree Creeper'|Tree Creeper rhododendron, dwarf rhododendron, Glendoick bird rhododendron|mound|oval|1|E|dark||trumpet|pink|4-5|1.2|1.5|2|slow|brown|pot toxic z6-8
+Rhododendron 'Wee Bee'|Wee Bee rhododendron, dwarf rhododendron|mound|oval|1|E|dark||trumpet|pink|4|1|1.5|1.8|slow|brown|pot toxic z6-8
+Rhododendron 'Too Bee'|Too Bee rhododendron, dwarf rhododendron|mound|oval|1|E|dark||trumpet|pink|4|1|1.5|1.8|slow|brown|pot toxic z6-8
+Rhododendron 'Sarled'|Sarled rhododendron, dwarf rhododendron|mound|oval|0.6|E|dark||ball|white|5|1.5|1.5|2.5|slow|brown|pot toxic z6-8
+Rhododendron 'Everred'|Everred rhododendron, dwarf rhododendron|mound|oval|1|E|purple||bell|red|4|1.8|2|3|slow|brown|pot toxic z7-8
+Rhododendron 'Atalanta'|Atalanta azalea, Japanese azalea|mound|oval|1.3|E|green||trumpet|lavender|5|3.5|3.5|5.5|medium|brown|hedge pot toxic z6-8
+Rhododendron 'Jeanette'|Jeanette azalea, Japanese azalea|mound|oval|1.3|E|green||trumpet|pink|5|4|4|6|medium|brown|hedge pot toxic z6-8
+Rhododendron 'Zampa'|Zampa azalea, Japanese azalea|mound|oval|1.3|E|green||trumpet|orange|5|3.5|3.5|5.5|medium|brown|hedge pot toxic z6-8
+Rhododendron 'Christina'|Christina azalea, Japanese azalea|mound|oval|1.3|E|green||trumpet|red|5|2.5|3|4|medium|brown|hedge pot toxic z6-8
+Rhododendron 'Karens'|Karens azalea, Japanese azalea|mound|oval|1.3|E|green||trumpet|lavender|5|4|4.5|6|medium|brown|hedge pot toxic z5-8
+Rhododendron 'Hino White'|Hino White azalea, Japanese azalea|mound|oval|1.3|E|green||trumpet|white|5|3|3.5|5|medium|brown|hedge pot toxic z6-8
+Rhododendron 'Aioi'|Aioi azalea, Kurume azalea, Fairy Queen azalea|mound|oval|1|E|green||trumpet|pink|4-5|3|3.5|5|slow|brown|hedge pot toxic z7-9
+Rhododendron 'Suetsumu'|Suetsumu azalea, Kurume azalea, Flame azalea of Kurume|mound|oval|1|E|green||trumpet|crimson|4-5|3|3.5|5|slow|brown|hedge pot toxic z7-9
+Rhododendron 'Shin-utena'|Shin-utena azalea, Kurume azalea, Santoi azalea|mound|oval|1|E|green||trumpet|pink|4-5|3|3.5|5|slow|brown|hedge pot toxic z7-9
+Rhododendron 'Omoine'|Omoine azalea, Kurume azalea, Dame Lavender azalea|mound|oval|1|E|green||trumpet|lavender|4-5|3|3.5|5|slow|brown|hedge pot toxic z7-9
+Rhododendron 'Kasane-kagaribi'|Kasane-kagaribi azalea, Kurume azalea, Rosita azalea|mound|oval|1|E|green||trumpet|red|4-5|3|3.5|5|slow|brown|hedge pot toxic z7-9
+Rhododendron 'Hana-asobi'|Hana-asobi azalea, Kurume azalea, Sultan azalea|mound|oval|1|E|green||trumpet|rose|4-5|3|3.5|5|slow|brown|hedge pot toxic z7-9
+Rhododendron 'Bengal Fire'|Bengal Fire azalea, Oldhamii hybrid azalea|bush|oval|2|E|green||trumpet|orange|4-5|5|5|8|medium|brown|hedge screen toxic z8-9
+Rhododendron 'Eddy'|Eddy azalea, Oldhamii hybrid azalea|bush|oval|2|E|green||trumpet|red|4-5|5|5|8|medium|brown|hedge screen toxic z8-9
+Rhododendron 'Pride of Dorking'|Pride of Dorking azalea, Oldhamii hybrid azalea|bush|oval|2|E|green||trumpet|red|4-5|3.5|4|6|medium|brown|hedge screen toxic z8-9
+Rhododendron 'George Franc'|George Franc azalea, Southern Indica azalea|bush|oval|2|E|green||trumpet|pink|3-4|5|5|8|fast|brown|hedge screen toxic z8-10
+Rhododendron 'Violacea Rubra'|Violacea Rubra azalea, Southern Indica azalea|bush|oval|2|E|green||trumpet|purple|3-4|5|5|8|fast|brown|hedge screen toxic z8-10
+Rhododendron 'Gulf Pride'|Gulf Pride azalea, Southern Indica azalea|bush|oval|2|E|green||trumpet|lavender|3-4|5|5|8|fast|brown|hedge screen toxic z8-10
+Rhododendron 'Vittata'|Vittata azalea, Southern Indica azalea, Vittata Fortunei azalea|bush|oval|2|E|green||trumpet|white|3-4|5|5|8|fast|brown|hedge screen toxic z8-10
+Rhododendron 'Glamour'|Glamour azalea, Glenn Dale azalea|bush|oval|1.5|E|dark||trumpet|rose|4-5|4|4.5|6.5|medium|brown|hedge screen toxic z7-9
+Rhododendron 'Sterling'|Sterling azalea, Glenn Dale azalea|bush|oval|1.5|E|dark||trumpet|pink|4-5|4|4|6|medium|brown|hedge screen toxic z7-9
+Rhododendron 'Dorothy Rees'|Dorothy Rees azalea, Robin Hill azalea|mound|oval|1.4|E|green||trumpet|white|5-6|2.5|3.5|4|slow|brown|hedge pot toxic z6-8
+Rhododendron 'Peg Hugger'|Peg Hugger azalea, Robin Hill azalea|mound|oval|1.4|E|green||trumpet|pink|5-6|2.5|3.5|4|slow|brown|hedge pot toxic z6-8
+Rhododendron 'Talbot'|Talbot azalea, Robin Hill azalea|mound|oval|1.4|E|green||trumpet|pink|5-6|2.5|3.5|4|slow|brown|hedge pot toxic z6-8
+Rhododendron 'White Hart'|White Hart azalea, Robin Hill azalea|mound|oval|1.4|E|green||trumpet|white|5-6|2.5|3|4|slow|brown|hedge pot toxic z6-8
+Rhododendron 'Madame Van der Cruyssen'|Madame Van der Cruyssen azalea, florist's azalea, Belgian Indica azalea|mound|oval|1.5|E|dark||rose|rose|12-4|2|2.2|4|slow|brown|pot indoor toxic z9-10
+Rhododendron 'Easter Parade'|Easter Parade azalea, florist's azalea, Belgian Indica azalea|mound|oval|1.5|E|dark||rose|pink|12-4|2|2|4|slow|brown|pot indoor toxic z9-10
+Camellia japonica 'Mrs. Bertha A. Harms'|Mrs. Bertha A. Harms camellia, Mrs. Bertha A. Harms Japanese camellia|upright|oval|3.5|E|dark||rose|white|1-3|7|5.5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Kona'|Kona camellia, Kona Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|6|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Ragland Supreme'|Ragland Supreme camellia, Ragland Supreme Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Elizabeth Weaver'|Elizabeth Weaver camellia, Elizabeth Weaver Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5.5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Fred Sander'|Fred Sander camellia, Fred Sander Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|6|4.5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Little Babe'|Little Babe camellia, Little Babe Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|5|3.5|8|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Little Bit'|Little Bit camellia, Little Bit Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|5.5|4|9|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Little Slam'|Little Slam camellia, Little Slam Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|5.5|3.5|9.5|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Moonlight Bay'|Moonlight Bay camellia, Moonlight Bay Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Ecclefield'|Ecclefield camellia, Ecclefield Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|7|5.5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Eleanor Hagood'|Eleanor Hagood camellia, Eleanor Hagood Japanese camellia|upright|oval|3.5|E|dark||rose|pink|3-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Eleanor Martin Supreme'|Eleanor Martin Supreme camellia, Eleanor Martin Supreme Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|8|6|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Showtime'|Showtime camellia, Showtime Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|8|6|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Snowman'|Snowman camellia, Snowman Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|8|6|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Tomorrow'|Tomorrow camellia, Tomorrow Japanese camellia|upright|oval|3.5|E|dark||rose|red|1-3|7|6|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Tomorrow Park Hill'|Tomorrow Park Hill camellia, Tomorrow Park Hill Japanese camellia|upright|oval|3.5|E|dark||rose|pink|1-3|7|6|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Tomorrow's Dawn'|Tomorrow's Dawn camellia, Tomorrow's Dawn Japanese camellia|upright|oval|3.5|E|dark||rose|pink|1-3|7|6|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Valtevareda'|Valtevareda camellia, Valtevareda Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Victory White'|Victory White camellia, Victory White Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Wilamina'|Wilamina camellia, Wilamina Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|5.5|4|9|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'William Bartlett'|William Bartlett camellia, William Bartlett Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|6|4.5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Incarnata'|Incarnata camellia, Incarnata Japanese camellia, Lady Hume's Blush camellia|upright|oval|3.5|E|dark||rose|cream|2-4|6|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Anemoniflora'|Anemoniflora camellia, Anemoniflora Japanese camellia, Waratah camellia|upright|oval|3.5|E|dark||rose|red|2-4|7|5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Benidaikagura'|Benidaikagura camellia, Benidaikagura Japanese camellia|upright|oval|3.5|E|dark||rose|red|11-2|6|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Coronation'|Coronation camellia, Coronation Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|8|7|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Covina'|Covina camellia, Covina Japanese camellia|upright|oval|3.5|E|dark||rose|rose|2-4|6.5|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Devonia'|Devonia camellia, Devonia Japanese camellia|upright|oval|3.5|E|dark||cup|white|2-4|7|4.5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Duchesse Decazes'|Duchesse Decazes camellia, Duchesse Decazes Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Eximia'|Eximia camellia, Eximia Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Grape Soda'|Grape Soda camellia, Grape Soda Japanese camellia|upright|oval|3.5|E|dark||rose|magenta|2-4|6|4.5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Hawaii'|Hawaii camellia, Hawaii Japanese camellia|arch|oval|3.5|E|dark||rose|pink|2-4|6|6|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Henry Turnbull'|Henry Turnbull camellia, Henry Turnbull Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|7|5.5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'In the Pink'|In the Pink camellia, In the Pink Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|6.5|4.5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Jean Clere'|Jean Clere camellia, Jean Clere Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Kewpie Doll'|Kewpie Doll camellia, Kewpie Doll Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|6|5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Kimberley'|Kimberley camellia, Kimberley Japanese camellia|upright|oval|3.5|E|dark||cup|red|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'La Pace Rubra'|La Pace Rubra camellia, La Pace Rubra Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|8|6|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Latifolia'|Latifolia camellia, Latifolia Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|8|7|15|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Marguérite Gouillon'|Marguérite Gouillon camellia, Marguérite Gouillon Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Mars'|Mars camellia, Mars Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|7|6|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Matterhorn'|Matterhorn camellia, Matterhorn Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Maui'|Maui camellia, Maui Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Peach Blossom'|Peach Blossom camellia, Peach Blossom Japanese camellia, Fleur de Pêcher camellia|upright|oval|3.5|E|dark||rose|pink|2-4|6|5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Pensacola Red'|Pensacola Red camellia, Pensacola Red Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|6|5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Pink Pagoda'|Pink Pagoda camellia, Pink Pagoda Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Princess Baciocchi'|Princess Baciocchi camellia, Princess Baciocchi Japanese camellia|upright|oval|3.5|E|dark||rose|crimson|2-4|7|5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Reigyoku'|Reigyoku camellia, Reigyoku Japanese camellia|upright|oval|3.5|E|striped||cup|red|2-4|6|5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Spencer's Pink'|Spencer's Pink camellia, Spencer's Pink Japanese camellia|upright|oval|3.5|E|dark||cup|pink|10-1|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Sylva'|Sylva camellia, Sylva Japanese camellia|upright|oval|3.5|E|dark||cup|red|2-4|7|5.5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Vittorio Emanuele II'|Vittorio Emanuele II camellia, Vittorio Emanuele II Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'White Swan'|White Swan camellia, White Swan Japanese camellia|upright|oval|3.5|E|dark||cup|white|2-4|7|5.5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Just Sue'|Just Sue camellia, Just Sue Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Cherries Jubilee'|Cherries Jubilee camellia, Cherries Jubilee Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|6|5|11|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Adelina Patti'|Adelina Patti camellia, Adelina Patti Japanese camellia|upright|oval|3.5|E|dark||cup|pink|2-4|6|4.5|10|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Elizabeth Boardman'|Elizabeth Boardman camellia, Elizabeth Boardman Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Triumphans'|Triumphans camellia, Triumphans Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|7|5.5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Emperor of Russia'|Emperor of Russia camellia, Emperor of Russia Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|6.5|5.5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Pink Clouds'|Pink Clouds camellia, Pink Clouds Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Joy Kendrick'|Joy Kendrick camellia, Joy Kendrick Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Gus Menard'|Gus Menard camellia, Gus Menard Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Dixie Knight'|Dixie Knight camellia, Dixie Knight Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|8|5.5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Conrad Hilton'|Conrad Hilton camellia, Conrad Hilton Japanese camellia|upright|oval|3.5|E|dark||rose|white|2-4|7|5.5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Carnival Queen'|Carnival Queen camellia, Carnival Queen Japanese camellia|upright|oval|3.5|E|dark||rose|pink|2-4|7|5|12|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Cardinal's Cap'|Cardinal's Cap camellia, Cardinal's Cap Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|7|5.5|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Blaze of Glory'|Blaze of Glory camellia, Blaze of Glory Japanese camellia|upright|oval|3.5|E|dark||rose|red|2-4|7|6|13|slow|grey|hedge screen pot cutflower z7-9
+Camellia japonica 'Arajishi'|Arajishi camellia, Arajishi Japanese camellia, Beni-arajishi camellia|upright|oval|3.5|E|dark||rose|red|11-2|8|5|14|slow|grey|hedge screen pot cutflower z7-9
+Camellia sasanqua 'Mikuni-ko'|Mikuni-ko camellia, Mikuni-ko sasanqua camellia|upright|oval|2|E|dark||cup|pink|10-12|8|5.5|13|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Paradise Gillian'|Paradise Gillian camellia, Paradise Gillian sasanqua camellia|upright|oval|2|E|dark||rose|rose|10-12|7|5|10|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Paradise Glow'|Paradise Glow camellia, Paradise Glow sasanqua camellia|upright|oval|2|E|dark||rose|pink|10-12|7|5|10|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Paradise Audrey'|Paradise Audrey camellia, Paradise Audrey sasanqua camellia|upright|oval|2|E|dark||rose|white|10-12|7|5|10|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Paradise Sayaka'|Paradise Sayaka camellia, Paradise Sayaka sasanqua camellia|upright|oval|2|E|dark||rose|pink|10-12|7|5|10|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Gay Sue'|Gay Sue camellia, Gay Sue sasanqua camellia|upright|oval|2|E|dark||rose|white|10-12|6.5|5|11|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Versicolor'|Versicolor camellia, Versicolor sasanqua camellia|upright|oval|2|E|dark||cup|white|10-12|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Agnes O. Solomon'|Agnes O. Solomon camellia, Agnes O. Solomon sasanqua camellia|upright|oval|2|E|dark||rose|pink|10-12|7|6|12|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Tag Along'|Tag Along camellia, Tag Along sasanqua camellia|upright|oval|2|E|dark||cup|white|10-12|8|6|14|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'William Lanier Hunt'|William Lanier Hunt camellia, William Lanier Hunt sasanqua camellia|upright|oval|2|E|dark||rose|purple|10-12|7|5.5|12|medium|grey|hedge screen pot z7-9
+Camellia sasanqua 'Stars 'n' Stripes'|Stars 'n' Stripes camellia, Stars 'n' Stripes sasanqua camellia|upright|oval|2|E|dark||cup|white|10-12|7|5|11|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Ballet in Pink'|Ballet in Pink camellia, Ballet in Pink williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Blue Bird'|Blue Bird camellia, Blue Bird williamsii camellia|upright|oval|3|E|dark||rose|lavender|2-5|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Bridal Gown'|Bridal Gown camellia, Bridal Gown williamsii camellia|upright|oval|3|E|dark||rose|white|2-5|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Charles Colbert'|Charles Colbert camellia, Charles Colbert williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Hari Withers'|Hari Withers camellia, Hari Withers williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Jubilation'|Jubilation camellia, Jubilation williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|8|5.5|14|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Lucky Star'|Lucky Star camellia, Lucky Star williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|6.5|4.5|11|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Perquisite'|Perquisite camellia, Perquisite williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|8|4.5|13|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Simon Bolitho'|Simon Bolitho camellia, Simon Bolitho williamsii camellia|upright|oval|3|E|dark||cup|pink|2-5|8|5.5|13|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Carolyn Williams'|Carolyn Williams camellia, Carolyn Williams williamsii camellia|upright|oval|3|E|dark||cup|pink|2-5|8|5.5|13|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Mimosa Jury'|Mimosa Jury camellia, Mimosa Jury williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|4.5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Rose Bouquet'|Rose Bouquet camellia, Rose Bouquet williamsii camellia|upright|oval|3|E|dark||rose|rose|2-5|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'South Seas'|South Seas camellia, South Seas williamsii camellia|upright|oval|3|E|dark||rose|white|2-5|8|5.5|13|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Shimna'|Shimna camellia, Shimna williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Jill Totty'|Jill Totty camellia, Jill Totty williamsii camellia|upright|oval|3|E|dark||rose|pink|2-5|8|5.5|13|medium|grey|hedge screen pot z7-9
+Camellia × williamsii 'Celebration'|Celebration camellia, Celebration williamsii camellia|upright|oval|3|E|dark||cup|pink|2-5|8|6|14|medium|grey|hedge screen pot z7-9
+Camellia 'Winter's Fancy'|Winter's Fancy camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|pink|10-12|7|5|11|medium|grey|hedge screen pot z6-9
+Camellia 'Winter's Fire'|Winter's Fire camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|rose|10-12|5|5|9|medium|grey|hedge screen pot z6-9
+Camellia 'Winter's Red Rider'|Winter's Red Rider camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|red|10-12|6|5|10|medium|grey|hedge screen pot z6-9
+Camellia 'Autumn Spirit'|Autumn Spirit camellia, hybrid camellia|upright|oval|2|E|dark||rose|rose|10-11|5|4|8|medium|grey|hedge screen pot z6-9
+Camellia 'Autumn Sentinel'|Autumn Sentinel camellia, hybrid camellia|column|oval|2|E|dark||rose|pink|10-12|8|3.5|12|medium|grey|hedge screen pot z7-9
+Camellia 'First Flush'|First Flush camellia, hybrid camellia|upright|oval|2|E|dark||cup|pink|1-3|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia 'Christmas Daffodil'|Christmas Daffodil camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|white|12-3|5|4.5|9|medium|grey|hedge screen pot z7-9
+Camellia 'Scented Sun'|Scented Sun camellia, hybrid camellia, scented camellia|upright|oval|2.8|E|dark||rose|white|2-4|8|5|13|medium|grey|hedge screen pot z7-9
+Camellia 'Ack-Scent'|Ack-Scent camellia, hybrid camellia, scented camellia|upright|oval|2.8|E|dark||rose|pink|2-4|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia 'Fragrant Joy'|Fragrant Joy camellia, hybrid camellia, scented camellia|upright|oval|2|E|dark||rose|lavender|2-4|5|4|8|medium|grey|hedge screen pot z7-9
+Camellia 'Yume'|Yume camellia, hybrid camellia|upright|oval|2|E|dark||cup|pink|11-1|6|4.5|10|medium|grey|hedge screen pot z7-9
+Camellia 'Tristrem Carlyon'|Tristrem Carlyon camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|rose|1-3|8|5|13|medium|grey|hedge screen pot z7-9
+Camellia 'Contemplation'|Contemplation camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|lavender|2-4|7|5|12|medium|grey|hedge screen pot z7-9
+Camellia 'Sprite'|Sprite camellia, hybrid camellia|upright|oval|2|E|dark||rose|pink|2-4|5|4|9|medium|grey|hedge screen pot z7-9
+Camellia 'Coral Delight'|Coral Delight camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|pink|2-4|5|4|9|medium|grey|hedge screen pot z7-9
+Camellia 'Pink Dahlia'|Pink Dahlia camellia, hybrid camellia|upright|oval|2.8|E|dark||rose|pink|2-4|6|5|11|medium|grey|hedge screen pot z7-9
+Camellia 'Dream Girl'|Dream Girl camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|pink|11-2|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia 'Satan's Robe'|Satan's Robe camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|red|2-4|8|6|15|medium|grey|hedge screen pot z8-10
+Camellia 'Red Crystal'|Red Crystal camellia, reticulata hybrid camellia|open|oval|4|E|dark||cup|red|2-4|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia 'Dr. Emil Carroll'|Dr. Emil Carroll camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|red|2-4|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia 'Ray Gentry'|Ray Gentry camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|red|2-4|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia 'Linda Carol'|Linda Carol camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|pink|2-4|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia 'Larry Piet'|Larry Piet camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|red|2-4|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia 'Curtain Call'|Curtain Call camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|pink|2-4|9|7|16|medium|grey|hedge screen pot z8-10
+Camellia 'Emma Gaeta'|Emma Gaeta camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|rose|2-4|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia 'Arcadia'|Arcadia camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|pink|2-4|9|7|15|medium|grey|hedge screen pot z8-10
+Camellia 'Interval'|Interval camellia, reticulata hybrid camellia|open|oval|4|E|dark||rose|pink|2-4|8|6|14|medium|grey|hedge screen pot z8-10
+Camellia reticulata 'Mary Williams'|Mary Williams camellia, Mary Williams reticulata camellia|open|oval|4|E|dark||cup|rose|2-4|9|7|18|medium|grey|screen pot z8-10
+Camellia reticulata 'Trewithen Pink'|Trewithen Pink camellia, Trewithen Pink reticulata camellia|open|oval|4|E|dark||cup|pink|2-4|9|7|18|medium|grey|screen pot z8-10
+Kalmia latifolia 'Olympic Wedding'|Olympic Wedding mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Sharon Rose'|Sharon Rose mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4|4|6.5|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Forever Red'|Forever Red mountain laurel|bush|oval|3.3|E|dark||ball|red|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Buttonwood'|Buttonwood mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Dexter Pink'|Dexter Pink mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Emerald Sheen'|Emerald Sheen mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Fuscata'|Fuscata mountain laurel, banded mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4.5|4.5|9|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Hoffman's Pink'|Hoffman's Pink mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Myrtifolia'|Myrtifolia mountain laurel, dwarf mountain laurel, Minor|mound|oval|1.3|E|dark||ball|pink|5-6|2.5|2.5|4.5|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Polypetala'|Polypetala mountain laurel, feather-petal mountain laurel|bush|oval|3.3|E|dark||star|pink|5-6|4.5|4.5|9|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Shalom'|Shalom mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Sunset'|Sunset mountain laurel|bush|oval|3.3|E|dark||ball|red|5-6|3.5|4|6|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Pequot'|Pequot mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'White Mountain'|White Mountain mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4.5|4.5|8|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Corona'|Corona mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Ginkona'|Ginkona mountain laurel|bush|oval|3.3|E|dark||ball|pink|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
+Kalmia latifolia 'Eskimo'|Eskimo mountain laurel|bush|oval|3.3|E|dark||ball|white|5-6|4|4|7|slow|brown|hedge screen toxic z4-9
+Ilex × altaclerensis 'Jermyns'|Jermyns holly, Highclere holly|pyramid|oval|3.2|E|dark||star|white|5|13|9|25|medium|grey|hedge screen toxic z7-9
+Ilex × altaclerensis 'N.F. Barnes'|N.F. Barnes holly, Highclere holly|pyramid|oval|3.2|E|dark||star|white|5|12|8|24|medium|grey|hedge screen toxic z7-9
+Ilex crenata 'Twiggy'|Twiggy Japanese holly|mound|oval|0.8|E|dark|||||2.5|2.5|4.5|slow|grey|hedge pot toxic native-as z6-8
+Ilex crenata 'Buerkii'|Buerkii Japanese holly|mound|oval|0.8|E|dark|||||5|4|8|slow|grey|hedge pot toxic native-as z6-8
+Ilex crenata 'Kingsville Green Cushion'|Kingsville Green Cushion Japanese holly|cushion|oval|0.4|E|dark|||||0.8|2|1.5|slow|grey|hedge pot toxic native-as z6-8
+Buxus sempervirens 'Joy'|Joy boxwood, Joy box|mound|oval|0.8|E|dark|||||2.5|3|4|slow|pale|hedge pot toxic native-eu z6-8
+Buxus sempervirens 'Northland'|Northland boxwood, Northland box|mound|oval|0.8|E|dark|||||4|4.5|6.5|slow|pale|hedge pot toxic native-eu z5-8
+Buxus sempervirens 'Nish'|Nish boxwood, Nish box|mound|oval|0.8|E|dark|||||4|4|6.5|slow|pale|hedge pot toxic native-eu z5-8
+Buxus sempervirens 'Pier Cove'|Pier Cove boxwood, Pier Cove box|mound|oval|0.8|E|dark|||||3|3|5|slow|pale|hedge pot toxic native-eu z5-8
+Buxus sempervirens 'Abilene'|Abilene boxwood, Abilene box|mound|oval|0.8|E|dark|||||2.5|3.5|4.5|slow|pale|hedge pot toxic native-eu z6-8
+Buxus sempervirens 'Jensen'|Jensen boxwood, Jensen box|mound|oval|0.8|E|dark|||||2|2.5|4|slow|pale|hedge pot toxic native-eu z6-8
+Buxus sempervirens 'Krossi-livonia'|Krossi-livonia boxwood, Krossi-livonia box|mound|oval|0.8|E|dark|||||3.5|3.5|6|slow|pale|hedge pot toxic native-eu z5-8
+Buxus sempervirens 'Woodland'|Woodland boxwood, Woodland box|mound|oval|0.8|E|dark|||||3|4|5|slow|pale|hedge pot toxic native-eu z6-8
+Buxus sempervirens 'Varifolia'|Varifolia boxwood, Varifolia box|upright|oval|0.8|E|dark|||||5|4|8|slow|pale|hedge pot toxic native-eu z6-8
+Buxus microphylla 'Grejade'|Grejade boxwood, Baby Jade boxwood|mound|oval|0.7|E|green|||||2.5|3|3.5|slow|pale|hedge pot toxic native-as z5-9
+Berberis aquifolium 'Maqu'|Maqu mahonia, Maqu Oregon grape, Mahonia aquifolium Maqu|bush|pinnate|8|E|dark||ball|yellow|3-5|3|2.5|4|slow|brown|hedge groundcover toxic native-na z5-8
+Berberis eurybracteata 'Indianola Silver'|Indianola Silver mahonia, Mahonia Indianola Silver|upright|pinnate|12|E|silver||spike|yellow|10-12|3.5|3.5|5.5|slow|brown|pot toxic native-as z7-9
+Nandina domestica 'Senbazuru'|Senbazuru nandina, thread-leaf nandina, heavenly bamboo|mound|cut|8|E|green|||||1.5|1.5|2.2|slow|brown|pot native-as z7-10
+Euonymus japonicus 'Mediopictus'|Mediopictus euonymus, Mediopictus Japanese spindle|bush|oval|1.8|E|striped|||||6|4.5|10|medium|green|hedge screen pot toxic native-as z7-9
+Euonymus japonicus 'Happiness'|Happiness euonymus, Happiness Japanese spindle|mound|oval|1|E|dark|||||2|2|3.5|medium|green|hedge screen pot toxic native-as z7-9
+Euonymus japonicus 'White Spire'|White Spire euonymus, White Spire Japanese spindle|column|oval|0.9|E|variegated|||||3|1.3|5|medium|green|hedge screen pot toxic native-as z7-9
+Euonymus fortunei 'Sparkle 'n' Gold'|Sparkle 'n' Gold euonymus, Sparkle 'n' Gold wintercreeper|sprawl|oval|1.3|E|striped|||||1.5|3.5|2.5|medium|green|groundcover hedge pot toxic native-as z5-9
+Euonymus fortunei 'White Album'|White Album euonymus, White Album wintercreeper|sprawl|oval|1.3|E|variegated|||||2|3|3|medium|green|groundcover hedge pot toxic native-as z5-9
+Euonymus fortunei 'E.T.'|E.T. euonymus, E.T. wintercreeper|sprawl|oval|1.3|E|variegated|||||2|3|3|medium|green|groundcover hedge pot toxic native-as z5-9
+Euonymus fortunei 'Carrierei'|Carrierei euonymus, Carrierei wintercreeper|bush|oval|2|E|dark|||||5|6|9|medium|green|hedge wall toxic native-as z5-9
+Euonymus fortunei 'Tustin'|Tustin euonymus, Tustin wintercreeper|mat|oval|1|E|dark|||||0.8|4|1.3|medium|green|groundcover toxic native-as z5-9
+Prunus laurocerasus 'Majestic Jade'|Majestic Jade cherry laurel, Majestic Jade laurel|bush|oval|4.5|E|dark||spike|white|4-5|7|6|11|medium|dark|hedge screen toxic z6-9
+Prunus laurocerasus 'Sofia'|Sofia cherry laurel, Sofia laurel|bush|oval|3|E|dark||spike|white|4-5|5|4.5|8|medium|dark|hedge screen toxic z6-9
+Prunus laurocerasus 'Compacta'|Compacta cherry laurel, Compacta laurel|bush|oval|4.5|E|dark||spike|white|4-5|4.5|5|7|medium|dark|hedge screen toxic z6-9
+Osmanthus heterophyllus 'Kaori Hime'|Kaori Hime false holly, Kaori Hime holly osmanthus|mound|holly|0.7|E|dark||ball|white|9-11|2|2|3.5|slow|grey|hedge pot z7-9
+Osmanthus fragrans 'Beni Kin Mokusei'|Beni Kin Mokusei sweet olive, tea olive|bush|oval|4|E|dark||ball|orange|9-11|8|6|14|slow|grey|hedge screen pot z8-10
+Skimmia japonica 'Red Diamonds'|Red Diamonds skimmia, Japanese skimmia|mound|oval|3.2|E|dark||panicle|pink|3-5|2.5|2.5|4|slow|green|pot hedge toxic z6-9
+Skimmia japonica 'Pigmy'|Pigmy skimmia, Japanese skimmia|mound|oval|3.2|E|dark||panicle|white|3-5|1.5|2|2.5|slow|green|pot hedge toxic z6-9
+Gardenia jasminoides 'Michael'|Michael gardenia|bush|oval|3|E|dark||rose|white|5-7|3.5|3|5|medium|grey|hedge pot toxic cutflower z8-10
+Gardenia jasminoides 'Lynn Lowrey'|Lynn Lowrey gardenia|bush|oval|3|E|dark||rose|white|5-7|6|5|9|medium|grey|hedge screen pot toxic cutflower z7-10
+Gardenia jasminoides 'Sweet Tea'|Sweet Tea gardenia, Sweet Tea double gardenia|bush|oval|4|E|dark||rose|white|5-7|4.5|4|7|medium|grey|hedge pot toxic cutflower z8-10
+Gardenia jasminoides 'Swan Queen'|Swan Queen gardenia|bush|oval|3|E|dark||rose|white|5-7|4|4|6|medium|grey|hedge pot toxic cutflower z8-10
+Abelia × grandiflora 'Mindu01'|Sunny Anniversary abelia, Sunny Charms abelia, yellow abelia|mound|oval|1.2|S|dark||bell|yellow|6-10|3.5|3.5|4.5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Wevo2'|Lucky Lots abelia|mound|oval|1.2|S|variegated||bell|white|6-10|2.5|3|3.5|medium|brown|hedge pot z6-9
+Abelia 'Lavender Mist'|Lavender Mist abelia|mound|oval|1.2|S|dark||bell|lavender|6-10|2.8|3.5|4|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Peach Perfection'|Peach Perfection abelia|mound|oval|1.2|S|striped||bell|pink|6-10|3|2.8|4|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Saxon Gold'|Saxon Gold abelia|mound|oval|1.2|S|gold||bell|pink|6-10|2.5|2.5|3.5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Caramel Charm'|Caramel Charm abelia|mound|oval|1.2|S|bronze||bell|white|6-10|3|3|4.5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Brockhill Allgold'|Brockhill Allgold abelia|mound|oval|1.2|S|gold||bell|pink|6-10|3.5|3.5|5|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Gold Spot'|Gold Spot abelia|mound|oval|1.2|S|striped||bell|white|6-10|4|4|6|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Magic Daydream'|Magic Daydream abelia|mound|oval|1.2|S|variegated||bell|white|6-10|2.5|3|4|medium|brown|hedge pot z6-9
+Abelia × grandiflora 'Abhfgold'|Gold Jewel abelia|mound|oval|1.2|S|striped||bell|white|6-10|2.5|3|4|medium|brown|hedge pot z6-9
+Abelia 'Minedward'|Petite Garden abelia, dwarf pink abelia|mound|oval|1.2|S|dark||bell|pink|6-10|2.3|2.5|3.5|medium|brown|hedge pot z6-9
+Escallonia 'Jubilee'|Jubilee escallonia|bush|oval|1|E|dark||panicle|pink|6-9|5|5|7|fast|brown|hedge screen wall z8-9
+Escallonia 'Compacta'|Compacta escallonia|bush|oval|1|E|dark||panicle|rose|6-9|3.5|4|5.5|fast|brown|hedge screen wall z8-9
+Loropetalum chinense var. rubrum 'Kurenai Daiou'|Jazz Hands Bold loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|pink|3-5|5.5|5.5|9|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Plum Gorgeous'|Plum Gorgeous loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|rose|3-5|4|4|6.5|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Purple Daydream'|Purple Daydream loropetalum, purple fringe flower|sprawl|oval|1.8|E|purple||star|pink|3-5|1.5|3.5|2.5|fast|brown|groundcover pot z7-9
+Loropetalum chinense var. rubrum 'Pizazz'|Pizazz loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|pink|3-5|7|6|13|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Cherry Blast'|Cherry Blast loropetalum, purple fringe flower|bush|oval|1.8|E|purple||star|red|3-5|5|5|7.5|fast|brown|hedge screen pot z7-9
+Loropetalum chinense var. rubrum 'Iwai'|Ruby Snow loropetalum, white-flowered purple fringe flower|mound|oval|1.8|E|purple||star|white|3-5|4|5|8|fast|brown|hedge screen pot z7-9
+Loropetalum chinense 'Snow Panda'|Snow Panda loropetalum, white fringe flower|upright|oval|1.8|E|green||star|white|3-4|10|9|15|fast|brown|hedge screen pot z7-9
+Daphne bholua 'Garden House Ghost'|Garden House Ghost Himalayan daphne, winter daphne|upright|lance|2.8|E|dark||ball|white|12-3|6|4|10|medium|brown|pot toxic cutflower z7-9
+Daphne bholua 'Garden House Sentinel'|Garden House Sentinel Himalayan daphne, winter daphne|upright|lance|2.8|E|dark||ball|pink|12-3|7|3|11|medium|brown|pot toxic cutflower z7-9
+Daphne bholua 'Glendoick'|Glendoick Himalayan daphne, winter daphne|upright|lance|2.8|E|dark||ball|pink|12-3|6|4|10|medium|brown|pot toxic cutflower z7-9
+Rhaphiolepis 'Bay Breeze'|Bay Breeze Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|3|4|4.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Pink Lady'|Pink Lady Indian hawthorn|mound|oval|2.3|E|dark||panicle|pink|4-5|5|5.5|7.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Fascination'|Fascination Indian hawthorn|mound|oval|2.3|E|dark||panicle|rose|4-5|4|4|5.5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Dwarf Yedda'|Dwarf Yedda hawthorn|mound|oval|2.3|E|dark||panicle|white|4-5|3|4|5|medium|grey|hedge pot z8-10
+Rhaphiolepis 'Charisma'|Charisma Indian hawthorn|mound|oval|2.3|E|dark||rose|pink|4-5|3.5|4|5|medium|grey|hedge pot z8-10
+Pyracantha 'Orange Charmer'|Orange Charmer pyracantha, Orange Charmer firethorn|bush|lance|1.7|E|dark||flat|white|5-6|8|7|13|fast|brown|hedge screen wall z6-9
+Pyracantha 'Brilliant'|Brilliant pyracantha, Brilliant firethorn|bush|lance|1.7|E|dark||flat|white|5-6|8|8|14|fast|brown|hedge screen wall z6-9
+Pyracantha 'Silver Lining'|Silver Lining pyracantha, Silver Lining firethorn|bush|lance|1.7|E|variegated||flat|white|5-6|4.5|5|7|fast|brown|hedge screen wall z6-9
+Pittosporum tenuifolium 'Victoria'|Victoria pittosporum, kohuhu|upright|oval|1.8|E|variegated||bell|purple|4-5|8|5.5|14|medium|dark|hedge screen cutflower native-au z8-10
+Pittosporum tenuifolium 'Deborah'|Deborah pittosporum, kohuhu|upright|oval|0.9|E|variegated||bell|purple|4-5|6|4|11|medium|dark|hedge screen cutflower native-au z8-10
+Pittosporum tenuifolium 'Pompom'|Pompom pittosporum, kohuhu|mound|oval|1.8|E|light||bell|purple|4-5|3|3|4.5|medium|dark|hedge screen cutflower native-au z8-10
+Cotoneaster dammeri 'Holsteins Resi'|Holsteins Resi cotoneaster, bearberry cotoneaster|mat|oval|0.8|E|dark||star|white|5-6|0.6|5|1|medium|brown|groundcover wall z5-8
+Cotoneaster dammeri 'Frieders Evergreen'|Frieders Evergreen cotoneaster, bearberry cotoneaster|mat|oval|0.8|E|dark||star|white|5-6|0.6|5|1|medium|brown|groundcover wall z5-8
+Pieris japonica 'Stockman'|Stockman pieris, Stockman andromeda, lily of the valley shrub|bush|lance|2.8|E|dark||panicle|white|3-4|6|5|9|slow|brown|hedge pot toxic z5-8
+Viburnum tinus 'Shades of Pink'|Shades of Pink laurustinus|bush|oval|2.6|E|dark||flat|pink|12-4|5|4.5|8|medium|brown|hedge screen z8-10
+Calluna vulgaris 'My Dream'|My Dream heather, ling, Snowball heather, double white heather|mound|needle|0.12|E|green||spike|white|9-11|1.4|1.6|2|slow|brown|groundcover pot cutflower z4-7
+Calluna vulgaris 'Hugh Nicholson'|Hugh Nicholson heather, ling|mound|needle|0.12|E|green||spike|magenta|8-9|1.2|1.6|1.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Kuphaldtii'|Kuphaldtii heather, ling|mat|needle|0.12|E|green||spike|lavender|8-9|0.4|1.5|0.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Mousehole'|Mousehole heather, ling|mat|needle|0.12|E|green||spike|lavender|8-9|0.4|1|0.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Oxshott Common'|Oxshott Common heather, ling|mound|needle|0.12|E|grey||spike|lavender|8-9|1.8|2.2|2.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Punch's Dessert'|Punch's Dessert heather, ling|mound|needle|0.12|E|gold||spike|lavender|8-9|1.1|1.6|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Rosalind'|Rosalind heather, ling|mound|needle|0.12|E|gold||spike|lavender|8-9|1.1|1.6|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Stefanie'|Stefanie heather, ling|mound|needle|0.12|E|green||spike|white|8-10|1.1|1.3|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'White Knight'|White Knight heather, ling|mound|needle|0.12|E|green||spike|white|8-9|1.2|1.5|1.7|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Arabella'|Arabella heather, ling|mound|needle|0.12|E|green||spike|red|8-9|1.1|1.5|1.6|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Larissa'|Larissa heather, ling|mound|needle|0.12|E|green||spike|red|8-10|1|1.2|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Marinka'|Marinka heather, ling|mound|needle|0.12|E|green||spike|red|8-10|1|1.2|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Sunrise'|Sunrise heather, ling|mound|needle|0.12|E|gold||spike|lavender|8-9|1|1.4|1.5|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Tom Thumb'|Tom Thumb heather, ling|mound|needle|0.12|E|green||spike|pink|8-9|0.7|0.8|1|slow|brown|groundcover pot z4-7
+Calluna vulgaris 'Soay'|Soay heather, ling|mound|needle|0.12|E|gold||spike|lavender|8-9|0.6|1|0.9|slow|brown|groundcover pot z4-7
+Erica carnea 'Eva'|Eva winter heath, Eva winter heather|mat|needle|0.25|E|dark||spike|crimson|1-4|0.6|1.3|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'James Backhouse'|James Backhouse winter heath, James Backhouse winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.6|1.5|0.9|slow|brown|groundcover pot z5-7
+Erica carnea 'February Red'|February Red winter heath, February Red winter heather|mat|needle|0.25|E|dark||spike|rose|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Pink Beauty'|Pink Beauty winter heath, Pink Beauty winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Pink Cloud'|Pink Cloud winter heath, Pink Cloud winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Pink Pearl'|Pink Pearl winter heath, Pink Pearl winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.6|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Pirbright Rose'|Pirbright Rose winter heath, Pirbright Rose winter heather|mat|needle|0.25|E|dark||spike|rose|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Spring Cottage Crimson'|Spring Cottage Crimson winter heath, Spring Cottage Crimson winter heather|mat|needle|0.25|E|dark||spike|crimson|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Snow White'|Snow White winter heath, Snow White winter heather|mat|needle|0.25|E|dark||spike|white|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Sneznik'|Sneznik winter heath, Sneznik winter heather|mat|needle|0.25|E|dark||spike|white|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Winter Snow'|Winter Snow winter heath, Winter Snow winter heather|mat|needle|0.25|E|dark||spike|white|12-3|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Whitehall'|Whitehall winter heath, Whitehall winter heather|mat|needle|0.25|E|dark||spike|white|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Winter Rubin'|Winter Rubin winter heath, Winter Rubin winter heather|mat|needle|0.25|E|dark||spike|rose|12-3|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Clare Wilkinson'|Clare Wilkinson winter heath, Clare Wilkinson winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'John Pook'|John Pook winter heath, John Pook winter heather|mat|needle|0.25|E|dark||spike|rose|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Jason Attwater'|Jason Attwater winter heath, Jason Attwater winter heather|mat|needle|0.25|E|dark||spike|magenta|1-4|0.4|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Lesley Sparkes'|Lesley Sparkes winter heath, Lesley Sparkes winter heather|mat|needle|0.25|E|dark||spike|magenta|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Hilletje'|Hilletje winter heath, Hilletje winter heather|mat|needle|0.25|E|gold||spike|pink|1-4|0.5|1.2|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Tybesta Gold'|Tybesta Gold winter heath, Tybesta Gold winter heather|mat|needle|0.25|E|gold||spike|pink|1-4|0.5|1.3|0.7|slow|brown|groundcover pot z5-7
+Erica carnea 'Late Pink'|Late Pink winter heath, Late Pink winter heather|mat|needle|0.25|E|dark||spike|pink|3-5|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Dømmesmoen'|Dømmesmoen winter heath, Dømmesmoen winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Wentwood Red'|Wentwood Red winter heath, Wentwood Red winter heather|mat|needle|0.25|E|dark||spike|magenta|1-4|0.5|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Rosea'|Rosea winter heath, Rosea winter heather|mat|needle|0.25|E|dark||spike|pink|1-4|0.5|1.5|0.8|slow|brown|groundcover pot z5-7
+Erica carnea 'Viking'|Viking winter heath, Viking winter heather|mat|needle|0.25|E|dark||spike|rose|1-4|0.6|1.4|0.8|slow|brown|groundcover pot z5-7
+Erica × darleyensis 'Dunreggan'|Dunreggan Darley Dale heath, Dunreggan winter heather|mound|needle|0.4|E|dark||spike|white|12-4|1.2|2|1.7|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Dunwood Splendour'|Dunwood Splendour Darley Dale heath, Dunwood Splendour winter heather|mound|needle|0.4|E|dark||spike|magenta|12-4|1.2|2.8|1.8|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Goldrush'|Goldrush Darley Dale heath, Goldrush winter heather|mound|needle|0.4|E|gold||spike|pink|12-4|1.2|1.8|1.6|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Ljubitsa'|Ljubitsa Darley Dale heath, Ljubitsa winter heather|mound|needle|0.4|E|dark||spike|white|12-4|1|1.6|1.5|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Pink Perfection'|Pink Perfection Darley Dale heath, Pink Perfection winter heather|mound|needle|0.4|E|dark||spike|lavender|12-4|1.1|1.8|1.6|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Pink Harmony'|Pink Harmony Darley Dale heath, Pink Harmony winter heather|mound|needle|0.4|E|dark||spike|pink|12-4|1.1|1.8|1.6|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'White Spring Surprise'|White Spring Surprise Darley Dale heath, White Spring Surprise winter heather|mound|needle|0.4|E|dark||spike|white|12-4|1.3|1.8|1.8|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Lena'|Lena Darley Dale heath, Lena winter heather|mound|needle|0.4|E|dark||spike|magenta|12-4|1.2|1.8|1.7|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Lea'|Lea Darley Dale heath, Lea winter heather|mound|needle|0.4|E|dark||spike|pink|12-4|1.2|1.8|1.7|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'Bert'|Bert Darley Dale heath, Bert winter heather|mound|needle|0.4|E|dark||spike|pink|12-4|1.1|1.8|1.6|medium|brown|groundcover pot z6-8
+Erica × darleyensis 'White Fairy'|White Fairy Darley Dale heath, White Fairy winter heather|mound|needle|0.4|E|dark||spike|white|12-4|1|1.6|1.5|medium|brown|groundcover pot z6-8
+Erica cinerea 'Alba Major'|Alba Major bell heather|mound|needle|0.2|E|dark||spike|white|6-9|1|1.6|1.5|slow|brown|groundcover pot z5-8
+Erica cinerea 'Atrosanguinea'|Atrosanguinea bell heather|mound|needle|0.2|E|dark||spike|crimson|6-9|0.6|1.4|1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Startler'|Startler bell heather|mound|needle|0.2|E|dark||spike|pink|6-9|0.8|1.6|1.2|slow|brown|groundcover pot z5-8
+Erica cinerea 'Joyce Burfitt'|Joyce Burfitt bell heather|mound|needle|0.2|E|dark||spike|rose|6-9|1.1|1.6|1.5|slow|brown|groundcover pot z5-8
+Erica cinerea 'Janet'|Janet bell heather|mound|needle|0.2|E|dark||spike|pink|6-9|0.6|1.2|1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Sea Foam'|Sea Foam bell heather|mound|needle|0.2|E|dark||spike|lavender|6-9|1.1|1.7|1.5|slow|brown|groundcover pot z5-8
+Erica cinerea 'Lavender Lady'|Lavender Lady bell heather|mound|needle|0.2|E|dark||spike|lavender|6-9|0.6|1.2|1|slow|brown|groundcover pot z5-8
+Erica cinerea 'Alette'|Alette bell heather|mound|needle|0.2|E|dark||spike|white|6-9|0.7|1.3|1.1|slow|brown|groundcover pot z5-8
+Erica tetralix 'Alba Praecox'|Alba Praecox cross-leaved heath|mound|needle|0.2|E|grey||globe|white|6-9|0.8|1.2|1.2|slow|brown|groundcover pot z4-7
+Erica tetralix 'George Frazer'|George Frazer cross-leaved heath|mound|needle|0.2|E|grey||globe|pink|6-9|0.9|1.3|1.3|slow|brown|groundcover pot z4-7
+Erica tetralix 'Ruby's Variety'|Ruby's Variety cross-leaved heath|mound|needle|0.2|E|grey||globe|white|6-9|0.8|1.2|1.2|slow|brown|groundcover pot z4-7
+Erica tetralix 'Bala'|Bala cross-leaved heath|mound|needle|0.2|E|grey||globe|pink|6-9|0.8|1.1|1.1|slow|brown|groundcover pot z4-7
+Erica tetralix 'Bartinney'|Bartinney cross-leaved heath|mound|needle|0.2|E|grey||globe|white|6-9|0.8|1.2|1.2|slow|brown|groundcover pot z4-7
+Erica tetralix 'Hailstones'|Hailstones cross-leaved heath|mound|needle|0.2|E|grey||globe|white|6-9|0.9|1.3|1.3|slow|brown|groundcover pot z4-7
+Erica vagans 'Lilacina'|Lilacina Cornish heath|mound|needle|0.35|E|green||spike|lavender|7-10|1.3|1.9|2|medium|brown|groundcover pot z6-8
+Erica vagans 'Pallida'|Pallida Cornish heath|mound|needle|0.35|E|green||spike|pink|7-10|1|1.6|1.6|medium|brown|groundcover pot z6-8
+Erica vagans 'Rosea'|Rosea Cornish heath|mound|needle|0.35|E|green||spike|pink|7-10|1.2|1.8|1.9|medium|brown|groundcover pot z6-8
+Erica vagans 'Hookstone Rosea'|Hookstone Rosea Cornish heath|mound|needle|0.35|E|green||spike|pink|7-10|1.2|1.8|1.9|medium|brown|groundcover pot z6-8
+Erica ciliaris 'White Wings'|White Wings Dorset heath|mound|needle|0.15|E|green||spike|white|7-10|0.6|1.5|1|slow|brown|groundcover pot z7-9
+Erica ciliaris 'Wych'|Wych Dorset heath|mound|needle|0.15|E|green||spike|pink|7-10|1.3|1.6|1.8|slow|brown|groundcover pot z7-9
+Erica ciliaris 'Stapehill'|Stapehill Dorset heath|mound|needle|0.15|E|green||spike|pink|7-10|0.8|1.4|1.3|slow|brown|groundcover pot z7-9
+Erica ciliaris 'Camla'|Camla Dorset heath|mound|needle|0.15|E|green||spike|pink|7-10|1|1.5|1.6|slow|brown|groundcover pot z7-9
+Erica × watsonii|Watson's heath, hybrid bell heath|mound|needle|0.2|E|green||spike|rose|7-10|0.9|1.3|1.4|slow|brown|groundcover pot native-eu z6-8
+Erica × williamsii|Williams's heath, hybrid Cornish heath|mound|needle|0.25|E|lime||spike|pink|7-10|1.1|1.7|1.7|slow|brown|groundcover pot native-eu z6-8
+Erica × krameri|Kramer's heath, winter-flowering hybrid heath|mound|needle|0.3|E|dark||spike|rose|11-3|0.9|1.6|1.4|slow|brown|groundcover pot z6-8
+Erica × oldenburgensis|Oldenburg heath, hybrid tree heath|upright|needle|0.3|E|green||spike|white|2-4|3|2.5|5|medium|brown|hedge pot z6-8
+Erica × garforthensis|Garforth heath, hybrid heath|mound|needle|0.2|E|green||globe|pink|6-10|1|1.4|1.5|slow|brown|groundcover pot z6-8
+Daboecia × scotica|Scottish hybrid heath, hybrid Saint Dabeoc's heath|mound|oval|0.4|E|dark||bell|crimson|5-10|0.9|1.3|1.3|slow|brown|groundcover pot z6-8
+Berberis × interposita|hybrid evergreen barberry|mound|holly|1|E|dark||star|yellow|4-5|3.5|4.5|5|medium|yellow|hedge toxic z6-9
+Berberis hypokerina|silver holly barberry, silver holly|mound|holly|4|E|dark||ball|yellow|4-5|2.5|3|4|slow|yellow|pot toxic native-as z8-9
+Camellia hiemalis|winter camellia, snow sasanqua, kan-tsubaki|upright|oval|2.2|E|dark||rose|pink|11-2|6|5|11|slow|grey|hedge screen pot native-as z7-9
+Fatsia oligocarpella|Bonin fatsia, Ogasawara fatsia|bush|lacemaple|11|E|dark||globe|white|11-1|6|5|14|medium|brown|pot screen native-as z9-11
+Pachygone laurifolia|laurel-leaved snailseed, laurel-leaf cocculus, Cocculus laurifolius|arch|lance|5|E|dark||panicle|yellow|5-6|10|10|20|medium|green|hedge screen toxic native-as z8-11
+Daphne × susannae|Susanna's daphne, hybrid rock daphne|mound|lance|1|E|dark||ball|rose|4-6|0.9|1.6|1.5|slow|brown|pot toxic z6-8
+Daphne × whiteorum|White's daphne, dwarf hybrid daphne|cushion|linear|0.6|E|dark||ball|rose|4-6|0.5|1|0.8|slow|brown|pot toxic z6-8
+Daphne grueningiana|Turkish cushion daphne|cushion|oval|0.8|E|dark||ball|pink|4-5|0.4|1|0.7|slow|brown|pot toxic native-as z6-8
+Loropetalum chinense var. rubrum 'Beni Hime'|Jazz Hands Mini loropetalum, dwarf purple fringe flower|sprawl|oval|1.2|E|purple||star|pink|3-5|1|3|1.5|medium|brown|groundcover pot z7-9

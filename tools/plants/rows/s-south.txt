@@ -509,11 +509,11 @@ Acacia bivenosa|two-nerved wattle, Hill's wattle|bush|oval|1.5|E|blue||globe|yel
 Acacia colei|Cole's wattle, soap bush|bush|oval|6|E|silver||spike|yellow|11-3|11|11|22|fast|brown|screen edible native-au z10-12
 Acacia dictyophleba|sandhill wattle, waxy wattle, feather-veined wattle|bush|lance|2.5|E|blue||globe|yellow|10-3|8|8|12|fast|grey|native-au z10-12
 Acacia dunnii|elephant ear wattle, Dunn's wattle|open|oval|13|E|blue||panicle|yellow|10-6|11|8|20|fast|grey|native-au z11-12
-Acacia torulosa|torulosa wattle, thancoupie|round|lance|6|E|green||spike|yellow|11-3|20|15|38|fast|dark|native-au z10-12
+Acacia torulosa|thancoupie|round|lance|6|E|green||spike|yellow|11-3|20|15|38|fast|dark|native-au z10-12
 Acacia oraria|coastal wattle, northern coastal wattle|round|oval|3|E|grey||globe|cream|10-1|18|18|33|fast|grey|shade screen native-au z10-12
 Acacia simsii|heathlands wattle, Sims' wattle|bush|linear|4|E|green||globe|yellow|1-12|9|8|15|fast|brown|screen native-au z10-12
 Acacia platycarpa|ghost wattle, pindan wattle|open|lance|6|E|grey||panicle|cream|7-11|13|11|25|medium|grey|native-au z11-12
-Acacia crassa|curracabah, crassa wattle|open|lance|6|E|green||spike|yellow|1-3|18|14|35|fast|dark|native-au z9-11
+Acacia crassa|curracabah|open|lance|6|E|green||spike|yellow|1-3|18|14|35|fast|dark|native-au z9-11
 Acacia macradenia|zigzag wattle|arch|lance|8|E|green||panicle|yellow|12-3|11|11|18|fast|grey|screen native-au z9-11
 Acacia hockingsii|Hockings' wattle|bush|linear|1|E|dark||globe|yellow|2-4|7|8|11|medium|brown|native-au z9-11
 Acacia hubbardiana|yellow prickly Moses|bush|oval|0.4|E|green||globe|cream|1-4|4|4|7|medium|brown|native-au z9-11
@@ -3709,7 +3709,6 @@ Eucalyptus diptera|two-winged gimlet|vase|lance|3.5|E|dark||brush|cream|3-7|20|1
 Eucalyptus redunca|black marlock|multi|lance|3.5|E|green||brush|cream|9-1|12|11|18|medium|peeling|native-au z9-11
 Eucalyptus cylindriflora|white mallee, Eucalyptus cylindriflora mallee|multi|linear|3|E|dark||brush|white|5-8|14|12|20|medium|pale|native-au z9-11
 Eucalyptus 'Urrbrae Gem'|Urrbrae Gem gum, Urrbrae gem|round|lance|4|E|grey||brush|red|11-4|20|16|28|medium|peeling|street native-au z9-11
-Eucalyptus leucoxylon 'Magnet'|Magnet yellow gum|round|lance|4|E|grey||brush|red|11-4|18|14|25|medium|peeling|street native-au z9-11
 Corymbia abergiana|range bloodwood|round|lance|6|E|dark||brush|white|12-4|28|24|42|medium|brown|z10-12 native-au
 Corymbia aspera|rough-leaved ghost gum, brittle bloodwood|open|heart|2.5|E|green||brush|white|5-8|20|17|32|medium|white|z10-12 native-au
 Corymbia chippendalei|sand dune bloodwood, sandhill bloodwood|open|lance|5|E|grey||brush|white|9-12|18|15|28|slow|brown|z10-12 native-au
@@ -3718,13 +3717,13 @@ Corymbia erythrophloia|variable-barked bloodwood, red bloodwood, gum-topped bloo
 Corymbia foelscheana|broad-leaved bloodwood, smooth-barked bloodwood|round|round|7|E|dark||brush|cream|6-10|20|16|30|slow|brown|z10-12 native-au
 Corymbia leichhardtii|yellow jacket, rusty jacket|round|lance|6|E|dark||brush|cream|1-6|32|25|48|medium|yellow|z9-12 native-au
 Corymbia nesophila|Melville Island bloodwood|oval|lance|6|E|dark||brush|white|2-7|48|30|80|medium|brown|z10-12 native-au
-Corymbia variegata|northern spotted gum, large-leaved spotted gum, Corymbia citriodora subsp. variegata, Corymbia henryi|oval|lance|7|E|dark||brush|white|11-3|70|38|115|fast|peeling|shade street native-au z9-11
-Corymbia ficifolia 'Fairy Floss'|Fairy Floss flowering gum, pink dwarf flowering gum|round|lance|5|E|dark||brush|pink|6-9|13|11|17|medium|brown|street pot native-au z9-11
-Corymbia ficifolia 'Calypso Queen'|Calypso Queen flowering gum|round|lance|5|E|dark||brush|pink|6-9|13|11|17|medium|brown|street pot native-au z9-11
+Corymbia variegata|northern spotted gum, Corymbia citriodora subsp. variegata|oval|lance|7|E|dark||brush|white|11-3|70|38|115|fast|peeling|shade street native-au z9-11
+Corymbia ficifolia 'Fairy Floss'|Fairy Floss flowering gum, pink dwarf flowering gum|round|lance|5|E|dark||brush|pink|6-9|18|13|23|medium|brown|street pot native-au z9-11
+Corymbia ficifolia 'Calypso Queen'|Calypso Queen flowering gum|round|lance|5|E|dark||brush|pink|6-9|17|13|21|medium|brown|street pot native-au z9-11
 Corymbia ficifolia 'Precious Pearl'|Precious Pearl flowering gum|round|lance|5|E|dark||brush|pink|6-9|14|12|18|medium|brown|street native-au z9-11
 Corymbia ficifolia 'Orange Splendour'|Orange Splendour flowering gum|round|lance|5|E|dark||brush|orange|6-9|15|12|20|medium|brown|street native-au z9-11
-Corymbia 'Summer Snow'|Summer Snow flowering gum, white grafted gum|round|lance|7|E|dark||brush|white|6-9|16|12|20|medium|brown|street native-au z9-11
-Corymbia 'Summer Glory'|Summer Glory flowering gum|round|lance|7|E|dark||brush|rose|6-9|16|12|20|medium|brown|street native-au z9-11
+Corymbia 'Summer Snow'|Summer Snow flowering gum, white grafted gum|round|lance|7|E|dark||brush|white|6-9|18|13|23|medium|brown|street native-au z9-11
+Corymbia 'Summer Glory'|Summer Glory flowering gum|round|lance|7|E|dark||brush|rose|6-9|16|10|20|medium|brown|street native-au z9-11
 Acacia amblygona|fan-leaf wattle, fan wattle|sprawl|needle|0.5|E|dark||globe|yellow|1-4|2|5|5|medium|brown|groundcover z8-11 native-au
 Acacia amblygona 'Winter Gold'|Winter Gold wattle, Austraflora Winter Gold wattle|sprawl|needle|0.5|E|dark||globe|yellow|1-3|1|6|1.5|medium|brown|groundcover wall z8-11 native-au
 Acacia alcockii|Alcock's wattle|round|lance|6|E|green||panicle|yellow|2-4|11|11|14|fast|brown|screen native-au z9-11
@@ -3797,12 +3796,12 @@ Acacia granitica|granite wattle|sprawl|linear|3|E|green||globe|yellow|1-4|2|5|5|
 Acacia kettlewelliae|buffalo wattle|round|lance|2.5|E|grey||panicle|yellow|2-5|14|10|25|fast|grey|z8-9 native-au
 Acacia caesiella|tableland wattle, bluebush wattle|bush|linear|3|E|blue||panicle|yellow|1-4|8|8|11|fast|brown|z8-10 native-au
 Acacia browniana|Brown's wattle|bush|twice|0.8|E|dark||globe|yellow|2-5|3|3|6|medium|brown|native-au z9-11
-Acacia cognata 'Fettuccini'|Fettuccini river wattle, dwarf river wattle|mound|linear|3|E|green|||||3|3.5|3.5|medium|brown|pot native-au z9-11
+Acacia cognata 'Fettuccini'|Fettuccini river wattle, dwarf river wattle|mound|linear|3|E|green|||||2.7|4|3.5|medium|brown|pot native-au z9-11
 Acacia cognata 'Waterfall'|Waterfall river wattle|mound|linear|3|E|green|||||3|4|4|medium|brown|pot wall native-au z9-11
-Acacia cognata 'River Cascade'|River Cascade wattle|weep|linear|3|E|green||globe|cream|2-4|10|10|14|fast|brown|screen native-au z9-11
-Acacia cognata 'Curvaceous'|Curvaceous river wattle|mound|linear|3|E|green|||||2.5|3.5|3.3|medium|brown|pot native-au z9-11
-Acacia iteaphylla 'Parson's Cascade'|Parson's Cascade wattle, prostrate Flinders Ranges wattle|sprawl|linear|3|E|blue||panicle|cream|10-3|1.5|10|2.5|fast|brown|groundcover wall native-au z9-11
-Acacia saligna 'Springtime Cascade'|Springtime Cascade wattle, prostrate golden wreath wattle|sprawl|lance|5|E|green||panicle|yellow|2-5|1.7|12|2.5|fast|brown|groundcover wall native-au z9-11
+Acacia cognata 'River Cascade'|River Cascade wattle|mound|linear|3|E|green||globe|cream|2-4|3.3|3.5|4.5|fast|brown|screen native-au z9-11
+Acacia cognata 'Curvaceous'|Curvaceous river wattle|mound|linear|3|E|green|||||2.8|4|3.5|medium|brown|pot native-au z9-11
+Acacia iteaphylla 'Parsons Cascade'|Parsons Cascade wattle, prostrate Flinders Ranges wattle|sprawl|linear|3|E|blue||panicle|cream|10-3|1.7|11|2.3|fast|brown|groundcover wall native-au z9-11
+Acacia saligna 'Springtime Cascade'|Springtime Cascade wattle, prostrate golden wreath wattle|sprawl|lance|5|E|green||panicle|yellow|2-5|1.3|10|2|fast|brown|groundcover wall native-au z9-11
 Banksia armata|prickly dryandra, Dryandra armata|bush|holly|2|E|dark||head|yellow|1-5|4|4|6|medium|brown|hedge cutflower native-au z9-11
 Banksia carlinoides|pink dryandra, Dryandra carlinoides|bush|holly|1|E|green||head|pink|2-5|3|3|4|slow|brown|cutflower native-au z9-11
 Banksia chamaephyton|fishbone banksia|sprawl|feathery|14|E|dark||spike|brown|4-6|1.2|5|1.5|slow|brown|groundcover native-au z9-11
@@ -3816,21 +3815,20 @@ Banksia meisneri|Meisner's banksia|bush|needle|0.3|E|dark||globe|gold|10-3|4|4|5
 Banksia pilostylis|Marsh's banksia|bush|toothed|5|E|green||spike|yellow|4-6|8|8|12|medium|grey|native-au z9-11
 Banksia pteridifolia|tangled honeypot, Dryandra pteridifolia|sprawl|feathery|14|E|grey||head|cream|10-3|1|3|1.5|slow|brown|groundcover native-au z9-11
 Banksia 'Yellow Wing'|Yellow Wing banksia|bush|linear|1.5|E|green||spike|gold|11-3|6|8|7|medium|brown|screen native-au z9-11
-Banksia 'Bulli Baby'|Bulli Baby banksia|mound|linear|1.2|E|dark||spike|orange|10-3|3|4|3.5|medium|brown|pot native-au z9-11
-Banksia spinulosa 'Black Magic'|Black Magic hairpin banksia|bush|linear|2|E|green||spike|black|10-3|3.5|3.5|5|medium|brown|pot hedge native-au z9-11
-Banksia spinulosa 'Carnarvon Gold'|Carnarvon Gold banksia|bush|linear|2|E|green||spike|yellow|10-2|8|7|11|medium|brown|screen native-au z9-11
+Banksia ericifolia 'Bulli Baby'|Bulli Baby banksia|bush|linear|1.2|E|dark||spike|orange|10-3|5|4|6|medium|brown|pot native-au z9-11
+Banksia spinulosa 'Black Magic'|Black Magic hairpin banksia|bush|linear|2|E|green||spike|gold|10-3|4.5|4|6|medium|brown|pot hedge native-au z9-11
+Banksia spinulosa 'Carnarvon Gold'|Carnarvon Gold banksia|bush|linear|2|E|green||spike|yellow|10-2|9.5|8|12|medium|brown|screen native-au z9-11
 Banksia spinulosa 'Lemon Glow'|Lemon Glow banksia|bush|linear|2|E|green||spike|yellow|10-2|6|6|8|medium|brown|screen native-au z9-11
 Banksia spinulosa 'Golden Cascade'|Golden Cascade banksia|sprawl|linear|2|E|green||spike|gold|10-2|3|5|4|medium|brown|wall native-au z9-11
 Banksia ericifolia 'Kanangra Gold'|Kanangra Gold banksia|bush|needle|0.6|E|green||spike|yellow|11-3|9|8|13|medium|brown|screen native-au z9-11
 Banksia integrifolia 'Sentinel'|Sentinel coast banksia, dwarf coast banksia|upright|lance|4|E|dark||spike|yellow|7-1|9|4|12|medium|grey|hedge screen native-au z9-11
-Banksia robur 'Purple Paramour'|Purple Paramour swamp banksia|open|toothed|9|E|dark||spike|purple|7-2|6|6|8|medium|brown|water native-au z9-11
 Grevillea acropogon|Lake Unicup grevillea|sprawl|holly|1|E|dark||lily|red|11-3|1.5|4|4|medium|brown|groundcover native-au z9-11
 Grevillea anethifolia|spiny cream grevillea|bush|cut|1|E|grey||spike|cream|1-4|4|4|6|medium|brown|native-au z9-11
 Grevillea armigera|prickly toothbrushes|bush|needle|1.5|E|grey||brush|green|1-5|6|6|9|medium|brown|native-au z9-11
 Grevillea asparagoides|asparagus grevillea|bush|needle|1.5|E|grey||brush|red|11-4|4|5|6|medium|brown|native-au z9-11
 Grevillea batrachioides|Mount Lesueur grevillea|bush|needle|1|E|green||brush|pink|4-6|4|4|6|medium|brown|native-au z9-11
 Grevillea bedggoodiana|Enfield grevillea|sprawl|holly|2|E|green||brush|pink|3-6|1.2|3|1.7|medium|brown|groundcover z8-10 native-au
-Grevillea bemboka|Bemboka grevillea|bush|lance|1.5|E|green||lily|red|1-10|5|5|7|medium|brown|z8-10 native-au
+Grevillea bemboka|grevillea|bush|lance|1.5|E|green||lily|red|1-10|5|5|7|medium|brown|z8-10 native-au
 Grevillea bracteosa|bracted grevillea|bush|cut|4|E|green||ball|pink|2-4|5|5|7|medium|brown|native-au z9-11
 Grevillea candelabroides|candelabra grevillea, white plume grevillea|bush|cut|7|E|grey||spike|white|5-7|9|9|14|fast|brown|native-au z9-11
 Grevillea candicans|white grevillea|bush|cut|6|E|grey||spike|white|1-5|8|8|12|fast|brown|native-au z9-11
@@ -3839,7 +3837,7 @@ Grevillea celata|Colquhoun grevillea|sprawl|oval|1|E|green||lily|red|1-12|3|5|5|
 Grevillea chrysophaea|golden grevillea|bush|oval|1|E|grey||lily|gold|11-5|3|3|6|medium|brown|z8-10 native-au
 Grevillea concinna|red combs, elegant grevillea|bush|linear|2|E|grey||brush|red|1-5|4|5|7|medium|brown|native-au z9-11
 Grevillea decora|showy grevillea|upright|oval|4|E|grey||spike|pink|11-3|9|7|15|medium|brown|z10-12 native-au
-Grevillea didymobotrya|didymobotrya grevillea|bush|linear|2|E|silver||spike|yellow|2-5|5|5|8|medium|brown|native-au z9-11
+Grevillea didymobotrya|grevillea|bush|linear|2|E|silver||spike|yellow|2-5|5|5|8|medium|brown|native-au z9-11
 Grevillea diffusa|diffuse grevillea|bush|linear|1.5|E|green||brush|red|1-5|3|4|5|medium|brown|native-au z9-11
 Grevillea dimidiata|caustic bush|open|lance|7|E|blue||brush|red|9-2|9|8|16|medium|grey|z11-12 toxic native-au
 Grevillea diversifolia|variable-leaved grevillea|bush|cut|1.5|E|green||spike|red|2-5|9|9|14|fast|brown|screen native-au z9-11
@@ -3866,7 +3864,7 @@ Grevillea linsmithii|Lin Smith's grevillea|bush|oval|0.8|E|dark||lily|pink|2-5|5
 Grevillea maccutcheonii|McCutcheon's grevillea|bush|holly|1|E|green||lily|red|1-11|5|6|7|medium|brown|hedge native-au z9-11
 Grevillea masonii|Mason's grevillea|sprawl|oval|0.8|E|green||lily|red|1-6|1.5|4|2.5|medium|brown|groundcover native-au z9-11
 Grevillea maxwellii|Maxwell's grevillea|sprawl|cut|2|E|green||brush|red|1-5|2.5|5|4|medium|brown|groundcover native-au z9-11
-Grevillea miniata|miniata grevillea|open|cut|3|E|silver||spike|orange|9-2|9|7|15|medium|brown|z11-12 native-au
+Grevillea miniata|grevillea|open|cut|3|E|silver||spike|orange|9-2|9|7|15|medium|brown|z11-12 native-au
 Grevillea molyneuxii|Wingello grevillea|sprawl|linear|1|E|dark||lily|red|2-6|1.5|3|3|medium|brown|z8-10 native-au
 Grevillea montana|mountain grevillea|bush|lance|1|E|green||lily|red|1-6|3|3|4|medium|brown|z8-10 native-au
 Grevillea montis-cole|Mount Cole grevillea|sprawl|holly|2.5|E|green||brush|purple|3-6|1.5|5|4|medium|brown|z8-10 native-au
@@ -3911,9 +3909,9 @@ Grevillea uncinulata|hook-leaf grevillea|bush|linear|0.6|E|green||spike|white|1-
 Grevillea variifolia|Cape Range grevillea|bush|oval|1|E|green||lily|red|1-10|3|4|4|medium|brown|native-au z9-11
 Grevillea versicolor|Coolamon Range grevillea|open|cut|6|E|grey||spike|cream|9-3|10|8|16|medium|dark|z11-12 native-au
 Grevillea viridiflava|green spider flower|bush|linear|1|E|green||lily|green|1-5|2.5|3|3.5|medium|brown|z8-10 native-au
-Grevillea wiradjuri|Wiradjuri grevillea|bush|linear|1.5|E|green||lily|red|1-6|4|4|6|medium|brown|z8-10 native-au
+Grevillea wiradjuri|grevillea|bush|linear|1.5|E|green||lily|red|1-6|4|4|6|medium|brown|z8-10 native-au
 Grevillea exul|white silky oak, New Caledonian grevillea|bush|lance|7|E|green||spike|white|1-12|11|8|20|fast|brown|z10-12 native-au
-Grevillea banyabba|Banyabba grevillea|bush|oval|0.8|E|green||lily|red|2-5|3|3|5|medium|brown|native-au z9-11
+Grevillea banyabba|grevillea|bush|oval|0.8|E|green||lily|red|2-5|3|3|5|medium|brown|native-au z9-11
 Grevillea intricata|entangled grevillea|bush|three|2|E|green||spike|cream|11-4|7|9|10|fast|brown|screen native-au z9-11
 Grevillea acuaria|spiky grevillea, desert grevillea|bush|needle|0.8|E|grey||lily|red|1-6|3|4|5|medium|brown|native-au z9-11
 Grevillea angulata|holly grevillea|bush|holly|2.5|E|grey||spike|cream|9-2|5|5|9|medium|brown|z11-12 native-au
@@ -3942,7 +3940,7 @@ Hakea lehmanniana|blue hakea|bush|needle|1.5|E|grey||flat|blue|12-3|4|4|6|medium
 Hakea linearis|narrow-leaved hakea|bush|linear|2|E|green||flat|white|5-12|7|6|11|medium|brown|native-au z9-11
 Hakea loranthifolia|mistletoe-leaf hakea|bush|lance|4|E|green||flat|white|1-4|6|5|10|medium|brown|native-au z9-11
 Hakea megalosperma|Lesueur hakea|bush|spoon|2.5|E|blue||flat|pink|11-1|4|4|6|slow|brown|native-au z9-11
-Hakea minyma|minyma hakea|bush|lance|4|E|grey||flat|pink|2-5|6|6|9|medium|brown|native-au z9-11
+Hakea minyma|hakea|bush|lance|4|E|grey||flat|pink|2-5|6|6|9|medium|brown|native-au z9-11
 Hakea mitchellii|desert hakea, heath needlebush|bush|needle|2|E|green||flat|cream|4-7|7|7|11|medium|brown|screen native-au z9-11
 Hakea neurophylla|marble-leaved hakea|bush|oval|3|E|grey||flat|pink|12-3|5|4|7|medium|brown|native-au z9-11
 Hakea obtusa|blunt-leaf hakea|bush|lance|2.5|E|green||flat|pink|12-4|6|6|9|medium|brown|screen native-au z9-11
@@ -3964,31 +3962,31 @@ Hakea denticulata|stinking Roger, toothed hakea|bush|holly|2|E|green||flat|red|2
 Hakea ednieana|Flinders Range hakea, yandinga|open|needle|3|E|grey||spike|cream|4-6|10|9|16|slow|dark|native-au z9-11
 Hakea candolleana|Candolle's hakea|sprawl|lance|2.5|E|green||flat|white|12-2|2|4|4|medium|brown|native-au z9-11
 Hakea macrocarpa|dogwood hakea|open|lance|6|E|silver||spike|yellow|11-3|12|9|20|slow|dark|z10-12 native-au
-Hakea laurina 'Mini Pini'|Mini Pini pincushion hakea, dwarf pin-cushion hakea|sprawl|lance|5|E|green||globe|red|10-2|3|5|4|medium|brown|groundcover native-au z9-11
+Hakea laurina 'Mini Pini'|Mini Pini pincushion hakea, dwarf pin-cushion hakea|bush|lance|5|E|green||globe|red|10-2|2.6|2|3.5|medium|brown|groundcover native-au z9-11
 Melaleuca acacioides|coastal paperbark|round|lance|1.5|E|green||brush|cream|10-3|17|13|27|medium|peeling|z10-12 water native-au
 Melaleuca araucarioides|araucaria-leaved honey-myrtle|bush|needle|0.3|E|green||brush|yellow|5-9|4|4|5|medium|brown|native-au z9-11
 Melaleuca basicephala|swamp honey-myrtle|bush|oval|0.5|E|green||brush|pink|7-9|3|4|4|medium|brown|water native-au z9-11
 Melaleuca brevifolia|short-leaf honey-myrtle, mallee honeymyrtle|bush|needle|0.4|E|green||brush|white|3-7|7|7|12|medium|peeling|water native-au z9-11
 Melaleuca brongniartii|Brongniart's honey-myrtle|bush|needle|0.5|E|green||brush|pink|4-6|4|4|6|medium|brown|native-au z9-11
 Melaleuca calothamnoides|calothamnus-like honey-myrtle|bush|needle|1|E|green||brush|red|1-4|6|7|9|medium|brown|native-au z9-11
-Melaleuca calycina|calycina honey-myrtle|bush|oval|0.3|E|green||brush|white|2-5|7|7|9|medium|brown|native-au z9-11
+Melaleuca calycina|honey-myrtle|bush|oval|0.3|E|green||brush|white|2-5|7|7|9|medium|brown|native-au z9-11
 Melaleuca ciliosa|ciliate honey-myrtle|bush|oval|0.4|E|green||globe|yellow|4-6|3|4|5|medium|brown|native-au z9-11
 Melaleuca citrolens|lemon-scented paperbark, scrub tea tree|round|lance|4|E|green||brush|cream|9-3|18|13|30|medium|peeling|z10-12 native-au
-Melaleuca concreta|concreta honey-myrtle|bush|linear|1.5|E|green||globe|cream|1-5|6|6|9|medium|brown|native-au z9-11
-Melaleuca conothamnoides|conothamnoides honey-myrtle|bush|lance|1|E|green||globe|purple|2-6|3|4|5|medium|brown|native-au z9-11
+Melaleuca concreta|honey-myrtle|bush|linear|1.5|E|green||globe|cream|1-5|6|6|9|medium|brown|native-au z9-11
+Melaleuca conothamnoides|honey-myrtle|bush|lance|1|E|green||globe|purple|2-6|3|4|5|medium|brown|native-au z9-11
 Melaleuca cordata|heart-leaved honey-myrtle|bush|heart|0.4|E|dark||globe|purple|3-7|4|4|7|medium|brown|cutflower native-au z9-11
 Melaleuca densa|dense honey-myrtle|bush|oval|0.3|E|green||brush|cream|1-6|4|4|7|medium|brown|native-au z9-11
 Melaleuca densispicata|dense-spiked paperbark|bush|linear|0.4|E|dark||brush|white|4-6|9|8|13|medium|dark|screen native-au z9-11
 Melaleuca depressa|depressed honey-myrtle|bush|needle|0.3|E|green||brush|cream|1-5|5|6|7|medium|brown|native-au z9-11
 Melaleuca diosmifolia|green honey-myrtle, diosma-leaved honeymyrtle|bush|oval|0.4|E|dark||brush|green|2-6|9|9|14|fast|brown|hedge screen native-au z9-11
 Melaleuca eleuterostachya|hummock honey-myrtle|bush|needle|0.4|E|green||brush|white|3-7|7|9|11|medium|brown|screen native-au z9-11
-Melaleuca eurystoma|eurystoma honey-myrtle|bush|needle|0.5|E|green||globe|cream|3-6|4|5|7|medium|brown|native-au z9-11
-Melaleuca eximia|scarlet honey-myrtle, eximia honeymyrtle|open|oval|0.5|E|green||brush|red|4-6|6|6|9|medium|peeling|native-au z9-11
+Melaleuca eurystoma|honey-myrtle|bush|needle|0.5|E|green||globe|cream|3-6|4|5|7|medium|brown|native-au z9-11
+Melaleuca eximia|scarlet honey-myrtle|open|oval|0.5|E|green||brush|red|4-6|6|6|9|medium|peeling|native-au z9-11
 Melaleuca holosericea|silky honey-myrtle|mound|oval|0.4|E|silver||globe|pink|4-6|1.7|3|2.5|medium|brown|native-au z9-11
 Melaleuca howeana|Lord Howe Island paperbark, Lord Howe tea-tree|bush|needle|0.4|E|dark||brush|white|4-6|8|8|13|medium|peeling|screen native-au z9-11
 Melaleuca lasiandra|sandstone paperbark, silver-leaf paperbark|round|lance|2|E|silver||brush|cream|10-3|14|11|26|medium|peeling|z10-12 native-au
 Melaleuca leiocarpa|pungent honey-myrtle|bush|needle|0.5|E|green||globe|yellow|1-6|7|7|10|medium|brown|native-au z9-11
-Melaleuca leiopyxis|leiopyxis honey-myrtle|bush|needle|0.5|E|grey||brush|cream|4-6|7|6|10|medium|brown|native-au z9-11
+Melaleuca leiopyxis|honey-myrtle|bush|needle|0.5|E|grey||brush|cream|4-6|7|6|10|medium|brown|native-au z9-11
 Melaleuca leuropoma|variable honey-myrtle|bush|linear|0.3|E|green||globe|purple|3-8|3|4|6|medium|brown|native-au z9-11
 Melaleuca linguiformis|tongue-leaved honey-myrtle|sprawl|oval|0.4|E|green||brush|white|4-6|2|6|3|medium|brown|groundcover native-au z9-11
 Melaleuca linophylla|flax-leaved paperbark|bush|linear|2.5|E|green||brush|cream|1-12|10|9|15|fast|peeling|native-au z9-11
@@ -4005,21 +4003,21 @@ Melaleuca platycalyx|broad-calyx honey-myrtle|bush|oval|0.5|E|grey||globe|pink|1
 Melaleuca plumea|plumed honey-myrtle|bush|needle|0.4|E|green||globe|purple|3-5|5|5|7|medium|brown|native-au z9-11
 Melaleuca polycephala|many-headed honey-myrtle|bush|needle|0.2|E|green||globe|purple|2-5|4|4|6|medium|brown|native-au z9-11
 Melaleuca pungens|pungent honey-myrtle|bush|needle|1.5|E|green||globe|yellow|2-5|4|4|6|medium|brown|native-au z9-11
-Melaleuca punicea|punicea honey-myrtle|bush|linear|1|E|green||brush|red|1-9|4|3|6|medium|brown|z11-12 native-au
+Melaleuca punicea|honey-myrtle|bush|linear|1|E|green||brush|red|1-9|4|3|6|medium|brown|z11-12 native-au
 Melaleuca seriata|serried honey-myrtle|mound|linear|0.5|E|green||globe|pink|3-7|2.5|3|3.5|medium|brown|pot native-au z9-11
 Melaleuca sapientes|sage honey-myrtle|bush|needle|0.4|E|green||brush|purple|3-6|3|3|4|medium|brown|native-au z9-11
-Melaleuca spicigera|spicigera honey-myrtle|bush|oval|0.4|E|grey||globe|pink|1-5|4|4|6|medium|brown|native-au z9-11
+Melaleuca spicigera|honey-myrtle|bush|oval|0.4|E|grey||globe|pink|1-5|4|4|6|medium|brown|native-au z9-11
 Melaleuca striata|striate honey-myrtle|mound|linear|0.6|E|green||brush|pink|4-7|2.5|4|3.5|medium|brown|native-au z9-11
-Melaleuca strobophylla|strobophylla paperbark|oval|needle|0.5|E|green||brush|white|4-7|24|15|40|medium|peeling|water screen native-au z9-11
+Melaleuca strobophylla|paperbark|oval|needle|0.5|E|green||brush|white|4-7|24|15|40|medium|peeling|water screen native-au z9-11
 Melaleuca subfalcata|sickle-leaved honey-myrtle|bush|needle|0.5|E|green||brush|purple|1-7|8|8|13|fast|brown|screen native-au z9-11
-Melaleuca subtrigona|subtrigona honey-myrtle|bush|needle|0.1|E|green||globe|purple|2-6|3|3|4|medium|brown|native-au z9-11
+Melaleuca subtrigona|honey-myrtle|bush|needle|0.1|E|green||globe|purple|2-6|3|3|4|medium|brown|native-au z9-11
 Melaleuca systena|coastal honey-myrtle|bush|needle|0.4|E|dark||globe|cream|2-7|3.5|5|6|medium|brown|groundcover hedge native-au z9-11
 Melaleuca teretifolia|banbar, terete-leaved honey-myrtle|bush|needle|2.5|E|green||brush|white|4-7|10|9|16|fast|brown|water screen native-au z9-11
 Melaleuca teretifolia 'Georgiana Molloy'|Georgiana Molloy honey-myrtle|bush|needle|2.5|E|green||brush|pink|4-7|7|6|10|fast|brown|water screen native-au z9-11
-Melaleuca thapsina|thapsina honey-myrtle|bush|linear|0.8|E|green||brush|purple|1-5|4|4|7|medium|brown|native-au z9-11
+Melaleuca thapsina|honey-myrtle|bush|linear|0.8|E|green||brush|purple|1-5|4|4|7|medium|brown|native-au z9-11
 Melaleuca thymoides|sand wattle myrtle, spiny honey-myrtle|bush|linear|0.6|E|green||globe|yellow|3-7|4|5|6|medium|brown|native-au z9-11
 Melaleuca thyoides|salt lake honey-myrtle, cypress honey-myrtle|bush|scale|0.1|E|grey||brush|white|2-9|8|8|14|medium|brown|water screen native-au z9-11
-Melaleuca torquata|torquata honey-myrtle|bush|heart|0.4|E|green||globe|purple|4-6|3|3|5|medium|brown|native-au z9-11
+Melaleuca torquata|honey-myrtle|bush|heart|0.4|E|green||globe|purple|4-6|3|3|5|medium|brown|native-au z9-11
 Melaleuca trichostachya|flax-leaved paperbark, snow in summer, creek paperbark|round|linear|0.8|E|green||brush|white|3-7|18|14|30|fast|peeling|street screen water native-au z9-11
 Melaleuca triumphalis|Victoria River honey-myrtle|bush|lance|1.5|E|green||brush|green|1-12|7|6|10|medium|peeling|z11-12 native-au
 Melaleuca tuberculata|tuberculate honey-myrtle|bush|needle|0.4|E|green||globe|purple|2-5|4|4|7|medium|brown|native-au z9-11
@@ -4037,10 +4035,10 @@ Melaleuca hirsuta|hairy honey-myrtle, Beaufortia hirsuta|bush|needle|0.2|E|grey|
 Melaleuca xerophila|boree, dryland honey-myrtle|round|needle|0.8|E|dark||brush|white|1-6|13|12|20|medium|dark|z10-12 screen native-au
 Melaleuca fabri|Faber's honey-myrtle|bush|needle|0.2|E|green||globe|magenta|3-5|2.5|3|4|medium|brown|native-au z9-11
 Melaleuca campanae|Campana honey-myrtle|bush|linear|0.5|E|green||globe|magenta|3-6|3|4|4|medium|brown|native-au z9-11
-Melaleuca delta|delta honey-myrtle|bush|linear|1.5|E|green||brush|yellow|3-6|5|5|9|medium|brown|native-au z9-11
+Melaleuca delta|honey-myrtle|bush|linear|1.5|E|green||brush|yellow|3-6|5|5|9|medium|brown|native-au z9-11
 Melaleuca pomphostoma|pom-pom honey-myrtle|bush|linear|0.5|E|green||globe|purple|4-7|4|4|7|medium|brown|native-au z9-11
 Asteromyrtus magnifica|magnificent paperbark, Melaleuca magnifica|open|lance|4|E|grey||brush|cream|1-6|14|10|22|medium|peeling|z11-12 native-au
-Kunzea affinis|affinis kunzea|bush|linear|0.3|E|green||globe|pink|2-5|4|4|6|medium|brown|native-au z9-11
+Kunzea affinis|kunzea|bush|linear|0.3|E|green||globe|pink|2-5|4|4|6|medium|brown|native-au z9-11
 Kunzea bracteolata|granite kunzea|bush|lance|0.3|E|green||globe|white|4-6|4|5|8|medium|brown|z8-10 native-au
 Kunzea calida|Mount Emu kunzea|bush|lance|0.2|E|grey||brush|magenta|1-5|5|5|8|medium|brown|native-au z9-11
 Kunzea cambagei|Cambage kunzea|bush|spoon|0.2|E|dark||globe|yellow|3-5|3|3|5|medium|brown|z8-10 native-au
@@ -4075,22 +4073,22 @@ Darwinia oxylepis|Gillham's bell|bush|needle|0.4|E|dark||bell|red|2-4|3|3|4.5|me
 Darwinia procera|tall darwinia|bush|needle|0.5|E|green||lily|red|2-5|5|5|9|medium|brown|native-au z9-11
 Darwinia purpurea|rose darwinia|bush|needle|0.3|E|green||bell|crimson|1-4|2|3|3|medium|brown|native-au z9-11
 Darwinia squarrosa|pink mountain bell, fringed mountain bell|bush|oval|0.3|E|green||bell|pink|3-6|2|2|3|medium|brown|pot native-au z9-11
-Darwinia taxifolia|taxifolia darwinia|sprawl|needle|0.6|E|blue||lily|pink|2-5|2|4|4|medium|brown|groundcover native-au z9-11
+Darwinia taxifolia|darwinia|sprawl|needle|0.6|E|blue||lily|pink|2-5|2|4|4|medium|brown|groundcover native-au z9-11
 Darwinia vestita|pom-pom darwinia|bush|needle|0.2|E|green||globe|white|1-5|2.5|2.5|4|medium|brown|cutflower native-au z9-11
 Darwinia wittwerorum|Wittwer's mountain bell|bush|needle|0.4|E|green||bell|red|3-5|3|3|4|medium|brown|pot native-au z9-11
 Verticordia forrestii|Forrest's featherflower|bush|linear|1|E|blue||flat|pink|1-10|2.5|2.5|5|medium|brown|cutflower native-au z9-11
 Verticordia aurea|buttercups featherflower|upright|needle|0.6|E|green||flat|gold|4-7|3|2|5|medium|brown|cutflower native-au z9-11
 Verticordia chrysantha|yellow featherflower|bush|needle|0.4|E|green||flat|yellow|2-6|1.7|1.7|2.5|medium|brown|cutflower native-au z9-11
-Verticordia cooloomia|Cooloomia featherflower|bush|oval|0.4|E|grey||spike|yellow|5-7|4|4|7|medium|brown|cutflower native-au z9-11
+Verticordia cooloomia|featherflower|bush|oval|0.4|E|grey||spike|yellow|5-7|4|4|7|medium|brown|cutflower native-au z9-11
 Verticordia etheliana|Ethel's featherflower|bush|round|0.4|E|grey||flat|red|1-6|2.5|3|4|medium|brown|cutflower native-au z9-11
 Verticordia galeata|galeated featherflower|bush|linear|0.6|E|green||flat|gold|5-8|3|3|5|medium|brown|cutflower native-au z9-11
 Verticordia huegelii|variegated featherflower|bush|needle|0.4|E|green||flat|cream|2-6|1.2|1.5|2|medium|brown|cutflower native-au z9-11
-Verticordia insignis|insignis featherflower|bush|oval|0.3|E|green||flat|pink|2-5|1.8|1.5|3|medium|brown|cutflower native-au z9-11
+Verticordia insignis|featherflower|bush|oval|0.3|E|green||flat|pink|2-5|1.8|1.5|3|medium|brown|cutflower native-au z9-11
 Verticordia lepidophylla|scale-leaved featherflower|bush|scale|0.1|E|green||flat|yellow|5-7|3|3|5|medium|brown|cutflower native-au z9-11
 Verticordia monadelpha|pink woolly featherflower|bush|needle|0.8|E|green||flat|pink|3-6|3|4|4|medium|brown|cutflower native-au z9-11
 Verticordia multiflora|many-flowered featherflower|mound|needle|0.3|E|green||flat|yellow|4-7|1|1.3|1.6|medium|brown|cutflower native-au z9-11
 Verticordia muelleriana|Mueller's featherflower|upright|oval|0.4|E|grey||spike|crimson|5-7|4|2.5|7|medium|brown|cutflower native-au z9-11
-Verticordia oculata|oculata featherflower|bush|round|0.4|E|grey||flat|violet|4-7|2.5|3|4|medium|brown|cutflower native-au z9-11
+Verticordia oculata|featherflower|bush|round|0.4|E|grey||flat|violet|4-7|2.5|3|4|medium|brown|cutflower native-au z9-11
 Verticordia ovalifolia|oval-leaved featherflower|bush|oval|0.3|E|grey||flat|pink|4-7|2.5|2.5|4|medium|brown|cutflower native-au z9-11
 Verticordia picta|painted featherflower|bush|needle|0.4|E|green||flat|pink|2-5|2.5|2.5|4|medium|brown|cutflower native-au z9-11
 Verticordia serrata|serrate featherflower|bush|oval|0.3|E|green||flat|gold|2-5|1.5|1.3|3|medium|brown|cutflower native-au z9-11
@@ -4111,7 +4109,7 @@ Calytrix acutifolia|sharp-leaved starflower|bush|needle|0.4|E|green||star|cream|
 Calytrix angulata|yellow starflower|bush|needle|0.3|E|green||star|yellow|3-6|1.7|1.7|2.5|medium|brown|native-au z9-11
 Thryptomene baeckeacea|baeckea thryptomene|sprawl|spoon|0.2|E|green||star|pink|1-4|1.7|5|3|medium|brown|groundcover wall cutflower native-au z9-11
 Thryptomene denticulata|toothed thryptomene|bush|round|0.2|E|green||star|pink|1-4|3|4|5|medium|brown|cutflower native-au z9-11
-Thryptomene strongylophylla|strongylophylla thryptomene|bush|round|0.2|E|green||star|pink|1-4|3|4|5|medium|brown|cutflower native-au z9-11
+Thryptomene strongylophylla|thryptomene|bush|round|0.2|E|green||star|pink|1-4|3|4|5|medium|brown|cutflower native-au z9-11
 Thryptomene stenophylla|narrow-leaved thryptomene|bush|needle|0.2|E|green||star|pink|1-4|3|3|5|medium|brown|cutflower native-au z9-11
 Thryptomene micrantha|ribbed thryptomene|bush|oval|0.2|E|green||star|white|2-4|3|3|4|medium|brown|native-au z9-11
 Aluta maisonneuvei|desert myrtle, desert thryptomene, Thryptomene maisonneuvei|bush|scale|0.1|E|green||star|pink|12-4|3.5|3.5|6|medium|brown|z9-11 native-au
@@ -4156,20 +4154,20 @@ Conospermum longifolium|long-leaf smokebush|clump|linear|10|E|green||flat|white|
 Petrophile pedunculata|stalked conesticks|bush|cut|4|E|green||head|yellow|2-5|5|4|8|slow|brown|z8-10 native-au
 Petrophile canescens|grey conesticks, conesticks|bush|cut|3|E|grey||head|cream|2-5|4|4|6|slow|brown|z8-10 native-au
 Petrophile diversifolia|variable-leaved cone bush|bush|cut|4|E|green||head|white|2-5|6|5|10|slow|brown|cutflower native-au z9-11
-Petrophile divaricata|spreading cone bush|bush|cut|3|E|green||head|yellow|2-5|3.5|3.5|5|slow|brown|native-au z9-11
-Petrophile serruriae|fine-leaved cone bush|bush|cut|1.5|E|green||head|yellow|1-5|3|3|5|slow|brown|native-au z9-11
-Petrophile teretifolia|round-leaved cone bush|bush|needle|4|E|green||head|pink|2-5|3|3.5|4|slow|brown|cutflower native-au z9-11
-Petrophile squamata|scaly cone bush|bush|cut|1.2|E|green||spike|yellow|1-6|3|3|5|slow|brown|cutflower native-au z9-11
+Petrophile divaricata|cone bush|bush|cut|3|E|green||head|yellow|2-5|3.5|3.5|5|slow|brown|native-au z9-11
+Petrophile serruriae|cone bush|bush|cut|1.5|E|green||head|yellow|1-5|3|3|5|slow|brown|native-au z9-11
+Petrophile teretifolia|cone bush|bush|needle|4|E|green||head|pink|2-5|3|3.5|4|slow|brown|cutflower native-au z9-11
+Petrophile squamata|cone bush|bush|cut|1.2|E|green||spike|yellow|1-6|3|3|5|slow|brown|cutflower native-au z9-11
 Isopogon latifolius|broad-leaved coneflower, Stirling Range coneflower|bush|oval|3|E|green||head|magenta|3-6|6|5|9|slow|brown|cutflower native-au z9-11
-Isopogon buxifolius|box-leaf coneflower, boxwood coneflower|upright|oval|0.8|E|green||head|pink|1-5|4|3|6|slow|brown|cutflower native-au z9-11
-Isopogon sphaerocephalus|drumstick isopogon, Drummond's coneflower|bush|linear|4|E|green||head|cream|2-6|4|3|5|slow|brown|cutflower native-au z9-11
+Isopogon buxifolius|coneflower|upright|oval|0.8|E|green||head|pink|1-5|4|3|6|slow|brown|cutflower native-au z9-11
+Isopogon sphaerocephalus|drumstick isopogon|bush|linear|4|E|green||head|cream|2-6|4|3|5|slow|brown|cutflower native-au z9-11
 Isopogon teretifolius|nodding coneflower|bush|needle|4|E|green||head|pink|2-5|2.5|2.5|4|slow|brown|cutflower native-au z9-11
 Isopogon divergens|spreading coneflower|bush|cut|3|E|green||head|pink|1-5|4|4|6|slow|brown|cutflower native-au z9-11
 Isopogon longifolius|long-leaved coneflower|bush|lance|5|E|green||head|yellow|1-5|6|5|9|slow|brown|native-au z9-11
 Isopogon polycephalus|clustered coneflower|bush|linear|5|E|green||head|cream|2-5|5|4|7|slow|brown|native-au z9-11
 Isopogon fletcheri|Fletcher's drumsticks, Blackheath coneflower|bush|linear|4|E|green||head|cream|3-5|3|3|4|slow|brown|z8-10 native-au
 Isopogon ceratophyllus|horny conebush, wild Irishman|bush|cut|3|E|green||head|yellow|1-7|1.7|2|3|slow|brown|z8-10 native-au
-Isopogon petiolaris|stalked drumsticks|bush|cut|4|E|green||head|yellow|2-5|2.5|3|4|slow|brown|z8-10 native-au
+Isopogon petiolaris|drumsticks|bush|cut|4|E|green||head|yellow|2-5|2.5|3|4|slow|brown|z8-10 native-au
 Isopogon prostratus|prostrate cone bush|sprawl|cut|4|E|green||head|yellow|4-6|0.7|4|1|slow|brown|z8-10 groundcover native-au
 Isopogon tridens|three-toothed coneflower|bush|cut|4|E|green||head|cream|2-4|3|3|4|slow|brown|native-au z9-11
 Adenanthos argyreus|little woollybush, dwarf woolly bush|mound|cut|0.4|E|grey||lily|red|1-12|2.5|2.5|3.5|medium|brown|pot native-au z9-11
@@ -4241,7 +4239,7 @@ Eucalyptus gillenii|Mount Gillen mallee, mallee red gum|multi|lance|4|E|grey||br
 Corymbia bleeseri|glossy-leaved bloodwood, smooth-stemmed bloodwood|open|lance|5|E|green||brush|white|2-6|28|22|42|medium|white|z11-12 native-au
 Corymbia cadophora|twinleaf bloodwood|open|oval|5|E|grey||brush|cream|5-9|17|14|26|medium|brown|z11-12 native-au
 Corymbia collina|silver-leaved bloodwood|open|lance|5|E|silver||brush|white|11-4|24|18|38|medium|brown|z11-12 native-au
-Corymbia deserticola|desert bloodwood|open|heart|2.5|E|grey||brush|cream|1-6|16|13|25|slow|brown|z10-12 native-au
+Corymbia deserticola|bloodwood|open|heart|2.5|E|grey||brush|cream|1-6|16|13|25|slow|brown|z10-12 native-au
 Corymbia disjuncta|broad-leaved ghost gum|round|oval|6|D|green||brush|white|9-11|28|22|45|medium|white|z11-12 native-au
 Corymbia ferruginea|rusty bloodwood|open|oval|3|E|grey||brush|cream|12-5|20|16|32|medium|brown|z11-12 native-au
 Corymbia grandifolia|large-leaved cabbage gum, cabbage gum|round|oval|7|D|green||brush|white|8-10|30|24|48|medium|white|z11-12 native-au
@@ -4278,16 +4276,16 @@ Acacia xiphophylla|snakewood, snake-wood|spread|lance|5|E|grey||spike|yellow|2-8
 Acacia cochlearis|rigid wattle|bush|linear|1.2|E|dark||globe|yellow|1-4|6|7|10|medium|brown|screen native-au z9-11
 Acacia trachycarpa|minni ritchi, sweet-scented minni ritchi|open|linear|2|E|green||spike|yellow|4-8|11|11|18|medium|red|z10-12 native-au
 Acacia cupularis|cup wattle, coastal umbrella bush|bush|linear|3|E|green||globe|yellow|1-5|7|8|12|fast|brown|screen native-au z9-11
-Acacia assimilis|sandplain wattle, fine-leaved wattle|bush|needle|5|E|green||globe|yellow|1-4|8|8|13|medium|brown|native-au z9-11
+Acacia assimilis|wattle|bush|needle|5|E|green||globe|yellow|1-4|8|8|13|medium|brown|native-au z9-11
 Acacia pravifolia|coil-pod wattle|bush|oval|0.7|E|grey||spike|yellow|1-4|5|5|9|medium|brown|native-au z9-11
 Acacia confluens|Arkaroola wattle|bush|needle|3|E|green||globe|yellow|3-5|8|8|12|medium|brown|native-au z9-11
 Acacia nigricans|Esperance wattle, narrow winged wattle|bush|twice|1|E|dark||globe|yellow|2-6|5|5|7|medium|brown|native-au z9-11
 Acacia bancroftiorum|Bancroft's wattle|open|lance|8|E|grey||globe|yellow|11-2|16|12|24|fast|brown|native-au z9-11
 Acacia longispicata|slender-flowered wattle|round|lance|7|E|grey||spike|yellow|12-3|18|14|28|fast|brown|native-au z9-11
 Acacia farinosa|mealy wattle|bush|needle|1.5|E|green||globe|yellow|1-4|4|6|6|medium|brown|native-au z9-11
-Acacia umbellata|umbellate wattle|bush|oval|1.5|E|green||spike|yellow|4-8|6|6|9|fast|brown|z11-12 native-au
-Acacia incurva|curved wattle|sprawl|needle|1.5|E|green||globe|yellow|1-4|1.5|3|2.5|medium|brown|groundcover native-au z9-11
-Acacia cremiflora|cream-flowered wattle|sprawl|linear|2.5|E|green||globe|cream|1-4|1.7|4|3|medium|brown|z8-10 groundcover native-au
+Acacia umbellata|wattle|bush|oval|1.5|E|green||spike|yellow|4-8|6|6|9|fast|brown|z11-12 native-au
+Acacia incurva|wattle|sprawl|needle|1.5|E|green||globe|yellow|1-4|1.5|3|2.5|medium|brown|groundcover native-au z9-11
+Acacia cremiflora|wattle|sprawl|linear|2.5|E|green||globe|cream|1-4|1.7|4|3|medium|brown|z8-10 groundcover native-au
 Acacia gonoclada|ganambureng|bush|lance|3|E|green||spike|yellow|5-9|9|8|15|fast|brown|z11-12 native-au
 Banksia arborea|Yilgarn dryandra, Dryandra arborea|open|holly|3|E|grey||head|yellow|4-9|14|12|24|slow|grey|native-au z9-11
 Banksia bella|Wongan dryandra, Dryandra pulchella|bush|cut|4|E|dark||head|gold|1-3|4|4|5|slow|brown|cutflower native-au z9-11
@@ -4295,7 +4293,7 @@ Banksia falcata|prickly dryandra, Dryandra falcata|upright|holly|3|E|dark||head|
 Banksia mucronulata|swordfish dryandra, Dryandra mucronulata|bush|linear|9|E|green||head|yellow|9-2|6|5|9|slow|brown|cutflower native-au z9-11
 Banksia obtusa|shining honeypot, Dryandra obtusa|sprawl|cut|10|E|dark||head|gold|2-5|1|3|1.3|slow|brown|groundcover native-au z9-11
 Banksia rosserae|Rosser's banksia, desert banksia|round|lance|4|E|grey||spike|yellow|6-10|9|10|13|slow|grey|z9-10 native-au
-Banksia stuposa|stuposa dryandra, Dryandra stuposa|bush|linear|5|E|grey||head|yellow|12-3|7|6|10|medium|brown|cutflower screen native-au z9-11
+Banksia stuposa|Dryandra stuposa|bush|linear|5|E|grey||head|yellow|12-3|7|6|10|medium|brown|cutflower screen native-au z9-11
 Banksia vestita|summer dryandra, Dryandra vestita|bush|cut|3|E|dark||head|yellow|6-8|5|5|8|slow|brown|cutflower native-au z9-11
 Banksia lullfitzii|Southern Cross banksia, Lullfitz's banksia|bush|linear|6|E|green||spike|orange|9-12|4|5|5|slow|brown|native-au z9-11
 Banksia micrantha|small-flowered banksia|sprawl|linear|0.8|E|green||spike|yellow|9-11|1.8|3.5|2.5|slow|brown|groundcover native-au z9-11
@@ -4315,8 +4313,8 @@ Banksia glaucifolia|glaucous dryandra, Dryandra glauca|bush|holly|2|E|blue||head
 Grevillea benthamiana|Bentham's grevillea|bush|cut|4|E|silver||spike|red|5-10|6|6|10|medium|brown|z11-12 native-au
 Grevillea eryngioides|curly grevillea|sprawl|cut|5|E|blue||spike|yellow|3-6|1.5|5|5|medium|brown|native-au z9-11
 Grevillea leiophylla|wallum grevillea|bush|linear|1|E|green||lily|pink|1-6|2|2|3|medium|brown|native-au z9-11
-Grevillea leptopoda|slender-stalked grevillea|bush|cut|2|E|green||ball|white|2-5|4|6|6|medium|brown|native-au z9-11
-Grevillea lawrenceana|Lawrence's grevillea|bush|linear|2|E|green||ball|cream|2-5|5|6|8|fast|brown|native-au z9-11
+Grevillea leptopoda|grevillea, spider flower|bush|cut|2|E|green||ball|white|2-5|4|6|6|medium|brown|native-au z9-11
+Grevillea lawrenceana|grevillea, spider flower|bush|linear|2|E|green||ball|cream|2-5|5|6|8|fast|brown|native-au z9-11
 Grevillea lawrenceana subsp. lawrenceana|white spider grevillea, curviloba grevillea, Grevillea curviloba|sprawl|three|1.5|E|green||ball|white|2-5|3|8|8|fast|brown|groundcover screen native-au z9-11
 Grevillea parvula|Genoa grevillea|bush|lance|1|E|green||lily|pink|1-12|4|4|6|medium|brown|z8-10 native-au
 Grevillea polybotrya|caramel grevillea|bush|oval|3|E|grey||spike|cream|3-5|9|7|14|fast|brown|native-au z9-11
@@ -4324,58 +4322,58 @@ Grevillea pyramidalis|caustic bush, tjungurru|open|linear|6|E|grey||spike|cream|
 Grevillea renwickiana|Nerriga grevillea|sprawl|cut|6|E|green||spike|pink|4-6|0.6|8|1|medium|brown|z8-10 groundcover native-au
 Grevillea scapigera|Corrigin grevillea|sprawl|holly|2.5|E|green||globe|white|4-7|0.8|4|1.5|medium|brown|groundcover native-au z9-11
 Grevillea plurijuga subsp. superba|superb cascade grevillea, Grevillea superba|bush|cut|2|E|green||lily|pink|3-8|6|6|8|medium|brown|native-au z9-11
-Grevillea gillivrayi|New Caledonian red grevillea|open|lance|6|E|dark||spike|red|1-12|11|8|22|medium|brown|z10-12 native-au
+Grevillea gillivrayi|grevillea, spider flower|open|lance|6|E|dark||spike|red|1-12|11|8|22|medium|brown|z10-12 native-au
 Grevillea gariwerdensis|Grampians spider grevillea|bush|linear|0.8|E|green||lily|pink|2-6|3|3|4|medium|brown|z8-10 native-au
 Grevillea halmaturina|prickly grevillea, Kangaroo Island grevillea|bush|needle|0.7|E|green||lily|pink|1-6|2|3|3|medium|brown|native-au z9-11
-Grevillea kedumbensis|Kedumba grevillea|bush|linear|0.6|E|green||lily|silver|1-8|2|2|3|medium|brown|z8-10 native-au
+Grevillea kedumbensis|grevillea, spider flower|bush|linear|0.6|E|green||lily|silver|1-8|2|2|3|medium|brown|z8-10 native-au
 Grevillea obtusiflora|grey grevillea|sprawl|linear|0.8|E|grey||lily|pink|1-5|2|5|4|medium|brown|z8-10 native-au
 Grevillea rogersoniana|Rogerson's grevillea|bush|spoon|1|E|green||lily|pink|1-9|9|8|15|fast|brown|screen native-au z9-11
-Grevillea virgata|virgate grevillea|bush|needle|1|E|green||lily|pink|6-10|4|5|6|medium|brown|native-au z9-11
-Grevillea punctata|spotted grevillea|bush|oval|0.8|E|green||lily|red|2-6|4|4|6|medium|brown|native-au z9-11
+Grevillea virgata|grevillea, spider flower|bush|needle|1|E|green||lily|pink|6-10|4|5|6|medium|brown|native-au z9-11
+Grevillea punctata|grevillea, spider flower|bush|oval|0.8|E|green||lily|red|2-6|4|4|6|medium|brown|native-au z9-11
 Hakea eyreana|straggly corkbark, corkwood, corkbark|open|needle|4|E|grey||spike|yellow|2-7|13|10|22|slow|dark|native-au z9-11
 Hakea grammatophylla|ranges corkwood, Hakea multilineata var. grammatophylla|open|strap|7|E|green||spike|pink|3-9|9|6|14|medium|grey|native-au z9-11
 Hakea lasiantha|woolly-flowered hakea|bush|oval|1.5|E|green||flat|cream|1-4|6|5|9|medium|brown|native-au z9-11
 Hakea pulvinifera|Lake Keepit hakea|open|needle|4|E|grey||spike|cream|3-5|7|5|11|slow|grey|z8-10 native-au
-Hakea megadenia|Furneaux hakea|bush|linear|3|E|dark||flat|white|3-5|12|9|22|medium|grey|z8-10 screen native-au
+Hakea megadenia|hakea|bush|linear|3|E|dark||flat|white|3-5|12|9|22|medium|grey|z8-10 screen native-au
 Hakea trineura|three-nerved hakea|bush|spoon|3|E|green||spike|yellow|1-4|6|7|10|medium|brown|native-au z9-11
 Hakea chordophylla|bull oak, corkwood, bootlace oak|open|needle|11|E|grey||spike|yellow|5-9|12|9|20|slow|dark|z10-12 native-au
-Hakea marginata|bordered hakea|bush|lance|1.2|E|green||flat|white|1-4|5|5|8|medium|brown|native-au z9-11
+Hakea marginata|hakea|bush|lance|1.2|E|green||flat|white|1-4|5|5|8|medium|brown|native-au z9-11
 Hakea vittata|limestone needlebush, hooked needlewood|bush|needle|2|E|green||flat|white|1-3|4|5|8|medium|brown|native-au z9-11
 Melaleuca coccinea|goldfields bottlebrush|bush|heart|0.4|E|green||brush|red|4-7|6|5|8|medium|brown|cutflower native-au z9-11
 Melaleuca cliffortioides|staghorn honey-myrtle|bush|holly|0.4|E|dark||brush|white|2-6|7|7|11|medium|peeling|native-au z9-11
 Melaleuca oxyphylla|pointed-leaved honey-myrtle|bush|needle|0.8|E|green||globe|cream|1-5|5|5|8|medium|brown|native-au z9-11
-Melaleuca papillosa|rough honey-myrtle|bush|oval|0.4|E|dark||brush|pink|9-3|5|4|8|medium|brown|native-au z9-11
+Melaleuca papillosa|honey-myrtle|bush|oval|0.4|E|dark||brush|pink|9-3|5|4|8|medium|brown|native-au z9-11
 Melaleuca megalongensis|Megalong Valley bottlebrush, Callistemon megalongensis|bush|linear|1.7|E|green||brush|crimson|4-7|7|7|12|medium|brown|z8-10 water native-au
-Melaleuca trichophylla|hairy-leaved honey-myrtle|mound|needle|0.5|E|green||globe|pink|2-6|2.5|3.5|4|medium|brown|cutflower native-au z9-11
+Melaleuca trichophylla|honey-myrtle|mound|needle|0.5|E|green||globe|pink|2-6|2.5|3.5|4|medium|brown|cutflower native-au z9-11
 Melaleuca parvistaminea|rough-barked honey-myrtle|bush|needle|0.4|E|dark||brush|cream|3-5|9|8|15|fast|brown|z8-10 water screen native-au
 Leptospermum arachnoides|spidery tea-tree|bush|needle|0.6|E|green||star|white|4-7|4|4|6|medium|peeling|z8-10 native-au
-Leptospermum deuense|Deua tea-tree|bush|linear|0.6|E|green||star|white|3-5|6|5|10|medium|peeling|z8-10 native-au
+Leptospermum deuense|tea-tree|bush|linear|0.6|E|green||star|white|3-5|6|5|10|medium|peeling|z8-10 native-au
 Leptospermum emarginatum|twin-flower tea-tree|bush|lance|1|E|green||star|white|4-7|9|7|14|fast|peeling|z8-10 water native-au
-Leptospermum epacridoideum|heath-leaved tea-tree|bush|oval|0.3|E|dark||star|white|5-8|6|5|9|medium|peeling|native-au z9-11
-Leptospermum gregarium|swampy tea-tree|bush|needle|0.6|E|green||star|white|5-7|5|5|9|medium|peeling|z7-9 water native-au
+Leptospermum epacridoideum|tea-tree|bush|oval|0.3|E|dark||star|white|5-8|6|5|9|medium|peeling|native-au z9-11
+Leptospermum gregarium|tea-tree|bush|needle|0.6|E|green||star|white|5-7|5|5|9|medium|peeling|z7-9 water native-au
 Leptospermum novae-angliae|New England tea-tree|bush|lance|0.6|E|dark||star|white|3-6|6|5|10|medium|brown|z7-9 native-au
-Leptospermum oreophilum|mountain tea-tree|bush|linear|0.8|E|grey||star|white|2-5|5|5|9|medium|brown|z8-10 native-au
+Leptospermum oreophilum|tea-tree|bush|linear|0.8|E|grey||star|white|2-5|5|5|9|medium|brown|z8-10 native-au
 Leptospermum riparium|river tea-tree|bush|lance|0.7|E|green||star|white|5-7|10|8|16|fast|peeling|z8-9 water native-au
 Leptospermum turbinatum|shiny tea-tree, Grampians tea-tree|bush|spoon|0.7|E|dark||star|white|3-6|5|6|8|medium|brown|z8-10 hedge screen native-au
 Leptospermum minutifolium|small-leaved tea-tree|bush|spoon|0.2|E|dark||star|white|3-6|6|5|9|medium|brown|z7-10 hedge native-au
-Leptospermum variabile|variable tea-tree|bush|lance|0.6|E|green||star|white|3-5|9|7|15|fast|peeling|z8-10 native-au
+Leptospermum variabile|tea-tree|bush|lance|0.6|E|green||star|white|3-5|9|7|15|fast|peeling|z8-10 native-au
 Leptospermum javanicum|Java tea-tree, gelam bukit|round|lance|1.2|E|dark||star|white|1-12|14|11|24|medium|peeling|z10-12 native-au
 Leptospermum glabrescens|smooth tea-tree|bush|lance|0.8|E|green||star|white|4-7|9|7|14|medium|peeling|z8-10 native-au
 Gaudium coriaceum|green tea-tree, mallee tea-tree, Leptospermum coriaceum|bush|lance|0.8|E|green||star|white|1-4|6|7|10|medium|brown|native-au z9-11
 Gaudium glaucescens|smoky tea-tree, Leptospermum glaucescens|bush|lance|0.6|E|blue||star|white|4-7|9|7|15|medium|brown|z8-10 native-au
 Gaudium multicaule|silver tea-tree, Leptospermum multicaule|bush|lance|0.4|E|silver||star|pink|2-5|3.5|4|6|medium|brown|z8-10 native-au
 Gaudium myrsinoides|silky tea-tree, heath tea-tree, Leptospermum myrsinoides|bush|spoon|0.3|E|grey||star|white|3-6|4|4|7|medium|brown|z8-10 native-au
-Gaudium microcarpum|small-fruited tea-tree, Leptospermum microcarpum|bush|oval|0.4|E|dark||star|white|1-5|7|6|11|medium|peeling|native-au z9-11
-Gaudium parvifolium|lemon-scented small tea-tree, Leptospermum parvifolium|bush|oval|0.3|E|dark||star|pink|2-4|4|4|6|medium|brown|z8-10 pot native-au
-Gaudium polyanthum|creek tea-tree, Leptospermum polyanthum|bush|oval|0.5|E|dark||star|white|4-6|9|8|15|fast|brown|z8-10 water native-au
+Gaudium microcarpum|tea-tree, Leptospermum microcarpum|bush|oval|0.4|E|dark||star|white|1-5|7|6|11|medium|peeling|native-au z9-11
+Gaudium parvifolium|small-leaved tea-tree, Leptospermum parvifolium|bush|oval|0.3|E|dark||star|pink|2-4|4|4|6|medium|brown|z8-10 pot native-au
+Gaudium polyanthum|tea-tree, Leptospermum polyanthum|bush|oval|0.5|E|dark||star|white|4-6|9|8|15|fast|brown|z8-10 water native-au
 Gaudium semibaccatum|wallum tea-tree, Leptospermum semibaccatum|bush|linear|0.4|E|green||star|white|1-4|4|4|7|medium|brown|water native-au z9-11
 Gaudium divaricatum|spreading tea-tree, Leptospermum divaricatum|bush|spoon|0.3|E|dark||star|white|3-5|8|8|13|medium|brown|native-au z9-11
-Gaudium neglectum|ironstone tea-tree, Leptospermum neglectum|bush|oval|0.4|E|dark||star|white|2-5|8|7|14|medium|brown|native-au z9-11
+Gaudium neglectum|tea-tree, Leptospermum neglectum|bush|oval|0.4|E|dark||star|white|2-5|8|7|14|medium|brown|native-au z9-11
 Aggreflorum luehmannii|Glass House Mountains tea-tree, Leptospermum luehmannii|bush|oval|1.5|E|green||star|white|6-8|11|9|20|fast|peeling|screen native-au z9-11
 Aggreflorum ellipticum|white's tea-tree, Leptospermum whitei|bush|linear|0.8|E|green||star|white|1-5|10|8|16|fast|peeling|water screen native-au z9-11
-Aggreflorum purpurascens|peeling tea-tree, Leptospermum purpurascens|open|linear|2|E|grey||star|white|3-8|15|11|26|medium|peeling|z10-12 native-au
+Aggreflorum purpurascens|tea-tree, Leptospermum purpurascens|open|linear|2|E|grey||star|white|3-8|15|11|26|medium|peeling|z10-12 native-au
 Leptospermopsis erubescens|roadside tea-tree, Leptospermum erubescens|bush|spoon|0.3|E|grey||star|white|1-4|6|6|9|medium|brown|native-au z9-11
-Leptospermopsis roei|Roe's tea-tree, Leptospermum roei|bush|spoon|0.4|E|green||star|pink|1-4|6|6|9|medium|brown|native-au z9-11
+Leptospermopsis roei|tea-tree, Leptospermum roei|bush|spoon|0.4|E|green||star|pink|1-4|6|6|9|medium|brown|native-au z9-11
 Syzygium angophoroides|Yarrabah satinash|oval|lance|4|E|dark||brush|cream|11-2|35|22|70|medium|brown|z10-12 water shade native-au
 Syzygium alatoramulum|tinkling satinash, small-leaved satinash|round|lance|1.5|E|dark||brush|white|5-9|18|13|35|medium|brown|z10-12 hedge screen edible native-au
 Syzygium gustavioides|grey satinash, water gum, watergum satinash|round|oval|6|E|dark||brush|cream|12-3|40|26|80|medium|grey|z10-12 shade native-au
@@ -4486,7 +4484,7 @@ Gastrolobium spinosum|prickly poison|bush|holly|1.3|E|green||pea|orange|2-6|4|4|
 Gastrolobium latifolium|broad-leaved brachysema, Brachysema latifolium|mat|oval|1.8|E|dark||pea|red|1-5|0.4|5|0.7|medium||groundcover native-au z9-11
 Gastrolobium melanopetalum|black-flowered brachysema, Brachysema melanopetalum|bush|oval|1.5|E|dark||pea|black|1-5|5|5|7|medium|brown|native-au z9-11
 Gastrolobium leakeanum|Mount Barren pea|bush|oval|2.5|E|dark||pea|red|3-7|6|5|9|medium|brown|native-au z9-11
-Kennedia carinata|keeled running postman|trail|three|1|E|dark||pea|red|2-5|0.3|3|0.6|medium||groundcover native-au z9-11
+Kennedia carinata|kennedia, coral pea|trail|three|1|E|dark||pea|red|2-5|0.3|3|0.6|medium||groundcover native-au z9-11
 Kennedia glabrata|Northcliffe kennedia|mat|three|1.5|E|green||pea|red|3-5|0.3|5|0.5|fast||groundcover native-au z9-11
 Kennedia microphylla|small-leaved kennedia|mat|three|0.5|E|dark||pea|red|3-5|0.2|3|0.3|medium||groundcover native-au z9-11
 Kennedia procurrens|purple running pea|trail|three|3|E|green||pea|lavender|1-4|0.7|8|1|fast||groundcover native-au z9-11
@@ -4513,17 +4511,17 @@ Lotus australis|austral trefoil|mat|three|1.2|E|green||pea|pink|3-8|0.7|1.7|1.5|
 Eremophila abietina|spotted poverty bush|bush|linear|0.6|E|green||trumpet|lavender|1-5|4|3.5|6|medium|brown|native-au z9-11
 Eremophila battii|Batt's emu bush|bush|spoon|0.4|E|grey||trumpet|purple|1-5|1.5|2|2.3|medium|brown|native-au z9-11
 Eremophila bowmanii|Bowman's emu bush, silver turkeybush|bush|linear|0.7|E|silver||trumpet|lavender|1-9|2.5|3|5|medium|grey|native-au z9-11
-Eremophila caerulea|blue emu bush|bush|needle|0.3|E|green||trumpet|blue|3-7|2|2.5|3|medium|brown|native-au z9-11
+Eremophila caerulea|emu bush, poverty bush|bush|needle|0.3|E|green||trumpet|blue|3-7|2|2.5|3|medium|brown|native-au z9-11
 Eremophila clarkei|turpentine bush, Clarke's fuchsia bush|bush|linear|1.5|E|green||trumpet|white|1-6|6|5|10|medium|dark|native-au z9-11
-Eremophila compacta|compact emu bush|mound|spoon|0.4|E|silver||trumpet|lavender|1-5|2|2.5|3|medium|grey|pot native-au z9-11
+Eremophila compacta|emu bush, poverty bush|mound|spoon|0.4|E|silver||trumpet|lavender|1-5|2|2.5|3|medium|grey|pot native-au z9-11
 Eremophila crassifolia|trim emubush, thick-leaf emu-bush|bush|oval|0.2|E|green||trumpet|lavender|2-6|2|2|3|medium|brown|native-au z9-11
 Eremophila dalyana|Channel Country fuchsia, Daly's emu bush|bush|linear|2|E|green||trumpet|lavender|1-4|9|7|15|medium|dark|native-au z9-11
-Eremophila dempsteri|Dempster's emu bush|upright|needle|0.3|E|green||trumpet|lavender|2-5|7|5|10|medium|brown|native-au z9-11
+Eremophila dempsteri|emu bush, poverty bush|upright|needle|0.3|E|green||trumpet|lavender|2-5|7|5|10|medium|brown|native-au z9-11
 Eremophila deserti|turkey bush, Ellangowan poison bush|bush|linear|1.5|E|green||trumpet|white|1-5|5|5|9|medium|brown|toxic native-au z9-11
 Eremophila divaricata|spreading emu-bush|bush|spoon|0.3|E|green||trumpet|lavender|2-6|4|5|6|medium|grey|water native-au z9-11
 Eremophila duttonii|harlequin fuchsia bush, budda, red poverty|bush|linear|1|E|green||trumpet|red|1-6|6|5|11|medium|brown|native-au z9-11
 Eremophila elderi|aromatic emu bush|bush|oval|2|E|green||trumpet|lavender|1-6|4|4|7|medium|brown|native-au z9-11
-Eremophila flaccida|flaccid emu bush|bush|lance|2|E|green||trumpet|purple|1-6|3|3|4|medium|brown|native-au z9-11
+Eremophila flaccida|emu bush, poverty bush|bush|lance|2|E|green||trumpet|purple|1-6|3|3|4|medium|brown|native-au z9-11
 Eremophila forrestii|Wilcox bush, Forrest's emu bush|bush|oval|0.7|E|silver||trumpet|pink|1-9|3|3|5|medium|grey|native-au z9-11
 Eremophila fraseri|burra, jilarnu, turpentine bush|bush|oval|1.5|E|dark||trumpet|red|1-9|7|7|12|medium|brown|native-au z9-11
 Eremophila freelingii|limestone fuchsia, rock fuchsia bush|bush|lance|2|E|grey||trumpet|lavender|1-9|5|5|8|medium|brown|medicinal native-au z9-11
@@ -4535,12 +4533,12 @@ Eremophila interstans|emu bush|bush|linear|0.6|E|green||star|white|2-5|7|6|14|me
 Eremophila ionantha|violet-flowered eremophila|bush|needle|0.8|E|green||trumpet|violet|1-5|4|4|7|medium|brown|native-au z9-11
 Eremophila koobabbiensis|Koobabbie eremophila|bush|spoon|0.7|E|dark||trumpet|lavender|1-4|4|3|6|medium|brown|native-au z9-11
 Eremophila latrobei|crimson turkey bush, native fuchsia, Latrobe's emu bush|bush|linear|0.8|E|silver||trumpet|crimson|1-9|4|3.5|8|medium|grey|cutflower native-au z9-11
-Eremophila lehmanniana|Lehmann's emu bush|bush|linear|0.6|E|green||trumpet|lavender|1-5|4|4|7|medium|brown|native-au z9-11
-Eremophila linearis|linear-leaf emu bush|bush|linear|1.7|E|green||trumpet|lavender|1-6|7|6|10|medium|brown|native-au z9-11
+Eremophila lehmanniana|emu bush, poverty bush|bush|linear|0.6|E|green||trumpet|lavender|1-5|4|4|7|medium|brown|native-au z9-11
+Eremophila linearis|emu bush, poverty bush|bush|linear|1.7|E|green||trumpet|lavender|1-6|7|6|10|medium|brown|native-au z9-11
 Eremophila maitlandii|Shark Bay poverty bush|bush|linear|1.3|E|silver||trumpet|lavender|1-6|4|3|7|medium|grey|native-au z9-11
 Eremophila margarethae|sandbank poverty bush|bush|linear|0.7|E|silver||trumpet|lavender|1-9|2|2.5|3.5|medium|grey|native-au z9-11
 Eremophila miniata|kopi poverty bush|bush|lance|1|E|grey||trumpet|red|1-6|6|6|11|medium|brown|native-au z9-11
-Eremophila mirabilis|miracle emu bush|bush|lance|1.5|E|grey||trumpet|red|1-5|5|5|8|medium|brown|native-au z9-11
+Eremophila mirabilis|emu bush, poverty bush|bush|lance|1.5|E|grey||trumpet|red|1-5|5|5|8|medium|brown|native-au z9-11
 Eremophila neglecta|neglected emu bush|bush|lance|1|E|green||trumpet|red|1-9|5|5|8|medium|brown|native-au z9-11
 Eremophila paisleyi|Paisley's emu bush|bush|linear|1.3|E|green||trumpet|white|1-6|6|6|10|medium|brown|native-au z9-11
 Eremophila pantonii|Panton's emu bush, broombush emu bush|upright|linear|0.8|E|grey||trumpet|lavender|1-6|6|5|9|medium|grey|native-au z9-11
@@ -4556,7 +4554,7 @@ Eremophila splendens|splendid emu bush|bush|oval|1|E|silver||trumpet|red|1-5|4|3
 Eremophila spathulata|spoon-leaved eremophila|bush|spoon|0.6|E|silver||trumpet|violet|1-5|2.5|2.5|3.5|medium|grey|native-au z9-11
 Eremophila subfloccosa|dense-felted emu bush|bush|oval|0.4|E|silver||trumpet|green|1-6|2.5|4|4|medium|grey|groundcover native-au z9-11
 Eremophila undulata|wavy-leaved eremophila|bush|lance|0.8|E|green||trumpet|red|1-6|3|4|5|medium|brown|native-au z9-11
-Eremophila veneta|blue-green emu bush|bush|oval|0.7|E|silver||trumpet|purple|2-6|3|3|5|medium|grey|native-au z9-11
+Eremophila veneta|emu bush, poverty bush|bush|oval|0.7|E|silver||trumpet|purple|2-6|3|3|5|medium|grey|native-au z9-11
 Eremophila virens|green-flowered emu bush, Campion eremophila|bush|lance|3|E|dark||trumpet|green|1-4|8|5|15|medium|brown|native-au z9-11
 Eremophila viscida|varnish bush|bush|lance|2|E|green||trumpet|white|2-5|10|7|18|medium|brown|native-au z9-11
 Eremophila weldii|purple desert fuchsia|bush|linear|0.4|E|green||trumpet|lavender|1-6|3|4|6|medium|brown|native-au z9-11
@@ -4564,7 +4562,7 @@ Eremophila willsii|sandhill native fuchsia, Wills' fuchsia bush|bush|oval|1.2|E|
 Eremophila youngii|Young's emu bush|bush|linear|1.7|E|silver||trumpet|pink|1-9|6|6|9|medium|grey|screen native-au z9-11
 Eremophila santalina|sandalwood emu bush|weep|linear|2.5|E|green||trumpet|white|2-5|11|8|20|medium|brown|screen native-au z9-11
 Eremophila macmillaniana|grey turpentine bush|bush|lance|1.3|E|grey||trumpet|red|1-9|4|4|6|medium|brown|native-au z9-11
-Eremophila muelleriana|Mueller's emu bush|bush|oval|0.6|E|silver||trumpet|purple|1-6|4|4|7|medium|grey|native-au z9-11
+Eremophila muelleriana|emu bush, poverty bush|bush|oval|0.6|E|silver||trumpet|purple|1-6|4|4|7|medium|grey|native-au z9-11
 Eremophila dichroantha|bale-hook eremophila|bush|needle|0.3|E|green||trumpet|lavender|2-6|5|5|8|medium|brown|native-au z9-11
 Eremophila behriana|rough emu bush|sprawl|spoon|0.4|E|green||trumpet|lavender|2-6|1|2|1.7|medium|brown|groundcover native-au z9-11
 Prostanthera behriana|downy mintbush|bush|oval|0.4|E|green||bell|lavender|2-6|4|4|7|medium|brown|native-au z9-11
@@ -4575,7 +4573,7 @@ Prostanthera densa|Cliff mintbush, dense mintbush|bush|oval|0.4|E|dark||bell|vio
 Prostanthera discolor|mauve mintbush|bush|oval|0.5|E|dark||bell|violet|2-5|5|4|7|fast|brown|z8-10 native-au
 Prostanthera eurybioides|Monarto mintbush|sprawl|linear|0.2|E|dark||bell|violet|3-5|1.5|3.5|2.5|medium|brown|native-au z9-11
 Prostanthera granitica|granite mintbush|bush|oval|0.4|E|grey||bell|violet|2-5|4|4|6|medium|brown|z8-10 native-au
-Prostanthera grylloana|scarlet mintbush|bush|oval|0.3|E|green||trumpet|red|1-5|3|3|5|medium|brown|native-au z9-11
+Prostanthera grylloana|mintbush|bush|oval|0.3|E|green||trumpet|red|1-5|3|3|5|medium|brown|native-au z9-11
 Prostanthera hirtula|hairy mintbush|bush|linear|0.7|E|green||bell|violet|2-5|5|5|9|fast|brown|z8-10 native-au
 Prostanthera howelliae|narrow-leaved mintbush|bush|linear|0.2|E|dark||bell|violet|2-5|4|4|6|medium|brown|z8-10 pot native-au
 Prostanthera linearis|narrow-leaf mint bush|bush|linear|1.3|E|green||bell|white|2-6|6|5|10|fast|brown|z8-10 native-au
@@ -4592,7 +4590,7 @@ Prostanthera stricta|Mount Vincent mintbush|bush|oval|0.5|E|green||bell|violet|2
 Prostanthera teretifolia|turpentine mintbush|bush|needle|0.6|E|grey||bell|violet|2-5|3.5|3.5|5|medium|brown|z8-10 native-au
 Prostanthera violacea|violet mintbush|bush|round|0.2|E|dark||bell|violet|2-5|5|4|7|medium|brown|z8-10 native-au
 Prostanthera walteri|blotchy mintbush, monkey mint-bush|sprawl|oval|0.8|E|dark||trumpet|green|4-8|3|4.5|6|medium|brown|z7-9 native-au
-Prostanthera megacalyx|Barakula mintbush|bush|linear|0.4|E|green||trumpet|red|1-6|3|3|4|medium|brown|native-au z9-11
+Prostanthera megacalyx|mintbush|bush|linear|0.4|E|green||trumpet|red|1-6|3|3|4|medium|brown|native-au z9-11
 Hemigenia purpurea|narrow-leaved hemigenia, common hemigenia|bush|needle|0.4|E|green||lip|violet|1-6|3|3|5|medium|brown|native-au z9-11
 Hemigenia sericea|silky hemigenia|bush|lance|0.8|E|silver||lip|lavender|1-5|3|3|5|medium|brown|native-au z9-11
 Westringia angustifolia|narrow-leaf westringia, scabrous westringia|bush|needle|0.8|E|dark||lip|white|2-6|5|4|8|medium|brown|z8-9 hedge native-au
@@ -4604,7 +4602,7 @@ Westringia rigida|stiff westringia|bush|needle|0.3|E|grey||lip|white|2-9|2|2.5|3
 Westringia rubiifolia|sticky westringia|bush|linear|0.7|E|dark||lip|white|3-7|3|3|5|medium|brown|z8-9 native-au
 Westringia senifolia|alpine westringia|bush|needle|0.6|E|dark||lip|white|4-7|4|4|7|medium|brown|z7-9 native-au
 Boronia alata|winged boronia|bush|pinnate|1.5|E|dark||star|pink|2-6|4|4|7|medium|brown|screen native-au z9-11
-Boronia crassipes|slender swamp boronia|upright|linear|1|E|green||bell|pink|2-5|3.5|2.5|6|medium|brown|water native-au z9-11
+Boronia crassipes|boronia|upright|linear|1|E|green||bell|pink|2-5|3.5|2.5|6|medium|brown|water native-au z9-11
 Boronia deanei|Deane's boronia|bush|needle|0.4|E|green||star|pink|2-6|2.5|2.5|4.5|medium|brown|z8-10 water native-au
 Boronia edwardsii|island boronia, Edwards' boronia|bush|cut|0.3|E|dark||star|pink|2-6|1.5|1.5|3|medium|brown|native-au z9-11
 Boronia falcifolia|wallum boronia|upright|three|0.5|E|green||star|pink|1-5|2|1.5|3|medium|brown|water native-au z9-11
@@ -4620,11 +4618,11 @@ Boronia molloyae|tall boronia, Boronia elatior|bush|pinnate|1.5|E|green||bell|ro
 Boronia pilosa|hairy boronia|bush|three|0.4|E|green||star|pink|2-6|2.5|2|4|medium|brown|z8-10 native-au
 Boronia rosmarinifolia|forest boronia, rosemary boronia|bush|linear|0.8|E|dark||star|pink|1-4|3|2.5|5|medium|brown|native-au z9-11
 Boronia safrolifera|safrole boronia|bush|pinnate|1.2|E|green||star|pink|2-5|3|2.5|5|medium|brown|water native-au z9-11
-Boronia spathulata|spathulate boronia|upright|spoon|0.8|E|green||star|pink|2-6|1.7|1.3|3|medium||water native-au z9-11
+Boronia spathulata|boronia|upright|spoon|0.8|E|green||star|pink|2-6|1.7|1.3|3|medium||water native-au z9-11
 Boronia thujona|bronzy boronia, thujone boronia|bush|pinnate|2|E|dark||star|rose|2-5|6|5|11|fast|brown|z8-10 native-au
 Boronia parviflora|swamp boronia|sprawl|lance|0.7|E|green||star|pink|3-7|0.8|1.2|1.5|medium||z8-10 water native-au
 Boronia rhomboidea|broad-leaved boronia, rhomboid boronia|sprawl|round|0.6|E|green||star|white|3-6|1|1.7|2|medium||z7-9 native-au
-Boronia ovata|Darling Range boronia|bush|oval|0.6|E|blue||star|rose|2-6|1.3|1.3|2|medium|brown|native-au z9-11
+Boronia ovata|boronia|bush|oval|0.6|E|blue||star|rose|2-6|1.3|1.3|2|medium|brown|native-au z9-11
 Cyanothamnus coerulescens|blue boronia, Boronia coerulescens|bush|needle|0.3|E|green||star|blue|1-5|1.7|1.3|2.7|medium|brown|pot native-au z9-11
 Cyanothamnus nanus|dwarf boronia, small boronia, Boronia nana|mat|three|0.4|E|green||star|pink|3-6|0.4|1|0.7|medium||z8-10 native-au
 Cyanothamnus quadrangulus|narrow-leaved boronia, Boronia anethifolia|bush|feathery|1.2|E|green||star|pink|2-5|3|2.5|4|medium|brown|z8-10 native-au
@@ -4669,7 +4667,7 @@ Pimelea suaveolens|scented banjine, silky-yellow banjine|upright|lance|1|E|green
 Pimelea sylvestris|pink banjine, forest riceflower|bush|lance|1|E|blue||ball|pink|3-6|2.5|2.5|3.3|medium|brown|cutflower native-au z9-11
 Pimelea sulphurea|yellow banjine|upright|oval|0.4|E|blue||ball|yellow|2-5|1.5|1.2|2.5|medium||native-au z9-11
 Pimelea treyvaudii|grey rice-flower|bush|lance|1.2|E|green||ball|white|4-7|2.5|2|4|medium|brown|z8-9 cutflower native-au
-Pimelea gnidia|forest riceflower|bush|lance|0.7|E|dark||ball|pink|4-8|3|3|5|medium|brown|z8-9 native-au
+Pimelea gnidia|riceflower|bush|lance|0.7|E|dark||ball|pink|4-8|3|3|5|medium|brown|z8-9 native-au
 Pimelea traversii|Travers' pimelea|mound|round|0.3|E|blue||ball|white|5-8|1.5|1.7|2.5|slow|brown|z7-9 pot native-au
 Pimelea oreophila|mountain pinatoro, New Zealand daphne|mat|oval|0.3|E|green||ball|white|5-8|0.3|1.2|0.5|slow||z7-9 groundcover native-au
 Pimelea villosa subsp. arenaria|sand daphne, autetaranga, toroheke|sprawl|oval|0.4|E|silver||ball|white|3-9|1|3|1.7|medium||z8-10 groundcover native-au
@@ -4777,7 +4775,7 @@ Waitzia acuminata|orange immortelle|leafy|linear|1.5|D|green||head|orange|2-4|1|
 Waitzia nitida|golden waitzia|leafy|linear|1.5|D|green||head|yellow|3-5|1|0.6|1.6|fast||cutflower native-au z9-11
 Waitzia suaveolens|fragrant waitzia|leafy|linear|2|D|green||head|white|3-6|1|0.6|1.8|fast||cutflower native-au z9-11
 Haastia pulvinaris|vegetable sheep, giant vegetable sheep|cushion|oval|0.4|E|silver||head|yellow|6-8|0.8|2.5|1.2|slow||z6-8 native-au
-Haastia recurva|recurved haastia|mat|spoon|0.6|E|silver||head|cream|6-8|0.3|1|0.4|slow||z6-8 native-au
+Haastia recurva|haastia|mat|spoon|0.6|E|silver||head|cream|6-8|0.3|1|0.4|slow||z6-8 native-au
 Ewartia planchonii|cushion everlasting|cushion|oval|0.3|E|silver||head|white|6-8|0.2|1.5|0.3|slow||z7-8 native-au
 Rhodanthe chlorocephala|pink and white everlasting, rosy everlasting, Helipterum roseum, acroclinium, paper daisy|leafy|lance|1.5|D|grey||daisy|pink|2-5|1.5|0.7|2|fast||cutflower z2-11 native-au
 Rhodanthe floribunda|common white sunray, large white sunray|mound|linear|1|D|grey||daisy|white|1-5|0.8|1|1.2|fast||native-au z9-11
@@ -4794,7 +4792,7 @@ Celmisia angustifolia|narrow-leaved mountain daisy|mound|linear|1.7|E|green||dai
 Celmisia bellidioides|everlasting mountain daisy|mat|spoon|0.4|E|dark||daisy|white|5-8|0.2|1.2|0.3|slow||z6-8 pot native-au
 Celmisia dallii|Dall's mountain daisy|rosette|lance|4|E|green||daisy|white|6-8|0.8|1.2|1|slow||z6-8 native-au
 Celmisia densiflora|dense mountain daisy|clump|lance|5|E|green||daisy|white|6-8|1|1.5|1.3|slow||z6-8 native-au
-Celmisia discolor|discoloured mountain daisy|mat|spoon|1.2|E|grey||daisy|white|6-8|0.4|2|0.6|slow||z6-8 groundcover native-au
+Celmisia discolor|mountain daisy, New Zealand daisy|mat|spoon|1.2|E|grey||daisy|white|6-8|0.4|2|0.6|slow||z6-8 groundcover native-au
 Celmisia gracilenta|pekapeka, dainty daisy|rosette|linear|5|E|green||daisy|white|5-8|0.8|0.8|1.3|medium||z7-9 native-au
 Celmisia hectorii|Hector's daisy|mat|spoon|0.6|E|silver||daisy|white|6-8|0.3|1.5|0.4|slow||z6-8 native-au
 Celmisia lyallii|false Spaniard|rosette|sword|14|E|green||daisy|white|6-8|1.2|1.5|1.7|slow||z6-8 native-au
@@ -4809,12 +4807,12 @@ Celmisia petriei|dagger daisy, Petrie's mountain daisy|rosette|sword|10|E|green|
 Celmisia armstrongii|Armstrong's daisy|rosette|sword|11|E|green||daisy|white|6-8|1.2|1.5|1.7|slow||z6-8 native-au
 Celmisia latifolia|Victorian snow daisy|clump|lance|6|E|silver||daisy|white|6-8|1|1.5|1.3|medium||z7-9 native-au
 Celmisia saxifraga|small snow daisy|rosette|linear|2|E|silver||daisy|white|6-8|0.4|0.7|0.6|slow||z7-8 native-au
-Brachyglottis buchananii|southern groundsel shrub, Senecio elaeagnifolius var. buchananii|bush|oval|3|E|dark||panicle|yellow|5-7|5|5|9|medium|brown|z7-9 hedge native-au
+Brachyglottis buchananii|tree groundsel, Senecio elaeagnifolius var. buchananii|bush|oval|3|E|dark||panicle|yellow|5-7|5|5|9|medium|brown|z7-9 hedge native-au
 Brachyglottis hectorii|tree daisy, Hector's groundsel tree|open|toothed|7|S|green||daisy|white|5-7|8|7|13|medium|brown|z8-10 native-au
-Brachyglottis huntii|rautini, Chatham Island Christmas tree|round|lance|4|E|green||panicle|yellow|6-8|12|10|20|medium|pale|z8-10 native-au
+Brachyglottis huntii|rautini, Chatham Island Christmas tree|round|lance|4|E|green||panicle|yellow|6-8|14|10|20|medium|pale|z8-10 native-au
 Brachyglottis stewartiae|Stewart's tree groundsel, puhuatai|bush|lance|5|E|grey||panicle|yellow|6-8|9|7|16|medium|brown|z8-9 native-au
 Brachyglottis lagopus|yellow rock daisy, Senecio lagopus|rosette|oval|3|E|dark||daisy|yellow|5-8|0.9|1|1.3|slow||z7-9 native-au
-Brachyglottis cassinioides|cassinia-leaved groundsel|bush|oval|0.3|E|gold||daisy|yellow|6-8|3.5|3.5|6|slow|peeling|z7-8 native-au
+Brachyglottis cassinioides|brachyglottis, groundsel shrub|bush|oval|0.3|E|gold||daisy|yellow|6-8|3.5|3.5|6|slow|peeling|z7-8 native-au
 Brachyglottis perdicioides|raukumara, Mahia tree daisy|bush|oval|1.5|E|green||flat|yellow|5-7|5|4|8|medium|brown|z8-10 native-au
 Urostemon kirkii|kohurangi, Kirk's tree daisy, Brachyglottis kirkii|bush|oval|3.5|E|green||daisy|white|2-5|6|5|10|medium|brown|z9-10 pot native-au
 Brachyscome aculeata|hill daisy, branching daisy|leafy|spoon|2.5|D|green||daisy|white|4-9|1.3|1|2|medium||z7-10 native-au
@@ -4853,7 +4851,7 @@ Ptilotus polystachyus|Prince of Wales feather, long pussy-tails|leafy|lance|3|E|
 Ptilotus rotundifolius|royal mulla mulla|bush|round|1.5|E|silver||spike|magenta|4-9|3|3|4.5|medium||cutflower native-au z9-11
 Ptilotus helipteroides|hairy mulla mulla|leafy|lance|2|D|green||spike|pink|3-9|0.8|0.7|1.3|fast||native-au z9-11
 Ptilotus sessilifolius|crimson foxtail|bush|oval|0.8|E|silver||spike|rose|2-9|1.5|1.7|2.3|medium||native-au z9-11
-Gomphrena canescens|bachelor's buttons gomphrena, pink billy goat|leafy|lance|1.5|D|grey||globe|pink|3-8|1.7|1|2.5|fast||z10-12 cutflower native-au
+Gomphrena canescens|bachelor's buttons, pink billy goat|leafy|lance|1.5|D|grey||globe|pink|3-8|1.7|1|2.5|fast||z10-12 cutflower native-au
 Gomphrena leontopodioides|white gomphrena|mound|lance|1|E|grey||globe|white|1-12|0.8|1.3|1.2|fast||z10-12 native-au
 Scaevola platyphylla|broad-leaved fanflower|bush|oval|1.5|E|green||star|violet|2-6|4|3.5|5|medium||native-au z9-11
 Scaevola globulifera|white fanflower|bush|linear|2|E|green||star|white|1-12|2.5|2.5|3.5|medium||native-au z9-11
@@ -4866,7 +4864,7 @@ Dampiera alata|winged-stem dampiera|clump|oval|1.5|E|green||star|blue|2-6|1.5|1.
 Dampiera hederacea|karri dampiera|mat|maple|1|E|grey||star|blue|2-6|0.4|3|0.7|medium||groundcover pot native-au z9-11
 Dampiera lavandulacea|lavender dampiera|bush|oval|0.8|E|grey||star|violet|2-5|1.5|1.5|2|medium||native-au z9-11
 Dampiera stricta|blue dampiera, stiff dampiera|leafy|lance|1.2|E|green||star|blue|1-6|1.2|1.5|2|medium||z8-10 native-au
-Dampiera teres|terete-leaved dampiera|leafy|needle|0.7|E|green||star|blue|1-6|1.2|2|1.6|medium||pot native-au z9-11
+Dampiera teres|dampiera|leafy|needle|0.7|E|green||star|blue|1-6|1.2|2|1.6|medium||pot native-au z9-11
 Dampiera eriocephala|woolly-headed dampiera|rosette|spoon|5|E|grey||star|blue|3-5|0.8|1.3|1.2|medium||native-au z9-11
 Dampiera wellsiana|Wells' dampiera|rosette|spoon|3|E|green||star|blue|2-5|0.5|1.3|0.7|medium||pot native-au z9-11
 Dampiera lanceolata|grooved dampiera|leafy|lance|1.2|E|grey||star|blue|2-5|1.3|2|1.7|medium||native-au z9-11
@@ -4882,7 +4880,7 @@ Goodenia rotundifolia|round-leaved goodenia|trail|round|1.2|E|green||star|yellow
 Goodenia scapigera|white goodenia|upright|lance|3|E|green||star|white|2-6|2|1.5|3|medium||native-au z9-11
 Goodenia macmillanii|pinnate goodenia, MacMillan's goodenia|leafy|cut|3|E|green||star|pink|4-7|2.5|2|3.5|medium||native-au z9-11
 Goodenia rosea|pink velleia, Velleia rosea|rosette|spoon|3|D|green||star|pink|2-4|0.7|0.7|1|fast||native-au z9-11
-Leschenaultia expansa|swamp leschenaultia|sprawl|needle|0.4|E|green||star|blue|3-7|1|1.7|1.6|medium||water native-au z9-11
+Leschenaultia expansa|leschenaultia|sprawl|needle|0.4|E|green||star|blue|3-7|1|1.7|1.6|medium||water native-au z9-11
 Leschenaultia floribunda|free-flowering leschenaultia|bush|needle|0.4|E|green||star|blue|2-7|1.7|1.7|2.7|medium||native-au z9-11
 Leschenaultia hirsuta|hairy leschenaultia|sprawl|linear|1|E|grey||star|red|2-5|1|1.5|1.5|medium||pot native-au z9-11
 Leschenaultia laricina|scarlet leschenaultia|bush|needle|0.4|E|grey||star|red|4-7|1.5|1.5|2.3|medium||pot native-au z9-11
@@ -4901,26 +4899,26 @@ Stylidium scandens|climbing triggerplant|trail|linear|1|E|green||spike|pink|3-6|
 Stylidium spathulatum|creamy triggerplant|rosette|spoon|1.7|E|green||spike|cream|2-5|0.8|0.4|1.5|medium||native-au z9-11
 Hibbertia acicularis|prickly guinea-flower|sprawl|needle|0.4|E|green||star|yellow|2-6|0.8|1.5|1.6|medium||z8-10 groundcover native-au
 Hibbertia amplexicaulis|clasping guinea flower|sprawl|oval|2.5|E|green||star|yellow|2-6|1|2|1.5|medium||native-au z9-11
-Hibbertia bracteata|bracted guinea-flower|bush|lance|0.6|E|green||star|yellow|2-5|1.5|1.7|2.5|medium||pot native-au z9-11
-Hibbertia commutata|forest guinea flower|bush|lance|1|E|green||star|yellow|1-5|1.5|1.5|2.5|medium||native-au z9-11
-Hibbertia cunninghamii|Cunningham's guinea flower|trail|lance|2|E|green||star|yellow|2-6|2|2.5|3|medium||native-au z9-11
+Hibbertia bracteata|guinea flower, hibbertia|bush|lance|0.6|E|green||star|yellow|2-5|1.5|1.7|2.5|medium||pot native-au z9-11
+Hibbertia commutata|guinea flower, hibbertia|bush|lance|1|E|green||star|yellow|1-5|1.5|1.5|2.5|medium||native-au z9-11
+Hibbertia cunninghamii|guinea flower, hibbertia|trail|lance|2|E|green||star|yellow|2-6|2|2.5|3|medium||native-au z9-11
 Hibbertia diffusa|wedge guinea flower, spreading guinea flower|mat|spoon|0.8|E|green||star|yellow|1-5|0.4|2.5|0.6|medium||z8-10 groundcover pot native-au
 Hibbertia empetrifolia|trailing guinea flower, tangled guinea-flower|trail|oval|0.4|E|green||star|yellow|2-5|2|4|4|fast||z8-10 groundcover hedge native-au
 Hibbertia fasciculata|bundled guinea-flower|mound|needle|0.2|E|green||star|yellow|3-7|1|1.3|1.6|medium||z8-10 native-au
 Hibbertia grossulariifolia|gooseberry-leaved guinea flower|trail|toothed|1|E|green||star|yellow|2-6|0.6|5|1|fast||groundcover pot native-au z9-11
 Hibbertia hypericoides|yellow buttercups|bush|linear|0.6|E|green||star|yellow|10-4|2|2.5|3|medium||native-au z9-11
-Hibbertia linearis|showy guinea flower|bush|linear|0.8|E|green||star|yellow|1-5|2|2|3.3|medium||z8-10 native-au
+Hibbertia linearis|guinea flower, hibbertia|bush|linear|0.8|E|green||star|yellow|1-5|2|2|3.3|medium||z8-10 native-au
 Hibbertia miniata|orange hibbertia, orange guinea flower|bush|linear|0.6|E|blue||star|apricot|3-6|1|1.2|1.6|medium||pot native-au z9-11
 Hibbertia racemosa|stalked guinea flower|bush|spoon|0.8|E|green||star|yellow|2-5|1.7|2|2.5|medium||native-au z9-11
 Hibbertia riparia|erect guinea-flower, bristly guinea flower|bush|linear|0.4|E|dark||star|yellow|2-6|1.5|1.5|2.5|medium||z8-10 native-au
 Hibbertia sericea|silky guinea flower|bush|lance|0.8|E|grey||star|yellow|1-6|2|2|3|medium||z8-10 native-au
 Hibbertia serpyllifolia|thyme guinea-flower|mat|oval|0.2|E|dark||star|yellow|2-6|0.4|2.5|0.8|medium||z7-10 groundcover pot native-au
 Hibbertia stricta|erect guinea flower|bush|linear|0.3|E|green||star|yellow|1-6|1.7|1.7|3|medium||z8-10 native-au
-Hibbertia subvaginata|sheath-leaved guinea flower|bush|linear|1.2|E|green||star|yellow|2-6|1.7|1.7|2.6|medium||native-au z9-11
+Hibbertia subvaginata|guinea flower, hibbertia|bush|linear|1.2|E|green||star|yellow|2-6|1.7|1.7|2.6|medium||native-au z9-11
 Hibbertia virgata|twiggy guinea-flower|upright|linear|0.6|E|green||star|yellow|2-5|1.7|1.2|2.3|medium||z8-10 native-au
 Hibbertia calycina|lesser guinea-flower|upright|needle|0.4|E|dark||star|yellow|2-5|1.5|1.2|2|medium||z8-10 native-au
 Tetratheca ciliata|pink-bells, northern pink-bells|bush|oval|0.5|E|green||bell|pink|1-6|1.7|1.5|3|medium||z8-10 pot native-au
-Tetratheca thymifolia|black-eyed Susan, thyme pink-bells|bush|oval|0.4|E|green||bell|pink|1-12|2|2.5|3|medium||z8-10 pot native-au
+Tetratheca thymifolia|thyme pink-bells, black-eyed Susan|bush|oval|0.4|E|green||bell|pink|1-12|2|2.5|3|medium||z8-10 pot native-au
 Tetratheca ericifolia|heath pink bells|mound|needle|0.4|E|green||bell|pink|1-5|1.2|1.5|2|medium||z8-10 pot native-au
 Tetratheca hirsuta|hairy tetratheca, western black-eyed Susan|bush|linear|0.6|E|green||bell|rose|1-6|1.2|1.2|2|medium||pot native-au z9-11
 Tetratheca pilosa|hairy pink-bells|bush|needle|0.4|E|green||bell|lavender|1-6|1|1.3|1.7|medium||z8-10 native-au
@@ -4943,8 +4941,8 @@ Thomasia grandiflora|large-flowered thomasia|bush|lance|1|E|dark||bell|violet|1-
 Thomasia macrocarpa|large-fruited thomasia|bush|heart|3|E|green||bell|violet|2-5|4|4|5|medium|brown|native-au z9-11
 Thomasia purpurea|purple thomasia|bush|linear|1|E|green||bell|purple|1-6|2|2|3.5|medium|brown|pot native-au z9-11
 Thomasia petalocalyx|paper flower|bush|oval|1.3|E|green||bell|pink|2-7|3|3.5|4|medium|brown|z8-10 hedge native-au
-Thomasia solanacea|tree thomasia|bush|heart|3.5|E|grey||bell|white|3-7|7|7|11|fast|brown|screen native-au z9-11
-Thomasia triphylla|three-leaved thomasia|bush|three|0.6|E|green||bell|pink|1-5|2.5|2.5|3.5|medium|brown|native-au z9-11
+Thomasia solanacea|thomasia|bush|heart|3.5|E|grey||bell|white|3-7|7|7|11|fast|brown|screen native-au z9-11
+Thomasia triphylla|thomasia|bush|three|0.6|E|green||bell|pink|1-5|2.5|2.5|3.5|medium|brown|native-au z9-11
 Seringia hermanniifolia|crinkle-leaved firebush, Keraudrenia hermanniifolia|sprawl|toothed|0.8|E|green||star|violet|1-6|2|3.5|3|medium|brown|groundcover native-au z9-11
 Seringia hookeriana|common firebush, Keraudrenia integrifolia|bush|oval|1.2|E|green||star|violet|2-6|3|3|5|medium|brown|native-au z9-11
 Alyogyne pinoniana|sand hibiscus|bush|cut|1.5|E|green||cup|violet|1-9|5|4|9|fast|brown|native-au z9-11
@@ -4983,13 +4981,509 @@ Casuarina pauper|black oak, belah|round|needle|7|E|grey||spike|brown|1-6|25|17|4
 Casuarina collina|New Caledonian ironwood, gaiac bois de fer|open|needle|7|E|dark||spike|brown|1-12|28|16|48|fast|brown|z10-12 screen native-au
 Casuarina oligodon|yar, New Guinea highland casuarina, mountain casuarina|oval|needle|7|E|green||spike|brown|1-12|50|25|90|fast|grey|z10-12 shade native-au
 Brachychiton acuminatus|Kimberley kurrajong|open|fig|4|D|green||bell|red|5-9|13|10|22|slow|grey|z10-12 native-au
-Brachychiton collinus|Mount Isa kurrajong|open|fig|4|D|green||bell|yellow|11-2|14|11|24|slow|grey|z10-12 native-au
+Brachychiton collinus|kurrajong, brachychiton|open|fig|4|D|green||bell|yellow|11-2|14|11|24|slow|grey|z10-12 native-au
 Brachychiton compactus|Proserpine bottletree, Whitsunday bottle tree|round|oval|4|D|dark||bell|yellow|11-1|28|22|48|medium|grey|z10-12 shade native-au
 Brachychiton diversifolius|northern kurrajong, tropical kurrajong|open|heart|5|D|green||bell|green|6-10|20|13|42|medium|grey|z10-12 edible native-au
-Brachychiton fitzgeraldianus|Kimberley rose|open|fig|5|D|green||bell|pink|5-9|14|10|24|slow|grey|z11-12 native-au
-Brachychiton garrawayae|Cape York kurrajong|open|fig|6|D|green||trumpet|green|10-1|15|9|28|medium|grey|z11-12 native-au
-Brachychiton megaphyllus|red-flowered kurrajong|upright|fig|9|D|green||trumpet|red|5-10|6|4|11|slow|grey|z11-12 native-au
-Brachychiton muellerianus|Mueller's kurrajong|open|fig|4|D|green||bell|orange|10-12|18|14|32|slow|grey|z10-12 native-au
-Brachychiton spectabilis|spectacular kurrajong|open|fig|5|D|green||bell|orange|6-9|13|10|24|slow|grey|z11-12 native-au
-Brachychiton velutinosus|velvet kurrajong|open|fig|8|D|green||trumpet|pink|9-1|14|9|28|medium|grey|z11-12 native-au
-Brachychiton viridiflorus|green-flowered kurrajong|bush|heart|5|D|green||bell|green|7-10|10|7|18|slow|grey|z10-12 native-au
+Brachychiton fitzgeraldianus|kurrajong, brachychiton|open|fig|5|D|green||bell|pink|5-9|14|10|24|slow|grey|z11-12 native-au
+Brachychiton garrawayae|kurrajong, brachychiton|open|fig|6|D|green||trumpet|green|10-1|15|9|28|medium|grey|z11-12 native-au
+Brachychiton megaphyllus|kurrajong, brachychiton|upright|fig|9|D|green||trumpet|red|5-10|6|4|11|slow|grey|z11-12 native-au
+Brachychiton muellerianus|kurrajong, brachychiton|open|fig|4|D|green||bell|orange|10-12|18|14|32|slow|grey|z10-12 native-au
+Brachychiton spectabilis|kurrajong, brachychiton|open|fig|5|D|green||bell|orange|6-9|13|10|24|slow|grey|z11-12 native-au
+Brachychiton velutinosus|kurrajong, brachychiton|open|fig|8|D|green||trumpet|pink|9-1|14|9|28|medium|grey|z11-12 native-au
+Brachychiton viridiflorus|kurrajong, brachychiton|bush|heart|5|D|green||bell|green|7-10|10|7|18|slow|grey|z10-12 native-au
+Protea rubropilosa|Transvaal sugarbush, escarpment sugarbush|round|spoon|5|E|green||cup|pink|3-6|10|9|18|slow|brown|z9-10 native-af
+Protea foliosa|leafy sugarbush|bush|spoon|4|E|green||cup|cream|9-12|3|4|5|slow||native-af z9-11
+Protea canaliculata|grooveleaf sugarbush|bush|linear|5|E|green||cup|pink|10-1|3.5|5|5|slow||cutflower native-af z9-11
+Protea cordata|heart-leaf sugarbush|clump|heart|4|E|blue||cup|brown|12-3|1.2|1.5|1.6|slow||native-af z9-11
+Protea subulifolia|awl-leaf sugarbush|bush|needle|2.5|E|green||cup|cream|1-4|2|2.5|2.5|slow||native-af z9-11
+Protea rupicola|krantz sugarbush|bush|spoon|2|E|blue||cup|crimson|3-7|4|5|6.5|slow|grey|z8-10 native-af
+Protea aspera|rough-leaf sugarbush|leafy|blade|9|E|green||cup|brown|3-6|0.8|2|1|slow||native-af z9-11
+Protea inopina|large-nut sugarbush|bush|spoon|5|E|green||cup|cream|3-5|3|4|4|slow||native-af z9-11
+Leucadendron radiatum|Langeberg conebush|mound|spoon|0.7|E|green||cup|yellow|5-7|2|3|3|slow||native-af z9-11
+Leucadendron gydoense|spicy conebush|bush|linear|1.2|E|grey||cup|yellow|3-4|3|3|4.5|slow||native-af z9-11
+Leucadendron chamelaea|Wolseley conebush|bush|linear|2|E|green||cup|yellow|3-4|5|5|7|medium||cutflower native-af z9-11
+Leucadendron lanigerum|Malmesbury conebush, common shale conebush|bush|linear|1|E|green||cup|yellow|1-3|3|3|5|medium||cutflower native-af z9-11
+Leucadendron corymbosum|Swartveld conebush|upright|linear|0.8|E|green||cup|yellow|3-4|5|3|7|medium||native-af z9-11
+Leucadendron teretifolium|needle-leaf conebush|bush|needle|0.5|E|green||cup|yellow|2-3|2.5|2.5|4|slow||native-af z9-11
+Leucadendron arcuatum|red-edge conebush|bush|spoon|2|E|green||cup|yellow|4-6|3|3|4|slow||native-af z9-11
+Leucadendron cordatum|drooping cone conebush|sprawl|heart|1.3|E|green||cup|cream|11-3|1.5|3|2|slow||native-af z9-11
+Leucadendron loeriense|Loerie conebush|bush|spoon|1.8|E|green||cup|yellow|3-5|5|4|7|medium||native-af z9-11
+Leucospermum arenarium|Redelinghuys pincushion|mound|linear|1.5|E|grey||globe|cream|1-4|3|7|4|medium||native-af z9-11
+Leucospermum royenifolium|eastern pincushion|bush|spoon|1.3|E|grey||globe|yellow|2-5|3|5|4.5|medium||native-af z9-11
+Leucospermum secundifolium|stalked pincushion|mat|lance|1.2|E|green||globe|pink|4-6|0.6|3|0.8|slow||groundcover native-af z9-11
+Leucospermum spathulatum|Cederberg pincushion|sprawl|spoon|1|E|grey||globe|orange|3-6|2|7|3|slow||z8-10 groundcover native-af
+Leucospermum utriculosum|Breede River pincushion|bush|oval|1.8|E|grey||globe|orange|2-6|4|5|6|medium||native-af z9-11
+Leucospermum hamatum|Ruitersberg pincushion|mat|linear|2.5|E|green||globe|crimson|1-4|0.7|4|1|slow||groundcover native-af z9-11
+Leucospermum winteri|Riversdale pincushion|bush|spoon|1|E|grey||globe|yellow|3-6|3|5|4|slow||native-af z9-11
+Leucospermum profugum|Piketberg pincushion|bush|lance|2.8|E|green||globe|orange|3-5|4|6|6|slow||native-af z9-11
+Leucospermum innovans|Pondoland pincushion|bush|spoon|2.3|E|green||globe|orange|2-4|2.5|4|4|slow||native-af z9-11
+Mimetes splendidus|splendid silver pagoda|upright|spoon|2|E|silver||spike|pink|11-3|6.5|3|8|slow||cutflower native-af z9-11
+Mimetes stokoei|mace pagoda|upright|oval|2.5|E|silver||spike|gold|4-6|5|1.5|6.5|slow||native-af z9-11
+Mimetes saxatilis|limestone pagoda|upright|spoon|1.8|E|green||spike|yellow|1-6|5|3|7|slow||native-af z9-11
+Mimetes capitulatus|conical pagoda|bush|lance|1.3|E|green||spike|red|1-6|4|3|6|slow||native-af z9-11
+Mimetes palustris|cryptic pagoda|sprawl|spoon|0.7|E|green||spike|yellow|1-12|1|2|1.5|slow||native-af z9-11
+Mimetes pauciflorus|three-flowered pagoda|upright|spoon|1.2|E|green||spike|orange|2-5|8|3|12|slow||native-af z9-11
+Serruria aemula|strawberry spiderhead|bush|feathery|1.5|E|green||head|pink|1-4|1.5|2|2|medium||cutflower native-af z9-11
+Serruria elongata|long-stalk spiderhead|bush|feathery|3|E|green||head|pink|1-4|3|3|4|medium||native-af z9-11
+Serruria villosa|golden spiderhead|mound|feathery|1|E|green||head|yellow|10-1|1.5|2|2.2|medium||native-af z9-11
+Serruria fasciflora|common pin spiderhead|bush|feathery|1.5|E|green||head|pink|1-5|2|3|3|medium||native-af z9-11
+Serruria glomerata|cluster spiderhead|mound|feathery|1.7|E|green||head|cream|2-5|1|1.7|1.4|medium||native-af z9-11
+Serruria acrocarpa|common rootstock spiderhead|bush|feathery|1.5|E|green||head|pink|1-4|1.5|1.5|2|medium||native-af z9-11
+Paranomus spicatus|sceptre bush, sceptre|bush|spoon|1.8|E|green||spike|pink|1-4|4|3|5.5|slow||native-af z9-11
+Paranomus bracteolaris|sceptre bush, sceptre|bush|spoon|2|E|green||spike|pink|2-4|5|5|7|slow||native-af z9-11
+Spatalla curvifolia|white-stalked spoon|bush|needle|1|E|grey||spike|pink|1-4|2|2|2.7|slow||native-af z9-11
+Spatalla incurva|spoon bush, spatalla|bush|needle|1|E|green||spike|pink|4-6|3|2.5|4|slow||native-af z9-11
+Sorocephalus imbricatus|clusterhead|upright|lance|0.5|E|green||head|pink|3-5|3|2|4|slow||native-af z9-11
+Aulax pallasia|needle-leaf featherbush|bush|needle|3|E|green||catkin|yellow|7-11|5|4|8|slow||cutflower native-af z9-11
+Erica holosericea|Cape heath, erica|bush|needle|0.4|E|green||cup|pink|2-4|3|2.5|4|medium||native-af z9-11
+Erica nudiflora|Cape heath, erica|mound|needle|0.2|E|green||bell|pink|7-11|1|1.5|1.4|slow||native-af z9-11
+Erica lateralis|globe heath|bush|needle|0.3|E|green||ball|pink|1-12|1.5|1.5|2.2|medium||native-af z9-11
+Erica urna-viridis|Cape heath, sticky green heath|upright|needle|0.4|E|green||ball|green|1-12|3|1.5|4|slow||native-af z9-11
+Erica thomae|Cape heath, Erica porteri|upright|needle|0.6|E|green||trumpet|red|1-6|4|2|5.5|slow||native-af z9-11
+Erica fascicularis|Cape heath, erica|upright|needle|0.8|E|green||trumpet|pink|9-1|4|2|6|slow||native-af z9-11
+Erica pinea|Cape heath, erica|upright|needle|0.6|E|green||trumpet|white|7-12|3.5|2|5|slow||native-af z9-11
+Erica monsoniana|Cape heath, erica|upright|needle|0.3|E|green||trumpet|white|3-7|4|2|6|slow||native-af z9-11
+Erica junonia|Cape heath, erica|upright|needle|0.4|E|green||trumpet|pink|6-7|2|1.5|2.7|slow||native-af z9-11
+Erica bicolor|Cape heath, erica|bush|needle|0.2|E|green||bell|pink|7-11|3|2.5|4|medium||native-af z9-11
+Erica hispidula|Cape heath, erica|bush|needle|0.2|E|green||bell|pink|1-12|4|3|6|medium||native-af z9-11
+Erica woodii|Cape heath, erica|mound|needle|0.15|E|green||bell|pink|7-11|1.5|1.5|2|slow||z8-10 native-af
+Erica ericoides|Cape heath, erica|mound|needle|0.2|E|green||ball|pink|7-11|1.5|2|2.2|medium||native-af z9-11
+Pelargonium hispidum|hairy-leaved pelargonium|upright|maple|4|E|green||star|pink|4-7|5|3|7|fast||pot native-af z9-11
+Pelargonium scabrum|rough-leaved pelargonium|bush|hand|1.7|E|green||star|pink|2-6|3.5|2.5|5|fast||pot native-af z9-11
+Pelargonium vitifolium|vine-leaved pelargonium, balm-scented geranium|upright|maple|3|E|green||star|pink|2-6|3|2.5|4|fast||pot native-af z9-11
+Pelargonium grossularioides|gooseberry geranium, coconut-scented geranium|sprawl|round|1.5|E|green||star|magenta|3-9|0.7|1.7|1|fast||pot groundcover native-af z9-11
+Pelargonium alchemilloides|lady's-mantle-leaved pelargonium, pink trailing pelargonium|leafy|round|2|E|green||star|pink|4-10|0.7|1.5|1|medium||z8-10 pot native-af
+Pelargonium myrrhifolium|myrrh-leaved pelargonium|bush|feathery|2|E|green||star|pink|2-7|1.5|1.5|2|medium||pot native-af z9-11
+Pelargonium ovale|oval-leaved pelargonium|clump|toothed|1.3|E|grey||star|pink|2-6|1|1|1.3|medium||pot native-af z9-11
+Pelargonium praemorsum|quinate-leaved pelargonium|bush|hand|0.8|E|green||star|cream|1-5|2|1.5|3|medium||pot native-af z9-11
+Restio leptoclados|restio, Cape reed|reed|none|0|E|green||spike|brown|2-4|2.5|2|3.5|medium||water native-af z9-11
+Askidiosperma esterhuyseniae|restio, Cape reed|reed|none|0|E|green||spike|cream|9-12|4|4|5|medium||cutflower native-af z9-11
+Staberoha distachyos|restio, Cape reed|reed|none|0|E|green||spike|brown|9-11|2|1.5|2.5|medium||native-af z9-11
+Ceratocaryum argenteum|arrow reed|reed|none|0|E|dark||spike|brown|2-4|6|5|8.5|medium||cutflower native-af z9-11
+Willdenowia incurvata|sonkwasriet|reed|none|0|E|green||spike|brown|2-4|4|4|5|medium||native-af z9-11
+Willdenowia teres|restio, Cape reed|reed|none|0|E|green||spike|brown|9-1|2.5|3|3.3|medium||native-af z9-11
+Agathosma glabrata|buchu, glossy buchu|bush|oval|0.3|E|green||head|pink|1-4|3|3|4|medium||herb pot cutflower native-af z9-11
+Agathosma thymifolia|buchu, thyme buchu|bush|oval|0.2|E|green||head|pink|1-4|2|2|3|medium||herb pot native-af z9-11
+Agathosma lanceolata|buchu|bush|lance|0.4|E|green||head|white|1-12|2|2|3|medium||herb pot native-af z9-11
+Agathosma mucronulata|buchu|bush|oval|0.3|E|green||head|pink|2-4|3|2.5|4|medium||pot native-af z9-11
+Agathosma bifida|buchu|bush|linear|0.4|E|green||head|white|12-4|3|3|4.5|medium||native-af z9-11
+Coleonema pulchrum|confetti bush, Langeberg confetti bush|bush|needle|1|E|green||star|pink|11-3|4|3|5|medium||hedge pot native-af z9-11
+Coleonema aspalathoides|Klein Karoo confetti bush|bush|needle|0.4|E|green||star|pink|2-5|3|2.5|4|medium||pot native-af z9-11
+Diosma hirsuta|red buchu, rooiboegoe|bush|needle|1|E|green||star|white|12-5|1.5|1.5|2|medium||herb pot native-af z9-11
+Acmadenia mundiana|buchu, acmadenia|mound|oval|0.2|E|dark||star|pink|1-5|1.2|1.7|2|slow||pot native-af z9-11
+Acmadenia obtusata|buchu, acmadenia|mound|oval|0.2|E|green||star|pink|1-4|1.2|1.5|1.7|slow||pot native-af z9-11
+Euchaetis burchellii|buchu|mound|lance|0.3|E|green||head|white|1-4|1.5|1.7|2.3|slow||native-af z9-11
+Phylica imberbis|phylica, hardleaf|bush|needle|0.4|E|green||head|cream|10-2|1.5|1.5|2|slow||native-af z9-11
+Phylica axillaris|phylica, hardleaf|bush|linear|0.6|E|green||head|cream|10-3|3|2.5|4|medium||native-af z9-11
+Staavia dodii|diamond eyes|upright|linear|0.6|E|green||daisy|white|1-12|2|1|2.7|slow||native-af z9-11
+Staavia glutinosa|diamond eyes|bush|linear|0.6|E|green||daisy|white|1-12|2.5|2|3.3|slow||native-af z9-11
+Podalyria buxifolia|podalyria, sweet pea bush|bush|oval|0.8|E|green||pea|blue|1-4|1.5|1.7|2|medium||native-af z9-11
+Calobota cytisoides|wild broom, Lebeckia cytisoides|bush|three|1|E|grey||pea|yellow|1-4|5|5|6.5|fast||native-af z9-11
+Calobota sericea|silver pea, Lebeckia sericea|bush|three|0.8|E|silver||pea|cream|1-4|3.5|4|5|medium||native-af z9-11
+Wiborgia obcordata|slender pennypod|open|three|0.6|E|green||pea|yellow|3-6|5|4|8|medium||native-af z9-11
+Polygala bracteolata|short-spurred purple broom|bush|linear|1|E|green||pea|magenta|2-6|2|1.5|3|medium||pot native-af z9-11
+Salvia aurita|African blue sage|leafy|toothed|2.5|E|green||lip|blue|5-10|2.5|2|3.5|fast||native-af z9-11
+Achyranthemum argenteum|pink everlasting, sewejaartjie, Syncarpha argentea|bush|spoon|1.5|E|silver||daisy|pink|3-6|2|1.5|2.7|medium||cutflower native-af z9-11
+Edmondia pinifolia|everlasting|upright|needle|0.6|E|green||daisy|white|3-6|1.2|0.7|1.6|medium||cutflower native-af z9-11
+Arctotis auriculata|Namaqua arctotis, eared arctotis|mound|cut|3|E|grey||daisy|orange|1-4|1.7|2.5|2.5|fast||native-af z9-11
+Arctotis hirsuta|Namaqua marigold, gousblom|clump|cut|4|D|green||daisy|orange|1-4|1.3|1|1.6|fast||z7-11 cutflower pot native-af
+Gazania pectinata|gazania|rosette|cut|4|E|green||daisy|orange|2-5|0.5|0.7|0.7|fast||z8-11 pot groundcover native-af
+Gazania lichtensteinii|yellow gazania, botterblom|rosette|cut|2.5|D|green||daisy|yellow|1-3|0.4|0.6|0.5|fast||z8-11 pot native-af
+Gerbera crocea|dialstee, Cape gerbera|rosette|spoon|3|E|dark||daisy|white|4-7|1|0.7|1.4|medium||native-af z9-11
+Gerbera aurantiaca|Hilton daisy|rosette|spoon|5|D|green||daisy|red|2-5|1|1|1.3|slow||z8-10 native-af
+Ursinia cakilefolia|glossy-eyed parachute-daisy|clump|feathery|1.5|D|green||daisy|orange|1-3|1|0.8|1.4|fast||z7-11 native-af
+Othonna dentata|othonna|rosette|spoon|2.5|D|blue||daisy|yellow|11-3|1|1.2|1.4|slow||pot native-af z9-11
+Othonna quercifolia|othonna|bush|oak|2.5|D|blue||daisy|yellow|12-3|2|1.7|2.7|medium||pot native-af z9-11
+Bulbine narcissifolia|strap-leaved bulbine, wildekopieva|clump|strap|10|E|blue||spike|yellow|8-2|1.2|1|1.5|medium||z8-11 medicinal native-af
+Aristea bakeri|aristea, blue-eyed iris|clump|sword|24|E|green||star|blue|4-7|3|1.5|3.7|medium||native-af z9-11
+Aristea inaequalis|aristea, blue-eyed iris|clump|sword|24|E|blue||star|blue|4-6|4|2|5|medium||native-af z9-11
+Babiana ambigua|dwarf babiana, bobbejaantjie|bulb|blade|4|D|green||cup|violet|2-3|0.4|0.3|0.5|medium||z8-10 pot native-af
+Babiana nana|dune babiana|bulb|blade|3|D|grey||cup|violet|2-3|0.3|0.3|0.35|medium||z8-10 pot native-af
+Tritonia squalida|tritonia|bulb|blade|8|D|green||cup|pink|2-4|1|0.4|1.3|medium||z8-10 pot native-af
+Hesperantha baurii|hesperantha, mountain hesperantha|bulb|blade|7|D|green||star|pink|7-9|1|0.4|1.4|medium||z7-9 pot native-af
+Hesperantha cucullata|evening flower|bulb|blade|5|D|green||star|white|1-3|0.8|0.3|1|medium||z8-10 pot native-af
+Moraea ramosissima|branched moraea, vlei-uintjie|clump|sword|18|D|green||iris|yellow|4-6|3|1.5|4|medium||water native-af z9-11
+Moraea gigandra|giant-anthered peacock moraea|bulb|strap|14|D|green||iris|violet|3-4|1|0.4|1.4|medium||pot native-af z9-11
+Nerine angustifolia|ribbon-leaved nerine|bulb|strap|9|D|green||lily|pink|8-9|1.7|0.6|2.5|medium||z8-10 native-af
+Brunsvigia bosmaniae|Cape candelabra lily, maartblom|bulb|strap|8|D|green||ball|pink|9-11|0.8|1.3|1|slow||z9-10 native-af
+Asparagus retrofractus|ming fern, African asparagus fern|bush|needle|0.8|E|light||star|white|1-12|5|5|8|fast||z9-11 indoor pot cutflower native-af
+Dierama pauciflorum|hairbell, wandflower|clump|sword|14|E|green||bell|pink|4-7|1.5|1|2|medium||z7-9 native-af
+Nemesia caerulea|blue nemesia, perennial nemesia|mound|toothed|1|E|green||lip|lavender|5-10|1.3|1.3|2|fast||z8-10 pot native-af
+Nemesia cheiranthus|nemesia, long-horned nemesia|erect|toothed|1.3|D|green||lip|white|1-3|1|0.6|1.3|fast||z8-11 pot native-af
+Cineraria saxifraga|rock cineraria, wild cineraria|mat|round|1|E|green||daisy|yellow|1-12|0.6|1.7|0.8|fast||pot groundcover wall native-af z9-11
+Aizoon africanum|kraalbos, geelbos, Galenia africana|bush|linear|1.3|E|green||panicle|yellow|4-6|3|3|4.5|fast||native-af z9-11
+Coprosma arborea|mamangi, tree coprosma|round|spoon|2.3|E|green||star|green|1-4|16|10|28|medium||native-au z8-10
+Coprosma crassifolia|thick-leaved mikimiki|bush|round|0.6|E|dark||star|green|2-4|7|5|11|medium||hedge native-au z8-10
+Coprosma linariifolia|mikimiki, yellow wood|round|linear|1|E|dark||star|green|3-5|13|8|20|medium||z7-10 native-au
+Coprosma macrocarpa|coastal karamu, large-seeded coprosma|round|oval|4|E|green||star|green|1-3|11|9|18|fast||hedge native-au z8-10
+Coprosma neglecta|creeping coprosma|sprawl|oval|0.8|E|dark||star|green|2-4|1.2|4|2|medium||groundcover native-au z8-10
+Coprosma obconica|divaricating coprosma|bush|linear|0.6|E|green||star|green|3-5|5|5|8|slow||native-au z8-10
+Coprosma rhamnoides|twiggy coprosma, mingimingi|mound|round|0.4|E|dark||star|green|3-5|4|4|6|medium||hedge native-au z8-10
+Coprosma rigida|stiff karamu|upright|spoon|0.6|E|green||star|green|3-5|8|5|13|medium||native-au z8-10
+Coprosma rotundifolia|round-leaved coprosma|open|round|0.8|E|green||star|green|2-4|10|7|15|medium||native-au z8-10
+Coprosma tenuicaulis|swamp coprosma, hukihuki|upright|round|0.6|E|bronze||star|green|2-4|7|4|10|medium||water native-au z8-10
+Coprosma virescens|mikimiki, pale green coprosma|bush|spoon|0.4|E|lime||star|green|3-4|9|7|14|medium||hedge z7-10 native-au
+Coprosma chathamica|Chatham Island karamu|oval|oval|0.8|E|dark||star|green|2-5|15|12|22|medium||native-au z8-10
+Coprosma perpusilla|creeping alpine coprosma|mat|oval|0.2|E|green||star|green|4-6|0.1|1.5|0.2|slow||z7-9 groundcover native-au
+Pittosporum colensoi|rautawhiri, black mapou|oval|oval|3|E|dark||star|crimson|4-6|15|9|25|medium||hedge z8-10 native-au
+Pittosporum dallii|Dall's pittosporum|round|toothed|3|E|dark||star|white|5-7|12|9|18|slow|pale|native-au z8-10
+Pittosporum divaricatum|divaricating kohuhu|bush|cut|0.5|E|dark||star|crimson|4-5|5|4|8|slow||z7-10 native-au
+Pittosporum ellipticum|gold-backed pittosporum|oval|oval|3|E|dark||star|yellow|3-5|14|8|22|medium||native-au z8-10
+Pittosporum fairchildii|Fairchild's kohuhu, Three Kings pittosporum|round|oval|2.5|E|dark||star|crimson|2-4|10|8|15|medium||hedge native-au z8-10
+Pittosporum huttonianum|Hutton's kohuhu|oval|oval|4|E|green||star|crimson|3-5|15|9|25|medium||native-au z8-10
+Pittosporum kirkii|Kirk's kohuhu, thick-leaved kohukohu|bush|lance|3|E|dark||star|yellow|3-6|7|5|12|slow||native-au z8-10
+Pittosporum patulum|pitpat|oval|linear|1.8|E|dark||star|crimson|4-6|10|5|15|slow||z7-9 native-au
+Pittosporum turneri|Turner's kohuhu, tent pole tree|upright|spoon|0.6|E|green||star|pink|4-6|10|5|20|slow||z7-9 native-au
+Pittosporum virgatum|virgate kohuhu|upright|lance|1.3|E|green||star|crimson|3-5|13|7|23|medium||native-au z8-10
+Pittosporum multiflorum|orange thorn|bush|oval|0.4|E|dark||star|white|2-5|5|5|8|slow||z9-11 hedge native-au
+Pittosporum spinescens|wallaby apple, native orange|bush|oval|0.8|E|dark||star|cream|3-6|8|7|14|slow||z9-11 native-au
+Pittosporum venulosum|rusty pittosporum|oval|oval|5|E|dark||star|cream|2-5|18|12|35|fast||z10-12 native-au
+Myrsine chathamica|Chatham Island matipo|oval|spoon|2.5|E|green||star|cream|4-8|14|8|22|slow||native-au z8-10
+Myrsine nummularia|creeping matipo|mat|round|0.35|E|bronze||star|cream|4-8|0.4|2|0.6|slow||z7-9 groundcover native-au
+Myrsine argentea|silver matipo|oval|oval|1.8|E|silver||star|cream|6-8|12|7|20|slow||native-au z8-10
+Myrsine howittiana|brush muttonwood, Rapanea howittiana|oval|spoon|3.5|E|green||star|cream|4-7|18|10|36|medium||z9-11 native-au
+Myrsine variabilis|muttonwood, Rapanea variabilis|oval|lance|3.5|E|green||star|cream|1-5|16|9|32|medium||z9-11 native-au
+Melicytus chathamicus|Chatham Island mahoe|round|toothed|3.5|E|green||star|yellow|4-6|13|10|18|fast||native-au z8-10
+Melicytus novae-zelandiae|coastal mahoe|round|toothed|3.5|E|dark||star|yellow|3-5|10|8|16|fast||native-au z8-10
+Melicytus macrophyllus|large-leaved mahoe|open|toothed|5|E|green||star|green|3-6|13|9|20|medium||native-au z8-10
+Melicytus micranthus|shrubby mahoe, manakura|bush|spoon|0.6|E|green||star|yellow|3-6|7|5|10|medium||native-au z8-10
+Melicytus flexuosus|leafless mahoe|upright|linear|0.4|E|bronze||star|yellow|4-5|8|4|14|slow||z7-10 native-au
+Aristotelia fruticosa|mountain wineberry|bush|lance|0.4|E|bronze||star|white|4-6|5|4|7|medium||z7-9 native-au
+Aristotelia peduncularis|heartberry|open|lance|2.5|E|dark||bell|white|4-7|5|4|8|slow||z8-9 native-au
+Aristotelia australasica|mountain wineberry, Dorrigo wineberry|open|lance|3.5|E|dark||star|white|3-6|8|6|13|medium||z9-10 native-au
+Fuchsia perscandens|scrambling fuchsia|vine|round|1|D|green||bell|green|2-5|5|4|10|medium||z8-10 native-au
+Muehlenbeckia ephedroides|leafless pohuehue|sprawl|none|0|E|grey||spike|green|4-7|0.7|4|1|medium||groundcover native-au z8-10
+Duma florulenta|tangled lignum, Muehlenbeckia florulenta|bush|linear|1.5|E|green||spike|cream|1-12|7|8|10|fast||water z8-11 native-au
+Muehlenbeckia gunnii|forest lignum, Macquarie vine|vine|arrow|3|E|green||spike|green|3-6|15|6|30|fast||native-au z8-10
+Melicope simplex|poataniwha|bush|oval|0.8|E|green||star|green|3-5|9|6|15|medium||native-au z8-10
+Melicope ternata|wharangi|round|three|3.5|E|lime||star|green|3-5|12|9|20|medium||native-au z8-10
+Melicope micrococca|white euodia, hairy-leaved doughwood|oval|three|4|E|green||star|white|5-8|28|16|60|fast||z9-11 native-au
+Sophora fulvida|west coast kowhai|round|pinnate|0.2|E|green||pea|yellow|2-4|15|12|25|slow||native-au z8-10
+Sophora godleyi|Godley's kowhai, papa kowhai|round|pinnate|0.2|E|grey||pea|yellow|3-4|18|14|35|medium||native-au z8-10
+Carmichaelia appressa|prostrate broom|sprawl|none|0|E|green||pea|lavender|5-7|1|5|1.7|medium||groundcover native-au z8-10
+Carmichaelia carmichaeliae|pink broom, Kaikoura broom|weep|none|0|E|green||pea|pink|4-6|9|6|14|medium||native-au z8-10
+Carmichaelia crassicaulis|coral broom|upright|none|0|E|lime||pea|cream|6-7|3|2.5|6|slow||z7-9 native-au
+Carmichaelia glabrescens|pink tree broom|weep|none|0|E|green||pea|pink|4-6|14|9|23|medium||native-au z8-10
+Carmichaelia monroi|stout dwarf broom|cushion|none|0|E|green||pea|violet|6-7|0.4|1.3|0.7|slow||z7-9 pot native-au
+Carmichaelia petriei|desert broom|upright|none|0|E|green||pea|violet|5-7|5|4|7|medium||z7-9 native-au
+Dracophyllum filifolium|inaka|upright|needle|5|E|bronze||bell|white|6-8|6|3|9|slow||z7-9 native-au
+Dracophyllum latifolium|neinei, spiderwood|candelabra|blade|16|E|green||panicle|red|5-8|10|6|20|slow||native-au z8-10
+Dracophyllum longifolium|inaka, inanga, grass tree|upright|blade|6|E|green||bell|white|5-7|8|4|20|slow||z7-9 native-au
+Dracophyllum menziesii|pineapple scrub|bush|blade|6|E|bronze||bell|white|6-8|2|2.5|3|slow||z7-9 native-au
+Dracophyllum sinclairii|inaka, Sinclair's inaka|upright|blade|5|E|green||bell|white|9-1|8|4|16|slow||native-au z8-10
+Dracophyllum strictum|totorowhiti, grass tree|bush|blade|3|E|bronze||panicle|white|9-12|5|3.5|8|slow||native-au z8-10
+Dracophyllum traversii|mountain neinei, grass tree|candelabra|blade|18|E|bronze||panicle|red|6-8|8|6|16|slow|peeling|z7-9 native-au
+Dracophyllum recurvum|curled-leaved neinei|mound|blade|2|E|bronze||spike|white|6-8|1.5|3|2.5|slow||z7-9 native-au
+Dracophyllum secundum|mountain dracophyllum|sprawl|blade|5|E|green||spike|white|1-6|2|2.5|3|slow||z9-10 pot native-au
+Aciphylla ferox|fierce speargrass, taramea|rosette|sword|18|E|green||spike|cream|6-7|3|2|4.5|slow||z7-9 native-au
+Aciphylla glacialis|mountain aciphylla, snow aciphyll|rosette|pinnate|6|E|green||head|white|6-8|1.3|1.3|2|slow||z7-9 native-au
+Aciphylla montana|mountain speargrass|rosette|pinnate|6|E|green||spike|cream|6-7|1.2|1|1.7|slow||z7-9 native-au
+Aciphylla monroi|little speargrass|rosette|pinnate|5|E|green||spike|cream|6-7|1|0.7|1.6|slow||z7-9 pot native-au
+Aciphylla scott-thomsonii|giant speargrass, giant Spaniard|rosette|sword|30|E|blue||spike|cream|6-7|10|6|13|slow||z7-9 native-au
+Anisotome haastii|Haast's carrot|leafy|feathery|10|D|green||head|white|5-7|1.8|1.8|2.3|medium||z7-9 native-au
+Anisotome latifolia|Campbell Island carrot|leafy|pinnate|16|D|green||head|pink|5-7|4|3|6|slow||z7-8 native-au
+Anisotome aromatica|aromatic aniseed, kopoti|rosette|pinnate|3|E|green||head|white|5-8|0.6|0.6|1|slow||z6-9 pot native-au
+Raoulia parkii|celadon mat daisy|mat|spoon|0.1|E|lime||daisy|yellow|6-7|0.05|1.5|0.1|slow||z7-9 groundcover pot native-au
+Raoulia petriensis|Petrie's mat daisy|cushion|spoon|0.15|E|silver||daisy|white|6-8|0.15|1|0.25|slow||z6-8 pot native-au
+Raoulia mammillaris|vegetable sheep|cushion|spoon|0.1|E|silver||daisy|white|6-7|0.8|1.7|1.3|slow||z6-8 native-au
+Raoulia bryoides|vegetable sheep|cushion|spoon|0.1|E|silver||daisy|white|6-7|0.6|1.3|1|slow||z6-8 native-au
+Raoulia subsericea|turf mat daisy|mat|linear|0.2|E|green||daisy|white|6-7|0.1|2|0.2|medium||z6-9 groundcover lawn native-au
+Raoulia grandiflora|large-flowered mat daisy|mat|linear|0.3|E|silver||daisy|white|6-7|0.15|0.7|0.25|slow||z6-8 pot native-au
+Astelia graminea|grass-leaved astelia|clump|blade|10|E|silver||panicle|green|5-7|1|1.5|1.5|slow||z7-9 native-au
+Astelia grandis|swamp astelia, kakaha|clump|sword|48|E|green||panicle|green|3-5|5|6|7|medium||water native-au z8-10
+Astelia nivicola|snow astelia|clump|sword|9|E|silver||panicle|red|6-7|0.9|1.5|1.3|slow||z7-9 native-au
+Astelia petriei|Petrie's astelia|clump|sword|18|E|green||panicle|yellow|6-7|1.5|2|2|slow||z7-9 native-au
+Astelia trinervia|kauri grass|clump|sword|48|E|green||panicle|cream|9-12|4|6|6|medium||z9-10 shade native-au
+Libertia cranwelliae|Cranwell's native iris|clump|sword|9|E|green||iris|white|4-6|1|1.5|1.5|medium||groundcover native-au z8-10
+Libertia edgariae|Edgar's native iris|clump|sword|20|E|green||iris|white|4-6|2|1.7|2.7|medium||native-au z8-10
+Libertia micrantha|small-flowered native iris, mikoikoi|clump|sword|5|E|green||iris|white|4-6|0.6|0.8|0.9|medium||z7-9 shade pot native-au
+Arthropodium bifurcatum|rengarenga, northern rock lily|leafy|strap|20|E|green||star|white|3-5|2.5|3|3|fast||z9-11 shade pot groundcover native-au
+Chionochloa beddiei|Cook Strait tussock|fountain|blade|24|E|green||plume|cream|5-7|2.5|3|4|medium||native-au z8-10
+Chionochloa cheesemanii|forest snow tussock|fountain|blade|24|E|green||plume|cream|6-8|2.5|3|4|medium||shade native-au z8-10
+Chionochloa bromoides|coastal tussock|fountain|blade|24|E|green||plume|cream|5-7|2|3|3|medium||native-au z8-10
+Chionochloa juncea|coal measures tussock|fountain|blade|18|E|bronze||plume|cream|6-8|2|2.5|3|slow||z7-9 native-au
+Austroderia turbaria|Chatham Island toetoe|fountain|blade|48|E|green||plume|cream|5-7|6|5|8|fast||water native-au z8-10
+Poa litorosa|subantarctic silver tussock|fountain|blade|18|E|green||plume|cream|5-7|2|2|3|medium||z7-9 native-au
+Poa foliosa|muttonbird poa|clump|blade|14|E|green||plume|green|4-6|2.5|3|4|medium||z8-9 native-au
+Poa ensiformis|sword tussock-grass|fountain|blade|16|E|green||plume|green|4-6|2|2|3.5|medium||z7-10 native-au
+Poa costiniana|bog snow grass, prickly snow-grass|fountain|blade|12|E|green||plume|brown|6-8|1.3|1.5|2.5|medium||z6-9 native-au
+Carex forsteri|Forster's sedge|fountain|blade|28|E|green||spike|brown|4-6|2.5|3|3.5|medium||shade native-au z8-10
+Carex fascicularis|tassel sedge|clump|blade|26|E|lime||spike|green|4-7|2.5|2|3.5|fast||water native-au z8-10
+Carex inversa|knob sedge|turf|blade|7|E|green||spike|green|3-6|0.7|1|1.2|medium||groundcover lawn native-au z8-10
+Carex tereticaulis|poong'ort, rush sedge|reed|blade|26|E|green||spike|brown|3-5|2.5|3|4|fast||water native-au z8-10
+Carex longebrachiata|bergalia tussock, drooping sedge|fountain|blade|20|E|green||spike|brown|3-6|2|2.5|3|fast||native-au z8-10
+Carex polyantha|river sedge, creek sedge|clump|blade|20|E|green||spike|brown|3-5|2|2.5|3|fast||water native-au z8-10
+Gahnia filum|chaffy saw-sedge, thatching grass|reed|blade|36|E|green||panicle|brown|2-6|3.5|3.5|4.5|slow||water native-au z8-10
+Gahnia lacera|cutting sedge, tarangarara|fountain|blade|40|E|green||panicle|brown|3-6|3|3.5|4.5|slow||shade native-au z8-10
+Gahnia xanthocarpa|mapere, giant gahnia|fountain|blade|60|E|green||panicle|black|3-6|7|7|11|slow||native-au z8-10
+Gahnia erythrocarpa|sawgrass, red-fruited saw-sedge|fountain|blade|40|E|green||panicle|brown|3-6|4|4|6|slow||z9-11 native-au
+Machaerina arthrophylla|jointed twig-rush, Baumea arthrophylla|reed|none|0|E|green||spike|brown|3-8|3|4|4|fast||water native-au z8-10
+Machaerina preissii|broad twig-rush, Baumea preissii|reed|blade|30|E|green||spike|brown|3-6|3|4|4|fast||water z9-10 native-au
+Lomandra filiformis|wattle mat-rush|clump|blade|10|E|green||spike|yellow|3-7|0.9|0.9|1.3|medium||z8-11 groundcover native-au
+Lomandra glauca|pale mat-rush|clump|blade|7|E|blue||spike|yellow|1-6|0.6|0.7|0.9|medium||z8-10 groundcover pot native-au
+Lomandra fluviatilis|river mat-rush|clump|blade|16|E|green||spike|yellow|4-7|1.5|1.7|2|medium||z9-11 water groundcover native-au
+Lomandra patens|irongrass, stiff irongrass|clump|blade|18|E|green||spike|yellow|2-4|1.7|1.7|2.3|slow||z8-11 native-au
+Lomandra effusa|scented mat-rush, scented irongrass|clump|blade|14|E|grey||spike|cream|12-4|1.2|1.5|1.7|slow||z8-11 native-au
+Lomandra laxa|broad-leaved mat-rush, laxa mat-rush|clump|blade|14|E|green||panicle|cream|3-6|1.3|1.5|1.8|medium||z9-11 shade groundcover native-au
+Lomandra spicata|rainforest mat-rush|clump|blade|26|E|dark||spike|cream|3-6|2|2.5|2.7|medium||z9-11 shade native-au
+Dianella amoena|matted flax-lily|clump|blade|12|E|blue||panicle|blue|4-10|1|1.5|1.5|medium||groundcover native-au z8-10
+Dianella brevicaulis|coast flax-lily, short-stem flax-lily|clump|blade|18|E|green||panicle|blue|2-6|1.3|1.7|1.8|medium||groundcover native-au z8-10
+Dianella congesta|beach flax lily, coastal flax lily|clump|sword|18|E|blue||panicle|blue|1-12|1.7|2.5|2.5|medium||z9-11 groundcover native-au
+Dianella crinoides|flax lily|clump|blade|14|E|blue||panicle|blue|3-6|1.3|1.3|2|medium||z9-11 native-au
+Dianella prunina|blue flax lily, plum flax lily|clump|sword|24|E|blue||panicle|violet|2-6|2.5|2.5|4|medium||z9-11 native-au
+Dianella haematica|swamp flax-lily, blood lily|clump|sword|26|E|green||panicle|blue|4-7|2.7|2.5|3.7|medium||water native-au z8-10
+Dianella rara|scrub flax lily|clump|blade|14|E|green||panicle|blue|2-6|1.5|1.5|2.3|medium||z9-11 native-au
+Patersonia glabrata|leafy purple flag|clump|blade|14|E|green||iris|violet|2-5|1.5|1|2.3|medium||z9-11 pot native-au
+Patersonia umbrosa|yellow flags, purple flag|clump|sword|26|E|green||iris|violet|3-5|2|1.7|2.7|medium||z9-10 pot native-au
+Patersonia juncea|rush-leaved patersonia|clump|blade|9|E|green||iris|violet|2-4|1|0.7|1.4|medium||z9-10 pot native-au
+Orthrosanthus polystachyus|many-spike orthrosanthus|clump|sword|24|E|green||star|blue|3-5|2.5|1.7|3.3|medium||z9-10 native-au
+Conostylis prolifera|mat cottonheads|mat|blade|4|E|green||head|yellow|1-5|0.6|2|0.9|medium||z9-11 groundcover pot native-au
+Conostylis robusta|cottonheads|clump|blade|12|E|green||head|yellow|1-4|1.2|1.2|1.6|medium||z9-11 pot native-au
+Conostylis setigera|bristly cottonhead|clump|blade|9|E|green||head|yellow|2-5|1|1|1.4|medium||z9-11 pot native-au
+Conostylis seorsiflora|prostrate conostylis|mat|blade|5|E|green||star|yellow|3-5|0.4|1.5|0.6|medium||z9-10 groundcover pot native-au
+Conostylis aurea|golden conostylis|clump|blade|9|E|green||head|yellow|2-4|1|1|1.4|medium||z9-11 pot native-au
+Haemodorum coccineum|bloodroot, scarlet bloodroot|clump|sword|24|E|green||head|red|4-9|2.5|1.5|3.5|medium||z10-12 native-au
+Haemodorum corymbosum|rush-leaf blood root|clump|blade|18|E|green||head|black|3-6|1.7|1|2.5|medium||z9-10 native-au
+Haemodorum planifolium|bloodroot, strap-leaf bloodroot|clump|sword|20|E|green||panicle|black|2-7|2|1.5|3.3|medium||z9-11 native-au
+Haemodorum spicatum|mardja, blood root|clump|blade|20|E|green||spike|black|3-7|3.5|1.5|6|medium||z9-10 edible native-au
+Blancoa canescens|winter bell, red bugle|clump|sword|10|E|grey||bell|red|11-3|1|1|1.4|slow||z9-10 pot native-au
+Xanthorrhoea acanthostachya|grass tree|rosette|needle|40|E|green||spike|cream|1-4|6|6|10|slow|dark|z9-11 native-au
+Xanthorrhoea pumilio|dwarf grass tree|rosette|needle|18|E|green||spike|cream|1-12|2.5|2|4|slow||z9-12 pot native-au
+Thysanotus sparteus|leafless fringe lily|erect|none|0|D|green||star|purple|4-9|2.5|1.5|3.5|medium||z9-10 native-au
+Thysanotus patersonii|twining fringe-lily|vine|linear|5|D|green||star|purple|2-5|1.5|0.7|3|medium||z8-10 pot native-au
+Stypandra glauca|nodding blue lily|leafy|linear|5|E|blue||star|blue|1-6|2.5|2.5|4|medium||z8-11 native-au
+Thelionema caespitosum|tufted blue-lily, tufted lily|clump|blade|14|E|blue||star|blue|3-7|1.7|1.2|2.5|medium||pot native-au z8-10
+Thelionema umbellatum|clustered lily|clump|blade|6|E|green||star|white|4-7|0.8|0.8|1.2|medium||pot native-au z8-10
+Burchardia congesta|milkmaids|bulb|blade|12|D|green||star|white|2-6|1.5|0.5|2.3|medium||pot native-au z8-10
+Wurmbea dioica|early Nancy|bulb|blade|6|D|green||star|white|1-4|0.7|0.3|1|medium||pot native-au z8-10
+Sowerbaea juncea|vanilla lily, rush lily|clump|blade|10|E|green||head|lavender|2-6|1.3|0.7|1.8|medium||water pot z9-11 native-au
+Sowerbaea laxiflora|purple tassels|clump|blade|10|E|green||head|purple|2-5|1.3|0.7|1.8|medium||pot z9-10 native-au
+Tricoryne elatior|yellow autumn-lily, yellow rush lily|clump|linear|3|E|green||star|yellow|4-9|0.9|1|1.3|medium||pot native-au z8-10
+Johnsonia lupulina|hooded lily|clump|blade|14|E|green||spike|white|3-5|1.5|1|2|medium||z9-10 pot native-au
+Caesia parviflora|pale grass-lily|clump|blade|9|E|green||star|white|3-7|1|1|1.5|medium||pot native-au z8-10
+Caesia calliantha|blue grass-lily|clump|blade|8|E|green||star|blue|3-6|1|0.8|1.6|medium||pot native-au z8-10
+Brunonia australis|blue pincushion, native cornflower|rosette|spoon|3|E|silver||head|blue|4-8|1|0.7|1.5|medium||pot groundcover native-au z8-10
+Actinotus minor|lesser flannel flower|mound|cut|0.4|E|green||daisy|white|1-12|1|1.7|1.5|medium||z9-11 pot groundcover native-au
+Trachymene coerulea|blue lace flower, Rottnest daisy|erect|cut|3|D|green||head|blue|5-9|2|1|2.7|fast||z7-11 cutflower native-au
+Xanthosia rotundifolia|southern cross|leafy|round|1.5|E|green||star|white|2-7|1.3|1.3|2|medium||z9-10 pot native-au
+Lobelia purpurascens|whiteroot, Pratia purpurascens|mat|toothed|0.7|E|green||lip|white|3-9|0.2|2|0.4|fast||z8-11 groundcover shade native-au
+Lobelia tenuior|slender lobelia|leafy|linear|1.5|D|green||lip|blue|3-7|1.2|1|1.7|fast||z9-11 pot native-au
+Lobelia roughii|Rough's lobelia|mat|toothed|0.4|E|bronze||lip|white|6-8|0.15|0.7|0.3|slow||z7-9 pot native-au
+Wahlenbergia albomarginata|New Zealand harebell, New Zealand bluebell|mat|spoon|0.7|E|green||bell|lavender|5-8|0.4|1.3|0.7|medium||z7-9 pot groundcover native-au
+Wahlenbergia ceracea|waxy bluebell|leafy|linear|1|E|green||bell|blue|5-8|1|0.8|1.7|medium||z7-9 pot native-au
+Wahlenbergia gracilis|Australian bluebell, sprawling bluebell|leafy|linear|1|E|green||bell|blue|1-12|1|1|2|medium||z8-11 pot native-au
+Pelargonium drummondii|southern stork's-bill|leafy|round|1.7|E|green||star|pink|2-6|1|1.5|1.4|medium||z9-11 pot groundcover native-au
+Pelargonium littorale|coast pelargonium|sprawl|round|1.2|E|green||star|pink|3-8|0.7|1.5|1.2|medium||z9-11 pot native-au
+Pelargonium rodneyanum|magenta stork's-bill|rosette|round|1.3|E|green||star|magenta|5-11|0.8|1|1.2|medium||pot groundcover native-au z8-10
+Pelargonium inodorum|scentless pelargonium, kopata|leafy|round|1|E|green||star|pink|4-9|0.8|1.3|1.4|medium||pot native-au z8-10
+Viola cunninghamii|white violet|mat|oval|0.7|E|green||orchid|white|4-7|0.3|0.7|0.5|medium||z7-9 pot shade groundcover native-au
+Viola filicaulis|forest violet, slender violet|mat|heart|0.6|E|green||orchid|white|4-7|0.3|1|0.5|medium||z8-9 shade groundcover native-au
+Ajuga australis|austral bugle|rosette|spoon|3|E|green||lip|violet|3-9|0.7|1.2|1.3|fast||z8-11 groundcover pot native-au
+Teucrium racemosum|grey germander|leafy|lance|0.6|E|grey||lip|white|3-8|1|1.7|1.5|medium||z8-11 native-au
+Coleus graveolens|cockspur flower, Plectranthus graveolens|leafy|toothed|3|E|grey||spike|violet|7-12|2|2|3|fast||z9-11 pot shade native-au
+Coleus nitidus|silver plectranthus, nightcap plectranthus, Plectranthus nitidus|leafy|toothed|3.5|E|silver||spike|violet|8-11|2.5|2.5|4|fast||z9-11 pot shade native-au
+Myoporum acuminatum|coastal boobialla, waterbush|round|lance|3.5|E|green||star|white|1-6|13|11|26|fast||hedge z9-11 native-au
+Myoporum boninense|boobialla|sprawl|spoon|2.5|E|green||star|white|1-12|2.5|8|4|fast||z10-12 groundcover native-au
+Myoporum platycarpum|sugarwood, false sandalwood|round|lance|2.5|E|green||star|white|1-6|18|13|33|medium||z9-11 native-au
+Myoporum bateae|Bate's boobialla|upright|linear|4|E|green||star|lavender|2-6|9|6|13|fast||screen native-au z8-10
+Myoporum petiolatum|sticky boobialla|bush|lance|2|E|green||star|white|1-6|5|6|8|fast||hedge native-au z8-10
+Halgania cyanea|rough halgania, mallee blue flower|mound|toothed|0.7|E|green||star|blue|1-9|1|2|1.5|medium||z9-11 pot groundcover native-au
+Anthocercis littorea|yellow tailflower|bush|spoon|1.5|E|green||star|yellow|12-6|6|5|10|fast||toxic z9-11 native-au
+Dodonaea lanceolata|yellow hop-bush|bush|lance|3|E|green||star|green|9-4|8|6|13|fast||z10-12 native-au
+Dodonaea petiolaris|hop bush|bush|lance|1|E|green||star|green|1-4|4|4|6|medium||z9-11 native-au
+Dodonaea triquetra|forest hop bush, large-leaf hop-bush|bush|lance|4|E|green||star|green|1-3|7|5|11|fast||z9-11 native-au
+Dodonaea megazyga|yellow hop bush|bush|pinnate|0.8|E|green||star|green|2-5|8|6|13|fast||z9-11 native-au
+Dodonaea humilis|dwarf hop-bush|mound|pinnate|0.3|E|green||star|green|2-5|1.5|3|2.5|medium||z9-11 native-au
+Bursaria longisepala|blackthorn|bush|spoon|0.7|E|green||panicle|white|5-8|6|5|10|medium||z9-10 native-au
+Pomaderris andromedifolia|andromeda pomaderris|bush|lance|1.5|E|dark||ball|yellow|2-5|7|5|11|medium||z8-10 native-au
+Pomaderris elliptica|yellow dogwood|bush|oval|3|E|green||ball|cream|2-5|7|5|12|medium||z8-10 native-au
+Pomaderris intermedia|golden pomaderris, lemon dogwood|bush|oval|2.7|E|green||ball|yellow|2-4|7|6|12|medium||z8-10 native-au
+Pomaderris phylicifolia|narrow-leaf pomaderris, tauhinu|mound|linear|0.5|E|green||ball|cream|3-5|3|3.5|5|medium||z8-10 native-au
+Pomaderris hamiltonii|Hamilton's pomaderris, pale-flowered kumarahou|bush|oval|2|E|green||ball|cream|2-4|9|6|15|medium||z9-10 native-au
+Billardiera mutabilis|climbing apple berry, apple dumplings|vine|linear|1.5|E|green||bell|green|2-9|6|3|10|medium||z8-11 edible native-au
+Billardiera fusiformis|Australian bluebell, bluebell creeper|vine|oval|1.5|E|green||bell|blue|4-9|6|4|10|fast||z9-11 hedge wall native-au
+Marianthus bicolor|painted marianthus, Billardiera bicolor|vine|lance|1.3|E|green||star|white|4-8|5|3|8|medium||z9-10 wall native-au
+Marianthus ringens|orange pronaya, orange marianthus, Billardiera ringens|vine|oval|3|E|green||bell|orange|2-5|8|4|13|fast||z9-10 wall native-au
+Marianthus erubescens|red billardiera, red marianthus, Billardiera erubescens|vine|oval|1.5|E|dark||bell|red|2-6|8|4|13|fast||z9-10 wall native-au
+Billardiera variifolia|blue marianthus, Marianthus coelestis|vine|lance|1|E|green||star|blue|3-8|6|3|10|medium||z9-10 wall native-au
+Elaeocarpus foveolatus|white quandong, northern quandong|round|toothed|4|E|dark||bell|white|7-10|35|22|75|medium||native-au z9-11
+Elaeocarpus holopetalus|black olive berry|oval|toothed|2.5|E|dark||bell|white|4-6|18|12|40|slow||z8-10 native-au
+Elaeocarpus kirtonii|silver quandong, mountain beech|oval|toothed|5|E|green||bell|white|7-9|40|22|85|medium|pale|native-au z9-11
+Elaeocarpus ferruginiflorus|rusty carabeen|round|oval|4|E|bronze||bell|white|7-10|25|15|50|slow||native-au z9-11
+Flindersia acuminata|silver silkwood, silver maple|round|pinnate|5|E|green||panicle|cream|4-7|45|26|95|medium||native-au z9-11
+Flindersia bourjotiana|Queensland silver ash|round|pinnate|4|E|dark||panicle|white|9-12|45|26|80|medium||street native-au z9-11
+Flindersia pimenteliana|maple silkwood, rose silkwood|round|pinnate|4|E|dark||panicle|red|5-7|45|26|95|medium||native-au z9-11
+Flindersia dissosperma|scrub leopard ash, leopardwood|round|linear|1.5|E|green||panicle|cream|3-6|18|13|32|slow|pale|native-au z9-11
+Ceratopetalum succirubrum|blood-in-the-bark|pyramid|lance|4.5|E|green||panicle|cream|4-7|40|20|80|slow||native-au z9-11
+Ceratopetalum corymbosum|mountain coachwood|oval|three|3|E|green||panicle|white|6-9|18|11|36|slow||native-au z9-11
+Ficus brachypoda|rock fig, desert fig|round|oval|2.5|E|dark|||||14|18|24|medium|pale|native-au z9-11
+Cryptocarya erythroxylon|pigeonberry ash|oval|oval|4|E|green||star|cream|4-6|45|24|95|medium||native-au z9-11
+Cryptocarya foveolata|mountain walnut|oval|oval|1.5|E|dark||star|cream|4-6|30|18|70|slow||z8-10 native-au
+Cryptocarya rigida|forest maple, rose maple|bush|lance|4|E|dark||star|cream|4-7|14|9|26|medium||native-au z9-11
+Cryptocarya hypospodia|northern laurel, purple laurel|round|oval|5|E|green||star|cream|5-7|35|22|75|medium||native-au z9-11
+Cryptocarya mackinnoniana|rusty laurel, Mackinnon's laurel|round|oval|7|E|dark||star|cream|5-9|35|22|75|medium||native-au z9-11
+Endiandra discolor|rose walnut, domatia tree|oval|oval|3|E|green||star|cream|4-7|40|22|85|medium||native-au z9-11
+Endiandra globosa|black walnut, ball nut|round|oval|4.5|E|dark||star|cream|4-8|25|17|50|medium||native-au z9-11
+Endiandra introrsa|Dorrigo plum, red plum|oval|lance|3.5|E|green||star|cream|4-6|35|20|80|slow||native-au z9-11
+Endiandra palmerstonii|Queensland walnut, black walnut|round|oval|4|E|green||star|cream|4-6|45|26|100|medium||native-au z9-11
+Endiandra virens|white apple|round|lance|4|E|dark||star|cream|7-11|25|18|60|slow||native-au z9-11
+Endiandra compressa|white bark, Queensland greenheart|round|oval|4.5|E|dark||star|cream|6-9|32|20|65|slow|pale|native-au z9-11
+Beilschmiedia elliptica|grey walnut|oval|lance|3|E|green||star|cream|3-6|28|17|60|medium||native-au z9-11
+Beilschmiedia obtusifolia|blush walnut|oval|spoon|4|E|green||star|cream|4-6|40|22|85|medium||native-au z9-11
+Beilschmiedia bancroftii|yellow walnut, Canary ash|round|oval|6|E|green||star|cream|8-11|40|24|90|medium||native-au z9-11
+Litsea reticulata|bolly gum, brown beech|oval|oval|4|E|green||star|cream|8-12|38|20|85|medium|peeling|native-au z9-11
+Litsea leefeana|brown bollywood, bollywood|round|oval|7|E|dark||star|cream|7-11|28|18|60|fast||native-au z9-11
+Neolitsea australiensis|green bolly gum|oval|oval|3.5|E|dark||star|cream|1-4|20|12|40|medium||native-au z9-11
+Cinnamomum oliveri|Oliver's sassafras, camphorwood|pyramid|lance|5|E|green||star|cream|4-6|30|16|65|medium||native-au z9-11
+Cinnamomum virens|red-barked sassafras|oval|lance|3|E|dark||star|cream|4-6|30|17|65|medium||native-au z9-11
+Homalanthus populifolius|bleeding heart, native poplar|round|heart|4|E|green||spike|yellow|3-6|11|9|17|fast||z9-11 pot native-au
+Homalanthus nutans|bleeding heart tree, native poplar|round|heart|5|E|green||spike|yellow|1-12|15|12|28|fast||z10-12 native-au
+Claoxylon australe|brittlewood|bush|toothed|3.5|E|green||spike|green|4-7|12|8|24|fast||native-au z9-11
+Baloghia inophylla|brush bloodwood, scrub bloodwood|oval|oval|3.5|E|dark||star|white|2-5|18|10|36|medium||native-au z9-11
+Mallotus discolor|white kamala, yellow kamala|round|oval|3|E|green||spike|yellow|4-6|18|13|38|fast||native-au z9-11
+Alchornea ilicifolia|native holly|bush|holly|2|E|green||spike|green|4-6|9|7|15|medium||hedge native-au z9-11
+Petalostigma pubescens|quinine berry, quinine bush|round|oval|1.5|E|dark||star|cream|8-5|14|10|25|medium||z9-12 native-au
+Dendrocnide excelsa|giant stinging tree|round|heart|8|E|green||panicle|cream|5-8|50|32|100|fast|pale|native-au z9-11
+Dendrocnide photiniphylla|shiny-leaved stinging tree, mulberry-leaved stinger|oval|oval|4|E|green||panicle|green|5-9|30|18|65|fast|pale|native-au z9-11
+Dendrocnide moroides|gympie-gympie, stinging bush|open|heart|8|E|green||panicle|green|1-12|6|5|12|fast||toxic z10-12 native-au
+Pipturus argenteus|native mulberry, white nettle|round|toothed|4|E|green||spike|white|1-12|11|9|18|fast||z9-12 native-au
+Hedraianthera porphyropetala|hedraianthera|bush|lance|4|E|dark||star|red|4-7|7|4|12|slow||pot native-au z9-11
+Siphonodon australis|ivorywood|oval|oval|2.5|E|dark||bell|cream|4-7|30|17|70|slow||native-au z9-11
+Elaeodendron australe|red olive plum|round|toothed|3.5|E|dark||star|green|1-7|12|9|22|slow||native-au z9-11
+Denhamia disperma|orange boxwood, orangebark|round|toothed|2.5|E|green||star|white|5-7|13|9|25|slow||native-au z9-11
+Vesselowskya rubifolia|southern marara, mountain marara|open|hand|4|E|green||spike|cream|4-6|13|9|28|slow||z8-10 native-au
+Karrabina biagiana|northern brush mahogany, Geissois biagiana|round|three|6|E|bronze||spike|cream|3-6|40|24|90|medium||native-au z9-11
+Gossia gonoclada|angle-stemmed myrtle|round|oval|1.7|E|dark||star|white|4-5|12|9|23|slow||hedge native-au z9-11
+Harpullia hillii|blunt-leaved tulip, blunt-leaved tulipwood|round|pinnate|5|E|green||panicle|white|6-9|18|13|36|medium||native-au z9-11
+Harpullia frutescens|dwarf harpullia|bush|pinnate|6|E|green||star|white|1-9|5|4|8|medium||z10-12 pot shade native-au
+Harpullia ramiflora|Claudie tulipwood|round|pinnate|7|E|green||star|white|5-9|15|11|28|medium||z10-12 native-au
+Cupaniopsis flagelliformis|brown tuckeroo, weeping flower tuckeroo|round|pinnate|4|E|bronze||panicle|pink|2-5|18|11|32|slow||native-au z9-11
+Cupaniopsis newmanii|long-leaved tuckeroo|cane|pinnate|5|E|bronze||spike|pink|2-5|12|7|20|slow||native-au z9-11
+Atalaya multiflora|broad-leaved whitewood|round|pinnate|4|E|green||panicle|white|4-6|18|12|36|slow||native-au z9-11
+Atalaya salicifolia|scrub whitewood, brush whitewood|round|pinnate|4|E|green||panicle|white|4-6|16|12|32|slow||street native-au z9-11
+Alectryon subcinereus|wild quince, native quince|round|pinnate|4|E|green||panicle|pink|4-7|13|9|22|medium||native-au z9-11
+Alectryon subdentatus|hard alectryon, holly bird's eye|round|pinnate|2.5|E|green||panicle|cream|1-4|11|8|20|slow||native-au z9-11
+Alectryon connatus|grey birds-eye, alectryon|round|pinnate|4|E|green||panicle|cream|4-7|18|12|38|slow||native-au z9-11
+Glochidion harveyanum|buttonwood|round|lance|3.5|E|dark||star|yellow|1-12|16|12|30|medium||z10-12 native-au
+Terminalia porphyrocarpa|damson, rusty damson|round|spoon|3|D|green|red|spike|cream|5-7|25|18|50|medium||native-au z9-11
+Terminalia microcarpa subsp. microcarpa|damson, damson plum, Terminalia sericocarpa|round|oval|5|D|green|red|spike|cream|4-7|38|28|80|medium||z10-12 native-au
+Terminalia grandiflora|yellow plum, nutwood|round|lance|5|D|green|yellow|star|white|6-12|16|13|28|medium||z10-12 native-au
+Calophyllum australianum|blush touriga|oval|oval|3|E|dark||star|white|1-4|35|18|75|slow||z10-12 native-au
+Backhousia enata|tranquility myrtle|bush|oval|1|E|bronze||star|cream|2-5|8|6|12|slow||hedge pot native-au z9-11
+Backhousia kingii|backhousia|oval|oval|1.7|E|dark||star|white|7-9|16|10|32|slow||native-au z9-11
+Xanthostemon graniticus|mountain penda|oval|oval|3|E|dark||star|white|1-9|25|15|55|slow||z10-12 native-au
+Xylomelum scottianum|northern woody pear|round|lance|7|E|green||spike|cream|5-9|12|9|22|medium||z10-12 native-au
+Musgravea heterophylla|briar silky oak|pyramid|lance|6|E|bronze||spike|brown|5-9|40|22|85|medium||z10-12 native-au
+Triunia robusta|red nut, Maroochy triunia|bush|lance|5|E|dark||star|white|2-5|10|5|18|slow||toxic shade native-au z9-11
+Telopea aspera|Gibraltar Range waratah, New England waratah|upright|toothed|6|E|dark||globe|red|3-5|8|5|11|slow||cutflower z8-10 native-au
+Lomatia milnerae|black leaf silky oak, lomatia silky oak, Lomatia fraxinifolia|oval|pinnate|5|E|dark||star|white|11-2|25|15|65|medium||native-au z9-11
+Kunzea acuminata|kunzea|bush|oval|0.4|E|green||head|pink|2-5|5|4|7|medium||z9-10 native-au
+Anigozanthos 'Bush Ballad'|Bush Ballad kangaroo paw|clump|sword|14|E|green||spike|red|2-8|2|1.7|2.5|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Bush Fury'|Bush Fury kangaroo paw|clump|sword|14|E|green||spike|crimson|2-8|3|1.7|3.6|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Pink Joey'|Pink Joey kangaroo paw|clump|sword|14|E|green||spike|pink|2-8|2.5|2|3|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Dwarf Delight'|Dwarf Delight kangaroo paw|clump|sword|14|E|green||spike|orange|2-8|2.5|2|3|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Regal Claw'|Regal Claw kangaroo paw|clump|sword|22|E|green||spike|orange|2-8|4|2.5|5|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Federation Flame'|Federation Flame kangaroo paw, Kings Park Federation Flame|clump|sword|22|E|green||spike|orange|3-8|4.5|2.5|5.5|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Landscape Lime'|Landscape Lime kangaroo paw|clump|sword|26|E|green||spike|green|2-8|5.5|3|6.5|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Landscape Gold'|Landscape Gold kangaroo paw|clump|sword|26|E|green||spike|gold|2-8|5|3|6|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Landscape Tangerine'|Landscape Tangerine kangaroo paw|clump|sword|26|E|green||spike|orange|2-8|5.2|4|6|fast||native-au z9-11 pot cutflower
+Anigozanthos 'Landscape Violet'|Landscape Violet kangaroo paw|clump|sword|24|E|green||spike|purple|2-8|4.5|2.7|5.5|fast||native-au z9-11 pot cutflower
+Grevillea 'Lemon Daze'|Lemon Daze grevillea|bush|linear|1|E|green||lily|pink|1-12|3.5|4|4.5|medium||pot hedge native-au z9-11
+Grevillea 'Winpara Gold'|Winpara Gold grevillea|bush|needle|1.5|E|green||lily|yellow|11-3|7|7|9.5|fast||hedge screen native-au z9-11
+Grevillea 'Jelly Baby'|Jelly Baby grevillea|mound|linear|0.8|E|grey||lily|pink|1-12|1.7|2.3|2.2|medium||pot groundcover native-au z9-11
+Grevillea 'Cherry Cluster'|Cherry Cluster grevillea|mound|linear|1|E|green||lily|red|1-12|1.7|2.7|2.2|medium||pot groundcover native-au z9-11
+Grevillea 'Forest Rambler'|Forest Rambler grevillea|sprawl|lance|3|E|green||lily|pink|1-12|6|9|9|fast||hedge screen native-au z9-11
+Grevillea 'Pick o' the Crop'|Pick o' the Crop grevillea, Pick of the Crop grevillea|sprawl|cut|4|E|grey||lily|apricot|10-5|5|10|7|fast||groundcover native-au z9-11
+Grevillea 'Amber Blaze'|Amber Blaze grevillea|bush|linear|1.2|E|green||lily|red|10-4|3.5|4|4.5|fast||hedge native-au z9-11
+Grevillea 'Poorinda Blondie'|Poorinda Blondie grevillea|bush|cut|5|E|green||brush|yellow|1-5|9|10|12|fast||screen native-au z9-11
+Melaleuca viminalis 'Matthew Flinders'|Matthew Flinders bottlebrush, Callistemon 'Matthew Flinders'|bush|lance|2|E|green||brush|red|3-6|4|4|5|medium||pot hedge native-au z9-11
+Melaleuca viminalis 'Wilderness White'|Wilderness White bottlebrush, Callistemon 'Wilderness White'|weep|lance|3|E|green||brush|white|3-6|9|8|12|fast||hedge screen native-au z9-11
+Melaleuca 'Austraflora Firebrand'|Austraflora Firebrand bottlebrush, Callistemon 'Austraflora Firebrand'|sprawl|lance|3|E|silver||brush|crimson|3-6|2.5|7|3.5|medium||groundcover native-au z9-11
+Melaleuca 'Candle Glow'|Candle Glow bottlebrush, Callistemon 'Candle Glow'|sprawl|lance|2.5|E|green||brush|yellow|3-6|3|6|4|medium||groundcover native-au z9-11
+Westringia fruticosa 'Zena'|Zena coast rosemary|round|linear|0.8|E|grey||lip|white|1-12|3.3|3.3|4|medium||hedge pot native-au z9-11
+Westringia fruticosa 'Funky Chunky'|Funky Chunky coast rosemary|mound|linear|0.7|E|green||lip|white|1-12|2|2.5|2.7|medium||hedge pot groundcover native-au z9-11
+Lomandra longifolia 'Evergreen Baby'|Evergreen Baby mat-rush|fountain|blade|10|E|green||spike|cream|3-6|1.3|1.3|1.6|medium||groundcover pot native-au z9-11
+Lomandra longifolia 'Dalliance'|Dalliance mat-rush|fountain|blade|18|E|blue||spike|cream|3-6|2|2.3|2.5|medium||groundcover street native-au z9-11
+Lomandra longifolia 'Katie Belles'|Katie Belles mat-rush|fountain|blade|36|E|green||spike|cream|3-6|4|4|5|fast||groundcover native-au z9-11
+Lomandra confertifolia 'Frosty Top'|Frosty Top mat-rush|fountain|blade|12|E|variegated||spike|cream|3-6|1.5|1.7|2|medium||groundcover pot native-au z9-11
+Lomandra confertifolia 'Echidna Grass'|Echidna Grass mat-rush|fountain|blade|14|E|green||spike|cream|3-6|1.7|2|2|medium||groundcover pot native-au z9-11
+Lomandra 'Lime Divine'|Lime Divine mat-rush|fountain|blade|12|E|lime||spike|yellow|3-6|1.5|1.5|2|medium||groundcover pot native-au z9-11
+Dianella tasmanica 'Emerald Arch'|Emerald Arch flax lily|clump|sword|14|E|green||panicle|blue|3-6|1.3|1.3|1.6|fast||groundcover pot native-au z9-11
+Dianella tasmanica 'Border Silver'|Border Silver flax lily|clump|sword|15|E|variegated||panicle|blue|3-6|1.3|1.3|1.7|medium||groundcover pot native-au z9-11
+Dianella tasmanica 'Border Emerald'|Border Emerald flax lily|clump|sword|14|E|green||panicle|blue|3-6|1.3|1.3|1.7|medium||groundcover pot native-au z9-11
+Dianella revoluta 'Coolvista'|Coolvista flax lily|clump|blade|18|E|blue||panicle|blue|3-6|2|2|2.5|medium||groundcover native-au z9-11
+Dianella revoluta 'Kentlyn'|Kentlyn flax lily|clump|blade|14|E|green||panicle|blue|3-6|1.3|1.5|1.8|medium||groundcover pot native-au z9-11
+Correa pulchella 'Pink Eyre'|Pink Eyre correa, Pink Eyre Australian fuchsia|bush|oval|0.8|E|green||bell|pink|10-3|2.8|2.3|3.8|medium||hedge pot z8-11 native-au
+Correa 'Ray's Tangerine'|Ray's Tangerine correa|mound|oval|0.8|E|green||bell|orange|10-3|1.5|2.5|2|medium||pot groundcover z8-10 native-au
+Correa 'Adorabell'|Adorabell correa|mound|oval|1|E|green||bell|pink|9-1|3|3|3.8|medium||pot hedge z8-10 native-au
+Correa 'Jetty Red'|Jetty Red correa|sprawl|oval|1|E|green||bell|red|10-3|1.5|4|2|fast||pot groundcover z8-10 native-au
+Correa 'Poorinda Mary'|Poorinda Mary correa|bush|oval|1.2|E|green||bell|pink|9-3|3.5|3.5|4.5|medium||pot z8-10 native-au
+Correa 'Redex'|Redex correa|mound|oval|1|E|green||bell|red|9-3|3|3|3.8|medium||pot z8-10 native-au
+Leptospermum 'Seclusion'|Seclusion tea-tree|bush|linear|0.8|E|silver||star|white|5-7|7|7|9|fast||hedge screen native-au z9-11
+Leptospermum 'Naoko'|Naoko tea-tree|bush|linear|0.6|E|bronze||star|pink|3-5|4.5|4|6|medium||hedge pot native-au z9-11
+Leptospermum scoparium 'Lambethii'|Lambeth tea-tree|bush|needle|0.5|E|green||star|pink|1-6|5|4.5|7|medium||hedge native-na native-au z9-11
+Leptospermum scoparium 'Helene Strybing'|Helene Strybing tea-tree|bush|needle|0.6|E|green||star|pink|1-6|7|6|10|medium||hedge screen native-au z9-11
+Leptospermum scoparium 'Wiri Joan'|Wiri Joan manuka|bush|needle|0.5|E|bronze||star|red|2-6|4.5|4|6|medium||hedge pot z8-10 native-au
+Leptospermum scoparium 'Karo Pearl Star'|Karo Pearl Star manuka|sprawl|needle|0.5|E|green||star|pink|2-6|2|4|3|medium||groundcover pot z8-10 native-au
+Leptospermum scoparium 'Karo Spectrobay'|Karo Spectrobay manuka|bush|needle|0.5|E|green||star|pink|2-6|4|4|5.5|medium||hedge pot z8-10 native-au
+Syzygium australe 'Winter Lights'|Winter Lights lilly pilly|bush|oval|1.7|E|green||brush|white|5-8|6|4|8|fast||hedge screen native-au z9-11
+Syzygium paniculatum 'Monterey Bay'|Monterey Bay brush cherry|column|oval|2|E|bronze||brush|white|4-7|10|5|14|fast||hedge screen native-au z9-11
+Veronica 'Wiri Image'|Wiri Image hebe, Hebe 'Wiri Image'|bush|lance|2|E|green||spike|violet|5-8|3.5|3.5|4.5|fast||hedge native-au z8-10 pot
+Veronica 'Wiri Splash'|Wiri Splash hebe, Hebe 'Wiri Splash'|mound|lance|0.8|E|lime||spike|lavender|5-8|2|3|2.7|medium||hedge native-au z8-10 pot
+Veronica 'Wiri Gem'|Wiri Gem hebe, Hebe 'Wiri Gem'|bush|oval|1.5|E|green||spike|pink|6-10|3|3|4|medium||hedge native-au z8-10 pot
+Veronica 'Wiri Dawn'|Wiri Dawn hebe, Hebe 'Wiri Dawn'|mound|linear|1.2|E|green||spike|pink|5-8|1.5|2.5|2|medium||native-au z8-10 pot
+Veronica 'Wiri Prince'|Wiri Prince hebe, Hebe 'Wiri Prince'|bush|lance|3|E|green||spike|purple|5-10|5|4.5|6.5|fast||hedge native-au z8-10 pot
+Veronica 'Frozen Flame'|Frozen Flame hebe, Hebe 'Frozen Flame'|mound|lance|1.3|E|variegated||spike|lavender|6-9|2|2|2.7|medium||native-au z8-10 pot
+Veronica 'Simon Délaux'|Simon Délaux hebe, Hebe 'Simon Delaux'|bush|oval|2.5|E|dark||spike|crimson|7-10|3.5|3.5|5|medium||hedge z9-10 native-au pot
+Veronica 'Spender's Seedling'|Spender's Seedling hebe, Hebe 'Spender's Seedling'|bush|linear|2|E|green||spike|white|6-10|4|4|5.5|fast||hedge native-au z8-10 pot
+Veronica 'Miss E. Fittall'|Miss E. Fittall hebe, Hebe 'Miss E. Fittall'|bush|lance|3|E|green||spike|lavender|6-9|5|5|6.5|fast||hedge native-au z8-10 pot
+Veronica 'Beverley Hills'|Beverley Hills hebe, Hebe 'Beverley Hills'|mound|lance|1|E|dark||spike|purple|6-9|2|2|2.7|medium||hedge native-au z8-10 pot
+Veronica 'Pewter Dome'|Pewter Dome hebe, Hebe 'Pewter Dome'|mound|oval|0.7|E|grey||spike|white|5-7|1.7|2.7|2.3|medium||groundcover hedge z7-10 native-au pot
+Veronica 'Pimeba'|Pimeba hebe, Hebe 'Pimeba'|mound|oval|0.7|E|grey||spike|lavender|6-8|1|2|1.5|medium||groundcover native-au z8-10 pot
+Veronica 'Primley Gem'|Primley Gem hebe, Hebe 'Primley Gem', Margery Fish|mound|lance|1.5|E|green||spike|lavender|6-9|2|2.5|2.7|medium||hedge native-au z8-10 pot
+Veronica 'Mary Antoinette'|Mary Antoinette hebe, Hebe 'Mary Antoinette'|mound|lance|1.5|E|green||spike|pink|6-10|2.5|2.5|3.3|medium||hedge native-au z8-10 pot
+Coprosma repens 'Coppershine'|Coppershine mirror bush, Coprosma 'Coppershine'|bush|oval|1.5|E|bronze|||||5.5|5|7.5|fast||hedge native-au z8-10 pot
+Coprosma 'Beatson's Gold'|Beatson's Gold coprosma|bush|oval|0.6|E|gold|||||4|4.5|5.5|medium||hedge native-au z8-10 pot
+Coprosma 'Black Cloud'|Black Cloud coprosma|sprawl|linear|0.5|E|bronze|||||1.2|5|1.7|medium||groundcover native-au z8-10 pot
+Coprosma repens 'Pacific Night'|Pacific Night mirror bush|bush|oval|1.2|E|purple|||||4.3|3|5.5|medium||hedge native-au z8-10 pot
+Coprosma repens 'Middlemore'|Middlemore taupata|bush|oval|2|E|dark|||||6|5|8|fast||hedge screen native-au z8-10 pot
+Pittosporum tenuifolium 'Screenmaster'|Screenmaster pittosporum|oval|oval|2|E|green||bell|purple|3-5|13|8|18|fast||hedge screen native-au z8-10 pot
+Pittosporum tenuifolium 'Tandara Gold'|Tandara Gold pittosporum|oval|oval|0.8|E|variegated||bell|purple|3-5|8|5|11|medium||hedge screen native-au z8-10 pot
+Pittosporum tenuifolium 'Stevens Island'|Stevens Island pittosporum|oval|oval|1|E|dark||bell|purple|3-5|8|5|11|medium||hedge screen native-au z8-10 pot
+Pittosporum tenuifolium 'Bannow Bay'|Bannow Bay pittosporum, Breebay|mound|oval|1.2|E|bronze||bell|purple|4-5|3.3|3|4.5|medium||hedge native-au z8-10 pot
+Pittosporum tenuifolium 'Eila Keightley'|Eila Keightley pittosporum|oval|oval|2.2|E|variegated||bell|purple|4-5|10|7|14|medium||hedge screen native-au z8-10 pot
+Pittosporum tenuifolium 'Margaret Turnbull'|Margaret Turnbull pittosporum|oval|oval|1.7|E|variegated||bell|purple|3-5|7|5|10|medium||hedge screen native-au z8-10 pot
+Pittosporum tenuifolium 'Wendle Channon'|Wendle Channon pittosporum|oval|oval|1.7|E|variegated||bell|purple|4-5|10|7|14|medium||hedge screen native-au z8-10 pot
+Pittosporum tenuifolium 'Loxhill Gold'|Loxhill Gold pittosporum|mound|oval|1|E|gold|||||4|3.5|5.5|medium||hedge native-au z8-10 pot
+Agapanthus 'Blue Storm'|Blue Storm agapanthus|clump|strap|14|E|green||ball|blue|6-8|2.5|2|3|fast||z9-11 groundcover native-af pot cutflower
+Agapanthus 'Bingo Blue'|Bingo Blue agapanthus|clump|strap|8|E|green||ball|blue|6-8|1.3|1.2|1.7|fast||z9-11 native-af pot cutflower
+Agapanthus 'Perpetual Peace'|Perpetual Peace agapanthus|clump|strap|12|E|green||ball|white|5-9|2|1.7|2.5|fast||z9-11 native-af pot cutflower
+Agapanthus 'Dr. Brouwer'|Dr. Brouwer agapanthus|clump|strap|18|D|green||ball|blue|7-8|3|1.7|3.5|medium||native-af z8-10 pot cutflower
+Agapanthus 'Ellamae'|Ellamae agapanthus|clump|strap|24|E|green||ball|violet|6-8|4.5|2.5|5.5|fast||native-af z8-10 pot cutflower
+Agapanthus 'Jack's Blue'|Jack's Blue agapanthus|clump|strap|24|E|green||ball|violet|7-9|4.5|2.5|5.5|fast||native-af z8-10 pot cutflower
+Agapanthus 'Timaru'|Timaru agapanthus|clump|strap|16|E|green||ball|blue|7-9|2.7|1.7|3.3|fast||native-af z8-10 pot cutflower
+Agapanthus 'Blue Triumphator'|Blue Triumphator agapanthus|clump|strap|16|D|green||ball|blue|7-8|3|1.7|3.5|medium||native-af z8-10 pot cutflower
+Agapanthus 'Taw Valley'|Taw Valley agapanthus|clump|strap|15|D|green||ball|blue|7-9|2.7|1.7|3.3|medium||native-af z8-10 pot cutflower
+Agapanthus 'Indigo Dreams'|Indigo Dreams agapanthus|clump|strap|12|D|green||ball|violet|7-9|2|1.5|2.5|medium||native-af z8-10 pot cutflower
+Phormium 'Sea Jade'|Sea Jade flax, Sea Jade New Zealand flax|clump|sword|42|E|green|||||4|5|5.5|medium||native-au z8-11 pot
+Phormium 'Amazing Red'|Amazing Red flax, Amazing Red New Zealand flax|clump|sword|20|E|red|||||2|2.5|2.5|medium||native-au z8-11 pot
+Phormium 'Wings of Gold'|Wings of Gold flax, Wings of Gold New Zealand flax|clump|sword|28|E|variegated|||||2.7|3|3.5|medium||native-au z8-11 pot
+Phormium 'Crimson Devil'|Crimson Devil flax, Crimson Devil New Zealand flax|clump|sword|30|E|pink|||||3|3|3.7|medium||native-au z8-11 pot
+Protea cynaroides 'Mini King'|Mini King protea, dwarf king protea|bush|oval|4|E|green||cup|pink|10-5|3|3.3|4|slow||native-af z9-11 pot cutflower
+Protea 'Arctic Ice'|Arctic Ice protea|bush|lance|4|E|green||cup|white|9-2|5.7|5.5|7.5|medium||native-af z9-11 pot cutflower
+Protea 'Possum Magic'|Possum Magic protea|bush|lance|4|E|green||cup|cream|10-2|6|5.5|7.5|medium||native-af z9-11 pot cutflower
+Protea 'Honeyglow'|Honeyglow protea|bush|lance|4|E|green||cup|yellow|9-11|6|5|8|medium||native-af z9-11 pot cutflower
+Leucospermum oleifolium 'Calypso Red'|Calypso Red pincushion|mound|oval|2|E|green||globe|red|2-5|1.7|3.3|2.2|medium||groundcover native-af z9-11 pot cutflower
+Leucospermum 'Hawaii Gold'|Hawaii Gold pincushion|bush|lance|3|E|green||globe|yellow|1-5|4.5|5|6|medium||native-af z9-11 pot cutflower
+Leucospermum 'Carnival Red'|Carnival Red pincushion|bush|oval|3|E|green||globe|red|2-5|4|4|5.5|medium||native-af z9-11 pot cutflower
+Leucospermum 'Carnival Copper'|Carnival Copper pincushion|bush|oval|3|E|green||globe|orange|2-5|4|4|5.5|medium||native-af z9-11 pot cutflower
+Leucospermum 'Ayoba Red'|Ayoba Red pincushion|bush|oval|2.5|E|green||globe|red|2-5|5|6|6.5|medium||native-af z9-11 pot cutflower
+Leucospermum 'Blanche Ito'|Blanche Ito pincushion|bush|lance|3|E|green||globe|orange|2-5|6|5|7.5|medium||native-af z9-11 pot cutflower
+Leucadendron 'Bell's Supreme'|Bell's Supreme conebush|upright|lance|3|E|bronze||cup|red|10-3|5.5|4.5|7|fast||native-af z9-11 pot cutflower
+Leucadendron 'Silvan Red'|Silvan Red conebush|upright|lance|3.5|E|green||cup|red|10-3|6.5|5.5|8.5|fast||screen native-af z9-11 pot cutflower
+Leucadendron 'Corringle Gold'|Corringle Gold conebush|bush|lance|1.7|E|variegated||cup|yellow|10-3|5.5|4|6.5|medium||native-af z9-11 pot cutflower
+Leucadendron 'Katie's Blush'|Katie's Blush conebush|bush|lance|2|E|variegated||cup|pink|10-3|4|4|5|medium||native-af z9-11 pot cutflower
+Leucadendron discolor 'Lemon Spice'|Lemon Spice conebush|upright|spoon|2|E|green||cup|yellow|1-4|5|3|6.5|medium||native-af z9-11 pot cutflower
+Leucadendron meridianum 'More Silver'|More Silver conebush, limestone conebush|bush|linear|1.5|E|silver||cup|yellow|2-4|5|5|6.5|medium||native-af z9-11 pot cutflower
+Leucadendron 'Deacon Red'|Deacon Red conebush|upright|linear|2.5|E|green||cup|red|10-3|8.5|5|11|medium||screen native-af z9-11 pot cutflower
+Leucadendron 'Safari Magic'|Safari Magic conebush|bush|lance|3|E|green||cup|red|10-3|5|4|6|medium||native-af z9-11 pot cutflower

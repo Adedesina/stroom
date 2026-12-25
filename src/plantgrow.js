@@ -39,9 +39,9 @@ const AS_IS = new Set(['pads', 'cactus', 'candelabra', 'barrel', 'banana']), NAR
 const square = (l) => { if (!l.n) return; const q = add(l.n, l.d, -(l.n[0] * l.d[0] + l.n[1] * l.d[1] + l.n[2] * l.d[2])); l.n = Math.hypot(...q) < 1e-6 ? unit([l.d[1], -l.d[0], 0.01]) : unit(q); };      // its face square to its length again
 function fit(out, r, h, held, form) {
   const L = [...out.leaves, ...out.flowers], most = held ? 1 : 1.35;
-  if (out.leaves.length > 2 && !AS_IS.has(form)) {
+  if (out.leaves.length && !AS_IS.has(form)) {
     const R = out.leaves.map((l) => Math.hypot(l.p[0] + l.d[0] * l.s * 0.9, l.p[2] + l.d[2] * l.s * 0.9)).sort((a, b) => a - b), Y = [...out.leaves.map((l) => l.p[1] + max(0, l.d[1]) * l.s * 0.9), ...out.flowers.map((l) => l.p[1])].sort((a, b) => a - b);
-    const flat = !held && h < r * 0.45, kx = clamp(r / (R[Math.floor(R.length * 0.985)] || r), 0.3, NARROW.has(form) ? 1 : flat ? 4 : most), top = max(Y[Math.floor(Y.length * 0.995)], ...out.limbs.map((q) => q[q.length - 1][1])), ky = form === 'float' ? 1 : clamp(h / (top || h), flat ? 0.4 : 0.7, NARROW.has(form) && form !== 'cane' ? 1.1 : most), k = (a) => [a[0] * kx, a[1] * ky, a[2] * kx, ...a.slice(3)];
+    const flat = !held && h < r * 0.45, kx = clamp(r / (R[Math.floor(R.length * 0.985)] || r), 0.3, NARROW.has(form) ? 1 : flat ? 4 : most), top = max(Y[Math.floor(Y.length * 0.995)], ...out.limbs.map((q) => q[q.length - 1][1])), ky = form === 'float' ? 1 : clamp(h / (top || h), flat ? 0.4 : 0.7, out.wood || held ? most : 3), k = (a) => [a[0] * kx, a[1] * ky, a[2] * kx, ...a.slice(3)];
     out.limbs = out.limbs.map((q) => q.map(k));
     // what is made narrower or lower takes its leaves with it: a gladiolus half a foot wide has steep leaves, a carpet has short ones. On wood the leaves only never get larger than the plant can carry
     if (!out.wood && (kx < 0.97 || ky < 0.97)) for (const l of out.leaves) { const t = k(add(l.p, l.d, l.s)); l.p = k(l.p); const v = sub(t, l.p), m = Math.hypot(...v); if (m < 1e-6) continue; l.d = v.map((x) => x / m); l.s = m; square(l); }
