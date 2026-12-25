@@ -80,7 +80,7 @@ export function liftDoor(s, pl) {
   if (!best) return null;
   return cutFor(s, pl, best.w.id, best.s);
 }
-const cutFor = (s, pl, wall, at) => ({ ...openingGeom(s, { id: 'lift:' + pl.id, wall, s: at, width: pl.door / CELL, swing: 1, hinge: 0 }, 'door'), kind: 'lift', virtual: true });
+const cutFor = (s, pl, wall, at) => ({ ...openingGeom(s, { id: 'lift:' + pl.id, wall, s: at, width: pl.door / CELL, swing: 1, hinge: 0 }, 'door'), kind: 'lift', virtual: true, lift: true, ...(pl.drive ? { bare: true } : {}) });      // bare: a lift with a drive brings its own doors (liftparts.js)
 // does an l × w stretcher lie flat in the car, turned any way?
 export function holds(W, D, l, w) {
   for (let k = 0; k <= 90; k++) { const a = (k * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); if (l * c + w * s <= W + 1e-6 && l * s + w * c <= D + 1e-6) return true; }

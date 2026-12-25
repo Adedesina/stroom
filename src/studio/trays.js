@@ -18,6 +18,7 @@ import { isLift, liftDefaults, DRIVES } from '../lifts.js';
 import { MakePage } from './stairmake.js';
 import { stairDefaults, SIZES, runsDefaults, MATS, BODIES, RAIL_KINDS } from '../stairs.js';
 import { riseOf } from '../profile.js';
+import { KINDS as CASES, FRONTS, FITS, LIMITS as CASE_LIMITS, solve as solveCase, partsOf as caseParts } from '../casework.js';
 import { isEsc, escDefaults, STEPS } from '../escalator.js';
 import { GARAGE } from '../garage.js';
 import { RULES } from '../rules.js';
@@ -49,7 +50,7 @@ export class Tray {
 // ---- select: what can be picked, what it lines up to, and what can be done to what is held ----
 export class SelectTray extends Tray {
   constructor(s) {
-    super(s, 'Select'); const S = this.S, u = S.ui; this.t = this.tiles('What can be picked', [['', 'Everything', 'select'], ['furniture', 'Furniture', 'sofa'], ['wall', 'Walls', 'wall'], ['opening', 'Openings', 'door'], ['stair', 'Stairs', 'stair']].map(([k, t, i]) => this.tile(k, t, icon(i, { size: 26 }), (v) => { u.pickOnly = v || null; S.select([]); this.sync(); })));
+    super(s, 'Select'); const S = this.S, u = S.ui; this.t = this.tiles('What can be picked', [['', 'Everything', 'select'], ['furniture', 'Furniture', 'sofa'], ['wall', 'Walls', 'wall'], ['opening', 'Openings', 'door'], ['stair', 'Stairs', 'stair'], ['case', 'Closets and cabinets', 'closet']].map(([k, t, i]) => this.tile(k, t, icon(i, { size: 26 }), (v) => { u.pickOnly = v || null; S.select([]); this.sync(); })));
     this.g = this.knob({ label: 'Snap to', min: 0, max: 24, step: 0.5, value: u.gridIn || 0, marks: [0, 1, 3, 6, 12, 24], pull: 0.9, format: (v) => (v ? fmtIn(v) : 'Auto'), parse: (t) => (/auto|free/i.test(t) ? 0 : inches(t)), oninput: (v) => { u.gridIn = v || undefined; } });
     const P = () => S.axes(); this.m = this.words('Line up to', ax.MODES.map((m) => [m.id, m.label === 'True north' ? 'North' : m.label === 'Global' ? 'Plan' : m.label, (k) => { S.chooseMode(k); this.sync(); }, `Line up to ${m.hint}`]), 'three'); this.a = this.knob({ label: 'Angles every', min: 0, max: ax.STEPS.length - 1, step: 1, value: Math.max(0, ax.STEPS.indexOf(+P().step)), marks: ax.STEPS.map((_, i) => i), format: (i) => `${ax.STEPS[i]}°`, parse: (t) => ax.STEPS.indexOf(parseFloat(t)), onchange: (i) => S.setAxes({ step: ax.STEPS[i] }) });
     this.pk = h('button', { class: 'tx', id: 'sPickLine', onclick: () => { S.pickAxes('edge'); this.sync(); } }, 'Pick a line'); this.pt = h('button', { class: 'tx', id: 'sPickPts', onclick: () => { S.pickAxes('points'); this.sync(); } }, 'Two points');
@@ -58,7 +59,7 @@ export class SelectTray extends Tray {
   }
   sync() {
     const S = this.S, u = S.ui, n = S.ids().length, P = S.axes(); this.t.pick(u.pickOnly || ''); this.m.pick(P.mode); this.g.set(u.gridIn || 0); this.a.set(Math.max(0, ax.STEPS.indexOf(+P.step))); this.a.disable(P.mode === 'free'); for (const b of this.H) b.disabled = !n; this.H[2].disabled = n < 2 && !S.ids().some((q) => groupOf(S.state, q)); this.all.disabled = !S.hidden(); this.pk.setAttribute('aria-pressed', `${u.axesPick === 'edge'}`); this.pt.setAttribute('aria-pressed', `${u.axesPick === 'points'}`);
-    this.tell(u.axesPick === 'edge' ? 'Click a lot line, a parcel line or a straight wall' : u.axesPick ? 'Click two points: the angles run from the first to the second' : u.pickOnly ? `Only ${{ furniture: 'furniture', wall: 'walls', opening: 'doors and windows', stair: 'stairs and lifts' }[u.pickOnly]} can be picked now` : n ? `${n} held. Drag to move, or use the buttons` : `Click a thing to hold it. Drag over empty floor to hold several. ${S.ui.cs?.name || 'Plan'} axes, ${ax.readAngle(S.ui.cs)}°`);
+    this.tell(u.axesPick === 'edge' ? 'Click a lot line, a parcel line or a straight wall' : u.axesPick ? 'Click two points: the angles run from the first to the second' : u.pickOnly ? `Only ${{ furniture: 'furniture', wall: 'walls', opening: 'doors and windows', stair: 'stairs and lifts', case: 'closets and cabinets' }[u.pickOnly]} can be picked now` : n ? `${n} held. Drag to move, or use the buttons` : `Click a thing to hold it. Drag over empty floor to hold several. ${S.ui.cs?.name || 'Plan'} axes, ${ax.readAngle(S.ui.cs)}°`);
   }
   shut() { if (this.S.ui.axesPick) this.S.pickAxes(null); }
 }
@@ -191,6 +192,34 @@ export class StairTray extends Tray {
   draw() {
     const S = this.S, g = this.cv.open(), H = 92, rise = S.rise(), u = 78 / Math.max(rise, 110), q = this.q;
     const p = S.stairPlan(q, { width: this.width.v, tread: this.tread.v }), n = p.risers, k = Math.min(u, 150 / Math.max(1, (n - 1) * this.tread.v)), r = (rise * u) / n, t = this.tread.v * k, x0 = 44; g.beginPath(); g.moveTo(x0, H); for (let i = 0; i < n; i++) { g.lineTo(x0 + i * t, H - (i + 1) * r); g.lineTo(x0 + (i + 1) * t, H - (i + 1) * r); } const xe = x0 + n * t; g.lineTo(xe, H - n * r + 4); g.lineTo(x0 + 6, H); g.closePath(); g.fill(); g.fillRect(4, H, 200, 1.4); g.fillRect(xe - 1, H - n * r, 206 - xe, 3.4); this.person(g, 24, H, u); this.big.textContent = `${n} steps`; const code = S.ui.lens.code && p.R > RULES.stairRiser.value ? ', steep' : ''; this.sub.textContent = `each ${Math.round(p.R * 100) / 100}″ up and ${this.tread.v}″ in${code}`;
+  }
+}
+// ---- closets and cabinets, drawn as one line along the walls ----
+const CASE_ART = { closet: '<path d="M4 6H36V18H16V34H4Z"/><path d="M10 34V12H36" stroke-width="1"/><path d="M14 9v6M19 9v6M24 9v6M29 9v6M33 9v6M7 20h6M7 25h6M7 30h6" stroke-width="0.9"/>', shelves: '<path d="M5 6H35V34H5ZM5 15H35M5 24H35"/><path d="M10 8v7M13 8v7M17 10v5M24 17v7M28 17v7" stroke-width="1"/>', base: '<path d="M3 14H37M5 14V33H35V14M15 14V33M25 14V33M5 20H35"/><path d="M8.500 17h3M18.500 17h3M28.500 17h3" stroke-width="1"/>', upper: '<path d="M5 5H35V21H5ZM15 5V21M25 5V21"/><path d="M3 33H37" stroke-width="1" stroke-dasharray="2 2.500"/>', tall: '<path d="M10 4H30V36H10ZM20 4V36M10 12H30"/><path d="M18 22v4M22 22v4" stroke-width="1.200"/>' };
+const FRONT_ART = { slide: '<path d="M6 6H34V34H6Z"/><path d="M22 6V34M18 6V34" stroke-width="1"/><path d="M12 20h-3M28 20h3" stroke-width="1.200"/>', doors: '<path d="M6 6H34V34H6ZM20 6V34"/><path d="M17.500 18v4M22.500 18v4" stroke-width="1.200"/>', drawers: '<path d="M6 6H34V34H6ZM6 15H34M6 24.500H34"/><path d="M17 10.500h6M17 19.700h6M17 29.200h6" stroke-width="1.200"/>', open: '<path d="M6 34V6H34V34"/><path d="M6 12H34" stroke-width="1"/><path d="M12 12v14M17 12v17M22 12v12M28 12v16" stroke-width="1.200"/>' };
+export class CaseTray extends Tray {
+  constructor(s) {
+    super(s, 'Closet'); const S = this.S, len = { format: fmtIn, parse: inches };
+    this.t = this.tiles('What it is', Object.entries(CASES).map(([k, v]) => this.tile(k, v.t, svg(CASE_ART[k], 40, 40), (q) => this.kind(q), { short: { base: 'Counter', upper: 'Wall', tall: 'Tall' }[k] || v.t })));
+    this.f = this.tiles('Front', Object.entries(FRONTS).map(([k, t]) => this.tile(k, t, svg(FRONT_ART[k], 40, 40), (q) => this.set({ front: q }, `Front: ${t.toLowerCase()}`), { short: { slide: 'Sliding', open: 'Open' }[k] || t })));
+    const K = (k, o) => (this[k] = this.knob({ ...len, step: 1, ...o, oninput: (v) => { const q = this.q; if (q) this.attempt(solveCase({ ...q, [k]: v }).say ? null : { t: 'setCase', id: q.id, set: { [k]: v }, label: `${o.label} ${fmtIn(v)}` }); else this.keep({ [k]: v }); this.draw(); }, onchange: () => this.settle(), bad: (v) => { const q = this.q; return q && !!solveCase({ ...q, [k]: v }).say; } }));
+    K('d', { label: 'Depth', min: CASE_LIMITS.d[0], max: CASE_LIMITS.d[1], value: 24, marks: [12, 24, 30], pull: 0.6 }); K('h', { label: 'Height', min: 12, max: 144, value: 90, marks: [36, 84, 96], pull: 1.6 }); this.mid = h('div', { class: 'mid' }, this.d.el, this.h.el);
+    this.cv = this.sheet(190, 100, 'Its front, with somebody 5 ft 8 in tall'); this.big = h('b', { class: 'big' }); this.sub = h('span', {});
+    this.H = [this.btn('flip', 'Other side of its line', () => { const q = this.q; if (q) S.caseSet(q.id, { side: -(q.side || 1) }, 'Put it on the other side of its line'); }, '', { id: 'sCaseSide' }), this.btn('trash', 'Delete', () => S.del(), '⌫', { id: 'sCaseDel' })];
+    this.W = this.words('Let into it', Object.entries(FITS).map(([k, v]) => [k, k === 'gap' ? '+ Gap' : `+ ${v.t}`, () => { const q = this.q; if (q) S.caseFit(q.id, k); }, k === 'gap' ? 'Room for a fridge, a range or a dishwasher' : `A ${v.t.toLowerCase()}, in the longest free stretch`]));
+    this.row.append(this.t, this.rule(), this.f, this.rule(), this.mid, this.cv, this.rule(), h('div', { class: 'who' }, this.big, this.sub, this.W, this.grid(this.H, 'side')));
+  }
+  get q() { const id = this.S.held('case'); return id ? this.S.now.cases?.[id] : null; }
+  v() { return this.q || this.S.caseLook(); }
+  keep(set) { const S = this.S, k = S.ui.caseKind || 'closet'; (S.ui.caseLast ||= {})[k] = { ...(S.ui.caseLast[k] || {}), ...set }; }
+  set(set, label) { const q = this.q; if (q) this.S.caseSet(q.id, set, label); else this.keep(set); this.sync(); this.S.paint?.(); }
+  kind(k) { const S = this.S, q = this.q; if (q) S.caseSet(q.id, { kind: k, ...S.caseKindTo(q, k) }, `Made it ${CASES[k].t.toLowerCase()}`); else { S.ui.caseKind = k; if (S.ui.tool !== 'case') S.setTool('case'); } this.sync(); }
+  say() { const D = this.S.ui.caseDraft, q = this.q; this.tell(q ? 'Changing the one you picked. Drag an end along the wall and it turns the corner' : D ? (D.on ? 'Click where it ends, or type how long. Shift-click to carry on, Tab for the other side' : 'Click corner by corner. Click again in the same place to end it, Tab for the other side') : 'Press on a wall and drag, or click both ends. It is one piece, and it turns the corners'); }
+  sync() { if (this.knobs.some((k) => k.held)) return; const v = this.v(), q = this.q, K = CASES[v.kind]; this.t.pick(v.kind); this.f.pick(v.front); for (const b of this.f.querySelectorAll('.tile')) b.hidden = !K.fronts.includes(b.dataset.k); this.d.set(v.d); this.h.set(v.h); this.W.hidden = !q || v.kind !== 'base'; this.H.forEach((b) => (b.disabled = !q)); this.say(); this.draw(); }
+  draw() {
+    const S = this.S, q = this.q, v = { ...this.v(), d: this.d.v, h: this.h.v }, g = this.cv.open(), H = 92, L = 78, c = { ...v, id: 'tray', pts: [[0, 0], [L / 6, 0]], side: 1, fit: null }, top = Math.max((v.z || 0) + v.h, 72), u = 82 / top, x0 = 56, P = caseParts(c), G = S.ui.caseGhost, R = q || (G && !G.Q.say ? G.c : null), Q = R ? solveCase({ ...R, d: v.d }) : null; g.fillRect(4, H, 182, 1.4); this.person(g, 28, H, u); g.lineWidth = 1;
+    const box = (p) => { const X = p.ring.map((a) => a[0] * 6), a = Math.min(...X), b = Math.max(...X); return [x0 + a * u, H - p.z1 * u, (b - a) * u, (p.z1 - p.z0) * u]; }; g.save(); g.beginPath(); g.rect(x0 - 3, 0, 190 - x0, 100); g.clip(); for (const p of P) { const r = box(p); if (p.m === 'cloth') { g.globalAlpha = 0.35; g.fillRect(...r); g.globalAlpha = 1; } else if (p.m === 'metal' || p.m === 'dark') g.fillRect(r[0], r[1], Math.max(1.2, r[2]), Math.max(1.2, r[3])); else if (p.m === 'front' || p.m === 'top' || v.front === 'open') g.strokeRect(...r); } if (v.front !== 'open') g.strokeRect(x0, H - ((v.z || 0) + v.h) * u, L * u, v.h * u); g.restore();
+    this.big.textContent = Q && !Q.say ? fmtIn(Math.round(Q.length)) : `${fmtIn(v.d)} deep`; const n = Q?.units.filter((x) => ['doors', 'slide', 'drawers'].includes(x.k)).length; const m = Q?.corners.length || 0; this.sub.textContent = Q ? (Q.say ? Q.say : [m ? `${m} corner${m > 1 ? 's' : ''}` : 'one piece', ...(n ? [`${n} ${v.front === 'drawers' ? `drawer stack${n > 1 ? 's' : ''}` : n > 1 ? 'doors' : 'door'}`] : [])].join(', ')) : `${fmtIn(v.h)} high${v.z ? `, ${fmtIn(v.z)} up` : ''}`;
   }
 }
 // ---- lifts: how it is driven, and the pit, shaft and machine room that asks for (2026-12-24) ----

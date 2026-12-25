@@ -1758,10 +1758,10 @@ def cv06(app):
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')
 def x01(app):
     out = []
-    for page in ['tests.html', 'tests-walls.html', 'tests-site.html']:
+    for page in ['tests.html', 'tests-walls.html', 'tests-site.html', 'tests-roofs.html', 'tests-casework.html', 'tests-materials.html', 'tests-shapes.html', 'tests-structure.html']:
         app.p.goto(app.base + page)
-        app.p.wait_for_function('window.__fails !== undefined || window.__wallTests || window.__siteTests', timeout=120000)
-        fails = app.ev('window.__fails ?? (window.__wallTests || window.__siteTests).fails'); n = app.ev('document.querySelectorAll("#out .p").length')
+        app.p.wait_for_function('window.__fails !== undefined || window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests || window.__matTests || window.__shapeTests || window.__done', timeout=120000)
+        fails = app.ev('window.__fails ?? (window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests || window.__matTests || window.__shapeTests || window.__done).fails'); n = app.ev('document.querySelectorAll("#out .p").length')
         out.append((page, n, fails))
     ok = all(f == 0 for _, _, f in out)
     return ok, '; '.join(f'{p}: {n} passing lines, {f} failing' for p, n, f in out), None
@@ -2959,7 +2959,7 @@ def ct01(app):
     app.p.fill('#catQ', ''); app.p.select_option('#catRoom', 'Bath'); bath = ids(); app.p.select_option('#catKind', 'Sinks'); sinks = ids(); app.p.select_option('#catRoom', ''); app.p.select_option('#catKind', ''); app.p.wait_for_timeout(200)
     text = app.p.inner_text('#catGrid [data-asset="bed_king_made"]'); drawn = app.ev("[...document.querySelectorAll('#catGrid canvas')].filter(c => c.dataset.s).length"); shot = app.shot('CT01_catalog')
     app.p.click('#catX'); app.lib(); app.p.fill('#catQ', 'sink'); rows = ids()
-    ok = compact and n == 106 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer', 'tree_cypress', 'tree_olive'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
+    ok = compact and n == 111 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer', 'tree_cypress', 'tree_olive'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
     return ok, f'{n} pieces; {got}; bath {len(bath)}; sinks {sinks}; pictures drawn so far {drawn}; panel list {rows}', shot
 
 

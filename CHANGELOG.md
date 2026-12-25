@@ -15,7 +15,7 @@
 - **Plants and furniture stand straight on the panel**, without white cards behind them. The panel has the colour of the page, and a drawing behind it goes faint so that names stay easy to read.
 - The style *Blueprint*, white on pure blue, is gone. Six styles are left.
 - On an empty drawing the card *Start on a real site* no longer lies over the furniture and the plants.
-- Garden has a key of its own, **N**. Light opens from the Wall and the Stairs tools too; it used to do nothing there.
+- Garden has a key of its own, **Q**. Light opens from the Wall and the Stairs tools too; it used to do nothing there.
 - After many edits in 3D some walls could lose a side. They no longer do.
 - On a sharp screen the panels could turn black while the 3D view moved. They no longer do.
 - Trees far from the house no longer slow the plan down, and a tree's crown over a door is no longer called a blocked door.
@@ -80,7 +80,58 @@ Tight stairs, spirals, and walls under a stair:
 - The inner wall of a U stair turns its corner square, in plan and as a solid. It used to run aslant there.
 - **A wall can end under a stair.** Where a wall stands in a stair, its card now offers "End the wall under the stair". One tap, and the wall ends half an inch under the steps, whatever their shape: in plan, 3D, section, square on and in the IFC file. Move the stair away and the wall is whole again. Until you tap, nothing about the wall changes.
 
+## Not released yet · your own materials
+- Name a colour once, "Oak" or "Kitchen green", and use it on walls, doors, closets, cabinets, worktops, roofs and shapes. Change it in one place and everything that wears it changes, on every level. Undo takes it back.
+- Open the drawing's menu and choose Materials, or type "materials" in the search. Oak, Walnut, Kitchen green, Stone and Slate are there to begin with. Each one says how much wears it.
+- To put it on things: pick them on the plan, one or many, and choose a place in the Materials panel, such as "3 closets and cabinets" or "2 worktops". Every paint menu lists your materials too, and "New material…" makes one from the colour that is there now.
+- Walls can now be painted inside. Outside walls keep their siding outdoors. A wall between two rooms is painted on both sides for now.
+- They belong to the building, so every level and every version of the drawing shares them.
+- Taking a material off the list does not strip anything: what wears it keeps its colour.
+- Paint shows in 3D, also on what is picked, so you see a colour as you choose it. In 3D, an open panel or menu no longer lies over the sun readings or the tray, and the settings of what is picked move out from under it. The card of a room or a picked thing keeps off closets and drawn shapes, as it does off furniture.
+- Not there yet: wood grain and stone veins (a material is a name and a colour for now), one side of an inside wall only, and paint in the IFC file.
+
+## Not released yet · cabinets are cut where the walls are
+- In 3D, with the walls cut open at 4 ft, wall cabinets no longer hang in the air. Closets and cabinets are built in, so they are cut at the same height as the walls.
+- A closet cut open shows what is in it: the rail and the clothes. A tall cabinet shows its shelves.
+
+## Not released yet · advice checked against the code itself
+- Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.
+- Ohio's house code differs from the national model code on stairs, and Stroom now says both: steps up to 8¼ in high (the model code: 7¾), treads from 9 in deep (10), and at most 12 ft 4½ in climbed in one flight (12 ft 7 in). The model code's own numbers could not be opened, so they still say "to verify".
+- Corrected: a kitchen of its own is no longer told to be 7 ft wide. A 60 × 60 in lift car with a 36 in door is no longer called too small; the standard allows it. The 21 in beside a bathtub was called a code number and is not one.
+- In a stair's settings, headroom under 6 ft 8 in no longer gets a tick.
+
+## Not released yet · real doors in 3D, and neighbours you can trust
+- Doors are doors in 3D now, not holes in the wall: a frame, a leaf with its panels, and a handle on the side away from the hinge. A wide door is a pair, a glass door has glass in a rim, a lift has two sliding panels. They stand shut; where the walls are cut open at 4 ft they stand open, the way the plan draws them. Elevations and sections show them too.
+- A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint. A garage door too.
+- Around a real site, some mapped roof heights cannot be right: a two-storey house 88 ft high, perhaps because a tree over it was measured. Such a height is no longer drawn. The house is drawn as high as the ones like it nearby, marked as assumed, and pointing at it shows what the map says. This looks at houses, garages and other small buildings only; the site's own data is not changed.
+- In 3D, a neighbour that stands between you and your building is drawn as an outline, so it no longer hides it. Which ones changes as you turn the view.
+
+## Not released yet · closets and cabinets you draw
+- Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press N), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
+- It is one object. The rail, the shelf and the worktop run round a corner without a break, and the doors are shared out again whenever it changes. Drag either end along the wall and it carries on round the next corner, or type the length of a side.
+- It can stand on open floor too, like a kitchen island, and at any angle. Tab puts it on the other side of its line.
+- Sliding doors, hinged doors, drawers or no doors. An open closet shows its rail and the clothes on it. A counter can have a sink, a cooktop, or a gap for a fridge or a range.
+- The checks know about it: a run that is too short to turn its corner, that stands across a door, or that something else stands in, is flagged. Nothing is moved or corrected for you.
+- A flat rug under a door is no longer said to block it.
+- The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
+- Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
+
+## Not released yet · siding, shingles and paint
+- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them. Gables wear it up to the roof.
+- Roofs can wear shingles in any of those colours, and their edges another. Shapes can be painted too. Pick a roof or a shape and press the paint button on its card, or open its settings.
+- There is one Roof tool (key J). Drawings made with the first roofs, tried before this release, open with the same roofs on the new tool, and undo and versions still work in them.
+- A piece of furniture or a tall cabinet that would go up through a roof is flagged.
+- Sections and elevations show the shapes without their paint for now.
+
+## Not released yet · cars, a bicycle and the corner house
+- Four cars and a bicycle are in the furniture shelf, under "Cars": a hatchback, a sedan, an SUV and a pickup. Each has its own plan drawing and its own body in 3D, with glass, wheels and mirrors. They can be turned, resized and moved like any other piece. Their sizes are typical ones, from memory, not a maker's.
+- An open archway at least 6 ft tall now counts as a way into a room. Before, a room reached only through an arch was said to have no way in. A low, raised or glazed opening still does not count.
+- 3D frames a building whole when its top would not fit in the picture, also when it is only a little taller than wide.
+- A drawing without a real site shows its own name at the top left, in place of "New drawing".
+- A benchmark: a five-storey family house on a street corner, built from a hand sketch signed "Terasak" (seen on Pinterest) with nothing but Stroom's own walls, windows, stairs, lift and furniture. The drawing and its pictures are in `docs/houses/corner-house`. The house, its inside and its story are made up, and it stands on no real site.
+
 ## Not released yet · garage doors and lifts, put in square on
+
 - Look at a wall square on and you can now put a **garage door** or a **lift** in it. Pick the tile, point at the wall and see it in place, then click.
 - A lift opens towards you, and its shaft stands behind the wall. Look from the other side to put it the other way round.
 - Drag a garage door, a lift or a plain door to slide it along its wall. Its size and the wall left on each side show as it goes. How a garage door opens, its width and its height, and how a lift is driven, change in the same tray.

@@ -133,6 +133,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   }
   // grown trees (trees.js): the limbs and one soft body for the leaves
   plan.trees = A.furn.filter((p) => isGrown(p.f) && !p.f.hide && (!sel || sel.has(p.f.id))); say(plan.inFile, plan.trees.length, 'tree', 'its stems and limbs, and its crown as one soft body: single leaves are not written', plan.trees.map((p) => p.f.id));
+  const runs = Object.keys(state.cases || {}).filter((i) => !sel || sel.has(i)); say(plan.out, runs.length, 'closet or cabinet run', 'not supported yet', runs);
   const furn = Object.keys(state.furn).filter((i) => !isGrown(state.furn[i])); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
   // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb
   // through is in the slab of the level above, and so in that level's file)

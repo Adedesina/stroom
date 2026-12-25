@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The corner house</title>
+<meta name="claude:search" content="An illustrated story and walk through a made-up five-storey family house on a street corner, drawn in Stroom from a hand sketch. Pick a floor on the lift panel, turn the house to any of its four corners, and read what happens on each floor with its plan and room sizes. Pale paper ground, teal line drawings. Also: 3D floor plan tour, dollhouse, architecture story.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;650&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0d252c);--ink:light-dark(#163a46,#e6eee9);--soft:light-dark(#4b6871,#a9c2c4);--line:light-dark(#cfd6d2,#2a4a53);--hot:light-dark(#a8501d,#f0a46c);--paper:#ece9e1;--deep:#163a46}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px)}p{margin:0 0 1em;max-width:62ch}
+.hero{background:var(--paper);color:var(--deep)}
+.hero>div{max-width:1240px;margin:auto;padding:28px 20px 20px;display:grid;gap:8px 32px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+.say{align-self:end}.say p{margin-top:18px;color:#35555f}
+.see{grid-column:2;grid-row:1/3;position:relative;touch-action:pan-y;cursor:grab;user-select:none}
+.see img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);pointer-events:none}
+.lift{align-self:start;display:grid;gap:14px}
+.fl{display:grid;grid-template-columns:auto repeat(5,46px);gap:8px;justify-content:start}
+button{font:650 16px/1 Figtree,system-ui,sans-serif;color:var(--deep);background:#fbf9f4;border:1.5px solid #163a4640;border-radius:999px;min-height:46px;min-width:46px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+button:focus-visible{outline:3px solid #c8672a;outline-offset:2px}
+.now{font-weight:500;min-height:1.6em;margin:0}
+.turn{display:flex;gap:8px}
+main>section{border-top:1px solid var(--line)}
+main>section>div{max-width:1240px;margin:auto;padding:56px 20px;display:grid;gap:28px 48px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+main>section:nth-child(even) figure{order:2}
+figure{margin:0;background:#ececec;border-radius:6px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+.lv{color:var(--hot);font-weight:650;margin:0 0 6px}
+.fl [data-f]{min-width:0}.fl [data-f]:not([data-f="0"]){padding:0}.fl-t{margin-top:16px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:22px 0 0;max-width:560px;font-size:15px}
+dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:7px 0}
+dt{color:var(--soft)}dd{margin:0;font-weight:650;white-space:nowrap}
+.end>div{display:block!important}.end li{margin-bottom:.45em;max-width:70ch}.end ul{padding-left:1.1em}.end h2{margin-bottom:18px}
+@media(max-width:760px){.fl{grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px}.see{margin:-14px 0 -10px}.hero>div,main>section>div{grid-template-columns:minmax(0,1fr)}.see{grid-column:1;grid-row:auto}.say p{margin:12px 0 0}main>section:nth-child(even) figure{order:0}main>section>div{padding:40px 16px}dl{gap:0 18px;font-size:14px}}
+</style></head><body>
+<header class="hero"><div>
+<div class="say"><h1>The corner house</h1><p>One family, five floors and a terrace. The king has bought a cake for his mother’s eightieth birthday, and he has to get it past her to the top of the house.</p></div>
+<div class="see" id="see"><img id="pic" src="img/h0-0.webp" width="1200" height="1213" alt="The whole house seen from the street corner: cars under the raised rooms, a curved glass front and a terrace on top"></div>
+<div class="lift"><div class="fl" id="floors" role="group" aria-label="Floor"></div><p class="now" id="now" aria-live="polite"></p><div class="turn"><button id="left" aria-label="Turn the house to the left">← Turn</button><button id="right" aria-label="Turn the house to the right">Turn →</button></div></div>
+</div></header>
+<main id="main"></main>
+<main class="end"><section><div><h2>How it was made</h2>
+<ul><li>The outside follows a hand sketch signed “Terasak”, seen on Pinterest. The inside and the story are made up.</li>
+<li>It has five storeys: the ground floor and four above it. The terrace shares the fifth with the gym.</li>
+<li>Every wall, window, stair, car and chair is a real part of the Stroom drawing, and these pictures are Stroom’s own.</li>
+<li>There is no real site, and nothing has been checked by an engineer or against a building code. The rooms that reach out over the cars need a structural design.</li>
+<li>Areas are inside the walls, in square feet.</li></ul></div></section></main>
+<script>{
+const F=[
+{n:1,t:'Arrive',p:['At ten on Saturday morning the big car rolls in under the house, much too slowly. The king lifts out a white box, holds it level, and goes in past the bicycles.','Nobody lives on this floor. It is for coats, shoes, muddy wheels and saying hello. Visitors wait on the curved bench under the glass. The king does not wait. He takes the lift.'],r:[['Entrance hall',753],['Machines',286],['Bikes and workshop',252],['Coats and shoes',168],['Guest WC',56],['Lobby to WC',48]],a:'the ground-floor plan with three cars, a bicycle room and a curved entrance hall'},
+{n:2,t:'Gather',p:['The queen is at the kitchen island with flour on her sleeves, which is her excuse for being there. She takes the box without a word and hides it in the pantry, in the second fridge, behind the lemonade.','This is the loud floor. The kitchen, the dining table and the living room run into each other, so nobody ever cooks alone.'],r:[['Dining room',577],['Living room',442],['Kitchen',416],['Landing',295],['Store room',154],['Pantry',154],['Linen',49],['Guest WC',49]],a:'the second-floor plan with living room, kitchen, dining room, pantry and store'},
+{n:3,t:'Children',p:['Upstairs the princess is losing to her grandmother at cards, on purpose and very badly, to keep her in the glass den. Behind them the prince crosses the landing with nine balloons he has taken from the toy cupboard.','Grandmother’s room is here too, between the children’s. She says she likes the noise.'],r:[['Family den',577],['Landing',423],['Prince’s room',280],['Princess’s room',280],['Grandmother’s room',196],['Bath',149],['Prince’s bath',140],['Laundry',127],['Toys and suitcases',25]],a:'the third-floor plan with three bedrooms, a family den, two baths and a laundry'},
+{n:4,t:'King and queen',p:['The whole of the fourth floor belongs to two people. The king stands in his dressing room holding two ties. “The blue,” says the queen from hers, without looking.','Their bed is in the curve of the glass, above the street. There is a library, a bath with a window, and a cupboard with a coffee machine so that no one has to go downstairs before eight.'],r:[['King and queen’s bedroom',577],['Library',442],['Landing',295],['Royal bath',279],['King’s dressing',169],['Queen’s dressing',169],['Linen and coffee',126],['WC',28]],a:'the fourth-floor plan with one large bedroom suite, two dressing rooms, a bath and a library'},
+{n:5,t:'Gym and terrace',p:['At four the lift doors open on the gym. Grandmother walks past the running machine, out through the glass, and finds a table for ten under the sky, nine balloons, and the cake.','“How long have you known?” asks the king. “I saw the car come in,” she says. “Nobody drives that slowly without a cake.”'],r:[['Terrace',1331],['Gym',473],['Stair and lift',238],['Shower room',43]],a:'the fifth-floor plan with a gym on one side and a large terrace with a long table on the other'}];
+const $=i=>document.getElementById(i),pic=$('pic');let f=0,t=0;
+$('floors').innerHTML=['<button data-f="0">House</button>',...[...F].reverse().map(q=>`<button data-f="${q.n}" aria-label="Floor ${q.n}, ${q.t}">${q.n}</button>`)].join('');
+const show=()=>{pic.src=`img/h${f}-${t}.webp`;pic.alt=f?`The house opened at floor ${f}, ${F[f-1].t}, from corner ${t+1} of 4`:`The whole house from corner ${t+1} of 4`;$('now').textContent=f?`${f}  ${F[f-1].t}`:'The whole house, with its terrace on top';for(const b of $('floors').children)b.setAttribute('aria-pressed',+b.dataset.f===f)};
+$('floors').onclick=e=>{const b=e.target.closest('button');if(b){f=+b.dataset.f;show()}};
+const turn=k=>{t=(t+k+4)%4;show()};$('left').onclick=()=>turn(-1);$('right').onclick=()=>turn(1);
+let x0=null;const see=$('see');see.onpointerdown=e=>{x0=e.clientX;try{see.setPointerCapture(e.pointerId)}catch{}};see.onpointermove=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>70){turn(e.clientX>x0?1:-1);x0=e.clientX}};see.onpointerup=see.onpointercancel=()=>{x0=null};
+$('main').innerHTML=F.map(q=>`<section><div><figure><img loading="lazy" src="img/plan-${q.n}.webp" width="1100" height="${q.n===1?1128:1349}" alt="Drawing of ${q.a}"></figure><div><p class="lv">Floor ${q.n}</p><h2>${q.t}</h2><div class="fl-t">${q.p.map(p=>`<p>${p}</p>`).join('')}</div><dl>${q.r.map(([n,a])=>`<div><dt>${n}</dt><dd>${a.toLocaleString('en-US')}</dd></div>`).join('')}</dl></div></div></section>`).join('');
+show();addEventListener('load',()=>{for(let a=0;a<6;a++)for(let b=0;b<4;b++)new Image().src=`img/h${a}-${b}.webp`});
+}</script></body></html>

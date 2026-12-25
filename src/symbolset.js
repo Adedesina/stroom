@@ -106,6 +106,12 @@ export const SYMBOLS = {
   grass: S('block', 'Ornamental grass', 36, 36, 0, 'Outside', 'Planting', 'grasses tuft clump', ['tree', { kind: 'grass' }], { note: CROWN }),
   agave: S('block', 'Agave', 48, 48, 0, 'Outside', 'Planting', 'succulent rosette desert', ['tree', { kind: 'agave' }], { note: CROWN }),
 
+  car_hatch: S('block', 'Hatchback', 70, 160, 58, 'Outside', 'Cars and bikes', 'car small compact vehicle parking garage', ['car', { kind: 'hatch' }]),
+  car_sedan: S('block', 'Sedan', 72, 188, 57, 'Outside', 'Cars and bikes', 'car saloon vehicle parking garage', ['car', { kind: 'sedan' }]),
+  car_suv: S('block', 'SUV', 75, 184, 67, 'Outside', 'Cars and bikes', 'car crossover vehicle parking garage', ['car', { kind: 'suv' }]),
+  car_pickup: S('block', 'Pickup truck', 79, 228, 75, 'Outside', 'Cars and bikes', 'car truck vehicle parking garage', ['car', { kind: 'pickup' }]),
+  bike: S('block', 'Bicycle', 24, 68, 40, 'Outside', 'Cars and bikes', 'bike cycle parking', ['bike']),
+
   lift_mark: S('block', 'Lift sign, schematic', 80, 65, 0, 'Circulation', 'Lift signs', 'elevator', ['liftMark'], { note: LIFT, does: 'lift' }),
   lift_bank: S('block', 'Lift bank sign for 2, schematic', 160, 65, 0, 'Circulation', 'Lift signs', 'elevator elevators', ['liftMark', { kind: 'bank' }], { note: LIFT, does: 'lift' }),
 };

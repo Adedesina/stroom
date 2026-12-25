@@ -1,10 +1,10 @@
 // Turns a state into everything the editor shows: rooms, tags, checks, walking reach,
 // daylight and metrics. Pure function of the state; fast enough to run on every drag frame.
 import { useOf, occupants } from './spaces.js';
-import { RULES, CELL_FT, cellsFor, kindOf } from './rules.js';
+import { RULES, CELL_FT, cellsFor, kindOf, inOhio } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { wallRange } from './model.js';
-import { boxOf, isAxis, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
+import { boxOf, isAxis, wallOutline, centerline, solveWalls, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
@@ -14,7 +14,9 @@ import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { stairSense, between, under, isSpiral, PASS } from './staircheck.js';
 import { endsUnder } from './stairwalls.js';
 import { liftDoor, holds } from './lifts.js';
+import { solve as solveCase, KINDS as CASES, before, nameOf as caseName } from './casework.js';
 import { shapesOf } from './carve.js';
+import { metOf } from './solids.js';
 import { sideSay } from './sideways.js';
 import { movingChecks } from './moving.js';
 import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
@@ -130,6 +132,7 @@ export function frameOf(s) {
   const at = (x, y, r = 0) => { x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); };
   for (const w of Object.values(s.walls)) { const r = wallT(w) / 2 + 1; for (const p of centerline(w)) at(p[0], p[1], r); }
   const built = x0 !== Infinity; for (const f of Object.values(s.furn)) { if (f.grown && built) continue; const R = place(f).fp; at(R.x, R.y); at(R.x + R.w, R.y + R.h); }      // a tree in the yard is not part of the building: a wood round a house would make every step slow
+  for (const c of Object.values(s.cases || {})) for (const p of c.pts) at(p[0], p[1], c.d / CELL_IN);
   if (x0 === Infinity) { x0 = -32; y0 = -26; x1 = 32; y1 = 26; }
   const ox = Math.floor(x0) - MARGIN, oy = Math.floor(y0) - MARGIN;
   return { ox, oy, W: Math.ceil(x1) + MARGIN - ox, H: Math.ceil(y1) + MARGIN - oy };
@@ -221,12 +224,12 @@ export function analyze(s, opts = {}) {
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
   const force = (k, arr) => { arr[k] = 2; };
-  for (const g of doors) {
-    if (!g.valid) continue;
+  const walkThrough = (g) => {
     if (g.v != null && g.c === Math.round(g.c)) { const lo = Math.round(g.lo), hi = Math.round(g.hi); setSeg(g.v, g.c, lo, Math.max(hi, lo + 1), 2); }
     else for (let k = 1; k < g.Pg.length; k++) rasterSeg(g.Pg[k - 1], g.Pg[k], force);
     for (const b of g.also || []) for (let k = 1; k < b.P.length; k++) rasterSeg(b.P[k - 1], b.P[k], force);
-  }
+  };
+  for (const g of doors) if (g.valid) walkThrough(g);
 
   // ---- rooms by flood fill ----
   const roomOf = new Int16Array(N).fill(-1), rooms = [];
@@ -264,6 +267,10 @@ export function analyze(s, opts = {}) {
       cb(roomAt(a), roomAt(b), q, a, b);
     }
   };
+  // An arch or a wide opening with no glass, standing on the floor between two rooms, is a way from one to the other, as a door is. One in an outside
+  // wall is left as it was: the entrance is the door a person places.
+  const ways = wins.filter((g) => { if (!g.valid || g.fill !== 'none' || g.from || g.sill > 0.05 || g.head < RULES.wayTall.value) return false; let two = false; across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb) two = true; }); return two; });
+  ways.forEach(walkThrough);
   const windowPts = [];
   for (const win of s.shell.windows) for (let a = win.a; a < win.b; a++) {
     const [i, j, px, py] = win.side === 'N' ? [a, 0, a + 0.5, 0] : win.side === 'S' ? [a, H - 1, a + 0.5, H] : win.side === 'W' ? [0, a, 0, a + 0.5] : [W - 1, a, W, a + 0.5];
@@ -309,6 +316,32 @@ export function analyze(s, opts = {}) {
     if (on) add({ key: `fp:${p.f.id}:stair`, level: 'hard', rule: 'overlap', msg: `${p.def.name} stands ${lifts.length && !(ownSt.length + inSt.length - lifts.length) ? 'in the lift shaft' : inSt.length && !ownSt.length ? 'over the stairwell' : 'on the stair'}`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
   });
 
+  // ---- closets and cabinets drawn as one run (casework.js) ----
+  // A run is taken out of the floor a body walks on, unless it hangs above head height. What it touches is measured on its true outline
+  const cases = Object.values(s.cases || {}).map((c) => ({ c, id: c.id, Q: solveCase(c), k: CASES[c.kind] || CASES.closet }));
+  const thing = (o) => furn[o] || cases[o - furn.length], cellsOf = (ring, on) => { const [x0, y0, x1, y1] = boxOf(ring); for (let j = Math.max(0, Math.floor(y0) - oy); j < Math.min(H, Math.ceil(y1) - oy); j++) for (let i = Math.max(0, Math.floor(x0) - ox); i < Math.min(W, Math.ceil(x1) - ox); i++) if (inPoly([i + ox + 0.5, j + oy + 0.5], ring)) on(j * W + i); };
+  if (cases.length) {
+    const wallRings = [...(open ? [] : shellWalls(s.shell)), ...walls].flatMap((w) => wallOutline(centerline(w), wallT(w)));
+    cases.forEach((p, k) => {
+      const { c, Q } = p, name = caseName(c), top = (c.z || 0) + c.h, hob = c.fit?.some((f) => f.k === 'hob'), low = name.toLowerCase(), say = (key, level, rule, msg, at = p, more = {}) => add({ key: `case:${c.id}:${key}`, level, rule, msg, at: { x: at.cx, y: at.cy }, case: c.id, ...more });
+      p.def = { name, h: top, tag: hob ? 'kitchen' : p.k.tag, wet: !!c.fit?.some((f) => f.k === 'sink') }; let far = 0; for (let i = 1; i < Q.n; i++) if (Q.L[i] > Q.L[far]) far = i;
+      const mid = Q.n ? Q.at(far, Q.L[far] / 2, Q.D / 2) : c.pts[0] || [0, 0]; p.cx = mid[0]; p.cy = mid[1]; const B = Q.outline.length ? boxOf(Q.outline) : [mid[0], mid[1], mid[0], mid[1]]; p.fp = { x: Math.floor(B[0]), y: Math.floor(B[1]), w: Math.ceil(B[2]) - Math.floor(B[0]), h: Math.ceil(B[3]) - Math.floor(B[1]) };
+      if (Q.say) { say('shape', 'hard', 'caseShape', `${name}: ${Q.say[0].toLowerCase()}${Q.say.slice(1)}`); p.cells = []; if (!Q.n) return; }
+      const cells = (p.cells = []); if (!Q.say) for (const [p0, p1] of Q.spans) cellsOf(Q.band(-0.3, Q.D - 0.05, p0, p1), (i) => cells.push(i)); const hits = (R, deep) => Q.built.some((b) => overlapDepth(R, b) > deep); const ci = Math.floor(mid[0]) - ox, cj = Math.floor(mid[1]) - oy; p.room = ci >= 0 && cj >= 0 && ci < W && cj < H ? rooms[roomOf[cj * W + ci]] : undefined;
+      if (p.room) { (p.room.cases ||= []).push(p); const inside = cells.filter((i) => roomOf[i] === p.room.id).length; p.share = inside / Math.max(1, p.room.cells.length); p.niche = p.share > 0.6; }
+      if (cells.some((i) => stairCell[i])) say('stair', 'hard', 'overlap', `${name} stands on the stair or over its opening`);
+      if (hits(wallRings, 0.2)) say('wall', 'hard', 'overlap', `${name} cuts through a wall`);
+      const Z = [c.z || 0, top]; for (const f of furn) { if (f.flat || f.f.hide || f.def.h <= Z[0] + 0.5 || Q.say) continue; const R = f.draw; if (hits([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0.2)) say(f.f.id, 'hard', 'overlap', `${f.def.name} stands in the ${low}`, f, { furn: f.f.id }); }
+      for (const o of cases.slice(0, k)) if (!Q.say && !o.Q.say && o.def.h > Z[0] + 0.1 && Z[1] > (o.c.z || 0) + 0.1 && hits(o.Q.built, 0.15)) say(o.id, 'hard', 'overlap', `${name} overlaps ${o.def.name === name ? 'another one' : `the ${o.def.name.toLowerCase()}`}`);
+      for (const f of Q.fits) if (!f.ok) say(`fit${f.idx}`, 'hard', 'caseShape', `${{ sink: 'A sink', hob: 'A cooktop', gap: 'A gap for an appliance' }[f.k]} does not fit where it is on the ${low}`, p, { fit: f.idx });
+      // across a door or an open doorway, in the way of a door leaf, in front of a window
+      const facing = (g, deep) => { const a = g.P[0], b = g.P[g.P.length - 1], n = g.n || [-(b[1] - a[1]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1), (b[0] - a[0]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)], t = g.t / 2; return [1, -1].map((k) => [[a[0] + n[0] * t * k, a[1] + n[1] * t * k], [b[0] + n[0] * t * k, b[1] + n[1] * t * k], [b[0] + n[0] * (t + deep) * k, b[1] + n[1] * (t + deep) * k], [a[0] + n[0] * (t + deep) * k, a[1] + n[1] * (t + deep) * k]]); };
+      if (!Q.say) for (const g of [...doors, ...ways]) { if (!g.valid || !g.P || g.t == null || Z[0] >= (g.head || RULES.doorTall.value)) continue; const at = { cx: g.P[0][0] / 2 + g.P[g.P.length - 1][0] / 2, cy: g.P[0][1] / 2 + g.P[g.P.length - 1][1] / 2 }; if (!p.niche && facing(g, 1).some((q) => hits([q], 0.35))) say(`way:${g.id}`, 'hard', 'caseDoorway', `${name} stands across ${g.kind === 'window' || g.fill === 'none' ? 'an open doorway' : 'a door'}`, at); else if (g.arc && g.hingeP && hits([[g.hingeP, ...g.arc]], 0.2)) say(`swing:${g.id}`, 'hard', 'doorSwing', `A door swings into the ${low}`, at, { door: g.id }); }
+      if (!Q.say) for (const g of wins) if (g.valid && g.P && g.fill !== 'none' && g.fill !== 'solid' && Z[0] < (g.head ?? 84) - 1 && Z[1] > (g.sill ?? 30) + 2 && facing(g, 1).some((q) => hits([q], 0.5))) say(`win:${g.id}`, 'soft', 'caseWindow', `${name} stands in front of a window`, { cx: g.P[0][0], cy: g.P[0][1] });
+    });
+    cases.forEach((p, k) => { if ((p.c.z || 0) < 78) for (const i of p.cells) if (occ[i] < 0) occ[i] = furn.length + k; });
+  }
+
   // ---- room tags ----
   // A small room entered through a door in a glass partition (a shower enclosure, a glazed WC) belongs to the room
   // it opens into: its fixtures count for that room's name (a bath with a glass shower is a full bath).
@@ -318,7 +351,7 @@ export function analyze(s, opts = {}) {
     const [a, b] = rooms[ra].area <= rooms[rb].area ? [ra, rb] : [rb, ra];
     if (rooms[a].area <= 40) encl.set(a, b);
   });
-  const own = (rm, tag) => rm.furn.some((p) => p.def.tag === tag);
+  const own = (rm, tag) => rm.furn.some((p) => p.def.tag === tag) || !!rm.cases?.some((p) => p.def.tag === tag);
   const has = (rm, tag) => own(rm, tag) || [...encl].some(([a, b]) => b === rm.id && own(rooms[a], tag));
   for (const rm of rooms) {
     let tag;
@@ -329,7 +362,7 @@ export function analyze(s, opts = {}) {
     else if (has(rm, 'sofa')) tag = has(rm, 'dining') ? 'Living + dining' : 'Living';
     else if (has(rm, 'dining')) tag = 'Dining';
     else if (has(rm, 'desk')) tag = 'Study';
-    else if (rm.area <= 30) tag = 'Closet';
+    else if (rm.area <= 30 || !rm.furn.length && rm.cases?.some((p) => p.c.kind === 'closet') && rm.cases.reduce((a, p) => a + (p.share || 0), 0) >= 0.25) tag = 'Closet';
     else tag = 'Hall';
     rm.tag = tag;
     rm.habitable = /Bedroom|Living|Kitchen|Dining|Study/.test(tag);
@@ -389,6 +422,7 @@ export function analyze(s, opts = {}) {
     });
     if (ext) { g.front = true; front.push(ext); }
   }
+  for (const g of ways) across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb && !rooms[ra].open && !rooms[rb].open) { adj[ra].add(rb); adj[rb].add(ra); } });
   if (open && front.length) entryRoom = front[0].room;
   const linked = new Set(entryRoom >= 0 ? [entryRoom] : []);
   for (const f of front) linked.add(f.room);
@@ -444,7 +478,7 @@ export function analyze(s, opts = {}) {
   if (rooms.some((r) => r.open)) {
     for (const g of doors) if (g.valid && !g.entry) { let into = null; across(g, (ra, rb) => { if (ra !== rb) into ||= [ra, rb].map((r) => rooms[r]).find((r) => r?.open); }); if (into) add({ key: `open:${g.id}`, level: 'hard', rule: 'openEdge', msg: `A door leads into ${into.name}, where there is no floor`, at: { x: g.mid[0], y: g.mid[1] } }); }
     for (const p of furn) if (p.room?.open) add({ key: `open:${p.f.id}`, level: 'hard', rule: 'openEdge', msg: `${p.def.name} stands where there is no floor`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
-    for (const w of walls) if (w.kind === 'guard' && (w.height ?? 42) < RULES.guard.value) add({ key: `guard:${w.id}`, level: 'hard', rule: 'guard', msg: `Guard ${w.height} in high: at least ${RULES.guard.value} in`, at: { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 } });
+    for (const w of walls) if (w.kind === 'guard' && (w.height ?? 42) < RULES.guard.value) add({ key: `guard:${w.id}`, level: 'hard', rule: 'guard', msg: `Guard ${w.height} in high: at least ${RULES.guard.value} in${inOhio('guard')}`, at: { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 } });
   }
 
   // ---- clearance zones ----
@@ -455,7 +489,7 @@ export function analyze(s, opts = {}) {
     return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
   };
   furn.forEach((p, k) => {
-    for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    if (!p.flat) for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
@@ -465,7 +499,7 @@ export function analyze(s, opts = {}) {
         else if (wallInside(bbox(R, p.fp))) why = 'a wall';
         else {
           for (let j = R.y; j < R.y + R.h && !why; j++) for (let i = R.x; i < R.x + R.w; i++) {
-            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k && !(z.rule === 'bedSide' && byHead(p, furn[o]))) { why = furn[o].def.name; break; }
+            const o = occ[(j - oy) * W + i - ox]; if (o >= 0 && o !== k && !(z.rule === 'bedSide' && byHead(p, thing(o)))) { why = thing(o).def.name; break; }
           }
         }
         if (why) {
@@ -523,6 +557,12 @@ export function analyze(s, opts = {}) {
     for (const z of each) test([z], ` (${z.side} side)`, z.side);
     test(any, '', 'any');
   }
+  // a run needs the floor in front of it, and somebody has to get there. A closet that fills its own small room is used from outside its door
+  cases.forEach((p, k) => {
+    if (p.Q.say || !p.k.clear || p.niche) return; const rule = RULES[p.k.clear], near = [], look = (deep) => { let why = null; for (const quad of before(p.Q, deep - 1)) cellsOf(quad, (i) => { const x = (i % W) + ox + 0.5, y = ((i / W) | 0) + oy + 0.5; if (why || ![[0.06, 0.06], [-0.06, 0.06], [0.06, -0.06], [-0.06, -0.06]].every(([a, b]) => inPoly([x + a, y + b], quad))) return; if (deep === rule.hard) near.push(i); if (p.room && roomOf[i] !== p.room.id) why = 'a wall'; else if (occ[i] >= 0 && occ[i] !== furn.length + k) why = thing(occ[i]).def.name.toLowerCase(); if (why) why = { why, x, y }; }); return why; };
+    for (const [level, deep] of [['hard', rule.hard], ['soft', rule.soft]]) { const w = look(deep); if (w) { add({ key: `case:${p.id}:clear:${level}`, level, rule: p.k.clear, msg: `${p.def.name}: ${rule.text.toLowerCase()} (${deep} in) is blocked by ${w.why}`, at: { x: w.x, y: w.y }, case: p.id }); break; } }
+    if ((open && !front.length && !opts.upper) || (opts.upper && !arrivals.length) || !nav4 || !near.length) return; if (!near.some((i) => nav4.cover[i])) add({ key: `case:${p.id}:reach`, level: 'hard', rule: 'body', msg: `${p.def.name}: a person can't reach it from ${opts.upper ? 'the stair' : 'the front door'}`, at: { x: p.cx, y: p.cy }, case: p.id });
+  });
   const pinch = new Uint8Array(N);
   if (nav3 && nav4) for (let c = 0; c < N; c++) pinch[c] = nav3.cover[c] && !nav4.cover[c] && occ[c] < 0 ? 1 : 0;
 
@@ -535,7 +575,7 @@ export function analyze(s, opts = {}) {
     }
     if (rm.habitable) {
       const side = cellsFor(RULES.roomDim.value * 12);
-      if (!fitsSquare(rm, roomOf, occ, F, side, false)) add({ key: `room:${rm.name}:dim`, level: rm.tag === 'Bedroom' ? 'hard' : 'soft', rule: 'roomDim', msg: `${rm.name} is narrower than 7 ft somewhere it matters`, at });
+      if (rm.tag !== 'Kitchen' && !fitsSquare(rm, roomOf, occ, F, side, false)) add({ key: `room:${rm.name}:dim`, level: rm.tag === 'Bedroom' ? 'hard' : 'soft', rule: 'roomDim', msg: `${rm.name} is narrower than 7 ft somewhere it matters`, at });
       if (!rm.windowCells.length && rm.tag !== 'Bedroom') add({ key: `room:${rm.name}:window`, level: 'soft', rule: 'livingWindow', msg: `${rm.name} has no window`, at });
     }
   }
@@ -770,8 +810,10 @@ export function analyze(s, opts = {}) {
       if (pl.stop && blocked(pl.foot)) add({ key: `${k}:foot`, level: 'soft', rule: 'liftLanding', msg: `Less than ${RULES.liftLanding.value} in clear in front of the lift door`, at: ctr(pl.foot), stair: pl.id });
       if (!one) continue;
       if (pl.drive === 'hydraulic' && pl.rise > RULES.liftTravel.value) add({ key: `${k}:travel`, level: 'soft', rule: 'liftTravel', msg: `A hydraulic lift here rises ${Math.round(pl.rise / 12 * 10) / 10} ft. This kind reaches 28 ft 6 in: pick another kind, or stop it lower`, at, stair: pl.id });
-      if (pl.width < RULES.liftCar.value || pl.depth < 51) add({ key: `${k}:car`, level: 'hard', rule: 'liftCar', msg: `Lift car ${pl.width} × ${pl.depth} in: at least 80 × 51 in with a centred door`, at, stair: pl.id });
-      if (pl.door < RULES.liftDoor.value) add({ key: `${k}:door`, level: 'hard', rule: 'liftDoor', msg: `Lift door ${pl.door} in: at least ${RULES.liftDoor.value} in`, at, stair: pl.id });
+      // the sizes of the table the standard allows (rules.js): the car has to be one of them, and its door as wide as that one asks
+      const cars = RULES.liftCar.cars.filter(([w, d]) => pl.width >= w && pl.depth >= d), wide = cars.length ? Math.min(...cars.map((c) => c[2])) : RULES.liftDoor.least;
+      if (!cars.length) add({ key: `${k}:car`, level: 'hard', rule: 'liftCar', msg: `Lift car ${pl.width} × ${pl.depth} in: at least 80 × 51, 60 × 60 or 54 × 80 in`, at, stair: pl.id });
+      if (pl.door < wide) add({ key: `${k}:door`, level: 'hard', rule: 'liftDoor', msg: `Lift door ${pl.door} in: at least ${wide} in${cars.length ? ' for a car of this size' : ''}`, at, stair: pl.id });
       if ((opts.tall || 1) >= 4 && pl === lifts[0] && !lifts.some((x) => holds(x.width, x.depth, RULES.liftStretcher.value, RULES.liftStretcher.width))) add({ key: 'lift:stretcher', level: 'hard', rule: 'liftStretcher', msg: 'No lift car here holds a 24 × 84 in stretcher', at, stair: pl.id });
     }
     // an escalator: what stands in its way, and a floor at both ends. The rules of stairs are not its rules
@@ -791,12 +833,13 @@ export function analyze(s, opts = {}) {
     for (const pl of ownSt) if (!pl.lift && !pl.esc) {
       const k = `stair:${pl.id}`, at = ctr(pl.outline);
       const sense = stairSense(pl, (p) => stood(p, pl)); for (const q of sense) add({ ...q, key: `${k}:${q.key}`, at: { x: q.at[0], y: q.at[1] }, stair: pl.id });      // staircheck.js
-      if (!pl.frames && pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in`, at, stair: pl.id });
+      if (!pl.frames && pl.width < RULES.stairWidth.value) add({ key: `${k}:width`, level: 'hard', rule: 'stairWidth', msg: `Stair ${pl.width} in wide: at least ${RULES.stairWidth.value} in${inOhio('stairWinderWalk')}`, at, stair: pl.id });
       if (pl.rails?.length && (pl.rails[0].h < RULES.stairRailH.value - 1e-9 || pl.rails[0].h > RULES.stairRailH.max + 1e-9)) add({ key: `${k}:railh`, level: 'soft', rule: 'stairRailH', msg: `Railing ${pl.rails[0].h} in above the nosings: ${RULES.stairRailH.value} to ${RULES.stairRailH.max} in`, at, stair: pl.id });
       if (pl.rails?.some((r) => (r.kind || 'posts') === 'posts')) add({ key: `${k}:gap`, level: 'soft', rule: 'guardGap', msg: `A railing of a top rail on posts leaves openings wider than ${RULES.guardGap.value} in: glass, slats or solid close them`, at, stair: pl.id });
-      if (!pl.frames && pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in`, at, stair: pl.id });
+      if (!pl.frames && pl.T < RULES.stairTread.value) add({ key: `${k}:tread`, level: 'hard', rule: 'stairTread', msg: `Treads ${pl.T} in deep: at least ${RULES.stairTread.value} in${inOhio('stairTread')}`, at, stair: pl.id });
       if (isSpiral(pl)) { if (pl.R > RULES.stairSpiral.riser + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairSpiral', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairSpiral.riser} in, the limit for a spiral stair`, at, stair: pl.id }); } else if (pl.R > RULES.stairRiserAll.value + 1e-9) add({ key: `${k}:riser`, level: 'soft', rule: 'stairRiserAll', msg: `Risers of ${Math.round(pl.R * 100) / 100} in: over ${RULES.stairRiserAll.value} in, the limit except in houses and inside flats`, at, stair: pl.id });
       if (pl.flightRise > RULES.stairFlight.value + 1e-9) add({ key: `${k}:flight`, level: 'hard', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise)} in: at most ${RULES.stairFlight.value} in, so it needs ${pl.shape === 'U' ? 'another turn' : pl.shape === 'runs' ? 'a landing between two runs' : 'a landing (an L or U stair)'}`, at, stair: pl.id });
+      else if (pl.flightRise > RULES.stairFlight.ohio + 1e-9) add({ key: `${k}:flight`, level: 'soft', rule: 'stairFlight', msg: `One flight rises ${Math.round(pl.flightRise * 10) / 10} in: over ${RULES.stairFlight.ohio} in, the limit for a house in Ohio`, at, stair: pl.id });
       if (inWay(pl)) add({ key: `${k}:wall`, level: 'hard', rule: 'stairLanding', kind: 'geometry', msg: 'A wall stands in the stair', at, stair: pl.id });
       if (blocked(pl.foot)) add({ key: `${k}:foot`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing at the foot of the stair: a wall is in the way`, at: ctr(pl.foot), stair: pl.id });
       // the landing at the foot has to be floor: the opening of the stair (or lift) that arrives here may reach under it
@@ -852,6 +895,14 @@ export function analyze(s, opts = {}) {
   if (hasFrame(s) || needLintel(s).length) frameChecks(s, { add, doors, stairs: ownSt, cellAt, roomOf, rooms, opts });
   labelRooms(rooms, roomOf, occ, F);
   if (opts.garden) { try { checks.push(...opts.garden(s)); } catch (e) { console.warn('garden advice', e); } }      // gardenadvice.js, handed in: the checks need nothing of the plants
+  // ---- what stands under a sloped roof (roofs.js) ----
+  const roofs = s.shapes && metOf(Object.fromEntries(Object.entries(s.shapes).filter(([, q]) => q.slope && !q.hide))); if (roofs?.underAt) {
+    const flat = s.clearH ?? 96, low = (P) => P.reduce((m, [x, y]) => Math.min(m, roofs.underAt(x * CELL_IN, y * CELL_IN) ?? Infinity), Infinity), feet = (v) => `${Math.floor(v / 12)} ft ${Math.max(0, Math.floor(v % 12))} in`;
+    for (const g of [...doors, ...wins]) { if (!g.valid || g.entry || g.virtual || !g.mid && !g.P) continue; const w = s.walls[g.wall]; if (!w) continue; const F = frame(w), a = g.s0 ?? F.along(g.P[0]), b = g.s1 ?? F.along(g.P[g.P.length - 1]), h = low([F.at(a).p, F.at(b).p]), head = g.kind === 'window' ? g.head ?? 84 : g.head || RULES.doorTall.value; if (head > h + 0.05) add({ key: `roofOpening:${g.id}`, level: 'hard', rule: 'roofOpening', msg: `A ${g.kind === 'window' ? 'window' : 'door'} is ${feet(head)} tall at its top, but the roof comes down to ${feet(h)} there`, at: { x: F.at((a + b) / 2).p[0], y: F.at((a + b) / 2).p[1] }, [g.kind === 'window' ? 'win' : 'door']: g.id }); }
+    for (const p of furn) { if (p.f.hide) continue; const R = p.draw, h = low([[R.x, R.y], [R.x + R.w, R.y], [R.x, R.y + R.h], [R.x + R.w, R.y + R.h]]); if (p.def.h > h + 0.5) add({ key: `roofPiece:${p.f.id}`, level: 'hard', rule: 'roofPiece', msg: `${p.def.name} is ${feet(p.def.h)} tall and stands up through the roof, which is ${feet(h)} high there`, at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id }); }
+    for (const p of cases) { if (p.c.hide || p.Q.say) continue; const h = Math.min(...p.Q.built.map(low)); if (p.def.h > h + 0.5) add({ key: `case:${p.id}:roof`, level: 'hard', rule: 'roofPiece', msg: `${p.def.name} is ${feet(p.def.h)} tall and stands up through the roof, which is ${feet(h)} high there`, at: { x: p.cx, y: p.cy }, case: p.id }); }
+    for (const rm of rooms) { if (rm.open || rm.out || !/Bedroom|Living|Dining|Study|Office|Family/.test(rm.tag || '')) continue; let five = 0, seven = 0, any = false; for (const c of rm.cells) { const h = roofs.underAt(((c % W) + 0.5 + ox) * CELL_IN, (((c / W) | 0) + 0.5 + oy) * CELL_IN); if (h != null) any = true; if ((h ?? flat) >= RULES.slopeCeil.low) five += 0.25; if ((h ?? flat) >= RULES.slopeCeil.value) seven += 0.25; } if (any && (five < RULES.slopeCeil.area || seven < RULES.slopeCeil.area / 2)) add({ key: `slopeCeil:${rm.minI + ox},${rm.minJ + oy}`, level: 'hard', rule: 'slopeCeil', msg: `${rm.name || 'A room'} has ${Math.round(five)} sf with a ceiling of 5 ft or more, ${Math.round(seven)} sf with 7 ft or more: at least ${RULES.slopeCeil.area} and ${RULES.slopeCeil.area / 2}`, at: { x: (rm.minI + rm.maxI + 1) / 2 + ox, y: (rm.minJ + rm.maxJ + 1) / 2 + oy } }); }
+  }
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
   // hard and soft count geometry and design notes; counts keeps the three kinds apart.
@@ -860,7 +911,7 @@ export function analyze(s, opts = {}) {
   const tally = { geometry: 0, note: 0, code: 0, garden: 0 }; for (const c of shown) tally[c.kind]++;
   const hard = shown.filter((c) => c.level === 'hard').length, soft = shown.filter((c) => c.level === 'soft').length;
   return {
-    W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
+    W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, cases, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors])); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again

@@ -15,11 +15,12 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, area as ringsArea } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, union, ringArea, area as ringsArea } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf } from './render.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
+import { doubted } from './heights.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { GARAGE, bowAt, tooBent } from './garage.js';
@@ -32,6 +33,10 @@ import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAP
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn } from './units.js';
 import * as lv from './levels.js';
+import { KINDS as CASES, FRONTS, FITS, LIMITS as CASE_LIMITS, START as caseStart, asKind as caseKind, solve as solveCase, lineOf as caseLine, onFace, along as alongFace, wayRound, freeSide, stretched as caseStretched, shifted as caseShifted, nameOf as caseName, sidesOf as caseSides } from './casework.js';
+import { withoutOldRoofs } from './oldroofs.js';
+import { FACES, PAINTS, WALL_LOOK, ROOF_LOOK, lookName, paintName, okLook } from './finish.js';
+import * as mt from './materials.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
 import { READY as BUILT, partsOf, builtLevel } from './built.js';
@@ -98,7 +103,7 @@ function newSiteProject() {
   return p;
 }
 let project = (await hist.load()) || newSiteProject();
-siteC.compartments(project); lv.ensureLevels(project);
+siteC.compartments(project); lv.ensureLevels(project); withoutOldRoofs(project);
 // the history store of the level being edited (Level 1: the project's own branches; above: the level's compartment)
 const L = () => lv.storeOf(project, project.activeLevel);
 let siteSt = { data: null, place: { x: 0, y: 0 } }, siteKey = '';
@@ -119,7 +124,7 @@ hist.onSave((ok) => {
 });
 // Two windows on one drawing: an idle one follows; one with edits of its own keeps them as a separate copy, and both are offered.
 function openProject(p, at = p.activeLevel) {
-  project = p; siteC.compartments(project); lv.ensureLevels(project); if (project.levelOrder.includes(at)) project.activeLevel = at;
+  project = p; siteC.compartments(project); lv.ensureLevels(project); withoutOldRoofs(project); if (project.levelOrder.includes(at)) project.activeLevel = at;
   lvCache.clear(); siteKey = null; preview = null;      // null: work the surroundings out again, also when the new file has none
 }
 let following = false, again = false;
@@ -158,7 +163,7 @@ setTimeout(versionsBar, 0);
 // ---------- core loop ----------
 function recompute({ keepForks = false } = {}) {
   if (asking && !stay(asking)) closeAsk();      // undone, another level, another version: the question was about a plan that is not the one here
-  state = levelState(project.activeLevel);
+  mt.wear(project.materials); state = levelState(project.activeLevel);
   refreshSite();
   refreshAxes();
   stack = levelStack();
@@ -659,7 +664,7 @@ const fmtDeg = (d) => `${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}°`;
 // A wall can slide past the point a room's name hangs on. When an edit would leave a tag in another room (or in none),
 // the same edit also moves the tag back into its room.
 function keepTags(op) {
-  const tagged = A.rooms.filter((r) => r.said); if (!tagged.length || ['setRoom', 'addFurn', 'moveFurn', 'setFurn', 'setDoor', 'addDoor', 'setSite', 'addShape', 'setShape', 'delShape'].includes(op.t)) return op;
+  const tagged = A.rooms.filter((r) => r.said); if (!tagged.length || ['setRoom', 'addFurn', 'moveFurn', 'setFurn', 'setDoor', 'addDoor', 'setSite', 'addShape', 'setShape', 'delShape', 'setMat'].includes(op.t)) return op;
   const s = cloneState(state); applyOp(s, op); const B = analyze(s), fix = [];
   const at = (x, y) => { const i = Math.floor(x) - B.ox, j = Math.floor(y) - B.oy; return i >= 0 && j >= 0 && i < B.W && j < B.H ? B.roomOf[j * B.W + i] : -1; };
   for (const r of tagged) {
@@ -689,6 +694,7 @@ function commit(op, first = null) {
 }
 function put(op) {
   const born = state.rows ? freshIds(state, applyOp(cloneState(state), op)) : []; if (born.length) op = { t: 'batch', ops: [op, ...born], label: describeOp(op, names) };
+  for (const q of mt.matSteps(op)) mt.putMats(project, q.set, q.was);      // the building's materials change with the step that says so
   const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
   preview = null;
@@ -762,6 +768,7 @@ function planBox() {
   const at = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
   for (const w of Object.values(state.walls)) for (const p of centerline(w)) at(p[0], p[1]);
   for (const f of A ? A.furn : []) { at(f.fp.x, f.fp.y); at(f.fp.x + f.fp.w, f.fp.y + f.fp.h); }
+  for (const r of A?.cases || []) for (const q of r.Q.outline) at(q[0], q[1]);
   for (const sh of Object.values(state.shapes || {})) for (const r of footOf(sh)) for (const p of r) at(p[0], p[1]);
   for (const id of frameIds()) for (const r of footOfMember(state, id)) for (const p of r) at(p[0], p[1]);
   for (const [x, y] of shapes?.spread() || []) at(x / CELL_IN, y / CELL_IN);      // what is being drawn too
@@ -819,6 +826,7 @@ function hitHandle(p) {
   if (spl) for (const l of spl.landings) if (dist(q, l.grip) < tol) return { kind: 'landing', id: sst.id, k: l.run };
   if (spl) for (const f of spl.frames) if (f.L > 0 && !f.line && dist(q, runPoint(f, f.L / 2)) < tol) return { kind: 'runBend', id: sst.id, k: f.k };
   if (spl) for (const f of spl.frames) { if (f.line) continue; if (dist(q, f.e) < tol) return { kind: 'runEnd', id: sst.id, k: f.k }; if (f.k > 0 && dist(q, f.s) < tol) return { kind: 'runStart', id: sst.id, k: f.k }; }
+  const run = ui.sel && state.cases?.[ui.sel]; if (run) { const P = caseLine(run.pts); for (let i = 0; i < P.length; i++) if (dist(q, P[i]) < tol * 1.2) return { kind: 'casePt', id: run.id, i }; }
   for (const r of ui.rounds || []) if (dist(q, r.at) < tol) return { kind: 'round', r };
   if (w) {
     const P = centerline(w);
@@ -1152,6 +1160,75 @@ function finishStair() {
   studio?.tray?.say?.(); return true;
 }
 function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
+// ---- closets and cabinets, drawn as one line along the walls (casework.js) ----
+// Press on a wall and drag, or click where it starts and where it ends: it follows the faces of the walls and turns every corner between them.
+// On open floor every click adds a side, and Enter, a double-click or a second click in the same place ends it. ui.caseDraft = { pts, on, was }: the
+// line so far, the place on a wall its last point stands on, and the steps before it, for Backspace. Nothing is added to the drawing until it ends.
+const caseLook = (kind = ui.caseKind || 'closet') => ({ ...caseStart(kind), ...(ui.caseLast?.[kind] || {}) });
+let faceSet = null;
+function wallFaces() { const geo = A.geo; if (faceSet?.geo !== geo) { const W = [...geo.walls.values()]; faceSet = { geo, R: W.length ? union(W.flatMap((w) => [...w.rings, ...w.openings.flatMap((o) => o.rings)].map((r) => (ringArea(r) < 0 ? [...r].reverse() : r)))) : [] }; } return faceSet.R; }
+function caseSpot(p, from = null) {
+  const q = [p.x, p.y], f = altDown ? null : onFace(wallFaces(), q, (lastPointerType === 'touch' ? 24 : 16) / view.scale, gridStep()); if (f) return f; if (altDown) return { p: q };
+  const g = gridStep(); if (!from) return { p: q.map((v) => snapTo(v, g)) }; const a = ui.cs?.a || 0, raw = Math.atan2(q[1] - from[1], q[0] - from[0]) - a, sq = Math.round(raw / (Math.PI / 4)) * (Math.PI / 4), an = Math.abs(raw - sq) < 0.2 ? sq + a : raw + a, L = snapTo((q[0] - from[0]) * Math.cos(an) + (q[1] - from[1]) * Math.sin(an), g); return { p: [from[0] + Math.cos(an) * L, from[1] + Math.sin(an) * L] };
+}
+const lengthOf = (P) => P.reduce((a, q, i) => (i ? a + dist(P[i - 1], q) : 0), 0);
+function caseLeg(D, h, exact = null) {
+  const R = D.on && h.r === D.on.r ? wallFaces()[h.r] : null, a = D.pts[D.pts.length - 1]; if (R) { const w = wayRound(R, D.on, h, D.way); if (exact == null) D.way = w; return alongFace(R, D.on, exact == null ? w : { ...w, len: exact }); }
+  D.way = null; if (exact == null) return [a, h.p]; const l = dist(a, h.p) || 1; return [a, [a[0] + ((h.p[0] - a[0]) * exact) / l, a[1] + ((h.p[1] - a[1]) * exact) / l]];
+}
+function caseRun(D, leg) { const pts = caseLine([...D.pts, ...leg.slice(1)]), free = pts.length > 1 ? freeSide(pts, wallFaces(), D.toward) : 1; return { ...caseLook(), pts, side: D.flip ? -free : free }; }
+const caseSays = (c, Q) => (Q.say ? Q.say : `${fmtIn(Math.round(Q.length * 2) / 2)}${Q.corners.length ? ` · ${Q.corners.length} corner${Q.corners.length > 1 ? 's' : ''}` : ''}`);
+function caseHover(p) {
+  const D = ui.caseDraft, h = caseSpot(p, D?.pts.at(-1)); ui.snap = null; if (!D) { ui.caseGhost = null; ui.stairTip = { at: h.p, text: h.r != null ? (h.corner ? 'Start in this corner' : 'Start on this wall') : 'Start here' }; ui.caseAt = h; paint(); return; }
+  const leg = caseLeg(D, h); D.here = h; D.leg = lengthOf(leg); const c = caseRun(D, leg); if (c.pts.length < 2) { ui.caseGhost = null; ui.stairTip = { at: h.p, text: 'Now where it ends: it turns the corners by itself' }; paint(); return; }
+  const Q = solveCase(c); ui.caseGhost = { id: 'ghost', c, Q }; ui.caseAt = h; ui.stairTip = { at: h.p, text: caseSays(c, Q) }; paint();
+}
+function caseTake(p, { more = false, end = false } = {}) {
+  const D = ui.caseDraft, h = caseSpot(p, D.pts.at(-1)), leg = caseLeg(D, h); if (lengthOf(leg) < 0.25) { if (D.pts.length > 1) return caseFinish(); return caseHover(p); }
+  D.was.push({ pts: D.pts, on: D.on }); const same = D.on && h.r === D.on.r; D.pts = caseLine([...D.pts, ...leg.slice(1)]); D.on = h.r != null ? h : null; D.way = null; D.leg = 0; if ((same && !more) || end) return caseFinish(); caseHover(p); studio?.tray?.say?.();
+}
+function caseDrop() { ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); }
+function caseBack() { const D = ui.caseDraft; if (!D) return false; const w = D.was.pop(); if (!w) { caseDrop(); return true; } D.pts = w.pts; D.on = w.on; D.way = null; D.leg = 0; if (lastMove) caseHover(toCell(lastMove)); else paint(); return true; }
+function caseFinish() {
+  const D = ui.caseDraft; if (!D || D.pts.length < 2) { caseDrop(); return false; } const c = caseRun({ ...D, pts: D.pts }, [D.pts.at(-1)]), Q = solveCase(c); if (Q.say) { toast(`Not drawn: ${Q.say[0].toLowerCase()}${Q.say.slice(1)}`); caseDrop(); return false; }
+  const id = rid('cs'); ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; ui.stairTip = null; commit({ t: 'addCase', id, run: c, label: `Drew ${/^[aeiou]/i.test(caseName(c)) ? 'an' : 'a'} ${caseName(c).toLowerCase()}` }); if (!state.cases?.[id]) return false; setTool('select'); selectIds([id]); return true;
+}
+// one end of a run dragged along the walls: it turns on round the next corner, or back. A corner, or an end on open floor (or with Alt), goes where it is put
+function casePoint(D, c, p) {
+  const P = caseLine(c.pts), n = P.length - 1, i = D.i, last = i === n, F = wallFaces(), E = last ? P[0] : P[n], free = () => ({ pts: P.map((q, j) => (j === i ? caseSpot(p, P[i ? i - 1 : 1]).p : q)), side: c.side }); if (altDown || (i && !last)) return free();
+  const e = onFace(F, E, 0.02, 0); if (!e || !P.every((q) => onFace([F[e.r]], q, 0.02, 0))) return free(); const R = F[e.r], g = gridStep(); let h = onFace([R], [p.x, p.y], 1e6, 0); const v = R[(h.i + 1) % R.length], l = dist(R[h.i], v) || 1, near = Math.min(l / 3, 16 / view.scale), t = h.t < near ? 0 : l - h.t < near ? l : Math.round(h.t / g) * g; h = { ...h, t };
+  D.way = wayRound(R, e, h, D.way || wayOf(R, e, P, last)); const pts = alongFace(R, e, D.way); return pts.length < 2 ? null : { pts: last ? pts : pts.reverse(), side: freeSide(pts, F) };
+}
+// which way round the walls a run goes now, from its still end: the way that passes through its own corners
+const wayOf = (R, e, P, last) => { const o = onFace([R], last ? P[P.length - 1] : P[0], 0.02, 0), L = lengthOf(P); if (!o) return null; const a = wayRound(R, e, o), b = wayRound(R, e, o, { dir: -a.dir, len: 1e9 }); return Math.abs(a.len - L) <= Math.abs(b.len - L) ? a : b; };
+function caseSet(id, set, label) {
+  const c = state.cases?.[id]; if (!c) return false; if (c.lock) { toast('Locked. Press L to unlock it.'); return false; } for (const [k, v] of Object.entries(set)) { const L = CASE_LIMITS[k]; if (L && v != null && !(v >= L[0] && v <= L[1])) { toast(`${{ d: 'A depth', h: 'A height', z: 'A height off the floor', unit: 'A door width' }[k] || 'A size'} from ${fmtIn(L[0])} to ${fmtIn(L[1])} can be built`); return false; } }
+  const next = { ...c, ...set }, Q = solveCase(next); if (Q.say && !solveCase(c).say) { toast(`Not changed: ${Q.say[0].toLowerCase()}${Q.say.slice(1)}`); return false; } if (!set.pts && !set.fit) { const keep = Object.fromEntries(['d', 'h', 'z', 'front', 'unit', 'two', 'look'].filter((k) => k in set).map((k) => [k, set[k]])); if (set.kind) ui.caseKind = set.kind; else (ui.caseLast ||= {})[c.kind] = { ...(ui.caseLast[c.kind] || {}), ...keep }; } return commit({ t: 'setCase', id, set, label });
+}
+// a sink, a cooktop or a gap let into a run: in the middle of the longest free stretch of its front
+function caseFit(id, k) {
+  const c = state.cases[id], Q = solveCase(c), w = FITS[k].w, free = [], over = (f) => f.w / CELL_IN / 2; for (let i = 0; i < Q.n; i++) { let a = Math.max(0, Q.lo(i, Q.D)); for (const f of Q.fits.filter((f) => f.i === i && f.ok).sort((p, q) => p.a - q.a)) { free.push([i, a, f.a]); a = f.b; } free.push([i, a, Math.min(Q.L[i], Q.hi(i, Q.D))]); } void over;
+  const best = free.sort((a, b) => b[2] - b[1] - (a[2] - a[1]))[0]; if (!best || (best[2] - best[1]) * CELL_IN < w + 0.01) return toast(`No free stretch of ${fmtIn(w)} for ${k === 'gap' ? 'a gap' : `a ${FITS[k].t.toLowerCase()}`}`); const at = Math.round((Q.S[best[0]] + (best[1] + best[2]) / 2) * CELL_IN * 2) / 2; caseSet(id, { fit: [...(c.fit || []), { k, at, w }] }, k === 'gap' ? 'Left a gap for an appliance' : `Let in a ${FITS[k].t.toLowerCase()}`);
+}
+const caseText = (id) => { const c = state.cases[id], Q = A.cases.find((x) => x.id === id)?.Q || solveCase(c), n = Q.units.filter((u) => ['doors', 'slide', 'drawers'].includes(u.k)).length; return `${caseSays(c, Q)}${n && !Q.say ? ` · ${n} ${c.front === 'drawers' ? (n > 1 ? 'drawer stacks' : 'drawer stack') : n > 1 ? 'doors' : 'door'}` : ''}`; };
+function casePanel(el, id) {
+  const c = state.cases[id], K = CASES[c.kind], Q = solveCase(c), mine = A.checks.filter((x) => x.case === id && (x.kind !== 'code' || ui.lens.code)), look = c.look || {}, opt = (L, now) => L.map(([k, t]) => `<option value="${k}" ${k === (now ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join(''), paint = (i, now) => paintPick(i, now, 'As drawn');
+  el.innerHTML = `<h3>${esc(caseName(c))}</h3><p class="muted">${esc(caseText(id))}</p><div class="props">
+      <label>Kind<select id="csK">${opt(Object.entries(CASES).map(([k, v]) => [k, v.t]), c.kind)}</select></label><label>Front<select id="csF">${opt(K.fronts.map((k) => [k, FRONTS[k]]), c.front)}</select></label>
+      <label>Depth<input id="csD" type="text" value="${fmtIn(c.d)}"></label><label>Height<input id="csH" type="text" value="${fmtIn(c.h)}"></label><label title="How far off the floor it hangs">Off the floor<input id="csZ" type="text" value="${fmtIn(c.z || 0)}"></label>
+      <label title="No door, drawer or shelf is wider than this. Empty: what is usual">${c.front === 'open' ? 'Bays up to' : 'Doors up to'}<input id="csU" type="text" value="${c.unit ? fmtIn(c.unit) : ''}" placeholder="usual"></label>
+      ${c.kind === 'closet' ? `<label>Hanging rails<select id="csT">${opt([['', 'One'], ['2', 'Two, one over the other']], c.two ? '2' : '')}</select></label>` : ''}<label>Paint${paint('csC', look.color)}</label>${K.top ? `<label>Worktop${paint('csW', look.top)}</label>` : ''}</div>
+    <h4>Its sides, along the back</h4><div class="props">${Q.L.map((l, i) => `<label>Side ${i + 1}<input data-side="${i}" type="text" value="${fmtIn(Math.round(l * CELL_IN * 8) / 8)}"></label>`).join('')}</div>
+    ${(c.fit || []).length ? `<h4>Let into it</h4><div class="props">${c.fit.map((f, i) => `<label title="From the start of the run to its middle">${FITS[f.k].t} at<input data-at="${i}" type="text" value="${fmtIn(f.at)}"></label><label>${FITS[f.k].t} width<input data-wide="${i}" type="text" value="${fmtIn(f.w)}"></label><button data-out="${i}">Take it out</button>`).join('')}</div>` : ''}
+    ${c.kind === 'base' ? `<div class="row">${Object.entries(FITS).map(([k, v]) => btn(`csAdd_${k}`, `+ ${v.t}`)).join('')}</div>` : ''}<div class="row">${btn('csFlip', 'Other side of its line')}${btn('csDel', 'Delete')}</div>
+    ${mine.length ? `<h4>Issues</h4><ul>${mine.map((x) => `<li class="${x.level}">${esc(x.msg)}</li>`).join('')}</ul>` : ''}<p class="hint">One piece from end to end. Drag either end along the wall and it turns the next corner by itself; the doors are shared out again every time.</p>`;
+  const size = (i, k, t, zero = false) => num2($(i), (v) => { if (k === 'unit' && !String(v).trim()) return caseSet(id, { unit: null }, 'Doors of the usual width'); const n = /^\s*0\s*$/.test(v) && zero ? 0 : /^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v); if (n == null) return toast('Type a size like 24, 2\'6 or 60cm'); caseSet(id, { [k]: n }, `${t} ${fmtIn(n)}`); });
+  $('csK').onchange = (e) => caseSet(id, { kind: e.target.value, ...caseKind(c, e.target.value) }, `Made it ${CASES[e.target.value].t.toLowerCase()}`); $('csF').onchange = (e) => caseSet(id, { front: e.target.value }, `Front: ${FRONTS[e.target.value].toLowerCase()}`); size('csD', 'd', 'Depth'); size('csH', 'h', 'Height'); size('csZ', 'z', 'Off the floor', true); size('csU', 'unit', 'Doors up to'); if ($('csT')) $('csT').onchange = (e) => caseSet(id, { two: e.target.value ? true : null }, e.target.value ? 'Two hanging rails' : 'One hanging rail');
+  for (const [i, k] of [['csC', 'color'], ['csW', 'top']]) onPaint(i, look[k], (v) => { const n = { ...look, [k]: v }; if (!n[k]) delete n[k]; caseSet(id, { look: Object.keys(n).length ? n : null }, v ? `${paintName(v)} on ${k === 'top' ? 'a worktop' : 'a closet or cabinet'}` : 'Took the paint off'); });
+  el.querySelectorAll('[data-side]').forEach((b) => num2(b, (v) => caseSide(id, +b.dataset.side, lenIn(v)))); el.querySelectorAll('[data-at]').forEach((b) => num2(b, (v) => { const n = lenIn(v); if (n != null) caseSet(id, { fit: c.fit.map((f, i) => (i === +b.dataset.at ? { ...f, at: n } : f)) }, `Moved a ${FITS[c.fit[+b.dataset.at].k].t.toLowerCase()}`); })); el.querySelectorAll('[data-wide]').forEach((b) => num2(b, (v) => { const n = /^\s*\d+(\.\d+)?\s*$/.test(v) ? parseFloat(v) : lenIn(v); if (!(n >= CASE_LIMITS.w[0] && n <= CASE_LIMITS.w[1])) return toast('Type a width from 9 in to 8 ft'); caseSet(id, { fit: c.fit.map((f, i) => (i === +b.dataset.wide ? { ...f, w: n } : f)) }, 'Changed a width'); })); el.querySelectorAll('[data-out]').forEach((b) => (b.onclick = () => caseSet(id, { fit: c.fit.filter((_, i) => i !== +b.dataset.out) }, `Took out a ${FITS[c.fit[+b.dataset.out].k].t.toLowerCase()}`)));
+  for (const k of Object.keys(FITS)) if ($(`csAdd_${k}`)) $(`csAdd_${k}`).onclick = () => caseFit(id, k); $('csFlip').onclick = () => caseSet(id, { side: -(c.side || 1) }, 'Put it on the other side of its line'); $('csDel').onclick = delSelected;
+}
+function caseSide(id, i, inches) { if (!(inches >= 6 && inches <= 12000)) return toast('Type a length like 8, 8\'6 or 2.4m'); caseSet(id, caseStretched(state.cases[id], i, inches), `Side ${i + 1} of it ${fmtIn(inches)}`); }
 function stairPanel(el, id) {
   if (isLift(state.stairs[id])) { liftPanel(el, id); return; }
   if (isEsc(state.stairs[id])) {
@@ -1176,8 +1253,8 @@ function stairPanel(el, id) {
       <li class="${pl && pl.R <= RULES.stairRiser.value + 1e-9 ? 'fix' : 'code'}">${esc(RULES.stairRiser.text)}: ${pl ? (Math.round(pl.R * 100) / 100) : '–'} in${R('stairRiser')}</li>
       <li class="${st.tread >= RULES.stairTread.value ? 'fix' : 'code'}">${esc(RULES.stairTread.text)}: ${st.tread} in${R('stairTread')}</li>
       <li class="${st.width >= RULES.stairWidth.value ? 'fix' : 'code'}">${esc(RULES.stairWidth.text)}: ${st.width} in${R('stairWidth')}</li>
-      <li class="${pl && pl.flightRise <= RULES.stairFlight.value ? 'fix' : 'code'}">${esc(RULES.stairFlight.text)}: ${pl ? Math.round(pl.flightRise) : '–'} in${R('stairFlight')}</li>
-      <li class="fix">${esc(RULES.stairHead.text)}: ${pl?.clear != null ? `${Math.floor(pl.clear)} in at the lowest point; the slab above opens over the last part of the climb` : 'the slab above is open over the whole stair'}${R('stairHead')}</li>
+      <li class="${pl && pl.flightRise <= RULES.stairFlight.ohio ? 'fix' : 'code'}">${esc(RULES.stairFlight.text)}: ${pl ? Math.round(pl.flightRise) : '–'} in${R('stairFlight')}</li>
+      <li class="${pl?.clear != null && pl.clear < RULES.stairHead.value ? 'code' : 'fix'}">${esc(RULES.stairHead.text)}: ${pl?.clear != null ? `${Math.floor(pl.clear)} in at the lowest point; the slab above opens over the last part of the climb` : 'the slab above is open over the whole stair'}${R('stairHead')}</li>
       <li class="${mine.some((c) => c.rule === 'stairLanding') ? 'code' : 'fix'}">${esc(RULES.stairLanding.text)}${R('stairLanding')}</li></ul>` : ''}
     ${mine.length ? `<h4>Issues</h4><ul>${mine.map((c) => `<li class="${c.level}">${esc(c.msg)}</li>`).join('')}</ul>` : ''}
     <div class="row"><button id="stRot">Rotate (R)</button><button id="stDel">Delete</button></div>`;
@@ -1237,6 +1314,7 @@ function pickAll(p) {
   }
   // overlapping pieces: the selected one first (so a fresh copy can be dragged off its original), then the one drawn on top
   for (let i = A.furn.length - 1; i >= 0; i--) { const f = A.furn[i], R = f.fp; if (f.f.hide) continue; if (p.x >= R.x && p.x <= R.x + R.w && p.y >= R.y && p.y <= R.y + R.h) out.push({ id: f.f.id, kind: 'furniture', pri: 1, d: (ui.selSet.has(f.f.id) ? 0 : 1) + (A.furn.length - i) * 1e-4 }); }
+  for (const r of A.cases || []) if (!r.c.hide && (r.Q.built.length ? r.Q.built : [r.Q.outline]).some((R) => R.length && inPoly(q, R))) out.push({ id: r.id, kind: 'case', pri: 1, d: 1.5 - ((r.c.z || 0) > 40 ? 0.1 : 0) - (ui.selSet.has(r.id) ? 1 : 0) });
   for (const w of Object.values(state.walls)) {
     const c = closest(centerline(w), q), tol = Math.max(wallT(w) / 2 + 2 * px, 6 * px);
     if (c.d <= tol) out.push({ id: w.id, kind: 'wall', pri: 2, d: c.d });
@@ -1253,11 +1331,11 @@ function pickAll(p) {
 const footSize = (sh) => { const p = footOf(sh).flat(), x = p.map((q) => q[0]), y = p.map((q) => q[1]); return (Math.max(...x) - Math.min(...x)) * (Math.max(...y) - Math.min(...y)); };
 // only furniture, only walls: what the Select tray was set to
 const frameIds = (s = state) => [...Object.keys(s.columns || {}), ...Object.keys(s.beams || {})];
-const PICKS = { frame: (id) => memberOf(state, id), furniture: (id) => state.furn[id], wall: (id) => state.walls[id], opening: (id) => state.doors[id] || state.wins[id], stair: (id) => state.stairs?.[id], shape: (id) => state.shapes?.[id] };
+const PICKS = { frame: (id) => memberOf(state, id), furniture: (id) => state.furn[id], wall: (id) => state.walls[id], opening: (id) => state.doors[id] || state.wins[id], stair: (id) => state.stairs?.[id], shape: (id) => state.shapes?.[id], case: (id) => state.cases?.[id] };
 const mayPick = (id) => !PICKS[ui.pickOnly] || !!PICKS[ui.pickOnly](id);
 function inPoly([x, y], r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
 const withGroup = (id) => { const g = groupOf(state, id); return g ? state.groups[g].filter((x) => entity(x)) : [id]; };
-const entity = (id) => state.walls[id] || state.doors[id] || state.wins[id] || state.furn[id] || state.stairs?.[id] || state.shapes?.[id] || memberOf(state, id);
+const entity = (id) => state.walls[id] || state.doors[id] || state.wins[id] || state.furn[id] || state.stairs?.[id] || state.cases?.[id] || state.shapes?.[id] || memberOf(state, id);
 function selectIds(ids, how = 'replace') {
   if (how === 'replace') ui.selSet.clear();
   for (const id of ids) { if (how === 'remove') ui.selSet.delete(id); else if (how === 'toggle' && ui.selSet.has(id)) ui.selSet.delete(id); else ui.selSet.add(id); }
@@ -1278,6 +1356,7 @@ function boxPick(b) {
   for (const w of Object.values(state.walls)) { const P = centerline(w); if (b.crossing ? touches(P) : P.every(inside)) ids.push(w.id); }
   for (const g of [...A.doors, ...(A.wins || [])]) { if (g.entry || g.virtual) continue; if (b.crossing ? touches(g.P) : g.P.every(inside)) ids.push(g.id); }
   for (const f of A.furn) { if (f.f.hide) continue; const F = f.fp, C = [[F.x, F.y], [F.x + F.w, F.y], [F.x + F.w, F.y + F.h], [F.x, F.y + F.h]]; if (b.crossing ? (C.some(inside) || (F.x <= x0 && F.x + F.w >= x1 && F.y <= y0 && F.y + F.h >= y1) || touches([...C, C[0]])) : C.every(inside)) ids.push(f.f.id); }
+  for (const r of A.cases || []) { if (r.c.hide || !r.Q.n) continue; const O = r.Q.outline; if (b.crossing ? touches([...O, O[0]]) : O.every(inside)) ids.push(r.id); }
   for (const sh of Object.values(state.shapes || {})) { if (sh.hide) continue; const R = footOf(sh); if (b.crossing ? R.some((r) => touches([...r, r[0]])) || offFoot(sh, [x0, y0]) === 0 : R.every((r) => r.every(inside))) ids.push(sh.id); }
   for (const id of frameIds()) { const el = memberOf(state, id); if (el.hide || el.role === 'lintel') continue; const R = footOfMember(state, id); if (R.length && (b.crossing ? R.some((r) => touches([...r, r[0]])) : R.every((r) => r.every(inside)))) ids.push(id); }
   return [...new Set(ids.filter(mayPick).flatMap(withGroup))];
@@ -1314,6 +1393,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (pull.down(p, e)) { drag = { mode: 'pull', start }; setState('drag:stair'); return; }
   if (ui.tool === 'stair' || lifting()) { put((p) => { stairClick(p); studio?.tray?.say?.(); }, stairHover); return; }
   if (ui.tool === 'circle') { put(circleClick, circleHover); return; }
+  if (ui.tool === 'case') { if (!ui.caseDraft) { const h = caseSpot(p); ui.caseDraft = { pts: [h.p], on: h.r != null ? h : null, was: [], leg: 0, toward: null }; drag = { mode: 'caseDraw', start }; caseHover(p); studio?.tray?.say?.(); } else { drag = { mode: 'caseDraw', start, next: true }; caseHover(p); } return; }
   if (ui.setIn) { const L = pickAll(p); if (!L[0] || L[0].kind === 'wall') { put((p) => { const c = pickAll(p).find((x) => x.kind === 'wall'); preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } }, hoverIn); return; } }
   if (DRAWS.has(ui.tool)) {
     if (chain) { drag = { mode: 'chainClick', start }; return; }
@@ -1327,6 +1407,7 @@ cv.addEventListener('pointerdown', (e) => {
     drag = { mode: 'rotate', start, ids: gp.ids, c: gp.c, furnOnly: gp.furnOnly, a0: Math.atan2(gp.at[1] - gp.c[1], gp.at[0] - gp.c[0]) }; setState('drag:rotate'); return;
   }
   const hd = hitHandle(p);
+  if (hd && hd.kind === 'casePt') { if (locked(state, hd.id)) { toast('Locked. Press L to unlock it.'); return; } drag = { mode: 'casePt', id: hd.id, i: hd.i, start }; setState('drag:end'); return; }
   if (hd && hd.kind === 'round') { drag = { mode: 'round', r: hd.r, start, id: rid('w') }; setState('drag:round'); return; }
   if (hd) {
     if (locked(state, hd.id)) { selectIds([hd.id]); toast('The wall is locked. Press L to unlock it.'); return; }
@@ -1354,7 +1435,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (locked(state, top.id)) { toast('Locked. Press L to unlock it.'); return; }
   if (top.kind === 'door' || top.kind === 'window') { drag = { mode: 'opening', kind: top.kind === 'door' ? 'door' : 'window', id: top.id, part: top.part, wasSel, start }; setState('drag:opening'); return; }
   if (state.beams?.[top.id]?.role === 'lintel') { drag = { mode: 'frame', start }; return; }      // it goes where its opening goes
-  if (['stair', 'shape', 'column', 'beam'].includes(top.kind)) { drag = { mode: 'moveSel', start, p0: p, ids: [top.id] }; setState('drag:' + top.kind); return; }
+  if (['stair', 'case', 'shape', 'column', 'beam'].includes(top.kind)) { drag = { mode: 'moveSel', start, p0: p, ids: [top.id] }; setState('drag:' + top.kind); return; }
   if (top.kind === 'furniture') { const f = state.furn[top.id]; drag = { mode: 'furn', id: f.id, type: f.type, dx: p.x - f.x, dy: p.y - f.y, start, rot: f.rot }; setState('drag:furniture'); return; }
   const w = state.walls[top.id];
   if (!isAxis(w)) { drag = { mode: 'translate', id: w.id, start, p0: p, w0: { ...w } }; setState('drag:wall'); return; }
@@ -1370,13 +1451,14 @@ function hoverHint(p) {
   }
   if (ui.grip && dist([p.x, p.y], ui.grip.at) < 10 / view.scale) return { x: p.x, y: p.y, text: ui.grip.furnOnly ? 'drag to turn · quarter turns' : 'drag to turn · 15° steps, walls · Alt free' };
   const mine = pull.hint(p); if (mine) return mine; const hd = hitHandle(p);
-  if (hd) return { x: p.x, y: p.y, text: hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.kind === 'via' ? (hd.add ? 'drag to add a point' : 'drag to reshape · double-click to remove') : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
+  if (hd) return { x: p.x, y: p.y, text: hd.kind === 'casePt' ? 'drag along the wall: it turns the corners' : hd.kind === 'round' ? 'drag to round the corner' : hd.kind === 'mid' ? 'drag to curve' : hd.kind === 'via' ? (hd.add ? 'drag to add a point' : 'drag to reshape · double-click to remove') : hd.shared > 1 ? 'drag to move the corner' : 'drag to stretch' };
   const list = pickAll(p), top = list[0];
   ui.hoverId = top?.id || null;
   if (top) {
     const more = list.length > 1 ? ` · Tab: ${list.length} here` : '';
     if (top.kind === 'door') return { x: p.x, y: p.y, text: (top.part === 'swing' ? 'door · click to select' : 'door · drag to move · click to flip') + more };
     if (top.kind === 'window') return { x: p.x, y: p.y, text: 'window · drag to move' + more };
+    if (top.kind === 'case') return { x: p.x, y: p.y, text: `${caseName(state.cases[top.id]).toLowerCase()} · drag to move, or drag an end` + more };
     if (top.kind === 'stair') return { x: p.x, y: p.y, text: (isLift(state.stairs[top.id] || {}) ? 'lift' : isEsc(state.stairs[top.id]) ? 'escalator' : 'stair') + ' · drag to move · R turns, M mirrors' + more };
     if (top.kind === 'column' || top.kind === 'beam') return { x: p.x, y: p.y, text: `${memberName(state, top.id)} · ${state.beams?.[top.id]?.role === 'lintel' ? 'goes with its opening' : top.kind === 'column' ? 'drag to move: its beams follow' : 'drag to move'}${more}` };
     if (top.kind === 'shape') return { x: p.x, y: p.y, text: (state.shapes[top.id].ground ? `${(landOf(state)?.by.get(top.id)?.name || 'site edge').toLowerCase()} · click to see what it is` : wordOf(state.shapes[top.id]) + ' · drag to move · R turns, M mirrors') + more };
@@ -1400,7 +1482,7 @@ function siteHint(p) {
   if (inPlan(p)) { ui.siteHover = null; return null; }
   const b = buildingAt(p); ui.siteHover = b?.id || null;
   if (!b) return null;
-  return { x: p.x, y: p.y, text: b.way ? `${b.name ? b.name + ': t' : 'T'}here today, where your building stands` : b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${BASIS[b.height.basis]}` };
+  return { x: p.x, y: p.y, text: b.way ? `${b.name ? b.name + ': t' : 'T'}here today, where your building stands` : b.onLot ? `existing building on the lot · ${b.height_m.toFixed(1)} m` : `${b.name ? b.name + ' · ' : ''}${b.height_m.toFixed(1)} m · ${b.height.said ? b.height.note : BASIS[b.height.basis]}` };
 }
 cv.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch' && touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1428,6 +1510,7 @@ cv.addEventListener('pointermove', (e) => {
     if (DRAWS.has(ui.tool)) { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
     if (ui.tool === 'stair' || lifting()) { stairHover(p); return; }
     if (ui.tool === 'circle') { circleHover(p); return; }
+    if (ui.tool === 'case') { caseHover(p); return; }
     if (h || was) paint();
     return;
   }
@@ -1451,6 +1534,8 @@ cv.addEventListener('pointermove', (e) => {
   const W = state.shell.w, H = state.shell.h;
   if (drag.mode === 'pan') { view.ox = drag.ox + e.clientX - drag.start.x; view.oy = drag.oy + e.clientY - drag.start.y; ui.rounds = roundHandles(); paint(); return; }
   if (drag.mode === 'chainClick') { chainPreview(e); return; }
+  if (drag.mode === 'caseDraw') { if (ui.caseDraft) caseHover(toCell(e)); return; }
+  if (drag.mode === 'casePt') { const c = state.cases[drag.id], q = casePoint(drag, c, toCell(e)); if (!q) return; if (drag.i === 0) Object.assign(q, caseShifted(c, (lengthOf(q.pts) - lengthOf(c.pts)) * CELL_IN)); const Q = solveCase({ ...c, ...q }); ui.stairTip = { plate: true, at: q.pts[drag.i === 0 ? 0 : q.pts.length - 1], text: caseSays({ ...c, ...q }, Q) }; drag.op = Q.say ? null : { t: 'setCase', id: drag.id, set: q, label: 'Drew it longer or shorter' }; if (drag.op) previewOp(drag.op); else { ui.hover = { x: p.x, y: p.y, text: Q.say }; paint(); } return; }
   if (drag.mode === 'box') {
     ui.box = { x0: drag.x0, y0: drag.y0, x1: p.x, y1: p.y, crossing: p.x < drag.x0 };
     ui.hover = { x: p.x, y: p.y, text: ui.box.crossing ? 'crossing · touches' : 'window · wholly inside' }; paint(); return;
@@ -1645,6 +1730,8 @@ cv.addEventListener('pointerup', (e) => {
     if (d.op) { ui.selSet.clear(); ui.selSet.add(d.op.id); if (commit(d.op) && d.op.t === 'addWall') lineOutside([d.op.id]); } else paint();
     return;
   }
+  if (d.mode === 'caseDraw') { setState('idle'); if (!ui.caseDraft) return; const far = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) > 8; if (d.next || far) caseTake(toCell(e), { more: e.shiftKey, end: far && !d.next }); return; }
+  if (d.mode === 'casePt') { ui.stairTip = null; preview = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'chainClick') {
     if (!chain) return;
     chainPreview(e);      // the wall ends where you clicked, not where the pointer last hovered
@@ -1683,7 +1770,7 @@ function cancelDrag() {
   setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
 }
 cv.addEventListener('dblclick', (e) => {
-  if (chain) { endChain(); return; } if (shaping() && shapes.dbl()) return;
+  if (chain) { endChain(); return; } if (ui.caseDraft) { caseFinish(); return; } if (shaping() && shapes.dbl()) return;
   if (ui.tool !== 'select' || pull.dbl(toCell(e))) return;
   const p = toCell(e), hd = hitHandle(p);
   if (hd?.kind === 'via') {      // a point of a curve: a double-click takes it out
@@ -1813,7 +1900,7 @@ let clip = null;
 // a number typed while drawing or moving (no field to click first): Enter applies it, Esc clears it
 const NUMKEY = /^[0-9.'"\-\/<a-z ]$/i;   // (a turn takes degrees: 30, -45)
 function numericTarget() {
-  if (chain) return 'Length'; const own = pull.asks(); if (own) return own;
+  if (chain || ui.caseDraft) return 'Length'; const own = pull.asks(); if (own) return own;
   if (drag && (drag.mode === 'wallDraw')) return 'Length';
   if (drag && drag.mode === 'rotate') return 'Turn';
   if (drag && ['moveSel', 'furn', 'translate', 'wall'].includes(drag.mode) && drag.dv) return 'Move';
@@ -1841,6 +1928,7 @@ function applyNumeric() {
   }
   const v = parseLength(ui.numeric), kind = numericTarget(); ui.numeric = null;
   if (!v) { toast('Type a length like 12, 12\'6, 150", 3.2m (add <45 for an angle)'); paint(); return; }
+  if (kind === 'Length' && ui.caseDraft) { const D = ui.caseDraft, far = v.inches / CELL_IN; if (!D.here || !(D.leg > 0.05)) { toast('Point the way it goes, then type its length'); return; } const leg = caseLeg(D, D.here, far), same = D.on && D.here.r === D.on.r; D.was.push({ pts: D.pts, on: D.on }); D.pts = caseLine([...D.pts, ...leg.slice(1)]); D.on = null; D.way = null; D.leg = 0; if (drag?.mode === 'caseDraw') drag = null; if (same) caseFinish(); else if (lastMove) caseHover(toCell(lastMove)); return; }
   if (kind === 'Length') {
     const from = chain ? chain.a : drag.a, toward = ui.snap ? [ui.snap.x, ui.snap.y] : [from[0] + 1, from[1]];
     const b0 = atLength(from, toward, v.inches, v.angle, ui.cs);
@@ -1881,7 +1969,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && ui.axesPick) { ui.axesPick = null; ui.axesPts = null; ui.axesHover = null; ui.snap = null; renderAxes(); paint(); return; }
   if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) { e.preventDefault(); doRedo(); return; }
   if (mod && k === 'z') { e.preventDefault(); backOne(); return; }
-  if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn), ...Object.keys(state.stairs || {}), ...Object.keys(state.shapes || {}), ...frameIds()].filter((id) => !entity(id).hide)); return; }
+  if (mod && k === 'a') { e.preventDefault(); selectIds([...Object.keys(state.walls), ...Object.keys(state.doors), ...Object.keys(state.wins), ...Object.keys(state.furn), ...Object.keys(state.stairs || {}), ...Object.keys(state.cases || {}), ...Object.keys(state.shapes || {}), ...frameIds()].filter((id) => !entity(id).hide)); return; }
   if (mod && k === 'd') { e.preventDefault(); run(duplicateOp(state, selIds())); return; }
   if (mod && k === 'c') { const c = copyOf(state, selIds()); if (c) { clip = c; toast(`Copied ${what(state, selIds())}`); } return; }
   if (mod && k === 'x') { const c = copyOf(state, selIds()); if (c) { clip = c; delSelected(); } return; }
@@ -1899,12 +1987,14 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (ui.tool === 'circle' && ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
     if ((ui.tool === 'stair' || lifting()) && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; pull.why = null; paint(); studio?.tray?.say?.(); return; }
+    if (ui.caseDraft) { if (drag?.mode === 'caseDraw') { drag = null; setState('idle'); } caseDrop(); return; }
     if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; }
     if (cancelDrag()) return;
     if (chain) { endChain(); return; }
     ui.cycle = null; selectIds([]); return;
   }
   if (e.key === 'Enter' && chain) { endChain(); return; }
+  if (ui.caseDraft) { if (e.key === 'Enter') { e.preventDefault(); if (ui.caseDraft.pts.length < 2 && ui.caseGhost && lastMove) caseTake(toCell(lastMove), { end: true }); else caseFinish(); return; } if (e.key === 'Backspace') { e.preventDefault(); caseBack(); return; } if (e.key === 'Tab') { e.preventDefault(); ui.caseDraft.flip = !ui.caseDraft.flip; if (lastMove) caseHover(toCell(lastMove)); return; } }
   if (ui.tool === 'stair' && ui.stairDraft) { if (e.key === 'Enter') { e.preventDefault(); if (!ui.stairFree || !pull.finish()) finishStair(); return; } if (e.key === 'Backspace') { e.preventDefault(); if (!ui.stairFree || !pull.back()) stairBack(); return; } }
   if (e.key === 'Backspace' && chain?.pts) { e.preventDefault(); curveBack(); return; }
   if (e.key === 'Tab' && chain && ui.snap?.alt > 1) {   // while drawing: the next of several directions a hair apart
@@ -1922,6 +2012,7 @@ window.addEventListener('keydown', (e) => {
   if (k === 'a') setTool('arc');
   if (k === 'c') setTool('curve');
   if (k === 't' && !mod) setTool('stair');
+  if (k === 'n' && !mod) setTool('case');
   if (k === 'u' && !mod) setTool('lift');
   if (k === 'i' && !mod) { showElevation(); return; }
   if (e.key === 'Delete' || e.key === 'Backspace') delSelected();
@@ -1977,13 +2068,13 @@ function toggleFlag(flag) {
   commit({ t: 'setFlags', ids, set: { [flag]: on }, label: `${on ? (flag === 'lock' ? 'Locked' : 'Hid') : (flag === 'lock' ? 'Unlocked' : 'Showed')} ${what(state, ids)}` });
   if (flag === 'hide' && on) selectIds([]);
 }
-function showAll() { const ids = [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {})].filter((x) => x.hide).map((x) => x.id); if (!ids.length) { toast('Nothing is hidden'); return; } commit({ t: 'setFlags', ids, set: { hide: false }, label: `Showed ${ids.length} hidden item${ids.length > 1 ? 's' : ''}` }); }
+function showAll() { const ids = [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.cases || {}), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {})].filter((x) => x.hide).map((x) => x.id); if (!ids.length) { toast('Nothing is hidden'); return; } commit({ t: 'setFlags', ids, set: { hide: false }, label: `Showed ${ids.length} hidden item${ids.length > 1 ? 's' : ''}` }); }
 
 function delSelected() {
   const ids = selIds(); if (!ids.length) return;
   const L = ids.filter((id) => locked(state, id)); if (L.length) { toast('Locked items stay. Press L to unlock them first.'); return; }
   ui.selSet.clear(); const come = hangsOn(state, ids);      // the holes in it and the pieces on it
-  const ops = [...ids, ...come].map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]), ...(isEsc(state.stairs[id]) ? { esc: true } : {}) } : state.shapes?.[id] ? { t: 'delShape', id } : memberOf(state, id) ? { t: 'delMember', id } : { t: 'delWin', id });
+  const ops = [...ids, ...come].map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]), ...(isEsc(state.stairs[id]) ? { esc: true } : {}) } : state.cases?.[id] ? { t: 'delCase', id, label: `Removed a ${caseName(state.cases[id]).toLowerCase()}` } : state.shapes?.[id] ? { t: 'delShape', id } : memberOf(state, id) ? { t: 'delMember', id } : { t: 'delWin', id });
   const n = come.filter((id) => state.shapes[id].cut).length, k = come.length - n, with_ = [n && `${n > 1 ? `${n} holes` : 'its hole'}`, k && `${k > 1 ? `${k} pieces` : 'the piece'} joined to it`].filter(Boolean).join(' and '), label = come.length ? `Deleted ${what(state, ids)} with ${with_}` : `Deleted ${ids.length} items`;
   if (commit(ops.length === 1 ? ops[0] : { t: 'batch', ops, label }) && come.length) toast(label);
 }
@@ -2018,7 +2109,7 @@ function doUndo() { if (asking) { leaveIt(); return; } const op = tipOf(); hist.
 function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo'); }
 // the newest step, when that is where we stand; and a level's height, slab or name put back or done again with its step
 const tipOf = () => { const b = hist.branch(L()); return L().head === b.ops.length ? b.ops[b.ops.length - 1] : null; };
-function settle(op, to, from) { preview = null; if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : 0; recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
+function settle(op, to, from) { preview = null; if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : mt.matSteps(op).reduce((n, q) => n + mt.putMats(project, q[to], q[from]), 0); recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
 function setTool(t) {
   disarm(); ground?.drop(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
@@ -2026,7 +2117,7 @@ function setTool(t) {
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
   if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
   if (ui.tool === 'lift' && preview) { preview = null; liftKey = ''; renderTop(); }
-  ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
+  ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }
   renderDraw(); syncInsp(); paint();
@@ -2099,6 +2190,7 @@ function panelBody() {
     return;
   }
   if (id && state.stairs?.[id]) { stairPanel(el, id); return; }
+  if (id && state.cases?.[id]) { casePanel(el, id); return; }
   if (id && state.furn[id]) {
     const p = A.furn.find((x) => x.f.id === id), mine = A.checks.filter((c) => c.furn === id);
     el.innerHTML = `<h3>${esc(p.def.name)}</h3><p class="muted">${p.win} × ${p.din} in · in ${p.room ? p.room.name : 'no room'}</p>
@@ -2173,10 +2265,10 @@ function projectBody(el) {
     <h3>Building code${ui.lens.code || ui.lens.access ? ` · ${code.length}` : ''}</h3>
     <p class="muted">${ui.lens.code ? 'Advice only: it never blocks or changes your drawing. Mostly US house rules, not verified; a hotel, office or other building has its own.' : 'Off. Turn it on for advice on code and clearances.'}</p>
     <div class="row"><button id="codeOn" role="switch" aria-checked="${ui.lens.code}" class="${ui.lens.code ? 'on' : ''}">${ui.lens.code ? 'Turn code checks off' : 'Turn code checks on'}</button></div>
-    ${code.length ? rows(code) : ui.lens.code ? '<p class="muted">Nothing flagged. That is not proof of compliance.</p>' : ''}</section></div>`;
+    ${code.length ? rows(code) : ui.lens.code ? '<p class="muted">Nothing flagged. That is not proof of compliance.</p>' : ''}</section><section data-sec="materials">${matPanel()}</section></div>`;
   if ($('place')) $('place').onchange = (e) => { const pl = PLACES[+e.target.value]; commit({ t: 'setSite', set: { ...pl }, label: `Location set to ${pl.place}` }); };
   $('codeOn').onclick = () => { setLens('code', !ui.lens.code); localStorage.setItem('stroom-code', ui.lens.code ? 'on' : 'off'); };
-  wireSitePanel(); wireLevelPanel(); wireRoomCard(el);
+  wireSitePanel(); wireLevelPanel(); wireRoomCard(el); wireMatPanel(el);
   const turn = (d) => { if (project.activeLevel !== lv.L1) return toast('North belongs to the whole building: turn it on Level 1'); const n = (((st.north + d) % 360) + 360) % 360; commit({ t: 'setSite', set: { north: n }, label: `Set north: plan up faces ${compass(n)}` }); };
   $('nL').onclick = () => turn(-45); $('nR').onclick = () => turn(45);
   el.querySelectorAll('.issues li').forEach((li) => li.addEventListener('click', () => {
@@ -2193,7 +2285,7 @@ function sitePanel() {
   if (busy) return box + '<p class="muted">Looking up the lot, the buildings around it and the streets. The county and OpenStreetMap can take up to half a minute.</p>';
   let h = box + (ui.siteErr ? `<p class="site-err">${esc(ui.siteErr)}</p>` : '');
   if (!d) return h + '<div class="row opts"><button id="siteMap">Browse the map</button></div><p class="muted">Find a real lot. Lots are on the map for Franklin and Hamilton Counties, Ohio (Columbus, Cincinnati, with building heights and pavement), Cook County, Illinois (Chicago) and Harris County, Texas (Houston); anywhere else gets buildings and streets from OpenStreetMap.</p>';
-  const L = d.lot, hb = d.summary.heights || {};
+  const L = d.lot, hb = { ...(d.summary.heights || {}) }; for (const q of doubted(d).values()) { hb[q.height.was]--; hb.assumed = (hb.assumed || 0) + 1; }
   const hTxt = ['measured', 'estimated', 'tagged', 'storeys', 'assumed'].filter((k) => hb[k]).map((k) => `${hb[k]} ${k === 'storeys' ? 'from storeys' : k}`).join(' · ');
   h += L ? `<div class="site-lot"><b>Lot ${esc(L.id)}</b><span>${esc(L.address || '')}</span><span>${fmt(L.area_m2)} m² · ${fmt(L.area_m2 * 10.7639)} sf${L.stated_acres ? ` · ${L.stated_acres.toFixed(3)} ac on record` : ''}</span><span class="muted">${esc(L.use || '')} · ${esc(L.basis)}</span></div>`
          : `<div class="site-lot"><b>No lot line</b><span>${esc(d.query.matched || '')}</span></div>`;
@@ -2201,7 +2293,7 @@ function sitePanel() {
   h += `<div class="row opts site-act"><button id="siteFit">Fit the site</button><button id="siteMove" class="${ui.siteMove ? 'on' : ''}">${ui.siteMove ? 'Done moving' : 'Move the plan'}</button><button id="siteMap">Map</button><button id="sitePick" class="${ui.sitePick ? 'on' : ''}">${ui.sitePick ? 'Click a parcel…' : 'Next door'}</button><button id="siteClear">Remove</button></div>`;
   const inWay = (ui.siteGeo?.buildings || []).filter((b) => b.way), notes = [...(inWay.length ? [`${inWay.length === 1 ? 'One building' : `${inWay.length} buildings`} on the map ${inWay.length === 1 ? 'stands' : 'stand'} where yours does${inWay.some((b) => b.name) ? ` (${inWay.map((b) => b.name).filter(Boolean).join(', ')})` : ''}. Shown as a dashed outline only. If the place is wrong, use Move the plan.`] : []), ...d.warnings, ...(ui.siteGeo?.notes || [])];
   if (notes.length) h += `<ul class="site-warn">${notes.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
-  h += `<details class="site-src"><summary>Sources</summary><ul>${Object.values(d.sources).map((s) => `<li><b>${esc(s.name)}</b><small>${esc(s.licence)}${s.via ? ' · via ' + esc(s.via) : ''} · ${esc(s.accuracy)}</small></li>`).join('')}</ul><p class="muted">Heights: measured = county roof height; from storeys = storeys × ${d.assumptions.storey_m} m; assumed = no data (dashed outline, marked *). ${d.summary.surfaces ? 'Pavement, sidewalks and parking are the county’s mapped areas.' : 'Street widths are estimates' + (d.summary.pavement_edges ? '; the solid grey lines are the county’s real pavement edges.' : '.')}${d.origin.tz ? ` Sun: ${esc(d.origin.tz)} (${esc(d.origin.tz_basis || '')}).` : ''}</p></details>`;
+  h += `<details class="site-src"><summary>Sources</summary><ul>${Object.values(d.sources).map((s) => `<li><b>${esc(s.name)}</b><small>${esc(s.licence)}${s.via ? ' · via ' + esc(s.via) : ''} · ${esc(s.accuracy)}</small></li>`).join('')}</ul><p class="muted">Heights: measured = county roof height; from storeys = storeys × ${d.assumptions.storey_m} m; assumed = no data, or a mapped height no such building can have (dashed outline, marked *). ${d.summary.surfaces ? 'Pavement, sidewalks and parking are the county’s mapped areas.' : 'Street widths are estimates' + (d.summary.pavement_edges ? '; the solid grey lines are the county’s real pavement edges.' : '.')}${d.origin.tz ? ` Sun: ${esc(d.origin.tz)} (${esc(d.origin.tz_basis || '')}).` : ''}</p></details>`;
   if (c.ops.length) h += `<div class="row site-hist"><button id="siteUndo" ${c.head ? '' : 'disabled'} title="Undo a site change">↶</button><button id="siteRedo" ${c.head < c.ops.length ? '' : 'disabled'} title="Redo a site change">↷</button><span class="muted">Site step ${c.head} / ${c.ops.length}${c.head ? ' · ' + esc(c.ops[c.head - 1].label || '') : ''}</span></div>`;
   return h;
 }
@@ -2305,11 +2397,62 @@ function wallExtra(id) {
       ${kind === 'glass' ? `<label>Frame<input id="gFr" type="number" min="0" max="6" step="0.25" value="${gl.frame ?? 0}"><em>in</em></label>` : ''}
       ${kind === 'curtain' ? `<label>Mullions every<input id="gDiv" type="number" min="12" max="240" step="1" value="${gl.div ?? 60}"><em>in</em></label><label>Mullion<input id="gMw" type="number" min="1" max="12" step="0.5" value="${gl.mull ?? 2.5}"><em>in</em></label><label>Transoms at<input id="gTr" type="text" value="${(gl.transoms ?? [84]).join(', ')}"><em>in</em></label>` : ''}
     </div>${qty}${(kind === 'curtain' || kind === 'glass') && isCurved(w) ? `<div class="row opts"><button id="gCv" class="${gl.glaze !== 'flat' ? 'on' : ''}">Curved glass</button><button id="gFl" class="${gl.glaze === 'flat' ? 'on' : ''}">Flat panes</button></div>${stray >= 0.05 ? `<p class="muted">The flat panes leave the drawn curve by up to ${stray.toFixed(1)} in. Closer mullions follow it better; the curve itself is kept.</p>` : ''}` : ''}
-    <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${w.kind ? '' : `<div class="row">${btn('wElev', 'Open its elevation', 'I: see this wall square on, and draw arches and other openings in it')}</div>`}${common()}`;
+    <div class="row">${btn('wSplit', 'Split', 'S: at the pointer, else the middle')}${btn('wExt', 'Extend', 'E')}${btn('wTrim', 'Trim', 'Shift+E')}${btn('wOff', 'Offset…', 'O, then type a distance')}</div>${w.kind ? '' : `<div class="row">${btn('wElev', 'Open its elevation', 'I: see this wall square on, and draw arches and other openings in it')}</div>`}${['wall', undefined].includes(w.kind) ? lookRows(w) : ''}${common()}`;
+}
+// ---------- what walls, doors, closets, roofs and shapes wear (finish.js) ----------
+// A paint menu, the same one everywhere: the plan's own materials, then plain colours, then a way to make a new material from the colour that is on it now
+const paintPick = (id, now, none = null) => { const o = (v, t, on) => `<option value="${esc(v)}" ${on ? 'selected' : ''}>${esc(t)}</option>`, L = mt.list(), m = mt.matOf(now); return `<select id="${id}">${none ? o('', none, !now) : ''}${L.length ? `<optgroup label="Your materials">${L.map((q) => o(mt.put(q.id), q.name, q.id === m)).join('')}</optgroup>` : ''}<optgroup label="Colours">${PAINTS.map(([t, c]) => o(c, t, c === now)).join('')}</optgroup>${!now || L.some((q) => q.id === m) || PAINTS.some(([, c]) => c === now) ? '' : o(now, paintName(now), true)}${o('+', 'New material…')}</select>`; };
+// the same menu as an element, for the card
+function paintMenu(now, none, f) { const d = document.createElement('span'); d.innerHTML = paintPick('', now, none); const el = d.firstElementChild; el.removeAttribute('id'); wirePaint(el, now, f); return el; }
+function onPaint(id, now, f) { const el = $(id); if (el) wirePaint(el, now, f); }
+function wirePaint(el, now, f) { el.onchange = () => { if (el.value !== '+') return f(el.value); const m = newMaterial(now ? mt.hue(now) : mt.NEW_COLOR); f(mt.put(m)); openMaterials(true); }; }
+// the paint of a shape, or of a roof: k 'color' (a roof's shingles) or 'trim' (a roof's edges and underside). No value takes it off
+function shapeLook(id, k, v) { const sh = state.shapes[id], roof = !!sh.slope, n = { ...(sh.look || {}), [k]: v }; if (!v) delete n[k]; if (roof && k === 'trim' && v && !n.color) n.color = ROOF_LOOK.color; commit({ t: 'setShape', id, set: { look: n.color ? n : null }, label: v ? `${paintName(v)} ${roof ? (k === 'trim' ? 'roof edges' : 'shingles') : 'on a shape'}` : `Took the paint off ${roof ? 'a roof' : 'a shape'}` }); }
+// paint and siding on one wall, or on every wall of this level that faces outdoors. What a wall wears inside is its own and stays
+const withInside = (look, w) => { const k = { ...(look || {}) }; delete k.inside; if (w.look?.inside) k.inside = w.look.inside; return Object.keys(k).length ? k : null; };
+const wallLook = (id, look) => commit({ t: 'editWall', id, set: { look: withInside(look, state.walls[id]) }, carry: false, label: look ? `${lookName(look)} on a wall` : 'Took the siding off a wall' });
+function levelLook(look) { const r = lv.outsideWalls(state, A); if (!r.length) return toast('No wall here faces outdoors yet'); commit({ t: 'batch', ops: r.map((id) => ({ t: 'editWall', id, set: { look: withInside(look, state.walls[id]) }, carry: false })), label: look ? `${lookName(look)} on the outside walls` : 'Took the siding off the outside walls' }); }
+function lookRows(w) { const k = okLook(w.look) ? w.look : null; return `<h4>Outside</h4><div class="props"><label>Siding<select id="wlF"><option value="">None</option>${Object.entries(FACES).map(([v, f]) => `<option value="${v}" ${k?.face === v ? 'selected' : ''}>${f.t}</option>`).join('')}</select></label>${k ? `<label>Paint${paintPick('wlC', k.color)}</label><label>Boards round openings${paintPick('wlT', k.trim, 'None')}</label>` : ''}</div>${k ? `<div class="row">${btn('wlAll', 'The same on every outside wall here')}</div>` : ''}
+    <h4>Inside</h4><div class="props"><label title="Every face of this wall that looks into a room">Paint${paintPick('wlI', w.look?.inside, 'As drawn')}</label></div>`; }
+function wireLook(id) {
+  const w = state.walls[id], k = okLook(w.look) ? w.look : WALL_LOOK; if (!$('wlF')) return; $('wlF').onchange = (e) => wallLook(id, e.target.value ? { ...k, face: e.target.value, course: FACES[e.target.value].course } : null); if ($('wlAll')) $('wlAll').onclick = () => levelLook(k);
+  onPaint('wlC', k.color, (v) => wallLook(id, { ...k, color: v })); onPaint('wlT', k.trim, (v) => wallLook(id, { ...k, trim: v || null }));
+  onPaint('wlI', w.look?.inside, (v) => { const n = { ...(state.walls[id].look || {}), inside: v }; if (!v) delete n.inside; commit({ t: 'editWall', id, set: { look: Object.keys(n).length ? n : null }, carry: false, label: v ? `${paintName(v)} on a wall, inside` : 'Took the paint off a wall, inside' }); });
+}
+// ---------- materials: a name and a colour, set once for the whole building (materials.js) ----------
+function matSet(id, set, label) { const op = mt.matStep(project.materials, id, set, label); if (op) commit(op); return !!op; }
+function newMaterial(color = mt.NEW_COLOR, name = 'New material') { const id = rid('m'), n = mt.freeName(name); matSet(id, { name: n, color }, `Made a material: ${n}`); ui.mat = id; return id; }
+function openMaterials(typing = false) { if (studio && studio.sheetK !== 'materials') studio.sheet('materials'); else renderPanel(); if (typing) { $('mtN')?.focus(); $('mtN')?.select(); } }
+// how many things wear each, on every level: walls, doors, closets, roofs and shapes
+function matCounts(id) { const n = {}; for (const l of project.levelOrder) for (const [k, L] of Object.entries(mt.wornBy(l === project.activeLevel ? state : levelState(l), id))) n[k] = (n[k] || 0) + L.length; return n; }
+const matSpots = () => mt.places(state, selIds(), lv.outsideWalls(state, A), WALL_LOOK, (c) => !!CASES[c.kind]?.top, { color: ROOF_LOOK.color });
+function matPanel() {
+  if (studio && studio.showing !== 'materials') return ''; const L = mt.list(), at = L.find((m) => m.id === ui.mat), ids = selIds(), spots = at ? matSpots() : [], more = mt.FIRST.filter(([n]) => !mt.taken(n));
+  const open = (m) => `<div class="props"><label class="wide">Name<input id="mtN" type="text" maxlength="${mt.NAME_MAX}" value="${esc(m.name)}"></label></div>
+      <div class="dots" role="radiogroup" aria-label="Colour">${PAINTS.map(([t, c]) => `<button role="radio" data-hue="${c}" aria-checked="${c === m.color.toLowerCase()}" aria-label="${t}" title="${t}" style="--c:${c}"></button>`).join('')}<label class="any" title="Any other colour" style="--c:${m.color}"><input id="mtC" type="color" value="${m.color}" aria-label="Any other colour"></label></div>
+      ${spots.length ? `<h4>Put it on</h4><div class="row">${spots.map((q) => `<button data-spot="${q.k}">${esc(q.t[0].toUpperCase() + q.t.slice(1))}</button>`).join('')}</div>` : `<p class="muted">${ids.length ? 'What is picked now cannot wear a material, or it is locked. Walls, doors, closets, cabinets, roofs and shapes can.' : 'Pick walls, doors, closets or a roof on the plan, then put it on them here.'}</p>`}
+      <div class="row">${Object.values(mt.wornBy(state, m.id)).some((x) => x.length) ? btn('mtPick', 'Pick what wears it here') : ''}${btn('mtDel', 'Take it off the list', 'What wears it keeps its colour')}</div>`;
+  return `<h3>Materials</h3><p class="muted">Set once for the whole building. Change one and everything that wears it changes, on every level. Paint shows in 3D.</p>
+    ${L.length ? `<ul class="mats">${L.map((m) => `<li class="${m === at ? 'open' : ''}"><button class="mat" data-mat="${m.id}" aria-expanded="${m === at}"><i style="--c:${m.color}"></i><span>${esc(m.name)}<small>${mt.countText(matCounts(m.id))}</small></span></button>${m === at ? open(m) : ''}</li>`).join('')}</ul>` : ''}
+    <div class="row">${btn('mtNew', 'New material')}</div>${more.length ? `<p class="muted">Or begin with</p><div class="row">${more.map(([n, c]) => `<button class="first" data-first="${n}"><i style="--c:${c}"></i>${n}</button>`).join('')}</div>` : ''}`;
+}
+let trying = 0;
+function wireMatPanel(el) {
+  if (!$('mtNew')) return; $('mtNew').onclick = () => { newMaterial(); openMaterials(true); };
+  el.querySelectorAll('[data-first]').forEach((b) => (b.onclick = () => { const [n, c] = mt.FIRST.find(([n]) => n === b.dataset.first); newMaterial(c, n); renderPanel(); }));
+  el.querySelectorAll('[data-mat]').forEach((b) => (b.onclick = () => { ui.mat = ui.mat === b.dataset.mat ? null : b.dataset.mat; renderPanel(); }));
+  const m = mt.list().find((q) => q.id === ui.mat); if (!m || !$('mtN')) return;
+  num2($('mtN'), (v) => { const n = v.trim().slice(0, mt.NAME_MAX); if (!n || (n !== m.name && mt.taken(n, undefined, m.id))) { toast(n ? `There is already one called ${n}` : 'A material needs a name'); return renderPanel(); } matSet(m.id, { name: n }, `Renamed ${m.name}: ${n}`); });
+  const say = (c) => { if (matSet(m.id, { color: c }, `${m.name}: ${paintName(c).toLowerCase()}`)) { const n = mt.countText(matCounts(m.id)); toast(`${m.name} is now ${paintName(c).toLowerCase()}: ${n}`); } };
+  el.querySelectorAll('[data-hue]').forEach((b) => (b.onclick = () => say(b.dataset.hue)));
+  // while a colour is being tried the 3D view wears it; it is a step only once it is chosen
+  $('mtC').oninput = (e) => { mt.wear({ ...project.materials, [m.id]: { ...m, color: e.target.value } }); cancelAnimationFrame(trying); trying = requestAnimationFrame(() => { if (ui.in3d && v3d) show3(); }); }; $('mtC').onchange = (e) => { cancelAnimationFrame(trying); mt.wear(project.materials); say(e.target.value); }; $('mtC').onblur = () => { mt.wear(project.materials); };
+  el.querySelectorAll('[data-spot]').forEach((b) => (b.onclick = () => { const q = matSpots().find((x) => x.k === b.dataset.spot); if (!q) return; const ops = q.ops(mt.put(m.id)), label = `${m.name} on ${q.t}`; commit(ops.length > 1 ? { t: 'batch', ops, label } : { ...ops[0], label }); toast(ui.in3d ? label : `${label}. It shows in 3D`); }));
+  if ($('mtPick')) $('mtPick').onclick = () => selectIds(Object.values(mt.wornBy(state, m.id)).flat()); $('mtDel').onclick = () => { matSet(m.id, { gone: true }, `Took ${m.name} off the list`); ui.mat = null; renderPanel(); toast(`${m.name} is off the list. What wears it keeps its colour. Undo brings it back`); };
 }
 function wallKind(id, k) { const w = state.walls[id], kindNow = w.kind || 'wall', set = { kind: k === 'wall' ? undefined : k }; if (k === 'guard') { set.height = 42; set.thick = 2; } else if (kindNow === 'guard') { set.height = undefined; set.thick = DEF_T_IN; } if (k === 'glass' && (w.thick ?? DEF_T_IN) > 2) set.thick = 0.5; if (k === 'curtain' && (w.thick ?? DEF_T_IN) < 4) set.thick = 6; if (k === 'wall' && (w.thick ?? DEF_T_IN) < 2) set.thick = DEF_T_IN; commit({ t: 'editWall', id, set, carry: false, label: k === 'wall' ? 'Made a solid wall' : k === 'glass' ? 'Made a glass partition' : 'Made a curtain wall' }); }
 function wireWallExtra(id) {
-  const w = state.walls[id];
+  const w = state.walls[id]; wireLook(id);
   $('wKind').onchange = (e) => wallKind(id, e.target.value);
   num2($('wR'), (v) => { const i = lenIn(v), r = i == null ? { why: 'Type a radius like 4\' or 46.7"' } : cornerRadiusOp(state, id, i / CELL_IN); if (!r.op) return toast(r.why); commit(r.op); });
   num2($('wLen'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length like 12\'6 or 150"'); run(lengthAngleOp(state, id, { inches: i }), false); });
@@ -2353,7 +2496,7 @@ function openExtra(id, kind) {
   const o = kind === 'door' ? state.doors[id] : state.wins[id], F = frame(state.walls[o.wall]), fc = stretchOf(o);
   const a = fc ? (o.s - fc[0]) * CELL_IN : o.s * CELL_IN, b = fc ? (fc[1] - o.s - o.width) * CELL_IN : (F.L - o.s - o.width) * CELL_IN;
   return `<div class="props"><label>From start<input id="oA" type="text" value="${fmtIn(a)}"></label><label>From end<input id="oB" type="text" value="${fmtIn(b)}"></label>
-    ${kind === 'door' ? `<label>Leaf<select id="oGl"><option value="" ${o.glass ? '' : 'selected'}>Solid</option><option value="1" ${o.glass ? 'selected' : ''}>Glass</option></select></label>` : ''}</div>
+    ${kind === 'door' ? `${o.up ? '' : `<label>Leaf<select id="oGl"><option value="" ${o.glass ? '' : 'selected'}>Solid</option><option value="1" ${o.glass ? 'selected' : ''}>Glass</option></select></label>`}<label>Paint${paintPick('oPt', o.look?.color, 'As drawn')}</label>` : ''}</div>
     <p class="muted">Measured to the face of the wall or opening each side.</p>
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D: the next free spot on this wall')}${kind === 'door' ? btn('xMir', 'Mirror', 'M: hinge to the other jamb') : ''}${btn('xLock', o.lock ? 'Unlock' : 'Lock', 'L')}${kind === 'door' ? btn('oHide', 'Hide', 'H') : ''}</div>`;
 }
@@ -2369,6 +2512,7 @@ function wireOpenExtra(id, kind) {
   num2($('oA'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[0] : 0) + i / CELL_IN); });
   num2($('oB'), (v) => { const i = lenIn(v); if (i == null) return toast('Type a length, like 10\'6 or 126"'); put((fc ? fc[1] : end) - o.width - i / CELL_IN); });
   if ($('oGl')) $('oGl').onchange = (e) => commit({ t: 'setDoor', id, set: { glass: e.target.value ? true : undefined }, label: e.target.value ? 'Glass door' : 'Solid door' });
+  onPaint('oPt', o.look?.color, (v) => commit({ t: 'setDoor', id, set: { look: v ? { color: v } : undefined }, label: v ? `${paintName(v)} on a door` : 'Took the paint off a door' }));
   if ($('oHide')) $('oHide').onclick = () => toggleFlag('hide');
   wireCommon();
 }
@@ -2381,11 +2525,11 @@ function multiPanel(el) {
     <div class="props"><label>Move X<input id="mX" type="text" placeholder="0"></label><label>Move Y<input id="mY" type="text" placeholder="0"></label><label>Turn<input id="mR" type="number" step="15" placeholder="90"><em>°</em></label></div>
     <div class="row">${btn('xDup', 'Duplicate', 'Cmd+D')}${btn('xMir', 'Mirror ↔', 'M')}${btn('xMirY', 'Mirror ↕', 'Shift+M')}</div>
     ${by.furniture.length + by.wall.length >= 3 ? `<div class="row">${btn('xDist', 'Space evenly', 'Equal gaps along the line they spread out on; the two ends stay')}</div>` : ''}
-    <div class="row">${btn('xGrp', g.size ? 'Ungroup' : 'Group', 'Cmd+G · Cmd+Shift+G')}${btn('xLock', ids.every((i) => entity(i).lock) ? 'Unlock' : 'Lock', 'L')}${by.wall.length ? btn('xCon', 'Connected walls', 'Add every wall joined to these') : ''}${btn('xDel', 'Delete')}</div>
+    <div class="row">${btn('xGrp', g.size ? 'Ungroup' : 'Group', 'Cmd+G · Cmd+Shift+G')}${btn('xLock', ids.every((i) => entity(i).lock) ? 'Unlock' : 'Lock', 'L')}${by.wall.length ? btn('xCon', 'Connected walls', 'Add every wall joined to these') : ''}${btn('xMat', 'Material…', 'Put one material on all of them')}${btn('xDel', 'Delete')}</div>
     <p class="hint">Drag any of them to move them all (they snap like a drawing). Type a distance while dragging, then Enter. Shift+click adds or removes; drag on empty floor to box-select (rightward: wholly inside; leftward: touching). Tab cycles overlapping things.</p>`;
   el.querySelectorAll('[data-only]').forEach((b) => (b.onclick = () => selectIds(by[b.dataset.only])));
   const mv = () => { const x = $('mX').value ? lenIn($('mX').value) : 0, y = $('mY').value ? lenIn($('mY').value) : 0; if (x == null || y == null) return toast('Type distances like 4\'6'); if (x || y) run(moveOp(state, ids, x / CELL_IN, y / CELL_IN), false); };
-  num2($('mX'), mv); num2($('mY'), mv);
+  $('xMat').onclick = () => openMaterials(); num2($('mX'), mv); num2($('mY'), mv);
   num2($('mR'), (v) => { const d = parseFloat(v); if (d) run(rotateOp(state, ids, -d), false); });
   $('xMirY').onclick = () => run(mirrorOp(state, ids, 'y'), false);
   if ($('xDist')) $('xDist').onclick = () => run(distributeOp(state, A, ids), false);
@@ -2677,8 +2821,11 @@ $('file').onchange = async (e) => {
 const pick = (id) => $(id).click(), one = () => { const i = selIds(); return i.length === 1 ? i[0] : null; };
 const px = ([x, y]) => [view.ox + x * view.scale, view.oy + y * view.scale];
 const around = (P) => { const q = P.map(px), xs = q.map((a) => a[0]), ys = q.map((a) => a[1]), x = Math.min(...xs), y = Math.min(...ys); return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }; };
+// what stands on the floor and was drawn, for the card to keep off: closets and cabinets side by side, and shapes that are no roof and no floor
+const drawnRound = (on) => [...(A.cases || []).filter((r) => !on.has(r.id) && !r.c.hide).flatMap((r) => caseSides(r.Q).map((P) => ({ id: r.id, P }))),
+  ...Object.values(state.shapes || {}).filter((s) => !on.has(s.id) && !s.hide && !s.cut && !s.slope && !['roof', 'floor'].includes(s.as)).flatMap((s) => (shapeFoot(s)?.rings || []).slice(0, 1).filter((P) => P.length > 2).map((P) => ({ id: s.id, P })))];
 const rectOf = (r) => [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]];
-const outlineOf = (id, a = current().A, s = current().s) => { const f = a.furn.find((q) => q.f.id === id), g = a.geo.walls.get(id), o = [...a.doors, ...(a.wins || [])].find((q) => q.id === id), t = (a.stairs || []).find((q) => q.id === id), h = s.shapes?.[id]; return memberOf(s, id) ? footOfMember(s, id).flat() : h ? footOf(h).flat() : f ? rectOf(f.draw) : g ? g.P : o ? (s.doors[id] && o.leaf ? o.P : o.P) : t ? t.outline : null; };
+const outlineOf = (id, a = current().A, s = current().s) => { const f = a.furn.find((q) => q.f.id === id), g = a.geo.walls.get(id), o = [...a.doors, ...(a.wins || [])].find((q) => q.id === id), t = (a.stairs || []).find((q) => q.id === id), h = s.shapes?.[id], cs = (a.cases || []).find((q) => q.id === id); return cs ? cs.Q.outline : memberOf(s, id) ? footOfMember(s, id).flat() : h ? footOf(h).flat() : f ? rectOf(f.draw) : g ? g.P : o ? (s.doors[id] && o.leaf ? o.P : o.P) : t ? t.outline : null; };
 const flashFor = (key) => { ui.flash = key; paint(); };
 const turned = (ids, d) => { const r = turnOp(ids, d); return r.op || null; };
 const turnWhy = { rev: -1, id: null, by: {} };
@@ -2697,7 +2844,8 @@ const api = {
   whole: (inset, v = view) => { const B = planBox(); if (!B) return false; const x0 = v.ox + B[0] * v.scale, x1 = v.ox + B[2] * v.scale, y0 = v.oy + B[1] * v.scale, y1 = v.oy + B[3] * v.scale, k = v.scale / api.fitted(inset).scale; return x0 > -2 && y0 > -2 && x1 < cv.clientWidth + 2 && y1 < cv.clientHeight + 2 && k > 0.55 && k < 1.6; },
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
   facing: () => { const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(state.walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
-  ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
+  caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), wallLook, levelLook, materials: () => mt.list(), newMaterial, matSet, openMaterials, paintMenu, paintName, shapeLook,
+  ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.cases || {}), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,
   // would the piece fit at this angle? The whole floor is checked once for each quarter, and kept until something changes
@@ -2717,7 +2865,7 @@ const api = {
   see3: (k) => { if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, newDrawing, rename, kept: () => versionsBar(true), drawingName, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, play: () => pick('play'), fork: doFork,
   roofOpen: () => !!stack?.sky?.length, switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
-  empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || frames.busy() || shapes.busy() || drag || chain || ui.stairDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,
+  empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || frames.busy() || shapes.busy() || drag || chain || ui.stairDraft || ui.caseDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,
   // where the card may stand: the thing itself, what belongs to it, and what lies round it, in pixels
   box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   dragging: () => !!(drag && drag.moved && drag.mode !== 'pan') || !!placing || !!shapes.drag?.live,
@@ -2735,7 +2883,7 @@ const api = {
   roofSeat: () => { const L = Object.values(state.walls).filter((w) => w.kind !== 'guard').map((w) => topOf(state, w)).filter(Number.isFinite); return { z: L.length ? Math.max(...L) : curHeight() }; }, roofRings: () => { const L = A?.geo ? wallOutlines(state, A.geo) : []; return L.length ? L : (A?.geo ? lv.footprint(A.geo) : []).filter((r) => r.length > 2).map((r) => ({ ring: straight(r).map(([x, y]) => [x * CELL_IN, y * CELL_IN]) })); }, wallsUnder: (P) => (A?.geo ? under(wallOutlines(state, A.geo), P) : null), onSlab: (P, F) => { const c = middleOf(P), x = (F.o[0] + F.u[0] * c[0] + F.v[0] * c[1]) / CELL_IN, y = (F.o[1] + F.u[1] * c[0] + F.v[1] * c[1]) / CELL_IN; return Math.abs(F.o[2]) < 1 && !!A?.geo && lv.footprint(A.geo).some((r) => pointIn(r, x, y)); },
   heights: (skip) => { const L = [[state.clearH, 'the top of the walls'], [curHeight(), 'the top of this storey']].filter(([z]) => z > 0); for (const sh of Object.values(state.shapes || {})) if (sh.id !== skip && !sh.hide && !sh.cut) { const f = shapeFoot(sh), n = sh.name || wordOf(sh); L.push([f.z1, `the top of the ${n}`], [f.z0, `the foot of the ${n}`]); } for (const w of Object.values(state.walls)) if (w.height) L.push([w.height, 'the top of a wall']); return L; }, openShape: () => studio?.use(isRoof(shapes.sh) ? 'roof' : 'shape', true), stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,
   own: (b) => { const g = ui.grip && px(ui.grip.at); return [{ x: b.x - 5, y: b.y - 5, w: b.w + 10, h: b.h + 10 }, ...(g ? [{ x: g[0] - 12, y: g[1] - 12, w: 24, h: 24 }] : []), ...(ui.texts || []).filter((t) => t.kind === 'dim').map((t) => ({ x: t.box[0] + view.ox, y: t.box[1] + view.oy, w: t.box[2] - t.box[0], h: t.box[3] - t.box[1] }))]; },
-  near: (b, w, h) => { const on = new Set(selIds()); return seatRound({ view, px, sel: null, pieces: A.furn.filter((f) => !on.has(f.f.id) && !f.f.hide).map((f) => ({ id: f.f.id, r: f.draw })), corners: (p) => rectOf(p.r), names: (ui.texts || []).filter((t) => t.kind === 'room' && !t.off).map(({ box: [x0, y0, x1, y1] }) => [x0 / view.scale, y0 / view.scale, x1 / view.scale, y1 / view.scale]), lined_: () => [...A.geo.walls.entries()].filter(([id]) => !on.has(id)).map(([, g]) => ({ P: g.P, t: g.t })) }, null, b, w, h); },
+  near: (b, w, h) => { const on = new Set(selIds()); return seatRound({ view, px, sel: null, pieces: A.furn.filter((f) => !on.has(f.f.id) && !f.f.hide).map((f) => ({ id: f.f.id, r: f.draw })).concat(drawnRound(on)), corners: (p) => p.P || rectOf(p.r), names: (ui.texts || []).filter((t) => t.kind === 'room' && !t.off).map(({ box: [x0, y0, x1, y1] }) => [x0 / view.scale, y0 / view.scale, x1 / view.scale, y1 / view.scale]), lined_: () => [...A.geo.walls.entries()].filter(([id]) => !on.has(id)).map(([, g]) => ({ P: g.P, t: g.t })) }, null, b, w, h); },
 };
 
 // ---------- misc ----------
