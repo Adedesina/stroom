@@ -608,7 +608,6 @@ function fitSite() {
 }
 function current() { return preview || { s: state, A }; }
 function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); show3(); }
-function show3() { if (ui.in3d && v3d) { show3(); pull?.show3(); } }
 function paint() {
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');

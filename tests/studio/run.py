@@ -45,7 +45,7 @@ class App:
                 if t.is_visible(): break
         t.click(); self.w(150)
     def knob(self, name, keys): s = self.p.locator('.tac').get_by_role('slider', name=name, exact=True); s.focus(); [self.key(k) for k in keys]; self.w(200); return s
-    def shot(self, n): self.p.screenshot(path=str(SHOTS / f'{n}.png'))
+    def shot(self, n): self.p.screenshot(path=str(SHOTS / f'{n}.png'), timeout=30000)      # a picture to look at, not a check: in 3D, on a machine without a graphics card, one can take ten seconds
     def ids(self): return self.ev('__rg.studio.api.ids()')
     # the wall square on: where a place on it (inches along, inches up) is on the screen
     def on(self, u, z): return self.ev('([u, z]) => __rg.studio.api.elev.at(u, z)', [u, z])      # where a place on the wall is, in inches along it and up: the drawing says, for it leaves room for the house round it
