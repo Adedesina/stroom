@@ -278,6 +278,7 @@ body .studio ~ .say { top: 74px; }
 :where(.studio) .tls.two { flex-direction: column; }
 :where(.studio) .tile { display: grid; justify-items: center; align-content: center; gap: 5px; width: 66px; height: 74px; border-radius: 18px; transition: background 120ms, transform 160ms var(--ease); }
 :where(.studio) .tls.two .tile { width: 78px; height: 46px; gap: 2px; }
+.studio .tile[data-k=garage] { width: 80px; }
 :where(.studio) .tl-a { display: grid; place-items: center; height: 38px; }
 :where(.studio) .tls.two .tl-a { height: 24px; }
 :where(.studio) .tl-t { font: 500 11px/1 var(--sans); }
@@ -370,7 +371,7 @@ body.studio-on #view3d { background: var(--paper); } body.turned3d #view3d canva
 .studio .tls.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; } .studio .tls.quad.five { grid-template-columns: repeat(3, auto); } .studio .tls.quad.five .tile { width: 84px; } .studio .tls.quad .tile { width: 92px; height: 60px; gap: 2px; } .studio .tls.quad .tile-a, .studio .tls.quad .tl-a { height: 26px; } .studio .tls.three-r { flex-direction: column; gap: 1px; } .studio .tls.three-r .tile { display: flex; justify-content: flex-start; gap: 9px; width: 104px; height: 40px; padding: 0 10px; } .studio .tls.three-r .tl-a { height: 22px; }
 .studio .wds { gap: 2px; } .studio .wds.three { display: grid; grid-template-columns: repeat(3, auto); gap: 2px; justify-items: stretch; } .studio .wds .tx { height: 27px; font-size: 12px; } .studio .col { display: grid; justify-items: center; gap: 5px; } .studio .two-t { display: flex; gap: 2px; } .studio .two-t .tx { font-size: 12px; height: 27px; }
 .studio .bg { display: grid; grid-template-columns: repeat(3, 40px); gap: 3px; } .studio .bg.one { grid-template-columns: 40px; } .studio .bg.side { display: flex; margin-left: -9px; } .studio .tac-opening .bg.one { grid-template-columns: repeat(1, 38px); gap: 0; } .studio .tac-opening .bg.one .b { height: 38px; width: 38px; }
-.studio .tac-stairs .mid { min-width: 0; } .studio .tac .who { width: 178px; } .studio .tac-stairs .who .big { font-size: 25px !important; } .studio .ti .bdg.soft { background: var(--ink); color: var(--on) !important; } .studio .gl .ti[aria-pressed=true] .bdg.soft { background: var(--on); color: var(--pill) !important; }
+.studio :is(.tac-stairs, .tac-lifts) .mid { min-width: 0; } .studio .tac-lifts .tls .tile { width: 92px; } .studio .tac-lifts .who { width: 196px; } .studio .tac-lifts .who .big { font-size: 25px !important; } .studio .tac .who { width: 178px; } .studio .tac-stairs .who .big { font-size: 25px !important; } .studio .ti .bdg.soft { background: var(--ink); color: var(--on) !important; } .studio .gl .ti[aria-pressed=true] .bdg.soft { background: var(--on); color: var(--pill) !important; }
 .studio .steps .b { position: relative; } .studio .dot { position: absolute; right: 6px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; } .studio .rg.wide { width: 430px; } .studio .tac-history .tray-r { min-height: 76px; } .studio .tac-history .num span { max-width: 330px; overflow: hidden; text-overflow: ellipsis; } .studio .tac-history .who { justify-items: start; } .studio .tac-view .tray-r { min-height: 84px; }
 .studio .tr-f { justify-self: center; } .studio .tr-in { justify-items: stretch; } .studio .tray-r { justify-content: center; } .studio .tray-r .rule { margin: 0; } .studio .tac [disabled] { opacity: .38; cursor: default; } .studio .tac .fv { opacity: 1; }
 /* sheets */
@@ -485,6 +486,7 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .tac-view .day-cv { cursor: ew-resize; touch-action: none; border-radius: 8px; }
 .studio .tac-view .day-cv:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 1100px) { .studio .tac-view .day-cv { width: 420px !important; } }
+
 /* shapes: the tray, and the number beside the pointer */
 .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .mid { display: flex; align-items: center; gap: 12px; min-height: 100px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .mid:empty, .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .mid:empty + .vr { display: none; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .go { white-space: nowrap; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tx { white-space: nowrap; }
 .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tls.quad .tile { width: 80px; height: 58px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .tile { width: 60px; } .studio .tac:is(.tac-shape, .tac-roof, .tac-frame) .kn-l { margin-bottom: 4px; }

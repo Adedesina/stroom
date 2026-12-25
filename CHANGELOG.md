@@ -80,7 +80,53 @@ Tight stairs, spirals, and walls under a stair:
 - The inner wall of a U stair turns its corner square, in plan and as a solid. It used to run aslant there.
 - **A wall can end under a stair.** Where a wall stands in a stair, its card now offers "End the wall under the stair". One tap, and the wall ends half an inch under the steps, whatever their shape: in plan, 3D, section, square on and in the IFC file. Move the stair away and the wall is whole again. Until you tap, nothing about the wall changes.
 
+## Not released yet · lifts go on a wall
+- A lift is now placed **on a wall**, as a door is. Point at a wall: the opening and the whole lift show before you click. One click places it. The shaft goes on the side of the wall you point to.
+- Each kind keeps its own parts: shaft, car, rails, counterweight or jacks, machine room and pit.
+- The lift stays on its wall. Move, thicken, split, bend or stretch the wall and the lift and its opening go along. If the wall is deleted, the lift stays where it was, on its own.
+- Drag a lift along its wall, or to another wall. **R**, or the button on its card, puts it on the other side.
+- Near a corner, or beside another lift, the shaft slides clear when there is room. Doors and windows keep off its opening.
+- The small drawings in the trays were stretched and cut off on high-resolution screens. They are whole again.
+- Away from any wall, two clicks still place a lift that stands free. Lifts in older drawings are as they were.
+
+## Not released yet · garage doors, lifts and escalators: the hard cases
+- Stroom now says more of what stands in the way. Nothing is stopped, moved or corrected.
+- **Garage doors:** a wall lower than the door, a column, a stair or tall furniture where the door goes when it is open, two doors that open into the same place, and a wall, a column or the lot line where the foot of a swing-up door comes out.
+- In a curved wall a garage door stays straight, hangs clear of the wall on the inside, and Stroom says how far the wall bends behind it.
+- **Lifts:** a pit that hangs into the level below, a shaft that runs on into the level above its top floor, a machine room with a wall through it or outside the building, a door wider than the car, a column in the shaft, and a lift that opens at one level or none.
+- **Escalators:** a column in the way, less than 7 ft clear over the steps of the escalator below, and a level that escalators reach one way only.
+- **Duplicate, copy and paste** now work for stairs, lifts and escalators. A duplicate lands beside the first, with room for both.
+- A garage door is as high as the roof over its wall lets it be. Mirror on a garage door says that it is the same either way round.
+
+## Not released yet · escalators
+- **Escalator** is a new tile in Lifts. Click the middle of its lower end, then the way it climbs. It climbs to the next level, and its length follows from the height between the two floors.
+- Choose steps 24, 32 or 40 in wide, a slope of 30° or 27.3°, and whether it runs up or down. You can change each of them later.
+- It opens the floor above where people need headroom, and the floor it stands on for its pit. Truss, pit, bends and widths come from a maker's published planning guide.
+- The plan shows the steps, the combs, the handrails and an arrow the way it runs. In 3D and in the section you see its real parts: truss, steps, floor plates, glass, handrails and pit. A wall seen square on shows an escalator that runs along it.
+- Stroom says when a wall, a stair or a lift stands in its way, or when it has no floor at one end. Nothing is stopped or moved.
+- Escalators go into the IFC file as escalators, with their real parts. The pit sizes go along as numbers.
+
+## Not released yet · garage doors
+- **Garage door** is a new tile in Opening, next to Door, Window and Arch. Choose how it opens: **sectional** (panels that run back under the ceiling), **roll-up** (a curtain that rolls onto a barrel) or **swing-up** (one leaf that tilts out and up). Then click a wall.
+- It starts at 9 ft by 7 ft. Turn the knobs or type its width and height. You can change how it opens, or which side it opens into, at any time.
+- The plan shows the door closed, and dashed the place it takes overhead when it is open. A swing-up door also shows the ground its foot swings over in front.
+- 3D, the section and the wall square on show the real parts: panels, curtain, tracks, barrel, spring. The hole in the wall is as high as the door.
+- When the door has no room to open, Stroom says so in amber: too little height over it, or a wall beside or behind it. The room each kind needs comes from makers' published sheets. Nothing is stopped or moved.
+- Garage doors go into the IFC file as doors that roll up, run overhead or swing up.
+- Doors in older drawings are as they were.
+
+## Not released yet · lifts of their own
+- **Lifts** has its own button, next to Stairs (press U). The lift is no longer a choice inside Stairs.
+- A lift now has a kind: **machine-room-less** (its machine hangs in the top of the shaft), **traction** (a machine room above the shaft) or **hydraulic** (two jacks push the car, with a machine room beside the shaft). Pick it before you place the lift, or change it later. Each kind brings its own shaft size, pit and height over the top floor, taken from published planning sheets, and the tray shows the lift cut through, to scale in your building.
+- The plan shows the shaft, the car, the guide rails, and the counterweight or the jacks; the machine room a kind needs is a dashed outline. In 3D and in the section you see the real parts, from the pit floor to what stands over the roof. The lift opens the lowest slab for its pit, and the roof when its shaft goes through it.
+- A button in the tray puts the counterweight or the machine room on the other side of the car.
+- A wall seen square on now shows the doors of a lift that opens through it.
+- Lifts go into the IFC file, as elevators with their car, doors, rails, counterweight or jacks. The pit and shaft sizes go along as numbers.
+- A hydraulic lift that travels further than 28 ft 6 in gets a note. Nothing is stopped.
+- Lifts in older drawings have no kind. They open as they were, in plan and in 3D, until you pick one.
+
 ## Not released yet · Simulate: will it stand?
+
 - A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
 - It says why in plain words: "It reaches 29 ft 6 in with nothing under it." Step through each thing that falls.
 - It offers what could go under it, already sized: beams with columns, a frame for a glass box, or a larger beam in place of one that gives way. It goes in when you tap it, and one step back takes it out.

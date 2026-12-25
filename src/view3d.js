@@ -25,6 +25,9 @@ import { railMesh, stairMesh } from './stairs.js';
 import { isMade, LOOKS } from './stairdraw.js';
 import { stairMeshes, finishOf } from './stairlook.js';
 import { createInside } from './inside.js';
+import { liftMesh } from './liftparts.js';
+import { escMesh } from './escalator.js';
+import { garagesOf, garageMesh } from './garage.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -401,6 +404,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     const addStairs = (plans, y) => {
       for (const pl of plans || []) { if (pl.rails) addRails(pl, y);
+        if (pl.esc) { const by = {}; for (const q of escMesh(pl, { ground: y === 0 })) (by[q.part] ||= []).push(q);
+          for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : part === 'glass' ? stairM('glass') : part === 'pit' ? floorM : liftM3(part)); m.castShadow = part !== 'glass'; m.receiveShadow = true; m.userData.esc = pl.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } continue; }
         if (isMade(pl)) { const q = stairMeshes(pl, y, { tint: active3dSel(pl.id) ? L.accent : null }); gFloor.add(...q.meshes); for (const l of q.lines) turned.push({ y: 0, m: l.m, cls: true, soft: true, at: l.matrix }); topFt = Math.max(topFt, y + pl.rise / 12 + 3); continue; }      // made of real parts (stairdraw.js)
         if (pl.shape === 'runs' && pl.body !== 'blocks') {   // a sculpted body, or treads floating on a beam
           const pieces = stairMesh(pl), geom = meshOf(pieces, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : stairM(pl.mat)); m.castShadow = true; m.receiveShadow = true; m.userData.stair = pl.id; m.userData.body = pl.body; gFloor.add(m);
@@ -416,19 +421,25 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     };
     const active3dSel = (id) => isSel(id);
     // a lift: its car standing at the lowest level; the shaft shows as the holes through the slabs and the walls around it
-    const addLifts = (plans, y) => { for (const pl of plans || []) for (const geom of prismGeometry({ rings: [pl.outline], y0: y, y1: y + 7.5 })) {
+    const liftMats = { car: 0xe3e1db, door: 0xaeb3b6, steel: 0x7d8287, weight: 0x5f6468, machine: 0x4f5357, track: 0x8b9094, truss: 0xd9d7d0, plate: 0xaeb3b6, step: 0x8b9094, handrail: 0x26282a, spring: 0x5f6468 }, liftMt = {}, liftM3 = (k) => (liftMt[k] ||= mk(liftMats[k] ?? 0xc9c5bc));
+    const addGarages = (geo, y, up) => { for (const g of garagesOf(geo)) { const by = {}; for (const q of garageMesh(g, { top: up })) (by[q.part] ||= []).push(q);
+      for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(g.id) ? selM : part === 'leaf' ? wallM : liftM3(part)); m.castShadow = m.receiveShadow = true; m.userData.garage = g.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } } };
+    // a lift with a drive: its real parts (liftparts.js); one from an older drawing: its car, as it always was. up: nothing higher than this
+    const addLifts = (plans, y, up = null) => { for (const pl of (plans || []).filter((p) => p.drive)) { const by = {}; for (const q of liftMesh(pl, { top: up == null ? null : up - y * 12 })) (by[q.part] ||= []).push(q);
+      for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : ['pit', 'head', 'room'].includes(part) ? floorM : liftM3(part)); if (up == null) topFt = Math.max(topFt, y + Math.max(...list.flatMap((q) => q.v.map((p) => p[2]))) / 12); m.castShadow = m.receiveShadow = true; m.userData.lift = pl.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } }
+      for (const pl of (plans || []).filter((p) => !p.drive)) for (const geom of prismGeometry({ rings: [pl.outline], y0: y, y1: y + 7.5 })) {
       const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
       const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
     } };
-    if (!ST) { const lvl = { id: null, elev: 0 }; addWalls(A, 0, null, true, cut, s, lvl); addShapes(s, 0, true, cut, lvl); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0); }
+    if (!ST) { const lvl = { id: null, elev: 0 }; addWalls(A, 0, null, true, cut, s, lvl); addShapes(s, 0, true, cut, lvl); addGarages(A.geo, 0, cut ? CUT * 12 : null); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0, cut ? 100 : null); }
     else {
       ST.levels.forEach((l, i) => {
         if (i > ST.cur && (cut || !ST.whole && i > (ST.upto ?? 0))) return;
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
         addSlab(ST.slabs[i], y - l.slab / 12, y, l.st, 'slab', l);
-        if (LA) addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur, l.st, l);
-        addShapes(l.st, y, i === ST.cur, cut && i === ST.cur, l);
-        addStairs(i === ST.cur ? A.stairs : l.stairs, y); addLifts(l.lifts, y);
+        if (LA) { addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur, l.st, l);
+        addShapes(l.st, y, i === ST.cur, cut && i === ST.cur, l); addGarages(LA.geo, y, cut && i === ST.cur ? CUT * 12 : null); }
+        addStairs(i === ST.cur ? A.stairs : l.stairs, y); addLifts(l.lifts, y, ST.whole && !cut ? null : ST.levels[cut ? ST.cur : Math.max(ST.cur, ST.upto ?? 0)].elev + (cut ? 100 : ST.levels[Math.max(ST.cur, ST.upto ?? 0)].clear));
       });
       const top = ST.levels[ST.levels.length - 1];
       if (ST.whole && !cut) addSlab(ST.roof, (top.elev + top.height - top.over) / 12, (top.elev + top.height) / 12, top.st, 'roof', top);

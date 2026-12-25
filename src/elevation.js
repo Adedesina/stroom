@@ -20,6 +20,8 @@ import { builtLevel, project } from './built.js';
 import { cutLevel, cutsOnWall, roofOnWall, roomOver } from './carve.js';
 import { fmtIn, parseLength } from './units.js';
 import { foot } from './paper.js';
+import { DOOR_H } from './prisms.js';
+import { RULES } from './rules.js';
 import { frameOf, holds } from './structure.js';
 
 const MIN = 6, DOOR_IN = 80, r6 = (v) => Math.round(v * 1e6) / 1e6, M = (inches) => (inches * 0.0254).toFixed(2) + ' m', both = (i) => `${fmtIn(i)} · ${M(i)}`;
@@ -52,7 +54,7 @@ export function openElevation(app, wallId, sel = null) {
   const tallH = () => { const q = roofed(true), H = builtH(st(), wall()); return q?.K?.fit?.taller(wallId) ? q.K.fit.top(wallId) : H; }, room = (o) => { if (up.length) return null; const q = roofed(true); return q ? roomOver(q.K, q.G, o) : null; };
   // the highest value up to v at which what make(v) gives still is under the roof
   const underRoof = (v, low, make) => { const ok = (x) => { const r = room(make(x)); return r == null || r >= -0.01; }; if (v <= low || ok(v) || !ok(low)) return v; let a = low, b = v; for (let i = 0; i < 16; i++) { const m = (a + b) / 2; if (ok(m)) a = m; else b = m; } return Math.max(low, Math.floor(a * 8 + 1e-3) / 8); };
-  const opens = (s = st()) => [...Object.values(s.wins).filter((o) => o.wall === wallId), ...Object.values(s.doors).filter((o) => o.wall === wallId).map((o) => ({ ...o, door: true, sill: 0, head: DOOR_IN }))];
+  const opens = (s = st()) => [...Object.values(s.wins).filter((o) => o.wall === wallId), ...Object.values(s.doors).filter((o) => o.wall === wallId).map((o) => ({ ...o, door: true, sill: 0, head: o.up ? o.head : DOOR_IN }))];
   const cur = () => { const id = app.sel(), o = id && st().wins[id]; return o && o.wall === wallId ? o : null; };
   const rowOf = (o) => (o?.row ? st().rows?.[o.row] : null);
 
@@ -161,6 +163,16 @@ export function openElevation(app, wallId, sel = null) {
     }
     if (back) houseLines(back.before, '#8d8c86', 0.9);      // an eave stands before the wall
     g.strokeStyle = '#111211'; g.lineWidth = 2; line(Math.min(x0 - 40, 12), Z(0), Math.max(x1 + 40, V.w - 12), Z(0));
+    // a garage door, square on: the lines between its sections, the ribs of a curtain, or one leaf with its handle
+    for (const o of list) if (o.up) { const a = X(o.s), b = X(o.s + o.width), l = Math.min(a, b), r = Math.max(a, b), m = (l + r) / 2, D = RULES.garageDrawn; g.save(); g.globalAlpha = 0.7; g.strokeStyle = '#111211'; g.lineWidth = 0.8; const n = o.up === 'sectional' ? Math.max(3, Math.ceil(o.head / D.section)) : o.up === 'rollup' ? Math.round(o.head / 3) : 1; for (let i = 1; i < n; i++) line(l, Z((o.head * i) / n), r, Z((o.head * i) / n)); g.lineWidth = 2.2; if (o.up === 'swingup') line(m - 8, Z(36), m + 8, Z(36)); g.restore(); }
+    // the doors the lifts cut here (lifts.js), square on: two leaves that meet in the middle. They belong to the lift, so they are seen, not picked
+    for (const q of app.A()?.liftDoors || []) if (q.wall === wallId && q.valid) { const p = X(q.s0), n = X(q.s1), z = Z(DOOR_H * 12), l = Math.min(p, n), k = Math.abs(n - p); g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.fillRect(l, z, k, Z(0) - z); g.restore(); g.fillStyle = 'rgba(125,130,135,.22)'; g.fillRect(l, z, k, Z(0) - z); g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.strokeRect(l, z, k, Z(0) - z); line(l + k / 2, z, l + k / 2, Z(0)); text('Lift', l + k / 2, z + 14, { size: 10 }); }
+    // an escalator that runs along this wall, seen from the side: its steps, its truss down to the floor, and its handrail
+    { const F = frame(s.walls[wallId] || w), o = F.at(0); if (!F.arc && !F.spline) for (const pl of app.A()?.stairs || []) if (pl.esc && Math.abs(pl.u[0] * o.t[0] + pl.u[1] * o.t[1]) > 0.995) {
+      const c = [pl.o[0] - o.p[0], pl.o[1] - o.p[1]], off = Math.abs(c[0] * o.n[0] + c[1] * o.n[1]) - pl.truss / 2 / CELL_IN - wallT(w) / 2, s0 = c[0] * o.t[0] + c[1] * o.t[1], way = Math.sign(pl.u[0] * o.t[0] + pl.u[1] * o.t[1]), E = pl.line, at = (a) => X(s0 + (way * a) / CELL_IN); if (off > 24 / CELL_IN || Math.max(s0, s0 + (way * E.H) / CELL_IN) < 0 || Math.min(s0, s0 + (way * E.H) / CELL_IN) > L) continue;
+      const D = RULES.escalatorDrawn, [n0, n1] = E.newel, r = D.turn, go = (P, z0 = 0) => { g.beginPath(); P.forEach(([a, z], i) => g[i ? 'lineTo' : 'moveTo'](at(a), Z(Math.max(z0, z)))); }, bend = (c, z, k) => Array.from({ length: 13 }, (_, i) => { const q = -Math.PI / 2 + (i / 12) * Math.PI; return [c - k * r * Math.cos(q), z + D.hand - r + r * Math.sin(q)]; });
+      g.save(); g.setLineDash([]); g.strokeStyle = '#111211'; g.lineWidth = 1; go([[0, 0], [E.lo + 72, E.under(E.lo + 72)], [E.hi, E.under(E.hi)], [E.H, E.under(E.H)], [E.H, pl.rise], [E.cu, pl.rise], ...[...E.nose].reverse().flatMap((a, i, l) => [[i ? l[i - 1] : E.cu, E.z(a)], [a, E.z(a)]]), [E.cl, 0]]); g.closePath(); g.fillStyle = 'rgba(125,130,135,.28)'; g.fill(); g.stroke(); g.lineWidth = 2; go([...bend(n0 + r, 0, 1), ...E.bends.map((a) => [a, E.z(a) + D.hand]), ...bend(n1 - r, pl.rise, -1).reverse()]); g.stroke(); g.restore(); cv.dataset.esc = pl.id;
+    } }
     // walls that meet this one half way: dashed
     g.lineWidth = 1; g.setLineDash([4, 4]); g.strokeStyle = '#8a8b86'; for (const q of T) for (const u of q.slice(0, 2)) line(X(u), Z(0), X(u), Z(H));
     // inside this wall and not seen: the lintels over its openings, and the end of each beam that rests in it
