@@ -19,9 +19,9 @@ import * as siteC from './site.js';
 import { doubted } from './heights.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
-import { GARAGE } from './garage.js';
+import { GARAGE, bowAt, tooBent } from './garage.js';
 import { isEsc, escDefaults, escPlan, escSummary } from './escalator.js';
-import { aimAt, canHost, seatOf } from './liftwall.js';
+import { aimAt, canHost, hostAt, seatOf } from './liftwall.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary, headOut, DRIVES } from './lifts.js';
 import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
@@ -713,10 +713,11 @@ function showElevation(id = ui.sel) {
     // quiet: the op that makes it comes next, so nothing is redrawn yet
     select: (x, quiet) => { if (quiet) { ui.selSet.clear(); if (x) { ui.selSet.add(x); ui.sel = x; } else ui.sel = null; } else selectIds(x ? [x] : []); },
     preview: (op) => { if (op) { previewOp(op); show3d(); return preview.s; } if (preview) { preview = null; paint(); renderTop(); show3d(); } return null; },
+    put: putIn, slide: slideIn, openOp: (id, k, v) => studio?.api.openOp(id, k, v), headMost: (o) => headMost(o),
     above: () => (stack ? storeys(withStates(stack.levels), stack.cur, state.walls[w.id] || w) : []), floorsChanged: show3d,
     trial: (op) => { const s = cloneState(state); applyOp(s, stamp(op)); return s; },
     face: (P, n, high) => { elevFace = P && [P, n, [14, 124, x1, innerHeight * 0.46 - 14], high]; if (ui.in3d && v3d) v3d.face(...elevFace); },
-    closed: () => { elev = null; elevFace = null; v3d?.face(null); document.body.classList.remove('elev-on'); studio?.opened(null); syncInsp(); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] ? id : null);
+    closed: () => { elev = null; elevFace = null; v3d?.face(null); document.body.classList.remove('elev-on'); studio?.opened(null); syncInsp(); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] || state.doors[id]?.up ? id : null);
   show3d();      // now that it is open, the levels it reaches stand in the 3D view
   studio?.opened(elev);
 }
@@ -855,7 +856,7 @@ function placeOpening(kind, id, p) {
   for (const w of Object.values(state.walls)) { const c = closest(centerline(w), q), d = c.d - (w.id === o.wall ? 0.5 : 0); if (c.d < reach && d < bd) { bd = d; target = w; } }
   if (!target) return null;
   const F = frame(target), pl = placeOn(state, target.id, F.along(q), o.width, { skip: id, tol: 8 / view.scale });
-  if (!pl) return { none: target.id };
+  if (!pl) return { none: target.id }; if (o.up && target.id !== o.wall && bentIn(target.id, pl.s, o.width)) return { none: target.id, why: BENT };
   const set = { wall: target.id, s: Math.round(pl.s * 1e6) / 1e6 };
   return { op: { t: kind === 'door' ? 'setDoor' : 'setWin', id, set, label: `Moved a ${kind}` }, dims: dimsFor(F, pl, o.width) };
 }
@@ -872,8 +873,9 @@ function headMost(o, s = state) {
   const w = s.walls[o.wall], H = w ? Math.min(wallHs(s, w), s.clearH ?? 1e4) : 96; if (!w) return H; const K = cutLevel(s, A.geo, s.clearH ?? null, { all: true }), r = K?.fit ? roomOver(K, A.geo.walls.get(w.id), o) : null; return r == null ? H : Math.floor((o.head + r) * 8 + 1e-3) / 8;
 }
 // what the Opening tray holds, as the edit that puts it at sc along a wall. null: no room there
-function inOp(kind, wallId, sc, id) {
-  const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const width = n.width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol: 8 / view.scale }); if (!pl) return null;
+const bentIn = (wallId, s, width) => { const w = state.walls[wallId]; return isCurved(w) && tooBent(bowAt(frame(w), s, width)); }, BENT = 'A garage door is straight and this wall curves. Put it on a straight wall';
+function inOp(kind, wallId, sc, id, tol = 8 / view.scale) {
+  const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const width = n.width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol }); if (!pl || (kind === 'garage' && bentIn(wallId, pl.s, width))) return null;
   if (kind === 'door') return { t: 'addDoor', id, wall: wallId, s: pl.s, width, swing: 1, hinge: 0 };
   if (kind === 'garage') {      // it opens into the room: the side of the wall that has one, when only one side does
     const F = frame(w), f = F.at(pl.s + width / 2), k = wallT(w) / 2 + 2, has = [1, -1].map((e) => { const r = roomUnder({ x: f.p[0] + f.n[0] * k * e, y: f.p[1] + f.n[1] * k * e }); return !!r && !r.out; });
@@ -883,8 +885,22 @@ function inOp(kind, wallId, sc, id) {
   const head = Math.max(n.sill + 6, Math.min(n.head, headMost({ wall: wallId, s: pl.s, width, sill: n.sill, head: n.head }))), gap = w.kind === 'guard' || wallHs(state, w) < lv.COVER_MIN;
   return { t: 'addWin', id, wall: wallId, s: pl.s, width, sill: n.sill, head, glaze: 'curved', ...(kind === 'arch' ? { fill: 'none', ...(gap ? {} : { shape: { k: 'arch', rise: Math.min(n.width / 2, head - n.sill) } }) } : {}) };
 }
+// why there is none
+function noIn(kind, wallId, sc) { const width = ui.openNext[kind].width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol: 0 }); return kind === 'garage' && pl && bentIn(wallId, pl.s, width) ? BENT : `No room for ${kind === 'arch' ? 'an arch' : kind === 'garage' ? 'a garage door' : `a ${kind}`} ${fmtIn(ui.openNext[kind].width)} wide on this wall`; }
+const noLift = () => `No room for a lift door ${fmtIn(ui.liftLast?.door || liftDefaults().door)} wide on this wall`;
+// The same two, square on (elevation.js): from is the side one looks from, 1 for the wall's own normal. A lift opens to whoever looks, so its shaft stands behind the wall
+function putIn(kind, wallId, sc, id, from, tol) {
+  if (kind === 'garage') return inOp(kind, wallId, sc, id, tol) || { say: noIn(kind, wallId, sc) };
+  const st = { ...liftDefaults(), ...(ui.liftLast || {}), id }, r = hostAt(state, st, wallId, -from, sc, { tol }); return r ? { t: 'addStair', ...st, host: r.host, ...seatOf(state, st, r.host) } : { say: noLift() };
+}
+// a door or a lift slid along its wall, its middle near sc
+function slideIn(id, sc, tol) {
+  const o = state.doors[id], q = state.stairs?.[id]; if (locked(state, id)) return { say: 'Locked items stay. Press L to unlock them first.' };
+  if (o) { const pl = placeOn(state, o.wall, sc, o.width, { skip: id, tol }); return pl && { t: 'setDoor', id, set: { s: Math.round(pl.s * 1e6) / 1e6 }, label: 'Moved a door' }; }
+  if (!q?.host) return { say: 'This lift stands free of the wall. Move it on the plan' }; const r = hostAt(state, q, q.host.wall, q.host.face, sc, { tol }); return r && { t: 'setStair', id, set: { host: r.host, ...seatOf(state, q, r.host) }, label: 'Moved a lift' };
+}
 function placeIn(wallId, sc) {
-  const kind = ui.setIn, id = rid(kind === 'door' || kind === 'garage' ? 'd' : 'n'), op = inOp(kind, wallId, sc, id); if (!op) { paint(); return toast(`No room for ${kind === 'arch' ? 'an arch' : kind === 'garage' ? 'a garage door' : `a ${kind}`} ${fmtIn(ui.openNext[kind].width)} wide on this wall`); }
+  const kind = ui.setIn, id = rid(kind === 'door' || kind === 'garage' ? 'd' : 'n'), op = inOp(kind, wallId, sc, id); if (!op) { paint(); return toast(noIn(kind, wallId, sc)); }
   if (kind === 'door') ui.doorW = op.width; ui.selSet.clear(); ui.sel = id; commit(op);
 }
 let tryingIn = '';
@@ -1071,7 +1087,7 @@ function stairClick(p) {
   }
   if (lifting()) {
     const on = liftOn(p, rid('lf')); if (on) {
-      preview = null; liftKey = ''; ui.stairGhost = null; ui.snap = null; if (!on.room) { paint(); return toast(`No room for a lift door ${fmtIn((ui.liftLast?.door) || liftDefaults().door)} wide on this wall`); }
+      preview = null; liftKey = ''; ui.stairGhost = null; ui.snap = null; if (!on.room) { paint(); return toast(noLift()); }
       commit(on.op); setTool('select'); selectIds([on.op.id]); const n = stack.levels.length - stack.cur; toast(n > 1 ? `Lift to the top: ${n} levels` : 'Lift drawn: it serves every level you add above'); return;
     }
     if (!ui.stairDraft) { const sn = snapPoint(p); ui.stairDraft = { foot: [sn.x, sn.y], a: ui.cs?.a || 0 }; stairHover(p); return; }
@@ -1496,7 +1512,7 @@ cv.addEventListener('pointermove', (e) => {
   if (drag.mode === 'opening') {
     const r = placeOpening(drag.kind, drag.id, p);
     if (!r) return;
-    if (r.none) { ui.hover = { x: p.x, y: p.y, text: `no room on this wall` }; paint(); return; }
+    if (r.none) { ui.hover = { x: p.x, y: p.y, text: r.why || 'no room on this wall' }; paint(); return; }
     ui.hover = null; ui.selSet.clear(); ui.selSet.add(drag.id); ui.dims = r.dims; drag.op = r.op; previewOp(r.op); return;
   }
   if (drag.mode === 'round') {
